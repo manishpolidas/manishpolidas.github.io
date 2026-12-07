@@ -1,0 +1,31 @@
+# File a late return for 2025-26 by 31 December
+
+Missed the 2025-26 deadline? You can still file a belated return until 31 December 2026, with a late fee of ₹1,000 if income is up to ₹5 lakh and ₹5,000 above that, plus interest on unpaid tax.
+
+- Worth: Depends on your numbers.
+- Deadline: 31 December 2026, the last day for a belated return for 2025-26.
+- Regime: Works in both regimes.
+- Kind: Saves interest or a penalty. Done by: You.
+- For: Salaried people, the self-employed and business owners, senior citizens and investors.
+- Law: Under the Income-tax Act, 1961 it was sections 139(4) and 234F. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 263.
+- Check it at: Income-tax e-filing portal, https://www.incometax.gov.in/iec/foportal/
+
+## How to do it
+
+1. **Gather the year’s papers**: Form 16, AIS and Form 26AS for 2025-26, and proofs of what you plan to claim.
+2. **Pay the fee and any tax first**: Pay the ₹1,000 or ₹5,000 fee, the tax due and interest of 1% a month on it through e-Pay Tax.
+3. **File it as a belated return**: On the e-filing portal, as a return under section 139(4).
+4. **Verify within 30 days**: E-verify with Aadhaar OTP or net banking, or the return doesn’t count.
+
+## What you need
+
+- Form 16 and AIS for 2025-26
+- The challan for the fee and any tax due
+
+## Watch out for
+
+- Business and capital losses from a late return can’t be carried forward.
+- With no business income, a late return is taxed in the new regime.
+- After 31 December only an updated return is possible, at a cost of extra tax.
+
+Page: https://manishpolidas.github.io/taxbachat/belated-return-2025-26/. Tax year 2026-27, updated 7 December 2026. Information, not advice.

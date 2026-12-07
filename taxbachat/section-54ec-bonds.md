@@ -1,0 +1,31 @@
+# Put up to ₹50 lakh of property gains into 54EC bonds
+
+Put long-term gains from selling land or a building into 54EC bonds within 6 months of the sale, up to ₹50 lakh, and that gain isn’t taxed; the bonds are locked in for 5 years.
+
+- Worth: Up to ₹6,50,000 a year on ₹50 lakh, the cap, at 12.5% plus cess.
+- Deadline: It has no calendar date: it comes with a sale, a job change or retirement. Where there is a time limit, the steps say how long you have.
+- Regime: Works in both regimes.
+- Kind: Tax-free income. Done by: You.
+- For: Homeowners and home-loan borrowers, landlords, investors and NRIs and returning Indians.
+- Law: Under the Income-tax Act, 1961 it was section 54EC. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 85.
+- Check it at: Income-tax e-filing portal, https://www.incometax.gov.in/iec/foportal/
+
+## How to do it
+
+1. **Work out the long-term gain**: From land or a building held for more than 24 months.
+2. **Buy the bonds within 6 months**: Bonds notified for 54EC, issued by companies such as REC and PFC; count the 6 months from the date of sale.
+3. **Stay within ₹50 lakh**: The cap covers the year of sale and the next year together.
+4. **Hold them for 5 years**: Interest is paid yearly and taxed at your slab rate.
+
+## What you need
+
+- Sale deed
+- Bond allotment letter or certificate
+
+## Watch out for
+
+- The 6 months can’t be stretched, and a Capital Gains Account Scheme deposit doesn’t help here.
+- Sell, pledge or borrow against the bonds within 5 years and the gain is taxed in that year.
+- Only gains from land or buildings qualify.
+
+Page: https://manishpolidas.github.io/taxbachat/section-54ec-bonds/. Tax year 2026-27, updated 7 December 2026. Information, not advice.

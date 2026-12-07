@@ -1,0 +1,29 @@
+# Revise your 2025-26 return by 31 March
+
+Spotted a mistake or a missed deduction in your 2025-26 return? You can file a revised return until 31 March 2027, three months longer than before.
+
+- Worth: Depends on your numbers.
+- Deadline: 31 March 2027, the last day of tax year 2026-27. What you pay or invest after it counts for next year.
+- Regime: Works in both regimes.
+- Kind: Timing. Done by: You.
+- For: Salaried people, the self-employed and business owners, investors and senior citizens.
+- Law: Under the Income-tax Act, 1961 it was section 139(5). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 263.
+- Check it at: Income-tax e-filing portal, https://www.incometax.gov.in/iec/foportal/
+- Changed for 2026-27: Open until 31 March 2027, up from 31 December.
+
+## How to do it
+
+1. **Find what was wrong**: Compare your return with AIS and Form 26AS, and look for missed deductions or income.
+2. **File the revised return**: Choose a revised return and give the acknowledgement number and date of the original.
+3. **Verify it**: E-verify within 30 days. The revised return replaces the original.
+
+## What you need
+
+- The acknowledgement number of your original return
+
+## Watch out for
+
+- A fee may apply for revising after 31 December; check the portal before you file.
+- A late return can be revised too, within the same time.
+
+Page: https://manishpolidas.github.io/taxbachat/revised-return-2025-26/. Tax year 2026-27, updated 7 December 2026. Information, not advice.

@@ -1,0 +1,28 @@
+# EPF and voluntary PF (VPF)
+
+Your 12% EPF contribution and any voluntary extra (VPF) count for 80C in the old regime, and the interest is tax-free in both regimes on contributions up to ₹2.5 lakh a year.
+
+- Worth: Up to ₹46,800 a year on ₹1,50,000 under 80C, in the old regime, at the 30% slab plus 4% cess.
+- Deadline: 31 March 2027, the last day of tax year 2026-27. What you pay or invest after it counts for next year.
+- Regime: Works in both regimes.
+- Kind: Tax-free later. Done by: Your employer.
+- For: Salaried people and government employees.
+- Law: Under the Income-tax Act, 1961 it was sections 80C and 10(12). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 123.
+- Check it at: EPFO, https://www.epfindia.gov.in/
+
+## How to do it
+
+1. **Raise VPF through payroll**: Ask HR to deduct more than 12% of basic pay and DA. The extra earns the same interest as EPF.
+2. **Keep your own contributions within ₹2.5 lakh**: Interest on your EPF and VPF contributions above ₹2.5 lakh a year (₹5 lakh if your employer puts nothing in) is taxable.
+3. **Stay five years**: Withdrawals are tax-free after five years of continuous service, counting jobs you moved the account across.
+
+## What you need
+
+- Your UAN and the EPF passbook
+
+## Watch out for
+
+- The 80C part is old regime only.
+- You can’t take money out freely while you work; only set advances are allowed.
+
+Page: https://manishpolidas.github.io/taxbachat/epf-and-vpf/. Tax year 2026-27, updated 7 December 2026. Information, not advice.

@@ -1,0 +1,28 @@
+# ULIP maturity, tax-free under ₹2.5 lakh of premium
+
+Maturity money from a ULIP issued from 1 February 2021 is tax-free if your yearly ULIP premiums total ₹2.5 lakh or less and stay within 10% of the sum assured; larger ones are taxed as capital gains.
+
+- Worth: Depends on your numbers.
+- Deadline: None of its own. You claim it in your return for 2026-27, due 31 July 2027 for most salaried people.
+- Regime: Works in both regimes.
+- Kind: Tax-free later. Done by: You.
+- For: Investors.
+- Law: Under the Income-tax Act, 1961 it was section 10(10D). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here.
+- Check it at: IRDAI, https://irdai.gov.in/
+
+## How to do it
+
+1. **Add up your ULIP premiums**: The total yearly premium across all ULIPs issued from 1 February 2021.
+2. **Keep it at ₹2.5 lakh or less**: And each policy’s premium within 10% of its sum assured.
+3. **Know what happens above the line**: Maturity of a ULIP over the limit is a capital gain, taxed like an equity fund if it invests mainly in shares.
+
+## What you need
+
+- Policy documents showing premium and sum assured
+
+## Watch out for
+
+- The death benefit is always tax-free.
+- Stop paying within 5 years and the 80C deductions you took on it are added back to your income.
+
+Page: https://manishpolidas.github.io/taxbachat/ulip-maturity/. Tax year 2026-27, updated 7 December 2026. Information, not advice.

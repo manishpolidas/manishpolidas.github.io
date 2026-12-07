@@ -1,0 +1,1322 @@
+#!/usr/bin/env python3
+"""Build the TaxBachat site into the folder above this one (served at /taxbachat/).
+
+    python3 build.py
+
+Reads config.py and data/*.py, writes every HTML page, the Markdown and JSON
+files for agents, and copies static/ into assets/. Everything in taxbachat/
+except _src/ is generated, so edit the data or this file, never the output.
+"""
+import hashlib
+import html
+import importlib
+import json
+import math
+import re
+import shutil
+import sys
+from pathlib import Path
+from urllib.parse import quote
+
+HERE = Path(__file__).resolve().parent
+OUT = HERE.parent
+sys.path.insert(0, str(HERE))
+import config as C  # noqa: E402
+from validate import BREAK_MODULES  # noqa: E402
+
+RESERVED = {"all", "deadlines", "topics", "for", "states", "my-list", "agent", "old-vs-new",
+            "sections", "new-for-2026-27", "about", "assets"}
+REPO_ISSUES = "https://github.com/manishpolidas/manishpolidas.github.io/issues/new"
+
+
+def E(s):
+    return html.escape(str(s), quote=True)
+
+
+# ---------------------------------------------------------------- numbers
+
+def ind(n):
+    """Indian digit grouping: 1,50,000."""
+    n = int(round(n))
+    s = str(abs(n))
+    if len(s) > 3:
+        s = re.sub(r"(\d)(?=(\d\d)+$)", r"\1,", s[:-3]) + "," + s[-3:]
+    return ("-" if n < 0 else "") + s
+
+
+def inr(n, long=False):
+    if not long and n >= 1e7:
+        return f"₹{round(n / 1e7, 2):g} crore"
+    return "₹" + ind(n)
+
+
+def lakh(n):
+    if n >= 1e7:
+        return f"₹{n / 1e7:g} crore"
+    return f"₹{n / 1e5:g} lakh"
+
+
+LO, HI = math.log10(300), math.log10(3e7)
+
+
+def pos(v):
+    return (math.log10(max(300, min(3e7, v))) - LO) / (HI - LO)
+
+
+def natural(s):
+    return [(0, int(t), "") if t.isdigit() else (1, 0, t.lower()) for t in re.split(r"(\d+)", s or "~") if t]
+
+
+# ---------------------------------------------------------------- tax, as calc.js works it
+
+NEW_SLABS = [(4e5, 0), (8e5, .05), (12e5, .1), (16e5, .15), (20e5, .2), (24e5, .25), (math.inf, .3)]
+
+
+def old_slabs(age):
+    if age >= 80:
+        return [(5e5, 0), (10e5, .2), (math.inf, .3)]
+    return [(3e5 if age >= 60 else 2.5e5, 0), (5e5, .05), (10e5, .2), (math.inf, .3)]
+
+
+def slab_tax(inc, slabs):
+    tax, prev = 0, 0
+    for top, r in slabs:
+        if inc > prev:
+            tax += (min(inc, top) - prev) * r
+        prev = top
+    return tax
+
+
+def base_tax(inc, regime, age=0):
+    tax = slab_tax(inc, NEW_SLABS if regime == "new" else old_slabs(age))
+    if regime == "new":
+        tax = 0 if inc <= 12e5 else min(tax, inc - 12e5)
+    elif inc <= 5e5:
+        tax = max(0, tax - 12500)
+    return tax
+
+
+def s_rate(inc, regime):
+    if inc > 5e7 and regime == "old":
+        return .37
+    if inc > 2e7:
+        return .25
+    if inc > 1e7:
+        return .15
+    if inc > 5e6:
+        return .1
+    return 0
+
+
+def total_tax(inc, regime, age=0):
+    inc = max(0, inc)
+    t = base_tax(inc, regime, age) * (1 + s_rate(inc, regime))
+    lines = [5e6, 1e7, 2e7] + ([5e7] if regime == "old" else [])
+    over = [x for x in lines if inc > x]
+    if over:
+        th = over[-1]
+        t = min(t, base_tax(th, regime, age) * (1 + s_rate(th, regime)) + (inc - th))
+    return int(t * 1.04 + 0.5)
+
+
+def breakeven(salary, age=0):
+    """New-regime tax on a salary, and the old-regime deductions beyond the
+    standard deduction at which the old regime costs no more (None: never)."""
+    new_tax = total_tax(salary - 75000, "new", age)
+    fixed = 50000
+    if total_tax(salary - fixed, "old", age) <= new_tax:
+        return new_tax, 0
+    lo, hi = 0.0, float(salary)
+    if total_tax(max(0, salary - fixed - hi), "old", age) > new_tax:
+        return new_tax, None
+    for _ in range(40):
+        mid = (lo + hi) / 2
+        if total_tax(max(0, salary - fixed - mid), "old", age) > new_tax:
+            lo = mid
+        else:
+            hi = mid
+    return new_tax, math.ceil(hi / 100 - 1e-6) * 100
+
+
+BE_SALARIES = [8e5, 10e5, 12.75e5, 15e5, 20e5, 25e5, 30e5, 50e5]
+
+
+def be_rows():
+    out = []
+    for s in BE_SALARIES:
+        t, be = breakeven(s)
+        out.append(f"<tr><td>{lakh(s)}</td><td class=\"n\">{inr(t) if t else 'Nil'}</td>"
+                   f"<td><b>{inr(be) if be else '—'}</b></td></tr>")
+    return "".join(out)
+
+
+# ---------------------------------------------------------------- data
+
+def load():
+    items = []
+    for m in BREAK_MODULES:
+        if (HERE / "data" / f"{m}.py").exists():
+            items += importlib.import_module(f"data.{m}").B
+    S = importlib.import_module("data.states").S if (HERE / "data" / "states.py").exists() else {}
+    M = importlib.import_module("data.myths").M if (HERE / "data" / "myths.py").exists() else []
+    return items, S, M
+
+
+RAW, S, MYTHS = load()
+
+
+def curly(x):
+    """Typographic apostrophes in everything a reader sees."""
+    if isinstance(x, str):
+        return re.sub(r"(?<=\w)'|'(?=\w)", "’", x)
+    if isinstance(x, list):
+        return [curly(v) for v in x]
+    if isinstance(x, tuple):
+        return tuple(curly(v) for v in x)
+    if isinstance(x, dict):
+        return {k: (v if k in ("slug", "topic", "kind", "by", "regime", "dl", "who", "src", "old", "new") else curly(v))
+                for k, v in x.items()}
+    return x
+
+
+RAW = [curly(b) for b in RAW]
+MYTHS = [curly(m) for m in MYTHS]
+S = {c: {"summary": curly(v.get("summary", "")), "rows": curly(v.get("rows", [])), "notes": curly(v.get("notes", {}))}
+     for c, v in S.items()}
+TOPIC_ORDER = {k: i for i, k in enumerate(C.TOPICS)}
+
+for i, b in enumerate(RAW):
+    assert b["slug"] not in RESERVED, f"slug {b['slug']} clashes with a page"
+    b.setdefault("lede", "")
+    b["lede"] = b["lede"] or b["line"]
+    b.setdefault("rate", C.TOP_RATE)
+    b.setdefault("newflag", False)
+    b.setdefault("changed", "")
+    b.setdefault("status", "open")
+    b["i"] = i
+    b["ended"] = b["status"] == "ended"
+    b["o"] = -3 if b["ended"] else b["upto"] or (-1 if b["kind"] == "Tax-free later" else -2)
+    b["url"] = C.BASE + b["slug"] + "/"
+    b["abs"] = C.SITE + "/" + b["slug"] + "/"
+    b["mdurl"] = C.SITE + "/" + b["slug"] + ".md"
+    b["gst"] = b["old"].startswith(("CGST", "IGST", "SGST"))
+
+# Worth most first; ties keep topic order, then file order (home.js sorts the same way).
+BR = sorted(RAW, key=lambda b: (-b["o"], TOPIC_ORDER[b["topic"]], b["i"]))
+BYSLUG = {b["slug"]: b for b in BR}
+OPEN = [b for b in BR if not b["ended"]]
+FIG = [b for b in OPEN if b["upto"]]
+for k, b in enumerate(FIG, 1):
+    b["rank"] = k
+
+
+def law_tag(b):
+    o, n = b["old"], b["new"]
+    if not o:
+        return f"Sec {n} (2025 Act)" if n else ""
+    if b["gst"] or not o[0].isdigit():
+        return o
+    o = o.replace(", omitted", "")
+    return f"Sec {o}" + ((f"; now {n}" if "," in o else f", now {n}") if n else "")
+
+
+def cap(s):
+    return s[:1].upper() + s[1:]
+
+
+def join_and(xs):
+    return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+
+
+def sec(s):
+    """'80C, 10(11)' -> 'sections 80C and 10(11)'; '17(2), Rule 3(7)' -> 'section 17(2) and Rule 3(7)'."""
+    parts = [p.strip() for p in s.split(",") if p.strip() and p.strip() != "omitted"]
+    if not parts:
+        return s
+    secs = [p for p in parts if p[0].isdigit()]
+    rest = [p.replace("Sch. ", "Schedule ") for p in parts if not p[0].isdigit()]
+    words = ([("section " if len(secs) == 1 else "sections ") + join_and(secs)] if secs else []) + rest
+    return join_and(words)
+
+
+def law_kind(b):
+    """'sec' for a section of the Income-tax Act; otherwise gst, finance, omitted or none."""
+    o = b["old"]
+    if b["gst"]:
+        return "gst"
+    if o.startswith("Finance Act"):
+        return "finance"
+    if not o and not b["new"]:
+        return "none"
+    if "omitted" in o:
+        return "omitted"
+    return "sec"
+
+
+def law_sentence(b):
+    k = law_kind(b)
+    if k == "gst":
+        return f"{b['old']}, in the GST law rather than the Income-tax Act."
+    if k == "finance":
+        return ("The Finance Act sets the old-regime slab rates each year, rather than a numbered section of the "
+                "Income-tax Act.")
+    if k == "none":
+        return "It has no section of its own in the Income-tax Act."
+    if k == "omitted":
+        return (f"The tax came from {sec(b['old'])} of the Income-tax Act, 1961, which has been omitted, "
+                f"so the Income-tax Act, 2025 does not carry it over.")
+    rules = " and its rules" if "Rule" in b["old"] else ""
+    out = f"Under the Income-tax Act, 1961{rules} it was {sec(b['old'])}." if b["old"] else ""
+    if b["new"]:
+        rules = " and its rules, which apply" if "Rule" in b["new"] else ", which applies"
+        return (out + f" Under the Income-tax Act, 2025{rules} from 1 April 2026, it is {sec(b['new'])}.").strip()
+    if b["ended"]:
+        return out
+    return out + (" The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections;"
+                  " its new number is still being checked here.")
+
+
+def rate_words(r, basis=""):
+    if r is None or "%" in basis:
+        return ""
+    slab = round(r / 1.04 * 100, 2)
+    if abs(slab - 30) < 0.01:
+        return "at the 30% slab plus 4% cess"
+    if abs(slab - round(slab, 1)) < 0.01:
+        return f"at {slab:g}% plus 4% cess"
+    return f"at {r * 100:g}%"
+
+
+def worth_line(b):
+    if not b["upto"]:
+        return ""
+    rw = rate_words(b["rate"], b["basis"])
+    return f"Up to {inr(b['upto'])} a year {b['basis']}" + (f", {rw}" if rw else "") + "."
+
+
+def dl_answer(b):
+    d = b["dl"]
+    D = C.DEADLINES.get(d)
+    if not d:
+        return "None of its own. You claim it in your return for 2026-27, due 31 July 2027 for most salaried people."
+    if d == "itr":
+        return ("Claim it in your return for tax year 2026-27, due 31 July 2027 "
+                "(31 August 2027 with business income and no audit, 31 October 2027 with an audit).")
+    if d == "event":
+        return ("It has no calendar date: it comes with a sale, a job change or retirement. Where there is a time limit, "
+                "the steps say how long you have.")
+    extra = {"mar31": ", the last day of tax year 2026-27. What you pay or invest after it counts for next year",
+             "dec15": ", the third advance tax instalment",
+             "mar15": ", the last advance tax instalment",
+             "dec31": ", the last day for a belated return for 2025-26"}.get(d, "")
+    return f"{D['long']}{extra}."
+
+
+def dl_short(b):
+    d = b["dl"]
+    if not d:
+        return "Any time"
+    D = C.DEADLINES[d]
+    return D["label"] if d == "event" else "By " + D["label"]
+
+
+def who_sentence(b):
+    ps = [C.WHO[w][2] for w in b["who"]]
+    s = ps[0] if len(ps) == 1 else ", ".join(ps[:-1]) + " and " + ps[-1]
+    return s[0].upper() + s[1:] + "."
+
+
+def answer(b):
+    if b["ended"]:
+        return "This break has ended. It is listed so you know it no longer works."
+    d = b["dl"]
+    D = C.DEADLINES.get(d)
+    if not d:
+        when = "you can act on it any time in the year"
+    elif d == "itr":
+        when = "you claim it in a return filed by " + D["long"]
+    elif d == "event":
+        when = "it comes with a sale, a job change or retirement"
+    else:
+        when = "the deadline is " + D["long"]
+    if b["upto"]:
+        worth = f"worth up to {inr(b['upto'])} a year"
+    elif b["kind"] == "Tax-free later":
+        worth = "it saves tax later rather than this year"
+    else:
+        worth = "what it is worth depends on your numbers"
+    return f"For tax year 2026-27: {worth}, and {when}."
+
+
+def related(b, n=6):
+    def score(x):
+        s = 0
+        if x["topic"] == b["topic"]:
+            s += 3
+        s += len(set(x["who"]) & set(b["who"]))
+        if b["old"] and x["old"].split(",")[0] == b["old"].split(",")[0]:
+            s += 4
+        if x["ended"]:
+            s -= 5
+        return s
+    pool = [x for x in BR if x is not b]
+    pool.sort(key=lambda x: (-score(x), -x["o"]))
+    return pool[:n]
+
+
+def amount_cell(b):
+    """The right-hand column of a list row: <span class="upto ...">."""
+    em = f"<em>{E(b['basis'])}</em>" if b["basis"] else ""
+    if b["ended"]:
+        return '<span class="upto"><b class="x">Ended</b></span>'
+    if b["upto"]:
+        return f'<span class="upto p"><b>{inr(b["upto"])}</b>{em}</span>'
+    if b["kind"] == "Tax-free later":
+        return f'<span class="upto"><b class="k">Tax-free later</b>{em}</span>'
+    return f'<span class="upto"><b class="m">Depends</b>{em}</span>'
+
+
+def short_amount(b):
+    if b["ended"]:
+        return '<span class="m">Ended</span>'
+    if b["upto"]:
+        return f"<span>{inr(b['upto'])}</span>"
+    return f'<span class="m">{"Tax-free later" if b["kind"] == "Tax-free later" else "Depends"}</span>'
+
+
+def aliases(b):
+    bits = [b["short"], b["old"], b["new"]]
+    for part in re.split(r",\s*", b["old"]):
+        if part and part[0].isdigit():
+            bits += ["section " + part, "sec " + part, "u/s " + part]
+    for part in re.split(r",\s*", b["new"]):
+        if part and part[0].isdigit():
+            bits.append("section " + part)
+    return " ".join(x for x in bits if x)
+
+
+def regime_tag(b):
+    return f'<span class="rg {b["regime"]}">{C.REGIMES[b["regime"]][0]}</span>'
+
+
+def row(b):
+    d = {
+        "slug": b["slug"], "c": b["topic"], "f": " ".join(b["who"]), "k": b["kind"], "h": b["by"],
+        "r": b["regime"], "d": b["dl"], "b": b["upto"], "l": b["old"], "x": aliases(b),
+    }
+    attrs = " ".join(f'data-{k}="{E(v)}"' for k, v in d.items())
+    if b["newflag"]:
+        attrs += " data-n"
+    if b["ended"]:
+        attrs += ' data-s="ended"'
+    gauge = (f'<span class="g"><i style="--p:{pos(b["upto"]) * 100:.1f}%"></i></span>' if b["upto"]
+             else '<span class="g d"></span>')
+    tags = [f"<span>{C.KIND_TAG[b['kind']]}</span>", f"<span>{C.BY[b['by']][1]}</span>", regime_tag(b)]
+    if b["dl"] and not b["ended"]:
+        tags.append(f'<span class="dl">{E(dl_short(b))}</span>')
+    if b["newflag"]:
+        tags.append('<span class="new">Changed for 2026-27</span>')
+    lt = law_tag(b)
+    if lt:
+        tags.append(f'<span class="lw">{E(lt)}</span>')
+    cls = "it ended" if b["ended"] else "it"
+    return (f'<div class="ir"><a class="{cls}" href="{b["url"]}" {attrs}>{gauge}<span>'
+            f'<span class="nm">{E(b["name"])}</span><span class="ds">{E(b["line"])}</span>'
+            f'<span class="tags">{"".join(tags)}</span></span>{amount_cell(b)}</a>'
+            f'<button class="sv" data-s="{b["slug"]}">Save</button></div>')
+
+
+def hl(items, sub=None):
+    """A plain linked list of breaks: name, a line, and what it's worth."""
+    out = []
+    for b in items:
+        line = sub(b) if sub else b["line"]
+        cls = ' class="ended"' if b["ended"] else ""
+        out.append(f'<a href="{b["url"]}"{cls}><b>{E(b["name"])}</b><i>{E(line)}</i>{short_amount(b)}</a>')
+    return f'<div class="hl">{"".join(out)}</div>'
+
+
+def by_regime(items, sub=None):
+    groups = [("both", "Works in both regimes"), ("new", "New regime only"), ("old", "Old regime only")]
+    out = []
+    for key, title in groups:
+        g = [b for b in items if b["regime"] == key]
+        if g:
+            out.append(f'<section class="sp"><h2>{title}</h2>{hl(g, sub)}</section>')
+    return "".join(out)
+
+
+# ---------------------------------------------------------------- assets and page shell
+
+ASSETS = {}
+
+
+def copy_assets():
+    dst = OUT / "assets"
+    dst.mkdir(parents=True, exist_ok=True)
+    for f in (HERE / "static").iterdir():
+        if f.is_file():
+            shutil.copy2(f, dst / f.name)
+            ASSETS[f.name] = f"{C.BASE}assets/{f.name}?v={hashlib.md5(f.read_bytes()).hexdigest()[:8]}"
+    (dst / "fonts").mkdir(exist_ok=True)
+    for f in (HERE / "static" / "fonts").iterdir():
+        shutil.copy2(f, dst / "fonts" / f.name)
+    (dst / "favicon.svg").write_text(FAVICON)
+    ASSETS["favicon.svg"] = f"{C.BASE}assets/favicon.svg?v={hashlib.md5(FAVICON.encode()).hexdigest()[:8]}"
+
+
+MARK = ('<rect width="26" height="26" rx="5" fill="#000"/>'
+        '<path d="M6.5 6.5h9.5M6.5 10.5h9.5M9.3 6.5c4.7 0 4.7 8 0 8H7l6.6 6" fill="none" stroke="#fff" '
+        'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
+        '<path d="M19.6 11.5v8M17 17.4l2.6 2.6 2.6-2.6" fill="none" stroke="#FF4A00" stroke-width="2" '
+        'stroke-linecap="round" stroke-linejoin="round"/>')
+LOGO = f'<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">{MARK}</svg>'
+FAVICON = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 26">{MARK}</svg>'
+WA = ('<svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 '
+      '10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8'
+      '-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6'
+      '-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8'
+      '-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>')
+X_MARK = ('<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" '
+          'stroke="#000" stroke-width="1.4"/><path d="M6.5 6.5l7 7M13.5 6.5l-7 7" stroke="#000" stroke-width="1.4"/></svg>')
+
+
+def header():
+    nav = [
+        (C.BASE, "All breaks", ""), (C.BASE + "all/", "A to Z", ""),
+        (C.BASE + "old-vs-new/", "Old vs new", ""),
+        (C.BASE + "deadlines/31-march/", "31 March", "hide"), (C.BASE + "agent/", "For your agent", "hide"),
+    ]
+    links = "".join(f'<a{f" class={chr(34)}{c}{chr(34)}" if c else ""} href="{h}">{t}</a>' for h, t, c in nav)
+    return (f'<div class="w"><div class="bar"><a class="logo" href="{C.BASE}">{LOGO}{C.SITE_NAME}</a>'
+            f'<nav class="links" aria-label="Site">{links}'
+            f'<a class="mine" id="mine" href="{C.BASE}my-list/" hidden>My list<b></b></a></nav></div></div>')
+
+
+def footer():
+    used_t = {b["topic"] for b in BR}
+    used_w = {w for b in BR for w in b["who"]}
+    topics = "".join(f'<a href="{C.BASE}topics/{v[1]}/">{E(v[0])}</a>' for k, v in C.TOPICS.items() if k in used_t)
+    who = "".join(f'<a href="{C.BASE}for/{v[1]}/">{E(v[0])}</a>' for k, v in C.WHO.items() if k in used_w)
+    dls = "".join(f'<a href="{C.BASE}deadlines/{d["slug"]}/">{E(d["long"] if d["iso"] else d["label"])}</a>'
+                  for d in C.DEADLINES.values())
+    every = [
+        ("all/", f"All {len(BR)} breaks, A to Z"), ("", "The list, with filters"),
+        ("old-vs-new/", "Old vs new regime calculator"), ("sections/", "Old to new section finder"),
+        ("new-for-2026-27/", "What changed for 2026-27"), ("states/", "Tax breaks by state"),
+        ("my-list/", "My list"), ("agent/", "For your agent"), ("about/", "How we check"),
+        ("breaks.json", "The data (JSON)"), ("llms.txt", "llms.txt"),
+    ]
+    ev = "".join(f'<a href="{C.BASE}{h}">{E(t)}</a>' for h, t in every)
+    return (f'<footer><div class="w"><nav class="sitemap" aria-label="Every page">'
+            f'<div><h2>Topics</h2>{topics}</div><div><h2>Who it’s for</h2>{who}</div>'
+            f'<div><h2>Deadlines</h2>{dls}</div><div><h2>Every page</h2>{ev}</div></nav>'
+            f'<p>Information, not advice. Figures are for tax year {C.TAX_YEAR} under the Income-tax Act, 2025 and the '
+            f'Income-tax Rules, 2026, updated {C.UPDATED_WORDS}. Check with a chartered accountant before you act. '
+            f'Not affiliated with the Income Tax Department or any government body.</p></div></footer>')
+
+
+def page(rel, title, desc, body, scripts=(), ld=None):
+    url = C.SITE + "/" + rel
+    pre = "".join(f'<link rel="preload" href="{C.BASE}assets/fonts/{f}" as="font" type="font/woff2" crossorigin>'
+                  for f in ("barlow-latin-400-normal.woff2", "barlow-latin-600-normal.woff2"))
+    js = "".join(f'<script src="{ASSETS[s]}" defer></script>' for s in ("site.js",) + tuple(scripts))
+    ldj = (f'<script type="application/ld+json">{jdump(ld)}</script>' if ld else "")
+    doc = (
+        f'<!DOCTYPE html><html lang="en-IN" data-base="{C.BASE}" data-site="{C.SITE}"><head><meta charset="utf-8">'
+        f'<meta name="viewport" content="width=device-width,initial-scale=1">'
+        f'<title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{E(url)}">'
+        f'<meta property="og:type" content="website"><meta property="og:site_name" content="{C.SITE_NAME}">'
+        f'<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">'
+        f'<meta property="og:url" content="{E(url)}"><meta property="og:locale" content="en_IN">'
+        f'<meta name="twitter:card" content="summary"><meta name="theme-color" content="#E4E6E9">'
+        f'<link rel="icon" href="{ASSETS["favicon.svg"]}" type="image/svg+xml">{pre}'
+        f'<link rel="stylesheet" href="{ASSETS["site.css"]}">{ldj}</head>'
+        f'<body>{header()}{body}{footer()}{js}</body></html>\n'
+    )
+    write(rel + ("index.html" if rel == "" or rel.endswith("/") else ""), doc)
+    SITEMAP.append(url)
+
+
+SITEMAP = []
+
+
+def write(rel, text):
+    p = OUT / rel
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(text, encoding="utf-8")
+
+
+def jdump(o):
+    return json.dumps(o, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+
+def nw(text):
+    """Escape a heading and keep its last two words on one line."""
+    t = E(text)
+    i = t.rfind(" ")
+    return t if i < 0 or len(t) - i > 12 else t[:i] + "&nbsp;" + t[i + 1:]
+
+
+def crumb(*parts):
+    bits = [f'<a href="{C.BASE}">{C.SITE_NAME}</a>']
+    for href, label in parts:
+        bits.append("<span>/</span>")
+        bits.append(f'<a href="{href}">{E(label)}</a>' if href else f"<span>{E(label)}</span>")
+    return f'<nav class="crumb" aria-label="Breadcrumb">{"".join(bits)}</nav>'
+
+
+def ask_links(prompt):
+    return (f'<a class="btn ghost small" target="_blank" rel="noopener" href="https://claude.ai/new?q={quote(prompt)}">Open in Claude</a>'
+            f'<a class="btn ghost small" target="_blank" rel="noopener" href="https://chatgpt.com/?q={quote(prompt)}">Open in ChatGPT</a>')
+
+
+# ---------------------------------------------------------------- prompts and Markdown
+
+def home_prompt():
+    return (f"Read {C.SITE}/breaks.md, the list of every income-tax break in India for tax year 2026-27. "
+            "I'll attach last year's ITR, my Form 16 (now Form 130) and my AIS; if they aren't attached, ask me for them, "
+            "or for the figures you need, before you start. First tell me whether the old or the new regime is cheaper for me. "
+            "Then tell me which breaks apply to me, what each is worth on my numbers and which I have to act on by 31 March. "
+            "For each one that fits, open its page (the .md link on its line) and use its steps, what you need and what to watch "
+            "out for to tell me exactly what to do and by when. Never count two that share a limit twice (80C's ₹1.5 lakh covers "
+            "many), and say what you would need to know to be sure.")
+
+
+def do_prompt(b):
+    return (f"Help me use this tax break for tax year 2026-27 in India: {b['name']}. Its rules are at {b['mdurl']}. "
+            "I'll attach last year's ITR, my Form 16 (now Form 130) and my AIS; if they aren't attached, ask me for the figures "
+            "you need. Tell me whether it applies to me and in which regime, and what it's worth on my numbers. Then take me "
+            "through each step, write anything I need to send to my employer, bank or CA, and tell me what to keep as proof. "
+            "Say what you would need to know to be sure.")
+
+
+def md_line(b):
+    worth = f" Up to {inr(b['upto'])} a year {b['basis']}." if b["upto"] else ""
+    dl = (" Timing: at a sale, a job change or retirement." if b["dl"] == "event"
+          else f" Deadline: {C.DEADLINES[b['dl']]['label']}." if b["dl"] else "")
+    ended = " (Ended.)" if b["ended"] else ""
+    return (f"- **{b['name']}** ({law_tag(b) or 'see page'}; {C.REGIMES[b['regime']][0]}): {b['line']}{worth}{dl}{ended} "
+            f"{b['mdurl']}")
+
+
+def break_md(b):
+    L = [f"# {b['name']}", "", b["lede"], ""]
+    L.append(f"- Worth: {worth_line(b) or ('Depends on your numbers' + (', ' + b['basis'] if b['basis'] else '') + '.')}")
+    L.append(f"- Deadline: {dl_answer(b)}")
+    L.append(f"- Regime: {C.REGIMES[b['regime']][1]}.")
+    L.append(f"- Kind: {C.KIND_TAG[b['kind']]}. Done by: {C.BY[b['by']][0]}.")
+    L.append(f"- For: {who_sentence(b)}")
+    L.append(f"- Law: {law_sentence(b)}")
+    name, url = C.SOURCES[b["src"]]
+    L.append(f"- Check it at: {name}, {url}")
+    if b["newflag"]:
+        L.append(f"- Changed for 2026-27: {b['changed']}")
+    if b["ended"]:
+        L.append("- Status: ended.")
+    L += ["", "## How to do it", ""]
+    L += [f"{i}. **{t}**: {d}" for i, (t, d) in enumerate(b["steps"], 1)]
+    L += ["", "## What you need", ""] + [f"- {x}" for x in b["need"]]
+    L += ["", "## Watch out for", ""] + [f"- {x}" for x in b["watch"]]
+    L += ["", f"Page: {b['abs']}. Tax year 2026-27, updated {C.UPDATED_WORDS}. Information, not advice."]
+    return "\n".join(L) + "\n"
+
+
+# ---------------------------------------------------------------- home page
+
+def state_payload():
+    out = {}
+    for code, name in C.STATES.items():
+        st = S.get(code, {})
+        out[code] = {
+            "n": name, "slug": state_slug(name),
+            "rows": [{"name": r["name"], "line": r["line"], "kind": r["kind"], "dl": r.get("dl", "")}
+                     for r in st.get("rows", [])],
+            "notes": {k: v for k, v in st.get("notes", {}).items() if k in BYSLUG},
+        }
+    return out
+
+
+def state_slug(name):
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+
+
+def build_home():
+    n_open = len(OPEN)
+    counts = {k: sum(1 for b in OPEN if b["dl"] == k) for k in C.DEADLINES}
+    changed = sum(1 for b in OPEN if b["newflag"])
+    pts = [[b["slug"], b["short"], b["upto"]] for b in FIG]
+    pick = next((s for s in ("section-80c", "80c", "80c-deductions", "ppf", "employer-nps-contribution") if s in BYSLUG
+                 and BYSLUG[s]["upto"]), pts[len(pts) // 3][0] if pts else "")
+    data = {"pts": pts, "pick": pick, "states": state_payload(),
+            "deadlines": {k: v["label"] for k, v in C.DEADLINES.items()}}
+
+    rail = [f'<button class="today" data-when=""><em>Today</em><b>{n_open}</b><span>open breaks</span></button>']
+    for k, d in C.DEADLINES.items():
+        days = f'<i data-days="{d["iso"]}"></i>' if d["iso"] and k != "itr" else ""
+        rail.append(f'<button data-when="{k}" aria-pressed="false"><em>{E(d["label"])}</em><b>{counts[k]}</b>'
+                    f'<span>{E(d["rail"])}{days}</span></button>')
+
+    states = "".join(f'<option value="{c}">{E(n)}</option>' for c, n in sorted(C.STATES.items(), key=lambda x: x[1]))
+    used_w = {w for b in OPEN for w in b["who"]}
+    keys = "".join(f'<button class="key" data-who="{k}" aria-pressed="false"><i></i>{E(v[0])}</button>'
+                   for k, v in C.WHO.items() if k in used_w)
+
+    def grp(title, f, opts):
+        bs = "".join(f'<button class="opt{" on" if not v else ""}" data-f="{f}" data-v="{v}">{E(lbl)}</button>'
+                     for v, lbl in opts)
+        return f'<div class="grp"><b>{title}</b><div>{bs}</div></div>'
+    panel = (
+        grp("Kind", "k", [("", "Any")] + list(C.KINDS.items()))
+        + grp("Done by", "h", [("", "Any"), ("Y", "You"), ("E", "Employer"), ("C", "CA"), ("L", "Lawyer")])
+        + grp("When", "w", [("", "Any")] + [(k, ("By " + d["label"]) if d["iso"] else d["label"])
+                                          for k, d in C.DEADLINES.items()] + [("any", "Any time")])
+        + grp("Worth up to", "v", [("", "Any"), ("big", "₹1 lakh+"), ("mid", "₹10,000 to ₹1 lakh"),
+                                   ("small", "Under ₹10,000"), ("dep", "Depends")])
+        + '<div class="grp"><b>Show</b><div><button class="tog" data-t="n" aria-pressed="false"><s></s>Changed for 2026-27</button>'
+          '<button class="tog" data-t="o" aria-pressed="false"><s></s>Hide ended</button></div></div>'
+    )
+    tcount = {k: sum(1 for b in OPEN if b["topic"] == k) for k in C.TOPICS}
+    topics = f'<button class="on" data-cat="all">All<sup>{n_open}</sup></button>' + "".join(
+        f'<button data-cat="{k}">{E(v[0])}<sup>{tcount[k]}</sup></button>' for k, v in C.TOPICS.items() if tcount[k])
+
+    myths = ""
+    if MYTHS:
+        def my(m):
+            src = f"<i>{E(m['law'])}</i>"
+            return f'<div class="my">{X_MARK}<div><b>{E(m["claim"])}</b><span>{E(m["truth"])}</span>{src}</div></div>'
+        first, rest = MYTHS[:6], MYTHS[6:]
+        more = f'<details><summary>Show all {len(MYTHS)}</summary>{"".join(my(m) for m in rest)}</details>' if rest else ""
+        myths = (f'<section class="myths" id="myths"><div class="sec"><h2>Sold as tax-saving, but it doesn’t work</h2>'
+                 f'<span>{len(MYTHS)} claims</span></div><p class="sub">What gets pitched on WhatsApp, Instagram and by '
+                 f'agents, and what the law actually says.</p><div class="plate sheet">{"".join(my(m) for m in first)}'
+                 f'{more}</div></section>')
+
+    faq = [
+        ("What counts as a tax break?",
+         "Anything a person or a small business in India can choose that lowers income tax, delays it, or avoids interest and "
+         "penalties: a deduction, tax-free income, a rebate, a lower rate, or a deadline that matters. A few GST choices for "
+         "freelancers and small businesses are here too."),
+        ("Old regime or new: which does this cover?",
+         "Both. Every row says whether it works in the new regime, the default, or only in the old one. Most deductions need "
+         "the old regime. The calculator shows which regime is cheaper on your salary."),
+        ("What does “up to” mean?",
+         "The most it can save in one year at the 30% slab plus 4% cess, before surcharge, unless the row names another rate. "
+         "The line under the figure says what it is worked on."),
+        ("Why no total?",
+         "Many share a limit or rule each other out. 80C alone covers PPF, ELSS, EPF, life cover, tuition and home-loan "
+         "principal under one ₹1.5 lakh cap, so adding them up would be false. Your own total needs your return."),
+        ("Why does each break show two section numbers?",
+         "The Income-tax Act, 2025 replaced the 1961 Act from 1 April 2026 and renumbered almost everything. Rows show the "
+         "old number everyone knows and the new one where it has been checked. Search works with either, and the section "
+         "finder maps them."),
+        ("Do I need an account?",
+         "No. Everything is free to read. Your list stays in this browser; My list gives you a link to open it on your phone "
+         "or to send to family or your CA, and you can share it on WhatsApp."),
+        ("Who checks it?",
+         "Every row names its section and an official place to check it. It is information, not advice: for your own "
+         "return, ask a chartered accountant."),
+    ]
+    faq_html = "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in faq)
+
+    prompt = home_prompt()
+    body = (
+        f'<main><div class="w"><section class="hero"><h1>Every tax break in the Act.</h1>'
+        f'<p class="lede">All {n_open} ways to pay less income tax in India for tax year {C.TAX_YEAR}, each with what it can '
+        f'save, its deadline, whether it works in the new regime and the law it comes from. Pick your state for its own. '
+        f'{counts["mar31"]} have to be done by 31 March.</p>'
+        f'<div class="plate scale"><header><b>What each can save in a year, at the 30% slab plus cess</b>'
+        f'<span id="rcount">{len(FIG)} breaks with a figure.</span></header>'
+        f'<div class="ruler"><svg id="rsvg" role="img" aria-label="Every break with a figure, on one rupee scale"></svg></div></div>'
+        f'<div class="rail" role="group" aria-label="Deadlines">{"".join(rail)}</div></section></div>'
+        f'<div class="stick"><div class="fx" id="fx"><div class="w"><div class="row">'
+        f'<label class="q"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
+        f'aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>'
+        f'<input id="q" type="search" placeholder="Search: 80C, HRA, NPS, section 54, ELSS" aria-label="Search the breaks"></label>'
+        f'<select id="rg" aria-label="Your regime"><option value="">Any regime</option>'
+        f'<option value="new">New regime</option><option value="old">Old regime</option></select>'
+        f'<select id="st" aria-label="Your state"><option value="">All India</option>{states}</select>'
+        f'<select id="sort" aria-label="Sort"><option value="worth">Worth most first</option>'
+        f'<option value="soon">Soonest deadline</option><option value="az">A to Z</option>'
+        f'<option value="sec">By section</option></select>'
+        f'<button class="more" id="more" aria-expanded="false">More filters <b id="nf"></b></button></div></div></div>'
+        f'<div class="w" id="list"><div class="who"><b>Who you are</b>{keys}</div>'
+        f'<div class="panel" id="panel">{panel}</div><div class="topics" id="topics">{topics}</div>'
+        f'<div class="res" id="res"><span id="rtext"><b>{n_open}</b> of {n_open} breaks, worth most first.</span>'
+        f'<span class="acts"><button class="lnk" id="clear" hidden>Clear filters</button>'
+        f'<button class="lnk" data-copy="list">Copy this list for my agent</button></span></div>'
+        f'<div class="plate sheet" id="rows"><div id="stsec" hidden></div><div class="head"><span>On the scale</span>'
+        f'<span>Break</span><span>Up to, a year</span></div><div id="fed">{"".join(row(b) for b in BR)}</div></div>'
+        f'<p class="none" id="nothing" hidden>Nothing matches. Try fewer filters, a section like 80C, or a plainer word.</p>'
+        f'<p class="tags" style="margin-top:16px">Figures are for tax year {C.TAX_YEAR} under the Income-tax Act, 2025, at the '
+        f'30% slab plus 4% cess unless the row says otherwise, before surcharge. Information, not advice.</p></div></div>'
+        f'<div class="w"><section class="vs" id="regime"><div class="sec"><h2>Old regime or new?</h2>'
+        f'<span><a href="{C.BASE}old-vs-new/">Work it out on your salary</a></span></div><div class="grid"><div>'
+        f'<p class="sub">The new regime is the default, with lower rates and no tax up to ₹12 lakh of taxable income. Most '
+        f'deductions on this list only work in the old regime, so the old one wins only once your deductions pass a '
+        f'break-even point, and that point moves with your salary.</p>'
+        f'<p class="sub">Salaried people choose each year, in the return. With business income you get to leave the new '
+        f'regime once and come back once, so choose with care.</p>'
+        f'<div class="acts2"><a class="btn" href="{C.BASE}old-vs-new/">Compare on my salary</a></div></div>'
+        f'<table class="be"><thead><tr><th>Salary</th><th>Tax, new regime</th><th>Old regime wins once deductions pass</th>'
+        f'</tr></thead><tbody>{be_rows()}</tbody></table></div>'
+        f'<p class="small">Salary for one person under 60, with the standard deduction in each regime; deductions are those '
+        f'beyond it, such as 80C, 80D, NPS, HRA and home-loan interest. Includes 4% cess.</p></section>{myths}</div>'
+        f'<section class="band dark" id="agent" style="margin-top:56px"><div class="w"><h2 class="big">Hand it to your agent</h2>'
+        f'<p class="muted" style="max-width:640px;margin:0;font-size:18px">Paste this into Claude, ChatGPT or whatever you use, '
+        f'with last year’s ITR attached. The filters you picked above come with it.</p>'
+        f'<div class="code" id="promptBox" style="max-width:760px;margin-top:24px">{E(prompt)}</div>'
+        f'<div class="acts2" style="margin-top:14px"><button class="btn" data-copy="prompt">Copy the prompt</button>'
+        f'<a class="btn ghost" id="openC" target="_blank" rel="noopener" href="https://claude.ai/new?q={quote(prompt)}">Open in Claude</a>'
+        f'<a class="btn ghost" id="openG" target="_blank" rel="noopener" href="https://chatgpt.com/?q={quote(prompt)}">Open in ChatGPT</a>'
+        f'<button class="btn ghost" data-copy="list">Copy this list as Markdown</button></div>'
+        f'<p class="muted" style="margin:12px 0 0;font-size:14.5px">Claude opens with the prompt filled in; ChatGPT sends it, then '
+        f'asks for your documents. Each break that fits comes with its steps.</p>'
+        f'<p class="muted" style="margin:18px 0 0">The whole list as Markdown and JSON, for an agent that reads links: '
+        f'<a href="{C.BASE}agent/">every file</a>.</p></div></section>'
+        f'<section class="band"><div class="w faq"><h2 class="big" style="font-size:32px">Questions</h2>{faq_html}</div></section></main>'
+        f'<script type="application/json" id="tb-data">{jdump(data)}</script>'
+    )
+    ld = {"@context": "https://schema.org", "@type": "WebSite", "name": C.SITE_NAME, "url": C.SITE + "/",
+          "description": f"Every income-tax break in India for tax year {C.TAX_YEAR}.", "inLanguage": "en-IN"}
+    page("", f"TaxBachat: every income-tax break in India, {C.TAX_YEAR}",
+         f"All {n_open} ways to pay less income tax in India for {C.TAX_YEAR}: what each saves, its deadline, old or new "
+         f"regime, and its section in the 1961 and 2025 Acts. {changed} changed this year.",
+         body, scripts=("home.js",), ld=ld)
+
+
+# ---------------------------------------------------------------- a break's own page
+
+def dial(b):
+    if b["ended"]:
+        return '<div class="dial"><small>Status</small><b class="word">Ended</b><p>It no longer works for 2026-27.</p></div>'
+    if not b["upto"]:
+        word = "Tax-free later" if b["kind"] == "Tax-free later" else "Depends"
+        sub = E(b["basis"]) if b["basis"] else "on your own numbers."
+        return f'<div class="dial"><small>Up to, a year</small><b class="word">{word}</b><p>{sub}</p></div>'
+    ticks = "".join(f"M{pos(x['upto']) * 600:.1f} 26v10" for x in FIG if x is not b)
+    x = pos(b["upto"]) * 600
+    rw = rate_words(b["rate"], b["basis"])
+    labels = "".join(f'<span style="left:{pos(v) * 100:.2f}%">{t}</span>'
+                     for v, t in ((1e3, "₹1,000"), (1e4, "₹10k"), (1e5, "₹1 lakh"), (1e6, "₹10 lakh"), (1e7, "₹1 crore")))
+    return (f'<div class="dial"><small>Up to, a year</small><b>{inr(b["upto"])}</b>'
+            f'<p>{E(b["basis"])}{", " + rw if rw else ""}, before surcharge. Number {b["rank"]} of the {len(FIG)} with a figure.</p>'
+            f'<svg viewBox="0 0 600 42" preserveAspectRatio="none" aria-hidden="true"><path d="M0 36h600" stroke="#000" '
+            f'stroke-width="1.4"/><path d="{ticks}" stroke="#585D65" stroke-width="1" opacity=".55"/>'
+            f'<path d="M{x:.1f} 6V40" stroke="#FF4A00" stroke-width="3"/><path d="M{x - 6:.1f} 0h12l-6 8z" fill="#FF4A00"/></svg>'
+            f'<div class="dl2">{labels}</div></div>')
+
+
+def facts(b):
+    src_name, src_url = C.SOURCES[b["src"]]
+    f = [("Kind", E(C.KIND_TAG[b["kind"]])), ("Done by", E(C.BY[b["by"]][0])),
+         ("Deadline", E(dl_short(b) if b["dl"] else "None of its own")), ("Regime", E(C.REGIMES[b["regime"]][1])),
+         ("For", E(", ".join(C.WHO[w][0] for w in b["who"])))]
+    k = law_kind(b)
+    if k == "gst":
+        f.append(("The law", E(b["old"])))
+    elif k == "finance":
+        f.append(("The law", "Slab rates in the Finance Act"))
+    elif k == "none":
+        f.append(("The law", "No section of its own"))
+    else:
+        f.append(("Income-tax Act, 1961", E(cap(sec(b["old"])) + (", now omitted" if k == "omitted" else ""))
+                  if b["old"] else "—"))
+        f.append(("Income-tax Act, 2025", E(cap(sec(b["new"]))) if b["new"]
+                  else "Not carried over" if k == "omitted" else "—" if b["ended"] else "Being checked"))
+    f.append(("Check it at", f'<a href="{E(src_url)}" rel="noopener">{E(src_name)}</a>'))
+    if len(f) % 2:
+        f.append(("Updated", E(C.UPDATED_WORDS)))
+    return '<div class="facts">' + "".join(f"<div><h2>{k}</h2><p>{v}</p></div>" for k, v in f) + "</div>"
+
+
+def ask_box(b):
+    if b["by"] == "E":
+        qs = [("Is it in our salary structure, and can I opt in?", "Some perks need the company to offer them first."),
+              ("When is the proof window, and what proof do you need?", "Usually January to March; miss it and you claim it in your return instead."),
+              ("Will it show on my Form 130?", "That is the old Form 16; your return should match it.")]
+        title, intro = "Asking HR or payroll?", "Three questions to ask before the year ends:"
+    elif b["by"] in ("C", "L"):
+        qs = [("What is the fee, all in, in rupees?", "For this and for filing your return, with GST on the fee."),
+              ("What do you need from me, and by when?", "So nothing is late for the deadline above."),
+              ("Who answers if a notice comes?", "Ask whether replying to an income-tax notice is included, and what it costs if not.")]
+        who = "a CA" if b["by"] == "C" else "a lawyer"
+        title, intro = f"Doing it with {who}?", "Three questions to ask anyone you talk to:"
+    else:
+        return ""
+    lis = "".join(f"<li><b>{E(q)}</b><span>{E(a)}</span></li>" for q, a in qs)
+    extra = ('<p class="small">You can check that a CA is a member on the ICAI website, icai.org.</p>'
+             if b["by"] == "C" else "")
+    return (f'<details class="find" id="find"><summary>{title}</summary><div class="fb"><p>{intro}</p>'
+            f'<ol class="ask">{lis}</ol>{extra}</div></details>')
+
+
+def build_break(b):
+    flags = []
+    if b["ended"]:
+        flags.append('<span class="flag">Ended</span>')
+    if b["newflag"]:
+        flags.append('<span class="flag hot">Changed for 2026-27</span>')
+    flags.append({"both": '<span class="flag both">Works in both regimes</span>',
+                  "old": '<span class="flag old">Old regime only</span>',
+                  "new": '<span class="flag">New regime only</span>'}[b["regime"]])
+    nx = f'<p class="nx"><b>Changed for 2026-27.</b> {E(b["changed"])}</p>' if b["newflag"] else ""
+    steps = "".join(f"<li><div><b>{E(t)}</b><span>{E(d)}</span></div></li>" for t, d in b["steps"])
+    need = "".join(f"<li>{E(x)}</li>" for x in b["need"])
+    watch = "".join(f"<li>{E(x)}</li>" for x in b["watch"])
+    qas = [("How much can it save in 2026-27?",
+            (worth_line(b) + " What it saves you depends on your income and the rest of your return.") if b["upto"]
+            else "It depends on your numbers" + (f": {b['basis']}." if b["basis"] else ".")),
+           ("What is the deadline?", dl_answer(b)),
+           ("Does it work in the new regime?",
+            {"both": "Yes. It works in both the old and the new regime.",
+             "old": "No. It only works if you choose the old regime for the year.",
+             "new": "Yes, and only there: it does not apply in the old regime."}[b["regime"]])]
+    if b["newflag"]:
+        qas.append(("What changed for 2026-27?", b["changed"]))
+    qas += [("Who is it for?", who_sentence(b)), ("Who does it?", C.BY[b["by"]][2]),
+            ("Where is it in the law?", law_sentence(b))]
+    qa = "".join(f"<dt>{E(q)}</dt><dd>{E(a)}</dd>" for q, a in qas)
+    rel = "".join(f'<a href="{x["url"]}"><span>{E(x["name"])}</span>{short_amount(x)}</a>' for x in related(b))
+    tlabel, tslug = C.TOPICS[b["topic"]]
+    prompt = do_prompt(b)
+
+    keep = [f'<button class="btn ghost small" id="save" data-slug="{b["slug"]}" aria-pressed="false">Save to my list</button>']
+    D = C.DEADLINES.get(b["dl"])
+    if D and D["iso"] and not b["ended"]:
+        ev = {"slug": b["slug"], "name": b["name"], "line": b["line"], "iso": D["iso"]}
+        keep.append(f'<button class="btn ghost small" data-ics-one="{E(jdump(ev))}" data-file="{b["slug"]}.ics">'
+                    f'Add {E(D["label"])} to my calendar</button>')
+    wa = f"{b['name']}: {b['line']} {b['abs']}"
+    keep.append(f'<button class="btn ghost small" data-wa="{E(wa)}">{WA}Share on WhatsApp</button>')
+    issue = (f"{REPO_ISSUES}?title={quote('TaxBachat: ' + b['name'])}"
+             f"&body={quote('Page: ' + b['abs'] + chr(10) + chr(10) + 'What is wrong or out of date: ' + chr(10) + chr(10) + 'Where the rule says so (link): ')}")
+
+    body = (
+        f'<main class="w"><article class="bp">{crumb((C.BASE + "topics/" + tslug + "/", tlabel), (None, b["name"]))}'
+        f'<h1>{nw(b["name"])}</h1><p class="lede">{E(b["lede"])}</p><p class="answer">{E(answer(b))}</p>'
+        f'<div class="flags">{"".join(flags)}</div>'
+        f'<div class="plate datasheet">{dial(b)}{facts(b)}</div>{nx}'
+        f'<div class="cols"><div><section id="how-to-do-it"><h2>How to do it</h2><ol class="steps">{steps}</ol>{ask_box(b)}</section>'
+        f'<section id="what-you-need"><h2>What you need</h2><ul class="bullets">{need}</ul></section>'
+        f'<section id="watch-out-for"><h2>Watch out for</h2><ul class="bullets">{watch}</ul></section>'
+        f'<section id="questions"><h2>Questions</h2><dl class="qa">{qa}</dl></section>'
+        f'<section id="related"><h2>Related breaks</h2><div class="rel">{rel}</div></section></div>'
+        f'<aside class="side"><div class="doit"><h2>Have your agent do it</h2><p>Claude, ChatGPT or your own assistant checks it '
+        f'against your ITR and Form 130, takes you through each step and writes what you need to send.</p>'
+        f'<button class="btn small" data-copy-from="tb-do">Copy the prompt</button><div class="opens">{ask_links(prompt)}</div>'
+        f'<p class="small">Or <button class="lnk" data-copy-from="tb-md">copy its rules as Markdown</button>, or '
+        f'<a href="{C.BASE}{b["slug"]}.md">open them</a> for an agent that reads links.</p></div>'
+        f'<div class="keepit"><h2>Keep track of it</h2><p>Save it to a list in this browser'
+        f'{" and add its deadline to your calendar" if len(keep) > 2 else ""}. No sign-up.</p>{"".join(keep[:1])}'
+        f'<div class="opens">{"".join(keep[1:])}</div></div>'
+        f'<details class="find rep" id="report"><summary>Report a mistake</summary><div class="fb"><p>Something wrong or out of '
+        f'date? Open an issue on GitHub with what you found and a link to the rule. Issues are public.</p>'
+        f'<a class="btn ghost small" target="_blank" rel="noopener" href="{E(issue)}">Report it on GitHub</a></div></details>'
+        f'<p class="small">Updated {C.UPDATED_WORDS}. Information, not advice.</p></aside></div></article></main>'
+        f'<textarea id="tb-do" hidden>{E(prompt)}</textarea><textarea id="tb-md" hidden>{E(break_md(b))}</textarea>'
+    )
+    title = f"{b['name']}: what it saves in {C.TAX_YEAR} | {C.SITE_NAME}"
+    page(b["slug"] + "/", title, b["line"], body)
+    write(b["slug"] + ".md", break_md(b))
+
+
+# ---------------------------------------------------------------- index pages
+
+def build_all():
+    letters = {}
+    for b in sorted(BR, key=lambda b: b["name"].lower()):
+        ch = b["name"][0].upper()
+        ch = ch if ch.isalpha() else "#"
+        letters.setdefault(ch, []).append(b)
+    jump = "".join(f'<a href="#l-{"0" if k == "#" else k}">{k}</a>' for k in letters)
+    groups = "".join(f'<h2 class="letter" id="l-{"0" if k == "#" else k}">{k}</h2>{hl(v)}' for k, v in letters.items())
+    body = (f'<main class="w"><article class="bp">{crumb((None, "A to Z"))}<h1>Every break, A to Z</h1>'
+            f'<p class="lede">All {len(BR)} income-tax breaks for tax year {C.TAX_YEAR} in one list. The list on the home '
+            f'page filters them by who you are, your regime and your state.</p><nav class="jump" aria-label="Letters">{jump}</nav>'
+            f'{groups}</article></main>')
+    page("all/", f"Every income-tax break in India, A to Z ({C.TAX_YEAR}) | {C.SITE_NAME}",
+         f"All {len(BR)} income-tax breaks in India for {C.TAX_YEAR}, A to Z.", body)
+
+
+def build_deadlines():
+    for key, D in C.DEADLINES.items():
+        items = [b for b in OPEN if b["dl"] == key]
+        slugs = " ".join(b["slug"] for b in items)
+        if D["iso"]:
+            count = f'<p class="countdown"><b data-left="{D["iso"]}">{E(D["long"])}</b>, {E(D["rail"])}.</p>'
+            ev = {"slug": "deadlines/" + D["slug"], "name": D["title"], "line": f"{len(items)} tax breaks to act on.",
+                  "iso": D["iso"]}
+            cal = (f'<button class="btn ghost" data-ics-one="{E(jdump(ev))}" data-file="{D["slug"]}.ics">'
+                   f'Add {E(D["label"])} to my calendar</button>')
+            lede = f"{len(items)} tax breaks need you to act by {D['long']}."
+        else:
+            count, cal = "", ""
+            lede = (f"{len(items)} tax breaks come with a sale, a job change or retirement rather than a date. Where "
+                    f"there is a clock, such as reinvesting the gain from a house sale, each says how long you have.")
+        wa = f"{D['title']} (tax year {C.TAX_YEAR}): {C.SITE}/deadlines/{D['slug']}/"
+        acts = (f'<div class="acts2"><button class="btn" data-saveall="{slugs}">Save all {len(items)} to my list</button>{cal}'
+                f'<button class="btn ghost" data-wa="{E(wa)}">{WA}Share on WhatsApp</button></div>') if items else ""
+        groups = ""
+        for tk, (tl, _) in C.TOPICS.items():
+            g = [b for b in items if b["topic"] == tk]
+            if g:
+                groups += f'<section class="sp"><h2>{E(tl)}</h2>{hl(g)}</section>'
+        others = "".join(f'<a href="{C.BASE}deadlines/{d["slug"]}/"><b>{E(d["title"])}</b><i>{E(d["rail"].capitalize())}</i>'
+                         f'<span>{sum(1 for b in OPEN if b["dl"] == k)}</span></a>'
+                         for k, d in C.DEADLINES.items() if k != key)
+        body = (f'<main class="w"><article class="bp">{crumb((None, "Deadlines"), (None, D["long"] if D["iso"] else D["label"]))}'
+                f'<h1>{nw(D["title"])}</h1>{count}<p class="lede">{E(lede)}</p>{acts}{groups or "<p class=none>None right now.</p>"}'
+                f'<section class="sp"><h2>The other deadlines</h2><div class="hl">{others}</div></section></article></main>')
+        page(f"deadlines/{D['slug']}/", f"{D['title']} ({C.TAX_YEAR}) | {C.SITE_NAME}", lede, body)
+
+
+def build_topics():
+    for key, (label, slug) in C.TOPICS.items():
+        items = [b for b in BR if b["topic"] == key]
+        if not items:
+            continue
+        lede = f"{len(items)} income-tax breaks for tax year {C.TAX_YEAR}, worth most first, by the regime they work in."
+        body = (f'<main class="w"><article class="bp">{crumb((None, "Topics"), (None, label))}<h1>{nw(label)}</h1>'
+                f'<p class="lede">{E(lede)}</p>{by_regime(items)}</article></main>')
+        page(f"topics/{slug}/", f"{label}: tax breaks in India, {C.TAX_YEAR} | {C.SITE_NAME}", lede, body)
+
+
+def build_who():
+    for key, (label, slug, plural) in C.WHO.items():
+        items = [b for b in BR if key in b["who"]]
+        if not items:
+            continue
+        lede = (f"{len(items)} income-tax breaks for {plural} in tax year {C.TAX_YEAR}. The ones that work in the new "
+                f"regime come first.")
+        link = f'<div class="acts2"><a class="btn" href="{C.BASE}?who={key}">Filter the full list</a></div>'
+        body = (f'<main class="w"><article class="bp">{crumb((None, "Who it’s for"), (None, label))}'
+                f'<h1>{nw("Tax breaks for " + plural)}</h1><p class="lede">{E(lede)}</p>{link}{by_regime(items)}</article></main>')
+        page(f"for/{slug}/", f"Tax breaks for {plural} in India, {C.TAX_YEAR} | {C.SITE_NAME}", lede, body)
+
+
+def build_states():
+    items = []
+    for code, name in sorted(C.STATES.items(), key=lambda x: x[1]):
+        st = S.get(code, {})
+        n = len(st.get("rows", []))
+        summ = st.get("summary", "Being researched.")
+        kind = "Union territory" if code in C.UNION_TERRITORIES else "State"
+        items.append(f'<a href="{C.BASE}states/{state_slug(name)}/"><b>{E(name)}</b><i>{E(summ)}</i>'
+                     f'<span class="m">{kind}{", " + str(n) + (" item" if n == 1 else " items") if n else ""}</span></a>')
+        rows = "".join(f'<div class="strow"><span class="nm">{E(r["name"])}</span><span class="ds">{E(r["line"])}</span>'
+                       f'<span class="tags"><span>{E(r["kind"])}</span>'
+                       f'{"<span class=dl>By " + E(C.DEADLINES[r["dl"]]["label"]) + "</span>" if r.get("dl") else ""}'
+                       f'</span></div>' for r in st.get("rows", []))
+        notes = [(BYSLUG[s], t) for s, t in st.get("notes", {}).items() if s in BYSLUG]
+        nh = ""
+        if notes:
+            nh = ('<section class="sp"><h2>How it changes the all-India breaks</h2><div class="hl">' + "".join(
+                f'<a href="{b["url"]}"><b>{E(b["name"])}</b><i>{E(t)}</i>{short_amount(b)}</a>' for b, t in notes)
+                + "</div></section>")
+        body = (f'<main class="w"><article class="bp state">{crumb((C.BASE + "states/", "States"), (None, name))}'
+                f'<h1>{nw("Tax breaks in " + name)}</h1><p class="lede">{E(summ)}</p>'
+                f'<section class="sp"><h2>{E(name)}’s own</h2>{rows or "<p class=none>Nothing state-specific is listed yet. Every all-India break still applies.</p>"}</section>'
+                f'{nh}<p class="go"><a class="btn" href="{C.BASE}?state={code.lower()}">See every break with {E(name)}’s notes</a></p>'
+                f'<p class="small">Income tax is the same across India; what a state changes is professional tax, stamp duty '
+                f'and registration on property, vehicle tax and its own schemes. Check with the state’s own department.</p>'
+                f'</article></main>')
+        page(f"states/{state_slug(name)}/", f"Tax breaks in {name}, {C.TAX_YEAR} | {C.SITE_NAME}", summ, body)
+    body = (f'<main class="w"><article class="bp">{crumb((None, "States"))}<h1>Tax breaks by state</h1>'
+            f'<p class="lede">Income tax is national, but your state sets professional tax, stamp duty on a home and a few '
+            f'breaks of its own. Pick yours.</p><div class="hl" style="margin-top:24px">{"".join(items)}</div></article></main>')
+    page("states/", f"Tax breaks by state and union territory | {C.SITE_NAME}",
+         "Professional tax, stamp duty and state breaks for all 36 states and union territories.", body)
+
+
+def build_mylist():
+    data = {"breaks": {b["slug"]: [b["name"], b["line"], b["dl"], b["upto"], b["status"], b["regime"]] for b in BR},
+            "deadlines": {k: {"label": v["label"], "iso": v["iso"]} for k, v in C.DEADLINES.items()}}
+    body = (f'<main class="w"><article class="bp">{crumb((None, "My list"))}<h1>My list</h1>'
+            f'<p class="lede">The breaks you saved, soonest deadline first. It is kept in this browser, with no sign-up.</p>'
+            f'<div id="mylist"><noscript><p class="none">My list needs JavaScript.</p></noscript></div>'
+            f'<div class="keep" id="keep" hidden></div></article></main>'
+            f'<script type="application/json" id="tb-list">{jdump(data)}</script>')
+    page("my-list/", f"My list | {C.SITE_NAME}", "The tax breaks you saved, with their deadlines.", body,
+         scripts=("mylist.js",))
+
+
+def build_agent():
+    prompt = home_prompt()
+    ex = BYSLUG.get("hra-exemption", BR[0])
+    files = [("breaks.md", "Every break, one line each, with its section, regime, figure, deadline and a link to its rules."),
+             ("breaks.json", "Every field of every break: steps, what you need, what to watch, the law in both Acts."),
+             (f"{ex['slug']}.md", "One break’s full rules. Every break has one: its slug and .md."),
+             ("states.json", "Professional tax, stamp duty and state items for all 36 states and union territories."),
+             ("llms.txt", "A map of the site for agents and crawlers."), ("sitemap.xml", "Every page.")]
+    fl = "".join(f'<a href="{C.BASE}{f}"><code>{C.SITE}/{f}</code><span>{E(d)}</span></a>' for f, d in files)
+    body = (f'<main class="w"><article class="bp agent">{crumb((None, "For your agent"))}<h1>For your agent</h1>'
+            f'<p class="lede">Everything here as plain Markdown and JSON, for Claude, ChatGPT or any assistant that reads '
+            f'links. No key, no sign-up.</p>'
+            f'<section><h2>The prompt</h2><p>Attach last year’s ITR, your Form 16 (now Form 130) and your AIS, and paste this.</p>'
+            f'<div class="codel">{E(prompt)}</div><div class="acts2"><button class="btn" data-copy-from="tb-prompt">Copy the prompt</button>'
+            f'{ask_links(prompt).replace(" small", "")}</div></section>'
+            f'<section><h2>The files</h2><div class="files">{fl}</div></section>'
+            f'<section><h2>What a break holds</h2><p>Each break has a name, a one-line summary, its topic and kind, who does it '
+            f'(you, your employer, a CA or a lawyer), the regime it works in, the most it can save in a year and what that is '
+            f'worked on, its deadline, who it is for, its section in the Income-tax Act, 1961 and, where checked, in the '
+            f'Income-tax Act, 2025, an official place to check it, the steps, what you need and what to watch out for.</p>'
+            f'<p>Figures are at the 30% slab plus 4% cess, before surcharge, unless the break names another rate. Never add '
+            f'them up: many share a cap.</p></section></article></main>'
+            f'<textarea id="tb-prompt" hidden>{E(prompt)}</textarea>')
+    page("agent/", f"For your agent: TaxBachat as Markdown and JSON | {C.SITE_NAME}",
+         "Every Indian income-tax break as Markdown and JSON, with a prompt for Claude or ChatGPT.", body)
+
+
+def fld(fid, label, small="", ph="0"):
+    sm = f"<small>{small}</small>" if small else ""
+    return (f'<div class="fld"><label for="{fid}">{label}{sm}</label>'
+            f'<input type="text" id="{fid}" inputmode="decimal" placeholder="{ph}" autocomplete="off"></div>')
+
+
+def seg(name, label, opts, small=""):
+    sm = f"<small>{small}</small>" if small else ""
+    bs = "".join(f'<button type="button" data-v="{v}" aria-pressed="{"true" if i == 0 else "false"}">{t}</button>'
+                 for i, (v, t) in enumerate(opts))
+    return f'<div class="fld sg"><label>{label}{sm}</label><div class="seg" data-seg="{name}">{bs}</div></div>'
+
+
+def build_calc():
+    form = (
+        '<form class="plate" id="cf" autocomplete="off" onsubmit="return false">'
+        '<fieldset class="fs"><legend>You</legend>'
+        + seg("age", "Your age", [("0", "Under 60"), ("60", "60 to 79"), ("80", "80+")], "On 31 March 2027")
+        + seg("emp", "Your employer", [("pvt", "Private"), ("govt", "Government")])
+        + '</fieldset><fieldset class="fs"><legend>Income for the year</legend>'
+        + fld("gross", "Gross salary", "A year, before tax. Type 15l, 15 lakh or 15,00,000", "15,00,000")
+        + fld("basic", "Basic pay plus DA", "Blank: we take 40% of salary", "auto")
+        + fld("other", "Other income", "Interest, and rent after its 30% deduction")
+        + fld("enps", "Your employer’s NPS contribution", "Counts in both regimes, up to a share of basic")
+        + '</fieldset><fieldset class="fs"><legend>Old-regime deductions</legend>'
+        + '<p>Only the old regime lets you take these off. Enter what you will actually pay or invest this year.</p>'
+        + fld("hra", "HRA in your salary", "For the year")
+        + fld("rent", "Rent you pay", "For the year")
+        + seg("city", "Where you live", [("big", "Big 8 city"), ("other", "Elsewhere")],
+              "Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune, Ahmedabad")
+        + fld("c80", "80C", "EPF, PPF, ELSS, life cover, tuition, home-loan principal. Cap ₹1.5 lakh")
+        + fld("nps1b", "Your own NPS, 80CCD(1B)", "Cap ₹50,000, on top of 80C")
+        + fld("d80", "Health insurance, 80D", "Yours and your parents’ premiums")
+        + fld("home", "Home-loan interest", "A home you live in. Cap ₹2 lakh")
+        + fld("e80", "Education-loan interest, 80E", "No cap")
+        + fld("g80", "Donations you can deduct, 80G", "After the 50% or 100% rule")
+        + fld("oth", "Other deductions", "80DD, 80DDB, 80U, 80TTA and the rest")
+        + fld("pt", "Professional tax", "Up to ₹2,500")
+        + '</fieldset><p class="small"><button class="lnk" id="reset" type="button">Start again</button></p></form>'
+    )
+    out = (
+        '<div class="plate out" aria-live="polite"><h2>Tax year 2026-27</h2><p class="verdict" id="verdict">Enter your salary to compare.</p>'
+        '<p class="small" id="sub"></p><div class="cmp2"><div id="oldBox"><small>Old regime</small><b id="oldTax">₹0</b>'
+        '<div class="bar2"><i id="oldBar" style="width:0"></i></div><dl id="oldDl"></dl></div><div id="newBox"><small>New regime'
+        '</small><b id="newTax">₹0</b><div class="bar2"><i id="newBar" style="width:0"></i></div><dl id="newDl"></dl></div></div>'
+        '<p class="hint" id="hint" hidden></p><p class="small">For resident individuals with salary. Includes the rebate, '
+        'surcharge with marginal relief, and 4% cess. Capital gains taxed at special rates are left out. A guide, not advice. '
+        'Your numbers stay in this browser.</p></div>'
+    )
+    slabs_new = [("Up to ₹4 lakh", "Nil"), ("₹4 lakh to ₹8 lakh", "5%"), ("₹8 lakh to ₹12 lakh", "10%"),
+                 ("₹12 lakh to ₹16 lakh", "15%"), ("₹16 lakh to ₹20 lakh", "20%"), ("₹20 lakh to ₹24 lakh", "25%"),
+                 ("Over ₹24 lakh", "30%")]
+    slabs_old = [("Up to ₹2.5 lakh (₹3 lakh at 60, ₹5 lakh at 80)", "Nil"), ("Up to ₹5 lakh", "5%"),
+                 ("₹5 lakh to ₹10 lakh", "20%"), ("Over ₹10 lakh", "30%")]
+    tbl = lambda rows: "".join(f"<tr><td>{a}</td><td><b>{b}</b></td></tr>" for a, b in rows)
+    n_new = sum(1 for b in OPEN if b["regime"] in ("both", "new"))
+    n_old = sum(1 for b in OPEN if b["regime"] == "old")
+    body = (
+        f'<main class="w"><article class="bp">{crumb((None, "Old vs new"))}<h1>Old regime or new?</h1>'
+        f'<p class="lede">Put in your salary and what you claim, and see which regime costs less for tax year {C.TAX_YEAR}, '
+        f'by how much, and the deductions at which the old one starts to win.</p>'
+        f'<div class="calc">{form}{out}</div>'
+        f'<div class="vs" style="margin-top:48px"><div class="grid"><div><h2 style="margin:0 0 8px">The new regime</h2>'
+        f'<table class="be"><thead><tr><th>Taxable income</th><th>Rate</th></tr></thead><tbody>{tbl(slabs_new)}</tbody></table>'
+        f'<p class="small">No tax up to ₹12 lakh of taxable income, through the rebate, with marginal relief just above it. '
+        f'A ₹75,000 standard deduction for salary and pension. {n_new} breaks on this site work in it. '
+        f'<a href="{C.BASE}?rg=new">See them</a>.</p></div>'
+        f'<div><h2 style="margin:0 0 8px">The old regime</h2><table class="be"><thead><tr><th>Taxable income</th><th>Rate</th>'
+        f'</tr></thead><tbody>{tbl(slabs_old)}</tbody></table>'
+        f'<p class="small">No tax up to ₹5 lakh of taxable income, through the rebate. A ₹50,000 standard deduction, and '
+        f'{n_old} more breaks that only work here, from 80C and HRA to home-loan interest. '
+        f'<a href="{C.BASE}?rg=old">See them all</a>.</p></div></div></div>'
+        f'<section class="vs"><div class="sec"><h2>Where the old regime starts to win</h2><span>Under 60, salary only</span></div>'
+        f'<table class="be" style="margin-top:12px"><thead><tr><th>Salary</th><th>Tax, new regime</th>'
+        f'<th>Old regime wins once deductions pass</th></tr></thead><tbody>{be_rows()}</tbody></table>'
+        f'<p class="small">Deductions are those beyond the standard deduction. Includes 4% cess.</p></section>'
+        f'<section class="prose"><section><h2>How to choose</h2><p>With salary and no business income, you choose in the '
+        f'return each year: tell your employer at the start of the year so TDS is right, and if you change your mind, '
+        f'choose the other regime when you file by the due date.</p><p>With business or professional income, you can leave '
+        f'the new regime once and come back once, by the due date of the return, so choose with care.</p></section></section>'
+        f'</article></main>'
+    )
+    page("old-vs-new/", f"Old vs new tax regime calculator, {C.TAX_YEAR} | {C.SITE_NAME}",
+         f"Which tax regime costs you less in {C.TAX_YEAR}, by how much, and the deductions at which the old regime wins.",
+         body, scripts=("calc.js",))
+
+
+def build_sections():
+    rows = []
+    for b in BR:
+        if not b["new"] or b["gst"]:
+            continue
+        rows.append((b["old"], b["new"], b))
+    rows.sort(key=lambda r: (natural(r[0]), r[2]["name"]))
+    tr = "".join(f'<tr><td class="o">{E(o)}</td><td class="n">{E(n)}</td><td><a href="{b["url"]}">{E(b["name"])}</a></td></tr>'
+                 for o, n, b in rows)
+    unmapped = sum(1 for b in BR if not b["new"] and not b["gst"])
+    body = (
+        f'<main class="w"><article class="bp">{crumb((None, "Section finder"))}<h1>Old section, new number</h1>'
+        f'<p class="lede">The Income-tax Act, 2025 replaced the 1961 Act from 1 April 2026 and renumbered almost every '
+        f'section. 80C is now 123, 80D is 126. Type the number you know.</p>'
+        f'<label class="q secq"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
+        f'aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>'
+        f'<input id="sq" type="search" placeholder="80C, 24(b), 10(13A), HRA" aria-label="Find a section"></label>'
+        f'<table class="stab" id="stab"><thead><tr><th>1961 Act</th><th>2025 Act</th><th>The break</th></tr></thead>'
+        f'<tbody>{tr}</tbody></table><p class="none" id="snone" hidden>No match. Try the number alone, like 80C or 54.</p>'
+        f'<p class="small">{len(rows)} breaks with a checked new number. {unmapped} more still show only the 1961 section: '
+        f'their new numbers are being checked. The Income-tax Rules, 2026 replace the 1962 Rules in the same way.</p>'
+        f'</article></main>'
+    )
+    page("sections/", f"Income-tax Act 1961 to 2025 section finder | {C.SITE_NAME}",
+         "Find the new section number in the Income-tax Act, 2025 for 80C, 80D, 24(b), 10(13A) and more.", body,
+         scripts=("sections.js",))
+
+
+def build_new():
+    items = [b for b in BR if b["newflag"]]
+    body = (
+        f'<main class="w"><article class="bp">{crumb((None, "What changed for 2026-27"))}<h1>What changed for 2026-27</h1>'
+        f'<p class="lede">Tax year 2026-27 is the first under the Income-tax Act, 2025, which took over from the 1961 Act '
+        f'on 1 April 2026. Most breaks carried over with new section numbers. These {len(items)} changed.</p>'
+        f'<section class="sp"><h2>The new law, in four lines</h2><ul class="bullets">'
+        f'<li>“Tax year” replaces the previous year and the assessment year: 2026-27 is the year you earn and the year it’s taxed for.</li>'
+        f'<li>Form 16 from your employer is now Form 130.</li>'
+        f'<li>The new regime’s slabs and its zero tax up to ₹12 lakh of taxable income are unchanged from 2025-26.</li>'
+        f'<li>Section numbers changed: the <a href="{C.BASE}sections/">section finder</a> maps old to new.</li></ul></section>'
+        f'<section class="sp"><h2>Breaks that changed</h2>{hl(items, sub=lambda b: b["changed"])}</section></article></main>'
+    )
+    page("new-for-2026-27/", f"What changed for tax year 2026-27 | {C.SITE_NAME}",
+         f"{len(items)} income-tax breaks that changed for {C.TAX_YEAR}, the first year under the Income-tax Act, 2025.",
+         body)
+
+
+def build_about():
+    srcs = "".join(f'<li><a href="{E(u)}" rel="noopener">{E(n)}</a></li>' for n, u in C.SOURCES.values())
+    body = (
+        f'<main class="w"><article class="bp prose">{crumb((None, "How we check"))}<h1>How we check</h1>'
+        f'<p class="lede">What is on this list, where the figures come from, and what to do when something is wrong.</p>'
+        f'<section><h2>What is here</h2><p>Every choice an individual, a family (HUF) or a small business in India can make '
+        f'that lowers income tax, delays it or avoids interest and penalties, for tax year {C.TAX_YEAR}. A few GST choices '
+        f'for freelancers and small businesses are included. Company tax, customs and goods-specific GST rates are not.</p></section>'
+        f'<section><h2>Where the figures come from</h2><p>The Income-tax Act, 2025, the Income-tax Rules, 2026 and the '
+        f'Finance Act, with the official pages each break links to. A new-Act section number is shown only where it has been '
+        f'checked against a published table; the rest say “being checked”.</p><ul class="bullets">{srcs}</ul></section>'
+        f'<section><h2>How “up to” is worked out</h2><p>The most a break can save in one year, at the 30% slab plus 4% cess '
+        f'(31.2%), before surcharge, unless the break names another rate, such as 12.5% on long-term gains on shares. The '
+        f'line under each figure says what it is worked on. Where the saving depends on your own numbers, it says '
+        f'“Depends”.</p></section>'
+        f'<section><h2>Something wrong?</h2><p>Every break has a “Report a mistake” link that opens a public GitHub issue. '
+        f'Include a link to the rule.</p></section>'
+        f'<section><h2>Not advice</h2><p>This is general information, not tax advice, and it is not affiliated with the '
+        f'Income Tax Department. Rules change and your situation matters: check with a chartered accountant before you '
+        f'act.</p></section></article></main>'
+    )
+    page("about/", f"How we check | {C.SITE_NAME}", "Where TaxBachat’s figures come from and how they are checked.", body)
+
+
+# ---------------------------------------------------------------- files for agents
+
+def build_files():
+    head = (f"# Income-tax breaks in India, tax year {C.TAX_YEAR}\n\nFrom {C.SITE}/. Every break with its section in the "
+            f"Income-tax Act, 1961 (and the 2025 Act where checked), the regime it works in, the most it can save in a year "
+            f"at the 30% slab plus 4% cess unless stated, and its deadline. Updated {C.UPDATED_WORDS}. Information, not advice. "
+            f"Never add figures up: many share a cap.\n")
+    parts = [head]
+    for tk, (tl, _) in C.TOPICS.items():
+        g = [b for b in BR if b["topic"] == tk]
+        if g:
+            parts.append(f"\n## {tl}\n\n" + "\n".join(md_line(b) for b in g) + "\n")
+    write("breaks.md", "".join(parts))
+
+    def jb(b):
+        D = C.DEADLINES.get(b["dl"])
+        return {
+            "slug": b["slug"], "name": b["name"], "summary": b["line"], "intro": b["lede"],
+            "topic": C.TOPICS[b["topic"]][0], "kind": C.KIND_TAG[b["kind"]], "done_by": C.BY[b["by"]][0],
+            "regime": b["regime"], "up_to_inr": b["upto"] or None, "worked_on": b["basis"] or None,
+            "rate": b["rate"], "deadline": ({"label": D["long"] if D["iso"] else D["label"], "date": D["iso"] or None}
+                                            if D else None),
+            "for": [C.WHO[w][0] for w in b["who"]],
+            "law": {"income_tax_act_1961": b["old"] or None, "income_tax_act_2025": b["new"] or None},
+            "source": {"name": C.SOURCES[b["src"]][0], "url": C.SOURCES[b["src"]][1]},
+            "changed_for_2026_27": b["changed"] or None, "status": b["status"],
+            "steps": [{"title": t, "detail": d} for t, d in b["steps"]], "need": b["need"], "watch_out": b["watch"],
+            "url": b["abs"], "markdown": b["mdurl"],
+        }
+    data = {"site": C.SITE + "/", "tax_year": C.TAX_YEAR, "law": "Income-tax Act, 2025", "updated": C.UPDATED,
+            "note": "Information, not advice. Figures are at the 30% slab plus 4% cess before surcharge unless rate says "
+                    "otherwise. Many breaks share a cap, so never add them up.",
+            "count": len(BR), "breaks": [jb(b) for b in BR]}
+    write("breaks.json", json.dumps(data, ensure_ascii=False, indent=1) + "\n")
+
+    st = {"tax_year": C.TAX_YEAR, "updated": C.UPDATED, "states": [
+        {"code": c, "name": n, "union_territory": c in C.UNION_TERRITORIES, "url": f"{C.SITE}/states/{state_slug(n)}/",
+         "summary": S.get(c, {}).get("summary") or None, "items": S.get(c, {}).get("rows", []),
+         "notes": [{"break": s, "note": t, "url": BYSLUG[s]["abs"]} for s, t in S.get(c, {}).get("notes", {}).items()
+                   if s in BYSLUG]}
+        for c, n in sorted(C.STATES.items(), key=lambda x: x[1])]}
+    write("states.json", json.dumps(st, ensure_ascii=False, indent=1) + "\n")
+
+    L = [f"# {C.SITE_NAME}", "",
+         f"> Every income-tax break in India for tax year {C.TAX_YEAR}, the first year under the Income-tax Act, 2025: what "
+         f"each saves, its deadline, whether it works in the new regime, and its section in the 1961 and 2025 Acts. "
+         f"Information, not advice.", "",
+         "## Files", "", f"- [Every break as Markdown]({C.SITE}/breaks.md)", f"- [Every break as JSON]({C.SITE}/breaks.json)",
+         f"- [States as JSON]({C.SITE}/states.json)", f"- [Old vs new regime calculator]({C.SITE}/old-vs-new/)",
+         f"- [Section finder, 1961 to 2025]({C.SITE}/sections/)", "", "## Breaks", ""]
+    L += [f"- [{b['name']}]({b['mdurl']}): {b['line']}" for b in BR]
+    write("llms.txt", "\n".join(L) + "\n")
+
+
+def build_sitemap():
+    urls = "".join(f"<url><loc>{E(u)}</loc><lastmod>{C.UPDATED}</lastmod></url>" for u in SITEMAP)
+    write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+                         f"{urls}</urlset>\n")
+
+
+def clean():
+    assert OUT.name == "taxbachat", OUT
+    for p in OUT.iterdir():
+        if p.name == "_src":
+            continue
+        if p.is_dir():
+            shutil.rmtree(p)
+        else:
+            p.unlink()
+
+
+def main():
+    clean()
+    copy_assets()
+    build_home()
+    for b in BR:
+        build_break(b)
+    build_all()
+    build_deadlines()
+    build_topics()
+    build_who()
+    build_states()
+    build_mylist()
+    build_agent()
+    build_calc()
+    build_sections()
+    build_new()
+    build_about()
+    build_files()
+    build_sitemap()
+    print(f"{len(BR)} breaks, {len(SITEMAP)} pages written to {OUT}")
+
+
+if __name__ == "__main__":
+    main()

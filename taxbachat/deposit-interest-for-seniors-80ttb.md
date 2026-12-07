@@ -1,0 +1,28 @@
+# ₹50,000 of deposit interest for seniors
+
+If you are a resident aged 60 or more, up to ₹50,000 a year of interest from bank, co-operative bank and post office deposits, savings and fixed alike, comes off income in the old regime.
+
+- Worth: Up to ₹15,600 a year on ₹50,000 of interest, at the 30% slab plus 4% cess.
+- Deadline: None of its own. You claim it in your return for 2026-27, due 31 July 2027 for most salaried people.
+- Regime: Old regime only.
+- Kind: Deduction. Done by: You.
+- For: Senior citizens.
+- Law: Under the Income-tax Act, 1961 it was section 80TTB. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 153.
+- Check it at: Income-tax e-filing portal, https://www.incometax.gov.in/iec/foportal/
+
+## How to do it
+
+1. **Add up deposit interest**: Savings, fixed and recurring deposits with banks, co-operative banks and the post office.
+2. **Claim up to ₹50,000**: In your old-regime return.
+3. **Keep TDS down**: A bank deducts TDS from a senior’s interest only once it passes ₹1 lakh a year with that bank; a Form 121 declaration (the old 15H) stops it if your tax is nil.
+
+## What you need
+
+- Interest certificates or the AIS
+
+## Watch out for
+
+- Interest from company deposits, bonds and debt funds doesn’t count.
+- Old regime only; the new regime has no extra deduction for seniors’ interest.
+
+Page: https://manishpolidas.github.io/taxbachat/deposit-interest-for-seniors-80ttb/. Tax year 2026-27, updated 7 December 2026. Information, not advice.

@@ -1,0 +1,30 @@
+# Your employer’s NPS contribution
+
+What your employer puts into your NPS comes off your income up to 14% of basic pay and DA in the new regime and 10% in the old (14% for government staff), on top of the ₹1.5 lakh 80C limit.
+
+- Worth: Up to ₹2,34,000 a year on ₹7,50,000, the yearly cap on employer retirement money, at the 30% slab plus 4% cess.
+- Deadline: 31 March 2027, the last day of tax year 2026-27. What you pay or invest after it counts for next year.
+- Regime: Works in both regimes.
+- Kind: Deduction. Done by: Your employer.
+- For: Salaried people, government employees and high earners.
+- Law: Under the Income-tax Act, 1961 it was section 80CCD(2). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 124.
+- Check it at: PFRDA (NPS), https://www.pfrda.org.in/
+
+## How to do it
+
+1. **Ask HR about corporate NPS**: Many employers let you move part of your CTC into an employer NPS contribution, swapping taxable pay for a deductible contribution.
+2. **Size it to 14% of basic pay and DA**: That is the most that is deductible in the new regime. In the old regime it is 10% for private-sector employers.
+3. **Mind the ₹7.5 lakh ceiling**: Employer money into EPF, NPS and superannuation together above ₹7.5 lakh a year is taxed as a perk, with the returns on the excess.
+4. **Check Form 130**: Form 16 is now Form 130. The contribution shows in your salary and again as a deduction, so the two cancel out.
+
+## What you need
+
+- An NPS account (PRAN) under your employer
+- Your basic pay and DA
+
+## Watch out for
+
+- The money is locked until 60, apart from limited partial withdrawals.
+- At 60, up to 60% can come out tax-free; the pension from the annuity you buy is taxed as it is paid.
+
+Page: https://manishpolidas.github.io/taxbachat/employer-nps-contribution/. Tax year 2026-27, updated 7 December 2026. Information, not advice.

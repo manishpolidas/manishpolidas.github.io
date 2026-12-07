@@ -1,0 +1,31 @@
+# An HUF as a taxpayer of its own
+
+A Hindu Undivided Family files its own return with its own slabs and, in the old regime, its own 80C and 80D, so income from family property or gifts to the HUF is taxed apart from yours.
+
+- Worth: Depends on your numbers.
+- Deadline: None of its own. You claim it in your return for 2026-27, due 31 July 2027 for most salaried people.
+- Regime: Works in both regimes.
+- Kind: Structure. Done by: A CA.
+- For: High earners, investors and parents.
+- Law: Under the Income-tax Act, 1961 it was section 2(31). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here.
+- Check it at: Income-tax e-filing portal, https://www.incometax.gov.in/iec/foportal/
+
+## How to do it
+
+1. **Form the HUF**: A Hindu, Jain, Sikh or Buddhist family has one from marriage; an HUF deed names the karta and the members.
+2. **Get its PAN and bank account**: In the HUF’s name, run by the karta.
+3. **Give it income of its own**: Ancestral property, an inheritance, or gifts to the HUF; property you move into it yourself stays taxed in your hands.
+4. **File its own return**: With its own slabs and deductions.
+
+## What you need
+
+- An HUF deed, PAN and bank account
+- Income that genuinely belongs to the HUF
+
+## Watch out for
+
+- An HUF can’t take the 87A rebate, so it pays tax above the basic exemption.
+- Income from your own property put into the HUF is still taxed as yours, and your salary can’t go through it.
+- An HUF ends only by partition among the members, which has rules of its own.
+
+Page: https://manishpolidas.github.io/taxbachat/huf-as-a-separate-taxpayer/. Tax year 2026-27, updated 7 December 2026. Information, not advice.

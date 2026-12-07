@@ -1,0 +1,1043 @@
+{
+ "tax_year": "2026-27",
+ "updated": "2026-12-07",
+ "states": [
+  {
+   "code": "AN",
+   "name": "Andaman and Nicobar Islands",
+   "union_territory": true,
+   "url": "https://manishpolidas.github.io/taxbachat/states/andaman-and-nicobar-islands/",
+   "summary": "Being researched.",
+   "items": [],
+   "notes": [
+    {
+     "break": "hra-exemption",
+     "note": "No city in the Andaman and Nicobar Islands is one of the eight 50% HRA cities, so the 40%-of-salary limit applies.",
+     "url": "https://manishpolidas.github.io/taxbachat/hra-exemption/"
+    }
+   ]
+  },
+  {
+   "code": "AP",
+   "name": "Andhra Pradesh",
+   "union_territory": false,
+   "url": "https://manishpolidas.github.io/taxbachat/states/andhra-pradesh/",
+   "summary": "Professional tax of up to ₹200 a month on salaries.",
+   "items": [
+    {
+     "name": "Professional tax",
+     "line": "Andhra Pradesh charges professional tax of up to ₹200 a month on salaries, deducted by your employer; lower salaries pay less or nothing.",
+     "kind": "Professional tax",
+     "dl": ""
+    }
+   ],
+   "notes": [
+    {
+     "break": "professional-tax-deduction",
+     "note": "Up to ₹200 a month here; claim what your pay slips show, in the old regime.",
+     "url": "https://manishpolidas.github.io/taxbachat/professional-tax-deduction/"
+    },
+    {
+     "break": "hra-exemption",
+     "note": "No city in Andhra Pradesh is one of the eight 50% HRA cities, so the 40%-of-salary limit applies.",
+     "url": "https://manishpolidas.github.io/taxbachat/hra-exemption/"
+    }
+   ]
+  },
+  {
+   "code": "AR",
+   "name": "Arunachal Pradesh",
+   "union_territory": false,
+   "url": "https://manishpolidas.github.io/taxbachat/states/arunachal-pradesh/",
+   "summary": "Scheduled Tribe members living here pay no income tax on income from the state.",
+   "items": [
+    {
+     "name": "Scheduled Tribe income exemption",
+     "line": "Members of a Scheduled Tribe living in Arunachal Pradesh pay no income tax on income from there, or on dividends and interest on securities.",
+     "kind": "Exemption",
+     "dl": ""
+    }
+   ],
+   "notes": [
+    {
+     "break": "scheduled-tribe-exemption",
+     "note": "Covers Scheduled Tribe members living anywhere in Arunachal Pradesh.",
+     "url": "https://manishpolidas.github.io/taxbachat/scheduled-tribe-exemption/"
+    },
+    {
+     "break": "hra-exemption",
+     "note": "No city in Arunachal Pradesh is one of the eight 50% HRA cities, so the 40%-of-salary limit applies.",
+     "url": "https://manishpolidas.github.io/taxbachat/hra-exemption/"
+    }
+   ]
+  },
+  {
+   "code": "AS",
+   "name": "Assam",
+   "union_territory": false,
+   "url": "https://manishpolidas.github.io/taxbachat/states/assam/",
+   "summary": "Professional tax applies, and Scheduled Tribe members in the specified tribal areas pay no income tax on income from there.",
+   "items": [
+    {
+     "name": "Professional tax",
+     "line": "Assam levies professional tax on salaries and professions, at most ₹2,500 a year, the cap the Constitution sets; your employer deducts it from your pay.",
+     "kind": "Professional tax",
+     "dl": ""
+    },
+    {
+     "name": "Scheduled Tribe income exemption",
+     "line": "Members of a Scheduled Tribe living in Assam’s specified tribal areas, such as Bodoland, Karbi Anglong and Dima Hasao, pay no income tax on income from there, or on dividends and interest on securities.",
+     "kind": "Exemption",
+     "dl": ""
+    }
+   ],
+   "notes": [
+    {
+     "break": "professional-tax-deduction",
+     "note": "Up to ₹2,500 a year here; claim what your pay slips show, in the old regime.",
+     "url": "https://manishpolidas.github.io/taxbachat/professional-tax-deduction/"
+    },
+    {
+     "break": "scheduled-tribe-exemption",
+     "note": "In Assam it covers only the specified tribal areas, such as Bodoland, Karbi Anglong and Dima Hasao.",
+     "url": "https://manishpolidas.github.io/taxbachat/scheduled-tribe-exemption/"
+    },
+    {
+     "break": "hra-exemption",
+     "note": "No city in Assam is one of the eight 50% HRA cities, so the 40%-of-salary limit applies.",
+     "url": "https://manishpolidas.github.io/taxbachat/hra-exemption/"
+    }
+   ]
+  },
+  {
+   "code": "BR",
+   "name": "Bihar",
+   "union_territory": false,
+   "url": "https://manishpolidas.github.io/taxbachat/states/bihar/",
+   "summary": "Professional tax of up to ₹2,500 a year.",
+   "items": [
+    {
+     "name": "Professional tax",
+     "line": "Bihar levies professional tax on salaries and professions, at most ₹2,500 a year, the cap the Constitution sets; your employer deducts it from your pay.",
+     "kind": "Professional tax",
+     "dl": ""
+    }
+   ],
+   "notes": [
+    {
+     "break": "professional-tax-deduction",
+     "note": "Up to ₹2,500 a year here; claim what your pay slips show, in the old regime.",
+     "url": "https://manishpolidas.github.io/taxbachat/professional-tax-deduction/"
+    },
+    {
+     "break": "hra-exemption",
+     "note": "No city in Bihar is one of the eight 50% HRA cities, so the 40%-of-salary limit applies.",
+     "url": "https://manishpolidas.github.io/taxbachat/hra-exemption/"
+    }
+   ]
+  },
+  {
+   "code": "CH",
+   "name": "Chandigarh",
+   "union_territory": true,
+   "url": "https://manishpolidas.github.io/taxbachat/states/chandigarh/",
+   "summary": "Being researched.",
+   "items": [],
+   "notes": [
+    {
+     "break": "hra-exemption",
+     "note": "Chandigarh isn’t one of the eight 50% HRA cities, so the 40%-of-salary limit applies.",
+     "url": "https://manishpolidas.github.io/taxbachat/hra-exemption/"
+    }
+   ]
+  },
+  {
+   "code": "CT",
+   "name": "Chhattisgarh",
+   "union_territory": false,
+   "url": "https://manishpolidas.github.io/taxbachat/states/chhattisgarh/",
+   "summary": "No professional tax since 2011.",
+   "items": [
+    {
+     "name": "No professional tax",
+     "line": "Chhattisgarh exempted everyone from professional tax in 2011, so nothing is taken from your salary for it.",
+     "kind": "No professional tax",
+     "dl": ""
+    }
+   ],
+   "notes": [
+    {
+     "break": "professional-tax-deduction",
+     "note": "Chhattisgarh exempted everyone from professional tax in 2011, so there is nothing to claim.",
+     "url": "https://manishpolidas.github.io/taxbachat/professional-tax-deduction/"
+    },
+    {
+     "break": "hra-exemption",
+     "note": "No city in Chhattisgarh is one of the eight 50% HRA cities, so the 40%-of-salary limit applies.",
+     "url": "https://manishpolidas.github.io/taxbachat/hra-exemption/"
+    }
+   ]
+  },
+  {
+   "code": "DH",
+   "name": "Dadra and Nagar Haveli and Daman and Diu",
+   "union_territory": true,
+   "url": "https://manishpolidas.github.io/taxbachat/states/dadra-and-nagar-haveli-and-daman-and-diu/",
+   "summary": "Being researched.",
+   "items": [],
+   "notes": [
+    {
+     "break": "hra-exemption",
+     "note": "No city in Dadra and Nagar Haveli and Daman and Diu is one of the eight 50% HRA cities, so the 40%-of-salary limit applies.",
+     "url": "https://manishpolidas.github.io/taxbachat/hra-exemption/"
+    }
+   ]
+  },
+  {
+   "code": "DL",
+   "name": "Delhi",
+   "union_territory": true,
+   "url": "https://manishpolidas.github.io/taxbachat/states/delhi/",
+   "summary": "No professional tax, lower stamp duty for women, no road tax on most electric vehicles, and the 50% HRA limit.",
+   "items": [
+    {
+     "name": "No professional tax",
+     "line": "Delhi doesn’t levy professional tax, so nothing is taken from your salary for it.",
+     "kind": "No professional tax",
+     "dl": ""
+    },
+    {
+     "name": "Lower stamp duty for women",
+     "line": "A home bought in a woman’s name pays 4% stamp duty, against 6% for a man. Check the current rate with the state’s registration department (IGR) before you buy.",
+     "kind": "Stamp duty",
+     "dl": ""
+    },
+    {
+     "name": "No road tax on electric vehicles",
+     "line": "Delhi waives road tax on electric vehicles costing up to ₹30 lakh, under its EV policy.",
+     "kind": "Road tax",
+     "dl": ""
+    }
+   ],
+   "notes": [
+    {
+     "break": "professional-tax-deduction",
+     "note": "Delhi has no professional tax, so there is nothing to claim.",
+     "url": "https://manishpolidas.github.io/taxbachat/professional-tax-deduction/"
+    },
+    {
+     "break": "hra-exemption",
+     "note": "Delhi is one of the eight 50% HRA cities; Noida, Ghaziabad, Gurugram and Faridabad aren’t.",
+     "url": "https://manishpolidas.github.io/taxbachat/hra-exemption/"
+    }
+   ]
+  },
+  {
+   "code": "GA",
+   "name": "Goa",
+   "union_territory": false,
+   "url": "https://manishpolidas.github.io/taxbachat/states/goa/",
+   "summary": "Being researched.",
+   "items": [],
+   "notes": [
+    {
+     "break": "hra-exemption",
+     "note": "No city in Goa is one of the eight 50% HRA cities, so the 40%-of-salary limit applies.",
+     "url": "https://manishpolidas.github.io/taxbachat/hra-exemption/"
+    }
+   ]
+  },
+  {
+   "code": "GJ",
+   "name": "Gujarat",
+   "union_territory": false,
+   "url": "https://manishpolidas.github.io/taxbachat/states/gujarat/",
+   "summary": "Professional tax of up to ₹200 a month, and Ahmedabad is a 50% HRA city from April 2026.",
+   "items": [
+    {
+     "name": "Professional tax",
+     "line": "Gujarat charges professional tax of up to ₹200 a month on salaries, deducted by your employer; lower salaries pay nothing.",
+     "kind": "Professional tax",
+     "dl": ""
+    },
+    {
+     "name": "EV road tax concession ended",
+     "line": "Gujarat’s 1% road tax on electric vehicles ended in March 2026; check the current rate with the RTO before you buy.",
+     "kind": "Road tax",
+     "dl": ""
+    }
+   ],
+   "notes": [
+    {
+     "break": "professional-tax-deduction",
+     "note": "Up to ₹200 a month here; claim what your pay slips show, in the old regime.",
+     "url": "https://manishpolidas.github.io/taxbachat/professional-tax-deduction/"
+    },
+    {
+     "break": "hra-exemption",
+     "note": "Ahmedabad is a 50% HRA city from April 2026; elsewhere in Gujarat the limit is 40%.",
+     "url": "https://manishpolidas.github.io/taxbachat/hra-exemption/"
+    }
+   ]
+  },
+  {
+   "code": "HR",
+   "name": "Haryana",
+   "union_territory": false,
+   "url": "https://manishpolidas.github.io/taxbachat/states/haryana/",
+   "summary": "No professional tax, and women pay less stamp duty on a home.",
+   "items": [
+    {
+     "name": "No professional tax",
+     "line": "Haryana doesn’t levy professional tax, so nothing is taken from your salary for it.",
+     "kind": "No professional tax",
+     "dl": ""
+    },
+    {
+     "name": "Lower stamp duty for women",
+     "line": "Women buying property pay about 2 percentage points less stamp duty than men, for example 5% against 7% in urban areas. Check the current rate with the state’s registration department (IGR) before you buy.",
+     "kind": "Stamp duty",
+     "dl": ""
+    }
+   ],
+   "notes": [
+    {
+     "break": "professional-tax-deduction",
+     "note": "Haryana has no professional tax, so there is nothing to claim.",
+     "url": "https://manishpolidas.github.io/taxbachat/professional-tax-deduction/"
+    },
+    {
+     "break": "hra-exemption",
+     "note": "Gurugram and Faridabad use the 40% HRA limit; only Delhi itself is a 50% city.",
+     "url": "https://manishpolidas.github.io/taxbachat/hra-exemption/"
+    }
+   ]
+  },
+  {
+   "code": "HP",
+   "name": "Himachal Pradesh",
+   "union_territory": false,
+   "url": "https://manishpolidas.github.io/taxbachat/states/himachal-pradesh/",
+   "summary": "No professional tax.",
+   "items": [
+    {
+     "name": "No professional tax",
+     "line": "Himachal Pradesh doesn’t levy professional tax, so nothing is taken from your salary for it.",
+     "kind": "No professional tax",
+     "dl": ""
+    }
+   ],
+   "notes": [
+    {
+     "break": "professional-tax-deduction",
+     "note": "Himachal Pradesh has no professional tax, so there is nothing to claim.",
+     "url": "https://manishpolidas.github.io/taxbachat/professional-tax-deduction/"
+    },
+    {
+     "break": "hra-exemption",
+     "note": "No city in Himachal Pradesh is one of the eight 50% HRA cities, so the 40%-of-salary limit applies.",
+     "url": "https://manishpolidas.github.io/taxbachat/hra-exemption/"
+    }
+   ]
+  },
+  {
+   "code": "JK",
+   "name": "Jammu and Kashmir",
+   "union_territory": true,
+   "url": "https://manishpolidas.github.io/taxbachat/states/jammu-and-kashmir/",
+   "summary": "Being researched.",
+   "items": [],
+   "notes": [
+    {
+     "break": "hra-exemption",
+     "note": "No city in Jammu and Kashmir is one of the eight 50% HRA cities, so the 40%-of-salary limit applies.",
+     "url": "https://manishpolidas.github.io/taxbachat/hra-exemption/"
+    }
+   ]
+  },
+  {
+   "code": "JH",
+   "name": "Jharkhand",
+   "union_territory": false,
+   "url": "https://manishpolidas.github.io/taxbachat/states/jharkhand/",
+   "summary": "Professional tax of up to ₹2,500 a year.",
+   "items": [
+    {
+     "name": "Professional tax",
+     "line": "Jharkhand levies professional tax on salaries and professions, at most ₹2,500 a year, the cap the Constitution sets; your employer deducts it from your pay.",
+     "kind": "Professional tax",
+     "dl": ""
+    }
+   ],
+   "notes": [
+    {
+     "break": "professional-tax-deduction",
+     "note": "Up to ₹2,500 a year here; claim what your pay slips show, in the old regime.",
+     "url": "https://manishpolidas.github.io/taxbachat/professional-tax-deduction/"
+    },
+    {
+     "break": "hra-exemption",
+     "note": "No city in Jharkhand is one of the eight 50% HRA cities, so the 40%-of-salary limit applies.",
+     "url": "https://manishpolidas.github.io/taxbachat/hra-exemption/"
+    }
+   ]
+  },
+  {
+   "code": "KA",
+   "name": "Karnataka",
+   "union_territory": false,
+   "url": "https://manishpolidas.github.io/taxbachat/states/karnataka/",
+   "summary": "Professional tax only above ₹25,000 a month, an EV road-tax waiver now for two-wheelers only, and Bengaluru is a 50% HRA city from April 2026.",
+   "items": [
+    {
+     "name": "Professional tax",
+     "line": "Nil on salaries below ₹25,000 a month from April 2025; above that, ₹200 a month and ₹300 in February, ₹2,500 a year.",
+     "kind": "Professional tax",
+     "dl": ""
+    },
+    {
+     "name": "EV road tax waiver, two-wheelers only",
+     "line": "From April 2026 Karnataka’s road-tax waiver covers electric two-wheelers only; electric cars now pay road tax.",
+     "kind": "Road tax",
+     "dl": ""
+    }
+   ],
+   "notes": [
+    {
+     "break": "professional-tax-deduction",
+     "note": "Nil below ₹25,000 a month; otherwise ₹2,500 a year, which you claim in the old regime.",
+     "url": "https://manishpolidas.github.io/taxbachat/professional-tax-deduction/"
+    },
+    {
+     "break": "hra-exemption",
+     "note": "Bengaluru is a 50% HRA city from April 2026; elsewhere in Karnataka the limit is 40%.",
+     "url": "https://manishpolidas.github.io/taxbachat/hra-exemption/"
+    }
+   ]
+  },
+  {
+   "code": "KL",
+   "name": "Kerala",
+   "union_territory": false,
+   "url": "https://manishpolidas.github.io/taxbachat/states/kerala/",
+   "summary": "Professional tax, collected half-yearly by local bodies.",
+   "items": [
+    {
+     "name": "Professional tax",
+     "line": "Kerala’s panchayats and municipalities collect professional tax half-yearly, at most ₹2,500 a year; your employer deducts it from your pay.",
+     "kind": "Professional tax",
+     "dl": ""
+    }
+   ],
+   "notes": [
+    {
+     "break": "professional-tax-deduction",
+     "note": "Up to ₹2,500 a year here; claim what your pay slips show, in the old regime.",
+     "url": "https://manishpolidas.github.io/taxbachat/professional-tax-deduction/"
+    },
+    {
+     "break": "hra-exemption",
+     "note": "No city in Kerala is one of the eight 50% HRA cities, so the 40%-of-salary limit applies.",
+     "url": "https://manishpolidas.github.io/taxbachat/hra-exemption/"
+    }
+   ]
+  },
+  {
+   "code": "LA",
+   "name": "Ladakh",
+   "union_territory": true,
+   "url": "https://manishpolidas.github.io/taxbachat/states/ladakh/",
+   "summary": "Scheduled Tribe members living in Ladakh pay no income tax on income from there.",
+   "items": [
+    {
+     "name": "Scheduled Tribe income exemption",
+     "line": "Members of a Scheduled Tribe living in Ladakh pay no income tax on income from there, or on dividends and interest on securities.",
+     "kind": "Exemption",
+     "dl": ""
+    }
+   ],
+   "notes": [
+    {
+     "break": "scheduled-tribe-exemption",
+     "note": "Covers Scheduled Tribe members living anywhere in Ladakh.",
+     "url": "https://manishpolidas.github.io/taxbachat/scheduled-tribe-exemption/"
+    },
+    {
+     "break": "hra-exemption",
+     "note": "No city in Ladakh is one of the eight 50% HRA cities, so the 40%-of-salary limit applies.",
+     "url": "https://manishpolidas.github.io/taxbachat/hra-exemption/"
+    }
+   ]
+  },
+  {
+   "code": "LD",
+   "name": "Lakshadweep",
+   "union_territory": true,
+   "url": "https://manishpolidas.github.io/taxbachat/states/lakshadweep/",
+   "summary": "Being researched.",
+   "items": [],
+   "notes": [
+    {
+     "break": "hra-exemption",
+     "note": "No city in Lakshadweep is one of the eight 50% HRA cities, so the 40%-of-salary limit applies.",
+     "url": "https://manishpolidas.github.io/taxbachat/hra-exemption/"
+    }
+   ]
+  },
+  {
+   "code": "MP",
+   "name": "Madhya Pradesh",
+   "union_territory": false,
+   "url": "https://manishpolidas.github.io/taxbachat/states/madhya-pradesh/",
+   "summary": "Professional tax of up to ₹2,500 a year; the EV road-tax waiver has lapsed.",
+   "items": [
+    {
+     "name": "Professional tax",
+     "line": "Madhya Pradesh levies professional tax on salaries and professions, at most ₹2,500 a year, the cap the Constitution sets; your employer deducts it from your pay.",
+     "kind": "Professional tax",
+     "dl": ""
+    },
+    {
+     "name": "EV road tax waiver lapsed",
+     "line": "Madhya Pradesh’s road-tax waiver on electric vehicles lapsed in March 2026; check the current rate with the RTO before you buy.",
+     "kind": "Road tax",
+     "dl": ""
+    }
+   ],
+   "notes": [
+    {
+     "break": "professional-tax-deduction",
+     "note": "Up to ₹2,500 a year here; claim what your pay slips show, in the old regime.",
+     "url": "https://manishpolidas.github.io/taxbachat/professional-tax-deduction/"
+    },
+    {
+     "break": "hra-exemption",
+     "note": "No city in Madhya Pradesh is one of the eight 50% HRA cities, so the 40%-of-salary limit applies.",
+     "url": "https://manishpolidas.github.io/taxbachat/hra-exemption/"
+    }
+   ]
+  },
+  {
+   "code": "MH",
+   "name": "Maharashtra",
+   "union_territory": false,
+   "url": "https://manishpolidas.github.io/taxbachat/states/maharashtra/",
+   "summary": "Professional tax of ₹2,500 a year, with women earning up to ₹25,000 a month exempt; lower stamp duty for women; no road tax on electric vehicles until 2030; Mumbai and Pune are 50% HRA cities.",
+   "items": [
+    {
+     "name": "Professional tax",
+     "line": "₹200 a month, and ₹300 in February, on salaries above ₹10,000 a month (₹2,500 a year). Men earning ₹7,501 to ₹10,000 pay ₹175 a month; women earning up to ₹25,000 a month pay nothing.",
+     "kind": "Professional tax",
+     "dl": ""
+    },
+    {
+     "name": "Lower stamp duty for women",
+     "line": "A woman buying a home in her own name gets a 1 percentage point concession on stamp duty. Check the current rate with the state’s registration department (IGR) before you buy.",
+     "kind": "Stamp duty",
+     "dl": ""
+    },
+    {
+     "name": "No road tax on electric vehicles",
+     "line": "Maharashtra waives road tax on electric vehicles under its EV policy until 31 March 2030.",
+     "kind": "Road tax",
+     "dl": ""
+    }
+   ],
+   "notes": [
+    {
+     "break": "professional-tax-deduction",
+     "note": "₹2,500 a year for most salaries here; women earning up to ₹25,000 a month pay none.",
+     "url": "https://manishpolidas.github.io/taxbachat/professional-tax-deduction/"
+    },
+    {
+     "break": "hra-exemption",
+     "note": "Mumbai and Pune are 50% HRA cities; elsewhere in Maharashtra the limit is 40%.",
+     "url": "https://manishpolidas.github.io/taxbachat/hra-exemption/"
+    }
+   ]
+  },
+  {
+   "code": "MN",
+   "name": "Manipur",
+   "union_territory": false,
+   "url": "https://manishpolidas.github.io/taxbachat/states/manipur/",
+   "summary": "Professional tax applies, and Scheduled Tribe members living here pay no income tax on income from the state.",
+   "items": [
+    {
+     "name": "Professional tax",
+     "line": "Manipur levies professional tax on salaries and professions, at most ₹2,500 a year, the cap the Constitution sets; your employer deducts it from your pay.",
+     "kind": "Professional tax",
+     "dl": ""
+    },
+    {
+     "name": "Scheduled Tribe income exemption",
+     "line": "Members of a Scheduled Tribe living in Manipur pay no income tax on income from there, or on dividends and interest on securities.",
+     "kind": "Exemption",
+     "dl": ""
+    }
+   ],
+   "notes": [
+    {
+     "break": "professional-tax-deduction",
+     "note": "Up to ₹2,500 a year here; claim what your pay slips show, in the old regime.",
+     "url": "https://manishpolidas.github.io/taxbachat/professional-tax-deduction/"
+    },
+    {
+     "break": "scheduled-tribe-exemption",
+     "note": "Covers Scheduled Tribe members living anywhere in Manipur.",
+     "url": "https://manishpolidas.github.io/taxbachat/scheduled-tribe-exemption/"
+    },
+    {
+     "break": "hra-exemption",
+     "note": "No city in Manipur is one of the eight 50% HRA cities, so the 40%-of-salary limit applies.",
+     "url": "https://manishpolidas.github.io/taxbachat/hra-exemption/"
+    }
+   ]
+  },
+  {
+   "code": "ML",
+   "name": "Meghalaya",
+   "union_territory": false,
+   "url": "https://manishpolidas.github.io/taxbachat/states/meghalaya/",
+   "summary": "Professional tax applies, and Scheduled Tribe members in the specified tribal areas pay no income tax on income from there.",
+   "items": [
+    {
+     "name": "Professional tax",
+     "line": "Meghalaya levies professional tax on salaries and professions, at most ₹2,500 a year, the cap the Constitution sets; your employer deducts it from your pay.",
+     "kind": "Professional tax",
+     "dl": ""
+    },
+    {
+     "name": "Scheduled Tribe income exemption",
+     "line": "Members of a Scheduled Tribe living in Meghalaya’s specified tribal areas in the Khasi, Jaintia and Garo Hills pay no income tax on income from there, or on dividends and interest on securities.",
+     "kind": "Exemption",
+     "dl": ""
+    }
+   ],
+   "notes": [
+    {
+     "break": "professional-tax-deduction",
+     "note": "Up to ₹2,500 a year here; claim what your pay slips show, in the old regime.",
+     "url": "https://manishpolidas.github.io/taxbachat/professional-tax-deduction/"
+    },
+    {
+     "break": "scheduled-tribe-exemption",
+     "note": "In Meghalaya it covers the specified tribal areas of the Khasi, Jaintia and Garo Hills.",
+     "url": "https://manishpolidas.github.io/taxbachat/scheduled-tribe-exemption/"
+    },
+    {
+     "break": "hra-exemption",
+     "note": "No city in Meghalaya is one of the eight 50% HRA cities, so the 40%-of-salary limit applies.",
+     "url": "https://manishpolidas.github.io/taxbachat/hra-exemption/"
+    }
+   ]
+  },
+  {
+   "code": "MZ",
+   "name": "Mizoram",
+   "union_territory": false,
+   "url": "https://manishpolidas.github.io/taxbachat/states/mizoram/",
+   "summary": "Professional tax applies, and Scheduled Tribe members living here pay no income tax on income from the state.",
+   "items": [
+    {
+     "name": "Professional tax",
+     "line": "Mizoram levies professional tax on salaries and professions, at most ₹2,500 a year, the cap the Constitution sets; your employer deducts it from your pay.",
+     "kind": "Professional tax",
+     "dl": ""
+    },
+    {
+     "name": "Scheduled Tribe income exemption",
+     "line": "Members of a Scheduled Tribe living in Mizoram pay no income tax on income from there, or on dividends and interest on securities.",
+     "kind": "Exemption",
+     "dl": ""
+    }
+   ],
+   "notes": [
+    {
+     "break": "professional-tax-deduction",
+     "note": "Up to ₹2,500 a year here; claim what your pay slips show, in the old regime.",
+     "url": "https://manishpolidas.github.io/taxbachat/professional-tax-deduction/"
+    },
+    {
+     "break": "scheduled-tribe-exemption",
+     "note": "Covers Scheduled Tribe members living anywhere in Mizoram.",
+     "url": "https://manishpolidas.github.io/taxbachat/scheduled-tribe-exemption/"
+    },
+    {
+     "break": "hra-exemption",
+     "note": "No city in Mizoram is one of the eight 50% HRA cities, so the 40%-of-salary limit applies.",
+     "url": "https://manishpolidas.github.io/taxbachat/hra-exemption/"
+    }
+   ]
+  },
+  {
+   "code": "NL",
+   "name": "Nagaland",
+   "union_territory": false,
+   "url": "https://manishpolidas.github.io/taxbachat/states/nagaland/",
+   "summary": "Professional tax applies, and Scheduled Tribe members living here pay no income tax on income from the state.",
+   "items": [
+    {
+     "name": "Professional tax",
+     "line": "Nagaland levies professional tax on salaries and professions, at most ₹2,500 a year, the cap the Constitution sets; your employer deducts it from your pay.",
+     "kind": "Professional tax",
+     "dl": ""
+    },
+    {
+     "name": "Scheduled Tribe income exemption",
+     "line": "Members of a Scheduled Tribe living in Nagaland pay no income tax on income from there, or on dividends and interest on securities.",
+     "kind": "Exemption",
+     "dl": ""
+    }
+   ],
+   "notes": [
+    {
+     "break": "professional-tax-deduction",
+     "note": "Up to ₹2,500 a year here; claim what your pay slips show, in the old regime.",
+     "url": "https://manishpolidas.github.io/taxbachat/professional-tax-deduction/"
+    },
+    {
+     "break": "scheduled-tribe-exemption",
+     "note": "Covers Scheduled Tribe members living anywhere in Nagaland.",
+     "url": "https://manishpolidas.github.io/taxbachat/scheduled-tribe-exemption/"
+    },
+    {
+     "break": "hra-exemption",
+     "note": "No city in Nagaland is one of the eight 50% HRA cities, so the 40%-of-salary limit applies.",
+     "url": "https://manishpolidas.github.io/taxbachat/hra-exemption/"
+    }
+   ]
+  },
+  {
+   "code": "OR",
+   "name": "Odisha",
+   "union_territory": false,
+   "url": "https://manishpolidas.github.io/taxbachat/states/odisha/",
+   "summary": "Being researched.",
+   "items": [],
+   "notes": [
+    {
+     "break": "hra-exemption",
+     "note": "No city in Odisha is one of the eight 50% HRA cities, so the 40%-of-salary limit applies.",
+     "url": "https://manishpolidas.github.io/taxbachat/hra-exemption/"
+    }
+   ]
+  },
+  {
+   "code": "PY",
+   "name": "Puducherry",
+   "union_territory": true,
+   "url": "https://manishpolidas.github.io/taxbachat/states/puducherry/",
+   "summary": "Being researched.",
+   "items": [],
+   "notes": [
+    {
+     "break": "hra-exemption",
+     "note": "No city in Puducherry is one of the eight 50% HRA cities, so the 40%-of-salary limit applies.",
+     "url": "https://manishpolidas.github.io/taxbachat/hra-exemption/"
+    }
+   ]
+  },
+  {
+   "code": "PB",
+   "name": "Punjab",
+   "union_territory": false,
+   "url": "https://manishpolidas.github.io/taxbachat/states/punjab/",
+   "summary": "A State Development Tax of up to ₹200 a month, and lower stamp duty for women.",
+   "items": [
+    {
+     "name": "State Development Tax",
+     "line": "Punjab’s State Development Tax, of up to ₹200 a month, is a tax on professions and employment, so it is claimed like professional tax.",
+     "kind": "Professional tax",
+     "dl": ""
+    },
+    {
+     "name": "Lower stamp duty for women",
+     "line": "Women buying property pay about 2 percentage points less stamp duty than men. Check the current rate with the state’s registration department (IGR) before you buy.",
+     "kind": "Stamp duty",
+     "dl": ""
+    }
+   ],
+   "notes": [
+    {
+     "break": "professional-tax-deduction",
+     "note": "Punjab’s State Development Tax counts; claim what your pay slips show, in the old regime.",
+     "url": "https://manishpolidas.github.io/taxbachat/professional-tax-deduction/"
+    },
+    {
+     "break": "hra-exemption",
+     "note": "No city in Punjab is one of the eight 50% HRA cities, so the 40%-of-salary limit applies.",
+     "url": "https://manishpolidas.github.io/taxbachat/hra-exemption/"
+    }
+   ]
+  },
+  {
+   "code": "RJ",
+   "name": "Rajasthan",
+   "union_territory": false,
+   "url": "https://manishpolidas.github.io/taxbachat/states/rajasthan/",
+   "summary": "No professional tax, and women pay less stamp duty on a home.",
+   "items": [
+    {
+     "name": "No professional tax",
+     "line": "Rajasthan doesn’t levy professional tax, so nothing is taken from your salary for it.",
+     "kind": "No professional tax",
+     "dl": ""
+    },
+    {
+     "name": "Lower stamp duty for women",
+     "line": "Women buying property pay about 1 percentage point less stamp duty than men. Check the current rate with the state’s registration department (IGR) before you buy.",
+     "kind": "Stamp duty",
+     "dl": ""
+    }
+   ],
+   "notes": [
+    {
+     "break": "professional-tax-deduction",
+     "note": "Rajasthan has no professional tax, so there is nothing to claim.",
+     "url": "https://manishpolidas.github.io/taxbachat/professional-tax-deduction/"
+    },
+    {
+     "break": "hra-exemption",
+     "note": "No city in Rajasthan is one of the eight 50% HRA cities, so the 40%-of-salary limit applies.",
+     "url": "https://manishpolidas.github.io/taxbachat/hra-exemption/"
+    }
+   ]
+  },
+  {
+   "code": "SK",
+   "name": "Sikkim",
+   "union_territory": false,
+   "url": "https://manishpolidas.github.io/taxbachat/states/sikkim/",
+   "summary": "Sikkimese individuals pay no income tax on income from Sikkim; professional tax applies.",
+   "items": [
+    {
+     "name": "Sikkimese income is tax-free",
+     "line": "Sikkimese individuals pay no income tax on income from a source in Sikkim, or on dividends and interest on securities.",
+     "kind": "Exemption",
+     "dl": ""
+    },
+    {
+     "name": "Professional tax",
+     "line": "Sikkim levies professional tax on salaries and professions, at most ₹2,500 a year, the cap the Constitution sets; your employer deducts it from your pay.",
+     "kind": "Professional tax",
+     "dl": ""
+    }
+   ],
+   "notes": [
+    {
+     "break": "sikkim-income-exemption",
+     "note": "Applies to Sikkimese individuals, for income from a source in Sikkim.",
+     "url": "https://manishpolidas.github.io/taxbachat/sikkim-income-exemption/"
+    },
+    {
+     "break": "professional-tax-deduction",
+     "note": "Up to ₹2,500 a year here; claim what your pay slips show, in the old regime.",
+     "url": "https://manishpolidas.github.io/taxbachat/professional-tax-deduction/"
+    },
+    {
+     "break": "hra-exemption",
+     "note": "No city in Sikkim is one of the eight 50% HRA cities, so the 40%-of-salary limit applies.",
+     "url": "https://manishpolidas.github.io/taxbachat/hra-exemption/"
+    }
+   ]
+  },
+  {
+   "code": "TN",
+   "name": "Tamil Nadu",
+   "union_territory": false,
+   "url": "https://manishpolidas.github.io/taxbachat/states/tamil-nadu/",
+   "summary": "Professional tax charged half-yearly, no road tax on electric vehicles until the end of 2027, and Chennai is a 50% HRA city.",
+   "items": [
+    {
+     "name": "Professional tax",
+     "line": "Charged half-yearly by your local body on half-yearly income, up to ₹1,250 a half-year, ₹2,500 a year.",
+     "kind": "Professional tax",
+     "dl": ""
+    },
+    {
+     "name": "No road tax on electric vehicles",
+     "line": "Tamil Nadu charges no road tax on electric vehicles until 31 December 2027.",
+     "kind": "Road tax",
+     "dl": ""
+    }
+   ],
+   "notes": [
+    {
+     "break": "professional-tax-deduction",
+     "note": "Up to ₹1,250 a half-year here, ₹2,500 a year; claim it in the old regime.",
+     "url": "https://manishpolidas.github.io/taxbachat/professional-tax-deduction/"
+    },
+    {
+     "break": "hra-exemption",
+     "note": "Chennai is a 50% HRA city; elsewhere in Tamil Nadu the limit is 40%.",
+     "url": "https://manishpolidas.github.io/taxbachat/hra-exemption/"
+    }
+   ]
+  },
+  {
+   "code": "TG",
+   "name": "Telangana",
+   "union_territory": false,
+   "url": "https://manishpolidas.github.io/taxbachat/states/telangana/",
+   "summary": "Professional tax of up to ₹200 a month, an EV road-tax waiver due to end on 31 December 2026, and Hyderabad is a 50% HRA city from April 2026.",
+   "items": [
+    {
+     "name": "Professional tax",
+     "line": "Telangana charges professional tax of up to ₹200 a month on salaries, deducted by your employer; lower salaries pay less or nothing.",
+     "kind": "Professional tax",
+     "dl": ""
+    },
+    {
+     "name": "No road tax on electric vehicles, for now",
+     "line": "Telangana’s road-tax waiver on electric vehicles is due to end on 31 December 2026; register a new EV by then to keep it.",
+     "kind": "Road tax",
+     "dl": "dec31"
+    }
+   ],
+   "notes": [
+    {
+     "break": "professional-tax-deduction",
+     "note": "Up to ₹200 a month here; claim what your pay slips show, in the old regime.",
+     "url": "https://manishpolidas.github.io/taxbachat/professional-tax-deduction/"
+    },
+    {
+     "break": "hra-exemption",
+     "note": "Hyderabad is a 50% HRA city from April 2026; elsewhere in Telangana the limit is 40%.",
+     "url": "https://manishpolidas.github.io/taxbachat/hra-exemption/"
+    }
+   ]
+  },
+  {
+   "code": "TR",
+   "name": "Tripura",
+   "union_territory": false,
+   "url": "https://manishpolidas.github.io/taxbachat/states/tripura/",
+   "summary": "Professional tax applies, and Scheduled Tribe members living here pay no income tax on income from the state.",
+   "items": [
+    {
+     "name": "Professional tax",
+     "line": "Tripura levies professional tax on salaries and professions, at most ₹2,500 a year, the cap the Constitution sets; your employer deducts it from your pay.",
+     "kind": "Professional tax",
+     "dl": ""
+    },
+    {
+     "name": "Scheduled Tribe income exemption",
+     "line": "Members of a Scheduled Tribe living in Tripura pay no income tax on income from there, or on dividends and interest on securities.",
+     "kind": "Exemption",
+     "dl": ""
+    }
+   ],
+   "notes": [
+    {
+     "break": "professional-tax-deduction",
+     "note": "Up to ₹2,500 a year here; claim what your pay slips show, in the old regime.",
+     "url": "https://manishpolidas.github.io/taxbachat/professional-tax-deduction/"
+    },
+    {
+     "break": "scheduled-tribe-exemption",
+     "note": "Covers Scheduled Tribe members living anywhere in Tripura.",
+     "url": "https://manishpolidas.github.io/taxbachat/scheduled-tribe-exemption/"
+    },
+    {
+     "break": "hra-exemption",
+     "note": "No city in Tripura is one of the eight 50% HRA cities, so the 40%-of-salary limit applies.",
+     "url": "https://manishpolidas.github.io/taxbachat/hra-exemption/"
+    }
+   ]
+  },
+  {
+   "code": "UP",
+   "name": "Uttar Pradesh",
+   "union_territory": false,
+   "url": "https://manishpolidas.github.io/taxbachat/states/uttar-pradesh/",
+   "summary": "No professional tax, a stamp duty concession for women, and road-tax relief only for electric vehicles made in the state.",
+   "items": [
+    {
+     "name": "No professional tax",
+     "line": "Uttar Pradesh doesn’t levy professional tax, so nothing is taken from your salary for it.",
+     "kind": "No professional tax",
+     "dl": ""
+    },
+    {
+     "name": "Lower stamp duty for women",
+     "line": "Women buyers get a 1 percentage point stamp duty concession, on property up to a set value. Check the current rate with the state’s registration department (IGR) before you buy.",
+     "kind": "Stamp duty",
+     "dl": ""
+    },
+    {
+     "name": "Road tax relief on electric vehicles made in UP",
+     "line": "Uttar Pradesh waives road tax only on electric vehicles made in the state, until October 2027.",
+     "kind": "Road tax",
+     "dl": ""
+    }
+   ],
+   "notes": [
+    {
+     "break": "professional-tax-deduction",
+     "note": "Uttar Pradesh has no professional tax, so there is nothing to claim.",
+     "url": "https://manishpolidas.github.io/taxbachat/professional-tax-deduction/"
+    },
+    {
+     "break": "hra-exemption",
+     "note": "Noida and Ghaziabad use the 40% HRA limit; only Delhi itself is a 50% city.",
+     "url": "https://manishpolidas.github.io/taxbachat/hra-exemption/"
+    }
+   ]
+  },
+  {
+   "code": "UT",
+   "name": "Uttarakhand",
+   "union_territory": false,
+   "url": "https://manishpolidas.github.io/taxbachat/states/uttarakhand/",
+   "summary": "No professional tax.",
+   "items": [
+    {
+     "name": "No professional tax",
+     "line": "Uttarakhand doesn’t levy professional tax, so nothing is taken from your salary for it.",
+     "kind": "No professional tax",
+     "dl": ""
+    }
+   ],
+   "notes": [
+    {
+     "break": "professional-tax-deduction",
+     "note": "Uttarakhand has no professional tax, so there is nothing to claim.",
+     "url": "https://manishpolidas.github.io/taxbachat/professional-tax-deduction/"
+    },
+    {
+     "break": "hra-exemption",
+     "note": "No city in Uttarakhand is one of the eight 50% HRA cities, so the 40%-of-salary limit applies.",
+     "url": "https://manishpolidas.github.io/taxbachat/hra-exemption/"
+    }
+   ]
+  },
+  {
+   "code": "WB",
+   "name": "West Bengal",
+   "union_territory": false,
+   "url": "https://manishpolidas.github.io/taxbachat/states/west-bengal/",
+   "summary": "Professional tax of ₹110 to ₹200 a month above ₹10,000, and Kolkata is a 50% HRA city.",
+   "items": [
+    {
+     "name": "Professional tax",
+     "line": "Nil up to ₹10,000 a month, then ₹110 (to ₹15,000), ₹130 (to ₹25,000), ₹150 (to ₹40,000) and ₹200 a month above ₹40,000.",
+     "kind": "Professional tax",
+     "dl": ""
+    }
+   ],
+   "notes": [
+    {
+     "break": "professional-tax-deduction",
+     "note": "₹110 to ₹200 a month here, depending on salary; claim it in the old regime.",
+     "url": "https://manishpolidas.github.io/taxbachat/professional-tax-deduction/"
+    },
+    {
+     "break": "hra-exemption",
+     "note": "Kolkata is a 50% HRA city; elsewhere in West Bengal the limit is 40%.",
+     "url": "https://manishpolidas.github.io/taxbachat/hra-exemption/"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,371 @@
+/* TaxBachat home page: the savings scale and the filters. */
+(function () {
+  var TB = window.TB;
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var DATA = JSON.parse($("#tb-data").textContent);
+  var SITE = TB.site;
+
+  /* ---------- The scale: every break with a figure, on one rupee scale ---------- */
+  var R = (function () {
+    var svg = $("#rsvg");
+    var PTS = DATA.pts;
+    var lo = Math.log10(300), hi = Math.log10(3e7);
+    var byS = {};
+    PTS.forEach(function (p) { byS[p[0]] = p; });
+    var f = function (v) { return (Math.log10(Math.max(300, Math.min(3e7, v))) - lo) / (hi - lo); };
+    var label = function (v, short) {
+      if (v >= 1e7) return "₹" + v / 1e7 + (short ? "Cr" : " crore");
+      if (v >= 1e5) return "₹" + v / 1e5 + (short ? "L" : " lakh");
+      if (v >= 1e3) return "₹" + v / 1e3 + "k";
+      return "₹" + v;
+    };
+    var self = { hover: DATA.pick, on: null, sweepX: null, onHover: null };
+    self.draw = function () {
+      var W = svg.clientWidth, H = svg.clientHeight;
+      if (!W) return null;
+      var on = self.on;
+      var list = on ? PTS.filter(function (p) { return on[p[0]]; }) : PTS;
+      $("#rcount").textContent = (on ? list.length + " of " + PTS.length + " with a figure match your filters." : PTS.length + " breaks with a figure.") + " Pick one to see it.";
+      var pad = 12, base = H - 34, step = W < 560 ? 6 : 7, sz = step - 2, cols = {}, sq = "";
+      var X = function (v) { return pad + f(v) * (W - pad * 2); };
+      for (var i = list.length - 1; i >= 0; i--) {
+        var p = list[i], x = Math.round(X(p[2]) / step) * step, n = (cols[x] = (cols[x] || 0) + 1);
+        sq += '<rect x="' + (x - sz / 2) + '" y="' + (base - 4 - n * step) + '" width="' + sz + '" height="' + sz +
+          '" fill="' + (self.hover === p[0] ? "#FF4A00" : "#000") + '" data-s="' + p[0] + '"><title>' +
+          TB.esc(p[1]) + ": up to " + TB.inr(p[2]) + "</title></rect>";
+      }
+      var minor = "";
+      for (var k = 0; k <= 100; k++) minor += "M" + X(Math.pow(10, lo + (hi - lo) * k / 100)).toFixed(1) + " " + base + "v4";
+      var ax = '<path d="' + minor + '" stroke="#585D65" stroke-width=".7"/>';
+      [300, 1e3, 3e3, 1e4, 3e4, 1e5, 3e5, 1e6, 3e6, 1e7, 3e7].forEach(function (v) {
+        var major = [1e3, 1e4, 1e5, 1e6, 1e7].indexOf(v) >= 0;
+        if (W < 560 && !major) return;
+        var x = X(v);
+        ax += '<path d="M' + x + " " + base + "v" + (major ? 13 : 8) + '" stroke="#000" stroke-width="' + (major ? 1.4 : 1) + '"/>' +
+          '<text class="c" x="' + x + '" y="' + (base + 28) + '" font-size="' + (major ? 15 : 13) + '" text-anchor="middle" fill="' +
+          (major ? "#000" : "#585D65") + '">' + label(v, W < 560) + "</text>";
+      });
+      var cur = byS[self.hover], pin = "", px = null;
+      if (cur && (!on || on[self.hover])) {
+        px = X(cur[2]);
+        var cx = self.sweepX === null ? px : self.sweepX, right = cx > W * 0.58;
+        var tx = right ? cx - 10 : cx + 10, an = right ? "end" : "start";
+        pin = '<path d="M' + cx + " 6V" + (base + 6) + '" stroke="#FF4A00" stroke-width="2"/><path d="M' + (cx - 5) +
+          ' 0h10l-5 7z" fill="#FF4A00"/><text x="' + tx + '" y="20" text-anchor="' + an + '" font-size="15" font-weight="600">' +
+          TB.esc(cur[1]) + '</text><text class="c" x="' + tx + '" y="40" text-anchor="' + an + '" font-size="19">up to ' +
+          TB.inr(cur[2]) + "</text>";
+      }
+      svg.innerHTML = '<path d="M' + pad + " " + base + "H" + (W - pad) + '" stroke="#000" stroke-width="1.6"/>' + ax + sq + pin;
+      return px;
+    };
+    self.hot = function (s) {
+      if (s === self.hover || !byS[s]) return;
+      self.hover = s;
+      self.draw();
+      if (self.onHover) self.onHover(s);
+    };
+    self.sweep = function () {
+      var end = self.draw();
+      if (end === null || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var t0 = performance.now();
+      var tick = function (now) {
+        var p = Math.min(1, (now - t0) / 1100), e = 1 - Math.pow(1 - p, 3);
+        self.sweepX = 12 + (end - 12) * e;
+        self.draw();
+        if (p < 1) requestAnimationFrame(tick);
+        else { self.sweepX = null; self.draw(); }
+      };
+      requestAnimationFrame(tick);
+    };
+    svg.addEventListener("mousemove", function (e) {
+      var s = e.target.getAttribute && e.target.getAttribute("data-s");
+      if (s) self.hot(s);
+    });
+    svg.addEventListener("click", function (e) {
+      var s = e.target.getAttribute && e.target.getAttribute("data-s");
+      if (s) location.href = TB.base + s + "/";
+    });
+    if (window.ResizeObserver) new ResizeObserver(function () { self.draw(); }).observe(svg);
+    return self;
+  })();
+
+  /* ---------- Rows and state ---------- */
+  var fed = $("#fed");
+  var rows = $$("#fed .it").map(function (e) {
+    var d = e.dataset, b = +(d.b || 0);
+    return {
+      e: e, w: e.parentNode, slug: d.slug, c: d.c, f: d.f.split(" "), k: d.k, h: d.h, r: d.r, d: d.d || "", b: b,
+      o: d.s === "ended" ? -3 : b || (d.k === "Tax-free later" ? -1 : -2),
+      s: d.s || "open", n: "n" in d, l: d.l || "",
+      name: e.querySelector(".nm").textContent, line: e.querySelector(".ds").textContent,
+      law: (e.querySelector(".lw") || {}).textContent || "", basis: (e.querySelector(".upto em") || {}).textContent || "",
+      rg: (e.querySelector(".rg") || {}).textContent || "",
+      t: (e.textContent + " " + (d.x || "")).toLowerCase()
+    };
+  });
+  var bySlug = {};
+  rows.forEach(function (r) { bySlug[r.slug] = r; r.tn = r.t.replace(/\s+/g, ""); });
+  var OPEN = rows.filter(function (r) { return r.s !== "ended"; }).length;
+  var ORDER = { dec15: 1, dec31: 2, mar15: 3, mar31: 4, itr: 5, event: 6, "": 9 };
+  var DL = DATA.deadlines;
+  var t = { q: "", rg: "", state: "", sort: "worth", cat: "all", who: [], k: "", h: "", w: "", v: "", n: false, o: false, more: false };
+  var sorted = "worth";
+
+  var P = new URLSearchParams(location.search);
+  ["q", "rg", "state", "sort", "cat", "k", "h", "w", "v"].forEach(function (k) { if (P.get(k)) t[k] = P.get(k); });
+  if (P.get("who")) t.who = P.get("who").split(",");
+  t.n = P.get("n") === "1";
+  t.o = P.get("o") === "1";
+  t.state = (t.state || "").toUpperCase();
+  try {
+    if (!P.toString()) {
+      var saved = JSON.parse(localStorage.getItem("tb-f") || "{}");
+      if (saved.state) t.state = saved.state;
+      if (saved.who) t.who = saved.who;
+      if (saved.rg) t.rg = saved.rg;
+    }
+  } catch (e) {}
+  if (!DATA.states[t.state]) t.state = "";
+
+  function qOK(r) {
+    if (!t.q) return true;
+    var q = t.q.toLowerCase().trim();
+    var bare = q.replace(/^(section|sec\.?|u\/s|§)\s*/, "").replace(/\s+/g, "");
+    return r.t.indexOf(q) >= 0 || (bare.length > 1 && r.tn.indexOf(bare) >= 0);
+  }
+  function match(r, skipCat) {
+    if (!qOK(r)) return false;
+    if (!skipCat && t.cat !== "all" && r.c !== t.cat) return false;
+    if (t.who.length && !r.f.some(function (x) { return t.who.indexOf(x) >= 0; })) return false;
+    if (t.rg === "new" && r.r === "old") return false;
+    if (t.rg === "old" && r.r === "new") return false;
+    if (t.k && r.k !== t.k) return false;
+    if (t.h && r.h !== t.h) return false;
+    if (t.w && (t.w === "any" ? r.d : r.d !== t.w)) return false;
+    if (t.v) {
+      var b = r.b;
+      if ((t.v === "big" && b < 1e5) || (t.v === "mid" && (b < 1e4 || b >= 1e5)) ||
+          (t.v === "small" && (b <= 0 || b >= 1e4)) || (t.v === "dep" && b)) return false;
+    }
+    if (t.n && !r.n) return false;
+    if (t.o && r.s === "ended") return false;
+    return true;
+  }
+  function cmp(a, b) {
+    if (t.sort === "az") return a.name.localeCompare(b.name);
+    if (t.sort === "soon") return ORDER[a.d] - ORDER[b.d] || b.o - a.o;
+    if (t.sort === "sec") return a.l.localeCompare(b.l, undefined, { numeric: true }) || b.o - a.o;
+    return b.o - a.o;
+  }
+  var label = function (sel) {
+    var el = $(sel);
+    if (!el) return "";
+    var c = el.cloneNode(true), sup = c.querySelector("sup");
+    if (sup) sup.remove();
+    return c.textContent.trim();
+  };
+  function described() {
+    var bits = [];
+    if (t.rg) bits.push(t.rg === "new" ? "works in the new regime" : "the old regime");
+    if (t.who.length) bits.push("who: " + t.who.map(function (w) { return label('.key[data-who="' + w + '"]') || w; }).join(", "));
+    if (t.state && stateInfo) bits.push("state: " + stateInfo.n);
+    if (t.cat !== "all") bits.push("topic: " + label('#topics [data-cat="' + t.cat + '"]'));
+    if (t.w) bits.push(label('.opt[data-f="w"][data-v="' + t.w + '"]'));
+    if (t.k) bits.push(label('.opt[data-f="k"][data-v="' + t.k + '"]'));
+    return bits.join("; ");
+  }
+  function prompt() {
+    var d = described();
+    return "Read " + SITE + "/breaks.md, the list of every income-tax break in India for tax year 2026-27" +
+      (d ? " (I filtered it to " + d + ")" : "") +
+      ". I'll attach last year's ITR, my Form 16 (now Form 130) and my AIS; if they aren't attached, ask me for them, or for the figures you need, before you start. " +
+      "First tell me whether the old or the new regime is cheaper for me. Then tell me which breaks apply to me, what each is worth on my numbers and which I have to act on by 31 March. " +
+      "For each one that fits, open its page (the .md link on its line) and use its steps, what you need and what to watch out for to tell me exactly what to do and by when. " +
+      "Never count two that share a limit twice (80C's ₹1.5 lakh covers many), and say what you would need to know to be sure.";
+  }
+  function markdown(list) {
+    var d = described();
+    var out = "# Income-tax breaks in India" + (d ? " (" + d + ")" : "") + ", tax year 2026-27\nFrom " + SITE + "/. Information, not advice.\n\n";
+    if (stateInfo) {
+      out += stateInfo.rows.map(function (a) { return "- **" + a.name + "** (" + stateInfo.n + "): " + a.line; }).join("\n");
+      if (stateInfo.rows.length) out += "\n";
+    }
+    return out + list.map(function (r) {
+      return "- **" + r.name + "** (" + r.law + "; " + r.rg + "): " + r.line +
+        (r.b ? " Up to " + TB.inr(r.b) + " a year " + r.basis + "." : "") +
+        (r.d && DL[r.d] ? (r.d === "event" ? " Timing: at a sale, a job change or retirement." : " Deadline: " + DL[r.d] + ".") : "") + " " + SITE + "/" + r.slug + ".md";
+    }).join("\n");
+  }
+
+  var shown = rows;
+  function paint() {
+    shown = rows.filter(function (r) { return match(r); });
+    var keep = new Set(shown);
+    rows.forEach(function (r) { r.w.hidden = !keep.has(r); });
+    if (t.sort !== sorted) {
+      sorted = t.sort;
+      var frag = document.createDocumentFragment();
+      rows.slice().sort(cmp).forEach(function (r) { frag.appendChild(r.w); });
+      fed.appendChild(frag);
+    }
+    shown.sort(cmp);
+    $("#nothing").hidden = shown.length > 0;
+    var openShown = shown.filter(function (r) { return r.s !== "ended"; }).length;
+    $("#rtext").innerHTML = "<b>" + openShown + "</b> of " + OPEN + " breaks" +
+      (t.state && stateInfo ? " and <b>" + stateInfo.rows.length + "</b> for " + TB.esc(stateInfo.n) : "") +
+      { worth: ", worth most first", soon: ", soonest deadline first", az: ", A to Z", sec: ", by section" }[t.sort] + ".";
+    var hiddenByFilters = t.q ? rows.filter(function (r) { return qOK(r) && !match(r); }).length : 0;
+    if (hiddenByFilters) {
+      $("#rtext").innerHTML += ' <span class="hid">' + hiddenByFilters + " more " + (hiddenByFilters === 1 ? "matches" : "match") +
+        " your search but " + (hiddenByFilters === 1 ? "is" : "are") + ' hidden by your filters. <button class="lnk" id="unhide">Show ' +
+        (hiddenByFilters === 1 ? "it" : "them") + "</button></span>";
+    }
+    var active = t.who.length + ["k", "h", "w", "v", "rg"].filter(function (k) { return t[k]; }).length +
+      (t.n ? 1 : 0) + (t.o ? 1 : 0) + (t.cat !== "all" ? 1 : 0) + (t.q ? 1 : 0);
+    $("#clear").hidden = !active;
+    $$("#topics button").forEach(function (b) {
+      var c = b.getAttribute("data-cat");
+      var n = rows.filter(function (r) { return r.s !== "ended" && (c === "all" || r.c === c) && match(r, true); }).length;
+      b.lastChild.textContent = n;
+      b.hidden = !n && c !== "all";
+      b.className = t.cat === c ? "on" : "";
+    });
+    $$(".key").forEach(function (b) { b.setAttribute("aria-pressed", t.who.indexOf(b.getAttribute("data-who")) >= 0); });
+    $$(".opt").forEach(function (b) { b.classList.toggle("on", (t[b.getAttribute("data-f")] || "") === b.getAttribute("data-v")); });
+    $$(".tog").forEach(function (b) { b.setAttribute("aria-pressed", !!t[b.getAttribute("data-t")]); });
+    $$(".rail [data-when]").forEach(function (b) {
+      var w = b.getAttribute("data-when");
+      if (w) b.setAttribute("aria-pressed", t.w === w);
+    });
+    var more = ["k", "h", "w", "v"].filter(function (k) { return t[k]; }).length + (t.n ? 1 : 0) + (t.o ? 1 : 0);
+    $("#nf").textContent = more || "";
+    $("#panel").classList.toggle("on", t.more);
+    $("#more").setAttribute("aria-expanded", t.more);
+    $("#sort").value = t.sort;
+    $("#st").value = t.state;
+    $("#rg").value = t.rg;
+    $("#st").classList.toggle("on", !!t.state);
+    $("#rg").classList.toggle("on", !!t.rg);
+    if ($("#q").value !== t.q) $("#q").value = t.q;
+    notes();
+    var on = {};
+    shown.forEach(function (r) { on[r.slug] = 1; });
+    R.on = shown.length === rows.length ? null : on;
+    var top = shown.filter(function (r) { return r.b; })[0];
+    if (R.on && !on[R.hover] && top) { R.hover = top.slug; R.onHover(top.slug); }
+    R.draw();
+    $("#promptBox").textContent = prompt();
+    var oc = $("#openC"), og = $("#openG");
+    if (oc) {
+      oc.href = "https://claude.ai/new?q=" + encodeURIComponent(prompt());
+      og.href = "https://chatgpt.com/?q=" + encodeURIComponent(prompt());
+    }
+    var u = new URLSearchParams();
+    ["q", "rg", "state", "cat", "k", "h", "w", "v"].forEach(function (k) {
+      if (t[k] && t[k] !== "all") u.set(k, k === "state" ? t[k].toLowerCase() : t[k]);
+    });
+    if (t.sort !== "worth") u.set("sort", t.sort);
+    if (t.who.length) u.set("who", t.who.join(","));
+    if (t.n) u.set("n", "1");
+    if (t.o) u.set("o", "1");
+    var qs = u.toString();
+    history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
+    try { localStorage.setItem("tb-f", JSON.stringify({ state: t.state, who: t.who, rg: t.rg })); } catch (e) {}
+  }
+
+  var stateInfo = null;
+  function pickState() {
+    stateInfo = t.state ? DATA.states[t.state] : null;
+    var box = $("#stsec");
+    if (!stateInfo) {
+      box.hidden = true;
+      box.innerHTML = "";
+      paint();
+      return;
+    }
+    var s = stateInfo;
+    box.innerHTML = '<div class="sec"><h2>' + TB.esc(s.n) + '</h2><span><a href="' + TB.base + "states/" + s.slug + '/">' +
+      (s.rows.length ? s.rows.length + " state " + (s.rows.length === 1 ? "item" : "items") + ", on a page of its own" : "Its page") + "</a></span></div>" +
+      (s.rows.length ? s.rows.map(function (a) {
+        return '<div class="strow"><span class="nm">' + TB.esc(a.name) + '</span><span class="ds">' + TB.esc(a.line) +
+          '</span><span class="tags"><span>' + TB.esc(a.kind) + "</span>" + (a.dl && DL[a.dl] ? '<span class="dl">By ' + DL[a.dl] + "</span>" : "") + "</span></div>";
+      }).join("") : '<p class="none">State items for ' + TB.esc(s.n) + " are still being researched. Every all-India break below still applies.</p>") +
+      '<div class="sec"><h2>All India</h2><span></span></div>';
+    box.hidden = false;
+    paint();
+  }
+  function notes() {
+    $$("#fed .stn").forEach(function (n) { n.remove(); });
+    if (!stateInfo) return;
+    Object.keys(stateInfo.notes || {}).forEach(function (slug) {
+      var r = bySlug[slug];
+      if (!r) return;
+      var s = document.createElement("span");
+      s.className = "stn";
+      s.textContent = stateInfo.notes[slug];
+      r.e.children[1].appendChild(s);
+    });
+  }
+
+  R.onHover = function (s) {
+    var h = $(".it.hot");
+    if (h) h.classList.remove("hot");
+    if (bySlug[s]) bySlug[s].e.classList.add("hot");
+  };
+  fed.addEventListener("mouseover", function (e) {
+    var it = e.target.closest(".it");
+    if (it) R.hot(it.getAttribute("data-slug"));
+  });
+
+  function reset() {
+    t.cat = "all"; t.who = []; t.k = t.h = t.w = t.v = t.rg = ""; t.n = t.o = false;
+  }
+  document.addEventListener("click", function (e) {
+    var n = e.target, a;
+    if ((a = n.closest(".key[data-who]"))) {
+      var w = a.getAttribute("data-who"), i = t.who.indexOf(w);
+      if (i >= 0) t.who.splice(i, 1); else t.who.push(w);
+      return paint();
+    }
+    if ((a = n.closest(".rail [data-when]"))) {
+      var d = a.getAttribute("data-when");
+      t.w = d && t.w !== d ? d : "";
+      return paint();
+    }
+    if ((a = n.closest("#topics [data-cat]"))) { t.cat = a.getAttribute("data-cat"); return paint(); }
+    if ((a = n.closest(".opt[data-f]"))) { t[a.getAttribute("data-f")] = a.getAttribute("data-v"); return paint(); }
+    if ((a = n.closest(".tog[data-t]"))) { var k = a.getAttribute("data-t"); t[k] = !t[k]; return paint(); }
+    if ((a = n.closest("button[data-copy]"))) {
+      return TB.copyText(a.getAttribute("data-copy") === "prompt" ? prompt() : markdown(shown), a);
+    }
+    if (n.closest("#more")) { t.more = !t.more; return paint(); }
+    if (n.id === "unhide") { reset(); return paint(); }
+    if (n.id === "clear") { t.q = ""; reset(); return paint(); }
+  });
+  $("#q").addEventListener("input", function (e) { t.q = e.target.value; paint(); });
+  $("#sort").addEventListener("change", function (e) { t.sort = e.target.value; paint(); });
+  $("#rg").addEventListener("change", function (e) { t.rg = e.target.value; paint(); });
+  $("#st").addEventListener("change", function (e) { t.state = e.target.value; pickState(); });
+
+  function paintSaves() {
+    $$("#fed .sv").forEach(function (b) {
+      var s = b.getAttribute("data-s"), on = TB.list.indexOf(s) >= 0;
+      b.setAttribute("aria-pressed", on);
+      b.textContent = on ? "Saved" : "Save";
+      b.setAttribute("aria-label", (on ? "Saved: " : "Save ") + (bySlug[s] ? bySlug[s].name : s));
+    });
+  }
+  fed.addEventListener("click", function (e) {
+    var b = e.target.closest(".sv");
+    if (!b) return;
+    TB.toggle(b.getAttribute("data-s"));
+    paintSaves();
+  });
+  paintSaves();
+  TB.onFresh.push(paintSaves);
+
+  pickState();
+  R.onHover(R.hover);
+  R.sweep();
+})();

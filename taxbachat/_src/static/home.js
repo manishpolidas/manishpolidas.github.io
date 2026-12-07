@@ -155,7 +155,7 @@
   function cmp(a, b) {
     if (t.sort === "az") return a.name.localeCompare(b.name);
     if (t.sort === "soon") return ORDER[a.d] - ORDER[b.d] || b.o - a.o;
-    if (t.sort === "sec") return a.l.localeCompare(b.l, undefined, { numeric: true }) || b.o - a.o;
+    if (t.sort === "sec") return (!a.l - !b.l) || a.l.localeCompare(b.l, undefined, { numeric: true }) || b.o - a.o;
     return b.o - a.o;
   }
   var label = function (sel) {
@@ -192,7 +192,7 @@
       if (stateInfo.rows.length) out += "\n";
     }
     return out + list.map(function (r) {
-      return "- **" + r.name + "** (" + r.law + "; " + r.rg + "): " + r.line +
+      return "- **" + r.name + "** (" + (r.law || "no section of its own") + "; " + r.rg + "): " + r.line +
         (r.b ? " Up to " + TB.inr(r.b) + " a year " + r.basis + "." : "") +
         (r.d && DL[r.d] ? (r.d === "event" ? " Timing: at a sale, a job change or retirement." : " Deadline: " + DL[r.d] + ".") : "") + " " + SITE + "/" + r.slug + ".md";
     }).join("\n");

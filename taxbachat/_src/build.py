@@ -235,8 +235,12 @@ def sec(s):
         return s
     secs = [p for p in parts if p[0].isdigit()]
     rest = [p.replace("Sch. ", "Schedule ") for p in parts if not p[0].isdigit()]
-    words = ([("section " if len(secs) == 1 else "sections ") + join_and(secs)] if secs else []) + rest
-    return join_and(words)
+    if not secs:
+        return join_and(rest)
+    head = "section " if len(secs) == 1 else "sections "
+    if not rest:
+        return head + join_and(secs)
+    return join_and([head + ", ".join(secs)] + rest)
 
 
 def law_kind(b):
@@ -374,6 +378,14 @@ def amount_cell(b):
     if b["kind"] == "Tax-free later":
         return f'<span class="upto"><b class="k">Tax-free later</b>{em}</span>'
     return f'<span class="upto"><b class="m">Depends</b>{em}</span>'
+
+
+NOT_HERE = '<span class="m">Not here</span>'
+
+
+def not_here(note):
+    """A state note saying the break doesn't apply there."""
+    return "nothing to claim" in note or bool(re.search(r"isn['’]t one of the listed areas", note))
 
 
 def short_amount(b):
@@ -1012,7 +1024,8 @@ def build_states():
         nh = ""
         if notes:
             nh = ('<section class="sp"><h2>How it changes the all-India breaks</h2><div class="hl">' + "".join(
-                f'<a href="{b["url"]}"><b>{E(b["name"])}</b><i>{E(t)}</i>{short_amount(b)}</a>' for b, t in notes)
+                f'<a href="{b["url"]}"><b>{E(b["name"])}</b><i>{E(t)}</i>'
+                f'{NOT_HERE if not_here(t) else short_amount(b)}</a>' for b, t in notes)
                 + "</div></section>")
         body = (f'<main class="w"><article class="bp state">{crumb((C.BASE + "states/", "States"), (None, name))}'
                 f'<h1>{nw("Tax breaks in " + name)}</h1><p class="lede">{E(summ)}</p>'

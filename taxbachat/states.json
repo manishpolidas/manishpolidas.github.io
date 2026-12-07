@@ -7,9 +7,21 @@
    "name": "Andaman and Nicobar Islands",
    "union_territory": true,
    "url": "https://manishpolidas.github.io/taxbachat/states/andaman-and-nicobar-islands/",
-   "summary": "Being researched.",
-   "items": [],
+   "summary": "No professional tax.",
+   "items": [
+    {
+     "name": "No professional tax",
+     "line": "The Andaman and Nicobar Islands don’t levy professional tax, so nothing is taken from your salary for it.",
+     "kind": "No professional tax",
+     "dl": ""
+    }
+   ],
    "notes": [
+    {
+     "break": "professional-tax-deduction",
+     "note": "The Andaman and Nicobar Islands have no professional tax, so there is nothing to claim.",
+     "url": "https://manishpolidas.github.io/taxbachat/professional-tax-deduction/"
+    },
     {
      "break": "hra-exemption",
      "note": "No city in the Andaman and Nicobar Islands is one of the eight 50% HRA cities, so the 40%-of-salary limit applies.",
@@ -141,9 +153,27 @@
    "name": "Chandigarh",
    "union_territory": true,
    "url": "https://manishpolidas.github.io/taxbachat/states/chandigarh/",
-   "summary": "Being researched.",
-   "items": [],
+   "summary": "No professional tax, and no road tax on electric vehicles bought and registered in the city.",
+   "items": [
+    {
+     "name": "No professional tax",
+     "line": "Chandigarh doesn’t levy professional tax, so nothing is taken from your salary for it.",
+     "kind": "No professional tax",
+     "dl": ""
+    },
+    {
+     "name": "No road tax on electric vehicles",
+     "line": "Chandigarh waives road tax and registration fees on electric vehicles bought and registered in the city, under its EV policy.",
+     "kind": "Road tax",
+     "dl": ""
+    }
+   ],
    "notes": [
+    {
+     "break": "professional-tax-deduction",
+     "note": "Chandigarh has no professional tax, so there is nothing to claim.",
+     "url": "https://manishpolidas.github.io/taxbachat/professional-tax-deduction/"
+    },
     {
      "break": "hra-exemption",
      "note": "Chandigarh isn’t one of the eight 50% HRA cities, so the 40%-of-salary limit applies.",
@@ -183,9 +213,21 @@
    "name": "Dadra and Nagar Haveli and Daman and Diu",
    "union_territory": true,
    "url": "https://manishpolidas.github.io/taxbachat/states/dadra-and-nagar-haveli-and-daman-and-diu/",
-   "summary": "Being researched.",
-   "items": [],
+   "summary": "No professional tax.",
+   "items": [
+    {
+     "name": "No professional tax",
+     "line": "Dadra and Nagar Haveli and Daman and Diu doesn’t levy professional tax, so nothing is taken from your salary for it.",
+     "kind": "No professional tax",
+     "dl": ""
+    }
+   ],
    "notes": [
+    {
+     "break": "professional-tax-deduction",
+     "note": "Dadra and Nagar Haveli and Daman and Diu has no professional tax, so there is nothing to claim.",
+     "url": "https://manishpolidas.github.io/taxbachat/professional-tax-deduction/"
+    },
     {
      "break": "hra-exemption",
      "note": "No city in Dadra and Nagar Haveli and Daman and Diu is one of the eight 50% HRA cities, so the 40%-of-salary limit applies.",
@@ -237,9 +279,21 @@
    "name": "Goa",
    "union_territory": false,
    "url": "https://manishpolidas.github.io/taxbachat/states/goa/",
-   "summary": "Being researched.",
-   "items": [],
+   "summary": "No professional tax.",
+   "items": [
+    {
+     "name": "No professional tax",
+     "line": "Goa doesn’t levy professional tax, so nothing is taken from your salary for it.",
+     "kind": "No professional tax",
+     "dl": ""
+    }
+   ],
    "notes": [
+    {
+     "break": "professional-tax-deduction",
+     "note": "Goa has no professional tax, so there is nothing to claim.",
+     "url": "https://manishpolidas.github.io/taxbachat/professional-tax-deduction/"
+    },
     {
      "break": "hra-exemption",
      "note": "No city in Goa is one of the eight 50% HRA cities, so the 40%-of-salary limit applies.",
@@ -345,9 +399,32 @@
    "name": "Jammu and Kashmir",
    "union_territory": true,
    "url": "https://manishpolidas.github.io/taxbachat/states/jammu-and-kashmir/",
-   "summary": "Being researched.",
-   "items": [],
+   "summary": "No professional tax, and women pay less stamp duty on a home.",
+   "items": [
+    {
+     "name": "No professional tax",
+     "line": "Jammu and Kashmir doesn’t levy professional tax, so nothing is taken from your salary for it.",
+     "kind": "No professional tax",
+     "dl": ""
+    },
+    {
+     "name": "Lower stamp duty for women",
+     "line": "Women buying property pay 3% stamp duty, less than men pay. Check the current rate with the state’s registration department (IGR) before you buy.",
+     "kind": "Stamp duty",
+     "dl": ""
+    }
+   ],
    "notes": [
+    {
+     "break": "professional-tax-deduction",
+     "note": "Jammu and Kashmir has no professional tax, so there is nothing to claim.",
+     "url": "https://manishpolidas.github.io/taxbachat/professional-tax-deduction/"
+    },
+    {
+     "break": "scheduled-tribe-exemption",
+     "note": "Jammu and Kashmir isn’t one of the listed areas; of the former state, only Ladakh is covered.",
+     "url": "https://manishpolidas.github.io/taxbachat/scheduled-tribe-exemption/"
+    },
     {
      "break": "hra-exemption",
      "note": "No city in Jammu and Kashmir is one of the eight 50% HRA cities, so the 40%-of-salary limit applies.",
@@ -474,9 +551,26 @@
    "name": "Lakshadweep",
    "union_territory": true,
    "url": "https://manishpolidas.github.io/taxbachat/states/lakshadweep/",
-   "summary": "Being researched.",
-   "items": [],
+   "summary": "No professional tax, and the Scheduled Tribe income-tax exemption doesn’t extend to Lakshadweep.",
+   "items": [
+    {
+     "name": "No professional tax",
+     "line": "Lakshadweep doesn’t levy professional tax, so nothing is taken from your salary for it.",
+     "kind": "No professional tax",
+     "dl": ""
+    }
+   ],
    "notes": [
+    {
+     "break": "professional-tax-deduction",
+     "note": "Lakshadweep has no professional tax, so there is nothing to claim.",
+     "url": "https://manishpolidas.github.io/taxbachat/professional-tax-deduction/"
+    },
+    {
+     "break": "scheduled-tribe-exemption",
+     "note": "Lakshadweep isn’t one of the listed areas, so Scheduled Tribe members here pay income tax as usual.",
+     "url": "https://manishpolidas.github.io/taxbachat/scheduled-tribe-exemption/"
+    },
     {
      "break": "hra-exemption",
      "note": "No city in Lakshadweep is one of the eight 50% HRA cities, so the 40%-of-salary limit applies.",
@@ -713,9 +807,33 @@
    "name": "Odisha",
    "union_territory": false,
    "url": "https://manishpolidas.github.io/taxbachat/states/odisha/",
-   "summary": "Being researched.",
-   "items": [],
+   "summary": "No professional tax since April 2026, lower stamp duty for women, and an EV road-tax waiver due to end on 31 December 2026.",
+   "items": [
+    {
+     "name": "No professional tax",
+     "line": "Odisha abolished professional tax from 1 April 2026, so nothing is taken from your salary for it.",
+     "kind": "No professional tax",
+     "dl": ""
+    },
+    {
+     "name": "Lower stamp duty for women",
+     "line": "Women buying property pay 4% stamp duty, against 5% for men; this covers flats too. Check the current rate with the state’s registration department (IGR) before you buy.",
+     "kind": "Stamp duty",
+     "dl": ""
+    },
+    {
+     "name": "No road tax on electric vehicles, for now",
+     "line": "Odisha’s road-tax and registration-fee waiver on electric vehicles is due to end on 31 December 2026; register a new EV by then to get it.",
+     "kind": "Road tax",
+     "dl": "dec31"
+    }
+   ],
    "notes": [
+    {
+     "break": "professional-tax-deduction",
+     "note": "Odisha abolished professional tax from 1 April 2026, so for 2026-27 there is normally nothing to claim.",
+     "url": "https://manishpolidas.github.io/taxbachat/professional-tax-deduction/"
+    },
     {
      "break": "hra-exemption",
      "note": "No city in Odisha is one of the eight 50% HRA cities, so the 40%-of-salary limit applies.",
@@ -728,9 +846,27 @@
    "name": "Puducherry",
    "union_territory": true,
    "url": "https://manishpolidas.github.io/taxbachat/states/puducherry/",
-   "summary": "Being researched.",
-   "items": [],
+   "summary": "Professional tax charged half-yearly by local bodies, and women who live here pay half the usual stamp duty on a home.",
+   "items": [
+    {
+     "name": "Professional tax",
+     "line": "Charged by your municipality or commune panchayat on half-yearly income: nil below ₹1 lakh, then ₹250 to ₹1,250 a half-year, ₹2,500 a year at most.",
+     "kind": "Professional tax",
+     "dl": ""
+    },
+    {
+     "name": "Lower stamp duty for women",
+     "line": "Women who live permanently in Puducherry pay half the usual stamp duty on property bought in their name. Check the current rate with the state’s registration department (IGR) before you buy.",
+     "kind": "Stamp duty",
+     "dl": ""
+    }
+   ],
    "notes": [
+    {
+     "break": "professional-tax-deduction",
+     "note": "Up to ₹1,250 a half-year here, ₹2,500 a year; claim it in the old regime.",
+     "url": "https://manishpolidas.github.io/taxbachat/professional-tax-deduction/"
+    },
     {
      "break": "hra-exemption",
      "note": "No city in Puducherry is one of the eight 50% HRA cities, so the 40%-of-salary limit applies.",

@@ -34,8 +34,15 @@ PT_NOTE = "Up to ₹2,500 a year here; claim what your pay slips show, in the ol
 NO_PT_NOTE = "{} has no professional tax, so there is nothing to claim."
 
 S = {
-    "AN": dict(summary="Being researched.", rows=[],
-               notes={"hra-exemption": _hra40("the Andaman and Nicobar Islands")}),
+    "AN": dict(
+        summary="No professional tax.",
+        rows=[dict(name="No professional tax",
+                   line="The Andaman and Nicobar Islands don't levy professional tax, so nothing is taken from your "
+                        "salary for it.",
+                   kind="No professional tax", dl="")],
+        notes={"professional-tax-deduction": "The Andaman and Nicobar Islands have no professional tax, so there is "
+                                             "nothing to claim.",
+               "hra-exemption": _hra40("the Andaman and Nicobar Islands")}),
     "AP": dict(
         summary="Professional tax of up to ₹200 a month on salaries.",
         rows=[dict(name="Professional tax",
@@ -62,8 +69,15 @@ S = {
         summary="Professional tax of up to ₹2,500 a year.",
         rows=[_pt("Bihar")],
         notes={"professional-tax-deduction": PT_NOTE, "hra-exemption": _hra40("Bihar")}),
-    "CH": dict(summary="Being researched.", rows=[],
-               notes={"hra-exemption": "Chandigarh isn't one of the eight 50% HRA cities, so the 40%-of-salary limit applies."}),
+    "CH": dict(
+        summary="No professional tax, and no road tax on electric vehicles bought and registered in the city.",
+        rows=[_no_pt("Chandigarh"),
+              dict(name="No road tax on electric vehicles",
+                   line="Chandigarh waives road tax and registration fees on electric vehicles bought and registered "
+                        "in the city, under its EV policy.",
+                   kind="Road tax", dl="")],
+        notes={"professional-tax-deduction": NO_PT_NOTE.format("Chandigarh"),
+               "hra-exemption": "Chandigarh isn't one of the eight 50% HRA cities, so the 40%-of-salary limit applies."}),
     "CT": dict(
         summary="No professional tax since 2011.",
         rows=[dict(name="No professional tax",
@@ -73,8 +87,11 @@ S = {
         notes={"professional-tax-deduction": "Chhattisgarh exempted everyone from professional tax in 2011, so there "
                                              "is nothing to claim.",
                "hra-exemption": _hra40("Chhattisgarh")}),
-    "DH": dict(summary="Being researched.", rows=[],
-               notes={"hra-exemption": _hra40("Dadra and Nagar Haveli and Daman and Diu")}),
+    "DH": dict(
+        summary="No professional tax.",
+        rows=[_no_pt("Dadra and Nagar Haveli and Daman and Diu")],
+        notes={"professional-tax-deduction": NO_PT_NOTE.format("Dadra and Nagar Haveli and Daman and Diu"),
+               "hra-exemption": _hra40("Dadra and Nagar Haveli and Daman and Diu")}),
     "DL": dict(
         summary="No professional tax, lower stamp duty for women, no road tax on most electric vehicles, and the "
                 "50% HRA limit.",
@@ -88,8 +105,10 @@ S = {
         notes={"professional-tax-deduction": NO_PT_NOTE.format("Delhi"),
                "hra-exemption": "Delhi is one of the eight 50% HRA cities; Noida, Ghaziabad, Gurugram and Faridabad "
                                 "aren't."}),
-    "GA": dict(summary="Being researched.", rows=[],
-               notes={"hra-exemption": _hra40("Goa")}),
+    "GA": dict(
+        summary="No professional tax.",
+        rows=[_no_pt("Goa")],
+        notes={"professional-tax-deduction": NO_PT_NOTE.format("Goa"), "hra-exemption": _hra40("Goa")}),
     "GJ": dict(
         summary="Professional tax of up to ₹200 a month, and Ahmedabad is a 50% HRA city from April 2026.",
         rows=[dict(name="Professional tax",
@@ -116,8 +135,16 @@ S = {
         rows=[_no_pt("Himachal Pradesh")],
         notes={"professional-tax-deduction": NO_PT_NOTE.format("Himachal Pradesh"),
                "hra-exemption": _hra40("Himachal Pradesh")}),
-    "JK": dict(summary="Being researched.", rows=[],
-               notes={"hra-exemption": _hra40("Jammu and Kashmir")}),
+    "JK": dict(
+        summary="No professional tax, and women pay less stamp duty on a home.",
+        rows=[_no_pt("Jammu and Kashmir"),
+              dict(name="Lower stamp duty for women",
+                   line="Women buying property pay 3% stamp duty, less than men pay. " + IGR,
+                   kind="Stamp duty", dl="")],
+        notes={"professional-tax-deduction": NO_PT_NOTE.format("Jammu and Kashmir"),
+               "scheduled-tribe-exemption": "Jammu and Kashmir isn't one of the listed areas; of the former state, "
+                                            "only Ladakh is covered.",
+               "hra-exemption": _hra40("Jammu and Kashmir")}),
     "JH": dict(
         summary="Professional tax of up to ₹2,500 a year.",
         rows=[_pt("Jharkhand")],
@@ -148,8 +175,13 @@ S = {
         rows=[_st("Ladakh")],
         notes={"scheduled-tribe-exemption": "Covers Scheduled Tribe members living anywhere in Ladakh.",
                "hra-exemption": _hra40("Ladakh")}),
-    "LD": dict(summary="Being researched.", rows=[],
-               notes={"hra-exemption": _hra40("Lakshadweep")}),
+    "LD": dict(
+        summary="No professional tax, and the Scheduled Tribe income-tax exemption doesn't extend to Lakshadweep.",
+        rows=[_no_pt("Lakshadweep")],
+        notes={"professional-tax-deduction": NO_PT_NOTE.format("Lakshadweep"),
+               "scheduled-tribe-exemption": "Lakshadweep isn't one of the listed areas, so Scheduled Tribe members "
+                                            "here pay income tax as usual.",
+               "hra-exemption": _hra40("Lakshadweep")}),
     "MP": dict(
         summary="Professional tax of up to ₹2,500 a year; the EV road-tax waiver has lapsed.",
         rows=[_pt("Madhya Pradesh"),
@@ -205,10 +237,36 @@ S = {
         notes={"professional-tax-deduction": PT_NOTE,
                "scheduled-tribe-exemption": "Covers Scheduled Tribe members living anywhere in Nagaland.",
                "hra-exemption": _hra40("Nagaland")}),
-    "OR": dict(summary="Being researched.", rows=[],
-               notes={"hra-exemption": _hra40("Odisha")}),
-    "PY": dict(summary="Being researched.", rows=[],
-               notes={"hra-exemption": _hra40("Puducherry")}),
+    "OR": dict(
+        summary="No professional tax since April 2026, lower stamp duty for women, and an EV road-tax waiver due to "
+                "end on 31 December 2026.",
+        rows=[dict(name="No professional tax",
+                   line="Odisha abolished professional tax from 1 April 2026, so nothing is taken from your salary "
+                        "for it.",
+                   kind="No professional tax", dl=""),
+              dict(name="Lower stamp duty for women",
+                   line="Women buying property pay 4% stamp duty, against 5% for men; this covers flats too. " + IGR,
+                   kind="Stamp duty", dl=""),
+              dict(name="No road tax on electric vehicles, for now",
+                   line="Odisha's road-tax and registration-fee waiver on electric vehicles is due to end on 31 "
+                        "December 2026; register a new EV by then to get it.",
+                   kind="Road tax", dl="dec31")],
+        notes={"professional-tax-deduction": "Odisha abolished professional tax from 1 April 2026, so for 2026-27 "
+                                             "there is normally nothing to claim.",
+               "hra-exemption": _hra40("Odisha")}),
+    "PY": dict(
+        summary="Professional tax charged half-yearly by local bodies, and women who live here pay half the usual "
+                "stamp duty on a home.",
+        rows=[dict(name="Professional tax",
+                   line="Charged by your municipality or commune panchayat on half-yearly income: nil below ₹1 lakh, "
+                        "then ₹250 to ₹1,250 a half-year, ₹2,500 a year at most.",
+                   kind="Professional tax", dl=""),
+              dict(name="Lower stamp duty for women",
+                   line="Women who live permanently in Puducherry pay half the usual stamp duty on property bought "
+                        "in their name. " + IGR,
+                   kind="Stamp duty", dl="")],
+        notes={"professional-tax-deduction": "Up to ₹1,250 a half-year here, ₹2,500 a year; claim it in the old regime.",
+               "hra-exemption": _hra40("Puducherry")}),
     "PB": dict(
         summary="A State Development Tax of up to ₹200 a month, and lower stamp duty for women.",
         rows=[dict(name="State Development Tax",

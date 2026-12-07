@@ -4,7 +4,7 @@
  "law": "Income-tax Act, 2025",
  "updated": "2026-12-07",
  "note": "Information, not advice. Figures are at the 30% slab plus 4% cess before surcharge unless rate says otherwise. Many breaks share a cap, so never add them up.",
- "count": 155,
+ "count": 168,
  "breaks": [
   {
    "slug": "section-54-new-house",
@@ -371,6 +371,65 @@
    ],
    "url": "https://manishpolidas.github.io/taxbachat/employer-nps-contribution/",
    "markdown": "https://manishpolidas.github.io/taxbachat/employer-nps-contribution.md"
+  },
+  {
+   "slug": "employer-pf-contribution",
+   "name": "Your employer’s EPF contribution",
+   "summary": "What your employer pays into your EPF, usually 12% of basic pay and DA, isn’t taxed as salary in either regime, as long as its EPF, NPS and superannuation payments for you stay within ₹7.5 lakh a year in total.",
+   "intro": "The employer’s share is pay that isn’t taxed when it goes in, earns tax-free interest, and comes out tax-free after five years of service. The one limit is a ₹7.5 lakh yearly ceiling on all the retirement money your employer puts in for you.",
+   "topic": "Retirement and NPS",
+   "kind": "Tax-free income",
+   "done_by": "Your employer",
+   "regime": "both",
+   "up_to_inr": 234000,
+   "worked_on": "on ₹7,50,000, the yearly cap on employer EPF, NPS and superannuation money",
+   "rate": 0.312,
+   "deadline": null,
+   "for": [
+    "Salaried",
+    "Government job",
+    "High earner"
+   ],
+   "law": {
+    "income_tax_act_1961": "17(2)(vii), 17(2)(viia)",
+    "income_tax_act_2025": "17",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was sections 17(2)(vii) and 17(2)(viia). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 17."
+   },
+   "source": {
+    "name": "Income Tax Department",
+    "url": "https://incometaxindia.gov.in/"
+   },
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Find the employer’s share",
+     "detail": "Your CTC letter or EPF passbook shows it. Many employers pay on a capped wage rather than your full basic pay."
+    },
+    {
+     "title": "Add up all employer retirement money",
+     "detail": "EPF, employer NPS and any superannuation fund count together toward the ₹7.5 lakh limit."
+    },
+    {
+     "title": "Know what happens above ₹7.5 lakh",
+     "detail": "The excess is taxed as a perk in your salary, and so is the return earned on that excess in later years."
+    },
+    {
+     "title": "Check Form 130",
+     "detail": "Form 16 is now Form 130. Any taxable excess and its returns should appear as perquisites."
+    }
+   ],
+   "need": [
+    "Your UAN and EPF passbook",
+    "Your CTC letter or salary slips"
+   ],
+   "watch_out": [
+    "Large employer NPS contributions are what usually push people over ₹7.5 lakh.",
+    "Taking the money out before five years of service usually makes the employer’s share taxable."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/employer-pf-contribution/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/employer-pf-contribution.md"
   },
   {
    "slug": "voluntary-retirement-compensation",
@@ -754,6 +813,66 @@
    ],
    "url": "https://manishpolidas.github.io/taxbachat/home-loan-interest-24b/",
    "markdown": "https://manishpolidas.github.io/taxbachat/home-loan-interest-24b.md"
+  },
+  {
+   "slug": "loan-from-family-for-a-home",
+   "name": "Home loan interest on a loan from family or friends",
+   "summary": "Interest on money borrowed from relatives or friends to buy or build your home comes off your income like bank-loan interest, up to ₹2 lakh a year for a home you live in, in the old regime. The principal gets no 80C deduction.",
+   "intro": "The home-loan interest deduction isn’t limited to banks. If a parent, another relative or a friend lends you money to buy or build a home, the interest you pay them counts the same way, backed by their certificate of the interest paid. Repaying the principal gets nothing: 80C counts only loans from banks, housing finance companies and other listed lenders.",
+   "topic": "Your home",
+   "kind": "Deduction",
+   "done_by": "You",
+   "regime": "old",
+   "up_to_inr": 62400,
+   "worked_on": "on ₹2 lakh of interest, the cap for a home you live in",
+   "rate": 0.312,
+   "deadline": null,
+   "for": [
+    "Home loan",
+    "Salaried"
+   ],
+   "law": {
+    "income_tax_act_1961": "24(b)",
+    "income_tax_act_2025": "22",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 24(b). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 22."
+   },
+   "source": {
+    "name": "Income Tax Department",
+    "url": "https://incometaxindia.gov.in/"
+   },
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Put the loan in writing",
+     "detail": "A short agreement giving the amount, the interest rate, the repayment plan and that the money is for buying or building your home."
+    },
+    {
+     "title": "Move the money through the bank",
+     "detail": "Take the loan and pay the interest by bank transfer, so there is a record of both. The law bars taking or repaying a loan of ₹20,000 or more in cash."
+    },
+    {
+     "title": "Get a certificate of interest each year",
+     "detail": "The lender signs a statement of the interest you paid in the tax year. Without it you can’t claim the ₹2 lakh limit."
+    },
+    {
+     "title": "Claim it in the old regime",
+     "detail": "Give the certificate to your employer so less TDS is cut, or claim the interest in your return."
+    }
+   ],
+   "need": [
+    "A signed loan agreement",
+    "The lender’s certificate of interest for the year",
+    "Bank records of the loan and the interest paid"
+   ],
+   "watch_out": [
+    "Principal you repay to family or friends doesn’t count for 80C.",
+    "The interest is the lender’s taxable income, so it saves the family most when the lender pays a lower rate than you.",
+    "On a home you let out, the interest comes off the rent in either regime."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/loan-from-family-for-a-home/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/loan-from-family-for-a-home.md"
   },
   {
    "slug": "house-property-loss-against-salary",
@@ -3808,6 +3927,128 @@
    "markdown": "https://manishpolidas.github.io/taxbachat/claim-what-your-employer-missed.md"
   },
   {
+   "slug": "uniform-allowance",
+   "name": "Uniform allowance",
+   "summary": "If your job needs a uniform and your salary includes an allowance to buy or maintain it, what you actually spend on the uniform is tax-free in the old regime.",
+   "intro": "Police and defence staff, nurses, airline crew, hotel staff and many factory workers wear a uniform on duty. When the employer pays a uniform allowance, the part spent on buying, tailoring, washing and repairing it isn’t taxed.",
+   "topic": "Your salary",
+   "kind": "Tax-free income",
+   "done_by": "Your employer",
+   "regime": "old",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": 0.312,
+   "deadline": null,
+   "for": [
+    "Salaried",
+    "Government job",
+    "Armed forces"
+   ],
+   "law": {
+    "income_tax_act_1961": "10(14)(i), Rule 2BB",
+    "income_tax_act_2025": "11, Sch. III",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 and its rules it was section 10(14)(i) and Rule 2BB. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 11 and Schedule III."
+   },
+   "source": {
+    "name": "Income Tax Department",
+    "url": "https://incometaxindia.gov.in/"
+   },
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Check your salary names it",
+     "detail": "It must be paid as a uniform allowance, for a uniform worn while on duty."
+    },
+    {
+     "title": "Keep the bills",
+     "detail": "Receipts for buying, tailoring, washing and repairing the uniform show what you spent."
+    },
+    {
+     "title": "Hand them to payroll",
+     "detail": "Your employer treats what you spent, up to the allowance, as exempt before working out TDS; the rest is taxed as salary."
+    },
+    {
+     "title": "Or claim it in your return",
+     "detail": "If payroll taxed all of it, claim the exempt part in your return under the old regime."
+    }
+   ],
+   "need": [
+    "Bills for buying and looking after the uniform",
+    "Salary slips showing the allowance"
+   ],
+   "watch_out": [
+    "Old regime only: in the new regime the whole allowance is taxed.",
+    "Only what you actually spend is exempt; any unspent part is salary.",
+    "It is for a uniform worn on duty, not everyday clothes for work."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/uniform-allowance/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/uniform-allowance.md"
+  },
+  {
+   "slug": "restructure-your-ctc",
+   "name": "Restructure your CTC with tax-free parts",
+   "summary": "Ask HR to move part of your pay out of fully taxed special allowance into parts taxed less or not at all, such as employer NPS, meal cards and phone bills, usually when the year starts. Several still help in the new regime.",
+   "intro": "Your cost to company is a fixed total, but how it is split decides your tax. Many employers run a flexible benefit plan where you choose the split once a year. Pick the parts that work in your regime: in the new regime, HRA, LTA and children’s allowances save nothing.",
+   "topic": "Your salary",
+   "kind": "Structure",
+   "done_by": "Your employer",
+   "regime": "both",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": 0.312,
+   "deadline": null,
+   "for": [
+    "Salaried",
+    "High earner"
+   ],
+   "law": {
+    "income_tax_act_1961": "10(14), 17(2), 80CCD(2)",
+    "income_tax_act_2025": "17, 124, Sch. III",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was sections 10(14), 17(2) and 80CCD(2). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 17, 124 and Schedule III."
+   },
+   "source": {
+    "name": "Income Tax Department",
+    "url": "https://incometaxindia.gov.in/"
+   },
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Choose your regime first",
+     "detail": "Work out whether the old or the new regime is cheaper for you; that decides which parts are worth asking for."
+    },
+    {
+     "title": "New regime: parts that still help",
+     "detail": "Employer NPS up to 14% of basic pay and DA, meal cards up to ₹200 a meal, phone and internet bills, a company car lease and allowances for official travel and conveyance."
+    },
+    {
+     "title": "Old regime: add the rest",
+     "detail": "HRA, LTA, children’s education and hostel allowances and uniform allowance work only in the old regime. There, employer NPS counts up to 10% of basic pay and DA for private employers."
+    },
+    {
+     "title": "Ask at the start of the year",
+     "detail": "Most employers let you change the split once a year, usually in April or when you join, before the year’s first payroll."
+    },
+    {
+     "title": "Keep the bills",
+     "detail": "Reimbursements need bills; anything you don’t claim is usually paid out as taxable salary at the end of the year."
+    }
+   ],
+   "need": [
+    "Your CTC letter and your employer’s flexible benefit policy",
+    "Bills for the reimbursements you choose"
+   ],
+   "watch_out": [
+    "Don’t cut basic pay to make room: that lowers your EPF, gratuity and the employer NPS limit.",
+    "Employer EPF, NPS and superannuation above ₹7.5 lakh a year in total are taxed."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/restructure-your-ctc/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/restructure-your-ctc.md"
+  },
+  {
    "slug": "nps-partial-withdrawal",
    "name": "NPS partial withdrawal",
    "summary": "After three years in NPS you can take out up to 25% of your own contributions for things like a child’s education or marriage, a first home or illness, tax-free in both regimes.",
@@ -4319,6 +4560,64 @@
    ],
    "url": "https://manishpolidas.github.io/taxbachat/invest-in-your-parents-names/",
    "markdown": "https://manishpolidas.github.io/taxbachat/invest-in-your-parents-names.md"
+  },
+  {
+   "slug": "minor-child-with-disability",
+   "name": "A child with a disability: their income isn’t added to yours",
+   "summary": "A minor child’s investment income is normally added to a parent’s. Not if the child has a disability of the kind the 80U deduction covers: that income is taxed in the child’s own return, with the child’s own slabs and rebate.",
+   "intro": "Parents of a child with a disability often build savings in the child’s name for long-term care. Because the clubbing rule doesn’t apply, interest and other income on that money is the child’s, which usually means little or no tax, in either regime.",
+   "topic": "Kids and family",
+   "kind": "Structure",
+   "done_by": "You",
+   "regime": "both",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": null,
+   "deadline": null,
+   "for": [
+    "Disability",
+    "Parent"
+   ],
+   "law": {
+    "income_tax_act_1961": "64(1A)",
+    "income_tax_act_2025": "99",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 64(1A). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 99."
+   },
+   "source": {
+    "name": "Income Tax Department",
+    "url": "https://incometaxindia.gov.in/"
+   },
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Get the disability certificate",
+     "detail": "From a medical authority, of the kind used for the 80U deduction, usually showing a disability of 40% or more."
+    },
+    {
+     "title": "Put savings in the child’s name",
+     "detail": "Money you give your child is a gift from a relative, so it isn’t taxed. Deposits, bonds or funds in the child’s name then earn for the child."
+    },
+    {
+     "title": "File the child’s return when needed",
+     "detail": "As parent or guardian you file and verify it, using the child’s PAN, once the child’s income passes the tax-free limit."
+    },
+    {
+     "title": "Leave it out of your own return",
+     "detail": "Don’t add the child’s income to yours, and keep the certificate in case the department asks."
+    }
+   ],
+   "need": [
+    "The child’s disability certificate",
+    "A PAN for the child"
+   ],
+   "watch_out": [
+    "Income from the child’s own work, skill or talent is never added to a parent’s; this rule matters for investment income.",
+    "From 18, a child’s income is their own in any case."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/minor-child-with-disability/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/minor-child-with-disability.md"
   },
   {
    "slug": "pre-construction-interest",
@@ -5085,6 +5384,127 @@
    "markdown": "https://manishpolidas.github.io/taxbachat/buyback-taxed-as-capital-gains.md"
   },
   {
+   "slug": "tax-free-bonds",
+   "name": "Tax-free bonds from public-sector companies",
+   "summary": "Interest on tax-free bonds from public-sector companies such as NHAI, REC, PFC and IRFC, mostly issued between 2011 and 2016, is fully tax-free in both regimes, even when you buy them on the stock exchange. Gains on selling them are taxed.",
+   "intro": "There have been no new issues since 2016, but many of these bonds still have years to run and trade on the NSE and BSE. For someone paying 31.2%, each 1% of tax-free yield is worth about 1.45% of taxable interest.",
+   "topic": "Investing",
+   "kind": "Tax-free income",
+   "done_by": "You",
+   "regime": "both",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": 0.312,
+   "deadline": null,
+   "for": [
+    "Investor",
+    "Senior citizen",
+    "High earner"
+   ],
+   "law": {
+    "income_tax_act_1961": "10(15)(iv)(h)",
+    "income_tax_act_2025": "Sch. II",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 10(15)(iv)(h). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is Schedule II."
+   },
+   "source": {
+    "name": "Income Tax Department",
+    "url": "https://incometaxindia.gov.in/"
+   },
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "See what is on offer",
+     "detail": "Look for tax-free bonds in your broker’s bond section or the NSE and BSE debt segments. Some run into the 2030s."
+    },
+    {
+     "title": "Compare yields, not coupons",
+     "detail": "On the exchange you pay the market price, so your return is the yield to maturity, not the rate printed on the bond."
+    },
+    {
+     "title": "Hold them in demat",
+     "detail": "Interest, usually paid once a year, goes to the bank account linked to your demat, with no TDS."
+    },
+    {
+     "title": "Show the interest as exempt income",
+     "detail": "Report it in the exempt income part of your return so your figures match AIS."
+    }
+   ],
+   "need": [
+    "A demat and broking account"
+   ],
+   "watch_out": [
+    "Selling is taxed: gains are long-term after 12 months and pay 12.5%; sooner, they are added to your income.",
+    "Trading is thin, so buying or selling quickly can mean a poor price.",
+    "These are not 54EC capital gains bonds, whose interest is taxed."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/tax-free-bonds/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/tax-free-bonds.md"
+  },
+  {
+   "slug": "long-term-holding-periods",
+   "name": "Long-term holding periods: 12 months for shares, 24 for property",
+   "summary": "Listed shares, equity funds and other listed securities become long-term after 12 months; land, buildings, physical gold and unlisted shares after 24. Long-term gains pay 12.5%, instead of 20% or your slab rate if sold sooner.",
+   "intro": "Most capital gains cost less once the asset turns long-term, and on listed shares and equity funds the first ₹1.25 lakh of long-term gains a year is tax-free as well. Waiting a few weeks past the date can cut the rate on a gain from 20% or 30% to 12.5%.",
+   "topic": "Investing",
+   "kind": "Lower rate",
+   "done_by": "You",
+   "regime": "both",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": 0.13,
+   "deadline": null,
+   "for": [
+    "Investor",
+    "ESOPs or RSUs",
+    "Home loan"
+   ],
+   "law": {
+    "income_tax_act_1961": "2(42A), 111A, 112, 112A",
+    "income_tax_act_2025": "2(101), 196, 197, 198",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was sections 2(42A), 111A, 112 and 112A. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 2(101), 196, 197 and 198."
+   },
+   "source": {
+    "name": "Income Tax Department",
+    "url": "https://incometaxindia.gov.in/"
+   },
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Know each asset’s clock",
+     "detail": "12 months for listed shares, equity mutual funds and listed units such as ETFs, REITs and InvITs. 24 months for land, buildings, physical gold, jewellery and unlisted or foreign shares."
+    },
+    {
+     "title": "Check the rates",
+     "detail": "Long-term gains pay 12.5%. Short-term gains on listed shares and equity funds pay 20%; most other short-term gains are added to your income and taxed at your slab rate."
+    },
+    {
+     "title": "Use the ₹1.25 lakh exemption",
+     "detail": "The first ₹1.25 lakh a year of long-term gains on listed shares and equity funds is tax-free, so spreading big sales across tax years helps."
+    },
+    {
+     "title": "Gold funds count too",
+     "detail": "For sales from April 2025, gold ETFs are long-term after 12 months and gold mutual funds after 24, both at 12.5%, whenever you bought them."
+    },
+    {
+     "title": "Sell after the date, not on it",
+     "detail": "You need more than 12 or 24 months. Each lot counts from its own purchase date, and shares and units are taken as sold in the order you bought them."
+    }
+   ],
+   "need": [
+    "Purchase dates for each lot, from your broker or fund statements"
+   ],
+   "watch_out": [
+    "Debt funds with more than 65% in debt bought from April 2023, and unlisted bonds, are taxed at slab rates however long you hold them.",
+    "A switch from one fund to another is a sale: it can create a taxable gain and restarts the clock."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/long-term-holding-periods/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/long-term-holding-periods.md"
+  },
+  {
    "slug": "indexation-choice-on-property",
    "name": "Indexation or 12.5% on land and buildings bought before 23 July 2024",
    "summary": "If you are a resident and sell land or a building you bought before 23 July 2024, your long-term gains tax is the lower of 12.5% without indexation and 20% with it.",
@@ -5436,6 +5856,133 @@
    ],
    "url": "https://manishpolidas.github.io/taxbachat/inherited-property/",
    "markdown": "https://manishpolidas.github.io/taxbachat/inherited-property.md"
+  },
+  {
+   "slug": "sell-within-10-percent-of-circle-rate",
+   "name": "No deemed gain when the price is within 10% of the circle rate",
+   "summary": "Sell land or a building below its stamp duty value and the tax law usually treats that value as your price. Not when the stamp duty value is no more than 110% of the price, and the buyer then escapes tax on the gap too.",
+   "intro": "The stamp duty value, often called the circle rate or ready reckoner rate, is the state’s value for a property. Sell for less and the gap is normally taxed twice: the seller’s gain is worked out on the stamp duty value, and the buyer is taxed on the difference as income. A 10% margin protects ordinary deals where the market price sits a little below the official rate.",
+   "topic": "Selling property",
+   "kind": "Rebate or relief",
+   "done_by": "You",
+   "regime": "both",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": 0.13,
+   "deadline": {
+    "label": "Sale or exit",
+    "date": null
+   },
+   "for": [
+    "Home loan",
+    "Landlord",
+    "Investor"
+   ],
+   "law": {
+    "income_tax_act_1961": "50C, 43CA, 56(2)(x)",
+    "income_tax_act_2025": "78, 53, 92(2)(m)",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was sections 50C, 43CA and 56(2)(x). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 78, 53 and 92(2)(m)."
+   },
+   "source": {
+    "name": "Income Tax Department",
+    "url": "https://incometaxindia.gov.in/"
+   },
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Find the stamp duty value",
+     "detail": "Your state’s stamp duty or registration website, or the sub-registrar’s office, gives the value of the property on the date of the deal."
+    },
+    {
+     "title": "Check the 110% test",
+     "detail": "If the stamp duty value is no more than 110% of your price, your actual price is used. On a stamp duty value of ₹1 crore, any price of about ₹90.91 lakh or more is safe."
+    },
+    {
+     "title": "Use the agreement date if you were paid early",
+     "detail": "If part of the price came by cheque or bank transfer on or before the date of the sale agreement, the stamp duty value on that date can be used instead of the one at registration."
+    },
+    {
+     "title": "Dispute a value that is too high",
+     "detail": "If the stamp duty value is above the market value, you can ask the tax officer to refer it to a Valuation Officer. If that officer’s figure is higher, the stamp duty value still applies."
+    }
+   ],
+   "need": [
+    "The stamp duty value on the agreement and registration dates",
+    "The sale agreement and bank records of any advance"
+   ],
+   "watch_out": [
+    "Go past the margin and the whole stamp duty value becomes your sale price, not just the part above 110%.",
+    "For the buyer, the gap is ignored up to the higher of ₹50,000 and 10% of the price; beyond that the whole gap is taxed as the buyer’s income.",
+    "Builders and dealers selling property from stock get the same 110% margin."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/sell-within-10-percent-of-circle-rate/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/sell-within-10-percent-of-circle-rate.md"
+  },
+  {
+   "slug": "property-bought-before-2001",
+   "name": "Property owned before April 2001: use its 2001 value as your cost",
+   "summary": "For land or a building you owned before 1 April 2001, your cost can be its fair market value on that date instead of what you paid, capped at its stamp duty value then. Gains made before 2001 then go untaxed.",
+   "intro": "Old property often carries a tiny purchase price on paper. The law lets you swap it for the property’s value on 1 April 2001, which shrinks the gain when you sell. For land and buildings that value can’t be more than the stamp duty value on the same date. Gold, jewellery and other assets owned before 2001 get the same option, without the stamp duty cap.",
+   "topic": "Selling property",
+   "kind": "Tax-free income",
+   "done_by": "A CA",
+   "regime": "both",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": 0.13,
+   "deadline": {
+    "label": "Sale or exit",
+    "date": null
+   },
+   "for": [
+    "Home loan",
+    "Landlord",
+    "Senior citizen",
+    "Investor"
+   ],
+   "law": {
+    "income_tax_act_1961": "55(2)(b)",
+    "income_tax_act_2025": "90",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 55(2)(b). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 90."
+   },
+   "source": {
+    "name": "Income Tax Department",
+    "url": "https://incometaxindia.gov.in/"
+   },
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Check when it became yours",
+     "detail": "It must have been yours before 1 April 2001. For inherited or gifted property, the date the previous owner got it counts."
+    },
+    {
+     "title": "Get a valuation as on 1 April 2001",
+     "detail": "A registered valuer works out the property’s fair market value on that date and gives you a report."
+    },
+    {
+     "title": "Find the stamp duty value on that date",
+     "detail": "The circle rate on 1 April 2001, from the sub-registrar or your state’s stamp duty records, caps the value you can use."
+    },
+    {
+     "title": "Work out the gain",
+     "detail": "Your cost is the higher of what you paid and the capped 2001 value. Add improvements made after 1 April 2001 and take the total from the sale price."
+    }
+   ],
+   "need": [
+    "A registered valuer’s report as on 1 April 2001",
+    "The stamp duty value on 1 April 2001",
+    "The sale deed and bills for later improvements"
+   ],
+   "watch_out": [
+    "Work done before 1 April 2001 can’t be added again; it is already part of the 2001 value.",
+    "Residents can also compare 20% with indexation, which counts from 2001-02, with 12.5% without it, and pay the lower."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/property-bought-before-2001/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/property-bought-before-2001.md"
   },
   {
    "slug": "donations-80g",
@@ -6248,6 +6795,65 @@
    ],
    "url": "https://manishpolidas.github.io/taxbachat/home-office-costs-for-freelancers/",
    "markdown": "https://manishpolidas.github.io/taxbachat/home-office-costs-for-freelancers.md"
+  },
+  {
+   "slug": "lower-tds-certificate",
+   "name": "Lower or nil TDS certificate for freelancers",
+   "summary": "If clients deduct 10% TDS from your professional fees but your tax for the year will be lower, apply for a lower or nil deduction certificate in Form 128, the old Form 13, instead of waiting months for a refund.",
+   "intro": "TDS is only an advance on your tax. A freelancer billing ₹20 lakh under presumptive tax declares ₹10 lakh of income, which carries no tax in the new regime, yet can see ₹2 lakh deducted by clients. A certificate from the tax department tells each client to deduct less, or nothing, so the money stays with you.",
+   "topic": "Working for yourself",
+   "kind": "Timing",
+   "done_by": "A CA",
+   "regime": "both",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": null,
+   "deadline": null,
+   "for": [
+    "Self-employed"
+   ],
+   "law": {
+    "income_tax_act_1961": "197",
+    "income_tax_act_2025": "395",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 197. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 395."
+   },
+   "source": {
+    "name": "Income Tax Department",
+    "url": "https://incometaxindia.gov.in/"
+   },
+   "changed_for_2026_27": "Form 128 replaced Form 13 from 1 April 2026, and applications can now be processed by an automated system as well as by an officer.",
+   "status": "open",
+   "steps": [
+    {
+     "title": "Estimate the year’s income and tax",
+     "detail": "Work out your fees, expenses and deductions for the tax year and the tax due on them, with a CA if you need one."
+    },
+    {
+     "title": "Apply on TRACES in Form 128",
+     "detail": "Form 128 replaced Form 13 from April 2026. List each client with their TAN and the amount you expect from them, along with your past returns and projected income."
+    },
+    {
+     "title": "Send the certificate to each client",
+     "detail": "Once it is issued, download it from TRACES and send it to your clients; they deduct at the certified rate from then on."
+    },
+    {
+     "title": "Apply early, every year",
+     "detail": "A certificate covers only payments made after it is issued, and only for the tax year it names, so apply as the year starts."
+    }
+   ],
+   "need": [
+    "A TRACES login",
+    "Your clients’ TANs and the payments you expect from each",
+    "Recent returns and an estimate of this year’s income"
+   ],
+   "watch_out": [
+    "It lowers TDS, not tax: pay any tax still due as advance tax.",
+    "Clients not named in the certificate still deduct the full rate; add new clients with a fresh application.",
+    "Approval takes time, so a late application helps for only part of the year."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/lower-tds-certificate/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/lower-tds-certificate.md"
   },
   {
    "slug": "gst-registration-threshold",
@@ -8022,6 +8628,193 @@
    ],
    "url": "https://manishpolidas.github.io/taxbachat/form-15g-15h/",
    "markdown": "https://manishpolidas.github.io/taxbachat/form-15g-15h.md"
+  },
+  {
+   "slug": "rectification-request",
+   "name": "Ask for rectification when processing gets your return wrong",
+   "summary": "If the department’s processing of your return missed TDS, ignored tax you paid or made an arithmetic slip, ask for rectification on the e-filing portal instead of filing again. You have four years from the end of the financial year of the order.",
+   "intro": "After you file, the Centralised Processing Centre checks your return and sends an intimation showing your refund or any demand. If it got something wrong that is plain from the record, such as TDS credit not given, a tax payment ignored or a figure misread, a rectification request fixes it without a new return.",
+   "topic": "Every year",
+   "kind": "Saves interest or a penalty",
+   "done_by": "You",
+   "regime": "both",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": null,
+   "deadline": null,
+   "for": [
+    "Salaried",
+    "Self-employed",
+    "Investor",
+    "Senior citizen"
+   ],
+   "law": {
+    "income_tax_act_1961": "154",
+    "income_tax_act_2025": "287",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 154. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 287."
+   },
+   "source": {
+    "name": "Income-tax e-filing portal",
+    "url": "https://www.incometax.gov.in/iec/foportal/"
+   },
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Read the intimation line by line",
+     "detail": "Compare its figures with your return, AIS and Form 26AS to find exactly what differs."
+    },
+    {
+     "title": "Fix the cause first",
+     "detail": "If TDS is missing because the deductor reported it wrongly, ask them to correct their TDS return before you apply."
+    },
+    {
+     "title": "Raise the request online",
+     "detail": "On the e-filing portal, go to Services, then Rectification, and pick the type, such as reprocessing the return or correcting tax credit."
+    },
+    {
+     "title": "Track the result",
+     "detail": "The portal shows the status. The department has six months from the end of the month it receives your request to decide."
+    }
+   ],
+   "need": [
+    "The intimation and your filed return",
+    "Form 26AS and AIS"
+   ],
+   "watch_out": [
+    "It only fixes mistakes obvious from the record; a new claim or a debatable point needs a revised or updated return, or an appeal.",
+    "If your return hasn’t been processed yet, file a revised return instead.",
+    "An unpaid demand can be set off against a later refund, so act on a wrong one quickly."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/rectification-request/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/rectification-request.md"
+  },
+  {
+   "slug": "reply-to-a-mismatch-notice",
+   "name": "Reply within 30 days when the department proposes an adjustment",
+   "summary": "If the department writes that it plans to adjust your return, say for income in Form 26AS that you left out or a claim above its limit, you have 30 days to reply online. A good reply can stop the extra tax before it is charged.",
+   "intro": "Before processing your return with an adjustment, the Centralised Processing Centre must tell you what it plans to change and why. If you don’t respond within 30 days, the change is made and any extra tax and interest becomes a demand. Reply in time, agreeing or explaining, and a wrong adjustment can be dropped.",
+   "topic": "Every year",
+   "kind": "Saves interest or a penalty",
+   "done_by": "You",
+   "regime": "both",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": null,
+   "deadline": null,
+   "for": [
+    "Salaried",
+    "Self-employed",
+    "Investor",
+    "Senior citizen"
+   ],
+   "law": {
+    "income_tax_act_1961": "143(1)(a)",
+    "income_tax_act_2025": "270",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 143(1)(a). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 270."
+   },
+   "source": {
+    "name": "Income-tax e-filing portal",
+    "url": "https://www.incometax.gov.in/iec/foportal/"
+   },
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Open the notice on the portal",
+     "detail": "Log in to the e-filing portal and go to Pending Actions, then e-Proceedings, to see each proposed change."
+    },
+    {
+     "title": "Check each item against your records",
+     "detail": "It is often income shown in Form 26AS, or a deduction above its limit. Compare with AIS too, and work out whether the department or your return is right."
+    },
+    {
+     "title": "Agree or disagree, with reasons",
+     "detail": "For each item, accept it or disagree and explain, attaching proof such as a corrected TDS entry, a certificate or a bank statement."
+    },
+    {
+     "title": "Submit within 30 days",
+     "detail": "The 30 days run from the date the notice was issued. You can’t change a response once it is submitted."
+    }
+   ],
+   "need": [
+    "The notice, from e-Proceedings",
+    "Form 26AS, AIS and the papers behind your figures"
+   ],
+   "watch_out": [
+    "Miss the 30 days and the adjustment is made without your side being heard.",
+    "If the mistake was yours, agreeing is quicker than a dispute.",
+    "If a wrong adjustment is made anyway, ask for rectification or appeal."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/reply-to-a-mismatch-notice/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/reply-to-a-mismatch-notice.md"
+  },
+  {
+   "slug": "pay-self-assessment-tax-before-filing",
+   "name": "Pay any tax due before you file, and early",
+   "summary": "If your return shows tax still due after TDS and advance tax, pay it with interest before you file. Paying early helps: 1% a month runs from April if your advance tax fell short, and on any tax unpaid after the due date.",
+   "intro": "Self-assessment tax is the balance you pay yourself. Three kinds of interest can apply, each 1% a month: on tax unpaid after the return’s due date, on the shortfall from 1 April if you paid less than 90% of your tax as advance tax, and for advance tax instalments you missed. The last is fixed by the time you file, but paying sooner stops the other two growing.",
+   "topic": "Every year",
+   "kind": "Saves interest or a penalty",
+   "done_by": "You",
+   "regime": "both",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": null,
+   "deadline": {
+    "label": "31 July 2027",
+    "date": "2027-07-31"
+   },
+   "for": [
+    "Salaried",
+    "Self-employed",
+    "Investor",
+    "Landlord",
+    "High earner"
+   ],
+   "law": {
+    "income_tax_act_1961": "140A, 234A, 234B, 234C",
+    "income_tax_act_2025": "266, 423, 424, 425",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was sections 140A, 234A, 234B and 234C. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 266, 423, 424 and 425."
+   },
+   "source": {
+    "name": "Income-tax e-filing portal",
+    "url": "https://www.incometax.gov.in/iec/foportal/"
+   },
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Work out the balance",
+     "detail": "Fill in your return or use a tax calculator. Tax due minus TDS, TCS and advance tax, plus interest, is what you owe."
+    },
+    {
+     "title": "Pay through e-Pay Tax",
+     "detail": "On the e-filing portal, choose e-Pay Tax, then self-assessment tax for the right year, and pay by net banking, UPI or card."
+    },
+    {
+     "title": "Pay as soon as you know the figure",
+     "detail": "If your advance tax fell short, interest runs every month from 1 April until you pay, so paying in April rather than July saves three months of it."
+    },
+    {
+     "title": "Enter the challan in your return",
+     "detail": "Add its details under taxes paid; the tax payable should then show nil."
+    }
+   ],
+   "need": [
+    "Your tax worked out for the year",
+    "Net banking, UPI or a debit or credit card"
+   ],
+   "watch_out": [
+    "Each payment goes first to any fee and interest, then to tax, so pay the interest too or some tax stays unpaid.",
+    "Paying in full by the due date means no late-filing interest even if the return is late, though the late fee still applies.",
+    "Filing without paying leaves you in default, and the interest keeps running."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/pay-self-assessment-tax-before-filing/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/pay-self-assessment-tax-before-filing.md"
   },
   {
    "slug": "agricultural-income",

@@ -1,0 +1,31 @@
+# Pay any tax due before you file, and early
+
+Self-assessment tax is the balance you pay yourself. Three kinds of interest can apply, each 1% a month: on tax unpaid after the return’s due date, on the shortfall from 1 April if you paid less than 90% of your tax as advance tax, and for advance tax instalments you missed. The last is fixed by the time you file, but paying sooner stops the other two growing.
+
+- Worth: Depends on your numbers.
+- Deadline: Claim it in your return for tax year 2026-27, due 31 July 2027 (31 August 2027 with business income and no audit, 31 October 2027 with an audit).
+- Regime: Works in both regimes.
+- Kind: Saves interest or a penalty. Done by: You.
+- For: Salaried people, the self-employed and business owners, investors, landlords and high earners.
+- Law: Under the Income-tax Act, 1961 it was sections 140A, 234A, 234B and 234C. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 266, 423, 424 and 425.
+- Check it at: Income-tax e-filing portal, https://www.incometax.gov.in/iec/foportal/
+
+## How to do it
+
+1. **Work out the balance**: Fill in your return or use a tax calculator. Tax due minus TDS, TCS and advance tax, plus interest, is what you owe.
+2. **Pay through e-Pay Tax**: On the e-filing portal, choose e-Pay Tax, then self-assessment tax for the right year, and pay by net banking, UPI or card.
+3. **Pay as soon as you know the figure**: If your advance tax fell short, interest runs every month from 1 April until you pay, so paying in April rather than July saves three months of it.
+4. **Enter the challan in your return**: Add its details under taxes paid; the tax payable should then show nil.
+
+## What you need
+
+- Your tax worked out for the year
+- Net banking, UPI or a debit or credit card
+
+## Watch out for
+
+- Each payment goes first to any fee and interest, then to tax, so pay the interest too or some tax stays unpaid.
+- Paying in full by the due date means no late-filing interest even if the return is late, though the late fee still applies.
+- Filing without paying leaves you in default, and the interest keeps running.
+
+Page: https://manishpolidas.github.io/taxbachat/pay-self-assessment-tax-before-filing/. Tax year 2026-27, updated 7 December 2026. Information, not advice.

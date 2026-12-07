@@ -29,7 +29,9 @@
    ],
    "law": {
     "income_tax_act_1961": "54",
-    "income_tax_act_2025": "82"
+    "income_tax_act_2025": "82",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 54. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 82."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -91,7 +93,9 @@
    ],
    "law": {
     "income_tax_act_1961": "54F",
-    "income_tax_act_2025": "86"
+    "income_tax_act_2025": "86",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 54F. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 86."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -151,7 +155,9 @@
    ],
    "law": {
     "income_tax_act_1961": "10(10AA)",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 10(10AA). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income Tax Department",
@@ -207,7 +213,9 @@
    ],
    "law": {
     "income_tax_act_1961": "54EC",
-    "income_tax_act_2025": "85"
+    "income_tax_act_2025": "85",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 54EC. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 85."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -268,7 +276,9 @@
    ],
    "law": {
     "income_tax_act_1961": "10(10)",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 10(10). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income Tax Department",
@@ -323,7 +333,9 @@
    ],
    "law": {
     "income_tax_act_1961": "80CCD(2)",
-    "income_tax_act_2025": "124"
+    "income_tax_act_2025": "124",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 80CCD(2). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 124."
    },
    "source": {
     "name": "PFRDA (NPS)",
@@ -383,7 +395,9 @@
    ],
    "law": {
     "income_tax_act_1961": "10(10C)",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 10(10C). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income Tax Department",
@@ -436,7 +450,9 @@
    ],
    "law": {
     "income_tax_act_1961": "10(10B)",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 10(10B). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income Tax Department",
@@ -487,7 +503,9 @@
    ],
    "law": {
     "income_tax_act_1961": "24(b), 80C",
-    "income_tax_act_2025": "22, 123"
+    "income_tax_act_2025": "22, 123",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was sections 24(b) and 80C. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 22 and 123."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -540,7 +558,9 @@
    ],
    "law": {
     "income_tax_act_1961": "80QQB",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 80QQB. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -592,7 +612,9 @@
    ],
    "law": {
     "income_tax_act_1961": "80RRB",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 80RRB. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -645,7 +667,9 @@
    ],
    "law": {
     "income_tax_act_1961": "10(14), Rule 2BB",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 and its rules it was section 10(14) and Rule 2BB. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income Tax Department",
@@ -696,7 +720,9 @@
    ],
    "law": {
     "income_tax_act_1961": "24(b)",
-    "income_tax_act_2025": "22"
+    "income_tax_act_2025": "22",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 24(b). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 22."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -752,7 +778,9 @@
    ],
    "law": {
     "income_tax_act_1961": "71(3A), 71B",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was sections 71(3A) and 71B. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -810,7 +838,9 @@
    ],
    "law": {
     "income_tax_act_1961": "87A",
-    "income_tax_act_2025": "156"
+    "income_tax_act_2025": "156",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 87A. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 156."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -862,7 +892,9 @@
    ],
    "law": {
     "income_tax_act_1961": "10(14), Rule 2BB",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 and its rules it was section 10(14) and Rule 2BB. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income Tax Department",
@@ -918,7 +950,9 @@
    ],
    "law": {
     "income_tax_act_1961": "80C",
-    "income_tax_act_2025": "123"
+    "income_tax_act_2025": "123",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 80C. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 123."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -979,7 +1013,9 @@
    ],
    "law": {
     "income_tax_act_1961": "80C, 10(11)",
-    "income_tax_act_2025": "123"
+    "income_tax_act_2025": "123",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was sections 80C and 10(11). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 123."
    },
    "source": {
     "name": "National Savings Institute",
@@ -1040,7 +1076,9 @@
    ],
    "law": {
     "income_tax_act_1961": "80C",
-    "income_tax_act_2025": "123"
+    "income_tax_act_2025": "123",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 80C. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 123."
    },
    "source": {
     "name": "SEBI",
@@ -1100,7 +1138,9 @@
    ],
    "law": {
     "income_tax_act_1961": "80C",
-    "income_tax_act_2025": "123"
+    "income_tax_act_2025": "123",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 80C. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 123."
    },
    "source": {
     "name": "National Savings Institute",
@@ -1155,7 +1195,9 @@
    ],
    "law": {
     "income_tax_act_1961": "80C",
-    "income_tax_act_2025": "123"
+    "income_tax_act_2025": "123",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 80C. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 123."
    },
    "source": {
     "name": "Reserve Bank of India",
@@ -1210,7 +1252,9 @@
    ],
    "law": {
     "income_tax_act_1961": "80C, 10(10D)",
-    "income_tax_act_2025": "123"
+    "income_tax_act_2025": "123",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was sections 80C and 10(10D). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 123."
    },
    "source": {
     "name": "IRDAI",
@@ -1264,7 +1308,9 @@
    ],
    "law": {
     "income_tax_act_1961": "80C, 10(12)",
-    "income_tax_act_2025": "123"
+    "income_tax_act_2025": "123",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was sections 80C and 10(12). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 123."
    },
    "source": {
     "name": "EPFO",
@@ -1317,7 +1363,9 @@
    ],
    "law": {
     "income_tax_act_1961": "80C, 10(11A)",
-    "income_tax_act_2025": "123"
+    "income_tax_act_2025": "123",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was sections 80C and 10(11A). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 123."
    },
    "source": {
     "name": "National Savings Institute",
@@ -1375,7 +1423,9 @@
    ],
    "law": {
     "income_tax_act_1961": "80C",
-    "income_tax_act_2025": "123"
+    "income_tax_act_2025": "123",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 80C. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 123."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -1433,7 +1483,9 @@
    ],
    "law": {
     "income_tax_act_1961": "80C",
-    "income_tax_act_2025": "123"
+    "income_tax_act_2025": "123",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 80C. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 123."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -1488,7 +1540,9 @@
    ],
    "law": {
     "income_tax_act_1961": "80EEA",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 80EEA. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -1544,7 +1598,9 @@
    ],
    "law": {
     "income_tax_act_1961": "80C",
-    "income_tax_act_2025": "123"
+    "income_tax_act_2025": "123",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 80C. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 123."
    },
    "source": {
     "name": "National Savings Institute",
@@ -1599,7 +1655,9 @@
    ],
    "law": {
     "income_tax_act_1961": "80EEB",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 80EEB. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income Tax Department",
@@ -1652,7 +1710,9 @@
    ],
    "law": {
     "income_tax_act_1961": "80DD",
-    "income_tax_act_2025": "127"
+    "income_tax_act_2025": "127",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 80DD. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 127."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -1703,7 +1763,9 @@
    ],
    "law": {
     "income_tax_act_1961": "80U",
-    "income_tax_act_2025": "154"
+    "income_tax_act_2025": "154",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 80U. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 154."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -1758,7 +1820,9 @@
    ],
    "law": {
     "income_tax_act_1961": "80DDB",
-    "income_tax_act_2025": "128"
+    "income_tax_act_2025": "128",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 80DDB. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 128."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -1817,7 +1881,9 @@
    ],
    "law": {
     "income_tax_act_1961": "16(ia)",
-    "income_tax_act_2025": "19"
+    "income_tax_act_2025": "19",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 16(ia). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 19."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -1869,7 +1935,9 @@
    ],
    "law": {
     "income_tax_act_1961": "10(14), Rule 2BB",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 and its rules it was section 10(14) and Rule 2BB. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income Tax Department",
@@ -1920,7 +1988,9 @@
    ],
    "law": {
     "income_tax_act_1961": "17(2), Rule 3(7)",
-    "income_tax_act_2025": "Rule 15"
+    "income_tax_act_2025": "Rule 15",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 and its rules it was section 17(2) and Rule 3(7). Under the Income-tax Act, 2025 and its rules, which apply from 1 April 2026, it is Rule 15."
    },
    "source": {
     "name": "Income Tax Department",
@@ -1970,7 +2040,9 @@
    ],
    "law": {
     "income_tax_act_1961": "112A",
-    "income_tax_act_2025": "198"
+    "income_tax_act_2025": "198",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 112A. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 198."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -2024,7 +2096,9 @@
    ],
    "law": {
     "income_tax_act_1961": "112A",
-    "income_tax_act_2025": "198"
+    "income_tax_act_2025": "198",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 112A. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 198."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -2083,7 +2157,9 @@
    ],
    "law": {
     "income_tax_act_1961": "80CCD(1B)",
-    "income_tax_act_2025": "124"
+    "income_tax_act_2025": "124",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 80CCD(1B). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 124."
    },
    "source": {
     "name": "PFRDA (NPS)",
@@ -2141,7 +2217,9 @@
    ],
    "law": {
     "income_tax_act_1961": "80D",
-    "income_tax_act_2025": "126"
+    "income_tax_act_2025": "126",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 80D. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 126."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -2202,7 +2280,9 @@
    ],
    "law": {
     "income_tax_act_1961": "80D",
-    "income_tax_act_2025": "126"
+    "income_tax_act_2025": "126",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 80D. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 126."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -2262,7 +2342,9 @@
    ],
    "law": {
     "income_tax_act_1961": "80D",
-    "income_tax_act_2025": "126"
+    "income_tax_act_2025": "126",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 80D. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 126."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -2315,7 +2397,9 @@
    ],
    "law": {
     "income_tax_act_1961": "80CCD(1B)",
-    "income_tax_act_2025": "124"
+    "income_tax_act_2025": "124",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 80CCD(1B). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 124."
    },
    "source": {
     "name": "PFRDA (NPS)",
@@ -2366,7 +2450,9 @@
    ],
    "law": {
     "income_tax_act_1961": "80EE",
-    "income_tax_act_2025": "130"
+    "income_tax_act_2025": "130",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 80EE. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 130."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -2417,7 +2503,9 @@
    ],
    "law": {
     "income_tax_act_1961": "80TTB",
-    "income_tax_act_2025": "153"
+    "income_tax_act_2025": "153",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 80TTB. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 153."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -2466,8 +2554,10 @@
     "Senior citizen"
    ],
    "law": {
-    "income_tax_act_1961": "Finance Act rates",
-    "income_tax_act_2025": null
+    "income_tax_act_1961": null,
+    "income_tax_act_2025": null,
+    "other": "Finance Act rates",
+    "in_words": "The Finance Act sets the old-regime slab rates each year, rather than a numbered section of the Income-tax Act."
    },
    "source": {
     "name": "Income Tax Department",
@@ -2519,7 +2609,9 @@
    ],
    "law": {
     "income_tax_act_1961": "87A",
-    "income_tax_act_2025": "156"
+    "income_tax_act_2025": "156",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 87A. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 156."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -2570,7 +2662,9 @@
    ],
    "law": {
     "income_tax_act_1961": "57(iia)",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 57(iia). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -2620,7 +2714,9 @@
    ],
    "law": {
     "income_tax_act_1961": "17(2), Rule 3(7)(ix)",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 and its rules it was section 17(2) and Rule 3(7)(ix). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income Tax Department",
@@ -2669,7 +2765,9 @@
    ],
    "law": {
     "income_tax_act_1961": "17(2), Rule 3(7)(iv)",
-    "income_tax_act_2025": "Rule 15"
+    "income_tax_act_2025": "Rule 15",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 and its rules it was section 17(2) and Rule 3(7)(iv). Under the Income-tax Act, 2025 and its rules, which apply from 1 April 2026, it is Rule 15."
    },
    "source": {
     "name": "Income Tax Department",
@@ -2721,7 +2819,9 @@
    ],
    "law": {
     "income_tax_act_1961": "80TTA",
-    "income_tax_act_2025": "153"
+    "income_tax_act_2025": "153",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 80TTA. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 153."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -2780,7 +2880,9 @@
    ],
    "law": {
     "income_tax_act_1961": "80D",
-    "income_tax_act_2025": "126"
+    "income_tax_act_2025": "126",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 80D. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 126."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -2831,7 +2933,9 @@
    ],
    "law": {
     "income_tax_act_1961": "16(iii)",
-    "income_tax_act_2025": "19"
+    "income_tax_act_2025": "19",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 16(iii). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 19."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -2881,7 +2985,9 @@
    ],
    "law": {
     "income_tax_act_1961": "10(32)",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 10(32). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -2937,7 +3043,9 @@
    ],
    "law": {
     "income_tax_act_1961": "10(12A)",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 10(12A). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "PFRDA (NPS)",
@@ -2990,7 +3098,9 @@
    ],
    "law": {
     "income_tax_act_1961": "10(12)",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 10(12). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "EPFO",
@@ -3047,7 +3157,9 @@
    ],
    "law": {
     "income_tax_act_1961": "10(12)",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 10(12). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "EPFO",
@@ -3097,7 +3209,9 @@
    ],
    "law": {
     "income_tax_act_1961": "10(10D)",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 10(10D). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "IRDAI",
@@ -3148,7 +3262,9 @@
    ],
    "law": {
     "income_tax_act_1961": "10(10D)",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 10(10D). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "IRDAI",
@@ -3203,7 +3319,9 @@
    ],
    "law": {
     "income_tax_act_1961": "10(13A)",
-    "income_tax_act_2025": "11, Sch. III"
+    "income_tax_act_2025": "11, Sch. III",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 10(13A). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 11 and Schedule III."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -3261,7 +3379,9 @@
    ],
    "law": {
     "income_tax_act_1961": "10(5)",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 10(5). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income Tax Department",
@@ -3317,7 +3437,9 @@
    ],
    "law": {
     "income_tax_act_1961": "17(2)(viii), Rule 3(7)(i)",
-    "income_tax_act_2025": "Rule 15"
+    "income_tax_act_2025": "Rule 15",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 and its rules it was section 17(2)(viii) and Rule 3(7)(i). Under the Income-tax Act, 2025 and its rules, which apply from 1 April 2026, it is Rule 15."
    },
    "source": {
     "name": "Income Tax Department",
@@ -3368,7 +3490,9 @@
    ],
    "law": {
     "income_tax_act_1961": "10(14)(i), Rule 2BB",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 and its rules it was section 10(14)(i) and Rule 2BB. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income Tax Department",
@@ -3419,7 +3543,9 @@
    ],
    "law": {
     "income_tax_act_1961": "17(2), Rule 3(2)",
-    "income_tax_act_2025": "Rule 15"
+    "income_tax_act_2025": "Rule 15",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 and its rules it was section 17(2) and Rule 3(2). Under the Income-tax Act, 2025 and its rules, which apply from 1 April 2026, it is Rule 15."
    },
    "source": {
     "name": "Income Tax Department",
@@ -3471,7 +3597,9 @@
    ],
    "law": {
     "income_tax_act_1961": "17(2), Rule 3(1)",
-    "income_tax_act_2025": "Rule 15"
+    "income_tax_act_2025": "Rule 15",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 and its rules it was section 17(2) and Rule 3(1). Under the Income-tax Act, 2025 and its rules, which apply from 1 April 2026, it is Rule 15."
    },
    "source": {
     "name": "Income Tax Department",
@@ -3527,7 +3655,9 @@
    ],
    "law": {
     "income_tax_act_1961": "10(10A)",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 10(10A). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income Tax Department",
@@ -3581,7 +3711,9 @@
    ],
    "law": {
     "income_tax_act_1961": "89",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 89. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -3636,7 +3768,9 @@
    ],
    "law": {
     "income_tax_act_1961": "139",
-    "income_tax_act_2025": "263"
+    "income_tax_act_2025": "263",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 139. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 263."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -3693,7 +3827,9 @@
    ],
    "law": {
     "income_tax_act_1961": "10(12B)",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 10(12B). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "PFRDA (NPS)",
@@ -3745,7 +3881,9 @@
    ],
    "law": {
     "income_tax_act_1961": "17(2)",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 17(2). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -3796,7 +3934,9 @@
    ],
    "law": {
     "income_tax_act_1961": "56(2)(x), 64",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was sections 56(2)(x) and 64. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -3852,7 +3992,9 @@
    ],
    "law": {
     "income_tax_act_1961": "56(2)(x)",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 56(2)(x). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -3905,7 +4047,9 @@
    ],
    "law": {
     "income_tax_act_1961": "64(1)(iv)",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 64(1)(iv). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -3958,7 +4102,9 @@
    ],
    "law": {
     "income_tax_act_1961": "2(31)",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 2(31). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -4016,7 +4162,9 @@
    ],
    "law": {
     "income_tax_act_1961": "80E",
-    "income_tax_act_2025": "129"
+    "income_tax_act_2025": "129",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 80E. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 129."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -4072,7 +4220,9 @@
    ],
    "law": {
     "income_tax_act_1961": "10(13A)",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 10(13A). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -4131,7 +4281,9 @@
    ],
    "law": {
     "income_tax_act_1961": "56(2)(x), 80TTB",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was sections 56(2)(x) and 80TTB. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -4186,7 +4338,9 @@
    ],
    "law": {
     "income_tax_act_1961": "24(b)",
-    "income_tax_act_2025": "22"
+    "income_tax_act_2025": "22",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 24(b). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 22."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -4238,7 +4392,9 @@
    ],
    "law": {
     "income_tax_act_1961": "23(2)",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 23(2). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -4293,7 +4449,9 @@
    ],
    "law": {
     "income_tax_act_1961": "10(13A), 24(b)",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was sections 10(13A) and 24(b). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -4344,7 +4502,9 @@
    ],
    "law": {
     "income_tax_act_1961": "24(a)",
-    "income_tax_act_2025": "22"
+    "income_tax_act_2025": "22",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 24(a). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 22."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -4395,7 +4555,9 @@
    ],
    "law": {
     "income_tax_act_1961": "23(1)",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 23(1). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -4445,7 +4607,9 @@
    ],
    "law": {
     "income_tax_act_1961": "24(b)",
-    "income_tax_act_2025": "22"
+    "income_tax_act_2025": "22",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 24(b). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 22."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -4496,7 +4660,9 @@
    ],
    "law": {
     "income_tax_act_1961": "25A",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 25A. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -4547,7 +4713,9 @@
    ],
    "law": {
     "income_tax_act_1961": "26, 64",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was sections 26 and 64. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -4601,7 +4769,9 @@
    ],
    "law": {
     "income_tax_act_1961": "70, 74",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was sections 70 and 74. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -4656,7 +4826,9 @@
    ],
    "law": {
     "income_tax_act_1961": "47(viic)",
-    "income_tax_act_2025": "70(1)(x)"
+    "income_tax_act_2025": "70(1)(x)",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 47(viic). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 70(1)(x)."
    },
    "source": {
     "name": "Reserve Bank of India",
@@ -4711,7 +4883,9 @@
    ],
    "law": {
     "income_tax_act_1961": "55(2)(ac)",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 55(2)(ac). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -4763,7 +4937,9 @@
    ],
    "law": {
     "income_tax_act_1961": "43(5), 71, 72",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was sections 43(5), 71 and 72. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -4822,7 +4998,9 @@
    ],
    "law": {
     "income_tax_act_1961": "36(1)(xv), 37",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was sections 36(1)(xv) and 37. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -4872,7 +5050,9 @@
    ],
    "law": {
     "income_tax_act_1961": "46A",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 46A. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -4924,7 +5104,9 @@
    ],
    "law": {
     "income_tax_act_1961": "112",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 112. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -4987,7 +5169,9 @@
    ],
    "law": {
     "income_tax_act_1961": "54(2), 54B(2), 54F(4)",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was sections 54(2), 54B(2) and 54F(4). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income Tax Department",
@@ -5046,7 +5230,9 @@
    ],
    "law": {
     "income_tax_act_1961": "54B",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 54B. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -5098,7 +5284,9 @@
    ],
    "law": {
     "income_tax_act_1961": "2(14)(iii)",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 2(14)(iii). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -5153,7 +5341,9 @@
    ],
    "law": {
     "income_tax_act_1961": "10(37)",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 10(37). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -5207,7 +5397,9 @@
    ],
    "law": {
     "income_tax_act_1961": "49(1), 2(42A)",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was sections 49(1) and 2(42A). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -5266,7 +5458,9 @@
    ],
    "law": {
     "income_tax_act_1961": "80G",
-    "income_tax_act_2025": "133"
+    "income_tax_act_2025": "133",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 80G. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 133."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -5326,7 +5520,9 @@
    ],
    "law": {
     "income_tax_act_1961": "80G(2)",
-    "income_tax_act_2025": "133"
+    "income_tax_act_2025": "133",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 80G(2). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 133."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -5383,7 +5579,9 @@
    ],
    "law": {
     "income_tax_act_1961": "80GGC",
-    "income_tax_act_2025": "137"
+    "income_tax_act_2025": "137",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 80GGC. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 137."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -5442,7 +5640,9 @@
    ],
    "law": {
     "income_tax_act_1961": "80GGA",
-    "income_tax_act_2025": "135"
+    "income_tax_act_2025": "135",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 80GGA. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 135."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -5500,7 +5700,9 @@
    ],
    "law": {
     "income_tax_act_1961": "44ADA",
-    "income_tax_act_2025": "58"
+    "income_tax_act_2025": "58",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 44ADA. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 58."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -5558,7 +5760,9 @@
    ],
    "law": {
     "income_tax_act_1961": "44AD",
-    "income_tax_act_2025": "58"
+    "income_tax_act_2025": "58",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 44AD. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 58."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -5616,7 +5820,9 @@
    ],
    "law": {
     "income_tax_act_1961": "44AE",
-    "income_tax_act_2025": "58"
+    "income_tax_act_2025": "58",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 44AE. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 58."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -5667,7 +5873,9 @@
    ],
    "law": {
     "income_tax_act_1961": "30-37",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 30-37. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -5725,7 +5933,9 @@
    ],
    "law": {
     "income_tax_act_1961": "32",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 32. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -5782,7 +5992,9 @@
    ],
    "law": {
     "income_tax_act_1961": "211",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 211. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -5836,7 +6048,9 @@
    ],
    "law": {
     "income_tax_act_1961": "43B(h)",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 43B(h). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -5889,7 +6103,9 @@
    ],
    "law": {
     "income_tax_act_1961": "80JJAA",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 80JJAA. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -5945,7 +6161,9 @@
    ],
    "law": {
     "income_tax_act_1961": "40A(2), 64(1)(ii)",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was sections 40A(2) and 64(1)(ii). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income Tax Department",
@@ -5996,7 +6214,9 @@
    ],
    "law": {
     "income_tax_act_1961": "30-37",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 30-37. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -6046,8 +6266,10 @@
     "Self-employed"
    ],
    "law": {
-    "income_tax_act_1961": "CGST Act s.22",
-    "income_tax_act_2025": null
+    "income_tax_act_1961": null,
+    "income_tax_act_2025": null,
+    "other": "CGST Act s.22",
+    "in_words": "CGST Act s.22, in the GST law rather than the Income-tax Act."
    },
    "source": {
     "name": "GST portal",
@@ -6099,8 +6321,10 @@
     "Self-employed"
    ],
    "law": {
-    "income_tax_act_1961": "CGST Act s.10",
-    "income_tax_act_2025": null
+    "income_tax_act_1961": null,
+    "income_tax_act_2025": null,
+    "other": "CGST Act s.10",
+    "in_words": "CGST Act s.10, in the GST law rather than the Income-tax Act."
    },
    "source": {
     "name": "GST portal",
@@ -6157,8 +6381,10 @@
     "Self-employed"
    ],
    "law": {
-    "income_tax_act_1961": "IGST Act s.16",
-    "income_tax_act_2025": null
+    "income_tax_act_1961": null,
+    "income_tax_act_2025": null,
+    "other": "IGST Act s.16",
+    "in_words": "IGST Act s.16, in the GST law rather than the Income-tax Act."
    },
    "source": {
     "name": "GST portal",
@@ -6212,8 +6438,10 @@
     "Self-employed"
    ],
    "law": {
-    "income_tax_act_1961": "CGST Act s.16",
-    "income_tax_act_2025": null
+    "income_tax_act_1961": null,
+    "income_tax_act_2025": null,
+    "other": "CGST Act s.16",
+    "in_words": "CGST Act s.16, in the GST law rather than the Income-tax Act."
    },
    "source": {
     "name": "GST portal",
@@ -6263,7 +6491,9 @@
    ],
    "law": {
     "income_tax_act_1961": "80-IAC",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 80-IAC. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Startup India",
@@ -6322,7 +6552,9 @@
    ],
    "law": {
     "income_tax_act_1961": "192(1C), 191(2)",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was sections 192(1C) and 191(2). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Startup India",
@@ -6376,8 +6608,10 @@
     "Startup founder"
    ],
    "law": {
-    "income_tax_act_1961": "56(2)(viib), omitted",
-    "income_tax_act_2025": null
+    "income_tax_act_1961": "56(2)(viib)",
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "The tax came from section 56(2)(viib) of the Income-tax Act, 1961, which has been omitted, so the Income-tax Act, 2025 does not carry it over."
    },
    "source": {
     "name": "Startup India",
@@ -6431,7 +6665,9 @@
    ],
    "law": {
     "income_tax_act_1961": "90, 91",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was sections 90 and 91. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -6487,7 +6723,9 @@
    ],
    "law": {
     "income_tax_act_1961": "112, 112A",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was sections 112 and 112A. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income Tax Department",
@@ -6538,7 +6776,9 @@
    ],
    "law": {
     "income_tax_act_1961": "10(4)(ii), 10(15)(iv)(fa)",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was sections 10(4)(ii) and 10(15)(iv)(fa). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income Tax Department",
@@ -6593,7 +6833,9 @@
    ],
    "law": {
     "income_tax_act_1961": "6(6)",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 6(6). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income Tax Department",
@@ -6651,7 +6893,9 @@
    ],
    "law": {
     "income_tax_act_1961": "90, 91",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was sections 90 and 91. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -6710,7 +6954,9 @@
    ],
    "law": {
     "income_tax_act_1961": "195, 197",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was sections 195 and 197. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -6769,7 +7015,9 @@
    ],
    "law": {
     "income_tax_act_1961": "89A",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 89A. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -6822,7 +7070,9 @@
    ],
    "law": {
     "income_tax_act_1961": "206C(1G)",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 206C(1G). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income Tax Department",
@@ -6874,7 +7124,9 @@
    ],
    "law": {
     "income_tax_act_1961": "10(43), 47(xvi)",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was sections 10(43) and 47(xvi). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income Tax Department",
@@ -6924,7 +7176,9 @@
    ],
    "law": {
     "income_tax_act_1961": "194P",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 194P. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income Tax Department",
@@ -6977,7 +7231,9 @@
    ],
    "law": {
     "income_tax_act_1961": "207(2)",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 207(2). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income Tax Department",
@@ -7027,7 +7283,9 @@
    ],
    "law": {
     "income_tax_act_1961": "194A",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 194A. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income Tax Department",
@@ -7083,7 +7341,9 @@
    ],
    "law": {
     "income_tax_act_1961": "115BAC",
-    "income_tax_act_2025": "202"
+    "income_tax_act_2025": "202",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 115BAC. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 202."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -7138,7 +7398,9 @@
    ],
    "law": {
     "income_tax_act_1961": "87A",
-    "income_tax_act_2025": "156"
+    "income_tax_act_2025": "156",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 87A. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 156."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -7193,7 +7455,9 @@
    ],
    "law": {
     "income_tax_act_1961": "115BAC(6)",
-    "income_tax_act_2025": "202"
+    "income_tax_act_2025": "202",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 115BAC(6). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 202."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -7249,7 +7513,9 @@
    ],
    "law": {
     "income_tax_act_1961": "139(4), 234F",
-    "income_tax_act_2025": "263"
+    "income_tax_act_2025": "263",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was sections 139(4) and 234F. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 263."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -7311,7 +7577,9 @@
    ],
    "law": {
     "income_tax_act_1961": "139(5)",
-    "income_tax_act_2025": "263"
+    "income_tax_act_2025": "263",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 139(5). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 263."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -7367,7 +7635,9 @@
    ],
    "law": {
     "income_tax_act_1961": "139(8A), 140B",
-    "income_tax_act_2025": "263"
+    "income_tax_act_2025": "263",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was sections 139(8A) and 140B. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 263."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -7425,7 +7695,9 @@
    ],
    "law": {
     "income_tax_act_1961": "208, 211, 234B, 234C",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was sections 208, 211, 234B and 234C. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -7482,7 +7754,9 @@
    ],
    "law": {
     "income_tax_act_1961": "211, 234B, 234C",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was sections 211, 234B and 234C. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -7538,7 +7812,9 @@
    ],
    "law": {
     "income_tax_act_1961": "139",
-    "income_tax_act_2025": "263"
+    "income_tax_act_2025": "263",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 139. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 263."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -7599,7 +7875,9 @@
    ],
    "law": {
     "income_tax_act_1961": "237, 244A",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was sections 237 and 244A. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -7655,7 +7933,9 @@
    ],
    "law": {
     "income_tax_act_1961": "72, 74, 80",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was sections 72, 74 and 80. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -7708,7 +7988,9 @@
    ],
    "law": {
     "income_tax_act_1961": "197A",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 197A. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -7759,7 +8041,9 @@
    ],
    "law": {
     "income_tax_act_1961": "10(1)",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 10(1). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income Tax Department",
@@ -7816,7 +8100,9 @@
    ],
    "law": {
     "income_tax_act_1961": "10(26AAA)",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 10(26AAA). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income Tax Department",
@@ -7868,7 +8154,9 @@
    ],
    "law": {
     "income_tax_act_1961": "10(26)",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 10(26). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income Tax Department",
@@ -7919,7 +8207,9 @@
    ],
    "law": {
     "income_tax_act_1961": "80CCH",
-    "income_tax_act_2025": "125"
+    "income_tax_act_2025": "125",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 80CCH. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 125."
    },
    "source": {
     "name": "Income Tax Department",
@@ -7975,7 +8265,9 @@
    ],
    "law": {
     "income_tax_act_1961": "10(18), CBDT circulars",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 10(18) and CBDT circulars. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income Tax Department",
@@ -8025,7 +8317,9 @@
    ],
    "law": {
     "income_tax_act_1961": "56(2)(viii), 194A",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was sections 56(2)(viii) and 194A. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income Tax Department",
@@ -8076,7 +8370,9 @@
    ],
    "law": {
     "income_tax_act_1961": "10(10BC)",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 10(10BC). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income Tax Department",
@@ -8126,7 +8422,9 @@
    ],
    "law": {
     "income_tax_act_1961": "10(16)",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 10(16). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income Tax Department",
@@ -8175,7 +8473,9 @@
    ],
    "law": {
     "income_tax_act_1961": "17(2)",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 17(2)."
    },
    "source": {
     "name": "Income Tax Department",
@@ -8225,7 +8525,9 @@
    ],
    "law": {
     "income_tax_act_1961": null,
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "It has no section of its own in the Income-tax Act."
    },
    "source": {
     "name": "National Savings Institute",
@@ -8274,7 +8576,9 @@
    ],
    "law": {
     "income_tax_act_1961": "80EEA",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 80EEA."
    },
    "source": {
     "name": "Income Tax Department",
@@ -8323,7 +8627,9 @@
    ],
    "law": {
     "income_tax_act_1961": "50AA, 112",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was sections 50AA and 112."
    },
    "source": {
     "name": "Income Tax Department",
@@ -8378,7 +8684,9 @@
    ],
    "law": {
     "income_tax_act_1961": "48, 112",
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was sections 48 and 112."
    },
    "source": {
     "name": "Income Tax Department",
@@ -8427,7 +8735,9 @@
    ],
    "law": {
     "income_tax_act_1961": null,
-    "income_tax_act_2025": null
+    "income_tax_act_2025": null,
+    "other": null,
+    "in_words": "It has no section of its own in the Income-tax Act."
    },
    "source": {
     "name": "Income Tax Department",

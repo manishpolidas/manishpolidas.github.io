@@ -596,7 +596,7 @@ def md_line(b):
     dl = (" Timing: at a sale, a job change or retirement." if b["dl"] == "event"
           else f" Deadline: {C.DEADLINES[b['dl']]['label']}." if b["dl"] else "")
     ended = " (Ended.)" if b["ended"] else ""
-    return (f"- **{b['name']}** ({law_tag(b) or 'see page'}; {C.REGIMES[b['regime']][0]}): {b['line']}{worth}{dl}{ended} "
+    return (f"- **{b['name']}** ({law_tag(b) or 'no section of its own'}; {C.REGIMES[b['regime']][0]}): {b['line']}{worth}{dl}{ended} "
             f"{b['mdurl']}")
 
 
@@ -1248,7 +1248,10 @@ def build_files():
             "rate": b["rate"], "deadline": ({"label": D["long"] if D["iso"] else D["label"], "date": D["iso"] or None}
                                             if D else None),
             "for": [C.WHO[w][0] for w in b["who"]],
-            "law": {"income_tax_act_1961": b["old"] or None, "income_tax_act_2025": b["new"] or None},
+            "law": {"income_tax_act_1961": b["old"].replace(", omitted", "") if law_kind(b) in ("sec", "omitted") and b["old"] else None,
+                    "income_tax_act_2025": b["new"] or None,
+                    "other": b["old"] if law_kind(b) in ("gst", "finance") else None,
+                    "in_words": law_sentence(b)},
             "source": {"name": C.SOURCES[b["src"]][0], "url": C.SOURCES[b["src"]][1]},
             "changed_for_2026_27": b["changed"] or None, "status": b["status"],
             "steps": [{"title": t, "detail": d} for t, d in b["steps"]], "need": b["need"], "watch_out": b["watch"],

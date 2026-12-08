@@ -25,6 +25,11 @@ B = [
             "Parents have a separate limit of their own; parents-in-law don't count.",
             "The ₹50,000 limit is for a senior citizen: 60 or older at any time in the year and resident in India.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, section 126 (Income Tax Department, PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+            ("Deductions for salaried individuals (e-filing portal)", "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="parents-health-insurance-80d",
@@ -47,6 +52,11 @@ B = [
             "If you and a sibling share the premium, each claims only what each paid.",
             "Old regime only.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, section 126 (Income Tax Department, PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+            ("Deductions for salaried individuals (e-filing portal)", "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="preventive-health-check-up",
@@ -67,6 +77,11 @@ B = [
             "₹5,000 is the total for the whole family, parents included, not per person.",
             "Old regime only.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, section 126(3) and (9) (Income Tax Department, PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+            ("Deductions for salaried individuals (e-filing portal)", "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="medical-bills-of-an-uninsured-senior",
@@ -87,6 +102,11 @@ B = [
             "For one person it is premiums or bills, not both.",
             "Old regime only.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, section 126(2), (4) and (7) (Income Tax Department, PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+            ("Senior and super senior citizens (e-filing portal)", "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-2"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="specified-diseases-80ddb",
@@ -109,6 +129,11 @@ B = [
             "Only the listed diseases count; ordinary hospital bills go under 80D for seniors or not at all.",
             "Old regime only, and only if you are resident in India.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, section 128 (Income Tax Department, PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+            ("Deductions for salaried individuals (e-filing portal)", "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="disabled-dependant-80dd",
@@ -130,6 +155,11 @@ B = [
             "Renew the certificate when it expires to keep claiming.",
             "Old regime only, and only if you are resident in India.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, section 127 (Income Tax Department, PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+            ("Deductions for salaried individuals (e-filing portal)", "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="own-disability-80u",
@@ -150,6 +180,11 @@ B = [
             "When the certificate expires you can claim for that year; get a fresh one to go on claiming.",
             "Old regime only.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, section 154 (Income Tax Department, PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+            ("Deductions for salaried individuals (e-filing portal)", "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="employer-group-health-insurance",
@@ -169,6 +204,10 @@ B = [
         watch=[
             "If part of the premium is cut from your salary, say for parents' cover, that part is paid by you and can count under 80D in the old regime.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, section 17(2)(c) and (d) (Income Tax Department, PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+        ],
+        checked="2026-12-08",
     ),
 
     # ---------------------------------------------------------------- Kids and family
@@ -192,6 +231,10 @@ B = [
             "PPF and Sukanya Samriddhi interest is tax-free anyway.",
             "Old regime only.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, section 99(1)(c) and Schedule III, item 17 (Income Tax Department, PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="gifts-to-adult-children",
@@ -213,6 +256,10 @@ B = [
             "Money given to your son's wife is clubbed back with you.",
             "The ₹12 lakh zero-tax line doesn't cover capital gains taxed at special rates.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, sections 92(2)(m), 92(3) and 99 (Income Tax Department, PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="gifts-from-relatives",
@@ -234,6 +281,10 @@ B = [
             "Taking ₹2 lakh or more in cash from one person in a day draws a penalty equal to the cash, even as a gift.",
             "What the gift earns afterwards is taxed as normal income.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, section 92(2)(m), (3) and (5)(g) (Income Tax Department, PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="avoid-clubbing-with-your-spouse",
@@ -254,6 +305,10 @@ B = [
             "Keep the loan real: written terms, interest actually paid, repayments on record.",
             "Gifts made before you married aren't clubbed; gifts made after are.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, section 99(1)(a)(ii) (Income Tax Department, PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="huf-as-a-separate-taxpayer",
@@ -276,6 +331,11 @@ B = [
             "Income from your own property put into the HUF is still taxed as yours, and your salary can't go through it.",
             "An HUF ends only by partition among the members, which has rules of its own.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, sections 2(77) and 99(3) (Income Tax Department, PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+            ("Hindu Undivided Family (e-filing portal)", "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="education-loan-interest-80e",
@@ -297,6 +357,11 @@ B = [
             "The person who took the loan claims it, so a parent who borrowed for a child claims, not the child.",
             "Old regime only.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, section 129 (Income Tax Department, PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+            ("Deductions for salaried individuals (e-filing portal)", "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="pay-rent-to-your-parents",
@@ -310,7 +375,7 @@ B = [
         steps=[
             ("Sign a rent agreement", "Between you and the parent who owns the home, at a rent close to what the market pays."),
             ("Pay by bank every month", "From your account to theirs; cash is hard to prove."),
-            ("Give HR the details", "The parent's PAN if rent is over ₹1 lakh a year."),
+            ("Give HR the details", "In Form 124, the old Form 12BB, with your parent's PAN if the rent is over ₹1 lakh a year."),
             ("Your parent reports the rent", "As house property income after a 30% deduction; with little other income they may owe nothing."),
         ],
         need=["Rent agreement", "Bank records of the rent", "Your parent's PAN"],
@@ -319,6 +384,11 @@ B = [
             "Rent to your spouse is usually disallowed, since you share the home.",
             "Old regime only.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, Schedule III, item 11 (Income Tax Department, PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+            ("Form 124 FAQs (Income Tax Department, PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/form-124-faqs"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="invest-in-your-parents-names",
@@ -340,5 +410,11 @@ B = [
             "The money is legally theirs and passes by their will or by law, not back to you automatically.",
             "There is no 80TTB in the new regime, though the ₹4 lakh nil slab still applies.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, sections 92(3) and 153 (Income Tax Department, PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+            ("Form 121 FAQs (Income Tax Department, PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/form-121-faqs"),
+            ("Senior and super senior citizens (e-filing portal)", "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-2"),
+        ],
+        checked="2026-12-08",
     ),
 ]

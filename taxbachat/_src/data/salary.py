@@ -95,7 +95,7 @@ B = [
         topic="salary", kind="Deduction", by="Y", regime="both",
         upto=7800, basis="on ₹25,000, in the new regime", rate=0.312,
         dl="", who=["senior", "govt"],
-        old="57(iia)", new="", src="efile",
+        old="57(iia)", new="93", src="efile",
         steps=[
             ("Report it as other income", "A family pension is not salary. It goes under income from other sources in your return, not in the salary schedule."),
             ("Take the deduction", "One-third of the pension, up to ₹25,000 in the new regime or ₹15,000 in the old. The return form has a line for it."),
@@ -104,8 +104,12 @@ B = [
         need=["The pension statement or bank credits for the year"],
         watch=[
             "It is for pension paid to the family after a death. Your own pension is salary and gets the standard deduction instead.",
-            "Arrears of family pension paid in one go can use Section 89 relief.",
+            "Arrears of family pension paid in one go can use the relief for arrears (Section 89, now 157).",
         ],
+        refs=[
+            ("Income-tax Act, 2025, section 93: deductions from income from other sources", "https://www.incometaxindia.gov.in/w/section-93-113"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="employer-nps-contribution",
@@ -125,8 +129,13 @@ B = [
         need=["An NPS account (PRAN) under your employer", "Your basic pay and DA"],
         watch=[
             "The money is locked until 60, apart from limited partial withdrawals.",
-            "At 60, up to 60% can come out tax-free; the pension from the annuity you buy is taxed as it is paid.",
+            "At 60, private-sector savers can now take up to 80% as a lump sum, but only 60% of the corpus is tax-free. The pension from the annuity you buy is taxed as it is paid.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, section 124: contributions to the pension scheme", "https://www.incometaxindia.gov.in/w/section-124-98"),
+            ("Income-tax Act, 2025, as amended by the Finance Act, 2026 (PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="leave-travel-allowance",
@@ -174,6 +183,10 @@ B = [
             "Not deductible in the new regime.",
             "Delhi, Haryana, Rajasthan and Uttar Pradesh don't levy it, so there is nothing to claim there.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, section 19: deductions from salaries", "https://wm.incometaxindia.gov.in/w/section-19-206"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="gifts-from-your-employer",
@@ -409,9 +422,9 @@ B = [
         topic="salary", kind="Exemption", by="E", regime="both",
         upto=624000, basis="on ₹20 lakh, the lifetime limit", rate=0.312,
         dl="event", who=["salaried", "govt", "senior"],
-        old="10(10)", new="", src="itd",
+        old="10(10)", new="19", src="itd",
         steps=[
-            ("Check you qualify", "Usually after five years of continuous service; the labour codes cut that to one year for fixed-term staff. Death or disablement qualifies at any time."),
+            ("Check you qualify", "Usually after five years of continuous service. Under the labour codes, in force from 21 November 2025, fixed-term staff qualify after one year. Death or disablement qualifies at any time."),
             ("Know the formula", "For most employees, 15 days' last-drawn salary for each completed year. The exempt part is the least of that, ₹20 lakh, and what you receive."),
             ("Check Form 130 when you leave", "Your employer shows the exempt part; only the rest is taxed as salary."),
         ],
@@ -420,6 +433,11 @@ B = [
             "₹20 lakh is for your whole career, less any gratuity exempted before.",
             "Gratuity paid while you are still in the job is taxed.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, section 19: deductions from salaries", "https://wm.incometaxindia.gov.in/w/section-19-206"),
+            ("Form 130, the TDS certificate for salary (PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/form-no-130-1"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="leave-encashment",
@@ -429,7 +447,7 @@ B = [
         topic="salary", kind="Exemption", by="E", regime="both",
         upto=780000, basis="on ₹25 lakh, the lifetime limit", rate=0.312,
         dl="event", who=["salaried", "govt", "senior"],
-        old="10(10AA)", new="", src="itd",
+        old="10(10AA)", new="19", src="itd",
         steps=[
             ("Encash it when you leave", "Leave encashed while you are still in the job is fully taxed; at retirement or resignation it is exempt within the limits."),
             ("Know the four limits", "The exempt part is the least of what you receive, ₹25 lakh, 10 months' average salary, and leave worked out at 30 days for each year of service."),
@@ -437,9 +455,14 @@ B = [
         ],
         need=["Your full and final settlement statement"],
         watch=[
-            "Leave encashed every year while in service is taxed in full, though Section 89 relief can soften it.",
+            "Average salary means basic pay, plus DA where your terms count it, over the 10 months before you leave.",
             "₹25 lakh covers all your employers together.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, section 19: deductions from salaries", "https://wm.incometaxindia.gov.in/w/section-19-206"),
+            ("Form 130, the TDS certificate for salary (PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/form-no-130-1"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="voluntary-retirement-compensation",
@@ -449,17 +472,22 @@ B = [
         topic="salary", kind="Exemption", by="E", regime="both",
         upto=156000, basis="on ₹5 lakh, once in a lifetime", rate=0.312,
         dl="event", who=["salaried", "govt", "senior"],
-        old="10(10C)", new="", src="itd",
+        old="10(10C), Rule 2BA", new="19, Rule 20", src="itd",
         steps=[
-            ("Check the scheme meets the rules", "Companies, public-sector undertakings and government bodies run voluntary retirement schemes framed under the rules."),
+            ("Check the scheme meets the rules", "Companies, public-sector undertakings and government bodies run voluntary retirement schemes framed under the rules. The scheme must be open to staff with 10 years' service or aged 40 and over."),
             ("Treat ₹5 lakh as exempt", "Anything above it is taxed as salary."),
             ("Ask for TDS only on the rest", "Show HR the calculation before the payout."),
         ],
         need=["The VRS acceptance letter and payment details"],
         watch=[
             "Only once in a lifetime.",
-            "If you take this exemption you can't also claim Section 89 relief on the same compensation.",
+            "If you take this exemption you can't also claim the relief for arrears (Section 89, now 157) on the same compensation.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, section 19: deductions from salaries", "https://wm.incometaxindia.gov.in/w/section-19-206"),
+            ("Income-tax Rules, 2026, as notified on 20 March 2026 (PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/en-notified-it-rules-2026-20-03-2026-pdf"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="retrenchment-compensation",
@@ -469,7 +497,7 @@ B = [
         topic="salary", kind="Exemption", by="E", regime="both",
         upto=156000, basis="on ₹5 lakh", rate=0.312,
         dl="event", who=["salaried"],
-        old="10(10B)", new="", src="itd",
+        old="10(10B)", new="19", src="itd",
         steps=[
             ("Get the settlement in writing", "It should say the payment is retrenchment compensation."),
             ("Work out the exempt part", "The least of what you receive, ₹5 lakh, and 15 days' average pay for each completed year of service."),
@@ -478,8 +506,13 @@ B = [
         need=["The termination or settlement letter"],
         watch=[
             "Notice pay, bonus and leave encashment paid with it are taxed under their own rules.",
-            "Section 89 relief can spread the taxed part over earlier years.",
+            "The relief for arrears (Section 89, now 157), claimed in Form 39, can spread the taxed part over earlier years.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, section 19: deductions from salaries", "https://wm.incometaxindia.gov.in/w/section-19-206"),
+            ("Form 130, the TDS certificate for salary (PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/form-no-130-1"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="commuted-pension",
@@ -489,7 +522,7 @@ B = [
         topic="salary", kind="Exemption", by="E", regime="both",
         upto=0, basis="", rate=0.312,
         dl="event", who=["senior", "govt", "salaried"],
-        old="10(10A)", new="", src="itd",
+        old="10(10A)", new="19", src="itd",
         steps=[
             ("Choose how much to commute", "Your pension scheme sets the most you can take as a lump sum."),
             ("Work out the exempt share", "It is measured against the value of commuting the whole pension, so commuting a third or less is often fully tax-free."),
@@ -497,26 +530,36 @@ B = [
         ],
         need=["The pension commutation order"],
         watch=["The monthly pension that isn't commuted is taxed as salary."],
+        refs=[
+            ("Income-tax Act, 2025, section 19: deductions from salaries", "https://wm.incometaxindia.gov.in/w/section-19-206"),
+            ("Form 130, the TDS certificate for salary (PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/form-no-130-1"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="relief-for-salary-arrears",
         name="Relief for salary arrears (Section 89)",
         short="Arrears relief",
-        line="When salary or family pension arrives late in one lump, Section 89 relief taxes it as if paid in the years it was earned, so it doesn't push you into a higher slab. File Form 10E first.",
+        line="When salary or family pension arrives late in one lump, Section 89 relief (now section 157) taxes it as if paid in the years it was earned, so it doesn't push you into a higher slab. File Form 39, which replaced Form 10E, first.",
         topic="salary", kind="Rebate", by="Y", regime="both",
         upto=0, basis="", rate=None,
         dl="itr", who=["salaried", "govt", "senior"],
-        old="89", new="", src="efile",
+        old="89", new="157", src="efile",
         steps=[
             ("Get the arrears split by year", "Ask your employer how much of the payment belongs to each earlier year."),
-            ("Fill Form 10E on the e-filing portal", "It works out the tax with and without the arrears for each year involved."),
-            ("File Form 10E before your return", "The return claims the relief that Form 10E supports."),
+            ("Fill Form 39 on the e-filing portal", "Form 39 replaced Form 10E from tax year 2026-27. It works out the tax with and without the arrears for each year involved."),
+            ("File Form 39 before your return", "It is due by your return's due date, and the return claims the relief that Form 39 supports."),
         ],
         need=["The arrears statement by year from your employer", "Your income for the years the arrears relate to"],
         watch=[
-            "No Form 10E, no relief: the department sends notices when it is missing.",
+            "No Form 39, no relief: the department sends notices when it is missing.",
             "It only helps if the earlier years were taxed at a lower rate than this one.",
         ],
+        refs=[
+            ("Income-tax forms on the e-filing portal: Form 39", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-forms"),
+            ("Income-tax Act, 2025, as amended by the Finance Act, 2026 (PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="claim-what-your-employer-missed",
@@ -538,5 +581,10 @@ B = [
             "File by 31 July: with no business income, a belated return is taxed in the new regime.",
             "Claims you can't back with proof lead to notices and penalties.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, section 202: the new regime and opting out of it", "https://www.incometaxindia.gov.in/w/section-202-76"),
+            ("Income-tax returns help on the e-filing portal", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns"),
+        ],
+        checked="2026-12-08",
     ),
 ]

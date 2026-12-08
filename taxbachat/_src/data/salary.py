@@ -22,6 +22,11 @@ B = [
             "It is one deduction a year, however many employers you had.",
             "It is not for business or freelance income; that has its own expenses.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, section 19: deductions from salaries", "https://wm.incometaxindia.gov.in/w/section-19-206"),
+            ("Form 130, the TDS certificate for salary (PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/form-no-130-1"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="hra-exemption",
@@ -32,7 +37,7 @@ B = [
         topic="salary", kind="Exemption", by="E", regime="old",
         upto=0, basis="", rate=0.312,
         dl="itr", who=["salaried", "govt", "tenant"],
-        old="10(13A)", new="11, Sch. III", src="efile",
+        old="10(13A), Rule 2A", new="11, Sch. III, Rule 279", src="efile",
         newflag=True, changed="Bengaluru, Hyderabad, Pune and Ahmedabad now get the 50% limit, up from 40%.",
         steps=[
             ("Work out the three limits", "Salary here means basic pay plus dearness allowance that counts for retirement. The exemption is the least of: the HRA you received, rent paid minus 10% of that salary, and 50% of it in Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune or Ahmedabad (40% elsewhere)."),
@@ -50,27 +55,37 @@ B = [
             "Rent to a parent or relative works only if it is really paid and they report it as their income.",
             "You cannot claim HRA for a house you own and live in.",
         ],
+        refs=[
+            ("Income-tax Rules, 2026, rule 279: house rent allowance", "https://wm.incometaxindia.gov.in/web/guest/w/rule-279-1"),
+            ("Income-tax Rules, 2026, as notified on 20 March 2026 (PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/en-notified-it-rules-2026-20-03-2026-pdf"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="meal-vouchers",
         name="Meals and meal vouchers up to ₹200 a meal",
         short="Meal vouchers",
-        line="Meals at work and non-transferable meal vouchers are tax-free up to ₹200 a meal from April 2026, up from ₹50, in both regimes.",
+        line="Meals at work, and paid meal vouchers you can use only at places that sell food, are tax-free up to ₹200 a meal from April 2026, up from ₹50, in both regimes.",
         topic="salary", kind="Exemption", by="E", regime="both",
         upto=16474, basis="on ₹52,800 of meal vouchers, one ₹200 meal a working day", rate=0.312,
         dl="", who=["salaried"],
-        old="17(2), Rule 3(7)", new="Rule 15", src="itd",
+        old="17(2)(viii), Rule 3(7)(iii)", new="17(1), Rule 15", src="itd",
         newflag=True, changed="₹200 a meal, up from ₹50.",
         steps=[
             ("Ask HR about meal cards", "Many employers let you move part of your pay into meal vouchers or a meal card. It is a choice made with payroll, often at the start of the year."),
             ("Size it to your working days", "₹200 a meal for about 22 working days a month is ₹4,400 a month, ₹52,800 a year for one meal a day."),
-            ("Spend it only on food", "The vouchers have to be usable only at eating places and not convertible to cash."),
+            ("Spend it only on food", "The vouchers have to be usable only at eating places. Tea and snacks your employer gives you during working hours are tax-free on top."),
         ],
         need=["An employer that offers meal vouchers or a meal card"],
         watch=[
             "Anything above ₹200 a meal is taxed as salary.",
             "Cash meal allowance paid with your salary is fully taxed; only vouchers or meals provided count.",
         ],
+        refs=[
+            ("Income-tax Rules, 2026, rule 15: valuation of perquisites", "https://wm.incometaxindia.gov.in/w/rule-15-23"),
+            ("Income-tax Rules, 2026, as notified on 20 March 2026 (PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/en-notified-it-rules-2026-20-03-2026-pdf"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="family-pension-deduction",
@@ -121,7 +136,7 @@ B = [
         topic="salary", kind="Exemption", by="E", regime="old",
         upto=0, basis="", rate=0.312,
         dl="", who=["salaried", "govt"],
-        old="10(5)", new="", src="itd",
+        old="10(5), Rule 2B", new="11, Sch. III, Rule 278", src="itd",
         steps=[
             ("Check your salary has LTA", "It has to be part of your pay, and the exemption can't be more than the LTA amount."),
             ("Travel within India on leave", "Economy air fare, AC first-class rail fare or bus fare by the shortest route counts. Hotels, food and sightseeing don't."),
@@ -134,6 +149,11 @@ B = [
             "Only two children born after 1 October 1998 count as family.",
             "Old regime only.",
         ],
+        refs=[
+            ("Income-tax Rules, 2026, rule 278: travel concession", "https://www.incometaxindia.gov.in/w/rule-278-1"),
+            ("Form 124, the statement of claims you give your employer (PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/form-no-124"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="professional-tax-deduction",
@@ -163,7 +183,7 @@ B = [
         topic="salary", kind="Exemption", by="E", regime="both",
         upto=4680, basis="on ₹14,999 of gifts in the year", rate=0.312,
         dl="", who=["salaried"],
-        old="17(2), Rule 3(7)(iv)", new="Rule 15", src="itd",
+        old="17(2)(viii), Rule 3(7)(iv)", new="17(1), Rule 15", src="itd",
         newflag=True, changed="Under ₹15,000 a year, up from ₹5,000.",
         steps=[
             ("Keep the year's total under ₹15,000", "Festival hampers, vouchers and tokens from April to March all count together."),
@@ -175,6 +195,11 @@ B = [
             "At ₹15,000 or more the whole amount is taxed, not just the part above it.",
             "Cash gifts and cash bonuses are always taxed.",
         ],
+        refs=[
+            ("Income-tax Rules, 2026, rule 15: valuation of perquisites", "https://wm.incometaxindia.gov.in/w/rule-15-23"),
+            ("Income-tax Rules, 2026, as notified on 20 March 2026 (PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/en-notified-it-rules-2026-20-03-2026-pdf"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="interest-free-loans-from-your-employer",
@@ -184,11 +209,11 @@ B = [
         topic="salary", kind="Exemption", by="E", regime="both",
         upto=0, basis="", rate=0.312,
         dl="", who=["salaried"],
-        old="17(2)(viii), Rule 3(7)(i)", new="Rule 15", src="itd",
+        old="17(2)(viii), Rule 3(7)(i)", new="17(1), Rule 15", src="itd",
         newflag=True, changed="₹2 lakh, up from ₹20,000.",
         steps=[
             ("Ask what your employer lends", "Festival advances and laptop, vehicle or personal loans from the employer all count toward the total."),
-            ("Keep the total at ₹2 lakh or less", "Above it, the interest you save compared with SBI's lending rate is taxed as salary."),
+            ("Keep the total at ₹2 lakh or less", "Above it, the interest you save is taxed as salary. It is measured against SBI's rate for the same kind of loan on 1 April, the first day of the tax year."),
             ("Treat medical loans separately", "A loan for treating a disease listed in the rules carries no perk at any size, except any part your insurer repays."),
         ],
         need=["The loan letter showing the amount and interest rate"],
@@ -196,6 +221,11 @@ B = [
             "Cross ₹2 lakh in total and the perk is worked out on the whole loan.",
             "A loan your employer later waives is taxed as salary.",
         ],
+        refs=[
+            ("Income-tax Rules, 2026, rule 15: valuation of perquisites", "https://wm.incometaxindia.gov.in/w/rule-15-23"),
+            ("Income-tax Rules, 2026, as notified on 20 March 2026 (PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/en-notified-it-rules-2026-20-03-2026-pdf"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="childrens-education-allowance",
@@ -205,7 +235,7 @@ B = [
         topic="salary", kind="Exemption", by="E", regime="old",
         upto=22464, basis="on ₹72,000 a year for two children", rate=0.312,
         dl="", who=["salaried", "govt", "parent"],
-        old="10(14), Rule 2BB", new="", src="itd",
+        old="10(14)(ii), Rule 2BB(2)", new="11, Sch. III, Rule 280", src="itd",
         newflag=True, changed="₹3,000 a month a child, up from ₹100.",
         steps=[
             ("Ask HR to name the allowance", "It must be a separate part of your salary; many employers carve it out of a special allowance."),
@@ -217,6 +247,11 @@ B = [
             "Old regime only.",
             "It doesn't reduce the tuition fees you can claim under 80C.",
         ],
+        refs=[
+            ("Income-tax Rules, 2026, rule 280: allowances that are exempt", "https://www.incometaxindia.gov.in/w/rule-280-1"),
+            ("Income-tax Rules, 2026, as notified on 20 March 2026 (PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/en-notified-it-rules-2026-20-03-2026-pdf"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="hostel-allowance",
@@ -226,7 +261,7 @@ B = [
         topic="salary", kind="Exemption", by="E", regime="old",
         upto=67392, basis="on ₹2,16,000 a year for two children in hostels", rate=0.312,
         dl="", who=["salaried", "govt", "parent"],
-        old="10(14), Rule 2BB", new="", src="itd",
+        old="10(14)(ii), Rule 2BB(2)", new="11, Sch. III, Rule 280", src="itd",
         newflag=True, changed="₹9,000 a month a child, up from ₹300.",
         steps=[
             ("Ask HR to add the allowance", "It must be named in your salary structure, often moved from a special allowance."),
@@ -238,6 +273,11 @@ B = [
             "Old regime only.",
             "The child must actually live in a hostel; a day school doesn't count.",
         ],
+        refs=[
+            ("Income-tax Rules, 2026, rule 280: allowances that are exempt", "https://www.incometaxindia.gov.in/w/rule-280-1"),
+            ("Income-tax Rules, 2026, as notified on 20 March 2026 (PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/en-notified-it-rules-2026-20-03-2026-pdf"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="transport-allowance-for-employees-with-a-disability",
@@ -247,7 +287,7 @@ B = [
         topic="salary", kind="Exemption", by="E", regime="both",
         upto=56160, basis="on ₹1,80,000 a year, ₹15,000 a month in a metro city", rate=0.312,
         dl="", who=["salaried", "govt", "disability"],
-        old="10(14), Rule 2BB", new="", src="itd",
+        old="10(14)(ii), Rule 2BB(2)", new="11, Sch. III, Rule 280", src="itd",
         newflag=True, changed="₹15,000 a month in metro cities and ₹8,000 elsewhere, up from ₹3,200 everywhere.",
         steps=[
             ("Give HR your disability certificate", "One issued by a government medical authority."),
@@ -267,7 +307,7 @@ B = [
         topic="salary", kind="Exemption", by="E", regime="both",
         upto=0, basis="", rate=0.312,
         dl="", who=["salaried", "govt"],
-        old="10(14)(i), Rule 2BB", new="", src="itd",
+        old="10(14)(i), Rule 2BB(1)", new="11, Sch. III, Rule 280", src="itd",
         steps=[
             ("Keep bills for work travel", "Tickets, cab receipts and hotel bills show the money went on duty."),
             ("Claim through your employer", "It exempts what was spent on work; any unspent part is taxed as salary."),
@@ -278,23 +318,36 @@ B = [
             "A fixed allowance not spent on work is taxed.",
             "Getting to and from the office is commuting, not official duty.",
         ],
+        refs=[
+            ("Income-tax Rules, 2026, rule 280: allowances that are exempt", "https://www.incometaxindia.gov.in/w/rule-280-1"),
+            ("Income-tax Rules, 2026, as notified on 20 March 2026 (PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/en-notified-it-rules-2026-20-03-2026-pdf"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="phone-and-internet-bills",
         name="Phone and internet bills paid by your employer",
         short="Phone and internet",
-        line="When your employer pays or repays your mobile, landline or broadband bills, it is not a taxable perk, in either regime.",
+        line="When your employer pays or repays your phone bills, mobile included, it is not a taxable perk, in either regime. Many employers repay home broadband the same way.",
         topic="salary", kind="Exemption", by="E", regime="both",
         upto=7488, basis="on ₹24,000 a year of phone and internet bills", rate=0.312,
         dl="", who=["salaried"],
-        old="17(2), Rule 3(7)(ix)", new="", src="itd",
+        old="17(2), Rule 3(7)(ix)", new="17(1), Rule 15", src="itd",
         steps=[
             ("Ask HR for a reimbursement head", "Many employers repay phone and internet bills, often from a flexible-pay bucket."),
             ("Submit the bills", "In your name, or with the connection in your employer's name."),
             ("Claim only what you pay", "Actual bills count; a flat allowance without bills is salary."),
         ],
         need=["Phone and broadband bills"],
-        watch=["A flat telephone allowance paid without bills is taxed."],
+        watch=[
+            "A flat telephone allowance paid without bills is taxed.",
+            "The rule names telephones, mobile phones included, but not broadband. Ask payroll how they treat an internet bill.",
+        ],
+        refs=[
+            ("Income-tax Rules, 2026, rule 15: valuation of perquisites", "https://wm.incometaxindia.gov.in/w/rule-15-23"),
+            ("Income-tax Rules, 2026, as notified on 20 March 2026 (PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/en-notified-it-rules-2026-20-03-2026-pdf"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="car-from-your-employer",
@@ -304,11 +357,11 @@ B = [
         topic="salary", kind="Structure", by="E", regime="both",
         upto=0, basis="", rate=0.312,
         dl="", who=["salaried", "highearner"],
-        old="17(2), Rule 3(2)", new="Rule 15", src="itd",
+        old="17(2), Rule 3(2)", new="17(1), Rule 15", src="itd",
         newflag=True, changed="₹5,000 or ₹7,000 a month, up from ₹1,800 or ₹2,400; a driver is ₹3,000, up from ₹900.",
         steps=[
             ("Ask whether your employer offers a car lease", "The employer leases the car and pays the instalments and running costs out of your CTC."),
-            ("Compare the cost with the perk value", "You're taxed on ₹5,000 or ₹7,000 a month, plus ₹3,000 for a driver, not on the lease rental."),
+            ("Compare the cost with the perk value", "You're taxed on ₹5,000 or ₹7,000 a month, plus ₹3,000 for a driver, not on the lease rental. If you pay the running costs of private trips yourself, it is ₹2,000 or ₹3,000."),
             ("Use it only for work? Keep a log", "A car used only for official duty isn't a perk at all, with a logbook and your employer's certificate."),
         ],
         need=["The car lease agreement through your employer", "A logbook if the car is only for work"],
@@ -316,28 +369,37 @@ B = [
             "These values apply when the employer pays the running costs. They rose in April 2026, so the saving is smaller than before.",
             "Leaving the job early can mean buying out or returning the car on the lease's terms.",
         ],
+        refs=[
+            ("Income-tax Rules, 2026, rule 15: valuation of perquisites", "https://wm.incometaxindia.gov.in/w/rule-15-23"),
+            ("Income-tax Rules, 2026, as notified on 20 March 2026 (PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/en-notified-it-rules-2026-20-03-2026-pdf"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="housing-from-your-employer",
         name="Housing from your employer",
         short="Company housing",
-        line="A house your employer provides is valued at 10% of salary in cities of over 40 lakh people, 7.5% in cities of 15 to 40 lakh and 5% elsewhere, down from 15%, 10% and 7.5%, in both regimes.",
+        line="A house your employer owns and gives you is taxed on only 10% of your salary in cities of over 40 lakh people, 7.5% in cities of 15 to 40 lakh and 5% elsewhere, by the 2011 census, in both regimes.",
         topic="salary", kind="Structure", by="E", regime="both",
         upto=0, basis="", rate=0.312,
         dl="", who=["salaried", "tenant"],
-        old="17(2), Rule 3(1)", new="Rule 15", src="itd",
-        newflag=True, changed="10%, 7.5% or 5% of salary, down from 15%, 10% and 7.5%.",
+        old="17(2), Rule 3(1)", new="17(1), Rule 15", src="itd",
         steps=[
             ("Compare it with HRA", "In the new regime HRA is fully taxed, but company housing is taxed only at the set share of salary."),
-            ("Check your city's band", "10% of salary where the population is over 40 lakh, 7.5% for 15 to 40 lakh, 5% elsewhere."),
+            ("Check your city's band", "10% of salary where the population was over 40 lakh in the 2011 census, 7.5% for 15 to 40 lakh, 5% elsewhere."),
             ("Rent you pay comes off", "Any rent your employer recovers from your salary reduces the taxable value."),
         ],
         need=["Your employer's housing or lease policy"],
         watch=[
-            "If the employer leases the flat, the value may be the lease rent where that is lower; ask payroll.",
+            "If the employer rents the flat for you, the value can be the rent it pays where that is lower; ask payroll.",
             "Furniture supplied with the house adds its own perk value.",
             "Government employees are valued on the licence fee instead.",
         ],
+        refs=[
+            ("Income-tax Rules, 2026, rule 15: valuation of perquisites", "https://wm.incometaxindia.gov.in/w/rule-15-23"),
+            ("Income-tax Rules, 2026, as notified on 20 March 2026 (PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/en-notified-it-rules-2026-20-03-2026-pdf"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="gratuity",

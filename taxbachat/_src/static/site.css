@@ -378,6 +378,7 @@ footer{border-top:1px solid var(--rule);padding:26px 0 60px;font-size:14px;color
 .pr.base,.pr.tot{align-items:center}
 .pr.tot{border-bottom:2px solid var(--ink)}
 .pr.mu .pn{color:var(--muted);font-weight:500}
+.pr .pw .lnk{font-size:inherit;color:var(--ink);margin-left:2px}
 .pr.offd .pn,.pr.offd .ps b{color:var(--muted)}
 .how{padding:24px 0;border-bottom:1px solid var(--rule)}
 .how h3{margin:0;font-size:21px;letter-spacing:-.01em}

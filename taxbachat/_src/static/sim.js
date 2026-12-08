@@ -3,7 +3,7 @@
   var TB = window.TB, total = TB.tax.total, num = TB.tax.num;
   var $ = function (s) { return document.querySelector(s); };
   var D = JSON.parse(document.getElementById("tb-sim").textContent);
-  var ids = ["salary", "rent", "basic", "hra", "epf", "lta", "pt", "home", "edu"];
+  var ids = ["salary", "rent", "home", "prin", "basic", "hra", "epf", "lta", "pt", "edu"];
   var F = {};
   ids.forEach(function (id) { F[id] = document.getElementById(id); });
   var state = { age: 0, emp: "pvt", city: "big", par: "u60" };
@@ -25,7 +25,7 @@
       S: S, basic: basic, hra: hra, lta: lta,
       epf: given("epf") ? v.epf : Math.round(basic * 0.12),
       pt: given("pt") ? Math.min(v.pt, 2500) : 2500,
-      rent: v.rent * 12, home: v.home, edu: v.edu,
+      rent: v.rent * 12, home: v.home, prin: v.prin, edu: v.edu,
       flex: Math.max(0, S - basic - hra - lta)
     };
   }
@@ -55,22 +55,27 @@
       if (!c.rent) {
         var best = Math.round(Math.min(c.hra, lim));
         var rent = Math.ceil((best + c.basic * 0.1) / 1200) * 100;
-        return { teaser: true, what: "Not counted: you entered no rent. Paying rent of " + money(rent) + " a month would make up to " + money(best) + " of your HRA tax-free." };
+        return { teaser: true, ask: ["rent", "Add your rent"], what: "Not counted: you entered no rent. Paying rent of " + money(rent) + " a month would make up to " + money(best) + " of your HRA tax-free." };
       }
       var a = Math.round(Math.max(0, Math.min(c.hra, c.rent - c.basic * 0.1, lim)));
       if (!a) return { teaser: true, what: "Your rent is less than 10% of your basic pay, so none of your HRA is tax-free." };
       return { a: a, what: "Declare your rent of " + money(c.rent / 12) + " a month to your employer: " + money(a) + " of your HRA becomes tax-free.", put: "Rent receipts" };
     },
     lta: function (c) {
-      if (!c.lta) return { teaser: true, what: "If your pay includes LTA, the fare for a trip in India is tax-free twice between 2026 and 2029. Enter it above." };
+      if (!c.lta) return { teaser: true, ask: ["lta", "Add your LTA"], what: "If your pay includes LTA, the fare for a trip in India is tax-free twice between 2026 and 2029." };
       return { a: c.lta, what: "Take a trip in India on leave and claim " + money(c.lta) + " of fares against your LTA.", put: "Tickets as proof" };
     },
     c80: function (c) {
-      var epf = Math.min(c.epf, 150000), more = 150000 - epf;
-      if (!more) return { a: 150000, what: "Your EPF of " + money(c.epf) + " fills the ₹1.5 lakh limit by itself.", put: "Nothing extra" };
+      // Your EPF and home-loan principal count first; only the gap needs new money.
+      var epf = Math.min(c.epf, 150000), prin = Math.min(c.prin, 150000 - epf), more = 150000 - epf - prin;
+      if (!more) return { a: 150000, put: "Nothing extra", what: epf && prin
+        ? "Your EPF and home-loan principal fill the ₹1.5 lakh limit by themselves."
+        : (epf ? "Your EPF of " + money(c.epf) : "Your home-loan principal of " + money(c.prin)) + " fills the ₹1.5 lakh limit by itself." };
+      var have = epf && prin ? "Your EPF and home-loan principal cover " + money(epf + prin) + ". "
+        : epf ? "Your EPF covers " + money(epf) + ". " : prin ? "Your home-loan principal covers " + money(prin) + ". " : "";
       return { a: 150000, cost: more, put: money(more) + " invested",
-        what: (epf ? "Your EPF covers " + money(epf) + ". Invest " + money(more) + " more" : "Invest " + money(more)) +
-          " by 31 March: ELSS, PPF or a tax-saver FD, or count tuition fees and home-loan principal you already pay." };
+        what: have + "Invest " + money(more) + (have ? " more" : "") + " by 31 March: ELSS, PPF or a tax-saver FD, or count " +
+          (c.prin ? "children’s tuition fees" : "tuition fees and home-loan principal") + " you already pay." };
     },
     nps1b: function () {
       return { a: 50000, cost: 50000, what: "Put ₹50,000 into your own NPS account, on top of 80C.", put: "Locked until 60" };
@@ -87,12 +92,13 @@
         what: "Pay up to " + money(a) + " a year for your parents’ health insurance" +
           (state.par === "60" ? ", the higher limit as one of them is 60 or over." : "; the limit is ₹50,000 if one of them is 60 or over.") };
     },
-    home: function (c) {
-      if (!c.home) return { teaser: true, what: "Paying interest on a loan for a home you live in? Up to ₹2 lakh of it a year comes off. Enter it above." };
+    home: function (c, rg) {
+      if (rg === "new") return c.home ? { teaser: true, what: "Not in the new regime: interest on a home you live in comes off only in the old regime." } : null;
+      if (!c.home) return { teaser: true, ask: ["home", "Add your home loan"], what: "Paying interest on a loan for a home you live in? Up to ₹2 lakh of it a year comes off." };
       var a = Math.min(c.home, 200000);
       return { a: a, put: "Lender’s certificate",
         what: "Claim " + money(a) + " of home-loan interest" + (c.home > 200000 ? ", the limit for a home you live in." : ".") +
-          " The principal you repay counts in 80C." };
+          (c.prin ? " Your principal is counted in 80C above." : " The principal you repay counts in 80C too: enter it above.") };
     },
     edu: function (c) {
       if (!c.edu) return null;
@@ -100,7 +106,7 @@
     }
   };
   var ORDER = {
-    new: ["meal", "phone", "gifts", "enps"],
+    new: ["meal", "phone", "gifts", "enps", "home"],
     old: ["hra", "lta", "meal", "phone", "gifts", "enps", "c80", "nps1b", "d80", "d80p", "home", "edu"]
   };
 
@@ -146,6 +152,7 @@
         : '<input type="checkbox" data-k="' + s.k + '"' + (s.on ? " checked" : "") + ">";
       h += '<div class="pr' + (dim ? " mu" : s.on ? "" : " offd") + '"><label class="pk">' + box + '<span><span class="pn">' +
         TB.esc(name) + '</span><span class="pw">' + TB.esc(s.what) + (s.put && !dim ? " <i>" + TB.esc(s.put) + "</i>" : "") +
+        (s.ask ? ' <button class="lnk" type="button" data-ask="' + s.ask[0] + '">' + s.ask[1] + "</button>" : "") +
         "</span></span></label>" +
         '<span class="pa">' + (s.a && !dim ? money(s.a) + "<small>off taxable pay</small>" : "") + "</span>" +
         '<span class="ps">' + (s.on ? "<b>" + money(s.saved) + "</b><small>saved</small>"
@@ -305,6 +312,16 @@
     if (name === "age" && +val >= 60 && state.par === "u60") seg("par", "60");
     render();
   });
+  // "Add your LTA" and the like: open the part of the form with that field and put the cursor in it.
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("[data-ask]");
+    if (!a) return;
+    e.preventDefault();
+    var f = F[a.getAttribute("data-ask")], d = f.closest("details");
+    if (d) d.open = true;
+    f.focus();
+    f.scrollIntoView({ block: "center" });
+  });
   document.addEventListener("change", function (e) {
     var k = e.target.getAttribute && e.target.getAttribute("data-k");
     if (!k) return;
@@ -360,6 +377,6 @@
     } catch (e) {}
   }
   // Open the optional part when it holds anything, so nothing is hidden that changes the answer.
-  if (["basic", "hra", "epf", "lta", "pt", "home", "edu"].some(given) || state.par !== "u60") $("#sopt").open = true;
+  if (["basic", "hra", "epf", "lta", "pt", "edu"].some(given) || state.par !== "u60") $("#sopt").open = true;
   render();
 })();

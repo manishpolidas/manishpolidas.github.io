@@ -1332,11 +1332,13 @@ def build_sim():
         '<fieldset class="fs"><legend>Your salary</legend>'
         + fld("salary", "Salary for the year", "Gross, before tax. Type 15l, 15 lakh or 15,00,000", "15,00,000")
         + fld("rent", "Rent you pay a month", "Blank if you own your home or live with family")
+        + fld("home", "Home-loan interest a year", "On a home you live in, or would if not for your job. Your share if the loan is joint")
+        + fld("prin", "Home-loan principal a year", "The part of your EMIs that pays off the loan. It counts in 80C")
         + seg("age", "Your age", [("0", "Under 60"), ("60", "60 to 79"), ("80", "80+")], "On 31 March 2027")
         + seg("emp", "Your employer", [("pvt", "Private"), ("govt", "Government")])
         + seg("city", "Where you live", [("big", "Big 8 city"), ("other", "Elsewhere")],
               "Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune, Ahmedabad")
-        + '</fieldset><details class="opt2" id="sopt"><summary>Your pay, loans and family <small>Optional</small></summary>'
+        + '</fieldset><details class="opt2" id="sopt"><summary>Your pay, education loan and parents <small>Optional</small></summary>'
         + '<fieldset class="fs"><legend>Your pay, if you know it</legend>'
         + '<p>Leave these blank and we use a typical pay structure, shown in grey. Your payslip or CTC letter has the real figures.</p>'
         + fld("basic", "Basic pay plus DA", "A year. Blank: half your salary, the floor under the labour codes", "auto")
@@ -1344,9 +1346,8 @@ def build_sim():
         + fld("epf", "Your own EPF", "A year. Blank: 12% of basic", "auto")
         + fld("lta", "LTA in your salary", "A year, if your pay has it")
         + fld("pt", "Professional tax", "A year. None in Delhi, Haryana, UP and some others", "2,500")
-        + '</fieldset><fieldset class="fs"><legend>Loans and family</legend>'
-        + fld("home", "Home-loan interest", "A year, on a home you live in")
-        + fld("edu", "Education-loan interest", "A year")
+        + '</fieldset><fieldset class="fs"><legend>Education loan and parents</legend>'
+        + fld("edu", "Education-loan interest", "A year, on a loan for you, your spouse or children")
         + seg("par", "Your parents’ health cover", [("u60", "Under 60"), ("60", "60 or over"), ("none", "Not paying")],
               "If you pay for it")
         + '</fieldset></details><p class="small"><button class="lnk" id="sreset" type="button">Start again</button></p></form>'

@@ -7,13 +7,13 @@ B = [
         slug="health-insurance-80d",
         name="Health insurance for you and your family",
         short="Health insurance (80D)",
-        line="Premiums for health insurance on you, your spouse and your children come off income: up to ₹25,000 a year, or ₹50,000 if you are 60 or older.",
+        line="Premiums for health insurance on you, your spouse and your children come off income: up to ₹25,000 a year, or ₹50,000 if you or your spouse is 60 or older.",
         topic="health", kind="Deduction", by="Y", regime="old",
-        upto=15600, basis="on ₹50,000 if you are 60 or older (₹25,000 below 60)", rate=0.312,
+        upto=15600, basis="on ₹50,000 if you or your spouse is 60 or older (₹25,000 below 60)", rate=0.312,
         dl="mar31", who=["salaried", "govt", "biz", "parent", "senior"],
         old="80D", new="126", src="efile",
         steps=[
-            ("Buy or renew a policy you pay for", "Any insurer's health policy covering you, your spouse or dependent children. A top-up or super top-up you pay for counts; group cover your employer pays for does not."),
+            ("Buy or renew a policy you pay for", "Any insurer's health policy covering you, your spouse or dependent children. A top-up or super top-up you pay for counts, and so does what you pay into the CGHS; group cover your employer pays for does not."),
             ("Pay by any mode but cash", "Card, UPI, net banking or cheque. A premium paid in cash gets nothing."),
             ("Spread a multi-year premium", "If you pay two or three years' premium at once, the deduction is split equally across those years."),
             ("Declare it or claim it", "Show the premium certificate to HR so less TDS is cut, or claim it in your old-regime return."),
@@ -23,6 +23,7 @@ B = [
             "Old regime only.",
             "The limit is for you, your spouse and children together, not per person.",
             "Parents have a separate limit of their own; parents-in-law don't count.",
+            "The ₹50,000 limit is for a senior citizen: 60 or older at any time in the year and resident in India.",
         ],
     ),
     dict(
@@ -36,8 +37,8 @@ B = [
         old="80D", new="126", src="efile",
         steps=[
             ("Pay the premium from your own account", "The deduction goes to whoever pays, so pay it yourself even though the policy is in your parents' names."),
-            ("Check their ages", "If either parent is 60 or older at any point in the year, the limit is ₹50,000; otherwise ₹25,000."),
-            ("No policy? Count their medical bills", "If your senior parents have no health insurance at all, what you pay for their treatment counts instead, up to the same ₹50,000."),
+            ("Check their ages", "If either parent is 60 or older at any point in the year and resident in India, the limit is ₹50,000; otherwise ₹25,000."),
+            ("No policy? Count their medical bills", "If your senior parents have no health insurance at all, what you pay for their treatment counts instead, up to the same ₹50,000, if you pay by bank, card or UPI."),
             ("Claim it with your own 80D", "Declare it to HR or claim it in your old-regime return."),
         ],
         need=["Premium receipt in your parents' names, paid from your account", "Your parents' dates of birth"],
@@ -71,7 +72,7 @@ B = [
         slug="medical-bills-of-an-uninsured-senior",
         name="Medical bills of a senior with no health insurance",
         short="Uninsured senior's medical bills",
-        line="If you or your parents are 60 or older and have no health insurance, medical bills up to ₹50,000 a year count under 80D in place of premiums.",
+        line="If you, your spouse or your parents are 60 or older and have no health insurance, medical bills up to ₹50,000 a year count under 80D in place of premiums.",
         topic="health", kind="Deduction", by="Y", regime="old",
         upto=15600, basis="on ₹50,000 of medical bills", rate=0.312,
         dl="mar31", who=["senior", "parents"],
@@ -106,7 +107,7 @@ B = [
         watch=[
             "Insurance payouts are deducted from what you can claim.",
             "Only the listed diseases count; ordinary hospital bills go under 80D for seniors or not at all.",
-            "Old regime only.",
+            "Old regime only, and only if you are resident in India.",
         ],
     ),
     dict(
@@ -127,14 +128,14 @@ B = [
         watch=[
             "You can't claim it if the dependant claims 80U for their own disability.",
             "Renew the certificate when it expires to keep claiming.",
-            "Old regime only.",
+            "Old regime only, and only if you are resident in India.",
         ],
     ),
     dict(
         slug="own-disability-80u",
         name="Your own disability",
         short="Your disability (80U)",
-        line="If you have a disability certified at 40% or more, ₹75,000 comes off your income every year, or ₹1.25 lakh at 80% or more, with no bills needed.",
+        line="If you are resident in India and have a disability certified at 40% or more, ₹75,000 comes off your income every year, or ₹1.25 lakh at 80% or more, with no bills needed.",
         topic="health", kind="Deduction", by="Y", regime="old",
         upto=39000, basis="on ₹1.25 lakh, for severe disability (80% or more)", rate=0.312,
         dl="", who=["disability"],
@@ -158,7 +159,7 @@ B = [
         topic="health", kind="Exemption", by="E", regime="both",
         upto=0, basis="",
         dl="", who=["salaried", "govt"],
-        old="17(2)", new="", src="efile",
+        old="17(2)", new="17(2)(c), 17(2)(d)", src="efile",
         steps=[
             ("See who the group policy covers", "Many employers include your spouse and children, and some add parents for a share of the premium."),
             ("Top up if the cover is thin", "A personal or top-up policy you pay for yourself gets 80D in the old regime."),
@@ -179,7 +180,7 @@ B = [
         topic="family", kind="Exemption", by="Y", regime="old",
         upto=468, basis="on ₹1,500, per child", rate=0.312,
         dl="", who=["parent"],
-        old="10(32)", new="", src="efile",
+        old="10(32)", new="11, Sch. III", src="efile",
         steps=[
             ("Add up each child's income", "Interest on deposits and savings, dividends and gains on investments in the child's name."),
             ("Put it on the higher earner's return", "It is clubbed with the parent whose own income is higher; after a divorce, with the parent who maintains the child."),
@@ -200,7 +201,7 @@ B = [
         topic="family", kind="Structure", by="Y", regime="both",
         upto=0, basis="",
         dl="", who=["parent", "highearner", "inv"],
-        old="56(2)(x), 64", new="", src="efile",
+        old="56(2)(x), 64", new="92(2)(m), 99", src="efile",
         steps=[
             ("Gift it, don't lend it", "Transfer the money from your account to theirs with a short gift letter; a gift from a parent is tax-free for the child."),
             ("Let them invest in their own name", "Fixed deposits, mutual funds or shares under their PAN, in their own bank and demat accounts."),
@@ -221,9 +222,9 @@ B = [
         topic="family", kind="Exemption", by="Y", regime="both",
         upto=0, basis="",
         dl="", who=["salaried", "biz", "parent", "nri", "student"],
-        old="56(2)(x)", new="", src="efile",
+        old="56(2)(x)", new="92(2)(m), 92(3)", src="efile",
         steps=[
-            ("Check who counts as a relative", "Your spouse, parents, grandparents, children and grandchildren, brothers and sisters, your parents' brothers and sisters, your spouse's family on the same lines, and the spouses of all of these."),
+            ("Check who counts as a relative", "Your spouse, parents, grandparents, children and grandchildren, brothers and sisters, your parents' brothers and sisters, your spouse's parents, grandparents, children, grandchildren, brothers and sisters, and the husbands and wives of all of these."),
             ("Keep a record of large gifts", "A gift letter and a bank transfer show where the money came from if the department asks."),
             ("Show it as exempt income", "Report large gifts in the exempt income part of your return so your bank records match."),
         ],
@@ -242,7 +243,7 @@ B = [
         topic="family", kind="Structure", by="Y", regime="both",
         upto=0, basis="",
         dl="", who=["highearner", "inv", "salaried"],
-        old="64(1)(iv)", new="", src="efile",
+        old="64(1)(iv)", new="99(1)(a)(ii)", src="efile",
         steps=[
             ("Lend, don't gift", "Sign a simple loan agreement, charge a fair rate of interest and have the interest actually paid; you pay tax on the interest and your spouse on the rest."),
             ("Use your spouse's own money", "Savings from their own salary or business are theirs and are never clubbed."),
@@ -262,7 +263,7 @@ B = [
         topic="family", kind="Structure", by="C", regime="both",
         upto=0, basis="",
         dl="", who=["highearner", "inv", "parent"],
-        old="2(31)", new="", src="efile",
+        old="2(31)", new="2(77)", src="efile",
         steps=[
             ("Form the HUF", "A Hindu, Jain, Sikh or Buddhist family has one from marriage; an HUF deed names the karta and the members."),
             ("Get its PAN and bank account", "In the HUF's name, run by the karta."),
@@ -305,7 +306,7 @@ B = [
         topic="family", kind="Structure", by="Y", regime="old",
         upto=0, basis="",
         dl="itr", who=["salaried", "tenant", "parents"],
-        old="10(13A)", new="", src="efile",
+        old="10(13A)", new="11, Sch. III", src="efile",
         steps=[
             ("Sign a rent agreement", "Between you and the parent who owns the home, at a rent close to what the market pays."),
             ("Pay by bank every month", "From your account to theirs; cash is hard to prove."),
@@ -327,7 +328,7 @@ B = [
         topic="family", kind="Structure", by="Y", regime="both",
         upto=0, basis="",
         dl="", who=["parents", "highearner", "inv"],
-        old="56(2)(x), 80TTB", new="", src="efile",
+        old="56(2)(x), 80TTB", new="92(2)(m), 153", src="efile",
         steps=[
             ("Gift the money", "Transfer it from your account to theirs with a gift letter; gifts to parents are tax-free and aren't clubbed back."),
             ("Invest it in their names", "Fixed deposits, the Senior Citizens Savings Scheme or other deposits, under their PAN."),

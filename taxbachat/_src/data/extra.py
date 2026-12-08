@@ -43,7 +43,7 @@ B = [
         steps=[
             ("Find the stamp duty value", "Your state's stamp duty or registration website, or the sub-registrar's office, gives the value of the property on the date of the deal."),
             ("Check the 110% test", "If the stamp duty value is no more than 110% of your price, your actual price is used. On a stamp duty value of ₹1 crore, any price of about ₹90.91 lakh or more is safe."),
-            ("Use the agreement date if you were paid early", "If part of the price came by cheque or bank transfer on or before the date of the sale agreement, the stamp duty value on that date can be used instead of the one at registration."),
+            ("Use the agreement date if you were paid early", "If part of the price came by account-payee cheque, bank transfer or another banking mode on or before the date of the sale agreement, the stamp duty value on that date can be used instead of the one at registration."),
             ("Dispute a value that is too high", "If the stamp duty value is above the market value, you can ask the tax officer to refer it to a Valuation Officer. If that officer's figure is higher, the stamp duty value still applies."),
         ],
         need=[
@@ -79,7 +79,7 @@ B = [
         ],
         watch=[
             "Work done before 1 April 2001 can't be added again; it is already part of the 2001 value.",
-            "Residents can also compare 20% with indexation, which counts from 2001-02, with 12.5% without it, and pay the lower.",
+            "For land and buildings, resident individuals and HUFs can also compare 20% with indexation, which counts from 2001-02, with 12.5% without it, and pay the lower.",
         ],
     ),
     dict(
@@ -91,7 +91,7 @@ B = [
         topic="invest", kind="Exemption", by="Y", regime="both",
         upto=0, basis="", rate=0.312,
         dl="", who=["inv", "senior", "highearner"],
-        old="10(15)(iv)(h)", new="Sch. II", src="itd",
+        old="10(15)(iv)(h)", new="11, Sch. II", src="itd",
         steps=[
             ("See what is on offer", "Look for tax-free bonds in your broker's bond section or the NSE and BSE debt segments. Some run into the 2030s."),
             ("Compare yields, not coupons", "On the exchange you pay the market price, so your return is the yield to maturity, not the rate printed on the bond."),
@@ -165,7 +165,7 @@ B = [
         topic="family", kind="Structure", by="Y", regime="both",
         upto=0, basis="", rate=None,
         dl="", who=["disability", "parent"],
-        old="64(1A)", new="99", src="itd",
+        old="64(1A)", new="99(1)(c)", src="itd",
         steps=[
             ("Get the disability certificate", "From a medical authority, of the kind used for the 80U deduction, usually showing a disability of 40% or more."),
             ("Put savings in the child's name", "Money you give your child is a gift from a relative, so it isn't taxed. Deposits, bonds or funds in the child's name then earn for the child."),
@@ -206,11 +206,11 @@ B = [
         name="Your employer's EPF contribution",
         short="Employer EPF",
         line="What your employer pays into your EPF, usually 12% of basic pay and DA, isn't taxed as salary in either regime, as long as its EPF, NPS and superannuation payments for you stay within ₹7.5 lakh a year in total.",
-        lede="The employer's share is pay that isn't taxed when it goes in, earns tax-free interest, and comes out tax-free after five years of service. The one limit is a ₹7.5 lakh yearly ceiling on all the retirement money your employer puts in for you.",
+        lede="The employer's share is pay that isn't taxed when it goes in, earns tax-free interest, and comes out tax-free after five years of service. The main limit is a ₹7.5 lakh yearly ceiling on all the retirement money your employer puts in for you.",
         topic="retire", kind="Exemption", by="E", regime="both",
         upto=234000, basis="on ₹7,50,000, the yearly cap on employer EPF, NPS and superannuation money", rate=0.312,
         dl="", who=["salaried", "govt", "highearner"],
-        old="17(2)(vii), 17(2)(viia)", new="17", src="itd",
+        old="17(2)(vii), 17(2)(viia)", new="17(1)(h), 17(1)(i)", src="itd",
         steps=[
             ("Find the employer's share", "Your CTC letter or EPF passbook shows it. Many employers pay on a capped wage rather than your full basic pay."),
             ("Add up all employer retirement money", "EPF, employer NPS and any superannuation fund count together toward the ₹7.5 lakh limit."),

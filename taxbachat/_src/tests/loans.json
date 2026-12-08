@@ -1,0 +1,32 @@
+{
+  "page": "emi-calculator/",
+  "fn": "emi-calculator",
+  "cases": [
+    {"name": "EMI: nothing typed, no result yet", "in": {}, "expect": {"empty": true}},
+    {"name": "EMI: ₹25L at 8.5% for 20y: r = 0.70833%, (1+r)^240 = 5.4412, EMI = 17,708.33 × 5.4412 ÷ 4.4412 = 21,695.58; interest = 21,695.58 × 240 − 25L = 27,06,939",
+     "in": {"amt": 2500000, "rate": 8.5, "ten": 20}, "expect": {"n.emi": 21696, "n.interest": 2706939, "n.months": 240, "verdict": "~₹21,696"}},
+    {"name": "EMI: first EMI is 17,708 interest (0.70833% of 25L) and 3,987 principal",
+     "in": {"amt": 2500000, "rate": 8.5, "ten": 20}, "expect": {"rows.2.1": 17708.333333333336}},
+    {"name": "EMI: 0% rate, ₹10L over 5y = 10,00,000 ÷ 60 = 16,666.67, no interest",
+     "in": {"amt": 1000000, "rate": 0, "ten": 5}, "expect": {"n.emi": 16667, "n.interest": 0, "sub": "~At 0%"}},
+    {"name": "EMI: tenure in months, ₹5L at 10% for 36: 4,166.67 × 1.34818 ÷ 0.34818 = 16,133.59; interest 16,133.59 × 36 − 5L = 80,809",
+     "in": {"amt": 500000, "rate": 10, "ten": 36, "unit": "m"}, "expect": {"n.emi": 16134, "n.interest": 80809}},
+    {"name": "EMI: zero tenure asks for the tenure", "in": {"amt": 500000, "rate": 10, "ten": 0}, "expect": {"empty": true, "emptySub": "~Enter the tenure"}},
+    {"name": "EMI: rate left blank asks for it (0 is allowed)", "in": {"amt": 500000, "rate": "", "ten": 3}, "expect": {"empty": true, "emptySub": "~interest rate"}},
+    {"name": "EMI: 45 years is over the 40-year limit", "in": {"amt": 500000, "rate": 9, "ten": 45}, "expect": {"empty": true, "emptySub": "~40 years"}},
+    {"name": "EMI: ₹2L prepaid after year 3, tenure cut: 240 EMIs become 206, interest 21,58,819, saving 5,48,120",
+     "in": {"amt": 2500000, "rate": 8.5, "ten": 20, "pre": 200000, "prey": 3}, "expect": {"n.months": 206, "n.interest": 2158819, "n.saved": 548120, "hint": "~2 years 10 months sooner"}},
+    {"name": "EMI: same ₹2L prepaid but EMI cut: EMI falls to 19,839 over the same 240 months, saving 1,78,743",
+     "in": {"amt": 2500000, "rate": 8.5, "ten": 20, "pre": 200000, "prey": 3, "pmode": "emi"}, "expect": {"n.months": 240, "n.emiEnd": 19839, "n.saved": 178743}},
+    {"name": "EMI: rate to 9.5% from year 3, same tenure: balance after 24 EMIs 23,96,091, new EMI over 216 months 23,192",
+     "in": {"amt": 2500000, "rate": 8.5, "ten": 20, "nrate": 9.5, "nfrom": 3, "keep": "ten"}, "expect": {"n.months": 240, "n.emiEnd": 23192, "n.interest": 3030174}},
+    {"name": "EMI: rate to 9.5% from year 3, same EMI: 23,96,091 at 21,696 needs 264 more EMIs, 288 in all",
+     "in": {"amt": 2500000, "rate": 8.5, "ten": 20, "nrate": 9.5, "nfrom": 3, "keep": "emi"}, "expect": {"n.months": 288, "n.emiEnd": 21696, "hint": "~4 years longer"}},
+    {"name": "EMI: rate to 15% from year 3: 15% of 23,96,091 ÷ 12 = 29,951 of interest is more than the EMI, so it rises to 32,148",
+     "in": {"amt": 2500000, "rate": 8.5, "ten": 20, "nrate": 15, "nfrom": 3, "keep": "emi"}, "expect": {"n.months": 240, "n.emiEnd": 32148, "hint": "~wouldn’t even cover the interest"}},
+    {"name": "EMI: ₹50,000 extra after every 12th EMI clears the 25L loan in 168 EMIs",
+     "in": {"amt": 2500000, "rate": 8.5, "ten": 20, "pyr": 50000}, "expect": {"n.months": 168, "n.interest": 1779245}},
+    {"name": "EMI: a first-EMI date groups the table by tax year: May 2026 start puts 11 EMIs in 2026-27",
+     "eval": "(function(){var r=TB.calc['emi-calculator'](Object.assign(TB.T.read(document.getElementById('tf')),{amt:1200000,rate:9,ten:5,start:'2026-05-05',_given:{amt:true,rate:true,ten:true}}));var row=r.table.rows[0];return (row[0]==='2026-27'&&r.csv[1][1]==='May 2026'&&r.table.rows.length===6)||JSON.stringify([row,r.csv[1],r.table.rows.length]);})()"}
+  ]
+}

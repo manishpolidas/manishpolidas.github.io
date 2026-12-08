@@ -245,3 +245,27 @@ any folder). Look at your pages at 390px and 1280px wide before you finish.
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01JbQBsphR5FRnXScjrsa2qJ
 ```
+
+## Planned calculators and pages
+
+Agents are building these at the same time, each in their own worktree. Link to them by these slugs only
+(`ui.tool("hra-calculator", "HRA calculator")`). In your worktree `tests/links.py` reports links to the ones you
+aren't building as broken: that is expected, and they resolve once everything is merged. Any other broken link is
+yours to fix.
+
+| group | slugs |
+|---|---|
+| tax | `income-tax-slab-calculator` (built), `old-vs-new` (built), `income-tax-calculator`, `advance-tax-calculator`, `interest-234-calculator`, `marginal-relief-calculator`, `tax-by-year-comparison`, `missing-tax-benefits`, `deduction-checker`, `tax-saving-plan` |
+| salary | `salary-simulator` (built), `in-hand-salary-calculator`, `bonus-tax-calculator`, `salary-hike-calculator`, `compare-job-offers`, `first-job-tax-calculator`, `salary-structure-optimiser`, `two-employers-tax-calculator`, `payslip-checker`, `hra-calculator`, `rent-to-parents-calculator`, `employer-nps-calculator`, `company-car-perquisite-calculator`, `gratuity-calculator`, `leave-encashment-calculator`, `full-and-final-settlement-calculator`, `salary-arrears-relief-calculator` |
+| invest | `share-capital-gains-calculator`, `mutual-fund-tax-calculator`, `sip-capital-gains-calculator`, `tax-loss-harvesting-calculator`, `dividend-tax-calculator`, `capital-gains-statement-analyser`, `property-capital-gains-calculator`, `capital-gains-exemption-calculator`, `gold-tax-calculator`, `crypto-tax-calculator`, `esop-tax-calculator`, `rsu-tax-calculator`, `foreign-shares-tax-calculator`, `intraday-tax-calculator`, `fo-tax-calculator` |
+| schemes | `ppf-calculator`, `epf-calculator`, `nps-calculator`, `nps-vatsalya-calculator`, `sukanya-samriddhi-calculator`, `scss-calculator`, `nsc-calculator`, `kvp-calculator`, `tax-saver-fd-calculator`, `elss-calculator`, `rbi-floating-rate-bonds-calculator`, `atal-pension-yojana-calculator` |
+| filing | `sections` (built), `which-itr-form`, `income-heads-finder`, `pre-filing-checklist`, `refund-estimator`, `late-filing-fee-calculator`, `updated-return-calculator`, `revised-return-checker`, `notice-explainer`, `intimation-143-1-checker`, `form-16-reader`, `tds-reconciliation`, `documents-checklist` |
+| business | `gst-calculator`, `gst-registration-checker`, `gst-composition-calculator`, `gst-itc-calculator`, `gst-due-dates`, `e-invoice-e-way-bill-checker`, `gst-export-checker`, `presumptive-tax-calculator`, `tax-audit-checker`, `freelancer-tax-calculator`, `msme-payment-tracker` |
+| nri | `residential-status-calculator`, `india-days-tracker`, `rnor-calculator`, `nre-nro-calculator`, `foreign-tax-credit-calculator`, `schedule-fa-helper`, `nri-property-tds-calculator`, `repatriation-calculator` |
+| family | `couple-tax-planner`, `child-income-clubbing-calculator`, `gift-tax-calculator`, `huf-tax-calculator`, `health-insurance-80d-calculator`, `education-loan-80e-calculator`, `senior-citizen-tax-calculator`, `family-pension-tax-calculator`, `parents-tax-planner` |
+| money | `home-loan-tax-calculator`, `rent-vs-buy-calculator`, `home-loan-prepayment-calculator`, `car-loan-tax-calculator`, `ev-tax-benefit-calculator`, `emi-calculator`, `retirement-corpus-calculator`, `goal-savings-calculator`, `emergency-fund-calculator`, `life-insurance-cover-calculator`, `inflation-calculator`, `fd-vs-debt-fund-calculator`, `tds-rate-finder`, `tcs-calculator`, `form-15g-15h-checker`, `pan-aadhaar-link-guide`, `rental-income-tax-calculator`, `multiple-properties-tax-calculator` |
+
+Pages: `my/` (your saved calculations, profiles and tracker), `ask/` (questions answered from the site),
+`quiz/`, `myths/`, `tips/`, `calendar/` (every deadline, with calendar files), `changes/` (what changed in the law),
+`guides/` (guides for IT employees, first jobs, freelancers, NRIs coming home, seniors and more), and simple guides
+in Indian languages at `hi/`, `ta/`, `te/`, `bn/`, `mr/`, `gu/`, `kn/`, `ml/`.

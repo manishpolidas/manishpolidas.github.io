@@ -27,6 +27,8 @@ The schema for one break:
         steps=[("Step title", "One or two sentences."), ...],   # 3 to 5 steps
         need=["..."],                  # 1 to 3 things you need
         watch=["..."],                 # 1 to 3 things to watch out for
+        refs=[("Name of the page", "https://...")],   # optional: the official pages that back it up
+        checked="2026-12-08",          # with refs: the day they were last read against the break
     )
 """
 

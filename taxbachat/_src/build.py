@@ -568,6 +568,15 @@ def jdump(o):
     return json.dumps(o, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
 
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+          "November", "December"]
+
+
+def date_words(iso):
+    """2026-12-08 -> 8 December 2026."""
+    return f"{int(iso[8:])} {MONTHS[int(iso[5:7]) - 1]} {iso[:4]}"
+
+
 def nw(text):
     """Escape a heading and keep its last two words on one line."""
     t = E(text)
@@ -631,6 +640,8 @@ def break_md(b):
         L.append(f"- Changed for 2026-27: {b['changed']}")
     if b["ended"]:
         L.append("- Status: ended.")
+    if b.get("refs"):
+        L.append("- Sources: " + "; ".join(f"{n}, {u}" for n, u in b["refs"]) + f" (checked {b['checked']})")
     L += ["", "## How to do it", ""]
     L += [f"{i}. **{t}**: {d}" for i, (t, d) in enumerate(b["steps"], 1)]
     L += ["", "## What you need", ""] + [f"- {x}" for x in b["need"]]
@@ -845,7 +856,7 @@ def facts(b):
                   else "Not carried over" if k == "omitted" else "—" if b["ended"] else "Being checked"))
     f.append(("Check it at", f'<a href="{E(src_url)}" rel="noopener">{E(src_name)}</a>'))
     if len(f) % 2:
-        f.append(("Updated", E(C.UPDATED_WORDS)))
+        f.append(("Last checked", E(date_words(b["checked"]))) if b.get("checked") else ("Updated", E(C.UPDATED_WORDS)))
     return '<div class="facts">' + "".join(f"<div><h2>{k}</h2><p>{v}</p></div>" for k, v in f) + "</div>"
 
 
@@ -868,6 +879,14 @@ def ask_box(b):
              if b["by"] == "C" else "")
     return (f'<details class="find" id="find"><summary>{title}</summary><div class="fb"><p>{intro}</p>'
             f'<ol class="ask">{lis}</ol>{extra}</div></details>')
+
+
+def refs_html(b):
+    if not b.get("refs"):
+        return ""
+    li = "".join(f'<li><a href="{E(u)}" rel="noopener">{E(n)}</a></li>' for n, u in b["refs"])
+    return (f'<section id="sources"><h2>Sources</h2><ul class="bullets">{li}</ul>'
+            f'<p class="small">Last checked against these on {date_words(b["checked"])}.</p></section>')
 
 
 def build_break(b):
@@ -919,6 +938,7 @@ def build_break(b):
         f'<div class="cols"><div><section id="how-to-do-it"><h2>How to do it</h2><ol class="steps">{steps}</ol>{ask_box(b)}</section>'
         f'<section id="what-you-need"><h2>What you need</h2><ul class="bullets">{need}</ul></section>'
         f'<section id="watch-out-for"><h2>Watch out for</h2><ul class="bullets">{watch}</ul></section>'
+        f'{refs_html(b)}'
         f'<section id="questions"><h2>Questions</h2><dl class="qa">{qa}</dl></section>'
         f'<section id="related"><h2>Related breaks</h2><div class="rel">{rel}</div></section></div>'
         f'<aside class="side"><div class="doit"><h2>Have your agent do it</h2><p>Claude, ChatGPT or your own assistant checks it '
@@ -932,7 +952,8 @@ def build_break(b):
         f'<details class="find rep" id="report"><summary>Report a mistake</summary><div class="fb"><p>Something wrong or out of '
         f'date? Open an issue on GitHub with what you found and a link to the rule. Issues are public.</p>'
         f'<a class="btn ghost small" target="_blank" rel="noopener" href="{E(issue)}">Report it on GitHub</a></div></details>'
-        f'<p class="small">Updated {C.UPDATED_WORDS}. Information, not advice.</p></aside></div></article></main>'
+        f'<p class="small">{"Checked against the law on " + date_words(b["checked"]) if b.get("checked") else "Updated " + C.UPDATED_WORDS}. '
+        f'Information, not advice.</p></aside></div></article></main>'
         f'<textarea id="tb-do" hidden>{E(prompt)}</textarea><textarea id="tb-md" hidden>{E(break_md(b))}</textarea>'
     )
     title = f"{b['name']}: what it saves in {C.TAX_YEAR} | {C.SITE_NAME}"
@@ -1323,6 +1344,7 @@ def build_files():
                     "other": b["old"] if law_kind(b) in ("gst", "finance") else None,
                     "in_words": law_sentence(b)},
             "source": {"name": C.SOURCES[b["src"]][0], "url": C.SOURCES[b["src"]][1]},
+            "sources": [{"name": n, "url": u} for n, u in b.get("refs", [])], "checked": b.get("checked") or None,
             "changed_for_2026_27": b["changed"] or None, "status": b["status"],
             "steps": [{"title": t, "detail": d} for t, d in b["steps"]], "need": b["need"], "watch_out": b["watch"],
             "url": b["abs"], "markdown": b["mdurl"],
@@ -1685,8 +1707,7 @@ def build_tool(t):
     near_html = ('<section class="sp tnear"><h2>More calculators like this</h2><div class="tcards">' + "".join(
         f'<a href="{e["url"]}"><b>{E(e["name"])}</b><span>{E(e["blurb"])}</span></a>' for e in near) + "</div></section>"
                  ) if near else ""
-    vd = t["verified"]
-    vwords = f"{int(vd[8:])} {['January','February','March','April','May','June','July','August','September','October','November','December'][int(vd[5:7]) - 1]} {vd[:4]}"
+    vwords = date_words(t["verified"])
     src = "".join(f'<li><a href="{E(u)}" rel="noopener">{E(n)}</a></li>' for n, u in t["sources"])
     issue = f"{REPO_ISSUES}?title={quote('Mistake in ' + t['name'])}"
     srcs = (f'<section class="sp tsrc"><h2>Sources and checks</h2><p>Rates, limits and rules on this page were last checked '
@@ -1759,7 +1780,7 @@ def build_tools():
 
 
 PAGE_FIELDS = {"rel", "title", "desc", "body", "scripts", "css", "data", "lang", "ld", "nav"}
-EXTRA_EXT = (".ics", ".json", ".txt", ".md", ".csv")
+EXTRA_EXT = (".ics", ".json", ".txt", ".md", ".csv", ".xml")
 
 
 def build_extra():
@@ -1786,7 +1807,7 @@ def build_extra():
             out.append(pg)
         for rel, text in (mod.files(UI) if hasattr(mod, "files") else []):
             assert rel.endswith(EXTRA_EXT) and re.fullmatch(r"[a-z0-9][a-z0-9/._-]*", rel) and ".." not in rel, f"{f.name}: bad file {rel}"
-            assert not (OUT / rel).exists(), f"{f.name}: {rel} is already written"
+            assert not (OUT / rel).exists() and rel not in ("sitemap.xml", "llms.txt"), f"{f.name}: {rel} is already written"
             write(rel, text)
     for pg in out:
         css = f'<style>{pg["css"]}</style>' if pg.get("css") else ""

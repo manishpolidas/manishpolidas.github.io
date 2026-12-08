@@ -15,7 +15,7 @@ import config as C  # noqa: E402
 BREAK_MODULES = ["salary", "savings", "basics", "health_family", "home_invest", "business", "more", "extra"]
 REQUIRED = ["slug", "name", "short", "line", "topic", "kind", "by", "regime", "upto", "basis",
             "dl", "who", "old", "new", "src", "steps", "need", "watch"]
-ALLOWED = set(REQUIRED) | {"lede", "rate", "newflag", "changed", "status"}
+ALLOWED = set(REQUIRED) | {"lede", "rate", "newflag", "changed", "status", "refs", "checked"}
 
 
 def load(names):
@@ -83,6 +83,15 @@ def check_breaks(items):
             errs.append(f"{where}: newflag without changed")
         if b.get("status", "open") not in ("open", "ended"):
             errs.append(f"{where}: bad status")
+        # refs: the official pages that back it up, [(name, https url)]; checked: the day they were last read
+        refs = b.get("refs", [])
+        if not isinstance(refs, list) or not all(isinstance(r, tuple) and len(r) == 2 and str(r[1]).startswith("https://")
+                                                 for r in refs):
+            errs.append(f"{where}: refs must be a list of (name, https link) tuples")
+        if b.get("checked") and not re.fullmatch(r"20\d\d-\d\d-\d\d", b["checked"]):
+            errs.append(f"{where}: checked must be YYYY-MM-DD")
+        if refs and not b.get("checked"):
+            errs.append(f"{where}: refs without checked")
         for k in ("line", "name", "lede", "basis", "changed"):
             v = b.get(k) or ""
             if "$" in v or "Rs." in v or "INR" in v:

@@ -25,7 +25,7 @@ import config as C  # noqa: E402
 from validate import BREAK_MODULES  # noqa: E402
 
 RESERVED = {"all", "deadlines", "topics", "for", "states", "my-list", "agent", "old-vs-new",
-            "sections", "new-for-2026-27", "about", "assets"}
+            "sections", "new-for-2026-27", "about", "assets", "salary-simulator"}
 REPO_ISSUES = "https://github.com/manishpolidas/manishpolidas.github.io/issues/new"
 
 
@@ -496,7 +496,7 @@ X_MARK = ('<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><c
 def header():
     nav = [
         (C.BASE, "All breaks", ""), (C.BASE + "all/", "A to Z", ""),
-        (C.BASE + "old-vs-new/", "Old vs new", ""),
+        (C.BASE + "old-vs-new/", "Old vs new", ""), (C.BASE + "salary-simulator/", "Salary simulator", "hide"),
         (C.BASE + "deadlines/31-march/", "31 March", "hide"), (C.BASE + "agent/", "For your agent", "hide"),
     ]
     links = "".join(f'<a{f" class={chr(34)}{c}{chr(34)}" if c else ""} href="{h}">{t}</a>' for h, t, c in nav)
@@ -514,7 +514,8 @@ def footer():
                   for d in C.DEADLINES.values())
     every = [
         ("all/", f"All {len(BR)} breaks, A to Z"), ("", "The list, with filters"),
-        ("old-vs-new/", "Old vs new regime calculator"), ("sections/", "Old to new section finder"),
+        ("salary-simulator/", "Salary tax-saving simulator"), ("old-vs-new/", "Old vs new regime calculator"),
+        ("sections/", "Old to new section finder"),
         ("new-for-2026-27/", "What changed for 2026-27"), ("states/", "Tax breaks by state"),
         ("my-list/", "My list"), ("agent/", "For your agent"), ("about/", "How we check"),
         ("breaks.json", "The data (JSON)"), ("llms.txt", "llms.txt"),
@@ -737,6 +738,7 @@ def build_home():
         f'<p class="lede">All {n_open} ways to pay less income tax in India for tax year {C.TAX_YEAR}, each with what it can '
         f'save, its deadline, whether it works in the new regime and the law it comes from. Pick your state for its own. '
         f'{counts["mar31"]} have to be done by 31 March.</p>'
+        f'<p class="go2"><a href="{C.BASE}salary-simulator/">Salaried? See the most you can save on your salary</a></p>'
         f'<div class="plate scale"><header><b>What each can save in a year, at the 30% slab plus cess</b>'
         f'<span id="rcount">{len(FIG)} breaks with a figure.</span></header>'
         f'<div class="ruler"><svg id="rsvg" role="img" aria-label="Every break with a figure, on one rupee scale"></svg></div></div>'
@@ -769,7 +771,8 @@ def build_home():
         f'break-even point, and that point moves with your salary.</p>'
         f'<p class="sub">Salaried people choose each year, in the return. With business income you get to leave the new '
         f'regime once and come back once, so choose with care.</p>'
-        f'<div class="acts2"><a class="btn" href="{C.BASE}old-vs-new/">Compare on my salary</a></div></div>'
+        f'<div class="acts2"><a class="btn" href="{C.BASE}old-vs-new/">Compare on my salary</a>'
+        f'<a class="btn ghost" href="{C.BASE}salary-simulator/">See the most I can save</a></div></div>'
         f'<table class="be"><thead><tr><th>Salary</th><th>Tax, new regime</th><th>Old regime wins once deductions pass</th>'
         f'</tr></thead><tbody>{be_rows()}</tbody></table></div>'
         f'<p class="small">Salary for one person under 60, with the standard deduction in each regime; deductions are those '
@@ -1102,7 +1105,7 @@ def build_calc():
         + seg("emp", "Your employer", [("pvt", "Private"), ("govt", "Government")])
         + '</fieldset><fieldset class="fs"><legend>Income for the year</legend>'
         + fld("gross", "Gross salary", "A year, before tax. Type 15l, 15 lakh or 15,00,000", "15,00,000")
-        + fld("basic", "Basic pay plus DA", "Blank: we take 40% of salary", "auto")
+        + fld("basic", "Basic pay plus DA", "Blank: half your salary, the floor under the labour codes", "auto")
         + fld("other", "Other income", "Interest, and rent after its 30% deduction")
         + fld("enps", "Your employer’s NPS contribution", "Counts in both regimes, up to a share of basic")
         + '</fieldset><fieldset class="fs"><legend>Old-regime deductions</legend>'
@@ -1141,7 +1144,8 @@ def build_calc():
     body = (
         f'<main class="w"><article class="bp">{crumb((None, "Old vs new"))}<h1>Old regime or new?</h1>'
         f'<p class="lede">Put in your salary and what you claim, and see which regime costs less for tax year {C.TAX_YEAR}, '
-        f'by how much, and the deductions at which the old one starts to win.</p>'
+        f'by how much, and the deductions at which the old one starts to win. Not sure what you could claim? The '
+        f'<a href="{C.BASE}salary-simulator/">salary simulator</a> works out the most you can save, step by step.</p>'
         f'<div class="calc">{form}{out}</div>'
         f'<div class="vs" style="margin-top:48px"><div class="grid"><div><h2 style="margin:0 0 8px">The new regime</h2>'
         f'<table class="be"><thead><tr><th>Taxable income</th><th>Rate</th></tr></thead><tbody>{tbl(slabs_new)}</tbody></table>'
@@ -1165,7 +1169,7 @@ def build_calc():
     )
     page("old-vs-new/", f"Old vs new tax regime calculator, {C.TAX_YEAR} | {C.SITE_NAME}",
          f"Which tax regime costs you less in {C.TAX_YEAR}, by how much, and the deductions at which the old regime wins.",
-         body, scripts=("calc.js",))
+         body, scripts=("tax.js", "calc.js"))
 
 
 def build_sections():
@@ -1289,10 +1293,152 @@ def build_files():
          f"each saves, its deadline, whether it works in the new regime, and its section in the 1961 and 2025 Acts. "
          f"Information, not advice.", "",
          "## Files", "", f"- [Every break as Markdown]({C.SITE}/breaks.md)", f"- [Every break as JSON]({C.SITE}/breaks.json)",
-         f"- [States as JSON]({C.SITE}/states.json)", f"- [Old vs new regime calculator]({C.SITE}/old-vs-new/)",
+         f"- [States as JSON]({C.SITE}/states.json)", f"- [Salary tax-saving simulator]({C.SITE}/salary-simulator/)",
+         f"- [Old vs new regime calculator]({C.SITE}/old-vs-new/)",
          f"- [Section finder, 1961 to 2025]({C.SITE}/sections/)", "", "## Breaks", ""]
     L += [f"- [{b['name']}]({b['mdurl']}): {b['line']}" for b in BR]
     write("llms.txt", "\n".join(L) + "\n")
+
+
+# The salary simulator's steps: key used by sim.js, the break it draws its how-to from, and its label in the plan.
+SIM_PAY = [("meal", "meal-vouchers", "Meal cards"), ("phone", "phone-and-internet-bills", "Phone and internet bills"),
+           ("gifts", "gifts-from-your-employer", "Gift vouchers"), ("enps", "employer-nps-contribution", "Employer NPS")]
+SIM_OLD = [("hra", "hra-exemption", "HRA on your rent"), ("lta", "leave-travel-allowance", "Leave travel allowance"),
+           ("c80", "section-80c", "80C: EPF, ELSS, PPF and more"), ("nps1b", "nps-extra-50000", "Your own NPS"),
+           ("d80", "health-insurance-80d", "Your health insurance"),
+           ("d80p", "parents-health-insurance-80d", "Your parents’ health insurance"),
+           ("home", "home-loan-interest-24b", "Home-loan interest"),
+           ("edu", "education-loan-interest-80e", "Education-loan interest")]
+SIM_MORE = ["restructure-your-ctc", "claim-what-your-employer-missed", "car-from-your-employer",
+            "childrens-education-allowance", "employer-pf-contribution", "disabled-dependant-80dd", "donations-80g",
+            "leave-encashment"]
+
+
+def how_card(key, b):
+    steps = "".join(f"<li><div><b>{E(t)}</b><span>{E(d)}</span></div></li>" for t, d in b["steps"])
+    watch = "".join(f"<li>{E(x)}</li>" for x in b["watch"])
+    return (f'<section class="how" id="how-{key}"><h3>{E(b["name"])}</h3>'
+            f'<p class="tags">{regime_tag(b)}<span>{E(law_tag(b))}</span></p><p class="hl1">{E(b["line"])}</p>'
+            f'<p class="mine" data-how="{key}" hidden></p><div class="hc"><div><h4>How to do it</h4><ol class="steps">{steps}</ol>'
+            f'</div><div><h4>Watch out for</h4><ul class="bullets">{watch}</ul>'
+            f'<p class="small"><a href="{b["url"]}">Everything about {E(b["short"])}</a></p></div></div></section>')
+
+
+def build_sim():
+    for _, s, _ in SIM_PAY + SIM_OLD:
+        assert s in BYSLUG, f"simulator step {s} is missing from the data"
+    form = (
+        '<form class="plate" id="sf" autocomplete="off" onsubmit="return false">'
+        '<fieldset class="fs"><legend>Your salary</legend>'
+        + fld("salary", "Salary for the year", "Gross, before tax. Type 15l, 15 lakh or 15,00,000", "15,00,000")
+        + fld("rent", "Rent you pay a month", "Blank if you own your home or live with family")
+        + seg("age", "Your age", [("0", "Under 60"), ("60", "60 to 79"), ("80", "80+")], "On 31 March 2027")
+        + seg("emp", "Your employer", [("pvt", "Private"), ("govt", "Government")])
+        + seg("city", "Where you live", [("big", "Big 8 city"), ("other", "Elsewhere")],
+              "Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune, Ahmedabad")
+        + '</fieldset><details class="opt2" id="sopt"><summary>Your pay, loans and family <small>Optional</small></summary>'
+        + '<fieldset class="fs"><legend>Your pay, if you know it</legend>'
+        + '<p>Leave these blank and we use a typical pay structure, shown in grey. Your payslip or CTC letter has the real figures.</p>'
+        + fld("basic", "Basic pay plus DA", "A year. Blank: half your salary, the floor under the labour codes", "auto")
+        + fld("hra", "HRA in your salary", "A year. Blank: half of basic in a big 8 city, 40% elsewhere", "auto")
+        + fld("epf", "Your own EPF", "A year. Blank: 12% of basic", "auto")
+        + fld("lta", "LTA in your salary", "A year, if your pay has it")
+        + fld("pt", "Professional tax", "A year. None in Delhi, Haryana, UP and some others", "2,500")
+        + '</fieldset><fieldset class="fs"><legend>Loans and family</legend>'
+        + fld("home", "Home-loan interest", "A year, on a home you live in")
+        + fld("edu", "Education-loan interest", "A year")
+        + seg("par", "Your parents’ health cover", [("u60", "Under 60"), ("60", "60 or over"), ("none", "Not paying")],
+              "If you pay for it")
+        + '</fieldset></details><p class="small"><button class="lnk" id="sreset" type="button">Start again</button></p></form>'
+    )
+    out = (
+        '<div class="plate out" aria-live="polite"><h2>Tax year 2026-27</h2>'
+        '<p class="verdict" id="sv">Enter your salary to see your plan.</p><p class="small" id="ssub"></p>'
+        '<div class="cmp2"><div id="nBox"><small id="nLab">New regime, your plan</small><b id="nTax">₹0</b>'
+        '<div class="bar2"><i id="nBar" style="width:0"></i></div><dl id="nDl"></dl></div>'
+        '<div id="oBox"><small id="oLab">Old regime, your plan</small><b id="oTax">₹0</b>'
+        '<div class="bar2"><i id="oBar" style="width:0"></i></div><dl id="oDl"></dl></div></div>'
+        '<p class="hint" id="shint" hidden></p>'
+        f'<div class="acts2"><button class="btn" id="scp" type="button">Copy my plan</button>'
+        f'<button class="btn ghost" id="swa" type="button">{WA}Share on WhatsApp</button></div>'
+        '<p class="small">For a resident with salary as the only income. Includes the rebate, surcharge with marginal '
+        'relief and 4% cess. A guide, not advice: check your figures with HR or a CA before you act. Your numbers stay '
+        'in this browser.</p></div>'
+    )
+    plans = (
+        '<div id="plans" hidden>'
+        '<section class="vs"><div class="sec"><h2>Your plan in the new regime</h2><span id="pnSum"></span></div>'
+        '<p class="sub">The default. Only a few things come off, all of them switches in how your employer pays you. '
+        'Untick any step you can’t take.</p><div class="pl" id="lvNew"></div></section>'
+        '<section class="vs"><div class="sec"><h2>Your plan in the old regime</h2><span id="poSum"></span></div>'
+        '<p class="sub">The same pay switches, plus HRA and the deductions that need you to rent, invest or insure. '
+        'Untick any step you can’t take.</p><div class="pl" id="lvOld"></div></section></div>'
+    )
+    hows = ("".join(how_card(k, BYSLUG[s]) for k, s, _ in SIM_PAY),
+            "".join(how_card(k, BYSLUG[s]) for k, s, _ in SIM_OLD))
+    when = [
+        ("At the start of the year, or when you join",
+         "Tell your employer which regime you want, so the right tax is taken from each month’s pay. Ask HR which "
+         "parts of your pay you can switch, such as NPS, meal cards and phone bills; most employers allow it once a year, "
+         "usually in April."),
+        ("Through the year",
+         "Invest every month rather than in a March rush: an ELSS SIP, PPF deposits, NPS. Pay rent and premiums by bank "
+         "transfer or UPI, and keep every receipt."),
+        ("January to March",
+         "Give your employer your proofs with Form 124, the old Form 12BB: rent receipts, your landlord’s PAN if the rent "
+         "is over ₹1 lakh a year, premium receipts, investment statements and the home-loan interest certificate."),
+        ("By 31 March 2027<span data-days=\"2027-03-31\"></span>",
+         "The last day to invest, pay premiums or donate for 2026-27. Money paid on 1 April counts for next year."),
+        ("By mid-June 2027",
+         "Your employer gives you Form 130, the old Form 16. Check it against your AIS and Form 26AS on the income-tax portal."),
+        ("By 31 July 2027",
+         "File your return. With salary and no business income you choose the regime in it, and can claim anything your "
+         "employer missed. Pay any tax still due before you file."),
+    ]
+    when_html = "".join(f"<li><div><b>{t}</b><span>{E(d)}</span></div></li>" for t, d in when)
+    care = [
+        ("Tax saved isn’t money earned.", "₹1.5 lakh in 80C saves at most ₹46,800, and only in the old regime. Invest in "
+         "what you would want anyway, and know the lock-in: ELSS 3 years, a tax-saver FD 5, PPF 15, NPS until 60."),
+        ("Skip insurance sold as a tax saver.", "Buy term cover and health cover. Only premium up to 10% of the sum assured "
+         "counts for 80C, and big premiums can make the payout taxable."),
+        ("Every claim needs proof.", "Rent receipts and an agreement, the landlord’s PAN above ₹1 lakh a year of rent, and "
+         "Form 124 now asks how you are related to your landlord. Rent to a parent works only if the money really moves "
+         "and they show it as income."),
+        ("Pay by bank or UPI.", "Health premiums paid in cash don’t count, though check-ups can, and nor do cash donations "
+         "over ₹2,000."),
+        ("Your return must match AIS and Form 130.", "Claims are matched against what employers, banks and landlords "
+         "report, and misreporting can cost a penalty of 200% of the tax."),
+        ("Pay switches change your take-home.", "NPS money is locked until 60, and cutting basic pay lowers your PF and "
+         "gratuity. Employer EPF, NPS and superannuation over ₹7.5 lakh a year in total are taxed."),
+        ("You can change regime each year.", "With salary only, choose in each year’s return. With business income you "
+         "can leave the new regime only once."),
+        ("Other income changes the answer.", "Interest, rent or capital gains are left out here. Add them in the "
+         f'<a href="{C.BASE}old-vs-new/">old vs new calculator</a>.'),
+    ]
+    care_html = "".join(f"<li><b>{E(a)}</b> {b if '<a ' in b else E(b)}</li>" for a, b in care)
+    more = [BYSLUG[s] for s in SIM_MORE if s in BYSLUG]
+    data = {"lv": {k: {"name": n, "url": BYSLUG[s]["url"]} for k, s, n in SIM_PAY + SIM_OLD}}
+    body = (
+        f'<main class="w"><article class="bp">{crumb((None, "Salary simulator"))}'
+        f'<h1>{nw("How much tax can you save on your salary?")}</h1>'
+        f'<p class="lede">Put in your salary and see the most you can cut your tax for {C.TAX_YEAR}, in the new regime and '
+        f'the old: each step, what it saves, how to do it and what to watch out for.</p>'
+        f'<div class="calc">{form}{out}</div>{plans}'
+        f'<section class="vs"><div class="sec"><h2>How to do each step</h2><span>Works in both regimes</span></div>'
+        f'{hows[0]}</section>'
+        f'<section class="vs"><div class="sec"><h2>Old regime only</h2><span>Rent, invest, insure, borrow</span></div>'
+        f'{hows[1]}</section>'
+        f'<section class="vs"><div class="sec"><h2>When to do what</h2><span>For tax year {C.TAX_YEAR}</span></div>'
+        f'<ol class="steps">{when_html}</ol></section>'
+        f'<section class="vs"><div class="sec"><h2>Before you act</h2><span>For any plan</span></div>'
+        f'<ul class="bullets care">{care_html}</ul></section>'
+        f'<section class="vs"><div class="sec"><h2>More for salaried people</h2>'
+        f'<span><a href="{C.BASE}for/salaried/">Every break for salaried people</a></span></div>{hl(more)}</section>'
+        f'</article></main><script type="application/json" id="tb-sim">{jdump(data)}</script>'
+    )
+    page("salary-simulator/", f"Salary tax-saving simulator, {C.TAX_YEAR} | {C.SITE_NAME}",
+         f"Enter your salary and see the most you can save in tax in {C.TAX_YEAR}, in the old and new regimes, step by "
+         f"step, with how to do each and what to watch out for.", body, scripts=("tax.js", "sim.js"))
 
 
 def build_sitemap():
@@ -1326,6 +1472,7 @@ def main():
     build_mylist()
     build_agent()
     build_calc()
+    build_sim()
     build_sections()
     build_new()
     build_about()

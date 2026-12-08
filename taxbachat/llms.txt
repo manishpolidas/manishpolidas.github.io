@@ -7,6 +7,7 @@
 - [Every break as Markdown](https://manishpolidas.github.io/taxbachat/breaks.md)
 - [Every break as JSON](https://manishpolidas.github.io/taxbachat/breaks.json)
 - [States as JSON](https://manishpolidas.github.io/taxbachat/states.json)
+- [Salary tax-saving simulator](https://manishpolidas.github.io/taxbachat/salary-simulator/)
 - [Old vs new regime calculator](https://manishpolidas.github.io/taxbachat/old-vs-new/)
 - [Section finder, 1961 to 2025](https://manishpolidas.github.io/taxbachat/sections/)
 

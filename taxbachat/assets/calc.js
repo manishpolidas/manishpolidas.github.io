@@ -3,56 +3,8 @@
   var TB = window.TB;
   var $ = function (s) { return document.querySelector(s); };
 
-  var NEW = [[4e5, 0], [8e5, 0.05], [12e5, 0.1], [16e5, 0.15], [20e5, 0.2], [24e5, 0.25], [Infinity, 0.3]];
-  function OLD(age) {
-    if (age >= 80) return [[5e5, 0], [10e5, 0.2], [Infinity, 0.3]];
-    return [[age >= 60 ? 3e5 : 2.5e5, 0], [5e5, 0.05], [10e5, 0.2], [Infinity, 0.3]];
-  }
-  function slabTax(inc, slabs) {
-    var tax = 0, prev = 0;
-    for (var i = 0; i < slabs.length; i++) {
-      var top = slabs[i][0], r = slabs[i][1];
-      if (inc > prev) tax += (Math.min(inc, top) - prev) * r;
-      prev = top;
-    }
-    return tax;
-  }
-  // Tax before surcharge and cess, after the section 87A rebate (156 in the 2025 Act).
-  function baseTax(inc, regime, age) {
-    var tax = slabTax(inc, regime === "new" ? NEW : OLD(age));
-    if (regime === "new") tax = inc <= 12e5 ? 0 : Math.min(tax, inc - 12e5);
-    else if (inc <= 5e5) tax = Math.max(0, tax - 12500);
-    return tax;
-  }
-  function sRate(inc, regime) {
-    if (inc > 5e7 && regime === "old") return 0.37;
-    if (inc > 2e7) return 0.25;
-    if (inc > 1e7) return 0.15;
-    if (inc > 5e6) return 0.1;
-    return 0;
-  }
-  // Total tax with surcharge (and marginal relief on it) and 4% cess.
-  function totalTax(inc, regime, age) {
-    inc = Math.max(0, inc);
-    var t = baseTax(inc, regime, age) * (1 + sRate(inc, regime));
-    var lines = regime === "new" ? [5e6, 1e7, 2e7] : [5e6, 1e7, 2e7, 5e7];
-    var th = lines.filter(function (x) { return inc > x; }).pop();
-    if (th) t = Math.min(t, baseTax(th, regime, age) * (1 + sRate(th, regime)) + (inc - th));
-    return Math.round(t * 1.04);
-  }
-  TB.totalTax = totalTax;
+  var totalTax = TB.tax.total, num = TB.tax.num;
 
-  function num(v) {
-    if (v == null) return 0;
-    var s = String(v).toLowerCase().replace(/[₹,\s]/g, "");
-    var m = /^([\d.]+)(cr|crore|crores|l|lakh|lakhs|lac|lacs|k)?$/.exec(s);
-    if (!m) return 0;
-    var n = parseFloat(m[1]) || 0, u = m[2] || "";
-    if (u[0] === "c") n *= 1e7;
-    else if (u[0] === "l") n *= 1e5;
-    else if (u === "k") n *= 1e3;
-    return Math.round(n);
-  }
   var F = {}, ids = ["gross", "basic", "other", "enps", "hra", "rent", "c80", "nps1b", "d80", "home", "e80", "g80", "oth", "pt"];
   ids.forEach(function (id) { F[id] = document.getElementById(id); });
   var state = { age: 0, emp: "pvt", city: "big" };
@@ -65,7 +17,7 @@
   function compute(v) {
     var age = state.age;
     var hasSalary = v.gross > 0;
-    var basic = v.basic || Math.round(v.gross * 0.4);
+    var basic = v.basic || Math.round(v.gross * 0.5);
     var npsNew = Math.min(v.enps, Math.round(basic * 0.14));
     var npsOld = Math.min(v.enps, Math.round(basic * (state.emp === "govt" ? 0.14 : 0.1)));
     var hraEx = Math.max(0, Math.min(v.hra, Math.max(0, v.rent - basic * 0.1), basic * (state.city === "big" ? 0.5 : 0.4)));

@@ -1,0 +1,59 @@
+{
+ "tax_year": "2026-27",
+ "count": 4,
+ "tools": [
+  {
+   "slug": "old-vs-new",
+   "name": "Old vs new regime calculator",
+   "group": "tax",
+   "blurb": "Which regime costs you less this year, by how much, and where the old one starts to win.",
+   "url": "https://manishpolidas.github.io/taxbachat/old-vs-new/",
+   "keywords": [],
+   "example": {},
+   "empty": null
+  },
+  {
+   "slug": "salary-simulator",
+   "name": "Salary tax-saving simulator",
+   "group": "salary",
+   "blurb": "The most you can cut the tax on your salary, step by step, in both regimes.",
+   "url": "https://manishpolidas.github.io/taxbachat/salary-simulator/",
+   "keywords": [],
+   "example": {},
+   "empty": null
+  },
+  {
+   "slug": "sections",
+   "name": "Section finder, 1961 to 2025",
+   "group": "filing",
+   "blurb": "Find a section’s new number in the Income-tax Act, 2025.",
+   "url": "https://manishpolidas.github.io/taxbachat/sections/",
+   "keywords": [],
+   "example": {},
+   "empty": null
+  },
+  {
+   "slug": "income-tax-slab-calculator",
+   "name": "Income tax slab calculator",
+   "group": "tax",
+   "blurb": "Your tax slab by slab, with the rebate, surcharge and cess, in either regime and for the last four years.",
+   "url": "https://manishpolidas.github.io/taxbachat/income-tax-slab-calculator/",
+   "keywords": [
+    "slab",
+    "rates",
+    "87a",
+    "rebate",
+    "surcharge",
+    "cess",
+    "marginal",
+    "2025-26",
+    "2024-25"
+   ],
+   "example": {
+    "inc": "1800000",
+    "regime": "new"
+   },
+   "empty": "Enter your numbers to see the result."
+  }
+ ]
+}

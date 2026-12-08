@@ -1,0 +1,247 @@
+# Adding calculators and pages to TaxBachat
+
+TaxBachat is a free, static site for Indian taxpayers: every tax break, plus calculators, for tax year 2026-27
+(1 April 2026 to 31 March 2027; returns filed in 2027). It is served by GitHub Pages at
+`https://manishpolidas.github.io/taxbachat/`. There is no server, no login and no tracking. Everything a person
+types stays in their browser. Every page says: information, not advice.
+
+`build.py` turns `_src/` into the site. Calculators are plug-ins: one Python module in `_src/tools/` describes the
+pages, and one script in `_src/static/t/` does the sums. You never touch the generator to add one.
+`tools/core.py` and `static/t/slab.js` (the income tax slab calculator) are the reference: copy their shape.
+
+## The law you are writing about
+
+- The **Income-tax Act, 2025** replaced the 1961 Act from 1 April 2026 and renumbered almost every section
+  (80C is now 123, 80D is 126, 87A is 156). People still search for the old numbers, so name both where it helps:
+  "section 80C (now 123)". Check the new number in `data/*.py` (the `old` and `new` fields of each break) or the
+  official text; if you can't confirm it, give only the old number.
+- Form 16 is now **Form 130**; Form 26AS is still used; the AIS is the Annual Information Statement.
+- The **new regime** is the default: slabs 0 to ₹4L nil, then 5% steps every ₹4L to 30% above ₹24L; ₹75,000
+  standard deduction on salary; rebate so residents pay nothing up to ₹12L of taxable income, with marginal relief
+  above it. The **old regime** keeps the deductions: ₹2.5L basic exemption (₹3L at 60, ₹5L at 80, residents only),
+  ₹50,000 standard deduction, rebate up to ₹12,500 up to ₹5L.
+- Capital gains (from 23 July 2024): listed equity short-term 20% (111A), long-term 12.5% above ₹1.25L (112A),
+  other long-term 12.5% without indexation (112), crypto 30% flat.
+- **Never compute income tax yourself.** Use `TB.tax` (below): it has the slabs for 2023-24 to 2026-27, special
+  rates, rebate, surcharge with its 15% cap on gains, marginal relief and cess, and is tested in `tests/tax.json`.
+
+## Accuracy is the product
+
+1. Check every rate, limit, date and rule against an official source before you use it: incometaxindia.gov.in,
+   incometax.gov.in, the Act and Rules on indiacode.nic.in or egazette.gov.in, CBDT circulars, cbic.gov.in and
+   gst.gov.in for GST, rbi.org.in, nsiindia.gov.in (small savings rates), pfrda.org.in, epfindia.gov.in,
+   sebi.gov.in. Use web search and fetch to read them. Secondary sites (ClearTax, CA blogs) can point you to the rule
+   but are not the source.
+2. List what you checked in the tool's `sources` (name, https link to the most specific page you can) and set
+   `verified` to the date you checked (YYYY-MM-DD). Small-savings rates change every quarter: say which quarter.
+3. If you can't confirm something, leave it out or say plainly on the page that it should be checked. Never invent a
+   figure, a section number or a form number. Report what you couldn't confirm.
+4. Say what the calculator assumes and what it leaves out (in `assume`, the small print, or a section), and
+   when someone should see a chartered accountant.
+5. Write tests from hand-worked examples (do the sums yourself, in the case name), not from what the code returns.
+
+## Voice
+
+Plain Indian English for a salaried person who isn't a tax expert. Short sentences, "you", active voice, sentence
+case headings. Lead with the answer: the verdict is the headline ("You keep ₹14,20,000 a year"). Amounts in rupees
+with Indian grouping (₹1,50,000), lakh and crore in words ("₹12 lakh"). "Tax year 2026-27", not FY or AY, unless
+you are explaining those words. No exclamation marks, emoji, hype, "simply", "just", "AI", or "we recommend".
+Explain jargon the first time. Python strings get curly apostrophes automatically; in JS, type ’ yourself.
+
+## Files
+
+```
+_src/tools/<area>.py        def tools(ui): return [dict(...), ...]          your calculators
+                            def pages(ui): return [dict(...), ...]          optional: other pages
+                            def files(ui): return [(path, text), ...]       optional: .ics .json .txt .md .csv files
+_src/static/t/<name>.js     TB.tool({ calc: function (v) { ...; return r; } })
+_src/tests/<area>.json      cases for node tests/run.js
+```
+
+### A calculator: the dict `tools(ui)` returns
+
+| key | |
+|---|---|
+| `slug` | URL: `/taxbachat/<slug>/`. Lowercase words and hyphens, unique across breaks, tools and pages. Name it what people search: `hra-calculator`, `gratuity-calculator`. |
+| `group` | one of `tax`, `salary`, `invest`, `schemes`, `filing`, `business`, `nri`, `family`, `money` (the hub's sections); `also` lists more groups it should show in |
+| `name`, `blurb` | card title and one line (under 140 characters) on the hub |
+| `h1`, `lede` | the page heading and one or two sentences under it |
+| `form` | HTML built with the `ui` helpers below |
+| `script` | your script, relative to `static/`, e.g. `t/hra.js`; `scripts` adds extra ones loaded before it |
+| `example` | `{field: value}` that shows a typical result; the smoke test opens the page with these |
+| `sections` | `[(heading, html)]` under the calculator: how it works, the rules, a worked example, questions |
+| `related` | slugs of breaks in `data/*.py` it touches (shown as links with their worth) |
+| `sources`, `verified` | see Accuracy. Both required. |
+| `keywords` | words people might search for on the hub (`["80gg", "rent receipts"]`) |
+| `order` | 1 to 99, lower comes first in its group (default 50) |
+| `assume` | one or two sentences on what it assumes, shown in the small print |
+| `empty`, `out_title`, `small` | text before anything is typed (default "Enter your numbers to see the result."), the result panel's heading (default "Tax year 2026-27"), and the small print |
+| `layout` | `"stack"` puts the result under the form, for wide results |
+| `data` | anything JSON-able; your script reads it with `TB.T.data()` (rates tables, lists) |
+| `css` | extra CSS for this page only (see Layout) |
+| `title`, `desc` | override the page title and meta description |
+| `who` | keys of `config.WHO` it is for |
+
+### Form helpers (`ui.`)
+
+Every field gets a label; `small` is a hint under it. Amount fields accept "15l", "15 lakh", "1.2 cr", "75k" and
+"15,00,000", and are formatted with Indian commas when you leave them.
+
+```
+ui.fld(id, label, small="", ph="0", dec=False, neg=False, p=None, val="", kind="num")
+        an amount (v[id] is a number; blank is 0). dec keeps decimals (rates, years, days), neg allows a minus
+        (losses), kind="text" for words, val a default, p a profile key
+ui.seg(name, label, [(value, text), ...], small="", p=None, pick=0)   buttons, one pressed; v[name] is its value
+ui.sel(id, label, [(value, text), ...], small="", p=None, pick=None)  a select; v[id] is the value
+ui.chk(id, label, small="", on=False, p=None)                         a checkbox; v[id] is true or false
+ui.date(id, label, small="", val="")                                  a date; v[id] is "YYYY-MM-DD" or ""
+ui.area(id, label, small="", ph="", rows=6)                           a textarea for pasted text; not put in links
+ui.fs(legend, inner, note="")            a group of fields with a heading
+ui.opt(summary, inner, small="Optional") a group that starts closed (it opens by itself when it has values)
+ui.rep(key, legend, inner, label="Row", add="Add another", least=1, most=30, note="")
+        rows the user can add (trades, trips, properties). Ids inside end in _{i}: ui.fld("amt_{i}", ...).
+        In your script: TB.T.list(v, key) -> [{amt: 1000, _i: 1}, ...]
+```
+
+Content helpers: `ui.steps([(title, text)])`, `ui.bullets([html])`, `ui.table(head, rows)`,
+`ui.faq([(question, answer)])`, `ui.brk(slug)` (link to a break), `ui.tool(slug, text)` (link to a calculator or
+page), `ui.crumb((href, label), ..., (None, "This page"))`, `ui.hl(breaks)`, `ui.E(text)` (escape),
+`ui.inr(n)`, `ui.lakh(n)`. Data: `ui.BYSLUG` (breaks by slug), `ui.BR` (all breaks), `ui.TOOLS` (all calculators,
+for `pages()`), `ui.DEADLINES`, `ui.C` (config), `ui.BASE` (`/taxbachat/`), `ui.SITE`, `ui.TAX_YEAR`.
+
+Profile keys (`p=`) let one tool fill another: `salary` (gross salary a year), `basic` (basic pay a year), `hra`
+(HRA a year), `rent` (rent a year), `city` (`metro` or `other`), `age`, `regime` (`new` or `old`), `home`
+(home-loan interest a year), `prin` (principal a year), `epf` (your EPF a year), `res` (`res` or `nr`), `state`
+(two-letter code from `config.STATES`). Use these names and value formats exactly; add no others.
+
+### The script
+
+```js
+(function () {
+  var T = TB.T;
+  TB.tool({
+    calc: function (v) {
+      if (!v.salary) return { empty: true, emptySub: "Enter your salary to start." };
+      var t = TB.tax.compute({ regime: v.regime, salary: v.salary, age: v.age });
+      return { verdict: "Your tax: <em>" + T.money(t.total) + "</em>", rows: [["Tax", t.total]], n: { total: t.total } };
+    }
+  });
+})();
+```
+
+`v` holds every field: numbers for amounts, strings for `seg`, `sel`, `date` and text, booleans for `chk`;
+`v._given[id]` says whether an amount was typed. `calc` must be a pure function of `v`: no DOM, no storage.
+It returns `r` (every key optional):
+
+| key | shows |
+|---|---|
+| `empty`, `emptySub` | nothing to show yet, and a line saying what to enter (or what's wrong with the input) |
+| `verdict` | the headline, HTML; wrap the key figure in `<em>` |
+| `sub` | one line under it |
+| `cmp` | two or three boxes side by side: `[{label, value, rows: [[k, v]], win: true, bar: 0..1}]` |
+| `rows` | `[[label, value]]`, figures in a list; `null` entries are skipped |
+| `table` | `{head, rows, foot}`; a row can be `{cls: "hi" or "mu", cells: [...]}` |
+| `html` | any other block (e.g. `T.bars(...)`) |
+| `hint` | a note with an orange rule |
+| `work` | `[[step, how, amount]]` for "How we worked it out": show every step of the sum |
+| `notes` | `[html]` small print under the result |
+| `n` | `{name: number}`: the figures your tests check |
+| `text`, `share` | text for "Copy result" and WhatsApp (both have sensible defaults) |
+| `csv` | `[[...]]` rows for "Download CSV for Excel" |
+
+Numbers in `rows`, `table`, `cmp` and `work` are shown as rupees; pass strings for anything else ("7.1%", "2031",
+"45 days"). Escape anything the user typed with `TB.esc()` before it goes into HTML.
+
+Hooks, if you need them: `init(ctx)` once at the start, `render(r, v, ctx)` after each result is drawn (for a
+chart or extra controls; `ctx.update()` recalculates), `prepare(saved, ctx)` before saved or shared values are
+filled in, `reset(ctx)` on "Start again". The framework does the rest: saving in this browser, "Copy link" with the
+values (except text areas), WhatsApp, print to PDF, CSV, favourites, the profile, and recently used on the hub.
+
+Helpers in `TB.T`: `money(n)` ₹1,50,000; `lakh(n)` ₹1.5 lakh; `pct(0.0712)` 7.12%; `val(x)`; `table(t)`;
+`bars([[label, value, share 0..1, "win"|"acc"|"mu"]])`; `list(v, key)`; `csv(rows, name)`; `data()`;
+`strip(html)`. Also `TB.esc`, `TB.inr`, `TB.ics(events, filename)` (calendar file, see `site.js`), `TB.profile`.
+
+### The tax engine: `TB.tax`
+
+```
+TB.tax.compute({ regime: "new"|"old", year: "2026-27" (or 2025-26, 2024-25, 2023-24), age, resident: true,
+  salary,              gross salary; the standard deduction comes off (override with std)
+  hp,                  income from house property; a loss is allowed only in the old regime, up to ₹2 lakh
+  other,               other income at slab rates (interest, rent after 30%, business profit)
+  div,                 dividends (slab rates; surcharge capped at 15%)
+  ded, dedOld, dedNew  deductions (80C and the rest); dedOld/dedNew per regime
+  stcg111a, ltcg112a (before the ₹1.25 lakh exemption), ltcg112, ltcg112idx, vda, lottery })
+-> { total, ti (total income), normal (slab income), slabTax, specialTax, specialBy, rebate, surcharge, surRate,
+     relief, cess, avg, std, gross, ded, lines: [[label, amount]] }
+TB.tax.both(o) -> { new: {...}, old: {...}, best: "new"|"old", diff }
+TB.tax.total(income, regime, age)      tax on slab income only (fast)
+TB.tax.marginal(o, step)               rate on the next `step` rupees of slab income, cess included
+TB.tax.slabsFor(regime, age, resident, year) -> [{from, to, rate}]
+TB.tax.parse(text, {dec, neg})         "15l" -> 1500000
+TB.tax.L                               shared 2026-27 limits (c80 150000, nps1b 50000, home24b 200000, ...)
+```
+
+`lines` is ready to use as `work` (map it to `[label, "", amount]`). If you need something the engine doesn't do,
+work it out in your own script on top of `compute()` and say so in your report.
+
+### Other pages: `pages(ui)` and `files(ui)`
+
+```python
+def pages(ui):
+    return [dict(rel="calendar/", title="Tax calendar 2026-27 | TaxBachat", desc="...",
+                 body=f'<article class="bp">{ui.crumb((None, "Tax calendar"))}<h1>...</h1>...</article>',
+                 scripts=("t/calendar.js",), css="", data={...}, lang="en-IN")]
+```
+
+`body` goes inside `<main class="w">`; the header and footer are added. `rel` must not clash with a break, a
+calculator or a page. A page in another language sets `lang` ("hi", "ta", ...). `files(ui)` returns
+`[("calendar/taxbachat-2026-27.ics", text)]` for downloadable files.
+
+## Layout
+
+- Use the site's classes: `plate`, `fld`, `seg`, `fs`, `opt2`, `steps`, `bullets`, `tt` (tables), `tdl`, `cmp2`,
+  `hint`, `bars`, `tcards`, `prose`, `sp`, `btn`, `btn ghost`, `lnk`, `pill`, `ok` and `bad` (green and red text).
+- Extra CSS goes in the tool's or page's `css` field, with class names that start with your own prefix
+  (`.cg-...`). Never edit `site.css`.
+- Colours only from the variables: `--bg`, `--face`, `--paper` (input background), `--ink`, `--onInk` (text on
+  ink), `--muted`, `--rule`, `--hair`, `--acc`, `--accText` (orange text), `--green`, `--red`. A dark theme swaps
+  them, so a literal colour will look wrong.
+- Phones first: check at 390px wide. Nothing may scroll sideways; wide tables go through `T.table` / `ui.table`,
+  which scroll inside themselves. Tap targets at least 40px high.
+- Charts: inline SVG or `T.bars`, labelled with the figures, readable without colour.
+
+## Privacy and safety
+
+- No requests to other sites: no CDNs, fonts, analytics, APIs or iframes. Reading the site's own files
+  (`/taxbachat/breaks.json`, `tools.json`) is fine. Links out to official sites are fine.
+- Files someone picks (a PDF, a CSV) are read in the browser (`FileReader`) and never uploaded. Say so next to the
+  picker. Personal text goes in `ui.area` fields, which stay out of share links.
+- No `eval`, no `innerHTML` with unescaped user text.
+- Don't imitate the Income Tax Department or any brand: no logos, no "official". Link to the real portal for
+  anything that must be done there (refund status, PAN-Aadhaar link, e-verification).
+
+## Build and test
+
+```
+cd taxbachat/_src
+python3 build.py && python3 validate.py        # build the whole site; the loader checks your dicts
+node tests/run.js <part-of-your-test-file>     # your cases (and node tests/run.js tax for the engine)
+node tests/smoke.js <slug> <slug> ...           # your pages on a phone and a desktop: errors, sideways scroll
+python3 tests/links.py                          # every link in the built site
+```
+
+`tests/serve.js` serves the site on a free port for your own Playwright checks (`require("playwright")` works from
+any folder). Look at your pages at 390px and 1280px wide before you finish.
+
+## Git
+
+- Edit and commit only the files your brief names. Never edit `build.py`, `config.py`, `validate.py`, `site.css`,
+  `site.js`, `tax.js`, `tools.js`, `hub.js`, `data/`, `TOOLS.md` or another agent's files. If you need a change to
+  them, work around it in your own files and describe the change in your report.
+- The built site outside `_src/` is never committed by you: `git add` your files by name, never `git add -A`.
+- Commit on the branch you are on; don't push, merge, rebase or switch branches. End each commit message with:
+
+```
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01JbQBsphR5FRnXScjrsa2qJ
+```

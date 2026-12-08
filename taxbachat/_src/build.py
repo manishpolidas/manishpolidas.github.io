@@ -25,7 +25,7 @@ import config as C  # noqa: E402
 from validate import BREAK_MODULES  # noqa: E402
 
 RESERVED = {"all", "deadlines", "topics", "for", "states", "my-list", "agent", "old-vs-new",
-            "sections", "new-for-2026-27", "about", "assets", "salary-simulator"}
+            "sections", "new-for-2026-27", "about", "assets", "salary-simulator", "calculators", "t", "vendor"}
 REPO_ISSUES = "https://github.com/manishpolidas/manishpolidas.github.io/issues/new"
 
 
@@ -466,10 +466,14 @@ ASSETS = {}
 def copy_assets():
     dst = OUT / "assets"
     dst.mkdir(parents=True, exist_ok=True)
-    for f in (HERE / "static").iterdir():
-        if f.is_file():
-            shutil.copy2(f, dst / f.name)
-            ASSETS[f.name] = f"{C.BASE}assets/{f.name}?v={hashlib.md5(f.read_bytes()).hexdigest()[:8]}"
+    src = HERE / "static"
+    for f in sorted(src.rglob("*")):
+        rel = f.relative_to(src).as_posix()
+        if not f.is_file() or rel.startswith("fonts/") or f.name.startswith("."):
+            continue
+        (dst / rel).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(f, dst / rel)
+        ASSETS[rel] = f"{C.BASE}assets/{rel}?v={hashlib.md5(f.read_bytes()).hexdigest()[:8]}"
     (dst / "fonts").mkdir(exist_ok=True)
     for f in (HERE / "static" / "fonts").iterdir():
         shutil.copy2(f, dst / "fonts" / f.name)
@@ -529,14 +533,14 @@ def footer():
             f'Not affiliated with the Income Tax Department or any government body.</p></div></footer>')
 
 
-def page(rel, title, desc, body, scripts=(), ld=None):
+def page(rel, title, desc, body, scripts=(), ld=None, lang="en-IN"):
     url = C.SITE + "/" + rel
     pre = "".join(f'<link rel="preload" href="{C.BASE}assets/fonts/{f}" as="font" type="font/woff2" crossorigin>'
                   for f in ("barlow-latin-400-normal.woff2", "barlow-latin-600-normal.woff2"))
     js = "".join(f'<script src="{ASSETS[s]}" defer></script>' for s in ("site.js",) + tuple(scripts))
     ldj = (f'<script type="application/ld+json">{jdump(ld)}</script>' if ld else "")
     doc = (
-        f'<!DOCTYPE html><html lang="en-IN" data-base="{C.BASE}" data-site="{C.SITE}"><head><meta charset="utf-8">'
+        f'<!DOCTYPE html><html lang="{lang}" data-base="{C.BASE}" data-site="{C.SITE}"><head><meta charset="utf-8">'
         f'<meta name="viewport" content="width=device-width,initial-scale=1">'
         f'<title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{E(url)}">'
         f'<meta property="og:type" content="website"><meta property="og:site_name" content="{C.SITE_NAME}">'
@@ -1084,17 +1088,66 @@ def build_agent():
          "Every Indian income-tax break as Markdown and JSON, with a prompt for Claude or ChatGPT.", body)
 
 
-def fld(fid, label, small="", ph="0"):
-    sm = f"<small>{small}</small>" if small else ""
-    return (f'<div class="fld"><label for="{fid}">{label}{sm}</label>'
-            f'<input type="text" id="{fid}" inputmode="decimal" placeholder="{ph}" autocomplete="off"></div>')
+def _sm(small):
+    return f"<small>{small}</small>" if small else ""
 
 
-def seg(name, label, opts, small=""):
-    sm = f"<small>{small}</small>" if small else ""
-    bs = "".join(f'<button type="button" data-v="{v}" aria-pressed="{"true" if i == 0 else "false"}">{t}</button>'
-                 for i, (v, t) in enumerate(opts))
-    return f'<div class="fld sg"><label>{label}{sm}</label><div class="seg" data-seg="{name}">{bs}</div></div>'
+def _pa(p):
+    return f' data-p="{p}"' if p else ""
+
+
+def fld(fid, label, small="", ph="0", *, dec=False, neg=False, p=None, val="", kind="num"):
+    """An amount field. dec keeps decimals (rates, years), neg allows a minus (losses), p ties it to the
+    profile key p, kind="text" for words instead of an amount."""
+    a = (" data-dec" if dec else "") + (" data-neg" if neg else "") + _pa(p)
+    a += f' data-kind="{kind}"' if kind != "num" else (' inputmode="decimal"' if not neg else "")
+    a += f' value="{E(val)}"' if val != "" else ""
+    return (f'<div class="fld"><label for="{fid}">{label}{_sm(small)}</label>'
+            f'<input type="text" id="{fid}" placeholder="{ph}" autocomplete="off"{a}></div>')
+
+
+def seg(name, label, opts, small="", *, p=None, pick=0):
+    bs = "".join(f'<button type="button" data-v="{v}" aria-pressed="{"true" if i == pick else "false"}"'
+                 f'{" data-default" if i == pick and pick else ""}>{t}</button>' for i, (v, t) in enumerate(opts))
+    aria = E(re.sub(r"<[^>]+>", "", label))
+    return (f'<div class="fld sg"><label>{label}{_sm(small)}</label><div class="seg" data-seg="{name}" role="group" '
+            f'aria-label="{aria}"{_pa(p)}>{bs}</div></div>')
+
+
+def sel(fid, label, opts, small="", *, p=None, pick=None):
+    os_ = "".join(f'<option value="{E(v)}"{" selected" if v == pick else ""}>{E(t)}</option>' for v, t in opts)
+    return f'<div class="fld"><label for="{fid}">{label}{_sm(small)}</label><select id="{fid}"{_pa(p)}>{os_}</select></div>'
+
+
+def chk(fid, label, small="", *, on=False, p=None):
+    return (f'<div class="fld ck"><label for="{fid}">{label}{_sm(small)}</label>'
+            f'<input type="checkbox" id="{fid}"{" checked" if on else ""}{_pa(p)}></div>')
+
+
+def area(fid, label, small="", ph="", rows=6):
+    return (f'<div class="fld ar"><label for="{fid}">{label}{_sm(small)}</label>'
+            f'<textarea id="{fid}" rows="{rows}" placeholder="{E(ph)}" data-noshare spellcheck="false"></textarea></div>')
+
+
+def datef(fid, label, small="", *, val=""):
+    return (f'<div class="fld"><label for="{fid}">{label}{_sm(small)}</label>'
+            f'<input type="date" id="{fid}"{f" value={chr(34)}{val}{chr(34)}" if val else ""}></div>')
+
+
+def fset(legend, inner, note=""):
+    return f'<fieldset class="fs"><legend>{legend}</legend>{f"<p>{note}</p>" if note else ""}{inner}</fieldset>'
+
+
+def optional(summary, inner, small="Optional"):
+    return f'<details class="opt2"><summary>{summary} <small>{small}</small></summary>{inner}</details>'
+
+
+def rep(key, legend, inner, *, label="Row", add="Add another", least=1, most=30, note=""):
+    """Rows the user can add, like trades or trips. Ids in inner end in _{i}: fld("amt_{i}", ...).
+    tools.js numbers the rows; T.list(v, key) reads them back."""
+    return (f'<fieldset class="fs rep" data-rep="{key}" data-label="{E(label)}" data-min="{least}" data-max="{most}">'
+            f'<legend>{legend}</legend>{f"<p>{note}</p>" if note else ""}<template>{inner}</template>'
+            f'<div class="reprows"></div><p class="repa"><button type="button" class="lnk repadd">{add}</button></p></fieldset>')
 
 
 def build_calc():
@@ -1442,6 +1495,307 @@ def build_sim():
          f"step, with how to do each and what to watch out for.", body, scripts=("tax.js", "sim.js"))
 
 
+# ---------------------------------------------------------------- calculators from _src/tools/
+
+# Groups for the calculators hub: key -> (name, url slug under calculators/, one line).
+GROUPS = {
+    "tax": ("Your tax", "your-tax", "Your total tax, the regime choice, slabs, advance tax and year-by-year comparisons."),
+    "salary": ("Salary and pay", "salary", "Take-home pay, allowances, bonuses, job changes and leaving a job."),
+    "invest": ("Investments and capital gains", "investments", "Shares, funds, property, gold, crypto, ESOPs and trading."),
+    "schemes": ("Savings schemes", "savings-schemes",
+                "PPF, NPS, Sukanya Samriddhi, SCSS and the rest: what they pay and how they are taxed."),
+    "filing": ("Filing and notices", "filing", "Which ITR, your documents, matching TDS, refunds, late returns and notices."),
+    "business": ("Business, freelancing and GST", "business", "Presumptive tax, audits, freelancing and the GST toolkit."),
+    "nri": ("NRIs and abroad", "nri", "Residential status, NRE and NRO, tax treaties, foreign tax credit and coming home."),
+    "family": ("Family, seniors and retirement", "family", "Couples, parents, children, gifts, HUFs, seniors and pensions."),
+    "money": ("Loans, homes and planning", "planning", "Home and car loans, rent or buy, TDS and TCS, goals and insurance."),
+}
+# Calculators built elsewhere in this file, listed in the hubs as well.
+PINNED = [
+    dict(slug="old-vs-new", group="tax", name="Old vs new regime calculator",
+         blurb="Which regime costs you less this year, by how much, and where the old one starts to win."),
+    dict(slug="salary-simulator", group="salary", name="Salary tax-saving simulator",
+         blurb="The most you can cut the tax on your salary, step by step, in both regimes."),
+    dict(slug="sections", group="filing", name="Section finder, 1961 to 2025",
+         blurb="Find a section’s new number in the Income-tax Act, 2025."),
+]
+TOOL_FIELDS = {"slug", "group", "name", "blurb", "h1", "lede", "form", "script", "sources", "verified", "title", "desc",
+               "out", "empty", "out_title", "small", "sections", "related", "keywords", "example", "data", "css",
+               "layout", "regime", "also", "scripts", "who", "order", "kind", "assume"}
+
+
+def steps_html(items):
+    """[(title, detail)] as the numbered steps used across the site."""
+    return '<ol class="steps">' + "".join(f"<li><div><b>{t}</b><span>{d}</span></div></li>" for t, d in items) + "</ol>"
+
+
+def bullets_html(items):
+    return '<ul class="bullets">' + "".join(f"<li>{x}</li>" for x in items) + "</ul>"
+
+
+def table_html(head, rows, cls=""):
+    th = "".join(f"<th>{h}</th>" for h in head)
+    tb = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows)
+    return f'<div class="tscroll"><table class="tt {cls}"><thead><tr>{th}</tr></thead><tbody>{tb}</tbody></table></div>'
+
+
+def faq_html(items):
+    return '<div class="faq">' + "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in items) + "</div>"
+
+
+def brk(slug, text=None):
+    """A link to a break's page, by slug."""
+    b = BYSLUG[slug]
+    return f'<a href="{b["url"]}">{E(text or b["name"])}</a>'
+
+
+def tool_link(slug, text):
+    return f'<a href="{C.BASE}{slug}/">{E(text)}</a>'
+
+
+class UI:
+    """What a module in _src/tools/ gets: the site's form and content helpers, and its config."""
+    E = staticmethod(E)
+    inr = staticmethod(inr)
+    lakh = staticmethod(lakh)
+    fld = staticmethod(fld)
+    seg = staticmethod(seg)
+    sel = staticmethod(sel)
+    chk = staticmethod(chk)
+    area = staticmethod(area)
+    date = staticmethod(datef)
+    fs = staticmethod(fset)
+    opt = staticmethod(optional)
+    steps = staticmethod(steps_html)
+    bullets = staticmethod(bullets_html)
+    table = staticmethod(table_html)
+    faq = staticmethod(faq_html)
+    brk = staticmethod(brk)
+    tool = staticmethod(tool_link)
+    rep = staticmethod(rep)
+    crumb = staticmethod(crumb)
+    nw = staticmethod(nw)
+    hl = staticmethod(hl)
+    jdump = staticmethod(jdump)
+    C = C
+    BR = BR
+    DEADLINES = C.DEADLINES
+    REPO_ISSUES = REPO_ISSUES
+    TOOLS = []  # every calculator, filled in once they are loaded
+    BASE = C.BASE
+    SITE = C.SITE
+    TAX_YEAR = C.TAX_YEAR
+    WA = WA
+    BYSLUG = BYSLUG
+    GROUPS = GROUPS
+
+
+def load_tools():
+    tools = []
+    for f in sorted((HERE / "tools").glob("*.py")):
+        if f.name.startswith("_"):
+            continue
+        mod = importlib.import_module(f"tools.{f.stem}")
+        for t in mod.tools(UI):
+            t["module"] = f.name
+            tools.append(t)
+    seen = set(BYSLUG) | RESERVED | {g[1] for g in GROUPS.values()} | {p["slug"] for p in PINNED}
+    for t in tools:
+        where = f'{t.get("module")}: {t.get("slug")}'
+        bad = set(t) - TOOL_FIELDS - {"module"}
+        assert not bad, f"{where}: unknown fields {bad}"
+        for k in ("slug", "group", "name", "blurb", "h1", "lede", "form", "script", "sources", "verified"):
+            assert t.get(k), f"{where}: missing {k}"
+        assert re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", t["slug"]), f"{where}: bad slug"
+        assert t["slug"] not in seen, f"{where}: slug already used by a break, page or tool"
+        seen.add(t["slug"])
+        assert t["group"] in GROUPS, f"{where}: unknown group {t['group']}"
+        assert all(g in GROUPS for g in t.get("also", [])), f"{where}: unknown group in also"
+        assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", t["verified"]), f"{where}: verified must be YYYY-MM-DD"
+        assert all(u.startswith("https://") for _, u in t["sources"]), f"{where}: sources need https links"
+        assert (HERE / "static" / t["script"]).exists(), f"{where}: script {t['script']} not in static/"
+        for x in t.get("scripts", ()):
+            assert (HERE / "static" / x).exists(), f"{where}: script {x} not in static/"
+        for r in t.get("related", []):
+            assert r in BYSLUG, f"{where}: related break {r} doesn't exist"
+        for w in t.get("who", []):
+            assert w in C.WHO, f"{where}: unknown who {w}"
+        html_parts = t["form"] + t.get("out", "") + "".join(h for _, h in t.get("sections", []))
+        assert "='" not in html_parts, f"{where}: use double quotes in HTML attributes"
+        ids = set(re.findall(r'\bid="([^"]+)"', t["form"])) | set(re.findall(r'data-seg="([^"]+)"', t["form"]))
+        for k in t.get("example", {}):
+            assert k in ids or re.sub(r"_\d+$", "_{i}", k) in ids, f"{where}: example field {k} isn't in the form"
+        for k in ("name", "blurb", "h1", "lede", "form", "out", "empty", "small", "sections", "assume"):
+            if k in t:
+                t[k] = curly(t[k])
+        t.setdefault("order", 50)
+    return tools
+
+
+TOOLS = load_tools()
+TOOLBY = {t["slug"]: t for t in TOOLS}
+UI.TOOLS = TOOLS
+
+
+def hub_entries():
+    """Every calculator, pinned ones first in their group."""
+    return [dict(p, url=f'{C.BASE}{p["slug"]}/') for p in PINNED] + [
+        dict(slug=t["slug"], group=t["group"], name=t["name"], blurb=t["blurb"], url=f'{C.BASE}{t["slug"]}/',
+             also=t.get("also", []), keywords=t.get("keywords", []), order=t["order"])
+        for t in sorted(TOOLS, key=lambda t: (t["order"], t["name"]))]
+
+
+def group_url(g):
+    return f'{C.BASE}calculators/{GROUPS[g][1]}/'
+
+
+def tool_out(t):
+    empty = t.get("empty", "Enter your numbers to see the result.")
+    small = t.get("small") or ("A guide, not advice: check with a chartered accountant before you act. "
+                               "Your numbers stay in this browser.")
+    if t.get("assume"):
+        small = t["assume"] + " " + small
+    return (
+        f'<div class="plate out" id="to" aria-live="polite"><h2>{t.get("out_title", "Tax year " + C.TAX_YEAR)}</h2>'
+        f'<p class="verdict" id="tv">{empty}</p><p class="small" id="tsub"></p>'
+        f'<div class="cmp2" id="tcmp" hidden></div><dl class="tdl" id="trows" hidden></dl><div id="ttable" hidden></div>'
+        f'<div id="tx" hidden></div>'
+        f'<p class="hint" id="thint" hidden></p>'
+        f'<details class="work" id="tworkw" hidden><summary>How we worked it out</summary><ol id="twork"></ol></details>'
+        f'<div class="tnotes" id="tnotes" hidden></div>'
+        f'<div class="acts2"><button class="btn" id="tcopy" type="button" disabled>Copy result</button>'
+        f'<button class="btn ghost" id="twa" type="button" disabled>{WA}Share on WhatsApp</button></div>'
+        f'<p class="tacts"><button class="lnk" id="tlink" type="button" disabled>Copy link</button>'
+        f'<button class="lnk" id="tprint" type="button" disabled>Print or save as PDF</button>'
+        f'<button class="lnk" id="tcsv" type="button" hidden>Download CSV for Excel</button></p>'
+        f'<p class="small">{small}</p></div>'
+    )
+
+
+def build_tool(t):
+    g = t["group"]
+    form = (f'<form class="plate" id="tf" data-tool="{t["slug"]}" autocomplete="off" onsubmit="return false">{t["form"]}'
+            f'<p class="small tfoot"><button class="lnk" id="treset" type="button">Start again</button>'
+            f'<button class="lnk" id="tkeep" type="button" hidden>Save to my profile</button></p></form>')
+    out = t.get("out") or tool_out(t)
+    secs = "".join(f'<section><h2>{h}</h2>{x}</section>' for h, x in t.get("sections", []))
+    rel = [BYSLUG[r] for r in t.get("related", [])]
+    rel_html = f'<section class="sp trel"><h2>Tax breaks this touches</h2>{hl(rel)}</section>' if rel else ""
+    near = [e for e in hub_entries() if (e["group"] == g or g in e.get("also", [])) and e["slug"] != t["slug"]][:6]
+    near_html = ('<section class="sp tnear"><h2>More calculators like this</h2><div class="tcards">' + "".join(
+        f'<a href="{e["url"]}"><b>{E(e["name"])}</b><span>{E(e["blurb"])}</span></a>' for e in near) + "</div></section>"
+                 ) if near else ""
+    vd = t["verified"]
+    vwords = f"{int(vd[8:])} {['January','February','March','April','May','June','July','August','September','October','November','December'][int(vd[5:7]) - 1]} {vd[:4]}"
+    src = "".join(f'<li><a href="{E(u)}" rel="noopener">{E(n)}</a></li>' for n, u in t["sources"])
+    issue = f"{REPO_ISSUES}?title={quote('Mistake in ' + t['name'])}"
+    srcs = (f'<section class="sp tsrc"><h2>Sources and checks</h2><p>Rates, limits and rules on this page were last checked '
+            f'on <b>{vwords}</b> against:</p><ul class="bullets">{src}</ul>'
+            f'<p class="small">Not reviewed by a chartered accountant. Spotted a mistake? '
+            f'<a href="{issue}" rel="noopener">Tell us</a>.</p></section>')
+    data = f'<script type="application/json" id="tb-data">{jdump(t["data"])}</script>' if t.get("data") is not None else ""
+    css = f'<style>{t["css"]}</style>' if t.get("css") else ""
+    lay = " stack" if t.get("layout") == "stack" else ""
+    body = (
+        f'<main class="w tool">{css}<article class="bp">'
+        f'{crumb((C.BASE + "calculators/", "Calculators"), (group_url(g), GROUPS[g][0]), (None, t["name"]))}'
+        f'<h1>{nw(t["h1"])}</h1><p class="lede">{t["lede"]}</p>'
+        f'<p class="tfav"><button class="lnk" id="tfav" type="button" aria-pressed="false"><span>Add to favourites</span></button></p>'
+        f'<div class="calc{lay}">{form}{out}</div>'
+        f'<div class="prose tprose">{secs}</div>{rel_html}{near_html}{srcs}</article></main>{data}'
+    )
+    title = t.get("title") or f'{t["name"]}, {C.TAX_YEAR} | {C.SITE_NAME}'
+    scripts = ("tax.js", "tools.js") + tuple(t.get("scripts", ())) + (t["script"],)
+    page(f'{t["slug"]}/', title, t.get("desc") or t["blurb"], body, scripts=scripts)
+
+
+def cards(entries):
+    return '<div class="tcards">' + "".join(
+        f'<a href="{e["url"]}" data-s="{e["slug"]}" data-k="{E((e["name"] + " " + e["blurb"] + " " + " ".join(e.get("keywords", []))).lower())}">'
+        f'<b>{E(e["name"])}</b><span>{E(e["blurb"])}</span></a>' for e in entries) + "</div>"
+
+
+def build_tools():
+    for t in TOOLS:
+        build_tool(t)
+    E_ = hub_entries()
+    n = len(E_)
+    secs = []
+    for g, (name, slug, line) in GROUPS.items():
+        es = [e for e in E_ if e["group"] == g or g in e.get("also", [])]
+        if es:
+            secs.append(f'<section class="tgrp" id="{slug}"><div class="sec"><h2><a href="{group_url(g)}">{E(name)}</a></h2>'
+                        f'<span>{len(es)} {"calculator" if len(es) == 1 else "calculators"}</span></div>{cards(es)}</section>')
+    body = (
+        f'<main class="w"><article class="bp">{crumb((None, "Calculators"))}<h1>Tax calculators</h1>'
+        f'<p class="lede">{n} calculators and checkers for tax year {C.TAX_YEAR}, from your take-home pay to capital gains, '
+        f'GST and NRI rules. Each shows how it worked out the answer. Your numbers stay in this browser.</p>'
+        f'<div class="fx2"><label class="vh" for="tq">Find a calculator</label>'
+        f'<input id="tq" type="search" placeholder="Find a calculator: HRA, gratuity, crypto, GST…" autocomplete="off"></div>'
+        f'<section id="tfavs" hidden><div class="sec"><h2>Your favourites</h2><span>Kept in this browser</span></div>'
+        f'<div class="tcards" id="tfavl"></div></section>'
+        f'<section id="trec" hidden><div class="sec"><h2>Pick up where you left off</h2><span>Saved in this browser</span></div>'
+        f'<div class="tcards" id="trecl"></div></section>'
+        f'<p class="none" id="tnone" hidden>No calculator matches that. Try fewer words.</p>'
+        f'{"".join(secs)}</article></main>'
+        f'<script type="application/json" id="tb-hub">{jdump([dict(slug=e["slug"], name=e["name"], blurb=e["blurb"], url=e["url"]) for e in E_])}</script>'
+    )
+    page("calculators/", f"Tax calculators for India, {C.TAX_YEAR} | {C.SITE_NAME}",
+         f"{n} free income-tax, GST and money calculators for tax year {C.TAX_YEAR}: salary, HRA, capital gains, "
+         f"crypto, gratuity, NRI status, savings schemes and more.", body, scripts=("hub.js",))
+    for g, (name, slug, line) in GROUPS.items():
+        es = [e for e in E_ if e["group"] == g or g in e.get("also", [])]
+        if not es:
+            continue
+        body = (f'<main class="w"><article class="bp">{crumb((C.BASE + "calculators/", "Calculators"), (None, name))}'
+                f'<h1>{nw(name)}</h1><p class="lede">{E(line)}</p>{cards(es)}'
+                f'<p class="small" style="margin-top:28px"><a href="{C.BASE}calculators/">All {n} calculators</a></p></article></main>')
+        page(f"calculators/{slug}/", f"{name} calculators, {C.TAX_YEAR} | {C.SITE_NAME}", line, body)
+    write("tools.json", json.dumps({"tax_year": C.TAX_YEAR, "count": n, "tools": [
+        dict(slug=e["slug"], name=e["name"], group=e["group"], blurb=e["blurb"], url=C.SITE + "/" + e["slug"] + "/",
+             keywords=e.get("keywords", []), example=TOOLBY[e["slug"]].get("example", {}) if e["slug"] in TOOLBY else {},
+             empty=TOOLBY[e["slug"]].get("empty", "Enter your numbers to see the result.") if e["slug"] in TOOLBY else None)
+        for e in E_]}, ensure_ascii=False, indent=1) + "\n")
+
+
+PAGE_FIELDS = {"rel", "title", "desc", "body", "scripts", "css", "data", "lang", "ld", "nav"}
+EXTRA_EXT = (".ics", ".json", ".txt", ".md", ".csv")
+
+
+def build_extra():
+    """Pages and files from modules in _src/tools/ that define pages(UI) or files(UI)."""
+    taken = set(BYSLUG) | set(TOOLBY) | RESERVED | {p["slug"] for p in PINNED}
+    seen, out = set(), []
+    for f in sorted((HERE / "tools").glob("*.py")):
+        if f.name.startswith("_"):
+            continue
+        mod = importlib.import_module(f"tools.{f.stem}")
+        for pg in (mod.pages(UI) if hasattr(mod, "pages") else []):
+            where = f'{f.name}: {pg.get("rel")}'
+            bad = set(pg) - PAGE_FIELDS
+            assert not bad, f"{where}: unknown fields {bad}"
+            for k in ("rel", "title", "desc", "body"):
+                assert pg.get(k), f"{where}: missing {k}"
+            assert re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*(/[a-z0-9]+(-[a-z0-9]+)*)*/", pg["rel"]), f"{where}: rel must look like my/ or hi/salary/"
+            assert pg["rel"].split("/")[0] not in taken, f"{where}: {pg['rel']} clashes with a break, tool or page"
+            assert pg["rel"] not in seen, f"{where}: two pages at {pg['rel']}"
+            assert "='" not in pg["body"], f"{where}: use double quotes in HTML attributes"
+            for x in pg.get("scripts", ()):
+                assert (HERE / "static" / x).exists(), f"{where}: script {x} not in static/"
+            seen.add(pg["rel"])
+            out.append(pg)
+        for rel, text in (mod.files(UI) if hasattr(mod, "files") else []):
+            assert rel.endswith(EXTRA_EXT) and re.fullmatch(r"[a-z0-9][a-z0-9/._-]*", rel) and ".." not in rel, f"{f.name}: bad file {rel}"
+            assert not (OUT / rel).exists(), f"{f.name}: {rel} is already written"
+            write(rel, text)
+    for pg in out:
+        css = f'<style>{pg["css"]}</style>' if pg.get("css") else ""
+        data = f'<script type="application/json" id="tb-data">{jdump(pg["data"])}</script>' if pg.get("data") is not None else ""
+        body = f'<main class="w">{css}{curly(pg["body"])}</main>{data}'
+        page(pg["rel"], pg["title"], pg["desc"], body, scripts=tuple(pg.get("scripts", ())), ld=pg.get("ld"),
+             lang=pg.get("lang", "en-IN"))
+
+
 def build_sitemap():
     urls = "".join(f"<url><loc>{E(u)}</loc><lastmod>{C.UPDATED}</lastmod></url>" for u in SITEMAP)
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
@@ -1474,6 +1828,8 @@ def main():
     build_agent()
     build_calc()
     build_sim()
+    build_tools()
+    build_extra()
     build_sections()
     build_new()
     build_about()

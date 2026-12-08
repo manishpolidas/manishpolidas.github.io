@@ -1,11 +1,31 @@
-/* TaxBachat: income tax for tax year 2026-27, resident individuals. Shared by the calculator and the simulator. */
+/* TaxBachat: income tax for individuals, tax years 2023-24 to 2026-27. Shared by every calculator.
+
+   TB.tax.total(income, regime, age)   tax on income taxed at slab rates, resident, 2026-27 (fast path)
+   TB.tax.compute({...})               any mix of income: slab, capital gains at special rates, crypto, lottery;
+                                       rebate, surcharge with its 15% cap and marginal relief, and 4% cess
+   TB.tax.both({...})                  compute() in each regime, and which costs less
+   TB.tax.marginal({...}, step)        tax on the next rupees of slab income, as a rate
+   TB.tax.slabsFor(regime, age, resident, year)
+   TB.tax.num("15l")                   typed amounts to whole rupees; TB.tax.parse(v, {dec, neg}) keeps decimals or a minus
+   TB.tax.L                            limits for 2026-27 that many tools share */
 (function () {
   var TB = window.TB;
+  var YEAR = "2026-27";
 
   var NEW = [[4e5, 0], [8e5, 0.05], [12e5, 0.1], [16e5, 0.15], [20e5, 0.2], [24e5, 0.25], [Infinity, 0.3]];
-  function OLD(age) {
-    if (age >= 80) return [[5e5, 0], [10e5, 0.2], [Infinity, 0.3]];
-    return [[age >= 60 ? 3e5 : 2.5e5, 0], [5e5, 0.05], [10e5, 0.2], [Infinity, 0.3]];
+  // The new regime by tax year: slabs, standard deduction on salary, and the rebate (section 87A, now 156).
+  var YEARS = {
+    "2023-24": { slabs: [[3e5, 0], [6e5, 0.05], [9e5, 0.1], [12e5, 0.15], [15e5, 0.2], [Infinity, 0.3]],
+      std: 50000, rebateUpto: 7e5, rebateMax: 25000 },
+    "2024-25": { slabs: [[3e5, 0], [7e5, 0.05], [10e5, 0.1], [12e5, 0.15], [15e5, 0.2], [Infinity, 0.3]],
+      std: 75000, rebateUpto: 7e5, rebateMax: 25000 },
+    "2025-26": { slabs: NEW, std: 75000, rebateUpto: 12e5, rebateMax: 60000 },
+    "2026-27": { slabs: NEW, std: 75000, rebateUpto: 12e5, rebateMax: 60000 }
+  };
+  // The old regime has not changed since 2017-18. The higher exemptions at 60 and 80 are for residents only.
+  function OLD(age, res) {
+    if (res !== false && age >= 80) return [[5e5, 0], [10e5, 0.2], [Infinity, 0.3]];
+    return [[res !== false && age >= 60 ? 3e5 : 2.5e5, 0], [5e5, 0.05], [10e5, 0.2], [Infinity, 0.3]];
   }
   function slabTax(inc, slabs) {
     var tax = 0, prev = 0;
@@ -16,8 +36,8 @@
     }
     return tax;
   }
-  // Tax before surcharge and cess, after the rebate (section 87A, now 156): nil up to ₹12 lakh in the new
-  // regime with marginal relief above it, and up to ₹12,500 off up to ₹5 lakh in the old.
+  // Tax before surcharge and cess, after the rebate: nil up to ₹12 lakh in the new regime with marginal
+  // relief above it, and up to ₹12,500 off up to ₹5 lakh in the old.
   function baseTax(inc, regime, age) {
     var tax = slabTax(inc, regime === "new" ? NEW : OLD(age));
     if (regime === "new") tax = inc <= 12e5 ? 0 : Math.min(tax, inc - 12e5);
@@ -31,7 +51,7 @@
     if (inc > 5e6) return 0.1;
     return 0;
   }
-  // Total tax on taxable income: surcharge with marginal relief, then 4% cess.
+  // Total tax on income taxed at slab rates: surcharge with marginal relief, then 4% cess.
   function total(inc, regime, age) {
     inc = Math.max(0, inc);
     var t = baseTax(inc, regime, age) * (1 + sRate(inc, regime));
@@ -40,18 +60,158 @@
     if (th) t = Math.min(t, baseTax(th, regime, age) * (1 + sRate(th, regime)) + (inc - th));
     return Math.round(t * 1.04);
   }
-  // "15l", "15 lakh", "1.2 cr", "15,00,000" or "75k" to rupees.
-  function num(v) {
+
+  // Income taxed at special rates, for gains from 23 July 2024. In order: the basic exemption left over
+  // from slab income is used against the highest rate first. Fields: key, rate, surcharge capped at 15%,
+  // left-over exemption usable (residents), rebate allowed in the old regime, label.
+  var SPECIAL = [
+    ["ltcg112idx", 0.2, true, true, true, "Long-term gains with indexation, 20%"],
+    ["stcg111a", 0.2, true, true, true, "Short-term gains on listed shares and equity funds, 20%"],
+    ["ltcg112", 0.125, true, true, true, "Other long-term gains, 12.5%"],
+    ["ltcg112a", 0.125, true, true, false, "Long-term gains on listed shares and equity funds, 12.5% over ₹1.25 lakh"],
+    ["vda", 0.3, false, false, true, "Crypto and other virtual digital assets, 30%"],
+    ["lottery", 0.3, false, false, true, "Lottery, game-show and online-game winnings, 30%"]
+  ];
+  var EX112A = 125000;
+  var pos = function (x) { return Math.max(0, +x || 0); };
+
+  function core(o, rg, Y, age, res, normal, sp) {
+    var ti = normal;
+    SPECIAL.forEach(function (s) { ti += sp[s[0]]; });
+    var slabs = rg === "new" ? Y.slabs : OLD(age, res);
+    var basic = slabs[0][1] === 0 ? slabs[0][0] : 0;
+    var slabT = slabTax(normal, slabs);
+    var short = res ? Math.max(0, basic - normal) : 0, used = 0, tx = {}, base = {};
+    SPECIAL.forEach(function (s) {
+      var k = s[0], amt = sp[k];
+      if (k === "ltcg112a") amt = Math.max(0, amt - EX112A);
+      if (s[3] && short > 0) {
+        var u = Math.min(short, amt);
+        amt -= u; short -= u; used += u;
+      }
+      base[k] = amt;
+      tx[k] = amt * s[1];
+    });
+    var specT = 0;
+    SPECIAL.forEach(function (s) { specT += tx[s[0]]; });
+    var pre = slabT + specT, rebate = 0;
+    if (res) {
+      if (rg === "new") {
+        // Not against tax at special rates. Just above the limit, tax can't exceed the income over it.
+        if (ti <= Y.rebateUpto) rebate = Math.min(slabT, Y.rebateMax);
+        else if (pre > ti - Y.rebateUpto) rebate = Math.min(slabT, pre - (ti - Y.rebateUpto));
+      } else if (ti <= 5e5) {
+        rebate = Math.min(12500, pre - tx.ltcg112a);
+      }
+    }
+    var slabA = Math.max(0, slabT - rebate);
+    var r = sRate(ti, rg);
+    var divPart = normal > 0 ? slabA * Math.min(1, pos(o.div) / normal) : 0;
+    var capped = tx.ltcg112idx + tx.stcg111a + tx.ltcg112 + tx.ltcg112a + divPart;
+    var full = slabA - divPart + tx.vda + tx.lottery;
+    var sur = r ? full * r + capped * Math.min(r, 0.15) : 0;
+    return { ti: ti, basic: basic, slabT: slabT, specT: specT, tx: tx, base: base, used: used, rebate: rebate,
+      after: pre - rebate, rate: r, sur: sur };
+  }
+
+  function compute(o) {
+    o = o || {};
+    var rg = o.regime === "old" ? "old" : "new";
+    var year = YEARS[o.year] ? o.year : YEAR, Y = YEARS[year];
+    var age = +o.age || 0, res = o.resident !== false;
+    var salary = pos(o.salary);
+    var std = o.std != null ? Math.min(pos(o.std), salary) : Math.min(salary, rg === "new" ? Y.std : 50000);
+    // A loss from house property comes off other income only in the old regime, up to ₹2 lakh a year.
+    var hp = +o.hp || 0, hpUsed = hp < 0 ? (rg === "old" ? Math.max(hp, -2e5) : 0) : hp;
+    var other = pos(o.other) + pos(o.div);
+    var gross = Math.max(0, salary - std + hpUsed + other);
+    var dedIn = o["ded" + (rg === "old" ? "Old" : "New")];
+    var ded = Math.min(pos(dedIn != null ? dedIn : o.ded), gross);
+    var normal = gross - ded, sp = {};
+    SPECIAL.forEach(function (s) { sp[s[0]] = pos(o[s[0]]); });
+    var c = core(o, rg, Y, age, res, normal, sp);
+
+    // Marginal relief: above each surcharge line, tax and surcharge can't rise by more than the income over it.
+    var relief = 0, th = [5e6, 1e7, 2e7, 5e7].filter(function (x) { return c.ti > x && (rg === "old" || x < 5e7); }).pop();
+    if (c.rate && th) {
+      var cut = c.ti - th, n2 = normal - Math.min(cut, normal), sp2 = {};
+      cut -= normal - n2;
+      SPECIAL.slice().reverse().forEach(function (s) {
+        var k = s[0], take = Math.min(cut, sp[k]);
+        sp2[k] = sp[k] - take; cut -= take;
+      });
+      var t = core(o, rg, Y, age, res, n2, sp2);
+      relief = Math.max(0, c.after + c.sur - (t.after + t.sur + (c.ti - th)));
+    }
+    var beforeCess = c.after + c.sur - relief, cess = beforeCess * 0.04, tot = Math.round(beforeCess + cess);
+
+    var L = [], add = function (label, n) { if (n) L.push([label, Math.round(n)]); };
+    add("Salary", salary);
+    add("Standard deduction", -std);
+    add(hp < 0 ? "Loss from house property" + (rg === "old" ? ", up to ₹2 lakh" : ": not allowed in the new regime") : "Income from house property", hpUsed);
+    add("Other income taxed at slab rates", other);
+    add("Deductions", -ded);
+    L.push(["Income taxed at slab rates", Math.round(normal)]);
+    SPECIAL.forEach(function (s) { add(s[5], sp[s[0]]); });
+    L.push(["Total income", Math.round(c.ti)]);
+    L.push(["Tax at slab rates", Math.round(c.slabT)]);
+    if (sp.ltcg112a) add("Long-term gains on listed shares and equity funds that are tax-free", -Math.min(sp.ltcg112a, EX112A));
+    if (c.used) add("Basic exemption left over from slab income, used against gains", -c.used);
+    add("Tax at special rates", c.specT);
+    add("Rebate", -c.rebate);
+    add("Surcharge" + (c.rate ? ", " + Math.round(c.rate * 100) + "%" + (c.rate > 0.15 && c.specT ? " (15% on gains and dividends)" : "") : ""), c.sur);
+    add("Marginal relief on surcharge", -relief);
+    add("Health and education cess, 4%", cess);
+    L.push(["Total tax", tot]);
+
+    return {
+      regime: rg, year: year, age: age, resident: res, salary: salary, std: std, hp: hpUsed, other: other, gross: gross,
+      ded: ded, normal: normal, special: sp, exempt112a: Math.min(sp.ltcg112a, EX112A), taxed: c.base, shortfallUsed: c.used,
+      ti: c.ti, basic: c.basic, slabTax: Math.round(c.slabT), specialTax: Math.round(c.specT), specialBy: c.tx,
+      rebate: Math.round(c.rebate), surRate: c.rate, surcharge: Math.round(c.sur), relief: Math.round(relief),
+      cess: Math.round(cess), total: tot, avg: c.ti > 0 ? tot / c.ti : 0, lines: L
+    };
+  }
+
+  function both(o) {
+    var n = compute(Object.assign({}, o, { regime: "new" })), d = compute(Object.assign({}, o, { regime: "old" }));
+    return { "new": n, old: d, best: d.total < n.total ? "old" : "new", diff: Math.abs(n.total - d.total) };
+  }
+  function marginal(o, step) {
+    step = step || 10000;
+    var a = compute(o), b = compute(Object.assign({}, o, { other: pos(o.other) + step }));
+    return (b.total - a.total) / step;
+  }
+  function slabsFor(regime, age, res, year) {
+    var s = regime === "old" ? OLD(+age || 0, res) : (YEARS[year] || YEARS[YEAR]).slabs, prev = 0;
+    return s.map(function (x) { var r = { from: prev, to: x[0], rate: x[1] }; prev = x[0]; return r; });
+  }
+
+  // "15l", "15 lakh", "1.2 cr", "15,00,000" or "75k" to rupees. dec keeps decimals (rates, years); neg allows a minus.
+  function parse(v, opt) {
+    opt = opt || {};
     if (v == null) return 0;
-    var s = String(v).toLowerCase().replace(/[₹,\s]/g, "");
-    var m = /^([\d.]+)(cr|crore|crores|l|lakh|lakhs|lac|lacs|k)?$/.exec(s);
+    var s = String(v).toLowerCase().replace(/[₹,\s]/g, ""), sign = 1;
+    if (opt.neg && /^[-−(]/.test(s)) { sign = -1; s = s.replace(/^[-−(]|\)$/g, ""); }
+    var m = /^([\d.]+)(cr|crore|crores|l|lakh|lakhs|lac|lacs|k|%)?$/.exec(s);
     if (!m) return 0;
     var n = parseFloat(m[1]) || 0, u = m[2] || "";
     if (u[0] === "c") n *= 1e7;
     else if (u[0] === "l") n *= 1e5;
     else if (u === "k") n *= 1e3;
-    return Math.round(n);
+    return sign * (opt.dec ? n : Math.round(n));
   }
-  TB.tax = { total: total, num: num };
+  function num(v) { return parse(v); }
+
+  TB.tax = {
+    YEAR: YEAR, YEARS: Object.keys(YEARS), total: total, compute: compute, both: both, marginal: marginal,
+    slabsFor: slabsFor, num: num, parse: parse, SPECIAL: SPECIAL.map(function (s) { return { key: s[0], rate: s[1], label: s[5] }; }),
+    // Limits for tax year 2026-27 that many tools share. Check a tool's own sources before relying on one.
+    L: {
+      stdNew: 75000, stdOld: 50000, c80: 150000, nps1b: 50000, d80: 25000, d80Senior: 50000, checkup: 5000,
+      home24b: 200000, hpLoss: 200000, ltcgExempt: EX112A, tta: 10000, ttb: 50000, rebateNew: 12e5, rebateOld: 5e5,
+      enpsNew: 0.14, enpsOld: 0.1, retireCap: 750000, giftFree: 50000, meal: 200, cess: 0.04
+    }
+  };
   TB.totalTax = total;
 })();

@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 91,
+ "count": 94,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -443,6 +443,36 @@
    "empty": "Enter your numbers to see the result."
   },
   {
+   "slug": "gst-calculator",
+   "name": "GST calculator",
+   "group": "business",
+   "blurb": "Add GST to a price or take it out of a GST-inclusive price, split into CGST, SGST or IGST, with several items at their own rates.",
+   "url": "https://manishpolidas.github.io/taxbachat/gst-calculator/",
+   "keywords": [
+    "gst",
+    "cgst",
+    "sgst",
+    "igst",
+    "reverse gst",
+    "inclusive",
+    "exclusive",
+    "tax invoice",
+    "18%",
+    "5%"
+   ],
+   "example": {
+    "mode": "add",
+    "supply": "intra",
+    "name_1": "Laptop",
+    "amt_1": "50000",
+    "rate_1": "18",
+    "name_2": "Packaged snacks",
+    "amt_2": "2000",
+    "rate_2": "5"
+   },
+   "empty": "Enter an amount to see the GST."
+  },
+  {
    "slug": "ppf-calculator",
    "name": "PPF calculator",
    "group": "schemes",
@@ -548,6 +578,31 @@
     "regime": "new"
    },
    "empty": "Add a sale to see the gain and the tax."
+  },
+  {
+   "slug": "gst-registration-checker",
+   "name": "GST registration checker",
+   "group": "business",
+   "blurb": "Must you register for GST? Your turnover, state, kind of sales and the compulsory cases, with what registration changes.",
+   "url": "https://manishpolidas.github.io/taxbachat/gst-registration-checker/",
+   "keywords": [
+    "gst registration",
+    "threshold",
+    "40 lakh",
+    "20 lakh",
+    "e-commerce",
+    "voluntary",
+    "gstin",
+    "reverse charge",
+    "casual"
+   ],
+   "example": {
+    "biz": "goods",
+    "state": "MH",
+    "turn": "3500000",
+    "inter": false
+   },
+   "empty": "Enter your turnover to check."
   },
   {
    "slug": "mutual-fund-tax-calculator",
@@ -670,6 +725,31 @@
     "age": "30"
    },
    "empty": "Enter your basic pay and age."
+  },
+  {
+   "slug": "gst-composition-calculator",
+   "name": "GST composition scheme calculator",
+   "group": "business",
+   "blurb": "Can you use the composition scheme, and does it cost less than regular GST for your sales and purchases?",
+   "url": "https://manishpolidas.github.io/taxbachat/gst-composition-calculator/",
+   "keywords": [
+    "composition",
+    "cmp-08",
+    "gstr-4",
+    "1.5 crore",
+    "bill of supply",
+    "restaurant 5%",
+    "6% services"
+   ],
+   "example": {
+    "type": "trader",
+    "turn": "8000000",
+    "buy": "5000000",
+    "rate": "18",
+    "brate": "18",
+    "pass": "incl"
+   },
+   "empty": "Enter your sales to compare."
   },
   {
    "slug": "sip-capital-gains-calculator",

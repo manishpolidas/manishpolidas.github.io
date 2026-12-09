@@ -1,0 +1,194 @@
+{
+ "page": "foreign-shares-tax-calculator/",
+ "fn": "foreign-shares-tax-calculator",
+ "tol": 1,
+ "cases": [
+  {
+   "name": "Nothing typed: no result",
+   "in": {},
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Anil: cost 10 x 150 x 83 = 1,24,500; sale 10 x 300 x 88 = 2,64,000; gain 1,39,500; held 32 months: long-term 12.5% = 17,437.5 + cess = 18,135",
+   "in": {
+    "salary": 2000000,
+    "n": 10,
+    "bp": 150,
+    "bd": "2024-01-10",
+    "br": 83,
+    "sp": 300,
+    "sd": "2026-09-10",
+    "sr": 88
+   },
+   "expect": {
+    "n.cost": 124500,
+    "n.sell": 264000,
+    "n.gain": 139500,
+    "n.lt": 1,
+    "n.taxGain": 18135
+   }
+  },
+  {
+   "name": "Held 15 months: short-term at slab. 19.25L + 1.395L = 20.645L: 75,000 at 20% = 15,000 plus 64,500 at 25% = 16,125 = 31,125 + cess = 32,370",
+   "in": {
+    "salary": 2000000,
+    "n": 10,
+    "bp": 150,
+    "bd": "2025-06-10",
+    "br": 83,
+    "sp": 300,
+    "sd": "2026-09-10",
+    "sr": 88
+   },
+   "expect": {
+    "n.lt": 0,
+    "n.taxGain": 32370
+   }
+  },
+  {
+   "name": "Held exactly 24 months (10 Sep 2024 to 10 Sep 2026): not more than 24, so short-term",
+   "in": {
+    "salary": 2000000,
+    "n": 10,
+    "bp": 150,
+    "bd": "2024-09-10",
+    "br": 83,
+    "sp": 300,
+    "sd": "2026-09-10",
+    "sr": 88
+   },
+   "expect": {
+    "n.lt": 0
+   }
+  },
+  {
+   "name": "Fees: buying 500 and selling 1,000 rupees: cost 1,25,000, sale 2,63,000, gain 1,38,000; 12.5% = 17,250 + cess = 17,940",
+   "in": {
+    "salary": 2000000,
+    "n": 10,
+    "bp": 150,
+    "bd": "2024-01-10",
+    "br": 83,
+    "bfee": 500,
+    "sp": 300,
+    "sd": "2026-09-10",
+    "sr": 88,
+    "sfee": 1000
+   },
+   "expect": {
+    "n.gain": 138000,
+    "n.taxGain": 17940
+   }
+  },
+  {
+   "name": "A loss: sold at $100 x 88 = 88,000 against cost 1,24,500: loss 36,500, no tax",
+   "in": {
+    "salary": 2000000,
+    "n": 10,
+    "bp": 150,
+    "bd": "2024-01-10",
+    "br": 83,
+    "sp": 100,
+    "sd": "2026-09-10",
+    "sr": 88
+   },
+   "expect": {
+    "n.gain": -36500,
+    "n.taxGain": 0
+   }
+  },
+  {
+   "name": "TCS investing: 15L sent, nothing earlier: 20% of the 5L above 10L = 1,00,000; net after Anil's 18,135 tax = -81,865 (refund)",
+   "in": {
+    "salary": 2000000,
+    "n": 10,
+    "bp": 150,
+    "bd": "2024-01-10",
+    "br": 83,
+    "sp": 300,
+    "sd": "2026-09-10",
+    "sr": 88,
+    "lrs": 1500000,
+    "purpose": "inv"
+   },
+   "expect": {
+    "n.tcs": 100000,
+    "n.net": -81865
+   }
+  },
+  {
+   "name": "TCS: 4L sent earlier + 8L now = 12L, so only 2L is above 10L: 20% = 40,000",
+   "in": {
+    "lrs": 800000,
+    "prior": 400000,
+    "purpose": "inv"
+   },
+   "expect": {
+    "n.tcs": 40000
+   }
+  },
+  {
+   "name": "TCS under the limit: 8L sent, nothing earlier: nil",
+   "in": {
+    "lrs": 800000,
+    "purpose": "inv"
+   },
+   "expect": {
+    "n.tcs": 0
+   }
+  },
+  {
+   "name": "TCS education 12L: 2% of 2L = 4,000",
+   "in": {
+    "lrs": 1200000,
+    "purpose": "edu"
+   },
+   "expect": {
+    "n.tcs": 4000
+   }
+  },
+  {
+   "name": "TCS on a loan-funded remittance is nil",
+   "in": {
+    "lrs": 1500000,
+    "purpose": "loan"
+   },
+   "expect": {
+    "n.tcs": 0
+   }
+  },
+  {
+   "name": "Dividends $100 x 85 = 8,500 at the 20% slab + cess = 1,768; US tax $25 = 2,125, credit capped at 1,768 and 357 lost",
+   "in": {
+    "salary": 2000000,
+    "dv": 100,
+    "dt": 25,
+    "dr": 85
+   },
+   "expect": {
+    "n.taxDiv": 1768,
+    "n.ftc": 1768,
+    "n.lostFtc": 357,
+    "n.total": 0
+   }
+  },
+  {
+   "name": "Sale date before buy date is impossible",
+   "in": {
+    "salary": 2000000,
+    "n": 10,
+    "bp": 150,
+    "bd": "2026-09-10",
+    "br": 83,
+    "sp": 300,
+    "sd": "2024-01-10",
+    "sr": 88
+   },
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

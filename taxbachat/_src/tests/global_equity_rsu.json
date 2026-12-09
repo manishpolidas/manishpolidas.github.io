@@ -1,0 +1,208 @@
+{
+ "page": "rsu-tax-calculator/",
+ "fn": "rsu-tax-calculator",
+ "tol": 1,
+ "cases": [
+  {
+   "name": "Nothing typed: no result",
+   "in": {},
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Meera salary 30L: one vest 100 x $200 x 85 = 17,00,000. 29.25L taxable: 20k+40k+60k+80k+1,00,000+1,57,500 = 4,57,500 + cess = 4,75,800; with 17L (46.25L): 20k+40k+60k+80k+1L+6,67,500 = 9,67,500 + cess = 10,06,200; extra 5,30,400 (17L x 31.2%); 35 shares withheld = 35 x 200 x 85 = 5,95,000",
+   "in": {
+    "rate": 85,
+    "asof": "2026-12-09",
+    "salary": 3000000,
+    "vd_1": "2026-08-15",
+    "vs_1": 100,
+    "vp_1": 200,
+    "vw_1": 35
+   },
+   "expect": {
+    "n.perq": 1700000,
+    "n.tax": 530400,
+    "n.wh": 595000
+   }
+  },
+  {
+   "name": "Salary 15L (base 93,750 + cess = 97,500). Two vests of 10 x $200 x 85 = 1,70,000 in one tax year: 3.4L gives 17.65L = 20k+40k+60k+33k = 1,53,000 + cess = 1,59,120; extra 61,620",
+   "in": {
+    "rate": 85,
+    "asof": "2026-12-09",
+    "salary": 1500000,
+    "vd_1": "2026-08-15",
+    "vs_1": 10,
+    "vp_1": 200,
+    "vd_2": "2027-02-15",
+    "vs_2": 10,
+    "vp_2": 200
+   },
+   "expect": {
+    "n.perq": 340000,
+    "n.tax": 61620,
+    "n.vests": 2
+   }
+  },
+  {
+   "name": "Same two vests in different tax years (2026-27 and 2027-28): each adds 1.7L at 15% + cess = 26,520, total 53,040",
+   "in": {
+    "rate": 85,
+    "asof": "2026-12-09",
+    "salary": 1500000,
+    "vd_1": "2026-08-15",
+    "vs_1": 10,
+    "vp_1": 200,
+    "vd_2": "2027-04-10",
+    "vs_2": 10,
+    "vp_2": 200
+   },
+   "expect": {
+    "n.tax": 53040,
+    "n.tax2627": 26520
+   }
+  },
+  {
+   "name": "Calendar from 9 Dec 2026: the 15 Feb 2027 vest is within 12 months, the 15 Aug 2026 one is past, 20 Dec 2027 is beyond; the Feb vest's tax is 61,620 - 26,520 = 35,100",
+   "in": {
+    "rate": 85,
+    "asof": "2026-12-09",
+    "salary": 1500000,
+    "vd_1": "2026-08-15",
+    "vs_1": 10,
+    "vp_1": 200,
+    "vd_2": "2027-02-15",
+    "vs_2": 10,
+    "vp_2": 200,
+    "vd_3": "2027-12-20",
+    "vs_3": 10,
+    "vp_3": 200
+   },
+   "expect": {
+    "n.cal": 1,
+    "n.calTax": 35100
+   }
+  },
+  {
+   "name": "Short-term sale: 10 shares from vest 1 (cost 1,70,000) at $250 x 88 = 2,20,000 on 1 Sep 2027: gain 50,000 at slab 15% + cess = 7,800",
+   "in": {
+    "rate": 85,
+    "asof": "2026-12-09",
+    "salary": 1500000,
+    "vd_1": "2026-08-15",
+    "vs_1": 10,
+    "vp_1": 200,
+    "srow": 1,
+    "ss": 10,
+    "sp": 250,
+    "sdt": "2027-09-01",
+    "sr": 88
+   },
+   "expect": {
+    "n.gain": 50000,
+    "n.lt": 0,
+    "n.saleTax": 7800
+   }
+  },
+  {
+   "name": "Long-term sale (after 15 Aug 2028, 24 months): same gain 50,000 at 12.5% = 6,250 + cess = 6,500",
+   "in": {
+    "rate": 85,
+    "asof": "2026-12-09",
+    "salary": 1500000,
+    "vd_1": "2026-08-15",
+    "vs_1": 10,
+    "vp_1": 200,
+    "srow": 1,
+    "ss": 10,
+    "sp": 250,
+    "sdt": "2028-08-20",
+    "sr": 88
+   },
+   "expect": {
+    "n.gain": 50000,
+    "n.lt": 1,
+    "n.saleTax": 6500
+   }
+  },
+  {
+   "name": "Sold exactly on the 24-month date, 15 Aug 2028: not more than 24 months, so short-term 7,800",
+   "in": {
+    "rate": 85,
+    "asof": "2026-12-09",
+    "salary": 1500000,
+    "vd_1": "2026-08-15",
+    "vs_1": 10,
+    "vp_1": 200,
+    "srow": 1,
+    "ss": 10,
+    "sp": 250,
+    "sdt": "2028-08-15",
+    "sr": 88
+   },
+   "expect": {
+    "n.lt": 0,
+    "n.saleTax": 7800
+   }
+  },
+  {
+   "name": "Dividends $100 x 85 = 8,500; Indian tax 15% + cess = 1,326; US tax 25% = $25 x 85 = 2,125 is more, so credit capped at 1,326",
+   "in": {
+    "rate": 85,
+    "asof": "2026-12-09",
+    "salary": 1500000,
+    "vd_1": "2026-08-15",
+    "vs_1": 10,
+    "vp_1": 200,
+    "dv": 100,
+    "dt": 25
+   },
+   "expect": {
+    "n.divInr": 8500,
+    "n.ftc": 1326
+   }
+  },
+  {
+   "name": "US tax withheld only $10 = 850 is below the Indian 1,326: credit is 850",
+   "in": {
+    "rate": 85,
+    "asof": "2026-12-09",
+    "salary": 1500000,
+    "vd_1": "2026-08-15",
+    "vs_1": 10,
+    "vp_1": 200,
+    "dv": 100,
+    "dt": 10
+   },
+   "expect": {
+    "n.ftc": 850
+   }
+  },
+  {
+   "name": "A vest with no exchange rate anywhere cannot be worked out",
+   "in": {
+    "vd_1": "2026-08-15",
+    "vs_1": 10,
+    "vp_1": 200
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~exchange rate"
+   }
+  },
+  {
+   "name": "Vest with shares but no date asks for the date",
+   "in": {
+    "rate": 85,
+    "vs_1": 10,
+    "vp_1": 200
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~date"
+   }
+  }
+ ]
+}

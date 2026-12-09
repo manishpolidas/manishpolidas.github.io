@@ -1,0 +1,138 @@
+{
+ "page": "crypto-tax-calculator/",
+ "fn": "crypto-tax-calculator",
+ "tol": 1,
+ "cases": [
+  {
+   "name": "Nothing typed: no result",
+   "in": {},
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Gain 1,00,000 to 1,50,000 = 50,000; 30% = 15,000 + 4% cess = 15,600; sales 1.5L above ₹50,000 so TDS 1% = 1,500; net 14,100",
+   "in": {
+    "buy_1": 100000,
+    "sell_1": 150000
+   },
+   "expect": {
+    "n.gains": 50000,
+    "n.vdaTax": 15600,
+    "n.total": 15600,
+    "n.tds": 1500,
+    "n.net": 14100
+   }
+  },
+  {
+   "name": "Priya salary 15L: gain 2,00,000 (3L to 5L), loss 50,000 ignored; 60,000 + cess = 62,400; with set-off 1.5L would be 46,800 so 15,600 wasted; TDS 1% of 6.5L = 6,500; net 55,900",
+   "in": {
+    "salary": 1500000,
+    "buy_1": 300000,
+    "sell_1": 500000,
+    "buy_2": 200000,
+    "sell_2": 150000
+   },
+   "expect": {
+    "n.gains": 200000,
+    "n.losses": 50000,
+    "n.vdaTax": 62400,
+    "n.wasted": 15600,
+    "n.tds": 6500,
+    "n.net": 55900
+   }
+  },
+  {
+   "name": "Staking 1,00,000 with salary 15L: taxable 14.25L to 15.25L, all in the 15% slab = 15,000 + cess = 15,600",
+   "in": {
+    "salary": 1500000,
+    "stake": 100000
+   },
+   "expect": {
+    "n.recv": 100000,
+    "n.recvTax": 15600,
+    "n.total": 15600
+   }
+  },
+  {
+   "name": "Gifts from non-relatives 40,000 are within ₹50,000: nothing to tax",
+   "in": {
+    "salary": 1500000,
+    "gifts": 40000
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Gifts 60,000 exceed 50,000 so the whole 60,000 is income: 15% = 9,000 + cess = 9,360",
+   "in": {
+    "salary": 1500000,
+    "gifts": 60000
+   },
+   "expect": {
+    "n.recv": 60000,
+    "n.total": 9360
+   }
+  },
+  {
+   "name": "Sales 40,000 are under the ₹50,000 TDS limit: no TDS",
+   "in": {
+    "buy_1": 30000,
+    "sell_1": 40000
+   },
+   "expect": {
+    "n.tds": 0
+   }
+  },
+  {
+   "name": "Same sales with the ₹10,000 limit: 1% of 40,000 = 400",
+   "in": {
+    "buy_1": 30000,
+    "sell_1": 40000,
+    "thr": "10000"
+   },
+   "expect": {
+    "n.tds": 400
+   }
+  },
+  {
+   "name": "Loss only: buy 2L sell 1L: no gain, no tax, loss 1,00,000 not usable",
+   "in": {
+    "buy_1": 200000,
+    "sell_1": 100000
+   },
+   "expect": {
+    "n.total": 0,
+    "n.losses": 100000,
+    "n.gains": 0,
+    "verdict": "~No tax"
+   }
+  },
+  {
+   "name": "Buying fee 2,000 is cost, selling fee 1,000 is not: gain 150000 - 102000 = 48,000; 30% = 14,400 + cess = 14,976",
+   "in": {
+    "buy_1": 100000,
+    "bfee_1": 2000,
+    "sell_1": 150000,
+    "sfee_1": 1000
+   },
+   "expect": {
+    "n.gains": 48000,
+    "n.total": 14976
+   }
+  },
+  {
+   "name": "TDS from AIS 20,000 is more than tax 15,600: refund 4,400",
+   "in": {
+    "buy_1": 100000,
+    "sell_1": 150000,
+    "tds": 20000
+   },
+   "expect": {
+    "n.net": -4400,
+    "n.tds": 20000
+   }
+  }
+ ]
+}

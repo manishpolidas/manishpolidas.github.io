@@ -1,0 +1,207 @@
+{
+ "page": "esop-tax-calculator/",
+ "fn": "esop-tax-calculator",
+ "tol": 1,
+ "cases": [
+  {
+   "name": "Nothing typed: no result",
+   "in": {},
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Ravi salary 20L: taxable 19.25L = 20k+40k+60k+65k = 1,85,000 + cess = 1,92,400. Perquisite 1000 x (500-100) = 4L: 23.25L = 20k+40k+60k+80k+81,250 = 2,81,250 + cess = 2,92,500. Extra 1,00,100; top rate 25% + cess = 26%",
+   "in": {
+    "shares": 1000,
+    "exp": 100,
+    "fmv": 500,
+    "salary": 2000000
+   },
+   "expect": {
+    "n.perq": 400000,
+    "n.taxEx": 100100,
+    "n.mr": 0.26,
+    "n.taxTotal": 100100
+   }
+  },
+  {
+   "name": "Unlisted, exercised 1 Jun 2026, sold 1 Aug 2027 (14 months, under 24): short-term at slab. Gain 1000 x (800-500) = 3L; 22.25L = 20k+40k+60k+80k+56,250 = 2,56,250 + cess = 2,66,500; less 1,92,400 = 74,100; total 1,74,200",
+   "in": {
+    "shares": 1000,
+    "exp": 100,
+    "fmv": 500,
+    "salary": 2000000,
+    "exd": "2026-06-01",
+    "sp": 800,
+    "sd": "2027-08-01",
+    "list": "un"
+   },
+   "expect": {
+    "n.gain": 300000,
+    "n.lt": 0,
+    "n.taxSale": 74100,
+    "n.taxTotal": 174200
+   }
+  },
+  {
+   "name": "Listed in India, same dates (14 months, over 12): long-term; 3L - 1.25L = 1.75L x 12.5% = 21,875; (1,85,000 + 21,875) + cess = 2,15,150; less 1,92,400 = 22,750",
+   "in": {
+    "shares": 1000,
+    "exp": 100,
+    "fmv": 500,
+    "salary": 2000000,
+    "exd": "2026-06-01",
+    "sp": 800,
+    "sd": "2027-08-01",
+    "list": "in"
+   },
+   "expect": {
+    "n.lt": 1,
+    "n.taxSale": 22750
+   }
+  },
+  {
+   "name": "Listed, sold after 9 months: short-term 20% of 3L = 60,000; (1,85,000 + 60,000) + cess = 2,54,800; less 1,92,400 = 62,400",
+   "in": {
+    "shares": 1000,
+    "exp": 100,
+    "fmv": 500,
+    "salary": 2000000,
+    "exd": "2026-06-01",
+    "sp": 800,
+    "sd": "2027-03-01",
+    "list": "in"
+   },
+   "expect": {
+    "n.lt": 0,
+    "n.taxSale": 62400
+   }
+  },
+  {
+   "name": "Unlisted held exactly 24 months (1 Jun 2025 to 1 Jun 2027) is still short-term: needs MORE than 24 months; 74,100 at slab",
+   "in": {
+    "shares": 1000,
+    "exp": 100,
+    "fmv": 500,
+    "salary": 2000000,
+    "exd": "2025-06-01",
+    "sp": 800,
+    "sd": "2027-06-01",
+    "list": "un"
+   },
+   "expect": {
+    "n.lt": 0,
+    "n.taxSale": 74100
+   }
+  },
+  {
+   "name": "Unlisted sold 2 Jun 2027, over 24 months: long-term 12.5% of 3L = 37,500; (1,85,000 + 37,500) + cess = 2,31,400; less 1,92,400 = 39,000",
+   "in": {
+    "shares": 1000,
+    "exp": 100,
+    "fmv": 500,
+    "salary": 2000000,
+    "exd": "2025-06-01",
+    "sp": 800,
+    "sd": "2027-06-02",
+    "list": "un"
+   },
+   "expect": {
+    "n.lt": 1,
+    "n.taxSale": 39000
+   }
+  },
+  {
+   "name": "Startup deferral, exercise 1 Jun 2026: year ends 31 Mar 2027, + 48 months = 31 Mar 2031, + 14 days = 14 Apr 2031",
+   "in": {
+    "shares": 1000,
+    "exp": 100,
+    "fmv": 500,
+    "salary": 2000000,
+    "exd": "2026-06-01",
+    "startup": true
+   },
+   "expect": {
+    "n.deferred": 1,
+    "n.due": 20310414
+   }
+  },
+  {
+   "name": "Leaving the company on 10 Jan 2028 is earlier than 2031: due 24 Jan 2028",
+   "in": {
+    "shares": 1000,
+    "exp": 100,
+    "fmv": 500,
+    "salary": 2000000,
+    "exd": "2026-06-01",
+    "startup": true,
+    "leave": "2028-01-10"
+   },
+   "expect": {
+    "n.due": 20280124
+   }
+  },
+  {
+   "name": "60 months option: 31 Mar 2027 + 60 months = 31 Mar 2032, + 14 days = 14 Apr 2032",
+   "in": {
+    "shares": 1000,
+    "exp": 100,
+    "fmv": 500,
+    "salary": 2000000,
+    "exd": "2026-06-01",
+    "startup": true,
+    "months": "60"
+   },
+   "expect": {
+    "n.due": 20320414
+   }
+  },
+  {
+   "name": "Sale at 400, below the 500 cost: loss of 1,00,000, no tax at sale",
+   "in": {
+    "shares": 1000,
+    "exp": 100,
+    "fmv": 500,
+    "salary": 2000000,
+    "exd": "2026-06-01",
+    "sp": 400,
+    "sd": "2027-08-01",
+    "list": "un"
+   },
+   "expect": {
+    "n.gain": -100000,
+    "n.taxSale": 0
+   }
+  },
+  {
+   "name": "Selling 1,500 of 1,000 shares is impossible",
+   "in": {
+    "shares": 1000,
+    "exp": 100,
+    "fmv": 500,
+    "salary": 2000000,
+    "exd": "2026-06-01",
+    "sold": 1500,
+    "sp": 800,
+    "sd": "2027-08-01"
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Exercise price above market value: no perquisite, no tax",
+   "in": {
+    "shares": 100,
+    "exp": 600,
+    "fmv": 500,
+    "salary": 2000000
+   },
+   "expect": {
+    "n.perq": 0,
+    "n.taxEx": 0
+   }
+  }
+ ]
+}

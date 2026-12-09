@@ -270,7 +270,7 @@ B = [
         topic="biz", kind="Deduction", by="Y", regime="both",
         upto=0, basis="", rate=0.312,
         dl="", who=["biz"],
-        old="30-37", new="", src="efile",
+        old="30-37", new="28-34", src="efile",
         steps=[
             ("Measure the work share", "A room used only for work, or a fair share of floor area and hours."),
             ("Collect the bills", "Rent receipts, electricity and internet bills, and the invoices for your laptop and equipment."),
@@ -281,9 +281,13 @@ B = [
             "A simple note of how the space and devices are used",
         ],
         watch=[
-            "You can't claim these and use presumptive tax (44ADA) in the same year.",
+            "You can't claim these and use presumptive tax (section 58, the old 44ADA) in the same year.",
             "If you also get HRA from a job for the same rent, don't claim that rent twice.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, as amended by the Finance Act, 2026: sections 28 to 34 (Income Tax Department)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="royalty-for-authors",
@@ -293,18 +297,22 @@ B = [
         topic="biz", kind="Deduction", by="Y", regime="old",
         upto=93600, basis="on ₹3 lakh of royalty", rate=0.312,
         dl="", who=["biz"],
-        old="80QQB", new="", src="efile",
+        old="80QQB", new="151", src="efile",
         steps=[
             ("Check the book qualifies", "Literary, artistic and scientific works count. School textbooks, guides, journals, magazines and similar publications don't."),
-            ("Get the publisher's certificate", "The certificate of royalty paid (the old Form 10CCD)."),
+            ("Get the publisher's certificate", "Form 36 (the old Form 10CCD), the certificate of royalty paid."),
             ("Claim it in the old regime", "Up to ₹3 lakh of royalty comes off your income each year."),
         ],
-        need=["Royalty statements and the publisher's certificate"],
+        need=["Royalty statements and the publisher's certificate in Form 36"],
         watch=[
             "Old regime only.",
             "Royalty that isn't a lump sum counts only up to 15% of the value of books sold in the year.",
             "Royalty from abroad counts only if brought into India within six months of the year's end.",
         ],
+        refs=[
+            ("Section 151 of the Income-tax Act, 2025 (Income Tax Department)", "https://www.incometaxindia.gov.in/w/section-151-89"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="patent-royalty",
@@ -314,10 +322,10 @@ B = [
         topic="biz", kind="Deduction", by="Y", regime="old",
         upto=93600, basis="on ₹3 lakh of patent royalty", rate=0.312,
         dl="", who=["biz", "startup"],
-        old="80RRB", new="", src="efile",
+        old="80RRB", new="152", src="efile",
         steps=[
-            ("Hold the patent yourself", "You must be the true and first inventor, with the patent registered under the Patents Act, 1970."),
-            ("Get the payer's certificate", "The licensee's certificate of royalty paid (the old Form 10CCE)."),
+            ("Hold the patent yourself", "You must be the true and first inventor (joint inventors count), with the patent registered under the Patents Act, 1970 on or after 1 April 2003."),
+            ("Get the payer's certificate", "Form 37 (the old Form 10CCE), the licensee's certificate of royalty paid."),
             ("Claim it in the old regime", "Up to ₹3 lakh of royalty a year comes off your income."),
         ],
         need=[
@@ -328,20 +336,24 @@ B = [
             "Old regime only.",
             "Royalty from abroad counts only if brought into India within six months of the year's end.",
         ],
+        refs=[
+            ("Section 152 of the Income-tax Act, 2025 (Income Tax Department)", "https://www.incometaxindia.gov.in/w/section-152-86"),
+        ],
+        checked="2026-12-08",
     ),
     # ------------------------------------------------------------------ gst
     dict(
         slug="gst-registration-threshold",
         name="No GST below the registration threshold",
         short="GST threshold",
-        line="A business supplying within its own state needs no GST registration until turnover crosses ₹20 lakh for services or, in most states, ₹40 lakh for goods; some north-eastern and hill states have lower limits.",
+        line="A business supplying within its own state needs no GST registration until turnover crosses ₹20 lakh for services or, in most states, ₹40 lakh for goods; a few states, mostly in the north-east, have lower limits.",
         topic="gst", kind="Exemption", by="Y", regime="both",
         upto=0, basis="", rate=None,
         dl="", who=["biz"],
         old="CGST Act s.22", new="", src="gst",
         steps=[
             ("Add up all-India turnover", "Count every supply under your PAN for the financial year, including exempt supplies and exports."),
-            ("Compare with your state's limit", "₹20 lakh for services and, in most states, ₹40 lakh for goods; lower in some special category states, so check yours on the GST portal."),
+            ("Compare with your state's limit", "₹20 lakh for services (₹10 lakh in Manipur, Mizoram, Nagaland and Tripura) and, in most states, ₹40 lakh if you sell only goods. Some states keep ₹20 lakh for goods, so check yours on the GST portal."),
             ("Register within 30 days of crossing it", "Apply on the GST portal once you cross the limit. You can also register voluntarily, for example to claim input tax credit."),
         ],
         need=["Monthly turnover records"],
@@ -349,6 +361,10 @@ B = [
             "Selling goods to other states usually needs registration from the start, and e-commerce sales have their own rules.",
             "Once registered, you charge GST and file returns even if turnover falls, until you cancel the registration.",
         ],
+        refs=[
+            ("CGST Act, 2017, section 22: who must register (CBIC)", "https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/acts/2017_CGST_act/active/chapter6/section22_v1.00.html"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="gst-composition-scheme",
@@ -373,19 +389,23 @@ B = [
             "With no input tax credit, it suits businesses selling to consumers more than to other businesses.",
             "Cross the limit during the year and you must leave the scheme.",
         ],
+        refs=[
+            ("GST portal user manual for composition taxpayers: CMP-08 filing and turnover limits", "https://tutorial.gst.gov.in/userguide/returns/Manual_CMP02.htm"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="export-services-under-lut",
         name="Export services without paying GST, under a LUT",
         short="GST LUT for exports",
-        line="Freelancers and firms exporting services can bill foreign clients without paying IGST by filing a Letter of Undertaking each year before 1 April, instead of paying the tax and waiting for a refund.",
+        line="Freelancers and firms exporting services can bill foreign clients without paying IGST by filing a Letter of Undertaking (LUT) for each financial year before their first export invoice, instead of paying the tax and waiting for a refund.",
         topic="gst", kind="Timing", by="Y", regime="both",
         upto=0, basis="", rate=None,
         dl="mar31", who=["biz"],
         old="IGST Act s.16", new="", src="gst",
         steps=[
             ("Check it is an export", "The client and the place of supply are outside India, and payment comes in foreign exchange (or in rupees where RBI allows)."),
-            ("File the LUT online", "Form GST RFD-11 on the GST portal, for the coming financial year, before you invoice. It is accepted straight away."),
+            ("File the LUT online", "Form GST RFD-11 on the GST portal, for the financial year, before your first export invoice. File it by 31 March to cover the next year, and keep the acknowledgement (ARN)."),
             ("Invoice without GST", "Mark each invoice as a supply meant for export under LUT without payment of IGST."),
             ("Keep the bank's proof", "Keep the foreign inward remittance advice for each invoice."),
         ],
@@ -394,9 +414,14 @@ B = [
             "Bank remittance advice for each export invoice",
         ],
         watch=[
-            "Payment has to come in within the time allowed, usually a year, or the export loses its zero rating.",
+            "If payment doesn't come in within a year of the invoice (or the longer time RBI allows), you must pay the IGST with interest.",
             "Below the registration threshold you may not need GST at all.",
         ],
+        refs=[
+            ("CGST Rules, rule 96A: exports under bond or LUT (CBIC)", "https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter10/rule96a_v1.00.html"),
+            ("GST portal user manual: furnishing a Letter of Undertaking", "https://tutorial.gst.gov.in/userguide/refund/Furnishing_of_Letter_of_Undertaking_for_Export_of_Goods_or_Services.htm"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="gst-input-tax-credit",
@@ -410,13 +435,18 @@ B = [
         steps=[
             ("Buy on your GSTIN", "Give suppliers your GST number so the invoice carries it."),
             ("Match with GSTR-2B", "Credit is allowed only once the supplier has reported the invoice and it shows in your GSTR-2B."),
-            ("Claim it in GSTR-3B", "Take the credit in your return, by 30 November after the financial year ends at the latest."),
+            ("Claim it in GSTR-3B", "Take the credit in your return by 30 November after the financial year ends, or by the date you file the annual return if that is earlier."),
         ],
         need=["Tax invoices that carry your GSTIN"],
         watch=[
-            "Food, cars for personal use, club memberships and other blocked items get no credit.",
-            "Pay the supplier within 180 days or the credit is reversed until you do.",
+            "Food and drink, most cars, club memberships and other blocked items get no credit.",
+            "Pay the supplier within 180 days of the invoice, or you pay the credit back with interest until you do.",
         ],
+        refs=[
+            ("CGST Act, 2017, section 16: conditions for input tax credit (CBIC)", "https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/acts/2017_CGST_act/active/chapter5/section16_v1.00.html"),
+            ("GST portal: FAQs on Form GSTR-2B", "https://tutorial.gst.gov.in/userguide/returns/FAQ_gstr2b.htm"),
+        ],
+        checked="2026-12-08",
     ),
     # ------------------------------------------------------------------ startup
     dict(

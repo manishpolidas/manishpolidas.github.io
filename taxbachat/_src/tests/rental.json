@@ -1,0 +1,202 @@
+{
+ "page": "rental-income-tax-calculator/",
+ "fn": "rental-income-tax-calculator",
+ "tol": 1,
+ "cases": [
+  {
+   "name": "Nothing typed: no result",
+   "in": {},
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Example: rent 30,000 x 12 = 3,60,000; less property tax 20,000 = 3,40,000; 30% = 1,02,000; interest 2,00,000; 3,40,000 - 1,02,000 - 2,00,000 = 38,000",
+   "in": {
+    "rent": 30000,
+    "mtax": 20000,
+    "int": 200000
+   },
+   "expect": {
+    "n.av": 360000,
+    "n.nav": 340000,
+    "n.std": 102000,
+    "n.hp": 38000,
+    "n.loss": 0
+   }
+  },
+  {
+   "name": "Tax on 38,000 with other income 20,00,000. New: 38,000 at 25% = 9,500 x 1.04 = 9,880. Old (no deductions): 38,000 at 30% = 11,400 x 1.04 = 11,856",
+   "in": {
+    "rent": 30000,
+    "mtax": 20000,
+    "int": 200000,
+    "other": 2000000
+   },
+   "expect": {
+    "n.newAdd": 9880,
+    "n.oldAdd": 11856,
+    "n.hp": 38000
+   }
+  },
+  {
+   "name": "Loss: rent 20,000 x 12 = 2,40,000; 30% = 72,000; interest 4,00,000: 2,40,000 - 72,000 - 4,00,000 = -2,32,000; set off 2,00,000, carry 32,000. Salary 20L: new tax unchanged; old: 2,00,000 x 30% x 1.04 = 62,400 less",
+   "in": {
+    "rent": 20000,
+    "int": 400000,
+    "salary": 2000000
+   },
+   "expect": {
+    "n.hp": -232000,
+    "n.loss": 232000,
+    "n.setoff": 200000,
+    "n.cf": 32000,
+    "n.newAdd": 0,
+    "n.oldAdd": -62400
+   }
+  },
+  {
+   "name": "Vacancy relief: rent 40,000 for 9 months = 3,60,000, could fetch 40,000 x 12 = 4,80,000; empty, so annual value 3,60,000; 30% = 1,08,000; income 2,52,000",
+   "in": {
+    "rent": 40000,
+    "months": 9
+   },
+   "expect": {
+    "n.av": 360000,
+    "n.std": 108000,
+    "n.hp": 252000
+   }
+  },
+  {
+   "name": "Not empty but could fetch more: rent 20,000 x 12 = 2,40,000, could fetch 30,000 x 12 = 3,60,000; annual value 3,60,000; less 30% 1,08,000 = 2,52,000",
+   "in": {
+    "rent": 20000,
+    "exp": 30000
+   },
+   "expect": {
+    "n.av": 360000,
+    "n.hp": 252000
+   }
+  },
+  {
+   "name": "Half share: rent 40,000 x 12 = 4,80,000 x 50% = 2,40,000; tax 10,000 x 50% = 5,000; net 2,35,000; 30% = 70,500; interest 3,00,000 x 50% = 1,50,000; 2,35,000 - 70,500 - 1,50,000 = 14,500",
+   "in": {
+    "rent": 40000,
+    "mtax": 10000,
+    "int": 300000,
+    "share": 50
+   },
+   "expect": {
+    "n.avShare": 240000,
+    "n.nav": 235000,
+    "n.std": 70500,
+    "n.hp": 14500
+   }
+  },
+  {
+   "name": "TDS, individual tenant: rent 60,000 x 12 = 7,20,000 at 2% = 14,400",
+   "in": {
+    "rent": 60000
+   },
+   "expect": {
+    "n.tds": 14400
+   }
+  },
+  {
+   "name": "TDS, company tenant: 7,20,000 at 10% = 72,000",
+   "in": {
+    "rent": 60000,
+    "tenant": "co"
+   },
+   "expect": {
+    "n.tds": 72000
+   }
+  },
+  {
+   "name": "TDS: exactly 50,000 a month is not more than the limit, so none",
+   "in": {
+    "rent": 50000
+   },
+   "expect": {
+    "n.tds": 0
+   }
+  },
+  {
+   "name": "Pre-construction interest: rent 25,000 x 12 = 3,00,000; 30% = 90,000; interest 1,00,000; pre-completion 5,00,000 / 5 = 1,00,000; 3,00,000 - 90,000 - 1,00,000 - 1,00,000 = 10,000",
+   "in": {
+    "rent": 25000,
+    "int": 100000,
+    "pre": 500000,
+    "prey": "3"
+   },
+   "expect": {
+    "n.pre5": 100000,
+    "n.hp": 10000
+   }
+  },
+  {
+   "name": "Loss brought forward 1,00,000 against 3,60,000 - 1,08,000 = 2,52,000 leaves 1,52,000",
+   "in": {
+    "rent": 30000,
+    "bf": 100000
+   },
+   "expect": {
+    "n.hp": 152000,
+    "n.bfLeft": 0
+   }
+  },
+  {
+   "name": "Loss brought forward 3,00,000 against 2,52,000 uses 2,52,000, leaves 48,000, income nil",
+   "in": {
+    "rent": 30000,
+    "bf": 300000
+   },
+   "expect": {
+    "n.hp": 0,
+    "n.bfLeft": 48000
+   }
+  },
+  {
+   "name": "Unrealised rent 60,000 left out: 3,60,000 - 60,000 = 3,00,000; 30% = 90,000; income 2,10,000",
+   "in": {
+    "rent": 30000,
+    "unreal": 60000
+   },
+   "expect": {
+    "n.av": 300000,
+    "n.hp": 210000
+   }
+  },
+  {
+   "name": "Share over 100% is rejected",
+   "in": {
+    "rent": 30000,
+    "share": 120
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Unrecovered rent above the rent is rejected",
+   "in": {
+    "rent": 10000,
+    "unreal": 500000
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Property tax above the annual value cannot make it negative: rent 10,000 x 12 = 1,20,000, tax 1,50,000 gives net 0",
+   "in": {
+    "rent": 10000,
+    "mtax": 150000
+   },
+   "expect": {
+    "n.nav": 0,
+    "n.hp": 0
+   }
+  }
+ ]
+}

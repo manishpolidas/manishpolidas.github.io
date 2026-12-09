@@ -24,6 +24,10 @@ def _w(inner):
     return f'<div class="rent-w">{inner}</div>'
 
 
+def _rules(ui, rows):
+    return ui.bullets([f"<b>{a}.</b> {b}" for a, b in rows])
+
+
 def tools(ui):
     return [_let(ui), _multi(ui)]
 
@@ -58,7 +62,7 @@ def _let(ui):
     example_tbl = ui.table(["Step", "Amount"], [
         ["Rent: ₹30,000 × 12 months", "₹3,60,000"], ["Less property tax paid", "−₹20,000"], ["Net annual value", "₹3,40,000"],
         ["Less 30%", "−₹1,02,000"], ["Less loan interest", "−₹2,00,000"], ["Income from house property", "₹38,000"]])
-    rules = ui.table(["Rule", "What it says"], [
+    rules = _rules(ui, [
         ["Annual value", "The higher of what the home could fetch and the rent you get or are owed (section 21(1))"],
         ["Vacancy", "Let but empty for part of the year, and the rent is lower than it could fetch: the annual value is the rent you got (21(2))"],
         ["Property tax", "Taken off the annual value if you paid it in the year (21(3))"],
@@ -161,7 +165,7 @@ def _multi(ui):
                 ("Try every choice", "Up to two homes at nil value, in each regime. The rest are taxed on the higher of the rent it could fetch and the rent received, less property tax, 30% and interest."),
                 ("Cap the interest", "On self-occupied homes the old regime allows ₹2 lakh of interest in all, or ₹30,000 for a home with a loan for repairs or finished late. The new regime allows none."),
                 ("Compare the tax", "Through the tax engine, with your other income, in both regimes.")])),
-            ("The rules", ui.table(["Rule", "What it says"], [
+            ("The rules", _rules(ui, [
                 ["Two homes", "At most two homes you specify get a nil annual value (section 21(6) and (7))"],
                 ["Not for let homes", "Not if the home is let at any time in the year, or gives you another benefit"],
                 ["Other homes", "Deemed let out: the annual value is what it could fetch"],

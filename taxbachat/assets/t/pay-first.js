@@ -1,0 +1,85 @@
+/* First job tax calculator: the month you joined to salary earned this tax year, tax, TDS, and whether to file a return. */
+(function () {
+  var T = TB.T, P = TB.pay, M = T.money;
+
+  TB.tool({
+    calc: function (v) {
+      if (!v.ctc) return { empty: true, emptySub: "Enter your yearly CTC from the offer letter." };
+      var o = P.opts(v);
+      o.basic = 0;
+      var s = P.run(o);
+      if (s.err) return { empty: true, emptySub: s.err };
+      var m0 = +v.month || 0, months = 12 - m0, f = months / 12;
+      var rg = v.regime === "old" ? "old" : "new", nm = rg === "new" ? "new regime" : "old regime";
+      var earned = Math.round(s.gross * f), join = v.join || 0, other = v.other || 0;
+      var pf = Math.round(s.eePf * f), pt = Math.round(s.pt.annual * f);
+      var hraEx = P.hra(s.basic * f, s.hra * f, (v.rent || 0) * f, v.city === "metro");
+
+      function tax(k) {
+        var d = k === "old" ? Math.min(150000, pf + (v.other80c || 0)) + pt + (v.dedOther || 0) : 0;
+        return TB.tax.compute({ regime: k, salary: Math.max(0, earned + join - (k === "old" ? hraEx : 0)), other: other, dedOld: d });
+      }
+      var tN = tax("new"), tO = tax("old"), t = rg === "new" ? tN : tO, q = rg === "new" ? tO : tN;
+      // The return is compulsory when income before Chapter VI-A deductions is above the basic exemption.
+      var before = function (k) { var x = k === "new" ? tN : tO; return Math.max(0, x.ti + (k === "old" ? x.ded : 0)); };
+      var limit = rg === "new" ? 4e5 : 2.5e5, must = before(rg) > limit;
+      var tdsM = t.total / months;
+      var joined = P.MONTHS[m0] + (m0 < 9 ? " 2026" : " 2027");
+
+      var verdict = t.total ? "You owe about <em>" + M(t.total) + "</em> in tax this year" : "You owe <em>no tax</em> this year";
+      var sub = "You work " + months + " month" + (months > 1 ? "s" : "") + " of tax year 2026-27, from " + joined + ", and earn " + M(earned + join) + " in that time. " +
+        (t.total ? "Your employer should cut about " + M(tdsM) + " a month." : "Your employer should cut no tax from your salary.");
+
+      var hint = must ?
+        "<b>File a return.</b> Your income before deductions, " + M(before(rg)) + ", is above the " + M(limit) + " the " + nm + " lets you earn tax-free, so filing is compulsory, even if you owe nothing. The deadline is 31 July 2027." :
+        "<b>File anyway.</b> Your income, " + M(before(rg)) + ", is under the " + M(limit) + " limit, so the law does not force you. File a return all the same if TDS was cut (to get it back), and because an ITR is the proof of income that visa officers and banks ask for.";
+      if (!must && tN.total === 0 && tO.total === 0) hint += " With no tax due, any TDS on your payslips comes back as a refund.";
+      if (q.total < t.total) hint += " <b>The " + (rg === "new" ? "old" : "new") + " regime</b> would leave you " + M(t.total - q.total) + " better off here.";
+      if (!v.state) hint += " Choose your state so professional tax is counted.";
+
+      var rows = [
+        ["Months you work this tax year", months + " of 12"],
+        ["Salary earned this year", earned],
+        join ? ["Joining bonus", join] : null,
+        other ? ["Other income", other] : null,
+        ["Standard deduction", -t.std],
+        rg === "old" && hraEx ? ["HRA exemption", -hraEx] : null,
+        rg === "old" && t.ded ? ["Deductions: PF, professional tax and others", -t.ded] : null,
+        ["Taxable income", t.ti],
+        ["Tax, " + nm + ", with cess", t.total],
+        ["Tax, " + (rg === "new" ? "old" : "new") + " regime", q.total],
+        ["TDS your employer should cut a month", tdsM],
+        ["In your bank a month, after PF, professional tax and TDS", (s.gross - s.eePf - s.pt.annual) / 12 - tdsM]
+      ];
+      var cmp = [{ label: "New regime", value: tN.total, win: tN.total < tO.total, rows: [["Taxable income", tN.ti]] }, { label: "Old regime", value: tO.total, win: tO.total < tN.total, rows: [["Taxable income", tO.ti]] }];
+
+      var work = [
+        ["Fixed pay for a full year", "CTC " + M(s.ctc) + " less employer PF " + M(s.inPf) + " and gratuity " + M(s.inGr), s.gross],
+        ["Salary earned this year", months + " ÷ 12 of the year, as you join in " + joined, earned]
+      ];
+      if (join) work.push(["Add the joining bonus", "Taxed as salary in the year you get it", join]);
+      (t.lines || []).forEach(function (l) { if (!/^Salary$/.test(l[0])) work.push([l[0], "", l[1]]); });
+      work.push(["TDS a month", "Your employer spreads the year’s tax over the " + months + " month" + (months > 1 ? "s" : "") + " you are employed", tdsM]);
+
+      var list = '<h3>Your starter checklist</h3><ul class="bullets">' + [
+        "<b>PAN.</b> Your employer needs it for TDS. Without one, TDS is cut at a much higher rate. Link it to Aadhaar.",
+        "<b>UAN and PF.</b> Your employer creates your Universal Account Number. Activate it and keep it for life: your PF moves with you from job to job.",
+        "<b>Choose your regime.</b> The new regime is the default. If your savings, rent and loans add up to a lot, tell payroll you want the old one, with your investment declaration (Form 124).",
+        "<b>Bank account.</b> Give payroll the account you want to be paid in and keep it active.",
+        "<b>Form 130.</b> After the year ends, your employer gives you Form 130 (earlier Form 16), the certificate of salary and TDS. Check it against the AIS in the e-filing portal.",
+        "<b>File your return</b> by 31 July 2027, even if you owe nothing."
+      ].map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>";
+
+      return {
+        verdict: verdict, sub: sub, cmp: cmp,
+        rows: rows, hint: hint, html: list, work: work,
+        notes: ["The sum assumes you earn only this salary, a CTC with employer PF and gratuity inside, and that you stay employed to 31 March 2027.",
+          "TDS is an estimate: your employer works it on the pay you will earn in the year, and the standard deduction and rebate apply in full even in a part year."],
+        n: { months: months, earned: earned, taxNew: tN.total, taxOld: tO.total, ti: t.ti, tdsMonth: Math.round(tdsM * 100) / 100, must: must ? 1 : 0,
+          pf: pf, pt: pt, std: t.std, hraEx: hraEx, before: Math.round(before(rg)), inhandMonth: Math.round(((s.gross - s.eePf - s.pt.annual) / 12 - tdsM) * 100) / 100 },
+        share: "My first job: tax this year " + M(t.total) + (must ? ", and I need to file a return." : ", return optional but worth filing."),
+        csv: [["Item", "Amount"]].concat(rows.filter(Boolean).map(function (r) { return [r[0], typeof r[1] === "number" ? Math.round(r[1]) : r[1]]; }))
+      };
+    }
+  });
+})();

@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 61,
+ "count": 70,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -61,6 +61,32 @@
     "prem": "15000"
    },
    "empty": "Start with your salary. The more you fill in, the more breaks we can check."
+  },
+  {
+   "slug": "in-hand-salary-calculator",
+   "name": "In-hand salary calculator",
+   "group": "salary",
+   "blurb": "Your yearly CTC turned into monthly take-home: PF, gratuity, professional tax and income tax taken off, in both regimes.",
+   "url": "https://manishpolidas.github.io/taxbachat/in-hand-salary-calculator/",
+   "keywords": [
+    "take home",
+    "net salary",
+    "ctc to in hand",
+    "ctc",
+    "salary after tax",
+    "pf",
+    "gratuity",
+    "professional tax",
+    "tds",
+    "monthly salary",
+    "payslip"
+   ],
+   "example": {
+    "ctc": "1200000",
+    "state": "KA",
+    "regime": "new"
+   },
+   "empty": "Enter your yearly CTC to see your monthly take-home."
   },
   {
    "slug": "income-tax-calculator",
@@ -237,6 +263,29 @@
    "empty": "Enter what you will deposit each year."
   },
   {
+   "slug": "salary-structure-optimiser",
+   "name": "Salary structure optimiser",
+   "group": "salary",
+   "blurb": "From your CTC, a pay structure to ask HR for: basic, HRA, employer NPS, meal cards and more, with tax before and after.",
+   "url": "https://manishpolidas.github.io/taxbachat/salary-structure-optimiser/",
+   "keywords": [
+    "ctc",
+    "salary breakup",
+    "pay structure",
+    "negotiate",
+    "employer nps",
+    "meal card",
+    "flexi",
+    "take-home"
+   ],
+   "example": {
+    "ctc": "3000000",
+    "regime": "new",
+    "city": "metro"
+   },
+   "empty": "Enter your numbers to see the result."
+  },
+  {
    "slug": "capital-gains-statement-analyser",
    "name": "Capital gains statement analyser",
    "group": "invest",
@@ -322,6 +371,30 @@
     "age": "30"
    },
    "empty": "Enter your basic pay and age."
+  },
+  {
+   "slug": "bonus-tax-calculator",
+   "name": "Bonus tax calculator",
+   "group": "salary",
+   "blurb": "Tax on a bonus, what you keep, the TDS your bonus month will show and what an employer NPS contribution saves.",
+   "url": "https://manishpolidas.github.io/taxbachat/bonus-tax-calculator/",
+   "keywords": [
+    "bonus",
+    "variable pay",
+    "incentive",
+    "performance bonus",
+    "diwali bonus",
+    "tds on bonus",
+    "bonus month",
+    "retention bonus",
+    "joining bonus"
+   ],
+   "example": {
+    "salary": "1500000",
+    "bonus": "200000",
+    "regime": "new"
+   },
+   "empty": "Enter your salary and your bonus to see what you keep."
   },
   {
    "slug": "nps-calculator",
@@ -489,6 +562,61 @@
    "empty": "Enter your child’s age and what you will put in each year."
   },
   {
+   "slug": "salary-hike-calculator",
+   "name": "Salary hike calculator",
+   "group": "salary",
+   "blurb": "What a raise really adds to your monthly take-home after PF, professional tax and income tax, and whether it crosses the ₹12 lakh line.",
+   "url": "https://manishpolidas.github.io/taxbachat/salary-hike-calculator/",
+   "keywords": [
+    "hike",
+    "raise",
+    "increment",
+    "appraisal",
+    "salary increase",
+    "pay rise",
+    "ctc hike",
+    "revised ctc",
+    "new ctc"
+   ],
+   "example": {
+    "ctc": "1300000",
+    "mode": "ctc",
+    "newCtc": "1400000",
+    "state": "DL",
+    "regime": "new"
+   },
+   "empty": "Enter your CTC and the hike to see what you keep."
+  },
+  {
+   "slug": "compare-job-offers",
+   "name": "Compare job offers",
+   "group": "salary",
+   "blurb": "Two or three offers side by side: take-home a month and a year after tax, with variable pay, joining bonus, stock and benefits, first year and later years.",
+   "url": "https://manishpolidas.github.io/taxbachat/compare-job-offers/",
+   "keywords": [
+    "job offer",
+    "compare offers",
+    "offer letter",
+    "joining bonus",
+    "clawback",
+    "stock",
+    "rsu",
+    "variable pay",
+    "ctc",
+    "which job"
+   ],
+   "example": {
+    "name_1": "Company A",
+    "fixed_1": "3000000",
+    "name_2": "Company B",
+    "fixed_2": "2500000",
+    "vr_2": "500000",
+    "stock_2": "500000",
+    "regime": "new"
+   },
+   "empty": "Enter the fixed pay of two offers to compare them."
+  },
+  {
    "slug": "car-loan-tax-calculator",
    "name": "Car loan tax calculator",
    "group": "money",
@@ -518,6 +646,31 @@
     "inc": "2000000"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "first-job-tax-calculator",
+   "name": "First job tax calculator",
+   "group": "salary",
+   "blurb": "Joined this year? See the salary you earn in tax year 2026-27, the tax (often nil), the TDS your employer should cut and whether to file a return.",
+   "url": "https://manishpolidas.github.io/taxbachat/first-job-tax-calculator/",
+   "keywords": [
+    "first job",
+    "fresher",
+    "new joinee",
+    "joined this year",
+    "part year salary",
+    "campus",
+    "graduate",
+    "do i need to file itr",
+    "form 16"
+   ],
+   "example": {
+    "ctc": "600000",
+    "month": "3",
+    "state": "DL",
+    "regime": "new"
+   },
+   "empty": "Enter your CTC and the month you joined."
   },
   {
    "slug": "ev-tax-benefit-calculator",
@@ -662,6 +815,29 @@
     "ftax_1": "50000"
    },
    "empty": "Add your foreign income and the tax paid on it to see your credit."
+  },
+  {
+   "slug": "marginal-relief-calculator",
+   "name": "Marginal relief calculator",
+   "group": "tax",
+   "blurb": "Just over ₹12 lakh, or over ₹50 lakh, ₹1 crore or ₹2 crore? See the tax without relief, the relief and what you pay.",
+   "url": "https://manishpolidas.github.io/taxbachat/marginal-relief-calculator/",
+   "keywords": [
+    "marginal relief",
+    "87a",
+    "12 lakh",
+    "12.7 lakh",
+    "surcharge relief",
+    "rebate cliff",
+    "50 lakh",
+    "1 crore"
+   ],
+   "example": {
+    "inc": "1210000",
+    "kind": "ti",
+    "regime": "new"
+   },
+   "empty": "Enter your numbers to see the result."
   },
   {
    "slug": "property-capital-gains-calculator",
@@ -1198,6 +1374,30 @@
    "empty": "Enter the sale price to see the TDS."
   },
   {
+   "slug": "two-employers-tax-calculator",
+   "name": "Two employers tax calculator",
+   "group": "salary",
+   "blurb": "Changed jobs this year? See your real tax on both salaries, the TDS that fell short and how to close the gap.",
+   "url": "https://manishpolidas.github.io/taxbachat/two-employers-tax-calculator/",
+   "keywords": [
+    "changed job",
+    "two employers",
+    "form 122",
+    "form 12b",
+    "tds shortfall",
+    "double standard deduction",
+    "job change"
+   ],
+   "example": {
+    "sal1": "800000",
+    "tds1": "0",
+    "sal2": "800000",
+    "tds2": "0",
+    "regime": "new"
+   },
+   "empty": "Enter your numbers to see the result."
+  },
+  {
    "slug": "leave-encashment-calculator",
    "name": "Leave encashment calculator",
    "group": "salary",
@@ -1446,6 +1646,36 @@
     "salary": "1500000",
     "hrax": "300000",
     "dedx": "75000"
+   },
+   "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "payslip-checker",
+   "name": "Payslip checker",
+   "group": "salary",
+   "blurb": "Enter one month’s payslip to check PF, professional tax, TDS, HRA and net pay, with what to do about each flag.",
+   "url": "https://manishpolidas.github.io/taxbachat/payslip-checker/",
+   "keywords": [
+    "payslip",
+    "salary slip",
+    "pf 12%",
+    "wage ceiling 25000",
+    "professional tax",
+    "tds check",
+    "net pay",
+    "hr"
+   ],
+   "example": {
+    "month": "2026-11",
+    "basic": "50000",
+    "hra": "20000",
+    "special": "30000",
+    "pf": "3000",
+    "pt": "200",
+    "tds": "9000",
+    "net": "87800",
+    "regime": "new",
+    "state": "MH"
    },
    "empty": "Enter your numbers to see the result."
   },

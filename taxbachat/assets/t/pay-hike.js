@@ -1,0 +1,82 @@
+/* Salary hike calculator: what a raise adds to take-home after PF, professional tax and income tax, in both regimes,
+   and whether it crosses the Rs 12 lakh rebate line. The sums are in pay-core.js. */
+(function () {
+  var T = TB.T, P = TB.pay, M = T.money;
+
+  TB.tool({
+    calc: function (v) {
+      if (!v.ctc) return { empty: true, emptySub: "Enter your current yearly CTC." };
+      var byCtc = v.mode === "ctc";
+      var newC = byCtc ? v.newCtc : Math.round(v.ctc * (1 + (v.pct || 0) / 100));
+      if (byCtc && !v.newCtc) return { empty: true, emptySub: "Enter the new CTC you have been offered." };
+      if (!byCtc && !v.pct) return { empty: true, emptySub: "Enter the hike as a percentage, or switch to ‘New CTC’." };
+      if (newC === v.ctc) return { empty: true, emptySub: "The new CTC is the same as your current one, so nothing changes." };
+      var o = P.opts(v), o2 = P.opts(v);
+      o.basic = 0; o2.basic = 0; o2.ctc = newC;
+      var a = P.run(o), b = P.run(o2);
+      if (a.err) return { empty: true, emptySub: "Current CTC: " + a.err };
+      if (b.err) return { empty: true, emptySub: "New CTC: " + b.err };
+      var rg = v.regime === "old" ? "old" : "new", nm = rg === "new" ? "new regime" : "old regime";
+      var A = a.rg[rg], B = b.rg[rg], up = newC > v.ctc, word = up ? "extra" : "less";
+      var dCtc = newC - v.ctc, dGross = b.gross - a.gross;
+      var dMonth = B.monthly - A.monthly, dYear = B.yearly - A.yearly, dTax = B.taxAll - A.taxAll;
+      var dPf = b.eePf - a.eePf, dPt = b.pt.annual - a.pt.annual;
+      var eff = dGross ? dTax / dGross : 0, keep = dCtc ? dYear / dCtc : 0;
+      var hikePct = (newC / v.ctc - 1);
+
+      var hint = "", ti0 = A.ti, ti1 = B.ti;
+      if (rg === "new") {
+        if (ti0 <= 12e5 && ti1 <= 12e5) hint = "<b>Still under the ₹12 lakh line.</b> Taxable income stays at or below ₹12 lakh (" + T.lakh(ti1) + " after the " + (up ? "hike" : "change") + "), so the rebate keeps your tax at nil.";
+        else if (ti0 <= 12e5 && ti1 > 12e5) hint = "<b>This crosses the ₹12 lakh line.</b> Your taxable income goes from " + T.lakh(ti0) + " to " + T.lakh(ti1) + ". Above ₹12 lakh the rebate fades out through marginal relief: your tax is capped at the income above the line" + (B.fixed.rebate && ti1 < 12.8e5 ? ", so almost all of the part over ₹12 lakh goes in tax for now" : "") + ".";
+        else if (ti0 > 12e5 && A.fixed.rebate && ti0 < 12.8e5) hint = "<b>You are in the marginal relief stretch</b> just above ₹12 lakh, where most of each extra rupee goes in tax. The effect fades out by about ₹12.7 lakh of taxable income.";
+        else if (ti0 > 12e5 && ti1 <= 12e5) hint = "<b>This takes you under the ₹12 lakh line.</b> Your taxable income falls from " + T.lakh(ti0) + " to " + T.lakh(ti1) + ", so the rebate brings the tax to nil.";
+      }
+      if (!hint && dTax > 0) hint = "<b>Tax on the " + word + " pay.</b> Taxable income goes from " + T.lakh(ti0) + " to " + T.lakh(ti1) + ". The extra pay is taxed at " + T.pct(eff, 1) + " on average.";
+      if (b.pt.annual !== a.pt.annual && b.pt.kind === "slab") hint += " Professional tax also moves, from " + M(a.pt.annual) + " to " + M(b.pt.annual) + " a year.";
+      if (a.pt.kind === "ask") hint += " <b>Choose your state</b> for professional tax; it is left out for now.";
+
+      var cmp = ["new", "old"].map(function (k) {
+        var x = a.rg[k], y = b.rg[k], dm = y.monthly - x.monthly, o2 = k === "new" ? "old" : "new";
+        return { label: (k === "new" ? "New regime" : "Old regime"), value: dm, win: dm > b.rg[o2].monthly - a.rg[o2].monthly + 0.5,
+          rows: [["Tax a year", M(x.taxAll) + " to " + M(y.taxAll)], ["In hand a month", M(x.monthly) + " to " + M(y.monthly)]] };
+      });
+
+      var rows = [
+        ["CTC", v.ctc, newC, dCtc],
+        ["Fixed pay you receive", a.gross, b.gross, dGross],
+        ["Your PF", -a.eePf, -b.eePf, -dPf],
+        ["Professional tax", -a.pt.annual, -b.pt.annual, -dPt],
+        ["Income tax, " + nm, -A.taxAll, -B.taxAll, -dTax],
+        { cls: "hi", cells: ["In hand a year", A.yearly, B.yearly, dYear] },
+        { cls: "hi", cells: ["In hand a month", A.monthly, B.monthly, dMonth] }
+      ];
+      var work = [
+        ["The change in CTC", T.pct(hikePct, 1) + (up ? " hike" : " cut") + ": " + M(v.ctc) + " to " + M(newC), dCtc],
+        ["Fixed pay you receive", "CTC less employer PF, gratuity at 4.81% of basic; basic is " + T.pct((o.basicPct > 0 ? o.basicPct : 50) / 100) + " of CTC", dGross],
+        ["Your PF changes by", T.pct(P.PF) + " of basic pay" + (v.pf === "cap" ? " up to the wage ceiling" : ""), -dPf]
+      ];
+      if (dPt) work.push(["Professional tax changes by", a.pt.name, -dPt]);
+      work.push(["Tax before the change", "Taxable income " + M(ti0), A.taxAll], ["Tax after the change", "Taxable income " + M(ti1), B.taxAll],
+        ["Tax on the " + word + " pay", "The difference", dTax],
+        ["Take-home " + word + " each year", "Extra pay less PF, professional tax and tax", dYear],
+        ["Take-home " + word + " each month", "A twelfth of that, on fixed pay (tax spread evenly)", dMonth]);
+
+      return {
+        verdict: (up ? "You take home <em>" + M(dMonth) + "</em> more a month" : "You take home <em>" + M(-dMonth) + "</em> less a month"),
+        sub: "A " + T.pct(Math.abs(hikePct), 1) + (up ? " hike" : " cut") + " from " + T.lakh(v.ctc) + " to " + T.lakh(newC) + " CTC leaves you " + M(Math.abs(dYear)) + " " + (up ? "better" : "worse") + " off a year in the " + nm +
+          ": about ₹" + Math.round(keep * 100) + " of every ₹100 of " + (up ? "hike" : "cut") + " in CTC reaches your bank account.",
+        cmp: cmp,
+        table: { head: ["A year", "Now", "After", "Change"], rows: rows },
+        rows: [["Tax on the " + word + " pay", dTax], ["Tax as a share of the " + word + " pay", T.pct(eff, 1)], ["Taken by PF and professional tax", dPf + dPt]],
+        hint: hint, work: work,
+        notes: ["The hike is assumed to be all fixed pay, with basic pay, HRA share and PF treated the same before and after. Variable pay is left out. Tax is spread evenly over twelve months.",
+          "Part of the hike goes to your employer’s PF and gratuity, which are in your CTC but not in your pay."],
+        n: { newCtc: newC, dCtc: dCtc, dGross: dGross, dMonth: Math.round(dMonth * 100) / 100, dYear: Math.round(dYear), dTax: dTax, taxBefore: A.taxAll, taxAfter: B.taxAll,
+          eff: Math.round(eff * 10000) / 10000, keep: Math.round(keep * 1000) / 1000, ti0: ti0, ti1: ti1, dPf: dPf,
+          dMonthNew: Math.round((b.rg["new"].monthly - a.rg["new"].monthly) * 100) / 100, dMonthOld: Math.round((b.rg.old.monthly - a.rg.old.monthly) * 100) / 100 },
+        share: "A " + T.pct(Math.abs(hikePct), 1) + " hike adds about " + M(dMonth) + " a month to my take-home.",
+        csv: [["", "Now", "After", "Change"]].concat(rows.map(function (r) { var c = r.cells || r; return c.map(function (x) { return typeof x === "number" ? Math.round(x) : x; }); }))
+      };
+    }
+  });
+})();

@@ -266,7 +266,11 @@ Each runs in the browser; nothing you type leaves it.
 - [Intraday trading tax calculator](https://manishpolidas.github.io/taxbachat/intraday-tax-calculator/): Tax on intraday share profits at your slab rate, what a loss can offset, your turnover, the tax audit test and advance tax.
 - [Parents tax planner](https://manishpolidas.github.io/taxbachat/parents-tax-planner/): Ways to cut tax by supporting your parents: 80D, 80DDB, 80DD and investing in their names, with your family’s total saving.
 - [F&O tax calculator](https://manishpolidas.github.io/taxbachat/fo-tax-calculator/): Tax on futures and options profit, what a loss saves and carries forward, your turnover, the tax audit test and advance tax.
+- [Crypto tax calculator](https://manishpolidas.github.io/taxbachat/crypto-tax-calculator/): 30% on every crypto gain with no deduction but the cost, no set-off of losses, the 1% TDS as a credit, and staking and gifts.
 - [Tax by year comparison](https://manishpolidas.github.io/taxbachat/tax-by-year-comparison/): The same salary taxed in 2023-24, 2024-25, 2025-26 and 2026-27, in both regimes, and why it changed.
+- [ESOP tax calculator](https://manishpolidas.github.io/taxbachat/esop-tax-calculator/): Tax when you exercise stock options (salary at slab rates), when an eligible startup lets you wait, and when you sell.
+- [RSU tax calculator](https://manishpolidas.github.io/taxbachat/rsu-tax-calculator/): Tax on each RSU vest at your slab rate, a calendar of vests and expected tax, the sale, and credit for US tax on dividends.
+- [Foreign shares tax calculator](https://manishpolidas.github.io/taxbachat/foreign-shares-tax-calculator/): Tax on US shares and ETFs bought under the Liberalised Remittance Scheme: long-term after 24 months at 12.5%, dividend credit, TCS, Schedule FA.
 
 ## Other pages
 

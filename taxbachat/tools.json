@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 83,
+ "count": 87,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -2273,6 +2273,36 @@
    "empty": "Enter your F&O profit and loss to see the tax."
   },
   {
+   "slug": "crypto-tax-calculator",
+   "name": "Crypto tax calculator",
+   "group": "invest",
+   "blurb": "30% on every crypto gain with no deduction but the cost, no set-off of losses, the 1% TDS as a credit, and staking and gifts.",
+   "url": "https://manishpolidas.github.io/taxbachat/crypto-tax-calculator/",
+   "keywords": [
+    "crypto",
+    "bitcoin",
+    "vda",
+    "virtual digital asset",
+    "nft",
+    "194s",
+    "115bbh",
+    "staking",
+    "airdrop",
+    "mining",
+    "schedule vda",
+    "ethereum",
+    "usdt"
+   ],
+   "example": {
+    "buy_1": "100000",
+    "sell_1": "150000",
+    "buy_2": "200000",
+    "sell_2": "150000",
+    "salary": "1500000"
+   },
+   "empty": "Add your crypto sales to see the tax."
+  },
+  {
    "slug": "tax-by-year-comparison",
    "name": "Tax by year comparison",
    "group": "tax",
@@ -2293,6 +2323,105 @@
     "age": "30"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "esop-tax-calculator",
+   "name": "ESOP tax calculator",
+   "group": "invest",
+   "blurb": "Tax when you exercise stock options (salary at slab rates), when an eligible startup lets you wait, and when you sell.",
+   "url": "https://manishpolidas.github.io/taxbachat/esop-tax-calculator/",
+   "keywords": [
+    "esop",
+    "stock options",
+    "perquisite",
+    "exercise",
+    "80-iac",
+    "startup",
+    "192(1c)",
+    "esop deferral",
+    "esop capital gains"
+   ],
+   "example": {
+    "shares": "1000",
+    "exp": "100",
+    "fmv": "500",
+    "exd": "2026-06-01",
+    "list": "un",
+    "salary": "2000000",
+    "sp": "800",
+    "sd": "2027-08-01"
+   },
+   "empty": "Enter your exercise to see the tax."
+  },
+  {
+   "slug": "rsu-tax-calculator",
+   "name": "RSU tax calculator",
+   "group": "invest",
+   "blurb": "Tax on each RSU vest at your slab rate, a calendar of vests and expected tax, the sale, and credit for US tax on dividends.",
+   "url": "https://manishpolidas.github.io/taxbachat/rsu-tax-calculator/",
+   "keywords": [
+    "rsu",
+    "restricted stock",
+    "vest",
+    "foreign shares",
+    "perquisite",
+    "schedule fa",
+    "form 67",
+    "form 44",
+    "ttbr",
+    "google",
+    "amazon",
+    "microsoft"
+   ],
+   "example": {
+    "rate": "85",
+    "asof": "2026-12-09",
+    "vd_1": "2026-08-15",
+    "vs_1": "100",
+    "vp_1": "200",
+    "vw_1": "35",
+    "vd_2": "2027-02-15",
+    "vs_2": "100",
+    "vp_2": "210",
+    "salary": "3000000"
+   },
+   "empty": "Add your vests to see the tax."
+  },
+  {
+   "slug": "foreign-shares-tax-calculator",
+   "name": "Foreign shares tax calculator",
+   "group": "invest",
+   "blurb": "Tax on US shares and ETFs bought under the Liberalised Remittance Scheme: long-term after 24 months at 12.5%, dividend credit, TCS, Schedule FA.",
+   "url": "https://manishpolidas.github.io/taxbachat/foreign-shares-tax-calculator/",
+   "keywords": [
+    "foreign shares",
+    "us stocks",
+    "lrs",
+    "etf",
+    "nasdaq",
+    "vested",
+    "indmoney",
+    "schedule fa",
+    "tcs",
+    "dividend",
+    "estate tax",
+    "206c"
+   ],
+   "example": {
+    "n": "10",
+    "bp": "150",
+    "bd": "2024-01-10",
+    "br": "83",
+    "sp": "300",
+    "sd": "2026-09-10",
+    "sr": "88",
+    "salary": "2000000",
+    "dv": "100",
+    "dt": "25",
+    "lrs": "1500000",
+    "purpose": "inv"
+   },
+   "empty": "Enter the shares you sold, your dividends or money you sent abroad."
   }
  ]
 }

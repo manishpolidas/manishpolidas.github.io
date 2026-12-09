@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 106,
+ "count": 110,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -1948,6 +1948,38 @@
    "empty": "Enter your numbers to see the result."
   },
   {
+   "slug": "gst-itc-calculator",
+   "name": "GST input tax credit and cash to pay calculator",
+   "group": "business",
+   "blurb": "For one month: output tax, credit from GSTR-2B, blocked credit, reversals, the set-off order and the cash left to pay under each head.",
+   "url": "https://manishpolidas.github.io/taxbachat/gst-itc-calculator/",
+   "keywords": [
+    "itc",
+    "input tax credit",
+    "gstr-3b",
+    "set off",
+    "17(5)",
+    "blocked credit",
+    "rule 42",
+    "rule 43",
+    "180 days",
+    "gstr-2b",
+    "cash ledger"
+   ],
+   "example": {
+    "val_1": "1000000",
+    "rate_1": "18",
+    "typ_1": "intra",
+    "i2b": "20000",
+    "c2b": "30000",
+    "s2b": "30000",
+    "cat_1": "food",
+    "amt_1": "6000",
+    "bt_1": "cs"
+   },
+   "empty": "Enter your sales for the month and the credit in your GSTR-2B."
+  },
+  {
    "slug": "gratuity-calculator",
    "name": "Gratuity calculator",
    "group": "salary",
@@ -2365,6 +2397,34 @@
    "empty": "Enter your salary and the arrears for each earlier year."
   },
   {
+   "slug": "gst-due-dates",
+   "name": "GST due dates 2026-27",
+   "group": "business",
+   "blurb": "Your GST return calendar for tax year 2026-27 by taxpayer type and state, the next due date, late fees and a calendar file.",
+   "url": "https://manishpolidas.github.io/taxbachat/gst-due-dates/",
+   "keywords": [
+    "gstr-1",
+    "gstr-3b",
+    "qrmp",
+    "iff",
+    "cmp-08",
+    "gstr-4",
+    "gstr-9",
+    "gstr-9c",
+    "itc-04",
+    "gstr-7",
+    "gstr-8",
+    "late fee",
+    "due date"
+   ],
+   "example": {
+    "kind": "reg",
+    "size": "small",
+    "asof": "2026-12-09"
+   },
+   "empty": "Pick your kind of taxpayer to see the calendar."
+  },
+  {
    "slug": "late-filing-fee-calculator",
    "name": "Late filing fee and interest calculator",
    "group": "filing",
@@ -2464,6 +2524,33 @@
     "k": "600000"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "e-invoice-e-way-bill-checker",
+   "name": "E-invoice and e-way bill checker",
+   "group": "business",
+   "blurb": "Do you need e-invoices (turnover above ₹5 crore), an e-way bill (consignment above ₹50,000) and how many days the bill stays valid.",
+   "url": "https://manishpolidas.github.io/taxbachat/e-invoice-e-way-bill-checker/",
+   "keywords": [
+    "e-invoice",
+    "irn",
+    "e-way bill",
+    "ewb",
+    "50000",
+    "5 crore",
+    "30 days",
+    "validity",
+    "200 km"
+   ],
+   "example": {
+    "aato": "60000000",
+    "cat": "none",
+    "sup": "b2b",
+    "val": "75000",
+    "mv": "inter",
+    "dist": "450"
+   },
+   "empty": "Enter your yearly turnover, or the value of the goods, to start."
   },
   {
    "slug": "employer-nps-calculator",
@@ -2655,6 +2742,29 @@
     "when": "2026-12-09"
    },
    "empty": "Enter the income you left out to see the cost."
+  },
+  {
+   "slug": "gst-export-checker",
+   "name": "GST export checker",
+   "group": "business",
+   "blurb": "Is your service an export under the IGST Act, LUT or IGST with a refund, the papers to keep, and a note on goods.",
+   "url": "https://manishpolidas.github.io/taxbachat/gst-export-checker/",
+   "keywords": [
+    "export of services",
+    "lut",
+    "rfd-11",
+    "zero rated",
+    "firc",
+    "freelancer",
+    "igst refund",
+    "foreign client"
+   ],
+   "example": {
+    "kind": "services",
+    "val": "500000",
+    "rate": "18"
+   },
+   "empty": "Tick the tests that apply to you."
   },
   {
    "slug": "kvp-calculator",

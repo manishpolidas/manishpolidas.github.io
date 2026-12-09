@@ -41,7 +41,7 @@ B = [
         newflag=True, changed="Bengaluru, Hyderabad, Pune and Ahmedabad now get the 50% limit, up from 40%.",
         steps=[
             ("Work out the three limits", "Salary here means basic pay plus dearness allowance that counts for retirement. The exemption is the least of: the HRA you received, rent paid minus 10% of that salary, and 50% of it in Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune or Ahmedabad (40% elsewhere)."),
-            ("Declare the rent to your employer", "Give HR your rent, the landlord's name and address, and the landlord's PAN if rent is over ₹1 lakh a year, so less TDS is cut through the year."),
+            ("Declare the rent to your employer", "In Form 124, which replaced Form 12BB, give HR your rent, the landlord's name and address, and the landlord's PAN if rent is over ₹1 lakh a year, so less TDS is cut through the year."),
             ("Submit rent receipts when asked", "Usually January to March. Pay by bank transfer or UPI so there is a record."),
             ("Missed it at work? Claim it in your return", "Choose the old regime in your ITR, filed by 31 July, and claim the exemption there; the extra TDS comes back as a refund."),
         ],
@@ -149,7 +149,7 @@ B = [
         steps=[
             ("Check your salary has LTA", "It has to be part of your pay, and the exemption can't be more than the LTA amount."),
             ("Travel within India on leave", "Economy air fare, AC first-class rail fare or bus fare by the shortest route counts. Hotels, food and sightseeing don't."),
-            ("Claim it with your employer", "Hand in tickets and boarding passes by your employer's cut-off, usually before the year's last payroll."),
+            ("Claim it with your employer", "Hand in tickets and boarding passes with Form 124, which replaced Form 12BB, by your employer's cut-off, usually before the year's last payroll."),
             ("Plan two trips between 2026 and 2029", "Two journeys count in each block of four calendar years. One unused journey can move into the first year of the next block."),
         ],
         need=["Tickets, boarding passes or travel invoices", "Leave records for the trip"],

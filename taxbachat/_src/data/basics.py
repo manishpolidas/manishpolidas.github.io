@@ -204,7 +204,7 @@ B = [
         slug="advance-tax",
         name="Pay advance tax by 15 December",
         short="Advance tax",
-        line="If you will owe more than ₹10,000 of tax for the year after TDS, pay it in instalments: 15% by 15 June, 45% by 15 September, 75% by 15 December and all of it by 15 March, to avoid interest of 1% a month.",
+        line="If you will owe ₹10,000 or more of tax for the year after TDS, pay it in instalments: 15% by 15 June, 45% by 15 September, 75% by 15 December and all of it by 15 March, to avoid interest of 1% a month.",
         topic="basics", kind="No penalty", by="Y", regime="both",
         upto=0, basis="", rate=0.312,
         dl="dec15", who=["biz", "inv", "landlord", "trader", "highearner"],

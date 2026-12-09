@@ -1,6 +1,6 @@
 # Pay advance tax by 15 December
 
-If you will owe more than ₹10,000 of tax for the year after TDS, pay it in instalments: 15% by 15 June, 45% by 15 September, 75% by 15 December and all of it by 15 March, to avoid interest of 1% a month.
+If you will owe ₹10,000 or more of tax for the year after TDS, pay it in instalments: 15% by 15 June, 45% by 15 September, 75% by 15 December and all of it by 15 March, to avoid interest of 1% a month.
 
 - Worth: Depends on your numbers.
 - Deadline: 15 December 2026, the third advance tax instalment.

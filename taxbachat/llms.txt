@@ -187,7 +187,10 @@
 
 Each runs in the browser; nothing you type leaves it.
 
+- [Income tax calculator](https://manishpolidas.github.io/taxbachat/income-tax-calculator/): Your tax in both regimes from every kind of income, which regime wins and why, and what’s left to pay.
+- [Advance tax calculator](https://manishpolidas.github.io/taxbachat/advance-tax-calculator/): What to pay by 15 June, September, December and March, what you’re short and the interest it costs.
 - [Capital gains statement analyser](https://manishpolidas.github.io/taxbachat/capital-gains-statement-analyser/): Open your broker’s or fund house’s CSV to see every sale’s gain, the tax, losses set off and the ITR schedules.
+- [Interest calculator: 234A, 234B and 234C](https://manishpolidas.github.io/taxbachat/interest-234-calculator/): The interest for filing late, paying under 90% as advance tax and short instalments, from your dates.
 - [Income tax slab calculator](https://manishpolidas.github.io/taxbachat/income-tax-slab-calculator/): Your tax slab by slab, with the rebate, surcharge and cess, in either regime and for the last four years.
 - [Sukanya Samriddhi calculator](https://manishpolidas.github.io/taxbachat/sukanya-samriddhi-calculator/): What your daughter gets at 21 from yearly deposits, year by year, with the 80C tax saving and a withdrawal at 18.
 - [SCSS calculator](https://manishpolidas.github.io/taxbachat/scss-calculator/): Quarterly income from the Senior Citizens’ Savings Scheme before and after tax, with TDS, 80C, 80TTB and early closure.

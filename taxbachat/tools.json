@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 12,
+ "count": 15,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -31,6 +31,66 @@
    "keywords": [],
    "example": {},
    "empty": null
+  },
+  {
+   "slug": "income-tax-calculator",
+   "name": "Income tax calculator",
+   "group": "tax",
+   "blurb": "Your tax in both regimes from every kind of income, which regime wins and why, and what’s left to pay.",
+   "url": "https://manishpolidas.github.io/taxbachat/income-tax-calculator/",
+   "keywords": [
+    "income tax",
+    "tax calculator",
+    "old regime",
+    "new regime",
+    "salary",
+    "capital gains",
+    "refund",
+    "tax payable",
+    "80c",
+    "hra",
+    "house property",
+    "2026-27",
+    "itr"
+   ],
+   "example": {
+    "salary": "1800000",
+    "hraex": "120000",
+    "pt": "2500",
+    "home": "200000",
+    "fd": "40000",
+    "c80": "150000",
+    "d80": "25000",
+    "tds": "140000"
+   },
+   "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "advance-tax-calculator",
+   "name": "Advance tax calculator",
+   "group": "tax",
+   "blurb": "What to pay by 15 June, September, December and March, what you’re short and the interest it costs.",
+   "url": "https://manishpolidas.github.io/taxbachat/advance-tax-calculator/",
+   "keywords": [
+    "advance tax",
+    "234c",
+    "234b",
+    "instalment",
+    "15 december",
+    "15 march",
+    "self assessment",
+    "freelancer",
+    "capital gains",
+    "due date",
+    "425",
+    "408"
+   ],
+   "example": {
+    "tax": "250000",
+    "tds": "100000",
+    "p1": "22500"
+   },
+   "empty": "Enter your numbers to see the result."
   },
   {
    "slug": "capital-gains-statement-analyser",
@@ -64,6 +124,33 @@
     "salary": "1800000"
    },
    "empty": "Choose your file, or try the sample, to see your capital gains."
+  },
+  {
+   "slug": "interest-234-calculator",
+   "name": "Interest calculator: 234A, 234B and 234C",
+   "group": "tax",
+   "blurb": "The interest for filing late, paying under 90% as advance tax and short instalments, from your dates.",
+   "url": "https://manishpolidas.github.io/taxbachat/interest-234-calculator/",
+   "keywords": [
+    "234a",
+    "234b",
+    "234c",
+    "423",
+    "424",
+    "425",
+    "interest",
+    "late return",
+    "belated return",
+    "advance tax",
+    "self assessment tax",
+    "penalty"
+   ],
+   "example": {
+    "tax": "200000",
+    "tds": "50000",
+    "filed": "2027-10-15"
+   },
+   "empty": "Enter your numbers to see the result."
   },
   {
    "slug": "income-tax-slab-calculator",

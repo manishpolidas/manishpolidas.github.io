@@ -1,0 +1,19 @@
+{
+  "page": "notice-explainer/",
+  "fn": "notice-explainer",
+  "cases": [
+    {"name": "Section 143(2) finds the scrutiny notice (index 6 in the catalogue)", "in": {"q": "143(2)"}, "expect": {"n.matched": 6, "verdict": "~Scrutiny notice under 143(2)"}},
+    {"name": "139(9) finds the defective return notice, which is 'act now'", "in": {"q": "139(9)"}, "expect": {"n.matched": 4, "n.level": 3}},
+    {"name": "148 matches the reassessment notice, not 148A (exact section beats prefix)", "in": {"q": "148"}, "expect": {"n.matched": 8}},
+    {"name": "148A finds the show-cause notice", "in": {"q": "148A"}, "expect": {"n.matched": 7}},
+    {"name": "245 finds the refund set-off notice", "in": {"q": "245"}, "expect": {"n.matched": 10}},
+    {"name": "270A finds the penalty notice", "in": {"q": "270A"}, "expect": {"n.matched": 11}},
+    {"name": "133(6) finds the information request", "in": {"q": "133(6)"}, "expect": {"n.matched": 12}},
+    {"name": "The 2025 Act number works too: 280 is the reassessment notice", "in": {"q": "280"}, "expect": {"n.matched": 8}},
+    {"name": "Picking from the list overrides words", "in": {"n": "int-refund", "q": "scrutiny"}, "expect": {"n.matched": 1, "n.level": 1}},
+    {"name": "AIS mismatch words find the e-campaign", "in": {"q": "ais mismatch"}, "expect": {"n.matched": 13}},
+    {"name": "Nonsense gives the empty state", "in": {"q": "zzzz"}, "expect": {"empty": true}},
+    {"name": "Section line shows both Acts for 156", "in": {"n": "demand-156"}, "expect": {"sub": "~289 (2025 Act)"}},
+    {"name": "Catalogue entries all have steps and a deadline", "eval": "TB.T.data().notices.every(function(n){return n.steps.length>2&&n.deadline&&n.docs.length&&n.ca&&n.ignore&&n.level>0})||'incomplete entry'"}
+  ]
+}

@@ -36,6 +36,28 @@
      "expect": {"empty": true, "emptySub": "~after retirement"}},
     {"name": "Retirement: an age but no expenses asks for the expenses",
      "in": {"age": 40},
-     "expect": {"empty": true, "emptySub": "~monthly expenses"}}
+     "expect": {"empty": true, "emptySub": "~monthly expenses"}},
+
+    {"name": "Load the other planning calculators onto this page (each script registers its calc; only its own page wires the form)",
+     "eval": "(function(){var ok=[];['savings'].forEach(function(n){var x=new XMLHttpRequest();x.open('GET','../assets/t/goal-'+n+'.js',false);x.send();if(x.status===200){var s=document.createElement('script');s.textContent=x.responseText;document.head.appendChild(s);ok.push(n);}});return ok.length===1&&!!TB.calc['goal-savings-calculator']&&TB.calc['retirement-corpus-calculator']===TB.goal.calcs['retirement-corpus-calculator']||'loaded only '+ok.join(', ');})()"},
+
+    {"name": "Goal: ₹10,00,000 in 10 years at 10% price rise: 10,00,000 × 1.1^10 = ₹25,93,742; ₹1 a month for 120 months at 12% grows to 224.04, so ₹25,93,742 ÷ 224.04 = ₹11,577 a month; or ÷ 1.12^10 = ₹8,35,116 today",
+     "eval": "TB.goal.check('goal-savings-calculator', {cost: 1000000, years: 10, infl: 10, ret: 12}, {'n.future': 2593742, 'n.sip': 11577, 'n.lump': 835116, 'n.months': 120}, 2)"},
+    {"name": "Goal: zero price rise and zero return: ₹6,00,000 in 5 years = ₹6,00,000 ÷ 60 months = ₹10,000 a month",
+     "eval": "TB.goal.check('goal-savings-calculator', {cost: 600000, years: 5, infl: 0, ret: 0}, {'n.future': 600000, 'n.sip': 10000, 'n.lump': 600000})"},
+    {"name": "Goal: already funded: ₹6,00,000 saved at 0% against a ₹5,00,000 goal leaves ₹1,00,000 to spare and nothing to save",
+     "eval": "TB.goal.check('goal-savings-calculator', {cost: 500000, years: 2, infl: 0, ret: 0, have: 600000}, {'n.gap': -100000, 'n.sip': 0, 'verdict': '~Already funded'})"},
+    {"name": "Goal: a car uses the 5% starting figure: 8,00,000 × 1.05^4 = ₹9,72,405; at 0% return ÷ 48 months = ₹20,258 a month",
+     "eval": "TB.goal.check('goal-savings-calculator', {goal: 'car', cost: 800000, years: 4, ret: 0}, {'n.infl': 5, 'n.future': 972405, 'n.sip': 20258})"},
+    {"name": "Goal: education with the starting figures (8% fees, 10% return for 12 years): 20,00,000 × 1.08^12 = ₹50,36,340; ₹2,00,000 × 1.1^12 = ₹6,27,686; gap ₹44,08,655 ÷ 270.31 = ₹16,310 a month; or ÷ 1.1^12 = ₹14,04,733 today",
+     "eval": "TB.goal.check('goal-savings-calculator', {cost: 2000000, years: 12, have: 200000}, {'n.infl': 8, 'n.ret': 10, 'n.future': 5036340, 'n.grown': 627686, 'n.gap': 4408655, 'n.sip': 16310, 'n.lump': 1404733}, 2)"},
+    {"name": "Goal: travel 2 years away uses 6% price rise and the 6.5% short-goal return: 3,00,000 × 1.06^2 = ₹3,37,080 ÷ 25.64 = ₹13,145 a month",
+     "eval": "TB.goal.check('goal-savings-calculator', {goal: 'trip', cost: 300000, years: 2}, {'n.infl': 6, 'n.ret': 6.5, 'n.future': 337080, 'n.sip': 13145})"},
+    {"name": "Goal: a lump sum for a ₹1,00,000 goal a year away at 10%: 1,00,000 ÷ 1.1 = ₹90,909",
+     "eval": "TB.goal.check('goal-savings-calculator', {cost: 100000, years: 1, infl: 0, ret: 10}, {'n.lump': 90909})"},
+    {"name": "Goal: for a daughter under 10, Sukanya Samriddhi is listed; without the tick, the hint suggests it",
+     "eval": "(function(){var a=TB.goal.check('goal-savings-calculator', {cost: 1000000, years: 12, girl: true}, {'html': '~Sukanya Samriddhi'}); var b=TB.goal.check('goal-savings-calculator', {cost: 1000000, years: 12}, {'hint': '~daughter under 10'}); return a===true&&b===true||[a,b].join(' | ');})()"},
+    {"name": "Goal: no years typed asks for them; no cost asks for the cost",
+     "eval": "(function(){var a=TB.goal.check('goal-savings-calculator', {cost: 500000}, {'empty': true, 'emptySub': '~how many years'}); var b=TB.goal.check('goal-savings-calculator', {years: 5}, {'empty': true, 'emptySub': '~cost today'}); return a===true&&b===true||[a,b].join(' | ');})()"}
   ]
 }

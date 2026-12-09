@@ -196,5 +196,128 @@ def _retirement(ui):
     )
 
 
+def _goal(ui):
+    fld, sel, chk, fs = ui.fld, ui.sel, ui.chk, ui.fs
+    goals = [("edu", "Child's higher education"), ("wed", "A wedding"), ("home", "Home down payment"),
+             ("car", "A car"), ("trip", "Travel"), ("other", "Something else")]
+    form = (
+        fs("Your goal",
+           sel("goal", "Saving for", goals, pick="edu")
+           + fld("cost", "What it costs today", "In today's prices", "20,00,000")
+           + fld("years", "Years from now", "When you'll need the money", "10", dec=True)
+           + fld("have", "Already saved for it", "", "0")
+           + chk("girl", "It's for a daughter under 10", "To include Sukanya Samriddhi"))
+        + fs("Assumptions",
+             fld("infl", "Price rise for this goal a year, %", "Blank uses our starting figure: education 8%, a wedding, "
+                 "a home or travel 6%, a car 5%", "8", dec=True)
+             + fld("ret", "Return on your savings a year, %", "Blank uses 6.5% for goals up to 3 years away, 8% up to 7 "
+                   "years and 10% beyond", "10", dec=True))
+    )
+    how = ui.steps([
+        ("What it will cost then", "Today's cost rises by the goal's own price rise every year: ₹20 lakh of college "
+         "fees at 8% a year costs about ₹50.4 lakh in 12 years."),
+        ("What you have already grows", "Anything saved for the goal grows at your expected return until the date."),
+        ("The gap", "Cost then, less what your savings will be worth then."),
+        ("The monthly saving or lump sum", "The monthly saving, made at the start of each month, that grows to the gap "
+         "at your expected return; or the single sum to put away today."),
+    ])
+    example = (
+        "<p>Ravi's daughter is 6. A four-year degree costs ₹20 lakh today and she will start in 12 years. He has ₹2 "
+        "lakh put aside. With the starting figures, fees rise 8% a year and his savings earn 10%.</p>"
+        + ui.bullets([
+            "Cost in 12 years: ₹20,00,000 × 1.08<sup>12</sup> = ₹50,36,340.",
+            "His ₹2 lakh grows to ₹2,00,000 × 1.10<sup>12</sup> = ₹6,27,686.",
+            "Still to find: ₹44,08,655. Saving <b>₹16,310 a month</b> for 144 months does it, or ₹14,04,733 put away "
+            "today.",
+            "Because she is under 10, a Sukanya Samriddhi account can take up to ₹1.5 lakh a year at 8.2% tax-free, "
+            "and half of it can be taken out for her education once she turns 18 or passes Class 10. In the old regime that ₹1.5 lakh also cuts "
+            "his taxable income under 80C.",
+        ]))
+    starting = ui.bullets([
+        "<b>Education, 8% a year.</b> College fees, especially for private and overseas courses, have often risen "
+        "faster than prices in general. Check the fees of the course you have in mind.",
+        "<b>A wedding, 6%.</b> Roughly the rise in prices in general.",
+        "<b>A home down payment, 6%.</b> Home prices vary a lot by city and year; check prices where you want to buy.",
+        "<b>A car, 5%. Travel, 6%.</b> Fares abroad also move with the rupee.",
+        "<b>Returns: 6.5% up to three years, 8% up to seven, 10% beyond.</b> Money you need soon belongs in deposits "
+        "or debt funds; only a long goal can ride out the falls in shares.",
+        "All of these are our assumptions, not forecasts. Consumer prices in general rose 4.6% in 2024-25 and 2.1% "
+        "in 2025-26.",
+    ])
+    where = ui.bullets([
+        f"<b>Sukanya Samriddhi</b> for a daughter under 10: 8.2% for October to December 2026, tax-free in both "
+        f"regimes, and 80C in the old. Deposits run 15 years; half can be withdrawn for her education once she turns 18 or passes Class 10, and "
+        f"the account matures 21 years after opening. {ui.brk('sukanya-samriddhi', 'Sukanya Samriddhi')}, "
+        f"{ui.tool('sukanya-samriddhi-calculator', 'Sukanya Samriddhi calculator')}.",
+        f"<b>PPF</b>: 7.1% for October to December 2026, tax-free, 80C in the old regime; 15-year term, partial "
+        f"withdrawals from the seventh year. {ui.brk('ppf', 'PPF')}, {ui.tool('ppf-calculator', 'PPF calculator')}.",
+        f"<b>ELSS</b>: equity funds with a three-year lock-in that count for 80C in the old regime. Long-term gains "
+        f"above ₹1.25 lakh a year are taxed at 12.5%. {ui.brk('elss', 'ELSS')}, "
+        f"{ui.tool('elss-calculator', 'ELSS calculator')}.",
+        f"<b>Equity funds</b> for goals five or more years away: the first ₹1.25 lakh of long-term gains each year "
+        f"is tax-free ({ui.brk('ltcg-exemption-on-shares', 'the ₹1.25 lakh exemption')}), so selling a little each "
+        f"year before the goal keeps the tax down.",
+        f"<b>Deposits and debt funds</b> for near goals. FD interest is taxed every year at your slab rate; a debt "
+        f"fund's gain is taxed at your slab rate only when you sell. Compare them in the "
+        f"{ui.tool('fd-vs-debt-fund-calculator', 'FD vs debt fund calculator')}.",
+        f"Borrowing for education instead? Interest on an education loan comes off your income for eight years in "
+        f"the old regime ({ui.brk('education-loan-interest-80e', '80E')}).",
+    ])
+    mistakes = ui.bullets([
+        "<b>Saving for today's price.</b> ₹20 lakh of fees today is about ₹50 lakh in 12 years at 8% a year.",
+        "<b>Keeping a near goal in shares.</b> A fall in the last year or two can leave you short; move to safer "
+        "savings as the date comes close.",
+        "<b>Keeping a far goal in a savings account.</b> After tax and inflation it shrinks.",
+        "<b>Locking money in past the date.</b> PPF runs 15 years, ELSS three, Sukanya Samriddhi until she turns 18 or passes "
+        "Class 10 for the first withdrawal.",
+        "<b>Counting 80C twice.</b> PPF, ELSS, Sukanya Samriddhi, EPF, life cover and tuition fees all share one "
+        "₹1.5 lakh limit, and only in the old regime.",
+    ])
+    faq = ui.faq([
+        ("Is 8% right for education costs?", "It is a starting point. Look up today's fees for the course and "
+         "college you have in mind, and how much they have risen in recent years, and type your own figure."),
+        ("A monthly saving or a lump sum?", "A lump sum put away today needs less money in all, because it grows for "
+         "longer. A monthly saving suits money that comes from your pay. Many people do both."),
+        ("I'm in the new regime. Do PPF and Sukanya Samriddhi still help?", "Yes: there is no 80C deduction, but the "
+         "interest and the maturity amount stay tax-free, which beats a deposit whose interest is taxed every year."),
+        ("What about a child plan from an insurer?", "It mixes cover and saving. Its maturity is tax-free only if "
+         "the premium stays within 10% of the sum assured and within the yearly premium limits; the "
+         f"{ui.tool('life-insurance-cover-calculator', 'life insurance cover calculator')} explains the rules."),
+    ])
+    return dict(
+        slug="goal-savings-calculator",
+        group="money",
+        order=32,
+        name="Goal savings calculator",
+        blurb="What a goal will cost when you need it, the monthly saving or lump sum that gets you there, and "
+              "tax-efficient places to save.",
+        keywords=["goal", "sip", "education", "wedding", "down payment", "car", "travel", "sukanya", "child", "plan"],
+        h1="Goal savings calculator",
+        lede="Pick a goal, its cost today and how far away it is. See what it will cost then, the monthly saving or "
+             "lump sum that gets you there, and where the tax on your savings is lowest.",
+        form=form,
+        scripts=("t/goal-common.js",),
+        script="t/goal-savings.js",
+        css=CSS,
+        example={"cost": "2000000", "years": "12", "have": "200000"},
+        related=["sukanya-samriddhi", "ppf", "elss", "section-80c", "ltcg-exemption-on-shares", "tax-saver-fd",
+                 "education-loan-interest-80e"],
+        sections=[
+            ("How it works", how),
+            ("A worked example", example),
+            ("Our starting figures", starting),
+            ("Where to save, and the tax", where),
+            ("Common mistakes", mistakes),
+            ("Questions", faq),
+        ],
+        assume="Price rises and returns are assumptions you can change. Monthly savings are made at the start of each "
+               "month.",
+        sources=[SRC_RATES, SRC_RBI, SRC_ACT, SRC_ITD],
+        verified=VERIFIED,
+        out_title="Your goal",
+        who=["parent", "salaried", "inv"],
+    )
+
+
 def tools(ui):
-    return [_retirement(ui)]
+    return [_retirement(ui), _goal(ui)]

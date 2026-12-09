@@ -7,8 +7,9 @@ If you are a resident and sell land or a building you bought before 23 July 2024
 - Regime: Works in both regimes.
 - Kind: Lower rate. Done by: You.
 - For: Homeowners and home-loan borrowers, landlords and investors.
-- Law: Under the Income-tax Act, 1961 it was section 112. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here.
+- Law: Under the Income-tax Act, 1961 it was section 112. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 197(3).
 - Check it at: Income-tax e-filing portal, https://www.incometax.gov.in/iec/foportal/
+- Sources: Income-tax Act, 2025, section 197(3): tax on long-term capital gains, with the choice for property bought before 23 July 2024, https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf (checked 2026-12-08)
 
 ## How to do it
 

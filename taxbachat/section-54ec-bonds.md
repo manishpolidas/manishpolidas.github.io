@@ -9,12 +9,13 @@ Put long-term gains from selling land or a building into 54EC bonds within 6 mon
 - For: Homeowners and home-loan borrowers, landlords, investors and NRIs and returning Indians.
 - Law: Under the Income-tax Act, 1961 it was section 54EC. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 85.
 - Check it at: Income-tax e-filing portal, https://www.incometax.gov.in/iec/foportal/
+- Sources: Income-tax Act, 2025, section 85: investment in long-term specified assets (54EC bonds), https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf (checked 2026-12-08)
 
 ## How to do it
 
 1. **Work out the long-term gain**: From land or a building held for more than 24 months.
-2. **Buy the bonds within 6 months**: Bonds notified for 54EC, issued by companies such as REC and PFC; count the 6 months from the date of sale.
-3. **Stay within ₹50 lakh**: The cap covers the year of sale and the next year together.
+2. **Buy the bonds within 6 months**: Bonds redeemable after 5 years from NHAI or REC, or others the government notifies for this section; count the 6 months from the date of sale.
+3. **Stay within ₹50 lakh**: The cap is ₹50 lakh in a tax year, and across the year of sale and the next year together.
 4. **Hold them for 5 years**: Interest is paid yearly and taxed at your slab rate.
 
 ## What you need

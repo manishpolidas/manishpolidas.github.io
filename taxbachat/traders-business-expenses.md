@@ -7,8 +7,9 @@ If you trade F&O or intraday as a business, brokerage, exchange charges, STT, da
 - Regime: Works in both regimes.
 - Kind: Deduction. Done by: You.
 - For: Traders.
-- Law: Under the Income-tax Act, 1961 it was sections 36(1)(xv) and 37. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here.
+- Law: Under the Income-tax Act, 1961 it was sections 36(1)(xv) and 37. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 32(k), 33 and 34.
 - Check it at: Income-tax e-filing portal, https://www.incometax.gov.in/iec/foportal/
+- Sources: Income-tax Act, 2025, sections 32(k), 33 and 34: STT, depreciation and business expenses, https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf (checked 2026-12-08)
 
 ## How to do it
 

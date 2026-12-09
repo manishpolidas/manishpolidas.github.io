@@ -7,8 +7,9 @@ If you sell land that you or your parents farmed for the 2 years before the sale
 - Regime: Works in both regimes.
 - Kind: Tax-free income. Done by: You.
 - For: Farmers.
-- Law: Under the Income-tax Act, 1961 it was section 54B. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here.
+- Law: Under the Income-tax Act, 1961 it was section 54B. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 83.
 - Check it at: Income-tax e-filing portal, https://www.incometax.gov.in/iec/foportal/
+- Sources: Income-tax Act, 2025, section 83: gains on agricultural land reinvested in agricultural land, https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf (checked 2026-12-08)
 
 ## How to do it
 

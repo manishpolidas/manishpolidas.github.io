@@ -7,14 +7,15 @@ Money from a traditional life policy at maturity is tax-free if its premium is w
 - Regime: Works in both regimes.
 - Kind: Tax-free later. Done by: You.
 - For: Investors and salaried people.
-- Law: Under the Income-tax Act, 1961 it was section 10(10D). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here.
+- Law: Under the Income-tax Act, 1961 it was section 10(10D). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 11, 393 and Schedule II (Sl. 2).
 - Check it at: IRDAI, https://irdai.gov.in/
+- Sources: Income-tax Act, 2025, Schedule II (Sl. No. 2): sums under a life insurance policy, https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf; Income-tax Act, 2025, section 393(1), Sl. No. 8(i): 2% TDS on the income in a policy payout, https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf (checked 2026-12-08)
 
 ## How to do it
 
 1. **Check each policy’s premium**: It must be no more than 10% of the sum assured; older policies have other limits.
 2. **Add up premiums on policies from April 2023**: Over ₹5 lakh a year in total, maturity money on the policies above the limit is taxed as income.
-3. **Expect TDS on a taxable payout**: The insurer deducts 2% TDS on the income part.
+3. **Expect TDS on a taxable payout**: The insurer deducts 2% TDS on the income part, if the payout is ₹1 lakh or more.
 
 ## What you need
 
@@ -23,6 +24,6 @@ Money from a traditional life policy at maturity is tax-free if its premium is w
 ## Watch out for
 
 - The death benefit is tax-free in every case.
-- Stop paying within 2 years and the 80C deductions you took on it are added back to your income.
+- Stop paying before two years of premiums are in, and the old-regime deductions you took on it are added back to your income.
 
 Page: https://manishpolidas.github.io/taxbachat/life-insurance-maturity/. Tax year 2026-27, updated 7 December 2026. Information, not advice.

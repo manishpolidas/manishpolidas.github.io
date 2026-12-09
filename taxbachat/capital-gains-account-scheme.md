@@ -7,13 +7,14 @@ If you haven’t bought or built the new home or land by your return’s due dat
 - Regime: Works in both regimes.
 - Kind: Timing. Done by: You.
 - For: Homeowners and home-loan borrowers, landlords, investors and farmers.
-- Law: Under the Income-tax Act, 1961 it was sections 54(2), 54B(2) and 54F(4). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here.
+- Law: Under the Income-tax Act, 1961 it was sections 54(2), 54B(2) and 54F(4). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 82(2), 83(2) and 86(2).
 - Check it at: Income Tax Department, https://incometaxindia.gov.in/
+- Sources: Income-tax Act, 2025, section 82(2) and (4): deposit in a specified bank under the notified scheme, https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf (checked 2026-12-08)
 
 ## How to do it
 
-1. **Open the account at an authorised bank**: Many public sector bank branches, though not rural ones, offer it as a savings-type or term-deposit account.
-2. **Deposit before the due date**: The due date of your return for the year of the sale, not just whenever you file.
+1. **Open the account at an authorised bank**: Ask a bank that offers the Capital Gains Accounts Scheme; it is a savings-type or term-deposit account, and the Act says the bank must be a specified one.
+2. **Deposit before the due date**: Before you file, and no later than the due date of your return for the year of the sale.
 3. **Claim the exemption on the deposit**: Show the deposit in your return along with what you have already spent.
 4. **Spend it on the house in time**: Withdraw for the purchase or construction within the 2 or 3 years allowed.
 
@@ -24,8 +25,8 @@ If you haven’t bought or built the new home or land by your return’s due dat
 
 ## Watch out for
 
-- Money left unused at the end of the period is taxed as a long-term gain in that year.
+- Money left unused at the end of the period is taxed as a capital gain in the year the period ends; you can then withdraw it.
 - It doesn’t work for 54EC bonds, whose 6 months can’t be stretched.
-- Closing the account needs the tax officer’s approval.
+- Withdrawals follow the scheme’s rules, so keep proof of what you spent.
 
 Page: https://manishpolidas.github.io/taxbachat/capital-gains-account-scheme/. Tax year 2026-27, updated 7 December 2026. Information, not advice.

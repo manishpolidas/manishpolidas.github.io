@@ -7,13 +7,14 @@ For listed shares and equity funds bought before 1 February 2018, your cost is t
 - Regime: Works in both regimes.
 - Kind: Tax-free income. Done by: You.
 - For: Investors.
-- Law: Under the Income-tax Act, 1961 it was section 55(2)(ac). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here.
+- Law: Under the Income-tax Act, 1961 it was section 55(2)(ac). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 90(7) and 90(8).
 - Check it at: Income-tax e-filing portal, https://www.incometax.gov.in/iec/foportal/
+- Sources: Income-tax Act, 2025, section 90(7) and (8): cost of acquisition of shares and units bought before 1 February 2018, https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf (checked 2026-12-08)
 
 ## How to do it
 
-1. **Find the 31 January 2018 value**: The highest price quoted on the exchange that day for shares, or the NAV for funds.
-2. **Use the higher cost**: The higher of what you paid and that value, but no more than the sale price.
+1. **Find the 31 January 2018 value**: The highest price quoted on the exchange that day; for fund units not listed on an exchange, the NAV that day. The Act has fallback rules if there was no trade that day or the share was not yet listed.
+2. **Use the higher cost**: The higher of what you paid and the lower of that value and your sale price. Gains above it are taxed at 12.5% over ₹1.25 lakh.
 3. **Report it holding by holding**: The return asks for the 2018 value for each share or fund sold.
 
 ## What you need

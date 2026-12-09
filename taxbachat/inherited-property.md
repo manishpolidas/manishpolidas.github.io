@@ -7,8 +7,9 @@ When you sell property you inherited, your cost is what the previous owner paid 
 - Regime: Works in both regimes.
 - Kind: Deduction. Done by: You.
 - For: Homeowners and home-loan borrowers, landlords, investors and NRIs and returning Indians.
-- Law: Under the Income-tax Act, 1961 it was sections 49(1) and 2(42A). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here.
+- Law: Under the Income-tax Act, 1961 it was sections 49(1) and 2(42A). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 73(1), 90(9) and 2(101).
 - Check it at: Income-tax e-filing portal, https://www.incometax.gov.in/iec/foportal/
+- Sources: Income-tax Act, 2025, section 73(1) (Table, Sl. No. 1): cost of inherited property, https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf; Income-tax Act, 2025, sections 2(101)(c) and 90(9)-(10): holding period and 1 April 2001 value, https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf (checked 2026-12-08)
 
 ## How to do it
 

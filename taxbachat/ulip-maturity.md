@@ -7,8 +7,9 @@ Maturity money from a ULIP issued from 1 February 2021 is tax-free if your yearl
 - Regime: Works in both regimes.
 - Kind: Tax-free later. Done by: You.
 - For: Investors.
-- Law: Under the Income-tax Act, 1961 it was section 10(10D). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here.
+- Law: Under the Income-tax Act, 1961 it was section 10(10D). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 11 and Schedule II (Sl. 2).
 - Check it at: IRDAI, https://irdai.gov.in/
+- Sources: Income-tax Act, 2025, Schedule II (Sl. No. 2) and Note 1: life insurance and unit linked policy maturity, https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf (checked 2026-12-08)
 
 ## How to do it
 
@@ -23,6 +24,6 @@ Maturity money from a ULIP issued from 1 February 2021 is tax-free if your yearl
 ## Watch out for
 
 - The death benefit is always tax-free.
-- Stop paying within 5 years and the 80C deductions you took on it are added back to your income.
+- Stop paying before two years of premiums are in, and the old-regime deductions you took on it are added back to your income.
 
 Page: https://manishpolidas.github.io/taxbachat/ulip-maturity/. Tax year 2026-27, updated 7 December 2026. Information, not advice.

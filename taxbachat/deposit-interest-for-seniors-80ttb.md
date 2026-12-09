@@ -9,12 +9,13 @@ If you are a resident aged 60 or more, up to ₹50,000 a year of interest from b
 - For: Senior citizens.
 - Law: Under the Income-tax Act, 1961 it was section 80TTB. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 153.
 - Check it at: Income-tax e-filing portal, https://www.incometax.gov.in/iec/foportal/
+- Sources: Income-tax Act, 2025, section 153: deduction for interest on deposits, https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf; Income-tax Act, 2025, section 393: the ₹1,00,000 TDS threshold for a senior citizen’s bank interest, https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf (checked 2026-12-08)
 
 ## How to do it
 
 1. **Add up deposit interest**: Savings, fixed and recurring deposits with banks, co-operative banks and the post office.
 2. **Claim up to ₹50,000**: In your old-regime return.
-3. **Keep TDS down**: A bank deducts TDS from a senior’s interest only once it passes ₹1 lakh a year with that bank; a Form 121 declaration (the old 15H) stops it if your tax is nil.
+3. **Keep TDS down**: A bank deducts TDS from a senior’s interest only once it passes ₹1 lakh a year with that bank; a Form 121 declaration (the old 15H) stops it if your estimated tax for the year is nil.
 
 ## What you need
 

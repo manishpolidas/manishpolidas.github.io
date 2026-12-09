@@ -7,8 +7,9 @@ Donations to the PM CARES Fund, the Prime Minister’s National Relief Fund, the
 - Regime: Old regime only.
 - Kind: Deduction. Done by: You.
 - For: People who donate and salaried people.
-- Law: Under the Income-tax Act, 1961 it was section 80G(2). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 133.
+- Law: Under the Income-tax Act, 1961 it was section 80G(2). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 133(1)(a).
 - Check it at: Income-tax e-filing portal, https://www.incometax.gov.in/iec/foportal/
+- Sources: Income-tax Act, 2025, section 133(1)(a): donations allowed in full, https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf (checked 2026-12-08)
 
 ## How to do it
 

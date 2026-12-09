@@ -7,9 +7,10 @@ From 2026-27 money from a company’s share buyback is a capital gain, not a div
 - Regime: Works in both regimes.
 - Kind: Lower rate. Done by: You.
 - For: Investors.
-- Law: Under the Income-tax Act, 1961 it was section 46A. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here.
+- Law: Under the Income-tax Act, 1961 it was section 46A. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 69.
 - Check it at: Income-tax e-filing portal, https://www.incometax.gov.in/iec/foportal/
 - Changed for 2026-27: From 2026-27 buyback money is a capital gain, not a dividend taxed in full at your slab.
+- Sources: Income-tax Act, 2025, section 69, as substituted by the Finance Act, 2026, https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf; Finance Act, 2026 (Gazette of India, 1 February 2026): clause 27 (buyback no longer a dividend) and clause 34 (promoters), https://egazette.gov.in/WriteReadData/2026/269757.pdf (checked 2026-12-08)
 
 ## How to do it
 
@@ -23,7 +24,7 @@ From 2026-27 money from a company’s share buyback is a capital gain, not a div
 
 ## Watch out for
 
-- Promoters pay a higher effective rate on buybacks.
+- Promoters pay extra tax: 9.5% on top of the long-term rate (22% in all) for a promoter that is a domestic company, 17.5% on top (30% in all) for any other promoter.
 - Buybacks from October 2024 to March 2026 were taxed as dividends, with your cost left as a capital loss to use later.
 
 Page: https://manishpolidas.github.io/taxbachat/buyback-taxed-as-capital-gains/. Tax year 2026-27, updated 7 December 2026. Information, not advice.

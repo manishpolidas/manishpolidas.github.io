@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 15,
+ "count": 24,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -62,6 +62,37 @@
     "c80": "150000",
     "d80": "25000",
     "tds": "140000"
+   },
+   "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "hra-calculator",
+   "name": "HRA calculator",
+   "group": "salary",
+   "blurb": "How much of your house rent allowance is tax-free, what it saves, and 80GG if you pay rent but get no HRA.",
+   "url": "https://manishpolidas.github.io/taxbachat/hra-calculator/",
+   "keywords": [
+    "hra",
+    "house rent allowance",
+    "rent",
+    "10(13a)",
+    "80gg",
+    "rent receipts",
+    "metro",
+    "bengaluru",
+    "hyderabad",
+    "pune",
+    "ahmedabad",
+    "landlord pan",
+    "form 124",
+    "12bb"
+   ],
+   "example": {
+    "basic": "600000",
+    "hra": "300000",
+    "rent": "360000",
+    "city": "metro",
+    "salary": "1500000"
    },
    "empty": "Enter your numbers to see the result."
   },
@@ -176,6 +207,40 @@
    "empty": "Enter your numbers to see the result."
   },
   {
+   "slug": "foreign-tax-credit-calculator",
+   "name": "Foreign tax credit calculator",
+   "group": "nri",
+   "blurb": "Credit for tax paid abroad on salary, dividends and interest, income by income and country by country, with Form 44.",
+   "url": "https://manishpolidas.github.io/taxbachat/foreign-tax-credit-calculator/",
+   "keywords": [
+    "form 67",
+    "form 44",
+    "ftc",
+    "dtaa",
+    "section 90",
+    "section 91",
+    "159",
+    "160",
+    "rule 128",
+    "rule 76",
+    "89a",
+    "401k",
+    "ira",
+    "rsu dividends",
+    "us dividends",
+    "double taxation",
+    "schedule fsi"
+   ],
+   "example": {
+    "sal": "3000000",
+    "ctry_1": "United States",
+    "kind_1": "div",
+    "amt_1": "200000",
+    "ftax_1": "50000"
+   },
+   "empty": "Add your foreign income and the tax paid on it to see your credit."
+  },
+  {
    "slug": "sukanya-samriddhi-calculator",
    "name": "Sukanya Samriddhi calculator",
    "group": "schemes",
@@ -195,6 +260,36 @@
     "dep": "150000"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "schedule-fa-helper",
+   "name": "Schedule FA helper",
+   "group": "nri",
+   "blurb": "Who must report foreign assets, which table each one goes in, the calendar-year period, and a worksheet you can download.",
+   "url": "https://manishpolidas.github.io/taxbachat/schedule-fa-helper/",
+   "keywords": [
+    "schedule fa",
+    "foreign assets",
+    "black money act",
+    "rsu",
+    "espp",
+    "foreign bank account",
+    "calendar year",
+    "itr-2",
+    "foreign shares",
+    "penalty 10 lakh",
+    "20 lakh"
+   ],
+   "example": {
+    "ctry_1": "United States",
+    "k_1": "eq",
+    "nm_1": "Employer shares",
+    "cost_1": "1200000",
+    "pk_1": "1800000",
+    "cl_1": "1650000",
+    "inc_1": "24000"
+   },
+   "empty": "Add your foreign accounts and assets to build your Schedule FA rows."
   },
   {
    "slug": "scss-calculator",
@@ -221,6 +316,60 @@
    "empty": "Enter your numbers to see the result."
   },
   {
+   "slug": "nri-property-tds-calculator",
+   "name": "TDS on property bought from an NRI",
+   "group": "nri",
+   "blurb": "TDS when the seller is an NRI: 12.5% or 30% plus surcharge and cess on the price, what a lower deduction certificate saves, and your deadlines.",
+   "url": "https://manishpolidas.github.io/taxbachat/nri-property-tds-calculator/",
+   "keywords": [
+    "section 195",
+    "393",
+    "form 13",
+    "form 128",
+    "nri property",
+    "nri seller",
+    "lower deduction",
+    "197",
+    "27q",
+    "form 144",
+    "form 141",
+    "tan",
+    "16a",
+    "tds 12.5%"
+   ],
+   "example": {
+    "price": "15000000",
+    "cost": "6000000"
+   },
+   "empty": "Enter the sale price to see the TDS."
+  },
+  {
+   "slug": "repatriation-calculator",
+   "name": "NRO repatriation calculator",
+   "group": "nri",
+   "blurb": "How much you can send abroad from NRO this year under the US$1 million limit, which Form 145 part applies, and the papers your bank wants.",
+   "url": "https://manishpolidas.github.io/taxbachat/repatriation-calculator/",
+   "keywords": [
+    "repatriation",
+    "15ca",
+    "15cb",
+    "form 145",
+    "form 146",
+    "usd 1 million",
+    "nro",
+    "nre",
+    "fcnr",
+    "send money abroad",
+    "remit",
+    "property sale proceeds"
+   ],
+   "example": {
+    "nro": "5000000",
+    "fx": "88"
+   },
+   "empty": "Enter the amount and today’s exchange rate."
+  },
+  {
    "slug": "nsc-calculator",
    "name": "NSC calculator",
    "group": "schemes",
@@ -236,6 +385,121 @@
    ],
    "example": {
     "amt": "100000"
+   },
+   "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "company-car-perquisite-calculator",
+   "name": "Company car perquisite calculator",
+   "group": "salary",
+   "blurb": "The taxable value of a car from your employer under the 2026 rules, what it costs in tax, and car lease against salary.",
+   "url": "https://manishpolidas.github.io/taxbachat/company-car-perquisite-calculator/",
+   "keywords": [
+    "car lease",
+    "company car",
+    "perquisite",
+    "perk",
+    "rule 15",
+    "driver",
+    "electric car",
+    "ev",
+    "car allowance",
+    "fuel reimbursement",
+    "rule 3(2)"
+   ],
+   "example": {
+    "own": "emp",
+    "use": "both",
+    "cc": "small",
+    "drv": "1",
+    "salary": "3000000",
+    "k": "600000"
+   },
+   "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "employer-nps-calculator",
+   "name": "Employer NPS calculator",
+   "group": "salary",
+   "blurb": "What your employer’s NPS contribution saves in tax, what it does to your take-home, and the pension pot at 60.",
+   "url": "https://manishpolidas.github.io/taxbachat/employer-nps-calculator/",
+   "keywords": [
+    "nps",
+    "80ccd(2)",
+    "corporate nps",
+    "employer contribution",
+    "14%",
+    "7.5 lakh",
+    "pension",
+    "section 124",
+    "ctc"
+   ],
+   "example": {
+    "basic": "1200000",
+    "salary": "2500000",
+    "regime": "new",
+    "epfer": "144000",
+    "age": "30"
+   },
+   "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "home-loan-tax-calculator",
+   "name": "Home loan tax calculator",
+   "group": "money",
+   "blurb": "What your home loan saves in tax, in both regimes: interest, principal, a let-out home, joint loans, 80EE and 80EEA.",
+   "url": "https://manishpolidas.github.io/taxbachat/home-loan-tax-calculator/",
+   "keywords": [
+    "home loan",
+    "24b",
+    "section 24",
+    "80c principal",
+    "80ee",
+    "80eea",
+    "joint home loan",
+    "let out",
+    "house property loss",
+    "pre-construction interest",
+    "emi",
+    "housing loan"
+   ],
+   "example": {
+    "use": "self",
+    "home": "200000",
+    "prin": "150000",
+    "salary": "1500000",
+    "hrax": "300000",
+    "dedx": "75000"
+   },
+   "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "rent-to-parents-calculator",
+   "name": "Rent to parents calculator",
+   "group": "salary",
+   "blurb": "Paying rent to a parent who owns your home: your HRA saving, the tax your parent pays on it, and what the family keeps.",
+   "url": "https://manishpolidas.github.io/taxbachat/rent-to-parents-calculator/",
+   "keywords": [
+    "rent to parents",
+    "hra parents",
+    "rent receipts",
+    "father",
+    "mother",
+    "family",
+    "house property",
+    "30% deduction",
+    "form 124"
+   ],
+   "example": {
+    "basic": "1200000",
+    "hra": "600000",
+    "salary": "3000000",
+    "city": "metro",
+    "rent": "600000",
+    "ded": "425000",
+    "page": "60",
+    "ppen": "300000",
+    "pint": "100000"
    },
    "empty": "Enter your numbers to see the result."
   },

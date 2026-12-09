@@ -22,7 +22,7 @@ SRC_CAL = ("TaxGuru: AY 2026-27 ITR due dates under the Finance Act, 2026 (31 Ju
            "31 December belated, 31 March revised; Form 10-IEA by the due date)",
            "https://taxguru.in/income-tax/ay-2026-27-itr-due-dates-finance-act-2026.html")
 
-YEARS_NOW = [("2025-26", "2025-26 (return due in 2026)"), ("2026-27", "2026-27 (return due in 2027)")]
+YEARS_NOW = [("2025-26", "2025-26"), ("2026-27", "2026-27")]
 PORTAL = '<a href="https://www.incometax.gov.in/iec/foportal/" rel="noopener">e-filing portal</a>'
 
 
@@ -128,16 +128,16 @@ def tools(ui):
         sources=[SRC_437, SRC_NAV, SRC_PORTAL,
                  ("Income Tax Department: section 244A of the 1961 Act, interest on refunds",
                   "https://www.incometaxindia.gov.in/w/section-244a-24")],
-        verified=VERIFIED,
+        verified=VERIFIED, out_title="Your result",
     )
 
     # ------------------------------------------------------------------ late filing fee
     late_form = (
         ui.fs("Your return",
               sel("yr", "Tax year", YEARS_NOW, pick="2025-26")
-              + seg("kind", "Your income", [("sal", "Salary, interest, gains"), ("biz", "Business, no audit"),
-                                            ("aud", "Business, audit")],
-                    "This sets the due date: 31 July, 31 August or 31 October")
+              + seg("kind", "Your income", [("sal", "Salary etc."), ("biz", "Business"),
+                                            ("aud", "Audit")],
+                    "Salary, interest or gains: 31 July. Business without audit: 31 August. Business with audit: 31 October")
               + fld("inc", "Your total income for the year", "After deductions. It decides whether the fee is ₹1,000 or "
                     "₹5,000", "12,00,000")
               + fld("unpaid", "Tax still unpaid at the due date", "Your tax less TDS and advance tax. Nil if those "
@@ -210,13 +210,13 @@ def tools(ui):
                  f"{tool('updated-return-calculator', 'updated return calculator')}.")])),
         ],
         sources=[SRC_ACT, SRC_ACT_COPY, SRC_MEMO, SRC_DUE, SRC_CAL, SRC_PORTAL],
-        verified=VERIFIED,
+        verified=VERIFIED, out_title="Your result",
     )
 
     # ------------------------------------------------------------------ updated return
     upd_form = (
         ui.fs("The year and the income left out",
-              sel("yr", "Tax year to correct", [("2021-22", "2021-22 (last chance: 31 March 2027)"), ("2022-23", "2022-23"),
+              sel("yr", "Tax year to correct", [("2021-22", "2021-22"), ("2022-23", "2022-23"),
                                                 ("2023-24", "2023-24"), ("2024-25", "2024-25"), ("2025-26", "2025-26")],
                   pick="2021-22")
               + fld("extra", "Income you left out", "Taxed at your slab rates. For capital gains, use the box below to "
@@ -303,25 +303,25 @@ def tools(ui):
                  ("TaxGuru: section 139(8A) to 263(6), did the updated return regime change?",
                   "https://taxguru.in/income-tax/section-139-8a-263-6-updated-return-regime-change.html"),
                  SRC_PORTAL],
-        verified=VERIFIED,
+        verified=VERIFIED, out_title="Your result",
     )
 
     # ------------------------------------------------------------------ revised return checker
     rev_form = (
         ui.fs("Your return",
-              sel("yr", "Tax year", [("2026-27", "2026-27 (return due in 2027)"), ("2025-26", "2025-26"), ("2024-25", "2024-25"),
+              sel("yr", "Tax year", [("2026-27", "2026-27"), ("2025-26", "2025-26"), ("2024-25", "2024-25"),
                                      ("2023-24", "2023-24"), ("2022-23", "2022-23"), ("2021-22", "2021-22"),
                                      ("2020-21", "2020-21 or earlier")], pick="2025-26")
               + sel("status", "Where your return stands", [("filed", "Filed on time"), ("late", "Filed late"),
                                                            ("none", "Not filed")])
-              + sel("fix", "What needs fixing", [("less", "A missed deduction, or tax that should be lower"),
-                                                 ("more", "Income I left out"),
-                                                 ("detail", "A detail that doesn’t change the tax")])
+              + sel("fix", "What needs fixing",  [("less", "Missed deduction"),
+                                                 ("more", "Income left out"),
+                                                 ("detail", "A detail only")])
               + sel("sit", "Has the department written to you?", [
-                  ("none", "No"), ("intim", "Yes, an intimation with different figures"),
-                  ("defect", "Yes, a notice that my return is defective"),
-                  ("scrutiny", "Yes, a notice to explain (scrutiny)"),
-                  ("reassess", "Yes, a notice that income has escaped tax")])
+                  ("none", "No"), ("intim", "Yes, intimation differs"),
+                  ("defect", "Yes, defective return"),
+                  ("scrutiny", "Yes, scrutiny notice"),
+                  ("reassess", "Yes, income escaped")])
               + date("when", "Check as on", "Blank is today"))
     )
     rev_tbl = table(
@@ -381,6 +381,6 @@ def tools(ui):
                  "the assessment is not complete. The intimation is then replaced when the revised return is processed.")])),
         ],
         sources=[SRC_ACT, SRC_ACT_COPY, SRC_MEMO, SRC_NAV, SRC_CAL, SRC_PORTAL],
-        verified=VERIFIED,
+        verified=VERIFIED, out_title="Your result",
     )
     return [refund, late, updated, revised]

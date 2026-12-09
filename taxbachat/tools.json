@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 104,
+ "count": 106,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -2003,6 +2003,38 @@
    "empty": "Enter the HUF’s income to see its tax."
   },
   {
+   "slug": "notice-explainer",
+   "name": "Income tax notice explainer",
+   "group": "filing",
+   "blurb": "Got a notice from the Income Tax Department? Find it by what it says or its section and see what it means, the deadline and what to do.",
+   "url": "https://manishpolidas.github.io/taxbachat/notice-explainer/",
+   "keywords": [
+    "notice",
+    "143(1)",
+    "143(2)",
+    "139(9)",
+    "142(1)",
+    "148",
+    "148a",
+    "156",
+    "245",
+    "270a",
+    "133(6)",
+    "scrutiny",
+    "demand",
+    "defective return",
+    "reassessment",
+    "fake notice",
+    "ais mismatch",
+    "e-campaign",
+    "intimation"
+   ],
+   "example": {
+    "n": "adj-143-1-a"
+   },
+   "empty": "Pick a notice or type a few words."
+  },
+  {
    "slug": "refund-estimator",
    "name": "Income tax refund estimator",
    "group": "filing",
@@ -2134,6 +2166,39 @@
     "regime": "new"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "intimation-143-1-checker",
+   "name": "Intimation 143(1) checker",
+   "group": "filing",
+   "blurb": "Enter the figures from your return and from the intimation to see each difference, the likely reason and the fix.",
+   "url": "https://manishpolidas.github.io/taxbachat/intimation-143-1-checker/",
+   "keywords": [
+    "intimation",
+    "143(1)",
+    "refund lower",
+    "demand",
+    "tds not credited",
+    "deduction disallowed",
+    "rectification",
+    "outstanding demand",
+    "cpc"
+   ],
+   "example": {
+    "gi_r": "1200000",
+    "ded_r": "150000",
+    "ti_r": "1050000",
+    "tax_r": "0",
+    "paid_r": "60000",
+    "gi_i": "1200000",
+    "ded_i": "100000",
+    "ti_i": "1100000",
+    "tax_i": "54600",
+    "paid_i": "40000",
+    "res": "demand",
+    "amt": "14600"
+   },
+   "empty": "Enter your figures to compare."
   },
   {
    "slug": "leave-encashment-calculator",

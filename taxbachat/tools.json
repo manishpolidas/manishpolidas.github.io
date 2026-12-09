@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 87,
+ "count": 91,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -122,6 +122,36 @@
    "empty": "Enter your numbers to see the result."
   },
   {
+   "slug": "residential-status-calculator",
+   "name": "Residential status calculator",
+   "group": "nri",
+   "blurb": "Resident, resident but not ordinarily resident, non-resident or deemed resident: each test shown, and what income India taxes.",
+   "url": "https://manishpolidas.github.io/taxbachat/residential-status-calculator/",
+   "keywords": [
+    "nri",
+    "rnor",
+    "182 days",
+    "60 days",
+    "120 days",
+    "deemed resident",
+    "15 lakh",
+    "section 6",
+    "non resident",
+    "residence"
+   ],
+   "example": {
+    "kind": "citizen",
+    "sit": "visit",
+    "inc": "2000000",
+    "else": "yes",
+    "days": "130",
+    "prev4": "400",
+    "prev7": "700",
+    "nr10": "6"
+   },
+   "empty": "Enter your days in India to see your status."
+  },
+  {
    "slug": "which-itr-form",
    "name": "Which ITR form should I file?",
    "group": "filing",
@@ -148,6 +178,61 @@
     "lt": "s"
    },
    "empty": "Choose where you live for tax to start."
+  },
+  {
+   "slug": "india-days-tracker",
+   "name": "India days tracker",
+   "group": "nri",
+   "blurb": "Your trips to India turned into days for each tax year, with running totals against 182, 120 and 60 days and the days you have left.",
+   "url": "https://manishpolidas.github.io/taxbachat/india-days-tracker/",
+   "keywords": [
+    "days in india",
+    "182 days",
+    "120 days",
+    "60 days",
+    "travel",
+    "trips",
+    "nri days",
+    "passport stamps"
+   ],
+   "example": {
+    "kind": "citizen",
+    "sit": "visit",
+    "inc": "0",
+    "else": "yes",
+    "year": "2026",
+    "arr_1": "2026-04-10",
+    "dep_1": "2026-05-09",
+    "arr_2": "2026-10-01",
+    "dep_2": "2026-12-15"
+   },
+   "empty": "Add your trips to see your days."
+  },
+  {
+   "slug": "rnor-calculator",
+   "name": "RNOR calculator",
+   "group": "nri",
+   "blurb": "Coming back to India: how many years you will be RNOR, when you become ordinarily resident, and what stays untaxed meanwhile.",
+   "url": "https://manishpolidas.github.io/taxbachat/rnor-calculator/",
+   "keywords": [
+    "rnor",
+    "returning nri",
+    "moving back",
+    "resident but not ordinarily resident",
+    "foreign income",
+    "fcnr",
+    "rfc"
+   ],
+   "example": {
+    "kind": "citizen",
+    "arr": "2026-10-01",
+    "yrs": "8",
+    "vis": "30",
+    "after": "365",
+    "inc": "3000000",
+    "fin": "500000"
+   },
+   "empty": "Enter your arrival date and years abroad to see your RNOR years."
   },
   {
    "slug": "form-16-reader",
@@ -216,6 +301,36 @@
     "salary": "1500000"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "nre-nro-calculator",
+   "name": "NRE vs NRO vs FCNR calculator",
+   "group": "nri",
+   "blurb": "Which NRI account leaves you the most after tax in India and where you live, with repatriation limits and what to do when you move back.",
+   "url": "https://manishpolidas.github.io/taxbachat/nre-nro-calculator/",
+   "keywords": [
+    "nre",
+    "nro",
+    "fcnr",
+    "nri account",
+    "interest tds",
+    "dtaa",
+    "form 10f",
+    "repatriation",
+    "tax residency certificate"
+   ],
+   "example": {
+    "amt": "1000000",
+    "rnre": "6.5",
+    "rnro": "6.5",
+    "rfcnr": "4",
+    "fx": "2",
+    "country": "us",
+    "hrate": "24",
+    "trc": "y",
+    "other": "2000000"
+   },
+   "empty": "Enter an amount and at least one interest rate."
   },
   {
    "slug": "tds-reconciliation",

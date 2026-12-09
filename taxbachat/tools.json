@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 98,
+ "count": 100,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -1483,6 +1483,33 @@
    "empty": "Enter your property’s purchase and sale details to see the tax."
   },
   {
+   "slug": "rental-income-tax-calculator",
+   "name": "Rental income tax calculator",
+   "group": "money",
+   "blurb": "Tax on rent from a let-out home: the 30% deduction, property tax, loan interest, a loss, co-owners and TDS, in both regimes.",
+   "url": "https://manishpolidas.github.io/taxbachat/rental-income-tax-calculator/",
+   "keywords": [
+    "rent",
+    "rental income",
+    "house property",
+    "landlord",
+    "30% deduction",
+    "let out",
+    "tds on rent",
+    "194ib",
+    "vacancy",
+    "municipal tax"
+   ],
+   "example": {
+    "rent": "30000",
+    "mtax": "20000",
+    "int": "200000",
+    "salary": "1500000",
+    "months": "12"
+   },
+   "empty": "Enter the rent you get each month."
+  },
+  {
    "slug": "retirement-corpus-calculator",
    "name": "Retirement corpus calculator",
    "group": "money",
@@ -1585,6 +1612,39 @@
     "d80s": "30000"
    },
    "empty": "Enter your salary and what you plan to claim."
+  },
+  {
+   "slug": "multiple-properties-tax-calculator",
+   "name": "Multiple properties tax calculator",
+   "group": "money",
+   "blurb": "Own several homes? See which two to treat as self-occupied to pay the least tax, and the tax on the rest, in both regimes.",
+   "url": "https://manishpolidas.github.io/taxbachat/multiple-properties-tax-calculator/",
+   "keywords": [
+    "two houses",
+    "second house",
+    "third house",
+    "deemed let out",
+    "notional rent",
+    "self occupied",
+    "multiple houses",
+    "more than one property"
+   ],
+   "example": {
+    "kind_1": "self",
+    "exp_1": "300000",
+    "int_1": "150000",
+    "name_1": "Pune flat",
+    "kind_2": "self",
+    "exp_2": "240000",
+    "int_2": "120000",
+    "name_2": "Hometown house",
+    "kind_3": "vac",
+    "exp_3": "360000",
+    "int_3": "100000",
+    "name_3": "Goa flat",
+    "salary": "2500000"
+   },
+   "empty": "Add your homes and what each could fetch in rent."
   },
   {
    "slug": "capital-gains-exemption-calculator",

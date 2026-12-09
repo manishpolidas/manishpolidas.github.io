@@ -58,45 +58,24 @@
 
       var g = { st111a: 0, stSlab: 0, lt112a: 0, lt112: 0 };
       sales.forEach(function (s) { g[s.bucket] += s.gain; });
-      var before = { g: { st111a: v.oth_st || 0, stSlab: 0, lt112a: v.oth_lt || 0, lt112: 0 }, bf: { stl: v.bf_st || 0, ltl: v.bf_lt || 0 } };
-      var after = { g: { st111a: g.st111a + (v.oth_st || 0), stSlab: g.stSlab, lt112a: g.lt112a + (v.oth_lt || 0), lt112: g.lt112 }, bf: before.bf };
-      var d = Q.delta(v, before, after, year);
-      var n1 = d.n1, extra = d.extra, t1 = d.t1, t0 = d.t0;
+      var rest = Q.rest(v);
+      var d = Q.delta(v, rest, Q.plus(rest, g), year);
+      var n1 = d.n1, extra = d.extra, free = Math.min(n1.b.lt112a, Q.EXEMPT), cf = n1.cfST + n1.cfLT;
       var totalGain = Q.sum(sales.map(function (s) { return s.gain; }));
-      var lt112a = n1.b.lt112a, free = Math.min(lt112a, Q.EXEMPT);
-      var netTaxable = Q.sum(Object.keys(n1.b).map(function (x) { return n1.b[x]; }));
-      var cf = n1.cfST + n1.cfLT;
 
       // headline
-      var verdict, sub = [];
-      if (extra > 0) verdict = "Tax on these sales: <em>" + T.money(extra) + "</em>";
-      else if (totalGain < 0 || netTaxable <= 0) verdict = totalGain < 0 ? "A loss of <em>" + T.money(-totalGain) + "</em>, so no tax" : "<em>No tax</em> on these sales";
-      else verdict = "<em>No tax</em> on these sales";
-      if (extra <= 0 && netTaxable > 0) {
-        if (g.lt112a > 0 && n1.b.st111a + n1.b.stSlab + n1.b.lt112 === 0 && lt112a <= Q.EXEMPT) sub.push("The long-term gains on listed shares are within the ₹1.25 lakh a year that is tax-free.");
-        else sub.push("Your other income and the basic exemption or rebate cover it.");
-      }
-      if (extra > 0 && totalGain > 0) sub.push("That is " + T.pct(extra / totalGain, 1) + " of the " + T.money(totalGain) + " you gained.");
-      if (n1.b.lt112a > 0 && lt112a <= Q.EXEMPT && extra > 0) sub.push("Your long-term gains on listed shares are inside the ₹1.25 lakh free limit.");
-      if (cf > 0) sub.push("A loss of " + T.money(cf) + " carries forward for 8 years if you file your return on time.");
+      var hl = Q.headline(d, totalGain, "sales"), sub = hl.sub, verdict = hl.verdict;
       if (beyond) sub.push("This sale falls after tax year " + year + "; the figures use the " + year + " slabs.");
 
       // table
       var trows = sales.map(function (s) {
-        return [(s.name ? TB.esc(s.name) : "Sale " + s.n) + (s.name ? "" : ""), s.held, s.label, s.cost, s.S - s.X, s.gain];
+        return [s.name ? TB.esc(s.name) : "Sale " + s.n, s.held, s.label, s.cost, s.S - s.X, s.gain];
       });
       var table = { head: ["Sale", "Held", "Taxed as", "Cost", "Sale value less charges", "Gain or loss"], rows: trows,
         foot: ["Total", "", "", Q.sum(sales.map(function (s) { return s.cost; })), Q.sum(sales.map(function (s) { return s.S - s.X; })), totalGain] };
 
-      // rows under the verdict
-      var out = [];
-      var st1 = n1.b.st111a, st2 = n1.b.stSlab, lt1 = n1.b.lt112a, lt2 = n1.b.lt112;
-      if (st1) out.push(["Short-term, listed shares (20%)", st1]);
-      if (st2) out.push(["Short-term, unlisted shares (your slab rate)", st2]);
-      if (lt1) out.push(["Long-term, listed shares", lt1]);
-      if (lt1) out.push(["Of which tax-free, up to ₹1.25 lakh a year", -free]);
-      if (lt2) out.push(["Long-term, unlisted shares (12.5%)", lt2]);
-      out.push(["Your tax with these sales", t1.total], ["Your tax without them", t0.total], ["Extra tax from these sales", extra]);
+      var out = Q.typeRows(d, { st111a: "Short-term, listed shares (20%)", stSlab: "Short-term, unlisted shares (your slab rate)",
+        lt112a: "Long-term, listed shares", lt112: "Long-term, unlisted shares (12.5%)" });
 
       // hints
       var hint = [];
@@ -122,11 +101,7 @@
         work.push([(s.name ? TB.esc(s.name) : "Sale " + s.n), how, s.gain]);
       });
       if (v.oth_lt || v.oth_st) work.push(["Other gains you entered", "Long-term " + T.money(v.oth_lt || 0) + ", short-term " + T.money(v.oth_st || 0) + ". They count towards the same limits.", (v.oth_lt || 0) + (v.oth_st || 0)]);
-      if (n1.usedST || n1.usedLT) work.push(["Losses set off", "A short-term loss meets any gain, a long-term loss only long-term gains. Brought-forward losses are used the same way.", -(n1.usedST + n1.usedLT)]);
-      if (lt1) work.push(["Tax-free long-term gains on listed shares", "The first ₹1,25,000 a year (section 198 of the Income-tax Act, 2025; 112A before)", -free]);
-      work.push(["Tax on your income and these gains", "Slabs, special rates, rebate, surcharge and cess worked out by the same engine as the slab calculator", t1.total]);
-      work.push(["Less tax without these sales", "Your other income and any other gains you entered", -t0.total]);
-      work.push(["Extra tax from these sales", "", extra]);
+      work = work.concat(Q.workTail(d));
 
       var csv = [["Sale", "Bought", "Sold", "Quantity", "Held", "Taxed as", "Cost", "Sale value less charges", "Gain or loss"]].concat(sales.map(function (s) {
         return [s.name || "Sale " + s.n, s.bd, s.sd, s.qt, s.held, s.label, Math.round(s.cost), Math.round(s.S - s.X), Math.round(s.gain)];
@@ -136,7 +111,7 @@
         verdict: verdict, sub: sub.join(" "), table: table, rows: out,
         hint: hint.length ? hint.join("<br>") : "", work: work, csv: csv,
         notes: ["STT (securities transaction tax) is not deducted from the gain. Short-term gains need STT on the sale; long-term gains on listed shares need it on the purchase as well, with exceptions the government has notified. Rates are for sales from 23 July 2024."],
-        n: { gain: totalGain, st111a: n1.b.st111a, stSlab: n1.b.stSlab, lt112a: n1.b.lt112a, lt112: n1.b.lt112, free: free, tax: extra, with: t1.total, without: t0.total,
+        n: { gain: totalGain, st111a: n1.b.st111a, stSlab: n1.b.stSlab, lt112a: n1.b.lt112a, lt112: n1.b.lt112, free: free, tax: extra, with: d.t1.total, without: d.t0.total,
           cf: cf, g1: sales[0].gain, long1: sales[0].long ? 1 : 0 },
         share: "Tax on my share sales for " + year + ": " + T.money(extra) + " on gains of " + T.money(totalGain) + "."
       };

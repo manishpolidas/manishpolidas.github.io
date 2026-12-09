@@ -13,6 +13,11 @@ MEMO = ("Finance Bill, 2026: explanatory memorandum on direct taxes (surcharge o
 RULES = ("Income-tax Rules, 2026: rules 75 and 211 (Form 41 and Form 121)", "https://egazette.gov.in/")
 EFILE = ("Income Tax e-filing portal: help on capital gains and Schedule CG", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services")
 
+FUNDS = [("eq", "Equity-oriented fund (65% or more in Indian shares)"),
+         ("debt", "Debt fund (more than 65% in debt and money market)"),
+         ("etf", "Gold, silver or international ETF bought on the exchange"),
+         ("other", "Other fund: gold or international fund of funds, hybrid under 65% in both")]
+
 
 def person(ui, note=""):
     """The few facts about the person that every calculator here needs for the tax."""
@@ -193,6 +198,123 @@ def tools(ui):
         ],
         sources=[ACT, MEMO,
                  ("Income Tax Department: capital gains on shares and securities", "https://www.incometax.gov.in/iec/foportal/")],
+        verified=VERIFIED,
+    ))
+
+    # ------------------------------------------------------------------ mutual funds
+    mrow = (
+        fld("nm_{i}", "Fund name", "Optional, to tell the rows apart", "Flexi cap fund", kind="text")
+        + sel("ty_{i}", "Fund type", FUNDS, "Not sure? See the table below the calculator", pick="eq")
+        + date("bd_{i}", "Bought on", "For regular instalments use the SIP calculator")
+        + date("sd_{i}", "Sold on")
+        + fld("ci_{i}", "Amount invested", "₹ you paid for these units", "5,00,000")
+        + fld("rv_{i}", "Redemption value", "₹: units × NAV on the day, before exit load", "8,00,000")
+        + ui.opt("Exit load and the 2018 value",
+                 fld("xl_{i}", "Exit load or other charges on selling", "₹. Leave out STT.", dec=True)
+                 + fld("fm_{i}", "Value of these units on 31 January 2018", "₹ (units × NAV). Only for equity funds bought before 1 February 2018.", dec=True))
+    )
+    mf_form = (
+        ui.rep("m", "Your redemptions", mrow, label="Redemption", add="Add another redemption", most=20,
+               note="One row for each fund you sold, and one for each purchase date if you bought on several days.")
+        + ui.fs("IDCW", fld("idcw", "IDCW (dividend) received from funds this year",
+                            "Payouts from IDCW plans, added to your income at slab rates", "0"))
+        + person(ui)
+        + losses(ui)
+    )
+    out.append(dict(
+        slug="mutual-fund-tax-calculator",
+        group="invest",
+        also=["tax"],
+        order=11,
+        name="Mutual fund tax calculator",
+        blurb="Tax on equity, debt, gold, international and hybrid funds you sell, by fund type and holding period, with IDCW.",
+        keywords=["mutual fund", "sip", "equity fund", "debt fund", "gold fund", "international fund", "fund of funds", "hybrid",
+                  "arbitrage", "idcw", "dividend plan", "etf", "specified mutual fund", "ltcg", "stcg", "redemption"],
+        h1="Mutual fund tax calculator",
+        lede="Pick the type of fund, enter when you bought and sold and the amounts, and see whether the gain is short or "
+             "long term, which rate applies and the tax. Equity, debt, gold, international and hybrid funds are all taxed differently.",
+        form=mf_form,
+        script="t/eq-mf.js",
+        scripts=("t/eq-common.js",),
+        example={"ty_1": "eq", "bd_1": "2024-08-05", "sd_1": "2026-11-10", "ci_1": "500000", "rv_1": "800000",
+                 "inc": "2000000", "regime": "new"},
+        empty="Add a redemption to see the gain and the tax.",
+        related=["ltcg-exemption-on-shares", "indexation-on-debt-funds", "long-term-holding-periods", "elss",
+                 "tax-loss-harvesting", "carry-forward-losses", "shares-bought-before-february-2018", "advance-tax"],
+        assume="Assumes the fund type you pick is right for the units you hold, the gain is a capital gain (you are not a trader), "
+               "and all redemptions are in one tax year on or after 23 July 2024.",
+        sections=[
+            ("Which kind of fund is yours?", "<p>The law sorts funds by what they hold, not by what the fund house calls them. "
+             "Check the portfolio split in the fund’s factsheet.</p>" + ui.table(
+                 ["Fund", "Treated as", "Long-term after", "Short-term gain", "Long-term gain"],
+                 [["Equity funds, ELSS, index funds and ETFs on Indian shares, aggressive hybrid, most arbitrage and equity savings funds (65% or more in Indian shares)",
+                   "Equity-oriented", "12 months", "20%", "12.5% over ₹1.25 lakh a year"],
+                  ["Liquid, short-duration, corporate bond, gilt and other debt funds, conservative hybrid (more than 65% in debt and money market), bought from 1 April 2023",
+                   "Specified mutual fund", "Never", "Slab rate", "Slab rate too: no long-term rate"],
+                  ["The same debt funds bought before 1 April 2023", "Debt fund, older units", "24 months", "Slab rate", "12.5%, no indexation"],
+                  ["Gold, silver and international ETFs listed on an exchange", "Other listed unit", "12 months", "Slab rate", "12.5%"],
+                  ["Gold and international fund of funds, and hybrids under 65% in both shares and debt, bought from the fund house",
+                   "Other fund", "24 months", "Slab rate", "12.5%"]])
+             + "<p>Since 1 April 2025 a fund counts as a <em>specified mutual fund</em> only if it invests more than 65% in debt and money "
+               "market instruments (or 65% or more in units of such a fund). Before that the line was 35%. Gold, silver and "
+               "international funds and many hybrids that were pulled into slab rates in 2023 are therefore back to "
+               "long-term treatment. A fund of funds that invests in other equity funds counts as equity-oriented only "
+               "if it puts at least 90% in an exchange-traded fund that itself holds 90% in Indian shares.</p>"),
+            ("How it works", ui.steps([
+                ("Gain", "What you received (units × NAV), less exit load, less what you paid for the units."),
+                ("Clock", "Equity funds and listed ETFs: more than 12 months is long-term. Other funds: more than 24 months. "
+                 "Debt fund units bought from 1 April 2023 never become long-term."),
+                ("2018 rule", "Equity fund units bought before 1 February 2018 use the higher of your cost and the lower of the "
+                 "31 January 2018 value and the sale value."),
+                ("Set off and free limit", "Losses are set off first. The first ₹1.25 lakh of long-term gains on equity funds and "
+                 "listed shares in the year is tax-free, shared with the shares you sold."),
+                ("Tax", "Worked out on top of your other income, with IDCW added at slab rates."),
+            ])),
+            ("A worked example", "<p>You put ₹5,00,000 in an equity fund on 5 August 2024. On 10 November 2026 your units "
+             "are worth ₹8,00,000. Your other income is ₹20 lakh in the new regime.</p>" + ui.table(
+                 ["Step", "Sum", "Amount"],
+                 [["Gain", "₹8,00,000 − ₹5,00,000", "₹3,00,000"], ["Held", "27 months: long-term", ""],
+                  ["Tax-free", "First ₹1,25,000", "₹1,25,000"], ["Taxed at 12.5%", "₹1,75,000 × 12.5%", "₹21,875"],
+                  ["Cess at 4%", "₹21,875 × 4%", "₹875"], ["Tax", "", "₹22,750"]])
+             + "<p>Had the same units been a debt fund bought after 1 April 2023, the whole ₹3,00,000 would be added to "
+               "your income and taxed at your slab rate, 25% plus cess at ₹23 lakh of income, for ₹78,000.</p>"),
+            ("IDCW and switches", ui.bullets([
+                "<b>IDCW</b> (income distribution cum capital withdrawal, once called the dividend option) is taxed as "
+                "your income at slab rates in the year you get it, whatever the fund type. A fund house deducts 10% tax "
+                "if it pays you more than ₹10,000 in a year. From 2026-27 no interest on a loan taken to invest can be "
+                f"deducted from it. See the {ui.tool('dividend-tax-calculator', 'dividend tax calculator')}.",
+                "<b>Growth plans</b> pay nothing until you sell, and the gain is then a capital gain as above.",
+                "<b>Switching</b> from one fund to another, even in the same fund house, is a sale and a purchase: "
+                "it can create a gain and restarts the clock.",
+                "<b>Regular instalments.</b> Units are sold first-in, first-out, each with its own date. Use the "
+                f"{ui.tool('sip-capital-gains-calculator', 'SIP capital gains calculator')}.",
+                "<b>ELSS</b> units are equity-oriented funds; the 3-year lock-in is separate from the 12-month clock "
+                f"(see {ui.brk('elss')})."])),
+            ("Mistakes people make", ui.bullets([
+                "<b>Assuming every debt fund gets 12.5%.</b> Units bought from 1 April 2023 are taxed at slab rates "
+                "however long you hold them. The 2024 change removed indexation but did not bring them back to long-term.",
+                "<b>Assuming a hybrid is equity.</b> Aggressive hybrids qualify; conservative hybrids are debt; multi-asset funds "
+                "depend on their mix. Check the factsheet.",
+                "<b>Counting the ₹1.25 lakh limit again for each fund.</b> It is one limit for shares and equity funds together.",
+                "<b>Using the folio’s current value for gains you haven’t sold.</b> Only units you redeem are taxed.",
+                "<b>Forgetting the 2018 value</b> for equity funds bought before 1 February 2018."])),
+            ("Questions", ui.faq([
+                ("Are gold funds taxed like equity funds?",
+                 "No. Gold ETFs and gold funds are not equity-oriented, so there is no ₹1.25 lakh free limit and short-term "
+                 "gains are taxed at slab rates. Listed gold ETFs become long-term after 12 months; gold fund of funds "
+                 "after 24 months. Long-term gains are taxed at 12.5% without indexation."),
+                ("How are international funds taxed?",
+                 "A fund that invests abroad does not hold 65% in Indian shares, so it is not equity-oriented. Bought from "
+                 "the fund house, it is long-term after 24 months at 12.5%; sooner, at your slab rate. An international ETF "
+                 "listed on an Indian exchange follows the 12-month clock."),
+                ("Is there a tax-free limit for debt funds?",
+                 "No. The ₹1.25 lakh limit is only for equity-oriented funds and listed shares."),
+                ("Do I need to pay tax if my income is low?",
+                 "A resident whose other income is below the basic exemption limit has the unused part taken off the gains "
+                 "first. The 87A rebate helps with slab-rate gains but not with tax at 20% or 12.5%."),
+            ])),
+        ],
+        sources=[ACT, MEMO, ("AMFI: how mutual fund categories are defined (SEBI categorisation)", "https://www.amfiindia.com/")],
         verified=VERIFIED,
     ))
     return out

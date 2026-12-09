@@ -126,6 +126,58 @@
     return { extra: t1.total - t0.total, t0: t0, t1: t1, n0: n0, n1: n1, slab: slab };
   };
 
+
+  // ---- the headline and the rows under it, shared by the calculators that sell things
+  // d is the result of Q.delta, gain the total gain or loss in rupees, noun "sales" or "redemptions".
+  Q.headline = function (d, gain, noun) {
+    var T = TB.T, b = d.n1.b, extra = d.extra, cf = d.n1.cfST + d.n1.cfLT, sub = [], verdict;
+    var taxable = b.st111a + b.stSlab + b.lt112a + b.lt112;
+    if (extra > 0) {
+      verdict = "Tax on these " + noun + ": <em>" + T.money(extra) + "</em>";
+      if (gain > 0) sub.push("That is " + T.pct(extra / gain, 1) + " of the " + T.money(gain) + " you gained.");
+    } else if (gain < 0) {
+      verdict = "A loss of <em>" + T.money(-gain) + "</em>, so no tax";
+    } else {
+      verdict = "<em>No tax</em> on these " + noun;
+      if (taxable <= 0) sub.push("Losses cancel the gains.");
+      else if (b.st111a + b.stSlab + b.lt112 === 0 && b.lt112a <= Q.EXEMPT) sub.push("The gains are long-term gains on listed shares and equity funds, within the ₹1.25 lakh a year that is tax-free.");
+      else sub.push("Your other income is low enough that the unused basic exemption or the rebate covers the tax.");
+    }
+    if (extra > 0 && b.lt112a > 0 && b.lt112a <= Q.EXEMPT) sub.push("Your long-term gains on listed shares and equity funds are inside the ₹1.25 lakh free limit.");
+    if (cf > 0) sub.push("A loss of " + T.money(cf) + " carries forward for 8 years if you file your return by the due date.");
+    return { verdict: verdict, sub: sub };
+  };
+  // The figures under the headline: gains by type, what is free, the tax with and without.
+  Q.typeRows = function (d, names) {
+    var b = d.n1.b, free = Math.min(b.lt112a, Q.EXEMPT), out = [];
+    names = names || {};
+    if (b.st111a) out.push([names.st111a || "Short-term, listed shares and equity funds (20%)", b.st111a]);
+    if (b.stSlab) out.push([names.stSlab || "Short-term, taxed at your slab rate", b.stSlab]);
+    if (b.lt112a) out.push([names.lt112a || "Long-term, listed shares and equity funds", b.lt112a]);
+    if (b.lt112a) out.push(["Of which tax-free, up to ₹1.25 lakh a year", -free]);
+    if (b.lt112) out.push([names.lt112 || "Long-term, other assets (12.5%)", b.lt112]);
+    out.push(["Your tax with these gains", d.t1.total], ["Your tax without them", d.t0.total], ["Extra tax", d.extra]);
+    return out;
+  };
+  // The last steps of "How we worked it out".
+  Q.workTail = function (d) {
+    var T = TB.T, n1 = d.n1, b = n1.b, free = Math.min(b.lt112a, Q.EXEMPT), w = [];
+    if (n1.usedST || n1.usedLT) w.push(["Losses set off", "A short-term loss meets any gain, a long-term loss only long-term gains. Brought-forward losses work the same way.", -(n1.usedST + n1.usedLT)]);
+    if (b.lt112a) w.push(["Tax-free long-term gains on listed shares and equity funds", "The first ₹1,25,000 a year (section 198 of the Income-tax Act, 2025; 112A before)", -free]);
+    w.push(["Tax on your income and these gains", "Slabs, special rates, rebate, surcharge and cess, worked out by the same engine as the slab calculator", d.t1.total]);
+    w.push(["Less tax without them", "Your other income, and any other gains you entered", -d.t0.total]);
+    w.push(["Extra tax", "", d.extra]);
+    return w;
+  };
+  // The rest of the person's year as Q.delta wants it: what is already there, and brought-forward losses.
+  Q.rest = function (v) {
+    return { g: { st111a: v.oth_st || 0, stSlab: 0, lt112a: v.oth_lt || 0, lt112: 0 }, bf: { stl: v.bf_st || 0, ltl: v.bf_lt || 0 } };
+  };
+  Q.plus = function (rest, g) {
+    return { g: { st111a: rest.g.st111a + (g.st111a || 0), stSlab: rest.g.stSlab + (g.stSlab || 0), lt112a: rest.g.lt112a + (g.lt112a || 0), lt112: rest.g.lt112 + (g.lt112 || 0) }, bf: rest.bf };
+  };
+  Q.and = function (a) { return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; };
+
   // ---- what kind of fund
   // type: eq (65% or more in Indian shares), debt (more than 65% in debt and money market), etf (listed gold,
   // silver or international fund), other (everything else bought from the fund house).

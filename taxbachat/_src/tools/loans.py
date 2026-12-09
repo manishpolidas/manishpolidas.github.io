@@ -258,5 +258,139 @@ def _prepay(ui):
     )
 
 
+def _rentbuy(ui):
+    fld, seg, fs = ui.fld, ui.seg, ui.fs
+    form = (
+        fs("The home",
+           fld("price", "Price of the home", "The agreement value", "80,00,000")
+           + fld("down", "Down payment", "What you pay from savings; the rest is the loan", "16,00,000")
+           + fld("stamp", "Stamp duty and registration, % of the price", "Set by your state, often 5% to 8% in all; "
+                 "blank means 7", "7", dec=True, val="7")
+           + fld("maint", "Maintenance and property tax, a year", "Society charges plus the municipal tax", "48,000"))
+        + fs("The loan",
+             fld("rate", "Interest rate, % a year", "", "8.5", dec=True)
+             + fld("ten", "Tenure in years", "", "20", dec=True))
+        + fs("Renting instead",
+             fld("rent", "Rent for a similar home, a month", "", "25,000")
+             + fld("rise", "Rent and maintenance rise, % a year", "Blank means 5", "5", dec=True, val="5"))
+        + fs("What you expect",
+             fld("app", "The home's price rises, % a year", "An assumption, not a forecast; blank means 5", "5", dec=True,
+                 val="5")
+             + fld("ret", "Investments earn, % a year after tax", "What the down payment and monthly savings would earn; "
+                   "blank means 8", "8", dec=True, val="8")
+             + fld("sell", "Costs of selling, % of the price", "Brokerage and the like; blank means 2", "2", dec=True,
+                   val="2")
+             + fld("yrs", "Years to compare", "How long you'd stay, up to 40", "20", val="20"))
+        + fs("Your income, for the tax effects",
+             fld("salary", "Your salary a year", "Gross, with any HRA; blank compares before tax", "24,00,000", p="salary")
+             + fld("basic", "Basic pay and DA a year", "For the HRA exemption", "12,00,000", p="basic")
+             + fld("hra", "HRA in your salary, a year", "Blank if you get none", "6,00,000", p="hra")
+             + seg("city", "You live in", [("metro", "One of 8 big cities"), ("other", "Elsewhere")],
+                   "Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune or Ahmedabad", p="city")
+             + fld("c80", "80C you already use", "EPF, PPF, insurance, school fees; the home's principal can fill the rest",
+                   "1,00,000")
+             + fld("oded", "Other old-regime deductions", "80D, NPS and the like", "25,000"))
+    )
+    taxes = ui.bullets([
+        "<b>Interest.</b> Up to ₹2 lakh a year of interest on the loan for the home you live in comes off your income, in the "
+        "old regime only (section 24(b), now 22). The new regime gives nothing for it.",
+        "<b>Principal, stamp duty and registration.</b> They count under section 80C (now 123), within its ₹1.5 lakh limit "
+        "shared with EPF, PPF and the rest, in the old regime only. Stamp duty counts in the year you pay it.",
+        "<b>HRA.</b> While you rent, part of the HRA in your salary is tax-free in the old regime: the least of the HRA, rent "
+        "minus 10% of basic pay and DA, and 50% of basic and DA in the eight big cities (40% elsewhere). Move into a home you "
+        "own and that exemption goes.",
+        "<b>Selling.</b> Held for more than 2 years, the gain is taxed at 12.5% without indexation (section 112, now 197); "
+        "sooner, at your slab rate. Stamp duty and registration are part of the cost. Reinvest the gain in another home and "
+        "section 54 (now 82) can exempt it.",
+        "<b>Selling within five years.</b> Sell before five years from the end of the tax year you got possession and the "
+        "principal and stamp duty claimed under 80C are added back to your income that year.",
+    ])
+    worked = ui.table(
+        ["", "Buy", "Rent and invest"],
+        [["Up front", "₹16 lakh down + ₹5.6 lakh stamp duty", "₹21.6 lakh invested"],
+         ["Year 1 spending", "EMIs ₹6,66,488 + maintenance ₹48,000", "Rent ₹3,00,000; ₹4,14,488 more invested"],
+         ["After 20 years", "Home ₹2.12 crore − 2% to sell = ₹2.08 crore", "Investments ₹2.42 crore"],
+         ["Ahead by", "", "₹33.9 lakh"]])
+    return dict(
+        slug="rent-vs-buy-calculator",
+        group="money",
+        order=14,
+        name="Rent vs buy calculator",
+        blurb="Year by year, whether buying a home with a loan or renting and investing leaves you richer, with the tax "
+              "effects of each.",
+        keywords=["rent or buy", "buy or rent", "house", "flat", "home loan", "hra", "stamp duty", "property",
+                  "net worth", "break-even", "appreciation"],
+        h1="Rent vs buy calculator",
+        lede="Compare buying a home with a loan against renting a similar one and investing what you don't spend. It shows "
+             "what each leaves you with every year, the year buying pulls ahead, and the tax on both sides: home-loan "
+             "deductions, the HRA you give up and capital gains when you sell.",
+        form=form,
+        script="t/loan-rentbuy.js",
+        scripts=("t/loan-lib.js",),
+        layout="stack",
+        example={"price": "8000000", "down": "1600000", "maint": "48000", "rate": "8.5", "ten": "20", "rent": "25000",
+                 "salary": "2400000", "basic": "1200000", "hra": "600000", "c80": "100000"},
+        css=CSS,
+        who=["home", "tenant", "salaried"],
+        related=["home-loan-interest-24b", "home-loan-principal-and-stamp-duty", "hra-exemption",
+                 "hra-and-home-loan-together", "section-54-new-house", "long-term-holding-periods",
+                 "choose-the-cheaper-regime"],
+        assume="Price rises, rent rises and returns are assumptions, not forecasts. Tax uses today's slabs and your salary "
+               "as it is now.",
+        sections=[
+            ("How it works", ui.steps([
+                ("The same money both ways", "If you buy, you pay the down payment, stamp duty and registration, then EMIs, "
+                 "maintenance and property tax. If you rent, the cash you'd have put down is invested instead, and you pay "
+                 "rent."),
+                ("Whoever spends less invests the rest", "Each month we compare what the two cost, tax included. The cheaper "
+                 "side invests the difference at the return you expect. Once the loan is paid off, the buyer usually spends "
+                 "less and starts investing."),
+                ("Net worth if you stopped that year", "For buying: the home's value, less selling costs, the loan left and "
+                 "the tax on selling, plus any investments. For renting: the investments."),
+                ("Break-even", "The first year from which buying stays ahead. If it never does within the years you chose, "
+                 "renting wins on these assumptions."),
+            ])),
+            ("A worked example", "<p>An ₹80 lakh flat with ₹16 lakh down, 7% stamp duty and registration, ₹48,000 a year of "
+             "maintenance and a loan at 8.5% for 20 years (EMI ₹55,541), against ₹25,000 a month of rent rising 5% a year. "
+             "The home gains 5% a year and investments earn 8% after tax; before income tax:</p>" + worked +
+             "<p>Renting comes out ahead here because the rent is 3.75% of the price a year while the loan costs 8.5%. If "
+             "the flat gains 6% a year instead of 5%, buying pulls ahead in year 16. Add your salary to see how the tax "
+             "breaks change it.</p>"),
+            ("The tax on each side", taxes),
+            ("Mistakes to avoid", ui.bullets([
+                "Comparing the EMI with the rent. Part of the EMI repays the loan and builds what you own; the interest, "
+                "maintenance and stamp duty are the real costs to set against rent.",
+                "Forgetting what the down payment would have earned. ₹20 lakh invested at 8% a year doubles in about 9 years.",
+                "Assuming prices only rise. In many cities they have stayed flat for years at a time. Try 2% or 3% and see.",
+                "Leaving out stamp duty and selling costs. Together they are often 7% to 10% of the price, which is why "
+                "buying for a few years rarely pays.",
+                "Counting the home-loan deductions in the new regime. They work only in the old regime, and many salaried "
+                "people pay less tax in the new one anyway.",
+            ])),
+            ("Questions", ui.faq([
+                ("Can I claim HRA and home-loan interest together?", "Yes, if you rent where you live and own a home "
+                 "elsewhere, or one still being built, in the old regime. This calculator assumes you move into the home you "
+                 "buy, so the HRA exemption stops."),
+                ("Why does renting often win at first?", "Buying starts with stamp duty, registration and, if you sold, "
+                 "selling costs: money that's gone. The home has to gain enough to cover those, and the interest, before "
+                 "buying catches up."),
+                ("What return should I expect on investments?", "No one knows. Use what you'd really earn after tax on the "
+                 "mix you'd hold: deposits and debt funds give less, equity funds have given more over long periods but with "
+                 "big swings. Try a few values."),
+                ("Does this count the rent I'd save on a home I own?", "Yes, in effect: the buyer pays no rent, and that is "
+                 "what lets the buyer's spending fall below the renter's once the loan is paid off."),
+                ("What about a home that is still being built?", "This assumes you move in now. With a home under "
+                 "construction you pay rent and EMIs together, and interest before possession is deducted in five parts "
+                 "from the year you get possession."),
+            ])),
+        ],
+        sources=[
+            ("Income Tax Department: deductions in each regime (24(b), 80C)",
+             "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1"),
+        ],
+        verified=VERIFIED,
+    )
+
+
 def tools(ui):
-    return [_emi(ui), _prepay(ui)]
+    return [_emi(ui), _prepay(ui), _rentbuy(ui)]

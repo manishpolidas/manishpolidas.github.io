@@ -5,6 +5,15 @@ VERIFIED = "2026-12-09"
 
 EFILE_FAQ = ("Income Tax Department e-filing portal: tax payments under the Income-tax Act, 2025 (sections 404, 408, "
              "424 and 425)", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/tax-payments")
+INT_FAQ = ("Income Tax Department: FAQs on interest under sections 423, 424, 425 and 426 of the Income-tax Act, 2025 "
+           "(234A, 234B and 234C of the 1961 Act)",
+           "https://www.incometaxindia.gov.in/documents/d/guest/faqs-on-interest-under-section-423-424-425-426")
+MEMO = ("Memorandum explaining the Finance Bill, 2026 (Budget of 1 February 2026): changes from tax year 2026-27, "
+        "among them the 31 August return date for business or professional income without an audit",
+        "https://www.indiabudget.gov.in/doc/memo.pdf")
+SLABS = ("e-filing portal, ITR-2 FAQs: new-regime slabs from nil to ₹4 lakh up to 30% above ₹24 lakh, and the "
+         "rebate for taxable income up to ₹12 lakh", "https://www.incometax.gov.in/iec/foportal/help/all-topics/"
+         "e-filing-services/itr-2/itr-2-faqs")
 NEW_ACT = ("Income Tax Department e-filing portal: objective and scope of the Income-tax Act, 2025 (tax year, "
            "section 202 for the new regime, section 58 for presumptive tax)",
            "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/objective-and-scope-new-act")
@@ -138,7 +147,8 @@ def _itax(ui):
                  "c80": "150000", "d80": "25000", "tds": "140000"},
         layout="stack",
         assume="For an individual, with figures for the whole year. Gains are after this year’s losses. Interest "
-               "for paying late, losses brought forward and agricultural income are left out.",
+               "for paying late, losses brought forward, agricultural income and the ₹7.5 lakh ceiling on employer "
+               "retirement contributions are left out.",
         related=["choose-the-cheaper-regime", "standard-deduction", "rebate-87a-new-regime", "hra-exemption",
                  "section-80c", "employer-nps-contribution", "home-loan-interest-24b",
                  "house-property-loss-against-salary", "savings-interest-80tta", "ltcg-exemption-on-shares",
@@ -202,7 +212,7 @@ def _itax(ui):
                 + ui.tool("home-loan-tax-calculator", "home loan tax calculator"),
             ])),
         ],
-        sources=[EFILE_FAQ, NEW_ACT],
+        sources=[SLABS, MEMO, EFILE_FAQ, NEW_ACT],
         verified=VERIFIED,
     )
 
@@ -330,7 +340,7 @@ def _advance(ui):
                  "Keep the challan: you enter it in your return."),
             ])),
         ],
-        sources=[EFILE_FAQ, NEW_ACT],
+        sources=[EFILE_FAQ, INT_FAQ, NEW_ACT],
         verified=VERIFIED,
     )
 
@@ -353,8 +363,9 @@ def _interest(ui):
         + ui.fs("Self-assessment tax and your return",
                 fld("sat", "Self-assessment tax you paid", "The tax part only, not interest or fee")
                 + date("satd", "Date you paid it", "Blank: the day you file")
-                + date("due", "Due date of your return", "Blank: 31 July after the year. 31 August from 2026-27 with "
-                       "business income and no audit; 31 October with an audit (21 November 2026 for 2025-26).")
+                + date("due", "Due date of your return", "Blank: 31 July after the year, or 31 August if you have "
+                       "business income (set under You, below) and no audit. With an audit, 31 October (21 November 2026 "
+                       "for 2025-26).")
                 + date("filed", "Date you filed, or will file", "Blank: on the due date"))
         + ui.opt("You", _you(ui, "Residents 60 or older with no business income owe no 234B or 234C"),
                  "Optional: seniors and presumptive income")
@@ -439,7 +450,7 @@ def _interest(ui):
                  "partnership firm, or several payments on different dates you want worked exactly."),
             ])),
         ],
-        sources=[EFILE_FAQ, CIRC_7, NEW_ACT],
+        sources=[INT_FAQ, EFILE_FAQ, MEMO, CIRC_7, NEW_ACT],
         verified=VERIFIED,
     )
 

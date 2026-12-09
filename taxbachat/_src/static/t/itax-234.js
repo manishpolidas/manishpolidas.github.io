@@ -13,7 +13,7 @@
       var age = Math.round(g("age")), res = v.res !== "nr", business = v.bt === "yes" || v.bt === "pres", single = v.bt === "pres";
       var pl = X.plan(year, single), tax = g("tax"), tds = g("tds"), fix = [];
       if (!tax) return { empty: true, emptySub: "Enter the tax on your income for the year: the total tax in your return." };
-      var due = X.ok(v.due) ? v.due : pl.due, filed = X.ok(v.filed) ? v.filed : due;
+      var given = X.ok(v.due), due = given ? v.due : business ? pl.dueBiz : pl.due, filed = X.ok(v.filed) ? v.filed : due;
       if (due < pl.april) return { empty: true, emptySub: "The due date for " + year + " can’t be before 1 April " + pl.april.slice(0, 4) + "." };
       if (filed < pl.april) return { empty: true, emptySub: "A return for " + year + " can only be filed from 1 April " + pl.april.slice(0, 4) + "." };
       var paid = [g("p1"), g("p2"), g("p3"), g("p4"), g("p5")], sat = g("sat"), satd = X.ok(v.satd) ? v.satd : sat ? filed : "";
@@ -62,6 +62,7 @@
         "We take the self-assessment tax you enter as tax alone. The interest and any fee paid with it don’t reduce the tax still due.",
         "The department works out the final figure when it processes your return; if tax is still unpaid then, 234B runs to that date."
       ]);
+      if (business && !given) notes.unshift("We took " + X.words(due) + " as the due date of your return: the date for business or professional income without an audit. With an audit it is 31 October (21 November 2026 for 2025-26). Enter your own due date to change it.");
       if (single) notes.unshift("With presumptive income under 44AD or 44ADA, only the 15 March instalment counts for 234C.");
       if (a.months && !hint) notes.unshift("A late return also costs a fee under 234F: see the <a href=\"" + TB.base + "late-filing-fee-calculator/\">late filing fee calculator</a>.");
 

@@ -306,7 +306,7 @@
         my.PINNED[s.key] ? "Your numbers are saved. Open it to see the result." : "No result yet. Open it to finish.";
       return '<li data-key="' + esc(s.key) + '"><div><b>' + esc(s.name) + '</b><p class="my-s1">' + esc(sum) + "</p>" +
         '<p class="my-s2">' + esc(s.at ? "Saved " + my.when(s.at, now) : "Saved in this browser") + "</p></div>" +
-        '<div class="my-acts">' + (s.gone ? "" : '<a class="btn ghost small" href="' + esc(s.url) + '" aria-label="Open ' + esc(s.name) + '">Open</a>') +
+        '<div class="my-acts">' + (s.gone ? "" : '<a class="btn ghost small" href="' + esc(s.url + my.query(s.v)) + '" aria-label="Open ' + esc(s.name) + '">Open</a>') +
         '<button type="button" class="lnk" data-del="' + esc(s.key) + '" aria-label="Delete ' + esc(s.name) + '">Delete</button></div></li>';
     }).join("") + "</ul>";
   }

@@ -215,14 +215,16 @@
     }
     return /^[\w.:-]{1,40}$/.test(s) ? s : null;
   };
-  my.link = function (slug, v) {
+  // The "?a=1&b=x" part of such a link ("" when there is nothing to carry).
+  my.query = function (v) {
     var p = [];
     keys(v).forEach(function (k) {
       var x = my.linkValue(v[k]);
       if (x != null && /^[\w-]{1,60}$/.test(k)) p.push(encodeURIComponent(k) + "=" + encodeURIComponent(x));
     });
-    return TB.site + "/" + slug + "/" + (p.length ? "?" + p.join("&") : "");
+    return p.length ? "?" + p.join("&") : "";
   };
+  my.link = function (slug, v) { return TB.site + "/" + slug + "/" + my.query(v); };
 
   // ---------------------------------------------------------------- dates (India time unless told otherwise)
 

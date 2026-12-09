@@ -280,8 +280,11 @@ def law_sentence(b):
                   " its new number is still being checked here.")
 
 
+STATED_RATE = re.compile(r"\bat [\d.]+%")  # a basis like "on ₹1.25 lakh of gains at 12.5% plus cess" names its rate
+
+
 def rate_words(r, basis=""):
-    if r is None or "%" in basis:
+    if r is None or STATED_RATE.search(basis):
         return ""
     slab = round(r / 1.04 * 100, 2)
     if abs(slab - 30) < 0.01:
@@ -296,6 +299,23 @@ def worth_line(b):
         return ""
     rw = rate_words(b["rate"], b["basis"])
     return f"Up to {inr(b['upto'])} a year {b['basis']}" + (f", {rw}" if rw else "") + "."
+
+
+def worth_math(b):
+    """The sum behind the figure, and what the same amount saves at lower slabs; "" when it isn't a simple product."""
+    r, u = b["rate"], b["upto"]
+    if not u or not r:
+        return ""
+    amt = round(u / r)
+    if abs(amt * r - u) > 1:
+        return ""
+    if abs(r - 0.312) < 1e-9:
+        return (f"The sum: {inr(amt)} × 31.2%, the 30% slab plus 4% cess = {inr(u)}. In the 20% slab it would be "
+                f"{inr(round(amt * 0.208))}, and in the 5% slab {inr(round(amt * 0.052))}, or nothing if the rebate already "
+                f"clears your tax.")
+    if abs(r - 0.13) < 1e-9:
+        return f"The sum: {inr(amt)} × 13%, the 12.5% rate plus 4% cess = {inr(u)}."
+    return ""
 
 
 def dl_answer(b):
@@ -494,19 +514,65 @@ WA = ('<svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="curren
       '-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8'
       '-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>')
 X_MARK = ('<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" '
-          'stroke="#000" stroke-width="1.4"/><path d="M6.5 6.5l7 7M13.5 6.5l-7 7" stroke="#000" stroke-width="1.4"/></svg>')
+          'stroke="currentColor" stroke-width="1.4"/><path d="M6.5 6.5l7 7M13.5 6.5l-7 7" stroke="currentColor" '
+          'stroke-width="1.4"/></svg>')
+
+
+def menu_links():
+    """The menu's groups of links, keeping only calculators and pages that this build has."""
+    B = C.BASE
+
+    def T(slug, label):
+        return (B + slug + "/", label) if slug in TOOLBY else None
+
+    def P(rel, label):
+        return (B + rel, label) if rel in EXTRA_RELS else None
+
+    groups = [
+        ("Tax breaks", [(B, "All breaks, with filters"), (B + "all/", "A to Z"),
+                        (B + "new-for-2026-27/", "What changed for 2026-27"), (B + "states/", "By state"),
+                        (B + "sections/", "Old to new section finder")]),
+        ("Calculators", [(B + "calculators/", "All calculators"), (B + "old-vs-new/", "Old vs new regime"),
+                         (B + "salary-simulator/", "Salary tax-saving simulator"),
+                         T("income-tax-calculator", "Income tax calculator"),
+                         T("in-hand-salary-calculator", "In-hand salary"), T("hra-calculator", "HRA exemption"),
+                         T("capital-gains-statement-analyser", "Capital gains from a broker’s file")]),
+        ("Plan and file", [P("calendar/", "Tax calendar"), (B + "deadlines/31-march/", "Before 31 March"),
+                           T("missing-tax-benefits", "Am I missing a tax benefit?"),
+                           T("which-itr-form", "Which ITR form?"), T("form-16-reader", "Read my Form 16"),
+                           T("notice-explainer", "I got a tax notice")]),
+        ("Learn", [P("guides/", "Guides for your situation"), P("ask/", "Ask a question"),
+                   P("changes/", "Changes in the law"), P("myths/", "Tax myths"), P("quiz/", "Tax quiz"),
+                   P("tips/", "Month by month"), P("languages/", "In your language")]),
+        ("Yours", [P("my/", "My TaxBachat"), (B + "my-list/", "My saved breaks"), (B + "agent/", "For your AI agent"),
+                   (B + "about/", "How we check")]),
+    ]
+    return [(g, [x for x in xs if x]) for g, xs in groups]
+
+
+_HEADER = []
 
 
 def header():
-    nav = [
-        (C.BASE, "All breaks", ""), (C.BASE + "all/", "A to Z", ""),
-        (C.BASE + "old-vs-new/", "Old vs new", ""), (C.BASE + "salary-simulator/", "Salary simulator", "hide"),
-        (C.BASE + "deadlines/31-march/", "31 March", "hide"), (C.BASE + "agent/", "For your agent", "hide"),
-    ]
-    links = "".join(f'<a{f" class={chr(34)}{c}{chr(34)}" if c else ""} href="{h}">{t}</a>' for h, t, c in nav)
-    return (f'<div class="w"><div class="bar"><a class="logo" href="{C.BASE}">{LOGO}{C.SITE_NAME}</a>'
-            f'<nav class="links" aria-label="Site">{links}'
-            f'<a class="mine" id="mine" href="{C.BASE}my-list/" hidden>My list<b></b></a></nav></div></div>')
+    """The site bar: a few links (fewer on small screens), the menu with everything, and the theme switch."""
+    if _HEADER:
+        return _HEADER[0]
+    B = C.BASE
+    inline = [(B, "Breaks", "m1"), (B + "calculators/", "Calculators", ""), (B + "old-vs-new/", "Old vs new", "m2")]
+    inline += [(B + rel, t, "m1") for rel, t in (("calendar/", "Calendar"), ("ask/", "Ask")) if rel in EXTRA_RELS]
+    links = "".join(f'<a{f" class={chr(34)}{c}{chr(34)}" if c else ""} href="{h}">{t}</a>' for h, t, c in inline)
+    mine = (f'<a class="mine m2" id="mine" href="{B}my/" data-always>Mine<b></b></a>' if "my/" in EXTRA_RELS
+            else f'<a class="mine m2" id="mine" href="{B}my-list/" hidden>My list<b></b></a>')
+    yr = lambda t: re.sub(r"(\d{4}-\d{2})", r'<span class="yr">\1</span>', E(t))
+    cols = "".join(f'<div><b>{E(g)}</b>' + "".join(f'<a href="{h}">{yr(t)}</a>' for h, t in xs) + "</div>"
+                   for g, xs in menu_links() if xs)
+    _HEADER.append(
+        f'<div class="w"><div class="bar"><a class="logo" href="{B}">{LOGO}{C.SITE_NAME}</a>'
+        f'<nav class="links" aria-label="Site">{links}{mine}'
+        f'<details class="menu"><summary>Menu</summary><div class="mp">{cols}</div></details>'
+        f'<button class="theme" id="theme" type="button" aria-label="Dark theme" aria-pressed="false"></button>'
+        f'</nav></div></div>')
+    return _HEADER[0]
 
 
 def footer():
@@ -521,16 +587,29 @@ def footer():
         ("salary-simulator/", "Salary tax-saving simulator"), ("old-vs-new/", "Old vs new regime calculator"),
         ("sections/", "Old to new section finder"),
         ("new-for-2026-27/", "What changed for 2026-27"), ("states/", "Tax breaks by state"),
+    ] + [(rel, t) for rel, t in (
+        ("my/", "My TaxBachat"), ("ask/", "Ask TaxBachat"), ("calendar/", "Tax calendar"),
+        ("changes/", "Changes in the law"), ("guides/", "Guides"), ("languages/", "In your language"),
+        ("myths/", "Tax myths"), ("quiz/", "Tax quiz"), ("tips/", "Month by month")) if rel in EXTRA_RELS] + [
         ("my-list/", "My list"), ("agent/", "For your agent"), ("about/", "How we check"),
-        ("breaks.json", "The data (JSON)"), ("llms.txt", "llms.txt"),
+        ("breaks.json", "The data (JSON)"), ("tools.json", "Calculators (JSON)"), ("llms.txt", "llms.txt"),
     ]
     ev = "".join(f'<a href="{C.BASE}{h}">{E(t)}</a>' for h, t in every)
+    calc = f'<a href="{C.BASE}calculators/">All calculators</a>' + "".join(
+        f'<a href="{group_url(g)}">{E(GROUPS[g][0])}</a>' for g in GROUPS
+        if any(t["group"] == g or g in t.get("also", []) for t in TOOLS))
     return (f'<footer><div class="w"><nav class="sitemap" aria-label="Every page">'
             f'<div><h2>Topics</h2>{topics}</div><div><h2>Who it’s for</h2>{who}</div>'
+            f'<div><h2>Calculators</h2>{calc}</div>'
             f'<div><h2>Deadlines</h2>{dls}</div><div><h2>Every page</h2>{ev}</div></nav>'
             f'<p>Information, not advice. Figures are for tax year {C.TAX_YEAR} under the Income-tax Act, 2025 and the '
             f'Income-tax Rules, 2026, updated {C.UPDATED_WORDS}. Check with a chartered accountant before you act. '
             f'Not affiliated with the Income Tax Department or any government body.</p></div></footer>')
+
+
+# Runs before the page paints, so a saved dark or light choice never flashes the other theme.
+THEME_JS = ('<script>try{var t=localStorage.getItem("tb-theme");if(t==="dark"||t==="light")'
+            'document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>')
 
 
 def page(rel, title, desc, body, scripts=(), ld=None, lang="en-IN"):
@@ -546,7 +625,7 @@ def page(rel, title, desc, body, scripts=(), ld=None, lang="en-IN"):
         f'<meta property="og:type" content="website"><meta property="og:site_name" content="{C.SITE_NAME}">'
         f'<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">'
         f'<meta property="og:url" content="{E(url)}"><meta property="og:locale" content="en_IN">'
-        f'<meta name="twitter:card" content="summary"><meta name="theme-color" content="#E4E6E9">'
+        f'<meta name="twitter:card" content="summary"><meta name="theme-color" content="#E4E6E9">{THEME_JS}'
         f'<link rel="icon" href="{ASSETS["favicon.svg"]}" type="image/svg+xml">{pre}'
         f'<link rel="stylesheet" href="{ASSETS["site.css"]}">{ldj}</head>'
         f'<body>{header()}{body}{footer()}{js}</body></html>\n'
@@ -628,7 +707,7 @@ def md_line(b):
 
 def break_md(b):
     L = [f"# {b['name']}", "", b["lede"], ""]
-    L.append(f"- Worth: {worth_line(b) or ('Depends on your numbers' + (', ' + b['basis'] if b['basis'] else '') + '.')}")
+    L.append(f"- Worth: {(worth_line(b) + (' ' + worth_math(b) if worth_math(b) else '')) or ('Depends on your numbers' + (', ' + b['basis'] if b['basis'] else '') + '.')}")
     L.append(f"- Deadline: {dl_answer(b)}")
     L.append(f"- Regime: {C.REGIMES[b['regime']][1]}.")
     L.append(f"- Kind: {C.KIND_TAG[b['kind']]}. Done by: {C.BY[b['by']][0]}.")
@@ -903,7 +982,8 @@ def build_break(b):
     need = "".join(f"<li>{E(x)}</li>" for x in b["need"])
     watch = "".join(f"<li>{E(x)}</li>" for x in b["watch"])
     qas = [("How much can it save in 2026-27?",
-            (worth_line(b) + " What it saves you depends on your income and the rest of your return.") if b["upto"]
+            (worth_line(b) + (" " + worth_math(b) if worth_math(b) else "")
+             + " What it saves you depends on your income and the rest of your return.") if b["upto"]
             else "It depends on your numbers" + (f": {b['basis']}." if b["basis"] else ".")),
            ("What is the deadline?", dl_answer(b)),
            ("Does it work in the new regime?",
@@ -1370,8 +1450,15 @@ def build_files():
          "## Files", "", f"- [Every break as Markdown]({C.SITE}/breaks.md)", f"- [Every break as JSON]({C.SITE}/breaks.json)",
          f"- [States as JSON]({C.SITE}/states.json)", f"- [Salary tax-saving simulator]({C.SITE}/salary-simulator/)",
          f"- [Old vs new regime calculator]({C.SITE}/old-vs-new/)",
-         f"- [Section finder, 1961 to 2025]({C.SITE}/sections/)", "", "## Breaks", ""]
+         f"- [Section finder, 1961 to 2025]({C.SITE}/sections/)", f"- [Every calculator as JSON]({C.SITE}/tools.json)",
+         "", "## Breaks", ""]
     L += [f"- [{b['name']}]({b['mdurl']}): {b['line']}" for b in BR]
+    if TOOLS:
+        L += ["", "## Calculators", "", "Each runs in the browser; nothing you type leaves it.", ""]
+        L += [f"- [{t['name']}]({C.SITE}/{t['slug']}/): {t['blurb']}" for t in sorted(TOOLS, key=lambda t: (t['order'], t['name']))]
+    if EXTRA_PAGES:
+        L += ["", "## Other pages", ""]
+        L += [f"- [{pg['title']}]({C.SITE}/{pg['rel']}): {pg['desc']}" for pg in EXTRA_PAGES]
     write("llms.txt", "\n".join(L) + "\n")
 
 
@@ -1783,10 +1870,10 @@ PAGE_FIELDS = {"rel", "title", "desc", "body", "scripts", "css", "data", "lang",
 EXTRA_EXT = (".ics", ".json", ".txt", ".md", ".csv", ".xml")
 
 
-def build_extra():
-    """Pages and files from modules in _src/tools/ that define pages(UI) or files(UI)."""
+def load_extra():
+    """Pages and files from modules in _src/tools/ that define pages(UI) or files(UI), checked but not yet written."""
     taken = set(BYSLUG) | set(TOOLBY) | RESERVED | {p["slug"] for p in PINNED}
-    seen, out = set(), []
+    seen, out, files = set(), [], []
     for f in sorted((HERE / "tools").glob("*.py")):
         if f.name.startswith("_"):
             continue
@@ -1807,9 +1894,22 @@ def build_extra():
             out.append(pg)
         for rel, text in (mod.files(UI) if hasattr(mod, "files") else []):
             assert rel.endswith(EXTRA_EXT) and re.fullmatch(r"[a-z0-9][a-z0-9/._-]*", rel) and ".." not in rel, f"{f.name}: bad file {rel}"
-            assert not (OUT / rel).exists() and rel not in ("sitemap.xml", "llms.txt"), f"{f.name}: {rel} is already written"
-            write(rel, text)
-    for pg in out:
+            assert rel not in OWN_FILES and rel.split("/")[0] not in taken, f"{f.name}: {rel} clashes with a file or page"
+            assert rel not in {r for r, _ in files}, f"{f.name}: two files at {rel}"
+            files.append((rel, text))
+    return out, files
+
+
+OWN_FILES = {"sitemap.xml", "llms.txt", "breaks.json", "breaks.md", "states.json", "tools.json"}
+EXTRA_PAGES, EXTRA_FILES = load_extra()
+EXTRA_RELS = {pg["rel"] for pg in EXTRA_PAGES}
+
+
+def build_extra():
+    for rel, text in EXTRA_FILES:
+        assert not (OUT / rel).exists(), f"{rel} is already written"
+        write(rel, text)
+    for pg in EXTRA_PAGES:
         css = f'<style>{pg["css"]}</style>' if pg.get("css") else ""
         data = f'<script type="application/json" id="tb-data">{jdump(pg["data"])}</script>' if pg.get("data") is not None else ""
         body = f'<main class="w">{css}{curly(pg["body"])}</main>{data}'

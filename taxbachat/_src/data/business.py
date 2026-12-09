@@ -457,10 +457,10 @@ B = [
         topic="startup", kind="Deduction", by="C", regime="both",
         upto=0, basis="", rate=0.312,
         dl="", who=["startup"],
-        old="80-IAC", new="", src="startup",
+        old="80-IAC", new="140", src="startup",
         steps=[
-            ("Get DPIIT recognition", "Register on the Startup India portal as a private limited company, LLP or registered partnership working on innovation."),
-            ("Apply for the tax certificate", "Apply to the Inter-Ministerial Board through the Startup India portal. Only companies and LLPs qualify for 80-IAC."),
+            ("Get DPIIT recognition", "Register on the Startup India portal as a private limited company or LLP working on innovation, and apply for recognition."),
+            ("Apply for the tax certificate", "Apply to the Inter-Ministerial Board through the Startup India portal. Partnership firms and cooperative societies can be recognised as startups, but only companies and LLPs get this deduction."),
             ("Pick your three years", "Any three consecutive years within ten years of incorporation, usually the first years with real profit, with turnover under ₹100 crore in those years."),
             ("Claim it with the audit report", "Claim the deduction in the company's or LLP's return, backed by the accountant's audit report."),
         ],
@@ -469,33 +469,43 @@ B = [
             "Audited accounts for the years you claim",
         ],
         watch=[
-            "Not available if the company chooses the 22% rate under section 115BAA.",
+            "Not available if the company chooses the 22% rate (the old section 115BAA).",
             "Minimum alternate tax can still apply on book profits.",
         ],
+        refs=[
+            ("Startup India: apply for the 80-IAC tax exemption", "https://www.startupindia.gov.in/content/sih/en/form80iac.html"),
+            ("Startup India: DPIIT recognition and tax exemption", "https://www.startupindia.gov.in/content/sih/en/startupgov/startup_recognition_page.html"),
+            ("Income-tax Act, 2025, as amended by the Finance Act, 2026: section 140 (Income Tax Department)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="esop-tax-deferral-at-startups",
         name="ESOP tax deferred at eligible startups",
         short="ESOP tax deferral",
-        line="At an eligible startup, tax on ESOPs isn't paid at exercise but within 14 days of the earliest of: 48 months after the relevant year ends, selling the shares, or leaving the company.",
+        line="At an eligible startup, tax on ESOPs isn't paid at exercise but within 14 days of the earliest of: five years after the end of the tax year you got the shares, selling them, or leaving the company.",
         topic="startup", kind="Tax later", by="E", regime="both",
         upto=0, basis="", rate=0.312,
         dl="event", who=["esop", "startup"],
-        old="192(1C), 191(2)", new="", src="startup",
+        old="192(1C), 191(2)", new="392(3), 289(3)", src="startup",
         steps=[
-            ("Check your employer qualifies", "The company must be an eligible startup holding the Inter-Ministerial Board certificate under 80-IAC."),
+            ("Check your employer qualifies", "The company must be an eligible startup holding the Inter-Ministerial Board certificate under section 140 (the old 80-IAC)."),
             ("Exercise without paying the tax now", "The value over your exercise price is still salary for that year, but no TDS is cut on it then."),
-            ("Track the three triggers", "Tax falls due within 14 days of the earliest of: 48 months after the relevant year ends, your sale of the shares, or leaving the company. Ask payroll for the exact date that applies to you."),
+            ("Track the three triggers", "Tax falls due within 14 days of the earliest of: 60 months after the end of the tax year you got the shares, your sale of them, or leaving the company. Ask payroll for your exact date."),
             ("Keep cash for the bill", "Plan for the tax when a trigger arrives, even if you can't sell the shares yet."),
         ],
         need=[
             "Your ESOP grant and exercise papers",
-            "Confirmation of the company's 80-IAC certificate",
+            "Confirmation of the company's Inter-Ministerial Board certificate",
         ],
         watch=[
             "The income still belongs to the year of exercise; only the payment waits.",
             "Leaving the job starts the 14-day clock even if the shares can't be sold.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, as amended by the Finance Act, 2026: sections 289(3) and 392(3) (Income Tax Department)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="no-angel-tax",
@@ -516,20 +526,26 @@ B = [
             "An investor who buys below fair value can still be taxed on the difference under the gift rules.",
             "Foreign investment pricing still follows FEMA's rules.",
         ],
+        refs=[
+            ("Exemption from angel tax, section 56(2)(viib) (Income Tax Department)", "https://www.incometaxindia.gov.in/w/exemption-from-angel-tax-section-56-2-viib-"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="foreign-tax-credit-on-rsus",
         name="Credit for foreign tax on RSU and ESPP shares",
         short="Foreign tax credit on RSUs",
-        line="Dividends on a foreign parent's RSU or ESPP shares are often taxed abroad first (25% is withheld in the US); you get credit for that tax in India if you file the foreign tax credit form, long known as Form 67, with your return.",
+        line="Dividends on a foreign parent's RSU or ESPP shares are often taxed abroad first (25% is withheld in the US); you get credit for that tax in India if you file Form 44, which replaced Form 67, with your return.",
         topic="startup", kind="Rebate", by="Y", regime="both",
         upto=0, basis="", rate=0.312,
         dl="itr", who=["esop", "nri"],
-        old="90, 91", new="", src="efile",
+        old="90, 91", new="159, 160", src="efile",
+        newflag=True,
+        changed="The claim form is now Form 44 (it was Form 67). It is due within 12 months of the end of the tax year, and an accountant must verify it if the foreign tax is ₹1 lakh or more.",
         steps=[
             ("Find the foreign tax withheld", "Your broker's yearly tax statement (Form 1042-S in the US) shows tax withheld on dividends."),
             ("Convert at the right rate", "Use SBI's telegraphic transfer buying rate on the last day of the month before the tax was withheld."),
-            ("File the credit form with your return", "File it (Form 67 under the old rules) online on the e-filing portal before or with your ITR, with proof of the foreign tax."),
+            ("File Form 44 with your return", "File Form 44 (the old Form 67) on the e-filing portal before or with your return, with proof of the foreign tax. The outer limit is 12 months after the tax year ends."),
             ("Report the shares in Schedule FA", "Foreign shares and accounts go in the foreign assets schedule every year, even if you sold nothing."),
         ],
         need=[
@@ -538,8 +554,13 @@ B = [
         ],
         watch=[
             "The credit can't exceed the Indian tax on that same income.",
-            "Leaving foreign shares out of Schedule FA can bring a penalty under the Black Money Act.",
+            "If the foreign tax is ₹1 lakh or more, an accountant has to verify Form 44.",
+            "Leaving foreign shares out of Schedule FA can bring a Black Money Act penalty once your foreign assets other than property pass ₹20 lakh. Report them either way.",
         ],
+        refs=[
+            ("Forms 44 and 45: FAQs on foreign tax credit (Income Tax Department)", "https://www.incometaxindia.gov.in/documents/d/guest/form-44-45-faqs"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="hold-esop-shares-for-long-term-rates",
@@ -549,7 +570,7 @@ B = [
         topic="startup", kind="Lower rate", by="Y", regime="both",
         upto=0, basis="", rate=0.13,
         dl="", who=["esop", "inv"],
-        old="112, 112A", new="", src="itd",
+        old="112, 112A", new="197, 198", src="itd",
         steps=[
             ("Know your cost", "The value used to tax you at exercise or vesting becomes your cost, so only later growth is a capital gain."),
             ("Check the holding period", "Listed Indian shares: over 12 months. Foreign shares, such as a US parent's RSUs, and unlisted shares: over 24 months."),
@@ -563,5 +584,9 @@ B = [
             "Short-term gains on foreign shares are taxed at your slab rate, up to 30%.",
             "On foreign shares the rupee's movement is part of the gain.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, as amended by the Finance Act, 2026: sections 197 and 198 (Income Tax Department)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+        ],
+        checked="2026-12-08",
     ),
 ]

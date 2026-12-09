@@ -159,7 +159,7 @@ B = [
         upto=0, basis="", rate=None,
         dl="", who=["biz"],
         old="197", new="395", src="itd",
-        newflag=True, changed="Form 128 replaced Form 13 from 1 April 2026, and applications can now be processed by an automated system as well as by an officer.",
+        newflag=True, changed="Form 128 replaced Form 13 from 1 April 2026, and the Finance Act, 2026 added a simpler online route for small taxpayers: the certificate is issued when conditions set in the rules are met.",
         steps=[
             ("Estimate the year's income and tax", "Work out your fees, expenses and deductions for the tax year and the tax due on them, with a CA if you need one."),
             ("Apply on TRACES in Form 128", "Form 128 replaced Form 13 from April 2026. List each client with their TAN and the amount you expect from them, along with your past returns and projected income."),
@@ -180,7 +180,7 @@ B = [
             ("Form 128 FAQs (Income Tax Department, PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/form-128-faqs"),
             ("Income-tax Act, 2025, section 395 (Income Tax Department, PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
         ],
-        checked="2026-12-08",
+        checked="2026-12-09",
     ),
     dict(
         slug="minor-child-with-disability",

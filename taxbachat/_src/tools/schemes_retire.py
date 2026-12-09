@@ -47,8 +47,8 @@ def _ppf_apr(dep, years, rate):
 def _years():
     now = PPF["now"]
     lab = lambda y: f"{y}-{str(y + 1)[2:]}"
-    opts = [(str(now), f"{lab(now)}, this tax year"), (str(now + 1), lab(now + 1))]
-    return opts + [(str(y), f"{lab(y)}, already open") for y in range(now - 1, now - 16, -1)]
+    opts = [(str(now), lab(now)), (str(now + 1), lab(now + 1))]
+    return opts + [(str(y), lab(y)) for y in range(now - 1, now - 16, -1)]
 
 
 MONTHS = [("4", "April"), ("5", "May"), ("6", "June"), ("7", "July"), ("8", "August"), ("9", "September"),
@@ -69,13 +69,13 @@ def _ppf(ui):
               + fld("rate", "Interest rate, % a year", f"{r}% for {PPF['rate_for']}. It can change every quarter",
                     str(r), dec=True, val=str(r)))
         + ui.fs("Your account",
-                sel("open", "Tax year you open it, or opened it", _years(), pick=str(PPF["now"]))
+                sel("open", "Tax year you open it, or opened it", _years(), "2026-27 is the year from April 2026. Pick an earlier year for an account you already have", pick=str(PPF["now"]))
                 + sel("omon", "Month you open it", MONTHS, "Changes only the first year", pick="4")
                 + fld("bal", "Balance on 1 April 2026", "Only for an account opened before this tax year: see your "
                       "passbook. It includes the interest added on 31 March")
-                + sel("keep", "How long you keep it", [("0", "Until it matures"), ("5", "Extend once: 5 more years"),
-                                                       ("10", "Extend twice: 10 more years"), ("15", "15 more years"),
-                                                       ("20", "20 more years")])
+                + sel("keep", "How long you keep it", [("0", "At maturity"), ("5", "+5 years"), ("10", "+10 years"),
+                                                       ("15", "+15 years"), ("20", "+20 years")],
+                      "Maturity is after 15 full tax years; you can extend in blocks of five")
                 + seg("ext", "In the extra years", [("dep", "Keep depositing"), ("none", "Stop depositing")],
                       "Only matters if you extend"))
         + ui.opt("Tax you save this year",
@@ -107,6 +107,7 @@ def _ppf(ui):
     return dict(
         slug="ppf-calculator",
         group="schemes",
+        layout="stack",
         order=10,
         name="PPF calculator",
         blurb="What your PPF grows to by maturity and with extensions, year by year, and what paying by 5 April adds.",
@@ -236,6 +237,7 @@ def _epf(ui):
     return dict(
         slug="epf-calculator",
         group="schemes",
+        layout="stack",
         also=["salary"],
         order=12,
         name="EPF calculator",
@@ -374,7 +376,7 @@ def _nps(ui):
               + fld("step", "Increase each year, %", "As your pay rises", "5", dec=True, val="5")
               + fld("bal", "NPS balance now", "Optional, from your statement"))
         + ui.fs("How it is invested",
-                fld("eq", "Share in equity, %", "Active choice allows up to 75% until 50", "50", dec=True, val="50")
+                fld("eq", "Share in equity, %", "The share of your money in shares; the rest is in bonds", "50", dec=True, val="50")
                 + fld("req", "Equity return, % a year", "A long-run guess, not a promise", "10", dec=True, val="10")
                 + fld("rdebt", "Bond and government security return, % a year", "", "7", dec=True, val="7"))
         + ui.fs("When you leave",
@@ -396,6 +398,7 @@ def _nps(ui):
     return dict(
         slug="nps-calculator",
         group="schemes",
+        layout="stack",
         also=["salary"],
         order=14,
         name="NPS calculator",
@@ -427,9 +430,10 @@ def _nps(ui):
                  "to 80% as a lump sum. At least 20% must buy an annuity, a pension for life from an insurer. "
                  "Government subscribers keep the older rule: up to 60% as a lump sum, at least 40% for the "
                  "annuity."),
-                ("Small balances come out whole", "If the corpus of a non-government subscriber is ₹8 lakh or less, "
-                 "all of it can come out as a lump sum. Between ₹8 lakh and ₹12 lakh there are special options; "
-                 "check them with your provider before you exit."),
+                ("Small balances", "If the corpus is ₹8 lakh or less, all of it can come out as a lump sum (or in "
+                 "instalments), for government subscribers too. From ₹8 lakh to ₹12 lakh you can take up to ₹6 lakh "
+                 "as a lump sum and draw the rest in instalments over at least six years, or buy an annuity with it; "
+                 "or use the usual split."),
                 ("Or wait", "You can stay invested, or put off the lump sum and the annuity, up to 85."),
             ])),
             ("Tax benefits while you save", ui.table(
@@ -478,8 +482,10 @@ def _nps(ui):
                 "capped at 10% for private-sector staff.",
             ])),
             ("Questions", ui.faq([
-                ("Can I take 100% of my NPS at 60?", "Only if your corpus is ₹8 lakh or less, for non-government "
-                 "subscribers. Otherwise at least 20% (40% for government staff) must buy an annuity."),
+                ("Can I take 100% of my NPS at 60?", "Only if your corpus is ₹8 lakh or less. Otherwise at least 20% "
+                 "(40% for government staff) must buy an annuity, except that from ₹8 lakh to ₹12 lakh you can "
+                 "instead take ₹6 lakh and draw the rest in instalments over at least six years. And only 60% of "
+                 "the corpus is tax-free."),
                 ("Is the employer’s NPS contribution allowed in the new regime?", "Yes, up to 14% of basic and DA, "
                  "for any employer. It is one of the few deductions the new regime keeps."),
                 ("What return should I assume?", "Nobody knows. Long-run equity returns in India have been around "
@@ -491,10 +497,13 @@ def _nps(ui):
             ])),
         ],
         sources=[
-            ("PFRDA: amendments to the Exits and Withdrawals under NPS Regulations, December 2025",
-             "https://pfrda.org.in/"),
-            ("PFRDA: Unified Pension Scheme", "https://pfrda.org.in/schemes/national-pension-system/unified-pension-scheme"),
-            ("PFRDA: frequently asked questions on UPS", "https://www.pfrda.org.in/web/pfrda/w/faqs/unified-pension-scheme"),
+            ("Ministry of Finance (PIB), 19 December 2025: key amendments in the PFRDA (Exits and Withdrawals under the "
+             "NPS) Regulations, 2015, as copied on TaxGuru", "https://taxguru.in/?p=1012127"),
+            ("Finance Bill, 2026 as introduced: no change to the NPS exemption in the Income-tax Act; Schedule XI "
+             "changes for provident funds", "https://www.indiabudget.gov.in/doc/finance_bill.pdf"),
+            ("PFRDA: Unified Pension Scheme", "https://www.pfrda.org.in/schemes/national-pension-system/unified-pension-scheme"),
+            ("PFRDA: NPS Vatsalya, tax table: lump sum up to 60% exempt under Schedule II (S. No. 6) of the "
+             "Income-tax Act, 2025", "https://www.pfrda.org.in/schemes/national-pension-system/nps-vatsalya"),
             ("PIB: last date to opt for UPS, 30 November 2025", GOV + "2193997"),
             ("Income Tax Department: taxability of retirement benefits",
              "https://incometaxindia.gov.in/tutorials/77.taxability-of-retirement-benefits.pdf"),
@@ -527,6 +536,7 @@ def _vatsalya(ui):
     return dict(
         slug="nps-vatsalya-calculator",
         group="schemes",
+        layout="stack",
         also=["family"],
         order=16,
         name="NPS Vatsalya calculator",
@@ -549,28 +559,35 @@ def _vatsalya(ui):
             ("How NPS Vatsalya works", ui.steps([
                 ("Open it for a child under 18", "A parent or guardian opens it online or at a bank or post office, "
                  "with the child’s birth certificate. The child owns the account; you run it until 18."),
-                ("Put in what you like", f"At least ₹{w['min']} when you open it and ₹{w['min']} in each tax year, "
-                 "with no upper limit. Missing the minimum can freeze the account until you catch up."),
+                ("Put in what you like", f"At least ₹{w['min']} to open it and ₹{w['min']} in each financial year "
+                 "(later payments can be as small as ₹10), with no upper limit. Grandparents, relatives and friends "
+                 "can pay in too."),
                 ("It is invested like NPS", "In equity, corporate bonds and government securities, in a mix you "
                  "choose or a default one."),
-                ("At 18, three choices", "Carry on in NPS Vatsalya until 21, move to a regular NPS Tier I account, or "
-                 "exit. On exit, a corpus under ₹8 lakh can all come out as a lump sum; with ₹8 lakh or more, up to "
-                 "80% can, and at least 20% must buy an annuity."),
+                ("At 18, three choices", "Your child does fresh KYC and takes over the account, and can carry on in "
+                 "NPS Vatsalya until 21, move the whole corpus to a regular NPS account, or exit. On exit, a corpus "
+                 "under ₹8 lakh can all come out as a lump sum; with ₹8 lakh or more, up to 80% can, and at least 20% "
+                 "must buy an annuity. If no choice is made by 21, the account moves to a higher-equity scheme of the "
+                 "same pension fund."),
             ])),
             ("Taking money out early", ui.bullets([
                 "After three years from opening, you can take out up to 25% of what you have put in, not counting "
                 "returns.",
                 "Only for the child’s education, treatment of a specified illness, or a disability of more than 75%.",
-                "At most twice before 18, and twice more between 18 and 21 once the child’s own KYC is done.",
+                "At most twice before 18, and two more times between 18 and 21 once the child’s own KYC is done.",
             ])),
             ("Tax for parents", ui.bullets([
                 "Since tax year 2025-26, what you put into your child’s NPS Vatsalya counts under section 80CCD(1B) "
-                "(now section 124), in the old regime.",
+                "(now section 124(4)), in the old regime.",
                 "The limit is the same ₹50,000 you have for your own NPS: the two share it. If your own NPS already "
                 "uses ₹50,000, Vatsalya saves you no more tax.",
                 "The new regime gives no deduction for it.",
-                "How money taken out of the account is taxed, early or at 18, is something we couldn’t confirm from "
-                "an official source when we checked. Ask a chartered accountant before a withdrawal or exit.",
+                "<b>Taking money out.</b> PFRDA’s table says a partial withdrawal of up to 25% of your own "
+                "contributions is exempt (Schedule III of the Income-tax Act, 2025, which replaces section "
+                "10(12BA)); a lump sum on exit up to 60% of the corpus is exempt (Schedule II, serial 6); the part "
+                "used to buy an annuity is exempt when bought (section 124(9)); and what a parent receives if the "
+                "child dies is not the parent’s income. It doesn’t say how any lump sum above 60% is taxed, so ask "
+                "a chartered accountant before an exit.",
             ])),
             ("A worked example", ui.steps([
                 ("₹50,000 a year from age 3", "15 years to 18, so ₹7.5 lakh in all."),
@@ -582,23 +599,27 @@ def _vatsalya(ui):
                 "Expecting a deduction on top of your own ₹50,000 NPS deduction. It is the same ₹50,000.",
                 "Treating it as a fund for college. Only 25% of what you put in can come out early, and only for set "
                 "reasons; Sukanya Samriddhi or a mutual fund is more flexible for that.",
-                f"Missing the ₹{w['min']} yearly minimum.",
-                "Not doing the child’s own KYC by 18, which the account needs to carry on.",
+                f"Missing the ₹{w['min']} yearly minimum. The account doesn’t close by itself, but ask your provider "
+                "what it needs to stay in order.",
+                "Not doing the child’s own KYC at 18, which the account needs before anything can be withdrawn.",
             ])),
             ("Questions", ui.faq([
-                ("What is the minimum for NPS Vatsalya?", f"₹{w['min']} to open it and ₹{w['min']} a year after that, "
-                 "under PFRDA’s 2025 guidelines. It used to be ₹1,000."),
+                ("What is the minimum for NPS Vatsalya?", f"₹{w['min']} to open it and ₹{w['min']} in each financial "
+                 "year after that, under PFRDA’s 2025 guidelines. Some older pages still say ₹1,000, which was the "
+                 "figure at the launch in September 2024."),
                 ("Can both parents claim a deduction?", "Each parent has their own ₹50,000 under 80CCD(1B), shared "
                  "with their own NPS. A parent claims for what they themselves put in."),
-                ("What happens at 18?", "The child can carry on in NPS Vatsalya until 21, move to a regular NPS "
-                 "account, or exit: all of it if under ₹8 lakh, otherwise up to 80% as a lump sum."),
+                ("What happens at 18?", "The child does fresh KYC, then can carry on in NPS Vatsalya until 21, move "
+                 "to a regular NPS account, or exit: all of it if under ₹8 lakh, otherwise up to 80% as a lump sum "
+                 "and at least 20% into an annuity."),
                 ("Is it better than Sukanya Samriddhi?", "They do different jobs. Sukanya pays a fixed, tax-free "
                  "rate and can pay for education or marriage; Vatsalya is a long-term pension pot invested partly in "
                  "equity."),
             ])),
         ],
         sources=[
-            ("PFRDA: NPS Vatsalya", "https://pfrda.org.in/schemes/national-pension-system/nps-vatsalya"),
+            ("PFRDA: NPS Vatsalya (contribution, withdrawals, choices at 18 and the tax table)",
+             "https://www.pfrda.org.in/schemes/national-pension-system/nps-vatsalya"),
             ("PIB: PFRDA issues NPS Vatsalya Scheme Guidelines 2025", GOV + "2214246"),
             ("NPS Trust: NPS Vatsalya FAQs, updated 16 June 2026",
              "https://npstrust.org.in/sites/default/files/inline-files/FAQs_NPS_Vatsalya_updated_16_06_2026.pdf"),

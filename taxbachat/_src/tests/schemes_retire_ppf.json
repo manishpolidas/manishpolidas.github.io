@@ -1,0 +1,227 @@
+{
+ "page": "ppf-calculator/",
+ "fn": "ppf-calculator",
+ "tol": 1,
+ "cases": [
+  {
+   "name": "Nothing typed: no result yet",
+   "in": {},
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "₹1.5L by 5 April at 7.1%: year 1 interest = 1,50,000 × 7.1% = 10,650 (12 full months)",
+   "in": {
+    "dep": 150000
+   },
+   "expect": {
+    "n.int1": 10650
+   }
+  },
+  {
+   "name": "16 deposits of ₹1.5L (open in April, matures after 16 tax years): 1,50,000 × 1.071 × (1.071^16 − 1) ÷ 0.071 = 45,17,702",
+   "in": {
+    "dep": 150000
+   },
+   "expect": {
+    "n.end": 4517702,
+    "n.deposits": 2400000,
+    "n.interest": 2117702,
+    "n.years": 16
+   },
+   "tol": 3
+  },
+  {
+   "name": "Monthly ₹12,500 by the 5th: year 1 interest = 12,500 × 7.1% ÷ 12 × (1+2+...+12 = 78) = 5,768.75, rounded 5,769",
+   "in": {
+    "dep": 150000,
+    "when": "mon"
+   },
+   "expect": {
+    "n.int1": 5769
+   }
+  },
+  {
+   "name": "Late March: nothing earned in year 1; after 16 years = 1,50,000 × (1.071^16 − 1) ÷ 0.071 = 42,18,209",
+   "in": {
+    "dep": 150000,
+    "when": "mar"
+   },
+   "expect": {
+    "n.int1": 0,
+    "n.end": 4218209
+   },
+   "tol": 3
+  },
+  {
+   "name": "Paying by 5 April beats late March by 45,17,702 − 42,18,209 = 2,99,493",
+   "in": {
+    "dep": 150000,
+    "when": "mar"
+   },
+   "expect": {
+    "hint": "~₹2,99,493 more"
+   },
+   "tol": 3
+  },
+  {
+   "name": "₹2L typed: only ₹1.5L counts, same result as ₹1.5L (limit 1,50,000)",
+   "in": {
+    "dep": 200000
+   },
+   "expect": {
+    "n.end": 4517702,
+    "hint": "~Only ₹1,50,000 a year counts"
+   },
+   "tol": 3
+  },
+  {
+   "name": "₹500 minimum: year 1 = 500 × 7.1% = 35.5 → 36; 16 years = 500 × 1.071 × (1.071^16 − 1) ÷ 0.071 = 15,059 before yearly rounding",
+   "in": {
+    "dep": 500
+   },
+   "expect": {
+    "n.int1": 36,
+    "n.end": 15059
+   },
+   "tol": 4
+  },
+  {
+   "name": "Below ₹500 a year (₹300): warns the account would be discontinued",
+   "in": {
+    "dep": 300
+   },
+   "expect": {
+    "hint": "~₹500 is the least"
+   }
+  },
+  {
+   "name": "Rate 25% is rejected as a typo",
+   "in": {
+    "dep": 150000,
+    "rate": 25
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~Check the interest rate"
+   }
+  },
+  {
+   "name": "Account opened 2016 with ₹10L on 1 April 2026, ₹1.5L a year to 2031-32 (6 years): 10,00,000 × 1.071^6 + 1,50,000 × 1.071 × (1.071^6 − 1) ÷ 0.071 = 26,61,242",
+   "in": {
+    "dep": 150000,
+    "open": "2016",
+    "bal": 1000000
+   },
+   "expect": {
+    "n.end": 2661242,
+    "n.years": 6
+   },
+   "tol": 3
+  },
+  {
+   "name": "Old account but no balance entered: asks for the passbook balance",
+   "in": {
+    "dep": 150000,
+    "open": "2016"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~balance"
+   }
+  },
+  {
+   "name": "Extend 5 years without deposits: 45,17,702 × 1.071^5 = 63,65,975, and 21 rows in the table",
+   "in": {
+    "dep": 150000,
+    "keep": "5",
+    "ext": "none"
+   },
+   "expect": {
+    "n.end": 6365975,
+    "n.mat": 4517702,
+    "n.deposits": 2400000,
+    "n.years": 21
+   },
+   "tol": 5
+  },
+  {
+   "name": "Extend 5 years with deposits: 21 deposits = 1,50,000 × 1.071 × (1.071^21 − 1) ÷ 0.071 = 72,91,677",
+   "in": {
+    "dep": 150000,
+    "keep": "5",
+    "ext": "dep"
+   },
+   "expect": {
+    "n.end": 7291677,
+    "n.deposits": 3150000
+   },
+   "tol": 5
+  },
+  {
+   "name": "Loan in year 3 (2028-29) = 25% of the balance at the end of year 1 (1,60,650) = 40,162",
+   "in": {
+    "dep": 150000
+   },
+   "expect": {
+    "table.rows.2.cells.4": "~Loan up to ₹40,162"
+   }
+  },
+  {
+   "name": "Withdrawal in year 7 = half the lower of the year-3 balance (5,16,978) and year-6 balance (11,52,076) = 2,58,489",
+   "in": {
+    "dep": 150000
+   },
+   "expect": {
+    "table.rows.6.cells.4": "~Withdraw up to ₹2,58,489"
+   }
+  },
+  {
+   "name": "Old regime, ₹10L salary: tax on 9,50,000 = 12,500 + 90,000, +4% = 1,06,600; with 1.5L 80C on 8,00,000 = 72,500, +4% = 75,400; saved 31,200",
+   "in": {
+    "dep": 150000,
+    "regime": "old",
+    "salary": 1000000
+   },
+   "expect": {
+    "n.saved": 31200
+   }
+  },
+  {
+   "name": "Same deposit, new regime: no 80C, so saved 0",
+   "in": {
+    "dep": 150000,
+    "regime": "new",
+    "salary": 1000000
+   },
+   "expect": {
+    "n.saved": 0
+   }
+  },
+  {
+   "name": "Taxed-deposit equivalent at 20% slab + 4% cess: 7.1% ÷ (1 − 0.208) = 8.9646%",
+   "in": {
+    "dep": 150000,
+    "regime": "old",
+    "salary": 1000000
+   },
+   "expect": {
+    "n.eq": 0.08965
+   },
+   "tol": 0.0001
+  },
+  {
+   "name": "Other 80C of ₹1.5L already used: the PPF deposit saves nothing more",
+   "in": {
+    "dep": 150000,
+    "regime": "old",
+    "salary": 1000000,
+    "c80": 150000
+   },
+   "expect": {
+    "n.saved": 0
+   }
+  }
+ ]
+}

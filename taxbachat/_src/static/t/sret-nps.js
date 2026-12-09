@@ -34,7 +34,7 @@
       var P = B, gain = P - bal - ownT - empT;
 
       // Exit: the lump sum you choose, within PFRDA's limit; the rest buys an annuity.
-      var maxL = (D.lump_max || {})[who] || (who === "govt" ? 0.6 : 0.8), small = who !== "govt" && P <= SMALL;
+      var maxL = (D.lump_max || {})[who] || (who === "govt" ? 0.6 : 0.8), small = P <= SMALL;
       var want = (parseInt(v.lump, 10) || 0) / 100, share = small ? want : Math.min(want, maxL);
       var L = P * share, A = P - L, ann = v._given.ann ? v.ann / 100 : 0.06, pen = A * ann / 12;
       var freeL = Math.min(L, P * FREE), taxL = L - freeL, inf = v.inf / 100, real = pen / Math.pow(1 + inf, n);
@@ -106,7 +106,8 @@
         work: work,
         notes: ["Returns aren’t guaranteed: NPS funds rise and fall with the markets. Try a lower return to see a careful case.",
           "Annuity rates change; compare quotes from the insurers PFRDA lists when you retire.",
-          who === "govt" ? "Government subscribers: at least 40% must buy an annuity." : "Non-government subscribers: up to 80% as a lump sum since " + (D.exit_from || "December 2025") + "; at least 20% buys an annuity, unless the corpus is ₹8 lakh or less."],
+          (who === "govt" ? "Government subscribers: up to 60% as a lump sum, at least 40% buys an annuity" : "Non-government subscribers: up to 80% as a lump sum since " + (D.exit_from || "December 2025") + ", at least 20% buys an annuity") +
+            ", unless the corpus is ₹8 lakh or less. From ₹8 lakh to ₹12 lakh you can instead take ₹6 lakh and draw the rest in instalments over at least six years, or buy an annuity."],
         n: { corpus: Math.round(P), own: Math.round(ownT), emp: Math.round(empT), gain: Math.round(gain), lump: Math.round(L), free: Math.round(freeL),
           taxable: Math.round(taxL), annuity: Math.round(A), pension: Math.round(pen), real: Math.round(real), share: share, rate: Math.round(rate * 1e6) / 1e6,
           saved: tax ? tax.saved : -1, ccd2: tax ? Math.round(tax.ccd2) : -1, ccd1: tax ? Math.round(tax.ccd1) : -1, b1: tax ? tax.b1 : -1, capEx: capEx, years: n },

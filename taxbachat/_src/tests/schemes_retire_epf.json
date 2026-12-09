@@ -1,0 +1,229 @@
+{
+ "page": "epf-calculator/",
+ "fn": "epf-calculator",
+ "tol": 1,
+ "cases": [
+  {
+   "name": "Nothing typed: no result yet",
+   "in": {},
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "No age: asks for it",
+   "in": {
+    "basic": 600000
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~age"
+   }
+  },
+  {
+   "name": "Retire before your age: rejected",
+   "in": {
+    "basic": 600000,
+    "age": 40,
+    "ret": 35
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~more than your age"
+   }
+  },
+  {
+   "name": "₹50,000 a month basic, one year, in EPS: you 12% = 6,000; EPS 8.33% × 25,000 = 2,083 (2,082.5 rounded); employer EPF = 6,000 − 2,083 = 3,917; into EPF 9,917 a month",
+   "in": {
+    "basic": 600000,
+    "age": 57,
+    "ret": 58,
+    "grow": 0
+   },
+   "expect": {
+    "n.ee1": 6000,
+    "n.eps1": 2083,
+    "n.er1": 3917,
+    "n.tot1": 9917
+   }
+  },
+  {
+   "name": "Interest year 1 = 9,917 × 66 month-weights × 8.25% ÷ 12 = 4,499.8 → 4,500; corpus = 9,917 × 12 + 4,500 = 1,23,504",
+   "in": {
+    "basic": 600000,
+    "age": 57,
+    "ret": 58,
+    "grow": 0
+   },
+   "expect": {
+    "n.int1": 4500,
+    "n.corpus": 123504
+   }
+  },
+  {
+   "name": "Not in EPS: employer's whole 12% = 6,000 goes to EPF: 12,000 a month, interest 12,000 × 66 × 8.25% ÷ 12 = 5,445, corpus 1,44,000 + 5,445 = 1,49,445",
+   "in": {
+    "basic": 600000,
+    "age": 57,
+    "ret": 58,
+    "grow": 0,
+    "eps": "no"
+   },
+   "expect": {
+    "n.eps1": 0,
+    "n.corpus": 149445,
+    "n.pension": 0
+   }
+  },
+  {
+   "name": "Existing balance ₹10L earns 12 months: 10,00,000 × 8.25% = 82,500; plus 4,500; corpus 10,00,000 + 1,19,004 + 87,000 = 12,06,004",
+   "in": {
+    "basic": 600000,
+    "age": 57,
+    "ret": 58,
+    "grow": 0,
+    "bal": 1000000
+   },
+   "expect": {
+    "n.corpus": 1206004
+   }
+  },
+  {
+   "name": "Own 12% of ₹2.5L a month = 30,000 (3.6L a year): contributions above 2.5L from month 9 (excess 20,000, 50,000, 80,000 at the start of months 10, 11, 12) = 1,50,000 × 8.25% ÷ 12 = 1,031 taxable interest",
+   "in": {
+    "basic": 3000000,
+    "age": 57,
+    "ret": 58,
+    "grow": 0
+   },
+   "expect": {
+    "n.tint1": 1031,
+    "hint": "~Some interest is taxed"
+   }
+  },
+  {
+   "name": "Own contributions under ₹2.5L: no taxable interest",
+   "in": {
+    "basic": 600000,
+    "age": 57,
+    "ret": 58,
+    "grow": 0
+   },
+   "expect": {
+    "n.tint": 0
+   }
+  },
+  {
+   "name": "Capped wages: employer pays PF on ₹25,000 only: you 12% × 25,000 = 3,000; EPS 2,083; employer EPF 917; total 3,917 a month",
+   "in": {
+    "basic": 1200000,
+    "age": 57,
+    "ret": 58,
+    "grow": 0,
+    "base": "cap"
+   },
+   "expect": {
+    "n.ee1": 3000,
+    "n.er1": 917,
+    "n.tot1": 3917
+   }
+  },
+  {
+   "name": "VPF 10% of ₹50,000 = 5,000 a month on top of 6,000: you put in 11,000 a month; employer's part unchanged at 3,917, so 14,917",
+   "in": {
+    "basic": 600000,
+    "age": 57,
+    "ret": 58,
+    "grow": 0,
+    "vpf": 10
+   },
+   "expect": {
+    "n.tot1": 14917
+   }
+  },
+  {
+   "name": "Employer's money above ₹7.5L: EPF + EPS 12 × (3,917 + 2,083) = 72,000, plus ₹7,00,000 employer NPS = 7,72,000; ₹22,000 over",
+   "in": {
+    "basic": 600000,
+    "age": 57,
+    "ret": 58,
+    "grow": 0,
+    "enps": 700000
+   },
+   "expect": {
+    "n.emp1": 772000,
+    "n.capEx": 22000,
+    "hint": "~Over the ₹7.5 lakh limit"
+   }
+  },
+  {
+   "name": "EPS pension, age 30 to 58 on ₹25,000 (₹3L a year), no pay rise: 28 years + 2 for 20+ years = 30; 25,000 × 30 ÷ 70 = 10,714",
+   "in": {
+    "basic": 300000,
+    "age": 30,
+    "ret": 58,
+    "grow": 0
+   },
+   "expect": {
+    "n.pension": 10714,
+    "n.service": 28,
+    "n.bonus": 2
+   }
+  },
+  {
+   "name": "Ten years' past service plus 8 more, wages capped 25,000: 25,000 × 18 ÷ 70 = 6,429; low case with 10 old years at 15,000: (15,000 × 10 + 25,000 × 8) ÷ 70 = 5,000",
+   "in": {
+    "basic": 300000,
+    "age": 50,
+    "ret": 58,
+    "grow": 0,
+    "epsy": 10
+   },
+   "expect": {
+    "n.pension": 6429,
+    "n.pensionLow": 5000
+   }
+  },
+  {
+   "name": "Only 8 years in EPS: under 10 years, no pension",
+   "in": {
+    "basic": 300000,
+    "age": 50,
+    "ret": 58,
+    "grow": 0
+   },
+   "expect": {
+    "n.pension": 0,
+    "n.service": 8
+   }
+  },
+  {
+   "name": "Retire at 60 from 58: EPS share stops at 58, so years 59 and 60 put the whole 12% into EPF; service in EPS stays 1 year",
+   "in": {
+    "basic": 600000,
+    "age": 57,
+    "ret": 60,
+    "grow": 0
+   },
+   "expect": {
+    "n.years": 3,
+    "n.service": 1,
+    "n.eps": 24996
+   }
+  },
+  {
+   "name": "Pay rise 10%, 2 years from 57: year 1 you put 6,000 × 12 = 72,000; year 2 basic 55,000 so 6,600 × 12 = 79,200; total 1,51,200",
+   "in": {
+    "basic": 600000,
+    "age": 57,
+    "ret": 59,
+    "grow": 10
+   },
+   "expect": {
+    "n.years": 2,
+    "n.own": 151200
+   },
+   "tol": 2
+  }
+ ]
+}

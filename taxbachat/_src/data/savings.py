@@ -24,6 +24,11 @@ B = [
             "Old regime only: the new regime has no 80C.",
             "₹1.5 lakh is one limit for everything on the list, your own NPS contributions under 80CCD(1) and pension plans under 80CCC included.",
         ],
+        refs=[
+            ("Income-tax Act, 2025: section 123 (deductions for life insurance, provident fund and similar)", "https://www.incometaxindia.gov.in/w/section-123-96"),
+            ("Income-tax Act, 2025: Schedule XV (payments that qualify under section 123)", "https://www.incometaxindia.gov.in/w/schedule-xv-2"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="ppf",
@@ -46,6 +51,12 @@ B = [
             "Deposits above ₹1.5 lakh in a year earn no interest and get no deduction.",
             "Your own account and any you run for a minor child share the ₹1.5 lakh limit.",
         ],
+        refs=[
+            ("National Savings Institute: small savings schemes", "https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=55"),
+            ("National Savings Institute: interest rates", "https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=178"),
+            ("Income-tax Act, 2025: Schedule XV (payments that qualify under section 123)", "https://www.incometaxindia.gov.in/w/schedule-xv-2"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="elss",
@@ -67,6 +78,11 @@ B = [
             "Its value moves with the stock market, so you can get back less than you put in.",
             "The ₹1.25 lakh tax-free gains limit is shared with all your other shares and equity funds.",
         ],
+        refs=[
+            ("Income-tax Act, 2025: Schedule XV (payments that qualify under section 123)", "https://www.incometaxindia.gov.in/w/schedule-xv-2"),
+            ("e-Filing portal: help on income tax returns", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="sukanya-samriddhi",
@@ -88,6 +104,12 @@ B = [
             "Miss the ₹250 minimum and you pay ₹50 for each year missed, plus the missed deposits, to revive it.",
             "The deduction shares the ₹1.5 lakh 80C limit with everything else you claim.",
         ],
+        refs=[
+            ("National Savings Institute: small savings schemes", "https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=55"),
+            ("National Savings Institute: interest rates", "https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=178"),
+            ("Income-tax Act, 2025: Schedule XV (payments that qualify under section 123)", "https://www.incometaxindia.gov.in/w/schedule-xv-2"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="nsc",
@@ -108,6 +130,12 @@ B = [
             "The interest is taxable even though nothing is paid out until the end.",
             "Your money is locked in for five years, except on death or a court order.",
         ],
+        refs=[
+            ("National Savings Institute: small savings schemes", "https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=55"),
+            ("National Savings Institute: interest rates", "https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=178"),
+            ("Income-tax Act, 2025: Schedule XV (payments that qualify under section 123)", "https://www.incometaxindia.gov.in/w/schedule-xv-2"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="tax-saver-fd",
@@ -128,6 +156,11 @@ B = [
             "No breaking it early and no loan against it for five years.",
             "The interest is taxed at your slab rate, so the return after tax is lower than the rate on offer.",
         ],
+        refs=[
+            ("Income-tax Act, 2025: Schedule XV (payments that qualify under section 123)", "https://www.incometaxindia.gov.in/w/schedule-xv-2"),
+            ("National Savings Institute: small savings schemes", "https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=55"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="life-insurance-premium",
@@ -148,6 +181,11 @@ B = [
             "A maturity payout is taxed if premiums on policies issued from April 2023 total more than ₹5 lakh a year (₹2.5 lakh for ULIPs from February 2021). A death payout stays tax-free.",
             "Stop paying within two years and the deductions you claimed are added back to your income.",
         ],
+        refs=[
+            ("Income-tax Act, 2025: Schedule XV (payments that qualify under section 123)", "https://www.incometaxindia.gov.in/w/schedule-xv-2"),
+            ("Income-tax Act, 2025: section 123 (deductions for life insurance, provident fund and similar)", "https://www.incometaxindia.gov.in/w/section-123-96"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="childrens-tuition-fees",
@@ -169,6 +207,11 @@ B = [
             "Development fees, donations and transport don't count.",
             "It shares the ₹1.5 lakh 80C limit with everything else.",
         ],
+        refs=[
+            ("Income-tax Act, 2025: Schedule XV (payments that qualify under section 123)", "https://www.incometaxindia.gov.in/w/schedule-xv-2"),
+            ("Income-tax Act, 2025: section 123 (deductions for life insurance, provident fund and similar)", "https://www.incometaxindia.gov.in/w/section-123-96"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="home-loan-principal-and-stamp-duty",
@@ -190,6 +233,11 @@ B = [
             "Sell the house within five years of the end of the year you got possession and the 80C deductions are added back to your income.",
             "It shares the ₹1.5 lakh 80C limit with everything else.",
         ],
+        refs=[
+            ("Income-tax Act, 2025: Schedule XV (payments that qualify under section 123)", "https://www.incometaxindia.gov.in/w/schedule-xv-2"),
+            ("Income-tax Act, 2025: section 123 (deductions for life insurance, provident fund and similar)", "https://www.incometaxindia.gov.in/w/section-123-96"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="senior-citizens-savings-scheme",
@@ -211,6 +259,12 @@ B = [
             "The interest is taxed at your slab rate, with TDS once it passes ₹1 lakh in a year.",
             "Closing early costs you: no interest in the first year, and a cut of 1.5% or 1% of the deposit after that.",
         ],
+        refs=[
+            ("National Savings Institute: small savings schemes", "https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=55"),
+            ("National Savings Institute: interest rates", "https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=178"),
+            ("Income-tax Act, 2025: Schedule XV (payments that qualify under section 123)", "https://www.incometaxindia.gov.in/w/schedule-xv-2"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="epf-and-vpf",
@@ -229,8 +283,13 @@ B = [
         need=["Your UAN and the EPF passbook"],
         watch=[
             "The 80C part is old regime only.",
-            "You can't take money out freely while you work; only set advances are allowed.",
+            "While you work, money comes out only as an advance or part-withdrawal for set reasons, such as illness, education, marriage or a home.",
         ],
+        refs=[
+            ("EPFO: member services", "https://www.epfindia.gov.in/"),
+            ("Income-tax Act, 2025: Schedule XV (payments that qualify under section 123)", "https://www.incometaxindia.gov.in/w/schedule-xv-2"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="nps-extra-50000",
@@ -248,10 +307,15 @@ B = [
         ],
         need=["Your PRAN and the contribution statement"],
         watch=[
-            "Old regime only.",
+            "Old regime only. Your employer's NPS contribution is deductible in both regimes.",
             "Contributions to a child's NPS Vatsalya account share the same ₹50,000.",
             "The money is mostly locked in until 60.",
         ],
+        refs=[
+            ("Income-tax Act, 2025: section 124 (NPS contributions)", "https://www.incometaxindia.gov.in/w/section-124-94"),
+            ("PFRDA: National Pension System", "https://www.pfrda.org.in/"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="nps-vatsalya",
@@ -270,8 +334,13 @@ B = [
         need=["The child's birth certificate", "Your PAN and Aadhaar"],
         watch=[
             "Old regime only.",
-            "Before 18, only part of the money can come out, for education, illness or disability, and taking money out can make the deductions you claimed taxable.",
+            "Before 18, only part of the money can come out, after three years and for set reasons such as education or illness. Check how a withdrawal is taxed before you take one.",
         ],
+        refs=[
+            ("Income-tax Act, 2025: section 124 (NPS contributions)", "https://www.incometaxindia.gov.in/w/section-124-94"),
+            ("PFRDA: National Pension System", "https://www.pfrda.org.in/"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="nps-lump-sum-at-60",
@@ -284,14 +353,18 @@ B = [
         old="10(12A)", new="", src="pfrda",
         steps=[
             ("Plan the split", "Decide how much to take as cash and how much goes into an annuity, within PFRDA's rules for your account."),
-            ("Keep the cash within 60%", "Up to 60% of the corpus is exempt; anything taken above that is taxed at your slab rate."),
+            ("Keep the cash within 60%", "Up to 60% of the corpus is exempt. PFRDA has let non-government subscribers take up to 80% as cash since December 2025, but the tax-free part stays at 60%, so tax on any extra cash is for you to check."),
             ("Pick an annuity", "Compare the rates insurers offer. The pension it pays is taxed as income each year."),
         ],
         need=["Your PRAN and the exit request, through your nodal office or online"],
         watch=[
             "Only 60% of the corpus is tax-free; any more taken as cash is taxed.",
-            "PFRDA sets how much must go into an annuity; check the current rule before you exit.",
+            "PFRDA sets how much must go into an annuity, and the rule changed in December 2025; check the current one before you exit.",
         ],
+        refs=[
+            ("PFRDA: National Pension System", "https://www.pfrda.org.in/"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="nps-partial-withdrawal",
@@ -312,6 +385,10 @@ B = [
             "Only a limited number of withdrawals are allowed before 60.",
             "It shrinks the corpus that grows for your retirement.",
         ],
+        refs=[
+            ("PFRDA: National Pension System", "https://www.pfrda.org.in/"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="epf-withdrawal-after-five-years",
@@ -333,6 +410,10 @@ B = [
             "Without PAN on record, TDS is cut at a higher rate.",
             "Interest on your contributions above ₹2.5 lakh a year is taxed each year anyway.",
         ],
+        refs=[
+            ("EPFO: member services", "https://www.epfindia.gov.in/"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="transfer-epf-when-changing-jobs",
@@ -353,6 +434,10 @@ B = [
             "Withdrawing it on a job change, before five years of service in all, makes it taxable.",
             "Two UANs mean two separate records; ask EPFO to merge them.",
         ],
+        refs=[
+            ("EPFO: member services", "https://www.epfindia.gov.in/"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="reverse-mortgage",
@@ -373,5 +458,9 @@ B = [
             "Capital gains tax can arise when the house is finally sold to repay the loan.",
             "It must be the house you live in, not one that is let out.",
         ],
+        refs=[
+            ("e-Filing portal: help on income tax returns", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns"),
+        ],
+        checked="2026-12-08",
     ),
 ]

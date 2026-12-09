@@ -174,8 +174,8 @@ def tools(ui):
     # ------------------------------------------------------------------ composition calculator
     m_form = (
         fs("Your business",
-           seg("type", "What do you do?", [("trader", "Trader"), ("maker", "Manufacturer"), ("rest", "Restaurant"), ("svc", "Services")],
-               "Services means the services option, for suppliers of services up to ₹50 lakh")
+           sel("type", "What do you do?", [("trader", "Trader (goods)"), ("maker", "Manufacturer"), ("rest", "Restaurant"), ("svc", "Services")],
+               "Services is the services option, for suppliers of services up to ₹50 lakh", pick="trader")
            + sel("state", "Your state or union territory", states, "A few states have a lower limit", p="state")
            + fld("turn", "Your sales for the year", "What customers pay you, this year", "80,00,000")
            + fld("prev", "Last year’s turnover", "Decides if you can opt in. Blank means the same as this year", ""))

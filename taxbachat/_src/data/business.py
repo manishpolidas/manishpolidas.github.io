@@ -9,31 +9,40 @@ B = [
         name="Presumptive tax for professionals",
         short="Presumptive tax, professionals",
         line="Doctors, lawyers, engineers, technical consultants and other listed professionals with receipts up to ₹75 lakh (₹50 lakh if over 5% came in cash) can declare half as profit and keep no books.",
-        lede="Under section 44ADA, a resident professional in a listed field declares 50% of gross receipts as profit, or more if they really earned more, and skips books of account and the tax audit. It works in both regimes.",
+        lede="Under section 44ADA (now section 58), a resident professional in a listed field, or a firm that isn't an LLP, declares 50% of gross receipts as profit, or more if they really earned more, and skips books of account and the tax audit. It works in both regimes.",
         topic="biz", kind="Deduction", by="Y", regime="both",
         upto=0, basis="", rate=0.312,
         dl="itr", who=["biz"],
         old="44ADA", new="58", src="efile",
         steps=[
-            ("Check you're in a listed profession", "Medical, legal, engineering, architecture, accountancy, technical consultancy, interior decoration, information technology, film artists and company secretaries, among a few others notified."),
-            ("Check your receipts", "Total receipts for the year must be ₹75 lakh or less if no more than 5% came in cash, or ₹50 lakh or less otherwise."),
-            ("Declare at least 50% as profit", "Show half your receipts, or more if you earned more, as profit in ITR-4. No books or audit are needed."),
+            ("Check you're in a listed profession", "Medical, legal, engineering, architecture, accountancy, technical consultancy, interior decoration, information technology and company secretaries, plus a few others the tax department notifies."),
+            ("Check your receipts", "Total receipts for the year must be ₹75 lakh or less if no more than 5% came in cash, or ₹50 lakh or less otherwise. A cheque that isn't account payee counts as cash."),
+            ("Declare at least 50% as profit", "Show half your receipts as profit, or more if you earned more, in ITR-4 (ITR-3 if your total income is over ₹50 lakh) by 31 August 2027. No books or audit are needed."),
             ("Pay advance tax by 15 March", "On presumptive tax you can pay the whole year's advance tax in one instalment by 15 March."),
         ],
         need=[
             "Total professional receipts for the year, and how much came in cash",
-            "AIS and Form 26AS to match TDS your clients deducted",
+            "Form 168, the annual information statement that replaces the AIS from 2026-27, to match the TDS your clients deducted",
         ],
         watch=[
             "Declare under 50% with income above the basic exemption and you need books and a tax audit.",
-            "If your work isn't a listed profession, ask a CA whether section 44AD or regular books fit instead.",
+            "If your work isn't a listed profession, ask a CA whether presumptive tax for a business (the old 44AD) or regular books fit instead.",
         ],
+        refs=[
+            ("Section 58 of the Income-tax Act, 2025 (Income Tax Department)", "https://www.incometaxindia.gov.in/w/section-58-144"),
+            ("Tax payments FAQs: advance tax and Form 168 (e-filing portal)", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/tax-payments-faq"),
+            ("Finance Bill, 2026 Memorandum: new return due dates for business and professional income with no audit (Ministry of Finance)", "https://www.indiabudget.gov.in/doc/memo.pdf"),
+        ],
+        checked="2026-12-09",
+        newflag=True,
+        changed="The return for business or professional income that needs no audit is now due 31 August, a month later than the 31 July for salaried people. The three presumptive schemes (44AD, 44ADA, 44AE) are also now one section, 58.",
     ),
     dict(
         slug="presumptive-tax-for-small-business",
         name="Presumptive tax for a small business",
         short="Presumptive tax, business",
         line="A small business with turnover up to ₹3 crore (if cash receipts are 5% or less; ₹2 crore otherwise) can declare 6% of digital receipts and 8% of cash receipts as profit, with no books or audit.",
+        lede="Under section 44AD (now section 58), a resident individual, HUF or partnership firm (not an LLP) running a business declares 6% of turnover received by bank or digital means and 8% of the rest as profit, or more if it really earned more, and skips books of account and the tax audit. It works in both regimes.",
         topic="biz", kind="Deduction", by="Y", regime="both",
         upto=0, basis="", rate=0.312,
         dl="itr", who=["biz"],
@@ -41,31 +50,40 @@ B = [
         steps=[
             ("Check you qualify", "Resident individuals, HUFs and partnership firms (not LLPs) running a business. Listed professions, commission, brokerage and agency income are left out."),
             ("Check your turnover", "Up to ₹3 crore if no more than 5% of receipts came in cash, otherwise up to ₹2 crore."),
-            ("Declare 6% or 8% as profit", "6% of turnover received by bank, UPI or card, and 8% of the rest. Show more if you really earned more."),
-            ("File ITR-4 and pay advance tax by 15 March", "One advance tax payment by 15 March covers the year."),
+            ("Declare 6% or 8% as profit", "6% of turnover received by bank, UPI or card during the year or by the return's due date, and 8% of the rest. Show more if you really earned more."),
+            ("Pay advance tax by 15 March and file", "One advance tax payment by 15 March covers the year. File ITR-4 (ITR-3 if your total income is over ₹50 lakh) by 31 August 2027, as no audit is needed."),
         ],
         need=[
             "Turnover for the year, split between digital and cash receipts",
             "GST returns, if you're registered, so the turnover matches",
         ],
         watch=[
-            "Leave the scheme in a later year and you can't use it again for the next five years.",
+            "Use it one year and leave it in any of the next five, and you can't come back to it for five years after that.",
             "Declaring less than 6% or 8% with income above the basic exemption needs books and a tax audit.",
         ],
+        refs=[
+            ("Section 58 of the Income-tax Act, 2025 (Income Tax Department)", "https://www.incometaxindia.gov.in/w/section-58-144"),
+            ("FAQs on presumptive taxation (Income Tax Department)", "https://www.incometaxindia.gov.in/documents/d/guest/faqs-on-tax-on-presumptive-taxation-scheme"),
+            ("Finance Bill, 2026 Memorandum: new return due dates for business and professional income with no audit (Ministry of Finance)", "https://www.indiabudget.gov.in/doc/memo.pdf"),
+        ],
+        checked="2026-12-09",
+        newflag=True,
+        changed="The return for business or professional income that needs no audit is now due 31 August, a month later than the 31 July for salaried people. The three presumptive schemes (44AD, 44ADA, 44AE) are also now one section, 58.",
     ),
     dict(
         slug="presumptive-tax-for-goods-vehicles",
         name="Presumptive tax for goods vehicle owners",
         short="Presumptive tax, goods vehicles",
-        line="Own up to 10 goods vehicles? Profit is taken as ₹1,000 a tonne of gross weight a month for each heavy vehicle and ₹7,500 a month for each other one, whatever you actually earn.",
+        line="Own up to 10 goods vehicles? Profit is taken as ₹1,000 a tonne of gross weight a month for each heavy vehicle and ₹7,500 a month for each other one, or more if you really earn more, with no books or audit.",
+        lede="Under section 44AE (now section 58), anyone who owns no more than 10 goods vehicles at any time in the year declares a fixed profit for each vehicle and month, or more if they really earn more, and skips books of account and the tax audit for that business. It works in both regimes.",
         topic="biz", kind="Deduction", by="Y", regime="both",
         upto=0, basis="", rate=0.312,
         dl="itr", who=["biz"],
         old="44AE", new="58", src="efile",
         steps=[
-            ("Count your vehicles", "You must not own more than 10 goods carriages at any time in the year, counting those on hire purchase or lease."),
+            ("Count your vehicles", "You must not own more than 10 goods carriages at any time in the year, counting any you are buying on hire purchase or instalments."),
             ("Work out the deemed profit", "Heavy goods vehicles (over 12,000 kg gross weight): ₹1,000 a tonne of gross vehicle weight for each month or part month owned. Others: ₹7,500 a month or part month."),
-            ("Declare it in your return", "Show at least that profit in ITR-4; no books or audit are needed."),
+            ("Declare it in your return", "Show at least that profit in ITR-4 (ITR-3 if your total income is over ₹50 lakh) by 31 August 2027; no books or audit are needed."),
         ],
         need=[
             "Registration certificates showing each vehicle's gross weight",
@@ -75,6 +93,14 @@ B = [
             "Taxis, buses and other passenger vehicles aren't covered.",
             "Own an eleventh goods vehicle even for a day and the scheme is off for that year.",
         ],
+        refs=[
+            ("Section 58 of the Income-tax Act, 2025 (Income Tax Department)", "https://www.incometaxindia.gov.in/w/section-58-144"),
+            ("FAQs on presumptive taxation (Income Tax Department)", "https://www.incometaxindia.gov.in/documents/d/guest/faqs-on-tax-on-presumptive-taxation-scheme"),
+            ("Finance Bill, 2026 Memorandum: new return due dates for business and professional income with no audit (Ministry of Finance)", "https://www.indiabudget.gov.in/doc/memo.pdf"),
+        ],
+        checked="2026-12-09",
+        newflag=True,
+        changed="The return for business or professional income that needs no audit is now due 31 August, a month later than the 31 July for salaried people. The three presumptive schemes (44AD, 44ADA, 44AE) are also now one section, 58.",
     ),
     dict(
         slug="business-expenses",
@@ -84,7 +110,7 @@ B = [
         topic="biz", kind="Deduction", by="Y", regime="both",
         upto=0, basis="", rate=0.312,
         dl="", who=["biz"],
-        old="30-37", new="", src="efile",
+        old="30-37", new="28-34", src="efile",
         steps=[
             ("Keep books and bills", "Record every receipt and payment, and keep invoices, bank statements and GST invoices for purchases."),
             ("Separate personal from business", "Only the business share of a phone, car or home counts. A separate bank account makes this easy."),
@@ -97,8 +123,13 @@ B = [
         ],
         watch=[
             "Personal spending, fines and penalties never count.",
-            "Business turnover above ₹1 crore (₹10 crore if cash receipts and payments are each 5% or less), or professional receipts above ₹50 lakh, need a tax audit.",
+            "Business turnover above ₹1 crore (₹10 crore if cash receipts and payments are each 5% or less), or professional receipts above ₹50 lakh, need a tax audit, now reported in Form 26 instead of Forms 3CA, 3CB and 3CD.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, as amended by the Finance Act, 2026: sections 28 to 37 and 63 (Income Tax Department)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+            ("Form 26, the tax audit report (Income Tax Department)", "https://www.incometaxindia.gov.in/documents/d/guest/form-no-26-1"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="depreciation-and-the-180-day-rule",
@@ -108,7 +139,7 @@ B = [
         topic="biz", kind="Timing", by="Y", regime="both",
         upto=0, basis="", rate=0.312,
         dl="mar31", who=["biz"],
-        old="32", new="", src="efile",
+        old="32", new="33", src="efile",
         steps=[
             ("Know the rates", "Computers and software 40%, most plant and machinery 15%, cars 15%, furniture 10%, each on the written-down value of its block."),
             ("Mind the 180 days", "An asset put to use for fewer than 180 days in the year gets half the rate that year; the rest comes in later years."),
@@ -117,19 +148,24 @@ B = [
         ],
         need=["Purchase invoices and the date each asset was put to use"],
         watch=[
-            "On presumptive tax (44AD or 44ADA) there is no separate depreciation; it's built into the deemed profit.",
+            "On presumptive tax (section 58, the old 44AD and 44ADA) there is no separate depreciation; it's built into the deemed profit.",
             "Pay over ₹10,000 in cash for an asset and that payment is left out of its cost.",
         ],
+        refs=[
+            ("Section 33 of the Income-tax Act, 2025: depreciation (Income Tax Department)", "https://www.incometaxindia.gov.in/w/section-33-187"),
+            ("Income-tax Act, 2025, as amended by the Finance Act, 2026 (Income Tax Department)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="one-advance-tax-payment-for-presumptive-tax",
         name="One advance tax payment by 15 March on presumptive tax",
         short="Advance tax in one go",
-        line="On presumptive tax under 44AD or 44ADA, you can pay the whole year's advance tax in one instalment by 15 March instead of four, with no interest for the earlier dates.",
+        line="On presumptive tax for a business or profession (the old 44AD and 44ADA, now section 58), you can pay the whole year's advance tax in one instalment by 15 March instead of four, with no interest for the earlier dates.",
         topic="biz", kind="No penalty", by="Y", regime="both",
         upto=0, basis="", rate=0.312,
         dl="mar15", who=["biz"],
-        old="211", new="", src="efile",
+        old="211", new="408", src="efile",
         steps=[
             ("Estimate the year's tax", "Work out tax on your presumptive profit plus any other income, less TDS already deducted."),
             ("Pay by 15 March", "Use e-Pay Tax on the e-filing portal and choose advance tax for tax year 2026-27."),
@@ -143,6 +179,11 @@ B = [
             "If your tax after TDS is under ₹10,000, no advance tax is needed at all.",
             "Miss 31 March and interest of 1% a month runs until you pay.",
         ],
+        refs=[
+            ("Tax payments FAQs: advance tax under the Income-tax Act, 2025 (e-filing portal)", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/tax-payments-faq"),
+            ("FAQs on presumptive taxation (Income Tax Department)", "https://www.incometaxindia.gov.in/documents/d/guest/faqs-on-tax-on-presumptive-taxation-scheme"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="pay-msme-suppliers-within-45-days",
@@ -152,7 +193,7 @@ B = [
         topic="biz", kind="Timing", by="Y", regime="both",
         upto=0, basis="", rate=0.312,
         dl="mar31", who=["biz"],
-        old="43B(h)", new="", src="efile",
+        old="43B(h)", new="37(2)(g)", src="efile",
         steps=[
             ("Find your MSME suppliers", "Ask suppliers for their Udyam registration. The rule covers micro and small enterprises, not medium ones."),
             ("Pay within the time", "Within the agreed time up to 45 days, or 15 days with no written agreement, from accepting the goods or services."),
@@ -163,10 +204,14 @@ B = [
             "Invoice and acceptance dates for each bill",
         ],
         watch=[
-            "Paying after 31 March but before you file doesn't save it, unlike other expenses under section 43B.",
+            "Paying after 31 March but before you file doesn't save it, unlike taxes, PF and the other items in the same rule (section 37, the old 43B).",
             "Suppliers who are traders aren't covered, even with Udyam registration.",
             "Presumptive taxpayers aren't affected, since they don't claim expenses.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, as amended by the Finance Act, 2026: section 37 (Income Tax Department)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="new-employee-deduction",
@@ -176,21 +221,26 @@ B = [
         topic="biz", kind="Deduction", by="C", regime="both",
         upto=0, basis="", rate=0.312,
         dl="", who=["biz", "startup"],
-        old="80JJAA", new="", src="efile",
+        old="80JJAA", new="146", src="efile",
         steps=[
-            ("Check you're covered", "The business must be liable to a tax audit under section 44AB, and the new hires must add to your total headcount."),
+            ("Check you're covered", "The business must be liable to a tax audit under section 63 (the old 44AB), and the new hires must add to your total headcount."),
             ("Count qualifying employees", "Each must earn ₹25,000 a month or less, work at least 240 days in the year (150 for apparel, footwear and leather) and be in EPF."),
             ("Pay by bank", "Salaries paid in cash don't count towards the deduction."),
-            ("Get the accountant's report", "A CA certifies the claim (the old Form 10DA) before the return's due date, and you claim 30% of the new employees' pay that year and the two after."),
+            ("Get the accountant's report", "A CA certifies the claim in Form 34 (the old Form 10DA), filed with the tax audit report by its due date. You claim 30% of the new employees' pay that year and the two after."),
         ],
         need=[
             "Payroll and EPF records for the new hires",
-            "A CA's report before the return is due",
+            "A CA's report in Form 34, filed with the tax audit report",
         ],
         watch=[
             "Employees whose EPF is paid entirely by the government don't count.",
             "Staff who leave before 240 days don't count that year.",
         ],
+        refs=[
+            ("Section 146 of the Income-tax Act, 2025 (Income Tax Department)", "https://www.incometaxindia.gov.in/w/section-146-91"),
+            ("Form 34 FAQs (Income Tax Department)", "https://www.incometaxindia.gov.in/documents/d/guest/form-34-faqs"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="pay-family-for-real-work",
@@ -200,7 +250,7 @@ B = [
         topic="biz", kind="Structure", by="Y", regime="both",
         upto=0, basis="", rate=0.312,
         dl="", who=["biz", "parent"],
-        old="40A(2), 64(1)(ii)", new="", src="itd",
+        old="40A(2), 64(1)(ii), 64(1A)", new="36, 99", src="itd",
         steps=[
             ("Give them real work", "Write down the role and the hours, and make sure they actually do it."),
             ("Pay what you'd pay an outsider", "Pay above the market rate for the work can be disallowed as excessive."),
@@ -214,6 +264,11 @@ B = [
             "A spouse's pay is added back to your income unless they have professional or technical qualifications for the job.",
             "A minor child's income is usually added to yours, unless it comes from their own manual work or skill.",
         ],
+        refs=[
+            ("FAQs on clubbing of income under section 99 (Income Tax Department)", "https://www.incometaxindia.gov.in/documents/d/guest/faqs-on-clubbing-of-income"),
+            ("Income-tax Act, 2025, as amended by the Finance Act, 2026: sections 36 and 99 (Income Tax Department)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="home-office-costs-for-freelancers",
@@ -223,7 +278,7 @@ B = [
         topic="biz", kind="Deduction", by="Y", regime="both",
         upto=0, basis="", rate=0.312,
         dl="", who=["biz"],
-        old="30-37", new="", src="efile",
+        old="30-37", new="28-34", src="efile",
         steps=[
             ("Measure the work share", "A room used only for work, or a fair share of floor area and hours."),
             ("Collect the bills", "Rent receipts, electricity and internet bills, and the invoices for your laptop and equipment."),
@@ -234,9 +289,13 @@ B = [
             "A simple note of how the space and devices are used",
         ],
         watch=[
-            "You can't claim these and use presumptive tax (44ADA) in the same year.",
+            "You can't claim these and use presumptive tax (section 58, the old 44ADA) in the same year.",
             "If you also get HRA from a job for the same rent, don't claim that rent twice.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, as amended by the Finance Act, 2026: sections 28 to 34 (Income Tax Department)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="royalty-for-authors",
@@ -246,18 +305,22 @@ B = [
         topic="biz", kind="Deduction", by="Y", regime="old",
         upto=93600, basis="on ₹3 lakh of royalty", rate=0.312,
         dl="", who=["biz"],
-        old="80QQB", new="", src="efile",
+        old="80QQB", new="151", src="efile",
         steps=[
             ("Check the book qualifies", "Literary, artistic and scientific works count. School textbooks, guides, journals, magazines and similar publications don't."),
-            ("Get the publisher's certificate", "The certificate of royalty paid (the old Form 10CCD)."),
+            ("Get the publisher's certificate", "Form 36 (the old Form 10CCD), the certificate of royalty paid."),
             ("Claim it in the old regime", "Up to ₹3 lakh of royalty comes off your income each year."),
         ],
-        need=["Royalty statements and the publisher's certificate"],
+        need=["Royalty statements and the publisher's certificate in Form 36"],
         watch=[
             "Old regime only.",
             "Royalty that isn't a lump sum counts only up to 15% of the value of books sold in the year.",
             "Royalty from abroad counts only if brought into India within six months of the year's end.",
         ],
+        refs=[
+            ("Section 151 of the Income-tax Act, 2025 (Income Tax Department)", "https://www.incometaxindia.gov.in/w/section-151-89"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="patent-royalty",
@@ -267,10 +330,10 @@ B = [
         topic="biz", kind="Deduction", by="Y", regime="old",
         upto=93600, basis="on ₹3 lakh of patent royalty", rate=0.312,
         dl="", who=["biz", "startup"],
-        old="80RRB", new="", src="efile",
+        old="80RRB", new="152", src="efile",
         steps=[
-            ("Hold the patent yourself", "You must be the true and first inventor, with the patent registered under the Patents Act, 1970."),
-            ("Get the payer's certificate", "The licensee's certificate of royalty paid (the old Form 10CCE)."),
+            ("Hold the patent yourself", "You must be the true and first inventor (joint inventors count), with the patent registered under the Patents Act, 1970 on or after 1 April 2003."),
+            ("Get the payer's certificate", "Form 37 (the old Form 10CCE), the licensee's certificate of royalty paid."),
             ("Claim it in the old regime", "Up to ₹3 lakh of royalty a year comes off your income."),
         ],
         need=[
@@ -281,20 +344,24 @@ B = [
             "Old regime only.",
             "Royalty from abroad counts only if brought into India within six months of the year's end.",
         ],
+        refs=[
+            ("Section 152 of the Income-tax Act, 2025 (Income Tax Department)", "https://www.incometaxindia.gov.in/w/section-152-86"),
+        ],
+        checked="2026-12-08",
     ),
     # ------------------------------------------------------------------ gst
     dict(
         slug="gst-registration-threshold",
         name="No GST below the registration threshold",
         short="GST threshold",
-        line="A business supplying within its own state needs no GST registration until turnover crosses ₹20 lakh for services or, in most states, ₹40 lakh for goods; some north-eastern and hill states have lower limits.",
+        line="A business supplying within its own state needs no GST registration until turnover crosses ₹20 lakh for services or, in most states, ₹40 lakh for goods; a few states, mostly in the north-east, have lower limits.",
         topic="gst", kind="Exemption", by="Y", regime="both",
         upto=0, basis="", rate=None,
         dl="", who=["biz"],
         old="CGST Act s.22", new="", src="gst",
         steps=[
             ("Add up all-India turnover", "Count every supply under your PAN for the financial year, including exempt supplies and exports."),
-            ("Compare with your state's limit", "₹20 lakh for services and, in most states, ₹40 lakh for goods; lower in some special category states, so check yours on the GST portal."),
+            ("Compare with your state's limit", "₹20 lakh for services (₹10 lakh in Manipur, Mizoram, Nagaland and Tripura) and, in most states, ₹40 lakh if you sell only goods. Some states keep ₹20 lakh for goods, so check yours on the GST portal."),
             ("Register within 30 days of crossing it", "Apply on the GST portal once you cross the limit. You can also register voluntarily, for example to claim input tax credit."),
         ],
         need=["Monthly turnover records"],
@@ -302,6 +369,10 @@ B = [
             "Selling goods to other states usually needs registration from the start, and e-commerce sales have their own rules.",
             "Once registered, you charge GST and file returns even if turnover falls, until you cancel the registration.",
         ],
+        refs=[
+            ("CGST Act, 2017, section 22: who must register (CBIC)", "https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/acts/2017_CGST_act/active/chapter6/section22_v1.00.html"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="gst-composition-scheme",
@@ -326,19 +397,23 @@ B = [
             "With no input tax credit, it suits businesses selling to consumers more than to other businesses.",
             "Cross the limit during the year and you must leave the scheme.",
         ],
+        refs=[
+            ("GST portal user manual for composition taxpayers: CMP-08 filing and turnover limits", "https://tutorial.gst.gov.in/userguide/returns/Manual_CMP02.htm"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="export-services-under-lut",
         name="Export services without paying GST, under a LUT",
         short="GST LUT for exports",
-        line="Freelancers and firms exporting services can bill foreign clients without paying IGST by filing a Letter of Undertaking each year before 1 April, instead of paying the tax and waiting for a refund.",
+        line="Freelancers and firms exporting services can bill foreign clients without paying IGST by filing a Letter of Undertaking (LUT) for each financial year before their first export invoice, instead of paying the tax and waiting for a refund.",
         topic="gst", kind="Timing", by="Y", regime="both",
         upto=0, basis="", rate=None,
         dl="mar31", who=["biz"],
         old="IGST Act s.16", new="", src="gst",
         steps=[
-            ("Check it is an export", "The client and the place of supply are outside India, and payment comes in foreign exchange (or in rupees where RBI allows)."),
-            ("File the LUT online", "Form GST RFD-11 on the GST portal, for the coming financial year, before you invoice. It is accepted straight away."),
+            ("Check it is an export", "The client and the place of supply are outside India, and payment comes in foreign exchange (or in rupees where RBI allows). Since March 2026 this includes intermediary services, where you arrange a supply between two other parties."),
+            ("File the LUT online", "Form GST RFD-11 on the GST portal, for the financial year, before your first export invoice. File it by 31 March to cover the next year, and keep the acknowledgement (ARN)."),
             ("Invoice without GST", "Mark each invoice as a supply meant for export under LUT without payment of IGST."),
             ("Keep the bank's proof", "Keep the foreign inward remittance advice for each invoice."),
         ],
@@ -347,9 +422,17 @@ B = [
             "Bank remittance advice for each export invoice",
         ],
         watch=[
-            "Payment has to come in within the time allowed, usually a year, or the export loses its zero rating.",
+            "If payment doesn't come in within a year of the invoice (or the longer time RBI allows), you must pay the IGST with interest.",
             "Below the registration threshold you may not need GST at all.",
         ],
+        refs=[
+            ("CGST Rules, rule 96A: exports under bond or LUT (CBIC)", "https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter10/rule96a_v1.00.html"),
+            ("GST portal user manual: furnishing a Letter of Undertaking", "https://tutorial.gst.gov.in/userguide/refund/Furnishing_of_Letter_of_Undertaking_for_Export_of_Goods_or_Services.htm"),
+            ("Finance Bill, 2026, clause 141: omits section 13(8)(b) of the IGST Act, the intermediary services rule (Gazette of India)", "https://egazette.gov.in/WriteReadData/2026/269757.pdf"),
+        ],
+        checked="2026-12-09",
+        newflag=True,
+        changed="Since the Finance Act, 2026 (March 2026), intermediary services, such as an agent arranging sales for a foreign principal, are treated as supplied where the client is. So they can be exports, billed without IGST under a LUT.",
     ),
     dict(
         slug="gst-input-tax-credit",
@@ -363,13 +446,18 @@ B = [
         steps=[
             ("Buy on your GSTIN", "Give suppliers your GST number so the invoice carries it."),
             ("Match with GSTR-2B", "Credit is allowed only once the supplier has reported the invoice and it shows in your GSTR-2B."),
-            ("Claim it in GSTR-3B", "Take the credit in your return, by 30 November after the financial year ends at the latest."),
+            ("Claim it in GSTR-3B", "Take the credit in your return by 30 November after the financial year ends, or by the date you file the annual return if that is earlier."),
         ],
         need=["Tax invoices that carry your GSTIN"],
         watch=[
-            "Food, cars for personal use, club memberships and other blocked items get no credit.",
-            "Pay the supplier within 180 days or the credit is reversed until you do.",
+            "Food and drink, most cars, club memberships and other blocked items get no credit.",
+            "Pay the supplier within 180 days of the invoice, or you pay the credit back with interest until you do.",
         ],
+        refs=[
+            ("CGST Act, 2017, section 16: conditions for input tax credit (CBIC)", "https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/acts/2017_CGST_act/active/chapter5/section16_v1.00.html"),
+            ("GST portal: FAQs on Form GSTR-2B", "https://tutorial.gst.gov.in/userguide/returns/FAQ_gstr2b.htm"),
+        ],
+        checked="2026-12-08",
     ),
     # ------------------------------------------------------------------ startup
     dict(
@@ -380,10 +468,10 @@ B = [
         topic="startup", kind="Deduction", by="C", regime="both",
         upto=0, basis="", rate=0.312,
         dl="", who=["startup"],
-        old="80-IAC", new="", src="startup",
+        old="80-IAC", new="140", src="startup",
         steps=[
-            ("Get DPIIT recognition", "Register on the Startup India portal as a private limited company, LLP or registered partnership working on innovation."),
-            ("Apply for the tax certificate", "Apply to the Inter-Ministerial Board through the Startup India portal. Only companies and LLPs qualify for 80-IAC."),
+            ("Get DPIIT recognition", "Register on the Startup India portal as a private limited company or LLP working on innovation, and apply for recognition."),
+            ("Apply for the tax certificate", "Apply to the Inter-Ministerial Board through the Startup India portal. Partnership firms and cooperative societies can be recognised as startups, but only companies and LLPs get this deduction."),
             ("Pick your three years", "Any three consecutive years within ten years of incorporation, usually the first years with real profit, with turnover under ₹100 crore in those years."),
             ("Claim it with the audit report", "Claim the deduction in the company's or LLP's return, backed by the accountant's audit report."),
         ],
@@ -392,33 +480,43 @@ B = [
             "Audited accounts for the years you claim",
         ],
         watch=[
-            "Not available if the company chooses the 22% rate under section 115BAA.",
+            "Not available if the company chooses the 22% rate (the old section 115BAA).",
             "Minimum alternate tax can still apply on book profits.",
         ],
+        refs=[
+            ("Startup India: apply for the 80-IAC tax exemption", "https://www.startupindia.gov.in/content/sih/en/form80iac.html"),
+            ("Startup India: DPIIT recognition and tax exemption", "https://www.startupindia.gov.in/content/sih/en/startupgov/startup_recognition_page.html"),
+            ("Income-tax Act, 2025, as amended by the Finance Act, 2026: section 140 (Income Tax Department)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="esop-tax-deferral-at-startups",
         name="ESOP tax deferred at eligible startups",
         short="ESOP tax deferral",
-        line="At an eligible startup, tax on ESOPs isn't paid at exercise but within 14 days of the earliest of: 48 months after the relevant year ends, selling the shares, or leaving the company.",
+        line="At an eligible startup, tax on ESOPs isn't paid at exercise but within 14 days of the earliest of: five years after the end of the tax year you got the shares, selling them, or leaving the company.",
         topic="startup", kind="Tax later", by="E", regime="both",
         upto=0, basis="", rate=0.312,
         dl="event", who=["esop", "startup"],
-        old="192(1C), 191(2)", new="", src="startup",
+        old="192(1C), 191(2)", new="392(3), 289(3)", src="startup",
         steps=[
-            ("Check your employer qualifies", "The company must be an eligible startup holding the Inter-Ministerial Board certificate under 80-IAC."),
+            ("Check your employer qualifies", "The company must be an eligible startup holding the Inter-Ministerial Board certificate under section 140 (the old 80-IAC)."),
             ("Exercise without paying the tax now", "The value over your exercise price is still salary for that year, but no TDS is cut on it then."),
-            ("Track the three triggers", "Tax falls due within 14 days of the earliest of: 48 months after the relevant year ends, your sale of the shares, or leaving the company. Ask payroll for the exact date that applies to you."),
+            ("Track the three triggers", "Tax falls due within 14 days of the earliest of: 60 months after the end of the tax year you got the shares, your sale of them, or leaving the company. Ask payroll for your exact date."),
             ("Keep cash for the bill", "Plan for the tax when a trigger arrives, even if you can't sell the shares yet."),
         ],
         need=[
             "Your ESOP grant and exercise papers",
-            "Confirmation of the company's 80-IAC certificate",
+            "Confirmation of the company's Inter-Ministerial Board certificate",
         ],
         watch=[
             "The income still belongs to the year of exercise; only the payment waits.",
             "Leaving the job starts the 14-day clock even if the shares can't be sold.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, as amended by the Finance Act, 2026: sections 289(3) and 392(3) (Income Tax Department)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="no-angel-tax",
@@ -439,20 +537,26 @@ B = [
             "An investor who buys below fair value can still be taxed on the difference under the gift rules.",
             "Foreign investment pricing still follows FEMA's rules.",
         ],
+        refs=[
+            ("Exemption from angel tax, section 56(2)(viib) (Income Tax Department)", "https://www.incometaxindia.gov.in/w/exemption-from-angel-tax-section-56-2-viib-"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="foreign-tax-credit-on-rsus",
         name="Credit for foreign tax on RSU and ESPP shares",
         short="Foreign tax credit on RSUs",
-        line="Dividends on a foreign parent's RSU or ESPP shares are often taxed abroad first (25% is withheld in the US); you get credit for that tax in India if you file the foreign tax credit form, long known as Form 67, with your return.",
+        line="Dividends on a foreign parent's RSU or ESPP shares are often taxed abroad first (25% is withheld in the US); you get credit for that tax in India if you file Form 44, which replaced Form 67, with your return.",
         topic="startup", kind="Rebate", by="Y", regime="both",
         upto=0, basis="", rate=0.312,
         dl="itr", who=["esop", "nri"],
-        old="90, 91", new="", src="efile",
+        old="90, 91", new="159, 160", src="efile",
+        newflag=True,
+        changed="The claim form is now Form 44 (it was Form 67). It is due within 12 months of the end of the tax year, and an accountant must verify it if the foreign tax is ₹1 lakh or more.",
         steps=[
             ("Find the foreign tax withheld", "Your broker's yearly tax statement (Form 1042-S in the US) shows tax withheld on dividends."),
             ("Convert at the right rate", "Use SBI's telegraphic transfer buying rate on the last day of the month before the tax was withheld."),
-            ("File the credit form with your return", "File it (Form 67 under the old rules) online on the e-filing portal before or with your ITR, with proof of the foreign tax."),
+            ("File Form 44 with your return", "File Form 44 (the old Form 67) on the e-filing portal before or with your return, with proof of the foreign tax. The outer limit is 12 months after the tax year ends."),
             ("Report the shares in Schedule FA", "Foreign shares and accounts go in the foreign assets schedule every year, even if you sold nothing."),
         ],
         need=[
@@ -461,8 +565,15 @@ B = [
         ],
         watch=[
             "The credit can't exceed the Indian tax on that same income.",
-            "Leaving foreign shares out of Schedule FA can bring a penalty under the Black Money Act.",
+            "If the foreign tax is ₹1 lakh or more, an accountant has to verify Form 44.",
+            "Leaving foreign shares out of Schedule FA can bring a Black Money Act penalty once your foreign assets other than property pass ₹20 lakh. Report them either way.",
+            "Foreign shares never reported can be declared under FAST-DS 2026 until 31 December 2026: a ₹1 lakh fee (up to ₹5 crore) if bought with taxed money, otherwise 30% tax plus the same again (up to ₹1 crore).",
         ],
+        refs=[
+            ("Forms 44 and 45: FAQs on foreign tax credit (Income Tax Department)", "https://www.incometaxindia.gov.in/documents/d/guest/form-44-45-faqs"),
+            ("FAST-DS 2026: FAQs on the foreign assets disclosure scheme (e-filing portal)", "https://www.incometax.gov.in/iec/foportal/newdownloads/form1/of%20fast-ds-faq"),
+        ],
+        checked="2026-12-09",
     ),
     dict(
         slug="hold-esop-shares-for-long-term-rates",
@@ -472,7 +583,7 @@ B = [
         topic="startup", kind="Lower rate", by="Y", regime="both",
         upto=0, basis="", rate=0.13,
         dl="", who=["esop", "inv"],
-        old="112, 112A", new="", src="itd",
+        old="112, 112A", new="197, 198", src="itd",
         steps=[
             ("Know your cost", "The value used to tax you at exercise or vesting becomes your cost, so only later growth is a capital gain."),
             ("Check the holding period", "Listed Indian shares: over 12 months. Foreign shares, such as a US parent's RSUs, and unlisted shares: over 24 months."),
@@ -486,5 +597,9 @@ B = [
             "Short-term gains on foreign shares are taxed at your slab rate, up to 30%.",
             "On foreign shares the rupee's movement is part of the gain.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, as amended by the Finance Act, 2026: sections 197 and 198 (Income Tax Department)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+        ],
+        checked="2026-12-08",
     ),
 ]

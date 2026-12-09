@@ -1,0 +1,250 @@
+{
+ "page": "ask/",
+ "fn": "",
+ "cases": [
+  {
+   "name": "Helper for the cases below",
+   "eval": "window.A=function(q,w){var r=TB.ask.answer(q),bad=[];w=w||{};if(w.intent&&r.intent!==w.intent)bad.push('intent '+r.intent+' not '+w.intent);if(w.qa&&(!r.qa||r.qa.id!==w.qa))bad.push('qa '+(r.qa&&r.qa.id)+' not '+w.qa);(w.br||[]).forEach(function(s){if(!r.breaks.some(function(b){return b.slug===s}))bad.push('missing break '+s+' in '+r.breaks.map(function(b){return b.slug}).join(' '))});if(w.noBr&&r.breaks.length)bad.push('breaks shown: '+r.breaks.length);if(w.tax){if(!r.tax)bad.push('no tax');else Object.keys(w.tax).forEach(function(k){var g=k.split('.').reduce(function(o,x){return o==null?o:o[x]},r.tax);if(g!==w.tax[k])bad.push(k+'='+g+' not '+w.tax[k])})}if(w.nums){Object.keys(w.nums).forEach(function(k){if(r.nums[k]!==w.nums[k])bad.push('nums.'+k+'='+r.nums[k]+' not '+w.nums[k])})}if(w.noTax&&r.tax)bad.push('unexpected tax '+r.tax.kind);return bad.length?q+': '+bad.join('; '):true};true"
+  },
+  {
+   "name": "Typical: ₹12 lakh rebate question goes to its curated answer and the 87A break",
+   "eval": "A(\"Is income up to 12 lakh tax free?\",{\"intent\": \"qa\", \"qa\": \"tax-free-12-lakh\", \"br\": [\"rebate-87a-new-regime\", \"marginal-relief-12-lakh\"]})"
+  },
+  {
+   "name": "Typical: old or new regime",
+   "eval": "A(\"new regime vs old regime\",{\"intent\": \"qa\", \"qa\": \"regime-choose\", \"br\": [\"choose-the-cheaper-regime\"]})"
+  },
+  {
+   "name": "Typical: HRA formula",
+   "eval": "A(\"how is hra exemption calculated\",{\"intent\": \"qa\", \"qa\": \"hra-how\", \"br\": [\"hra-exemption\"]})"
+  },
+  {
+   "name": "Typical: what counts for 80C",
+   "eval": "A(\"what investments count for 80C\",{\"intent\": \"qa\", \"qa\": \"80c\", \"br\": [\"section-80c\", \"ppf\"]})"
+  },
+  {
+   "name": "Typical: 80D limit",
+   "eval": "A(\"how much can I claim under 80D for health insurance\",{\"intent\": \"qa\", \"qa\": \"80d\", \"br\": [\"health-insurance-80d\", \"parents-health-insurance-80d\"]})"
+  },
+  {
+   "name": "Typical: gratuity limit",
+   "eval": "A(\"how much gratuity is tax free\",{\"intent\": \"qa\", \"qa\": \"gratuity\", \"br\": [\"gratuity\"]})"
+  },
+  {
+   "name": "Typical: leave encashment",
+   "eval": "A(\"is leave encashment taxable\",{\"intent\": \"qa\", \"qa\": \"leave-encashment\", \"br\": [\"leave-encashment\"]})"
+  },
+  {
+   "name": "Typical: belated return for 2025-26",
+   "eval": "A(\"I missed the deadline, can I still file my 2025-26 return\",{\"intent\": \"qa\", \"qa\": \"belated\", \"br\": [\"belated-return-2025-26\"]})"
+  },
+  {
+   "name": "Typical: updated return",
+   "eval": "A(\"what is an updated return itr-u\",{\"intent\": \"qa\", \"qa\": \"updated-return\", \"br\": [\"updated-return\"]})"
+  },
+  {
+   "name": "Typical: crypto is a curated answer with no break",
+   "eval": "A(\"how is crypto taxed in india\",{\"intent\": \"qa\", \"qa\": \"crypto\"})"
+  },
+  {
+   "name": "Typical: advance tax dates",
+   "eval": "A(\"who has to pay advance tax and when\",{\"intent\": \"qa\", \"qa\": \"advance-tax\", \"br\": [\"advance-tax\"]})"
+  },
+  {
+   "name": "Typical: NRI residency",
+   "eval": "A(\"who counts as an NRI for income tax\",{\"intent\": \"qa\", \"qa\": \"nri-status\"})"
+  },
+  {
+   "name": "Typical: GST registration limit",
+   "eval": "A(\"when must I register for GST\",{\"intent\": \"qa\", \"qa\": \"gst-register\", \"br\": [\"gst-registration-threshold\"]})"
+  },
+  {
+   "name": "Typical: notice",
+   "eval": "A(\"I got an income tax notice what should I do\",{\"intent\": \"qa\", \"qa\": \"notice\", \"br\": [\"reply-to-a-mismatch-notice\"]})"
+  },
+  {
+   "name": "Typical: AIS and 26AS",
+   "eval": "A(\"what is AIS and why check it\",{\"intent\": \"qa\", \"qa\": \"ais\", \"br\": [\"check-ais-and-form-26as\"]})"
+  },
+  {
+   "name": "Typical: shares tax",
+   "eval": "A(\"how are profits on shares taxed\",{\"intent\": \"qa\", \"qa\": \"shares-tax\", \"br\": [\"ltcg-exemption-on-shares\"]})"
+  },
+  {
+   "name": "Typical: property sale",
+   "eval": "A(\"tax on selling a flat\",{\"intent\": \"qa\", \"qa\": \"property-gains\", \"br\": [\"indexation-choice-on-property\"]})"
+  },
+  {
+   "name": "Typical: new section number of 80C",
+   "eval": "A(\"section 123\",{\"intent\": \"qa\", \"qa\": \"section-numbers\"})"
+  },
+  {
+   "name": "Typical: Form 130",
+   "eval": "A(\"what is form 130\",{\"intent\": \"qa\", \"qa\": \"form-16\"})"
+  },
+  {
+   "name": "Hinglish: kitna tax lagega 25 lakh salary par is a sum; hand-worked 3,19,800 new and 5,69,400 old",
+   "eval": "A(\"kitna tax lagega 25 lakh salary par\",{\"intent\": \"tax-calc\", \"tax\": {\"new.total\": 319800, \"old.total\": 569400, \"best\": \"new\"}})"
+  },
+  {
+   "name": "Hinglish: HRA kaise calculate hota hai",
+   "eval": "A(\"HRA kaise calculate hota hai\",{\"intent\": \"qa\", \"qa\": \"hra-how\"})"
+  },
+  {
+   "name": "Hinglish: 80c me kya kya aata hai",
+   "eval": "A(\"80c me kya kya aata hai\",{\"intent\": \"qa\", \"qa\": \"80c\"})"
+  },
+  {
+   "name": "Hinglish: itr kab tak bharna hai",
+   "eval": "A(\"itr kab tak bharna hai\",{\"intent\": \"qa\", \"qa\": \"itr-due\"})"
+  },
+  {
+   "name": "Hinglish: bonus pe tax kitna lagega",
+   "eval": "A(\"bonus pe tax kitna lagega\",{\"intent\": \"qa\", \"qa\": \"bonus-tax\"})"
+  },
+  {
+   "name": "Hinglish: naukri badli ke baad pf transfer finds the EPF transfer break",
+   "eval": "A(\"naukri badli ke baad pf transfer\",{\"br\": [\"transfer-epf-when-changing-jobs\"]})"
+  },
+  {
+   "name": "Hinglish: advance tax kab bharna hai",
+   "eval": "A(\"advance tax kab bharna hai\",{\"intent\": \"qa\", \"qa\": \"advance-tax\"})"
+  },
+  {
+   "name": "Hinglish: 12 lakh tak tax nahi lagta kya is a threshold question, not a sum",
+   "eval": "A(\"12 lakh tak tax nahi lagta kya\",{\"intent\": \"qa\", \"qa\": \"tax-free-12-lakh\", \"noTax\": true})"
+  },
+  {
+   "name": "Hinglish: gratuity kitna tax free hai",
+   "eval": "A(\"gratuity kitna tax free hai\",{\"intent\": \"qa\", \"qa\": \"gratuity\"})"
+  },
+  {
+   "name": "Hinglish: ghar ke loan par tax chhut",
+   "eval": "A(\"ghar ke loan par tax chhut\",{\"intent\": \"qa\", \"qa\": \"home-loan-interest\"})"
+  },
+  {
+   "name": "Misspelt: gratuty",
+   "eval": "A(\"gratuty tax free limit\",{\"intent\": \"qa\", \"qa\": \"gratuity\"})"
+  },
+  {
+   "name": "Misspelt: refnd",
+   "eval": "A(\"refnd status itr\",{\"intent\": \"qa\", \"qa\": \"refund\"})"
+  },
+  {
+   "name": "Misspelt: dedcution for health insurence parents",
+   "eval": "A(\"dedcution for health insurence parents\",{\"intent\": \"qa\", \"qa\": \"80d\"})"
+  },
+  {
+   "name": "Misspelt: leave encashement",
+   "eval": "A(\"leave encashement tax\",{\"intent\": \"qa\", \"qa\": \"leave-encashment\"})"
+  },
+  {
+   "name": "Misspelt: senior citizen tax benifits",
+   "eval": "A(\"senior citizen tax benifits\",{\"intent\": \"qa\", \"qa\": \"senior-benefits\"})"
+  },
+  {
+   "name": "Misspelt: capitl gains on shres",
+   "eval": "A(\"capitl gains on shres\",{\"br\": [\"ltcg-exemption-on-shares\"]})"
+  },
+  {
+   "name": "Misspelt: advnce tax",
+   "eval": "A(\"advnce tax due dates\",{\"qa\": \"advance-tax\"})"
+  },
+  {
+   "name": "Numeric: ₹18 lakh salary, new 17.25L taxable: 20k+40k+60k+25k = 1,45,000 plus cess = 1,50,800; old 17.5L: 12,500+1,00,000+2,25,000 = 3,37,500 plus cess = 3,51,000",
+   "eval": "A(\"how much tax on 18 lakh salary\",{\"intent\": \"tax-calc\", \"tax\": {\"new.total\": 150800, \"old.total\": 351000, \"best\": \"new\", \"diff\": 200200}})"
+  },
+  {
+   "name": "Numeric: ₹30 lakh salary, new regime 4,57,500 plus cess = 4,75,800",
+   "eval": "A(\"my salary is 30 lakh how much tax do i pay\",{\"intent\": \"tax-calc\", \"tax\": {\"new.total\": 475800}})"
+  },
+  {
+   "name": "Numeric: ₹60,000 a month is ₹7.2 lakh a year: new regime nil; old 6.7L taxable: 12,500 + 34,000 = 46,500 plus cess = 48,360",
+   "eval": "A(\"I earn 60000 a month what is my tax\",{\"intent\": \"tax-calc\", \"tax\": {\"new.total\": 0, \"old.total\": 48360, \"income\": 720000}})"
+  },
+  {
+   "name": "Numeric: age 62 with ₹9 lakh pension: old regime 8.5L taxable, ₹3L exempt: 10,000 + 70,000 = 80,000 plus cess = 83,200",
+   "eval": "A(\"I'm 62, my pension is 9 lakh. how much tax?\",{\"intent\": \"tax-calc\", \"tax\": {\"old.total\": 83200, \"new.total\": 0, \"age\": 62}})"
+  },
+  {
+   "name": "Numeric: age 82 with ₹6 lakh income: old regime 5.5L taxable, ₹5L exempt: 20% of 50,000 = 10,000 plus cess = 10,400",
+   "eval": "A(\"I am 82 and my income is 6 lakh tax?\",{\"intent\": \"tax-calc\", \"tax\": {\"old.total\": 10400, \"new.total\": 0}})"
+  },
+  {
+   "name": "Numeric: ₹9 lakh of freelance income has no standard deduction: old 12,500 + 80,000 = 92,500 plus cess = 96,200",
+   "eval": "A(\"tax on 9 lakh income freelancer\",{\"intent\": \"tax-calc\", \"tax\": {\"old.total\": 96200, \"kind\": \"income\"}})"
+  },
+  {
+   "name": "Numeric: ₹3 lakh long-term gain on shares held 2 years: (3,00,000 - 1,25,000) x 12.5% x 1.04 = 22,750 with other income, nil alone",
+   "eval": "A(\"tax on 3 lakh profit on shares held 2 years\",{\"intent\": \"tax-calc\", \"tax\": {\"kind\": \"gains-ltcg\", \"ltcg.other\": 22750, \"ltcg.alone\": 0}})"
+  },
+  {
+   "name": "Numeric: crypto gain of ₹1 lakh: 30% plus 4% cess = 31,200",
+   "eval": "A(\"crypto profit 1 lakh tax\",{\"intent\": \"tax-calc\", \"tax\": {\"kind\": \"crypto\", \"total\": 31200}})"
+  },
+  {
+   "name": "Numeric: rental income is not guessed as a salary",
+   "eval": "A(\"tax on rental income 3 lakh\",{\"noTax\": true})"
+  },
+  {
+   "name": "Numeric: rent 25k a month is 3 lakh a year",
+   "eval": "A(\"rent 25k a month, can i claim hra\",{\"qa\": \"hra-how\", \"nums\": {\"rent\": 300000}})"
+  },
+  {
+   "name": "Numeric: ₹1.5 crore salary",
+   "eval": "A(\"tax on 1.5 cr salary\",{\"nums\": {\"salary\": 15000000}})"
+  },
+  {
+   "name": "Numeric: 18 LPA",
+   "eval": "A(\"tax on 18 lpa\",{\"intent\": \"tax-calc\", \"tax\": {\"income\": 1800000}})"
+  },
+  {
+   "name": "Numeric: ₹25,000 a month salary is 3 lakh a year",
+   "eval": "A(\"salary 25000 per month tax\",{\"nums\": {\"salary\": 300000}})"
+  },
+  {
+   "name": "Numeric: age is read from I'm 62",
+   "eval": "A(\"I'm 62 what is my basic exemption\",{\"nums\": {\"age\": 62}})"
+  },
+  {
+   "name": "Out of scope: not a tax question",
+   "eval": "A(\"what is the capital of France\",{\"intent\": \"none\", \"noBr\": true})"
+  },
+  {
+   "name": "Out of scope: joke",
+   "eval": "A(\"tell me a joke\",{\"intent\": \"none\"})"
+  },
+  {
+   "name": "Out of scope: one broad word",
+   "eval": "A(\"tax\",{\"intent\": \"broad\", \"noBr\": true})"
+  },
+  {
+   "name": "Small talk",
+   "eval": "A(\"hello\",{\"intent\": \"smalltalk\"})"
+  },
+  {
+   "name": "Data: at least 80 curated questions, each with an answer, a break that exists and a source",
+   "eval": "(function(){var D=TB.ask.data,bad=[];if(D.qa.length<80)bad.push('only '+D.qa.length);D.qa.forEach(function(q){if(!q.a||!q.s.length)bad.push(q.id+' has no answer or source');q.br.forEach(function(s){if(!TB.ask.brk(s))bad.push(q.id+': no break '+s)})});return bad.length?bad.join('; '):true})()"
+  },
+  {
+   "name": "Data: every break on the site is searchable, and a calculator link only ever points at one that exists",
+   "eval": "(function(){var D=TB.ask.data,bad=[];if(D.breaks.length<168)bad.push('breaks '+D.breaks.length);['tax-free-12-lakh','hra-how','80c','crypto','belated'].forEach(function(id){var r=TB.ask.answer(TB.ask.qa(id).q);r.tools.forEach(function(t){if(!TB.ask.tool(t.slug))bad.push('no tool '+t.slug)})});return bad.length?bad.join('; '):true})()"
+  },
+  {
+   "name": "Every curated question finds itself as its own best match",
+   "eval": "(function(){var bad=[];TB.ask.data.qa.forEach(function(q){var r=TB.ask.answer(q.q);if(!r.qa||r.qa.id!==q.id)bad.push(q.id+' -> '+(r.qa&&r.qa.id))});return bad.length?bad.join('; '):true})()"
+  },
+  {
+   "name": "The hand-off prompt carries the question and points at breaks.md on this site",
+   "eval": "(function(){var r=TB.ask.answer('can I claim hra and home loan together');return r.handoff.indexOf('can I claim hra and home loan together')>0&&r.handoff.indexOf('https://manishpolidas.github.io/taxbachat/breaks.md')>0&&r.handoff.indexOf('Information, not advice')>0?true:r.handoff})()"
+  },
+  {
+   "name": "Asking through the form shows an answer, keeps the question in sessionStorage only, and escapes markup in the question",
+   "eval": "(function(){sessionStorage.clear();var i=document.getElementById('ask-q');i.value='<img src=x onerror=alert(1)> hra';document.getElementById('ask-form').dispatchEvent(new Event('submit',{cancelable:true,bubbles:true}));var log=document.getElementById('ask-log');var st=JSON.parse(sessionStorage.getItem('tb-ask-chat')||'[]');if(log.querySelector('img'))return 'markup got through';if(st.length!==1)return 'stored '+st.length;if(localStorage.getItem('tb-ask-chat'))return 'in localStorage';if(!log.querySelector('a[href*=\"claude.ai/new?q=\"]')||!log.querySelector('a[href*=\"chatgpt.com/?q=\"]'))return 'no hand-off links';return log.getAttribute('role')==='log'&&log.getAttribute('aria-live')==='polite'?true:'live region'})()"
+  },
+  {
+   "name": "Taxes computed with TB.tax match the engine: the new-regime figure for ₹18 lakh equals TB.tax.compute directly",
+   "eval": "(function(){var r=TB.ask.answer('how much tax on 18 lakh salary');var e=TB.tax.compute({regime:'new',salary:1800000}).total;return r.tax.new.total===e?true:r.tax.new.total+' vs '+e})()"
+  }
+ ]
+}

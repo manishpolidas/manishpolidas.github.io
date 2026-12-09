@@ -1,0 +1,228 @@
+{
+ "page": "freelancer-tax-calculator/",
+ "fn": "freelancer-tax-calculator",
+ "tol": 1,
+ "cases": [
+  {
+   "name": "Developer: ₹12 lakh from India (10% TDS = 1,20,000) + ₹15 lakh abroad = 27,00,000. Costs: 20% of ₹3.6L rent 72,000 + internet 24,000 + laptop 40% × 1.2L 48,000 + software 30,000 + travel 30,000 = 2,04,000. 50% scheme profit 13,50,000: 20,000 + 40,000 + 15% × 1.5L (22,500) = 82,500 + 3,300 cess = 85,800. Actual profit 24,96,000: 3,00,000 + 30% × 96,000 (28,800) = 3,28,800 + 13,152 cess = 3,41,952. TDS 1,20,000 − 85,800 = 34,200 refund. Keep 27,00,000 − 2,04,000 − 85,800 = 24,10,200",
+   "in": {
+    "ind": 1200000,
+    "tdsr": "10",
+    "abr": 1500000,
+    "rent": 360000,
+    "share": 20,
+    "net": 24000,
+    "lap": 120000,
+    "lapd": "early",
+    "soft": 30000,
+    "trav": 30000
+   },
+   "expect": {
+    "n.fees": 2700000,
+    "n.exp": 204000,
+    "n.actual": 2496000,
+    "n.pres": 1350000,
+    "n.taxPres": 85800,
+    "n.taxBooks": 341952,
+    "n.tax": 85800,
+    "n.tds": 120000,
+    "n.refund": 34200,
+    "n.due": 0,
+    "n.keep": 2410200,
+    "n.gst": 1
+   }
+  },
+  {
+   "name": "Laptop first used after 3 October 2026 gets half the rate: 20% × 1,20,000 = 24,000, so costs are 72,000 + 24,000 + 24,000 + 30,000 + 30,000 = 1,80,000",
+   "in": {
+    "ind": 1200000,
+    "tdsr": "10",
+    "abr": 1500000,
+    "rent": 360000,
+    "share": 20,
+    "net": 24000,
+    "lap": 120000,
+    "lapd": "late",
+    "soft": 30000,
+    "trav": 30000
+   },
+   "expect": {
+    "n.exp": 180000
+   }
+  },
+  {
+   "name": "Salaried ₹15 lakh with ₹3 lakh freelance (10% TDS 30,000), salary TDS 1,00,000. New regime: 15L − 75,000 = 14.25L + 50% × 3L = 1.5L = 15.75L: 20,000 + 40,000 + 15% × 3.75L (56,250) = 1,16,250 + 4,650 cess = 1,20,900. Without the freelancing: 14.25L: 60,000 + 15% × 2.25L (33,750) = 93,750 + 3,750 = 97,500, so freelancing adds 23,400. TDS 1,30,000, refund 9,100. Keep 3L + 15L − 1,20,900 = 16,79,100",
+   "in": {
+    "ind": 300000,
+    "tdsr": "10",
+    "abr": 0,
+    "sal": 1500000,
+    "saltds": 100000
+   },
+   "expect": {
+    "n.tax": 120900,
+    "n.extra": 23400,
+    "n.tds": 130000,
+    "n.refund": 9100,
+    "n.keep": 1679100,
+    "n.gst": 0
+   }
+  },
+  {
+   "name": "Not a listed profession, ₹10 lakh at 2% TDS (20,000), ₹1 lakh of software: actual profit 9 lakh, tax nil (under ₹12 lakh); refund 20,000; keep 10L − 1L = 9,00,000",
+   "in": {
+    "ind": 1000000,
+    "tdsr": "2",
+    "abr": 0,
+    "prof": "no",
+    "soft": 100000
+   },
+   "expect": {
+    "n.eligible": 0,
+    "n.tax": 0,
+    "n.tds": 20000,
+    "n.refund": 20000,
+    "n.keep": 900000,
+    "n.taxPres": -1
+   }
+  },
+  {
+   "name": "₹80 lakh from India, over the ₹75 lakh limit: actual profit taxed. Slab tax 3,00,000 + 30% × 56L (16,80,000) = 19,80,000; surcharge 10% (income over ₹50 lakh) 1,98,000; cess 4% × 21,78,000 = 87,120; total 22,65,120. Over ₹50 lakh needs an audit",
+   "in": {
+    "ind": 8000000,
+    "tdsr": "0",
+    "abr": 0
+   },
+   "expect": {
+    "n.eligible": 0,
+    "n.tax": 2265120,
+    "n.gst": 1,
+    "n.audit": 1
+   }
+  },
+  {
+   "name": "₹60 lakh with ₹10 lakh in cash (16.7%): limit falls to ₹50 lakh, so not eligible",
+   "in": {
+    "ind": 6000000,
+    "tdsr": "0",
+    "abr": 0,
+    "cashr": 1000000
+   },
+   "expect": {
+    "n.eligible": 0
+   }
+  },
+  {
+   "name": "₹60 lakh with no cash: eligible at ₹75 lakh, profit taxed 50% = 30,00,000",
+   "in": {
+    "ind": 6000000,
+    "tdsr": "0",
+    "abr": 0
+   },
+   "expect": {
+    "n.eligible": 1,
+    "n.pres": 3000000
+   }
+  },
+  {
+   "name": "₹30 lakh, no TDS, no costs: 50% = 15,00,000: 20,000 + 40,000 + 15% × 3L (45,000) = 1,05,000 + 4,200 cess = 1,09,200 due as advance tax. GST needed (over ₹20 lakh)",
+   "in": {
+    "ind": 3000000,
+    "tdsr": "0",
+    "abr": 0
+   },
+   "expect": {
+    "n.tax": 109200,
+    "n.due": 109200,
+    "n.adv": 109200,
+    "n.gst": 1
+   }
+  },
+  {
+   "name": "Same with ₹50,000 advance tax paid: 1,09,200 − 50,000 = 59,200 left",
+   "in": {
+    "ind": 3000000,
+    "tdsr": "0",
+    "abr": 0,
+    "paid": 50000
+   },
+   "expect": {
+    "n.due": 59200,
+    "n.adv": 59200
+   }
+  },
+  {
+   "name": "₹12 lakh in Manipur: the services limit there is ₹10 lakh, so GST registration is needed",
+   "in": {
+    "ind": 1200000,
+    "tdsr": "10",
+    "abr": 0,
+    "state": "MN"
+   },
+   "expect": {
+    "n.gst": 1
+   }
+  },
+  {
+   "name": "₹12 lakh in Karnataka: limit ₹20 lakh, no GST yet",
+   "in": {
+    "ind": 1200000,
+    "tdsr": "10",
+    "abr": 0,
+    "state": "KA"
+   },
+   "expect": {
+    "n.gst": 0
+   }
+  },
+  {
+   "name": "Foreign fees count towards the ₹20 lakh GST limit: ₹8 lakh India + ₹15 lakh abroad = 23 lakh, over it",
+   "in": {
+    "ind": 800000,
+    "tdsr": "10",
+    "abr": 1500000
+   },
+   "expect": {
+    "n.gst": 1,
+    "n.fees": 2300000
+   }
+  },
+  {
+   "name": "High costs make actual profit lower: ₹10 lakh fees and ₹7 lakh of other expenses: actual 3 lakh, 50% = 5 lakh; both under ₹12 lakh so tax nil, but the 50% scheme still needs no books",
+   "in": {
+    "ind": 1000000,
+    "tdsr": "10",
+    "abr": 0,
+    "othx": 700000
+   },
+   "expect": {
+    "n.actual": 300000,
+    "n.pres": 500000,
+    "n.taxPres": 0,
+    "n.taxBooks": 0
+   }
+  },
+  {
+   "name": "Fees ₹24 lakh, no costs: profit 12 lakh is exactly the rebate limit, so nil tax; TDS 2,40,000 comes back as a refund",
+   "in": {
+    "ind": 2400000,
+    "tdsr": "10",
+    "abr": 0
+   },
+   "expect": {
+    "n.tax": 0,
+    "n.refund": 240000
+   }
+  },
+  {
+   "name": "Nothing entered",
+   "in": {
+    "ind": 0,
+    "abr": 0
+   },
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

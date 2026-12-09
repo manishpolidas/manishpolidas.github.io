@@ -1,0 +1,126 @@
+/* Freelancer tax calculator: fees from Indian and foreign clients, with or without a salary. Profit under the 50%
+   presumptive scheme (section 44ADA, now section 58) and from actual costs, tax in both regimes through TB.tax, TDS
+   credit, advance tax, the GST registration limit, and what is left after tax. */
+(function () {
+  var T = TB.T, B = TB.biz;
+  var LOW_GST = { MN: 1, MZ: 1, NL: 1, TR: 1 };  // Manipur, Mizoram, Nagaland, Tripura: ₹10 lakh for services
+  var regName = function (rg) { return rg === "new" ? "new regime" : "old regime"; };
+
+  TB.tool({
+    calc: function (v) {
+      var n0 = function (x) { return Math.max(0, +x || 0); };
+      var ind = n0(v.ind), abr = n0(v.abr), fees = ind + abr;
+      if (!fees) return { empty: true, emptySub: "Enter your fees for 2026-27 from clients in India, abroad, or both." };
+      var age = +v.age || 0, sal = n0(v.sal), intr = n0(v.intr), ded = n0(v.ded);
+      var rate = { "10": 0.1, "2": 0.02, "0": 0 }[v.tdsr] != null ? { "10": 0.1, "2": 0.02, "0": 0 }[v.tdsr] : 0.1;
+      var tdsC = Math.round(ind * rate), tdsS = n0(v.saltds), paid = n0(v.paid);
+
+      // Expenses for the actual-profit route.
+      var sh = Math.min(100, n0(v.share)), rentW = Math.round(n0(v.rent) * sh / 100);
+      var dRate = v.lapd === "late" ? 0.2 : 0.4, dep = Math.round(n0(v.lap) * dRate);
+      var exp = rentW + n0(v.net) + dep + n0(v.soft) + n0(v.trav) + n0(v.othx);
+      var actual = fees - exp;
+
+      // The 50% scheme: listed professions, fees up to ₹75 lakh with 5% or less in cash (₹50 lakh otherwise).
+      var listed = v.prof !== "no", cash = Math.min(fees, n0(v.cashr)), share = cash / fees;
+      var plim = share <= 0.05 ? 75e5 : 5e6, ok = listed && fees <= plim, pres = Math.round(fees / 2);
+
+      var both = function (profit) {
+        return TB.tax.both({ age: age, salary: sal, other: Math.max(0, intr + profit), dedOld: ded, dedNew: 0 });
+      };
+      var none = both(0), P = ok ? both(pres) : null, A = both(actual);
+      var best = function (x) { return x[x.best]; };
+      var route = ok ? "pres" : "books", R = ok ? P : A, rb = R.best, t = best(R);
+      var taxP = P ? best(P).total : null, taxA = best(A).total;
+      var tiA = best(A).ti, exA = B.basic(A.best, age, true);
+      var auditA = (ok && actual < pres && tiA > exA) || fees > 5e6;
+
+      var tds = tdsC + tdsS, due = t.total - tds - paid;
+      var plan = B.advance(due, route === "pres");
+      var keep = fees + sal + intr - exp - t.total;
+      var extra = t.total - best(none).total;
+
+      var thr = LOW_GST[v.state] ? 1e6 : 2e6, gst = fees > thr;
+
+      // Headline and the comparison.
+      var hints = [], notes = [], work = [];
+      var verdict = "You keep <em>" + T.money(keep) + "</em>";
+      var sub = "Of " + T.money(fees + sal + intr) + " earned in 2026-27, after " + T.money(exp) + " of costs and " + T.money(t.total) +
+        " of income tax " + (route === "pres" ? "on the 50% scheme" : "on your actual profit") + " in the " + regName(rb) + ".";
+      var cmp;
+      if (ok) {
+        cmp = [
+          { label: "50% scheme: tax", value: taxP, win: taxP <= taxA, rows: [["Profit taxed", pres], ["New regime", P["new"].total], ["Old regime", P.old.total], ["Books and audit", "Not needed"]] },
+          { label: "Actual profit: tax", value: taxA, win: taxA < taxP, rows: [["Profit taxed", Math.max(0, actual)], ["New regime", A["new"].total], ["Old regime", A.old.total],
+            ["Books and audit", actual < pres ? (tiA > exA ? "Both needed" : "Books needed") : "Books needed"]] }
+        ];
+      } else {
+        cmp = ["new", "old"].map(function (rg) {
+          return { label: regName(rg).replace(/^./, function (c) { return c.toUpperCase(); }), value: A[rg].total, win: A.best === rg && A.diff > 0,
+            rows: [["Profit taxed", Math.max(0, actual)], ["Total income", A[rg].ti]] };
+        });
+      }
+
+      if (!listed) hints.push("<b>Not a listed profession.</b> The 50% scheme is for listed professions, so your actual profit is taxed and you need books. Ask a CA whether the 6% or 8% business scheme fits your work.");
+      else if (!ok) hints.push("<b>Over the 50% scheme’s limit.</b> Your fees of " + T.lakh(fees) + " are over " + T.lakh(plim) + (share > 0.05 ? ", the limit when more than 5% comes in cash" : "") + ", so your actual profit is taxed.");
+      if (fees > 5e6) hints.push("<b>Tax audit.</b> Fees over ₹50 lakh need a tax audit unless you declare at least 50% under the scheme with cash at 5% or less; check with the <a href=\"" + TB.base + "tax-audit-checker/\">tax audit checker</a>.");
+      if (ok && taxA < taxP) hints.push("<b>Your costs are high.</b> Declaring your actual profit of " + T.money(actual) + " would save " + T.money(taxP - taxA) + " of tax, but " +
+        (tiA > exA ? "needs books and a tax audit, since your income is above the basic exemption; weigh the saving against a CA’s fee." : "needs books."));
+      else if (ok && taxA > taxP) hints.push("<b>The 50% scheme suits you.</b> Your costs are " + T.pct(exp / fees, 0) + " of your fees, so taxing half of them costs " + T.money(taxA - taxP) + " less than your actual profit, with no books.");
+      if (rb === "old") hints.push("<b>The old regime costs less.</b> With freelance income you are in the new regime unless you file the form to leave it by the return’s due date, and you can come back only once.");
+      if (gst) hints.push("<b>GST registration needed.</b> Your fees of " + T.lakh(fees) + " are over the " + T.lakh(thr) + " limit" + (abr ? "; foreign fees count too. Exports can be billed without GST under a Letter of Undertaking: see the <a href=\"" + TB.base + "gst-export-checker/\">GST export checker</a>." : ". Indian clients then pay 18% GST on top of your fee."));
+      if (sh && n0(v.rent) && sal) notes.push("If your employer gives you HRA for the same rent, claim it only once.");
+      if (n0(v.lap)) notes.push("Laptop and equipment: 40% a year on the written-down value, 20% in the first year if first used after 3 October 2026. On the 50% scheme there is no separate claim.");
+      notes.push("Clients who pay you ₹50,000 or less in a year, and people paying for personal work, don’t cut TDS. Use the TDS in your AIS if it differs.");
+      notes.push(route === "pres" ? "File ITR-4 (Sugam) if your total income is up to ₹50 lakh, otherwise ITR-3, by 31 August 2027." : "File ITR-3 with a profit and loss account, by 31 August 2027 or by 31 October 2027 with an audit.");
+
+      work.push(["Fees from clients in India", rate ? "Before TDS of " + T.pct(rate) : "No TDS", ind]);
+      if (abr) work.push(["Fees from clients abroad", "No Indian TDS", abr]);
+      work.push(["Total fees", "", fees]);
+      if (rentW) work.push(["Work share of rent", T.pct(sh / 100) + " of " + T.money(n0(v.rent)), rentW]);
+      if (n0(v.net)) work.push(["Internet and phone", "", n0(v.net)]);
+      if (dep) work.push(["Depreciation on equipment", T.pct(dRate) + " of " + T.money(n0(v.lap)), dep]);
+      if (n0(v.soft)) work.push(["Software and tools", "", n0(v.soft)]);
+      if (n0(v.trav)) work.push(["Travel for work", "", n0(v.trav)]);
+      if (n0(v.othx)) work.push(["Other expenses", "", n0(v.othx)]);
+      work.push(["Actual profit", "Fees less " + T.money(exp) + " of costs", actual]);
+      if (ok) work.push(["Profit on the 50% scheme", "Half of " + T.money(fees) + "; costs are treated as allowed", pres]);
+      work.push(["Tax: " + (route === "pres" ? "50% scheme" : "actual profit") + ", " + regName(rb), "With " + (sal ? "your salary and " : "") + "other income, at slab rates", ""]);
+      t.lines.forEach(function (l) { work.push([l[0], "", l[1]]); });
+      if (tdsC) work.push(["Less TDS by clients", "A credit against your tax", -tdsC]);
+      if (tdsS) work.push(["Less TDS by your employer", "", -tdsS]);
+      if (paid) work.push(["Less advance tax paid", "", -paid]);
+      work.push([due > 0 ? "Left to pay" : due < 0 ? "Refund due" : "Nothing left to pay", due >= 10000 ? (route === "pres" ? "Advance tax, all by 15 March 2027" : "Advance tax in four instalments") : due > 0 ? "Under ₹10,000: no advance tax, pay with your return" : "", Math.abs(due)]);
+      work.push(["What you keep", "Fees, salary and other income, less costs and tax", keep]);
+
+      var rows = [
+        ["Fees", fees],
+        ["Costs", -exp],
+        [route === "pres" ? "Profit taxed (50% scheme)" : "Profit taxed", route === "pres" ? pres : Math.max(0, actual)],
+        ["Income tax, " + regName(rb), t.total],
+        sal ? ["Of which, the extra tax your freelancing adds", extra] : null,
+        tdsC ? ["TDS by clients", -tdsC] : null,
+        tdsS ? ["TDS by your employer", -tdsS] : null,
+        paid ? ["Advance tax paid", -paid] : null,
+        due > 0 ? [due >= 10000 ? "Advance tax to pay" : "Left to pay with your return", due] : due < 0 ? ["Refund due", -due] : null,
+        ["GST registration", gst ? "Needed: over " + T.lakh(thr) : "Not yet: limit " + T.lakh(thr)]
+      ].filter(Boolean);
+
+      return {
+        verdict: verdict,
+        sub: sub,
+        cmp: cmp,
+        rows: rows,
+        table: plan.length ? { head: ["Advance tax", "Share", "Paid by then"], rows: plan } : null,
+        hint: hints.join(" "),
+        work: work,
+        notes: notes,
+        n: { fees: fees, exp: exp, actual: actual, pres: ok ? pres : 0, eligible: ok ? 1 : 0, taxPres: taxP == null ? -1 : taxP, taxBooks: taxA,
+          tax: t.total, tds: tds, due: Math.max(0, due), adv: due >= 10000 ? due : 0, refund: Math.max(0, -due), keep: keep, extra: extra,
+          gst: gst ? 1 : 0, audit: auditA ? 1 : 0, old: rb === "old" ? 1 : 0 },
+        share: "Freelancing in 2026-27: I keep " + T.money(keep) + " after " + T.money(t.total) + " of income tax.",
+        csv: [["Step", "How", "Amount"]].concat(work.map(function (w) { return [T.strip(w[0]), T.strip(w[1]), w[2]]; }))
+      };
+    }
+  });
+})();

@@ -1,0 +1,273 @@
+{
+ "page": "tax-audit-checker/",
+ "fn": "tax-audit-checker",
+ "tol": 1,
+ "cases": [
+  {
+   "name": "Business ₹1.5 crore, ₹15 lakh in cash (10%): limit is ₹1 crore, so over. Presumptive profit 6% × 1.35cr = 8,10,000 + 8% × 15L = 1,20,000 = 9,30,000; declaring ₹5 lakh is below it with income above ₹4 lakh, so audit",
+   "in": {
+    "kind": "biz",
+    "turn": 15000000,
+    "cash": 1500000,
+    "profit": 500000
+   },
+   "expect": {
+    "n.audit": 2,
+    "n.over": 1,
+    "n.scope": 1,
+    "n.deemed": 930000,
+    "n.limit": 10000000
+   }
+  },
+  {
+   "name": "Business ₹5 crore, no cash either way: limit ₹10 crore, not over; above the ₹3 crore presumptive limit so outside the scheme. No audit",
+   "in": {
+    "kind": "biz",
+    "turn": 50000000,
+    "cash": 0,
+    "cpay": "low"
+   },
+   "expect": {
+    "n.audit": 0,
+    "n.over": 0,
+    "n.scope": 0,
+    "n.limit": 100000000
+   }
+  },
+  {
+   "name": "Business ₹12 crore, no cash: over ₹10 crore, and outside the scheme, so audit",
+   "in": {
+    "kind": "biz",
+    "turn": 120000000,
+    "cash": 0,
+    "cpay": "low"
+   },
+   "expect": {
+    "n.audit": 2,
+    "n.over": 1
+   }
+  },
+  {
+   "name": "Business ₹5 crore, receipts all digital but more than 5% of payments in cash: limit stays ₹1 crore, over it, audit",
+   "in": {
+    "kind": "biz",
+    "turn": 50000000,
+    "cash": 0,
+    "cpay": "high"
+   },
+   "expect": {
+    "n.audit": 2,
+    "n.limit": 10000000
+   }
+  },
+  {
+   "name": "Business exactly ₹1 crore with 10% cash: not above ₹1 crore, so no audit",
+   "in": {
+    "kind": "biz",
+    "turn": 10000000,
+    "cash": 1000000
+   },
+   "expect": {
+    "n.over": 0,
+    "n.audit": 0
+   }
+  },
+  {
+   "name": "Business ₹1 crore and ₹1: just over, but inside the presumptive scheme and no lower profit entered (6% × 99,00,001 + 8% × 10L ≈ 6,74,000), so section 63(2) excuses the audit",
+   "in": {
+    "kind": "biz",
+    "turn": 10000001,
+    "cash": 1000000
+   },
+   "expect": {
+    "n.over": 1,
+    "n.scope": 1,
+    "n.audit": 0
+   }
+  },
+  {
+   "name": "Profession ₹60 lakh, declares exactly 50% = 30,00,000: over ₹50 lakh but within ₹75 lakh with no cash, so section 63(2) excuses the audit",
+   "in": {
+    "kind": "prof",
+    "turn": 6000000,
+    "cash": 0,
+    "profit": 3000000
+   },
+   "expect": {
+    "n.audit": 0,
+    "n.over": 1,
+    "n.scope": 1,
+    "n.deemed": 3000000,
+    "n.limit": 5000000
+   }
+  },
+  {
+   "name": "Profession ₹60 lakh declares ₹25 lakh, below 50% (30,00,000), income above ₹4 lakh: audit",
+   "in": {
+    "kind": "prof",
+    "turn": 6000000,
+    "cash": 0,
+    "profit": 2500000
+   },
+   "expect": {
+    "n.audit": 2
+   }
+  },
+  {
+   "name": "Profession ₹40 lakh declares ₹3 lakh, below 50% (20,00,000) but income ₹3 lakh is within the ₹4 lakh basic exemption: no audit",
+   "in": {
+    "kind": "prof",
+    "turn": 4000000,
+    "cash": 0,
+    "profit": 300000
+   },
+   "expect": {
+    "n.audit": 0,
+    "n.ti": 300000
+   }
+  },
+  {
+   "name": "Same with ₹2 lakh of other income: 3,00,000 + 2,00,000 = 5,00,000 is above ₹4 lakh, so audit",
+   "in": {
+    "kind": "prof",
+    "turn": 4000000,
+    "cash": 0,
+    "profit": 300000,
+    "oth": 200000
+   },
+   "expect": {
+    "n.audit": 2,
+    "n.ti": 500000
+   }
+  },
+  {
+   "name": "Old regime, age 40: basic exemption ₹2.5 lakh, so profit of ₹2.8 lakh below the 50% is above it: audit",
+   "in": {
+    "kind": "prof",
+    "turn": 4000000,
+    "cash": 0,
+    "profit": 280000,
+    "regime": "old",
+    "age": 40
+   },
+   "expect": {
+    "n.audit": 2
+   }
+  },
+  {
+   "name": "Old regime, age 65: exemption ₹3 lakh, so ₹2.8 lakh is within it: no audit",
+   "in": {
+    "kind": "prof",
+    "turn": 4000000,
+    "cash": 0,
+    "profit": 280000,
+    "regime": "old",
+    "age": 65
+   },
+   "expect": {
+    "n.audit": 0
+   }
+  },
+  {
+   "name": "Profession ₹60 lakh with 20% cash: over ₹50 lakh and the presumptive limit falls to ₹50 lakh, so outside the scheme: audit",
+   "in": {
+    "kind": "prof",
+    "turn": 6000000,
+    "cash": 1200000,
+    "profit": 3000000
+   },
+   "expect": {
+    "n.audit": 2,
+    "n.scope": 0
+   }
+  },
+  {
+   "name": "Business ₹50 lakh declares ₹1 lakh (presumptive 6% = 3,00,000) with ₹5 lakh other income: total 6 lakh above ₹4 lakh; law read two ways, so probably",
+   "in": {
+    "kind": "biz",
+    "turn": 5000000,
+    "cash": 0,
+    "profit": 100000,
+    "oth": 500000
+   },
+   "expect": {
+    "n.audit": 1,
+    "n.deemed": 300000
+   }
+  },
+  {
+   "name": "Same, and you used the scheme in the last five years: the five-year rule makes it certain",
+   "in": {
+    "kind": "biz",
+    "turn": 5000000,
+    "cash": 0,
+    "profit": 100000,
+    "oth": 500000,
+    "used": true
+   },
+   "expect": {
+    "n.audit": 2
+   }
+  },
+  {
+   "name": "Business ₹50 lakh declares ₹1 lakh with no other income: total ₹1 lakh is within ₹4 lakh, so no audit",
+   "in": {
+    "kind": "biz",
+    "turn": 5000000,
+    "cash": 0,
+    "profit": 100000
+   },
+   "expect": {
+    "n.audit": 0
+   }
+  },
+  {
+   "name": "F&O turnover ₹80 lakh, loss of ₹2 lakh, ₹10 lakh other income: below presumptive 6% = 4,80,000, income 10,00,000 above ₹4 lakh: probably",
+   "in": {
+    "kind": "fo",
+    "turn": 8000000,
+    "profit": -200000,
+    "oth": 1000000
+   },
+   "expect": {
+    "n.audit": 1,
+    "n.deemed": 480000,
+    "n.ti": 1000000
+   }
+  },
+  {
+   "name": "F&O turnover ₹12 crore: over ₹10 crore: audit",
+   "in": {
+    "kind": "fo",
+    "turn": 120000000,
+    "cpay": "low"
+   },
+   "expect": {
+    "n.audit": 2
+   }
+  },
+  {
+   "name": "Goods vehicles with presumptive ₹4.5 lakh, declare ₹2 lakh, other income ₹3 lakh: total 5 lakh above ₹4 lakh: audit",
+   "in": {
+    "kind": "veh",
+    "turn": 3000000,
+    "deemed": 450000,
+    "profit": 200000,
+    "oth": 300000
+   },
+   "expect": {
+    "n.audit": 2
+   }
+  },
+  {
+   "name": "Nothing entered",
+   "in": {
+    "kind": "biz",
+    "turn": 0
+   },
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

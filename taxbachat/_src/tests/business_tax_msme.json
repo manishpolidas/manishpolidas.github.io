@@ -1,0 +1,282 @@
+{
+ "page": "msme-payment-tracker/",
+ "fn": "msme-payment-tracker",
+ "tol": 1,
+ "cases": [
+  {
+   "name": "Micro supplier ₹2,50,000 accepted 3 Feb 2027, 30 days agreed: due 5 March 2027. Unpaid on 31 March: all 2,50,000 disallowed; firm at 31.2% (30% + 4% cess): 78,000 extra tax",
+   "in": {
+    "sup_1": "Asha Packaging",
+    "typ_1": "micro",
+    "amt_1": 250000,
+    "inv_1": "2027-02-01",
+    "acc_1": "2027-02-03",
+    "days_1": 30,
+    "ent": "firm",
+    "inc": 2000000
+   },
+   "expect": {
+    "n.dis": 250000,
+    "n.unpaid": 250000,
+    "n.net": 250000,
+    "n.extra": 78000,
+    "table.rows.0.cells.3": "5 March 2027"
+   }
+  },
+  {
+   "name": "Same bill paid on 1 March 2027, before the due date: on time, nothing disallowed",
+   "in": {
+    "typ_1": "micro",
+    "amt_1": 250000,
+    "inv_1": "2027-02-01",
+    "acc_1": "2027-02-03",
+    "days_1": 30,
+    "paid_1": "2027-03-01",
+    "ent": "firm",
+    "inc": 2000000
+   },
+   "expect": {
+    "n.dis": 0,
+    "n.covered": 250000,
+    "n.extra": 0
+   }
+  },
+  {
+   "name": "Paid 20 March, 15 days late but before 31 March: deductible this year (interest owed, not deductible)",
+   "in": {
+    "typ_1": "micro",
+    "amt_1": 250000,
+    "inv_1": "2027-02-01",
+    "acc_1": "2027-02-03",
+    "days_1": 30,
+    "paid_1": "2027-03-20",
+    "ent": "firm",
+    "inc": 2000000
+   },
+   "expect": {
+    "n.dis": 0
+   }
+  },
+  {
+   "name": "Paid 10 April 2027, late and after year end: 2,50,000 moves to 2027-28",
+   "in": {
+    "typ_1": "micro",
+    "amt_1": 250000,
+    "inv_1": "2027-02-01",
+    "acc_1": "2027-02-03",
+    "days_1": 30,
+    "paid_1": "2027-04-10",
+    "ent": "firm",
+    "inc": 2000000
+   },
+   "expect": {
+    "n.dis": 250000,
+    "n.lost": 250000,
+    "n.unpaid": 0
+   }
+  },
+  {
+   "name": "No written agreement, accepted 10 March 2027: 15 days, due 25 March, unpaid on 31 March, so disallowed",
+   "in": {
+    "typ_1": "small",
+    "amt_1": 100000,
+    "inv_1": "2027-03-08",
+    "acc_1": "2027-03-10",
+    "ent": "firm",
+    "inc": 2000000
+   },
+   "expect": {
+    "n.dis": 100000,
+    "table.rows.0.cells.3": "25 March 2027"
+   }
+  },
+  {
+   "name": "45 days agreed from 10 March 2027: due 24 April 2027, after year end, so not disallowed this year even if unpaid on 31 March",
+   "in": {
+    "typ_1": "small",
+    "amt_1": 100000,
+    "inv_1": "2027-03-08",
+    "acc_1": "2027-03-10",
+    "days_1": 45,
+    "ent": "firm",
+    "inc": 2000000
+   },
+   "expect": {
+    "n.dis": 0,
+    "n.risk": 100000,
+    "table.rows.0.cells.3": "24 April 2027"
+   }
+  },
+  {
+   "name": "Agreement says 60 days: capped at 45. Accepted 1 Jan 2027: due 15 February 2027, unpaid on 31 March: disallowed",
+   "in": {
+    "typ_1": "micro",
+    "amt_1": 100000,
+    "inv_1": "2027-01-01",
+    "days_1": 60,
+    "ent": "firm",
+    "inc": 2000000
+   },
+   "expect": {
+    "n.dis": 100000,
+    "table.rows.0.cells.3": "15 February 2027"
+   }
+  },
+  {
+   "name": "Acceptance date blank: the invoice date is used. Invoice 1 Jan 2027, no agreement: due 16 January",
+   "in": {
+    "typ_1": "micro",
+    "amt_1": 100000,
+    "inv_1": "2027-01-01",
+    "ent": "firm",
+    "inc": 2000000
+   },
+   "expect": {
+    "n.dis": 100000,
+    "table.rows.0.cells.3": "16 January 2027"
+   }
+  },
+  {
+   "name": "Trader and a medium enterprise and an unregistered supplier, ₹5 lakh each overdue: outside the rule, nothing disallowed",
+   "in": {
+    "typ_1": "trader",
+    "amt_1": 500000,
+    "inv_1": "2027-01-01",
+    "typ_2": "medium",
+    "amt_2": 500000,
+    "inv_2": "2027-01-01",
+    "typ_3": "none",
+    "amt_3": 500000,
+    "inv_3": "2027-01-01",
+    "ent": "firm",
+    "inc": 2000000
+   },
+   "expect": {
+    "n.dis": 0,
+    "n.outside": 1500000,
+    "n.covered": 0
+   }
+  },
+  {
+   "name": "Last year's bill: accepted 1 Jan 2026, 30 days (due 31 Jan 2026), paid 15 May 2026. Lost its deduction in 2025-26, so ₹3,00,000 is deductible in 2026-27: income falls by 3,00,000; firm at 31.2% saves 93,600",
+   "in": {
+    "typ_1": "micro",
+    "amt_1": 300000,
+    "inv_1": "2026-01-01",
+    "days_1": 30,
+    "paid_1": "2026-05-15",
+    "ent": "firm",
+    "inc": 2000000
+   },
+   "expect": {
+    "n.carried": 300000,
+    "n.net": -300000,
+    "n.extra": -93600,
+    "n.dis": 0
+   }
+  },
+  {
+   "name": "Last year's bill still unpaid: pay by 31 March 2027 to deduct it this year",
+   "in": {
+    "typ_1": "micro",
+    "amt_1": 300000,
+    "inv_1": "2026-01-01",
+    "days_1": 30,
+    "ent": "firm",
+    "inc": 2000000
+   },
+   "expect": {
+    "n.claim": 300000,
+    "n.dis": 0,
+    "n.pay": 1
+   }
+  },
+  {
+   "name": "Last year's bill not yet due on 31 March 2026 (accepted 20 March 2026, 45 days): was deductible in 2025-26, so not again now",
+   "in": {
+    "typ_1": "micro",
+    "amt_1": 300000,
+    "inv_1": "2026-03-20",
+    "days_1": 45,
+    "paid_1": "2026-05-02",
+    "ent": "firm",
+    "inc": 2000000
+   },
+   "expect": {
+    "n.carried": 0,
+    "n.claim": 0
+   }
+  },
+  {
+   "name": "Individual in the new regime with income ₹20 lakh: ₹2,00,000 disallowed. Tax on 22L: 2,00,000 (to 20L) + 25% × 2L = 2,50,000 vs 2,00,000 on 20L; difference 50,000 + 4% cess = 52,000",
+   "in": {
+    "typ_1": "micro",
+    "amt_1": 200000,
+    "inv_1": "2027-01-01",
+    "ent": "ind",
+    "regime": "new",
+    "inc": 2000000
+   },
+   "expect": {
+    "n.dis": 200000,
+    "n.extra": 52000
+   }
+  },
+  {
+   "name": "Company at 22%: 22% + 10% surcharge + 4% cess = 25.168%; on 2,00,000 = 50,336",
+   "in": {
+    "typ_1": "micro",
+    "amt_1": 200000,
+    "inv_1": "2027-01-01",
+    "ent": "co22",
+    "inc": 2000000
+   },
+   "expect": {
+    "n.extra": 50336
+   }
+  },
+  {
+   "name": "Own rate of 30% on 2,00,000 disallowed: 60,000",
+   "in": {
+    "typ_1": "micro",
+    "amt_1": 200000,
+    "inv_1": "2027-01-01",
+    "ent": "rate",
+    "rate": 30,
+    "inc": 2000000
+   },
+   "expect": {
+    "n.extra": 60000
+   }
+  },
+  {
+   "name": "Two bills: 1,00,000 overdue and unpaid, 1,50,000 paid on time. Only the first is disallowed; pay-first list has one entry",
+   "in": {
+    "typ_1": "micro",
+    "amt_1": 100000,
+    "inv_1": "2027-01-01",
+    "typ_2": "small",
+    "amt_2": 150000,
+    "inv_2": "2027-01-01",
+    "paid_2": "2027-01-10",
+    "ent": "firm",
+    "inc": 2000000
+   },
+   "expect": {
+    "n.dis": 100000,
+    "n.covered": 250000,
+    "n.pay": 1
+   }
+  },
+  {
+   "name": "No bills entered",
+   "in": {
+    "typ_1": "micro",
+    "amt_1": 0
+   },
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

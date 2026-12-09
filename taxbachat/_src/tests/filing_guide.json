@@ -1,0 +1,268 @@
+{
+ "page": "income-heads-finder/",
+ "fn": "income-heads-finder",
+ "cases": [
+  {
+   "name": "ITR: nothing chosen yet gives no result",
+   "eval": "TB.fguide.expect('itr', {\"rs\": \"\"}, {\"empty\": true})"
+  },
+  {
+   "name": "ITR: resident with only salary: nothing rules ITR-1 out, due 31 July 2027",
+   "eval": "TB.fguide.expect('itr', {\"rs\": \"res\", \"sal\": true}, {\"n.form\": 1, \"n.out1\": 0, \"verdict\": \"~ITR-1 (Sahaj)\", \"sub\": \"~31 July 2027\"})"
+  },
+  {
+   "name": "ITR: salary, two houses, long-term share gains of up to 1.25 lakh: still ITR-1 (two houses allowed from the 2025-26 forms)",
+   "eval": "TB.fguide.expect('itr', {\"rs\": \"res\", \"sal\": true, \"hp\": \"2\", \"lt\": \"s\"}, {\"n.form\": 1})"
+  },
+  {
+   "name": "ITR: salary and long-term share gains above 1.25 lakh: ITR-1 out by one reason, so ITR-2",
+   "eval": "TB.fguide.expect('itr', {\"rs\": \"res\", \"sal\": true, \"lt\": \"b\"}, {\"n.form\": 2, \"n.out1\": 1, \"hint\": \"~long-term gains on shares above\"})"
+  },
+  {
+   "name": "ITR: salary and one short-term gain: ITR-2",
+   "eval": "TB.fguide.expect('itr', {\"rs\": \"res\", \"sal\": true, \"st\": true}, {\"n.form\": 2, \"n.out1\": 1, \"verdict\": \"~ITR-2\"})"
+  },
+  {
+   "name": "ITR: salary and three houses: two allowed, three not, so ITR-2",
+   "eval": "TB.fguide.expect('itr', {\"rs\": \"res\", \"sal\": true, \"hp\": \"3\"}, {\"n.form\": 2, \"hint\": \"~more than two house properties\"})"
+  },
+  {
+   "name": "ITR: non-resident with salary: ITR-1 and ITR-4 both out for the one reason, ITR-2",
+   "eval": "TB.fguide.expect('itr', {\"rs\": \"nr\", \"sal\": true}, {\"n.form\": 2, \"n.out1\": 1, \"n.out4\": 1, \"hint\": \"~non-resident\"})"
+  },
+  {
+   "name": "ITR: resident but not ordinarily resident, interest only: ITR-2",
+   "eval": "TB.fguide.expect('itr', {\"rs\": \"rnor\"}, {\"n.form\": 2, \"n.out1\": 1})"
+  },
+  {
+   "name": "ITR: freelancer on the presumptive scheme with nothing else: ITR-4, due 31 August 2027",
+   "eval": "TB.fguide.expect('itr', {\"rs\": \"res\", \"biz\": \"pres\"}, {\"n.form\": 4, \"n.out1\": 1, \"n.out4\": 0, \"verdict\": \"~ITR-4 (Sugam)\", \"sub\": \"~31 August 2027\"})"
+  },
+  {
+   "name": "ITR: presumptive income plus a short-term gain: ITR-4 out (1 reason), ITR-1 out (2), so ITR-3",
+   "eval": "TB.fguide.expect('itr', {\"rs\": \"res\", \"biz\": \"pres\", \"st\": true}, {\"n.form\": 3, \"n.out1\": 2, \"n.out4\": 1})"
+  },
+  {
+   "name": "ITR: presumptive income and TDS on cash withdrawals: 194N rules out ITR-1 only, ITR-4 still allowed",
+   "eval": "TB.fguide.expect('itr', {\"rs\": \"res\", \"biz\": \"pres\", \"cash\": true}, {\"n.form\": 4})"
+  },
+  {
+   "name": "ITR: business with books of account: ITR-3, audit date shown",
+   "eval": "TB.fguide.expect('itr', {\"rs\": \"res\", \"biz\": \"books\"}, {\"n.form\": 3, \"sub\": \"~31 October 2027\"})"
+  },
+  {
+   "name": "ITR: F&O or intraday trading with a salary: ITR-3",
+   "eval": "TB.fguide.expect('itr', {\"rs\": \"res\", \"sal\": true, \"fo\": true}, {\"n.form\": 3})"
+  },
+  {
+   "name": "ITR: pay from a partnership firm: business income, ITR-3",
+   "eval": "TB.fguide.expect('itr', {\"rs\": \"res\", \"biz\": \"firm\"}, {\"n.form\": 3})"
+  },
+  {
+   "name": "ITR: crypto trading by a salaried resident: ITR-2 (Schedule VDA)",
+   "eval": "TB.fguide.expect('itr', {\"rs\": \"res\", \"sal\": true, \"vda\": true}, {\"n.form\": 2, \"hint\": \"~crypto\"})"
+  },
+  {
+   "name": "ITR: a resident with a foreign bank account and salary: ITR-2",
+   "eval": "TB.fguide.expect('itr', {\"rs\": \"res\", \"sal\": true, \"fa\": true}, {\"n.form\": 2, \"n.out1\": 1})"
+  },
+  {
+   "name": "ITR: total income above 50 lakh with salary: ITR-2",
+   "eval": "TB.fguide.expect('itr', {\"rs\": \"res\", \"sal\": true, \"big\": true}, {\"n.form\": 2, \"hint\": \"~income above ₹50 lakh\"})"
+  },
+  {
+   "name": "ITR: an HUF with interest income only: ITR-1 is for individuals, so ITR-2",
+   "eval": "TB.fguide.expect('itr', {\"rs\": \"res\", \"who\": \"huf\"}, {\"n.form\": 2, \"n.out1\": 1})"
+  },
+  {
+   "name": "ITR: salaried director of a company with a loss to carry forward: two reasons, ITR-2",
+   "eval": "TB.fguide.expect('itr', {\"rs\": \"res\", \"sal\": true, \"dir\": true, \"loss\": true}, {\"n.form\": 2, \"n.out1\": 2})"
+  },
+  {
+   "name": "ITR: lottery winnings with salary: ITR-2",
+   "eval": "TB.fguide.expect('itr', {\"rs\": \"res\", \"sal\": true, \"lot\": true}, {\"n.form\": 2})"
+  },
+  {
+   "name": "ITR: farming income above 5,000 with salary: ITR-2",
+   "eval": "TB.fguide.expect('itr', {\"rs\": \"res\", \"sal\": true, \"agri\": true}, {\"n.form\": 2})"
+  },
+  {
+   "name": "Heads: nothing ticked and nothing typed gives no result",
+   "in": {},
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Heads: salary alone is one head and fits ITR-1",
+   "in": {
+    "i_salary": true
+   },
+   "expect": {
+    "n.count": 1,
+    "n.heads": 1,
+    "n.form": 1,
+    "verdict": "~1 head"
+   }
+  },
+  {
+   "name": "Heads: salary, savings interest and rent from a house: three heads (salary, house property, other sources), ITR-1 within its limits",
+   "in": {
+    "i_salary": true,
+    "i_savings": true,
+    "i_letout": true
+   },
+   "expect": {
+    "n.count": 3,
+    "n.heads": 3,
+    "n.form": 1,
+    "n.free": 0
+   }
+  },
+  {
+   "name": "Heads: long-term share gains and crypto both sit in capital gains: one head, but crypto needs ITR-2",
+   "in": {
+    "i_ltcgshares": true,
+    "i_crypto": true
+   },
+   "expect": {
+    "n.heads": 1,
+    "n.form": 2
+   }
+  },
+  {
+   "name": "Heads: freelance fees alone: business head, ITR-4 if presumptive else ITR-3",
+   "in": {
+    "i_freelance": true
+   },
+   "expect": {
+    "n.heads": 1,
+    "n.form": 4,
+    "hint": "~ITR-4 or ITR-3"
+   }
+  },
+  {
+   "name": "Heads: freelance fees with short-term share gains: business plus capital gains, so ITR-3",
+   "in": {
+    "i_freelance": true,
+    "i_stcgshares": true
+   },
+   "expect": {
+    "n.heads": 2,
+    "n.form": 3
+   }
+  },
+  {
+   "name": "Heads: F&O trading is business income whatever else you have: ITR-3",
+   "in": {
+    "i_fo": true,
+    "i_salary": true
+   },
+   "expect": {
+    "n.heads": 2,
+    "n.form": 3
+   }
+  },
+  {
+   "name": "Heads: PPF interest and farm income are both exempt: no head, two tax-free kinds",
+   "in": {
+    "i_ppf": true,
+    "i_agri": true
+   },
+   "expect": {
+    "n.heads": 0,
+    "n.free": 2,
+    "verdict": "~Nothing to tax"
+   }
+  },
+  {
+   "name": "Heads: a loan and a refund are not income at all",
+   "in": {
+    "i_loan": true,
+    "i_taxrefund": true
+   },
+   "expect": {
+    "n.heads": 0,
+    "n.free": 2
+   }
+  },
+  {
+   "name": "Heads: search for rent with nothing ticked finds the five kinds that mention rent",
+   "in": {
+    "q": "rent"
+   },
+   "expect": {
+    "n.matches": 5,
+    "n.count": 0,
+    "verdict": "~5 matches"
+   }
+  },
+  {
+   "name": "Heads: search for a word that matches nothing says so",
+   "in": {
+    "q": "zzzz"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~Nothing matches"
+   }
+  },
+  {
+   "name": "Heads: a search that matches a ticked item doesn’t list it twice",
+   "in": {
+    "q": "rent",
+    "i_letout": true
+   },
+   "expect": {
+    "n.count": 1,
+    "n.matches": 4
+   }
+  },
+  {
+   "name": "Heads: the list holds at least 40 kinds, each with a head and a place in the return",
+   "in": {},
+   "expect": {},
+   "eval": "(function(){var it=TB.fguide.items(),k=Object.keys(it);if(k.length<40)return 'only '+k.length+' kinds';for(var i=0;i<k.length;i++){var x=it[k[i]];if(!x.h||!x.h.length||!x.where||!x.why||!x.tl||!x.form)return 'incomplete: '+k[i];}return true;})()"
+  },
+  {
+   "name": "List: nothing ticked gives no list",
+   "eval": "TB.fguide.expect('list', {}, {\"empty\": true})"
+  },
+  {
+   "name": "List: salaried, with interest, new regime: 7 documents (Form 130, payslip, AIS, 26AS, interest, last return, PAN link) and 9 steps",
+   "eval": "TB.fguide.expect('list', {\"sal\": true, \"int\": true, \"regime\": \"new\"}, {\"n.docs\": 7, \"n.steps\": 9, \"n.total\": 16})"
+  },
+  {
+   "name": "List: old regime with rent, investments, home loan and donations adds four proofs: 11 documents",
+   "eval": "TB.fguide.expect('list', {\"sal\": true, \"int\": true, \"rent\": true, \"inv\": true, \"home\": true, \"don\": true, \"regime\": \"old\"}, {\"n.docs\": 11, \"n.steps\": 9})"
+  },
+  {
+   "name": "List: new regime with rent and 80C ticked leaves those proofs out and says why",
+   "eval": "TB.fguide.expect('list', {\"sal\": true, \"rent\": true, \"inv\": true, \"regime\": \"new\"}, {\"n.docs\": 6, \"hint\": \"~In the new regime\"})"
+  },
+  {
+   "name": "List: not sure of the regime keeps the old-regime proofs: 7 documents",
+   "eval": "TB.fguide.expect('list', {\"sal\": true, \"rent\": true, \"regime\": \"unsure\"}, {\"n.docs\": 7, \"hint\": \"~Not sure of your regime\"})"
+  },
+  {
+   "name": "List: two employers: Form 130 from each, and the warning about the standard deduction",
+   "eval": "TB.fguide.expect('list', {\"jobs\": true}, {\"n.docs\": 6, \"hint\": \"~Two employers\"})"
+  },
+  {
+   "name": "List: freelance income only: no Form 130, due 31 August 2027 in the filing step",
+   "eval": "TB.fguide.expect('list', {\"biz\": true}, {\"n.docs\": 5, \"text\": \"~31 August 2027\"})"
+  },
+  {
+   "name": "List: salary with a foreign account: Schedule FA statements and the hint on reporting everything",
+   "eval": "TB.fguide.expect('list', {\"sal\": true, \"fa\": true}, {\"n.docs\": 7, \"hint\": \"~Assets abroad\"})"
+  },
+  {
+   "name": "List: capital gains, a let-out house and a home loan, no salary: broker report, rent and loan documents, 7 documents",
+   "eval": "TB.fguide.expect('list', {\"cg\": true, \"let\": true, \"home\": true, \"regime\": \"old\"}, {\"n.docs\": 7, \"n.steps\": 9})"
+  },
+  {
+   "name": "List: the steps always end with e-verifying within 30 days",
+   "eval": "TB.fguide.expect('list', {\"sal\": true}, {\"text\": \"~E-verify within 30 days\"})"
+  }
+ ]
+}

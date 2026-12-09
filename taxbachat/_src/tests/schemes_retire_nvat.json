@@ -1,0 +1,180 @@
+{
+ "page": "nps-vatsalya-calculator/",
+ "fn": "nps-vatsalya-calculator",
+ "tol": 1,
+ "cases": [
+  {
+   "name": "Nothing typed: no result yet",
+   "in": {
+    "amt": 0
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Child of 18 or older: rejected",
+   "in": {
+    "cage": 18,
+    "amt": 50000
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~under 18"
+   }
+  },
+  {
+   "name": "Age 15, ₹10,000 a year, no returns: 3 years × 10,000 = 30,000 at 18; 25% of 30,000 = 7,500 withdrawable after 3 years",
+   "in": {
+    "cage": 15,
+    "amt": 10000,
+    "step": 0,
+    "eq": 0,
+    "rdebt": 0
+   },
+   "expect": {
+    "n.at18": 30000,
+    "n.put": 30000,
+    "n.years": 3,
+    "n.wd3": 7500
+   }
+  },
+  {
+   "name": "Age 3, ₹50,000 × 15 years = 7,50,000 at 18 (no returns); under ₹8L so all can come out",
+   "in": {
+    "cage": 3,
+    "amt": 50000,
+    "step": 0,
+    "eq": 0,
+    "rdebt": 0
+   },
+   "expect": {
+    "n.at18": 750000,
+    "n.lump": 750000,
+    "n.pension": 0
+   }
+  },
+  {
+   "name": "Age 3, ₹60,000 × 15 = 9,00,000 (₹8L or more): 80% = 7,20,000 lump sum; annuity 1,80,000 × 6% ÷ 12 = 900 a month",
+   "in": {
+    "cage": 3,
+    "amt": 60000,
+    "step": 0,
+    "eq": 0,
+    "rdebt": 0
+   },
+   "expect": {
+    "n.at18": 900000,
+    "n.lump": 720000,
+    "n.pension": 900
+   }
+  },
+  {
+   "name": "Monthly growth, 1 year: ₹1,000 at each month end at 1% a month = 12,682.50",
+   "in": {
+    "cage": 17,
+    "amt": 12000,
+    "step": 0,
+    "eq": 100,
+    "req": 12.6825030131969
+   },
+   "expect": {
+    "n.at18": 12683,
+    "n.years": 1
+   }
+  },
+  {
+   "name": "Balance ₹1L alone, no returns: 1,00,000 at 18; left alone with no returns it is the same at 60",
+   "in": {
+    "cage": 17,
+    "amt": 0,
+    "bal": 100000,
+    "step": 0,
+    "eq": 0,
+    "rdebt": 0
+   },
+   "expect": {
+    "n.at18": 100000,
+    "n.at60": 100000
+   }
+  },
+  {
+   "name": "Increase 10% a year, 3 years: 10,000 + 11,000 + 12,100 = 33,100",
+   "in": {
+    "cage": 15,
+    "amt": 10000,
+    "step": 10,
+    "eq": 0,
+    "rdebt": 0
+   },
+   "expect": {
+    "n.put": 33100
+   }
+  },
+  {
+   "name": "Old regime ₹20L salary, ₹50,000 into Vatsalya, none in own NPS: 50,000 × 30% × 1.04 = 15,600",
+   "in": {
+    "cage": 3,
+    "amt": 50000,
+    "regime": "old",
+    "salary": 2000000
+   },
+   "expect": {
+    "n.saved": 15600,
+    "n.room": 50000
+   }
+  },
+  {
+   "name": "Own NPS already uses ₹20,000 of the ₹50,000: room 30,000, saved 30,000 × 31.2% = 9,360",
+   "in": {
+    "cage": 3,
+    "amt": 50000,
+    "regime": "old",
+    "salary": 2000000,
+    "own1b": 20000
+   },
+   "expect": {
+    "n.saved": 9360,
+    "n.room": 30000,
+    "hint": "~Only ₹30,000 counts"
+   }
+  },
+  {
+   "name": "Own NPS already uses the full ₹50,000: nothing more to save",
+   "in": {
+    "cage": 3,
+    "amt": 50000,
+    "regime": "old",
+    "salary": 2000000,
+    "own1b": 50000
+   },
+   "expect": {
+    "n.saved": 0,
+    "hint": "~No more tax to save"
+   }
+  },
+  {
+   "name": "New regime: no deduction",
+   "in": {
+    "cage": 3,
+    "amt": 50000,
+    "regime": "new",
+    "salary": 2000000
+   },
+   "expect": {
+    "n.saved": 0,
+    "hint": "~No deduction in the new regime"
+   }
+  },
+  {
+   "name": "Below the ₹250 minimum (₹100 a year): warns",
+   "in": {
+    "cage": 3,
+    "amt": 100
+   },
+   "expect": {
+    "hint": "~₹250 a year is the minimum"
+   }
+  }
+ ]
+}

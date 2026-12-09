@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 31,
+ "count": 35,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -186,6 +186,29 @@
    "empty": "Enter your numbers to see the result."
   },
   {
+   "slug": "ppf-calculator",
+   "name": "PPF calculator",
+   "group": "schemes",
+   "blurb": "What your PPF grows to by maturity and with extensions, year by year, and what paying by 5 April adds.",
+   "url": "https://manishpolidas.github.io/taxbachat/ppf-calculator/",
+   "keywords": [
+    "public provident fund",
+    "ppf interest",
+    "ppf maturity",
+    "ppf extension",
+    "ppf loan",
+    "ppf withdrawal",
+    "80c",
+    "7.1%",
+    "post office",
+    "tax-free"
+   ],
+   "example": {
+    "dep": "150000"
+   },
+   "empty": "Enter what you will deposit each year."
+  },
+  {
    "slug": "capital-gains-statement-analyser",
    "name": "Capital gains statement analyser",
    "group": "invest",
@@ -219,6 +242,61 @@
    "empty": "Choose your file, or try the sample, to see your capital gains."
   },
   {
+   "slug": "epf-calculator",
+   "name": "EPF calculator",
+   "group": "schemes",
+   "blurb": "Your provident fund at retirement and your EPS pension, with the new ₹25,000 wage ceiling and the tax rules.",
+   "url": "https://manishpolidas.github.io/taxbachat/epf-calculator/",
+   "keywords": [
+    "provident fund",
+    "pf",
+    "epf",
+    "vpf",
+    "eps",
+    "pension",
+    "uan",
+    "epf interest",
+    "8.25%",
+    "wage ceiling",
+    "25000",
+    "employer contribution",
+    "7.5 lakh"
+   ],
+   "example": {
+    "basic": "600000",
+    "age": "30"
+   },
+   "empty": "Enter your basic pay and age."
+  },
+  {
+   "slug": "nps-calculator",
+   "name": "NPS calculator",
+   "group": "schemes",
+   "blurb": "Your NPS at 60, the lump sum and the pension it buys under the new exit rules, and the tax you save now.",
+   "url": "https://manishpolidas.github.io/taxbachat/nps-calculator/",
+   "keywords": [
+    "national pension system",
+    "nps",
+    "80ccd",
+    "80ccd(1b)",
+    "80ccd(2)",
+    "annuity",
+    "tier 1",
+    "tier ii",
+    "ups",
+    "unified pension scheme",
+    "pension",
+    "corporate nps",
+    "lump sum"
+   ],
+   "example": {
+    "age": "30",
+    "own": "50000",
+    "emp": "100000"
+   },
+   "empty": "Enter your age and what goes into NPS each year."
+  },
+  {
    "slug": "interest-234-calculator",
    "name": "Interest calculator: 234A, 234B and 234C",
    "group": "tax",
@@ -244,6 +322,27 @@
     "filed": "2027-10-15"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "nps-vatsalya-calculator",
+   "name": "NPS Vatsalya calculator",
+   "group": "schemes",
+   "blurb": "What a child’s NPS Vatsalya account grows to by 18, the choices then, and the tax a parent saves.",
+   "url": "https://manishpolidas.github.io/taxbachat/nps-vatsalya-calculator/",
+   "keywords": [
+    "nps vatsalya",
+    "nps for children",
+    "child pension",
+    "minor",
+    "80ccd(1b)",
+    "children’s nps",
+    "vatsalya"
+   ],
+   "example": {
+    "cage": "3",
+    "amt": "50000"
+   },
+   "empty": "Enter your child’s age and what you will put in each year."
   },
   {
    "slug": "income-tax-slab-calculator",

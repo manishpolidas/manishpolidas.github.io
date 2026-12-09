@@ -1,0 +1,46 @@
+{
+ "page": "documents-checklist/",
+ "fn": "documents-checklist",
+ "cases": [
+  {
+   "name": "Nothing ticked: only the five always-needed papers (PAN, login, bank, Form 16, AIS)",
+   "in": {
+    "sal": false,
+    "int": false
+   },
+   "expect": {
+    "n.count": 5
+   }
+  },
+  {
+   "name": "Rent claim adds rent receipts and the landlord's PAN: 5 + 2 = 7",
+   "in": {
+    "sal": false,
+    "int": false,
+    "hra_c": true
+   },
+   "expect": {
+    "n.count": 7
+   }
+  },
+  {
+   "name": "Defaults (salary and interest on): 5 + payslip + interest certificates = 7",
+   "in": {},
+   "expect": {
+    "n.count": 7
+   }
+  },
+  {
+   "name": "Shares sold adds one paper; ESOPs add the ESOP and foreign-asset papers",
+   "in": {
+    "sal": false,
+    "int": false,
+    "cg_sh": true,
+    "esop": true
+   },
+   "expect": {
+    "n.count": 8
+   }
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+  "page": "huf-tax-calculator/",
+  "fn": "huf-tax-calculator",
+  "tol": 1,
+  "cases": [
+    {"name": "Nothing entered: empty", "in": {}, "expect": {"empty": true}},
+    {"name": "₹5L interest, new regime: 5% of ₹1L above ₹4L = 5,000, +4% = 5,200 (no rebate). Karta at ₹24L new: 3,12,000; at ₹29L 4,50,000 +4% = 4,68,000; extra 1,56,000; saved 1,50,800",
+     "in": {"oth": 500000, "k_inc": 2400000, "k_reg": "new", "src": "own"}, "expect": {"n.hufNew": 5200, "n.huf": 5200, "n.karta": 156000, "n.saving": 150800, "n.reg": "new"}},
+    {"name": "Rent ₹6L: 30% off = 4.2L. With 80C 1.5L and 80D 25,000 in the old regime 4.2L − 1.75L = 2.45L, under the ₹2.5L exemption: nil",
+     "in": {"rent": 600000, "c80": 150000, "d80": 25000, "k_inc": 2400000, "k_reg": "new"}, "expect": {"n.hufOld": 0, "n.huf": 0, "n.reg": "old", "n.income": 420000}},
+    {"name": "No rebate for an HUF: ₹12L interest, new regime: 20,000 + 40,000 = 60,000, +4% = 62,400 (an individual would pay nil); old regime 12L: 12,500 + 1,00,000 + 30% of 2L = 60,000 = 1,72,500 +4% = 1,79,400",
+     "in": {"oth": 1200000, "k_inc": 2400000, "k_reg": "new"}, "expect": {"n.hufNew": 62400, "n.hufOld": 179400, "n.huf": 62400}},
+    {"name": "Income put in by a member is clubbed: the HUF pays nothing and no saving; the karta pays the extra 1,56,000",
+     "in": {"oth": 500000, "k_inc": 2400000, "k_reg": "new", "src": "member"}, "expect": {"n.huf": 0, "n.saving": 0, "n.karta": 156000}},
+    {"name": "Old regime wins with deductions: ₹6L interest, 80C 1.5L + 80D 25,000 → 4.25L taxable: 5% of 1.75L = 8,750 +4% = 9,100; new regime 5% of 2L = 10,000 +4% = 10,400",
+     "in": {"oth": 600000, "c80": 150000, "d80": 25000, "k_inc": 2400000, "k_reg": "new"}, "expect": {"n.hufOld": 9100, "n.hufNew": 10400, "n.reg": "old"}},
+    {"name": "Senior member lifts 80D to ₹50,000: ₹8L interest − 1.5L − 50,000 = 6L: 12,500 + 20,000 = 32,500 +4% = 33,800; without senior the cap is 25,000 and tax 39,000",
+     "in": {"oth": 800000, "c80": 150000, "d80": 50000, "sr": true, "k_inc": 2400000, "k_reg": "new"}, "expect": {"n.hufOld": 33800}},
+    {"name": "Same without a senior member: 80D capped at ₹25,000: 6.25L: 12,500 + 25,000 = 37,500 +4% = 39,000",
+     "in": {"oth": 800000, "c80": 150000, "d80": 50000, "sr": false, "k_inc": 2400000, "k_reg": "new"}, "expect": {"n.hufOld": 39000}}
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "page": "child-income-clubbing-calculator/",
+  "fn": "child-income-clubbing-calculator",
+  "tol": 1,
+  "cases": [
+    {"name": "Nothing entered: empty", "in": {"p1inc": 0, "p2inc": 0, "c_int": 0}, "expect": {"empty": true}},
+    {"name": "New regime, no ₹1,500: ₹20,000 interest goes to the higher earner (parent 1, ₹20L = top of the 20% band, tax 2,00,000); the next 20,000 at 25% = 5,000, +4% = 5,200",
+     "in": {"p1inc": 2000000, "p1reg": "new", "p2inc": 1000000, "p2reg": "new", "whose": "auto", "kids": 1, "c_int": 20000},
+     "expect": {"n.clubbed": 20000, "n.exempt": 0, "n.extra": 5200, "n.parent": "p1"}},
+    {"name": "Old regime: ₹10,000 interest less ₹1,500 = 8,500 at 30% (₹10L is the top of the 20% band) = 2,550, +4% = 2,652",
+     "in": {"p1inc": 1000000, "p1reg": "old", "p2inc": 600000, "p2reg": "old", "whose": "auto", "kids": 1, "c_int": 10000},
+     "expect": {"n.clubbed": 8500, "n.exempt": 1500, "n.extra": 2652, "n.parent": "p1"}},
+    {"name": "Two children with ₹3,000 between them: ₹1,500 each covers it all, nothing clubbed, no tax",
+     "in": {"p1inc": 1000000, "p1reg": "old", "p2inc": 600000, "p2reg": "old", "whose": "auto", "kids": 2, "c_int": 3000},
+     "expect": {"n.clubbed": 0, "n.exempt": 3000, "n.extra": 0}},
+    {"name": "Parent 2 earns more (₹15L old): ₹50,000 less ₹1,500 = 48,500 at 30% = 14,550, +4% = 15,132",
+     "in": {"p1inc": 500000, "p1reg": "old", "p2inc": 1500000, "p2reg": "old", "whose": "auto", "kids": 1, "c_int": 50000},
+     "expect": {"n.clubbed": 48500, "n.extra": 15132, "n.parent": "p2"}},
+    {"name": "Disability: nothing is clubbed",
+     "in": {"p1inc": 2000000, "p1reg": "new", "p2inc": 0, "kids": 1, "c_int": 50000, "disab": true},
+     "expect": {"n.clubbed": 0, "n.extra": 0, "n.parent": "none", "verdict": "~None of it is added"}},
+    {"name": "Child of 18: nothing clubbed, and ₹50,000 of interest in the child's own return is nil (under ₹4L)",
+     "in": {"p1inc": 2000000, "p1reg": "new", "kids": 1, "c_int": 50000, "adult": true},
+     "expect": {"n.clubbed": 0, "n.extra": 0, "n.own": 0, "n.childTax": 0}},
+    {"name": "Parents apart: the maintaining parent 2 (₹12.5L new) takes ₹1L. Without: slab 67,500, capped at 50,000 (income over ₹12L) +4% = 52,000. With 13.5L: 20k + 40k + 15% of 1.5L = 82,500 (above ₹1.5L? no: relief gone) +4% = 85,800. Extra 33,800",
+     "in": {"p1inc": 3000000, "p1reg": "new", "p2inc": 1250000, "p2reg": "new", "whose": "p2", "kids": 1, "c_int": 100000},
+     "expect": {"n.extra": 33800, "n.parent": "p2"}},
+    {"name": "Own-work income is never clubbed: only the ₹40,000 of interest is, in the new regime at 25% above ₹20L→₹24L band (parent ₹22L: tax rate 25%): 40,000 × 25% = 10,000, +4% = 10,400",
+     "in": {"p1inc": 2200000, "p1reg": "new", "p2inc": 0, "kids": 1, "c_int": 40000, "c_work": 300000},
+     "expect": {"n.clubbed": 40000, "n.extra": 10400, "n.own": 0}}
+  ]
+}

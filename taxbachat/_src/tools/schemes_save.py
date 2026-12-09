@@ -20,7 +20,10 @@ DATA = dict(
     ttb=50000, c80=150000, elssDefault=10,
 )
 
-CSS = ".ssav-h{font-size:15px;font-weight:600;margin:24px 0 0}"
+CSS = (".ssav-h{font-size:15px;font-weight:600;margin:24px 0 0}"
+       ".tt.ssav-txt th,.tt.ssav-txt td{text-align:left;white-space:normal}"
+       ".tt.ssav-txt td:first-child{width:26%;font-weight:600}"
+       ".tt.ssav-nw td:first-child{white-space:nowrap}")
 
 # Sources read for these pages (December 2026). nsiindia.gov.in, indiapost.gov.in and dea.gov.in pages were read
 # through search results; their PDFs could not be opened from where this was built.
@@ -62,7 +65,7 @@ def tools(ui):
               + fld("c80", "Other 80C you already claim", "EPF, PPF, life cover, tuition fees, home-loan principal", "0"),
               small="Optional, old regime")
     )
-    ssy_rules = ui.table(["Rule", "Sukanya Samriddhi"], [
+    ssy_rules = ui.table(["Rule", "Sukanya Samriddhi"], cls="ssav-txt", rows=[
         ["Who can open it", "A parent or legal guardian, for a girl under 10, resident in India"],
         ["How many", "One account for each girl, and two girls in a family; three if twins or triplets are born second"],
         ["Deposits", "₹250 to ₹1.5 lakh in a tax year, in multiples of ₹50, for 15 years from opening"],
@@ -159,8 +162,8 @@ def tools(ui):
            fld("amt", "Amount you put in", "₹1,000 to ₹30 lakh, in multiples of ₹1,000", "30,00,000")
            + fld("rate", "Interest rate, % a year", f"{pct('scss')} for accounts opened {q}; fixed for five years",
                  pct("scss")[:-1], dec=True, val=f"{RATES['scss']:g}")
-           + seg("ext", "How long you keep it", [("5", "5 years"), ("8", "Extend to 8"), ("11", "Extend to 11")],
-                 "Each extension adds three years"))
+           + seg("ext", "How long you keep it", [("5", "5 years"), ("8", "8 years"), ("11", "11 years")],
+                 "Five years, then one or two extensions of three years each"))
         + fs("You",
              fld("age", "Your age", "On 31 March 2027", "60", p="age")
              + fld("salary", "Pension or salary a year", "Before the standard deduction", "0", p="salary")
@@ -171,7 +174,7 @@ def tools(ui):
               fld("c80", "Other 80C this year", "Life cover, PPF and the rest: ₹1.5 lakh in all", "0")
               + fld("same", "Other interest from the same post office or bank", "Counts towards the TDS limit", "0"))
     )
-    scss_rules = ui.table(["Rule", "Senior Citizens’ Savings Scheme"], [
+    scss_rules = ui.table(["Rule", "Senior Citizens’ Savings Scheme"], cls="ssav-txt", rows=[
         ["Who can open it", "A resident aged 60 or more; from 55 if you retired on superannuation or VRS, and from 50 if "
                             "you retired from the defence services (not civilian staff), within three months of "
                             "getting your retirement benefits and up to their amount; the spouse of a government "
@@ -500,7 +503,7 @@ def tools(ui):
                  f"The same ₹1,00,000 in PPF at {pct('ppf')} would be ₹1,40,912 after five years, tax-free, but PPF "
                  "runs for 15 years.",
              ])),
-            ("Tax-saver FD, PPF or ELSS?", ui.table(["", "Tax-saver FD", "PPF", "ELSS"], [
+            ("Tax-saver FD, PPF or ELSS?", ui.table(["", "Tax-saver FD", "PPF", "ELSS"], cls="ssav-txt", rows=[
                 ["80C, old regime", "Yes", "Yes", "Yes"],
                 ["Return", "Fixed, your bank’s rate", f"{pct('ppf')} for {q}, set every quarter", "Not fixed: it moves with shares"],
                 ["Tax on returns", "Interest taxed every year", "Tax-free", "Gains over ₹1.25 lakh a year taxed at 12.5%"],

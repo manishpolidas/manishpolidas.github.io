@@ -101,7 +101,7 @@
 
     var showWd = want > 0;
     var rows = o.list.map(function (x) {
-      var c = [x.y, ty(y0 + x.y - 1), String(x.age), x.inn, x.it];
+      var c = [String(x.y), ty(y0 + x.y - 1), String(x.age), x.inn, x.it];
       if (showWd) c.push(x.out ? -x.out : 0);
       c.push(x.bal);
       return { cls: x.y === k.term ? "hi" : x.inn ? "" : "mu", cells: c };
@@ -203,13 +203,13 @@
       return { cls: x.y > 5 ? "mu" : "", cells: [x.y + (x.y > 5 ? " (extended)" : ""), x.ty, x.it, x.t, x.tds, x.after] };
     });
     var cut15 = Math.round(amt * 0.015), cut1 = Math.round(amt * 0.01);
-    var close = T.table({ head: ["If you close it", "What you lose", "You get back"], rows: [
-      ["Before one year", "All the interest: what was paid is taken back", "Your " + M(amt) + ", less interest already paid"],
-      ["After one year, before two", "1.5% of the deposit", M(amt - cut15)],
-      ["After two years, before five", "1% of the deposit", M(amt - cut1)],
-      ["Extended, within a year of extending", "1% of the deposit", M(amt - cut1)],
-      ["Extended, after a year", "Nothing", M(amt)]
-    ] });
+    var cl = function (when, lose, get) { return "<li><b>" + when + ":</b> " + lose + ". You get back " + get + ".</li>"; };
+    var close = '<ul class="bullets">' +
+      cl("Before one year", "all the interest is taken back", "your " + M(amt) + " less the interest already paid") +
+      cl("After one year, before two", "1.5% of the deposit, " + M(cut15), M(amt - cut15)) +
+      cl("After two years, before five", "1% of the deposit, " + M(cut1), M(amt - cut1)) +
+      cl("Extended, within a year of extending", "1% of the deposit, " + M(cut1), M(amt - cut1)) +
+      cl("Extended, after a year", "nothing", M(amt)) + "</ul>";
 
     var hint = "";
     if (asked > k.max) hint = "<b>₹30 lakh is the most</b> across all your SCSS accounts, so we used ₹30 lakh. A husband and wife can each put in ₹30 lakh in their own accounts.";
@@ -288,7 +288,7 @@
     var rows = [{ cls: y0 === now ? "hi" : "", cells: [ty(y0), "You buy it", "", old ? buy80 : "No", save0 ? -save0 : 0, amt] }]
       .concat(list.map(function (x) {
         return { cls: x.year === now ? "hi" : "", cells: [ty(x.year), "Year " + x.y + (x.y === 5 ? ", matures" : ""), x.it,
-          x.y === 5 ? "No: final year" : old ? x.use : "No", x.t, Math.round(x.end)] };
+          x.y === 5 ? "No" : old ? x.use : "No", x.t, Math.round(x.end)] };
       }));
     var hint = "";
     if (mine) hint = "<b>For tax year " + ty(now) + ", declare " + M(mine.it) + "</b> of NSC interest under income from other sources, even though nothing is paid out" +
@@ -316,7 +316,7 @@
       rows: [["Interest over five years", int], ["Tax on the interest, all five years", totTax],
         save0 ? ["Tax saved by 80C on what you invest", save0] : null,
         ["Gain after tax", int - totTax + save0]],
-      table: { head: ["Tax year", "What happens", "Interest to declare", "Counts for 80C", "Tax on it", "Value"], rows: rows,
+      table: { cls: "ssav-nw", head: ["Tax year", "What happens", "Interest", "80C", "Tax on it", "Value"], rows: rows,
         foot: ["Total", "", int, old ? buy80 + tot80 : "", totTax - save0, mat] },
       hint: hint,
       work: work,
@@ -453,7 +453,7 @@
     else if (list.some(function (x) { return x.tds; })) hint = "<b>TDS is not extra tax.</b> The bank deducts 10% once your interest there passes " + M(lim) + " in a year; it counts against your tax when you file." + (senior ? " If your tax is nil, give the bank Form 121 (the old 15H)." : "");
     else if (save80) hint = "<b>The 80C saving comes once.</b> " + M(save80) + " off your tax in the year you deposit; after that the interest is taxed every year until it matures.";
 
-    var rows = list.map(function (x) { return [x.y, Math.round(x.it), x.t, x.tds, pay === "cum" ? Math.round(x.end) : Math.round(x.it - x.t)]; });
+    var rows = list.map(function (x) { return [String(x.y), Math.round(x.it), x.t, x.tds, pay === "cum" ? Math.round(x.end) : Math.round(x.it - x.t)]; });
     var work = [
       ["Deposit", asked > k.max ? "Capped at ₹1.5 lakh, the most a tax-saver deposit takes in a year" : "Locked in for five years", amt],
       ["Growth a year", pay === "q" ? rp(r) + " paid out in four parts" : "(1 + " + rp(r) + " ÷ 4)⁴ − 1 = " + rp(yf - 1) + ", as interest is compounded quarterly", ""],

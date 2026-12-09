@@ -7,10 +7,10 @@
     var arr = N.dn(v.arr);
     if (arr == null) return { empty: true, emptySub: "Enter the date you plan to arrive in India to settle." };
     var yrs = N.whole(v.yrs), vis = N.whole(v.vis);
-    if (!(v._given && v._given.yrs)) return { empty: true, emptySub: "Enter how many tax years you have lived abroad as a non-resident just before returning (0 if none)." };
+    if (v._given && !v._given.yrs) return { empty: true, emptySub: "Enter how many tax years you have lived abroad as a non-resident just before returning (0 if none)." };
     if (yrs > 40) return { empty: true, emptySub: "Enter the tax years abroad, up to 40. Only the last ten matter." };
     if (vis > 365) return { empty: true, emptySub: "Days in India while abroad can’t be more than 365 a year." };
-    var after = v._given && v._given.after ? N.whole(v.after) : 365;
+    var after = (v._given ? v._given.after : v.after != null && v.after !== "") ? N.whole(v.after) : 365;
     if (after > 365) return { empty: true, emptySub: "Days a year in India after you return can’t be more than 365." };
     var RY = N.ty(arr), kind = v.kind === "pio" ? "pio" : "citizen";
     var inc = v.hi ? 2000000 : 0, taxElse = !v.notax;

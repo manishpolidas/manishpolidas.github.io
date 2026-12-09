@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 94,
+ "count": 98,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -382,6 +382,36 @@
     "p1": "22500"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "couple-tax-planner",
+   "name": "Couple tax planner",
+   "group": "family",
+   "blurb": "Two incomes, each in their own regime: who should claim 80C, health insurance, HRA and the home loan to pay least together.",
+   "url": "https://manishpolidas.github.io/taxbachat/couple-tax-planner/",
+   "keywords": [
+    "couple",
+    "husband wife",
+    "spouse",
+    "joint home loan",
+    "clubbing",
+    "80c",
+    "80d",
+    "hra",
+    "household tax"
+   ],
+   "example": {
+    "a_sal": "3000000",
+    "a_basic": "1500000",
+    "a_hra": "750000",
+    "a_c80f": "150000",
+    "b_sal": "3000000",
+    "b_dself": "25000",
+    "rent": "900000",
+    "rentby": "a",
+    "city": "metro"
+   },
+   "empty": "Enter both of your incomes to see the household’s tax."
   },
   {
    "slug": "documents-checklist",
@@ -1166,6 +1196,33 @@
    "empty": "Enter your CTC and the month you joined."
   },
   {
+   "slug": "child-income-clubbing-calculator",
+   "name": "Child income clubbing calculator",
+   "group": "family",
+   "blurb": "Whose return a minor child’s interest and gains go in, the ₹1,500 per child, and the extra tax it costs.",
+   "url": "https://manishpolidas.github.io/taxbachat/child-income-clubbing-calculator/",
+   "keywords": [
+    "minor child",
+    "clubbing",
+    "64(1A)",
+    "section 99",
+    "child interest",
+    "1500",
+    "fd in child name"
+   ],
+   "example": {
+    "p1inc": "1200000",
+    "p1reg": "old",
+    "p2inc": "600000",
+    "p2reg": "old",
+    "kids": "1",
+    "c_int": "30000",
+    "c_stcg": "10000",
+    "c_exempt": "50000"
+   },
+   "empty": "Enter the child’s income to see whose return it goes in."
+  },
+  {
    "slug": "ev-tax-benefit-calculator",
    "name": "EV tax benefit calculator",
    "group": "money",
@@ -1308,6 +1365,35 @@
     "ftax_1": "50000"
    },
    "empty": "Add your foreign income and the tax paid on it to see your credit."
+  },
+  {
+   "slug": "gift-tax-calculator",
+   "name": "Gift tax calculator",
+   "group": "family",
+   "blurb": "Is a gift of money, property or shares taxable? From relatives it isn’t; from others, over ₹50,000 a year it is, in full.",
+   "url": "https://manishpolidas.github.io/taxbachat/gift-tax-calculator/",
+   "keywords": [
+    "gift",
+    "gift tax",
+    "inheritance",
+    "relatives",
+    "56(2)(x)",
+    "stamp duty value",
+    "gift deed",
+    "will",
+    "clubbing"
+   ],
+   "example": {
+    "inc": "1500000",
+    "regime": "new",
+    "m_rel": "500000",
+    "m_oth": "60000",
+    "i_cons": "5000000",
+    "i_sdv": "5600000",
+    "g_sp": "1000000",
+    "g_sprate": "7"
+   },
+   "empty": "Enter a gift you received to see what is taxable."
   },
   {
    "slug": "health-insurance-80d-calculator",
@@ -1830,6 +1916,31 @@
     "age": "35"
    },
    "empty": "Enter your joining date and last day to see your gratuity."
+  },
+  {
+   "slug": "huf-tax-calculator",
+   "name": "HUF tax calculator",
+   "group": "family",
+   "blurb": "A Hindu Undivided Family pays tax as a person of its own: its tax in each regime, and how much it saves against the karta’s rate.",
+   "url": "https://manishpolidas.github.io/taxbachat/huf-tax-calculator/",
+   "keywords": [
+    "huf",
+    "hindu undivided family",
+    "karta",
+    "huf pan",
+    "huf tax",
+    "ancestral property",
+    "partition"
+   ],
+   "example": {
+    "rent": "600000",
+    "oth": "100000",
+    "c80": "150000",
+    "d80": "25000",
+    "k_inc": "2400000",
+    "k_reg": "new"
+   },
+   "empty": "Enter the HUF’s income to see its tax."
   },
   {
    "slug": "refund-estimator",

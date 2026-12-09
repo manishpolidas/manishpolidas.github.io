@@ -3,11 +3,13 @@ money abroad from NRO. The sums are in static/t/nrt-*.js. nrt-core.js holds shar
 loads all four scripts so tests/nri_tax.json can reach each calculator as TB.calc[slug] from one page; each script
 wires the form only on its own page."""
 
-CHECKED = "2026-12-08"
+CHECKED = "2026-12-09"
 R26 = "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf"
 AMD5 = "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-09/Notification-no-121-2026.pdf"
 FB26 = "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/Finance_Bill.pdf"
 ITR26 = "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-04/Notification_No_47_2026.pdf"
+FAST = "https://www.incometax.gov.in/iec/foportal/newdownloads/form1/of%20fast-ds-faq"
+RBI = "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=10197"
 F141E = ("https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/"
          "form%20141%20schedule%20e%20challan-cum-statement%20of%20deduction%20of%20tax%20under%20section%20393-%20um")
 ALL = ("t/nrt-core.js", "t/nrt-ftc.js", "t/nrt-fa.js", "t/nrt-tds.js", "t/nrt-rep.js")
@@ -36,8 +38,8 @@ def tools(ui):
 
 def _ftc(ui, fld, seg, sel, chk):
     kinds = [("div", "Dividends"), ("int", "Interest"), ("sal", "Salary for work abroad"),
-             ("rent", "Rent, after the 30% deduction"), ("ret", "Pension or retirement account withdrawal"),
-             ("stcg", "Short-term capital gain"), ("ltcg", "Long-term capital gain (12.5%)"), ("oth", "Other income")]
+             ("rent", "Rent, after 30% deduction"), ("ret", "Pension or retirement withdrawal"),
+             ("stcg", "Short-term gain"), ("ltcg", "Long-term gain (12.5%)"), ("oth", "Other income")]
     row = (fld("ctry_{i}", "Country", "", "United States", kind="text")
            + sel("kind_{i}", "Kind of income", kinds)
            + fld("amt_{i}", "Income, in rupees", "As taxed in India this year")
@@ -47,8 +49,8 @@ def _ftc(ui, fld, seg, sel, chk):
                  "Optional. From the treaty’s article for this income; leave blank if you don’t know", "", dec=True))
     form = (
         ui.fs("You", seg("st", "Your residential status this year",
-                         [("ror", "Resident"), ("rnor", "RNOR"), ("nr", "Non-resident")],
-                         "RNOR is resident but not ordinarily resident, usually your first two or three years back")
+                         [("ror", "Resident"), ("rnor", "RNOR"), ("nr", "NRI")],
+                         "RNOR is resident but not ordinarily resident, usually your first two or three years back. NRI means non-resident")
               + seg("regime", "Regime", [("new", "New"), ("old", "Old")], p="regime")
               + fld("age", "Your age on 31 March 2027", "", "35", p="age"))
         + ui.fs("Your income in India this year",
@@ -191,12 +193,12 @@ def _ftc(ui, fld, seg, sel, chk):
 # ---------------------------------------------------------------- Schedule FA
 
 def _fa(ui, fld, seg, sel, chk):
-    kinds = [("bank", "Bank account abroad (A1)"), ("cust", "Brokerage or custodial account (A2)"),
-             ("eq", "Shares, RSUs, ESPP shares or bonds (A3)"), ("ins", "Insurance or annuity with a cash value (A4)"),
-             ("fin", "Stake in a foreign business or fund (B)"), ("prop", "Property abroad (C)"),
-             ("oth", "Other asset abroad (D)"), ("sign", "Account you can sign on but don’t own (E)"),
-             ("trust", "Foreign trust: trustee, beneficiary or settlor (F)"),
-             ("inc", "Other foreign income, no asset (G)")]
+    kinds = [("bank", "Bank account (A1)"), ("cust", "Broker account (A2)"),
+             ("eq", "Shares, RSUs, bonds (A3)"), ("ins", "Cash-value insurance (A4)"),
+             ("fin", "Stake in a business (B)"), ("prop", "Property (C)"),
+             ("oth", "Other asset (D)"), ("sign", "Signing authority only (E)"),
+             ("trust", "Foreign trust (F)"),
+             ("inc", "Income, no asset (G)")]
     row = (sel("k_{i}", "What it is", kinds)
            + fld("ctry_{i}", "Country", "", "United States", kind="text")
            + fld("nm_{i}", "Bank, broker, company or trust", "", "Name", kind="text")
@@ -207,8 +209,8 @@ def _fa(ui, fld, seg, sel, chk):
            + fld("sp_{i}", "Sale or redemption proceeds", "If you sold any of it, in rupees"))
     form = (
         ui.fs("You", seg("st", "Your residential status this year",
-                         [("ror", "Resident"), ("rnor", "RNOR"), ("nr", "Non-resident")],
-                         "Only residents who are ordinarily resident fill Schedule FA")
+                         [("ror", "Resident"), ("rnor", "RNOR"), ("nr", "NRI")],
+                         "Only residents who are ordinarily resident fill Schedule FA. NRI means non-resident")
               + seg("cy", "The return you’re filling", [("2026", "2026-27"), ("2025", "2025-26")],
                     "2026-27 is filed in 2027; the 2025-26 belated return is due by 31 December 2026")
               + chk("fv", "You’re a foreign citizen in India on a business, employment or student visa"))
@@ -287,9 +289,12 @@ def _fa(ui, fld, seg, sel, chk):
                 "1 October 2024.",
                 "The relief covers small slips, not skipping the schedule: report every asset. Property abroad gets "
                 "no relief at any value.",
-                "The Finance Act, 2026 also set up a one-time Foreign Assets of Small Taxpayers Disclosure Scheme for "
-                "people who left foreign assets or income out of earlier returns. It runs between dates the government "
-                "notifies, so check on the e-filing portal whether it is open.",
+                "The Finance Act, 2026 also set up a one-time Foreign Assets of Small Taxpayers Disclosure Scheme "
+                "(FAST-DS) for people who left foreign assets or income out of earlier returns. The window opened on "
+                "16 August 2026 and <b>the last date for Form 1 is 31 December 2026</b>. Undisclosed foreign income or "
+                "assets up to ₹1 crore can be declared by paying 30% tax plus an equal amount; an asset you can explain "
+                "that was only left out of Schedule FA (up to ₹5 crore) costs a flat ₹1 lakh. Both give immunity under "
+                "the Black Money Act. Read the scheme’s FAQs and ask a CA before you file.",
             ])),
             ("Common mistakes", ui.bullets([
                 "Leaving out an asset because it earned nothing: report it anyway.",
@@ -314,6 +319,7 @@ def _fa(ui, fld, seg, sel, chk):
         ],
         sources=[("ITR-3 for 2025-26 (AY 2026-27): Schedule FA tables, calendar-year period and visa note, "
                   "Notification 47/2026", ITR26),
+                 ("Income Tax Department: FAST-DS 2026 frequently asked questions (dates, limits, payments)", FAST),
                  ("Finance Bill, 2026: Black Money Act sections 49 and 50 (clause 144, and the notes on clauses for "
                   "sections 42 and 43) and the Foreign Assets of Small Taxpayers Disclosure Scheme", FB26)],
         verified=CHECKED,
@@ -542,6 +548,8 @@ def _rep(ui, fld, seg, sel, chk):
             ])),
         ],
         sources=[("Income-tax Rules, 2026: Rule 220 (Forms 145 and 146, parts A to D, the ₹5 lakh line and the "
-                  "exempt list), and Rules 215 and 218 (TDS certificates and deposit)", R26)],
+                  "exempt list), and Rules 215 and 218 (TDS certificates and deposit)", R26),
+                 ("Reserve Bank of India: Master Direction on Remittance of Assets, paragraphs 3.2 (US$1 million a "
+                  "financial year, NRO undertaking), 4.1 and 5, updated 29 June 2026", RBI)],
         verified=CHECKED,
     )

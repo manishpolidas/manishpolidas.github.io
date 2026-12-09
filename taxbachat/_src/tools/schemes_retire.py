@@ -4,7 +4,7 @@ Rates and limits live in the dicts below, each with the period it applies to, so
 update is one edit here. The scripts read them from the page (TB.T.data()), and the form defaults use them too.
 """
 
-CHECKED = "2026-12-08"
+CHECKED = "2026-12-09"
 
 # Public Provident Fund. The rate is set every quarter by the Ministry of Finance.
 PPF = dict(
@@ -380,10 +380,12 @@ def _nps(ui):
                 + fld("req", "Equity return, % a year", "A long-run guess, not a promise", "10", dec=True, val="10")
                 + fld("rdebt", "Bond and government security return, % a year", "", "7", dec=True, val="7"))
         + ui.fs("When you leave",
-                seg("who", "You are", [("pvt", "Salaried, private"), ("govt", "Government"), ("self", "Self-employed")],
-                    "Government staff keep the older 60% limit on the lump sum")
-                + sel("lump", "Lump sum you take", [("60", "60%, the most that is tax-free"), ("80", "80%, the most allowed"),
-                                                   ("40", "40%"), ("20", "20%"), ("0", "None")], pick="60")
+                sel("who", "You are", [("pvt", "Private job"), ("govt", "Government"), ("self", "Self-employed")],
+                    "Government staff keep the older 60% limit on the lump sum", pick="pvt")
+                + sel("lump", "Lump sum you take", [("60", "60%, tax-free"), ("80", "80%, the most"),
+                                                   ("100", "100%, to ₹8 lakh"), ("40", "40%"), ("20", "20%"),
+                                                   ("0", "None")], "60% is the most that is tax-free. Government "
+                      "staff: at most 60%", pick="60")
                 + fld("ann", "Annuity rate, % a year", "What an insurer pays for life on what you put in; compare "
                       "quotes when you retire", "6", dec=True, val="6")
                 + fld("inf", "Inflation, % a year", "To show your pension in today’s money", "6", dec=True, val="6"))

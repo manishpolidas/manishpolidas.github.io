@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 35,
+ "count": 39,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -593,6 +593,36 @@
    "empty": "Enter your numbers to see the result."
   },
   {
+   "slug": "gratuity-calculator",
+   "name": "Gratuity calculator",
+   "group": "salary",
+   "blurb": "The gratuity you are owed when you leave, how much of it is tax-free, and the tax on the rest.",
+   "url": "https://manishpolidas.github.io/taxbachat/gratuity-calculator/",
+   "keywords": [
+    "gratuity",
+    "15 days",
+    "5 years",
+    "payment of gratuity",
+    "labour code",
+    "fixed term",
+    "10(10)",
+    "tax free"
+   ],
+   "example": {
+    "sector": "cov",
+    "how": "norm",
+    "joined": "2016-01-01",
+    "left": "2026-12-31",
+    "basic": "60000",
+    "total": "100000",
+    "rule50": "1",
+    "sal": "2000000",
+    "regime": "new",
+    "age": "35"
+   },
+   "empty": "Enter your joining date and last day to see your gratuity."
+  },
+  {
    "slug": "msme-payment-tracker",
    "name": "MSME payment tracker (43B(h))",
    "group": "business",
@@ -649,6 +679,101 @@
     "cost": "6000000"
    },
    "empty": "Enter the sale price to see the TDS."
+  },
+  {
+   "slug": "leave-encashment-calculator",
+   "name": "Leave encashment calculator",
+   "group": "salary",
+   "blurb": "How much of your leave encashment is tax-free when you retire or resign, and the tax on the rest.",
+   "url": "https://manishpolidas.github.io/taxbachat/leave-encashment-calculator/",
+   "keywords": [
+    "leave encashment",
+    "earned leave",
+    "10(10aa)",
+    "25 lakh",
+    "privilege leave",
+    "retirement",
+    "resign"
+   ],
+   "example": {
+    "when": "leave",
+    "sector": "pvt",
+    "avg": "80000",
+    "years": "20",
+    "credit": "450",
+    "perYear": "30",
+    "sal": "2000000",
+    "regime": "new",
+    "age": "50"
+   },
+   "empty": "Enter your average salary and your leave to see the result."
+  },
+  {
+   "slug": "full-and-final-settlement-calculator",
+   "name": "Full and final settlement calculator",
+   "group": "salary",
+   "blurb": "What you get on your last pay: salary, leave, gratuity and bonus, less notice shortfall, PF and tax, and the date it is due.",
+   "url": "https://manishpolidas.github.io/taxbachat/full-and-final-settlement-calculator/",
+   "keywords": [
+    "f&f",
+    "full and final",
+    "settlement",
+    "notice period",
+    "resignation",
+    "last month salary",
+    "clawback",
+    "retention bonus",
+    "vrs",
+    "retrenchment"
+   ],
+   "example": {
+    "emp": "pvt",
+    "lastday": "2026-12-11",
+    "gross": "100000",
+    "basic": "40000",
+    "dpaid": "11",
+    "dmonth": "31",
+    "years": "10",
+    "leaveD": "20",
+    "grat": "230769",
+    "nreq": "90",
+    "nserved": "60",
+    "nbasis": "basic",
+    "pf": "4800",
+    "pt": "200",
+    "sal": "2000000",
+    "tds": "190000",
+    "regime": "new",
+    "age": "35"
+   },
+   "empty": "Enter your pay and last month’s days to see your settlement."
+  },
+  {
+   "slug": "salary-arrears-relief-calculator",
+   "name": "Salary arrears relief calculator",
+   "group": "salary",
+   "blurb": "Relief under section 157 (old section 89) when salary for earlier years is paid late: the tax saved and the Form 39 numbers.",
+   "url": "https://manishpolidas.github.io/taxbachat/salary-arrears-relief-calculator/",
+   "keywords": [
+    "section 89",
+    "arrears",
+    "10e",
+    "form 39",
+    "section 157",
+    "back pay",
+    "pay revision",
+    "dearness allowance arrears"
+   ],
+   "example": {
+    "sal": "2000000",
+    "regime": "new",
+    "age": "35",
+    "yr_1": "2025-26",
+    "arr_1": "200000",
+    "inc_1": "1000000",
+    "rg_1": "new"
+   },
+   "empty": "Enter your salary and the arrears for each earlier year."
   },
   {
    "slug": "repatriation-calculator",

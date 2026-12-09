@@ -1,0 +1,52 @@
+/* Shared helpers for the leaving-a-job calculators: service length, and the extra tax a lump sum causes. */
+(function () {
+  var TB = window.TB;
+  var L = (TB.leave = {});
+
+  var DAY = 86400000;
+  function parse(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || "");
+    return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : null;
+  }
+  // Service between two dates, counting the last day too: 1 Jan 2020 to 31 Dec 2025 is exactly 6 years.
+  // Returns {y, m, d, days} or null if a date is missing or the order is wrong.
+  L.service = function (from, to) {
+    var a = parse(from), b = parse(to);
+    if (a == null || b == null || b < a) return null;
+    var s = new Date(a), e = new Date(b + DAY);
+    var y = e.getUTCFullYear() - s.getUTCFullYear(), m = e.getUTCMonth() - s.getUTCMonth(), d = e.getUTCDate() - s.getUTCDate();
+    if (d < 0) { m -= 1; d += new Date(Date.UTC(e.getUTCFullYear(), e.getUTCMonth(), 0)).getUTCDate(); }
+    if (m < 0) { y -= 1; m += 12; }
+    return { y: y, m: m, d: d, days: Math.round((b + DAY - a) / DAY) };
+  };
+  // A part year counts as a full year only if it is more than six months.
+  L.rounded = function (s) { return s.y + (s.m > 6 || (s.m === 6 && s.d > 0) ? 1 : 0); };
+  L.words = function (s) {
+    var p = [];
+    if (s.y) p.push(s.y + (s.y === 1 ? " year" : " years"));
+    if (s.m) p.push(s.m + (s.m === 1 ? " month" : " months"));
+    if (s.d) p.push(s.d + (s.d === 1 ? " day" : " days"));
+    return p.length ? p.join(", ") : "less than a day";
+  };
+  L.fmtDate = function (t) {
+    var M = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    var d = new Date(t);
+    return d.getUTCDate() + " " + M[d.getUTCMonth()] + " " + d.getUTCFullYear();
+  };
+  // The date n working days after a date (Saturdays and Sundays skipped; holidays are not known).
+  L.addWorking = function (iso, n) {
+    var t = parse(iso);
+    if (t == null) return null;
+    while (n > 0) { t += DAY; var w = new Date(t).getUTCDay(); if (w !== 0 && w !== 6) n--; }
+    return t;
+  };
+
+  // Tax for 2026-27 on salary v.sal (plus other income v.oth), with and without an extra lump sum taxed as salary.
+  // v.regime, v.age and v.ded (old regime deductions) come from the form.
+  L.extraTax = function (v, extra) {
+    var o = { regime: v.regime === "old" ? "old" : "new", age: v.age, salary: v.sal || 0, other: v.oth || 0, ded: v.ded || 0 };
+    var a = TB.tax.compute(o);
+    var b = TB.tax.compute(Object.assign({}, o, { salary: o.salary + Math.max(0, extra) }));
+    return { without: a, withIt: b, tax: b.total - a.total };
+  };
+})();

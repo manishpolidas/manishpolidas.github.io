@@ -1,0 +1,251 @@
+{
+ "page": "foreign-tax-credit-calculator/",
+ "fn": "",
+ "tol": 1,
+ "cases": [
+  {
+   "name": "FTC: Priya, salary 30 lakh + US dividends 2 lakh taxed 50,000. Income 29,25,000+2,00,000=31,25,000; tax 3,00,000 to 24L + 7,25,000x30%=2,17,500 = 5,17,500, cess 20,700 = 5,38,200; average 17.2224%; India's tax on dividends 2,00,000x17.2224%=34,445; credit = lower of 50,000 and 34,445",
+   "eval": "(function(){var r=TB.calc[\"foreign-tax-credit-calculator\"]({\"st\": \"ror\", \"regime\": \"new\", \"age\": 35, \"sal\": 3000000, \"ctry_1\": \"United States\", \"kind_1\": \"div\", \"amt_1\": 200000, \"ftax_1\": 50000, \"dtaa_1\": \"y\"});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(typeof n[\"tax\"]!==\"number\"||Math.abs(n[\"tax\"]-(538200))>1)b.push(\"tax\"+\": wanted 538200, got \"+n[\"tax\"]);if(typeof n[\"credit\"]!==\"number\"||Math.abs(n[\"credit\"]-(34445))>1)b.push(\"credit\"+\": wanted 34445, got \"+n[\"credit\"]);if(typeof n[\"pay\"]!==\"number\"||Math.abs(n[\"pay\"]-(503755))>1)b.push(\"pay\"+\": wanted 503755, got \"+n[\"pay\"]);if(typeof n[\"india\"]!==\"number\"||Math.abs(n[\"india\"]-(34445))>1)b.push(\"india\"+\": wanted 34445, got \"+n[\"india\"]);if(typeof n[\"lost\"]!==\"number\"||Math.abs(n[\"lost\"]-(15555))>1)b.push(\"lost\"+\": wanted 15555, got \"+n[\"lost\"]);if(typeof n[\"ca\"]!==\"number\"||Math.abs(n[\"ca\"]-(0))>1)b.push(\"ca\"+\": wanted 0, got \"+n[\"ca\"]);if(typeof n[\"rows\"]!==\"number\"||Math.abs(n[\"rows\"]-(1))>1)b.push(\"rows\"+\": wanted 1, got \"+n[\"rows\"]);return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "FTC: foreign tax below Indian tax is credited in full. Salary 30L, dividends 1,00,000 taxed 15,000. Income 30,25,000; tax 3,00,000+6,25,000x30%=4,87,500, cess 19,500 = 5,07,000; India's share 1,00,000x16.76%=16,760 > 15,000, so credit 15,000; pay 4,92,000",
+   "eval": "(function(){var r=TB.calc[\"foreign-tax-credit-calculator\"]({\"st\": \"ror\", \"regime\": \"new\", \"age\": 35, \"sal\": 3000000, \"ctry_1\": \"United States\", \"kind_1\": \"div\", \"amt_1\": 100000, \"ftax_1\": 15000});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(typeof n[\"tax\"]!==\"number\"||Math.abs(n[\"tax\"]-(507000))>1)b.push(\"tax\"+\": wanted 507000, got \"+n[\"tax\"]);if(typeof n[\"credit\"]!==\"number\"||Math.abs(n[\"credit\"]-(15000))>1)b.push(\"credit\"+\": wanted 15000, got \"+n[\"credit\"]);if(typeof n[\"pay\"]!==\"number\"||Math.abs(n[\"pay\"]-(492000))>1)b.push(\"pay\"+\": wanted 492000, got \"+n[\"pay\"]);if(typeof n[\"lost\"]!==\"number\"||Math.abs(n[\"lost\"]-(0))>1)b.push(\"lost\"+\": wanted 0, got \"+n[\"lost\"]);return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "FTC: tax above the treaty cap is ignored. Priya's case but the US took 60,000 (30%) and the treaty allows 25%: allowed 2,00,000x25%=50,000; India's tax 34,445; credit 34,445; over cap 10,000; over India's tax 50,000-34,445=15,555",
+   "eval": "(function(){var r=TB.calc[\"foreign-tax-credit-calculator\"]({\"st\": \"ror\", \"regime\": \"new\", \"age\": 35, \"sal\": 3000000, \"ctry_1\": \"United States\", \"kind_1\": \"div\", \"amt_1\": 200000, \"ftax_1\": 60000, \"cap_1\": 25});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(typeof n[\"credit\"]!==\"number\"||Math.abs(n[\"credit\"]-(34445))>1)b.push(\"credit\"+\": wanted 34445, got \"+n[\"credit\"]);if(typeof n[\"overCap\"]!==\"number\"||Math.abs(n[\"overCap\"]-(10000))>1)b.push(\"overCap\"+\": wanted 10000, got \"+n[\"overCap\"]);if(typeof n[\"overIndia\"]!==\"number\"||Math.abs(n[\"overIndia\"]-(15555))>1)b.push(\"overIndia\"+\": wanted 15555, got \"+n[\"overIndia\"]);if(typeof n[\"lost\"]!==\"number\"||Math.abs(n[\"lost\"]-(25555))>1)b.push(\"lost\"+\": wanted 25555, got \"+n[\"lost\"]);return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "FTC: two countries, credit income by income. No Indian salary; US interest 20,00,000 taxed 2,50,000, UK dividends 10,00,000 taxed 3,00,000. Income 30,00,000: tax 20,000+40,000+60,000+80,000+1,00,000+6,00,000x30%=1,80,000 = 4,80,000, cess 19,200 = 4,99,200; average 16.64%; US 3,32,800 so credit 2,50,000; UK 1,66,400 so credit 1,66,400; total 4,16,400; pay 82,800",
+   "eval": "(function(){var r=TB.calc[\"foreign-tax-credit-calculator\"]({\"st\": \"ror\", \"regime\": \"new\", \"age\": 35, \"ctry_1\": \"United States\", \"kind_1\": \"int\", \"amt_1\": 2000000, \"ftax_1\": 250000, \"ctry_2\": \"United Kingdom\", \"kind_2\": \"div\", \"amt_2\": 1000000, \"ftax_2\": 300000});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(typeof n[\"tax\"]!==\"number\"||Math.abs(n[\"tax\"]-(499200))>1)b.push(\"tax\"+\": wanted 499200, got \"+n[\"tax\"]);if(typeof n[\"credit\"]!==\"number\"||Math.abs(n[\"credit\"]-(416400))>1)b.push(\"credit\"+\": wanted 416400, got \"+n[\"credit\"]);if(typeof n[\"pay\"]!==\"number\"||Math.abs(n[\"pay\"]-(82800))>1)b.push(\"pay\"+\": wanted 82800, got \"+n[\"pay\"]);if(typeof n[\"countries\"]!==\"number\"||Math.abs(n[\"countries\"]-(2))>1)b.push(\"countries\"+\": wanted 2, got \"+n[\"countries\"]);if(typeof n[\"ca\"]!==\"number\"||Math.abs(n[\"ca\"]-(1))>1)b.push(\"ca\"+\": wanted 1, got \"+n[\"ca\"]);if(typeof n[\"rows\"]!==\"number\"||Math.abs(n[\"rows\"]-(2))>1)b.push(\"rows\"+\": wanted 2, got \"+n[\"rows\"]);if(typeof n[\"ftax\"]!==\"number\"||Math.abs(n[\"ftax\"]-(550000))>1)b.push(\"ftax\"+\": wanted 550000, got \"+n[\"ftax\"]);return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "FTC: nil Indian tax means nil credit. Salary 10L less 75,000 = 9,25,000 + interest 50,000 = 9,75,000, under the 12 lakh rebate line, so tax nil and the 10,000 paid abroad isn't credited",
+   "eval": "(function(){var r=TB.calc[\"foreign-tax-credit-calculator\"]({\"st\": \"ror\", \"regime\": \"new\", \"age\": 35, \"sal\": 1000000, \"ctry_1\": \"Singapore\", \"kind_1\": \"int\", \"amt_1\": 50000, \"ftax_1\": 10000});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(typeof n[\"tax\"]!==\"number\"||Math.abs(n[\"tax\"]-(0))>1)b.push(\"tax\"+\": wanted 0, got \"+n[\"tax\"]);if(typeof n[\"credit\"]!==\"number\"||Math.abs(n[\"credit\"]-(0))>1)b.push(\"credit\"+\": wanted 0, got \"+n[\"credit\"]);if(typeof n[\"pay\"]!==\"number\"||Math.abs(n[\"pay\"]-(0))>1)b.push(\"pay\"+\": wanted 0, got \"+n[\"pay\"]);return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "FTC: a non-resident has nothing to credit",
+   "eval": "(function(){var r=TB.calc[\"foreign-tax-credit-calculator\"]({\"st\": \"nr\", \"regime\": \"new\", \"age\": 35, \"sal\": 3000000, \"ctry_1\": \"United States\", \"kind_1\": \"div\", \"amt_1\": 200000, \"ftax_1\": 50000});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(typeof n[\"credit\"]!==\"number\"||Math.abs(n[\"credit\"]-(0))>1)b.push(\"credit\"+\": wanted 0, got \"+n[\"credit\"]);if(typeof n[\"tax\"]!==\"number\"||Math.abs(n[\"tax\"]-(0))>1)b.push(\"tax\"+\": wanted 0, got \"+n[\"tax\"]);if(st(r.verdict+\" \"+r.sub+\" \"+r.emptySub).indexOf(\"No foreign tax credit\")<0)b.push(\"text missing: \"+\"No foreign tax credit\");return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "FTC: RNOR has nothing to credit either",
+   "eval": "(function(){var r=TB.calc[\"foreign-tax-credit-calculator\"]({\"st\": \"rnor\", \"regime\": \"new\", \"age\": 35, \"ctry_1\": \"UAE\", \"kind_1\": \"int\", \"amt_1\": 100000, \"ftax_1\": 0});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(typeof n[\"credit\"]!==\"number\"||Math.abs(n[\"credit\"]-(0))>1)b.push(\"credit\"+\": wanted 0, got \"+n[\"credit\"]);if(st(r.verdict+\" \"+r.sub+\" \"+r.emptySub).indexOf(\"No foreign tax credit\")<0)b.push(\"text missing: \"+\"No foreign tax credit\");return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "FTC: foreign tax of exactly Rs 1,00,000 needs a CA (Rule 76(16): equals or exceeds). Salary 30L, salary abroad row 10,00,000 taxed 1,00,000 -> flag set",
+   "eval": "(function(){var r=TB.calc[\"foreign-tax-credit-calculator\"]({\"st\": \"ror\", \"regime\": \"new\", \"age\": 35, \"sal\": 3000000, \"ctry_1\": \"Germany\", \"kind_1\": \"div\", \"amt_1\": 1000000, \"ftax_1\": 100000});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(typeof n[\"ca\"]!==\"number\"||Math.abs(n[\"ca\"]-(1))>1)b.push(\"ca\"+\": wanted 1, got \"+n[\"ca\"]);if(typeof n[\"ftax\"]!==\"number\"||Math.abs(n[\"ftax\"]-(100000))>1)b.push(\"ftax\"+\": wanted 100000, got \"+n[\"ftax\"]);return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "FTC: foreign tax Rs 99,999 doesn't need a CA",
+   "eval": "(function(){var r=TB.calc[\"foreign-tax-credit-calculator\"]({\"st\": \"ror\", \"regime\": \"new\", \"age\": 35, \"sal\": 3000000, \"ctry_1\": \"Germany\", \"kind_1\": \"div\", \"amt_1\": 1000000, \"ftax_1\": 99999});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(typeof n[\"ca\"]!==\"number\"||Math.abs(n[\"ca\"]-(0))>1)b.push(\"ca\"+\": wanted 0, got \"+n[\"ca\"]);return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "FTC: foreign retirement account growth 5,00,000 on salary 20L. Without growth: income 19,25,000, tax 20,000+40,000+60,000+3,25,000x20%=65,000 = 1,85,000, cess 1,92,400. With growth income 24,25,000: 3,00,000+25,000x30%=7,500 = 3,07,500, cess 3,19,800. Difference 1,27,400 is what section 158 puts off",
+   "eval": "(function(){var r=TB.calc[\"foreign-tax-credit-calculator\"]({\"st\": \"ror\", \"regime\": \"new\", \"age\": 35, \"sal\": 2000000, \"ra\": 500000, \"rac\": \"us\"});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(typeof n[\"raTax\"]!==\"number\"||Math.abs(n[\"raTax\"]-(127400))>1)b.push(\"raTax\"+\": wanted 127400, got \"+n[\"raTax\"]);if(typeof n[\"rows\"]!==\"number\"||Math.abs(n[\"rows\"]-(0))>1)b.push(\"rows\"+\": wanted 0, got \"+n[\"rows\"]);if(st(r.verdict+\" \"+r.sub+\" \"+r.emptySub).indexOf(\"put off\")<0)b.push(\"text missing: \"+\"put off\");if(st(r.verdict+\" \"+r.sub+\" \"+r.emptySub).indexOf(\"1,27,400\")<0)b.push(\"text missing: \"+\"1,27,400\");return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "FTC: section 158 chosen. Same account, option exercised: this year's tax drops to 1,92,400 and the verdict says tax is put off",
+   "eval": "(function(){var r=TB.calc[\"foreign-tax-credit-calculator\"]({\"st\": \"ror\", \"regime\": \"new\", \"age\": 35, \"sal\": 2000000, \"ra\": 500000, \"rac\": \"us\", \"rao\": true});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(typeof n[\"raTax\"]!==\"number\"||Math.abs(n[\"raTax\"]-(127400))>1)b.push(\"raTax\"+\": wanted 127400, got \"+n[\"raTax\"]);if(typeof n[\"tax\"]!==\"number\"||Math.abs(n[\"tax\"]-(192400))>1)b.push(\"tax\"+\": wanted 192400, got \"+n[\"tax\"]);if(st(r.verdict+\" \"+r.sub+\" \"+r.emptySub).indexOf(\"put off\")<0)b.push(\"text missing: \"+\"put off\");return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "FTC: nothing entered asks for input",
+   "eval": "(function(){var r=TB.calc[\"foreign-tax-credit-calculator\"]({\"st\": \"ror\", \"regime\": \"new\", \"age\": 35});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(!!r.empty!==true)b.push(\"empty: wanted true\");return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "FTC: tax paid abroad with no income entered asks for the income",
+   "eval": "(function(){var r=TB.calc[\"foreign-tax-credit-calculator\"]({\"st\": \"ror\", \"regime\": \"new\", \"age\": 35, \"ftax_1\": 5000, \"ctry_1\": \"US\"});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(!!r.empty!==true)b.push(\"empty: wanted true\");if(st(r.verdict+\" \"+r.sub+\" \"+r.emptySub).indexOf(\"income each foreign tax\")<0)b.push(\"text missing: \"+\"income each foreign tax\");return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "FA: one RSU holding. Cost 12,00,000, peak 18,00,000, closing 16,50,000: value counted is the highest, 18,00,000, under the 20 lakh line; one row, one table (A3)",
+   "eval": "(function(){var r=TB.calc[\"schedule-fa-helper\"]({\"st\": \"ror\", \"cy\": \"2026\", \"k_1\": \"eq\", \"ctry_1\": \"United States\", \"nm_1\": \"Employer\", \"cost_1\": 1200000, \"pk_1\": 1800000, \"cl_1\": 1650000, \"inc_1\": 24000});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(typeof n[\"must\"]!==\"number\"||Math.abs(n[\"must\"]-(1))>1)b.push(\"must\"+\": wanted 1, got \"+n[\"must\"]);if(typeof n[\"rows\"]!==\"number\"||Math.abs(n[\"rows\"]-(1))>1)b.push(\"rows\"+\": wanted 1, got \"+n[\"rows\"]);if(typeof n[\"tables\"]!==\"number\"||Math.abs(n[\"tables\"]-(1))>1)b.push(\"tables\"+\": wanted 1, got \"+n[\"tables\"]);if(typeof n[\"value\"]!==\"number\"||Math.abs(n[\"value\"]-(1800000))>1)b.push(\"value\"+\": wanted 1800000, got \"+n[\"value\"]);if(typeof n[\"under\"]!==\"number\"||Math.abs(n[\"under\"]-(1))>1)b.push(\"under\"+\": wanted 1, got \"+n[\"under\"]);if(typeof n[\"a3\"]!==\"number\"||Math.abs(n[\"a3\"]-(1))>1)b.push(\"a3\"+\": wanted 1, got \"+n[\"a3\"]);if(typeof n[\"income\"]!==\"number\"||Math.abs(n[\"income\"]-(24000))>1)b.push(\"income\"+\": wanted 24000, got \"+n[\"income\"]);return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "FA: 15,00,000 peak bank balance + 10,00,000 shares = 25,00,000, above the 20 lakh line",
+   "eval": "(function(){var r=TB.calc[\"schedule-fa-helper\"]({\"st\": \"ror\", \"cy\": \"2026\", \"k_1\": \"bank\", \"ctry_1\": \"UK\", \"nm_1\": \"Barclays\", \"pk_1\": 1500000, \"cl_1\": 500000, \"k_2\": \"eq\", \"ctry_2\": \"US\", \"nm_2\": \"Broker\", \"cost_2\": 900000, \"pk_2\": 1000000, \"cl_2\": 950000});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(typeof n[\"value\"]!==\"number\"||Math.abs(n[\"value\"]-(2500000))>1)b.push(\"value\"+\": wanted 2500000, got \"+n[\"value\"]);if(typeof n[\"under\"]!==\"number\"||Math.abs(n[\"under\"]-(0))>1)b.push(\"under\"+\": wanted 0, got \"+n[\"under\"]);if(typeof n[\"tables\"]!==\"number\"||Math.abs(n[\"tables\"]-(2))>1)b.push(\"tables\"+\": wanted 2, got \"+n[\"tables\"]);if(typeof n[\"rows\"]!==\"number\"||Math.abs(n[\"rows\"]-(2))>1)b.push(\"rows\"+\": wanted 2, got \"+n[\"rows\"]);return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "FA: property has no relief and isn't in the 20 lakh sum. Flat abroad cost 80,00,000 + bank peak 3,00,000: line counts only 3,00,000; property 80,00,000",
+   "eval": "(function(){var r=TB.calc[\"schedule-fa-helper\"]({\"st\": \"ror\", \"cy\": \"2026\", \"k_1\": \"prop\", \"ctry_1\": \"UAE\", \"nm_1\": \"Dubai flat\", \"cost_1\": 8000000, \"k_2\": \"bank\", \"ctry_2\": \"UAE\", \"nm_2\": \"Emirates NBD\", \"pk_2\": 300000, \"cl_2\": 200000});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(typeof n[\"value\"]!==\"number\"||Math.abs(n[\"value\"]-(300000))>1)b.push(\"value\"+\": wanted 300000, got \"+n[\"value\"]);if(typeof n[\"prop\"]!==\"number\"||Math.abs(n[\"prop\"]-(8000000))>1)b.push(\"prop\"+\": wanted 8000000, got \"+n[\"prop\"]);if(typeof n[\"under\"]!==\"number\"||Math.abs(n[\"under\"]-(1))>1)b.push(\"under\"+\": wanted 1, got \"+n[\"under\"]);if(typeof n[\"tables\"]!==\"number\"||Math.abs(n[\"tables\"]-(2))>1)b.push(\"tables\"+\": wanted 2, got \"+n[\"tables\"]);return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "FA: exactly 20,00,000 is within the line",
+   "eval": "(function(){var r=TB.calc[\"schedule-fa-helper\"]({\"st\": \"ror\", \"cy\": \"2026\", \"k_1\": \"bank\", \"ctry_1\": \"US\", \"nm_1\": \"Chase\", \"pk_1\": 2000000, \"cl_1\": 100000});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(typeof n[\"value\"]!==\"number\"||Math.abs(n[\"value\"]-(2000000))>1)b.push(\"value\"+\": wanted 2000000, got \"+n[\"value\"]);if(typeof n[\"under\"]!==\"number\"||Math.abs(n[\"under\"]-(1))>1)b.push(\"under\"+\": wanted 1, got \"+n[\"under\"]);return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "FA: 20,00,001 is above the line",
+   "eval": "(function(){var r=TB.calc[\"schedule-fa-helper\"]({\"st\": \"ror\", \"cy\": \"2026\", \"k_1\": \"bank\", \"ctry_1\": \"US\", \"nm_1\": \"Chase\", \"pk_1\": 2000001, \"cl_1\": 100000});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(typeof n[\"value\"]!==\"number\"||Math.abs(n[\"value\"]-(2000001))>1)b.push(\"value\"+\": wanted 2000001, got \"+n[\"value\"]);if(typeof n[\"under\"]!==\"number\"||Math.abs(n[\"under\"]-(0))>1)b.push(\"under\"+\": wanted 0, got \"+n[\"under\"]);return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "FA: closing value above the stated peak lifts the peak: closing 5,00,000, peak 3,00,000 -> counted 5,00,000",
+   "eval": "(function(){var r=TB.calc[\"schedule-fa-helper\"]({\"st\": \"ror\", \"cy\": \"2026\", \"k_1\": \"bank\", \"ctry_1\": \"US\", \"nm_1\": \"Chase\", \"pk_1\": 300000, \"cl_1\": 500000});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(typeof n[\"value\"]!==\"number\"||Math.abs(n[\"value\"]-(500000))>1)b.push(\"value\"+\": wanted 500000, got \"+n[\"value\"]);return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "FA: a signing-only account is a row but isn't in the 20 lakh sum. Signing 50,00,000 + bank 1,00,000 -> value 1,00,000, two tables",
+   "eval": "(function(){var r=TB.calc[\"schedule-fa-helper\"]({\"st\": \"ror\", \"cy\": \"2026\", \"k_1\": \"sign\", \"ctry_1\": \"US\", \"nm_1\": \"Parent's account\", \"pk_1\": 5000000, \"k_2\": \"bank\", \"ctry_2\": \"US\", \"nm_2\": \"Chase\", \"pk_2\": 100000, \"cl_2\": 100000});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(typeof n[\"value\"]!==\"number\"||Math.abs(n[\"value\"]-(100000))>1)b.push(\"value\"+\": wanted 100000, got \"+n[\"value\"]);if(typeof n[\"tables\"]!==\"number\"||Math.abs(n[\"tables\"]-(2))>1)b.push(\"tables\"+\": wanted 2, got \"+n[\"tables\"]);if(typeof n[\"rows\"]!==\"number\"||Math.abs(n[\"rows\"]-(2))>1)b.push(\"rows\"+\": wanted 2, got \"+n[\"rows\"]);return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "FA: four kinds, four tables (A1, A2, A3, A4)",
+   "eval": "(function(){var r=TB.calc[\"schedule-fa-helper\"]({\"st\": \"ror\", \"cy\": \"2026\", \"k_1\": \"bank\", \"ctry_1\": \"US\", \"pk_1\": 1000, \"k_2\": \"cust\", \"ctry_2\": \"US\", \"pk_2\": 1000, \"k_3\": \"eq\", \"ctry_3\": \"US\", \"pk_3\": 1000, \"k_4\": \"ins\", \"ctry_4\": \"US\", \"pk_4\": 1000});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(typeof n[\"tables\"]!==\"number\"||Math.abs(n[\"tables\"]-(4))>1)b.push(\"tables\"+\": wanted 4, got \"+n[\"tables\"]);if(typeof n[\"rows\"]!==\"number\"||Math.abs(n[\"rows\"]-(4))>1)b.push(\"rows\"+\": wanted 4, got \"+n[\"rows\"]);if(typeof n[\"value\"]!==\"number\"||Math.abs(n[\"value\"]-(4000))>1)b.push(\"value\"+\": wanted 4000, got \"+n[\"value\"]);return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "FA: an RNOR doesn't fill Schedule FA",
+   "eval": "(function(){var r=TB.calc[\"schedule-fa-helper\"]({\"st\": \"rnor\", \"cy\": \"2026\", \"k_1\": \"bank\", \"ctry_1\": \"US\", \"pk_1\": 1000});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(typeof n[\"must\"]!==\"number\"||Math.abs(n[\"must\"]-(0))>1)b.push(\"must\"+\": wanted 0, got \"+n[\"must\"]);if(st(r.verdict+\" \"+r.sub+\" \"+r.emptySub).indexOf(\"No Schedule FA\")<0)b.push(\"text missing: \"+\"No Schedule FA\");return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "FA: a non-resident doesn't either",
+   "eval": "(function(){var r=TB.calc[\"schedule-fa-helper\"]({\"st\": \"nr\", \"cy\": \"2026\", \"k_1\": \"bank\", \"ctry_1\": \"US\", \"pk_1\": 1000});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(typeof n[\"must\"]!==\"number\"||Math.abs(n[\"must\"]-(0))>1)b.push(\"must\"+\": wanted 0, got \"+n[\"must\"]);return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "FA: nothing entered",
+   "eval": "(function(){var r=TB.calc[\"schedule-fa-helper\"]({\"st\": \"ror\", \"cy\": \"2026\"});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(!!r.empty!==true)b.push(\"empty: wanted true\");return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "FA: sale proceeds and income are added up across rows: income 24,000 + 6,000, proceeds 4,00,000",
+   "eval": "(function(){var r=TB.calc[\"schedule-fa-helper\"]({\"st\": \"ror\", \"cy\": \"2026\", \"k_1\": \"eq\", \"ctry_1\": \"US\", \"pk_1\": 100000, \"inc_1\": 24000, \"k_2\": \"bank\", \"ctry_2\": \"US\", \"pk_2\": 50000, \"inc_2\": 6000, \"sp_1\": 400000});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(typeof n[\"income\"]!==\"number\"||Math.abs(n[\"income\"]-(30000))>1)b.push(\"income\"+\": wanted 30000, got \"+n[\"income\"]);if(typeof n[\"proceeds\"]!==\"number\"||Math.abs(n[\"proceeds\"]-(400000))>1)b.push(\"proceeds\"+\": wanted 400000, got \"+n[\"proceeds\"]);return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "TDS: Ravi sells a flat for 1.5 crore (bought for 60 lakh, long-term). 12.5% x 1.15 surcharge x 1.04 = 14.95%; 1,50,00,000 x 14.95% = 22,42,500; seller gets 1,27,57,500. Gain 90,00,000 x 12.5% = 11,25,000, +10% surcharge = 12,37,500, +4% cess = 12,87,000; saved 22,42,500-12,87,000 = 9,55,500",
+   "eval": "(function(){var r=TB.calc[\"nri-property-tds-calculator\"]({\"term\": \"lt\", \"sreg\": \"new\", \"buyer\": \"ind\", \"price\": 15000000, \"cost\": 6000000});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(typeof n[\"tds\"]!==\"number\"||Math.abs(n[\"tds\"]-(2242500))>1)b.push(\"tds\"+\": wanted 2242500, got \"+n[\"tds\"]);if(typeof n[\"net\"]!==\"number\"||Math.abs(n[\"net\"]-(12757500))>1)b.push(\"net\"+\": wanted 12757500, got \"+n[\"net\"]);if(typeof n[\"rate\"]!==\"number\"||Math.abs(n[\"rate\"]-(0.1495))>1)b.push(\"rate\"+\": wanted 0.1495, got \"+n[\"rate\"]);if(typeof n[\"gain\"]!==\"number\"||Math.abs(n[\"gain\"]-(9000000))>1)b.push(\"gain\"+\": wanted 9000000, got \"+n[\"gain\"]);if(typeof n[\"taxOnGain\"]!==\"number\"||Math.abs(n[\"taxOnGain\"]-(1287000))>1)b.push(\"taxOnGain\"+\": wanted 1287000, got \"+n[\"taxOnGain\"]);if(typeof n[\"certTds\"]!==\"number\"||Math.abs(n[\"certTds\"]-(1287000))>1)b.push(\"certTds\"+\": wanted 1287000, got \"+n[\"certTds\"]);if(typeof n[\"saved\"]!==\"number\"||Math.abs(n[\"saved\"]-(955500))>1)b.push(\"saved\"+\": wanted 955500, got \"+n[\"saved\"]);return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "TDS: 40 lakh, long-term: no surcharge, 12.5% x 1.04 = 13%; 40,00,000 x 13% = 5,20,000",
+   "eval": "(function(){var r=TB.calc[\"nri-property-tds-calculator\"]({\"term\": \"lt\", \"sreg\": \"new\", \"buyer\": \"ind\", \"price\": 4000000});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(typeof n[\"tds\"]!==\"number\"||Math.abs(n[\"tds\"]-(520000))>1)b.push(\"tds\"+\": wanted 520000, got \"+n[\"tds\"]);if(typeof n[\"rate\"]!==\"number\"||Math.abs(n[\"rate\"]-(0.13))>1)b.push(\"rate\"+\": wanted 0.13, got \"+n[\"rate\"]);if(typeof n[\"sur\"]!==\"number\"||Math.abs(n[\"sur\"]-(0))>1)b.push(\"sur\"+\": wanted 0, got \"+n[\"sur\"]);if(typeof n[\"saved\"]!==\"number\"||Math.abs(n[\"saved\"]-(0))>1)b.push(\"saved\"+\": wanted 0, got \"+n[\"saved\"]);return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "TDS: exactly 50 lakh has no surcharge (it applies above 50 lakh): 50,00,000 x 13% = 6,50,000",
+   "eval": "(function(){var r=TB.calc[\"nri-property-tds-calculator\"]({\"term\": \"lt\", \"sreg\": \"new\", \"buyer\": \"ind\", \"price\": 5000000});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(typeof n[\"tds\"]!==\"number\"||Math.abs(n[\"tds\"]-(650000))>1)b.push(\"tds\"+\": wanted 650000, got \"+n[\"tds\"]);if(typeof n[\"sur\"]!==\"number\"||Math.abs(n[\"sur\"]-(0))>1)b.push(\"sur\"+\": wanted 0, got \"+n[\"sur\"]);return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "TDS: 50,00,001 gets 10%: 12.5% x 1.1 x 1.04 = 14.3%; x 50,00,001 = 7,15,000",
+   "eval": "(function(){var r=TB.calc[\"nri-property-tds-calculator\"]({\"term\": \"lt\", \"sreg\": \"new\", \"buyer\": \"ind\", \"price\": 5000001});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(typeof n[\"tds\"]!==\"number\"||Math.abs(n[\"tds\"]-(715000))>1)b.push(\"tds\"+\": wanted 715000, got \"+n[\"tds\"]);if(typeof n[\"sur\"]!==\"number\"||Math.abs(n[\"sur\"]-(0.1))>1)b.push(\"sur\"+\": wanted 0.1, got \"+n[\"sur\"]);return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "TDS: exactly 1 crore is still at 10%: 14.3% x 1,00,00,000 = 14,30,000",
+   "eval": "(function(){var r=TB.calc[\"nri-property-tds-calculator\"]({\"term\": \"lt\", \"sreg\": \"new\", \"buyer\": \"ind\", \"price\": 10000000});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(typeof n[\"tds\"]!==\"number\"||Math.abs(n[\"tds\"]-(1430000))>1)b.push(\"tds\"+\": wanted 1430000, got \"+n[\"tds\"]);if(typeof n[\"sur\"]!==\"number\"||Math.abs(n[\"sur\"]-(0.1))>1)b.push(\"sur\"+\": wanted 0.1, got \"+n[\"sur\"]);return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "TDS: long-term surcharge stops at 15% however big: 3 crore x 12.5% x 1.15 x 1.04 = 14.95% = 44,85,000",
+   "eval": "(function(){var r=TB.calc[\"nri-property-tds-calculator\"]({\"term\": \"lt\", \"sreg\": \"new\", \"buyer\": \"ind\", \"price\": 30000000});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(typeof n[\"tds\"]!==\"number\"||Math.abs(n[\"tds\"]-(4485000))>1)b.push(\"tds\"+\": wanted 4485000, got \"+n[\"tds\"]);if(typeof n[\"sur\"]!==\"number\"||Math.abs(n[\"sur\"]-(0.15))>1)b.push(\"sur\"+\": wanted 0.15, got \"+n[\"sur\"]);return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "TDS: short-term 2.5 crore: 30% x 1.25 x 1.04 = 39% = 97,50,000",
+   "eval": "(function(){var r=TB.calc[\"nri-property-tds-calculator\"]({\"term\": \"st\", \"sreg\": \"new\", \"buyer\": \"ind\", \"price\": 25000000});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(typeof n[\"tds\"]!==\"number\"||Math.abs(n[\"tds\"]-(9750000))>1)b.push(\"tds\"+\": wanted 9750000, got \"+n[\"tds\"]);if(typeof n[\"sur\"]!==\"number\"||Math.abs(n[\"sur\"]-(0.25))>1)b.push(\"sur\"+\": wanted 0.25, got \"+n[\"sur\"]);return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "TDS: short-term 6 crore, seller in the old regime: 30% x 1.37 x 1.04 = 42.744% = 2,56,46,400",
+   "eval": "(function(){var r=TB.calc[\"nri-property-tds-calculator\"]({\"term\": \"st\", \"sreg\": \"old\", \"buyer\": \"ind\", \"price\": 60000000});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(typeof n[\"tds\"]!==\"number\"||Math.abs(n[\"tds\"]-(25646400))>1)b.push(\"tds\"+\": wanted 25646400, got \"+n[\"tds\"]);if(typeof n[\"sur\"]!==\"number\"||Math.abs(n[\"sur\"]-(0.37))>1)b.push(\"sur\"+\": wanted 0.37, got \"+n[\"sur\"]);return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "TDS: short-term 6 crore, seller in the new regime: surcharge stops at 25%: 39% = 2,34,00,000",
+   "eval": "(function(){var r=TB.calc[\"nri-property-tds-calculator\"]({\"term\": \"st\", \"sreg\": \"new\", \"buyer\": \"ind\", \"price\": 60000000});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(typeof n[\"tds\"]!==\"number\"||Math.abs(n[\"tds\"]-(23400000))>1)b.push(\"tds\"+\": wanted 23400000, got \"+n[\"tds\"]);if(typeof n[\"sur\"]!==\"number\"||Math.abs(n[\"sur\"]-(0.25))>1)b.push(\"sur\"+\": wanted 0.25, got \"+n[\"sur\"]);return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "TDS: short-term, 30 lakh, no surcharge: 30% x 1.04 = 31.2% = 9,36,000",
+   "eval": "(function(){var r=TB.calc[\"nri-property-tds-calculator\"]({\"term\": \"st\", \"sreg\": \"new\", \"buyer\": \"ind\", \"price\": 3000000});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(typeof n[\"tds\"]!==\"number\"||Math.abs(n[\"tds\"]-(936000))>1)b.push(\"tds\"+\": wanted 936000, got \"+n[\"tds\"]);return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "TDS: short-term sale at 80 lakh, cost 60 lakh. TDS 30% x 1.1 x 1.04 = 34.32% = 27,45,600. Gain 20,00,000 at slab rates (no rebate for a non-resident): 20,000+40,000+60,000+80,000 = 2,00,000, cess 8,000 = 2,08,000; saved 25,37,600",
+   "eval": "(function(){var r=TB.calc[\"nri-property-tds-calculator\"]({\"term\": \"st\", \"sreg\": \"new\", \"buyer\": \"ind\", \"price\": 8000000, \"cost\": 6000000});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(typeof n[\"tds\"]!==\"number\"||Math.abs(n[\"tds\"]-(2745600))>1)b.push(\"tds\"+\": wanted 2745600, got \"+n[\"tds\"]);if(typeof n[\"gain\"]!==\"number\"||Math.abs(n[\"gain\"]-(2000000))>1)b.push(\"gain\"+\": wanted 2000000, got \"+n[\"gain\"]);if(typeof n[\"taxOnGain\"]!==\"number\"||Math.abs(n[\"taxOnGain\"]-(208000))>1)b.push(\"taxOnGain\"+\": wanted 208000, got \"+n[\"taxOnGain\"]);if(typeof n[\"saved\"]!==\"number\"||Math.abs(n[\"saved\"]-(2537600))>1)b.push(\"saved\"+\": wanted 2537600, got \"+n[\"saved\"]);return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "TDS: a loss means no tax on the gain, so a certificate could ask for nil. Price 1.5 crore, cost 2 crore: gain 0, certificate TDS 0, saved 22,42,500",
+   "eval": "(function(){var r=TB.calc[\"nri-property-tds-calculator\"]({\"term\": \"lt\", \"sreg\": \"new\", \"buyer\": \"ind\", \"price\": 15000000, \"cost\": 20000000});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(typeof n[\"gain\"]!==\"number\"||Math.abs(n[\"gain\"]-(0))>1)b.push(\"gain\"+\": wanted 0, got \"+n[\"gain\"]);if(typeof n[\"certTds\"]!==\"number\"||Math.abs(n[\"certTds\"]-(0))>1)b.push(\"certTds\"+\": wanted 0, got \"+n[\"certTds\"]);if(typeof n[\"saved\"]!==\"number\"||Math.abs(n[\"saved\"]-(2242500))>1)b.push(\"saved\"+\": wanted 2242500, got \"+n[\"saved\"]);return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "TDS: stamp duty value 1.2 crore is over 110% of a 1 crore price, so the seller's gain uses 1.2 crore: 1,20,00,000 - 50,00,000 = 70,00,000; tax 8,75,000 + 10% + 4% = 10,01,000; TDS 14,30,000; saved 4,29,000",
+   "eval": "(function(){var r=TB.calc[\"nri-property-tds-calculator\"]({\"term\": \"lt\", \"sreg\": \"new\", \"buyer\": \"ind\", \"price\": 10000000, \"sdv\": 12000000, \"cost\": 5000000});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(typeof n[\"gain\"]!==\"number\"||Math.abs(n[\"gain\"]-(7000000))>1)b.push(\"gain\"+\": wanted 7000000, got \"+n[\"gain\"]);if(typeof n[\"taxOnGain\"]!==\"number\"||Math.abs(n[\"taxOnGain\"]-(1001000))>1)b.push(\"taxOnGain\"+\": wanted 1001000, got \"+n[\"taxOnGain\"]);if(typeof n[\"saved\"]!==\"number\"||Math.abs(n[\"saved\"]-(429000))>1)b.push(\"saved\"+\": wanted 429000, got \"+n[\"saved\"]);return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "TDS: stamp duty value of exactly 110% (1.1 crore) is not over it, so the price counts: gain 1,00,00,000 - 50,00,000 = 50,00,000",
+   "eval": "(function(){var r=TB.calc[\"nri-property-tds-calculator\"]({\"term\": \"lt\", \"sreg\": \"new\", \"buyer\": \"ind\", \"price\": 10000000, \"sdv\": 11000000, \"cost\": 5000000});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(typeof n[\"gain\"]!==\"number\"||Math.abs(n[\"gain\"]-(5000000))>1)b.push(\"gain\"+\": wanted 5000000, got \"+n[\"gain\"]);return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "TDS: selling costs and reinvestment come off the gain: price 1 crore - cost 40 lakh - costs 2 lakh - reinvested 10 lakh = 48,00,000",
+   "eval": "(function(){var r=TB.calc[\"nri-property-tds-calculator\"]({\"term\": \"lt\", \"sreg\": \"new\", \"buyer\": \"ind\", \"price\": 10000000, \"cost\": 4000000, \"exp\": 200000, \"ex\": 1000000});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(typeof n[\"gain\"]!==\"number\"||Math.abs(n[\"gain\"]-(4800000))>1)b.push(\"gain\"+\": wanted 4800000, got \"+n[\"gain\"]);return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "TDS: no cost given, so no certificate estimate: gain 0, saved 0",
+   "eval": "(function(){var r=TB.calc[\"nri-property-tds-calculator\"]({\"term\": \"lt\", \"sreg\": \"new\", \"buyer\": \"ind\", \"price\": 10000000});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(typeof n[\"gain\"]!==\"number\"||Math.abs(n[\"gain\"]-(0))>1)b.push(\"gain\"+\": wanted 0, got \"+n[\"gain\"]);if(typeof n[\"saved\"]!==\"number\"||Math.abs(n[\"saved\"]-(0))>1)b.push(\"saved\"+\": wanted 0, got \"+n[\"saved\"]);if(typeof n[\"certTds\"]!==\"number\"||Math.abs(n[\"certTds\"]-(0))>1)b.push(\"certTds\"+\": wanted 0, got \"+n[\"certTds\"]);return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "TDS: no price asks for the price",
+   "eval": "(function(){var r=TB.calc[\"nri-property-tds-calculator\"]({\"term\": \"lt\", \"sreg\": \"new\", \"buyer\": \"ind\"});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(!!r.empty!==true)b.push(\"empty: wanted true\");return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "TDS: individual buyer paying 9 Dec 2026 (after 1 Oct 2026): Form 141 by month-end 31 Dec + 30 days = 30 Jan 2027; Form 132 15 days after = 14 Feb 2027",
+   "eval": "(function(){var r=TB.calc[\"nri-property-tds-calculator\"]({\"term\": \"lt\", \"sreg\": \"new\", \"buyer\": \"ind\", \"price\": 10000000, \"pd\": \"2026-12-09\"});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(n[\"deposit\"]!==\"2027-01-30\")b.push(\"deposit\"+\": wanted \"+\"2027-01-30\"+\", got \"+n[\"deposit\"]);if(n[\"cert\"]!==\"2027-02-14\")b.push(\"cert\"+\": wanted \"+\"2027-02-14\"+\", got \"+n[\"cert\"]);if(typeof n[\"simple\"]!==\"number\"||Math.abs(n[\"simple\"]-(1))>1)b.push(\"simple\"+\": wanted 1, got \"+n[\"simple\"]);return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "TDS: company buyer paying 9 Dec 2026: deposit by 7 Jan 2027, Form 144 for Oct-Dec by 31 Jan 2027, Form 131 15 days later = 15 Feb 2027",
+   "eval": "(function(){var r=TB.calc[\"nri-property-tds-calculator\"]({\"term\": \"lt\", \"sreg\": \"new\", \"buyer\": \"co\", \"price\": 10000000, \"pd\": \"2026-12-09\"});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(n[\"deposit\"]!==\"2027-01-07\")b.push(\"deposit\"+\": wanted \"+\"2027-01-07\"+\", got \"+n[\"deposit\"]);if(n[\"stmt\"]!==\"2027-01-31\")b.push(\"stmt\"+\": wanted \"+\"2027-01-31\"+\", got \"+n[\"stmt\"]);if(n[\"cert\"]!==\"2027-02-15\")b.push(\"cert\"+\": wanted \"+\"2027-02-15\"+\", got \"+n[\"cert\"]);if(typeof n[\"simple\"]!==\"number\"||Math.abs(n[\"simple\"]-(0))>1)b.push(\"simple\"+\": wanted 0, got \"+n[\"simple\"]);return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "TDS: individual buyer paying 15 Sep 2026 (before 1 Oct): old route; deposit 7 Oct 2026, Form 144 by 31 Oct 2026, Form 131 by 15 Nov 2026",
+   "eval": "(function(){var r=TB.calc[\"nri-property-tds-calculator\"]({\"term\": \"lt\", \"sreg\": \"new\", \"buyer\": \"ind\", \"price\": 10000000, \"pd\": \"2026-09-15\"});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(n[\"deposit\"]!==\"2026-10-07\")b.push(\"deposit\"+\": wanted \"+\"2026-10-07\"+\", got \"+n[\"deposit\"]);if(n[\"stmt\"]!==\"2026-10-31\")b.push(\"stmt\"+\": wanted \"+\"2026-10-31\"+\", got \"+n[\"stmt\"]);if(n[\"cert\"]!==\"2026-11-15\")b.push(\"cert\"+\": wanted \"+\"2026-11-15\"+\", got \"+n[\"cert\"]);if(typeof n[\"simple\"]!==\"number\"||Math.abs(n[\"simple\"]-(0))>1)b.push(\"simple\"+\": wanted 0, got \"+n[\"simple\"]);return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "TDS: individual paying on 1 Oct 2026 uses the new route: month-end 31 Oct + 30 days = 30 Nov 2026",
+   "eval": "(function(){var r=TB.calc[\"nri-property-tds-calculator\"]({\"term\": \"lt\", \"sreg\": \"new\", \"buyer\": \"ind\", \"price\": 10000000, \"pd\": \"2026-10-01\"});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(typeof n[\"simple\"]!==\"number\"||Math.abs(n[\"simple\"]-(1))>1)b.push(\"simple\"+\": wanted 1, got \"+n[\"simple\"]);if(n[\"deposit\"]!==\"2026-11-30\")b.push(\"deposit\"+\": wanted \"+\"2026-11-30\"+\", got \"+n[\"deposit\"]);if(n[\"cert\"]!==\"2026-12-15\")b.push(\"cert\"+\": wanted \"+\"2026-12-15\"+\", got \"+n[\"cert\"]);return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "TDS: company paying in March 2027: deposit 30 April 2027, Form 144 by 31 May 2027, Form 131 by 15 Jun 2027",
+   "eval": "(function(){var r=TB.calc[\"nri-property-tds-calculator\"]({\"term\": \"lt\", \"sreg\": \"new\", \"buyer\": \"co\", \"price\": 10000000, \"pd\": \"2027-03-10\"});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(n[\"deposit\"]!==\"2027-04-30\")b.push(\"deposit\"+\": wanted \"+\"2027-04-30\"+\", got \"+n[\"deposit\"]);if(n[\"stmt\"]!==\"2027-05-31\")b.push(\"stmt\"+\": wanted \"+\"2027-05-31\"+\", got \"+n[\"stmt\"]);if(n[\"cert\"]!==\"2027-06-15\")b.push(\"cert\"+\": wanted \"+\"2027-06-15\"+\", got \"+n[\"cert\"]);return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "TDS: individual paying in March 2027: 31 Mar + 30 days = 30 Apr 2027; Form 132 by 15 May 2027",
+   "eval": "(function(){var r=TB.calc[\"nri-property-tds-calculator\"]({\"term\": \"lt\", \"sreg\": \"new\", \"buyer\": \"ind\", \"price\": 10000000, \"pd\": \"2027-03-10\"});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(n[\"deposit\"]!==\"2027-04-30\")b.push(\"deposit\"+\": wanted \"+\"2027-04-30\"+\", got \"+n[\"deposit\"]);if(n[\"cert\"]!==\"2027-05-15\")b.push(\"cert\"+\": wanted \"+\"2027-05-15\"+\", got \"+n[\"cert\"]);if(typeof n[\"simple\"]!==\"number\"||Math.abs(n[\"simple\"]-(1))>1)b.push(\"simple\"+\": wanted 1, got \"+n[\"simple\"]);return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "TDS: without a date there are no deadlines",
+   "eval": "(function(){var r=TB.calc[\"nri-property-tds-calculator\"]({\"term\": \"lt\", \"sreg\": \"new\", \"buyer\": \"ind\", \"price\": 10000000});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(typeof n[\"simple\"]!==\"number\"||Math.abs(n[\"simple\"]-(-1))>1)b.push(\"simple\"+\": wanted -1, got \"+n[\"simple\"]);if(n[\"deposit\"]!==\"\")b.push(\"deposit\"+\": wanted \"+\"\"+\", got \"+n[\"deposit\"]);return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "REP: 50 lakh from NRO at Rs 88 = US$56,818.18; limit left 1,000,000 - 56,818.18 = 943,182; over 5 lakh so Part C with a CA's Form 146",
+   "eval": "(function(){var r=TB.calc[\"repatriation-calculator\"]({\"fx\": 88, \"sent\": 0, \"tax\": \"y\", \"nro\": 5000000});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(typeof n[\"wantUsd\"]!==\"number\"||Math.abs(n[\"wantUsd\"]-(56818.18))>1)b.push(\"wantUsd\"+\": wanted 56818.18, got \"+n[\"wantUsd\"]);if(typeof n[\"sendUsd\"]!==\"number\"||Math.abs(n[\"sendUsd\"]-(56818.18))>1)b.push(\"sendUsd\"+\": wanted 56818.18, got \"+n[\"sendUsd\"]);if(typeof n[\"sendInr\"]!==\"number\"||Math.abs(n[\"sendInr\"]-(5000000))>1)b.push(\"sendInr\"+\": wanted 5000000, got \"+n[\"sendInr\"]);if(typeof n[\"overUsd\"]!==\"number\"||Math.abs(n[\"overUsd\"]-(0))>1)b.push(\"overUsd\"+\": wanted 0, got \"+n[\"overUsd\"]);if(typeof n[\"leftAfter\"]!==\"number\"||Math.abs(n[\"leftAfter\"]-(943182))>1)b.push(\"leftAfter\"+\": wanted 943182, got \"+n[\"leftAfter\"]);if(n[\"part\"]!==\"C\")b.push(\"part\"+\": wanted \"+\"C\"+\", got \"+n[\"part\"]);if(typeof n[\"ca\"]!==\"number\"||Math.abs(n[\"ca\"]-(1))>1)b.push(\"ca\"+\": wanted 1, got \"+n[\"ca\"]);return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "REP: 10 crore at Rs 88 = US$1,136,363.64 against 1,000,000: send 1,000,000 (8,80,00,000), over 136,363.64 = 1,20,00,000",
+   "eval": "(function(){var r=TB.calc[\"repatriation-calculator\"]({\"fx\": 88, \"sent\": 0, \"tax\": \"y\", \"nro\": 100000000});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(typeof n[\"sendUsd\"]!==\"number\"||Math.abs(n[\"sendUsd\"]-(1000000))>1)b.push(\"sendUsd\"+\": wanted 1000000, got \"+n[\"sendUsd\"]);if(typeof n[\"sendInr\"]!==\"number\"||Math.abs(n[\"sendInr\"]-(88000000))>1)b.push(\"sendInr\"+\": wanted 88000000, got \"+n[\"sendInr\"]);if(typeof n[\"overUsd\"]!==\"number\"||Math.abs(n[\"overUsd\"]-(136363.64))>1)b.push(\"overUsd\"+\": wanted 136363.64, got \"+n[\"overUsd\"]);if(typeof n[\"overInr\"]!==\"number\"||Math.abs(n[\"overInr\"]-(12000000))>1)b.push(\"overInr\"+\": wanted 12000000, got \"+n[\"overInr\"]);if(typeof n[\"leftAfter\"]!==\"number\"||Math.abs(n[\"leftAfter\"]-(0))>1)b.push(\"leftAfter\"+\": wanted 0, got \"+n[\"leftAfter\"]);return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "REP: US$900,000 already sent, 1 crore at Rs 100 = US$100,000: exactly the 100,000 left, nothing over",
+   "eval": "(function(){var r=TB.calc[\"repatriation-calculator\"]({\"fx\": 100, \"sent\": 900000, \"tax\": \"y\", \"nro\": 10000000});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(typeof n[\"sendUsd\"]!==\"number\"||Math.abs(n[\"sendUsd\"]-(100000))>1)b.push(\"sendUsd\"+\": wanted 100000, got \"+n[\"sendUsd\"]);if(typeof n[\"overUsd\"]!==\"number\"||Math.abs(n[\"overUsd\"]-(0))>1)b.push(\"overUsd\"+\": wanted 0, got \"+n[\"overUsd\"]);if(typeof n[\"leftAfter\"]!==\"number\"||Math.abs(n[\"leftAfter\"]-(0))>1)b.push(\"leftAfter\"+\": wanted 0, got \"+n[\"leftAfter\"]);if(typeof n[\"left\"]!==\"number\"||Math.abs(n[\"left\"]-(100000))>1)b.push(\"left\"+\": wanted 100000, got \"+n[\"left\"]);return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "REP: US$1,000,000 already sent: nothing more this year. 10 lakh at Rs 90 = US$11,111.11 all over",
+   "eval": "(function(){var r=TB.calc[\"repatriation-calculator\"]({\"fx\": 90, \"sent\": 1000000, \"tax\": \"y\", \"nro\": 1000000});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(typeof n[\"sendUsd\"]!==\"number\"||Math.abs(n[\"sendUsd\"]-(0))>1)b.push(\"sendUsd\"+\": wanted 0, got \"+n[\"sendUsd\"]);if(typeof n[\"overUsd\"]!==\"number\"||Math.abs(n[\"overUsd\"]-(11111.11))>1)b.push(\"overUsd\"+\": wanted 11111.11, got \"+n[\"overUsd\"]);if(typeof n[\"left\"]!==\"number\"||Math.abs(n[\"left\"]-(0))>1)b.push(\"left\"+\": wanted 0, got \"+n[\"left\"]);if(st(r.verdict+\" \"+r.sub+\" \"+r.emptySub).indexOf(\"used the US$1 million\")<0)b.push(\"text missing: \"+\"used the US$1 million\");return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "REP: 4,00,000 with nothing sent earlier is under 5 lakh: Part A, no Form 146",
+   "eval": "(function(){var r=TB.calc[\"repatriation-calculator\"]({\"fx\": 80, \"sent\": 0, \"tax\": \"y\", \"nro\": 400000});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(n[\"part\"]!==\"A\")b.push(\"part\"+\": wanted \"+\"A\"+\", got \"+n[\"part\"]);if(typeof n[\"ca\"]!==\"number\"||Math.abs(n[\"ca\"]-(0))>1)b.push(\"ca\"+\": wanted 0, got \"+n[\"ca\"]);if(typeof n[\"agg\"]!==\"number\"||Math.abs(n[\"agg\"]-(400000))>1)b.push(\"agg\"+\": wanted 400000, got \"+n[\"agg\"]);return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "REP: exactly 5,00,000 is within the Part A line (does not exceed 5 lakh)",
+   "eval": "(function(){var r=TB.calc[\"repatriation-calculator\"]({\"fx\": 80, \"sent\": 0, \"tax\": \"y\", \"nro\": 500000});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(n[\"part\"]!==\"A\")b.push(\"part\"+\": wanted \"+\"A\"+\", got \"+n[\"part\"]);if(typeof n[\"ca\"]!==\"number\"||Math.abs(n[\"ca\"]-(0))>1)b.push(\"ca\"+\": wanted 0, got \"+n[\"ca\"]);return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "REP: 5,00,001 tips into Part C",
+   "eval": "(function(){var r=TB.calc[\"repatriation-calculator\"]({\"fx\": 80, \"sent\": 0, \"tax\": \"y\", \"nro\": 500001});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(n[\"part\"]!==\"C\")b.push(\"part\"+\": wanted \"+\"C\"+\", got \"+n[\"part\"]);if(typeof n[\"ca\"]!==\"number\"||Math.abs(n[\"ca\"]-(1))>1)b.push(\"ca\"+\": wanted 1, got \"+n[\"ca\"]);return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "REP: payments already made count: US$2,000 x 80 = 1,60,000 sent + 4,00,000 now = 5,60,000 over 5 lakh -> Part C",
+   "eval": "(function(){var r=TB.calc[\"repatriation-calculator\"]({\"fx\": 80, \"sent\": 2000, \"tax\": \"y\", \"nro\": 400000});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(n[\"part\"]!==\"C\")b.push(\"part\"+\": wanted \"+\"C\"+\", got \"+n[\"part\"]);if(typeof n[\"ca\"]!==\"number\"||Math.abs(n[\"ca\"]-(1))>1)b.push(\"ca\"+\": wanted 1, got \"+n[\"ca\"]);if(typeof n[\"agg\"]!==\"number\"||Math.abs(n[\"agg\"]-(560000))>1)b.push(\"agg\"+\": wanted 560000, got \"+n[\"agg\"]);return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "REP: an inheritance is not taxable: Part D, no Form 146",
+   "eval": "(function(){var r=TB.calc[\"repatriation-calculator\"]({\"fx\": 88, \"sent\": 0, \"tax\": \"y\", \"nro\": 2000000, \"inh\": true});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(n[\"part\"]!==\"D\")b.push(\"part\"+\": wanted \"+\"D\"+\", got \"+n[\"part\"]);if(typeof n[\"ca\"]!==\"number\"||Math.abs(n[\"ca\"]-(0))>1)b.push(\"ca\"+\": wanted 0, got \"+n[\"ca\"]);return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "REP: NRE only has no limit: 50 lakh from NRE, nothing from NRO",
+   "eval": "(function(){var r=TB.calc[\"repatriation-calculator\"]({\"fx\": 88, \"sent\": 0, \"tax\": \"y\", \"nro\": 0, \"nre\": 5000000});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(typeof n[\"nre\"]!==\"number\"||Math.abs(n[\"nre\"]-(5000000))>1)b.push(\"nre\"+\": wanted 5000000, got \"+n[\"nre\"]);if(n[\"part\"]!==\"\")b.push(\"part\"+\": wanted \"+\"\"+\", got \"+n[\"part\"]);if(st(r.verdict+\" \"+r.sub+\" \"+r.emptySub).indexOf(\"No limit\")<0)b.push(\"text missing: \"+\"No limit\");return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "REP: NRO amount without an exchange rate asks for the rate",
+   "eval": "(function(){var r=TB.calc[\"repatriation-calculator\"]({\"nro\": 500000, \"fx\": 0, \"sent\": 0});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(!!r.empty!==true)b.push(\"empty: wanted true\");if(st(r.verdict+\" \"+r.sub+\" \"+r.emptySub).indexOf(\"one US dollar\")<0)b.push(\"text missing: \"+\"one US dollar\");return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "REP: nothing entered",
+   "eval": "(function(){var r=TB.calc[\"repatriation-calculator\"]({});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(!!r.empty!==true)b.push(\"empty: wanted true\");return b.length?b.join(\"; \"):true;})()"
+  }
+ ]
+}

@@ -11,9 +11,9 @@ B = [
         topic="nri", kind="Exemption", by="Y", regime="both",
         upto=0, basis="", rate=0.312,
         dl="", who=["nri"],
-        old="10(4)(ii), 10(15)(iv)(fa)", new="", src="itd",
+        old="10(4)(ii), 10(15)(iv)(fa)", new="11, Sch. IV", src="itd",
         steps=[
-            ("Check you're an NRI", "For tax, you're usually non-resident if you spent under 182 days in India in the year; visitors with Indian income over ₹15 lakh face a tighter 120-day test. For the account, your bank follows FEMA."),
+            ("Check you're an NRI", "For tax, you're usually non-resident if you spent under 182 days in India in the year; citizens and people of Indian origin visiting India, with Indian income over ₹15 lakh, face a tighter 120-day test. For the account, your bank follows FEMA."),
             ("Keep foreign earnings in NRE or FCNR", "Money earned abroad can go into an NRE account in rupees or an FCNR deposit in foreign currency; both can be taken back out freely."),
             ("Keep Indian income in NRO", "Rent, dividends and other Indian income go to an NRO account, where interest is taxed."),
             ("Tell the bank when you move back", "NRE accounts must become resident accounts, and their interest is taxable from then."),
@@ -26,6 +26,10 @@ B = [
             "Once you're back for good, NRE interest is taxable; FCNR deposits stay tax-free to maturity while you're RNOR.",
             "This is Indian tax only; the country you live in may tax the interest.",
         ],
+        refs=[
+            ("Income-tax Act, 2025: section 6 (residence) and Schedule IV, serials 1 and 14", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
+        ],
+        checked="2026-12-09",
     ),
     dict(
         slug="rnor-status-on-return",
@@ -35,7 +39,7 @@ B = [
         topic="nri", kind="Exemption", by="C", regime="both",
         upto=0, basis="", rate=0.312,
         dl="", who=["nri"],
-        old="6(6)", new="", src="itd",
+        old="6(6)", new="6(13)", src="itd",
         steps=[
             ("Check the two tests", "You're RNOR if you were non-resident in 9 of the 10 previous years, or spent 729 days or less in India in the 7 previous years."),
             ("Time foreign sales and income", "Foreign interest, dividends, rent and gains aren't taxed in India while you're RNOR, so these years are often the time to sell foreign assets you mean to sell."),
@@ -46,7 +50,12 @@ B = [
         watch=[
             "Income from a business controlled in India, or a profession set up here, is taxed even while you're RNOR.",
             "Status is worked out afresh each year, so recheck it before you plan a sale.",
+            "A citizen with Indian income over ₹15 lakh who owes tax in no other country is treated as resident but not ordinarily resident.",
         ],
+        refs=[
+            ("Income-tax Act, 2025: section 6, residence (sub-sections 6 to 14)", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
+        ],
+        checked="2026-12-09",
     ),
     dict(
         slug="dtaa-relief-and-foreign-tax-credit",
@@ -56,11 +65,11 @@ B = [
         topic="nri", kind="Rebate", by="C", regime="both",
         upto=0, basis="", rate=0.312,
         dl="itr", who=["nri", "inv"],
-        old="90, 91", new="", src="efile",
+        old="90, 91", new="159, 160, Rules 75, 76", src="efile",
         steps=[
-            ("NRIs: get a tax residency certificate", "To claim a treaty rate you need a certificate from the country you live in, plus the declaration long known as Form 10F, filed online."),
+            ("NRIs: get a tax residency certificate", "To claim a treaty rate you need a residency certificate from the country you live in, plus Form 41, the declaration long known as Form 10F."),
             ("Give them to whoever pays you", "Your bank or the company paying you can then deduct TDS at the treaty rate, often 10% to 15% on interest and dividends, instead of the full rate."),
-            ("Residents: claim credit for foreign tax", "File the foreign tax credit form (Form 67 under the old rules) on the e-filing portal before or with your return, with proof of the tax paid abroad."),
+            ("Residents: claim credit for foreign tax", "File Form 44 (Form 67 under the old rules) with proof of the tax paid abroad, within twelve months of the end of the tax year in which the income is taxed in India. Your return must be filed on time."),
             ("Report foreign income and assets", "Show the foreign income in your return and, if you're ordinarily resident, list foreign assets in Schedule FA."),
         ],
         need=[
@@ -69,8 +78,13 @@ B = [
         ],
         watch=[
             "The credit can't exceed the Indian tax on the same income, and foreign tax you're disputing isn't credited until the dispute is settled.",
-            "Leave out the credit form and the credit can be refused.",
+            "Leave out Form 44 and the credit can be refused. A chartered accountant must verify it if the foreign tax is ₹1,00,000 or more.",
         ],
+        refs=[
+            ("Income-tax Act, 2025: sections 159 and 160", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
+            ("Income-tax Rules, 2026: rules 75 and 76 (Forms 41 to 45)", "https://www.incometaxindia.gov.in/documents/d/guest/en-notified-it-rules-2026-20-03-2026-pdf"),
+        ],
+        checked="2026-12-09",
     ),
     dict(
         slug="lower-tds-when-an-nri-sells-property",
@@ -80,10 +94,10 @@ B = [
         topic="nri", kind="Timing", by="C", regime="both",
         upto=0, basis="", rate=0.13,
         dl="event", who=["nri", "home"],
-        old="195, 197", new="", src="efile",
+        old="195, 197", new="393(2), 395, Rule 213", src="efile",
         steps=[
             ("Work out the gain first", "With a CA, work out your capital gain and any exemption you'll claim, such as a new house under section 54 or 54EC bonds."),
-            ("Apply before the sale", "Apply online on TRACES for a lower or nil deduction certificate (the old Form 13), with the sale agreement and proof of your cost."),
+            ("Apply before the sale", "Apply online in Form 128 (the old Form 13) for a lower or nil deduction certificate, with the sale agreement and proof of your cost."),
             ("Give it to the buyer", "The buyer then deducts only at the certified rate and deposits it against your PAN."),
             ("File your return", "Report the sale, claim any exemption, and get back any extra TDS as a refund."),
         ],
@@ -96,6 +110,12 @@ B = [
             "Without one, the buyer deducts on the full price and you wait for a refund until your return is processed.",
             "Sending the money abroad needs a CA's certificate and is capped at 1 million US dollars a year from an NRO account.",
         ],
+        refs=[
+            ("Income-tax Act, 2025: sections 393 and 395", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
+            ("Finance Act, 2026: section 86 (amends section 395)", "https://egazette.gov.in/WriteReadData/2026/271439.pdf"),
+            ("Income-tax Rules, 2026: rule 213 (Form 128)", "https://www.incometaxindia.gov.in/documents/d/guest/en-notified-it-rules-2026-20-03-2026-pdf"),
+        ],
+        checked="2026-12-09",
     ),
     dict(
         slug="foreign-retirement-accounts-89a",
@@ -105,18 +125,23 @@ B = [
         topic="nri", kind="Tax later", by="C", regime="both",
         upto=0, basis="", rate=0.312,
         dl="itr", who=["nri"],
-        old="89A", new="", src="efile",
+        old="89A", new="158, Rule 74", src="efile",
         steps=[
             ("Check you qualify", "You opened the account while non-resident in India and resident in the US, UK or Canada, and you're now resident in India."),
-            ("Opt in by the due date", "File the election (the old Form 10-EE) on the e-filing portal before your return's due date, for the first year you need it."),
+            ("Opt in by the due date", "File Form 40 (the old Form 10-EE) on or before your return's due date, for the first year you need it. It covers all your accounts of this kind."),
             ("Pay when you withdraw", "The account's income is then taxed in India in the year you take it out, in step with the foreign country, so foreign tax credit can line up."),
         ],
         need=["Statements for the foreign retirement account"],
         watch=[
             "Once chosen, it applies to every later year and can't be withdrawn.",
-            "If you become non-resident again, the untaxed income is taxed in that year.",
-            "Only the US, UK and Canada have been notified.",
+            "If you become non-resident again, the choice is treated as never made, and the income so far is taxed in the year before.",
+            "Only the US, UK and Canada have been notified so far.",
         ],
+        refs=[
+            ("Income-tax Act, 2025: section 158", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
+            ("Income-tax Rules, 2026: rule 74 (Form 40)", "https://www.incometaxindia.gov.in/documents/d/guest/en-notified-it-rules-2026-20-03-2026-pdf"),
+        ],
+        checked="2026-12-09",
     ),
     dict(
         slug="tcs-on-foreign-remittances",
@@ -126,11 +151,11 @@ B = [
         topic="nri", kind="Timing", by="Y", regime="both",
         upto=0, basis="", rate=None,
         dl="", who=["parent", "student", "inv"],
-        old="206C(1G)", new="", src="itd",
+        old="206C(1G)", new="394", src="itd",
         newflag=True,
-        changed="Education and medical TCS cut to 2% above ₹10 lakh, from 5%; overseas tour packages a flat 2%.",
+        changed="Education and medical TCS cut to 2% above ₹10 lakh, from 5%; overseas tour packages a flat 2% (was 5%, then 20% above ₹10 lakh).",
         steps=[
-            ("Know the rates", "Education and medical: 2% above ₹10 lakh a year. Overseas tour packages: 2% from the first rupee. Other remittances, such as investing or gifts abroad: 20% above ₹10 lakh."),
+            ("Know the rates", "Education and medical: 2% above ₹10 lakh a year. Overseas tour packages: 2% from the first rupee. Other remittances, such as investing or gifts abroad: 20% above ₹10 lakh. A loan from a bank for education: no TCS."),
             ("Check it's in your tax record", "The bank or tour operator reports the TCS against your PAN; check it shows in Form 26AS and your AIS."),
             ("Get it counted", "Salaried? Declare it to your employer so it reduces the TDS on your salary. Otherwise claim it in your return."),
         ],
@@ -142,6 +167,11 @@ B = [
             "The ₹10 lakh threshold is per person per year, across all banks.",
             "If you have no tax to pay, TCS comes back only as a refund after you file.",
         ],
+        refs=[
+            ("Income-tax Act, 2025: section 394, tax collected at source", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
+            ("Finance Act, 2026: section 85 (new TCS rates)", "https://egazette.gov.in/WriteReadData/2026/271439.pdf"),
+        ],
+        checked="2026-12-09",
     ),
     # ------------------------------------------------------------------ senior
     dict(
@@ -163,6 +193,11 @@ B = [
             "Only residents get the higher limit; a non-resident senior starts at ₹2.5 lakh.",
             "The new regime has no age-based limit.",
         ],
+        refs=[
+            ("Finance Act, 2026: section 3 and First Schedule, Part I-B (rates for age 60 and 80)", "https://egazette.gov.in/WriteReadData/2026/271439.pdf"),
+            ("Income-tax Act, 2025: section 2(100), senior citizen", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
+        ],
+        checked="2026-12-09",
     ),
     dict(
         slug="no-return-at-75-with-pension-and-interest",
@@ -172,10 +207,10 @@ B = [
         topic="senior", kind="Rebate", by="Y", regime="both",
         upto=0, basis="", rate=None,
         dl="", who=["senior"],
-        old="194P", new="", src="itd",
+        old="194P", new="393(1), 402(39), 263(8)", src="itd",
         steps=[
             ("Check you qualify", "You're a resident aged 75 or more, your income is only pension and interest, and the interest comes from the same bank that pays your pension."),
-            ("Give the bank the declaration", "Fill in the declaration (Form 12BBA under the old rules) with any deductions you claim, such as 80C, 80D or 80TTB."),
+            ("Give the bank the declaration", "Fill in the declaration in Form 125 (Form 12BBA under the old rules) with any deductions you claim, such as 80C, 80D or 80TTB."),
             ("Let the bank deduct the tax", "The bank works out your tax after deductions and rebate and deducts it as TDS; you then don't need to file a return."),
         ],
         need=["Pension and interest statements from the bank"],
@@ -183,6 +218,11 @@ B = [
             "Any other income, such as rent, capital gains or interest from another bank, and you file as usual.",
             "To claim a refund you would still need to file a return.",
         ],
+        refs=[
+            ("Income-tax Act, 2025: sections 393(1) serial 8(iii), 402(39) and 263(8)", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
+            ("Income-tax Rules, 2026: rule 208 (Form 125)", "https://www.incometaxindia.gov.in/documents/d/guest/en-notified-it-rules-2026-20-03-2026-pdf"),
+        ],
+        checked="2026-12-09",
     ),
     dict(
         slug="no-advance-tax-for-seniors",
@@ -192,7 +232,7 @@ B = [
         topic="senior", kind="No penalty", by="Y", regime="both",
         upto=0, basis="", rate=None,
         dl="itr", who=["senior"],
-        old="207(2)", new="", src="itd",
+        old="207(2)", new="403(3)", src="itd",
         steps=[
             ("Check you're covered", "You're resident, 60 or older at any time in the year, and have no income from a business or profession."),
             ("Skip the instalments", "Ignore the June, September, December and March dates; no interest runs for missing them."),
@@ -203,6 +243,10 @@ B = [
             "Any business or professional income, however small, and the exemption is lost.",
             "Interest for filing late still applies to tax left unpaid after the due date.",
         ],
+        refs=[
+            ("Income-tax Act, 2025: section 403(3), advance tax", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
+        ],
+        checked="2026-12-09",
     ),
     dict(
         slug="tds-on-interest-for-seniors-above-1-lakh",
@@ -212,17 +256,22 @@ B = [
         topic="senior", kind="Timing", by="Y", regime="both",
         upto=0, basis="", rate=None,
         dl="", who=["senior"],
-        old="194A", new="", src="itd",
+        old="194A", new="393(1), 393(6)", src="itd",
         steps=[
             ("Know the limit", "TDS starts only when one bank's interest to you passes ₹1 lakh in the year; below 60 the limit is ₹50,000."),
-            ("Use Form 15H if your tax is nil", "If your tax for the year will be nil, a 15H declaration to each bank stops TDS even above ₹1 lakh."),
+            ("Use Form 15H if your tax is nil", "If your tax for the year will be nil, a 15H declaration (Form 121 under the 2026 rules) to each bank stops TDS even above ₹1 lakh."),
             ("Still report the interest", "Interest is taxable whether or not TDS is cut; show all of it in your return, and in the old regime claim 80TTB on up to ₹50,000."),
         ],
         need=["Interest certificates from each bank"],
         watch=[
             "No TDS doesn't mean no tax; the interest is still part of your income.",
-            "A 15H given when your tax isn't nil can bring interest and a penalty.",
+            "A 15H given when your tax isn't nil can bring a penalty.",
         ],
+        refs=[
+            ("Income-tax Act, 2025: section 393(1), serial 5(ii)", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
+            ("Income-tax Rules, 2026: rule 210 (Form 121)", "https://www.incometaxindia.gov.in/documents/d/guest/en-notified-it-rules-2026-20-03-2026-pdf"),
+        ],
+        checked="2026-12-09",
     ),
     # ------------------------------------------------------------------ special
     dict(
@@ -233,9 +282,9 @@ B = [
         topic="special", kind="Exemption", by="Y", regime="both",
         upto=0, basis="", rate=0.312,
         dl="", who=["farmer"],
-        old="10(1)", new="", src="itd",
+        old="10(1)", new="2(5), 11, Sch. II", src="itd",
         steps=[
-            ("Check it's agricultural income", "Rent or revenue from land in India used for farming, income from growing crops and making them fit for market, and income from farm buildings."),
+            ("Check it's agricultural income", "Rent or revenue from land in India used for farming, income from growing crops and making them fit for market, income from farm buildings and income from saplings grown in a nursery."),
             ("Keep land and sale records", "Land records in your name or a lease, and mandi or buyer receipts for what you sold."),
             ("Report it in your return", "Up to ₹5,000 can go in ITR-1; above that, use ITR-2 or ITR-3. Above ₹5 lakh the return asks for details of the land."),
             ("Expect partial integration", "If your other income is above the basic exemption, farm income is added in to set your rate and then taken out, so it raises the rate without being taxed itself."),
@@ -248,6 +297,11 @@ B = [
             "Dairy, poultry, interest on farm loans and processing beyond making crops fit for market aren't agricultural income.",
             "Claims that don't match your land are checked, and unexplained money is taxed at 60% plus surcharge and cess.",
         ],
+        refs=[
+            ("Income-tax Act, 2025: section 2(5) and Schedule II, serial 1", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
+            ("Finance Act, 2026: section 3(2), agricultural income and the rate", "https://egazette.gov.in/WriteReadData/2026/271439.pdf"),
+        ],
+        checked="2026-12-09",
     ),
     dict(
         slug="sikkim-income-exemption",
@@ -257,7 +311,7 @@ B = [
         topic="special", kind="Exemption", by="Y", regime="both",
         upto=0, basis="", rate=0.312,
         dl="", who=["salaried", "govt", "biz"],
-        old="10(26AAA)", new="", src="itd",
+        old="10(26AAA)", new="11, Sch. III", src="itd",
         steps=[
             ("Check you're covered", "Your name, or your father's, husband's, paternal grandfather's or brother's, is in the Register of Sikkim Subjects, or you were domiciled in Sikkim on or before 26 April 1975."),
             ("Keep your certificate", "Keep your Sikkim Subject certificate or certificate of identification with your records."),
@@ -266,8 +320,12 @@ B = [
         need=["Sikkim Subject certificate or certificate of identification"],
         watch=[
             "Income from a source outside Sikkim, such as pay for work done elsewhere, is taxed normally.",
-            "A Sikkimese woman who marries a non-Sikkimese man no longer loses the exemption, after a 2023 Supreme Court ruling and the law change that followed.",
+            "A Sikkimese woman who marries a non-Sikkimese man keeps the exemption: the Supreme Court struck down the old bar in 2023 and the 2025 Act has none.",
         ],
+        refs=[
+            ("Income-tax Act, 2025: Schedule III, serial 20 and Note 4", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
+        ],
+        checked="2026-12-09",
     ),
     dict(
         slug="scheduled-tribe-exemption",
@@ -277,7 +335,7 @@ B = [
         topic="special", kind="Exemption", by="Y", regime="both",
         upto=0, basis="", rate=0.312,
         dl="", who=["salaried", "govt", "biz"],
-        old="10(26)", new="", src="itd",
+        old="10(26)", new="11, Sch. III", src="itd",
         steps=[
             ("Check both conditions", "You're a member of a Scheduled Tribe, and you live in one of the listed states or areas."),
             ("Keep your papers", "A Scheduled Tribe certificate from the competent authority, and proof of where you live."),
@@ -291,6 +349,10 @@ B = [
             "In Assam and Meghalaya only the specified tribal areas count, not the whole state.",
             "Salary or business income earned outside these areas is taxed normally.",
         ],
+        refs=[
+            ("Income-tax Act, 2025: Schedule III, serial 19", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
+        ],
+        checked="2026-12-09",
     ),
     dict(
         slug="agniveer-corpus-fund",
@@ -300,38 +362,49 @@ B = [
         topic="special", kind="Deduction", by="E", regime="both",
         upto=0, basis="", rate=0.312,
         dl="", who=["armed"],
-        old="80CCH", new="125", src="itd",
+        old="80CCH", new="125, 11, Sch. II", src="itd",
         steps=[
             ("Your share comes from your pay", "30% of your monthly package goes into the Agniveer Corpus Fund; it comes off your income in the old regime."),
             ("The government matches it", "An equal amount is added. It counts as your salary and then comes off it in full, in either regime."),
             ("Check Form 130", "Your pay slips and Form 130 should show both amounts; claim the deductions in your return."),
-            ("The payout is tax-free", "The Seva Nidhi package at the end of four years, about ₹10 lakh plus interest, is exempt under section 10(12C)."),
+            ("The payout is tax-free", "The Seva Nidhi package at the end of four years, about ₹10 lakh plus interest, is exempt under section 10(12C), now Schedule II, serial 7."),
         ],
         need=["Pay slips and Form 130 from your unit"],
         watch=[
             "In the new regime only the government's share comes off, not your own contribution.",
             "Your income may already be under the rebate limit, so check before buying other tax-saving products.",
         ],
+        refs=[
+            ("Income-tax Act, 2025: section 125 and Schedule II, serial 7", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
+        ],
+        checked="2026-12-09",
     ),
     dict(
         slug="gallantry-and-disability-pensions",
         name="Gallantry award and disability pensions",
         short="Gallantry and disability pensions",
-        line="Pensions and family pensions for gallantry awards such as the Param Vir Chakra, Maha Vir Chakra and Vir Chakra are tax-free, as is the disability pension of armed forces personnel invalided out because of their service.",
+        line="Pensions and family pensions for gallantry awards such as the Param Vir Chakra, Maha Vir Chakra and Vir Chakra are tax-free. So is the disability pension of armed forces and paramilitary personnel invalided out because of their service, now in the Act itself.",
         topic="special", kind="Exemption", by="Y", regime="both",
         upto=0, basis="", rate=0.312,
         dl="", who=["armed", "disability", "govt"],
-        old="10(18), CBDT circulars", new="", src="itd",
+        old="10(18), CBDT circulars", new="11, Sch. III", src="itd",
         steps=[
             ("Gallantry awards", "Pension or family pension for the Param Vir Chakra, Maha Vir Chakra, Vir Chakra and other gallantry awards the government has notified is fully exempt."),
-            ("Disability pension", "Disability pension, both its disability and service elements, paid to armed forces personnel invalided out for a disability caused or made worse by service is exempt under CBDT circulars."),
-            ("Tell the pension office", "Make sure the bank or office paying your pension doesn't deduct TDS on the exempt amount, and show it as exempt in your return."),
+            ("Disability pension", "Disability pension, both its disability and service elements, paid to armed forces or paramilitary personnel invalided out for a disability caused or made worse by service is exempt. From 2026-27 the Act says so itself (Schedule III, serial 38A)."),
+            ("Tell the pension office", "Make sure the bank or office paying your pension doesn't deduct TDS on the exempt amount, and show it as exempt in your return. Family pension when a member of the armed forces dies in operational duties is also exempt, on prescribed conditions."),
         ],
         need=["Pension payment order showing the award or the disability element"],
         watch=[
-            "Personnel who retired in the normal way and later got a disability pension may not get the exemption; this has been argued in the courts.",
+            "The disability exemption is for personnel invalided out of service. It does not cover those who retired on superannuation or otherwise.",
             "The gallantry exemption is for awardees who served the central or a state government, and their families.",
         ],
+        newflag=True,
+        changed="Disability pension for armed forces and paramilitary personnel invalided out is now exempt under the Act itself (Schedule III, serial 38A), not only by circulars.",
+        refs=[
+            ("Income-tax Act, 2025: Schedule III, serials 14, 15 and 16", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
+            ("Finance Act, 2026: section 123 (adds serial 38A to Schedule III)", "https://egazette.gov.in/WriteReadData/2026/271439.pdf"),
+        ],
+        checked="2026-12-09",
     ),
     dict(
         slug="mact-interest",
@@ -341,7 +414,7 @@ B = [
         topic="special", kind="Exemption", by="Y", regime="both",
         upto=0, basis="", rate=0.312,
         dl="", who=["disability"],
-        old="56(2)(viii), 194A", new="", src="itd",
+        old="56(2)(viii), 194A", new="11, Sch. III, 393(4)", src="itd",
         newflag=True,
         changed="Tax-free from 2026-27 for individuals, with no TDS; until now the interest was taxed.",
         steps=[
@@ -354,6 +427,11 @@ B = [
             "Interest received before 2026-27 follows the old rules, under which it was taxed.",
             "Only individuals qualify, not companies or other bodies.",
         ],
+        refs=[
+            ("Finance Act, 2026: sections 84 and 123 (Schedule III serial 38B; TDS)", "https://egazette.gov.in/WriteReadData/2026/271439.pdf"),
+            ("Budget 2026-27: Memorandum explaining the Finance Bill", "https://www.indiabudget.gov.in/doc/memo.pdf"),
+        ],
+        checked="2026-12-09",
     ),
     dict(
         slug="electric-vehicle-loan-interest-80eeb",
@@ -363,7 +441,7 @@ B = [
         topic="special", kind="Deduction", by="Y", regime="old",
         upto=46800, basis="on ₹1.5 lakh of interest", rate=0.312,
         dl="", who=["salaried", "biz"],
-        old="80EEB", new="", src="itd",
+        old="80EEB", new="132", src="itd",
         steps=[
             ("Check the sanction date", "The loan must have been sanctioned by a bank or NBFC between 1 April 2019 and 31 March 2023."),
             ("Get an interest certificate", "Ask your lender for the year's interest certificate."),
@@ -375,6 +453,10 @@ B = [
             "If the vehicle is used in your business, claim the interest as a business expense instead, not both.",
             "Old regime only.",
         ],
+        refs=[
+            ("Income-tax Act, 2025: section 132", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
+        ],
+        checked="2026-12-09",
     ),
     dict(
         slug="disaster-compensation",
@@ -384,7 +466,7 @@ B = [
         topic="special", kind="Exemption", by="Y", regime="both",
         upto=0, basis="", rate=0.312,
         dl="", who=["farmer", "home"],
-        old="10(10BC)", new="", src="itd",
+        old="10(10BC)", new="11, Sch. III", src="itd",
         steps=[
             ("Keep the order", "Keep the order or letter showing the compensation was paid by a government or local authority because of the disaster."),
             ("Show it as exempt", "Report it as exempt income in your return."),
@@ -395,6 +477,10 @@ B = [
             "Insurance payouts are a separate matter and aren't covered by this exemption.",
             "Compensation from a private party, such as a company blamed for the disaster, isn't covered.",
         ],
+        refs=[
+            ("Income-tax Act, 2025: Schedule III, serial 3 and Note 1", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
+        ],
+        checked="2026-12-09",
     ),
     dict(
         slug="scholarships",
@@ -404,7 +490,7 @@ B = [
         topic="special", kind="Exemption", by="Y", regime="both",
         upto=0, basis="", rate=0.312,
         dl="", who=["student"],
-        old="10(16)", new="", src="itd",
+        old="10(16)", new="11, Sch. II", src="itd",
         steps=[
             ("Check it's a scholarship", "It must be granted to meet the cost of education, not paid for work you do."),
             ("Keep the award letter", "Keep the letter that sets out what the scholarship is for."),
@@ -412,6 +498,10 @@ B = [
         ],
         need=["The scholarship award letter"],
         watch=["A stipend for work, such as an internship or a job, is taxable."],
+        refs=[
+            ("Income-tax Act, 2025: Schedule II, serial 9", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
+        ],
+        checked="2026-12-09",
     ),
     # ------------------------------------------------------------------ ended
     dict(
@@ -422,7 +512,7 @@ B = [
         topic="invest", kind="Lower rate", by="Y", regime="both",
         upto=0, basis="", rate=0.312,
         dl="", who=["inv"],
-        old="50AA, 112", new="", src="itd",
+        old="50AA, 112", new="76, 197", src="itd",
         status="ended",
         steps=[
             ("What ended", "Long-term gains on debt funds used to be taxed at 20% after indexation, which often wiped out most of the gain."),
@@ -432,6 +522,10 @@ B = [
         ],
         need=["Purchase dates of your debt fund units"],
         watch=["A switch from one scheme to another counts as a sale and restarts the holding period."],
+        refs=[
+            ("Income-tax Act, 2025: section 76 (Specified Mutual Fund) and section 197", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
+        ],
+        checked="2026-12-09",
     ),
     dict(
         slug="indexation-on-property-bought-from-july-2024",
@@ -441,15 +535,19 @@ B = [
         topic="sell", kind="Lower rate", by="Y", regime="both",
         upto=0, basis="", rate=0.13,
         dl="", who=["home", "landlord", "inv"],
-        old="48, 112", new="", src="itd",
+        old="48, 112", new="72, 197(3)", src="itd",
         status="ended",
         steps=[
             ("What ended", "Long-term gains on property used to be taxed at 20% on a cost raised for inflation."),
-            ("Bought before 23 July 2024", "Residents can still pay the lower of 12.5% without indexation and 20% with it."),
+            ("Bought before 23 July 2024", "Resident individuals and HUFs can still pay the lower of 12.5% without indexation and 20% with it."),
             ("Bought from 23 July 2024", "Only 12.5% without indexation. Reinvesting in a house under section 54, or in 54EC bonds, still saves the tax."),
         ],
         need=["The purchase deed, with its date"],
         watch=["NRIs pay 12.5% without indexation whenever they bought."],
+        refs=[
+            ("Income-tax Act, 2025: section 197(3) and section 72", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
+        ],
+        checked="2026-12-09",
     ),
     dict(
         slug="mahila-samman-savings-certificate",
@@ -468,6 +566,10 @@ B = [
         ],
         need=["Your certificate or post office passbook"],
         watch=["The interest was never tax-free."],
+        refs=[
+            ("Department of Posts: Orders and notices (SB Order 03/2025 ended the scheme on 31 March 2025)", "https://www.indiapost.gov.in/documents/ordersandnotices"),
+        ],
+        checked="2026-12-09",
     ),
     dict(
         slug="pradhan-mantri-vaya-vandana-yojana",
@@ -486,6 +588,10 @@ B = [
         ],
         need=["Your PMVVY policy document"],
         watch=["The pension is taxable income; include it in your return."],
+        refs=[
+            ("LIC: PMVVY plan page (plan withdrawn 31 March 2023)", "https://licindia.in/pradhan-mantri-vaya-vandana-yojana-plan-no.-856-uin-512g336v01-"),
+        ],
+        checked="2026-12-09",
     ),
     dict(
         slug="medical-reimbursement-15000",
@@ -495,7 +601,7 @@ B = [
         topic="salary", kind="Exemption", by="E", regime="both",
         upto=0, basis="", rate=0.312,
         dl="", who=["salaried"],
-        old="17(2)", new="", src="itd",
+        old="17(2)", new="17(2)", src="itd",
         status="ended",
         steps=[
             ("What ended", "From 2018-19 medical reimbursement became taxable salary, and the standard deduction, now ₹75,000 in the new regime and ₹50,000 in the old, took its place."),
@@ -504,6 +610,10 @@ B = [
         ],
         need=["Your pay slip, to see how medical payments are shown"],
         watch=["A fixed medical allowance in your salary is fully taxable."],
+        refs=[
+            ("Income-tax Act, 2025: section 17(2), medical treatment not a perquisite", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
+        ],
+        checked="2026-12-09",
     ),
     dict(
         slug="80eea-for-new-home-loans",
@@ -513,7 +623,7 @@ B = [
         topic="home", kind="Deduction", by="Y", regime="old",
         upto=0, basis="", rate=0.312,
         dl="", who=["home"],
-        old="80EEA", new="", src="itd",
+        old="80EEA", new="131", src="itd",
         status="ended",
         steps=[
             ("What ended", "80EEA gave first-time buyers of homes with a stamp duty value up to ₹45 lakh another ₹1.5 lakh of interest on top of the ₹2 lakh."),
@@ -522,5 +632,9 @@ B = [
         ],
         need=["Your loan sanction letter, to check its date"],
         watch=["Old regime only, even for loans that still qualify."],
+        refs=[
+            ("Income-tax Act, 2025: section 131", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
+        ],
+        checked="2026-12-09",
     ),
 ]

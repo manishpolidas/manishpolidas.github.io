@@ -2,7 +2,7 @@
 
 A resident individual who holds an Indian patent as its inventor can deduct up to ₹3 lakh a year of royalty from it, in the old regime.
 
-- Worth: Up to ₹93,600 a year on ₹3 lakh of patent royalty, at the 30% slab plus 4% cess.
+- Worth: Up to ₹93,600 a year on ₹3 lakh of patent royalty, at the 30% slab plus 4% cess. The sum: ₹3,00,000 × 31.2%, the 30% slab plus 4% cess = ₹93,600. In the 20% slab it would be ₹62,400, and in the 5% slab ₹15,600, or nothing if the rebate already clears your tax.
 - Deadline: None of its own. You claim it in your return for 2026-27, due 31 July 2027 for most salaried people.
 - Regime: Old regime only.
 - Kind: Deduction. Done by: You.

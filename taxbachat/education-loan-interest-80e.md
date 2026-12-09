@@ -9,6 +9,7 @@ All the interest on a loan for higher studies, in India or abroad, for you, your
 - For: Students and first-jobbers, parents and salaried people.
 - Law: Under the Income-tax Act, 1961 it was section 80E. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 129.
 - Check it at: Income-tax e-filing portal, https://www.incometax.gov.in/iec/foportal/
+- Sources: Income-tax Act, 2025, section 129 (Income Tax Department, PDF), https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf; Deductions for salaried individuals (e-filing portal), https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1 (checked 2026-12-08)
 
 ## How to do it
 

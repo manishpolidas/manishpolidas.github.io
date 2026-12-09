@@ -7,8 +7,9 @@ Taking part of your pension as a lump sum is tax-free in full for government emp
 - Regime: Works in both regimes.
 - Kind: Tax-free income. Done by: Your employer.
 - For: Senior citizens, government employees and salaried people.
-- Law: Under the Income-tax Act, 1961 it was section 10(10A). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here.
+- Law: Under the Income-tax Act, 1961 it was section 10(10A). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 19.
 - Check it at: Income Tax Department, https://incometaxindia.gov.in/
+- Sources: Income-tax Act, 2025, section 19: deductions from salaries, https://wm.incometaxindia.gov.in/w/section-19-206; Form 130, the TDS certificate for salary (PDF), https://www.incometaxindia.gov.in/documents/d/guest/form-no-130-1 (checked 2026-12-08)
 
 ## How to do it
 

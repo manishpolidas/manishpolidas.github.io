@@ -159,16 +159,25 @@
    ],
    "law": {
     "income_tax_act_1961": "10(10AA)",
-    "income_tax_act_2025": null,
+    "income_tax_act_2025": "19",
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was section 10(10AA). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
+    "in_words": "Under the Income-tax Act, 1961 it was section 10(10AA). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 19."
    },
    "source": {
     "name": "Income Tax Department",
     "url": "https://incometaxindia.gov.in/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025, section 19: deductions from salaries",
+     "url": "https://wm.incometaxindia.gov.in/w/section-19-206"
+    },
+    {
+     "name": "Form 130, the TDS certificate for salary (PDF)",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/form-no-130-1"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -189,7 +198,7 @@
     "Your full and final settlement statement"
    ],
    "watch_out": [
-    "Leave encashed every year while in service is taxed in full, though Section 89 relief can soften it.",
+    "Average salary means basic pay, plus DA where your terms count it, over the 10 months before you leave.",
     "₹25 lakh covers all your employers together."
    ],
    "url": "https://manishpolidas.github.io/taxbachat/leave-encashment/",
@@ -284,22 +293,31 @@
    ],
    "law": {
     "income_tax_act_1961": "10(10)",
-    "income_tax_act_2025": null,
+    "income_tax_act_2025": "19",
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was section 10(10). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
+    "in_words": "Under the Income-tax Act, 1961 it was section 10(10). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 19."
    },
    "source": {
     "name": "Income Tax Department",
     "url": "https://incometaxindia.gov.in/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025, section 19: deductions from salaries",
+     "url": "https://wm.incometaxindia.gov.in/w/section-19-206"
+    },
+    {
+     "name": "Form 130, the TDS certificate for salary (PDF)",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/form-no-130-1"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
     {
      "title": "Check you qualify",
-     "detail": "Usually after five years of continuous service; the labour codes cut that to one year for fixed-term staff. Death or disablement qualifies at any time."
+     "detail": "Usually after five years of continuous service. Under the labour codes, in force from 21 November 2025, fixed-term staff qualify after one year. Death or disablement qualifies at any time."
     },
     {
      "title": "Know the formula",
@@ -351,8 +369,17 @@
     "name": "PFRDA (NPS)",
     "url": "https://www.pfrda.org.in/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025, section 124: contributions to the pension scheme",
+     "url": "https://www.incometaxindia.gov.in/w/section-124-98"
+    },
+    {
+     "name": "Income-tax Act, 2025, as amended by the Finance Act, 2026 (PDF)",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -379,7 +406,7 @@
    ],
    "watch_out": [
     "The money is locked until 60, apart from limited partial withdrawals.",
-    "At 60, up to 60% can come out tax-free; the pension from the annuity you buy is taxed as it is paid."
+    "At 60, private-sector savers can now take up to 80% as a lump sum, but only 60% of the corpus is tax-free. The pension from the annuity you buy is taxed as it is paid."
    ],
    "url": "https://manishpolidas.github.io/taxbachat/employer-nps-contribution/",
    "markdown": "https://manishpolidas.github.io/taxbachat/employer-nps-contribution.md"
@@ -388,7 +415,7 @@
    "slug": "employer-pf-contribution",
    "name": "Your employer’s EPF contribution",
    "summary": "What your employer pays into your EPF, usually 12% of basic pay and DA, isn’t taxed as salary in either regime, as long as its EPF, NPS and superannuation payments for you stay within ₹7.5 lakh a year in total.",
-   "intro": "The employer’s share is pay that isn’t taxed when it goes in, earns tax-free interest, and comes out tax-free after five years of service. The one limit is a ₹7.5 lakh yearly ceiling on all the retirement money your employer puts in for you.",
+   "intro": "The employer’s share is pay that isn’t taxed when it goes in, earns tax-free interest, and comes out tax-free after five years of service. The main limit is a ₹7.5 lakh yearly ceiling on all the retirement money your employer puts in for you.",
    "topic": "Retirement and NPS",
    "kind": "Tax-free income",
    "done_by": "Your employer",
@@ -404,16 +431,21 @@
    ],
    "law": {
     "income_tax_act_1961": "17(2)(vii), 17(2)(viia)",
-    "income_tax_act_2025": "17",
+    "income_tax_act_2025": "17(1)(h), 17(1)(i)",
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was sections 17(2)(vii) and 17(2)(viia). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 17."
+    "in_words": "Under the Income-tax Act, 1961 it was sections 17(2)(vii) and 17(2)(viia). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 17(1)(h) and 17(1)(i)."
    },
    "source": {
     "name": "Income Tax Department",
     "url": "https://incometaxindia.gov.in/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025, section 17(1)(h) and (i) (Income Tax Department, PDF)",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -467,23 +499,32 @@
     "Senior citizen"
    ],
    "law": {
-    "income_tax_act_1961": "10(10C)",
-    "income_tax_act_2025": null,
+    "income_tax_act_1961": "10(10C), Rule 2BA",
+    "income_tax_act_2025": "19, Rule 20",
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was section 10(10C). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
+    "in_words": "Under the Income-tax Act, 1961 and its rules it was section 10(10C) and Rule 2BA. Under the Income-tax Act, 2025 and its rules, which apply from 1 April 2026, it is section 19 and Rule 20."
    },
    "source": {
     "name": "Income Tax Department",
     "url": "https://incometaxindia.gov.in/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025, section 19: deductions from salaries",
+     "url": "https://wm.incometaxindia.gov.in/w/section-19-206"
+    },
+    {
+     "name": "Income-tax Rules, 2026, as notified on 20 March 2026 (PDF)",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/en-notified-it-rules-2026-20-03-2026-pdf"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
     {
      "title": "Check the scheme meets the rules",
-     "detail": "Companies, public-sector undertakings and government bodies run voluntary retirement schemes framed under the rules."
+     "detail": "Companies, public-sector undertakings and government bodies run voluntary retirement schemes framed under the rules. The scheme must be open to staff with 10 years’ service or aged 40 and over."
     },
     {
      "title": "Treat ₹5 lakh as exempt",
@@ -499,7 +540,7 @@
    ],
    "watch_out": [
     "Only once in a lifetime.",
-    "If you take this exemption you can’t also claim Section 89 relief on the same compensation."
+    "If you take this exemption you can’t also claim the relief for arrears (Section 89, now 157) on the same compensation."
    ],
    "url": "https://manishpolidas.github.io/taxbachat/voluntary-retirement-compensation/",
    "markdown": "https://manishpolidas.github.io/taxbachat/voluntary-retirement-compensation.md"
@@ -525,16 +566,25 @@
    ],
    "law": {
     "income_tax_act_1961": "10(10B)",
-    "income_tax_act_2025": null,
+    "income_tax_act_2025": "19",
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was section 10(10B). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
+    "in_words": "Under the Income-tax Act, 1961 it was section 10(10B). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 19."
    },
    "source": {
     "name": "Income Tax Department",
     "url": "https://incometaxindia.gov.in/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025, section 19: deductions from salaries",
+     "url": "https://wm.incometaxindia.gov.in/w/section-19-206"
+    },
+    {
+     "name": "Form 130, the TDS certificate for salary (PDF)",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/form-no-130-1"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -556,7 +606,7 @@
    ],
    "watch_out": [
     "Notice pay, bonus and leave encashment paid with it are taxed under their own rules.",
-    "Section 89 relief can spread the taxed part over earlier years."
+    "The relief for arrears (Section 89, now 157), claimed in Form 39, can spread the taxed part over earlier years."
    ],
    "url": "https://manishpolidas.github.io/taxbachat/retrenchment-compensation/",
    "markdown": "https://manishpolidas.github.io/taxbachat/retrenchment-compensation.md"
@@ -579,17 +629,22 @@
     "Salaried"
    ],
    "law": {
-    "income_tax_act_1961": "24(b), 80C",
-    "income_tax_act_2025": "22, 123",
+    "income_tax_act_1961": "24(b), 26, 80C",
+    "income_tax_act_2025": "22, 24, 123",
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was sections 24(b) and 80C. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 22 and 123."
+    "in_words": "Under the Income-tax Act, 1961 it was sections 24(b), 26 and 80C. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 22, 24 and 123."
    },
    "source": {
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025, sections 22, 24 and 123 (Gazette of India, 21 August 2025)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -749,17 +804,26 @@
     "Parent"
    ],
    "law": {
-    "income_tax_act_1961": "10(14), Rule 2BB",
-    "income_tax_act_2025": null,
+    "income_tax_act_1961": "10(14)(ii), Rule 2BB(2)",
+    "income_tax_act_2025": "11, Sch. III, Rule 280",
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 and its rules it was section 10(14) and Rule 2BB. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
+    "in_words": "Under the Income-tax Act, 1961 and its rules it was section 10(14)(ii) and Rule 2BB(2). Under the Income-tax Act, 2025 and its rules, which apply from 1 April 2026, it is section 11, Schedule III and Rule 280."
    },
    "source": {
     "name": "Income Tax Department",
     "url": "https://incometaxindia.gov.in/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Rules, 2026, rule 280: allowances that are exempt",
+     "url": "https://www.incometaxindia.gov.in/w/rule-280-1"
+    },
+    {
+     "name": "Income-tax Rules, 2026, as notified on 20 March 2026 (PDF)",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/en-notified-it-rules-2026-20-03-2026-pdf"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": "₹9,000 a month a child, up from ₹300.",
    "status": "open",
    "steps": [
@@ -805,16 +869,21 @@
    ],
    "law": {
     "income_tax_act_1961": "24(b)",
-    "income_tax_act_2025": "22",
+    "income_tax_act_2025": "22(1)(b), 22(2)",
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was section 24(b). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 22."
+    "in_words": "Under the Income-tax Act, 1961 it was section 24(b). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 22(1)(b) and 22(2)."
    },
    "source": {
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025, sections 21, 22 and 202 (Gazette of India, 21 August 2025)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -828,7 +897,7 @@
     },
     {
      "title": "Claim the principal separately",
-     "detail": "Principal repaid goes under 80C, within its ₹1.5 lakh limit."
+     "detail": "Principal repaid goes under 80C (now section 123), within its ₹1.5 lakh limit."
     }
    ],
    "need": [
@@ -837,7 +906,8 @@
    ],
    "watch_out": [
     "Old regime only: in the new regime there’s nothing for a home you live in.",
-    "The limit drops to ₹30,000 if building isn’t finished within five years from the end of the year you borrowed, or if the loan is for repairs or rebuilding."
+    "The limit drops to ₹30,000 if building isn’t finished within five years from the end of the year you borrowed, if the loan is for repairs or rebuilding, or if you have no certificate from the lender.",
+    "The ₹2 lakh is per person, and covers up to two homes you live in together, not each."
    ],
    "url": "https://manishpolidas.github.io/taxbachat/home-loan-interest-24b/",
    "markdown": "https://manishpolidas.github.io/taxbachat/home-loan-interest-24b.md"
@@ -869,8 +939,17 @@
     "name": "Income Tax Department",
     "url": "https://incometaxindia.gov.in/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025, section 22 (Income Tax Department, PDF)",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"
+    },
+    {
+     "name": "Deductions for salaried individuals (e-filing portal)",
+     "url": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -927,16 +1006,25 @@
    ],
    "law": {
     "income_tax_act_1961": "71(3A), 71B",
-    "income_tax_act_2025": null,
+    "income_tax_act_2025": "109(1)(b), 110",
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was sections 71(3A) and 71B. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
+    "in_words": "Under the Income-tax Act, 1961 it was sections 71(3A) and 71B. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 109(1)(b) and 110."
    },
    "source": {
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025, sections 109, 110 and 202 (Gazette of India, 21 August 2025)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    },
+    {
+     "name": "Set off and carry forward of losses: questions on the new Act (e-filing portal)",
+     "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/set-offcarry-forward-losses"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -963,7 +1051,8 @@
    ],
    "watch_out": [
     "The ₹2 lakh set-off is per year across all your homes.",
-    "In the new regime a house property loss can’t reduce other income at all."
+    "In the new regime a house property loss can’t reduce other income at all.",
+    "A loss carried forward from 2025-26 or earlier still counts under the 2025 Act, for what is left of its 8 years."
    ],
    "url": "https://manishpolidas.github.io/taxbachat/house-property-loss-against-salary/",
    "markdown": "https://manishpolidas.github.io/taxbachat/house-property-loss-against-salary.md"
@@ -1044,10 +1133,10 @@
     "Disability"
    ],
    "law": {
-    "income_tax_act_1961": "10(14), Rule 2BB",
-    "income_tax_act_2025": null,
+    "income_tax_act_1961": "10(14)(ii), Rule 2BB(2)",
+    "income_tax_act_2025": "11, Sch. III, Rule 280",
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 and its rules it was section 10(14) and Rule 2BB. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
+    "in_words": "Under the Income-tax Act, 1961 and its rules it was section 10(14)(ii) and Rule 2BB(2). Under the Income-tax Act, 2025 and its rules, which apply from 1 April 2026, it is section 11, Schedule III and Rule 280."
    },
    "source": {
     "name": "Income Tax Department",
@@ -1715,26 +1804,31 @@
    ],
    "law": {
     "income_tax_act_1961": "80EEA",
-    "income_tax_act_2025": null,
+    "income_tax_act_2025": "131",
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was section 80EEA. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
+    "in_words": "Under the Income-tax Act, 1961 it was section 80EEA. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 131."
    },
    "source": {
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025, section 131 (Gazette of India, 21 August 2025)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
     {
      "title": "Check the sanction date and value",
-     "detail": "Loan sanctioned from 1 April 2019 to 31 March 2022, stamp duty value up to ₹45 lakh, and no other home owned when it was sanctioned."
+     "detail": "Loan from a bank or housing finance company, sanctioned from 1 April 2019 to 31 March 2022, stamp duty value up to ₹45 lakh, and no other home owned when it was sanctioned."
     },
     {
      "title": "Use the ₹2 lakh first",
-     "detail": "Claim interest under 24(b) first; only interest above ₹2 lakh goes here, up to ₹1.5 lakh."
+     "detail": "Claim interest under section 24(b) (now 22) first; only interest above ₹2 lakh goes here, up to ₹1.5 lakh."
     },
     {
      "title": "Claim it every year until the loan ends",
@@ -1899,8 +1993,17 @@
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025, section 127 (Income Tax Department, PDF)",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"
+    },
+    {
+     "name": "Deductions for salaried individuals (e-filing portal)",
+     "url": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -1923,7 +2026,7 @@
    "watch_out": [
     "You can’t claim it if the dependant claims 80U for their own disability.",
     "Renew the certificate when it expires to keep claiming.",
-    "Old regime only."
+    "Old regime only, and only if you are resident in India."
    ],
    "url": "https://manishpolidas.github.io/taxbachat/disabled-dependant-80dd/",
    "markdown": "https://manishpolidas.github.io/taxbachat/disabled-dependant-80dd.md"
@@ -1931,8 +2034,8 @@
   {
    "slug": "own-disability-80u",
    "name": "Your own disability",
-   "summary": "If you have a disability certified at 40% or more, ₹75,000 comes off your income every year, or ₹1.25 lakh at 80% or more, with no bills needed.",
-   "intro": "If you have a disability certified at 40% or more, ₹75,000 comes off your income every year, or ₹1.25 lakh at 80% or more, with no bills needed.",
+   "summary": "If you are resident in India and have a disability certified at 40% or more, ₹75,000 comes off your income every year, or ₹1.25 lakh at 80% or more, with no bills needed.",
+   "intro": "If you are resident in India and have a disability certified at 40% or more, ₹75,000 comes off your income every year, or ₹1.25 lakh at 80% or more, with no bills needed.",
    "topic": "Health",
    "kind": "Deduction",
    "done_by": "You",
@@ -1954,8 +2057,17 @@
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025, section 154 (Income Tax Department, PDF)",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"
+    },
+    {
+     "name": "Deductions for salaried individuals (e-filing portal)",
+     "url": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -2013,8 +2125,17 @@
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025, section 128 (Income Tax Department, PDF)",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"
+    },
+    {
+     "name": "Deductions for salaried individuals (e-filing portal)",
+     "url": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -2043,7 +2164,7 @@
    "watch_out": [
     "Insurance payouts are deducted from what you can claim.",
     "Only the listed diseases count; ordinary hospital bills go under 80D for seniors or not at all.",
-    "Old regime only."
+    "Old regime only, and only if you are resident in India."
    ],
    "url": "https://manishpolidas.github.io/taxbachat/specified-diseases-80ddb/",
    "markdown": "https://manishpolidas.github.io/taxbachat/specified-diseases-80ddb.md"
@@ -2076,8 +2197,17 @@
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025, section 19: deductions from salaries",
+     "url": "https://wm.incometaxindia.gov.in/w/section-19-206"
+    },
+    {
+     "name": "Form 130, the TDS certificate for salary (PDF)",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/form-no-130-1"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -2123,17 +2253,26 @@
     "Parent"
    ],
    "law": {
-    "income_tax_act_1961": "10(14), Rule 2BB",
-    "income_tax_act_2025": null,
+    "income_tax_act_1961": "10(14)(ii), Rule 2BB(2)",
+    "income_tax_act_2025": "11, Sch. III, Rule 280",
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 and its rules it was section 10(14) and Rule 2BB. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
+    "in_words": "Under the Income-tax Act, 1961 and its rules it was section 10(14)(ii) and Rule 2BB(2). Under the Income-tax Act, 2025 and its rules, which apply from 1 April 2026, it is section 11, Schedule III and Rule 280."
    },
    "source": {
     "name": "Income Tax Department",
     "url": "https://incometaxindia.gov.in/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Rules, 2026, rule 280: allowances that are exempt",
+     "url": "https://www.incometaxindia.gov.in/w/rule-280-1"
+    },
+    {
+     "name": "Income-tax Rules, 2026, as notified on 20 March 2026 (PDF)",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/en-notified-it-rules-2026-20-03-2026-pdf"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": "₹3,000 a month a child, up from ₹100.",
    "status": "open",
    "steps": [
@@ -2164,8 +2303,8 @@
   {
    "slug": "meal-vouchers",
    "name": "Meals and meal vouchers up to ₹200 a meal",
-   "summary": "Meals at work and non-transferable meal vouchers are tax-free up to ₹200 a meal from April 2026, up from ₹50, in both regimes.",
-   "intro": "Meals at work and non-transferable meal vouchers are tax-free up to ₹200 a meal from April 2026, up from ₹50, in both regimes.",
+   "summary": "Meals at work, and paid meal vouchers you can use only at places that sell food, are tax-free up to ₹200 a meal from April 2026, up from ₹50, in both regimes.",
+   "intro": "Meals at work, and paid meal vouchers you can use only at places that sell food, are tax-free up to ₹200 a meal from April 2026, up from ₹50, in both regimes.",
    "topic": "Your salary",
    "kind": "Tax-free income",
    "done_by": "Your employer",
@@ -2178,17 +2317,26 @@
     "Salaried"
    ],
    "law": {
-    "income_tax_act_1961": "17(2), Rule 3(7)",
-    "income_tax_act_2025": "Rule 15",
+    "income_tax_act_1961": "17(2)(viii), Rule 3(7)(iii)",
+    "income_tax_act_2025": "17(1), Rule 15",
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 and its rules it was section 17(2) and Rule 3(7). Under the Income-tax Act, 2025 and its rules, which apply from 1 April 2026, it is Rule 15."
+    "in_words": "Under the Income-tax Act, 1961 and its rules it was section 17(2)(viii) and Rule 3(7)(iii). Under the Income-tax Act, 2025 and its rules, which apply from 1 April 2026, it is section 17(1) and Rule 15."
    },
    "source": {
     "name": "Income Tax Department",
     "url": "https://incometaxindia.gov.in/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Rules, 2026, rule 15: valuation of perquisites",
+     "url": "https://wm.incometaxindia.gov.in/w/rule-15-23"
+    },
+    {
+     "name": "Income-tax Rules, 2026, as notified on 20 March 2026 (PDF)",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/en-notified-it-rules-2026-20-03-2026-pdf"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": "₹200 a meal, up from ₹50.",
    "status": "open",
    "steps": [
@@ -2202,7 +2350,7 @@
     },
     {
      "title": "Spend it only on food",
-     "detail": "The vouchers have to be usable only at eating places and not convertible to cash."
+     "detail": "The vouchers have to be usable only at eating places. Tea and snacks your employer gives you during working hours are tax-free on top."
     }
    ],
    "need": [
@@ -2241,8 +2389,13 @@
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025, sections 196 to 198 (Gazette of India, 21 August 2025)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -2264,7 +2417,7 @@
    ],
    "watch_out": [
     "The ₹1.25 lakh is per person per year and doesn’t carry forward.",
-    "The 87A rebate doesn’t cover these gains, so they can be taxed even when other income is under ₹12 lakh.",
+    "The 87A rebate (now section 156) doesn’t cover these gains, so they can be taxed even when other income is under ₹12 lakh.",
     "Debt funds and unlisted shares don’t get it."
    ],
    "url": "https://manishpolidas.github.io/taxbachat/ltcg-exemption-on-shares/",
@@ -2299,8 +2452,13 @@
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025, section 198 (Gazette of India, 21 August 2025)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -2394,14 +2552,14 @@
   {
    "slug": "health-insurance-80d",
    "name": "Health insurance for you and your family",
-   "summary": "Premiums for health insurance on you, your spouse and your children come off income: up to ₹25,000 a year, or ₹50,000 if you are 60 or older.",
-   "intro": "Premiums for health insurance on you, your spouse and your children come off income: up to ₹25,000 a year, or ₹50,000 if you are 60 or older.",
+   "summary": "Premiums for health insurance on you, your spouse and your children come off income: up to ₹25,000 a year, or ₹50,000 if you or your spouse is 60 or older.",
+   "intro": "Premiums for health insurance on you, your spouse and your children come off income: up to ₹25,000 a year, or ₹50,000 if you or your spouse is 60 or older.",
    "topic": "Health",
    "kind": "Deduction",
    "done_by": "You",
    "regime": "old",
    "up_to_inr": 15600,
-   "worked_on": "on ₹50,000 if you are 60 or older (₹25,000 below 60)",
+   "worked_on": "on ₹50,000 if you or your spouse is 60 or older (₹25,000 below 60)",
    "rate": 0.312,
    "deadline": {
     "label": "31 March 2027",
@@ -2424,14 +2582,23 @@
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025, section 126 (Income Tax Department, PDF)",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"
+    },
+    {
+     "name": "Deductions for salaried individuals (e-filing portal)",
+     "url": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
     {
      "title": "Buy or renew a policy you pay for",
-     "detail": "Any insurer’s health policy covering you, your spouse or dependent children. A top-up or super top-up you pay for counts; group cover your employer pays for does not."
+     "detail": "Any insurer’s health policy covering you, your spouse or dependent children. A top-up or super top-up you pay for counts, and so does what you pay into the CGHS; group cover your employer pays for does not."
     },
     {
      "title": "Pay by any mode but cash",
@@ -2452,7 +2619,8 @@
    "watch_out": [
     "Old regime only.",
     "The limit is for you, your spouse and children together, not per person.",
-    "Parents have a separate limit of their own; parents-in-law don’t count."
+    "Parents have a separate limit of their own; parents-in-law don’t count.",
+    "The ₹50,000 limit is for a senior citizen: 60 or older at any time in the year and resident in India."
    ],
    "url": "https://manishpolidas.github.io/taxbachat/health-insurance-80d/",
    "markdown": "https://manishpolidas.github.io/taxbachat/health-insurance-80d.md"
@@ -2489,8 +2657,17 @@
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025, section 126 (Income Tax Department, PDF)",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"
+    },
+    {
+     "name": "Deductions for salaried individuals (e-filing portal)",
+     "url": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -2500,11 +2677,11 @@
     },
     {
      "title": "Check their ages",
-     "detail": "If either parent is 60 or older at any point in the year, the limit is ₹50,000; otherwise ₹25,000."
+     "detail": "If either parent is 60 or older at any point in the year and resident in India, the limit is ₹50,000; otherwise ₹25,000."
     },
     {
      "title": "No policy? Count their medical bills",
-     "detail": "If your senior parents have no health insurance at all, what you pay for their treatment counts instead, up to the same ₹50,000."
+     "detail": "If your senior parents have no health insurance at all, what you pay for their treatment counts instead, up to the same ₹50,000, if you pay by bank, card or UPI."
     },
     {
      "title": "Claim it with your own 80D",
@@ -2526,8 +2703,8 @@
   {
    "slug": "medical-bills-of-an-uninsured-senior",
    "name": "Medical bills of a senior with no health insurance",
-   "summary": "If you or your parents are 60 or older and have no health insurance, medical bills up to ₹50,000 a year count under 80D in place of premiums.",
-   "intro": "If you or your parents are 60 or older and have no health insurance, medical bills up to ₹50,000 a year count under 80D in place of premiums.",
+   "summary": "If you, your spouse or your parents are 60 or older and have no health insurance, medical bills up to ₹50,000 a year count under 80D in place of premiums.",
+   "intro": "If you, your spouse or your parents are 60 or older and have no health insurance, medical bills up to ₹50,000 a year count under 80D in place of premiums.",
    "topic": "Health",
    "kind": "Deduction",
    "done_by": "You",
@@ -2553,8 +2730,17 @@
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025, section 126(2), (4) and (7) (Income Tax Department, PDF)",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"
+    },
+    {
+     "name": "Senior and super senior citizens (e-filing portal)",
+     "url": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-2"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -2665,18 +2851,23 @@
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025, section 130 (Gazette of India, 21 August 2025)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
     {
      "title": "Check the loan’s details",
-     "detail": "Sanctioned between 1 April 2016 and 31 March 2017, loan up to ₹35 lakh, home value up to ₹50 lakh, and no other home owned then."
+     "detail": "From a bank or housing finance company, sanctioned between 1 April 2016 and 31 March 2017, loan up to ₹35 lakh, home value up to ₹50 lakh, and no other home owned then."
     },
     {
-     "title": "Claim it after 24(b)",
-     "detail": "Interest above the ₹2 lakh 24(b) limit goes here, up to ₹50,000."
+     "title": "Claim it after section 24(b) (now 22)",
+     "detail": "Interest above the ₹2 lakh limit goes here, up to ₹50,000."
     },
     {
      "title": "Keep claiming until it’s repaid",
@@ -2877,16 +3068,21 @@
    ],
    "law": {
     "income_tax_act_1961": "57(iia)",
-    "income_tax_act_2025": null,
+    "income_tax_act_2025": "93",
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was section 57(iia). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
+    "in_words": "Under the Income-tax Act, 1961 it was section 57(iia). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 93."
    },
    "source": {
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025, section 93: deductions from income from other sources",
+     "url": "https://www.incometaxindia.gov.in/w/section-93-113"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -2908,7 +3104,7 @@
    ],
    "watch_out": [
     "It is for pension paid to the family after a death. Your own pension is salary and gets the standard deduction instead.",
-    "Arrears of family pension paid in one go can use Section 89 relief."
+    "Arrears of family pension paid in one go can use the relief for arrears (Section 89, now 157)."
    ],
    "url": "https://manishpolidas.github.io/taxbachat/family-pension-deduction/",
    "markdown": "https://manishpolidas.github.io/taxbachat/family-pension-deduction.md"
@@ -2916,8 +3112,8 @@
   {
    "slug": "phone-and-internet-bills",
    "name": "Phone and internet bills paid by your employer",
-   "summary": "When your employer pays or repays your mobile, landline or broadband bills, it is not a taxable perk, in either regime.",
-   "intro": "When your employer pays or repays your mobile, landline or broadband bills, it is not a taxable perk, in either regime.",
+   "summary": "When your employer pays or repays your phone bills, mobile included, it is not a taxable perk, in either regime. Many employers repay home broadband the same way.",
+   "intro": "When your employer pays or repays your phone bills, mobile included, it is not a taxable perk, in either regime. Many employers repay home broadband the same way.",
    "topic": "Your salary",
    "kind": "Tax-free income",
    "done_by": "Your employer",
@@ -2931,16 +3127,25 @@
    ],
    "law": {
     "income_tax_act_1961": "17(2), Rule 3(7)(ix)",
-    "income_tax_act_2025": null,
+    "income_tax_act_2025": "17(1), Rule 15",
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 and its rules it was section 17(2) and Rule 3(7)(ix). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
+    "in_words": "Under the Income-tax Act, 1961 and its rules it was section 17(2) and Rule 3(7)(ix). Under the Income-tax Act, 2025 and its rules, which apply from 1 April 2026, it is section 17(1) and Rule 15."
    },
    "source": {
     "name": "Income Tax Department",
     "url": "https://incometaxindia.gov.in/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Rules, 2026, rule 15: valuation of perquisites",
+     "url": "https://wm.incometaxindia.gov.in/w/rule-15-23"
+    },
+    {
+     "name": "Income-tax Rules, 2026, as notified on 20 March 2026 (PDF)",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/en-notified-it-rules-2026-20-03-2026-pdf"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -2961,7 +3166,8 @@
     "Phone and broadband bills"
    ],
    "watch_out": [
-    "A flat telephone allowance paid without bills is taxed."
+    "A flat telephone allowance paid without bills is taxed.",
+    "The rule names telephones, mobile phones included, but not broadband. Ask payroll how they treat an internet bill."
    ],
    "url": "https://manishpolidas.github.io/taxbachat/phone-and-internet-bills/",
    "markdown": "https://manishpolidas.github.io/taxbachat/phone-and-internet-bills.md"
@@ -2983,17 +3189,26 @@
     "Salaried"
    ],
    "law": {
-    "income_tax_act_1961": "17(2), Rule 3(7)(iv)",
-    "income_tax_act_2025": "Rule 15",
+    "income_tax_act_1961": "17(2)(viii), Rule 3(7)(iv)",
+    "income_tax_act_2025": "17(1), Rule 15",
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 and its rules it was section 17(2) and Rule 3(7)(iv). Under the Income-tax Act, 2025 and its rules, which apply from 1 April 2026, it is Rule 15."
+    "in_words": "Under the Income-tax Act, 1961 and its rules it was section 17(2)(viii) and Rule 3(7)(iv). Under the Income-tax Act, 2025 and its rules, which apply from 1 April 2026, it is section 17(1) and Rule 15."
    },
    "source": {
     "name": "Income Tax Department",
     "url": "https://incometaxindia.gov.in/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Rules, 2026, rule 15: valuation of perquisites",
+     "url": "https://wm.incometaxindia.gov.in/w/rule-15-23"
+    },
+    {
+     "name": "Income-tax Rules, 2026, as notified on 20 March 2026 (PDF)",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/en-notified-it-rules-2026-20-03-2026-pdf"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": "Under ₹15,000 a year, up from ₹5,000.",
    "status": "open",
    "steps": [
@@ -3111,8 +3326,17 @@
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025, section 126(3) and (9) (Income Tax Department, PDF)",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"
+    },
+    {
+     "name": "Deductions for salaried individuals (e-filing portal)",
+     "url": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -3166,8 +3390,13 @@
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025, section 19: deductions from salaries",
+     "url": "https://wm.incometaxindia.gov.in/w/section-19-206"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -3212,16 +3441,21 @@
    ],
    "law": {
     "income_tax_act_1961": "10(32)",
-    "income_tax_act_2025": null,
+    "income_tax_act_2025": "11, Sch. III",
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was section 10(32). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
+    "in_words": "Under the Income-tax Act, 1961 it was section 10(32). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 11 and Schedule III."
    },
    "source": {
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025, section 99(1)(c) and Schedule III, item 17 (Income Tax Department, PDF)",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -3557,17 +3791,26 @@
     "Paying rent"
    ],
    "law": {
-    "income_tax_act_1961": "10(13A)",
-    "income_tax_act_2025": "11, Sch. III",
+    "income_tax_act_1961": "10(13A), Rule 2A",
+    "income_tax_act_2025": "11, Sch. III, Rule 279",
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was section 10(13A). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 11 and Schedule III."
+    "in_words": "Under the Income-tax Act, 1961 and its rules it was section 10(13A) and Rule 2A. Under the Income-tax Act, 2025 and its rules, which apply from 1 April 2026, it is section 11, Schedule III and Rule 279."
    },
    "source": {
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Rules, 2026, rule 279: house rent allowance",
+     "url": "https://wm.incometaxindia.gov.in/web/guest/w/rule-279-1"
+    },
+    {
+     "name": "Income-tax Rules, 2026, as notified on 20 March 2026 (PDF)",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/en-notified-it-rules-2026-20-03-2026-pdf"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": "Bengaluru, Hyderabad, Pune and Ahmedabad now get the 50% limit, up from 40%.",
    "status": "open",
    "steps": [
@@ -3577,7 +3820,7 @@
     },
     {
      "title": "Declare the rent to your employer",
-     "detail": "Give HR your rent, the landlord’s name and address, and the landlord’s PAN if rent is over ₹1 lakh a year, so less TDS is cut through the year."
+     "detail": "In Form 124, which replaced Form 12BB, give HR your rent, the landlord’s name and address, and the landlord’s PAN if rent is over ₹1 lakh a year, so less TDS is cut through the year."
     },
     {
      "title": "Submit rent receipts when asked",
@@ -3619,17 +3862,26 @@
     "Government job"
    ],
    "law": {
-    "income_tax_act_1961": "10(5)",
-    "income_tax_act_2025": null,
+    "income_tax_act_1961": "10(5), Rule 2B",
+    "income_tax_act_2025": "11, Sch. III, Rule 278",
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was section 10(5). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
+    "in_words": "Under the Income-tax Act, 1961 and its rules it was section 10(5) and Rule 2B. Under the Income-tax Act, 2025 and its rules, which apply from 1 April 2026, it is section 11, Schedule III and Rule 278."
    },
    "source": {
     "name": "Income Tax Department",
     "url": "https://incometaxindia.gov.in/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Rules, 2026, rule 278: travel concession",
+     "url": "https://www.incometaxindia.gov.in/w/rule-278-1"
+    },
+    {
+     "name": "Form 124, the statement of claims you give your employer (PDF)",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/form-no-124"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -3643,7 +3895,7 @@
     },
     {
      "title": "Claim it with your employer",
-     "detail": "Hand in tickets and boarding passes by your employer’s cut-off, usually before the year’s last payroll."
+     "detail": "Hand in tickets and boarding passes with Form 124, which replaced Form 12BB, by your employer’s cut-off, usually before the year’s last payroll."
     },
     {
      "title": "Plan two trips between 2026 and 2029",
@@ -3680,16 +3932,25 @@
    ],
    "law": {
     "income_tax_act_1961": "17(2)(viii), Rule 3(7)(i)",
-    "income_tax_act_2025": "Rule 15",
+    "income_tax_act_2025": "17(1), Rule 15",
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 and its rules it was section 17(2)(viii) and Rule 3(7)(i). Under the Income-tax Act, 2025 and its rules, which apply from 1 April 2026, it is Rule 15."
+    "in_words": "Under the Income-tax Act, 1961 and its rules it was section 17(2)(viii) and Rule 3(7)(i). Under the Income-tax Act, 2025 and its rules, which apply from 1 April 2026, it is section 17(1) and Rule 15."
    },
    "source": {
     "name": "Income Tax Department",
     "url": "https://incometaxindia.gov.in/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Rules, 2026, rule 15: valuation of perquisites",
+     "url": "https://wm.incometaxindia.gov.in/w/rule-15-23"
+    },
+    {
+     "name": "Income-tax Rules, 2026, as notified on 20 March 2026 (PDF)",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/en-notified-it-rules-2026-20-03-2026-pdf"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": "₹2 lakh, up from ₹20,000.",
    "status": "open",
    "steps": [
@@ -3699,7 +3960,7 @@
     },
     {
      "title": "Keep the total at ₹2 lakh or less",
-     "detail": "Above it, the interest you save compared with SBI’s lending rate is taxed as salary."
+     "detail": "Above it, the interest you save is taxed as salary. It is measured against SBI’s rate for the same kind of loan on 1 April, the first day of the tax year."
     },
     {
      "title": "Treat medical loans separately",
@@ -3734,17 +3995,26 @@
     "Government job"
    ],
    "law": {
-    "income_tax_act_1961": "10(14)(i), Rule 2BB",
-    "income_tax_act_2025": null,
+    "income_tax_act_1961": "10(14)(i), Rule 2BB(1)",
+    "income_tax_act_2025": "11, Sch. III, Rule 280",
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 and its rules it was section 10(14)(i) and Rule 2BB. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
+    "in_words": "Under the Income-tax Act, 1961 and its rules it was section 10(14)(i) and Rule 2BB(1). Under the Income-tax Act, 2025 and its rules, which apply from 1 April 2026, it is section 11, Schedule III and Rule 280."
    },
    "source": {
     "name": "Income Tax Department",
     "url": "https://incometaxindia.gov.in/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Rules, 2026, rule 280: allowances that are exempt",
+     "url": "https://www.incometaxindia.gov.in/w/rule-280-1"
+    },
+    {
+     "name": "Income-tax Rules, 2026, as notified on 20 March 2026 (PDF)",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/en-notified-it-rules-2026-20-03-2026-pdf"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -3790,16 +4060,25 @@
    ],
    "law": {
     "income_tax_act_1961": "17(2), Rule 3(2)",
-    "income_tax_act_2025": "Rule 15",
+    "income_tax_act_2025": "17(1), Rule 15",
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 and its rules it was section 17(2) and Rule 3(2). Under the Income-tax Act, 2025 and its rules, which apply from 1 April 2026, it is Rule 15."
+    "in_words": "Under the Income-tax Act, 1961 and its rules it was section 17(2) and Rule 3(2). Under the Income-tax Act, 2025 and its rules, which apply from 1 April 2026, it is section 17(1) and Rule 15."
    },
    "source": {
     "name": "Income Tax Department",
     "url": "https://incometaxindia.gov.in/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Rules, 2026, rule 15: valuation of perquisites",
+     "url": "https://wm.incometaxindia.gov.in/w/rule-15-23"
+    },
+    {
+     "name": "Income-tax Rules, 2026, as notified on 20 March 2026 (PDF)",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/en-notified-it-rules-2026-20-03-2026-pdf"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": "₹5,000 or ₹7,000 a month, up from ₹1,800 or ₹2,400; a driver is ₹3,000, up from ₹900.",
    "status": "open",
    "steps": [
@@ -3809,7 +4088,7 @@
     },
     {
      "title": "Compare the cost with the perk value",
-     "detail": "You’re taxed on ₹5,000 or ₹7,000 a month, plus ₹3,000 for a driver, not on the lease rental."
+     "detail": "You’re taxed on ₹5,000 or ₹7,000 a month, plus ₹3,000 for a driver, not on the lease rental. If you pay the running costs of private trips yourself, it is ₹2,000 or ₹3,000."
     },
     {
      "title": "Use it only for work? Keep a log",
@@ -3830,8 +4109,8 @@
   {
    "slug": "housing-from-your-employer",
    "name": "Housing from your employer",
-   "summary": "A house your employer provides is valued at 10% of salary in cities of over 40 lakh people, 7.5% in cities of 15 to 40 lakh and 5% elsewhere, down from 15%, 10% and 7.5%, in both regimes.",
-   "intro": "A house your employer provides is valued at 10% of salary in cities of over 40 lakh people, 7.5% in cities of 15 to 40 lakh and 5% elsewhere, down from 15%, 10% and 7.5%, in both regimes.",
+   "summary": "A house your employer owns and gives you is taxed on only 10% of your salary in cities of over 40 lakh people, 7.5% in cities of 15 to 40 lakh and 5% elsewhere, by the 2011 census, in both regimes.",
+   "intro": "A house your employer owns and gives you is taxed on only 10% of your salary in cities of over 40 lakh people, 7.5% in cities of 15 to 40 lakh and 5% elsewhere, by the 2011 census, in both regimes.",
    "topic": "Your salary",
    "kind": "Structure",
    "done_by": "Your employer",
@@ -3846,17 +4125,26 @@
    ],
    "law": {
     "income_tax_act_1961": "17(2), Rule 3(1)",
-    "income_tax_act_2025": "Rule 15",
+    "income_tax_act_2025": "17(1), Rule 15",
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 and its rules it was section 17(2) and Rule 3(1). Under the Income-tax Act, 2025 and its rules, which apply from 1 April 2026, it is Rule 15."
+    "in_words": "Under the Income-tax Act, 1961 and its rules it was section 17(2) and Rule 3(1). Under the Income-tax Act, 2025 and its rules, which apply from 1 April 2026, it is section 17(1) and Rule 15."
    },
    "source": {
     "name": "Income Tax Department",
     "url": "https://incometaxindia.gov.in/"
    },
-   "sources": [],
-   "checked": null,
-   "changed_for_2026_27": "10%, 7.5% or 5% of salary, down from 15%, 10% and 7.5%.",
+   "sources": [
+    {
+     "name": "Income-tax Rules, 2026, rule 15: valuation of perquisites",
+     "url": "https://wm.incometaxindia.gov.in/w/rule-15-23"
+    },
+    {
+     "name": "Income-tax Rules, 2026, as notified on 20 March 2026 (PDF)",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/en-notified-it-rules-2026-20-03-2026-pdf"
+    }
+   ],
+   "checked": "2026-12-08",
+   "changed_for_2026_27": null,
    "status": "open",
    "steps": [
     {
@@ -3865,7 +4153,7 @@
     },
     {
      "title": "Check your city’s band",
-     "detail": "10% of salary where the population is over 40 lakh, 7.5% for 15 to 40 lakh, 5% elsewhere."
+     "detail": "10% of salary where the population was over 40 lakh in the 2011 census, 7.5% for 15 to 40 lakh, 5% elsewhere."
     },
     {
      "title": "Rent you pay comes off",
@@ -3876,7 +4164,7 @@
     "Your employer’s housing or lease policy"
    ],
    "watch_out": [
-    "If the employer leases the flat, the value may be the lease rent where that is lower; ask payroll.",
+    "If the employer rents the flat for you, the value can be the rent it pays where that is lower; ask payroll.",
     "Furniture supplied with the house adds its own perk value.",
     "Government employees are valued on the licence fee instead."
    ],
@@ -3906,16 +4194,25 @@
    ],
    "law": {
     "income_tax_act_1961": "10(10A)",
-    "income_tax_act_2025": null,
+    "income_tax_act_2025": "19",
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was section 10(10A). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
+    "in_words": "Under the Income-tax Act, 1961 it was section 10(10A). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 19."
    },
    "source": {
     "name": "Income Tax Department",
     "url": "https://incometaxindia.gov.in/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025, section 19: deductions from salaries",
+     "url": "https://wm.incometaxindia.gov.in/w/section-19-206"
+    },
+    {
+     "name": "Form 130, the TDS certificate for salary (PDF)",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/form-no-130-1"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -3944,8 +4241,8 @@
   {
    "slug": "relief-for-salary-arrears",
    "name": "Relief for salary arrears (Section 89)",
-   "summary": "When salary or family pension arrives late in one lump, Section 89 relief taxes it as if paid in the years it was earned, so it doesn’t push you into a higher slab. File Form 10E first.",
-   "intro": "When salary or family pension arrives late in one lump, Section 89 relief taxes it as if paid in the years it was earned, so it doesn’t push you into a higher slab. File Form 10E first.",
+   "summary": "When salary or family pension arrives late in one lump, Section 89 relief (now section 157) taxes it as if paid in the years it was earned, so it doesn’t push you into a higher slab. File Form 39, which replaced Form 10E, first.",
+   "intro": "When salary or family pension arrives late in one lump, Section 89 relief (now section 157) taxes it as if paid in the years it was earned, so it doesn’t push you into a higher slab. File Form 39, which replaced Form 10E, first.",
    "topic": "Your salary",
    "kind": "Rebate or relief",
    "done_by": "You",
@@ -3964,16 +4261,25 @@
    ],
    "law": {
     "income_tax_act_1961": "89",
-    "income_tax_act_2025": null,
+    "income_tax_act_2025": "157",
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was section 89. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
+    "in_words": "Under the Income-tax Act, 1961 it was section 89. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 157."
    },
    "source": {
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax forms on the e-filing portal: Form 39",
+     "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-forms"
+    },
+    {
+     "name": "Income-tax Act, 2025, as amended by the Finance Act, 2026 (PDF)",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -3982,12 +4288,12 @@
      "detail": "Ask your employer how much of the payment belongs to each earlier year."
     },
     {
-     "title": "Fill Form 10E on the e-filing portal",
-     "detail": "It works out the tax with and without the arrears for each year involved."
+     "title": "Fill Form 39 on the e-filing portal",
+     "detail": "Form 39 replaced Form 10E from tax year 2026-27. It works out the tax with and without the arrears for each year involved."
     },
     {
-     "title": "File Form 10E before your return",
-     "detail": "The return claims the relief that Form 10E supports."
+     "title": "File Form 39 before your return",
+     "detail": "It is due by your return’s due date, and the return claims the relief that Form 39 supports."
     }
    ],
    "need": [
@@ -3995,7 +4301,7 @@
     "Your income for the years the arrears relate to"
    ],
    "watch_out": [
-    "No Form 10E, no relief: the department sends notices when it is missing.",
+    "No Form 39, no relief: the department sends notices when it is missing.",
     "It only helps if the earlier years were taxed at a lower rate than this one."
    ],
    "url": "https://manishpolidas.github.io/taxbachat/relief-for-salary-arrears/",
@@ -4031,8 +4337,17 @@
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025, section 202: the new regime and opting out of it",
+     "url": "https://www.incometaxindia.gov.in/w/section-202-76"
+    },
+    {
+     "name": "Income-tax returns help on the e-filing portal",
+     "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -4092,8 +4407,13 @@
     "name": "Income Tax Department",
     "url": "https://incometaxindia.gov.in/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025, Schedule III, item 12 (Income Tax Department, PDF)",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -4153,8 +4473,17 @@
     "name": "Income Tax Department",
     "url": "https://incometaxindia.gov.in/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025, sections 17 and 124 and Schedule III (Income Tax Department, PDF)",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"
+    },
+    {
+     "name": "Deductions for salaried individuals (e-filing portal)",
+     "url": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -4266,16 +4595,21 @@
    ],
    "law": {
     "income_tax_act_1961": "17(2)",
-    "income_tax_act_2025": null,
+    "income_tax_act_2025": "17(2)(c), 17(2)(d)",
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was section 17(2). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
+    "in_words": "Under the Income-tax Act, 1961 it was section 17(2). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 17(2)(c) and 17(2)(d)."
    },
    "source": {
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025, section 17(2)(c) and (d) (Income Tax Department, PDF)",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -4321,16 +4655,21 @@
    ],
    "law": {
     "income_tax_act_1961": "56(2)(x), 64",
-    "income_tax_act_2025": null,
+    "income_tax_act_2025": "92(2)(m), 99",
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was sections 56(2)(x) and 64. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
+    "in_words": "Under the Income-tax Act, 1961 it was sections 56(2)(x) and 64. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 92(2)(m) and 99."
    },
    "source": {
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025, sections 92(2)(m), 92(3) and 99 (Income Tax Department, PDF)",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -4381,22 +4720,27 @@
    ],
    "law": {
     "income_tax_act_1961": "56(2)(x)",
-    "income_tax_act_2025": null,
+    "income_tax_act_2025": "92(2)(m), 92(3)",
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was section 56(2)(x). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
+    "in_words": "Under the Income-tax Act, 1961 it was section 56(2)(x). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 92(2)(m) and 92(3)."
    },
    "source": {
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025, section 92(2)(m), (3) and (5)(g) (Income Tax Department, PDF)",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
     {
      "title": "Check who counts as a relative",
-     "detail": "Your spouse, parents, grandparents, children and grandchildren, brothers and sisters, your parents’ brothers and sisters, your spouse’s family on the same lines, and the spouses of all of these."
+     "detail": "Your spouse, parents, grandparents, children and grandchildren, brothers and sisters, your parents’ brothers and sisters, your spouse’s parents, grandparents, children, grandchildren, brothers and sisters, and the husbands and wives of all of these."
     },
     {
      "title": "Keep a record of large gifts",
@@ -4438,16 +4782,21 @@
    ],
    "law": {
     "income_tax_act_1961": "64(1)(iv)",
-    "income_tax_act_2025": null,
+    "income_tax_act_2025": "99(1)(a)(ii)",
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was section 64(1)(iv). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
+    "in_words": "Under the Income-tax Act, 1961 it was section 64(1)(iv). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 99(1)(a)(ii)."
    },
    "source": {
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025, section 99(1)(a)(ii) (Income Tax Department, PDF)",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -4495,16 +4844,25 @@
    ],
    "law": {
     "income_tax_act_1961": "2(31)",
-    "income_tax_act_2025": null,
+    "income_tax_act_2025": "2(77)",
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was section 2(31). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
+    "in_words": "Under the Income-tax Act, 1961 it was section 2(31). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 2(77)."
    },
    "source": {
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025, sections 2(77) and 99(3) (Income Tax Department, PDF)",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"
+    },
+    {
+     "name": "Hindu Undivided Family (e-filing portal)",
+     "url": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -4565,8 +4923,17 @@
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025, section 129 (Income Tax Department, PDF)",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"
+    },
+    {
+     "name": "Deductions for salaried individuals (e-filing portal)",
+     "url": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -4617,16 +4984,25 @@
    ],
    "law": {
     "income_tax_act_1961": "10(13A)",
-    "income_tax_act_2025": null,
+    "income_tax_act_2025": "11, Sch. III",
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was section 10(13A). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
+    "in_words": "Under the Income-tax Act, 1961 it was section 10(13A). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 11 and Schedule III."
    },
    "source": {
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025, Schedule III, item 11 (Income Tax Department, PDF)",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"
+    },
+    {
+     "name": "Form 124 FAQs (Income Tax Department, PDF)",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/form-124-faqs"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -4640,7 +5016,7 @@
     },
     {
      "title": "Give HR the details",
-     "detail": "The parent’s PAN if rent is over ₹1 lakh a year."
+     "detail": "In Form 124, the old Form 12BB, with your parent’s PAN if the rent is over ₹1 lakh a year."
     },
     {
      "title": "Your parent reports the rent",
@@ -4680,16 +5056,29 @@
    ],
    "law": {
     "income_tax_act_1961": "56(2)(x), 80TTB",
-    "income_tax_act_2025": null,
+    "income_tax_act_2025": "92(2)(m), 153",
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was sections 56(2)(x) and 80TTB. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
+    "in_words": "Under the Income-tax Act, 1961 it was sections 56(2)(x) and 80TTB. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 92(2)(m) and 153."
    },
    "source": {
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025, sections 92(3) and 153 (Income Tax Department, PDF)",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"
+    },
+    {
+     "name": "Form 121 FAQs (Income Tax Department, PDF)",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/form-121-faqs"
+    },
+    {
+     "name": "Senior and super senior citizens (e-filing portal)",
+     "url": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-2"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -4740,16 +5129,21 @@
    ],
    "law": {
     "income_tax_act_1961": "64(1A)",
-    "income_tax_act_2025": "99",
+    "income_tax_act_2025": "99(1)(c)",
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was section 64(1A). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 99."
+    "in_words": "Under the Income-tax Act, 1961 it was section 64(1A). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 99(1)(c)."
    },
    "source": {
     "name": "Income Tax Department",
     "url": "https://incometaxindia.gov.in/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025, section 99(1)(c) (Income Tax Department, PDF)",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -4784,8 +5178,8 @@
   {
    "slug": "pre-construction-interest",
    "name": "Interest paid before you get possession",
-   "summary": "Interest paid on a home loan before the home is finished is deducted in five equal parts, starting the year you get possession.",
-   "intro": "Interest paid on a home loan before the home is finished is deducted in five equal parts, starting the year you get possession.",
+   "summary": "Interest paid on a home loan before the home is finished is deducted in five equal parts, starting the year it is finished or bought.",
+   "intro": "Interest paid on a home loan before the home is finished is deducted in five equal parts, starting the year it is finished or bought.",
    "topic": "Your home",
    "kind": "Timing",
    "done_by": "You",
@@ -4799,16 +5193,25 @@
    ],
    "law": {
     "income_tax_act_1961": "24(b)",
-    "income_tax_act_2025": "22",
+    "income_tax_act_2025": "22(1)(c), 22(2)",
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was section 24(b). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 22."
+    "in_words": "Under the Income-tax Act, 1961 it was section 24(b). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 22(1)(c) and 22(2)."
    },
    "source": {
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025, section 22 (Gazette of India, 21 August 2025)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    },
+    {
+     "name": "Finance Act, 2026, section 38: the ₹2 lakh cap covers these instalments (Gazette of India)",
+     "url": "https://egazette.gov.in/WriteReadData/2026/269757.pdf"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -4818,7 +5221,7 @@
     },
     {
      "title": "Split it into five",
-     "detail": "One-fifth is deductible each year for five years, starting with the year of possession."
+     "detail": "One-fifth is deductible each year for five years, starting with the year the home is finished or bought."
     },
     {
      "title": "Add each year’s own interest",
@@ -4854,17 +5257,22 @@
     "Home loan"
    ],
    "law": {
-    "income_tax_act_1961": "23(2)",
-    "income_tax_act_2025": null,
+    "income_tax_act_1961": "23(2), 23(4)",
+    "income_tax_act_2025": "21(6), 21(7)",
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was section 23(2). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
+    "in_words": "Under the Income-tax Act, 1961 it was sections 23(2) and 23(4). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 21(6) and 21(7)."
    },
    "source": {
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025, sections 21 and 22 (Gazette of India, 21 August 2025)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -4874,7 +5282,7 @@
     },
     {
      "title": "Keep them unlet",
-     "detail": "A home you rent out is taxed on its actual rent instead."
+     "detail": "The nil value holds if you live there, or can’t for any reason, but not if the home is let at any time in the year or earns you some other benefit."
     },
     {
      "title": "Report both as self-occupied",
@@ -4914,16 +5322,21 @@
    ],
    "law": {
     "income_tax_act_1961": "10(13A), 24(b)",
-    "income_tax_act_2025": null,
+    "income_tax_act_2025": "11, 22, Sch. III",
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was sections 10(13A) and 24(b). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
+    "in_words": "Under the Income-tax Act, 1961 it was sections 10(13A) and 24(b). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 11, 22 and Schedule III."
    },
    "source": {
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025, section 22 and Schedule III, Table Sl. No. 11 (Gazette of India, 21 August 2025)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -4933,7 +5346,7 @@
     },
     {
      "title": "Claim both",
-     "detail": "HRA through your employer or in your return; interest under 24(b) and principal under 80C."
+     "detail": "HRA through your employer or in your return; interest under section 24(b) (now 22) and principal under 80C (now 123)."
     },
     {
      "title": "Treat the owned home correctly",
@@ -4969,16 +5382,21 @@
    ],
    "law": {
     "income_tax_act_1961": "24(a)",
-    "income_tax_act_2025": "22",
+    "income_tax_act_2025": "22(1)(a)",
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was section 24(a). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 22."
+    "in_words": "Under the Income-tax Act, 1961 it was section 24(a). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 22(1)(a)."
    },
    "source": {
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025, sections 20 to 22 (Gazette of India, 21 August 2025)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -5024,16 +5442,21 @@
    ],
    "law": {
     "income_tax_act_1961": "23(1)",
-    "income_tax_act_2025": null,
+    "income_tax_act_2025": "21(3)",
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was section 23(1). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
+    "in_words": "Under the Income-tax Act, 1961 it was section 23(1). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 21(3)."
    },
    "source": {
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025, section 21 (Gazette of India, 21 August 2025)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -5078,16 +5501,21 @@
    ],
    "law": {
     "income_tax_act_1961": "24(b)",
-    "income_tax_act_2025": "22",
+    "income_tax_act_2025": "22(1)(b)",
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was section 24(b). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 22."
+    "in_words": "Under the Income-tax Act, 1961 it was section 24(b). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 22(1)(b)."
    },
    "source": {
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025, sections 22, 109 and 202 (Gazette of India, 21 August 2025)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -5133,16 +5561,21 @@
    ],
    "law": {
     "income_tax_act_1961": "25A",
-    "income_tax_act_2025": null,
+    "income_tax_act_2025": "23",
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was section 25A. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
+    "in_words": "Under the Income-tax Act, 1961 it was section 25A. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 23."
    },
    "source": {
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025, sections 21 and 23 (Gazette of India, 21 August 2025)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -5188,16 +5621,21 @@
    ],
    "law": {
     "income_tax_act_1961": "26, 64",
-    "income_tax_act_2025": null,
+    "income_tax_act_2025": "24, 99",
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was sections 26 and 64. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
+    "in_words": "Under the Income-tax Act, 1961 it was sections 26 and 64. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 24 and 99."
    },
    "source": {
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025, sections 24, 25 and 99 (Gazette of India, 21 August 2025)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -5245,17 +5683,26 @@
     "Investor"
    ],
    "law": {
-    "income_tax_act_1961": "70, 74",
-    "income_tax_act_2025": null,
+    "income_tax_act_1961": "70, 74, 80",
+    "income_tax_act_2025": "108, 111, 121",
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was sections 70 and 74. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
+    "in_words": "Under the Income-tax Act, 1961 it was sections 70, 74 and 80. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 108, 111 and 121."
    },
    "source": {
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025, sections 108, 111, 121 and 175 (Gazette of India, 21 August 2025)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    },
+    {
+     "name": "Set off and carry forward of losses: questions on the new Act (e-filing portal)",
+     "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/set-offcarry-forward-losses"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -5281,7 +5728,7 @@
    ],
    "watch_out": [
     "A long-term loss can’t reduce short-term gains.",
-    "A loss from buying just before a dividend or bonus record date and selling soon after can be disallowed.",
+    "A loss on shares or fund units bought within three months before a bonus record date, and sold within nine months after it, is ignored while you keep the bonus ones.",
     "A late return loses the carry-forward."
    ],
    "url": "https://manishpolidas.github.io/taxbachat/tax-loss-harvesting/",
@@ -5313,9 +5760,18 @@
     "name": "Reserve Bank of India",
     "url": "https://www.rbi.org.in/"
    },
-   "sources": [],
-   "checked": null,
-   "changed_for_2026_27": "From 2026-27, bonds bought on the stock exchange no longer get the exemption at maturity.",
+   "sources": [
+    {
+     "name": "Finance Act, 2026, section 43: the new section 70(1)(x) (Gazette of India)",
+     "url": "https://egazette.gov.in/WriteReadData/2026/269757.pdf"
+    },
+    {
+     "name": "Income-tax Act, 2025, section 70 (Gazette of India, 21 August 2025)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    }
+   ],
+   "checked": "2026-12-08",
+   "changed_for_2026_27": "From 2026-27 the gain is tax-free only if you held the bond from its original issue until maturity: bonds bought on the stock exchange, and early redemptions, are now taxed.",
    "status": "open",
    "steps": [
     {
@@ -5593,16 +6049,21 @@
    ],
    "law": {
     "income_tax_act_1961": "10(15)(iv)(h)",
-    "income_tax_act_2025": "Sch. II",
+    "income_tax_act_2025": "11, Sch. II",
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was section 10(15)(iv)(h). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is Schedule II."
+    "in_words": "Under the Income-tax Act, 1961 it was section 10(15)(iv)(h). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 11 and Schedule II."
    },
    "source": {
     "name": "Income Tax Department",
     "url": "https://incometaxindia.gov.in/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025, section 11 and Schedule II, item 17 (Income Tax Department, PDF)",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -5662,8 +6123,13 @@
     "name": "Income Tax Department",
     "url": "https://incometaxindia.gov.in/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025, sections 2(101), 196, 197 and 198 (Income Tax Department, PDF)",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -6094,8 +6560,13 @@
     "name": "Income Tax Department",
     "url": "https://incometaxindia.gov.in/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025, sections 53, 78 and 92(2)(m) (Income Tax Department, PDF)",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -6109,7 +6580,7 @@
     },
     {
      "title": "Use the agreement date if you were paid early",
-     "detail": "If part of the price came by cheque or bank transfer on or before the date of the sale agreement, the stamp duty value on that date can be used instead of the one at registration."
+     "detail": "If part of the price came by account-payee cheque, bank transfer or another banking mode on or before the date of the sale agreement, the stamp duty value on that date can be used instead of the one at registration."
     },
     {
      "title": "Dispute a value that is too high",
@@ -6160,8 +6631,13 @@
     "name": "Income Tax Department",
     "url": "https://incometaxindia.gov.in/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025, sections 90(9), 90(10) and 197(3) (Income Tax Department, PDF)",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -6189,7 +6665,7 @@
    ],
    "watch_out": [
     "Work done before 1 April 2001 can’t be added again; it is already part of the 2001 value.",
-    "Residents can also compare 20% with indexation, which counts from 2001-02, with 12.5% without it, and pay the lower."
+    "For land and buildings, resident individuals and HUFs can also compare 20% with indexation, which counts from 2001-02, with 12.5% without it, and pay the lower."
    ],
    "url": "https://manishpolidas.github.io/taxbachat/property-bought-before-2001/",
    "markdown": "https://manishpolidas.github.io/taxbachat/property-bought-before-2001.md"
@@ -7060,9 +7536,18 @@
     "name": "Income Tax Department",
     "url": "https://incometaxindia.gov.in/"
    },
-   "sources": [],
-   "checked": null,
-   "changed_for_2026_27": "Form 128 replaced Form 13 from 1 April 2026, and applications can now be processed by an automated system as well as by an officer.",
+   "sources": [
+    {
+     "name": "Form 128 FAQs (Income Tax Department, PDF)",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/form-128-faqs"
+    },
+    {
+     "name": "Income-tax Act, 2025, section 395 (Income Tax Department, PDF)",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"
+    }
+   ],
+   "checked": "2026-12-09",
+   "changed_for_2026_27": "Form 128 replaced Form 13 from 1 April 2026, and the Finance Act, 2026 added a simpler online route for small taxpayers: the certificate is issued when conditions set in the rules are met.",
    "status": "open",
    "steps": [
     {
@@ -8960,8 +9445,21 @@
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Raise a rectification request: user manual (e-filing portal)",
+     "url": "https://www.incometax.gov.in/iec/foportal/help/how-to-perform-rectification"
+    },
+    {
+     "name": "Rectification FAQs (e-filing portal)",
+     "url": "https://www.incometax.gov.in/iec/foportal/help/perform-rectification-faq"
+    },
+    {
+     "name": "Income-tax Act, 2025, section 287 (Income Tax Department, PDF)",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -8997,7 +9495,7 @@
   {
    "slug": "reply-to-a-mismatch-notice",
    "name": "Reply within 30 days when the department proposes an adjustment",
-   "summary": "If the department writes that it plans to adjust your return, say for income in Form 26AS that you left out or a claim above its limit, you have 30 days to reply online. A good reply can stop the extra tax before it is charged.",
+   "summary": "If the department writes that it plans to adjust your return, say for a claim above its limit or a figure that doesn’t match your Form 130 or Form 26AS, you have 30 days to reply online. A good reply can stop the extra tax before it is charged.",
    "intro": "Before processing your return with an adjustment, the Centralised Processing Centre must tell you what it plans to change and why. If you don’t respond within 30 days, the change is made and any extra tax and interest becomes a demand. Reply in time, agreeing or explaining, and a wrong adjustment can be dropped.",
    "topic": "Every year",
    "kind": "Saves interest or a penalty",
@@ -9015,16 +9513,29 @@
    ],
    "law": {
     "income_tax_act_1961": "143(1)(a)",
-    "income_tax_act_2025": "270",
+    "income_tax_act_2025": "270(1)(a), 270(2)",
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was section 143(1)(a). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 270."
+    "in_words": "Under the Income-tax Act, 1961 it was section 143(1)(a). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 270(1)(a) and 270(2)."
    },
    "source": {
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "e-Proceedings user manual (e-filing portal)",
+     "url": "https://www.incometax.gov.in/iec/foportal/help/respond-to-e-proceedings"
+    },
+    {
+     "name": "e-Proceedings FAQs (e-filing portal)",
+     "url": "https://www.incometax.gov.in/iec/foportal/help/respond-to-e-proceedings-faq"
+    },
+    {
+     "name": "Income-tax Act, 2025, section 270 (Income Tax Department, PDF)",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -9034,7 +9545,7 @@
     },
     {
      "title": "Check each item against your records",
-     "detail": "It is often income shown in Form 26AS, or a deduction above its limit. Compare with AIS too, and work out whether the department or your return is right."
+     "detail": "It is often a deduction above its limit, or a figure that differs from your Form 130 or Form 26AS. Compare with AIS too, and work out whether the department or your return is right."
     },
     {
      "title": "Agree or disagree, with reasons",
@@ -9090,8 +9601,17 @@
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "e-Pay Tax (e-filing portal)",
+     "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/e-pay-tax"
+    },
+    {
+     "name": "Income-tax Act, 2025, sections 266, 423, 424 and 425 (Income Tax Department, PDF)",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [

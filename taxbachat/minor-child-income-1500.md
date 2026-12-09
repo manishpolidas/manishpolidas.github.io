@@ -2,13 +2,14 @@
 
 A minor child’s income from investments is added to the parent who earns more, but the first ₹1,500 a year for each child is exempt in the old regime.
 
-- Worth: Up to ₹468 a year on ₹1,500, per child, at the 30% slab plus 4% cess.
+- Worth: Up to ₹468 a year on ₹1,500, per child, at the 30% slab plus 4% cess. The sum: ₹1,500 × 31.2%, the 30% slab plus 4% cess = ₹468. In the 20% slab it would be ₹312, and in the 5% slab ₹78, or nothing if the rebate already clears your tax.
 - Deadline: None of its own. You claim it in your return for 2026-27, due 31 July 2027 for most salaried people.
 - Regime: Old regime only.
 - Kind: Tax-free income. Done by: You.
 - For: Parents.
-- Law: Under the Income-tax Act, 1961 it was section 10(32). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here.
+- Law: Under the Income-tax Act, 1961 it was section 10(32). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 11 and Schedule III.
 - Check it at: Income-tax e-filing portal, https://www.incometax.gov.in/iec/foportal/
+- Sources: Income-tax Act, 2025, section 99(1)(c) and Schedule III, item 17 (Income Tax Department, PDF), https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf (checked 2026-12-08)
 
 ## How to do it
 

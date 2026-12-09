@@ -1,14 +1,15 @@
 # Your own disability
 
-If you have a disability certified at 40% or more, ₹75,000 comes off your income every year, or ₹1.25 lakh at 80% or more, with no bills needed.
+If you are resident in India and have a disability certified at 40% or more, ₹75,000 comes off your income every year, or ₹1.25 lakh at 80% or more, with no bills needed.
 
-- Worth: Up to ₹39,000 a year on ₹1.25 lakh, for severe disability (80% or more).
+- Worth: Up to ₹39,000 a year on ₹1.25 lakh, for severe disability (80% or more), at the 30% slab plus 4% cess. The sum: ₹1,25,000 × 31.2%, the 30% slab plus 4% cess = ₹39,000. In the 20% slab it would be ₹26,000, and in the 5% slab ₹6,500, or nothing if the rebate already clears your tax.
 - Deadline: None of its own. You claim it in your return for 2026-27, due 31 July 2027 for most salaried people.
 - Regime: Old regime only.
 - Kind: Deduction. Done by: You.
 - For: People with a disability or caring for someone with one.
 - Law: Under the Income-tax Act, 1961 it was section 80U. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 154.
 - Check it at: Income-tax e-filing portal, https://www.incometax.gov.in/iec/foportal/
+- Sources: Income-tax Act, 2025, section 154 (Income Tax Department, PDF), https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf; Deductions for salaried individuals (e-filing portal), https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1 (checked 2026-12-08)
 
 ## How to do it
 

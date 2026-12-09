@@ -2,7 +2,7 @@
 
 NPS Vatsalya is a pension account you open for a child under 18. What you put in counts in the old regime, within the same extra ₹50,000 NPS deduction you get for your own account.
 
-- Worth: Up to ₹15,600 a year on ₹50,000, shared with your own NPS, at the 30% slab plus 4% cess.
+- Worth: Up to ₹15,600 a year on ₹50,000, shared with your own NPS, at the 30% slab plus 4% cess. The sum: ₹50,000 × 31.2%, the 30% slab plus 4% cess = ₹15,600. In the 20% slab it would be ₹10,400, and in the 5% slab ₹2,600, or nothing if the rebate already clears your tax.
 - Deadline: 31 March 2027, the last day of tax year 2026-27. What you pay or invest after it counts for next year.
 - Regime: Old regime only.
 - Kind: Deduction. Done by: You.

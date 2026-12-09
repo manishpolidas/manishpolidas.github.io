@@ -2,13 +2,14 @@
 
 What your employer puts into your NPS comes off your income up to 14% of basic pay and DA in the new regime and 10% in the old (14% for government staff), on top of the ₹1.5 lakh 80C limit.
 
-- Worth: Up to ₹2,34,000 a year on ₹7,50,000, the yearly cap on employer retirement money, at the 30% slab plus 4% cess.
+- Worth: Up to ₹2,34,000 a year on ₹7,50,000, the yearly cap on employer retirement money, at the 30% slab plus 4% cess. The sum: ₹7,50,000 × 31.2%, the 30% slab plus 4% cess = ₹2,34,000. In the 20% slab it would be ₹1,56,000, and in the 5% slab ₹39,000, or nothing if the rebate already clears your tax.
 - Deadline: 31 March 2027, the last day of tax year 2026-27. What you pay or invest after it counts for next year.
 - Regime: Works in both regimes.
 - Kind: Deduction. Done by: Your employer.
 - For: Salaried people, government employees and high earners.
 - Law: Under the Income-tax Act, 1961 it was section 80CCD(2). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 124.
 - Check it at: PFRDA (NPS), https://www.pfrda.org.in/
+- Sources: Income-tax Act, 2025, section 124: contributions to the pension scheme, https://www.incometaxindia.gov.in/w/section-124-98; Income-tax Act, 2025, as amended by the Finance Act, 2026 (PDF), https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf (checked 2026-12-08)
 
 ## How to do it
 
@@ -25,6 +26,6 @@ What your employer puts into your NPS comes off your income up to 14% of basic p
 ## Watch out for
 
 - The money is locked until 60, apart from limited partial withdrawals.
-- At 60, up to 60% can come out tax-free; the pension from the annuity you buy is taxed as it is paid.
+- At 60, private-sector savers can now take up to 80% as a lump sum, but only 60% of the corpus is tax-free. The pension from the annuity you buy is taxed as it is paid.
 
 Page: https://manishpolidas.github.io/taxbachat/employer-nps-contribution/. Tax year 2026-27, updated 7 December 2026. Information, not advice.

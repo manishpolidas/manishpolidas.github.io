@@ -9,6 +9,7 @@ Most capital gains cost less once the asset turns long-term, and on listed share
 - For: Investors, people with ESOPs or RSUs and homeowners and home-loan borrowers.
 - Law: Under the Income-tax Act, 1961 it was sections 2(42A), 111A, 112 and 112A. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 2(101), 196, 197 and 198.
 - Check it at: Income Tax Department, https://incometaxindia.gov.in/
+- Sources: Income-tax Act, 2025, sections 2(101), 196, 197 and 198 (Income Tax Department, PDF), https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf (checked 2026-12-08)
 
 ## How to do it
 

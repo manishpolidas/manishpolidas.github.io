@@ -2,7 +2,7 @@
 
 Tuition fees you pay to a school, college or university in India count for 80C in the old regime. Each parent can claim for up to two children, for the fees they actually pay.
 
-- Worth: Up to ₹46,800 a year on ₹1,50,000, under 80C, at the 30% slab plus 4% cess.
+- Worth: Up to ₹46,800 a year on ₹1,50,000, under 80C, at the 30% slab plus 4% cess. The sum: ₹1,50,000 × 31.2%, the 30% slab plus 4% cess = ₹46,800. In the 20% slab it would be ₹31,200, and in the 5% slab ₹7,800, or nothing if the rebate already clears your tax.
 - Deadline: 31 March 2027, the last day of tax year 2026-27. What you pay or invest after it counts for next year.
 - Regime: Old regime only.
 - Kind: Deduction. Done by: You.

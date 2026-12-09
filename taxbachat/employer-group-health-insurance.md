@@ -7,8 +7,9 @@ Health insurance your employer buys for you and your family is not added to your
 - Regime: Works in both regimes.
 - Kind: Tax-free income. Done by: Your employer.
 - For: Salaried people and government employees.
-- Law: Under the Income-tax Act, 1961 it was section 17(2). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here.
+- Law: Under the Income-tax Act, 1961 it was section 17(2). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 17(2)(c) and 17(2)(d).
 - Check it at: Income-tax e-filing portal, https://www.incometax.gov.in/iec/foportal/
+- Sources: Income-tax Act, 2025, section 17(2)(c) and (d) (Income Tax Department, PDF), https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf (checked 2026-12-08)
 
 ## How to do it
 

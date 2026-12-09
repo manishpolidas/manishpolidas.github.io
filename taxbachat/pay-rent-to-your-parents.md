@@ -7,14 +7,15 @@ If you live in a home your parent owns, you can pay a fair rent and claim HRA, a
 - Regime: Old regime only.
 - Kind: Structure. Done by: You.
 - For: Salaried people, people paying rent and people supporting their parents.
-- Law: Under the Income-tax Act, 1961 it was section 10(13A). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here.
+- Law: Under the Income-tax Act, 1961 it was section 10(13A). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 11 and Schedule III.
 - Check it at: Income-tax e-filing portal, https://www.incometax.gov.in/iec/foportal/
+- Sources: Income-tax Act, 2025, Schedule III, item 11 (Income Tax Department, PDF), https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf; Form 124 FAQs (Income Tax Department, PDF), https://www.incometaxindia.gov.in/documents/d/guest/form-124-faqs (checked 2026-12-08)
 
 ## How to do it
 
 1. **Sign a rent agreement**: Between you and the parent who owns the home, at a rent close to what the market pays.
 2. **Pay by bank every month**: From your account to theirs; cash is hard to prove.
-3. **Give HR the details**: The parent’s PAN if rent is over ₹1 lakh a year.
+3. **Give HR the details**: In Form 124, the old Form 12BB, with your parent’s PAN if the rent is over ₹1 lakh a year.
 4. **Your parent reports the rent**: As house property income after a 30% deduction; with little other income they may owe nothing.
 
 ## What you need

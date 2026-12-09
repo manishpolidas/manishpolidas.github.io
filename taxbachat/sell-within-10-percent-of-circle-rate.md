@@ -9,12 +9,13 @@ The stamp duty value, often called the circle rate or ready reckoner rate, is th
 - For: Homeowners and home-loan borrowers, landlords and investors.
 - Law: Under the Income-tax Act, 1961 it was sections 50C, 43CA and 56(2)(x). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 78, 53 and 92(2)(m).
 - Check it at: Income Tax Department, https://incometaxindia.gov.in/
+- Sources: Income-tax Act, 2025, sections 53, 78 and 92(2)(m) (Income Tax Department, PDF), https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf (checked 2026-12-08)
 
 ## How to do it
 
 1. **Find the stamp duty value**: Your state’s stamp duty or registration website, or the sub-registrar’s office, gives the value of the property on the date of the deal.
 2. **Check the 110% test**: If the stamp duty value is no more than 110% of your price, your actual price is used. On a stamp duty value of ₹1 crore, any price of about ₹90.91 lakh or more is safe.
-3. **Use the agreement date if you were paid early**: If part of the price came by cheque or bank transfer on or before the date of the sale agreement, the stamp duty value on that date can be used instead of the one at registration.
+3. **Use the agreement date if you were paid early**: If part of the price came by account-payee cheque, bank transfer or another banking mode on or before the date of the sale agreement, the stamp duty value on that date can be used instead of the one at registration.
 4. **Dispute a value that is too high**: If the stamp duty value is above the market value, you can ask the tax officer to refer it to a Valuation Officer. If that officer’s figure is higher, the stamp duty value still applies.
 
 ## What you need

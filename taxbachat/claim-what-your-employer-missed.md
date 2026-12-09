@@ -9,6 +9,7 @@ Missed your employer’s proof deadline? HRA, 80C, 80D and home-loan interest le
 - For: Salaried people and government employees.
 - Law: Under the Income-tax Act, 1961 it was section 139. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 263.
 - Check it at: Income-tax e-filing portal, https://www.incometax.gov.in/iec/foportal/
+- Sources: Income-tax Act, 2025, section 202: the new regime and opting out of it, https://www.incometaxindia.gov.in/w/section-202-76; Income-tax returns help on the e-filing portal, https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns (checked 2026-12-08)
 
 ## How to do it
 

@@ -9,7 +9,8 @@ TDS is only an advance on your tax. A freelancer billing ₹20 lakh under presum
 - For: The self-employed and business owners.
 - Law: Under the Income-tax Act, 1961 it was section 197. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 395.
 - Check it at: Income Tax Department, https://incometaxindia.gov.in/
-- Changed for 2026-27: Form 128 replaced Form 13 from 1 April 2026, and applications can now be processed by an automated system as well as by an officer.
+- Changed for 2026-27: Form 128 replaced Form 13 from 1 April 2026, and the Finance Act, 2026 added a simpler online route for small taxpayers: the certificate is issued when conditions set in the rules are met.
+- Sources: Form 128 FAQs (Income Tax Department, PDF), https://www.incometaxindia.gov.in/documents/d/guest/form-128-faqs; Income-tax Act, 2025, section 395 (Income Tax Department, PDF), https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf (checked 2026-12-09)
 
 ## How to do it
 

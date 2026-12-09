@@ -7,13 +7,14 @@ You can claim HRA for the home you rent and interest and principal on a home you
 - Regime: Old regime only.
 - Kind: Structure. Done by: You.
 - For: Homeowners and home-loan borrowers, people paying rent and salaried people.
-- Law: Under the Income-tax Act, 1961 it was sections 10(13A) and 24(b). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here.
+- Law: Under the Income-tax Act, 1961 it was sections 10(13A) and 24(b). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 11, 22 and Schedule III.
 - Check it at: Income-tax e-filing portal, https://www.incometax.gov.in/iec/foportal/
+- Sources: Income-tax Act, 2025, section 22 and Schedule III, Table Sl. No. 11 (Gazette of India, 21 August 2025), https://egazette.gov.in/WriteReadData/2025/265620.pdf (checked 2026-12-08)
 
 ## How to do it
 
 1. **Own one home, rent where you live**: Typically the owned home is in another city, still being built, or too far from work.
-2. **Claim both**: HRA through your employer or in your return; interest under 24(b) and principal under 80C.
+2. **Claim both**: HRA through your employer or in your return; interest under section 24(b) (now 22) and principal under 80C (now 123).
 3. **Treat the owned home correctly**: If it’s empty it is self-occupied at nil value; if you let it out, its rent is taxed and the full interest counts.
 
 ## What you need

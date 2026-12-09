@@ -2,7 +2,7 @@
 
 Equity-linked savings schemes are mutual funds with a three-year lock-in. Up to ₹1.5 lakh a year counts for 80C in the old regime; gains above ₹1.25 lakh a year are taxed at 12.5% when you sell.
 
-- Worth: Up to ₹46,800 a year on ₹1,50,000, under 80C, at the 30% slab plus 4% cess.
+- Worth: Up to ₹46,800 a year on ₹1,50,000, under 80C, at the 30% slab plus 4% cess. The sum: ₹1,50,000 × 31.2%, the 30% slab plus 4% cess = ₹46,800. In the 20% slab it would be ₹31,200, and in the 5% slab ₹7,800, or nothing if the rebate already clears your tax.
 - Deadline: 31 March 2027, the last day of tax year 2026-27. What you pay or invest after it counts for next year.
 - Regime: Old regime only.
 - Kind: Deduction. Done by: You.

@@ -7,8 +7,9 @@ Parents of a child with a disability often build savings in the child’s name f
 - Regime: Works in both regimes.
 - Kind: Structure. Done by: You.
 - For: People with a disability or caring for someone with one and parents.
-- Law: Under the Income-tax Act, 1961 it was section 64(1A). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 99.
+- Law: Under the Income-tax Act, 1961 it was section 64(1A). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 99(1)(c).
 - Check it at: Income Tax Department, https://incometaxindia.gov.in/
+- Sources: Income-tax Act, 2025, section 99(1)(c) (Income Tax Department, PDF), https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf (checked 2026-12-08)
 
 ## How to do it
 

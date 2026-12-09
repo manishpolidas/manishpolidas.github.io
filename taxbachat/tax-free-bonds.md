@@ -7,8 +7,9 @@ There have been no new issues since 2016, but many of these bonds still have yea
 - Regime: Works in both regimes.
 - Kind: Tax-free income. Done by: You.
 - For: Investors, senior citizens and high earners.
-- Law: Under the Income-tax Act, 1961 it was section 10(15)(iv)(h). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is Schedule II.
+- Law: Under the Income-tax Act, 1961 it was section 10(15)(iv)(h). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 11 and Schedule II.
 - Check it at: Income Tax Department, https://incometaxindia.gov.in/
+- Sources: Income-tax Act, 2025, section 11 and Schedule II, item 17 (Income Tax Department, PDF), https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf (checked 2026-12-08)
 
 ## How to do it
 

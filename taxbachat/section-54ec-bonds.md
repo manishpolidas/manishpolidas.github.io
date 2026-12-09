@@ -2,7 +2,7 @@
 
 Put long-term gains from selling land or a building into 54EC bonds within 6 months of the sale, up to ₹50 lakh, and that gain isn’t taxed; the bonds are locked in for 5 years.
 
-- Worth: Up to ₹6,50,000 a year on ₹50 lakh, the cap, at 12.5% plus cess.
+- Worth: Up to ₹6,50,000 a year on ₹50 lakh, the cap, at 12.5% plus cess. The sum: ₹50,00,000 × 13%, the 12.5% rate plus 4% cess = ₹6,50,000.
 - Deadline: It has no calendar date: it comes with a sale, a job change or retirement. Where there is a time limit, the steps say how long you have.
 - Regime: Works in both regimes.
 - Kind: Tax-free income. Done by: You.

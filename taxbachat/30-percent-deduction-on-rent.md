@@ -7,8 +7,9 @@ From the rent you receive, after municipal taxes, 30% is deducted for repairs an
 - Regime: Works in both regimes.
 - Kind: Deduction. Done by: You.
 - For: Landlords.
-- Law: Under the Income-tax Act, 1961 it was section 24(a). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 22.
+- Law: Under the Income-tax Act, 1961 it was section 24(a). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 22(1)(a).
 - Check it at: Income-tax e-filing portal, https://www.incometax.gov.in/iec/foportal/
+- Sources: Income-tax Act, 2025, sections 20 to 22 (Gazette of India, 21 August 2025), https://egazette.gov.in/WriteReadData/2025/265620.pdf (checked 2026-12-08)
 
 ## How to do it
 

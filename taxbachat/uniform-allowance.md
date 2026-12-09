@@ -9,6 +9,7 @@ Police and defence staff, nurses, airline crew, hotel staff and many factory wor
 - For: Salaried people, government employees and the armed forces and Agniveers.
 - Law: Under the Income-tax Act, 1961 and its rules it was section 10(14)(i) and Rule 2BB. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 11 and Schedule III.
 - Check it at: Income Tax Department, https://incometaxindia.gov.in/
+- Sources: Income-tax Act, 2025, Schedule III, item 12 (Income Tax Department, PDF), https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf (checked 2026-12-08)
 
 ## How to do it
 

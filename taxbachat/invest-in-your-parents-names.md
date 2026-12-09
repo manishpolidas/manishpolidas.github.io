@@ -7,8 +7,9 @@ Money you gift your parents is theirs, so its interest is taxed at their lower s
 - Regime: Works in both regimes.
 - Kind: Structure. Done by: You.
 - For: People supporting their parents, high earners and investors.
-- Law: Under the Income-tax Act, 1961 it was sections 56(2)(x) and 80TTB. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here.
+- Law: Under the Income-tax Act, 1961 it was sections 56(2)(x) and 80TTB. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 92(2)(m) and 153.
 - Check it at: Income-tax e-filing portal, https://www.incometax.gov.in/iec/foportal/
+- Sources: Income-tax Act, 2025, sections 92(3) and 153 (Income Tax Department, PDF), https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf; Form 121 FAQs (Income Tax Department, PDF), https://www.incometaxindia.gov.in/documents/d/guest/form-121-faqs; Senior and super senior citizens (e-filing portal), https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-2 (checked 2026-12-08)
 
 ## How to do it
 

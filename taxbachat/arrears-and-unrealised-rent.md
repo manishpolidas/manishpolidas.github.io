@@ -7,8 +7,9 @@ Rent arrears or unpaid rent you recover later are taxed in the year you get them
 - Regime: Works in both regimes.
 - Kind: Timing. Done by: You.
 - For: Landlords.
-- Law: Under the Income-tax Act, 1961 it was section 25A. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here.
+- Law: Under the Income-tax Act, 1961 it was section 25A. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 23.
 - Check it at: Income-tax e-filing portal, https://www.incometax.gov.in/iec/foportal/
+- Sources: Income-tax Act, 2025, sections 21 and 23 (Gazette of India, 21 August 2025), https://egazette.gov.in/WriteReadData/2025/265620.pdf (checked 2026-12-08)
 
 ## How to do it
 

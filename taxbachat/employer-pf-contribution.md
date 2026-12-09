@@ -1,14 +1,15 @@
 # Your employer’s EPF contribution
 
-The employer’s share is pay that isn’t taxed when it goes in, earns tax-free interest, and comes out tax-free after five years of service. The one limit is a ₹7.5 lakh yearly ceiling on all the retirement money your employer puts in for you.
+The employer’s share is pay that isn’t taxed when it goes in, earns tax-free interest, and comes out tax-free after five years of service. The main limit is a ₹7.5 lakh yearly ceiling on all the retirement money your employer puts in for you.
 
-- Worth: Up to ₹2,34,000 a year on ₹7,50,000, the yearly cap on employer EPF, NPS and superannuation money, at the 30% slab plus 4% cess.
+- Worth: Up to ₹2,34,000 a year on ₹7,50,000, the yearly cap on employer EPF, NPS and superannuation money, at the 30% slab plus 4% cess. The sum: ₹7,50,000 × 31.2%, the 30% slab plus 4% cess = ₹2,34,000. In the 20% slab it would be ₹1,56,000, and in the 5% slab ₹39,000, or nothing if the rebate already clears your tax.
 - Deadline: None of its own. You claim it in your return for 2026-27, due 31 July 2027 for most salaried people.
 - Regime: Works in both regimes.
 - Kind: Tax-free income. Done by: Your employer.
 - For: Salaried people, government employees and high earners.
-- Law: Under the Income-tax Act, 1961 it was sections 17(2)(vii) and 17(2)(viia). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 17.
+- Law: Under the Income-tax Act, 1961 it was sections 17(2)(vii) and 17(2)(viia). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 17(1)(h) and 17(1)(i).
 - Check it at: Income Tax Department, https://incometaxindia.gov.in/
+- Sources: Income-tax Act, 2025, section 17(1)(h) and (i) (Income Tax Department, PDF), https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf (checked 2026-12-08)
 
 ## How to do it
 

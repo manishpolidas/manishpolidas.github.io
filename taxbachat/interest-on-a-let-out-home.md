@@ -7,8 +7,9 @@ Interest on a loan for a home you rent out comes off its rent in full, in both r
 - Regime: Works in both regimes.
 - Kind: Deduction. Done by: You.
 - For: Landlords and homeowners and home-loan borrowers.
-- Law: Under the Income-tax Act, 1961 it was section 24(b). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 22.
+- Law: Under the Income-tax Act, 1961 it was section 24(b). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 22(1)(b).
 - Check it at: Income-tax e-filing portal, https://www.incometax.gov.in/iec/foportal/
+- Sources: Income-tax Act, 2025, sections 22, 109 and 202 (Gazette of India, 21 August 2025), https://egazette.gov.in/WriteReadData/2025/265620.pdf (checked 2026-12-08)
 
 ## How to do it
 

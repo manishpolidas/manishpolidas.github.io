@@ -36,9 +36,60 @@
   TB.showMine = function () {
     var a = document.getElementById("mine");
     if (!a) return;
-    a.hidden = !TB.list.length;
+    a.hidden = !TB.list.length && !a.hasAttribute("data-always");
     a.lastChild.textContent = TB.list.length || "";
   };
+
+  // Theme: the switch in the header stores tb-theme; with nothing stored, the device's setting decides.
+  // A script in <head> applies a stored choice before the page paints.
+  var darkMQ = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
+  TB.isDark = function () {
+    var t = root.getAttribute("data-theme");
+    return t ? t === "dark" : !!(darkMQ && darkMQ.matches);
+  };
+  function readTheme() {
+    var t = null;
+    try { t = localStorage.getItem("tb-theme"); } catch (e) {}
+    if (t === "dark" || t === "light") root.setAttribute("data-theme", t);
+    else root.removeAttribute("data-theme");
+  }
+  function paintTheme() {
+    var d = TB.isDark(), b = document.getElementById("theme"), m = document.querySelector('meta[name="theme-color"]');
+    if (b) {
+      b.setAttribute("aria-pressed", d);
+      b.title = d ? "Switch to the light theme" : "Switch to the dark theme";
+    }
+    if (m) m.setAttribute("content", d ? "#121417" : "#E4E6E9");
+    try { document.dispatchEvent(new CustomEvent("tb-theme", { detail: { dark: d } })); } catch (e) {}
+  }
+  TB.setTheme = function (t) {
+    root.setAttribute("data-theme", t);
+    try { localStorage.setItem("tb-theme", t); } catch (e) {}
+    paintTheme();
+  };
+  if (darkMQ) {
+    var onDevice = function () { if (!root.hasAttribute("data-theme")) paintTheme(); };
+    if (darkMQ.addEventListener) darkMQ.addEventListener("change", onDevice);
+    else if (darkMQ.addListener) darkMQ.addListener(onDevice);
+  }
+
+  // The menu in the header closes on a click outside it and on Escape.
+  function closeMenus(except) {
+    document.querySelectorAll("details.menu[open]").forEach(function (d) {
+      if (d !== except) d.removeAttribute("open");
+    });
+  }
+  document.addEventListener("click", function (e) {
+    closeMenus(e.target.closest && e.target.closest("details.menu"));
+    if (e.target.closest && e.target.closest("#theme")) TB.setTheme(TB.isDark() ? "light" : "dark");
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    var d = document.querySelector("details.menu[open]");
+    if (!d) return;
+    d.removeAttribute("open");
+    d.querySelector("summary").focus();
+  });
   TB.saveList = function () {
     try {
       localStorage.setItem("tb-list", JSON.stringify(TB.list));
@@ -127,8 +178,17 @@
     TB.showMine();
     TB.onFresh.forEach(function (f) { f(); });
   }
-  addEventListener("pageshow", function (e) { if (e.persisted) refresh(); });
-  addEventListener("storage", function (e) { if (e.key === "tb-list") refresh(); });
+  addEventListener("pageshow", function (e) {
+    if (!e.persisted) return;
+    refresh();
+    closeMenus();
+    readTheme();
+    paintTheme();
+  });
+  addEventListener("storage", function (e) {
+    if (e.key === "tb-list") refresh();
+    if (e.key === "tb-theme") { readTheme(); paintTheme(); }
+  });
 
   document.addEventListener("click", function (e) {
     var t = e.target.closest && e.target.closest("[data-saveall],[data-wa],#save,[data-ics-one],[data-copy-from]");
@@ -162,6 +222,7 @@
   TB.onFresh.push(paintSave);
 
   TB.showMine();
+  paintTheme();
   countdowns();
   paintSave();
 })();

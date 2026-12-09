@@ -9,6 +9,7 @@ Self-assessment tax is the balance you pay yourself. Three kinds of interest can
 - For: Salaried people, the self-employed and business owners, investors, landlords and high earners.
 - Law: Under the Income-tax Act, 1961 it was sections 140A, 234A, 234B and 234C. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 266, 423, 424 and 425.
 - Check it at: Income-tax e-filing portal, https://www.incometax.gov.in/iec/foportal/
+- Sources: e-Pay Tax (e-filing portal), https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/e-pay-tax; Income-tax Act, 2025, sections 266, 423, 424 and 425 (Income Tax Department, PDF), https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf (checked 2026-12-08)
 
 ## How to do it
 

@@ -7,12 +7,13 @@ Money or property from a relative, gifts received on your marriage and anything 
 - Regime: Works in both regimes.
 - Kind: Tax-free income. Done by: You.
 - For: Salaried people, the self-employed and business owners, parents, NRIs and returning Indians and students and first-jobbers.
-- Law: Under the Income-tax Act, 1961 it was section 56(2)(x). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here.
+- Law: Under the Income-tax Act, 1961 it was section 56(2)(x). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 92(2)(m) and 92(3).
 - Check it at: Income-tax e-filing portal, https://www.incometax.gov.in/iec/foportal/
+- Sources: Income-tax Act, 2025, section 92(2)(m), (3) and (5)(g) (Income Tax Department, PDF), https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf (checked 2026-12-08)
 
 ## How to do it
 
-1. **Check who counts as a relative**: Your spouse, parents, grandparents, children and grandchildren, brothers and sisters, your parents’ brothers and sisters, your spouse’s family on the same lines, and the spouses of all of these.
+1. **Check who counts as a relative**: Your spouse, parents, grandparents, children and grandchildren, brothers and sisters, your parents’ brothers and sisters, your spouse’s parents, grandparents, children, grandchildren, brothers and sisters, and the husbands and wives of all of these.
 2. **Keep a record of large gifts**: A gift letter and a bank transfer show where the money came from if the department asks.
 3. **Show it as exempt income**: Report large gifts in the exempt income part of your return so your bank records match.
 

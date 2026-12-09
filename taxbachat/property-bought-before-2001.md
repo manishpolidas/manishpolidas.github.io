@@ -9,6 +9,7 @@ Old property often carries a tiny purchase price on paper. The law lets you swap
 - For: Homeowners and home-loan borrowers, landlords, senior citizens and investors.
 - Law: Under the Income-tax Act, 1961 it was section 55(2)(b). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 90.
 - Check it at: Income Tax Department, https://incometaxindia.gov.in/
+- Sources: Income-tax Act, 2025, sections 90(9), 90(10) and 197(3) (Income Tax Department, PDF), https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf (checked 2026-12-08)
 
 ## How to do it
 
@@ -26,6 +27,6 @@ Old property often carries a tiny purchase price on paper. The law lets you swap
 ## Watch out for
 
 - Work done before 1 April 2001 can’t be added again; it is already part of the 2001 value.
-- Residents can also compare 20% with indexation, which counts from 2001-02, with 12.5% without it, and pay the lower.
+- For land and buildings, resident individuals and HUFs can also compare 20% with indexation, which counts from 2001-02, with 12.5% without it, and pay the lower.
 
 Page: https://manishpolidas.github.io/taxbachat/property-bought-before-2001/. Tax year 2026-27, updated 7 December 2026. Information, not advice.

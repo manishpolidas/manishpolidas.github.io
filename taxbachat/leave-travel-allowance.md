@@ -7,14 +7,15 @@ The fare for trips within India while on leave, for you and your family, is tax-
 - Regime: Old regime only.
 - Kind: Tax-free income. Done by: Your employer.
 - For: Salaried people and government employees.
-- Law: Under the Income-tax Act, 1961 it was section 10(5). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here.
+- Law: Under the Income-tax Act, 1961 and its rules it was section 10(5) and Rule 2B. Under the Income-tax Act, 2025 and its rules, which apply from 1 April 2026, it is section 11, Schedule III and Rule 278.
 - Check it at: Income Tax Department, https://incometaxindia.gov.in/
+- Sources: Income-tax Rules, 2026, rule 278: travel concession, https://www.incometaxindia.gov.in/w/rule-278-1; Form 124, the statement of claims you give your employer (PDF), https://www.incometaxindia.gov.in/documents/d/guest/form-no-124 (checked 2026-12-08)
 
 ## How to do it
 
 1. **Check your salary has LTA**: It has to be part of your pay, and the exemption can’t be more than the LTA amount.
 2. **Travel within India on leave**: Economy air fare, AC first-class rail fare or bus fare by the shortest route counts. Hotels, food and sightseeing don’t.
-3. **Claim it with your employer**: Hand in tickets and boarding passes by your employer’s cut-off, usually before the year’s last payroll.
+3. **Claim it with your employer**: Hand in tickets and boarding passes with Form 124, which replaced Form 12BB, by your employer’s cut-off, usually before the year’s last payroll.
 4. **Plan two trips between 2026 and 2029**: Two journeys count in each block of four calendar years. One unused journey can move into the first year of the next block.
 
 ## What you need

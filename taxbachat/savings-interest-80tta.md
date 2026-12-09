@@ -2,7 +2,7 @@
 
 Up to ₹10,000 a year of interest on savings accounts with banks, co-operative banks and the post office comes off income in the old regime, unless you are a resident aged 60 or more.
 
-- Worth: Up to ₹3,120 a year on ₹10,000 of interest, at the 30% slab plus 4% cess.
+- Worth: Up to ₹3,120 a year on ₹10,000 of interest, at the 30% slab plus 4% cess. The sum: ₹10,000 × 31.2%, the 30% slab plus 4% cess = ₹3,120. In the 20% slab it would be ₹2,080, and in the 5% slab ₹520, or nothing if the rebate already clears your tax.
 - Deadline: None of its own. You claim it in your return for 2026-27, due 31 July 2027 for most salaried people.
 - Regime: Old regime only.
 - Kind: Deduction. Done by: You.

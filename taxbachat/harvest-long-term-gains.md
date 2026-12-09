@@ -2,13 +2,14 @@
 
 Sell equity holdings with up to ₹1.25 lakh of long-term gain before 31 March and buy them back, so the gain is tax-free and your cost goes up for next time.
 
-- Worth: Up to ₹16,250 a year on ₹1.25 lakh of gains each year, at 12.5% plus 4% cess.
+- Worth: Up to ₹16,250 a year on ₹1.25 lakh of gains each year, at 12.5% plus 4% cess. The sum: ₹1,25,000 × 13%, the 12.5% rate plus 4% cess = ₹16,250.
 - Deadline: 31 March 2027, the last day of tax year 2026-27. What you pay or invest after it counts for next year.
 - Regime: Works in both regimes.
 - Kind: Timing. Done by: You.
 - For: Investors.
 - Law: Under the Income-tax Act, 1961 it was section 112A. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 198.
 - Check it at: Income-tax e-filing portal, https://www.incometax.gov.in/iec/foportal/
+- Sources: Income-tax Act, 2025, section 198 (Gazette of India, 21 August 2025), https://egazette.gov.in/WriteReadData/2025/265620.pdf (checked 2026-12-08)
 
 ## How to do it
 

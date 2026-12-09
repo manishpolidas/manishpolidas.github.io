@@ -2,7 +2,7 @@
 
 Up to ₹50,000 a year that you put into your own NPS Tier I account comes off your income in the old regime, on top of the ₹1.5 lakh 80C limit.
 
-- Worth: Up to ₹15,600 a year on ₹50,000, over and above 80C, at the 30% slab plus 4% cess.
+- Worth: Up to ₹15,600 a year on ₹50,000, over and above 80C, at the 30% slab plus 4% cess. The sum: ₹50,000 × 31.2%, the 30% slab plus 4% cess = ₹15,600. In the 20% slab it would be ₹10,400, and in the 5% slab ₹2,600, or nothing if the rebate already clears your tax.
 - Deadline: 31 March 2027, the last day of tax year 2026-27. What you pay or invest after it counts for next year.
 - Regime: Old regime only.
 - Kind: Deduction. Done by: You.

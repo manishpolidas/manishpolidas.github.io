@@ -2,7 +2,7 @@
 
 Sell a long-term asset that isn’t a house, such as shares, gold or a plot, put the whole net proceeds into one house in India in time, and the gain isn’t taxed, up to ₹10 crore; invest only part and only that share of the gain is exempt.
 
-- Worth: Up to ₹1.3 crore a year on ₹10 crore invested, the cap, at 12.5% plus cess.
+- Worth: Up to ₹1.3 crore a year on ₹10 crore invested, the cap, at 12.5% plus cess. The sum: ₹10 crore × 13%, the 12.5% rate plus 4% cess = ₹1.3 crore.
 - Deadline: It has no calendar date: it comes with a sale, a job change or retirement. Where there is a time limit, the steps say how long you have.
 - Regime: Works in both regimes.
 - Kind: Tax-free income. Done by: You.

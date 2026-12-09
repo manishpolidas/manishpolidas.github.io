@@ -1,0 +1,1529 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TaxBachat//Tax calendar 2026-27//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:TaxBachat tax calendar 2026-27
+X-WR-TIMEZONE:Asia/Kolkata
+BEGIN:VEVENT
+UID:gstr1-2026-12-20261211@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:TaxBachat: GSTR-1 for November (monthly filers)
+DESCRIPTION:Outward supplies for November\, for GST-registered businesses t
+ hat file monthly. Quarterly filers (QRMP) have their own dates. Details: h
+ ttps://manishpolidas.github.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GSTR-1 for November (monthly filers) is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GSTR-1 for November (monthly filers) is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:adv3-2026-20261215@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+SUMMARY:TaxBachat: Third advance tax instalment\, 75% in all
+DESCRIPTION:Your payments for 2026-27 should add up to 75% of your tax by 1
+ 5 December. A shortfall costs interest\, 1% a month. Pay on the e-filing p
+ ortal or at your bank. Details: https://manishpolidas.github.io/taxbachat/
+ calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Third advance tax instalment\, 75% in all is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Third advance tax instalment\, 75% in all is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gstr3b-2026-12-20261220@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+SUMMARY:TaxBachat: GSTR-3B for November (monthly filers)
+DESCRIPTION:Summary return and tax payment for November\, for monthly filer
+ s. Details: https://manishpolidas.github.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GSTR-3B for November (monthly filers) is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GSTR-3B for November (monthly filers) is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:belated-ay2627-20261231@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:TaxBachat: Last day for a late return for 2025-26
+DESCRIPTION:If you have not filed the return for income earned in 2025-26\,
+  this is the last day. The fee is ₹1\,000 if your income is up to ₹5 l
+ akh and ₹5\,000 otherwise\, plus interest on any tax due\, and most loss
+ es cannot be carried forward. Details: https://manishpolidas.github.io/tax
+ bachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Last day for a late return for 2025-26 is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Last day for a late return for 2025-26 is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fastds-2026-20261231@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:TaxBachat: Last day to declare foreign assets under FAST-DS 2026
+DESCRIPTION:A one-time window for small taxpayers who did not report foreig
+ n income or assets. It opened on 16 August 2026 and closes today. Read the
+  FAQs for who can use it and what it costs before you decide. Details: htt
+ ps://manishpolidas.github.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Last day to declare foreign assets under FAST-DS 2026 is due in
+  a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Last day to declare foreign assets under FAST-DS 2026 is due to
+ morrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gstr9-2025-26-20261231@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:TaxBachat: Annual GST return (GSTR-9) for 2025-26
+DESCRIPTION:Registered businesses above the small-taxpayer limit file the a
+ nnual return and reconciliation. The date is sometimes extended: check the
+  GST portal. Details: https://manishpolidas.github.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Annual GST return (GSTR-9) for 2025-26 is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Annual GST return (GSTR-9) for 2025-26 is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tds-2027-01-20270107@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:TaxBachat: Deposit TDS and TCS for December
+DESCRIPTION:TDS and TCS collected in December are deposited by the 7th. If 
+ you pay no one who needs TDS\, ignore this. Details: https://manishpolidas
+ .github.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Deposit TDS and TCS for December is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Deposit TDS and TCS for December is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gstr1-2027-01-20270111@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:TaxBachat: GSTR-1 for December (monthly filers)
+DESCRIPTION:Outward supplies for December\, for GST-registered businesses t
+ hat file monthly. Quarterly filers (QRMP) have their own dates. Details: h
+ ttps://manishpolidas.github.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GSTR-1 for December (monthly filers) is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GSTR-1 for December (monthly filers) is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cmp08-q3-20270118@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:TaxBachat: Composition scheme payment statement (CMP-08)\, October 
+ to December
+DESCRIPTION:Taxpayers in the composition scheme pay and file CMP-08 for the
+  quarter. Details: https://manishpolidas.github.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Composition scheme payment statement (CMP-08)\, October to Dece
+ mber is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Composition scheme payment statement (CMP-08)\, October to Dece
+ mber is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gstr3b-2027-01-20270120@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:TaxBachat: GSTR-3B for December (monthly filers)
+DESCRIPTION:Summary return and tax payment for December\, for monthly filer
+ s. Details: https://manishpolidas.github.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GSTR-3B for December (monthly filers) is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GSTR-3B for December (monthly filers) is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tdsq3-2027-20270131@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:TaxBachat: Quarterly TDS return for October to December
+DESCRIPTION:Due for employers and others who deducted TDS. Details: https:/
+ /manishpolidas.github.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Quarterly TDS return for October to December is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Quarterly TDS return for October to December is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tds-2027-02-20270207@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270207
+DTEND;VALUE=DATE:20270208
+SUMMARY:TaxBachat: Deposit TDS and TCS for January
+DESCRIPTION:TDS and TCS collected in January are deposited by the 7th. If y
+ ou pay no one who needs TDS\, ignore this. Details: https://manishpolidas.
+ github.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Deposit TDS and TCS for January is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Deposit TDS and TCS for January is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gstr1-2027-02-20270211@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270211
+DTEND;VALUE=DATE:20270212
+SUMMARY:TaxBachat: GSTR-1 for January (monthly filers)
+DESCRIPTION:Outward supplies for January\, for GST-registered businesses th
+ at file monthly. Quarterly filers (QRMP) have their own dates. Details: ht
+ tps://manishpolidas.github.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GSTR-1 for January (monthly filers) is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GSTR-1 for January (monthly filers) is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gstr3b-2027-02-20270220@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+SUMMARY:TaxBachat: GSTR-3B for January (monthly filers)
+DESCRIPTION:Summary return and tax payment for January\, for monthly filers
+ . Details: https://manishpolidas.github.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GSTR-3B for January (monthly filers) is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GSTR-3B for January (monthly filers) is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tds-2027-03-20270307@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270307
+DTEND;VALUE=DATE:20270308
+SUMMARY:TaxBachat: Deposit TDS and TCS for February
+DESCRIPTION:TDS and TCS collected in February are deposited by the 7th. If 
+ you pay no one who needs TDS\, ignore this. Details: https://manishpolidas
+ .github.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Deposit TDS and TCS for February is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Deposit TDS and TCS for February is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gstr1-2027-03-20270311@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270311
+DTEND;VALUE=DATE:20270312
+SUMMARY:TaxBachat: GSTR-1 for February (monthly filers)
+DESCRIPTION:Outward supplies for February\, for GST-registered businesses t
+ hat file monthly. Quarterly filers (QRMP) have their own dates. Details: h
+ ttps://manishpolidas.github.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GSTR-1 for February (monthly filers) is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GSTR-1 for February (monthly filers) is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:adv4-2027-20270315@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:TaxBachat: Last advance tax instalment\, 100%
+DESCRIPTION:Pay what is left of your 2026-27 tax. If you use the presumptiv
+ e scheme for a small business or profession\, you pay all of it once\, by 
+ this date. Details: https://manishpolidas.github.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Last advance tax instalment\, 100% is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Last advance tax instalment\, 100% is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gstr3b-2027-03-20270320@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270321
+SUMMARY:TaxBachat: GSTR-3B for February (monthly filers)
+DESCRIPTION:Summary return and tax payment for February\, for monthly filer
+ s. Details: https://manishpolidas.github.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GSTR-3B for February (monthly filers) is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GSTR-3B for February (monthly filers) is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:mar31-80c-20270331@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:TaxBachat: Last day to invest for 80C\, 80D\, NPS and the other ded
+ uctions
+DESCRIPTION:The tax year ends today. Money must reach the investment or ins
+ urer by this date to count for 2026-27: PPF\, ELSS\, tax-saver FD\, life i
+ nsurance\, health insurance\, NPS (extra ₹50\,000). Deductions work only
+  in the old regime. Details: https://manishpolidas.github.io/taxbachat/cal
+ endar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Last day to invest for 80C\, 80D\, NPS and the other deductions
+  is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Last day to invest for 80C\, 80D\, NPS and the other deductions
+  is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:mar31-harvest-20270331@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:TaxBachat: Last day to book gains and losses before the year ends
+DESCRIPTION:Selling listed shares or equity funds before today uses this ye
+ ar’s ₹1.25 lakh exemption on long-term gains and sets off losses. Deta
+ ils: https://manishpolidas.github.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Last day to book gains and losses before the year ends is due i
+ n a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Last day to book gains and losses before the year ends is due t
+ omorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:mar31-msme-20270331@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:TaxBachat: Pay small suppliers within 45 days\, counted to today
+DESCRIPTION:Pay registered micro and small suppliers within the agreed time
+ \, at most 45 days. Late\, the cost is allowed only in the year you actual
+ ly pay. Details: https://manishpolidas.github.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Pay small suppliers within 45 days\, counted to today is due in
+  a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Pay small suppliers within 45 days\, counted to today is due to
+ morrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:revised-ay2627-20270331@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:TaxBachat: Last day to correct your 2025-26 return (revised return)
+DESCRIPTION:You can revise a return for 2025-26 until 31 March 2027\, up fr
+ om 31 December. For a revision after 31 December 2026 there is a fee: ₹1
+ \,000 if your income is up to ₹5 lakh\, ₹5\,000 otherwise. Details: ht
+ tps://manishpolidas.github.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Last day to correct your 2025-26 return (revised return) is due
+  in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Last day to correct your 2025-26 return (revised return) is due
+  tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:apr1-forms-20270401@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270401
+DTEND;VALUE=DATE:20270402
+SUMMARY:TaxBachat: New tax year 2027-28: refresh your Form 121 and tell HR 
+ your regime
+DESCRIPTION:Banks and companies need a new Form 121 (the old 15G and 15H) e
+ ach year if your tax will be nil. Tell your employer your regime and rent 
+ in Form 124 at the start of the year. Details: https://manishpolidas.githu
+ b.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:New tax year 2027-28: refresh your Form 121 and tell HR your re
+ gime is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:New tax year 2027-28: refresh your Form 121 and tell HR your re
+ gime is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tcs-2027-04-20270407@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270407
+DTEND;VALUE=DATE:20270408
+SUMMARY:TaxBachat: Deposit TCS for March
+DESCRIPTION:TCS collected in March is deposited by 7 April. TDS for March i
+ s due on 30 April. Details: https://manishpolidas.github.io/taxbachat/cale
+ ndar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Deposit TCS for March is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Deposit TCS for March is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gstr1-2027-04-20270411@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270411
+DTEND;VALUE=DATE:20270412
+SUMMARY:TaxBachat: GSTR-1 for March (monthly filers)
+DESCRIPTION:Outward supplies for March\, for GST-registered businesses that
+  file monthly. Quarterly filers (QRMP) have their own dates. Details: http
+ s://manishpolidas.github.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GSTR-1 for March (monthly filers) is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GSTR-1 for March (monthly filers) is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gstr3b-2027-04-20270420@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270420
+DTEND;VALUE=DATE:20270421
+SUMMARY:TaxBachat: GSTR-3B for March (monthly filers)
+DESCRIPTION:Summary return and tax payment for March\, for monthly filers. 
+ Details: https://manishpolidas.github.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GSTR-3B for March (monthly filers) is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GSTR-3B for March (monthly filers) is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gstr4-2027-20270430@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:TaxBachat: Composition scheme annual return (GSTR-4)
+DESCRIPTION:Taxpayers in the composition scheme file the annual return for 
+ 2026-27. Details: https://manishpolidas.github.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Composition scheme annual return (GSTR-4) is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Composition scheme annual return (GSTR-4) is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tds-march-2027-20270430@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:TaxBachat: TDS for March: deposit by 30 April
+DESCRIPTION:TDS deducted in March is deposited by 30 April\, not the 7th. T
+ DS and TCS for other months are due on the 7th of the next month. Details:
+  https://manishpolidas.github.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:TDS for March: deposit by 30 April is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:TDS for March: deposit by 30 April is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tds-2027-05-20270507@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270507
+DTEND;VALUE=DATE:20270508
+SUMMARY:TaxBachat: Deposit TDS and TCS for April
+DESCRIPTION:TDS and TCS collected in April are deposited by the 7th. If you
+  pay no one who needs TDS\, ignore this. Details: https://manishpolidas.gi
+ thub.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Deposit TDS and TCS for April is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Deposit TDS and TCS for April is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gstr1-2027-05-20270511@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270511
+DTEND;VALUE=DATE:20270512
+SUMMARY:TaxBachat: GSTR-1 for April (monthly filers)
+DESCRIPTION:Outward supplies for April\, for GST-registered businesses that
+  file monthly. Quarterly filers (QRMP) have their own dates. Details: http
+ s://manishpolidas.github.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GSTR-1 for April (monthly filers) is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GSTR-1 for April (monthly filers) is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gstr3b-2027-05-20270520@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270520
+DTEND;VALUE=DATE:20270521
+SUMMARY:TaxBachat: GSTR-3B for April (monthly filers)
+DESCRIPTION:Summary return and tax payment for April\, for monthly filers. 
+ Details: https://manishpolidas.github.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GSTR-3B for April (monthly filers) is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GSTR-3B for April (monthly filers) is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tdsq4-2027-20270531@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270531
+DTEND;VALUE=DATE:20270601
+SUMMARY:TaxBachat: Quarterly TDS return for January to March
+DESCRIPTION:Due for employers and others who deducted TDS. Details: https:/
+ /manishpolidas.github.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Quarterly TDS return for January to March is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Quarterly TDS return for January to March is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tds-2027-06-20270607@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270607
+DTEND;VALUE=DATE:20270608
+SUMMARY:TaxBachat: Deposit TDS and TCS for May
+DESCRIPTION:TDS and TCS collected in May are deposited by the 7th. If you p
+ ay no one who needs TDS\, ignore this. Details: https://manishpolidas.gith
+ ub.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Deposit TDS and TCS for May is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Deposit TDS and TCS for May is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gstr1-2027-06-20270611@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270611
+DTEND;VALUE=DATE:20270612
+SUMMARY:TaxBachat: GSTR-1 for May (monthly filers)
+DESCRIPTION:Outward supplies for May\, for GST-registered businesses that f
+ ile monthly. Quarterly filers (QRMP) have their own dates. Details: https:
+ //manishpolidas.github.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GSTR-1 for May (monthly filers) is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GSTR-1 for May (monthly filers) is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:adv1-2027-20270615@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270615
+DTEND;VALUE=DATE:20270616
+SUMMARY:TaxBachat: First advance tax instalment for 2027-28\, 15%
+DESCRIPTION:The new tax year’s first instalment. Details: https://manishp
+ olidas.github.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:First advance tax instalment for 2027-28\, 15% is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:First advance tax instalment for 2027-28\, 15% is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f130-2027-20270615@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270615
+DTEND;VALUE=DATE:20270616
+SUMMARY:TaxBachat: Employers issue Form 130 for 2026-27
+DESCRIPTION:Your employer gives you Form 130 for tax year 2026-27 by mid-Ju
+ ne. Details: https://manishpolidas.github.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Employers issue Form 130 for 2026-27 is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Employers issue Form 130 for 2026-27 is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gstr3b-2027-06-20270620@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270620
+DTEND;VALUE=DATE:20270621
+SUMMARY:TaxBachat: GSTR-3B for May (monthly filers)
+DESCRIPTION:Summary return and tax payment for May\, for monthly filers. De
+ tails: https://manishpolidas.github.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GSTR-3B for May (monthly filers) is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GSTR-3B for May (monthly filers) is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tds-2027-07-20270707@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270707
+DTEND;VALUE=DATE:20270708
+SUMMARY:TaxBachat: Deposit TDS and TCS for June
+DESCRIPTION:TDS and TCS collected in June are deposited by the 7th. If you 
+ pay no one who needs TDS\, ignore this. Details: https://manishpolidas.git
+ hub.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Deposit TDS and TCS for June is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Deposit TDS and TCS for June is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gstr1-2027-07-20270711@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270711
+DTEND;VALUE=DATE:20270712
+SUMMARY:TaxBachat: GSTR-1 for June (monthly filers)
+DESCRIPTION:Outward supplies for June\, for GST-registered businesses that 
+ file monthly. Quarterly filers (QRMP) have their own dates. Details: https
+ ://manishpolidas.github.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GSTR-1 for June (monthly filers) is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GSTR-1 for June (monthly filers) is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gstr3b-2027-07-20270720@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270720
+DTEND;VALUE=DATE:20270721
+SUMMARY:TaxBachat: GSTR-3B for June (monthly filers)
+DESCRIPTION:Summary return and tax payment for June\, for monthly filers. D
+ etails: https://manishpolidas.github.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GSTR-3B for June (monthly filers) is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GSTR-3B for June (monthly filers) is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:forms-before-itr-20270731@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270731
+DTEND;VALUE=DATE:20270801
+SUMMARY:TaxBachat: Foreign tax credit form and arrears relief form: file be
+ fore your return
+DESCRIPTION:If you claim credit for tax paid abroad (Form 67 under the old 
+ rules) or relief for salary arrears (Form 10E under the old rules)\, file 
+ the form on the e-filing portal before you submit your return. The Income-
+ tax Rules\, 2026 may use new form numbers. Details: https://manishpolidas.
+ github.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Foreign tax credit form and arrears relief form: file before yo
+ ur return is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Foreign tax credit form and arrears relief form: file before yo
+ ur return is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:itr12-ty2627-20270731@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270731
+DTEND;VALUE=DATE:20270801
+SUMMARY:TaxBachat: File your return for tax year 2026-27 (salary\, investme
+ nts\, no business)
+DESCRIPTION:The first returns under the Income-tax Act\, 2025. The portal s
+ ays the return “is not due until July 2027”\; the date for ITR-1 and I
+ TR-2 filers stays 31 July. Pay any tax due before you file\, and check you
+ r AIS first. Details: https://manishpolidas.github.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:File your return for tax year 2026-27 (salary\, investments\, n
+ o business) is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:File your return for tax year 2026-27 (salary\, investments\, n
+ o business) is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tdsq1-2027-20270731@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270731
+DTEND;VALUE=DATE:20270801
+SUMMARY:TaxBachat: Quarterly TDS return for April to June
+DESCRIPTION:Due for employers and others who deducted TDS. Details: https:/
+ /manishpolidas.github.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Quarterly TDS return for April to June is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Quarterly TDS return for April to June is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tds-2027-08-20270807@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270807
+DTEND;VALUE=DATE:20270808
+SUMMARY:TaxBachat: Deposit TDS and TCS for July
+DESCRIPTION:TDS and TCS collected in July are deposited by the 7th. If you 
+ pay no one who needs TDS\, ignore this. Details: https://manishpolidas.git
+ hub.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Deposit TDS and TCS for July is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Deposit TDS and TCS for July is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gstr1-2027-08-20270811@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270811
+DTEND;VALUE=DATE:20270812
+SUMMARY:TaxBachat: GSTR-1 for July (monthly filers)
+DESCRIPTION:Outward supplies for July\, for GST-registered businesses that 
+ file monthly. Quarterly filers (QRMP) have their own dates. Details: https
+ ://manishpolidas.github.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GSTR-1 for July (monthly filers) is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GSTR-1 for July (monthly filers) is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gstr3b-2027-08-20270820@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270820
+DTEND;VALUE=DATE:20270821
+SUMMARY:TaxBachat: GSTR-3B for July (monthly filers)
+DESCRIPTION:Summary return and tax payment for July\, for monthly filers. D
+ etails: https://manishpolidas.github.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GSTR-3B for July (monthly filers) is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GSTR-3B for July (monthly filers) is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:itr34-ty2627-20270831@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270831
+DTEND;VALUE=DATE:20270901
+SUMMARY:TaxBachat: File your return for 2026-27 (business or profession\, n
+ o audit)
+DESCRIPTION:Due for ITR-3 and ITR-4 filers who need no audit\, and for part
+ ners in such firms. The Finance Act\, 2026 made 31 August the permanent da
+ te for these filers. Details: https://manishpolidas.github.io/taxbachat/ca
+ lendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:File your return for 2026-27 (business or profession\, no audit
+ ) is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:File your return for 2026-27 (business or profession\, no audit
+ ) is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tds-2027-09-20270907@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270907
+DTEND;VALUE=DATE:20270908
+SUMMARY:TaxBachat: Deposit TDS and TCS for August
+DESCRIPTION:TDS and TCS collected in August are deposited by the 7th. If yo
+ u pay no one who needs TDS\, ignore this. Details: https://manishpolidas.g
+ ithub.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Deposit TDS and TCS for August is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Deposit TDS and TCS for August is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gstr1-2027-09-20270911@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270911
+DTEND;VALUE=DATE:20270912
+SUMMARY:TaxBachat: GSTR-1 for August (monthly filers)
+DESCRIPTION:Outward supplies for August\, for GST-registered businesses tha
+ t file monthly. Quarterly filers (QRMP) have their own dates. Details: htt
+ ps://manishpolidas.github.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GSTR-1 for August (monthly filers) is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GSTR-1 for August (monthly filers) is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:adv2-2027-20270915@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270915
+DTEND;VALUE=DATE:20270916
+SUMMARY:TaxBachat: Second advance tax instalment for 2027-28\, 45% in all
+DESCRIPTION:Tax year 2027-28. Details: https://manishpolidas.github.io/taxb
+ achat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Second advance tax instalment for 2027-28\, 45% in all is due i
+ n a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Second advance tax instalment for 2027-28\, 45% in all is due t
+ omorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gstr3b-2027-09-20270920@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270920
+DTEND;VALUE=DATE:20270921
+SUMMARY:TaxBachat: GSTR-3B for August (monthly filers)
+DESCRIPTION:Summary return and tax payment for August\, for monthly filers.
+  Details: https://manishpolidas.github.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GSTR-3B for August (monthly filers) is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GSTR-3B for August (monthly filers) is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:audit-report-2027-20270930@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270930
+DTEND;VALUE=DATE:20271001
+SUMMARY:TaxBachat: Tax audit report due
+DESCRIPTION:If your business needs a tax audit\, the auditor’s report is 
+ due one month before the return date: 30 September 2027 if the return is d
+ ue on 31 October. Details: https://manishpolidas.github.io/taxbachat/calen
+ dar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tax audit report due is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tax audit report due is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tds-2027-10-20271007@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20271007
+DTEND;VALUE=DATE:20271008
+SUMMARY:TaxBachat: Deposit TDS and TCS for September
+DESCRIPTION:TDS and TCS collected in September are deposited by the 7th. If
+  you pay no one who needs TDS\, ignore this. Details: https://manishpolida
+ s.github.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Deposit TDS and TCS for September is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Deposit TDS and TCS for September is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gstr1-2027-10-20271011@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20271011
+DTEND;VALUE=DATE:20271012
+SUMMARY:TaxBachat: GSTR-1 for September (monthly filers)
+DESCRIPTION:Outward supplies for September\, for GST-registered businesses 
+ that file monthly. Quarterly filers (QRMP) have their own dates. Details: 
+ https://manishpolidas.github.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GSTR-1 for September (monthly filers) is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GSTR-1 for September (monthly filers) is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gstr3b-2027-10-20271020@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20271020
+DTEND;VALUE=DATE:20271021
+SUMMARY:TaxBachat: GSTR-3B for September (monthly filers)
+DESCRIPTION:Summary return and tax payment for September\, for monthly file
+ rs. Details: https://manishpolidas.github.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GSTR-3B for September (monthly filers) is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GSTR-3B for September (monthly filers) is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:itr-audit-ty2627-20271031@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20271031
+DTEND;VALUE=DATE:20271101
+SUMMARY:TaxBachat: File your return for 2026-27 (audit cases)
+DESCRIPTION:Due for people whose accounts need a tax audit. Details: https:
+ //manishpolidas.github.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:File your return for 2026-27 (audit cases) is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:File your return for 2026-27 (audit cases) is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tdsq2-2027-20271031@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20271031
+DTEND;VALUE=DATE:20271101
+SUMMARY:TaxBachat: Quarterly TDS return for July to September
+DESCRIPTION:Due for employers and others who deducted TDS. Details: https:/
+ /manishpolidas.github.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Quarterly TDS return for July to September is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Quarterly TDS return for July to September is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tds-2027-11-20271107@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20271107
+DTEND;VALUE=DATE:20271108
+SUMMARY:TaxBachat: Deposit TDS and TCS for October
+DESCRIPTION:TDS and TCS collected in October are deposited by the 7th. If y
+ ou pay no one who needs TDS\, ignore this. Details: https://manishpolidas.
+ github.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Deposit TDS and TCS for October is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Deposit TDS and TCS for October is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gstr1-2027-11-20271111@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20271111
+DTEND;VALUE=DATE:20271112
+SUMMARY:TaxBachat: GSTR-1 for October (monthly filers)
+DESCRIPTION:Outward supplies for October\, for GST-registered businesses th
+ at file monthly. Quarterly filers (QRMP) have their own dates. Details: ht
+ tps://manishpolidas.github.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GSTR-1 for October (monthly filers) is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GSTR-1 for October (monthly filers) is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gstr3b-2027-11-20271120@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20271120
+DTEND;VALUE=DATE:20271121
+SUMMARY:TaxBachat: GSTR-3B for October (monthly filers)
+DESCRIPTION:Summary return and tax payment for October\, for monthly filers
+ . Details: https://manishpolidas.github.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GSTR-3B for October (monthly filers) is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GSTR-3B for October (monthly filers) is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:itr-tp-ty2627-20271130@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20271130
+DTEND;VALUE=DATE:20271201
+SUMMARY:TaxBachat: File your return for 2026-27 (transfer pricing cases)
+DESCRIPTION:Due for people with international or specified domestic transac
+ tions that need a transfer pricing report. Details: https://manishpolidas.
+ github.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:File your return for 2026-27 (transfer pricing cases) is due in
+  a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:File your return for 2026-27 (transfer pricing cases) is due to
+ morrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tds-2027-12-20271207@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20271207
+DTEND;VALUE=DATE:20271208
+SUMMARY:TaxBachat: Deposit TDS and TCS for November
+DESCRIPTION:TDS and TCS collected in November are deposited by the 7th. If 
+ you pay no one who needs TDS\, ignore this. Details: https://manishpolidas
+ .github.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Deposit TDS and TCS for November is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Deposit TDS and TCS for November is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gstr1-2027-12-20271211@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20271211
+DTEND;VALUE=DATE:20271212
+SUMMARY:TaxBachat: GSTR-1 for November (monthly filers)
+DESCRIPTION:Outward supplies for November\, for GST-registered businesses t
+ hat file monthly. Quarterly filers (QRMP) have their own dates. Details: h
+ ttps://manishpolidas.github.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GSTR-1 for November (monthly filers) is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GSTR-1 for November (monthly filers) is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:adv3-2027-20271215@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20271215
+DTEND;VALUE=DATE:20271216
+SUMMARY:TaxBachat: Third advance tax instalment for 2027-28\, 75% in all
+DESCRIPTION:Tax year 2027-28. Details: https://manishpolidas.github.io/taxb
+ achat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Third advance tax instalment for 2027-28\, 75% in all is due in
+  a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Third advance tax instalment for 2027-28\, 75% in all is due to
+ morrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gstr3b-2027-12-20271220@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20271220
+DTEND;VALUE=DATE:20271221
+SUMMARY:TaxBachat: GSTR-3B for November (monthly filers)
+DESCRIPTION:Summary return and tax payment for November\, for monthly filer
+ s. Details: https://manishpolidas.github.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GSTR-3B for November (monthly filers) is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:GSTR-3B for November (monthly filers) is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:belated-ty2627-20271231@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:TaxBachat: Last day for a late return for 2026-27
+DESCRIPTION:A late return under the new Act is allowed within nine months o
+ f the end of the tax year. The fee is ₹1\,000 if income is up to ₹5 la
+ kh and ₹5\,000 otherwise. Details: https://manishpolidas.github.io/taxba
+ chat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Last day for a late return for 2026-27 is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Last day for a late return for 2026-27 is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gstr9-2026-27-20271231@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:TaxBachat: Annual GST return (GSTR-9) for 2026-27
+DESCRIPTION:Registered businesses above the small-taxpayer limit file the a
+ nnual return. The date is sometimes extended. Details: https://manishpolid
+ as.github.io/taxbachat/calendar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Annual GST return (GSTR-9) for 2026-27 is due in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Annual GST return (GSTR-9) for 2026-27 is due tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:revised-ty2627-20280331@taxbachat
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20280331
+DTEND;VALUE=DATE:20280401
+SUMMARY:TaxBachat: Last day to correct your 2026-27 return (revised return)
+DESCRIPTION:Under the Income-tax Act\, 2025 you have 12 months from the end
+  of the tax year to revise. A revision after nine months (31 December 2027
+ ) carries a fee. Details: https://manishpolidas.github.io/taxbachat/calend
+ ar/
+URL:https://manishpolidas.github.io/taxbachat/calendar/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Last day to correct your 2026-27 return (revised return) is due
+  in a week
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Last day to correct your 2026-27 return (revised return) is due
+  tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

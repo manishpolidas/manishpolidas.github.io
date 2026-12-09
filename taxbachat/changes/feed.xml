@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en-IN">
+<title>TaxBachat: what changed in Indian income tax and GST</title>
+<subtitle>Changes to the law that affect individuals and small businesses, with their status. Information, not advice.</subtitle>
+<link rel="self" type="application/atom+xml" href="https://manishpolidas.github.io/taxbachat/changes/feed.xml"/>
+<link rel="alternate" type="text/html" href="https://manishpolidas.github.io/taxbachat/changes/"/>
+<id>https://manishpolidas.github.io/taxbachat/changes/</id>
+<updated>2026-12-09T00:00:00+05:30</updated>
+<author><name>TaxBachat</name></author>
+<entry>
+<title>Return date for audit cases moved to 21 November 2026</title>
+<link rel="alternate" type="text/html" href="https://manishpolidas.github.io/taxbachat/changes/#circular-07-2026"/>
+<link rel="related" type="text/html" href="https://www.incometaxindia.gov.in/documents/d/guest/circular-7-2026-pdf" title="CBDT Circular 07/2026"/>
+<id>https://manishpolidas.github.io/taxbachat/changes/#circular-07-2026</id>
+<updated>2026-09-28T00:00:00+05:30</updated>
+<published>2026-09-28T00:00:00+05:30</published>
+<category term="force" label="In force"/>
+<category term="filing" label="Returns and filing"/>
+<summary type="text">In force. CBDT Circular 07/2026 moved the date for the 2025-26 return of people who need a tax audit from 31 October to 21 November 2026, and the date for the audit report from 30 September to 21 October. Interest for paying tax late still runs from the original date. Affects: Businesses and professionals whose accounts need an audit.</summary>
+</entry>
+<entry>
+<title>FAST-DS 2026: one-time window to disclose foreign assets</title>
+<link rel="alternate" type="text/html" href="https://manishpolidas.github.io/taxbachat/changes/#fast-ds-2026"/>
+<link rel="related" type="text/html" href="https://www.incometaxindia.gov.in/documents/81799/15520974/FAST-DS-FAQs.pdf" title="Income Tax Department: FAST-DS FAQs"/>
+<id>https://manishpolidas.github.io/taxbachat/changes/#fast-ds-2026</id>
+<updated>2026-08-16T00:00:00+05:30</updated>
+<published>2026-08-16T00:00:00+05:30</published>
+<category term="force" label="In force"/>
+<category term="nri" label="NRIs and foreign assets"/>
+<category term="filing" label="Returns and filing"/>
+<summary type="text">In force. A scheme in the Finance Act, 2026 for small taxpayers who did not report foreign income or assets. The rules were notified on 14 August 2026 (Notification 114/2026) and the window runs from 16 August to 31 December 2026. Read the FAQs for who can use it and what it costs before you apply. Affects: Residents, returning NRIs and people with shares or accounts abroad that were never reported.</summary>
+</entry>
+<entry>
+<title>Returns for tax year 2026-27 are the first under the new Act</title>
+<link rel="alternate" type="text/html" href="https://manishpolidas.github.io/taxbachat/changes/#ty-2026-27-first-return"/>
+<link rel="related" type="text/html" href="https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/%20income%20tax%20returns-faq" title="Income-tax e-filing portal: return filing FAQs (Income-tax Act, 2025)"/>
+<id>https://manishpolidas.github.io/taxbachat/changes/#ty-2026-27-first-return</id>
+<updated>2026-04-01T00:00:00+05:30</updated>
+<published>2026-04-01T00:00:00+05:30</published>
+<category term="later" label="Enacted, starts later"/>
+<category term="law" label="The new Act and rules"/>
+<category term="filing" label="Returns and filing"/>
+<summary type="text">Enacted, starts later. Income earned from 1 April 2026 is filed in 2027 under the Income-tax Act, 2025: a late return is allowed for nine months after the tax year and a revised return for twelve. The return for 2025-26 is still under the 1961 Act, with late filing until 31 December 2026 and revision until 31 March 2027. Affects: Everyone who files a return.</summary>
+</entry>
+<entry>
+<title>HRA: eight cities get the 50% limit</title>
+<link rel="alternate" type="text/html" href="https://manishpolidas.github.io/taxbachat/changes/#hra-50-percent-cities"/>
+<link rel="related" type="text/html" href="https://wm.incometaxindia.gov.in/web/guest/w/rule-279-1" title="Income-tax Rules, 2026: rule 279, HRA"/>
+<id>https://manishpolidas.github.io/taxbachat/changes/#hra-50-percent-cities</id>
+<updated>2026-04-01T00:00:00+05:30</updated>
+<published>2026-04-01T00:00:00+05:30</published>
+<category term="force" label="In force"/>
+<category term="salary" label="Salary and forms"/>
+<summary type="text">In force. The Income-tax Rules, 2026 give Bengaluru, Hyderabad, Pune and Ahmedabad the 50% of basic salary limit for HRA, up from 40%, alongside Delhi, Mumbai, Kolkata and Chennai. Affects: Salaried people who pay rent in these cities and use the old regime.</summary>
+</entry>
+<entry>
+<title>Higher limits for meals, gifts, loans, allowances and a company car</title>
+<link rel="alternate" type="text/html" href="https://manishpolidas.github.io/taxbachat/changes/#perquisite-limits-2026"/>
+<link rel="related" type="text/html" href="https://wm.incometaxindia.gov.in/w/rule-15-23" title="Income-tax Rules, 2026: rule 15, perquisites"/>
+<id>https://manishpolidas.github.io/taxbachat/changes/#perquisite-limits-2026</id>
+<updated>2026-04-01T00:00:00+05:30</updated>
+<published>2026-04-01T00:00:00+05:30</published>
+<category term="force" label="In force"/>
+<category term="salary" label="Salary and forms"/>
+<summary type="text">In force. The Income-tax Rules, 2026 raised tax-free limits: ₹200 a meal (from ₹50), gifts and vouchers under ₹15,000 a year (from ₹5,000), an interest-free loan up to ₹2 lakh (from ₹20,000), children’s education allowance ₹3,000 a month a child (from ₹100), hostel allowance ₹9,000 (from ₹300), and new values for a car and driver from your employer. Affects: Salaried people.</summary>
+</entry>
+<entry>
+<title>Form 16 is now Form 130; Forms 15G and 15H are now Form 121</title>
+<link rel="alternate" type="text/html" href="https://manishpolidas.github.io/taxbachat/changes/#new-forms-2026"/>
+<link rel="related" type="text/html" href="https://www.incometaxindia.gov.in/documents/d/guest/form-121-faqs" title="Income Tax Department: Form 121 FAQs"/>
+<id>https://manishpolidas.github.io/taxbachat/changes/#new-forms-2026</id>
+<updated>2026-04-01T00:00:00+05:30</updated>
+<published>2026-04-01T00:00:00+05:30</published>
+<category term="force" label="In force"/>
+<category term="salary" label="Salary and forms"/>
+<category term="tds" label="TDS and TCS"/>
+<summary type="text">In force. The new rules renamed and merged forms. Form 130 replaces Form 16, Form 124 replaces Form 12BB (your declaration to your employer), Form 121 replaces Forms 15G and 15H, and Form 128 replaces Form 13 for a lower or nil TDS certificate. One Form 121 given to your depository can now cover interest and dividends on securities in demat. Affects: Salaried people, seniors, savers and freelancers.</summary>
+</entry>
+<entry>
+<title>Securities transaction tax is higher on futures and options</title>
+<link rel="alternate" type="text/html" href="https://manishpolidas.github.io/taxbachat/changes/#stt-futures-options"/>
+<link rel="related" type="text/html" href="https://www.indiabudget.gov.in/doc/budget_speech.pdf" title="Union Budget 2026-27 speech"/>
+<id>https://manishpolidas.github.io/taxbachat/changes/#stt-futures-options</id>
+<updated>2026-04-01T00:00:00+05:30</updated>
+<published>2026-04-01T00:00:00+05:30</published>
+<category term="force" label="In force"/>
+<category term="invest" label="Investing"/>
+<summary type="text">In force. Budget 2026 raised STT on futures from 0.02% to 0.05% and on options (premium and exercise) to 0.15%, from 0.10% and 0.125%. Affects: Traders in futures and options.</summary>
+</entry>
+<entry>
+<title>Share buybacks are taxed as capital gains</title>
+<link rel="alternate" type="text/html" href="https://manishpolidas.github.io/taxbachat/changes/#buyback-2026"/>
+<link rel="related" type="text/html" href="https://www.indiabudget.gov.in/doc/taxreform.pdf" title="Union Budget 2026-27: tax reforms, list and gist"/>
+<id>https://manishpolidas.github.io/taxbachat/changes/#buyback-2026</id>
+<updated>2026-04-01T00:00:00+05:30</updated>
+<published>2026-04-01T00:00:00+05:30</published>
+<category term="force" label="In force"/>
+<category term="invest" label="Investing"/>
+<summary type="text">In force. Money you receive when a company buys back your shares is a capital gain for you from 1 April 2026, not a dividend taxed in full at your slab rate. Affects: Shareholders who tender shares in a buyback.</summary>
+</entry>
+<entry>
+<title>Sovereign Gold Bond gains are tax-free only for original buyers who hold to maturity</title>
+<link rel="alternate" type="text/html" href="https://manishpolidas.github.io/taxbachat/changes/#sgb-2026"/>
+<link rel="related" type="text/html" href="https://egazette.gov.in/WriteReadData/2026/269757.pdf" title="Gazette of India: Sovereign Gold Bond notification"/>
+<id>https://manishpolidas.github.io/taxbachat/changes/#sgb-2026</id>
+<updated>2026-04-01T00:00:00+05:30</updated>
+<published>2026-04-01T00:00:00+05:30</published>
+<category term="force" label="In force"/>
+<category term="invest" label="Investing"/>
+<summary type="text">In force. The capital gains exemption on redemption at maturity now applies only if you subscribed to the bond at original issue and held it until maturity. Bonds bought on the exchange and early redemptions are taxed. Affects: Sovereign Gold Bond holders.</summary>
+</entry>
+<entry>
+<title>TCS cut on foreign education, medical and tour spending</title>
+<link rel="alternate" type="text/html" href="https://manishpolidas.github.io/taxbachat/changes/#tcs-cuts-2026"/>
+<link rel="related" type="text/html" href="https://incometaxindia.gov.in/Documents/Budget2026/FAQs-Budget-2026.pdf" title="Income Tax Department: FAQs on Budget 2026"/>
+<id>https://manishpolidas.github.io/taxbachat/changes/#tcs-cuts-2026</id>
+<updated>2026-04-01T00:00:00+05:30</updated>
+<published>2026-04-01T00:00:00+05:30</published>
+<category term="force" label="In force"/>
+<category term="tds" label="TDS and TCS"/>
+<summary type="text">In force. Tax collected at source on money sent abroad for education or medical treatment above ₹10 lakh falls from 5% to 2%. Overseas tour packages are a flat 2% (from 5% up to ₹10 lakh and 20% above). Other remittances above ₹10 lakh stay at 20%. TCS on liquor, scrap and minerals goes up from 1% to 2%. Affects: Families paying for study or treatment abroad, and travellers.</summary>
+</entry>
+<entry>
+<title>Interest on motor accident compensation is tax-free</title>
+<link rel="alternate" type="text/html" href="https://manishpolidas.github.io/taxbachat/changes/#mact-interest"/>
+<link rel="related" type="text/html" href="https://www.indiabudget.gov.in/doc/taxreform.pdf" title="Union Budget 2026-27: tax reforms, list and gist"/>
+<id>https://manishpolidas.github.io/taxbachat/changes/#mact-interest</id>
+<updated>2026-04-01T00:00:00+05:30</updated>
+<published>2026-04-01T00:00:00+05:30</published>
+<category term="force" label="In force"/>
+<category term="tds" label="TDS and TCS"/>
+<summary type="text">In force. Interest awarded by a Motor Accident Claims Tribunal to an individual is exempt from tax, with no TDS. Affects: People who receive accident compensation.</summary>
+</entry>
+<entry>
+<title>The Income-tax Act, 2025 replaces the 1961 Act</title>
+<link rel="alternate" type="text/html" href="https://manishpolidas.github.io/taxbachat/changes/#income-tax-act-2025"/>
+<link rel="related" type="text/html" href="https://www.incometaxindia.gov.in/documents/d/guest/press-release-income-tax-act-2025-comes-into-force-from-01-april-2026-pdf" title="Income Tax Department: press release, Income-tax Act, 2025 comes into force from 1 April 2026"/>
+<id>https://manishpolidas.github.io/taxbachat/changes/#income-tax-act-2025</id>
+<updated>2026-04-01T00:00:00+05:30</updated>
+<published>2026-04-01T00:00:00+05:30</published>
+<category term="force" label="In force"/>
+<category term="law" label="The new Act and rules"/>
+<summary type="text">In force. From 1 April 2026 the Income-tax Act, 2025 is the law for income of tax year 2026-27 onwards. It speaks of one “tax year” in place of the previous year and assessment year, and renumbers almost every section: 80C is now 123, 80D is 126 and 87A is 156. Tax rates did not change. Returns for 2025-26 and earlier are still under the 1961 Act. Affects: Everyone.</summary>
+</entry>
+<entry>
+<title>Easier lower or nil TDS certificates</title>
+<link rel="alternate" type="text/html" href="https://manishpolidas.github.io/taxbachat/changes/#finance-act-2026-lower-tds"/>
+<link rel="related" type="text/html" href="https://www.incometaxindia.gov.in/documents/d/guest/form-128-faqs" title="Income Tax Department: Form 128 FAQs"/>
+<id>https://manishpolidas.github.io/taxbachat/changes/#finance-act-2026-lower-tds</id>
+<updated>2026-03-30T00:00:00+05:30</updated>
+<published>2026-03-30T00:00:00+05:30</published>
+<category term="force" label="In force"/>
+<category term="tds" label="TDS and TCS"/>
+<summary type="text">In force. The Finance Act, 2026 added an online route for small taxpayers to get a lower or nil deduction certificate without applying to the assessing officer. The form is Form 128 (the old Form 13). Affects: Freelancers and professionals whose tax is below the TDS withheld.</summary>
+</entry>
+<entry>
+<title>A fee for revised returns filed after 31 December</title>
+<link rel="alternate" type="text/html" href="https://manishpolidas.github.io/taxbachat/changes/#revised-fee-2027"/>
+<link rel="related" type="text/html" href="https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/%20income%20tax%20returns-faq" title="Income-tax e-filing portal: return filing FAQs (Income-tax Act, 2025)"/>
+<id>https://manishpolidas.github.io/taxbachat/changes/#revised-fee-2027</id>
+<updated>2026-03-30T00:00:00+05:30</updated>
+<published>2026-03-30T00:00:00+05:30</published>
+<category term="later" label="Enacted, starts later"/>
+<category term="filing" label="Returns and filing"/>
+<summary type="text">Enacted, starts later. Revising a 2025-26 return after 31 December 2026 costs ₹1,000 if your total income is up to ₹5 lakh and ₹5,000 otherwise (new section 234-I). Under the Income-tax Act, 2025 the same applies to a revision after nine months from the end of the tax year. Affects: Anyone who needs to correct a return late in the window.</summary>
+</entry>
+<entry>
+<title>Revised returns allowed for 12 months, not 9</title>
+<link rel="alternate" type="text/html" href="https://manishpolidas.github.io/taxbachat/changes/#revised-12-months"/>
+<link rel="related" type="text/html" href="https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/%20income%20tax%20returns-faq" title="Income-tax e-filing portal: return filing FAQs (Income-tax Act, 2025)"/>
+<id>https://manishpolidas.github.io/taxbachat/changes/#revised-12-months</id>
+<updated>2026-03-30T00:00:00+05:30</updated>
+<published>2026-03-30T00:00:00+05:30</published>
+<category term="force" label="In force"/>
+<category term="filing" label="Returns and filing"/>
+<summary type="text">In force. The Finance Act, 2026 stretched the revised return window: for 2025-26 until 31 March 2027, up from 31 December 2026, and for later years 12 months from the end of the tax year. Affects: Anyone who made a mistake in a filed return.</summary>
+</entry>
+<entry>
+<title>31 August for non-audit business and professional returns</title>
+<link rel="alternate" type="text/html" href="https://manishpolidas.github.io/taxbachat/changes/#itr-31-august"/>
+<link rel="related" type="text/html" href="https://www.indiabudget.gov.in/doc/taxreform.pdf" title="Union Budget 2026-27: tax reforms, list and gist"/>
+<id>https://manishpolidas.github.io/taxbachat/changes/#itr-31-august</id>
+<updated>2026-03-30T00:00:00+05:30</updated>
+<published>2026-03-30T00:00:00+05:30</published>
+<category term="force" label="In force"/>
+<category term="filing" label="Returns and filing"/>
+<summary type="text">In force. The Finance Act, 2026 made 31 August the return date for people with business or professional income who need no audit, and for partners in such firms. ITR-1 and ITR-2 filers keep 31 July, audit cases 31 October and transfer pricing cases 30 November. Affects: Freelancers, traders and small businesses.</summary>
+</entry>
+<entry>
+<title>The Finance Act, 2026 becomes law</title>
+<link rel="alternate" type="text/html" href="https://manishpolidas.github.io/taxbachat/changes/#finance-act-2026"/>
+<link rel="related" type="text/html" href="https://www.indiabudget.gov.in/doc/budget_speech.pdf" title="Union Budget 2026-27 speech"/>
+<id>https://manishpolidas.github.io/taxbachat/changes/#finance-act-2026</id>
+<updated>2026-03-30T00:00:00+05:30</updated>
+<published>2026-03-30T00:00:00+05:30</published>
+<category term="force" label="In force"/>
+<category term="rates" label="Rates and slabs"/>
+<category term="law" label="The new Act and rules"/>
+<summary type="text">In force. The Finance Act, 2026 received the President’s assent on 30 March 2026, after the Budget of 1 February 2026. Individual slab rates, the standard deduction and the ₹12 lakh rebate did not change for 2026-27. The items below are the changes that touch individuals and small businesses. Affects: Everyone.</summary>
+</entry>
+<entry>
+<title>Income-tax Rules, 2026 notified</title>
+<link rel="alternate" type="text/html" href="https://manishpolidas.github.io/taxbachat/changes/#rules-2026"/>
+<link rel="related" type="text/html" href="https://www.incometaxindia.gov.in/en/income-tax-rule-2026" title="Income Tax Department: Income-tax Rules, 2026"/>
+<id>https://manishpolidas.github.io/taxbachat/changes/#rules-2026</id>
+<updated>2026-03-20T00:00:00+05:30</updated>
+<published>2026-03-20T00:00:00+05:30</published>
+<category term="force" label="In force"/>
+<category term="law" label="The new Act and rules"/>
+<summary type="text">In force. CBDT notified the Income-tax Rules, 2026 on 20 March 2026 (G.S.R. 198(E)), in force from 1 April 2026. They replace the 1962 Rules with far fewer rules and forms. Affects: Everyone who files a return or deducts tax.</summary>
+</entry>
+<entry>
+<title>GST rates cut to two main rates: 5% and 18%</title>
+<link rel="alternate" type="text/html" href="https://manishpolidas.github.io/taxbachat/changes/#gst-2025"/>
+<link rel="related" type="text/html" href="https://pib.gov.in/PressReleasePage.aspx?PRID=2163555" title="PIB: recommendations of the 56th GST Council meeting"/>
+<id>https://manishpolidas.github.io/taxbachat/changes/#gst-2025</id>
+<updated>2025-09-22T00:00:00+05:30</updated>
+<published>2025-09-22T00:00:00+05:30</published>
+<category term="force" label="In force"/>
+<category term="gst" label="GST"/>
+<summary type="text">In force. From 22 September 2025, after the 56th GST Council meeting of 3 September, GST has two main rates, 5% and 18%, with 40% for tobacco, aerated drinks, luxury cars and similar goods. Premiums on individual life and health insurance are exempt, and many daily items fell to 5% or nil. Affects: Consumers and GST-registered businesses.</summary>
+</entry>
+<entry>
+<title>Higher TDS thresholds: rent, interest and more</title>
+<link rel="alternate" type="text/html" href="https://manishpolidas.github.io/taxbachat/changes/#fa-2025-tds"/>
+<link rel="related" type="text/html" href="https://www.incometaxindia.gov.in/documents/20117/14614782/%E2%80%8BKey-Highlights-of-Finance-Act-2025.pdf/139e2679-ed0a-9470-7277-23d5d6244b9f" title="Income Tax Department: key highlights of the Finance Act, 2025"/>
+<id>https://manishpolidas.github.io/taxbachat/changes/#fa-2025-tds</id>
+<updated>2025-04-01T00:00:00+05:30</updated>
+<published>2025-04-01T00:00:00+05:30</published>
+<category term="force" label="In force"/>
+<category term="tds" label="TDS and TCS"/>
+<summary type="text">In force. From 1 April 2025 the Finance Act, 2025 raised TDS limits: interest to ₹1 lakh for seniors (from ₹50,000), rent to ₹6 lakh a year (from ₹2.4 lakh), and other limits for dividends, professional fees and commission, so fewer small payments have tax cut. Affects: Seniors with deposits, landlords, tenants and small earners.</summary>
+</entry>
+<entry>
+<title>TCS limit on foreign remittances raised to ₹10 lakh</title>
+<link rel="alternate" type="text/html" href="https://manishpolidas.github.io/taxbachat/changes/#fa-2025-lrs"/>
+<link rel="related" type="text/html" href="https://www.indiabudget.gov.in/doc/bspeech/bs2025_26.pdf" title="Union Budget 2025-26 speech"/>
+<id>https://manishpolidas.github.io/taxbachat/changes/#fa-2025-lrs</id>
+<updated>2025-04-01T00:00:00+05:30</updated>
+<published>2025-04-01T00:00:00+05:30</published>
+<category term="force" label="In force"/>
+<category term="tds" label="TDS and TCS"/>
+<summary type="text">In force. From 1 April 2025 TCS applies to remittances under the Liberalised Remittance Scheme above ₹10 lakh a year, up from ₹7 lakh, and not at all on education paid from a loan from a notified financial institution. Affects: People sending money abroad.</summary>
+</entry>
+<entry>
+<title>Updated returns allowed for 48 months</title>
+<link rel="alternate" type="text/html" href="https://manishpolidas.github.io/taxbachat/changes/#fa-2025-updated-return"/>
+<link rel="related" type="text/html" href="https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/%20income%20tax%20returns-faq" title="Income-tax e-filing portal: return filing FAQs (Income-tax Act, 2025)"/>
+<id>https://manishpolidas.github.io/taxbachat/changes/#fa-2025-updated-return</id>
+<updated>2025-04-01T00:00:00+05:30</updated>
+<published>2025-04-01T00:00:00+05:30</published>
+<category term="force" label="In force"/>
+<category term="filing" label="Returns and filing"/>
+<summary type="text">In force. The window to file an updated return (ITR-U) became 48 months from the end of the assessment year, with extra tax that rises the later you file. Affects: People who missed income or a claim in an earlier return.</summary>
+</entry>
+<entry>
+<title>New regime: ₹12 lakh income is tax-free, with new slabs</title>
+<link rel="alternate" type="text/html" href="https://manishpolidas.github.io/taxbachat/changes/#fa-2025-slabs"/>
+<link rel="related" type="text/html" href="https://www.indiabudget.gov.in/doc/bspeech/bs2025_26.pdf" title="Union Budget 2025-26 speech"/>
+<id>https://manishpolidas.github.io/taxbachat/changes/#fa-2025-slabs</id>
+<updated>2025-02-01T00:00:00+05:30</updated>
+<published>2025-02-01T00:00:00+05:30</published>
+<category term="force" label="In force"/>
+<category term="rates" label="Rates and slabs"/>
+<summary type="text">In force. Budget 2025 (Finance Act, 2025) changed the new regime from 2025-26: nil tax to ₹4 lakh, then 5%, 10%, 15%, 20%, 25% in steps of ₹4 lakh and 30% above ₹24 lakh. The rebate rose to ₹60,000, so taxable income up to ₹12 lakh pays nothing, with marginal relief just above. The standard deduction stayed ₹75,000. The old regime did not change. Affects: Everyone in the new regime.</summary>
+</entry>
+</feed>

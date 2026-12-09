@@ -244,9 +244,11 @@ Each runs in the browser; nothing you type leaves it.
 - [Revised return checker](https://manishpolidas.github.io/taxbachat/revised-return-checker/): Found a mistake in a filed return? See whether to revise it, file an updated return, ask for rectification or reply to a notice, with the deadline for your year.
 - [Intraday trading tax calculator](https://manishpolidas.github.io/taxbachat/intraday-tax-calculator/): Tax on intraday share profits at your slab rate, what a loss can offset, your turnover, the tax audit test and advance tax.
 - [F&O tax calculator](https://manishpolidas.github.io/taxbachat/fo-tax-calculator/): Tax on futures and options profit, what a loss saves and carries forward, your turnover, the tax audit test and advance tax.
+- [Tax by year comparison](https://manishpolidas.github.io/taxbachat/tax-by-year-comparison/): The same salary taxed in 2023-24, 2024-25, 2025-26 and 2026-27, in both regimes, and why it changed.
 
 ## Other pages
 
+- [What changed in income tax and GST: Income-tax Act 2025, Finance Act 2026 | TaxBachat](https://manishpolidas.github.io/taxbachat/changes/): The Income-tax Act, 2025 and Rules, 2026, the Finance Acts of 2025 and 2026, new forms, CBDT notices and the September 2025 GST rate cut: date, who it affects, status and source.
 - [My TaxBachat: profiles, saved calculations and savings tracker | TaxBachat](https://manishpolidas.github.io/taxbachat/my/): Your profiles, saved calculations, favourite calculators and a tax-saving tracker for 2026-27, kept in this browser with no sign-up. Back it up, print it or open it in Excel.
 - [Tax guides for your situation, 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/guides/): Plain tax plans for tax year 2026-27: IT employees, first jobs, job changes, freelancers, NRIs, seniors, families, landlords, investors and more.
 - [Tax guide for IT employees, 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/guides/it-employees/): An IT employee’s tax year: salary structure, RSUs and ESPP, Schedule FA, employer NPS, HRA or a home loan, bonuses and foreign assignments, month by month.
@@ -263,3 +265,4 @@ Each runs in the browser; nothing you type leaves it.
 - [Tax guide for small business owners, 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/guides/small-business/): Running a small business in 2026-27: presumptive tax under 44AD, books and expenses, depreciation, GST registration and composition, MSME payments and advance tax.
 - [Tax guide for investors and traders, 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/guides/investors-and-traders/): Investing and trading in 2026-27: capital gains rates, the ₹1.25 lakh exemption, holding periods, harvesting gains and losses, F&O and intraday, and carrying losses forward.
 - [Tax guide for landlords, 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/guides/landlords/): Rental income in 2026-27: the 30% deduction, municipal tax, loan interest, house property losses, co-owning, a third home and selling property.
+- [Tax calendar 2026-27: every income tax and GST deadline | TaxBachat](https://manishpolidas.github.io/taxbachat/calendar/): Advance tax, TDS, ITR due dates, Form 130, 31 March and GST dates for tax year 2026-27 and the 2027 filing season, by who you are, with a countdown and calendar files.

@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 60,
+ "count": 61,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -1640,6 +1640,28 @@
     "stcg": "200000"
    },
    "empty": "Enter your F&O profit and loss to see the tax."
+  },
+  {
+   "slug": "tax-by-year-comparison",
+   "name": "Tax by year comparison",
+   "group": "tax",
+   "blurb": "The same salary taxed in 2023-24, 2024-25, 2025-26 and 2026-27, in both regimes, and why it changed.",
+   "url": "https://manishpolidas.github.io/taxbachat/tax-by-year-comparison/",
+   "keywords": [
+    "compare years",
+    "budget",
+    "new regime",
+    "standard deduction",
+    "rebate",
+    "how much saved",
+    "2023-24",
+    "2024-25"
+   ],
+   "example": {
+    "salary": "1500000",
+    "age": "30"
+   },
+   "empty": "Enter your numbers to see the result."
   }
  ]
 }

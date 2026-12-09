@@ -529,4 +529,110 @@ def tools(ui):
         sources=[ACT, MEMO],
         verified=VERIFIED,
     ))
+
+    # ------------------------------------------------------------------ dividends
+    drow = (
+        fld("nm_{i}", "Company or fund", "Optional, to tell them apart", "Reliance Industries", kind="text")
+        + sel("ky_{i}", "Paid by", [("co", "An Indian company (dividend)"), ("mf", "A mutual fund (IDCW)"),
+                                    ("fo", "A foreign company")], pick="co")
+        + fld("am_{i}", "Dividend received this year", "₹, before any tax deducted", "50,000")
+        + fld("td_{i}", "Tax deducted (TDS), if you know", "From your AIS or Form 26AS. Blank: worked out for you.")
+    )
+    dv_form = (
+        ui.rep("d", "Dividends you received", drow, label="Payer", add="Add another payer", most=30,
+               note="TDS is counted for each company or fund separately, so list them one by one. Your AIS and Form 26AS show them.")
+        + person(ui)
+        + ui.opt("More detail",
+                 fld("ie", "Interest paid on a loan used to buy these shares or units", "₹ for the year. Shown so you can see it no longer counts.")
+                 + fld("it", "Interest income included in your other income", "Bank and bond interest. Used only to check Form 121.")
+                 + chk("f121", "I have given Form 121 (15G or 15H) to these payers", "Then no TDS is deducted")
+                 + fld("tr", "Treaty rate on dividends, for non-residents (%)", "Leave blank if none. Read the dividends article of the treaty.", "10", dec=True))
+    )
+    out.append(dict(
+        slug="dividend-tax-calculator",
+        group="invest",
+        also=["tax"],
+        order=14,
+        name="Dividend tax calculator",
+        blurb="Tax on dividends and fund IDCW at your slab rate, TDS above ₹10,000 from each payer, non-resident rates and Form 121.",
+        keywords=["dividend", "tds on dividend", "194", "idcw", "form 15g", "form 15h", "form 121", "interest deduction",
+                  "nri dividend", "treaty", "dtaa", "surcharge on dividend", "393"],
+        h1="Dividend tax calculator",
+        lede="Dividends from companies and IDCW from funds are added to your income and taxed at your slab rate. List who paid you "
+             "and see the tax, the TDS already deducted, what is left to pay or claim back, and whether you can stop TDS with Form 121.",
+        form=dv_form,
+        script="t/eq-dividend.js",
+        scripts=("t/eq-common.js",),
+        example={"nm_1": "Company A", "ky_1": "co", "am_1": "50000", "nm_2": "Company B", "ky_2": "co", "am_2": "8000",
+                 "inc": "2000000", "regime": "new", "res": "res"},
+        empty="Add a payer and the dividend to see the tax.",
+        related=["form-15g-15h", "buyback-taxed-as-capital-gains", "dtaa-relief-and-foreign-tax-credit", "advance-tax",
+                 "check-ais-and-form-26as", "savings-interest-80tta", "tax-free-bonds"],
+        assume="Assumes tax year 2026-27, that you gave your PAN to the payers, and that dividends are the only income "
+               "of the non-resident kind in India. Surcharge on dividends is capped at 15%.",
+        sections=[
+            ("How dividends are taxed", ui.steps([
+                ("In your hands", "Since 2020-21 companies and funds do not pay tax on dividends. You pay it, as income from other sources, in the year the dividend is paid."),
+                ("At your slab rate", "The dividends are added to your other income. In the new regime the 87A rebate can make the tax nil if your total income is up to ₹12 lakh. "
+                 "The surcharge on the dividend part is capped at 15%."),
+                ("TDS comes off first", "A company or mutual fund that pays you more than ₹10,000 in the year deducts 10% before paying. The limit is for each payer, not in total."),
+                ("Settle the difference", "If TDS is more than your tax, claim a refund in your return. If it is less, pay the rest as advance tax or self-assessment tax."),
+            ])),
+            ("TDS on dividends at a glance", ui.table(
+                ["Who receives it", "Rate", "Threshold", "Section"],
+                [["Resident, from an Indian company", "10%", "None deducted if the dividend is paid other than in cash and is ₹10,000 or less in the year", "393(1) Sl. 7 and 393(4) Sl. 10"],
+                 ["Resident, IDCW from a mutual fund", "10%", "Above ₹10,000 in the year, for each fund house", "393(1) Sl. 4(i)"],
+                 ["Resident who has not given a PAN", "20%", "Whatever the amount", "397(2)"],
+                 ["Non-resident", "20% plus cess", "None; the treaty rate can be lower", "207, 393(2)"],
+                 ["Resident, foreign company", "None in India", "", "Taxed in your return"]])
+             + "<p>The ₹10,000 limit was ₹5,000 until 2024-25.</p>"),
+            ("A worked example", "<p>Your other income is ₹20 lakh in the new regime. Company A paid you ₹50,000 in dividend and Company B paid ₹8,000.</p>"
+             + ui.table(["Step", "Sum", "Amount"],
+                        [["Dividends", "₹50,000 + ₹8,000", "₹58,000"],
+                         ["Tax at the 25% slab", "₹58,000 × 25%", "₹14,500"],
+                         ["Cess at 4%", "₹14,500 × 4%", "₹580"],
+                         ["Tax", "", "₹15,080"],
+                         ["TDS", "10% of ₹50,000 from A; nothing from B, whose ₹8,000 is under ₹10,000", "₹5,000"],
+                         ["Still to pay", "₹15,080 − ₹5,000", "₹10,080"]])
+             + "<p>The example is already filled in on this page.</p>"),
+            ("Interest on a loan: no longer deductible", "<p>Before 2026-27 you could deduct interest on money borrowed to buy shares or fund units "
+             "from the dividend, up to 20% of the dividend. The Finance Act, 2026 removed that: from 1 April 2026 no deduction is allowed for interest against "
+             "dividend or mutual fund income (section 93(2) of the Income-tax Act, 2025). The Memorandum to the Finance Bill, 2026 words the date as applying from 2025-26 onwards; "
+             "for 2026-27, the year of this page, it is disallowed either way.</p>"),
+            ("Form 121: stop the TDS", ui.bullets([
+                "Form 121 replaced Forms 15G and 15H from 1 April 2026 (rule 211 of the Income-tax Rules, 2026). It is for residents whose tax for the year will be nil.",
+                "Under 60, the dividend, interest and similar income it covers must also be within the basic exemption limit. At 60 or over, no such cap.",
+                "Give it at the start of the year to each payer, with your PAN. A declaration without a PAN is invalid.",
+                "From 1 April 2027, investors holding listed securities in demat can give one declaration to the depository, which passes it on. Not yet for 2026-27.",
+                f"See {ui.brk('form-15g-15h')}."])),
+            ("Non-residents", ui.bullets([
+                "Dividends from Indian companies are taxed at 20% plus cess (section 207), whatever your other income, with no deduction allowed against them.",
+                "A tax treaty can lower the rate. You usually need a tax residency certificate from your country and Form 41 (rule 75 of the Income-tax Rules, 2026, which replaced Form 10F) for the payer to apply it.",
+                "If your only Indian income is such dividends and the payer deducted at the full rate, you need not file a return (section 207(8)).",
+                f"See {ui.brk('dtaa-relief-and-foreign-tax-credit')} and the {ui.tool('foreign-tax-credit-calculator', 'foreign tax credit calculator')}."])),
+            ("Mistakes people make", ui.bullets([
+                "<b>Thinking dividends under ₹10,000 are tax-free.</b> No TDS is deducted, but they are taxable and show in your AIS.",
+                "<b>Adding up payers for the ₹10,000 limit.</b> It applies to each company or fund on its own.",
+                "<b>Deducting loan interest.</b> Not allowed against dividends from 2026-27.",
+                "<b>Treating a buyback as a dividend.</b> From 2026-27 money from a buyback is a capital gain: "
+                f"see {ui.brk('buyback-taxed-as-capital-gains')}.",
+                "<b>Missing the dividend in advance tax.</b> Dividends count for advance tax, in the instalments after they are paid."])),
+            ("Questions", ui.faq([
+                ("Are dividends taxed at 10%?",
+                 "No. 10% is the TDS rate. Your tax is at your slab rate, so TDS can be too low or too high for you."),
+                ("Do I owe tax on dividends if my income is below ₹12 lakh?",
+                 "Not in the new regime if your total income, dividends included, is up to ₹12 lakh: the rebate cancels the slab tax. TDS deducted is then refunded when you file."),
+                ("Where do I report dividends?",
+                 "Under income from other sources in ITR-1 or ITR-2. Match them with your AIS: see "
+                 f"{ui.brk('check-ais-and-form-26as')}."),
+                ("What about the dividends my company stock pays into my demat account?",
+                 "Same: taxed as income, with TDS above ₹10,000 from each company. The dividends are credited to the bank account linked to your demat."),
+                ("Is there a tax-free amount of dividend?",
+                 "No separate limit. Dividends are part of your income, so the basic exemption and the rebate apply to the total."),
+            ])),
+        ],
+        sources=[ACT, MEMO, RULES,
+                 ("Income Tax Department: Form 121 and TDS declarations", "https://www.incometax.gov.in/iec/foportal/")],
+        verified=VERIFIED,
+    ))
     return out

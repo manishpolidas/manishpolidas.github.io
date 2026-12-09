@@ -1,0 +1,28 @@
+{
+  "page": "intimation-143-1-checker/",
+  "fn": "intimation-143-1-checker",
+  "cases": [
+    {"name": "Deductions cut 1.5L to 1L and TDS 60,000 to 40,000: dDed -50,000, dTi +50,000, dPaid -20,000; payable 54,600-40,000 = 14,600 matches the stated demand; two findings",
+     "in": {"gi_r": 1200000, "ded_r": 150000, "ti_r": 1050000, "tax_r": 0, "paid_r": 60000, "gi_i": 1200000, "ded_i": 100000, "ti_i": 1100000, "tax_i": 54600, "paid_i": 40000, "res": "demand", "amt": 14600},
+     "expect": {"n.dDed": -50000, "n.dTi": 50000, "n.dPaid": -20000, "n.netRet": -60000, "n.netInt": 14600, "n.gap": 0, "n.found": 2}},
+    {"name": "Same figures on both sides, nothing due: no findings",
+     "in": {"gi_r": 800000, "ded_r": 100000, "ti_r": 700000, "tax_r": 20000, "paid_r": 20000, "gi_i": 800000, "ded_i": 100000, "ti_i": 700000, "tax_i": 20000, "paid_i": 20000, "res": "nil", "amt": 0},
+     "expect": {"n.found": 0, "n.netInt": 0, "verdict": "~agree"}},
+    {"name": "Late return: interest 2,000 and fee 1,000 added; payable 12,500+2,000+1,000-12,500 = 3,000 = stated demand",
+     "in": {"gi_r": 500000, "ti_r": 500000, "tax_r": 12500, "paid_r": 12500, "gi_i": 500000, "ti_i": 500000, "tax_i": 12500, "paid_i": 12500, "int_i": 2000, "fee_i": 1000, "res": "demand", "amt": 3000},
+     "expect": {"n.dInt": 2000, "n.dFee": 1000, "n.netInt": 3000, "n.gap": 0, "n.found": 2}},
+    {"name": "Refund stated 8,000 with 500 interest on refund means 7,500 of tax refund; figures give 10,000, so a gap of -2,500 (set-off or error)",
+     "in": {"gi_r": 600000, "ti_r": 600000, "paid_r": 10000, "gi_i": 600000, "ti_i": 600000, "paid_i": 10000, "res": "refund", "amt": 8000, "i244": 500},
+     "expect": {"n.stated": -7500, "n.netInt": -10000, "n.gap": -2500, "n.found": 1}},
+    {"name": "Different regime: deductions 1.5L gone, income 10L; one finding only (regime), no separate deduction line",
+     "in": {"gi_r": 1000000, "ded_r": 150000, "ti_r": 850000, "gi_i": 1000000, "ded_i": 0, "ti_i": 1000000, "res": "nil", "amt": 0, "rg": "diff"},
+     "expect": {"n.found": 1, "n.dDed": -150000}},
+    {"name": "Differences within the Rs 10 rounding are ignored: tax 20,005 vs 20,000",
+     "in": {"gi_r": 800000, "ti_r": 800000, "tax_r": 20000, "gi_i": 800000, "ti_i": 800000, "tax_i": 20005, "res": "demand", "amt": 20005},
+     "expect": {"n.found": 0}},
+    {"name": "Total income not equal to income minus deductions on the intimation: 9L - 1L = 8L but 8.5L shown; one arithmetic finding",
+     "in": {"gi_r": 900000, "ded_r": 100000, "ti_r": 800000, "gi_i": 900000, "ded_i": 100000, "ti_i": 850000, "res": "nil", "amt": 0},
+     "expect": {"n.found": 1, "n.dTi": 50000}},
+    {"name": "Nothing entered is the empty state", "in": {}, "expect": {"empty": true}}
+  ]
+}

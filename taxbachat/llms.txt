@@ -187,6 +187,7 @@
 
 Each runs in the browser; nothing you type leaves it.
 
+- [Am I missing any tax benefits?](https://manishpolidas.github.io/taxbachat/missing-tax-benefits/): Answer a few questions to see the tax breaks that fit you, what each is worth, what to do and by when.
 - [Income tax calculator](https://manishpolidas.github.io/taxbachat/income-tax-calculator/): Your tax in both regimes from every kind of income, which regime wins and why, and what’s left to pay.
 - [HRA calculator](https://manishpolidas.github.io/taxbachat/hra-calculator/): How much of your house rent allowance is tax-free, what it saves, and 80GG if you pay rent but get no HRA.
 - [Advance tax calculator](https://manishpolidas.github.io/taxbachat/advance-tax-calculator/): What to pay by 15 June, September, December and March, what you’re short and the interest it costs.
@@ -198,7 +199,9 @@ Each runs in the browser; nothing you type leaves it.
 - [Foreign tax credit calculator](https://manishpolidas.github.io/taxbachat/foreign-tax-credit-calculator/): Credit for tax paid abroad on salary, dividends and interest, income by income and country by country, with Form 44.
 - [Sukanya Samriddhi calculator](https://manishpolidas.github.io/taxbachat/sukanya-samriddhi-calculator/): What your daughter gets at 21 from yearly deposits, year by year, with the 80C tax saving and a withdrawal at 18.
 - [Tax audit checker](https://manishpolidas.github.io/taxbachat/tax-audit-checker/): Do you need a tax audit for 2026-27? Turnover limits, cash, declaring less than 6%, 8% or 50%, F&O, and the due date.
+- [Deduction checker](https://manishpolidas.github.io/taxbachat/deduction-checker/): Check each deduction you plan to claim against its limit and regime, with overlaps flagged and the tax each regime saves.
 - [Schedule FA helper](https://manishpolidas.github.io/taxbachat/schedule-fa-helper/): Who must report foreign assets, which table each one goes in, the calendar-year period, and a worksheet you can download.
+- [Tax-saving plan](https://manishpolidas.github.io/taxbachat/tax-saving-plan/): Pick the breaks you’ll use and how much: see the tax saved, what to put in each month until 31 March, and every deadline.
 - [SCSS calculator](https://manishpolidas.github.io/taxbachat/scss-calculator/): Quarterly income from the Senior Citizens’ Savings Scheme before and after tax, with TDS, 80C, 80TTB and early closure.
 - [MSME payment tracker (43B(h))](https://manishpolidas.github.io/taxbachat/msme-payment-tracker/): Which bills from micro and small suppliers lose their deduction this year, the extra tax, and what to pay first.
 - [TDS on property bought from an NRI](https://manishpolidas.github.io/taxbachat/nri-property-tds-calculator/): TDS when the seller is an NRI: 12.5% or 30% plus surcharge and cess on the price, what a lower deduction certificate saves, and your deadlines.

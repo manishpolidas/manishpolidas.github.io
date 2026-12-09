@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 28,
+ "count": 31,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -31,6 +31,36 @@
    "keywords": [],
    "example": {},
    "empty": null
+  },
+  {
+   "slug": "missing-tax-benefits",
+   "name": "Am I missing any tax benefits?",
+   "group": "tax",
+   "blurb": "Answer a few questions to see the tax breaks that fit you, what each is worth, what to do and by when.",
+   "url": "https://manishpolidas.github.io/taxbachat/missing-tax-benefits/",
+   "keywords": [
+    "missed",
+    "missing",
+    "deductions",
+    "checklist",
+    "save tax",
+    "tax saving ideas",
+    "80c",
+    "80d",
+    "hra",
+    "nps",
+    "regime",
+    "recommend"
+   ],
+   "example": {
+    "salary": "1800000",
+    "basic": "720000",
+    "hra": "360000",
+    "epf": "86400",
+    "rent": "300000",
+    "prem": "15000"
+   },
+   "empty": "Start with your salary. The more you fill in, the more breaks we can check."
   },
   {
    "slug": "income-tax-calculator",
@@ -353,6 +383,35 @@
    "empty": "Enter your numbers to see the result."
   },
   {
+   "slug": "deduction-checker",
+   "name": "Deduction checker",
+   "group": "tax",
+   "blurb": "Check each deduction you plan to claim against its limit and regime, with overlaps flagged and the tax each regime saves.",
+   "url": "https://manishpolidas.github.io/taxbachat/deduction-checker/",
+   "keywords": [
+    "deductions",
+    "80c limit",
+    "80d limit",
+    "80ccd",
+    "80g",
+    "80tta",
+    "80ttb",
+    "80gg",
+    "overlap",
+    "proof",
+    "investment declaration",
+    "form 12bb"
+   ],
+   "example": {
+    "salary": "1500000",
+    "epf": "72000",
+    "ppf": "100000",
+    "life": "20000",
+    "d80s": "30000"
+   },
+   "empty": "Enter your salary and what you plan to claim."
+  },
+  {
    "slug": "schedule-fa-helper",
    "name": "Schedule FA helper",
    "group": "nri",
@@ -381,6 +440,34 @@
     "inc_1": "24000"
    },
    "empty": "Add your foreign accounts and assets to build your Schedule FA rows."
+  },
+  {
+   "slug": "tax-saving-plan",
+   "name": "Tax-saving plan",
+   "group": "tax",
+   "blurb": "Pick the breaks you’ll use and how much: see the tax saved, what to put in each month until 31 March, and every deadline.",
+   "url": "https://manishpolidas.github.io/taxbachat/tax-saving-plan/",
+   "keywords": [
+    "plan",
+    "investment plan",
+    "monthly",
+    "sip",
+    "deadline",
+    "31 march",
+    "calendar",
+    "80c",
+    "nps",
+    "printable"
+   ],
+   "example": {
+    "salary": "1500000",
+    "regime": "old",
+    "b_1": "ppf",
+    "amt_1": "100000",
+    "b_2": "nps-extra-50000",
+    "amt_2": "50000"
+   },
+   "empty": "Enter your salary, then add the tax breaks you plan to use."
   },
   {
    "slug": "scss-calculator",

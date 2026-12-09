@@ -99,6 +99,9 @@
         var matches = Math.abs(v.tds - alt) <= tol && alt !== exp;
         items.push(item(matches ? "check" : "flag", "Tax deducted (TDS)", "Your TDS of " + money(v.tds) + " is below " + money(exp) + " a month, the " + money(A.tax) + " of projected yearly tax spread over " + A.months + " months." + (matches ? " It is close to what the " + other + " regime gives (" + money(alt) + "), so HR may be using that regime." : ""),
           (matches ? "Tell HR which regime you want so TDS follows it. " : "") + "If TDS stays this low you may owe tax when you file, with interest if it is " + money(10000) + " or more. Ask HR for a larger deduction, or pay advance tax."));
+      } else if (exp === 0) {
+        items.push(item("check", "Tax deducted (TDS)", "On this slip your projected tax for the year is nil in the " + rg + " regime, so no TDS is expected, but " + money(v.tds) + " is deducted." + (Math.abs(v.tds - alt) <= tol ? " That is close to what the " + other + " regime gives (" + money(alt) + "), so HR may be using that regime." : ""),
+          "Tell HR which regime you want and ask whether the rebate has been counted. " + (rg === "old" ? "Submit your investment, rent and loan proofs in Form 124. " : "") + "Any extra deducted comes back as a refund when you file, but it is your money in the meantime."));
       } else {
         var matches2 = Math.abs(v.tds - alt) <= tol && alt !== exp;
         items.push(item("check", "Tax deducted (TDS)", "Your TDS of " + money(v.tds) + " is above " + money(exp) + " a month, the " + money(A.tax) + " of projected yearly tax spread over " + A.months + " months." + (matches2 ? " It is close to what the " + other + " regime gives (" + money(alt) + "), so HR may be using that regime." : ""),

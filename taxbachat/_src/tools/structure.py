@@ -305,8 +305,8 @@ def marginal(ui):
                 ("Does my employer apply it?", "Payroll software usually does. Check the tax in Form 130 against this page."),
             ])),
         ],
-        sources=[("Income-tax Act, 2025, section 156: rebate of income-tax (old 87A)", "https://www.incometaxindia.gov.in/w/section-156-113"),
-                 ACT_PDF, ("Finance Act, 2026 and Budget documents", "https://www.indiabudget.gov.in/")],
+        sources=[ACT_PDF,
+                 ("Income Tax Department: tax rates for individuals", "https://incometaxindia.gov.in/"), ("Finance Act, 2026 and Budget documents", "https://www.indiabudget.gov.in/")],
         verified=VERIFIED,
         assume="For a resident individual with income taxed at slab rates and under 60. The surcharge rates are 10%, 15%, "
                "25% and, in the old regime only, 37%.",
@@ -317,9 +317,9 @@ def payslip(ui):
     fld, seg = ui.fld, ui.seg
     months = ["April", "May", "June", "July", "August", "September", "October", "November", "December", "January",
               "February", "March"]
-    opts = [(f"{2026 if i < 9 else 2027}-{(4 + i - 1) % 12 + 1:02d}", f"{m} {2026 if i < 9 else 2027}")
+    opts = [(f"{2026 if i < 9 else 2027}-{(4 + i - 1) % 12 + 1:02d}", f"{m[:3]} {2026 if i < 9 else 2027}")
             for i, m in enumerate(months)]
-    states = [("", "Not sure or not listed")] + sorted(((k, v) for k, v in ui.C.STATES.items()), key=lambda x: x[1])
+    states = [("", "Not sure")] + sorted(((k, v) for k, v in ui.C.STATES.items()), key=lambda x: x[1])
     form = (
         ui.fs("One month’s payslip",
               ui.sel("month", "Payslip month", opts, pick="2026-11")

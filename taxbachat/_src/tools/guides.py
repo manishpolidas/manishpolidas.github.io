@@ -240,7 +240,7 @@ GUIDES = [
         keys=[
             ("No tax up to ₹12.75 lakh of salary", "₹12.75 lakh",
              "The new regime takes ₹75,000 off salary as the [[standard-deduction]], and a rebate wipes out the tax "
-             "on taxable income up to ₹12 lakh, for residents. So salary up to ₹12.75 lakh pays nothing, and just "
+             "on taxable income up to ₹12 lakh, for residents. So salary up to ₹12.75 lakh pays nothing, and a little "
              "above it [[marginal-relief-12-lakh|marginal relief]] stops the tax jumping. See "
              "[[rebate-87a-new-regime]]."),
             ("Give HR your PAN, and keep one UAN", "One UAN for life",

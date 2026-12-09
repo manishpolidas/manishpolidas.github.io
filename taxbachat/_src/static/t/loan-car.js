@@ -55,7 +55,7 @@
           sub = "Interest, depreciation and running costs on the " + rt(v.share) + " work share. Add your taxable income to see the tax this saves.";
         }
         head = ["Year", "Interest", "Depreciation", "Running costs", "Deduction", "Tax saved", "Car’s value for tax"];
-        rowsOut = bc.rows.map(function (r) { return { cells: ["Year " + r.y, r.interest, r.dep, r.run, r.ded, pres ? 0 : r.saved, r.close] }; });
+        rowsOut = bc.rows.map(function (r) { return { cells: ["Year\u00a0" + r.y, r.interest, r.dep, r.run, r.ded, pres ? 0 : r.saved, r.close] }; });
         foot = ["Total", tot.interest, tot.dep, tot.run, tot.ded, pres ? 0 : tot.saved, ""];
         csvHead = head;
         hint = "<b>Depreciation is the big part.</b> A " + (v.ev ? "battery electric car is written down at 40%" : "car is written down at 15%") +

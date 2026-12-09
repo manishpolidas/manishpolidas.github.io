@@ -105,7 +105,7 @@
         var k = s.mo + r.m - 1, y = s.y + Math.floor(k / 12), mo = ((k % 12) + 12) % 12, fy = mo >= 3 ? y : y - 1;
         key = fy; label = fy + "-" + String((fy + 1) % 100).padStart(2, "0");
       } else {
-        key = Math.ceil(r.m / 12); label = "Year " + key;
+        key = Math.ceil(r.m / 12); label = "Year\u00a0" + key;
       }
       var g = by[key];
       if (!g) { g = by[key] = { key: key, label: label, emis: 0, paid: 0, interest: 0, principal: 0, extra: 0, close: 0 }; out.push(g); }

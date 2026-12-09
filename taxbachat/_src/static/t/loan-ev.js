@@ -127,7 +127,7 @@
     var o = { cost: v.cost, rows: [], share: v.share / 100, run: 0, half: !!v.late, years: Y, inc: inc, regime: rg };
     var ev = L.bizCar(Object.assign({ rate: 0.4 }, o)), pc = L.bizCar(Object.assign({ rate: 0.15 }, o));
     var d1e = ev.rows[0].dep, d1p = pc.rows[0].dep;
-    var rows = ev.rows.map(function (r, k) { return { cells: ["Year " + r.y, r.dep, pc.rows[k].dep, r.dep - pc.rows[k].dep].concat(inc > 0 ? [r.saved, pc.rows[k].saved] : []) }; });
+    var rows = ev.rows.map(function (r, k) { return { cells: ["Year\u00a0" + r.y, r.dep, pc.rows[k].dep, r.dep - pc.rows[k].dep].concat(inc > 0 ? [r.saved, pc.rows[k].saved] : []) }; });
     var head = ["Year", "EV at 40%", "Petrol or diesel at 15%", "EV ahead by"].concat(inc > 0 ? ["Tax saved, EV", "Tax saved, petrol"] : []);
     var foot = ["Total", ev.tot.dep, pc.tot.dep, ev.tot.dep - pc.tot.dep].concat(inc > 0 ? [ev.tot.saved, pc.tot.saved] : []);
     var verdict, sub;

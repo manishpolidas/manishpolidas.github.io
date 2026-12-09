@@ -414,8 +414,8 @@ def _car(ui):
            + fld("run", "Fuel, insurance and upkeep, a year", "Optional; counted for business use and for the lease "
                  "comparison", "60,000"))
         + fs("How you use the car",
-             seg("use", "The car is for", [("own", "Your own use"), ("work", "Business or profession")],
-                 "A salaried person using a car for personal travel is the first")
+             seg("use", "The car is for", [("own", "Own use"), ("work", "Business use")],
+                 "Business use includes a profession; a salaried person's car is own use")
              + fld("share", "Share used for work, %", "Only for business or professional use: from your logbook", "60",
                    dec=True)
              + chk("ev", "It is a battery electric car", "Depreciation is 40% instead of 15%")
@@ -535,8 +535,8 @@ def _ev(ui):
     show = lambda m, inner: f'<div data-loan-show="{m}">{inner}</div>'
     form = (
         fs("What do you want to work out?",
-           seg("mode", "Choose one", [("loan", "My EV loan"), ("emp", "EV from my employer"),
-                                       ("biz", "EV for my business"), ("gst", "Price and GST")]))
+           ui.sel("mode", "Choose one", [("loan", "EV loan interest"), ("emp", "EV from my employer"),
+                                         ("biz", "EV for my business"), ("gst", "Price and GST")]))
         + show("loan", fs("Your electric vehicle loan",
                           ui.date("sdate", "Loan sanctioned on", "From your sanction letter; only loans sanctioned from "
                                   "1 April 2019 to 31 March 2023 qualify", val="2022-08-15")
@@ -594,19 +594,17 @@ def _ev(ui):
         assume="Each calculation takes tax year 2026-27 as it stands and treats each 12 months as a tax year; tax is at "
                "today's slabs on the income you enter.",
         sections=[
-            ("What an electric vehicle can save", ui.table(
-                ["Benefit", "Who gets it", "The rule"],
-                [["Interest on the loan", "An individual, on a loan from a bank or finance company",
-                  "Up to ₹1.5 lakh a year, only on loans sanctioned from 1 April 2019 to 31 March 2023, old regime only "
-                  "(section 80EEB, now 132)"],
-                 ["A car from your employer", "A salaried employee",
-                  "A flat ₹5,000 a month for private use with the employer paying running costs, whatever the size of the "
-                  "electric car; ₹2,000 if you pay (rule 15(3))"],
-                 ["Depreciation", "A business or professional person",
-                  "40% a year of the written-down value, against 15% for a petrol or diesel car (Appendix I)"],
-                 ["GST", "Everyone who buys one", "5%, against 18% or 40% on petrol and diesel cars"]])),
+            ("What an electric vehicle can save", ui.bullets([
+                "<b>Interest on the loan.</b> An individual, on a loan from a bank or finance company: up to ₹1.5 lakh a year, "
+                "only on loans sanctioned from 1 April 2019 to 31 March 2023, in the old regime only (section 80EEB, now 132).",
+                "<b>A car from your employer.</b> A salaried employee: a flat ₹5,000 a month for private use when the employer "
+                "pays the running costs, whatever the size of the electric car; ₹2,000 if you pay (rule 15(3)).",
+                "<b>Depreciation.</b> A business or professional person: 40% a year of the written-down value, against 15% for "
+                "a petrol or diesel car (Appendix I to the Income-tax Rules, 2026).",
+                "<b>GST.</b> Everyone who buys one: 5%, against 18% or 40% on petrol and diesel cars.",
+            ])),
             ("How it works", ui.steps([
-                ("Choose the question", "Use the buttons at the top: each of the four has its own few figures."),
+                ("Choose the question", "Use the list at the top: each of the four has its own few figures."),
                 ("The loan", "For an EV loan we work out the interest in 2026-27 from what you owe on 1 April 2026, and "
                  "check the sanction date. We then compare your tax in the old regime, with and without the deduction, with "
                  "the new regime."),
@@ -620,7 +618,7 @@ def _ev(ui):
                 "<b>How much.</b> The interest paid in the year, up to ₹1,50,000, every year until the loan is repaid.",
                 "<b>Which vehicles.</b> One that runs only on an electric motor with a traction battery, including electric "
                 "cars, scooters and three-wheelers. A hybrid doesn't count.",
-                "<b>Old regime only.</b> The new regime allows none of the Chapter VIII deductions of this kind.",
+                "<b>Old regime only.</b> Section 202 of the 2025 Act shuts out this deduction in the new regime.",
                 "<b>Once only.</b> If the interest is claimed as a business expense, it can't be claimed here too.",
                 "<b>New loans.</b> A loan sanctioned after 31 March 2023 gets no deduction.",
             ])),

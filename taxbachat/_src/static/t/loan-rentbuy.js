@@ -149,14 +149,13 @@
         sub: sub,
         cmp: [
           { label: "Buy: net worth after " + H + (H === 1 ? " year" : " years"), value: end.nwB, win: diff > 0,
-            rows: [["Home, less selling costs", end.value - end.sellCost], ["Loan left", -end.bal], o.tax ? ["Tax on the sale", -end.tax] : null, ["Investments", end.pb]].filter(Boolean) },
+            rows: [["Home, less selling costs", end.value - end.sellCost], ["Loan left", end.bal ? -end.bal : 0], o.tax ? ["Tax on the sale", -end.tax] : null, ["Investments", end.pb]].filter(Boolean) },
           { label: "Rent and invest: net worth", value: end.nwR, win: diff < 0,
             rows: [["Invested at the start", v.down + s.stamp], ["Added over the years", end.addR], ["Growth", end.nwR - v.down - s.stamp - end.addR]] }
         ],
-        html: '<div class="loan-ch"><p class="loan-lg"><span><i></i>Buy</span><span><i class="r"></i>Rent and invest</span></p><div id="loan-ch"></div></div>',
+        html: '<div class="loan-ch"><p class="loan-lg"><span><i></i>Buy</span><span><i class="r"></i>Rent and invest</span></p><div id="loan-ch"></div></div>' + T.table({ head: head, rows: trows }),
         rows: rows,
         hint: "<b>Prices matter most.</b> If the home gains " + rt(o.app - 0.01) + " a year, " + beWords(lo) + "; at " + rt(o.app + 0.01) + ", " + beWords(hi) + ".",
-        table: { head: head, rows: trows },
         work: work,
         notes: notes,
         chart: { series: [{ name: "Buy", cls: "b", pts: Y.map(function (x) { return [x.y, x.nwB]; }) },

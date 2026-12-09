@@ -104,7 +104,7 @@
       var head = ["Year", "Interest as planned", "Interest after prepaying"].concat(old ? ["Extra tax"] : [], ["Loan left as planned", "Loan left after prepaying"]);
       var rows = y0.map(function (a, k) {
         return { cls: y1[k].close === 0 && (k === 0 || y1[k - 1].close > 0) && a.close > 0 ? "hi" : "",
-          cells: ["Year " + (k + 1), a.int, y1[k].int].concat(old ? [taxLost[k]] : [], [a.close, y1[k].close]) };
+          cells: ["Year\u00a0" + (k + 1), a.int, y1[k].int].concat(old ? [taxLost[k]] : [], [a.close, y1[k].close]) };
       });
       var foot = ["Total", s0.interest, s1.interest].concat(old ? [lost] : [], ["", ""]);
 

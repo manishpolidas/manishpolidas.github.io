@@ -2,6 +2,7 @@
    TB.loan.emi(P, pct, n)        the EMI on P over n months at pct a year, monthly reducing balance
    TB.loan.schedule(o)           month by month: interest, principal, prepayments and the balance
    TB.loan.years(rows, start)    the months grouped into loan years, or tax years from a first-EMI date
+   TB.loan.perq(big, employerPays, chauffeur)  the perquisite a month for a company car (rule 15(3))
    TB.loan.bizCar(o)             interest, depreciation and running costs on a car used for work, year by year
    TB.loan.chart(el, o)          a line chart drawn to fit el
    Pure functions apart from chart(); no storage, no requests. */
@@ -133,6 +134,14 @@
       out.push(r);
     }
     return { rows: out, tot: tot, base: base };
+  };
+
+  // The perquisite a month for a car the employer owns or hires and you use partly for work, partly privately
+  // (Income-tax Rules, 2026, rule 15(3), Table II, Sl. No. 1(c)): ₹5,000 for an engine up to 1.6 litres or an
+  // electric car, ₹7,000 above that, when the employer pays the running costs; ₹2,000 and ₹3,000 when you pay for
+  // the private running. A chauffeur the employer provides adds ₹3,000.
+  L.perq = function (big, employerPays, chauffeur) {
+    return (employerPays ? (big ? 7000 : 5000) : (big ? 3000 : 2000)) + (chauffeur ? 3000 : 0);
   };
 
   // Rounds money for tests and display: whole rupees.

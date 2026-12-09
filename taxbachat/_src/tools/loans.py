@@ -392,5 +392,279 @@ def _rentbuy(ui):
     )
 
 
+RULES_SRC = ("Income-tax Rules, 2026 (Gazette notification of 20 March 2026): rule 15 (perquisites), rule 25 and Appendix I "
+             "(depreciation)",
+             "https://www.incometaxindia.gov.in/documents/d/guest/en-notified-it-rules-2026-20-03-2026-pdf")
+ACT_SRC = ("Income-tax Act, 2025 (Gazette of India): sections 32, 33, 132 and 202",
+           "https://egazette.gov.in/WriteReadData/2025/265620.pdf")
+GST_SRC = [("CBIC: GST rates, including Notification 9/2025-Central Tax (Rate), in force from 22 September 2025",
+            "https://cbic-gst.gov.in/gst-goods-services-rates.html"),
+           ("GST Council: FAQs on the 56th Council meeting (rates on cars and electric vehicles)",
+            "https://gstcouncil.gov.in/sites/default/files/2025-09/faq.pdf")]
+
+
+def _car(ui):
+    fld, seg, fs, opt, chk = ui.fld, ui.seg, ui.fs, ui.opt, ui.chk
+    form = (
+        fs("The car and the loan",
+           fld("price", "Price of the car", "What you pay in all, GST and registration included", "15,00,000")
+           + fld("down", "Down payment", "The rest is the loan", "3,00,000")
+           + fld("rate", "Interest rate, % a year", "", "9.5", dec=True)
+           + fld("ten", "Tenure in years", "", "5", dec=True)
+           + fld("run", "Fuel, insurance and upkeep, a year", "Optional; counted for business use and for the lease "
+                 "comparison", "60,000"))
+        + fs("How you use the car",
+             seg("use", "The car is for", [("own", "Your own use"), ("work", "Business or profession")],
+                 "A salaried person using a car for personal travel is the first")
+             + fld("share", "Share used for work, %", "Only for business or professional use: from your logbook", "60",
+                   dec=True)
+             + chk("ev", "It is a battery electric car", "Depreciation is 40% instead of 15%")
+             + chk("late", "Used for under 180 days before 31 March", "A car you start using late in the year gets half "
+                   "the depreciation in year 1")
+             + chk("pres", "I pay tax under section 44AD or 44ADA", "Presumptive tax: there is no separate deduction"))
+        + fs("Your tax",
+             seg("regime", "Your tax regime", [("new", "New"), ("old", "Old")], p="regime")
+             + fld("inc", "Your taxable income before the car", "For business use: profit plus any other income after "
+                   "your other deductions, a year. It sets the tax the car saves", "20,00,000"))
+        + opt("If your employer offers a car lease instead",
+              fld("lease", "What the lease takes from your pay, a month", "Rental, insurance and upkeep, and fuel if the "
+                  "employer pays it", "30,000")
+              + seg("lpay", "Running costs for private trips are paid by", [("emp", "Your employer"), ("you", "You")])
+              + seg("cc", "The car", [("small", "Up to 1.6 litres, or electric"), ("big", "Over 1.6 litres")])
+              + chk("drv", "The employer also provides a chauffeur")
+              + fld("salary", "Your salary a year", "Gross, before the standard deduction", "24,00,000", p="salary")
+              + fld("oded", "Your other old-regime deductions", "Used only in the old regime", "1,50,000")
+              + fld("yrs", "Compare over, years", "Blank: the loan's tenure", "5", dec=True)
+              + fld("resale", "Resale value at the end, % of the price", "An assumption; blank means the car loses 15% "
+                    "of its value each year", "", dec=True)))
+    worked = ui.table(
+        ["Year 1", "Sum", "Amount"],
+        [["Loan", "₹15,00,000 − ₹3,00,000", "₹12,00,000"],
+         ["EMI", "9.5% a year for 60 months", "₹25,202"],
+         ["Interest in year 1", "First 12 EMIs", "₹1,05,575"],
+         ["Depreciation", "15% of ₹15,00,000", "₹2,25,000"],
+         ["Running costs", "Fuel, insurance and upkeep", "₹60,000"],
+         ["Total on the work share", "(₹1,05,575 + ₹2,25,000 + ₹60,000) × 60%", "₹2,34,345"],
+         ["Tax saved at 20.8%", "₹2,34,345 × 20% × 1.04 cess", "₹48,744"]])
+    return dict(
+        slug="car-loan-tax-calculator",
+        group="money",
+        order=18,
+        name="Car loan tax calculator",
+        blurb="The EMI and interest on a car loan, what business use lets you deduct, and buying against a car leased "
+              "through your employer.",
+        keywords=["car loan", "auto loan", "vehicle loan", "car emi", "company car", "car lease", "depreciation",
+                  "business use of car", "car for professional use", "gst on car", "input tax credit car"],
+        h1="Car loan tax calculator",
+        lede="See the EMI and interest on a car loan, and whether any of it saves tax. A car for your own use gets nothing. "
+             "Used for business or a profession, the work share of interest, depreciation and running costs can be "
+             "claimed. It also compares buying with a lease through your employer.",
+        form=form,
+        script="t/loan-car.js",
+        scripts=("t/loan-lib.js",),
+        layout="stack",
+        example={"price": "1500000", "down": "300000", "rate": "9.5", "ten": "5", "use": "work", "share": "60",
+                 "run": "60000", "inc": "2000000"},
+        css=CSS,
+        who=["biz", "salaried"],
+        related=["business-expenses", "depreciation-and-the-180-day-rule", "gst-input-tax-credit",
+                 "car-from-your-employer", "electric-vehicle-loan-interest-80eeb"],
+        assume="Interest is worked monthly on the reducing balance. For business use, each loan year is a tax year and "
+               "the car is the only asset in its depreciation block; tax is at slab rates on the income you enter.",
+        sections=[
+            ("How it works", ui.steps([
+                ("The loan", "From the price, your down payment, the rate and the tenure we work out the EMI and the interest "
+                 "month by month on the reducing balance."),
+                ("Your own use", "No deduction. The interest on a loan for a car you use for yourself, and the car's cost, "
+                 "are personal expenses in both regimes."),
+                ("Business or professional use", "The work share of the interest, of the depreciation and of the running costs "
+                 "is a business expense. We take them year by year and work out the tax each year's deduction saves."),
+                ("A lease through your employer", "Add the lease to compare. The employer's car is taxed as a flat monthly "
+                 "perquisite instead of its cost, and the lease comes out of your pay before tax."),
+            ])),
+            ("A worked example", "<p>A ₹15 lakh car, ₹3 lakh down, a loan at 9.5% for 5 years, used 60% for work by a consultant "
+             "with ₹20 lakh of taxable income in the new regime:</p>" + worked +
+             "<p>Over the five years the same sums come to ₹3,12,134 of interest and ₹10.4 lakh of depreciation, of which "
+             "60% is claimed. The car costs the same whatever you do: the deduction only returns part of it as tax saved.</p>"),
+            ("The rules", ui.bullets([
+                "<b>Personal use.</b> Nothing is deductible. There is no section for the interest on a car or personal loan.",
+                "<b>Interest.</b> Interest on a loan for a business or professional asset is a business expense (section "
+                "36(1)(iii), now 32 of the Income-tax Act, 2025), but not for the period before the asset is put to use.",
+                "<b>Depreciation.</b> Motor cars are written down at 15% a year on their written-down value; electrically "
+                "operated vehicles at 40%; cars used in a business of running them on hire, at 30% (Appendix I to the "
+                "Income-tax Rules, 2026, under section 32, now 33). A car put to use for under 180 days in the year it is "
+                "bought gets half the rate that year.",
+                "<b>Part private use.</b> Only the fair share used for the business is allowed; the assessing officer fixes it "
+                "from how the car is used. Keep a logbook.",
+                "<b>No GST credit.</b> GST on a car for carrying people (up to 13 seats) is blocked credit under section "
+                "17(5)(a) of the CGST Act, except when the car is resold, or used to carry passengers for hire or to teach "
+                "driving. So GST is part of the cost you depreciate.",
+                "<b>Presumptive tax.</b> Under section 44AD or 44ADA there is no separate depreciation or interest deduction.",
+            ])),
+            ("Mistakes to avoid", ui.bullets([
+                "Claiming the whole car when you also use it privately. Claim the work share and keep a logbook.",
+                "Claiming depreciation and the interest on a personal car as a salaried employee. A salary is not business "
+                "income.",
+                "Counting the GST as recoverable. For most businesses it is not.",
+                "Forgetting the 180-day rule. A car bought in December still gets half a year's depreciation in year 1.",
+                "Treating a company lease as free. You pay for it out of your pay; only the tax is lower.",
+            ])),
+            ("Questions", ui.faq([
+                ("Can a salaried person claim the interest on a car loan?", "No. A salary has no deduction for a car. If you "
+                 "also run a business or practise a profession and use the car for it, you can claim the work share against "
+                 "that income."),
+                ("What about an electric car?", "An electric vehicle loan sanctioned between 1 April 2019 and 31 March 2023 "
+                 "has its own interest deduction, and an electric car is depreciated at 40% for business. See the "
+                 + ui.tool("ev-tax-benefit-calculator", "EV tax benefit calculator") + "."),
+                ("Is a company car lease really cheaper?", "Often, because the lease comes out of your pay before tax and you "
+                 "are taxed on a small flat value instead. But you give the car back, so compare with what you could sell "
+                 "your own car for. The comparison above works it out."),
+                ("What happens when I sell the car?", "The sale price comes off the block's written-down value. A gain or "
+                 "loss arises only when the block is sold out. Ask your accountant."),
+                ("Is a loan taken before the car is delivered deductible?", "Not for the period before the car is put to use. "
+                 "Interest in that period is added to the car's cost instead."),
+            ])),
+        ],
+        sources=[RULES_SRC, ACT_SRC] + GST_SRC,
+        verified=VERIFIED,
+    )
+
+
+def _ev(ui):
+    fld, seg, fs, chk = ui.fld, ui.seg, ui.fs, ui.chk
+    show = lambda m, inner: f'<div data-loan-show="{m}">{inner}</div>'
+    form = (
+        fs("What do you want to work out?",
+           seg("mode", "Choose one", [("loan", "My EV loan"), ("emp", "EV from my employer"),
+                                       ("biz", "EV for my business"), ("gst", "Price and GST")]))
+        + show("loan", fs("Your electric vehicle loan",
+                          ui.date("sdate", "Loan sanctioned on", "From your sanction letter; only loans sanctioned from "
+                                  "1 April 2019 to 31 March 2023 qualify", val="2022-08-15")
+                          + fld("out", "What you owe on 1 April 2026", "The outstanding principal", "6,00,000")
+                          + fld("rate", "Interest rate, % a year", "", "9", dec=True)
+                          + fld("left", "Years left", "3.5 for 3 years 6 months", "4", dec=True)))
+        + show("emp", fs("The car from your employer",
+                         seg("euse", "You use it", [("part", "For work and privately"), ("official", "Only for work")],
+                             "Only for work needs a log and your employer's certificate")
+                         + seg("epay", "Fuel, charging and upkeep for private trips are paid by",
+                               [("emp", "Your employer"), ("you", "You")])
+                         + chk("drv", "The employer also provides a chauffeur")
+                         + fld("elease", "If it is leased out of your pay: the lease, a month", "Optional; shows the "
+                               "tax the lease saves", "")))
+        + show("biz", fs("Your electric vehicle",
+                         fld("cost", "Price you paid", "GST included: a business can't claim credit for it on a car",
+                             "15,00,000")
+                         + fld("share", "Share used for work, %", "From your logbook", "60", dec=True)
+                         + fld("inc", "Your taxable income before the vehicle", "A year; optional. It lets us work out "
+                               "the tax saved", "20,00,000")
+                         + fld("yrs", "Years to show", "Blank means 5", "5")
+                         + chk("late", "Used for under 180 days before 31 March", "Half the depreciation in year 1")
+                         + chk("pres", "I pay tax under section 44AD or 44ADA")))
+        + show("gst", fs("The price",
+                         fld("gprice", "The electric vehicle's price", "", "12,00,000")
+                         + seg("gbasis", "The price you typed", [("incl", "Includes 5% GST"), ("ex", "Is before GST")])))
+        + show("loan emp biz", fs("Your tax",
+                                   show("emp biz", seg("regime", "Your tax regime", [("new", "New"), ("old", "Old")], p="regime"))
+                                   + show("loan emp", fld("salary", "Your salary a year", "Gross, before the standard "
+                                                           "deduction", "24,00,000", p="salary")
+                                                      + fld("oded", "Your other old-regime deductions", "80C, 80D, NPS and "
+                                                            "the rest", "1,50,000"))))
+    )
+    return dict(
+        slug="ev-tax-benefit-calculator",
+        group="money",
+        order=20,
+        name="EV tax benefit calculator",
+        blurb="What an electric vehicle saves in tax: loan interest, an employer's EV, depreciation for business use, and "
+              "the GST rate against petrol and diesel cars.",
+        keywords=["electric vehicle", "ev", "electric car", "80eeb", "ev loan", "ev tax", "ev depreciation", "gst on ev",
+                  "company ev", "electric scooter", "132"],
+        h1="EV tax benefit calculator",
+        lede="Pick what you want to check: the interest deduction on an EV loan, how an EV from your employer is taxed, "
+             "the depreciation on an EV used for business, or the GST on its price against a petrol or diesel car.",
+        form=form,
+        script="t/loan-ev.js",
+        scripts=("t/loan-lib.js",),
+        example={"mode": "loan", "sdate": "2022-08-15", "out": "600000", "rate": "9", "left": "4", "salary": "2400000",
+                 "oded": "150000"},
+        css=CSS,
+        who=["salaried", "biz"],
+        related=["electric-vehicle-loan-interest-80eeb", "car-from-your-employer", "depreciation-and-the-180-day-rule",
+                 "gst-input-tax-credit", "choose-the-cheaper-regime"],
+        assume="Each calculation takes tax year 2026-27 as it stands and treats each 12 months as a tax year; tax is at "
+               "today's slabs on the income you enter.",
+        sections=[
+            ("What an electric vehicle can save", ui.table(
+                ["Benefit", "Who gets it", "The rule"],
+                [["Interest on the loan", "An individual, on a loan from a bank or finance company",
+                  "Up to ₹1.5 lakh a year, only on loans sanctioned from 1 April 2019 to 31 March 2023, old regime only "
+                  "(section 80EEB, now 132)"],
+                 ["A car from your employer", "A salaried employee",
+                  "A flat ₹5,000 a month for private use with the employer paying running costs, whatever the size of the "
+                  "electric car; ₹2,000 if you pay (rule 15(3))"],
+                 ["Depreciation", "A business or professional person",
+                  "40% a year of the written-down value, against 15% for a petrol or diesel car (Appendix I)"],
+                 ["GST", "Everyone who buys one", "5%, against 18% or 40% on petrol and diesel cars"]])),
+            ("How it works", ui.steps([
+                ("Choose the question", "Use the buttons at the top: each of the four has its own few figures."),
+                ("The loan", "For an EV loan we work out the interest in 2026-27 from what you owe on 1 April 2026, and "
+                 "check the sanction date. We then compare your tax in the old regime, with and without the deduction, with "
+                 "the new regime."),
+                ("The employer's EV", "We take the flat value in rule 15(3) of the Income-tax Rules, 2026 and the tax it adds."),
+                ("Business use", "We depreciate the work share at 40% against 15% and show each year's tax saved."),
+                ("The price", "We work the GST at 5% and show what 18% and 40% would be on the same price before GST."),
+            ])),
+            ("The interest deduction", ui.bullets([
+                "<b>Which loans.</b> A loan from a bank or non-bank finance company, to an individual, to buy an electric "
+                "vehicle, sanctioned between 1 April 2019 and 31 March 2023.",
+                "<b>How much.</b> The interest paid in the year, up to ₹1,50,000, every year until the loan is repaid.",
+                "<b>Which vehicles.</b> One that runs only on an electric motor with a traction battery, including electric "
+                "cars, scooters and three-wheelers. A hybrid doesn't count.",
+                "<b>Old regime only.</b> The new regime allows none of the Chapter VIII deductions of this kind.",
+                "<b>Once only.</b> If the interest is claimed as a business expense, it can't be claimed here too.",
+                "<b>New loans.</b> A loan sanctioned after 31 March 2023 gets no deduction.",
+            ])),
+            ("An EV from your employer", ui.bullets([
+                "<b>The rule.</b> For a car the employer owns or hires and you use partly privately, rule 15(3) of the "
+                "Income-tax Rules, 2026 sets the value at ₹5,000 a month when the employer pays running costs and the car has "
+                "an engine up to 1.6 litres <i>or is electric</i>: the electric column applies however large the car.",
+                "<b>You pay for private running.</b> ₹2,000 a month for the same cars.",
+                "<b>A chauffeur.</b> ₹3,000 a month more, if the employer provides one.",
+                "<b>Only for work.</b> No value at all, if the employer keeps a log of the journeys and certifies the car was "
+                "used wholly and exclusively for official duties.",
+            ])),
+            ("Business use and GST", ui.bullets([
+                "<b>Depreciation.</b> Electrically operated vehicles, battery or fuel-cell powered, are written down at 40% a "
+                "year. Petrol and diesel cars get 15%. Only the work share counts, and half the rate applies in the first "
+                "year if the vehicle was used for under 180 days.",
+                "<b>GST on the price.</b> Electric vehicles carry 5%. Since 22 September 2025, petrol, LPG or CNG cars up to "
+                "1,200 cc and diesel cars up to 1,500 cc, both no more than 4,000 mm long, carry 18%; other cars, SUVs "
+                "included, carry 40%. The compensation cess ended.",
+                "<b>No credit.</b> A business can't claim input tax credit on the GST paid on a car for carrying people, "
+                "electric or not (section 17(5)(a) of the CGST Act), except when it is resold or used for passenger hire or "
+                "driving lessons.",
+                "<b>Road tax</b> and registration are state matters. Many states waive or cut them for EVs, for a limited "
+                "time: check your state's transport department.",
+            ])),
+            ("Questions", ui.faq([
+                ("I took an EV loan in 2025. Is there a deduction?", "No. Only loans sanctioned between 1 April 2019 and "
+                 "31 March 2023 qualify. You still gain through the 5% GST and any state road-tax waiver."),
+                ("Can I claim the deduction for a two-wheeler?", "Yes, if it is an electric vehicle as the law defines it, "
+                 "and the loan was sanctioned in the window."),
+                ("Should I switch to the old regime for this?", "Only if the old regime, with this deduction and your others, "
+                 "costs less than the new one. The loan mode of this calculator compares them."),
+                ("Is an EV from my employer cheaper than buying?", "Usually, for the tax: the flat value is small. But you "
+                 "give the car back. Compare with the " + ui.tool("car-loan-tax-calculator", "car loan tax calculator") + "."),
+                ("Why isn't there an EV subsidy here?", "Central and state subsidies change often and have their own "
+                 "conditions. Check the scheme on the maker's or the government's site."),
+            ])),
+        ],
+        sources=[ACT_SRC, RULES_SRC] + GST_SRC + [
+            ("Income Tax Department: the electric vehicle interest deduction, section 132 of the Income-tax Act, 2025",
+             "https://www.incometaxindia.gov.in/w/section-132-94")],
+        verified=VERIFIED,
+    )
+
+
 def tools(ui):
-    return [_emi(ui), _prepay(ui), _rentbuy(ui)]
+    return [_emi(ui), _prepay(ui), _rentbuy(ui), _car(ui), _ev(ui)]

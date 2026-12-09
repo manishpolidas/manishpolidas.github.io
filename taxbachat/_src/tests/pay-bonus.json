@@ -1,0 +1,209 @@
+{
+ "page": "bonus-tax-calculator/",
+ "fn": "bonus-tax-calculator",
+ "cases": [
+  {
+   "name": "Nothing typed: asks for the salary first",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "emptySub": "~yearly salary"
+   }
+  },
+  {
+   "name": "Salary but no bonus: asks for the bonus",
+   "in": {
+    "salary": 1500000
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~bonus"
+   }
+  },
+  {
+   "name": "Salary 15L, bonus 2L, new regime: salary alone 14,25,000 taxable = 20,000 + 40,000 + 33,750 = 93,750 + cess = 97,500; with bonus 16,25,000 = 1,25,000 + cess = 1,30,000; tax on bonus 32,500, in hand 1,67,500",
+   "in": {
+    "salary": 1500000,
+    "bonus": 200000,
+    "regime": "new"
+   },
+   "expect": {
+    "n.base": 97500,
+    "n.withB": 130000,
+    "n.extra": 32500,
+    "n.inHand": 167500,
+    "verdict": "~₹1,67,500"
+   }
+  },
+  {
+   "name": "Same: usual TDS 97,500 / 12 = 8,125; bonus month 8,125 + 32,500 = 40,625",
+   "in": {
+    "salary": 1500000,
+    "bonus": 200000,
+    "regime": "new"
+   },
+   "expect": {
+    "n.tdsUsual": 8125,
+    "n.tdsMonth": 40625
+   }
+  },
+  {
+   "name": "Same: two bands. First 1,75,000 (to the ₹16L line) at 15% x 1.04 = 15.6%, last 25,000 at 20% x 1.04 = 20.8%",
+   "in": {
+    "salary": 1500000,
+    "bonus": 200000,
+    "regime": "new"
+   },
+   "tol": 0.001,
+   "expect": {
+    "n.bands": 2,
+    "n.b1to": 175000,
+    "n.b1rate": 0.156,
+    "n.b2rate": 0.208
+   }
+  },
+  {
+   "name": "Employer NPS: basic 50% of 15L = 7.5L, limit 14% = 1,05,000. Take 1,00,000 as NPS: taxable 15,25,000 = 20,000 + 40,000 + 48,750 = 1,08,750, cess = 1,13,100, tax on bonus 15,600; cash 2,00,000 - 1,00,000 - 15,600 = 84,400; without NPS the tax was 32,500, so 16,900 saved",
+   "in": {
+    "salary": 1500000,
+    "bonus": 200000,
+    "regime": "new",
+    "nps": 100000
+   },
+   "expect": {
+    "n.extra": 15600,
+    "n.inHand": 84400,
+    "n.npsRoom": 105000,
+    "n.withB": 113100
+   }
+  },
+  {
+   "name": "NPS asked for more than the limit: only 1,05,000 is used, so cash = 2,00,000 - 1,05,000 - tax; taxable 15,20,000 = 20,000 + 40,000 + 15% of 3,20,000 (48,000) = 1,08,000, cess = 1,12,320; tax on bonus 14,820",
+   "in": {
+    "salary": 1500000,
+    "bonus": 200000,
+    "regime": "new",
+    "nps": 150000
+   },
+   "expect": {
+    "n.extra": 14820,
+    "n.inHand": 80180,
+    "hint": "~NPS limit"
+   }
+  },
+  {
+   "name": "Blank NPS: the hint says what 1,05,000 of NPS would save: tax with NPS on 95,000 left: taxable 15,20,000 gives 14,820 not 32,500, saving 17,680",
+   "in": {
+    "salary": 1500000,
+    "bonus": 200000,
+    "regime": "new"
+   },
+   "expect": {
+    "n.npsSave": 17680,
+    "hint": "~employer NPS"
+   }
+  },
+  {
+   "name": "Rebate line: salary 12L means taxable 11,25,000 (tax nil); bonus 1L takes it to 12,25,000: slab tax 63,750 capped at the 25,000 above 12L, cess = 26,000. Bands: first 75,000 free, last 25,000 at 104%",
+   "in": {
+    "salary": 1200000,
+    "bonus": 100000,
+    "regime": "new"
+   },
+   "tol": 0.002,
+   "expect": {
+    "n.base": 0,
+    "n.extra": 26000,
+    "n.inHand": 74000,
+    "n.bands": 2,
+    "n.b1rate": 0,
+    "n.b2rate": 1.04,
+    "n.b1to": 75000,
+    "hint": "~₹12 lakh rebate line"
+   }
+  },
+  {
+   "name": "Old regime, salary 10L, deductions 1.5L, bonus 1L: taxable 8,00,000 -> 12,500 + 60,000 = 72,500 + cess = 75,400; with bonus 9,00,000 -> 12,500 + 80,000 = 92,500 + cess = 96,200; tax on bonus 20,800",
+   "in": {
+    "salary": 1000000,
+    "bonus": 100000,
+    "regime": "old",
+    "ded": 150000
+   },
+   "expect": {
+    "n.extra": 20800,
+    "n.base": 75400,
+    "n.inHand": 79200
+   }
+  },
+  {
+   "name": "Old regime, no deductions, salary 15L, bonus 2L: taxable 14,50,000 = 12,500 + 1,00,000 + 1,35,000 = 2,47,500 + cess = 2,57,400; with bonus 16,50,000 = 3,07,500 + cess = 3,19,800; tax on bonus 62,400 (31.2%)",
+   "in": {
+    "salary": 1500000,
+    "bonus": 200000,
+    "regime": "old"
+   },
+   "expect": {
+    "n.extra": 62400,
+    "n.extraNew": 32500,
+    "n.extraOld": 62400
+   }
+  },
+  {
+   "name": "Surcharge line: salary 49L (taxable 48,25,000, tax 10,27,500, cess = 10,68,600), bonus 5L takes it to 53,25,000: tax 3,00,000 + 30% of 29,25,000 = 11,77,500 + 10% surcharge = 12,95,250 + cess = 13,47,060; tax on bonus 2,78,460",
+   "in": {
+    "salary": 4900000,
+    "bonus": 500000,
+    "regime": "new"
+   },
+   "expect": {
+    "n.base": 1068600,
+    "n.withB": 1347060,
+    "n.extra": 278460,
+    "hint": "~surcharge"
+   }
+  },
+  {
+   "name": "Surcharge line, bands: 1,75,000 to ₹50L at 31.2%, then a marginal-relief stretch at 104% (relief ends where 1.1 x tax = tax + income over ₹50L, 1,61,194 above it), then 34.32%",
+   "in": {
+    "salary": 4900000,
+    "bonus": 500000,
+    "regime": "new"
+   },
+   "tol": 0.002,
+   "expect": {
+    "n.bands": 3,
+    "n.b1to": 175000,
+    "n.b1rate": 0.312,
+    "n.b2rate": 1.04
+   }
+  },
+  {
+   "name": "Salary 6L (taxable 5,25,000) and a bonus of 10,000 stay under the ₹12 lakh line: the rebate covers the tax, so nil tax and the whole 10,000 is kept",
+   "in": {
+    "salary": 600000,
+    "bonus": 10000,
+    "regime": "new"
+   },
+   "expect": {
+    "n.extra": 0,
+    "n.base": 0,
+    "n.inHand": 10000
+   }
+  },
+  {
+   "name": "Old regime, salary 5,50,000 (taxable 5,00,000: 12,500 less the 12,500 rebate = nil), bonus 50,000 takes it to 5,50,000: 12,500 + 20% of 50,000 = 22,500, no rebate, cess = 23,400",
+   "in": {
+    "salary": 550000,
+    "bonus": 50000,
+    "regime": "old"
+   },
+   "expect": {
+    "n.base": 0,
+    "n.extra": 23400,
+    "n.inHand": 26600,
+    "hint": "~₹5 lakh line"
+   }
+  }
+ ]
+}

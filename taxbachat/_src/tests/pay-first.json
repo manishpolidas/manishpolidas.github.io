@@ -1,0 +1,27 @@
+{
+  "page": "first-job-tax-calculator/",
+  "fn": "first-job-tax-calculator",
+  "cases": [
+    {"name": "Nothing typed: asks for the CTC", "in": {}, "expect": {"empty": true, "emptySub": "~CTC"}},
+    {"name": "CTC 6L, joined July (month 3): 9 months. Fixed pay 6,00,000 - 36,000 - 14,430 = 5,49,570; earned 5,49,570 x 9/12 = 4,12,177.5, rounded 4,12,178; taxable after 75,000 = 3,37,178: nil tax; under the 4L filing limit",
+     "in": {"ctc": 600000, "month": "3", "state": "DL", "regime": "new"},
+     "expect": {"n.months": 9, "n.earned": 412178, "n.ti": 337178, "n.taxNew": 0, "n.must": 0, "verdict": "~no tax", "hint": "~File anyway"}},
+    {"name": "Same, old regime: 4,12,178 - 50,000 = 3,62,178 is over the 2.5L limit, so a return is compulsory; PF 27,000 (36,000 x 0.75) under 80C leaves 3,35,178: 5% of 85,178 = 4,259 wiped by the 12,500 rebate; nil tax",
+     "in": {"ctc": 600000, "month": "3", "state": "DL", "regime": "old"},
+     "expect": {"n.taxOld": 0, "n.must": 1, "n.before": 362178, "n.pf": 27000, "hint": "~File a return"}},
+    {"name": "Joined in April: 12 months. CTC 12L: pay 10,99,140, taxable 10,24,140, nil tax; income over 4L so a return is compulsory",
+     "in": {"ctc": 1200000, "month": "0", "state": "DL", "regime": "new"},
+     "expect": {"n.months": 12, "n.earned": 1099140, "n.ti": 1024140, "n.taxNew": 0, "n.must": 1}},
+    {"name": "CTC 30L from April: pay 27,47,850, taxable 26,72,850: 3,00,000 + 30% of 2,72,850 = 3,81,855, cess = 3,97,129; TDS 3,97,129 / 12 = 33,094.08 a month",
+     "in": {"ctc": 3000000, "month": "0", "state": "DL", "regime": "new"}, "tol": 0.01,
+     "expect": {"n.taxNew": 397129, "n.tdsMonth": 33094.08, "n.must": 1}},
+    {"name": "Joining bonus 1L on the 6L July job: taxable 3,37,178 + 1,00,000 = 4,37,178, tax 5% of 37,178 = 1,859 wiped by the rebate: nil, but income over 4L so a return is compulsory",
+     "in": {"ctc": 600000, "month": "3", "state": "DL", "join": 100000, "regime": "new"}, "expect": {"n.ti": 437178, "n.taxNew": 0, "n.must": 1}},
+    {"name": "Joined in March: one month. Earned 10,99,140 / 12 = 91,595; taxable 16,595; nothing to file",
+     "in": {"ctc": 1200000, "month": "11", "state": "DL"}, "expect": {"n.months": 1, "n.earned": 91595, "n.ti": 16595, "n.must": 0}},
+    {"name": "Professional tax is pro-rated: Karnataka 2,500 x 9/12 = 1,875 for a July joiner; in hand a month (5,49,570 - 36,000 - 2,500)/12 = 42,589.17 with no tax",
+     "in": {"ctc": 600000, "month": "3", "state": "KA"}, "tol": 0.01, "expect": {"n.pt": 1875, "n.inhandMonth": 42589.17}},
+    {"name": "Basic share of 95% leaves fixed pay below basic: an explanation, not a number",
+     "in": {"ctc": 600000, "basicPct": 95}, "expect": {"empty": true, "emptySub": "~more than"}}
+  ]
+}

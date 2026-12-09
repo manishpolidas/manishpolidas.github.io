@@ -1,0 +1,29 @@
+{
+  "page": "compare-job-offers/",
+  "fn": "compare-job-offers",
+  "cases": [
+    {"name": "Nothing typed: asks for two offers", "in": {}, "expect": {"empty": true, "emptySub": "~at least two"}},
+    {"name": "One offer only: asks for a second", "in": {"fixed_1": 1200000, "fixed_2": 0}, "expect": {"empty": true, "emptySub": "~second offer"}},
+    {"name": "A: fixed 12L, basic 6L, PF 72,000, gratuity 28,860, pay 10,99,140, taxable 10,24,140 so nil tax; cash 10,99,140 - 72,000 = 10,27,140, 85,595 a month. B: fixed 10L + variable 2L at 50%, basic 5L, PF 60,000, gratuity 24,050, pay 9,15,950 + 1,00,000 variable - 60,000 = 9,55,950, nil tax, stock 1,00,000 untaxed (still under 12L). B total 9,55,950 + 1,00,000 + 50,000 = 11,05,950; A 10,27,140; B wins by 78,810",
+     "in": {"fixed_1": 1200000, "state_1": "DL", "fixed_2": 1000000, "vr_2": 200000, "pay_2": 50, "stock_2": 100000, "ben_2": 50000, "state_2": "DL", "regime": "new"}, "tol": 0.01,
+     "expect": {"n.cash_1": 1027140, "n.fixedM_1": 85595, "n.cash_2": 955950, "n.fixedM_2": 71329.17, "n.value_1": 1027140, "n.value_2": 1105950, "n.win": 2, "n.gap": 78810, "n.stockNet_2": 100000}},
+    {"name": "A blank third offer is ignored, same result as two offers",
+     "in": {"fixed_1": 1200000, "state_1": "DL", "fixed_2": 1000000, "vr_2": 200000, "pay_2": 50, "stock_2": 100000, "ben_2": 50000, "state_2": "DL", "fixed_3": ""}, "expect": {"n.win": 2, "n.gap": 78810}},
+    {"name": "Tax matters: A fixed 30L (basic 15L, PF 1,80,000, gratuity 72,150, pay 27,47,850, taxable 26,72,850: 3,00,000 + 30% of 2,72,850 = 3,81,855, cess = 3,97,129; cash 27,47,850 - 1,80,000 - 3,97,129 = 21,70,721). B fixed 25L + variable 5L at 100% + stock 5L (basic 12.5L, PF 1,50,000, gratuity 60,125, pay 22,89,875 + 5,00,000; tax on salary 4,10,241; cash 22,29,634). Stock adds tax 1,56,000 (31.2%), so 3,44,000 net. B total 25,73,634; wins by 4,02,913",
+     "in": {"fixed_1": 3000000, "state_1": "DL", "fixed_2": 2500000, "vr_2": 500000, "stock_2": 500000, "state_2": "DL", "regime": "new"},
+     "expect": {"n.cash_1": 2170721, "n.tax_1": 397129, "n.cash_2": 2229634, "n.tax_2": 410241, "n.stockNet_2": 344000, "n.value_2": 2573634, "n.gap": 402913, "n.win": 2}},
+    {"name": "Joining bonus of 8,00,000 on A is taxed at 31.2% (flat, income stays under 50L): 2,49,600 tax, 5,50,400 net. First year A = 21,70,721 + 5,50,400 = 27,21,121, ahead of B's 25,73,634; later years B still wins",
+     "in": {"fixed_1": 3000000, "state_1": "DL", "join_1": 800000, "claw_1": 12, "fixed_2": 2500000, "vr_2": 500000, "stock_2": 500000, "state_2": "DL"},
+     "expect": {"n.joinNet_1": 550400, "n.year1_1": 2721121, "n.best1": 1, "n.win": 2, "hint": "~repay"}},
+    {"name": "PF on the ₹25,000 ceiling: 12L both, A on full basic (cash 10,27,140, 85,595 a month), B on the ceiling (PF 36,000, pay 11,35,140, cash 10,99,140, 91,595 a month); B ahead by 72,000 a year in cash",
+     "in": {"fixed_1": 1200000, "state_1": "DL", "pf_1": "full", "fixed_2": 1200000, "state_2": "DL", "pf_2": "cap"}, "tol": 0.01,
+     "expect": {"n.fixedM_1": 85595, "n.fixedM_2": 91595, "n.gap": 72000, "n.win": 2, "hint": "~wage ceiling"}},
+    {"name": "Old regime, rent counts: offer 1 in Karnataka, big city, rent 3L (HRA exempt 2,40,000, PT 2,500, taxable 7,34,640, tax 61,805, cash 9,62,835); offer 2 in Delhi without rent (taxable 9,77,140, tax 1,12,245, cash 9,14,895); offer 1 wins by 47,940",
+     "in": {"fixed_1": 1200000, "state_1": "KA", "city_1": "metro", "rent_1": 300000, "fixed_2": 1200000, "state_2": "DL", "regime": "old"},
+     "expect": {"n.cash_1": 962835, "n.cash_2": 914895, "n.win": 1, "n.gap": 47940}},
+    {"name": "Basic share of 95% leaves fixed pay below basic: an explanation naming the offer, not a number",
+     "in": {"fixed_1": 1200000, "fixed_2": 1200000, "basicPct": 95}, "expect": {"empty": true, "emptySub": "~Basic pay of"}},
+    {"name": "Equal offers give no winner by a margin: verdict says about equal",
+     "in": {"fixed_1": 1200000, "state_1": "DL", "fixed_2": 1200000, "state_2": "DL"}, "expect": {"n.gap": 0, "verdict": "~about equal"}}
+  ]
+}

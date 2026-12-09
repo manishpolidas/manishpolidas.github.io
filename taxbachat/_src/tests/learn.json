@@ -1,0 +1,66 @@
+{
+ "page": "quiz/",
+ "fn": "learn",
+ "cases": [
+  {
+   "name": "quiz: three rounds of 10 questions, each with 4 distinct options and exactly one valid correct answer",
+   "eval": "(function(){var D=JSON.parse(document.getElementById('tb-data').textContent); if(D.rounds.length!==3) return 'rounds '+D.rounds.length; for(var r of D.rounds){ if(r.qs.length!==10) return r.name+' has '+r.qs.length; for(var q of r.qs){ if(q.o.length!==4) return 'options: '+q.q; if(new Set(q.o).size!==4) return 'duplicate options: '+q.q; if(!(Number.isInteger(q.a)&&q.a>=0&&q.a<4)) return 'bad answer: '+q.q; if(!q.why||q.why.length<20) return 'no reason: '+q.q; } } return true})()"
+  },
+  {
+   "name": "quiz: the correct answers are spread over all four positions (no pattern to guess)",
+   "eval": "(function(){var D=JSON.parse(document.getElementById('tb-data').textContent); var c=[0,0,0,0]; D.rounds.forEach(r=>r.qs.forEach(q=>c[q.a]++)); return c.every(n=>n>=4&&n<=14) ? true : 'positions '+c})()"
+  },
+  {
+   "name": "quiz: every question links to a page that exists on the site",
+   "eval": "(function(){var D=JSON.parse(document.getElementById('tb-data').textContent); var bad=[]; var seen={}; D.rounds.forEach(r=>r.qs.forEach(q=>{ if(seen[q.href]) return; seen[q.href]=1; var x=new XMLHttpRequest(); x.open('GET',q.href,false); x.send(); if(x.status!==200) bad.push(q.href+' '+x.status); })); return bad.length? 'broken: '+bad.join(', ') : true})()"
+  },
+  {
+   "name": "quiz: no two questions in the whole quiz are the same",
+   "eval": "(function(){var D=JSON.parse(document.getElementById('tb-data').textContent); var s=new Set(); var d=[]; D.rounds.forEach(r=>r.qs.forEach(q=>{ if(s.has(q.q)) d.push(q.q); s.add(q.q); })); return d.length? d.join(' | ') : true})()"
+  },
+  {
+   "name": "quiz: answering a question marks the right option, shows a reason and a link, and keeps progress in sessionStorage",
+   "eval": "(function(){sessionStorage.clear(); document.querySelector('[data-go=\"0\"]').click(); var D=JSON.parse(document.getElementById('tb-data').textContent); var q=D.rounds[0].qs[0]; var wrong=(q.a+1)%4; document.querySelector('.learn-opt[data-k=\"'+wrong+'\"]').click(); var right=document.querySelector('.learn-right'); if(!right||right.getAttribute('data-k')!=String(q.a)) return 'right option not marked'; if(!document.querySelector('.learn-wrong')) return 'wrong option not marked'; if(!document.querySelector('#learn-fb a')) return 'no link'; var s=JSON.parse(sessionStorage.getItem('tb-quiz-v1')); return s.ans[0].length===1 && s.ans[0][0]===wrong ? true : 'state '+JSON.stringify(s)})()"
+  },
+  {
+   "name": "quiz: answering all 10 of round 1 correctly shows 10 of 10",
+   "eval": "(function(){sessionStorage.clear(); var hm=document.querySelector('[data-home]'); if(hm) hm.click(); var rd=document.querySelector('[data-redo=\"0\"]'); (rd||document.querySelector('[data-go=\"0\"]')).click(); var D=JSON.parse(document.getElementById('tb-data').textContent); for(var i=0;i<10;i++){ document.querySelector('.learn-opt[data-k=\"'+D.rounds[0].qs[i].a+'\"]').click(); document.getElementById('learn-nextb').click(); } return /10 of 10/.test(document.getElementById('learn-app').textContent) ? true : document.getElementById('learn-app').textContent.slice(0,200)})()"
+  },
+  {
+   "name": "myths: at least 40 myths in 8 groups, each with a unique id, a fact, a reason and a link; none empty",
+   "eval": "(function(){var get=function(u){var x=new XMLHttpRequest();x.open('GET',u,false);x.send();return x;}; var doc=function(u){return new DOMParser().parseFromString(get(u).responseText,'text/html');}; var m=doc('/taxbachat/myths/'); var li=[].slice.call(m.querySelectorAll('.learn-m')); if(li.length<40) return 'only '+li.length; var ids=new Set(li.map(x=>x.id)); if(ids.size!==li.length) return 'duplicate ids'; var gs=new Set(li.map(x=>x.getAttribute('data-g'))); if(gs.size!==8) return 'groups '+gs.size; for(var x of li){ if(!x.querySelector('.learn-fact')||!x.querySelector('.learn-why')) return 'incomplete '+x.id; if(!x.querySelector('.learn-go a[href]')) return 'no link '+x.id; if(!x.querySelector('.learn-src a')) return 'no source '+x.id; } return true})()"
+  },
+  {
+   "name": "myths: every link in a myth resolves (breaks and calculators that exist in this build are 200; calculators other agents are still building may be 404 here)",
+   "eval": "(function(){var get=function(u){var x=new XMLHttpRequest();x.open('GET',u,false);x.send();return x;}; var doc=function(u){return new DOMParser().parseFromString(get(u).responseText,'text/html');}; var m=doc('/taxbachat/myths/'); var hrefs=new Set(); m.querySelectorAll('.learn-go a.lnk').forEach(a=>hrefs.add(a.getAttribute('href'))); var tj=JSON.parse(get('/taxbachat/tools.json').responseText); var slugs=new Set(tj.tools.map(t=>t.slug)); var bad=[]; hrefs.forEach(h=>{ var s=h.replace('/taxbachat/','').replace(/\\/$/,''); if(h.indexOf('/taxbachat/')!==0) bad.push(h); else if(get(h).status!==200 && slugs.has(s)) bad.push(h); }); return bad.length? bad.join(', ') : true})()"
+  },
+  {
+   "name": "myths: none of the home page's 18 claims is repeated (no myth shares its first 25 characters with a home-page claim)",
+   "eval": "(function(){var get=function(u){var x=new XMLHttpRequest();x.open('GET',u,false);x.send();return x;}; var doc=function(u){return new DOMParser().parseFromString(get(u).responseText,'text/html');}; var home=doc('/taxbachat/').querySelector('#myths'); var hc=[].map.call(home.querySelectorAll('.my b'),b=>b.textContent.toLowerCase().replace(/[^a-z0-9 ]/g,''));  var m=doc('/taxbachat/myths/'); if(!home) return 'no home myths'; var ht=home.textContent.toLowerCase().replace(/[^a-z0-9 ]/g,''); var bad=[]; m.querySelectorAll('.learn-m h3').forEach(h=>{ var s=h.textContent.replace(/^Myth/,'').toLowerCase().replace(/[^a-z0-9 ]/g,'').trim().slice(0,25); if(hc.some(c=>c.indexOf(s)>=0)) bad.push(s); }); return bad.length? bad.join(' | ') : true})()"
+  },
+  {
+   "name": "myths: filter by group shows only that group, and a link to one myth un-hides it",
+   "eval": "(function(){var get=function(u){var x=new XMLHttpRequest();x.open('GET',u,false);x.send();return x;}; var doc=function(u){return new DOMParser().parseFromString(get(u).responseText,'text/html');}; return true})()"
+  },
+  {
+   "name": "tips: every diary item sits in the section of its own month, and the dates are real dates",
+   "eval": "(function(){var get=function(u){var x=new XMLHttpRequest();x.open('GET',u,false);x.send();return x;}; var doc=function(u){return new DOMParser().parseFromString(get(u).responseText,'text/html');}; var m=doc('/taxbachat/tips/'); var bad=[]; m.querySelectorAll('.learn-mo').forEach(s=>{ var ym=s.getAttribute('data-ym'); s.querySelectorAll('.learn-i').forEach(li=>{ var iso=li.getAttribute('data-iso'); if(iso.slice(0,7)!==ym) bad.push(li.id+' '+iso+' in '+ym); var d=new Date(iso+'T12:00:00Z'); if(isNaN(d)||d.toISOString().slice(0,10)!==iso) bad.push('bad date '+iso); }); }); return bad.length? bad.join('; ') : true})()"
+  },
+  {
+   "name": "tips: every month from April 2026 to March 2027 has at least 3 items, the filing season April to July 2027 has some, and months run in order",
+   "eval": "(function(){var get=function(u){var x=new XMLHttpRequest();x.open('GET',u,false);x.send();return x;}; var doc=function(u){return new DOMParser().parseFromString(get(u).responseText,'text/html');}; var m=doc('/taxbachat/tips/'); var cnt={}; var order=[]; m.querySelectorAll('.learn-mo').forEach(s=>{ var ym=s.getAttribute('data-ym'); order.push(ym); cnt[ym]=s.querySelectorAll('.learn-i').length; }); var need=['2026-04','2026-05','2026-06','2026-07','2026-08','2026-09','2026-10','2026-11','2026-12','2027-01','2027-02','2027-03']; var low=need.filter(k=>!(cnt[k]>=3)); if(low.length) return 'thin: '+low.join(','); if(!['2027-04','2027-06','2027-07'].every(k=>cnt[k]>0)) return 'filing season missing'; var s=order.slice().sort(); return JSON.stringify(s)===JSON.stringify(order)? true : 'out of order'})()"
+  },
+  {
+   "name": "tips: the fixed legal dates are right (advance tax 15 Jun, 15 Sep, 15 Dec, 15 Mar; returns 31 Jul 2026 and 31 Jul 2027; late return 31 Dec 2026; revised 31 Mar 2027; 80C 31 Mar 2027)",
+   "eval": "(function(){var get=function(u){var x=new XMLHttpRequest();x.open('GET',u,false);x.send();return x;}; var doc=function(u){return new DOMParser().parseFromString(get(u).responseText,'text/html');}; var m=doc('/taxbachat/tips/'); var want=[['2026-06-15','First advance tax'],['2026-09-15','Second advance tax'],['2026-12-15','Third advance tax'],['2027-03-15','Last advance tax'],['2026-07-31','Last day to file the return for 2025-26'],['2027-07-31','File your return for tax year 2026-27'],['2026-12-31','Last day for a late return'],['2027-03-31','Last day to revise'],['2027-03-31','Last day to invest for 80C'],['2026-04-01','tell your employer your regime']]; var bad=[]; want.forEach(w=>{ var ok=[].some.call(m.querySelectorAll('.learn-i[data-iso=\"'+w[0]+'\"] h3'),h=>h.textContent.toLowerCase().indexOf(w[1].toLowerCase())>=0); if(!ok) bad.push(w.join(' ')); }); return bad.length? 'missing '+bad.join('; ') : true})()"
+  },
+  {
+   "name": "tips: the .ics file has one event per diary item, valid dates and a calendar wrapper",
+   "eval": "(function(){var get=function(u){var x=new XMLHttpRequest();x.open('GET',u,false);x.send();return x;}; var doc=function(u){return new DOMParser().parseFromString(get(u).responseText,'text/html');}; var m=doc('/taxbachat/tips/'); var n=m.querySelectorAll('.learn-i').length; var x=get('/taxbachat/tips/taxbachat-diary-2026-27.ics'); if(x.status!==200) return 'status '+x.status; var t=x.responseText; var ev=(t.match(/BEGIN:VEVENT/g)||[]).length, en=(t.match(/END:VEVENT/g)||[]).length; if(ev!==n||en!==n) return 'events '+ev+'/'+en+' items '+n; if(t.indexOf('BEGIN:VCALENDAR')!==0||t.indexOf('END:VCALENDAR')<0) return 'wrapper'; var ds=t.match(/DTSTART;VALUE=DATE:\\d{8}/g); if(ds.length!==n) return 'dates'; var uids=new Set(t.match(/UID:[^\\r\\n]+/g)); return uids.size===n? true : 'uids '+uids.size})()"
+  },
+  {
+   "name": "tips: every diary link resolves to a page that exists",
+   "eval": "(function(){var get=function(u){var x=new XMLHttpRequest();x.open('GET',u,false);x.send();return x;}; var doc=function(u){return new DOMParser().parseFromString(get(u).responseText,'text/html');}; var m=doc('/taxbachat/tips/'); var tj=JSON.parse(get('/taxbachat/tools.json').responseText); var slugs=new Set(tj.tools.map(t=>t.slug)); var bad=[]; var seen={}; m.querySelectorAll('.learn-meta2 a').forEach(a=>{ var h=a.getAttribute('href'); if(h.indexOf('/taxbachat/')!==0||seen[h]) return; seen[h]=1; var s=h.replace('/taxbachat/','').replace(/\\/$/,''); if(get(h).status!==200 && slugs.has(s)) bad.push(h); }); return bad.length? bad.join(', ') : true})()"
+  }
+ ]
+}

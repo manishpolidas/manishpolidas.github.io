@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 100,
+ "count": 104,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -2087,6 +2087,31 @@
    "empty": "Enter the sale price to see the TDS."
   },
   {
+   "slug": "tds-rate-finder",
+   "name": "TDS rate finder",
+   "group": "money",
+   "blurb": "Pick a payment (salary, interest, rent, fees, property, winnings) to see the 2026-27 TDS rate, limit, section and deadlines.",
+   "url": "https://manishpolidas.github.io/taxbachat/tds-rate-finder/",
+   "keywords": [
+    "tds",
+    "194",
+    "393",
+    "tax deducted at source",
+    "tds rate",
+    "194j",
+    "194c",
+    "194i",
+    "194a",
+    "no pan",
+    "threshold"
+   ],
+   "example": {
+    "pay": "prof",
+    "amt": "300000"
+   },
+   "empty": "Search above or choose a payment."
+  },
+  {
    "slug": "two-employers-tax-calculator",
    "name": "Two employers tax calculator",
    "group": "salary",
@@ -2139,6 +2164,53 @@
    "empty": "Enter your average salary and your leave to see the result."
   },
   {
+   "slug": "tcs-calculator",
+   "name": "TCS calculator",
+   "group": "money",
+   "blurb": "TCS on money sent abroad under LRS, overseas tours and big purchases, and how to get it back.",
+   "url": "https://manishpolidas.github.io/taxbachat/tcs-calculator/",
+   "keywords": [
+    "tcs",
+    "lrs",
+    "liberalised remittance",
+    "foreign remittance",
+    "overseas tour",
+    "education abroad",
+    "394",
+    "206c",
+    "car tcs"
+   ],
+   "example": {
+    "kind": "edu",
+    "amt": "2500000"
+   },
+   "empty": "Choose a payment and enter the amount."
+  },
+  {
+   "slug": "form-15g-15h-checker",
+   "name": "Form 15G / 15H (Form 121) checker",
+   "group": "money",
+   "blurb": "Can you give Form 15G or 15H, now Form 121, so your bank doesn’t cut TDS on interest?",
+   "url": "https://manishpolidas.github.io/taxbachat/form-15g-15h-checker/",
+   "keywords": [
+    "15g",
+    "15h",
+    "form 121",
+    "nil tds",
+    "no tds",
+    "bank interest",
+    "declaration",
+    "393(6)",
+    "senior citizen"
+   ],
+   "example": {
+    "inc": "400000",
+    "kind": "bank",
+    "pamt": "60000"
+   },
+   "empty": "Enter your estimated income for the year."
+  },
+  {
    "slug": "full-and-final-settlement-calculator",
    "name": "Full and final settlement calculator",
    "group": "salary",
@@ -2177,6 +2249,28 @@
     "age": "35"
    },
    "empty": "Enter your pay and last month’s days to see your settlement."
+  },
+  {
+   "slug": "pan-aadhaar-link-guide",
+   "name": "PAN-Aadhaar link guide",
+   "group": "money",
+   "blurb": "Do you have to link PAN and Aadhaar, how to check, the late fee, and what an inoperative PAN costs you.",
+   "url": "https://manishpolidas.github.io/taxbachat/pan-aadhaar-link-guide/",
+   "keywords": [
+    "pan aadhaar",
+    "link",
+    "inoperative pan",
+    "pan inactive",
+    "link status",
+    "1000 fee",
+    "139aa",
+    "reactivate pan"
+   ],
+   "example": {
+    "sit": "norm",
+    "st": "n"
+   },
+   "empty": "Answer the questions above."
   },
   {
    "slug": "salary-arrears-relief-calculator",

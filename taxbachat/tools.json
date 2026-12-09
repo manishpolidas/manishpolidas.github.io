@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 11,
+ "count": 12,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -31,6 +31,39 @@
    "keywords": [],
    "example": {},
    "empty": null
+  },
+  {
+   "slug": "capital-gains-statement-analyser",
+   "name": "Capital gains statement analyser",
+   "group": "invest",
+   "blurb": "Open your broker’s or fund house’s CSV to see every sale’s gain, the tax, losses set off and the ITR schedules.",
+   "url": "https://manishpolidas.github.io/taxbachat/capital-gains-statement-analyser/",
+   "keywords": [
+    "tax p&l",
+    "p&l statement",
+    "capital gains statement",
+    "tradebook",
+    "csv",
+    "broker",
+    "demat",
+    "mutual fund statement",
+    "stcg",
+    "ltcg",
+    "112a",
+    "schedule cg",
+    "schedule 112a",
+    "grandfathering",
+    "fifo",
+    "set off",
+    "losses",
+    "intraday",
+    "debt fund"
+   ],
+   "example": {
+    "cgi_csv": "Symbol,Quantity,Buy date,Buy value,Sell date,Sell value\nKAVCEM,100,12-01-2025,\"1,20,000\",18-06-2026,\"1,60,000\"\nSAHBANK,50,10-02-2026,\"80,000\",20-07-2026,\"95,000\"\n",
+    "salary": "1800000"
+   },
+   "empty": "Choose your file, or try the sample, to see your capital gains."
   },
   {
    "slug": "income-tax-slab-calculator",

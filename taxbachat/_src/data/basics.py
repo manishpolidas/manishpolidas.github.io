@@ -23,6 +23,10 @@ B = [
             "With business or professional income, you can leave the new regime and come back to it only once in your life.",
             "With no business income, a late return is taxed in the new regime.",
         ],
+        refs=[
+            ("e-Filing portal: help on income tax returns", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="rebate-87a-new-regime",
@@ -43,6 +47,10 @@ B = [
             "It doesn't cover tax on capital gains taxed at special rates, such as gains on shares and equity funds.",
             "Only resident individuals get it; NRIs, HUFs and firms don't.",
         ],
+        refs=[
+            ("e-Filing portal: help on income tax returns", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="rebate-87a-old-regime",
@@ -63,6 +71,10 @@ B = [
             "There is no marginal relief: at ₹5,00,001 of taxable income you pay tax on everything above ₹2.5 lakh.",
             "Only resident individuals get it.",
         ],
+        refs=[
+            ("e-Filing portal: help on income tax returns", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="marginal-relief-12-lakh",
@@ -83,6 +95,10 @@ B = [
             "Above about ₹12,70,588 of taxable income there is no relief.",
             "New regime and resident individuals only.",
         ],
+        refs=[
+            ("e-Filing portal: help on income tax returns", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="file-on-time-to-keep-old-regime",
@@ -103,6 +119,10 @@ B = [
             "A late return can't use the old regime if you have no business income.",
             "Filing on time also keeps your losses carrying forward and earns full interest on a refund.",
         ],
+        refs=[
+            ("e-Filing portal: help on income tax returns", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="belated-return-2025-26",
@@ -112,7 +132,7 @@ B = [
         topic="basics", kind="No penalty", by="Y", regime="both",
         upto=0, basis="", rate=0.312,
         dl="dec31", who=["salaried", "biz", "senior", "inv"],
-        old="139(4), 234F", new="263", src="efile",
+        old="139(4), 234F", new="", src="efile",
         steps=[
             ("Gather the year's papers", "Form 16, AIS and Form 26AS for 2025-26, and proofs of what you plan to claim."),
             ("Pay the fee and any tax first", "Pay the ₹1,000 or ₹5,000 fee, the tax due and interest of 1% a month on it through e-Pay Tax."),
@@ -125,6 +145,10 @@ B = [
             "With no business income, a late return is taxed in the new regime.",
             "After 31 December only an updated return is possible, at a cost of extra tax.",
         ],
+        refs=[
+            ("e-Filing portal: help on income tax returns", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="revised-return-2025-26",
@@ -134,8 +158,8 @@ B = [
         topic="basics", kind="Timing", by="Y", regime="both",
         upto=0, basis="", rate=0.312,
         dl="mar31", who=["salaried", "biz", "inv", "senior"],
-        old="139(5)", new="263", src="efile",
-        newflag=True, changed="Open until 31 March 2027, up from 31 December.",
+        old="139(5)", new="", src="efile",
+        newflag=True, changed="Open until 31 March 2027 (Finance Act 2026), up from 31 December.",
         steps=[
             ("Find what was wrong", "Compare your return with AIS and Form 26AS, and look for missed deductions or income."),
             ("File the revised return", "Choose a revised return and give the acknowledgement number and date of the original."),
@@ -143,9 +167,13 @@ B = [
         ],
         need=["The acknowledgement number of your original return"],
         watch=[
-            "A fee may apply for revising after 31 December; check the portal before you file.",
+            "A revised return filed after 31 December carries a late fee, reported as ₹1,000 up to ₹5 lakh of income and ₹5,000 above; check the portal before you file.",
             "A late return can be revised too, within the same time.",
         ],
+        refs=[
+            ("e-Filing portal: help on income tax returns", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="updated-return",
@@ -156,6 +184,7 @@ B = [
         upto=0, basis="", rate=0.312,
         dl="mar31", who=["salaried", "biz", "inv", "nri"],
         old="139(8A), 140B", new="263", src="efile",
+        newflag=True, changed="From 2026-27 an updated return can also cut a loss you claimed, or answer a reassessment notice (Finance Act 2026).",
         steps=[
             ("Work out the extra tax", "25% of the tax and interest within 12 months of the end of the assessment year, 50% within 24 months, 60% within 36 and 70% within 48."),
             ("Pay before you file", "Pay the tax, interest and extra tax through e-Pay Tax, then file the updated return with the challan details."),
@@ -164,8 +193,12 @@ B = [
         need=["AIS for the year you are correcting", "The challan for the tax, interest and extra tax"],
         watch=[
             "It can't lower your tax, raise a refund or add a loss.",
-            "You generally can't file one for a year once the department has started a search, survey or assessment for it.",
+            "Filing after a notice, search or survey has special rules and extra tax; check them or ask a chartered accountant first.",
         ],
+        refs=[
+            ("e-Filing portal: help on income tax returns", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="advance-tax",
@@ -186,6 +219,10 @@ B = [
             "Resident seniors (60 or over) with no business income don't have to pay advance tax.",
             "Presumptive businesses pay all of it by 15 March.",
         ],
+        refs=[
+            ("e-Filing portal: help on income tax returns", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="advance-tax-by-15-march",
@@ -206,6 +243,10 @@ B = [
             "If what you pay by 31 March is under 90% of your tax, interest of 1% a month runs from April until you pay.",
             "Presumptive businesses pay all their advance tax in this one instalment.",
         ],
+        refs=[
+            ("e-Filing portal: help on income tax returns", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="check-ais-and-form-26as",
@@ -227,6 +268,10 @@ B = [
             "Income in AIS that you leave out of your return triggers an automatic notice.",
             "Missing TDS usually means the deductor got your PAN wrong; ask them to correct their TDS return.",
         ],
+        refs=[
+            ("e-Filing portal: help on income tax returns", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="claim-a-tds-refund",
@@ -247,6 +292,10 @@ B = [
             "File on time: refund interest runs from 1 April for a return filed by the due date, but only from the filing date for a late one.",
             "If you owe no tax, give the bank a no-TDS declaration so it doesn't deduct in the first place.",
         ],
+        refs=[
+            ("e-Filing portal: help on income tax returns", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="carry-forward-losses",
@@ -268,5 +317,9 @@ B = [
             "In the new regime, a loss on a let-out house can't be set off against other income or carried forward.",
             "A business loss, F&O included, can't be set off against salary.",
         ],
+        refs=[
+            ("e-Filing portal: help on income tax returns", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns"),
+        ],
+        checked="2026-12-08",
     ),
 ]

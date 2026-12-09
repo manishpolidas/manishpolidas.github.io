@@ -1,0 +1,107 @@
+{
+ "page": "pan-aadhaar-link-guide/",
+ "fn": "pan-aadhaar-link-guide",
+ "tol": 1,
+ "cases": [
+  {
+   "name": "Linked resident: no fee, must link",
+   "in": {
+    "st": "y"
+   },
+   "expect": {
+    "n.must": 1,
+    "n.fee": 0
+   }
+  },
+  {
+   "name": "Not linked: fee 1,000",
+   "in": {
+    "st": "n"
+   },
+   "expect": {
+    "n.must": 1,
+    "n.fee": 1000
+   }
+  },
+  {
+   "name": "Assam resident: exempt",
+   "in": {
+    "sit": "area",
+    "st": "n"
+   },
+   "expect": {
+    "n.must": 0,
+    "n.fee": 0
+   }
+  },
+  {
+   "name": "Non-resident: exempt",
+   "in": {
+    "sit": "nr"
+   },
+   "expect": {
+    "n.must": 0
+   }
+  },
+  {
+   "name": "Aged 80: exempt",
+   "in": {
+    "sit": "o80"
+   },
+   "expect": {
+    "n.must": 0
+   }
+  },
+  {
+   "name": "Not a citizen: exempt",
+   "in": {
+    "sit": "noc"
+   },
+   "expect": {
+    "n.must": 0
+   }
+  },
+  {
+   "name": "Not sure: check first, no fee yet",
+   "in": {
+    "st": "u"
+   },
+   "expect": {
+    "n.must": 1,
+    "n.fee": 0,
+    "verdict": "~Check"
+   }
+  },
+  {
+   "name": "Inoperative with interest: 20% vs 10% on 1 lakh = 20,000 shown, fee 1,000",
+   "in": {
+    "st": "i",
+    "tds": "y"
+   },
+   "expect": {
+    "n.fee": 1000,
+    "hint": "~20,000"
+   }
+  },
+  {
+   "name": "Enrolment-ID PAN not linked: fee 1,000",
+   "in": {
+    "src": "enr",
+    "st": "n"
+   },
+   "expect": {
+    "n.fee": 1000
+   }
+  },
+  {
+   "name": "Enrolment-ID PAN, linked: no fee",
+   "in": {
+    "src": "enr",
+    "st": "y"
+   },
+   "expect": {
+    "n.fee": 0
+   }
+  }
+ ]
+}

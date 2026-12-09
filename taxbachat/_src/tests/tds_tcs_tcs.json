@@ -1,0 +1,142 @@
+{
+ "page": "tcs-calculator/",
+ "fn": "tcs-calculator",
+ "tol": 1,
+ "cases": [
+  {
+   "name": "Education 25 lakh, nothing earlier: 15 lakh over 10 lakh at 2% = 30,000",
+   "in": {
+    "kind": "edu",
+    "amt": 2500000
+   },
+   "expect": {
+    "n.tcs": 30000,
+    "n.base": 1500000
+   }
+  },
+  {
+   "name": "Education 8 lakh: within 10 lakh, nil",
+   "in": {
+    "kind": "edu",
+    "amt": 800000
+   },
+   "expect": {
+    "n.tcs": 0
+   }
+  },
+  {
+   "name": "Other purposes 15 lakh: 5 lakh over the limit at 20% = 1,00,000",
+   "in": {
+    "kind": "oth",
+    "amt": 1500000
+   },
+   "expect": {
+    "n.tcs": 100000
+   }
+  },
+  {
+   "name": "Education 5 lakh after 9 lakh sent: total 14 lakh, 4 lakh over, 2% = 8,000",
+   "in": {
+    "kind": "edu",
+    "amt": 500000,
+    "prior": 900000
+   },
+   "expect": {
+    "n.tcs": 8000
+   }
+  },
+  {
+   "name": "Tour package 3 lakh: flat 2% = 6,000",
+   "in": {
+    "kind": "tour",
+    "amt": 300000
+   },
+   "expect": {
+    "n.tcs": 6000
+   }
+  },
+  {
+   "name": "Loan-funded education 50 lakh: nil",
+   "in": {
+    "kind": "loan",
+    "amt": 5000000
+   },
+   "expect": {
+    "n.tcs": 0
+   }
+  },
+  {
+   "name": "Car 12 lakh: 1% of 12 lakh = 12,000",
+   "in": {
+    "kind": "car",
+    "amt": 1200000
+   },
+   "expect": {
+    "n.tcs": 12000
+   }
+  },
+  {
+   "name": "Car 10 lakh exactly: not over 10 lakh, nil",
+   "in": {
+    "kind": "car",
+    "amt": 1000000
+   },
+   "expect": {
+    "n.tcs": 0
+   }
+  },
+  {
+   "name": "Education 25 lakh, no PAN: rate max(2x2%, 5%) = 5% on 15 lakh = 75,000",
+   "in": {
+    "kind": "edu",
+    "amt": 2500000,
+    "pan": "n"
+   },
+   "expect": {
+    "n.tcs": 75000
+   }
+  },
+  {
+   "name": "Education 25 lakh, tax 20,000: TCS 30,000, 20,000 set off, 10,000 refund",
+   "in": {
+    "kind": "edu",
+    "amt": 2500000,
+    "tax": 20000
+   },
+   "expect": {
+    "n.used": 20000,
+    "n.refund": 10000
+   }
+  },
+  {
+   "name": "Other 1 lakh after 12 lakh sent: all 1 lakh over, 20% = 20,000",
+   "in": {
+    "kind": "oth",
+    "amt": 100000,
+    "prior": 1200000
+   },
+   "expect": {
+    "n.tcs": 20000
+   }
+  },
+  {
+   "name": "Scrap or liquor 1,00,000: 2% = 2,000",
+   "in": {
+    "kind": "min",
+    "amt": 100000
+   },
+   "expect": {
+    "n.tcs": 2000
+   }
+  },
+  {
+   "name": "No amount: empty",
+   "in": {
+    "kind": "edu"
+   },
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

@@ -75,7 +75,7 @@
       if (row.rate === null) {
         out.verdict = "<em>" + TB.esc(row.rt) + "</em>";
         out.sub = row.name + ". There is no single rate to calculate here.";
-        out.rows = f.filter(function (x) { return x[0] !== "Rate without a valid PAN"; });
+        out.table = { head: ["Detail", "What it says"], rows: f.filter(function (x) { return x[0] !== "Rate without a valid PAN"; }) };
         if (row.id === "salary") out.hint = "Use the <a href=\"../income-tax-slab-calculator/\">income tax slab calculator</a> for the tax on your salary.";
         return out;
       }
@@ -100,7 +100,7 @@
         out.verdict = row.name + ": <em>" + row.rt + "</em>";
         out.sub = "Enter an amount above to work out the TDS.";
       }
-      out.rows = f;
+      out.table = { head: ["Detail", "What it says"], rows: f };
       out.text = row.name + ": TDS " + row.rt + ", " + row.tt + ". Section " + row.n25 + " (old " + row.old + ").";
       return out;
     }

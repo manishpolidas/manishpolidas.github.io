@@ -154,7 +154,7 @@ def tools(ui):
     fld, seg, sel, chk, fs = ui.fld, ui.seg, ui.sel, ui.chk, ui.fs
     rows = _rows()
     data = dict(rows=rows, cats=CATS)
-    css = (".tds-m td,.tds-m th{vertical-align:top}.tds-yes{color:var(--green)}.tds-no{color:var(--red)}")
+    css = (".fld select{max-width:100%;min-width:0}.tds-yes{color:var(--green)}.tds-no{color:var(--red)}")
 
     # ------------------------------------------------------------------ TDS rate finder
     opts = [("", "Choose a payment")] + [(x["id"], x["name"]) for x in rows]

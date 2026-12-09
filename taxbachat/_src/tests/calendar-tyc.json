@@ -1,0 +1,180 @@
+{
+ "page": "tax-by-year-comparison/",
+ "fn": "tax-by-year-comparison",
+ "tol": 1,
+ "cases": [
+  {
+   "name": "15L salary: 14.25L taxable from 2024-25: 2026-27 20,000+40,000+33,750=93,750; 2024-25 20,000+30,000+30,000+45,000=1,25,000; 2023-24 14.5L 15,000+30,000+45,000+50,000=1,40,000; plus 4% cess. Old 14.5L: 2,47,500 plus cess",
+   "in": {
+    "salary": 1500000,
+    "other": 0,
+    "ded": 0,
+    "age": 30
+   },
+   "expect": {
+    "n.new_2324": 145600,
+    "n.new_2425": 130000,
+    "n.new_2526": 97500,
+    "n.new_2627": 97500,
+    "n.old_2324": 257400,
+    "n.old_2425": 257400,
+    "n.old_2526": 257400,
+    "n.old_2627": 257400,
+    "verdict": "~₹48,100 less"
+   }
+  },
+  {
+   "name": "12.75L salary: 12L taxable nil in 2025-26 and 2026-27; 2024-25 80,000 plus cess; 2023-24 12.25L 95,000 plus cess; old 12.25L 12,500+1,00,000+67,500=1,80,000 plus cess",
+   "in": {
+    "salary": 1275000,
+    "other": 0,
+    "ded": 0,
+    "age": 30
+   },
+   "expect": {
+    "n.new_2324": 98800,
+    "n.new_2425": 83200,
+    "n.new_2526": 0,
+    "n.new_2627": 0,
+    "n.old_2324": 187200,
+    "n.old_2425": 187200,
+    "n.old_2526": 187200,
+    "n.old_2627": 187200
+   }
+  },
+  {
+   "name": "7.75L salary: nil from 2024-25; 2023-24 7.25L over the limit, tax capped at the 25,000 above 7L plus cess; old 7.25L 12,500+45,000 plus cess",
+   "in": {
+    "salary": 775000,
+    "other": 0,
+    "ded": 0,
+    "age": 30
+   },
+   "expect": {
+    "n.new_2324": 26000,
+    "n.new_2425": 0,
+    "n.new_2526": 0,
+    "n.new_2627": 0,
+    "n.old_2324": 59800,
+    "n.old_2425": 59800,
+    "n.old_2526": 59800,
+    "n.old_2627": 59800
+   }
+  },
+  {
+   "name": "20L salary, 1.5L old deductions: new 2026-27 19.25L 20,000+40,000+60,000+65,000=1,85,000 plus cess; 2024-25 2,67,500; 2023-24 2,85,000; old 18L 12,500+1,00,000+2,40,000=3,52,500 plus cess",
+   "in": {
+    "salary": 2000000,
+    "other": 0,
+    "ded": 150000,
+    "age": 30
+   },
+   "expect": {
+    "n.new_2324": 296400,
+    "n.new_2425": 278200,
+    "n.new_2526": 192400,
+    "n.new_2627": 192400,
+    "n.old_2324": 366600,
+    "n.old_2425": 366600,
+    "n.old_2526": 366600,
+    "n.old_2627": 366600
+   }
+  },
+  {
+   "name": "Only 3L other income: nil in every year, new regime; old 2,500 rebated",
+   "in": {
+    "salary": 0,
+    "other": 300000,
+    "ded": 0,
+    "age": 30
+   },
+   "expect": {
+    "n.new_2324": 0,
+    "n.new_2425": 0,
+    "n.new_2526": 0,
+    "n.new_2627": 0,
+    "n.old_2324": 0,
+    "n.old_2425": 0,
+    "n.old_2526": 0,
+    "n.old_2627": 0
+   }
+  },
+  {
+   "name": "55L salary: new 2026-27 54.25L slab 12,07,500 + 10% surcharge + 4% cess = 13,81,380; 2023-24 54.5L slab 13,35,000 + 10% + cess = 15,27,240",
+   "in": {
+    "salary": 5500000,
+    "other": 0,
+    "ded": 0,
+    "age": 30
+   },
+   "expect": {
+    "n.new_2324": 1527240,
+    "n.new_2627": 1381380
+   }
+  },
+  {
+   "name": "24L salary: 2026-27 23.25L 2,81,250 plus cess; 2024-25 3,87,500 plus cess",
+   "in": {
+    "salary": 2400000,
+    "other": 0,
+    "ded": 0,
+    "age": 30
+   },
+   "expect": {
+    "n.new_2425": 403000,
+    "n.new_2526": 292500,
+    "n.new_2627": 292500
+   }
+  },
+  {
+   "name": "9L salary, 1.5L deductions: new 2026-27 8.25L rebated to nil; 2024-25 32,500 plus cess; 2023-24 8.5L 40,000 plus cess; old 7L 12,500+40,000 plus cess",
+   "in": {
+    "salary": 900000,
+    "other": 0,
+    "ded": 150000,
+    "age": 30
+   },
+   "expect": {
+    "n.new_2324": 41600,
+    "n.new_2425": 33800,
+    "n.new_2526": 0,
+    "n.new_2627": 0,
+    "n.old_2324": 54600,
+    "n.old_2425": 54600,
+    "n.old_2526": 54600,
+    "n.old_2627": 54600
+   }
+  },
+  {
+   "name": "Age 65, 10L salary: old 9.5L, 3L exempt: 10,000+90,000 plus cess; new 2024-25 9.25L 42,500 plus cess; 2023-24 9.5L 52,500 plus cess; 2026-27 nil",
+   "in": {
+    "salary": 1000000,
+    "other": 0,
+    "ded": 0,
+    "age": 65
+   },
+   "expect": {
+    "n.new_2324": 54600,
+    "n.new_2425": 44200,
+    "n.new_2526": 0,
+    "n.new_2627": 0,
+    "n.old_2324": 104000,
+    "n.old_2425": 104000,
+    "n.old_2526": 104000,
+    "n.old_2627": 104000
+   }
+  },
+  {
+   "name": "No income: nothing to compare",
+   "in": {
+    "salary": 0,
+    "other": 0,
+    "ded": 0,
+    "age": 30
+   },
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

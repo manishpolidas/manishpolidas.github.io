@@ -1,0 +1,38 @@
+{
+ "page": "calendar/",
+ "fn": "",
+ "cases": [
+  {
+   "name": "dates sorted and valid, ids unique, every item has an https source, who, status",
+   "eval": "var d=JSON.parse(document.getElementById(\"tb-data\").textContent).items,bad=[],seen={};d.forEach(function(x,i){if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(x.iso)||new Date(x.iso+\"T00:00:00Z\").toISOString().slice(0,10)!==x.iso)bad.push(\"date \"+x.id);if(i&&d[i-1].iso>x.iso)bad.push(\"order \"+x.id);if(seen[x.id])bad.push(\"dup \"+x.id);seen[x.id]=1;if(!/^https:\\/\\//.test(x.src))bad.push(\"source \"+x.id);if(!x.who.length||!x.title||!x.what)bad.push(\"empty \"+x.id);if([\"set\",\"usual\",\"yours\"].indexOf(x.status)<0)bad.push(\"status \"+x.id)});d.length>=30&&!bad.length?true:bad.join(\";\")+\" n=\"+d.length"
+  },
+  {
+   "name": "main dates: advance tax 15 Dec 2026 and 15 Mar 2027, late return 31 Dec 2026, revision 31 Mar 2027, return 31 Jul 2027",
+   "eval": "var d=JSON.parse(document.getElementById(\"tb-data\").textContent).items,m={};d.forEach(function(x){m[x.id]=x.iso});var w={\"adv3-2026\":\"2026-12-15\",\"adv4-2027\":\"2027-03-15\",\"belated-ay2627\":\"2026-12-31\",\"revised-ay2627\":\"2027-03-31\",\"itr12-ty2627\":\"2027-07-31\",\"itr34-ty2627\":\"2027-08-31\",\"revised-ty2627\":\"2028-03-31\",\"fastds-2026\":\"2026-12-31\"},bad=[];Object.keys(w).forEach(function(k){if(m[k]!==w[k])bad.push(k+\" \"+m[k])});bad.length?bad.join(\";\"):true"
+  },
+  {
+   "name": ".ics is valid: CRLF only, folded at 75 octets, balanced, unique UIDs, valid dates",
+   "eval": "var x=new XMLHttpRequest();x.open(\"GET\",\"taxbachat-2026-27.ics\",false);x.overrideMimeType(\"text/plain; charset=utf-8\");x.send();var t=x.responseText,bad=[];if(x.status!==200)bad.push(\"status\");if(/[^\\r]\\n/.test(t)||/^\\n/.test(t))bad.push(\"bare LF\");if(!/\\r\\n$/.test(t))bad.push(\"no final CRLF\");var raw=t.split(\"\\r\\n\");raw.pop();var enc=new TextEncoder();raw.forEach(function(l,i){if(enc.encode(l).length>75)bad.push(\"long line \"+i)});var un=t.replace(/\\r\\n[ ]/g,\"\").split(\"\\r\\n\");un.pop();var st=[],uids={},ev=0,cur=null;un.forEach(function(l){if(l.indexOf(\"BEGIN:\")===0){st.push(l.slice(6));if(l===\"BEGIN:VEVENT\"){ev++;cur={}}}else if(l.indexOf(\"END:\")===0){var b=st.pop();if(b!==l.slice(4))bad.push(\"unbalanced \"+l);if(b===\"VEVENT\"){[\"UID\",\"DTSTAMP\",\"DTSTART;VALUE=DATE\",\"DTEND;VALUE=DATE\",\"SUMMARY\"].forEach(function(k){if(!cur[k])bad.push(\"missing \"+k)});if(uids[cur.UID])bad.push(\"dup uid \"+cur.UID);uids[cur.UID]=1;var s=cur[\"DTSTART;VALUE=DATE\"],e=cur[\"DTEND;VALUE=DATE\"];if(!/^\\d{8}$/.test(s)||!(e>s))bad.push(\"dates \"+s+\" \"+e);else{var d=new Date(Date.UTC(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6)));if(d.toISOString().slice(0,10).replace(/-/g,\"\")!==s)bad.push(\"invalid date \"+s)}}}else if(cur&&st[st.length-1]===\"VEVENT\"){var i=l.indexOf(\":\");cur[l.slice(0,i)]=l.slice(i+1)}});if(st.length)bad.push(\"open \"+st.join());if(ev<60)bad.push(\"only \"+ev+\" events\");if(!/^BEGIN:VCALENDAR\\r\\nVERSION:2\\.0\\r\\n/.test(t))bad.push(\"header\");bad.length?bad.join(\"; \"):true"
+  },
+  {
+   "name": ".ics has nothing before 9 December 2026 and every dated, non-approximate item",
+   "eval": "var x=new XMLHttpRequest();x.open(\"GET\",\"taxbachat-2026-27.ics\",false);x.send();var t=x.responseText.replace(/\\r\\n /g,\"\");var ds=(t.match(/DTSTART;VALUE=DATE:(\\d{8})/g)||[]).map(function(s){return s.slice(-8)});var items=JSON.parse(document.getElementById(\"tb-data\").textContent).items.filter(function(i){return !i.approx&&i.iso>=\"2026-12-09\"});var miss=items.filter(function(i){return t.indexOf(\"UID:\"+i.id+\"-\"+i.iso.replace(/-/g,\"\")+\"@taxbachat\")<0}).map(function(i){return i.id});(ds.every(function(s){return s>=\"20261209\"})&&!miss.length)?true:\"early or missing: \"+miss.join()"
+  },
+  {
+   "name": "in-page .ics writer folds multibyte text within 75 octets and escapes commas and semicolons",
+   "eval": "var l=\"DESCRIPTION:\"+new Array(40).join(\"₹1,50,000 \");var f=TB.cal.fold(l).split(\"\\r\\n \");var enc=new TextEncoder();var ok=f.every(function(p,i){return enc.encode(i?\" \"+p:p).length<=75});var out=TB.cal.ics([{id:\"t\",iso:\"2027-03-31\",title:\"A, B; C\",what:\"x\"}]);(ok&&f.join(\"\")===l&&out.indexOf(\"SUMMARY:TaxBachat: A\\\\, B\\\\; C\")>0&&out.indexOf(\"DTEND;VALUE=DATE:20270401\")>0&&/\\r\\n$/.test(out))?true:\"fold or escape wrong\""
+  },
+  {
+   "name": "Atom feed is well-formed XML with unique ids, dates and a source for every entry",
+   "eval": "var x=new XMLHttpRequest();x.open(\"GET\",\"../changes/feed.xml\",false);x.send();var d=new DOMParser().parseFromString(x.responseText,\"application/xml\");var r;if(d.querySelector(\"parsererror\"))r=\"parse error\";else{var e=[].slice.call(d.getElementsByTagName(\"entry\")),ids={},bad=[];e.forEach(function(n){var id=n.getElementsByTagName(\"id\")[0].textContent;if(ids[id])bad.push(\"dup \"+id);ids[id]=1;if(!/^\\d{4}-\\d{2}-\\d{2}T00:00:00\\+05:30$/.test(n.getElementsByTagName(\"updated\")[0].textContent))bad.push(\"updated \"+id);var rl=n.querySelector(\"link[rel=related]\");if(!rl||!/^https:/.test(rl.getAttribute(\"href\")))bad.push(\"source \"+id);if(!n.getElementsByTagName(\"title\")[0].textContent)bad.push(\"title \"+id)});if(d.documentElement.namespaceURI!==\"http://www.w3.org/2005/Atom\")bad.push(\"ns\");r=(e.length>=20&&!bad.length)?true:bad.join(\";\")+\" n=\"+e.length}r"
+  },
+  {
+   "name": "filtering: NRI hides GST-only dates, GST shows them, Everyone restores",
+   "eval": "var q=function(s){return [].slice.call(document.querySelectorAll(s))};document.getElementById(\"cal-past\").click();var all=q(\".cal-i:not([hidden])\").length;q(\".cal-chip[data-who=nri]\")[0].click();var vis=q(\".cal-i:not([hidden])\");var gst=vis.some(function(l){return l.id===\"gstr9-2025-26\"});var nri=vis.some(function(l){return l.id===\"fastds-2026\"});q(\".cal-chip[data-who=gst]\")[0].click();var g=q(\".cal-i:not([hidden])\").some(function(l){return l.id===\"gstr9-2025-26\"});q(\".cal-chip[data-who=all]\")[0].click();(all>=30&&!gst&&nri&&g&&vis.length<all&&q(\".cal-i:not([hidden])\").length===all)?true:JSON.stringify([all,gst,nri,g,vis.length])"
+  },
+  {
+   "name": "next up is the first future date, with a countdown",
+   "eval": "var t=document.getElementById(\"cal-next-t\").textContent,w=document.getElementById(\"cal-next-w\").textContent;var d=JSON.parse(document.getElementById(\"tb-data\").textContent).items;var now=new Date(Date.now()+(330+new Date().getTimezoneOffset())*60000).toISOString().slice(0,10);var first=d.filter(function(x){return x.iso>=now&&!x.approx})[0];(first?(t===first.title&&/(today|tomorrow|in \\d+ days)\\.$/.test(w)):/No dates left/.test(t))?true:\"next up: \"+t+\" | \"+w"
+  }
+ ]
+}

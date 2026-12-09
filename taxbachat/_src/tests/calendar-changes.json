@@ -1,0 +1,18 @@
+{
+ "page": "changes/",
+ "fn": "",
+ "cases": [
+  {
+   "name": "every change has a date, status, source link and who, newest first",
+   "eval": "var li=[].slice.call(document.querySelectorAll(\".chg-i\")),bad=[],prev=\"9999\";li.forEach(function(l){var t=l.querySelector(\"time\").getAttribute(\"datetime\");if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(t))bad.push(\"date \"+l.id);if(t>prev)bad.push(\"order \"+l.id);prev=t;if([\"force\",\"later\",\"proposed\"].indexOf(l.getAttribute(\"data-st\"))<0)bad.push(\"status \"+l.id);var a=l.querySelector(\"a[rel=noopener]\");if(!a||!/^https:\\/\\//.test(a.href))bad.push(\"source \"+l.id);if(!/Who it affects/.test(l.textContent))bad.push(\"who \"+l.id)});(li.length>=20&&!bad.length)?true:bad.join(\";\")+\" n=\"+li.length"
+  },
+  {
+   "name": "filters: status later and topic TDS narrow the list, All restores it",
+   "eval": "var q=function(s){return [].slice.call(document.querySelectorAll(s))};var n=function(){return q(\".chg-i:not([hidden])\").length};var all=n();q(\".chg-chip[data-st=later]\")[0].click();var later=n();var okl=q(\".chg-i:not([hidden])\").every(function(l){return l.getAttribute(\"data-st\")===\"later\"});q(\".chg-chip[data-st=all]\")[0].click();q(\".chg-chip[data-tp=tds]\")[0].click();var tds=n();var okt=q(\".chg-i:not([hidden])\").every(function(l){return l.getAttribute(\"data-tp\").split(\" \").indexOf(\"tds\")>=0});q(\".chg-chip[data-tp=all]\")[0].click();(later>0&&later<all&&okl&&tds>0&&tds<all&&okt&&n()===all)?true:JSON.stringify([all,later,tds])"
+  },
+  {
+   "name": "key items present with the right dates",
+   "eval": "var ids=[\"income-tax-act-2025\",\"rules-2026\",\"finance-act-2026\",\"gst-2025\",\"fa-2025-slabs\",\"circular-07-2026\"],bad=ids.filter(function(i){return !document.getElementById(i)});(!bad.length&&document.getElementById(\"gst-2025\").querySelector(\"time\").getAttribute(\"datetime\")===\"2025-09-22\"&&document.getElementById(\"finance-act-2026\").querySelector(\"time\").getAttribute(\"datetime\")===\"2026-03-30\")?true:\"missing \"+bad.join()"
+  }
+ ]
+}

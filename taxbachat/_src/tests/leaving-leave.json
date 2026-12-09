@@ -1,0 +1,260 @@
+{
+ "page": "leave-encashment-calculator/",
+ "fn": "leave-encashment-calculator",
+ "tol": 1,
+ "cases": [
+  {
+   "name": "300 days x 80,000 / 30 = 8,00,000; cash, 10 months (8,00,000) and leave due (10 months) all equal, so all exempt",
+   "in": {
+    "when": "leave",
+    "sector": "pvt",
+    "avg": 80000,
+    "years": 20,
+    "credit": 300,
+    "perYear": 30,
+    "availed": 0,
+    "recv": 0,
+    "prior": 0,
+    "sal": 0,
+    "regime": "new",
+    "age": 50,
+    "oth": 0,
+    "ded": 0
+   },
+   "expect": {
+    "n.recv": 800000,
+    "n.exempt": 800000,
+    "n.taxable": 0
+   }
+  },
+  {
+   "name": "450 days = 12,00,000 cash; 10 months' salary 8,00,000 is the lowest; taxable 4,00,000",
+   "in": {
+    "when": "leave",
+    "sector": "pvt",
+    "avg": 80000,
+    "years": 20,
+    "credit": 450,
+    "perYear": 30,
+    "availed": 0,
+    "recv": 0,
+    "prior": 0,
+    "sal": 0,
+    "regime": "new",
+    "age": 50,
+    "oth": 0,
+    "ded": 0
+   },
+   "expect": {
+    "n.exempt": 800000,
+    "n.taxable": 400000
+   }
+  },
+  {
+   "name": "Tax on that 4,00,000 over 20L salary, new regime: 1,85,000 to 2,81,250, difference 96,250 plus cess = 1,00,100",
+   "in": {
+    "when": "leave",
+    "sector": "pvt",
+    "avg": 80000,
+    "years": 20,
+    "credit": 450,
+    "perYear": 30,
+    "availed": 0,
+    "recv": 0,
+    "prior": 0,
+    "sal": 2000000,
+    "regime": "new",
+    "age": 50,
+    "oth": 0,
+    "ded": 0
+   },
+   "expect": {
+    "n.tax": 100100
+   }
+  },
+  {
+   "name": "25L career cap: avg 5,00,000, 300 days: 50,00,000 received; cap 25L binds, taxable 25L",
+   "in": {
+    "when": "leave",
+    "sector": "pvt",
+    "avg": 500000,
+    "years": 20,
+    "credit": 300,
+    "perYear": 30,
+    "availed": 0,
+    "recv": 0,
+    "prior": 0,
+    "sal": 0,
+    "regime": "new",
+    "age": 50,
+    "oth": 0,
+    "ded": 0
+   },
+   "expect": {
+    "n.exempt": 2500000,
+    "n.taxable": 2500000
+   }
+  },
+  {
+   "name": "20L already used: only 5L of cap left; avg 2,00,000, 300 days, 20L received: exempt 5L, taxable 15L",
+   "in": {
+    "when": "leave",
+    "sector": "pvt",
+    "avg": 200000,
+    "years": 20,
+    "credit": 300,
+    "perYear": 30,
+    "availed": 0,
+    "recv": 0,
+    "prior": 2000000,
+    "sal": 0,
+    "regime": "new",
+    "age": 50,
+    "oth": 0,
+    "ded": 0
+   },
+   "expect": {
+    "n.exempt": 500000,
+    "n.taxable": 1500000
+   }
+  },
+  {
+   "name": "Leave due: 5 years x 30 = 150 days less 100 used = 50 days; credit 120 days; avg 60,000: 50/30 x 60,000 = 1,00,000 exempt of 2,40,000",
+   "in": {
+    "when": "leave",
+    "sector": "pvt",
+    "avg": 60000,
+    "years": 5,
+    "credit": 120,
+    "perYear": 30,
+    "availed": 100,
+    "recv": 0,
+    "prior": 0,
+    "sal": 0,
+    "regime": "new",
+    "age": 50,
+    "oth": 0,
+    "ded": 0
+   },
+   "expect": {
+    "n.exempt": 100000,
+    "n.taxable": 140000,
+    "n.allowedDays": 50
+   }
+  },
+  {
+   "name": "Employer gives only 20 days a year: 10 years = 200 days; credit 200; avg 50,000: 200/30 x 50,000 = 3,33,333 exempt, all received",
+   "in": {
+    "when": "leave",
+    "sector": "pvt",
+    "avg": 50000,
+    "years": 10,
+    "credit": 200,
+    "perYear": 20,
+    "availed": 0,
+    "recv": 0,
+    "prior": 0,
+    "sal": 0,
+    "regime": "new",
+    "age": 50,
+    "oth": 0,
+    "ded": 0
+   },
+   "expect": {
+    "n.exempt": 333333,
+    "n.taxable": 0
+   }
+  },
+  {
+   "name": "Encashed while working: 30 days at 60,000 = 60,000, all taxable",
+   "in": {
+    "when": "work",
+    "sector": "pvt",
+    "avg": 60000,
+    "years": 20,
+    "credit": 30,
+    "perYear": 30,
+    "availed": 0,
+    "recv": 0,
+    "prior": 0,
+    "sal": 0,
+    "regime": "new",
+    "age": 50,
+    "oth": 0,
+    "ded": 0
+   },
+   "expect": {
+    "n.exempt": 0,
+    "n.taxable": 60000
+   }
+  },
+  {
+   "name": "Government, retiring, 30L: all exempt",
+   "in": {
+    "when": "leave",
+    "sector": "govt",
+    "avg": 80000,
+    "years": 20,
+    "credit": 300,
+    "perYear": 30,
+    "availed": 0,
+    "recv": 3000000,
+    "prior": 0,
+    "sal": 0,
+    "regime": "new",
+    "age": 50,
+    "oth": 0,
+    "ded": 0
+   },
+   "expect": {
+    "n.exempt": 3000000,
+    "n.taxable": 0
+   }
+  },
+  {
+   "name": "Amount actually paid is lower than the formula: 5,00,000 received on 300 days: exempt 5,00,000",
+   "in": {
+    "when": "leave",
+    "sector": "pvt",
+    "avg": 80000,
+    "years": 20,
+    "credit": 300,
+    "perYear": 30,
+    "availed": 0,
+    "recv": 500000,
+    "prior": 0,
+    "sal": 0,
+    "regime": "new",
+    "age": 50,
+    "oth": 0,
+    "ded": 0
+   },
+   "expect": {
+    "n.exempt": 500000,
+    "n.taxable": 0
+   }
+  },
+  {
+   "name": "Nothing entered: prompt",
+   "in": {
+    "when": "leave",
+    "sector": "pvt",
+    "avg": 0,
+    "years": 20,
+    "credit": 300,
+    "perYear": 30,
+    "availed": 0,
+    "recv": 0,
+    "prior": 0,
+    "sal": 0,
+    "regime": "new",
+    "age": 50,
+    "oth": 0,
+    "ded": 0
+   },
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

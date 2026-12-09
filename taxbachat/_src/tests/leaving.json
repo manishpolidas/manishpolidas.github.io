@@ -1,0 +1,437 @@
+{
+ "page": "gratuity-calculator/",
+ "fn": "gratuity-calculator",
+ "tol": 1,
+ "cases": [
+  {
+   "name": "Covered, basic 60,000, 1 Jan 2016 to 31 Dec 2026 = exactly 11 years: 60,000 x 15 / 26 x 11 = 3,80,769, all tax-free",
+   "in": {
+    "sector": "cov",
+    "how": "norm",
+    "joined": "2016-01-01",
+    "left": "2026-12-31",
+    "basic": 60000,
+    "da": 0,
+    "total": 0,
+    "rule50": false,
+    "avg10": 0,
+    "recv": 0,
+    "prior": 0,
+    "sal": 0,
+    "regime": "new",
+    "age": 35,
+    "oth": 0,
+    "ded": 0
+   },
+   "expect": {
+    "n.gratuity": 380769,
+    "n.exempt": 380769,
+    "n.taxable": 0,
+    "n.yearsRounded": 11
+   }
+  },
+  {
+   "name": "11 years 9 months rounds up to 12: 60,000 x 15 / 26 x 12 = 4,15,385",
+   "in": {
+    "sector": "cov",
+    "how": "norm",
+    "joined": "2015-01-01",
+    "left": "2026-09-30",
+    "basic": 60000,
+    "da": 0,
+    "total": 0,
+    "rule50": false,
+    "avg10": 0,
+    "recv": 0,
+    "prior": 0,
+    "sal": 0,
+    "regime": "new",
+    "age": 35,
+    "oth": 0,
+    "ded": 0
+   },
+   "expect": {
+    "n.yearsRounded": 12,
+    "n.years": 11,
+    "n.gratuity": 415385
+   }
+  },
+  {
+   "name": "Exactly 6 months over 11 years does not round up: stays 11",
+   "in": {
+    "sector": "cov",
+    "how": "norm",
+    "joined": "2016-01-01",
+    "left": "2027-06-30",
+    "basic": 60000,
+    "da": 0,
+    "total": 0,
+    "rule50": false,
+    "avg10": 0,
+    "recv": 0,
+    "prior": 0,
+    "sal": 0,
+    "regime": "new",
+    "age": 35,
+    "oth": 0,
+    "ded": 0
+   },
+   "expect": {
+    "n.yearsRounded": 11,
+    "n.gratuity": 380769
+   }
+  },
+  {
+   "name": "Ceiling: basic 3,00,000 for 30 years gives 51,92,308 by formula, legal gratuity capped at 20,00,000, all within the tax limit",
+   "in": {
+    "sector": "cov",
+    "how": "norm",
+    "joined": "1996-01-01",
+    "left": "2025-12-31",
+    "basic": 300000,
+    "da": 0,
+    "total": 0,
+    "rule50": false,
+    "avg10": 0,
+    "recv": 0,
+    "prior": 0,
+    "sal": 0,
+    "regime": "new",
+    "age": 35,
+    "oth": 0,
+    "ded": 0
+   },
+   "expect": {
+    "n.gratuity": 2000000,
+    "n.exempt": 2000000,
+    "n.taxable": 0
+   }
+  },
+  {
+   "name": "50% rule: basic 30,000, total pay 1,00,000, wages 50,000, 10 years: legal 50,000 x 15/26 x 10 = 2,88,462; tax-free 30,000 x 15/26 x 10 = 1,73,077; taxable 1,15,385",
+   "in": {
+    "sector": "cov",
+    "how": "norm",
+    "joined": "2016-01-01",
+    "left": "2025-12-31",
+    "basic": 30000,
+    "da": 0,
+    "total": 100000,
+    "rule50": true,
+    "avg10": 0,
+    "recv": 0,
+    "prior": 0,
+    "sal": 0,
+    "regime": "new",
+    "age": 35,
+    "oth": 0,
+    "ded": 0
+   },
+   "expect": {
+    "n.gratuity": 288462,
+    "n.exempt": 173077,
+    "n.taxable": 115385,
+    "n.wages": 50000
+   }
+  },
+  {
+   "name": "Same with the 50% rule unticked: wages 30,000 so gratuity 1,73,077, nothing taxable",
+   "in": {
+    "sector": "cov",
+    "how": "norm",
+    "joined": "2016-01-01",
+    "left": "2025-12-31",
+    "basic": 30000,
+    "da": 0,
+    "total": 100000,
+    "rule50": false,
+    "avg10": 0,
+    "recv": 0,
+    "prior": 0,
+    "sal": 0,
+    "regime": "new",
+    "age": 35,
+    "oth": 0,
+    "ded": 0
+   },
+   "expect": {
+    "n.gratuity": 173077,
+    "n.taxable": 0
+   }
+  },
+  {
+   "name": "Tax on the taxable 1,15,385 on top of 20L salary, new regime: tax on 19.25L is 1,85,000, on 20.40385L is 2,10,096; difference 25,096 plus cess = 26,100",
+   "in": {
+    "sector": "cov",
+    "how": "norm",
+    "joined": "2016-01-01",
+    "left": "2025-12-31",
+    "basic": 30000,
+    "da": 0,
+    "total": 100000,
+    "rule50": true,
+    "avg10": 0,
+    "recv": 0,
+    "prior": 0,
+    "sal": 2000000,
+    "regime": "new",
+    "age": 35,
+    "oth": 0,
+    "ded": 0
+   },
+   "expect": {
+    "n.tax": 26100
+   }
+  },
+  {
+   "name": "4 years of service, resigning: not eligible, nothing due",
+   "in": {
+    "sector": "cov",
+    "how": "norm",
+    "joined": "2022-01-01",
+    "left": "2025-12-31",
+    "basic": 60000,
+    "da": 0,
+    "total": 0,
+    "rule50": false,
+    "avg10": 0,
+    "recv": 0,
+    "prior": 0,
+    "sal": 0,
+    "regime": "new",
+    "age": 35,
+    "oth": 0,
+    "ded": 0
+   },
+   "expect": {
+    "n.eligible": 0,
+    "n.gratuity": 0,
+    "verdict": "~No gratuity is due yet"
+   }
+  },
+  {
+   "name": "Fixed-term, exactly 1 year (2025): 26,000 wages x 15/26 x 1 = 15,000",
+   "in": {
+    "sector": "cov",
+    "how": "fixed",
+    "joined": "2025-01-01",
+    "left": "2025-12-31",
+    "basic": 26000,
+    "da": 0,
+    "total": 0,
+    "rule50": false,
+    "avg10": 0,
+    "recv": 0,
+    "prior": 0,
+    "sal": 0,
+    "regime": "new",
+    "age": 35,
+    "oth": 0,
+    "ded": 0
+   },
+   "expect": {
+    "n.gratuity": 15000,
+    "n.eligible": 1
+   }
+  },
+  {
+   "name": "Death after 2 years: no minimum; 26,000 x 15/26 x 2 = 30,000",
+   "in": {
+    "sector": "cov",
+    "how": "death",
+    "joined": "2024-01-01",
+    "left": "2025-12-31",
+    "basic": 26000,
+    "da": 0,
+    "total": 0,
+    "rule50": false,
+    "avg10": 0,
+    "recv": 0,
+    "prior": 0,
+    "sal": 0,
+    "regime": "new",
+    "age": 35,
+    "oth": 0,
+    "ded": 0
+   },
+   "expect": {
+    "n.gratuity": 30000,
+    "n.eligible": 1
+   }
+  },
+  {
+   "name": "Not covered: average 40,000 x 15/30 x 8 completed years (8y 7m, part year ignored) = 1,60,000, all tax-free",
+   "in": {
+    "sector": "not",
+    "how": "norm",
+    "joined": "2018-01-01",
+    "left": "2026-07-31",
+    "basic": 50000,
+    "da": 0,
+    "total": 0,
+    "rule50": false,
+    "avg10": 40000,
+    "recv": 0,
+    "prior": 0,
+    "sal": 0,
+    "regime": "new",
+    "age": 35,
+    "oth": 0,
+    "ded": 0
+   },
+   "expect": {
+    "n.gratuity": 160000,
+    "n.exempt": 160000,
+    "n.years": 8
+   }
+  },
+  {
+   "name": "Employer pays 25L against a 20L limit: tax-free 20L, taxable 5L",
+   "in": {
+    "sector": "cov",
+    "how": "norm",
+    "joined": "1996-01-01",
+    "left": "2025-12-31",
+    "basic": 300000,
+    "da": 0,
+    "total": 0,
+    "rule50": false,
+    "avg10": 0,
+    "recv": 2500000,
+    "prior": 0,
+    "sal": 0,
+    "regime": "new",
+    "age": 35,
+    "oth": 0,
+    "ded": 0
+   },
+   "expect": {
+    "n.exempt": 2000000,
+    "n.taxable": 500000
+   }
+  },
+  {
+   "name": "20L limit with 15L used earlier: room 5L; gratuity 3,80,769 fully inside",
+   "in": {
+    "sector": "cov",
+    "how": "norm",
+    "joined": "2016-01-01",
+    "left": "2026-12-31",
+    "basic": 60000,
+    "da": 0,
+    "total": 0,
+    "rule50": false,
+    "avg10": 0,
+    "recv": 0,
+    "prior": 1500000,
+    "sal": 0,
+    "regime": "new",
+    "age": 35,
+    "oth": 0,
+    "ded": 0
+   },
+   "expect": {
+    "n.exempt": 380769
+   }
+  },
+  {
+   "name": "Prior 19L used: room 1L, so 1,00,000 tax-free and 2,80,769 taxable",
+   "in": {
+    "sector": "cov",
+    "how": "norm",
+    "joined": "2016-01-01",
+    "left": "2026-12-31",
+    "basic": 60000,
+    "da": 0,
+    "total": 0,
+    "rule50": false,
+    "avg10": 0,
+    "recv": 0,
+    "prior": 1900000,
+    "sal": 0,
+    "regime": "new",
+    "age": 35,
+    "oth": 0,
+    "ded": 0
+   },
+   "expect": {
+    "n.exempt": 100000,
+    "n.taxable": 280769
+   }
+  },
+  {
+   "name": "Government: 25L received is fully tax-free",
+   "in": {
+    "sector": "govt",
+    "how": "norm",
+    "joined": "2016-01-01",
+    "left": "2026-12-31",
+    "basic": 60000,
+    "da": 0,
+    "total": 0,
+    "rule50": false,
+    "avg10": 0,
+    "recv": 2500000,
+    "prior": 0,
+    "sal": 0,
+    "regime": "new",
+    "age": 35,
+    "oth": 0,
+    "ded": 0
+   },
+   "expect": {
+    "n.exempt": 2500000,
+    "n.taxable": 0
+   }
+  },
+  {
+   "name": "Last day before joining date: helpful message",
+   "in": {
+    "sector": "cov",
+    "how": "norm",
+    "joined": "2026-12-31",
+    "left": "2016-01-01",
+    "basic": 60000,
+    "da": 0,
+    "total": 0,
+    "rule50": false,
+    "avg10": 0,
+    "recv": 0,
+    "prior": 0,
+    "sal": 0,
+    "regime": "new",
+    "age": 35,
+    "oth": 0,
+    "ded": 0
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~must be on or after"
+   }
+  },
+  {
+   "name": "Blank dates: prompt",
+   "in": {
+    "sector": "cov",
+    "how": "norm",
+    "joined": "",
+    "left": "",
+    "basic": 60000,
+    "da": 0,
+    "total": 0,
+    "rule50": false,
+    "avg10": 0,
+    "recv": 0,
+    "prior": 0,
+    "sal": 0,
+    "regime": "new",
+    "age": 35,
+    "oth": 0,
+    "ded": 0
+   },
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

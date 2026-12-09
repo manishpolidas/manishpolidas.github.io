@@ -55,8 +55,8 @@ def tools(ui):
                              "Courts have disagreed. The first gives a bigger cost"),
                        "Optional"))
         + ui.rep("imp", "Improvements",
-                 date("imp_d_{i}", "Date", "When you paid for it")
-                 + fld("imp_a_{i}", "Amount", "Extra rooms, a new floor, major structural work. Not repairs or painting"),
+                 date("impd_{i}", "Date", "When you paid for it")
+                 + fld("impa_{i}", "Amount", "Extra rooms, a new floor, major structural work. Not repairs or painting"),
                  label="Improvement", add="Add an improvement", least=1, most=15,
                  note="Work that added to the property, with bills.")
         + ui.fs("The sale",
@@ -66,7 +66,7 @@ def tools(ui):
                 + fld("tcost", "Costs of selling", "Brokerage and legal fees to transfer it. Not what you spent improving it")
                 + fld("tds", "TDS the buyer deducted", "1% if the price was ₹50 lakh or more. See Form 26AS or the AIS"))
         + _person(ui))
-    sale_example = {"pdate": "2015-06-10", "pcost": "4500000", "imp_d_1": "2019-03-15", "imp_a_1": "500000",
+    sale_example = {"pdate": "2015-06-10", "pcost": "4500000", "impd_1": "2019-03-15", "impa_1": "500000",
                     "sdate": "2026-08-20", "sprice": "9000000", "stamp": "9000000", "tcost": "100000",
                     "salary": "1500000", "res": "res", "regime": "new"}
     cii_rows = [["2001-02", "100"], ["2005-06", "117"], ["2010-11", "167"], ["2015-16", "254"], ["2019-20", "289"],

@@ -42,7 +42,7 @@
       if (intr) notes.push("The interest of " + M(intr) + " is taxed at your slab rate every year, whatever happens at maturity. It is in your other income here.");
       if (!bond && v.bdate < Y2001 && !usedFmv) notes.push("Bought before 1 April 2001? Its value on that date can replace what you paid: enter it in the 2001 box.");
       var holdTxt = lt ? "held more than " + K[1] + " months, so long-term" : "held " + K[1] + " months or less, so short-term";
-      var out = { n: { gain: Math.round(gain), cost: cost, lt: lt ? 1 : 0, tax: 0 }, notes: notes };
+      var out = { n: { gain: Math.round(gain), cost: cost, lt: lt ? 1 : 0, tax: 0, exempt: 0 }, notes: notes };
 
       // Bonds redeemed through the RBI: tax-free only for an original subscriber at maturity, from 1 April 2026.
       var exempt = (k === "sgbm") || (!nw && (k === "sgbr" || k === "sgbb"));

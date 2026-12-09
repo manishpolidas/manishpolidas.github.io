@@ -34,13 +34,13 @@
       // Improvements, each indexed by its own year.
       var imps = [], impSum = 0, skipped = 0, bad = "";
       T.list(v, "imp").forEach(function (r, k) {
-        if (!(r.imp_a > 0)) return;
-        if (!P.valid(r.imp_d)) { bad = bad || "Give improvement " + (k + 1) + " a date."; return; }
-        if (r.imp_d < v.pdate) { bad = bad || "Improvement " + (k + 1) + " is dated before the purchase."; return; }
-        if (r.imp_d > v.sdate) { bad = bad || "Improvement " + (k + 1) + " is dated after the sale."; return; }
-        if (pre01 && r.imp_d < Y2001) { skipped += r.imp_a; return; }
-        imps.push({ d: r.imp_d, a: r.imp_a, fy: P.fy(r.imp_d) });
-        impSum += r.imp_a;
+        if (!(r.impa > 0)) return;
+        if (!P.valid(r.impd)) { bad = bad || "Give improvement " + (k + 1) + " a date."; return; }
+        if (r.impd < v.pdate) { bad = bad || "Improvement " + (k + 1) + " is dated before the purchase."; return; }
+        if (r.impd > v.sdate) { bad = bad || "Improvement " + (k + 1) + " is dated after the sale."; return; }
+        if (pre01 && r.impd < Y2001) { skipped += r.impa; return; }
+        imps.push({ d: r.impd, a: r.impa, fy: P.fy(r.impd) });
+        impSum += r.impa;
       });
       if (bad) return { empty: true, emptySub: bad };
 

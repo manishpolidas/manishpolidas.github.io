@@ -317,4 +317,110 @@ def tools(ui):
         sources=[ACT, MEMO, ("AMFI: how mutual fund categories are defined (SEBI categorisation)", "https://www.amfiindia.com/")],
         verified=VERIFIED,
     ))
+
+    # ------------------------------------------------------------------ SIP
+    irow = (
+        date("dt_{i}", "Instalment date")
+        + fld("am_{i}", "Amount invested", "₹ debited, after stamp duty", "10,000")
+        + fld("nv_{i}", "NAV", "On the allotment date, from your statement", "100", dec=True)
+        + fld("un_{i}", "Units, if you know them", "Leave blank to use the amount divided by the NAV", dec=True)
+    )
+    sip_form = (
+        ui.fs("Your fund", sel("ty", "Fund type", FUNDS, "Equity, debt, gold and others are taxed differently", pick="eq"))
+        + ui.rep("i", "Your instalments", irow, label="Instalment", add="Add another instalment", most=60,
+                 note="Each SIP debit is one purchase with its own date. For a long SIP, paste the lines below instead.")
+        + ui.opt("Paste many instalments at once",
+                 ui.area("paste", "One instalment on each line: date, amount, NAV",
+                         "Like 2025-01-05, 10000, 100.5. Dates as 2025-01-05 or 05-01-2025. Stays in this browser, and is left out of share links.",
+                         "2025-01-05, 10000, 100\n2025-02-05, 10000, 125", rows=6),
+                 "Optional")
+        + ui.fs("What you redeemed",
+                date("rd", "Redemption date")
+                + seg("rm", "You redeemed", [("units", "A number of units"), ("amount", "An amount")])
+                + fld("rq", "Units or amount", "The units, or the ₹ amount, as chosen above", "200", dec=True)
+                + fld("rn", "NAV on the redemption date", "₹ a unit", "300", dec=True)
+                + ui.opt("Exit load and the 2018 NAV",
+                         fld("rx", "Exit load or other charges on selling", "₹ in all. Leave out STT.", dec=True)
+                         + fld("n18", "NAV on 31 January 2018", "Only for equity funds with instalments before 1 February 2018", dec=True)))
+        + person(ui)
+        + losses(ui)
+    )
+    out.append(dict(
+        slug="sip-capital-gains-calculator",
+        group="invest",
+        also=["tax"],
+        order=12,
+        name="SIP capital gains calculator",
+        blurb="List your SIP instalments and a redemption: first-in first-out lots, each one's holding period, the short and long-term split and the tax.",
+        keywords=["sip", "systematic investment plan", "fifo", "first in first out", "units", "redemption", "capital gains statement",
+                  "monthly investment", "lots", "stcg", "ltcg"],
+        h1="SIP capital gains calculator",
+        lede="Every SIP instalment is a separate purchase with its own date, so one redemption can be part short-term and part "
+             "long-term. Enter your instalments and what you sold, and see which units were sold, the gain on each lot and the tax.",
+        form=sip_form,
+        script="t/eq-sip.js",
+        scripts=("t/eq-common.js",),
+        example={"ty": "eq", "dt_1": "2025-01-05", "am_1": "10000", "nv_1": "100", "dt_2": "2025-02-05", "am_2": "10000",
+                 "nv_2": "125", "dt_3": "2025-03-05", "am_3": "10000", "nv_3": "200", "dt_4": "2025-12-05", "am_4": "10000",
+                 "nv_4": "250", "rd": "2026-02-10", "rm": "units", "rq": "200", "rn": "300", "inc": "2000000", "regime": "new"},
+        empty="Add your instalments and the redemption to see the gain and the tax.",
+        related=["elss", "ltcg-exemption-on-shares", "long-term-holding-periods", "indexation-on-debt-funds",
+                 "shares-bought-before-february-2018", "carry-forward-losses", "tax-loss-harvesting"],
+        assume="Assumes one fund and one redemption date, units sold first-in first-out, and the redemption is in one tax year on or after 23 July 2024. "
+               "Check the units against your statement from CAMS or KFintech.",
+        sections=[
+            ("How SIP gains are worked out", ui.steps([
+                ("Each instalment is a lot", "The date it was allotted, the amount, the NAV and so the units: amount ÷ NAV."),
+                ("Sell the oldest lots first", "Units are treated as sold in the order bought (first in, first out). Your redemption "
+                 "uses up the first lot, then the second, and so on, and may use only part of the last lot."),
+                ("Gain on each lot", "Units sold × redemption NAV, less exit load, less what those units cost. "
+                 "The cost of a part-used lot is in proportion to the units sold."),
+                ("Clock for each lot", "An equity fund lot is long-term if held more than 12 months on the redemption date. "
+                 "Other funds: 24 months. Debt fund lots bought from 1 April 2023 are taxed at slab rates whatever the time."),
+                ("Add up and tax", "Short-term and long-term gains are totalled, losses set off, the ₹1.25 lakh free limit "
+                 "applied to equity funds and the tax worked out on top of your other income."),
+            ])),
+            ("A worked example", "<p>You invested ₹10,000 on 5 January, 5 February and 5 March 2025 and on 5 December 2025 in an "
+             "equity fund, at NAVs of ₹100, ₹125, ₹200 and ₹250. On 10 February 2026 you redeem 200 units at ₹300.</p>" + ui.table(
+                 ["Instalment", "Units", "Sold", "Held", "Cost", "Value", "Gain"],
+                 [["5 Jan 2025", "100", "100", "13 months: long-term", "₹10,000", "₹30,000", "₹20,000"],
+                  ["5 Feb 2025", "80", "80", "12 months 5 days: long-term", "₹10,000", "₹24,000", "₹14,000"],
+                  ["5 Mar 2025", "50", "20", "11 months: short-term", "₹4,000", "₹6,000", "₹2,000"]])
+             + "<p>Long-term gains are ₹34,000, inside the ₹1.25 lakh free limit. The short-term gain of ₹2,000 is taxed at 20%: ₹400, "
+               "₹416 with cess. You still hold 30 units from March and 40 from December.</p>"
+               "<p>The example is already filled in on this page.</p>"),
+            ("Rules worth knowing", ui.bullets([
+                "<b>First in, first out</b> is the rule for securities held with a depository (section 67(7) of the Income-tax Act, "
+                "2025). Fund houses use the same order in the capital gains statements they send.",
+                "<b>Switches and STPs</b> are redemptions from one fund and instalments in the next. Enter the switch-out as the redemption "
+                "and the switch-in as a new lot in the other fund.",
+                "<b>Bonus units and IDCW reinvested</b> are lots too: IDCW reinvested is a purchase at the NAV; bonus units cost nil and keep the date they were allotted.",
+                "<b>Stamp duty</b> of 0.005% on purchases is part of your cost. If your statement shows ₹9,999.50 invested, use that.",
+                "<b>ELSS</b> units locked in for 3 years are still sold first-in first-out once the lock-in ends; "
+                f"see {ui.brk('elss')}."])),
+            ("Mistakes people make", ui.bullets([
+                "<b>Treating the whole redemption as long-term</b> because the first instalment is old. Only the lots older than 12 months are.",
+                "<b>Using today’s average NAV as cost.</b> Each lot has its own cost; the tax uses them in order, not an average.",
+                "<b>Forgetting the free limit is shared.</b> The ₹1.25 lakh covers all your equity funds and shares in the year. "
+                "Add gains from elsewhere under “The rest of your year”.",
+                "<b>Mixing funds.</b> Use one fund at a time. Units of different funds are never matched with each other.",
+                "<b>Pre-2018 instalments.</b> Equity lots bought before 1 February 2018 use the NAV of 31 January 2018 as a floor on their cost."])),
+            ("Questions", ui.faq([
+                ("Can I choose which units to sell, to get long-term gains?",
+                 "Not for units held with the fund house or in demat: they are treated as sold oldest first. "
+                 "Selling a smaller amount that fits within the oldest lots is the practical way."),
+                ("How do I find the NAV for each instalment?",
+                 "Your consolidated account statement (CAS) or the fund house’s statement lists the date, amount, NAV and units of each purchase."),
+                ("Does it matter that the units are in a regular or a direct plan?",
+                 "No. Tax works the same for both. Use the NAV and units from the statement for the plan you hold."),
+                ("What if my SIP is in a debt fund?",
+                 "Choose debt fund. Lots bought from 1 April 2023 are taxed at your slab rate whatever the holding period, and older lots "
+                 "become long-term, at 12.5%, after 24 months."),
+                ("What is the tax if I redeem everything in one year and earn little otherwise?",
+                 "Enter your other income: if it is below the basic exemption limit, the unused part reduces the gains first. The 87A rebate does not cover tax on 20% or 12.5% gains."),
+            ])),
+        ],
+        sources=[ACT, MEMO, ("AMFI: investor education on capital gains statements", "https://www.amfiindia.com/")],
+        verified=VERIFIED,
+    ))
     return out

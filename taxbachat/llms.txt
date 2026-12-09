@@ -188,3 +188,7 @@
 Each runs in the browser; nothing you type leaves it.
 
 - [Income tax slab calculator](https://manishpolidas.github.io/taxbachat/income-tax-slab-calculator/): Your tax slab by slab, with the rebate, surcharge and cess, in either regime and for the last four years.
+
+## Other pages
+
+- [My TaxBachat: profiles, saved calculations and savings tracker | TaxBachat](https://manishpolidas.github.io/taxbachat/my/): Your profiles, saved calculations, favourite calculators and a tax-saving tracker for 2026-27, kept in this browser with no sign-up. Back it up, print it or open it in Excel.

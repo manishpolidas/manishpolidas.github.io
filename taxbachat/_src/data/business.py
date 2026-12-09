@@ -17,7 +17,7 @@ B = [
         steps=[
             ("Check you're in a listed profession", "Medical, legal, engineering, architecture, accountancy, technical consultancy, interior decoration, information technology and company secretaries, plus a few others the tax department notifies."),
             ("Check your receipts", "Total receipts for the year must be ₹75 lakh or less if no more than 5% came in cash, or ₹50 lakh or less otherwise. A cheque that isn't account payee counts as cash."),
-            ("Declare at least 50% as profit", "Show half your receipts as profit, or more if you earned more, in ITR-4 (ITR-3 if your total income is over ₹50 lakh). No books or audit are needed."),
+            ("Declare at least 50% as profit", "Show half your receipts as profit, or more if you earned more, in ITR-4 (ITR-3 if your total income is over ₹50 lakh) by 31 August 2027. No books or audit are needed."),
             ("Pay advance tax by 15 March", "On presumptive tax you can pay the whole year's advance tax in one instalment by 15 March."),
         ],
         need=[
@@ -30,10 +30,12 @@ B = [
         ],
         refs=[
             ("Section 58 of the Income-tax Act, 2025 (Income Tax Department)", "https://www.incometaxindia.gov.in/w/section-58-144"),
-            ("FAQs on presumptive taxation (Income Tax Department)", "https://www.incometaxindia.gov.in/documents/d/guest/faqs-on-tax-on-presumptive-taxation-scheme"),
             ("Tax payments FAQs: advance tax and Form 168 (e-filing portal)", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/tax-payments-faq"),
+            ("Finance Bill, 2026 Memorandum: new return due dates for business and professional income with no audit (Ministry of Finance)", "https://www.indiabudget.gov.in/doc/memo.pdf"),
         ],
-        checked="2026-12-08",
+        checked="2026-12-09",
+        newflag=True,
+        changed="The return for business or professional income that needs no audit is now due 31 August, a month later than the 31 July for salaried people. The three presumptive schemes (44AD, 44ADA, 44AE) are also now one section, 58.",
     ),
     dict(
         slug="presumptive-tax-for-small-business",
@@ -49,7 +51,7 @@ B = [
             ("Check you qualify", "Resident individuals, HUFs and partnership firms (not LLPs) running a business. Listed professions, commission, brokerage and agency income are left out."),
             ("Check your turnover", "Up to ₹3 crore if no more than 5% of receipts came in cash, otherwise up to ₹2 crore."),
             ("Declare 6% or 8% as profit", "6% of turnover received by bank, UPI or card during the year or by the return's due date, and 8% of the rest. Show more if you really earned more."),
-            ("Pay advance tax by 15 March and file", "One advance tax payment by 15 March covers the year. File ITR-4 (ITR-3 if your total income is over ₹50 lakh)."),
+            ("Pay advance tax by 15 March and file", "One advance tax payment by 15 March covers the year. File ITR-4 (ITR-3 if your total income is over ₹50 lakh) by 31 August 2027, as no audit is needed."),
         ],
         need=[
             "Turnover for the year, split between digital and cash receipts",
@@ -62,8 +64,11 @@ B = [
         refs=[
             ("Section 58 of the Income-tax Act, 2025 (Income Tax Department)", "https://www.incometaxindia.gov.in/w/section-58-144"),
             ("FAQs on presumptive taxation (Income Tax Department)", "https://www.incometaxindia.gov.in/documents/d/guest/faqs-on-tax-on-presumptive-taxation-scheme"),
+            ("Finance Bill, 2026 Memorandum: new return due dates for business and professional income with no audit (Ministry of Finance)", "https://www.indiabudget.gov.in/doc/memo.pdf"),
         ],
-        checked="2026-12-08",
+        checked="2026-12-09",
+        newflag=True,
+        changed="The return for business or professional income that needs no audit is now due 31 August, a month later than the 31 July for salaried people. The three presumptive schemes (44AD, 44ADA, 44AE) are also now one section, 58.",
     ),
     dict(
         slug="presumptive-tax-for-goods-vehicles",
@@ -78,7 +83,7 @@ B = [
         steps=[
             ("Count your vehicles", "You must not own more than 10 goods carriages at any time in the year, counting any you are buying on hire purchase or instalments."),
             ("Work out the deemed profit", "Heavy goods vehicles (over 12,000 kg gross weight): ₹1,000 a tonne of gross vehicle weight for each month or part month owned. Others: ₹7,500 a month or part month."),
-            ("Declare it in your return", "Show at least that profit in ITR-4 (ITR-3 if your total income is over ₹50 lakh); no books or audit are needed."),
+            ("Declare it in your return", "Show at least that profit in ITR-4 (ITR-3 if your total income is over ₹50 lakh) by 31 August 2027; no books or audit are needed."),
         ],
         need=[
             "Registration certificates showing each vehicle's gross weight",
@@ -91,8 +96,11 @@ B = [
         refs=[
             ("Section 58 of the Income-tax Act, 2025 (Income Tax Department)", "https://www.incometaxindia.gov.in/w/section-58-144"),
             ("FAQs on presumptive taxation (Income Tax Department)", "https://www.incometaxindia.gov.in/documents/d/guest/faqs-on-tax-on-presumptive-taxation-scheme"),
+            ("Finance Bill, 2026 Memorandum: new return due dates for business and professional income with no audit (Ministry of Finance)", "https://www.indiabudget.gov.in/doc/memo.pdf"),
         ],
-        checked="2026-12-08",
+        checked="2026-12-09",
+        newflag=True,
+        changed="The return for business or professional income that needs no audit is now due 31 August, a month later than the 31 July for salaried people. The three presumptive schemes (44AD, 44ADA, 44AE) are also now one section, 58.",
     ),
     dict(
         slug="business-expenses",
@@ -404,7 +412,7 @@ B = [
         dl="mar31", who=["biz"],
         old="IGST Act s.16", new="", src="gst",
         steps=[
-            ("Check it is an export", "The client and the place of supply are outside India, and payment comes in foreign exchange (or in rupees where RBI allows)."),
+            ("Check it is an export", "The client and the place of supply are outside India, and payment comes in foreign exchange (or in rupees where RBI allows). Since March 2026 this includes intermediary services, where you arrange a supply between two other parties."),
             ("File the LUT online", "Form GST RFD-11 on the GST portal, for the financial year, before your first export invoice. File it by 31 March to cover the next year, and keep the acknowledgement (ARN)."),
             ("Invoice without GST", "Mark each invoice as a supply meant for export under LUT without payment of IGST."),
             ("Keep the bank's proof", "Keep the foreign inward remittance advice for each invoice."),
@@ -420,8 +428,11 @@ B = [
         refs=[
             ("CGST Rules, rule 96A: exports under bond or LUT (CBIC)", "https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter10/rule96a_v1.00.html"),
             ("GST portal user manual: furnishing a Letter of Undertaking", "https://tutorial.gst.gov.in/userguide/refund/Furnishing_of_Letter_of_Undertaking_for_Export_of_Goods_or_Services.htm"),
+            ("Finance Bill, 2026, clause 141: omits section 13(8)(b) of the IGST Act, the intermediary services rule (Gazette of India)", "https://egazette.gov.in/WriteReadData/2026/269757.pdf"),
         ],
-        checked="2026-12-08",
+        checked="2026-12-09",
+        newflag=True,
+        changed="Since the Finance Act, 2026 (March 2026), intermediary services, such as an agent arranging sales for a foreign principal, are treated as supplied where the client is. So they can be exports, billed without IGST under a LUT.",
     ),
     dict(
         slug="gst-input-tax-credit",
@@ -556,11 +567,13 @@ B = [
             "The credit can't exceed the Indian tax on that same income.",
             "If the foreign tax is ₹1 lakh or more, an accountant has to verify Form 44.",
             "Leaving foreign shares out of Schedule FA can bring a Black Money Act penalty once your foreign assets other than property pass ₹20 lakh. Report them either way.",
+            "Foreign shares never reported can be declared under FAST-DS 2026 until 31 December 2026: a ₹1 lakh fee (up to ₹5 crore) if bought with taxed money, otherwise 30% tax plus the same again (up to ₹1 crore).",
         ],
         refs=[
             ("Forms 44 and 45: FAQs on foreign tax credit (Income Tax Department)", "https://www.incometaxindia.gov.in/documents/d/guest/form-44-45-faqs"),
+            ("FAST-DS 2026: FAQs on the foreign assets disclosure scheme (e-filing portal)", "https://www.incometax.gov.in/iec/foportal/newdownloads/form1/of%20fast-ds-faq"),
         ],
-        checked="2026-12-08",
+        checked="2026-12-09",
     ),
     dict(
         slug="hold-esop-shares-for-long-term-rates",

@@ -1,7 +1,7 @@
 """Trading calculators: intraday share trading (a speculative business) and futures and options (a
 non-speculative business). The sums for both are in static/t/trade-lib.js. See _src/TOOLS.md."""
 
-VERIFIED = "2026-12-08"
+VERIFIED = "2026-12-09"
 
 SOURCES = [
     ("NSE circular NSE/FATAX/73524 (31 March 2026): STT rates on futures and options from 1 April 2026",
@@ -18,6 +18,9 @@ SOURCES = [
      "https://www.incometaxindia.gov.in/w/section-63-130"),
     ("Income Tax Department: FAQs on Form No. 26, the tax audit report",
      "https://www.incometaxindia.gov.in/documents/d/guest/form-26-faqs"),
+    ("TaxGuru: provisions on tax audit under the Income-tax Act, 2025 (section 63 limits, section 263 due dates of "
+     "31 August and 31 October)",
+     "https://taxguru.in/income-tax/provisions-related-tax-audit-income-tax-act-2025-faqs.html"),
     ("ICAI: draft guidance note on tax audit under section 63 of the Income-tax Act, 2025 (1 December 2026)",
      "https://www.icai.org/post/dtc-exp-draft-01dec2026"),
 ]
@@ -34,8 +37,8 @@ def _costs(ui, stt_small):
         + fld("stt", "Securities transaction tax (STT)", stt_small)
         + fld("net", "Internet and phone", "The share you use for trading")
         + fld("dep", "Depreciation on your computer and phone",
-              "40% a year of what’s left of the cost, for the share used for trading; half that in the year you "
-              "buy one if you use it for under 180 days")
+              "A computer 40% a year of what’s left of its cost, a phone usually 15%, for the share used for "
+              "trading; half that in the year you buy one if you use it for under 180 days")
         + fld("adv", "Advisory, data and software", "Research, charting and trading-tool subscriptions")
         + fld("oth", "Other trading costs", "Demat charges and anything else spent only on the trading"),
         "They lower your tax")
@@ -180,8 +183,8 @@ def tools(ui):
                 "Brokerage, exchange transaction charges, SEBI fees, stamp duty and the GST on them.",
                 "STT on the trades: deductible because the income is business income.",
                 "The trading share of internet and phone bills, and data, charting and advisory subscriptions.",
-                "Depreciation on a computer or phone you trade on: 40% a year of what’s left of its cost, for the "
-                "share used for trading. Not the full price in the year you buy it.",
+                "Depreciation on the computer and phone you trade on: 40% a year of what’s left of a computer’s cost, "
+                "usually 15% for a phone, for the share used for trading. Not the full price in the year you buy it.",
                 "Not personal spending, penalties, or interest on money used for anything but the trading.",
             ]) + "<p>STT rates for tax year 2026-27, after the Budget of 1 February 2026 raised them on futures and "
              "options:</p>" + stt_rates),

@@ -8,18 +8,18 @@ EFILE_FAQ = ("Income Tax Department e-filing portal: tax payments under the Inco
 NEW_ACT = ("Income Tax Department e-filing portal: objective and scope of the Income-tax Act, 2025 (tax year, "
            "section 202 for the new regime, section 58 for presumptive tax)",
            "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/objective-and-scope-new-act")
-CIRC_7 = ("CBDT Circular No. 07/2026, 28 September 2026: due date for audit cases for 2025-26 moved to "
-          "21 November 2026", "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-09/Circular-7-2026.pdf")
+CIRC_7 = ("CBDT Circular No. 07/2026, 28 September 2026: return due date for tax year 2025-26 (assessment year "
+          "2026-27) moved from 31 October to 21 November 2026 for people whose accounts need an audit",
+          "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-09/Circular-7-2026.pdf")
 
 
 def _itax(ui):
     E, fld, seg, sel, chk = ui.E, ui.fld, ui.seg, ui.sel, ui.chk
-    years = [("2026-27", "2026-27, filed in 2027"), ("2025-26", "2025-26, filed in 2026"),
-             ("2024-25", "2024-25"), ("2023-24", "2023-24")]
+    years = [("2026-27", "2026-27"), ("2025-26", "2025-26"), ("2024-25", "2024-25"), ("2023-24", "2023-24")]
     hra = ui.tool("hra-calculator", "HRA calculator")
     form = (
         ui.fs("You and the year",
-              sel("year", "Tax year", years, "1 April to 31 March", pick="2026-27")
+              sel("year", "Tax year", years, "1 April to 31 March. Tax year 2026-27 is filed in 2027.", pick="2026-27")
               + fld("age", "Your age on 31 March", "60 and 80 change the old regime", "35", p="age")
               + seg("res", "Where you live for tax", [("res", "Resident"), ("nr", "Non-resident")], p="res"))
         + ui.fs("Salary",
@@ -35,7 +35,7 @@ def _itax(ui):
                        "It should be part of your gross salary.")
                  + fld("basic", "Basic pay plus DA for the year", "Caps employer NPS at 14% of it in the new regime and "
                        "10% in the old (14% for government staff). Blank: no cap.", p="basic")
-                 + seg("emp", "Your employer", [("pvt", "Private or other"), ("govt", "Central or state government")]))
+                 + seg("emp", "Your employer", [("pvt", "Private or other"), ("govt", "Government")]))
         + ui.opt("Your home loan, and rent you receive",
                  fld("home", "Home-loan interest on the home you live in", "Old regime only, up to ₹2 lakh. The new "
                      "regime allows nothing for it.", p="home")
@@ -90,30 +90,32 @@ def _itax(ui):
                  + fld("tcs", "TCS", "Collected on money sent abroad, foreign tours, a car over ₹10 lakh and the like")
                  + fld("adv", "Advance tax and self-assessment tax"))
     )
-    rules = ui.table(
-        ["", "New regime", "Old regime"],
-        [["Standard deduction on salary or pension", "₹75,000", "₹50,000"],
-         ["Employer’s NPS, 80CCD(2), now 124", "Up to 14% of basic and DA", "Up to 10% (14% for government staff)"],
-         ["HRA, LTA and other allowances", "Taxed", "Tax-free within their limits"],
-         ["Professional tax", "Taxed", "Up to ₹2,500 comes off"],
-         ["Interest on the home you live in, 24(b), now 22", "Nothing", "Up to ₹2 lakh"],
-         ["A let-out home: 30% and all the interest", "Yes, but a loss can’t cut other income",
-          "Yes, and a loss cuts other income by up to ₹2 lakh"],
-         ["80C, 80CCD(1B), 80D, 80E, 80G, 80TTA, 80TTB", "No", "Yes, within their limits"],
-         ["Family pension", "A third off, up to ₹25,000", "A third off, up to ₹15,000"],
-         ["Rebate, 87A, now 156 (residents)", "Nil tax up to ₹12 lakh of taxable income", "Nil tax up to ₹5 lakh"],
-         ["Tax-free slab", "₹4 lakh at any age", "₹2.5 lakh; ₹3 lakh at 60, ₹5 lakh at 80 (residents)"],
-         ["Highest surcharge", "25%", "37%, above ₹5 crore"]])
+    def rule(what, new, old):
+        return f"<b>{what}.</b> New regime: {new}. Old regime: {old}."
+    rules = ui.bullets([
+        rule("Standard deduction on salary or pension", "₹75,000", "₹50,000"),
+        rule("Employer’s NPS, 80CCD(2), now 124", "up to 14% of basic pay and DA", "up to 10% (14% for government staff)"),
+        rule("HRA, LTA and other allowances", "taxed", "tax-free within their limits"),
+        rule("Professional tax", "taxed", "up to ₹2,500 comes off"),
+        rule("Interest on the home you live in, 24(b), now 22", "nothing", "up to ₹2 lakh"),
+        rule("A let-out home: 30% off the rent and all the interest", "yes, but a loss can’t cut other income",
+             "yes, and a loss cuts other income by up to ₹2 lakh"),
+        rule("80C, 80CCD(1B), 80D, 80E, 80G, 80TTA, 80TTB", "none of them", "yes, within their limits"),
+        rule("Family pension", "a third off, up to ₹25,000", "a third off, up to ₹15,000"),
+        rule("Rebate, 87A, now 156 (residents)", "nil tax up to ₹12 lakh of taxable income", "nil tax up to ₹5 lakh"),
+        rule("Tax-free slab", "₹4 lakh at any age", "₹2.5 lakh; ₹3 lakh at 60, ₹5 lakh at 80 (residents)"),
+        rule("Highest surcharge", "25%", "37%, above ₹5 crore"),
+    ])
     example = ui.steps([
         ("Her income", "Priya, 34, earns a gross salary of ₹18 lakh, with ₹1,20,000 of HRA exemption and ₹2,500 of "
                        "professional tax. She has ₹40,000 of FD interest, pays ₹2 lakh of interest on the flat she "
                        "lives in, and claims ₹1.5 lakh under 80C and ₹25,000 under 80D. Her employer cut ₹1,40,000 TDS."),
         ("New regime", "₹18,00,000 − ₹75,000 standard deduction + ₹40,000 interest = ₹17,65,000. Tax: ₹20,000 + "
                        "₹40,000 + ₹60,000 on the slabs to ₹16 lakh, and 20% of ₹1,65,000 = ₹33,000, so ₹1,53,000. "
-                       "With 4% cess: <b>₹1,59,120</b>."),
+                       "With 4% cess: <strong>₹1,59,120</strong>."),
         ("Old regime", "₹18,00,000 − ₹1,20,000 HRA − ₹2,500 professional tax − ₹50,000 = ₹16,27,500. Less ₹2 lakh "
                        "home-loan interest, plus ₹40,000 interest, less ₹1,75,000 of deductions = ₹12,92,500. Tax: "
-                       "₹12,500 + ₹1,00,000 + 30% of ₹2,92,500 = ₹2,00,250. With cess: <b>₹2,08,260</b>."),
+                       "₹12,500 + ₹1,00,000 + 30% of ₹2,92,500 = ₹2,00,250. With cess: <strong>₹2,08,260</strong>."),
         ("Why the new regime wins", "Her old-regime deductions and exemptions come to ₹4,97,500. At her income the "
                                     "old regime would win only once they passed ₹6,55,000: ₹1,57,500 more."),
         ("What’s left to pay", "₹1,59,120 − ₹1,40,000 TDS = ₹19,120, paid as self-assessment tax before she files."),
@@ -209,8 +211,9 @@ def _you(ui, small=""):
     return (ui.fld("age", "Your age on 31 March", small or "Residents 60 or older with no business income pay no advance "
                    "tax", "40", p="age")
             + ui.seg("res", "Where you live for tax", [("res", "Resident"), ("nr", "Non-resident")], p="res")
-            + ui.seg("bt", "Income from a business or profession", [("no", "No"), ("yes", "Yes"),
-                     ("pres", "Presumptive")], "Presumptive: 44AD or 44ADA (now section 58), paid in one go by 15 March"))
+            + ui.sel("bt", "Income from a business or profession", [("no", "No"), ("yes", "Yes"),
+                     ("pres", "Yes, presumptive")], "Presumptive means 44AD or 44ADA (now section 58): all of it is paid in one go by "
+                     "15 March"))
 
 
 INSTALMENTS = [["15 June", "15%", "12%", "3 months"], ["15 September", "45%", "36%", "3 months"],
@@ -221,7 +224,7 @@ def _advance(ui):
     fld, seg = ui.fld, ui.seg
     form = (
         ui.fs("Your tax for the year",
-              seg("how", "Your tax", [("tax", "I know it"), ("inc", "Work it out from my income")])
+              seg("how", "Your tax", [("tax", "I know it"), ("inc", "From my income")])
               + '<div id="itax-tq">'
               + fld("tax", "Your tax for the year", "With surcharge and 4% cess, before TDS. The income tax calculator "
                     "works it out.", "2,50,000")
@@ -337,7 +340,7 @@ def _interest(ui):
     later = lambda i, w: fld(f"g{i}", f"Tax on those that came {w}")
     form = (
         ui.fs("Your tax",
-              sel("year", "Tax year", [("2026-27", "2026-27, filed in 2027"), ("2025-26", "2025-26, filed in 2026")],
+              sel("year", "Tax year", [("2026-27", "2026-27"), ("2025-26", "2025-26")], "Tax year 2026-27 is filed in 2027",
                   pick="2026-27")
               + fld("tax", "Tax on your income for the year", "After the rebate, with surcharge and 4% cess: the total "
                     "tax in your return, or from the income tax calculator", "1,50,000")
@@ -410,7 +413,7 @@ def _interest(ui):
                  "₹1,000 = ₹5,050."),
                 ("234B", "₹1,00,000 × 1% × 4 months (April to July) = ₹4,000, then ₹40,000 × 1% × 5 months (August to "
                  "December) = ₹2,000: ₹6,000."),
-                ("234A", "₹40,000 was unpaid on 31 July: × 1% × 5 months = ₹2,000."),
+                ("234A", "₹40,000 was still unpaid on 31 July, the due date. ₹40,000 × 1% × 5 months (August to December) = ₹2,000."),
                 ("In all", "₹13,050 of interest, plus the late fee under 234F."),
             ])),
             ("How to cut the interest", ui.bullets([

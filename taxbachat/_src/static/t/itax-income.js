@@ -106,9 +106,9 @@
           " To use it, pick the old regime in a return filed by the due date" + (biz ? ", and opt out of the new regime in the form the e-filing portal gives you, before that date" : "") + ".";
         else if (!NT) hint = "<b>Why the new regime wins.</b> It charges you nothing" + (res && N.ti <= 12e5 ? ": the rebate covers the tax on taxable income up to ₹12 lakh" : "") +
           ". The old regime could at best match it, however much you claim.";
-        else if (be == null) hint = "<b>Why the new regime wins.</b> " + you + ", but at your income the old regime can’t catch up however much you claim: most of your tax is on income the deductions can’t touch.";
-        else hint = "<b>Why the new regime wins.</b> " + you + (claim ? ", but" : ".") + " At your income the old regime wins only once they pass " + money(beR) +
-          (claim ? ": " + money(Math.max(0, beR - claim)) + " more than you have." : ", through HRA, 80C, 80D, home-loan interest and the like.") +
+        else if (be == null) hint = "<b>Why the new regime wins.</b> " + you + (claim ? ", but at" : ". At") + " your income the old regime can’t catch up however much you claim: most of your tax is on income the deductions can’t touch.";
+        else hint = "<b>Why the new regime wins.</b> " + you + (claim ? ", but at your income the old regime wins only once they pass " + money(beR) +
+          ": " + money(Math.max(0, beR - claim)) + " more than you have." : ". At your income the old regime wins only once HRA, 80C, 80D, home-loan interest and the like come to more than " + money(beR) + ".") +
           " The new regime’s lower rates" + (sal ? " and ₹" + (N.std === 75000 ? "75,000" : "50,000") + " standard deduction" : "") + " are worth more to you.";
       }
 
@@ -125,13 +125,13 @@
         line("Salary, after what comes off it", N.salary - N.std, O.salary - O.std, sal),
         line("House property", N.hp, O.hp),
         line("Other income at slab rates", N.other, O.other),
-        line("Deductions", -N.ded, -O.ded),
+        line("Deductions", N.ded ? -N.ded : 0, O.ded ? -O.ded : 0),
         line("Income at slab rates", N.normal, O.normal, true),
         line("Gains and winnings at special rates", spSum, spSum),
         line("Total income", N.ti, O.ti, true),
         line("Tax at slab rates", N.slabTax, O.slabTax, true),
         line("Tax at special rates", N.specialTax, O.specialTax),
-        line("Rebate", -N.rebate, -O.rebate),
+        line("Rebate", N.rebate ? -N.rebate : 0, O.rebate ? -O.rebate : 0),
         line("Surcharge", N.surcharge - N.relief, O.surcharge - O.relief),
         line("Cess, 4%", N.cess, O.cess, true),
         paid ? line("Less TDS, TCS and advance tax", -paid, -paid) : null
@@ -164,7 +164,6 @@
           else if (lab === "Deductions") how = list(k === "new" ? DN : DO) + (r.ded < sum(k === "new" ? DN : DO) ? ", limited to your income at slab rates" : "");
           out.push([lab, how, l[1]]);
         });
-        if (k === "new" && home) out.splice(out.length, 0);
         return out;
       };
       var steps = work(N, "new").concat(work(O, "old"));

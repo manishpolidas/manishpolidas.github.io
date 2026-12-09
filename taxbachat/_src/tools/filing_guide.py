@@ -492,7 +492,7 @@ CSS = """
 .fguide-cl label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;padding:10px 0;cursor:pointer;align-items:start}
 .fguide-cl input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--ink);cursor:pointer}
 .fguide-cl b{font-weight:600;font-size:15.5px}
-.fguide-cl small{display:block;font-size:13.5px;color:var(--muted);margin-top:3px;font-weight:400;line-height:1.45}
+.fguide-cl label small{display:block;font-size:13.5px;color:var(--muted);margin-top:3px;font-weight:400;line-height:1.45}
 .fguide-done b{text-decoration:line-through;color:var(--muted)}
 .fguide-prog{margin:14px 0 0;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .fguide-clear{min-height:40px}
@@ -515,27 +515,27 @@ def tools(ui):
                    ("nr", "Non-resident")],
                   "In India for 182 days or more in the year makes you resident; other tests apply. Not sure? Use the "
                   "residential status calculator", pick="")
-              + seg("who", "You are filing as", [("ind", "An individual"), ("huf", "A Hindu undivided family")])
+              + seg("who", "You are filing as", [("ind", "Individual"), ("huf", "HUF")], "HUF is a Hindu undivided family")
               + chk("big", "My total income is more than ₹50 lakh",
                     "Before deductions, but leave out long-term gains on shares of up to ₹1.25 lakh"))
         + ui.fs("Your income",
                 chk("sal", "I have salary or a pension")
-                + seg("hp", "House properties you own", [("0", "None"), ("1", "One"), ("2", "Two"), ("3", "Three or more")],
+                + seg("hp", "House properties you own", [("0", "None"), ("1", "1"), ("2", "2"), ("3", "3 or more")],
                       "Count homes you live in as well as houses you let out")
-                + seg("lt", "Long-term gains on listed shares and equity funds",
-                      [("n", "None"), ("s", "Up to ₹1.25 lakh"), ("b", "More than ₹1.25 lakh")],
-                      "Held more than a year, for the whole year")
-                + chk("st", "I sold shares or equity funds within a year", "Short-term capital gains")
+                + sel("lt", "Long-term gains on listed shares and equity funds",
+                      [("n", "None"), ("s", "Up to ₹1.25 lakh in the year"), ("b", "More than ₹1.25 lakh")],
+                      "Shares and equity funds held more than a year", pick="n")
+                + chk("st", "I sold shares or equity funds within a year (short-term gains)")
                 + chk("oth", "I sold property, gold, bonds, debt funds, or unlisted or foreign shares")
                 + chk("vda", "I sold or traded crypto or other digital assets")
                 + chk("lot", "I won a lottery, betting or online game prize")
                 + chk("agri", "My farming income is more than ₹5,000")
                 + chk("club", "A spouse’s or child’s income is added to mine", "Clubbing"))
         + ui.fs("Business",
-                seg("biz", "Business or professional income",
-                    [("none", "None"), ("pres", "Presumptive (44AD, 44ADA, 44AE)"), ("books", "With books of account"),
-                     ("firm", "Pay from a firm I am a partner in")],
-                    "Freelancing, consulting, YouTube and shops count as business or profession")
+                sel("biz", "Business or professional income",
+                    [("none", "None"), ("pres", "Presumptive scheme (44AD, 44ADA, 44AE)"),
+                     ("books", "With books of account"), ("firm", "Pay from a firm I am a partner in")],
+                    "Freelancing, consulting, YouTube and shops count as business or profession", pick="none")
                 + chk("fo", "I trade futures and options, or intraday"))
         + ui.opt("Other things that decide it",
                  chk("fa", "I hold assets or earn income abroad", "Bank account, shares, property, or signing authority")

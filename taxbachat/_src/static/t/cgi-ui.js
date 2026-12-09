@@ -137,7 +137,7 @@
       setoff = '<h3 class="cgi-h">Your losses</h3><p class="cgi-p">A short-term loss can reduce any capital gain; a long-term loss only long-term gains. ' +
         "We set them off where they save the most tax" + (S.log.length ? ": " + S.log.map(function (x) { return money(x[2]) + " against " + nm(x[1]); }).join(", ") : "") + ". " +
         "Intraday losses only reduce intraday profits. What’s left carries forward" + (cf || S.cf.sp || S.cf.spBf ? ", 8 years for capital losses and 4 for intraday, if you file your return by the due date" : "") + ".</p>" +
-        T.table({ head: ["Loss", "Amount", "Set off now", "Carries forward"], rows: rows });
+        '<div class="cgi-wt">' + T.table({ head: ["Loss", "Amount", "Set off now", "Carries forward"], rows: rows }) + "</div>";
     }
 
     // When the gains arose, quarter by quarter: the return asks for this, and it decides interest on advance tax.
@@ -147,7 +147,7 @@
       if (used(k)) qrows.push([BN[k][0]].concat(A.q[k].map(function (x) { return Math.round(x); })));
     });
     var quarters = qrows.length ? '<h3 class="cgi-h">Gains by when you sold</h3><p class="cgi-p">Net gain or loss of each kind, by date of sale, before losses are set off between kinds. ' +
-      "Schedule CG asks for this split after set-off, and it decides interest on " + '<a href="' + TB.base + 'advance-tax-calculator/">advance tax</a>.</p>' + T.table({ head: qh, rows: qrows }) : "";
+      "Schedule CG asks for this split after set-off, and it decides interest on " + '<a href="' + TB.base + 'advance-tax-calculator/">advance tax</a>.</p>' + '<div class="cgi-wt">' + T.table({ head: qh, rows: qrows }) + "</div>" : "";
 
     // Which return, and where each figure goes.
     var biz = used("intra") || used("fo");

@@ -38,6 +38,7 @@ CSS = (
     ".cgi-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:14px}"
     ".cgi-bar select{height:40px;background-color:var(--paper)}"
     ".cgi-bar span{color:var(--muted)}"
+    ".cgi-wt td:first-child,.cgi-wt th:first-child{min-width:170px;text-align:left}"
     ".cgi-pg{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:14px}"
     "@media(max-width:640px){.cgi-load .btn{flex:1 1 100%}}"
 )

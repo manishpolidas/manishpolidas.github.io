@@ -60,6 +60,9 @@
      "expect": {"n.saved": 0, "n.cfBiz": 0, "n.vsOther": 200000, "verdict": "~saves no tax"}},
     {"name": "Surcharge: ₹60L taxable salary plus ₹10L profit = ₹70L; 16,80,000 + 10% surcharge = 18,48,000 + cess = 19,21,920; extra 30% × 1.1 × 1.04 of ₹10L = 3,43,200",
      "in": {"salary": 6075000, "fprof": 1000000},
-     "expect": {"n.total": 1921920, "n.extra": 343200}}
+     "expect": {"n.total": 1921920, "n.extra": 343200}},
+    {"name": "Meera with TDS left blank: assumed 97,500 on the salary, so 1,18,300 − 97,500 = 20,800 is left for advance tax",
+     "in": {"salary": 1500000, "other": 100000, "stcg": 200000, "fprof": 100000, "floss": 250000, "brk": 15000, "stt": 10000},
+     "expect": {"n.tds": 97500, "n.advDue": 20800, "n.advNeed": 1}}
   ]
 }

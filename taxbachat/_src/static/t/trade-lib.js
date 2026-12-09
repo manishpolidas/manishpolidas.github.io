@@ -24,8 +24,9 @@
   var ORDERS = [["other", "stcg", "ltcg"], ["stcg", "other", "ltcg"], ["other", "ltcg", "stcg"],
     ["stcg", "ltcg", "other"], ["ltcg", "other", "stcg"], ["ltcg", "stcg", "other"]];
   var DUE = "31 August 2027", DUE_AUDIT = "31 October 2027";
-  L.DATES = [["15 June 2026", "2026-06-15", 0.15], ["15 September 2026", "2026-09-15", 0.45],
-    ["15 December 2026", "2026-12-15", 0.75], ["15 March 2027", "2027-03-15", 1]];
+  // Advance tax dates for 2026-27: label, date, share of the year's tax paid by then, short label for the table.
+  L.DATES = [["15 June 2026", "2026-06-15", 0.15, "15 Jun 2026"], ["15 September 2026", "2026-09-15", 0.45, "15 Sep 2026"],
+    ["15 December 2026", "2026-12-15", 0.75, "15 Dec 2026"], ["15 March 2027", "2027-03-15", 1, "15 Mar 2027"]];
 
   // Profit and loss (as positive numbers) from the totals, or from the rows when f.mode is "row".
   L.book = function (v, f) {
@@ -118,12 +119,16 @@
   // Advance tax: due when the year's tax after TDS is ₹10,000 or more; 15%, 45%, 75% and 100% by the four dates.
   L.advance = function (total, tds, paid, on) {
     var due = Math.max(0, total - pos(tds)), a = { due: due, need: due >= 10000, paid: pos(paid) }, d = on || today();
-    a.rows = L.DATES.map(function (x) { return { label: x[0], iso: x[1], pct: x[2], cum: Math.round(due * x[2]) }; });
+    a.rows = L.DATES.map(function (x) { return { label: x[0], iso: x[1], pct: x[2], short: x[3], cum: Math.round(due * x[2]) }; });
     a.next = a.rows.filter(function (x) { return x.iso >= d; })[0] || null;
     a.now = Math.max(0, (a.next ? a.next.cum : due) - a.paid);
     return a;
   };
 
+  function count(rows, sign) {
+    var n = rows.filter(function (r) { return sign > 0 ? r.d > 0 : r.d < 0; }).length;
+    return n + (n === 1 ? " trade" : " trades");
+  }
   function words(a) { return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; }
   var cap = function (s) { return s.charAt(0).toUpperCase() + s.slice(1); };
 
@@ -135,7 +140,10 @@
     var rname = rg === "new" ? "new regime" : "old regime", aname = rg === "new" ? "old regime" : "new regime";
     var basic = TB.tax.slabsFor(rg, o.age, o.res)[0].to;
     var aud = L.audit({ turnover: bk.turnover, oturn: v.oturn, cash: v.cash, presum: v.presum, profit: net, ti: t.ti, basic: basic });
-    var adv = L.advance(t.total, v.tds, v.paid);
+    // TDS left blank: assume the employer deducts the tax on the salary alone, as payroll does.
+    var tdsGiven = !!(v._given && v._given.tds), tds = pos(v.tds);
+    if (!tdsGiven && o.salary) tds = TB.tax.compute({ regime: rg, age: o.age, resident: o.res, salary: o.salary, dedOld: o.ded, dedNew: 0 }).total;
+    var adv = L.advance(t.total, tds, v.paid);
     var extra = Math.max(0, R.diff), saved = Math.max(0, -R.diff), due = aud.need ? DUE_AUDIT : DUE;
     var u = me.used, tgt = [];
     if (me.bizVsSpec) tgt.push("intraday profit");
@@ -184,11 +192,11 @@
     var rows = [
       [cap(what) + (net < 0 ? " loss" : " profit") + " after expenses", Math.abs(net)],
       ["Turnover for the tax audit test", bk.turnover],
-      ["Tax audit", aud.need ? "Needed" : "Not needed"],
+      ["Tax audit", aud.need ? (aud.why === "turnover" ? "Needed: turnover over " + aud.limWords : "Likely: see below") : "Not needed"],
       ["Return", "ITR-3, by " + due],
       me.cfSpec ? ["Speculative loss to carry forward, four years", me.cfSpec] : null,
       me.cfBiz ? ["Business loss to carry forward, eight years", me.cfBiz] : null,
-      adv.need ? (adv.next ? ["Advance tax to have paid by " + adv.next.label, adv.now || "Paid up"] : ["Advance tax still to pay", adv.now || "Paid up"]) :
+      adv.need ? (adv.next ? ["Advance tax to pay by " + adv.next.label, adv.now || "Paid up"] : ["Advance tax still to pay", adv.now || "Paid up"]) :
         ["Advance tax", "Not needed"]
     ];
 
@@ -196,7 +204,7 @@
     var cmp = ["new", "old"].map(function (g) {
       var x = R[g].tax, d = x.total - R.base[g].tax.total, oth = R[g === "new" ? "old" : "new"].tax.total;
       return { label: (g === "new" ? "New regime" : "Old regime") + (g === rg ? ", yours" : ""), value: x.total, win: x.total < oth,
-        rows: [["Total income", x.ti], [d >= 0 ? "Tax on the " + what : "Tax the loss saves", Math.abs(d)]] };
+        rows: [["Total income", x.ti], [net < 0 ? "Tax the loss saves" : "Tax on the " + what + " profit", Math.abs(d)]] };
     });
 
     // ---------------------------------------------------------------- tables
@@ -215,15 +223,15 @@
     }
     if (adv.need) {
       html += '<p class="trade-h">Advance tax for 2026-27, on ' + M(adv.due) + " of tax after TDS</p>" + T.table({
-        head: ["By", "Share", "Paid by then", "This instalment"], rows: adv.rows.map(function (x, i) {
-          return { cls: adv.next && x.iso === adv.next.iso ? "hi" : "", cells: [x.label, T.pct(x.pct), x.cum, x.cum - (i ? adv.rows[i - 1].cum : 0)] };
+        head: ["By", "Share", "Total by then", "Instalment"], rows: adv.rows.map(function (x, i) {
+          return { cls: adv.next && x.iso === adv.next.iso ? "hi" : "", cells: [x.short, T.pct(x.pct), x.cum, x.cum - (i ? adv.rows[i - 1].cum : 0)] };
         }) });
     }
 
     // ---------------------------------------------------------------- how we worked it out
-    var work = [["Profit on winning trades", bk.row ? bk.rows.filter(function (r) { return r.d > 0; }).length + " trades" : "", bk.win],
-      ["Loss on losing trades", bk.row ? bk.rows.filter(function (r) { return r.d < 0; }).length + " trades" : "", -bk.lose]];
-    ex.lines.forEach(function (l) { work.push(["Less " + l[0].charAt(0).toLowerCase() + l[0].slice(1), "", -l[1]]); });
+    var work = [["Profit on winning trades", bk.row ? count(bk.rows, 1) : "", bk.win],
+      ["Loss on losing trades", bk.row ? count(bk.rows, -1) : "", -bk.lose]];
+    ex.lines.forEach(function (l) { work.push(["Less " + (/^[A-Z]{2}/.test(l[0]) ? l[0] : l[0].charAt(0).toLowerCase() + l[0].slice(1)), "", -l[1]]); });
     work.push([cap(what) + " result after expenses", spec ? "Speculative business income" : "Non-speculative business income", net]);
     if (otherNet) work.push([cap(otherName) + " result after its expenses", spec ? "Non-speculative business income" : "Speculative business income", otherNet]);
     if (me.bizVsSpec) work.push(["F&O loss set off against intraday profit", "Same head of income, so this is allowed", -me.bizVsSpec]);
@@ -234,10 +242,14 @@
     if (u.ltcg) work.push(["Business loss set off against long-term gains", "Before the ₹1.25 lakh exemption", -u.ltcg]);
     if (me.cfSpec) work.push(["Speculative loss carried forward", "Four tax years, against speculative profit only", me.cfSpec]);
     if (me.cfBiz) work.push(["Business loss carried forward", "Eight tax years, against business income only", me.cfBiz]);
-    work.push(["Business income taxed at slab rates", "Added to your other income below", me.spec + me.biz]);
-    t.lines.forEach(function (l) { work.push([l[0], "", l[1]]); });
+    work.push(["Trading income left to tax", "After the set-offs above; it joins your other income at slab rates", me.spec + me.biz]);
+    t.lines.forEach(function (l) { work.push([l[0] === "Other income taxed at slab rates" ? "Trading and other income at slab rates" : l[0], "", l[1]]); });
     work.push(["Tax without the " + what + " trading", "The same income without it, in the " + rname, base.tax.total]);
-    work.push([R.diff >= 0 ? "Extra tax from the " + what + " trading" : "Tax the loss saves", "", Math.abs(R.diff)]);
+    work.push([net < 0 ? "Tax the loss saves" : "Extra tax from the " + what + " trading", "", Math.abs(R.diff)]);
+    if (adv.due || tds) {
+      work.push(["Less TDS", tdsGiven ? "What you entered" : "Assumed: the tax on your salary alone, which your employer deducts", -Math.min(tds, t.total)]);
+      work.push(["Tax left for advance tax", adv.need ? "₹10,000 or more, so it is paid in instalments" : "Under ₹10,000, so no advance tax", adv.due]);
+    }
 
     // ---------------------------------------------------------------- hints and notes
     if (aud.need && aud.why === "turnover")
@@ -267,6 +279,8 @@
     if (!spec && pos(p.prem))
       notes.push("Under the older edition of the guidance note, which added the premium on options sold, your turnover would be " +
         M(bk.turnover + pos(p.prem)) + ".");
+    if (!tdsGiven && tds && adv.due) notes.push("Advance tax assumes TDS of " + M(tds) + ", the tax on your salary alone, which your employer " +
+      "deducts. Enter your own figure under Tax audit and advance tax.");
     if (adv.need && o.age >= 60) notes.push("The advance tax exemption for seniors doesn’t apply to you: you have business income.");
     if (adv.need && !adv.next) notes.push("Tax paid by 31 March 2027 still counts as advance tax; after that, pay it as self-assessment tax before you file.");
     if (adv.need) notes.push("Missing an instalment costs interest of 1% a month on the shortfall: see the " +
@@ -285,7 +299,7 @@
       n: { net: net, turnover: bk.turnover, win: bk.win, lose: bk.lose, expenses: ex.total, extra: extra, saved: saved,
         total: t.total, totalNew: R["new"].tax.total, totalOld: R.old.tax.total, ti: t.ti,
         cfSpec: me.cfSpec, cfBiz: me.cfBiz, bfsUsed: me.bfsUsed, bfbUsed: me.bfbUsed, bizVsSpec: me.bizVsSpec,
-        vsOther: u.other, vsStcg: u.stcg, vsLtcg: u.ltcg, audit: aud.need ? 1 : 0, advDue: adv.due, advNeed: adv.need ? 1 : 0,
+        vsOther: u.other, vsStcg: u.stcg, vsLtcg: u.ltcg, audit: aud.need ? 1 : 0, tds: tds, advDue: adv.due, advNeed: adv.need ? 1 : 0,
         adv75: adv.rows[2].cum, older: bk.turnover + pos(p.prem) }
     };
   };

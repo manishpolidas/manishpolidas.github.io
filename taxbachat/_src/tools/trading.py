@@ -71,7 +71,8 @@ def _rest(ui, other_fld, cf_note):
                        "Trading through a broker is all by bank")
                  + chk("presum", "You declared presumptive income in any of the last five years",
                        "Under section 44AD (now 58)")
-                 + fld("tds", "TDS on your salary and other income", "For the whole of 2026-27")
+                 + fld("tds", "TDS on your salary and other income",
+                     "For the whole of 2026-27. Blank: the tax on your salary alone, which your employer deducts")
                  + fld("paid", "Advance tax you’ve paid for 2026-27"),
                  "Optional")
     )
@@ -93,8 +94,8 @@ def tools(ui):
               + "</div>",
               note="Shares bought and sold on the same day without taking delivery.")
         + ui.rep("trades", "Trade by trade",
-                 fld("buy_{i}", "Bought for", "Price times quantity", "1,00,000")
-                 + fld("sell_{i}", "Sold for", "For a short sale, what you sold for first", "1,04,000"),
+                 fld("buy_{i}", "Bought for", "Price times quantity")
+                 + fld("sell_{i}", "Sold for", "For a short sale, what you sold for first"),
                  label="Trade", add="Add a trade", most=40, note="Each trade before charges.")
         + _costs(ui, "0.025% of what you sell intraday; your tax P&L shows it")
         + _rest(ui, fld("fno", "F&O profit or loss", "After its own expenses. Type a loss with a minus: −50,000",
@@ -240,8 +241,8 @@ def tools(ui):
                    "here too.")
         + ui.rep("fo", "Trade by trade",
                  fld("buy_{i}", "Bought for", "Price or premium times quantity. Blank for an option you sold that "
-                     "expired", "1,00,000")
-                 + fld("sell_{i}", "Sold for", "Blank for an option you bought that expired", "1,25,000"),
+                     "expired")
+                 + fld("sell_{i}", "Sold for", "Blank for an option you bought that expired"),
                  label="Trade", add="Add a trade", most=40, note="Each trade before charges.")
         + ui.opt("Premium on options you sold",
                  fld("prem", "Premium you received on options you sold",

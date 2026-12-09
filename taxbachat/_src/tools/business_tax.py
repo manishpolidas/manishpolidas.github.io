@@ -19,8 +19,8 @@ S_583 = ("Section 58(3): is a tax audit compulsory below 6% or 8%? (TaxGuru, Jun
 S_63 = ("Section 63 of the Income-tax Act, 2025: tax audit limits, Form 26 and the specified date (TaxGuru)",
         "https://taxguru.in/income-tax/provisions-related-tax-audit-income-tax-act-2025-faqs.html")
 S_63B = ("Section 63(1) table: the lower-profit audit trigger (TaxGuru)", "https://taxguru.in/?p=1039920")
-S_FB = ("Finance Bill 2026: penalty for missing a tax audit becomes a fee under section 428 (TaxGuru, with the "
-        "Bill's clauses)", "https://taxguru.in/income-tax/income-tax-penalties-replaced-fixed-fees-cut-compliance-litigation.html")
+S_FB = ("Finance Act, 2026 (assented 30 March 2026): section 428 fee for missing a tax audit; section 263 due date of "
+        "31 August (text as published, TaxGuru)", "https://taxguru.in/income-tax/finance-act-2026.html")
 S_FB2 = ("Finance Bill 2026: return due date of 31 August for business taxpayers not under audit (TaxGuru)",
          "https://taxguru.in/?p=1023906")
 S_MSME = ("Rajya Sabha reply of 21 July 2026: section 43B(h) is section 37(2)(g) of the 2025 Act (TaxGuru)",
@@ -311,8 +311,9 @@ def tools(ui):
                  "10% on professional fees, 2% on technical services. Section 194J, now section 393")
            + fld("abr", "From clients abroad", "In rupees, as credited to your bank", "6,00,000")
            + seg("prof", "Your work", [("yes", "Listed profession"), ("no", "Other work")],
-                 "Listed: IT and software, engineering, design and architecture, consulting, medicine, law, "
-                 "accountancy. Writing, marketing and the like are not on the list"))
+                 "Listed: information technology, engineering, architecture, interior decoration, technical "
+                 "consultancy, medicine, law, accountancy, film artists, company secretaries. Writing, marketing, "
+                 "photography and graphic design are not on the list"))
         + fs("Your expenses for the work",
              fld("rent", "Rent for your home for the year", "Leave blank if you own it", "3,60,000")
              + fld("share", "Share of your home used for work, %", "A room used only for work, or a fair share",
@@ -353,7 +354,8 @@ def tools(ui):
         form=f_form,
         script="t/biz-freelancer.js",
         scripts=("t/biz-common.js",),
-        example={"ind": "1200000", "abr": "1500000", "rent": "360000", "share": "20", "net": "24000"},
+        example={"ind": "1200000", "abr": "1500000", "rent": "360000", "share": "20", "net": "24000", "lap": "120000",
+                 "soft": "30000", "trav": "30000"},
         related=["presumptive-tax-for-professionals", "home-office-costs-for-freelancers",
                  "depreciation-and-the-180-day-rule", "one-advance-tax-payment-for-presumptive-tax",
                  "gst-registration-threshold", "export-services-under-lut", "check-ais-and-form-26as",
@@ -373,14 +375,17 @@ def tools(ui):
                 ("Checks GST", "Your fees, foreign ones included, against the registration limit for your state."),
             ])),
             ("A worked example", "<p>Asha is a software developer. In 2026-27 she bills Indian clients ₹12 lakh, who "
-             "cut 10% TDS, and a US client ₹15 lakh. Her expenses are ₹2,04,000.</p>" + ui.table(
+             "cut 10% TDS, and a US client ₹15 lakh. Her costs: ₹72,000 for the 20% of her rent she uses as an office, "
+             "₹24,000 for internet, ₹48,000 of depreciation on a ₹1,20,000 laptop (40%), ₹30,000 of software and "
+             "₹30,000 of travel, ₹2,04,000 in all.</p>" + ui.table(
                 ["Step", "50% scheme", "Actual profit"],
-                [["Fees", "₹27,00,000", "₹27,00,000"], ["Less expenses", "Treated as allowed", "₹2,04,000"],
+                [["Fees", "₹27,00,000", "₹27,00,000"], ["Less costs", "Treated as allowed", "₹2,04,000"],
                  ["Profit", "₹13,50,000", "₹24,96,000"],
-                 ["New regime tax with cess", "₹1,04,000", "₹3,26,352"]]) +
-             "<p>The 50% scheme saves her ₹2,22,352 and needs no books. TDS of ₹1,20,000 covers all of the ₹1,04,000, "
-             "so she is due a ₹16,000 refund. Her ₹27 lakh of fees is over the ₹20 lakh GST limit: exports count, so "
-             "she must register, and can then bill her US client without GST under a Letter of Undertaking.</p>"),
+                 ["New regime tax with cess", "₹85,800", "₹3,41,952"]]) +
+             "<p>The 50% scheme saves her ₹2,56,152 and needs no books. TDS of ₹1,20,000 is more than the ₹85,800 "
+             "of tax, so she gets a ₹34,200 refund and keeps ₹24,10,200 of her ₹27 lakh. Her fees are over the ₹20 "
+             "lakh GST limit: exports count, so she must register, and can then bill her US client without GST under "
+             "a Letter of Undertaking.</p>"),
             ("The rules for freelancers", ui.bullets([
                 "<b>The 50% scheme.</b> Open to residents in a listed profession whose fees are up to ₹75 lakh with no "
                 "more than 5% in cash (₹50 lakh otherwise). It works in both regimes. You can’t also claim expenses.",
@@ -418,8 +423,9 @@ def tools(ui):
                 ("Do foreign clients deduct Indian TDS?", "No. Tax isn’t cut on fees from abroad, so you may owe advance "
                  "tax on them. If tax was withheld abroad, you may get credit for it: see the "
                  f"{tool('foreign-tax-credit-calculator', 'foreign tax credit calculator')}."),
-                ("My fees are just over ₹12 lakh. Do I pay tax?", "On the 50% scheme, ₹24 lakh of fees is ₹12 lakh of "
-                 "profit, which the new regime’s rebate makes tax-free if you have no other income."),
+                ("My fees are ₹24 lakh. Do I pay tax?", "On the 50% scheme, ₹24 lakh of fees is ₹12 lakh of "
+                 "profit, which the new regime’s rebate makes tax-free if you have no other income. A little above "
+                 "that, marginal relief limits the tax to the amount by which your income is over ₹12 lakh."),
                 ("Should I take the 50% scheme if my profit is higher?", "It taxes half your fees whatever you "
                  "actually earn, so with low costs it usually costs less; you may declare more if you choose."),
             ])),
@@ -481,8 +487,9 @@ def tools(ui):
         sections=[
             ("How the rule works", ui.steps([
                 ("Who it covers", "Suppliers registered on Udyam as micro or small enterprises, making goods or "
-                 "giving services. Medium enterprises, traders (even with Udyam registration) and unregistered "
-                 "suppliers are outside it."),
+                 "giving services. Medium enterprises and unregistered suppliers are outside it, and so are traders "
+                 "(wholesale and retail) on the Ministry of MSME’s view that the MSMED Act’s payment rules don’t cover "
+                 "them, even when they hold Udyam registration."),
                 ("The time to pay", "Within the days in your written agreement, never more than 45, or within 15 days "
                  "if there is no written agreement, counted from the day you accepted the goods or services (section 15 "
                  "of the MSMED Act, 2006)."),
@@ -490,7 +497,8 @@ def tools(ui):
                  "within the time."),
                 ("Paid late", "Paid late but by 31 March, the expense is still deductible this year. Unpaid on 31 March "
                  "with the time over, it is deductible only in the year you pay (section 43B(h), now section 37(2)(g) "
-                 "of the 2025 Act). Paying before you file the return doesn’t help, unlike other section 43B items."),
+                 "of the 2025 Act). The test is made on 31 March: a bill whose time hasn’t run out by then is not caught. Paying "
+                 "before you file the return doesn’t help, unlike other section 43B items."),
                 ("Interest", "A late buyer owes the supplier compound interest at three times the RBI bank rate, with "
                  "monthly rests (section 16 of the MSMED Act). That interest is never deductible (section 23)."),
             ])),

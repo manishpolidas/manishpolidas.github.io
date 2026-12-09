@@ -1,0 +1,300 @@
+{
+ "page": "presumptive-tax-calculator/",
+ "fn": "presumptive-tax-calculator",
+ "tol": 1,
+ "cases": [
+  {
+   "name": "Business ₹2.5 crore digital + ₹5 lakh cash: cash is 5/255 = 1.96%, so limit ₹3 crore, eligible. 6% × 2.5cr = 15,00,000 + 8% × 5L = 40,000 = 15,40,000. New regime: 20,000 + 40,000 + 15% × 3.4L (51,000) = 1,11,000 + 4% cess 4,440 = 1,15,440",
+   "in": {
+    "kind": "biz",
+    "dig": 25000000,
+    "cash": 500000
+   },
+   "expect": {
+    "n.deemed": 1540000,
+    "n.limit": 30000000,
+    "n.eligible": 1,
+    "n.taxNew": 115440,
+    "n.tax": 115440
+   }
+  },
+  {
+   "name": "Same business, old regime with no deductions and age blank: 5% × 2.5L (12,500) + 20% × 5L (1,00,000) + 30% × 5.4L (1,62,000) = 2,74,500 + 4% cess 10,980 = 2,85,480",
+   "in": {
+    "kind": "biz",
+    "dig": 25000000,
+    "cash": 500000
+   },
+   "expect": {
+    "n.taxOld": 285480
+   }
+  },
+  {
+   "name": "Business ₹2 crore turnover, 10% cash (₹1.8 cr digital + ₹20 lakh cash): limit is ₹2 crore, exactly met. 6% × 1.8cr = 10,80,000 + 8% × 20L = 1,60,000 = 12,40,000. Tax 66,000 (20,000 + 40,000 + 15% × 40,000), marginal relief caps it at 12,40,000 − 12,00,000 = 40,000, + 4% cess 1,600 = 41,600",
+   "in": {
+    "kind": "biz",
+    "dig": 18000000,
+    "cash": 2000000
+   },
+   "expect": {
+    "n.eligible": 1,
+    "n.limit": 20000000,
+    "n.deemed": 1240000,
+    "n.taxNew": 41600
+   }
+  },
+  {
+   "name": "Business ₹2.1 crore with 14.3% cash: over the ₹2 crore limit that applies when cash is above 5%. Not eligible",
+   "in": {
+    "kind": "biz",
+    "dig": 18000000,
+    "cash": 3000000
+   },
+   "expect": {
+    "n.eligible": 0,
+    "n.limit": 20000000
+   }
+  },
+  {
+   "name": "Business at ₹3 crore with cash exactly 5% (₹2.85 cr + ₹15 lakh): eligible at ₹3 crore. 6% × 2.85cr = 17,10,000 + 8% × 15L = 1,20,000 = 18,30,000",
+   "in": {
+    "kind": "biz",
+    "dig": 28500000,
+    "cash": 1500000
+   },
+   "expect": {
+    "n.eligible": 1,
+    "n.limit": 30000000,
+    "n.deemed": 1830000
+   }
+  },
+  {
+   "name": "Business at ₹3 crore, cash ₹1 more than 5%: share just over 5%, so the limit drops to ₹2 crore and ₹3 crore is over it",
+   "in": {
+    "kind": "biz",
+    "dig": 28499999,
+    "cash": 1500001
+   },
+   "expect": {
+    "n.eligible": 0,
+    "n.limit": 20000000
+   }
+  },
+  {
+   "name": "Profession ₹40 lakh by bank: 50% = ₹20,00,000. New regime: 20,000 + 40,000 + 60,000 + 80,000 = 2,00,000 + 4% cess 8,000 = 2,08,000. Limit ₹75 lakh with no cash",
+   "in": {
+    "kind": "prof",
+    "dig": 4000000,
+    "cash": 0
+   },
+   "expect": {
+    "n.deemed": 2000000,
+    "n.limit": 7500000,
+    "n.taxNew": 208000,
+    "n.eligible": 1
+   }
+  },
+  {
+   "name": "Profession at ₹75 lakh with cash exactly 5% (₹71.25 lakh + ₹3.75 lakh): eligible; 50% = 37,50,000",
+   "in": {
+    "kind": "prof",
+    "dig": 7125000,
+    "cash": 375000
+   },
+   "expect": {
+    "n.eligible": 1,
+    "n.deemed": 3750000,
+    "n.limit": 7500000
+   }
+  },
+  {
+   "name": "Profession ₹55 lakh with 27% in cash: limit is ₹50 lakh, so not eligible",
+   "in": {
+    "kind": "prof",
+    "dig": 4000000,
+    "cash": 1500000
+   },
+   "expect": {
+    "n.eligible": 0,
+    "n.limit": 5000000
+   }
+  },
+  {
+   "name": "Goods vehicles: one heavy 16.2 tonnes for 12 months = ₹1,000 × 16.2 × 12 = 1,94,400; one other for 8 months = ₹7,500 × 8 = 60,000; total 2,54,400, under ₹4 lakh so no tax",
+   "in": {
+    "kind": "veh",
+    "vt_1": "heavy",
+    "wt_1": 16.2,
+    "mo_1": 12,
+    "vt_2": "other",
+    "mo_2": 8
+   },
+   "expect": {
+    "n.deemed": 254400,
+    "n.vehicles": 2,
+    "n.taxNew": 0
+   }
+  },
+  {
+   "name": "Goods vehicle of 10 tonnes picked as heavy: 12,000 kg or less is not heavy, so ₹7,500 × 12 months = 90,000",
+   "in": {
+    "kind": "veh",
+    "vt_1": "heavy",
+    "wt_1": 10,
+    "mo_1": 12
+   },
+   "expect": {
+    "n.deemed": 90000
+   }
+  },
+  {
+   "name": "A part of a month counts as a month: other vehicle owned 3.2 months = 4 months × ₹7,500 = 30,000",
+   "in": {
+    "kind": "veh",
+    "vt_1": "other",
+    "mo_1": 3.2
+   },
+   "expect": {
+    "n.deemed": 30000
+   }
+  },
+  {
+   "name": "Business ₹1 crore digital, ₹8 lakh salary, books show ₹3 lakh. Presumptive 6% = 6,00,000. New regime: salary 8,00,000 − 75,000 = 7,25,000 + 6,00,000 = 13,25,000: 20,000 + 40,000 + 15% × 1.25L (18,750) = 78,750 + 3,150 cess = 81,900. On books: 7,25,000 + 3,00,000 = 10,25,000 is under ₹12 lakh, so nil. Saving 81,900, but income is above ₹4 lakh so an audit is needed",
+   "in": {
+    "kind": "biz",
+    "dig": 10000000,
+    "cash": 0,
+    "sal": 800000,
+    "actual": 300000
+   },
+   "expect": {
+    "n.deemed": 600000,
+    "n.tax": 81900,
+    "n.saving": 81900,
+    "n.audit": 1
+   }
+  },
+  {
+   "name": "Old regime on the same: salary 8L − 50,000 = 7,50,000 + 6,00,000 = 13,50,000: 12,500 + 1,00,000 + 30% × 3.5L (1,05,000) = 2,17,500 + 8,700 cess = 2,26,200",
+   "in": {
+    "kind": "biz",
+    "dig": 10000000,
+    "cash": 0,
+    "sal": 800000,
+    "actual": 300000
+   },
+   "expect": {
+    "n.taxOld": 226200
+   }
+  },
+  {
+   "name": "Books show more than the scheme: ₹1 crore digital, actual ₹20 lakh. Declared profit stays at 6% = 6,00,000 and the hint says so",
+   "in": {
+    "kind": "biz",
+    "dig": 10000000,
+    "cash": 0,
+    "actual": 2000000
+   },
+   "expect": {
+    "n.declared": 600000,
+    "hint": "~Your books show more"
+   }
+  },
+  {
+   "name": "TDS of ₹1,00,000 against tax of 1,15,440: 15,440 left, which is over ₹10,000 so advance tax is due",
+   "in": {
+    "kind": "biz",
+    "dig": 25000000,
+    "cash": 500000,
+    "tds": 100000
+   },
+   "expect": {
+    "n.due": 15440,
+    "n.adv": 15440,
+    "n.refund": 0
+   }
+  },
+  {
+   "name": "TDS of ₹1,10,000: 5,440 left, under ₹10,000 so no advance tax",
+   "in": {
+    "kind": "biz",
+    "dig": 25000000,
+    "cash": 500000,
+    "tds": 110000
+   },
+   "expect": {
+    "n.due": 5440,
+    "n.adv": 0
+   }
+  },
+  {
+   "name": "TDS of ₹2,00,000: refund of 2,00,000 − 1,15,440 = 84,560",
+   "in": {
+    "kind": "biz",
+    "dig": 25000000,
+    "cash": 500000,
+    "tds": 200000
+   },
+   "expect": {
+    "n.refund": 84560,
+    "n.due": 0
+   }
+  },
+  {
+   "name": "Non-resident business: schemes for business are for residents only, so not eligible",
+   "in": {
+    "kind": "biz",
+    "res": "nr",
+    "dig": 5000000,
+    "cash": 0
+   },
+   "expect": {
+    "n.eligible": 0
+   }
+  },
+  {
+   "name": "Small shop under the rebate: ₹30 lakh digital, 6% = 1,80,000, under ₹4 lakh, tax nil",
+   "in": {
+    "kind": "biz",
+    "dig": 3000000,
+    "cash": 0
+   },
+   "expect": {
+    "n.deemed": 180000,
+    "n.tax": 0
+   }
+  },
+  {
+   "name": "Nothing entered: asks for the turnover",
+   "in": {
+    "kind": "biz",
+    "dig": 0,
+    "cash": 0
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "A vehicle row with no entries: asks for a vehicle",
+   "in": {
+    "kind": "veh"
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Heavy vehicle with no weight entered: asks for the weight",
+   "in": {
+    "kind": "veh",
+    "vt_1": "heavy",
+    "mo_1": 12
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~weight"
+   }
+  }
+ ]
+}

@@ -13,6 +13,10 @@ SRC_WAGES = ("Code on Wages, 2019, section 17: time limit for payment of wages, 
              "https://www.indiacode.nic.in/")
 
 
+def kv(ui, rows):
+    return ui.bullets([f"<b>{a}.</b> {b}" for a, b in rows])
+
+
 def taxbox(ui, what):
     """The fields every calculator here uses to put a lump sum on top of your salary for the year."""
     return (ui.fs("Your tax this year",
@@ -99,8 +103,8 @@ def tools(ui):
                 "Gratuity can be cut or withheld if you are dismissed for serious misconduct, or for damage you caused your employer. "
                 "That is a legal question; see a lawyer.",
             ])),
-            ("How it is taxed", ui.table(
-                ["Who you are", "Tax-free part of the gratuity"],
+            ("How it is taxed", kv(ui,
+                
                 [["Government employee", "All of it"],
                  ["Private, covered by the gratuity law", "The least of ₹20 lakh (over your career), 15 ÷ 26 × last monthly basic and DA × years, and what you received"],
                  ["Private, not covered by the law", "The least of ₹20 lakh, half a month’s average basic and DA of the last 10 months × completed years, and what you received"]])
@@ -177,8 +181,8 @@ def tools(ui):
                 ("The four limits", "For others, the tax-free amount is the least of: the cash you receive; ₹25 lakh over your career; 10 months’ average salary; and the cash value of the leave at credit, counted at no more than 30 days for each year of service, less leave already taken or encashed."),
                 ("Tax on the rest", "The part above the limit is added to your salary for the year and taxed at your slab rates."),
             ])),
-            ("Rules at a glance", ui.table(
-                ["Rule", "Figure"],
+            ("Rules at a glance", kv(ui,
+                
                 [["Career limit for non-government staff", "₹25 lakh (raised from ₹3 lakh for leave encashed on or after 1 April 2023)"],
                  ["Average salary period", "The 10 months before you retire or resign"],
                  ["Leave earned, at most", "30 days for each year of service with that employer, less leave already taken or encashed"],
@@ -291,8 +295,8 @@ def tools(ui):
                 "Tax deducted: your total TDS for the year matches the tax on your salary; claim any refund when you file your return.",
                 "Employer PF for the month is paid; your UAN shows the exit date. File your PF claim and transfer separately.",
             ])),
-            ("How the tax is worked out", ui.table(
-                ["Item", "Tax treatment"],
+            ("How the tax is worked out", kv(ui,
+                
                 [["Salary for last month, bonus, notice pay", "Taxed as salary"],
                  ["Leave encashment", "Taxed, except the exempt part on retirement or resignation (see the leave encashment calculator)"],
                  ["Gratuity", "Tax-free up to the limits in the gratuity calculator"],

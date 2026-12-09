@@ -1,0 +1,140 @@
+{
+ "page": "e-invoice-e-way-bill-checker/",
+ "fn": "e-invoice-e-way-bill-checker",
+ "tol": 1,
+ "cases": [
+  {
+   "name": "₹6 crore turnover, B2B: e-invoice yes, under ₹10 crore so no 30-day limit; ₹75,000 over 450 km: bill needed, 450/200 = 2.25, so 3 days",
+   "in": {
+    "aato": 60000000,
+    "cat": "none",
+    "sup": "b2b",
+    "val": 75000,
+    "mv": "inter",
+    "dist": 450
+   },
+   "expect": {
+    "n.einvoice": 1,
+    "n.thirty": 0,
+    "n.ewb": 1,
+    "n.days": 3
+   }
+  },
+  {
+   "name": "Over-dimensional cargo, 450 km at 20 km a day: 22.5, so 23 days",
+   "in": {
+    "val": 75000,
+    "dist": 450,
+    "odc": true
+   },
+   "expect": {
+    "n.days": 23
+   }
+  },
+  {
+   "name": "Exactly ₹5 crore is not above the limit: no e-invoice",
+   "in": {
+    "aato": 50000000,
+    "cat": "none",
+    "sup": "b2b"
+   },
+   "expect": {
+    "n.einvoice": 0
+   }
+  },
+  {
+   "name": "₹12 crore B2B: e-invoice with the 30-day limit",
+   "in": {
+    "aato": 120000000,
+    "cat": "none",
+    "sup": "b2b"
+   },
+   "expect": {
+    "n.einvoice": 1,
+    "n.thirty": 1
+   }
+  },
+  {
+   "name": "A bank above ₹5 crore is exempt",
+   "in": {
+    "aato": 120000000,
+    "cat": "bank",
+    "sup": "b2b"
+   },
+   "expect": {
+    "n.einvoice": 0
+   }
+  },
+  {
+   "name": "B2C sales above ₹5 crore need no e-invoice",
+   "in": {
+    "aato": 120000000,
+    "cat": "none",
+    "sup": "b2c"
+   },
+   "expect": {
+    "n.einvoice": 0
+   }
+  },
+  {
+   "name": "Export above ₹5 crore needs an e-invoice",
+   "in": {
+    "aato": 120000000,
+    "cat": "none",
+    "sup": "exp"
+   },
+   "expect": {
+    "n.einvoice": 1
+   }
+  },
+  {
+   "name": "₹50,000 exactly: no e-way bill (must be above)",
+   "in": {
+    "val": 50000,
+    "dist": 100
+   },
+   "expect": {
+    "n.ewb": 0
+   }
+  },
+  {
+   "name": "₹50,001: e-way bill",
+   "in": {
+    "val": 50001,
+    "dist": 100
+   },
+   "expect": {
+    "n.ewb": 1,
+    "n.days": 1
+   }
+  },
+  {
+   "name": "200 km is 1 day, 201 km is 2 days",
+   "in": {
+    "val": 100000,
+    "dist": 201
+   },
+   "expect": {
+    "n.days": 2
+   }
+  },
+  {
+   "name": "Exempt goods at ₹5 lakh: no bill",
+   "in": {
+    "val": 500000,
+    "dist": 100,
+    "exg": true
+   },
+   "expect": {
+    "n.ewb": 0
+   }
+  },
+  {
+   "name": "Nothing entered: empty",
+   "in": {},
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

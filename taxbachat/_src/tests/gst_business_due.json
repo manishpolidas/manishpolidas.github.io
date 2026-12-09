@@ -1,0 +1,143 @@
+{
+ "page": "gst-due-dates/",
+ "fn": "gst-due-dates",
+ "tol": 1,
+ "cases": [
+  {
+   "name": "Monthly filer on 9 Dec 2026: 12 GSTR-1 + 12 GSTR-3B + GSTR-9 = 25 dates; next is GSTR-1 for November on 11 Dec, 2 days away",
+   "in": {
+    "kind": "reg",
+    "asof": "2026-12-09"
+   },
+   "expect": {
+    "n.count": 25,
+    "n.next": "2026-12-11",
+    "n.left": 2
+   }
+  },
+  {
+   "name": "Above ₹5 crore adds GSTR-9C: 26 dates",
+   "in": {
+    "kind": "reg",
+    "size": "big",
+    "asof": "2026-12-09"
+   },
+   "expect": {
+    "n.count": 26
+   }
+  },
+  {
+   "name": "QRMP in Maharashtra (group 1): 4 quarterly GSTR-1 + 4 GSTR-3B + 8 IFF + 8 PMT-06 + GSTR-9 = 25; next IFF on 13 Dec",
+   "in": {
+    "kind": "qrmp",
+    "state": "MH",
+    "asof": "2026-12-09"
+   },
+   "expect": {
+    "n.count": 25,
+    "n.group": 1,
+    "n.next": "2026-12-13"
+   }
+  },
+  {
+   "name": "QRMP in Maharashtra on 15 Jan 2027: next is quarterly GSTR-3B on the 22nd",
+   "in": {
+    "kind": "qrmp",
+    "state": "MH",
+    "asof": "2027-01-15"
+   },
+   "expect": {
+    "n.next": "2027-01-22"
+   }
+  },
+  {
+   "name": "QRMP in Delhi (group 2) on 15 Jan 2027: quarterly GSTR-3B on the 24th",
+   "in": {
+    "kind": "qrmp",
+    "state": "DL",
+    "asof": "2027-01-15"
+   },
+   "expect": {
+    "n.next": "2027-01-24",
+    "n.group": 2
+   }
+  },
+  {
+   "name": "QRMP without a state: asks for the state",
+   "in": {
+    "kind": "qrmp",
+    "state": ""
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "QRMP above ₹5 crore is not allowed: empty",
+   "in": {
+    "kind": "qrmp",
+    "state": "MH",
+    "size": "big"
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Composition on 1 Mar 2027: 4 CMP-08 + 2 GSTR-4 = 6; next CMP-08 on 18 Apr 2027",
+   "in": {
+    "kind": "comp",
+    "asof": "2027-03-01"
+   },
+   "expect": {
+    "n.count": 6,
+    "n.next": "2027-04-18"
+   }
+  },
+  {
+   "name": "GSTR-7 deductor on 9 Dec 2026: 12 dates; next on the 10th, 1 day away",
+   "in": {
+    "kind": "tds",
+    "asof": "2026-12-09"
+   },
+   "expect": {
+    "n.count": 12,
+    "n.next": "2026-12-10",
+    "n.left": 1
+   }
+  },
+  {
+   "name": "Job work, up to ₹5 crore: 25 + 2 half-yearly ITC-04 = 27",
+   "in": {
+    "kind": "reg",
+    "jw": true,
+    "asof": "2026-12-09"
+   },
+   "expect": {
+    "n.count": 27
+   }
+  },
+  {
+   "name": "Job work above ₹5 crore: 24 + GSTR-9 + GSTR-9C + 4 quarterly ITC-04 = 30",
+   "in": {
+    "kind": "reg",
+    "size": "big",
+    "jw": true,
+    "asof": "2026-12-09"
+   },
+   "expect": {
+    "n.count": 30
+   }
+  },
+  {
+   "name": "After 20 Apr 2027 nothing is left in the calendar for a regular filer (GSTR-9 passed)",
+   "in": {
+    "kind": "reg",
+    "asof": "2027-05-01"
+   },
+   "expect": {
+    "n.left": -1
+   }
+  }
+ ]
+}

@@ -10,7 +10,6 @@ NEW_ACT = ("Income Tax Department e-filing portal: objective and scope of the In
            "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/objective-and-scope-new-act")
 CIRC_7 = ("CBDT Circular No. 07/2026, 28 September 2026: due date for audit cases for 2025-26 moved to "
           "21 November 2026", "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-09/Circular-7-2026.pdf")
-ITD_ACT = ("Income-tax Act, 2025 on the Income Tax Department’s site", "https://www.incometaxindia.gov.in/income-tax-act-2025")
 
 
 def _itax(ui):
@@ -201,10 +200,246 @@ def _itax(ui):
                 + ui.tool("home-loan-tax-calculator", "home loan tax calculator"),
             ])),
         ],
-        sources=[EFILE_FAQ, NEW_ACT, ITD_ACT],
+        sources=[EFILE_FAQ, NEW_ACT],
+        verified=VERIFIED,
+    )
+
+
+def _you(ui, small=""):
+    return (ui.fld("age", "Your age on 31 March", small or "Residents 60 or older with no business income pay no advance "
+                   "tax", "40", p="age")
+            + ui.seg("res", "Where you live for tax", [("res", "Resident"), ("nr", "Non-resident")], p="res")
+            + ui.seg("bt", "Income from a business or profession", [("no", "No"), ("yes", "Yes"),
+                     ("pres", "Presumptive")], "Presumptive: 44AD or 44ADA (now section 58), paid in one go by 15 March"))
+
+
+INSTALMENTS = [["15 June", "15%", "12%", "3 months"], ["15 September", "45%", "36%", "3 months"],
+               ["15 December", "75%", "75%", "3 months"], ["15 March", "100%", "100%", "1 month"]]
+
+
+def _advance(ui):
+    fld, seg = ui.fld, ui.seg
+    form = (
+        ui.fs("Your tax for the year",
+              seg("how", "Your tax", [("tax", "I know it"), ("inc", "Work it out from my income")])
+              + '<div id="itax-tq">'
+              + fld("tax", "Your tax for the year", "With surcharge and 4% cess, before TDS. The income tax calculator "
+                    "works it out.", "2,50,000")
+              + '</div><div id="itax-iq" hidden>'
+              + seg("regime", "Regime", [("new", "New"), ("old", "Old")], p="regime")
+              + fld("salary", "Gross salary", "For the year", p="salary")
+              + fld("biz", "Profit from business or profession", "After expenses, or your presumptive profit")
+              + fld("other", "Interest, rent and other income", "Rent after its 30% deduction")
+              + fld("div", "Dividends")
+              + fld("stcg111a", "Short-term gains on shares and equity funds", "20%")
+              + fld("ltcg112a", "Long-term gains on shares and equity funds", "12.5% over ₹1.25 lakh")
+              + fld("ltcg112", "Other long-term gains", "12.5%")
+              + fld("vda", "Crypto gains and winnings", "30%")
+              + fld("ded", "Deductions", "Old regime: 80C, 80D, home-loan interest and the rest. Either regime: your "
+                    "employer’s NPS.")
+              + "</div>")
+        + ui.fs("You", _you(ui))
+        + ui.fs("TDS and TCS",
+                fld("tds", "TDS and TCS for the whole year", "What your employer, bank and others deduct or collect. "
+                    "It comes off before advance tax."))
+        + ui.fs("Advance tax you’ve paid",
+                fld("p1", "By 15 June 2026") + fld("p2", "16 June to 15 September 2026")
+                + fld("p3", "16 September to 15 December 2026") + fld("p4", "16 December 2026 to 15 March 2027")
+                + fld("p5", "16 to 31 March 2027"),
+                "Put each payment in the window you made it in. Leave the rest blank.")
+    )
+    sched = ui.table(["Pay by", "Share of the year’s advance tax, in all", "No interest if you’ve paid at least",
+                      "Interest on a shortfall"], INSTALMENTS)
+    return dict(
+        slug="advance-tax-calculator",
+        group="tax",
+        also=["business", "invest"],
+        order=10,
+        name="Advance tax calculator",
+        blurb="What to pay by 15 June, September, December and March, what you’re short and the interest it costs.",
+        keywords=["advance tax", "234c", "234b", "instalment", "15 december", "15 march", "self assessment",
+                  "freelancer", "capital gains", "due date", "425", "408"],
+        h1="Advance tax calculator",
+        lede="Enter your tax for the year, or your income, and what you’ve paid so far. See what’s due by the next "
+             "date, what you were short at the dates gone by and the interest that costs, and put the dates in your "
+             "calendar. For tax year 2026-27.",
+        form=form,
+        scripts=["t/itax-lib.js"],
+        script="t/itax-advance.js",
+        example={"tax": "250000", "tds": "100000", "p1": "22500"},
+        assume="Assumes your estimate of the year’s tax is right; if your income changes, work it out again and adjust "
+               "the next instalment.",
+        css=".itax-cal{margin:16px 0 0}.itax-cal small{display:block;margin-top:6px;font-size:13px;color:var(--muted)}",
+        related=["advance-tax", "advance-tax-by-15-march", "no-advance-tax-for-seniors",
+                 "one-advance-tax-payment-for-presumptive-tax", "pay-self-assessment-tax-before-filing",
+                 "presumptive-tax-for-professionals"],
+        sections=[
+            ("How it works", ui.steps([
+                ("Work out the year’s tax", "From all your income: salary, business, interest, rent and capital "
+                 "gains. Then take off the TDS and TCS you expect for the whole year."),
+                ("Check you need to pay", "Advance tax is due only if what’s left is ₹10,000 or more. Residents aged "
+                 "60 or more with no business or professional income don’t pay it at all."),
+                ("Pay in instalments", "15% of it by 15 June, 45% by 15 September, 75% by 15 December and all of it "
+                 "by 15 March, each counting what you’ve paid before."),
+                ("See what a shortfall costs", "Interest of 1% a month for three months on what you were short at each "
+                 "of the first three dates, and for one month at 15 March."),
+            ])),
+            ("The rules for 2026-27", sched + ui.bullets([
+                "<b>Who pays.</b> Anyone whose tax for the year, less TDS and TCS, is ₹10,000 or more: section 208 of "
+                "the 1961 Act, now section 404 of the Income-tax Act, 2025. The e-filing portal says the threshold "
+                "hasn’t changed.",
+                "<b>The dates.</b> 15 June 2026, 15 September 2026, 15 December 2026 and 15 March 2027, under section "
+                "211, now 408.",
+                "<b>Presumptive income.</b> With income under 44AD or 44ADA (now section 58), all of it is due in one "
+                "go by 15 March 2027 (section 408(2)).",
+                "<b>Seniors.</b> A resident aged 60 or more at any time in the year, with no business or professional "
+                "income, pays no advance tax.",
+                "<b>Late in March.</b> Tax paid by 31 March still counts as advance tax for the 90% test, though 1% "
+                "interest for the March instalment still applies.",
+                "<b>Gains and windfalls.</b> Tax on capital gains, dividends, lottery or online-game winnings, or new "
+                "business income, can go in the instalments after it arises, with no interest for the earlier dates.",
+                "<b>Interest.</b> Short instalments cost interest under 234C (now 425). Under 90% paid by 31 March, "
+                "234B (now 424) adds 1% a month from 1 April until you pay. Work out both with the "
+                + ui.tool("interest-234-calculator", "interest calculator") + ".",
+            ])),
+            ("A worked example", ui.steps([
+                ("The year’s tax", "Meera’s tax for 2026-27 comes to ₹2,50,000. Her employer will deduct ₹1,00,000 as "
+                 "TDS on salary; the rest is tax on rent and capital gains. So ₹1,50,000 is due as advance tax."),
+                ("The instalments", "₹22,500 by 15 June (15%), ₹67,500 by 15 September, ₹1,12,500 by 15 December and "
+                 "₹1,50,000 by 15 March, in all."),
+                ("What she paid", "₹22,500 in June, and nothing since. At 15 September she had paid 15%, under the 36% "
+                 "that avoids interest, so she was ₹45,000 short: ₹45,000 × 1% × 3 = ₹1,350 of interest."),
+                ("What’s next", "To reach 75% by 15 December she pays ₹90,000, then ₹37,500 by 15 March."),
+            ])),
+            ("Questions", ui.faq([
+                ("My employer deducts TDS. Do I still need to pay advance tax?", "Only if your tax for the year, less "
+                 "all TDS and TCS, is ₹10,000 or more: usually because of interest, rent, capital gains or freelance "
+                 "income your employer doesn’t know about. You can also ask your employer to deduct more instead."),
+                ("Do I pay advance tax on capital gains?", "Yes. Pay the tax on a gain in the next instalment after you "
+                 "make it; if it comes after 15 March, by 31 March."),
+                ("What if my income changes during the year?", "Work out the year’s tax again and pay the new share by "
+                 "the next date. Interest for earlier dates is worked out on the tax you finally owe, so paying a "
+                 "little extra early is the safe side."),
+                ("I missed a date. What now?", "Pay as soon as you can. The interest for a missed instalment is fixed "
+                 "at three months whatever day you pay, so catch up by the next date to keep the next one from adding "
+                 "more."),
+                ("How do I pay?", "Through e-Pay Tax on the e-filing portal, choosing advance tax and tax year 2026-27. "
+                 "Keep the challan: you enter it in your return."),
+            ])),
+        ],
+        sources=[EFILE_FAQ, NEW_ACT],
+        verified=VERIFIED,
+    )
+
+
+def _interest(ui):
+    fld, seg, sel, date = ui.fld, ui.seg, ui.sel, ui.date
+    later = lambda i, w: fld(f"g{i}", f"Tax on those that came {w}")
+    form = (
+        ui.fs("Your tax",
+              sel("year", "Tax year", [("2026-27", "2026-27, filed in 2027"), ("2025-26", "2025-26, filed in 2026")],
+                  pick="2026-27")
+              + fld("tax", "Tax on your income for the year", "After the rebate, with surcharge and 4% cess: the total "
+                    "tax in your return, or from the income tax calculator", "1,50,000")
+              + fld("tds", "TDS, TCS and tax relief", "All the TDS and TCS in Form 26AS or the AIS, and any relief for "
+                    "salary arrears or foreign tax"))
+        + ui.fs("Advance tax you paid",
+                fld("p1", "By 15 June") + fld("p2", "16 June to 15 September") + fld("p3", "16 September to 15 December")
+                + fld("p4", "16 December to 15 March") + fld("p5", "16 to 31 March"),
+                "Put each payment in the window you made it in. Leave the rest blank.")
+        + ui.fs("Self-assessment tax and your return",
+                fld("sat", "Self-assessment tax you paid", "The tax part only, not interest or fee")
+                + date("satd", "Date you paid it", "Blank: the day you file")
+                + date("due", "Due date of your return", "Blank: 31 July after the year. 31 August from 2026-27 with "
+                       "business income and no audit; 31 October with an audit (21 November 2026 for 2025-26).")
+                + date("filed", "Date you filed, or will file", "Blank: on the due date"))
+        + ui.opt("You", _you(ui, "Residents 60 or older with no business income owe no 234B or 234C"),
+                 "Optional: seniors and presumptive income")
+        + ui.opt("Gains, dividends or winnings later in the year",
+                 later(2, "16 June to 15 September") + later(3, "16 September to 15 December")
+                 + later(4, "16 December to 15 March") + later(5, "16 to 31 March"),
+                 "Optional. No 234C on tax on capital gains, dividends, lottery or online-game winnings, or new "
+                 "business income, for the instalments before it came, if you paid it in a later one or by 31 March.")
+    )
+    kinds = ui.table(
+        ["Section", "When it applies", "On what", "For how long"],
+        [["234A, now 423", "You file after the due date", "Tax still unpaid on the due date",
+          "From the day after the due date to the day you file"],
+         ["234B, now 424", "Advance tax paid by 31 March is under 90% of the tax after TDS and TCS",
+          "The tax after TDS, TCS and advance tax", "From 1 April to the day you pay it"],
+         ["234C, now 425", "Paid less than 12%, 36%, 75% or 100% of the tax after TDS and TCS by 15 June, "
+          "September, December or March", "The shortfall against 15%, 45%, 75% or 100%",
+          "Three months for each of the first three dates, one for March"]])
+    return dict(
+        slug="interest-234-calculator",
+        group="tax",
+        also=["filing"],
+        order=15,
+        name="Interest calculator: 234A, 234B and 234C",
+        blurb="The interest for filing late, paying under 90% as advance tax and short instalments, from your dates.",
+        keywords=["234a", "234b", "234c", "423", "424", "425", "interest", "late return", "belated return",
+                  "advance tax", "self assessment tax", "penalty"],
+        h1="Interest on late tax: 234A, 234B and 234C",
+        lede="Enter your tax, what you paid and when, and the day you filed. See the interest for filing late, for "
+             "paying less than 90% as advance tax, and for each short instalment, worked out month by month.",
+        form=form,
+        scripts=["t/itax-lib.js"],
+        script="t/itax-234.js",
+        example={"tax": "200000", "tds": "50000", "filed": "2027-10-15"},
+        assume="Assumes one self-assessment payment and that the tax you enter is the tax on the income in your return.",
+        related=["pay-self-assessment-tax-before-filing", "advance-tax", "advance-tax-by-15-march",
+                 "belated-return-2025-26", "no-advance-tax-for-seniors", "one-advance-tax-payment-for-presumptive-tax"],
+        sections=[
+            ("The three kinds of interest", kinds + "<p>Each is simple interest at 1% a month. They add up: a late "
+             "return with too little advance tax pays 234A and 234B for the same months. For tax year 2026-27 they are "
+             "sections 423, 424 and 425 of the Income-tax Act, 2025; for 2025-26, sections 234A, 234B and 234C of the "
+             "1961 Act.</p>"),
+            ("Counting months and rounding", ui.bullets([
+                "<b>Part of a month is a whole month.</b> Due 31 July and filed on 1 August is one month; filed on 1 "
+                "September, two.",
+                "<b>234B starts on 1 April.</b> Paid on 31 July, that’s four months; on 1 August, five.",
+                "<b>Amounts are rounded down to ₹100</b> before the 1% is worked out, so ₹22,599 counts as ₹22,500.",
+                "<b>The 12% and 36% rule.</b> If you paid at least 12% by 15 June, or 36% by 15 September, there’s no "
+                "interest for that date. Below it, interest is on the full gap to 15% or 45%.",
+                "<b>Tax paid by the due date</b> stops 234A, even if you file late. 234B stops on the day you pay.",
+            ])),
+            ("A worked example", ui.steps([
+                ("The tax", "Arjun’s tax for 2026-27 is ₹1,00,000, with no TDS and no advance tax. He pays ₹60,000 on "
+                 "31 July 2027, the due date, and files on 31 December 2027 with the rest."),
+                ("234C", "₹15,000 × 3% + ₹45,000 × 3% + ₹75,000 × 3% + ₹1,00,000 × 1% = ₹450 + ₹1,350 + ₹2,250 + "
+                 "₹1,000 = ₹5,050."),
+                ("234B", "₹1,00,000 × 1% × 4 months (April to July) = ₹4,000, then ₹40,000 × 1% × 5 months (August to "
+                 "December) = ₹2,000: ₹6,000."),
+                ("234A", "₹40,000 was unpaid on 31 July: × 1% × 5 months = ₹2,000."),
+                ("In all", "₹13,050 of interest, plus the late fee under 234F."),
+            ])),
+            ("How to cut the interest", ui.bullets([
+                "Pay what’s left as soon as you know it: 234B grows every month until you do.",
+                "Pay in full by the due date even if you can’t file yet: that stops 234A.",
+                "Catch up a missed instalment by the next date, so the next one isn’t short too.",
+                "Check the TDS and TCS in Form 26AS and the AIS: credit you’ve missed lowers all three.",
+                "Seniors without business income owe no 234B or 234C: tell the department your age in the return.",
+            ])),
+            ("Questions", ui.faq([
+                ("Is this a penalty?", "No. It’s interest for having the government’s money late, at 1% a month. "
+                 f"The late fee under 234F is separate: see the "
+                 f"{ui.tool('late-filing-fee-calculator', 'late filing fee calculator')}."),
+                ("I’m salaried. Can this apply to me?", "Yes, if tax beyond your TDS, on interest, rent or gains, came "
+                 "to ₹10,000 or more and you didn’t pay advance tax. The "
+                 f"{ui.tool('advance-tax-calculator', 'advance tax calculator')} plans this year’s."),
+                ("How do I pay the interest?", "With your self-assessment tax, through e-Pay Tax on the e-filing "
+                 "portal. The challan has separate boxes for tax, interest and fee."),
+                ("The department’s figure is different. Why?", "It works interest to the date it processes your "
+                 "return if tax is still unpaid, and it applies each payment to fee and interest first. A small "
+                 "difference is normal; a big one is worth a rectification request."),
+                ("When should I see a chartered accountant?", "For an updated return, a reassessment, income from a "
+                 "partnership firm, or several payments on different dates you want worked exactly."),
+            ])),
+        ],
+        sources=[EFILE_FAQ, CIRC_7, NEW_ACT],
         verified=VERIFIED,
     )
 
 
 def tools(ui):
-    return [_itax(ui)]
+    return [_itax(ui), _advance(ui), _interest(ui)]

@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 56,
+ "count": 60,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -1114,6 +1114,32 @@
    "empty": "Enter your joining date and last day to see your gratuity."
   },
   {
+   "slug": "refund-estimator",
+   "name": "Income tax refund estimator",
+   "group": "filing",
+   "blurb": "Your tax against the TDS, TCS and advance tax already paid: the refund or the tax due, the interest on a refund and why refunds get held up.",
+   "url": "https://manishpolidas.github.io/taxbachat/refund-estimator/",
+   "keywords": [
+    "refund",
+    "tds refund",
+    "refund status",
+    "refund interest",
+    "244a",
+    "437",
+    "refund delay",
+    "refund not received",
+    "excess tds"
+   ],
+   "example": {
+    "yr": "2025-26",
+    "tax": "85000",
+    "tds": "110000",
+    "filed": "on",
+    "rdate": "2026-10-01"
+   },
+   "empty": "Enter your tax and what has been paid to see the refund."
+  },
+  {
    "slug": "msme-payment-tracker",
    "name": "MSME payment tracker (43B(h))",
    "group": "business",
@@ -1265,6 +1291,33 @@
     "rg_1": "new"
    },
    "empty": "Enter your salary and the arrears for each earlier year."
+  },
+  {
+   "slug": "late-filing-fee-calculator",
+   "name": "Late filing fee and interest calculator",
+   "group": "filing",
+   "blurb": "Filed after the due date? The late fee, the 1% a month interest, the last date for a belated return, and what else a late return loses.",
+   "url": "https://manishpolidas.github.io/taxbachat/late-filing-fee-calculator/",
+   "keywords": [
+    "late fee",
+    "234f",
+    "428",
+    "belated return",
+    "late filing",
+    "missed deadline",
+    "234a",
+    "423",
+    "last date",
+    "itr late"
+   ],
+   "example": {
+    "yr": "2025-26",
+    "kind": "sal",
+    "inc": "1200000",
+    "unpaid": "40000",
+    "fdate": "2026-12-20"
+   },
+   "empty": "Enter your total income to see the cost of filing late."
   },
   {
    "slug": "repatriation-calculator",
@@ -1450,6 +1503,35 @@
    "empty": "Enter your numbers to see the result."
   },
   {
+   "slug": "updated-return-calculator",
+   "name": "Updated return (ITR-U) calculator",
+   "group": "filing",
+   "blurb": "Left income out of an old return? The extra tax of 25% to 70% on top of tax and interest, set against the penalty if the department finds it.",
+   "url": "https://manishpolidas.github.io/taxbachat/updated-return-calculator/",
+   "keywords": [
+    "itr-u",
+    "updated return",
+    "263(6)",
+    "139(8a)",
+    "267",
+    "140b",
+    "income left out",
+    "25%",
+    "70%",
+    "undisclosed income",
+    "ais mismatch",
+    "four years"
+   ],
+   "example": {
+    "yr": "2023-24",
+    "regime": "new",
+    "base": "1500000",
+    "extra": "200000",
+    "when": "2026-12-09"
+   },
+   "empty": "Enter the income you left out to see the cost."
+  },
+  {
    "slug": "kvp-calculator",
    "name": "Kisan Vikas Patra (KVP) calculator",
    "group": "schemes",
@@ -1467,6 +1549,36 @@
     "amt": "100000"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "revised-return-checker",
+   "name": "Revised return checker",
+   "group": "filing",
+   "blurb": "Found a mistake in a filed return? See whether to revise it, file an updated return, ask for rectification or reply to a notice, with the deadline for your year.",
+   "url": "https://manishpolidas.github.io/taxbachat/revised-return-checker/",
+   "keywords": [
+    "revised return",
+    "139(5)",
+    "263(5)",
+    "rectification",
+    "154",
+    "287",
+    "mistake in itr",
+    "wrong itr",
+    "missed deduction",
+    "intimation",
+    "defective return",
+    "139(9)",
+    "itr correction"
+   ],
+   "example": {
+    "yr": "2025-26",
+    "status": "filed",
+    "fix": "less",
+    "sit": "none",
+    "when": "2026-12-09"
+   },
+   "empty": "Choose your tax year and what happened."
   },
   {
    "slug": "intraday-tax-calculator",

@@ -1,0 +1,31 @@
+{
+  "page": "company-car-perquisite-calculator/",
+  "fn": "company-car-perquisite-calculator",
+  "cases": [
+    {"name": "Defaults: employer's car up to 1.6 litres, both uses, employer pays: 5,000 × 12 = 60,000",
+     "in": {}, "expect": {"n.value": 60000, "n.month": 5000}},
+    {"name": "Example with a driver: (5,000 + 3,000) × 12 = 96,000; at 30L new 4,75,800 → 5,05,752, tax 29,952; as salary 36L → 6,63,000, tax 1,87,200; saved 1,57,248",
+     "in": {"own": "emp", "use": "both", "cc": "small", "drv": true, "salary": 3000000, "k": 600000},
+     "expect": {"n.value": 96000, "n.cost": 29952, "n.cash": 187200, "n.gain": 157248, "verdict": "~₹96,000"}},
+    {"name": "Bigger engine, you pay private running: 3,000 × 12 = 36,000",
+     "in": {"cc": "big", "run": "ee"}, "expect": {"n.value": 36000}},
+    {"name": "Electric car counts as up to 1.6 litres; you pay private running, with a driver: (2,000 + 3,000) × 12 = 60,000",
+     "in": {"cc": "small", "run": "ee", "drv": true}, "expect": {"n.value": 60000}},
+    {"name": "Bigger engine for 6 months, employer pays: 7,000 × 6 = 42,000",
+     "in": {"cc": "big", "months": 6}, "expect": {"n.value": 42000}},
+    {"name": "Work only: no value", "in": {"use": "off"}, "expect": {"n.value": 0, "verdict": "~isn’t taxed"}},
+    {"name": "Private only: 4,20,000 running with driver + 10% of 10,00,000 = 1,00,000 − 60,000 paid back = 4,60,000",
+     "in": {"use": "priv", "runc": 420000, "cost": 1000000, "rec": 60000}, "expect": {"n.value": 460000}},
+    {"name": "Your own car, both uses, with a log: 2,40,000 − 5,000 × 12 = 1,80,000",
+     "in": {"own": "me", "reimb": 240000, "log": true}, "expect": {"n.value": 180000}},
+    {"name": "Your own car with a driver: 2,40,000 − 8,000 × 12 = 1,44,000",
+     "in": {"own": "me", "reimb": 240000, "log": true, "drv": true}, "expect": {"n.value": 144000}},
+    {"name": "Your own car with no trip log: all 2,40,000 taxed",
+     "in": {"own": "me", "reimb": 240000, "log": false}, "expect": {"n.value": 240000}},
+    {"name": "Monetary salary of 3,60,000, under 4,00,000: not a perk",
+     "in": {"salary": 360000}, "expect": {"n.value": 0, "sub": "~₹4 lakh or less"}},
+    {"name": "Old regime at 10L: 9,50,000 → 1,06,600; with 60,000 more 10,10,000 → 1,15,500 + cess = 1,20,120; cost 13,520",
+     "in": {"salary": 1000000, "regime": "old"}, "expect": {"n.cost": 13520}},
+    {"name": "13 months is refused", "in": {"months": 13}, "expect": {"empty": true, "emptySub": "~1 to 12"}}
+  ]
+}

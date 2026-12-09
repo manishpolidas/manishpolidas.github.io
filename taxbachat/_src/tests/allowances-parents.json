@@ -1,0 +1,26 @@
+{
+  "page": "rent-to-parents-calculator/",
+  "fn": "rent-to-parents-calculator",
+  "cases": [
+    {"name": "Nothing typed: no result yet", "in": {}, "expect": {"empty": true}},
+    {"name": "Example: HRA least of 6,00,000, 6,00,000 − 1,20,000 = 4,80,000, 6,00,000 → 4,80,000. You: new 29,25,000 → 4,57,500 + cess = 4,75,800; old with HRA 20,45,000 → 4,26,000 + cess = 4,43,040; save 32,760. Parent at 65: 3,25,000 + 6,00,000 × 70% = 7,45,000, nil in the new regime. Family keeps 32,760",
+     "in": {"basic": 1200000, "hra": 600000, "salary": 3000000, "city": "metro", "rent": 600000, "ded": 425000, "page": "60", "ppen": 300000, "pint": 100000},
+     "expect": {"n.ex": 480000, "n.myNo": 475800, "n.myW": 443040, "n.save": 32760, "n.hp": 420000, "n.extra": 0, "n.fam": 32760, "verdict": "~₹32,760", "hint": "~pays no tax"}},
+    {"name": "Property tax 20,000: 6,00,000 − 20,000 = 5,80,000, less 30% = 4,06,000 added to the parent's income",
+     "in": {"basic": 1200000, "hra": 600000, "salary": 3000000, "rent": 600000, "ptax": 20000, "ded": 425000, "page": "60", "ppen": 300000, "pint": 100000},
+     "expect": {"n.av": 580000, "n.hp": 406000}},
+    {"name": "Costs the family: rent 3,00,000 gives HRA 1,80,000 but old with it 23,45,000 → 5,36,640 > new 4,75,800, so you save 0; parent with 12L pension + 2L interest goes 13,25,000 → 81,900 to 15,35,000 → 1,14,660, so −32,760",
+     "in": {"basic": 1200000, "hra": 600000, "salary": 3000000, "rent": 300000, "ded": 425000, "page": "60", "ppen": 1200000, "pint": 200000},
+     "expect": {"n.ex": 180000, "n.save": 0, "n.pNo": 81900, "n.pW": 114660, "n.extra": 32760, "n.fam": -32760, "verdict": "~costs your family", "hint": "~new regime still wins"}},
+    {"name": "Rent 1,00,000 under 10% of 12,00,000: no exemption, nothing saved",
+     "in": {"basic": 1200000, "hra": 600000, "salary": 3000000, "rent": 100000, "page": "60", "ppen": 300000, "pint": 100000},
+     "expect": {"n.ex": 0, "n.save": 0, "n.fam": 0, "hint": "~No HRA exemption"}},
+    {"name": "Rent of 60,000 a month is over 50,000 a month: the TDS note shows",
+     "in": {"basic": 1200000, "hra": 600000, "salary": 3000000, "rent": 720000, "ded": 425000, "page": "60", "ppen": 300000, "pint": 100000},
+     "expect": {"notes": "~TDS"}},
+    {"name": "Without your gross salary there's no tax to compare",
+     "in": {"basic": 1200000, "hra": 600000, "rent": 600000}, "expect": {"empty": true, "emptySub": "~gross salary"}},
+    {"name": "Without HRA the calculator points to 80GG",
+     "in": {"basic": 1200000, "salary": 3000000, "rent": 600000}, "expect": {"empty": true, "emptySub": "~80GG"}}
+  ]
+}

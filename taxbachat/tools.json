@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 39,
+ "count": 42,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -94,6 +94,34 @@
     "tds": "140000"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "which-itr-form",
+   "name": "Which ITR form should I file?",
+   "group": "filing",
+   "blurb": "Answer a few questions to find whether you need ITR-1, 2, 3 or 4, with the reasons and the due date.",
+   "url": "https://manishpolidas.github.io/taxbachat/which-itr-form/",
+   "keywords": [
+    "itr-1",
+    "itr-2",
+    "itr-3",
+    "itr-4",
+    "sahaj",
+    "sugam",
+    "which itr",
+    "return form",
+    "itr for salaried",
+    "itr for freelancer",
+    "itr for capital gains",
+    "form for nri"
+   ],
+   "example": {
+    "rs": "res",
+    "sal": "1",
+    "hp": "2",
+    "lt": "s"
+   },
+   "empty": "Choose where you live for tax to start."
   },
   {
    "slug": "hra-calculator",
@@ -297,6 +325,36 @@
    "empty": "Enter your age and what goes into NPS each year."
   },
   {
+   "slug": "income-heads-finder",
+   "name": "Income heads finder",
+   "group": "filing",
+   "blurb": "Pick or search your kinds of income and see the head each falls under, whether it is taxed, and where it goes in the return.",
+   "url": "https://manishpolidas.github.io/taxbachat/income-heads-finder/",
+   "keywords": [
+    "head of income",
+    "salary",
+    "house property",
+    "capital gains",
+    "other sources",
+    "business income",
+    "exempt income",
+    "is it taxable",
+    "schedule",
+    "interest",
+    "rent",
+    "gift",
+    "lottery",
+    "agricultural"
+   ],
+   "example": {
+    "i_salary": "1",
+    "i_savings": "1",
+    "i_ltcgshares": "1",
+    "i_letout": "1"
+   },
+   "empty": "Tick the kinds of income you had, or search for one."
+  },
+  {
    "slug": "interest-234-calculator",
    "name": "Interest calculator: 234A, 234B and 234C",
    "group": "tax",
@@ -396,6 +454,33 @@
     "cash": "500000"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "pre-filing-checklist",
+   "name": "Pre-filing checklist",
+   "group": "filing",
+   "blurb": "Tick what applies to you and get your own checklist of documents to gather and steps to take before you file.",
+   "url": "https://manishpolidas.github.io/taxbachat/pre-filing-checklist/",
+   "keywords": [
+    "itr checklist",
+    "documents for itr",
+    "form 16",
+    "form 130",
+    "ais",
+    "26as",
+    "before filing",
+    "e-verify",
+    "pre-validate bank",
+    "how to file itr",
+    "documents required"
+   ],
+   "example": {
+    "sal": "1",
+    "int": "1",
+    "inv": "1",
+    "regime": "old"
+   },
+   "empty": "Tick what applies to you to see your list."
   },
   {
    "slug": "foreign-tax-credit-calculator",

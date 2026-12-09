@@ -163,7 +163,7 @@
     },
     {
      "name": "No road tax on electric vehicles",
-     "line": "Chandigarh waives road tax and registration fees on electric vehicles bought and registered in the city, under its EV policy.",
+     "line": "Chandigarh waives road tax and registration fees on electric vehicles bought and registered in the city, under its EV policy, which runs to September 2027. The cash subsidy has ended.",
      "kind": "Road tax",
      "dl": ""
     }
@@ -256,7 +256,7 @@
     },
     {
      "name": "No road tax on electric vehicles",
-     "line": "Delhi waives road tax on electric vehicles costing up to ₹30 lakh, under its EV policy.",
+     "line": "Under its EV Policy 2.0, in force from 1 July 2026 to 31 March 2030, Delhi waives road tax on electric cars costing up to ₹30 lakh; check the current rules with the transport department.",
      "kind": "Road tax",
      "dl": ""
     }
@@ -279,19 +279,19 @@
    "name": "Goa",
    "union_territory": false,
    "url": "https://manishpolidas.github.io/taxbachat/states/goa/",
-   "summary": "No professional tax.",
+   "summary": "Check your pay slip: sources disagree on whether Goa levies professional tax.",
    "items": [
     {
-     "name": "No professional tax",
-     "line": "Goa doesn’t levy professional tax, so nothing is taken from your salary for it.",
-     "kind": "No professional tax",
+     "name": "Professional tax: check your pay slip",
+     "line": "Published guides disagree on whether Goa levies professional tax; some list ₹150 a month for pay of ₹15,001 to ₹25,000 and ₹200 above that. Check with Goa’s Commercial Taxes Department or your employer, and claim only what your pay slips show.",
+     "kind": "Professional tax",
      "dl": ""
     }
    ],
    "notes": [
     {
      "break": "professional-tax-deduction",
-     "note": "Goa has no professional tax, so there is nothing to claim.",
+     "note": "Not confirmed for Goa; claim only what your pay slips show, in the old regime, at most ₹2,500 a year.",
      "url": "https://manishpolidas.github.io/taxbachat/professional-tax-deduction/"
     },
     {
@@ -306,7 +306,7 @@
    "name": "Gujarat",
    "union_territory": false,
    "url": "https://manishpolidas.github.io/taxbachat/states/gujarat/",
-   "summary": "Professional tax of up to ₹200 a month, and Ahmedabad is a 50% HRA city from April 2026.",
+   "summary": "Professional tax of up to ₹200 a month, a reduced road tax on electric vehicles, and Ahmedabad is a 50% HRA city from April 2026.",
    "items": [
     {
      "name": "Professional tax",
@@ -315,8 +315,8 @@
      "dl": ""
     },
     {
-     "name": "EV road tax concession ended",
-     "line": "Gujarat’s 1% road tax on electric vehicles ended in March 2026; check the current rate with the RTO before you buy.",
+     "name": "Reduced road tax on electric vehicles",
+     "line": "Gujarat charges electric vehicles about 1% road tax, a 5% rebate on the usual rate. News reports say it now runs to 31 March 2027; confirm with the RTO before you buy.",
      "kind": "Road tax",
      "dl": ""
     }
@@ -399,18 +399,12 @@
    "name": "Jammu and Kashmir",
    "union_territory": true,
    "url": "https://manishpolidas.github.io/taxbachat/states/jammu-and-kashmir/",
-   "summary": "No professional tax, and women pay less stamp duty on a home.",
+   "summary": "No professional tax.",
    "items": [
     {
      "name": "No professional tax",
      "line": "Jammu and Kashmir doesn’t levy professional tax, so nothing is taken from your salary for it.",
      "kind": "No professional tax",
-     "dl": ""
-    },
-    {
-     "name": "Lower stamp duty for women",
-     "line": "Women buying property pay 3% stamp duty, less than men pay. Check the current rate with the state’s registration department (IGR) before you buy.",
-     "kind": "Stamp duty",
      "dl": ""
     }
    ],
@@ -583,7 +577,7 @@
    "name": "Madhya Pradesh",
    "union_territory": false,
    "url": "https://manishpolidas.github.io/taxbachat/states/madhya-pradesh/",
-   "summary": "Professional tax of up to ₹2,500 a year; the EV road-tax waiver has lapsed.",
+   "summary": "Professional tax of up to ₹2,500 a year; check the EV road-tax waiver with the RTO.",
    "items": [
     {
      "name": "Professional tax",
@@ -592,8 +586,8 @@
      "dl": ""
     },
     {
-     "name": "EV road tax waiver lapsed",
-     "line": "Madhya Pradesh’s road-tax waiver on electric vehicles lapsed in March 2026; check the current rate with the RTO before you buy.",
+     "name": "EV road tax waiver: check the terms",
+     "line": "Madhya Pradesh’s EV Policy 2025 waives road tax and registration fees for a limited period and for some vehicles only; check the current terms with the RTO before you buy.",
      "kind": "Road tax",
      "dl": ""
     }

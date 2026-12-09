@@ -189,6 +189,7 @@ Each runs in the browser; nothing you type leaves it.
 
 - [Am I missing any tax benefits?](https://manishpolidas.github.io/taxbachat/missing-tax-benefits/): Answer a few questions to see the tax breaks that fit you, what each is worth, what to do and by when.
 - [Income tax calculator](https://manishpolidas.github.io/taxbachat/income-tax-calculator/): Your tax in both regimes from every kind of income, which regime wins and why, and what’s left to pay.
+- [Which ITR form should I file?](https://manishpolidas.github.io/taxbachat/which-itr-form/): Answer a few questions to find whether you need ITR-1, 2, 3 or 4, with the reasons and the due date.
 - [HRA calculator](https://manishpolidas.github.io/taxbachat/hra-calculator/): How much of your house rent allowance is tax-free, what it saves, and 80GG if you pay rent but get no HRA.
 - [Advance tax calculator](https://manishpolidas.github.io/taxbachat/advance-tax-calculator/): What to pay by 15 June, September, December and March, what you’re short and the interest it costs.
 - [Freelancer tax calculator](https://manishpolidas.github.io/taxbachat/freelancer-tax-calculator/): Freelance fees from India and abroad, with or without a job: 44ADA or actual profit, TDS, GST and what you keep.
@@ -196,10 +197,12 @@ Each runs in the browser; nothing you type leaves it.
 - [Capital gains statement analyser](https://manishpolidas.github.io/taxbachat/capital-gains-statement-analyser/): Open your broker’s or fund house’s CSV to see every sale’s gain, the tax, losses set off and the ITR schedules.
 - [EPF calculator](https://manishpolidas.github.io/taxbachat/epf-calculator/): Your provident fund at retirement and your EPS pension, with the new ₹25,000 wage ceiling and the tax rules.
 - [NPS calculator](https://manishpolidas.github.io/taxbachat/nps-calculator/): Your NPS at 60, the lump sum and the pension it buys under the new exit rules, and the tax you save now.
+- [Income heads finder](https://manishpolidas.github.io/taxbachat/income-heads-finder/): Pick or search your kinds of income and see the head each falls under, whether it is taxed, and where it goes in the return.
 - [Interest calculator: 234A, 234B and 234C](https://manishpolidas.github.io/taxbachat/interest-234-calculator/): The interest for filing late, paying under 90% as advance tax and short instalments, from your dates.
 - [NPS Vatsalya calculator](https://manishpolidas.github.io/taxbachat/nps-vatsalya-calculator/): What a child’s NPS Vatsalya account grows to by 18, the choices then, and the tax a parent saves.
 - [Income tax slab calculator](https://manishpolidas.github.io/taxbachat/income-tax-slab-calculator/): Your tax slab by slab, with the rebate, surcharge and cess, in either regime and for the last four years.
 - [Presumptive tax calculator](https://manishpolidas.github.io/taxbachat/presumptive-tax-calculator/): Profit and tax under 44AD, 44ADA or 44AE in both regimes, checked against your actual profit and the limits.
+- [Pre-filing checklist](https://manishpolidas.github.io/taxbachat/pre-filing-checklist/): Tick what applies to you and get your own checklist of documents to gather and steps to take before you file.
 - [Foreign tax credit calculator](https://manishpolidas.github.io/taxbachat/foreign-tax-credit-calculator/): Credit for tax paid abroad on salary, dividends and interest, income by income and country by country, with Form 44.
 - [Sukanya Samriddhi calculator](https://manishpolidas.github.io/taxbachat/sukanya-samriddhi-calculator/): What your daughter gets at 21 from yearly deposits, year by year, with the 80C tax saving and a withdrawal at 18.
 - [Tax audit checker](https://manishpolidas.github.io/taxbachat/tax-audit-checker/): Do you need a tax audit for 2026-27? Turnover limits, cash, declaring less than 6%, 8% or 50%, F&O, and the due date.

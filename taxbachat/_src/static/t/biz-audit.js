@@ -68,11 +68,11 @@
 
       var table = { head: ["Test", "You", "Rule", "Result"], rows: [
         [prof ? "Gross receipts" : "Turnover", turn, "Audit above " + T.lakh(lim), overT ? "Over" : "Within"],
-        K === "fo" ? null : ["Cash received", pct(share), "5% or less for the higher limits", lowR ? "5% or less" : "More than 5%"],
-        biz && K !== "fo" ? ["Cash paid", lowP ? "5% or less" : "More than 5%", "5% or less for ₹10 crore", lowP ? "5% or less" : "More than 5%"] : null,
+        K === "fo" ? null : ["Cash received", pct(share), "At most 5%", lowR ? "Within" : "Over"],
+        biz && K !== "fo" ? ["Cash paid", lowP ? "5% or less" : "Over 5%", "At most 5%", lowP ? "Within" : "Over"] : null,
         [K === "veh" ? "Presumptive scheme" : "Presumptive scheme limit", K === "veh" ? "Up to 10 vehicles" : turn, K === "veh" ? "No turnover limit" : (prof && !v.listed ? "Listed professions only" : "Up to " + T.lakh(plim)), scope ? "You fit it" : "Outside it"],
-        scope ? ["Profit you declare", profit, "Presumptive profit " + T.money(deemed), lower ? "Below it" : "At least that"] : null,
-        lower ? ["Total income", ti, "Basic exemption " + T.money(ex), aboveEx ? "Above it" : "Within it"] : null
+        scope ? ["Profit you declare", profit, "At least " + T.money(deemed), lower ? "Below it" : "At least that"] : null,
+        lower ? ["Total income", ti, "Exempt up to " + T.money(ex), aboveEx ? "Above it" : "Within it"] : null
       ].filter(Boolean).map(function (r) { return r; }) };
 
       var work = [[prof ? "Gross receipts" : "Turnover", K === "fo" ? "Profit or loss on each trade, signs ignored" : "Cash is " + pct(share) + " of it", turn],

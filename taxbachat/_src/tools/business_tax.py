@@ -35,7 +35,8 @@ def tools(ui):
         """A part of the form shown only for some kinds of work (biz-common.js hides the rest)."""
         return f'<div class="biz-k" data-k="{kinds}">{inner}</div>'
 
-    hide_css = ".biz-k[hidden]{display:none!important}"
+    hide_css = (".biz-k[hidden]{display:none!important}"
+                ".biz-txt th,.biz-txt td{text-align:left;white-space:normal;padding-right:12px}")
 
     # ------------------------------------------------------------------ presumptive tax
     veh_row = (
@@ -46,7 +47,7 @@ def tools(ui):
     )
     p_form = (
         fs("Your work",
-           seg("kind", "What you do", [("biz", "Business"), ("prof", "Profession"), ("veh", "Goods vehicles")],
+           seg("kind", "What you do", [("biz", "Business"), ("prof", "Profession"), ("veh", "Vehicles")],
                "Profession: doctors, lawyers, engineers, architects, accountants, technical consultants, interior "
                "decorators, IT professionals, film artists, company secretaries")
            + seg("res", "Where you live for tax", [("res", "Resident"), ("nr", "Non-resident")], p="res"))
@@ -69,15 +70,15 @@ def tools(ui):
               + fld("tds", "TDS and advance tax already paid", "From your AIS or Form 26AS"))
     )
     p_rates = ui.table(
-        ["", "Business", "Profession", "Goods vehicles"],
-        [["Old section", "44AD", "44ADA", "44AE"],
-         ["2025 Act", "58, table row 1", "58, table row 3", "58, table row 2"],
-         ["Who", "Resident individual, HUF or firm (not an LLP)", "Resident individual or firm (not an LLP) in a "
-          "listed profession", "Anyone owning up to 10 goods vehicles"],
-         ["Limit", "Turnover up to ₹2 crore, or ₹3 crore if cash is 5% or less of it",
-          "Receipts up to ₹50 lakh, or ₹75 lakh if cash is 5% or less of them", "No turnover limit"],
-         ["Profit taken", "6% of receipts by bank or UPI, 8% of the rest", "50% of receipts",
-          "₹1,000 a tonne a month for each heavy vehicle, ₹7,500 a month for each other one"]])
+        ["Scheme", "Who can use it", "Limit", "Profit taken"],
+        [["<b>Business</b><br>Old 44AD; section 58, table row 1", "Resident individual, HUF or firm (not an LLP)",
+          "Turnover up to ₹2 crore, or ₹3 crore if cash is 5% or less of it",
+          "6% of receipts by bank or UPI, 8% of the rest"],
+         ["<b>Profession</b><br>Old 44ADA; section 58, table row 3", "Resident individual or firm (not an LLP) in a listed profession",
+          "Receipts up to ₹50 lakh, or ₹75 lakh if cash is 5% or less of them", "50% of receipts"],
+         ["<b>Goods vehicles</b><br>Old 44AE; section 58, table row 2", "Anyone owning up to 10 goods vehicles",
+          "No turnover limit",
+          "₹1,000 a tonne a month for each heavy vehicle, ₹7,500 a month for each other one"]], cls="biz-txt")
     presumptive = dict(
         slug="presumptive-tax-calculator",
         group="business",
@@ -185,8 +186,8 @@ def tools(ui):
     # ------------------------------------------------------------------ tax audit checker
     a_form = (
         fs("Your work",
-           seg("kind", "What you do", [("biz", "Business"), ("prof", "Profession"), ("fo", "F&O trading"),
-                                       ("veh", "Goods vehicles")],
+           seg("kind", "What you do", [("biz", "Business"), ("prof", "Profession"), ("fo", "F&O"),
+                                       ("veh", "Vehicles")],
                "F&O trading includes intraday and trading shares as a business")
            + fld("turn", "Turnover or gross receipts for 2026-27", "Sales or fees for the year. For F&O and intraday: "
                  "the total of the profit or loss on each trade, ignoring minus signs", "1,50,00,000")
@@ -241,7 +242,7 @@ def tools(ui):
                  ["Fit the presumptive scheme but declare less", "Your profit is below 6% or 8% (50% for a profession, "
                   "or the vehicle amount) and your total income is above the basic exemption", "58(3), 63(1)"],
                  ["Left the business scheme within five years", "Your total income is above the basic exemption",
-                  "58(7), 58(8)"]]) +
+                  "58(7), 58(8)"]], cls="biz-txt") +
              "<p>Declare at least the presumptive profit and you need no audit, even above ₹1 crore of turnover, as "
              "long as you are within the scheme’s ₹2 crore or ₹3 crore limit (section 63(2)).</p>"),
             ("What changed in 2026-27", ui.bullets([
@@ -262,7 +263,7 @@ def tools(ui):
                 [["Audit report (Form 26)", "30 September 2027, a month before the return"],
                  ["Return, with an audit", "31 October 2027"],
                  ["Return, business or profession without an audit", "31 August 2027"],
-                 ["Return, everyone else", "31 July 2027"]]) +
+                 ["Return, everyone else", "31 July 2027"]], cls="biz-txt") +
              "<p>The government sometimes extends these dates; for 2025-26 it moved the audit report to 21 October "
              "2026. Plan for the dates in the law.</p>"),
             ("A worked example", "<p>Ravi trades electronics. His turnover is ₹1.5 crore, of which ₹15 lakh came in "
@@ -320,7 +321,7 @@ def tools(ui):
                    "20", dec=True)
              + fld("net", "Internet and phone, work share", "", "24,000")
              + fld("lap", "Laptop or equipment bought this year", "Written off at 40% a year", "1,20,000")
-             + seg("lapd", "When you started using it", [("early", "By 3 October 2026"), ("late", "After that")],
+             + seg("lapd", "When you started using it", [("early", "By 3 Oct 2026"), ("late", "After 3 Oct 2026")],
                    "Used under 180 days in the year: half the rate")
              + fld("soft", "Software, subscriptions and tools", "", "30,000")
              + fld("trav", "Travel for work", "", "")
@@ -508,7 +509,9 @@ def tools(ui):
                  "Paid on 20 March: late, but by 31 March, so still deductible in 2026-27. Interest is owed for 15 "
                  "days and isn’t deductible.",
                  "Paid on 10 April 2027: late and after 31 March. The ₹2,50,000 is added back to 2026-27’s income "
-                 "and deducted in 2027-28. At the firm’s 31.2% rate, that is ₹78,000 more tax this year."])),
+                 "and deducted in 2027-28. At the firm’s 31.2% rate, that is ₹78,000 more tax this year.",
+                 "A bill accepted on 10 March 2027 with 45 days to pay falls due on 24 April 2027. Unpaid on 31 March, it "
+                 "is not yet overdue, so it stays deductible in 2026-27."])),
             ("Who doesn’t need to worry", ui.bullets([
                 "Businesses and professionals on presumptive tax, who don’t claim expenses.",
                 "Bills from medium enterprises, traders and suppliers not on Udyam.",

@@ -54,7 +54,7 @@
       var verdict, sub;
       if (notYet) {
         verdict = "Nothing to deduct until the home is finished: <em>" + M(0) + "</em>";
-        sub = "Interest you pay before possession is deducted in five equal parts from the year the home is completed, and principal counts for 80C only from then.";
+        sub = "Interest you pay before possession is deducted in five equal parts from the year the home is completed, and this calculator counts principal for 80C only from then.";
       } else if (noInc) {
         verdict = "You can deduct <em>" + M(dedOldAll + c80use + extra80) + "</em> in the old regime";
         sub = "Add your salary or other income to see what that saves in tax, and which regime is cheaper.";

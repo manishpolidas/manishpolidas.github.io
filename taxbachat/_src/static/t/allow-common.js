@@ -7,7 +7,7 @@
 
   // The least of: the HRA received, rent paid over 10% of salary, and 50% of salary in the eight cities
   // (Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune, Ahmedabad) or 40% elsewhere.
-  // Salary is basic pay plus DA that counts for retirement, for the same stretch of time.
+  // Salary is basic pay plus DA that the terms of employment count as salary, for the same stretch of time.
   A.hra = function (sal, hra, rent, city) {
     sal = Math.max(0, sal || 0);
     var a = Math.max(0, hra || 0), b = Math.max(0, (rent || 0) - 0.1 * sal), c = (city === "other" ? 0.4 : 0.5) * sal;

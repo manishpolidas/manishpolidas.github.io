@@ -1,9 +1,9 @@
 """Allowances, rent and home loans: HRA, rent to parents, home-loan tax, employer NPS and company car calculators.
 
-Law checked on 2026-12-08 against the Income-tax Act, 2025 as published in the Gazette (21 August 2025) and the
-Income-tax Rules, 2026 (Notification No. 22/2026, 20 March 2026). Scripts: static/t/allow-*.js."""
+Law checked on 2026-12-09 against the Income-tax Act, 2025 as published in the Gazette (21 August 2025), the Finance
+Act, 2026 (No. 4 of 2026, 30 March 2026) and the Income-tax Rules, 2026 (Notification No. 22/2026, 20 March 2026). Scripts: static/t/allow-*.js."""
 
-VERIFIED = "2026-12-08"
+VERIFIED = "2026-12-09"
 
 ACT = ("Income-tax Act, 2025, Gazette of India, 21 August 2025 (copy of the gazette)",
        "https://taxguru.in/wp-content/uploads/2025/08/Income-Tax-Act-2025.pdf")
@@ -13,6 +13,10 @@ RULES_TEXT = ("Text of the notified Income-tax Rules, 2026 (rules 15, 16, 17, 65
               "https://taxguru.in/income-tax/cbdt-notifies-income-tax-rules-2026-income-tax-forms.html")
 R279 = ("Rule 279: HRA limits for Schedule III item 11", "https://www.incometaxindia.gov.in/w/rule-279-1")
 R15 = ("Rule 15: valuation of perquisites", "https://www.incometaxindia.gov.in/w/rule-15-23")
+FINACT = ("Finance Act, 2026 (No. 4 of 2026), Gazette of India, 30 March 2026: clause 38 amends section 22(2)",
+          "https://egazette.gov.in/WriteReadData/2026/271439.pdf")
+FINBILL = ("Finance Bill, 2026: explanatory notes to clause 30 (section 22) and clause 111 (Schedule XI)",
+           "https://www.indiabudget.gov.in/doc/Finance_Bill.pdf")
 EFILE = ("e-Filing portal: salaried individuals, deductions and house property loss",
          "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1")
 
@@ -52,7 +56,7 @@ def _hra(ui):
     form = (
         ui.fs("Your salary",
               fld("basic", "Basic pay a year", "From your payslip or offer letter", "6,00,000", p="basic")
-              + fld("da", "Dearness allowance a year", "Only DA that counts for retirement benefits; blank if none")
+              + fld("da", "Dearness allowance a year", "Only DA your terms of employment count as salary, usually the DA that counts for retirement; blank if none")
               + fld("hra", "HRA a year", "House rent allowance in your salary. None? Leave it blank to check 80GG", "3,00,000", p="hra")
               + fld("salary", "Gross salary a year", "To compare the two regimes; blank to skip", "15,00,000", p="salary"))
         + ui.fs("Your rent", _wide(seg("how", "Your rent this year", [("year", "Same all year"), ("rows", "It changed, or I moved")]))
@@ -91,7 +95,7 @@ def _hra(ui):
                  "claim-what-your-employer-missed", "choose-the-cheaper-regime", "file-on-time-to-keep-old-regime"],
         sections=[
             ("How HRA is worked out", ui.steps([
-                ("Find your salary for HRA", "Basic pay plus dearness allowance that counts for retirement. Other "
+                ("Find your salary for HRA", "Basic pay plus dearness allowance, if your terms of employment count it as salary. Other "
                  "allowances, bonus and perks don’t count."),
                 ("Work out three limits", f"The HRA you received; the rent you paid minus 10% of that salary; and 50% "
                  f"of that salary if the home is in {CITIES}, or 40% anywhere else."),
@@ -123,7 +127,7 @@ def _hra(ui):
                 f"replaced Form 10BA).",
             ])),
             ("Common mistakes", ui.bullets([
-                "Counting the whole salary: only basic pay and DA that counts for retirement go into the limits.",
+                "Counting the whole salary: only basic pay and DA that your terms of employment count as salary go into the limits.",
                 "Forgetting the months you lived with family or in your own home: HRA for those months is taxed.",
                 "Paying rent in cash with no receipts or agreement: keep bank records, the agreement and receipts.",
                 "Rent to a parent on paper only: the money must really move, and your parent must declare it. See "
@@ -155,7 +159,7 @@ def _parents(ui):
     form = (
         ui.fs("You",
               fld("basic", "Basic pay a year", "", "12,00,000", p="basic")
-              + fld("da", "Dearness allowance a year", "Only DA that counts for retirement; blank if none")
+              + fld("da", "Dearness allowance a year", "Only DA your terms of employment count as salary; blank if none")
               + fld("hra", "HRA a year", "House rent allowance in your salary", "6,00,000", p="hra")
               + fld("salary", "Gross salary a year", "", "30,00,000", p="salary")
               + _wide(seg("city", "Where the home is", [("metro", "8 big cities"), ("other", "Elsewhere")],
@@ -327,7 +331,9 @@ def _home(ui):
                  "regimes the interest comes off the rent in full. If that leaves a loss, the old regime sets up to "
                  "₹2 lakh of it off your salary and carries the rest forward for 8 years; the new regime ignores it."),
                 ("Principal and stamp duty", "In the old regime they count for 80C, within the same ₹1.5 lakh as your "
-                 "EPF, PPF and insurance, once the home is finished."),
+                 "EPF, PPF and insurance. This calculator counts principal only from the year the home is finished, "
+                 "as most tax officers allow; if you sell the home within five years of getting possession, the 80C "
+                 "you claimed is added back to your income (Schedule XV)."),
                 ("Interest before possession", "Interest paid before the year the home is finished comes off in five "
                  "equal parts from that year. For a home you live in, it shares the ₹2 lakh limit."),
                 ("A joint loan", "Each co-owner who is also a borrower claims their own share of the interest and "
@@ -351,10 +357,9 @@ def _home(ui):
                 "any set-off of a house property loss, and lets no such loss carry forward.",
                 "Principal and stamp duty: 80C is section 123, with Schedule XV. 80EE and 80EEA are sections 130 and "
                 "131, with the same dates and limits as before.",
-                "One point to check: the 2025 Act’s wording puts the ₹2 lakh cap on the year’s interest and lists "
-                "the five-part interest separately. We keep the five parts inside the cap and out of the new "
-                "regime, as under the 1961 Act, which can only understate your deduction. Ask a CA if a lot rides "
-                "on it.",
+                "Interest before possession: the Finance Act, 2026 (clause 38) changed section 22(2) from 1 April 2026 so that "
+                "the ₹2 lakh cap covers the five-part interest as well as the year’s interest, as it did under the 1961 "
+                "Act. This calculator keeps the five parts inside the cap.",
             ])),
             ("Common mistakes", ui.bullets([
                 "Claiming principal when your 80C is already full from EPF and PPF: it adds nothing.",
@@ -378,7 +383,7 @@ def _home(ui):
                  + ui.tool("home-loan-prepayment-calculator", "home loan prepayment calculator") + "."),
             ])),
         ],
-        sources=[ACT, EFILE, RULES],
+        sources=[ACT, FINACT, FINBILL, EFILE, RULES],
         verified=VERIFIED,
     )
 
@@ -389,7 +394,7 @@ def _nps(ui):
     form = (
         ui.fs("Your pay",
               fld("basic", "Basic pay a year", "", "12,00,000", p="basic")
-              + fld("da", "Dearness allowance a year", "Only DA that counts for retirement; blank if none")
+              + fld("da", "Dearness allowance a year", "Only DA your terms of employment count as salary; blank if none")
               + fld("salary", "Gross salary a year", "Including any employer NPS you already get", "25,00,000", p="salary")
               + seg("regime", "Your regime", [("new", "New"), ("old", "Old")], p="regime")
               + seg("emp", "Your employer", [("pvt", "Private or PSU"), ("govt", "Government")]))

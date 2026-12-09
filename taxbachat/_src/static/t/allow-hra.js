@@ -115,7 +115,7 @@
       var work = [], table = null;
       if (one && !rows) {
         var mo = one.m !== 12 ? " for the " + (+one.m.toFixed(1)) + " months you rented" : "";
-        work.push(["Salary for HRA", "Basic pay plus DA that counts for retirement" + mo, R(one.sal)],
+        work.push(["Salary for HRA", "Basic pay plus DA that your terms of employment count as salary" + mo, R(one.sal)],
           ["Limit 1: HRA received", mo ? "HRA" + mo : "", R(one.h.a)],
           ["Limit 2: rent minus 10% of salary", M(one.rent) + " − " + M(R(0.1 * one.sal)), R(one.h.b)],
           ["Limit 3: " + A.pct(one.city) + " of salary", A.where(one.city), R(one.h.c)],

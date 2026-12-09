@@ -11,7 +11,7 @@
       if (g("g_sprate") > 100 || g("g_dilrate") > 100) return { empty: true, emptySub: "A yearly return can’t be more than 100%." };
 
       var lines = [], exempt = g("m_rel") + g("i_rel") + g("o_rel"), taxable = 0;
-      var add = function (what, got, tx, why) { if (got) lines.push({ cls: tx ? "hi" : "", cells: [what, got, tx, why] }); taxable += tx; };
+      var add = function (what, got, tx, why) { if (got) lines.push({ cls: tx ? "hi" : "", cells: [what + "<br><small>" + why + "</small>", got, tx] }); taxable += tx; };
 
       add("Money from others", g("m_oth"), g("m_oth") > LIM ? g("m_oth") : 0,
         g("m_oth") > LIM ? "Over ₹50,000 in the year: all of it" : "₹50,000 or less: not taxed");
@@ -41,9 +41,9 @@
             gp > LIM ? "Shortfall " + T.money(gp) + " is over ₹50,000: taxed on the shortfall" : "Shortfall " + T.money(Math.max(0, gp)) + " is ₹50,000 or less: not taxed");
         }
       }
-      if (g("o_rel")) lines.unshift({ cls: "mu", cells: ["Other property from relatives, marriage, will or inheritance", g("o_rel"), 0, "Exempt"] });
-      if (g("i_rel")) lines.unshift({ cls: "mu", cells: ["Land or a house from relatives, marriage, will or inheritance", g("i_rel"), 0, "Exempt"] });
-      if (g("m_rel")) lines.unshift({ cls: "mu", cells: ["Money from relatives, marriage, will or inheritance", g("m_rel"), 0, "Exempt, whatever the amount"] });
+      if (g("o_rel")) lines.unshift({ cls: "mu", cells: ["Other property from relatives, marriage, will or inheritance<br><small>"+"Exempt"+"</small>", g("o_rel"), 0] });
+      if (g("i_rel")) lines.unshift({ cls: "mu", cells: ["Land or a house from relatives, marriage, will or inheritance<br><small>"+"Exempt"+"</small>", g("i_rel"), 0] });
+      if (g("m_rel")) lines.unshift({ cls: "mu", cells: ["Money from relatives, marriage, will or inheritance<br><small>Exempt, whatever the amount</small>", g("m_rel"), 0] });
 
       var reg = v.regime === "old" ? "old" : "new", res = !v.nr, inc = g("inc");
       var base = TB.tax.compute({ regime: reg, other: inc, resident: res }), withG = TB.tax.compute({ regime: reg, other: inc + taxable, resident: res });
@@ -79,7 +79,7 @@
         n: { taxable: taxable, exempt: exempt, extra: extra, base: base.total, clubbed: clubbed, clubTax: clubTax },
         share: "Taxable gifts " + T.money(taxable) + ", tax " + T.money(extra) + "."
       };
-      if (lines.length) out.table = { head: ["Gift", "Value", "Taxable", "Why"], rows: lines };
+      if (lines.length) out.table = { head: ["Gift", "Value", "Taxable"], rows: lines };
       return out;
     }
   });

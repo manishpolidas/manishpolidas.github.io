@@ -16,8 +16,7 @@ EFILE = ("e-Filing portal: which return form applies, HUF included",
 
 CSS = (".fam-w .fld.sg{grid-template-columns:minmax(0,1fr)}"
        ".fam-w .seg button{white-space:normal;height:auto;min-height:40px;padding:6px 8px;line-height:1.25}"
-       ".fam-two{display:grid;grid-template-columns:1fr;gap:0 16px}"
-       "@media(min-width:760px){.fam-two{grid-template-columns:1fr 1fr}}")
+       ".fam-two{display:block}")
 
 
 def _w(inner):

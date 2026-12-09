@@ -102,7 +102,8 @@
         foot: ["Together, cheaper regime each", A.nw.total + B.nw.total, A.od.total + B.od.total, after.total] };
 
       var html = "";
-      if (moves.length) html += "<h3>The moves</h3>" + T.table({ head: ["What", "As you have it", "Planned"], rows: moves });
+      if (moves.length) html += "<h3>The moves</h3><ul class=\"bullets\">" + moves.map(function (r) {
+        return "<li><b>" + r[0] + ":</b> " + r[2] + (r[1] !== r[2] ? " (now: " + r[1] + ")" : " (unchanged)") + "</li>"; }).join("") + "</ul>";
       var notes = [];
       if (m.A.gift || m.B.gift) notes.push("Income from money your partner gave you is taxed in your partner’s hands (section 99), so " + T.money(m.A.gift) +
         " of yours is counted with your partner and " + T.money(m.B.gift) + " of your partner’s with you.");

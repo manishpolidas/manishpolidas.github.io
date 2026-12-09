@@ -1,0 +1,151 @@
+{
+ "page": "salary-arrears-relief-calculator/",
+ "fn": "salary-arrears-relief-calculator",
+ "tol": 1,
+ "cases": [
+  {
+   "name": "20L salary, 2L arrears for 2025-26 (income 10L, nil tax after rebate): this year 1,85,000 to 2,31,250 = 46,250; earlier 0; relief 46,250, 48,100 with cess",
+   "in": {
+    "sal": 2000000,
+    "ded": 0,
+    "regime": "new",
+    "age": 35,
+    "yr_1": "2025-26",
+    "arr_1": 200000,
+    "inc_1": 1000000,
+    "rg_1": "new"
+   },
+   "expect": {
+    "n.A": 46250,
+    "n.B": 0,
+    "n.relief": 46250,
+    "n.saving": 48100
+   }
+  },
+  {
+   "name": "Low earner: 6L salary, 1L arrears, all within the 12L rebate this year: nothing extra, relief nil",
+   "in": {
+    "sal": 600000,
+    "ded": 0,
+    "regime": "new",
+    "age": 35,
+    "yr_1": "2025-26",
+    "arr_1": 100000,
+    "inc_1": 500000,
+    "rg_1": "new"
+   },
+   "expect": {
+    "n.relief": 0
+   }
+  },
+  {
+   "name": "Old regime 2020-21, income 8L + 1L arrears: tax 72,500 to 92,500 = 20,000; this year 25L salary new: 3,07,500 to 3,37,500 = 30,000; relief 10,000, 10,400 with cess",
+   "in": {
+    "sal": 2500000,
+    "ded": 0,
+    "regime": "new",
+    "age": 35,
+    "yr_1": "2020-21",
+    "arr_1": 100000,
+    "inc_1": 800000,
+    "rg_1": "old"
+   },
+   "expect": {
+    "n.A": 30000,
+    "n.B": 20000,
+    "n.relief": 10000,
+    "n.saving": 10400
+   }
+  },
+  {
+   "name": "2024-25 new regime, income 14L: tax 1,20,000 (20k+30k+30k+40k); 15L: 1,40,000; extra 20,000; this year 30,000; relief 10,000, 10,400 with cess",
+   "in": {
+    "sal": 2500000,
+    "ded": 0,
+    "regime": "new",
+    "age": 35,
+    "yr_1": "2024-25",
+    "arr_1": 100000,
+    "inc_1": 1400000,
+    "rg_1": "new"
+   },
+   "expect": {
+    "n.B": 20000,
+    "n.relief": 10000,
+    "n.saving": 10400
+   }
+  },
+  {
+   "name": "2021-22 new regime: 12L tax 1,15,000, 13L tax 1,37,500, extra 22,500 (25% over 12.5L); this year 30,000; relief 7,500, 7,800 with cess",
+   "in": {
+    "sal": 2500000,
+    "ded": 0,
+    "regime": "new",
+    "age": 35,
+    "yr_1": "2021-22",
+    "arr_1": 100000,
+    "inc_1": 1200000,
+    "rg_1": "new"
+   },
+   "expect": {
+    "n.B": 22500,
+    "n.relief": 7500,
+    "n.saving": 7800
+   }
+  },
+  {
+   "name": "Earlier year taxed as high: 2022-23 old, income 30L + 1L at 30% = 30,000 against 30,000 now: relief nil",
+   "in": {
+    "sal": 2500000,
+    "ded": 0,
+    "regime": "new",
+    "age": 35,
+    "yr_1": "2022-23",
+    "arr_1": 100000,
+    "inc_1": 3000000,
+    "rg_1": "old"
+   },
+   "expect": {
+    "n.relief": 0
+   }
+  },
+  {
+   "name": "Two years: 1L each for 2020-21 (old, 8L: +20,000) and 2021-22 (old, 4L to 5L: tax 7,500 to 12,500 and the 12,500 rebate wipes both, so 0); B 20,000; this year 2L at 30% = 60,000; relief 40,000",
+   "in": {
+    "sal": 2500000,
+    "ded": 0,
+    "regime": "new",
+    "age": 35,
+    "yr_1": "2020-21",
+    "arr_1": 100000,
+    "inc_1": 800000,
+    "rg_1": "old",
+    "yr_2": "2021-22",
+    "arr_2": 100000,
+    "inc_2": 400000,
+    "rg_2": "old"
+   },
+   "expect": {
+    "n.A": 60000,
+    "n.B": 20000,
+    "n.relief": 40000
+   }
+  },
+  {
+   "name": "No arrears entered: prompt",
+   "in": {
+    "sal": 2000000,
+    "ded": 0,
+    "regime": "new",
+    "age": 35,
+    "yr_1": "2025-26",
+    "arr_1": 0,
+    "inc_1": 1000000,
+    "rg_1": "new"
+   },
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

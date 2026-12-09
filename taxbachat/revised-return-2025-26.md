@@ -7,9 +7,10 @@ Spotted a mistake or a missed deduction in your 2025-26 return? You can file a r
 - Regime: Works in both regimes.
 - Kind: Timing. Done by: You.
 - For: Salaried people, the self-employed and business owners, investors and senior citizens.
-- Law: Under the Income-tax Act, 1961 it was section 139(5). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 263.
+- Law: Under the Income-tax Act, 1961 it was section 139(5). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here.
 - Check it at: Income-tax e-filing portal, https://www.incometax.gov.in/iec/foportal/
-- Changed for 2026-27: Open until 31 March 2027, up from 31 December.
+- Changed for 2026-27: Open until 31 March 2027 (Finance Act 2026), up from 31 December.
+- Sources: e-Filing portal: help on income tax returns, https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns (checked 2026-12-08)
 
 ## How to do it
 
@@ -23,7 +24,7 @@ Spotted a mistake or a missed deduction in your 2025-26 return? You can file a r
 
 ## Watch out for
 
-- A fee may apply for revising after 31 December; check the portal before you file.
+- A revised return filed after 31 December carries a late fee, reported as ₹1,000 up to ₹5 lakh of income and ₹5,000 above; check the portal before you file.
 - A late return can be revised too, within the same time.
 
 Page: https://manishpolidas.github.io/taxbachat/revised-return-2025-26/. Tax year 2026-27, updated 7 December 2026. Information, not advice.

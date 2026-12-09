@@ -9,6 +9,7 @@ If you are 60 or over and own your home, a reverse mortgage pays you a monthly s
 - For: Senior citizens and homeowners and home-loan borrowers.
 - Law: Under the Income-tax Act, 1961 it was sections 10(43) and 47(xvi). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here.
 - Check it at: Income Tax Department, https://incometaxindia.gov.in/
+- Sources: e-Filing portal: help on income tax returns, https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns (checked 2026-12-08)
 
 ## How to do it
 

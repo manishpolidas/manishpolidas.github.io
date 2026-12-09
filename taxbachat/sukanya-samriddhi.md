@@ -9,6 +9,7 @@ For a daughter under 10, Sukanya Samriddhi takes ₹250 to ₹1.5 lakh a year fo
 - For: Parents.
 - Law: Under the Income-tax Act, 1961 it was sections 80C and 10(11A). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 123.
 - Check it at: National Savings Institute, https://www.nsiindia.gov.in/
+- Sources: National Savings Institute: small savings schemes, https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=55; National Savings Institute: interest rates, https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=178; Income-tax Act, 2025: Schedule XV (payments that qualify under section 123), https://www.incometaxindia.gov.in/w/schedule-xv-2 (checked 2026-12-08)
 
 ## How to do it
 

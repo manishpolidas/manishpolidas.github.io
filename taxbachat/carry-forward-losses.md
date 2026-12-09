@@ -9,6 +9,7 @@ Losses on shares, property, business or F&O can be set off against future gains 
 - For: Investors, traders, the self-employed and business owners and landlords.
 - Law: Under the Income-tax Act, 1961 it was sections 72, 74 and 80. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here.
 - Check it at: Income-tax e-filing portal, https://www.incometax.gov.in/iec/foportal/
+- Sources: e-Filing portal: help on income tax returns, https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns (checked 2026-12-08)
 
 ## How to do it
 

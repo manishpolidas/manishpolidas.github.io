@@ -9,6 +9,7 @@ If more tax was deducted from your salary, interest or other income than you owe
 - For: Salaried people, senior citizens, students and first-jobbers, investors and NRIs and returning Indians.
 - Law: Under the Income-tax Act, 1961 it was sections 237 and 244A. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here.
 - Check it at: Income-tax e-filing portal, https://www.incometax.gov.in/iec/foportal/
+- Sources: e-Filing portal: help on income tax returns, https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns (checked 2026-12-08)
 
 ## How to do it
 

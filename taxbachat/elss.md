@@ -9,6 +9,7 @@ Equity-linked savings schemes are mutual funds with a three-year lock-in. Up to 
 - For: Salaried people, investors and the self-employed and business owners.
 - Law: Under the Income-tax Act, 1961 it was section 80C. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 123.
 - Check it at: SEBI, https://www.sebi.gov.in/
+- Sources: Income-tax Act, 2025: Schedule XV (payments that qualify under section 123), https://www.incometaxindia.gov.in/w/schedule-xv-2; e-Filing portal: help on income tax returns, https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns (checked 2026-12-08)
 
 ## How to do it
 

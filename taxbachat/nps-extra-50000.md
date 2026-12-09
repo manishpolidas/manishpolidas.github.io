@@ -9,6 +9,7 @@ Up to ₹50,000 a year that you put into your own NPS Tier I account comes off y
 - For: Salaried people, government employees and the self-employed and business owners.
 - Law: Under the Income-tax Act, 1961 it was section 80CCD(1B). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 124.
 - Check it at: PFRDA (NPS), https://www.pfrda.org.in/
+- Sources: Income-tax Act, 2025: section 124 (NPS contributions), https://www.incometaxindia.gov.in/w/section-124-94; PFRDA: National Pension System, https://www.pfrda.org.in/ (checked 2026-12-08)
 
 ## How to do it
 
@@ -22,7 +23,7 @@ Up to ₹50,000 a year that you put into your own NPS Tier I account comes off y
 
 ## Watch out for
 
-- Old regime only.
+- Old regime only. Your employer’s NPS contribution is deductible in both regimes.
 - Contributions to a child’s NPS Vatsalya account share the same ₹50,000.
 - The money is mostly locked in until 60.
 

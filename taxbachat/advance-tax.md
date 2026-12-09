@@ -9,6 +9,7 @@ If you will owe more than ₹10,000 of tax for the year after TDS, pay it in ins
 - For: The self-employed and business owners, investors, landlords, traders and high earners.
 - Law: Under the Income-tax Act, 1961 it was sections 208, 211, 234B and 234C. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here.
 - Check it at: Income-tax e-filing portal, https://www.incometax.gov.in/iec/foportal/
+- Sources: e-Filing portal: help on income tax returns, https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns (checked 2026-12-08)
 
 ## How to do it
 

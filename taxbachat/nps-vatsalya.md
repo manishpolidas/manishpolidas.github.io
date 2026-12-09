@@ -9,6 +9,7 @@ NPS Vatsalya is a pension account you open for a child under 18. What you put in
 - For: Parents.
 - Law: Under the Income-tax Act, 1961 it was section 80CCD(1B). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 124.
 - Check it at: PFRDA (NPS), https://www.pfrda.org.in/
+- Sources: Income-tax Act, 2025: section 124 (NPS contributions), https://www.incometaxindia.gov.in/w/section-124-94; PFRDA: National Pension System, https://www.pfrda.org.in/ (checked 2026-12-08)
 
 ## How to do it
 
@@ -24,6 +25,6 @@ NPS Vatsalya is a pension account you open for a child under 18. What you put in
 ## Watch out for
 
 - Old regime only.
-- Before 18, only part of the money can come out, for education, illness or disability, and taking money out can make the deductions you claimed taxable.
+- Before 18, only part of the money can come out, after three years and for set reasons such as education or illness. Check how a withdrawal is taxed before you take one.
 
 Page: https://manishpolidas.github.io/taxbachat/nps-vatsalya/. Tax year 2026-27, updated 7 December 2026. Information, not advice.

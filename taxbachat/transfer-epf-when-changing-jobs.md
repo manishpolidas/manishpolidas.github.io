@@ -9,6 +9,7 @@ Transferring your old EPF to your new employer’s account, rather than withdraw
 - For: Salaried people.
 - Law: Under the Income-tax Act, 1961 it was section 10(12). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here.
 - Check it at: EPFO, https://www.epfindia.gov.in/
+- Sources: EPFO: member services, https://www.epfindia.gov.in/ (checked 2026-12-08)
 
 ## How to do it
 

@@ -9,6 +9,7 @@ Premiums for life cover on you, your spouse or your children count for 80C in th
 - For: Salaried people, parents and the self-employed and business owners.
 - Law: Under the Income-tax Act, 1961 it was sections 80C and 10(10D). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 123.
 - Check it at: IRDAI, https://irdai.gov.in/
+- Sources: Income-tax Act, 2025: Schedule XV (payments that qualify under section 123), https://www.incometaxindia.gov.in/w/schedule-xv-2; Income-tax Act, 2025: section 123 (deductions for life insurance, provident fund and similar), https://www.incometaxindia.gov.in/w/section-123-96 (checked 2026-12-08)
 
 ## How to do it
 

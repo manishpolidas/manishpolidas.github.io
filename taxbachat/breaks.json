@@ -1086,8 +1086,13 @@
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "e-Filing portal: help on income tax returns",
+     "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -1202,8 +1207,17 @@
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025: section 123 (deductions for life insurance, provident fund and similar)",
+     "url": "https://www.incometaxindia.gov.in/w/section-123-96"
+    },
+    {
+     "name": "Income-tax Act, 2025: Schedule XV (payments that qualify under section 123)",
+     "url": "https://www.incometaxindia.gov.in/w/schedule-xv-2"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -1267,8 +1281,21 @@
     "name": "National Savings Institute",
     "url": "https://www.nsiindia.gov.in/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "National Savings Institute: small savings schemes",
+     "url": "https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=55"
+    },
+    {
+     "name": "National Savings Institute: interest rates",
+     "url": "https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=178"
+    },
+    {
+     "name": "Income-tax Act, 2025: Schedule XV (payments that qualify under section 123)",
+     "url": "https://www.incometaxindia.gov.in/w/schedule-xv-2"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -1332,8 +1359,17 @@
     "name": "SEBI",
     "url": "https://www.sebi.gov.in/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025: Schedule XV (payments that qualify under section 123)",
+     "url": "https://www.incometaxindia.gov.in/w/schedule-xv-2"
+    },
+    {
+     "name": "e-Filing portal: help on income tax returns",
+     "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -1396,8 +1432,21 @@
     "name": "National Savings Institute",
     "url": "https://www.nsiindia.gov.in/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "National Savings Institute: small savings schemes",
+     "url": "https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=55"
+    },
+    {
+     "name": "National Savings Institute: interest rates",
+     "url": "https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=178"
+    },
+    {
+     "name": "Income-tax Act, 2025: Schedule XV (payments that qualify under section 123)",
+     "url": "https://www.incometaxindia.gov.in/w/schedule-xv-2"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -1455,8 +1504,17 @@
     "name": "Reserve Bank of India",
     "url": "https://www.rbi.org.in/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025: Schedule XV (payments that qualify under section 123)",
+     "url": "https://www.incometaxindia.gov.in/w/schedule-xv-2"
+    },
+    {
+     "name": "National Savings Institute: small savings schemes",
+     "url": "https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=55"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -1514,8 +1572,17 @@
     "name": "IRDAI",
     "url": "https://irdai.gov.in/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025: Schedule XV (payments that qualify under section 123)",
+     "url": "https://www.incometaxindia.gov.in/w/schedule-xv-2"
+    },
+    {
+     "name": "Income-tax Act, 2025: section 123 (deductions for life insurance, provident fund and similar)",
+     "url": "https://www.incometaxindia.gov.in/w/section-123-96"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -1572,8 +1639,17 @@
     "name": "EPFO",
     "url": "https://www.epfindia.gov.in/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "EPFO: member services",
+     "url": "https://www.epfindia.gov.in/"
+    },
+    {
+     "name": "Income-tax Act, 2025: Schedule XV (payments that qualify under section 123)",
+     "url": "https://www.incometaxindia.gov.in/w/schedule-xv-2"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -1595,7 +1671,7 @@
    ],
    "watch_out": [
     "The 80C part is old regime only.",
-    "You can’t take money out freely while you work; only set advances are allowed."
+    "While you work, money comes out only as an advance or part-withdrawal for set reasons, such as illness, education, marriage or a home."
    ],
    "url": "https://manishpolidas.github.io/taxbachat/epf-and-vpf/",
    "markdown": "https://manishpolidas.github.io/taxbachat/epf-and-vpf.md"
@@ -1629,8 +1705,21 @@
     "name": "National Savings Institute",
     "url": "https://www.nsiindia.gov.in/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "National Savings Institute: small savings schemes",
+     "url": "https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=55"
+    },
+    {
+     "name": "National Savings Institute: interest rates",
+     "url": "https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=178"
+    },
+    {
+     "name": "Income-tax Act, 2025: Schedule XV (payments that qualify under section 123)",
+     "url": "https://www.incometaxindia.gov.in/w/schedule-xv-2"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -1691,8 +1780,17 @@
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025: Schedule XV (payments that qualify under section 123)",
+     "url": "https://www.incometaxindia.gov.in/w/schedule-xv-2"
+    },
+    {
+     "name": "Income-tax Act, 2025: section 123 (deductions for life insurance, provident fund and similar)",
+     "url": "https://www.incometaxindia.gov.in/w/section-123-96"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -1753,8 +1851,17 @@
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025: Schedule XV (payments that qualify under section 123)",
+     "url": "https://www.incometaxindia.gov.in/w/schedule-xv-2"
+    },
+    {
+     "name": "Income-tax Act, 2025: section 123 (deductions for life insurance, provident fund and similar)",
+     "url": "https://www.incometaxindia.gov.in/w/section-123-96"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -1877,8 +1984,21 @@
     "name": "National Savings Institute",
     "url": "https://www.nsiindia.gov.in/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "National Savings Institute: small savings schemes",
+     "url": "https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=55"
+    },
+    {
+     "name": "National Savings Institute: interest rates",
+     "url": "https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=178"
+    },
+    {
+     "name": "Income-tax Act, 2025: Schedule XV (payments that qualify under section 123)",
+     "url": "https://www.incometaxindia.gov.in/w/schedule-xv-2"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -2520,8 +2640,17 @@
     "name": "PFRDA (NPS)",
     "url": "https://www.pfrda.org.in/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025: section 124 (NPS contributions)",
+     "url": "https://www.incometaxindia.gov.in/w/section-124-94"
+    },
+    {
+     "name": "PFRDA: National Pension System",
+     "url": "https://www.pfrda.org.in/"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -2542,7 +2671,7 @@
     "Your PRAN and the contribution statement"
    ],
    "watch_out": [
-    "Old regime only.",
+    "Old regime only. Your employer’s NPS contribution is deductible in both regimes.",
     "Contributions to a child’s NPS Vatsalya account share the same ₹50,000.",
     "The money is mostly locked in until 60."
    ],
@@ -2796,8 +2925,17 @@
     "name": "PFRDA (NPS)",
     "url": "https://www.pfrda.org.in/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025: section 124 (NPS contributions)",
+     "url": "https://www.incometaxindia.gov.in/w/section-124-94"
+    },
+    {
+     "name": "PFRDA: National Pension System",
+     "url": "https://www.pfrda.org.in/"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -2820,7 +2958,7 @@
    ],
    "watch_out": [
     "Old regime only.",
-    "Before 18, only part of the money can come out, for education, illness or disability, and taking money out can make the deductions you claimed taxable."
+    "Before 18, only part of the money can come out, after three years and for set reasons such as education or illness. Check how a withdrawal is taxed before you take one."
    ],
    "url": "https://manishpolidas.github.io/taxbachat/nps-vatsalya/",
    "markdown": "https://manishpolidas.github.io/taxbachat/nps-vatsalya.md"
@@ -3021,8 +3159,13 @@
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "e-Filing portal: help on income tax returns",
+     "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -3514,8 +3657,13 @@
     "name": "PFRDA (NPS)",
     "url": "https://www.pfrda.org.in/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "PFRDA: National Pension System",
+     "url": "https://www.pfrda.org.in/"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -3525,7 +3673,7 @@
     },
     {
      "title": "Keep the cash within 60%",
-     "detail": "Up to 60% of the corpus is exempt; anything taken above that is taxed at your slab rate."
+     "detail": "Up to 60% of the corpus is exempt. PFRDA has let non-government subscribers take up to 80% as cash since December 2025, but the tax-free part stays at 60%, so tax on any extra cash is for you to check."
     },
     {
      "title": "Pick an annuity",
@@ -3537,7 +3685,7 @@
    ],
    "watch_out": [
     "Only 60% of the corpus is tax-free; any more taken as cash is taxed.",
-    "PFRDA sets how much must go into an annuity; check the current rule before you exit."
+    "PFRDA sets how much must go into an annuity, and the rule changed in December 2025; check the current one before you exit."
    ],
    "url": "https://manishpolidas.github.io/taxbachat/nps-lump-sum-at-60/",
    "markdown": "https://manishpolidas.github.io/taxbachat/nps-lump-sum-at-60.md"
@@ -3571,8 +3719,13 @@
     "name": "EPFO",
     "url": "https://www.epfindia.gov.in/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "EPFO: member services",
+     "url": "https://www.epfindia.gov.in/"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -3632,8 +3785,13 @@
     "name": "EPFO",
     "url": "https://www.epfindia.gov.in/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "EPFO: member services",
+     "url": "https://www.epfindia.gov.in/"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -4547,8 +4705,13 @@
     "name": "PFRDA (NPS)",
     "url": "https://www.pfrda.org.in/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "PFRDA: National Pension System",
+     "url": "https://www.pfrda.org.in/"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -8493,8 +8656,13 @@
     "name": "Income Tax Department",
     "url": "https://incometaxindia.gov.in/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "e-Filing portal: help on income tax returns",
+     "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -8718,8 +8886,13 @@
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "e-Filing portal: help on income tax returns",
+     "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -8777,8 +8950,13 @@
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "e-Filing portal: help on income tax returns",
+     "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -8836,8 +9014,13 @@
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "e-Filing portal: help on income tax returns",
+     "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -8888,16 +9071,21 @@
    ],
    "law": {
     "income_tax_act_1961": "139(4), 234F",
-    "income_tax_act_2025": "263",
+    "income_tax_act_2025": null,
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was sections 139(4) and 234F. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 263."
+    "in_words": "Under the Income-tax Act, 1961 it was sections 139(4) and 234F. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "e-Filing portal: help on income tax returns",
+     "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -8954,17 +9142,22 @@
    ],
    "law": {
     "income_tax_act_1961": "139(5)",
-    "income_tax_act_2025": "263",
+    "income_tax_act_2025": null,
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was section 139(5). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 263."
+    "in_words": "Under the Income-tax Act, 1961 it was section 139(5). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
    },
    "source": {
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
-   "sources": [],
-   "checked": null,
-   "changed_for_2026_27": "Open until 31 March 2027, up from 31 December.",
+   "sources": [
+    {
+     "name": "e-Filing portal: help on income tax returns",
+     "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns"
+    }
+   ],
+   "checked": "2026-12-08",
+   "changed_for_2026_27": "Open until 31 March 2027 (Finance Act 2026), up from 31 December.",
    "status": "open",
    "steps": [
     {
@@ -8984,7 +9177,7 @@
     "The acknowledgement number of your original return"
    ],
    "watch_out": [
-    "A fee may apply for revising after 31 December; check the portal before you file.",
+    "A revised return filed after 31 December carries a late fee, reported as ₹1,000 up to ₹5 lakh of income and ₹5,000 above; check the portal before you file.",
     "A late return can be revised too, within the same time."
    ],
    "url": "https://manishpolidas.github.io/taxbachat/revised-return-2025-26/",
@@ -9022,9 +9215,14 @@
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
-   "sources": [],
-   "checked": null,
-   "changed_for_2026_27": null,
+   "sources": [
+    {
+     "name": "e-Filing portal: help on income tax returns",
+     "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns"
+    }
+   ],
+   "checked": "2026-12-08",
+   "changed_for_2026_27": "From 2026-27 an updated return can also cut a loss you claimed, or answer a reassessment notice (Finance Act 2026).",
    "status": "open",
    "steps": [
     {
@@ -9046,7 +9244,7 @@
    ],
    "watch_out": [
     "It can’t lower your tax, raise a refund or add a loss.",
-    "You generally can’t file one for a year once the department has started a search, survey or assessment for it."
+    "Filing after a notice, search or survey has special rules and extra tax; check them or ask a chartered accountant first."
    ],
    "url": "https://manishpolidas.github.io/taxbachat/updated-return/",
    "markdown": "https://manishpolidas.github.io/taxbachat/updated-return.md"
@@ -9084,8 +9282,13 @@
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "e-Filing portal: help on income tax returns",
+     "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -9145,8 +9348,13 @@
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "e-Filing portal: help on income tax returns",
+     "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -9205,8 +9413,13 @@
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "e-Filing portal: help on income tax returns",
+     "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -9270,8 +9483,13 @@
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "e-Filing portal: help on income tax returns",
+     "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -9330,8 +9548,13 @@
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "e-Filing portal: help on income tax returns",
+     "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns"
+    }
+   ],
+   "checked": "2026-12-08",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [

@@ -9,6 +9,8 @@ Left income out of an earlier return? An updated return lets you declare it up t
 - For: Salaried people, the self-employed and business owners, investors and NRIs and returning Indians.
 - Law: Under the Income-tax Act, 1961 it was sections 139(8A) and 140B. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 263.
 - Check it at: Income-tax e-filing portal, https://www.incometax.gov.in/iec/foportal/
+- Changed for 2026-27: From 2026-27 an updated return can also cut a loss you claimed, or answer a reassessment notice (Finance Act 2026).
+- Sources: e-Filing portal: help on income tax returns, https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns (checked 2026-12-08)
 
 ## How to do it
 
@@ -24,6 +26,6 @@ Left income out of an earlier return? An updated return lets you declare it up t
 ## Watch out for
 
 - It can’t lower your tax, raise a refund or add a loss.
-- You generally can’t file one for a year once the department has started a search, survey or assessment for it.
+- Filing after a notice, search or survey has special rules and extra tax; check them or ask a chartered accountant first.
 
 Page: https://manishpolidas.github.io/taxbachat/updated-return/. Tax year 2026-27, updated 7 December 2026. Information, not advice.

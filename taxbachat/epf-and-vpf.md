@@ -9,6 +9,7 @@ Your 12% EPF contribution and any voluntary extra (VPF) count for 80C in the old
 - For: Salaried people and government employees.
 - Law: Under the Income-tax Act, 1961 it was sections 80C and 10(12). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 123.
 - Check it at: EPFO, https://www.epfindia.gov.in/
+- Sources: EPFO: member services, https://www.epfindia.gov.in/; Income-tax Act, 2025: Schedule XV (payments that qualify under section 123), https://www.incometaxindia.gov.in/w/schedule-xv-2 (checked 2026-12-08)
 
 ## How to do it
 
@@ -23,6 +24,6 @@ Your 12% EPF contribution and any voluntary extra (VPF) count for 80C in the old
 ## Watch out for
 
 - The 80C part is old regime only.
-- You can’t take money out freely while you work; only set advances are allowed.
+- While you work, money comes out only as an advance or part-withdrawal for set reasons, such as illness, education, marriage or a home.
 
 Page: https://manishpolidas.github.io/taxbachat/epf-and-vpf/. Tax year 2026-27, updated 7 December 2026. Information, not advice.

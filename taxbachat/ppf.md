@@ -9,6 +9,7 @@ PPF takes ₹500 to ₹1.5 lakh a year for 15 years. Deposits count for 80C in t
 - For: Salaried people, the self-employed and business owners, investors and parents.
 - Law: Under the Income-tax Act, 1961 it was sections 80C and 10(11). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 123.
 - Check it at: National Savings Institute, https://www.nsiindia.gov.in/
+- Sources: National Savings Institute: small savings schemes, https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=55; National Savings Institute: interest rates, https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=178; Income-tax Act, 2025: Schedule XV (payments that qualify under section 123), https://www.incometaxindia.gov.in/w/schedule-xv-2 (checked 2026-12-08)
 
 ## How to do it
 

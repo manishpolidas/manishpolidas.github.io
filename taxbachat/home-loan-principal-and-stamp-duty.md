@@ -9,6 +9,7 @@ The principal part of your home-loan EMIs, plus stamp duty and registration fees
 - For: Homeowners and home-loan borrowers and salaried people.
 - Law: Under the Income-tax Act, 1961 it was section 80C. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 123.
 - Check it at: Income-tax e-filing portal, https://www.incometax.gov.in/iec/foportal/
+- Sources: Income-tax Act, 2025: Schedule XV (payments that qualify under section 123), https://www.incometaxindia.gov.in/w/schedule-xv-2; Income-tax Act, 2025: section 123 (deductions for life insurance, provident fund and similar), https://www.incometaxindia.gov.in/w/section-123-96 (checked 2026-12-08)
 
 ## How to do it
 

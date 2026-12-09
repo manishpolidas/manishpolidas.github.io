@@ -9,6 +9,7 @@ In the old regime, resident individuals with taxable income up to ₹5 lakh get 
 - For: Salaried people, senior citizens and students and first-jobbers.
 - Law: Under the Income-tax Act, 1961 it was section 87A. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 156.
 - Check it at: Income-tax e-filing portal, https://www.incometax.gov.in/iec/foportal/
+- Sources: e-Filing portal: help on income tax returns, https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns (checked 2026-12-08)
 
 ## How to do it
 

@@ -9,6 +9,7 @@ A five-year tax-saver deposit at a bank, or a five-year post office time deposit
 - For: Salaried people, senior citizens and investors.
 - Law: Under the Income-tax Act, 1961 it was section 80C. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 123.
 - Check it at: Reserve Bank of India, https://www.rbi.org.in/
+- Sources: Income-tax Act, 2025: Schedule XV (payments that qualify under section 123), https://www.incometaxindia.gov.in/w/schedule-xv-2; National Savings Institute: small savings schemes, https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=55 (checked 2026-12-08)
 
 ## How to do it
 

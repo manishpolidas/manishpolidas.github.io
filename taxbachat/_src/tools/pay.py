@@ -528,4 +528,91 @@ def tools(ui):
         verified=VERIFIED,
     )
 
-    return [inhand, bonus, hike, offers]
+    # ================================================================== 5. First job
+    month_opts = [(str(i), name + (" 2026" if i < 9 else " 2027")) for i, name in enumerate(
+        ["April", "May", "June", "July", "August", "September", "October", "November", "December", "January", "February", "March"])]
+    first_form = (
+        fs("Your first job",
+           fld("ctc", "Yearly CTC from your offer letter", "The total for a full year", "6,00,000", p="salary")
+           + sel("month", "Month you joined, in tax year 2026-27", month_opts, "April 2026 to March 2027", pick="3")
+           + fld("join", "Joining bonus", "Paid in this tax year, if any", "0")
+           + fld("other", "Other income this year", "An internship stipend or interest, before or alongside the job", "0")
+           + sel("state", "Your state", state_opts, "For professional tax", p="state")
+           + seg("regime", "Regime", [("new", "New"), ("old", "Old")], "Your employer uses the new regime unless you tell it otherwise", p="regime"))
+        + opt("More detail",
+              fld("basicPct", "Basic pay as a share of CTC", "A percentage. Blank means 50%", "50", dec=True)
+              + seg("pf", "Your PF is worked on", [("full", "Full basic pay"), ("cap", "Wage ceiling only")])
+              + seg("city", "Where you live", [("metro", "Big 8 city"), ("other", "Elsewhere")], p="city", pick=1)
+              + fld("rent", "Rent you pay a year", "Old regime only", "0", p="rent")
+              + fld("other80c", "Other 80C savings a year", "Your own PF already counts. Old regime only")
+              + fld("dedOther", "Other old-regime deductions a year", "80D, education-loan interest"), "Optional")
+    )
+    first = dict(
+        slug="first-job-tax-calculator", group="salary", order=18,
+        name="First job tax calculator",
+        blurb="Joined this year? See the salary you earn in tax year 2026-27, the tax (often nil), the TDS your employer should cut and whether to file a return.",
+        keywords=["first job", "fresher", "new joinee", "joined this year", "part year salary", "campus", "graduate", "do i need to file itr", "form 16"],
+        h1="First job tax calculator",
+        lede="Type your CTC and the month you joined. You will see the salary you earn this tax year, the tax on it, which is often nil, "
+             "the TDS your employer should cut, and whether you should file a return anyway.",
+        form=first_form, script="t/pay-first.js", scripts=("t/pay-core.js",),
+        example={"ctc": "600000", "month": "3", "state": "DL", "regime": "new"},
+        data=data,
+        who=["student", "salaried"],
+        related=["standard-deduction", "rebate-87a-new-regime", "claim-a-tds-refund", "check-ais-and-form-26as", "choose-the-cheaper-regime",
+                 "epf-and-vpf", "file-on-time-to-keep-old-regime"],
+        out_title="Your first tax year, 2026-27",
+        empty="Enter your CTC and the month you joined.",
+        assume="You join on the first of the month you pick and stay to 31 March 2027, earn only this salary (plus what you type), and are a resident under 60. "
+               "A CTC is taken to include your employer’s PF and gratuity. Tax is worked on the salary earned in the months you work.",
+        sections=[
+            ("How it works", steps([
+                ("Count your months", "Tax year 2026-27 runs from 1 April 2026 to 31 March 2027. If you joined in July you work 9 months of it, so only 9 months of pay are taxed this year."),
+                ("Turn the CTC into pay", "The employer’s PF and gratuity come out of the CTC to give fixed pay. Part-year pay is the fixed pay for the months you work."),
+                ("Tax that pay", "The standard deduction of ₹75,000 (₹50,000 in the old regime) comes off, and the slabs and rebate do the rest. In the new regime a resident pays no tax up to ₹12 lakh of taxable income."),
+                ("TDS and the return", "Your employer cuts tax at source (TDS) under section 392 of the Income-tax Act, 2025 over the months you work. The return then settles the year."),
+            ])),
+            ("A worked example", "<p>CTC ₹6,00,000, joined in July 2026, new regime, living in Delhi. Employer’s PF is 12% of basic pay ₹3,00,000, which is ₹36,000, and gratuity is "
+             "4.81% of basic pay, ₹14,430, so fixed pay is ₹6,00,000 − ₹36,000 − ₹14,430 = ₹5,49,570 a year. You work 9 months, so you earn "
+             "₹5,49,570 × 9 ÷ 12 = ₹4,12,178. After the ₹75,000 standard deduction, taxable income is ₹3,37,178. That is under ₹4 lakh, "
+             "so there is no tax, and no return is compulsory. Filing is still worth it, for the reasons below.</p>"
+             "<p>In the old regime, the same pay leaves ₹3,62,178 after the ₹50,000 standard deduction, which is over the old regime’s ₹2.5 lakh limit. "
+             "Tax is nil after the rebate, but a return is compulsory.</p>"),
+            ("Should you file a return if you owe nothing?", ui.bullets([
+                "<b>You must</b> if your income before deductions is above the basic exemption: ₹4 lakh in the new regime or ₹2.5 lakh in the old regime.",
+                "<b>You should</b> if any TDS was cut. Only a return gets it back as a refund. See the break on " + ui.brk("claim-a-tds-refund", "claiming a TDS refund") + ".",
+                "<b>You should</b> for proof of income. Visa officers, banks and landlords ask for ITRs; a return is accepted when payslips are not.",
+                "<b>You build a record.</b> A filed return helps with a loan, a visa or a later refund, whatever it says this year.",
+            ])),
+            ("Your starter checklist", ui.bullets([
+                "Get a PAN and link it to Aadhaar. Without a PAN your employer must deduct tax at a much higher rate.",
+                "Activate your UAN, the number for your PF account, and use the same one for every job.",
+                "Decide the regime and tell payroll early: the new regime is the default; to use the old one give your employer your investment declaration, Form 124 (it replaced Form 12BB).",
+                "Keep rent receipts, insurance premiums and investment proofs if you will claim them.",
+                "After March, collect Form 130 (formerly Form 16) and check it against your AIS (Annual Information Statement) in the e-filing portal.",
+                f"File your return by 31 July 2027. See the {tool('pan-aadhaar-link-guide', 'PAN and Aadhaar guide')} for the link.",
+            ])),
+            ("Common mistakes", ui.bullets([
+                "Believing that no tax means no return. Check the limit, and file if TDS was cut.",
+                "Working the tax on a full year of CTC. Only the months you work this year count.",
+                "Not telling payroll your PAN, or giving a wrong one.",
+                "Ignoring professional tax: your state may take it from your pay.",
+                "Missing an old employer’s pay. If you worked elsewhere this year, use the " + tool("two-employers-tax-calculator", "two employers calculator") + ".",
+            ])),
+            ("Questions", faq([
+                ("My employer cut TDS even though my income is low. What now?", "Ask payroll to check that it is using the new regime and has applied the rebate. Whatever stays cut comes back as a refund when you file your return."),
+                ("Which regime should a fresher choose?", "Usually the new one: with few deductions the new regime’s ₹12 lakh no-tax limit wins. The old regime helps only with large HRA, 80C and loan claims."),
+                ("Do I need Form 130?", "It is the certificate of your salary and tax deducted, and it makes filing easy. If your employer cut no tax you may get one all the same."),
+                ("Does the ₹12 lakh limit apply to part of a year?", "It applies to your taxable income for the year. A part year’s pay is lower, so you are even more likely to be under it."),
+            ])),
+            ("More", ui.bullets([
+                f"{tool('in-hand-salary-calculator', 'In-hand salary calculator')}: your monthly take-home.",
+                f"{tool('which-itr-form', 'Which ITR form')}: pick your form.",
+                f"{tool('pre-filing-checklist', 'Pre-filing checklist')}: before you file.",
+            ])),
+        ],
+        sources=pay_sources[3:8] + pay_sources[0:2],
+        verified=VERIFIED,
+    )
+
+    return [inhand, bonus, hike, offers, first]

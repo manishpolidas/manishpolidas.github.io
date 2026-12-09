@@ -423,4 +423,110 @@ def tools(ui):
         sources=[ACT, MEMO, ("AMFI: investor education on capital gains statements", "https://www.amfiindia.com/")],
         verified=VERIFIED,
     ))
+
+    # ------------------------------------------------------------------ tax-loss harvesting
+    hrow = (
+        fld("nm_{i}", "Holding", "Optional: its name", "XYZ Ltd", kind="text")
+        + sel("ak_{i}", "What it is", [("eq", "Listed shares or an equity-oriented fund"),
+                                       ("ot", "Anything else: debt fund, gold, unlisted shares")], pick="eq")
+        + seg("tm_{i}", "Held", [("lt", "Past the long-term date"), ("st", "Not yet")],
+              "Over 12 months for shares and equity funds, over 24 for other assets, never for debt funds bought from April 2023")
+        + fld("ug_{i}", "Gain or loss on it now", "₹. A loss with a minus, like -40,000", "-40,000", neg=True)
+        + fld("vl_{i}", "Its value now", "₹. Optional: used to estimate trading costs", "1,00,000")
+    )
+    hv_form = (
+        ui.fs("Booked so far this year",
+              fld("g_st", "Short-term gains on listed shares and equity funds", "A net loss with a minus", "0", neg=True)
+              + fld("g_lt", "Long-term gains on listed shares and equity funds", "A net loss with a minus", "0", neg=True)
+              + ui.opt("Other gains and losses carried in",
+                       fld("g_sto", "Short-term gains on other assets", "Debt funds, unlisted shares: taxed at your slab rate", neg=True)
+                       + fld("g_lto", "Long-term gains on other assets", "Taxed at 12.5%", neg=True)
+                       + fld("bf_st", "Short-term losses brought forward", "Filed on time in earlier years")
+                       + fld("bf_lt", "Long-term losses brought forward", "Filed on time in earlier years")),
+              "Your capital gains statement or broker’s profit and loss report shows these for the year to date.")
+        + ui.rep("p", "Holdings you could sell", hrow, label="Holding", add="Add another holding", most=20,
+                 note="Your broker’s holdings report shows each one’s unrealised gain or loss.")
+        + person(ui)
+        + ui.fs("Cost of trading", fld("cp", "Cost of selling and buying back, as a % of the value",
+                                       "About 0.25% for shares at a discount broker: STT on both sides, stamp duty, GST, charges. Mutual funds cost less.",
+                                       "0.25", dec=True, val="0.25"))
+    )
+    out.append(dict(
+        slug="tax-loss-harvesting-calculator",
+        group="invest",
+        also=["tax"],
+        order=13,
+        name="Tax-loss harvesting calculator",
+        blurb="Which losses to book before 31 March to cut tax on this year’s gains, which gains to book tax-free, and the tax saved.",
+        keywords=["tax loss harvesting", "book losses", "set off", "carry forward", "loss", "1.25 lakh", "ltcg harvesting",
+                  "march", "wash sale", "stcg", "unrealised"],
+        h1="Tax-loss harvesting calculator",
+        lede="Enter the gains you have booked so far this year and the holdings you could sell. You see which losses are worth "
+             "booking to cut this year’s tax, which long-term gains you can book inside the ₹1.25 lakh free limit, "
+             "and what trading costs would eat.",
+        form=hv_form,
+        script="t/eq-harvest.js",
+        scripts=("t/eq-common.js",),
+        example={"g_st": "100000", "g_lt": "50000", "nm_1": "Loss-making fund", "ak_1": "eq", "tm_1": "st", "ug_1": "-60000",
+                 "vl_1": "100000", "nm_2": "Long-held shares", "ak_2": "eq", "tm_2": "lt", "ug_2": "300000", "vl_2": "500000",
+                 "inc": "2000000", "regime": "new", "cp": "0.25"},
+        empty="Enter your gains so far and the holdings you could sell.",
+        related=["tax-loss-harvesting", "harvest-long-term-gains", "ltcg-exemption-on-shares", "carry-forward-losses",
+                 "set-off-fo-losses", "long-term-holding-periods"],
+        assume="Assumes tax year 2026-27 (to 31 March 2027), that you keep your other income as entered, and that the holdings are "
+               "capital assets and not stock-in-trade. Whether to buy back is yours to decide.",
+        sections=[
+            ("What the law lets you do", ui.bullets([
+                "<b>Short-term loss</b> against any capital gain, short or long term (section 108 of the Income-tax Act, 2025).",
+                "<b>Long-term loss</b> only against long-term gains.",
+                "<b>Unused losses</b> carry forward for 8 tax years (section 111), set off the same way, but only if you file your return "
+                "by the due date (section 121). A belated return loses the carry-forward.",
+                "<b>Gains and losses are netted automatically</b> in your return. You choose what to sell and when; the set-off follows. "
+                "This calculator sets losses against the gains that cost most tax first.",
+                "<b>Capital losses cannot be set off against salary, interest or other income.</b>"])),
+            ("How the calculator decides", ui.steps([
+                ("Tax on your gains so far", "Your booked gains, after brought-forward losses, taxed at 20%, 12.5% over ₹1.25 lakh, or your slab rate."),
+                ("Try each loss", "Booking a loss only saves tax if there is a gain to set it against that is actually taxed. A long-term "
+                 "loss against long-term gains under ₹1.25 lakh saves nothing this year."),
+                ("Count the cost", "Selling and buying back costs STT, stamp duty, GST and brokerage. A loss is booked only if the tax saved is more than that."),
+                ("Use the free limit", "Any room left under ₹1.25 lakh of long-term gains on listed shares and equity funds is filled "
+                 "with gains from your long-held holdings, which raises your cost for next time."),
+            ])),
+            ("A worked example", "<p>This year you have booked ₹1,00,000 of short-term gains and ₹50,000 of long-term gains on listed shares and "
+             "funds. Your other income is ₹20 lakh. A fund bought a few months ago is down ₹60,000, and some long-held shares are up ₹3,00,000.</p>"
+             + ui.table(["Move", "Effect"],
+                        [["Book the ₹60,000 loss", "Sets off against the ₹1,00,000 short-term gain at 20%: saves ₹60,000 × 20% × 1.04 = ₹12,480"],
+                         ["Book ₹75,000 of the long-term gain", "Fills the rest of the ₹1.25 lakh free limit (₹1.25 lakh − ₹50,000). No tax now, and a higher cost later"],
+                         ["Trading costs", "About 0.25% of the value sold, a few hundred rupees here"]])
+             + "<p>The example is filled in on this page.</p>"),
+            ("Buying back: what the law says", "<p>You can sell a loss-making holding and buy it, or something like it, back later. "
+             "Indian tax law has no <em>wash-sale rule</em> that disallows the loss because you bought again, as the United States does. "
+             "But that is not the same as safe:</p>" + ui.bullets([
+                 "A sale and purchase of the same shares on the same day can be netted as an intraday (speculative) trade, whose loss is a business loss, not a capital loss.",
+                 "A transaction arranged only to create a tax loss can be challenged as not genuine, and the general anti-avoidance rule (Chapter on impermissible avoidance arrangements, section 179 and after) can apply to arrangements whose main purpose is a tax benefit.",
+                 "Specific rules ignore losses on shares or units bought just before a record date and sold soon after, if a bonus issue or an exempt dividend is involved (section 175).",
+                 "Buying back at a higher price, or waiting out the market, is a real risk: you may lose more than you save."])
+             + "<p>This page does not say that buying back is safe. For large amounts, ask a chartered accountant.</p>"),
+            ("Mistakes people make", ui.bullets([
+                "<b>Booking a long-term loss to cut short-term tax.</b> A long-term loss cannot reduce a short-term gain.",
+                "<b>Booking a long-term loss when long-term gains are under ₹1.25 lakh.</b> It would be wasted: those gains were not taxed anyway. It may still be worth carrying forward.",
+                "<b>Leaving it to the last day.</b> Sell a few trading days before 31 March, so settlement and holidays do not push the sale into the next year.",
+                "<b>Ignoring costs.</b> STT is paid on both the sale and the purchase of shares, and it is not allowed as a cost against the gain.",
+                "<b>Forgetting to file on time.</b> Losses carry forward only if the return that shows them is filed by the due date."])),
+            ("Questions", ui.faq([
+                ("Can I set a loss against F&O or intraday profits?",
+                 "No: those are business income. A capital loss cannot be set off against business income. "
+                 f"See {ui.brk('set-off-fo-losses')}."),
+                ("How long can I carry a loss forward?",
+                 "8 tax years after the year it arose, if you file your return for that year by the due date. Carried-forward losses are set off in the same way."),
+                ("Does harvesting gains help if I will not sell the shares again?",
+                 "It costs trading charges and saves nothing if you would never sell above the free limit. It helps if you expect to sell later, because your "
+                 f"cost goes up. See {ui.brk('harvest-long-term-gains')}."),
+                ("What about my mutual fund SIP lots?",
+                 f"Units sell first-in first-out, so you cannot pick a loss-making lot. Use the {ui.tool('sip-capital-gains-calculator', 'SIP capital gains calculator')} to see which lots a sale would use."),
+            ])),
+        ],
+        sources=[ACT, MEMO],
+        verified=VERIFIED,
+    ))
     return out

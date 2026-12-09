@@ -193,6 +193,8 @@ Each runs in the browser; nothing you type leaves it.
 - [NSC calculator](https://manishpolidas.github.io/taxbachat/nsc-calculator/): National Savings Certificate: maturity value, the interest to declare each year, and the 80C on reinvested interest.
 - [Tax-saver FD calculator](https://manishpolidas.github.io/taxbachat/tax-saver-fd-calculator/): A five-year tax-saver deposit after tax on the interest, with the 80C saving, TDS, and PPF and ELSS side by side.
 - [Kisan Vikas Patra (KVP) calculator](https://manishpolidas.github.io/taxbachat/kvp-calculator/): When your KVP doubles, the interest year by year, and the tax if you declare it each year or all at maturity.
+- [Intraday trading tax calculator](https://manishpolidas.github.io/taxbachat/intraday-tax-calculator/): Tax on intraday share profits at your slab rate, what a loss can offset, your turnover, the tax audit test and advance tax.
+- [F&O tax calculator](https://manishpolidas.github.io/taxbachat/fo-tax-calculator/): Tax on futures and options profit, what a loss saves and carries forward, your turnover, the tax audit test and advance tax.
 
 ## Other pages
 

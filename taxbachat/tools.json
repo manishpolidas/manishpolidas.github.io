@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 9,
+ "count": 11,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -160,6 +160,67 @@
     "amt": "100000"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "intraday-tax-calculator",
+   "name": "Intraday trading tax calculator",
+   "group": "invest",
+   "blurb": "Tax on intraday share profits at your slab rate, what a loss can offset, your turnover, the tax audit test and advance tax.",
+   "url": "https://manishpolidas.github.io/taxbachat/intraday-tax-calculator/",
+   "keywords": [
+    "intraday",
+    "speculative",
+    "speculation",
+    "day trading",
+    "stt",
+    "43(5)",
+    "turnover",
+    "tax audit",
+    "itr-3",
+    "trader",
+    "carry forward"
+   ],
+   "example": {
+    "win": "300000",
+    "lose": "100000",
+    "brk": "20000",
+    "stt": "5000",
+    "salary": "1500000"
+   },
+   "empty": "Enter your trades to see the tax."
+  },
+  {
+   "slug": "fo-tax-calculator",
+   "name": "F&O tax calculator",
+   "group": "invest",
+   "blurb": "Tax on futures and options profit, what a loss saves and carries forward, your turnover, the tax audit test and advance tax.",
+   "url": "https://manishpolidas.github.io/taxbachat/fo-tax-calculator/",
+   "keywords": [
+    "f&o",
+    "fno",
+    "futures",
+    "options",
+    "derivatives",
+    "trading loss",
+    "44ab",
+    "tax audit",
+    "turnover",
+    "itr-3",
+    "stt",
+    "trader",
+    "carry forward",
+    "set off"
+   ],
+   "example": {
+    "fprof": "100000",
+    "floss": "250000",
+    "brk": "15000",
+    "stt": "10000",
+    "salary": "1500000",
+    "other": "100000",
+    "stcg": "200000"
+   },
+   "empty": "Enter your F&O profit and loss to see the tax."
   }
  ]
 }

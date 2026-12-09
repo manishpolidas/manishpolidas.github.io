@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 53,
+ "count": 56,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -664,6 +664,46 @@
    "empty": "Add your foreign income and the tax paid on it to see your credit."
   },
   {
+   "slug": "property-capital-gains-calculator",
+   "name": "Property capital gains calculator",
+   "group": "invest",
+   "blurb": "Tax on selling land or a building: indexation or 12.5%, the 1 April 2001 value, the stamp duty rule and the buyer’s TDS.",
+   "url": "https://manishpolidas.github.io/taxbachat/property-capital-gains-calculator/",
+   "keywords": [
+    "property",
+    "land",
+    "plot",
+    "flat",
+    "house",
+    "sale",
+    "capital gains",
+    "indexation",
+    "cii",
+    "cost inflation index",
+    "stamp duty value",
+    "circle rate",
+    "50c",
+    "194ia",
+    "tds",
+    "inherited",
+    "2001"
+   ],
+   "example": {
+    "pdate": "2015-06-10",
+    "pcost": "4500000",
+    "impd_1": "2019-03-15",
+    "impa_1": "500000",
+    "sdate": "2026-08-20",
+    "sprice": "9000000",
+    "stamp": "9000000",
+    "tcost": "100000",
+    "salary": "1500000",
+    "res": "res",
+    "regime": "new"
+   },
+   "empty": "Enter your property’s purchase and sale details to see the tax."
+  },
+  {
    "slug": "retirement-corpus-calculator",
    "name": "Retirement corpus calculator",
    "group": "money",
@@ -766,6 +806,41 @@
     "d80s": "30000"
    },
    "empty": "Enter your salary and what you plan to claim."
+  },
+  {
+   "slug": "capital-gains-exemption-calculator",
+   "name": "Capital gains exemption calculator",
+   "group": "invest",
+   "blurb": "Plan sections 54, 54F, 54EC and 54B: how much to put into a house, bonds or land, and the tax that is left.",
+   "url": "https://manishpolidas.github.io/taxbachat/capital-gains-exemption-calculator/",
+   "keywords": [
+    "54",
+    "54f",
+    "54ec",
+    "54b",
+    "exemption",
+    "capital gains account",
+    "bonds",
+    "reinvest",
+    "new house",
+    "rec bonds",
+    "pfc",
+    "sale of property",
+    "82",
+    "85",
+    "86"
+   ],
+   "example": {
+    "gain": "5000000",
+    "asset": "house",
+    "sdate": "2026-08-20",
+    "newhouse": "3000000",
+    "bonds": "0",
+    "salary": "0",
+    "res": "res",
+    "regime": "new"
+   },
+   "empty": "Enter your long-term gain to see how to save the tax on it."
   },
   {
    "slug": "goal-savings-calculator",
@@ -900,6 +975,40 @@
     "salary": "600000"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "gold-tax-calculator",
+   "name": "Gold tax calculator",
+   "group": "invest",
+   "blurb": "Tax on selling gold, jewellery, gold ETFs and funds, digital gold and Sovereign Gold Bonds, with the new bond rule.",
+   "url": "https://manishpolidas.github.io/taxbachat/gold-tax-calculator/",
+   "keywords": [
+    "gold",
+    "jewellery",
+    "sgb",
+    "sovereign gold bond",
+    "etf",
+    "gold fund",
+    "digital gold",
+    "gold tax",
+    "24 months",
+    "12.5%",
+    "gst",
+    "gold loan",
+    "grandfathering"
+   ],
+   "example": {
+    "kind": "phys",
+    "bdate": "2023-01-01",
+    "cost": "2000000",
+    "gst": "60000",
+    "sdate": "2026-08-20",
+    "proceeds": "3000000",
+    "salary": "0",
+    "res": "res",
+    "regime": "new"
+   },
+   "empty": "Enter your gold’s purchase and sale details to see the tax."
   },
   {
    "slug": "life-insurance-cover-calculator",

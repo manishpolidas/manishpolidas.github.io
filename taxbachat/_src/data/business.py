@@ -102,7 +102,7 @@ B = [
         topic="biz", kind="Deduction", by="Y", regime="both",
         upto=0, basis="", rate=0.312,
         dl="", who=["biz"],
-        old="30-37", new="", src="efile",
+        old="30-37", new="28-34", src="efile",
         steps=[
             ("Keep books and bills", "Record every receipt and payment, and keep invoices, bank statements and GST invoices for purchases."),
             ("Separate personal from business", "Only the business share of a phone, car or home counts. A separate bank account makes this easy."),
@@ -115,8 +115,13 @@ B = [
         ],
         watch=[
             "Personal spending, fines and penalties never count.",
-            "Business turnover above ₹1 crore (₹10 crore if cash receipts and payments are each 5% or less), or professional receipts above ₹50 lakh, need a tax audit.",
+            "Business turnover above ₹1 crore (₹10 crore if cash receipts and payments are each 5% or less), or professional receipts above ₹50 lakh, need a tax audit, now reported in Form 26 instead of Forms 3CA, 3CB and 3CD.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, as amended by the Finance Act, 2026: sections 28 to 37 and 63 (Income Tax Department)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+            ("Form 26, the tax audit report (Income Tax Department)", "https://www.incometaxindia.gov.in/documents/d/guest/form-no-26-1"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="depreciation-and-the-180-day-rule",
@@ -126,7 +131,7 @@ B = [
         topic="biz", kind="Timing", by="Y", regime="both",
         upto=0, basis="", rate=0.312,
         dl="mar31", who=["biz"],
-        old="32", new="", src="efile",
+        old="32", new="33", src="efile",
         steps=[
             ("Know the rates", "Computers and software 40%, most plant and machinery 15%, cars 15%, furniture 10%, each on the written-down value of its block."),
             ("Mind the 180 days", "An asset put to use for fewer than 180 days in the year gets half the rate that year; the rest comes in later years."),
@@ -135,19 +140,24 @@ B = [
         ],
         need=["Purchase invoices and the date each asset was put to use"],
         watch=[
-            "On presumptive tax (44AD or 44ADA) there is no separate depreciation; it's built into the deemed profit.",
+            "On presumptive tax (section 58, the old 44AD and 44ADA) there is no separate depreciation; it's built into the deemed profit.",
             "Pay over ₹10,000 in cash for an asset and that payment is left out of its cost.",
         ],
+        refs=[
+            ("Section 33 of the Income-tax Act, 2025: depreciation (Income Tax Department)", "https://www.incometaxindia.gov.in/w/section-33-187"),
+            ("Income-tax Act, 2025, as amended by the Finance Act, 2026 (Income Tax Department)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="one-advance-tax-payment-for-presumptive-tax",
         name="One advance tax payment by 15 March on presumptive tax",
         short="Advance tax in one go",
-        line="On presumptive tax under 44AD or 44ADA, you can pay the whole year's advance tax in one instalment by 15 March instead of four, with no interest for the earlier dates.",
+        line="On presumptive tax for a business or profession (the old 44AD and 44ADA, now section 58), you can pay the whole year's advance tax in one instalment by 15 March instead of four, with no interest for the earlier dates.",
         topic="biz", kind="No penalty", by="Y", regime="both",
         upto=0, basis="", rate=0.312,
         dl="mar15", who=["biz"],
-        old="211", new="", src="efile",
+        old="211", new="408", src="efile",
         steps=[
             ("Estimate the year's tax", "Work out tax on your presumptive profit plus any other income, less TDS already deducted."),
             ("Pay by 15 March", "Use e-Pay Tax on the e-filing portal and choose advance tax for tax year 2026-27."),
@@ -161,6 +171,11 @@ B = [
             "If your tax after TDS is under ₹10,000, no advance tax is needed at all.",
             "Miss 31 March and interest of 1% a month runs until you pay.",
         ],
+        refs=[
+            ("Tax payments FAQs: advance tax under the Income-tax Act, 2025 (e-filing portal)", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/tax-payments-faq"),
+            ("FAQs on presumptive taxation (Income Tax Department)", "https://www.incometaxindia.gov.in/documents/d/guest/faqs-on-tax-on-presumptive-taxation-scheme"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="pay-msme-suppliers-within-45-days",
@@ -170,7 +185,7 @@ B = [
         topic="biz", kind="Timing", by="Y", regime="both",
         upto=0, basis="", rate=0.312,
         dl="mar31", who=["biz"],
-        old="43B(h)", new="", src="efile",
+        old="43B(h)", new="37(2)(g)", src="efile",
         steps=[
             ("Find your MSME suppliers", "Ask suppliers for their Udyam registration. The rule covers micro and small enterprises, not medium ones."),
             ("Pay within the time", "Within the agreed time up to 45 days, or 15 days with no written agreement, from accepting the goods or services."),
@@ -181,10 +196,14 @@ B = [
             "Invoice and acceptance dates for each bill",
         ],
         watch=[
-            "Paying after 31 March but before you file doesn't save it, unlike other expenses under section 43B.",
+            "Paying after 31 March but before you file doesn't save it, unlike taxes, PF and the other items in the same rule (section 37, the old 43B).",
             "Suppliers who are traders aren't covered, even with Udyam registration.",
             "Presumptive taxpayers aren't affected, since they don't claim expenses.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, as amended by the Finance Act, 2026: section 37 (Income Tax Department)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="new-employee-deduction",
@@ -194,21 +213,26 @@ B = [
         topic="biz", kind="Deduction", by="C", regime="both",
         upto=0, basis="", rate=0.312,
         dl="", who=["biz", "startup"],
-        old="80JJAA", new="", src="efile",
+        old="80JJAA", new="146", src="efile",
         steps=[
-            ("Check you're covered", "The business must be liable to a tax audit under section 44AB, and the new hires must add to your total headcount."),
+            ("Check you're covered", "The business must be liable to a tax audit under section 63 (the old 44AB), and the new hires must add to your total headcount."),
             ("Count qualifying employees", "Each must earn ₹25,000 a month or less, work at least 240 days in the year (150 for apparel, footwear and leather) and be in EPF."),
             ("Pay by bank", "Salaries paid in cash don't count towards the deduction."),
-            ("Get the accountant's report", "A CA certifies the claim (the old Form 10DA) before the return's due date, and you claim 30% of the new employees' pay that year and the two after."),
+            ("Get the accountant's report", "A CA certifies the claim in Form 34 (the old Form 10DA), filed with the tax audit report by its due date. You claim 30% of the new employees' pay that year and the two after."),
         ],
         need=[
             "Payroll and EPF records for the new hires",
-            "A CA's report before the return is due",
+            "A CA's report in Form 34, filed with the tax audit report",
         ],
         watch=[
             "Employees whose EPF is paid entirely by the government don't count.",
             "Staff who leave before 240 days don't count that year.",
         ],
+        refs=[
+            ("Section 146 of the Income-tax Act, 2025 (Income Tax Department)", "https://www.incometaxindia.gov.in/w/section-146-91"),
+            ("Form 34 FAQs (Income Tax Department)", "https://www.incometaxindia.gov.in/documents/d/guest/form-34-faqs"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="pay-family-for-real-work",
@@ -218,7 +242,7 @@ B = [
         topic="biz", kind="Structure", by="Y", regime="both",
         upto=0, basis="", rate=0.312,
         dl="", who=["biz", "parent"],
-        old="40A(2), 64(1)(ii)", new="", src="itd",
+        old="40A(2), 64(1)(ii), 64(1A)", new="36, 99", src="itd",
         steps=[
             ("Give them real work", "Write down the role and the hours, and make sure they actually do it."),
             ("Pay what you'd pay an outsider", "Pay above the market rate for the work can be disallowed as excessive."),
@@ -232,6 +256,11 @@ B = [
             "A spouse's pay is added back to your income unless they have professional or technical qualifications for the job.",
             "A minor child's income is usually added to yours, unless it comes from their own manual work or skill.",
         ],
+        refs=[
+            ("FAQs on clubbing of income under section 99 (Income Tax Department)", "https://www.incometaxindia.gov.in/documents/d/guest/faqs-on-clubbing-of-income"),
+            ("Income-tax Act, 2025, as amended by the Finance Act, 2026: sections 36 and 99 (Income Tax Department)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="home-office-costs-for-freelancers",

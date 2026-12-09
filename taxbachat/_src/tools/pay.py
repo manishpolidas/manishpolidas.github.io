@@ -436,4 +436,96 @@ def tools(ui):
         verified=VERIFIED,
     )
 
-    return [inhand, bonus, hike]
+    # ================================================================== 4. Compare job offers
+    offer_row = (
+        fld("name_{i}", "Name", "Company or role", "Company A", kind="text")
+        + fld("fixed_{i}", "Fixed pay a year", "The offer’s CTC without variable pay, including employer PF and gratuity", "12,00,000")
+        + fld("vr_{i}", "Variable pay a year, at target", "Bonus or incentive", "0")
+        + fld("pay_{i}", "Share of variable pay you expect", "A percentage. Blank means all of it", "100", dec=True)
+        + fld("join_{i}", "Joining bonus", "Paid once, in your first year", "0")
+        + fld("claw_{i}", "Months you must stay or repay it", "Zero if there is no clawback", "0", dec=True)
+        + fld("stock_{i}", "Stock grants a year, as you value them", "What vests each year, at a value you believe, not the headline", "0")
+        + fld("ben_{i}", "Benefits a year", "Insurance, meal card, phone and similar: what they are worth to you", "0")
+        + seg("pf_{i}", "PF is worked on", [("full", "Full basic pay"), ("cap", "Wage ceiling only")])
+        + opt("City, state and rent",
+              sel("state_{i}", "State", state_opts, "For professional tax")
+              + seg("city_{i}", "City", [("metro", "Big 8 city"), ("other", "Elsewhere")], pick=1)
+              + fld("rent_{i}", "Rent you would pay a year", "Matters only in the old regime", "0"),
+              "Optional")
+    )
+    offers_form = (
+        ui.rep("offers", "Your offers", offer_row, label="Offer", add="Add a third offer", least=2, most=3,
+               note="Type each offer’s figures as a year. Leave out what an offer does not have.")
+        + fs("How to compare",
+             seg("regime", "Regime", [("new", "New"), ("old", "Old")], "The tax is worked in this regime", p="regime")
+             + fld("basicPct", "Basic pay as a share of fixed pay", "A percentage. Blank means 50%", "50", dec=True)
+             + chk("incl", "Fixed pay is a CTC that includes employer PF and gratuity", "Untick if the offer’s fixed pay is what you are paid and PF comes on top", on=True))
+        + opt("Deductions in the old regime",
+              fld("other80c", "Other 80C savings a year", "Your own PF already counts")
+              + fld("dedOther", "Other deductions a year", "80D, home-loan interest, NPS 80CCD(1B)"), "Optional")
+    )
+    offers = dict(
+        slug="compare-job-offers", group="salary", order=17, layout="stack",
+        name="Compare job offers",
+        blurb="Two or three offers side by side: take-home a month and a year after tax, with variable pay, joining bonus, stock and benefits, first year and later years.",
+        keywords=["job offer", "compare offers", "offer letter", "joining bonus", "clawback", "stock", "rsu", "variable pay", "ctc", "which job"],
+        h1="Compare job offers",
+        lede="Put two or three offers side by side. The calculator takes out PF, professional tax and income tax for each, counts variable pay at the payout you expect "
+             "and shows the first year, with any joining bonus, apart from the years after. It names the better offer and says why.",
+        form=offers_form, script="t/pay-offers.js", scripts=("t/pay-core.js",),
+        example={"name_1": "Company A", "fixed_1": "3000000", "name_2": "Company B", "fixed_2": "2500000", "vr_2": "500000", "stock_2": "500000", "regime": "new"},
+        data=data,
+        who=["salaried", "student"],
+        related=["restructure-your-ctc", "employer-pf-contribution", "employer-group-health-insurance", "meal-vouchers", "choose-the-cheaper-regime", "hra-exemption"],
+        out_title="Your offers, tax year 2026-27",
+        empty="Enter the fixed pay of two offers to compare them.",
+        assume="Each offer is a full year at that pay for a resident with no other income, in the regime you pick, with the same basic share. Variable pay "
+               "is counted at the payout you type. Stock is taxed as salary when it vests and its value is your own figure. Benefits are counted at "
+               "the value you give. The first year adds the joining bonus after tax, as if you stay long enough to keep it.",
+        sections=[
+            ("How it works", steps([
+                ("Each offer gets its own year", "Fixed pay and variable pay at your expected payout are turned into take-home the way the "
+                 f"{tool('in-hand-salary-calculator', 'in-hand salary calculator')} does: PF, professional tax for the state, HRA in the old regime, tax from the slabs."),
+                ("Stock and the joining bonus go on top", "Stock that vests and a joining bonus are salary in the year you get them, so they are taxed at your top slab. "
+                 "The calculator taxes them as an addition to the rest of that year’s pay."),
+                ("Total value", "Cash after tax, plus stock after tax, plus the benefits you list. The offer with the higher total in later years wins; the first year is shown apart."),
+            ])),
+            ("What to weigh besides the total", ui.bullets([
+                "<b>How much is guaranteed.</b> Fixed pay arrives every month. Variable pay depends on the company and you; stock depends on the share price and on you staying until it vests.",
+                "<b>The clawback.</b> A joining bonus often has to be repaid, in full or in part, if you leave within a year or two. Count it only if you intend to stay.",
+                "<b>PF on the ceiling.</b> An employer that pays PF only on the wage ceiling (₹25,000 a month since 17 September 2026) gives you more cash now and less in your PF account.",
+                "<b>The city.</b> Rent and professional tax change by city, and in the old regime so does the HRA exemption.",
+                "<b>Benefits.</b> Health cover for your family, a meal card and a phone allowance are worth what you would otherwise pay for them. Meal vouchers are tax-free up to ₹200 a meal.",
+            ])),
+            ("A worked example", "<p>Offer A pays a fixed ₹12,00,000. Offer B pays a fixed ₹10,00,000 and ₹2,00,000 of variable pay, of which you expect half, plus "
+             "₹1,00,000 a year of stock and ₹50,000 of benefits. Both are in Delhi, new regime, PF on full basic pay at 50% of fixed pay.</p>"
+             "<p>A: basic ₹6,00,000, employer PF ₹72,000, gratuity ₹28,860, fixed pay received ₹10,99,140. After your PF of ₹72,000 and no tax (taxable "
+             "₹10,24,140 is under ₹12 lakh), cash is ₹10,27,140 a year, ₹85,595 a month. B: basic ₹5,00,000, PF ₹60,000, gratuity ₹24,050, fixed pay received "
+             "₹9,15,950 plus ₹1,00,000 of expected variable pay. After your PF of ₹60,000, cash is ₹9,55,950 and no tax is due, so the ₹1,00,000 of stock is kept in full. "
+             "B’s total is ₹9,55,950 + ₹1,00,000 + ₹50,000 = ₹11,05,950, which beats A’s ₹10,27,140 by ₹78,810 a year. But A pays ₹85,595 every month, B’s fixed pay "
+             "in hand is ₹71,329, and B’s lead rests on variable pay and stock.</p>"),
+            ("Common mistakes", ui.bullets([
+                "Comparing CTC figures when one includes employer PF and gratuity and the other does not.",
+                "Counting variable pay at 100% when the company has paid out less in past years.",
+                "Counting stock at its grant value, not at what you could realistically sell it for.",
+                "Ignoring the clawback on a joining bonus, and the notice period you may have to serve.",
+                "Forgetting that a higher city rent can eat a higher salary.",
+            ])),
+            ("Questions", faq([
+                ("Are RSUs taxed when they vest?", "Yes. The value on the day they vest is salary, taxed at slab rates, and your employer cuts TDS on it. Gains on the shares after that are capital gains. "
+                 f"The {tool('rsu-tax-calculator', 'RSU tax calculator')} goes into this."),
+                ("Which regime should I pick for comparing?", "Use the one you expect to file in. If you have rent to claim, 80C and home-loan interest, try both: the old regime can change which offer wins."),
+                ("What if an offer’s fixed pay does not include PF and gratuity?", "Untick the box. Then the fixed pay is treated as what you are paid and the PF is on top."),
+                ("Is a joining bonus taxed?", "Yes, as salary in the year you get it. If you repay it later, ask your employer how the tax is handled and see a chartered accountant."),
+            ])),
+            ("Related calculators", ui.bullets([
+                f"{tool('in-hand-salary-calculator', 'In-hand salary calculator')}: one offer in full.",
+                f"{tool('salary-hike-calculator', 'Salary hike calculator')}: your own raise.",
+                f"{tool('esop-tax-calculator', 'ESOP tax calculator')} and {tool('rsu-tax-calculator', 'RSU tax calculator')}: stock in detail.",
+            ])),
+        ],
+        sources=pay_sources[0:8],
+        verified=VERIFIED,
+    )
+
+    return [inhand, bonus, hike, offers]

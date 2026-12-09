@@ -1,0 +1,416 @@
+"""TDS and TCS tools: TDS rate finder, TCS calculator, Form 121 (old 15G/15H) checker, PAN-Aadhaar link guide.
+Scripts: static/t/tds-*.js. See _src/TOOLS.md."""
+
+VERIFIED = "2026-12-09"
+
+SEC397 = ("Income-tax Act, 2025: section 397 (higher rate when no PAN), FAQs from the Income Tax Department",
+          "https://www.incometaxindia.gov.in/documents/d/guest/faqs-on-higher-rate-of-tds-under-section-397")
+SRC_TDS = [
+    ("Income-tax Act, 2025: section 393 (TDS on payments other than salary), on the Income Tax Department site",
+     "https://www.incometaxindia.gov.in/w/section-393-6"),
+    ("TaxGuru: TDS rates, thresholds and compliance for tax year 2026-27 under the Income-tax Act, 2025 (section and item numbers)",
+     "https://taxguru.in/income-tax/income-tax-act-2025-tds-rates-thresholds-compliance-ty-2026-27.html"),
+    SEC397,
+    ("Income Tax Department: TDS rate charts", "https://www.incometaxindia.gov.in/w/tds-rates-1"),
+]
+SRC_TCS = [
+    ("Income-tax Act, 2025: section 394 (tax collected at source), on the Income Tax Department site",
+     "https://www.incometaxindia.gov.in/w/section-394-6"),
+    ("TaxGuru: TCS rate chart for tax year 2026-27 under the Income-tax Act, 2025",
+     "https://taxguru.in/income-tax/tcs-rate-chart-tax-year-2026-27-income-tax-act-2025.html"),
+    ("Finance Bill 2026 (section 394(1) changes: TCS on education, medical and tour packages)",
+     "https://incometaxindia.gov.in/Budgets%20and%20Bills/2026/Finance_Bill-2026.pdf"),
+    ("Income Tax Department: Form 124, the statement of claims given to an employer (replaces Form 12BB)",
+     "https://www.incometaxindia.gov.in/documents/d/guest/fn-124"),
+    SEC397,
+]
+SRC_121 = [
+    ("Income Tax Department: Rule 211 of the Income-tax Rules, 2026 (Form 121)", "https://www.incometaxindia.gov.in/w/rule-211-1"),
+    ("Income Tax Department: Form 121 FAQs", "https://www.incometaxindia.gov.in/documents/d/guest/form-121-faqs"),
+    ("Income Tax Department: Form 121", "https://incometaxindia.gov.in/documents/d/guest/fn-121"),
+    ("TaxGuru: Form 121 replaces 15G and 15H, FAQs and guidance note",
+     "https://taxguru.in/income-tax/income-tax-form-121-replaces-15g-15h-faqs-guidance-note.html"),
+]
+SRC_PAN = [
+    ("e-Filing portal: Link Aadhaar (who must link, exemptions, fee, consequences)",
+     "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/link-aadhaar"),
+    ("e-Filing portal home page (Link Aadhaar quick link)", "https://www.incometax.gov.in/iec/foportal/"),
+    SEC397,
+]
+
+_N = None
+
+
+def _rows():
+    """mode: all = whole payment once the threshold is crossed; excess = only above it; single = per payment;
+    cont = contractors (one payment over 30,000 or 1 lakh in the year); none = from the first rupee."""
+    S, SAL, I = "S", "SAL", "I"
+    r = []
+
+    def a(i, name, kw, n25, old, rate, thr, mode, rt, tt, cat=S, note="", np=_N):
+        r.append(dict(id=i, name=name, kw=kw, n25=n25, old=old, rate=rate, thr=thr, mode=mode, rt=rt, tt=tt, cat=cat,
+                      note=note, np=np))
+    a("salary", "Salary", "salary pay employer form 16 130", "392(1)", "192", _N, 0, "none", "Slab rates",
+      "Tax on your estimated income for the year, after your declared deductions", SAL,
+      "Your employer works out your tax for the year and spreads it over the months. Tell them your regime and your claims (Form 124) early in the year.")
+    a("epf", "EPF withdrawal before five years of service", "epf pf provident fund premature withdrawal", "392(7)", "192A", 0.10,
+      50000, "all", "10%", "Withdrawal above ₹50,000", S,
+      "Not cut if you transfer the account, or if service ends through ill health or the employer’s closure. Form 121 stops it if your tax is nil.", 0.20)
+    a("int-bank-senior", "Interest from a bank or post office, senior citizen (60 or over)", "fd interest bank deposit senior 194a post office",
+      "393(1) item 5(ii)", "194A", 0.10, 100000, "all", "10%", "Interest above ₹1 lakh a year from each bank", S,
+      "The limit is per bank (all its branches together), not across your banks.", 0.20)
+    a("int-bank", "Interest from a bank, co-operative bank or post office, under 60", "fd interest bank deposit rd 194a post office savings",
+      "393(1) item 5(ii)", "194A", 0.10, 50000, "all", "10%", "Interest above ₹50,000 a year from each bank", S,
+      "Savings account interest counts too. Use Form 121 if your tax for the year is nil.", 0.20)
+    a("int-other", "Interest from a company, firm or an individual (not a bank)", "interest company deposit nbfc 194a loan",
+      "393(1) item 5(iii)", "194A", 0.10, 10000, "all", "10%", "Interest above ₹10,000 a year", S,
+      "Interest paid by an individual or HUF who isn’t subject to audit needs no TDS.", 0.20)
+    a("int-sec", "Interest on securities (listed debentures, bonds)", "debenture bond securities 193 interest", "393(1) item 5(i)",
+      "193", 0.10, 10000, "all", "10%", "Interest above ₹10,000 a year", S, "", 0.20)
+    a("dividend", "Dividend from a company", "dividend 194 company shares", "393(1) item 7", "194", 0.10, 10000, "all", "10%",
+      "Dividend above ₹10,000 a year to a resident individual", S,
+      "Mutual fund income is in its own row. Dividends are taxed in your return whether or not TDS is cut.", 0.20)
+    a("mf", "Income from mutual fund units", "mutual fund units 194k dividend", "393(1) item 4(i)", "194K", 0.10, 10000, "all", "10%",
+      "Income above ₹10,000 a year", S, "Capital gains on a resident’s redemption are not covered.", 0.20)
+    a("rent-bld", "Rent of land, building or furniture paid by a business or professional", "rent office shop landlord 194i",
+      "393(1) item 2(ii)", "194I(b)", 0.10, 600000, "all", "10%", "Rent above ₹6 lakh a year (₹50,000 a month)", S,
+      "Applies to the whole rent once the limit is crossed. Paid by a company, a firm, or a person subject to audit.", 0.20)
+    a("rent-mach", "Rent of plant, machinery or equipment", "rent machinery equipment 194i", "393(1) item 2(ii)", "194I(a)", 0.02, 600000,
+      "all", "2%", "Rent above ₹6 lakh a year", S, "", 0.20)
+    a("rent-ind", "Rent paid by an individual or HUF who isn’t under audit (house rent)", "rent house tenant landlord 194ib flat",
+      "393(1) item 2(i)", "194IB", 0.02, 600000, "all", "2%", "Rent above ₹50,000 a month (₹6 lakh a year)", I,
+      "A tenant deducts once, in the last month of the tenancy or in March, on the whole year’s rent: enter the year’s rent. No TAN needed.", 0.20)
+    a("prof", "Professional fees (doctor, lawyer, CA, consultant, freelancer) and director’s fees", "professional fees consultant freelancer 194j doctor lawyer",
+      "393(1) item 6(iii)", "194J(b)", 0.10, 50000, "all", "10%", "Fees above ₹50,000 a year from one client", S,
+      "Directors’ fees have no threshold. A freelancer with a nil-tax year can apply for a lower deduction certificate.", 0.20)
+    a("tech", "Technical services, call-centre work and royalty", "technical fees royalty call centre 194j", "393(1) item 6(iii)",
+      "194J(a)", 0.02, 50000, "all", "2%", "Payment above ₹50,000 a year", S, "", 0.20)
+    a("contr-i", "Contractors: payee is an individual or HUF", "contractor works contract labour 194c", "393(1) item 6(i)", "194C", 0.01,
+      100000, "cont", "1%", "A single payment above ₹30,000, or ₹1 lakh in the year", S,
+      "Includes advertising, catering, transport and manpower supply by contract.", 0.20)
+    a("contr-o", "Contractors: payee is a company, firm or anyone else", "contractor works contract company 194c", "393(1) item 6(i)",
+      "194C", 0.02, 100000, "cont", "2%", "A single payment above ₹30,000, or ₹1 lakh in the year", S, "", 0.20)
+    a("194m", "Contract, commission or professional fees paid by an individual or HUF not under audit", "individual pays contractor commission 194m",
+      "393(1) item 6(ii)", "194M", 0.02, 5000000, "all", "2%", "Total above ₹50 lakh a year to one person", I, "", 0.20)
+    a("comm", "Commission or brokerage", "commission brokerage agent 194h", "393(1) item 1(ii)", "194H", 0.02, 20000, "all", "2%",
+      "Commission above ₹20,000 a year", S, "", 0.20)
+    a("ins-comm", "Insurance commission (agent)", "insurance agent commission 194d", "393(1) item 1(i)", "194D", 0.02, 20000, "all",
+      "2% (individual agent)", "Commission above ₹20,000 a year", S, "Paid to a company the rate is 10%.", 0.20)
+    a("lottery-comm", "Commission on lottery tickets", "lottery ticket commission 194g", "393(1) item 1(iii)", "194G", 0.02, 20000,
+      "all", "2%", "Above ₹20,000 a year", S, "", 0.20)
+    a("property", "Buying a house or land from a resident (not farmland)", "property purchase flat plot buyer 194ia sale deed",
+      "393(1) item 3(i)", "194IA", 0.01, 5000000, "all", "1%", "Price of ₹50 lakh or more", I,
+      "On the whole price, not just the part above ₹50 lakh. Buying from a non-resident is different: see the NRI property TDS calculator.", 0.20)
+    a("jda", "Payment under a joint development agreement (landowner)", "joint development agreement builder 194ic", "393(1) item 3(ii)",
+      "194IC", 0.10, 0, "none", "10%", "No limit", S, "", 0.20)
+    a("acq", "Compensation for compulsory acquisition of land", "compensation acquisition land 194la", "393(1) item 3(iii)", "194LA", 0.10,
+      500000, "all", "10%", "Compensation above ₹5 lakh", S, "Farmland in a rural area is not covered.", 0.20)
+    a("lic", "Life insurance payout that isn’t exempt", "life insurance maturity 194da ulip", "393(1) item 8(i)", "194DA", 0.02,
+      100000, "all", "2% of the taxable part", "Payout above ₹1 lakh a year", S,
+      "TDS is on the income part: the payout minus the premiums paid. Enter that part.", 0.20)
+    a("lottery", "Lottery, crossword puzzle or card game winnings", "lottery winnings prize crossword 194b", "393(3) item 1", "194B", 0.30,
+      10000, "single", "30%", "A single winning above ₹10,000", S, "", _N)
+    a("online-game", "Online game winnings", "online gaming winnings fantasy rummy 194ba", "393(3) item 2", "194BA", 0.30, 0, "none",
+      "30% of net winnings", "No limit", S, "Deducted on the net amount you win, at withdrawal or at the end of the year.", _N)
+    a("horse", "Horse race winnings", "horse race winnings 194bb", "393(3) item 3", "194BB", 0.30, 10000, "single", "30%",
+      "A single winning above ₹10,000", S, "", _N)
+    a("ecom", "E-commerce: the operator pays a seller", "e-commerce amazon flipkart seller 194o", "393(1) item 8(v)", "194O", 0.001, 500000,
+      "all", "0.1%", "Individual or HUF sellers: nil up to ₹5 lakh a year, if they have given PAN or Aadhaar", S,
+      "Deducted on the gross sales, including GST.", 0.05)
+    a("goods", "A buyer paying a seller for goods", "purchase of goods buyer 194q turnover 10 crore", "393(1) item 8(ii)", "194Q", 0.001,
+      5000000, "excess", "0.1%", "Only on the amount above ₹50 lakh a year", S, "For buyers whose own turnover passed ₹10 crore last year.", 0.05)
+    a("crypto", "Crypto and other virtual digital assets", "crypto bitcoin vda 194s transfer", "393(1) item 8(vi)", "194S", 0.01, 10000,
+      "all", "1%", "Above ₹10,000 a year (₹50,000 for certain individuals and HUFs)", S, "TDS doesn’t replace the 30% tax on the gain.", 0.20)
+    a("benefit", "Business benefits and perquisites (gifts, free goods) given to a person", "benefit perquisite gift influencer 194r",
+      "393(1) item 8(iv)", "194R", 0.10, 20000, "all", "10%", "Value above ₹20,000 a year", S, "", 0.20)
+    a("partner", "Partnership firm paying a partner (salary, interest, bonus, commission)", "partner remuneration firm 194t",
+      "393(3) item 7", "194T", 0.10, 20000, "all", "10%", "Above ₹20,000 a year", S, "", 0.20)
+    a("cash", "Cash withdrawal from a bank (above the limit)", "cash withdrawal 194n bank", "393(3) item 5", "194N", 0.02, 10000000,
+      "excess", "2% on the amount above ₹1 crore", "Above ₹1 crore a year (₹3 crore for co-operative societies)", S,
+      "Higher rates apply if you haven’t filed returns for three years.", _N)
+    a("nr", "Payment to a non-resident (fees, royalty, interest, other income)", "non resident nri payment 195 remit foreign",
+      "393(2) item 17", "195", _N, 0, "none", "The rate in the Act or the tax treaty", "No limit", "NR",
+      "Interest on an NRO account is 30% plus surcharge and cess. Treaty rates are lower. A lower deduction certificate (Form 128) can cut it.")
+    return r
+
+
+CATS = dict(
+    S=dict(dep="By the 7th of the next month (30 April for March).",
+           ret="Quarterly statement in Form 140, by 31 July, 31 October, 31 January and 31 May.",
+           cert="Form 131 (old Form 16A), within 15 days of the statement’s due date."),
+    SAL=dict(dep="By the 7th of the next month (30 April for March).",
+             ret="Quarterly salary statement in Form 138.",
+             cert="Form 130 (old Form 16) after the year ends."),
+    I=dict(dep="Within 30 days from the end of the month of deduction, through a challan-cum-statement on the e-filing portal (Form 141). No TAN is needed.",
+           ret="No quarterly statement: the Form 141 challan-cum-statement is the report.",
+           cert="A certificate from the portal for the payee (check the form for your payment)."),
+    NR=dict(dep="By the 7th of the next month (30 April for March).",
+            ret="Quarterly statement in Form 144 (old Form 27Q).",
+            cert="Form 131 (old Form 16A) within 15 days of the statement’s due date."),
+)
+
+
+def tools(ui):
+    fld, seg, sel, chk, fs = ui.fld, ui.seg, ui.sel, ui.chk, ui.fs
+    rows = _rows()
+    data = dict(rows=rows, cats=CATS)
+    css = (".tds-m td,.tds-m th{vertical-align:top}.tds-yes{color:var(--green)}.tds-no{color:var(--red)}")
+
+    # ------------------------------------------------------------------ TDS rate finder
+    opts = [("", "Choose a payment")] + [(x["id"], x["name"]) for x in rows]
+    finder = dict(
+        slug="tds-rate-finder",
+        group="money", also=["filing"], order=40,
+        name="TDS rate finder",
+        blurb="Pick a payment (salary, interest, rent, fees, property, winnings) to see the 2026-27 TDS rate, limit, section and deadlines.",
+        keywords=["tds", "194", "393", "tax deducted at source", "tds rate", "194j", "194c", "194i", "194a", "no pan", "threshold"],
+        h1="TDS rate finder, tax year 2026-27",
+        lede="Search or choose a payment to see how much tax is deducted, above what amount, the section in the Income-tax Act, 2025 "
+             "and the 1961 section you know, the higher rate when there is no PAN, and what the payer files and gives you.",
+        form=(fs("The payment",
+                 fld("q", "Search", "Try rent, interest, freelancer, property, crypto, 194J", "interest", kind="text")
+                 + sel("pay", "Payment", opts, "Choose one to see its rate and work out the TDS"))
+              + fs("Work out the TDS (optional)",
+                   fld("amt", "This payment", "What is being paid or credited now", "50,000")
+                   + fld("prior", "Already paid to this person this year", "Earlier payments of the same kind in tax year 2026-27", "0")
+                   + seg("pan", "Has the person given a valid PAN?", [("y", "Yes"), ("n", "No or inoperative")]))),
+        script="t/tds-rates.js", data=data,
+        example={"pay": "prof", "amt": "300000"},
+        empty="Search above or choose a payment.",
+        out_title="TDS, tax year 2026-27",
+        related=["tds-on-interest-for-seniors-above-1-lakh", "form-15g-15h", "lower-tds-certificate", "claim-a-tds-refund",
+                 "check-ais-and-form-26as", "tcs-on-foreign-remittances"],
+        css=css,
+        sections=[
+            ("How TDS works", ui.bullets([
+                "TDS is tax the payer deducts and deposits for you. It is an advance against your own tax, not an extra tax: it shows in Form 26AS "
+                "and your AIS, and you claim it in your return. If your tax is lower, you get the difference back.",
+                "The Income-tax Act, 2025 replaced the 1961 Act from 1 April 2026. Salary TDS is in section 392. TDS on everything else is gathered into "
+                "tables in section 393: table 1 for payments to residents, table 2 for non-residents, and table 3 for a few special items such as winnings. "
+                "TCS (tax collected at source) is in section 394.",
+                "A threshold is a yearly limit per payer and per payee. Below it, no TDS. Above it, TDS is usually on the whole payment, not just the excess. "
+                "The exceptions (goods bought above ₹50 lakh, cash withdrawals) tax only the excess.",
+                "<b>No PAN, higher rate.</b> If the person paid doesn’t give a valid PAN, or the PAN is inoperative because it isn’t linked to Aadhaar, "
+                "the payer must deduct at the highest of the normal rate, the rate in force and 20% (section 397(2), old 206AA). For e-commerce sales "
+                "and goods bought the higher rate is 5%.",
+            ])),
+            ("A worked example", "<p>A freelance designer bills a client ₹3,00,000 in the year. Professional fees above ₹50,000 attract 10% TDS, so "
+             "the client deducts ₹30,000 and pays ₹2,70,000. If the designer’s PAN is missing, the client deducts 20%, ₹60,000. If the designer’s "
+             "tax for the year is nil, a lower deduction certificate stops it.</p>"),
+            ("Common mistakes", ui.bullets([
+                "Thinking TDS is only for the rich. A bank deducts on ₹60,000 of fixed deposit interest if you are under 60.",
+                "Forgetting that the limit is per bank, not across your banks.",
+                "Not checking Form 26AS: if the payer deducted but didn’t deposit or report, you won’t get credit. Ask them to correct their statement.",
+                "Giving a PAN that isn’t linked to Aadhaar: see the " + ui.tool("pan-aadhaar-link-guide", "PAN-Aadhaar link guide") + ".",
+            ])),
+            ("Questions", ui.faq([
+                ("Is the section number I used to know still valid?", "Not in law: from 1 April 2026 the Income-tax Act, 2025 applies, so TDS on a payment "
+                 "to a resident is in section 393(1), under an item number. Old numbers such as 194J are still how people talk. Returns and certificates now use "
+                 "new form numbers: Form 140 for the quarterly statement, Form 131 for the certificate, Form 130 for salary."),
+                ("How do I stop TDS I know will be refunded?", "On interest, give the bank Form 121 (old 15G and 15H): see the "
+                 + ui.tool("form-15g-15h-checker", "Form 121 checker") + ". On fees or rent, apply for a lower deduction certificate (Form 128)."),
+                ("Where do I see my TDS?", "In Form 26AS and the AIS on the e-filing portal, and in the certificate the payer gives you."),
+            ])),
+            ("What this page leaves out", "<p>Surcharge and cess on payments to non-residents, special rules for a few sectors, and lower deduction "
+             "certificates. Section and item numbers come from the Act as summarised in secondary sources: check the Act before quoting one in a notice. "
+             "The deposit and certificate rules for individuals buying property or paying rent are described in general terms. "
+             "Ask a chartered accountant about anything unusual.</p>"),
+        ],
+        assume="Rates and limits for tax year 2026-27 (1 April 2026 to 31 March 2027), for payments to residents unless stated. Earlier payments are assumed to have been under the limit.",
+        sources=SRC_TDS, verified=VERIFIED,
+    )
+
+    # ------------------------------------------------------------------ TCS
+    kinds = [("edu", "Money sent abroad for education or medical treatment (your own funds)"),
+             ("loan", "Money sent abroad for education, funded by a loan from a bank or financial institution"),
+             ("tour", "Overseas tour package bought in India"),
+             ("oth", "Money sent abroad for other purposes (investment, gifts, travel, family support)"),
+             ("car", "Motor vehicle bought for more than ₹10 lakh"),
+             ("lux", "Luxury goods (watch, art, yacht and similar) of ₹10 lakh or more"),
+             ("min", "Liquor, scrap, timber, tendu leaves, minerals bought for trade; parking, toll, mining contracts")]
+    tcs = dict(
+        slug="tcs-calculator",
+        group="money", also=["filing"], order=41,
+        name="TCS calculator",
+        blurb="TCS on money sent abroad under LRS, overseas tours and big purchases, and how to get it back.",
+        keywords=["tcs", "lrs", "liberalised remittance", "foreign remittance", "overseas tour", "education abroad", "394", "206c", "car tcs"],
+        h1="TCS calculator: money sent abroad and big purchases",
+        lede="Tax collected at source (TCS) is added to what you pay when you send money abroad, buy an overseas tour or buy a costly car. "
+             "See how much it is for tax year 2026-27 and how you get it back.",
+        form=(fs("The payment",
+                 sel("kind", "What is it for?", kinds, pick="edu")
+                 + fld("amt", "Amount", "What you are paying now, in rupees", "15,00,000")
+                 + fld("prior", "Sent earlier this year under LRS", "Education, medical and other purposes before this payment, not tour packages or loan-funded education", "0")
+                 + seg("pan", "Valid PAN given and linked to Aadhaar?", [("y", "Yes"), ("n", "No or inoperative")]))
+              + fs("Getting it back (optional)",
+                   fld("tax", "Your total income tax for the year", "After rebate, before TCS and TDS. Leave blank if unsure", "0")
+                   + seg("sal", "How do you get paid?", [("s", "Salary"), ("o", "Business, fees or other")]))),
+        script="t/tds-tcs.js",
+        example={"kind": "edu", "amt": "2500000"},
+        empty="Choose a payment and enter the amount.",
+        out_title="TCS, tax year 2026-27",
+        related=["tcs-on-foreign-remittances", "check-ais-and-form-26as", "claim-a-tds-refund"],
+        css=css,
+        sections=[
+            ("The rates for tax year 2026-27", ui.table(
+                ["Payment", "TCS", "Limit"],
+                [["Education abroad, loan from a specified financial institution", "Nil", "No limit"],
+                 ["Education or medical treatment, own money", "2%", "On the amount above ₹10 lakh in the year"],
+                 ["Other LRS purposes", "20%", "On the amount above ₹10 lakh in the year"],
+                 ["Overseas tour package", "2%", "No limit: from the first rupee"],
+                 ["Motor vehicle", "1%", "On vehicles over ₹10 lakh"],
+                 ["Liquor, scrap, timber, tendu leaves, minerals, parking, toll", "2%", "No limit"]])
+             + "<p>The Finance Act, 2026 cut education and medical remittances from 5% to 2% and made overseas tour packages a flat 2%, "
+               "with no ₹10 lakh limit. TCS is in section 394 of the Income-tax Act, 2025 (old section 206C). With no valid PAN, the rate is the higher of twice the "
+               "rate and 5%, capped at 20%.</p>"),
+            ("How you get it back", ui.steps([
+                ("Check it is recorded", "The bank or tour operator reports TCS against your PAN. Look for it in Form 26AS and your AIS a few weeks later."),
+                ("Salaried: tell your employer", "Ask payroll whether they can count the TCS against your salary TDS for the rest of the year. Your employer takes your claims in "
+                 "Form 124 (old Form 12BB): check with them that TCS is accepted, and give them the bank’s certificate. This stops you paying twice during the year."),
+                ("Everyone: claim in your return", "Report the TCS in the return’s TCS schedule. It is set against the tax you owe, and any excess comes back as a refund."),
+                ("If your tax is lower", "The refund arrives after the return is processed, usually a few weeks if you file early and e-verify."),
+            ])),
+            ("A worked example", "<p>Meera sends ₹25 lakh to a university abroad from her own savings. She has sent nothing else this year. The first ₹10 lakh has no TCS. "
+             "On the remaining ₹15 lakh, 2% is ₹30,000. Her tax for the year is ₹1,20,000, so the ₹30,000 reduces what she pays. Had she sent it for an "
+             "investment instead, TCS would be 20% of ₹15 lakh: ₹3,00,000.</p>"),
+            ("Common mistakes", ui.bullets([
+                "Forgetting that the ₹10 lakh limit covers all LRS payments in the year together, not each purpose.",
+                "Not keeping the loan sanction letter: nil TCS on education needs a loan from a specified financial institution.",
+                "Not claiming it: TCS is not lost, but only a return gets it back as a refund.",
+            ])),
+            ("Questions", ui.faq([
+                ("Is TCS an extra tax?", "No. It is an advance against your income tax, like TDS. You claim it in your return."),
+                ("Does the ₹10 lakh limit reset every year?", "Yes, each financial year (1 April to 31 March)."),
+                ("What about the luxury goods list?", "The government notifies the list and the limits. Check the current list before relying on this page."),
+            ])),
+            ("What this page leaves out", "<p>Rates for goods such as liquor and scrap (taken from a secondary summary of section 394), the exact list of luxury goods, "
+             "and TCS on the sale of other items. The ₹10 lakh limit is taken as one limit across education, medical and other LRS purposes; the luxury goods limit "
+             "and list should be checked in the Act. See a chartered accountant for large amounts.</p>"),
+        ],
+        assume="TCS is taken on the amount above ₹10 lakh of LRS remittances in the financial year, added up for the person. Rates for tax year 2026-27.",
+        sources=SRC_TCS, verified=VERIFIED,
+    )
+
+    # ------------------------------------------------------------------ Form 121
+    payers = [("bank", "Interest from a bank or post office"), ("epf", "EPF withdrawal"), ("oint", "Interest from a company or other"),
+              ("div", "Dividend or mutual fund income"), ("rent", "Rent paid by a business"), ("ins", "Insurance commission or maturity"),
+              ("other", "Something else")]
+    f121 = dict(
+        slug="form-15g-15h-checker",
+        group="money", also=["filing"], order=42,
+        name="Form 15G / 15H (Form 121) checker",
+        blurb="Can you give Form 15G or 15H, now Form 121, so your bank doesn’t cut TDS on interest?",
+        keywords=["15g", "15h", "form 121", "nil tds", "no tds", "bank interest", "declaration", "393(6)", "senior citizen"],
+        h1="Can you give Form 15G or 15H (now Form 121)?",
+        lede="Forms 15G and 15H are now one form, Form 121. Answer a few questions to see whether you can give it so your bank or payer deducts no TDS, "
+             "and what to watch out for.",
+        form=(fs("You",
+                 seg("res", "Where do you live for tax?", [("res", "Resident"), ("nr", "Non-resident")])
+                 + seg("who", "You are", [("ind", "An individual"), ("huf", "An HUF"), ("oth", "A company, firm or other")])
+                 + sel("age", "Your age on 31 March 2027", [("u60", "Under 60 (old Form 15G)"), ("s60", "60 or over (old Form 15H)")], pick="u60")
+                 + seg("regime", "Tax regime", [("new", "New"), ("old", "Old")], p="regime"))
+              + fs("Your income this year",
+                   fld("inc", "Estimated total taxable income", "After the standard deduction and any deductions you will claim, before tax", "4,00,000")
+                   + fld("cg", "Of which taxed at special rates", "Long-term capital gains on shares and similar. Leave 0 if none", "0"))
+              + fs("The payment",
+                   sel("kind", "Payment", payers, pick="bank")
+                   + fld("pamt", "Expected in the year from this one payer", "Interest or payment from this bank or payer", "60,000"))),
+        script="t/tds-15g.js",
+        example={"inc": "400000", "kind": "bank", "pamt": "60000"},
+        empty="Enter your estimated income for the year.",
+        out_title="Form 121, tax year 2026-27",
+        related=["form-15g-15h", "tds-on-interest-for-seniors-above-1-lakh", "deposit-interest-for-seniors-80ttb", "savings-interest-80tta"],
+        css=css,
+        sections=[
+            ("What the form does", ui.bullets([
+                "Form 121 is a declaration to the payer, made under section 393(6) of the Income-tax Act, 2025 (Rule 211 of the Income-tax Rules, 2026). It replaces "
+                "Form 15G, for people under 60, and Form 15H, for people 60 or over (old section 197A, Rule 29C).",
+                "You tell the payer that your tax on your total income for the year will be nil, so no TDS should be cut. You must still file a return if your income is "
+                "above the exemption limit, and report the income.",
+                "It is made for each tax year and given separately to each bank or payer, with your PAN. The payer gives it a unique number and reports it in their quarterly statement.",
+            ])),
+            ("Who can give it", ui.bullets([
+                "Residents only: individuals (any age) and HUFs. Companies, firms and non-residents can’t.",
+                "Your estimated tax for the whole year, on all your income, must be nil, after the rebate. In the new regime that means taxable income up to ₹12 lakh "
+                "for a resident, if none of it is taxed at special rates. The old Form 15G also required the income covered by the form to stay within the basic exemption limit; "
+                "whether Form 121 keeps that test should be checked on the form itself, so this page warns you.",
+                "It covers interest, EPF withdrawals, dividends, rent, insurance commission and a few more. Salary isn’t covered: for that you give your employer Form 124.",
+            ])),
+            ("A worked example", "<p>Mrs Rao, 66, has a pension of ₹4,50,000 and ₹1,40,000 of FD interest at one bank. Her taxable income is "
+             "₹4,50,000 − ₹75,000 standard deduction + ₹1,40,000 = ₹5,15,000. In the new regime the rebate makes her tax nil, so she can give Form 121. "
+             "Without it the bank cuts 10% on interest above ₹1 lakh. If her income were ₹13 lakh, she could not.</p>"),
+            ("Common mistakes", ui.bullets([
+                "Giving it when your tax is not nil. A false declaration can attract penalty and prosecution under the Act.",
+                "Giving it to one bank and forgetting another: each payer needs its own.",
+                "Forgetting to renew it every year.",
+                "Not reporting the interest in your return: no TDS doesn’t mean no tax.",
+            ])),
+            ("Questions", ui.faq([
+                ("Is it Form 15G or 15H now?", "From 1 April 2026 the form is Form 121, one form for everyone. For tax year 2025-26 and earlier, the old forms apply."),
+                ("What if my income turns out higher?", "The declaration was your estimate. If your income ends up over the limit, pay the tax in your return, and pay interest if "
+                 "advance tax was short."),
+                ("Does the ₹12 lakh rebate count?", "The test is that your tax is nil. The rebate makes tax nil up to ₹12 lakh of taxable income in the new regime, for income at slab rates."),
+            ])),
+            ("What this page leaves out", "<p>The exact eligibility text of Rule 211 and Form 121 and the penalty section for a false declaration weren’t confirmed from the "
+             "official text; check the form and the Department’s FAQs before you sign it. Special cases, such as the income of a minor or clubbed income, need a chartered accountant.</p>"),
+        ],
+        assume="Estimated total income and tax for tax year 2026-27. You are responsible for your declaration.",
+        sources=SRC_121, verified=VERIFIED,
+    )
+
+    # ------------------------------------------------------------------ PAN-Aadhaar
+    pan = dict(
+        slug="pan-aadhaar-link-guide",
+        group="money", also=["filing"], order=43,
+        name="PAN-Aadhaar link guide",
+        blurb="Do you have to link PAN and Aadhaar, how to check, the late fee, and what an inoperative PAN costs you.",
+        keywords=["pan aadhaar", "link", "inoperative pan", "pan inactive", "link status", "1000 fee", "139aa", "reactivate pan"],
+        h1="PAN-Aadhaar link guide",
+        lede="Answer a few questions to see whether you must link, what it costs if you are late, and the steps. This page never asks for your PAN or Aadhaar number.",
+        form=(fs("Your situation",
+                 sel("sit", "Which fits you?", [("norm", "Resident Indian citizen, under 80"), ("area", "Live in Assam, Jammu and Kashmir or Meghalaya"),
+                                                 ("nr", "Non-resident for tax"), ("o80", "Aged 80 or over in the year"), ("noc", "Not an Indian citizen")], pick="norm")
+                 + seg("src", "How did you get your PAN?", [("n", "Normal application"), ("enr", "With an Aadhaar enrolment ID")])
+                 + seg("st", "Is your PAN linked?", [("u", "Not sure"), ("y", "Yes, linked"), ("n", "No"), ("i", "It shows inoperative")])
+                 + seg("tds", "Do you earn interest, fees or rent, or have a refund due?", [("y", "Yes"), ("n", "No")]))),
+        script="t/tds-pan.js",
+        example={"sit": "norm", "st": "n"},
+        empty="Answer the questions above.",
+        out_title="Your PAN-Aadhaar steps",
+        related=["claim-a-tds-refund", "check-ais-and-form-26as"],
+        css=css,
+        sections=[
+            ("Who must link", ui.bullets([
+                "Everyone who held a PAN on 1 July 2017 and is eligible for an Aadhaar number.",
+                "Exempt: people living in Assam, Jammu and Kashmir or Meghalaya, non-residents, anyone 80 or older in the year, and people who aren’t Indian citizens. They can link voluntarily.",
+                "A PAN allotted using an Aadhaar enrolment ID had to be linked by 31 December 2025 and became inoperative from 1 January 2026 if not.",
+            ])),
+            ("Check your status", ui.steps([
+                ("Open the e-filing portal", "Go to the e-filing portal, www.incometax.gov.in, and use the Link Aadhaar quick link on the home page. You need no login."),
+                ("Enter your details there", "Enter your PAN and Aadhaar on the portal only. Never share them on a website, a call or a message that asks for them."),
+                ("Read the message", "It tells you whether they are linked, or that your PAN is inoperative."),
+            ])),
+            ("What an inoperative PAN costs", ui.bullets([
+                "TDS and TCS at higher rates: at least 20% on most TDS, and the higher of twice the rate and 5% for TCS (section 397(2), old 206AA and 206CC).",
+                "Refunds are held back, and no interest is paid on them for the period the PAN is inoperative.",
+                "Trouble with a bank, mutual fund or demat account, which ask for a working PAN.",
+            ])),
+            ("A worked example", "<p>Anil’s PAN was inoperative. His bank deducted 20% instead of 10% on ₹80,000 of interest, ₹16,000 instead of ₹8,000. After he paid the ₹1,000 fee and linked, "
+             "his PAN worked again, and he claimed the extra ₹8,000 in his return, less the ₹1,000 fee.</p>"),
+            ("Common mistakes", ui.bullets([
+                "Paying the fee but not submitting the link request afterwards.",
+                "A name or date of birth mismatch between PAN and Aadhaar: correct one of them first.",
+                "Thinking reactivation is instant: it can take time, up to about 30 days.",
+            ])),
+            ("Questions", ui.faq([
+                ("What is the late fee?", "₹1,000, paid on the portal before the link request. The portal says the same fee applies to make an inoperative PAN work again."),
+                ("How long to reactivate?", "The Department has said within 30 days of linking; some guides say 7 to 10 working days. Check on the portal."),
+                ("Can I still file a return?", "An inoperative PAN can block returns and refunds; link first."),
+            ])),
+            ("What this page leaves out", "<p>Exemptions can change by notification. The reactivation time is from the Department’s statements and secondary guides; check the portal. "
+             "The statutory section for the late fee wasn’t confirmed.</p>"),
+        ],
+        assume="Rules on the e-filing portal for tax year 2026-27. This page never asks for your PAN or Aadhaar.",
+        sources=SRC_PAN, verified=VERIFIED,
+    )
+    return [finder, tcs, f121, pan]

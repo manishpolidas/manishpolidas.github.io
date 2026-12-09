@@ -1,0 +1,27 @@
+{
+  "page": "gift-tax-calculator/",
+  "fn": "gift-tax-calculator",
+  "tol": 1,
+  "cases": [
+    {"name": "Nothing entered: empty", "in": {"inc": 1000000}, "expect": {"empty": true}},
+    {"name": "₹40,000 from a friend: under ₹50,000, not taxed", "in": {"inc": 1500000, "regime": "new", "m_oth": 40000}, "expect": {"n.taxable": 0, "n.extra": 0}},
+    {"name": "₹60,000 from friends: all of it is taxable. ₹15L income: 1,05,000; ₹15.6L: + 15% of 60,000 = 9,000; ×1.04 = 9,360",
+     "in": {"inc": 1500000, "regime": "new", "m_oth": 60000}, "expect": {"n.taxable": 60000, "n.extra": 9360}},
+    {"name": "Exactly ₹50,000 is not over the line", "in": {"inc": 1500000, "m_oth": 50000}, "expect": {"n.taxable": 0}},
+    {"name": "₹5L from a relative and ₹2L on marriage: exempt",
+     "in": {"inc": 1500000, "m_rel": 700000}, "expect": {"n.taxable": 0, "n.exempt": 700000, "verdict": "~exempt"}},
+    {"name": "House bought for ₹50L, stamp duty value ₹56L: gap 6L is more than the higher of ₹50,000 and 10% of 50L = 5L, so ₹6L taxed",
+     "in": {"inc": 1500000, "i_cons": 5000000, "i_sdv": 5600000}, "expect": {"n.taxable": 600000}},
+    {"name": "Same house at ₹54L value: gap 4L is within 5L: not taxed", "in": {"inc": 1500000, "i_cons": 5000000, "i_sdv": 5400000}, "expect": {"n.taxable": 0}},
+    {"name": "Small flat price ₹1L, value ₹1.6L: gap 60,000 is over the higher of ₹50,000 and ₹10,000: taxed 60,000",
+     "in": {"inc": 1500000, "i_cons": 100000, "i_sdv": 160000}, "expect": {"n.taxable": 60000}},
+    {"name": "House bought from a relative at a low price: exempt", "in": {"inc": 1500000, "i_cons": 100000, "i_sdv": 5000000, "i_brel": true}, "expect": {"n.taxable": 0}},
+    {"name": "Jewellery worth ₹3L bought for ₹2.4L from a stranger: shortfall 60,000 over ₹50,000: taxed 60,000; for ₹2.5L: shortfall 50,000 is not over",
+     "in": {"inc": 1500000, "o_cons": 240000, "o_fmv": 300000}, "expect": {"n.taxable": 60000}},
+    {"name": "Shares worth ₹80,000 gifted by a friend: all taxable", "in": {"inc": 1500000, "o_oth": 80000}, "expect": {"n.taxable": 80000}},
+    {"name": "Land of ₹3L plus money ₹70,000 from others, no other income: ₹3.7L is under the ₹4L basic exemption: no tax",
+     "in": {"inc": 0, "regime": "new", "i_oth": 300000, "m_oth": 70000}, "expect": {"n.taxable": 370000, "n.extra": 0}},
+    {"name": "₹10L to your spouse at 7% = ₹70,000 clubbed; ₹15L income: 70,000 × 15% = 10,500, +4% = 10,920",
+     "in": {"inc": 1500000, "regime": "new", "g_sp": 1000000, "g_sprate": 7}, "expect": {"n.clubbed": 70000, "n.clubTax": 10920}}
+  ]
+}

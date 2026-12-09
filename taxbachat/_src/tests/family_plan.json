@@ -1,0 +1,29 @@
+{
+  "page": "couple-tax-planner/",
+  "fn": "couple-tax-planner",
+  "tol": 1,
+  "cases": [
+    {"name": "Nothing entered: empty", "in": {}, "expect": {"empty": true}},
+    {"name": "Both pay less in the new regime: you ₹20L → 19.25L taxable: 20,000 + 40,000 + 60,000 + 20% of 3.25L = 65,000 = 1,85,000 + 4% cess = 1,92,400; partner ₹12.75L → 12L taxable, rebate, nil. Nothing to move.",
+     "in": {"a_sal": 2000000, "b_sal": 1275000}, "expect": {"n.before": 192400, "n.after": 192400, "n.saving": 0, "n.regA": "new", "n.regB": "new", "n.afterB": 0}},
+    {"name": "Rent by the partner without HRA gives nothing; you pay it instead. You ₹30L, basic 15L, HRA 7.5L, 80C 1.5L fixed, rent 9L metro. New: 29.25L taxable = 3,00,000 + 30% of 5.25L = 1,57,500 = 4,57,500 +4% = 4,75,800. Old with HRA exempt min(7.5L, 9L−1.5L, 7.5L)=7.5L: 30L−7.5L−50k−1.5L = 20.5L: 12,500 + 1,00,000 + 30% of 10.5L = 3,15,000 = 4,27,500 +4% = 4,44,600. Saves 31,200.",
+     "in": {"a_sal": 3000000, "a_basic": 1500000, "a_hra": 750000, "a_c80f": 150000, "b_sal": 0, "b_oth": 0, "rent": 900000, "rentby": "b", "city": "metro"},
+     "expect": {"n.before": 475800, "n.after": 444600, "n.saving": 31200, "n.rb": "a", "n.regA": "old"}},
+    {"name": "80C moves to the higher earner: you ₹30L with the same HRA and rent (you pay it), partner ₹8L puts ₹1.5L in ELSS but is nil in the new regime anyway (7.25L taxable, rebate). You: new 4,75,800; old without 80C 22L taxable 4,72,500 +4% = 4,91,400; with 1.5L moved to you 20.5L → 4,44,600. Saves 31,200.",
+     "in": {"a_sal": 3000000, "a_basic": 1500000, "a_hra": 750000, "rent": 900000, "rentby": "a", "b_sal": 800000, "b_c80i": 150000},
+     "expect": {"n.before": 475800, "n.after": 444600, "n.saving": 31200, "n.x": 150000, "n.afterB": 0}},
+    {"name": "Family health premium moves to the old-regime spouse: you old at 20.5L taxable (4,44,600); partner ₹30L new 4,75,800 pays ₹25,000 premium. If you pay it: 20.25L → 12,500 + 1,00,000 + 30% of 10.25L = 3,07,500 = 4,20,000 +4% = 4,36,800. Saves 7,800.",
+     "in": {"a_sal": 3000000, "a_basic": 1500000, "a_hra": 750000, "a_c80f": 150000, "rent": 900000, "rentby": "a", "b_sal": 3000000, "b_dself": 25000},
+     "expect": {"n.before": 920400, "n.after": 912600, "n.saving": 7800, "n.y": 25000}},
+    {"name": "Joint home loan: you ₹30L new 4,75,800; partner ₹30L basic 15L, HRA 7.5L, pays 9L rent, old regime needs the loan. Loan ₹4L interest, ₹3L principal, all in your name, can still change. Partner old: 30L−7.5L−50k = 22L; with 2L interest and 1.5L 80C = 18.5L: 12,500 + 1,00,000 + 30% of 8.5L = 2,55,000 = 3,67,500 +4% = 3,82,200 instead of new 4,75,800. Share 50% each is the nearest that gives them 2L and 1.5L. Total 8,58,000 against 9,51,600: saves 93,600.",
+     "in": {"a_sal": 3000000, "b_sal": 3000000, "b_basic": 1500000, "b_hra": 750000, "rent": 900000, "rentby": "b", "hl_int": 400000, "hl_prin": 300000, "hl_sa": 100, "hl_flex": true},
+     "expect": {"n.before": 951600, "n.after": 858000, "n.saving": 93600, "n.sh": 50, "n.regB": "old", "n.regA": "new"}},
+    {"name": "Share fixed by the deed: same loan, flex off, you 100%. Nothing moves and tax stays 9,51,600.",
+     "in": {"a_sal": 3000000, "b_sal": 3000000, "b_basic": 1500000, "b_hra": 750000, "rent": 900000, "rentby": "b", "hl_int": 400000, "hl_prin": 300000, "hl_sa": 100, "hl_flex": false},
+     "expect": {"n.after": 951600, "n.sh": 100}},
+    {"name": "Clubbing: partner earns ₹60,000 of interest on money you gave. You ₹20L + 60k: 19.85L taxable = 1,20,000 to 16L + 20% of 3.85L = 77,000 = 1,97,000 +4% = 2,04,880; partner ₹12.75L, nothing more: nil.",
+     "in": {"a_sal": 2000000, "b_sal": 1275000, "b_oth": 60000, "b_gift": 60000},
+     "expect": {"n.before": 204880, "n.after": 204880, "n.clubA": 60000, "n.afterB": 0}},
+    {"name": "A share above 100% is impossible: empty", "in": {"a_sal": 2000000, "hl_int": 100000, "hl_sa": 120}, "expect": {"empty": true}}
+  ]
+}

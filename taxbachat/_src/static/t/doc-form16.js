@@ -80,15 +80,15 @@
         rows.push([link(slug, label), claimed == null ? "—" : claimed, room == null ? note || "Depends on your bills" : room, room == null ? "—" : worth(room)]);
       };
       var lim80d = age >= 60 ? 50000 : 25000;
-      if (c80 < 150000) add("section-80c", "80C: PPF, ELSS, insurance, tuition fees", c80, 150000 - c80);
+      if (c80 < 150000) add("section-80c", "80C (PPF, ELSS, fees)", c80, 150000 - c80);
       if (n1b < 50000) add("nps-extra-50000", "NPS, extra ₹50,000", n1b, 50000 - n1b);
-      if (v.d80 < lim80d) add("health-insurance-80d", "Health insurance for you and family", v.d80, lim80d - v.d80);
-      add("parents-health-insurance-80d", "Health insurance for your parents", null, 25000, "");
-      if (v.hp >= 0) add("home-loan-interest-24b", "Home-loan interest, if you have a loan", null, 200000);
+      if (v.d80 < lim80d) add("health-insurance-80d", "Health insurance, family", v.d80, lim80d - v.d80);
+      add("parents-health-insurance-80d", "Health insurance, parents", null, 25000, "");
+      if (v.hp >= 0) add("home-loan-interest-24b", "Home-loan interest", null, 200000);
       if (!v.hra && !v.exempt) add("hra-exemption", "HRA, if you pay rent", null, null, "Depends on your rent");
       add("education-loan-interest-80e", "Education-loan interest", null, null, "All of the interest");
-      add("donations-80g", "Donations to registered charities", null, null, "Half or all of the gift");
-      if (!v.nps2) add("employer-nps-contribution", "Your employer’s NPS, in both regimes", null, null, "Ask HR");
+      add("donations-80g", "Donations (80G)", null, null, "Half or all of the gift");
+      if (!v.nps2) add("employer-nps-contribution", "Employer’s NPS", null, null, "Ask HR");
       if (best === "new" && tOld > tNew) {
         var lo = 0, hi = 5e6;
         if (r10(taxFor("old", hi).total) <= tNew) {
@@ -120,7 +120,7 @@
       verdict: verdict, sub: sub,
       cmp: [box("New regime", tNew, dNew, nw.ti, best === "new"), box(late ? "Old regime (not open if you file late)" : "Old regime", tOld, dOld, od.ti, best === "old")],
       hint: hints.join("<br>") || (extraNote ? extraNote : ""),
-      table: rows.length ? { head: ["Deduction you could use (old regime)", "You have", "Room", "Tax it could save"], rows: rows } : null,
+      table: rows.length ? { head: ["Old regime", "Have", "Room", "Saves up to"], rows: rows } : null,
       html: html, work: work,
       notes: ["Tax is rounded to the nearest ₹10 and includes the 4% cess. It leaves out capital gains and business income.",
         "Deductions in the table help only in the old regime, and the saving is the most each could bring at your income."],

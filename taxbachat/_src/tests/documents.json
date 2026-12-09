@@ -1,0 +1,197 @@
+{
+ "page": "form-16-reader/",
+ "fn": "form-16-reader",
+ "tol": 1,
+ "cases": [
+  {
+   "name": "Made-up Form 16 text: taxable 12,82,600 = 15,07,600 salary income less 2,25,000 deductions; TDS 2,05,170 from the Total row; TAN; assessment year 2026-27 means tax year 2025-26; opting out = Yes means old regime",
+   "eval": "(function(){var r=TB.doc.parseForm16(TB.doc.SAMPLE),f=r.fields; return (r.kind==='16'&&r.tan==='BLRS12345A'&&r.fy==='2025-26'&&r.regime==='old'&&r.period==='01-Apr-2025 to 31-Mar-2026'&&f.taxable.v===1282600&&f.tds.v===205170&&f.gross.v===1800000&&f.exempt.v===240000&&f.c80.v===150000&&f.nps1b.v===50000&&f.d80.v===25000&&f.ptax.v===2400&&f.std.v===50000&&f.cess.v===7891&&r.notes.length===0) || JSON.stringify(r.fields)})()"
+  },
+  {
+   "name": "Every figure on the sample carries the Read mark when the form's own sums add up",
+   "eval": "(function(){var r=TB.doc.parseForm16(TB.doc.SAMPLE); var bad=Object.keys(r.fields).filter(function(k){return r.fields[k].conf!=='ok'}); return bad.length===0 || 'not ok: '+bad.join()})()"
+  },
+  {
+   "name": "Spaces instead of tabs, Indian grouping, no decimals: same figures",
+   "eval": "(function(){var t=TB.doc.SAMPLE.replace(/\\t/g,'   ').replace(/(\\d+)\\.00/g,function(m,a){var l=a.slice(-3),r=a.slice(0,-3);return r?r.replace(/\\B(?=(\\d{2})+(?!\\d))/g,',')+','+l:l}); var f=TB.doc.parseForm16(t).fields; return (f.taxable.v===1282600&&f.c80.v===150000&&f.ptax.v===2400&&f.tds.v===205170) || JSON.stringify(f.ptax)})()"
+  },
+  {
+   "name": "Plain whole numbers with no commas: the small figure 2400 and the 0 rows are still read",
+   "eval": "(function(){var t=TB.doc.SAMPLE.replace(/\\t/g,' ').replace(/(\\d+)\\.00/g,'$1'); var f=TB.doc.parseForm16(t).fields; return (f.ptax.v===2400&&f.std.v===50000&&f.taxable.v===1282600&&f.perq.v===0) || JSON.stringify(f.ptax)})()"
+  },
+  {
+   "name": "Text copied with each table cell on its own line is joined back to its label",
+   "eval": "(function(){var t=TB.doc.SAMPLE.split('\\n').map(function(l){return l.replace(/\\t(?=[\\d(])/g,'\\n')}).join('\\n'); var f=TB.doc.parseForm16(t).fields; return (f.taxable.v===1282600&&f.c80.v===150000&&f.tds.v===205170) || JSON.stringify(f.taxable)})()"
+  },
+  {
+   "name": "A Form 130 style text (made up; new section numbers, 'Tax year 2026-27'): year 2026-27, new regime, 80C read from section 123 and 80D from section 126",
+   "eval": "(function(){var t=['FORM NO. 130','Tax year\\t2026-27','TAN of the deductor\\tDELS12345C','Salary as per section 17(1)\\t1500000.00','Total amount of exemption claimed\\t0.00','Standard deduction under section 19\\t75000.00','Tax on employment under section 19\\t2400.00','Deduction under section 123\\t0.00','Deduction under section 126\\t0.00','Total taxable income\\t1422600.00','Whether opting out of taxation under section 202?\\tNo'].join('\\n'); var r=TB.doc.parseForm16(t),f=r.fields; return (r.kind==='130'&&r.fy==='2026-27'&&r.tan==='DELS12345C'&&f.s171.v===1500000&&f.std.v===75000&&f.ptax.v===2400&&f.c80.v===0&&f.d80.v===0&&f.taxable.v===1422600) || JSON.stringify([r.kind,r.fy,r.tan,f])})()"
+  },
+  {
+   "name": "A standard deduction changed to 60,000 breaks the form's own arithmetic (15,60,000 - 62,400 is not 15,07,600): income figures are marked Check",
+   "eval": "(function(){var t=TB.doc.SAMPLE.replace('50000.00\\n(b) Entertainment','60000.00\\n(b) Entertainment'); var r=TB.doc.parseForm16(t); return (r.fields.std.v===60000&&r.fields.std.conf==='check'&&r.notes.length>0) || JSON.stringify([r.fields.std,r.notes])})()"
+  },
+  {
+   "name": "Amounts: 1,23,456.00 is 123456; (10,000.00) is minus 10000; ₹75,000/- is 75000; Nil is 0; section numbers are not amounts",
+   "eval": "(function(){var a=TB.doc.amount; return (a('1,23,456.00')===123456&&a('(10,000.00)')===-10000&&a('₹75,000/-')===75000&&a('Nil')===0&&a('17(1)')===null&&a('80CCD')===null&&a('(2)')===null) || 'wrong'})()"
+  },
+  {
+   "name": "A label ending in 'section 16' has no amount, but 'section 16(iii)   200' ends in the amount 200",
+   "eval": "(function(){var a=TB.doc.splitLine('5. Total amount of deductions under section 16 [4(a)+4(b)+4(c)]'),b=TB.doc.splitLine('Tax on employment under section 16(iii)   200'); return (a.amts.length===0&&b.amts.length===1&&b.amts[0]===200) || JSON.stringify([a,b])})()"
+  },
+  {
+   "name": "Rows: TAN, section and the first two amounts are found in any order of gaps and commas",
+   "eval": "(function(){var r=TB.doc.parseRows('BLRS12345A  Sample Technologies Pvt Ltd  192  1800000  205170\\nAcme Bank, 194A, 12,000, 1,200\\n1 Sample Fund MUMS12345B 194 8,000.00 0.00 0.00\\nName only header'); return (r.length===3&&r[0].tan==='BLRS12345A'&&r[0].sec==='192'&&r[0].paid===1800000&&r[0].tds===205170&&r[1].name==='Acme Bank'&&r[1].sec==='194A'&&r[1].paid===12000&&r[1].tds===1200&&r[2].tan==='MUMS12345B'&&r[2].paid===8000&&r[2].tds===0) || JSON.stringify(r)})()"
+  },
+  {
+   "name": "Reconcile, hand-worked: employer matches in all three; bank in the plan by name has no TDS but 26AS shows 4,200 (claim 4,200, claimable stays 2,05,170); landlord appears only in the AIS (96,000 undeclared); 2 issues",
+   "eval": "(function(){var P=TB.doc.parseRows('BLRS12345A Sample Technologies Pvt Ltd 192 1800000 205170\\nSample Bank Ltd 194A 42000 0\\nMUMS12345B Sample Mutual Fund 194 8000 0'),A=TB.doc.parseRows('BLRS12345A Sample Technologies Pvt Ltd 192 1800000 205170\\nDELS12345C Sample Bank Ltd 194A 42000 4200'),S=TB.doc.parseRows('BLRS12345A Sample Technologies Pvt Ltd 192 1800000 205170\\nDELS12345C Sample Bank Ltd 194A 42000 4200\\nMUMS12345B Sample Mutual Fund 194 8000 0\\nSample Landlord Housing Co 194I 96000 9600'); var r=TB.doc.reconcile(P,A,S),t=r.totals; return (r.rows.length===4&&r.issues===2&&t.claimable===205170&&t.extraCredit===4200&&t.undeclared===96000&&t.missingCredit===0) || JSON.stringify(t)})()"
+  },
+  {
+   "name": "Reconcile: TDS of 5,000 in the plan with no 26AS line is TDS missing from 26AS (nothing claimable); 26AS TDS of 700 on an income the plan lacks is a claim",
+   "eval": "(function(){var r=TB.doc.reconcile(TB.doc.parseRows('ABCD12345E Acme Co 194J 50000 5000'),TB.doc.parseRows('WXYZ12345K Other Payer 194A 7000 700'),[]),t=r.totals; var codes=[]; r.rows.forEach(function(x){x.issues.forEach(function(i){codes.push(i.code)})}); return (t.claimable===0&&t.missingCredit===5000&&t.extraCredit===700&&codes.indexOf('tds-missing')>=0&&codes.indexOf('claim')>=0) || JSON.stringify([t,codes])})()"
+  },
+  {
+   "name": "Share sales in the AIS are a value sold, not a gain: flagged to check, not counted as undeclared income",
+   "eval": "(function(){var r=TB.doc.reconcile([],[],TB.doc.parseRows('Sample Securities Pvt Ltd SFT-017 securities sale 500000 0')); return (r.totals.undeclared===0&&r.rows[0].issues[0].code==='ais-gains') || JSON.stringify(r.rows[0].issues)})()"
+  },
+  {
+   "name": "pdf.js lines: items on the same height join left to right, a wide gap becomes a tab, lines go top to bottom",
+   "eval": "(function(){var L=TB.doc.linesFromItems([{str:'1,50,000.00',transform:[1,0,0,1,300,700],width:50,height:8},{str:'Section 80C',transform:[1,0,0,1,30,700],width:40,height:8},{str:'Total',transform:[1,0,0,1,30,650],width:20,height:8}]); return (L.length===2&&L[0]==='Section 80C\\t1,50,000.00'&&L[1]==='Total') || JSON.stringify(L)})()"
+  },
+  {
+   "name": "Sample figures. New regime: 18,00,000 - 75,000 = 17,25,000: 20,000 + 40,000 + 60,000 + 20% of 1,25,000 = 25,000 is 1,45,000, cess 5,800, 1,50,800. Old regime: 18L - 2.4L HRA - 2,400 - 50,000 - 2,25,000 = 12,82,600: 12,500 + 1,00,000 + 30% of 2,82,600 = 84,780 is 1,97,280, cess 7,891, rounds to 2,05,170. Refund 54,370 in the new regime",
+   "in": {
+    "yr": "2025-26",
+    "regime": "old",
+    "age": 0,
+    "s171": 1800000,
+    "exempt": 240000,
+    "hra": 240000,
+    "std": 50000,
+    "ptax": 2400,
+    "c80": 150000,
+    "nps1b": 50000,
+    "d80": 25000,
+    "taxable": 1282600,
+    "taxon": 197280,
+    "tds": 205170
+   },
+   "expect": {
+    "n.taxNew": 150800,
+    "n.taxOld": 205170,
+    "n.diffBest": -54370,
+    "n.diffOld": 0,
+    "n.tiNew": 1725000,
+    "n.tiOld": 1282600,
+    "best": "new",
+    "verdict": "~₹54,370"
+   }
+  },
+  {
+   "name": "Only 100,000 of TDS: 1,50,800 less 1,00,000 leaves 50,800 to pay",
+   "in": {
+    "yr": "2025-26",
+    "regime": "old",
+    "age": 0,
+    "s171": 1800000,
+    "exempt": 240000,
+    "hra": 240000,
+    "std": 50000,
+    "ptax": 2400,
+    "c80": 150000,
+    "nps1b": 50000,
+    "d80": 25000,
+    "taxable": 1282600,
+    "taxon": 197280,
+    "tds": 100000
+   },
+   "expect": {
+    "n.diffBest": 50800,
+    "verdict": "~Tax still to pay"
+   }
+  },
+  {
+   "name": "Old regime wins: 15L - 3L HRA - 2,400 - 50,000 - 4,25,000 deductions = 7,22,600: 12,500 + 20% of 2,22,600 = 44,520 is 57,020, cess 2,280.8, rounds to 59,300. New: 15L - 75,000 = 14,25,000: 20,000 + 40,000 + 33,750 = 93,750, cess 3,750, 97,500",
+   "in": {
+    "yr": "2025-26",
+    "regime": "old",
+    "age": 0,
+    "s171": 1500000,
+    "exempt": 300000,
+    "hra": 300000,
+    "std": 50000,
+    "ptax": 2400,
+    "c80": 150000,
+    "nps1b": 50000,
+    "d80": 25000,
+    "dother": 200000,
+    "tds": 150000
+   },
+   "expect": {
+    "n.taxOld": 59300,
+    "n.taxNew": 97500,
+    "best": "old",
+    "n.diffBest": -90700
+   }
+  },
+  {
+   "name": "Filing late leaves the new regime even when the old is cheaper: tax 97,500, refund 52,500 on 1,50,000 of TDS",
+   "in": {
+    "yr": "2025-26",
+    "regime": "old",
+    "age": 0,
+    "s171": 1500000,
+    "exempt": 300000,
+    "hra": 300000,
+    "std": 50000,
+    "ptax": 2400,
+    "c80": 150000,
+    "nps1b": 50000,
+    "d80": 25000,
+    "dother": 200000,
+    "tds": 150000,
+    "late": true
+   },
+   "expect": {
+    "best": "new",
+    "n.diffBest": -52500
+   }
+  },
+  {
+   "name": "Nothing entered: no result",
+   "in": {
+    "yr": "2025-26"
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Unused deductions: with 80C, NPS and 80D full and HRA claimed, five rows are left (parents' health, home-loan interest, education loan, donations, employer NPS)",
+   "in": {
+    "yr": "2025-26",
+    "regime": "old",
+    "age": 0,
+    "s171": 1800000,
+    "exempt": 240000,
+    "hra": 240000,
+    "std": 50000,
+    "ptax": 2400,
+    "c80": 150000,
+    "nps1b": 50000,
+    "d80": 25000,
+    "taxable": 1282600,
+    "taxon": 197280,
+    "tds": 205170
+   },
+   "expect": {
+    "n.rows": 5
+   }
+  },
+  {
+   "name": "Return form: salary and interest only is ITR-1; capital gains make it ITR-2; freelance income ITR-3 or ITR-4",
+   "eval": "(function(){var f=function(o){return TB.calc['form-16-reader'](Object.assign({_given:{},yr:'2025-26',regime:'new',age:0,res:'res',s171:1e6,perq:0,prof:0,exempt:0,hra:0,lta:0,std:0,ptax:0,hp:0,other:0,c80:0,nps1b:0,nps2:0,d80:0,dother:0,taxable:0,taxon:0,rebate:0,surch:0,cess:0,relief:0,net:0,tds:0,more:0,moretds:0,adv:0,late:false,tan:'',period:''},o)).itr}; return (f({})==='ITR-1 (Sahaj)'&&f({cgains:true})==='ITR-2'&&f({biz:true})==='ITR-3 or ITR-4'&&f({res:'nr'})==='ITR-2') || JSON.stringify([f({}),f({cgains:true}),f({biz:true})])})()"
+  }
+ ]
+}

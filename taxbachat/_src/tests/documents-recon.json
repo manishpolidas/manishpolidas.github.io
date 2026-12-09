@@ -1,0 +1,52 @@
+{
+ "page": "tds-reconciliation/",
+ "fn": "tds-reconciliation",
+ "cases": [
+  {
+   "name": "Nothing typed: no result",
+   "in": {},
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "The page's own example: 4 deductors, 2 issues, claimable 2,05,170, extra credit 4,200, undeclared 96,000",
+   "in": {
+    "plan": "BLRS12345A  Sample Technologies Pvt Ltd  192  1800000  205170\nSample Bank Ltd  194A  42000  0\nMUMS12345B  Sample Mutual Fund  194  8000  0",
+    "as26": "BLRS12345A  Sample Technologies Pvt Ltd  192  1800000  205170\nDELS12345C  Sample Bank Ltd  194A  42000  4200",
+    "ais": "BLRS12345A  Sample Technologies Pvt Ltd  192  1800000  205170\nDELS12345C  Sample Bank Ltd  194A  42000  4200\nMUMS12345B  Sample Mutual Fund  194  8000  0\nSample Landlord Housing Co  194I  96000  9600"
+   },
+   "expect": {
+    "n.deductors": 4,
+    "n.issues": 2,
+    "n.claimable": 205170,
+    "n.extraCredit": 4200,
+    "n.undeclared": 96000,
+    "n.toFix": 2
+   }
+  },
+  {
+   "name": "Everything agrees: nothing to fix",
+   "in": {
+    "plan": "ABCD12345E Acme Ltd 192 100000 10000",
+    "as26": "ABCD12345E Acme Ltd 192 100000 10000",
+    "ais": "ABCD12345E Acme Ltd 192 100000 10000"
+   },
+   "expect": {
+    "n.issues": 0,
+    "verdict": "~agree"
+   }
+  },
+  {
+   "name": "Plan shows 50,000 interest, AIS 65,000: 15,000 short",
+   "in": {
+    "plan": "Sample Bank 194A 50000 0",
+    "ais": "Sample Bank 194A 65000 0",
+    "as26": "Sample Bank 194A 65000 0"
+   },
+   "expect": {
+    "n.undeclared": 15000
+   }
+  }
+ ]
+}

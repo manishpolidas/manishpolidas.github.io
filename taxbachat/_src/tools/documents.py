@@ -89,8 +89,8 @@ def tools(ui):
         '<p class="doc-sample"><button type="button" class="lnk doc-try">Try it with a made-up Form 16</button></p>'
         '</fieldset>'
         + ui.fs("2. Check the figures",
-                ns(sel("yr", "Tax year", [("2026-27", "2026-27 (Form 130)"), ("2025-26", "2025-26 (Form 16, assessment year 2026-27)"),
-                                           ("2024-25", "2024-25"), ("2023-24", "2023-24")], pick="2025-26"))
+                ns(sel("yr", "Tax year", [("2026-27", "2026-27"), ("2025-26", "2025-26"), ("2024-25", "2024-25"), ("2023-24", "2023-24")],
+                                          "2025-26 is Form 16 with assessment year 2026-27; 2026-27 is Form 130", pick="2025-26"))
                 + F("tan", "Employer’s TAN", "The ten-character number of the deductor on the form", ph="ABCD12345E", kind="text")
                 + F("period", "Period with this employer", "From the form", ph="01-Apr-2025 to 31-Mar-2026", kind="text")
                 + ns(seg("regime", "Regime your employer used", [("new", "New"), ("old", "Old")],
@@ -167,7 +167,7 @@ def tools(ui):
         out_title="Your Form 16 report",
         empty="Choose your Form 16 or Form 130 PDF, or type the figures from it.",
         assume="This reads text from your PDF and works out tax on the figures with the same engine as the rest of the site. It assumes "
-               "that hra and leave travel allowance are the only exempt allowances the new regime takes away, that your deductions are "
+               "that house rent and leave travel allowance are the only exempt allowances the new regime takes away, that your deductions are "
                "within their limits, and that you have no business income. It rounds tax to the nearest ₹10, as returns do.",
         data=dict(brk={s: brk(s) for s in ["section-80c", "nps-extra-50000", "health-insurance-80d", "parents-health-insurance-80d",
                                            "home-loan-interest-24b", "hra-exemption", "education-loan-interest-80e", "donations-80g",

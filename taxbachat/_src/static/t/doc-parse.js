@@ -194,7 +194,7 @@
         for (var j = 0; j < labels.length && !hit; j++) hit = matches(SPEC[k], labels[j]);
         if (!hit) continue;
         var key = SPEC[k][0], val = sp.amts[sp.amts.length - 1];
-        if (key === "viaOther" || key === "ptax" && false) { cand[key] = (cand[key] || 0) + val; continue; }
+        if (key === "viaOther") { cand[key] = (cand[key] || 0) + val; continue; }
         if (key in cand) { if (Math.abs(cand[key] - val) > 0.5) dup[key] = true; }
         else cand[key] = val;
         break;
@@ -244,6 +244,8 @@
       flag(["s171", "perq", "prof", "gross", "exempt"], "Gross salary less exempt allowances doesn’t equal line 3 of the form. Check those figures.");
     if (F.incSal && F.sal3 && (F.std || F.ptax) && Math.abs(v("sal3") - (F.ded16 ? v("ded16") : v("std") + v("ptax")) - v("incSal")) > 1)
       flag(["std", "ptax", "incSal"], "Salary less the section 16 deductions doesn’t equal ‘Income chargeable under the head Salaries’. Check them.");
+    else if (F.ded16 && (F.std || F.ptax) && Math.abs(v("std") + v("ptax") - v("ded16")) > 1)
+      flag(["std", "ptax"], "The standard deduction and professional tax don’t add up to the form’s total deductions under section 16 (an entertainment allowance would explain it). Check them.");
     if (F.taxable) {
       var base = F.incSal ? v("incSal") : F.gross ? v("gross") - v("exempt") - (F.ded16 ? v("ded16") : v("std") + v("ptax")) : null;
       var via = F.via ? v("via") : cand.via != null ? cand.via : v("c80") + v("nps1b") + v("nps2") + v("d80") + v("dother");
@@ -252,7 +254,7 @@
         if (Math.abs(calc - v("taxable")) > 10) flag(["taxable", "hp", "other"], "Salary income plus other income less deductions comes to " + Math.round(calc).toLocaleString("en-IN") + ", not the taxable income on the form. Check these figures.");
       }
     }
-    if (cand.via != null && F.c80 + F.nps1b + F.nps2 + F.d80 + F.dother !== undefined) {
+    if (cand.via != null) {
       var sum = v("c80") + v("nps1b") + v("nps2") + v("d80") + v("dother");
       if (Math.abs(sum - cand.via) > 1) flag(["c80", "nps1b", "nps2", "d80", "dother"], "The deductions read add up to " + Math.round(sum).toLocaleString("en-IN") + ", but the form’s total is " + Math.round(cand.via).toLocaleString("en-IN") + ". A row may be missing.");
     }
@@ -392,7 +394,7 @@
       if (T && tt > tol && (!P || pt < tt - tol)) {
         var more = tt - pt;
         issues.push({ code: P ? "claim-more" : "claim", amount: more,
-          text: money(more) + " of TDS is in Form 26AS" + (P ? " beyond the " + money(pt) + " in your list" : " but not in your list") + ". Claim it, and declare the income it was cut from" + (P ? "" : ": this deductor isn’t in your plan") + "." });
+          text: money(more) + " of TDS is in Form 26AS" + (P && pt > tol ? " beyond the " + money(pt) + " in your list" : " but not in your list") + ". Claim it, and declare the income it was cut from" + (P ? "" : ": this deductor isn’t in your plan") + "." });
         totals.extraCredit += more;
       }
       if (P && pt > tol && pt > tt + tol) {

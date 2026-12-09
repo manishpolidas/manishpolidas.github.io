@@ -7,8 +7,9 @@ If your loan to buy an electric vehicle was sanctioned between 1 April 2019 and 
 - Regime: Old regime only.
 - Kind: Deduction. Done by: You.
 - For: Salaried people and the self-employed and business owners.
-- Law: Under the Income-tax Act, 1961 it was section 80EEB. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here.
+- Law: Under the Income-tax Act, 1961 it was section 80EEB. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 132.
 - Check it at: Income Tax Department, https://incometaxindia.gov.in/
+- Sources: Income-tax Act, 2025: section 132, https://egazette.gov.in/WriteReadData/2025/265620.pdf (checked 2026-12-09)
 
 ## How to do it
 

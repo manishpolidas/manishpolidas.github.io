@@ -7,8 +7,9 @@ A resident aged 60 or more with no business or professional income pays no advan
 - Regime: Works in both regimes.
 - Kind: Saves interest or a penalty. Done by: You.
 - For: Senior citizens.
-- Law: Under the Income-tax Act, 1961 it was section 207(2). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here.
+- Law: Under the Income-tax Act, 1961 it was section 207(2). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 403(3).
 - Check it at: Income Tax Department, https://incometaxindia.gov.in/
+- Sources: Income-tax Act, 2025: section 403(3), advance tax, https://egazette.gov.in/WriteReadData/2025/265620.pdf (checked 2026-12-09)
 
 ## How to do it
 

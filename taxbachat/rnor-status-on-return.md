@@ -7,8 +7,9 @@ Moving back to India? For usually two, sometimes three, years you can be ‘resi
 - Regime: Works in both regimes.
 - Kind: Tax-free income. Done by: A CA.
 - For: NRIs and returning Indians.
-- Law: Under the Income-tax Act, 1961 it was section 6(6). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here.
+- Law: Under the Income-tax Act, 1961 it was section 6(6). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 6(13).
 - Check it at: Income Tax Department, https://incometaxindia.gov.in/
+- Sources: Income-tax Act, 2025: section 6, residence (sub-sections 6 to 14), https://egazette.gov.in/WriteReadData/2025/265620.pdf (checked 2026-12-09)
 
 ## How to do it
 
@@ -25,5 +26,6 @@ Moving back to India? For usually two, sometimes three, years you can be ‘resi
 
 - Income from a business controlled in India, or a profession set up here, is taxed even while you’re RNOR.
 - Status is worked out afresh each year, so recheck it before you plan a sale.
+- A citizen with Indian income over ₹15 lakh who owes tax in no other country is treated as resident but not ordinarily resident.
 
 Page: https://manishpolidas.github.io/taxbachat/rnor-status-on-return/. Tax year 2026-27, updated 7 December 2026. Information, not advice.

@@ -7,9 +7,10 @@ Debt fund units bought from 1 April 2023 are taxed at your slab rate however lon
 - Regime: Works in both regimes.
 - Kind: Lower rate. Done by: You.
 - For: Investors.
-- Law: Under the Income-tax Act, 1961 it was sections 50AA and 112.
+- Law: Under the Income-tax Act, 1961 it was sections 50AA and 112. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 76 and 197.
 - Check it at: Income Tax Department, https://incometaxindia.gov.in/
 - Status: ended.
+- Sources: Income-tax Act, 2025: section 76 (Specified Mutual Fund) and section 197, https://egazette.gov.in/WriteReadData/2025/265620.pdf (checked 2026-12-09)
 
 ## How to do it
 

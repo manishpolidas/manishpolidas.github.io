@@ -7,13 +7,14 @@ At 75 or older, if your only income is pension and interest from the bank that p
 - Regime: Works in both regimes.
 - Kind: Rebate or relief. Done by: You.
 - For: Senior citizens.
-- Law: Under the Income-tax Act, 1961 it was section 194P. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here.
+- Law: Under the Income-tax Act, 1961 it was section 194P. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 393(1), 402(39) and 263(8).
 - Check it at: Income Tax Department, https://incometaxindia.gov.in/
+- Sources: Income-tax Act, 2025: sections 393(1) serial 8(iii), 402(39) and 263(8), https://egazette.gov.in/WriteReadData/2025/265620.pdf; Income-tax Rules, 2026: rule 208 (Form 125), https://www.incometaxindia.gov.in/documents/d/guest/en-notified-it-rules-2026-20-03-2026-pdf (checked 2026-12-09)
 
 ## How to do it
 
 1. **Check you qualify**: You’re a resident aged 75 or more, your income is only pension and interest, and the interest comes from the same bank that pays your pension.
-2. **Give the bank the declaration**: Fill in the declaration (Form 12BBA under the old rules) with any deductions you claim, such as 80C, 80D or 80TTB.
+2. **Give the bank the declaration**: Fill in the declaration in Form 125 (Form 12BBA under the old rules) with any deductions you claim, such as 80C, 80D or 80TTB.
 3. **Let the bank deduct the tax**: The bank works out your tax after deductions and rebate and deducts it as TDS; you then don’t need to file a return.
 
 ## What you need

@@ -9,6 +9,7 @@ In the old regime, a resident’s first ₹3 lakh of income is tax-free from age
 - For: Senior citizens.
 - Law: The Finance Act sets the old-regime slab rates each year, rather than a numbered section of the Income-tax Act.
 - Check it at: Income Tax Department, https://incometaxindia.gov.in/
+- Sources: Finance Act, 2026: section 3 and First Schedule, Part I-B (rates for age 60 and 80), https://egazette.gov.in/WriteReadData/2026/271439.pdf; Income-tax Act, 2025: section 2(100), senior citizen, https://egazette.gov.in/WriteReadData/2025/265620.pdf (checked 2026-12-09)
 
 ## How to do it
 

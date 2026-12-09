@@ -7,8 +7,9 @@ A Sikkimese individual pays no income tax on income from a source in Sikkim, or 
 - Regime: Works in both regimes.
 - Kind: Tax-free income. Done by: You.
 - For: Salaried people, government employees and the self-employed and business owners.
-- Law: Under the Income-tax Act, 1961 it was section 10(26AAA). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here.
+- Law: Under the Income-tax Act, 1961 it was section 10(26AAA). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 11 and Schedule III.
 - Check it at: Income Tax Department, https://incometaxindia.gov.in/
+- Sources: Income-tax Act, 2025: Schedule III, serial 20 and Note 4, https://egazette.gov.in/WriteReadData/2025/265620.pdf (checked 2026-12-09)
 
 ## How to do it
 
@@ -23,6 +24,6 @@ A Sikkimese individual pays no income tax on income from a source in Sikkim, or 
 ## Watch out for
 
 - Income from a source outside Sikkim, such as pay for work done elsewhere, is taxed normally.
-- A Sikkimese woman who marries a non-Sikkimese man no longer loses the exemption, after a 2023 Supreme Court ruling and the law change that followed.
+- A Sikkimese woman who marries a non-Sikkimese man keeps the exemption: the Supreme Court struck down the old bar in 2023 and the 2025 Act has none.
 
 Page: https://manishpolidas.github.io/taxbachat/sikkim-income-exemption/. Tax year 2026-27, updated 7 December 2026. Information, not advice.

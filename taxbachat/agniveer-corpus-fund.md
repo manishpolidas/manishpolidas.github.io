@@ -7,15 +7,16 @@ Agniveers: the government’s share paid into the Agniveer Corpus Fund comes off
 - Regime: Works in both regimes.
 - Kind: Deduction. Done by: Your employer.
 - For: The armed forces and Agniveers.
-- Law: Under the Income-tax Act, 1961 it was section 80CCH. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 125.
+- Law: Under the Income-tax Act, 1961 it was section 80CCH. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 125, 11 and Schedule II.
 - Check it at: Income Tax Department, https://incometaxindia.gov.in/
+- Sources: Income-tax Act, 2025: section 125 and Schedule II, serial 7, https://egazette.gov.in/WriteReadData/2025/265620.pdf (checked 2026-12-09)
 
 ## How to do it
 
 1. **Your share comes from your pay**: 30% of your monthly package goes into the Agniveer Corpus Fund; it comes off your income in the old regime.
 2. **The government matches it**: An equal amount is added. It counts as your salary and then comes off it in full, in either regime.
 3. **Check Form 130**: Your pay slips and Form 130 should show both amounts; claim the deductions in your return.
-4. **The payout is tax-free**: The Seva Nidhi package at the end of four years, about ₹10 lakh plus interest, is exempt under section 10(12C).
+4. **The payout is tax-free**: The Seva Nidhi package at the end of four years, about ₹10 lakh plus interest, is exempt under section 10(12C), now Schedule II, serial 7.
 
 ## What you need
 

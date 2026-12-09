@@ -7,8 +7,9 @@ A member of a Scheduled Tribe living in Arunachal Pradesh, Manipur, Mizoram, Nag
 - Regime: Works in both regimes.
 - Kind: Tax-free income. Done by: You.
 - For: Salaried people, government employees and the self-employed and business owners.
-- Law: Under the Income-tax Act, 1961 it was section 10(26). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here.
+- Law: Under the Income-tax Act, 1961 it was section 10(26). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 11 and Schedule III.
 - Check it at: Income Tax Department, https://incometaxindia.gov.in/
+- Sources: Income-tax Act, 2025: Schedule III, serial 19, https://egazette.gov.in/WriteReadData/2025/265620.pdf (checked 2026-12-09)
 
 ## How to do it
 

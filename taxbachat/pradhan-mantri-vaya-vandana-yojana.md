@@ -10,6 +10,7 @@ The LIC pension scheme for people aged 60 and over closed to new buyers on 31 Ma
 - Law: It has no section of its own in the Income-tax Act.
 - Check it at: Income Tax Department, https://incometaxindia.gov.in/
 - Status: ended.
+- Sources: LIC: PMVVY plan page (plan withdrawn 31 March 2023), https://licindia.in/pradhan-mantri-vaya-vandana-yojana-plan-no.-856-uin-512g336v01- (checked 2026-12-09)
 
 ## How to do it
 

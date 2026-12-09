@@ -10,6 +10,7 @@ The two-year deposit for women and girls, paying 7.5%, took new money only until
 - Law: It has no section of its own in the Income-tax Act.
 - Check it at: National Savings Institute, https://www.nsiindia.gov.in/
 - Status: ended.
+- Sources: Department of Posts: Orders and notices (SB Order 03/2025 ended the scheme on 31 March 2025), https://www.indiapost.gov.in/documents/ordersandnotices (checked 2026-12-09)
 
 ## How to do it
 

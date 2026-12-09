@@ -7,9 +7,10 @@ From 2026-27, interest a Motor Accident Claims Tribunal awards on compensation t
 - Regime: Works in both regimes.
 - Kind: Tax-free income. Done by: You.
 - For: People with a disability or caring for someone with one.
-- Law: Under the Income-tax Act, 1961 it was sections 56(2)(viii) and 194A. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here.
+- Law: Under the Income-tax Act, 1961 it was sections 56(2)(viii) and 194A. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 11, 393(4) and Schedule III.
 - Check it at: Income Tax Department, https://incometaxindia.gov.in/
 - Changed for 2026-27: Tax-free from 2026-27 for individuals, with no TDS; until now the interest was taxed.
+- Sources: Finance Act, 2026: sections 84 and 123 (Schedule III serial 38B; TDS), https://egazette.gov.in/WriteReadData/2026/271439.pdf; Budget 2026-27: Memorandum explaining the Finance Bill, https://www.indiabudget.gov.in/doc/memo.pdf (checked 2026-12-09)
 
 ## How to do it
 

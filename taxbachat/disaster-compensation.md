@@ -7,8 +7,9 @@ Compensation the central or a state government or a local authority pays you or 
 - Regime: Works in both regimes.
 - Kind: Tax-free income. Done by: You.
 - For: Farmers and homeowners and home-loan borrowers.
-- Law: Under the Income-tax Act, 1961 it was section 10(10BC). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here.
+- Law: Under the Income-tax Act, 1961 it was section 10(10BC). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 11 and Schedule III.
 - Check it at: Income Tax Department, https://incometaxindia.gov.in/
+- Sources: Income-tax Act, 2025: Schedule III, serial 3 and Note 1, https://egazette.gov.in/WriteReadData/2025/265620.pdf (checked 2026-12-09)
 
 ## How to do it
 

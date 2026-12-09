@@ -7,9 +7,10 @@ The extra ₹1.5 lakh of home loan interest under 80EEA was only for loans sanct
 - Regime: Old regime only.
 - Kind: Deduction. Done by: You.
 - For: Homeowners and home-loan borrowers.
-- Law: Under the Income-tax Act, 1961 it was section 80EEA.
+- Law: Under the Income-tax Act, 1961 it was section 80EEA. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 131.
 - Check it at: Income Tax Department, https://incometaxindia.gov.in/
 - Status: ended.
+- Sources: Income-tax Act, 2025: section 131, https://egazette.gov.in/WriteReadData/2025/265620.pdf (checked 2026-12-09)
 
 ## How to do it
 

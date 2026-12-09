@@ -7,13 +7,14 @@ When an NRI sells property in India, the buyer must deduct TDS, usually on the w
 - Regime: Works in both regimes.
 - Kind: Timing. Done by: A CA.
 - For: NRIs and returning Indians and homeowners and home-loan borrowers.
-- Law: Under the Income-tax Act, 1961 it was sections 195 and 197. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here.
+- Law: Under the Income-tax Act, 1961 it was sections 195 and 197. Under the Income-tax Act, 2025 and its rules, which apply from 1 April 2026, it is sections 393(2), 395 and Rule 213.
 - Check it at: Income-tax e-filing portal, https://www.incometax.gov.in/iec/foportal/
+- Sources: Income-tax Act, 2025: sections 393 and 395, https://egazette.gov.in/WriteReadData/2025/265620.pdf; Finance Act, 2026: section 86 (amends section 395), https://egazette.gov.in/WriteReadData/2026/271439.pdf; Income-tax Rules, 2026: rule 213 (Form 128), https://www.incometaxindia.gov.in/documents/d/guest/en-notified-it-rules-2026-20-03-2026-pdf (checked 2026-12-09)
 
 ## How to do it
 
 1. **Work out the gain first**: With a CA, work out your capital gain and any exemption you’ll claim, such as a new house under section 54 or 54EC bonds.
-2. **Apply before the sale**: Apply online on TRACES for a lower or nil deduction certificate (the old Form 13), with the sale agreement and proof of your cost.
+2. **Apply before the sale**: Apply online in Form 128 (the old Form 13) for a lower or nil deduction certificate, with the sale agreement and proof of your cost.
 3. **Give it to the buyer**: The buyer then deducts only at the certified rate and deposits it against your PAN.
 4. **File your return**: Report the sale, claim any exemption, and get back any extra TDS as a refund.
 

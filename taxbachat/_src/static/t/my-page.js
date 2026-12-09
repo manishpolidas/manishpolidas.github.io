@@ -370,7 +370,7 @@
       return;
     }
     el.innerHTML = '<ul class="my-list">' + list.map(function (s) {
-      var b = BRK[s], when = b[2] ? (b[3] ? "By " + b[2] : "At " + b[2].replace(/^at /, "")) : "Any time";
+      var b = BRK[s], when = b[2] ? (b[3] ? "By " + b[2] : "At " + b[2].replace(/^at /, "")) : "Any time in the year";
       return '<li><div><a class="my-t" href="' + TB.base + esc(s) + '/"><b>' + esc(b[0]) + "</b></a>" +
         '<p class="my-s2">' + esc((b[1] ? "Saves up to " + inr(b[1]) + " a year. " : "") + when + ".") + "</p></div>" +
         '<div class="my-acts"><button type="button" class="lnk" data-unlist="' + esc(s) + '" aria-label="Remove ' + esc(b[0]) +
@@ -476,9 +476,10 @@
       return;
     }
     var pct = Math.round(T.share * 100), line = "";
+    var own = t.rows.some(function (r) { return r.extra && r.tracked; }) ? " (not counting the limits you added, whose rules vary)" : "";
     if (cut && rg !== "new") {
       line = "On the " + inr(cut.salary) + " salary in your profile, what you’ve done so far cuts your old-regime tax by <b>" + inr(cut.done) + "</b>" +
-        (cut.plan > cut.done ? ", and your whole plan would cut it by <b>" + inr(cut.plan) + "</b>." : ".");
+        (cut.plan > cut.done ? ", and your whole plan would cut it by <b>" + inr(cut.plan) + "</b>" : "") + own + ".";
     } else if (!cut) line = "Add your salary to your profile to see what this saves in tax.";
     tot.innerHTML = "<dl><div><dt>Planned</dt><dd>" + inr(T.target) + "</dd></div><div><dt>Done so far</dt><dd>" + inr(T.done) + "</dd></div>" +
       "<div><dt>Left to do</dt><dd>" + inr(T.left) + "</dd></div></dl>" +

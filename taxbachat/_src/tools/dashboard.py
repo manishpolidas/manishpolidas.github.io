@@ -53,10 +53,10 @@ CSS = """
 .my-confirm p{margin:0 0 10px}
 .my-confirm .my-acts2{margin:0}
 .my-acts2{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0}
-.my-acts2 .btn{min-height:44px}
+.my-acts2 .btn{min-height:44px;padding:8px 18px;line-height:1.3;white-space:normal}
 .my-msg{min-height:1.5em}
 .my-msg .lnk{font-size:inherit;margin-left:6px;min-height:0}
-.my-list{list-style:none;margin:0;padding:0}
+.my-list{list-style:none;margin:6px 0 0;padding:0}
 .my-list>li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;align-items:center;padding:14px 0;border-bottom:1px solid var(--hair)}
 .my-list b{font-weight:600;font-size:16.5px;line-height:1.3}
 .my-list p{margin:2px 0 0}
@@ -100,7 +100,8 @@ CSS = """
 .my-tot p{margin:12px 0 0;font-size:15px}
 .my-imp{display:grid;gap:6px;margin-top:10px}
 .my-imp label{font-weight:600;font-size:15px}
-.my-imp input[type=file]{font-size:15px;max-width:100%;min-height:40px}
+.my-imp input[type=file]{font-size:15px;max-width:100%}
+.my-imp input[type=file]::file-selector-button{min-height:44px;margin-right:12px;padding:0 16px;border:1px solid var(--ink);border-radius:var(--r);background:var(--paper);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
 .my-prev{margin-top:16px;padding:16px 18px;background:var(--face);border:1px solid var(--rule);border-radius:var(--r)}
 .my-prev h4{margin:14px 0 6px;font-size:15px}
 .my-prev .bullets{margin:0}
@@ -160,10 +161,9 @@ def pages(ui):
                 + amt("epf", "Your EPF a year", "Your share, usually 12% of basic pay"))
         + ui.fs("Home",
                 amt("rent", "Rent you pay a year")
-                + ui.sel("my-p-city", "City you live in", [("", "Not set"), ("metro", "Metro: 50% HRA"),
-                                                           ("other", "Other city: 40% HRA")],
-                         "From April 2026 Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune and Ahmedabad "
-                         "count as metro")
+                + ui.sel("my-p-city", "City you live in", [("", "Not set"), ("metro", "Metro"), ("other", "Other city")],
+                         "For HRA, Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune and Ahmedabad count as "
+                         "metro from April 2026")
                 + amt("home", "Home-loan interest a year")
                 + amt("prin", "Home-loan principal a year", "Repaid this year; it counts under 80C"))
     )
@@ -180,7 +180,7 @@ def pages(ui):
                                                   ("parents-health-insurance-80d", "80D for parents"),
                                                   ("home-loan-interest-24b", "home-loan interest")])
     body = (
-        f'<article class="bp my">{ui.crumb((None, "My TaxBachat"))}<h1>My TaxBachat</h1>'
+        f'<article class="bp my-page">{ui.crumb((None, "My TaxBachat"))}<h1>My TaxBachat</h1>'
         f'<p class="lede">Your profiles, saved calculations, favourite calculators and tax-saving tracker for tax year '
         f'{ui.TAX_YEAR}, in one place.</p>'
         f'<div class="my-priv"><p><b>Everything here stays in this browser.</b> There’s no account, no sign-up and no '
@@ -289,7 +289,9 @@ def pages(ui):
     data = {
         "year": ui.TAX_YEAR,
         "states": ui.C.STATES,
-        "breaks": {b["slug"]: [b["name"], b["upto"], dls[b["dl"]]["label"] if b["dl"] in dls else ""] for b in ui.BR},
+        # name, the most it saves a year, its deadline in words and as a date ("" for a sale or exit, or any time)
+        "breaks": {b["slug"]: [b["name"], b["upto"], dls[b["dl"]]["long"] if b["dl"] in dls else "",
+                               dls[b["dl"]]["iso"] if b["dl"] in dls else ""] for b in ui.BR},
     }
     return [dict(
         rel="my/",

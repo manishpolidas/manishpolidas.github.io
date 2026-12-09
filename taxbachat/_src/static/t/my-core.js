@@ -323,7 +323,7 @@
   // What a row's line under its bar says.
   my.rowNote = function (r, months) {
     var inr = function (n) { return TB.inr(n, true); };
-    if (!r.tracked) return { cls: "mu", text: "Type what you plan to put in, or what you’ve done." };
+    if (!r.tracked) return { cls: "mu", text: "Type a plan, or what you’ve done so far." };
     var bits = [], cls = "";
     if (r.over) { bits.push(inr(r.over) + " over the " + inr(r.limit) + " limit: only " + inr(r.limit) + " counts."); cls = "bad"; }
     else if (r.planOver) bits.push("Your plan is above the " + inr(r.limit) + " limit: only " + inr(r.limit) + " counts.");
@@ -335,8 +335,9 @@
     } else bits.unshift(inr(r.left) + " short of your plan.");
     return { cls: cls, text: bits.join(" ") };
   };
-  // What the deductions in the tracker take off old-regime tax on the salary in the profile, worked out by the
-  // site's tax engine: for what's done (up to each limit) and for the whole plan. null without a salary.
+  // What the five limits in the tracker take off old-regime tax on the salary in the profile, worked out by the
+  // site's tax engine: for what's done (up to each limit) and for the whole plan. Rows people add are left out:
+  // their rules vary (some donations count at 50%). null without a salary.
   my.taxCut = function (p, t) {
     if (!TB.tax || !TB.tax.compute || !isObj(p)) return null;
     var S = TB.tax.parse(p.salary);
@@ -346,7 +347,7 @@
     function cut(which) {
       var ded = 0, home = 0;
       t.rows.forEach(function (r) {
-        if (!r.tracked) return;
+        if (!r.tracked || r.extra) return;
         var x = which === "done" ? r.counts : r.limit ? Math.min(r.target, r.limit) : r.target;
         if (r.k === "home") home += x; else ded += x;
       });

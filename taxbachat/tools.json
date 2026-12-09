@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 4,
+ "count": 9,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -52,6 +52,112 @@
    "example": {
     "inc": "1800000",
     "regime": "new"
+   },
+   "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "sukanya-samriddhi-calculator",
+   "name": "Sukanya Samriddhi calculator",
+   "group": "schemes",
+   "blurb": "What your daughter gets at 21 from yearly deposits, year by year, with the 80C tax saving and a withdrawal at 18.",
+   "url": "https://manishpolidas.github.io/taxbachat/sukanya-samriddhi-calculator/",
+   "keywords": [
+    "ssy",
+    "sukanya",
+    "sukanya samriddhi yojana",
+    "girl child",
+    "daughter",
+    "80c",
+    "10(11a)",
+    "post office"
+   ],
+   "example": {
+    "dep": "150000"
+   },
+   "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "scss-calculator",
+   "name": "SCSS calculator",
+   "group": "schemes",
+   "blurb": "Quarterly income from the Senior Citizens’ Savings Scheme before and after tax, with TDS, 80C, 80TTB and early closure.",
+   "url": "https://manishpolidas.github.io/taxbachat/scss-calculator/",
+   "keywords": [
+    "scss",
+    "senior citizen savings scheme",
+    "senior citizens",
+    "post office",
+    "quarterly interest",
+    "80ttb",
+    "15h",
+    "form 121",
+    "retirement"
+   ],
+   "example": {
+    "amt": "3000000",
+    "age": "65",
+    "salary": "600000"
+   },
+   "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "nsc-calculator",
+   "name": "NSC calculator",
+   "group": "schemes",
+   "blurb": "National Savings Certificate: maturity value, the interest to declare each year, and the 80C on reinvested interest.",
+   "url": "https://manishpolidas.github.io/taxbachat/nsc-calculator/",
+   "keywords": [
+    "nsc",
+    "national savings certificate",
+    "post office",
+    "80c",
+    "accrued interest",
+    "reinvested interest"
+   ],
+   "example": {
+    "amt": "100000"
+   },
+   "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "tax-saver-fd-calculator",
+   "name": "Tax-saver FD calculator",
+   "group": "schemes",
+   "blurb": "A five-year tax-saver deposit after tax on the interest, with the 80C saving, TDS, and PPF and ELSS side by side.",
+   "url": "https://manishpolidas.github.io/taxbachat/tax-saver-fd-calculator/",
+   "keywords": [
+    "tax saver fd",
+    "5 year fd",
+    "fixed deposit",
+    "80c",
+    "tds",
+    "post office time deposit",
+    "bank fd"
+   ],
+   "example": {
+    "amt": "150000",
+    "rate": "6.5",
+    "regime": "old",
+    "salary": "1500000"
+   },
+   "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "kvp-calculator",
+   "name": "Kisan Vikas Patra (KVP) calculator",
+   "group": "schemes",
+   "blurb": "When your KVP doubles, the interest year by year, and the tax if you declare it each year or all at maturity.",
+   "url": "https://manishpolidas.github.io/taxbachat/kvp-calculator/",
+   "keywords": [
+    "kvp",
+    "kisan vikas patra",
+    "double money",
+    "115 months",
+    "post office",
+    "accrual"
+   ],
+   "example": {
+    "amt": "100000"
    },
    "empty": "Enter your numbers to see the result."
   }

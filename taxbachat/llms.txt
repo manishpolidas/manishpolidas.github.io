@@ -188,6 +188,11 @@
 Each runs in the browser; nothing you type leaves it.
 
 - [Income tax slab calculator](https://manishpolidas.github.io/taxbachat/income-tax-slab-calculator/): Your tax slab by slab, with the rebate, surcharge and cess, in either regime and for the last four years.
+- [Sukanya Samriddhi calculator](https://manishpolidas.github.io/taxbachat/sukanya-samriddhi-calculator/): What your daughter gets at 21 from yearly deposits, year by year, with the 80C tax saving and a withdrawal at 18.
+- [SCSS calculator](https://manishpolidas.github.io/taxbachat/scss-calculator/): Quarterly income from the Senior Citizens’ Savings Scheme before and after tax, with TDS, 80C, 80TTB and early closure.
+- [NSC calculator](https://manishpolidas.github.io/taxbachat/nsc-calculator/): National Savings Certificate: maturity value, the interest to declare each year, and the 80C on reinvested interest.
+- [Tax-saver FD calculator](https://manishpolidas.github.io/taxbachat/tax-saver-fd-calculator/): A five-year tax-saver deposit after tax on the interest, with the 80C saving, TDS, and PPF and ELSS side by side.
+- [Kisan Vikas Patra (KVP) calculator](https://manishpolidas.github.io/taxbachat/kvp-calculator/): When your KVP doubles, the interest year by year, and the tax if you declare it each year or all at maturity.
 
 ## Other pages
 

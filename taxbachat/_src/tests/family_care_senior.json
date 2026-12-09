@@ -1,0 +1,22 @@
+{
+  "page": "senior-citizen-tax-calculator/",
+  "fn": "senior-citizen-tax-calculator",
+  "cases": [
+    {"name": "Nothing typed: no result yet", "in": {}, "expect": {"empty": true}},
+    {"name": "Age under 60 is sent to another calculator",
+     "in": {"age": 50, "pen": 400000}, "expect": {"empty": true, "emptySub": "~60 or older"}},
+    {"name": "Rao, 68: new 4,00,000 − 75,000 + 1,20,000 = 4,45,000, rebate makes it nil; old 3,50,000 + 1,20,000 − 50,000 (80TTB) = 4,20,000, 1,20,000 over 3L at 5% = 6,000, rebate nil",
+     "in": {"age": 68, "pen": 400000, "bint": 120000, "res": "res"},
+     "expect": {"n.nwTi": 445000, "n.odTi": 420000, "n.nw": 0, "n.od": 0, "n.ttb": 50000, "hint": "~TDS"}},
+    {"name": "Non-resident 65: no rebate, no 80TTB, old starts at 2.5L. New 4,25,000 + 1,00,000 = 5,25,000 → 1,25,000×5% = 6,250 ×1.04 = 6,500; old 4,50,000 + 1,00,000 = 5,50,000 → 12,500 + 10,000 = 22,500 ×1.04 = 23,400",
+     "in": {"age": 65, "res": "nr", "pen": 500000, "bint": 100000}, "expect": {"n.nw": 6500, "n.od": 23400, "n.tax": 6500, "n.ttb": 0}},
+    {"name": "Age 82: old 5,50,000 + 2,00,000 − 50,000 = 7,00,000, 5L nil, 2L×20% = 40,000 ×1.04 = 41,600; new 7,25,000 is nil",
+     "in": {"age": 82, "pen": 600000, "bint": 200000}, "expect": {"n.od": 41600, "n.nw": 0, "n.tax": 0, "n.exOld": 500000}},
+    {"name": "Higher income, 65: new 11,25,000 + 5,00,000 = 16,25,000 → 20,000 + 40,000 + 60,000 + 5,000 = 1,25,000 ×1.04 = 1,30,000; old 16,00,000 → 10,000 + 1,00,000 + 1,80,000 = 2,90,000 ×1.04 = 3,01,600",
+     "in": {"age": 65, "pen": 1200000, "bint": 500000}, "expect": {"n.nw": 130000, "n.od": 301600, "n.tax": 130000}},
+    {"name": "Age 76, pension and interest from one bank: Form 125 rule applies",
+     "in": {"age": 76, "pen": 400000, "bint": 100000, "same": true}, "expect": {"n.p194": 1, "hint": "~Form 125"}},
+    {"name": "Age 76 with rent: the no-return rule does not apply",
+     "in": {"age": 76, "pen": 400000, "bint": 100000, "rent": 100000, "same": true}, "expect": {"n.p194": 0, "hint": "~does not apply"}}
+  ]
+}

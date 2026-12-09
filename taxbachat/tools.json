@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 42,
+ "count": 47,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -270,6 +270,33 @@
    "empty": "Choose your file, or try the sample, to see your capital gains."
   },
   {
+   "slug": "emi-calculator",
+   "name": "EMI calculator",
+   "group": "money",
+   "blurb": "The EMI on any loan, the interest you pay year by year, and what a rate rise or a prepayment changes.",
+   "url": "https://manishpolidas.github.io/taxbachat/emi-calculator/",
+   "keywords": [
+    "emi",
+    "loan",
+    "home loan emi",
+    "car loan emi",
+    "personal loan",
+    "amortisation",
+    "amortization",
+    "schedule",
+    "interest",
+    "tenure",
+    "floating rate",
+    "prepayment"
+   ],
+   "example": {
+    "amt": "2500000",
+    "rate": "8.5",
+    "ten": "20"
+   },
+   "empty": "Enter your numbers to see the result."
+  },
+  {
    "slug": "epf-calculator",
    "name": "EPF calculator",
    "group": "schemes",
@@ -323,6 +350,39 @@
     "emp": "100000"
    },
    "empty": "Enter your age and what goes into NPS each year."
+  },
+  {
+   "slug": "rent-vs-buy-calculator",
+   "name": "Rent vs buy calculator",
+   "group": "money",
+   "blurb": "Year by year, whether buying a home with a loan or renting and investing leaves you richer, with the tax effects of each.",
+   "url": "https://manishpolidas.github.io/taxbachat/rent-vs-buy-calculator/",
+   "keywords": [
+    "rent or buy",
+    "buy or rent",
+    "house",
+    "flat",
+    "home loan",
+    "hra",
+    "stamp duty",
+    "property",
+    "net worth",
+    "break-even",
+    "appreciation"
+   ],
+   "example": {
+    "price": "8000000",
+    "down": "1600000",
+    "maint": "48000",
+    "rate": "8.5",
+    "ten": "20",
+    "rent": "25000",
+    "salary": "2400000",
+    "basic": "1200000",
+    "hra": "600000",
+    "c80": "100000"
+   },
+   "empty": "Enter your numbers to see the result."
   },
   {
    "slug": "income-heads-finder",
@@ -382,6 +442,32 @@
    "empty": "Enter your numbers to see the result."
   },
   {
+   "slug": "home-loan-prepayment-calculator",
+   "name": "Home loan prepayment calculator",
+   "group": "money",
+   "blurb": "What prepaying your home loan saves in interest and EMIs, the tax deduction it costs, and whether investing would do better.",
+   "url": "https://manishpolidas.github.io/taxbachat/home-loan-prepayment-calculator/",
+   "keywords": [
+    "prepay",
+    "prepayment",
+    "part payment",
+    "foreclose",
+    "foreclosure",
+    "home loan",
+    "reduce emi",
+    "reduce tenure",
+    "invest or prepay",
+    "24b"
+   ],
+   "example": {
+    "out": "3000000",
+    "rate": "8.5",
+    "left": "18",
+    "once": "500000"
+   },
+   "empty": "Enter your numbers to see the result."
+  },
+  {
    "slug": "nps-vatsalya-calculator",
    "name": "NPS Vatsalya calculator",
    "group": "schemes",
@@ -401,6 +487,67 @@
     "amt": "50000"
    },
    "empty": "Enter your child’s age and what you will put in each year."
+  },
+  {
+   "slug": "car-loan-tax-calculator",
+   "name": "Car loan tax calculator",
+   "group": "money",
+   "blurb": "The EMI and interest on a car loan, what business use lets you deduct, and buying against a car leased through your employer.",
+   "url": "https://manishpolidas.github.io/taxbachat/car-loan-tax-calculator/",
+   "keywords": [
+    "car loan",
+    "auto loan",
+    "vehicle loan",
+    "car emi",
+    "company car",
+    "car lease",
+    "depreciation",
+    "business use of car",
+    "car for professional use",
+    "gst on car",
+    "input tax credit car"
+   ],
+   "example": {
+    "price": "1500000",
+    "down": "300000",
+    "rate": "9.5",
+    "ten": "5",
+    "use": "work",
+    "share": "60",
+    "run": "60000",
+    "inc": "2000000"
+   },
+   "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "ev-tax-benefit-calculator",
+   "name": "EV tax benefit calculator",
+   "group": "money",
+   "blurb": "What an electric vehicle saves in tax: loan interest, an employer’s EV, depreciation for business use, and the GST rate against petrol and diesel cars.",
+   "url": "https://manishpolidas.github.io/taxbachat/ev-tax-benefit-calculator/",
+   "keywords": [
+    "electric vehicle",
+    "ev",
+    "electric car",
+    "80eeb",
+    "ev loan",
+    "ev tax",
+    "ev depreciation",
+    "gst on ev",
+    "company ev",
+    "electric scooter",
+    "132"
+   ],
+   "example": {
+    "mode": "loan",
+    "sdate": "2022-08-15",
+    "out": "600000",
+    "rate": "9",
+    "left": "4",
+    "salary": "2400000",
+    "oded": "150000"
+   },
+   "empty": "Enter your numbers to see the result."
   },
   {
    "slug": "income-tax-slab-calculator",

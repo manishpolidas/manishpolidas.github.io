@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 73,
+ "count": 83,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -374,6 +374,102 @@
    "empty": "Enter your numbers to see the result."
   },
   {
+   "slug": "senior-citizen-tax-calculator",
+   "name": "Senior citizen tax calculator",
+   "group": "family",
+   "blurb": "Tax for people aged 60 and over: pension, interest, SCSS and rent in both regimes, with 80TTB, TDS and the no-return rule at 75.",
+   "url": "https://manishpolidas.github.io/taxbachat/senior-citizen-tax-calculator/",
+   "keywords": [
+    "senior citizen",
+    "80ttb",
+    "pension",
+    "scss",
+    "194p",
+    "form 15h",
+    "form 121",
+    "form 125",
+    "super senior",
+    "75 years"
+   ],
+   "example": {
+    "age": "68",
+    "pen": "400000",
+    "bint": "120000",
+    "res": "res"
+   },
+   "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "share-capital-gains-calculator",
+   "name": "Share capital gains calculator",
+   "group": "invest",
+   "blurb": "Gain or loss on shares you sold, short or long term, the ₹1.25 lakh tax-free limit, the 2018 cost rule and the tax.",
+   "url": "https://manishpolidas.github.io/taxbachat/share-capital-gains-calculator/",
+   "keywords": [
+    "shares",
+    "stock",
+    "stcg",
+    "ltcg",
+    "capital gains",
+    "112a",
+    "111a",
+    "grandfathering",
+    "31 january 2018",
+    "unlisted shares",
+    "demat",
+    "zerodha",
+    "groww",
+    "stt"
+   ],
+   "example": {
+    "bd_1": "2024-06-10",
+    "sd_1": "2026-10-20",
+    "qt_1": "500",
+    "bp_1": "600",
+    "sp_1": "1100",
+    "bc_1": "300",
+    "sc_1": "400",
+    "inc": "2000000",
+    "regime": "new"
+   },
+   "empty": "Add a sale to see the gain and the tax."
+  },
+  {
+   "slug": "mutual-fund-tax-calculator",
+   "name": "Mutual fund tax calculator",
+   "group": "invest",
+   "blurb": "Tax on equity, debt, gold, international and hybrid funds you sell, by fund type and holding period, with IDCW.",
+   "url": "https://manishpolidas.github.io/taxbachat/mutual-fund-tax-calculator/",
+   "keywords": [
+    "mutual fund",
+    "sip",
+    "equity fund",
+    "debt fund",
+    "gold fund",
+    "international fund",
+    "fund of funds",
+    "hybrid",
+    "arbitrage",
+    "idcw",
+    "dividend plan",
+    "etf",
+    "specified mutual fund",
+    "ltcg",
+    "stcg",
+    "redemption"
+   ],
+   "example": {
+    "ty_1": "eq",
+    "bd_1": "2024-08-05",
+    "sd_1": "2026-11-10",
+    "ci_1": "500000",
+    "rv_1": "800000",
+    "inc": "2000000",
+    "regime": "new"
+   },
+   "empty": "Add a redemption to see the gain and the tax."
+  },
+  {
    "slug": "capital-gains-statement-analyser",
    "name": "Capital gains statement analyser",
    "group": "invest",
@@ -461,6 +557,86 @@
    "empty": "Enter your basic pay and age."
   },
   {
+   "slug": "sip-capital-gains-calculator",
+   "name": "SIP capital gains calculator",
+   "group": "invest",
+   "blurb": "List your SIP instalments and a redemption: first-in first-out lots, each one’s holding period, the short and long-term split and the tax.",
+   "url": "https://manishpolidas.github.io/taxbachat/sip-capital-gains-calculator/",
+   "keywords": [
+    "sip",
+    "systematic investment plan",
+    "fifo",
+    "first in first out",
+    "units",
+    "redemption",
+    "capital gains statement",
+    "monthly investment",
+    "lots",
+    "stcg",
+    "ltcg"
+   ],
+   "example": {
+    "ty": "eq",
+    "dt_1": "2025-01-05",
+    "am_1": "10000",
+    "nv_1": "100",
+    "dt_2": "2025-02-05",
+    "am_2": "10000",
+    "nv_2": "125",
+    "dt_3": "2025-03-05",
+    "am_3": "10000",
+    "nv_3": "200",
+    "dt_4": "2025-12-05",
+    "am_4": "10000",
+    "nv_4": "250",
+    "rd": "2026-02-10",
+    "rm": "units",
+    "rq": "200",
+    "rn": "300",
+    "inc": "2000000",
+    "regime": "new"
+   },
+   "empty": "Add your instalments and the redemption to see the gain and the tax."
+  },
+  {
+   "slug": "tax-loss-harvesting-calculator",
+   "name": "Tax-loss harvesting calculator",
+   "group": "invest",
+   "blurb": "Which losses to book before 31 March to cut tax on this year’s gains, which gains to book tax-free, and the tax saved.",
+   "url": "https://manishpolidas.github.io/taxbachat/tax-loss-harvesting-calculator/",
+   "keywords": [
+    "tax loss harvesting",
+    "book losses",
+    "set off",
+    "carry forward",
+    "loss",
+    "1.25 lakh",
+    "ltcg harvesting",
+    "march",
+    "wash sale",
+    "stcg",
+    "unrealised"
+   ],
+   "example": {
+    "g_st": "100000",
+    "g_lt": "50000",
+    "nm_1": "Loss-making fund",
+    "ak_1": "eq",
+    "tm_1": "st",
+    "ug_1": "-60000",
+    "vl_1": "100000",
+    "nm_2": "Long-held shares",
+    "ak_2": "eq",
+    "tm_2": "lt",
+    "ug_2": "300000",
+    "vl_2": "500000",
+    "inc": "2000000",
+    "regime": "new",
+    "cp": "0.25"
+   },
+   "empty": "Enter your gains so far and the holdings you could sell."
+  },
+  {
    "slug": "bonus-tax-calculator",
    "name": "Bonus tax calculator",
    "group": "salary",
@@ -483,6 +659,40 @@
     "regime": "new"
    },
    "empty": "Enter your salary and your bonus to see what you keep."
+  },
+  {
+   "slug": "dividend-tax-calculator",
+   "name": "Dividend tax calculator",
+   "group": "invest",
+   "blurb": "Tax on dividends and fund IDCW at your slab rate, TDS above ₹10,000 from each payer, non-resident rates and Form 121.",
+   "url": "https://manishpolidas.github.io/taxbachat/dividend-tax-calculator/",
+   "keywords": [
+    "dividend",
+    "tds on dividend",
+    "194",
+    "idcw",
+    "form 15g",
+    "form 15h",
+    "form 121",
+    "interest deduction",
+    "nri dividend",
+    "treaty",
+    "dtaa",
+    "surcharge on dividend",
+    "393"
+   ],
+   "example": {
+    "nm_1": "Company A",
+    "ky_1": "co",
+    "am_1": "50000",
+    "nm_2": "Company B",
+    "ky_2": "co",
+    "am_2": "8000",
+    "inc": "2000000",
+    "regime": "new",
+    "res": "res"
+   },
+   "empty": "Add a payer and the dividend to see the tax."
   },
   {
    "slug": "nps-calculator",
@@ -905,6 +1115,30 @@
    "empty": "Add your foreign income and the tax paid on it to see your credit."
   },
   {
+   "slug": "health-insurance-80d-calculator",
+   "name": "Health insurance 80D calculator",
+   "group": "family",
+   "blurb": "Your 80D deduction for premiums on yourself, family and parents, check-ups and a senior’s bills, and the tax it saves.",
+   "url": "https://manishpolidas.github.io/taxbachat/health-insurance-80d-calculator/",
+   "keywords": [
+    "80d",
+    "health insurance",
+    "mediclaim",
+    "section 126",
+    "preventive check-up",
+    "parents insurance",
+    "senior citizen"
+   ],
+   "example": {
+    "pself": "20000",
+    "ppar": "30000",
+    "parsr": "1",
+    "inc": "1000000",
+    "age": "35"
+   },
+   "empty": "Enter your numbers to see the result."
+  },
+  {
    "slug": "marginal-relief-calculator",
    "name": "Marginal relief calculator",
    "group": "tax",
@@ -1322,6 +1556,31 @@
    "empty": "Enter your numbers to see the result."
   },
   {
+   "slug": "education-loan-80e-calculator",
+   "name": "Education loan interest 80E calculator",
+   "group": "family",
+   "blurb": "EMI schedule for a higher-studies loan, each tax year’s deductible interest under 80E, and the tax you save.",
+   "url": "https://manishpolidas.github.io/taxbachat/education-loan-80e-calculator/",
+   "keywords": [
+    "80e",
+    "education loan",
+    "student loan",
+    "interest deduction",
+    "section 129",
+    "emi schedule"
+   ],
+   "example": {
+    "loan": "1000000",
+    "rate": "9.5",
+    "years": "10",
+    "sfy": "2026",
+    "smon": "0",
+    "inc": "1200000",
+    "age": "30"
+   },
+   "empty": "Enter your numbers to see the result."
+  },
+  {
    "slug": "fd-vs-debt-fund-calculator",
    "name": "FD vs debt fund vs arbitrage fund calculator",
    "group": "money",
@@ -1708,6 +1967,29 @@
    "empty": "Enter your numbers to see the result."
   },
   {
+   "slug": "family-pension-tax-calculator",
+   "name": "Family pension tax calculator",
+   "group": "family",
+   "blurb": "Tax on a family pension: the deduction of a third or ₹15,000 and ₹25,000, both regimes, commuted pension and exempt pensions.",
+   "url": "https://manishpolidas.github.io/taxbachat/family-pension-tax-calculator/",
+   "keywords": [
+    "family pension",
+    "57(iia)",
+    "pension after death",
+    "commuted pension",
+    "gallantry",
+    "disability pension",
+    "section 93"
+   ],
+   "example": {
+    "kind": "fam",
+    "fp": "360000",
+    "oth": "200000",
+    "age": "62"
+   },
+   "empty": "Enter your numbers to see the result."
+  },
+  {
    "slug": "home-loan-tax-calculator",
    "name": "Home loan tax calculator",
    "group": "money",
@@ -1925,6 +2207,37 @@
     "salary": "1500000"
    },
    "empty": "Enter your trades to see the tax."
+  },
+  {
+   "slug": "parents-tax-planner",
+   "name": "Parents tax planner",
+   "group": "family",
+   "blurb": "Ways to cut tax by supporting your parents: 80D, 80DDB, 80DD and investing in their names, with your family’s total saving.",
+   "url": "https://manishpolidas.github.io/taxbachat/parents-tax-planner/",
+   "keywords": [
+    "parents",
+    "senior parents",
+    "80d parents",
+    "80ddb",
+    "80dd",
+    "gift to parents",
+    "invest in parents name",
+    "rent to parents"
+   ],
+   "example": {
+    "salary": "3000000",
+    "ded": "900000",
+    "age": "40",
+    "page": "60",
+    "ppen": "300000",
+    "pint": "100000",
+    "pprem": "50000",
+    "ddb": "60000",
+    "dis": "80",
+    "gift": "1000000",
+    "rate": "7"
+   },
+   "empty": "Enter your numbers to see the result."
   },
   {
    "slug": "fo-tax-calculator",

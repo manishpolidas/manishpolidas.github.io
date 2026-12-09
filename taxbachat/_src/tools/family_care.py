@@ -184,7 +184,7 @@ def _edu(ui):
             ])),
         ],
         sources=[ACT, EFILE, ("Income-tax Act, 2025, section 129: deduction for interest on loan for higher education",
-                              "https://www.incometaxindia.gov.in/w/section-129-129")],
+                              "https://egazette.gov.in/WriteReadData/2025/265620.pdf")],
         verified=VERIFIED,
     )
 

@@ -199,10 +199,16 @@ Each runs in the browser; nothing you type leaves it.
 - [Freelancer tax calculator](https://manishpolidas.github.io/taxbachat/freelancer-tax-calculator/): Freelance fees from India and abroad, with or without a job: 44ADA or actual profit, TDS, GST and what you keep.
 - [PPF calculator](https://manishpolidas.github.io/taxbachat/ppf-calculator/): What your PPF grows to by maturity and with extensions, year by year, and what paying by 5 April adds.
 - [Salary structure optimiser](https://manishpolidas.github.io/taxbachat/salary-structure-optimiser/): From your CTC, a pay structure to ask HR for: basic, HRA, employer NPS, meal cards and more, with tax before and after.
+- [Senior citizen tax calculator](https://manishpolidas.github.io/taxbachat/senior-citizen-tax-calculator/): Tax for people aged 60 and over: pension, interest, SCSS and rent in both regimes, with 80TTB, TDS and the no-return rule at 75.
+- [Share capital gains calculator](https://manishpolidas.github.io/taxbachat/share-capital-gains-calculator/): Gain or loss on shares you sold, short or long term, the ₹1.25 lakh tax-free limit, the 2018 cost rule and the tax.
+- [Mutual fund tax calculator](https://manishpolidas.github.io/taxbachat/mutual-fund-tax-calculator/): Tax on equity, debt, gold, international and hybrid funds you sell, by fund type and holding period, with IDCW.
 - [Capital gains statement analyser](https://manishpolidas.github.io/taxbachat/capital-gains-statement-analyser/): Open your broker’s or fund house’s CSV to see every sale’s gain, the tax, losses set off and the ITR schedules.
 - [EMI calculator](https://manishpolidas.github.io/taxbachat/emi-calculator/): The EMI on any loan, the interest you pay year by year, and what a rate rise or a prepayment changes.
 - [EPF calculator](https://manishpolidas.github.io/taxbachat/epf-calculator/): Your provident fund at retirement and your EPS pension, with the new ₹25,000 wage ceiling and the tax rules.
+- [SIP capital gains calculator](https://manishpolidas.github.io/taxbachat/sip-capital-gains-calculator/): List your SIP instalments and a redemption: first-in first-out lots, each one’s holding period, the short and long-term split and the tax.
+- [Tax-loss harvesting calculator](https://manishpolidas.github.io/taxbachat/tax-loss-harvesting-calculator/): Which losses to book before 31 March to cut tax on this year’s gains, which gains to book tax-free, and the tax saved.
 - [Bonus tax calculator](https://manishpolidas.github.io/taxbachat/bonus-tax-calculator/): Tax on a bonus, what you keep, the TDS your bonus month will show and what an employer NPS contribution saves.
+- [Dividend tax calculator](https://manishpolidas.github.io/taxbachat/dividend-tax-calculator/): Tax on dividends and fund IDCW at your slab rate, TDS above ₹10,000 from each payer, non-resident rates and Form 121.
 - [NPS calculator](https://manishpolidas.github.io/taxbachat/nps-calculator/): Your NPS at 60, the lump sum and the pension it buys under the new exit rules, and the tax you save now.
 - [Rent vs buy calculator](https://manishpolidas.github.io/taxbachat/rent-vs-buy-calculator/): Year by year, whether buying a home with a loan or renting and investing leaves you richer, with the tax effects of each.
 - [Income heads finder](https://manishpolidas.github.io/taxbachat/income-heads-finder/): Pick or search your kinds of income and see the head each falls under, whether it is taxed, and where it goes in the return.
@@ -218,6 +224,7 @@ Each runs in the browser; nothing you type leaves it.
 - [Presumptive tax calculator](https://manishpolidas.github.io/taxbachat/presumptive-tax-calculator/): Profit and tax under 44AD, 44ADA or 44AE in both regimes, checked against your actual profit and the limits.
 - [Pre-filing checklist](https://manishpolidas.github.io/taxbachat/pre-filing-checklist/): Tick what applies to you and get your own checklist of documents to gather and steps to take before you file.
 - [Foreign tax credit calculator](https://manishpolidas.github.io/taxbachat/foreign-tax-credit-calculator/): Credit for tax paid abroad on salary, dividends and interest, income by income and country by country, with Form 44.
+- [Health insurance 80D calculator](https://manishpolidas.github.io/taxbachat/health-insurance-80d-calculator/): Your 80D deduction for premiums on yourself, family and parents, check-ups and a senior’s bills, and the tax it saves.
 - [Marginal relief calculator](https://manishpolidas.github.io/taxbachat/marginal-relief-calculator/): Just over ₹12 lakh, or over ₹50 lakh, ₹1 crore or ₹2 crore? See the tax without relief, the relief and what you pay.
 - [Property capital gains calculator](https://manishpolidas.github.io/taxbachat/property-capital-gains-calculator/): Tax on selling land or a building: indexation or 12.5%, the 1 April 2001 value, the stamp duty rule and the buyer’s TDS.
 - [Retirement corpus calculator](https://manishpolidas.github.io/taxbachat/retirement-corpus-calculator/): How much you, or a parent, need to retire, the gap, the monthly saving that closes it, and how EPF, PPF, NPS and funds are taxed.
@@ -233,6 +240,7 @@ Each runs in the browser; nothing you type leaves it.
 - [Gold tax calculator](https://manishpolidas.github.io/taxbachat/gold-tax-calculator/): Tax on selling gold, jewellery, gold ETFs and funds, digital gold and Sovereign Gold Bonds, with the new bond rule.
 - [Life insurance cover calculator](https://manishpolidas.github.io/taxbachat/life-insurance-cover-calculator/): How much term cover your family needs by two methods, less what you already have, and when a policy’s payout is tax-free.
 - [Inflation calculator](https://manishpolidas.github.io/taxbachat/inflation-calculator/): What an amount will cost in future, what a past amount is worth today, and the Cost Inflation Index table for capital gains, 2001-02 to 2026-27.
+- [Education loan interest 80E calculator](https://manishpolidas.github.io/taxbachat/education-loan-80e-calculator/): EMI schedule for a higher-studies loan, each tax year’s deductible interest under 80E, and the tax you save.
 - [FD vs debt fund vs arbitrage fund calculator](https://manishpolidas.github.io/taxbachat/fd-vs-debt-fund-calculator/): What a fixed deposit, a debt fund and an arbitrage fund leave you after tax at your slab, and when each wins.
 - [Gratuity calculator](https://manishpolidas.github.io/taxbachat/gratuity-calculator/): The gratuity you are owed when you leave, how much of it is tax-free, and the tax on the rest.
 - [Income tax refund estimator](https://manishpolidas.github.io/taxbachat/refund-estimator/): Your tax against the TDS, TCS and advance tax already paid: the refund or the tax due, the interest on a refund and why refunds get held up.
@@ -247,6 +255,7 @@ Each runs in the browser; nothing you type leaves it.
 - [NSC calculator](https://manishpolidas.github.io/taxbachat/nsc-calculator/): National Savings Certificate: maturity value, the interest to declare each year, and the 80C on reinvested interest.
 - [Company car perquisite calculator](https://manishpolidas.github.io/taxbachat/company-car-perquisite-calculator/): The taxable value of a car from your employer under the 2026 rules, what it costs in tax, and car lease against salary.
 - [Employer NPS calculator](https://manishpolidas.github.io/taxbachat/employer-nps-calculator/): What your employer’s NPS contribution saves in tax, what it does to your take-home, and the pension pot at 60.
+- [Family pension tax calculator](https://manishpolidas.github.io/taxbachat/family-pension-tax-calculator/): Tax on a family pension: the deduction of a third or ₹15,000 and ₹25,000, both regimes, commuted pension and exempt pensions.
 - [Home loan tax calculator](https://manishpolidas.github.io/taxbachat/home-loan-tax-calculator/): What your home loan saves in tax, in both regimes: interest, principal, a let-out home, joint loans, 80EE and 80EEA.
 - [Payslip checker](https://manishpolidas.github.io/taxbachat/payslip-checker/): Enter one month’s payslip to check PF, professional tax, TDS, HRA and net pay, with what to do about each flag.
 - [Rent to parents calculator](https://manishpolidas.github.io/taxbachat/rent-to-parents-calculator/): Paying rent to a parent who owns your home: your HRA saving, the tax your parent pays on it, and what the family keeps.
@@ -255,6 +264,7 @@ Each runs in the browser; nothing you type leaves it.
 - [Kisan Vikas Patra (KVP) calculator](https://manishpolidas.github.io/taxbachat/kvp-calculator/): When your KVP doubles, the interest year by year, and the tax if you declare it each year or all at maturity.
 - [Revised return checker](https://manishpolidas.github.io/taxbachat/revised-return-checker/): Found a mistake in a filed return? See whether to revise it, file an updated return, ask for rectification or reply to a notice, with the deadline for your year.
 - [Intraday trading tax calculator](https://manishpolidas.github.io/taxbachat/intraday-tax-calculator/): Tax on intraday share profits at your slab rate, what a loss can offset, your turnover, the tax audit test and advance tax.
+- [Parents tax planner](https://manishpolidas.github.io/taxbachat/parents-tax-planner/): Ways to cut tax by supporting your parents: 80D, 80DDB, 80DD and investing in their names, with your family’s total saving.
 - [F&O tax calculator](https://manishpolidas.github.io/taxbachat/fo-tax-calculator/): Tax on futures and options profit, what a loss saves and carries forward, your turnover, the tax audit test and advance tax.
 - [Tax by year comparison](https://manishpolidas.github.io/taxbachat/tax-by-year-comparison/): The same salary taxed in 2023-24, 2024-25, 2025-26 and 2026-27, in both regimes, and why it changed.
 

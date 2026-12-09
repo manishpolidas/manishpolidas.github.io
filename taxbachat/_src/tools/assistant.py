@@ -1,0 +1,946 @@
+"""Ask TaxBachat: the page at ask/. Answers tax questions from the site's own content, with no AI model and no server.
+
+What goes to the browser (as the page's JSON data): a compact index of every break and calculator, a curated set of
+common questions with short answers, and the hand-off text. static/t/ask-core.js matches and ranks, ask-ui.js draws.
+
+Every answer here either repeats a figure that is in data/*.py, or says in `src` where else it was checked.
+"""
+import re
+
+PLANNED = set("""income-tax-slab-calculator old-vs-new income-tax-calculator advance-tax-calculator interest-234-calculator
+marginal-relief-calculator tax-by-year-comparison missing-tax-benefits deduction-checker tax-saving-plan salary-simulator
+in-hand-salary-calculator bonus-tax-calculator salary-hike-calculator compare-job-offers first-job-tax-calculator
+salary-structure-optimiser two-employers-tax-calculator payslip-checker hra-calculator rent-to-parents-calculator
+employer-nps-calculator company-car-perquisite-calculator gratuity-calculator leave-encashment-calculator
+full-and-final-settlement-calculator salary-arrears-relief-calculator share-capital-gains-calculator
+mutual-fund-tax-calculator sip-capital-gains-calculator tax-loss-harvesting-calculator dividend-tax-calculator
+capital-gains-statement-analyser property-capital-gains-calculator capital-gains-exemption-calculator gold-tax-calculator
+crypto-tax-calculator esop-tax-calculator rsu-tax-calculator foreign-shares-tax-calculator intraday-tax-calculator
+fo-tax-calculator ppf-calculator epf-calculator nps-calculator nps-vatsalya-calculator sukanya-samriddhi-calculator
+scss-calculator nsc-calculator kvp-calculator tax-saver-fd-calculator elss-calculator rbi-floating-rate-bonds-calculator
+atal-pension-yojana-calculator sections which-itr-form income-heads-finder pre-filing-checklist refund-estimator
+late-filing-fee-calculator updated-return-calculator revised-return-checker notice-explainer intimation-143-1-checker
+form-16-reader tds-reconciliation documents-checklist gst-calculator gst-registration-checker gst-composition-calculator
+gst-itc-calculator gst-due-dates e-invoice-e-way-bill-checker gst-export-checker presumptive-tax-calculator
+tax-audit-checker freelancer-tax-calculator msme-payment-tracker residential-status-calculator india-days-tracker
+rnor-calculator nre-nro-calculator foreign-tax-credit-calculator schedule-fa-helper nri-property-tds-calculator
+repatriation-calculator couple-tax-planner child-income-clubbing-calculator gift-tax-calculator huf-tax-calculator
+health-insurance-80d-calculator education-loan-80e-calculator senior-citizen-tax-calculator family-pension-tax-calculator
+parents-tax-planner home-loan-tax-calculator rent-vs-buy-calculator home-loan-prepayment-calculator car-loan-tax-calculator
+ev-tax-benefit-calculator emi-calculator retirement-corpus-calculator goal-savings-calculator emergency-fund-calculator
+life-insurance-cover-calculator inflation-calculator fd-vs-debt-fund-calculator tds-rate-finder tcs-calculator
+form-15g-15h-checker pan-aadhaar-link-guide rental-income-tax-calculator multiple-properties-tax-calculator""".split())
+
+# Calculators the generator adds itself (they are not in ui.TOOLS).
+PINNED = {
+    "old-vs-new": ("Old vs new regime calculator", "Which regime costs you less this year, by how much, and where the old one starts to win."),
+    "salary-simulator": ("Salary tax-saving simulator", "The most you can cut the tax on your salary, step by step, in both regimes."),
+    "sections": ("Section finder, 1961 to 2025", "Find a section’s new number in the Income-tax Act, 2025."),
+}
+
+# Pages that are not breaks or calculators, and what to call them in a link. Pages marked later are planned in TOOLS.md.
+PAGES = {
+    "deadlines/": "Every deadline", "new-for-2026-27/": "What is new for 2026-27", "calendar/": "Tax calendar 2026-27",
+    "all/": "Every tax break",
+}
+
+SRC = {
+    "itd": ("Income Tax Department", "https://incometaxindia.gov.in/"),
+    "efile": ("Income-tax e-filing portal", "https://www.incometax.gov.in/iec/foportal/"),
+    "vda": ("Income Tax Department: taxation of virtual digital assets",
+            "https://incometaxindia.gov.in/w/taxation-of-virtual-digital-asset-vda-"),
+    "res": ("Income Tax Department: residence in India",
+            "https://www.incometaxindia.gov.in/w/residential-status-in-india/residence-in-india-for-the-purpose-of-the-income-tax-act"),
+    "everify": ("e-filing portal: 30 days to e-verify",
+                "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/itr-v-faqs30-days-timeline-e-verification-returns"),
+    "gst": ("GST portal", "https://www.gst.gov.in/"),
+    "cbic": ("CBIC (GST law)", "https://www.cbic.gov.in/"),
+    "indiacode": ("India Code", "https://www.indiacode.nic.in/"),
+    "nsi": ("National Savings Institute", "https://www.nsiindia.gov.in/"),
+}
+
+# Words people use for a break that its own text does not contain. Keys are break slugs.
+ALIAS = {
+    "section-80c": "80c tax saving investment save tax chapter vi-a deduction 1.5 lakh 150000 bachat",
+    "hra-exemption": "hra house rent allowance rent receipt kiraya ghar kiraya metro city",
+    "pay-rent-to-your-parents": "rent to mother father parents hra kiraya maa baap",
+    "ppf": "public provident fund ppf account",
+    "elss": "tax saver mutual fund tax saving fund sip 3 year lock in",
+    "nps-extra-50000": "nps 80ccd(1b) national pension system extra 50000 pension",
+    "employer-nps-contribution": "company nps 80ccd(2) employer pension contribution corporate nps",
+    "health-insurance-80d": "mediclaim medical insurance health policy premium 80d family floater bima",
+    "parents-health-insurance-80d": "mediclaim for parents senior parents insurance premium 80d",
+    "home-loan-interest-24b": "housing loan interest home loan emi self occupied 24b ghar ka loan byaj",
+    "home-loan-principal-and-stamp-duty": "home loan principal repayment stamp duty registration 80c",
+    "joint-home-loan": "joint loan co borrower wife husband co owner",
+    "gratuity": "gratuity limit 20 lakh retire resign five years payment of gratuity",
+    "leave-encashment": "leave encashment earned leave privilege leave resign retire encash",
+    "standard-deduction": "standard deduction 75000 50000 salary pension",
+    "rebate-87a-new-regime": "87a rebate 12 lakh tax free no tax zero tax section 156 12 lakh tax",
+    "marginal-relief-12-lakh": "marginal relief 12 lakh just above 12 lakh 12.1 lakh",
+    "rebate-87a-old-regime": "87a rebate old regime 5 lakh 12500",
+    "choose-the-cheaper-regime": "old regime new regime which regime choose regime 115bac switch regime",
+    "file-on-time-to-keep-old-regime": "old regime late return belated regime opt",
+    "ltcg-exemption-on-shares": "ltcg long term capital gains shares 1.25 lakh equity funds 112a share market profit",
+    "long-term-holding-periods": "stcg ltcg holding period short term long term shares mutual fund 12 months 24 months",
+    "indexation-choice-on-property": "property sale capital gains indexation house sale land sale plot flat sell",
+    "section-54-new-house": "section 54 sell house buy another house reinvest capital gains exemption section 82",
+    "section-54ec-bonds": "54ec bonds nhai rec pfc capital gain bonds 50 lakh",
+    "section-54f-house-from-any-asset": "54f sell shares buy house reinvest",
+    "capital-gains-account-scheme": "cgas capital gains account scheme deposit unspent gains",
+    "tax-loss-harvesting": "tax loss harvesting book loss set off capital loss",
+    "carry-forward-losses": "carry forward loss itr loss 8 years set off loss",
+    "set-off-fo-losses": "f&o futures options losses derivative trading intraday trader",
+    "belated-return-2025-26": "belated return late itr missed due date late filing 234f fee deadline 31 december",
+    "updated-return": "itr-u updated return 139(8a) correct old return omitted income",
+    "revised-return-2025-26": "revised return 139(5) correct mistake itr revise",
+    "advance-tax": "advance tax instalment 15 december 15 june 15 september 15 march pay advance tax 208",
+    "claim-a-tds-refund": "refund itr refund tds refund tax refund status wapas",
+    "check-ais-and-form-26as": "ais annual information statement form 26as tis mismatch tds credit",
+    "reply-to-a-mismatch-notice": "notice 143(1) intimation adjustment mismatch notice income tax notice",
+    "rectification-request": "rectification 154 intimation wrong correct processing error",
+    "form-15g-15h": "15g 15h form 121 stop tds declaration no tds",
+    "education-loan-interest-80e": "education loan study loan 80e student loan interest abroad studies",
+    "donations-80g": "donation 80g charity trust ngo deduction receipt",
+    "savings-interest-80tta": "80tta savings account interest bank interest 10000",
+    "deposit-interest-for-seniors-80ttb": "80ttb senior citizen interest fd interest 50000",
+    "higher-basic-exemption-for-seniors": "senior citizen exemption limit 3 lakh 5 lakh 60 80 super senior",
+    "no-return-at-75-with-pension-and-interest": "194p 75 years no return pension",
+    "own-disability-80u": "80u disability handicapped divyang",
+    "disabled-dependant-80dd": "80dd disabled dependant disability family member",
+    "gifts-from-relatives": "gift tax gift from parents gift from friends wedding gift 56(2)(x) inheritance",
+    "avoid-clubbing-with-your-spouse": "clubbing wife husband spouse gift income clubbing 64",
+    "agricultural-income": "kheti agriculture farm income krishi farmer",
+    "presumptive-tax-for-professionals": "44ada freelancer doctor consultant presumptive professional 50 percent",
+    "presumptive-tax-for-small-business": "44ad small business presumptive turnover 6 percent 8 percent",
+    "lower-tds-certificate": "form 128 lower deduction certificate freelancer tds 197",
+    "gst-registration-threshold": "gst registration limit turnover 20 lakh 40 lakh when to register gst",
+    "gst-composition-scheme": "composition scheme gst 1 percent small trader",
+    "gst-input-tax-credit": "itc input tax credit gst credit set off",
+    "export-services-under-lut": "lut letter of undertaking export of services gst freelancer foreign client igst",
+    "nre-and-fcnr-interest": "nre nro fcnr account interest nri bank account tax",
+    "rnor-status-on-return": "rnor returning nri resident but not ordinarily resident coming back to india",
+    "lower-tds-when-an-nri-sells-property": "nri property sale tds 195 197 certificate",
+    "dtaa-relief-and-foreign-tax-credit": "dtaa treaty form 67 foreign tax credit double taxation",
+    "foreign-tax-credit-on-rsus": "rsu espp foreign shares schedule fa form 67 dividend us withholding",
+    "hold-esop-shares-for-long-term-rates": "esop rsu shares tax perquisite exercise sale",
+    "esop-tax-deferral-at-startups": "esop startup tax deferral 192(1c)",
+    "tcs-on-foreign-remittances": "tcs lrs foreign remittance abroad money sent overseas tour package",
+    "meal-vouchers": "meal card food coupons sodexo meal voucher 200 per meal",
+    "gifts-from-your-employer": "diwali gift voucher employer gift 15000",
+    "car-from-your-employer": "company car lease car perquisite car lease policy",
+    "relief-for-salary-arrears": "arrears section 89 form 10e form 39 salary arrears relief",
+    "leave-travel-allowance": "lta leave travel concession holiday travel exemption",
+    "sovereign-gold-bonds-at-maturity": "sgb gold bond sovereign gold bond maturity gold",
+    "buyback-taxed-as-capital-gains": "buyback share buy back tax",
+    "inherited-property": "inherited property inheritance will legal heir sell",
+    "rural-agricultural-land": "farmland sale agricultural land sale rural land",
+    "transfer-epf-when-changing-jobs": "job change pf transfer uan naukri badli epf transfer",
+    "epf-withdrawal-after-five-years": "pf withdrawal epf withdraw 5 years pf tax",
+    "epf-and-vpf": "epf vpf provident fund employee pf interest taxable",
+    "nps-lump-sum-at-60": "nps withdrawal maturity annuity 60 percent tax free nps exit",
+    "sukanya-samriddhi": "sukanya ssy girl child daughter savings",
+    "life-insurance-maturity": "lic maturity endowment policy maturity tax",
+    "life-insurance-premium": "lic premium 80c term insurance premium",
+    "ulip-maturity": "ulip maturity tax unit linked",
+    "30-percent-deduction-on-rent": "rental income 30 percent standard deduction house rent income landlord",
+    "house-property-loss-against-salary": "house property loss set off salary 71",
+    "restructure-your-ctc": "ctc salary structure tax saving salary restructure flexible benefit",
+    "relief-funds-80g": "pm cares donation 100 percent 80g",
+    "tds-on-interest-for-seniors-above-1-lakh": "tds fd interest senior citizen 1 lakh",
+    "startup-tax-holiday": "80-iac startup tax holiday dpiit",
+}
+
+# Short for: q question, alt other ways to ask (some in Hinglish), a answer, br breaks, tl calculators, pg pages,
+# s sources (keys of SRC), kw extra words, c category.
+_QA = []
+
+
+def Q(id, c, q, a, br=(), tl=(), pg=(), alt=(), kw="", s=()):
+    _QA.append(dict(id=id, c=c, q=q, a=a, br=list(br), tl=list(tl), pg=list(pg), alt=list(alt), kw=kw, s=list(s)))
+
+
+# ---- regime and the basics
+Q("regime-choose", "regime", "Which tax regime should I choose, old or new?",
+  "The new regime is the default. The old one wins only if your deductions (80C, HRA, home-loan interest, 80D and the rest) "
+  "are large. With salary up to ₹12.75 lakh the new regime already means no tax, so there is nothing to save. Work out your "
+  "tax both ways: the difference is your saving. With no business income you choose each year, in a return filed on time.",
+  br=["choose-the-cheaper-regime", "file-on-time-to-keep-old-regime"], tl=["old-vs-new", "salary-simulator"],
+  alt=["old vs new regime", "old regime or new regime which is better", "which regime is better for me", "kaun sa regime better hai",
+       "new regime ya old regime", "should i opt for old tax regime"], kw="regime compare better cheaper saving", s=["itd"])
+Q("regime-switch", "regime", "Can I switch between the old and new regime every year?",
+  "If you have no business income, yes: you pick a regime each year when you file, by the due date. With business or "
+  "professional income you can leave the new regime and come back to it only once in your life.",
+  br=["choose-the-cheaper-regime"], alt=["change regime every year", "switch from new to old regime", "regime change kar sakte hain"],
+  kw="regime switch change opt", s=["itd"])
+Q("regime-late", "regime", "If I file my return late, can I still choose the old regime?",
+  "No. With no business income, a late return is taxed in the new regime, so HRA, 80C and the other old-regime deductions "
+  "are lost. File by the due date to keep the choice.",
+  br=["file-on-time-to-keep-old-regime", "belated-return-2025-26"], alt=["late return old regime", "belated return new regime only"],
+  kw="late belated old regime lose deductions", s=["itd"])
+Q("tax-free-12-lakh", "regime", "Is income up to ₹12 lakh really tax-free?",
+  "In the new regime, for a resident, yes. A rebate of up to ₹60,000 (section 87A, now 156) wipes out the tax on taxable income "
+  "up to ₹12 lakh, which is ₹12.75 lakh of salary after the ₹75,000 standard deduction. It doesn’t cover tax on capital gains "
+  "at special rates, and NRIs don’t get it.",
+  br=["rebate-87a-new-regime", "marginal-relief-12-lakh"], tl=["income-tax-slab-calculator"],
+  alt=["12 lakh tax free", "no tax up to 12 lakh", "12 lakh tak tax nahi lagta", "87a rebate", "zero tax 12.75 lakh salary",
+       "is 12 lakh income tax free"], kw="rebate 87a 156 zero nil", s=["itd"])
+Q("marginal-relief", "regime", "What is marginal relief above ₹12 lakh?",
+  "Just above ₹12 lakh of taxable income in the new regime, your tax can’t be more than the amount by which you cross "
+  "₹12 lakh. The relief runs out at about ₹12.7 lakh.",
+  br=["marginal-relief-12-lakh"], tl=["marginal-relief-calculator", "income-tax-slab-calculator"],
+  alt=["tax just above 12 lakh", "12.1 lakh income tax", "why does tax jump after 12 lakh"], kw="marginal relief 12 lakh", s=["itd"])
+Q("rebate-old", "regime", "Is there a tax rebate in the old regime?",
+  "Yes: resident individuals with taxable income up to ₹5 lakh get a rebate of up to ₹12,500 and pay no tax. Go ₹1 over and "
+  "the whole rebate is lost; there is no marginal relief in the old regime.",
+  br=["rebate-87a-old-regime"], alt=["old regime 87a rebate", "5 lakh tax free old regime"], kw="rebate old regime 5 lakh", s=["itd"])
+Q("slabs", "regime", "What are the income tax slabs for 2026-27?",
+  "New regime: nil up to ₹4 lakh, then 5% to ₹8 lakh, 10% to ₹12 lakh, 15% to ₹16 lakh, 20% to ₹20 lakh, 25% to ₹24 lakh and "
+  "30% above that. Old regime: nil up to ₹2.5 lakh (₹3 lakh at 60, ₹5 lakh at 80), 5% to ₹5 lakh, 20% to ₹10 lakh and 30% above. "
+  "4% cess is added to both.",
+  br=["higher-basic-exemption-for-seniors", "rebate-87a-new-regime"], tl=["income-tax-slab-calculator", "tax-by-year-comparison"],
+  alt=["tax slab rates", "income tax rates this year", "new tax regime slabs", "old regime slab rates", "tax slab kya hai",
+       "tax rates for fy 2026-27"], kw="slab rates percent", s=["itd"])
+Q("senior-exemption", "regime", "What is the tax-free income limit for senior citizens?",
+  "In the old regime a resident’s first ₹3 lakh of income is tax-free from age 60 and the first ₹5 lakh from 80, against ₹2.5 lakh "
+  "for everyone else. The new regime has no age-based limit, and non-residents don’t get the higher limit.",
+  br=["higher-basic-exemption-for-seniors", "deposit-interest-for-seniors-80ttb"], tl=["senior-citizen-tax-calculator"],
+  alt=["senior citizen basic exemption", "tax limit for 60 year old", "super senior citizen tax limit", "senior citizen tax slab",
+       "i am 62 how much income is tax free"], kw="senior citizen 60 80 exemption limit", s=["itd"])
+Q("standard-deduction", "regime", "What is the standard deduction?",
+  "₹75,000 comes off salary or pension in the new regime and ₹50,000 in the old, with no bills or proof. It is one deduction a year "
+  "however many employers you had, and it is not for business or freelance income.",
+  br=["standard-deduction"], alt=["standard deduction 75000", "standard deduction new regime", "standard deduction pension"],
+  kw="standard deduction", s=["itd"])
+Q("new-regime-deductions", "regime", "Which deductions can I claim in the new regime?",
+  "Few. The ₹75,000 standard deduction, your employer’s NPS contribution (up to 14% of basic pay and DA), employer EPF within "
+  "₹7.5 lakh a year, meal vouchers up to ₹200 a meal, employer gifts under ₹15,000 and phone bills your employer pays still work. "
+  "80C, 80D, HRA, LTA, home-loan interest on a home you live in and 80TTA are old-regime only.",
+  br=["restructure-your-ctc", "employer-nps-contribution", "meal-vouchers", "standard-deduction"], tl=["deduction-checker"],
+  alt=["new regime deductions allowed", "what can i claim in new tax regime", "new regime me kya deduction milta hai",
+       "is 80c allowed in new regime", "deductions available in new regime"], kw="new regime deduction allowed claim", s=["itd"])
+Q("how-tax-calculated", "regime", "How is my income tax calculated?",
+  "Add up your income, take off the standard deduction (and, in the old regime, deductions like 80C and HRA) to get taxable "
+  "income, apply the slabs, subtract any rebate, add surcharge if income is high, then add 4% cess. Type your salary into the "
+  "box, for example “tax on 18 lakh salary”, and the sum is worked out in both regimes.",
+  tl=["income-tax-slab-calculator", "old-vs-new"], alt=["how to calculate income tax", "tax kaise calculate karte hain",
+  "income tax calculation formula", "calculate my tax"], kw="calculate calculation formula", s=["itd"])
+Q("new-for-2026-27", "regime", "What is new for tax year 2026-27?",
+  "The Income-tax Act, 2025 replaced the 1961 Act from 1 April 2026 and renumbered the sections (80C is now 123). Form 16 is now "
+  "Form 130 and Forms 15G and 15H are now Form 121. Tax-free limits rose for meal vouchers (₹200 a meal), employer gifts "
+  "(₹15,000), children’s education allowance (₹3,000 a month), hostel allowance (₹9,000 a month) and employer loans (₹2 lakh).",
+  br=["meal-vouchers", "gifts-from-your-employer", "childrens-education-allowance"], pg=["new-for-2026-27/"],
+  alt=["what changed this year", "new rules 2026", "changes in income tax 2026-27", "budget 2026 changes"], kw="new changes 2026 2027 budget", s=["itd"])
+Q("section-numbers", "regime", "What is the new section number of 80C, 80D and 87A?",
+  "Under the Income-tax Act, 2025, 80C is section 123, 80D is 126 and 87A is 156. People still search by the old numbers, so this "
+  "site gives both.",
+  br=["section-80c", "health-insurance-80d", "rebate-87a-new-regime"], tl=["sections"],
+  alt=["80c new section", "income tax act 2025 section numbers", "old section to new section", "section 123"], kw="section number renumbered new act 2025", s=["indiacode"])
+
+# ---- salary
+Q("hra-how", "salary", "How is the HRA exemption calculated?",
+  "The tax-free part is the least of three: the HRA you get, your rent minus 10% of salary (basic plus DA), and 50% of salary in "
+  "the eight big cities (40% elsewhere). The rest is taxed. HRA exemption is old-regime only.",
+  br=["hra-exemption"], tl=["hra-calculator"], alt=["hra calculation", "can i claim hra", "claim hra on rent", "hra eligibility", "house rent allowance exemption", "hra kaise calculate hota hai",
+  "how much hra is tax free", "hra rules"], kw="hra rent exemption", s=["itd"])
+Q("hra-new", "salary", "Can I claim HRA in the new regime?",
+  "No. In the new regime HRA is fully taxed. The exemption is for the old regime only.",
+  br=["hra-exemption"], alt=["hra new tax regime", "new regime hra exemption"], kw="hra new regime", s=["itd"])
+Q("hra-parents", "salary", "Can I pay rent to my parents and claim HRA?",
+  "Yes, if your parent owns the home, the rent really moves to them by bank transfer and they report it as their income. Receipts "
+  "with no payment behind them are a false claim. Rent to your spouse is usually disallowed. Old regime only.",
+  br=["pay-rent-to-your-parents"], tl=["rent-to-parents-calculator"], alt=["rent to mother hra", "pay rent to father", "hra parents ko rent",
+  "rent paid to parents tax"], kw="rent parents hra", s=["itd"])
+Q("hra-pan", "salary", "Do I need my landlord’s PAN for HRA?",
+  "Yes, when your rent is over ₹1 lakh a year. Keep the rent agreement and receipts or bank records, and your basic pay and DA "
+  "from the salary slip.",
+  br=["hra-exemption"], alt=["landlord pan rent receipt", "rent receipt hra proof", "rent above 1 lakh pan"], kw="landlord pan rent receipts", s=["itd"])
+Q("hra-loan", "salary", "Can I claim HRA and a home loan together?",
+  "Yes, if you really live in the rented home. Renting in the same city where you own a home needs a real reason, such as "
+  "distance or size, and you should expect questions. Old regime only.",
+  br=["hra-and-home-loan-together"], alt=["hra and home loan same time", "rent and home loan both"], kw="hra home loan both", s=["itd"])
+Q("lta", "salary", "How does leave travel allowance (LTA) work?",
+  "The fare for trips within India while on leave, for you and your family, is tax-free twice in each four-year block; the current "
+  "block runs from 2026 to 2029. A trip that includes a foreign country doesn’t qualify. Old regime only.",
+  br=["leave-travel-allowance"], alt=["lta exemption", "leave travel concession", "lta claim rules", "holiday travel tax free"], kw="lta travel leave", s=["itd"])
+Q("gratuity", "salary", "How much gratuity is tax-free?",
+  "Gratuity when you leave or retire is tax-free up to ₹20 lakh over your career for private-sector staff, and in full for "
+  "government employees, in both regimes. The ₹20 lakh is for your whole career, less any gratuity exempted before.",
+  br=["gratuity"], tl=["gratuity-calculator", "full-and-final-settlement-calculator"], alt=["gratuity tax", "gratuity limit",
+  "is gratuity taxable", "gratuity kitna tax free hai", "gratuity 20 lakh"], kw="gratuity retire resign", s=["itd"])
+Q("leave-encashment", "salary", "Is leave encashment taxable?",
+  "Cash for unused leave when you retire or resign is tax-free up to ₹25 lakh over your career for non-government staff, and in "
+  "full for government employees, in both regimes. Leave encashed while you are still in the job is taxed as salary.",
+  br=["leave-encashment"], tl=["leave-encashment-calculator", "full-and-final-settlement-calculator"],
+  alt=["leave encashment tax exemption", "leave encashment on resignation", "leave encashment 25 lakh", "earned leave encashment tax"],
+  kw="leave encashment resign retire", s=["itd"])
+Q("meal-vouchers", "salary", "Are meal vouchers tax-free?",
+  "Meals at work and paid meal vouchers usable only at places that sell food are tax-free up to ₹200 a meal from April 2026, up from "
+  "₹50, in both regimes. A cash meal allowance paid with salary is fully taxed.",
+  br=["meal-vouchers"], alt=["meal card tax", "sodexo coupons tax free", "food coupons salary"], kw="meal vouchers coupons", s=["itd"])
+Q("bonus-tax", "salary", "Is my bonus taxed, and how much?",
+  "Yes. A bonus is part of your salary and is taxed at your slab rate in the year you receive it, and cash bonuses are always "
+  "taxed. The exception is gifts and vouchers from your employer under ₹15,000 in the year. Late arrears of salary can use "
+  "Section 89 relief (now 157).",
+  br=["gifts-from-your-employer", "relief-for-salary-arrears"], tl=["bonus-tax-calculator"],
+  alt=["tax on bonus", "bonus income tax", "bonus pe kitna tax lagta hai", "diwali bonus tax", "variable pay tax"], kw="bonus variable pay incentive", s=["itd"])
+Q("form-16", "salary", "What is Form 16 (Form 130) and what do I do with it?",
+  "Form 130 is the new name for Form 16: your employer’s certificate of the salary paid and tax deducted. Compare it with your AIS "
+  "and Form 26AS before you file, and use it for your salary figures and TDS credit.",
+  br=["check-ais-and-form-26as", "claim-what-your-employer-missed"], tl=["form-16-reader"], alt=["form 130", "form 16 kya hai",
+  "what is form 16", "form 16 not received", "form 16 part a part b"], kw="form 16 form 130 certificate employer tds", s=["efile"])
+Q("two-employers", "salary", "I changed jobs this year. How do I handle tax?",
+  "Collect Form 130 (Form 16) from both employers and report both salaries in one return. The standard deduction is one a year, "
+  "however many employers you had. Transfer your old EPF to the new account instead of withdrawing it, so service stays continuous.",
+  br=["standard-deduction", "transfer-epf-when-changing-jobs"], tl=["two-employers-tax-calculator"],
+  alt=["two employers tax", "transfer pf when changing jobs", "job change income tax", "naukri badli tax", "switched jobs two form 16", "multiple employers itr"],
+  kw="job change two employers switch", s=["itd"])
+Q("professional-tax", "salary", "Is professional tax deductible?",
+  "The professional tax your state takes from your salary, at most ₹2,500 a year, comes off taxable salary in the old regime, not "
+  "the new. Delhi, Haryana, Rajasthan and Uttar Pradesh don’t levy it.",
+  br=["professional-tax-deduction"], alt=["professional tax deduction", "pt deduction salary"], kw="professional tax", s=["itd"])
+Q("salary-arrears", "salary", "How is salary arrears taxed?",
+  "Arrears paid in one lump are taxed in the year you get them, but Section 89 relief (now 157) taxes them as if paid in the years "
+  "they were earned. File Form 39, which replaced Form 10E, first; without it there is no relief.",
+  br=["relief-for-salary-arrears"], tl=["salary-arrears-relief-calculator"], alt=["arrears tax relief", "section 89 relief", "form 10e"],
+  kw="arrears section 89 relief", s=["itd"])
+Q("company-car", "salary", "How is a company car taxed?",
+  "A car you also use privately is taxed at a flat ₹5,000 a month (up to 1.6 litres, electric cars included) or ₹7,000 for bigger "
+  "cars, plus ₹3,000 for a driver, when the employer pays the running costs. These values rose in April 2026.",
+  br=["car-from-your-employer"], tl=["company-car-perquisite-calculator"], alt=["car lease tax perquisite", "company car perquisite"],
+  kw="company car lease perquisite", s=["itd"])
+Q("employer-nps", "salary", "What is the employer NPS deduction?",
+  "What your employer puts into your NPS comes off your income up to 14% of basic pay and DA in the new regime and 10% in the old "
+  "(14% for government staff), on top of the ₹1.5 lakh 80C limit. It is one of the few big deductions that works in the new regime.",
+  br=["employer-nps-contribution", "restructure-your-ctc"], tl=["employer-nps-calculator"], alt=["80ccd(2)", "company nps tax saving",
+  "nps through employer", "corporate nps"], kw="employer nps 80ccd2", s=["pfrda"])
+Q("take-home", "salary", "How much will my take-home salary be?",
+  "Take-home is your salary less employee EPF, professional tax, income tax and other cuts. Type your salary in the box and I will "
+  "work out the income tax in both regimes; for the whole payslip use the in-hand salary calculator.",
+  tl=["in-hand-salary-calculator", "salary-simulator"], alt=["in hand salary", "ctc to in hand", "net salary calculation",
+  "salary after tax", "ctc to take home calculator"], kw="in hand take home net salary ctc", s=["itd"])
+Q("save-tax-salary", "salary", "How can I save tax on my salary?",
+  "First pick the cheaper regime. In the old regime use 80C (up to ₹1.5 lakh), HRA, 80D, home-loan interest and your own NPS "
+  "(extra ₹50,000). In either regime, ask HR about employer NPS, meal vouchers and phone bills. The salary simulator shows the most "
+  "you can save, step by step.",
+  br=["restructure-your-ctc", "section-80c", "nps-extra-50000", "health-insurance-80d"], tl=["salary-simulator", "tax-saving-plan"],
+  alt=["how to save income tax", "tax saving tips", "tax bachat kaise kare", "ways to reduce tax", "tax saving options",
+       "how to save tax", "save tax salaried"], kw="save saving reduce tax bachat tips", s=["itd"])
+Q("before-march", "salary", "What should I do before 31 March?",
+  "Before 31 March 2027: put money into 80C and NPS (old regime), pay health-insurance premiums, book up to ₹1.25 lakh of "
+  "long-term gains tax-free, book losses to offset gains, and pay the last advance tax instalment by 15 March. Employers often "
+  "want proofs earlier, in January to March.",
+  br=["section-80c", "harvest-long-term-gains", "tax-loss-harvesting", "advance-tax-by-15-march", "nps-extra-50000"],
+  pg=["deadlines/"], alt=["year end tax planning", "march tax saving", "last date for tax saving investment", "31 march deadline"],
+  kw="march year end deadline planning", s=["itd"])
+
+# ---- deductions and savings
+Q("80c", "deductions", "What is Section 80C and what counts?",
+  "Up to ₹1.5 lakh a year in PPF, ELSS, EPF, life insurance, children’s tuition fees, home-loan principal, NSC, a five-year "
+  "tax-saver FD, Sukanya Samriddhi and similar comes off your taxable income, in the old regime only. One ₹1.5 lakh limit covers "
+  "all of them together. It is section 123 in the 2025 Act.",
+  br=["section-80c", "ppf", "elss", "epf-and-vpf", "life-insurance-premium"], tl=["deduction-checker"],
+  alt=["80c deduction", "80c investments list", "80c me kya kya aata hai", "what qualifies for 80c", "section 80c limit",
+       "80c 1.5 lakh"], kw="80c 123 tax saving investments", s=["itd"])
+Q("80c-new", "deductions", "Can I claim 80C in the new regime?",
+  "No. The new regime has no 80C. Your ₹1.5 lakh of PPF, ELSS or insurance only saves tax if you choose the old regime.",
+  br=["section-80c"], alt=["80c new tax regime", "80c under new regime allowed"], kw="80c new regime", s=["itd"])
+Q("80c-last-date", "deductions", "What is the last date to invest for 80C?",
+  "31 March 2027 for tax year 2026-27. Many employers ask for proofs earlier, usually January to March, and if you miss that you "
+  "can still claim it in your return in the old regime.",
+  br=["section-80c", "claim-what-your-employer-missed"], alt=["80c last date", "80c deadline", "tax saving investment last date"],
+  kw="80c deadline last date", s=["itd"])
+Q("ppf", "deductions", "How is PPF taxed?",
+  "PPF takes ₹500 to ₹1.5 lakh a year for 15 years. Deposits count for 80C in the old regime, and the interest and the maturity amount "
+  "are tax-free in both regimes. Deposits above ₹1.5 lakh in a year earn no interest and get no deduction.",
+  br=["ppf"], tl=["ppf-calculator"], alt=["ppf tax", "ppf withdrawal tax", "ppf maturity tax", "ppf interest taxable", "public provident fund rules", "ppf limit"], kw="ppf", s=["nsi"])
+Q("elss", "deductions", "How is ELSS taxed?",
+  "ELSS is an equity mutual fund with a three-year lock-in. Up to ₹1.5 lakh a year counts for 80C in the old regime; gains above "
+  "₹1.25 lakh a year are taxed at 12.5% when you sell. Its value moves with the market.",
+  br=["elss"], tl=["elss-calculator"], alt=["elss tax saving", "elss lock in", "tax saving mutual fund"], kw="elss", s=["sebi"])
+Q("nps-extra", "deductions", "What is the extra ₹50,000 NPS deduction?",
+  "Up to ₹50,000 a year that you put into your own NPS Tier I account comes off your income in the old regime, on top of the "
+  "₹1.5 lakh 80C limit (section 80CCD(1B)). The money is mostly locked in until 60.",
+  br=["nps-extra-50000", "nps-vatsalya"], tl=["nps-calculator"], alt=["80ccd(1b)", "nps 50000 deduction", "nps tax benefit",
+  "nps extra deduction"], kw="nps 80ccd1b", s=["pfrda"])
+Q("nps-withdraw", "deductions", "How is NPS taxed when I withdraw?",
+  "At retirement, up to 60% of the corpus taken as a lump sum is tax-free in both regimes. The pension from the annuity you buy is "
+  "taxed as income. After three years you can take out up to 25% of your own contributions for set reasons, tax-free.",
+  br=["nps-lump-sum-at-60", "nps-partial-withdrawal"], tl=["nps-calculator"], alt=["nps withdrawal tax", "nps maturity tax",
+  "nps lump sum at 60", "nps exit rules"], kw="nps withdrawal annuity lump sum", s=["pfrda"])
+Q("80d", "deductions", "How much can I claim under 80D for health insurance?",
+  "Premiums for you, your spouse and children come off income up to ₹25,000 a year, or ₹50,000 if you or your spouse is 60 or older. "
+  "Your parents have a separate limit of the same size. Preventive check-ups up to ₹5,000 count inside these limits. Old regime only.",
+  br=["health-insurance-80d", "parents-health-insurance-80d", "preventive-health-check-up"], tl=["health-insurance-80d-calculator"],
+  alt=["80d limit", "mediclaim tax deduction", "health insurance tax benefit", "80d for parents", "medical insurance deduction",
+       "health insurance premium deduction"], kw="80d 126 mediclaim health insurance", s=["itd"])
+Q("home-loan-interest", "deductions", "How much home loan interest can I deduct?",
+  "Up to ₹2 lakh a year of interest on a loan for the home you live in comes off your income in the old regime; nothing in the new "
+  "regime. On a home you let out, the interest comes off the rent in full in both regimes. The limit drops to ₹30,000 if building "
+  "isn’t finished within five years.",
+  br=["home-loan-interest-24b", "interest-on-a-let-out-home"], tl=["home-loan-tax-calculator"], alt=["home loan tax benefit",
+  "24b deduction", "housing loan interest deduction", "home loan interest 2 lakh", "ghar ke loan par tax chhut", "home loan emi tax saving"],
+  kw="home loan interest 24b housing", s=["itd"])
+Q("home-loan-principal", "deductions", "Is home loan principal deductible?",
+  "Yes, under 80C: the principal in your EMIs, plus stamp duty and registration fees in the year you buy, up to the ₹1.5 lakh 80C limit "
+  "in the old regime. Sell within five years of getting possession and the deductions are added back.",
+  br=["home-loan-principal-and-stamp-duty"], alt=["home loan principal 80c", "stamp duty deduction"], kw="principal repayment stamp duty", s=["itd"])
+Q("joint-loan", "deductions", "Do both of us get deductions on a joint home loan?",
+  "Yes, if both are co-owners and both pay the EMIs: each can claim up to ₹2 lakh of interest and ₹1.5 lakh of principal, "
+  "doubling what a couple can deduct in the old regime. A co-borrower who isn’t a co-owner gets nothing.",
+  br=["joint-home-loan"], alt=["joint home loan tax benefit", "wife co borrower home loan tax"], kw="joint co-owner co-borrower", s=["itd"])
+Q("80eea", "deductions", "Is the extra 80EEA home loan deduction still available?",
+  "Only for loans sanctioned between April 2019 and March 2022 for a first home with a stamp duty value up to ₹45 lakh: another ₹1.5 lakh "
+  "of interest, in the old regime. The window closed on 31 March 2022, so a new loan gets only the usual ₹2 lakh limit.",
+  br=["affordable-housing-80eea", "80eea-for-new-home-loans", "first-home-loan-80ee"], alt=["80eea", "80ee first home loan deduction"],
+  kw="80eea 80ee", s=["itd"])
+Q("under-construction", "deductions", "Can I claim interest before I get possession?",
+  "Interest paid before the home is finished is deducted in five equal parts from the year it is finished or bought. For a home you "
+  "live in it counts only in the old regime, inside the ₹2 lakh cap; for a let-out home it counts in both regimes.",
+  br=["pre-construction-interest"], alt=["pre emi interest deduction", "under construction flat home loan tax"], kw="pre-construction pre emi", s=["itd"])
+Q("edu-loan", "deductions", "Is education loan interest deductible?",
+  "All the interest on a loan for higher studies, in India or abroad, for you, your spouse or your children, comes off income for up "
+  "to eight years, with no cap, in the old regime. Principal doesn’t count.",
+  br=["education-loan-interest-80e"], tl=["education-loan-80e-calculator"], alt=["80e deduction", "student loan tax benefit",
+  "education loan tax saving"], kw="education loan 80e", s=["itd"])
+Q("donations", "deductions", "How are donations deducted under 80G?",
+  "In the old regime, donations to registered charities come off income: for most, half of what you give, counting gifts up to 10% "
+  "of your income, and all of it for some funds such as PM CARES. A cash gift over ₹2,000 gets nothing, and you need Form 10BE.",
+  br=["donations-80g", "relief-funds-80g"], alt=["80g donation", "donation tax benefit", "charity donation deduction"], kw="80g donation charity", s=["itd"])
+Q("80tta", "deductions", "Is savings account interest taxable?",
+  "Yes, it is added to your income, but up to ₹10,000 a year of savings interest comes off in the old regime (80TTA), unless you are "
+  "a resident aged 60 or more, who get 80TTB’s ₹50,000 on all deposit interest. Fixed deposit interest doesn’t qualify for 80TTA.",
+  br=["savings-interest-80tta", "deposit-interest-for-seniors-80ttb"], alt=["80tta", "savings account interest tax", "bank interest tax",
+  "interest income tax", "fd interest tax"], kw="savings interest bank fd 80tta 80ttb", s=["itd"])
+Q("disability", "deductions", "What deductions are there for disability?",
+  "Your own disability certified at 40% or more: ₹75,000 a year (₹1.25 lakh at 80% or more) under 80U. Looking after a dependant with a "
+  "disability: the same amounts under 80DD, whatever you spend. Both are old regime only, for residents.",
+  br=["own-disability-80u", "disabled-dependant-80dd", "specified-diseases-80ddb"], alt=["80u", "80dd", "disabled person tax benefit"],
+  kw="disability 80u 80dd handicapped", s=["itd"])
+Q("epf-tax", "deductions", "Is EPF tax-free?",
+  "Your 12% contribution counts for 80C in the old regime. The interest is tax-free in both regimes on contributions up to ₹2.5 lakh "
+  "a year; interest on more is taxed each year. The whole balance is tax-free if you withdraw after five years of continuous service.",
+  br=["epf-and-vpf", "epf-withdrawal-after-five-years", "employer-pf-contribution"], tl=["epf-calculator"], alt=["epf interest tax",
+  "pf withdrawal tax", "pf tax free after 5 years", "vpf tax", "epf withdrawal tax"], kw="epf pf provident fund vpf", s=["epfo"])
+Q("sukanya", "deductions", "How is Sukanya Samriddhi taxed?",
+  "For a daughter under 10: ₹250 to ₹1.5 lakh a year for 15 years. Deposits count for 80C in the old regime, and the interest and "
+  "maturity amount are tax-free in both regimes.",
+  br=["sukanya-samriddhi"], tl=["sukanya-samriddhi-calculator"], alt=["ssy tax benefit", "sukanya samriddhi yojana"], kw="sukanya ssy daughter", s=["nsi"])
+Q("scss", "deductions", "What is the tax on SCSS and other senior citizen schemes?",
+  "SCSS, for people 60 or over, takes up to ₹30 lakh for five years. Deposits count for 80C in the old regime; the interest is taxable, "
+  "with TDS once it passes ₹1 lakh a year.",
+  br=["senior-citizens-savings-scheme", "tds-on-interest-for-seniors-above-1-lakh"], tl=["scss-calculator"], alt=["scss tax"],
+  kw="scss senior citizens savings scheme", s=["nsi"])
+Q("life-insurance", "deductions", "Is life insurance maturity money taxed?",
+  "Maturity money is tax-free if the premium is within 10% of the sum assured and, for policies issued from April 2023, your yearly "
+  "premiums total ₹5 lakh or less (₹2.5 lakh for ULIPs). Above that it is taxed. A death payout is tax-free in every case.",
+  br=["life-insurance-maturity", "ulip-maturity", "life-insurance-premium"], alt=["lic maturity tax", "ulip tax", "endowment policy tax",
+  "insurance premium 80c"], kw="lic ulip insurance maturity", s=["itd"])
+Q("senior-benefits", "deductions", "What tax benefits do senior citizens get?",
+  "A higher tax-free limit in the old regime (₹3 lakh at 60, ₹5 lakh at 80), up to ₹50,000 of deposit interest deducted (80TTB), "
+  "a higher 80D limit of ₹50,000, no TDS on interest until ₹1 lakh a bank, no advance tax without business income, and no return "
+  "at 75 with only pension and bank interest.",
+  br=["higher-basic-exemption-for-seniors", "deposit-interest-for-seniors-80ttb", "no-advance-tax-for-seniors",
+      "no-return-at-75-with-pension-and-interest", "tds-on-interest-for-seniors-above-1-lakh"], tl=["senior-citizen-tax-calculator"],
+  alt=["senior citizen tax benefits", "pension income tax", "tax on pension", "tax benefits for 60 plus", "retired person tax", "pensioner tax"], kw="senior citizen retired pension", s=["itd"])
+
+# ---- investments and capital gains
+Q("shares-tax", "invest", "How are profits on shares taxed?",
+  "Listed shares and equity funds held up to 12 months: short-term gains at 20%. Held longer: long-term gains at 12.5%, and the first "
+  "₹1.25 lakh a year is tax-free. Add 4% cess. The ₹12 lakh rebate doesn’t cover these gains.",
+  br=["ltcg-exemption-on-shares", "long-term-holding-periods", "harvest-long-term-gains"], tl=["share-capital-gains-calculator"],
+  alt=["capital gains tax on shares", "stcg ltcg shares", "share market profit tax", "stock market tax", "ltcg 1.25 lakh",
+       "share bechne par tax", "how much tax on selling shares"], kw="shares stock equity capital gains ltcg stcg", s=["itd"])
+Q("mf-tax", "invest", "How are mutual funds taxed?",
+  "Equity funds are taxed like shares: 20% if sold within 12 months, 12.5% above ₹1.25 lakh of gains after that. Debt funds "
+  "bought from April 2023 are taxed at your slab rate however long you hold them; older units pay 12.5% after 24 months. Switching "
+  "between funds counts as a sale.",
+  br=["long-term-holding-periods", "ltcg-exemption-on-shares", "indexation-on-debt-funds", "elss"], tl=["mutual-fund-tax-calculator",
+  "sip-capital-gains-calculator"], alt=["mutual fund capital gains", "debt fund tax", "sip tax", "mutual fund redemption tax",
+  "mf par tax kitna", "equity fund tax"], kw="mutual fund sip debt fund redemption", s=["sebi"])
+Q("property-gains", "invest", "How is tax on selling a house or land worked out?",
+  "Held over 24 months, the gain is long-term and taxed at 12.5% without indexation. If you are a resident and bought before "
+  "23 July 2024, you pay the lower of 12.5% without indexation and 20% with it. Sold sooner, the gain is added to your income and "
+  "taxed at your slab rate.",
+  br=["indexation-choice-on-property", "indexation-on-property-bought-from-july-2024", "long-term-holding-periods"],
+  tl=["property-capital-gains-calculator"], alt=["capital gains on property", "tax on selling flat", "property sale tax",
+  "ghar bechne par tax", "plot sale capital gains", "sell house tax"], kw="property house land flat plot sale capital gains", s=["itd"])
+Q("save-property-gains", "invest", "How can I save tax on property sale gains?",
+  "Put the long-term gain into another house in India (section 54: bought a year before or two years after, or built in three), or up "
+  "to ₹50 lakh into 54EC bonds within six months. If the money is from selling shares or land, section 54F needs the whole net "
+  "proceeds in one house. Unspent gains can wait in a Capital Gains Account until your return’s due date.",
+  br=["section-54-new-house", "section-54ec-bonds", "section-54f-house-from-any-asset", "capital-gains-account-scheme"],
+  tl=["capital-gains-exemption-calculator"], alt=["section 54", "54ec bonds", "reinvest capital gains", "capital gains exemption",
+  "avoid capital gains tax on house"], kw="54 54ec 54f exemption reinvest", s=["itd"])
+Q("crypto", "invest", "How is crypto taxed in India?",
+  "Gains from crypto and other virtual digital assets are taxed at a flat 30% (plus cess), with no deduction except what you paid for "
+  "the asset, and a loss can’t be set off against other income. Transfers also carry 1% TDS. Report them in your return.",
+  tl=["crypto-tax-calculator"], alt=["bitcoin tax", "crypto tax 30 percent", "cryptocurrency tax india", "vda tax", "crypto loss set off",
+  "crypto gains tax", "nft tax"], kw="crypto bitcoin vda virtual digital asset ethereum", s=["vda"])
+Q("fo-intraday", "invest", "How are F&O and intraday trades taxed?",
+  "They are business income, not capital gains; intraday share trading is speculative. F&O losses offset any income except salary "
+  "and carry forward 8 years if your return is filed on time; speculative losses carry forward 4 years and offset only speculative "
+  "gains. High turnover can need a tax audit.",
+  br=["set-off-fo-losses", "traders-business-expenses"], tl=["fo-tax-calculator", "intraday-tax-calculator"], alt=["futures and options tax",
+  "intraday trading tax", "f&o loss", "options trading tax", "trader tax audit"], kw="fo futures options intraday trader derivative", s=["itd"])
+Q("dividend", "invest", "How is dividend income taxed?",
+  "Dividends are added to your income and taxed at your slab rate. From 2026-27, money from a company buyback is a capital gain, "
+  "not a dividend, so you pay only on the gain over what you paid.",
+  br=["buyback-taxed-as-capital-gains"], tl=["dividend-tax-calculator"], alt=["dividend tax", "dividend income tax", "buyback tax",
+  "dividend par tax"], kw="dividend buyback", s=["itd"])
+Q("loss-carry", "invest", "Can I carry forward capital losses?",
+  "Yes, losses on shares, property, business or F&O can be set off against future gains for up to eight years, but only if you report "
+  "them in a return filed on time. Short-term losses offset any capital gains; long-term losses only long-term gains.",
+  br=["carry-forward-losses", "tax-loss-harvesting"], tl=["tax-loss-harvesting-calculator"], alt=["carry forward loss", "capital loss set off",
+  "loss harvesting", "share loss itr"], kw="loss set off carry forward harvesting", s=["itd"])
+Q("harvest", "invest", "What is tax-gain harvesting before 31 March?",
+  "Sell equity holdings with up to ₹1.25 lakh of long-term gain before 31 March and buy them back, so the gain is tax-free and your "
+  "cost rises for next time. Buy back the next day, and count brokerage and charges.",
+  br=["harvest-long-term-gains"], alt=["book long term gains", "ltcg harvesting"], kw="harvest 1.25 lakh gains march", s=["itd"])
+Q("esop-rsu", "invest", "How are ESOPs and RSUs taxed?",
+  "They are taxed as salary when you get the shares. After that, listed Indian shares held over 12 months (24 for foreign or unlisted "
+  "shares) pay 12.5% on the gain instead of 20% or your slab rate. At an eligible startup the tax on exercise can wait up to 48 months.",
+  br=["hold-esop-shares-for-long-term-rates", "esop-tax-deferral-at-startups", "foreign-tax-credit-on-rsus"],
+  tl=["esop-tax-calculator", "rsu-tax-calculator"], alt=["esop tax", "rsu tax india", "espp tax", "stock options tax", "esop perquisite"],
+  kw="esop rsu espp stock options", s=["itd"])
+Q("foreign-shares", "invest", "Do I report foreign shares and accounts?",
+  "Yes. Foreign shares and accounts go in Schedule FA, and leaving them out can bring a penalty under the Black Money Act. If tax "
+  "was withheld abroad, claim credit with the foreign tax credit form (long known as Form 67).",
+  br=["foreign-tax-credit-on-rsus", "dtaa-relief-and-foreign-tax-credit"], tl=["schedule-fa-helper", "foreign-tax-credit-calculator"],
+  alt=["schedule fa", "foreign assets itr", "form 67", "us stocks tax india"], kw="foreign schedule fa form 67 us stocks", s=["itd"])
+Q("gold", "invest", "How is gold taxed?",
+  "Physical gold held over 24 months is long-term (12.5%); sold sooner, the gain is taxed at your slab rate. A Sovereign Gold Bond’s gain "
+  "at maturity is tax-free from 2026-27 only for an original buyer who held it throughout; its 2.5% interest is always taxable.",
+  br=["sovereign-gold-bonds-at-maturity", "long-term-holding-periods"], tl=["gold-tax-calculator"], alt=["gold tax", "sgb tax",
+  "sell gold tax", "sovereign gold bond tax"], kw="gold sgb jewellery", s=["itd"])
+Q("lottery", "invest", "How are lottery and online game winnings taxed?",
+  "Winnings from lotteries, game shows and online games are taxed at a flat 30% (plus cess), with no deductions, and the basic "
+  "exemption and rebate don’t reduce it.",
+  alt=["lottery tax", "dream11 winnings tax", "online game winning tax", "game show winning tax"], kw="lottery winnings game dream11", s=["itd"])
+Q("gifts", "invest", "Are gifts taxable?",
+  "Money or property from a relative, gifts on your marriage and inheritances are not taxed, whatever the amount. Gifts from others "
+  "are tax-free up to ₹50,000 a year in total; above that the whole amount is taxed. What a gift earns afterwards is taxed as income.",
+  br=["gifts-from-relatives", "gifts-to-adult-children"], tl=["gift-tax-calculator"], alt=["gift tax india", "gift from parents tax",
+  "gift from friend tax", "wedding gift tax", "cash gift limit"], kw="gift gifts inheritance", s=["itd"])
+Q("agri", "invest", "Is agricultural income taxable?",
+  "Income from farming land in India is tax-free, though above ₹5,000 it can raise the rate on your other income. Selling rural "
+  "farmland isn’t taxed at all, but farmland near a town is a capital asset.",
+  br=["agricultural-income", "rural-agricultural-land"], alt=["agricultural income tax", "farmland sale tax", "kisan income tax"],
+  kw="agriculture farm farmer", s=["itd"])
+Q("inherit", "invest", "I inherited a property. Is it taxed?",
+  "Inheriting isn’t taxed. When you sell it, your cost is what the previous owner paid and their years of holding count as yours, "
+  "so the gain is usually long-term. Rent from it is your income once it is yours.",
+  br=["inherited-property"], alt=["inherited property tax", "will property tax", "ancestral property sale"], kw="inherit inheritance ancestral", s=["itd"])
+Q("rental", "invest", "How is rental income taxed?",
+  "Rent after municipal taxes is house property income, and 30% of it is deducted for repairs whatever you spend, in both regimes. "
+  "Interest on a loan for the let-out home also comes off in full. The rest is taxed at your slab rate.",
+  br=["30-percent-deduction-on-rent", "municipal-taxes-on-a-rented-home", "interest-on-a-let-out-home", "co-own-a-rental"],
+  tl=["rental-income-tax-calculator", "multiple-properties-tax-calculator"], alt=["rent income tax", "income from house property",
+  "landlord tax", "kiraya income tax"], kw="rental rent landlord house property", s=["itd"])
+Q("second-house", "invest", "What if I own more than one house?",
+  "You can treat up to two homes you own as self-occupied, so neither is taxed on a notional rent. A third home is taxed on what it "
+  "could earn in rent, even if it is empty. In the old regime the ₹2 lakh interest cap covers both self-occupied homes together.",
+  br=["two-self-occupied-homes"], tl=["multiple-properties-tax-calculator"], alt=["two houses tax", "second home tax", "third house deemed rent"],
+  kw="two houses second property deemed rent", s=["itd"])
+
+# ---- filing, notices, deadlines
+Q("itr-due", "filing", "What is the last date to file my ITR?",
+  "Tax year 2026-27 is 1 April 2026 to 31 March 2027, and its return is filed in 2027, due 31 July 2027 for most salaried people "
+  "(31 August with business income). The 2025-26 return was due on 31 July 2026; you can still file it late until 31 December 2026.",
+  br=["belated-return-2025-26", "file-on-time-to-keep-old-regime"], pg=["deadlines/", "calendar/"], alt=["itr due date", "income tax return last date",
+  "itr filing deadline", "last date itr", "return kab tak bharna hai", "itr kab bharna hai"], kw="itr due date deadline last date 31 july", s=["itd"])
+Q("belated", "filing", "I missed the deadline. Can I still file my 2025-26 return?",
+  "Yes, a belated return can be filed until 31 December 2026, with a late fee of ₹1,000 if income is up to ₹5 lakh and ₹5,000 above that, "
+  "plus interest on unpaid tax. With no business income it is taxed in the new regime, and business and capital losses can’t be carried "
+  "forward. After 31 December only an updated return is possible.",
+  br=["belated-return-2025-26", "updated-return"], tl=["late-filing-fee-calculator"], alt=["belated return", "late itr filing", "missed itr deadline",
+  "itr late kaise bharein", "itr not filed 2025-26", "section 234f late fee", "last date belated return"], kw="belated late missed 234f fee", s=["itd"])
+Q("late-fee", "filing", "What is the penalty for filing late?",
+  "A late fee of ₹1,000 if your income is up to ₹5 lakh and ₹5,000 above that, plus interest of 1% a month on any tax unpaid after "
+  "the due date. Paying your tax in full by the due date avoids the interest, though the fee still applies.",
+  br=["belated-return-2025-26", "pay-self-assessment-tax-before-filing"], tl=["late-filing-fee-calculator", "interest-234-calculator"],
+  alt=["late filing fee", "itr penalty", "234f", "penalty for not filing return"], kw="penalty late fee interest 234", s=["itd"])
+Q("updated-return", "filing", "What is an updated return (ITR-U)?",
+  "An updated return lets you declare income you left out of an earlier return, up to four years after the assessment year ends, by "
+  "paying 25% to 70% extra on the tax and interest. It can’t lower your tax, raise a refund or add a loss.",
+  br=["updated-return"], tl=["updated-return-calculator"], alt=["itr-u", "updated itr", "file return for earlier year", "139(8a)",
+  "forgot to report income"], kw="updated return itr-u omitted income", s=["itd"])
+Q("revised-return", "filing", "Can I correct my return after filing?",
+  "Yes. A revised return for 2025-26 can be filed until 31 March 2027; a fee may apply after 31 December. If the department has "
+  "already processed it and the error is plain from the record, ask for rectification instead of filing again.",
+  br=["revised-return-2025-26", "rectification-request"], tl=["revised-return-checker"], alt=["revised return", "revise itr", "mistake in itr",
+  "wrong itr filed", "itr correction", "139(5)"], kw="revised revise correct mistake", s=["itd"])
+Q("which-itr", "filing", "Which ITR form should I file?",
+  "ITR-1 is for residents with salary or pension, one simple house property and other simple income such as interest, with total income "
+  "up to ₹50 lakh. ITR-2 covers capital gains beyond the simple case, foreign assets and larger incomes. ITR-3 is for business or "
+  "profession with books, ITR-4 for presumptive tax. The forms for 2026-27 are issued in 2027, so check the portal.",
+  tl=["which-itr-form"], alt=["itr 1 or itr 2", "itr form selection", "which itr for salary", "itr 3 vs itr 4", "kaun sa itr form"],
+  kw="itr form 1 2 3 4 sahaj sugam", s=["efile"])
+Q("e-verify", "filing", "How do I e-verify my return, and by when?",
+  "E-verify within 30 days of filing, using Aadhaar OTP, net banking, a digital signature or an EVC. Verify later and the verification "
+  "date counts as your filing date, so late-filing consequences follow.",
+  br=["claim-a-tds-refund"], alt=["itr verification", "e verify itr", "itr v", "return not verified", "aadhaar otp verify return"],
+  kw="e-verify verification itr-v aadhaar otp", s=["everify"])
+Q("refund", "filing", "How do I get my income tax refund and check its status?",
+  "File your return, e-verify it and make sure your bank account is pre-validated and linked to your PAN. Refunds carry interest of "
+  "0.5% a month, from 1 April for a return filed by the due date and from the filing date for a late one. Check status after logging "
+  "in to the e-filing portal.",
+  br=["claim-a-tds-refund"], tl=["refund-estimator"], alt=["itr refund status", "refund not received", "tax refund kab milega",
+  "income tax refund delay", "tds refund"], kw="refund status tds refund delay", s=["efile"])
+Q("ais", "filing", "What are AIS and Form 26AS, and why check them?",
+  "The Annual Information Statement lists the salary, interest, dividends, share sales and TDS the department knows about, and "
+  "Form 26AS shows tax credits. Check both before you file: income in AIS that you leave out of your return triggers an automatic notice.",
+  br=["check-ais-and-form-26as"], tl=["tds-reconciliation"], alt=["ais form", "26as", "annual information statement", "tis ais",
+  "ais mismatch", "tds not showing in 26as"], kw="ais 26as tds credit mismatch", s=["efile"])
+Q("notice", "filing", "I got an income tax notice. What should I do?",
+  "Read what kind it is on the e-filing portal (e-Proceedings). If the department plans to adjust your return, you have 30 days to "
+  "reply online, and a good reply can stop the extra tax. If processing got your return wrong, ask for rectification; for new "
+  "claims or debatable points use a revised or updated return, or appeal.",
+  br=["reply-to-a-mismatch-notice", "rectification-request", "check-ais-and-form-26as"], tl=["notice-explainer", "intimation-143-1-checker"],
+  alt=["income tax notice reply", "143(1) intimation", "notice from income tax department", "tax notice kya karein", "mismatch notice"],
+  kw="notice intimation 143 reply demand", s=["efile"])
+Q("advance-tax", "filing", "Who has to pay advance tax and when?",
+  "Anyone who will owe more than ₹10,000 of tax after TDS: 15% by 15 June, 45% by 15 September, 75% by 15 December and all of it by "
+  "15 March, or interest of 1% a month runs. Resident seniors with no business income don’t have to, and presumptive businesses pay "
+  "all of it by 15 March.",
+  br=["advance-tax", "advance-tax-by-15-march", "no-advance-tax-for-seniors", "one-advance-tax-payment-for-presumptive-tax"],
+  tl=["advance-tax-calculator"], pg=["deadlines/"], alt=["advance tax due dates", "advance tax installment", "15 december advance tax",
+  "advance tax kab bharna hai", "who pays advance tax"], kw="advance tax instalment 15 december 15 march", s=["itd"])
+Q("interest-234", "filing", "What interest is charged on late or short tax payment?",
+  "Interest of 1% a month runs on tax unpaid after the due date and on advance tax that fell short. Each payment goes first to any "
+  "fee and interest, then to tax, so pay the interest too or some tax stays unpaid.",
+  br=["pay-self-assessment-tax-before-filing", "advance-tax-by-15-march"], tl=["interest-234-calculator"], alt=["234a 234b 234c",
+  "interest on late tax", "self assessment tax"], kw="interest 234a 234b 234c self assessment", s=["itd"])
+Q("tds-claim", "filing", "What is TDS and how do I claim it back?",
+  "TDS is tax your employer, bank or client deducts and deposits in your name. It shows in Form 26AS and AIS, and you claim it as "
+  "credit when you file; any extra comes back as a refund with interest of 0.5% a month. If you owe no tax, give the bank a no-TDS "
+  "declaration (Form 121) so it doesn’t deduct.",
+  br=["claim-a-tds-refund", "form-15g-15h", "check-ais-and-form-26as"], tl=["tds-rate-finder", "tds-reconciliation"],
+  alt=["tds kya hota hai", "tds credit", "excess tds deducted", "tds refund claim"], kw="tds deducted credit refund", s=["efile"])
+Q("form-121", "filing", "What happened to Forms 15G and 15H?",
+  "Since April 2026 one declaration, Form 121, replaced Forms 15G and 15H. If your tax for the year will be nil it stops TDS on interest "
+  "and dividends, and for securities in demat you can give it once to your depository. Some bank screens still say 15G or 15H.",
+  br=["form-15g-15h"], tl=["form-15g-15h-checker"], alt=["15g 15h", "form 15h senior citizen", "form 15g how to fill", "stop tds on fd"],
+  kw="15g 15h form 121", s=["efile"])
+Q("must-file", "filing", "Do I have to file a return if my tax is nil?",
+  "You must file if your income before deductions is above the basic exemption limit (₹4 lakh in the new regime, ₹2.5 lakh in the old), "
+  "and there are other triggers such as foreign assets. Even with nil tax, filing is how you get TDS back and keep losses to carry "
+  "forward. At 75 or older with only pension and interest from one bank, you can skip it.",
+  br=["no-return-at-75-with-pension-and-interest", "claim-a-tds-refund"], alt=["is it compulsory to file itr", "who must file income tax return",
+  "do i need to file itr", "income below 4 lakh file return", "itr zero tax"], kw="mandatory compulsory file return nil", s=["itd"])
+Q("documents", "filing", "What documents do I need to file my return?",
+  "Form 130 (Form 16), your AIS and Form 26AS, interest certificates from banks, capital gains statements from brokers and funds, "
+  "rent and loan papers, proofs for old-regime deductions, and a bank account in your name linked to your PAN for the refund.",
+  br=["check-ais-and-form-26as", "claim-what-your-employer-missed"], tl=["documents-checklist", "pre-filing-checklist"],
+  alt=["itr documents list", "documents required for income tax return", "itr filing checklist"], kw="documents checklist itr", s=["efile"])
+Q("pan-aadhaar", "filing", "Do I need to link my PAN with Aadhaar?",
+  "Yes for most people. A PAN that must be linked but isn’t becomes inoperative, which can hold up refunds and mean higher TDS. "
+  "You link it on the income-tax e-filing portal.",
+  tl=["pan-aadhaar-link-guide"], alt=["pan aadhaar link", "pan inoperative", "link aadhaar to pan", "pan card link"], kw="pan aadhaar link inoperative", s=["efile"])
+Q("tcs", "filing", "What is TCS on money sent abroad?",
+  "TCS taken when you send money abroad isn’t extra tax: it is set against your tax or refunded. From 2026-27 it is 2% above ₹10 lakh "
+  "for education and medical costs and a flat 2% on overseas tour packages. The ₹10 lakh is per person per year, across all banks.",
+  br=["tcs-on-foreign-remittances"], tl=["tcs-calculator"], alt=["lrs tcs", "tcs on foreign remittance", "tcs foreign tour"], kw="tcs lrs foreign remittance", s=["itd"])
+
+# ---- NRIs
+Q("nri-status", "nri", "Who counts as an NRI for income tax?",
+  "You are a resident if you spend 182 days or more in India in the year, or 60 days or more in the year and 365 days or more in the "
+  "four years before. For an Indian citizen visiting India, the 60 days becomes 182, or 120 if Indian income is over ₹15 lakh. "
+  "Otherwise you are a non-resident. Citizenship alone doesn’t decide it.",
+  br=["rnor-status-on-return"], tl=["residential-status-calculator", "india-days-tracker"], alt=["nri residential status", "182 days rule",
+  "resident or non resident", "who is nri", "nri days in india", "residency rules"], kw="nri non resident residential status 182 days", s=["res"])
+Q("nre-nro", "nri", "Is interest on NRE and NRO accounts taxed?",
+  "While you’re an NRI, interest on NRE accounts and FCNR deposits is tax-free in India and no TDS is cut. Interest on an NRO account is "
+  "taxed, with TDS of 30% plus cess. Once you’re back for good, NRE interest is taxable.",
+  br=["nre-and-fcnr-interest"], tl=["nre-nro-calculator"], alt=["nre interest tax", "nro tds", "fcnr tax", "nri fd interest"],
+  kw="nre nro fcnr nri bank", s=["itd"])
+Q("nri-property", "nri", "What tax applies when an NRI sells property in India?",
+  "The buyer must deduct TDS, usually on the whole price at the capital gains rate. A lower deduction certificate cuts it to the tax "
+  "due on your actual gain, so apply as soon as the sale is agreed. NRIs pay 12.5% without indexation.",
+  br=["lower-tds-when-an-nri-sells-property", "indexation-choice-on-property"], tl=["nri-property-tds-calculator", "repatriation-calculator"],
+  alt=["nri property sale tds", "nri capital gains", "nri sell flat india"], kw="nri property sale tds 195", s=["itd"])
+Q("nri-rebate", "nri", "Do NRIs get the 87A rebate?",
+  "No. The rebate and the higher old-regime exemptions at 60 and 80 are for resident individuals only, so an NRI pays tax from the "
+  "basic exemption limit.",
+  br=["rebate-87a-new-regime", "higher-basic-exemption-for-seniors"], alt=["nri 87a rebate", "nri tax free limit"], kw="nri rebate", s=["itd"])
+Q("returning-nri", "nri", "I am returning to India. What is RNOR status?",
+  "For usually two, sometimes three, years after you return you can be resident but not ordinarily resident, and income you earn "
+  "abroad, such as foreign interest, rent or gains, stays out of Indian tax. Status is worked out afresh each year.",
+  br=["rnor-status-on-return"], tl=["rnor-calculator"], alt=["rnor", "returning nri tax", "coming back to india tax", "nri return india"],
+  kw="rnor returning", s=["res"])
+Q("dtaa", "nri", "How do tax treaties and foreign tax credit work?",
+  "India’s treaties stop the same income being fully taxed twice. NRIs can pay a treaty’s lower rate on Indian interest and dividends "
+  "(with a tax residency certificate), and residents get credit for tax paid abroad if they file the foreign tax credit form.",
+  br=["dtaa-relief-and-foreign-tax-credit", "foreign-tax-credit-on-rsus"], tl=["foreign-tax-credit-calculator"],
+  alt=["dtaa", "double taxation", "foreign tax credit form 67"], kw="dtaa treaty double taxation", s=["itd"])
+
+# ---- GST and business
+Q("gst-register", "gst", "When must I register for GST?",
+  "A business supplying within its own state needs no registration until turnover crosses ₹20 lakh for services or, in most states, "
+  "₹40 lakh for goods; some north-eastern and hill states have lower limits. Selling goods to other states usually needs it from the start.",
+  br=["gst-registration-threshold"], tl=["gst-registration-checker"], alt=["gst registration limit", "gst threshold", "gst number kab lena hai",
+  "gst 20 lakh limit", "freelancer gst"], kw="gst registration threshold 20 lakh 40 lakh", s=["gst"])
+Q("gst-composition", "gst", "What is the GST composition scheme?",
+  "Small traders and manufacturers with turnover up to ₹1.5 crore can pay GST at 1% of turnover, and service providers up to ₹50 lakh at "
+  "6%, with quarterly payments and one yearly return. There is no input tax credit.",
+  br=["gst-composition-scheme"], tl=["gst-composition-calculator"], alt=["composition scheme", "composition gst 1 percent"], kw="composition scheme", s=["gst"])
+Q("gst-itc", "gst", "What is input tax credit (ITC) under GST?",
+  "A registered business gets back the GST it paid on laptops, software, rent and other business purchases by setting it off against "
+  "the GST it collects. Food, personal-use cars and club memberships are blocked, and you must pay the supplier within 180 days.",
+  br=["gst-input-tax-credit"], tl=["gst-itc-calculator"], alt=["itc gst", "gst input credit", "gst credit claim"], kw="itc input credit", s=["cbic"])
+Q("gst-export", "gst", "Do I charge GST on export of services?",
+  "Exports of services can be billed without paying IGST if you file a Letter of Undertaking (LUT) each year before 1 April, instead of "
+  "paying and claiming a refund. Payment must come in within the time allowed, usually a year.",
+  br=["export-services-under-lut"], tl=["gst-export-checker"], alt=["lut gst", "export of services gst", "foreign client gst freelancer"],
+  kw="lut export igst", s=["cbic"])
+Q("gst-rates", "gst", "What are the GST rates now?",
+  "Since 22 September 2025 most goods and services are at 5% or 18%, with 40% on a short list of luxury and sin goods; some items "
+  "are exempt or have special rates. Check the exact rate for your item on the GST portal or CBIC notifications.",
+  tl=["gst-calculator"], alt=["gst slabs", "gst rate list", "18 percent gst", "gst 2.0", "gst rate change"], kw="gst rates 5 18 40 slab", s=["cbic"])
+Q("gst-due", "gst", "When are GST returns due?",
+  "Monthly filers file GSTR-1 by the 11th and GSTR-3B by the 20th of the next month; quarterly filers under QRMP have their own "
+  "dates. Check the GST portal calendar for the exact date, as extensions are common.",
+  tl=["gst-due-dates"], alt=["gstr-3b due date", "gstr 1 due date", "gst return last date", "gst filing dates"], kw="gstr gstr-1 gstr-3b return due", s=["gst"])
+Q("presumptive-pro", "biz", "What is presumptive tax for freelancers and professionals?",
+  "Under section 44ADA, doctors, lawyers, engineers, consultants and other listed professionals with receipts up to ₹75 lakh "
+  "(₹50 lakh if over 5% came in cash) can declare half as profit and keep no books. Declare less and you need books and a tax audit.",
+  br=["presumptive-tax-for-professionals", "home-office-costs-for-freelancers"], tl=["freelancer-tax-calculator", "presumptive-tax-calculator"],
+  alt=["44ada", "freelancer income tax", "freelancer tax india", "consultant presumptive tax", "freelance tax kaise bharein"], kw="freelancer professional 44ada presumptive", s=["itd"])
+Q("presumptive-biz", "biz", "What is presumptive tax for a small business?",
+  "Under section 44AD, a business with turnover up to ₹3 crore (if cash receipts are 5% or less; ₹2 crore otherwise) can declare 6% of "
+  "digital receipts and 8% of cash receipts as profit, with no books or audit. Leave the scheme and you can’t return for five years.",
+  br=["presumptive-tax-for-small-business"], tl=["presumptive-tax-calculator"], alt=["44ad", "small business tax", "presumptive taxation 8 percent",
+  "shop owner tax"], kw="44ad small business presumptive 6 8", s=["itd"])
+Q("tax-audit", "biz", "When do I need a tax audit?",
+  "Business turnover above ₹1 crore (₹10 crore if cash receipts and payments are each 5% or less), or professional receipts above ₹50 lakh, "
+  "need a tax audit when you keep books. Declaring less than the presumptive profit with income above the basic exemption also needs one.",
+  br=["business-expenses", "presumptive-tax-for-small-business"], tl=["tax-audit-checker"], alt=["tax audit limit", "44ab", "audit turnover limit"],
+  kw="tax audit 44ab turnover", s=["itd"])
+Q("freelancer-tds", "biz", "My clients deduct TDS from my fees. Can it be reduced?",
+  "Yes. If your tax for the year will be lower than the TDS, apply for a lower or nil deduction certificate in Form 128 (the old Form 13) "
+  "instead of waiting months for a refund. It lowers TDS, not tax, so pay any tax still due as advance tax.",
+  br=["lower-tds-certificate"], alt=["freelancer tds 10 percent", "lower deduction certificate", "form 13 lower tds"], kw="freelancer tds 194j lower certificate", s=["itd"])
+Q("business-expenses", "biz", "What business expenses can I deduct?",
+  "If you keep books instead of using presumptive tax, every expense laid out wholly for the business comes off its income: rent, staff, "
+  "internet, software, travel and professional fees. Personal spending, fines and penalties never count; presumptive taxpayers claim none.",
+  br=["business-expenses", "depreciation-and-the-180-day-rule", "home-office-costs-for-freelancers"], alt=["business deductions",
+  "freelancer expenses deduction", "home office expenses"], kw="business expenses deduction depreciation", s=["itd"])
+Q("startup", "biz", "What tax benefits do startups get?",
+  "A DPIIT-recognised startup company or LLP incorporated before 1 April 2030 can deduct all its profit for any three straight years "
+  "out of its first ten, once it has the Inter-Ministerial Board certificate. Not if the company chooses the 22% rate under 115BAA. "
+  "Angel tax no longer applies to share premium.",
+  br=["startup-tax-holiday", "no-angel-tax"], alt=["startup tax holiday", "80-iac", "angel tax"], kw="startup dpiit holiday angel", s=["startup"])
+Q("msme-45", "biz", "Do I have to pay small suppliers within 45 days?",
+  "Pay registered micro and small suppliers within the agreed time, at most 45 days (15 with no written agreement). A bill still unpaid "
+  "and overdue at 31 March isn’t deductible until the year you pay it.",
+  br=["pay-msme-suppliers-within-45-days"], tl=["msme-payment-tracker"], alt=["43b(h)", "msme payment rule", "msme 45 days"], kw="msme 43bh 45 days", s=["itd"])
+
+# ---- family
+Q("clubbing", "family", "Does my spouse’s income get added to mine?",
+  "Income from money you gift your spouse is taxed as yours. A genuine loan at interest, your spouse’s own savings, and income earned on "
+  "reinvested income are taxed as theirs. A minor child’s investment income is added to the parent who earns more, with ₹1,500 per child exempt "
+  "in the old regime.",
+  br=["avoid-clubbing-with-your-spouse", "minor-child-income-1500", "minor-child-with-disability"], tl=["child-income-clubbing-calculator",
+  "couple-tax-planner"], alt=["clubbing of income", "spouse gift clubbing", "wife income clubbing", "minor child income tax"], kw="clubbing spouse minor child", s=["itd"])
+Q("huf", "family", "What is an HUF and does it save tax?",
+  "A Hindu Undivided Family files its own return with its own slabs and, in the old regime, its own 80C and 80D, so income from family "
+  "property or gifts to the HUF is taxed apart from yours. It can’t take the 87A rebate, and your salary can’t go through it.",
+  br=["huf-as-a-separate-taxpayer"], tl=["huf-tax-calculator"], alt=["huf tax saving", "hindu undivided family tax", "huf pan"], kw="huf hindu undivided family", s=["itd"])
+Q("parents-invest", "family", "Can I invest in my parents’ names to save tax?",
+  "Money you gift your parents is theirs, so its interest is taxed at their lower slab, and a parent 60 or older can deduct ₹50,000 of "
+  "deposit interest in the old regime. The money is legally theirs and passes by their will or by law, not back to you.",
+  br=["invest-in-your-parents-names", "gifts-from-relatives"], tl=["parents-tax-planner"], alt=["fd in parents name tax", "gift money to parents"],
+  kw="parents investment name", s=["itd"])
+Q("child-gifts", "family", "Can I give money to my grown-up children to save tax?",
+  "Money you give a son or daughter who is 18 or older becomes theirs, so what it earns is taxed in their hands. Gifts to a child under 18 "
+  "are clubbed with your income, and money given to your son’s wife is clubbed back with you.",
+  br=["gifts-to-adult-children"], alt=["gift to son tax", "gift to daughter tax"], kw="gift children adult", s=["itd"])
+Q("tuition", "family", "Are my children’s school fees deductible?",
+  "Tuition fees you pay to a school, college or university in India count for 80C in the old regime, for up to two children per parent. "
+  "Development fees, donations and transport don’t count.",
+  br=["childrens-tuition-fees", "childrens-education-allowance"], alt=["school fees tax benefit", "tuition fee 80c", "children education allowance"],
+  kw="school fees tuition children", s=["itd"])
+
+# ---- more
+Q("what-is-this", "misc", "What can Ask TaxBachat do?",
+  "I search TaxBachat’s own pages: {nb} tax breaks, its calculators and about a hundred common questions. I can also work out income tax "
+  "on a salary in both regimes if you type the amount. I am not an AI chatbot, so for anything I don’t cover I will say so and offer "
+  "to hand your question to Claude or ChatGPT.",
+  alt=["help", "how does this work", "what can i ask", "hi", "hello", "namaste"], kw="help hello hi about", s=["itd"])
+
+
+def _curly(x):
+    if isinstance(x, str):
+        return re.sub(r"(?<=\w)'|'(?=\w)", "’", x)
+    if isinstance(x, list):
+        return [_curly(v) for v in x]
+    if isinstance(x, dict):
+        return {k: _curly(v) for k, v in x.items()}
+    return x
+
+
+CHIPS = ["tax-free-12-lakh", "regime-choose", "hra-how", "80c", "shares-tax", "belated", "gratuity", "crypto", "advance-tax", "nri-status"]
+
+
+def _sec_terms(s):
+    """'10(13A), Rule 2A' -> '10(13a) 1013a rule 2a': the forms people type for a section."""
+    return s
+
+
+def _index(ui):
+    C = ui.C
+    out = []
+    for b in ui.BR:
+        who = " ".join(C.WHO[w][0] for w in b["who"])
+        dl = C.DEADLINES.get(b["dl"])
+        out.append(dict(
+            s=b["slug"], n=b["name"], l=b["line"], t=C.TOPICS[b["topic"]][0], r=b["regime"], u=b["upto"] or 0,
+            b=b["basis"], d=(dl["label"] if dl else ""), o=b["old"], w=b["new"],
+            x=(ALIAS.get(b["slug"], "") + " " + b.get("short", "")).strip(), h=who, e=1 if b.get("status") == "ended" else 0,
+            c=(b.get("changed") or "") if b.get("newflag") else ""))
+    return out
+
+
+def _tools(ui):
+    out = {}
+    for slug, (name, blurb) in PINNED.items():
+        out[slug] = dict(s=slug, n=name, b=blurb, k="", g="")
+    for t in ui.TOOLS:
+        out[t["slug"]] = dict(s=t["slug"], n=t["name"], b=t["blurb"], k=" ".join(t.get("keywords", [])), g=t["group"])
+    return list(out.values())
+
+
+def _data(ui):
+    breaks = _index(ui)
+    have_b = {b["s"] for b in breaks}
+    tools = _tools(ui)
+    have_t = {t["s"] for t in tools}
+    ids = set()
+    qa = []
+    for q in _QA:
+        assert q["id"] not in ids, f"assistant: two questions with id {q['id']}"
+        ids.add(q["id"])
+        for s in q["br"]:
+            assert s in have_b, f"assistant: {q['id']}: no break {s}"
+        for s in q["tl"]:
+            assert s in PLANNED or s in have_t, f"assistant: {q['id']}: {s} is not a planned calculator"
+        for s in q["pg"]:
+            assert s in PAGES, f"assistant: {q['id']}: unknown page {s}"
+        src = []
+        for k in q["s"]:
+            src.append(list(SRC[k]) if k in SRC else list(ui.C.SOURCES[k]))
+        for s in q["br"][:2]:
+            name, url = ui.C.SOURCES[ui.BYSLUG[s]["src"]]
+            if [name, url] not in src:
+                src.append([name, url])
+        qa.append(dict(id=q["id"], c=q["c"], q=q["q"], a=q["a"].replace("{nb}", str(len(breaks))), br=q["br"], tl=q["tl"], pg=q["pg"], alt=q["alt"], kw=q["kw"],
+                       s=src[:3]))
+    assert len(qa) >= 80, f"assistant: only {len(qa)} curated questions"
+    for c in CHIPS:
+        assert c in ids, c
+    return _curly(dict(
+        year=ui.TAX_YEAR, updated=ui.C.UPDATED_WORDS, breaks=breaks, tools=tools, qa=qa, chips=CHIPS,
+        pages={k: v for k, v in PAGES.items()}, nb=len(breaks)))
+
+
+CSS = """
+.ask .ask-note{margin:18px 0 0;max-width:700px;font-size:15.5px;border-left:2px solid var(--acc);padding-left:12px}
+.ask-form{padding:16px;margin-top:22px}
+.ask-form label.ask-l{display:block;font-weight:600;margin:0 0 8px}
+.ask-row{display:flex;gap:8px;flex-wrap:wrap}
+.ask-row input[type=text]{flex:1 1 220px;min-width:0;text-align:left;height:46px}
+.ask-row .btn{flex:0 0 auto}
+.ask-lang{margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14.5px}
+.ask-lang select{height:38px;border:1px solid var(--rule);border-radius:var(--r);background:var(--paper);color:var(--ink);padding:0 10px;font-size:15px}
+.ask-voice{margin-top:12px;font-size:14.5px;border-left:2px solid var(--acc);padding-left:12px}
+.ask-voice p{margin:0 0 8px}
+.ask-voice .btn{margin-right:8px}
+.ask-chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.ask-chip{min-height:40px;padding:6px 12px;border:1px solid var(--rule);border-radius:999px;background:var(--face);color:var(--ink);font-size:14.5px;line-height:1.25;cursor:pointer;text-align:left}
+.ask-chip:hover,.ask-chip:focus-visible{border-color:var(--ink)}
+.ask-log{margin-top:24px;display:grid;gap:22px}
+.ask-turn{display:grid;gap:10px}
+.ask-q{margin:0;font-weight:600;font-size:17px;background:var(--ink);color:var(--onInk);border-radius:var(--r);padding:10px 14px;justify-self:start;max-width:100%;overflow-wrap:anywhere}
+.ask-a{padding:18px;display:grid;gap:14px}
+.ask-a h2{font-size:21px;line-height:1.25;margin:0}
+.ask-a p{margin:0;max-width:68ch}
+.ask-a .ask-small{font-size:13.5px;color:var(--muted)}
+.ask-a h3{font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:4px 0 0;font-weight:600}
+.ask-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ask-list li{border-top:1px solid var(--hair);padding-top:10px}
+.ask-list a.ask-t{font-weight:600;color:var(--ink)}
+.ask-list span{display:block;font-size:14.5px;color:var(--muted)}
+.ask-tax{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.ask-tax>div{border:1px solid var(--rule);border-radius:var(--r);padding:12px;background:var(--paper)}
+.ask-tax>div.win{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.ask-tax small{display:block;color:var(--muted)}
+.ask-tax b{font-size:24px;display:block}
+.ask-assume{font-size:14px;color:var(--muted)}
+.ask-go{display:flex;gap:8px;flex-wrap:wrap}
+.ask-fu{display:flex;gap:8px;flex-wrap:wrap}
+.ask-src{font-size:13.5px;color:var(--muted)}
+.ask-src a{color:var(--muted)}
+.ask-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ask-how{margin-top:40px}
+.ask-how h2{margin:0 0 8px}
+@media (max-width:520px){.ask-row .btn{flex:1 1 auto}.ask-a{padding:14px}}
+"""
+
+
+def tools(ui):
+    return []
+
+
+def pages(ui):
+    E = ui.E
+    n_calc = len(_tools(ui))
+    body = (
+        f'<article class="bp ask">{ui.crumb((None, "Ask TaxBachat"))}'
+        f'<h1>Ask TaxBachat</h1>'
+        f'<p class="lede">Type a tax question in your own words, in English or Hinglish. You get a short answer and the pages that '
+        f'cover it, and if it is about how much tax you pay, the sum worked out in both regimes.</p>'
+        f'<p class="ask-note"><b>This is a search, not a chatbot.</b> It matches your words against TaxBachat’s own pages: '
+        f'{len(ui.BR)} tax breaks, {n_calc} calculators and about a hundred common questions. There is no AI model and no server, '
+        f'and it can be wrong or miss your case. When it has no answer it says so and offers to hand your question to Claude or '
+        f'ChatGPT, with this site as context. Information, not advice.</p>'
+        f'<form class="plate ask-form" id="ask-form" autocomplete="off" role="search">'
+        f'<label class="ask-l" for="ask-q">Your tax question</label>'
+        f'<div class="ask-row"><input type="text" id="ask-q" name="q" maxlength="300" enterkeyhint="search" '
+        f'placeholder="For example: how much tax on 18 lakh salary?" aria-describedby="ask-priv">'
+        f'<button class="btn" type="submit">Ask</button>'
+        f'<button class="btn ghost" type="button" id="ask-mic" aria-pressed="false" hidden>Speak</button></div>'
+        f'<p class="small" id="ask-vstat" role="status" aria-live="polite" style="margin:8px 0 0"></p>'
+        f'<div class="ask-lang" id="ask-lang" hidden><label for="ask-lng">Speak in</label>'
+        f'<select id="ask-lng"><option value="en-IN">English (India)</option><option value="hi-IN">Hindi</option></select></div>'
+        f'<div class="ask-voice" id="ask-voice" hidden role="group" aria-label="Before you use the microphone">'
+        f'<p><b>Before you use the microphone.</b> Speech recognition is done by your browser, and it may send the audio to its speech '
+        f'service (in Chrome, that is Google). TaxBachat never receives it. Typing avoids this. Nothing starts until you press Continue.</p>'
+        f'<button class="btn small" type="button" id="ask-voice-ok">Continue</button>'
+        f'<button class="btn ghost small" type="button" id="ask-voice-no">Type instead</button></div>'
+        f'<p class="small" id="ask-priv" style="margin:10px 0 0">What you type stays in this browser. It leaves only if you click '
+        f'“Ask Claude” or “Ask ChatGPT”. This conversation is kept in this tab only and is gone when you close it.</p></form>'
+        f'<div><p class="small" style="margin:18px 0 0" id="ask-chips-l">Try one of these</p>'
+        f'<ul class="ask-chips" id="ask-chips" aria-labelledby="ask-chips-l"></ul></div>'
+        f'<div class="ask-log" id="ask-log" role="log" aria-live="polite" aria-relevant="additions" aria-label="Answers"></div>'
+        f'<p class="small" style="margin-top:18px"><button class="lnk" type="button" id="ask-clear" hidden>Clear this conversation</button></p>'
+        f'<noscript><p class="hint">This page needs JavaScript to search. Without it, browse <a href="{ui.BASE}all/">every tax break</a> '
+        f'or the <a href="{ui.BASE}calculators/">calculators</a>.</p></noscript>'
+        f'<section class="ask-how prose"><h2>How it works, and what it can’t do</h2>'
+        + ui.bullets([
+            "<b>Matching.</b> Your question is cleaned up (lower case, common spellings, Hinglish such as “kitna tax” or “naukri badli”), "
+            "then ranked against the curated answers, every break and every calculator with a small keyword search (BM25).",
+            "<b>Numbers.</b> Amounts and ages in your question (“18 lakh”, “rent 25k a month”, “I’m 62”) are picked out. If you ask how "
+            "much tax you pay, the sum is run on the site’s own tax engine in both regimes, for a resident individual, and shown with its "
+            "assumptions.",
+            "<b>Not covered.</b> Your own papers, a notice you received, a dispute, or anything that needs judgement. For those the answer says "
+            "so, and you can hand the question on or see a chartered accountant.",
+            "<b>Hand-off.</b> “Ask Claude” and “Ask ChatGPT” open those sites with your question and a link to TaxBachat’s "
+            f'<a href="{ui.SITE}/breaks.md">breaks.md</a> already in the prompt. They are separate services with their own privacy terms.',
+            "<b>Microphone, optional.</b> Off until you press Speak and agree to the note above; hidden where your browser has no speech "
+            "recognition."]) + '</section></article>')
+    return [dict(
+        rel="ask/",
+        title=f"Ask TaxBachat: tax questions answered from this site | {ui.C.SITE_NAME}",
+        desc="Ask a tax question in English or Hinglish and get a short answer, the matching tax breaks and calculators, and your "
+             "income tax worked out in both regimes. A search over TaxBachat’s own pages, not a chatbot.",
+        body=body, css=CSS, scripts=("tax.js", "t/ask-core.js", "t/ask-ui.js"), data=_data(ui))]

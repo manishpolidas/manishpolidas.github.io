@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 110,
+ "count": 113,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -2816,6 +2816,32 @@
    "empty": "Choose your tax year and what happened."
   },
   {
+   "slug": "elss-calculator",
+   "name": "ELSS calculator",
+   "group": "schemes",
+   "blurb": "A SIP or lump sum in an ELSS fund: when each instalment unlocks, the 80C tax saved, the tax on gains, and PPF and a tax-saver FD alongside.",
+   "url": "https://manishpolidas.github.io/taxbachat/elss-calculator/",
+   "keywords": [
+    "elss",
+    "tax saving mutual fund",
+    "sip",
+    "80c",
+    "lock-in",
+    "equity linked savings scheme",
+    "3 year lock in",
+    "123"
+   ],
+   "example": {
+    "mode": "sip",
+    "amt": "12500",
+    "sipYears": "5",
+    "hold": "10",
+    "regime": "old",
+    "salary": "1500000"
+   },
+   "empty": "Enter the amount you will invest to see the result."
+  },
+  {
    "slug": "intraday-tax-calculator",
    "name": "Intraday trading tax calculator",
    "group": "invest",
@@ -2938,6 +2964,29 @@
    "empty": "Add your crypto sales to see the tax."
   },
   {
+   "slug": "rbi-floating-rate-bonds-calculator",
+   "name": "RBI floating rate savings bonds calculator",
+   "group": "schemes",
+   "blurb": "Half-yearly interest on the RBI Floating Rate Savings Bonds, 2020 (Taxable), after TDS and your slab, against a bank FD.",
+   "url": "https://manishpolidas.github.io/taxbachat/rbi-floating-rate-bonds-calculator/",
+   "keywords": [
+    "frsb",
+    "rbi bonds",
+    "floating rate savings bond",
+    "8.05",
+    "rbi retail direct",
+    "7 year bond",
+    "senior citizen premature"
+   ],
+   "example": {
+    "amt": "1000000",
+    "years": "7",
+    "salary": "1800000",
+    "regime": "new"
+   },
+   "empty": "Enter the amount you will invest to see the result."
+  },
+  {
    "slug": "tax-by-year-comparison",
    "name": "Tax by year comparison",
    "group": "tax",
@@ -3057,6 +3106,28 @@
     "purpose": "inv"
    },
    "empty": "Enter the shares you sold, your dividends or money you sent abroad."
+  },
+  {
+   "slug": "atal-pension-yojana-calculator",
+   "name": "Atal Pension Yojana calculator",
+   "group": "schemes",
+   "blurb": "What you pay for a guaranteed pension of ₹1,000 to ₹5,000 a month from 60, from PFRDA’s chart, and what comes back to your nominee.",
+   "url": "https://manishpolidas.github.io/taxbachat/atal-pension-yojana-calculator/",
+   "keywords": [
+    "apy",
+    "atal pension",
+    "atal pension yojana chart",
+    "guaranteed pension",
+    "5000 pension",
+    "unorganised sector",
+    "80ccd"
+   ],
+   "example": {
+    "join": "25",
+    "pension": "5000",
+    "freq": "m"
+   },
+   "empty": "Enter your age to see what you pay."
   }
  ]
 }

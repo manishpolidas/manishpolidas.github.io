@@ -1,0 +1,29 @@
+{
+  "page": "employer-nps-calculator/",
+  "fn": "employer-nps-calculator",
+  "cases": [
+    {"name": "Nothing typed: no result yet", "in": {}, "expect": {"empty": true}},
+    {"name": "Example, new regime: 14% of 12,00,000 = 1,68,000; 24,25,000 → 3,19,800 vs 22,57,000 → 2,64,250 + cess = 2,74,820; saved 44,980; take-home −1,68,000 + 44,980 = −1,23,020. Old regime at 10%: 1,20,000 × 31.2% = 37,440",
+     "in": {"basic": 1200000, "salary": 2500000, "regime": "new", "epfer": 144000},
+     "expect": {"n.lim": 168000, "n.C": 168000, "n.D": 168000, "n.t0": 319800, "n.t1": 274820, "n.saved": 44980, "n.take": -123020, "n.total": 312000, "n.X": 0, "n.otherSaved": 37440, "verdict": "~₹44,980"}},
+    {"name": "Old regime, private employer at 14%: 1,40,000 paid, 10% = 1,00,000 deducted, 40,000 taxed; 19,50,000 → 4,13,400 vs 18,50,000 → 3,82,200; saved 31,200; take-home −1,08,800",
+     "in": {"basic": 1000000, "salary": 2000000, "regime": "old", "pct": 14},
+     "expect": {"n.lim": 100000, "n.C": 140000, "n.D": 100000, "n.over": 40000, "n.saved": 31200, "n.take": -108800, "hint": "~taxed as salary"}},
+    {"name": "Old regime, government employer: 14% = 1,40,000 deducted; 18,10,000 → 3,55,500 + cess = 3,69,720; saved 4,13,400 − 3,69,720 = 43,680",
+     "in": {"basic": 1000000, "salary": 2000000, "regime": "old", "emp": "govt"},
+     "expect": {"n.lim": 140000, "n.D": 140000, "n.saved": 43680}},
+    {"name": "Over the cap: EPF 4,80,000 + NPS 14% of 40,00,000 = 5,60,000 = 10,40,000, so 2,90,000 is a perk, and half a year's 9% on it, 13,050, too. Tax 22,39,380 → 21,51,195, saved 88,185",
+     "in": {"basic": 4000000, "salary": 8000000, "regime": "new", "epfer": 480000},
+     "expect": {"n.total": 1040000, "n.X": 290000, "n.acc": 13050, "n.t0": 2239380, "n.t1": 2151195, "n.saved": 88185, "hint": "~Over the ₹7.5 lakh cap"}},
+    {"name": "Pot at 60 from age 50 with no return and no pay rise: 1,68,000 × 10 years = 16,80,000",
+     "in": {"basic": 1200000, "salary": 2500000, "age": 50, "ret": 0, "grow": 0},
+     "expect": {"n.years": 10, "n.pot": 1680000, "n.paid": 1680000}},
+    {"name": "One year at 12%: 14,000 a month at (1.12)^(1/12) − 1 a month grows to 14,000 × 0.12 ÷ 0.0094888 = 1,77,051",
+     "in": {"basic": 1200000, "salary": 2500000, "age": 59, "ret": 12, "grow": 0},
+     "expect": {"n.pot": 177051, "n.years": 1}},
+    {"name": "Gross salary below basic pay is refused",
+     "in": {"basic": 1200000, "salary": 1000000}, "expect": {"empty": true, "emptySub": "~gross salary"}},
+    {"name": "No basic pay: nothing to work on",
+     "in": {"salary": 1000000}, "expect": {"empty": true, "emptySub": "~basic pay"}}
+  ]
+}

@@ -150,5 +150,113 @@ def _emi(ui):
     )
 
 
+def _prepay(ui):
+    fld, seg, fs = ui.fld, ui.seg, ui.fs
+    form = (
+        fs("Your loan now",
+           fld("out", "What you still owe", "The outstanding principal on your latest loan statement", "30,00,000")
+           + fld("rate", "Interest rate, % a year", "", "8.5", dec=True)
+           + fld("left", "Years left", "From your statement: 14.5 for 14 years 6 months", "18", dec=True))
+        + fs("Your prepayment",
+             fld("once", "Prepay now", "A one-time amount, paid before your next EMI", "5,00,000")
+             + fld("yearly", "Extra every year", "Paid after every 12th EMI from now", "1,00,000")
+             + seg("mode", "Use it to", [("ten", "Cut the tenure"), ("emi", "Cut the EMI")],
+                   "Lenders cut the tenure unless you ask")
+             + fld("fee", "Prepayment charge, %", "Nil on a floating-rate home loan to an individual; a fixed-rate loan can "
+                   "carry one", "0", dec=True))
+        + fs("Tax and investing",
+             seg("regime", "Your tax regime", [("new", "New"), ("old", "Old")], p="regime")
+             + fld("salary", "Your salary a year", "Needed for the old regime: gross, before the standard deduction",
+                   "18,00,000", p="salary")
+             + fld("oded", "Your other old-regime deductions", "80C, 80D, NPS and the rest, without the home loan",
+                   "1,50,000")
+             + fld("ret", "What investing would earn, % a year after tax", "An assumption, not a forecast; blank means 8",
+                   "8", dec=True, val="8"))
+    )
+    return dict(
+        slug="home-loan-prepayment-calculator",
+        group="money",
+        order=16,
+        name="Home loan prepayment calculator",
+        blurb="What prepaying your home loan saves in interest and EMIs, the tax deduction it costs, and whether investing "
+              "would do better.",
+        keywords=["prepay", "prepayment", "part payment", "foreclose", "foreclosure", "home loan", "reduce emi",
+                  "reduce tenure", "invest or prepay", "24b"],
+        h1="Home loan prepayment calculator",
+        lede="Type what you owe and what you could prepay to see the interest and months you save. In the old regime it "
+             "also works out the tax deduction you give up, and it compares prepaying with investing the same money.",
+        form=form,
+        script="t/loan-prepay.js",
+        scripts=("t/loan-lib.js",),
+        example={"out": "3000000", "rate": "8.5", "left": "18", "once": "500000"},
+        css=CSS,
+        who=["home", "salaried"],
+        related=["home-loan-interest-24b", "home-loan-principal-and-stamp-duty", "joint-home-loan",
+                 "house-property-loss-against-salary", "choose-the-cheaper-regime"],
+        assume="It assumes the rate stays as it is, treats each 12 EMIs from now as a tax year, and keeps your salary "
+               "and deductions as they are today.",
+        sections=[
+            ("How it works", ui.steps([
+                ("Your loan as it stands", "From what you owe, the rate and the years left, we work out your EMI and the "
+                 "interest still to come, month by month on the reducing balance."),
+                ("With the prepayment", "The prepayment comes straight off what you owe. Keep the EMI and the loan ends "
+                 "sooner; or keep the end date and the EMI falls."),
+                ("The tax you give up", "In the old regime, interest up to ₹2 lakh a year on the home you live in comes off "
+                 "your income. Less interest means a smaller deduction, so some of the saving goes back in tax. While your "
+                 "interest is above ₹2 lakh, prepaying costs no deduction at all."),
+                ("Prepay or invest", "We follow the same money both ways until the loan would have ended: prepay and invest "
+                 "the EMIs you no longer pay, or invest it straight away at the return you expect."),
+            ])),
+            ("Which wins", ui.bullets([
+                "<b>Prepaying earns the loan's rate, for sure.</b> Every rupee prepaid stops interest at your loan's rate, "
+                "after tax. On an 8.5% loan that is like a fixed deposit at about 8.8% a year (monthly interest compounds), "
+                "tax-free in the new regime.",
+                "<b>Investing has to beat that, after tax.</b> Equity funds have often done so over long periods, but not "
+                "every year and not with certainty. Debt funds and deposits, after tax, usually don't.",
+                "<b>The old regime narrows the gap.</b> If your interest is under ₹2 lakh, the deduction cuts the loan's real "
+                "cost by your tax rate, to about 5.8% on an 8.5% loan at the 31.2% rate.",
+                "<b>Keep an emergency fund first.</b> Money prepaid can't be taken back out without a new loan.",
+            ])),
+            ("The rules", ui.bullets([
+                "<b>No penalty on floating rates.</b> Under the Reserve Bank's rules, banks and housing finance companies "
+                "can't charge for prepaying a floating-rate loan taken by an individual for anything other than business, "
+                "in part or in full. A fixed-rate loan can carry a charge, set out in your loan agreement.",
+                "<b>Interest deduction.</b> Up to ₹2 lakh a year of interest on a loan for the home you live in, in the old "
+                "regime only (section 24(b), now 22). On a let-out home all the interest comes off its rent in both regimes.",
+                "<b>Principal.</b> Repayments, prepayments included, count under section 80C (now 123) within its ₹1.5 lakh "
+                "limit, again in the old regime only.",
+                "<b>Cut the tenure or the EMI.</b> Ask your lender in writing which you want. Cutting the tenure saves more "
+                "interest.",
+            ])),
+            ("Mistakes to avoid", ui.bullets([
+                "Comparing the loan's rate with an investment's return before tax. Compare after tax on both sides.",
+                "Prepaying while your interest is above ₹2 lakh and thinking you lose a deduction: you don't, until it "
+                "drops below.",
+                "Emptying your emergency fund to prepay.",
+                "Prepaying a cheap loan while you carry a costly one: clear credit cards and personal loans first.",
+            ])),
+            ("Questions", ui.faq([
+                ("Should I cut the tenure or the EMI?", "Cutting the tenure saves more interest because the loan is gone "
+                 "sooner. Cut the EMI if you need the monthly room, for example before a pay cut or a new expense."),
+                ("Is it better to prepay early in the loan?", "Yes. Early on most of each EMI is interest, so a rupee prepaid "
+                 "then stops interest for longer."),
+                ("Does prepaying change my tax in the new regime?", "No. The new regime gives no deduction for interest or "
+                 "principal on the home you live in, so the whole interest saving is yours."),
+                ("Can I claim the prepayment under 80C?", "Yes, in the old regime, as repayment of the loan's principal, but "
+                 "only within the ₹1.5 lakh limit it shares with EPF, PPF, insurance and the rest."),
+            ])),
+        ],
+        sources=[
+            ("RBI: Pre-payment Charges on Loans Directions, 2025",
+             "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12878"),
+            ("RBI: reset of floating interest rate on EMI-based personal loans, 18 August 2023",
+             "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12529"),
+            ("Income Tax Department: deductions in each regime (24(b), 80C)",
+             "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1"),
+        ],
+        verified=VERIFIED,
+    )
+
+
 def tools(ui):
-    return [_emi(ui)]
+    return [_emi(ui), _prepay(ui)]

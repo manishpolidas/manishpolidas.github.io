@@ -27,6 +27,34 @@
     {"name": "EMI: ₹50,000 extra after every 12th EMI clears the 25L loan in 168 EMIs",
      "in": {"amt": 2500000, "rate": 8.5, "ten": 20, "pyr": 50000}, "expect": {"n.months": 168, "n.interest": 1779245}},
     {"name": "EMI: a first-EMI date groups the table by tax year: May 2026 start puts 11 EMIs in 2026-27",
-     "eval": "(function(){var r=TB.calc['emi-calculator'](Object.assign(TB.T.read(document.getElementById('tf')),{amt:1200000,rate:9,ten:5,start:'2026-05-05',_given:{amt:true,rate:true,ten:true}}));var row=r.table.rows[0];return (row[0]==='2026-27'&&r.csv[1][1]==='May 2026'&&r.table.rows.length===6)||JSON.stringify([row,r.csv[1],r.table.rows.length]);})()"}
+     "eval": "(function(){var r=TB.calc['emi-calculator'](Object.assign(TB.T.read(document.getElementById('tf')),{amt:1200000,rate:9,ten:5,start:'2026-05-05',_given:{amt:true,rate:true,ten:true}}));var row=r.table.rows[0];return (row[0]==='2026-27'&&r.csv[1][1]==='May 2026'&&r.table.rows.length===6)||JSON.stringify([row,r.csv[1],r.table.rows.length]);})()"},
+
+    {"name": "Setup: LT(slug, in, expect) runs another loan calculator here, with its own page's form defaults and script (TB.tool held back), and checks it like expect does",
+     "eval": "window.LT=function(slug,inp,exp,tol){tol=tol==null?1:tol;var C=LT.c||(LT.c={});if(!C[slug]){var get=function(u){var x=new XMLHttpRequest();x.open('GET',u,false);x.send();if(x.status!==200)throw new Error(u+': '+x.status);return x.responseText;};var doc=new DOMParser().parseFromString(get(TB.base+slug+'/'),'text/html');var own=[].map.call(doc.querySelectorAll('script[src]'),function(s){return s.getAttribute('src');}).filter(function(s){return /\\/t\\/loan-/.test(s)&&!/loan-lib/.test(s);}).pop();var keep=TB.tool,got=null;TB.tool=function(cfg){got=cfg;};try{(0,eval)(get(own));}finally{TB.tool=keep;}C[slug]={form:doc.getElementById('tf'),calc:got.calc};}var v=TB.T.read(C[slug].form);Object.keys(inp).forEach(function(k){v[k]=inp[k];v._given[k]=inp[k]!==''&&inp[k]!=null;});var r=C[slug].calc(v),bad=[];var strip=function(s){return String(s).replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/\\s+/g,' ').trim();};Object.keys(exp).forEach(function(p){var g=p.split('.').reduce(function(o,k){return o==null?undefined:o[k];},r),w=exp[p],ok;if(typeof w==='number')ok=typeof g==='number'&&Math.abs(g-w)<=tol;else if(typeof w==='string'&&w[0]==='~')ok=g!=null&&strip(typeof g==='string'?g:JSON.stringify(g)).indexOf(w.slice(1))>=0;else ok=JSON.stringify(g)===JSON.stringify(w);if(!ok)bad.push(p+': wanted '+JSON.stringify(w)+', got '+JSON.stringify(typeof g==='string'?strip(g):g));});return bad.length?bad.join('; '):true;};true"},
+
+    {"name": "Prepay: nothing typed, no result yet",
+     "eval": "LT('home-loan-prepayment-calculator',{},{'empty':true})"},
+    {"name": "Prepay: a loan but no prepayment asks for one",
+     "eval": "LT('home-loan-prepayment-calculator',{out:3000000,rate:8.5,left:18},{'empty':true,'emptySub':'~Enter a prepayment'})"},
+    {"name": "Prepay: zero years left asks for the years",
+     "eval": "LT('home-loan-prepayment-calculator',{out:3000000,rate:8.5,left:0,once:500000},{'empty':true,'emptySub':'~years left'})"},
+    {"name": "Prepay: ₹30L at 8.5% with 18y left: EMI 21,250 × 4.5934 ÷ 3.5934 = 27,164; ₹5L now, same EMI: 150 EMIs instead of 216, interest 28,67,364 → 15,61,277, saving 13,06,087",
+     "eval": "LT('home-loan-prepayment-calculator',{out:3000000,rate:8.5,left:18,once:500000},{'n.emi0':27164,'n.interest0':2867364,'n.months1':150,'n.cut':66,'n.saved':1306087,'n.taxLost':0,'sub':'~5 years 6 months sooner'})"},
+    {"name": "Prepay: same ₹5L cutting the EMI: the 25L left over 216 months is 22,636 a month, saving 4,77,894",
+     "eval": "LT('home-loan-prepayment-calculator',{out:3000000,rate:8.5,left:18,once:500000,mode:'emi'},{'n.emi1':22636,'n.months1':216,'n.saved':477894})"},
+    {"name": "Prepay: new regime, so prepaying ₹5L earns the loan’s 8.5% compounded monthly: (1 + 0.085/12)^12 − 1 = 8.84% is where investing starts to win",
+     "eval": "LT('home-loan-prepayment-calculator',{out:3000000,rate:8.5,left:18,once:500000,regime:'new'},{'n.be':8.84},0.01)"},
+    {"name": "Prepay: old regime, ₹18L salary, ₹1.5L other deductions: year 1 interest stays over ₹2L (2,07,974), year 2 drops 2,456 under it = 766 of tax; 3,45,672 lost over the loan, net 9,60,415",
+     "eval": "LT('home-loan-prepayment-calculator',{out:3000000,rate:8.5,left:18,once:500000,regime:'old',salary:1800000,oded:150000},{'n.taxLost':345672,'n.net':960415,'table.rows.1.cells.3':766,'table.rows.0.cells.3':0})"},
+    {"name": "Prepay: old regime with interest of 2,52,169 this year, above the ₹2L cap, so the loan costs the full 8.5% at the margin",
+     "eval": "LT('home-loan-prepayment-calculator',{out:3000000,rate:8.5,left:18,once:500000,regime:'old',salary:1800000,oded:150000},{'n.post':8.5},0.01)"},
+    {"name": "Prepay: old regime without a salary says to add it and counts no tax",
+     "eval": "LT('home-loan-prepayment-calculator',{out:3000000,rate:8.5,left:18,once:500000,regime:'old'},{'n.taxLost':0,'sub':'~Add your salary'})"},
+    {"name": "Prepay: 2% charge on ₹5L = 10,000 off the 13,06,087 saving = 12,96,087",
+     "eval": "LT('home-loan-prepayment-calculator',{out:3000000,rate:8.5,left:18,once:500000,fee:2},{'n.fees':10000,'n.net':1296087})"},
+    {"name": "Prepay: prepaying more than you owe clears the loan: all 28,67,364 of interest saved, 216 months cut",
+     "eval": "LT('home-loan-prepayment-calculator',{out:3000000,rate:8.5,left:18,once:4000000},{'n.saved':2867364,'n.months1':0,'n.cut':216,'verdict':'~clears the loan'})"},
+    {"name": "Prepay: at 0% there is no interest to save, so investing wins at any return",
+     "eval": "LT('home-loan-prepayment-calculator',{out:1200000,rate:0,left:10,once:200000},{'n.saved':0,'n.be':0,'n.cut':20})"}
   ]
 }

@@ -1,0 +1,210 @@
+"""Core income-tax calculators: the full income tax calculator (both regimes, every head of income), the advance
+tax calculator and the interest calculator for 234A, 234B and 234C. Scripts: static/t/itax-*.js."""
+
+VERIFIED = "2026-12-09"
+
+EFILE_FAQ = ("Income Tax Department e-filing portal: tax payments under the Income-tax Act, 2025 (sections 404, 408, "
+             "424 and 425)", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/tax-payments")
+NEW_ACT = ("Income Tax Department e-filing portal: objective and scope of the Income-tax Act, 2025 (tax year, "
+           "section 202 for the new regime, section 58 for presumptive tax)",
+           "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/objective-and-scope-new-act")
+CIRC_7 = ("CBDT Circular No. 07/2026, 28 September 2026: due date for audit cases for 2025-26 moved to "
+          "21 November 2026", "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-09/Circular-7-2026.pdf")
+ITD_ACT = ("Income-tax Act, 2025 on the Income Tax Department’s site", "https://www.incometaxindia.gov.in/income-tax-act-2025")
+
+
+def _itax(ui):
+    E, fld, seg, sel, chk = ui.E, ui.fld, ui.seg, ui.sel, ui.chk
+    years = [("2026-27", "2026-27, filed in 2027"), ("2025-26", "2025-26, filed in 2026"),
+             ("2024-25", "2024-25"), ("2023-24", "2023-24")]
+    hra = ui.tool("hra-calculator", "HRA calculator")
+    form = (
+        ui.fs("You and the year",
+              sel("year", "Tax year", years, "1 April to 31 March", pick="2026-27")
+              + fld("age", "Your age on 31 March", "60 and 80 change the old regime", "35", p="age")
+              + seg("res", "Where you live for tax", [("res", "Resident"), ("nr", "Non-resident")], p="res"))
+        + ui.fs("Salary",
+                fld("salary", "Gross salary for the year", "Before allowances and deductions come off. Form 16 shows "
+                    "it (Form 130 from 2026-27). A pension counts here too.", "15,00,000", p="salary"))
+        + ui.opt("Allowances, professional tax and employer NPS",
+                 fld("hraex", "HRA exemption", f"The tax-free part of your HRA, old regime only. The {hra} works "
+                     "it out.")
+                 + fld("lta", "Leave travel allowance (LTA)", "The tax-free fare for trips in India, old regime only")
+                 + fld("oexempt", "Other tax-free allowances", "Children’s education, hostel and the like, old regime only")
+                 + fld("pt", "Professional tax", "Up to ₹2,500 a year, old regime only")
+                 + fld("enps", "Your employer’s NPS contribution", "80CCD(2), now section 124: allowed in both regimes. "
+                       "It should be part of your gross salary.")
+                 + fld("basic", "Basic pay plus DA for the year", "Caps employer NPS at 14% of it in the new regime and "
+                       "10% in the old (14% for government staff). Blank: no cap.", p="basic")
+                 + seg("emp", "Your employer", [("pvt", "Private or other"), ("govt", "Central or state government")]))
+        + ui.opt("Your home loan, and rent you receive",
+                 fld("home", "Home-loan interest on the home you live in", "Old regime only, up to ₹2 lakh. The new "
+                     "regime allows nothing for it.", p="home")
+                 + fld("lrent", "Rent you receive from a let-out home", "For the year")
+                 + fld("mtax", "Municipal tax you paid on it")
+                 + fld("lint", "Home-loan interest on the let-out home", "Comes off in full in both regimes. A loss cuts "
+                       "other income only in the old regime, by up to ₹2 lakh."))
+        + ui.opt("Interest, dividends and other income",
+                 fld("sav", "Savings account interest", "In the old regime 80TTA takes up to ₹10,000 off, or 80TTB "
+                     "up to ₹50,000 with deposit interest if you’re a resident aged 60 or more")
+                 + fld("fd", "Interest on FDs, RDs and bonds", "From banks, the post office and companies")
+                 + fld("div", "Dividends", "Taxed at your slab rate")
+                 + fld("fpen", "Family pension", "Paid to the family after an employee dies. A third comes off, up to "
+                       "₹25,000 in the new regime and ₹15,000 in the old.")
+                 + fld("oth", "Any other income", "Taxed at your slab rate: gifts over ₹50,000 from non-relatives, "
+                       "interest on a refund and the like"))
+        + ui.opt("Capital gains, crypto and winnings",
+                 fld("stcg111a", "Short-term gains on listed shares and equity funds", "Held 12 months or less: 20%")
+                 + fld("ltcg112a", "Long-term gains on listed shares and equity funds", "Held longer: ₹1.25 lakh a year "
+                       "is tax-free, then 12.5%")
+                 + fld("ltcg112", "Other long-term gains", "Property, gold, unlisted shares: 12.5% without indexation")
+                 + fld("ltcg112idx", "Long-term gains with indexation", "Land or buildings bought before 23 July 2024, "
+                       "if 20% on the indexed gain is less (residents only)")
+                 + fld("stcgslab", "Other short-term gains", "Debt funds, gold, property held 24 months or less: taxed "
+                       "at your slab rate")
+                 + fld("vda", "Crypto and other virtual digital assets", "30% on the gain, and no losses set off")
+                 + fld("lottery", "Lottery, game-show and online-game winnings", "30%, with no tax-free amount"),
+                 "Optional. Enter gains after this year’s losses.")
+        + ui.opt("Business or profession",
+                 fld("biz", "Profit from business or profession", "After expenses, or your presumptive profit: 6% or 8% "
+                     "of turnover under 44AD, half your receipts under 44ADA"))
+        + ui.opt("Deductions",
+                 fld("c80", "80C, now section 123", "EPF, PPF, ELSS, life cover, tuition fees, home-loan principal and "
+                     "more: up to ₹1.5 lakh")
+                 + fld("nps1b", "Your own NPS, 80CCD(1B)", "Up to ₹50,000 more")
+                 + fld("d80", "Health insurance for you and your family, 80D", "Up to ₹25,000, or ₹50,000 if you’re 60 "
+                       "or older")
+                 + fld("d80p", "Health insurance for your parents, 80D", "Up to ₹25,000, or ₹50,000 if a parent is 60 "
+                       "or older")
+                 + chk("parsen", "A parent is 60 or older")
+                 + fld("e80", "Education-loan interest, 80E", "No limit")
+                 + fld("g80", "Donations you can deduct, 80G", "The deductible part, after the 50% or 100% rule and "
+                       "its limits")
+                 + fld("odd", "Other old-regime deductions", "80DD, 80DDB, 80U, 80EEA, 80EEB, 80GG, 80GGC and the rest")
+                 + fld("dboth", "Deductions both regimes allow", "Agniveer Corpus Fund (80CCH) and new employees "
+                       "(80JJAA). Employer NPS goes under salary."),
+                 "Optional. All but the last are for the old regime only. 80TTA and 80TTB are worked out from your "
+                 "interest.")
+        + ui.opt("Tax you’ve already paid",
+                 fld("tds", "TDS", "On salary, from Form 16 (Form 130), and on interest, rent and the rest, from Form "
+                     "26AS or the AIS")
+                 + fld("tcs", "TCS", "Collected on money sent abroad, foreign tours, a car over ₹10 lakh and the like")
+                 + fld("adv", "Advance tax and self-assessment tax"))
+    )
+    rules = ui.table(
+        ["", "New regime", "Old regime"],
+        [["Standard deduction on salary or pension", "₹75,000", "₹50,000"],
+         ["Employer’s NPS, 80CCD(2), now 124", "Up to 14% of basic and DA", "Up to 10% (14% for government staff)"],
+         ["HRA, LTA and other allowances", "Taxed", "Tax-free within their limits"],
+         ["Professional tax", "Taxed", "Up to ₹2,500 comes off"],
+         ["Interest on the home you live in, 24(b), now 22", "Nothing", "Up to ₹2 lakh"],
+         ["A let-out home: 30% and all the interest", "Yes, but a loss can’t cut other income",
+          "Yes, and a loss cuts other income by up to ₹2 lakh"],
+         ["80C, 80CCD(1B), 80D, 80E, 80G, 80TTA, 80TTB", "No", "Yes, within their limits"],
+         ["Family pension", "A third off, up to ₹25,000", "A third off, up to ₹15,000"],
+         ["Rebate, 87A, now 156 (residents)", "Nil tax up to ₹12 lakh of taxable income", "Nil tax up to ₹5 lakh"],
+         ["Tax-free slab", "₹4 lakh at any age", "₹2.5 lakh; ₹3 lakh at 60, ₹5 lakh at 80 (residents)"],
+         ["Highest surcharge", "25%", "37%, above ₹5 crore"]])
+    example = ui.steps([
+        ("Her income", "Priya, 34, earns a gross salary of ₹18 lakh, with ₹1,20,000 of HRA exemption and ₹2,500 of "
+                       "professional tax. She has ₹40,000 of FD interest, pays ₹2 lakh of interest on the flat she "
+                       "lives in, and claims ₹1.5 lakh under 80C and ₹25,000 under 80D. Her employer cut ₹1,40,000 TDS."),
+        ("New regime", "₹18,00,000 − ₹75,000 standard deduction + ₹40,000 interest = ₹17,65,000. Tax: ₹20,000 + "
+                       "₹40,000 + ₹60,000 on the slabs to ₹16 lakh, and 20% of ₹1,65,000 = ₹33,000, so ₹1,53,000. "
+                       "With 4% cess: <b>₹1,59,120</b>."),
+        ("Old regime", "₹18,00,000 − ₹1,20,000 HRA − ₹2,500 professional tax − ₹50,000 = ₹16,27,500. Less ₹2 lakh "
+                       "home-loan interest, plus ₹40,000 interest, less ₹1,75,000 of deductions = ₹12,92,500. Tax: "
+                       "₹12,500 + ₹1,00,000 + 30% of ₹2,92,500 = ₹2,00,250. With cess: <b>₹2,08,260</b>."),
+        ("Why the new regime wins", "Her old-regime deductions and exemptions come to ₹4,97,500. At her income the "
+                                    "old regime would win only once they passed ₹6,55,000: ₹1,57,500 more."),
+        ("What’s left to pay", "₹1,59,120 − ₹1,40,000 TDS = ₹19,120, paid as self-assessment tax before she files."),
+    ])
+    return dict(
+        slug="income-tax-calculator",
+        group="tax",
+        order=5,
+        name="Income tax calculator",
+        blurb="Your tax in both regimes from every kind of income, which regime wins and why, and what’s left to pay.",
+        keywords=["income tax", "tax calculator", "old regime", "new regime", "salary", "capital gains", "refund",
+                  "tax payable", "80c", "hra", "house property", "2026-27", "itr"],
+        h1="Income tax calculator",
+        lede="Add your salary and any other income, and see your tax for the year in the new and old regimes side by "
+             "side: which one costs less, why, and what you still owe after TDS. Covers 2023-24 to 2026-27.",
+        form=form,
+        scripts=["t/itax-lib.js"],
+        script="t/itax-income.js",
+        example={"salary": "1800000", "hraex": "120000", "pt": "2500", "home": "200000", "fd": "40000",
+                 "c80": "150000", "d80": "25000", "tds": "140000"},
+        layout="stack",
+        assume="For an individual, with figures for the whole year. Gains are after this year’s losses. Interest "
+               "for paying late, losses brought forward and agricultural income are left out.",
+        related=["choose-the-cheaper-regime", "standard-deduction", "rebate-87a-new-regime", "hra-exemption",
+                 "section-80c", "employer-nps-contribution", "home-loan-interest-24b",
+                 "house-property-loss-against-salary", "savings-interest-80tta", "ltcg-exemption-on-shares",
+                 "file-on-time-to-keep-old-regime", "check-ais-and-form-26as"],
+        sections=[
+            ("How it works", ui.steps([
+                ("Add up your income, head by head", "Salary, house property, interest and other sources, capital "
+                 "gains, and business or profession. Each has its own rules for what comes off."),
+                ("Take off what each regime allows", "The new regime allows the ₹75,000 standard deduction and your "
+                 "employer’s NPS contribution. The old regime allows ₹50,000, plus HRA, 80C, 80D, home-loan interest "
+                 "and the rest."),
+                ("Work out the tax", "Slab rates on ordinary income, special rates on gains, crypto and winnings, "
+                 "then the rebate, any surcharge, and 4% cess."),
+                ("Compare and choose", "The new regime is the default. With no business income you can pick the old "
+                 "one each year, in a return filed by the due date."),
+                ("Take off what you’ve paid", "TDS, TCS and advance tax. What’s left is due before you file; if "
+                 "you’ve paid more, the rest comes back as a refund."),
+            ])),
+            ("A worked example", example),
+            ("What each regime allows", f"<p>Section numbers are from the Income-tax Act, 1961, with the new numbers "
+             f"in the Income-tax Act, 2025 where they help.</p>{rules}"),
+            ("Common mistakes", ui.bullets([
+                "<b>Using take-home pay.</b> Start from gross salary: the figure before TDS, PF and allowances come "
+                "off.",
+                "<b>Leaving out interest.</b> Savings and FD interest is taxed every year, whether or not the bank "
+                "cut TDS. Check the AIS.",
+                "<b>Claiming 80TTA on FD interest.</b> 80TTA is for savings accounts only. At 60, residents get "
+                "80TTB, which covers deposits too.",
+                "<b>Counting your employer’s PF in 80C.</b> Only your own contribution counts.",
+                "<b>Expecting HRA or 80C in the new regime.</b> They count only in the old one.",
+                "<b>Thinking ₹12 lakh is always tax-free.</b> The rebate doesn’t cover gains taxed at special rates, "
+                "and non-residents don’t get it.",
+                "<b>Filing late.</b> With no business income, a late return is taxed in the new regime, so the old "
+                "regime’s deductions are lost.",
+            ])),
+            ("Questions", ui.faq([
+                ("Which regime should I choose?", "The one with less tax: the calculator shows both and says why one "
+                 "wins. With salary and no business income you can choose afresh each year in your return, whatever "
+                 "you told your employer."),
+                ("How much do I need to claim for the old regime to win?", "It depends on your income. The calculator "
+                 "works out the point at which the two cost the same, for your numbers, and how far you are from it."),
+                ("Why isn’t my tax nil when my taxable income is under ₹12 lakh?", "The rebate covers tax at slab "
+                 "rates only, not tax on capital gains at special rates, crypto or winnings, and only for residents."),
+                ("Do I need to pay advance tax?", "If the tax left after TDS and TCS is ₹10,000 or more, yes, in "
+                 f"instalments through the year. The {ui.tool('advance-tax-calculator', 'advance tax calculator')} "
+                 "works out what’s due when."),
+                ("What does this calculator leave out?", "Losses brought forward from earlier years, agricultural "
+                 "income, income of your spouse or child added to yours, relief for salary arrears and foreign tax "
+                 f"credit, and interest for paying late (see the {ui.tool('interest-234-calculator', 'interest calculator')})."),
+                ("When should I see a chartered accountant?", "If you run a business or profession with books, have "
+                 "foreign income or assets, large capital gains or losses, are a non-resident using a tax treaty, or "
+                 "have a notice from the department."),
+            ])),
+            ("Related calculators", ui.bullets([
+                ui.tool("old-vs-new", "Old vs new regime calculator") + ": salary only, with the break-even table",
+                ui.tool("income-tax-slab-calculator", "Income tax slab calculator") + ": your tax slab by slab",
+                ui.tool("salary-simulator", "Salary tax-saving simulator") + ": the most you can save on a salary",
+                ui.tool("advance-tax-calculator", "Advance tax calculator") + ": what to pay by each due date",
+                ui.tool("refund-estimator", "Refund estimator") + " and " + ui.tool("which-itr-form", "which ITR form"),
+                ui.tool("share-capital-gains-calculator", "Share capital gains calculator") + " and "
+                + ui.tool("home-loan-tax-calculator", "home loan tax calculator"),
+            ])),
+        ],
+        sources=[EFILE_FAQ, NEW_ACT, ITD_ACT],
+        verified=VERIFIED,
+    )
+
+
+def tools(ui):
+    return [_itax(ui)]

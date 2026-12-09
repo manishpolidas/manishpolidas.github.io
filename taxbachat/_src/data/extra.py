@@ -29,6 +29,11 @@ B = [
             "The interest is the lender's taxable income, so it saves the family most when the lender pays a lower rate than you.",
             "On a home you let out, the interest comes off the rent in either regime.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, section 22 (Income Tax Department, PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+            ("Deductions for salaried individuals (e-filing portal)", "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="sell-within-10-percent-of-circle-rate",
@@ -43,7 +48,7 @@ B = [
         steps=[
             ("Find the stamp duty value", "Your state's stamp duty or registration website, or the sub-registrar's office, gives the value of the property on the date of the deal."),
             ("Check the 110% test", "If the stamp duty value is no more than 110% of your price, your actual price is used. On a stamp duty value of ₹1 crore, any price of about ₹90.91 lakh or more is safe."),
-            ("Use the agreement date if you were paid early", "If part of the price came by cheque or bank transfer on or before the date of the sale agreement, the stamp duty value on that date can be used instead of the one at registration."),
+            ("Use the agreement date if you were paid early", "If part of the price came by account-payee cheque, bank transfer or another banking mode on or before the date of the sale agreement, the stamp duty value on that date can be used instead of the one at registration."),
             ("Dispute a value that is too high", "If the stamp duty value is above the market value, you can ask the tax officer to refer it to a Valuation Officer. If that officer's figure is higher, the stamp duty value still applies."),
         ],
         need=[
@@ -55,6 +60,10 @@ B = [
             "For the buyer, the gap is ignored up to the higher of ₹50,000 and 10% of the price; beyond that the whole gap is taxed as the buyer's income.",
             "Builders and dealers selling property from stock get the same 110% margin.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, sections 53, 78 and 92(2)(m) (Income Tax Department, PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="property-bought-before-2001",
@@ -79,8 +88,12 @@ B = [
         ],
         watch=[
             "Work done before 1 April 2001 can't be added again; it is already part of the 2001 value.",
-            "Residents can also compare 20% with indexation, which counts from 2001-02, with 12.5% without it, and pay the lower.",
+            "For land and buildings, resident individuals and HUFs can also compare 20% with indexation, which counts from 2001-02, with 12.5% without it, and pay the lower.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, sections 90(9), 90(10) and 197(3) (Income Tax Department, PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="tax-free-bonds",
@@ -91,7 +104,7 @@ B = [
         topic="invest", kind="Exemption", by="Y", regime="both",
         upto=0, basis="", rate=0.312,
         dl="", who=["inv", "senior", "highearner"],
-        old="10(15)(iv)(h)", new="Sch. II", src="itd",
+        old="10(15)(iv)(h)", new="11, Sch. II", src="itd",
         steps=[
             ("See what is on offer", "Look for tax-free bonds in your broker's bond section or the NSE and BSE debt segments. Some run into the 2030s."),
             ("Compare yields, not coupons", "On the exchange you pay the market price, so your return is the yield to maturity, not the rate printed on the bond."),
@@ -104,6 +117,10 @@ B = [
             "Trading is thin, so buying or selling quickly can mean a poor price.",
             "These are not 54EC capital gains bonds, whose interest is taxed.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, section 11 and Schedule II, item 17 (Income Tax Department, PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="long-term-holding-periods",
@@ -127,6 +144,10 @@ B = [
             "Debt funds with more than 65% in debt bought from April 2023, and unlisted bonds, are taxed at slab rates however long you hold them.",
             "A switch from one fund to another is a sale: it can create a taxable gain and restarts the clock.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, sections 2(101), 196, 197 and 198 (Income Tax Department, PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="lower-tds-certificate",
@@ -138,7 +159,7 @@ B = [
         upto=0, basis="", rate=None,
         dl="", who=["biz"],
         old="197", new="395", src="itd",
-        newflag=True, changed="Form 128 replaced Form 13 from 1 April 2026, and applications can now be processed by an automated system as well as by an officer.",
+        newflag=True, changed="Form 128 replaced Form 13 from 1 April 2026, and the Finance Act, 2026 added a simpler online route for small taxpayers: the certificate is issued when conditions set in the rules are met.",
         steps=[
             ("Estimate the year's income and tax", "Work out your fees, expenses and deductions for the tax year and the tax due on them, with a CA if you need one."),
             ("Apply on TRACES in Form 128", "Form 128 replaced Form 13 from April 2026. List each client with their TAN and the amount you expect from them, along with your past returns and projected income."),
@@ -155,6 +176,11 @@ B = [
             "Clients not named in the certificate still deduct the full rate; add new clients with a fresh application.",
             "Approval takes time, so a late application helps for only part of the year.",
         ],
+        refs=[
+            ("Form 128 FAQs (Income Tax Department, PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/form-128-faqs"),
+            ("Income-tax Act, 2025, section 395 (Income Tax Department, PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+        ],
+        checked="2026-12-09",
     ),
     dict(
         slug="minor-child-with-disability",
@@ -165,7 +191,7 @@ B = [
         topic="family", kind="Structure", by="Y", regime="both",
         upto=0, basis="", rate=None,
         dl="", who=["disability", "parent"],
-        old="64(1A)", new="99", src="itd",
+        old="64(1A)", new="99(1)(c)", src="itd",
         steps=[
             ("Get the disability certificate", "From a medical authority, of the kind used for the 80U deduction, usually showing a disability of 40% or more."),
             ("Put savings in the child's name", "Money you give your child is a gift from a relative, so it isn't taxed. Deposits, bonds or funds in the child's name then earn for the child."),
@@ -177,6 +203,10 @@ B = [
             "Income from the child's own work, skill or talent is never added to a parent's; this rule matters for investment income.",
             "From 18, a child's income is their own in any case.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, section 99(1)(c) (Income Tax Department, PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="uniform-allowance",
@@ -200,17 +230,21 @@ B = [
             "Only what you actually spend is exempt; any unspent part is salary.",
             "It is for a uniform worn on duty, not everyday clothes for work.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, Schedule III, item 12 (Income Tax Department, PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="employer-pf-contribution",
         name="Your employer's EPF contribution",
         short="Employer EPF",
         line="What your employer pays into your EPF, usually 12% of basic pay and DA, isn't taxed as salary in either regime, as long as its EPF, NPS and superannuation payments for you stay within ₹7.5 lakh a year in total.",
-        lede="The employer's share is pay that isn't taxed when it goes in, earns tax-free interest, and comes out tax-free after five years of service. The one limit is a ₹7.5 lakh yearly ceiling on all the retirement money your employer puts in for you.",
+        lede="The employer's share is pay that isn't taxed when it goes in, earns tax-free interest, and comes out tax-free after five years of service. The main limit is a ₹7.5 lakh yearly ceiling on all the retirement money your employer puts in for you.",
         topic="retire", kind="Exemption", by="E", regime="both",
         upto=234000, basis="on ₹7,50,000, the yearly cap on employer EPF, NPS and superannuation money", rate=0.312,
         dl="", who=["salaried", "govt", "highearner"],
-        old="17(2)(vii), 17(2)(viia)", new="17", src="itd",
+        old="17(2)(vii), 17(2)(viia)", new="17(1)(h), 17(1)(i)", src="itd",
         steps=[
             ("Find the employer's share", "Your CTC letter or EPF passbook shows it. Many employers pay on a capped wage rather than your full basic pay."),
             ("Add up all employer retirement money", "EPF, employer NPS and any superannuation fund count together toward the ₹7.5 lakh limit."),
@@ -222,6 +256,10 @@ B = [
             "Large employer NPS contributions are what usually push people over ₹7.5 lakh.",
             "Taking the money out before five years of service usually makes the employer's share taxable.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, section 17(1)(h) and (i) (Income Tax Department, PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="restructure-your-ctc",
@@ -248,6 +286,11 @@ B = [
             "Don't cut basic pay to make room: that lowers your EPF, gratuity and the employer NPS limit.",
             "Employer EPF, NPS and superannuation above ₹7.5 lakh a year in total are taxed.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, sections 17 and 124 and Schedule III (Income Tax Department, PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+            ("Deductions for salaried individuals (e-filing portal)", "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="rectification-request",
@@ -271,20 +314,26 @@ B = [
             "If your return hasn't been processed yet, file a revised return instead.",
             "An unpaid demand can be set off against a later refund, so act on a wrong one quickly.",
         ],
+        refs=[
+            ("Raise a rectification request: user manual (e-filing portal)", "https://www.incometax.gov.in/iec/foportal/help/how-to-perform-rectification"),
+            ("Rectification FAQs (e-filing portal)", "https://www.incometax.gov.in/iec/foportal/help/perform-rectification-faq"),
+            ("Income-tax Act, 2025, section 287 (Income Tax Department, PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="reply-to-a-mismatch-notice",
         name="Reply within 30 days when the department proposes an adjustment",
         short="Reply to a mismatch notice",
-        line="If the department writes that it plans to adjust your return, say for income in Form 26AS that you left out or a claim above its limit, you have 30 days to reply online. A good reply can stop the extra tax before it is charged.",
+        line="If the department writes that it plans to adjust your return, say for a claim above its limit or a figure that doesn't match your Form 130 or Form 26AS, you have 30 days to reply online. A good reply can stop the extra tax before it is charged.",
         lede="Before processing your return with an adjustment, the Centralised Processing Centre must tell you what it plans to change and why. If you don't respond within 30 days, the change is made and any extra tax and interest becomes a demand. Reply in time, agreeing or explaining, and a wrong adjustment can be dropped.",
         topic="basics", kind="No penalty", by="Y", regime="both",
         upto=0, basis="", rate=None,
         dl="", who=["salaried", "biz", "inv", "senior"],
-        old="143(1)(a)", new="270", src="efile",
+        old="143(1)(a)", new="270(1)(a), 270(2)", src="efile",
         steps=[
             ("Open the notice on the portal", "Log in to the e-filing portal and go to Pending Actions, then e-Proceedings, to see each proposed change."),
-            ("Check each item against your records", "It is often income shown in Form 26AS, or a deduction above its limit. Compare with AIS too, and work out whether the department or your return is right."),
+            ("Check each item against your records", "It is often a deduction above its limit, or a figure that differs from your Form 130 or Form 26AS. Compare with AIS too, and work out whether the department or your return is right."),
             ("Agree or disagree, with reasons", "For each item, accept it or disagree and explain, attaching proof such as a corrected TDS entry, a certificate or a bank statement."),
             ("Submit within 30 days", "The 30 days run from the date the notice was issued. You can't change a response once it is submitted."),
         ],
@@ -294,6 +343,12 @@ B = [
             "If the mistake was yours, agreeing is quicker than a dispute.",
             "If a wrong adjustment is made anyway, ask for rectification or appeal.",
         ],
+        refs=[
+            ("e-Proceedings user manual (e-filing portal)", "https://www.incometax.gov.in/iec/foportal/help/respond-to-e-proceedings"),
+            ("e-Proceedings FAQs (e-filing portal)", "https://www.incometax.gov.in/iec/foportal/help/respond-to-e-proceedings-faq"),
+            ("Income-tax Act, 2025, section 270 (Income Tax Department, PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="pay-self-assessment-tax-before-filing",
@@ -317,5 +372,10 @@ B = [
             "Paying in full by the due date means no late-filing interest even if the return is late, though the late fee still applies.",
             "Filing without paying leaves you in default, and the interest keeps running.",
         ],
+        refs=[
+            ("e-Pay Tax (e-filing portal)", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/e-pay-tax"),
+            ("Income-tax Act, 2025, sections 266, 423, 424 and 425 (Income Tax Department, PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+        ],
+        checked="2026-12-08",
     ),
 ]

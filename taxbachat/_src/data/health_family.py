@@ -7,13 +7,13 @@ B = [
         slug="health-insurance-80d",
         name="Health insurance for you and your family",
         short="Health insurance (80D)",
-        line="Premiums for health insurance on you, your spouse and your children come off income: up to ₹25,000 a year, or ₹50,000 if you are 60 or older.",
+        line="Premiums for health insurance on you, your spouse and your children come off income: up to ₹25,000 a year, or ₹50,000 if you or your spouse is 60 or older.",
         topic="health", kind="Deduction", by="Y", regime="old",
-        upto=15600, basis="on ₹50,000 if you are 60 or older (₹25,000 below 60)", rate=0.312,
+        upto=15600, basis="on ₹50,000 if you or your spouse is 60 or older (₹25,000 below 60)", rate=0.312,
         dl="mar31", who=["salaried", "govt", "biz", "parent", "senior"],
         old="80D", new="126", src="efile",
         steps=[
-            ("Buy or renew a policy you pay for", "Any insurer's health policy covering you, your spouse or dependent children. A top-up or super top-up you pay for counts; group cover your employer pays for does not."),
+            ("Buy or renew a policy you pay for", "Any insurer's health policy covering you, your spouse or dependent children. A top-up or super top-up you pay for counts, and so does what you pay into the CGHS; group cover your employer pays for does not."),
             ("Pay by any mode but cash", "Card, UPI, net banking or cheque. A premium paid in cash gets nothing."),
             ("Spread a multi-year premium", "If you pay two or three years' premium at once, the deduction is split equally across those years."),
             ("Declare it or claim it", "Show the premium certificate to HR so less TDS is cut, or claim it in your old-regime return."),
@@ -23,7 +23,13 @@ B = [
             "Old regime only.",
             "The limit is for you, your spouse and children together, not per person.",
             "Parents have a separate limit of their own; parents-in-law don't count.",
+            "The ₹50,000 limit is for a senior citizen: 60 or older at any time in the year and resident in India.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, section 126 (Income Tax Department, PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+            ("Deductions for salaried individuals (e-filing portal)", "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="parents-health-insurance-80d",
@@ -36,8 +42,8 @@ B = [
         old="80D", new="126", src="efile",
         steps=[
             ("Pay the premium from your own account", "The deduction goes to whoever pays, so pay it yourself even though the policy is in your parents' names."),
-            ("Check their ages", "If either parent is 60 or older at any point in the year, the limit is ₹50,000; otherwise ₹25,000."),
-            ("No policy? Count their medical bills", "If your senior parents have no health insurance at all, what you pay for their treatment counts instead, up to the same ₹50,000."),
+            ("Check their ages", "If either parent is 60 or older at any point in the year and resident in India, the limit is ₹50,000; otherwise ₹25,000."),
+            ("No policy? Count their medical bills", "If your senior parents have no health insurance at all, what you pay for their treatment counts instead, up to the same ₹50,000, if you pay by bank, card or UPI."),
             ("Claim it with your own 80D", "Declare it to HR or claim it in your old-regime return."),
         ],
         need=["Premium receipt in your parents' names, paid from your account", "Your parents' dates of birth"],
@@ -46,6 +52,11 @@ B = [
             "If you and a sibling share the premium, each claims only what each paid.",
             "Old regime only.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, section 126 (Income Tax Department, PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+            ("Deductions for salaried individuals (e-filing portal)", "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="preventive-health-check-up",
@@ -66,12 +77,17 @@ B = [
             "₹5,000 is the total for the whole family, parents included, not per person.",
             "Old regime only.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, section 126(3) and (9) (Income Tax Department, PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+            ("Deductions for salaried individuals (e-filing portal)", "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="medical-bills-of-an-uninsured-senior",
         name="Medical bills of a senior with no health insurance",
         short="Uninsured senior's medical bills",
-        line="If you or your parents are 60 or older and have no health insurance, medical bills up to ₹50,000 a year count under 80D in place of premiums.",
+        line="If you, your spouse or your parents are 60 or older and have no health insurance, medical bills up to ₹50,000 a year count under 80D in place of premiums.",
         topic="health", kind="Deduction", by="Y", regime="old",
         upto=15600, basis="on ₹50,000 of medical bills", rate=0.312,
         dl="mar31", who=["senior", "parents"],
@@ -86,6 +102,11 @@ B = [
             "For one person it is premiums or bills, not both.",
             "Old regime only.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, section 126(2), (4) and (7) (Income Tax Department, PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+            ("Senior and super senior citizens (e-filing portal)", "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-2"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="specified-diseases-80ddb",
@@ -106,8 +127,13 @@ B = [
         watch=[
             "Insurance payouts are deducted from what you can claim.",
             "Only the listed diseases count; ordinary hospital bills go under 80D for seniors or not at all.",
-            "Old regime only.",
+            "Old regime only, and only if you are resident in India.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, section 128 (Income Tax Department, PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+            ("Deductions for salaried individuals (e-filing portal)", "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="disabled-dependant-80dd",
@@ -127,14 +153,19 @@ B = [
         watch=[
             "You can't claim it if the dependant claims 80U for their own disability.",
             "Renew the certificate when it expires to keep claiming.",
-            "Old regime only.",
+            "Old regime only, and only if you are resident in India.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, section 127 (Income Tax Department, PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+            ("Deductions for salaried individuals (e-filing portal)", "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="own-disability-80u",
         name="Your own disability",
         short="Your disability (80U)",
-        line="If you have a disability certified at 40% or more, ₹75,000 comes off your income every year, or ₹1.25 lakh at 80% or more, with no bills needed.",
+        line="If you are resident in India and have a disability certified at 40% or more, ₹75,000 comes off your income every year, or ₹1.25 lakh at 80% or more, with no bills needed.",
         topic="health", kind="Deduction", by="Y", regime="old",
         upto=39000, basis="on ₹1.25 lakh, for severe disability (80% or more)", rate=0.312,
         dl="", who=["disability"],
@@ -149,6 +180,11 @@ B = [
             "When the certificate expires you can claim for that year; get a fresh one to go on claiming.",
             "Old regime only.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, section 154 (Income Tax Department, PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+            ("Deductions for salaried individuals (e-filing portal)", "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="employer-group-health-insurance",
@@ -158,7 +194,7 @@ B = [
         topic="health", kind="Exemption", by="E", regime="both",
         upto=0, basis="",
         dl="", who=["salaried", "govt"],
-        old="17(2)", new="", src="efile",
+        old="17(2)", new="17(2)(c), 17(2)(d)", src="efile",
         steps=[
             ("See who the group policy covers", "Many employers include your spouse and children, and some add parents for a share of the premium."),
             ("Top up if the cover is thin", "A personal or top-up policy you pay for yourself gets 80D in the old regime."),
@@ -168,6 +204,10 @@ B = [
         watch=[
             "If part of the premium is cut from your salary, say for parents' cover, that part is paid by you and can count under 80D in the old regime.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, section 17(2)(c) and (d) (Income Tax Department, PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+        ],
+        checked="2026-12-08",
     ),
 
     # ---------------------------------------------------------------- Kids and family
@@ -179,7 +219,7 @@ B = [
         topic="family", kind="Exemption", by="Y", regime="old",
         upto=468, basis="on ₹1,500, per child", rate=0.312,
         dl="", who=["parent"],
-        old="10(32)", new="", src="efile",
+        old="10(32)", new="11, Sch. III", src="efile",
         steps=[
             ("Add up each child's income", "Interest on deposits and savings, dividends and gains on investments in the child's name."),
             ("Put it on the higher earner's return", "It is clubbed with the parent whose own income is higher; after a divorce, with the parent who maintains the child."),
@@ -191,6 +231,10 @@ B = [
             "PPF and Sukanya Samriddhi interest is tax-free anyway.",
             "Old regime only.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, section 99(1)(c) and Schedule III, item 17 (Income Tax Department, PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="gifts-to-adult-children",
@@ -200,7 +244,7 @@ B = [
         topic="family", kind="Structure", by="Y", regime="both",
         upto=0, basis="",
         dl="", who=["parent", "highearner", "inv"],
-        old="56(2)(x), 64", new="", src="efile",
+        old="56(2)(x), 64", new="92(2)(m), 99", src="efile",
         steps=[
             ("Gift it, don't lend it", "Transfer the money from your account to theirs with a short gift letter; a gift from a parent is tax-free for the child."),
             ("Let them invest in their own name", "Fixed deposits, mutual funds or shares under their PAN, in their own bank and demat accounts."),
@@ -212,6 +256,10 @@ B = [
             "Money given to your son's wife is clubbed back with you.",
             "The ₹12 lakh zero-tax line doesn't cover capital gains taxed at special rates.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, sections 92(2)(m), 92(3) and 99 (Income Tax Department, PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="gifts-from-relatives",
@@ -221,9 +269,9 @@ B = [
         topic="family", kind="Exemption", by="Y", regime="both",
         upto=0, basis="",
         dl="", who=["salaried", "biz", "parent", "nri", "student"],
-        old="56(2)(x)", new="", src="efile",
+        old="56(2)(x)", new="92(2)(m), 92(3)", src="efile",
         steps=[
-            ("Check who counts as a relative", "Your spouse, parents, grandparents, children and grandchildren, brothers and sisters, your parents' brothers and sisters, your spouse's family on the same lines, and the spouses of all of these."),
+            ("Check who counts as a relative", "Your spouse, parents, grandparents, children and grandchildren, brothers and sisters, your parents' brothers and sisters, your spouse's parents, grandparents, children, grandchildren, brothers and sisters, and the husbands and wives of all of these."),
             ("Keep a record of large gifts", "A gift letter and a bank transfer show where the money came from if the department asks."),
             ("Show it as exempt income", "Report large gifts in the exempt income part of your return so your bank records match."),
         ],
@@ -233,6 +281,10 @@ B = [
             "Taking ₹2 lakh or more in cash from one person in a day draws a penalty equal to the cash, even as a gift.",
             "What the gift earns afterwards is taxed as normal income.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, section 92(2)(m), (3) and (5)(g) (Income Tax Department, PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="avoid-clubbing-with-your-spouse",
@@ -242,7 +294,7 @@ B = [
         topic="family", kind="Structure", by="Y", regime="both",
         upto=0, basis="",
         dl="", who=["highearner", "inv", "salaried"],
-        old="64(1)(iv)", new="", src="efile",
+        old="64(1)(iv)", new="99(1)(a)(ii)", src="efile",
         steps=[
             ("Lend, don't gift", "Sign a simple loan agreement, charge a fair rate of interest and have the interest actually paid; you pay tax on the interest and your spouse on the rest."),
             ("Use your spouse's own money", "Savings from their own salary or business are theirs and are never clubbed."),
@@ -253,6 +305,10 @@ B = [
             "Keep the loan real: written terms, interest actually paid, repayments on record.",
             "Gifts made before you married aren't clubbed; gifts made after are.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, section 99(1)(a)(ii) (Income Tax Department, PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="huf-as-a-separate-taxpayer",
@@ -262,7 +318,7 @@ B = [
         topic="family", kind="Structure", by="C", regime="both",
         upto=0, basis="",
         dl="", who=["highearner", "inv", "parent"],
-        old="2(31)", new="", src="efile",
+        old="2(31)", new="2(77)", src="efile",
         steps=[
             ("Form the HUF", "A Hindu, Jain, Sikh or Buddhist family has one from marriage; an HUF deed names the karta and the members."),
             ("Get its PAN and bank account", "In the HUF's name, run by the karta."),
@@ -275,6 +331,11 @@ B = [
             "Income from your own property put into the HUF is still taxed as yours, and your salary can't go through it.",
             "An HUF ends only by partition among the members, which has rules of its own.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, sections 2(77) and 99(3) (Income Tax Department, PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+            ("Hindu Undivided Family (e-filing portal)", "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="education-loan-interest-80e",
@@ -296,6 +357,11 @@ B = [
             "The person who took the loan claims it, so a parent who borrowed for a child claims, not the child.",
             "Old regime only.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, section 129 (Income Tax Department, PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+            ("Deductions for salaried individuals (e-filing portal)", "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="pay-rent-to-your-parents",
@@ -305,11 +371,11 @@ B = [
         topic="family", kind="Structure", by="Y", regime="old",
         upto=0, basis="",
         dl="itr", who=["salaried", "tenant", "parents"],
-        old="10(13A)", new="", src="efile",
+        old="10(13A)", new="11, Sch. III", src="efile",
         steps=[
             ("Sign a rent agreement", "Between you and the parent who owns the home, at a rent close to what the market pays."),
             ("Pay by bank every month", "From your account to theirs; cash is hard to prove."),
-            ("Give HR the details", "The parent's PAN if rent is over ₹1 lakh a year."),
+            ("Give HR the details", "In Form 124, the old Form 12BB, with your parent's PAN if the rent is over ₹1 lakh a year."),
             ("Your parent reports the rent", "As house property income after a 30% deduction; with little other income they may owe nothing."),
         ],
         need=["Rent agreement", "Bank records of the rent", "Your parent's PAN"],
@@ -318,6 +384,11 @@ B = [
             "Rent to your spouse is usually disallowed, since you share the home.",
             "Old regime only.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, Schedule III, item 11 (Income Tax Department, PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+            ("Form 124 FAQs (Income Tax Department, PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/form-124-faqs"),
+        ],
+        checked="2026-12-08",
     ),
     dict(
         slug="invest-in-your-parents-names",
@@ -327,7 +398,7 @@ B = [
         topic="family", kind="Structure", by="Y", regime="both",
         upto=0, basis="",
         dl="", who=["parents", "highearner", "inv"],
-        old="56(2)(x), 80TTB", new="", src="efile",
+        old="56(2)(x), 80TTB", new="92(2)(m), 153", src="efile",
         steps=[
             ("Gift the money", "Transfer it from your account to theirs with a gift letter; gifts to parents are tax-free and aren't clubbed back."),
             ("Invest it in their names", "Fixed deposits, the Senior Citizens Savings Scheme or other deposits, under their PAN."),
@@ -339,5 +410,11 @@ B = [
             "The money is legally theirs and passes by their will or by law, not back to you automatically.",
             "There is no 80TTB in the new regime, though the ₹4 lakh nil slab still applies.",
         ],
+        refs=[
+            ("Income-tax Act, 2025, sections 92(3) and 153 (Income Tax Department, PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+            ("Form 121 FAQs (Income Tax Department, PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/form-121-faqs"),
+            ("Senior and super senior citizens (e-filing portal)", "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-2"),
+        ],
+        checked="2026-12-08",
     ),
 ]

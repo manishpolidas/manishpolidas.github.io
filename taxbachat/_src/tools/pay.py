@@ -346,4 +346,94 @@ def tools(ui):
         verified=VERIFIED,
     )
 
-    return [inhand, bonus]
+    # ================================================================== 3. Salary hike
+    hike_form = (
+        fs("Your pay and the hike",
+           fld("ctc", "Current yearly CTC", "The total your employer spends on you in a year", "12,00,000", p="salary")
+           + seg("mode", "The hike is given as", [("pct", "A percentage"), ("ctc", "A new CTC")])
+           + fld("pct", "Hike, in per cent", "For example 10 for 10%. A minus sign is not needed for a cut: use the new CTC", "10", dec=True)
+           + fld("newCtc", "New yearly CTC", "Used when you choose ‘A new CTC’", "13,20,000"))
+        + fs("How your CTC is split",
+             fld("basicPct", "Basic pay as a share of CTC", "A percentage. Blank means 50%", "50", dec=True)
+             + seg("pf", "Your PF is worked on", [("full", "Full basic pay"), ("cap", "Wage ceiling only")],
+                   "The ceiling is ₹25,000 a month since 17 September 2026"))
+        + fs("Where you live", where_fields() + seg("regime", "Regime used for the headline",
+                                                     [("new", "New"), ("old", "Old")], "Both are shown below", p="regime"))
+        + opt("More detail",
+              fld("hraPct", "HRA as a share of basic pay", "Blank means 50% in the big 8 cities and 40% elsewhere", "auto", dec=True)
+              + fld("ptx", "Professional tax a year, from your payslip", "Overrides the table", "0")
+              + chk("woman", "I am a woman", "Maharashtra charges women nothing up to ₹25,000 a month")
+              + fld("other80c", "Other 80C savings a year", "Your own PF already counts. Old regime only")
+              + fld("dedOther", "Other old-regime deductions a year", "80D, home-loan interest, NPS 80CCD(1B)"),
+              "Optional")
+    )
+    hike = dict(
+        slug="salary-hike-calculator", group="salary", order=16,
+        name="Salary hike calculator",
+        blurb="What a raise really adds to your monthly take-home after PF, professional tax and income tax, and whether it crosses the ₹12 lakh line.",
+        keywords=["hike", "raise", "increment", "appraisal", "salary increase", "pay rise", "ctc hike", "revised ctc", "new ctc"],
+        h1="Salary hike calculator",
+        lede="Type your CTC and the hike, as a percentage or a new CTC. You will see how much more reaches your bank account each month, "
+             "the tax on the extra pay, and whether the hike takes you over the ₹12 lakh line where the rebate fades out.",
+        form=hike_form, script="t/pay-hike.js", scripts=("t/pay-core.js",),
+        example={"ctc": "1300000", "mode": "ctc", "newCtc": "1400000", "state": "DL", "regime": "new"},
+        data=data,
+        who=["salaried"],
+        related=["marginal-relief-12-lakh", "rebate-87a-new-regime", "choose-the-cheaper-regime", "employer-pf-contribution", "standard-deduction",
+                 "restructure-your-ctc"],
+        out_title="What your hike adds, 2026-27",
+        empty="Enter your CTC and the hike to see what you keep.",
+        assume="Basic pay stays the same share of CTC, the hike is all fixed pay, and PF, gratuity and professional tax are worked the same "
+               "way before and after. Tax is for a resident with no other income, spread evenly over twelve months. In the old regime it "
+               "includes the HRA exemption from the rent you enter.",
+        sections=[
+            ("How it works", steps([
+                ("Work out your pay before and after", "From each CTC we take out the employer’s PF and gratuity to get the fixed pay you receive, then "
+                 "your own PF and professional tax. The same split of basic pay is used both times."),
+                ("Tax both versions", "Income tax comes from the same slabs, rebate, surcharge and cess as the rest of this site, in the new and the old regime."),
+                ("Subtract", "The difference in take-home is what the hike is worth to you. Dividing the extra tax by the extra pay gives the tax rate "
+                 "on the hike."),
+            ])),
+            ("A worked example", "<p>CTC ₹13,00,000 to ₹14,00,000, new regime, PF on full basic pay, living in Delhi (no professional tax). "
+             "Before: basic ₹6,50,000, employer PF ₹78,000, gratuity ₹31,265, so fixed pay is ₹11,90,735. After the standard deduction, taxable income "
+             "is ₹11,15,735, under ₹12 lakh, so tax is nil. In hand is (₹11,90,735 − ₹78,000) ÷ 12 = ₹92,728 a month.</p>"
+             "<p>After: basic ₹7,00,000, employer PF ₹84,000, gratuity ₹33,670, fixed pay ₹12,82,330. Taxable income is ₹12,07,330, ₹7,330 over the line. "
+             "Slab tax would be about ₹61,100, but marginal relief caps it at ₹7,330, and cess makes it ₹7,623. In hand is (₹12,82,330 − ₹84,000 − ₹7,623) ÷ 12 "
+             "= ₹99,226 a month, which is <b>₹6,498 more</b> than before. The hike crossed the ₹12 lakh line, yet the tax on the extra pay is only 8.3%, because "
+             "marginal relief smooths the step.</p>"),
+            ("Why a hike is worth less than it looks", ui.bullets([
+                "<b>CTC is not pay.</b> Some of any hike in CTC goes to your employer’s PF and gratuity, because they are a share of basic pay.",
+                "<b>Your PF grows with basic pay.</b> A 12% PF on the extra basic pay comes out of your take-home. It is your money, kept in your PF account.",
+                "<b>The next slab.</b> The part of your income above a slab line is taxed at the next rate: 5%, 10%, 15%, 20%, 25% and 30% in the new regime.",
+                "<b>The ₹12 lakh line.</b> In the new regime a resident with taxable income up to ₹12 lakh pays nothing. Just above it, marginal relief caps "
+                "the tax at the income over ₹12 lakh, which fades out at about ₹12.7 lakh. In that stretch the tax on extra pay is very high, "
+                "then it falls back to the slab rate.",
+                "<b>Professional tax.</b> A few states charge more once pay crosses a line, for example Karnataka above ₹25,000 a month.",
+            ])),
+            ("Common mistakes", ui.bullets([
+                "Taking a hike in CTC as a hike in take-home. Compare the monthly in-hand figure before and after.",
+                "Comparing a percentage hike with your old take-home instead of your old CTC.",
+                "Forgetting that variable pay is part of CTC. If it is a large part, the fixed hike is smaller than the headline.",
+                f"Not checking the other regime. With a large HRA claim and 80C the old regime can win; see the {tool('old-vs-new', 'old vs new regime calculator')}.",
+            ])),
+            ("Questions", faq([
+                ("How much hike do I need to beat inflation?", "Compare the take-home hike, not the CTC hike. If prices rise 5% a year, your monthly in-hand "
+                 "must rise by 5% just to stand still."),
+                ("Is a hike taxed more than my existing salary?", "Only because it sits on top of it, so it is taxed at your highest slab. "
+                 "The tax rate shown is the average on the extra pay."),
+                ("Will my employer cut more TDS after the hike?", "Yes. Your employer re-estimates your year’s income and spreads the extra tax "
+                 "over the months left. If the hike starts mid-year, only part of the year’s extra pay is taxed this tax year."),
+                ("Does the same hike help more in the old regime?", "Only if you have deductions and exemptions to claim. The result shows both so you can see."),
+            ])),
+            ("Related calculators", ui.bullets([
+                f"{tool('in-hand-salary-calculator', 'In-hand salary calculator')}: the full monthly breakdown for one CTC.",
+                f"{tool('compare-job-offers', 'Compare job offers')}: weigh a new offer against your current pay.",
+                f"{tool('bonus-tax-calculator', 'Bonus tax calculator')}: the tax on a bonus.",
+                f"{tool('marginal-relief-calculator', 'Marginal relief calculator')}: the ₹12 lakh line in detail.",
+            ])),
+        ],
+        sources=pay_sources[3:8] + pay_sources[0:2],
+        verified=VERIFIED,
+    )
+
+    return [inhand, bonus, hike]

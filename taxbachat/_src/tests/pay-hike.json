@@ -1,0 +1,30 @@
+{
+  "page": "salary-hike-calculator/",
+  "fn": "salary-hike-calculator",
+  "cases": [
+    {"name": "Nothing typed: asks for the CTC", "in": {}, "expect": {"empty": true, "emptySub": "~CTC"}},
+    {"name": "CTC but no hike: asks for the hike", "in": {"ctc": 1200000}, "expect": {"empty": true, "emptySub": "~percentage"}},
+    {"name": "New CTC equal to the old: nothing changes", "in": {"ctc": 1200000, "mode": "ctc", "newCtc": 1200000}, "expect": {"empty": true, "emptySub": "~nothing changes"}},
+    {"name": "12L plus 10% = 13,20,000. Before: fixed pay 10,99,140, taxable 10,24,140, nil tax, in hand (10,99,140 - 72,000)/12 = 85,595. After: basic 6,60,000, PF 79,200, gratuity 31,746, fixed pay 12,09,054, taxable 11,34,054, nil tax, in hand (12,09,054 - 79,200)/12 = 94,154.50. Extra 8,559.50 a month",
+     "in": {"ctc": 1200000, "pct": 10, "state": "DL", "regime": "new"}, "tol": 0.01,
+     "expect": {"n.newCtc": 1320000, "n.dTax": 0, "n.dMonth": 8559.5, "n.dGross": 109914, "n.dPf": 7200}},
+    {"name": "Crossing the ₹12L line: 13L to 14L. Before fixed pay 11,90,735 (basic 6.5L, PF 78,000, gratuity 31,265), taxable 11,15,735, nil, in hand 1,112,735/12 = 92,727.92. After fixed pay 12,82,330 (PF 84,000, gratuity 33,670), taxable 12,07,330: slab tax 61,099.5 capped at 7,330 by relief, cess = 7,623; in hand 11,90,707/12 = 99,225.58; extra 6,497.67",
+     "in": {"ctc": 1300000, "mode": "ctc", "newCtc": 1400000, "state": "DL", "regime": "new"}, "tol": 0.01,
+     "expect": {"n.dTax": 7623, "n.taxBefore": 0, "n.taxAfter": 7623, "n.dMonth": 6497.67, "n.ti0": 1115735, "n.ti1": 1207330, "hint": "~crosses the ₹12 lakh line"}},
+    {"name": "Same: tax on the extra pay = 7,623 / extra fixed pay (12,82,330 - 11,90,735 = 91,595) = 8.32%",
+     "in": {"ctc": 1300000, "mode": "ctc", "newCtc": 1400000, "state": "DL", "regime": "new"}, "tol": 0.0005, "expect": {"n.eff": 0.0832}},
+    {"name": "PF on the ceiling, 12L to 14L: PF stays 36,000, gratuity 28,860 to 33,670, fixed pay 11,35,140 to 13,30,330; taxable 12,55,330 is 55,330 over the line: slab 68,299.5 capped at 55,330, cess = 57,543; in hand 91,595 to 12,36,787/12 = 1,03,065.58, extra 11,470.58 a month: 29.5% tax on the extra pay",
+     "in": {"ctc": 1200000, "mode": "ctc", "newCtc": 1400000, "pf": "cap", "state": "DL", "regime": "new"}, "tol": 0.01,
+     "expect": {"n.dTax": 57543, "n.dMonth": 11470.58, "n.dPf": 0, "n.eff": 0.2948}},
+    {"name": "Old regime, big city, rent 4L, 20L to 22L: before gross 18,31,900, HRA exempt 3,00,000 (rent 4L - 1L), 80C 1,20,000, taxable 13,61,900, tax 12,500 + 1,00,000 + 1,08,570 = 2,21,070 + cess = 2,29,913. After gross 20,15,090, exempt 2,90,000, 80C 1,32,000, taxable 15,43,090, tax 2,75,427 + cess = 2,86,444. Extra tax 56,531",
+     "in": {"ctc": 2000000, "mode": "ctc", "newCtc": 2200000, "state": "DL", "city": "metro", "rent": 400000, "regime": "old"}, "tol": 0.01,
+     "expect": {"n.taxBefore": 229913, "n.taxAfter": 286444, "n.dTax": 56531, "n.dMonth": 9554.92, "n.ti0": 1361900, "n.ti1": 1543090}},
+    {"name": "A pay cut, 13L to 12L, new regime, Delhi: in hand falls from 1,112,735/12 = 92,727.92 to 10,27,140/12 = 85,595, so 7,132.92 less a month",
+     "in": {"ctc": 1300000, "mode": "ctc", "newCtc": 1200000, "state": "DL", "regime": "new"}, "tol": 0.01, "expect": {"n.dMonth": -7132.92, "verdict": "~less a month"}},
+    {"name": "Professional tax moves with pay: Karnataka, 3L to 3.6L CTC, fixed pay 2,74,785 to 3,29,742 (monthly 22,899 to 27,479): PT nil to 2,500; no income tax; in hand 21,398.75 to 25,470.17, extra 4,071.42",
+     "in": {"ctc": 300000, "mode": "ctc", "newCtc": 360000, "state": "KA", "regime": "new"}, "tol": 0.01,
+     "expect": {"n.dMonth": 4071.42, "n.dTax": 0, "hint": "~Professional tax also moves"}},
+    {"name": "Both regimes are compared: for 12L to 13.2L with no deductions the new regime keeps more (old regime taxes more)",
+     "in": {"ctc": 1200000, "pct": 10, "state": "DL"}, "eval": "var r=TB.calc['salary-hike-calculator'](Object.assign(TB.T.read(document.getElementById('tf')),{ctc:1200000,pct:10,state:'DL'}));  r.n.dMonthNew > r.n.dMonthOld || JSON.stringify(r.n)"}
+  ]
+}

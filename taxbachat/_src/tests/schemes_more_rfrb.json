@@ -1,0 +1,145 @@
+{
+ "page": "rbi-floating-rate-bonds-calculator/",
+ "fn": "rbi-floating-rate-bonds-calculator",
+ "cases": [
+  {
+   "name": "RBI bonds: nothing typed",
+   "in": {
+    "amt": 0
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "RBI bonds: ₹10 lakh at 8.05%, 7 years, no salary: 10,00,000 × 8.05% = 80,500 a year, 40,250 each half-year, TDS 10% = 8,050, 7 × 80,500 = 5,63,500",
+   "in": {
+    "amt": 1000000,
+    "years": 7,
+    "coupon": 8.05,
+    "salary": 0
+   },
+   "expect": {
+    "n.yearly": 80500,
+    "n.half": 40250,
+    "n.tds": 8050,
+    "n.tax": 0,
+    "n.total": 563500
+   }
+  },
+  {
+   "name": "RBI bonds: ₹10,00,500 isn’t a multiple of ₹1,000",
+   "in": {
+    "amt": 1000500
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~multiples of ₹1,000"
+   }
+  },
+  {
+   "name": "RBI bonds: ₹500 is under the ₹1,000 minimum",
+   "in": {
+    "amt": 500
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~₹1,000"
+   }
+  },
+  {
+   "name": "RBI bonds: salary 18L new regime: tax on 17.25L = 20,000+40,000+60,000+25,000 = 1,45,000; on 18,05,500 = 1,61,100; ×1.04 gives 1,67,544 vs 1,50,800: 16,744 more; 80,500 − 16,744 = 63,756",
+   "in": {
+    "amt": 1000000,
+    "years": 7,
+    "coupon": 8.05,
+    "salary": 1800000,
+    "regime": "new",
+    "age": 30
+   },
+   "expect": {
+    "n.tax": 16744,
+    "n.post": 63756
+   }
+  },
+  {
+   "name": "RBI bonds: salary 8L new regime stays under the ₹12 lakh rebate even with the interest, so the tax is nil and TDS 8,050 is refundable",
+   "in": {
+    "amt": 1000000,
+    "years": 7,
+    "coupon": 8.05,
+    "salary": 800000,
+    "regime": "new",
+    "age": 30
+   },
+   "expect": {
+    "n.tax": 0,
+    "n.tds": 8050,
+    "hint": "~TDS is more than your tax"
+   }
+  },
+  {
+   "name": "RBI bonds: age 30 can’t redeem after 5 years",
+   "in": {
+    "amt": 1000000,
+    "years": 5,
+    "age": 30
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~Only senior citizens"
+   }
+  },
+  {
+   "name": "RBI bonds: age 65 has a 6-year lock-in, so 5 years is refused",
+   "in": {
+    "amt": 1000000,
+    "years": 5,
+    "age": 65
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~lock-in is 6 years"
+   }
+  },
+  {
+   "name": "RBI bonds: age 65 redeems at 6 years: penalty = ½ × 40,250 = 20,125; total = 6 × 80,500 − 20,125 = 4,62,875",
+   "in": {
+    "amt": 1000000,
+    "years": 6,
+    "age": 65,
+    "salary": 0
+   },
+   "expect": {
+    "n.penalty": 20125,
+    "n.total": 462875,
+    "n.lock": 6
+   }
+  },
+  {
+   "name": "RBI bonds: age 82 has a 4-year lock-in and the same ₹20,125 penalty",
+   "in": {
+    "amt": 1000000,
+    "years": 4,
+    "age": 82,
+    "salary": 0
+   },
+   "expect": {
+    "n.lock": 4,
+    "n.penalty": 20125
+   }
+  },
+  {
+   "name": "RBI bonds: a bank FD of ₹10 lakh at 7% pays 70,000 a year, no tax without a salary",
+   "in": {
+    "amt": 1000000,
+    "years": 7,
+    "fd": 7,
+    "salary": 0
+   },
+   "expect": {
+    "n.fdPost": 70000
+   }
+  }
+ ]
+}

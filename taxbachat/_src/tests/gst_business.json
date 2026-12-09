@@ -1,0 +1,163 @@
+{
+ "page": "gst-itc-calculator/",
+ "fn": "gst-itc-calculator",
+ "tol": 1,
+ "cases": [
+  {
+   "name": "₹10,00,000 intra at 18%: CGST 90,000 + SGST 90,000. 2B IGST 20,000, CGST 30,000, SGST 30,000 = 80,000 credit. Cash 1,80,000 - 80,000 = 1,00,000 (IGST credit spills to CGST/SGST: CGST 40,000, SGST 60,000)",
+   "in": {
+    "val_1": 1000000,
+    "rate_1": "18",
+    "typ_1": "intra",
+    "i2b": 20000,
+    "c2b": 30000,
+    "s2b": 30000
+   },
+   "expect": {
+    "n.outC": 90000,
+    "n.outS": 90000,
+    "n.cash": 100000,
+    "n.cashC": 40000,
+    "n.cashS": 60000,
+    "n.carry": 0
+   }
+  },
+  {
+   "name": "₹5,00,000 inter at 18%: IGST 90,000. Credit IGST 10,000 + CGST 40,000 + SGST 40,000 = 90,000: IGST first, then CGST and SGST pay IGST. Cash 0",
+   "in": {
+    "val_1": 500000,
+    "rate_1": "18",
+    "typ_1": "inter",
+    "i2b": 10000,
+    "c2b": 40000,
+    "s2b": 40000
+   },
+   "expect": {
+    "n.outI": 90000,
+    "n.cash": 0,
+    "n.carry": 0
+   }
+  },
+  {
+   "name": "Blocked food: 6,000 as CGST+SGST (3,000 each). Sales 1,00,000 at 18%: 9,000 each. Credit 10,000 each less 3,000 = 7,000. Cash 2,000 each = 4,000",
+   "in": {
+    "val_1": 100000,
+    "rate_1": "18",
+    "typ_1": "intra",
+    "c2b": 10000,
+    "s2b": 10000,
+    "cat_1": "food",
+    "amt_1": 6000,
+    "bt_1": "cs"
+   },
+   "expect": {
+    "n.blocked": 6000,
+    "n.availC": 7000,
+    "n.cashC": 2000,
+    "n.cashS": 2000,
+    "n.cash": 4000
+   }
+  },
+  {
+   "name": "Rule 42: common IGST credit 1,00,000 × exempt 2,00,000 / total 10,00,000 = 20,000 reversed; credit 80,000; sales 8,00,000 inter at 18% = 1,44,000; cash 64,000",
+   "in": {
+    "val_1": 800000,
+    "rate_1": "18",
+    "typ_1": "inter",
+    "i2b": 100000,
+    "exempt": 200000,
+    "total": 1000000,
+    "ci": 100000
+   },
+   "expect": {
+    "n.rule42": 20000,
+    "n.availI": 80000,
+    "n.cash": 64000
+   }
+  },
+  {
+   "name": "180 days: 20,000 unpaid split 10,000 each head; credit 50,000 each → 40,000 each; sales 10,00,000 at 5% = 25,000 each; cash 0, carry 80,000-50,000 = 30,000; interest 20,000 × 18% × 30/365 = 295.89",
+   "in": {
+    "val_1": 1000000,
+    "rate_1": "5",
+    "typ_1": "intra",
+    "c2b": 50000,
+    "s2b": 50000,
+    "unp": 20000,
+    "udays": 30
+   },
+   "expect": {
+    "n.availC": 40000,
+    "n.cash": 0,
+    "n.carry": 30000,
+    "n.interest": 295.89
+   }
+  },
+  {
+   "name": "Rule 43: capital goods tax 60,000 ÷ 60 = 1,000 a month × exempt 2,50,000/10,00,000 = 250; credit IGST 1,00,000-250 = 99,750; sales 7,50,000 inter at 18% = 1,35,000; cash 35,250",
+   "in": {
+    "val_1": 750000,
+    "rate_1": "18",
+    "typ_1": "inter",
+    "i2b": 100000,
+    "exempt": 250000,
+    "total": 1000000,
+    "cap": 60000
+   },
+   "expect": {
+    "n.rule43": 250,
+    "n.availI": 99750,
+    "n.cash": 35250
+   }
+  },
+  {
+   "name": "Order: CGST 1,00,000 and SGST 1,00,000 due (₹40 lakh at 5%); credit IGST 50,000 + CGST 1,00,000. IGST credit on SGST: CGST credit pays all CGST, cash is SGST 50,000 only",
+   "in": {
+    "val_1": 4000000,
+    "rate_1": "5",
+    "typ_1": "intra",
+    "i2b": 50000,
+    "c2b": 100000
+   },
+   "expect": {
+    "n.cash": 50000,
+    "n.cashS": 50000,
+    "n.cashC": 0
+   }
+  },
+  {
+   "name": "Sales ₹60 lakh inter at 18% = 10,80,000 IGST, credit 10,80,000: cash 0, but rule 86B minimum 1% = 10,800 is flagged",
+   "in": {
+    "val_1": 6000000,
+    "rate_1": "18",
+    "typ_1": "inter",
+    "i2b": 1080000
+   },
+   "expect": {
+    "n.cash": 0,
+    "n.min86b": 10800,
+    "hint": "~86B"
+   }
+  },
+  {
+   "name": "Nothing entered: empty",
+   "in": {},
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Exempt sales 5 but total 3 is impossible: empty",
+   "in": {
+    "val_1": 100000,
+    "rate_1": "18",
+    "typ_1": "intra",
+    "exempt": 5,
+    "total": 3
+   },
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "page": "gst-export-checker/",
+ "fn": "gst-export-checker",
+ "tol": 1,
+ "cases": [
+  {
+   "name": "All five tests pass, ₹5,00,000 invoice at 18%: export; IGST if paid 90,000",
+   "in": {
+    "kind": "services",
+    "val": 500000,
+    "rate": 18
+   },
+   "expect": {
+    "n.export": 1,
+    "n.igst": 90000,
+    "n.failed": 0
+   }
+  },
+  {
+   "name": "Place of supply in India (test 3 fails): not an export",
+   "in": {
+    "kind": "services",
+    "c3": false
+   },
+   "expect": {
+    "n.export": 0,
+    "n.failed": 1
+   }
+  },
+  {
+   "name": "Client in India and paid in rupees: tests 2 and 4 fail",
+   "in": {
+    "kind": "services",
+    "c2": false,
+    "c4": false
+   },
+   "expect": {
+    "n.failed": 2,
+    "n.export": 0
+   }
+  },
+  {
+   "name": "Same person (branch of own company): test 5 fails",
+   "in": {
+    "kind": "services",
+    "c5": false
+   },
+   "expect": {
+    "n.export": 0
+   }
+  },
+  {
+   "name": "Registered, no LUT: told to file a LUT, IGST 90,000 at risk",
+   "in": {
+    "kind": "services",
+    "reg": true,
+    "lut": false,
+    "val": 500000,
+    "rate": 18
+   },
+   "expect": {
+    "hint": "~File a LUT first"
+   }
+  },
+  {
+   "name": "Registered with LUT: bill without IGST",
+   "in": {
+    "kind": "services",
+    "reg": true,
+    "lut": true,
+    "val": 500000,
+    "rate": 18
+   },
+   "expect": {
+    "hint": "~under LUT without payment"
+   }
+  },
+  {
+   "name": "Goods that leave India, ₹10,00,000 at 18%: export, IGST 1,80,000 if paid",
+   "in": {
+    "kind": "goods",
+    "gleft": true,
+    "val": 1000000,
+    "rate": 18
+   },
+   "expect": {
+    "n.export": 1,
+    "n.igst": 180000
+   }
+  },
+  {
+   "name": "Goods that stay in India: not an export",
+   "in": {
+    "kind": "goods",
+    "gleft": false,
+    "val": 1000000
+   },
+   "expect": {
+    "n.export": 0
+   }
+  }
+ ]
+}

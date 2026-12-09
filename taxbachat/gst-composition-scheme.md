@@ -9,6 +9,7 @@ Small traders and manufacturers with turnover up to ₹1.5 crore can pay GST at 
 - For: The self-employed and business owners.
 - Law: CGST Act s.10, in the GST law rather than the Income-tax Act.
 - Check it at: GST portal, https://www.gst.gov.in/
+- Sources: GST portal user manual for composition taxpayers: CMP-08 filing and turnover limits, https://tutorial.gst.gov.in/userguide/returns/Manual_CMP02.htm (checked 2026-12-08)
 
 ## How to do it
 

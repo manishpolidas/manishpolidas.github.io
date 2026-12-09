@@ -9,6 +9,7 @@ Since 2024-25 a company raising money at a premium over the shares’ fair value
 - For: Startup founders.
 - Law: The tax came from section 56(2)(viib) of the Income-tax Act, 1961, which has been omitted, so the Income-tax Act, 2025 does not carry it over.
 - Check it at: Startup India, https://www.startupindia.gov.in/
+- Sources: Exemption from angel tax, section 56(2)(viib) (Income Tax Department), https://www.incometaxindia.gov.in/w/exemption-from-angel-tax-section-56-2-viib- (checked 2026-12-08)
 
 ## How to do it
 

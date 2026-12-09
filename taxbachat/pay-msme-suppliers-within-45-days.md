@@ -7,8 +7,9 @@ Pay registered micro and small suppliers within the agreed time, at most 45 days
 - Regime: Works in both regimes.
 - Kind: Timing. Done by: You.
 - For: The self-employed and business owners.
-- Law: Under the Income-tax Act, 1961 it was section 43B(h). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here.
+- Law: Under the Income-tax Act, 1961 it was section 43B(h). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 37(2)(g).
 - Check it at: Income-tax e-filing portal, https://www.incometax.gov.in/iec/foportal/
+- Sources: Income-tax Act, 2025, as amended by the Finance Act, 2026: section 37 (Income Tax Department), https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf (checked 2026-12-08)
 
 ## How to do it
 
@@ -23,7 +24,7 @@ Pay registered micro and small suppliers within the agreed time, at most 45 days
 
 ## Watch out for
 
-- Paying after 31 March but before you file doesn’t save it, unlike other expenses under section 43B.
+- Paying after 31 March but before you file doesn’t save it, unlike taxes, PF and the other items in the same rule (section 37, the old 43B).
 - Suppliers who are traders aren’t covered, even with Udyam registration.
 - Presumptive taxpayers aren’t affected, since they don’t claim expenses.
 

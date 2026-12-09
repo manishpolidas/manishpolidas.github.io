@@ -7,8 +7,9 @@ Keep books instead of using presumptive tax, and every expense laid out wholly f
 - Regime: Works in both regimes.
 - Kind: Deduction. Done by: You.
 - For: The self-employed and business owners.
-- Law: Under the Income-tax Act, 1961 it was section 30-37. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here.
+- Law: Under the Income-tax Act, 1961 it was section 30-37. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 28-34.
 - Check it at: Income-tax e-filing portal, https://www.incometax.gov.in/iec/foportal/
+- Sources: Income-tax Act, 2025, as amended by the Finance Act, 2026: sections 28 to 37 and 63 (Income Tax Department), https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf; Form 26, the tax audit report (Income Tax Department), https://www.incometaxindia.gov.in/documents/d/guest/form-no-26-1 (checked 2026-12-08)
 
 ## How to do it
 
@@ -25,6 +26,6 @@ Keep books instead of using presumptive tax, and every expense laid out wholly f
 ## Watch out for
 
 - Personal spending, fines and penalties never count.
-- Business turnover above ₹1 crore (₹10 crore if cash receipts and payments are each 5% or less), or professional receipts above ₹50 lakh, need a tax audit.
+- Business turnover above ₹1 crore (₹10 crore if cash receipts and payments are each 5% or less), or professional receipts above ₹50 lakh, need a tax audit, now reported in Form 26 instead of Forms 3CA, 3CB and 3CD.
 
 Page: https://manishpolidas.github.io/taxbachat/business-expenses/. Tax year 2026-27, updated 7 December 2026. Information, not advice.

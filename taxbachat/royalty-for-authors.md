@@ -7,18 +7,19 @@ A resident author can deduct up to ₹3 lakh of royalty from a literary, artisti
 - Regime: Old regime only.
 - Kind: Deduction. Done by: You.
 - For: The self-employed and business owners.
-- Law: Under the Income-tax Act, 1961 it was section 80QQB. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here.
+- Law: Under the Income-tax Act, 1961 it was section 80QQB. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 151.
 - Check it at: Income-tax e-filing portal, https://www.incometax.gov.in/iec/foportal/
+- Sources: Section 151 of the Income-tax Act, 2025 (Income Tax Department), https://www.incometaxindia.gov.in/w/section-151-89 (checked 2026-12-08)
 
 ## How to do it
 
 1. **Check the book qualifies**: Literary, artistic and scientific works count. School textbooks, guides, journals, magazines and similar publications don’t.
-2. **Get the publisher’s certificate**: The certificate of royalty paid (the old Form 10CCD).
+2. **Get the publisher’s certificate**: Form 36 (the old Form 10CCD), the certificate of royalty paid.
 3. **Claim it in the old regime**: Up to ₹3 lakh of royalty comes off your income each year.
 
 ## What you need
 
-- Royalty statements and the publisher’s certificate
+- Royalty statements and the publisher’s certificate in Form 36
 
 ## Watch out for
 

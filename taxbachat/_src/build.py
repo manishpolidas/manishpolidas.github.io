@@ -341,6 +341,8 @@ def dl_short(b):
     if not d:
         return "Any time"
     D = C.DEADLINES[d]
+    if d == "itr" and b["who"] == ["biz"]:
+        return "By 31 Aug"
     return D["label"] if d == "event" else "By " + D["label"]
 
 

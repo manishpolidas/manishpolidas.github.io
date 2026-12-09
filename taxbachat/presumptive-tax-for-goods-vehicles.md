@@ -1,6 +1,6 @@
 # Presumptive tax for goods vehicle owners
 
-Own up to 10 goods vehicles? Profit is taken as ₹1,000 a tonne of gross weight a month for each heavy vehicle and ₹7,500 a month for each other one, whatever you actually earn.
+Under section 44AE (now section 58), anyone who owns no more than 10 goods vehicles at any time in the year declares a fixed profit for each vehicle and month, or more if they really earn more, and skips books of account and the tax audit for that business. It works in both regimes.
 
 - Worth: Depends on your numbers.
 - Deadline: Claim it in your return for tax year 2026-27, due 31 July 2027 (31 August 2027 with business income and no audit, 31 October 2027 with an audit).
@@ -9,12 +9,14 @@ Own up to 10 goods vehicles? Profit is taken as ₹1,000 a tonne of gross weight
 - For: The self-employed and business owners.
 - Law: Under the Income-tax Act, 1961 it was section 44AE. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 58.
 - Check it at: Income-tax e-filing portal, https://www.incometax.gov.in/iec/foportal/
+- Changed for 2026-27: The return for business or professional income that needs no audit is now due 31 August, a month later than the 31 July for salaried people. The three presumptive schemes (44AD, 44ADA, 44AE) are also now one section, 58.
+- Sources: Section 58 of the Income-tax Act, 2025 (Income Tax Department), https://www.incometaxindia.gov.in/w/section-58-144; FAQs on presumptive taxation (Income Tax Department), https://www.incometaxindia.gov.in/documents/d/guest/faqs-on-tax-on-presumptive-taxation-scheme; Finance Bill, 2026 Memorandum: new return due dates for business and professional income with no audit (Ministry of Finance), https://www.indiabudget.gov.in/doc/memo.pdf (checked 2026-12-09)
 
 ## How to do it
 
-1. **Count your vehicles**: You must not own more than 10 goods carriages at any time in the year, counting those on hire purchase or lease.
+1. **Count your vehicles**: You must not own more than 10 goods carriages at any time in the year, counting any you are buying on hire purchase or instalments.
 2. **Work out the deemed profit**: Heavy goods vehicles (over 12,000 kg gross weight): ₹1,000 a tonne of gross vehicle weight for each month or part month owned. Others: ₹7,500 a month or part month.
-3. **Declare it in your return**: Show at least that profit in ITR-4; no books or audit are needed.
+3. **Declare it in your return**: Show at least that profit in ITR-4 (ITR-3 if your total income is over ₹50 lakh) by 31 August 2027; no books or audit are needed.
 
 ## What you need
 

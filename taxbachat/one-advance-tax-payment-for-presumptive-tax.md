@@ -1,14 +1,15 @@
 # One advance tax payment by 15 March on presumptive tax
 
-On presumptive tax under 44AD or 44ADA, you can pay the whole year’s advance tax in one instalment by 15 March instead of four, with no interest for the earlier dates.
+On presumptive tax for a business or profession (the old 44AD and 44ADA, now section 58), you can pay the whole year’s advance tax in one instalment by 15 March instead of four, with no interest for the earlier dates.
 
 - Worth: Depends on your numbers.
 - Deadline: 15 March 2027, the last advance tax instalment.
 - Regime: Works in both regimes.
 - Kind: Saves interest or a penalty. Done by: You.
 - For: The self-employed and business owners.
-- Law: Under the Income-tax Act, 1961 it was section 211. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here.
+- Law: Under the Income-tax Act, 1961 it was section 211. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 408.
 - Check it at: Income-tax e-filing portal, https://www.incometax.gov.in/iec/foportal/
+- Sources: Tax payments FAQs: advance tax under the Income-tax Act, 2025 (e-filing portal), https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/tax-payments-faq; FAQs on presumptive taxation (Income Tax Department), https://www.incometaxindia.gov.in/documents/d/guest/faqs-on-tax-on-presumptive-taxation-scheme (checked 2026-12-08)
 
 ## How to do it
 

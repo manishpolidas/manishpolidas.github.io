@@ -7,8 +7,9 @@ A parent or adult child who really works in your business can be paid a fair sal
 - Regime: Works in both regimes.
 - Kind: Structure. Done by: You.
 - For: The self-employed and business owners and parents.
-- Law: Under the Income-tax Act, 1961 it was sections 40A(2) and 64(1)(ii). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here.
+- Law: Under the Income-tax Act, 1961 it was sections 40A(2), 64(1)(ii) and 64(1A). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 36 and 99.
 - Check it at: Income Tax Department, https://incometaxindia.gov.in/
+- Sources: FAQs on clubbing of income under section 99 (Income Tax Department), https://www.incometaxindia.gov.in/documents/d/guest/faqs-on-clubbing-of-income; Income-tax Act, 2025, as amended by the Finance Act, 2026: sections 36 and 99 (Income Tax Department), https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf (checked 2026-12-08)
 
 ## How to do it
 

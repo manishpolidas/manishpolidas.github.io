@@ -439,7 +439,7 @@
     if (F.lta) add("leave-travel-allowance");
     if (F.rent && F.home) add("hra-and-home-loan-together");
     if (F.home > LIM.home || F.prin > LIM.c80) add("joint-home-loan");
-    if (F.prem || F.parprem) add("preventive-health-check-up");
+    if (best === "old" && (F.prem || F.parprem)) add("preventive-health-check-up");
     if (F.par === "60" && !F.parprem && best === "old") add("medical-bills-of-an-uninsured-senior");
     if (F.dis !== "none" && F.S) add("transport-allowance-for-employees-with-a-disability");
     if (F.unreal && F.ltcg < LIM.ltcg) {
@@ -519,7 +519,7 @@
     var vats = r.n("vats"), own1b = r.n("nps1b"), nps1 = r.n("nps1"), ownNps = own1b + nps1;
     var room1b = Math.max(0, LIM.nps1b - Math.min(vats, LIM.nps1b)), to1b = Math.min(ownNps, room1b);
     var ccd1cap = S ? 0.1 * basic : 0.2 * O, ccd1 = Math.min(ownNps - to1b, ccd1cap);
-    var left = LIM.c80, poolIn = 0, c80 = 0;
+    var left = LIM.c80, poolIn = 0, entered80 = 0, c80 = 0;
     items80.forEach(function (x) {
       var a = r.n(x[0]), ok = a;
       if (!a) return;
@@ -527,18 +527,18 @@
       if (x[0] === "ppf" && a > LIM.c80) { ok = LIM.c80; bad("PPF takes ₹1.5 lakh a year at most: the " + M(a - LIM.c80) + " above it earns no interest and gets no deduction."); }
       if (x[0] === "scss" && age && age < 60) bad("SCSS is for people 60 or older (55 to 60 for some who retired early).");
       if (x[0] === "fees" && kids === "3") bad("each parent can count tuition fees for two children only: leave out the third child’s fees.");
-      poolIn += a;
+      entered80 += a; poolIn += ok;
       var t = Math.min(ok, left);
       left -= t; c80 += t;
       row(x[1], x[2], a, t, 0);
     });
     if (ccd1 > 0 || nps1 > 0) {
       var t1 = Math.min(ccd1, left);
-      left -= t1; c80 += t1; poolIn += ownNps - to1b;
+      left -= t1; c80 += t1; entered80 += ownNps - to1b; poolIn += ccd1;
       row("nps-extra-50000", "Your NPS under 80CCD(1)", ownNps - to1b, t1, 0);
       if (ownNps - to1b > ccd1) bad("your own NPS under 80CCD(1) is capped at 10% of basic pay (" + M(ccd1cap) + ").");
     }
-    if (poolIn) row(null, "<b>80C total, one ₹1.5 lakh limit</b>", poolIn, c80, 0, "hi");
+    if (entered80) row(null, "<b>80C total, one ₹1.5 lakh limit</b>", entered80, c80, 0, "hi");
     if (poolIn > LIM.c80) bad("your 80C items add up to " + M(poolIn) + ", but only ₹1,50,000 counts, so " + M(poolIn - LIM.c80) + " saves nothing. Your own NPS has a separate ₹50,000 under 80CCD(1B).");
     else if (poolIn && poolIn < LIM.c80) good(M(LIM.c80 - poolIn) + " of the 80C limit is unused: PPF, ELSS or a tax-saver FD by 31 March would fill it.");
     var v1b = Math.min(vats, LIM.nps1b), b1 = v1b + to1b;
@@ -791,7 +791,7 @@
     var prev = base[rg].total, worth = [];
     rows.forEach(function (x, k) { var t = planTax(rows.slice(0, k + 1), P, rg).c.total; worth.push(prev - t); prev = t; });
 
-    var tbl = [], left = 0, monthly = 0, cal = [], perMonth = [], dls = {}, oldOnly = 0, todo = 0, why = [];
+    var tbl = [], recs = [], left = 0, monthly = 0, cal = [], perMonth = [], dls = {}, oldOnly = 0, todo = 0, why = [];
     rows.forEach(function (x, k) {
       var b = info(x.slug), o = mine.al[k], old = rg === "old", m = PMAP[x.slug];
       var counts = !m ? null : old ? o.ex + o.hp + o.ded : o.exNew + o.dedNew;
@@ -806,11 +806,15 @@
           cal.push({ iso: d.iso, slug: x.slug, name: b.name, line: (x.amt ? "Planned: " + M(x.amt) + (still < x.amt ? ", " + M(still) + " still to pay" : "") + ". " : "") + (b.line || "") });
       }
       if (o.why && x.amt) why.push(TB.esc(b.name) + ": " + o.why + ".");
-      tbl.push({ cls: !m ? "mu" : counts ? "" : "mu", cells: [link(x.slug, b.name), x.amt || "", m ? (counts || (old || BOTH[m[0]] ? 0 : "Old regime only")) : "Not counted", m ? worth[k] : "", o.kind === "inv" ? still : "",
-        mon >= 1 ? Math.round(mon) : "", d ? (d.iso ? d.label : cap1(d.long)) : ""] });
+      var when = d ? (d.iso ? "By " + d.long : cap1(d.long)) : "";
+      var sub = [x.amt ? "Planned " + M(x.amt) : "", when].filter(Boolean).join(" · ");
+      var cnt = m ? (counts || (old || BOTH[m[0]] ? 0 : "Old regime only")) : "Not counted";
+      recs.push({ name: b.name, amt: x.amt, cnt: cnt, worth: m ? worth[k] : "", still: o.kind === "inv" ? still : "", mon: mon >= 1 ? Math.round(mon) : "", when: d ? d.long : "" });
+      tbl.push({ cls: !m ? "mu" : counts ? "" : "mu", cells: [link(x.slug, b.name) + (sub ? '<br><small class="adv-sm">' + TB.esc(sub) + "</small>" : ""),
+        cnt, m ? worth[k] : "", o.kind === "inv" ? still : "", mon >= 1 ? Math.round(mon) : ""] });
     });
     if (monthly >= 1 && months) monthEnds(day, months).forEach(function (e) {
-      cal.push({ iso: e, slug: "tax-saving-plan", name: "Tax-saving plan: " + M(monthly) + " this month", line: perMonth.join(", ") + "." });
+      cal.push({ iso: e, slug: "tax-saving-plan", name: "put " + M(monthly) + " into your tax-saving plan this month", line: perMonth.join(", ") + "." });
     });
     var next = null;
     Object.keys(dls).forEach(function (k) { if (!next || dls[k].iso < next.iso) next = dls[k]; });
@@ -819,8 +823,12 @@
       (monthly >= 1 ? "Put about " + M(monthly) + " a month into it until 31 March (" + months + " month" + (months === 1 ? "" : "s") + " left)." :
         left ? "" : "Nothing left to invest this year.");
     var hint = "";
-    if (savedO > saved + 100 || (rg === "new" && oldOnly)) hint = "<b>In the " + rgName(og) + "</b> this plan would save " + M(savedO) + " and you’d pay " + M(theirs.c.total) +
-      (theirs.c.total < mine.c.total ? ", " + M(mine.c.total - theirs.c.total) + " less than in the " + rgName(rg) + ". Salaried people can choose the regime each year when they file." : ", " + M(theirs.c.total - mine.c.total) + " more than in the " + rgName(rg) + ".");
+    if (theirs.c.total + 100 < mine.c.total)
+      hint = "<b>The " + rgName(og) + " would cost you " + M(mine.c.total - theirs.c.total) + " less.</b> With this plan you’d pay " + M(theirs.c.total) + " there, against " +
+        M(mine.c.total) + " in the " + rgName(rg) + ". Salaried people can choose the regime each year when they file: check which is cheaper before you lock money away for a deduction.";
+    else if (savedO > saved + 100 || (rg === "new" && oldOnly))
+      hint = "<b>In the " + rgName(og) + "</b> this plan would save " + M(savedO) + " and you’d pay " + M(theirs.c.total) + ", " + M(theirs.c.total - mine.c.total) +
+        " more than in the " + rgName(rg) + ". Salaried people can choose the regime each year when they file.";
     else if (next) hint = "<b>Next date: " + next.long + ".</b> " + TB.esc(cap1(next.what || "")) + ".";
     var notes = ["Rows fill their limits in the order you list them; a shared limit such as 80C’s ₹1.5 lakh is counted once. Your plan is saved in this browser."];
     if (why.length) notes.push("Not all of it counts: " + why.join(" "));
@@ -828,8 +836,8 @@
     if (!r.g("basic") && rows.some(function (x) { return PMAP[x.slug] && PMAP[x.slug][0] === "enps"; })) notes.push("We took basic pay as half your salary for the employer NPS limit.");
     var html = '<p class="adv-acts"><button type="button" class="btn ghost adv-ics"' + (cal.length ? "" : " disabled") + ">Add the dates to your calendar</button></p>";
     var csv = [["Tax break", "Amount", "Counts (" + rgName(rg) + ")", "Tax saved", "Still to pay", "A month", "By", "Page"]].concat(rows.map(function (x, k) {
-      var c = tbl[k].cells, d = dlOf(info(x.slug).dl);
-      return [info(x.slug).name, x.amt, typeof c[2] === "number" ? Math.round(c[2]) : c[2], typeof c[3] === "number" ? c[3] : "", c[4], c[5], d ? d.long : "", TB.site + "/" + x.slug + "/"];
+      var c = recs[k];
+      return [c.name, c.amt, typeof c.cnt === "number" ? Math.round(c.cnt) : c.cnt, c.worth, c.still, c.mon, c.when, TB.site + "/" + x.slug + "/"];
     }), [["Total", "", Math.round(mine.counted), saved, left, Math.round(monthly), "", ""]]);
     var text = ["My tax-saving plan for 2026-27 (" + rgName(rg) + "): saves about " + M(saved) + "."].concat(rows.map(function (x, k) {
       return "- " + info(x.slug).name + (x.amt ? ": " + M(x.amt) : "") + (worth[k] >= 1 ? ", saves about " + M(worth[k]) : "");
@@ -839,8 +847,8 @@
       cmp: [{ label: "Tax without the plan", value: base[rg].total, rows: [["Regime", rg === "old" ? "Old" : "New"]] },
         { label: "With the plan, " + rgName(rg), value: mine.c.total, win: mine.c.total <= theirs.c.total, rows: [["Counted", mine.counted]] },
         { label: "With the plan, " + rgName(og), value: theirs.c.total, win: theirs.c.total < mine.c.total, rows: [["Counted", theirs.counted]] }],
-      table: { head: ["Tax break", "Amount", "Counts", "Saves", "Still to pay", "A month", "By"], rows: tbl,
-        foot: ["Total", rows.reduce(function (s, x) { return s + x.amt; }, 0), mine.counted, saved, left, Math.round(monthly), ""] },
+      table: { head: ["Tax break", "Counts", "Saves", "Still to pay", "A month"], rows: tbl,
+        foot: ["Total", mine.counted, saved, left, Math.round(monthly)] },
       work: [["Tax without the plan", "In the " + rgName(rg), base[rg].total]].concat(rows.map(function (x, k) {
         return [info(x.slug).name, x.amt ? M(x.amt) + " planned" : "", -worth[k]];
       }), [["Tax with the plan", "", mine.c.total]]),

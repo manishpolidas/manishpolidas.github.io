@@ -21,20 +21,22 @@ SOURCES = [
 VERIFIED = "2026-12-08"
 
 CSS = """
-.adv-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px;align-items:start}
-.adv-cols>.fs,.adv-cols>.opt2{min-width:0}
+.adv-cols{columns:2;column-gap:36px}
+.adv-cols>.fs,.adv-cols>.opt2{min-width:0;break-inside:avoid;display:block}
 .adv-cols>.opt2{margin-top:14px}
 .adv-sec{margin-top:22px}
 .adv-sec h3{font-size:16.5px;font-weight:700;margin:0;padding-bottom:6px;border-bottom:2px solid var(--ink)}
 .adv-in{font-size:14px;color:var(--muted);margin:8px 0 0;line-height:1.45}
 .adv-it{padding:12px 0;border-bottom:1px solid var(--hair)}
+.tt td:first-child,.tt th:first-child{min-width:168px}
+.adv-sm{display:block;font-size:12.5px;font-weight:400;color:var(--muted);margin-top:2px}
 .adv-it p{margin:4px 0 0;font-size:14.5px;line-height:1.45}
 .adv-it .adv-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 14px;margin:0;font-size:15.5px}
 .adv-h a,.adv-h span{font-weight:600}
 .adv-h b{font-weight:600;color:var(--green);white-space:nowrap}
 .adv-it .adv-m{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:13px;color:var(--muted);margin-top:8px}
 .adv-ul{margin-top:8px}
-.adv-ul li{font-size:14.5px;line-height:1.45}
+.adv-ul li{font-size:14.5px;line-height:1.45;max-width:86ch}
 .adv-go{margin:22px 0 0}
 .adv-go .btn{width:100%}
 .adv-acts{margin:16px 0 0}
@@ -56,7 +58,7 @@ CSS = """
 .adv-chip:hover{border-color:var(--ink)}
 .fld.adv-pick{grid-template-columns:minmax(0,1fr)}
 .fld.adv-pick select{text-overflow:ellipsis}
-@media(max-width:960px){.adv-cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:960px){.adv-cols{columns:1}}
 """
 PRINT_PLAN = "@media print{#tf,.tprose,.tsrc,.adv-acts{display:none!important}}"
 

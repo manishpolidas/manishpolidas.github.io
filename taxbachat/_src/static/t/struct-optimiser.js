@@ -88,7 +88,7 @@
           a = Math.min(maxN, Math.ceil(hi / 100) * 100);
         }
       }
-      run({ k: "nps", name: "Employer NPS", a: a, ded: a, cut: 0, usual: 0,
+      run({ k: "nps", name: "Employer NPS", a: a, ded: a, cut: 0, usual: 0, keep: c.npsMax,
         note: (c.npsMax ? "The most allowed" : "The least that gives the full saving") + ": " + K(S.ENPS[rg] * 100) + "% of basic is " + money(maxN) +
           (maxN < K(S.ENPS[rg] * basic) ? ", held down by the ₹7.5 lakh limit on employer PF and NPS" : "") + ". Locked until 60" });
     }

@@ -313,5 +313,112 @@ def marginal(ui):
     )
 
 
+def payslip(ui):
+    fld, seg = ui.fld, ui.seg
+    months = ["April", "May", "June", "July", "August", "September", "October", "November", "December", "January",
+              "February", "March"]
+    opts = [(f"{2026 if i < 9 else 2027}-{(4 + i - 1) % 12 + 1:02d}", f"{m} {2026 if i < 9 else 2027}")
+            for i, m in enumerate(months)]
+    states = [("", "Not sure or not listed")] + sorted(((k, v) for k, v in ui.C.STATES.items()), key=lambda x: x[1])
+    form = (
+        ui.fs("One month’s payslip",
+              ui.sel("month", "Payslip month", opts, pick="2026-11")
+              + fld("basic", "Basic pay (with DA)", "For the month", "50,000")
+              + fld("hra", "HRA", "For the month")
+              + fld("special", "Special allowance", "For the month")
+              + fld("oth", "Other allowances", "Conveyance, LTA, bonus paid this month and the like")
+              + fld("pf", "Employee PF", "Deducted this month")
+              + fld("pt", "Professional tax", "Deducted this month")
+              + fld("tds", "TDS", "Income tax deducted this month")
+              + fld("odd", "Other deductions", "Loan, insurance, meal card and the like")
+              + fld("net", "Net pay on the slip", "Optional: to check that the sum adds up"))
+        + ui.fs("About you",
+                seg("regime", "Regime HR uses", [("new", "New"), ("old", "Old")], p="regime")
+                + seg("city", "Where you live", [("metro", "Big 8 city"), ("other", "Elsewhere")], p="city")
+                + ui.sel("state", "Your state", states, "For professional tax", p="state")
+                + fld("rent", "Rent you pay in a year", "Old regime: for the HRA check", p="rent"))
+        + ui.opt("For the tax check",
+                 fld("months", "Months of pay this tax year", "12 if you worked all year", dec=True, val="12")
+                 + fld("bonus", "Bonus and other pay for the year", "Beyond the monthly pay on this slip")
+                 + fld("ded", "Deductions you have told HR about", "For the year, besides your PF: 80C, 80D, home-loan interest. Old regime"))
+    )
+    pt_table = ui.table(
+        ["State", "Usual professional tax a month", "At a monthly pay of"],
+        [["Maharashtra", "₹200 (₹300 in February)", "₹25,000 or more"], ["Karnataka", "₹200 (₹300 in February)", "₹25,000 or more"],
+         ["Gujarat", "₹200", "₹12,000 or more"], ["Telangana and Andhra Pradesh", "₹200", "Over ₹20,000"],
+         ["Delhi, Haryana, Rajasthan, Uttar Pradesh", "None", "Any"]])
+    return dict(
+        slug="payslip-checker",
+        group="salary",
+        order=50,
+        name="Payslip checker",
+        blurb="Enter one month’s payslip to check PF, professional tax, TDS, HRA and net pay, with what to do about each flag.",
+        keywords=["payslip", "salary slip", "pf 12%", "wage ceiling 25000", "professional tax", "tds check", "net pay", "hr"],
+        h1="Payslip checker",
+        lede="Type the lines from one month’s payslip. You get a list of what looks right and what to raise with HR: "
+             "PF, professional tax, TDS, HRA and whether the net pay adds up.",
+        form=form,
+        script="t/struct-payslip.js",
+        scripts=["t/struct-common.js"],
+        example={"month": "2026-11", "basic": "50000", "hra": "20000", "special": "30000", "pf": "3000", "pt": "200",
+                 "tds": "9000", "net": "87800", "regime": "new", "state": "MH"},
+        css=".struct-chk{list-style:none;margin:16px 0 0;padding:0;border-top:2px solid var(--ink)}"
+            ".struct-chk li{display:grid;grid-template-columns:74px minmax(0,1fr);gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--hair)}"
+            ".struct-chk b{font-weight:600}.struct-chk p{margin:4px 0 0;font-size:14.5px}"
+            ".struct-st{font-size:12.5px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;padding-top:2px}"
+            ".struct-ok .struct-st{color:var(--green)}.struct-flag .struct-st{color:var(--red)}"
+            ".struct-check .struct-st{color:var(--accText)}.struct-skip .struct-st{color:var(--muted)}"
+            ".struct-do i{font-style:normal;font-weight:600}",
+        related=["employer-pf-contribution", "epf-and-vpf", "professional-tax-deduction", "hra-exemption",
+                 "claim-what-your-employer-missed", "standard-deduction"],
+        sections=[
+            ("What it checks", ui.steps([
+                ("Provident fund", "Your employee PF should be 12% of basic pay (with DA), or 12% of the wage ceiling when "
+                 "your basic is above it. The ceiling was ₹15,000 a month and is ₹25,000 from 17 September 2026, so the "
+                 "minimum for a basic above ₹25,000 is now ₹3,000, up from ₹1,800. September 2026 is a split month."),
+                ("Professional tax", "Checked against the usual amount for the states below, and against the ₹2,500 a year limit "
+                 "for every state."),
+                ("TDS", "Your pay for the year is projected from this slip, tax is worked out for the regime you pick with "
+                 "the rebate, standard deduction and cess, and one month’s share is compared with the TDS on the slip."),
+                ("HRA", "In the old regime, whether your TDS looks as if the tax-free part of HRA has been counted."),
+                ("Net pay", "Gross pay less PF, professional tax, TDS and other deductions should equal the net pay."),
+            ])),
+            ("Professional tax: what we checked", pt_table
+             + "<p>These are the usual top-band amounts reported by several payroll guides; the state’s own schedule "
+             "decides. West Bengal, Tamil Nadu, Kerala and other states have different bands or collect half-yearly, "
+             "so for them only the yearly limit is checked. Professional tax is deducted from income in the old regime only.</p>"),
+            ("A worked example", "<p>Basic ₹50,000, HRA ₹20,000 and special allowance ₹30,000 make gross pay of ₹1,00,000 a "
+             "month. PF at the wage ceiling is 12% of ₹25,000, which is ₹3,000 (12% of full basic, ₹6,000, would also pass). "
+             "Maharashtra’s professional tax is ₹200. With TDS of ₹9,000, net pay is ₹1,00,000 − ₹3,000 − ₹200 − ₹9,000 = ₹87,800, "
+             "and the sum adds up.</p><p>For the year, ₹12 lakh less the ₹75,000 standard deduction is ₹11.25 lakh, under the ₹12 lakh "
+             "rebate limit, so the projected tax in the new regime is nil and the ₹9,000 of TDS is marked “Check”: ask HR whether "
+             "it is using the old regime or has not applied the rebate.</p>"),
+            ("Mistakes to avoid", ui.bullets([
+                "<b>Entering the annual figure.</b> Every line is for the one month on the slip, except the yearly fields.",
+                "<b>Forgetting a one-off.</b> A bonus paid this month changes TDS that month; put it in other allowances "
+                "and in the yearly bonus field too.",
+                "<b>Reading a flag as an error.</b> A flag means ask. Payroll knows things this page doesn’t, such as perks "
+                "and income from other sources.",
+                "<b>Using the old ceiling.</b> For months from October 2026 the PF wage ceiling is ₹25,000."])),
+            ("Questions", ui.faq([
+                ("Did the PF wage ceiling really rise?", "Yes. The Labour Ministry notified ₹25,000 a month as the wage ceiling "
+                 "from 17 September 2026, replacing ₹15,000, which had stood since 2014. It limits the wages on which the "
+                 "12% contribution is compulsory; you and your employer can agree to more."),
+                ("Why is my TDS different from this page?", "Payroll works from your declarations: investments, rent, "
+                 "previous employer’s pay. It also spreads tax over the months left, not a flat twelfth. Bring the gap to HR."),
+                ("What should I submit to HR?", "Rent details and receipts, investment and insurance proofs and "
+                 "the home-loan certificate, in Form 124, which replaced Form 12BB. See "
+                 f"{ui.tool('hra-calculator', 'the HRA calculator')} for the exemption."),
+            ])),
+        ],
+        sources=[EPF_PIB, ("Ministry of Labour and Employment", "https://labour.gov.in/"),
+                 ("Employees’ Provident Fund Organisation", "https://www.epfindia.gov.in/"), RULE279, ACT_PDF,
+                 ("Constitution of India, article 276: the ₹2,500 limit on professional tax (India Code)", "https://www.indiacode.nic.in/")],
+        verified=VERIFIED,
+        assume="Assumes this slip is typical of the year, apart from any bonus you enter. It does not know your "
+               "perks, other income or earlier employer’s pay.",
+    )
+
+
 def tools(ui):
-    return [optimiser(ui), two_employers(ui), marginal(ui)]
+    return [optimiser(ui), two_employers(ui), marginal(ui), payslip(ui)]

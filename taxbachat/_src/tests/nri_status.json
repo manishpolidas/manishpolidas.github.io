@@ -1,0 +1,155 @@
+{
+ "page": "residential-status-calculator/",
+ "fn": "",
+ "tol": 1,
+ "cases": [
+  {
+   "name": "Status: 200 days, 800 before, 1500 in seven years, resident all ten years: 182 test met; resident in 10 of 10 years and 1500 over 730, so ordinarily resident",
+   "eval": "(function(){var r=TB.calc[\"residential-status-calculator\"]({\"kind\": \"citizen\", \"sit\": \"home\", \"inc\": 0, \"days\": 200, \"prev4\": 800, \"prev7\": 1500, \"nr10\": 0, \"else\": \"yes\"});var n=r.n||{},b=[];var st=function(s){return String(s||'').replace(/<[^>]+>/g,'').replace(/\\s+/g,' ')};if(typeof n[\"ror\"]!=='number'||Math.abs(n[\"ror\"]-(1))>0.01)b.push(\"ror\"+': wanted 1, got '+n[\"ror\"]);if(typeof n[\"resident\"]!=='number'||Math.abs(n[\"resident\"]-(1))>0.01)b.push(\"resident\"+': wanted 1, got '+n[\"resident\"]);return b.length?b.join('; '):true})()"
+  },
+  {
+   "name": "Status: 181 days plus 365 before meets the 60-day test (181>=60, 365>=365): resident; 1000 days in seven, so ROR",
+   "eval": "(function(){var r=TB.calc[\"residential-status-calculator\"]({\"kind\": \"citizen\", \"sit\": \"home\", \"inc\": 0, \"days\": 181, \"prev4\": 365, \"prev7\": 1000, \"nr10\": 0, \"else\": \"yes\"});var n=r.n||{},b=[];var st=function(s){return String(s||'').replace(/<[^>]+>/g,'').replace(/\\s+/g,' ')};if(typeof n[\"resident\"]!=='number'||Math.abs(n[\"resident\"]-(1))>0.01)b.push(\"resident\"+': wanted 1, got '+n[\"resident\"]);if(typeof n[\"ror\"]!=='number'||Math.abs(n[\"ror\"]-(1))>0.01)b.push(\"ror\"+': wanted 1, got '+n[\"ror\"]);if(typeof n[\"t182\"]!=='number'||Math.abs(n[\"t182\"]-(0))>0.01)b.push(\"t182\"+': wanted 0, got '+n[\"t182\"]);if(typeof n[\"alt\"]!=='number'||Math.abs(n[\"alt\"]-(1))>0.01)b.push(\"alt\"+': wanted 1, got '+n[\"alt\"]);return b.length?b.join('; '):true})()"
+  },
+  {
+   "name": "Status: 181 days but only 364 before: neither 182 nor 60+365, income 0 so not deemed: non-resident",
+   "eval": "(function(){var r=TB.calc[\"residential-status-calculator\"]({\"kind\": \"citizen\", \"sit\": \"home\", \"inc\": 0, \"days\": 181, \"prev4\": 364, \"prev7\": 400, \"nr10\": 0, \"else\": \"yes\"});var n=r.n||{},b=[];var st=function(s){return String(s||'').replace(/<[^>]+>/g,'').replace(/\\s+/g,' ')};if(typeof n[\"nr\"]!=='number'||Math.abs(n[\"nr\"]-(1))>0.01)b.push(\"nr\"+': wanted 1, got '+n[\"nr\"]);return b.length?b.join('; '):true})()"
+  },
+  {
+   "name": "Status: citizen visiting, income 20 lakh, 120 days, 365 before: 120-day test met; 120 to 181 days with income over 15 lakh is RNOR",
+   "eval": "(function(){var r=TB.calc[\"residential-status-calculator\"]({\"kind\": \"citizen\", \"sit\": \"visit\", \"inc\": 2000000, \"days\": 120, \"prev4\": 365, \"prev7\": 500, \"nr10\": 0, \"else\": \"yes\"});var n=r.n||{},b=[];var st=function(s){return String(s||'').replace(/<[^>]+>/g,'').replace(/\\s+/g,' ')};if(typeof n[\"rnor\"]!=='number'||Math.abs(n[\"rnor\"]-(1))>0.01)b.push(\"rnor\"+': wanted 1, got '+n[\"rnor\"]);if(typeof n[\"alt\"]!=='number'||Math.abs(n[\"alt\"]-(1))>0.01)b.push(\"alt\"+': wanted 1, got '+n[\"alt\"]);return b.length?b.join('; '):true})()"
+  },
+  {
+   "name": "Status: citizen visiting, income 20 lakh, 119 days, taxed in another country so not deemed: non-resident",
+   "eval": "(function(){var r=TB.calc[\"residential-status-calculator\"]({\"kind\": \"citizen\", \"sit\": \"visit\", \"inc\": 2000000, \"days\": 119, \"prev4\": 400, \"prev7\": 500, \"nr10\": 0, \"else\": \"yes\"});var n=r.n||{},b=[];var st=function(s){return String(s||'').replace(/<[^>]+>/g,'').replace(/\\s+/g,' ')};if(typeof n[\"nr\"]!=='number'||Math.abs(n[\"nr\"]-(1))>0.01)b.push(\"nr\"+': wanted 1, got '+n[\"nr\"]);return b.length?b.join('; '):true})()"
+  },
+  {
+   "name": "Status: citizen visiting, income exactly 15 lakh is not over 15 lakh, so only 182 days counts: 120 days is non-resident",
+   "eval": "(function(){var r=TB.calc[\"residential-status-calculator\"]({\"kind\": \"citizen\", \"sit\": \"visit\", \"inc\": 1500000, \"days\": 120, \"prev4\": 400, \"prev7\": 500, \"nr10\": 0, \"else\": \"yes\"});var n=r.n||{},b=[];var st=function(s){return String(s||'').replace(/<[^>]+>/g,'').replace(/\\s+/g,' ')};if(typeof n[\"nr\"]!=='number'||Math.abs(n[\"nr\"]-(1))>0.01)b.push(\"nr\"+': wanted 1, got '+n[\"nr\"]);return b.length?b.join('; '):true})()"
+  },
+  {
+   "name": "Status: citizen, income 20 lakh, taxed nowhere else, 50 days: deemed resident, always RNOR",
+   "eval": "(function(){var r=TB.calc[\"residential-status-calculator\"]({\"kind\": \"citizen\", \"sit\": \"home\", \"inc\": 2000000, \"days\": 50, \"prev4\": 0, \"prev7\": 0, \"nr10\": 0, \"else\": \"no\"});var n=r.n||{},b=[];var st=function(s){return String(s||'').replace(/<[^>]+>/g,'').replace(/\\s+/g,' ')};if(typeof n[\"deemed\"]!=='number'||Math.abs(n[\"deemed\"]-(1))>0.01)b.push(\"deemed\"+': wanted 1, got '+n[\"deemed\"]);if(typeof n[\"rnor\"]!=='number'||Math.abs(n[\"rnor\"]-(1))>0.01)b.push(\"rnor\"+': wanted 1, got '+n[\"rnor\"]);if(typeof n[\"resident\"]!=='number'||Math.abs(n[\"resident\"]-(1))>0.01)b.push(\"resident\"+': wanted 1, got '+n[\"resident\"]);return b.length?b.join('; '):true})()"
+  },
+  {
+   "name": "Status: citizen who left for work abroad, 100 days, 1000 before: 60-day test not available, so non-resident",
+   "eval": "(function(){var r=TB.calc[\"residential-status-calculator\"]({\"kind\": \"citizen\", \"sit\": \"leave\", \"inc\": 0, \"days\": 100, \"prev4\": 1000, \"prev7\": 1200, \"nr10\": 0, \"else\": \"yes\"});var n=r.n||{},b=[];var st=function(s){return String(s||'').replace(/<[^>]+>/g,'').replace(/\\s+/g,' ')};if(typeof n[\"nr\"]!=='number'||Math.abs(n[\"nr\"]-(1))>0.01)b.push(\"nr\"+': wanted 1, got '+n[\"nr\"]);return b.length?b.join('; '):true})()"
+  },
+  {
+   "name": "Status: foreign national, 60 days, 365 before: 60+365 met so resident; only 400 days in seven years (under 730), so RNOR",
+   "eval": "(function(){var r=TB.calc[\"residential-status-calculator\"]({\"kind\": \"foreign\", \"sit\": \"home\", \"inc\": 0, \"days\": 60, \"prev4\": 365, \"prev7\": 400, \"nr10\": 5, \"else\": \"yes\"});var n=r.n||{},b=[];var st=function(s){return String(s||'').replace(/<[^>]+>/g,'').replace(/\\s+/g,' ')};if(typeof n[\"rnor\"]!=='number'||Math.abs(n[\"rnor\"]-(1))>0.01)b.push(\"rnor\"+': wanted 1, got '+n[\"rnor\"]);if(typeof n[\"resident\"]!=='number'||Math.abs(n[\"resident\"]-(1))>0.01)b.push(\"resident\"+': wanted 1, got '+n[\"resident\"]);return b.length?b.join('; '):true})()"
+  },
+  {
+   "name": "Status: 200 days, non-resident in 9 of the last 10 years means resident in 1 (under 2): RNOR",
+   "eval": "(function(){var r=TB.calc[\"residential-status-calculator\"]({\"kind\": \"citizen\", \"sit\": \"home\", \"inc\": 0, \"days\": 200, \"prev4\": 100, \"prev7\": 900, \"nr10\": 9, \"else\": \"yes\"});var n=r.n||{},b=[];var st=function(s){return String(s||'').replace(/<[^>]+>/g,'').replace(/\\s+/g,' ')};if(typeof n[\"rnor\"]!=='number'||Math.abs(n[\"rnor\"]-(1))>0.01)b.push(\"rnor\"+': wanted 1, got '+n[\"rnor\"]);return b.length?b.join('; '):true})()"
+  },
+  {
+   "name": "Status: 400 days in a year is impossible",
+   "eval": "(function(){var r=TB.calc[\"residential-status-calculator\"]({\"kind\": \"citizen\", \"sit\": \"home\", \"inc\": 0, \"days\": 400, \"prev4\": 0, \"prev7\": 0, \"nr10\": 0, \"else\": \"yes\"});var n=r.n||{},b=[];var st=function(s){return String(s||'').replace(/<[^>]+>/g,'').replace(/\\s+/g,' ')};if(!r.empty)b.push('wanted empty');return b.length?b.join('; '):true})()"
+  },
+  {
+   "name": "Status: seven-year total 100 smaller than four-year total 500 is impossible",
+   "eval": "(function(){var r=TB.calc[\"residential-status-calculator\"]({\"kind\": \"citizen\", \"sit\": \"home\", \"inc\": 0, \"days\": 100, \"prev4\": 500, \"prev7\": 100, \"nr10\": 0, \"else\": \"yes\"});var n=r.n||{},b=[];var st=function(s){return String(s||'').replace(/<[^>]+>/g,'').replace(/\\s+/g,' ')};if(!r.empty)b.push('wanted empty');return b.length?b.join('; '):true})()"
+  },
+  {
+   "name": "Days: 10 Apr to 9 May 2026 is 21 (10-30 April) + 9 = 30; 1 Oct to 15 Dec is 31+30+15 = 76; total 106; citizen visiting, income 0, limit 181, so 75 left",
+   "eval": "(function(){var r=TB.calc[\"india-days-tracker\"]({\"kind\": \"citizen\", \"sit\": \"visit\", \"inc\": 0, \"year\": \"2026\", \"count\": \"both\", \"asof\": \"\", \"else\": \"yes\", \"arr_1\": \"2026-04-10\", \"dep_1\": \"2026-05-09\", \"arr_2\": \"2026-10-01\", \"dep_2\": \"2026-12-15\"});var n=r.n||{},b=[];var st=function(s){return String(s||'').replace(/<[^>]+>/g,'').replace(/\\s+/g,' ')};if(typeof n[\"days\"]!=='number'||Math.abs(n[\"days\"]-(106))>0.01)b.push(\"days\"+': wanted 106, got '+n[\"days\"]);if(typeof n[\"left\"]!=='number'||Math.abs(n[\"left\"]-(75))>0.01)b.push(\"left\"+': wanted 75, got '+n[\"left\"]);if(typeof n[\"limit\"]!=='number'||Math.abs(n[\"limit\"]-(181))>0.01)b.push(\"limit\"+': wanted 181, got '+n[\"limit\"]);return b.length?b.join('; '):true})()"
+  },
+  {
+   "name": "Days: not counting arrival days: 29 + 75 = 104; 77 left",
+   "eval": "(function(){var r=TB.calc[\"india-days-tracker\"]({\"kind\": \"citizen\", \"sit\": \"visit\", \"inc\": 0, \"year\": \"2026\", \"count\": \"noarr\", \"asof\": \"\", \"else\": \"yes\", \"arr_1\": \"2026-04-10\", \"dep_1\": \"2026-05-09\", \"arr_2\": \"2026-10-01\", \"dep_2\": \"2026-12-15\"});var n=r.n||{},b=[];var st=function(s){return String(s||'').replace(/<[^>]+>/g,'').replace(/\\s+/g,' ')};if(typeof n[\"days\"]!=='number'||Math.abs(n[\"days\"]-(104))>0.01)b.push(\"days\"+': wanted 104, got '+n[\"days\"]);if(typeof n[\"left\"]!=='number'||Math.abs(n[\"left\"]-(77))>0.01)b.push(\"left\"+': wanted 77, got '+n[\"left\"]);return b.length?b.join('; '):true})()"
+  },
+  {
+   "name": "Days: 20 Mar to 10 Apr 2026 splits: 12 days (20-31 March) in 2025-26, 10 days in 2026-27",
+   "eval": "(function(){var r=TB.calc[\"india-days-tracker\"]({\"kind\": \"citizen\", \"sit\": \"visit\", \"inc\": 0, \"year\": \"2026\", \"count\": \"both\", \"asof\": \"\", \"else\": \"yes\", \"arr_1\": \"2026-03-20\", \"dep_1\": \"2026-04-10\"});var n=r.n||{},b=[];var st=function(s){return String(s||'').replace(/<[^>]+>/g,'').replace(/\\s+/g,' ')};if(typeof n[\"days\"]!=='number'||Math.abs(n[\"days\"]-(10))>0.01)b.push(\"days\"+': wanted 10, got '+n[\"days\"]);if(typeof n[\"years\"]!=='number'||Math.abs(n[\"years\"]-(2))>0.01)b.push(\"years\"+': wanted 2, got '+n[\"years\"]);return b.length?b.join('; '):true})()"
+  },
+  {
+   "name": "Days: departure before arrival is an error",
+   "eval": "(function(){var r=TB.calc[\"india-days-tracker\"]({\"kind\": \"citizen\", \"sit\": \"visit\", \"inc\": 0, \"year\": \"2026\", \"count\": \"both\", \"asof\": \"\", \"else\": \"yes\", \"arr_1\": \"2026-06-10\", \"dep_1\": \"2026-06-01\"});var n=r.n||{},b=[];var st=function(s){return String(s||'').replace(/<[^>]+>/g,'').replace(/\\s+/g,' ')};if(!r.empty)b.push('wanted empty');return b.length?b.join('; '):true})()"
+  },
+  {
+   "name": "Days: trips 1-20 June and 15-30 June overlap",
+   "eval": "(function(){var r=TB.calc[\"india-days-tracker\"]({\"kind\": \"citizen\", \"sit\": \"visit\", \"inc\": 0, \"year\": \"2026\", \"count\": \"both\", \"asof\": \"\", \"else\": \"yes\", \"arr_1\": \"2026-06-01\", \"dep_1\": \"2026-06-20\", \"arr_2\": \"2026-06-15\", \"dep_2\": \"2026-06-30\"});var n=r.n||{},b=[];var st=function(s){return String(s||'').replace(/<[^>]+>/g,'').replace(/\\s+/g,' ')};if(!r.empty)b.push('wanted empty');return b.length?b.join('; '):true})()"
+  },
+  {
+   "name": "Days: 1-10 June (10 days) then 10-12 June: the shared day counts once, 10 + 2 = 12",
+   "eval": "(function(){var r=TB.calc[\"india-days-tracker\"]({\"kind\": \"citizen\", \"sit\": \"visit\", \"inc\": 0, \"year\": \"2026\", \"count\": \"both\", \"asof\": \"\", \"else\": \"yes\", \"arr_1\": \"2026-06-01\", \"dep_1\": \"2026-06-10\", \"arr_2\": \"2026-06-10\", \"dep_2\": \"2026-06-12\"});var n=r.n||{},b=[];var st=function(s){return String(s||'').replace(/<[^>]+>/g,'').replace(/\\s+/g,' ')};if(typeof n[\"days\"]!=='number'||Math.abs(n[\"days\"]-(12))>0.01)b.push(\"days\"+': wanted 12, got '+n[\"days\"]);return b.length?b.join('; '):true})()"
+  },
+  {
+   "name": "Days: living in India (60-day test), full year 2025-26 = 365 days before, then 10 days: limit 59, 49 left",
+   "eval": "(function(){var r=TB.calc[\"india-days-tracker\"]({\"kind\": \"citizen\", \"sit\": \"home\", \"inc\": 0, \"year\": \"2026\", \"count\": \"both\", \"asof\": \"\", \"else\": \"yes\", \"arr_1\": \"2025-04-01\", \"dep_1\": \"2026-03-31\", \"arr_2\": \"2026-06-01\", \"dep_2\": \"2026-06-10\"});var n=r.n||{},b=[];var st=function(s){return String(s||'').replace(/<[^>]+>/g,'').replace(/\\s+/g,' ')};if(typeof n[\"days\"]!=='number'||Math.abs(n[\"days\"]-(10))>0.01)b.push(\"days\"+': wanted 10, got '+n[\"days\"]);if(typeof n[\"prev4\"]!=='number'||Math.abs(n[\"prev4\"]-(365))>0.01)b.push(\"prev4\"+': wanted 365, got '+n[\"prev4\"]);if(typeof n[\"limit\"]!=='number'||Math.abs(n[\"limit\"]-(59))>0.01)b.push(\"limit\"+': wanted 59, got '+n[\"limit\"]);if(typeof n[\"left\"]!=='number'||Math.abs(n[\"left\"]-(49))>0.01)b.push(\"left\"+': wanted 49, got '+n[\"left\"]);return b.length?b.join('; '):true})()"
+  },
+  {
+   "name": "Days: still here, arrived 1 Dec 2026, counted up to 31 Dec: 31 days",
+   "eval": "(function(){var r=TB.calc[\"india-days-tracker\"]({\"kind\": \"citizen\", \"sit\": \"visit\", \"inc\": 0, \"year\": \"2026\", \"count\": \"both\", \"asof\": \"2026-12-31\", \"else\": \"yes\", \"arr_1\": \"2026-12-01\"});var n=r.n||{},b=[];var st=function(s){return String(s||'').replace(/<[^>]+>/g,'').replace(/\\s+/g,' ')};if(typeof n[\"days\"]!=='number'||Math.abs(n[\"days\"]-(31))>0.01)b.push(\"days\"+': wanted 31, got '+n[\"days\"]);return b.length?b.join('; '):true})()"
+  },
+  {
+   "name": "Days: no trips",
+   "eval": "(function(){var r=TB.calc[\"india-days-tracker\"]({\"kind\": \"citizen\", \"sit\": \"visit\", \"inc\": 0, \"year\": \"2026\", \"count\": \"both\", \"asof\": \"\", \"else\": \"yes\"});var n=r.n||{},b=[];var st=function(s){return String(s||'').replace(/<[^>]+>/g,'').replace(/\\s+/g,' ')};if(!r.empty)b.push('wanted empty');return b.length?b.join('; '):true})()"
+  },
+  {
+   "name": "RNOR: back 1 April 2026 after 10 years abroad: 2026-27 resident in 0 of last 10 (RNOR), 2027-28 resident in 1 (RNOR), 2028-29 resident in 2 and 730 days in 7: ordinarily resident. 2 RNOR years",
+   "eval": "(function(){var r=TB.calc[\"rnor-calculator\"]({\"kind\": \"citizen\", \"arr\": \"2026-04-01\", \"yrs\": 10, \"vis\": 0, \"hi\": false, \"notax\": false, \"after\": 365, \"inc\": 0, \"fin\": 0});var n=r.n||{},b=[];var st=function(s){return String(s||'').replace(/<[^>]+>/g,'').replace(/\\s+/g,' ')};if(typeof n[\"rnor\"]!=='number'||Math.abs(n[\"rnor\"]-(2))>0.01)b.push(\"rnor\"+': wanted 2, got '+n[\"rnor\"]);if(typeof n[\"ror\"]!=='number'||Math.abs(n[\"ror\"]-(2028))>0.01)b.push(\"ror\"+': wanted 2028, got '+n[\"ror\"]);if(typeof n[\"firstRes\"]!=='number'||Math.abs(n[\"firstRes\"]-(2026))>0.01)b.push(\"firstRes\"+': wanted 2026, got '+n[\"firstRes\"]);return b.length?b.join('; '):true})()"
+  },
+  {
+   "name": "RNOR: abroad only 3 years (30 days a year): resident 7 of 10 and 1,550 days in seven, so ordinarily resident at once",
+   "eval": "(function(){var r=TB.calc[\"rnor-calculator\"]({\"kind\": \"citizen\", \"arr\": \"2026-04-01\", \"yrs\": 3, \"vis\": 30, \"hi\": false, \"notax\": false, \"after\": 365, \"inc\": 0, \"fin\": 0});var n=r.n||{},b=[];var st=function(s){return String(s||'').replace(/<[^>]+>/g,'').replace(/\\s+/g,' ')};if(typeof n[\"rnor\"]!=='number'||Math.abs(n[\"rnor\"]-(0))>0.01)b.push(\"rnor\"+': wanted 0, got '+n[\"rnor\"]);if(typeof n[\"ror\"]!=='number'||Math.abs(n[\"ror\"]-(2026))>0.01)b.push(\"ror\"+': wanted 2026, got '+n[\"ror\"]);return b.length?b.join('; '):true})()"
+  },
+  {
+   "name": "RNOR: arrive 1 Nov 2026: 151 days, none before: non-resident in 2026-27; resident from 2027-28; RNOR 2027-28 and 2028-29; 2029-30 has 881 days in seven and 2 resident years: ROR",
+   "eval": "(function(){var r=TB.calc[\"rnor-calculator\"]({\"kind\": \"citizen\", \"arr\": \"2026-11-01\", \"yrs\": 10, \"vis\": 0, \"hi\": false, \"notax\": false, \"after\": 365, \"inc\": 0, \"fin\": 0});var n=r.n||{},b=[];var st=function(s){return String(s||'').replace(/<[^>]+>/g,'').replace(/\\s+/g,' ')};if(typeof n[\"rnor\"]!=='number'||Math.abs(n[\"rnor\"]-(2))>0.01)b.push(\"rnor\"+': wanted 2, got '+n[\"rnor\"]);if(typeof n[\"ror\"]!=='number'||Math.abs(n[\"ror\"]-(2029))>0.01)b.push(\"ror\"+': wanted 2029, got '+n[\"ror\"]);if(typeof n[\"firstRes\"]!=='number'||Math.abs(n[\"firstRes\"]-(2027))>0.01)b.push(\"firstRes\"+': wanted 2027, got '+n[\"firstRes\"]);return b.length?b.join('; '):true})()"
+  },
+  {
+   "name": "RNOR: only 100 days a year after returning: ordinarily resident once seven years hold 365+4x100 = 765 days, in 2031-32; RNOR 2026 to 2030, five years",
+   "eval": "(function(){var r=TB.calc[\"rnor-calculator\"]({\"kind\": \"citizen\", \"arr\": \"2026-04-01\", \"yrs\": 10, \"vis\": 0, \"hi\": false, \"notax\": false, \"after\": 100, \"inc\": 0, \"fin\": 0});var n=r.n||{},b=[];var st=function(s){return String(s||'').replace(/<[^>]+>/g,'').replace(/\\s+/g,' ')};if(typeof n[\"rnor\"]!=='number'||Math.abs(n[\"rnor\"]-(5))>0.01)b.push(\"rnor\"+': wanted 5, got '+n[\"rnor\"]);if(typeof n[\"ror\"]!=='number'||Math.abs(n[\"ror\"]-(2031))>0.01)b.push(\"ror\"+': wanted 2031, got '+n[\"ror\"]);return b.length?b.join('; '):true})()"
+  },
+  {
+   "name": "RNOR: UAE-style citizen with income over 15 lakh and no tax: deemed resident every year abroad, so resident 10 of 10; 0 days in seven: RNOR 2026-27, 2027-28 (365), ROR 2028-29 (730)",
+   "eval": "(function(){var r=TB.calc[\"rnor-calculator\"]({\"kind\": \"citizen\", \"arr\": \"2026-04-01\", \"yrs\": 10, \"vis\": 0, \"hi\": true, \"notax\": true, \"after\": 365, \"inc\": 0, \"fin\": 0});var n=r.n||{},b=[];var st=function(s){return String(s||'').replace(/<[^>]+>/g,'').replace(/\\s+/g,' ')};if(typeof n[\"rnor\"]!=='number'||Math.abs(n[\"rnor\"]-(2))>0.01)b.push(\"rnor\"+': wanted 2, got '+n[\"rnor\"]);if(typeof n[\"ror\"]!=='number'||Math.abs(n[\"ror\"]-(2028))>0.01)b.push(\"ror\"+': wanted 2028, got '+n[\"ror\"]);return b.length?b.join('; '):true})()"
+  },
+  {
+   "name": "RNOR: value: 30 lakh Indian income, 10 lakh foreign. Tax on 30 lakh new regime 4,80,000 x 1.04 = 4,99,200; on 40 lakh 7,80,000 x 1.04 = 8,11,200; 3,12,000 a year x 2 RNOR years = 6,24,000",
+   "eval": "(function(){var r=TB.calc[\"rnor-calculator\"]({\"kind\": \"citizen\", \"arr\": \"2026-04-01\", \"yrs\": 10, \"vis\": 0, \"hi\": false, \"notax\": false, \"after\": 365, \"inc\": 3000000, \"fin\": 1000000});var n=r.n||{},b=[];var st=function(s){return String(s||'').replace(/<[^>]+>/g,'').replace(/\\s+/g,' ')};if(typeof n[\"saved\"]!=='number'||Math.abs(n[\"saved\"]-(624000))>0.01)b.push(\"saved\"+': wanted 624000, got '+n[\"saved\"]);return b.length?b.join('; '):true})()"
+  },
+  {
+   "name": "RNOR: no arrival date",
+   "eval": "(function(){var r=TB.calc[\"rnor-calculator\"]({\"kind\": \"citizen\", \"arr\": \"\", \"yrs\": 10, \"vis\": 0, \"hi\": false, \"notax\": false, \"after\": 365, \"inc\": 0, \"fin\": 0});var n=r.n||{},b=[];var st=function(s){return String(s||'').replace(/<[^>]+>/g,'').replace(/\\s+/g,' ')};if(!r.empty)b.push('wanted empty');return b.length?b.join('; '):true})()"
+  },
+  {
+   "name": "Accounts: NRE 6.5% on 10 lakh = 65,000, tax-free in India, nothing at home: keeps 65,000, 6.5%",
+   "eval": "(function(){var r=TB.calc[\"nre-nro-calculator\"]({\"amt\": 1000000, \"rnre\": 6.5, \"rnro\": 0, \"rfcnr\": 0, \"fx\": 0, \"country\": \"us\", \"hrate\": 0, \"trc\": \"y\", \"trate\": 0, \"other\": 0, \"regime\": \"new\"});var n=r.n||{},b=[];var st=function(s){return String(s||'').replace(/<[^>]+>/g,'').replace(/\\s+/g,' ')};if(typeof n[\"nre\"]!=='number'||Math.abs(n[\"nre\"]-(6.5))>0.01)b.push(\"nre\"+': wanted 6.5, got '+n[\"nre\"]);if(typeof n[\"nreNet\"]!=='number'||Math.abs(n[\"nreNet\"]-(65000))>0.01)b.push(\"nreNet\"+': wanted 65000, got '+n[\"nreNet\"]);return b.length?b.join('; '):true})()"
+  },
+  {
+   "name": "Accounts: NRO 6.5% = 65,000; other income 20 lakh. New regime tax on 20,65,000 = 20,000+40,000+60,000+80,000+16,250 = 2,16,250 x 1.04 = 2,24,900; on 20 lakh = 2,08,000; slab tax 16,900. Treaty 15% = 9,750 is lower: pays 9,750, keeps 55,250",
+   "eval": "(function(){var r=TB.calc[\"nre-nro-calculator\"]({\"amt\": 1000000, \"rnre\": 0, \"rnro\": 6.5, \"rfcnr\": 0, \"fx\": 0, \"country\": \"us\", \"hrate\": 0, \"trc\": \"y\", \"trate\": 0, \"other\": 2000000, \"regime\": \"new\"});var n=r.n||{},b=[];var st=function(s){return String(s||'').replace(/<[^>]+>/g,'').replace(/\\s+/g,' ')};if(typeof n[\"slab\"]!=='number'||Math.abs(n[\"slab\"]-(16900))>0.01)b.push(\"slab\"+': wanted 16900, got '+n[\"slab\"]);if(typeof n[\"treaty\"]!=='number'||Math.abs(n[\"treaty\"]-(9750))>0.01)b.push(\"treaty\"+': wanted 9750, got '+n[\"treaty\"]);if(typeof n[\"nroTax\"]!=='number'||Math.abs(n[\"nroTax\"]-(9750))>0.01)b.push(\"nroTax\"+': wanted 9750, got '+n[\"nroTax\"]);if(typeof n[\"nroNet\"]!=='number'||Math.abs(n[\"nroNet\"]-(55250))>0.01)b.push(\"nroNet\"+': wanted 55250, got '+n[\"nroNet\"]);if(typeof n[\"tds\"]!=='number'||Math.abs(n[\"tds\"]-(9750))>0.01)b.push(\"tds\"+': wanted 9750, got '+n[\"tds\"]);return b.length?b.join('; '):true})()"
+  },
+  {
+   "name": "Accounts: same, no treaty claim: TDS 65,000 x 31.2% = 20,280; final slab tax 16,900; keeps 48,100",
+   "eval": "(function(){var r=TB.calc[\"nre-nro-calculator\"]({\"amt\": 1000000, \"rnre\": 0, \"rnro\": 6.5, \"rfcnr\": 0, \"fx\": 0, \"country\": \"us\", \"hrate\": 0, \"trc\": \"n\", \"trate\": 0, \"other\": 2000000, \"regime\": \"new\"});var n=r.n||{},b=[];var st=function(s){return String(s||'').replace(/<[^>]+>/g,'').replace(/\\s+/g,' ')};if(typeof n[\"tds\"]!=='number'||Math.abs(n[\"tds\"]-(20280))>0.01)b.push(\"tds\"+': wanted 20280, got '+n[\"tds\"]);if(typeof n[\"nroTax\"]!=='number'||Math.abs(n[\"nroTax\"]-(16900))>0.01)b.push(\"nroTax\"+': wanted 16900, got '+n[\"nroTax\"]);if(typeof n[\"nroNet\"]!=='number'||Math.abs(n[\"nroNet\"]-(48100))>0.01)b.push(\"nroNet\"+': wanted 48100, got '+n[\"nroNet\"]);return b.length?b.join('; '):true})()"
+  },
+  {
+   "name": "Accounts: US tax rate 30%: home tax 19,500 beats India's 9,750 (credited), so NRE and NRO both keep 45,500",
+   "eval": "(function(){var r=TB.calc[\"nre-nro-calculator\"]({\"amt\": 1000000, \"rnre\": 6.5, \"rnro\": 6.5, \"rfcnr\": 0, \"fx\": 0, \"country\": \"us\", \"hrate\": 30, \"trc\": \"y\", \"trate\": 0, \"other\": 2000000, \"regime\": \"new\"});var n=r.n||{},b=[];var st=function(s){return String(s||'').replace(/<[^>]+>/g,'').replace(/\\s+/g,' ')};if(typeof n[\"nroNet\"]!=='number'||Math.abs(n[\"nroNet\"]-(45500))>0.01)b.push(\"nroNet\"+': wanted 45500, got '+n[\"nroNet\"]);if(typeof n[\"nreNet\"]!=='number'||Math.abs(n[\"nreNet\"]-(45500))>0.01)b.push(\"nreNet\"+': wanted 45500, got '+n[\"nreNet\"]);return b.length?b.join('; '):true})()"
+  },
+  {
+   "name": "Accounts: Indian income 0: 65,000 is under the 4 lakh nil slab, so no final tax; TDS 20,280 comes back; keeps 65,000",
+   "eval": "(function(){var r=TB.calc[\"nre-nro-calculator\"]({\"amt\": 1000000, \"rnre\": 0, \"rnro\": 6.5, \"rfcnr\": 0, \"fx\": 0, \"country\": \"us\", \"hrate\": 0, \"trc\": \"n\", \"trate\": 0, \"other\": 0, \"regime\": \"new\"});var n=r.n||{},b=[];var st=function(s){return String(s||'').replace(/<[^>]+>/g,'').replace(/\\s+/g,' ')};if(typeof n[\"nroTax\"]!=='number'||Math.abs(n[\"nroTax\"]-(0))>0.01)b.push(\"nroTax\"+': wanted 0, got '+n[\"nroTax\"]);if(typeof n[\"tds\"]!=='number'||Math.abs(n[\"tds\"]-(20280))>0.01)b.push(\"tds\"+': wanted 20280, got '+n[\"tds\"]);if(typeof n[\"nroNet\"]!=='number'||Math.abs(n[\"nroNet\"]-(65000))>0.01)b.push(\"nroNet\"+': wanted 65000, got '+n[\"nroNet\"]);return b.length?b.join('; '):true})()"
+  },
+  {
+   "name": "Accounts: FCNR 4% keeps 4%",
+   "eval": "(function(){var r=TB.calc[\"nre-nro-calculator\"]({\"amt\": 1000000, \"rnre\": 0, \"rnro\": 0, \"rfcnr\": 4, \"fx\": 0, \"country\": \"us\", \"hrate\": 0, \"trc\": \"y\", \"trate\": 0, \"other\": 0, \"regime\": \"new\"});var n=r.n||{},b=[];var st=function(s){return String(s||'').replace(/<[^>]+>/g,'').replace(/\\s+/g,' ')};if(typeof n[\"fcnr\"]!=='number'||Math.abs(n[\"fcnr\"]-(4))>0.01)b.push(\"fcnr\"+': wanted 4, got '+n[\"fcnr\"]);return b.length?b.join('; '):true})()"
+  },
+  {
+   "name": "Accounts: rupee falling 5%: NRE 6.5% is 1.065/1.05-1 = 1.43%, FCNR 4% wins",
+   "eval": "(function(){var r=TB.calc[\"nre-nro-calculator\"]({\"amt\": 1000000, \"rnre\": 6.5, \"rnro\": 0, \"rfcnr\": 4, \"fx\": 5, \"country\": \"us\", \"hrate\": 0, \"trc\": \"y\", \"trate\": 0, \"other\": 0, \"regime\": \"new\"});var n=r.n||{},b=[];var st=function(s){return String(s||'').replace(/<[^>]+>/g,'').replace(/\\s+/g,' ')};if(st(r.verdict).indexOf(\"FCNR(B)\")<0)b.push('verdict: '+st(r.verdict));return b.length?b.join('; '):true})()"
+  },
+  {
+   "name": "Accounts: UAE treaty 12.5% on 80,000 = 10,000, below slab 80,000 x 31.2% = 24,960; pays 10,000, keeps 70,000",
+   "eval": "(function(){var r=TB.calc[\"nre-nro-calculator\"]({\"amt\": 1000000, \"rnre\": 0, \"rnro\": 8, \"rfcnr\": 0, \"fx\": 0, \"country\": \"ae\", \"hrate\": 0, \"trc\": \"y\", \"trate\": 0, \"other\": 3000000, \"regime\": \"new\"});var n=r.n||{},b=[];var st=function(s){return String(s||'').replace(/<[^>]+>/g,'').replace(/\\s+/g,' ')};if(typeof n[\"nroTax\"]!=='number'||Math.abs(n[\"nroTax\"]-(10000))>0.01)b.push(\"nroTax\"+': wanted 10000, got '+n[\"nroTax\"]);if(typeof n[\"nroNet\"]!=='number'||Math.abs(n[\"nroNet\"]-(70000))>0.01)b.push(\"nroNet\"+': wanted 70000, got '+n[\"nroNet\"]);if(typeof n[\"treaty\"]!=='number'||Math.abs(n[\"treaty\"]-(10000))>0.01)b.push(\"treaty\"+': wanted 10000, got '+n[\"treaty\"]);return b.length?b.join('; '):true})()"
+  },
+  {
+   "name": "Accounts: no amount",
+   "eval": "(function(){var r=TB.calc[\"nre-nro-calculator\"]({\"amt\": 0, \"rnre\": 6, \"rnro\": 0, \"rfcnr\": 0, \"fx\": 0, \"country\": \"us\", \"hrate\": 0, \"trc\": \"y\", \"trate\": 0, \"other\": 0, \"regime\": \"new\"});var n=r.n||{},b=[];var st=function(s){return String(s||'').replace(/<[^>]+>/g,'').replace(/\\s+/g,' ')};if(!r.empty)b.push('wanted empty');return b.length?b.join('; '):true})()"
+  }
+ ]
+}

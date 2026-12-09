@@ -762,7 +762,7 @@ Q("tuition", "family", "Are my children’s school fees deductible?",
   kw="school fees tuition children", s=["itd"])
 
 # ---- more
-Q("what-is-this", "misc", "What can you do for me?",
+Q("what-is-this", "misc", "What can Ask TaxBachat do?",
   "I search TaxBachat’s own pages: {nb} tax breaks, its calculators and about a hundred common questions. I can also work out income tax "
   "on a salary in both regimes if you type the amount. I am not an AI chatbot, so for anything I don’t cover I will say so and offer "
   "to hand your question to Claude or ChatGPT.",

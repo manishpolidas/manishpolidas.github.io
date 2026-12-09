@@ -295,11 +295,11 @@
     }
     // what each amount is for: the nearest keyword within a short window decides
     amounts.forEach(function (a) {
-      var win = raw.slice(Math.max(0, a.start - 28), a.start) + " # " + raw.slice(a.end, a.end + 26), best = null, bestD = 1e9;
+      var bef = raw.slice(Math.max(0, a.start - 28), a.start), win = bef + " # " + raw.slice(a.end, a.end + 26), best = null, bestD = 1e9, bl = bef.length + 1;
       ROLES.forEach(function (r) {
         var rx = new RegExp(r[1].source, "g"), mm;
         while ((mm = rx.exec(win))) {
-          var pos = mm.index, d = pos < 28 ? 28 - (pos + mm[0].length) : pos - 28;
+          var pos = mm.index, d = pos < bl ? bl - (pos + mm[0].length) : pos - bl - 2;
           if (d < 0) d = 0;
           if (d < bestD) { bestD = d; best = r[0]; }
         }
@@ -419,7 +419,7 @@
       if (exact) s += 20;
       if (!best || s > best.s) best = { d: d, s: s, cover: cover, raw: h.score, exact: exact };
     });
-    var numeric = (TRIGGER.test(" " + low + " ") || (nums.gain && /\btax\b/.test(low)) || (nums.salary && /\btax(?:able)?\b/.test(low))) && (nums.salary || nums.gain || nums.amounts.length);
+    var numeric = (TRIGGER.test(" " + low + " ") || (nums.gain && /\btax\b/.test(low)) || (nums.salary && /\btax(?:able)?\b/.test(low) && !/\b(?:free|exempt|up ?to|upto|tak|nahi|limit)\b/.test(low))) && (nums.salary || nums.gain || nums.amounts.length);
     if (numeric) {
       var t = taxFor(nums, text);
       if (t) { res.tax = t; res.intent = "tax-calc"; }

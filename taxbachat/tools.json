@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 70,
+ "count": 73,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -150,6 +150,43 @@
    "empty": "Choose where you live for tax to start."
   },
   {
+   "slug": "form-16-reader",
+   "name": "Form 16 reader",
+   "group": "filing",
+   "blurb": "Pick your Form 16 or Form 130 PDF: your browser reads it, and you get your tax in both regimes, deductions missed and refund or tax due.",
+   "url": "https://manishpolidas.github.io/taxbachat/form-16-reader/",
+   "keywords": [
+    "form 16",
+    "form 130",
+    "form16",
+    "tds certificate",
+    "salary certificate",
+    "pdf",
+    "upload",
+    "read form 16",
+    "refund"
+   ],
+   "example": {
+    "yr": "2025-26",
+    "regime": "old",
+    "age": "35",
+    "s171": "1800000",
+    "exempt": "240000",
+    "hra": "240000",
+    "std": "50000",
+    "ptax": "2400",
+    "c80": "150000",
+    "nps1b": "50000",
+    "d80": "25000",
+    "taxable": "1282600",
+    "taxon": "197280",
+    "cess": "7891",
+    "net": "205170",
+    "tds": "205170"
+   },
+   "empty": "Choose your Form 16 or Form 130 PDF, or type the figures from it."
+  },
+  {
    "slug": "hra-calculator",
    "name": "HRA calculator",
    "group": "salary",
@@ -181,6 +218,30 @@
    "empty": "Enter your numbers to see the result."
   },
   {
+   "slug": "tds-reconciliation",
+   "name": "TDS reconciliation",
+   "group": "filing",
+   "blurb": "Match what you will declare with Form 16, Form 26AS and the AIS: TDS to claim, income you haven’t declared, and what to do about each mismatch.",
+   "url": "https://manishpolidas.github.io/taxbachat/tds-reconciliation/",
+   "keywords": [
+    "26as",
+    "168",
+    "ais",
+    "tds mismatch",
+    "reconcile",
+    "form 16",
+    "tis",
+    "annual information statement",
+    "missing tds"
+   ],
+   "example": {
+    "plan": "BLRS12345A  Sample Technologies Pvt Ltd  192  1800000  205170\nSample Bank Ltd  194A  42000  0\nMUMS12345B  Sample Mutual Fund  194  8000  0",
+    "as26": "BLRS12345A  Sample Technologies Pvt Ltd  192  1800000  205170\nDELS12345C  Sample Bank Ltd  194A  42000  4200",
+    "ais": "BLRS12345A  Sample Technologies Pvt Ltd  192  1800000  205170\nDELS12345C  Sample Bank Ltd  194A  42000  4200\nMUMS12345B  Sample Mutual Fund  194  8000  0\nSample Landlord Housing Co  194I  96000  9600"
+   },
+   "empty": "Add at least one line to the first list and one to Form 26AS or the AIS."
+  },
+  {
    "slug": "advance-tax-calculator",
    "name": "Advance tax calculator",
    "group": "tax",
@@ -206,6 +267,33 @@
     "p1": "22500"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "documents-checklist",
+   "name": "Documents checklist",
+   "group": "filing",
+   "blurb": "A personal list of the papers you need to file and to claim each break, with where to get each one. Ticks stay in your browser.",
+   "url": "https://manishpolidas.github.io/taxbachat/documents-checklist/",
+   "keywords": [
+    "documents",
+    "checklist",
+    "papers",
+    "proofs",
+    "rent receipts",
+    "form 10e",
+    "form 39",
+    "80g receipt",
+    "interest certificate",
+    "what to keep"
+   ],
+   "example": {
+    "hra_c": "1",
+    "c80": "1",
+    "d80": "1",
+    "cg_sh": "1",
+    "hl": "1"
+   },
+   "empty": "Tick what applies to you to get your list."
   },
   {
    "slug": "freelancer-tax-calculator",

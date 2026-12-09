@@ -191,8 +191,11 @@ Each runs in the browser; nothing you type leaves it.
 - [In-hand salary calculator](https://manishpolidas.github.io/taxbachat/in-hand-salary-calculator/): Your yearly CTC turned into monthly take-home: PF, gratuity, professional tax and income tax taken off, in both regimes.
 - [Income tax calculator](https://manishpolidas.github.io/taxbachat/income-tax-calculator/): Your tax in both regimes from every kind of income, which regime wins and why, and what’s left to pay.
 - [Which ITR form should I file?](https://manishpolidas.github.io/taxbachat/which-itr-form/): Answer a few questions to find whether you need ITR-1, 2, 3 or 4, with the reasons and the due date.
+- [Form 16 reader](https://manishpolidas.github.io/taxbachat/form-16-reader/): Pick your Form 16 or Form 130 PDF: your browser reads it, and you get your tax in both regimes, deductions missed and refund or tax due.
 - [HRA calculator](https://manishpolidas.github.io/taxbachat/hra-calculator/): How much of your house rent allowance is tax-free, what it saves, and 80GG if you pay rent but get no HRA.
+- [TDS reconciliation](https://manishpolidas.github.io/taxbachat/tds-reconciliation/): Match what you will declare with Form 16, Form 26AS and the AIS: TDS to claim, income you haven’t declared, and what to do about each mismatch.
 - [Advance tax calculator](https://manishpolidas.github.io/taxbachat/advance-tax-calculator/): What to pay by 15 June, September, December and March, what you’re short and the interest it costs.
+- [Documents checklist](https://manishpolidas.github.io/taxbachat/documents-checklist/): A personal list of the papers you need to file and to claim each break, with where to get each one. Ticks stay in your browser.
 - [Freelancer tax calculator](https://manishpolidas.github.io/taxbachat/freelancer-tax-calculator/): Freelance fees from India and abroad, with or without a job: 44ADA or actual profit, TDS, GST and what you keep.
 - [PPF calculator](https://manishpolidas.github.io/taxbachat/ppf-calculator/): What your PPF grows to by maturity and with extensions, year by year, and what paying by 5 April adds.
 - [Salary structure optimiser](https://manishpolidas.github.io/taxbachat/salary-structure-optimiser/): From your CTC, a pay structure to ask HR for: basic, HRA, employer NPS, meal cards and more, with tax before and after.

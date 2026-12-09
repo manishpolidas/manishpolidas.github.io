@@ -260,6 +260,7 @@ Each runs in the browser; nothing you type leaves it.
 
 ## Other pages
 
+- [Ask TaxBachat: tax questions answered from this site | TaxBachat](https://manishpolidas.github.io/taxbachat/ask/): Ask a tax question in English or Hinglish and get a short answer, the matching tax breaks and calculators, and your income tax worked out in both regimes. A search over TaxBachat’s own pages, not a chatbot.
 - [What changed in income tax and GST: Income-tax Act 2025, Finance Act 2026 | TaxBachat](https://manishpolidas.github.io/taxbachat/changes/): The Income-tax Act, 2025 and Rules, 2026, the Finance Acts of 2025 and 2026, new forms, CBDT notices and the September 2025 GST rate cut: date, who it affects, status and source.
 - [My TaxBachat: profiles, saved calculations and savings tracker | TaxBachat](https://manishpolidas.github.io/taxbachat/my/): Your profiles, saved calculations, favourite calculators and a tax-saving tracker for 2026-27, kept in this browser with no sign-up. Back it up, print it or open it in Excel.
 - [Tax guides for your situation, 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/guides/): Plain tax plans for tax year 2026-27: IT employees, first jobs, job changes, freelancers, NRIs, seniors, families, landlords, investors and more.

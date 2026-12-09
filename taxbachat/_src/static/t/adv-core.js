@@ -296,7 +296,7 @@
         var amt = k === "hra" ? mO.ex.hra : k === "home" ? -mO.hp : mO.c[k];
         if (!(amt > 0)) return;
         claimTotal += w;
-        claimCards.push(card({ slug: claimSlug(k, F), title: k === "gg" ? "Rent with no HRA, section 80GG" : null,
+        claimCards.push(card({ slug: claimSlug(k, F), title: k === "gg" ? "Rent with no HRA, section 80GG (now 134)" : null,
           worth: w >= 1 ? "about " + M(w) : "nothing more now", body: capNote[k] || "", dl: info(claimSlug(k, F) || "").dl || "" }));
       });
     } else if (nowN.c.enps > 0) {
@@ -497,7 +497,8 @@
     var good = function (t) { flags.push('<span class="ok">Fine:</span> ' + t); };
     var row = function (slug, label, entered, old, nw, cls) {
       if (!entered && !old && !nw) return;
-      rows.push({ cls: cls || (old || nw ? "" : "mu"), cells: [slug ? link(slug, label) : label, entered, old, nw] });
+      rows.push({ cls: cls || (old || nw ? "" : "mu"), label: label, e: entered,
+        cells: [(slug ? link(slug, label) : label) + (entered ? '<small class="adv-sm">You entered ' + M(entered) + "</small>" : ""), old, nw] });
       if (slug && used.indexOf(slug) < 0) used.push(slug);
     };
 
@@ -523,7 +524,7 @@
     items80.forEach(function (x) {
       var a = r.n(x[0]), ok = a;
       if (!a) return;
-      if (x[0] === "life" && sa && a > 0.1 * sa) { ok = 0.1 * sa; bad("only premiums up to 10% of the sum assured count (" + M(ok) + " of " + M(a) + ")."); }
+      if (x[0] === "life" && sa && a > 0.1 * sa) { ok = 0.1 * sa; bad("only premiums up to 10% of the sum assured count (" + M(ok) + " of " + M(a) + "); the limit is 15% if the person insured has a disability or a specified illness, and policies taken before April 2012 have other limits."); }
       if (x[0] === "ppf" && a > LIM.c80) { ok = LIM.c80; bad("PPF takes ₹1.5 lakh a year at most: the " + M(a - LIM.c80) + " above it earns no interest and gets no deduction."); }
       if (x[0] === "scss" && age && age < 60) bad("SCSS is for people 60 or older (55 to 60 for some who retired early).");
       if (x[0] === "fees" && kids === "3") bad("each parent can count tuition fees for two children only: leave out the third child’s fees.");
@@ -627,7 +628,7 @@
         gg = Math.max(0, Math.min(LIM.gg, 0.25 * ati, rent - 0.1 * ati));
         good("with no HRA in your pay, rent counts under 80GG: the least of ₹60,000, 25% of your income and rent over 10% of it. File the declaration with your return.");
       }
-      row(null, "Rent with no HRA (80GG)", rent, gg, 0);
+      row(null, "Rent with no HRA (80GG, now 134)", rent, gg, 0);
     } else if (hra || rent) row("hra-exemption", "HRA exemption", rent, hraEx, 0);
     var g50 = r.n("g50"), g100 = r.n("g100"), ggc = r.n("ggc"), agti = Math.max(0, ati - gg);
     var q50 = Math.min(g50, 0.1 * agti), g80 = 0.5 * q50;
@@ -647,7 +648,7 @@
     var tNew = TB.tax.compute({ regime: "new", age: age, resident: res, salary: S, other: oth, ded: dedNew });
     var savedOld = base.old.total - tOld.total, savedNew = base["new"].total - tNew.total, bestOld = tOld.total < tNew.total;
     var entered = 0;
-    rows.forEach(function (x) { if (x.cls !== "hi" && typeof x.cells[1] === "number") entered += x.cells[1]; });
+    rows.forEach(function (x) { if (x.cls !== "hi" && typeof x.e === "number") entered += x.e; });
 
     var papers = [];
     used.forEach(function (s) { info(s).need.forEach(function (p) { if (papers.indexOf(p) < 0) papers.push(p); }); });
@@ -666,7 +667,7 @@
       verdict: verdict, sub: sub, html: html, n: n,
       cmp: [{ label: "Old regime, with these", value: tOld.total, win: bestOld, rows: [["Counts", allowOld], ["Tax saved", savedOld]] },
         { label: "New regime, with these", value: tNew.total, win: !bestOld, rows: [["Counts", allowNew], ["Tax saved", savedNew]] }],
-      table: rows.length ? { head: ["Deduction", "You entered", "Counts, old regime", "Counts, new regime"], rows: rows, foot: ["Total", entered, allowOld, allowNew] } : null,
+      table: rows.length ? { head: ["Deduction", "Old regime", "New regime"], rows: rows, foot: ["Total (you entered " + M(entered) + ")", allowOld, allowNew] } : null,
       hint: bads ? "<b>" + bads + " thing" + (bads === 1 ? "" : "s") + " to fix.</b> See What to check below; the totals already leave out what doesn’t count." : "",
       work: [["Income", "Salary " + M(S) + (oth ? " and other income " + M(oth) : ""), S + oth],
         ["Old regime tax with no deductions", "", base.old.total], ["Less what counts in the old regime", "HRA, home-loan interest and Chapter VI-A deductions", -allowOld],
@@ -674,7 +675,7 @@
         ["Less what counts in the new regime", "Employer NPS only", -allowNew], ["New regime tax with them", "", tNew.total]],
       notes: ["Tax year 2026-27. We count each item once, inside its own limit and any limit it shares; amounts over a limit are shown but not counted.",
         S && !r.g("basic") ? "We took basic pay as half your salary (" + M(basic) + "), for HRA and the NPS limits." : ""].filter(Boolean),
-      csv: [["Deduction", "You entered", "Counts, old regime", "Counts, new regime"]].concat(rows.map(function (x) { return [T0(x.cells[0]), x.cells[1], x.cells[2], x.cells[3]]; }),
+      csv: [["Deduction", "You entered", "Counts, old regime", "Counts, new regime"]].concat(rows.map(function (x) { return [T0(x.label), x.e, x.cells[1], x.cells[2]]; }),
         [["Total", entered, allowOld, allowNew], ["Tax with these", "", tOld.total, tNew.total], ["Tax saved", "", savedOld, savedNew]]),
       share: "My deductions for 2026-27: about " + M(allowOld) + " count in the old regime. Check yours:"
     };
@@ -810,7 +811,7 @@
       var sub = [x.amt ? "Planned " + M(x.amt) : "", when].filter(Boolean).join(" · ");
       var cnt = m ? (counts || (old || BOTH[m[0]] ? 0 : "Old regime only")) : "Not counted";
       recs.push({ name: b.name, amt: x.amt, cnt: cnt, worth: m ? worth[k] : "", still: o.kind === "inv" ? still : "", mon: mon >= 1 ? Math.round(mon) : "", when: d ? d.long : "" });
-      tbl.push({ cls: !m ? "mu" : counts ? "" : "mu", cells: [link(x.slug, b.name) + (sub ? '<br><small class="adv-sm">' + TB.esc(sub) + "</small>" : ""),
+      tbl.push({ cls: !m ? "mu" : counts ? "" : "mu", cells: [link(x.slug, b.name) + (sub ? '<small class="adv-sm">' + TB.esc(sub) + "</small>" : ""),
         cnt, m ? worth[k] : "", o.kind === "inv" ? still : "", mon >= 1 ? Math.round(mon) : ""] });
     });
     if (monthly >= 1 && months) monthEnds(day, months).forEach(function (e) {

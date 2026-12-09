@@ -15,10 +15,14 @@ CORE = Path(__file__).resolve().parent.parent / "static" / "t" / "adv-core.js"
 SOURCES = [
     ("Income Tax Department: Income-tax Act, 2025 and Rules", "https://www.incometaxindia.gov.in/"),
     ("Income-tax e-filing portal: deductions and the regime choice", "https://www.incometax.gov.in/iec/foportal/"),
+    ("Income Tax Department: section 134 of the Income-tax Act, 2025 (rent paid with no HRA, was 80GG)",
+     "https://www.incometaxindia.gov.in/w/section-134-94"),
+    ("TaxGuru: Chapter VI-A deductions reorganised as Chapter VIII of the Income-tax Act, 2025",
+     "https://taxguru.in/income-tax/chapter-vi-a-deductions-reorganised-chapter-viii-income-tax-act-2025.html"),
     ("PFRDA: NPS, NPS Vatsalya and the 80CCD deductions", "https://www.pfrda.org.in/"),
     ("National Savings Institute: PPF, NSC, SCSS and Sukanya Samriddhi", "https://www.nsiindia.gov.in/"),
 ]
-VERIFIED = "2026-12-08"
+VERIFIED = "2026-12-09"
 
 CSS = """
 .adv-cols{columns:2;column-gap:36px}
@@ -28,7 +32,7 @@ CSS = """
 .adv-sec h3{font-size:16.5px;font-weight:700;margin:0;padding-bottom:6px;border-bottom:2px solid var(--ink)}
 .adv-in{font-size:14px;color:var(--muted);margin:8px 0 0;line-height:1.45}
 .adv-it{padding:12px 0;border-bottom:1px solid var(--hair)}
-.tt td:first-child,.tt th:first-child{min-width:168px}
+.tt td:first-child,.tt th:first-child{min-width:150px}
 .adv-sm{display:block;font-size:12.5px;font-weight:400;color:var(--muted);margin-top:2px}
 .adv-it p{margin:4px 0 0;font-size:14.5px;line-height:1.45}
 .adv-it .adv-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 14px;margin:0;font-size:15.5px}
@@ -414,6 +418,10 @@ def tools(ui):
                  "return."),
                 ("Do I need to send the papers with my return?", "No, but keep them for at least six years: the tax "
                  "department can ask for them, and your employer may ask for them before it counts a deduction."),
+                ("Why do the sections have two numbers?", "The Income-tax Act, 2025 replaced the 1961 Act from 1 April 2026 and "
+                 "renumbered the sections. 80C is now section 123, 80CCD is 124, 80D is 126, 80DD is 127, 80DDB is 128, "
+                 "80E is 129, 80EEA is 131, 80G is 133, 80GG is 134, 80GGC is 137, 80TTA and 80TTB are 153 and 80U is 154. "
+                 "Your employer’s forms and most advisers still use the old numbers."),
                 ("Why is my interest added to my income?", "Interest is taxable income. 80TTA and 80TTB take part of it "
                  "off again, so we add it in both regimes to keep the comparison fair."),
             ])),

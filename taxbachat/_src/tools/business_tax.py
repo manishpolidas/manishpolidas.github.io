@@ -402,7 +402,8 @@ def tools(ui):
                 "old rules) by the return’s due date. With business income, once you leave you can come back to the "
                 "new regime only once.",
                 "<b>GST.</b> Register within 30 days of your fees for the financial year crossing ₹20 lakh (₹10 lakh "
-                "in Manipur, Mizoram, Nagaland and Tripura). Export fees count towards the limit. Indian clients then "
+                "in Manipur, Mizoram, Nagaland and Tripura; confirm your state’s limit on the GST portal). Export fees count "
+                "towards the limit. Indian clients then "
                 "pay 18% GST on top, and exports can go out without GST under a Letter of Undertaking: see the "
                 f"{tool('gst-export-checker', 'GST export checker')} and the "
                 f"{tool('gst-registration-checker', 'GST registration checker')}.",

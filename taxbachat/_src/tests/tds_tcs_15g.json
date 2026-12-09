@@ -1,0 +1,110 @@
+{
+ "page": "form-15g-15h-checker/",
+ "fn": "form-15g-15h-checker",
+ "tol": 1,
+ "cases": [
+  {
+   "name": "Income 4 lakh, new regime: slab tax nil, can give",
+   "in": {
+    "inc": 400000
+   },
+   "expect": {
+    "n.ok": 1,
+    "n.tax": 0
+   }
+  },
+  {
+   "name": "Income 12 lakh, new regime: tax 60,000 wiped by the rebate, can give",
+   "in": {
+    "inc": 1200000
+   },
+   "expect": {
+    "n.ok": 1,
+    "n.tax": 0
+   }
+  },
+  {
+   "name": "Income 13 lakh new: slab 20,000+40,000+15,000 = 75,000, no relief (above 1 lakh excess), +4% cess = 78,000: can't give",
+   "in": {
+    "inc": 1300000
+   },
+   "expect": {
+    "n.ok": 0,
+    "n.tax": 78000
+   }
+  },
+  {
+   "name": "Non-resident can't give it",
+   "in": {
+    "inc": 300000,
+    "res": "nr"
+   },
+   "expect": {
+    "n.ok": 0
+   }
+  },
+  {
+   "name": "A company can't give it",
+   "in": {
+    "inc": 300000,
+    "who": "oth"
+   },
+   "expect": {
+    "n.ok": 0
+   }
+  },
+  {
+   "name": "Old regime, 60+, income 4.5 lakh: 5% of 1.5 lakh = 7,500 under 12,500 rebate: nil, can give",
+   "in": {
+    "inc": 450000,
+    "regime": "old",
+    "age": "s60"
+   },
+   "expect": {
+    "n.ok": 1,
+    "n.tax": 0
+   }
+  },
+  {
+   "name": "Old regime, under 60, income 6 lakh: 12,500+20,000 = 32,500 +4% = 33,800: can't give",
+   "in": {
+    "inc": 600000,
+    "regime": "old"
+   },
+   "expect": {
+    "n.ok": 0,
+    "n.tax": 33800
+   }
+  },
+  {
+   "name": "Senior with 90,000 bank interest: limit 1 lakh, no TDS anyway",
+   "in": {
+    "inc": 300000,
+    "age": "s60",
+    "pamt": 90000
+   },
+   "expect": {
+    "n.limit": 100000,
+    "n.needs": 0
+   }
+  },
+  {
+   "name": "Under 60 with 60,000 bank interest: limit 50,000, needs the form",
+   "in": {
+    "inc": 300000,
+    "pamt": 60000
+   },
+   "expect": {
+    "n.limit": 50000,
+    "n.needs": 1
+   }
+  },
+  {
+   "name": "Nothing entered: empty",
+   "in": {},
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

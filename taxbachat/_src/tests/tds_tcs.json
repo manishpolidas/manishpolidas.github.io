@@ -1,0 +1,197 @@
+{
+ "page": "tds-rate-finder/",
+ "fn": "tds-rate-finder",
+ "tol": 1,
+ "cases": [
+  {
+   "name": "Fees 3,00,000 over the 50,000 limit: 10% of 3,00,000 = 30,000",
+   "in": {
+    "pay": "prof",
+    "amt": 300000
+   },
+   "expect": {
+    "n.tds": 30000,
+    "n.base": 300000
+   }
+  },
+  {
+   "name": "Fees 40,000 are under the 50,000 limit: nil",
+   "in": {
+    "pay": "prof",
+    "amt": 40000
+   },
+   "expect": {
+    "n.tds": 0
+   }
+  },
+  {
+   "name": "Fees 3,00,000, no PAN: 20% = 60,000",
+   "in": {
+    "pay": "prof",
+    "amt": 300000,
+    "pan": "n"
+   },
+   "expect": {
+    "n.tds": 60000
+   }
+  },
+  {
+   "name": "Bank interest 60,000, under 60: over 50,000 so 10% = 6,000",
+   "in": {
+    "pay": "int-bank",
+    "amt": 60000
+   },
+   "expect": {
+    "n.tds": 6000
+   }
+  },
+  {
+   "name": "Bank interest 60,000, senior: under the 1 lakh limit, nil",
+   "in": {
+    "pay": "int-bank-senior",
+    "amt": 60000
+   },
+   "expect": {
+    "n.tds": 0
+   }
+  },
+  {
+   "name": "Goods 70 lakh: only 20 lakh above 50 lakh taxed at 0.1% = 2,000",
+   "in": {
+    "pay": "goods",
+    "amt": 7000000
+   },
+   "expect": {
+    "n.tds": 2000
+   }
+  },
+  {
+   "name": "Goods 20 lakh after 40 lakh earlier: total 60 lakh, 10 lakh excess, 0.1% = 1,000",
+   "in": {
+    "pay": "goods",
+    "amt": 2000000,
+    "prior": 4000000
+   },
+   "expect": {
+    "n.tds": 1000
+   }
+  },
+  {
+   "name": "Contractor (individual payee) single payment 25,000: under 30,000 and 1 lakh, nil",
+   "in": {
+    "pay": "contr-i",
+    "amt": 25000
+   },
+   "expect": {
+    "n.tds": 0
+   }
+  },
+  {
+   "name": "Contractor single payment 35,000: above 30,000, 1% = 350",
+   "in": {
+    "pay": "contr-i",
+    "amt": 35000
+   },
+   "expect": {
+    "n.tds": 350
+   }
+  },
+  {
+   "name": "Contractor 25,000 after 90,000 earlier: total 1,15,000 passes 1 lakh, 1% of 1,15,000 = 1,150",
+   "in": {
+    "pay": "contr-i",
+    "amt": 25000,
+    "prior": 90000
+   },
+   "expect": {
+    "n.tds": 1150
+   }
+  },
+  {
+   "name": "Property 50 lakh: at the limit, 1% = 50,000",
+   "in": {
+    "pay": "property",
+    "amt": 5000000
+   },
+   "expect": {
+    "n.tds": 50000
+   }
+  },
+  {
+   "name": "Lottery win 10,000: not above 10,000, nil",
+   "in": {
+    "pay": "lottery",
+    "amt": 10000
+   },
+   "expect": {
+    "n.tds": 0
+   }
+  },
+  {
+   "name": "Lottery win 10,001: 30% = 3,000.3, rounded 3,000",
+   "in": {
+    "pay": "lottery",
+    "amt": 10001
+   },
+   "expect": {
+    "n.tds": 3000
+   }
+  },
+  {
+   "name": "E-commerce sale 8,00,000, no PAN: 5% = 40,000",
+   "in": {
+    "pay": "ecom",
+    "amt": 800000,
+    "pan": "n"
+   },
+   "expect": {
+    "n.tds": 40000
+   }
+  },
+  {
+   "name": "Dividend 9,000 under 10,000: nil",
+   "in": {
+    "pay": "dividend",
+    "amt": 9000
+   },
+   "expect": {
+    "n.tds": 0
+   }
+  },
+  {
+   "name": "EPF withdrawal 60,000: 10% = 6,000",
+   "in": {
+    "pay": "epf",
+    "amt": 60000
+   },
+   "expect": {
+    "n.tds": 6000
+   }
+  },
+  {
+   "name": "Search 194j finds professional and technical fees: 2 matches",
+   "in": {
+    "q": "194j"
+   },
+   "expect": {
+    "n.matches": 2
+   }
+  },
+  {
+   "name": "Nothing chosen: empty",
+   "in": {},
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Salary has no single rate",
+   "in": {
+    "pay": "salary"
+   },
+   "expect": {
+    "verdict": "~Slab rates"
+   }
+  }
+ ]
+}

@@ -1,0 +1,301 @@
+{
+ "page": "refund-estimator/",
+ "fn": "refund-estimator",
+ "tol": 1,
+ "cases": [
+  {
+   "name": "Nothing typed: empty",
+   "in": {},
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Meera: tax 85,000, TDS 1,10,000, on time: refund 25,000; 1 Apr to 1 Oct 2026 is 7 months (the 1st counts as a part month); 25,000 × 0.5% × 7 = 875",
+   "in": {
+    "yr": "2025-26",
+    "tax": 85000,
+    "tds": 110000,
+    "filed": "on",
+    "rdate": "2026-10-01"
+   },
+   "expect": {
+    "n.refund": 25000,
+    "n.months": 7,
+    "n.interest": 875,
+    "n.perMonth": 125,
+    "verdict": "~₹25,000"
+   }
+  },
+  {
+   "name": "Tax 1,00,000 against TDS 60,000 and advance tax 30,000: ₹10,000 still due, no refund",
+   "in": {
+    "tax": 100000,
+    "tds": 60000,
+    "adv": 30000
+   },
+   "expect": {
+    "n.due": 10000,
+    "n.refund": 0,
+    "n.paid": 90000,
+    "verdict": "~You owe"
+   }
+  },
+  {
+   "name": "Refund of 5,000 on tax of 1,00,000 is under 10% (10,000): no interest even with a refund date",
+   "in": {
+    "tax": 100000,
+    "tds": 105000,
+    "filed": "on",
+    "rdate": "2026-10-01"
+   },
+   "expect": {
+    "n.refund": 5000,
+    "n.interest": 0
+   }
+  },
+  {
+   "name": "Refund exactly 10% of tax (tax 1,00,000, paid 1,10,000) is not under 10%: 10,000 × 0.5% × 7 months = 350",
+   "in": {
+    "tax": 100000,
+    "tds": 110000,
+    "filed": "on",
+    "rdate": "2026-10-01"
+   },
+   "expect": {
+    "n.refund": 10000,
+    "n.interest": 350
+   }
+  },
+  {
+   "name": "Filed late on 10 Sep 2026, refund 20 Nov: tax 50,000, TDS 80,000, refund 30,000; 10 Sep to 20 Nov is 3 part months; 30,000 × 0.5% × 3 = 450",
+   "in": {
+    "tax": 50000,
+    "tds": 80000,
+    "filed": "late",
+    "fdate": "2026-09-10",
+    "rdate": "2026-11-20"
+   },
+   "expect": {
+    "n.refund": 30000,
+    "n.months": 3,
+    "n.interest": 450
+   }
+  },
+  {
+   "name": "Refund date before the filing date is impossible: empty with a message",
+   "in": {
+    "tax": 50000,
+    "tds": 80000,
+    "filed": "late",
+    "fdate": "2026-11-20",
+    "rdate": "2026-09-10"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~before the date you filed"
+   }
+  },
+  {
+   "name": "₹15L salary, new regime 2025-26: 14.25L taxable, 20,000 + 40,000 + 33,750 = 93,750 + 4% cess = 97,500; TDS 1,00,000 so refund 2,500",
+   "in": {
+    "yr": "2025-26",
+    "regime": "new",
+    "sal": 1500000,
+    "tds": 100000
+   },
+   "expect": {
+    "n.tax": 97500,
+    "n.refund": 2500
+   }
+  },
+  {
+   "name": "Salary ₹12.75L new regime: taxable ₹12L, nil tax after rebate; TDS 30,000 is all refunded",
+   "in": {
+    "regime": "new",
+    "sal": 1275000,
+    "tds": 30000
+   },
+   "expect": {
+    "n.tax": 0,
+    "n.refund": 30000
+   }
+  },
+  {
+   "name": "A typed tax of 0 with TDS 5,000 and refund on 20 Apr 2026: refund 5,000, 1 part month, 5,000 × 0.5% = 25",
+   "in": {
+    "tax": 0,
+    "tds": 5000,
+    "filed": "on",
+    "rdate": "2026-04-20"
+   },
+   "expect": {
+    "n.refund": 5000,
+    "n.months": 1,
+    "n.interest": 25
+   }
+  },
+  {
+   "name": "Self-assessment tax of 60,000 against tax 50,000 with no TDS: refund 10,000 but none is TDS/TCS/advance tax, so interest base 0",
+   "in": {
+    "tax": 50000,
+    "sat": 60000,
+    "filed": "on",
+    "rdate": "2026-10-01"
+   },
+   "expect": {
+    "n.refund": 10000,
+    "n.base": 0,
+    "n.interest": 0
+   }
+  },
+  {
+   "name": "On the due date, 31 July 2026, no fee or interest",
+   "eval": "(function(){var V=function(o){var v={_given:{}};for(var k in o){v[k]=o[k];v._given[k]=true}return v};var r=TB.ret.late(V({\"yr\": \"2025-26\", \"kind\": \"sal\", \"inc\": 1200000, \"unpaid\": 40000, \"fdate\": \"2026-07-31\"}));var o=[(function(){var x=r.n.status;return x===\"ontime\"||'n.status: got '+JSON.stringify(x)})(),(function(){var x=r.n.total;return x===0||'n.total: got '+JSON.stringify(x)})()].filter(function(z){return z!==true});return o.length?o.join('; '):true})()"
+  },
+  {
+   "name": "Arun: income 12L so fee 5,000; unpaid 40,000; filed 20 Dec 2026: Aug to Dec is 5 months; 40,000 × 1% × 5 = 2,000; total 7,000",
+   "eval": "(function(){var V=function(o){var v={_given:{}};for(var k in o){v[k]=o[k];v._given[k]=true}return v};var r=TB.ret.late(V({\"yr\": \"2025-26\", \"kind\": \"sal\", \"inc\": 1200000, \"unpaid\": 40000, \"fdate\": \"2026-12-20\"}));var o=[(function(){var x=r.n.fee;return x===5000||'n.fee: got '+JSON.stringify(x)})(),(function(){var x=r.n.months;return x===5||'n.months: got '+JSON.stringify(x)})(),(function(){var x=r.n.interest;return x===2000||'n.interest: got '+JSON.stringify(x)})(),(function(){var x=r.n.total;return x===7000||'n.total: got '+JSON.stringify(x)})(),(function(){var x=r.n.lastTotal;return x===7000||'n.lastTotal: got '+JSON.stringify(x)})()].filter(function(z){return z!==true});return o.length?o.join('; '):true})()"
+  },
+  {
+   "name": "Income exactly ₹5,00,000: fee 1,000; filed 1 Aug 2026, one day late is 1 month; no unpaid tax so total 1,000",
+   "eval": "(function(){var V=function(o){var v={_given:{}};for(var k in o){v[k]=o[k];v._given[k]=true}return v};var r=TB.ret.late(V({\"yr\": \"2025-26\", \"kind\": \"sal\", \"inc\": 500000, \"unpaid\": 0, \"fdate\": \"2026-08-01\"}));var o=[(function(){var x=r.n.fee;return x===1000||'n.fee: got '+JSON.stringify(x)})(),(function(){var x=r.n.months;return x===1||'n.months: got '+JSON.stringify(x)})(),(function(){var x=r.n.total;return x===1000||'n.total: got '+JSON.stringify(x)})()].filter(function(z){return z!==true});return o.length?o.join('; '):true})()"
+  },
+  {
+   "name": "Income ₹5,00,001: fee 5,000",
+   "eval": "(function(){var V=function(o){var v={_given:{}};for(var k in o){v[k]=o[k];v._given[k]=true}return v};var r=TB.ret.late(V({\"yr\": \"2025-26\", \"kind\": \"sal\", \"inc\": 500001, \"unpaid\": 0, \"fdate\": \"2026-08-15\"}));var o=[(function(){var x=r.n.fee;return x===5000||'n.fee: got '+JSON.stringify(x)})()].filter(function(z){return z!==true});return o.length?o.join('; '):true})()"
+  },
+  {
+   "name": "Filed on 1 Sep 2026 is a second month (1 to 31 Aug is one): unpaid 10,000 gives interest 200, fee 1,000, total 1,200",
+   "eval": "(function(){var V=function(o){var v={_given:{}};for(var k in o){v[k]=o[k];v._given[k]=true}return v};var r=TB.ret.late(V({\"yr\": \"2025-26\", \"kind\": \"sal\", \"inc\": 300000, \"unpaid\": 10000, \"fdate\": \"2026-09-01\"}));var o=[(function(){var x=r.n.months;return x===2||'n.months: got '+JSON.stringify(x)})(),(function(){var x=r.n.interest;return x===200||'n.interest: got '+JSON.stringify(x)})(),(function(){var x=r.n.total;return x===1200||'n.total: got '+JSON.stringify(x)})()].filter(function(z){return z!==true});return o.length?o.join('; '):true})()"
+  },
+  {
+   "name": "After the belated date (1 Jan 2027): closed; had you filed on 31 Dec: fee 5,000 + 10,000 × 1% × 5 months = 5,500",
+   "eval": "(function(){var V=function(o){var v={_given:{}};for(var k in o){v[k]=o[k];v._given[k]=true}return v};var r=TB.ret.late(V({\"yr\": \"2025-26\", \"kind\": \"sal\", \"inc\": 1000000, \"unpaid\": 10000, \"fdate\": \"2027-01-01\"}));var o=[(function(){var x=r.n.status;return x===\"closed\"||'n.status: got '+JSON.stringify(x)})(),(function(){var x=r.n.lastTotal;return x===5500||'n.lastTotal: got '+JSON.stringify(x)})()].filter(function(z){return z!==true});return o.length?o.join('; '):true})()"
+  },
+  {
+   "name": "Part payment: unpaid 1,00,000, 60,000 paid 15 Sep, filed 31 Dec; 5 months total, 2 on the whole (Aug, Sep): 2,000 + 40,000 × 1% × 3 = 1,200 = 3,200; fee 5,000; total 8,200",
+   "eval": "(function(){var V=function(o){var v={_given:{}};for(var k in o){v[k]=o[k];v._given[k]=true}return v};var r=TB.ret.late(V({\"yr\": \"2025-26\", \"kind\": \"sal\", \"inc\": 1000000, \"unpaid\": 100000, \"pay\": 60000, \"payon\": \"2026-09-15\", \"fdate\": \"2026-12-31\"}));var o=[(function(){var x=r.n.interest;return x===3200||'n.interest: got '+JSON.stringify(x)})(),(function(){var x=r.n.total;return x===8200||'n.total: got '+JSON.stringify(x)})()].filter(function(z){return z!==true});return o.length?o.join('; '):true})()"
+  },
+  {
+   "name": "Audit case 2025-26: due date extended to 21 Nov 2026, so 21 Nov is on time",
+   "eval": "(function(){var V=function(o){var v={_given:{}};for(var k in o){v[k]=o[k];v._given[k]=true}return v};var r=TB.ret.late(V({\"yr\": \"2025-26\", \"kind\": \"aud\", \"inc\": 2000000, \"unpaid\": 0, \"fdate\": \"2026-11-21\"}));var o=[(function(){var x=r.n.status;return x===\"ontime\"||'n.status: got '+JSON.stringify(x)})()].filter(function(z){return z!==true});return o.length?o.join('; '):true})()"
+  },
+  {
+   "name": "Audit case filed 22 Nov 2026: 1 month; unpaid 50,000 gives 500 interest; fee 5,000; total 5,500",
+   "eval": "(function(){var V=function(o){var v={_given:{}};for(var k in o){v[k]=o[k];v._given[k]=true}return v};var r=TB.ret.late(V({\"yr\": \"2025-26\", \"kind\": \"aud\", \"inc\": 2000000, \"unpaid\": 50000, \"fdate\": \"2026-11-22\"}));var o=[(function(){var x=r.n.months;return x===1||'n.months: got '+JSON.stringify(x)})(),(function(){var x=r.n.interest;return x===500||'n.interest: got '+JSON.stringify(x)})(),(function(){var x=r.n.total;return x===5500||'n.total: got '+JSON.stringify(x)})()].filter(function(z){return z!==true});return o.length?o.join('; '):true})()"
+  },
+  {
+   "name": "Business without audit: 31 Aug 2026 is on time",
+   "eval": "(function(){var V=function(o){var v={_given:{}};for(var k in o){v[k]=o[k];v._given[k]=true}return v};var r=TB.ret.late(V({\"yr\": \"2025-26\", \"kind\": \"biz\", \"inc\": 900000, \"unpaid\": 0, \"fdate\": \"2026-08-31\"}));var o=[(function(){var x=r.n.status;return x===\"ontime\"||'n.status: got '+JSON.stringify(x)})()].filter(function(z){return z!==true});return o.length?o.join('; '):true})()"
+  },
+  {
+   "name": "2026-27: due 31 July 2027; 1 Aug 2027 is late (belated to 31 Dec 2027), fee 5,000",
+   "eval": "(function(){var V=function(o){var v={_given:{}};for(var k in o){v[k]=o[k];v._given[k]=true}return v};var r=TB.ret.late(V({\"yr\": \"2026-27\", \"kind\": \"sal\", \"inc\": 900000, \"unpaid\": 0, \"fdate\": \"2027-08-01\"}));var o=[(function(){var x=r.n.status;return x===\"belated\"||'n.status: got '+JSON.stringify(x)})(),(function(){var x=r.n.fee;return x===5000||'n.fee: got '+JSON.stringify(x)})()].filter(function(z){return z!==true});return o.length?o.join('; '):true})()"
+  },
+  {
+   "name": "No income typed: empty (the fee depends on it)",
+   "eval": "(function(){var r=TB.ret.late({_given:{},yr:'2025-26',kind:'sal',fdate:'2026-12-01'});return r.empty===true||'not empty'})()"
+  },
+  {
+   "name": "Rani 2023-24, base 15L + 2L left out, new regime: 2,18,400 − 1,56,000 = 62,400; 9 Dec 2026 is tier 2 (50%); 234A 29 months + 234B 33 = 62 × 624 = 38,688; extra 50% × 1,01,088 = 50,544; total 1,51,632",
+   "eval": "(function(){var V=function(o){var v={_given:{}};for(var k in o){v[k]=o[k];v._given[k]=true}return v};var r=TB.ret.updated(V({\"yr\": \"2023-24\", \"regime\": \"new\", \"base\": 1500000, \"extra\": 200000, \"when\": \"2026-12-09\", \"age\": 30}));var o=[(function(){var x=r.n.tax;return x===62400||'n.tax: got '+JSON.stringify(x)})(),(function(){var x=r.n.tier;return x===2||'n.tier: got '+JSON.stringify(x)})(),(function(){var x=r.n.m234a;return x===29||'n.m234a: got '+JSON.stringify(x)})(),(function(){var x=r.n.m234b;return x===33||'n.m234b: got '+JSON.stringify(x)})(),(function(){var x=r.n.interest;return x===38688||'n.interest: got '+JSON.stringify(x)})(),(function(){var x=r.n.extra;return x===50544||'n.extra: got '+JSON.stringify(x)})(),(function(){var x=r.n.total;return x===151632||'n.total: got '+JSON.stringify(x)})()].filter(function(z){return z!==true});return o.length?o.join('; '):true})()"
+  },
+  {
+   "name": "2021-22, ₹1L at 30% with cess = 31,200; 9 Dec 2026 is the 70% band; 53 + 57 months = 110 × 312 = 34,320; extra 70% × 65,520 = 45,864; total 1,11,384",
+   "eval": "(function(){var V=function(o){var v={_given:{}};for(var k in o){v[k]=o[k];v._given[k]=true}return v};var r=TB.ret.updated(V({\"yr\": \"2021-22\", \"extra\": 100000, \"rate\": 30, \"when\": \"2026-12-09\", \"base\": 0, \"age\": 0}));var o=[(function(){var x=r.n.tax;return x===31200||'n.tax: got '+JSON.stringify(x)})(),(function(){var x=r.n.tier;return x===4||'n.tier: got '+JSON.stringify(x)})(),(function(){var x=r.n.interest;return x===34320||'n.interest: got '+JSON.stringify(x)})(),(function(){var x=r.n.extra;return x===45864||'n.extra: got '+JSON.stringify(x)})(),(function(){var x=r.n.total;return x===111384||'n.total: got '+JSON.stringify(x)})()].filter(function(z){return z!==true});return o.length?o.join('; '):true})()"
+  },
+  {
+   "name": "2021-22 on 31 Mar 2027 is the last day: still 70%",
+   "eval": "(function(){var V=function(o){var v={_given:{}};for(var k in o){v[k]=o[k];v._given[k]=true}return v};var r=TB.ret.updated(V({\"yr\": \"2021-22\", \"extra\": 100000, \"rate\": 30, \"when\": \"2027-03-31\", \"base\": 0, \"age\": 0}));var o=[(function(){var x=r.n.tier;return x===4||'n.tier: got '+JSON.stringify(x)})()].filter(function(z){return z!==true});return o.length?o.join('; '):true})()"
+  },
+  {
+   "name": "2021-22 on 1 Apr 2027: window closed, no total",
+   "eval": "(function(){var V=function(o){var v={_given:{}};for(var k in o){v[k]=o[k];v._given[k]=true}return v};var r=TB.ret.updated(V({\"yr\": \"2021-22\", \"extra\": 100000, \"rate\": 30, \"when\": \"2027-04-01\", \"base\": 0, \"age\": 0}));var o=[(function(){var x=r.n.tier;return x===0||'n.tier: got '+JSON.stringify(x)})(),(function(){var x=r.n.total;return x===undefined||'n.total: got '+JSON.stringify(x)})()].filter(function(z){return z!==true});return o.length?o.join('; '):true})()"
+  },
+  {
+   "name": "2023-24 on 31 Mar 2026 is the last day of the 25% band",
+   "eval": "(function(){var V=function(o){var v={_given:{}};for(var k in o){v[k]=o[k];v._given[k]=true}return v};var r=TB.ret.updated(V({\"yr\": \"2023-24\", \"extra\": 100000, \"rate\": 30, \"when\": \"2026-03-31\", \"base\": 0, \"age\": 0}));var o=[(function(){var x=r.n.pct;return x===0.25||'n.pct: got '+JSON.stringify(x)})()].filter(function(z){return z!==true});return o.length?o.join('; '):true})()"
+  },
+  {
+   "name": "2023-24 on 1 Apr 2026 moves to 50%",
+   "eval": "(function(){var V=function(o){var v={_given:{}};for(var k in o){v[k]=o[k];v._given[k]=true}return v};var r=TB.ret.updated(V({\"yr\": \"2023-24\", \"extra\": 100000, \"rate\": 30, \"when\": \"2026-04-01\", \"base\": 0, \"age\": 0}));var o=[(function(){var x=r.n.pct;return x===0.5||'n.pct: got '+JSON.stringify(x)})()].filter(function(z){return z!==true});return o.length?o.join('; '):true})()"
+  },
+  {
+   "name": "2025-26 on 9 Dec 2026: belated window (to 31 Dec 2026) still open, so no updated return yet",
+   "eval": "(function(){var V=function(o){var v={_given:{}};for(var k in o){v[k]=o[k];v._given[k]=true}return v};var r=TB.ret.updated(V({\"yr\": \"2025-26\", \"extra\": 100000, \"rate\": 30, \"when\": \"2026-12-09\", \"base\": 0, \"age\": 0}));var o=[(function(){var x=r.n.tier;return x===0||'n.tier: got '+JSON.stringify(x)})(),(function(){var x=r.n.pct;return x===0||'n.pct: got '+JSON.stringify(x)})()].filter(function(z){return z!==true});return o.length?o.join('; '):true})()"
+  },
+  {
+   "name": "Reply to a section 280 notice adds 10 points: Rani's 50% becomes 60%; extra 60% × 1,01,088 = 60,652.8; total 1,61,741",
+   "eval": "(function(){var V=function(o){var v={_given:{}};for(var k in o){v[k]=o[k];v._given[k]=true}return v};var r=TB.ret.updated(V({\"yr\": \"2023-24\", \"regime\": \"new\", \"base\": 1500000, \"extra\": 200000, \"when\": \"2026-12-09\", \"age\": 30, \"notice\": true}));var o=[(function(){var x=r.n.pct;return x===0.6||'n.pct: got '+JSON.stringify(x)})(),(function(){var x=r.n.extra;return x===60653||'n.extra: got '+JSON.stringify(x)})(),(function(){var x=r.n.total;return x===161741||'n.total: got '+JSON.stringify(x)})()].filter(function(z){return z!==true});return o.length?o.join('; '):true})()"
+  },
+  {
+   "name": "2022-23 with no rate or tax typed cannot be worked out: empty",
+   "eval": "(function(){var r=TB.ret.updated({_given:{extra:1},yr:'2022-23',extra:100000,when:'2026-12-09',base:0,age:0,rate:0});return r.empty===true||'not empty'})()"
+  },
+  {
+   "name": "Known tax 10,000 for 2024-25 on 9 Dec 2026: 25% band; 17 + 21 months = 38 × 100 = 3,800; extra 25% × 13,800 = 3,450; total 17,250",
+   "eval": "(function(){var V=function(o){var v={_given:{}};for(var k in o){v[k]=o[k];v._given[k]=true}return v};var r=TB.ret.updated(V({\"yr\": \"2024-25\", \"taxk\": 10000, \"extra\": 0, \"when\": \"2026-12-09\", \"rate\": 0, \"base\": 0, \"age\": 0}));var o=[(function(){var x=r.n.tier;return x===1||'n.tier: got '+JSON.stringify(x)})(),(function(){var x=r.n.interest;return x===3800||'n.interest: got '+JSON.stringify(x)})(),(function(){var x=r.n.extra;return x===3450||'n.extra: got '+JSON.stringify(x)})(),(function(){var x=r.n.total;return x===17250||'n.total: got '+JSON.stringify(x)})()].filter(function(z){return z!==true});return o.length?o.join('; '):true})()"
+  },
+  {
+   "name": "Same with advance tax covering most of the tax (no 234B): 17 × 100 = 1,700; extra 25% × 11,700 = 2,925; total 14,625",
+   "eval": "(function(){var V=function(o){var v={_given:{}};for(var k in o){v[k]=o[k];v._given[k]=true}return v};var r=TB.ret.updated(V({\"yr\": \"2024-25\", \"taxk\": 10000, \"extra\": 0, \"when\": \"2026-12-09\", \"rate\": 0, \"nob\": true, \"base\": 0, \"age\": 0}));var o=[(function(){var x=r.n.interest;return x===1700||'n.interest: got '+JSON.stringify(x)})(),(function(){var x=r.n.extra;return x===2925||'n.extra: got '+JSON.stringify(x)})(),(function(){var x=r.n.total;return x===14625||'n.total: got '+JSON.stringify(x)})()].filter(function(z){return z!==true});return o.length?o.join('; '):true})()"
+  },
+  {
+   "name": "Penalty comparison for the 62,400 tax: 50% = 31,200, 200% = 1,24,800; found cost 62,400 + 38,688 + 31,200 = 1,32,288",
+   "eval": "(function(){var V=function(o){var v={_given:{}};for(var k in o){v[k]=o[k];v._given[k]=true}return v};var r=TB.ret.updated(V({\"yr\": \"2023-24\", \"regime\": \"new\", \"base\": 1500000, \"extra\": 200000, \"when\": \"2026-12-09\", \"age\": 30}));var o=[(function(){var x=r.n.pen50;return x===31200||'n.pen50: got '+JSON.stringify(x)})(),(function(){var x=r.n.pen200;return x===124800||'n.pen200: got '+JSON.stringify(x)})(),(function(){var x=r.n.foundA;return x===132288||'n.foundA: got '+JSON.stringify(x)})()].filter(function(z){return z!==true});return o.length?o.join('; '):true})()"
+  },
+  {
+   "name": "2025-26, filed, deduction missed, 9 Dec 2026: revise until 31 Mar 2027, no fee yet",
+   "eval": "(function(){var V=function(o){var v={_given:{}};for(var k in o){v[k]=o[k];v._given[k]=true}return v};var r=TB.ret.checker(V({\"yr\": \"2025-26\", \"status\": \"filed\", \"fix\": \"less\", \"sit\": \"none\", \"when\": \"2026-12-09\"}));var o=[(function(){var x=r.n.route;return x===\"revise\"||'n.route: got '+JSON.stringify(x)})(),(function(){var x=r.n.reviseOpen;return x===1||'n.reviseOpen: got '+JSON.stringify(x)})(),(function(){var x=r.n.afterNine;return x===0||'n.afterNine: got '+JSON.stringify(x)})(),(function(){var x=r.n.revised;return x===Date.UTC(2027,2,31)||'n.revised: got '+JSON.stringify(x)})()].filter(function(z){return z!==true});return o.length?o.join('; '):true})()"
+  },
+  {
+   "name": "2025-26 revise on 15 Jan 2027: still open, fee applies (after 31 Dec 2026)",
+   "eval": "(function(){var V=function(o){var v={_given:{}};for(var k in o){v[k]=o[k];v._given[k]=true}return v};var r=TB.ret.checker(V({\"yr\": \"2025-26\", \"status\": \"filed\", \"fix\": \"less\", \"sit\": \"none\", \"when\": \"2027-01-15\"}));var o=[(function(){var x=r.n.route;return x===\"revise\"||'n.route: got '+JSON.stringify(x)})(),(function(){var x=r.n.afterNine;return x===1||'n.afterNine: got '+JSON.stringify(x)})()].filter(function(z){return z!==true});return o.length?o.join('; '):true})()"
+  },
+  {
+   "name": "2025-26 revise on 1 Apr 2027: closed; a lower tax can't come from an updated return, so no route",
+   "eval": "(function(){var V=function(o){var v={_given:{}};for(var k in o){v[k]=o[k];v._given[k]=true}return v};var r=TB.ret.checker(V({\"yr\": \"2025-26\", \"status\": \"filed\", \"fix\": \"less\", \"sit\": \"none\", \"when\": \"2027-04-01\"}));var o=[(function(){var x=r.n.route;return x===\"none\"||'n.route: got '+JSON.stringify(x)})(),(function(){var x=r.n.reviseOpen;return x===0||'n.reviseOpen: got '+JSON.stringify(x)})()].filter(function(z){return z!==true});return o.length?o.join('; '):true})()"
+  },
+  {
+   "name": "2024-25: revised window closed on 31 Dec 2025, missed deduction: no route",
+   "eval": "(function(){var V=function(o){var v={_given:{}};for(var k in o){v[k]=o[k];v._given[k]=true}return v};var r=TB.ret.checker(V({\"yr\": \"2024-25\", \"status\": \"filed\", \"fix\": \"less\", \"sit\": \"none\", \"when\": \"2026-12-09\"}));var o=[(function(){var x=r.n.route;return x===\"none\"||'n.route: got '+JSON.stringify(x)})(),(function(){var x=r.n.reviseOpen;return x===0||'n.reviseOpen: got '+JSON.stringify(x)})()].filter(function(z){return z!==true});return o.length?o.join('; '):true})()"
+  },
+  {
+   "name": "2024-25, income left out: updated return, open to 31 Mar 2030",
+   "eval": "(function(){var V=function(o){var v={_given:{}};for(var k in o){v[k]=o[k];v._given[k]=true}return v};var r=TB.ret.checker(V({\"yr\": \"2024-25\", \"status\": \"filed\", \"fix\": \"more\", \"sit\": \"none\", \"when\": \"2026-12-09\"}));var o=[(function(){var x=r.n.route;return x===\"update\"||'n.route: got '+JSON.stringify(x)})(),(function(){var x=r.n.updOpen;return x===1||'n.updOpen: got '+JSON.stringify(x)})(),(function(){var x=r.n.updEnd;return x===Date.UTC(2030,2,31)||'n.updEnd: got '+JSON.stringify(x)})()].filter(function(z){return z!==true});return o.length?o.join('; '):true})()"
+  },
+  {
+   "name": "2025-26 not filed on 9 Dec 2026: belated return until 31 Dec 2026",
+   "eval": "(function(){var V=function(o){var v={_given:{}};for(var k in o){v[k]=o[k];v._given[k]=true}return v};var r=TB.ret.checker(V({\"yr\": \"2025-26\", \"status\": \"none\", \"fix\": \"less\", \"sit\": \"none\", \"when\": \"2026-12-09\"}));var o=[(function(){var x=r.n.route;return x===\"belated\"||'n.route: got '+JSON.stringify(x)})(),(function(){var x=r.n.belatedOpen;return x===1||'n.belatedOpen: got '+JSON.stringify(x)})()].filter(function(z){return z!==true});return o.length?o.join('; '):true})()"
+  },
+  {
+   "name": "2025-26 not filed on 5 Jan 2027: belated closed, updated return",
+   "eval": "(function(){var V=function(o){var v={_given:{}};for(var k in o){v[k]=o[k];v._given[k]=true}return v};var r=TB.ret.checker(V({\"yr\": \"2025-26\", \"status\": \"none\", \"fix\": \"less\", \"sit\": \"none\", \"when\": \"2027-01-05\"}));var o=[(function(){var x=r.n.route;return x===\"update\"||'n.route: got '+JSON.stringify(x)})(),(function(){var x=r.n.belatedOpen;return x===0||'n.belatedOpen: got '+JSON.stringify(x)})(),(function(){var x=r.n.updOpen;return x===1||'n.updOpen: got '+JSON.stringify(x)})()].filter(function(z){return z!==true});return o.length?o.join('; '):true})()"
+  },
+  {
+   "name": "2025-26, income left out, 1 Feb 2027: revising is still open and cheaper than ITR-U",
+   "eval": "(function(){var V=function(o){var v={_given:{}};for(var k in o){v[k]=o[k];v._given[k]=true}return v};var r=TB.ret.checker(V({\"yr\": \"2025-26\", \"status\": \"filed\", \"fix\": \"more\", \"sit\": \"none\", \"when\": \"2027-02-01\"}));var o=[(function(){var x=r.n.route;return x===\"revise\"||'n.route: got '+JSON.stringify(x)})()].filter(function(z){return z!==true});return o.length?o.join('; '):true})()"
+  },
+  {
+   "name": "Defective return notice: reply to it",
+   "eval": "(function(){var V=function(o){var v={_given:{}};for(var k in o){v[k]=o[k];v._given[k]=true}return v};var r=TB.ret.checker(V({\"yr\": \"2025-26\", \"status\": \"filed\", \"fix\": \"less\", \"sit\": \"defect\", \"when\": \"2026-12-09\"}));var o=[(function(){var x=r.n.route;return x===\"reply\"||'n.route: got '+JSON.stringify(x)})()].filter(function(z){return z!==true});return o.length?o.join('; '):true})()"
+  },
+  {
+   "name": "Intimation with different figures, deduction wanted: rectification",
+   "eval": "(function(){var V=function(o){var v={_given:{}};for(var k in o){v[k]=o[k];v._given[k]=true}return v};var r=TB.ret.checker(V({\"yr\": \"2025-26\", \"status\": \"filed\", \"fix\": \"less\", \"sit\": \"intim\", \"when\": \"2026-12-09\"}));var o=[(function(){var x=r.n.route;return x===\"rectify\"||'n.route: got '+JSON.stringify(x)})()].filter(function(z){return z!==true});return o.length?o.join('; '):true})()"
+  },
+  {
+   "name": "Scrutiny notice: reply, no new return",
+   "eval": "(function(){var V=function(o){var v={_given:{}};for(var k in o){v[k]=o[k];v._given[k]=true}return v};var r=TB.ret.checker(V({\"yr\": \"2025-26\", \"status\": \"filed\", \"fix\": \"more\", \"sit\": \"scrutiny\", \"when\": \"2026-12-09\"}));var o=[(function(){var x=r.n.route;return x===\"reply\"||'n.route: got '+JSON.stringify(x)})()].filter(function(z){return z!==true});return o.length?o.join('; '):true})()"
+  },
+  {
+   "name": "2020-21 or earlier: updated return window closed on 31 Mar 2026",
+   "eval": "(function(){var V=function(o){var v={_given:{}};for(var k in o){v[k]=o[k];v._given[k]=true}return v};var r=TB.ret.checker(V({\"yr\": \"2020-21\", \"status\": \"filed\", \"fix\": \"more\", \"sit\": \"none\", \"when\": \"2026-12-09\"}));var o=[(function(){var x=r.n.route;return x===\"update\"||'n.route: got '+JSON.stringify(x)})(),(function(){var x=r.n.updOpen;return x===0||'n.updOpen: got '+JSON.stringify(x)})()].filter(function(z){return z!==true});return o.length?o.join('; '):true})()"
+  },
+  {
+   "name": "2026-27: revised until 31 Mar 2028, belated to 31 Dec 2027",
+   "eval": "(function(){var V=function(o){var v={_given:{}};for(var k in o){v[k]=o[k];v._given[k]=true}return v};var r=TB.ret.checker(V({\"yr\": \"2026-27\", \"status\": \"filed\", \"fix\": \"less\", \"sit\": \"none\", \"when\": \"2027-05-01\"}));var o=[(function(){var x=r.n.route;return x===\"revise\"||'n.route: got '+JSON.stringify(x)})(),(function(){var x=r.n.reviseOpen;return x===1||'n.reviseOpen: got '+JSON.stringify(x)})(),(function(){var x=r.n.belated;return x===Date.UTC(2027,11,31)||'n.belated: got '+JSON.stringify(x)})()].filter(function(z){return z!==true});return o.length?o.join('; '):true})()"
+  }
+ ]
+}

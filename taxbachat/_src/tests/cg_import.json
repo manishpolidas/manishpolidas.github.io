@@ -1,0 +1,146 @@
+{
+ "page": "capital-gains-statement-analyser/",
+ "fn": "capital-gains-statement-analyser",
+ "tol": 1,
+ "cases": [
+  {
+   "name": "Dates: dd-mm-yyyy, dd/mm/yyyy, 5-Apr-2026, 2026-04-05, 05.04.26, 5 April 2026 all mean 5 April 2026; 31-02-2026 is no date",
+   "eval": "(function(){var d=TB.cgi.day(2026,4,5),a=['05-04-2026','05/04/2026','5-Apr-2026','2026-04-05','05.04.26','5 April 2026','2026-04-05 10:15:00'],bad=a.filter(function(s){return TB.cgi.date(s)!==d});if(TB.cgi.date('31-02-2026')!==null)bad.push('31-02-2026');if(TB.cgi.date('04/25/2026',true)!==TB.cgi.day(2026,4,25))bad.push('mdy');return bad.length?'bad: '+bad.join(', '):true})()"
+  },
+  {
+   "name": "Numbers: 1,23,456.50 is 123456.5; (1,234.50) is a loss of 1234.5; Rs. 2,500 and ₹ 2,500 are 2500; a dash is nothing; 1.234,56 is 1234.56",
+   "eval": "(function(){var n=TB.cgi.num,w=[['1,23,456.50',123456.5],['(1,234.50)',-1234.5],['Rs. 2,500',2500],['₹ 2,500',2500],['1.234,56',1234.56],['-12.5',-12.5],['1,000',1000],['12,34,567',1234567]],bad=w.filter(function(x){return n(x[0])!==x[1]});if(n('-')!==null||n('')!==null||n('abc')!==null)bad.push('null cases');return bad.length?'bad: '+JSON.stringify(bad):true})()"
+  },
+  {
+   "name": "CSV: a comma inside quotes stays in its cell, \"\" is a quote mark, a quoted cell can hold a line break, and a BOM is dropped",
+   "eval": "(function(){var r=TB.cgi.csv('\\ufeffa,\"b,1\",\"say \"\"hi\"\"\"\\n\"x\\ny\",2,3\\n').rows;return JSON.stringify(r)===JSON.stringify([['a','b,1','say \"hi\"'],['x\\ny','2','3']])||JSON.stringify(r)})()"
+  },
+  {
+   "name": "Semicolon file with a BOM, quoted Indian amounts and a Total row: one sale, gain 76,544; the Total row is skipped",
+   "eval": "(function(){var A=TB.cgi.run([\"\\ufeffSymbol;Qty;Buy Date;Buy Value;Sell Date;Sell Value\", \"XYZ;10;01-04-2025;\\\"1,23,456.00\\\";01-07-2026;\\\"2,00,000.00\\\"\", \"Total;;;;;\"].join('\\n'));if(A.err)return A.err;return A.P.sep===';'&&A.rows.length===1&&Math.round(A.rows[0].gain)===76544&&A.P.skipped.summary===1||JSON.stringify([A.P.sep,A.rows.length,A.P.skipped])})()"
+  },
+  {
+   "name": "Tab separated file with unquoted Indian amounts: sale value 2,00,000 less cost 1,23,456 is a gain of 76,544, long-term",
+   "eval": "(function(){var A=TB.cgi.run([\"Symbol\\tQty\\tBuy Date\\tBuy Value\\tSell Date\\tSell Value\", \"XYZ\\t10\\t01-04-2025\\t1,23,456.00\\t01-07-2026\\t2,00,000.00\"].join('\\n'));if(A.err)return A.err;return A.P.sep==='\\t'&&A.rows[0].bk==='lt125'&&Math.round(A.rows[0].gain)===76544||JSON.stringify([A.P.sep,A.rows[0].bk,A.rows[0].gain])})()"
+  },
+  {
+   "name": "A title block above the header and a Grand Total line below are skipped: one sale of 10 shares, gain 500",
+   "eval": "(function(){var A=TB.cgi.run([\"Capital Gains Report\", \"Client: Test, User\", \"\", \"Symbol,ISIN,Qty,Buy Date,Buy Value,Sell Date,Sell Value,Charges\", \"AAA,,10,01-02-2025,1000,01-08-2026,1500,0\", \"Grand Total,,,,1000,,1500,0\", \",,,,,,,\"].join('\\n'));if(A.err)return A.err;return A.rows.length===1&&Math.round(A.rows[0].gain)===500&&A.P.hi===3||JSON.stringify([A.rows.length,A.P.hi])})()"
+  },
+  {
+   "name": "Column names: Symbol, ISIN, Entry Date, Exit Date, Quantity, Buy Value, Sell Value, Period of Holding map to columns 0,1,2,3,4,5,6,8; the Profit column is not used",
+   "eval": "(function(){var m=TB.cgi.load([\"Symbol,ISIN,Entry Date,Exit Date,Quantity,Buy Value,Sell Value,Profit,Period of Holding\", \"AAA,INE001A01036,01-02-2025,01-08-2026,10,1000,1500,500,Long Term\"].join('\\n')).det.m,w={name:0,isin:1,buyDate:2,sellDate:3,qty:4,buyValue:5,sellValue:6,term:8},bad=Object.keys(w).filter(function(k){return m[k]!==w[k]});return bad.length?'wrong: '+bad.map(function(k){return k+'='+m[k]}).join(' '):true})()"
+  },
+  {
+   "name": "Fund house style names: units with purchase and redemption price and amount map by name; a sale of 100 units 5,000 to 7,000 is a gain of 2,000",
+   "eval": "(function(){var A=TB.cgi.run([\"Scheme Name,Folio,Units,Purchase Date,Purchase Price,Redemption Date,Redemption Price,Purchase Amount,Redemption Amount\", \"Sample Flexi Cap Fund - Direct Growth,123,100,01-02-2024,50,01-08-2026,70,5000,7000\"].join('\\n'));if(A.err)return A.err;return A.rows.length===1&&Math.round(A.rows[0].gain)===2000||JSON.stringify([A.err,A.rows.length])})()"
+  },
+  {
+   "name": "Tradebook, first in first out: 10 shares bought at 100 and 10 at 120, 15 sold at 150. The sale takes 10 from the first lot (1,500 less 1,000 = 500) and 5 from the second (750 less 600 = 150): 650, long-term",
+   "eval": "(function(){var A=TB.cgi.run([\"Trade Date,Symbol,Trade Type,Quantity,Price\", \"2025-01-10,ABCD,buy,10,100\", \"2025-02-10,ABCD,buy,10,120\", \"2026-06-01,ABCD,sell,15,150\"].join('\\n'));if(A.err)return A.err;return A.mode==='t'&&A.rows.length===2&&Math.round(A.b.lt125.n)===650&&A.b.lt125.c===2||JSON.stringify([A.mode,A.rows.length,A.b.lt125])})()"
+  },
+  {
+   "name": "Tradebook: 100 shares bought at 50 and sold at 55 the same day is one intraday trade with a profit of 500, not a capital gain; with the option off it is a short-term gain at 20%",
+   "eval": "(function(){var t=[\"Trade Date,Symbol,Trade Type,Quantity,Price\", \"2026-05-05,ABCD,BUY,100,50\", \"2026-05-05,ABCD,SELL,100,55\"].join('\\n'),A=TB.cgi.run(t),B=TB.cgi.run(t,{intra:false});if(A.err)return A.err;return Math.round(A.b.intra.n)===500&&A.b.st20.c===0&&Math.round(B.b.st20.n)===500&&B.b.intra.c===0||JSON.stringify([A.b.intra,A.b.st20,B.b.st20])})()"
+  },
+  {
+   "name": "Holding period: bought 5 April 2025, sold 5 April 2026 is exactly 12 months, so short-term at 20%; sold 6 April 2026 is long-term (12.5%)",
+   "eval": "(function(){var a=TB.cgi.run([\"Symbol,ISIN,Qty,Buy Date,Buy Value,Sell Date,Sell Value,Charges\", \"AAA,,10,05-04-2025,1000,05-04-2026,1500,0\"].join('\\n')),b=TB.cgi.run([\"Symbol,ISIN,Qty,Buy Date,Buy Value,Sell Date,Sell Value,Charges\", \"AAA,,10,05-04-2025,1000,06-04-2026,1500,0\"].join('\\n'));return a.rows[0].bk==='st20'&&b.rows[0].bk==='lt125'||a.rows[0].bk+' '+b.rows[0].bk})()"
+  },
+  {
+   "name": "Holding period: 31 January 2025 plus 12 months is 31 January 2026; sold on 31 January 2026 is short-term, 1 February 2026 long-term",
+   "eval": "(function(){var f=function(b,s){return TB.cgi.run([\"Symbol,ISIN,Qty,Buy Date,Buy Value,Sell Date,Sell Value,Charges\", \"AAA,,10,BB,1000,SS,1500,0\"].join('\\n').replace('BB',b).replace('SS',s),{year:'2025-26'}).rows[0].bk};return [f('31-01-2025','31-01-2026'),f('31-01-2025','01-02-2026')].join()==='st20,lt125'||'bad'})()"
+  },
+  {
+   "name": "Grandfathering: 100 shares bought in 2016 for 50,000, 31 January 2018 price 800 (80,000), sold for 2,00,000: cost becomes 80,000, gain 1,20,000. Sold for only 70,000: cost is capped at the sale price, gain 0. Bought for 90,000 (more than 80,000): cost stays 90,000, gain 1,10,000",
+   "eval": "(function(){var A=TB.cgi.run([\"Symbol,ISIN,Qty,Buy Date,Buy Value,Sell Date,Sell Value,Charges,Price on 31-01-2018\", \"OLDCO,,100,10-03-2016,50000,18-06-2026,200000,0,800\", \"HIGHCO,,100,10-03-2016,50000,18-06-2026,70000,0,800\", \"LOWCO,,100,10-03-2016,90000,18-06-2026,200000,0,800\"].join('\\n'));if(A.err)return A.err;var g=A.rows.map(function(r){return Math.round(r.gain)}).join();return g==='120000,0,110000'||g})()"
+  },
+  {
+   "name": "Grandfathering with no price in the file: the gain counts from the amount paid until the person enters the 31 January 2018 price (3 shares at 40 each, 120 in all) per share; the price is asked for, then the cost becomes 120 and gain 180 instead of 200",
+   "eval": "(function(){var t=[\"Symbol,ISIN,Qty,Buy Date,Buy Value,Sell Date,Sell Value,Charges\", \"OLDCO,,3,10-03-2016,100,18-06-2026,300,0\"].join('\\n'),A=TB.cgi.run(t);if(A.need.length!==1||A.rows[0].flag!=='fmv'||Math.round(A.rows[0].gain)!==200)return 'before: '+JSON.stringify([A.need.length,A.rows[0].flag,A.rows[0].gain]);var o={};o[A.need[0].id]=40;var B=TB.cgi.run(t,{fmv:o});return Math.round(B.rows[0].gain)===180||'after: '+B.rows[0].gain})()"
+  },
+  {
+   "name": "Shares bought after 31 January 2018 are not grandfathered: bought 1 February 2018 for 1,000, 31 January 2018 value 5,000 ignored, long-term gain stays 500",
+   "eval": "(function(){var A=TB.cgi.run([\"Symbol,Qty,Buy Date,Buy Value,Sell Date,Sell Value,FMV 31 Jan 2018\", \"AAA,10,01-02-2018,1000,01-08-2026,1500,5000\"].join('\\n'));return A.rows[0].gf===false&&Math.round(A.rows[0].gain)===500||JSON.stringify(A.rows[0].gf)})()"
+  },
+  {
+   "name": "Debt funds: bought 10 April 2023 and held over 3 years is still short-term at slab rate (st76); a bond fund bought January 2022 and sold August 2026 is long-term at 12.5% (24 months passed); a gold fund of funds held 16 months is short-term at slab rate (24 months needed). Each gains 500",
+   "eval": "(function(){var A=TB.cgi.run([\"Symbol,ISIN,Qty,Buy Date,Buy Value,Sell Date,Sell Value,Charges\", \"Sample Liquid Fund - Direct Growth,,10,10-04-2023,1000,10-06-2026,1500,0\", \"Sample Bond Fund - Direct Growth,,10,20-01-2022,1000,25-08-2026,1500,0\", \"Sample Gold Fund of Funds - Direct Growth,,10,05-09-2025,1000,12-01-2027,1500,0\"].join('\\n'));if(A.err)return A.err;var k=A.rows.map(function(r){return r.bk}).join();return k==='st76,lt112,stslab'&&A.rows.every(function(r){return Math.round(r.gain)===500})||k})()"
+  },
+  {
+   "name": "Tax year filter: a sale on 20 March 2026 belongs to 2025-26 and is left out of 2026-27 (counted in cnt.year); a sale on 1 April 2026 is in",
+   "eval": "(function(){var t=[\"Symbol,ISIN,Qty,Buy Date,Buy Value,Sell Date,Sell Value,Charges\", \"AAA,,10,01-02-2025,1000,20-03-2026,1500,0\", \"BBB,,10,01-02-2025,1000,01-04-2026,1800,0\"].join('\\n'),A=TB.cgi.run(t,{year:'2026-27'}),B=TB.cgi.run(t,{year:'2025-26'});return A.cnt.used===1&&A.cnt.year===1&&B.cnt.used===1&&B.cnt.year===1||JSON.stringify([A.cnt,B.cnt])})()"
+  },
+  {
+   "name": "Charges: sale 1,500 less cost 1,000 less charges 25 is a gain of 475",
+   "eval": "(function(){var A=TB.cgi.run([\"Symbol,ISIN,Qty,Buy Date,Buy Value,Sell Date,Sell Value,Charges\", \"AAA,,10,01-02-2025,1000,01-08-2026,1500,25\"].join('\\n'));return Math.round(A.rows[0].gain)===475||A.rows[0].gain})()"
+  },
+  {
+   "name": "Changing a column: pointing Sell Value at the last column (999) instead of the real one (1,500) gives a gain of 999 - 1,000 = -1 rather than 500",
+   "eval": "(function(){var t=[\"Symbol,Qty,Buy Date,Buy Value,Sell Date,Sell Value,Notes,Other\", \"AAA,10,01-02-2025,1000,01-08-2026,1500,x,999\"].join('\\n'),A=TB.cgi.run(t,{map:{sellValue:7}});return Math.round(A.rows[0].gain)===-1||A.rows[0].gain})()"
+  },
+  {
+   "name": "Files it can't read give a plain message: empty, a PDF, an Excel file and text with no column names",
+   "eval": "(function(){var l=['','%PDF-1.4 abc','PK\\u0003\\u0004xx','hello world\\nthis is not a statement'].map(function(t){return TB.cgi.load(t).err});return l.every(function(e){return typeof e==='string'&&e.length>10})||JSON.stringify(l)})()"
+  },
+  {
+   "name": "Set-off: long-term gain 2,00,000 and a short-term loss of 30,000 on a 20 lakh salary. The loss reduces the long-term gain to 1,70,000; 45,000 above 1.25 lakh at 12.5% is 5,625, with 4% cess 5,850",
+   "eval": "(function(){var A=TB.cgi.run([\"Symbol,ISIN,Qty,Buy Date,Buy Value,Sell Date,Sell Value,Charges\", \"WIN,,100,01-01-2024,100000,01-08-2026,300000,0\", \"LOSS,,100,01-04-2026,100000,01-08-2026,70000,0\"].join('\\n'),{\"inc\": {\"regime\": \"new\", \"salary\": 2000000}});if(A.err)return A.err;var S=A.S;return Math.round(S.left.lt125)===170000&&Math.abs(S.onGains-5850)<=1&&S.cf.st===0||JSON.stringify([S.left,S.onGains,S.cf])})()"
+  },
+  {
+   "name": "A long-term loss of 10,000 cannot reduce a short-term gain of 50,000: tax is 20% of 50,000 = 10,000, with cess 10,400, and 10,000 loss carries forward",
+   "eval": "(function(){var A=TB.cgi.run([\"Symbol,ISIN,Qty,Buy Date,Buy Value,Sell Date,Sell Value,Charges\", \"LOSS,,100,01-01-2024,100000,01-08-2026,90000,0\", \"WIN,,100,01-04-2026,100000,01-08-2026,150000,0\"].join('\\n'),{\"inc\": {\"regime\": \"new\", \"salary\": 2000000}});if(A.err)return A.err;var S=A.S;return Math.round(S.left.st20)===50000&&Math.abs(S.onGains-10400)<=1&&S.cf.lt===10000||JSON.stringify([S.left.st20,S.onGains,S.cf])})()"
+  },
+  {
+   "name": "Losses from earlier years: 20,000 long-term loss brought forward against a 1,50,000 long-term gain leaves 1,30,000; 5,000 over 1.25 lakh at 12.5% = 625, with cess 650",
+   "eval": "(function(){var A=TB.cgi.run([\"Symbol,ISIN,Qty,Buy Date,Buy Value,Sell Date,Sell Value,Charges\", \"WIN,,100,01-01-2024,100000,01-08-2026,250000,0\"].join('\\n'),{\"inc\": {\"regime\": \"new\", \"salary\": 2000000}, \"bf\": {\"lt\": 20000}});if(A.err)return A.err;var S=A.S;return Math.round(S.left.lt125)===130000&&Math.abs(S.onGains-650)<=1&&S.used.ltBf===20000||JSON.stringify([S.left.lt125,S.onGains,S.used])})()"
+  },
+  {
+   "name": "Intraday loss of 5,000 does not reduce the long-term gain (2,00,000 gain: 75,000 over 1.25 lakh at 12.5% = 9,375, cess 9,750) and carries forward 4 years",
+   "eval": "(function(){var A=TB.cgi.run([\"Symbol,ISIN,Qty,Buy Date,Buy Value,Sell Date,Sell Value,Charges\", \"WIN,,100,01-01-2024,100000,01-08-2026,300000,0\", \"NARM,,100,15-07-2026,66000,15-07-2026,61000,0\"].join('\\n'),{\"inc\": {\"regime\": \"new\", \"salary\": 2000000}});if(A.err)return A.err;var S=A.S;return S.net.intra===-5000&&S.cf.sp===5000&&Math.abs(S.onGains-9750)<=1||JSON.stringify([S.net.intra,S.cf,S.onGains])})()"
+  },
+  {
+   "name": "Exemption: a long-term gain of 1,00,000 on shares is under the 1.25 lakh and pays no tax; 1,25,000 exactly also none; both leave the exempt figure equal to the gain",
+   "eval": "(function(){var A=TB.cgi.run([\"Symbol,ISIN,Qty,Buy Date,Buy Value,Sell Date,Sell Value,Charges\", \"AAA,,100,01-01-2024,100000,01-08-2026,200000,0\"].join('\\n'),{\"inc\": {\"regime\": \"new\", \"salary\": 2000000}});if(A.err)return A.err;var S=A.S;var a=S.onGains,e=S.exempt;var A=TB.cgi.run([\"Symbol,ISIN,Qty,Buy Date,Buy Value,Sell Date,Sell Value,Charges\", \"AAA,,100,01-01-2024,100000,01-08-2026,225000,0\"].join('\\n'),{\"inc\": {\"regime\": \"new\", \"salary\": 2000000}});if(A.err)return A.err;var S=A.S;return Math.abs(a)<1&&e===100000&&Math.abs(S.onGains)<1&&S.exempt===125000||JSON.stringify([a,e,S.onGains,S.exempt])})()"
+  },
+  {
+   "name": "Slab-rate gains: a gain of 40,000 on a debt fund bought 1 June 2026 on a 20 lakh salary is taxed at the 20% slab (taxable income 19.25 lakh is in the 16 to 20 lakh band) with cess: 40,000 x 20% x 1.04 = 8,320",
+   "eval": "(function(){var A=TB.cgi.run([\"Symbol,ISIN,Qty,Buy Date,Buy Value,Sell Date,Sell Value,Charges\", \"Sample Liquid Fund - Direct Growth,,10,01-06-2026,100000,01-10-2026,140000,0\"].join('\\n'),{\"inc\": {\"regime\": \"new\", \"salary\": 2000000}});if(A.err)return A.err;var S=A.S;return A.rows[0].bk==='st76'&&Math.abs(S.onGains-8320)<=1||JSON.stringify([A.rows[0].bk,S.onGains])})()"
+  },
+  {
+   "name": "Sample data on an 18 lakh salary, new regime: net gains 2,33,710; short-term shares -30,235; long-term shares 2,01,465 (first 1.25 lakh tax-free, 76,465 at 12.5% = 9,558); other long-term 50,860 less 18,615 of loss = 32,245 at 12.5% = 4,031; intraday 270 at 20% = 54; with cess 14,188",
+   "eval": "(function(){var f=document.getElementById('tf'),v=TB.T.read(f);v.cgi_csv=TB.cgi.sample();v._given.cgi_csv=true;Object.assign(v,{\"salary\": 1800000, \"regime\": \"new\"});var r=TB.calc['capital-gains-statement-analyser'](v),n=r.n||{},bad=[];if(!(Math.abs((n.net)-(233710))<=2))bad.push('net '+n.net);if(!(Math.abs((n.lt125)-(201465))<=2))bad.push('lt125 '+n.lt125);if(!(Math.abs((n.st20)-(-30235))<=2))bad.push('st20 '+n.st20);if(!(Math.abs((n.intra)-(270))<=2))bad.push('intra '+n.intra);if(!(Math.abs((n.onGains)-(14188))<=2))bad.push('onGains '+n.onGains);if(!(Math.abs((n.exempt)-(125000))<=2))bad.push('exempt '+n.exempt);if(!(Math.abs((n.sales)-(13))<=2))bad.push('sales '+n.sales);if(!(Math.abs((n.fmvNeed)-(1))<=2))bad.push('fmvNeed '+n.fmvNeed);if(!(Math.abs((n.lt125T)-(201465))<=2))bad.push('lt125T '+n.lt125T);if(!(Math.abs((n.lt112T)-(32245))<=2))bad.push('lt112T '+n.lt112T); return bad.length?bad.join('; '):true})()"
+  },
+  {
+   "name": "Sample data, old regime, 18 lakh salary and 1.5 lakh deductions: the special-rate gains are the same, long-term share gains 2,01,465 and other long-term 32,245",
+   "eval": "(function(){var f=document.getElementById('tf'),v=TB.T.read(f);v.cgi_csv=TB.cgi.sample();v._given.cgi_csv=true;Object.assign(v,{\"salary\": 1800000, \"regime\": \"old\", \"ded\": 150000});var r=TB.calc['capital-gains-statement-analyser'](v),n=r.n||{},bad=[];if(!(Math.abs((n.lt125T)-(201465))<=2))bad.push('lt125T '+n.lt125T);if(!(Math.abs((n.lt112T)-(32245))<=2))bad.push('lt112T '+n.lt112T);if(!(Math.abs((n.net)-(233710))<=2))bad.push('net '+n.net); return bad.length?bad.join('; '):true})()"
+  },
+  {
+   "name": "Sample data with Tapti Pharma's 31 January 2018 price entered (60 shares at 905.50 = 54,330 cost, so gain 96,600 - 54,330 - 95 = 42,175 instead of 64,105): long-term share gains 2,01,465 - 21,930 = 1,79,535, taxable 54,535 at 12.5% = 6,817, other long-term 4,031, intraday 54, cess: 11,338",
+   "eval": "(function(){var f=document.getElementById('tf'),v=TB.T.read(f);v.cgi_csv=TB.cgi.sample();v._given.cgi_csv=true;Object.assign(v,{\"salary\": 1800000, \"regime\": \"new\", \"cgi_fmv_INET33F01018\": 905.5});var r=TB.calc['capital-gains-statement-analyser'](v),n=r.n||{},bad=[];if(!(Math.abs((n.lt125)-(179535))<=2))bad.push('lt125 '+n.lt125);if(!(Math.abs((n.onGains)-(11338))<=2))bad.push('onGains '+n.onGains);if(!(Math.abs((n.fmvNeed)-(0))<=2))bad.push('fmvNeed '+n.fmvNeed); return bad.length?bad.join('; '):true})()"
+  },
+  {
+   "name": "Nothing typed gives the prompt, not an error",
+   "in": {
+    "cgi_csv": ""
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "A PDF pasted in gives a plain message",
+   "in": {
+    "cgi_csv": "%PDF-1.4 stuff"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~This is a PDF"
+   }
+  },
+  {
+   "name": "Big files stay fast: 20,000 sales read, classified and set off in under 3 seconds",
+   "eval": "(function(){var L=['Symbol,ISIN,Qty,Buy Date,Buy Value,Sell Date,Sell Value,Charges'];for(var i=0;i<20000;i++)L.push('S'+(i%500)+',,10,01-0'+(1+i%9)+'-2025,'+(1000+i)+',15-0'+(4+i%6)+'-2026,'+(1100+i)+',1');var t=L.join('\\n'),t0=Date.now(),A=TB.cgi.run(t);var ms=Date.now()-t0;return !A.err&&A.cnt.used===20000&&ms<3000||JSON.stringify([A.err,A.cnt&&A.cnt.used,ms])})()"
+  }
+ ]
+}

@@ -1,0 +1,170 @@
+{
+ "page": "multiple-properties-tax-calculator/",
+ "fn": "multiple-properties-tax-calculator",
+ "tol": 1,
+ "cases": [
+  {
+   "name": "Nothing typed: no result",
+   "in": {},
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Three homes, salary 25L. Old regime best: Pune and Goa self-occupied; Hometown deemed let: 2,40,000 x 70% = 1,68,000 - 1,20,000 = 48,000; self interest 1,50,000 + 1,00,000 = 2,50,000 capped 2,00,000: house property -1,52,000; taxable 25,00,000 - 50,000 - 1,52,000 = 22,98,000; tax 12,500 + 1,00,000 + 12,98,000 x 30% = 3,89,400 = 5,01,900 x 1.04 = 5,21,976. New: same pair, interest not allowed, 48,000; taxable 25,00,000 - 75,000 + 48,000 = 24,73,000: 20,000 + 40,000 + 60,000 + 80,000 + 1,00,000 + 73,000 x 30% = 21,900 = 3,21,900 x 1.04 = 3,34,776",
+   "in": {
+    "name_1": "Pune flat",
+    "kind_1": "self",
+    "exp_1": 300000,
+    "int_1": 150000,
+    "name_2": "Hometown house",
+    "kind_2": "self",
+    "exp_2": 240000,
+    "int_2": 120000,
+    "name_3": "Goa flat",
+    "kind_3": "vac",
+    "exp_3": 360000,
+    "int_3": 100000,
+    "salary": 2500000
+   },
+   "expect": {
+    "n.oldHp": -152000,
+    "n.newHp": 48000,
+    "n.oldTax": 521976,
+    "n.newTax": 334776,
+    "n.oldSo": 2,
+    "n.newSo": 2,
+    "n.choices": 7
+   }
+  },
+  {
+   "name": "Two homes you live in, interest 1,50,000 + 1,20,000 = 2,70,000 capped at 2,00,000 in all: house property -2,00,000 (tying with deemed let, which gives -2,70,000 capped by the engine at -2,00,000; more self-occupied is kept)",
+   "in": {
+    "name_1": "A",
+    "kind_1": "self",
+    "int_1": 150000,
+    "name_2": "B",
+    "kind_2": "self",
+    "int_2": 120000,
+    "salary": 2500000
+   },
+   "expect": {
+    "n.oldHp": -200000,
+    "n.newHp": 0,
+    "n.oldSo": 2,
+    "n.newSo": 2
+   }
+  },
+  {
+   "name": "One let-out home: could fetch 3,60,000, received 3,00,000, empty 2 months, so 3,00,000; less tax 10,000 = 2,90,000; 30% = 87,000; interest 1,00,000: 2,90,000 - 87,000 - 1,00,000 = 1,03,000. No home can be self-occupied: 1 choice",
+   "in": {
+    "name_1": "Shop flat",
+    "kind_1": "let",
+    "exp_1": 360000,
+    "act_1": 300000,
+    "vac_1": 2,
+    "mtax_1": 10000,
+    "int_1": 100000
+   },
+   "expect": {
+    "n.oldHp": 103000,
+    "n.newHp": 103000,
+    "n.oldSo": 0,
+    "n.choices": 1
+   }
+  },
+  {
+   "name": "Interest limit 30,000 on a self-occupied home with 1,50,000 interest and no rent it could fetch: self-occupied gives -30,000, but deemed let (no rent) gives -1,50,000, which cuts 25L salary tax more in the old regime. Old: none self-occupied, -1,50,000. New: loss unusable, tie, keep it self-occupied: 0",
+   "in": {
+    "name_1": "Old house",
+    "kind_1": "self",
+    "int_1": 150000,
+    "cap30_1": true,
+    "salary": 2500000
+   },
+   "expect": {
+    "n.oldHp": -150000,
+    "n.oldSo": 0,
+    "n.newHp": 0,
+    "n.newSo": 1,
+    "n.choices": 3
+   }
+  },
+  {
+   "name": "Three let-out homes at 2,40,000 each: 2,40,000 x 70% = 1,68,000 each, 5,04,000 in all; nothing to choose",
+   "in": {
+    "name_1": "A",
+    "kind_1": "let",
+    "act_1": 240000,
+    "name_2": "B",
+    "kind_2": "let",
+    "act_2": 240000,
+    "name_3": "C",
+    "kind_3": "let",
+    "act_3": 240000
+   },
+   "expect": {
+    "n.oldHp": 504000,
+    "n.newHp": 504000,
+    "n.choices": 1
+   }
+  },
+  {
+   "name": "Let-out home that could fetch more than it earns, not empty: could fetch 3,00,000, received 2,40,000: annual value 3,00,000; 30% = 90,000; income 2,10,000",
+   "in": {
+    "name_1": "Flat",
+    "kind_1": "let",
+    "exp_1": 300000,
+    "act_1": 240000
+   },
+   "expect": {
+    "n.oldHp": 210000
+   }
+  },
+  {
+   "name": "Four homes that can be self-occupied: choices are none (1) + one (4) + two (6) = 11",
+   "in": {
+    "kind_1": "self",
+    "exp_1": 100000,
+    "kind_2": "self",
+    "exp_2": 100000,
+    "kind_3": "vac",
+    "exp_3": 100000,
+    "kind_4": "vac",
+    "exp_4": 100000
+   },
+   "expect": {
+    "n.choices": 11,
+    "n.oldSo": 2
+   }
+  },
+  {
+   "name": "Property tax above the rent cannot make a loss: let home 1,20,000 rent, tax 1,50,000: net annual value 0, 30% of 0, income 0",
+   "in": {
+    "name_1": "X",
+    "kind_1": "let",
+    "act_1": 120000,
+    "mtax_1": 150000
+   },
+   "expect": {
+    "n.oldHp": 0
+   }
+  },
+  {
+   "name": "Deemed let-out empty home with 3,60,000 expected rent, no interest, salary 25L, plus a lived-in home: nothing beats treating both at nil: 0",
+   "in": {
+    "name_1": "Home",
+    "kind_1": "self",
+    "exp_1": 200000,
+    "name_2": "Empty",
+    "kind_2": "vac",
+    "exp_2": 360000,
+    "salary": 2500000
+   },
+   "expect": {
+    "n.oldHp": 0,
+    "n.oldSo": 2
+   }
+  }
+ ]
+}

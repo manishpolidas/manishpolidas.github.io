@@ -7,33 +7,34 @@ M = [
         truth="Premiums count for 80C only in the old regime, inside the same ₹1.5 lakh cap as your EPF and PPF, "
               "which many salaried people fill with EPF alone. And the maturity money is taxed once yearly premiums "
               "top ₹5 lakh (₹2.5 lakh for ULIPs) or 10% of the sum assured.",
-        law="Sec 80C and 10(10D), 1961 Act",
+        law="Sec 80C and 10(10D), 1961 Act; Sec 123, 2025 Act",
     ),
     dict(
         claim="Pay rent to your parents on paper and claim HRA.",
         truth="Rent to a parent who owns the home works only if the money really moves to them and they show it as "
               "income in their own return. Receipts with no payment behind them are a false claim, and the "
               "department can match your claim against your parent's return.",
-        law="Sec 10(13A) and 270A, 1961 Act",
+        law="Sec 10(13A) and 270A, 1961 Act; Sec 11 and Schedule III, 2025 Act",
     ),
     dict(
         claim="A donation receipt from a registered political party wipes out your tax.",
         truth="Only money really given by bank or UPI counts, in the old regime. People who bought receipts from "
               "little-known parties and got the cash back have been traced in large drives, and pay the tax with "
               "interest and a penalty of up to 200%.",
-        law="Sec 80GGC and 270A, 1961 Act",
+        law="Sec 80GGC and 270A, 1961 Act; Sec 137, 2025 Act",
     ),
     dict(
         claim="Any trust's 80G receipt gets you a deduction.",
         truth="Only gifts to an institution with a valid 80G approval count, and only if it reports your gift to "
               "the department and gives you the certificate generated from that report. Cash over ₹2,000 gets "
               "nothing, and 80G is old regime only.",
-        law="Sec 80G(5), 1961 Act",
+        law="Sec 80G(5), 1961 Act; Sec 133, 2025 Act",
     ),
     dict(
         claim="Income up to ₹12 lakh is tax-free, so you don't need to file a return.",
-        truth="₹12 lakh is a rebate, not an exemption: if your income is over ₹4 lakh you still have to file, and "
-              "filing is how you get TDS back. The rebate doesn't cover special-rate income such as capital gains.",
+        truth="₹12 lakh is a rebate, not an exemption: if your income is over the basic exemption limit (₹4 lakh in the "
+              "new regime) you still have to file, and filing is how you get TDS back. In the new regime the rebate "
+              "doesn't cover tax on special-rate income such as capital gains.",
         law="Sec 87A and 139(1), 1961 Act; Secs 156 and 263, 2025 Act",
     ),
     dict(
@@ -47,7 +48,7 @@ M = [
         claim="Put investments in your spouse's name and the income is taxed at their lower rate.",
         truth="Income from money or property you give your spouse is added back to your own income. Only what "
               "they earn on their own money, or on income already taxed in your hands, is theirs.",
-        law="Sec 64(1)(iv), 1961 Act",
+        law="Sec 64(1)(iv), 1961 Act; Sec 99, 2025 Act",
     ),
     dict(
         claim="F&O losses can be set off against your salary.",
@@ -59,9 +60,8 @@ M = [
     dict(
         claim="LTA covers your foreign holiday.",
         truth="Leave travel allowance covers only journeys within India, only the fare, for two trips in each "
-              "four-year block, and only in the old regime. A trip with a foreign leg isn't covered, even for the "
-              "Indian part.",
-        law="Sec 10(5), 1961 Act",
+              "four-year block, and only in the old regime. A foreign trip isn't covered.",
+        law="Sec 10(5), 1961 Act; Sec 11 and Schedule III, 2025 Act",
     ),
     dict(
         claim="Hand in ₹15,000 of medical bills and the reimbursement is tax-free.",
@@ -93,7 +93,7 @@ M = [
         claim="Take a bigger home loan for a bigger tax break.",
         truth="Interest on a home you live in comes off only up to ₹2 lakh a year, and only in the old regime; "
               "principal sits inside the ₹1.5 lakh 80C cap. Every rupee of interest above the cap costs you in full.",
-        law="Sec 24(b) and 80C, 1961 Act",
+        law="Sec 24(b) and 80C, 1961 Act; Sec 22 and 123, 2025 Act",
     ),
     dict(
         claim="Claim 80GG for your rent on top of HRA.",

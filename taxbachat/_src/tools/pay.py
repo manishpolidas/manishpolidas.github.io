@@ -255,4 +255,95 @@ def tools(ui):
         sources=pay_sources, verified=VERIFIED,
     )
 
-    return [inhand]
+    # ================================================================== 2. Bonus tax
+    bonus_form = (
+        fs("Your pay and the bonus",
+           fld("salary", "Yearly salary before the bonus", "Gross a year, the pay in your offer letter, not the take-home", "15,00,000", p="salary")
+           + fld("bonus", "The bonus", "Before tax", "2,00,000")
+           + seg("regime", "Your regime", [("new", "New"), ("old", "Old")], "Both are compared in the result", p="regime"))
+        + fs("Part of it as employer NPS?",
+             fld("nps", "Amount to take as employer NPS", "Leave blank to see what you could save", "0")
+             + fld("basic", "Basic pay plus DA a year", "Sets the NPS limit. Blank means half your salary", "auto", p="basic"),
+             "Some employers let you move part of a bonus into your NPS account, which comes off your taxable income.")
+        + opt("More detail",
+              fld("ded", "Old-regime deductions and exemptions a year", "80C, 80D, HRA exemption, home-loan interest: all together. Old regime only", "0")
+              + fld("enps", "Employer NPS you already get a year", "Already inside your salary figure", "0")
+              + chk("govt", "I work for the government", "Employer NPS counts up to 14% of basic in the old regime too")
+              + fld("age", "Your age on 31 March 2027", "60 or more changes the old regime only", "30", p="age"),
+              "Optional")
+    )
+    bonus = dict(
+        slug="bonus-tax-calculator", group="salary", order=14,
+        name="Bonus tax calculator",
+        blurb="Tax on a bonus, what you keep, the TDS your bonus month will show and what an employer NPS contribution saves.",
+        keywords=["bonus", "variable pay", "incentive", "performance bonus", "diwali bonus", "tds on bonus", "bonus month", "retention bonus", "joining bonus"],
+        h1="Bonus tax calculator",
+        lede="A bonus has no tax rate of its own: it is added to your salary and taxed at the rate your income reaches. "
+             "Type your salary and your bonus to see the tax on it, the cash you keep and the TDS on your bonus month’s payslip.",
+        form=bonus_form, script="t/pay-bonus.js", scripts=("t/pay-core.js",),
+        example={"salary": "1500000", "bonus": "200000", "regime": "new"},
+        who=["salaried", "highearner"],
+        related=["employer-nps-contribution", "marginal-relief-12-lakh", "rebate-87a-new-regime", "choose-the-cheaper-regime", "restructure-your-ctc",
+                 "standard-deduction"],
+        out_title="Tax on your bonus, 2026-27",
+        empty="Enter your salary and your bonus to see what you keep.",
+        assume="It treats the bonus as salary in the year you get it, for a resident with no other income. Tax is worked on your "
+               "salary with and without the bonus and the difference is the tax on the bonus, with cess. TDS is that difference plus "
+               "a twelfth of the year’s tax before the bonus. Deductions are the ones you type.",
+        sections=[
+            ("How a bonus is taxed", steps([
+                ("It is salary", "A bonus, incentive or Diwali gift in cash is part of your salary. There is no flat rate and no separate slab."),
+                ("It stacks on top of your pay", "The tax on the bonus is the tax on salary plus bonus, minus the tax on salary alone. So the bonus is taxed "
+                 "at the rates of the slabs it lands in, which is why a big bonus is taxed more heavily than a small one."),
+                ("Your employer cuts TDS in the month it pays", "Under section 392 of the Income-tax Act, 2025 your employer estimates your income for the year, "
+                 "including the bonus, and deducts the extra tax. Many deduct it all in the bonus month; some spread it over the months left."),
+                ("The year’s tax settles it", "If TDS was too high or too low, your return fixes it: a refund, or tax to pay."),
+            ])),
+            ("A worked example", "<p>Salary ₹15,00,000 and a bonus of ₹2,00,000 in the new regime. Salary alone: after the ₹75,000 standard deduction, "
+             "taxable income is ₹14,25,000. Tax is ₹20,000 + ₹40,000 + 15% of ₹2,25,000 (₹33,750) = ₹93,750, and cess of 4% makes it ₹97,500. "
+             "That is ₹8,125 of TDS a month.</p>"
+             "<p>With the bonus, taxable income is ₹16,25,000. Tax is ₹20,000 + ₹40,000 + ₹60,000 on ₹12 lakh to ₹16 lakh + 20% of ₹25,000 "
+             "(₹5,000) = ₹1,25,000, and cess makes it ₹1,30,000. The tax on the bonus is ₹1,30,000 − ₹97,500 = <b>₹32,500</b>, which is 16.25%: "
+             "the first ₹1,75,000 is taxed at 15% plus cess (15.6%, ₹27,300) and the last ₹25,000 crosses into the 20% slab (20.8%, ₹5,200). "
+             "You keep ₹1,67,500, and the bonus month’s payslip shows about ₹8,125 + ₹32,500 = ₹40,625 of TDS.</p>"),
+            ("Lines a bonus can cross", ui.bullets([
+                "<b>The ₹12 lakh rebate line (new regime).</b> Taxable income up to ₹12 lakh pays no tax. Above it, marginal relief caps the tax at the income "
+                "over ₹12 lakh, until about ₹12.7 lakh. In that stretch almost every extra rupee goes in tax: the tax rises ₹1.04 for each ₹1 "
+                "(the ₹1 plus 4% cess), so a bonus that lands there keeps nothing of that slice. A salary of ₹12 lakh and a bonus of ₹1 lakh pays "
+                "₹26,000 of tax: the first ₹75,000 is free and the last ₹25,000 is taxed at 104%.",
+                "<b>A new slab.</b> Each slab is taxed at its own rate, so only the part of the bonus above the line pays the higher rate.",
+                "<b>Surcharge lines.</b> Above ₹50 lakh of income, 10% is added to the tax (15% above ₹1 crore, 25% above ₹2 crore, and 37% above ₹5 crore "
+                "in the old regime only). Marginal relief limits the extra tax to the extra income, so for a stretch past each line the bonus is taxed "
+                "at 104%. Salary ₹49 lakh with a ₹5 lakh bonus pays ₹2,78,460 on it, 55.7%.",
+            ])),
+            ("Taking part of a bonus as employer NPS", "<p>If your employer allows it, you can ask for part of a bonus to go into your NPS account as an employer "
+             "contribution. The amount is not taxed as salary, up to 14% of your basic pay and DA a year in the new regime (the old regime allows 10%, "
+             "or 14% for government staff). It counts on top of the ₹1.5 lakh under 80C and the ₹50,000 for your own NPS. You lose the cash today: "
+             "the money is locked until 60 apart from limited withdrawals, and part of what you take out later is taxed. Employer money into EPF, NPS "
+             "and superannuation above ₹7.5 lakh a year in total is taxed as salary.</p>"
+             f"<p>See the {tool('employer-nps-calculator', 'employer NPS calculator')} for the long-run picture.</p>"),
+            ("Common mistakes", ui.bullets([
+                "Thinking a bonus is taxed at a flat rate, such as 10% or 30%. It is taxed at the rates of the slabs your income reaches.",
+                "Reading TDS on the payslip as the final tax. It is an estimate, settled when you file.",
+                "Forgetting that a bonus can push you over the ₹12 lakh line and use up the rebate.",
+                "Counting a bonus in the wrong year. Salary is taxed when it is paid or falls due, whichever is earlier.",
+                "Taking too much as NPS and then needing the cash: that money is locked.",
+            ])),
+            ("Questions", faq([
+                ("Is a bonus taxed more than my salary?", "No. It is taxed at the same slab rates. It feels heavier because it sits on top of your salary, "
+                 "so all of it is taxed at your highest slab."),
+                ("Why was so much TDS cut on my bonus?", "Your employer deducts the extra tax at once, at the rate of your top slab. If it was more "
+                 "than the real tax, you get the rest back as a refund after you file."),
+                ("Is a joining bonus or a retention bonus taxed the same way?", "Yes: both are salary when you receive them. A joining bonus you "
+                 f"may have to pay back is covered in the {tool('compare-job-offers', 'job offer comparison')}."),
+                ("Is a bonus in kind, like a gift voucher, taxed?", "Gifts and vouchers from your employer are tax-free up to ₹15,000 a year in total. "
+                 "Above that the whole amount is taxed. See the break on " + ui.brk("gifts-from-your-employer", "employer gifts") + "."),
+            ])),
+        ],
+        sources=pay_sources[3:5] + pay_sources[6:8] + [
+            ("Income-tax Act, 2025, section 124: contributions to the pension scheme", "https://www.incometaxindia.gov.in/w/section-124-98"),
+            ("PFRDA: National Pension System", "https://www.pfrda.org.in/")],
+        verified=VERIFIED,
+    )
+
+    return [inhand, bonus]

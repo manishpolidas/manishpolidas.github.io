@@ -95,6 +95,53 @@
     return out;
   };
 
+
+  /* Where a one-off amount (bonus, hike) is taxed at what rate. f(x) is the tax when x of it is added, in whole rupees.
+     Returns [{ from, to, rate, tax }]: bands of the amount over which the extra tax per rupee stays the same. */
+  P.bands = function (f, total) {
+    total = Math.round(total);
+    if (!(total > 0)) return [];
+    var N = Math.min(200, Math.max(10, Math.round(total / 2500))), xs = [], F = [], i;
+    for (i = 0; i <= N; i++) { var x = Math.round(i * total / N); if (xs.length && x === xs[xs.length - 1]) continue; xs.push(x); F.push(f(x)); }
+    var n = xs.length - 1, sl = [];
+    for (i = 0; i < n; i++) sl.push((F[i + 1] - F[i]) / (xs[i + 1] - xs[i]));
+    var cuts = [0], r = sl[0], tol = 0.004;
+    for (i = 1; i < n; i++) {
+      if (Math.abs(sl[i] - r) <= tol) continue;
+      var r2 = i + 1 < n ? sl[i + 1] : sl[i];
+      if (Math.abs(sl[i] - r2) <= tol) { cuts.push(xs[i]); r = sl[i]; continue; }       // the new rate starts at xs[i]
+      var k = (F[i + 1] - F[i] + r * xs[i] - r2 * xs[i + 1]) / (r - r2);                 // one change inside this stretch
+      k = Math.round(Math.min(xs[i + 1], Math.max(xs[i], k)));
+      cuts.push(k); r = r2; i++;
+    }
+    cuts.push(total);
+    var out = [];
+    for (i = 0; i + 1 < cuts.length; i++) {
+      if (cuts[i + 1] - cuts[i] < 1) continue;
+      var t = f(cuts[i + 1]) - f(cuts[i]);
+      out.push({ from: cuts[i], to: cuts[i + 1], tax: t, rate: t / (cuts[i + 1] - cuts[i]) });
+    }
+    // Join neighbours whose rates match to within a tenth of a percent.
+    var m = [];
+    out.forEach(function (b) {
+      var l = m[m.length - 1];
+      if (l && Math.abs(l.rate - b.rate) < 0.001) { l.to = b.to; l.tax += b.tax; l.rate = l.tax / (l.to - l.from); } else m.push(b);
+    });
+    return m;
+  };
+
+  // A plain label for a band of extra income: which slab it sits in, and what else is going on.
+  P.bandWhy = function (rg, base, from, to, rate, age) {
+    var slabs = TB.tax.slabsFor(rg, age || 0, true, "2026-27"), mid = base + (from + to) / 2, sr = 0, i;
+    for (i = 0; i < slabs.length; i++) if (mid > slabs[i].from && mid <= slabs[i].to) sr = slabs[i].rate;
+    var sur = mid > 2e7 ? (mid > 5e7 && rg === "old" ? 0.37 : 0.25) : mid > 1e7 ? 0.15 : mid > 5e6 ? 0.1 : 0;
+    var exp = sr * (1 + sur) * 1.04;
+    if (rate < 0.002 && sr > 0) return "Covered by the rebate";
+    if (rate > exp + 0.012) return rg === "new" && mid < 1.4e6 ? "Rebate fading out (marginal relief)" : "Surcharge starting (marginal relief)";
+    if (!sr) return "Below the slabs: no tax";
+    return T.pct(sr) + " slab" + (sur ? " with " + T.pct(sur) + " surcharge" : "");
+  };
+
   // Month names for the tax year (April first).
   P.MONTHS = ["April", "May", "June", "July", "August", "September", "October", "November", "December", "January", "February", "March"];
 

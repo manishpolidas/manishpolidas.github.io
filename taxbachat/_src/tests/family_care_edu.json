@@ -1,0 +1,22 @@
+{
+  "page": "education-loan-80e-calculator/",
+  "fn": "education-loan-80e-calculator",
+  "cases": [
+    {"name": "No loan: no result yet", "in": {}, "expect": {"empty": true}},
+    {"name": "1,00,000 at 12% for 12 months from April: r = 1%, EMI = 1000/(1−1.01^−12) = 8,884.88; interest = 12×8,884.88 − 1,00,000 = 6,618.55. Tax on 10L = 1,17,000; on 9,93,381.45: 12,500 + 4,93,381.45×20% = 1,11,176.29 ×1.04 = 1,15,623; saved 1,377",
+     "in": {"loan": 100000, "rate": 12, "years": 1, "sfy": "2026", "smon": "0", "inc": 1000000, "age": 35},
+     "expect": {"n.emi": 8885, "n.totInt": 6619, "n.ded": 6619, "n.yrs": 1, "n.saved": 1377}},
+    {"name": "Starting in January: three EMIs in the first tax year. Interest 1,000 + 921.15 + 841.51 = 2,762.66",
+     "in": {"loan": 100000, "rate": 12, "years": 1, "sfy": "2026", "smon": "9", "inc": 1000000, "age": 35},
+     "expect": {"n.firstInt": 2763, "n.rows": 2}},
+    {"name": "12,00,000 at 12% for 10 years: EMI 12,000/(1−1.01^−120) = 17,216.5; ten tax years but only eight deductible, so some interest is lost",
+     "in": {"loan": 1200000, "rate": 12, "years": 10, "sfy": "2026", "smon": "0", "inc": 2000000, "age": 35},
+     "expect": {"n.emi": 17217, "n.yrs": 8, "n.rows": 10, "hint": "~outside the eight years"}},
+    {"name": "At 0% the EMI is 1,00,000 ÷ 12 = 8,333 and there is no interest",
+     "in": {"loan": 100000, "rate": 0, "years": 1}, "expect": {"n.emi": 8333, "n.totInt": 0, "n.ded": 0}},
+    {"name": "Without income the interest is shown but no tax saved",
+     "in": {"loan": 100000, "rate": 12, "years": 1}, "expect": {"n.ded": 6619, "n.saved": 0, "verdict": "~deduct"}},
+    {"name": "No repayment period: asks for years",
+     "in": {"loan": 100000, "rate": 12, "years": 0}, "expect": {"empty": true, "emptySub": "~years"}}
+  ]
+}

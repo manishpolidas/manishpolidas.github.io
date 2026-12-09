@@ -1,0 +1,23 @@
+{
+  "page": "family-pension-tax-calculator/",
+  "fn": "family-pension-tax-calculator",
+  "cases": [
+    {"name": "Nothing typed: no result yet", "in": {}, "expect": {"empty": true}},
+    {"name": "Pension 90,000: a third is 30,000; cap 25,000 new, 15,000 old → taxable 65,000 new, 75,000 old",
+     "in": {"fp": 90000, "age": 40}, "expect": {"n.dNew": 25000, "n.dOld": 15000, "n.taxableNew": 65000, "n.taxableOld": 75000}},
+    {"name": "Pension 36,000: a third is 12,000, under both caps",
+     "in": {"fp": 36000}, "expect": {"n.dNew": 12000, "n.dOld": 12000, "n.taxableNew": 24000}},
+    {"name": "Pension 60,000 with 5,00,000 other income, 40: old 5,00,000 + 45,000 = 5,45,000 → 12,500 + 9,000 = 21,500 ×1.04 = 22,360; new 5,35,000 under the 12L rebate = nil",
+     "in": {"fp": 60000, "oth": 500000, "age": 40}, "expect": {"n.taxOld": 22360, "n.taxNew": 0, "n.costOld": 22360, "n.costNew": 0}},
+    {"name": "Gallantry award family pension is exempt",
+     "in": {"kind": "gal", "fp": 200000}, "expect": {"n.taxableNew": 0, "n.taxableOld": 0, "verdict": "~exempt"}},
+    {"name": "Commuted 50% for ₹6,00,000 with no gratuity: full value 12,00,000, half exempt = 6,00,000, none taxable",
+     "in": {"comm": 600000, "ctype": "nogr", "cpct": 50}, "expect": {"n.commEx": 600000, "n.commTax": 0}},
+    {"name": "Commuted 50% for 2,00,000 with gratuity: full 4,00,000, a third exempt = 1,33,333; taxable 66,667",
+     "in": {"comm": 200000, "ctype": "grat", "cpct": 50}, "expect": {"n.commEx": 133333, "n.commTax": 66667}},
+    {"name": "Government employee: whole lump sum exempt",
+     "in": {"comm": 500000, "ctype": "govt"}, "expect": {"n.commEx": 500000, "n.commTax": 0}},
+    {"name": "As your own pension 60,000 is salary, the standard deduction wipes it out: tax nil",
+     "in": {"fp": 60000}, "expect": {"n.own": 0}}
+  ]
+}

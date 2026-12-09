@@ -1,0 +1,24 @@
+{
+  "page": "parents-tax-planner/",
+  "fn": "parents-tax-planner",
+  "cases": [
+    {"name": "Nothing typed: no result yet", "in": {}, "expect": {"empty": true}},
+    {"name": "Salary 30L, deductions 9L: new 4,75,800; old 29,50,000 − 9,00,000 = 20,50,000 → 12,500 + 1,00,000 + 3,15,000 = 4,27,500 ×1.04 = 4,44,600. 80D 50,000 → 20,00,000 → 4,12,500 ×1.04 = 4,29,000; saved 15,600",
+     "in": {"salary": 3000000, "ded": 900000, "age": 40, "page": "60", "ppen": 300000, "pint": 100000, "pprem": 50000},
+     "expect": {"n.d80d": 50000, "n.base": 444600, "n.s80d": 15600, "n.total": 15600}},
+    {"name": "80DDB 60,000 for a senior parent (limit 1 lakh) at the 31.2% rate = 18,720",
+     "in": {"salary": 3000000, "ded": 900000, "age": 40, "page": "60", "ddb": 60000}, "expect": {"n.d80ddb": 60000, "n.s80ddb": 18720}},
+    {"name": "80DDB for a parent under 60 is capped at 40,000: saves 12,480",
+     "in": {"salary": 3000000, "ded": 900000, "age": 40, "page": "0", "ddb": 60000}, "expect": {"n.d80ddb": 40000, "n.s80ddb": 12480}},
+    {"name": "80DD at 80% disability: 1,25,000 × 31.2% = 39,000",
+     "in": {"salary": 3000000, "ded": 900000, "age": 40, "page": "60", "dis": "80"}, "expect": {"n.d80dd": 125000, "n.s80dd": 39000}},
+    {"name": "Gift of 10,00,000 at 7% = 70,000 interest: you at 30% + cess save 4,97,640 − 4,75,800 = 21,840; parent 65 stays at nil",
+     "in": {"salary": 3000000, "age": 40, "page": "60", "ppen": 300000, "pint": 100000, "gift": 1000000, "rate": 7},
+     "expect": {"n.gift": 21840, "n.pExtra": 0, "n.total": 21840}},
+    {"name": "Parent with 12L pension + 2L interest: new 81,900 rises to 92,820 on the extra 70,000 → parent pays 10,920 more, family keeps 21,840 − 10,920 = 10,920",
+     "in": {"salary": 3000000, "age": 40, "page": "60", "ppen": 1200000, "pint": 200000, "gift": 1000000, "rate": 7},
+     "expect": {"n.pExtra": 10920, "n.gift": 10920, "n.total": 10920}},
+    {"name": "With no old-regime deductions the new regime wins and 80D saves nothing",
+     "in": {"salary": 3000000, "age": 40, "page": "60", "pprem": 50000}, "expect": {"n.s80d": 0, "hint": "~new regime still wins"}}
+  ]
+}

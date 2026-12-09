@@ -1,0 +1,547 @@
+/* My TaxBachat, the part that does the sums: profiles, saved calculations, links, the savings tracker,
+   backups and the report. Nothing here reads or writes the page or localStorage: each function takes what
+   was read (a "store" is {key: the raw string localStorage holds}) and returns what to show or write, so
+   tests can call them on TB.my. my-page.js does the reading, writing and drawing. */
+(function () {
+  var TB = window.TB, my = (TB.my = TB.my || {});
+  var L = (TB.tax && TB.tax.L) || { c80: 150000, nps1b: 50000, d80: 25000, d80Senior: 50000, home24b: 200000 };
+  var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+    "November", "December"];
+
+  function json(raw, d) {
+    if (raw == null) return d;
+    try { var x = JSON.parse(raw); return x == null ? d : x; } catch (e) { return d; }
+  }
+  function isObj(x) { return !!x && typeof x === "object" && !Array.isArray(x); }
+  function keys(o) { return isObj(o) ? Object.keys(o) : []; }
+  function assign(a, b) { keys(b).forEach(function (k) { a[k] = b[k]; }); return a; }
+  // JSON with its keys sorted, to tell whether two values are the same.
+  function canon(x) {
+    if (Array.isArray(x)) return "[" + x.map(canon).join(",") + "]";
+    if (isObj(x)) return "{" + keys(x).sort().map(function (k) { return JSON.stringify(k) + ":" + canon(x[k]); }).join(",") + "}";
+    return JSON.stringify(x === undefined ? null : x);
+  }
+  function strArr(raw) {
+    var a = json(raw, []);
+    return Array.isArray(a) ? a.filter(function (s) { return typeof s === "string" && s; }) : [];
+  }
+  function union(a, b) {
+    var out = a.slice();
+    b.forEach(function (s) { if (out.indexOf(s) < 0) out.push(s); });
+    return out;
+  }
+  // "A", "A and B", "A, B and C"; more than three become "A, B, C and 2 more".
+  function and(xs, most) {
+    most = most || 3;
+    if (xs.length > most + 1) xs = xs.slice(0, most).concat([(xs.length - most) + " more"]);
+    return xs.length < 2 ? xs.join("") : xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1];
+  }
+  function cleanName(s) { return String(s == null ? "" : s).replace(/\s+/g, " ").trim().slice(0, 40); }
+  function words(slug) { var s = String(slug).replace(/-/g, " "); return s.charAt(0).toUpperCase() + s.slice(1); }
+  my.json = json; my.canon = canon; my.and = and;
+  my.isOurs = function (k) { return typeof k === "string" && k.indexOf("tb-") === 0 && k.length <= 120; };
+
+  // ---------------------------------------------------------------- profiles
+
+  // The shared profile's keys (TOOLS.md), how this page labels them, and which hold rupees a year.
+  my.PKEYS = ["salary", "basic", "hra", "rent", "city", "age", "regime", "home", "prin", "epf", "res", "state"];
+  my.AMOUNTS = ["salary", "basic", "hra", "rent", "home", "prin", "epf"];
+  my.PLABEL = { salary: "Gross salary a year", basic: "Basic pay a year", hra: "HRA a year", rent: "Rent you pay a year",
+    city: "City", age: "Age", regime: "Regime", home: "Home-loan interest a year", prin: "Home-loan principal a year",
+    epf: "Your EPF a year", res: "Where you live for tax", state: "State" };
+  my.CHOICES = { city: { metro: "Metro (50% HRA city)", other: "Other city" }, regime: { "new": "New regime", old: "Old regime" },
+    res: { res: "Resident", nr: "Non-resident" } };
+  my.MAXP = 12;
+
+  // From what the browser holds to {list: [{id, name, p}], active, write}. tb-profile is the live copy of the
+  // active profile (calculators read and write it); before profiles, it was the only one, so it becomes "Me".
+  // write is true when storage should be brought up to date.
+  my.migrate = function (store) {
+    store = store || {};
+    var live = json(store["tb-profile"], null);
+    if (!isObj(live)) live = null;
+    var raw = json(store["tb-profiles"], null), list = [], seen = {};
+    (Array.isArray(raw) ? raw : []).forEach(function (x) {
+      if (!isObj(x) || typeof x.id !== "string" || !/^[\w-]{1,40}$/.test(x.id) || seen[x.id]) return;
+      seen[x.id] = 1;
+      list.push({ id: x.id, name: cleanName(x.name) || "Profile " + (list.length + 1), p: isObj(x.p) ? assign({}, x.p) : {} });
+    });
+    if (!list.length) return { list: [{ id: "me", name: "Me", p: live || {} }], active: "me", write: !!(live && keys(live).length) };
+    var a = store["tb-profile-active"], act = json(a, a), write = list.length !== raw.length;
+    if (typeof act !== "string" || !seen[act]) { act = list[0].id; write = true; }
+    var cur = list.filter(function (x) { return x.id === act; })[0];
+    if (live) { if (canon(live) !== canon(cur.p)) { cur.p = live; write = true; } }
+    else if (keys(cur.p).length) write = true;
+    return { list: list, active: act, write: write };
+  };
+  my.activeProfile = function (st) { return st.list.filter(function (x) { return x.id === st.active; })[0] || st.list[0]; };
+  // What to write for a state: the list, the active id, and the active profile as tb-profile for the calculators.
+  my.profileStore = function (st) {
+    return { "tb-profiles": JSON.stringify(st.list), "tb-profile-active": JSON.stringify(st.active),
+      "tb-profile": JSON.stringify(my.activeProfile(st).p) };
+  };
+  function copyState(st) {
+    return { list: st.list.map(function (x) { return { id: x.id, name: x.name, p: assign({}, x.p) }; }), active: st.active };
+  }
+  function nameError(st, name, id) {
+    if (!name) return "Give the profile a name.";
+    var clash = st.list.filter(function (x) { return x.id !== id && x.name.toLowerCase() === name.toLowerCase(); })[0];
+    return clash ? "You already have a profile called " + clash.name + "." : "";
+  }
+  my.newId = function (now) {
+    return "p" + Math.floor(now || Date.now()).toString(36) + Math.floor(Math.random() * 1296).toString(36);
+  };
+  my.addProfile = function (st, name, id) {
+    name = cleanName(name);
+    if (st.list.length >= my.MAXP) return { error: "You can keep up to " + my.MAXP + " profiles." };
+    var err = nameError(st, name);
+    if (err) return { error: err };
+    var s = copyState(st);
+    id = id || my.newId();
+    s.list.push({ id: id, name: name, p: {} });
+    return { state: s, id: id };
+  };
+  my.renameProfile = function (st, id, name) {
+    name = cleanName(name);
+    var err = nameError(st, name, id);
+    if (err) return { error: err };
+    var s = copyState(st);
+    s.list.forEach(function (x) { if (x.id === id) x.name = name; });
+    return { state: s };
+  };
+  my.deleteProfile = function (st, id) {
+    if (st.list.length < 2) return { error: "You need at least one profile." };
+    var s = copyState(st);
+    s.list = s.list.filter(function (x) { return x.id !== id; });
+    if (s.active === id) s.active = s.list[0].id;
+    return { state: s };
+  };
+  // Make id the active profile. live is what tb-profile holds now: it goes back into the profile being left,
+  // so figures a calculator saved to the profile are kept.
+  my.switchProfile = function (st, id, live) {
+    var s = copyState(st);
+    if (!s.list.some(function (x) { return x.id === id; })) return s;
+    if (isObj(live)) my.activeProfile(s).p = assign({}, live);
+    s.active = id;
+    return s;
+  };
+  // A field as typed to the value the profile keeps: rupees as whole numbers in a string ("1500000"), the age in
+  // years, and the choices' own codes. "" means not set.
+  my.cleanValue = function (k, text, states) {
+    var t = String(text == null ? "" : text).trim();
+    if (my.AMOUNTS.indexOf(k) >= 0) { var n = TB.tax ? TB.tax.parse(t) : Math.round(+t.replace(/[₹,\s]/g, "")) || 0; return n > 0 ? String(n) : ""; }
+    if (k === "age") { var a = parseInt(t, 10); return a > 0 && a <= 120 ? String(a) : ""; }
+    if (k === "state") return states && states[t] ? t : "";
+    if (my.CHOICES[k]) return my.CHOICES[k][t] ? t : "";
+    return t;
+  };
+  my.setField = function (st, k, v) {
+    var s = copyState(st), p = my.activeProfile(s).p;
+    if (v === "" || v == null) delete p[k]; else p[k] = String(v);
+    return s;
+  };
+  // A profile value as words: ₹15,00,000, Metro (50% HRA city), Karnataka.
+  my.showValue = function (k, v, states) {
+    if (v == null || v === "") return "";
+    if (my.AMOUNTS.indexOf(k) >= 0) { var n = TB.tax ? TB.tax.parse(v) : +v; return n ? TB.inr(n, true) : String(v); }
+    if (k === "state") return (states && states[v]) || String(v);
+    if (my.CHOICES[k]) return my.CHOICES[k][v] || String(v);
+    return String(v);
+  };
+  my.hasProfileData = function (st) { return st.list.length > 1 || st.list.some(function (x) { return keys(x.p).length > 0; }); };
+
+  // ---------------------------------------------------------------- saved calculations
+
+  // Calculators that keep their numbers under keys of their own, from before tb-t-<slug>.
+  my.PINNED = { "tb-calc": "old-vs-new", "tb-sim": "salary-simulator" };
+
+  // tools.json to {slug: {name, blurb, url}}, with each url made a path on this site.
+  my.toolMap = function (tj) {
+    var m = {};
+    ((tj && Array.isArray(tj.tools)) ? tj.tools : []).forEach(function (t) {
+      if (!t || typeof t.slug !== "string") return;
+      var u = String(t.url || ""), site = TB.site + "/";
+      m[t.slug] = { name: t.name || words(t.slug), blurb: t.blurb || "", url: u.indexOf(site) === 0 ? TB.base + u.slice(site.length) : TB.base + t.slug + "/" };
+    });
+    return m;
+  };
+
+  // Every saved calculation, newest first: [{slug, key, name, summary, at, v, url, gone}]. tools is toolMap() or
+  // null while it isn't known; gone means the calculator is no longer on the site.
+  my.saved = function (store, tools) {
+    var out = [], index = strArr(store["tb-t-index"]);
+    keys(store).forEach(function (k) {
+      var pinned = my.PINNED[k], slug = k.indexOf("tb-t-") === 0 && k !== "tb-t-index" ? k.slice(5) : pinned;
+      if (!slug) return;
+      var x = json(store[k], null);
+      if (!isObj(x)) return;
+      var t = tools ? tools[slug] : null;
+      out.push({
+        slug: slug, key: k,
+        name: (t && t.name) || (typeof x.name === "string" && x.name.trim()) || words(slug),
+        summary: !pinned && typeof x.summary === "string" ? x.summary : "",
+        at: typeof x.at === "number" && isFinite(x.at) ? x.at : 0,
+        v: pinned ? x : isObj(x.v) ? x.v : {},
+        url: t ? t.url : TB.base + slug + "/",
+        gone: !!tools && !t,
+        rank: index.indexOf(slug) < 0 ? 1e6 : index.indexOf(slug)
+      });
+    });
+    out.sort(function (a, b) { return (b.at - a.at) || (a.rank - b.rank) || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0); });
+    return out;
+  };
+  // What deleting one saved calculation writes: drop its key, take it out of the index.
+  my.dropSaved = function (store, key) {
+    var slug = key.indexOf("tb-t-") === 0 ? key.slice(5) : "", put = {}, drop = [key];
+    if (slug && store["tb-t-index"] != null) {
+      var ix = strArr(store["tb-t-index"]).filter(function (s) { return s !== slug; });
+      put["tb-t-index"] = JSON.stringify(ix);
+    }
+    return { put: put, drop: drop };
+  };
+
+  // A link that opens a calculator with these values, as the calculator's own "Copy link" builds it: amounts
+  // as plain rupees ("15,00,000" and "15l" become 1500000), choices as they are, nothing left blank. Text
+  // someone typed (a name, a pasted statement) stays out, as text boxes stay out of the calculators' links.
+  var AMOUNT = /^[-−]?(\d+\.?\d*|\.\d+)(cr|crore|crores|l|lakh|lakhs|lac|lacs|k|%)?$/i;
+  my.linkValue = function (x) {
+    if (x == null || typeof x === "object") return null;
+    var s = String(x).trim();
+    if (s === "") return null;
+    var bare = s.replace(/[₹,\s]/g, "");
+    if (AMOUNT.test(bare)) {
+      var n = TB.tax ? TB.tax.parse(bare, { dec: true, neg: true }) : parseFloat(bare.replace("−", "-"));
+      return String(Math.round(n * 1e6) / 1e6);
+    }
+    return /^[\w.:-]{1,40}$/.test(s) ? s : null;
+  };
+  my.link = function (slug, v) {
+    var p = [];
+    keys(v).forEach(function (k) {
+      var x = my.linkValue(v[k]);
+      if (x != null && /^[\w-]{1,60}$/.test(k)) p.push(encodeURIComponent(k) + "=" + encodeURIComponent(x));
+    });
+    return TB.site + "/" + slug + "/" + (p.length ? "?" + p.join("&") : "");
+  };
+
+  // ---------------------------------------------------------------- dates (India time unless told otherwise)
+
+  function parts(t, off) {
+    var d = new Date(t + off * 6e4);
+    return { y: d.getUTCFullYear(), m: d.getUTCMonth(), d: d.getUTCDate(), h: d.getUTCHours(), mi: d.getUTCMinutes() };
+  }
+  function pad(n) { return ("0" + n).slice(-2); }
+  function zone(t, off) { return off == null ? -new Date(t).getTimezoneOffset() : off; }
+  my.dateWords = function (t, off) { var p = parts(t, off == null ? 330 : off); return p.d + " " + MONTHS[p.m] + " " + p.y; };
+  // "today at 3:45 pm", "yesterday at 9:05 am", "on 3 December 2026", in the browser's time unless off (minutes
+  // ahead of UTC) is given.
+  my.when = function (at, now, off) {
+    if (!at) return "";
+    off = zone(at, off);
+    var a = parts(at, off), n = parts(now == null ? Date.now() : now, off);
+    var days = Math.round((Date.UTC(n.y, n.m, n.d) - Date.UTC(a.y, a.m, a.d)) / 864e5);
+    var clock = (a.h % 12 || 12) + ":" + pad(a.mi) + " " + (a.h < 12 ? "am" : "pm");
+    if (days === 0) return "today at " + clock;
+    if (days === 1) return "yesterday at " + clock;
+    return "on " + a.d + " " + MONTHS[a.m] + " " + a.y;
+  };
+  // 2026-12-08 15:45, for spreadsheets.
+  my.stamp = function (at, off) {
+    var p = parts(at, zone(at, off));
+    return p.y + "-" + pad(p.m + 1) + "-" + pad(p.d) + " " + pad(p.h) + ":" + pad(p.mi);
+  };
+  // The tax year a moment falls in, by the date in India: 1 April to 31 March.
+  my.taxYear = function (now) {
+    var p = parts(now == null ? Date.now() : now, 330), s = p.m >= 3 ? p.y : p.y - 1;
+    return s + "-" + pad((s + 1) % 100);
+  };
+  my.yearEnd = function (year) { return (parseInt(year, 10) + 1) + "-03-31"; };
+  my.yearWords = function (year) { return "31 March " + (parseInt(year, 10) + 1); };
+  // Days left to the end of a day in India, counted as the rest of the site counts them (TB.daysLeft).
+  my.daysLeft = function (iso, now) {
+    return Math.ceil((Date.parse(iso + "T23:59:59+05:30") - (now == null ? Date.now() : now)) / 864e5);
+  };
+  // Calendar months left in the tax year, this one included: 4 in December (December to March), 0 once it ends.
+  my.monthsLeft = function (year, now) {
+    var p = parts(now == null ? Date.now() : now, 330), end = parseInt(year, 10) + 1;
+    return Math.max(0, Math.min(12, end * 12 + 2 - (p.y * 12 + p.m) + 1));
+  };
+
+  // ---------------------------------------------------------------- the savings tracker
+
+  // The limits it tracks for tax year 2026-27 (TB.tax.L), with the break each one is about.
+  my.ROWS = [
+    { k: "c80", name: "80C (now section 123)", what: "PPF, ELSS, EPF and VPF, life insurance, children’s tuition fees, home-loan principal",
+      limit: L.c80, brk: "section-80c" },
+    { k: "nps", name: "NPS, 80CCD(1B) (now section 124)", what: "Your own NPS Tier I account, on top of 80C", limit: L.nps1b,
+      brk: "nps-extra-50000" },
+    { k: "d80", name: "Health insurance, 80D (now section 126)", what: "For you, your spouse and your children", limit: L.d80,
+      senior: L.d80Senior, flag: "sr", flagText: "You or your spouse is 60 or older", brk: "health-insurance-80d" },
+    { k: "d80p", name: "Your parents’ health insurance, 80D", what: "A separate limit for your parents", limit: L.d80,
+      senior: L.d80Senior, flag: "psr", flagText: "A parent is 60 or older", brk: "parents-health-insurance-80d" },
+    { k: "home", name: "Home-loan interest, 24(b) (now section 22)", what: "Interest on a loan for the home you live in",
+      limit: L.home24b, brk: "home-loan-interest-24b" }
+  ];
+  my.MAXEXTRA = 10;
+  function rupees(x) { x = +x; return isFinite(x) && x > 0 ? Math.round(x) : 0; }
+  function row(def, val) {
+    val = isObj(val) ? val : {};
+    var plan = val.plan == null || val.plan === "" || !isFinite(+val.plan) ? null : Math.max(0, Math.round(+val.plan));
+    var done = rupees(val.done), lim = def.limit || 0, tracked = plan != null || done > 0;
+    var target = plan != null ? plan : done > 0 ? lim || done : 0;
+    return {
+      k: def.k, name: def.name, limit: lim, plan: plan, done: done, tracked: tracked, target: target,
+      counts: lim ? Math.min(done, lim) : done,                       // what counts towards the deduction
+      left: Math.max(0, target - done),                                // what's left of the plan
+      over: lim && done > lim ? done - lim : 0,                        // done beyond the limit, which counts for nothing
+      planOver: lim && plan != null && plan > lim ? plan - lim : 0,
+      share: target > 0 ? Math.min(1, done / target) : done > 0 ? 1 : 0,
+      extra: !!def.extra, def: def
+    };
+  }
+  // One profile's year: {v: {key: {plan, done}}, sr, psr, extra: [{id, name, limit}], at}. Returns the rows with
+  // their limits and what's left, and the totals over the rows in use (a plan typed or something done).
+  my.track = function (entry) {
+    entry = isObj(entry) ? entry : {};
+    var v = isObj(entry.v) ? entry.v : {};
+    var rows = my.ROWS.map(function (d) {
+      return row({ k: d.k, name: d.name, limit: d.flag && entry[d.flag] ? d.senior : d.limit, base: d }, v[d.k]);
+    });
+    (Array.isArray(entry.extra) ? entry.extra : []).forEach(function (x) {
+      if (isObj(x) && typeof x.id === "string" && x.id) rows.push(row({ k: x.id, name: cleanName(x.name) || "Your own", limit: rupees(x.limit), extra: true }, v[x.id]));
+    });
+    var tot = { target: 0, done: 0, counts: 0, left: 0, n: 0 };
+    rows.forEach(function (r) {
+      if (!r.tracked) return;
+      tot.n++; tot.target += r.target; tot.done += r.done; tot.counts += r.counts; tot.left += r.left;
+    });
+    tot.share = tot.target ? Math.min(1, tot.done / tot.target) : 0;
+    return { rows: rows, tot: tot };
+  };
+  // About how much a month finishes the plan by 31 March, in round hundreds.
+  my.perMonth = function (left, months) { return left > 0 && months > 0 ? Math.ceil(left / months / 100) * 100 : 0; };
+  // What a row's line under its bar says.
+  my.rowNote = function (r, months) {
+    var inr = function (n) { return TB.inr(n, true); };
+    if (!r.tracked) return { cls: "mu", text: "Type what you plan to put in, or what you’ve done." };
+    var bits = [], cls = "";
+    if (r.over) { bits.push(inr(r.over) + " over the " + inr(r.limit) + " limit: only " + inr(r.limit) + " counts."); cls = "bad"; }
+    else if (r.planOver) bits.push("Your plan is above the " + inr(r.limit) + " limit: only " + inr(r.limit) + " counts.");
+    if (r.target === 0) bits.unshift("Not in your plan.");
+    else if (!r.left) { bits.unshift("Done: you’ve reached " + (r.plan != null ? "your plan." : "the limit.")); cls = cls || "ok"; }
+    else if (months > 0) {
+      var pm = my.perMonth(r.left, months);
+      bits.unshift(inr(r.left) + " left" + (months > 1 ? ": about " + inr(pm) + " a month until March." : " this month."));
+    } else bits.unshift(inr(r.left) + " short of your plan.");
+    return { cls: cls, text: bits.join(" ") };
+  };
+  // What the deductions in the tracker take off old-regime tax on the salary in the profile, worked out by the
+  // site's tax engine: for what's done (up to each limit) and for the whole plan. null without a salary.
+  my.taxCut = function (p, t) {
+    if (!TB.tax || !TB.tax.compute || !isObj(p)) return null;
+    var S = TB.tax.parse(p.salary);
+    if (!S) return null;
+    var o = { regime: "old", salary: S, age: TB.tax.parse(p.age) || 0, resident: p.res !== "nr" };
+    var base = TB.tax.compute(o).total;
+    function cut(which) {
+      var ded = 0, home = 0;
+      t.rows.forEach(function (r) {
+        if (!r.tracked) return;
+        var x = which === "done" ? r.counts : r.limit ? Math.min(r.target, r.limit) : r.target;
+        if (r.k === "home") home += x; else ded += x;
+      });
+      return Math.max(0, base - TB.tax.compute(assign({ dedOld: ded, hp: -home }, o)).total);
+    }
+    return { salary: S, base: base, done: cut("done"), plan: cut("plan") };
+  };
+  // The years the tracker has, newest first, with this year always there.
+  my.trackerYears = function (tracker, current) {
+    var ys = keys(tracker).filter(function (y) { return /^\d{4}-\d{2}$/.test(y); });
+    if (ys.indexOf(current) < 0) ys.push(current);
+    return ys.sort().reverse();
+  };
+
+  // ---------------------------------------------------------------- backups
+
+  my.backup = function (store, now) {
+    var k = {};
+    keys(store).sort().forEach(function (x) { if (my.isOurs(x) && typeof store[x] === "string") k[x] = store[x]; });
+    return { app: "TaxBachat", kind: "backup", version: 1, site: TB.site + "/", saved: new Date(now == null ? Date.now() : now).toISOString(),
+      note: "Everything TaxBachat kept in one browser. Restore it on the My TaxBachat page: " + TB.site + "/my/", keys: k };
+  };
+  // A backup file's text to {keys, n, skipped} or {error}. Takes this page's files, or a plain {tb-...: ...} object.
+  my.readBackup = function (text) {
+    var o;
+    try { o = JSON.parse(String(text).replace(/^﻿/, "")); } catch (e) { return { error: "That file isn’t a TaxBachat backup: it can’t be read as JSON." }; }
+    if (!isObj(o)) return { error: "That file isn’t a TaxBachat backup." };
+    var src = isObj(o.keys) ? o.keys : o, out = {}, n = 0, skipped = 0;
+    keys(src).forEach(function (k) {
+      var v = src[k];
+      if (!my.isOurs(k) || v == null) { if (src !== o || !/^(app|kind|version|site|saved|note)$/.test(k)) skipped++; return; }
+      out[k] = typeof v === "string" ? v : JSON.stringify(v);
+      n++;
+    });
+    if (!n) return { error: "That file has no TaxBachat data in it." };
+    return { keys: out, n: n, skipped: skipped, saved: typeof o.saved === "string" ? o.saved : "" };
+  };
+
+  // What the store becomes after importing inc. "replace" is the file exactly. "merge" keeps everything here and
+  // adds what only the file has: of two copies of a saved calculation or a tracker year the newer one stays;
+  // lists are joined; profiles are matched by id, then by name, and a matched profile here keeps its figures and
+  // gains any it lacks; anything else already here stays as it is.
+  my.plan = function (cur, inc, mode) {
+    var out = {};
+    if (mode === "replace") { keys(inc).forEach(function (k) { if (my.isOurs(k)) out[k] = inc[k]; }); return out; }
+    assign(out, cur);
+    var calcs = false;
+    keys(inc).forEach(function (k) {
+      if (!my.isOurs(k) || /^tb-(profile|profiles|profile-active|tracker|t-index)$/.test(k)) return;
+      var a = cur[k], b = inc[k];
+      if (a == null) { out[k] = b; if (k.indexOf("tb-t-") === 0) calcs = true; return; }
+      if (a === b) return;
+      if (k === "tb-list" || k === "tb-fav") { var u = union(strArr(a), strArr(b)); if (canon(u) !== canon(strArr(a))) out[k] = JSON.stringify(u); return; }
+      if (k.indexOf("tb-t-") === 0) {
+        var x = json(a, null), y = json(b, null);
+        if (isObj(y) && (!isObj(x) || (+y.at || 0) > (+x.at || 0))) { out[k] = b; calcs = true; }
+      }
+    });
+    // The index of saved calculations: both lists, newest first.
+    var ia = strArr(cur["tb-t-index"]), ib = strArr(inc["tb-t-index"]);
+    if (ib.some(function (s) { return ia.indexOf(s) < 0; }) || (calcs && cur["tb-t-index"] != null)) {
+      var at = function (s) { var e = json(out["tb-t-" + s], null); return isObj(e) ? +e.at || 0 : 0; };
+      var ix = union(ia, ib).map(function (s, i) { return [s, at(s), i]; });
+      ix.sort(function (p, q) { return q[1] - p[1] || p[2] - q[2]; });
+      out["tb-t-index"] = JSON.stringify(ix.map(function (p) { return p[0]; }));
+    }
+    // Profiles.
+    var map = {};
+    if (inc["tb-profile"] != null || inc["tb-profiles"] != null) {
+      var A = my.migrate(cur), B = my.migrate(inc), list = copyState(A).list;
+      var here = cur["tb-profiles"] != null || my.hasProfileData(A);
+      B.list.forEach(function (b) {
+        var m = list.filter(function (x) { return x.id === b.id; })[0] ||
+          list.filter(function (x) { return x.name.toLowerCase() === b.name.toLowerCase(); })[0];
+        if (m) {
+          map[b.id] = m.id;
+          keys(b.p).forEach(function (k) { if (m.p[k] == null || m.p[k] === "") m.p[k] = b.p[k]; });
+        } else {
+          var id = b.id;
+          while (list.some(function (x) { return x.id === id; })) id += "x";
+          map[b.id] = id;
+          list.push({ id: id, name: b.name, p: assign({}, b.p) });
+        }
+      });
+      var st = { list: list, active: here ? A.active : map[B.active] || A.active };
+      if (A.write || canon(st) !== canon({ list: A.list, active: A.active })) assign(out, my.profileStore(st));
+    }
+    // The tracker: year by year and profile by profile, the newer entry stays.
+    if (inc["tb-tracker"] != null) {
+      var ta = json(cur["tb-tracker"], {}), tb = json(inc["tb-tracker"], {}), res = json(JSON.stringify(isObj(ta) ? ta : {}), {});
+      keys(tb).forEach(function (y) {
+        if (!isObj(tb[y])) return;
+        if (!isObj(res[y])) res[y] = {};
+        keys(tb[y]).forEach(function (pid) {
+          var to = map[pid] || pid, e = tb[y][pid], have = res[y][to];
+          if (isObj(e) && (!isObj(have) || (+e.at || 0) > (+have.at || 0))) res[y][to] = e;
+        });
+      });
+      if (canon(res) !== canon(isObj(ta) ? ta : {})) out["tb-tracker"] = JSON.stringify(res);
+    }
+    return out;
+  };
+
+  my.diff = function (a, b) {
+    var d = { added: [], changed: [], removed: [] };
+    keys(b).forEach(function (k) { if (a[k] == null) d.added.push(k); else if (a[k] !== b[k]) d.changed.push(k); });
+    keys(a).forEach(function (k) { if (b[k] == null && my.isOurs(k)) d.removed.push(k); });
+    d.added.sort(); d.changed.sort(); d.removed.sort();
+    return d;
+  };
+
+  // The preview of an import: one plain line per kind of thing that changes.
+  my.describe = function (a, b, tools) {
+    var d = my.diff(a, b), out = [];
+    if (!d.added.length && !d.changed.length && !d.removed.length) return ["Nothing would change: this browser already has everything in the file."];
+    var verbs = function (label, add, upd, rem) {
+      var bits = [];
+      if (add.length) bits.push("adds " + add);
+      if (upd.length) bits.push("updates " + upd);
+      if (rem.length) bits.push("removes " + rem);
+      if (bits.length) out.push(label + ": " + bits.join("; ") + ".");
+    };
+    var counted = function (xs) { return xs.length ? xs.length + " (" + and(xs) + ")" : ""; };
+    // Profiles
+    var pa = my.migrate(a), pb = my.migrate(b), A = {}, B = {};
+    var hasA = a["tb-profiles"] != null || my.hasProfileData(pa), hasB = b["tb-profiles"] != null || my.hasProfileData(pb);
+    if (hasA) pa.list.forEach(function (x) { A[x.id] = x; });
+    if (hasB) pb.list.forEach(function (x) { B[x.id] = x; });
+    var pAdd = [], pUpd = [], pRem = [];
+    keys(B).forEach(function (id) { if (!A[id]) pAdd.push(B[id].name); else if (canon(A[id]) !== canon(B[id])) pUpd.push(B[id].name); });
+    keys(A).forEach(function (id) { if (!B[id]) pRem.push(A[id].name); });
+    verbs("Profiles", and(pAdd), and(pUpd), and(pRem));
+    // Saved calculations
+    var sa = {}, sb = {}, cAdd = [], cUpd = [], cRem = [];
+    my.saved(a, tools).forEach(function (s) { sa[s.key] = s; });
+    my.saved(b, tools).forEach(function (s) { sb[s.key] = s; });
+    keys(sb).forEach(function (k) { if (!sa[k]) cAdd.push(sb[k].name); else if (a[k] !== b[k]) cUpd.push(sb[k].name); });
+    keys(sa).forEach(function (k) { if (!sb[k]) cRem.push(sa[k].name); });
+    verbs("Saved calculations", counted(cAdd), counted(cUpd), counted(cRem));
+    // Lists
+    [["tb-fav", "Favourite calculators"], ["tb-list", "Saved tax breaks"]].forEach(function (x) {
+      var la = strArr(a[x[0]]), lb = strArr(b[x[0]]);
+      var add = lb.filter(function (s) { return la.indexOf(s) < 0; }).length, rem = la.filter(function (s) { return lb.indexOf(s) < 0; }).length;
+      verbs(x[1], add ? String(add) : "", "", rem ? String(rem) : "");
+    });
+    // Tracker
+    var ta = json(a["tb-tracker"], {}), tb = json(b["tb-tracker"], {}), yAdd = [], yUpd = [], yRem = [];
+    if (!isObj(ta)) ta = {};
+    if (!isObj(tb)) tb = {};
+    keys(tb).forEach(function (y) { if (!ta[y]) yAdd.push(y); else if (canon(ta[y]) !== canon(tb[y])) yUpd.push(y); });
+    keys(ta).forEach(function (y) { if (!tb[y]) yRem.push(y); });
+    verbs("Savings tracker", and(yAdd.sort()), and(yUpd.sort()), and(yRem.sort()));
+    // Everything else
+    var known = function (k) { return /^tb-(profile|profiles|profile-active|tracker|t-.+|fav|list)$/.test(k) || my.PINNED[k]; };
+    var oAdd = d.added.filter(function (k) { return !known(k); }).length, oUpd = d.changed.filter(function (k) { return !known(k); }).length,
+      oRem = d.removed.filter(function (k) { return !known(k); }).length;
+    verbs("Other settings, like your filters on the list of breaks", oAdd ? String(oAdd) : "", oUpd ? String(oUpd) : "", oRem ? String(oRem) : "");
+    if (!out.length) out.push("Small changes to how the saved items are listed.");
+    return out;
+  };
+  // What to write and remove to turn store a into b.
+  my.changes = function (a, b) {
+    var d = my.diff(a, b), put = {};
+    d.added.concat(d.changed).forEach(function (k) { put[k] = b[k]; });
+    return { put: put, drop: d.removed };
+  };
+
+  // ---------------------------------------------------------------- the report
+
+  // Spreadsheet rows: the tracker and the saved calculations. o: {now, year, name, track, saved, off}
+  my.csvRows = function (o) {
+    var R = [["TaxBachat: my report", my.dateWords(o.now, o.off)], [],
+      ["Savings tracker", "Tax year " + o.year, "Profile: " + o.name],
+      ["Limit", "Limit (₹)", "Planned (₹)", "Done so far (₹)", "Left to do (₹)"]];
+    o.track.rows.forEach(function (r) {
+      R.push([r.name, r.limit || "No limit", r.plan == null ? "" : r.plan, r.done, r.tracked ? r.left : ""]);
+    });
+    R.push(["Total", "", o.track.tot.target, o.track.tot.done, o.track.tot.left]);
+    R.push([], ["Saved calculations"], ["Calculator", "Result", "Saved", "Link that opens it with your numbers"]);
+    o.saved.forEach(function (s) {
+      R.push([s.name, s.summary || "No result yet", s.at ? my.stamp(s.at, o.off) : "", s.gone ? "No longer on TaxBachat" : my.link(s.slug, s.v)]);
+    });
+    if (!o.saved.length) R.push(["Nothing saved yet"]);
+    return R;
+  };
+  // CSV text for Excel: a byte-order mark so ₹ shows, quotes where needed, and text that starts like a formula
+  // (=, +, -, @) made plain text.
+  my.csvText = function (rows) {
+    var q = function (c) {
+      if (c == null) return "";
+      if (typeof c === "number") return String(c);
+      c = String(c);
+      if (/^[=+\-@\t\r]/.test(c)) c = "'" + c;
+      return /[",\n\r]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c;
+    };
+    return "﻿" + rows.map(function (r) { return r.map(q).join(","); }).join("\r\n") + "\r\n";
+  };
+})();

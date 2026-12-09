@@ -1,0 +1,190 @@
+{
+ "page": "my/",
+ "fn": "",
+ "cases": [
+  {
+   "name": "Test helpers load, and the page set up TB.my and TB.my.ui",
+   "eval": "window.myt = {\n  seed: function (o) { localStorage.clear(); Object.keys(o || {}).forEach(function (k) { localStorage.setItem(k, typeof o[k] === \"string\" ? o[k] : JSON.stringify(o[k])); }); TB.my.ui.render(); },\n  get: function (k) { var x = localStorage.getItem(k); try { return JSON.parse(x); } catch (e) { return x; } },\n  q: function (s) { return document.querySelector(s); },\n  qa: function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); },\n  text: function (s) { var e = document.querySelector(s); return e ? e.textContent.replace(/\\s+/g, \" \").trim() : \"\"; },\n  set: function (id, v, type) { var e = document.getElementById(id); e.value = v; e.dispatchEvent(new Event(type || \"change\", { bubbles: true })); },\n  submit: function (id) { document.getElementById(id).dispatchEvent(new Event(\"submit\", { bubbles: true, cancelable: true })); },\n  check: function (c) { var bad = c.filter(function (x) { return !x[0]; }).map(function (x) { return x[1]; }); return bad.length ? bad.join(\"; \") : true; }\n};\nmyt.check([[TB.my && TB.my.ui && typeof TB.my.ui.render === \"function\", \"TB.my.ui.render missing\"],\n  [TB.my.ui.tools && TB.my.ui.tools[\"income-tax-slab-calculator\"], \"tools.json wasn't read: \" + JSON.stringify(TB.my.ui.tools)]])"
+  },
+  {
+   "name": "Migration: the single profile from before becomes one called Me, and storage needs writing",
+   "eval": "var r = TB.my.migrate({\"tb-profile\": \"{\\\"salary\\\":\\\"1500000\\\",\\\"age\\\":\\\"34\\\"}\"});\nmyt.check([[r.list.length === 1, \"one profile\"], [r.list[0].id === \"me\" && r.list[0].name === \"Me\", \"named Me\"],\n  [r.active === \"me\", \"active is me\"], [r.list[0].p.salary === \"1500000\" && r.list[0].p.age === \"34\", \"figures kept\"],\n  [r.write === true, \"should write\"]]) === true || JSON.stringify(r)"
+  },
+  {
+   "name": "Migration: nothing stored gives an empty Me and writes nothing",
+   "eval": "var r = TB.my.migrate({});\n(r.list.length === 1 && r.list[0].name === \"Me\" && JSON.stringify(r.list[0].p) === \"{}\" && r.write === false) || JSON.stringify(r)"
+  },
+  {
+   "name": "Migration: tb-profile is the live copy, so it wins over the stored copy of the active profile",
+   "eval": "var r = TB.my.migrate({\"tb-profiles\": JSON.stringify([{id: \"me\", name: \"Me\", p: {salary: \"1\"}}, {id: \"pdad\", name: \"Dad\", p: {age: \"68\"}}]),\n  \"tb-profile-active\": \"\\\"me\\\"\", \"tb-profile\": \"{\\\"salary\\\":\\\"1600000\\\"}\"});\nmyt.check([[r.list.length === 2, \"two profiles\"], [r.active === \"me\", \"Me active\"], [r.list[0].p.salary === \"1600000\", \"live salary kept\"],\n  [r.list[1].p.age === \"68\", \"Dad untouched\"], [r.write === true, \"should write the live copy back\"]])"
+  },
+  {
+   "name": "Migration: a missing active id falls back to the first profile; broken entries are dropped",
+   "eval": "var r = TB.my.migrate({\"tb-profiles\": JSON.stringify([5, {id: \"a b\"}, {id: \"pmum\", name: \"  Mum  \", p: {}}, {id: \"pmum\", name: \"Twice\"}]),\n  \"tb-profile-active\": \"\\\"nobody\\\"\"});\nmyt.check([[r.list.length === 1, \"one valid profile, got \" + r.list.length], [r.list[0].name === \"Mum\", \"name trimmed\"],\n  [r.active === \"pmum\", \"first profile active\"], [r.write === true, \"should write\"]])"
+  },
+  {
+   "name": "Profiles: names must be new (any case) and not blank; at most 12",
+   "eval": "var st = TB.my.migrate({});\nvar a = TB.my.addProfile(st, \"me\"), b = TB.my.addProfile(st, \"   \"), c = TB.my.addProfile(st, \" Dad \", \"pdad\");\nvar many = {list: [], active: \"p0\"};\nfor (var i = 0; i < 12; i++) many.list.push({id: \"p\" + i, name: \"P\" + i, p: {}});\nvar d = TB.my.addProfile(many, \"One more\");\nmyt.check([[/already have a profile called Me/.test(a.error || \"\"), \"duplicate: \" + a.error], [/name/.test(b.error || \"\"), \"blank: \" + b.error],\n  [c.state && c.state.list[1].name === \"Dad\" && c.id === \"pdad\", \"added Dad\"], [st.list.length === 1, \"original state untouched\"],\n  [/up to 12/.test(d.error || \"\"), \"limit: \" + d.error]])"
+  },
+  {
+   "name": "Switching: what tb-profile held goes back into the profile you leave; tb-profile becomes the new one",
+   "eval": "var st = {list: [{id: \"me\", name: \"Me\", p: {salary: \"1500000\"}}, {id: \"pdad\", name: \"Dad\", p: {age: \"68\"}}], active: \"me\"};\nvar s2 = TB.my.switchProfile(st, \"pdad\", {salary: \"1600000\", rent: \"300000\"}), w = TB.my.profileStore(s2);\nmyt.check([[s2.active === \"pdad\", \"Dad active\"], [s2.list[0].p.salary === \"1600000\" && s2.list[0].p.rent === \"300000\", \"Me kept the live figures\"],\n  [w[\"tb-profile\"] === \"{\\\"age\\\":\\\"68\\\"}\", \"tb-profile is Dad: \" + w[\"tb-profile\"]], [w[\"tb-profile-active\"] === \"\\\"pdad\\\"\", \"active written\"],\n  [st.active === \"me\" && st.list[0].p.salary === \"1500000\", \"original state untouched\"]])"
+  },
+  {
+   "name": "Deleting: the last profile can't go; deleting the one in use makes the first one active",
+   "eval": "var one = TB.my.migrate({}), st = {list: [{id: \"me\", name: \"Me\", p: {}}, {id: \"pdad\", name: \"Dad\", p: {}}], active: \"pdad\"};\nvar a = TB.my.deleteProfile(one, \"me\"), b = TB.my.deleteProfile(st, \"pdad\"), c = TB.my.renameProfile(st, \"pdad\", \"Papa\");\nmyt.check([[!!a.error, \"kept the last one\"], [b.state.list.length === 1 && b.state.active === \"me\", \"Me active after deleting Dad\"],\n  [c.state.list[1].name === \"Papa\", \"renamed\"], [!!TB.my.renameProfile(st, \"pdad\", \"ME\").error, \"rename to a name in use refused\"]])"
+  },
+  {
+   "name": "Profile values: rupees as whole numbers, age in years, choices by their codes",
+   "eval": "var v = TB.my.cleanValue, S = {KA: \"Karnataka\"};\nvar got = [v(\"salary\", \"15 lakh\"), v(\"salary\", \"15,00,000\"), v(\"rent\", \"abc\"), v(\"rent\", \"0\"), v(\"age\", \"34\"), v(\"age\", \"200\"),\n  v(\"city\", \"metro\"), v(\"city\", \"big\"), v(\"regime\", \"old\"), v(\"res\", \"nr\"), v(\"state\", \"KA\", S), v(\"state\", \"XX\", S)];\nJSON.stringify(got) === JSON.stringify([\"1500000\", \"1500000\", \"\", \"\", \"34\", \"\", \"metro\", \"\", \"old\", \"nr\", \"KA\", \"\"]) || JSON.stringify(got)"
+  },
+  {
+   "name": "Link: amounts become plain rupees, choices stay, blanks and typed text stay out",
+   "eval": "var u = TB.my.link(\"income-tax-slab-calculator\", {inc: \"18,00,000\", regime: \"new\", age: \"\", year: \"2026-27\", res: \"res\",\n  loss: \"-50,000\", rent: \"1.2l\", rate: \"7.5%\", when: \"2027-03-31\", firm: \"Infosys Ltd\", notes: \"line 1\\nline 2\", on: \"1\"});\nu === TB.site + \"/income-tax-slab-calculator/?inc=1800000&regime=new&year=2026-27&res=res&loss=-50000&rent=120000&rate=7.5&when=2027-03-31&on=1\" || u"
+  },
+  {
+   "name": "Link: nothing to carry gives the plain address",
+   "eval": "TB.my.link(\"hra-calculator\", {a: \"\", b: \"  \"}) === TB.site + \"/hra-calculator/\" || TB.my.link(\"hra-calculator\", {a: \"\"})"
+  },
+  {
+   "name": "Saved calculations: newest first, names from tools.json, gone ones marked, old-vs-new's own key included",
+   "eval": "var store = {\"tb-t-index\": \"[\\\"income-tax-slab-calculator\\\",\\\"gone-calc\\\"]\",\n  \"tb-t-income-tax-slab-calculator\": JSON.stringify({v: {inc: \"18,00,000\"}, at: 2000, name: \"Old heading\", summary: \"Your tax: ₹1,66,400\"}),\n  \"tb-t-gone-calc\": JSON.stringify({v: {}, at: 3000, name: \"A retired calculator\", summary: \"x\"}),\n  \"tb-calc\": JSON.stringify({s: {age: 0}, gross: \"15,00,000\"}), \"tb-t-bad\": \"not json\"};\nvar tools = TB.my.toolMap({tools: [{slug: \"income-tax-slab-calculator\", name: \"Income tax slab calculator\", url: TB.site + \"/income-tax-slab-calculator/\"},\n  {slug: \"old-vs-new\", name: \"Old vs new regime calculator\", url: TB.site + \"/old-vs-new/\"}]});\nvar s = TB.my.saved(store, tools);\nmyt.check([[s.length === 3, \"three saved, got \" + s.length], [s[0].slug === \"gone-calc\" && s[0].gone === true && s[0].name === \"A retired calculator\", \"gone one first (newest)\"],\n  [s[1].name === \"Income tax slab calculator\" && s[1].url === TB.base + \"income-tax-slab-calculator/\" && s[1].summary === \"Your tax: ₹1,66,400\", \"slab second: \" + JSON.stringify(s[1])],\n  [s[2].slug === \"old-vs-new\" && s[2].at === 0 && s[2].v.gross === \"15,00,000\", \"old vs new last\"]])"
+  },
+  {
+   "name": "Deleting a saved calculation removes its key and its place in the index",
+   "eval": "var ch = TB.my.dropSaved({\"tb-t-index\": \"[\\\"a\\\",\\\"b\\\"]\", \"tb-t-a\": \"{}\"}, \"tb-t-a\"), p = TB.my.dropSaved({\"tb-calc\": \"{}\"}, \"tb-calc\");\nmyt.check([[ch.drop[0] === \"tb-t-a\" && ch.put[\"tb-t-index\"] === \"[\\\"b\\\"]\", JSON.stringify(ch)], [p.drop[0] === \"tb-calc\" && !Object.keys(p.put).length, JSON.stringify(p)]])"
+  },
+  {
+   "name": "When: 15:45 IST on 8 Dec is 'today at 3:45 pm' at noon IST the same day; yesterday; older dates in words",
+   "eval": "var at = Date.UTC(2026, 11, 8, 10, 15), noon = Date.UTC(2026, 11, 8, 6, 30) + 864e5 * 0 + 6 * 3600e3, w = TB.my.when;\nvar got = [w(at, Date.UTC(2026, 11, 8, 12, 0), 330), w(at, Date.UTC(2026, 11, 9, 5, 0), 330), w(at, Date.UTC(2026, 11, 20, 5, 0), 330),\n  w(Date.UTC(2026, 11, 8, 3, 0), Date.UTC(2026, 11, 8, 4, 0), 330), TB.my.stamp(at, 330)];\nJSON.stringify(got) === JSON.stringify([\"today at 3:45 pm\", \"yesterday at 3:45 pm\", \"on 8 December 2026\", \"today at 8:30 am\", \"2026-12-08 15:45\"]) || JSON.stringify(got)"
+  },
+  {
+   "name": "Tax year by the date in India: 31 Mar 2027 11:30 pm IST is 2026-27, 1 Apr 12:15 am is 2027-28",
+   "eval": "var y = TB.my.taxYear, got = [y(Date.UTC(2026, 11, 8)), y(Date.UTC(2027, 2, 31, 18, 0)), y(Date.UTC(2027, 2, 31, 18, 45)), y(Date.UTC(2026, 3, 1, 0, 0))];\nJSON.stringify(got) === JSON.stringify([\"2026-27\", \"2026-27\", \"2027-28\", \"2026-27\"]) || JSON.stringify(got)"
+  },
+  {
+   "name": "Days left: noon IST on 8 Dec 2026 to the end of 31 Mar 2027 is 113 days and 12 hours, so 114 as the site counts",
+   "eval": "var n = TB.my.daysLeft(\"2027-03-31\", Date.UTC(2026, 11, 8, 6, 30));\nn === 114 || \"got \" + n"
+  },
+  {
+   "name": "Months left in 2026-27: December to March is 4; 31 March is 1; 1 April 2027 is 0; mid-June 2026 is 10",
+   "eval": "var m = TB.my.monthsLeft, got = [m(\"2026-27\", Date.UTC(2026, 11, 8)), m(\"2026-27\", Date.UTC(2027, 2, 31, 12)), m(\"2026-27\", Date.UTC(2027, 3, 1, 12)), m(\"2026-27\", Date.UTC(2026, 5, 15))];\nJSON.stringify(got) === \"[4,1,0,10]\" || JSON.stringify(got)"
+  },
+  {
+   "name": "Tracker sums: 80C 60,000 of 1,50,000 leaves 90,000; NPS 20,000 with no plan aims at the 50,000 limit; 80D 30,000 is 5,000 over 25,000",
+   "eval": "var t = TB.my.track({v: {c80: {plan: 150000, done: 60000}, nps: {done: 20000}, d80: {plan: 30000, done: 30000}}});\nvar r = {}; t.rows.forEach(function (x) { r[x.k] = x; });\nmyt.check([[r.c80.limit === 150000 && r.c80.target === 150000 && r.c80.left === 90000 && r.c80.counts === 60000 && r.c80.share === 0.4, \"80C \" + JSON.stringify(r.c80)],\n  [r.nps.plan === null && r.nps.target === 50000 && r.nps.left === 30000, \"NPS \" + JSON.stringify(r.nps)],\n  [r.d80.limit === 25000 && r.d80.over === 5000 && r.d80.planOver === 5000 && r.d80.counts === 25000 && r.d80.left === 0, \"80D \" + JSON.stringify(r.d80)],\n  [!r.d80p.tracked && !r.home.tracked, \"untouched rows aren't tracked\"],\n  [t.tot.n === 3 && t.tot.target === 230000 && t.tot.done === 110000 && t.tot.counts === 105000 && t.tot.left === 120000, \"totals \" + JSON.stringify(t.tot)]])"
+  },
+  {
+   "name": "Tracker: at 60 or older the 80D limits are 50,000, so 30,000 is within it",
+   "eval": "var t = TB.my.track({v: {d80: {done: 30000}, d80p: {plan: 50000, done: 10000}}, sr: true, psr: true}), r = {};\nt.rows.forEach(function (x) { r[x.k] = x; });\nmyt.check([[r.d80.limit === 50000 && r.d80.over === 0 && r.d80.counts === 30000 && r.d80.target === 50000, \"self \" + JSON.stringify(r.d80)],\n  [r.d80p.limit === 50000 && r.d80p.left === 40000, \"parents \" + JSON.stringify(r.d80p)]])"
+  },
+  {
+   "name": "Tracker: your own rows, with or without a limit; a plan of 0 means not in the plan",
+   "eval": "var t = TB.my.track({v: {x1: {plan: 10000, done: 2500}, x2: {plan: 20000, done: 12000}, nps: {plan: 0}},\n  extra: [{id: \"x1\", name: \"Donations\"}, {id: \"x2\", name: \"Savings interest\", limit: 10000}]}), r = {};\nt.rows.forEach(function (x) { r[x.k] = x; });\nmyt.check([[r.x1.limit === 0 && r.x1.counts === 2500 && r.x1.left === 7500, \"no limit \" + JSON.stringify(r.x1)],\n  [r.x2.limit === 10000 && r.x2.counts === 10000 && r.x2.over === 2000 && r.x2.left === 8000, \"with a limit \" + JSON.stringify(r.x2)],\n  [r.nps.tracked && r.nps.target === 0 && r.nps.left === 0 && /Not in your plan/.test(TB.my.rowNote(r.nps, 4).text), \"plan 0\"]])"
+  },
+  {
+   "name": "Per month: 90,000 over 4 months is 22,500; 10,000 over 3 is 3,333.33, rounded up to 3,400",
+   "eval": "var got = [TB.my.perMonth(90000, 4), TB.my.perMonth(10000, 3), TB.my.perMonth(5000, 0)];\nJSON.stringify(got) === \"[22500,3400,0]\" || JSON.stringify(got)"
+  },
+  {
+   "name": "Row notes: what's left a month, done, and over the limit",
+   "eval": "var t = TB.my.track({v: {c80: {plan: 150000, done: 60000}, nps: {plan: 50000, done: 50000}, d80: {done: 30000}}}), r = {};\nt.rows.forEach(function (x) { r[x.k] = x; });\nvar a = TB.my.rowNote(r.c80, 4).text, b = TB.my.rowNote(r.nps, 4), c = TB.my.rowNote(r.d80, 4), d = TB.my.rowNote(r.c80, 0).text;\nmyt.check([[a === \"₹90,000 left: about ₹22,500 a month until March.\", a], [b.cls === \"ok\" && /reached your plan/.test(b.text), b.text],\n  [c.cls === \"bad\" && /₹5,000 over the ₹25,000 limit: only ₹25,000 counts/.test(c.text), c.text], [d === \"₹90,000 short of your plan.\", d]])"
+  },
+  {
+   "name": "Tax cut, old regime, ₹15L salary at 34: tax 2,57,400; 80C of 1.5L takes it to 2,10,600, a cut of 46,800; adding ₹2L of home-loan interest, 1,09,200",
+   "eval": "var p = {salary: \"1500000\", age: \"34\"};\nvar a = TB.my.taxCut(p, TB.my.track({v: {c80: {plan: 150000, done: 150000}}}));\nvar b = TB.my.taxCut(p, TB.my.track({v: {c80: {done: 150000}, home: {plan: 200000, done: 200000}}}));\nvar c = TB.my.taxCut(p, TB.my.track({v: {c80: {plan: 150000, done: 50000}}}));\nmyt.check([[a.base === 257400 && a.done === 46800 && a.plan === 46800, \"80C \" + JSON.stringify(a)], [b.done === 109200, \"with home loan \" + JSON.stringify(b)],\n  [c.done === 15600 && c.plan === 46800, \"part done: 50,000 x 31.2% = 15,600 \" + JSON.stringify(c)], [TB.my.taxCut({}, TB.my.track({})) === null, \"no salary, no figure\"]])"
+  },
+  {
+   "name": "Tracker years: newest first, this year always there",
+   "eval": "JSON.stringify(TB.my.trackerYears({\"2025-26\": {}, \"junk\": {}, \"2024-25\": {}}, \"2026-27\")) === \"[\\\"2026-27\\\",\\\"2025-26\\\",\\\"2024-25\\\"]\" || JSON.stringify(TB.my.trackerYears({\"2025-26\": {}}, \"2026-27\"))"
+  },
+  {
+   "name": "Backup: only tb- keys, as stored, and it reads back",
+   "eval": "var b = TB.my.backup({\"tb-list\": \"[\\\"ppf\\\"]\", \"tb-profile\": \"{}\", \"other\": \"x\"}, Date.UTC(2026, 11, 8));\nvar r = TB.my.readBackup(JSON.stringify(b));\nmyt.check([[b.app === \"TaxBachat\" && b.version === 1 && b.saved === \"2026-12-08T00:00:00.000Z\", \"header \" + JSON.stringify(b)],\n  [JSON.stringify(Object.keys(b.keys)) === \"[\\\"tb-list\\\",\\\"tb-profile\\\"]\", \"keys \" + JSON.stringify(b.keys)], [r.n === 2 && r.keys[\"tb-list\"] === \"[\\\"ppf\\\"]\", \"read back \" + JSON.stringify(r)]])"
+  },
+  {
+   "name": "Backup files that aren't ours are refused; a plain {tb-...} object works; values that aren't text are kept as JSON",
+   "eval": "var a = TB.my.readBackup(\"{not json\"), b = TB.my.readBackup(\"{\\\"keys\\\": {\\\"x\\\": 1}}\"), c = TB.my.readBackup(\"[1,2]\");\nvar d = TB.my.readBackup(\"﻿{\\\"tb-list\\\": [\\\"ppf\\\"], \\\"tb-f\\\": {\\\"state\\\": \\\"KA\\\"}, \\\"name\\\": \\\"me\\\"}\");\nmyt.check([[/JSON/.test(a.error || \"\"), \"not JSON: \" + a.error], [/no TaxBachat data/.test(b.error || \"\"), \"no data: \" + b.error], [!!c.error, \"an array\"],\n  [d.n === 2 && d.keys[\"tb-list\"] === \"[\\\"ppf\\\"]\" && d.keys[\"tb-f\"] === \"{\\\"state\\\":\\\"KA\\\"}\" && d.skipped === 1, \"plain object \" + JSON.stringify(d)]])"
+  },
+  {
+   "name": "Merge: lists joined, the newer saved calculation wins, settings here stay, the index is rebuilt newest first",
+   "eval": "var cur = {\"tb-fav\": \"[\\\"a\\\",\\\"b\\\"]\", \"tb-t-x\": JSON.stringify({at: 100, summary: \"old\"}), \"tb-f\": \"{\\\"state\\\":\\\"KA\\\"}\", \"tb-t-z\": JSON.stringify({at: 900})};\nvar inc = {\"tb-fav\": \"[\\\"b\\\",\\\"c\\\"]\", \"tb-t-x\": JSON.stringify({at: 200, summary: \"new\"}), \"tb-t-y\": JSON.stringify({at: 50}),\n  \"tb-t-z\": JSON.stringify({at: 10}), \"tb-t-index\": \"[\\\"x\\\",\\\"y\\\",\\\"z\\\"]\", \"tb-f\": \"{\\\"state\\\":\\\"MH\\\"}\", \"nope\": \"1\"};\nvar m = TB.my.plan(cur, inc, \"merge\"), r = TB.my.plan(cur, inc, \"replace\");\nmyt.check([[m[\"tb-fav\"] === \"[\\\"a\\\",\\\"b\\\",\\\"c\\\"]\", \"favs \" + m[\"tb-fav\"]], [JSON.parse(m[\"tb-t-x\"]).summary === \"new\", \"newer x wins\"],\n  [JSON.parse(m[\"tb-t-z\"]).at === 900, \"newer z here stays\"], [m[\"tb-t-y\"] != null, \"y added\"], [m[\"tb-f\"] === \"{\\\"state\\\":\\\"KA\\\"}\", \"settings here stay\"],\n  [m[\"tb-t-index\"] === \"[\\\"z\\\",\\\"x\\\",\\\"y\\\"]\", \"index \" + m[\"tb-t-index\"]], [m.nope === undefined && r.nope === undefined, \"not ours, not taken\"],\n  [JSON.stringify(Object.keys(r).sort()) === JSON.stringify([\"tb-f\", \"tb-fav\", \"tb-t-index\", \"tb-t-x\", \"tb-t-y\", \"tb-t-z\"]) && r[\"tb-f\"] === \"{\\\"state\\\":\\\"MH\\\"}\", \"replace is the file \" + JSON.stringify(r)]])"
+  },
+  {
+   "name": "Merge: profiles matched by id then name keep this browser's figures and gain the file's; trackers follow the profile",
+   "eval": "var cur = {\"tb-profiles\": JSON.stringify([{id: \"me\", name: \"Me\", p: {salary: \"1500000\"}}, {id: \"pa1\", name: \"Dad\", p: {age: \"67\"}}]),\n  \"tb-profile-active\": \"\\\"me\\\"\", \"tb-profile\": \"{\\\"salary\\\":\\\"1500000\\\"}\",\n  \"tb-tracker\": JSON.stringify({\"2026-27\": {pa1: {v: {c80: {done: 5}}, at: 50}}})};\nvar inc = {\"tb-profiles\": JSON.stringify([{id: \"me\", name: \"Me\", p: {salary: \"9\", age: \"40\"}}, {id: \"pz9\", name: \"dad\", p: {age: \"68\", state: \"KA\"}},\n  {id: \"pmum\", name: \"Mum\", p: {age: \"64\"}}]), \"tb-profile-active\": \"\\\"pmum\\\"\", \"tb-profile\": \"{\\\"age\\\":\\\"64\\\"}\",\n  \"tb-tracker\": JSON.stringify({\"2026-27\": {pz9: {v: {c80: {done: 9}}, at: 99}, pmum: {v: {nps: {done: 1}}, at: 1}}, \"2025-26\": {me: {v: {}, at: 3}}})};\nvar m = TB.my.plan(cur, inc, \"merge\"), L = JSON.parse(m[\"tb-profiles\"]), tr = JSON.parse(m[\"tb-tracker\"]);\nmyt.check([[L.length === 3, \"three profiles, got \" + L.length], [L[0].p.salary === \"1500000\" && L[0].p.age === \"40\", \"Me kept salary, gained age \" + JSON.stringify(L[0])],\n  [L[1].id === \"pa1\" && L[1].p.age === \"67\" && L[1].p.state === \"KA\", \"dad matched Dad by name \" + JSON.stringify(L[1])], [L[2].name === \"Mum\", \"Mum added\"],\n  [m[\"tb-profile-active\"] === \"\\\"me\\\"\" && m[\"tb-profile\"] === JSON.stringify(L[0].p), \"Me stays in use\"],\n  [tr[\"2026-27\"].pa1.at === 99 && tr[\"2026-27\"].pmum && tr[\"2025-26\"].me, \"trackers moved with the profiles \" + m[\"tb-tracker\"]]])"
+  },
+  {
+   "name": "Merge into an empty browser takes the file's profile in use; the preview says what changes",
+   "eval": "var inc = {\"tb-profiles\": JSON.stringify([{id: \"me\", name: \"Me\", p: {}}, {id: \"pmum\", name: \"Mum\", p: {age: \"64\"}}]), \"tb-profile-active\": \"\\\"pmum\\\"\",\n  \"tb-profile\": \"{\\\"age\\\":\\\"64\\\"}\", \"tb-t-income-tax-slab-calculator\": JSON.stringify({at: 5, name: \"Income tax slab calculator\", summary: \"s\"}),\n  \"tb-t-index\": \"[\\\"income-tax-slab-calculator\\\"]\", \"tb-list\": \"[\\\"ppf\\\",\\\"elss\\\"]\", \"tb-tracker\": JSON.stringify({\"2026-27\": {pmum: {v: {c80: {done: 1}}, at: 1}}})};\nvar m = TB.my.plan({}, inc, \"merge\"), lines = TB.my.describe({}, m, null), d = TB.my.diff({\"tb-x\": \"1\", \"tb-y\": \"1\"}, {\"tb-y\": \"2\", \"tb-z\": \"1\"});\nmyt.check([[m[\"tb-profile-active\"] === \"\\\"pmum\\\"\", \"Mum in use: \" + m[\"tb-profile-active\"]],\n  [lines[0] === \"Profiles: adds Me and Mum.\", lines[0]], [lines[1] === \"Saved calculations: adds 1 (Income tax slab calculator).\", lines[1]],\n  [lines[2] === \"Saved tax breaks: adds 2.\", lines[2]], [lines[3] === \"Savings tracker: adds 2026-27.\", lines[3]],\n  [JSON.stringify(d) === \"{\\\"added\\\":[\\\"tb-z\\\"],\\\"changed\\\":[\\\"tb-y\\\"],\\\"removed\\\":[\\\"tb-x\\\"]}\", JSON.stringify(d)],\n  [TB.my.describe({\"tb-x\": \"1\"}, {\"tb-x\": \"1\"}, null)[0].indexOf(\"Nothing would change\") === 0, \"nothing to change\"]])"
+  },
+  {
+   "name": "CSV: numbers stay numbers, commas are quoted, and text that starts like a formula is made plain text",
+   "eval": "var s = TB.my.csvText([[\"=SUM(A1)\", 150000, \"a,b\", \"-x\", \"say \\\"hi\\\"\"], [\"₹1,66,400\"]]);\ns === \"﻿'=SUM(A1),150000,\\\"a,b\\\",'-x,\\\"say \\\"\\\"hi\\\"\\\"\\\"\\r\\n\\\"₹1,66,400\\\"\\r\\n\" || JSON.stringify(s)"
+  },
+  {
+   "name": "CSV rows: the tracker with its totals, then each saved calculation with a link that reopens it",
+   "eval": "var tr = TB.my.track({v: {c80: {plan: 150000, done: 60000}}}), saved = [{slug: \"income-tax-slab-calculator\", name: \"Income tax slab calculator\",\n  summary: \"Your tax: ₹1,66,400\", at: Date.UTC(2026, 11, 8, 10, 15), v: {inc: \"18,00,000\"}, gone: false}];\nvar R = TB.my.csvRows({now: Date.UTC(2026, 11, 8, 12), off: 330, year: \"2026-27\", name: \"Me\", track: tr, saved: saved});\nvar tot = R.filter(function (r) { return r[0] === \"Total\"; })[0], calc = R[R.length - 1];\nmyt.check([[R[0][1] === \"8 December 2026\", \"date \" + R[0][1]], [R[2][2] === \"Profile: Me\", \"profile\"],\n  [R[4].join(\"|\") === \"80C (now section 123)|150000|150000|60000|90000\", \"80C row \" + R[4].join(\"|\")],\n  [tot.join(\"|\") === \"Total||150000|60000|90000\", \"total \" + tot.join(\"|\")],\n  [calc[0] === \"Income tax slab calculator\" && calc[2] === \"2026-12-08 15:45\" && calc[3] === TB.site + \"/income-tax-slab-calculator/?inc=1800000\", \"calc \" + calc.join(\"|\")]])"
+  },
+  {
+   "name": "Page with nothing saved: the welcome shows popular calculators, each list says it's empty",
+   "eval": "myt.seed({});\nmyt.check([[!myt.q(\"#my-start\").hidden, \"welcome hidden\"], [myt.qa(\"#my-start .tcards a\").length >= 3, \"popular calculators\"],\n  [/Nothing saved yet/.test(myt.text(\"#my-saved-l\")), \"saved list\"], [/No favourites yet/.test(myt.text(\"#my-fav-l\")), \"favourites\"],\n  [/No breaks saved yet/.test(myt.text(\"#my-brk-l\")), \"breaks\"], [myt.qa(\"#my-chips button\").length === 1 && myt.text(\"#my-chips\") === \"Me\", \"Me only\"],\n  [localStorage.length === 0, \"opening the page wrote \" + Object.keys(localStorage).join(\",\")], [myt.q(\"#my-tr-rows .my-tr\") && myt.qa(\"#my-tr-rows .my-tr\").length === 5, \"five tracker rows\"]])"
+  },
+  {
+   "name": "Page: saved calculations listed newest first with Open links; a retired calculator has no Open link; favourites and breaks by name",
+   "eval": "var now = Date.now();\nmyt.seed({\"tb-t-index\": [\"income-tax-slab-calculator\", \"retired-calculator\"],\n  \"tb-t-income-tax-slab-calculator\": {v: {inc: \"18,00,000\", regime: \"new\"}, at: now - 60000, name: \"Income tax slab calculator\", summary: \"Your tax: ₹1,66,400\"},\n  \"tb-t-retired-calculator\": {v: {}, at: now - 3600e3 * 30, name: \"Retired calculator\", summary: \"Something\"},\n  \"tb-fav\": [\"old-vs-new\", \"no-such-calculator\"], \"tb-list\": [\"ppf\", \"section-80c\", \"not-a-break\"]});\nvar items = myt.qa(\"#my-saved-l li\"), open = items[0] && items[0].querySelector(\"a\");\nmyt.check([[myt.q(\"#my-start\").hidden, \"welcome should hide\"], [items.length === 2, \"two saved, got \" + items.length],\n  [/Income tax slab calculator/.test(items[0].textContent) && /Your tax: ₹1,66,400/.test(items[0].textContent) && /Saved today at/.test(items[0].textContent), \"first item \" + items[0].textContent],\n  [open && open.getAttribute(\"href\") === TB.base + \"income-tax-slab-calculator/\" && open.textContent === \"Open\", \"Open link \" + (open && open.outerHTML)],\n  [!items[1].querySelector(\"a\") && /no longer on TaxBachat/.test(items[1].textContent), \"retired item \" + items[1].textContent],\n  [myt.text(\"#my-saved-n\") === \"2 saved\", myt.text(\"#my-saved-n\")],\n  [/Old vs new regime calculator/.test(myt.text(\"#my-fav-l\")) && /no longer on TaxBachat/.test(myt.text(\"#my-fav-l\")), \"favourites \" + myt.text(\"#my-fav-l\")],\n  [myt.qa(\"#my-brk-l li\").length === 2 && /PPF/.test(myt.text(\"#my-brk-l\")), \"breaks \" + myt.text(\"#my-brk-l\")]])"
+  },
+  {
+   "name": "Page: Delete removes a saved calculation and its index entry, and Undo puts it back",
+   "eval": "var key = \"tb-t-income-tax-slab-calculator\";\nmyt.q('#my-saved-l [data-del=\"' + key + '\"]').click();\nvar gone = localStorage.getItem(key) === null && myt.get(\"tb-t-index\").indexOf(\"income-tax-slab-calculator\") < 0 && myt.qa(\"#my-saved-l li\").length === 1;\nvar u = myt.q(\"#my-saved-msg [data-undo]\"), focused = document.activeElement === u;\nif (u) u.click();\nmyt.check([[gone, \"not deleted\"], [!!u && focused, \"Undo button focused\"], [localStorage.getItem(key) !== null && myt.get(\"tb-t-index\")[0] === \"income-tax-slab-calculator\", \"not restored\"],\n  [myt.qa(\"#my-saved-l li\").length === 2, \"list redrawn\"]])"
+  },
+  {
+   "name": "Page: removing a favourite and a saved break updates storage and the header count",
+   "eval": "myt.q('#my-fav-l [data-unfav=\"old-vs-new\"]').click();\nmyt.q('#my-brk-l [data-unlist=\"ppf\"]').click();\nmyt.check([[JSON.stringify(myt.get(\"tb-fav\")) === \"[\\\"no-such-calculator\\\"]\", \"favs \" + localStorage.getItem(\"tb-fav\")],\n  [JSON.stringify(myt.get(\"tb-list\")) === \"[\\\"section-80c\\\",\\\"not-a-break\\\"]\", \"list \" + localStorage.getItem(\"tb-list\")],\n  [TB.list.length === 2 && myt.text(\"#mine b\") === \"2\", \"header count \" + myt.text(\"#mine b\")]])"
+  },
+  {
+   "name": "Page: an old single profile shows as Me, and the page brings tb-profiles up to date",
+   "eval": "myt.seed({\"tb-profile\": {salary: \"1500000\", city: \"metro\", age: \"34\"}});\nvar L = myt.get(\"tb-profiles\");\nmyt.check([[L && L.length === 1 && L[0].name === \"Me\" && L[0].p.salary === \"1500000\", \"migrated \" + localStorage.getItem(\"tb-profiles\")],\n  [myt.get(\"tb-profile-active\") === \"me\", \"active\"], [myt.q(\"#my-p-salary\").value === \"15,00,000\", \"salary shown \" + myt.q(\"#my-p-salary\").value],\n  [myt.q(\"#my-p-city\").value === \"metro\" && myt.q(\"#my-p-age\").value === \"34\", \"city and age\"], [myt.text(\"#my-pname\") === \"Me\", \"name\"]])"
+  },
+  {
+   "name": "Page: adding Dad switches to an empty profile and keeps Me's figures; a name in use is refused",
+   "eval": "myt.q(\"#my-padd\").click();\nvar shown = !myt.q(\"#my-addf\").hidden && document.activeElement === myt.q(\"#my-newname\");\nmyt.q(\"#my-newname\").value = \"me\"; myt.submit(\"my-addf\");\nvar refused = !myt.q(\"#my-adderr\").hidden && /already have a profile called Me/.test(myt.text(\"#my-adderr\"));\nmyt.q(\"#my-newname\").value = \"Dad\"; myt.submit(\"my-addf\");\nvar L = myt.get(\"tb-profiles\"), act = myt.get(\"tb-profile-active\"), dad = L.filter(function (x) { return x.name === \"Dad\"; })[0];\nmyt.check([[shown, \"form shown and focused\"], [refused, \"duplicate refused\"], [L.length === 2 && dad && act === dad.id, \"Dad added and active \" + localStorage.getItem(\"tb-profiles\")],\n  [localStorage.getItem(\"tb-profile\") === \"{}\", \"tb-profile empty for Dad: \" + localStorage.getItem(\"tb-profile\")], [L[0].p.salary === \"1500000\", \"Me kept\"],\n  [myt.q(\"#my-addf\").hidden, \"form closed\"], [myt.q(\"#my-chips [aria-pressed=true]\").textContent === \"Dad\", \"chip pressed\"], [myt.q(\"#my-p-salary\").value === \"\", \"fields empty\"]])"
+  },
+  {
+   "name": "Page: typing Dad's age and state saves them to tb-profile and to Dad's stored profile",
+   "eval": "myt.set(\"my-p-age\", \"68\"); myt.set(\"my-p-state\", \"KA\"); myt.set(\"my-p-salary\", \"9 lakh\");\nvar p = myt.get(\"tb-profile\"), dad = myt.get(\"tb-profiles\").filter(function (x) { return x.name === \"Dad\"; })[0];\nmyt.check([[p.age === \"68\" && p.state === \"KA\" && p.salary === \"900000\", \"tb-profile \" + JSON.stringify(p)], [dad.p.age === \"68\" && dad.p.salary === \"900000\", \"stored \" + JSON.stringify(dad)],\n  [myt.q(\"#my-p-salary\").value === \"9,00,000\", \"formatted \" + myt.q(\"#my-p-salary\").value]])"
+  },
+  {
+   "name": "Page: a calculator saving to Me's profile while Me is in use isn't lost when you switch away and back",
+   "eval": "myt.q('#my-chips button[data-pid=\"me\"]').click();\nvar p1 = myt.get(\"tb-profile\");\nlocalStorage.setItem(\"tb-profile\", JSON.stringify({salary: \"1600000\", city: \"metro\", age: \"34\", rent: \"360000\"}));\nvar dad = myt.qa(\"#my-chips button\").filter(function (b) { return b.textContent === \"Dad\"; })[0];\ndad.click();\nvar p2 = myt.get(\"tb-profile\");\nmyt.q('#my-chips button[data-pid=\"me\"]').click();\nvar p3 = myt.get(\"tb-profile\");\nmyt.check([[p1.salary === \"1500000\", \"Me in use \" + JSON.stringify(p1)], [p2.age === \"68\", \"Dad in use \" + JSON.stringify(p2)],\n  [p3.salary === \"1600000\" && p3.rent === \"360000\", \"Me kept the calculator's figures \" + JSON.stringify(p3)], [myt.get(\"tb-profile-active\") === \"me\", \"Me active\"],\n  [document.activeElement === myt.q('#my-chips button[data-pid=\"me\"]'), \"focus stays on the chip\"]])"
+  },
+  {
+   "name": "Page: the tracker saves per profile and year, and shows what's left",
+   "eval": "var y = TB.my.taxYear();\nmyt.set(\"my-t-c80-plan\", \"1,50,000\", \"input\"); myt.set(\"my-t-c80-done\", \"60000\", \"input\"); myt.set(\"my-t-c80-done\", \"60000\", \"change\");\nvar e = myt.get(\"tb-tracker\")[y].me, note = myt.text('#my-tr-rows [data-k=\"c80\"] .my-note'), bar = myt.q('#my-tr-rows [data-k=\"c80\"] .my-bar');\nmyt.check([[e.v.c80.plan === 150000 && e.v.c80.done === 60000 && e.at > 0, \"stored \" + JSON.stringify(e)], [/^₹90,000 left/.test(note), \"note \" + note],\n  [bar.getAttribute(\"aria-valuenow\") === \"40\", \"bar \" + bar.getAttribute(\"aria-valuenow\")], [myt.q(\"#my-t-c80-done\").value === \"60,000\", \"formatted\"],\n  [/₹1,50,000/.test(myt.text(\"#my-tr-tot\")) && /₹90,000/.test(myt.text(\"#my-tr-tot\")), \"totals \" + myt.text(\"#my-tr-tot\")],\n  [/cuts your old-regime tax by ₹18,720/.test(myt.text(\"#my-tr-tot\")), \"60,000 x 31.2% = 18,720 on ₹16L: \" + myt.text(\"#my-tr-tot\")]])"
+  },
+  {
+   "name": "Page: Dad's tracker is his own; the 60-plus box raises his 80D limit to 50,000; a row of your own can be added",
+   "eval": "var y = TB.my.taxYear(), dad = myt.qa(\"#my-chips button\").filter(function (b) { return b.textContent === \"Dad\"; })[0], id = dad.getAttribute(\"data-pid\");\ndad.click();\nvar empty = myt.q(\"#my-t-c80-done\").value === \"\";\nvar box = myt.q('#my-tr-rows [data-k=\"d80\"] input[data-flag]'); box.checked = true; box.dispatchEvent(new Event(\"change\", { bubbles: true }));\nvar lim = myt.text('#my-tr-rows [data-k=\"d80\"] .my-lim');\nmyt.q(\"#my-tname\").value = \"Donations, 80G\"; myt.q(\"#my-tlim\").value = \"\"; myt.submit(\"my-taddf\");\nvar e = myt.get(\"tb-tracker\")[y][id];\nmyt.check([[empty, \"Dad's tracker starts empty\"], [lim === \"Limit ₹50,000\", \"limit \" + lim], [e.sr === true, \"flag stored\"],\n  [e.extra && e.extra.length === 1 && e.extra[0].name === \"Donations, 80G\", \"own row \" + JSON.stringify(e.extra)],\n  [myt.qa(\"#my-tr-rows .my-tr\").length === 6, \"six rows\"], [document.activeElement && document.activeElement.id === \"my-t-\" + e.extra[0].id + \"-plan\", \"focus on the new row\"],\n  [myt.get(\"tb-tracker\")[y].me.v.c80.done === 60000, \"Me's tracker untouched\"]])"
+  },
+  {
+   "name": "Page: deleting Dad's profile asks first, then removes his profile and his tracker",
+   "eval": "var y = TB.my.taxYear(), id = myt.get(\"tb-profile-active\");\nmyt.q(\"#my-pdel\").click();\nvar asked = !myt.q(\"#my-pdelc\").hidden && /Delete Dad’s profile and Dad’s savings tracker/.test(myt.text(\"#my-pdelq\"));\nmyt.q(\"#my-pdel-ok\").click();\nmyt.check([[asked, \"confirmation \" + myt.text(\"#my-pdelq\")], [myt.get(\"tb-profiles\").length === 1 && myt.get(\"tb-profile-active\") === \"me\", \"Dad gone\"],\n  [!myt.get(\"tb-tracker\")[y][id], \"Dad's tracker gone\"], [myt.get(\"tb-profile\").salary === \"1600000\", \"Me in use\"], [myt.q(\"#my-pdel\").hidden, \"can't delete the last profile\"]])"
+  },
+  {
+   "name": "Page: a backup restored into an emptied browser brings everything back",
+   "eval": "var before = {}, n = 0;\nObject.keys(localStorage).forEach(function (k) { before[k] = localStorage.getItem(k); });\nvar text = JSON.stringify(TB.my.backup(before));\nmyt.q(\"#my-wipe\").click();\nvar asked = !myt.q(\"#my-wipec\").hidden && document.activeElement && document.activeElement.textContent === \"Cancel\";\nmyt.q(\"#my-wipe-ok\").click();\nvar wiped = Object.keys(localStorage).filter(function (k) { return k.indexOf(\"tb-\") === 0; }).length === 0 && !myt.q(\"#my-start\").hidden;\nTB.my.ui.preview(text);\nvar prev = !myt.q(\"#my-prev\").hidden && /Profiles: adds Me/.test(myt.text(\"#my-prev-l\")) && /Savings tracker: adds/.test(myt.text(\"#my-prev-l\"));\nmyt.q(\"#my-import\").click();\nvar same = Object.keys(before).every(function (k) { if (localStorage.getItem(k) !== before[k]) { n++; return false; } return true; });\nmyt.check([[asked, \"delete asks, focus on Cancel\"], [wiped, \"wiped\"], [prev, \"preview \" + myt.text(\"#my-prev-l\")], [same, n + \" keys differ\"],\n  [/Restored from your backup/.test(myt.text(\"#my-imp-msg\")), myt.text(\"#my-imp-msg\")], [myt.q(\"#my-start\").hidden, \"welcome hidden again\"]])"
+  },
+  {
+   "name": "Page: Replace makes the browser hold exactly the file; a broken file is refused with a reason",
+   "eval": "TB.my.ui.preview(JSON.stringify({app: \"TaxBachat\", keys: {\"tb-fav\": \"[\\\"old-vs-new\\\"]\"}}));\ndocument.querySelector('input[name=\"my-mode\"][value=\"replace\"]').click();\nvar lines = myt.text(\"#my-prev-l\");\nmyt.q(\"#my-import\").click();\nvar keys = Object.keys(localStorage).filter(function (k) { return k.indexOf(\"tb-\") === 0; });\nTB.my.ui.preview(\"this is not a backup\");\nmyt.check([[/Profiles: removes Me/.test(lines) && /Favourite calculators: adds 1/.test(lines), \"preview \" + lines],\n  [keys.length === 1 && keys[0] === \"tb-fav\", \"left \" + keys.join(\",\")], [myt.q(\"#my-prev\").hidden && /isn’t a TaxBachat backup/.test(myt.text(\"#my-imp-msg\")), myt.text(\"#my-imp-msg\")]])"
+  },
+  {
+   "name": "Page: the printed report and the CSV hold the profile, the tracker and the saved calculations",
+   "eval": "var y = TB.my.taxYear(), tr = {}; tr[y] = {me: {v: {c80: {plan: 150000, done: 60000}}, at: 1}};\nmyt.seed({\"tb-profiles\": [{id: \"me\", name: \"Asha\", p: {salary: \"1500000\", state: \"KA\"}}], \"tb-profile-active\": \"me\", \"tb-profile\": {salary: \"1500000\", state: \"KA\"},\n  \"tb-tracker\": tr, \"tb-t-index\": [\"income-tax-slab-calculator\"], \"tb-t-income-tax-slab-calculator\": {v: {inc: \"18,00,000\"}, at: Date.now(), name: \"Income tax slab calculator\", summary: \"Your tax: ₹1,66,400\"},\n  \"tb-list\": [\"ppf\"]});\nvar h = TB.my.ui.report(), rows = TB.my.ui.csv(), flat = rows.map(function (r) { return r.join(\"|\"); }).join(\"\\n\");\nmyt.check([[/Profile: Asha/.test(h) && /Karnataka/.test(h) && /₹15,00,000/.test(h), \"profile in report\"], [/80C \\(now section 123\\)/.test(h) && /₹90,000/.test(h), \"tracker in report\"],\n  [/Your tax: ₹1,66,400/.test(h) && /PPF/.test(h), \"saved items in report\"], [/Profile: Asha/.test(flat) && /Total\\|\\|150000\\|60000\\|90000/.test(flat), \"CSV tracker \" + flat],\n  [/Your tax: ₹1,66,400/.test(flat) && flat.indexOf(TB.site + \"/income-tax-slab-calculator/?inc=1800000\") >= 0, \"CSV saved calc\"]])"
+  },
+  {
+   "name": "Page: Escape closes an open panel and puts focus back on its button",
+   "eval": "myt.q(\"#my-pren\").click();\nvar open = !myt.q(\"#my-renf\").hidden && document.activeElement === myt.q(\"#my-rename\") && myt.q(\"#my-pren\").getAttribute(\"aria-expanded\") === \"true\";\ndocument.activeElement.dispatchEvent(new KeyboardEvent(\"keydown\", { key: \"Escape\", bubbles: true }));\nmyt.check([[open, \"rename form open and focused\"], [myt.q(\"#my-renf\").hidden && document.activeElement === myt.q(\"#my-pren\"), \"closed, focus back\"],\n  [myt.q(\"#my-pren\").getAttribute(\"aria-expanded\") === \"false\", \"aria-expanded\"]])"
+  }
+ ]
+}

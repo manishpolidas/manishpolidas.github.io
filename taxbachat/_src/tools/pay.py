@@ -1,0 +1,258 @@
+"""Salary and pay calculators: in-hand salary, bonus tax, salary hike, job offers, first job.
+
+One shared script (t/pay-core.js) does the CTC, professional tax, HRA and tax sums; each page has its own
+script (t/pay-*.js) that chooses what to ask and show. The professional tax table below is the only copy.
+"""
+
+VERIFIED = "2026-12-09"
+
+# Professional tax by state, for a salaried person. k: "m" slabs on monthly pay, "h" on half-yearly pay (pay x 6),
+# "a" on yearly pay, "none" no tax, "ask" no table built. s: [upper limit or None, amount, February amount].
+# For "m" the amount is a month; for "h" a half-year; for "a" a year. ok: 1 when the slab matches the state's
+# own published schedule as far as we could check; 0 when it comes from published tables we could not match to
+# the state's notification (the page says so). Article 276 of the Constitution caps the tax at Rs 2,500 a year.
+PT = {
+    "MH": dict(k="m", ok=1, w=25000, s=[[7500, 0], [10000, 175], [None, 200, 300]]),
+    "KA": dict(k="m", ok=1, s=[[25000, 0], [None, 200, 300]]),
+    "WB": dict(k="m", ok=1, s=[[10000, 0], [15000, 110], [25000, 130], [40000, 150], [None, 200]]),
+    "AP": dict(k="m", ok=1, s=[[15000, 0], [20000, 150], [None, 200]]),
+    "TG": dict(k="m", ok=1, s=[[15000, 0], [20000, 150], [None, 200]]),
+    "GJ": dict(k="m", ok=0, s=[[12000, 0], [None, 200]]),
+    "AS": dict(k="m", ok=0, s=[[15000, 0], [25000, 180], [None, 208]]),
+    "TR": dict(k="m", ok=0, s=[[7500, 0], [15000, 150], [None, 208]]),
+    "SK": dict(k="m", ok=0, s=[[20000, 0], [30000, 125], [40000, 150], [None, 200]]),
+    "MN": dict(k="m", ok=0, s=[[4250, 0], [6250, 100], [8333, 166], [None, 208]]),
+    "NL": dict(k="m", ok=0, s=[[4000, 0], [5000, 35], [7000, 75], [9000, 110], [12000, 180], [None, 208]]),
+    "TN": dict(k="h", ok=1, s=[[21000, 0], [30000, 135], [45000, 315], [60000, 690], [75000, 1025], [None, 1250]]),
+    "KL": dict(k="h", ok=0, s=[[11999, 0], [17999, 120], [29999, 180], [44999, 300], [59999, 450], [74999, 600],
+                              [99999, 750], [124999, 1000], [None, 1250]]),
+    "PY": dict(k="h", ok=0, s=[[99999, 0], [200000, 250], [300000, 500], [400000, 750], [500000, 1000], [None, 1250]]),
+    "MP": dict(k="a", ok=0, s=[[225000, 0], [300000, 1500], [400000, 2000], [None, 2500]]),
+    "BR": dict(k="a", ok=0, s=[[300000, 0], [500000, 1000], [1000000, 2000], [None, 2500]]),
+    "JH": dict(k="a", ok=0, s=[[300000, 0], [500000, 1200], [800000, 1800], [1000000, 2100], [None, 2500]]),
+}
+NO_PT = {"AN": "", "CH": "", "CT": "Exempted in 2011", "DH": "", "DL": "", "GA": "", "HR": "", "HP": "", "JK": "",
+         "LD": "", "OR": "Abolished from 1 April 2026", "RJ": "", "UP": "", "UT": ""}
+ASK = ["AR", "LA", "ML", "MZ", "PB"]
+
+
+def _pt_data(states):
+    d = {}
+    for code in states:
+        if code in PT:
+            d[code] = PT[code]
+        elif code in NO_PT:
+            d[code] = dict(k="none", ok=1, n=NO_PT[code])
+        else:
+            d[code] = dict(k="ask", ok=0)
+    return d
+
+
+def _top(s):
+    """Most a year under a state's slabs."""
+    last = s["s"][-1]
+    if s["k"] == "m":
+        return last[1] * 11 + last[2] if len(last) > 2 else last[1] * 12
+    if s["k"] == "h":
+        return last[1] * 2
+    return last[1]
+
+
+def tools(ui):
+    E, fld, seg, sel, chk, fs, opt = ui.E, ui.fld, ui.seg, ui.sel, ui.chk, ui.fs, ui.opt
+    inr, table, bullets, steps, faq, tool = ui.inr, ui.table, ui.bullets, ui.steps, ui.faq, ui.tool
+    STATES = ui.C.STATES
+    names = dict(sorted(STATES.items(), key=lambda kv: kv[1]))
+    data = dict(pt=_pt_data(STATES), names=names)
+    state_opts = [("", "Choose your state")] + list(names.items())
+
+    def money(n):
+        return inr(n, True)
+
+    def slab_text(s):
+        """The slabs of one state in words, for the table on the page."""
+        out, prev = [], 0
+        unit = {"m": "a month", "h": "every six months", "a": "a year"}[s["k"]]
+        basis = {"m": "monthly pay", "h": "pay over six months", "a": "yearly pay"}[s["k"]]
+        for row in s["s"]:
+            top, amt = row[0], row[1]
+            if top is None:
+                span = f"above {money(prev)}"
+            elif prev == 0:
+                span = f"up to {money(top)}"
+            else:
+                span = f"{money(prev + 1)} to {money(top)}"
+            what = "nil" if amt == 0 else f"{money(amt)} {unit}"
+            if len(row) > 2:
+                what += f" ({money(row[2])} in February)"
+            out.append(f"{span}: {what}")
+            if top is not None:
+                prev = top
+        return f"On {basis}: " + "; ".join(out)
+
+    def pt_rows():
+        rows = []
+        for code, name in names.items():
+            if code in PT:
+                s = PT[code]
+                extra = " Women earning up to ₹25,000 a month pay nothing." if code == "MH" else ""
+                rows.append([name, slab_text(s) + "." + extra, money(_top(s)),
+                             "Checked" if s["ok"] else "Check your payslip"])
+            elif code in NO_PT:
+                rows.append([name, "No professional tax" + (f" ({NO_PT[code].lower()})" if NO_PT[code] else "") + ".", "Nil",
+                             "Checked" if code != "OR" else "Check your payslip"])
+            else:
+                rows.append([name, "Not built here: type the figure from your payslip.", "Not built", "Check your payslip"])
+        return table(["State or union territory", "What it takes", "Most a year", "Status"], rows)
+
+    # ------------------------------------------------------------------ shared form parts
+    def where_fields(rent_label="Rent you pay a year"):
+        return (sel("state", "Your state", state_opts, "For professional tax. Profile: state", p="state")
+                + seg("city", "Where you live", [("metro", "Big 8 city"), ("other", "Elsewhere")],
+                      "Big 8: Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune, Ahmedabad", p="city", pick=1)
+                + fld("rent", rent_label, "Monthly rent × 12. Matters only in the old regime", "0", p="rent"))
+
+    pay_sources = [
+        ("PIB: EPFO wage ceiling raised from ₹15,000 to ₹25,000 (notification S.O. 5109(E), 17 September 2026)",
+         "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2313829&reg=48&lang=2"),
+        ("EPFO: contribution rates and the Employees’ Provident Fund scheme", "https://www.epfindia.gov.in/"),
+        ("Ministry of Labour and Employment: FAQs on the four labour codes (wages, gratuity)",
+         "https://labour.gov.in/en/faqs-labour-codes"),
+        ("Income-tax Act, 2025, section 19: deductions from salaries (standard deduction, professional tax)",
+         "https://wm.incometaxindia.gov.in/w/section-19-206"),
+        ("Income-tax Act, 2025, section 392: tax deducted from salary (was section 192)",
+         "https://www.incometaxindia.gov.in/w/section-392-6"),
+        ("Income-tax Rules, 2026, rule 279: house rent allowance", "https://wm.incometaxindia.gov.in/web/guest/w/rule-279-1"),
+        ("Income-tax Act, 2025 as amended by the Finance Act, 2026 (PDF): employer PF and NPS limit of ₹7.5 lakh",
+         "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+        ("Income-tax e-filing portal: tax slabs and the 87A rebate", "https://www.incometax.gov.in/iec/foportal/"),
+        ("Maharashtra Goods and Services Tax Department: professional tax", "https://mahagst.gov.in/"),
+        ("Karnataka Commercial Taxes Department: professional tax", "https://ctax.kar.nic.in/"),
+        ("West Bengal Directorate of Commercial Taxes: professional tax", "https://www.wbcomtax.gov.in/"),
+        ("Commercial Tax Department, Gujarat: professional tax", "https://commercialtax.gujarat.gov.in/"),
+        ("Greater Chennai Corporation: professional tax", "https://chennaicorporation.gov.in/"),
+    ]
+
+    # ================================================================== 1. In-hand salary
+    inhand_form = (
+        fs("Your pay",
+           fld("ctc", "Annual CTC", "Cost to company: the total your offer letter says, for a year", "12,00,000", p="salary")
+           + fld("varT", "Variable pay inside that CTC", "Bonus or incentive at its target. Kept out of the monthly figure")
+           + fld("varPct", "Share of the variable pay you expect to get", "A percentage. Blank means all of it", "100", dec=True))
+        + fs("How your CTC is split",
+             fld("basicPct", "Basic pay as a share of CTC", "A percentage. Blank means 50%", "50", dec=True)
+             + fld("hraPct", "HRA as a share of basic pay", "Blank means 50% in the big 8 cities and 40% elsewhere", "auto", dec=True)
+             + chk("pfIn", "My CTC includes my employer’s PF", "12% of basic pay, or of the wage ceiling", on=True)
+             + chk("gratIn", "My CTC includes gratuity", "4.81% of basic pay, set aside by your employer", on=True)
+             + seg("pf", "Your PF is worked on", [("full", "Full basic pay"), ("cap", "Wage ceiling only")],
+                   "Many employers pay 12% on the ceiling, ₹25,000 a month, and no more"))
+        + fs("Where you live", where_fields() + seg("regime", "Regime used for the headline",
+                                                     [("new", "New"), ("old", "Old")], "Both are shown below", p="regime"))
+        + opt("More detail",
+              fld("basic", "Basic pay a year, if you know it", "Overrides the share above", "0", p="basic")
+              + fld("ceil", "EPF wage ceiling a month", "₹25,000 since 17 September 2026. Type 15,000 if your employer still uses the old one", "25,000")
+              + fld("ptx", "Professional tax a year, from your payslip", "Overrides the table. Type 0 if you pay none", "0")
+              + chk("woman", "I am a woman", "Maharashtra charges women nothing up to ₹25,000 a month")
+              + fld("other80c", "Other 80C savings a year", "PPF, ELSS, life cover. Your own PF already counts. Old regime only")
+              + fld("dedOther", "Other old-regime deductions a year", "80D health insurance, home-loan interest, NPS 80CCD(1B)"),
+              "Optional")
+    )
+
+    ex_gross = 1099140
+    inhand = dict(
+        slug="in-hand-salary-calculator", group="salary", order=5,
+        name="In-hand salary calculator",
+        blurb="Your yearly CTC turned into monthly take-home: PF, gratuity, professional tax and income tax taken off, in both regimes.",
+        keywords=["take home", "net salary", "ctc to in hand", "ctc", "salary after tax", "pf", "gratuity", "professional tax",
+                  "tds", "monthly salary", "payslip"],
+        h1="In-hand salary calculator",
+        lede="Type your yearly CTC to see what reaches your bank account each month. The sum takes out your employer’s PF and "
+             "gratuity, your own PF, professional tax for your state and the income tax your employer will cut, in the new "
+             "and the old regime.",
+        form=inhand_form, script="t/pay-inhand.js", scripts=("t/pay-core.js",),
+        example={"ctc": "1200000", "state": "KA", "regime": "new"},
+        data=data,
+        who=["salaried", "student"],
+        related=["standard-deduction", "employer-pf-contribution", "epf-and-vpf", "professional-tax-deduction", "hra-exemption",
+                 "gratuity", "restructure-your-ctc", "choose-the-cheaper-regime", "rebate-87a-new-regime"],
+        out_title="Your take-home, tax year 2026-27",
+        empty="Enter your yearly CTC to see your monthly take-home.",
+        assume="Your tax is the year’s tax split evenly over 12 months, on fixed pay only, with the standard deduction. "
+               "It assumes you are a resident, under 60, with no income besides this job. In the old regime it uses the HRA "
+               "exemption from your rent, 80C up to ₹1.5 lakh and the other deductions you type. Your own payslip is the final word.",
+        sections=[
+            ("How your CTC becomes your take-home", steps([
+                ("Take the CTC apart", "CTC is what your employer spends on you. It includes money you never see in the bank: "
+                 "the employer’s PF (12% of basic pay, or of the wage ceiling if your employer caps it), gratuity set aside "
+                 "(4.81% of basic pay) and variable pay that comes later. What is left is your fixed pay."),
+                ("Split fixed pay into basic, HRA and special allowance", "Basic pay is a share of CTC, 50% unless you change it. "
+                 "HRA is 40% or 50% of basic. The special allowance is whatever remains."),
+                ("Take off what comes out of your pay", "Your own PF is 12% of basic pay (or of the ceiling). Professional tax is "
+                 "set by your state. Then comes tax deducted at source (TDS) under section 392 of the Income-tax Act, 2025, which "
+                 "your employer works out for the whole year and cuts in twelve equal parts."),
+                ("Keep variable pay apart", "Variable pay is taxed when it is paid, so the monthly figure leaves it out. The extra "
+                 "tax on it is shown separately."),
+            ])),
+            ("A worked example", f"<p>CTC ₹12,00,000, basic pay 50% (₹6,00,000), PF on full basic pay, no variable pay, living in "
+             f"Karnataka. Your employer’s PF is 12% of ₹6,00,000, which is ₹72,000. Gratuity is 4.81% of ₹6,00,000, which is "
+             f"₹28,860. Fixed pay is ₹12,00,000 − ₹72,000 − ₹28,860 = {money(ex_gross)}.</p>"
+             "<p><b>New regime.</b> Take off the ₹75,000 standard deduction: taxable income ₹10,24,140. Slab tax is ₹20,000 "
+             "on ₹4 lakh to ₹8 lakh plus 10% of ₹2,24,140, ₹22,414, in all ₹42,414. The rebate wipes it out because income is "
+             "under ₹12 lakh, so TDS is nil. Take-home each month is (₹10,99,140 − ₹72,000 PF − ₹2,500 professional tax) ÷ 12 = "
+             "<b>₹85,387</b>.</p>"
+             "<p><b>Old regime, no rent claimed.</b> After the ₹50,000 standard deduction, ₹72,000 under 80C (your PF) and "
+             "₹2,500 of professional tax, taxable income is ₹9,74,640. Tax is ₹12,500 on ₹2.5 lakh to ₹5 lakh plus 20% of "
+             "₹4,74,640, ₹94,928, so ₹1,07,428, and ₹4,297 of cess: ₹1,11,725 in all. Take-home is "
+             "(₹10,99,140 − ₹72,000 − ₹2,500 − ₹1,11,725) ÷ 12 = <b>₹76,076</b> a month. Paying rent and claiming HRA would "
+             "narrow the gap.</p>"),
+            ("The wage ceiling and your PF", ui.bullets([
+                "<b>The ceiling is now ₹25,000 a month.</b> The Ministry of Labour set it on 17 September 2026 (notification "
+                "S.O. 5109(E)), up from ₹15,000. If your employer pays PF only on the ceiling, its 12% share can now be up to "
+                "₹3,000 a month, up from ₹1,800, and so can yours.",
+                "<b>Payroll can lag.</b> Employers changed their systems at different times. If your payslip still shows PF on "
+                "₹15,000, type 15,000 under ‘EPF wage ceiling’ to match it.",
+                "<b>Basic pay is usually half of CTC.</b> The four labour codes, in force from 21 November 2025, count basic pay "
+                "plus allowances above half of total pay as wages for PF and gratuity. That is why 50% is the default.",
+                "<b>Employer PF is not taxed</b> as long as your employer’s PF, NPS and superannuation payments together stay "
+                "within ₹7.5 lakh a year. The part above that is added to your salary.",
+                "<b>Your own PF</b> counts under section 80C (now section 123) in the old regime, not in the new regime.",
+            ])),
+            ("Professional tax by state", "<p>Professional tax is charged by the state, at most ₹2,500 a year. Your employer "
+             "cuts it from your pay. It comes off your taxable salary in the old regime only. The table shows what each state "
+             "takes from a salaried person. Where the status says ‘Check your payslip’, the slab comes from published "
+             "tables that we could not match to the state’s own notification: use your payslip.</p>" + pt_rows()),
+            ("Common mistakes", ui.bullets([
+                "Dividing CTC by 12 and calling it salary. PF and gratuity alone can be about 8% of a CTC, before variable pay and tax.",
+                "Counting variable pay in the monthly figure. It arrives later and is taxed when it does.",
+                "Forgetting professional tax, or counting it where your state has none.",
+                "Assuming the tax is nil because income is under ₹12 lakh. That is true of taxable income in the new regime: "
+                "after the ₹75,000 standard deduction, salary up to ₹12.75 lakh pays no tax.",
+                "Comparing regimes without HRA, 80C and the other deductions you really claim. The old regime only wins "
+                "when they are large.",
+            ])),
+            ("Questions", faq([
+                ("Why is my take-home less than CTC divided by 12?", "CTC includes your employer’s PF and gratuity, your own PF "
+                 "comes out of your pay, then comes professional tax and tax deducted at source. Variable pay is paid separately."),
+                ("Is the employer’s PF part of my take-home?", "No. It goes into your PF account and you get it, with "
+                 "interest, when you withdraw. If your CTC does not include it, untick the box and the calculator treats it as extra."),
+                ("What is gratuity doing in my CTC?", "Gratuity is a lump sum your employer pays when you leave after "
+                 "five years of service. Many employers count a yearly provision for it, 15 days’ wages for each year, in your "
+                 "CTC. You do not get it monthly."),
+                ("Which regime does my employer use?", "The new regime, unless you tell your employer you want the old one "
+                 "and give the details of your rent and savings. You can switch again when you file your return."),
+                ("Why does my payslip show a different tax figure?", "Employers estimate your year’s income and spread the tax. "
+                 "If you declare more savings, change jobs or get a bonus, the monthly figure moves. Check it against the "
+                 f"{tool('payslip-checker', 'payslip checker')}."),
+            ])),
+            ("More calculators for your pay", ui.bullets([
+                f"{tool('salary-simulator', 'Salary simulator')}: try different mixes of pay.",
+                f"{tool('hra-calculator', 'HRA calculator')}: the tax-free part of your house rent allowance.",
+                f"{tool('salary-structure-optimiser', 'Salary structure optimiser')}: ways to cut tax through your CTC.",
+                f"{tool('old-vs-new', 'Old vs new regime')}: which one costs you less.",
+                f"{tool('epf-calculator', 'EPF calculator')}: what your PF grows to.",
+            ])),
+        ],
+        sources=pay_sources, verified=VERIFIED,
+    )
+
+    return [inhand]

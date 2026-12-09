@@ -1,0 +1,176 @@
+{
+ "page": "in-hand-salary-calculator/",
+ "fn": "in-hand-salary-calculator",
+ "cases": [
+  {
+   "name": "Nothing typed: no result, and a line saying what to enter",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "emptySub": "~yearly CTC"
+   }
+  },
+  {
+   "name": "CTC 12L, basic 50% = 6L, PF on full basic: employer PF 12% of 6L = 72,000, gratuity 4.81% of 6L = 28,860, fixed pay 12,00,000 - 72,000 - 28,860 = 10,99,140; HRA 40% of basic = 2,40,000; special allowance 10,99,140 - 6,00,000 - 2,40,000 = 2,59,140",
+   "in": {
+    "ctc": 1200000,
+    "state": "KA",
+    "regime": "new",
+    "hraPct": 40
+   },
+   "expect": {
+    "n.gross": 1099140,
+    "n.erPf": 72000,
+    "n.eePf": 72000,
+    "n.grat": 28860,
+    "n.basic": 600000,
+    "n.hra": 240000,
+    "n.special": 259140
+   }
+  },
+  {
+   "name": "Same, new regime, Karnataka: taxable 10,99,140 - 75,000 = 10,24,140; slab tax 20,000 + 10% of 2,24,140 (22,414) = 42,414, wiped out by the rebate (income under 12L); in hand (10,99,140 - 72,000 - 2,500) / 12 = 85,387",
+   "in": {
+    "ctc": 1200000,
+    "state": "KA",
+    "regime": "new"
+   },
+   "expect": {
+    "n.taxNew": 0,
+    "n.pt": 2500,
+    "n.inhand": 85387,
+    "n.inhandYear": 1024640,
+    "verdict": "~₹85,387"
+   }
+  },
+  {
+   "name": "Same, old regime: 10,99,140 - 50,000 - 72,000 (80C, your PF) - 2,500 = 9,74,640; 12,500 + 20% of 4,74,640 (94,928) = 1,07,428; cess 4% = 4,297; tax 1,11,725; in hand (10,99,140 - 72,000 - 2,500 - 1,11,725) / 12 = 76,076",
+   "in": {
+    "ctc": 1200000,
+    "state": "KA",
+    "regime": "old"
+   },
+   "expect": {
+    "n.taxOld": 111725,
+    "n.inhandOld": 76076,
+    "n.inhand": 76076
+   }
+  },
+  {
+   "name": "PF on the ₹25,000 ceiling: wages 3,00,000, PF 36,000 each side; fixed pay 12,00,000 - 36,000 - 28,860 = 11,35,140; no state chosen so no professional tax; taxable 10,60,140, tax 20,000 + 26,014 = 46,014, nil after rebate; in hand (11,35,140 - 36,000) / 12 = 91,595",
+   "in": {
+    "ctc": 1200000,
+    "pf": "cap",
+    "regime": "new"
+   },
+   "expect": {
+    "n.erPf": 36000,
+    "n.eePf": 36000,
+    "n.gross": 1135140,
+    "n.taxNew": 0,
+    "n.inhandNew": 91595
+   }
+  },
+  {
+   "name": "Old ceiling of ₹15,000 typed: wages 15,000 x 12 = 1,80,000, PF 12% = 21,600 each side; fixed pay 12,00,000 - 21,600 - 28,860 = 11,49,540",
+   "in": {
+    "ctc": 1200000,
+    "pf": "cap",
+    "ceil": 15000
+   },
+   "expect": {
+    "n.eePf": 21600,
+    "n.gross": 1149540,
+    "n.erPf": 21600
+   }
+  },
+  {
+   "name": "CTC 20L, variable 4L paid at 50%, Delhi (no PT): fixed pay 20L - 4L - 1,20,000 - 48,100 = 14,31,900; new regime taxable 13,56,900: 20,000 + 40,000 + 15% of 1,56,900 (23,535) = 83,535, cess 3,341 = 86,876; in hand (14,31,900 - 1,20,000 - 86,876) / 12 = 1,02,085",
+   "in": {
+    "ctc": 2000000,
+    "varT": 400000,
+    "varPct": 50,
+    "state": "DL",
+    "regime": "new"
+   },
+   "expect": {
+    "n.gross": 1431900,
+    "n.taxNew": 86876,
+    "n.inhand": 102085,
+    "n.pt": 0
+   }
+  },
+  {
+   "name": "Same: when the 2L of variable pay is paid, taxable 15,56,900, tax 20,000 + 40,000 + 15% of 3,56,900 (53,535) = 1,13,535 + cess 4,541 = 1,18,076; extra tax 31,200; variable in hand 2,00,000 - 31,200 = 1,68,800",
+   "in": {
+    "ctc": 2000000,
+    "varT": 400000,
+    "varPct": 50,
+    "state": "DL",
+    "regime": "new"
+   },
+   "expect": {
+    "n.taxAllNew": 118076,
+    "n.varNet": 168800
+   }
+  },
+  {
+   "name": "Old regime, big city, rent 3L, HRA 40% of 6L = 2,40,000: exempt is the least of 2,40,000, 3,00,000 - 60,000 = 2,40,000 and 50% of 6L = 3,00,000; taxable 10,99,140 - 2,40,000 - 50,000 - 72,000 - 2,500 = 7,34,640; tax 12,500 + 20% of 2,34,640 (46,928) = 59,428 + cess 2,377 = 61,805",
+   "in": {
+    "ctc": 1200000,
+    "state": "KA",
+    "city": "metro",
+    "rent": 300000,
+    "hraPct": 40,
+    "regime": "old"
+   },
+   "expect": {
+    "n.hraEx": 240000,
+    "n.taxOld": 61805,
+    "n.special": 259140
+   }
+  },
+  {
+   "name": "Basic share of 95% leaves a fixed pay below basic: impossible, so an explanation, not a number",
+   "in": {
+    "ctc": 1200000,
+    "basicPct": 95
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~more than"
+   }
+  },
+  {
+   "name": "A professional tax figure typed from the payslip overrides the state table",
+   "in": {
+    "ctc": 1200000,
+    "state": "KA",
+    "ptx": 1800
+   },
+   "expect": {
+    "n.pt": 1800
+   }
+  },
+  {
+   "name": "Maharashtra, men: nil to 7,500; 175 x 12 = 2,100 to 10,000; 200 x 11 + 300 = 2,500 above; women nil to 25,000",
+   "eval": "var a=TB.pay.pt('MH',7500).annual,b=TB.pay.pt('MH',9000).annual,c=TB.pay.pt('MH',10000).annual,d=TB.pay.pt('MH',10001).annual,e=TB.pay.pt('MH',20000,{woman:true}).annual,f=TB.pay.pt('MH',26000,{woman:true}).annual; (a===0&&b===2100&&c===2100&&d===2500&&e===0&&f===2500)||[a,b,c,d,e,f].join()"
+  },
+  {
+   "name": "Tamil Nadu on half-yearly pay (monthly x 6): 24,000 -> 135 x 2 = 270; 30,006 -> 315 x 2 = 630; 75,000 -> 1,025 x 2 = 2,050; above -> 1,250 x 2 = 2,500; 20,000 -> nil",
+   "eval": "var a=TB.pay.pt('TN',3500).annual,b=TB.pay.pt('TN',4000).annual,c=TB.pay.pt('TN',5001).annual,d=TB.pay.pt('TN',12500).annual,e=TB.pay.pt('TN',12501).annual; (a===0&&b===270&&c===630&&d===2050&&e===2500)||[a,b,c,d,e].join()"
+  },
+  {
+   "name": "West Bengal: 110 x 12 = 1,320 at ₹12,000; 150 x 12 = 1,800 at ₹30,000; 200 x 12 = 2,400 above ₹40,000. Karnataka: nil to ₹25,000, then 2,500",
+   "eval": "var a=TB.pay.pt('WB',12000).annual,b=TB.pay.pt('WB',30000).annual,c=TB.pay.pt('WB',50000).annual,d=TB.pay.pt('KA',25000).annual,e=TB.pay.pt('KA',25001).annual; (a===1320&&b===1800&&c===2400&&d===0&&e===2500)||[a,b,c,d,e].join()"
+  },
+  {
+   "name": "States with no tax (Delhi, Odisha from April 2026) give nil; no state chosen gives a prompt, not a figure",
+   "eval": "var a=TB.pay.pt('DL',90000),b=TB.pay.pt('OR',90000),c=TB.pay.pt('',90000); (a.annual===0&&a.kind==='none'&&b.annual===0&&b.kind==='none'&&c.kind==='ask')||JSON.stringify([a,b,c])"
+  },
+  {
+   "name": "Andhra Pradesh and Telangana: 150 x 12 = 1,800 at ₹17,000; 200 x 12 = 2,400 above ₹20,000. Bihar on yearly pay: 6L -> 2,000; 12L -> 2,500",
+   "eval": "var a=TB.pay.pt('AP',17000).annual,b=TB.pay.pt('TG',60000).annual,c=TB.pay.pt('BR',50000).annual,d=TB.pay.pt('BR',100000).annual; (a===1800&&b===2400&&c===2000&&d===2500)||[a,b,c,d].join()"
+  }
+ ]
+}

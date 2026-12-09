@@ -1,0 +1,205 @@
+{
+ "page": "elss-calculator/",
+ "fn": "elss-calculator",
+ "cases": [
+  {
+   "name": "ELSS: nothing typed, no result yet",
+   "in": {
+    "amt": 0
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "ELSS: lump ₹1,00,000 at 10% for 3 years = 1,00,000 × 1.1³ = 1,33,100; gain 33,100 is under the ₹1.25 lakh exemption, so no tax",
+   "in": {
+    "mode": "lump",
+    "amt": 100000,
+    "hold": 3,
+    "rate": 10
+   },
+   "expect": {
+    "n.value": 133100,
+    "n.gain": 33100,
+    "n.tax": 0,
+    "n.post": 133100,
+    "n.lastUnlock": 3
+   }
+  },
+  {
+   "name": "ELSS: lump ₹10 lakh at 10% for 10 years = 10,00,000 × 1.1¹⁰ = 25,93,742; gain 15,93,742 less 1,25,000 = 14,68,742 × 12.5% × 1.04 = 1,90,937",
+   "in": {
+    "mode": "lump",
+    "amt": 1000000,
+    "hold": 10,
+    "rate": 10
+   },
+   "expect": {
+    "n.value": 2593742,
+    "n.gain": 1593742,
+    "n.exempt": 125000,
+    "n.tax": 190937,
+    "n.post": 2402805
+   }
+  },
+  {
+   "name": "ELSS: ₹1.25 lakh of other gains already uses the exemption, so all 15,93,742 is taxed: × 13% = 2,07,187",
+   "in": {
+    "mode": "lump",
+    "amt": 1000000,
+    "hold": 10,
+    "rate": 10,
+    "gains": 125000
+   },
+   "expect": {
+    "n.exempt": 0,
+    "n.tax": 207187
+   }
+  },
+  {
+   "name": "ELSS: a lump sum can’t be sold in 2 years: the lock-in is 3",
+   "in": {
+    "mode": "lump",
+    "amt": 100000,
+    "hold": 2
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~Enter 3 or more years"
+   }
+  },
+  {
+   "name": "ELSS: a 5-year SIP has its last instalment unlock after 5 + 3 = 8 years, so selling at 7 is refused",
+   "in": {
+    "mode": "sip",
+    "amt": 10000,
+    "sipYears": 5,
+    "hold": 7
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~Enter 8 or more years"
+   }
+  },
+  {
+   "name": "ELSS: ₹1.5 lakh lump, old regime, salary 12 lakh: tax on 11.5L = 12,500 + 1,00,000 + 45,000 = 1,57,500 × 1.04 = 1,63,800; with 1.5L off, on 10L = 1,12,500 × 1.04 = 1,17,000; saved 46,800",
+   "in": {
+    "mode": "lump",
+    "amt": 150000,
+    "hold": 3,
+    "regime": "old",
+    "salary": 1200000,
+    "age": 30,
+    "c80": 0
+   },
+   "expect": {
+    "n.save": 46800,
+    "n.perYear": 46800
+   }
+  },
+  {
+   "name": "ELSS: ₹3 lakh lump saves the same 46,800, as 80C stops at ₹1.5 lakh",
+   "in": {
+    "mode": "lump",
+    "amt": 300000,
+    "hold": 3,
+    "regime": "old",
+    "salary": 1200000,
+    "age": 30,
+    "c80": 0
+   },
+   "expect": {
+    "n.save": 46800
+   }
+  },
+  {
+   "name": "ELSS: ₹1 lakh already claimed leaves ₹50,000 of room: tax on 10.5L = 12,500 + 1,00,000 + 15,000 = 1,27,500 × 1.04 = 1,32,600, against 1,17,000 with 1.5L: saves 15,600",
+   "in": {
+    "mode": "lump",
+    "amt": 150000,
+    "hold": 3,
+    "regime": "old",
+    "salary": 1200000,
+    "age": 30,
+    "c80": 100000
+   },
+   "expect": {
+    "n.save": 15600
+   }
+  },
+  {
+   "name": "ELSS: new regime has no 80C, so nothing is saved",
+   "in": {
+    "mode": "lump",
+    "amt": 150000,
+    "hold": 3,
+    "regime": "new",
+    "salary": 1200000,
+    "age": 30
+   },
+   "expect": {
+    "n.save": 0,
+    "hint": "~No 80C in the new regime"
+   }
+  },
+  {
+   "name": "ELSS: PPF with ₹1.5 lakh in on 5 April, 3 years at 7.1%: 1,50,000 × 1.071³ = 1,84,272",
+   "in": {
+    "mode": "lump",
+    "amt": 150000,
+    "hold": 3,
+    "rate": 10,
+    "pr": 7.1
+   },
+   "expect": {
+    "n.ppf": 184272
+   },
+   "tol": 2
+  },
+  {
+   "name": "ELSS: tax-saver FD, ₹1.5 lakh at 7% a year, interest every quarter, no salary so no tax, 3 years = 1,50,000 × 1.0175¹² = 184716",
+   "in": {
+    "mode": "lump",
+    "amt": 150000,
+    "hold": 3,
+    "fr": 7,
+    "salary": 0
+   },
+   "expect": {
+    "n.fd": 184716,
+    "n.fdTax": 0
+   },
+   "tol": 2
+  },
+  {
+   "name": "ELSS: ₹10,000 SIP for 1 year, sold after 4 years at 10%: 10,000 × Σ 1.1^((48−i)/12), i = 0 to 11 = 168246",
+   "in": {
+    "mode": "sip",
+    "amt": 10000,
+    "sipYears": 1,
+    "hold": 4,
+    "rate": 10
+   },
+   "expect": {
+    "n.invested": 120000,
+    "n.value": 168246,
+    "n.lastUnlock": 4
+   },
+   "tol": 2
+  },
+  {
+   "name": "ELSS: a SIP under ₹500 a month is refused",
+   "in": {
+    "mode": "sip",
+    "amt": 300,
+    "sipYears": 5,
+    "hold": 10
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~₹500"
+   }
+  }
+ ]
+}

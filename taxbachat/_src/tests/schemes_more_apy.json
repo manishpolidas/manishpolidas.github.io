@@ -1,0 +1,167 @@
+{
+ "page": "atal-pension-yojana-calculator/",
+ "fn": "atal-pension-yojana-calculator",
+ "cases": [
+  {
+   "name": "APY: no age typed",
+   "in": {
+    "join": 0
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "APY: 17 is too young",
+   "in": {
+    "join": 17
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~at least 18"
+   }
+  },
+  {
+   "name": "APY: 41 is too old",
+   "in": {
+    "join": 41
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~up to age 40"
+   }
+  },
+  {
+   "name": "APY: 18, pension ₹1,000: chart ₹42 a month; 42 years to 60; 42 × 12 × 42 = 21,168; nominee ₹1.7 lakh",
+   "in": {
+    "join": 18,
+    "pension": "1000",
+    "freq": "m"
+   },
+   "expect": {
+    "n.monthly": 42,
+    "n.years": 42,
+    "n.total": 21168,
+    "n.corpus": 170000
+   }
+  },
+  {
+   "name": "APY: 40, pension ₹5,000: chart ₹1,454; 20 years; 1,454 × 12 × 20 = 3,48,960; nominee ₹8.5 lakh",
+   "in": {
+    "join": 40,
+    "pension": "5000",
+    "freq": "m"
+   },
+   "expect": {
+    "n.monthly": 1454,
+    "n.years": 20,
+    "n.total": 348960,
+    "n.corpus": 850000
+   }
+  },
+  {
+   "name": "APY: 30, pension ₹5,000: ₹577 a month × 12 × 30 = 2,07,720; pension 60,000 a year, so 2,07,720 ÷ 60,000 = 3.5 years to get it back",
+   "in": {
+    "join": 30,
+    "pension": "5000",
+    "freq": "m"
+   },
+   "expect": {
+    "n.monthly": 577,
+    "n.total": 207720,
+    "n.yearlyPension": 60000,
+    "n.breakEven": 3.5
+   }
+  },
+  {
+   "name": "APY: quarterly, 30 and ₹5,000: 577 × 3 = 1,731 a quarter, 6,924 a year, the same 2,07,720",
+   "in": {
+    "join": 30,
+    "pension": "5000",
+    "freq": "q"
+   },
+   "expect": {
+    "n.payment": 1731,
+    "n.yearly": 6924,
+    "n.total": 207720
+   }
+  },
+  {
+   "name": "APY: half-yearly, 25 and ₹2,000: 151 × 6 = 906, 1,812 a year, 35 years = 63,420",
+   "in": {
+    "join": 25,
+    "pension": "2000",
+    "freq": "h"
+   },
+   "expect": {
+    "n.payment": 906,
+    "n.yearly": 1812,
+    "n.total": 63420
+   }
+  },
+  {
+   "name": "APY: an income-tax payer can’t join",
+   "in": {
+    "join": 30,
+    "pension": "5000",
+    "taxpayer": true
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~income-tax payer"
+   }
+  },
+  {
+   "name": "APY: an income-tax payer who joined before 1 October 2022 can keep the account",
+   "in": {
+    "join": 30,
+    "pension": "5000",
+    "taxpayer": true,
+    "member": true
+   },
+   "expect": {
+    "n.monthly": 577
+   }
+  },
+  {
+   "name": "APY: ₹1,500 isn’t one of the pensions",
+   "in": {
+    "join": 30,
+    "pension": "1500"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~₹1,000, ₹2,000"
+   }
+  },
+  {
+   "name": "APY: old regime, salary 12 lakh, 6,924 a year at the 30% slab: 6,924 × 30% × 1.04 = 2,160 a year",
+   "in": {
+    "join": 30,
+    "pension": "5000",
+    "freq": "m",
+    "regime": "old",
+    "salary": 1200000,
+    "age": 30,
+    "c80": 0
+   },
+   "expect": {
+    "n.saveYear": 2160
+   },
+   "tol": 2
+  },
+  {
+   "name": "APY: new regime saves no tax",
+   "in": {
+    "join": 30,
+    "pension": "5000",
+    "freq": "m",
+    "regime": "new",
+    "salary": 1200000
+   },
+   "expect": {
+    "n.saveYear": 0
+   }
+  }
+ ]
+}

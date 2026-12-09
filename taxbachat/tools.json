@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 24,
+ "count": 28,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -124,6 +124,38 @@
    "empty": "Enter your numbers to see the result."
   },
   {
+   "slug": "freelancer-tax-calculator",
+   "name": "Freelancer tax calculator",
+   "group": "business",
+   "blurb": "Freelance fees from India and abroad, with or without a job: 44ADA or actual profit, TDS, GST and what you keep.",
+   "url": "https://manishpolidas.github.io/taxbachat/freelancer-tax-calculator/",
+   "keywords": [
+    "freelance",
+    "freelancer",
+    "consultant",
+    "44ada",
+    "194j",
+    "tds",
+    "upwork",
+    "foreign clients",
+    "side income",
+    "gst for freelancers",
+    "advance tax",
+    "itr-4"
+   ],
+   "example": {
+    "ind": "1200000",
+    "abr": "1500000",
+    "rent": "360000",
+    "share": "20",
+    "net": "24000",
+    "lap": "120000",
+    "soft": "30000",
+    "trav": "30000"
+   },
+   "empty": "Enter your numbers to see the result."
+  },
+  {
    "slug": "capital-gains-statement-analyser",
    "name": "Capital gains statement analyser",
    "group": "invest",
@@ -207,6 +239,36 @@
    "empty": "Enter your numbers to see the result."
   },
   {
+   "slug": "presumptive-tax-calculator",
+   "name": "Presumptive tax calculator",
+   "group": "business",
+   "blurb": "Profit and tax under 44AD, 44ADA or 44AE in both regimes, checked against your actual profit and the limits.",
+   "url": "https://manishpolidas.github.io/taxbachat/presumptive-tax-calculator/",
+   "keywords": [
+    "44ad",
+    "44ada",
+    "44ae",
+    "section 58",
+    "presumptive",
+    "itr-4",
+    "sugam",
+    "6%",
+    "8%",
+    "50%",
+    "small business",
+    "doctor",
+    "consultant",
+    "truck",
+    "transporter"
+   ],
+   "example": {
+    "kind": "biz",
+    "dig": "25000000",
+    "cash": "500000"
+   },
+   "empty": "Enter your numbers to see the result."
+  },
+  {
    "slug": "foreign-tax-credit-calculator",
    "name": "Foreign tax credit calculator",
    "group": "nri",
@@ -262,6 +324,35 @@
    "empty": "Enter your numbers to see the result."
   },
   {
+   "slug": "tax-audit-checker",
+   "name": "Tax audit checker",
+   "group": "business",
+   "blurb": "Do you need a tax audit for 2026-27? Turnover limits, cash, declaring less than 6%, 8% or 50%, F&O, and the due date.",
+   "url": "https://manishpolidas.github.io/taxbachat/tax-audit-checker/",
+   "keywords": [
+    "44ab",
+    "section 63",
+    "tax audit",
+    "form 26",
+    "3cd",
+    "3cb",
+    "turnover",
+    "f&o audit",
+    "1 crore",
+    "10 crore",
+    "50 lakh",
+    "audit penalty",
+    "audit fee"
+   ],
+   "example": {
+    "kind": "biz",
+    "turn": "15000000",
+    "cash": "1500000",
+    "profit": "500000"
+   },
+   "empty": "Enter your numbers to see the result."
+  },
+  {
    "slug": "schedule-fa-helper",
    "name": "Schedule FA helper",
    "group": "nri",
@@ -312,6 +403,36 @@
     "amt": "3000000",
     "age": "65",
     "salary": "600000"
+   },
+   "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "msme-payment-tracker",
+   "name": "MSME payment tracker (43B(h))",
+   "group": "business",
+   "blurb": "Which bills from micro and small suppliers lose their deduction this year, the extra tax, and what to pay first.",
+   "url": "https://manishpolidas.github.io/taxbachat/msme-payment-tracker/",
+   "keywords": [
+    "43b(h)",
+    "43bh",
+    "msme",
+    "udyam",
+    "45 days",
+    "15 days",
+    "msmed",
+    "section 37",
+    "supplier payments",
+    "disallowance",
+    "micro",
+    "small enterprise"
+   ],
+   "example": {
+    "sup_1": "Asha Packaging",
+    "typ_1": "micro",
+    "amt_1": "250000",
+    "inv_1": "2027-02-01",
+    "acc_1": "2027-02-03",
+    "days_1": "30"
    },
    "empty": "Enter your numbers to see the result."
   },

@@ -52,13 +52,13 @@ def tools(ui):
         + ui.rep("items", "Items", row, label="Item", add="Add another item", least=1, most=30,
                  note="Each item has its own rate. Amounts are the price of one line on the bill.")
     )
-    rates_table = ui.table(
-        ["Rate", "What it covers (examples)"],
-        [["0%", "Fresh produce, milk, many essentials, and some services"],
-         ["5%", "Everyday items such as packaged food, medicines and many services; the lower rate for restaurants and hotel rooms in the mid range"],
-         ["18%", "Most goods and services: electronics, software, professional services, and the like"],
-         ["40%", "Sin and luxury goods such as tobacco, aerated drinks and large cars"],
-         ["3%", "Gold and silver"], ["1.5% and 0.25%", "Cut and polished diamonds, and rough diamonds"]])
+    rates_table = ui.bullets([
+        "<b>0%</b>: fresh produce, milk, many essentials, and some services.",
+        "<b>5%</b>: everyday items such as packaged food, medicines and many services; the lower rate for restaurants and hotel rooms in the mid range.",
+        "<b>18%</b>: most goods and services, such as electronics, software and professional services.",
+        "<b>40%</b>: sin and luxury goods such as tobacco, aerated drinks and large cars.",
+        "<b>3%</b>: gold and silver.",
+        "<b>1.5% and 0.25%</b>: cut and polished diamonds, and rough diamonds."])
     c = dict(
         slug="gst-calculator", group="business", order=10,
         name="GST calculator",

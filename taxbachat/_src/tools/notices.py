@@ -276,7 +276,8 @@ def tools(ui):
         css=".notice-card h4{margin:1rem 0 .3rem;font-size:1rem}.notice-card p,.notice-card li{line-height:1.5}"
             ".notice-lvl{display:inline-block;padding:.1rem .6rem;border-radius:1rem;border:1px solid var(--rule);font-size:.85rem}"
             ".notice-l3{color:var(--red)}.notice-l2{color:var(--accText)}.notice-l1{color:var(--green)}"
-            ".notice-card ol,.notice-card ul{padding-left:1.2rem}",
+            ".notice-card ol,.notice-card ul{padding-left:1.2rem}"
+            ".fld:has(>#n){grid-template-columns:1fr;gap:6px}.fld>#n{text-align:left}",
         sections=[
             ("Which Act’s numbers will you see?", "<p>The Income-tax Act, 2025 started on 1 April 2026 and renumbered the sections. But notices about tax year 2025-26 (assessment year 2026-27) and earlier are still issued under the 1961 Act, so those carry the old numbers such as 143(1) or 148. The new numbers appear for tax year 2026-27 onwards, for example 280 in place of 148.</p>" + num_table
              + "<p>The 2025 Act numbers here come from the Department’s old-to-new table; where a sub-section is not shown, only the main section is given.</p>"),

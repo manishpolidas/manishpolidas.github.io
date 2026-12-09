@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 47,
+ "count": 53,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -664,6 +664,31 @@
    "empty": "Add your foreign income and the tax paid on it to see your credit."
   },
   {
+   "slug": "retirement-corpus-calculator",
+   "name": "Retirement corpus calculator",
+   "group": "money",
+   "blurb": "How much you, or a parent, need to retire, the gap, the monthly saving that closes it, and how EPF, PPF, NPS and funds are taxed.",
+   "url": "https://manishpolidas.github.io/taxbachat/retirement-corpus-calculator/",
+   "keywords": [
+    "retirement",
+    "corpus",
+    "pension",
+    "nps",
+    "epf",
+    "ppf",
+    "annuity",
+    "parents",
+    "fire",
+    "retire"
+   ],
+   "example": {
+    "age": "35",
+    "spend": "50000",
+    "epf": "500000"
+   },
+   "empty": "Enter your numbers to see the result."
+  },
+  {
    "slug": "sukanya-samriddhi-calculator",
    "name": "Sukanya Samriddhi calculator",
    "group": "schemes",
@@ -743,6 +768,31 @@
    "empty": "Enter your salary and what you plan to claim."
   },
   {
+   "slug": "goal-savings-calculator",
+   "name": "Goal savings calculator",
+   "group": "money",
+   "blurb": "What a goal will cost when you need it, the monthly saving or lump sum that gets you there, and tax-efficient places to save.",
+   "url": "https://manishpolidas.github.io/taxbachat/goal-savings-calculator/",
+   "keywords": [
+    "goal",
+    "sip",
+    "education",
+    "wedding",
+    "down payment",
+    "car",
+    "travel",
+    "sukanya",
+    "child",
+    "plan"
+   ],
+   "example": {
+    "cost": "2000000",
+    "years": "12",
+    "have": "200000"
+   },
+   "empty": "Enter your numbers to see the result."
+  },
+  {
    "slug": "schedule-fa-helper",
    "name": "Schedule FA helper",
    "group": "nri",
@@ -801,6 +851,33 @@
    "empty": "Enter your salary, then add the tax breaks you plan to use."
   },
   {
+   "slug": "emergency-fund-calculator",
+   "name": "Emergency fund calculator",
+   "group": "money",
+   "blurb": "How many months of essentials to keep aside, the rupee target, the monthly saving to build it, and how a savings account, sweep FD and liquid fund are taxed.",
+   "url": "https://manishpolidas.github.io/taxbachat/emergency-fund-calculator/",
+   "keywords": [
+    "emergency",
+    "fund",
+    "rainy day",
+    "savings",
+    "liquid fund",
+    "sweep fd",
+    "80tta",
+    "job loss"
+   ],
+   "example": {
+    "rent": "25000",
+    "food": "12000",
+    "util": "5000",
+    "ins": "4000",
+    "fees": "6000",
+    "dep": "3",
+    "have": "150000"
+   },
+   "empty": "Enter your numbers to see the result."
+  },
+  {
    "slug": "scss-calculator",
    "name": "SCSS calculator",
    "group": "schemes",
@@ -821,6 +898,79 @@
     "amt": "3000000",
     "age": "65",
     "salary": "600000"
+   },
+   "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "life-insurance-cover-calculator",
+   "name": "Life insurance cover calculator",
+   "group": "money",
+   "blurb": "How much term cover your family needs by two methods, less what you already have, and when a policy’s payout is tax-free.",
+   "url": "https://manishpolidas.github.io/taxbachat/life-insurance-cover-calculator/",
+   "keywords": [
+    "life insurance",
+    "term",
+    "cover",
+    "sum assured",
+    "ulip",
+    "10(10d)",
+    "maturity",
+    "premium",
+    "80c"
+   ],
+   "example": {
+    "age": "35",
+    "inc": "1000000",
+    "spend": "50000",
+    "loans": "2000000",
+    "goal": "2000000"
+   },
+   "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "inflation-calculator",
+   "name": "Inflation calculator",
+   "group": "money",
+   "blurb": "What an amount will cost in future, what a past amount is worth today, and the Cost Inflation Index table for capital gains, 2001-02 to 2026-27.",
+   "url": "https://manishpolidas.github.io/taxbachat/inflation-calculator/",
+   "keywords": [
+    "inflation",
+    "cpi",
+    "cost inflation index",
+    "cii",
+    "indexation",
+    "purchasing power",
+    "indexed cost"
+   ],
+   "example": {
+    "amt": "100000",
+    "years": "10"
+   },
+   "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "fd-vs-debt-fund-calculator",
+   "name": "FD vs debt fund vs arbitrage fund calculator",
+   "group": "money",
+   "blurb": "What a fixed deposit, a debt fund and an arbitrage fund leave you after tax at your slab, and when each wins.",
+   "url": "https://manishpolidas.github.io/taxbachat/fd-vs-debt-fund-calculator/",
+   "keywords": [
+    "fd",
+    "fixed deposit",
+    "debt fund",
+    "arbitrage fund",
+    "post tax",
+    "liquid fund",
+    "tds",
+    "slab rate"
+   ],
+   "example": {
+    "amt": "1000000",
+    "years": "3",
+    "income": "2000000",
+    "fdr": "8",
+    "dfr": "8",
+    "afr": "8"
    },
    "empty": "Enter your numbers to see the result."
   },

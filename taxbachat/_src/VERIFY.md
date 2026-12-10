@@ -38,9 +38,9 @@ Section numbers below are the 2025 Act's unless marked "old".
 |---|---|---|---|---|
 | 15 | NPS: only 60% of the corpus is tax-free; the rest taxed at slab rate (as we read it) | `nps-calculator` `tools/schemes_retire.py:453-457`; `retirement-corpus-calculator` `tools/goals.py:114,162`; breaks `data/savings.py:356`, `data/salary.py:132`; `static/t/goal-retirement.js:90` | Act's exempt-receipts schedule, item "Any payment from the National Pension System Trust"; PFRDA circular on 80% cash; any Finance Act 2026 change | Resolved 2026-12-10: Act Schedule III item 6 exempts up to 60% of the NPS payment on closure; Finance Act 2026 makes no change. Tax on the rest is our reading (the Act gives no exemption for it). |
 | 16 | NPS lump sum up to 60% is tax-free | same places | the same schedule item | Resolved: the Act's schedule, item 6 (Gazette page 501), exempts payment from the NPS Trust on closure or opt-out if not more than 60% of the amount payable. (Finance Act 2026 text contained no NPS change.) |
-| 17 | EPS pension = pensionable salary x years of service / 70, with a 25,000 wage ceiling and a 1,000 minimum | `epf-calculator` `static/t/sret-epf.js:52-58`; `tools/schemes_retire.py:15-22,244,274,287` | EPS 1995 scheme text (para 12) and EPFO circulars on the ceiling | Open. |
-| 18 | Small savings rates for Oct to Dec 2026 (PPF 7.1%, Sukanya 8.2%, SCSS 8.2%, NSC and others) read from a TaxGuru copy of the DEA memorandum of 30 September 2026; Jan to Mar 2027 not yet out | `tools/schemes_save.py:3-8,31`; `tools/goals.py:78,134,246,262`; all five scheme pages | DEA memorandum and nsiindia.gov.in; the new quarter is due by 31 December 2026 | Open. |
-| 19 | RBI Floating Rate Savings Bonds 2020: 8.05% coupon (NSC 7.7% plus 0.35%) for 1 July to 31 December 2026; resets each 1 January and 1 July | `rbi-floating-rate-bonds-calculator` `tools/schemes_more.py:12-14` | RBI notification of 26 June 2020 and the guidelines of 2 April 2026; RBI press release for the 1 January 2027 coupon | Partly resolved 2026-12-10: RBI circular 26 Jun 2020 (Id=11923) and guidelines 2 Apr 2026 (Id=13365) confirm coupon = NSC rate + 0.35%, reset 1 Jan and 1 Jul. The 8.05% figure for Jul-Dec 2026 is still open (no RBI release seen). |
+| 17 | EPS pension = pensionable salary x years of service / 70, with a 25,000 wage ceiling and a 1,000 minimum | `epf-calculator` `static/t/sret-epf.js:52-58`; `tools/schemes_retire.py:15-22,244,274,287` | EPS 1995 scheme text (para 12) and EPFO circulars on the ceiling | Partly resolved 2026-12-10: the ₹25,000 wage ceiling from 17 Sep 2026 is confirmed by PIB PRID 2310811 (Cabinet approves raising the EPFO wage ceiling from ₹15,000 to ₹25,000) and PRID 2313790 (Ministry of Labour, 23 Sep 2026). Still open: the EPS formula (salary x service / 70) and the ₹1,000 minimum pension (EPFO sites return 403). |
+| 18 | Small savings rates for Oct to Dec 2026 (PPF 7.1%, Sukanya 8.2%, SCSS 8.2%, NSC and others) read from a TaxGuru copy of the DEA memorandum of 30 September 2026; Jan to Mar 2027 not yet out | `tools/schemes_save.py:3-8,31`; `tools/goals.py:78,134,246,262`; all five scheme pages | DEA memorandum and nsiindia.gov.in; the new quarter is due by 31 December 2026 | Resolved 2026-12-10 for the current quarter: NSI rate table (www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=132) shows rates unchanged from 1 April 2025: PPF 7.1, SSA 8.2, SCSS 8.2, NSC 7.7, MIS 7.4, KVP 7.5. January to March 2027 not yet announced. |
+| 19 | RBI Floating Rate Savings Bonds 2020: 8.05% coupon (NSC 7.7% plus 0.35%) for 1 July to 31 December 2026; resets each 1 January and 1 July | `rbi-floating-rate-bonds-calculator` `tools/schemes_more.py:12-14` | RBI notification of 26 June 2020 and the guidelines of 2 April 2026; RBI press release for the 1 January 2027 coupon | Resolved 2026-12-10: RBI (Id=13365) sets the coupon at the NSC rate + 0.35%, reset each 1 Jan and 1 Jul; NSI gives NSC at 7.7%, so 8.05% for Jul-Dec 2026. |
 
 ## 4. Capital gains and investing
 
@@ -84,9 +84,9 @@ Section numbers below are the 2025 Act's unless marked "old".
 
 ## Count
 
-**15 open (one partly resolved), 19 resolved** (34 rows). Updated 10 December 2026 after a second round of checks.
+**13 open (one partly resolved), 21 resolved** (34 rows). Updated 10 December 2026 after a third round of checks.
 
-- Open: 14, 17, 18, 19 (partly), 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34.
+- Open: 14, 17 (partly), 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34.
 - Resolved: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 16, 20, 21.
-- The public page `verification-status` shows 15 open points: rows 25 and 26 (the Chit Funds Amendment Act) are one point there.
+- The public page `verification-status` shows 13 open points: rows 25 and 26 (the Chit Funds Amendment Act) are one point there.
 - Follow-up corrections for #3, #20 and #21 were made on 10 December 2026: the regime pages now say the old-regime choice is made in the return (rule 136), the ESOP deferral pages say 60 months from the end of the tax year (section 289(3)), and the property page gives section 83 for 54B.

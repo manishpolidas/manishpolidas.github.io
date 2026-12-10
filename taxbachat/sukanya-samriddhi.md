@@ -2,7 +2,7 @@
 
 For a daughter under 10, Sukanya Samriddhi takes ₹250 to ₹1.5 lakh a year for 15 years. Deposits count for 80C in the old regime, and the interest and the maturity amount are tax-free in both.
 
-- Worth: Up to ₹46,800 a year on ₹1,50,000 under 80C, in the old regime, at the 30% slab plus 4% cess. The sum: ₹1,50,000 × 31.2%, the 30% slab plus 4% cess = ₹46,800. In the 20% slab it would be ₹31,200, and in the 5% slab ₹7,800, or nothing if the rebate already clears your tax.
+- Worth: Up to ₹46,800 a year on ₹1,50,000 under 80C (a shared limit), in the old regime, at the 30% slab plus 4% cess. The sum: ₹1,50,000 × 31.2%, the 30% slab plus 4% cess = ₹46,800. In the 20% slab it would be ₹31,200, and in the 5% slab ₹7,800, or nothing if the rebate already clears your tax.
 - Deadline: 31 March 2027, the last day of tax year 2026-27. What you pay or invest after it counts for next year.
 - Regime: Works in both regimes.
 - Kind: Tax-free later. Done by: You.

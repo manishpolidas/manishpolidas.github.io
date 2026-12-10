@@ -242,14 +242,14 @@ B = [
         line="What your employer pays into your EPF, usually 12% of basic pay and DA, isn't taxed as salary in either regime, as long as its EPF, NPS and superannuation payments for you stay within ₹7.5 lakh a year in total.",
         lede="The employer's share is pay that isn't taxed when it goes in, earns tax-free interest, and comes out tax-free after five years of service. The main limit is a ₹7.5 lakh yearly ceiling on all the retirement money your employer puts in for you.",
         topic="retire", kind="Exemption", by="E", regime="both",
-        upto=234000, basis="on ₹7,50,000, the yearly cap on employer EPF, NPS and superannuation money", rate=0.312,
+        upto=234000, basis="on ₹7,50,000, the ceiling shared by employer EPF, NPS and superannuation together (employer NPS is also capped at 14% or 10% of basic pay and DA)", rate=0.312,
         dl="", who=["salaried", "govt", "highearner"],
         old="17(2)(vii), 17(2)(viia)", new="17(1)(h), 17(1)(i)", src="itd",
         steps=[
             ("Find the employer's share", "Your CTC letter or EPF passbook shows it. Many employers pay on a capped wage rather than your full basic pay."),
             ("Add up all employer retirement money", "EPF, employer NPS and any superannuation fund count together toward the ₹7.5 lakh limit."),
             ("Know what happens above ₹7.5 lakh", "The excess is taxed as a perk in your salary, and so is the return earned on that excess in later years."),
-            ("Check Form 130", "Form 16 is now Form 130. Any taxable excess and its returns should appear as perquisites."),
+            ("Check your Form 16", "For 2025-26 the certificate is Form 16 (it is called Form 130 from tax year 2026-27). Any taxable excess and its returns should appear as perquisites."),
         ],
         need=["Your UAN and EPF passbook", "Your CTC letter or salary slips"],
         watch=[

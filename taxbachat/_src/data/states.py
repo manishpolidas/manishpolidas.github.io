@@ -359,3 +359,10 @@ S = {
         notes={"professional-tax-deduction": "₹110 to ₹200 a month here, depending on salary; claim it in the old regime.",
                "hra-exemption": "Kolkata is a 50% HRA city; elsewhere in West Bengal the limit is 40%."}),
 }
+
+# Monthly professional-tax slabs come from published guides; say so on every row that quotes them.
+PT_HEDGE = " Slabs as last published; check the current slabs with your state's department or your employer."
+for _v in S.values():
+    for _r in _v["rows"]:
+        if _r.get("kind") == "Professional tax" and "a month" in _r["line"] and "Check" not in _r["line"]:
+            _r["line"] += PT_HEDGE

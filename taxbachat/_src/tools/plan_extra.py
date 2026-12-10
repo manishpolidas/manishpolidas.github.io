@@ -11,8 +11,7 @@ GIFT = ("Income-tax Act, 2025, section 92(2)(m), (3) and (5)(g): gifts, incl. on
 FB26 = ("Finance Bill 2026 (section 394(1): TCS on education and medical remittances)",
         "https://incometaxindia.gov.in/Budgets%20and%20Bills/2026/Finance_Bill-2026.pdf")
 IRDAI = ("IRDAI: health insurance regulations and circulars", "https://irdai.gov.in/")
-CASH = ("Section 269ST (old numbering): cash receipts of ₹2 lakh or more; the 2025 Act's section 186 per mapping tables, "
-        "to be checked against the official text", "https://www.incometaxindia.gov.in/w/section-271da-8")
+CASH = ("Section 269ST (old numbering): cash receipts of ₹2 lakh or more; section 186 of the 2025 Act", "https://www.incometaxindia.gov.in/w/section-271da-8")
 
 CSS = ".plx-n{font-size:.9rem;color:var(--muted)}"
 
@@ -27,7 +26,7 @@ def tools(ui):
                "35, 33, 5", kind="text")
            + sel("tier", "Where you live", [("metro", "A metro city"),
                                            ("big", "Another large city"), ("other", "A smaller city or town")],
-                 "Delhi, Mumbai, Chennai, Kolkata, Bengaluru, Hyderabad count as metros")
+                 "These six count as metros here (a cost-of-treatment grouping; insurers group cities their own way, and this is not the eight-city HRA list)")
            + chk("cond", "Someone in the family has a pre-existing condition", "Diabetes, heart disease and the like")
            + chk("parents", "I also cover my parents", "They need their own policy, and have their own 80D limit")
            + fld("pages", "Parents’ ages", "Only used if you cover your parents", "65, 62", kind="text")
@@ -206,7 +205,7 @@ def tools(ui):
                 "<b>On the occasion of the marriage.</b> Gifts you receive on your own marriage are tax-free whatever the amount and from anyone (section 92(2)(m), 92(3) of the Income-tax Act, 2025; old section 56(2)(x)). Gifts at other times, such as a birthday or anniversary, are not covered.",
                 "<b>Other gifts.</b> Gifts from people who are not relatives are tax-free up to ₹50,000 in the year in total. Above that, the whole amount is taxed as your income. Gifts from relatives are tax-free. See the " + ui.tool("gift-tax-calculator", "gift tax calculator") + ".",
                 "<b>Engagement or roka gifts.</b> Whether a gift before the wedding is “on the occasion of” it can be argued. Ask a chartered accountant if the amount is large.",
-                "<b>Cash.</b> Receiving ₹2 lakh or more in cash from one person in a day can draw a penalty equal to the amount (section 269ST in the old Act; section 186 of the 2025 Act per mapping tables, to be checked). Use a bank transfer or cheque.",
+                "<b>Cash.</b> Receiving ₹2 lakh or more in cash from one person in a day can draw a penalty equal to the amount (section 269ST in the old Act; section 186 of the 2025 Act). Use a bank transfer or cheque.",
                 "<b>Keep a gift list.</b> Write down who gave what and how, with the bank record for big items. It answers any question from the department later.",
                 "<b>Jewellery.</b> When you sell gold or jewellery later, the gain is taxable; held 24 months or more it is long-term at 12.5%. Keep the bills. See the " + ui.tool("gold-tax-calculator", "gold tax calculator") + ".",
                 "Dowry is illegal in India. Nothing here is advice on giving or taking it."])),

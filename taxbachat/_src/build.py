@@ -278,7 +278,7 @@ def law_sentence(b):
     if b["ended"]:
         return out
     return out + (" The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections;"
-                  " its new number is still being checked here.")
+                  " its new number is not in this site's finder yet, so check the Act's mapping table.")
 
 
 STATED_RATE = re.compile(r"\bat [\d.]+%")  # a basis like "on ₹1.25 lakh of gains at 12.5% plus cess" names its rate
@@ -308,6 +308,9 @@ def worth_math(b):
     if not u or not r:
         return ""
     amt = round(u / r)
+    m = re.search(r"₹([\d,]+)", b["basis"] or "")
+    if m and abs(int(m.group(1).replace(",", "")) * r - u) <= 1:
+        amt = int(m.group(1).replace(",", ""))  # the sum uses the basis figure the page states (e.g. 14,999)
     if abs(amt * r - u) > 1:
         return ""
     if abs(r - 0.312) < 1e-9:

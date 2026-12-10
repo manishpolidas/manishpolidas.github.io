@@ -7,7 +7,7 @@ Spotted a mistake or a missed deduction in your 2025-26 return? You can file a r
 - Regime: Works in both regimes.
 - Kind: Timing. Done by: You.
 - For: Salaried people, the self-employed and business owners, investors and senior citizens.
-- Law: Under the Income-tax Act, 1961 it was section 139(5). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here.
+- Law: Under the Income-tax Act, 1961 it was section 139(5). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is not in this site's finder yet, so check the Act's mapping table.
 - Check it at: Income-tax e-filing portal, https://www.incometax.gov.in/iec/foportal/
 - Changed for 2026-27: Open until 31 March 2027 (Finance Act 2026), up from 31 December.
 - Sources: e-Filing portal: help on income tax returns, https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns (checked 2026-12-08)

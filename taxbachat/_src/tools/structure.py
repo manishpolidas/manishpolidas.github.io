@@ -400,7 +400,7 @@ def payslip(ui):
                 "and in the yearly bonus field too.",
                 "<b>Reading a flag as an error.</b> A flag means ask. Payroll knows things this page doesn’t, such as perks "
                 "and income from other sources.",
-                "<b>Using the old ceiling.</b> For months from October 2026 the PF wage ceiling is ₹25,000."])),
+                "<b>Using the old ceiling.</b> The Cabinet approved a PF wage ceiling of ₹25,000 from 17 September 2026; use it for wages from that date and check with your employer or EPFO for how your payroll applies it."])),
             ("Questions", ui.faq([
                 ("Did the PF wage ceiling really rise?", "Yes. The Labour Ministry notified ₹25,000 a month as the wage ceiling "
                  "from 17 September 2026, replacing ₹15,000, which had stood since 2014. It limits the wages on which the "

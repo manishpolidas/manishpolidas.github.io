@@ -283,14 +283,14 @@ def _epf(ui):
                 f"₹{e['ceil']:,}, you stay out of EPS, and your employer’s whole 12% goes to EPF.",
             ])),
             ("Your EPS pension", ui.bullets([
-                "<b>The formula:</b> pensionable salary × years of service ÷ 70, as a monthly pension. Pensionable "
+                "<b>The formula:</b> pensionable salary × years of service ÷ 70, as a monthly pension (as last notified under the 1995 scheme; check the current formula with EPFO). Pensionable "
                 f"salary is your average wage over the last 60 months, capped at the ceiling.",
                 "<b>Ten years</b> of EPS service is the least for a pension. With less, you get a lump sum "
                 "(the withdrawal benefit) when you leave.",
                 "<b>Two years are added</b> to your service once it reaches 20 years.",
                 "<b>At 58.</b> EPS membership ends at 58. You can take a reduced pension from 50 (4% less for each "
                 "year short of 58), or put it off to 60 (4% more a year).",
-                f"<b>At least ₹{e['min_pension']:,} a month</b>, and it isn’t raised with inflation.",
+                f"<b>At least ₹{e['min_pension']:,} a month</b> as last notified (check the current figure with EPFO), and it isn’t raised with inflation.",
                 "<b>New scheme, open question.</b> The Employees’ Pension Scheme, 2026 replaced the 1995 scheme in June "
                 f"2026, and the ceiling rose in September. When it last rose, in 2014, service before the change was "
                 "valued at the old ceiling. We couldn’t confirm how the 2026 rules value your years before "

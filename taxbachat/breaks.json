@@ -356,14 +356,14 @@
   {
    "slug": "employer-nps-contribution",
    "name": "Your employer’s NPS contribution",
-   "summary": "What your employer puts into your NPS comes off your income up to 14% of basic pay and DA in the new regime and 10% in the old (14% for government staff), on top of the ₹1.5 lakh 80C limit.",
-   "intro": "What your employer puts into your NPS comes off your income up to 14% of basic pay and DA in the new regime and 10% in the old (14% for government staff), on top of the ₹1.5 lakh 80C limit.",
+   "summary": "What your employer puts into your NPS comes off your income up to 14% of basic pay and DA in the new regime and 10% in the old (14% for government staff), on top of the ₹1.5 lakh 80C limit. The ₹7.5 lakh yearly ceiling on employer money is shared with employer PF and superannuation, not extra.",
+   "intro": "What your employer puts into your NPS comes off your income up to 14% of basic pay and DA in the new regime and 10% in the old (14% for government staff), on top of the ₹1.5 lakh 80C limit. The ₹7.5 lakh yearly ceiling on employer money is shared with employer PF and superannuation, not extra.",
    "topic": "Your salary",
    "kind": "Deduction",
    "done_by": "Your employer",
    "regime": "both",
    "up_to_inr": 234000,
-   "worked_on": "on ₹7,50,000, the yearly cap on employer retirement money",
+   "worked_on": "on ₹7,50,000, the ceiling shared by employer PF, NPS and superannuation together (employer NPS is also capped at 14% or 10% of basic pay and DA)",
    "rate": 0.312,
    "deadline": {
     "label": "31 March 2027",
@@ -411,8 +411,8 @@
      "detail": "Employer money into EPF, NPS and superannuation together above ₹7.5 lakh a year is taxed as a perk, with the returns on the excess."
     },
     {
-     "title": "Check Form 130",
-     "detail": "Form 16 is now Form 130. The contribution shows in your salary and again as a deduction, so the two cancel out."
+     "title": "Check your Form 16",
+     "detail": "For 2025-26 the certificate is Form 16 (it is called Form 130 from tax year 2026-27). The contribution shows in your salary and again as a deduction, so the two cancel out."
     }
    ],
    "need": [
@@ -436,7 +436,7 @@
    "done_by": "Your employer",
    "regime": "both",
    "up_to_inr": 234000,
-   "worked_on": "on ₹7,50,000, the yearly cap on employer EPF, NPS and superannuation money",
+   "worked_on": "on ₹7,50,000, the ceiling shared by employer EPF, NPS and superannuation together (employer NPS is also capped at 14% or 10% of basic pay and DA)",
    "rate": 0.312,
    "deadline": null,
    "for": [
@@ -477,8 +477,8 @@
      "detail": "The excess is taxed as a perk in your salary, and so is the return earned on that excess in later years."
     },
     {
-     "title": "Check Form 130",
-     "detail": "Form 16 is now Form 130. Any taxable excess and its returns should appear as perquisites."
+     "title": "Check your Form 16",
+     "detail": "For 2025-26 the certificate is Form 16 (it is called Form 130 from tax year 2026-27). Any taxable excess and its returns should appear as perquisites."
     }
    ],
    "need": [
@@ -1284,7 +1284,7 @@
    "done_by": "You",
    "regime": "both",
    "up_to_inr": 46800,
-   "worked_on": "on ₹1,50,000 under 80C, in the old regime",
+   "worked_on": "on ₹1,50,000 under 80C (a shared limit), in the old regime",
    "rate": 0.312,
    "deadline": {
     "label": "31 March 2027",
@@ -1363,7 +1363,7 @@
    "done_by": "You",
    "regime": "old",
    "up_to_inr": 46800,
-   "worked_on": "on ₹1,50,000, under 80C",
+   "worked_on": "on ₹1,50,000, under 80C (a shared limit)",
    "rate": 0.312,
    "deadline": {
     "label": "31 March 2027",
@@ -1436,7 +1436,7 @@
    "done_by": "You",
    "regime": "old",
    "up_to_inr": 46800,
-   "worked_on": "on ₹1,50,000, under 80C",
+   "worked_on": "on ₹1,50,000, under 80C (a shared limit)",
    "rate": 0.312,
    "deadline": {
     "label": "31 March 2027",
@@ -1508,7 +1508,7 @@
    "done_by": "You",
    "regime": "old",
    "up_to_inr": 46800,
-   "worked_on": "on ₹1,50,000, under 80C",
+   "worked_on": "on ₹1,50,000, under 80C (a shared limit)",
    "rate": 0.312,
    "deadline": {
     "label": "31 March 2027",
@@ -1576,7 +1576,7 @@
    "done_by": "You",
    "regime": "old",
    "up_to_inr": 46800,
-   "worked_on": "on ₹1,50,000, under 80C",
+   "worked_on": "on ₹1,50,000, under 80C (a shared limit)",
    "rate": 0.312,
    "deadline": {
     "label": "31 March 2027",
@@ -1644,7 +1644,7 @@
    "done_by": "Your employer",
    "regime": "both",
    "up_to_inr": 46800,
-   "worked_on": "on ₹1,50,000 under 80C, in the old regime",
+   "worked_on": "on ₹1,50,000 under 80C (a shared limit), in the old regime",
    "rate": 0.312,
    "deadline": {
     "label": "31 March 2027",
@@ -1711,7 +1711,7 @@
    "done_by": "You",
    "regime": "both",
    "up_to_inr": 46800,
-   "worked_on": "on ₹1,50,000 under 80C, in the old regime",
+   "worked_on": "on ₹1,50,000 under 80C (a shared limit), in the old regime",
    "rate": 0.312,
    "deadline": {
     "label": "31 March 2027",
@@ -1786,7 +1786,7 @@
    "done_by": "You",
    "regime": "old",
    "up_to_inr": 46800,
-   "worked_on": "on ₹1,50,000, under 80C",
+   "worked_on": "on ₹1,50,000, under 80C (a shared limit)",
    "rate": 0.312,
    "deadline": {
     "label": "31 March 2027",
@@ -1856,7 +1856,7 @@
    "done_by": "You",
    "regime": "old",
    "up_to_inr": 46800,
-   "worked_on": "on ₹1,50,000, under 80C",
+   "worked_on": "on ₹1,50,000, under 80C (a shared limit)",
    "rate": 0.312,
    "deadline": {
     "label": "31 March 2027",
@@ -1920,9 +1920,9 @@
   },
   {
    "slug": "affordable-housing-80eea",
-   "name": "Extra ₹1.5 lakh on an affordable-housing loan from 2019-22",
-   "summary": "If your home loan was sanctioned between April 2019 and March 2022 for a first home with a stamp duty value up to ₹45 lakh, another ₹1.5 lakh of interest comes off in the old regime, on top of the ₹2 lakh.",
-   "intro": "If your home loan was sanctioned between April 2019 and March 2022 for a first home with a stamp duty value up to ₹45 lakh, another ₹1.5 lakh of interest comes off in the old regime, on top of the ₹2 lakh.",
+   "name": "Affordable-housing loan interest: only for loans sanctioned April 2019 to March 2022",
+   "summary": "Only for loans sanctioned between April 2019 and March 2022; new loans cannot claim. If your home loan was sanctioned in that window for a first home with a stamp duty value up to ₹45 lakh, another ₹1.5 lakh of interest comes off in the old regime, on top of the ₹2 lakh.",
+   "intro": "Only for loans sanctioned between April 2019 and March 2022; new loans cannot claim. If your home loan was sanctioned in that window for a first home with a stamp duty value up to ₹45 lakh, another ₹1.5 lakh of interest comes off in the old regime, on top of the ₹2 lakh.",
    "topic": "Your home",
    "kind": "Deduction",
    "done_by": "You",
@@ -1973,7 +1973,7 @@
     "Interest certificate"
    ],
    "watch_out": [
-    "New loans don’t qualify: the window closed on 31 March 2022.",
+    "New loans don’t qualify: the window closed on 31 March 2022. See \"Extra home loan interest under 80EEA, for new loans\" for what a new loan gets.",
     "You can’t claim 80EE for the same home.",
     "Old regime only."
    ],
@@ -1990,7 +1990,7 @@
    "done_by": "You",
    "regime": "old",
    "up_to_inr": 46800,
-   "worked_on": "on ₹1,50,000, under 80C",
+   "worked_on": "on ₹1,50,000, under 80C (a shared limit)",
    "rate": 0.312,
    "deadline": {
     "label": "31 March 2027",
@@ -2056,9 +2056,9 @@
   },
   {
    "slug": "electric-vehicle-loan-interest-80eeb",
-   "name": "Electric vehicle loan interest",
-   "summary": "If your loan to buy an electric vehicle was sanctioned between 1 April 2019 and 31 March 2023, up to ₹1.5 lakh of interest a year comes off your income in the old regime, until the loan is repaid.",
-   "intro": "If your loan to buy an electric vehicle was sanctioned between 1 April 2019 and 31 March 2023, up to ₹1.5 lakh of interest a year comes off your income in the old regime, until the loan is repaid.",
+   "name": "Electric vehicle loan interest: only for loans sanctioned April 2019 to March 2023",
+   "summary": "Only for loans sanctioned between 1 April 2019 and 31 March 2023; new loans cannot claim. If your loan to buy an electric vehicle was sanctioned in that window, up to ₹1.5 lakh of interest a year comes off your income in the old regime, until the loan is repaid.",
+   "intro": "Only for loans sanctioned between 1 April 2019 and 31 March 2023; new loans cannot claim. If your loan to buy an electric vehicle was sanctioned in that window, up to ₹1.5 lakh of interest a year comes off your income in the old regime, until the loan is repaid.",
    "topic": "Special cases",
    "kind": "Deduction",
    "done_by": "You",
@@ -2366,8 +2366,8 @@
      "detail": "Your employer takes it off your salary before working out TDS each month, in whichever regime you chose."
     },
     {
-     "title": "Check Form 130",
-     "detail": "Form 16 is now Form 130. Its salary section should show ₹75,000 (new regime) or ₹50,000 (old regime) as the standard deduction."
+     "title": "Check your Form 16",
+     "detail": "For 2025-26 the certificate is Form 16 (it is called Form 130 from tax year 2026-27). Its salary section should show ₹75,000 (new regime) or ₹50,000 (old regime) as the standard deduction."
     },
     {
      "title": "Pensioners get it too",
@@ -2649,7 +2649,7 @@
    "done_by": "You",
    "regime": "old",
    "up_to_inr": 15600,
-   "worked_on": "on ₹50,000, over and above 80C",
+   "worked_on": "on ₹50,000, over and above 80C (its own limit, not shared with 80C)",
    "rate": 0.312,
    "deadline": {
     "label": "31 March 2027",
@@ -2995,9 +2995,9 @@
   },
   {
    "slug": "first-home-loan-80ee",
-   "name": "Extra ₹50,000 on a first-home loan from 2016-17",
-   "summary": "A home loan sanctioned in 2016-17, up to ₹35 lakh, for a first home worth up to ₹50 lakh, gets another ₹50,000 of interest off each year in the old regime until it is repaid.",
-   "intro": "A home loan sanctioned in 2016-17, up to ₹35 lakh, for a first home worth up to ₹50 lakh, gets another ₹50,000 of interest off each year in the old regime until it is repaid.",
+   "name": "First-home loan interest: only for loans sanctioned in 2016-17",
+   "summary": "Only for loans sanctioned in 2016-17; new loans cannot claim. A home loan sanctioned in 2016-17, up to ₹35 lakh, for a first home worth up to ₹50 lakh, gets another ₹50,000 of interest off each year in the old regime until it is repaid.",
+   "intro": "Only for loans sanctioned in 2016-17; new loans cannot claim. A home loan sanctioned in 2016-17, up to ₹35 lakh, for a first home worth up to ₹50 lakh, gets another ₹50,000 of interest off each year in the old regime until it is repaid.",
    "topic": "Your home",
    "kind": "Deduction",
    "done_by": "You",
@@ -3303,14 +3303,14 @@
   {
    "slug": "phone-and-internet-bills",
    "name": "Phone and internet bills paid by your employer",
-   "summary": "When your employer pays or repays your phone bills, mobile included, it is not a taxable perk, in either regime. Many employers repay home broadband the same way.",
-   "intro": "When your employer pays or repays your phone bills, mobile included, it is not a taxable perk, in either regime. Many employers repay home broadband the same way.",
+   "summary": "When your employer pays or repays your phone bills, mobile included, for official use and against the bills, it is not a taxable perk, in either regime. The rule does not name broadband; ask payroll about an internet bill.",
+   "intro": "When your employer pays or repays your phone bills, mobile included, for official use and against the bills, it is not a taxable perk, in either regime. The rule does not name broadband; ask payroll about an internet bill.",
    "topic": "Your salary",
    "kind": "Tax-free income",
    "done_by": "Your employer",
    "regime": "both",
    "up_to_inr": 7488,
-   "worked_on": "on ₹24,000 a year of phone and internet bills",
+   "worked_on": "on ₹24,000 a year of phone bills, an example sum and not a legal limit",
    "rate": 0.312,
    "deadline": null,
    "for": [
@@ -3342,7 +3342,7 @@
    "steps": [
     {
      "title": "Ask HR for a reimbursement head",
-     "detail": "Many employers repay phone and internet bills, often from a flexible-pay bucket."
+     "detail": "Many employers repay phone bills for official use, often from a flexible-pay bucket. Ask whether an internet bill is covered."
     },
     {
      "title": "Submit the bills",
@@ -3354,7 +3354,7 @@
     }
    ],
    "need": [
-    "Phone and broadband bills"
+    "Phone bills (and internet bills if payroll covers them)"
    ],
    "watch_out": [
     "A flat telephone allowance paid without bills is taxed.",
@@ -3704,7 +3704,7 @@
     "income_tax_act_1961": "10(12A)",
     "income_tax_act_2025": null,
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was section 10(12A). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
+    "in_words": "Under the Income-tax Act, 1961 it was section 10(12A). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is not in this site's finder yet, so check the Act's mapping table."
    },
    "source": {
     "name": "PFRDA (NPS)",
@@ -3766,7 +3766,7 @@
     "income_tax_act_1961": "10(12)",
     "income_tax_act_2025": null,
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was section 10(12). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
+    "in_words": "Under the Income-tax Act, 1961 it was section 10(12). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is not in this site's finder yet, so check the Act's mapping table."
    },
    "source": {
     "name": "EPFO",
@@ -3832,7 +3832,7 @@
     "income_tax_act_1961": "10(12)",
     "income_tax_act_2025": null,
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was section 10(12). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
+    "in_words": "Under the Income-tax Act, 1961 it was section 10(12). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is not in this site's finder yet, so check the Act's mapping table."
    },
    "source": {
     "name": "EPFO",
@@ -4766,7 +4766,7 @@
     "income_tax_act_1961": "10(12B)",
     "income_tax_act_2025": null,
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was section 10(12B). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
+    "in_words": "Under the Income-tax Act, 1961 it was section 10(12B). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is not in this site's finder yet, so check the Act's mapping table."
    },
    "source": {
     "name": "PFRDA (NPS)",
@@ -6308,7 +6308,7 @@
     "income_tax_act_1961": "56",
     "income_tax_act_2025": null,
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was section 56. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
+    "in_words": "Under the Income-tax Act, 1961 it was section 56. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is not in this site's finder yet, so check the Act's mapping table."
    },
    "source": {
     "name": "Income Tax Department",
@@ -9093,7 +9093,7 @@
     "income_tax_act_1961": "10(43), 47(xvi)",
     "income_tax_act_2025": null,
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was sections 10(43) and 47(xvi). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
+    "in_words": "Under the Income-tax Act, 1961 it was sections 10(43) and 47(xvi). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is not in this site's finder yet, so check the Act's mapping table."
    },
    "source": {
     "name": "Income Tax Department",
@@ -9539,7 +9539,7 @@
     "income_tax_act_1961": "139(4), 234F",
     "income_tax_act_2025": null,
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was sections 139(4) and 234F. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
+    "in_words": "Under the Income-tax Act, 1961 it was sections 139(4) and 234F. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is not in this site's finder yet, so check the Act's mapping table."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -9610,7 +9610,7 @@
     "income_tax_act_1961": "139(5)",
     "income_tax_act_2025": null,
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was section 139(5). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
+    "in_words": "Under the Income-tax Act, 1961 it was section 139(5). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is not in this site's finder yet, so check the Act's mapping table."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -9742,7 +9742,7 @@
     "income_tax_act_1961": "208, 211, 234B, 234C",
     "income_tax_act_2025": null,
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was sections 208, 211, 234B and 234C. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
+    "in_words": "Under the Income-tax Act, 1961 it was sections 208, 211, 234B and 234C. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is not in this site's finder yet, so check the Act's mapping table."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -9808,7 +9808,7 @@
     "income_tax_act_1961": "211, 234B, 234C",
     "income_tax_act_2025": null,
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was sections 211, 234B and 234C. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
+    "in_words": "Under the Income-tax Act, 1961 it was sections 211, 234B and 234C. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is not in this site's finder yet, so check the Act's mapping table."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -9943,7 +9943,7 @@
     "income_tax_act_1961": "237, 244A",
     "income_tax_act_2025": null,
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was sections 237 and 244A. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
+    "in_words": "Under the Income-tax Act, 1961 it was sections 237 and 244A. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is not in this site's finder yet, so check the Act's mapping table."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -10008,7 +10008,7 @@
     "income_tax_act_1961": "72, 74, 80",
     "income_tax_act_2025": null,
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was sections 72, 74 and 80. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here."
+    "in_words": "Under the Income-tax Act, 1961 it was sections 72, 74 and 80. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is not in this site's finder yet, so check the Act's mapping table."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -10679,7 +10679,8 @@
    "rate": 0.312,
    "deadline": null,
    "for": [
-    "Disability"
+    "Disability",
+    "Investor"
    ],
    "law": {
     "income_tax_act_1961": "56(2)(viii), 194A",
@@ -10966,8 +10967,8 @@
   {
    "slug": "80eea-for-new-home-loans",
    "name": "Extra home loan interest under 80EEA, for new loans",
-   "summary": "The extra ₹1.5 lakh of home loan interest under 80EEA was only for loans sanctioned from 1 April 2019 to 31 March 2022. A new loan gets only the usual ₹2 lakh interest limit, in the old regime.",
-   "intro": "The extra ₹1.5 lakh of home loan interest under 80EEA was only for loans sanctioned from 1 April 2019 to 31 March 2022. A new loan gets only the usual ₹2 lakh interest limit, in the old regime.",
+   "summary": "Ended for new loans: the extra ₹1.5 lakh under 80EEA is only for loans sanctioned from 1 April 2019 to 31 March 2022 (existing loans: see \"Affordable-housing loan interest: only for loans sanctioned April 2019 to March 2022\"). A new loan gets only the usual ₹2 lakh interest limit, in the old regime.",
+   "intro": "Ended for new loans: the extra ₹1.5 lakh under 80EEA is only for loans sanctioned from 1 April 2019 to 31 March 2022 (existing loans: see \"Affordable-housing loan interest: only for loans sanctioned April 2019 to March 2022\"). A new loan gets only the usual ₹2 lakh interest limit, in the old regime.",
    "topic": "Your home",
    "kind": "Deduction",
    "done_by": "You",

@@ -6,7 +6,7 @@ From 2026-27, interest a Motor Accident Claims Tribunal awards on compensation t
 - Deadline: None of its own. You claim it in your return for 2026-27, due 31 July 2027 for most salaried people.
 - Regime: Works in both regimes.
 - Kind: Tax-free income. Done by: You.
-- For: People with a disability or caring for someone with one.
+- For: People with a disability or caring for someone with one and investors.
 - Law: Under the Income-tax Act, 1961 it was sections 56(2)(viii) and 194A. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 11, 393(4) and Schedule III.
 - Check it at: Income Tax Department, https://incometaxindia.gov.in/
 - Changed for 2026-27: Tax-free from 2026-27 for individuals, with no TDS; until now the interest was taxed.

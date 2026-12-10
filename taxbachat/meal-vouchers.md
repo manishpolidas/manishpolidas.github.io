@@ -2,7 +2,7 @@
 
 Meals at work, and paid meal vouchers you can use only at places that sell food, are tax-free up to ₹200 a meal from April 2026, up from ₹50, in both regimes.
 
-- Worth: Up to ₹16,474 a year on ₹52,800 of meal vouchers, one ₹200 meal a working day, at the 30% slab plus 4% cess. The sum: ₹52,801 × 31.2%, the 30% slab plus 4% cess = ₹16,474. In the 20% slab it would be ₹10,983, and in the 5% slab ₹2,746, or nothing if the rebate already clears your tax.
+- Worth: Up to ₹16,474 a year on ₹52,800 of meal vouchers, one ₹200 meal a working day, at the 30% slab plus 4% cess. The sum: ₹52,800 × 31.2%, the 30% slab plus 4% cess = ₹16,474. In the 20% slab it would be ₹10,982, and in the 5% slab ₹2,746, or nothing if the rebate already clears your tax.
 - Deadline: None of its own. You claim it in your return for 2026-27, due 31 July 2027 for most salaried people.
 - Regime: Works in both regimes.
 - Kind: Tax-free income. Done by: Your employer.

@@ -1,6 +1,6 @@
 # Extra home loan interest under 80EEA, for new loans
 
-The extra ₹1.5 lakh of home loan interest under 80EEA was only for loans sanctioned from 1 April 2019 to 31 March 2022. A new loan gets only the usual ₹2 lakh interest limit, in the old regime.
+Ended for new loans: the extra ₹1.5 lakh under 80EEA is only for loans sanctioned from 1 April 2019 to 31 March 2022 (existing loans: see "Affordable-housing loan interest: only for loans sanctioned April 2019 to March 2022"). A new loan gets only the usual ₹2 lakh interest limit, in the old regime.
 
 - Worth: Depends on your numbers.
 - Deadline: None of its own. You claim it in your return for 2026-27, due 31 July 2027 for most salaried people.

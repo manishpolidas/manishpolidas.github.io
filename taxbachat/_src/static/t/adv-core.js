@@ -203,7 +203,7 @@
     { key: "cea", rg: "old", emp: true, slug: "childrens-education-allowance",
       room: function (F) { return F.S && F.kids ? 12 * LIM.ceaMonth * Math.min(F.kids, 2) : 0; }, apply: function (F, a) { F.xCea += a; } },
     { key: "hostel", rg: "old", emp: true, slug: "hostel-allowance",
-      room: function (F) { return F.S && F.kids && F.hostel ? 12 * LIM.hostelMonth : 0; }, apply: function (F, a) { F.xCea += a; } },
+      room: function (F) { return F.S && F.kids && F.hostel ? 12 * LIM.hostelMonth * Math.min(F.kids, 2) : 0; }, apply: function (F, a) { F.xCea += a; } },
     { key: "c80", rg: "old", dl: "mar31", slug: "section-80c",
       room: function (F) { return Math.max(0, LIM.c80 - pool(F)); }, apply: function (F, a) { F.x80c += a; } },
     { key: "nps1b", rg: "old", dl: "mar31", slug: "nps-extra-50000",
@@ -241,7 +241,7 @@
       case "meal":
         return "Ask for meal cards in place of part of your taxable allowance: up to ₹200 a meal, about ₹4,400 a month, tax-free in both regimes.";
       case "phone":
-        return "Have your phone and internet bills paid back against the bills, in place of taxable allowance: about ₹2,000 a month, tax-free in both regimes.";
+        return "Have your phone bills for official use paid back against the bills, in place of a taxable allowance; tax-free in both regimes. The rule does not name broadband, so ask payroll. The ₹2,000 a month used here is only a planning figure, not a legal limit.";
       case "cea":
         return "Ask for children’s education allowance: ₹3,000 a month for each of up to two children, tax-free in the old regime.";
       case "hostel":

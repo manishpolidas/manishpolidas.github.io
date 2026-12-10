@@ -442,7 +442,7 @@
         drop.addEventListener("drop", function (e) { e.preventDefault(); var f = e.dataTransfer && e.dataTransfer.files[0]; if (f) readFile(f, ctx); });
       }
       $("cgi_csv").addEventListener("input", function () { ui.file = ""; });
-      var out = $("to");
+      var out = $("tout");
       out.addEventListener("change", function (e) {
         var el = e.target;
         if (el.id === "cgi-filter") { ui.filter = el.value; ui.page = 0; rowsUI(ui.X); var f = $("cgi-filter"); if (f) f.focus(); return; }

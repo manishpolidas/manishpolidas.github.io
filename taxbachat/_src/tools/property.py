@@ -285,7 +285,7 @@ def tools(ui):
               + date("bdate", "Date you bought it", "For a bond, the issue date if you subscribed to it. For gold you inherited, the previous owner’s date")
               + fld("cost", "What you paid", "The price of the gold, units or bonds", "5,00,000")
               + fld("gst", "GST you paid", "It is part of the cost. 3% on gold; on jewellery’s making charges at its own rate")
-              + fld("other", "Making charges and other costs", "Making charges, platform fees, brokerage when you bought")
+              + fld("mkg", "Making charges and other costs", "Making charges, platform fees, brokerage when you bought")
               + chk("inh", "I inherited or was gifted it", "Its cost and date are the previous owner’s")
               + ui.opt("Bought before 1 April 2001", fld("fmv01", "Fair market value on 1 April 2001", "Replaces the cost if higher"), "Optional"))
         + ui.fs("The sale",

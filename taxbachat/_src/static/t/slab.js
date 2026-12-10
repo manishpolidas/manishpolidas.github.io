@@ -8,6 +8,7 @@
   };
 
   TB.tool({
+    followYear: true,
     calc: function (v) {
       if (!v.inc) return { empty: true, emptySub: "Enter your taxable income to see each slab." };
       var res = v.res !== "nr", rg = v.regime === "old" ? "old" : "new";

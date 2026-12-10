@@ -10,6 +10,7 @@
   var SP = ["stcg111a", "ltcg112a", "ltcg112", "ltcg112idx", "vda", "lottery"];
 
   TB.tool({
+    followYear: true,
     calc: function (v) {
       var g = function (k) { return Math.max(0, +v[k] || 0); };
       var year = TB.tax.YEARS.indexOf(v.year) >= 0 ? v.year : TB.tax.YEAR, y0 = +year.slice(0, 4);

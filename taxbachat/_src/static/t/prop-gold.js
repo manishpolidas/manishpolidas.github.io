@@ -26,7 +26,7 @@
       if (sfy > P.LATEST) return { empty: true, emptySub: "This calculator covers sales up to 31 March 2027 (tax year 2026-27)." };
       var year = P.yearName(sfy), nw = v.sdate >= NEWSGB;
 
-      var gst = v.gst || 0, extra = v.other || 0, sell = v.scost || 0;
+      var gst = v.gst || 0, extra = v.mkg || 0, sell = v.scost || 0;
       var cost = v.cost + gst + extra, usedFmv = false;
       if (!bond && v.bdate < Y2001 && v.fmv01 > cost) { cost = v.fmv01; usedFmv = true; }
       var gain = v.proceeds - cost - sell;

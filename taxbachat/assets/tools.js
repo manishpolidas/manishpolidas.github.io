@@ -341,13 +341,22 @@
     var emptyText = ($("tv") || {}).innerHTML || "";
     var ctx = { slug: slug, form: form, last: null, v: null, update: function () { run(); } };
     TB.calc[slug] = cfg.calc;
-    document.addEventListener("tb-year", function () { run(); });
+    // cfg.followYear: the tool's own "year" select follows the header year picker (a shared link keeps its year).
+    function followYear() {
+      var sel = cfg.followYear && $("year"), y = TB.year && TB.year();
+      if (sel && y && [].some.call(sel.options, function (o) { return o.value === y; })) sel.value = y;
+    }
+    document.addEventListener("tb-year", function () { followYear(); run(); });
 
     function run() {
       var v = T.read(form), r;
       try { r = cfg.calc(v) || { empty: true }; } catch (e) { console.error(e); r = { empty: true, emptySub: "Something went wrong with these numbers." }; }
       ctx.v = v; ctx.last = r;
       paint(r);
+      if (cfg.followYear) {
+        var h = D.querySelector("#tout h2"), ys = $("year");
+        if (h && ys && /^Tax year \d{4}-\d{2}$/.test(h.textContent)) h.textContent = "Tax year " + ys.value;
+      }
       if (cfg.render) cfg.render(r, v, ctx);
       save(r);
     }
@@ -440,6 +449,7 @@
       var pr = TB.profile.get();
       F.forEach(function (f) { var pk = f.el.getAttribute("data-p"); if (pk && pr[pk] != null && pr[pk] !== "") put(f, pr[pk]); });
     }
+    if (!hasShared) followYear();
     if (hasShared) history.replaceState(null, "", location.pathname + location.hash);
     form.querySelectorAll("details").forEach(function (d) {
       if (d.querySelector("input,select,textarea") && fields(d).some(function (f) { var x = raw(f); return x !== def(f); })) d.open = true;

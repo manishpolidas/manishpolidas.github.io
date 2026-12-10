@@ -15,7 +15,10 @@
   };
   // Indian digit grouping: 1,50,000 and 1.3 crore for big amounts.
   TB.inr = function (n, long) {
-    n = Math.round(n);
+    n = Math.round(+n);
+    if (!isFinite(n)) return "—";
+    if (n === 0) n = 0;
+    if (n < 0) return "−" + TB.inr(-n, long);
     if (!long && n >= 1e7) {
       var c = n / 1e7;
       return "₹" + (Math.round(c * 100) / 100).toLocaleString("en-IN") + " crore";
@@ -77,7 +80,7 @@
     return YRS.indexOf(y) >= 0 ? y : YRS[0];
   };
   function paintYear(fire) {
-    var y = TB.year(), s = document.getElementById("yr"), n = document.getElementById("yrnote");
+    var y = TB.year(), s = document.getElementById("tb-yr"), n = document.getElementById("yrnote");
     if (s && s.value !== y) s.value = y;
     root.setAttribute("data-year", y);
     if (y === YRS[0]) { if (n) n.parentNode.removeChild(n); }
@@ -101,7 +104,7 @@
     try { localStorage.setItem("tb-year", y); } catch (e) {}
     paintYear(true);
   };
-  document.addEventListener("change", function (e) { if (e.target && e.target.id === "yr") TB.setYear(e.target.value); });
+  document.addEventListener("change", function (e) { if (e.target && e.target.id === "tb-yr") TB.setYear(e.target.value); });
   document.addEventListener("click", function (e) { if (e.target && e.target.id === "yrback") TB.setYear(YRS[0]); });
   if (darkMQ) {
     var onDevice = function () { if (!root.hasAttribute("data-theme")) paintTheme(); };

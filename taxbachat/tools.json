@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 123,
+ "count": 125,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -782,6 +782,30 @@
    "empty": "Enter your sales to compare."
   },
   {
+   "slug": "regime-breakeven-finder",
+   "name": "Old vs new regime breakeven finder",
+   "group": "salary",
+   "blurb": "The one number to beat: how much old-regime deductions you need before the old regime costs less than the new.",
+   "url": "https://manishpolidas.github.io/taxbachat/regime-breakeven-finder/",
+   "keywords": [
+    "breakeven",
+    "old vs new",
+    "which regime",
+    "deductions needed",
+    "80c",
+    "hra",
+    "magic number",
+    "2026-27"
+   ],
+   "example": {
+    "sal": "1800000",
+    "age": "30",
+    "rent": "25000",
+    "city": "metro"
+   },
+   "empty": "Enter your numbers to see the result."
+  },
+  {
    "slug": "sip-capital-gains-calculator",
    "name": "SIP capital gains calculator",
    "group": "invest",
@@ -918,6 +942,34 @@
     "res": "res"
    },
    "empty": "Add a payer and the dividend to see the tax."
+  },
+  {
+   "slug": "march-tax-saver",
+   "name": "Last-minute tax saver before 31 March",
+   "group": "salary",
+   "blurb": "How much room is left in 80C, 80D and NPS, the tax you lose by leaving it unused, and whether it is worth filling.",
+   "url": "https://manishpolidas.github.io/taxbachat/march-tax-saver/",
+   "keywords": [
+    "31 march",
+    "last minute",
+    "tax saving",
+    "80c",
+    "elss",
+    "ppf",
+    "nps",
+    "80d",
+    "countdown",
+    "reminder"
+   ],
+   "example": {
+    "sal": "1500000",
+    "regime": "old",
+    "age": "30",
+    "basic": "600000",
+    "c80": "20000",
+    "par": "true"
+   },
+   "empty": "Enter your numbers to see the result."
   },
   {
    "slug": "nps-calculator",

@@ -2,7 +2,7 @@
 
 Long-term gains from selling a house aren’t taxed to the extent you put them into another house in India, bought within 1 year before or 2 years after the sale, or built within 3 years, up to ₹10 crore.
 
-- Worth: Up to ₹1.3 crore a year on ₹10 crore of gains, the cap, at 12.5% plus cess. The sum: ₹10 crore × 13%, the 12.5% rate plus 4% cess = ₹1.3 crore.
+- Worth: Up to ₹1.3 crore each time on ₹10 crore of gains, the cap, at 12.5% plus cess. The sum: ₹10 crore × 13%, the 12.5% rate plus 4% cess = ₹1.3 crore.
 - Deadline: It has no calendar date: it comes with a sale, a job change or retirement. Where there is a time limit, the steps say how long you have.
 - Regime: Works in both regimes.
 - Kind: Tax-free income. Done by: You.

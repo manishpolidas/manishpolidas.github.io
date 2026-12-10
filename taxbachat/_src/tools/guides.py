@@ -7,8 +7,8 @@ Text in a guide is plain text with links written as placeholders, so the figures
 """
 import re
 
-CHECKED = "2026-12-08"
-CHECKED_WORDS = "8 December 2026"
+CHECKED = "2026-12-10"
+CHECKED_WORDS = "10 December 2026"
 
 # Every calculator and page slug in TOOLS.md's list (and the pages already built) that a guide may link to.
 CALCS = {

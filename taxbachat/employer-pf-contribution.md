@@ -2,7 +2,7 @@
 
 The employer’s share is pay that isn’t taxed when it goes in, earns tax-free interest, and comes out tax-free after five years of service. The main limit is a ₹7.5 lakh yearly ceiling on all the retirement money your employer puts in for you.
 
-- Worth: Up to ₹2,34,000 a year on ₹7,50,000, the yearly cap on employer EPF, NPS and superannuation money, at the 30% slab plus 4% cess. The sum: ₹7,50,000 × 31.2%, the 30% slab plus 4% cess = ₹2,34,000. In the 20% slab it would be ₹1,56,000, and in the 5% slab ₹39,000, or nothing if the rebate already clears your tax.
+- Worth: Up to ₹2,34,000 a year on ₹7,50,000, the ceiling shared by employer EPF, NPS and superannuation together (employer NPS is also capped at 14% or 10% of basic pay and DA). The sum: ₹7,50,000 × 31.2%, the 30% slab plus 4% cess = ₹2,34,000. In the 20% slab it would be ₹1,56,000, and in the 5% slab ₹39,000, or nothing if the rebate already clears your tax.
 - Deadline: None of its own. You claim it in your return for 2026-27, due 31 July 2027 for most salaried people.
 - Regime: Works in both regimes.
 - Kind: Tax-free income. Done by: Your employer.
@@ -16,7 +16,7 @@ The employer’s share is pay that isn’t taxed when it goes in, earns tax-free
 1. **Find the employer’s share**: Your CTC letter or EPF passbook shows it. Many employers pay on a capped wage rather than your full basic pay.
 2. **Add up all employer retirement money**: EPF, employer NPS and any superannuation fund count together toward the ₹7.5 lakh limit.
 3. **Know what happens above ₹7.5 lakh**: The excess is taxed as a perk in your salary, and so is the return earned on that excess in later years.
-4. **Check Form 130**: Form 16 is now Form 130. Any taxable excess and its returns should appear as perquisites.
+4. **Check your Form 16**: For 2025-26 the certificate is Form 16 (it is called Form 130 from tax year 2026-27). Any taxable excess and its returns should appear as perquisites.
 
 ## What you need
 

@@ -7,7 +7,7 @@ When you leave NPS at retirement, up to 60% of the corpus taken as a lump sum is
 - Regime: Works in both regimes.
 - Kind: Tax-free later. Done by: You.
 - For: Salaried people, government employees and senior citizens.
-- Law: Under the Income-tax Act, 1961 it was section 10(12A). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here.
+- Law: Under the Income-tax Act, 1961 it was section 10(12A). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is not in this site's finder yet, so check the Act's mapping table.
 - Check it at: PFRDA (NPS), https://www.pfrda.org.in/
 - Sources: PFRDA: National Pension System, https://www.pfrda.org.in/ (checked 2026-12-08)
 

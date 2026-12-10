@@ -2,8 +2,8 @@
 See _src/TOOLS.md. The dates are data below: each has a source and a status ("set" or "usual")."""
 import datetime as _dt
 
-CHECKED = "2026-12-09"
-CHECKED_WORDS = "9 December 2026"
+CHECKED = "2026-12-10"
+CHECKED_WORDS = "10 December 2026"
 
 # ---- sources: (name, url) ----
 FAQ = ("Income-tax e-filing portal: return filing FAQs (Income-tax Act, 2025)",
@@ -44,8 +44,8 @@ def items():
         _i("2026-06-15", "adv1-2026", "First advance tax instalment, 15%",
            "Pay 15% of your tax for 2026-27 if it will be ₹10,000 or more after TDS. Salaried people with only a salary and no other income usually owe nothing here.",
            ADVWHO, ADV, ("break", "advance-tax", "How advance tax works"), "set", kind="advance"),
-        _i("2026-06-15", "f130-2026", "Employers issue Form 130 (the old Form 16)",
-           "Your employer gives you Form 130 for 2025-26 by mid-June. Check it against your Form 26AS and AIS before you file.",
+        _i("2026-06-15", "f130-2026", "Employers issue Form 16 for 2025-26",
+           "Your employer gives you Form 16 for 2025-26 by mid-June (the certificate is called Form 130 from tax year 2026-27). Check it against your Form 26AS and AIS before you file.",
            ["sal", "senior"], F130, ("break", "check-ais-and-form-26as", "Check your AIS and Form 26AS"), "usual", kind="form"),
         _i("2026-07-31", "tdsq1-2026", "Quarterly TDS return for April to June",
            "Employers and anyone who deducted TDS file the return for the quarter by this date.",

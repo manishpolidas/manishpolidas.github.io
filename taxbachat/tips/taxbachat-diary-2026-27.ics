@@ -204,21 +204,21 @@ UID:d20260615-11@taxbachat
 DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260615
 DTEND;VALUE=DATE:20260616
-SUMMARY:TaxBachat: Employers issue Form 130 (the old Form 16)
-DESCRIPTION:Your employer gives you Form 130 for 2025-26 by mid-June. Compa
- re it with your payslips\, Form 26AS and the AIS before you file. Usual da
- te: confirm. Details: https://manishpolidas.github.io/taxbachat/tips/#d202
- 60615-11
+SUMMARY:TaxBachat: Employers issue Form 16 for 2025-26
+DESCRIPTION:Your employer gives you Form 16 for 2025-26 by mid-June (the ce
+ rtificate is called Form 130 from tax year 2026-27). Compare it with your 
+ payslips\, Form 26AS and the AIS before you file. Usual date: confirm. Det
+ ails: https://manishpolidas.github.io/taxbachat/tips/#d20260615-11
 URL:https://manishpolidas.github.io/taxbachat/tips/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Employers issue Form 130 (the old Form 16) is due in a week
+DESCRIPTION:Employers issue Form 16 for 2025-26 is due in a week
 TRIGGER:-P7D
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Employers issue Form 130 (the old Form 16) is due tomorrow
+DESCRIPTION:Employers issue Form 16 for 2025-26 is due tomorrow
 TRIGGER:-P1D
 END:VALARM
 END:VEVENT

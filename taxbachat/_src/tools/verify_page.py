@@ -4,10 +4,10 @@ The same list, with file and line references, is in _src/VERIFY.md. Keep the two
 CHECKED_WORDS = "10 December 2026"
 
 # Each item: id, topic, plain (what we show visitors, one or two sentences), links (slugs of pages it affects), status.
-# Only items with status "open" go on the page. Resolved items are kept here so the counts match VERIFY.md.
+# Only items with status "open" go on the page. Resolved items are kept here so the counts match VERIFY.md (NPS #15 is resolved: Schedule III item 6 gives the 60%; tax on the rest is our reading, stated on the page).
 ITEMS = [
     # ---- open: tax figures that affect many people
-    dict(id="nps-above-60", topic="Retirement savings", status="open",
+    dict(id="nps-above-60", topic="Retirement savings", status="resolved",
          plain="Tax on NPS cash above 60% of the corpus. The Income-tax Act, 2025 exempts a lump sum only up to 60%, and the pension regulator now lets "
                "private-sector savers take up to 80% as cash. We show the extra 20 points as taxed at your slab rate, which is our reading of the law, not a published ruling.",
          links=["nps-calculator", "retirement-corpus-calculator"]),

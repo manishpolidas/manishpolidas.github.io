@@ -2,7 +2,7 @@
 
 Compensation when you are laid off is tax-free up to the lower of ₹5 lakh and 15 days’ average pay for each year of service, in both regimes.
 
-- Worth: Up to ₹1,56,000 a year on ₹5 lakh, at the 30% slab plus 4% cess. The sum: ₹5,00,000 × 31.2%, the 30% slab plus 4% cess = ₹1,56,000. In the 20% slab it would be ₹1,04,000, and in the 5% slab ₹26,000, or nothing if the rebate already clears your tax.
+- Worth: Up to ₹1,56,000 each time on ₹5 lakh, at the 30% slab plus 4% cess. The sum: ₹5,00,000 × 31.2%, the 30% slab plus 4% cess = ₹1,56,000. In the 20% slab it would be ₹1,04,000, and in the 5% slab ₹26,000, or nothing if the rebate already clears your tax.
 - Deadline: It has no calendar date: it comes with a sale, a job change or retirement. Where there is a time limit, the steps say how long you have.
 - Regime: Works in both regimes.
 - Kind: Tax-free income. Done by: Your employer.

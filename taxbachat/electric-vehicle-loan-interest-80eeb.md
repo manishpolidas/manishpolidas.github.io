@@ -1,6 +1,6 @@
-# Electric vehicle loan interest
+# Electric vehicle loan interest: only for loans sanctioned April 2019 to March 2023
 
-If your loan to buy an electric vehicle was sanctioned between 1 April 2019 and 31 March 2023, up to ₹1.5 lakh of interest a year comes off your income in the old regime, until the loan is repaid.
+Only for loans sanctioned between 1 April 2019 and 31 March 2023; new loans cannot claim. If your loan to buy an electric vehicle was sanctioned in that window, up to ₹1.5 lakh of interest a year comes off your income in the old regime, until the loan is repaid.
 
 - Worth: Up to ₹46,800 a year on ₹1.5 lakh of interest, at the 30% slab plus 4% cess. The sum: ₹1,50,000 × 31.2%, the 30% slab plus 4% cess = ₹46,800. In the 20% slab it would be ₹31,200, and in the 5% slab ₹7,800, or nothing if the rebate already clears your tax.
 - Deadline: None of its own. You claim it in your return for 2026-27, due 31 July 2027 for most salaried people.

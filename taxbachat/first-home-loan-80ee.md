@@ -1,6 +1,6 @@
-# Extra ₹50,000 on a first-home loan from 2016-17
+# First-home loan interest: only for loans sanctioned in 2016-17
 
-A home loan sanctioned in 2016-17, up to ₹35 lakh, for a first home worth up to ₹50 lakh, gets another ₹50,000 of interest off each year in the old regime until it is repaid.
+Only for loans sanctioned in 2016-17; new loans cannot claim. A home loan sanctioned in 2016-17, up to ₹35 lakh, for a first home worth up to ₹50 lakh, gets another ₹50,000 of interest off each year in the old regime until it is repaid.
 
 - Worth: Up to ₹15,600 a year on ₹50,000 of interest, at the 30% slab plus 4% cess. The sum: ₹50,000 × 31.2%, the 30% slab plus 4% cess = ₹15,600. In the 20% slab it would be ₹10,400, and in the 5% slab ₹2,600, or nothing if the rebate already clears your tax.
 - Deadline: None of its own. You claim it in your return for 2026-27, due 31 July 2027 for most salaried people.

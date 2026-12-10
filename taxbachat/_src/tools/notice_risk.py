@@ -31,7 +31,7 @@ def tools(ui):
              + fld("d_oth", "Other deductions", "NPS extra, 80TTA, and the rest", "0")
              + fld("hra", "HRA exemption", "", "0", p="hra")
              + fld("rent", "Rent you paid in the year", "", "0", p="rent")
-             + fld("f16", "Total deductions shown in Form 16 (Form 130)", "Blank if you have no Form 16", "0")
+             + fld("f16", "Total deductions shown in Form 16", "Blank if you have no Form 16 (called Form 130 from tax year 2026-27)", "0")
              + chk("proof", "I hold proof for every claim above what Form 16 shows", "Receipts, certificates, statements")
              + chk("lpan", "I have my landlord’s PAN")
              + chk("g_cash", "Some donation was paid in cash above ₹2,000")
@@ -44,7 +44,7 @@ def tools(ui):
         + fs("Other facts",
              chk("fa", "I have foreign assets or foreign income")
              + chk("fa_sched", "I will fill Schedule FA in my return")
-             + chk("iea", "I have business income and filed the option form to use the old regime on time")
+             + chk("iea", "I have business income and chose the old regime in my return, filed on time")
              + chk("late", "I will file after the due date")
              + chk("prior", "I had a notice or demand in an earlier year that is not closed")
              + fld("emp", "Employers in the year", "Number", "1")

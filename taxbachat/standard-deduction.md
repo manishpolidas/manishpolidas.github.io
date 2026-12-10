@@ -14,7 +14,7 @@
 ## How to do it
 
 1. **Do nothing to get it**: Your employer takes it off your salary before working out TDS each month, in whichever regime you chose.
-2. **Check Form 130**: Form 16 is now Form 130. Its salary section should show ₹75,000 (new regime) or ₹50,000 (old regime) as the standard deduction.
+2. **Check your Form 16**: For 2025-26 the certificate is Form 16 (it is called Form 130 from tax year 2026-27). Its salary section should show ₹75,000 (new regime) or ₹50,000 (old regime) as the standard deduction.
 3. **Pensioners get it too**: A pension from a former employer is salary, so the bank or the pension office gives the same deduction.
 
 ## What you need

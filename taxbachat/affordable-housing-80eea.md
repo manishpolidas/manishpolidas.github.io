@@ -1,6 +1,6 @@
-# Extra ₹1.5 lakh on an affordable-housing loan from 2019-22
+# Affordable-housing loan interest: only for loans sanctioned April 2019 to March 2022
 
-If your home loan was sanctioned between April 2019 and March 2022 for a first home with a stamp duty value up to ₹45 lakh, another ₹1.5 lakh of interest comes off in the old regime, on top of the ₹2 lakh.
+Only for loans sanctioned between April 2019 and March 2022; new loans cannot claim. If your home loan was sanctioned in that window for a first home with a stamp duty value up to ₹45 lakh, another ₹1.5 lakh of interest comes off in the old regime, on top of the ₹2 lakh.
 
 - Worth: Up to ₹46,800 a year on ₹1.5 lakh of interest, at the 30% slab plus 4% cess. The sum: ₹1,50,000 × 31.2%, the 30% slab plus 4% cess = ₹46,800. In the 20% slab it would be ₹31,200, and in the 5% slab ₹7,800, or nothing if the rebate already clears your tax.
 - Deadline: None of its own. You claim it in your return for 2026-27, due 31 July 2027 for most salaried people.
@@ -25,7 +25,7 @@ If your home loan was sanctioned between April 2019 and March 2022 for a first h
 
 ## Watch out for
 
-- New loans don’t qualify: the window closed on 31 March 2022.
+- New loans don’t qualify: the window closed on 31 March 2022. See "Extra home loan interest under 80EEA, for new loans" for what a new loan gets.
 - You can’t claim 80EE for the same home.
 - Old regime only.
 

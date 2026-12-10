@@ -83,7 +83,7 @@ def _try(ui):
 {fld("cg-pot", "Chit value", "The amount the winner is paid before discount", "1,00,000", val="1,00,000")}
 {fld("cg-n", "Members and months", "One instalment a month, one member wins each month", "20", val="20")}
 {fld("cg-disc", "Average monthly discount", "What the winner gives up each month", "20,000", val="20,000")}
-{fld("cg-comm", "Foreman’s commission, per cent", "The legal cap is 7% of the chit value", "5", dec=True, val="5")}
+{fld("cg-comm", "Foreman’s commission, per cent", "The cap is 7% of the chit value as last notified; check with the Registrar", "5", dec=True, val="5")}
 {fld("cg-inc", "Your other taxable income a year", "Slab income, new regime, tax year 2026-27", "15,00,000", val="15,00,000")}
 <div class="cg-out" id="cg-out" aria-live="polite">Enter the chit to see the last taker’s gain and the tax on it.</div></div>"""
 
@@ -133,7 +133,7 @@ The 2017 text we could read shows a lower rate, which later notifications may ha
 <p>As an individual you pay the GST only as part of what the foreman charges. You file nothing for it.</p>"""),
         ("cash", "Cash limits and your AIS", """
 <ul>
-<li><b>₹2 lakh cash rule.</b> Section 269ST of the 1961 Act bars receiving ₹2 lakh or more in cash from one person in one day, and the penalty is equal to the amount received. The 2025 Act’s section is given as 186 in mapping tables; we have not checked it against the Act’s text. A foreman paying you the prize, or a large instalment paid in cash, can bring this in. Use a bank transfer or cheque.</li>
+<li><b>₹2 lakh cash rule.</b> Section 269ST of the 1961 Act bars receiving ₹2 lakh or more in cash from one person in one day, and the penalty is equal to the amount received. The 2025 Act’s section 186 says the same. A foreman paying you the prize, or a large instalment paid in cash, can bring this in. Use a bank transfer or cheque.</li>
 <li><b>AIS.</b> We found no chit-specific item in the Annual Information Statement. Bank transfers and some cash deposits can show there. Do not assume a chit is invisible: check your AIS on the <a href="https://www.incometax.gov.in/" rel="noopener">e-filing portal</a>.</li>
 <li><b>TDS.</b> The Delhi High Court in Sahib Chits held the dividend is not interest for section 194A, so no tax is normally deducted from it.</li>
 </ul>"""),
@@ -165,8 +165,8 @@ The 2017 text we could read shows a lower rate, which later notifications may ha
 CHECKS = [
     ("reg", "The chit is registered with the state Registrar of Chits", "Ask for the registration number and look it up with the state’s Registrar of Chits (in the state government’s registration or co-operation department). Do not take the foreman’s word for it."),
     ("regno", "The registration number is on the chit agreement", "The agreement should carry the foreman’s and the chit’s registration details, the chit value, term and instalment."),
-    ("comm", "The foreman’s commission is within the legal cap", "The Chit Funds (Amendment) Act, 2019 raised the cap from 5% to 7% of the chit value (section 21(1)(b)). Anything above that is a warning."),
-    ("limit", "The chit value is within the legal limits", "The 2019 Act raised the section 13 limits: ₹1 lakh to ₹3 lakh and ₹6 lakh to ₹18 lakh. Which limit applies to your foreman depends on the Act and your state’s rules. Ask the Registrar."),
+    ("comm", "The foreman’s commission is within the legal cap", "The Chit Funds (Amendment) Act, 2019 raised the cap from 5% to 7% of the chit value (section 21(1)(b)), as last notified; check the current cap with the Registrar of Chits. Anything above it is a warning."),
+    ("limit", "The chit value is within the legal limits", "The 2019 Act raised the section 13 limits: ₹1 lakh to ₹3 lakh and ₹6 lakh to ₹18 lakh, as last notified; check the current figures with the Registrar. Which limit applies to your foreman depends on the Act and your state’s rules. Ask the Registrar."),
     ("sec", "The foreman has lodged the security required", "Ask the Registrar whether the foreman’s security or deposit has been furnished for this chit."),
     ("min", "Auction minutes are written, signed and shared", "Each auction is minuted. Since the 2019 Act, a subscriber may attend by recorded video call, and the foreman must get the minutes signed within two days."),
     ("rec", "You get a receipt for every instalment, in your name", "Prefer bank transfers to a chit account. Keep every receipt and the passbook."),
@@ -194,7 +194,7 @@ def check_page(ui):
         "<b>The police</b> for a prize chit or money circulation scheme, which is banned under the 1978 Act.",
     ])
     law = ui.bullets([
-        "The Chit Funds (Amendment) Act, 2019 (Act 41 of 2019, assent 5 December 2019) raised the foreman’s commission cap from five to seven per cent (section 21(1)(b)) and the section 13 limits to ₹3 lakh and ₹18 lakh. It comes into force on a date the Central Government notifies; we could not confirm that date, so ask the Registrar what applies in your state.",
+        "The Chit Funds (Amendment) Act, 2019 (Act 41 of 2019, assent 5 December 2019) raised the foreman’s commission cap from five to seven per cent (section 21(1)(b)) and the section 13 limits to ₹3 lakh and ₹18 lakh, as last notified; check the current figures with the Registrar. It comes into force on a date the Central Government notifies; we could not confirm that date, so ask the Registrar what applies in your state.",
         "The Banning of Unregulated Deposit Schemes Act, 2019 and the Prize Chits and Money Circulation Schemes (Banning) Act, 1978 are on India Code.",
     ])
     body = f"""<article class="bp guide">{ui.crumb((None, "Chit fund safety checklist"))}

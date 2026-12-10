@@ -514,8 +514,8 @@ DIARY = [
      "Employers and anyone who deducted TDS file the return for the quarter.", None, TDSFAQ),
 
     # ---- June 2026 ----
-    ("2026-06-15", "usual", ["sal", "senior"], "Employers issue Form 130 (the old Form 16)",
-     "Your employer gives you Form 130 for 2025-26 by mid-June. Compare it with your payslips, Form 26AS and the AIS before you file.",
+    ("2026-06-15", "usual", ["sal", "senior"], "Employers issue Form 16 for 2025-26",
+     "Your employer gives you Form 16 for 2025-26 by mid-June (the certificate is called Form 130 from tax year 2026-27). Compare it with your payslips, Form 26AS and the AIS before you file.",
      b("check-ais-and-form-26as", "Check your AIS and Form 26AS"), F130),
     ("2026-06-15", "due", ["inv", "biz", "nri", "sal"], "First advance tax instalment, 15%",
      "Pay 15% of your tax for 2026-27 if it will be ₹10,000 or more after TDS. A salaried person with no other income usually owes nothing here. Resident seniors with no business income need not pay advance tax.",

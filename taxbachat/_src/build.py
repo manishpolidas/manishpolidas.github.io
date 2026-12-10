@@ -278,7 +278,7 @@ def law_sentence(b):
     if b["ended"]:
         return out
     return out + (" The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections;"
-                  " its new number is still being checked here.")
+                  " its new number is not in this site's finder yet, so check the Act's mapping table.")
 
 
 STATED_RATE = re.compile(r"\bat [\d.]+%")  # a basis like "on ₹1.25 lakh of gains at 12.5% plus cess" names its rate
@@ -295,11 +295,16 @@ def rate_words(r, basis=""):
     return f"at {r * 100:g}%"
 
 
+def per(b):
+    """One-off breaks (a sale, a job change, retirement) save once per event, not every year."""
+    return "each time" if b.get("dl") == "event" else "a year"
+
+
 def worth_line(b):
     if not b["upto"]:
         return ""
     rw = rate_words(b["rate"], b["basis"])
-    return f"Up to {inr(b['upto'])} a year {b['basis']}" + (f", {rw}" if rw else "") + "."
+    return f"Up to {inr(b['upto'])} {per(b)} {b['basis']}" + (f", {rw}" if rw else "") + "."
 
 
 def worth_math(b):
@@ -308,6 +313,9 @@ def worth_math(b):
     if not u or not r:
         return ""
     amt = round(u / r)
+    m = re.search(r"₹([\d,]+)", b["basis"] or "")
+    if m and abs(int(m.group(1).replace(",", "")) * r - u) <= 1:
+        amt = int(m.group(1).replace(",", ""))  # the sum uses the basis figure the page states (e.g. 14,999)
     if abs(amt * r - u) > 1:
         return ""
     if abs(r - 0.312) < 1e-9:
@@ -367,7 +375,7 @@ def answer(b):
     else:
         when = "the deadline is " + D["long"]
     if b["upto"]:
-        worth = f"worth up to {inr(b['upto'])} a year"
+        worth = f"worth up to {inr(b['upto'])} {per(b)}"
     elif b["kind"] == "Tax-free later":
         worth = "it saves tax later rather than this year"
     else:
@@ -710,7 +718,7 @@ def do_prompt(b):
 
 
 def md_line(b):
-    worth = f" Up to {inr(b['upto'])} a year {b['basis']}." if b["upto"] else ""
+    worth = f" Up to {inr(b['upto'])} {per(b)} {b['basis']}." if b["upto"] else ""
     dl = (" Timing: at a sale, a job change or retirement." if b["dl"] == "event"
           else f" Deadline: {C.DEADLINES[b['dl']]['label']}." if b["dl"] else "")
     ended = " (Ended.)" if b["ended"] else ""

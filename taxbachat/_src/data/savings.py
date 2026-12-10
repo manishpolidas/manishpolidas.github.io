@@ -36,7 +36,7 @@ B = [
         short="PPF",
         line="PPF takes ₹500 to ₹1.5 lakh a year for 15 years. Deposits count for 80C in the old regime, and the interest and the maturity amount are tax-free in both regimes.",
         topic="save", kind="Tax-free later", by="Y", regime="both",
-        upto=46800, basis="on ₹1,50,000 under 80C, in the old regime", rate=0.312,
+        upto=46800, basis="on ₹1,50,000 under 80C (a shared limit), in the old regime", rate=0.312,
         dl="mar31", who=["salaried", "biz", "inv", "parent"],
         old="80C, 10(11)", new="123", src="nsi",
         steps=[
@@ -64,7 +64,7 @@ B = [
         short="ELSS",
         line="Equity-linked savings schemes are mutual funds with a three-year lock-in. Up to ₹1.5 lakh a year counts for 80C in the old regime; gains above ₹1.25 lakh a year are taxed at 12.5% when you sell.",
         topic="save", kind="Deduction", by="Y", regime="old",
-        upto=46800, basis="on ₹1,50,000, under 80C", rate=0.312,
+        upto=46800, basis="on ₹1,50,000, under 80C (a shared limit)", rate=0.312,
         dl="mar31", who=["salaried", "inv", "biz"],
         old="80C", new="123", src="sebi",
         steps=[
@@ -90,7 +90,7 @@ B = [
         short="Sukanya Samriddhi",
         line="For a daughter under 10, Sukanya Samriddhi takes ₹250 to ₹1.5 lakh a year for 15 years. Deposits count for 80C in the old regime, and the interest and the maturity amount are tax-free in both.",
         topic="family", kind="Tax-free later", by="Y", regime="both",
-        upto=46800, basis="on ₹1,50,000 under 80C, in the old regime", rate=0.312,
+        upto=46800, basis="on ₹1,50,000 under 80C (a shared limit), in the old regime", rate=0.312,
         dl="mar31", who=["parent"],
         old="80C, 10(11A)", new="123", src="nsi",
         steps=[
@@ -117,7 +117,7 @@ B = [
         short="NSC",
         line="NSC is a five-year post office certificate. What you put in counts for 80C in the old regime, and so does each year's interest, which is reinvested, but the interest is taxable.",
         topic="save", kind="Deduction", by="Y", regime="old",
-        upto=46800, basis="on ₹1,50,000, under 80C", rate=0.312,
+        upto=46800, basis="on ₹1,50,000, under 80C (a shared limit)", rate=0.312,
         dl="mar31", who=["salaried", "inv", "senior"],
         old="80C", new="123", src="nsi",
         steps=[
@@ -143,7 +143,7 @@ B = [
         short="Tax-saver FD",
         line="A five-year tax-saver deposit at a bank, or a five-year post office time deposit, counts for 80C up to ₹1.5 lakh in the old regime. The money is locked in and the interest is taxed every year.",
         topic="save", kind="Deduction", by="Y", regime="old",
-        upto=46800, basis="on ₹1,50,000, under 80C", rate=0.312,
+        upto=46800, basis="on ₹1,50,000, under 80C (a shared limit)", rate=0.312,
         dl="mar31", who=["salaried", "senior", "inv"],
         old="80C", new="123", src="rbi",
         steps=[
@@ -168,7 +168,7 @@ B = [
         short="Life insurance",
         line="Premiums for life cover on you, your spouse or your children count for 80C in the old regime, up to 10% of the sum assured. A payout on death is tax-free in both regimes.",
         topic="save", kind="Deduction", by="Y", regime="old",
-        upto=46800, basis="on ₹1,50,000, under 80C", rate=0.312,
+        upto=46800, basis="on ₹1,50,000, under 80C (a shared limit)", rate=0.312,
         dl="mar31", who=["salaried", "parent", "biz"],
         old="80C, 10(10D)", new="123", src="irdai",
         steps=[
@@ -193,7 +193,7 @@ B = [
         short="Tuition fees",
         line="Tuition fees you pay to a school, college or university in India count for 80C in the old regime. Each parent can claim for up to two children, for the fees they actually pay.",
         topic="family", kind="Deduction", by="Y", regime="old",
-        upto=46800, basis="on ₹1,50,000, under 80C", rate=0.312,
+        upto=46800, basis="on ₹1,50,000, under 80C (a shared limit)", rate=0.312,
         dl="mar31", who=["parent"],
         old="80C", new="123", src="efile",
         steps=[
@@ -219,7 +219,7 @@ B = [
         short="Home-loan principal",
         line="The principal part of your home-loan EMIs, plus stamp duty and registration fees in the year you buy, count for 80C up to ₹1.5 lakh in the old regime.",
         topic="home", kind="Deduction", by="Y", regime="old",
-        upto=46800, basis="on ₹1,50,000, under 80C", rate=0.312,
+        upto=46800, basis="on ₹1,50,000, under 80C (a shared limit)", rate=0.312,
         dl="mar31", who=["home", "salaried"],
         old="80C", new="123", src="efile",
         steps=[
@@ -245,7 +245,7 @@ B = [
         short="SCSS",
         line="If you are 60 or over, SCSS takes up to ₹30 lakh for five years and pays interest every quarter. Deposits count for 80C in the old regime; the interest is taxable.",
         topic="senior", kind="Deduction", by="Y", regime="old",
-        upto=46800, basis="on ₹1,50,000, under 80C", rate=0.312,
+        upto=46800, basis="on ₹1,50,000, under 80C (a shared limit)", rate=0.312,
         dl="mar31", who=["senior"],
         old="80C", new="123", src="nsi",
         steps=[
@@ -272,7 +272,7 @@ B = [
         short="EPF and VPF",
         line="Your 12% EPF contribution and any voluntary extra (VPF) count for 80C in the old regime, and the interest is tax-free in both regimes on contributions up to ₹2.5 lakh a year.",
         topic="retire", kind="Tax-free later", by="E", regime="both",
-        upto=46800, basis="on ₹1,50,000 under 80C, in the old regime", rate=0.312,
+        upto=46800, basis="on ₹1,50,000 under 80C (a shared limit), in the old regime", rate=0.312,
         dl="mar31", who=["salaried", "govt"],
         old="80C, 10(12)", new="123", src="epfo",
         steps=[
@@ -297,7 +297,7 @@ B = [
         short="NPS 80CCD(1B)",
         line="Up to ₹50,000 a year that you put into your own NPS Tier I account comes off your income in the old regime, on top of the ₹1.5 lakh 80C limit.",
         topic="retire", kind="Deduction", by="Y", regime="old",
-        upto=15600, basis="on ₹50,000, over and above 80C", rate=0.312,
+        upto=15600, basis="on ₹50,000, over and above 80C (its own limit, not shared with 80C)", rate=0.312,
         dl="mar31", who=["salaried", "govt", "biz"],
         old="80CCD(1B)", new="124", src="pfrda",
         steps=[

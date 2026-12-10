@@ -1,8 +1,8 @@
 # Your employer’s NPS contribution
 
-What your employer puts into your NPS comes off your income up to 14% of basic pay and DA in the new regime and 10% in the old (14% for government staff), on top of the ₹1.5 lakh 80C limit.
+What your employer puts into your NPS comes off your income up to 14% of basic pay and DA in the new regime and 10% in the old (14% for government staff), on top of the ₹1.5 lakh 80C limit. The ₹7.5 lakh yearly ceiling on employer money is shared with employer PF and superannuation, not extra.
 
-- Worth: Up to ₹2,34,000 a year on ₹7,50,000, the yearly cap on employer retirement money, at the 30% slab plus 4% cess. The sum: ₹7,50,000 × 31.2%, the 30% slab plus 4% cess = ₹2,34,000. In the 20% slab it would be ₹1,56,000, and in the 5% slab ₹39,000, or nothing if the rebate already clears your tax.
+- Worth: Up to ₹2,34,000 a year on ₹7,50,000, the ceiling shared by employer PF, NPS and superannuation together (employer NPS is also capped at 14% or 10% of basic pay and DA). The sum: ₹7,50,000 × 31.2%, the 30% slab plus 4% cess = ₹2,34,000. In the 20% slab it would be ₹1,56,000, and in the 5% slab ₹39,000, or nothing if the rebate already clears your tax.
 - Deadline: 31 March 2027, the last day of tax year 2026-27. What you pay or invest after it counts for next year.
 - Regime: Works in both regimes.
 - Kind: Deduction. Done by: Your employer.
@@ -16,7 +16,7 @@ What your employer puts into your NPS comes off your income up to 14% of basic p
 1. **Ask HR about corporate NPS**: Many employers let you move part of your CTC into an employer NPS contribution, swapping taxable pay for a deductible contribution.
 2. **Size it to 14% of basic pay and DA**: That is the most that is deductible in the new regime. In the old regime it is 10% for private-sector employers.
 3. **Mind the ₹7.5 lakh ceiling**: Employer money into EPF, NPS and superannuation together above ₹7.5 lakh a year is taxed as a perk, with the returns on the excess.
-4. **Check Form 130**: Form 16 is now Form 130. The contribution shows in your salary and again as a deduction, so the two cancel out.
+4. **Check your Form 16**: For 2025-26 the certificate is Form 16 (it is called Form 130 from tax year 2026-27). The contribution shows in your salary and again as a deduction, so the two cancel out.
 
 ## What you need
 

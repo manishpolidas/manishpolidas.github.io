@@ -7,7 +7,7 @@ A chit fund is not tax-free by default. Add up what you paid in and what you rec
 - Regime: Works in both regimes.
 - Kind: Structure. Done by: You.
 - For: Salaried people and investors.
-- Law: Under the Income-tax Act, 1961 it was section 56. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is still being checked here.
+- Law: Under the Income-tax Act, 1961 it was section 56. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is not in this site's finder yet, so check the Act's mapping table.
 - Check it at: Income Tax Department, https://incometaxindia.gov.in/
 - Sources: CIT v. Sahib Chits (Delhi) (P.) Ltd., Delhi High Court: dividend to members is not interest (summary on TaxGuru), https://taxguru.in/income-tax/amount-disbursed-by-chit-fund-company-to-its-members-from-their-contribution-cannot-be-treated-as-interest.html; Chit Funds (Amendment) Act, 2019 (text on TaxGuru), https://taxguru.in/finance/chit-funds-amendment-act-2019.html (checked 2026-12-10)
 

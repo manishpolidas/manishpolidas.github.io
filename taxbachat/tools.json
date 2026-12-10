@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 125,
+ "count": 126,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -1031,6 +1031,45 @@
     "c80": "100000"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "salary-slip-decoder",
+   "name": "Salary slip and offer letter decoder",
+   "group": "salary",
+   "blurb": "Paste a payslip or offer letter, or pick a PDF or photo: your browser reads it, and you see your take-home in both regimes and the breaks you miss.",
+   "url": "https://manishpolidas.github.io/taxbachat/salary-slip-decoder/",
+   "keywords": [
+    "payslip",
+    "salary slip",
+    "offer letter",
+    "ocr",
+    "read pdf",
+    "ctc breakup",
+    "take home",
+    "in hand",
+    "scan",
+    "photo",
+    "decode",
+    "salary structure",
+    "lpa"
+   ],
+   "example": {
+    "basis": "month",
+    "basic": "50000",
+    "hra": "20000",
+    "special": "25000",
+    "lta": "5000",
+    "gross": "100000",
+    "epfee": "3000",
+    "epfer": "3000",
+    "pt": "200",
+    "tds": "6500",
+    "net": "90300",
+    "city": "metro",
+    "rent": "240000",
+    "age": "30"
+   },
+   "empty": "Paste a payslip or offer letter, choose a file, or type the figures."
   },
   {
    "slug": "income-heads-finder",

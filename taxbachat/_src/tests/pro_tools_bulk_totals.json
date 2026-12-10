@@ -1,0 +1,77 @@
+{
+ "page": "bulk-tax-calculator/",
+ "fn": "bulk-tax-calculator",
+ "cases": [
+  {
+   "name": "totals for A, B, C: count 3; new 97,500+1,30,000+1,92,400 = 4,19,900; old 2,57,400+1,87,200+1,24,800 = 5,69,400; best 97,500+1,30,000+1,24,800 = 3,52,300; saving 1,59,900+57,200+67,600 = 2,84,700; monthly TDS 8,125+10,833+10,400 = 29,358; 1 old, 2 new",
+   "in": {
+    "csv": "name,gross salary,basic,HRA received,rent,80C,80D,NPS employee,employer NPS,home loan interest,age,metro yes/no\nA,1500000,600000,300000,0,0,0,0,0,0,34,no\nB,1800000,720000,360000,300000,150000,25000,50000,100000,0,34,yes\nC,2000000,1000000,500000,600000,150000,25000,50000,0,200000,40,yes"
+   },
+   "expect": {
+    "n.count": 3,
+    "n.newTax": 419900,
+    "n.oldTax": 569400,
+    "n.best": 352300,
+    "n.saving": 284700,
+    "n.tds": 29358,
+    "n.oldWins": 1,
+    "n.newWins": 2,
+    "n.bestVsNew": 67600,
+    "n.errors": 0,
+    "verdict": "~₹3,52,300"
+   }
+  },
+  {
+   "name": "sort by tax, highest first: B (1,30,000), C (1,24,800), A (97,500)",
+   "eval": "var A=TB.pt.analyse('name,gross salary,basic,HRA received,rent,80C,80D,NPS employee,employer NPS,home loan interest,age,metro yes/no\\nA,1500000,600000,300000,0,0,0,0,0,0,34,no\\nB,1800000,720000,360000,300000,150000,25000,50000,100000,0,34,yes\\nC,2000000,1000000,500000,600000,150000,25000,50000,0,200000,40,yes','tax');A.records.map(function(r){return r.name}).join()==='B,C,A'?true:A.records.map(function(r){return r.name}).join()"
+  },
+  {
+   "name": "sort by saving, highest first: A (1,59,900), C (67,600), B (57,200)",
+   "eval": "var A=TB.pt.analyse('name,gross salary,basic,HRA received,rent,80C,80D,NPS employee,employer NPS,home loan interest,age,metro yes/no\\nA,1500000,600000,300000,0,0,0,0,0,0,34,no\\nB,1800000,720000,360000,300000,150000,25000,50000,100000,0,34,yes\\nC,2000000,1000000,500000,600000,150000,25000,50000,0,200000,40,yes','saving');A.records.map(function(r){return r.name}).join()==='A,C,B'?true:'x'"
+  },
+  {
+   "name": "sort by name and by gross salary, highest first (C 20L, B 18L, A 15L)",
+   "eval": "var a=TB.pt.analyse('name,gross salary,basic,HRA received,rent,80C,80D,NPS employee,employer NPS,home loan interest,age,metro yes/no\\nA,1500000,600000,300000,0,0,0,0,0,0,34,no\\nB,1800000,720000,360000,300000,150000,25000,50000,100000,0,34,yes\\nC,2000000,1000000,500000,600000,150000,25000,50000,0,200000,40,yes','name').records.map(function(r){return r.name}).join(),b=TB.pt.analyse('name,gross salary,basic,HRA received,rent,80C,80D,NPS employee,employer NPS,home loan interest,age,metro yes/no\\nA,1500000,600000,300000,0,0,0,0,0,0,34,no\\nB,1800000,720000,360000,300000,150000,25000,50000,100000,0,34,yes\\nC,2000000,1000000,500000,600000,150000,25000,50000,0,200000,40,yes','gross').records.map(function(r){return r.name}).join();(a==='A,B,C'&&b==='C,B,A')?true:a+' '+b"
+  },
+  {
+   "name": "sort by monthly TDS, highest first: B 10,833, C 10,400, A 8,125",
+   "eval": "TB.pt.analyse('name,gross salary,basic,HRA received,rent,80C,80D,NPS employee,employer NPS,home loan interest,age,metro yes/no\\nA,1500000,600000,300000,0,0,0,0,0,0,34,no\\nB,1800000,720000,360000,300000,150000,25000,50000,100000,0,34,yes\\nC,2000000,1000000,500000,600000,150000,25000,50000,0,200000,40,yes','tds').records.map(function(r){return r.name}).join()==='B,C,A'?true:'x'"
+  },
+  {
+   "name": "rows with problems are listed with their file row number (header is row 1) and left out of the totals",
+   "eval": "var t=\"name,gross salary,basic,HRA received,rent,80C,80D,NPS employee,employer NPS,home loan interest,age,metro yes/no\\nok,1500000,600000,300000,0,0,0,0,0,0,34,no\\nnogross,,600000,0,0,0,0,0,0,0,34,no\\nwords,abc,0,0,0,0,0,0,0,0,34,no\\nbasic,1000000,2000000,0,0,0,0,0,0,0,34,no\\nyoung,1000000,0,0,0,0,0,0,0,0,5,no\\nmetro,1000000,0,0,0,0,0,0,0,0,34,maybe\\nneg,1000000,0,0,0,-5,0,0,0,0,34,no\";var A=TB.pt.analyse(t,'file');var e=A.errors.map(function(x){return x.row+':'+x.problems.join('|')});var want=['3:Gross salary is missing','4:Gross salary is not a number: “abc”','5:Basic is more than gross salary','6:Age should be between 18 and 100','7:Metro should be yes or no, not “maybe”','8:80C is negative'];(A.records.length===1&&A.records[0].name==='ok'&&JSON.stringify(e)===JSON.stringify(want))?true:A.records.length+' '+e.join(' // ')"
+  },
+  {
+   "name": "unquoted Indian numbers split into extra columns: the row is flagged, with advice to quote them",
+   "eval": "var A=TB.pt.analyse(\"name,gross salary,basic,HRA received,rent,80C,80D,NPS employee,employer NPS,home loan interest,age,metro yes/no\\nX,12,50,000,500000,0,0,0,0,0,0,0,30,no\",'file');(A.errors.length===1&&A.errors[0].row===2&&/in quotes/.test(A.errors[0].problems[0]))?true:JSON.stringify(A.errors)"
+  },
+  {
+   "name": "blank lines are skipped and do not stop the rest",
+   "eval": "var A=TB.pt.analyse('name,gross salary,basic,HRA received,rent,80C,80D,NPS employee,employer NPS,home loan interest,age,metro yes/no\\nA,1500000,600000,300000,0,0,0,0,0,0,34,no\\n\\nB,1800000,720000,360000,300000,150000,25000,50000,100000,0,34,yes\\n\\n','file');A.records.length===2&&A.errors.length===0&&A.records[1].row===4?true:A.records.length+' '+JSON.stringify(A.errors)"
+  },
+  {
+   "name": "cap: 2,005 rows calculates 2,000 and reports 5 left out; the page says so",
+   "eval": "var rows=['name,gross salary'];for(var i=1;i<=2005;i++)rows.push('r'+i+',1000000');var A=TB.pt.analyse(rows.join('\\n'),'file');var r=TB.calc['bulk-tax-calculator']({csv:rows.join('\\n'),sort:'file',_given:{}});(A.records.length===2000&&A.capped===5&&A.total===2000&&/Only the first 2,000 rows/.test(r.notes.join(' ')))?true:A.records.length+' '+A.capped+' '+JSON.stringify(r.notes)"
+  },
+  {
+   "name": "empty input shows nothing; only a header says there are no rows",
+   "eval": "var a=TB.calc['bulk-tax-calculator']({csv:'',sort:'file',_given:{}}),b=TB.calc['bulk-tax-calculator']({csv:'name,gross salary',sort:'file',_given:{}});(a.empty===true&&b.empty===true)?true:JSON.stringify([a,b])"
+  },
+  {
+   "name": "CSV rows for download: a header, one row per employee, a Total row, and the rows left out; Excel builds from them (a zip starting PK)",
+   "eval": "var r=TB.calc['bulk-tax-calculator']({csv:\"name,gross salary,basic,HRA received,rent,80C,80D,NPS employee,employer NPS,home loan interest,age,metro yes/no\\nA,1500000,600000,300000,0,0,0,0,0,0,34,no\\nB,1800000,720000,360000,300000,150000,25000,50000,100000,0,34,yes\\nC,2000000,1000000,500000,600000,150000,25000,50000,0,200000,40,yes\\nbad,,0,0,0,0,0,0,0,0,30,no\",sort:'file',_given:{}});var c=r.csv;var last=c[4];var b=TB.xlsx.build([{name:'Results',rows:c}]);(c[0][1]==='Name'&&c[1][1]==='A'&&c[1][15]===97500&&c[1][16]===257400&&c[1][17]==='New'&&last[1]==='Total'&&last[15]===419900&&b[0]===0x50&&b[1]===0x4B&&b.length>500&&c[c.length-1][3]==='Gross salary is missing')?true:JSON.stringify(c.slice(0,2))+' '+(last&&last.join())+' '+b.length"
+  },
+  {
+   "name": "the table shows names safely escaped (no HTML from the file reaches the page)",
+   "eval": "var r=TB.calc['bulk-tax-calculator']({csv:\"name,gross salary\\n<img src=x onerror=alert(1)>,1500000\",sort:'file',_given:{}});var h=JSON.stringify(r.table.rows);(h.indexOf('<img')<0&&h.indexOf('&lt;img')>0)?true:h"
+  },
+  {
+   "name": "the page works from a file picked on disk: the form has a file input, a sample button and a download link, and the textarea is not saved or shared",
+   "eval": "var ta=document.getElementById('csv');(document.querySelector('input.pt-file')&&document.querySelector('.pt-sample')&&document.querySelector('a[href$=\"employees-sample.csv\"][download]')&&ta.hasAttribute('data-nosave')&&ta.hasAttribute('data-noshare'))?true:'missing'"
+  },
+  {
+   "name": "the sample button fills the box and the result appears with 7 employees",
+   "eval": "(function(){document.querySelector('.pt-sample').click();var done=document.getElementById('tv').textContent;return /7 employees/.test(done)?true:done})()"
+  }
+ ]
+}

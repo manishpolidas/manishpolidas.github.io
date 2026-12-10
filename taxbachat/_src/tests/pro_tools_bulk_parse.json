@@ -1,0 +1,62 @@
+{
+ "page": "bulk-tax-calculator/",
+ "fn": "bulk-tax-calculator",
+ "cases": [
+  {
+   "name": "quotes: commas inside quotes and doubled quotes",
+   "eval": "var g=JSON.stringify(TB.pt.parseTable(\"a,\\\"b, c\\\",\\\"say \\\"\\\"hi\\\"\\\"\\\"\\nx,y,z\").rows),w=\"[[\\\"a\\\",\\\"b, c\\\",\\\"say \\\\\\\"hi\\\\\\\"\\\"],[\\\"x\\\",\\\"y\\\",\\\"z\\\"]]\";g===w?true:'got '+g"
+  },
+  {
+   "name": "CRLF line ends and a byte order mark are handled",
+   "eval": "var g=JSON.stringify(TB.pt.parseTable(\"\\ufeffx,y\\r\\n1,2\\r\\n\").rows),w=\"[[\\\"x\\\",\\\"y\\\"],[\\\"1\\\",\\\"2\\\"]]\";g===w?true:'got '+g"
+  },
+  {
+   "name": "tabs, as pasted from Excel, are detected",
+   "eval": "var g=JSON.stringify(TB.pt.parseTable(\"name\\tgross\\nA\\t1,50,000\").rows),w=\"[[\\\"name\\\",\\\"gross\\\"],[\\\"A\\\",\\\"1,50,000\\\"]]\";g===w?true:'got '+g"
+  },
+  {
+   "name": "semicolons are detected when there are no commas",
+   "eval": "var g=JSON.stringify(TB.pt.parseTable(\"a;b\\n1;2\").rows),w=\"[[\\\"a\\\",\\\"b\\\"],[\\\"1\\\",\\\"2\\\"]]\";g===w?true:'got '+g"
+  },
+  {
+   "name": "blank cells stay blank and keep their place",
+   "eval": "var g=JSON.stringify(TB.pt.parseTable(\"a,,c\\n,,\").rows),w=\"[[\\\"a\\\",\\\"\\\",\\\"c\\\"],[\\\"\\\",\\\"\\\",\\\"\\\"]]\";g===w?true:'got '+g"
+  },
+  {
+   "name": "a quoted cell can hold a line break",
+   "eval": "var g=JSON.stringify(TB.pt.parseTable(\"a,\\\"line1\\nline2\\\",c\").rows),w=\"[[\\\"a\\\",\\\"line1\\\\nline2\\\",\\\"c\\\"]]\";g===w?true:'got '+g"
+  },
+  {
+   "name": "numbers: 12,50,000 = 1250000; Rs. 1,00,000 = 100000; ₹15 lakh = 1500000; 1.2 cr = 12000000; 75k = 75000; 12.5L = 1250000; blank = 0; -5 = -5",
+   "eval": "var f=function(s){var p=TB.pt.num(s);return p.ok?p.v:'bad'};var w=[1250000,100000,1500000,12000000,75000,1250000,0,-5],g=['12,50,000','Rs. 1,00,000','₹15 lakh','1.2 cr','75k','12.5L','','-5'].map(f);JSON.stringify(g)===JSON.stringify(w)?true:g.join()"
+  },
+  {
+   "name": "numbers: words and mixed text are not numbers",
+   "eval": "['abc','12abc','1,2,x','--5','₹'].every(function(s){return !TB.pt.num(s).ok})?true:'accepted junk'"
+  },
+  {
+   "name": "header names are recognised in other spellings (employee, basic pay, NPS (employer), Metro (yes/no))",
+   "eval": "var A=TB.pt.analyse('Employee,Gross,Basic Pay,HRA,Rent Paid,80C,80D,NPS (employee),NPS (employer),Home loan interest,Age,Metro (yes/no)\\nZ,1500000,600000,300000,0,0,0,0,0,0,34,no','file');(A.records.length===1&&A.errors.length===0&&A.records[0].newTax===97500)?true:JSON.stringify(A.map)+JSON.stringify(A.errors)"
+  },
+  {
+   "name": "no header row: columns are taken in the sample's order",
+   "eval": "var A=TB.pt.analyse('A,1500000,600000,300000,0,0,0,0,0,0,34,no','file');(A.records.length===1&&A.records[0].newTax===97500&&A.records[0].oldTax===257400)?true:JSON.stringify(A.fatal)+JSON.stringify(A.errors)"
+  },
+  {
+   "name": "unknown columns are ignored and listed",
+   "eval": "var A=TB.pt.analyse('name,gross salary,department\\nA,1500000,Sales','file');(A.records.length===1&&A.ignored.join()==='department')?true:JSON.stringify(A.ignored)"
+  },
+  {
+   "name": "a header with no gross salary column gives a clear message",
+   "eval": "var A=TB.pt.analyse('name,basic,rent\\nA,100,200','file');/gross salary/.test(A.fatal)?true:A.fatal"
+  },
+  {
+   "name": "the sample CSV file parses: 7 employees, no errors, a quoted comma name and a quoted-quote name",
+   "eval": "var x=new XMLHttpRequest();x.open('GET','../bulk-tax-calculator-sample/employees-sample.csv',false);x.send();var A=TB.pt.analyse(x.responseText,'file');var n=A.records.map(function(r){return r.name});(x.status===200&&A.records.length===7&&!A.errors.length&&n[1]==='Rao, Kiran'&&n[4]==='Pooja \"PJ\" Shah')?true:JSON.stringify(A.errors)+n.join('|')"
+  },
+  {
+   "name": "sample rows: Harish (age 65, 80C 3L capped): old 93,600, new 0; Latha (30L, employer NPS 1,68,000): new 30L-75k-1,68,000 = 27.57L: 3,00,000+3.57L*30%=1,07,100 = 4,07,100 + 16,284 = 4,23,384; old: HRA = least of 6L, 4.8L-1.2L=3.6L, 6L = 3.6L; employer NPS cap 1.2L; 30L-3.6L-50k-(1.5L+25k+50k+1.2L=3.45L) = 22.45L: 12,500+1L+12.45L*30%=3,73,500 = 4,86,000 + 19,440 = 5,05,440",
+   "eval": "var x=new XMLHttpRequest();x.open('GET','../bulk-tax-calculator-sample/employees-sample.csv',false);x.send();var A=TB.pt.analyse(x.responseText,'file'),h=A.records[5],l=A.records[6];(h.newTax===0&&h.oldTax===93600&&l.newTax===423384&&l.oldTax===505440)?true:[h.newTax,h.oldTax,l.newTax,l.oldTax].join()"
+  }
+ ]
+}

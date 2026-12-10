@@ -1,0 +1,70 @@
+{
+ "page": "embed/next-deadline/",
+ "fn": "",
+ "cases": [
+  {
+   "name": "salaried, n=1, on 10 Dec 2026: third advance tax instalment 15 Dec 2026 is 5 days away (15-10)",
+   "eval": "var d=JSON.parse(document.getElementById('tb-data').textContent);var r=TBEmbed.pick(d.items,'salaried',1,'2026-12-10').map(function(x){return x.id+':'+TBEmbed.days(x.iso,'2026-12-10')});var w=[\"adv3-2026:5\"];JSON.stringify(r)===JSON.stringify(w)?true:'got '+r.join()"
+  },
+  {
+   "name": "on the due date itself the countdown is 0 days",
+   "eval": "var d=JSON.parse(document.getElementById('tb-data').textContent);var r=TBEmbed.pick(d.items,'salaried',1,'2026-12-15').map(function(x){return x.id+':'+TBEmbed.days(x.iso,'2026-12-15')});var w=[\"adv3-2026:0\"];JSON.stringify(r)===JSON.stringify(w)?true:'got '+r.join()"
+  },
+  {
+   "name": "salaried, n=3, on 31 Dec 2026: late return and FAST-DS are 0 days, 15 Mar 2027 is 74 days (31 Jan + 28 Feb + 15 Mar)",
+   "eval": "var d=JSON.parse(document.getElementById('tb-data').textContent);var r=TBEmbed.pick(d.items,'salaried',3,'2026-12-31').map(function(x){return x.id+':'+TBEmbed.days(x.iso,'2026-12-31')});var w=[\"belated-ay2627:0\", \"fastds-2026:0\", \"adv4-2027:74\"];JSON.stringify(r)===JSON.stringify(w)?true:'got '+r.join()"
+  },
+  {
+   "name": "business, n=2, on 10 Dec 2026: GSTR-1 on 11 Dec (1 day) then advance tax 15 Dec (5 days)",
+   "eval": "var d=JSON.parse(document.getElementById('tb-data').textContent);var r=TBEmbed.pick(d.items,'business',2,'2026-12-10').map(function(x){return x.id+':'+TBEmbed.days(x.iso,'2026-12-10')});var w=[\"gstr1-2026-12:1\", \"adv3-2026:5\"];JSON.stringify(r)===JSON.stringify(w)?true:'got '+r.join()"
+  },
+  {
+   "name": "senior, n=1, on 10 Dec 2026: advance tax is not for seniors, so the late return on 31 Dec is next, 21 days (31-10)",
+   "eval": "var d=JSON.parse(document.getElementById('tb-data').textContent);var r=TBEmbed.pick(d.items,'senior',1,'2026-12-10').map(function(x){return x.id+':'+TBEmbed.days(x.iso,'2026-12-10')});var w=[\"belated-ay2627:21\"];JSON.stringify(r)===JSON.stringify(w)?true:'got '+r.join()"
+  },
+  {
+   "name": "everyone, n=1, on 10 Dec 2026: monthly GST dates are left out, so advance tax 15 Dec (5 days)",
+   "eval": "var d=JSON.parse(document.getElementById('tb-data').textContent);var r=TBEmbed.pick(d.items,'all',1,'2026-12-10').map(function(x){return x.id+':'+TBEmbed.days(x.iso,'2026-12-10')});var w=[\"adv3-2026:5\"];JSON.stringify(r)===JSON.stringify(w)?true:'got '+r.join()"
+  },
+  {
+   "name": "unknown audience falls back to salaried; n is clamped to 1..3",
+   "eval": "var d=JSON.parse(document.getElementById('tb-data').textContent);var a=TBEmbed.pick(d.items,'zzz',9,'2026-12-10').length,b=TBEmbed.pick(d.items,'salaried',0,'2026-12-10').length;(a===3&&b===1)?true:a+','+b"
+  },
+  {
+   "name": "days across a leap day: 28 Feb 2028 to 1 Mar 2028 is 2 days; across a year end 31 Dec 2026 to 1 Jan 2027 is 1",
+   "eval": "TBEmbed.days('2028-03-01','2028-02-28')===2&&TBEmbed.days('2027-01-01','2026-12-31')===1?true:'wrong'"
+  },
+  {
+   "name": "a deadline before today is never shown",
+   "eval": "var d=JSON.parse(document.getElementById('tb-data').textContent);var r=TBEmbed.pick(d.items,'all',3,'2026-12-16');r.every(function(x){return x.iso>='2026-12-16'})&&r[0].id==='belated-ay2627'?true:r.map(function(x){return x.id}).join()"
+  },
+  {
+   "name": "same dates as the calendar page: every dated, non-approximate calendar item is in the embed data with the same date",
+   "eval": "var d=JSON.parse(document.getElementById('tb-data').textContent);var x=new XMLHttpRequest();x.open('GET','../../calendar/',false);x.send();var m=/id=\"tb-data\">([^<]*)</.exec(x.responseText);var c=JSON.parse(m[1]).items,bad=[],by={};d.items.forEach(function(i){by[i.id]=i.iso});c.forEach(function(i){if(!i.approx&&by[i.id]!==i.iso)bad.push(i.id)});d.items.length>40&&c.length>20&&!bad.length?true:'missing '+bad.join()+' n='+d.items.length"
+  },
+  {
+   "name": "items are sorted, dates valid, ids unique",
+   "eval": "var d=JSON.parse(document.getElementById('tb-data').textContent);var s={},bad=[];d.items.forEach(function(x,i){if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(x.iso)||(i&&d.items[i-1].iso>x.iso))bad.push(x.id);if(s[x.id])bad.push('dup '+x.id);s[x.id]=1});bad.length?bad.join():true"
+  },
+  {
+   "name": "render() builds rows: salaried n=2 on 10 Dec 2026 shows '5 days left', a <time> and the TaxBachat link",
+   "eval": "var d=JSON.parse(document.getElementById('tb-data').textContent);var root=document.getElementById('ed');TBEmbed.render(d,'salaried',2,'2026-12-10',root);var li=root.querySelectorAll('.ed-i');var a=root.querySelector('a[href*=\"/calendar/\"]');(li.length===2&&/5 days left/.test(li[0].textContent)&&li[0].querySelector('time').getAttribute('datetime')==='2026-12-15'&&a&&a.textContent==='TaxBachat'&&a.rel==='noopener'&&a.target==='_blank')?true:'bad dom: '+root.textContent"
+  },
+  {
+   "name": "due today reads 'Due today', one day reads '1 day left'",
+   "eval": "var d=JSON.parse(document.getElementById('tb-data').textContent);var root=document.getElementById('ed');TBEmbed.render(d,'salaried',1,'2026-12-15',root);var t0=root.textContent;TBEmbed.render(d,'salaried',1,'2026-12-14',root);var t1=root.textContent;(/Due today/.test(t0)&&/1 day left/.test(t1)&&!/1 days/.test(t1))?true:t0+' | '+t1"
+  },
+  {
+   "name": "after the last date it says so and does not break",
+   "eval": "var d=JSON.parse(document.getElementById('tb-data').textContent);var root=document.getElementById('ed');TBEmbed.render(d,'all',1,'2030-01-01',root);/No dated deadline/.test(root.textContent)?true:root.textContent"
+  },
+  {
+   "name": "no cookies, no local storage use, nothing loaded from another site",
+   "eval": "var s=[].slice.call(document.scripts).every(function(x){return !x.src||x.src.indexOf(location.origin)===0});(document.cookie===''&&s&&!document.querySelector('iframe,img[src^=http],link[rel=stylesheet][href^=http]'))?true:'cookie or external'"
+  },
+  {
+   "name": "page chrome is hidden: no header bar or footer is visible, and it is marked noindex",
+   "eval": "var h=document.querySelector('body>div.w'),f=document.querySelector('body>footer');(getComputedStyle(h).display==='none'&&getComputedStyle(f).display==='none'&&document.querySelector('meta[name=robots][content=noindex]'))?true:'chrome visible'"
+  }
+ ]
+}

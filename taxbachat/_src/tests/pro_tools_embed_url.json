@@ -1,0 +1,14 @@
+{
+ "page": "embed/next-deadline/?who=salaried&n=2&today=2026-12-14",
+ "fn": "",
+ "cases": [
+  {
+   "name": "?today=2026-12-14&who=salaried&n=2 : rows are 1 day (15 Dec) and 17 days (31 Dec: 31-14)",
+   "eval": "var li=document.querySelectorAll('.ed-i');(li.length===2&&li[0].querySelector('.ed-d b').textContent==='1'&&li[0].querySelector('.ed-d span').textContent==='day left'&&li[1].querySelector('.ed-d b').textContent==='17')?true:document.getElementById('ed').textContent"
+  },
+  {
+   "name": "the footer says when the dates were checked",
+   "eval": "/Dates checked \\d+ \\w+ 20\\d\\d/.test(document.getElementById('ed-c').textContent)?true:document.getElementById('ed-c').textContent"
+  }
+ ]
+}

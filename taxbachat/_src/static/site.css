@@ -587,6 +587,7 @@ footer{border-top:1px solid var(--rule);padding:26px 0 60px;font-size:14px;color
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{
+.yrnote{display:none!important}
   .fx,.who,.panel,.topics,.sv,.band.dark,footer,.side,.bar nav,.tfav,.tfoot,.acts2,.tacts,.tnear,.trel,.fx2,.repdel,.repa{display:none!important}
   body{background:#fff}
   .calc{grid-template-columns:minmax(0,1fr);gap:16px}

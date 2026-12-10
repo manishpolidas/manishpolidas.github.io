@@ -517,7 +517,7 @@
       n++;
     });
     if (!n) return { error: "That file has no TaxBachat data in it." };
-    return { keys: out, n: n, skipped: skipped, saved: typeof o.saved === "string" ? o.saved : "" };
+    return { keys: out, n: n, skipped: skipped, saved: typeof o.saved === "string" ? o.saved : "", newer: typeof o.version === "number" && o.version > 1 };
   };
 
   // What the store becomes after importing inc. "replace" is the file exactly. "merge" keeps everything here and
@@ -718,6 +718,17 @@
     var m = marg[r];
     return m == null ? up : Math.round(up / 0.312 * m);
   };
+  // Breaks that share one limit (80C and its look-alikes 1.5 lakh, 80D, 80CCD(1B) 50,000, 24(b) 2 lakh, 112A 1.25 lakh):
+  // the total counts the biggest of a group once, not each break's full limit.
+  AU.limitGroup = function (b) {
+    var s = String(b.sec || "").split(",")[0].replace(/\s+/g, "");
+    if (s === "80C" || s === "80CCC" || s === "80CCD(1)") return "80c";
+    if (s === "80CCD(1B)") return "80ccd1b";
+    if (s === "80D") return "80d";
+    if (s === "24(b)") return "24b";
+    if (s === "112A") return "112a";
+    return "";
+  };
   // The audit. o: {breaks, store, profile, marg, who (to override the profile's)}
   // -> {counts: {a, n, i, u}, open, list: [{...break, st, saving, mar31, event}], total, mar31, event, who, regime, skipped}
   // Order: 31 March items first, then the biggest saving first, with breaks that depend on an event (a sale, retiring)
@@ -746,7 +757,15 @@
         (x.name < y.name ? -1 : x.name > y.name ? 1 : 0);
     });
     var tot = 0, m31 = 0, ev = 0;
-    list.forEach(function (r) { if (r.event) ev += r.saving; else tot += r.saving; if (r.mar31) m31 += r.saving; });
+    var gt = {}, gm = {};
+    list.forEach(function (r) {
+      var g = r.event ? "" : AU.limitGroup(r);
+      if (!g) { if (r.event) ev += r.saving; else tot += r.saving; if (r.mar31) m31 += r.saving; return; }
+      gt[g] = Math.max(gt[g] || 0, r.saving);
+      if (r.mar31) gm[g] = Math.max(gm[g] || 0, r.saving);
+    });
+    Object.keys(gt).forEach(function (g) { tot += gt[g]; });
+    Object.keys(gm).forEach(function (g) { m31 += gm[g]; });
     return { counts: counts, open: open, list: list, total: tot, mar31: m31, event: ev, who: who, regime: regime, skipped: skipped };
   };
   function inrText(n) { return TB.inr(n, true); }

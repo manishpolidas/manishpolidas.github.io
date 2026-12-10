@@ -1012,7 +1012,7 @@ def build_break(b):
     tlabel, tslug = C.TOPICS[b["topic"]]
     prompt = do_prompt(b)
 
-    keep = [f'<button class="btn ghost small" id="save" data-slug="{b["slug"]}" aria-pressed="false">Save to my list</button>']
+    keep = [f'<button class="btn ghost small" id="save" data-slug="{b["slug"]}"{" data-ended" if b["ended"] else ""} aria-pressed="false">Save to my list</button>']
     D = C.DEADLINES.get(b["dl"])
     if D and D["iso"] and not b["ended"]:
         ev = {"slug": b["slug"], "name": b["name"], "line": b["line"], "iso": D["iso"]}

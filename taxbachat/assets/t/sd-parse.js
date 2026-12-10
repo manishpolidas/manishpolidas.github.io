@@ -70,7 +70,7 @@
 
   // The label to a key. section is "earn", "ded", "er" or null.
   function classify(label, section) {
-    var l = " " + label.toLowerCase().replace(/[^a-z0-9%+ ]/g, " ").replace(/\s+/g, " ").trim() + " ";
+    var l = " " + label.toLowerCase().replace(/\b([a-z])\.(?=[a-z]\b)/g, "$1").replace(/\b([a-z])\.(?=\s|$)/g, "$1").replace(/[^a-z0-9%+ ]/g, " ").replace(/\s+/g, " ").trim() + " ";
     var has = function (re) { return re.test(l); };
     if (has(/ total (deductions?|recoveries) /) || has(/ deductions? total /)) return "skip";
     if (has(/ (arrears?|ytd|loan|advance|lwf|esi|esic|state insurance|welfare|encash\w*|notice|lop|loss of pay|overtime|reimbursement of) /)) return "skip";
@@ -80,7 +80,7 @@
     if (has(/ (ctc|cost to company|total compensation|annual compensation|total package|total annual (package|compensation)) /)) return "ctc";
     var er = has(/ (employer|employers|employer s|company|er) /) || section === "er";
     if (has(/ (gross|total earnings?|earnings total|total salary|total monthly salary|total fixed) /) && !has(/ deduction/) && !er) return "gross";
-    if (has(/ (pf|epf|provident) /)) {
+    if (has(/ (pf|p f|epf|e p f|provident) /)) {
       if (has(/ (wages?|number|no|account|a c|uan|ceiling|limit|basic) /) && !has(/ contribution /) && !has(/ pf basic /)) return "skip";
       if (has(/ (vpf|voluntary) /)) return "skip";
       return er && !has(/ (employee|employees|ee) /) ? "epfer" : "epfee";
@@ -91,8 +91,8 @@
     if (has(/ gratuity /)) return "grat";
     if (has(/ (insurance|mediclaim|group health|gmc|gpa|health cover) /)) return section === "ded" ? "skip" : "ins";
     if (has(/ (lta|leave travel|l t a) /)) return "lta";
-    if (has(/ (hra|house rent) /) && !has(/ (exempt|exemption|rent paid) /)) return "hra";
-    if (has(/ (dearness|da) /) && !has(/ (basic da|basic and da) /)) return "da";
+    if (has(/ (hra|h r a|house rent) /) && !has(/ (exempt|exemption|rent paid) /)) return "hra";
+    if (has(/ (dearness|da|d a) /) && !has(/ (basic da|basic and da) /)) return "da";
     if (has(/ basic /) && !has(/ (exempt|limit|wages?|pf) /)) return "basic";
     if (has(/ (meal|food|sodexo|pluxee|canteen) /)) return "meal";
     if (has(/ (telephone|mobile|phone|internet|broadband|communication) /)) return "tel";

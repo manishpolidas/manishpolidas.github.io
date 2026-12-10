@@ -324,10 +324,10 @@ def pages(ui):
         "states": ui.C.STATES,
         # name, the most it saves a year, its deadline in words and as a date ("" for a sale or exit, or any time)
         # name, up to, deadline in words and as a date, then who it is for, regime, the rate "up to" was worked at
-        # (None for a rebate), deadline key, ended, one line: the tax audit reads these
+        # (None for a rebate), deadline key, ended, one line, old-law section (for shared limits): the tax audit reads these
         "breaks": {b["slug"]: [b["name"], b["upto"], dls[b["dl"]]["long"] if b["dl"] in dls else "",
                                dls[b["dl"]]["iso"] if b["dl"] in dls else "", list(b["who"]), b["regime"], b.get("rate"),
-                               b["dl"], b["status"] == "ended", b["line"]] for b in ui.BR},
+                               b["dl"], b["status"] == "ended", b["line"], b.get("old") or ""] for b in ui.BR},
         "who": {k: v[0] for k, v in ui.C.WHO.items()},
     }
     return [dict(

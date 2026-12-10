@@ -1,0 +1,8 @@
+{
+  "page": "marginal-relief-calculator/",
+  "fn": "",
+  "cases": [
+    {"name": "Header year 2024-25: rebate limit is 7 lakh, not 12. Taxable 6,50,000 is nil (rebate); 7,10,000 is inside the relief band (slab tax 21,000, tax limited to the 10,000 above 7L, 10,400 with cess)",
+     "eval": "TB.setYear('2024-25'); var a = TB.calc['marginal-relief-calculator']({inc: 650000, kind: 'ti', regime: 'new', ded: 0}), b = TB.calc['marginal-relief-calculator']({inc: 710000, kind: 'ti', regime: 'new', ded: 0}); TB.setYear('2026-27'); var sa = a.verdict.replace(/<[^>]+>/g, ''), sb = b.verdict.replace(/<[^>]+>/g, ''); /No tax/.test(sa) && /Marginal relief cuts/.test(sb) && !/12 lakh/.test(a.sub) ? true : 'a=' + sa + ' b=' + sb + ' ' + a.sub"}
+  ]
+}

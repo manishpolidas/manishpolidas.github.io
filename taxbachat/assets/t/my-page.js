@@ -85,7 +85,7 @@
     a.remove();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
   }
-  function today() { return my.stamp(Date.now()).slice(0, 10); }
+  function today() { return my.stamp(Date.now(), 330).slice(0, 10); }
   function within(id) { var s = $(id); return !!s && s.contains(D.activeElement) && D.activeElement !== D.body; }
   function toolName(slug, store) {
     var t = ui.tools && ui.tools[slug];
@@ -129,6 +129,7 @@
     }).join("");
     $("my-p-n").textContent = P.list.length > 1 ? P.list.length + " profiles" : "";
     $("my-pname").textContent = cur.name;
+    $("my-pf").setAttribute("data-shown", cur.id);
     $("my-pdel").hidden = P.list.length < 2;
     $("my-pclear").hidden = !Object.keys(cur.p).length;
     my.PKEYS.forEach(function (k) {
@@ -261,6 +262,12 @@
     var el = e.target, k = el.id && el.id.indexOf("my-p-") === 0 ? el.id.slice(5) : "";
     if (my.PKEYS.indexOf(k) < 0) return;
     sync();
+    // Another tab switched profile while this form was showing the old one: never write these figures into the new one.
+    if ($("my-pf").getAttribute("data-shown") !== my.activeProfile(P).id) {
+      el.blur();
+      renderProfiles();
+      return say("my-pmsg", "You switched profile in another tab, so that change was not saved. The figures now shown are " + esc(poss(my.activeProfile(P).name)) + ". Type it again.");
+    }
     var v = my.cleanValue(k, el.value, STATES), cur = my.activeProfile(P);
     if (e.type === "change" && my.AMOUNTS.indexOf(k) >= 0) {
       if (v) el.value = fmt(+v);
@@ -276,6 +283,10 @@
     renderEmpty(read());
     paintTracker();
   }
+  $("my-pf").addEventListener("focusout", function () {
+    // a redraw skipped while a field had focus (another tab switched profile): catch up now
+    setTimeout(function () { if (!within("my-profile") && $("my-pf").getAttribute("data-shown") !== my.activeProfile(my.migrate(read())).id) { sync(); renderProfiles(); } }, 0);
+  });
   $("my-pf").addEventListener("change", onField);
   $("my-pf").addEventListener("input", function (e) {
     if (e.target.tagName === "SELECT") return;
@@ -581,7 +592,7 @@
       return say("my-imp-msg", esc(b.error), true);
     }
     incoming = b;
-    say("my-imp-msg", b.skipped ? plural(b.skipped, "entry that isn’t", "entries that aren’t") + " TaxBachat data will be left out." : "", true);
+    say("my-imp-msg", (b.newer ? "This backup is from a newer version of TaxBachat, so some of it may not load correctly. " : "") + (b.skipped ? plural(b.skipped, "entry that isn’t", "entries that aren’t") + " TaxBachat data will be left out." : ""), true);
     showPreview();
   };
   $("my-file").addEventListener("change", function () {
@@ -704,7 +715,7 @@
     return Object.keys(BRK).map(function (s) {
       var b = BRK[s];
       return { slug: s, name: b[0], up: b[1], dlText: b[2], dlIso: b[3], who: b[4] || [], regime: b[5] || "both", rate: b[6] == null ? null : b[6],
-        dl: b[7] || "", ended: !!b[8], line: b[9] || "" };
+        dl: b[7] || "", ended: !!b[8], line: b[9] || "", sec: b[10] || "" };
     });
   }
   // The rate on the next rupee of income at the profile's salary, cess included, in each regime; null without a salary.

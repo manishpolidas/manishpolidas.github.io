@@ -1,0 +1,8 @@
+{
+  "page": "salary-slip-decoder/",
+  "fn": "",
+  "cases": [
+    {"name": "Dotted and spaced abbreviations D.A., H.R.A., H R A and P.F. read as dearness allowance, HRA and PF",
+     "eval": "var r = TB.sd.parse('Basic 40000\\nD.A. 10000\\nH.R.A. 20000\\nGross 70000\\nP.F. 4800\\n'), r2 = TB.sd.parse('Basic 40000\\nH R A 20000\\nGross 60000\\n'); var f = r.fields, g = r2.fields; f.da && f.da.v === 10000 && f.hra && f.hra.v === 20000 && f.epfee && f.epfee.v === 4800 && g.hra && g.hra.v === 20000 ? true : JSON.stringify(Object.keys(f)) + JSON.stringify(Object.keys(g))"}
+  ]
+}

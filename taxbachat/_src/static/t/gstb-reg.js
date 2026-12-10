@@ -3,7 +3,7 @@
 (function () {
   var T = TB.T, G = TB.gstb;
   var LIM = { // lakh rupees: goods only, services only (or both goods and services)
-    normal: [40, 20], g20s10: [20, 10], ne4: [10, 10], p20: [20, 20]
+    normal: [40, 20], g20s10: [20, 20], ne4: [20, 10], p20: [20, 20]
   };
   var OTH = {
     agent: "You supply goods or services on behalf of another registered person, as an agent",

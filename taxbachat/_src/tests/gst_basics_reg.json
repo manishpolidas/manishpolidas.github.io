@@ -30,6 +30,12 @@
   {"name": "Reverse charge only, ₹10 lakh: not a hard reason, but check (1)",
    "in": {"biz": "services", "state": "MH", "turn": 1000000, "rcm": true},
    "expect": {"n.must": 0, "n.check": 1, "verdict": "~may need to register"}},
+  {"name": "Goods in Manipur, 15 lakh: goods limit 20 lakh there (GST Council guide), so not required",
+   "in": {"biz": "goods", "state": "MN", "turn": 1500000},
+   "expect": {"n.limit": 2000000, "n.must": 0}},
+  {"name": "Services in Sikkim, 15 lakh: the 10 lakh services limit applies only in Manipur, Mizoram, Nagaland and Tripura; Sikkim 20 lakh, not required",
+   "in": {"biz": "services", "state": "SK", "turn": 1500000},
+   "expect": {"n.limit": 2000000, "n.must": 0}},
   {"name": "Nothing entered: empty",
    "in": {"biz": "goods", "state": "MH"},
    "expect": {"empty": true}}

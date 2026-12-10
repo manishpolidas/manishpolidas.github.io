@@ -70,7 +70,10 @@
   };
   T.strip = function (h) { var d = D.createElement("div"); d.innerHTML = h || ""; return d.textContent.replace(/\s+/g, " ").trim(); };
   T.csv = function (rows, name) {
-    var q = function (c) { c = c == null ? "" : String(c); return /[",\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; };
+    var q = function (c) {
+      c = c == null ? "" : String(c);
+      if (/^[=+\-@\t\r]/.test(c) && !/^-?[\d,]*\.?\d+$/.test(c)) c = "'" + c;   // stop spreadsheets running typed text as a formula
+      return /[",\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; };
     var text = "﻿" + rows.map(function (r) { return r.map(q).join(","); }).join("\r\n");
     var a = D.createElement("a");
     a.href = URL.createObjectURL(new Blob([text], { type: "text/csv" }));
@@ -422,7 +425,7 @@
     function link() {
       var p = [];
       fields(form).forEach(function (f) {
-        if (f.el.hasAttribute("data-noshare")) return;
+        if (f.el.hasAttribute("data-noshare") || f.kind === "text") return;   // free text (names, contacts, notes) never goes into a link
         var x = raw(f);
         if (x !== def(f)) p.push(encodeURIComponent(f.id) + "=" + encodeURIComponent(f.kind === "num" ? String(TB.tax.parse(x, { dec: f.el.hasAttribute("data-dec"), neg: f.el.hasAttribute("data-neg") })) : x));
       });

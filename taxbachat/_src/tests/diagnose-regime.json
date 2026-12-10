@@ -1,0 +1,161 @@
+{
+ "page": "which-regime-quiz/",
+ "fn": "which-regime-quiz",
+ "cases": [
+  {
+   "name": "10L band, claiming 80C 1.5L + health 50,000 + NPS 50,000 (2.5L): new TI 9.25L is nil. Old TI 10L-50k-2.5L = 7L: 12,500+40,000 = 52,500 x1.04 = 54,600. Nothing beats nil: New",
+   "in": {
+    "band": "1000000",
+    "age": "0",
+    "rent": "0",
+    "loan": "0",
+    "c80": "150000",
+    "health": "50000",
+    "nps": "50000",
+    "enps": "0"
+   },
+   "expect": {
+    "n.newTax": 0,
+    "n.oldTax": 54600,
+    "n.v": 1,
+    "verdict": "~New"
+   }
+  },
+  {
+   "name": "25L band, rent 50,000 a month (6L), loan 2L, 80C 1.5L, health 50,000, NPS 50,000: HRA = min(6.25L, 6L-1.25L) = 4,75,000, deductions 9,25,000. Old TI 15,25,000: 12,500+1,00,000+1,57,500 = 2,70,000 x1.04 = 2,80,800. New TI 24.25L: 3,07,500 x1.04 = 3,19,800. Old cheaper by 39,000; breakeven 8,00,000: Old",
+   "in": {
+    "band": "2500000",
+    "age": "0",
+    "rent": "50000",
+    "loan": "200000",
+    "c80": "150000",
+    "health": "50000",
+    "nps": "50000",
+    "enps": "0"
+   },
+   "expect": {
+    "n.hra": 475000,
+    "n.oldDed": 925000,
+    "n.oldTax": 280800,
+    "n.newTax": 319800,
+    "n.diff": -39000,
+    "n.be": 800000,
+    "n.v": 2,
+    "verdict": "~Old"
+   }
+  },
+  {
+   "name": "25L band, only 80C 1.5L: old TI 23L, tax 5,02,500 x1.04 = 5,22,600 against 3,19,800 in new: New by 2,02,800",
+   "in": {
+    "band": "2500000",
+    "age": "0",
+    "rent": "0",
+    "loan": "0",
+    "c80": "150000",
+    "health": "0",
+    "nps": "0",
+    "enps": "0"
+   },
+   "expect": {
+    "n.oldTax": 522600,
+    "n.newTax": 319800,
+    "n.diff": 202800,
+    "n.be": 800000,
+    "n.v": 1
+   }
+  },
+  {
+   "name": "17.5L band, rent 50,000 a month, health 45,000, 80C 1.5L: HRA = min(4,37,500, 6L-87,500 = 5,12,500) = 4,37,500; deductions 6,32,500. Old TI 10,67,500: 12,500+1,00,000+20,250 = 1,32,750 x1.04 = 1,38,060. New 1,40,400. Gap -2,340 and breakeven 6,25,000: Close",
+   "in": {
+    "band": "1750000",
+    "age": "0",
+    "rent": "50000",
+    "loan": "0",
+    "c80": "150000",
+    "health": "45000",
+    "nps": "0",
+    "enps": "0"
+   },
+   "expect": {
+    "n.oldTax": 138060,
+    "n.newTax": 140400,
+    "n.diff": -2340,
+    "n.be": 625000,
+    "n.hra": 437500,
+    "n.v": 3,
+    "verdict": "~Close, check with numbers"
+   }
+  },
+  {
+   "name": "17.5L band with employer NPS: new deducts 14% of 8.75L = 1,22,500, TI 15,52,500, tax 1,12,875 x1.04 = 1,17,390. Old deducts 80C 25,000 + 10% = 87,500: TI 15,87,500, tax 2,88,750 x1.04 = 3,00,300: New",
+   "in": {
+    "band": "1750000",
+    "age": "0",
+    "rent": "0",
+    "loan": "0",
+    "c80": "25000",
+    "health": "0",
+    "nps": "0",
+    "enps": "1"
+   },
+   "expect": {
+    "n.newTax": 117390,
+    "n.oldTax": 300300,
+    "n.v": 1
+   }
+  },
+  {
+   "name": "Age 60, 14L band, 80C 1.5L: old exemption 3L, TI 12L, tax 10,000+1,00,000+60,000 = 1,70,000 x1.04 = 1,76,800; new 81,900: New",
+   "in": {
+    "band": "1400000",
+    "age": "60",
+    "rent": "0",
+    "loan": "0",
+    "c80": "150000",
+    "health": "0",
+    "nps": "0",
+    "enps": "0"
+   },
+   "expect": {
+    "n.oldTax": 176800,
+    "n.newTax": 81900,
+    "n.v": 1
+   }
+  },
+  {
+   "name": "5L band: old TI 4.25L tax 8,750 rebated to nil, new nil: nothing to choose, so New",
+   "in": {
+    "band": "500000",
+    "age": "0",
+    "rent": "0",
+    "loan": "0",
+    "c80": "25000",
+    "health": "0",
+    "nps": "0",
+    "enps": "0"
+   },
+   "expect": {
+    "n.oldTax": 0,
+    "n.newTax": 0,
+    "n.v": 1
+   }
+  },
+  {
+   "name": "Not all answered",
+   "in": {
+    "band": "2500000"
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "The card and share text carry only the verdict: no salary, band or rupee figure",
+   "eval": "(function(){var x=TB.calc['which-regime-quiz'](Object.assign({_given:{}},{\"band\": \"2500000\", \"age\": \"0\", \"rent\": \"0\", \"loan\": \"0\", \"c80\": \"25000\", \"health\": \"0\", \"nps\": \"0\", \"enps\": \"0\"}));\nvar all=JSON.stringify(x.card)+x.share+x.text;\nif(/₹|lakh|crore|salary|2500000|25,00,000|3,19,800|319800/i.test(all))return 'leaks: '+all;\nreturn x.card.big==='New regime'||'card says '+x.card.big})()"
+  },
+  {
+   "name": "Verdict card for Old and Close",
+   "eval": "TB.dg.regimeCard('old').big==='Old regime'&&TB.dg.regimeCard('close').big==='Too close to call'||'bad card'"
+  }
+ ]
+}

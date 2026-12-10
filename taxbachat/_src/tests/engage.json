@@ -1,0 +1,112 @@
+{
+ "page": "tax-health-card/",
+ "fn": "tax-health-card",
+ "cases": [
+  {
+   "name": "Saving 42,500 with the new regime: card says I legally cut my tax, ₹42,500, by choosing the New regime",
+   "in": {
+    "saving": 42500,
+    "regime": "new"
+   },
+   "expect": {
+    "card.title": "I legally cut my tax",
+    "card.big": "₹42,500",
+    "card.sub": "by choosing the New regime",
+    "n.lines": 0
+   }
+  },
+  {
+   "name": "Saving 1,23,456 shows Indian grouping ₹1,23,456",
+   "in": {
+    "saving": 123456,
+    "regime": "old"
+   },
+   "expect": {
+    "card.big": "₹1,23,456",
+    "card.sub": "by choosing the Old regime"
+   }
+  },
+  {
+   "name": "No saving, two habits ticked of three: big is 2 of 3, two lines",
+   "in": {
+    "ontime": true,
+    "ais": true
+   },
+   "expect": {
+    "card.big": "2 of 3",
+    "n.lines": 2
+   }
+  },
+  {
+   "name": "Only 80C share 60: big 60%",
+   "in": {
+    "pct": 60
+   },
+   "expect": {
+    "card.big": "60%",
+    "n.lines": 0
+   }
+  },
+  {
+   "name": "80C share 250 is capped at 100%",
+   "in": {
+    "pct": 250
+   },
+   "expect": {
+    "card.big": "100%"
+   }
+  },
+  {
+   "name": "Saving 42,500 + 80C 60% + 80D ticked = two lines (80C line, 80D line)",
+   "in": {
+    "saving": 42500,
+    "pct": 60,
+    "d80": true
+   },
+   "expect": {
+    "n.lines": 2,
+    "card.lines.0": "Section 80C: 60% of the limit used"
+   }
+  },
+  {
+   "name": "Regime only (old): big is Old regime",
+   "in": {
+    "regime": "old"
+   },
+   "expect": {
+    "card.big": "Old regime"
+   }
+  },
+  {
+   "name": "Nothing chosen: no card",
+   "in": {},
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Square card is 1080 x 1080 and has real pixels (data URL longer than 5,000 characters)",
+   "eval": "var c=TB.card.draw({title:'I legally cut my tax',big:'₹42,500',sub:'by choosing the New regime',regime:'new'},'sq');c.width===1080&&c.height===1080&&c.toDataURL('image/png').length>5000||c.width+'x'+c.height"
+  },
+  {
+   "name": "Wide card is 1200 x 630 with real pixels",
+   "eval": "var c=TB.card.draw({title:'I legally cut my tax',big:'₹42,500',sub:'by choosing the New regime',regime:'new'},'wide');c.width===1200&&c.height===630&&c.toDataURL('image/png').length>5000||c.width+'x'+c.height"
+  },
+  {
+   "name": "Card draws only the text it is given plus wordmark and site address: no salary text",
+   "eval": "var logs=[],P=CanvasRenderingContext2D.prototype,orig=P.fillText;P.fillText=function(t){logs.push(String(t));return orig.apply(this,arguments)};var o={title:'I legally cut my tax',big:'₹42,500',sub:'by choosing the New regime',regime:'new',lines:['Filed my return on time']};try{TB.card.draw(o,'sq');TB.card.draw(o,'wide')}finally{P.fillText=orig}var ok=['TaxBachat','New regime','Free. Runs in your browser.',TB.site.replace(/^https?:\\/\\//,'')+'/'].concat([o.title,o.big,o.sub].concat(o.lines));var all=ok.join(' ');var bad=logs.filter(function(t){return all.indexOf(t)<0});bad.length===0&&logs.join(' ').indexOf('alary')<0&&logs.length>8||JSON.stringify(bad)+logs.length"
+  },
+  {
+   "name": "No card for a saving of 0 or less",
+   "eval": "TB.card.saving(0,'x','new')===null&&TB.card.saving(-5,'x','new')===null&&TB.card.saving(1,'x','new')!==null"
+  },
+  {
+   "name": "X text fits 280 characters even when long; WhatsApp text has the saving; LinkedIn has hashtags",
+   "eval": "var o=TB.card.saving(42500,'by choosing the New regime','new');o.lines=['a'];var x=TB.card.text(o,'x'),w=TB.card.text(o,'wa'),long=TB.card.text({text:new Array(60).join('word ')},'x');x.length<=280&&long.length<=280&&w.indexOf('₹42,500')>0&&TB.card.text(o,'li').indexOf('#IncomeTax')>0||x.length+'/'+long.length"
+  },
+  {
+   "name": "Opening the card shows a dialog with a preview, a Share or Download button and three copy-text buttons; Escape closes it",
+   "eval": "TB.card(TB.card.saving(42500,'by choosing the New regime','new'));var m=document.getElementById('eg-modal');var ok=m&&m.querySelector('canvas')&&m.querySelectorAll('[data-eg=wa],[data-eg=li],[data-eg=x]').length===3&&/Share|Download PNG/.test(m.querySelector('[data-eg=share]').textContent);document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));ok&&!document.getElementById('eg-modal')||'dialog'"
+  }
+ ]
+}

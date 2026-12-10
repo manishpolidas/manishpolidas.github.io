@@ -186,6 +186,20 @@ TB.tax.L                               shared 2026-27 limits (c80 150000, nps1b 
 `lines` is ready to use as `work` (map it to `[label, "", amount]`). If you need something the engine doesn't do,
 work it out in your own script on top of `compute()` and say so in your report.
 
+### Share card, scenarios and the privacy line (site-wide)
+
+```
+TB.card({title, big, sub, lines: [...], regime: "new"|"old", text})   opens a preview of a PNG (1080x1080 or 1200x630) with
+        Share / Download PNG and copy-text buttons. Pass only a saving and a regime: the card draws exactly the strings given.
+TB.card.saving(rupees, "by choosing the New regime", "new")         the card options for a saving, or null when it is 0 or less
+TB.card.draw(o, "sq"|"wide") -> canvas;  TB.card.text(o, "wa"|"li"|"x");  TB.card.mount(el, o)
+TB.T.saveScenario(slug, name, {v, inputs, facts, summary})          writes one named scenario to tb-scenarios ({v:1, list})
+```
+
+Every tool page gets a "Save as scenario" button under the result (tools.js); scenarios are listed and compared two at a time
+on `my/` (functions `TB.my.scenarios`, `addScenario`, `renameScenario`, `deleteScenario`, `scenarioFrom`, `compare` in
+`t/my-core.js`). Every `.plate.out` gets a "Runs in your browser" line linking to `privacy/` (site.js); the footer has it too.
+
 ### Other pages: `pages(ui)` and `files(ui)`
 
 ```python

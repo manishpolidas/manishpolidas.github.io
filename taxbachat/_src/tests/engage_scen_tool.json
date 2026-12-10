@@ -1,0 +1,26 @@
+{
+ "page": "income-tax-slab-calculator/",
+ "fn": "",
+ "cases": [
+  {
+   "name": "Save as scenario on a calculator: income 18,00,000 new regime, tax = 0+20,000+40,000+60,000+40,000 = 1,60,000, cess 6,400, total 1,66,400, stored under the name",
+   "eval": "localStorage.removeItem('tb-scenarios');var f=document.getElementById('inc');f.value='18,00,000';f.dispatchEvent(new Event('input',{bubbles:true}));var b=document.getElementById('tscen');if(!b||b.disabled)throw 'no enabled button';b.click();var form=document.getElementById('tscenf');if(!form)throw 'no form';form.querySelector('input').value='Base plan';form.dispatchEvent(new Event('submit',{cancelable:true,bubbles:true}));var o=JSON.parse(localStorage.getItem('tb-scenarios')),s=o.list[0];var tax=s.facts.filter(function(p){return p[0]==='Total tax'})[0];o.v===1&&o.list.length===1&&s.name==='Base plan'&&s.slug==='income-tax-slab-calculator'&&tax&&tax[1]===166400&&s.v.inc==='18,00,000'&&s.inputs.some(function(p){return p[0]==='Income taxed at slab rates'&&p[1]==='18,00,000'})&&/1,66,400/.test(s.summary)||JSON.stringify(s)"
+  },
+  {
+   "name": "The button is disabled until there is a result",
+   "eval": "localStorage.clear();document.getElementById('treset').click();var b=document.getElementById('tscen');!!b&&b.disabled===true"
+  },
+  {
+   "name": "A second scenario with the same name is refused and a different name is added in front",
+   "eval": "var T=TB.T;localStorage.removeItem('tb-scenarios');var d={v:{inc:'1'},inputs:[],facts:[],summary:''};var a=T.saveScenario('s1','Base plan',d),b=T.saveScenario('s1','base  PLAN',d),c=T.saveScenario('s1','With home loan',d),e=T.saveScenario('s1','  ',d);var l=JSON.parse(localStorage.getItem('tb-scenarios')).list;a.ok&&!!b.error&&c.ok&&!!e.error&&l.length===2&&l[0].name==='With home loan'||JSON.stringify([a,b,c,e])"
+  },
+  {
+   "name": "The calculator's own autosave key is not changed by saving a scenario",
+   "eval": "localStorage.clear();var f=document.getElementById('inc');f.value='18,00,000';f.dispatchEvent(new Event('input',{bubbles:true}));TB.T.saveScenario('income-tax-slab-calculator','X',{v:{},inputs:[],facts:[],summary:''});localStorage.getItem('tb-scenarios')!==null&&Object.keys(localStorage).every(function(k){return k==='tb-scenarios'||k.indexOf('tb-t-')===0||k.indexOf('tb-')===0})"
+  },
+  {
+   "name": "The privacy line sits under the result and links to the privacy page",
+   "eval": "var p=document.querySelector('.plate.out .tb-priv');!!p&&/Nothing you type leaves this device/.test(p.textContent)&&p.querySelector('a').getAttribute('href').indexOf('privacy/')>0&&!!document.querySelector('footer .tb-priv')||'privacy line'"
+  }
+ ]
+}

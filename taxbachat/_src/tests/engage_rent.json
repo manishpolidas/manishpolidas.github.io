@@ -1,0 +1,258 @@
+{
+ "page": "rent-receipt-generator/",
+ "fn": "rent-receipt-generator",
+ "cases": [
+  {
+   "name": "12 months Apr 2026 to Mar 2027 at 25,000: 12 receipts, 12 x 25,000 = 3,00,000; over 1 lakh so PAN needed",
+   "in": {
+    "tenant": "Asha Rao",
+    "landlord": "Ravi Kumar",
+    "addr": "Flat 4B, Powai",
+    "pan": "ABCDE1234F",
+    "from": "2026-04",
+    "to": "2027-03",
+    "style": "month",
+    "when": "end",
+    "mode": "bank",
+    "rent": 25000
+   },
+   "expect": {
+    "n.count": 12,
+    "n.months": 12,
+    "n.total": 300000,
+    "n.perReceipt": 25000,
+    "n.panRequired": 1
+   }
+  },
+  {
+   "name": "Quarterly: 12 months in threes = 4 receipts of 3 x 25,000 = 75,000",
+   "in": {
+    "tenant": "Asha Rao",
+    "landlord": "Ravi Kumar",
+    "addr": "Flat 4B, Powai",
+    "pan": "ABCDE1234F",
+    "from": "2026-04",
+    "to": "2027-03",
+    "style": "quarter",
+    "when": "end",
+    "mode": "bank",
+    "rent": 25000
+   },
+   "expect": {
+    "n.count": 4,
+    "n.perReceipt": 75000,
+    "n.total": 300000
+   }
+  },
+  {
+   "name": "8,333 x 12 = 99,996, not over 1 lakh: no PAN needed, so a blank PAN is fine",
+   "in": {
+    "tenant": "Asha Rao",
+    "landlord": "Ravi Kumar",
+    "addr": "Flat 4B, Powai",
+    "pan": "",
+    "from": "2026-04",
+    "to": "2027-03",
+    "style": "month",
+    "when": "end",
+    "mode": "bank",
+    "rent": 8333
+   },
+   "expect": {
+    "n.total": 99996,
+    "n.panRequired": 0,
+    "n.count": 12
+   }
+  },
+  {
+   "name": "8,334 x 12 = 1,00,008, over 1 lakh, PAN blank: asks for the PAN",
+   "in": {
+    "tenant": "Asha Rao",
+    "landlord": "Ravi Kumar",
+    "addr": "Flat 4B, Powai",
+    "pan": "",
+    "from": "2026-04",
+    "to": "2027-03",
+    "style": "month",
+    "when": "end",
+    "mode": "bank",
+    "rent": 8334
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~landlord’s PAN"
+   }
+  },
+  {
+   "name": "Exactly 1,00,000 (10,000 x 10 months Apr 2026 to Jan 2027) is not over 1 lakh: no PAN needed",
+   "in": {
+    "tenant": "Asha Rao",
+    "landlord": "Ravi Kumar",
+    "addr": "Flat 4B, Powai",
+    "pan": "",
+    "from": "2026-04",
+    "to": "2027-01",
+    "style": "month",
+    "when": "end",
+    "mode": "bank",
+    "rent": 10000
+   },
+   "expect": {
+    "n.total": 100000,
+    "n.panRequired": 0,
+    "n.months": 10
+   }
+  },
+  {
+   "name": "PAN ABCDE12345 ends in a digit: not a PAN",
+   "in": {
+    "tenant": "Asha Rao",
+    "landlord": "Ravi Kumar",
+    "addr": "Flat 4B, Powai",
+    "pan": "ABCDE12345",
+    "from": "2026-04",
+    "to": "2027-03",
+    "style": "month",
+    "when": "end",
+    "mode": "bank",
+    "rent": 25000
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~10 characters"
+   }
+  },
+  {
+   "name": "Apr 2026 to Apr 2027 is 13 months: too many",
+   "in": {
+    "tenant": "Asha Rao",
+    "landlord": "Ravi Kumar",
+    "addr": "Flat 4B, Powai",
+    "pan": "ABCDE1234F",
+    "from": "2026-04",
+    "to": "2027-04",
+    "style": "month",
+    "when": "end",
+    "mode": "bank",
+    "rent": 25000
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~12 months or fewer"
+   }
+  },
+  {
+   "name": "Last month (Jan 2026) before first (Apr 2026): empty",
+   "in": {
+    "tenant": "Asha Rao",
+    "landlord": "Ravi Kumar",
+    "addr": "Flat 4B, Powai",
+    "pan": "ABCDE1234F",
+    "from": "2026-04",
+    "to": "2026-01",
+    "style": "month",
+    "when": "end",
+    "mode": "bank",
+    "rent": 25000
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~not before"
+   }
+  },
+  {
+   "name": "Quarterly over 5 months Apr to Aug 2026 at 10,000: receipts of 30,000 and 20,000, total 50,000",
+   "in": {
+    "tenant": "Asha Rao",
+    "landlord": "Ravi Kumar",
+    "addr": "Flat 4B, Powai",
+    "pan": "ABCDE1234F",
+    "from": "2026-04",
+    "to": "2026-08",
+    "style": "quarter",
+    "when": "end",
+    "mode": "bank",
+    "rent": 10000
+   },
+   "expect": {
+    "n.count": 2,
+    "n.perReceipt": 30000,
+    "n.last": 20000,
+    "n.total": 50000
+   }
+  },
+  {
+   "name": "No tenant name: empty",
+   "in": {
+    "tenant": "",
+    "landlord": "Ravi Kumar",
+    "addr": "Flat 4B, Powai",
+    "pan": "ABCDE1234F",
+    "from": "2026-04",
+    "to": "2027-03",
+    "style": "month",
+    "when": "end",
+    "mode": "bank",
+    "rent": 25000
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Lower-case PAN is accepted (made upper case)",
+   "in": {
+    "tenant": "Asha Rao",
+    "landlord": "Ravi Kumar",
+    "addr": "Flat 4B, Powai",
+    "pan": "abcde1234f",
+    "from": "2026-04",
+    "to": "2027-03",
+    "style": "month",
+    "when": "end",
+    "mode": "bank",
+    "rent": 25000
+   },
+   "expect": {
+    "n.count": 12,
+    "verdict": "~12 receipts"
+   }
+  },
+  {
+   "name": "Amount in words: 125000 = One lakh twenty-five thousand",
+   "eval": "TB.eg.rent.words(125000)==='One lakh twenty-five thousand'||TB.eg.rent.words(125000)"
+  },
+  {
+   "name": "Amount in words: 8333 = Eight thousand three hundred thirty-three",
+   "eval": "TB.eg.rent.words(8333)==='Eight thousand three hundred thirty-three'||TB.eg.rent.words(8333)"
+  },
+  {
+   "name": "Amount in words: 1,00,00,000 = One crore",
+   "eval": "TB.eg.rent.words(10000000)==='One crore'||TB.eg.rent.words(10000000)"
+  },
+  {
+   "name": "Amount in words: 75000 = Seventy-five thousand",
+   "eval": "TB.eg.rent.words(75000)==='Seventy-five thousand'||TB.eg.rent.words(75000)"
+  },
+  {
+   "name": "Month range Apr 2026 to Mar 2027 = 12 months, first 2026-04, last 2027-03, tenth 2027-01",
+   "eval": "var m=TB.eg.rent.months('2026-04','2027-03');m.length===12&&m[0].ym==='2026-04'&&m[11].ym==='2027-03'&&m[9].ym==='2027-01'||JSON.stringify(m)"
+  },
+  {
+   "name": "Receipt dates: end of Feb 2027 is 28 February 2027, of Feb 2028 is 29 February 2028 (leap year); start of April 2026 is 1 April 2026",
+   "eval": "var R=TB.eg.rent,a=R.receipts(R.months('2027-02','2027-02'),1000,'month','end')[0].date,b=R.receipts(R.months('2028-02','2028-02'),1000,'month','end')[0].date,c=R.receipts(R.months('2026-04','2026-04'),1000,'month','start')[0].date;a==='28 February 2027'&&b==='29 February 2028'&&c==='1 April 2026'||[a,b,c].join('|')"
+  },
+  {
+   "name": "Quarterly period label: Apr to Jun 2026 at 5,000 = 15,000, dated 30 June 2026",
+   "eval": "var R=TB.eg.rent,r=R.receipts(R.months('2026-04','2026-06'),5000,'quarter','end')[0];r.period==='April 2026 to June 2026'&&r.date==='30 June 2026'&&r.amount===15000||JSON.stringify(r)"
+  },
+  {
+   "name": "PAN rule: 100000 is not over the limit, 100001 is; format check",
+   "eval": "var P=TB.eg.rent.panState;!P('',100000).required&&P('',100001).required&&P('abcde1234f',1).valid&&!P('ABCD1234F',1).valid||'bad'"
+  },
+  {
+   "name": "Receipts HTML escapes tags in names, carries the warning, the stamp box and the signature line",
+   "eval": "var r=TB.calc['rent-receipt-generator'](Object.assign(TB.T.read(document.getElementById('tf')),{tenant:'<b>X</b>',landlord:'L',addr:'A',rent:5000,from:'2026-04',to:'2026-04',pan:'',mode:'cash',style:'month',when:'end'}));r.html.indexOf('&lt;b&gt;X')>0&&r.html.indexOf('<b>X</b>')<0&&r.html.indexOf('actually paid')>0&&r.html.indexOf('Signature of landlord')>0&&r.html.indexOf('Revenue stamp')>0||'html'"
+  }
+ ]
+}

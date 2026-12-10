@@ -1,0 +1,62 @@
+{
+ "page": "my/",
+ "fn": "",
+ "cases": [
+  {
+   "name": "Backward compatibility: a store saved before scenarios existed has no scenarios, and my.saved lists the same two calculations as before",
+   "eval": "var legacy={'tb-t-income-tax-slab-calculator':JSON.stringify({v:{inc:'1800000',regime:'new'},at:1000,name:'Income tax slab calculator',summary:'Your tax: ₹1,66,400'}),'tb-t-index':JSON.stringify(['income-tax-slab-calculator']),'tb-calc':JSON.stringify({gross:'12,00,000',c80:'1,50,000',s:{age:0,emp:'pvt',city:'big'}}),'tb-fav':'[\"a\"]'};var sv=TB.my.saved(legacy,null);TB.my.scenarios(legacy).length===0&&sv.length===2&&sv.some(function(s){return s.slug==='income-tax-slab-calculator'&&s.summary==='Your tax: ₹1,66,400'&&s.v.inc==='1800000'})&&sv.some(function(s){return s.slug==='old-vs-new'})||JSON.stringify(sv)"
+  },
+  {
+   "name": "Saving a legacy calculation as a scenario writes only tb-scenarios ({v:1, list}) and keeps its values and result line",
+   "eval": "var legacy={'tb-t-income-tax-slab-calculator':JSON.stringify({v:{inc:'1800000',regime:'new'},at:1000,name:'Income tax slab calculator',summary:'Your tax: ₹1,66,400'}),'tb-t-index':JSON.stringify(['income-tax-slab-calculator']),'tb-calc':JSON.stringify({gross:'12,00,000',c80:'1,50,000',s:{age:0,emp:'pvt',city:'big'}}),'tb-fav':'[\"a\"]'};var s=TB.my.saved(legacy,null).filter(function(x){return x.slug==='income-tax-slab-calculator'})[0];var r=TB.my.addScenario(legacy,TB.my.scenarioFrom(s,'Base plan'),5000);var o=JSON.parse(r.put['tb-scenarios']);Object.keys(r.put).join()==='tb-scenarios'&&o.v===1&&o.list.length===1&&o.list[0].name==='Base plan'&&o.list[0].v.inc==='1800000'&&o.list[0].summary==='Your tax: ₹1,66,400'&&o.list[0].slug==='income-tax-slab-calculator'&&o.list[0].at===5000||JSON.stringify(r)"
+  },
+  {
+   "name": "The old-vs-new saved object becomes a scenario with its numbers flattened into inputs (gross 12,00,000 and 80C 1,50,000) and no result facts",
+   "eval": "var legacy={'tb-t-income-tax-slab-calculator':JSON.stringify({v:{inc:'1800000',regime:'new'},at:1000,name:'Income tax slab calculator',summary:'Your tax: ₹1,66,400'}),'tb-t-index':JSON.stringify(['income-tax-slab-calculator']),'tb-calc':JSON.stringify({gross:'12,00,000',c80:'1,50,000',s:{age:0,emp:'pvt',city:'big'}}),'tb-fav':'[\"a\"]'};var s=TB.my.saved(legacy,null).filter(function(x){return x.slug==='old-vs-new'})[0];var e=TB.my.scenarioFrom(s,'Old plan');var lab=e.inputs.map(function(p){return p[0]+'='+p[1]}).join('|');e.facts.length===0&&lab.indexOf('Gross salary=12,00,000')>=0&&lab.indexOf('Section 80C=1,50,000')>=0&&lab.indexOf('Age')<0||lab"
+  },
+  {
+   "name": "Names: empty is refused; the same name for the same calculator in other case is refused; the same name for another calculator is fine",
+   "eval": "var m=TB.my,e=function(slug,n){return{slug:slug,name:n,v:{a:'1'},facts:[],inputs:[]}};var s1=m.addScenario({},e('hra-calculator','With home loan'),1);var st={'tb-scenarios':s1.put['tb-scenarios']};var bad=m.addScenario(st,e('hra-calculator','  with HOME loan '),2),empty=m.addScenario(st,e('hra-calculator','   '),3),ok=m.addScenario(st,e('old-vs-new','With home loan'),4);!!bad.error&&!!empty.error&&!ok.error&&ok.list.length===2||JSON.stringify([bad,empty,ok])"
+  },
+  {
+   "name": "At most 30 scenarios: the 31st is refused with a message, the 30th is accepted",
+   "eval": "var m=TB.my,st={},r;for(var i=1;i<=30;i++){r=m.addScenario(st,{slug:'hra-calculator',name:'S'+i,v:{},facts:[],inputs:[]},i);if(r.error)throw 'fail at '+i;st={'tb-scenarios':r.put['tb-scenarios']}}var x=m.addScenario(st,{slug:'hra-calculator',name:'S31',v:{},facts:[],inputs:[]},31);m.scenarios(st).length===30&&/up to 30/.test(x.error)||JSON.stringify(x)"
+  },
+  {
+   "name": "Rename: to a taken name is refused, to a free name works; deleting the last scenario drops the key",
+   "eval": "var m=TB.my,e=function(n){return{slug:'hra-calculator',name:n,v:{},facts:[],inputs:[]}};var a=m.addScenario({},e('A'),1),st={'tb-scenarios':a.put['tb-scenarios']};var b=m.addScenario(st,e('B'),2);st={'tb-scenarios':b.put['tb-scenarios']};var idB=b.id,idA=a.id;var bad=m.renameScenario(st,idB,'a'),ok=m.renameScenario(st,idB,'  After   appraisal ');var st2={'tb-scenarios':ok.put['tb-scenarios']};var d1=m.deleteScenario(st2,idB),st3={'tb-scenarios':d1.put['tb-scenarios']},d2=m.deleteScenario(st3,idA);!!bad.error&&ok.list.filter(function(s){return s.id===idB})[0].name==='After appraisal'&&d1.list.length===1&&d2.list.length===0&&d2.drop[0]==='tb-scenarios'&&Object.keys(d2.put).length===0||'rename/delete'"
+  },
+  {
+   "name": "Unreadable data is tolerated: junk text, a bare array, entries without a slug or name",
+   "eval": "var m=TB.my,g={id:'x1',slug:'hra-calculator',name:'Good',at:5,v:{a:1},facts:[['Tax',5]],inputs:[]};m.scenarios({'tb-scenarios':'not json'}).length===0&&m.scenarios({'tb-scenarios':JSON.stringify([g,{id:'x2',name:'No slug'},{id:'x3',slug:'a',name:''},null,5])}).length===1&&m.scenarios({'tb-scenarios':JSON.stringify({v:1,list:[g,g]})}).length===1||'tolerance'"
+  },
+  {
+   "name": "Compare, worked by hand: tax 97,500 vs 72,500 is 72,500 - 97,500 = -25,000; take-home 10,52,500 vs 10,77,500 is +25,000; salary 12,00,000 vs 15,00,000 is +3,00,000",
+   "eval": "var a={slug:'x',name:'A',facts:[['Total tax',97500],['Take-home',1052500]],inputs:[['Salary','12,00,000'],['Regime','New']]},b={slug:'x',name:'B',facts:[['Total tax',72500],['Take-home',1077500]],inputs:[['Salary','15,00,000'],['Regime','New']]};var c=TB.my.compare(a,b),g=function(l){return c.rows.filter(function(r){return r.label===l})[0]};g('Total tax').delta==='−₹25,000'&&g('Total tax').a==='₹97,500'&&g('Total tax').b==='₹72,500'&&g('Take-home').delta==='+₹25,000'&&g('Salary').delta==='+₹3,00,000'&&g('Salary').diff===true&&g('Regime').diff===false&&g('Regime').delta===''&&g('Total tax').kind==='result'&&g('Salary').kind==='input'||JSON.stringify(c.rows)"
+  },
+  {
+   "name": "Compare puts the tax and take-home rows above other results, and results above inputs",
+   "eval": "var a={slug:'x',facts:[['Cess',100],['Rebate',0],['Total tax',5]],inputs:[['Rent','1,000']]},b={slug:'x',facts:[['Cess',200],['Rebate',0],['Total tax',9]],inputs:[['Rent','2,000']]};var l=TB.my.compare(a,b).rows.map(function(r){return r.label}).join();l==='Total tax,Cess,Rebate,Rent'||l"
+  },
+  {
+   "name": "Compare handles a figure missing on one side (dash) and text results",
+   "eval": "var c=TB.my.compare({slug:'x',facts:[['Regime','New']],inputs:[['Rent','5,000']]},{slug:'x',facts:[['Regime','Old']],inputs:[]});var g=function(l){return c.rows.filter(function(r){return r.label===l})[0]};g('Regime').diff&&g('Regime').a==='New'&&g('Regime').b==='Old'&&g('Rent').b==='—'&&g('Rent').diff&&c.sameTool||JSON.stringify(c.rows)"
+  },
+  {
+   "name": "Compare flags scenarios from different calculators (sameTool false)",
+   "eval": "TB.my.compare({slug:'a',facts:[],inputs:[]},{slug:'b',facts:[],inputs:[]}).sameTool===false"
+  },
+  {
+   "name": "Formatting: -1,500 shows as −₹1,500, 12,34,567 with Indian grouping, nothing as a dash",
+   "eval": "TB.my.fmtFact(-1500)==='−₹1,500'&&TB.my.fmtFact(1234567)==='₹12,34,567'&&TB.my.fmtFact(null)==='—'&&TB.my.fmtFact('New')==='New'"
+  },
+  {
+   "name": "Importing a backup (merge) adds scenarios the browser lacks and keeps the ones it has; replace takes the file as it is",
+   "eval": "var m=TB.my,mk=function(id,at){return{id:id,slug:'hra-calculator',name:id,at:at,v:{},facts:[],inputs:[]}};var cur={'tb-scenarios':JSON.stringify({v:1,list:[mk('s1',1)]})},inc={'tb-scenarios':JSON.stringify({v:1,list:[mk('s1',1),mk('s2',2)]})};var out=m.plan(cur,inc,'merge');var ids=m.scenarios(out).map(function(s){return s.id}).join();var rep=m.plan(cur,inc,'replace');ids==='s2,s1'&&m.scenarios(rep).length===2&&m.plan(cur,cur,'merge')['tb-scenarios']===cur['tb-scenarios']&&m.plan({},inc,'merge')['tb-scenarios']===inc['tb-scenarios']||ids"
+  },
+  {
+   "name": "A tools.js-written scenario (format {v:1,list:[...]}) is read by my.scenarios with values intact",
+   "eval": "var raw=JSON.stringify({v:1,list:[{id:'sabc',slug:'income-tax-slab-calculator',name:'Base plan',at:1700000000000,v:{inc:'1800000'},summary:'Your tax: ₹1,66,400',facts:[['Total tax',166400]],inputs:[['Income taxed at slab rates','18,00,000']]}]});var s=TB.my.scenarios({'tb-scenarios':raw})[0];s.name==='Base plan'&&s.v.inc==='1800000'&&s.facts[0][1]===166400&&s.inputs[0][1]==='18,00,000'||JSON.stringify(s)"
+  }
+ ]
+}

@@ -187,6 +187,23 @@
     csvBtn.parentNode.insertBefore(b, csvBtn.nextSibling);
     return b;
   };
+  // Writes one named scenario to tb-scenarios (the format my-core.js reads: {v: 1, list: [...]}).
+  T.saveScenario = function (slug, name, data) {
+    name = String(name || "").replace(/\s+/g, " ").trim().slice(0, 40);
+    if (!name) return { error: "Give the scenario a name." };
+    var o = null;
+    try { o = JSON.parse(localStorage.getItem("tb-scenarios") || "null"); } catch (e) {}
+    var list = Array.isArray(o) ? o : o && Array.isArray(o.list) ? o.list : [];
+    if (list.length >= 30) return { error: "You can keep up to 30 scenarios. Delete one on the My TaxBachat page first." };
+    var clash = list.filter(function (x) { return x && x.slug === slug && String(x.name).toLowerCase() === name.toLowerCase(); })[0];
+    if (clash) return { error: "You already have a scenario called " + clash.name + " for this calculator." };
+    var id = "s" + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36);
+    list.unshift({ id: id, slug: slug, name: name, at: Date.now(), v: data.v, summary: data.summary, facts: data.facts, inputs: data.inputs });
+    try { localStorage.setItem("tb-scenarios", JSON.stringify({ v: 1, list: list })); }
+    catch (e) { return { error: "This browser wouldn’t save that: its storage may be full or switched off." }; }
+    return { ok: true, id: id, name: name };
+  };
+
   T.data = function () { var el = $("tb-data"); return el ? JSON.parse(el.textContent) : null; };
 
   // Profile: facts many tools share (salary, age, rent...), kept in this browser. Fields marked data-p use it.
@@ -358,7 +375,7 @@
         }).join("");
       }
       slot("tnotes", on && r.notes && r.notes.length, on && r.notes ? r.notes.map(function (n) { return "<p>" + n + "</p>"; }).join("") : "");
-      ["tcopy", "twa", "tlink", "tprint"].forEach(function (id) { var b = $(id); if (b) b.disabled = !on; });
+      ["tcopy", "twa", "tlink", "tprint", "tscen"].forEach(function (id) { var b = $(id); if (b) b.disabled = !on; });
       var csv = $("tcsv"); if (csv) csv.hidden = !(on && r.csv);
       var xb = csv && csv.parentNode.querySelector(".xlsxbtn"); if (xb) xb.hidden = csv.hidden;
     }
@@ -473,6 +490,66 @@
         setTimeout(function () { keep.textContent = was; }, 1600);
       });
     }
+    // Named scenarios: save this calculation under a name ("Base plan", "With home loan") and compare two on the My
+    // TaxBachat page. Stored in tb-scenarios; my-core.js reads it. The calculator's own autosave is not touched.
+    var tacts = D.querySelector(".tacts");
+    if (tacts && $("tlink") && !$("tscen")) {
+      var sb = D.createElement("button");
+      sb.type = "button"; sb.id = "tscen"; sb.className = "lnk"; sb.disabled = true; sb.textContent = "Save as scenario";
+      $("tlink").parentNode.insertBefore(sb, $("tlink").nextSibling);
+    }
+    function labelOf(f) {
+      var fe = f.el.closest && f.el.closest(".fld"), lab = fe && fe.querySelector("label");
+      if (!lab) return f.id;
+      var c = lab.cloneNode(true);
+      c.querySelectorAll("small").forEach(function (s) { s.remove(); });
+      return c.textContent.replace(/\s+/g, " ").trim() || f.id;
+    }
+    // What a scenario keeps: the raw values (to reopen it), the changed fields as shown, and the result's figures.
+    T.scenarioData = function (c) {
+      var r = c.last, vals = {}, inputs = [], facts = [];
+      fields(form).forEach(function (f) {
+        if (f.el.hasAttribute("data-nosave")) return;
+        var x = raw(f); vals[f.id] = x;
+        if (x === def(f) || x === "") return;
+        var shown = x;
+        if (f.kind === "seg") { var pb = f.el.querySelector('button[aria-pressed="true"]'); shown = pb ? pb.textContent.trim() : x; }
+        else if (f.kind === "sel") { var op = f.el.options[f.el.selectedIndex]; shown = op ? op.textContent.trim() : x; }
+        else if (f.kind === "chk") shown = x === "1" ? "Yes" : "No";
+        else if (f.kind === "num" && !f.el.hasAttribute("data-dec")) shown = TB.tax.parse(x, { neg: f.el.hasAttribute("data-neg") }).toLocaleString("en-IN");
+        inputs.push([labelOf(f), shown]);
+      });
+      if (r && !r.empty) {
+        (r.cmp || []).forEach(function (b) { facts.push([T.strip(b.label), b.value]); });
+        (r.rows || []).filter(Boolean).forEach(function (x) { facts.push([T.strip(x[0]), typeof x[1] === "number" ? x[1] : T.strip(x[1])]); });
+      }
+      return { v: vals, inputs: inputs, facts: facts, summary: r && !r.empty ? T.strip(r.verdict) : "" };
+    };
+    var scenBtn = $("tscen");
+    if (scenBtn) scenBtn.addEventListener("click", function (e) {
+      e.preventDefault();
+      if (!ctx.last || ctx.last.empty) return;
+      var old = D.getElementById("tscenf");
+      if (old) { old.querySelector("input").focus(); return; }
+      var f = D.createElement("form");
+      f.id = "tscenf"; f.className = "eg-scen-form"; f.setAttribute("onsubmit", "return false");
+      f.innerHTML = '<input type="text" maxlength="40" list="tscenl" aria-label="Scenario name" placeholder="Name it, like Base plan" autocomplete="off">' +
+        '<datalist id="tscenl"><option value="Base plan"><option value="With home loan"><option value="After appraisal"></datalist>' +
+        '<button type="submit" class="btn small">Save</button><button type="button" class="lnk" data-x>Cancel</button>' +
+        '<p class="small" id="tscenm" role="status" style="flex-basis:100%;margin:0"></p>';
+      tacts.parentNode.insertBefore(f, tacts.nextSibling);
+      var inp = f.querySelector("input"), msg = f.querySelector("#tscenm");
+      inp.focus();
+      f.querySelector("[data-x]").addEventListener("click", function () { f.remove(); scenBtn.focus(); });
+      f.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var d = T.scenarioData(ctx), res = T.saveScenario(slug, inp.value, d);
+        if (res.error) { msg.textContent = res.error; return; }
+        msg.innerHTML = "Saved as “" + TB.esc(res.name) + "”. Compare scenarios on <a href=\"" + TB.base + "my/#my-scen\">My TaxBachat</a>.";
+        inp.value = "";
+      });
+    });
+
     var on = function (id, fn) { var b = $(id); if (b) b.addEventListener("click", function (e) { e.preventDefault(); if (ctx.last && !ctx.last.empty) fn(b); }); };
     on("tcopy", function (b) { TB.copyText(text(ctx.last), b); });
     on("tlink", function (b) { TB.copyText(link(), b); });

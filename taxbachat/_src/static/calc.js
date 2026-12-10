@@ -92,6 +92,20 @@
     }
     $("#hint").innerHTML = hint;
     $("#hint").hidden = !hint;
+    var cardBtn = $("#egcard");
+    if (!cardBtn) {
+      var wrap = document.createElement("div");
+      wrap.className = "acts2";
+      wrap.innerHTML = '<button type="button" class="btn ghost" id="egcard">Make a share card</button>';
+      $("#hint").parentNode.insertBefore(wrap, $("#hint").nextSibling);
+      cardBtn = $("#egcard");
+      cardBtn.addEventListener("click", function () {
+        var v2 = read(), r2 = compute(v2), w2 = r2.oldTax < r2.newTax ? "old" : "new";
+        var o = r2.income && TB.card.saving(Math.abs(r2.oldTax - r2.newTax), "by choosing the " + (w2 === "new" ? "New" : "Old") + " regime", w2);
+        if (o) TB.card(o);
+      });
+    }
+    cardBtn.parentNode.hidden = !(r.income && diff > 0);
     try {
       var keep = { s: state };
       ids.forEach(function (id) { keep[id] = F[id].value; });

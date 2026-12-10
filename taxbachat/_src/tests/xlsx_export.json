@@ -1,0 +1,54 @@
+{
+ "page": "income-tax-slab-calculator/",
+ "fn": "",
+ "cases": [
+  {
+   "name": "CRC-32 of the ASCII string 123456789 is the standard check value 0xCBF43926 = 3421780262",
+   "eval": "TB.xlsx.crc32(new TextEncoder().encode('123456789'))===3421780262 || 'crc '+TB.xlsx.crc32(new TextEncoder().encode('123456789'))"
+  },
+  {
+   "name": "Zip starts with local-file signature PK 03 04, has 5 fixed parts + 1 per sheet (2 sheets = 7 local headers), then a central directory (PK 01 02) and ends with PK 05 06 counting 7",
+   "eval": "(function(){var parts=function(b){var dv=new DataView(b.buffer,b.byteOffset,b.length),o={},p=0;while(dv.getUint32(p,true)===0x04034b50){var crc=dv.getUint32(p+14,true),sz=dv.getUint32(p+18,true),nl=dv.getUint16(p+26,true),el=dv.getUint16(p+28,true);var nm=new TextDecoder().decode(b.subarray(p+30,p+30+nl));o[nm]={crc:crc,data:b.subarray(p+30+nl+el,p+30+nl+el+sz),txt:new TextDecoder().decode(b.subarray(p+30+nl+el,p+30+nl+el+sz))};p+=30+nl+el+sz;}return {o:o,end:p,dv:dv};};var b=TB.xlsx.build([{name:'A',rows:[['x']]},{name:'B',rows:[['y']]}]);var r=parts(b);var n=Object.keys(r.o).length;var l=b.length;return (b[0]===0x50&&b[1]===0x4B&&b[2]===3&&b[3]===4&&n===7&&r.dv.getUint32(l-22,true)===0x06054b50&&r.dv.getUint16(l-12,true)===7&&r.dv.getUint32(r.end,true)===0x02014b50)||'bad zip: parts '+n;})()"
+  },
+  {
+   "name": "Stored CRC of every part equals the CRC recomputed from its bytes; the central directory repeats the first part's CRC and has local-header offset 0",
+   "eval": "(function(){var parts=function(b){var dv=new DataView(b.buffer,b.byteOffset,b.length),o={},p=0;while(dv.getUint32(p,true)===0x04034b50){var crc=dv.getUint32(p+14,true),sz=dv.getUint32(p+18,true),nl=dv.getUint16(p+26,true),el=dv.getUint16(p+28,true);var nm=new TextDecoder().decode(b.subarray(p+30,p+30+nl));o[nm]={crc:crc,data:b.subarray(p+30+nl+el,p+30+nl+el+sz),txt:new TextDecoder().decode(b.subarray(p+30+nl+el,p+30+nl+el+sz))};p+=30+nl+el+sz;}return {o:o,end:p,dv:dv};};var b=TB.xlsx.build([{name:'A',rows:[['Head','Amt'],['Rent','₹1,23,456']]}]);var r=parts(b);for(var k in r.o){if(r.o[k].crc!==TB.xlsx.crc32(r.o[k].data))return 'crc mismatch '+k;}var c=r.end;return (r.dv.getUint32(c+16,true)===r.o['[Content_Types].xml'].crc&&r.dv.getUint32(c+42,true)===0)||'central dir mismatch';})()"
+  },
+  {
+   "name": "Money string \"₹1,23,456\" becomes the number 123456 (cell has <v>123456</v>, no inline string); \"-₹500\" is -500; \"Rs 1,000.50\" is 1000.5",
+   "eval": "(function(){var parts=function(b){var dv=new DataView(b.buffer,b.byteOffset,b.length),o={},p=0;while(dv.getUint32(p,true)===0x04034b50){var crc=dv.getUint32(p+14,true),sz=dv.getUint32(p+18,true),nl=dv.getUint16(p+26,true),el=dv.getUint16(p+28,true);var nm=new TextDecoder().decode(b.subarray(p+30,p+30+nl));o[nm]={crc:crc,data:b.subarray(p+30+nl+el,p+30+nl+el+sz),txt:new TextDecoder().decode(b.subarray(p+30+nl+el,p+30+nl+el+sz))};p+=30+nl+el+sz;}return {o:o,end:p,dv:dv};};var x=parts(TB.xlsx.build([{name:'A',rows:[['Item','Amount'],['Rent','₹1,23,456'],['Loss','-₹500'],['Fee','Rs 1,000.50']]}])).o['xl/worksheets/sheet1.xml'].txt;return (x.indexOf('<c r=\"B2\"><v>123456</v></c>')>0&&x.indexOf('<c r=\"B3\"><v>-500</v></c>')>0&&x.indexOf('<c r=\"B4\"><v>1000.5</v></c>')>0)||x;})()"
+  },
+  {
+   "name": "Text that only looks like money stays text: 7.1%, 007, 1,2,3 and 12-34 are inline strings (4 of them); a real number 42 stays a number",
+   "eval": "(function(){var parts=function(b){var dv=new DataView(b.buffer,b.byteOffset,b.length),o={},p=0;while(dv.getUint32(p,true)===0x04034b50){var crc=dv.getUint32(p+14,true),sz=dv.getUint32(p+18,true),nl=dv.getUint16(p+26,true),el=dv.getUint16(p+28,true);var nm=new TextDecoder().decode(b.subarray(p+30,p+30+nl));o[nm]={crc:crc,data:b.subarray(p+30+nl+el,p+30+nl+el+sz),txt:new TextDecoder().decode(b.subarray(p+30+nl+el,p+30+nl+el+sz))};p+=30+nl+el+sz;}return {o:o,end:p,dv:dv};};var x=parts(TB.xlsx.build([{name:'A',rows:[['h'],['7.1%','007','1,2,3','12-34',42]]}])).o['xl/worksheets/sheet1.xml'].txt;return ((x.match(/t=\"inlineStr\"/g)||[]).length===5&&x.indexOf('<c r=\"E2\"><v>42</v></c>')>0)||x;})()"
+  },
+  {
+   "name": "Sheet names: 'Q1: Tax/Rent [2026]?*' loses : / [ ] ? * and is at most 31 chars; a 40-character name is cut to its first 31; empty becomes Sheet; duplicate Tax / tax becomes 'tax 2'",
+   "eval": "(function(){var s=TB.xlsx.sheetName;var a=s('Q1: Tax/Rent [2026]?*'),b=s('abcdefghijklmnopqrstuvwxyz0123456789ABCD'),c=s(''),t=[],d=s('Tax',t),e=s('tax',t);return (!/[\\[\\]:*?\\/\\\\]/.test(a)&&a.length<=31&&b==='abcdefghijklmnopqrstuvwxyz01234'&&c==='Sheet'&&d==='Tax'&&e==='tax 2')||[a,b,c,d,e].join('|');})()"
+  },
+  {
+   "name": "Workbook XML lists the sanitised names: 'A/B' becomes 'A B' and the & in 'R&D' is escaped as &amp;",
+   "eval": "(function(){var parts=function(b){var dv=new DataView(b.buffer,b.byteOffset,b.length),o={},p=0;while(dv.getUint32(p,true)===0x04034b50){var crc=dv.getUint32(p+14,true),sz=dv.getUint32(p+18,true),nl=dv.getUint16(p+26,true),el=dv.getUint16(p+28,true);var nm=new TextDecoder().decode(b.subarray(p+30,p+30+nl));o[nm]={crc:crc,data:b.subarray(p+30+nl+el,p+30+nl+el+sz),txt:new TextDecoder().decode(b.subarray(p+30+nl+el,p+30+nl+el+sz))};p+=30+nl+el+sz;}return {o:o,end:p,dv:dv};};var w=parts(TB.xlsx.build([{name:'A/B',rows:[]},{name:'R&D',rows:[]}])).o['xl/workbook.xml'].txt;return (w.indexOf('name=\"A B\"')>0&&w.indexOf('name=\"R&amp;D\"')>0)||w;})()"
+  },
+  {
+   "name": "XML escaping: the cell text a<b & \"c\" > d is written as a&lt;b &amp; &quot;c&quot; &gt; d, is well-formed, and parses back to the original",
+   "eval": "(function(){var parts=function(b){var dv=new DataView(b.buffer,b.byteOffset,b.length),o={},p=0;while(dv.getUint32(p,true)===0x04034b50){var crc=dv.getUint32(p+14,true),sz=dv.getUint32(p+18,true),nl=dv.getUint16(p+26,true),el=dv.getUint16(p+28,true);var nm=new TextDecoder().decode(b.subarray(p+30,p+30+nl));o[nm]={crc:crc,data:b.subarray(p+30+nl+el,p+30+nl+el+sz),txt:new TextDecoder().decode(b.subarray(p+30+nl+el,p+30+nl+el+sz))};p+=30+nl+el+sz;}return {o:o,end:p,dv:dv};};var x=parts(TB.xlsx.build([{name:'A',rows:[['h'],['a<b & \"c\" > d']]}])).o['xl/worksheets/sheet1.xml'].txt;if(x.indexOf('a&lt;b &amp; &quot;c&quot; &gt; d')<0)return x;var d=new DOMParser().parseFromString(x,'application/xml');if(d.querySelector('parsererror'))return 'not well-formed';return d.getElementsByTagName('t')[1].textContent==='a<b & \"c\" > d'||'roundtrip';})()"
+  },
+  {
+   "name": "Every part is well-formed XML; first row is bold (s=1); header 'Description of item' (19 chars) + 2 gives width 21; an empty row is skipped but row numbers are kept (data in row 3)",
+   "eval": "(function(){var parts=function(b){var dv=new DataView(b.buffer,b.byteOffset,b.length),o={},p=0;while(dv.getUint32(p,true)===0x04034b50){var crc=dv.getUint32(p+14,true),sz=dv.getUint32(p+18,true),nl=dv.getUint16(p+26,true),el=dv.getUint16(p+28,true);var nm=new TextDecoder().decode(b.subarray(p+30,p+30+nl));o[nm]={crc:crc,data:b.subarray(p+30+nl+el,p+30+nl+el+sz),txt:new TextDecoder().decode(b.subarray(p+30+nl+el,p+30+nl+el+sz))};p+=30+nl+el+sz;}return {o:o,end:p,dv:dv};};var r=parts(TB.xlsx.build([{name:'A',rows:[['Description of item','n'],[],['x',1]]}])).o;for(var k in r){var d=new DOMParser().parseFromString(r[k].txt,'application/xml');if(d.querySelector('parsererror'))return 'bad '+k;}var x=r['xl/worksheets/sheet1.xml'].txt;return (x.indexOf('<c r=\"A1\" s=\"1\"')>0&&x.indexOf('width=\"21\"')>0&&x.indexOf('<row r=\"3\">')>0&&x.indexOf('<row r=\"2\">')<0)||x;})()"
+  },
+  {
+   "name": "MIME type is the spreadsheetml sheet type, and an empty workbook still builds one sheet (5 fixed parts + 1 = 6)",
+   "eval": "(function(){var parts=function(b){var dv=new DataView(b.buffer,b.byteOffset,b.length),o={},p=0;while(dv.getUint32(p,true)===0x04034b50){var crc=dv.getUint32(p+14,true),sz=dv.getUint32(p+18,true),nl=dv.getUint16(p+26,true),el=dv.getUint16(p+28,true);var nm=new TextDecoder().decode(b.subarray(p+30,p+30+nl));o[nm]={crc:crc,data:b.subarray(p+30+nl+el,p+30+nl+el+sz),txt:new TextDecoder().decode(b.subarray(p+30+nl+el,p+30+nl+el+sz))};p+=30+nl+el+sz;}return {o:o,end:p,dv:dv};};return (TB.xlsx.mime==='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'&&Object.keys(parts(TB.xlsx.build([])).o).length===6)||'bad';})()"
+  },
+  {
+   "name": "Non-ASCII survives: the text ₹ and Hindi कर round-trip through UTF-8 in the sheet part",
+   "eval": "(function(){var parts=function(b){var dv=new DataView(b.buffer,b.byteOffset,b.length),o={},p=0;while(dv.getUint32(p,true)===0x04034b50){var crc=dv.getUint32(p+14,true),sz=dv.getUint32(p+18,true),nl=dv.getUint16(p+26,true),el=dv.getUint16(p+28,true);var nm=new TextDecoder().decode(b.subarray(p+30,p+30+nl));o[nm]={crc:crc,data:b.subarray(p+30+nl+el,p+30+nl+el+sz),txt:new TextDecoder().decode(b.subarray(p+30+nl+el,p+30+nl+el+sz))};p+=30+nl+el+sz;}return {o:o,end:p,dv:dv};};var x=parts(TB.xlsx.build([{name:'A',rows:[['h'],['₹ कर']]}])).o['xl/worksheets/sheet1.xml'].txt;return x.indexOf('₹ कर')>0||x;})()"
+  },
+  {
+   "name": "A tool page with a CSV result has the Download Excel button right after Download CSV",
+   "eval": "(function(){var c=document.getElementById('tcsv');return !!(c&&c.nextSibling&&c.nextSibling.classList.contains('xlsxbtn')&&c.nextSibling.textContent.indexOf('Excel')>0)||'no excel button';})()"
+  }
+ ]
+}

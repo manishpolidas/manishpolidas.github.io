@@ -147,7 +147,7 @@ It returns `r` (every key optional):
 | `notes` | `[html]` small print under the result |
 | `n` | `{name: number}`: the figures your tests check |
 | `text`, `share` | text for "Copy result" and WhatsApp (both have sensible defaults) |
-| `csv` | `[[...]]` rows for "Download CSV for Excel" |
+| `csv` | `[[...]]` rows for "Download CSV for Excel" and "Download Excel (.xlsx)" (the second button is added by tools.js) |
 
 Numbers in `rows`, `table`, `cmp` and `work` are shown as rupees; pass strings for anything else ("7.1%", "2031",
 "45 days"). Escape anything the user typed with `TB.esc()` before it goes into HTML.
@@ -159,7 +159,9 @@ values (except text areas), WhatsApp, print to PDF, CSV, favourites, the profile
 
 Helpers in `TB.T`: `money(n)` ₹1,50,000; `lakh(n)` ₹1.5 lakh; `pct(0.0712)` 7.12%; `val(x)`; `table(t)`;
 `bars([[label, value, share 0..1, "win"|"acc"|"mu"]])`; `list(v, key)`; `csv(rows, name)`; `data()`;
-`strip(html)`. Also `TB.esc`, `TB.inr`, `TB.ics(events, filename)` (calendar file, see `site.js`), `TB.profile`.
+`strip(html)`; `xlsx(rows, filename, sheetTitle)` (a real .xlsx of the same rows). Also `TB.xlsx(sheets, filename)`
+(`sheets` is `[{name, rows}]`; money strings like "₹1,23,456" become numbers, first row bold; `TB.xlsx.build(sheets)` returns the
+bytes), `TB.esc`, `TB.inr`, `TB.ics(events, filename)` (calendar file, see `site.js`), `TB.profile`.
 
 ### The tax engine: `TB.tax`
 

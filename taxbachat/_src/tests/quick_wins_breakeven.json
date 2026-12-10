@@ -1,0 +1,29 @@
+{
+  "page": "regime-breakeven-finder/",
+  "fn": "regime-breakeven-finder",
+  "cases": [
+    {"name": "Nothing typed: no result yet", "in": {}, "expect": {"empty": true}},
+    {"name": "Salary 15,00,000: new taxable 14,25,000 → 20,000 + 40,000 + 2,25,000 × 15% = 93,750, × 1.04 = 97,500. Old at 5,43,748 of deductions: taxable 9,06,252 → 12,500 + 4,06,252 × 20% = 93,750.4 → 97,500; one rupee less deduction gives 97,501, so the breakeven is 5,43,748. Usual 80C + 80D = 1,75,000, so 3,68,748 more",
+     "in": {"sal": 1500000}, "expect": {"n.newT": 97500, "n.oldT": 97500, "n.d": 543748, "n.usual": 175000, "n.need": 368748, "n.nil": 0, "verdict": "~more than"}},
+    {"name": "At the breakeven both regimes are within ₹1, and one rupee less deduction makes the old regime dearer",
+     "eval": "var d=TB.calc['regime-breakeven-finder'](Object.assign(TB.T.read(document.getElementById('tf')),{sal:1500000})).n.d; var a=TB.tax.compute({regime:'old',salary:1500000,dedOld:d}).total, b=TB.tax.compute({regime:'new',salary:1500000}).total, c=TB.tax.compute({regime:'old',salary:1500000,dedOld:d-1}).total; Math.abs(a-b)<=1 && c>b ? true : 'old '+a+' new '+b+' one less '+c"},
+    {"name": "Salary 12,00,000: new taxable 11,25,000 is within the 12 lakh rebate limit, so tax is nil and there is no breakeven",
+     "in": {"sal": 1200000}, "expect": {"n.nil": 1, "n.newT": 0, "verdict": "~no tax", "hint": "~No breakeven"}},
+    {"name": "Salary 12,75,000: taxable exactly 12,00,000, the rebate takes all 60,000, nil",
+     "in": {"sal": 1275000}, "expect": {"n.nil": 1, "n.newT": 0}},
+    {"name": "Salary 13,00,000: taxable 12,25,000, slab tax 63,750 but marginal relief caps it at 25,000 (income over 12 lakh), × 1.04 = 26,000",
+     "in": {"sal": 1300000}, "expect": {"n.newT": 26000, "n.nil": 0}},
+    {"name": "Rent 25,000 a month in a big city, basic 50% of 15,00,000 = 7,50,000: HRA received 3,75,000; rent 3,00,000 − 75,000 = 2,25,000; 50% of basic 3,75,000; least 2,25,000. All caps: 2,25,000 + 1,50,000 + 25,000 + 0 + 50,000 + 25,000 + 2,00,000 = 6,75,000, above the 5,43,748 breakeven",
+     "in": {"sal": 1500000, "rent": 25000, "city": "metro"}, "expect": {"n.hra": 225000, "n.max": 675000, "n.reach": 1}},
+    {"name": "Outside the big cities, rent 15,000 a month: rent 1,80,000 − 75,000 = 1,05,000; 40% of basic 3,00,000; HRA received 3,00,000; least 1,05,000",
+     "in": {"sal": 1500000, "rent": 15000, "city": "other"}, "expect": {"n.hra": 105000}},
+    {"name": "Age 60 to 79, salary 15,00,000: new tax 97,500 → 93,750 before cess; old exemption 3 lakh: 10,000 + 20% × (T − 5,00,000) = 93,750 → T = 9,18,750; deductions 14,50,000 − 9,18,750 = 5,31,250, or 5,31,248 because tax rounds to the rupee (T = 9,18,752 still gives 93,750.4, which rounds to 97,500). Usual 80C + senior 80D = 2,00,000",
+     "in": {"sal": 1500000, "age": "60"}, "expect": {"n.d": 531248, "n.usual": 200000}},
+    {"name": "Employer NPS 3,00,000 on basic 10,00,000 is capped: 14% = 1,40,000 in the new regime (taxable 17,85,000 → 20,000 + 40,000 + 60,000 + 37,000 = 1,57,000, × 1.04 = 1,63,280) and 10% = 1,00,000 in the old. Max = 1,50,000 + 25,000 + 1,00,000 + 50,000 + 25,000 + 2,00,000 = 5,50,000",
+     "in": {"sal": 2000000, "enps": 300000}, "expect": {"n.newT": 163280, "n.max": 550000}},
+    {"name": "Salary 25,00,000: new taxable 24,25,000 → 20,000 + 40,000 + 60,000 + 80,000 + 1,00,000 + 25,000 × 30% = 3,07,500, × 1.04 = 3,19,800; old matches at taxable 16,50,000 (12,500 + 1,00,000 + 6,50,000 × 30% = 3,07,500), so deductions 24,50,000 − 16,50,000 = 8,00,000, more than anyone can claim: new regime wins at every level",
+     "in": {"sal": 2500000}, "expect": {"n.newT": 319800, "n.d": 800000, "n.reach": 0, "verdict": "~more than"}},
+    {"name": "A monthly figure typed as salary is refused",
+     "in": {"sal": 40000}, "expect": {"empty": true, "emptySub": "~whole year"}}
+  ]
+}

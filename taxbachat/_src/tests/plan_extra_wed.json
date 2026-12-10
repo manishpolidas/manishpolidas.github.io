@@ -1,0 +1,158 @@
+{
+ "page": "marriage-expense-planner/",
+ "fn": "marriage-expense-planner",
+ "tol": 1,
+ "cases": [
+  {
+   "name": "₹16L today (5+4+2+3+1+1), 2 years, 10% inflation: 16L × 1.21 = ₹19.36L; less ₹1L = 18.36L; /24 = ₹76,500; jewellery 3L × 1.21 = ₹3,63,000",
+   "in": {
+    "venue": 500000,
+    "food": 400000,
+    "clothes": 200000,
+    "jewel": 300000,
+    "travel": 100000,
+    "other": 100000,
+    "years": 2,
+    "save": 100000,
+    "infl": 10,
+    "ret": 0,
+    "gother": 0,
+    "gcash": 0
+   },
+   "expect": {
+    "n.today": 1600000,
+    "n.future": 1936000,
+    "n.short": 1836000,
+    "n.monthly": 76500,
+    "n.jewelFuture": 363000
+   }
+  },
+  {
+   "name": "₹12L in 1 year, no inflation or return: ₹1,00,000 a month",
+   "in": {
+    "venue": 1200000,
+    "food": 0,
+    "clothes": 0,
+    "jewel": 0,
+    "travel": 0,
+    "other": 0,
+    "years": 1,
+    "save": 0,
+    "infl": 0,
+    "ret": 0,
+    "gother": 0,
+    "gcash": 0
+   },
+   "expect": {
+    "n.monthly": 100000
+   }
+  },
+  {
+   "name": "₹10L in a year with 12% return: 12 monthly deposits grow to ₹10L",
+   "eval": "(function(){var f=TB.calc['marriage-expense-planner'],v={venue:1000000,food:0,clothes:0,jewel:0,travel:0,other:0,years:1,save:0,infl:0,ret:12,gother:0,gcash:0,_given:{infl:1,ret:1}};var r=f(v),j=Math.pow(1.12,1/12)-1,b=0;for(var i=0;i<12;i++)b=b*(1+j)+r.n.monthly;return Math.abs(b-1000000)<20?true:'12 deposits grow to '+b;})()"
+  },
+  {
+   "name": "Wedding now: ₹5L less ₹1L saved is due now, no monthly figure",
+   "in": {
+    "venue": 500000,
+    "food": 0,
+    "clothes": 0,
+    "jewel": 0,
+    "travel": 0,
+    "other": 0,
+    "years": 0,
+    "save": 100000,
+    "infl": 0,
+    "ret": 0,
+    "gother": 0,
+    "gcash": 0
+   },
+   "expect": {
+    "n.short": 400000,
+    "n.lump": 400000,
+    "n.monthly": 0
+   }
+  },
+  {
+   "name": "₹60,000 from friends at other times: over ₹50,000, so all taxable",
+   "in": {
+    "venue": 500000,
+    "food": 0,
+    "clothes": 0,
+    "jewel": 0,
+    "travel": 0,
+    "other": 0,
+    "years": 2,
+    "save": 0,
+    "infl": 0,
+    "ret": 0,
+    "gother": 60000,
+    "gcash": 0
+   },
+   "expect": {
+    "n.taxableGifts": 60000
+   }
+  },
+  {
+   "name": "Exactly ₹50,000 from friends is not over the line",
+   "in": {
+    "venue": 500000,
+    "food": 0,
+    "clothes": 0,
+    "jewel": 0,
+    "travel": 0,
+    "other": 0,
+    "years": 2,
+    "save": 0,
+    "infl": 0,
+    "ret": 0,
+    "gother": 50000,
+    "gcash": 0
+   },
+   "expect": {
+    "n.taxableGifts": 0
+   }
+  },
+  {
+   "name": "Savings of ₹10L exceed the ₹5L budget: nothing to save",
+   "in": {
+    "venue": 500000,
+    "food": 0,
+    "clothes": 0,
+    "jewel": 0,
+    "travel": 0,
+    "other": 0,
+    "years": 2,
+    "save": 1000000,
+    "infl": 0,
+    "ret": 0,
+    "gother": 0,
+    "gcash": 0
+   },
+   "expect": {
+    "n.short": 0,
+    "n.monthly": 0
+   }
+  },
+  {
+   "name": "Nothing entered: empty",
+   "in": {
+    "venue": 0,
+    "food": 0,
+    "clothes": 0,
+    "jewel": 0,
+    "travel": 0,
+    "other": 0,
+    "years": 2,
+    "save": 0,
+    "infl": 0,
+    "ret": 0,
+    "gother": 0,
+    "gcash": 0
+   },
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

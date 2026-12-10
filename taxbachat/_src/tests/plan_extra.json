@@ -1,0 +1,215 @@
+{
+ "page": "health-insurance-cover-calculator/",
+ "fn": "health-insurance-cover-calculator",
+ "tol": 1,
+ "cases": [
+  {
+   "name": "Metro placeholder ₹10L × 1.1^5 (1.61051) = ₹16,10,510; no cover: gap the same; base ₹5L; top-up 16,10,510 − 5,00,000 = 11,10,510 rounded up to ₹15L",
+   "in": {
+    "ages": "35, 33, 5",
+    "tier": "metro",
+    "pers": 0,
+    "emp": 0,
+    "bill": 0,
+    "infl": 10,
+    "years": 5
+   },
+   "expect": {
+    "n.target": 1610510,
+    "n.gap": 1610510,
+    "n.addBase": 500000,
+    "n.top": 1500000,
+    "n.deductible": 500000
+   }
+  },
+  {
+   "name": "Oldest 50 (×1.15): 16,10,510 × 1.15 = ₹18,52,087",
+   "in": {
+    "ages": "50, 48",
+    "tier": "metro",
+    "pers": 0,
+    "emp": 0,
+    "bill": 0,
+    "infl": 10,
+    "years": 5
+   },
+   "expect": {
+    "n.target": 1852087
+   }
+  },
+  {
+   "name": "Oldest 62 (×1.3) and a pre-existing condition (×1.25): 16,10,510 × 1.625 = ₹26,17,079",
+   "in": {
+    "ages": "62, 58",
+    "tier": "metro",
+    "pers": 0,
+    "emp": 0,
+    "bill": 0,
+    "infl": 10,
+    "years": 5,
+    "cond": true
+   },
+   "expect": {
+    "n.target": 2617079
+   }
+  },
+  {
+   "name": "Smaller city placeholder ₹5L × 1.61051 = ₹8,05,255; ₹10L personal cover: no gap, nothing to add",
+   "in": {
+    "ages": "35, 33, 5",
+    "tier": "other",
+    "pers": 1000000,
+    "emp": 0,
+    "bill": 0,
+    "infl": 10,
+    "years": 5
+   },
+   "expect": {
+    "n.target": 805255,
+    "n.gap": 0,
+    "n.addBase": 0,
+    "n.top": 0
+   }
+  },
+  {
+   "name": "₹20L employer cover only: gap 0 with it, ₹16,10,510 without; base ₹5L to add; no top-up",
+   "in": {
+    "ages": "35, 33, 5",
+    "tier": "metro",
+    "pers": 0,
+    "emp": 2000000,
+    "bill": 0,
+    "infl": 10,
+    "years": 5
+   },
+   "expect": {
+    "n.gap": 0,
+    "n.gapSafe": 1610510,
+    "n.addBase": 500000,
+    "n.top": 0
+   }
+  },
+  {
+   "name": "Recent bill ₹12L beats the ₹10L placeholder: 12L × 1.61051 = ₹19,32,612",
+   "in": {
+    "ages": "35, 33, 5",
+    "tier": "metro",
+    "pers": 0,
+    "emp": 0,
+    "bill": 1200000,
+    "infl": 10,
+    "years": 5
+   },
+   "expect": {
+    "n.target": 1932612
+   }
+  },
+  {
+   "name": "Parents 65 and 62, no cover: ₹10L × 1.61051 × 1.3 = ₹20,93,663; top-up 20,93,663 − 5L = 15,93,663 up to ₹20L",
+   "in": {
+    "ages": "35",
+    "tier": "metro",
+    "pers": 0,
+    "emp": 0,
+    "bill": 0,
+    "infl": 10,
+    "years": 5,
+    "parents": true,
+    "pages": "65, 62"
+   },
+   "expect": {
+    "n.targetPar": 2093663,
+    "n.gapPar": 2093663,
+    "n.topPar": 2000000
+   }
+  },
+  {
+   "name": "Premium ₹20,000 for you (limit ₹25,000) and ₹30,000 for a parent of 65 (limit ₹50,000): 80D ₹50,000. Old-regime tax on ₹10L is 12,500 + 1,00,000 = 1,12,500 × 1.04 = 1,17,000; on ₹9.5L 1,02,500 × 1.04 = 1,06,600; saved ₹10,400",
+   "in": {
+    "ages": "35, 33, 5",
+    "tier": "metro",
+    "pers": 0,
+    "emp": 0,
+    "bill": 0,
+    "infl": 10,
+    "years": 5,
+    "parents": true,
+    "pages": "65",
+    "prem": 20000,
+    "pprem": 30000,
+    "inc": 1000000
+   },
+   "expect": {
+    "n.d80": 50000,
+    "n.saved": 10400
+   }
+  },
+  {
+   "name": "Premium ₹40,000 under 60 is capped at ₹25,000; tax on ₹9.75L: 12,500 + 95,000 = 1,07,500 × 1.04 = 1,11,800; saved 1,17,000 − 1,11,800 = ₹5,200",
+   "in": {
+    "ages": "35, 33, 5",
+    "tier": "metro",
+    "pers": 0,
+    "emp": 0,
+    "bill": 0,
+    "infl": 10,
+    "years": 5,
+    "prem": 40000,
+    "inc": 1000000
+   },
+   "expect": {
+    "n.d80": 25000,
+    "n.saved": 5200,
+    "n.limS": 25000
+   }
+  },
+  {
+   "name": "Age 62 raises the limit to ₹50,000; ₹60,000 premium counts ₹50,000",
+   "in": {
+    "ages": "62",
+    "tier": "metro",
+    "pers": 0,
+    "emp": 0,
+    "bill": 0,
+    "infl": 10,
+    "years": 5,
+    "prem": 60000
+   },
+   "expect": {
+    "n.d80": 50000,
+    "n.limS": 50000
+   }
+  },
+  {
+   "name": "Parent premium is ignored when parents are not covered",
+   "in": {
+    "ages": "35, 33, 5",
+    "tier": "metro",
+    "pers": 0,
+    "emp": 0,
+    "bill": 0,
+    "infl": 10,
+    "years": 5,
+    "pprem": 30000
+   },
+   "expect": {
+    "n.d80": 0
+   }
+  },
+  {
+   "name": "No ages: empty",
+   "in": {
+    "ages": "",
+    "tier": "metro",
+    "pers": 0,
+    "emp": 0,
+    "bill": 0,
+    "infl": 10,
+    "years": 5
+   },
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

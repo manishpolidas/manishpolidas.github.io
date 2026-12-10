@@ -1,0 +1,147 @@
+{
+ "page": "education-cost-planner/",
+ "fn": "education-cost-planner",
+ "tol": 1,
+ "cases": [
+  {
+   "name": "Age 8, UG starts at 18: 10 years = 120 months; no inflation or return; ₹12L − ₹2L saved = ₹10L; ₹10L / 120 = ₹8,333",
+   "in": {
+    "age": 8,
+    "course": "ug",
+    "cost": 1200000,
+    "save": 200000,
+    "infl": 0,
+    "ret": 0
+   },
+   "expect": {
+    "n.future": 1200000,
+    "n.short": 1000000,
+    "n.monthly": 8333
+   }
+  },
+  {
+   "name": "Age 20, PG at 22, ₹10L today, 10% inflation, no return: 5L × 1.21 + 5L × 1.331 = 6,05,000 + 6,65,500 = ₹12,70,500; /24 = ₹52,937.5",
+   "in": {
+    "age": 20,
+    "course": "pg",
+    "cost": 1000000,
+    "save": 0,
+    "infl": 10,
+    "ret": 0
+   },
+   "expect": {
+    "n.future": 1270500,
+    "n.first": 605000,
+    "n.monthly": 52938
+   }
+  },
+  {
+   "name": "Same with 10% return and ₹1L saved: corpus 6,05,000 + 6,65,500/1.1 = ₹12,10,000; savings 1L × 1.21 = 1,21,000; short ₹10,89,000; 24 monthly deposits at (1.1^(1/12) − 1) grow to it",
+   "eval": "(function(){var f=TB.calc['education-cost-planner'],v={age:20,course:'pg',cost:1000000,save:100000,infl:10,ret:10,_given:{age:1,cost:1,save:1,infl:1,ret:1}};var r=f(v),j=Math.pow(1.1,1/12)-1,b=0;for(var i=0;i<24;i++)b=b*(1+j)+r.n.monthly;if(Math.abs(r.n.corpus-1210000)>1)return 'corpus '+r.n.corpus;if(Math.abs(r.n.short-1089000)>1)return 'short '+r.n.short;return Math.abs(b-1089000)<30?true:'24 monthly deposits grow to '+b;})()"
+  },
+  {
+   "name": "Age 19 in a 4-year UG (ends 22): 3 years left, 3L a year = ₹9L; ₹3L saved: ₹6L needed now, no months to save",
+   "in": {
+    "age": 19,
+    "course": "ug",
+    "cost": 1200000,
+    "save": 300000,
+    "infl": 0,
+    "ret": 0
+   },
+   "expect": {
+    "n.future": 900000,
+    "n.short": 600000,
+    "n.lump": 600000,
+    "n.monthly": 0
+   }
+  },
+  {
+   "name": "Age 25: UG is over: empty",
+   "in": {
+    "age": 25,
+    "course": "ug",
+    "cost": 1200000,
+    "save": 0,
+    "infl": 0,
+    "ret": 0
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Savings ₹20L exceed the ₹12L cost: nothing to save",
+   "in": {
+    "age": 8,
+    "course": "ug",
+    "cost": 1200000,
+    "save": 2000000,
+    "infl": 0,
+    "ret": 0
+   },
+   "expect": {
+    "n.short": 0,
+    "n.monthly": 0
+   }
+  },
+  {
+   "name": "Abroad PG at 22, child 20, ₹40L today: year 1 = ₹20L; TCS 2% of (20L − 10L) = ₹20,000",
+   "in": {
+    "age": 20,
+    "course": "abroad",
+    "cost": 4000000,
+    "save": 0,
+    "infl": 0,
+    "ret": 0
+   },
+   "expect": {
+    "n.first": 2000000,
+    "n.tcs1": 20000
+   }
+  },
+  {
+   "name": "School, child 10: 7 years left to 17 at 1.5L = ₹10.5L, due now",
+   "in": {
+    "age": 10,
+    "course": "school",
+    "cost": 1800000,
+    "save": 0,
+    "infl": 0,
+    "ret": 0
+   },
+   "expect": {
+    "n.future": 1050000,
+    "n.lump": 1050000
+   }
+  },
+  {
+   "name": "A newborn (age 0), UG: 18 years = 216 months; 12L / 216 = ₹5,556",
+   "in": {
+    "age": 0,
+    "course": "ug",
+    "cost": 1200000,
+    "save": 0,
+    "infl": 0,
+    "ret": 0
+   },
+   "expect": {
+    "n.monthly": 5556
+   }
+  },
+  {
+   "name": "No age typed: empty",
+   "in": {
+    "age": "",
+    "course": "ug",
+    "cost": 1200000,
+    "save": 0,
+    "infl": 0,
+    "ret": 0
+   },
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

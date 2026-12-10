@@ -1,0 +1,418 @@
+{
+ "page": "chit-fund-return-calculator/",
+ "fn": "chit-fund-return-calculator",
+ "tol": 0.0001,
+ "cases": [
+  {
+   "name": "Toy chit ₹3,000, 3 members, 10% commission, 10% flat discount, month 1: pot 2,700, flows +1,700, −1,000, −1,000; x²+x−1.7=0, x=0.89642, monthly 11.554%",
+   "in": {
+    "chit": 3000,
+    "members": 3,
+    "comm": 10,
+    "take": 1,
+    "pat": "flat",
+    "d1": 10,
+    "dn": 0,
+    "dlist": "",
+    "mode": "same",
+    "nodiv": false,
+    "fdr": 7,
+    "loanr": 14,
+    "salary": 0
+   },
+   "expect": {
+    "n.rm": 0.115544,
+    "n.ra": 2.713969,
+    "n.paid": 3000,
+    "n.recv": 2700,
+    "n.borrowed": 1,
+    "verdict": "~borrowed"
+   }
+  },
+  {
+   "name": "Same chit, month 3: flows −1,000, −1,000, +1,700; y²+y−1.7=0, y=0.89642, monthly −10.358%, so you lose",
+   "in": {
+    "chit": 3000,
+    "members": 3,
+    "comm": 10,
+    "take": 3,
+    "pat": "flat",
+    "d1": 10,
+    "dn": 0,
+    "dlist": "",
+    "mode": "same",
+    "nodiv": false,
+    "fdr": 7,
+    "loanr": 14,
+    "salary": 0
+   },
+   "expect": {
+    "n.rm": -0.103576,
+    "n.borrowed": 0,
+    "verdict": "~lost"
+   }
+  },
+  {
+   "name": "Last-month taker, no discount, no commission: pay 3 × 1,000 and get 3,000 back, so 0%",
+   "in": {
+    "chit": 3000,
+    "members": 3,
+    "comm": 0,
+    "take": 3,
+    "pat": "flat",
+    "d1": 0,
+    "dn": 0,
+    "dlist": "",
+    "mode": "same",
+    "nodiv": false,
+    "fdr": 7,
+    "loanr": 14,
+    "salary": 0
+   },
+   "expect": {
+    "n.rm": 0,
+    "n.ra": 0,
+    "verdict": "~earned 0%"
+   }
+  },
+  {
+   "name": "First-month taker, no discount, no commission: get 3,000 less 1,000 paid, then pay 2 × 1,000, so 0%",
+   "in": {
+    "chit": 3000,
+    "members": 3,
+    "comm": 0,
+    "take": 1,
+    "pat": "flat",
+    "d1": 0,
+    "dn": 0,
+    "dlist": "",
+    "mode": "same",
+    "nodiv": false,
+    "fdr": 7,
+    "loanr": 14,
+    "salary": 0
+   },
+   "expect": {
+    "n.rm": 0,
+    "n.ra": 0,
+    "n.borrowed": 1,
+    "verdict": "~borrowed at 0%"
+   }
+  },
+  {
+   "name": "Flat 10% discount, no commission: dividend 100 each month cancels the discount, flows −900, −900, +1,800, so 0% for every month",
+   "in": {
+    "chit": 3000,
+    "members": 3,
+    "comm": 0,
+    "take": 3,
+    "pat": "flat",
+    "d1": 10,
+    "dn": 0,
+    "dlist": "",
+    "mode": "same",
+    "nodiv": false,
+    "fdr": 7,
+    "loanr": 14,
+    "salary": 0
+   },
+   "expect": {
+    "n.rm": 0,
+    "n.first": 0,
+    "n.last": 0,
+    "n.paid": 2700
+   }
+  },
+  {
+   "name": "Falling 20, 10, 0%, no commission, month 3: dividends 200, 100, 0; pay 800, 900, 1,000 and get 3,000: 2,000x²−900x−800=0, x=0.89628, monthly 11.57%",
+   "in": {
+    "chit": 3000,
+    "members": 3,
+    "comm": 0,
+    "take": 3,
+    "pat": "fall",
+    "d1": 20,
+    "dn": 0,
+    "dlist": "",
+    "mode": "same",
+    "nodiv": false,
+    "fdr": 7,
+    "loanr": 14,
+    "salary": 0
+   },
+   "expect": {
+    "n.rm": 0.115715,
+    "n.ra": 2.720833,
+    "n.borrowed": 0,
+    "verdict": "~earned"
+   }
+  },
+  {
+   "name": "Same falling bids, month 1: flows 3,000 × 0.8 − 800 = +1,600, −900, −1,000; monthly 12.04%, a borrowing cost",
+   "in": {
+    "chit": 3000,
+    "members": 3,
+    "comm": 0,
+    "take": 1,
+    "pat": "fall",
+    "d1": 20,
+    "dn": 0,
+    "dlist": "",
+    "mode": "same",
+    "nodiv": false,
+    "fdr": 7,
+    "loanr": 14,
+    "salary": 0
+   },
+   "expect": {
+    "n.rm": 0.120358,
+    "n.borrowed": 1
+   }
+  },
+  {
+   "name": "Dividend cuts the NEXT instalment, flat 10%, month 1: pay 1,000, 900, 900 and get 100 back at the end; flows +1,700, −900, −800 give 0%",
+   "in": {
+    "chit": 3000,
+    "members": 3,
+    "comm": 0,
+    "take": 1,
+    "pat": "flat",
+    "d1": 10,
+    "dn": 0,
+    "dlist": "",
+    "mode": "next",
+    "nodiv": false,
+    "fdr": 7,
+    "loanr": 14,
+    "salary": 0
+   },
+   "expect": {
+    "n.rm": 0,
+    "n.paid": 2700,
+    "n.recv": 2700
+   }
+  },
+  {
+   "name": "No dividend after taking the pot, falling 20, 10, 0, month 1: pot 2,400, flows +1,400, −1,000, −1,000; x²+x−1.4=0, monthly 27.47%, annual over 1,000%",
+   "in": {
+    "chit": 3000,
+    "members": 3,
+    "comm": 0,
+    "take": 1,
+    "pat": "fall",
+    "d1": 20,
+    "dn": 0,
+    "dlist": "",
+    "mode": "same",
+    "nodiv": true,
+    "fdr": 7,
+    "loanr": 14,
+    "salary": 0
+   },
+   "expect": {
+    "n.rm": 0.274659,
+    "n.paid": 3000,
+    "n.recv": 2400,
+    "verdict": "~over 1,000%"
+   }
+  },
+  {
+   "name": "Own list 20, 10, 10, month 3: pay 800, 900, 900 and get 2,700: flows −800, −900, +1,800, monthly 3.95%",
+   "in": {
+    "chit": 3000,
+    "members": 3,
+    "comm": 0,
+    "take": 3,
+    "pat": "list",
+    "d1": 10,
+    "dn": 0,
+    "dlist": "20, 10, 10",
+    "mode": "same",
+    "nodiv": false,
+    "fdr": 7,
+    "loanr": 14,
+    "salary": 0
+   },
+   "expect": {
+    "n.rm": 0.039501
+   }
+  },
+  {
+   "name": "A shorter list 20, 10 repeats its last value, so it gives the same 3.95% and says so",
+   "in": {
+    "chit": 3000,
+    "members": 3,
+    "comm": 0,
+    "take": 3,
+    "pat": "list",
+    "d1": 10,
+    "dn": 0,
+    "dlist": "20, 10",
+    "mode": "same",
+    "nodiv": false,
+    "fdr": 7,
+    "loanr": 14,
+    "salary": 0
+   },
+   "expect": {
+    "n.rm": 0.039501,
+    "notes": "~fewer than 3"
+   }
+  },
+  {
+   "name": "Discount 2% is below the 10% commission and is raised to 10%, same as the toy chit: monthly 11.554%",
+   "in": {
+    "chit": 3000,
+    "members": 3,
+    "comm": 10,
+    "take": 1,
+    "pat": "flat",
+    "d1": 2,
+    "dn": 0,
+    "dlist": "",
+    "mode": "same",
+    "nodiv": false,
+    "fdr": 7,
+    "loanr": 14,
+    "salary": 0
+   },
+   "expect": {
+    "n.rm": 0.115544,
+    "notes": "~raised to the commission"
+   }
+  },
+  {
+   "name": "Default chit ₹10L, 40 members, 5% commission, bids falling 20% to 5%, month 10 (dividend next month): 12.72% a year, a borrowing cost",
+   "in": {
+    "chit": 1000000,
+    "members": 40,
+    "comm": 5,
+    "take": 10,
+    "pat": "fall",
+    "d1": 20,
+    "dn": 5,
+    "dlist": "",
+    "mode": "next",
+    "nodiv": false,
+    "fdr": 7,
+    "loanr": 14,
+    "salary": 0
+   },
+   "expect": {
+    "n.ra": 0.127218,
+    "n.first": 0.093592,
+    "n.last": 0.016878,
+    "n.bars": 40,
+    "n.borrowed": 1,
+    "n.inst": 25000
+   }
+  },
+  {
+   "name": "Month 10 is outside a 5-member chit: asks for a valid month",
+   "in": {
+    "chit": 3000,
+    "members": 5,
+    "comm": 0,
+    "take": 10,
+    "pat": "flat",
+    "d1": 10,
+    "dn": 0,
+    "dlist": "",
+    "mode": "same",
+    "nodiv": false,
+    "fdr": 7,
+    "loanr": 14,
+    "salary": 0
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "One member is not a chit",
+   "in": {
+    "chit": 3000,
+    "members": 1,
+    "comm": 0,
+    "take": 1,
+    "pat": "flat",
+    "d1": 10,
+    "dn": 0,
+    "dlist": "",
+    "mode": "same",
+    "nodiv": false,
+    "fdr": 7,
+    "loanr": 14,
+    "salary": 0
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Pasted list that is not numbers gives a prompt, not NaN",
+   "in": {
+    "chit": 3000,
+    "members": 3,
+    "comm": 0,
+    "take": 1,
+    "pat": "list",
+    "d1": 10,
+    "dn": 0,
+    "dlist": "abc",
+    "mode": "same",
+    "nodiv": false,
+    "fdr": 7,
+    "loanr": 14,
+    "salary": 0
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "FD at 6% against the toy chit month 3: flows −1,000, −1,000, +1,700 carried at 1.06^(1/12) = 1.0048676 a month: −1,009.76 − 1,004.87 + 1,700 = −314.63",
+   "in": {
+    "chit": 3000,
+    "members": 3,
+    "comm": 10,
+    "take": 3,
+    "pat": "flat",
+    "d1": 10,
+    "dn": 0,
+    "dlist": "",
+    "mode": "same",
+    "nodiv": false,
+    "fdr": 6,
+    "loanr": 6,
+    "salary": 0
+   },
+   "expect": {
+    "n.vsFd": -314.63,
+    "n.vsLn": -314.63
+   },
+   "tol": 0.01
+  },
+  {
+   "name": "Salary ₹15L new regime: taxable 14.25L is in the 15% slab, 15.6% with cess, so a 7% FD pays 7 × 0.844 = 5.908% after tax",
+   "in": {
+    "chit": 3000,
+    "members": 3,
+    "comm": 10,
+    "take": 3,
+    "pat": "flat",
+    "d1": 10,
+    "dn": 0,
+    "dlist": "",
+    "mode": "same",
+    "nodiv": false,
+    "fdr": 7,
+    "loanr": 14,
+    "salary": 1500000
+   },
+   "expect": {
+    "n.fdPost": 0.05908
+   }
+  }
+ ]
+}

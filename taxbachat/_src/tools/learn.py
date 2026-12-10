@@ -901,7 +901,7 @@ CSS_TIPS = CSS_COMMON + """
 .learn-mo{margin:28px 0 0}
 .learn-mo h2{font-size:20px;margin:0 0 6px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
 .learn-mo.learn-cur h2{border-bottom-color:var(--acc)}
-.learn-mo .learn-pill{display:inline-block;margin-left:10px;padding:1px 10px;border-radius:12px;background:var(--acc);color:var(--ink);font:600 13px var(--f);vertical-align:middle}
+.learn-mo .learn-pill{display:inline-block;margin-left:10px;padding:1px 10px;border-radius:12px;background:var(--acc);color:var(--onAcc);font:600 13px var(--f);vertical-align:middle}
 .learn-sec{margin-left:0;font-size:13px;color:var(--muted);font-weight:400}
 .learn-l{list-style:none;margin:0;padding:0}
 .learn-i{display:grid;grid-template-columns:58px minmax(0,1fr);gap:4px 14px;padding:14px 0;border-bottom:1px solid var(--hair)}

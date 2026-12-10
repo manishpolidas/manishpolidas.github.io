@@ -1215,7 +1215,7 @@ def fld(fid, label, small="", ph="0", *, dec=False, neg=False, p=None, val="", k
     """An amount field. dec keeps decimals (rates, years), neg allows a minus (losses), p ties it to the
     profile key p, kind="text" for words instead of an amount."""
     a = (" data-dec" if dec else "") + (" data-neg" if neg else "") + _pa(p)
-    a += f' data-kind="{kind}"' if kind != "num" else (' inputmode="decimal"' if not neg else "")
+    a += f' data-kind="{kind}"' if kind != "num" else ((' inputmode="numeric"' if fid.endswith("age") else ' inputmode="decimal"') if not neg else "")
     a += f' value="{E(val)}"' if val != "" else ""
     return (f'<div class="fld"><label for="{fid}">{label}{_sm(small)}</label>'
             f'<input type="text" id="{fid}" placeholder="{ph}" autocomplete="off"{a}></div>')

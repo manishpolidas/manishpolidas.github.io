@@ -307,7 +307,7 @@
       return '<li data-key="' + esc(s.key) + '"><div><b>' + esc(s.name) + '</b><p class="my-s1">' + esc(sum) + "</p>" +
         '<p class="my-s2">' + esc(s.at ? "Saved " + my.when(s.at, now) : "Saved in this browser") + "</p></div>" +
         '<div class="my-acts">' + (s.gone ? "" : '<a class="btn ghost small" href="' + esc(s.url + my.query(s.v)) + '" aria-label="Open ' + esc(s.name) + '">Open</a>') +
-        (s.gone ? "" : '<button type="button" class="lnk" data-scen="' + esc(s.key) + '" aria-label="Save ' + esc(s.name) + ' as a scenario">Save as scenario</button>') +
+        (s.gone ? "" : '<button type="button" class="lnk" data-scen="' + esc(s.key) + '" aria-label="Save as scenario: ' + esc(s.name) + '">Save as scenario</button>') +
         '<button type="button" class="lnk" data-del="' + esc(s.key) + '" aria-label="Delete ' + esc(s.name) + '">Delete</button></div>' +
         (naming === s.key ? '<div style="grid-column:1/-1">' + nameForm('data-scenf="' + esc(s.key) + '"', "", "Name this scenario", "Save") + "</div>" : "") + "</li>";
     }).join("") + "</ul>";

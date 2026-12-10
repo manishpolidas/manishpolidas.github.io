@@ -421,8 +421,19 @@
     m.innerHTML = '<div class="eg-box"><p class="eg-top"><b>Your share card</b><button type="button" class="lnk" data-eg="close">Close</button></p><div class="eg-host"></div></div>';
     document.body.appendChild(m);
     var api = CARD.mount(m.querySelector(".eg-host"), o);
-    var key = function (e) { if (e.key === "Escape") close(); };
-    var close = function () { m.remove(); document.removeEventListener("keydown", key); if (from && from.focus) from.focus(); };
+    var inert = [];
+    Array.prototype.forEach.call(document.body.children, function (n) { if (n !== m) { n.inert = true; n.setAttribute("aria-hidden", "true"); inert.push(n); } });
+    var key = function (e) {
+      if (e.key === "Escape") return close();
+      if (e.key !== "Tab") return;
+      var f = Array.prototype.filter.call(m.querySelectorAll("button,a[href],input,select,textarea,[tabindex]"), function (x) { return !x.disabled && x.tabIndex >= 0 && x.offsetParent !== null; });
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (!m.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+      else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    };
+    var close = function () { inert.forEach(function (n) { n.inert = false; n.removeAttribute("aria-hidden"); }); m.remove(); document.removeEventListener("keydown", key); if (from && from.focus) from.focus(); };
     document.addEventListener("keydown", key);
     m.addEventListener("click", function (e) { if (e.target === m || e.target.closest('[data-eg="close"]')) close(); });
     var f = m.querySelector("button[data-sz]"); if (f) f.focus();
@@ -444,6 +455,30 @@
       q.innerHTML = 'Runs in your browser. Nothing you type leaves this device. <a href="' + TB.base + 'privacy/">What that means</a>';
       p.appendChild(q);
     });
+  }
+
+
+  // Scrollable tables: reachable and named for keyboard and screen-reader users; age fields suit a number pad.
+  function a11yPass(scope) {
+    (scope || document).querySelectorAll(".tscroll:not([data-a11y])").forEach(function (el) {
+      el.setAttribute("data-a11y", "1");
+      if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "0");
+      if (!el.hasAttribute("role")) el.setAttribute("role", "region");
+      if (!el.hasAttribute("aria-label")) {
+        var c = el.querySelector("caption"), h = el.previousElementSibling;
+        var t = c ? c.textContent : h && /^H[1-6]$/.test(h.tagName) ? h.textContent : "";
+        el.setAttribute("aria-label", (t || "Table").replace(/\s+/g, " ").trim() + " (scrollable)");
+      }
+    });
+    (scope || document).querySelectorAll('input[inputmode="decimal"]').forEach(function (i) {
+      if (/(^|-)age$/.test(i.id) || i.getAttribute("data-f") === "age") i.setAttribute("inputmode", "numeric");
+    });
+  }
+  a11yPass();
+  if (window.MutationObserver) {
+    var pend = 0;
+    new MutationObserver(function () { if (!pend) pend = setTimeout(function () { pend = 0; a11yPass(); }, 50); })
+      .observe(document.body, { childList: true, subtree: true });
   }
 
   TB.showMine();

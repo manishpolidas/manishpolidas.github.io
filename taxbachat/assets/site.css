@@ -11,19 +11,19 @@
 
 :root{
   --bg:#E4E6E9;--face:#F4F5F6;--ink:#000;--muted:#585D65;--rule:#C3C8CE;--hair:#D3D7DC;
-  --acc:#FF4A00;--accText:#C93A00;--green:#0B7A3E;--red:#B42318;--paper:#fff;--onInk:#fff;--r:6px;color-scheme:light;
+  --acc:#FF4A00;--accText:#B03200;--green:#09693A;--onAcc:#000;--red:#B42318;--paper:#fff;--onInk:#fff;--r:6px;color-scheme:light;
   --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
   --f:Barlow,Fb,system-ui,sans-serif;--c:"Barlow Condensed",Barlow,Fb,system-ui,sans-serif
 }
 /* Dark theme: chosen with the switch in the header (data-theme), or by the device when nothing is chosen. */
 :root[data-theme=dark]{
   --bg:#121417;--face:#1A1D21;--ink:#ECEEF0;--muted:#A0A7AF;--rule:#3A4047;--hair:#2A2F35;
-  --acc:#FF5A1F;--accText:#FF8552;--green:#4CC38A;--red:#FF6B5E;--paper:#22262B;--onInk:#121417;color-scheme:dark;
+  --acc:#FF5A1F;--accText:#FF8552;--green:#4CC38A;--red:#FF6B5E;--paper:#22262B;--onInk:#121417;--onAcc:#121417;color-scheme:dark;
   --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%23ECEEF0' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
 }
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){
   --bg:#121417;--face:#1A1D21;--ink:#ECEEF0;--muted:#A0A7AF;--rule:#3A4047;--hair:#2A2F35;
-  --acc:#FF5A1F;--accText:#FF8552;--green:#4CC38A;--red:#FF6B5E;--paper:#22262B;--onInk:#121417;color-scheme:dark;
+  --acc:#FF5A1F;--accText:#FF8552;--green:#4CC38A;--red:#FF6B5E;--paper:#22262B;--onInk:#121417;--onAcc:#121417;color-scheme:dark;
   --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%23ECEEF0' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
 }}
 /* Drawings written with fixed colours follow the theme; the logo keeps its own. */
@@ -260,7 +260,7 @@ footer{border-top:1px solid var(--rule);padding:26px 0 60px;font-size:14px;color
 .answer{font-size:16.5px;max-width:700px;margin:10px 0 0}
 .flags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .flag{font-size:13.5px;font-weight:600;border:1px solid var(--ink);border-radius:3px;padding:2px 8px}
-.flag.hot{background:var(--acc);border-color:var(--acc)}
+.flag.hot{background:var(--acc);border-color:var(--acc);color:var(--onAcc)}
 .flag.both{border-color:var(--green);color:var(--green)}
 .flag.old{border-color:var(--muted);color:var(--muted)}
 .nx{margin:14px 0 0;font-size:15.5px;max-width:740px}
@@ -632,4 +632,21 @@ footer .tb-priv{margin:10px 0 0;font-size:14px}
 .eg-warnbar{border:2px solid var(--red);padding:10px 12px;margin:0 0 14px;color:var(--ink);font-weight:600}
 @media print{
   .eg-modal{display:none!important}
+}
+/* Accessibility and touch (QA F3) */
+.tscroll:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.jump{gap:0 4px}
+.jump a{display:inline-flex;align-items:center;justify-content:center;min-width:28px;min-height:44px}
+.fld input[type=checkbox],.my-acts input[type=checkbox],input[type=checkbox]{min-width:24px;min-height:24px}
+label:has(>input[type=checkbox]){min-height:44px;display:inline-flex;align-items:center;gap:8px}
+.btn{min-height:44px}
+.btn.small{min-height:40px}
+.crumb a{display:inline-block;padding:6px 0}
+@media(max-width:640px){
+  select,.yr,input,textarea,.fld input[type=text],.fld input[type=date],.fld select,.fld textarea,.fx select,.eg-scen-form input{font-size:16px}
+  .fld textarea{font-family:ui-monospace,Menlo,monospace;line-height:1.45}
+  .yr{height:44px;max-width:96px;padding:0 6px}
+  .links{gap:6px}
+  .lnk,.tacts .lnk,.faq summary,.myths summary{min-height:32px}
+  .lnk{display:inline-flex;align-items:center}
 }

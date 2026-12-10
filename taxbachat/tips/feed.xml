@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en-IN">
+<title>TaxBachat: this week’s tax tip</title>
+<subtitle>One plain tax tip a week for Indian taxpayers, tax year 2026-27. Information, not advice.</subtitle>
+<link rel="self" type="application/atom+xml" href="https://manishpolidas.github.io/taxbachat/tips/feed.xml"/>
+<link rel="alternate" type="text/html" href="https://manishpolidas.github.io/taxbachat/tips/"/>
+<id>https://manishpolidas.github.io/taxbachat/tips/</id>
+<updated>2026-12-07T00:00:00+05:30</updated>
+<author><name>TaxBachat</name></author>
+<entry>
+<title>Health insurance premiums come off income</title>
+<link rel="alternate" type="text/html" href="https://manishpolidas.github.io/taxbachat/tips/#tip-health-80d"/>
+<link rel="related" type="text/html" href="https://manishpolidas.github.io/taxbachat/health-insurance-80d/"/>
+<id>https://manishpolidas.github.io/taxbachat/tips/week-2026-12-07</id>
+<updated>2026-12-07T00:00:00+05:30</updated>
+<published>2026-12-07T00:00:00+05:30</published>
+<summary type="text">Up to ₹25,000 a year for you, your spouse and children, or ₹50,000 if you or your spouse is 60 or more, in the old regime. Information, not advice.</summary>
+</entry>
+<entry>
+<title>Employer NPS works in the new regime too</title>
+<link rel="alternate" type="text/html" href="https://manishpolidas.github.io/taxbachat/tips/#tip-employer-nps"/>
+<link rel="related" type="text/html" href="https://manishpolidas.github.io/taxbachat/employer-nps-contribution/"/>
+<id>https://manishpolidas.github.io/taxbachat/tips/week-2026-11-30</id>
+<updated>2026-11-30T00:00:00+05:30</updated>
+<published>2026-11-30T00:00:00+05:30</published>
+<summary type="text">What your employer puts into your NPS comes off your income up to 14% of basic pay and DA in the new regime. Ask whether your pay can be structured that way. Information, not advice.</summary>
+</entry>
+<entry>
+<title>NPS has its own extra ₹50,000</title>
+<link rel="alternate" type="text/html" href="https://manishpolidas.github.io/taxbachat/tips/#tip-nps-50000"/>
+<link rel="related" type="text/html" href="https://manishpolidas.github.io/taxbachat/nps-extra-50000/"/>
+<id>https://manishpolidas.github.io/taxbachat/tips/week-2026-11-23</id>
+<updated>2026-11-23T00:00:00+05:30</updated>
+<published>2026-11-23T00:00:00+05:30</published>
+<summary type="text">Up to ₹50,000 a year into your own NPS Tier I account comes off income in the old regime, on top of the ₹1.5 lakh 80C limit. Information, not advice.</summary>
+</entry>
+<entry>
+<title>Count what already counts for 80C</title>
+<link rel="alternate" type="text/html" href="https://manishpolidas.github.io/taxbachat/tips/#tip-section-80c"/>
+<link rel="related" type="text/html" href="https://manishpolidas.github.io/taxbachat/section-80c/"/>
+<id>https://manishpolidas.github.io/taxbachat/tips/week-2026-11-16</id>
+<updated>2026-11-16T00:00:00+05:30</updated>
+<published>2026-11-16T00:00:00+05:30</published>
+<summary type="text">EPF, life cover premium, children’s tuition fees and home-loan principal already use part of the ₹1.5 lakh limit in the old regime. Add them up before you invest more. Information, not advice.</summary>
+</entry>
+<entry>
+<title>Rent to your parents can work, if it is real</title>
+<link rel="alternate" type="text/html" href="https://manishpolidas.github.io/taxbachat/tips/#tip-pay-parents-rent"/>
+<link rel="related" type="text/html" href="https://manishpolidas.github.io/taxbachat/pay-rent-to-your-parents/"/>
+<id>https://manishpolidas.github.io/taxbachat/tips/week-2026-11-09</id>
+<updated>2026-11-09T00:00:00+05:30</updated>
+<published>2026-11-09T00:00:00+05:30</published>
+<summary type="text">Pay a fair rent that really moves to them, and they report it as their income. Then you can claim HRA. Information, not advice.</summary>
+</entry>
+<entry>
+<title>Pay rent? Part of your HRA may be tax-free</title>
+<link rel="alternate" type="text/html" href="https://manishpolidas.github.io/taxbachat/tips/#tip-hra-rent"/>
+<link rel="related" type="text/html" href="https://manishpolidas.github.io/taxbachat/hra-exemption/"/>
+<id>https://manishpolidas.github.io/taxbachat/tips/week-2026-11-02</id>
+<updated>2026-11-02T00:00:00+05:30</updated>
+<published>2026-11-02T00:00:00+05:30</published>
+<summary type="text">In the old regime, the least of your HRA, rent minus 10% of salary, and 50% (eight big cities) or 40% of salary is exempt. Keep rent receipts. Information, not advice.</summary>
+</entry>
+<entry>
+<title>No tax up to ₹12 lakh in the new regime</title>
+<link rel="alternate" type="text/html" href="https://manishpolidas.github.io/taxbachat/tips/#tip-rebate-12-lakh"/>
+<link rel="related" type="text/html" href="https://manishpolidas.github.io/taxbachat/rebate-87a-new-regime/"/>
+<id>https://manishpolidas.github.io/taxbachat/tips/week-2026-10-26</id>
+<updated>2026-10-26T00:00:00+05:30</updated>
+<published>2026-10-26T00:00:00+05:30</published>
+<summary type="text">A resident individual with taxable income up to ₹12 lakh pays no tax, which is ₹12.75 lakh of salary after the standard deduction. Information, not advice.</summary>
+</entry>
+<entry>
+<title>The standard deduction needs no bills</title>
+<link rel="alternate" type="text/html" href="https://manishpolidas.github.io/taxbachat/tips/#tip-standard-deduction"/>
+<link rel="related" type="text/html" href="https://manishpolidas.github.io/taxbachat/standard-deduction/"/>
+<id>https://manishpolidas.github.io/taxbachat/tips/week-2026-10-19</id>
+<updated>2026-10-19T00:00:00+05:30</updated>
+<published>2026-10-19T00:00:00+05:30</published>
+<summary type="text">₹75,000 off salary or pension in the new regime and ₹50,000 in the old. Nothing to prove or declare. Information, not advice.</summary>
+</entry>
+</feed>

@@ -140,6 +140,7 @@ The 2017 text we could read shows a lower rate, which later notifications may ha
         ("try", "Try your own chit", _try(ui) + "<p>This works the last taker of a chit with the same discount each month. It uses the tax engine on this site for tax year 2026-27 in the new regime. It is an illustration, not a view on whether the gain is taxable.</p>"),
         ("example", "Worked example", _example(ui)),
         ("next", "Calculators and the safety checklist", _calc_links(ui) +
+         f'<p>The short version is on the tax break page: {ui.brk("chit-fund-gain-reporting")}.</p>'
          f'<p>Before you join, run the {ui.tool("chit-fund-safety-checklist", "chit fund safety checklist")}. '
          f'Comparing a chit with other savings? See the {ui.tool("fd-vs-debt-fund-calculator", "FD vs debt fund calculator")}.</p>'),
         ("faq", "Questions", ui.faq([

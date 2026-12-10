@@ -52,7 +52,7 @@ def tools(ui):
              + fld("div", "Dividend you expect each month, ₹", "Leave blank to use this month’s discount less the commission, shared equally", "")
              + fld("loanr", "Gold loan or personal loan rate, % a year", "What you would pay for cash from somewhere else", "12", dec=True, val="12"))
     )
-    rel = []
+    rel = ["chit-fund-gain-reporting"]
     how_ret = ui.steps([
         ("Each month everyone pays an instalment", "Chit value divided by members. A ₹10 lakh chit with 40 members is ₹25,000 a month."),
         ("One member takes the pot", "The member who bids the biggest discount gets the chit value less that discount."),

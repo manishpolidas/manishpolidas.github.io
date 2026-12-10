@@ -1,0 +1,26 @@
+{
+ "page": "income-tax-on-50-lakh-salary/",
+ "cases": [
+  {
+   "name": "₹50L new: taxable 49,25,000 is under ₹50L so no surcharge; 3,00,000 + 30% of 25,25,000 (7,57,500) = 10,57,500; cess 42,300; 10,99,800",
+   "eval": "(function(){var g=TB.tax.compute({\"salary\": 5000000, \"regime\": \"new\", \"year\": \"2026-27\"}).total;return g===1099800||'got '+g+', wanted 1099800'})()"
+  },
+  {
+   "name": "₹50L page has no surcharge row",
+   "eval": "document.querySelector('[data-spg=\"surcharge\"]')===null||'surcharge row found'"
+  },
+  {
+   "name": "₹50L page total 10,99,800",
+   "eval": "(function(){var g=(+document.querySelector('[data-spg=\"tax\"]').dataset.n);return g===1099800||'got '+g+', wanted 1099800'})()"
+  },
+  {
+   "name": "Salary of ₹50.75L has taxable income exactly ₹50L: still no surcharge; 3,00,000 + 30% of 26,00,000 (7,80,000) = 10,80,000; cess 43,200; 11,23,200",
+   "eval": "(function(){var g=TB.tax.compute({\"salary\": 5075000, \"regime\": \"new\", \"year\": \"2026-27\"}).total;return g===1123200||'got '+g+', wanted 1123200'})()"
+  },
+  {
+   "name": "A ₹1 lakh raise from ₹50L costs 49,400: 0.75L at 30% (22,500) + marginal relief makes the last 25,000 cost 25,000 = 47,500 x 1.04",
+   "eval": "(function(){var g=TB.tax.compute({\"salary\": 5100000, \"regime\": \"new\", \"year\": \"2026-27\"}).total-TB.tax.compute({\"salary\": 5000000, \"regime\": \"new\", \"year\": \"2026-27\"}).total;return g===49400||'got '+g+', wanted 49400'})()"
+  }
+ ],
+ "tol": 0
+}

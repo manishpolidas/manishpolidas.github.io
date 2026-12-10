@@ -1,0 +1,30 @@
+{
+ "page": "income-tax-on-13-lakh-salary/",
+ "cases": [
+  {
+   "name": "₹13L new: taxable 12,25,000; slab tax 20,000+40,000+3,750 = 63,750; marginal relief caps tax at 25,000; cess 1,000; total 26,000",
+   "eval": "(function(){var g=TB.tax.compute({\"salary\": 1300000, \"regime\": \"new\", \"year\": \"2026-27\"}).total;return g===26000||'got '+g+', wanted 26000'})()"
+  },
+  {
+   "name": "₹13L page total row is 26,000",
+   "eval": "(function(){var g=(+document.querySelector('[data-spg=\"tax\"]').dataset.n);return g===26000||'got '+g+', wanted 26000'})()"
+  },
+  {
+   "name": "₹13L page: rebate with marginal relief = 63,750 - 25,000 = 38,750 (shown as a minus)",
+   "eval": "(function(){var g=-(+document.querySelector('[data-spg=\"rebate\"]').dataset.n);return g===38750||'got '+g+', wanted 38750'})()"
+  },
+  {
+   "name": "₹13L old with 80C+80D+NPS+₹2L loan interest: taxable 13L-50k-2.25L-2L = 8.25L; 12,500 + 20% of 3.25L (65,000) = 77,500; cess 3,100; 80,600",
+   "eval": "(function(){var g=TB.tax.compute({\"salary\": 1300000, \"regime\": \"old\", \"year\": \"2026-27\", \"dedOld\": 225000, \"hp\": -200000}).total;return g===80600||'got '+g+', wanted 80600'})()"
+  },
+  {
+   "name": "₹13L page shows 80,600 in the home-loan row",
+   "eval": "(function(){var g=(+document.querySelector('[data-spg=\"loan.old\"]').dataset.n);return g===80600||'got '+g+', wanted 80600'})()"
+  },
+  {
+   "name": "₹13L in hand after tax (13,00,000 - 26,000 = 12,74,000) is below the 12,75,000 kept on a ₹12.75L salary",
+   "eval": "(function(){var g=1300000-(+document.querySelector('[data-spg=\"tax\"]').dataset.n);return g===1274000||'got '+g+', wanted 1274000'})()"
+  }
+ ],
+ "tol": 0
+}

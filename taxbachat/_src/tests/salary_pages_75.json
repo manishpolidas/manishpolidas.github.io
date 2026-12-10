@@ -1,0 +1,26 @@
+{
+ "page": "income-tax-on-75-lakh-salary/",
+ "cases": [
+  {
+   "name": "₹75L new: taxable 74,25,000; 3,00,000 + 30% of 50,25,000 (15,07,500) = 18,07,500; surcharge 10% = 1,80,750; cess 4% of 19,88,250 = 79,530; total 20,67,780",
+   "eval": "(function(){var g=TB.tax.compute({\"salary\": 7500000, \"regime\": \"new\", \"year\": \"2026-27\"}).total;return g===2067780||'got '+g+', wanted 2067780'})()"
+  },
+  {
+   "name": "₹75L page shows 20,67,780",
+   "eval": "(function(){var g=(+document.querySelector('[data-spg=\"tax\"]').dataset.n);return g===2067780||'got '+g+', wanted 2067780'})()"
+  },
+  {
+   "name": "₹75L page surcharge row = 1,80,750",
+   "eval": "(function(){var g=(+document.querySelector('[data-spg=\"surcharge\"]').dataset.n);return g===180750||'got '+g+', wanted 180750'})()"
+  },
+  {
+   "name": "₹75L page cess row = 79,530",
+   "eval": "(function(){var g=(+document.querySelector('[data-spg=\"cess\"]').dataset.n);return g===79530||'got '+g+', wanted 79530'})()"
+  },
+  {
+   "name": "₹75L old, no deductions: page cell equals the engine",
+   "eval": "(function(){var o=TB.tax.compute({\"salary\": 7500000, \"regime\": \"old\", \"year\": \"2026-27\"}).total;return (+document.querySelector('[data-spg=\"none.old\"]').dataset.n)===o||'got '+o})()"
+  }
+ ],
+ "tol": 0
+}

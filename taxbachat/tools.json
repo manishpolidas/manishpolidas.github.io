@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 130,
+ "count": 132,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -2141,6 +2141,29 @@
    "empty": "Enter your numbers to see the result."
   },
   {
+   "slug": "bulk-tax-calculator",
+   "name": "Bulk tax calculator for HR and CAs",
+   "group": "salary",
+   "blurb": "Paste or load a CSV of salaries to get every employee’s tax in both regimes, the better regime and monthly TDS.",
+   "url": "https://manishpolidas.github.io/taxbachat/bulk-tax-calculator/",
+   "keywords": [
+    "bulk",
+    "hr",
+    "payroll",
+    "csv",
+    "excel",
+    "group",
+    "tds",
+    "employees",
+    "ca",
+    "regime"
+   ],
+   "example": {
+    "csv": "name,gross salary,basic,HRA received,rent,80C,80D,NPS employee,employer NPS,home loan interest,age,metro yes/no\nAsha,1500000,600000,300000,0,0,0,0,0,0,34,yes\nBen,2000000,1000000,500000,600000,150000,25000,50000,0,200000,40,yes"
+   },
+   "empty": "Paste your rows to see the results."
+  },
+  {
    "slug": "education-loan-80e-calculator",
    "name": "Education loan interest 80E calculator",
    "group": "family",
@@ -2491,6 +2514,32 @@
     "save": "200000"
    },
    "empty": "Enter your child’s age to see the cost and the monthly saving."
+  },
+  {
+   "slug": "employee-tax-briefing-pack",
+   "name": "Employee tax briefing pack for HR",
+   "group": "salary",
+   "blurb": "Enter your company’s basics and print a 3 to 4 page briefing: old vs new regime, what to submit by when, documents, deadlines.",
+   "url": "https://manishpolidas.github.io/taxbachat/employee-tax-briefing-pack/",
+   "keywords": [
+    "hr",
+    "briefing",
+    "employees",
+    "declaration",
+    "proofs",
+    "investment proof",
+    "form 124",
+    "regime",
+    "print",
+    "handout"
+   ],
+   "example": {
+    "company": "Example Pvt Ltd",
+    "proofs": "2027-01-31",
+    "enps": "1",
+    "meal": "1"
+   },
+   "empty": "Enter your numbers to see the result."
   },
   {
    "slug": "intimation-143-1-checker",

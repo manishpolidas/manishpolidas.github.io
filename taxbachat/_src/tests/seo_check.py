@@ -60,7 +60,7 @@ def check():
                 errs.append(f"{w}: {prop} differs from the page")
         if f'<link rel="canonical" href="{url}">' not in s:
             errs.append(f"{w}: canonical is not {url}")
-        if not re.fullmatch(r"\d{4}-\d\d-\d\d", locs.get(url, "")):
+        if not rel.startswith("embed/") and not re.fullmatch(r"\d{4}-\d\d-\d\d", locs.get(url, "")):
             errs.append(f"{w}: not in the sitemap with a lastmod")
         blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S)
         nodes = []

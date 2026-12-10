@@ -643,7 +643,8 @@ def page(rel, title, desc, body, scripts=(), ld=None, lang="en-IN", head="", kin
         f'<body>{header()}{body}{footer()}{js}</body></html>\n'
     )
     write(rel + ("index.html" if rel == "" or rel.endswith("/") else ""), doc)
-    SITEMAP.append((url, modified))
+    if not rel.startswith("embed/"):  # embeddable widgets are noindex and stay out of the sitemap
+        SITEMAP.append((url, modified))
 
 
 SITEMAP = []
@@ -1850,7 +1851,8 @@ def build_tools():
     body = (
         f'<main class="w"><article class="bp">{crumb((None, "Calculators"))}<h1>Tax calculators</h1>'
         f'<p class="lede">{n} calculators and checkers for tax year {C.TAX_YEAR}, from your take-home pay to capital gains, '
-        f'GST and NRI rules. Each shows how it worked out the answer. Your numbers stay in this browser.</p>'
+        f'GST and NRI rules. Each shows how it worked out the answer. Your numbers stay in this browser. '
+        f'Want a quick answer for one salary? See <a href="{C.BASE}income-tax-on-salary/">income tax by salary, from ₹5 lakh to ₹1 crore</a>.</p>'
         f'<div class="fx2"><label class="vh" for="tq">Find a calculator</label>'
         f'<input id="tq" type="search" placeholder="Find a calculator: HRA, gratuity, crypto, GST…" autocomplete="off"></div>'
         f'<section id="tfavs" hidden><div class="sec"><h2>Your favourites</h2><span>Kept in this browser</span></div>'

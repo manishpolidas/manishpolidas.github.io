@@ -148,14 +148,14 @@
     [].forEach.call(D.querySelectorAll(".ir"), function (r) {
       if (r.querySelector(".au")) return;
       var sv = r.querySelector(".sv[data-s]");
-      if (!sv) return;
+      if (!sv || r.querySelector(".it.ended, [data-s=ended]")) return;   // an ended break is not tracked
       var slug = sv.getAttribute("data-s"), nm = r.querySelector(".nm");
       r.classList.add("au-r");
       r.appendChild(group(slug, nm ? nm.textContent : slug));
     });
     // A break's own page: under the Save button.
     var sv = D.getElementById("save");
-    if (sv && !D.querySelector(".au-p")) {
+    if (sv && !sv.hasAttribute("data-ended") && !D.querySelector(".au-p")) {
       var h1 = D.querySelector("h1"), p = D.createElement("div");
       p.className = "au-p";
       p.innerHTML = '<span class="au-t" id="au-t">Where are you with this break?</span>';

@@ -171,7 +171,18 @@
   };
 
   // Calendar file: one all-day event per deadline, with reminders a week and a day before.
-  TB.ics = function (events, filename) {
+  // Fold a content line to 75 octets (continuation lines start with a space), never splitting a character.
+  TB.icsFold = function (line) {
+    var out = [], cur = "", n = 0, lim = 75;
+    Array.from(line).forEach(function (ch) {
+      var w = unescape(encodeURIComponent(ch)).length;
+      if (n + w > lim) { out.push(cur); cur = " "; n = 1; lim = 75; }
+      cur += ch; n += w;
+    });
+    out.push(cur);
+    return out.join("\r\n");
+  };
+  TB.icsText = function (events) {
     var stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
     var esc = function (s) { return String(s).replace(/[\\,;]/g, "\\$&").replace(/\n/g, "\\n"); };
     var L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//TaxBachat//EN", "CALSCALE:GREGORIAN"];
@@ -188,8 +199,11 @@
         "END:VEVENT");
     });
     L.push("END:VCALENDAR");
+    return L.map(TB.icsFold).join("\r\n") + "\r\n";
+  };
+  TB.ics = function (events, filename) {
     var a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([L.join("\r\n")], { type: "text/calendar" }));
+    a.href = URL.createObjectURL(new Blob([TB.icsText(events)], { type: "text/calendar" }));
     a.download = filename || "tax-deadlines.ics";
     document.body.appendChild(a);
     a.click();

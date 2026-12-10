@@ -1,0 +1,10 @@
+{
+  "page": "my/",
+  "fn": "",
+  "cases": [
+    {"name": "Audit total counts a shared limit once: three 80C breaks at 46,800, two 80D and one 80CCD(1B) at 15,600 count 46,800 + 15,600 + 15,600 = 78,000 by 31 March (not 187,200), plus an unrelated 39,000 due with the return",
+     "eval": "var mk = function (s, sec, up, dl) { return { slug: s, name: s, up: up, rate: null, dl: dl || 'mar31', dlText: '', regime: 'old', who: [], ended: false, line: '', sec: sec }; }; var a = TB.my.audit.run({ breaks: [mk('a1', '80C', 46800), mk('a2', '80C, 10(11)', 46800), mk('a3', '80C', 46800), mk('d1', '80D', 15600), mk('d2', '80D', 15600), mk('n1', '80CCD(1B)', 15600), mk('x', '80DD', 39000, 'itr')], store: {}, profile: { regime: 'old' }, marg: null }); a.total === 78000 + 39000 && a.mar31 === 78000 ? true : 'total ' + a.total + ' mar31 ' + a.mar31"},
+    {"name": "TB.ics folds lines over 75 octets (continuation starts with a space) and ends with CRLF",
+     "eval": "var t = TB.icsText([{ slug: 's', name: 'Pay the advance tax instalment now', iso: '2027-03-15', line: 'x'.repeat(200) }]); var ok = t.slice(-2) === '\\r\\n' && t.split('\\r\\n').every(function (l) { return unescape(encodeURIComponent(l)).length <= 75; }) && /\\r\\n x/.test(t); ok ? true : 'bad ics'"}
+  ]
+}

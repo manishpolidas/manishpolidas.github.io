@@ -101,6 +101,7 @@
         "A capital gain, dividend or lottery win later in the year? Pay its tax in the next instalment: no interest is charged for the earlier dates.",
         "If what you pay by 31 March is under 90% of the advance tax due, interest under 234B (now 424) runs at 1% a month from 1 April until you pay."
       ];
+      notes.push("This calculator plans advance tax for " + YEAR + ", whichever tax year is chosen at the top of the page, because the due dates belong to that year.");
       if (single) notes.unshift("With presumptive income under 44AD or 44ADA (now section 58), all of the year’s advance tax is due in one go by 15 March.");
       if (eng && eng.lines) work = eng.lines.map(function (l) { return [l[0], "", l[1]]; }).concat(work.slice(1));
       base.n.fixed = fixed;

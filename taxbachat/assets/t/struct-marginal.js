@@ -3,9 +3,15 @@
   var T = TB.T, S = TB.struct, money = T.money;
   var K = function (n) { return Math.round(n); };
 
+  // The rebate limit follows the tax year picked in the header: 12 lakh from 2025-26, 7 lakh before.
+  function rebateTh() { return TB.tax.rebateFor ? TB.tax.rebateFor().upto : 12e5; }
+  function lk(th) { return "₹" + (th >= 1e7 ? +(th / 1e7).toFixed(2) + " crore" : +(th / 1e5).toFixed(2) + " lakh"); }
   var ZONES = {
-    "new": [{ th: 12e5, kind: "rebate", name: "the ₹12 lakh rebate" }, { th: 5e6, kind: "sur", name: "the ₹50 lakh surcharge line" },
-      { th: 1e7, kind: "sur", name: "the ₹1 crore surcharge line" }, { th: 2e7, kind: "sur", name: "the ₹2 crore surcharge line" }],
+    get "new"() {
+      var t = rebateTh();
+      return [{ th: t, kind: "rebate", name: "the " + lk(t) + " rebate" }, { th: 5e6, kind: "sur", name: "the ₹50 lakh surcharge line" },
+        { th: 1e7, kind: "sur", name: "the ₹1 crore surcharge line" }, { th: 2e7, kind: "sur", name: "the ₹2 crore surcharge line" }];
+    },
     old: [{ th: 5e6, kind: "sur", name: "the ₹50 lakh surcharge line" }, { th: 1e7, kind: "sur", name: "the ₹1 crore surcharge line" },
       { th: 2e7, kind: "sur", name: "the ₹2 crore surcharge line" }, { th: 5e7, kind: "sur", name: "the ₹5 crore surcharge line" }]
   };
@@ -19,7 +25,11 @@
   function reliefAt(rg, z, x) { return noRelief(rg, z.th, x) - comp(rg, x).total; }
   // Where relief stops: the first income at which it is under a rupee.
   function endOf(rg, z) {
-    if (z.kind === "rebate") return z.th + 60000 / 0.85;
+    if (z.kind === "rebate") {   // where the slab tax stops being more than the income above the limit
+      var a = z.th, b = z.th * 1.5;
+      for (var j = 0; j < 60; j++) { var m = (a + b) / 2; if (comp(rg, m).slabTax > m - z.th) a = m; else b = m; }
+      return b;
+    }
     var lo = z.th, hi = z.th * 1.3;
     for (var i = 0; i < 60; i++) { var mid = (lo + hi) / 2; if (comp(rg, mid).relief >= 1) lo = mid; else hi = mid; }
     return hi;
@@ -75,25 +85,25 @@
         hint = "<b>In this band, extra pay is taxed at about " + T.pct(next, 0) + ".</b> Cutting " + money(cut) + " of taxable income, to " + money(inZone.th) + ", would save " + money(saveTo) + " of tax. " +
           (rg === "new" ? "Employer NPS comes off in the new regime: " + money(cut) + " needs basic pay of at least " + money(Math.ceil(cut / 0.14)) + " a year. Meal cards (up to ₹200 a meal) and other tax-free pay also lower it."
             : "In the old regime, employer NPS (10% of basic), 80C, 80D and the other deductions lower it.");
-      } else if (rg === "new" && ti <= 12e5) {
+      } else if (rg === "new" && ti <= zs[0].th) {
         verdict = "No tax: the rebate covers <em>" + money(r.slabTax) + "</em>";
-        sub = ti ? "Taxable income of " + money(ti) + " is at or under ₹12 lakh, so a resident pays nothing. Relief starts above ₹12 lakh and runs out at " + T.lakh(K(zs[0].end)) + "." : "No income taxed.";
-        if (ti) hint = "<b>You have " + money(12e5 - ti) + " of room</b> before the rebate stops covering your tax.";
+        sub = ti ? "Taxable income of " + money(ti) + " is at or under " + lk(zs[0].th) + ", so a resident pays nothing. Relief starts above " + lk(zs[0].th) + " and runs out at " + T.lakh(K(zs[0].end)) + "." : "No income taxed.";
+        if (ti) hint = "<b>You have " + money(zs[0].th - ti) + " of room</b> before the rebate stops covering your tax.";
       } else if (rg === "old" && ti <= 5e5) {
         verdict = "No tax after the old-regime rebate";
         sub = "The rebate takes off up to ₹12,500 for taxable income up to ₹5 lakh. There is no marginal relief in the old regime: at ₹5,00,001 the tax is " + money(comp("old", 500001).total) + ".";
       } else {
         verdict = "No marginal relief applies at <em>" + money(ti) + "</em>";
-        sub = "Your tax is " + money(r.total) + ". Marginal relief applies only in a band just above " + (rg === "new" ? "₹12 lakh, ₹50 lakh, ₹1 crore and ₹2 crore" : "₹50 lakh, ₹1 crore, ₹2 crore and ₹5 crore") + " of taxable income.";
+        sub = "Your tax is " + money(r.total) + ". Marginal relief applies only in a band just above " + (rg === "new" ? lk(zs[0].th) + ", ₹50 lakh, ₹1 crore and ₹2 crore" : "₹50 lakh, ₹1 crore, ₹2 crore and ₹5 crore") + " of taxable income.";
       }
 
       var zrows = zs.map(function (z) {
         var rel = reliefAt(rg, z, z.th + 1);
-        return { cls: inZone === z ? "hi" : "", cells: [z.kind === "rebate" ? "Above ₹12 lakh" : "Above " + T.lakh(z.th), T.lakh(K(z.end)), K(rel)] };
+        return { cls: inZone === z ? "hi" : "", cells: [z.kind === "rebate" ? "Above " + lk(z.th) : "Above " + T.lakh(z.th), T.lakh(K(z.end)), K(rel)] };
       });
       var rows = [["Taxable income", ti], ["Tax without relief", without], ["Marginal relief", -relief], ["Tax with relief", r.total]];
       var work = [["Taxable income", sal ? "Salary less the standard deduction" + (ded ? " and deductions" : "") : "As you entered it", ti], ["Tax at slab rates", "", r.slabTax]];
-      if (rg === "new" && ti > 12e5 && inZone && r.rebate) work.push(["Less rebate after marginal relief", "Tax is limited to the income above ₹12 lakh", -r.rebate]);
+      if (rg === "new" && ti > zs[0].th && inZone && r.rebate) work.push(["Less rebate after marginal relief", "Tax is limited to the income above " + lk(zs[0].th), -r.rebate]);
       else if (r.rebate) work.push(["Less rebate", "", -r.rebate]);
       if (r.surcharge) work.push(["Add surcharge at " + T.pct(r.surRate), "", r.surcharge]);
       if (r.relief) work.push(["Less marginal relief on surcharge", "Tax and surcharge can rise only by the income above the line", -r.relief]);

@@ -389,10 +389,12 @@
       var xb = csv && csv.parentNode.querySelector(".xlsxbtn"); if (xb) xb.hidden = csv.hidden;
     }
 
-    var timer;
-    function save(r) {
-      clearTimeout(timer);
-      timer = setTimeout(function () {
+    var timer, pending = null;
+    function activePid() { try { return JSON.parse(localStorage.getItem("tb-profile-active") || "null") || ""; } catch (e) { return ""; } }
+    function flush() {
+      if (!pending) return;
+      var r = pending; pending = null; clearTimeout(timer);
+      {
         try {
           var vals = {}, any = false;
           fields(form).forEach(function (f) {
@@ -402,13 +404,20 @@
           });
           if (!any) { localStorage.removeItem(key); return; }
           localStorage.setItem(key, JSON.stringify({ v: vals, at: Date.now(), name: D.querySelector("h1").textContent,
-            summary: r.empty ? "" : T.strip(r.verdict) }));
+            summary: r.empty ? "" : T.strip(r.verdict), pid: activePid() }));
           var ix = JSON.parse(localStorage.getItem("tb-t-index") || "[]").filter(function (s) { return s !== slug; });
           ix.unshift(slug);
           localStorage.setItem("tb-t-index", JSON.stringify(ix.slice(0, 60)));
         } catch (e) {}
-      }, 400);
+      }
     }
+    function save(r) {
+      pending = r;
+      clearTimeout(timer);
+      timer = setTimeout(flush, 400);
+    }
+    document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") flush(); });
+    addEventListener("pagehide", flush);
 
     function link() {
       var p = [];
@@ -417,15 +426,16 @@
         var x = raw(f);
         if (x !== def(f)) p.push(encodeURIComponent(f.id) + "=" + encodeURIComponent(f.kind === "num" ? String(TB.tax.parse(x, { dec: f.el.hasAttribute("data-dec"), neg: f.el.hasAttribute("data-neg") })) : x));
       });
+      if (TB.year) p.push("ty=" + encodeURIComponent(TB.year()));
       return TB.site + "/" + slug + "/" + (p.length ? "?" + p.join("&") : "");
     }
     T.link = link;
     function text(r) {
-      if (r.text) return r.text + "\n\n" + link();
+      if (r.text) return r.text + "\n\nWorked on tax year " + (TB.year ? TB.year() : "") + ". " + link();
       var L = [T.strip(r.verdict)];
       if (r.sub) L.push(T.strip(r.sub));
       (r.rows || []).filter(Boolean).forEach(function (x) { L.push(T.strip(x[0]) + ": " + T.strip(T.val(x[1]))); });
-      L.push("", "From TaxBachat: " + link());
+      L.push("", "Worked on tax year " + (TB.year ? TB.year() : "") + ". From TaxBachat: " + link());
       return L.join("\n");
     }
 
@@ -449,7 +459,14 @@
       var pr = TB.profile.get();
       F.forEach(function (f) { var pk = f.el.getAttribute("data-p"); if (pk && pr[pk] != null && pr[pk] !== "") put(f, pr[pk]); });
     }
-    if (!hasShared) followYear();
+    var pf = !hasShared && saved && saved.pid && saved.pid !== activePid();
+    if (pf) {   // the active profile changed since this was saved: the profile's figures win over the old ones
+      var pr2 = TB.profile.get();
+      F.forEach(function (f) { var pk = f.el.getAttribute("data-p"); if (pk && pr2[pk] != null && pr2[pk] !== "") put(f, pr2[pk]); });
+    }
+    var ty = P.get("ty");
+    if (ty && TB.setYear && TB.years && TB.years.indexOf(ty) >= 0 && TB.year() !== ty) TB.setYear(ty);   // a shared link keeps its year
+    else if (!hasShared) followYear();
     if (hasShared) history.replaceState(null, "", location.pathname + location.hash);
     form.querySelectorAll("details").forEach(function (d) {
       if (d.querySelector("input,select,textarea") && fields(d).some(function (f) { var x = raw(f); return x !== def(f); })) d.open = true;

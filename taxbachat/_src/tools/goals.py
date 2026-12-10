@@ -408,6 +408,8 @@ def _emergency(ui):
         "a maturity date.",
         "<b>Mixing it with other savings.</b> Money in the same account as your holiday fund gets spent.",
         "<b>Counting PPF, EPF or a home.</b> Those are locked in or hard to sell. They are not an emergency fund.",
+        f"<b>Using a chit fund as the fund.</b> A chit pays out only in your turn or at a discount. Compare it in the "
+        f"{ui.tool('chit-fund-return-calculator', 'chit fund return calculator')}.",
         "<b>Treating it as a substitute for health insurance.</b> One hospital bill can be larger than the fund.",
         "<b>Forgetting to refill.</b> After a withdrawal, rebuild it first. Review the target when your rent, EMIs or "
         "family change.",
@@ -795,6 +797,9 @@ def _fd(ui):
         f"12.5% above ₹1.25 lakh a year after that. {ui.brk('ltcg-exemption-on-shares', 'The ₹1.25 lakh exemption')}.",
         "<b>The slab matters.</b> At the bottom of the new regime, up to ₹12 lakh of taxable income pays no tax, so "
         "interest on top of it can cost nothing; the tax on a large gain taken in one year can reach 30%.",
+        f"<b>A chit fund</b> is a different kind of saving, with its own tax questions: see the "
+        f"{ui.tool('chit-fund-return-calculator', 'chit fund return calculator')} and the "
+        f"{ui.tool('chit-fund-tax-guide', 'chit fund tax guide')}.",
     ])
     mistakes = ui.bullets([
         "<b>Comparing the headline rate only.</b> A 7% FD and a 7% debt fund don't leave the same money after tax.",

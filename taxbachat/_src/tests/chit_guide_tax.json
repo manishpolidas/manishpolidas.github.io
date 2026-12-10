@@ -1,0 +1,38 @@
+{
+ "page": "chit-fund-tax-guide/",
+ "fn": "",
+ "cases": [
+  {
+   "name": "chit 1,00,000, 20 members, discount 20,000, 5% commission 5,000: dividend (20000-5000)/20=750; paid 19*4250+5000=85,750; gain 14,250",
+   "eval": "(function(){var g=TB.chit.gain(100000,20,20000,5); return (g.div===750&&g.paid===85750&&g.gain===14250) || JSON.stringify(g)})()"
+  },
+  {
+   "name": "discount equal to commission (5,000): dividend 0, gain 0",
+   "eval": "(function(){var g=TB.chit.gain(100000,20,5000,5); return (g.gain===0&&g.div===0) || JSON.stringify(g)})()"
+  },
+  {
+   "name": "discount below commission (3,000 < 5,000): dividend floored at 0, gain 0",
+   "eval": "(function(){return TB.chit.gain(100000,20,3000,5).gain===0})()"
+  },
+  {
+   "name": "single member chit (n=1) is invalid: gain 0",
+   "eval": "(function(){return TB.chit.gain(100000,1,20000,5).gain===0})()"
+  },
+  {
+   "name": "commission cap 7% of 1,00,000 = 7,000; of 3,00,000 = 21,000",
+   "eval": "(function(){return TB.chit.cap(100000)===7000&&TB.chit.cap(300000)===21000})()"
+  },
+  {
+   "name": "extra tax on 14,250 at 30% slab (income 30 lakh): 4,275 + 4% cess 171 = 4,446",
+   "eval": "(function(){var x=TB.chit.extraTax(14250,3000000); return Math.abs(x-4446)<1 || x})()"
+  },
+  {
+   "name": "6,00,000 + 14,250 stays under 12 lakh: rebate covers it, extra tax 0",
+   "eval": "(function(){var x=TB.chit.extraTax(14250,600000); return x===0 || x})()"
+  },
+  {
+   "name": "12,00,000 + 14,250: marginal relief caps tax at the 14,250 over 12 lakh, plus 4% cess 570 = 14,820",
+   "eval": "(function(){var x=TB.chit.extraTax(14250,1200000); return Math.abs(x-14820)<1 || x})()"
+  }
+ ]
+}

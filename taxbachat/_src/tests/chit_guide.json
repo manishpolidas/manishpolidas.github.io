@@ -1,0 +1,34 @@
+{
+ "page": "chit-fund-safety-checklist/",
+ "fn": "",
+ "cases": [
+  {
+   "name": "no ticks: score 0 of 8, no class, 'Too many are open'",
+   "eval": "(function(){var r=TB.chit.score([],[],8); return (r.n===0&&r.f===0&&r.cls===''&&r.msg.indexOf('Too many')>=0) || JSON.stringify(r)})()"
+  },
+  {
+   "name": "all 8 safeguards ticked and no flags: good",
+   "eval": "(function(){var r=TB.chit.score(['a','b','c','d','e','f','g','h'],[],8); return (r.n===8&&r.cls==='cg-good') || JSON.stringify(r)})()"
+  },
+  {
+   "name": "6 of 8 (total-2): close the gaps, no class",
+   "eval": "(function(){var r=TB.chit.score(['a','b','c','d','e','f'],[],8); return (r.cls===''&&r.msg.indexOf('Close the gaps')>=0) || JSON.stringify(r)})()"
+  },
+  {
+   "name": "even with all 8 ticked, one red flag turns the score bad",
+   "eval": "(function(){var r=TB.chit.score(['a','b','c','d','e','f','g','h'],['fixed'],8); return (r.cls==='cg-bad'&&r.f===1&&r.msg.indexOf('1 red flag ')===0) || JSON.stringify(r)})()"
+  },
+  {
+   "name": "two flags: plural wording",
+   "eval": "(function(){var r=TB.chit.score([],['fixed','push'],8); return r.msg.indexOf('2 red flags')===0 || r.msg})()"
+  },
+  {
+   "name": "ticking the first box is stored in localStorage and the score shows 1 of 8",
+   "eval": "(function(){var b=document.querySelector('input[data-k]'); b.checked=true; b.dispatchEvent(new Event('change')); var s=JSON.parse(localStorage.getItem('tb-chit-safety')); return (!!s[b.getAttribute('data-k')] && document.getElementById('cg-n').textContent==='1 of 8') || localStorage.getItem('tb-chit-safety')})()"
+  },
+  {
+   "name": "page lists 8 safeguards and 5 red flags",
+   "eval": "(function(){return document.querySelectorAll('input[data-t=ok]').length===8 && document.querySelectorAll('input[data-t=flag]').length===5})()"
+  }
+ ]
+}

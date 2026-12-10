@@ -9,6 +9,7 @@
   var state = { age: 0, emp: "pvt", city: "big", par: "u60" };
   var off = {};
   var money = function (n) { return TB.inr(n, true); };
+  var yr = function () { return TB.year ? TB.year() : "2026-27"; };
   var MEAL = 52800, PHONE = 24000, GIFTS = 14999, RET_CAP = 750000;
 
   function given(id) { return F[id].value.trim() !== ""; }
@@ -275,7 +276,7 @@
 
   function planText() {
     var L = last, c = L.c;
-    var out = ["My tax plan for 2026-27, from TaxBachat’s salary simulator", "",
+    var out = ["My tax plan for " + yr() + ", from TaxBachat’s salary simulator", "",
       "Salary " + money(c.S) + (c.rent ? ", rent " + money(c.rent / 12) + " a month" : "") + ".",
       "Tax with no planning, new regime (the default): " + money(L.base) + "."];
     if (!L.base) {
@@ -349,8 +350,8 @@
   $("#scp").addEventListener("click", function () { if (last && last.c.S) TB.copyText(planText(), this); });
   $("#swa").addEventListener("click", function () {
     if (!last || !last.c.S) return;
-    TB.whatsapp(last.base ? "I could cut my income tax by " + money(last.base - last.best) + " a year in 2026-27. See the plan: " + link()
-      : "I pay no income tax on my salary in 2026-27 in the new regime. See why: " + link());
+    TB.whatsapp(last.base ? "I could cut my income tax by " + money(last.base - last.best) + " a year in " + yr() + ". See the plan: " + link()
+      : "I pay no income tax on my salary in " + yr() + " in the new regime. See why: " + link());
   });
 
   function load(o) {

@@ -378,5 +378,6 @@
   }
   // Open the optional part when it holds anything, so nothing is hidden that changes the answer.
   if (["basic", "hra", "epf", "lta", "pt", "edu"].some(given) || state.par !== "u60") $("#sopt").open = true;
+  document.addEventListener("tb-year", render);
   render();
 })();

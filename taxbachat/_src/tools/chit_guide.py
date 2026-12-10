@@ -128,7 +128,7 @@ Treated a trust’s chit contributions as governed by mutuality and so not an in
 If you run a business and the chit is part of it, the discount may be an allowed business cost; ask a chartered accountant.</p>"""),
         ("gst", "GST on the foreman’s commission", f"""
 <p>Services of a foreman of a chit fund in relation to a chit are listed under heading 9971 in <a href="{E(SRC_GST[1])}" rel="noopener">Notification 11/2017-Central Tax (Rate), entry 15</a>. GST is on the foreman’s commission or fee, not on your instalments or the prize.
-Secondary sources give the rate as 18% (9% central plus 9% state or UT). <b>We could not confirm that rate from the current consolidated CBIC table or from a CBIC or GST Council document on the 22 September 2025 rate changes, so check it before relying on it.</b>
+The entry gives a central tax rate of 6%, so 12% in all (6% central plus 6% state or UT), on the condition that the foreman has not taken credit of input tax on goods used for the service. Many online guides say 18%; the notification does not. No later amendment up to January 2025 changes entry 15, and the GST Council’s press release on the 22 September 2025 rate changes does not mention chit funds. We read the original notification and those amendments on 10 December 2026; we could not open the September 2025 amending notification itself, so check the foreman’s invoice if the rate matters to you.
 The 2017 text we could read shows a lower rate, which later notifications may have changed.</p>
 <p>As an individual you pay the GST only as part of what the foreman charges. You file nothing for it.</p>"""),
         ("cash", "Cash limits and your AIS", """

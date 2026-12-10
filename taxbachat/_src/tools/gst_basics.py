@@ -16,10 +16,12 @@ S_CMP = ("GST portal user manual for composition taxpayers (CMP-08, GSTR-4, turn
          "https://tutorial.gst.gov.in/userguide/returns/Manual_CMP02.htm")
 S_10 = ("Notification 10/2019-Central Tax: registration limit of ₹40 lakh for goods (GST Council copy)",
         "https://www.gstcouncil.gov.in/sites/default/files/2024-05/notfctn-10-central-tax-english-2019.pdf")
+S_GUIDE = ("GST Council: Registration under GST law (state-wise limits), read 10 December 2026",
+          "https://www.gstcouncil.gov.in/sites/default/files/e-version-gst-flyers/Registration_under_GST_Law_new.pdf")
 S_14 = ("Notification 14/2019-Central Tax: composition limit of ₹1.5 crore (GST Council copy)",
         "https://www.gstcouncil.gov.in/sites/default/files/2024-05/notfctn-14-central-tax-english-2019.pdf")
 
-# Registration limits for goods and services by state group; the lower figure is used where sources disagree.
+# Registration limits by state group (lakh, goods / services): g20s10 and p20 20/20, ne4 20/10, others 40/20 (GST Council registration guide).
 GROUPS = {
     "ne4": ["MN", "MZ", "NL", "TR"],
     "g20s10": ["AR", "ML", "SK", "UT"],
@@ -149,10 +151,10 @@ def tools(ui):
                  "non-resident taxable persons, input service distributors, those who must deduct tax at source, and a few more."),
                 ("When", "Within 30 days of crossing the limit. Registration then counts from the day you crossed.")])),
             ("The limits", ui.table(["Kind of business", "Most states", "Some north-eastern and special-category states"],
-                                    [["Goods only", "₹40 lakh", "₹20 lakh, and ₹10 lakh in Manipur, Mizoram, Nagaland, Tripura (check yours)"],
-                                     ["Services, or goods and services", "₹20 lakh", "₹10 lakh in most special-category states"]])
-             + "<p>The lists of states with lower limits differ between the sources I could read, so the checker uses the lower figure "
-               "for them and asks you to confirm it with your state’s GST office.</p>"),
+                                    [["Goods only", "₹40 lakh", "₹20 lakh in Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland, Puducherry, Sikkim, Telangana, Tripura and Uttarakhand"],
+                                     ["Services, or goods and services", "₹20 lakh", "₹10 lakh in Manipur, Mizoram, Nagaland and Tripura"]])
+             + "<p>These limits follow the GST Council’s registration guide and Notification 10/2019-Central Tax (checked 10 December 2026). "
+               "Confirm the figure for your state with its GST office before you rely on it.</p>"),
             ("Simplified registration", "<p>Since 1 November 2025, small applicants can use a simplified route (Rule 14A of the CGST Rules): "
              "approval in 3 working days if they expect to owe no more than about ₹2.5 lakh of output tax a month on supplies to other businesses, "
              "with Aadhaar authentication. Confirm the conditions on the GST portal before you rely on it.</p>"),
@@ -168,7 +170,7 @@ def tools(ui):
                 ("Does registration affect my income tax?", "Not directly. They are separate taxes. Your GST turnover should match what you report for income tax."),
             ])),
         ],
-        sources=[S_22, S_24, S_PORTAL, S_10],
+        sources=[S_22, S_24, S_PORTAL, S_10, S_GUIDE],
         verified=VERIFIED)
 
     # ------------------------------------------------------------------ composition calculator

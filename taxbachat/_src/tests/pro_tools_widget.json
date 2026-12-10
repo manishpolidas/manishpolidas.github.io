@@ -3,16 +3,16 @@
  "fn": "",
  "cases": [
   {
-   "name": "default snippet is an iframe with the embed URL, who=salaried, n=2, a title, fixed height 215 and loading=lazy",
-   "eval": "var s=TBWidget.snippet();(/^<iframe src=\"https:\\/\\/[^\"]+\\/embed\\/next-deadline\\/\\?who=salaried&n=2\"/.test(s)&&/title=\"[^\"]+\"/.test(s)&&/height=\"215\"/.test(s)&&/loading=\"lazy\"/.test(s)&&/<\\/iframe>$/.test(s))?true:s"
+   "name": "default snippet is an iframe with the embed URL, who=salaried, n=2, a title, fixed height 240 and loading=lazy",
+   "eval": "var s=TBWidget.snippet();(/^<iframe src=\"https:\\/\\/[^\"]+\\/embed\\/next-deadline\\/\\?who=salaried&n=2\"/.test(s)&&/title=\"[^\"]+\"/.test(s)&&/height=\"240\"/.test(s)&&/loading=\"lazy\"/.test(s)&&/<\\/iframe>$/.test(s))?true:s"
   },
   {
-   "name": "picking business and 3 changes the snippet, the textarea and the preview iframe (height 300)",
-   "eval": "var w=document.getElementById('pt-who'),n=document.getElementById('pt-n');w.value='business';n.value='3';w.dispatchEvent(new Event('change'));var f=document.getElementById('pt-frame');(/who=business&n=3/.test(document.getElementById('pt-code').value)&&/height=\"300\"/.test(document.getElementById('pt-code').value)&&/who=business&n=3/.test(f.getAttribute('src'))&&f.style.height==='300px')?true:document.getElementById('pt-code').value"
+   "name": "picking business and 3 changes the snippet, the textarea and the preview iframe (height 340)",
+   "eval": "var w=document.getElementById('pt-who'),n=document.getElementById('pt-n');w.value='business';n.value='3';w.dispatchEvent(new Event('change'));var f=document.getElementById('pt-frame');(/who=business&n=3/.test(document.getElementById('pt-code').value)&&/height=\"340\"/.test(document.getElementById('pt-code').value)&&/who=business&n=3/.test(f.getAttribute('src'))&&f.style.height==='340px')?true:document.getElementById('pt-code').value"
   },
   {
-   "name": "n=1 gives height 130; everyone audience says 'everyone' in the title",
-   "eval": "var w=document.getElementById('pt-who'),n=document.getElementById('pt-n');w.value='all';n.value='1';w.dispatchEvent(new Event('change'));var s=document.getElementById('pt-code').value;(/height=\"130\"/.test(s)&&/for everyone/.test(s))?true:s"
+   "name": "n=1 gives height 140; everyone audience says 'everyone' in the title",
+   "eval": "var w=document.getElementById('pt-who'),n=document.getElementById('pt-n');w.value='all';n.value='1';w.dispatchEvent(new Event('change'));var s=document.getElementById('pt-code').value;(/height=\"140\"/.test(s)&&/for everyone/.test(s))?true:s"
   },
   {
    "name": "the preview points at the real embed page",

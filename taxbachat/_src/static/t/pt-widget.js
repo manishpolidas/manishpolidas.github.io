@@ -4,7 +4,7 @@
     code = document.getElementById("pt-code"), copy = document.getElementById("pt-copy"), ok = document.getElementById("pt-ok");
   if (!who || !frame) return;
   var data = JSON.parse(document.getElementById("tb-data").textContent);
-  var HEIGHT = { 1: 130, 2: 215, 3: 300 };
+  var HEIGHT = { 1: 140, 2: 240, 3: 340 };
   var NAME = { salaried: "salaried people", business: "business owners", senior: "senior citizens", all: "everyone" };
 
   function src(abs) {

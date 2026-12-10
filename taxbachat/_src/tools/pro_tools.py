@@ -64,6 +64,7 @@ main.w{max-width:none;margin:0;padding:10px 12px}
 .ed-f{margin:8px 0 0;font-size:12px;color:var(--em);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .ed-f a{color:var(--ea);font-weight:600;text-decoration:none}
 .ed-f a:hover{text-decoration:underline}
+.ed-h{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0;padding:0;border:0}
 .ed-n{padding:10px;border:1px solid var(--er);border-radius:8px}
 """
 
@@ -80,7 +81,7 @@ WIDGET_CSS = """
 def pages(ui):
     site = ui.SITE + "/"
     embed_body = (
-        '<div class="ed" id="ed"><ol class="ed-l" id="ed-l"></ol>'
+        '<div class="ed" id="ed"><h1 class="ed-h">Next income tax deadline</h1><ol class="ed-l" id="ed-l"></ol>'
         '<p class="ed-f"><span id="ed-c">Income tax deadlines</span>'
         f'<a href="{site}calendar/" target="_blank" rel="noopener">TaxBachat</a></p></div>'
         '<noscript><p class="ed-n">This countdown needs JavaScript. See the '
@@ -164,8 +165,8 @@ def bulk(ui):
          ["age", "Age on 31 March 2027. Blank is treated as under 60.", "Old regime slabs and 80D"],
          ["metro yes/no", "Yes if the employee lives in Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune or Ahmedabad.", "HRA: 50% of basic, else 40%"]])
     form = (
-        '<div class="fld ar"><label for="csv">Paste your rows<span class="sm">First row is the column names. Commas, tabs '
-        '(straight from Excel) and quoted numbers like "12,50,000" all work. Up to 2,000 rows.</span></label>'
+        '<div class="fld ar"><label for="csv">Paste your rows<small>First row is the column names. Commas, tabs '
+        '(straight from Excel) and quoted numbers like "12,50,000" all work. Up to 2,000 rows.</small></label>'
         '<textarea id="csv" class="pt-ta" rows="10" data-noshare data-nosave spellcheck="false" wrap="off" '
         'placeholder="name,gross salary,basic,HRA received,rent,80C,80D,NPS employee,employer NPS,home loan interest,age,metro yes/no"></textarea></div>'
         '<div class="pt-drop"><label>Or pick a CSV file <input type="file" class="pt-file" accept=".csv,.tsv,.txt,text/csv"></label>'
@@ -256,13 +257,13 @@ BRIEF_CSS = """
 .pt-brief .pt-ck li{list-style:none;margin-left:-18px}
 .pt-brief .pt-ck li:before{content:"\\2610\\00a0";}
 .pt-brief tr,.pt-brief li{break-inside:avoid}
-@page{size:A4;margin:14mm}
+@page{size:A4;margin:12mm}
 @media print{
   body>div.w,body>footer,body>header,.skip,.skiplink,.crumb,.bp>h1,.bp>.lede,.tool-in,#tf,.plate.in,.plate.out>*:not(#tx),#tx~*,
   .acts,.acts2,.small,.sp,.rail,.faq,nav{display:none!important}
   .plate,.plate.out,main,main.w,.bp,.tool,.grid,.cols{display:block!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;max-width:none!important;background:#fff!important}
   html,body{background:#fff!important}
-  .pt-brief{border:0;border-radius:0;padding:0;max-width:none;font-size:10.5pt}
+  .pt-brief{border:0;border-radius:0;padding:0;max-width:none;font-size:9.5pt;line-height:1.4}
   .pt-brief a{color:#111;text-decoration:none}
 }
 """

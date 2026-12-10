@@ -38,9 +38,11 @@
   }
   // Tax before surcharge and cess, after the rebate: nil up to ₹12 lakh in the new regime with marginal
   // relief above it, and up to ₹12,500 off up to ₹5 lakh in the old.
-  function baseTax(inc, regime, age) {
-    var tax = slabTax(inc, regime === "new" ? NEW : OLD(age));
-    if (regime === "new") tax = inc <= 12e5 ? 0 : Math.min(tax, inc - 12e5);
+  function chosen(y) { return YEARS[y] ? y : (TB.year ? TB.year() : YEAR); }
+  function baseTax(inc, regime, age, year) {
+    var Y = YEARS[chosen(year)];
+    var tax = slabTax(inc, regime === "new" ? Y.slabs : OLD(age));
+    if (regime === "new") tax = inc <= Y.rebateUpto ? 0 : Math.min(tax, inc - Y.rebateUpto);
     else if (inc <= 5e5) tax = Math.max(0, tax - 12500);
     return tax;
   }
@@ -52,12 +54,12 @@
     return 0;
   }
   // Total tax on income taxed at slab rates: surcharge with marginal relief, then 4% cess.
-  function total(inc, regime, age) {
+  function total(inc, regime, age, year) {
     inc = Math.max(0, inc);
-    var t = baseTax(inc, regime, age) * (1 + sRate(inc, regime));
+    var t = baseTax(inc, regime, age, year) * (1 + sRate(inc, regime));
     var lines = regime === "new" ? [5e6, 1e7, 2e7] : [5e6, 1e7, 2e7, 5e7];
     var th = lines.filter(function (x) { return inc > x; }).pop();
-    if (th) t = Math.min(t, baseTax(th, regime, age) * (1 + sRate(th, regime)) + (inc - th));
+    if (th) t = Math.min(t, baseTax(th, regime, age, year) * (1 + sRate(th, regime)) + (inc - th));
     return Math.round(t * 1.04);
   }
 
@@ -117,7 +119,7 @@
   function compute(o) {
     o = o || {};
     var rg = o.regime === "old" ? "old" : "new";
-    var year = YEARS[o.year] ? o.year : YEAR, Y = YEARS[year];
+    var year = chosen(o.year), Y = YEARS[year];
     var age = +o.age || 0, res = o.resident !== false;
     var salary = pos(o.salary);
     var std = o.std != null ? Math.min(pos(o.std), salary) : Math.min(salary, rg === "new" ? Y.std : 50000);
@@ -183,7 +185,7 @@
     return (b.total - a.total) / step;
   }
   function slabsFor(regime, age, res, year) {
-    var s = regime === "old" ? OLD(+age || 0, res) : (YEARS[year] || YEARS[YEAR]).slabs, prev = 0;
+    var s = regime === "old" ? OLD(+age || 0, res) : YEARS[chosen(year)].slabs, prev = 0;
     return s.map(function (x) { var r = { from: prev, to: x[0], rate: x[1] }; prev = x[0]; return r; });
   }
 

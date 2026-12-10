@@ -67,6 +67,42 @@
     try { localStorage.setItem("tb-theme", t); } catch (e) {}
     paintTheme();
   };
+  // Tax year: the picker in the header stores tb-year. TB.tax uses it when a calculation names no year; a
+  // "tb-year" event tells calculators to run again. Other tabs follow through the storage event.
+  var YRS = ["2026-27", "2025-26", "2024-25"];
+  TB.years = YRS;
+  TB.year = function () {
+    var y = null;
+    try { y = localStorage.getItem("tb-year"); } catch (e) {}
+    return YRS.indexOf(y) >= 0 ? y : YRS[0];
+  };
+  function paintYear(fire) {
+    var y = TB.year(), s = document.getElementById("yr"), n = document.getElementById("yrnote");
+    if (s && s.value !== y) s.value = y;
+    root.setAttribute("data-year", y);
+    if (y === YRS[0]) { if (n) n.parentNode.removeChild(n); }
+    else {
+      if (!n) {
+        n = document.createElement("div");
+        n.id = "yrnote"; n.className = "yrnote"; n.setAttribute("role", "status");
+        var h = document.querySelector("body > .w");
+        if (h && h.parentNode) h.parentNode.insertBefore(n, h.nextSibling);
+        else document.body.insertBefore(n, document.body.firstChild);
+      }
+      n.innerHTML = '<div class="w"><p>Calculators use the <b>' + y + '</b> slabs, rebate and standard deduction.' +
+        (y === "2024-25" ? " Capital gains are still taxed at the rates in force from 23 July 2024." : "") +
+        " Limits, rules and tax breaks on this site are for " + YRS[0] + " unless the page says otherwise. " +
+        '<button type="button" id="yrback">Switch back to ' + YRS[0] + "</button></p></div>";
+    }
+    if (fire) try { document.dispatchEvent(new CustomEvent("tb-year", { detail: { year: y } })); } catch (e) {}
+  }
+  TB.setYear = function (y) {
+    if (YRS.indexOf(y) < 0) y = YRS[0];
+    try { localStorage.setItem("tb-year", y); } catch (e) {}
+    paintYear(true);
+  };
+  document.addEventListener("change", function (e) { if (e.target && e.target.id === "yr") TB.setYear(e.target.value); });
+  document.addEventListener("click", function (e) { if (e.target && e.target.id === "yrback") TB.setYear(YRS[0]); });
   if (darkMQ) {
     var onDevice = function () { if (!root.hasAttribute("data-theme")) paintTheme(); };
     if (darkMQ.addEventListener) darkMQ.addEventListener("change", onDevice);
@@ -184,10 +220,12 @@
     closeMenus();
     readTheme();
     paintTheme();
+    paintYear(true);
   });
   addEventListener("storage", function (e) {
     if (e.key === "tb-list") refresh();
     if (e.key === "tb-theme") { readTheme(); paintTheme(); }
+    if (e.key === "tb-year" || e.key === null) paintYear(true);
   });
 
   document.addEventListener("click", function (e) {
@@ -223,6 +261,7 @@
 
   TB.showMine();
   paintTheme();
+  paintYear(false);
   countdowns();
   paintSave();
 })();

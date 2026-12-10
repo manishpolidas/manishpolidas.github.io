@@ -71,7 +71,7 @@
     $("#verdict").innerHTML = !r.income ? "Enter your salary to compare."
       : win ? "The <em>" + win + " regime</em> saves you " + TB.inr(diff, true) + " a year."
       : "Both regimes cost the same.";
-    $("#sub").textContent = !r.income ? "" : "That is " + TB.inr(Math.round(diff / 12), true) + " a month of TDS. Tax year 2026-27, including 4% cess" +
+    $("#sub").textContent = !r.income ? "" : "That is " + TB.inr(Math.round(diff / 12), true) + " a month of TDS. Tax year " + TB.year() + ", including 4% cess" +
       (r.income > 5e6 ? " and surcharge" : "") + ".";
     var max = Math.max(r.oldTax, r.newTax, 1);
     $("#oldBox").className = win === "old" ? "win" : "";
@@ -133,5 +133,6 @@
   } catch (e) {}
   var P = new URLSearchParams(location.search);
   if (P.get("salary")) F.gross.value = num(P.get("salary")).toLocaleString("en-IN");
+  document.addEventListener("tb-year", render);
   render();
 })();

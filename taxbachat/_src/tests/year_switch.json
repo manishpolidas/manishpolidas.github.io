@@ -1,0 +1,83 @@
+{
+ "page": "old-vs-new/",
+ "fn": "tax.compute",
+ "cases": [
+  {
+   "name": "Default year is 2026-27 with clean storage",
+   "eval": "TB.year() === '2026-27' && document.getElementById('yr').value === '2026-27' && !document.getElementById('yrnote')"
+  },
+  {
+   "name": "Salary 15L new regime 2026-27: std 75,000 -> 14,25,000; 4-8L 5% = 20,000, 8-12L 10% = 40,000, 12-14.25L 15% = 33,750; 93,750 + 4% cess = 97,500",
+   "in": {
+    "regime": "new",
+    "salary": 1500000,
+    "year": "2026-27"
+   },
+   "expect": {
+    "total": 97500,
+    "ti": 1425000
+   }
+  },
+  {
+   "name": "Same salary 2025-26: slabs, std and rebate are the same as 2026-27, so 97,500",
+   "in": {
+    "regime": "new",
+    "salary": 1500000,
+    "year": "2025-26"
+   },
+   "expect": {
+    "total": 97500
+   }
+  },
+  {
+   "name": "Same salary 2024-25: 3-7L 5% = 20,000, 7-10L 10% = 30,000, 10-12L 15% = 30,000, 12-14.25L 20% = 45,000; 125,000 + 4% = 130,000",
+   "in": {
+    "regime": "new",
+    "salary": 1500000,
+    "year": "2024-25"
+   },
+   "expect": {
+    "total": 130000
+   }
+  },
+  {
+   "name": "Salary 8L, 2024-25: ti 7.25L; 3-7L 5% = 20,000 + 0.25L at 10% = 2,500 = 22,500 (under the 25,000 relief cap), + 4% = 23,400; the same salary is nil in 2026-27 (rebate to 12L)",
+   "eval": "TB.tax.compute({regime:'new',salary:800000,year:'2024-25'}).total === 23400 && TB.tax.compute({regime:'new',salary:800000,year:'2026-27'}).total === 0"
+  },
+  {
+   "name": "Salary 7.75L, 2024-25: ti 7L, tax 20,000 wiped out by the 25,000 rebate = 0",
+   "in": {
+    "regime": "new",
+    "salary": 775000,
+    "year": "2024-25"
+   },
+   "expect": {
+    "total": 0
+   }
+  },
+  {
+   "name": "Old regime is the same in every year: 10L - 50,000 std = 9.5L; 12,500 + 4.5L x 20% = 102,500; +4% = 106,600",
+   "eval": "['2026-27','2025-26','2024-25'].every(function(y){return TB.tax.compute({regime:'old',salary:1000000,year:y}).total===106600})"
+  },
+  {
+   "name": "tax.total follows the chosen year: 15L slab income new regime = 1,09,200 in 2026-27 (20,000+40,000+45,000, +4%) and 1,45,600 in 2024-25 (20,000+30,000+30,000+60,000, +4%)",
+   "eval": "TB.tax.total(1500000,'new',0,'2026-27')===109200 && TB.tax.total(1500000,'new',0,'2024-25')===145600 && TB.tax.total(1500000,'new',0)===109200"
+  },
+  {
+   "name": "Picker: choosing 2025-26 stores it, fires tb-year, shows the notice with a link back; the link restores 2026-27 and removes the notice",
+   "eval": "(function(){ var fired=0; document.addEventListener('tb-year',function(){fired++}); var s=document.getElementById('yr'); s.value='2025-26'; s.dispatchEvent(new Event('change',{bubbles:true})); var a=localStorage.getItem('tb-year')==='2025-26' && !!document.getElementById('yrnote') && fired===1 && /Limits, rules and tax breaks on this site are for 2026-27/.test(document.getElementById('yrnote').textContent); document.getElementById('yrback').click(); var b=TB.year()==='2026-27' && !document.getElementById('yrnote') && s.value==='2026-27' && fired===2; localStorage.removeItem('tb-year'); return (a&&b)||('picker: '+a+' '+b); })()"
+  },
+  {
+   "name": "old-vs-new recomputes on the year change: 15L salary, new-regime tax differs between 2026-27 and 2024-25 and returns to the first on switching back",
+   "eval": "(function(){ var g=document.getElementById('gross'); g.value='15,00,000'; g.dispatchEvent(new Event('input',{bubbles:true})); var a=document.getElementById('newTax').textContent; TB.setYear('2024-25'); var b=document.getElementById('newTax').textContent; TB.setYear('2026-27'); localStorage.removeItem('tb-year'); var c=document.getElementById('newTax').textContent; return (a!==b && a===c)||('newTax '+a+' / '+b+' / '+c); })()"
+  },
+  {
+   "name": "Fresh page load (site.js and tax.js run again) with tb-year=2024-25 stored: year 2024-25, 15L salary tax 130,000 with no year given, picker shows 2024-25, notice present",
+   "eval": "(function(){ var get=function(re){ var s=[].slice.call(document.scripts).filter(function(x){return re.test(x.src)})[0]; var x=new XMLHttpRequest(); x.open('GET',s.src,false); x.send(); return x.responseText; }; var old=window.TB, note=document.getElementById('yrnote'); if(note) note.remove(); try { localStorage.setItem('tb-year','2024-25'); (0,eval)(get(/site[^\\/]*\\.js/)); (0,eval)(get(/tax[^\\/]*\\.js/)); var T=window.TB, out={y:T.year(), t:T.tax.compute({regime:'new',salary:1500000}).total, sel:document.getElementById('yr').value, note:(document.getElementById('yrnote')||{}).textContent||''}; var r=(out.y==='2024-25'&&out.t===130000&&out.sel==='2024-25'&&/2024-25 slabs/.test(out.note))||JSON.stringify(out); } finally { localStorage.removeItem('tb-year'); var n=document.getElementById('yrnote'); if(n) n.remove(); window.TB=old; } return r; })()"
+  },
+  {
+   "name": "Fresh page load with tb-year=2025-26 stored: 97,500, notice names 2025-26; a bad stored value (1999-00) falls back to 2026-27",
+   "eval": "(function(){ var get=function(re){ var s=[].slice.call(document.scripts).filter(function(x){return re.test(x.src)})[0]; var x=new XMLHttpRequest(); x.open('GET',s.src,false); x.send(); return x.responseText; }; var old=window.TB, note=document.getElementById('yrnote'); if(note) note.remove(); try { localStorage.setItem('tb-year','2025-26'); (0,eval)(get(/site[^\\/]*\\.js/)); (0,eval)(get(/tax[^\\/]*\\.js/)); var T=window.TB, out={y:T.year(), t:T.tax.compute({regime:'new',salary:1500000}).total, sel:document.getElementById('yr').value, note:(document.getElementById('yrnote')||{}).textContent||''}; var r=(out.y==='2025-26'&&out.t===97500&&/2025-26 slabs/.test(out.note))||JSON.stringify(out); localStorage.setItem('tb-year','1999-00'); if(T.year()!=='2026-27') r='bad stored value not ignored'; } finally { localStorage.removeItem('tb-year'); var n=document.getElementById('yrnote'); if(n) n.remove(); window.TB=old; } return r; })()"
+  }
+ ]
+}

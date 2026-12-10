@@ -214,6 +214,7 @@
     var emptyText = ($("tv") || {}).innerHTML || "";
     var ctx = { slug: slug, form: form, last: null, v: null, update: function () { run(); } };
     TB.calc[slug] = cfg.calc;
+    document.addEventListener("tb-year", function () { run(); });
 
     function run() {
       var v = T.read(form), r;

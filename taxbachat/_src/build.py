@@ -572,6 +572,9 @@ def header():
         f'<div class="w"><div class="bar"><a class="logo" href="{B}">{LOGO}{C.SITE_NAME}</a>'
         f'<nav class="links" aria-label="Site">{links}{mine}'
         f'<details class="menu"><summary>Menu</summary><div class="mp">{cols}</div></details>'
+        f'<select class="yr" id="yr" aria-label="Tax year for the calculators" title="Tax year for the calculators">'
+        f'<option value="2026-27">2026-27</option><option value="2025-26">2025-26</option>'
+        f'<option value="2024-25">2024-25</option></select>'
         f'<button class="theme" id="theme" type="button" aria-label="Dark theme" aria-pressed="false"></button>'
         f'</nav></div></div>')
     return _HEADER[0]

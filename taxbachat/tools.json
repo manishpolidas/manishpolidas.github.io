@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 113,
+ "count": 118,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -1306,6 +1306,73 @@
    "empty": "Enter your numbers to see the result."
   },
   {
+   "slug": "relocation-allowance-calculator",
+   "name": "Relocation allowance calculator",
+   "group": "salary",
+   "blurb": "Which parts of a transfer or relocation package are tax-free and which are taxed, the extra tax, and what to keep if you leave early.",
+   "url": "https://manishpolidas.github.io/taxbachat/relocation-allowance-calculator/",
+   "keywords": [
+    "relocation",
+    "transfer allowance",
+    "joining bonus",
+    "clawback",
+    "relocation bonus",
+    "moving expenses",
+    "packers and movers",
+    "temporary accommodation",
+    "settling in allowance",
+    "brokerage",
+    "rule 280"
+   ],
+   "example": {
+    "kind": "transfer",
+    "mode": "bills",
+    "travel": "40000",
+    "goods": "60000",
+    "insur": "5000",
+    "hotel": "90000",
+    "hotel_days": "10",
+    "lump": "100000",
+    "lump_spent": "0",
+    "bonus": "200000",
+    "salary": "1800000",
+    "regime": "new"
+   },
+   "empty": "Enter the parts of your package to see what is taxable."
+  },
+  {
+   "slug": "it-employee-tax-planner",
+   "name": "IT employee tax planner",
+   "group": "salary",
+   "blurb": "Fixed pay, bonus, RSUs, ESOPs, PF, NPS, HRA and a home loan in one place: tax in both regimes, monthly TDS and the next steps ranked by saving.",
+   "url": "https://manishpolidas.github.io/taxbachat/it-employee-tax-planner/",
+   "keywords": [
+    "it employee",
+    "software engineer",
+    "rsu",
+    "esop",
+    "variable pay",
+    "tax planning",
+    "tds",
+    "7.5 lakh cap",
+    "employer pf",
+    "employer nps",
+    "tech"
+   ],
+   "example": {
+    "fixed": "3000000",
+    "bonus": "300000",
+    "rsu": "800000",
+    "basic": "1200000",
+    "epf": "144000",
+    "epfer": "144000",
+    "hra": "500000",
+    "rent": "420000",
+    "city": "metro"
+   },
+   "empty": "Enter your fixed pay to see your plan."
+  },
+  {
    "slug": "pre-filing-checklist",
    "name": "Pre-filing checklist",
    "group": "filing",
@@ -2035,6 +2102,32 @@
    "empty": "Enter the HUF’s income to see its tax."
   },
   {
+   "slug": "health-insurance-cover-calculator",
+   "name": "Health insurance cover calculator",
+   "group": "money",
+   "blurb": "How much health cover your family needs, what is missing after your existing policies, and the 80D tax it saves.",
+   "url": "https://manishpolidas.github.io/taxbachat/health-insurance-cover-calculator/",
+   "keywords": [
+    "health insurance",
+    "mediclaim",
+    "sum insured",
+    "super top-up",
+    "top up",
+    "how much health cover",
+    "family floater",
+    "80d"
+   ],
+   "example": {
+    "ages": "35, 33, 5",
+    "tier": "metro",
+    "pers": "500000",
+    "emp": "500000",
+    "prem": "20000",
+    "inc": "1000000"
+   },
+   "empty": "Enter the ages of your family to see how much cover you need."
+  },
+  {
    "slug": "notice-explainer",
    "name": "Income tax notice explainer",
    "group": "filing",
@@ -2200,6 +2293,29 @@
    "empty": "Enter your numbers to see the result."
   },
   {
+   "slug": "education-cost-planner",
+   "name": "Education cost planner",
+   "group": "money",
+   "blurb": "What your child’s school, degree or study abroad will cost, and the monthly saving that gets you there.",
+   "url": "https://manishpolidas.github.io/taxbachat/education-cost-planner/",
+   "keywords": [
+    "education",
+    "child education",
+    "college fees",
+    "study abroad",
+    "sukanya",
+    "education goal",
+    "school fees"
+   ],
+   "example": {
+    "age": "8",
+    "course": "ug",
+    "cost": "1200000",
+    "save": "200000"
+   },
+   "empty": "Enter your child’s age to see the cost and the monthly saving."
+  },
+  {
    "slug": "intimation-143-1-checker",
    "name": "Intimation 143(1) checker",
    "group": "filing",
@@ -2346,6 +2462,32 @@
     "age": "35"
    },
    "empty": "Enter your pay and last month’s days to see your settlement."
+  },
+  {
+   "slug": "marriage-expense-planner",
+   "name": "Marriage expense planner",
+   "group": "money",
+   "blurb": "Budget a wedding at the date it happens, the monthly saving to get there, and how gifts and jewellery are taxed.",
+   "url": "https://manishpolidas.github.io/taxbachat/marriage-expense-planner/",
+   "keywords": [
+    "wedding",
+    "marriage",
+    "wedding budget",
+    "wedding gifts",
+    "shaadi",
+    "gift list",
+    "jewellery"
+   ],
+   "example": {
+    "venue": "500000",
+    "food": "400000",
+    "clothes": "200000",
+    "jewel": "300000",
+    "travel": "100000",
+    "other": "100000",
+    "years": "2"
+   },
+   "empty": "Enter your wedding costs to see the budget and the monthly saving."
   },
   {
    "slug": "pan-aadhaar-link-guide",

@@ -1,0 +1,165 @@
+{
+ "page": "chit-bid-decision/",
+ "fn": "chit-bid-decision",
+ "tol": 0.0001,
+ "cases": [
+  {
+   "name": "₹1.2L chit, 12 members, month 6, bid 20%, commission 5%, last month 5%: pot now 96,000, pot later 114,000; (114/96)^(1/6)−1 = 2.906% a month; 1.1875² − 1 = 41.02% a year",
+   "in": {
+    "chit": 120000,
+    "members": 12,
+    "month": 6,
+    "disc": 20,
+    "comm": 5,
+    "paid": 0,
+    "last": 5,
+    "loanr": 14
+   },
+   "expect": {
+    "n.cash": 96000,
+    "n.later": 114000,
+    "n.ai": 0.410156,
+    "n.cheaper": 0,
+    "n.k": 6
+   }
+  },
+  {
+   "name": "Dividend assumed: (20% − 5%) × 1,20,000 ÷ 12 = 1,500, so the instalment is 10,000 − 1,500 = 8,500",
+   "in": {
+    "chit": 120000,
+    "members": 12,
+    "month": 6,
+    "disc": 20,
+    "comm": 5,
+    "paid": 0,
+    "last": 5,
+    "loanr": 14
+   },
+   "expect": {
+    "n.div": 1500,
+    "n.inst": 8500
+   }
+  },
+  {
+   "name": "Dividend entered as 0: instalment stays 10,000",
+   "in": {
+    "chit": 120000,
+    "members": 12,
+    "month": 6,
+    "disc": 20,
+    "comm": 5,
+    "paid": 0,
+    "last": 5,
+    "loanr": 14,
+    "div": 0
+   },
+   "expect": {
+    "n.div": 0,
+    "n.inst": 10000
+   }
+  },
+  {
+   "name": "With no commission and no last-month discount: 1,20,000 ÷ 96,000 = 1.25, over 6 months, annual = 1.25² − 1 = 56.25%",
+   "in": {
+    "chit": 120000,
+    "members": 12,
+    "month": 6,
+    "disc": 20,
+    "comm": 0,
+    "paid": 0,
+    "last": 0,
+    "loanr": 14
+   },
+   "expect": {
+    "n.later": 120000,
+    "n.ai": 0.5625
+   }
+  },
+  {
+   "name": "Waiting to month 24 from 23 with 30% bid: 8,40,000 now vs 11,40,000 (5% bid) in one month, a 35.7% monthly jump, so the yearly figure is over 1,000%",
+   "in": {
+    "chit": 1200000,
+    "members": 24,
+    "month": 23,
+    "disc": 30,
+    "comm": 5,
+    "paid": 0,
+    "last": 5,
+    "loanr": 12
+   },
+   "expect": {
+    "n.cash": 840000,
+    "n.later": 1140000,
+    "n.k": 1,
+    "n.cheaper": 0,
+    "verdict": "~over 1,000%"
+   }
+  },
+  {
+   "name": "Bid equal to the commission and the same last-month bid: no cost of waiting, 0%, so the chit beats a 12% loan",
+   "in": {
+    "chit": 120000,
+    "members": 12,
+    "month": 3,
+    "disc": 5,
+    "comm": 5,
+    "paid": 0,
+    "last": 5,
+    "loanr": 12
+   },
+   "expect": {
+    "n.ai": 0,
+    "n.cheaper": 1,
+    "n.cash": 114000
+   }
+  },
+  {
+   "name": "A bid below the commission counts as the commission: 2% bid, 5% commission gives pot 1,14,000",
+   "in": {
+    "chit": 120000,
+    "members": 12,
+    "month": 6,
+    "disc": 2,
+    "comm": 5,
+    "paid": 0,
+    "last": 5,
+    "loanr": 14
+   },
+   "expect": {
+    "n.cash": 114000
+   }
+  },
+  {
+   "name": "Last month has nothing to wait for",
+   "in": {
+    "chit": 120000,
+    "members": 12,
+    "month": 12,
+    "disc": 20,
+    "comm": 5,
+    "paid": 0,
+    "last": 5,
+    "loanr": 14
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "With ₹50,000 paid so far the whole-chit rates are tried; if no rate exists they say so instead of showing NaN, and the pot now is still 96,000",
+   "in": {
+    "chit": 120000,
+    "members": 12,
+    "month": 6,
+    "disc": 20,
+    "comm": 5,
+    "paid": 50000,
+    "last": 5,
+    "loanr": 14
+   },
+   "expect": {
+    "n.cash": 96000
+   }
+  }
+ ]
+}

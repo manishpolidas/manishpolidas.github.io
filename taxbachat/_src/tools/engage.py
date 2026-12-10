@@ -16,10 +16,10 @@ STAMP = ("Indian Stamp Act, 1899 on India Code (receipts; state rules differ)", 
 
 # Receipts print on their own: everything else on the page is hidden by this print CSS (the page gets body.eg-rent).
 RENT_CSS = ("@media print{@page{size:A4;margin:12mm}"
-            "body.eg-rent header,body.eg-rent .crumb,body.eg-rent h1,body.eg-rent .lede,body.eg-rent .tfav,body.eg-rent #tf,"
+            "body.eg-rent header,body.eg-rent .bar,body.eg-rent .out{break-inside:auto!important}body.eg-rent header,body.eg-rent .crumb,body.eg-rent h1,body.eg-rent .lede,body.eg-rent .tfav,body.eg-rent #tf,"
             "body.eg-rent .out>h2,body.eg-rent #tv,body.eg-rent #tsub,body.eg-rent #trows,body.eg-rent #tcmp,body.eg-rent #ttable,"
             "body.eg-rent #thint,body.eg-rent #tworkw,body.eg-rent #tnotes,body.eg-rent .out>.small,body.eg-rent .tprose,"
-            "body.eg-rent .trel,body.eg-rent .tnear,body.eg-rent .tsrc,body.eg-rent .tb-priv{display:none!important}"
+            "body.eg-rent .trel,body.eg-rent .tnear,body.eg-rent .tsrc,body.eg-rent .tb-priv{display:none!important}body.eg-rent .bar,body.eg-rent .band{display:none!important}"
             "body.eg-rent .calc{display:block}body.eg-rent .out,body.eg-rent .plate{border:0;padding:0;background:none;box-shadow:none}"
             "body.eg-rent .eg-rc{border:1px solid #000;margin:0 0 8mm}body.eg-rent .eg-warnbar{border-color:#000}}")
 

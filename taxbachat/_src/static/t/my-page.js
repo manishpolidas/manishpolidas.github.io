@@ -307,7 +307,9 @@
       return '<li data-key="' + esc(s.key) + '"><div><b>' + esc(s.name) + '</b><p class="my-s1">' + esc(sum) + "</p>" +
         '<p class="my-s2">' + esc(s.at ? "Saved " + my.when(s.at, now) : "Saved in this browser") + "</p></div>" +
         '<div class="my-acts">' + (s.gone ? "" : '<a class="btn ghost small" href="' + esc(s.url + my.query(s.v)) + '" aria-label="Open ' + esc(s.name) + '">Open</a>') +
-        '<button type="button" class="lnk" data-del="' + esc(s.key) + '" aria-label="Delete ' + esc(s.name) + '">Delete</button></div></li>';
+        (s.gone ? "" : '<button type="button" class="lnk" data-scen="' + esc(s.key) + '" aria-label="Save ' + esc(s.name) + ' as a scenario">Save as scenario</button>') +
+        '<button type="button" class="lnk" data-del="' + esc(s.key) + '" aria-label="Delete ' + esc(s.name) + '">Delete</button></div>' +
+        (naming === s.key ? '<div style="grid-column:1/-1">' + nameForm('data-scenf="' + esc(s.key) + '"', "", "Name this scenario", "Save") + "</div>" : "") + "</li>";
     }).join("") + "</ul>";
   }
   $("my-saved-l").addEventListener("click", function (e) {
@@ -696,10 +698,150 @@
 
   // ---------------------------------------------------------------- the whole page
 
+  // ---------------------------------------------------------------- named scenarios
+  // Saved under a name, listed here, compared two at a time. The format and the rules are in my-core.js.
+  var scen = D.createElement("section");
+  scen.className = "my-sec"; scen.id = "my-scen"; scen.setAttribute("aria-labelledby", "my-h-scen");
+  scen.innerHTML = '<div class="my-h"><h2 id="my-h-scen">Scenarios</h2><span id="my-scen-n"></span></div>' +
+    '<p class="my-sub">Keep a calculation under a name, like “Base plan”, “With home loan” or “After appraisal”, then tick two from the same calculator to compare them side by side. ' +
+    'Press “Save as scenario” under a result in any calculator, or on one of your saved calculations above.</p>' +
+    '<div id="my-scen-l"></div><div id="my-cmp" aria-live="polite"></div><p class="small my-msg" id="my-scen-msg" role="status" aria-live="polite"></p>';
+  var scenAt = $("my-saved");
+  if (scenAt && scenAt.parentNode) scenAt.parentNode.insertBefore(scen, scenAt.nextSibling);
+  var picked = [], renaming = null, naming = null;
+
+  function nameForm(attr, value, label, ok) {
+    return '<form class="my-inline" ' + attr + ' autocomplete="off" onsubmit="return false"><label for="' + attr.split('"')[1] + '-i">' + label + '</label>' +
+      '<input type="text" id="' + attr.split('"')[1] + '-i" maxlength="40" list="my-scen-names" value="' + esc(value || "") + '">' +
+      '<button type="submit" class="btn small">' + ok + '</button><button type="button" class="lnk" data-sx>Cancel</button>' +
+      '<datalist id="my-scen-names"><option value="Base plan"><option value="With home loan"><option value="After appraisal"></datalist></form>';
+  }
+  function compareView(list) {
+    var el = $("my-cmp");
+    var two = picked.map(function (id) { return list.filter(function (s) { return s.id === id; })[0]; }).filter(Boolean);
+    if (two.length < 2) {
+      el.innerHTML = list.length > 1 ? '<p class="my-none">Tick two scenarios to compare them.</p>' : "";
+      return;
+    }
+    two.sort(function (x, y) { return x.at - y.at; });
+    var a = two[0], b = two[1];
+    if (a.slug !== b.slug) {
+      el.innerHTML = '<p class="my-none">These come from different calculators, so their figures don’t line up. Tick two from the same calculator.</p>';
+      return;
+    }
+    var c = my.compare(a, b), res = c.rows.filter(function (r) { return r.kind === "result"; }),
+      diff = c.rows.filter(function (r) { return r.kind === "input" && r.diff; }), same = c.rows.filter(function (r) { return r.kind === "input" && !r.diff; });
+    var row = function (r) {
+      return '<tr class="' + (r.key ? "eg-key " : "") + (r.diff ? "eg-d" : "") + '"><td>' + esc(r.label) + "</td><td>" + esc(r.a) + "</td><td>" + esc(r.b) + "</td><td>" + esc(r.delta) + "</td></tr>";
+    };
+    var h = '<h3>' + esc(toolName(a.slug, read())) + ": " + esc(a.name) + " and " + esc(b.name) + "</h3>" +
+      '<div class="eg-cmpw"><table class="eg-cmp"><thead><tr><th scope="col">&nbsp;</th><th scope="col">' + esc(a.name) + '</th><th scope="col">' + esc(b.name) +
+      '</th><th scope="col">Change</th></tr></thead><tbody>';
+    if (res.length) h += '<tr><td colspan="4"><b>Result</b></td></tr>' + res.map(row).join("");
+    if (diff.length) h += '<tr><td colspan="4"><b>What you changed</b></td></tr>' + diff.map(row).join("");
+    h += "</tbody></table></div>";
+    if (!res.length) h += '<p class="small">These were saved from the My TaxBachat page, so they hold your numbers but not the figures of the result. Save from a calculator’s own “Save as scenario” button to compare results.</p>';
+    if (!diff.length) h += '<p class="small">The numbers you entered are the same in both.</p>';
+    if (same.length) h += '<details class="my-more"><summary>' + plural(same.length, "number is", "numbers are") + " the same in both</summary><table class=\"eg-cmp\"><tbody>" + same.map(row).join("") + "</tbody></table></details>";
+    el.innerHTML = h;
+  }
+  function renderScen(store) {
+    var list = my.scenarios(store), el = $("my-scen-l"), now = Date.now();
+    $("my-scen-n").textContent = list.length ? list.length + " saved" : "";
+    picked = picked.filter(function (id) { return list.some(function (s) { return s.id === id; }); });
+    if (!list.length) {
+      el.innerHTML = '<p class="my-none">No scenarios yet. Open a <a href="' + TB.base + 'calculators/">calculator</a>, type your numbers and press “Save as scenario”.</p>';
+      compareView(list);
+      return;
+    }
+    el.innerHTML = '<ul class="eg-scen-list">' + list.map(function (s) {
+      var t = ui.tools && ui.tools[s.slug], url = (t ? t.url : TB.base + s.slug + "/") + my.query(s.v);
+      var box = '<input type="checkbox" data-pick="' + esc(s.id) + '"' + (picked.indexOf(s.id) >= 0 ? " checked" : "") + ' aria-label="Compare ' + esc(s.name) + '">';
+      return '<li data-sid="' + esc(s.id) + '">' + box + "<div><b>" + esc(s.name) + "</b><p>" + esc(toolName(s.slug, store)) + (s.summary ? ": " + esc(s.summary) : "") +
+        (s.at ? " · saved " + esc(my.when(s.at, now)) : "") + "</p></div>" +
+        '<div class="my-acts"><a class="btn ghost small" href="' + esc(url) + '" aria-label="Open ' + esc(s.name) + '">Open</a>' +
+        '<button type="button" class="lnk" data-sren="' + esc(s.id) + '" aria-label="Rename ' + esc(s.name) + '">Rename</button>' +
+        '<button type="button" class="lnk" data-sdel="' + esc(s.id) + '" aria-label="Delete ' + esc(s.name) + '">Delete</button></div>' +
+        (renaming === s.id ? '<div style="grid-column:1/-1">' + nameForm('data-renf="' + esc(s.id) + '"', s.name, "New name", "Rename") + "</div>" : "") + "</li>";
+    }).join("") + "</ul>";
+    compareView(list);
+    var rf = el.querySelector("[data-renf] input");
+    if (rf && within("my-scen")) rf.select();
+  }
+  scen.addEventListener("change", function (e) {
+    var b = e.target.closest("[data-pick]");
+    if (!b) return;
+    var id = b.getAttribute("data-pick");
+    picked = picked.filter(function (x) { return x !== id; });
+    if (b.checked) picked.push(id);
+    if (picked.length > 2) picked = picked.slice(-2);
+    renderScen(read());
+    var again = scen.querySelector('[data-pick="' + id + '"]');
+    if (again) again.focus();
+  });
+  scen.addEventListener("click", function (e) {
+    var r = e.target.closest("[data-sren]"), d = e.target.closest("[data-sdel]"), x = e.target.closest("[data-sx]");
+    if (x) { renaming = null; renderScen(read()); return; }
+    if (r) {
+      renaming = r.getAttribute("data-sren");
+      renderScen(read());
+      var f = scen.querySelector("[data-renf] input");
+      if (f) f.focus();
+      return;
+    }
+    if (!d) return;
+    var id = d.getAttribute("data-sdel"), store = read(), cur = my.scenarios(store).filter(function (s) { return s.id === id; })[0];
+    if (!cur) return render(false);
+    var back = store[my.SC_KEY], ch = my.deleteScenario(store, id);
+    if (!write(ch.put, ch.drop)) return say("my-scen-msg", FULL);
+    undo = function () {
+      if (!write(back == null ? {} : (function () { var o = {}; o[my.SC_KEY] = back; return o; })())) return say("my-scen-msg", FULL);
+      render(false);
+      say("my-scen-msg", "Put back " + esc(cur.name) + ".");
+    };
+    render(false);
+    say("my-scen-msg", "Deleted " + esc(cur.name) + ". " + undoBtn(), true);
+    var u = scen.querySelector("[data-undo]"); if (u) u.focus();
+  });
+  scen.addEventListener("submit", function (e) {
+    var f = e.target.closest("[data-renf]");
+    if (!f) return;
+    e.preventDefault();
+    var ch = my.renameScenario(read(), f.getAttribute("data-renf"), f.querySelector("input").value);
+    if (ch.error) return say("my-scen-msg", esc(ch.error));
+    if (!write(ch.put, ch.drop)) return say("my-scen-msg", FULL);
+    renaming = null;
+    render(false);
+    say("my-scen-msg", "Renamed.");
+  });
+  // "Save as scenario" on a saved calculation above: a name box opens under it.
+  $("my-saved-l").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-scen]"), x = e.target.closest("[data-sx]");
+    if (x) { naming = null; renderSaved(read()); return; }
+    if (!b) return;
+    naming = b.getAttribute("data-scen");
+    renderSaved(read());
+    var f = $("my-saved-l").querySelector("[data-scenf] input");
+    if (f) f.focus();
+  });
+  $("my-saved-l").addEventListener("submit", function (e) {
+    var f = e.target.closest("[data-scenf]");
+    if (!f) return;
+    e.preventDefault();
+    var store = read(), key = f.getAttribute("data-scenf"), s = my.saved(store, ui.tools).filter(function (z) { return z.key === key; })[0];
+    if (!s) return render(false);
+    var ch = my.addScenario(store, my.scenarioFrom(s, f.querySelector("input").value));
+    if (ch.error) return say("my-saved-msg", esc(ch.error));
+    if (!write(ch.put, ch.drop)) return say("my-saved-msg", FULL);
+    naming = null;
+    render(false);
+    say("my-saved-msg", "Saved as a scenario. <a href=\"#my-scen\">See your scenarios</a>.");
+  });
+
   function renderEmpty(store) {
     var st = my.migrate(store);
     var empty = !my.saved(store, null).length && !arr(store, "tb-fav").length && !arr(store, "tb-list").length &&
-      !my.hasProfileData(st) && !trackerUsed(store);
+      !my.hasProfileData(st) && !trackerUsed(store) && !my.scenarios(store).length;
     $("my-start").hidden = !empty;
   }
   // soft: leave alone any section that has the keyboard focus (a redraw from another tab mustn't move it).
@@ -708,6 +850,7 @@
     var store = read(), skip = function (id) { return soft && within(id); };
     if (!skip("my-profile")) renderProfiles();
     if (!skip("my-saved")) renderSaved(store);
+    if (!skip("my-scen")) renderScen(store);
     if (!skip("my-favs")) renderFavs(store);
     if (!skip("my-breaks")) renderBreaks(store);
     if (!skip("my-tracker")) renderTracker(store);

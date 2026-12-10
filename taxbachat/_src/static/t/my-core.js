@@ -226,6 +226,138 @@
   };
   my.link = function (slug, v) { return TB.site + "/" + slug + "/" + my.query(v); };
 
+  // ---------------------------------------------------------------- named scenarios
+  // A scenario is a saved calculation with a name: "Base plan", "With home loan", "After appraisal". They live in one
+  // key, tb-scenarios: {v: 1, list: [{id, slug, name, at, v, summary, facts, inputs}]}. The single saved calculation
+  // each calculator keeps (tb-t-<slug>) is not touched, so everything saved before this existed still works.
+  //   v       the form's raw values, to reopen the calculator with
+  //   facts   [[label, number or text]] from the result (tax, take-home...), for comparing
+  //   inputs  [[label, shown value]] for the fields that were changed, for comparing
+  my.SC_KEY = "tb-scenarios";
+  my.SC_MAX = 30;
+  function clip(s, n) { return String(s == null ? "" : s).replace(/\s+/g, " ").trim().slice(0, n || 120); }
+  function pairs(a, max) {
+    var out = [];
+    (Array.isArray(a) ? a : []).forEach(function (p) {
+      if (!Array.isArray(p) || typeof p[0] !== "string" || !p[0].trim() || out.length >= max) return;
+      var x = p[1];
+      out.push([clip(p[0], 80), typeof x === "number" && isFinite(x) ? x : clip(x)]);
+    });
+    return out;
+  }
+  function scClean(e) {
+    if (!isObj(e) || typeof e.id !== "string" || !e.id || typeof e.slug !== "string" || !/^[a-z0-9-]{1,80}$/.test(e.slug)) return null;
+    var name = cleanName(e.name);
+    if (!name) return null;
+    var v = {};
+    keys(isObj(e.v) ? e.v : {}).slice(0, 80).forEach(function (k) {
+      if (/^[\w-]{1,60}$/.test(k) && (typeof e.v[k] === "string" || typeof e.v[k] === "number")) v[k] = String(e.v[k]).slice(0, 200);
+    });
+    return { id: e.id.slice(0, 40), slug: e.slug, name: name, at: typeof e.at === "number" && isFinite(e.at) ? e.at : 0, v: v,
+      summary: clip(e.summary, 200), facts: pairs(e.facts, 40), inputs: pairs(e.inputs, 60) };
+  }
+  // Every scenario in a store, newest first. Anything unreadable is left out rather than failing.
+  my.scenarios = function (store) {
+    var o = json((store || {})[my.SC_KEY], null), a = Array.isArray(o) ? o : isObj(o) && Array.isArray(o.list) ? o.list : [], seen = {};
+    var out = a.map(scClean).filter(function (x) { if (!x || seen[x.id]) return false; seen[x.id] = 1; return true; });
+    out.sort(function (p, q) { return q.at - p.at; });
+    return out;
+  };
+  function scPut(list) {
+    return list.length ? { put: (function () { var o = {}; o[my.SC_KEY] = JSON.stringify({ v: 1, list: list }); return o; })(), drop: [] } : { put: {}, drop: [my.SC_KEY] };
+  }
+  function scNameError(list, slug, name, id) {
+    if (!name) return "Give the scenario a name.";
+    var clash = list.filter(function (x) { return x.id !== id && x.slug === slug && x.name.toLowerCase() === name.toLowerCase(); })[0];
+    return clash ? "You already have a scenario called " + clash.name + " for this calculator." : "";
+  }
+  // Save e ({slug, name, v, summary, facts, inputs}) as a new scenario: {error} or {list, put, drop, id}.
+  my.addScenario = function (store, e, now) {
+    var list = my.scenarios(store), n = cleanName(e && e.name);
+    if (!e || typeof e.slug !== "string" || !/^[a-z0-9-]{1,80}$/.test(e.slug)) return { error: "That calculator can’t be saved as a scenario." };
+    if (list.length >= my.SC_MAX) return { error: "You can keep up to " + my.SC_MAX + " scenarios. Delete one first." };
+    var err = scNameError(list, e.slug, n);
+    if (err) return { error: err };
+    var id = "s" + Math.floor(now || Date.now()).toString(36) + Math.floor(Math.random() * 1296).toString(36);
+    var x = scClean({ id: id, slug: e.slug, name: n, at: now || Date.now(), v: e.v, summary: e.summary, facts: e.facts, inputs: e.inputs });
+    if (!x) return { error: "That calculator can’t be saved as a scenario." };
+    list.unshift(x);
+    var w = scPut(list);
+    return { list: list, put: w.put, drop: w.drop, id: id };
+  };
+  my.renameScenario = function (store, id, name) {
+    var list = my.scenarios(store), x = list.filter(function (s) { return s.id === id; })[0], n = cleanName(name);
+    if (!x) return { error: "That scenario is no longer there." };
+    var err = scNameError(list, x.slug, n, id);
+    if (err) return { error: err };
+    x.name = n;
+    var w = scPut(list);
+    return { list: list, put: w.put, drop: w.drop };
+  };
+  my.deleteScenario = function (store, id) {
+    var list = my.scenarios(store).filter(function (s) { return s.id !== id; }), w = scPut(list);
+    return { list: list, put: w.put, drop: w.drop };
+  };
+  // A saved calculation from my.saved() as a scenario entry: its values and its one-line result. (Calculators that keep
+  // their numbers under older keys, like old-vs-new, have no result line saved, so only their numbers are kept.)
+  my.FIELD_LABELS = { gross: "Gross salary", basic: "Basic pay", other: "Other income", enps: "Employer NPS", hra: "HRA received", rent: "Rent paid",
+    c80: "Section 80C", nps1b: "NPS, 80CCD(1B)", d80: "Health insurance, 80D", home: "Home-loan interest", e80: "Education loan, 80E",
+    g80: "Donations, 80G", oth: "Other deductions", pt: "Professional tax", age: "Age", emp: "Employer", city: "City", salary: "Salary",
+    regime: "Regime", inc: "Income" };
+  function label(k) { return my.FIELD_LABELS[k] || words(k.replace(/_/g, " ")); }
+  my.scenarioFrom = function (s, name) {
+    var v = {}, inputs = [];
+    function take(o, flat) {
+      keys(o).forEach(function (k) {
+        var x = o[k];
+        if (isObj(x) && !flat) return take(x, true);
+        if (typeof x !== "string" && typeof x !== "number") return;
+        if (!flat) v[k] = x;
+        var t = String(x).trim();
+        if (t !== "" && t !== "0" && /^[\w-]{1,60}$/.test(k)) inputs.push([label(k), t]);
+      });
+    }
+    take(s.v || {}, false);
+    return { slug: s.slug, name: name, v: v, summary: s.summary || "", facts: s.summary ? [["Result", s.summary]] : [], inputs: inputs };
+  };
+
+  // "₹1,50,000" for a number, the text itself otherwise, a dash for nothing.
+  my.fmtFact = function (x) {
+    if (x == null || x === "") return "—";
+    if (typeof x === "number") return (x < 0 ? "−₹" : "₹") + Math.abs(Math.round(x)).toLocaleString("en-IN");
+    return String(x);
+  };
+  function numOf(x) {
+    if (typeof x === "number") return x;
+    var m = /^[-−]?\s*₹?\s*([\d,]+(?:\.\d+)?)$/.exec(String(x == null ? "" : x).trim());
+    if (!m) return null;
+    return (/^[-−]/.test(String(x).trim()) ? -1 : 1) * parseFloat(m[1].replace(/,/g, ""));
+  }
+  var KEYFACT = /tax|regime|take-home|take home|in-hand|net |saving|refund|payable|liab/i;
+  // Two scenarios side by side: {rows: [{label, a, b, delta, diff, key, kind}], sameTool}. kind is "result" or "input";
+  // delta is B minus A in rupees when both are amounts. Results come first, the ones about tax and take-home on top.
+  my.compare = function (a, b) {
+    var rows = [];
+    function build(kind, la, lb) {
+      var ma = {}, mb = {}, order = [];
+      la.forEach(function (p) { if (!(p[0] in ma)) { ma[p[0]] = p[1]; order.push(p[0]); } });
+      lb.forEach(function (p) { if (!(p[0] in mb)) { mb[p[0]] = p[1]; if (!(p[0] in ma)) order.push(p[0]); } });
+      order.forEach(function (l) {
+        var x = ma[l], y = mb[l], nx = numOf(x), ny = numOf(y);
+        var diff = (nx != null && ny != null) ? nx !== ny : String(x == null ? "" : x) !== String(y == null ? "" : y);
+        var d = nx != null && ny != null && nx !== ny ? ny - nx : null;
+        rows.push({ label: l, a: my.fmtFact(x), b: my.fmtFact(y), diff: diff,
+          delta: d == null ? "" : (d > 0 ? "+" : "−") + "₹" + Math.abs(Math.round(d)).toLocaleString("en-IN"),
+          key: kind === "result" && KEYFACT.test(l), kind: kind });
+      });
+    }
+    build("result", a.facts || [], b.facts || []);
+    rows.sort(function (p, q) { return (q.key ? 1 : 0) - (p.key ? 1 : 0); });
+    var results = rows.splice(0, rows.length);
+    build("input", a.inputs || [], b.inputs || []);
+    return { rows: results.concat(rows), sameTool: a.slug === b.slug };
+  };
+
   // ---------------------------------------------------------------- dates (India time unless told otherwise)
 
   function parts(t, off) {
@@ -402,6 +534,13 @@
       var a = cur[k], b = inc[k];
       if (a == null) { out[k] = b; if (k.indexOf("tb-t-") === 0) calcs = true; return; }
       if (a === b) return;
+      if (k === my.SC_KEY) {
+        var sa = my.scenarios(cur), sb = my.scenarios(inc), have = {}, merged = sa.slice();
+        sa.forEach(function (x) { have[x.id] = 1; });
+        sb.forEach(function (x) { if (!have[x.id] && merged.length < my.SC_MAX) merged.push(x); });
+        if (merged.length !== sa.length) { merged.sort(function (p, q) { return q.at - p.at; }); out[k] = scPut(merged).put[k]; }
+        return;
+      }
       if (k === "tb-list" || k === "tb-fav") { var u = union(strArr(a), strArr(b)); if (canon(u) !== canon(strArr(a))) out[k] = JSON.stringify(u); return; }
       if (k.indexOf("tb-t-") === 0) {
         var x = json(a, null), y = json(b, null);
@@ -503,7 +642,7 @@
     keys(ta).forEach(function (y) { if (!tb[y]) yRem.push(y); });
     verbs("Savings tracker", and(yAdd.sort()), and(yUpd.sort()), and(yRem.sort()));
     // Everything else
-    var known = function (k) { return /^tb-(profile|profiles|profile-active|tracker|t-.+|fav|list)$/.test(k) || my.PINNED[k]; };
+    var known = function (k) { return /^tb-(profile|profiles|profile-active|tracker|t-.+|fav|list|scenarios)$/.test(k) || my.PINNED[k]; };
     var oAdd = d.added.filter(function (k) { return !known(k); }).length, oUpd = d.changed.filter(function (k) { return !known(k); }).length,
       oRem = d.removed.filter(function (k) { return !known(k); }).length;
     verbs("Other settings, like your filters on the list of breaks", oAdd ? String(oAdd) : "", oUpd ? String(oUpd) : "", oRem ? String(oRem) : "");

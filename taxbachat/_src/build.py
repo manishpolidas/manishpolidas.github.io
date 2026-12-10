@@ -903,7 +903,7 @@ def build_home():
     page("", f"TaxBachat: every income-tax break in India, {C.TAX_YEAR}",
          f"All {n_open} ways to pay less income tax in India for {C.TAX_YEAR}: what each saves, its deadline, old or new "
          f"regime, and its section in the 1961 and 2025 Acts. {changed} changed this year.",
-         body, scripts=("home.js",), ld=ld)
+         body, scripts=("home.js", "mylist.js"), ld=ld)
 
 
 # ---------------------------------------------------------------- a break's own page
@@ -1049,7 +1049,7 @@ def build_break(b):
         f'<textarea id="tb-do" hidden>{E(prompt)}</textarea><textarea id="tb-md" hidden>{E(break_md(b))}</textarea>'
     )
     title = f"{b['name']}: what it saves in {C.TAX_YEAR} | {C.SITE_NAME}"
-    page(b["slug"] + "/", title, b["line"], body, kind="break", modified=b.get("checked") or C.UPDATED)
+    page(b["slug"] + "/", title, b["line"], body, scripts=("mylist.js",), kind="break", modified=b.get("checked") or C.UPDATED)
     write(b["slug"] + ".md", break_md(b))
 
 

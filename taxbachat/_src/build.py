@@ -573,7 +573,7 @@ def header():
         f'<div class="w"><div class="bar"><a class="logo" href="{B}">{LOGO}{C.SITE_NAME}</a>'
         f'<nav class="links" aria-label="Site">{links}{mine}'
         f'<details class="menu"><summary>Menu</summary><div class="mp">{cols}</div></details>'
-        f'<select class="yr" id="yr" aria-label="Tax year for the calculators" title="Tax year for the calculators">'
+        f'<select class="yr" id="tb-yr" aria-label="Tax year for the calculators" title="Tax year for the calculators">'
         f'<option value="2026-27">2026-27</option><option value="2025-26">2025-26</option>'
         f'<option value="2024-25">2024-25</option></select>'
         f'<button class="theme" id="theme" type="button" aria-label="Dark theme" aria-pressed="false"></button>'
@@ -1779,7 +1779,7 @@ def tool_out(t):
     if t.get("assume"):
         small = t["assume"] + " " + small
     return (
-        f'<div class="plate out" id="to" aria-live="polite"><h2>{t.get("out_title", "Tax year " + C.TAX_YEAR)}</h2>'
+        f'<div class="plate out" id="tout" aria-live="polite"><h2>{t.get("out_title", "Tax year " + C.TAX_YEAR)}</h2>'
         f'<p class="verdict" id="tv">{empty}</p><p class="small" id="tsub"></p>'
         f'<div class="cmp2" id="tcmp" hidden></div><dl class="tdl" id="trows" hidden></dl><div id="ttable" hidden></div>'
         f'<div id="tx" hidden></div>'

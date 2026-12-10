@@ -4,7 +4,11 @@
  "cases": [
   {
    "name": "Default year is 2026-27 with clean storage",
-   "eval": "TB.year() === '2026-27' && document.getElementById('yr').value === '2026-27' && !document.getElementById('yrnote')"
+   "eval": "TB.year() === '2026-27' && document.getElementById('tb-yr').value === '2026-27' && !document.getElementById('yrnote')"
+  },
+  {
+   "name": "Money formatter: negative zero is ₹0, negatives get a minus before the rupee sign, non-finite never prints",
+   "eval": "TB.inr(-0.4, true) === '₹0' && TB.inr(-1400000, true) === '−₹14,00,000' && TB.inr(Infinity) === '—' && TB.inr(NaN) === '—' && TB.tax.parse('999999999999999') === 1e10"
   },
   {
    "name": "Salary 15L new regime 2026-27: std 75,000 -> 14,25,000; 4-8L 5% = 20,000, 8-12L 10% = 40,000, 12-14.25L 15% = 33,750; 93,750 + 4% cess = 97,500",
@@ -65,7 +69,7 @@
   },
   {
    "name": "Picker: choosing 2025-26 stores it, fires tb-year, shows the notice with a link back; the link restores 2026-27 and removes the notice",
-   "eval": "(function(){ var fired=0; document.addEventListener('tb-year',function(){fired++}); var s=document.getElementById('yr'); s.value='2025-26'; s.dispatchEvent(new Event('change',{bubbles:true})); var a=localStorage.getItem('tb-year')==='2025-26' && !!document.getElementById('yrnote') && fired===1 && /Limits, rules and tax breaks on this site are for 2026-27/.test(document.getElementById('yrnote').textContent); document.getElementById('yrback').click(); var b=TB.year()==='2026-27' && !document.getElementById('yrnote') && s.value==='2026-27' && fired===2; localStorage.removeItem('tb-year'); return (a&&b)||('picker: '+a+' '+b); })()"
+   "eval": "(function(){ var fired=0; document.addEventListener('tb-year',function(){fired++}); var s=document.getElementById('tb-yr'); s.value='2025-26'; s.dispatchEvent(new Event('change',{bubbles:true})); var a=localStorage.getItem('tb-year')==='2025-26' && !!document.getElementById('yrnote') && fired===1 && /Limits, rules and tax breaks on this site are for 2026-27/.test(document.getElementById('yrnote').textContent); document.getElementById('yrback').click(); var b=TB.year()==='2026-27' && !document.getElementById('yrnote') && s.value==='2026-27' && fired===2; localStorage.removeItem('tb-year'); return (a&&b)||('picker: '+a+' '+b); })()"
   },
   {
    "name": "old-vs-new recomputes on the year change: 15L salary, new-regime tax differs between 2026-27 and 2024-25 and returns to the first on switching back",
@@ -73,11 +77,11 @@
   },
   {
    "name": "Fresh page load (site.js and tax.js run again) with tb-year=2024-25 stored: year 2024-25, 15L salary tax 130,000 with no year given, picker shows 2024-25, notice present",
-   "eval": "(function(){ var get=function(re){ var s=[].slice.call(document.scripts).filter(function(x){return re.test(x.src)})[0]; var x=new XMLHttpRequest(); x.open('GET',s.src,false); x.send(); return x.responseText; }; var old=window.TB, note=document.getElementById('yrnote'); if(note) note.remove(); try { localStorage.setItem('tb-year','2024-25'); (0,eval)(get(/site[^\\/]*\\.js/)); (0,eval)(get(/tax[^\\/]*\\.js/)); var T=window.TB, out={y:T.year(), t:T.tax.compute({regime:'new',salary:1500000}).total, sel:document.getElementById('yr').value, note:(document.getElementById('yrnote')||{}).textContent||''}; var r=(out.y==='2024-25'&&out.t===130000&&out.sel==='2024-25'&&/2024-25 slabs/.test(out.note))||JSON.stringify(out); } finally { localStorage.removeItem('tb-year'); var n=document.getElementById('yrnote'); if(n) n.remove(); window.TB=old; } return r; })()"
+   "eval": "(function(){ var get=function(re){ var s=[].slice.call(document.scripts).filter(function(x){return re.test(x.src)})[0]; var x=new XMLHttpRequest(); x.open('GET',s.src,false); x.send(); return x.responseText; }; var old=window.TB, note=document.getElementById('yrnote'); if(note) note.remove(); try { localStorage.setItem('tb-year','2024-25'); (0,eval)(get(/site[^\\/]*\\.js/)); (0,eval)(get(/tax[^\\/]*\\.js/)); var T=window.TB, out={y:T.year(), t:T.tax.compute({regime:'new',salary:1500000}).total, sel:document.getElementById('tb-yr').value, note:(document.getElementById('yrnote')||{}).textContent||''}; var r=(out.y==='2024-25'&&out.t===130000&&out.sel==='2024-25'&&/2024-25 slabs/.test(out.note))||JSON.stringify(out); } finally { localStorage.removeItem('tb-year'); var n=document.getElementById('yrnote'); if(n) n.remove(); window.TB=old; } return r; })()"
   },
   {
    "name": "Fresh page load with tb-year=2025-26 stored: 97,500, notice names 2025-26; a bad stored value (1999-00) falls back to 2026-27",
-   "eval": "(function(){ var get=function(re){ var s=[].slice.call(document.scripts).filter(function(x){return re.test(x.src)})[0]; var x=new XMLHttpRequest(); x.open('GET',s.src,false); x.send(); return x.responseText; }; var old=window.TB, note=document.getElementById('yrnote'); if(note) note.remove(); try { localStorage.setItem('tb-year','2025-26'); (0,eval)(get(/site[^\\/]*\\.js/)); (0,eval)(get(/tax[^\\/]*\\.js/)); var T=window.TB, out={y:T.year(), t:T.tax.compute({regime:'new',salary:1500000}).total, sel:document.getElementById('yr').value, note:(document.getElementById('yrnote')||{}).textContent||''}; var r=(out.y==='2025-26'&&out.t===97500&&/2025-26 slabs/.test(out.note))||JSON.stringify(out); localStorage.setItem('tb-year','1999-00'); if(T.year()!=='2026-27') r='bad stored value not ignored'; } finally { localStorage.removeItem('tb-year'); var n=document.getElementById('yrnote'); if(n) n.remove(); window.TB=old; } return r; })()"
+   "eval": "(function(){ var get=function(re){ var s=[].slice.call(document.scripts).filter(function(x){return re.test(x.src)})[0]; var x=new XMLHttpRequest(); x.open('GET',s.src,false); x.send(); return x.responseText; }; var old=window.TB, note=document.getElementById('yrnote'); if(note) note.remove(); try { localStorage.setItem('tb-year','2025-26'); (0,eval)(get(/site[^\\/]*\\.js/)); (0,eval)(get(/tax[^\\/]*\\.js/)); var T=window.TB, out={y:T.year(), t:T.tax.compute({regime:'new',salary:1500000}).total, sel:document.getElementById('tb-yr').value, note:(document.getElementById('yrnote')||{}).textContent||''}; var r=(out.y==='2025-26'&&out.t===97500&&/2025-26 slabs/.test(out.note))||JSON.stringify(out); localStorage.setItem('tb-year','1999-00'); if(T.year()!=='2026-27') r='bad stored value not ignored'; } finally { localStorage.removeItem('tb-year'); var n=document.getElementById('yrnote'); if(n) n.remove(); window.TB=old; } return r; })()"
   }
  ]
 }

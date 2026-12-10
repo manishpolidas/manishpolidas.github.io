@@ -35,7 +35,7 @@ def tools(ui):
         related=["choose-the-cheaper-regime", "rebate-87a-new-regime", "marginal-relief-12-lakh",
                  "higher-basic-exemption-for-seniors"],
         sections=[
-            ("The slabs for tax year 2026-27", f"<p>The new regime is the default. Its slabs are the same for every age; "
+            ("The slabs for the current tax year, 2026-27", f"<p>The new regime is the default. Its slabs are the same for every age; "
              f"the old regime lets people over 60 earn ₹3 lakh, and over 80 ₹5 lakh, before tax starts.</p>{slabs_now}"),
             ("What else changes your tax", ui.bullets([
                 "<b>Rebate.</b> In the new regime, residents with taxable income up to ₹12 lakh pay nothing: the "

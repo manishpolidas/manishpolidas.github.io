@@ -201,6 +201,7 @@
     if (u[0] === "c") n *= 1e7;
     else if (u[0] === "l") n *= 1e5;
     else if (u === "k") n *= 1e3;
+    if (n > 1e10) n = 1e10; // a cap: bigger inputs only break loops and print ₹∞
     return sign * (opt.dec ? n : Math.round(n));
   }
   function num(v) { return parse(v); }

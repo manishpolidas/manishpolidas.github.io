@@ -50,9 +50,10 @@
     };
     for (var pass = 0; pass < 3; pass++) {
       var xs = [0, m.P], ys = [0, m.F, 25000, 50000], i;
-      for (i = 0; i <= m.P; i += 5000) xs.push(i);
+      var sx = Math.max(5000, Math.ceil(m.P / 100 / 1000) * 1000), sy = Math.max(1000, Math.ceil(m.F / 100 / 1000) * 1000);
+      for (i = 0; i <= m.P; i += sx) xs.push(i);
       xs.push(Math.max(0, Math.min(m.P, CAP80C - m.A.f80)), Math.max(0, Math.min(m.P, m.P - (CAP80C - m.B.f80))));
-      for (i = 0; i <= m.F; i += 1000) ys.push(i);
+      for (i = 0; i <= m.F; i += sy) ys.push(i);
       ys = ys.filter(function (y) { return y >= 0 && y <= m.F; });
       tryAll("x", xs);
       tryAll("y", ys);

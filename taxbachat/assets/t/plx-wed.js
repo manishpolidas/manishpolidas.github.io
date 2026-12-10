@@ -8,7 +8,7 @@
       var today = 0;
       ITEMS.forEach(function (i) { today += v[i[0]] || 0; });
       if (!today) return { empty: true, emptySub: "Enter at least one cost, such as the venue or the food, at today’s prices." };
-      var yrs = Math.max(0, +v.years || 0), infl = P.pick(v, "infl", 6) / 100, r = P.pick(v, "ret", 7) / 100;
+      var yrs = Math.min(100, Math.max(0, +v.years || 0)), infl = Math.min(1, P.pick(v, "infl", 6) / 100), r = Math.min(1, P.pick(v, "ret", 7) / 100);
       var g = Math.pow(1 + infl, yrs), fut = today * g;
       var months = R(yrs * 12), sv = v.save, grown = sv * Math.pow(1 + r, yrs);
       var short = Math.max(0, fut - grown), monthly = months >= 1 ? P.sip(short, r, months) : 0, lump = months >= 1 ? 0 : short;

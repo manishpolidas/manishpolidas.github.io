@@ -25,7 +25,7 @@
     return {
       S: S, basic: basic, hra: hra, lta: lta,
       epf: given("epf") ? v.epf : Math.round(basic * 0.12),
-      pt: given("pt") ? Math.min(v.pt, 2500) : 2500,
+      pt: given("pt") ? Math.min(v.pt, 2500) : 0,
       rent: v.rent * 12, home: v.home, prin: v.prin, edu: v.edu,
       flex: Math.max(0, S - basic - hra - lta)
     };

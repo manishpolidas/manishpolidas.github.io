@@ -88,7 +88,7 @@
         verdict: verdict, sub: sub, cmp: cmp,
         table: { head: ["Month", "Discount", "Instalment", "Dividend earned", "Net paid", "Pot received", "Net cash"], rows: rows, foot: ["Total", "", s.S * n, s.divTot, s.paid, s.recv, s.recv - s.paid] },
         html: "<h3>The effective rate for every month you could take the pot</h3>" + (okAll.length ?
-          "<p class=\"mu\">From " + C.srate(lo) + " to " + C.srate(hi) + " a year. Change “Month you take the pot” to move the green bar. A positive rate is a cost if you take the pot early and a return if you take it late.</p>" : "") + T.bars(bars),
+          "<p class=\"mu\">From " + C.srate(lo) + " to " + C.srate(hi) + " a year. Change “Month you take the pot” to move the green bar. A positive rate is a cost if you take the pot early and a return if you take it late. A dash means no single rate fits that month, usually because you pay in more than you receive around it.</p>" : "") + T.bars(bars),
         rows: [["Instalment, every month", s.S], ["You pay in all, after dividends", s.paid], ["You receive", s.recv], ["Dividends you earn", s.divTot]],
         notes: notes,
         n: { rm: rm, ra: ra, nominal: rm == null ? null : 12 * rm, paid: s.paid, recv: s.recv, divTot: s.divTot, bars: all.length, borrowed: borrowed ? 1 : 0, vsFd: vsFd, vsLn: vsLn, first: all[0], last: all[n - 1], inst: s.S, fdPost: fdPost },

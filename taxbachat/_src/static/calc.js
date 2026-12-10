@@ -14,13 +14,14 @@
     ids.forEach(function (id) { v[id] = num(F[id].value); });
     return v;
   }
-  function compute(v) {
-    var age = state.age;
+  function compute(v, st) {
+    st = st || state;
+    var age = st.age;
     var hasSalary = v.gross > 0;
     var basic = v.basic || Math.round(v.gross * 0.5);
     var npsNew = Math.min(v.enps, Math.round(basic * 0.14));
-    var npsOld = Math.min(v.enps, Math.round(basic * (state.emp === "govt" ? 0.14 : 0.1)));
-    var hraEx = Math.max(0, Math.min(v.hra, Math.max(0, v.rent - basic * 0.1), basic * (state.city === "big" ? 0.5 : 0.4)));
+    var npsOld = Math.min(v.enps, Math.round(basic * (st.emp === "govt" ? 0.14 : 0.1)));
+    var hraEx = Math.max(0, Math.min(v.hra, Math.max(0, v.rent - basic * 0.1), basic * (st.city === "big" ? 0.5 : 0.4)));
     var oldDed = {
       "Standard deduction": hasSalary ? Math.min(50000, v.gross) : 0,
       "Professional tax": Math.min(v.pt, 2500),
@@ -106,12 +107,68 @@
       });
     }
     cardBtn.parentNode.hidden = !(r.income && diff > 0);
+    if (TB.whatifPanel) TB.whatifPanel.refresh();
     try {
       var keep = { s: state };
       ids.forEach(function (id) { keep[id] = F[id].value; });
       localStorage.setItem("tb-calc", JSON.stringify(keep));
     } catch (e) {}
   }
+
+  // ---- What-if chips. Each works on a COPY of what is typed and returns the change in tax and take-home in both regimes.
+  // TB.whatifCalc(v, st, id): v the fields (numbers), st {age, emp, city}, id one of c80 nps d80 combo home enps.
+  var WI_LABEL = { c80: "80C", nps1b: "Your own NPS", d80: "80D", home: "Home-loan interest", enps: "Employer NPS" };
+  TB.whatifCalc = function (v, st, id) {
+    var W = TB.whatifUI, w = {}, k;
+    for (k in v) w[k] = v[k];
+    var basic = v.basic || Math.round(v.gross * 0.5);
+    var d80Lim = st.age >= 60 ? 50000 : 25000;
+    var want = {};
+    if (id === "c80" || id === "combo") want.c80 = Math.max(v.c80, 150000);
+    if (id === "nps" || id === "combo") want.nps1b = Math.max(v.nps1b, 50000);
+    if (id === "d80" || id === "combo") want.d80 = Math.max(v.d80, d80Lim);
+    if (id === "home") want.home = Math.max(v.home, 200000);
+    if (id === "enps") want.enps = Math.max(v.enps, Math.round(basic * 0.14));
+    var lines = [];
+    Object.keys(want).forEach(function (f) { if (want[f] !== v[f]) { w[f] = want[f]; lines.push([WI_LABEL[f] || f, v[f], want[f]]); } });
+    var a = compute(v, st), b = compute(w, st);
+    var capO = Math.round(basic * (st.emp === "govt" ? 0.14 : 0.1)), capN = Math.round(basic * 0.14);
+    var put = 0;
+    ["c80", "nps1b", "d80"].forEach(function (f) {
+      var c = f === "c80" ? 150000 : f === "nps1b" ? 50000 : 100000;
+      put += Math.max(0, Math.min(w[f], c) - Math.min(v[f], c));
+    });
+    var mvN = Math.max(0, Math.min(w.enps, capN) - Math.min(v.enps, capN)), mvO = Math.max(0, Math.min(w.enps, capO) - Math.min(v.enps, capO));
+    var out = { old: W.shape(a.oldTax, b.oldTax, mvO, put), new: W.shape(a.newTax, b.newTax, mvN, 0), lines: lines, keep: lines.length ? "calc" : null };
+    if (!lines.length) out.note = "You have already entered this much, so nothing changes.";
+    else if (id !== "enps" && id !== "home") out.note = "The new regime has no deduction for this, so it stays as it is.";
+    else if (id === "home") out.note = "Interest on a home you live in comes off only in the old regime. This assumes you pay at least ₹2 lakh of interest.";
+    else out.note = "The new regime allows up to 14% of basic; the old allows " + (st.emp === "govt" ? "14%" : "10%") + ", so the old regime counts " + (st.emp === "govt" ? "all" : "less") + " of it.";
+    out.want = want;
+    return out;
+  };
+  (function mountWhatIf() {
+    var base = document.currentScript && document.currentScript.src ? document.currentScript.src.replace(/[^\/]*$/, "") : TB.base + "assets/";
+    var s = document.createElement("script");
+    s.src = base + "t/dg-whatif.js";
+    s.onload = function () {
+      var panel = TB.whatifUI.mount({
+        after: $("#hint"),
+        ready: function () { return compute(read()).income > 0; },
+        run: function (id) {
+          var r = TB.whatifCalc(read(), state, id);
+          if (r.keep) r.keep = function () {
+            Object.keys(r.want).forEach(function (f) { F[f].value = r.want[f].toLocaleString("en-IN"); });
+            render();
+          };
+          return r;
+        }
+      });
+      TB.whatifPanel = panel;
+    };
+    document.head.appendChild(s);
+  })();
+
   function seg(name, val) {
     state[name] = name === "age" ? +val : val;
     document.querySelectorAll('[data-seg="' + name + '"] button').forEach(function (b) {

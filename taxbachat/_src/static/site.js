@@ -259,7 +259,195 @@
   }
   TB.onFresh.push(paintSave);
 
+  // ---- Share card: TB.card({title, big, sub, lines, regime, text}) opens a preview of a PNG the person can share
+  // or download. Callers pass only a saving and a regime, never a salary or other personal figure: the card draws
+  // exactly the strings it is given (and the wordmark and site address). It is drawn in the site's light colours
+  // whatever theme is on. TB.card.draw(o, "sq" | "wide") returns the canvas; TB.card.text(o, "wa" | "li" | "x")
+  // the ready-to-paste text; TB.card.mount(el, o) puts the preview and buttons into an element.
+  var CARD = (TB.card = function (o) { return CARD.open(o); });
+  var CK = { bg: "#E4E6E9", face: "#F4F5F6", ink: "#000000", muted: "#585D65", rule: "#C3C8CE", acc: "#FF4A00", accText: "#C93A00", green: "#0B7A3E" };
+  CARD.sizes = { sq: [1080, 1080], wide: [1200, 630] };
+  var FONT = "Barlow, Arial, system-ui, sans-serif";
+  function cardWrap(ctx, text, max, maxLines) {
+    var words = String(text).split(/\s+/), out = [], cur = "";
+    words.forEach(function (w) {
+      var t = cur ? cur + " " + w : w;
+      if (cur && ctx.measureText(t).width > max) { out.push(cur); cur = w; } else cur = t;
+    });
+    if (cur) out.push(cur);
+    if (maxLines && out.length > maxLines) { out = out.slice(0, maxLines); out[maxLines - 1] = out[maxLines - 1].replace(/[\s.,;:]*$/, "") + "…"; }
+    return out;
+  }
+  CARD.regimeName = function (r) {
+    var s = String(r || "").toLowerCase();
+    return s.indexOf("new") === 0 ? "New regime" : s.indexOf("old") === 0 ? "Old regime" : "";
+  };
+  CARD.draw = function (o, size) {
+    o = o || {};
+    var d = CARD.sizes[size] || CARD.sizes.sq, W = d[0], H = d[1], wide = W > H;
+    var c = document.createElement("canvas");
+    c.width = W; c.height = H;
+    var x = c.getContext("2d");
+    var pad = wide ? 56 : 72, s = wide ? 0.62 : 1, y;
+    x.fillStyle = CK.bg; x.fillRect(0, 0, W, H);
+    x.fillStyle = CK.face; x.fillRect(pad / 2, pad / 2, W - pad, H - pad);
+    x.strokeStyle = CK.rule; x.lineWidth = 2; x.strokeRect(pad / 2, pad / 2, W - pad, H - pad);
+    x.fillStyle = CK.acc; x.fillRect(pad / 2, pad / 2, W - pad, wide ? 7 : 10);
+    var L = pad + (wide ? 10 : 20), R = W - L, mw = R - L;
+    x.textBaseline = "alphabetic"; x.textAlign = "left";
+    // Wordmark, and the regime chip when there is one
+    y = pad / 2 + (wide ? 70 : 100);
+    x.fillStyle = CK.acc; x.fillRect(L, y - 34 * s - 8, 20 * s + 6, 20 * s + 6);
+    x.fillStyle = CK.ink; x.font = "700 " + Math.round(50 * s) + "px " + FONT;
+    x.fillText("TaxBachat", L + 36 * s + 10, y - 8);
+    var chip = CARD.regimeName(o.regime);
+    if (chip) {
+      x.font = "600 " + Math.round(34 * s) + "px " + FONT;
+      var cw = x.measureText(chip).width + 44 * s, ch = 58 * s;
+      x.fillStyle = CK.ink; x.fillRect(R - cw, y - ch + 6, cw, ch);
+      x.fillStyle = "#FFFFFF"; x.textAlign = "center"; x.fillText(chip, R - cw / 2, y - ch / 2 + 6 + 12 * s); x.textAlign = "left";
+    }
+    y += wide ? 56 : 92;
+    if (o.title) {
+      x.fillStyle = CK.ink; x.font = "600 " + Math.round(56 * s) + "px " + FONT;
+      cardWrap(x, o.title, mw, 2).forEach(function (t) { x.fillText(t, L, y); y += 66 * s; });
+    }
+    // The big figure shrinks to fit the width.
+    if (o.big) {
+      var fs = wide ? 150 : 210, big = String(o.big);
+      for (; fs > 40; fs -= 6) { x.font = "700 " + fs + "px " + FONT; if (x.measureText(big).width <= mw) break; }
+      y += fs * 0.86 + (wide ? 2 : 10);
+      x.fillStyle = CK.accText; x.fillText(big, L, y);
+      y += wide ? 14 : 22;
+    }
+    if (o.sub) {
+      x.fillStyle = CK.ink; x.font = "400 " + Math.round(42 * s) + "px " + FONT;
+      y += 46 * s;
+      cardWrap(x, o.sub, mw, 2).forEach(function (t) { x.fillText(t, L, y); y += 54 * s; });
+    }
+    var lines = (o.lines || []).filter(Boolean).slice(0, wide ? 2 : 5);
+    if (lines.length) {
+      y += wide ? 8 : 26;
+      x.font = "400 " + Math.round(36 * s) + "px " + FONT;
+      lines.forEach(function (t) {
+        x.fillStyle = CK.green; x.fillRect(L, y - 20 * s, 14 * s, 14 * s);
+        x.fillStyle = CK.ink;
+        cardWrap(x, t, mw - 40 * s, 1).forEach(function (u) { x.fillText(u, L + 34 * s, y); });
+        y += 56 * s;
+      });
+    }
+    var fy = H - pad / 2 - (wide ? 34 : 52);
+    x.fillStyle = CK.rule; x.fillRect(L, fy - (wide ? 34 : 50), mw, 2);
+    x.fillStyle = CK.ink; x.font = "600 " + Math.round(34 * s) + "px " + FONT;
+    x.fillText(String(TB.site).replace(/^https?:\/\//, "") + "/", L, fy);
+    x.fillStyle = CK.muted; x.font = "400 " + Math.round(28 * s) + "px " + FONT; x.textAlign = "right";
+    x.fillText("Free. Runs in your browser.", R, fy);
+    x.textAlign = "left";
+    return c;
+  };
+  CARD.text = function (o, kind) {
+    o = o || {};
+    var url = o.url || TB.site + "/", core = o.text || [o.title, o.big, o.sub].filter(Boolean).join(" ");
+    var lines = (o.lines || []).filter(Boolean);
+    if (kind === "x") {
+      var room = 280 - url.length - 14;
+      core = core.length > room ? core.slice(0, room - 1).replace(/\s+\S*$/, "") + "…" : core;
+      return core + ". " + url + " #IncomeTax";
+    }
+    if (kind === "li") {
+      return core + "." + (lines.length ? "\n\n" + lines.map(function (l) { return "• " + l; }).join("\n") : "") +
+        "\n\nIt took a minute, it is free, and nothing you type leaves your browser: " + url + "\n\n#IncomeTax #TaxPlanning #India";
+    }
+    return "*" + core + ".*" + (lines.length ? "\n" + lines.map(function (l) { return "• " + l; }).join("\n") : "") +
+      "\n\nWork out yours, free and private: " + url;
+  };
+  CARD.mount = function (el, o) {
+    var size = "sq", cv = null;
+    el.innerHTML = '<div class="eg-cardw"><div class="seg eg-sz" role="group" aria-label="Card shape"><button type="button" data-sz="sq" aria-pressed="true">Square, 1080 × 1080</button>' +
+      '<button type="button" data-sz="wide" aria-pressed="false">Wide, 1200 × 630</button></div>' +
+      '<div class="eg-prev"></div><div class="acts2"><button type="button" class="btn" data-eg="share">Download PNG</button></div>' +
+      '<p class="tacts"><button type="button" class="lnk" data-eg="wa">Copy text for WhatsApp</button>' +
+      '<button type="button" class="lnk" data-eg="li">Copy text for LinkedIn</button><button type="button" class="lnk" data-eg="x">Copy text for X</button></p>' +
+      '<p class="small">The card shows only what is written on it. It is made in your browser and is not uploaded.</p></div>';
+    var prev = el.querySelector(".eg-prev"), share = el.querySelector('[data-eg="share"]');
+    var canShare = function (f) { try { return !!(navigator.canShare && navigator.share && navigator.canShare({ files: [f] })); } catch (e) { return false; } };
+    function paint() {
+      cv = CARD.draw(o, size);
+      cv.className = "eg-cv"; cv.setAttribute("role", "img");
+      cv.setAttribute("aria-label", "Share card: " + [o.title, o.big, o.sub].filter(Boolean).join(" "));
+      prev.innerHTML = ""; prev.appendChild(cv);
+      var f = null;
+      try { f = new File([new Blob([""], { type: "image/png" })], "x.png", { type: "image/png" }); } catch (e) {}
+      share.textContent = f && canShare(f) ? "Share" : "Download PNG";
+    }
+    function blob(cb) { if (cv.toBlob) cv.toBlob(cb, "image/png"); else cb(null); }
+    function file() { return "taxbachat-card-" + size + ".png"; }
+    function save() {
+      blob(function (b) {
+        var a = document.createElement("a");
+        a.download = file();
+        a.href = b ? URL.createObjectURL(b) : cv.toDataURL("image/png");
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { if (b) URL.revokeObjectURL(a.href); }, 5000);
+      });
+    }
+    paint();
+    if (document.fonts && document.fonts.load) {
+      Promise.all([document.fonts.load("700 60px Barlow"), document.fonts.load("600 60px Barlow"), document.fonts.load("400 60px Barlow")]).then(paint, function () {});
+    }
+    el.addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (!b || !el.contains(b)) return;
+      if (b.hasAttribute("data-sz")) {
+        size = b.getAttribute("data-sz");
+        el.querySelectorAll("[data-sz]").forEach(function (z) { z.setAttribute("aria-pressed", z === b); });
+        paint();
+      } else if (b.getAttribute("data-eg") === "share") {
+        blob(function (bl) {
+          var f = bl && new File([bl], file(), { type: "image/png" });
+          if (f && canShare(f)) navigator.share({ files: [f], text: CARD.text(o, "wa"), title: "TaxBachat" }).catch(function () {});
+          else save();
+        });
+      } else if (b.hasAttribute("data-eg")) TB.copyText(CARD.text(o, b.getAttribute("data-eg")), b);
+    });
+    return { redraw: paint, set: function (n) { o = n; paint(); }, canvas: function () { return cv; } };
+  };
+  CARD.open = function (o) {
+    var old = document.getElementById("eg-modal");
+    if (old) old.remove();
+    var from = document.activeElement;
+    var m = document.createElement("div");
+    m.id = "eg-modal"; m.className = "eg-modal"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); m.setAttribute("aria-label", "Share card");
+    m.innerHTML = '<div class="eg-box"><p class="eg-top"><b>Your share card</b><button type="button" class="lnk" data-eg="close">Close</button></p><div class="eg-host"></div></div>';
+    document.body.appendChild(m);
+    var api = CARD.mount(m.querySelector(".eg-host"), o);
+    var key = function (e) { if (e.key === "Escape") close(); };
+    var close = function () { m.remove(); document.removeEventListener("keydown", key); if (from && from.focus) from.focus(); };
+    document.addEventListener("keydown", key);
+    m.addEventListener("click", function (e) { if (e.target === m || e.target.closest('[data-eg="close"]')) close(); });
+    var f = m.querySelector("button[data-sz]"); if (f) f.focus();
+    return api;
+  };
+  // The card both calculators use. saving is rupees; none or less returns null (no card for no saving).
+  CARD.saving = function (saving, how, regime) {
+    if (!(saving > 0)) return null;
+    var amt = TB.inr(Math.round(saving), true);
+    return { title: "I legally cut my tax", big: amt, sub: how, regime: regime, text: "I legally cut my tax by " + amt + " " + how };
+  };
+
+  // ---- Privacy line: near every result, a short promise with a link to what it means.
+  function privacy() {
+    document.querySelectorAll(".plate.out").forEach(function (p) {
+      if (p.querySelector(".tb-priv")) return;
+      var q = document.createElement("p");
+      q.className = "small tb-priv";
+      q.innerHTML = 'Runs in your browser. Nothing you type leaves this device. <a href="' + TB.base + 'privacy/">What that means</a>';
+      p.appendChild(q);
+    });
+  }
+
   TB.showMine();
+  privacy();
   paintTheme();
   paintYear(false);
   countdowns();

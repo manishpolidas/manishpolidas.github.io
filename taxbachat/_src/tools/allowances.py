@@ -119,7 +119,7 @@ def _hra(ui):
                 "the limits are in rule 279, which replaced rule 2A.",
                 "<b>Landlord’s PAN.</b> If your rent is over ₹1 lakh a year, give your employer the landlord’s name, "
                 "address and PAN. Form No. 124, which replaced Form 12BB, now also asks whether the landlord is a "
-                "relative (rule 205).",
+                "relative (rule 205). Make rent receipts with the " + ui.tool("rent-receipt-generator", "rent receipt generator") + ".",
                 "<b>Not for a home you own.</b> The home you rent must not be owned by you.",
                 f"<b>No HRA in your pay?</b> Section 80GG (now section 134) lets you deduct the least of rent minus 10% "
                 f"of your total income, ₹5,000 a month and 25% of total income, in the old regime, if you, your spouse "

@@ -594,3 +594,42 @@ footer{border-top:1px solid var(--rule);padding:26px 0 60px;font-size:14px;color
   .plate{border-color:#999}
   .bp h1{font-size:34px}
 }
+/* Engagement features: share card, privacy line, saved scenarios (class names start eg- or tb-priv). */
+.tb-priv{margin:10px 0 0;font-size:13.5px;color:var(--muted)}
+.tb-priv a{color:var(--accText)}
+footer .tb-priv{margin:10px 0 0;font-size:14px}
+.eg-modal{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:16px}
+.eg-box{background:var(--bg);color:var(--ink);border:1px solid var(--rule);border-radius:var(--r);width:min(640px,100%);padding:16px 18px 18px;margin:auto}
+.eg-top{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px}
+.eg-prev{margin:12px 0;border:1px solid var(--rule);line-height:0;background:#E4E6E9}
+.eg-cv{width:100%;height:auto;display:block}
+.eg-sz{display:flex}
+.eg-sz button{flex:1;min-height:40px;font-size:14px}
+.eg-scen-list{list-style:none;margin:6px 0 0;padding:0}
+.eg-scen-list>li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--hair)}
+.eg-scen-list b{font-weight:600}
+.eg-scen-list p{margin:2px 0 0;font-size:14px;color:var(--muted)}
+.eg-scen-list input[type=checkbox]{width:22px;height:22px}
+.eg-scen-form{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0;align-items:center}
+.eg-scen-form input{flex:1 1 200px;min-height:42px;padding:0 10px;border:1px solid var(--rule);border-radius:var(--r);background:var(--paper);color:var(--ink);font:inherit}
+.eg-cmpw{overflow-x:auto;margin:10px 0 0}
+.eg-cmp{width:100%;border-collapse:collapse;font-size:14.5px}
+.eg-cmp th,.eg-cmp td{padding:8px 10px;border-bottom:1px solid var(--hair);text-align:right;vertical-align:top}
+.eg-cmp th:first-child,.eg-cmp td:first-child{text-align:left;font-weight:400;color:var(--muted)}
+.eg-cmp thead th{font-weight:600;color:var(--ink);border-bottom:2px solid var(--ink)}
+.eg-cmp tr.eg-d td{font-weight:600;color:var(--ink)}
+.eg-cmp tr.eg-key td:first-child{color:var(--ink);font-weight:600}
+@media(max-width:560px){.eg-scen-list>li{grid-template-columns:auto minmax(0,1fr)}.eg-scen-list .my-acts{grid-column:1/-1}.eg-cmp{font-size:13.5px}.eg-cmp th,.eg-cmp td{padding:7px 6px}}
+/* Rent receipts: A4, signature line and stamp box; only the receipts print on the generator page. */
+.eg-rc{background:#fff;color:#000;border:1px solid var(--rule);padding:16px 18px;margin:0 0 14px;break-inside:avoid;page-break-inside:avoid;font-size:14.5px;line-height:1.45}
+.eg-rc h3{margin:0 0 2px;font-size:19px;letter-spacing:.02em;text-transform:uppercase}
+.eg-rc .eg-no{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;color:#444;margin:0 0 8px}
+.eg-rc p{margin:6px 0}
+.eg-rc .eg-sig{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:14px}
+.eg-rc .eg-stamp{border:1px dashed #666;width:78px;height:62px;font-size:10.5px;color:#444;display:flex;align-items:center;justify-content:center;text-align:center;padding:4px;line-height:1.2}
+.eg-rc .eg-line{border-top:1px solid #000;min-width:180px;padding-top:4px;font-size:13px;text-align:center}
+.eg-rc .eg-warn{font-size:12px;color:#444;border-top:1px solid #ccc;margin-top:10px;padding-top:6px}
+.eg-warnbar{border:2px solid var(--red);padding:10px 12px;margin:0 0 14px;color:var(--ink);font-weight:600}
+@media print{
+  .eg-modal{display:none!important}
+}

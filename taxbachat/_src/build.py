@@ -596,7 +596,7 @@ def footer():
         ("my/", "My TaxBachat"), ("ask/", "Ask TaxBachat"), ("calendar/", "Tax calendar"),
         ("changes/", "Changes in the law"), ("guides/", "Guides"), ("languages/", "In your language"),
         ("myths/", "Tax myths"), ("quiz/", "Tax quiz"), ("tips/", "Month by month")) if rel in EXTRA_RELS] + [
-        ("my-list/", "My list"), ("agent/", "For your agent"), ("about/", "How we check"),
+        ("my-list/", "My list"), ("agent/", "For your agent"), ("about/", "How we check"), ("privacy/", "Privacy"),
         ("breaks.json", "The data (JSON)"), ("tools.json", "Calculators (JSON)"), ("llms.txt", "llms.txt"),
     ]
     ev = "".join(f'<a href="{C.BASE}{h}">{E(t)}</a>' for h, t in every)
@@ -609,7 +609,9 @@ def footer():
             f'<div><h2>Deadlines</h2>{dls}</div><div><h2>Every page</h2>{ev}</div></nav>'
             f'<p>Information, not advice. Figures are for tax year {C.TAX_YEAR} under the Income-tax Act, 2025 and the '
             f'Income-tax Rules, 2026, updated {C.UPDATED_WORDS}. Check with a chartered accountant before you act. '
-            f'Not affiliated with the Income Tax Department or any government body.</p></div></footer>')
+            f'Not affiliated with the Income Tax Department or any government body.</p>'
+            f'<p class="tb-priv">Runs in your browser. Nothing you type leaves this device. '
+            f'<a href="{C.BASE}privacy/">Privacy</a></p></div></footer>')
 
 
 # Runs before the page paints, so a saved dark or light choice never flashes the other theme.

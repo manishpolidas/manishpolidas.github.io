@@ -1,0 +1,34 @@
+{
+ "page": "income-tax-on-15-lakh-salary/",
+ "cases": [
+  {
+   "name": "₹15L new: taxable 15,00,000-75,000 = 14,25,000; 20,000 + 40,000 + 15% of 2,25,000 (33,750) = 93,750; cess 3,750; total 97,500; engine agrees",
+   "eval": "(function(){var g=TB.tax.compute({\"salary\": 1500000, \"regime\": \"new\", \"year\": \"2026-27\"}).total;return g===97500||'got '+g+', wanted 97500'})()"
+  },
+  {
+   "name": "₹15L page shows that 97,500 in its HTML (data-n of the total row)",
+   "eval": "(function(){var g=(+document.querySelector('[data-spg=\"tax\"]').dataset.n);return g===97500||'got '+g+', wanted 97500'})()"
+  },
+  {
+   "name": "₹15L page: taxable income cell is 14,25,000",
+   "eval": "(function(){var g=(+document.querySelector('[data-spg=\"ti\"]').dataset.n);return g===1425000||'got '+g+', wanted 1425000'})()"
+  },
+  {
+   "name": "₹15L old, no deductions: taxable 14,50,000; 12,500 + 20% of 5L (1,00,000) + 30% of 4.5L (1,35,000) = 2,47,500; cess 9,900; 2,57,400",
+   "eval": "(function(){var g=TB.tax.compute({\"salary\": 1500000, \"regime\": \"old\", \"year\": \"2026-27\"}).total;return g===257400||'got '+g+', wanted 257400'})()"
+  },
+  {
+   "name": "₹15L page old column, no deductions = 2,57,400",
+   "eval": "(function(){var g=(+document.querySelector('[data-spg=\"none.old\"]').dataset.n);return g===257400||'got '+g+', wanted 257400'})()"
+  },
+  {
+   "name": "₹15L: monthly TDS 97,500 / 12 = 8,125",
+   "eval": "(function(){var g=(+document.querySelector('[data-spg=\"tds\"]').dataset.n);return g===8125||'got '+g+', wanted 8125'})()"
+  },
+  {
+   "name": "₹15L: EPF 12% of 50% of 15,00,000 = 90,000 a year; take-home (15,00,000 - 97,500 - 90,000)/12 = 1,312,500/12 = 1,09,375",
+   "eval": "(function(){var g=(+document.querySelector('[data-spg=\"take\"]').dataset.n);return g===109375||'got '+g+', wanted 109375'})()"
+  }
+ ],
+ "tol": 0
+}

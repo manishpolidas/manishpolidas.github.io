@@ -18,6 +18,9 @@ SETS = [("none", "No deductions"),
         ("c80", "80C of ₹1.5 lakh (EPF, PPF, ELSS, life cover, school fees)"),
         ("c80dn", "80C ₹1.5 lakh, 80D ₹25,000 and NPS ₹50,000"),
         ("loan", "The above, and ₹2 lakh of home-loan interest")]
+SHORT = {"none": "No deductions", "c80": "80C ₹1.5 lakh", "c80dn": "80C, 80D, NPS", "loan": "80C, 80D, NPS and home loan"}
+RNOTE = ('<p class="small">80C is ₹1.5 lakh (EPF, PPF, ELSS, life cover, school fees); 80D is health insurance of ₹25,000; '
+         'NPS is ₹50,000 you pay yourself; the home-loan row adds ₹2 lakh of interest.</p>')
 PF_SHARE = 0.06  # employee EPF: 12% of a basic pay assumed to be 50% of gross
 EXEMPT = 1275000
 
@@ -148,10 +151,10 @@ def build_pages(ui):
         for lab, how, amt, key in rows:
             strong = key in ("ti", "tax", "take")
             hi = ' class="hi"' if strong else ""
-            tr = (f'<tr{hi}><th scope="row">{lab}</th><td>{how}</td>'
+            tr = (f'<tr{hi}><th scope="row">{lab}{f"<small>{how}</small>" if how else ""}</th>'
                   + cell(inr(amt) if amt >= 0 else "−" + inr(-amt), amt, key) + "</tr>")
             body += tr
-        return ('<div class="tscroll"><table class="tt spg-t"><thead><tr><th>Step</th><th>How</th><th>Amount</th></tr></thead>'
+        return ('<div class="tscroll"><table class="tt spg-t"><thead><tr><th>Step</th><th>Amount</th></tr></thead>'
                 f"<tbody>{body}</tbody></table></div>")
 
     def regime_table(sets, nt):
@@ -159,10 +162,10 @@ def build_pages(ui):
         for k, name in SETS:
             r = sets[k]
             win = "Same" if r["diff"] == 0 else ("New" if r["best"] == "new" else "Old")
-            body += (f'<tr><th scope="row">{name}</th>' + cell(inr(r["nw"]), r["nw"], f"{k}.new") + cell(inr(r["old"]), r["old"], f"{k}.old")
-                     + f"<td>{win}</td><td>{inr(r['diff']) if r['diff'] else '–'}</td></tr>")
-        return ('<div class="tscroll"><table class="tt spg-t"><thead><tr><th>Old-regime deductions you claim</th><th>New regime</th>'
-                f"<th>Old regime</th><th>Cheaper</th><th>You save</th></tr></thead><tbody>{body}</tbody></table></div>")
+            body += (f'<tr><th scope="row">{SHORT[k]}</th>' + cell(inr(r["nw"]), r["nw"], f"{k}.new") + cell(inr(r["old"]), r["old"], f"{k}.old")
+                     + f"<td>{win + ' by ' + inr(r['diff']) if r['diff'] else 'Same'}</td></tr>")
+        return ('<div class="tscroll"><table class="tt spg-t"><thead><tr><th>Old-regime deductions</th><th>New regime</th>'
+                f"<th>Old regime</th><th>Cheaper</th></tr></thead><tbody>{body}</tbody></table></div>")
 
     def calc_form(val, sal_label):
         age = [("30", "Under 60"), ("60", "60 to 79"), ("80", "80 or more")]
@@ -170,16 +173,16 @@ def build_pages(ui):
             f'<form class="plate spg-calc" id="spg-f" autocomplete="off" onsubmit="return false">'
             + ui.fs("Check your own numbers",
                     ui.fld("spg-sal", sal_label, "Before any deduction", "15,00,000", val=val)
-                    + ui.sel("spg-set", "Old-regime deductions to test", [(k, n) for k, n in SETS], small="The new regime allows none of these", pick="none")
+                    + ui.sel("spg-set", "Old-regime deductions to test", [("none", "No deductions"), ("c80", "80C only"), ("c80dn", "80C, 80D, NPS"), ("loan", "Plus home loan")], small="The new regime allows none of these", pick="none")
                     + ui.fld("spg-oth", "Any other old-regime deductions", "HRA exemption, education loan interest, donations", "0")
                     + ui.sel("spg-age", "Your age on 31 March 2027", age, small="Only the old regime changes with age", pick="30"))
             + '</form><div class="plate out spg-out" id="spg-out" aria-live="polite"><h2>Tax year 2026-27</h2>'
               '<div id="spg-res"></div></div>')
 
     css = (".spg-calc{margin:1rem 0 .6rem}.spg-out{margin:.6rem 0 1rem}.spg-t th[scope=row]{text-align:left;font-weight:600}"
-           ".spg-t td:last-child{text-align:right}.spg-nb{display:flex;flex-wrap:wrap;gap:.4rem .9rem;margin:.8rem 0}"
+           ".spg-t td{text-align:right;white-space:nowrap}.spg-t small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}.spg-nb{display:flex;flex-wrap:wrap;gap:.4rem .9rem;margin:.8rem 0}"
            ".spg-nb a{min-height:40px;display:inline-flex;align-items:center}.spg-src{font-size:.9rem;color:var(--muted)}"
-           ".spg-out h2{margin-top:0}")
+           ".spg-out h2{margin-top:0}@media(min-width:560px){.spg-calc .fld{grid-template-columns:minmax(0,1fr) 220px}}")
     SOURCES = ('<section class="sp spg-src"><h2>Sources and checks</h2><p>Slabs, rebate, standard deduction, surcharge and cess '
                'for tax year 2026-27 were last checked on 10 December 2026 against the '
                '<a href="https://www.indiabudget.gov.in/" rel="noopener">Union Budget 2026-27 documents</a>, the '
@@ -253,7 +256,7 @@ def build_pages(ui):
             f"<section><h2>The sum for a {L} salary</h2><p>New regime, salaried resident under 60, tax year 2026-27. "
             f"The standard deduction is ₹75,000.</p>{work_table(s, d, n, pf, tds, take)}</section>"
             f"<section><h2>Old or new regime on {L}?</h2><p>The old regime allows the deductions below; the new regime allows none of them, "
-            f"so its figure does not change from row to row. {be_txt}</p>{regime_table(sets, n['total'])}</section>"
+            f"so its figure does not change from row to row. {be_txt}</p>{regime_table(sets, n['total'])}{RNOTE}</section>"
             f"<section><h2>What a {L} salary means for your tax</h2>{ps}</section>"
             f"<section><h2>Questions about tax on {L}</h2>{ui.faq(faqs)}</section>"
             f'<section class="sp"><h2>Nearby salaries and tools</h2><div class="spg-nb">{nb}'

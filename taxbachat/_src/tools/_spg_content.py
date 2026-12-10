@@ -193,8 +193,8 @@ C[1300000] = dict(
         "relief limits the tax to the ₹25,000 above ₹12 lakh, and cess adds ₹1,000. You pay {tax} on a salary that is only "
         "₹25,000 over the nil-tax line.",
         "Look at the in-hand figures. A salary of ₹12.75 lakh leaves you ₹12,75,000 before EPF. A salary of ₹13 lakh, "
-        "after {tax} of tax, leaves ₹12,74,000. Between the two, the extra ₹25,000 of salary is worth ₹1,000 less than "
-        "nothing. Marginal relief stops the tax from rising faster than your pay, not from eating the whole raise.",
+        "after {tax} of tax, leaves ₹12,74,000. Between the two, the extra ₹25,000 of salary leaves you ₹1,000 worse off than "
+        "the lower salary. Marginal relief stops the tax from rising faster than your pay, not from eating the whole raise.",
         "Marginal relief fades out at about ₹13.46 lakh of salary, past which the ordinary 15% slab applies. The old regime "
         "is far behind: {old0} with no deductions and {oldloan} with all four. It needs ₹6.87 lakh of deductions above the "
         "standard deduction to match, so the new regime wins.",

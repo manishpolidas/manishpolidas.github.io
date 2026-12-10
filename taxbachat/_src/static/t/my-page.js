@@ -737,7 +737,8 @@
       }).join("") + "</div>" + '<p class="small">' + (m.who ? 'You chose these. <button type="button" class="lnk" id="my-au-auto">Use my profile instead</button>' :
         (a.who.length ? "Picked from your profile: " + esc(a.who.map(function (k) { return who[k] || k; }).join(", ")) + ". Press any to change." : "Nothing is picked, so every break counts. Add your salary and rent to your profile, or pick yours.")) + "</p>";
     var rows = a.list, show = auAll ? rows : rows.slice(0, AU_SHOW);
-    var sum = '<p class="my-au-tot">Still on the table: <b>' + inr(a.total) + "</b> a year" + (a.mar31 ? ", of which <b>" + inr(a.mar31) + "</b> by 31 March" : "") + ".</p>";
+    var sum = '<p class="my-au-tot">Still on the table: up to <b>' + inr(a.total) + "</b> a year" + (a.mar31 ? ", of which <b>" + inr(a.mar31) + "</b> by 31 March" : "") + ".</p>" +
+      (a.event ? '<p class="small">Breaks that depend on a sale, retirement or other event, worth up to ' + inr(a.event) + " if they happen, are listed last and not counted.</p>" : "");
     sum += '<p class="small">' + plural(a.list.length, "break") + " that fit you, marked Interested or not yet decided" +
       (a.skipped ? "; " + plural(a.skipped, "more is", "more are") + " left out because of your who, or because " + (a.regime ? "it doesn’t work in the " + a.regime + " regime" : "of the regime") : "") + ". " +
       (a.hasSalary ? "Savings are worked at your slab (" + esc(a.name) + ")." : "No salary in your profile yet, so savings are shown at the top rate. Add it above to work them at your slab.") + "</p>";
@@ -755,7 +756,9 @@
     }
     var m31 = show.filter(by), rest = show.filter(function (x) { return !by(x); });
     if (m31.length) html += '<h3 class="my-au-hd">Before 31 March 2027</h3><ul class="my-au-l">' + m31.map(li).join("") + "</ul>";
-    if (rest.length) html += '<h3 class="my-au-hd">' + (m31.length ? "The rest" : "Worth most first") + '</h3><ul class="my-au-l">' + rest.map(li).join("") + "</ul>";
+    var plain = rest.filter(function (x) { return !x.event; }), evs = rest.filter(function (x) { return x.event; });
+    if (plain.length) html += '<h3 class="my-au-hd">' + (m31.length ? "The rest, biggest saving first" : "Biggest saving first") + '</h3><ul class="my-au-l">' + plain.map(li).join("") + "</ul>";
+    if (evs.length) html += '<h3 class="my-au-hd">Only if a sale, retirement or other event happens</h3><ul class="my-au-l">' + evs.map(li).join("") + "</ul>";
     if (!rows.length) html = '<p class="my-none">Nothing left on the table for you. Every break that fits you is marked Applied or Not applicable.</p>';
     if (rows.length > AU_SHOW) html += '<p><button type="button" class="lnk" id="my-au-more" aria-expanded="' + auAll + '">' +
       (auAll ? "Show fewer" : "Show all " + rows.length) + "</button></p>";
@@ -804,9 +807,10 @@
     var h = '<p class="small">Made on ' + my.dateWords(Date.now()) + " from TaxBachat, " + E(TB.site) + "/my/. Information, not advice: check with a chartered accountant before you act.</p>";
     h += "<section><h2>My tax plan, tax year " + E(YEAR) + "</h2><p>Profile: " + E(a.name) + (a.regime ? ", " + E(a.regime) + " regime" : "") + ". Applied " + a.counts.a +
       ", not applicable " + a.counts.n + ", interested " + a.counts.i + ", not yet decided " + a.counts.u + ".</p>" +
-      "<p><b>Still on the table: " + inr(a.total) + " a year</b>" + (a.mar31 ? ", of which " + inr(a.mar31) + " by 31 March." : ".") + "</p></section>";
+      "<p><b>Still on the table: up to " + inr(a.total) + " a year</b>" + (a.mar31 ? ", of which " + inr(a.mar31) + " by 31 March." : ".") +
+      (a.event ? " Breaks that depend on an event (a sale, retirement) come on top: up to " + inr(a.event) + ", not counted." : "") + "</p></section>";
     h += "<section><h2>What to do, 31 March first</h2>" + (a.list.length ? T.table({ head: ["Break", "Your status", "Do it by", "Saves a year"],
-      rows: a.list.map(function (r) { return [E(r.name), E(my.audit.NAMES[r.st]), E(r.dlText ? r.dlText.replace(/^at /, "") : "Any time"), r.saving || "Depends"]; }),
+      rows: a.list.map(function (r) { return [E(r.name), E(my.audit.NAMES[r.st]), E(r.event ? "If it happens: " + (r.dlText || "an event") : r.dlText ? r.dlText.replace(/^at /, "") : "Any time"), r.saving || "Depends"]; }),
       foot: ["Total", "", "", a.total] }) : "<p>Nothing left on the table.</p>") + "</section>";
     return h;
   }

@@ -719,7 +719,10 @@
     return m == null ? up : Math.round(up / 0.312 * m);
   };
   // The audit. o: {breaks, store, profile, marg, who (to override the profile's)}
-  // -> {counts: {a, n, i, u}, open, list: [{...break, st, saving, mar31}], total, mar31, who, regime, skipped}
+  // -> {counts: {a, n, i, u}, open, list: [{...break, st, saving, mar31, event}], total, mar31, event, who, regime, skipped}
+  // Order: 31 March items first, then the biggest saving first, with breaks that depend on an event (a sale, retiring)
+  // last. total is the most the rest can save a year and leaves the event ones out (their caps run to crores); event
+  // adds them up on their own.
   AU.run = function (o) {
     var m = AU.read(o.store || {}), p = o.profile || {}, regime = p.regime === "new" || p.regime === "old" ? p.regime : "";
     var who = o.who || m.who || AU.infer(p), counts = { a: 0, n: 0, i: 0, u: 0 }, open = 0, list = [], skipped = 0;
@@ -735,14 +738,16 @@
       r.st = st || "u";
       r.saving = AU.saving(b, o.marg, regime);
       r.mar31 = b.dl === "mar31";
+      r.event = b.dl === "event";   // only if a sale, retirement or other event happens: left out of the total
       list.push(r);
     });
     list.sort(function (x, y) {
-      return (y.mar31 ? 1 : 0) - (x.mar31 ? 1 : 0) || y.saving - x.saving || (x.name < y.name ? -1 : x.name > y.name ? 1 : 0);
+      return (y.mar31 ? 1 : 0) - (x.mar31 ? 1 : 0) || (x.event ? 1 : 0) - (y.event ? 1 : 0) || y.saving - x.saving ||
+        (x.name < y.name ? -1 : x.name > y.name ? 1 : 0);
     });
-    var tot = 0, m31 = 0;
-    list.forEach(function (r) { tot += r.saving; if (r.mar31) m31 += r.saving; });
-    return { counts: counts, open: open, list: list, total: tot, mar31: m31, who: who, regime: regime, skipped: skipped };
+    var tot = 0, m31 = 0, ev = 0;
+    list.forEach(function (r) { if (r.event) ev += r.saving; else tot += r.saving; if (r.mar31) m31 += r.saving; });
+    return { counts: counts, open: open, list: list, total: tot, mar31: m31, event: ev, who: who, regime: regime, skipped: skipped };
   };
   function inrText(n) { return TB.inr(n, true); }
   // The plan as spreadsheet rows.
@@ -753,10 +758,11 @@
       ["Applied", a.counts.a, "Not applicable", a.counts.n, "Interested", a.counts.i, "Not yet decided", a.counts.u], [],
       ["Break", "Your status", "Do it by", "Estimated saving a year (₹)", "What it is", "Link"]];
     a.list.forEach(function (r) {
-      R.push([r.name, AU.NAMES[r.st], r.dlText || "Any time", r.saving || "Depends", r.line || "", TB.site + "/" + r.slug + "/"]);
+      R.push([r.name, AU.NAMES[r.st], r.event ? "If it happens: " + (r.dlText || "an event") : r.dlText || "Any time", r.saving || "Depends", r.line || "", TB.site + "/" + r.slug + "/"]);
     });
     if (!a.list.length) R.push(["Nothing left on the table"]);
-    R.push(["Total still on the table", "", "", a.total], ["Of which by 31 March", "", "", a.mar31]);
+    R.push(["Total still on the table (up to)", "", "", a.total], ["Of which by 31 March", "", "", a.mar31],
+      ["Breaks that depend on a sale, retirement or other event (not in the total)", "", "", a.event]);
     return R;
   };
   // The plan as plain text to paste into a message to your CA.
@@ -765,10 +771,11 @@
     var L = ["My tax plan for " + (o.year || "2026-27") + ", from TaxBachat (information, not advice).", "",
       "Profile: " + (o.name || "Me") + (a.regime ? ", " + a.regime + " regime" : "") + ".",
       "Applied: " + a.counts.a + ". Not applicable: " + a.counts.n + ". Interested: " + a.counts.i + ". Not yet decided: " + a.counts.u + ".",
-      "Still on the table: about " + inrText(a.total) + " a year" + (a.mar31 ? ", of which " + inrText(a.mar31) + " by 31 March" : "") + ".", ""];
+      "Still on the table: up to " + inrText(a.total) + " a year" + (a.mar31 ? ", of which " + inrText(a.mar31) + " by 31 March" : "") + "." +
+        (a.event ? " Breaks that depend on a sale, retirement or other event come on top and are not counted." : ""), ""];
     a.list.forEach(function (r, n) {
       L.push((n + 1) + ". " + r.name + (r.dlText ? " (by " + r.dlText.replace(/^at /, "") + ")" : "") + ": " +
-        (r.saving ? "about " + inrText(r.saving) : "saving depends on you") + ". " + (r.st === "i" ? "I am interested." : "Not decided yet.") +
+        (r.saving ? "up to " + inrText(r.saving) : "saving depends on you") + ". " + (r.st === "i" ? "I am interested." : "Not decided yet.") +
         " " + TB.site + "/" + r.slug + "/");
     });
     if (!a.list.length) L.push("Nothing left on the table.");

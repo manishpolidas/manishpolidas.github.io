@@ -42,8 +42,9 @@
   };
   T.lakh = function (n) {
     var a = Math.abs(n), s = n < 0 ? "−" : "";
-    if (a >= 1e7) return s + "₹" + +(a / 1e7).toFixed(2) + " crore";
-    if (a >= 1e5) return s + "₹" + +(a / 1e5).toFixed(2) + " lakh";
+    if (!isFinite(a) || a >= 1e21) return "too large to show";
+    if (a >= 1e7) return s + "₹" + (Math.round(a / 1e7 * 100) / 100).toLocaleString("en-IN", { maximumFractionDigits: 2 }) + " crore";
+    if (a >= 1e5) return s + "₹" + (Math.round(a / 1e5 * 100) / 100).toLocaleString("en-IN", { maximumFractionDigits: 2 }) + " lakh";
     return s + T.money(a);
   };
   T.val = function (x) { return typeof x === "number" ? (x < 0 ? "−" + T.money(-x) : T.money(x)) : x == null ? "" : String(x); };
@@ -324,13 +325,30 @@
     else if (f.kind === "num" && v !== "" && !isNaN(+v) && !f.el.hasAttribute("data-dec")) f.el.value = (+v).toLocaleString("en-IN");
     else f.el.value = v;
   }
+  var BADMSG = "Not understood: type a number like 12,00,000 or 12 lakh";
+  function hintEl(el) {
+    var h = el.parentNode && el.parentNode.querySelector(".fhint");
+    if (!h && el.parentNode) { h = D.createElement("small"); h.className = "fhint"; h.hidden = true; el.parentNode.appendChild(h); }
+    return h;
+  }
+  function isRate(el) {
+    var l = el.id && el.parentNode && el.parentNode.querySelector("label");
+    return !!l && /%|\brate\b/i.test(l.textContent);
+  }
   T.read = function (form) {
     var v = { _given: {} };
     fields(form).forEach(function (f) {
       var r = raw(f);
       if (f.kind === "num") {
-        v[f.id] = TB.tax.parse(r, { dec: f.el.hasAttribute("data-dec"), neg: f.el.hasAttribute("data-neg") });
+        var info = {}, dec = f.el.hasAttribute("data-dec"), msg = "", x;
+        x = TB.tax.parse(r, { dec: dec, neg: f.el.hasAttribute("data-neg"), info: info });
+        if (info.bad) msg = BADMSG + (f.el.hasAttribute("data-neg") ? "" : ". Minus signs are not accepted here") + ".";
+        else if (info.capped) msg = "That is larger than we can work with, so we used 10,000 crore.";
+        else if (dec && isRate(f.el) && Math.abs(x) > 100) { x = x < 0 ? -100 : 100; msg = "A rate above 100% is not allowed here, so we used 100%."; }
+        v[f.id] = x;
         v._given[f.id] = String(r).trim() !== "";
+        var h = hintEl(f.el);
+        if (h) { h.textContent = msg; h.hidden = !msg; f.el.setAttribute("aria-invalid", msg ? "true" : "false"); if (msg && !f.el.hasAttribute("aria-describedby")) { h.id = h.id || f.id + "-hint"; f.el.setAttribute("aria-describedby", h.id); } }
       } else if (f.kind === "chk") v[f.id] = f.el.checked;
       else v[f.id] = r;
     });

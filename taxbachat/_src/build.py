@@ -569,7 +569,7 @@ def header():
     if _HEADER:
         return _HEADER[0]
     B = C.BASE
-    inline = [(B, "Breaks", "m1"), (B + "calculators/", "Calculators", ""), (B + "old-vs-new/", "Old vs new", "m2")]
+    inline = [(B, "Breaks", "m1"), (B + "calculators/", "Calculators", "m3"), (B + "old-vs-new/", "Old vs new", "m2")]
     inline += [(B + rel, t, "m1") for rel, t in (("calendar/", "Calendar"), ("ask/", "Ask")) if rel in EXTRA_RELS]
     links = "".join(f'<a{f" class={chr(34)}{c}{chr(34)}" if c else ""} href="{h}">{t}</a>' for h, t, c in inline)
     mine = (f'<a class="mine m2" id="mine" href="{B}my/" data-always>Mine<b></b></a>' if "my/" in EXTRA_RELS
@@ -1831,7 +1831,8 @@ def build_tool(t):
     g = t["group"]
     form = (f'<form class="plate" id="tf" data-tool="{t["slug"]}" autocomplete="off" onsubmit="return false">{t["form"]}'
             f'<p class="small tfoot"><button class="lnk" id="treset" type="button">Start again</button>'
-            f'<button class="lnk" id="tkeep" type="button" hidden>Save to my profile</button></p></form>')
+            f'<button class="lnk" id="tkeep" type="button" hidden>Save to my profile</button></p></form>'
+            f'<noscript><p class="plate small">This calculator needs JavaScript. The explanation below works without it.</p></noscript>')
     out = t.get("out") or tool_out(t)
     secs = "".join(f'<section><h2>{h}</h2>{x}</section>' for h, x in t.get("sections", []))
     rel = [BYSLUG[r] for r in t.get("related", [])]

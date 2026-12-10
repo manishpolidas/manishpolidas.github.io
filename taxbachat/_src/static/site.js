@@ -477,6 +477,11 @@
 
   // Scrollable tables: reachable and named for keyboard and screen-reader users; age fields suit a number pad.
   function a11yPass(scope) {
+    (scope || document).querySelectorAll("main table").forEach(function (t) {
+      if (t.closest(".tscroll")) return;
+      var w = document.createElement("div"); w.className = "tscroll"; w.style.marginTop = "0";
+      t.parentNode.insertBefore(w, t); w.appendChild(t);
+    });
     (scope || document).querySelectorAll(".tscroll:not([data-a11y])").forEach(function (el) {
       el.setAttribute("data-a11y", "1");
       if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "0");

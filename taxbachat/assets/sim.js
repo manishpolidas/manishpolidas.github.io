@@ -192,6 +192,17 @@
     var base = N.tax0, best = Math.min(N.tax, O.tax);
     var win = O.tax < N.tax ? "old" : "new", save = base - best;
     last = { c: c, N: N, O: O, base: base, best: best, win: win };
+    var cardBtn = $("#egcard");
+    if (!cardBtn) {
+      cardBtn = document.createElement("button");
+      cardBtn.type = "button"; cardBtn.id = "egcard"; cardBtn.className = "btn ghost"; cardBtn.textContent = "Make a share card";
+      $("#swa").parentNode.appendChild(cardBtn);
+      cardBtn.addEventListener("click", function () {
+        var o = last && last.c.S && TB.card.saving(last.base - last.best, "by planning my salary with the " + (last.win === "new" ? "New" : "Old") + " regime", last.win);
+        if (o) TB.card(o);
+      });
+    }
+    cardBtn.hidden = !(c.S && save > 0);
 
     var v = $("#sv"), sub = $("#ssub");
     if (!c.S) {

@@ -77,14 +77,15 @@
         n: { d: b.d, newT: b.newT, oldT: b.oldT, usual: usual, need: need, max: max, hra: hra, reach: reach ? 1 : 0, nil: 0 },
         share: "At a salary of " + T.lakh(v.sal) + ", the old regime beats the new only if I claim " + T.money(b.d) + " in deductions. Check yours:",
         csv: [["Item", "Most you can claim"]].concat(items.map(function (x) { return [x[0], x[1]]; }), [["Breakeven", b.d]]),
-        card: { saving: reach ? "Old regime pays above " + T.money(b.d) : "New regime wins", regime: reach ? "Old above breakeven" : "New" }
+        card: reach ? { title: "My old vs new regime breakeven", big: T.money(b.d), sub: "of deductions before the old regime beats the new one", regime: "new" }
+          : { title: "Old vs new regime", big: "New regime", sub: "wins for me at every realistic level of deductions", regime: "new" }
       };
     },
     render: function (r) {
       var b = document.getElementById("qw-card");
       if (!b) return;
       b.hidden = !(window.TB && TB.card) || !!r.empty;
-      b.onclick = function () { if (TB.card && r.card) TB.card({ title: "Old vs new regime", saving: r.card.saving, regime: r.card.regime }); };
+      b.onclick = function () { if (TB.card && r.card) TB.card(r.card); };
     }
   });
 })();

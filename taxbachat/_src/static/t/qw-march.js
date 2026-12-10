@@ -84,7 +84,7 @@
           lose80: rows[0].lose, loseS: rows[1].lose, loseP: rows[2].lose, loseN: rows[3].lose, oldWins: oldWins ? 1 : 0, epf: epf },
         share: closed ? "TaxBachat: the 2026-27 tax-saving window has closed. Check this year’s plan:" :
           (oldWins && total ? "I can still save " + T.money(total) + " in tax before 31 March with the old regime. Check yours:" : "I checked my last-minute tax saving before 31 March. Check yours:"),
-        card: { saving: oldWins && total ? T.money(total) + " tax saved before 31 March" : "No tax to save by investing", regime: oldWins ? "Old regime" : "New regime" },
+        card: oldWins && total ? { title: "Before 31 March I can still save", big: T.money(total), sub: "in tax by filling my deduction limits", regime: "old" } : null,
         csv: [["Limit", "Used", "Room left", "Tax you lose if unused"]].concat(rows.map(function (r, i) { return [r.name, [c80in, dS, dP, nps][i], r.room, r.lose]; }))
       };
     },
@@ -96,13 +96,13 @@
         else if (TB.card) {
           var r = TB.calc["march-tax-saver"] && TB.T.read(document.getElementById("tf"));
           var res = r && TB.calc["march-tax-saver"](r);
-          if (res && res.card) TB.card({ title: "Before 31 March", saving: res.card.saving, regime: res.card.regime });
+          if (res && res.card) TB.card(res.card);
         }
       });
     },
     render: function (r) {
       var b = document.getElementById("qw-card");
-      if (b) b.hidden = !(window.TB && TB.card) || !!r.empty;
+      if (b) b.hidden = !(window.TB && TB.card) || !!r.empty || !r.card;
     }
   });
 })();

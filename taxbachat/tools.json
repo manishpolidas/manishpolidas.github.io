@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 126,
+ "count": 128,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -2840,6 +2840,31 @@
    "empty": "Enter your numbers to see the result."
   },
   {
+   "slug": "rent-receipt-generator",
+   "name": "Rent receipt generator",
+   "group": "salary",
+   "blurb": "Print rent receipts for your HRA claim: one a month or a quarter, with a signature line and stamp box.",
+   "url": "https://manishpolidas.github.io/taxbachat/rent-receipt-generator/",
+   "keywords": [
+    "rent receipt",
+    "hra",
+    "landlord pan",
+    "revenue stamp",
+    "rent slip",
+    "pdf"
+   ],
+   "example": {
+    "tenant": "Asha Rao",
+    "landlord": "Ravi Kumar",
+    "pan": "ABCDE1234F",
+    "addr": "Flat 4B, Lake View, Powai, Mumbai",
+    "rent": "25000",
+    "from": "2026-04",
+    "to": "2027-03"
+   },
+   "empty": "Fill in the names, the address and the rent to see your receipts."
+  },
+  {
    "slug": "company-car-perquisite-calculator",
    "name": "Company car perquisite calculator",
    "group": "salary",
@@ -3334,6 +3359,31 @@
     "stcg": "200000"
    },
    "empty": "Enter your F&O profit and loss to see the tax."
+  },
+  {
+   "slug": "tax-health-card",
+   "name": "Tax health card",
+   "group": "tax",
+   "blurb": "Pick a few facts and make a picture card to share: what you saved, your regime, the habits you keep.",
+   "url": "https://manishpolidas.github.io/taxbachat/tax-health-card/",
+   "keywords": [
+    "share card",
+    "whatsapp",
+    "linkedin",
+    "instagram",
+    "tax saved",
+    "image",
+    "png",
+    "social"
+   ],
+   "example": {
+    "saving": "42500",
+    "regime": "new",
+    "pct": "60",
+    "ontime": "1",
+    "ais": "1"
+   },
+   "empty": "Enter a saving, or pick a regime or a habit, to make a card."
   },
   {
    "slug": "crypto-tax-calculator",

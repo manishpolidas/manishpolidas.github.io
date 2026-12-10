@@ -192,8 +192,10 @@ def pages(ui):
         ]) + "<p>Anyone who can use this device and browser profile can see what is stored. Do not use saved "
         "calculations on a shared computer.</p></section>"
         "<section><h2>Files you pick</h2><p>A PDF or CSV you choose (for example a Form 16, a payslip or a statement) is read "
-        "in your browser by a PDF reader that is part of the site. The file is not uploaded. TaxBachat does not read "
-        "pictures of documents (OCR); if it ever does, that will also happen in your browser.</p></section>"
+        "in your browser by a PDF reader that is part of the site. The file is not uploaded. The salary slip decoder can also read "
+        "a photo or scanned PDF (OCR), but only if you turn that on: it then loads a text-recognition engine (Tesseract.js) "
+        "and its English data from this site's own files, about 7 MB, and reads the picture in your browser. "
+        "The picture is not uploaded.</p></section>"
         "<section><h2>What still leaves your device</h2>" + li([
             "<b>Page requests.</b> The site is hosted on GitHub Pages. Like any web host, GitHub sees that a page was "
             "requested, with the address of the device and the browser name, and may keep ordinary server logs. "

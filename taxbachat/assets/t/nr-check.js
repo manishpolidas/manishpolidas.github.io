@@ -60,13 +60,13 @@
           "Be ready to show the claims behind it. " + a("refund-estimator") + "Refund estimator</a>.");
       }
 
-      var tx = [["x_cash", "cash deposits", 1e6], ["x_prop", "property", 3e6], ["x_forex", "foreign travel or remittance", 1e6], ["x_card", "credit-card spend", 1e6], ["x_inv", "share and fund purchases", 1e6]], hv = [], sum = 0;
+      var tx = [["x_cash", "cash deposits", 1e6], ["x_prop", "property", 45e5], ["x_forex", "foreign travel or remittance", 1e6], ["x_card", "credit-card spend", 1e6], ["x_inv", "share and fund purchases", 1e6]], hv = [], sum = 0;
       tx.forEach(function (t) { if (v[t[0]] >= t[2]) { hv.push(t[1] + " " + M(v[t[0]])); sum += v[t[0]]; } });
       if (hv.length) add("hv", sum > plan ? 3 : 2, "Big transactions", "These are reported to the department: " + hv.join(", ") + (sum > plan ? ". Together they are more than the " + M(plan) + " of income you plan to report." : ". Your reported income of " + M(plan) + " covers them."),
         "Be ready to say where the money came from (savings, sale, loan, gift).");
 
       if (v.fa && !v.fa_sched) add("fa", 3, "Foreign assets without Schedule FA", "Foreign assets or income must be disclosed in Schedule FA even when no tax is due. Leaving it out can bring a notice and a penalty.", "Fill it in. " + a("schedule-fa-helper") + "Schedule FA helper</a>.");
-      if (v.p_biz > 0 && old && !v.iea) add("iea", 3, "Old regime for business income without the option form", "A person with business income is in the new regime unless the option form (10-IEA under the old rules) was filed by the due date. The old-regime claims can be refused.", "Check whether you filed it. If not, plan on the new regime.");
+      if (v.p_biz > 0 && old && !v.iea) add("iea", 3, "Old regime for business income without the option form", "A person with business income is in the new regime unless they chose the old regime in a return filed by the due date (Form 10-IEA under the old rules; under rule 136 of the 2026 Rules the choice is made in the return itself). The old-regime claims can be refused.", "Check whether you filed it. If not, plan on the new regime.");
       if (v.late) add("late", 1, "Filing after the due date", "A late return pays a fee and interest, and some benefits, such as carrying forward a loss, may be lost.", "See " + a("late-filing-fee-calculator") + "late filing fee</a> and the " + a("updated-return") + "updated return</a>.");
       if (v.prior) add("prior", 2, "Earlier notice or demand not closed", "An open demand can be set off against this year’s refund, and the file may be looked at again.", "Close it first. " + a("reply-to-a-mismatch-notice") + "Replying to a notice</a>.");
       if (v.emp >= 2) {

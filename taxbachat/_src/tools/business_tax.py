@@ -147,8 +147,8 @@ def tools(ui):
                 "<b>Goods vehicles.</b> Own more than 10 at any time in the year and the scheme is off for that year. "
                 "A heavy goods vehicle is one over 12,000 kg gross vehicle weight; a part of a month counts as a "
                 "full month.",
-                "<b>Choosing the old regime.</b> With business income you stay in the new regime unless you file the "
-                "form to leave it (Form 10-IEA under the old rules) by the return’s due date. Once you have left, you "
+                "<b>Choosing the old regime.</b> With business income you stay in the new regime unless you choose "
+                "the old regime in a return filed by its due date (Form 10-IEA under the old rules; under rule 136 of the Income-tax Rules, 2026 the choice is made in the return itself). Once you have left, you "
                 "can come back to the new regime only once while you have business income (section 202, the old "
                 "115BAC(6)).",
             ])),
@@ -398,8 +398,8 @@ def tools(ui):
                 "<b>Advance tax.</b> If your tax after TDS is ₹10,000 or more, pay advance tax. On the 50% scheme you "
                 "can pay it all by 15 March 2027; otherwise 15% by 15 June, 45% by 15 September, 75% by 15 December "
                 "and the rest by 15 March. Seniors with business income must pay it too.",
-                "<b>Regime.</b> You are in the new regime unless you file the form to leave it (Form 10-IEA under the "
-                "old rules) by the return’s due date. With business income, once you leave you can come back to the "
+                "<b>Regime.</b> You are in the new regime unless you choose the old regime in a return filed by its due date (Form 10-IEA under the "
+                "old rules; under rule 136 of the Income-tax Rules, 2026 the choice is made in the return itself). With business income, once you leave you can come back to the "
                 "new regime only once.",
                 "<b>GST.</b> Register within 30 days of your fees for the financial year crossing ₹20 lakh (₹10 lakh "
                 "in Manipur, Mizoram, Nagaland and Tripura; confirm your state’s limit on the GST portal). Export fees count "

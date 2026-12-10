@@ -227,9 +227,8 @@ def tools(ui):
                      "Same as section 54", "Share of the net sale price invested; you may own at most one other house; ₹10 crore of cost counts"],
                     ["54EC (now 85)", "Land or a building", "Bonds of REC, PFC and similar issuers", "6 months from the sale",
                      "₹50 lakh in the year of sale and the next together; locked for 5 years"],
-                    ["54B", "Farmland you farmed for 2 years", "More farmland", "2 years", "The gain; keep it 3 years"]])
-             + "<p>The 2025 Act renumbered sections 54, 54EC and 54F as 82, 85 and 86. Section 54B’s new number is not given "
-               "here because it was not confirmed.</p>"),
+                    ["54B (now 83)", "Farmland you farmed for 2 years", "More farmland", "2 years", "The gain; keep it 3 years"]])
+             + "<p>The 2025 Act renumbered sections 54, 54B, 54EC and 54F as 82, 83, 85 and 86.</p>"),
             ("Section 54 and 54F in more detail", bullets([
                 "<b>54: house for house.</b> Only the gain has to be reinvested, not the whole price. The new house can be "
                 "bought a year before the sale, up to two years after, or built within three. It must be sold only after three years.",

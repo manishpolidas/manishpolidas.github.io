@@ -173,7 +173,7 @@
     if (v.loss > 0) lost.push("<b>Your loss of " + money(v.loss) + " cannot be carried forward</b> if it is a business or capital loss. A loss on house property still can.");
     if (kind === "sal") lost.push(v.oldr ? "<b>The old regime is gone.</b> You wanted to claim deductions, but without business income the old regime has to be chosen in a return filed on time. This return will be taxed in the new regime: compare them with the " + R.link("old-vs-new", "old vs new calculator") + "." :
       "<b>The old regime is gone</b> if you wanted it: without business income it has to be chosen in a return filed on time.");
-    else lost.push("<b>The old regime</b> for business income is chosen with Form 10-IEA by the due date, so a late return is taxed in the new regime.");
+    else lost.push("<b>The old regime</b> for business income is chosen in a return filed by the due date (Form 10-IEA under the old rules), so a late return is taxed in the new regime.");
     r.notes = lost;
     r.work = [["Due date", yr + " for " + kindName, R.words(D.due)],
       ["Late fee", "Total income " + money(v.inc) + ": " + feeTxt, fee],

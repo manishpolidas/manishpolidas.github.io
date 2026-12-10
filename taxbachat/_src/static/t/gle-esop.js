@@ -24,7 +24,7 @@
       // Deferral
       var defer = !!v.startup, dueIso = "", dueWhy = "", dueTxt = "";
       if (defer && perq) {
-        var mm = +v.months === 60 ? 60 : 48, c = [];
+        var mm = +v.months === 48 ? 48 : 60, c = [];
         if (exd) {
           var yEnd = +G.fy(G.iso(exd)).slice(0, 4) + 1;
           c.push([G.addMonths(new Date(Date.UTC(yEnd, 2, 31)), mm), mm + " months after the end of the tax year of exercise"]);
@@ -84,7 +84,7 @@
         "The sale year is taken to have the same other income as you entered. A gain and a perquisite in the same year would be taxed together, which can cost more.",
         "Exercise price and fees you paid are not extra deductions: the perquisite is already the value less what you paid."];
       if (dueTxt) notes.unshift(dueTxt);
-      if (defer) notes.push("Deferral applies only if your employer is an eligible startup holding the Inter-Ministerial Board certificate. The 48-month period is the one confirmed; one source reports 60 months under the 2025 Act, so ask payroll.");
+      if (defer) notes.push("Deferral applies only if your employer is an eligible startup holding the Inter-Ministerial Board certificate. The period is 60 months from the end of the tax year of exercise (section 289(3) of the 2025 Act); ask payroll for your exact date.");
       if (dm) notes.push("Shares " + kindName + " become long-term after " + months + " months: a sale on or after " + dm + " is taxed at the lower long-term rate.");
       return {
         verdict: verdict, sub: sub, cmp: cmp, hint: hintSale,

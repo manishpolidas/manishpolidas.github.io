@@ -113,7 +113,7 @@
    }
   },
   {
-   "name": "Startup deferral, exercise 1 Jun 2026: year ends 31 Mar 2027, + 48 months = 31 Mar 2031, + 14 days = 14 Apr 2031",
+   "name": "Startup deferral, exercise 1 Jun 2026: year ends 31 Mar 2027, + 60 months = 31 Mar 2032, + 14 days = 14 Apr 2032",
    "in": {
     "shares": 1000,
     "exp": 100,
@@ -124,11 +124,11 @@
    },
    "expect": {
     "n.deferred": 1,
-    "n.due": 20310414
+    "n.due": 20320414
    }
   },
   {
-   "name": "Leaving the company on 10 Jan 2028 is earlier than 2031: due 24 Jan 2028",
+   "name": "Leaving the company on 10 Jan 2028 is earlier than 2032: due 24 Jan 2028",
    "in": {
     "shares": 1000,
     "exp": 100,

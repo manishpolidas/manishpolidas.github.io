@@ -133,7 +133,7 @@
       } else if (ok && hasAct && act > deemed) {
         hints.unshift("<b>Your books show more: " + T.money(act) + ".</b> The scheme takes " + T.money(deemed) + " as your profit whatever you actually earn; you may declare more if you choose.");
       }
-      if (best === "old") hints.push("<b>The old regime costs less.</b> With business income you are in the new regime unless you file the form to leave it (Form 10-IEA under the old rules) by the return’s due date, and you can come back to the new regime only once.");
+      if (best === "old") hints.push("<b>The old regime costs less.</b> With business income you are in the new regime unless you choose the old regime in a return filed by its due date (Form 10-IEA under the old rules; the choice is now made in the return itself), and you can come back to the new regime only once.");
       r.hint = hints.join(" ");
 
       if (plan.length) r.table = r.table || { head: ["Advance tax", "Share", "Paid by then"], rows: plan, foot: null };

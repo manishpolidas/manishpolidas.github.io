@@ -19,7 +19,7 @@ SRC_DUE = ("Press Information Bureau: CBDT extends the due date for audit-case r
 SRC_PORTAL = ("Income-tax e-filing portal: returns, refunds and rectification help",
               "https://www.incometax.gov.in/iec/foportal/")
 SRC_CAL = ("TaxGuru: AY 2026-27 ITR due dates under the Finance Act, 2026 (31 July, 31 August, 31 October, "
-           "31 December belated, 31 March revised; Form 10-IEA by the due date)",
+           "31 December belated, 31 March revised; old-regime choice for business income in a return filed by the due date)",
            "https://taxguru.in/income-tax/ay-2026-27-itr-due-dates-finance-act-2026.html")
 
 YEARS_NOW = [("2025-26", "2025-26"), ("2026-27", "2026-27")]

@@ -500,7 +500,7 @@ Q("harvest", "invest", "What is tax-gain harvesting before 31 March?",
   br=["harvest-long-term-gains"], alt=["book long term gains", "ltcg harvesting"], kw="harvest 1.25 lakh gains march", s=["itd"])
 Q("esop-rsu", "invest", "How are ESOPs and RSUs taxed?",
   "They are taxed as salary when you get the shares. After that, listed Indian shares held over 12 months (24 for foreign or unlisted "
-  "shares) pay 12.5% on the gain instead of 20% or your slab rate. At an eligible startup the tax on exercise can wait up to 48 months.",
+  "shares) pay 12.5% on the gain instead of 20% or your slab rate. At an eligible startup the tax on exercise can wait up to 60 months from the end of the tax year.",
   br=["hold-esop-shares-for-long-term-rates", "esop-tax-deferral-at-startups", "foreign-tax-credit-on-rsus"],
   tl=["esop-tax-calculator", "rsu-tax-calculator"], alt=["esop tax", "rsu tax india", "espp tax", "stock options tax", "esop perquisite"],
   kw="esop rsu espp stock options", s=["itd"])

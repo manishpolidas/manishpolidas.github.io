@@ -105,7 +105,7 @@
       "These rules come from the return forms notified on 30 March 2026 for income of 2025-26. Returns for tax year 2026-27 are filed in 2027 on new forms under the Income-tax Rules, 2026, which aren’t out yet: check them when they’re released.",
       "Under the Income-tax Act, 2025 the return is filed under section 263 (the old 139), and on the e-filing portal you pick a tax year instead of an assessment year."
     ];
-    if (bizAny) notes.push("With business income the new regime applies unless you file the opt-out form (Form 10-IEA under the old rules) before the due date, and you can switch back only once.");
+    if (bizAny) notes.push("With business income the new regime applies unless you choose the old regime in a return filed by the due date (Form 10-IEA under the old rules; the choice is now made in the return itself), and you can switch back only once.");
     var why1 = form === 1 ? "Nothing rules it out." : form === 2 ? "ITR-1 is ruled out by " + join(no[1]) + "." : last;
     return {
       verdict: "File <em>" + FORM[form] + "</em>",
@@ -233,7 +233,7 @@
 
     s("s-ais", "Check your AIS and flag mistakes", "Go through every entry. If one is wrong, counted twice or not yours, give feedback on it with the “Optional” button in the AIS. Income in the AIS that’s missing from your return can bring a notice.");
     s("s-tds", "Match your TDS", "The TDS in " + (sal ? "Form 130 and " : "") + "your certificates should appear in Form 26AS. If some is missing, the deductor usually has your PAN wrong: ask them to correct their TDS return. The January to March TDS shows up only after 31 May.");
-    s("s-reg", "Choose your regime", (biz ? "With business income the new regime applies unless you file the opt-out form (Form 10-IEA under the old rules) before the due date, and you can come back to the new regime only once. " :
+    s("s-reg", "Choose your regime", (biz ? "With business income the new regime applies unless you choose the old regime in a return filed by the due date (Form 10-IEA under the old rules; the choice is now made in the return itself), and you can come back to the new regime only once. " :
       "With no business income you choose in the return itself, filed by the due date; a late return is taxed in the new regime. ") + "Work out your tax both ways with the " + A("old-vs-new", "old vs new regime calculator") + ".");
     s("s-bank", "Pre-validate your bank account", "On the " + P + ": My Profile, then My Bank Account. Only a validated account can be named for a refund, so do it before you file. A validated account can also generate an EVC to verify your return.");
     s("s-pay", "Pay any tax due before you file", "If your tax is more than your TDS and advance tax, pay the rest through e-Pay Tax on the portal as self-assessment tax for tax year 2026-27, then enter the challan in your return. Filing with tax still unpaid can make the return defective and adds interest.");

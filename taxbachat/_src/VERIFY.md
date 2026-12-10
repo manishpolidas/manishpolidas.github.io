@@ -89,4 +89,4 @@ Section numbers below are the 2025 Act's unless marked "old".
 - Open: 13, 14, 15, 17, 18, 19, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34.
 - Resolved: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 16, 20, 21.
 - The public page `verification-status` shows 18 open points: rows 25 and 26 (the Chit Funds Amendment Act) are one point there.
-- Resolved items that need a change in files this work does not own: #3 (the new regime opt-out is made in the return, not on a form: `business_tax.py:151,401`, `fguide-lib.js:108,236`, `nr-check.js:69`), #20 (say 60 months from the end of the tax year, section 289(3): `assistant.py:502`, break `esop-tax-deferral-at-startups`), #21 (state section 83 for old 54B on `property.py:232`).
+- Follow-up corrections for #3, #20 and #21 were made on 10 December 2026: the regime pages now say the old-regime choice is made in the return (rule 136), the ESOP deferral pages say 60 months from the end of the tax year (section 289(3)), and the property page gives section 83 for 54B.

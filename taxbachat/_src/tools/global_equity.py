@@ -132,8 +132,8 @@ def tools(ui):
               + chk("startup", "My employer is an eligible startup", "Holds the Inter-Ministerial Board certificate under 80-IAC, so tax at exercise can be deferred"))
         + ui.opt("Deferral at an eligible startup",
                  ui.date("leave", "The day you leave the company", "If you know it. Leaving starts the 14 days")
-                 + sel("months", "Months after the end of the year of exercise", [("48", "48 months"), ("60", "60 months")],
-                       "48 months is the rule I could confirm; one source says the 2025 Act allows 60", pick="48"),
+                 + sel("months", "Months after the end of the year of exercise", [("60", "60 months"), ("48", "48 months")],
+                       "60 months from the end of the tax year under section 289(3) of the 2025 Act (the same date as the old 48 months from the end of the assessment year)", pick="60"),
                  "Only if the startup box is ticked")
         + ui.opt("When you sell",
                  fld("sold", "Shares sold", "Blank: all of them")
@@ -163,7 +163,7 @@ def tools(ui):
                 ("At exercise: salary", "The fair market value on the exercise date, less the price you paid, times the shares, is a perquisite: salary for that year, taxed at your slab rate. "
                  "Your employer deducts TDS on it. You pay this even if you keep the shares and the price falls later."),
                 ("Eligible startups can wait", "Employees of a startup with the Inter-Ministerial Board certificate (80-IAC) need not pay at exercise. Tax is due within 14 days of the "
-                 "earliest of: a set number of months after the end of the year of exercise (48 months, as confirmed here), the sale of the shares, or leaving the company. "
+                 "earliest of: a set number of months after the end of the year of exercise (60 months under section 289(3) of the Income-tax Act, 2025), the sale of the shares, or leaving the company. "
                  "The amount is still worked at the exercise year’s rates; only the payment waits."),
                 ("At sale: capital gains", "The cost of the shares is the value taxed as salary. The gain over it is short-term or long-term by how long you held the shares from exercise: "
                  "more than 12 months for listed Indian shares, more than 24 months for unlisted and foreign shares."),
@@ -178,8 +178,8 @@ def tools(ui):
                 "Counting the holding period from the grant or vest. It runs from the exercise date.",
                 "Assuming a deferral applies. It needs a certified eligible startup and your employer’s agreement on the date."])),
             ("Questions", ui.faq([
-                ("Is the deferral 48 or 60 months?", "The Income Tax Department’s guidance describes 48 months after the end of the year, with the sale and leaving the company as earlier triggers. "
-                 "One source reports 60 months under the 2025 Act. Choose either in the form and ask your payroll team which applies."),
+                ("Is the deferral 48 or 60 months?", "60 months from the end of the tax year of exercise under section 289(3) of the Income-tax Act, 2025. The old law said 48 months from the end of the assessment year, which is the same date. "
+                 "The sale of the shares and leaving the company are earlier triggers. Ask your payroll team for your exact date."),
                 ("Who values my shares?", "For shares listed in India, the average of the day’s opening and closing prices on the exchange. For unlisted shares, a merchant banker’s valuation "
                  "within 180 days before the exercise."),
                 ("What if I sell some shares on exercise?", "The perquisite is on all the shares you exercised. The shares you sell the same day show little or no gain."),

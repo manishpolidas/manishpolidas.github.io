@@ -18,6 +18,16 @@
     return new Date(iso + "T12:00:00").toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
   }
 
+  // This week's tip: week 0 starts on the Monday of the week that holds 1 April 2026; week N shows tip N mod count.
+  function weekTip() {
+    var c = D.tips.length, p = D.week0.split("-"), q = today().split("-");
+    var days = (Date.UTC(+q[0], +q[1] - 1, +q[2]) - Date.UTC(+p[0], +p[1] - 1, +p[2])) / 86400000;
+    var w = Math.floor(days / 7), x = D.tips[((w % c) + c) % c];
+    var box = $("learn-week-body");
+    box.innerHTML = "<h3>" + TB.esc(x.title) + "</h3><p>" + TB.esc(x.text) + ' <a class="lnk" href="' + TB.esc(x.href) + '">' + TB.esc(x.name) + "</a></p>";
+    box.setAttribute("data-tip", x.id);
+  }
+
   function apply() {
     var t = today(), ym = t.slice(0, 7), shown = 0;
     mos.forEach(function (m) {
@@ -117,6 +127,7 @@
   }
   addEventListener("hashchange", toHash);
 
+  weekTip();
   apply();
   now();
   toHash();

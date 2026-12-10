@@ -41,7 +41,8 @@ PINNED = {
 # Pages that are not breaks or calculators, and what to call them in a link. Pages marked later are planned in TOOLS.md.
 PAGES = {
     "deadlines/": "Every deadline", "new-for-2026-27/": "What is new for 2026-27", "calendar/": "Tax calendar 2026-27",
-    "all/": "Every tax break",
+    "all/": "Every tax break", "chit-fund-tax-guide/": "Chit fund tax guide",
+    "chit-fund-safety-checklist/": "Chit fund safety checklist",
 }
 
 SRC = {
@@ -767,6 +768,27 @@ Q("what-is-this", "misc", "What can Ask TaxBachat do?",
   "on a salary in both regimes if you type the amount. I am not an AI chatbot, so for anything I don’t cover I will say so and offer "
   "to hand your question to Claude or ChatGPT.",
   alt=["help", "how does this work", "what can i ask", "hi", "hello", "namaste"], kw="help hello hi about", s=["itd"])
+
+Q("chit-fund-tax", "invest", "Is chit fund income taxable?",
+  "Not safely tax-free. Add up what you paid in and what you received (the prize and any dividends); the cautious way is to report any net "
+  "gain as income from other sources. Tribunals have taken both views on whether the dividend is taxable, and we found no ruling that settles "
+  "it for an individual subscriber. The discount you give up by taking the pot early is not clearly deductible if you are not in business.",
+  br=["chit-fund-gain-reporting"], tl=["chit-fund-return-calculator"], pg=["chit-fund-tax-guide/"],
+  alt=["chit fund tax", "is chit fund dividend taxable", "chit fund dividend tax free", "kuri tax", "chit fund gain taxable",
+       "chit fund discount deductible", "tax on chit fund prize money"], kw="chit fund kuri dividend prize discount foreman", s=["itd"])
+Q("chit-fund-return", "invest", "What interest rate does a chit fund give?",
+  "A chit pays no stated interest. What you earn or pay depends on when you take the pot and the discount you accept, so it is worked out "
+  "as a yearly rate from your own instalments and receipts. The chit fund return calculator does that.",
+  tl=["chit-fund-return-calculator"], pg=["chit-fund-tax-guide/"],
+  alt=["chit fund interest rate", "chit fund return", "chit fund irr", "chit fund returns calculator", "is chit fund better than fd"],
+  kw="chit fund kuri return interest irr", s=["itd"])
+Q("chit-fund-safe", "invest", "Is my chit fund safe?",
+  "A chit is a savings and credit arrangement, not an investment with a return, and its safety depends on the foreman. Check that the chit is "
+  "registered with your state’s Registrar of Chits, that the commission is within the legal cap, and that you get a receipt for every "
+  "instalment. Be wary of a promised fixed return, or of being pushed to bring in new members.",
+  pg=["chit-fund-safety-checklist/"], tl=["chit-fund-return-calculator"],
+  alt=["is chit fund safe", "chit fund fraud", "chit fund registered", "how to check a chit fund", "kuri safe", "chit fund cheating"],
+  kw="chit fund kuri safe registered foreman registrar fraud", s=["itd"])
 
 
 def _curly(x):

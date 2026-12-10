@@ -340,6 +340,10 @@ MYTHS = [
      "They are taxed as salary when you get the shares; tax on any later gain is separate.",
      "At an eligible startup the payment can wait up to five years, but the income still belongs to the year of exercise.",
      b("hold-esop-shares-for-long-term-rates"), t("esop-tax-calculator", "ESOP tax calculator")),
+    ("investing", "chit-fund-dividend-tax-free", "Chit fund dividends are always tax-free.",
+     "Not safely: tribunals have taken both views on whether a chit dividend is taxable, and the cautious way is to report any net gain.",
+     "The mutuality argument, that a group cannot profit from itself, is untested for a plain subscriber. Treat “always tax-free” and “always taxable” as overstatements.",
+     b("chit-fund-gain-reporting"), t("chit-fund-tax-guide", "Chit fund tax guide")),
     ("investing", "listed-24-months", "You need to hold listed shares for 24 months for long-term rates.",
      "Listed shares and equity funds turn long-term after 12 months; 24 months is for property, physical gold and unlisted shares.",
      "The 24-month rule applied to listed shares only before 2018.",
@@ -713,6 +717,79 @@ def _break_src(ui, link):
     return None
 
 
+# ======================================================================================================
+# TIPS: one evergreen tip a week. (id, title, text, break slug). The id never changes once published;
+# week N of the tax year (counted from Monday 30 March 2026) shows tip N mod len(TIPS). Each tip links to a break.
+# ======================================================================================================
+WEEK0 = "2026-03-30"
+TIPS = [
+    ("choose-regime", "Work out your tax both ways", "The new regime is the default, but you can choose the old one each year if you have no business income. Compare the two: the difference is your saving.", "choose-the-cheaper-regime"),
+    ("file-on-time", "File by 31 July to keep the old regime", "If you have no business income, you can pick the old regime only in a return filed by the due date. File late and you are taxed in the new regime.", "file-on-time-to-keep-old-regime"),
+    ("check-ais", "Check your AIS before you file", "The Annual Information Statement lists the salary, interest, dividends, share sales and TDS the department knows about. Checking it avoids notices and missed TDS credit.", "check-ais-and-form-26as"),
+    ("standard-deduction", "The standard deduction needs no bills", "₹75,000 off salary or pension in the new regime and ₹50,000 in the old. Nothing to prove or declare.", "standard-deduction"),
+    ("rebate-12-lakh", "No tax up to ₹12 lakh in the new regime", "A resident individual with taxable income up to ₹12 lakh pays no tax, which is ₹12.75 lakh of salary after the standard deduction.", "rebate-87a-new-regime"),
+    ("hra-rent", "Pay rent? Part of your HRA may be tax-free", "In the old regime, the least of your HRA, rent minus 10% of salary, and 50% (eight big cities) or 40% of salary is exempt. Keep rent receipts.", "hra-exemption"),
+    ("pay-parents-rent", "Rent to your parents can work, if it is real", "Pay a fair rent that really moves to them, and they report it as their income. Then you can claim HRA.", "pay-rent-to-your-parents"),
+    ("section-80c", "Count what already counts for 80C", "EPF, life cover premium, children’s tuition fees and home-loan principal already use part of the ₹1.5 lakh limit in the old regime. Add them up before you invest more.", "section-80c"),
+    ("nps-50000", "NPS has its own extra ₹50,000", "Up to ₹50,000 a year into your own NPS Tier I account comes off income in the old regime, on top of the ₹1.5 lakh 80C limit.", "nps-extra-50000"),
+    ("employer-nps", "Employer NPS works in the new regime too", "What your employer puts into your NPS comes off your income up to 14% of basic pay and DA in the new regime. Ask whether your pay can be structured that way.", "employer-nps-contribution"),
+    ("health-80d", "Health insurance premiums come off income", "Up to ₹25,000 a year for you, your spouse and children, or ₹50,000 if you or your spouse is 60 or more, in the old regime.", "health-insurance-80d"),
+    ("parents-80d", "Your parents’ insurance has its own 80D limit", "A second limit of ₹25,000, or ₹50,000 if either parent is 60 or older, on top of your own.", "parents-health-insurance-80d"),
+    ("education-loan", "Education loan interest has no cap", "All the interest on a loan for higher studies comes off income for up to eight years, in the old regime.", "education-loan-interest-80e"),
+    ("savings-80tta", "Savings account interest: ₹10,000 off", "In the old regime, up to ₹10,000 of savings account interest comes off income, unless you are a resident aged 60 or more. Fixed deposit interest does not count.", "savings-interest-80tta"),
+    ("gift-vouchers", "Employer gifts are tax-free below ₹15,000", "Gifts in kind and vouchers adding up to less than ₹15,000 in the tax year are tax-free. At ₹15,000 or more the whole amount is taxed.", "gifts-from-your-employer"),
+    ("ltcg-125", "The first ₹1.25 lakh of equity gains is tax-free", "Long-term gains on listed shares and equity mutual funds are tax-free up to ₹1.25 lakh a year; above it the rate is 12.5%.", "ltcg-exemption-on-shares"),
+    ("harvest-gains", "Use the ₹1.25 lakh exemption before 31 March", "Selling equity with up to ₹1.25 lakh of long-term gain and buying it back makes the gain tax-free and lifts your cost for next time.", "harvest-long-term-gains"),
+    ("harvest-losses", "Losses can offset this year’s gains", "Short-term losses offset any capital gains; long-term losses only long-term gains. Sell before 31 March if it suits your plan.", "tax-loss-harvesting"),
+    ("carry-losses", "Report a loss on time to carry it forward", "Losses on shares, property, business or F&O can be carried forward for eight years, but only if reported in a return filed on time.", "carry-forward-losses"),
+    ("tds-refund", "Extra TDS comes back with interest", "If more tax was deducted than you owe, the extra comes back when you file, with interest of 0.5% a month. You need a pre-validated bank account.", "claim-a-tds-refund"),
+    ("advance-tax-march", "Advance tax: all by 15 March, at the latest", "Missing it costs 1% interest, but tax paid by 31 March still counts as advance tax.", "advance-tax-by-15-march"),
+    ("revised-return", "Spotted a mistake? Revise the 2025-26 return", "A revised return for 2025-26 can be filed until 31 March 2027.", "revised-return-2025-26"),
+    ("updated-return", "Left income out? An updated return costs far less than a penalty", "You can declare it up to four years after the assessment year ends, paying 25% to 70% extra on the tax and interest.", "updated-return"),
+    ("donations", "Donations: keep the receipt and avoid cash", "In the old regime, donations to registered charities come off income, but a cash gift over ₹2,000 gets nothing.", "donations-80g"),
+    ("senior-advance", "Seniors without business income skip advance tax", "A resident aged 60 or more with no business income can pay tax on interest, rent or gains in one go before filing, with no interest for missed instalments.", "no-advance-tax-for-seniors"),
+    ("chit-fund", "Chit fund gains: keep a record and report the net gain", "Add up what you paid and what you received. The cautious way is to report any net gain as other income; whether the dividend is taxable is unsettled.", "chit-fund-gain-reporting"),
+]
+
+
+def _monday(d):
+    return d - _dt.timedelta(days=d.weekday())
+
+
+def _tip_for(monday):
+    w = (monday - _dt.date.fromisoformat(WEEK0)).days // 7
+    return TIPS[w % len(TIPS)]
+
+
+def _today_ist():
+    return (_dt.datetime.now(_dt.timezone.utc) + _dt.timedelta(hours=5, minutes=30)).date()
+
+
+def tips_feed(ui, today=None):
+    from xml.sax.saxutils import escape as X
+    mon = _monday(today or _today_ist())
+    base = f"{ui.SITE}/tips/"
+    out = ['<?xml version="1.0" encoding="utf-8"?>', '<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en-IN">',
+           "<title>TaxBachat: this week’s tax tip</title>",
+           "<subtitle>One plain tax tip a week for Indian taxpayers, tax year 2026-27. Information, not advice.</subtitle>",
+           f'<link rel="self" type="application/atom+xml" href="{base}feed.xml"/>', f'<link rel="alternate" type="text/html" href="{base}"/>',
+           f"<id>{base}</id>", f"<updated>{mon.isoformat()}T00:00:00+05:30</updated>", "<author><name>TaxBachat</name></author>"]
+    for k in range(8):
+        m = mon - _dt.timedelta(days=7 * k)
+        tid, title, text, slug = _tip_for(m)
+        if slug not in ui.BYSLUG:
+            raise AssertionError(f"tips: unknown break {slug}")
+        br = ui.BYSLUG[slug]
+        eid = f"{base}#tip-{tid}"
+        day = f"{m.isoformat()}T00:00:00+05:30"
+        out += ["<entry>", f"<title>{X(title)}</title>", f'<link rel="alternate" type="text/html" href="{X(eid)}"/>',
+                f'<link rel="related" type="text/html" href="{X(ui.SITE + br["url"][len(ui.BASE) - 1:] if br["url"].startswith(ui.BASE) else br["url"])}"/>',
+                f"<id>{X(base + 'week-' + m.isoformat())}</id>", f"<updated>{day}</updated>", f"<published>{day}</published>",
+                f'<summary type="text">{X(text + " Information, not advice.")}</summary>', "</entry>"]
+    out.append("</feed>")
+    return "\n".join(out) + "\n"
+
+
 # ---------------------------------------------------------------------------------------------- files
 def _esc(s):
     return s.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
@@ -756,7 +833,7 @@ def build_ics(ui):
 
 
 def files(ui):
-    return [("tips/taxbachat-diary-2026-27.ics", build_ics(ui))]
+    return [("tips/taxbachat-diary-2026-27.ics", build_ics(ui)), ("tips/feed.xml", tips_feed(ui))]
 
 
 # ---------------------------------------------------------------------------------------------- CSS
@@ -813,6 +890,10 @@ CSS_MYTHS = CSS_COMMON + """
 """
 
 CSS_TIPS = CSS_COMMON + """
+.learn-week{margin:18px 0 8px;padding:16px 18px;border-left:4px solid var(--acc)}
+.learn-week h2{margin:0 0 6px;font-size:15px;color:var(--accText);text-transform:uppercase;letter-spacing:.04em}
+.learn-week h3{margin:0 0 4px;font-size:20px}.learn-week p{margin:4px 0}
+.learn-tips{padding-left:20px}.learn-tips li{margin:8px 0}
 .learn-now-box{margin:18px 0;padding:16px 18px}
 .learn-now-box h2{margin:0 0 4px;font-size:21px}.learn-now-box p{margin:4px 0}
 .learn-opts{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:10px 0}
@@ -959,12 +1040,22 @@ def tips_page(ui):
                     f'{lk}<a href="{E(src[1])}" rel="noopener">Source: {E(src[0])}</a>{add}</div></div></li>')
         extra = ' <span class="learn-sec">Filing season</span>' if (y, m) >= (2027, 4) else ""
         mon_html.append(f'<section class="learn-mo" data-ym="{ym}" aria-labelledby="h-{ym}"><h2 id="h-{ym}">{MONTHS[m - 1]} {y}{extra}</h2><ol class="learn-l">{lis}</ol></section>')
+    tips_js, tips_li = [], []
+    for tid, title, text, slug in TIPS:
+        if slug not in ui.BYSLUG:
+            raise AssertionError(f"tips: unknown break {slug}")
+        br = ui.BYSLUG[slug]
+        tips_js.append(dict(id=tid, title=title, text=text, href=br["url"], name=br["name"]))
+        tips_li.append(f'<li id="tip-{tid}"><b>{E(title)}.</b> {E(text)} <a class="lnk" href="{E(br["url"])}">{E(br["name"])}</a></li>')
+    tips_html = "".join(tips_li)
     chips = "".join(
         f'<button type="button" class="learn-chip" data-who="{k}" aria-pressed="{"true" if k == "all" else "false"}">{E(n)}</button>'
         for k, n in WHO)
     body = f"""<article class="bp">{ui.crumb((None, "Tax diary"))}
 <h1>Tax diary, April 2026 to March 2027</h1>
 <p class="learn-lead">What to do each month of tax year 2026-27, and in the filing season after it: declaring your regime, advance tax, checking your AIS, Form 130, filing, investment proofs and the 31 March rush. Pick who you are to see what is yours.</p>
+<section class="plate learn-week" id="learn-week" aria-live="polite"><h2>This week’s tip</h2><div id="learn-week-body"></div></section>
+<p class="learn-src">One tip a week. <a class="lnk" href="{ui.BASE}tips/feed.xml" type="application/atom+xml">Subscribe (RSS/Atom)</a>: paste that link into a feed reader such as Feedly or NetNewsWire and each week’s tip arrives by itself. <a class="lnk" href="#all-tips">See every tip</a>.</p>
 <section class="plate learn-now-box" id="learn-now" aria-live="polite" hidden></section>
 <div role="group" aria-label="Show items for" class="learn-chips" id="learn-chips">{chips}</div>
 <div class="learn-opts"><label><input type="checkbox" id="learn-past"> Show months that have passed</label>
@@ -972,6 +1063,8 @@ def tips_page(ui):
 <p><a class="btn" href="{ui.BASE}tips/taxbachat-diary-2026-27.ics" download>Download the whole diary (.ics)</a> <button type="button" class="btn ghost" id="learn-addshown">Add the shown items to my calendar</button></p>
 <p class="learn-src">The file is dated for tax year 2026-27 and the filing season to August 2027, with reminders a week and a day before dates set by law. Open it with Apple Calendar, Google Calendar or Outlook. It is made when the site is built, so a date that moves is fixed with the next update.</p>
 {"".join(mon_html)}
+<h2 class="sp" id="all-tips">Every weekly tip</h2>
+<ul class="learn-tips">{tips_html}</ul>
 <h2 class="sp">How to read the labels</h2>
 {ui.bullets([
     f"<b>{E(KIND_NOTE['due'])}.</b> The date is in the Act, the Rules or a notice, and we read it.",
@@ -985,7 +1078,8 @@ def tips_page(ui):
 </article>"""
     return dict(rel="tips/", title="Tax diary 2026-27: what to do each month | TaxBachat",
                 desc="A month-by-month tax diary from April 2026 to March 2027 and the filing season after: regime declaration, advance tax, AIS, Form 130, filing, proofs and the 31 March rush, with a calendar file.",
-                body=body, scripts=("t/learn-tips.js",), css=CSS_TIPS, data=dict(items=items_js))
+                body=body, scripts=("t/learn-tips.js",), css=CSS_TIPS, data=dict(items=items_js, tips=tips_js, week0=WEEK0),
+                head=f'<link rel="alternate" type="application/atom+xml" title="TaxBachat weekly tax tip" href="{ui.BASE}tips/feed.xml">')
 
 
 def tools(ui):

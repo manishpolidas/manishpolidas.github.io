@@ -1,0 +1,26 @@
+{
+ "page": "tips/",
+ "fn": "",
+ "cases": [
+  {
+   "name": "tips: this week's tip is shown at the top, with a title, a link and an id that is in the tip list",
+   "eval": "(function(){var D=JSON.parse(document.getElementById('tb-data').textContent);var b=document.getElementById('learn-week-body');var id=b.getAttribute('data-tip');if(!id)return 'no tip shown';if(!D.tips.some(function(x){return x.id===id}))return 'unknown id '+id;if(!b.querySelector('h3')||!b.querySelector('a'))return 'no title or link';return true})()"
+  },
+  {
+   "name": "tips: 26 tips with unique ids, each linking to a page that exists",
+   "eval": "(function(){var D=JSON.parse(document.getElementById('tb-data').textContent);if(D.tips.length!==26)return 'count '+D.tips.length;var seen={},bad=[];D.tips.forEach(function(x){if(seen[x.id])bad.push('dup '+x.id);seen[x.id]=1;var r=new XMLHttpRequest();r.open('GET',x.href,false);r.send();if(r.status!==200)bad.push(x.href)});return bad.length?bad.join(', '):true})()"
+  },
+  {
+   "name": "tips: the page lists every tip and offers the feed, with a link tag and a visible Subscribe link",
+   "eval": "(function(){var l=document.querySelector('link[rel=alternate][type=\"application/atom+xml\"]');if(!l||l.getAttribute('href')!=='/taxbachat/tips/feed.xml')return 'no alternate link';var a=[].filter.call(document.querySelectorAll('a'),function(a){return a.textContent.indexOf('Subscribe (RSS/Atom)')===0})[0];if(!a)return 'no subscribe link';return document.querySelectorAll('.learn-tips li').length===26?true:'tips listed '+document.querySelectorAll('.learn-tips li').length})()"
+  },
+  {
+   "name": "tips: week numbers count from Monday 30 March 2026. 10 Dec 2026 is 255 days later: 255/7 = week 36, 36 mod 26 = 10, the 11th tip (health-80d)",
+   "eval": "(function(){var D=JSON.parse(document.getElementById('tb-data').textContent);var days=(Date.UTC(2026,11,10)-Date.UTC(2026,2,30))/86400000;var w=Math.floor(days/7);return days===255&&w===36&&D.tips[w%D.tips.length].id==='health-80d'?true:days+' '+w+' '+D.tips[w%D.tips.length].id})()"
+  },
+  {
+   "name": "tips: feed.xml is well-formed Atom with 8 entries, each dated a Monday, with distinct ids and a link back to the tip",
+   "eval": "(function(){var x=new XMLHttpRequest();x.open('GET','/taxbachat/tips/feed.xml',false);x.send();if(x.status!==200)return 'status '+x.status;var d=new DOMParser().parseFromString(x.responseText,'application/xml');if(d.getElementsByTagName('parsererror').length)return 'not well-formed';if(d.documentElement.localName!=='feed')return 'root '+d.documentElement.localName;var es=[].slice.call(d.getElementsByTagName('entry'));if(es.length!==8)return 'entries '+es.length;var ids={},bad=[];es.forEach(function(e){var u=e.getElementsByTagName('updated')[0].textContent,day=new Date(u.slice(0,10)+'T12:00:00Z').getUTCDay(),id=e.getElementsByTagName('id')[0].textContent;if(day!==1)bad.push('not Monday '+u);if(ids[id])bad.push('dup id');ids[id]=1;if(!e.getElementsByTagName('title')[0].textContent||e.getElementsByTagName('link')[0].getAttribute('href').indexOf('/tips/#tip-')<0)bad.push('entry')});return bad.length?bad.join('; '):true})()"
+  }
+ ]
+}

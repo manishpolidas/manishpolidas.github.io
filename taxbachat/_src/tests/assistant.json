@@ -245,6 +245,10 @@
   {
    "name": "Taxes computed with TB.tax match the engine: the new-regime figure for ₹18 lakh equals TB.tax.compute directly",
    "eval": "(function(){var r=TB.ask.answer('how much tax on 18 lakh salary');var e=TB.tax.compute({regime:'new',salary:1800000}).total;return r.tax.new.total===e?true:r.tax.new.total+' vs '+e})()"
+  },
+  {
+   "name": "Chit fund: tax, return and safety questions go to their chit answers, with the chit pages",
+   "eval": "(function(){var bad=[];[['is chit fund income taxable','chit-fund-tax'],['chit fund dividend tax free','chit-fund-tax'],['what interest rate does a chit fund give','chit-fund-return'],['is my chit fund safe','chit-fund-safe']].forEach(function(p){var r=TB.ask.answer(p[0]);if(!r.qa||r.qa.id!==p[1])bad.push(p[0]+' -> '+(r.qa&&r.qa.id))});var r=TB.ask.answer('is chit fund income taxable');if(JSON.stringify(r.breaks).indexOf('chit-fund-gain-reporting')<0)bad.push('no chit break');if(JSON.stringify(r.tools).indexOf('chit-fund-return-calculator')<0)bad.push('no chit calculator');return bad.length?bad.join('; '):true})()"
   }
  ]
 }

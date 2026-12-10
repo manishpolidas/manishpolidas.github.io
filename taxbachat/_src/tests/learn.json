@@ -61,6 +61,10 @@
   {
    "name": "tips: every diary link resolves to a page that exists",
    "eval": "(function(){var get=function(u){var x=new XMLHttpRequest();x.open('GET',u,false);x.send();return x;}; var doc=function(u){return new DOMParser().parseFromString(get(u).responseText,'text/html');}; var m=doc('/taxbachat/tips/'); var tj=JSON.parse(get('/taxbachat/tools.json').responseText); var slugs=new Set(tj.tools.map(t=>t.slug)); var bad=[]; var seen={}; m.querySelectorAll('.learn-meta2 a').forEach(a=>{ var h=a.getAttribute('href'); if(h.indexOf('/taxbachat/')!==0||seen[h]) return; seen[h]=1; var s=h.replace('/taxbachat/','').replace(/\\/$/,''); if(get(h).status!==200 && slugs.has(s)) bad.push(h); }); return bad.length? bad.join(', ') : true})()"
+  },
+  {
+   "name": "myths: the chit fund dividend myth is there, with a cautious fact, and its break and the chit tax guide exist",
+   "eval": "(function(){var get=function(u){var x=new XMLHttpRequest();x.open('GET',u,false);x.send();return x;};var doc=new DOMParser().parseFromString(get('/taxbachat/myths/').responseText,'text/html');var li=doc.getElementById('chit-fund-dividend-tax-free');if(!li)return 'no myth';var t=li.textContent;if(t.indexOf('Not safely')<0)return 'fact is not cautious';if(t.indexOf('Source:')<0)return 'no source';var hs=[].map.call(li.querySelectorAll('a.lnk'),function(a){return a.getAttribute('href')});if(hs.indexOf('/taxbachat/chit-fund-gain-reporting/')<0||hs.indexOf('/taxbachat/chit-fund-tax-guide/')<0)return 'links '+hs;return get('/taxbachat/chit-fund-gain-reporting/').status===200&&get('/taxbachat/chit-fund-tax-guide/').status===200?true:'a link is broken'})()"
   }
  ]
 }

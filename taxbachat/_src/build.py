@@ -617,7 +617,7 @@ THEME_JS = ('<script>try{var t=localStorage.getItem("tb-theme");if(t==="dark"||t
             'document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>')
 
 
-def page(rel, title, desc, body, scripts=(), ld=None, lang="en-IN"):
+def page(rel, title, desc, body, scripts=(), ld=None, lang="en-IN", head=""):
     url = C.SITE + "/" + rel
     pre = "".join(f'<link rel="preload" href="{C.BASE}assets/fonts/{f}" as="font" type="font/woff2" crossorigin>'
                   for f in ("barlow-latin-400-normal.woff2", "barlow-latin-600-normal.woff2"))
@@ -632,7 +632,7 @@ def page(rel, title, desc, body, scripts=(), ld=None, lang="en-IN"):
         f'<meta property="og:url" content="{E(url)}"><meta property="og:locale" content="en_IN">'
         f'<meta name="twitter:card" content="summary"><meta name="theme-color" content="#E4E6E9">{THEME_JS}'
         f'<link rel="icon" href="{ASSETS["favicon.svg"]}" type="image/svg+xml">{pre}'
-        f'<link rel="stylesheet" href="{ASSETS["site.css"]}">{ldj}</head>'
+        f'<link rel="stylesheet" href="{ASSETS["site.css"]}">{head}{ldj}</head>'
         f'<body>{header()}{body}{footer()}{js}</body></html>\n'
     )
     write(rel + ("index.html" if rel == "" or rel.endswith("/") else ""), doc)
@@ -1871,7 +1871,7 @@ def build_tools():
         for e in E_]}, ensure_ascii=False, indent=1) + "\n")
 
 
-PAGE_FIELDS = {"rel", "title", "desc", "body", "scripts", "css", "data", "lang", "ld", "nav"}
+PAGE_FIELDS = {"rel", "title", "desc", "body", "scripts", "css", "data", "lang", "ld", "nav", "head"}
 EXTRA_EXT = (".ics", ".json", ".txt", ".md", ".csv", ".xml")
 
 
@@ -1919,7 +1919,7 @@ def build_extra():
         data = f'<script type="application/json" id="tb-data">{jdump(pg["data"])}</script>' if pg.get("data") is not None else ""
         body = f'<main class="w">{css}{curly(pg["body"])}</main>{data}'
         page(pg["rel"], pg["title"], pg["desc"], body, scripts=tuple(pg.get("scripts", ())), ld=pg.get("ld"),
-             lang=pg.get("lang", "en-IN"))
+             lang=pg.get("lang", "en-IN"), head=pg.get("head", ""))
 
 
 def build_sitemap():

@@ -67,8 +67,8 @@ def tools(ui):
         "<b>Cash donations above ₹2,000 get no 80G deduction.</b> Section 80G (now 133). <i>Status: From this site’s 80G page, checked 2026-12-08.</i>",
         "<b>Deductions in the return above Form 16.</b> A claim you make only in the return needs proof if asked. <i>Status: Our rule of thumb.</i>",
         "<b>Large refund: ₹50,000 and half your TDS (High: ₹1 lakh and 80%).</b> Big refunds get a closer look. <i>Status: Our rule of thumb.</i>",
-        "<b>Big transactions: ₹10 lakh each (₹30 lakh for property).</b> Levels at which banks, registrars and card companies report to the department. High if they add up to more than your reported income. <i>Status: Unverified: check the current reporting rules.</i>",
-        "<b>Business person using the old regime must file the option form on time.</b> Form 10-IEA under the old rules; the Act, 2025 form number is not confirmed here. <i>Status: See the regime pages.</i>",
+        "<b>Big transactions: ₹10 lakh each (₹45 lakh for property).</b> Levels at which banks, registrars and card companies report to the department. High if they add up to more than your reported income. <i>Status: Resolved 2026-12-10 against rule 237 of the Income-tax Rules, 2026 (Notification 22/2026): ₹10 lakh for cash deposits and withdrawals and for card bills paid other than in cash, and ₹45 lakh for buying, selling or gifting property (not ₹30 lakh, the level under the old rules).</i>",
+        "<b>Business person using the old regime must file the option form on time.</b> Form 10-IEA under the old rules. Under the Income-tax Rules, 2026 (rule 136) the option is made in the return itself, so no separate form is needed from tax year 2026-27. <i>Status: Resolved 2026-12-10 against rule 136 and section 202(4) of the Act; the regime pages still mention the form.</i>",
     ])
     return [dict(
         slug="tax-notice-risk-checker",

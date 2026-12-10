@@ -1,0 +1,112 @@
+"""Verification status: what on this site is still being checked, in plain language. See _src/TOOLS.md.
+The same list, with file and line references, is in _src/VERIFY.md. Keep the two in step: ITEMS is the source for the page."""
+
+CHECKED_WORDS = "10 December 2026"
+
+# Each item: id, topic, plain (what we show visitors, one or two sentences), links (slugs of pages it affects), status.
+# Only items with status "open" go on the page. Resolved items are kept here so the counts match VERIFY.md.
+ITEMS = [
+    # ---- open: tax figures that affect many people
+    dict(id="nps-above-60", topic="Retirement savings", status="open",
+         plain="Tax on NPS cash above 60% of the corpus. The Income-tax Act, 2025 exempts a lump sum only up to 60%, and the pension regulator now lets "
+               "private-sector savers take up to 80% as cash. We show the extra 20 points as taxed at your slab rate, which is our reading of the law, not a published ruling.",
+         links=["nps-calculator", "retirement-corpus-calculator"]),
+    dict(id="eps-pension", topic="Retirement savings", status="open",
+         plain="The EPS pension estimate (pensionable salary times years of service, divided by 70) and the ₹25,000 wage ceiling are still being checked against the provident fund organisation’s scheme text.",
+         links=["epf-calculator"]),
+    dict(id="small-savings", topic="Retirement savings", status="open",
+         plain="Small-savings rates (PPF 7.1%, Sukanya 8.2%, SCSS 8.2% and the rest) are for October to December 2026, read from a copy of the government memorandum. "
+               "The January to March 2027 rates have not been announced yet and are due by 31 December 2026.",
+         links=["ppf-calculator", "sukanya-samriddhi-calculator", "scss-calculator", "nsc-calculator", "kvp-calculator"]),
+    dict(id="rfrb", topic="Retirement savings", status="open",
+         plain="The 8.05% coupon on the RBI Floating Rate Savings Bonds for 1 July to 31 December 2026, and the 1 January reset, are still being checked against the RBI notice.",
+         links=["rbi-floating-rate-bonds-calculator"]),
+    dict(id="professional-tax", topic="State taxes", status="open",
+         plain="State professional tax amounts (Maharashtra, Karnataka, Gujarat, Telangana, Andhra Pradesh and others) come from published guides, not from each state’s Act. "
+               "Whether Goa charges it at all is unclear. Claim only what your payslips show.",
+         links=["payslip-checker"]),
+    dict(id="relocation", topic="Salary", status="open",
+         plain="How a lump-sum relocation or settling-in allowance, and a move for a new job rather than a transfer, are taxed. The page tells you to confirm these with a chartered accountant.",
+         links=["relocation-allowance-calculator"]),
+    # ---- open: GST
+    dict(id="gst-late-fee", topic="GST", status="open",
+         plain="GST late fees (₹50 a day, ₹20 a day for nil returns, and the caps by turnover) are still being checked against the current CBIC notifications.",
+         links=["gst-due-dates"]),
+    dict(id="gst-state-threshold", topic="GST", status="open",
+         plain="The lower GST registration limits in some states (₹10 lakh in several north-eastern and hill states) are listed as a guide. Check your own state’s limit.",
+         links=["gst-registration-checker"]),
+    dict(id="chit-gst", topic="Chit funds", status="open",
+         plain="The GST rate on a chit-fund foreman’s commission after the September 2025 rate changes. Secondary sources say 18%, but we could not confirm it from the current CBIC table.",
+         links=["chit-fund-tax-guide", "chit-fund-return-calculator"]),
+    dict(id="chit-act", topic="Chit funds", status="open",
+         plain="The date the Chit Funds (Amendment) Act, 2019 came into force in each state, and the 7% commission cap and the new limits (₹3 lakh and ₹18 lakh) under it.",
+         links=["chit-fund-tax-guide", "chit-fund-safety-checklist"]),
+    dict(id="chit-case", topic="Chit funds", status="open",
+         plain="The year of one tribunal decision quoted in the chit-fund tax guide is not confirmed.",
+         links=["chit-fund-tax-guide"]),
+    # ---- open: NRIs and treaties
+    dict(id="dtaa-rates", topic="NRIs and treaties", status="open",
+         plain="Treaty (DTAA) rates for dividends, interest, royalties and fees come from a published table, not from each treaty’s text. Where a rate was unclear the tool says “check the treaty”.",
+         links=["dtaa-benefit-checker"]),
+    dict(id="treaty-interest", topic="NRIs and treaties", status="open",
+         plain="The treaty ceilings on bank interest used in the NRE and NRO comparison (15% for the US, UK, Singapore, Canada and Australia; 12.5% for the UAE) come from secondary sources.",
+         links=["nre-nro-calculator"]),
+    dict(id="form-67", topic="NRIs and treaties", status="open",
+         plain="The date for filing Form 67 (foreign tax credit) for income of 2025-26: the end of the assessment year, 31 March 2027. The page says to check this before relying on it.",
+         links=["foreign-tax-credit-calculator"]),
+    # ---- open: filing and tax authorities' practice
+    dict(id="tds-sections", topic="TDS and TCS", status="open",
+         plain="Section and item numbers on the TDS rate finder follow the Act as summarised in secondary sources. Check the Act before quoting one in a reply to a notice.",
+         links=["tds-rate-finder"]),
+    dict(id="calendar-dates", topic="Dates", status="open",
+         plain="Some dates on the tax calendar are marked “usual”: they have stayed the same for years or were reported only by secondary sources. The portal publishes the 2026-27 dates later.",
+         links=["calendar"]),
+    dict(id="risk-rules", topic="Notice risk", status="open",
+         plain="The cut-offs in the notice-risk checker (a gap with your AIS above ₹1,000 and 1%, a TDS claim above Form 26AS, a refund above ₹50,000) are this site’s own rules of thumb, not tax-department rules.",
+         links=["tax-notice-risk-checker"]),
+    dict(id="languages", topic="Languages", status="open",
+         plain="The guides in Hindi, Tamil, Telugu, Bengali, Marathi, Gujarati, Kannada and Malayalam have not yet been read by native speakers. Where wording differs, the English page is the reference.",
+         links=["languages"]),
+    # ---- resolved (shown in VERIFY.md only)
+    dict(id="r-slabs", status="resolved"), dict(id="r-hp-loss", status="resolved"), dict(id="r-cash", status="resolved"),
+    dict(id="r-optout", status="resolved"), dict(id="r-car", status="resolved"), dict(id="r-hotel", status="resolved"),
+    dict(id="r-landlord", status="resolved"), dict(id="r-80g", status="resolved"), dict(id="r-esop", status="resolved"),
+    dict(id="r-54b", status="resolved"), dict(id="r-115bbh", status="resolved"), dict(id="r-vda-tds", status="resolved"),
+    dict(id="r-nps60", status="resolved"), dict(id="r-sft", status="resolved"), dict(id="r-rule280", status="resolved"),
+]
+
+
+def _open():
+    return [x for x in ITEMS if x["status"] == "open"]
+
+
+def pages(ui):
+    E = ui.E
+    items = _open()
+    lis = ""
+    for x in items:
+        links = ", ".join(ui.tool(s, s.replace("-", " ").capitalize()) for s in x["links"])
+        lis += (f'<li class="vs-i" id="{x["id"]}"><b class="vs-t">{E(x["topic"])}</b>'
+                f'<p>{E(x["plain"])}</p><p class="vs-l small">Affects: {links}</p></li>')
+    body = (
+        f'<article class="bp vs">{ui.crumb((None, "Verification status"))}'
+        f'<h1>These figures are still being checked</h1>'
+        f'<p class="lede">Every rate, limit and date on this site is checked against the Income-tax Act, 2025, the Rules, a notification or another official source before it goes in. '
+        f'The {len(items)} points below are the ones we have not yet been able to settle. Last updated {CHECKED_WORDS}.</p>'
+        f'<p class="small">Where a page leans on one of them, it says so. Until they are checked, treat these as a guide and confirm with the official source or a chartered accountant. '
+        f'Information, not advice.</p>'
+        f'<p class="vs-cnt" id="vs-count" role="status"><b>{len(items)}</b> open points</p>'
+        f'<ol class="vs-ol">{lis}</ol>'
+        f'<section class="sp"><h2>How we check</h2>'
+        f'{ui.bullets(["We read the Act, the Rules or the notification itself, not a summary of it.", "When we cannot find an official text, we say so on the page and leave the figure for you to confirm.", "When we settle a point, it comes off this list and the page is corrected if the figure was wrong."])}'
+        f'<p>Found something wrong? Tell us which page and which figure. See also {ui.tool("changes", "what changed in the law")}.</p></section>'
+        f'<p class="small"><button type="button" class="btn ghost" onclick="window.print()">Print this list</button></p></article>')
+    css = (".vs-ol{padding-left:20px}.vs-i{margin:0 0 16px;break-inside:avoid}.vs-t{font-size:13px;color:var(--accText);text-transform:uppercase;letter-spacing:.04em}"
+           ".vs-i p{margin:4px 0}.vs-cnt{margin:16px 0}@media print{.vs .btn{display:none}}")
+    return [dict(rel="verification-status/", title="Verification status: figures still being checked | TaxBachat",
+                 desc=f"The points on TaxBachat that are still being checked against official sources: {len(items)} open, with the pages they affect.",
+                 body=body, css=css)]
+
+
+def tools(ui):
+    return []

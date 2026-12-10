@@ -1,0 +1,26 @@
+{
+ "page": "verification-status/",
+ "fn": "verification-status",
+ "cases": [
+  {
+   "name": "page loads with the heading, 18 open items (count line agrees with the list), each with an id and an Affects link",
+   "eval": "(function(){var h=document.querySelector('article.vs h1'); if(!h) return 'no heading'; if(h.textContent.indexOf('still being checked')<0) return 'heading wrong'; var li=document.querySelectorAll('ol.vs-ol > li.vs-i'); if(li.length!==18) return 'need 18 items, got '+li.length; var c=document.getElementById('vs-count'); if(!c||c.textContent.indexOf('18')!==0) return 'count line: '+(c&&c.textContent); for(var i=0;i<li.length;i++){ if(!li[i].querySelector('.vs-l a')) return 'item '+i+' has no link'; if(!li[i].id) return 'item '+i+' has no id'; } return true;})()"
+  },
+  {
+   "name": "every Affects link points inside the site and every item has real text; the print button and information-not-advice note are present",
+   "eval": "(function(){var as=document.querySelectorAll('.vs-l a'); if(as.length<18) return 'too few links: '+as.length; for(var i=0;i<as.length;i++){ var h=as[i].getAttribute('href'); if(h.indexOf('/taxbachat/')!==0||h.slice(-1)!=='/') return 'bad href '+h; } var ps=document.querySelectorAll('.vs-i > p:first-of-type'); for(var j=0;j<ps.length;j++){ if(ps[j].textContent.length<40) return 'short text in item '+j; } if(!document.querySelector('article.vs button.btn')) return 'no print button'; if(document.body.textContent.indexOf('Information, not advice')<0) return 'no information-not-advice note'; return true;})()"
+  },
+  {
+   "name": "each linked page loads (status 200) and the page links to changes",
+   "eval": "(function(){var seen={},bad=[];var as=document.querySelectorAll('.vs a'); for(var i=0;i<as.length;i++){var h=as[i].getAttribute('href'); if(h.indexOf('/taxbachat/')!==0||seen[h]) continue; seen[h]=1; var x=new XMLHttpRequest(); x.open('GET',h,false); x.send(); if(x.status!==200) bad.push(h);} if(bad.length) return 'broken: '+bad.join(' '); if(!seen['/taxbachat/changes/']) return 'no link to changes'; return true;})()"
+  },
+  {
+   "name": "topic counts by hand: 2 GST, 3 chit funds, 3 NRIs and treaties, 1 languages",
+   "eval": "(function(){var t={};document.querySelectorAll('.vs-t').forEach(function(e){t[e.textContent]=(t[e.textContent]||0)+1;}); if(t['GST']!==2) return 'GST items: '+t['GST']; if(t['Chit funds']!==3) return 'chit items: '+t['Chit funds']; if(t['NRIs and treaties']!==3) return 'NRI items: '+t['NRIs and treaties']; if(t['Languages']!==1) return 'language items: '+t['Languages']; return true;})()"
+  },
+  {
+   "name": "the title starts with Verification status and the page does not scroll sideways",
+   "eval": "(function(){if(document.title.indexOf('Verification status')!==0) return 'title: '+document.title; if(document.documentElement.scrollWidth>document.documentElement.clientWidth+1) return 'overflow'; return true;})()"
+  }
+ ]
+}

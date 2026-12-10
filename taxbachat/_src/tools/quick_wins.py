@@ -107,13 +107,12 @@ def tools(ui):
                 "(₹50,000 at 60 or older), the same for your parents, and ₹50,000 for NPS under 80CCD(1B).",
                 "<b>Tax you lose</b> is old-regime tax now minus old-regime tax with that gap filled, so it already includes your slab and cess.",
                 "If filling every gap still leaves the old regime dearer than the new, the page says so. Then investing only for the tax costs you more than it saves."])),
-            ("Fastest ways to fill each gap", ui.table(
-                ["Gap", "Way to fill it", "Lock-in", "Watch out for"],
-                [["80C", "ELSS mutual fund", "3 years", "Market risk; units are bought on the day you invest"],
-                 ["80C", "PPF deposit by 31 March", "15 years", "Maximum ₹1.5 lakh a year; an account must already exist"],
-                 ["80C", "Tax-saver fixed deposit", "5 years", "Interest is taxed every year"],
-                 ["80D", "Health premium by bank, card or UPI", "None", "Cash does not count; renew only a policy you need"],
-                 ["80CCD(1B)", "NPS Tier I", "Until 60, with limited withdrawals", "Part of the money must buy an annuity"]])
+            ("Fastest ways to fill each gap", ui.bullets([
+                "<b>80C, ELSS fund.</b> 3-year lock-in, market risk; units are bought on the day you invest.",
+                "<b>80C, PPF deposit by 31 March.</b> 15-year lock-in, up to ₹1.5 lakh a year, in an account that already exists.",
+                "<b>80C, tax-saver fixed deposit.</b> 5-year lock-in; the interest is taxed every year.",
+                "<b>80D, health premium by bank, card or UPI.</b> No lock-in. Cash does not count; renew only a policy you need.",
+                "<b>80CCD(1B), NPS Tier I.</b> Locked until 60 with limited withdrawals; part of the money must buy an annuity."])
              + "<p>Never buy an insurance policy only for the tax. The premium is real money; the deduction returns a fraction of it.</p>"),
             ("After 31 March", "<p>Money paid or invested by 31 March counts for tax year 2026-27. If your employer’s deadline for proofs has gone, "
              "claim the deduction in your return (usually due 31 July 2027) with the receipts. Anything paid from 1 April 2027 counts for 2027-28.</p>"),

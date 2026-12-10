@@ -356,7 +356,8 @@ def payslip(ui):
         keywords=["payslip", "salary slip", "pf 12%", "wage ceiling 25000", "professional tax", "tds check", "net pay", "hr"],
         h1="Payslip checker",
         lede="Type the lines from one month’s payslip. You get a list of what looks right and what to raise with HR: "
-             "PF, professional tax, TDS, HRA and whether the net pay adds up.",
+             "PF, professional tax, TDS, HRA and whether the net pay adds up. "
+             f"Rather paste or scan it? The {ui.tool('salary-slip-decoder', 'salary slip decoder')} reads a payslip for you.",
         form=form,
         script="t/struct-payslip.js",
         scripts=["t/struct-common.js"],

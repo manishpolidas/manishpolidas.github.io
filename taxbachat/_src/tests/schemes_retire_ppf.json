@@ -222,6 +222,18 @@
    "expect": {
     "n.saved": 0
    }
+  },
+  {
+   "name": "Monthly deposits, account opened in January 2027 (3 months): the same 1,20,000 a year is spread over the 3 months, so 16 years of deposits = 19,20,000 (was only 30,000 in year 1)",
+   "in": {
+    "dep": 120000,
+    "when": "mon",
+    "omon": "1",
+    "keep": "0"
+   },
+   "expect": {
+    "n.deposits": 1920000
+   }
   }
  ]
 }

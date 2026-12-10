@@ -229,7 +229,8 @@ def _epf(ui):
         + ui.opt("EPS pension",
                  fld("epsy", "Years in EPS so far", "Your service in the pension scheme, across jobs", "0", dec=True))
         + ui.opt("Tax",
-                 seg("regime", "Your regime", [("new", "New"), ("old", "Old")], p="regime")
+                 ui.chk("noer", "My employer puts nothing into this fund", "Then the interest stays tax-free up to ₹5 lakh a year of your own contributions, not ₹2.5 lakh. Check with your payroll team")
+                 + seg("regime", "Your regime", [("new", "New"), ("old", "Old")], p="regime")
                  + fld("salary", "Gross salary a year", "To put a figure on the tax", p="salary")
                  + fld("enps", "Employer’s NPS and superannuation, a year", "They share the ₹7.5 lakh limit with "
                        "your employer’s PF"))

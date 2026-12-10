@@ -12,7 +12,7 @@
     var low = b, sum = 0, paid = 0;
     for (var m = 1; m <= 12; m++) {
       if (m >= m0 && when === "apr" && m === m0) { low += dep; paid += dep; }
-      if (m >= m0 && when === "mon") { low += dep / 12; paid += dep / 12; }
+      if (m >= m0 && when === "mon") { low += dep / (13 - m0); paid += dep / (13 - m0); } // the same yearly amount, spread over the months the account is open
       sum += low * r / 12;
     }
     if (when === "mar") paid = dep; // in after 5 March: no interest until the next year
@@ -95,7 +95,7 @@
 
       var firstHow = has ? "Your " + T.money(o.bal) + " balance earns 12 months" + (dep ? ", and this year’s deposit " + (o.when === "apr" ? "12 months too" : o.when === "mon" ? "a twelfth at a time from each 5th" : "nothing until next year") : "") :
         o.when === "apr" ? T.money(dep) + " paid in by the 5th of " + MONTHS[o.omon] + " earns " + (13 - o.omon) + (13 - o.omon === 1 ? " month" : " months") :
-        o.when === "mon" ? "A twelfth, " + T.money(dep / 12) + ", by each 5th from " + MONTHS[o.omon] + ": each earns the months left in the year" :
+        o.when === "mon" ? (o.omon > 1 ? "The year’s " + T.money(dep) + " in equal parts, " + T.money(dep / (13 - o.omon)) + ", by each 5th from " : "A twelfth, " + T.money(dep / 12) + ", by each 5th from ") + MONTHS[o.omon] + ": each earns the months left in the year" :
         "Paid after 5 March, it earns nothing in its first year";
       var work = [
         ["Each year’s deposit", v.dep > MAX ? "Capped at ₹1,50,000" : o.keep && o.ext === "none" ? "Until it matures; none in the extra years" : "", dep],

@@ -1,6 +1,7 @@
 /* SIP capital gains calculator: instalments as lots, units sold first-in first-out, each lot's own holding
    period, the short and long-term split, and the tax. */
 (function () {
+  var U = function (n) { return (+n.toFixed(3)).toLocaleString("en-IN", { maximumFractionDigits: 3 }); };
   var T = TB.T, Q = TB.eq;
   var NAME = { eq: "equity-oriented fund", debt: "debt fund", etf: "listed ETF", other: "other fund" };
 
@@ -55,7 +56,7 @@
       var avail = lots.filter(function (l) { return !Q.before(v.rd, l.dt); }), later = lots.length - avail.length;
       if (!avail.length) return stop("Every instalment is dated after the redemption. Check the dates.");
       var held = Q.sum(avail.map(function (l) { return l.units; }));
-      if (R > held + 1e-6) return stop("You redeem " + +R.toFixed(3) + " units but the instalments dated on or before the redemption add up to " + +held.toFixed(3) + ". Add the missing instalments or lower the units.");
+      if (R > held + 1e-6) return stop("You redeem " + U(R) + " units but the instalments dated on or before the redemption add up to " + U(held) + ". Add the missing instalments or lower the units.");
 
       var year = Q.yearOf(v.rd), beyond = Q.taxYear(v.rd) !== year;
       var left = R, used = [], g = { st111a: 0, stSlab: 0, lt112a: 0, lt112: 0 }, stGain = 0, ltGain = 0, stUnits = 0, ltUnits = 0;
@@ -75,12 +76,12 @@
       var free = Math.min(d.n1.b.lt112a, Q.EXEMPT), cf = d.n1.cfST + d.n1.cfLT;
 
       var hl = Q.headline(d, gain, "redemptions"), sub = hl.sub;
-      sub.unshift("Your " + +R.toFixed(3) + " units come from " + used.length + (used.length === 1 ? " instalment" : " instalments") + ": " + +ltUnits.toFixed(3) + " long-term and " + +stUnits.toFixed(3) + " short-term.");
+      sub.unshift("Your " + U(R) + " units come from " + used.length + (used.length === 1 ? " instalment" : " instalments") + ": " + U(ltUnits) + " long-term and " + U(stUnits) + " short-term.");
       if (beyond) sub.push("This redemption falls after tax year " + year + "; the figures use the " + year + " slabs.");
 
       var table = { head: ["Instalment", "Units sold", "Held", "Taxed as", "Cost", "Value", "Gain or loss"],
-        rows: used.map(function (x) { return [Q.words(x.l.dt), +x.u.toFixed(3) + "", x.held, x.f.label, x.cost, x.S - x.X, x.gain]; }),
-        foot: ["Total", +R.toFixed(3) + "", "", "", Q.sum(used.map(function (x) { return x.cost; })), Q.sum(used.map(function (x) { return x.S - x.X; })), gain] };
+        rows: used.map(function (x) { return [Q.words(x.l.dt), U(x.u), x.held, x.f.label, x.cost, x.S - x.X, x.gain]; }),
+        foot: ["Total", U(R), "", "", Q.sum(used.map(function (x) { return x.cost; })), Q.sum(used.map(function (x) { return x.S - x.X; })), gain] };
 
       // what is left, and when the oldest remaining units turn long-term
       var remain = [], units = 0, cost = 0;
@@ -102,11 +103,11 @@
 
       var rows = Q.typeRows(d, { st111a: "Short-term gains, equity fund (20%)", stSlab: "Slab rate", lt112a: "Long-term gains, equity fund", lt112: "Long-term gains (12.5%)" });
       rows.unshift(["Short-term gain or loss", stGain], ["Long-term gain or loss", ltGain]);
-      rows.splice(rows.length - 3, 0, ["Left in your folio", +units.toFixed(3) + " units"], ["What those units cost you", cost]);
+      rows.splice(rows.length - 3, 0, ["Left in your folio", U(units) + " units"], ["What those units cost you", cost]);
 
-      var work = [["Units sold", "First in, first out: oldest instalments go first (section 67(7) of the Income-tax Act, 2025). " + +R.toFixed(3) + " units at " + T.money(rn) + " = " + T.money(R * rn), R * rn]];
+      var work = [["Units sold", "First in, first out: oldest instalments go first (section 67(7) of the Income-tax Act, 2025). " + U(R) + " units at " + T.money(rn) + " = " + T.money(R * rn), R * rn]];
       used.forEach(function (x) {
-        work.push(["Instalment of " + Q.words(x.l.dt), +x.u.toFixed(3) + " of " + +x.l.units.toFixed(3) + " units: value " + T.money(x.S) + (x.X ? ", less " + T.money(x.X) + " exit load" : "") +
+        work.push(["Instalment of " + Q.words(x.l.dt), U(x.u) + " of " + U(x.l.units) + " units: value " + T.money(x.S) + (x.X ? ", less " + T.money(x.X) + " exit load" : "") +
           ", cost " + T.money(x.cost) + (x.gf ? " (raised for 31 January 2018)" : "") + ". Held " + x.held + ": " + x.f.label.toLowerCase() + ".", x.gain]);
       });
       work = work.concat(Q.workTail(d));

@@ -117,7 +117,7 @@ B = [
         short="Employer NPS",
         line="What your employer puts into your NPS comes off your income up to 14% of basic pay and DA in the new regime and 10% in the old (14% for government staff), on top of the ₹1.5 lakh 80C limit. The ₹7.5 lakh yearly ceiling on employer money is shared with employer PF and superannuation, not extra.",
         topic="salary", kind="Deduction", by="E", regime="both",
-        upto=234000, basis="on ₹7,50,000, the ceiling shared by employer PF, NPS and superannuation together (employer NPS is also capped at 14% or 10% of basic pay and DA)", rate=0.312,
+        upto=52416, basis="on an example basic pay and DA of ₹12 lakh: 14% is ₹1,68,000 deducted, at 31.2% for the 30% slab. Your own limit is 14% (new regime) or 10% (old) of your basic pay and DA, so check your figures. The ₹7.5 lakh ceiling is shared with employer PF and superannuation", rate=0.312,
         dl="mar31", who=["salaried", "govt", "highearner"],
         old="80CCD(2)", new="124", src="pfrda",
         steps=[
@@ -425,7 +425,7 @@ B = [
         old="10(10)", new="19", src="itd",
         steps=[
             ("Check you qualify", "Usually after five years of continuous service. Under the labour codes, in force from 21 November 2025, fixed-term staff qualify after one year. Death or disablement qualifies at any time."),
-            ("Know the formula", "For most employees, 15 days' last-drawn salary for each completed year. The exempt part is the least of that, ₹20 lakh, and what you receive."),
+            ("Know the formula", "For most employees, 15 days' last-drawn salary for each completed year of service; a part year over six months counts as a full year. The exempt part is the least of that, ₹20 lakh, and what you receive."),
             ("Check Form 130 when you leave", "Your employer shows the exempt part; only the rest is taxed as salary."),
         ],
         need=["Your final settlement statement showing the gratuity"],

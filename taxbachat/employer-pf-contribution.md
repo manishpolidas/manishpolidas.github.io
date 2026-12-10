@@ -2,7 +2,7 @@
 
 The employer’s share is pay that isn’t taxed when it goes in, earns tax-free interest, and comes out tax-free after five years of service. The main limit is a ₹7.5 lakh yearly ceiling on all the retirement money your employer puts in for you.
 
-- Worth: Up to ₹2,34,000 a year on ₹7,50,000, the ceiling shared by employer EPF, NPS and superannuation together (employer NPS is also capped at 14% or 10% of basic pay and DA). The sum: ₹7,50,000 × 31.2%, the 30% slab plus 4% cess = ₹2,34,000. In the 20% slab it would be ₹1,56,000, and in the 5% slab ₹39,000, or nothing if the rebate already clears your tax.
+- Worth: Up to ₹44,928 a year on an example basic pay and DA of ₹12 lakh: the employer’s 12% is ₹1,44,000 kept out of tax, at 31.2% for the 30% slab. Check your own basic pay and DA. The ₹7.5 lakh ceiling is shared by employer EPF, NPS and superannuation together. The sum: ₹1,44,000 × 31.2%, the 30% slab plus 4% cess = ₹44,928. In the 20% slab it would be ₹29,952, and in the 5% slab ₹7,488, or nothing if the rebate already clears your tax.
 - Deadline: None of its own. You claim it in your return for 2026-27, due 31 July 2027 for most salaried people.
 - Regime: Works in both regimes.
 - Kind: Tax-free income. Done by: Your employer.

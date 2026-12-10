@@ -4,7 +4,7 @@
    in, and the year's interest is added at the end of the year. */
 (function () {
   var T = TB.T, D = T.data() || {};
-  var CEIL = D.ceil || 25000, OLD = D.old_ceil || 15000, EPS = D.eps || 0.0833, THR = D.thr || 250000, CAP = D.cap || 750000;
+  var CEIL = D.ceil || 25000, OLD = D.old_ceil || 15000, EPS = D.eps || 0.0833, THR0 = D.thr || 250000, THR2 = D.thr2 || 500000, CAP = D.cap || 750000;
   var EPS_AGE = D.eps_age || 58, MINP = D.min_pension || 1000;
   var yrs = function (n) { return n === 1 ? "1 year" : (Math.round(n * 10) / 10) + " years"; };
   var ageTxt = function (a) { return String(Math.round(a * 10) / 10); };
@@ -22,6 +22,7 @@
       if (g < -0.2 || g > 0.5) return { empty: true, emptySub: "Enter a yearly pay rise between 0% and 50%." };
       if (vp < 0 || vp > 1) return { empty: true, emptySub: "VPF can be up to 100% of your basic pay and DA." };
 
+      var THR = v.noer ? THR2 : THR0;
       var n = Math.max(1, Math.round(ret - v.age)), W0 = v.basic / 12, cap = v.base === "cap", member = v.eps !== "no";
       var b = Math.max(0, v.bal || 0), tb = 0, ownT = 0, erT = 0, epsT = 0, intT = 0, tintT = 0, firstTax = 0;
       var rows = [], epsYears = 0, epsWages = [], y1 = null;
@@ -67,7 +68,7 @@
 
       var hint = "";
       if (capEx) hint = "<b>Over the ₹7.5 lakh limit.</b> Your employer’s PF, EPS, NPS and superannuation come to " + T.money(empYear) + " this year, so " + T.money(capEx) + " is taxed as a perk, and so are the returns on it.";
-      else if (anyTax) hint = "<b>Some interest is taxed.</b> Your own contributions pass ₹2,50,000 a year" + (firstTax > 1 ? " from year " + firstTax : "") + ". The interest on the part above, " + T.money(tintT) + " over the years, is taxed at your slab rate each year" + (taxOnInt ? ", about " + T.money(taxOnInt) + " at your current rate" : "") + ".";
+      else if (anyTax) hint = "<b>Some interest is taxed.</b> Your own contributions pass " + T.money(THR) + " a year" + (firstTax > 1 ? " from year " + firstTax : "") + ". The interest on the part above, " + T.money(tintT) + " over the years, is taxed at your slab rate each year" + (taxOnInt ? ", about " + T.money(taxOnInt) + " at your current rate" : "") + ".";
       else if (!member) hint = "<b>Not in EPS.</b> Your employer’s whole 12% goes to your EPF, so the lump sum is bigger, but there is no EPS pension.";
       else if (range) hint = "<b>Your pension depends on a rule not yet clear.</b> " + T.money(pension) + " a month if all your service counts at the ₹" + CEIL.toLocaleString("en-IN") + " ceiling, " + T.money(low) + " if your years before " + (D.ceil_from || "17 September 2026") + " count at ₹15,000.";
       else hint = "<b>Changing jobs?</b> Transfer your PF to the new employer instead of withdrawing it. That keeps the five-year count going for tax and keeps it compounding.";

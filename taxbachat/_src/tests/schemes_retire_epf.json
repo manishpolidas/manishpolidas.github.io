@@ -224,6 +224,31 @@
     "n.own": 151200
    },
    "tol": 2
+  },
+  {
+   "name": "Own EPF 12% of 40L = 40,000 a month: months 8 to 12 pass 2.5L by 30,000+70,000+110,000+150,000+190,000 = 5,50,000; interest 8.25% / 12 x 5,50,000 = 3,781",
+   "in": {
+    "basic": 4000000,
+    "age": 30,
+    "ret": 31,
+    "grow": 0
+   },
+   "expect": {
+    "n.tint1": 3781
+   }
+  },
+  {
+   "name": "Employer puts nothing in: the limit is 5L, and 4.8L is under it, so no interest is taxed",
+   "in": {
+    "basic": 4000000,
+    "age": 30,
+    "ret": 31,
+    "grow": 0,
+    "noer": true
+   },
+   "expect": {
+    "n.tint1": 0
+   }
   }
  ]
 }

@@ -336,7 +336,7 @@
     },
     {
      "title": "Know the formula",
-     "detail": "For most employees, 15 days’ last-drawn salary for each completed year. The exempt part is the least of that, ₹20 lakh, and what you receive."
+     "detail": "For most employees, 15 days’ last-drawn salary for each completed year of service; a part year over six months counts as a full year. The exempt part is the least of that, ₹20 lakh, and what you receive."
     },
     {
      "title": "Check Form 130 when you leave",
@@ -352,145 +352,6 @@
    ],
    "url": "https://manishpolidas.github.io/taxbachat/gratuity/",
    "markdown": "https://manishpolidas.github.io/taxbachat/gratuity.md"
-  },
-  {
-   "slug": "employer-nps-contribution",
-   "name": "Your employer’s NPS contribution",
-   "summary": "What your employer puts into your NPS comes off your income up to 14% of basic pay and DA in the new regime and 10% in the old (14% for government staff), on top of the ₹1.5 lakh 80C limit. The ₹7.5 lakh yearly ceiling on employer money is shared with employer PF and superannuation, not extra.",
-   "intro": "What your employer puts into your NPS comes off your income up to 14% of basic pay and DA in the new regime and 10% in the old (14% for government staff), on top of the ₹1.5 lakh 80C limit. The ₹7.5 lakh yearly ceiling on employer money is shared with employer PF and superannuation, not extra.",
-   "topic": "Your salary",
-   "kind": "Deduction",
-   "done_by": "Your employer",
-   "regime": "both",
-   "up_to_inr": 234000,
-   "worked_on": "on ₹7,50,000, the ceiling shared by employer PF, NPS and superannuation together (employer NPS is also capped at 14% or 10% of basic pay and DA)",
-   "rate": 0.312,
-   "deadline": {
-    "label": "31 March 2027",
-    "date": "2027-03-31"
-   },
-   "for": [
-    "Salaried",
-    "Government job",
-    "High earner"
-   ],
-   "law": {
-    "income_tax_act_1961": "80CCD(2)",
-    "income_tax_act_2025": "124",
-    "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was section 80CCD(2). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 124."
-   },
-   "source": {
-    "name": "PFRDA (NPS)",
-    "url": "https://www.pfrda.org.in/"
-   },
-   "sources": [
-    {
-     "name": "Income-tax Act, 2025, section 124: contributions to the pension scheme",
-     "url": "https://www.incometaxindia.gov.in/w/section-124-98"
-    },
-    {
-     "name": "Income-tax Act, 2025, as amended by the Finance Act, 2026 (PDF)",
-     "url": "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"
-    }
-   ],
-   "checked": "2026-12-08",
-   "changed_for_2026_27": null,
-   "status": "open",
-   "steps": [
-    {
-     "title": "Ask HR about corporate NPS",
-     "detail": "Many employers let you move part of your CTC into an employer NPS contribution, swapping taxable pay for a deductible contribution."
-    },
-    {
-     "title": "Size it to 14% of basic pay and DA",
-     "detail": "That is the most that is deductible in the new regime. In the old regime it is 10% for private-sector employers."
-    },
-    {
-     "title": "Mind the ₹7.5 lakh ceiling",
-     "detail": "Employer money into EPF, NPS and superannuation together above ₹7.5 lakh a year is taxed as a perk, with the returns on the excess."
-    },
-    {
-     "title": "Check your Form 16",
-     "detail": "For 2025-26 the certificate is Form 16 (it is called Form 130 from tax year 2026-27). The contribution shows in your salary and again as a deduction, so the two cancel out."
-    }
-   ],
-   "need": [
-    "An NPS account (PRAN) under your employer",
-    "Your basic pay and DA"
-   ],
-   "watch_out": [
-    "The money is locked until 60, apart from limited partial withdrawals.",
-    "At 60, private-sector savers can now take up to 80% as a lump sum, but only 60% of the corpus is tax-free. The pension from the annuity you buy is taxed as it is paid."
-   ],
-   "url": "https://manishpolidas.github.io/taxbachat/employer-nps-contribution/",
-   "markdown": "https://manishpolidas.github.io/taxbachat/employer-nps-contribution.md"
-  },
-  {
-   "slug": "employer-pf-contribution",
-   "name": "Your employer’s EPF contribution",
-   "summary": "What your employer pays into your EPF, usually 12% of basic pay and DA, isn’t taxed as salary in either regime, as long as its EPF, NPS and superannuation payments for you stay within ₹7.5 lakh a year in total.",
-   "intro": "The employer’s share is pay that isn’t taxed when it goes in, earns tax-free interest, and comes out tax-free after five years of service. The main limit is a ₹7.5 lakh yearly ceiling on all the retirement money your employer puts in for you.",
-   "topic": "Retirement and NPS",
-   "kind": "Tax-free income",
-   "done_by": "Your employer",
-   "regime": "both",
-   "up_to_inr": 234000,
-   "worked_on": "on ₹7,50,000, the ceiling shared by employer EPF, NPS and superannuation together (employer NPS is also capped at 14% or 10% of basic pay and DA)",
-   "rate": 0.312,
-   "deadline": null,
-   "for": [
-    "Salaried",
-    "Government job",
-    "High earner"
-   ],
-   "law": {
-    "income_tax_act_1961": "17(2)(vii), 17(2)(viia)",
-    "income_tax_act_2025": "17(1)(h), 17(1)(i)",
-    "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was sections 17(2)(vii) and 17(2)(viia). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 17(1)(h) and 17(1)(i)."
-   },
-   "source": {
-    "name": "Income Tax Department",
-    "url": "https://incometaxindia.gov.in/"
-   },
-   "sources": [
-    {
-     "name": "Income-tax Act, 2025, section 17(1)(h) and (i) (Income Tax Department, PDF)",
-     "url": "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"
-    }
-   ],
-   "checked": "2026-12-08",
-   "changed_for_2026_27": null,
-   "status": "open",
-   "steps": [
-    {
-     "title": "Find the employer’s share",
-     "detail": "Your CTC letter or EPF passbook shows it. Many employers pay on a capped wage rather than your full basic pay."
-    },
-    {
-     "title": "Add up all employer retirement money",
-     "detail": "EPF, employer NPS and any superannuation fund count together toward the ₹7.5 lakh limit."
-    },
-    {
-     "title": "Know what happens above ₹7.5 lakh",
-     "detail": "The excess is taxed as a perk in your salary, and so is the return earned on that excess in later years."
-    },
-    {
-     "title": "Check your Form 16",
-     "detail": "For 2025-26 the certificate is Form 16 (it is called Form 130 from tax year 2026-27). Any taxable excess and its returns should appear as perquisites."
-    }
-   ],
-   "need": [
-    "Your UAN and EPF passbook",
-    "Your CTC letter or salary slips"
-   ],
-   "watch_out": [
-    "Large employer NPS contributions are what usually push people over ₹7.5 lakh.",
-    "Taking the money out before five years of service usually makes the employer’s share taxable."
-   ],
-   "url": "https://manishpolidas.github.io/taxbachat/employer-pf-contribution/",
-   "markdown": "https://manishpolidas.github.io/taxbachat/employer-pf-contribution.md"
   },
   {
    "slug": "voluntary-retirement-compensation",
@@ -1198,6 +1059,79 @@
    ],
    "url": "https://manishpolidas.github.io/taxbachat/transport-allowance-for-employees-with-a-disability/",
    "markdown": "https://manishpolidas.github.io/taxbachat/transport-allowance-for-employees-with-a-disability.md"
+  },
+  {
+   "slug": "employer-nps-contribution",
+   "name": "Your employer’s NPS contribution",
+   "summary": "What your employer puts into your NPS comes off your income up to 14% of basic pay and DA in the new regime and 10% in the old (14% for government staff), on top of the ₹1.5 lakh 80C limit. The ₹7.5 lakh yearly ceiling on employer money is shared with employer PF and superannuation, not extra.",
+   "intro": "What your employer puts into your NPS comes off your income up to 14% of basic pay and DA in the new regime and 10% in the old (14% for government staff), on top of the ₹1.5 lakh 80C limit. The ₹7.5 lakh yearly ceiling on employer money is shared with employer PF and superannuation, not extra.",
+   "topic": "Your salary",
+   "kind": "Deduction",
+   "done_by": "Your employer",
+   "regime": "both",
+   "up_to_inr": 52416,
+   "worked_on": "on an example basic pay and DA of ₹12 lakh: 14% is ₹1,68,000 deducted, at 31.2% for the 30% slab. Your own limit is 14% (new regime) or 10% (old) of your basic pay and DA, so check your figures. The ₹7.5 lakh ceiling is shared with employer PF and superannuation",
+   "rate": 0.312,
+   "deadline": {
+    "label": "31 March 2027",
+    "date": "2027-03-31"
+   },
+   "for": [
+    "Salaried",
+    "Government job",
+    "High earner"
+   ],
+   "law": {
+    "income_tax_act_1961": "80CCD(2)",
+    "income_tax_act_2025": "124",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 80CCD(2). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 124."
+   },
+   "source": {
+    "name": "PFRDA (NPS)",
+    "url": "https://www.pfrda.org.in/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025, section 124: contributions to the pension scheme",
+     "url": "https://www.incometaxindia.gov.in/w/section-124-98"
+    },
+    {
+     "name": "Income-tax Act, 2025, as amended by the Finance Act, 2026 (PDF)",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"
+    }
+   ],
+   "checked": "2026-12-08",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Ask HR about corporate NPS",
+     "detail": "Many employers let you move part of your CTC into an employer NPS contribution, swapping taxable pay for a deductible contribution."
+    },
+    {
+     "title": "Size it to 14% of basic pay and DA",
+     "detail": "That is the most that is deductible in the new regime. In the old regime it is 10% for private-sector employers."
+    },
+    {
+     "title": "Mind the ₹7.5 lakh ceiling",
+     "detail": "Employer money into EPF, NPS and superannuation together above ₹7.5 lakh a year is taxed as a perk, with the returns on the excess."
+    },
+    {
+     "title": "Check your Form 16",
+     "detail": "For 2025-26 the certificate is Form 16 (it is called Form 130 from tax year 2026-27). The contribution shows in your salary and again as a deduction, so the two cancel out."
+    }
+   ],
+   "need": [
+    "An NPS account (PRAN) under your employer",
+    "Your basic pay and DA"
+   ],
+   "watch_out": [
+    "The money is locked until 60, apart from limited partial withdrawals.",
+    "At 60, private-sector savers can now take up to 80% as a lump sum, but only 60% of the corpus is tax-free. The pension from the annuity you buy is taxed as it is paid."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/employer-nps-contribution/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/employer-nps-contribution.md"
   },
   {
    "slug": "section-80c",
@@ -2114,6 +2048,72 @@
    ],
    "url": "https://manishpolidas.github.io/taxbachat/electric-vehicle-loan-interest-80eeb/",
    "markdown": "https://manishpolidas.github.io/taxbachat/electric-vehicle-loan-interest-80eeb.md"
+  },
+  {
+   "slug": "employer-pf-contribution",
+   "name": "Your employer’s EPF contribution",
+   "summary": "What your employer pays into your EPF, usually 12% of basic pay and DA, isn’t taxed as salary in either regime, as long as its EPF, NPS and superannuation payments for you stay within ₹7.5 lakh a year in total.",
+   "intro": "The employer’s share is pay that isn’t taxed when it goes in, earns tax-free interest, and comes out tax-free after five years of service. The main limit is a ₹7.5 lakh yearly ceiling on all the retirement money your employer puts in for you.",
+   "topic": "Retirement and NPS",
+   "kind": "Tax-free income",
+   "done_by": "Your employer",
+   "regime": "both",
+   "up_to_inr": 44928,
+   "worked_on": "on an example basic pay and DA of ₹12 lakh: the employer’s 12% is ₹1,44,000 kept out of tax, at 31.2% for the 30% slab. Check your own basic pay and DA. The ₹7.5 lakh ceiling is shared by employer EPF, NPS and superannuation together",
+   "rate": 0.312,
+   "deadline": null,
+   "for": [
+    "Salaried",
+    "Government job",
+    "High earner"
+   ],
+   "law": {
+    "income_tax_act_1961": "17(2)(vii), 17(2)(viia)",
+    "income_tax_act_2025": "17(1)(h), 17(1)(i)",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was sections 17(2)(vii) and 17(2)(viia). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 17(1)(h) and 17(1)(i)."
+   },
+   "source": {
+    "name": "Income Tax Department",
+    "url": "https://incometaxindia.gov.in/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025, section 17(1)(h) and (i) (Income Tax Department, PDF)",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"
+    }
+   ],
+   "checked": "2026-12-08",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Find the employer’s share",
+     "detail": "Your CTC letter or EPF passbook shows it. Many employers pay on a capped wage rather than your full basic pay."
+    },
+    {
+     "title": "Add up all employer retirement money",
+     "detail": "EPF, employer NPS and any superannuation fund count together toward the ₹7.5 lakh limit."
+    },
+    {
+     "title": "Know what happens above ₹7.5 lakh",
+     "detail": "The excess is taxed as a perk in your salary, and so is the return earned on that excess in later years."
+    },
+    {
+     "title": "Check your Form 16",
+     "detail": "For 2025-26 the certificate is Form 16 (it is called Form 130 from tax year 2026-27). Any taxable excess and its returns should appear as perquisites."
+    }
+   ],
+   "need": [
+    "Your UAN and EPF passbook",
+    "Your CTC letter or salary slips"
+   ],
+   "watch_out": [
+    "Large employer NPS contributions are what usually push people over ₹7.5 lakh.",
+    "Taking the money out before five years of service usually makes the employer’s share taxable."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/employer-pf-contribution/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/employer-pf-contribution.md"
   },
   {
    "slug": "disabled-dependant-80dd",

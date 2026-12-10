@@ -14,7 +14,7 @@ Gratuity when you leave or retire is tax-free up to ₹20 lakh over your career 
 ## How to do it
 
 1. **Check you qualify**: Usually after five years of continuous service. Under the labour codes, in force from 21 November 2025, fixed-term staff qualify after one year. Death or disablement qualifies at any time.
-2. **Know the formula**: For most employees, 15 days’ last-drawn salary for each completed year. The exempt part is the least of that, ₹20 lakh, and what you receive.
+2. **Know the formula**: For most employees, 15 days’ last-drawn salary for each completed year of service; a part year over six months counts as a full year. The exempt part is the least of that, ₹20 lakh, and what you receive.
 3. **Check Form 130 when you leave**: Your employer shows the exempt part; only the rest is taxed as salary.
 
 ## What you need

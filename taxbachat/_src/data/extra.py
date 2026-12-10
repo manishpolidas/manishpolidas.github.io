@@ -242,7 +242,7 @@ B = [
         line="What your employer pays into your EPF, usually 12% of basic pay and DA, isn't taxed as salary in either regime, as long as its EPF, NPS and superannuation payments for you stay within ₹7.5 lakh a year in total.",
         lede="The employer's share is pay that isn't taxed when it goes in, earns tax-free interest, and comes out tax-free after five years of service. The main limit is a ₹7.5 lakh yearly ceiling on all the retirement money your employer puts in for you.",
         topic="retire", kind="Exemption", by="E", regime="both",
-        upto=234000, basis="on ₹7,50,000, the ceiling shared by employer EPF, NPS and superannuation together (employer NPS is also capped at 14% or 10% of basic pay and DA)", rate=0.312,
+        upto=44928, basis="on an example basic pay and DA of ₹12 lakh: the employer's 12% is ₹1,44,000 kept out of tax, at 31.2% for the 30% slab. Check your own basic pay and DA. The ₹7.5 lakh ceiling is shared by employer EPF, NPS and superannuation together", rate=0.312,
         dl="", who=["salaried", "govt", "highearner"],
         old="17(2)(vii), 17(2)(viia)", new="17(1)(h), 17(1)(i)", src="itd",
         steps=[

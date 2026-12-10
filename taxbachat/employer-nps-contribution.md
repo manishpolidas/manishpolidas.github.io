@@ -2,7 +2,7 @@
 
 What your employer puts into your NPS comes off your income up to 14% of basic pay and DA in the new regime and 10% in the old (14% for government staff), on top of the ₹1.5 lakh 80C limit. The ₹7.5 lakh yearly ceiling on employer money is shared with employer PF and superannuation, not extra.
 
-- Worth: Up to ₹2,34,000 a year on ₹7,50,000, the ceiling shared by employer PF, NPS and superannuation together (employer NPS is also capped at 14% or 10% of basic pay and DA). The sum: ₹7,50,000 × 31.2%, the 30% slab plus 4% cess = ₹2,34,000. In the 20% slab it would be ₹1,56,000, and in the 5% slab ₹39,000, or nothing if the rebate already clears your tax.
+- Worth: Up to ₹52,416 a year on an example basic pay and DA of ₹12 lakh: 14% is ₹1,68,000 deducted, at 31.2% for the 30% slab. Your own limit is 14% (new regime) or 10% (old) of your basic pay and DA, so check your figures. The ₹7.5 lakh ceiling is shared with employer PF and superannuation. The sum: ₹1,68,000 × 31.2%, the 30% slab plus 4% cess = ₹52,416. In the 20% slab it would be ₹34,944, and in the 5% slab ₹8,736, or nothing if the rebate already clears your tax.
 - Deadline: 31 March 2027, the last day of tax year 2026-27. What you pay or invest after it counts for next year.
 - Regime: Works in both regimes.
 - Kind: Deduction. Done by: Your employer.

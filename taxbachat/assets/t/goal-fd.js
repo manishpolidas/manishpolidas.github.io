@@ -65,7 +65,7 @@
     ];
     var rest = ["fd", "debt", "arb"].filter(function (k) { return k !== w; });
     var lead = x[w].value - Math.max(x[rest[0]].value, x[rest[1]].value);
-    var verdict = lead > 0.5 ? "After tax, the <em>" + NAME[w].toLowerCase() + "</em> leaves you " + big(x[w].value) : "After tax, all three leave you about <em>" + big(x[w].value) + "</em>";
+    var verdict = lead > 0.5 ? "After tax, the <em>" + (w === "fd" ? "FD" : NAME[w].toLowerCase()) + "</em> leaves you " + big(x[w].value) : "After tax, all three leave you about <em>" + big(x[w].value) + "</em>";
     var sub = (lead > 0.5 ? "That is " + money(lead) + " more than the next best, over " + years + ", " : "Over " + years + ", ") + "at your slab rate" +
       (given ? "" : ". Enter your taxable income to see the effect of your slab") + ". Returns are assumptions, not promises.";
 

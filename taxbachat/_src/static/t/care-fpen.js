@@ -41,9 +41,11 @@
       var ownBest = Math.min(ownOld.total, ownNew.total);
 
       var verdict;
-      if (exempt) verdict = "This pension is exempt: <em>₹0</em> tax on it";
+      var commOnly = !fp && comm;
+      if (commOnly) verdict = "Taxable part of the commuted pension: <em>" + M(R(commTax)) + "</em>";
+      else if (exempt) verdict = "This pension is exempt: <em>₹0</em> tax on it";
       else verdict = "Taxable family pension: <em>" + M(taxableNew) + "</em> in the new regime, " + M(taxableOld) + " in the old";
-      var sub = exempt ? "A gallantry award pension, or a disability pension of an armed forces member invalided out because of service, is fully exempt. Show it as exempt in your return." :
+      var sub = commOnly ? "No regular family pension was entered, so the family pension deduction does not come into it. " + (commTax ? M(R(commTax)) + " of the lump sum is added to your income; the rest, " + M(R(commEx)) + ", is exempt." : "The whole lump sum, " + M(R(commEx)) + ", is exempt.") : exempt ? "A gallantry award pension, or a disability pension of an armed forces member invalided out because of service, is fully exempt. Show it as exempt in your return." :
         "You deduct " + M(dNew) + " in the new regime (a third of " + M(fp) + " is " + M(R(thirdA)) + ", capped at ₹25,000) and " + M(dOld) + " in the old (capped at ₹15,000).";
       var hints = [];
       if (!exempt && fp) hints.push("<b>Not salary.</b> A family pension goes under income from other sources, so the ₹50,000 and ₹75,000 standard deduction does not apply to it. The deduction is a third or the cap, whichever is less.");
@@ -77,7 +79,7 @@
           { label: "Old regime tax", value: withOld.total, win: best === "old", rows: [["Taxable pension", taxableOld], ["Added by the pension", costOld]] }
         ],
         rows: [["Family pension", fp], ["Deduction, new regime", -dNew], ["Deduction, old regime", -dOld], ["As your own pension, cheaper regime", ownBest]],
-        hint: hints.join("<br>"), work: work,
+        hint: hints.join(" "), work: work,
         notes: ["Family pension is what the family gets after an employee’s death, paid regularly. Arrears paid in one go can use the section 89 relief (now section 157).",
           "Whether a commuted family pension is exempt is a question for your pension office or a chartered accountant; the exemptions here are for an employee’s own commuted pension."],
         n: { dNew: dNew, dOld: dOld, taxableNew: taxableNew, taxableOld: taxableOld, taxNew: withNew.total, taxOld: withOld.total, costNew: costNew, costOld: costOld,

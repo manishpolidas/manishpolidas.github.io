@@ -255,6 +255,75 @@
    "expect": {
     "empty": true
    }
+  },
+  {
+   "name": "Amount only (no days at credit): limits are cash 5,00,000, 25L, 10 months 8,00,000; least is 5,00,000, all tax-free",
+   "in": {
+    "when": "leave",
+    "sector": "pvt",
+    "avg": 80000,
+    "years": 20,
+    "perYear": 30,
+    "availed": 0,
+    "prior": 0,
+    "sal": 0,
+    "regime": "new",
+    "age": 50,
+    "oth": 0,
+    "ded": 0,
+    "credit": 0,
+    "recv": 500000
+   },
+   "expect": {
+    "n.exempt": 500000,
+    "n.taxable": 0
+   }
+  },
+  {
+   "name": "Amount only 12,00,000: 10 months' average (8,00,000) is the least, 4,00,000 taxable",
+   "in": {
+    "when": "leave",
+    "sector": "pvt",
+    "avg": 80000,
+    "years": 20,
+    "perYear": 30,
+    "availed": 0,
+    "prior": 0,
+    "sal": 0,
+    "regime": "new",
+    "age": 50,
+    "oth": 0,
+    "ded": 0,
+    "credit": 0,
+    "recv": 1200000
+   },
+   "expect": {
+    "n.exempt": 800000,
+    "n.taxable": 400000
+   }
+  },
+  {
+   "name": "Days at credit but years of service blank, leaving: asks for years instead of taxing everything",
+   "in": {
+    "when": "leave",
+    "sector": "pvt",
+    "avg": 80000,
+    "years": 0,
+    "perYear": 30,
+    "availed": 0,
+    "prior": 0,
+    "sal": 0,
+    "regime": "new",
+    "age": 50,
+    "oth": 0,
+    "ded": 0,
+    "credit": 300,
+    "recv": 0
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~years of service"
+   }
   }
  ]
 }

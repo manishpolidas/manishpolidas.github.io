@@ -22,6 +22,7 @@ HERE = Path(__file__).resolve().parent
 OUT = HERE.parent
 sys.path.insert(0, str(HERE))
 import config as C  # noqa: E402
+import seo  # noqa: E402
 from validate import BREAK_MODULES  # noqa: E402
 
 RESERVED = {"all", "deadlines", "topics", "for", "states", "my-list", "agent", "old-vs-new",
@@ -619,8 +620,12 @@ THEME_JS = ('<script>try{var t=localStorage.getItem("tb-theme");if(t==="dark"||t
             'document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>')
 
 
-def page(rel, title, desc, body, scripts=(), ld=None, lang="en-IN", head=""):
+def page(rel, title, desc, body, scripts=(), ld=None, lang="en-IN", head="", kind=None, modified=None):
     url = C.SITE + "/" + rel
+    title, desc = seo.fit_title(title), seo.fit_desc(desc)
+    modified = modified or C.UPDATED
+    ld = seo.graph(url, title, desc, body, kind or seo.page_kind(rel), modified,
+                   [ld] if isinstance(ld, dict) else list(ld or []))
     pre = "".join(f'<link rel="preload" href="{C.BASE}assets/fonts/{f}" as="font" type="font/woff2" crossorigin>'
                   for f in ("barlow-latin-400-normal.woff2", "barlow-latin-600-normal.woff2"))
     js = "".join(f'<script src="{ASSETS[s]}" defer></script>' for s in ("site.js",) + tuple(scripts))
@@ -638,7 +643,7 @@ def page(rel, title, desc, body, scripts=(), ld=None, lang="en-IN", head=""):
         f'<body>{header()}{body}{footer()}{js}</body></html>\n'
     )
     write(rel + ("index.html" if rel == "" or rel.endswith("/") else ""), doc)
-    SITEMAP.append(url)
+    SITEMAP.append((url, modified))
 
 
 SITEMAP = []
@@ -1044,7 +1049,7 @@ def build_break(b):
         f'<textarea id="tb-do" hidden>{E(prompt)}</textarea><textarea id="tb-md" hidden>{E(break_md(b))}</textarea>'
     )
     title = f"{b['name']}: what it saves in {C.TAX_YEAR} | {C.SITE_NAME}"
-    page(b["slug"] + "/", title, b["line"], body)
+    page(b["slug"] + "/", title, b["line"], body, kind="break", modified=b.get("checked") or C.UPDATED)
     write(b["slug"] + ".md", break_md(b))
 
 
@@ -1076,7 +1081,8 @@ def build_deadlines():
                   "iso": D["iso"]}
             cal = (f'<button class="btn ghost" data-ics-one="{E(jdump(ev))}" data-file="{D["slug"]}.ics">'
                    f'Add {E(D["label"])} to my calendar</button>')
-            lede = f"{len(items)} tax breaks need you to act by {D['long']}."
+            n_ = len(items)
+            lede = f"{n_} tax break{' needs' if n_ == 1 else 's need'} you to act by {D['long']}."
         else:
             count, cal = "", ""
             lede = (f"{len(items)} tax breaks come with a sale, a job change or retirement rather than a date. Where "
@@ -1330,7 +1336,7 @@ def build_calc():
     )
     page("old-vs-new/", f"Old vs new tax regime calculator, {C.TAX_YEAR} | {C.SITE_NAME}",
          f"Which tax regime costs you less in {C.TAX_YEAR}, by how much, and the deductions at which the old regime wins.",
-         body, scripts=("tax.js", "calc.js"))
+         body, scripts=("tax.js", "calc.js"), kind="tool")
 
 
 def build_sections():
@@ -1608,7 +1614,7 @@ def build_sim():
     )
     page("salary-simulator/", f"Salary tax-saving simulator, {C.TAX_YEAR} | {C.SITE_NAME}",
          f"Enter your salary and see the most you can save in tax in {C.TAX_YEAR}, in the old and new regimes, step by "
-         f"step, with how to do each and what to watch out for.", body, scripts=("tax.js", "sim.js"))
+         f"step, with how to do each and what to watch out for.", body, scripts=("tax.js", "sim.js"), kind="tool")
 
 
 # ---------------------------------------------------------------- calculators from _src/tools/
@@ -1821,7 +1827,7 @@ def build_tool(t):
     )
     title = t.get("title") or f'{t["name"]}, {C.TAX_YEAR} | {C.SITE_NAME}'
     scripts = ("tax.js", "tools.js") + tuple(t.get("scripts", ())) + (t["script"],)
-    page(f'{t["slug"]}/', title, t.get("desc") or t["blurb"], body, scripts=scripts)
+    page(f'{t["slug"]}/', title, t.get("desc") or t["blurb"], body, scripts=scripts, kind="tool", modified=t["verified"])
 
 
 def cards(entries):
@@ -1925,7 +1931,7 @@ def build_extra():
 
 
 def build_sitemap():
-    urls = "".join(f"<url><loc>{E(u)}</loc><lastmod>{C.UPDATED}</lastmod></url>" for u in SITEMAP)
+    urls = "".join(f"<url><loc>{E(u)}</loc><lastmod>{m}</lastmod></url>" for u, m in SITEMAP)
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                          f"{urls}</urlset>\n")
 

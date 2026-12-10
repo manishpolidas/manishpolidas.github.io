@@ -155,6 +155,10 @@ if __name__ == "__main__":
                         errs.append(f"states:{code}: note for unknown slug {s}")
         except ModuleNotFoundError:
             pass
+    if not sys.argv[1:] and (HERE.parent / "sitemap.xml").exists():   # SEO checks run on the built site
+        sys.path.insert(0, str(HERE / "tests"))
+        import seo_check
+        errs += ["seo: " + e for e in seo_check.check()[0]]
     print(f"{len(items)} breaks checked")
     for e in errs:
         print("ERR", e)

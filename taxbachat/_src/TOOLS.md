@@ -226,6 +226,15 @@ calculator or a page. A page in another language sets `lang` ("hi", "ta", ...). 
   which scroll inside themselves. Tap targets at least 40px high.
 - Charts: inline SVG or `T.bars`, labelled with the figures, readable without colour.
 
+## Titles, descriptions and structured data
+
+`build.py` fits every page generically (`seo.py`): a title over 60 characters loses ": what it saves in 2026-27", then
+the year, then " in India", then " | TaxBachat", then is cut at a word boundary; a description is cut at a sentence
+(or word) boundary to 160 and padded with a short tail to 70. The h1 is never touched, so don't shorten titles by hand.
+JSON-LD is added to every page from its own HTML: FAQPage from `ui.faq` blocks (and a break's Questions), BreadcrumbList
+from the `ui.crumb` nav, WebApplication for calculators, Article for breaks and guides. Keep FAQs in `ui.faq` and
+write the crumb with `ui.crumb` or they are not picked up. `python3 tests/seo_check.py` checks it all (validate.py runs it).
+
 ## Privacy and safety
 
 - No requests to other sites: no CDNs, fonts, analytics, APIs or iframes. Reading the site's own files

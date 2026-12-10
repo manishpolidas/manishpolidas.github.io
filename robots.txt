@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://manishpolidas.github.io/taxbachat/sitemap.xml

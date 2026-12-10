@@ -1,0 +1,62 @@
+{
+ "page": "bulk-tax-calculator/",
+ "fn": "bulk-tax-calculator",
+ "cases": [
+  {
+   "name": "A: gross 15,00,000, no claims. New: 15L-75k=14.25L; 20,000+40,000+2.25L*15%=33,750 = 93,750 + 4% cess 3,750 = 97,500. Old: 15L-50k=14.5L; 12,500+1,00,000+4.5L*30%=1,35,000 = 2,47,500 + cess 9,900 = 2,57,400. New wins by 1,59,900; TDS 97,500/12 = 8,125",
+   "eval": "(function(){var A=TB.pt.analyse(\"name,gross salary,basic,HRA received,rent,80C,80D,NPS employee,employer NPS,home loan interest,age,metro yes/no\\nA,1500000,600000,300000,0,0,0,0,0,0,34,no\",'file');var r=A.records[0];if(!r)return 'no record; errors: '+JSON.stringify(A.errors);var bad=[];if(!(Math.abs(r.newTax-97500)<=1))bad.push('newTax '+r.newTax);if(!(Math.abs(r.oldTax-257400)<=1))bad.push('oldTax '+r.oldTax);if(r.better!==\"New\")bad.push('better '+r.better);if(!(Math.abs(r.saving-159900)<=1))bad.push('saving '+r.saving);if(!(Math.abs(r.tds-8125)<=1))bad.push('tds '+r.tds);if(!(Math.abs(r.tdsNew-8125)<=1))bad.push('tdsNew '+r.tdsNew);if(!(Math.abs(r.tdsOld-21450)<=1))bad.push('tdsOld '+r.tdsOld);;return bad.length?bad.join('; '):true})()"
+  },
+  {
+   "name": "B: 18L, basic 7.2L, HRA 3.6L, rent 3L, metro, 80C 1.5L, 80D 25k, NPS 50k, employer NPS 1L. New: 18L-75k-1L(14% of basic is 1,00,800) = 16.25L: 20k+40k+60k+0.25L*20%=5k = 1,25,000 + 5,000 cess = 1,30,000. Old: HRA = least of 3.6L, 3L-72k=2.28L, 50% of basic 3.6L = 2.28L; 18L-2.28L-50k = 15.22L; less 1.5L+25k+50k+72k (employer NPS capped at 10% of basic) = 2.97L = 12.25L; 12,500+1L+2.25L*30%=67,500 = 1,80,000 + 7,200 = 1,87,200. TDS 1,30,000/12 = 10,833",
+   "eval": "(function(){var A=TB.pt.analyse(\"name,gross salary,basic,HRA received,rent,80C,80D,NPS employee,employer NPS,home loan interest,age,metro yes/no\\nB,1800000,720000,360000,300000,150000,25000,50000,100000,0,34,yes\",'file');var r=A.records[0];if(!r)return 'no record; errors: '+JSON.stringify(A.errors);var bad=[];if(!(Math.abs(r.newTax-130000)<=1))bad.push('newTax '+r.newTax);if(!(Math.abs(r.oldTax-187200)<=1))bad.push('oldTax '+r.oldTax);if(r.better!==\"New\")bad.push('better '+r.better);if(!(Math.abs(r.saving-57200)<=1))bad.push('saving '+r.saving);if(!(Math.abs(r.tds-10833)<=1))bad.push('tds '+r.tds);if(!(Math.abs(r.hraEx-228000)<=1))bad.push('hraEx '+r.hraEx);if(!(Math.abs(r.enpsNew-100000)<=1))bad.push('enpsNew '+r.enpsNew);if(!(Math.abs(r.enpsOld-72000)<=1))bad.push('enpsOld '+r.enpsOld);;return bad.length?bad.join('; '):true})()"
+  },
+  {
+   "name": "C: 20L, basic 10L, HRA 5L, rent 6L, metro, 80C 1.5L, 80D 25k, NPS 50k, loan interest 2L. New: 19.25L: 20k+40k+60k+3.25L*20%=65k = 1,85,000 + 7,400 = 1,92,400. Old: HRA = least of 5L, 6L-1L=5L, 5L = 5L; 20L-5L-50k = 14.5L; less 2L loan, less 2.25L = 10.25L: 12,500+1L+0.25L*30%=7,500 = 1,20,000 + 4,800 = 1,24,800. Old wins by 67,600; TDS 1,24,800/12 = 10,400",
+   "eval": "(function(){var A=TB.pt.analyse(\"name,gross salary,basic,HRA received,rent,80C,80D,NPS employee,employer NPS,home loan interest,age,metro yes/no\\nC,2000000,1000000,500000,600000,150000,25000,50000,0,200000,40,yes\",'file');var r=A.records[0];if(!r)return 'no record; errors: '+JSON.stringify(A.errors);var bad=[];if(!(Math.abs(r.newTax-192400)<=1))bad.push('newTax '+r.newTax);if(!(Math.abs(r.oldTax-124800)<=1))bad.push('oldTax '+r.oldTax);if(r.better!==\"Old\")bad.push('better '+r.better);if(!(Math.abs(r.saving-67600)<=1))bad.push('saving '+r.saving);if(!(Math.abs(r.tds-10400)<=1))bad.push('tds '+r.tds);if(!(Math.abs(r.hraEx-500000)<=1))bad.push('hraEx '+r.hraEx);if(!(Math.abs(r.loan-200000)<=1))bad.push('loan '+r.loan);;return bad.length?bad.join('; '):true})()"
+  },
+  {
+   "name": "D: 6L, HRA but no rent. New: 5.25L, tax 1.25L*5% = 6,250, rebate wipes it: 0. Old: 5.5L: 12,500+0.5L*20%=10,000 = 22,500 + cess 900 = 23,400 (no 87A above 5L). New wins by 23,400, TDS 0",
+   "eval": "(function(){var A=TB.pt.analyse(\"name,gross salary,basic,HRA received,rent,80C,80D,NPS employee,employer NPS,home loan interest,age,metro yes/no\\nD,600000,240000,96000,0,0,0,0,0,0,27,no\",'file');var r=A.records[0];if(!r)return 'no record; errors: '+JSON.stringify(A.errors);var bad=[];if(!(Math.abs(r.newTax-0)<=1))bad.push('newTax '+r.newTax);if(!(Math.abs(r.oldTax-23400)<=1))bad.push('oldTax '+r.oldTax);if(r.better!==\"New\")bad.push('better '+r.better);if(!(Math.abs(r.saving-23400)<=1))bad.push('saving '+r.saving);if(!(Math.abs(r.tds-0)<=1))bad.push('tds '+r.tds);if(!(Math.abs(r.hraEx-0)<=1))bad.push('hraEx '+r.hraEx);;return bad.length?bad.join('; '):true})()"
+  },
+  {
+   "name": "E: age 65, 12L, 80C 3L (cap 1.5L), 80D 80,000 (senior cap 50,000), NPS 80,000 (cap 50,000). Old: 12L-50k = 11.5L less 2.5L = 9L; senior basic exemption 3L: 2L*5%=10,000 + 4L*20%=80,000 = 90,000 + 3,600 = 93,600. New: 11.25L, rebate, 0",
+   "eval": "(function(){var A=TB.pt.analyse(\"name,gross salary,basic,HRA received,rent,80C,80D,NPS employee,employer NPS,home loan interest,age,metro yes/no\\nE,1200000,480000,240000,,300000,80000,80000,,,65,no\",'file');var r=A.records[0];if(!r)return 'no record; errors: '+JSON.stringify(A.errors);var bad=[];if(!(Math.abs(r.newTax-0)<=1))bad.push('newTax '+r.newTax);if(!(Math.abs(r.oldTax-93600)<=1))bad.push('oldTax '+r.oldTax);if(!(Math.abs(r.c80-150000)<=1))bad.push('c80 '+r.c80);if(!(Math.abs(r.d80-50000)<=1))bad.push('d80 '+r.d80);if(!(Math.abs(r.nps-50000)<=1))bad.push('nps '+r.nps);;return bad.length?bad.join('; '):true})()"
+  },
+  {
+   "name": "F: short row (only name and gross), 12.8L. New: 12.05L: 60,000+0.05L*15%=7,500 = 67,500; marginal relief caps tax at the 5,000 above 12L; cess 200 = 5,200. Old: 12.3L: 12,500+1L+2.3L*30%=69,000 = 1,81,500 + 7,260 = 1,88,760",
+   "eval": "(function(){var A=TB.pt.analyse(\"name,gross salary,basic,HRA received,rent,80C,80D,NPS employee,employer NPS,home loan interest,age,metro yes/no\\nF,1280000\",'file');var r=A.records[0];if(!r)return 'no record; errors: '+JSON.stringify(A.errors);var bad=[];if(!(Math.abs(r.newTax-5200)<=1))bad.push('newTax '+r.newTax);if(!(Math.abs(r.oldTax-188760)<=1))bad.push('oldTax '+r.oldTax);if(r.better!==\"New\")bad.push('better '+r.better);if(r.ageBlank!==true)bad.push('ageBlank '+r.ageBlank);;return bad.length?bad.join('; '):true})()"
+  },
+  {
+   "name": "G: non-metro HRA, 10L, basic 4L, HRA 2L, rent 2L. Exemption = least of 2L, 2L-40k=1.6L, 40% of 4L=1.6L = 1.6L. Old: 10L-1.6L-50k = 7.9L: 12,500+2.9L*20%=58,000 = 70,500 + 2,820 = 73,320. New: 9.25L: 20k+1.25L*10% = 32,500, rebate: 0",
+   "eval": "(function(){var A=TB.pt.analyse(\"name,gross salary,basic,HRA received,rent,80C,80D,NPS employee,employer NPS,home loan interest,age,metro yes/no\\nG,1000000,400000,200000,200000,0,0,0,0,0,30,no\",'file');var r=A.records[0];if(!r)return 'no record; errors: '+JSON.stringify(A.errors);var bad=[];if(!(Math.abs(r.hraEx-160000)<=1))bad.push('hraEx '+r.hraEx);if(!(Math.abs(r.oldTax-73320)<=1))bad.push('oldTax '+r.oldTax);if(!(Math.abs(r.newTax-0)<=1))bad.push('newTax '+r.newTax);;return bad.length?bad.join('; '):true})()"
+  },
+  {
+   "name": "H1: metro, basic 4L, HRA 2L, rent 3L: least of 2L, 3L-40k=2.6L, 50% of 4L=2L = 2,00,000",
+   "eval": "(function(){var A=TB.pt.analyse(\"name,gross salary,basic,HRA received,rent,80C,80D,NPS employee,employer NPS,home loan interest,age,metro yes/no\\nH1,1000000,400000,200000,300000,0,0,0,0,0,30,yes\",'file');var r=A.records[0];if(!r)return 'no record; errors: '+JSON.stringify(A.errors);var bad=[];if(!(Math.abs(r.hraEx-200000)<=1))bad.push('hraEx '+r.hraEx);;return bad.length?bad.join('; '):true})()"
+  },
+  {
+   "name": "H2: same but non-metro: least of 2L, 2.6L, 40% of 4L=1.6L = 1,60,000",
+   "eval": "(function(){var A=TB.pt.analyse(\"name,gross salary,basic,HRA received,rent,80C,80D,NPS employee,employer NPS,home loan interest,age,metro yes/no\\nH2,1000000,400000,200000,300000,0,0,0,0,0,30,no\",'file');var r=A.records[0];if(!r)return 'no record; errors: '+JSON.stringify(A.errors);var bad=[];if(!(Math.abs(r.hraEx-160000)<=1))bad.push('hraEx '+r.hraEx);;return bad.length?bad.join('; '):true})()"
+  },
+  {
+   "name": "I: employer NPS 1,00,000 on basic 5L: new cap 14% = 70,000, old cap 10% = 50,000. New: 10L-75k-70k = 8.55L: 20k+0.55L*10%=5,500 = 25,500, rebate: 0",
+   "eval": "(function(){var A=TB.pt.analyse(\"name,gross salary,basic,HRA received,rent,80C,80D,NPS employee,employer NPS,home loan interest,age,metro yes/no\\nI,1000000,500000,0,0,0,0,0,100000,0,30,no\",'file');var r=A.records[0];if(!r)return 'no record; errors: '+JSON.stringify(A.errors);var bad=[];if(!(Math.abs(r.enpsNew-70000)<=1))bad.push('enpsNew '+r.enpsNew);if(!(Math.abs(r.enpsOld-50000)<=1))bad.push('enpsOld '+r.enpsOld);if(!(Math.abs(r.newTax-0)<=1))bad.push('newTax '+r.newTax);;return bad.length?bad.join('; '):true})()"
+  },
+  {
+   "name": "Home loan interest 3,50,000 is capped at 2,00,000 and says so",
+   "eval": "(function(){var A=TB.pt.analyse(\"name,gross salary,basic,HRA received,rent,80C,80D,NPS employee,employer NPS,home loan interest,age,metro yes/no\\nJ,2500000,1000000,0,0,0,0,0,0,350000,40,no\",'file');var r=A.records[0];if(!r)return 'no record; errors: '+JSON.stringify(A.errors);var bad=[];if(!(Math.abs(r.loan-200000)<=1))bad.push('loan '+r.loan);;return bad.length?bad.join('; '):true})()"
+  },
+  {
+   "name": "Indian number formats and quoted names: 12,50,000 gross, basic 5,00,000, HRA 2,00,000, rent 1,80,000, 80C 1,50,000, 80D 25,000, age 31. New 12.5L-75k = 11.75L, rebate: 0. Old: HRA = least of 2L, 1.8L-50k=1.3L, 40% of 5L=2L = 1.3L; 12.5L-1.3L-50k-1.75L = 8.95L: 12,500+3.95L*20%=79,000 = 91,500 + 3,660 = 95,160",
+   "eval": "(function(){var A=TB.pt.analyse(\"name,gross salary,basic,HRA received,rent,80C,80D,NPS employee,employer NPS,home loan interest,age,metro yes/no\\n\\\"Pooja \\\"\\\"PJ\\\"\\\" Shah\\\",\\\"12,50,000\\\",\\\"5,00,000\\\",\\\"2,00,000\\\",\\\"1,80,000\\\",\\\"1,50,000\\\",25000,,,,31,no\",'file');var r=A.records[0];if(!r)return 'no record; errors: '+JSON.stringify(A.errors);var bad=[];if(r.name!==\"Pooja \\\"PJ\\\" Shah\")bad.push('name '+r.name);if(!(Math.abs(r.newTax-0)<=1))bad.push('newTax '+r.newTax);if(!(Math.abs(r.oldTax-95160)<=1))bad.push('oldTax '+r.oldTax);if(!(Math.abs(r.hraEx-130000)<=1))bad.push('hraEx '+r.hraEx);;return bad.length?bad.join('; '):true})()"
+  },
+  {
+   "name": "A name with a comma stays one cell: \"Rao, Kiran\"",
+   "eval": "(function(){var A=TB.pt.analyse(\"name,gross salary,basic,HRA received,rent,80C,80D,NPS employee,employer NPS,home loan interest,age,metro yes/no\\n\\\"Rao, Kiran\\\",1500000,600000,300000,0,0,0,0,0,0,34,yes\",'file');var r=A.records[0];if(!r)return 'no record; errors: '+JSON.stringify(A.errors);var bad=[];if(r.name!==\"Rao, Kiran\")bad.push('name '+r.name);if(!(Math.abs(r.newTax-97500)<=1))bad.push('newTax '+r.newTax);;return bad.length?bad.join('; '):true})()"
+  },
+  {
+   "name": "Words for amounts: 15 lakh, 5L and 25k parse to 15,00,000, 5,00,000 and 25,000",
+   "eval": "(function(){var A=TB.pt.analyse(\"name,gross salary,basic,HRA received,rent,80C,80D,NPS employee,employer NPS,home loan interest,age,metro yes/no\\nK,15 lakh,6L,3l,0,0,25k,0,0,0,34,no\",'file');var r=A.records[0];if(!r)return 'no record; errors: '+JSON.stringify(A.errors);var bad=[];if(!(Math.abs(r.gross-1500000)<=1))bad.push('gross '+r.gross);if(!(Math.abs(r.basic-600000)<=1))bad.push('basic '+r.basic);if(!(Math.abs(r.hra-300000)<=1))bad.push('hra '+r.hra);if(!(Math.abs(r.d80-25000)<=1))bad.push('d80 '+r.d80);;return bad.length?bad.join('; '):true})()"
+  }
+ ]
+}

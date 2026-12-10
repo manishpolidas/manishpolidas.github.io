@@ -1,0 +1,91 @@
+{
+ "page": "employee-tax-briefing-pack/",
+ "fn": "employee-tax-briefing-pack",
+ "cases": [
+  {
+   "name": "examples at 8L: new 7.25L taxable, 5% of 3.25L = 16,250, rebate: 0. Old with 1.75L claimed: 8L-50k-1.75L = 5.75L: 12,500+0.75L*20%=15,000 = 27,500 + 1,100 = 28,600. Old needs 2.5L (taxable 5L, rebate 12,500) to reach 0",
+   "in": {
+    "company": "X"
+   },
+   "tol": 5,
+   "expect": {
+    "n.new8": 0,
+    "n.old8": 28600,
+    "n.need8": 250000
+   }
+  },
+  {
+   "name": "examples at 15L: new 97,500 (14.25L). Old with 1.75L: 12.75L: 12,500+1L+2.75L*30%=82,500 = 1,95,000 + 7,800 = 2,02,800. Old matches the new when tax before cess is 93,750: 12,500+(X-5L)*20% = 93,750 gives X = 9,06,250, so 15L-50k-9,06,250 = 5,43,750 of claims",
+   "in": {
+    "company": "X"
+   },
+   "tol": 5,
+   "expect": {
+    "n.new15": 97500,
+    "n.old15": 202800,
+    "n.need15": 543750
+   }
+  },
+  {
+   "name": "examples at 30L: new 29.25L: slabs to 24L give 20k+40k+60k+80k+1L = 3,00,000, plus 5.25L*30% = 1,57,500 = 4,57,500 + 18,300 = 4,75,800 (check: 24L slabs give 3,00,000 and 5.25L over). Old with 1.75L: 27.75L: 12,500+1L+17.75L*30%=5,32,500 = 6,45,000 + 25,800 = 6,70,800. Matching needs tax 4,57,500: 1,12,500+(X-10L)*30% gives X = 21.5L, so 30L-50k-21.5L = 8,00,000",
+   "in": {
+    "company": "X"
+   },
+   "tol": 5,
+   "expect": {
+    "n.new30": 475800,
+    "n.old30": 670800,
+    "n.need30": 800000
+   }
+  },
+  {
+   "name": "the company name is escaped: no HTML from the field reaches the page",
+   "eval": "var h=(TB.pt.now=\"2026-12-10\",TB.pt.brief({\"company\": \"<b>X</b> & Co\"}));(h.indexOf('<b>X</b>')<0&&h.indexOf('&lt;b&gt;X&lt;/b&gt; &amp; Co')>0)?true:h.slice(0,200)"
+  },
+  {
+   "name": "proof and declaration dates are written out in full: 2027-01-31 becomes 31 January 2027, 2027-01-15 becomes 15 January 2027",
+   "eval": "var h=(TB.pt.now=\"2026-12-10\",TB.pt.brief({\"company\": \"X\", \"proofs\": \"2027-01-31\", \"declare\": \"2027-01-15\"}));(h.indexOf('31 January 2027')>0&&h.indexOf('15 January 2027')>0)?true:'dates missing'"
+  },
+  {
+   "name": "with no dates it says 'the date HR announces'",
+   "eval": "var h=(TB.pt.now=\"2026-12-10\",TB.pt.brief({\"company\": \"X\"}));/the date HR announces/.test(h)?true:'no fallback'"
+  },
+  {
+   "name": "offers: employer NPS, meal card, LTA and car lease each appear only when ticked",
+   "eval": "var all=(TB.pt.now=\"2026-12-10\",TB.pt.brief({\"company\": \"X\", \"enps\": true, \"meal\": true, \"lta\": true, \"car\": true})),none=(TB.pt.now=\"2026-12-10\",TB.pt.brief({\"company\": \"X\"}));var ok=/Employer NPS\\./.test(all)&&/Meal card\\./.test(all)&&/LTA\\./.test(all)&&/Car lease through salary/.test(all)&&/LTA: tickets/.test(all);var no=!/Employer NPS\\./.test(none)&&!/Meal card\\./.test(none)&&!/LTA\\./.test(none)&&!/Car lease through salary/.test(none)&&/Ask HR which benefits/.test(none);(ok&&no)?true:ok+' '+no"
+  },
+  {
+   "name": "key dates on 10 Dec 2026 list 15 December 2026 and 31 December 2026 and leave out dates already past (15 June 2026); the company's proof date is in the list, in order",
+   "eval": "var h=(TB.pt.now=\"2026-12-10\",TB.pt.brief({\"company\": \"X\", \"proofs\": \"2027-01-31\"}));var i=h.indexOf('<h3>Key dates</h3>'),k=h.slice(i,h.indexOf('</table>',i));var a=k.indexOf('15 December 2026'),b=k.indexOf('31 December 2026'),c=k.indexOf('31 January 2027');(a>0&&b>a&&c>b&&k.indexOf('15 June 2026')<0)?true:k"
+  },
+  {
+   "name": "key dates move with today: on 1 Feb 2027 the December dates are gone and 15 March 2027 is first",
+   "eval": "var h=(TB.pt.now=\"2027-02-01\",TB.pt.brief({\"company\": \"X\"}));var i=h.indexOf('<h3>Key dates</h3>'),k=h.slice(i,h.indexOf('</table>',i));(k.indexOf('December 2026')<0&&k.indexOf('15 March 2027')>0)?true:k"
+  },
+  {
+   "name": "no personal data is asked for or printed: the briefing holds no input, no textarea and no employee names",
+   "eval": "var h=(TB.pt.now=\"2026-12-10\",TB.pt.brief({\"company\": \"X\"}));(!/<input|<textarea|<select/.test(h))?true:'has fields'"
+  },
+  {
+   "name": "it links to the site's tools with full addresses and ends with the information-not-advice footer",
+   "eval": "var h=(TB.pt.now=\"2026-12-10\",TB.pt.brief({\"company\": \"X\"}));(/href=\"https:\\/\\/[^\"]+\\/old-vs-new\\/\"/.test(h)&&/href=\"https:\\/\\/[^\"]+\\/hra-calculator\\/\"/.test(h)&&/Information, not advice/.test(h)&&/class=\"pt-foot\"/.test(h))?true:'links or footer'"
+  },
+  {
+   "name": "the briefing has the sections: old vs new, three examples, what to declare, documents checklist, key dates, tools",
+   "eval": "var h=(TB.pt.now=\"2026-12-10\",TB.pt.brief({\"company\": \"X\"}));['Old regime and new regime, in plain words','Three examples','What to declare, and by when','Documents checklist','Key dates','Free tools'].every(function(t){return h.indexOf(t)>0})?true:'missing section'"
+  },
+  {
+   "name": "the page renders the briefing, prints on A4 (an @page size rule is on the page) and everything but the briefing is hidden when printing",
+   "eval": "var el=document.getElementById('pt-brief');var css=[].slice.call(document.querySelectorAll('style')).map(function(s){return s.textContent}).join('');(el&&el.textContent.length>3000&&/@page\\{size:A4/.test(css)&&/@media print/.test(css))?true:'no brief or css '+(el&&el.textContent.length)"
+  },
+  {
+   "name": "the headline names the company",
+   "in": {
+    "company": "Acme Ltd"
+   },
+   "expect": {
+    "verdict": "~Acme Ltd"
+   }
+  }
+ ]
+}

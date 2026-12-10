@@ -520,6 +520,7 @@ def tools(ui):
             ])),
             ("Related calculators", ui.bullets([
                 f"{tool('in-hand-salary-calculator', 'In-hand salary calculator')}: one offer in full.",
+                f"{tool('salary-slip-decoder', 'Salary slip and offer letter decoder')}: read an offer letter or payslip into figures first.",
                 f"{tool('salary-hike-calculator', 'Salary hike calculator')}: your own raise.",
                 f"{tool('esop-tax-calculator', 'ESOP tax calculator')} and {tool('rsu-tax-calculator', 'RSU tax calculator')}: stock in detail.",
             ])),

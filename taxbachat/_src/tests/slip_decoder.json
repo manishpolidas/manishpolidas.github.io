@@ -1,0 +1,201 @@
+{
+ "page": "salary-slip-decoder/",
+ "fn": "salary-slip-decoder",
+ "tol": 1,
+ "cases": [
+  {
+   "name": "Two-pane payslip with Current Month and YTD columns, Earnings and Deductions side by side: take the current month, never the YTD. 50,000 + 20,000 + 25,000 + 5,000 = 100,000 gross, so gross reads Read, not Check; net 100,000 - 3,000 PF - 200 PT - 6,500 TDS = 90,300; employer PF from the Employer Contribution block",
+   "eval": "(function(){var r=TB.sd.parse(\"SAMPLE TECHNOLOGIES PRIVATE LIMITED\\nPayslip for the month of November 2026\\nPaid days 30\\n\\nEarnings   Current Month   YTD   Deductions   Amount\\nBasic Salary   50,000.00   4,00,000.00   Provident Fund   3,000.00\\nHouse Rent Allowance   20,000.00   1,60,000.00   Professional Tax   200.00\\nSpecial Allowance   25,000.00   2,00,000.00   Income Tax (TDS)   6,500.00\\nLeave Travel Allowance   5,000.00   40,000.00\\nGross Earnings   1,00,000.00   8,00,000.00   Total Deductions   9,700.00\\nNet Pay   90,300.00\\nEmployer Contribution\\nProvident Fund (Employer)   3,000.00\\n\"),f=r.fields,g=function(k){return f[k]?f[k].v:null};return (r.basis==='month'&&r.isSlip&&g('basic')===50000&&g('hra')===20000&&g('special')===25000&&g('lta')===5000&&g('gross')===100000&&f.gross.conf==='ok'&&g('epfee')===3000&&g('epfer')===3000&&g('pt')===200&&g('tds')===6500&&g('net')===90300&&f.net.conf==='ok') || JSON.stringify([r.basis,r.fields])})()"
+  },
+  {
+   "name": "Single-column payslip with Rs. prefixes: 40,000 + 16,000 + 1,600 + 1,250 + 21,150 = 80,000 gross; net 80,000 - 3,000 - 200 - 4,800 = 72,000",
+   "eval": "(function(){var r=TB.sd.parse(\"Salary Slip - October 2026\\nEarnings\\nBasic  Rs. 40,000\\nHRA  Rs. 16,000\\nConveyance Allowance Rs. 1,600\\nMedical Allowance Rs. 1,250\\nSpecial Allowance Rs. 21,150\\nTotal Earnings Rs. 80,000\\nDeductions\\nEmployee PF Rs. 3,000\\nProfessional Tax Rs. 200\\nTDS Rs. 4,800\\nTotal Deductions Rs. 8,000\\nNet Pay Rs. 72,000\\n\"),f=r.fields,g=function(k){return f[k]?f[k].v:null};return (r.basis==='month'&&g('basic')===40000&&g('hra')===16000&&g('conv')===1600&&g('medical')===1250&&g('special')===21150&&g('gross')===80000&&g('net')===72000&&f.gross.conf==='ok'&&f.net.conf==='ok'&&r.notes.length===0) || JSON.stringify([r.basis,r.fields])})()"
+  },
+  {
+   "name": "Offer letter annexure with Monthly and Annual columns: take the annual column (not a payslip), so the figures are a year. 5,00,004 + 2,49,996 + 2,16,000 = 9,66,000 fixed gross even though variable pay of 1,50,000 sits outside it; CTC 12,00,000",
+   "eval": "(function(){var r=TB.sd.parse(\"Annexure A: Compensation Structure\\nComponent   Monthly (INR)   Annual (INR)\\nBasic   41,667   5,00,004\\nHouse Rent Allowance   20,833   2,49,996\\nSpecial Allowance   18,000   2,16,000\\nGross Salary   80,500   9,66,000\\nEmployer PF   1,800   21,600\\nGratuity   2,004   24,048\\nVariable Pay   -   1,50,000\\nTotal CTC   1,00,000   12,00,000\\n\"),f=r.fields,g=function(k){return f[k]?f[k].v:null};return (r.basis==='year'&&!r.isSlip&&g('basic')===500004&&g('hra')===249996&&g('special')===216000&&g('gross')===966000&&f.gross.conf==='ok'&&g('bonus')===150000&&g('epfer')===21600&&g('grat')===24048&&g('ctc')===1200000) || JSON.stringify([r.basis,r.fields])})()"
+  },
+  {
+   "name": "Offer letter in prose: 12.5 LPA is 12.5 x 1,00,000 = 12,50,000 a year; basic Rs. 50,000 per month and HRA 25,000 per month, so the document is monthly but CTC stays a year; the joining bonus is not mapped",
+   "eval": "(function(){var r=TB.sd.parse(\"Dear Candidate,\\nWe are pleased to offer you the position of Software Engineer. Your annual CTC will be 12.5 LPA. Your basic salary will be Rs. 50,000 per month and HRA Rs. 25,000 per month. Joining bonus of Rs. 1,00,000 will be paid with the first salary.\\n\"),f=r.fields,g=function(k){return f[k]?f[k].v:null};return (r.basis==='month'&&g('ctc')===1250000&&g('basic')===50000&&g('hra')===25000&&g('bonus')===null&&r.notes.some(function(n){return /joining/.test(n)})) || JSON.stringify([r.basis,r.fields])})()"
+  },
+  {
+   "name": "Lakh notation and the rupee sign: 1.5 lakh = 1,50,000 variable pay; 6,25,000 basic per annum; meal card 26,400; a year-based document",
+   "eval": "(function(){var r=TB.sd.parse(\"Fixed compensation: \\u20b912,50,000 per annum\\nVariable pay: \\u20b91.5 lakh per annum\\nBasic Salary \\u20b96,25,000 per annum\\nHRA \\u20b93,12,500 per annum\\nEmployer PF \\u20b975,000 per annum\\nMeal card \\u20b926,400 per annum\\n\"),f=r.fields,g=function(k){return f[k]?f[k].v:null};return (r.basis==='year'&&g('bonus')===150000&&g('basic')===625000&&g('hra')===312500&&g('epfer')===75000&&g('meal')===26400) || JSON.stringify([r.basis,r.fields])})()"
+  },
+  {
+   "name": "Two unlabelled columns, current month then year to date: the first column wins. 60,000 + 6,000 + 30,000 + 24,000 = 120,000 gross; net 120,000 - 7,200 - 200 - 11,000 = 101,600; DA, other allowance and employer NPS mapped",
+   "eval": "(function(){var r=TB.sd.parse(\"PAYSLIP Dec 2026\\nBasic Pay 60,000 4,80,000\\nDearness Allowance 6,000 48,000\\nHRA 30,000 2,40,000\\nOther Allowance 24,000 1,92,000\\nGross Salary 1,20,000 9,60,000\\nPF 7,200 57,600\\nPT 200 1,600\\nIncome Tax 11,000 88,000\\nNet Salary 1,01,600 8,12,800\\nNPS Employer Contribution 6,000 48,000\\n\"),f=r.fields,g=function(k){return f[k]?f[k].v:null};return (r.basis==='month'&&g('basic')===60000&&g('da')===6000&&g('hra')===30000&&g('special')===24000&&g('gross')===120000&&g('epfee')===7200&&g('pt')===200&&g('tds')===11000&&g('net')===101600&&g('npser')===6000&&f.net.conf==='ok') || JSON.stringify([r.basis,r.fields])})()"
+  },
+  {
+   "name": "INR prefix without punctuation, telephone and food coupons: 25,000 + 10,000 + 1,000 + 2,200 = 38,200 gross; net 38,200 - 3,000 = 35,200",
+   "eval": "(function(){var r=TB.sd.parse(\"Pay Slip\\nBasic INR 25000\\nHRA INR 10000\\nTelephone Reimbursement INR 1000\\nFood Coupons INR 2200\\nGross Pay INR 38200\\nProvident Fund INR 3000\\nNet Pay INR 35200\\n\"),f=r.fields,g=function(k){return f[k]?f[k].v:null};return (r.basis==='month'&&g('basic')===25000&&g('hra')===10000&&g('tel')===1000&&g('meal')===2200&&g('gross')===38200&&g('epfee')===3000&&g('net')===35200&&f.net.conf==='ok') || JSON.stringify([r.basis,r.fields])})()"
+  },
+  {
+   "name": "Every line says per annum: the figures are a year (4,00,000 basic, 1,60,000 HRA, 2,40,000 special)",
+   "eval": "(function(){var r=TB.sd.parse(\"Basic Salary Rs. 4,00,000 per annum\\nHRA Rs. 1,60,000 per annum\\nSpecial Allowance Rs. 2,40,000 per annum\\n\"),f=r.fields,g=function(k){return f[k]?f[k].v:null};return (r.basis==='year'&&g('basic')===400000&&g('hra')===160000&&g('special')===240000) || JSON.stringify([r.basis,r.fields])})()"
+  },
+  {
+   "name": "A payslip that also states an annual CTC: basic is a month (50,000), CTC stays a year (12,00,000)",
+   "eval": "(function(){var r=TB.sd.parse(\"Salary Slip\\nBasic Salary 50,000 per month\\nHRA 20,000 per month\\nAnnual CTC 12,00,000\\n\"),f=r.fields,g=function(k){return f[k]?f[k].v:null};return (r.basis==='month'&&g('basic')===50000&&g('hra')===20000&&g('ctc')===1200000) || JSON.stringify([r.basis,r.fields])})()"
+  },
+  {
+   "name": "Gross that does not match its parts is tagged Check: 50,000 basic + 20,000 HRA = 70,000 but the slip says gross 90,000",
+   "eval": "(function(){var r=TB.sd.parse('Payslip\\nBasic 50,000\\nHRA 20,000\\nGross Earnings 90,000');return (r.fields.gross.conf==='check'&&r.fields.gross.v===90000)||JSON.stringify(r.fields)})()"
+  },
+  {
+   "name": "Text with no pay lines finds nothing (found is 0)",
+   "eval": "TB.sd.parse('Dear Sir, thank you for your letter of 12 March. Regards').found===0"
+  },
+  {
+   "name": "Monthly 50,000 + 20,000 + 30,000 = 1,00,000, a year 12,00,000. New: 12,00,000 - 75,000 = 11,25,000, under the 12 lakh rebate limit, tax 0. Take-home 12,00,000 - 36,000 PF - 2,400 PT = 11,61,600 a year, 96,800 a month. Old (no rent): 12,00,000 - 50,000 - 36,000 PF - 2,400 PT = 11,11,600; tax 12,500 + 1,00,000 + 30% of 1,11,600 (33,480) = 1,45,980, plus 4% cess 5,839.20 = 1,51,819.20; take-home 11,61,600 - 1,51,819.20 = 10,09,780.80. Only the HRA flag (nps and meal save nothing at nil tax)",
+   "in": {
+    "basis": "month",
+    "basic": 50000,
+    "hra": 20000,
+    "special": 30000,
+    "epfee": 3000,
+    "pt": 200,
+    "city": "metro"
+   },
+   "expect": {
+    "n.gross": 1200000,
+    "n.taxNew": 0,
+    "n.takeNew": 1161600,
+    "n.monthNew": 96800,
+    "n.taxOld": 151819.2,
+    "n.takeOld": 1009780.8,
+    "n.hraEx": 0,
+    "n.flags": 1,
+    "verdict": "~₹96,800"
+   }
+  },
+  {
+   "name": "Same pay with rent 3,60,000 a year in a Big 8 city: basic 6,00,000, HRA 2,40,000; least of 2,40,000, 3,60,000 - 60,000 = 3,00,000 and 50% x 6,00,000 = 3,00,000 is 2,40,000. Old taxable 11,11,600 - 2,40,000 = 8,71,600: tax 12,500 + 20% x 3,71,600 (74,320) = 86,820, cess 3,472.80, total 90,292.80; take-home 11,61,600 - 90,292.80 = 10,71,307.20",
+   "in": {
+    "basis": "month",
+    "basic": 50000,
+    "hra": 20000,
+    "special": 30000,
+    "epfee": 3000,
+    "pt": 200,
+    "city": "metro",
+    "rent": 360000
+   },
+   "expect": {
+    "n.hraEx": 240000,
+    "n.taxOld": 90292.8,
+    "n.takeOld": 1071307.2,
+    "n.flags": 0
+   }
+  },
+  {
+   "name": "Rent 2,00,000 caps the exemption: least of 2,40,000, 2,00,000 - 60,000 = 1,40,000, and 3,00,000 is 1,40,000",
+   "in": {
+    "basis": "month",
+    "basic": 50000,
+    "hra": 20000,
+    "special": 30000,
+    "epfee": 3000,
+    "pt": 200,
+    "city": "metro",
+    "rent": 200000
+   },
+   "expect": {
+    "n.hraEx": 140000
+   }
+  },
+  {
+   "name": "Outside the big cities the limit is 40% of 6,00,000 = 2,40,000: HRA 25,000 a month = 3,00,000 a year; rent 3,60,000 - 60,000 = 3,00,000; least is 2,40,000",
+   "in": {
+    "basis": "month",
+    "basic": 50000,
+    "hra": 25000,
+    "special": 25000,
+    "epfee": 3000,
+    "pt": 200,
+    "city": "other",
+    "rent": 360000
+   },
+   "expect": {
+    "n.hraEx": 240000
+   }
+  },
+  {
+   "name": "Only a CTC of 15,00,000 a year: basic 50% = 7,50,000, employer PF 12% = 90,000, gratuity 4.81% x 7,50,000 = 36,075, gross 15,00,000 - 90,000 - 36,075 = 13,73,925. New: 13,73,925 - 75,000 = 12,98,925; slabs 20,000 + 40,000 + 15% x 98,925 (14,838.75) = 74,838.75, under the 98,925 marginal-relief cap so no relief; cess 2,993.55 = 77,832.30. Take-home 13,73,925 - 90,000 PF (taken equal to employer's) - 77,832.30 = 12,06,092.70",
+   "in": {
+    "basis": "year",
+    "ctc": 1500000,
+    "city": "metro"
+   },
+   "expect": {
+    "n.est": 1,
+    "n.basicA": 750000,
+    "n.hraA": 375000,
+    "n.gross": 1373925,
+    "n.eepf": 90000,
+    "n.taxNew": 77832.3,
+    "n.takeNew": 1206092.7
+   }
+  },
+  {
+   "name": "Employer NPS above the cap: basic 8,00,000, special 10,00,000 (gross 18,00,000), employer NPS 2,00,000; new-regime cap 14% x 8,00,000 = 1,12,000, so 88,000 is taxed. Salary 18,88,000 - 75,000 = 18,13,000: 20,000 + 40,000 + 60,000 + 20% x 2,13,000 (42,600) = 1,62,600, cess 6,504 = 1,69,104; take-home 18,00,000 - 1,69,104 = 16,30,896",
+   "in": {
+    "basis": "year",
+    "basic": 800000,
+    "special": 1000000,
+    "npser": 200000,
+    "city": "metro"
+   },
+   "expect": {
+    "n.gross": 1800000,
+    "n.taxNew": 169104,
+    "n.takeNew": 1630896
+   }
+  },
+  {
+   "name": "Meal card above the limit: basic 1,50,000 + meal 5,000 a month = 1,55,000 x 12 = 18,60,000. Meal exempt only 200 x 22 x 12 = 52,800: 18,60,000 - 52,800 - 75,000 = 17,32,200; tax 20,000 + 40,000 + 60,000 + 20% x 1,32,200 (26,440) = 1,46,440, cess 5,857.60 = 1,52,297.60; take-home 18,60,000 - 1,52,297.60 = 17,07,702.40",
+   "in": {
+    "basis": "month",
+    "basic": 150000,
+    "meal": 5000,
+    "city": "metro"
+   },
+   "expect": {
+    "n.gross": 1860000,
+    "n.taxNew": 152297.6,
+    "n.takeNew": 1707702.4
+   }
+  },
+  {
+   "name": "Gross on the document above the parts: basic 50,000 and gross 1,00,000 a month; the 50,000 gap is counted as taxable allowance, so gross is 12,00,000 a year",
+   "in": {
+    "basis": "month",
+    "basic": 50000,
+    "gross": 100000
+   },
+   "expect": {
+    "n.gross": 1200000
+   }
+  },
+  {
+   "name": "Variable pay sits outside a fixed gross: basic 50,000 + bonus 10,000 with a stated gross of 50,000 a month; parts exceed gross so gross is 60,000 x 12 = 7,20,000",
+   "in": {
+    "basis": "month",
+    "basic": 50000,
+    "bonus": 10000,
+    "gross": 50000
+   },
+   "expect": {
+    "n.gross": 720000
+   }
+  },
+  {
+   "name": "Nothing entered shows the empty state",
+   "in": {},
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

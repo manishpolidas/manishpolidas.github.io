@@ -9,6 +9,7 @@ CHECKED = "2026-12-09"
 PORTAL = "https://www.incometax.gov.in/"
 
 CSS = """
+.lang-g,.lang-g h1,.lang-g h2,.lang-g h3,.lang-sw a,.lang-sw span,.lang-idx b{font-family:Barlow,"Noto Sans Devanagari","Noto Sans Tamil","Noto Sans Telugu","Noto Sans Bengali","Noto Sans Gujarati","Noto Sans Kannada","Noto Sans Malayalam","Nirmala UI",Mangal,Latha,Gautami,Vrinda,Shruti,Tunga,Kartika,system-ui,sans-serif}
 .lang-g{max-width:760px;font-size:18px;line-height:1.85}
 .lang-g h1.lang-h1{font-size:clamp(28px,5vw,44px);line-height:1.4;letter-spacing:0;max-width:none}
 .lang-g h2{font-size:clamp(21px,3.4vw,26px);line-height:1.5;letter-spacing:0;margin:0 0 10px;padding-bottom:8px;border-bottom:2px solid var(--ink)}

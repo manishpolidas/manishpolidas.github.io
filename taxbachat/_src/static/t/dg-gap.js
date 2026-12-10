@@ -88,13 +88,13 @@
     }).join("") + "</ol>" : '<p><b>Nothing to fix.</b> Every check scored full marks.</p>';
     var card = TB.dg.gapCard(score, word);
     var rows = items.map(function (x) {
-      return { cls: x.na ? "mu" : "", cells: [x.label, String(x.pts), String(x.max), x.note] };
+      return { cls: x.na ? "mu" : "", cells: [x.label + ". " + x.note, String(x.pts), String(x.max)] };
     });
 
     return {
       verdict: "Your tax gap score: <em>" + score + " out of 100</em>",
       sub: word + ". " + (gap ? "You may be leaving about <b>" + T.money(gap) + "</b> a year on the table (an estimate)." : "On these answers, the estimate of tax left on the table is ₹0."),
-      table: { head: ["What we checked", "Points", "Out of", "Why"], rows: rows, foot: ["Your score", String(score), "100", ""] },
+      table: { head: ["What we checked, and why", "Points", "Out of"], rows: rows, foot: ["Your score", String(score), "100"] },
       html: plan + TB.dg.cardHtml(),
       notes: ["The rupee figure is an estimate from round figures, not a promise. It is the tax you pay now less the tax in the cheaper regime if you claimed what you left out. It assumes " +
         T.money(MEAL) + " of meal vouchers, employer NPS at 14% (new) or 10% (old) of basic pay with basic at half of pay, 80C ₹1.5 lakh, own NPS ₹50,000, 80D ₹25,000 for you and for your parents, home-loan interest of ₹1 lakh and HRA of 10% of pay where they apply."],

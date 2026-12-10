@@ -25,9 +25,9 @@ def tools(ui):
         fs("Your family",
            fld("ages", "Ages of the people you cover, you first", "You, then your spouse, then children: 35, 33, 5",
                "35, 33, 5", kind="text")
-           + sel("tier", "Where you live", [("metro", "A metro (Delhi, Mumbai, Chennai, Kolkata, Bengaluru, Hyderabad)"),
+           + sel("tier", "Where you live", [("metro", "A metro city"),
                                            ("big", "Another large city"), ("other", "A smaller city or town")],
-                 "Hospital costs differ by city")
+                 "Delhi, Mumbai, Chennai, Kolkata, Bengaluru, Hyderabad count as metros")
            + chk("cond", "Someone in the family has a pre-existing condition", "Diabetes, heart disease and the like")
            + chk("parents", "I also cover my parents", "They need their own policy, and have their own 80D limit")
            + fld("pages", "Parents’ ages", "Only used if you cover your parents", "65, 62", kind="text")

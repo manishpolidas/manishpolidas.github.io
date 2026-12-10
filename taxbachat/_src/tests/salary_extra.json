@@ -1,0 +1,173 @@
+{
+ "page": "relocation-allowance-calculator/",
+ "fn": "relocation-allowance-calculator",
+ "cases": [
+  {
+   "name": "Nothing typed: empty",
+   "in": {},
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Transfer, bills: fares 40,000 + goods 60,000 + insurance 5,000 + 10-day hotel 90,000 are free (195,000); lump 1,00,000 + bonus 2,00,000 taxable = 3,00,000; tax on 17.25L to 20.25L: 2.75L*20%+0.25L*25%=61,250, +4% = 63,700",
+   "in": {
+    "kind": "transfer",
+    "mode": "bills",
+    "travel": 40000,
+    "goods": 60000,
+    "insur": 5000,
+    "hotel": 90000,
+    "hotel_days": 10,
+    "lump": 100000,
+    "lump_spent": 0,
+    "bonus": 200000,
+    "salary": 1800000,
+    "regime": "new"
+   },
+   "expect": {
+    "n.total": 495000,
+    "n.free": 195000,
+    "n.taxable": 300000,
+    "n.extra": 63700,
+    "verdict": "~₹3,00,000"
+   }
+  },
+  {
+   "name": "Hotel 20 days, bill 1,00,000, salary 18L: over 15 days so valued at lower of bill and 24%*18L*20/365 = 23,671",
+   "in": {
+    "hotel": 100000,
+    "hotel_days": 20,
+    "salary": 1800000
+   },
+   "expect": {
+    "n.taxable": 23671,
+    "n.hv": 23671
+   }
+  },
+  {
+   "name": "Hotel 15 days on transfer: tax-free, nothing taxable",
+   "in": {
+    "hotel": 150000,
+    "hotel_days": 15,
+    "salary": 1800000
+   },
+   "expect": {
+    "n.taxable": 0,
+    "n.free": 150000
+   }
+  },
+  {
+   "name": "Hotel 16 days: 24%*18L*16/365 = 18,937 taxable of a 1,50,000 bill",
+   "in": {
+    "hotel": 150000,
+    "hotel_days": 16,
+    "salary": 1800000
+   },
+   "expect": {
+    "n.taxable": 18937
+   }
+  },
+  {
+   "name": "New job (not a transfer): fares 50,000 counted taxable; no salary so no extra tax",
+   "in": {
+    "kind": "join",
+    "travel": 50000
+   },
+   "expect": {
+    "n.taxable": 50000,
+    "n.extra": 0
+   }
+  },
+  {
+   "name": "Cash allowance, no bills: fares 30,000 + lump 1,00,000 (40,000 spent) all taxable = 1,30,000",
+   "in": {
+    "mode": "cash",
+    "bills": false,
+    "travel": 30000,
+    "lump": 100000,
+    "lump_spent": 40000
+   },
+   "expect": {
+    "n.taxable": 130000
+   }
+  },
+  {
+   "name": "Cash allowance with bills: lump 1,00,000 of which 40,000 spent with bills: 60,000 taxable, 40,000 free",
+   "in": {
+    "mode": "cash",
+    "bills": true,
+    "lump": 100000,
+    "lump_spent": 40000
+   },
+   "expect": {
+    "n.taxable": 60000,
+    "n.free": 40000
+   }
+  },
+  {
+   "name": "Rent deposit 1,00,000 at 9% for 6 months: interest 100000*9%*6/12 = 4,500 taxable",
+   "in": {
+    "deposit": 100000,
+    "rate": 9,
+    "deposit_months": 6
+   },
+   "expect": {
+    "n.taxable": 4500
+   }
+  },
+  {
+   "name": "Deposit 15,000 is under 20,000: nothing taxable",
+   "in": {
+    "deposit": 15000,
+    "rate": 9
+   },
+   "expect": {
+    "n.taxable": 0
+   }
+  },
+  {
+   "name": "Brokerage 50,000 taxable; salary 18L adds 50,000*20%*1.04 = 10,400",
+   "in": {
+    "brok": 50000,
+    "salary": 1800000
+   },
+   "expect": {
+    "n.taxable": 50000,
+    "n.extra": 10400
+   }
+  },
+  {
+   "name": "Clawback: bonus 2,00,000 fully repaid same year; tax 19.25L=1,85,000 minus 17.25L=1,45,000 = 40,000, +4% = 41,600 saved",
+   "in": {
+    "bonus": 200000,
+    "repaid": 200000,
+    "salary": 1800000
+   },
+   "expect": {
+    "n.extra": 41600,
+    "n.claw": 41600
+   }
+  },
+  {
+   "name": "Repaying more bonus than received is rejected",
+   "in": {
+    "bonus": 100000,
+    "repaid": 200000
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Lump spent above lump is rejected",
+   "in": {
+    "lump": 100000,
+    "lump_spent": 150000
+   },
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

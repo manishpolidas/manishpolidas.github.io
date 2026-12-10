@@ -1,0 +1,114 @@
+{
+ "page": "it-employee-tax-planner/",
+ "fn": "it-employee-tax-planner",
+ "cases": [
+  {
+   "name": "Nothing typed: empty",
+   "in": {},
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Fixed 12L only: new regime taxable 11.25L is under the 12L rebate = 0; old 11.5L: 12,500+1,00,000+45,000=1,57,500 +4% = 1,63,800; new wins by 1,63,800",
+   "in": {
+    "fixed": 1200000
+   },
+   "expect": {
+    "n.newTax": 0,
+    "n.oldTax": 163800,
+    "n.best": 0,
+    "n.diff": 163800,
+    "n.tdsMonth": 0
+   }
+  },
+  {
+   "name": "Example: 30L+3L bonus+8L RSU, new taxable 40.25L: 3,00,000+16.25L*30%=7,87,500 +4% = 8,19,000; old (HRA 3L, 80C 1.44L, taxable 36.06L) 8,94,300 +4% = 9,30,072; diff 1,11,072",
+   "in": {
+    "fixed": 3000000,
+    "bonus": 300000,
+    "rsu": 800000,
+    "basic": 1200000,
+    "epf": 144000,
+    "epfer": 144000,
+    "hra": 500000,
+    "rent": 420000,
+    "city": "metro"
+   },
+   "expect": {
+    "n.newTax": 819000,
+    "n.oldTax": 930072,
+    "n.diff": 111072,
+    "n.best": 0,
+    "n.hra": 300000
+   }
+  },
+  {
+   "name": "TDS: fixed 30L alone new: 3,00,000+5.25L*30%=4,57,500 +4% = 4,75,800, a month 39,650; bonus adds 3L*30%*1.04 = 93,600; RSU 8L*30%*1.04 = 2,49,600",
+   "in": {
+    "fixed": 3000000,
+    "bonus": 300000,
+    "rsu": 800000
+   },
+   "expect": {
+    "n.tdsMonth": 39650,
+    "n.addB": 93600,
+    "n.addR": 249600
+   }
+  },
+  {
+   "name": "ESOP 5L on top of 30L: 5L*30%*1.04 = 1,56,000",
+   "in": {
+    "fixed": 3000000,
+    "esop": 500000
+   },
+   "expect": {
+    "n.addE": 156000
+   }
+  },
+  {
+   "name": "Employer PF 6L + NPS 3L = 9L, 1.5L over the 7.5L cap; new gross 31.5L - 75,000 - basic assumed 40% of 30L = 12L so NPS deduction 14% = 1,68,000, taxable 29,07,000: 3,00,000+5,07,000*30% = 4,52,100 +4% = 4,70,184",
+   "in": {
+    "fixed": 3000000,
+    "epfer": 600000,
+    "enps": 300000
+   },
+   "expect": {
+    "n.capOver": 150000,
+    "n.newTax": 470184
+   }
+  },
+  {
+   "name": "Old regime wins: 15L, basic 7.5L, PF 90k + 80C 60k, 80D 25k, rent 3.6L vs HRA 3L (HRA 2,85,000), loan interest 2L: taxable 7.9L = 12,500+58,000 = 70,500 +4% = 73,320; new 14.25L = 93,750 +4% = 97,500; diff 24,180",
+   "in": {
+    "fixed": 1500000,
+    "basic": 750000,
+    "epf": 90000,
+    "c80": 60000,
+    "d80": 25000,
+    "hra": 300000,
+    "rent": 360000,
+    "city": "metro",
+    "home": 200000
+   },
+   "expect": {
+    "n.oldTax": 73320,
+    "n.newTax": 97500,
+    "n.best": 1,
+    "n.diff": 24180,
+    "n.hra": 285000,
+    "n.topSave": 24180
+   }
+  },
+  {
+   "name": "Basic pay above fixed pay is rejected",
+   "in": {
+    "fixed": 500000,
+    "basic": 600000
+   },
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

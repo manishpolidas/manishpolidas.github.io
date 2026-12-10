@@ -685,6 +685,10 @@
     return my.csvRows({ now: Date.now(), off: -new Date().getTimezoneOffset(), year: view, name: cur.name,
       track: my.track(entry(trackerAll(store))), saved: my.saved(store, ui.tools) });
   };
+  TB.T.excelBtn($("my-csv"), function () {
+    TB.T.xlsx(ui.csv(), "taxbachat-" + view + "-report.xlsx", "My report " + view);
+    say("my-out-msg", "Downloaded <b>taxbachat-" + esc(view) + "-report.xlsx</b>. Open it in Excel, Google Sheets or Numbers.");
+  });
   $("my-csv").addEventListener("click", function () {
     download(my.csvText(ui.csv()), "taxbachat-" + view + "-report.csv", "text/csv;charset=utf-8");
     say("my-out-msg", "Downloaded <b>taxbachat-" + esc(view) + "-report.csv</b>. Open it in Excel, Google Sheets or Numbers.");

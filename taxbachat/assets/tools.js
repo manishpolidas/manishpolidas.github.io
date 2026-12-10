@@ -20,7 +20,7 @@
      n        {key: number} the figures tests check
      text     plain text for "Copy result" (made from the verdict and rows if absent)
      share    the WhatsApp message (made from the verdict if absent); the link is added
-     csv      [[...]] rows for "Download CSV"
+     csv      [[...]] rows for "Download CSV" and "Download Excel"
    Escape anything the user typed with TB.esc before putting it in HTML.
 
    Rows the user can add (UI.rep in Python): fields are named like amt_1, amt_2; T.list(v, "key") gives
@@ -76,6 +76,116 @@
     a.href = URL.createObjectURL(new Blob([text], { type: "text/csv" }));
     a.download = name || "taxbachat.csv";
     D.body.appendChild(a); a.click(); a.remove();
+  };
+  // ---- Excel export: TB.xlsx(sheets, filename) downloads a real .xlsx; TB.xlsx.build(sheets) returns its bytes.
+  // sheets: [{name, rows}], rows: arrays of cells (string or number). Money strings such as "₹1,23,456" become
+  // numbers. The first row is bold. A minimal OOXML package, zipped with STORE (no compression), no libraries.
+  var X = (TB.xlsx = function (sheets, filename) {
+    var bytes = X.build(sheets), a = D.createElement("a");
+    a.href = URL.createObjectURL(new Blob([bytes], { type: X.mime }));
+    a.download = filename || "taxbachat.xlsx";
+    D.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+  });
+  X.mime = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+  var enc = function (s) {
+    if (window.TextEncoder) return new TextEncoder().encode(s);
+    var u = unescape(encodeURIComponent(s)), b = new Uint8Array(u.length);
+    for (var i = 0; i < u.length; i++) b[i] = u.charCodeAt(i);
+    return b;
+  };
+  var crcT;
+  X.crc32 = function (b) {
+    if (!crcT) { crcT = []; for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; crcT[n] = c >>> 0; } }
+    var r = 0xFFFFFFFF;
+    for (var i = 0; i < b.length; i++) r = crcT[(r ^ b[i]) & 255] ^ (r >>> 8);
+    return (r ^ 0xFFFFFFFF) >>> 0;
+  };
+  X.esc = function (s) {
+    return String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F￾￿]/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  };
+  // Sheet names: at most 31 characters, none of [ ] : * ? / \, not empty, not starting or ending with ', and unique.
+  X.sheetName = function (name, taken) {
+    var s = String(name == null ? "" : name).replace(/[\[\]:*?\/\\]/g, " ").replace(/\s+/g, " ").trim().replace(/^'+|'+$/g, "").trim().slice(0, 31).trim();
+    if (!s || s.toLowerCase() === "history") s = "Sheet";
+    var base = s, k = 1;
+    while (taken && taken.indexOf(s.toLowerCase()) >= 0) { k++; s = base.slice(0, 31 - String(k).length - 1) + " " + k; }
+    if (taken) taken.push(s.toLowerCase());
+    return s;
+  };
+  // "₹1,23,456" -> 123456, "-₹500" -> -500, "Rs 1,000.50" -> 1000.5; anything else stays text.
+  X.num = function (c) {
+    if (typeof c === "number") return isFinite(c) ? c : null;
+    var m = /^\s*([-−–]?)\s*(?:₹|Rs\.?|INR)?\s*([-−–]?)\s*(\d{1,3}(?:,\d{2})*(?:,\d{3})|\d+)(\.\d+)?\s*$/.exec(String(c));
+    if (!m || (m[1] && m[2])) return null;
+    var d = m[3].replace(/,/g, "");
+    if (d.length > 15 || (d.length > 1 && d.charAt(0) === "0")) return null;
+    return (m[1] || m[2] ? -1 : 1) * Number(d + (m[4] || ""));
+  };
+  var col = function (i) { var s = ""; for (i++; i > 0; i = Math.floor((i - 1) / 26)) s = String.fromCharCode(65 + ((i - 1) % 26)) + s; return s; };
+  var sheetXml = function (rows) {
+    var w = [], out = [];
+    rows.forEach(function (row, ri) {
+      if (!row || !row.length) return;
+      var cs = [];
+      row.forEach(function (c, ci) {
+        if (c == null || c === "") return;
+        var ref = col(ci) + (ri + 1), n = X.num(c), st = ri === 0 ? ' s="1"' : "", len;
+        if (n != null) { cs.push('<c r="' + ref + '"' + st + "><v>" + n + "</v></c>"); len = String(n).length + 2; }
+        else { c = String(c); cs.push('<c r="' + ref + '"' + st + ' t="inlineStr"><is><t xml:space="preserve">' + X.esc(c) + "</t></is></c>"); len = Math.max.apply(null, c.split(/\r?\n/).map(function (l) { return l.length; })); }
+        if (!(w[ci] >= len)) w[ci] = len;
+      });
+      if (cs.length) out.push('<row r="' + (ri + 1) + '">' + cs.join("") + "</row>");
+    });
+    var cols = "";
+    w.forEach(function (n, i) { if (n != null) cols += '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + Math.max(8, Math.min(60, n + 2)) + '" customWidth="1"/>'; });
+    return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+      (cols ? "<cols>" + cols + "</cols>" : "") + "<sheetData>" + out.join("") + "</sheetData></worksheet>";
+  };
+  X.build = function (sheets) {
+    if (!sheets || !sheets.length) sheets = [{ name: "Sheet1", rows: [] }];
+    var H = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n', NS = "http://schemas.openxmlformats.org/", taken = [];
+    var names = sheets.map(function (s) { return X.sheetName(s.name, taken); });
+    var parts = [
+      ["[Content_Types].xml", H + '<Types xmlns="' + NS + 'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' +
+        sheets.map(function (s, i) { return '<Override PartName="/xl/worksheets/sheet' + (i + 1) + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'; }).join("") + "</Types>"],
+      ["_rels/.rels", H + '<Relationships xmlns="' + NS + 'package/2006/relationships"><Relationship Id="rId1" Type="' + NS + 'officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+      ["xl/workbook.xml", H + '<workbook xmlns="' + NS + 'spreadsheetml/2006/main" xmlns:r="' + NS + 'officeDocument/2006/relationships"><sheets>' +
+        names.map(function (n, i) { return '<sheet name="' + X.esc(n) + '" sheetId="' + (i + 1) + '" r:id="rId' + (i + 1) + '"/>'; }).join("") + "</sheets></workbook>"],
+      ["xl/_rels/workbook.xml.rels", H + '<Relationships xmlns="' + NS + 'package/2006/relationships">' +
+        sheets.map(function (s, i) { return '<Relationship Id="rId' + (i + 1) + '" Type="' + NS + 'officeDocument/2006/relationships/worksheet" Target="worksheets/sheet' + (i + 1) + '.xml"/>'; }).join("") +
+        '<Relationship Id="rId' + (sheets.length + 1) + '" Type="' + NS + 'officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+      ["xl/styles.xml", H + '<styleSheet xmlns="' + NS + 'spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>']
+    ];
+    sheets.forEach(function (s, i) { parts.push(["xl/worksheets/sheet" + (i + 1) + ".xml", sheetXml(s.rows || [])]); });
+    var loc = [], cen = [], off = 0, u16 = function (n) { return [n & 255, (n >>> 8) & 255]; }, u32 = function (n) { return [n & 255, (n >>> 8) & 255, (n >>> 16) & 255, (n >>> 24) & 255]; };
+    parts.forEach(function (p) {
+      var nm = enc(p[0]), data = enc(p[1]), crc = X.crc32(data), sz = data.length;
+      var common = [].concat(u16(20), u16(0x0800), u16(0), u16(0), u16(0x21), u32(crc), u32(sz), u32(sz), u16(nm.length), u16(0));
+      var lh = new Uint8Array([].concat([0x50, 0x4B, 3, 4], common));
+      loc.push(lh, nm, data);
+      cen.push(new Uint8Array([].concat([0x50, 0x4B, 1, 2], u16(20), common, u16(0), u16(0), u16(0), u32(0), u32(off))), nm);
+      off += lh.length + nm.length + sz;
+    });
+    var csz = 0; cen.forEach(function (c) { csz += c.length; });
+    var end = new Uint8Array([].concat([0x50, 0x4B, 5, 6], u16(0), u16(0), u16(parts.length), u16(parts.length), u32(csz), u32(off), u16(0)));
+    var all = loc.concat(cen, [end]), len = 0; all.forEach(function (c) { len += c.length; });
+    var res = new Uint8Array(len), p = 0; all.forEach(function (c) { res.set(c, p); p += c.length; });
+    return res;
+  };
+  // A report's rows (the same ones the CSV holds) as a one-sheet workbook: TB.T.xlsx(rows, "name.xlsx", "Sheet title").
+  T.xlsx = function (rows, name, title) { X([{ name: title || "TaxBachat", rows: rows }], name || "taxbachat.xlsx"); };
+  // Puts a "Download Excel" button next to a "Download CSV" button, and returns it.
+  T.excelBtn = function (csvBtn, fn) {
+    if (!csvBtn) return null;
+    var old = csvBtn.parentNode.querySelector(".xlsxbtn");
+    if (old) return old;
+    var b = D.createElement("button");
+    b.type = "button"; b.className = csvBtn.className + " xlsxbtn"; b.textContent = "Download Excel (.xlsx)"; b.hidden = csvBtn.hidden;
+    b.addEventListener("click", function (e) { e.preventDefault(); fn(); });
+    csvBtn.parentNode.insertBefore(b, csvBtn.nextSibling);
+    return b;
   };
   T.data = function () { var el = $("tb-data"); return el ? JSON.parse(el.textContent) : null; };
 
@@ -250,6 +360,7 @@
       slot("tnotes", on && r.notes && r.notes.length, on && r.notes ? r.notes.map(function (n) { return "<p>" + n + "</p>"; }).join("") : "");
       ["tcopy", "twa", "tlink", "tprint"].forEach(function (id) { var b = $(id); if (b) b.disabled = !on; });
       var csv = $("tcsv"); if (csv) csv.hidden = !(on && r.csv);
+      var xb = csv && csv.parentNode.querySelector(".xlsxbtn"); if (xb) xb.hidden = csv.hidden;
     }
 
     var timer;
@@ -368,6 +479,7 @@
     on("twa", function () { var r = ctx.last; TB.whatsapp((r.share || T.strip(r.verdict)) + " " + link()); });
     on("tprint", function () { window.print(); });
     on("tcsv", function () { if (ctx.last.csv) T.csv(ctx.last.csv, slug + ".csv"); });
+    T.excelBtn($("tcsv"), function () { if (ctx.last && !ctx.last.empty && ctx.last.csv) T.xlsx(ctx.last.csv, slug + ".xlsx", slug); });
     var fav = $("tfav");
     if (fav) {
       var paintFav = function () { var x = T.favs().indexOf(slug) >= 0; fav.setAttribute("aria-pressed", x); fav.lastChild.textContent = x ? "In your favourites" : "Add to favourites"; };

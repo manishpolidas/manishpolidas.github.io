@@ -60,15 +60,15 @@ def tools(ui):
         ["High", "A rule is clearly not met, or the gap against the department’s own records is large. An adjustment or notice is likely if you file as entered."],
         ["Medium", "A gap or a pattern the department’s checks often pick up. Worth fixing or keeping proof."],
         ["Low", "A reminder. It rarely triggers a notice on its own."]])
-    rules = ui.table(["Rule used here", "Basis", "Status"], [
-        ["Income lower than AIS by more than ₹1,000 and 1%", "This page’s own cut-off. High if you report nothing for that head, or the gap is ₹10,000 and 10% or more.", "Our rule of thumb"],
-        ["TDS claimed above Form 26AS", "Credit is given for tax that shows against your PAN. High if the excess is ₹1,000 or more.", "Our rule of thumb"],
-        ["Landlord’s PAN when rent is over ₹1 lakh a year", "Part of the HRA declaration (Form 124, once 12BB) and Rule 279.", "From this site’s HRA page, checked 2026-12-08; not re-read at the source today"],
-        ["Cash donations above ₹2,000 get no 80G deduction", "Section 80G (now 133).", "From this site’s 80G page, checked 2026-12-08"],
-        ["Deductions in the return above Form 16", "A claim you make only in the return needs proof if asked.", "Our rule of thumb"],
-        ["Large refund: ₹50,000 and half your TDS (High: ₹1 lakh and 80%)", "Big refunds get a closer look.", "Our rule of thumb"],
-        ["Big transactions: ₹10 lakh each (₹30 lakh for property)", "Levels at which banks, registrars and card companies report to the department. High if they add up to more than your reported income.", "Unverified: check the current reporting rules"],
-        ["Business person using the old regime must file the option form on time", "Form 10-IEA under the old rules; the Act, 2025 form number is not confirmed here.", "See the regime pages"],
+    rules = ui.bullets([
+        "<b>Income lower than AIS by more than ₹1,000 and 1%.</b> This page’s own cut-off. High if you report nothing for that head, or the gap is ₹10,000 and 10% or more. <i>Status: Our rule of thumb.</i>",
+        "<b>TDS claimed above Form 26AS.</b> Credit is given for tax that shows against your PAN. High if the excess is ₹1,000 or more. <i>Status: Our rule of thumb.</i>",
+        "<b>Landlord’s PAN when rent is over ₹1 lakh a year.</b> Part of the HRA declaration (Form 124, once 12BB) and Rule 279. <i>Status: From this site’s HRA page, checked 2026-12-08; not re-read at the source today.</i>",
+        "<b>Cash donations above ₹2,000 get no 80G deduction.</b> Section 80G (now 133). <i>Status: From this site’s 80G page, checked 2026-12-08.</i>",
+        "<b>Deductions in the return above Form 16.</b> A claim you make only in the return needs proof if asked. <i>Status: Our rule of thumb.</i>",
+        "<b>Large refund: ₹50,000 and half your TDS (High: ₹1 lakh and 80%).</b> Big refunds get a closer look. <i>Status: Our rule of thumb.</i>",
+        "<b>Big transactions: ₹10 lakh each (₹30 lakh for property).</b> Levels at which banks, registrars and card companies report to the department. High if they add up to more than your reported income. <i>Status: Unverified: check the current reporting rules.</i>",
+        "<b>Business person using the old regime must file the option form on time.</b> Form 10-IEA under the old rules; the Act, 2025 form number is not confirmed here. <i>Status: See the regime pages.</i>",
     ])
     return [dict(
         slug="tax-notice-risk-checker",

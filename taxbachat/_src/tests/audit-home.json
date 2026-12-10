@@ -1,0 +1,38 @@
+{
+ "page": "",
+ "fn": "",
+ "cases": [
+  {
+   "name": "Buttons appear on every break row: three buttons each, in a labelled group, none pressed",
+   "eval": "\nwindow.aut = {\n  q: function (s) { return document.querySelector(s); },\n  qa: function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); },\n  check: function (c) { var bad = c.filter(function (x) { return !x[0]; }).map(function (x) { return x[1]; }); return bad.length ? bad.join(\"; \") : true; },\n  load: function () {\n    if (TB.audit && TB.audit.mount) { TB.audit.mount(); return true; }\n    var src = document.querySelector('script[src*=\"site.js\"]').src.replace(\"site.js\", \"mylist.js\"), x = new XMLHttpRequest();\n    x.open(\"GET\", src, false); x.send(); (0, eval)(x.responseText); return !!(TB.audit && TB.audit.mount);\n  },\n  vis: function () { return aut.qa(\"#fed .ir\").filter(function (r) { return !r.hasAttribute(\"data-au-hide\") && !r.hidden; }).map(function (r) { return r.querySelector(\".sv\").getAttribute(\"data-s\"); }); },\n  click: function (sel) { var b = document.querySelector(sel); b.click(); return b; }\n};\nlocalStorage.clear(); sessionStorage.clear();\naut.check([[aut.load(), \"mylist.js didn't load\"], [aut.qa(\"#fed .ir .au\").length > 100, \"buttons on every row: \" + aut.qa(\"#fed .ir .au\").length]])"
+  },
+  {
+   "name": "Each group is accessible: role group, a label naming the break, aria-pressed on all three, one tab stop (tabindex 0 on one, -1 on the others)",
+   "eval": "var g = aut.q('#fed .ir .au'), btn = g.querySelectorAll(\"button\"), name = g.parentNode.querySelector(\".nm\").textContent;\naut.check([[g.getAttribute(\"role\") === \"group\", \"role\"], [g.getAttribute(\"aria-label\") === \"Your status for \" + name, \"label \" + g.getAttribute(\"aria-label\")], [btn.length === 3 && btn[0].textContent === \"Applied\" && btn[1].textContent === \"Not applicable\" && btn[2].textContent === \"Interested\", \"three labels\"],\n  [[].every.call(btn, function (b) { return b.getAttribute(\"aria-pressed\") === \"false\" && b.tagName === \"BUTTON\"; }), \"native buttons, not pressed\"], [[].filter.call(btn, function (b) { return b.tabIndex === 0; }).length === 1, \"one tab stop\"]])"
+  },
+  {
+   "name": "Clicking a button marks the break: pressed, stored in tb-audit, and the Save button and tb-list are untouched",
+   "eval": "var slug = aut.q(\"#fed .ir .sv\").getAttribute(\"data-s\"), g = aut.q('#fed .au[data-au=\"' + slug + '\"]');\ng.querySelector('[data-st=\"i\"]').click();\nvar raw = JSON.parse(localStorage.getItem(\"tb-audit\"));\naut.check([[raw.s[slug].s === \"i\", \"stored \" + localStorage.getItem(\"tb-audit\")], [g.querySelector('[data-st=\"i\"]').getAttribute(\"aria-pressed\") === \"true\" && g.querySelector('[data-st=\"a\"]').getAttribute(\"aria-pressed\") === \"false\", \"pressed\"], [localStorage.getItem(\"tb-list\") === null, \"tb-list not written\"],\n  [g.querySelector('[data-st=\"i\"]').tabIndex === 0, \"the pressed one is the tab stop\"]])"
+  },
+  {
+   "name": "Pressing the same button again clears it; pressing another replaces it (a, then n)",
+   "eval": "var slug = aut.q(\"#fed .ir .sv\").getAttribute(\"data-s\"), g = aut.q('#fed .au[data-au=\"' + slug + '\"]');\ng.querySelector('[data-st=\"i\"]').click();\nvar cleared = localStorage.getItem(\"tb-audit\") === null && g.querySelector('[data-st=\"i\"]').getAttribute(\"aria-pressed\") === \"false\";\ng.querySelector('[data-st=\"a\"]').click(); g.querySelector('[data-st=\"n\"]').click();\naut.check([[cleared, \"cleared\"], [JSON.parse(localStorage.getItem(\"tb-audit\")).s[slug].s === \"n\", \"now n\"], [g.querySelector('[data-st=\"a\"]').getAttribute(\"aria-pressed\") === \"false\", \"a released\"]])"
+  },
+  {
+   "name": "Synced across tabs: a change to tb-audit made elsewhere (a storage event) repaints the buttons",
+   "eval": "localStorage.clear(); TB.audit.changed();\nvar slug = aut.q(\"#fed .ir .sv\").getAttribute(\"data-s\");\nlocalStorage.setItem(\"tb-audit\", JSON.stringify({ v: 1, s: (function () { var o = {}; o[slug] = { s: \"a\", at: 1 }; return o; })() }));\ndispatchEvent(new StorageEvent(\"storage\", { key: \"tb-audit\" }));\naut.check([[aut.q('#fed .au[data-au=\"' + slug + '\"] [data-st=\"a\"]').getAttribute(\"aria-pressed\") === \"true\", \"repainted from storage\"]])"
+  },
+  {
+   "name": "Keyboard: arrow keys move between the three buttons of a row and the tab stop follows; Enter or Space (a button click) marks",
+   "eval": "localStorage.clear(); TB.audit.changed();\nvar g = aut.q(\"#fed .au\"), b = g.querySelectorAll(\"button\"); b[0].focus();\nb[0].dispatchEvent(new KeyboardEvent(\"keydown\", { key: \"ArrowRight\", bubbles: true }));\nvar one = document.activeElement === b[1] && b[1].tabIndex === 0 && b[0].tabIndex === -1;\nb[1].dispatchEvent(new KeyboardEvent(\"keydown\", { key: \"ArrowLeft\", bubbles: true }));\nb[0].dispatchEvent(new KeyboardEvent(\"keydown\", { key: \"ArrowLeft\", bubbles: true }));\naut.check([[one, \"right moved to the second\"], [document.activeElement === b[2], \"left from the first wraps to the last\"]])"
+  },
+  {
+   "name": "Filter Only Interested: with 3 breaks marked (i, a, n) only the Interested row shows; hide Not applicable hides the n one; Not yet decided shows the rest",
+   "eval": "localStorage.clear();\nvar rows = aut.vis(), total = rows.length;\nTB.audit.set(rows[0], \"i\"); TB.audit.set(rows[1], \"a\"); TB.audit.set(rows[2], \"n\");\naut.click('.au-f [data-v=\"i\"]'); var onlyI = aut.vis();\naut.click('.au-f [data-v=\"u\"]'); var und = aut.vis();\naut.click('.au-f [data-v=\"all\"]'); aut.click('.au-f [data-h]'); var noN = aut.vis();\nvar pressed = aut.q('.au-f [data-h]').getAttribute(\"aria-pressed\");\naut.click('.au-f [data-h]'); var allBack = aut.vis();\naut.check([[onlyI.join() === rows[0], \"only interested: \" + onlyI.length], [und.length === total - 3 && und.indexOf(rows[0]) < 0, \"undecided \" + und.length + \" of \" + total], [noN.length === total - 1 && noN.indexOf(rows[2]) < 0, \"hide n \" + noN.length], [pressed === \"true\", \"toggle pressed\"], [allBack.length === total, \"all back\"],\n  [/hidden by your status filter/.test(aut.q(\"#au-n\").textContent) === false, \"message when nothing hidden: \" + aut.q(\"#au-n\").textContent]])"
+  },
+  {
+   "name": "Filters compose with the page's own search: the status filter uses its own attribute, so a row the search hides stays hidden and clearing the status filter doesn't show it",
+   "eval": "localStorage.clear(); TB.audit.changed();\nvar r = aut.q(\"#fed .ir\"); r.hidden = true; aut.click('.au-f [data-v=\"u\"]'); aut.click('.au-f [data-v=\"all\"]');\nvar still = r.hidden === true && !r.hasAttribute(\"data-au-hide\"); r.hidden = false;\naut.check([[still, \"row stays under the page's control\"]])"
+  }
+ ]
+}

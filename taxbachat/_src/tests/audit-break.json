@@ -1,0 +1,14 @@
+{
+ "page": "section-80c/",
+ "fn": "",
+ "cases": [
+  {
+   "name": "A break page gets the status buttons under Save: one group, labelled by the question, with the break's slug and three buttons",
+   "eval": "\nwindow.aut = {\n  q: function (s) { return document.querySelector(s); },\n  qa: function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); },\n  check: function (c) { var bad = c.filter(function (x) { return !x[0]; }).map(function (x) { return x[1]; }); return bad.length ? bad.join(\"; \") : true; },\n  load: function () {\n    if (TB.audit && TB.audit.mount) { TB.audit.mount(); return true; }\n    var src = document.querySelector('script[src*=\"site.js\"]').src.replace(\"site.js\", \"mylist.js\"), x = new XMLHttpRequest();\n    x.open(\"GET\", src, false); x.send(); (0, eval)(x.responseText); return !!(TB.audit && TB.audit.mount);\n  },\n  vis: function () { return aut.qa(\"#fed .ir\").filter(function (r) { return !r.hasAttribute(\"data-au-hide\") && !r.hidden; }).map(function (r) { return r.querySelector(\".sv\").getAttribute(\"data-s\"); }); },\n  click: function (sel) { var b = document.querySelector(sel); b.click(); return b; }\n};\nlocalStorage.clear(); sessionStorage.clear();\naut.load();\nvar g = aut.q(\".au-p .au\");\naut.check([[aut.qa(\".au-p .au\").length === 1, \"one group on the break page\"], [g.getAttribute(\"data-au\") === \"section-80c\", \"slug\"], [g.getAttribute(\"aria-labelledby\") === \"au-t\", \"labelled by the question\"], [g.querySelectorAll(\"button\").length === 3, \"three buttons\"]])"
+  },
+  {
+   "name": "On a break page the status persists: Applied is stored, and after the buttons are built again they show it pressed, without doubling",
+   "eval": "aut.q(\".au-p .au\").querySelector('[data-st=\"a\"]').click();\nvar raw = JSON.parse(localStorage.getItem(\"tb-audit\"));\ndocument.querySelector(\".au-p\").remove(); TB.audit.mount();\nvar g2 = aut.q(\".au-p .au\");\naut.check([[raw.s[\"section-80c\"].s === \"a\", \"stored\"], [g2 && g2.querySelector('[data-st=\"a\"]').getAttribute(\"aria-pressed\") === \"true\", \"pressed again after remount\"], [document.querySelectorAll(\".au-p\").length === 1, \"not doubled\"]])"
+  }
+ ]
+}

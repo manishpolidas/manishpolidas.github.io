@@ -60,7 +60,7 @@
           "Be ready to show the claims behind it. " + a("refund-estimator") + "Refund estimator</a>.");
       }
 
-      var tx = [["x_cash", "cash deposits", 1e6], ["x_prop", "property", 3e6], ["x_forex", "foreign travel or remittance", 1e6], ["x_card", "credit-card spend", 1e6], ["x_inv", "share and fund purchases", 1e6]], hv = [], sum = 0;
+      var tx = [["x_cash", "cash deposits", 1e6], ["x_prop", "property", 45e5], ["x_forex", "foreign travel or remittance", 1e6], ["x_card", "credit-card spend", 1e6], ["x_inv", "share and fund purchases", 1e6]], hv = [], sum = 0;
       tx.forEach(function (t) { if (v[t[0]] >= t[2]) { hv.push(t[1] + " " + M(v[t[0]])); sum += v[t[0]]; } });
       if (hv.length) add("hv", sum > plan ? 3 : 2, "Big transactions", "These are reported to the department: " + hv.join(", ") + (sum > plan ? ". Together they are more than the " + M(plan) + " of income you plan to report." : ". Your reported income of " + M(plan) + " covers them."),
         "Be ready to say where the money came from (savings, sale, loan, gift).");

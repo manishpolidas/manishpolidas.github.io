@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 128,
+ "count": 130,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -886,6 +886,31 @@
    "empty": "Enter your gains so far and the holdings you could sell."
   },
   {
+   "slug": "which-regime-quiz",
+   "name": "Which regime quiz",
+   "group": "tax",
+   "blurb": "Eight questions, one answer: Old, New, or close enough that you should check with your own numbers.",
+   "url": "https://manishpolidas.github.io/taxbachat/which-regime-quiz/",
+   "keywords": [
+    "old or new regime",
+    "which regime should i choose",
+    "quiz",
+    "regime choice",
+    "old vs new quiz"
+   ],
+   "example": {
+    "band": "2500000",
+    "age": "0",
+    "rent": "50000",
+    "loan": "200000",
+    "c80": "150000",
+    "health": "50000",
+    "nps": "50000",
+    "enps": "0"
+   },
+   "empty": "Answer every question to see your verdict."
+  },
+  {
    "slug": "bonus-tax-calculator",
    "name": "Bonus tax calculator",
    "group": "salary",
@@ -1070,6 +1095,34 @@
     "age": "30"
    },
    "empty": "Paste a payslip or offer letter, choose a file, or type the figures."
+  },
+  {
+   "slug": "tax-gap-score",
+   "name": "Tax gap score",
+   "group": "tax",
+   "blurb": "Eleven quick questions give you a score out of 100 and an estimate of the tax you may be leaving on the table.",
+   "url": "https://manishpolidas.github.io/taxbachat/tax-gap-score/",
+   "keywords": [
+    "score",
+    "quiz",
+    "am i saving enough tax",
+    "tax checkup",
+    "missed deductions",
+    "tax health"
+   ],
+   "example": {
+    "band": "1750000",
+    "regime": "new",
+    "rent": "none",
+    "loan": "none",
+    "d80": "none",
+    "d80p": "none",
+    "nps": "no",
+    "c80": "none",
+    "f16": "yes",
+    "adv": "noother"
+   },
+   "empty": "Answer every question to see your score."
   },
   {
    "slug": "income-heads-finder",

@@ -177,7 +177,7 @@ def graph(url, title, desc, body, kind, modified, extra):
                   "dateModified": modified, "publisher": org})
     elif kind in ("break", "guide"):
         g.append({"@type": "Article", "headline": word_cut(h1 or title, 110), "description": desc, "url": url,
-                  "mainEntityOfPage": url, "dateModified": modified, "inLanguage": "en-IN",
+                  "mainEntityOfPage": url, "datePublished": modified, "dateModified": modified, "inLanguage": "en-IN",
                   "author": org, "publisher": org})
     if faq:
         g.append({"@type": "FAQPage", "mainEntity": [

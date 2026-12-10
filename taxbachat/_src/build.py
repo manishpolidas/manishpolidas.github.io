@@ -589,7 +589,7 @@ def footer():
     dls = "".join(f'<a href="{C.BASE}deadlines/{d["slug"]}/">{E(d["long"] if d["iso"] else d["label"])}</a>'
                   for d in C.DEADLINES.values())
     every = [
-        ("all/", f"All {len(BR)} breaks, A to Z"), ("", "The list, with filters"),
+        ("all/", f"All {len(OPEN)} open breaks, A to Z"), ("", "The list, with filters"),
         ("salary-simulator/", "Salary tax-saving simulator"), ("old-vs-new/", "Old vs new regime calculator"),
         ("sections/", "Old to new section finder"),
         ("new-for-2026-27/", "What changed for 2026-27"), ("states/", "Tax breaks by state"),
@@ -1065,11 +1065,11 @@ def build_all():
     jump = "".join(f'<a href="#l-{"0" if k == "#" else k}">{k}</a>' for k in letters)
     groups = "".join(f'<h2 class="letter" id="l-{"0" if k == "#" else k}">{k}</h2>{hl(v)}' for k, v in letters.items())
     body = (f'<main class="w"><article class="bp">{crumb((None, "A to Z"))}<h1>Every break, A to Z</h1>'
-            f'<p class="lede">All {len(BR)} income-tax breaks for tax year {C.TAX_YEAR} in one list. The list on the home '
+            f'<p class="lede">{count_words(BR)} income-tax breaks for tax year {C.TAX_YEAR} in one list; the ended ones are marked. The list on the home '
             f'page filters them by who you are, your regime and your state.</p><nav class="jump" aria-label="Letters">{jump}</nav>'
             f'{groups}</article></main>')
     page("all/", f"Every income-tax break in India, A to Z ({C.TAX_YEAR}) | {C.SITE_NAME}",
-         f"All {len(BR)} income-tax breaks in India for {C.TAX_YEAR}, A to Z.", body)
+         f"{count_words(BR)} income-tax breaks in India for {C.TAX_YEAR}, A to Z, with what each saves and its deadline.", body)
 
 
 def build_deadlines():
@@ -1105,15 +1105,34 @@ def build_deadlines():
         page(f"deadlines/{D['slug']}/", f"{D['title']} ({C.TAX_YEAR}) | {C.SITE_NAME}", lede, body)
 
 
+def count_words(items):
+    """'N open' or 'N open, M ended': open breaks are the count shown everywhere."""
+    n_end = sum(1 for b in items if b["ended"])
+    n = len(items) - n_end
+    return f"{n} open, {n_end} ended" if n_end else f"{n} open"
+
+
 def build_topics():
+    cards = []
     for key, (label, slug) in C.TOPICS.items():
         items = [b for b in BR if b["topic"] == key]
         if not items:
             continue
-        lede = f"{len(items)} income-tax breaks for tax year {C.TAX_YEAR}, worth most first, by the regime they work in."
-        body = (f'<main class="w"><article class="bp">{crumb((None, "Topics"), (None, label))}<h1>{nw(label)}</h1>'
+        live = [b for b in items if not b["ended"]]
+        cards.append(f'<a href="{C.BASE}topics/{slug}/"><b>{E(label)}</b><i>{E(count_words(items))} breaks</i></a>')
+        names = [b["name"] for b in sorted(live, key=lambda b: b["o"], reverse=True)[:2]]
+        lede = (f"{label}: {count_words(items)} income-tax breaks for tax year {C.TAX_YEAR}, worth most first, "
+                f"by the regime they work in.")
+        desc = (f"{label}: {count_words(items)} income-tax breaks for {C.TAX_YEAR}"
+                + (f", such as {' and '.join(names)}" if names else "") + ", sorted by regime.")
+        body = (f'<main class="w"><article class="bp">{crumb((C.BASE + "topics/", "Topics"), (None, label))}<h1>{nw(label)}</h1>'
                 f'<p class="lede">{E(lede)}</p>{by_regime(items)}</article></main>')
-        page(f"topics/{slug}/", f"{label}: tax breaks in India, {C.TAX_YEAR} | {C.SITE_NAME}", lede, body)
+        page(f"topics/{slug}/", f"{label}: tax breaks in India, {C.TAX_YEAR} | {C.SITE_NAME}", desc, body)
+    body = (f'<main class="w"><article class="bp">{crumb((None, "Topics"))}<h1>Tax breaks by topic</h1>'
+            f'<p class="lede">Every income-tax break on this site, grouped by what it is about. Pick a topic.</p>'
+            f'<div class="hl" style="margin-top:24px">{"".join(cards)}</div></article></main>')
+    page("topics/", f"Tax breaks by topic, {C.TAX_YEAR} | {C.SITE_NAME}",
+         "Income-tax breaks in India grouped by topic, from savings and retirement to home, health and business, with counts.", body)
 
 
 def build_who():
@@ -1121,7 +1140,7 @@ def build_who():
         items = [b for b in BR if key in b["who"]]
         if not items:
             continue
-        lede = (f"{len(items)} income-tax breaks for {plural} in tax year {C.TAX_YEAR}. The ones that work in the new "
+        lede = (f"{count_words(items)} income-tax breaks for {plural} in tax year {C.TAX_YEAR}. The ones that work in the new "
                 f"regime come first.")
         link = f'<div class="acts2"><a class="btn" href="{C.BASE}?who={key}">Filter the full list</a></div>'
         body = (f'<main class="w"><article class="bp">{crumb((None, "Who it’s for"), (None, label))}'
@@ -1156,7 +1175,12 @@ def build_states():
                 f'<p class="small">Income tax is the same across India; what a state changes is professional tax, stamp duty '
                 f'and registration on property, vehicle tax and its own schemes. Check with the state’s own department.</p>'
                 f'</article></main>')
-        page(f"states/{state_slug(name)}/", f"Tax breaks in {name}, {C.TAX_YEAR} | {C.SITE_NAME}", summ, body)
+        kinds = sorted({r["kind"] for r in st.get("rows", [])})
+        sdesc = (f"Tax breaks in {name}. {summ}" if st.get("summary") else
+                 f"{name} ({kind.lower()}): no state-specific tax item is listed yet, so every all-India income-tax break still applies.")
+        if kinds and st.get("summary"):
+            sdesc += f" Covers {', '.join(k.lower() for k in kinds[:3])}."
+        page(f"states/{state_slug(name)}/", f"Tax breaks in {name}, {C.TAX_YEAR} | {C.SITE_NAME}", sdesc, body)
     body = (f'<main class="w"><article class="bp">{crumb((None, "States"))}<h1>Tax breaks by state</h1>'
             f'<p class="lede">Income tax is national, but your state sets professional tax, stamp duty on a home and a few '
             f'breaks of its own. Pick yours.</p><div class="hl" style="margin-top:24px">{"".join(items)}</div></article></main>')

@@ -13,7 +13,7 @@ TREATY = ("Countrywise withholding tax rates: Income-tax Act and tax treaties, a
           "(TaxGuru, 30 June 2026)",
           "https://taxguru.in/income-tax/countrywise-withholding-tax-rates-act-vis-vis-tax-treaties-dtaa.html")
 ITD_TREATY = ("Income Tax Department: Tax Rates - DTAA v. Income-tax Act",
-              "https://www.incometaxindia.gov.in/w/%E2%80%8Btax-rates-dtaa-v.-income-tax-act")
+              "https://www.incometaxindia.gov.in/w/tax-rates-dtaa-v.-income-tax-act")
 
 # Country table. Each cell: r = the general rate for the income; "up" means the treaty says "at most" (two rates
 # depending on the kind of royalty or service); lo = the lower rate and why = when it applies. r None = not

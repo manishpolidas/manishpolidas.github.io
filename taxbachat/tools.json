@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 118,
+ "count": 120,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -1859,6 +1859,39 @@
    "empty": "Enter your numbers to see the result."
   },
   {
+   "slug": "dtaa-benefit-checker",
+   "name": "DTAA benefit checker",
+   "group": "nri",
+   "blurb": "India’s rate against the treaty rate for interest, dividends, royalty and fees in seven countries, and the papers to claim the lower one.",
+   "url": "https://manishpolidas.github.io/taxbachat/dtaa-benefit-checker/",
+   "keywords": [
+    "dtaa",
+    "tax treaty",
+    "double taxation",
+    "form 41",
+    "form 10f",
+    "tax residency certificate",
+    "trc",
+    "withholding",
+    "159",
+    "nri",
+    "us",
+    "uk",
+    "uae",
+    "singapore",
+    "canada",
+    "australia",
+    "germany"
+   ],
+   "example": {
+    "st": "nr",
+    "ctry": "SG",
+    "type": "roy",
+    "amt": "500000"
+   },
+   "empty": "Enter an amount to see the domestic rate, the treaty rate and the saving."
+  },
+  {
    "slug": "scss-calculator",
    "name": "SCSS calculator",
    "group": "schemes",
@@ -2537,6 +2570,44 @@
     "rg_1": "new"
    },
    "empty": "Enter your salary and the arrears for each earlier year."
+  },
+  {
+   "slug": "business-expense-calculator",
+   "name": "Business expense calculator",
+   "group": "business",
+   "blurb": "Add up expenses and depreciation, see what is not allowed, your taxable profit, the tax in both regimes and how it compares with presumptive tax.",
+   "url": "https://manishpolidas.github.io/taxbachat/business-expense-calculator/",
+   "keywords": [
+    "business expenses",
+    "disallowed",
+    "depreciation",
+    "profit and loss",
+    "books",
+    "cash payment",
+    "40a(3)",
+    "36(4)",
+    "freelancer",
+    "professional",
+    "home office",
+    "tds disallowance",
+    "180 days"
+   ],
+   "example": {
+    "kind": "prof",
+    "rec": "3000000",
+    "cat_1": "rent",
+    "amt_1": "360000",
+    "cat_2": "net",
+    "amt_2": "60000",
+    "pers_2": "25",
+    "cat_3": "prof",
+    "amt_3": "100000",
+    "tds_3": "on",
+    "at_1": "comp",
+    "add_1": "100000",
+    "half_1": "on"
+   },
+   "empty": "Enter your numbers to see the result."
   },
   {
    "slug": "gst-due-dates",

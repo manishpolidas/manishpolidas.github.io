@@ -1,0 +1,66 @@
+{
+ "page": "old-vs-new/",
+ "fn": "",
+ "cases": [
+  {
+   "name": "Max 80C, salary 15 lakh, nothing else. Old: TI 14.5L (15L-50k) tax 2,47,500x1.04 = 2,57,400; with 1.5L off TI 13L, tax 2,02,500x1.04 = 2,10,600, so -46,800. New regime has no 80C: 0. Put in 1.5L.",
+   "eval": "(function(){var r=TB.whatifCalc({\"gross\": 1500000, \"basic\": 0, \"other\": 0, \"enps\": 0, \"hra\": 0, \"rent\": 0, \"c80\": 0, \"nps1b\": 0, \"d80\": 0, \"home\": 0, \"e80\": 0, \"g80\": 0, \"oth\": 0, \"pt\": 0},{\"age\": 0, \"emp\": \"pvt\", \"city\": \"big\"},'c80');var e={\"old.tax0\": 257400, \"old.tax1\": 210600, \"old.dTax\": -46800, \"old.dHand\": 46800, \"old.put\": 150000, \"new.dTax\": 0, \"new.dHand\": 0, \"new.tax0\": 97500};var bad=[];for(var k in e){var g=k.split('.').reduce(function(o,x){return o[x]},r);if(Math.abs(g-e[k])>1)bad.push(k+': got '+g+', wanted '+e[k])}return bad.length?bad.join('; '):true})()"
+  },
+  {
+   "name": "Add NPS 50,000: all of it in the 30% slab, 50,000 x 30% x 1.04 = 15,600 less tax in the old regime; new regime 0",
+   "eval": "(function(){var r=TB.whatifCalc({\"gross\": 1500000, \"basic\": 0, \"other\": 0, \"enps\": 0, \"hra\": 0, \"rent\": 0, \"c80\": 0, \"nps1b\": 0, \"d80\": 0, \"home\": 0, \"e80\": 0, \"g80\": 0, \"oth\": 0, \"pt\": 0},{\"age\": 0, \"emp\": \"pvt\", \"city\": \"big\"},'nps');var e={\"old.dTax\": -15600, \"old.tax1\": 241800, \"old.put\": 50000, \"new.dTax\": 0};var bad=[];for(var k in e){var g=k.split('.').reduce(function(o,x){return o[x]},r);if(Math.abs(g-e[k])>1)bad.push(k+': got '+g+', wanted '+e[k])}return bad.length?bad.join('; '):true})()"
+  },
+  {
+   "name": "Add 80D under 60 means 25,000 self cover: 25,000 x 0.312 = 7,800",
+   "eval": "(function(){var r=TB.whatifCalc({\"gross\": 1500000, \"basic\": 0, \"other\": 0, \"enps\": 0, \"hra\": 0, \"rent\": 0, \"c80\": 0, \"nps1b\": 0, \"d80\": 0, \"home\": 0, \"e80\": 0, \"g80\": 0, \"oth\": 0, \"pt\": 0},{\"age\": 0, \"emp\": \"pvt\", \"city\": \"big\"},'d80');var e={\"old.dTax\": -7800, \"old.put\": 25000, \"new.dTax\": 0};var bad=[];for(var k in e){var g=k.split('.').reduce(function(o,x){return o[x]},r);if(Math.abs(g-e[k])>1)bad.push(k+': got '+g+', wanted '+e[k])}return bad.length?bad.join('; '):true})()"
+  },
+  {
+   "name": "80D at age 60 has the 50,000 limit; old exemption 3L: TI 14.5L tax 10,000+1,00,000+1,35,000=2,45,000; TI 14L tax 2,30,000; diff 15,000 x 1.04 = 15,600",
+   "eval": "(function(){var r=TB.whatifCalc({\"gross\": 1500000, \"basic\": 0, \"other\": 0, \"enps\": 0, \"hra\": 0, \"rent\": 0, \"c80\": 0, \"nps1b\": 0, \"d80\": 0, \"home\": 0, \"e80\": 0, \"g80\": 0, \"oth\": 0, \"pt\": 0},{\"age\": 60, \"emp\": \"pvt\", \"city\": \"big\"},'d80');var e={\"old.dTax\": -15600, \"old.put\": 50000};var bad=[];for(var k in e){var g=k.split('.').reduce(function(o,x){return o[x]},r);if(Math.abs(g-e[k])>1)bad.push(k+': got '+g+', wanted '+e[k])}return bad.length?bad.join('; '):true})()"
+  },
+  {
+   "name": "Max 80C + NPS + 80D = 2,25,000 off: TI 12.25L tax 12,500+1,00,000+67,500 = 1,80,000 x1.04 = 1,87,200; 2,57,400-1,87,200 = 70,200. Put in 2,25,000",
+   "eval": "(function(){var r=TB.whatifCalc({\"gross\": 1500000, \"basic\": 0, \"other\": 0, \"enps\": 0, \"hra\": 0, \"rent\": 0, \"c80\": 0, \"nps1b\": 0, \"d80\": 0, \"home\": 0, \"e80\": 0, \"g80\": 0, \"oth\": 0, \"pt\": 0},{\"age\": 0, \"emp\": \"pvt\", \"city\": \"big\"},'combo');var e={\"old.dTax\": -70200, \"old.tax1\": 187200, \"old.put\": 225000, \"new.dTax\": 0};var bad=[];for(var k in e){var g=k.split('.').reduce(function(o,x){return o[x]},r);if(Math.abs(g-e[k])>1)bad.push(k+': got '+g+', wanted '+e[k])}return bad.length?bad.join('; '):true})()"
+  },
+  {
+   "name": "Home loan 2 lakh interest: 2,00,000 x 0.312 = 62,400 less in the old regime, nothing to put in; new 0",
+   "eval": "(function(){var r=TB.whatifCalc({\"gross\": 1500000, \"basic\": 0, \"other\": 0, \"enps\": 0, \"hra\": 0, \"rent\": 0, \"c80\": 0, \"nps1b\": 0, \"d80\": 0, \"home\": 0, \"e80\": 0, \"g80\": 0, \"oth\": 0, \"pt\": 0},{\"age\": 0, \"emp\": \"pvt\", \"city\": \"big\"},'home');var e={\"old.dTax\": -62400, \"old.put\": 0, \"new.dTax\": 0};var bad=[];for(var k in e){var g=k.split('.').reduce(function(o,x){return o[x]},r);if(Math.abs(g-e[k])>1)bad.push(k+': got '+g+', wanted '+e[k])}return bad.length?bad.join('; '):true})()"
+  },
+  {
+   "name": "Employer NPS 14% of basic 7.5L = 1,05,000. New: TI 14.25L-1.05L = 13.2L, tax 20,000+40,000+18,000 = 78,000 x1.04 = 81,120 (-16,380), take-home 16,380-1,05,000 = -88,620. Old private cap 10% = 75,000: TI 13.75L tax 2,25,000x1.04 = 2,34,000 (-23,400), take-home 23,400-75,000 = -51,600",
+   "eval": "(function(){var r=TB.whatifCalc({\"gross\": 1500000, \"basic\": 0, \"other\": 0, \"enps\": 0, \"hra\": 0, \"rent\": 0, \"c80\": 0, \"nps1b\": 0, \"d80\": 0, \"home\": 0, \"e80\": 0, \"g80\": 0, \"oth\": 0, \"pt\": 0},{\"age\": 0, \"emp\": \"pvt\", \"city\": \"big\"},'enps');var e={\"new.tax1\": 81120, \"new.dTax\": -16380, \"new.dHand\": -88620, \"new.mv\": 105000, \"old.tax1\": 234000, \"old.dTax\": -23400, \"old.dHand\": -51600, \"old.mv\": 75000};var bad=[];for(var k in e){var g=k.split('.').reduce(function(o,x){return o[x]},r);if(Math.abs(g-e[k])>1)bad.push(k+': got '+g+', wanted '+e[k])}return bad.length?bad.join('; '):true})()"
+  },
+  {
+   "name": "Government employer: old regime also allows 14%, so old change = 1,05,000 x 0.312 = 32,760",
+   "eval": "(function(){var r=TB.whatifCalc({\"gross\": 1500000, \"basic\": 0, \"other\": 0, \"enps\": 0, \"hra\": 0, \"rent\": 0, \"c80\": 0, \"nps1b\": 0, \"d80\": 0, \"home\": 0, \"e80\": 0, \"g80\": 0, \"oth\": 0, \"pt\": 0},{\"age\": 0, \"emp\": \"govt\", \"city\": \"big\"},'enps');var e={\"old.dTax\": -32760, \"old.mv\": 105000};var bad=[];for(var k in e){var g=k.split('.').reduce(function(o,x){return o[x]},r);if(Math.abs(g-e[k])>1)bad.push(k+': got '+g+', wanted '+e[k])}return bad.length?bad.join('; '):true})()"
+  },
+  {
+   "name": "Already at the cap: 80C typed 1,50,000 means no change anywhere",
+   "eval": "(function(){var r=TB.whatifCalc({\"gross\": 1500000, \"basic\": 0, \"other\": 0, \"enps\": 0, \"hra\": 0, \"rent\": 0, \"c80\": 150000, \"nps1b\": 0, \"d80\": 0, \"home\": 0, \"e80\": 0, \"g80\": 0, \"oth\": 0, \"pt\": 0},{\"age\": 0, \"emp\": \"pvt\", \"city\": \"big\"},'c80');var e={\"old.dTax\": 0, \"old.put\": 0, \"new.dTax\": 0};var bad=[];for(var k in e){var g=k.split('.').reduce(function(o,x){return o[x]},r);if(Math.abs(g-e[k])>1)bad.push(k+': got '+g+', wanted '+e[k])}return bad.length?bad.join('; '):true})()"
+  },
+  {
+   "name": "Income 5L: old TI 4.5L, tax 10,000 wiped by the rebate, so Max 80C saves nothing in either regime",
+   "eval": "(function(){var r=TB.whatifCalc({\"gross\": 500000, \"basic\": 0, \"other\": 0, \"enps\": 0, \"hra\": 0, \"rent\": 0, \"c80\": 0, \"nps1b\": 0, \"d80\": 0, \"home\": 0, \"e80\": 0, \"g80\": 0, \"oth\": 0, \"pt\": 0},{\"age\": 0, \"emp\": \"pvt\", \"city\": \"big\"},'c80');var e={\"old.tax0\": 0, \"old.dTax\": 0, \"new.dTax\": 0};var bad=[];for(var k in e){var g=k.split('.').reduce(function(o,x){return o[x]},r);if(Math.abs(g-e[k])>1)bad.push(k+': got '+g+', wanted '+e[k])}return bad.length?bad.join('; '):true})()"
+  },
+  {
+   "name": "Typed 80C of 1,00,000 is topped up to 1.5L: only 50,000 more is put in, saving 50,000 x 0.312 = 15,600",
+   "eval": "(function(){var r=TB.whatifCalc({\"gross\": 1500000, \"basic\": 0, \"other\": 0, \"enps\": 0, \"hra\": 0, \"rent\": 0, \"c80\": 100000, \"nps1b\": 0, \"d80\": 0, \"home\": 0, \"e80\": 0, \"g80\": 0, \"oth\": 0, \"pt\": 0},{\"age\": 0, \"emp\": \"pvt\", \"city\": \"big\"},'c80');var e={\"old.dTax\": -15600, \"old.put\": 50000};var bad=[];for(var k in e){var g=k.split('.').reduce(function(o,x){return o[x]},r);if(Math.abs(g-e[k])>1)bad.push(k+': got '+g+', wanted '+e[k])}return bad.length?bad.join('; '):true})()"
+  },
+  {
+   "name": "Keep is empty when nothing changes, so a click can't overwrite typed values",
+   "eval": "TB.whatifCalc({\"gross\": 1500000, \"basic\": 0, \"other\": 0, \"enps\": 0, \"hra\": 0, \"rent\": 0, \"c80\": 150000, \"nps1b\": 0, \"d80\": 0, \"home\": 0, \"e80\": 0, \"g80\": 0, \"oth\": 0, \"pt\": 0},{\"age\": 0, \"emp\": \"pvt\", \"city\": \"big\"},'c80').keep===null"
+  },
+  {
+   "name": "The input copy is not changed by a chip",
+   "eval": "(function(){var v={\"gross\": 1500000, \"basic\": 0, \"other\": 0, \"enps\": 0, \"hra\": 0, \"rent\": 0, \"c80\": 0, \"nps1b\": 0, \"d80\": 0, \"home\": 0, \"e80\": 0, \"g80\": 0, \"oth\": 0, \"pt\": 0};TB.whatifCalc(v,{\"age\": 0, \"emp\": \"pvt\", \"city\": \"big\"},'combo');return v.c80===0&&v.nps1b===0&&v.d80===0||'input was changed'})()"
+  },
+  {
+   "name": "Summary reads: Old regime -46,800, new regime ±0",
+   "eval": "(function(){var s=TB.whatifUI.summary(TB.whatifCalc({\"gross\": 1500000, \"basic\": 0, \"other\": 0, \"enps\": 0, \"hra\": 0, \"rent\": 0, \"c80\": 0, \"nps1b\": 0, \"d80\": 0, \"home\": 0, \"e80\": 0, \"g80\": 0, \"oth\": 0, \"pt\": 0},{\"age\": 0, \"emp\": \"pvt\", \"city\": \"big\"},'c80'));return s==='Old regime −₹46,800, new regime ±0 in tax'||s})()"
+  },
+  {
+   "name": "Clicking a chip shows the delta and leaves the typed fields alone until Keep is pressed",
+   "eval": "(function(){var g=document.getElementById('gross');g.value='15,00,000';g.dispatchEvent(new Event('input',{bubbles:true}));\nvar b=document.querySelector('[data-wi=c80]');b.click();var t=document.querySelector('.wi-sum').textContent;\nif(t.indexOf('Old regime −₹46,800, new regime ±0')<0)return 'summary: '+t;\nif(document.getElementById('c80').value!=='')return 'typed field changed too early';\ndocument.querySelector('[data-wik]').click();\nreturn document.getElementById('c80').value==='1,50,000'||'keep did not fill 80C: '+document.getElementById('c80').value})()"
+  }
+ ]
+}

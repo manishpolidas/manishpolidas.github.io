@@ -1,0 +1,154 @@
+{
+ "page": "tax-gap-score/",
+ "fn": "tax-gap-score",
+ "cases": [
+  {
+   "name": "Nothing claimed at 17.5L, new regime. Points: regime 15 (new 1,40,400 < old 3,35,400) + rent 10 + loan 10 (nothing to claim) + 80D 0 + parents 0 + NPS 0 + 80C 0 + meal 0 + employer NPS 0 + LTA 0 + Form 130 10 + advance tax 10 = 55. Gap: now 1,40,400; best new with meal 52,800 and NPS 1,22,500 off: TI 14,99,700, tax 1,04,955 x1.04 = 1,09,153; 1,40,400-1,09,153 = 31,247, to the nearest 100 = 31,200",
+   "in": {
+    "band": "1750000",
+    "regime": "new",
+    "rent": "none",
+    "loan": "none",
+    "d80": "none",
+    "d80p": "none",
+    "nps": "no",
+    "c80": "none",
+    "f16": "yes",
+    "adv": "noother"
+   },
+   "expect": {
+    "n.score": 55,
+    "n.gap": 31200,
+    "n.regime": 15,
+    "n.oldCan": 1,
+    "n.free": 0
+   }
+  },
+  {
+   "name": "Everything claimed at 17.5L: 15+10+10+10+5+10+10+3+4+3+10+10 = 100, and nothing left on the table",
+   "in": {
+    "band": "1750000",
+    "regime": "new",
+    "rent": "none",
+    "loan": "none",
+    "d80": "full",
+    "d80p": "paid",
+    "nps": "yes",
+    "c80": "full",
+    "f16": "yes",
+    "adv": "noother",
+    "meal": true,
+    "enps": true,
+    "lta": true
+   },
+   "expect": {
+    "n.score": 100,
+    "n.gap": 0
+   }
+  },
+  {
+   "name": "Partial answers: regime unsure 5 + rent not declared 0 + loan claimed 10 + 80D small 5 + parents n/a 5 + NPS unsure 3 + 80C part 5 + meal only 3 + Form 130 no 0 + advance tax not paid 0 = 36. Gap: paying new with meal = TI 16,22,200, tax 1,24,440 x1.04 = 1,29,418; best 1,09,153; diff 20,265 -> 20,300",
+   "in": {
+    "band": "1750000",
+    "regime": "unsure",
+    "rent": "notclaimed",
+    "loan": "claimed",
+    "d80": "small",
+    "d80p": "na",
+    "nps": "unsure",
+    "c80": "part",
+    "f16": "no",
+    "adv": "notpaying",
+    "meal": true
+   },
+   "expect": {
+    "n.score": 36,
+    "n.regime": 5,
+    "n.gap": 20300,
+    "n.d80": 5,
+    "n.nps": 3,
+    "n.c80": 5
+   }
+  },
+  {
+   "name": "Pay up to 12.75 lakh (10L band): new regime tax is nil, so every deduction check scores full. 15 regime + 10+10+10+5+10+10+3+4+3 = 65 + Form 130 0 + advance tax 0 = 80; gap 0",
+   "in": {
+    "band": "1000000",
+    "regime": "new",
+    "rent": "notclaimed",
+    "loan": "notclaimed",
+    "d80": "none",
+    "d80p": "none",
+    "nps": "no",
+    "c80": "none",
+    "f16": "no",
+    "adv": "notpaying"
+   },
+   "expect": {
+    "n.score": 80,
+    "n.gap": 0,
+    "n.free": 1
+   }
+  },
+  {
+   "name": "Wrong regime: old with no claims at 17.5L pays 3,35,400 against 1,40,400 in new, so 0 on regime; others as the first case: 40. Gap: 3,35,400-1,09,153 = 2,26,247 -> 2,26,200",
+   "in": {
+    "band": "1750000",
+    "regime": "old",
+    "rent": "none",
+    "loan": "none",
+    "d80": "none",
+    "d80p": "none",
+    "nps": "no",
+    "c80": "none",
+    "f16": "yes",
+    "adv": "noother"
+   },
+   "expect": {
+    "n.score": 40,
+    "n.regime": 0,
+    "n.gap": 226200
+   }
+  },
+  {
+   "name": "14L band: new regime with meal and NPS is nil, so the old regime can’t win and old-only checks (rent, loan, 80D, parents, NPS, 80C, LTA) score full. 15 + 10+10+10+5+10+10 + meal 0 + employer NPS 0 + LTA 3 + 0 + 0 = 73. Gap: 81,900 now, nil after meal and NPS: 81,900",
+   "in": {
+    "band": "1400000",
+    "regime": "new",
+    "rent": "notclaimed",
+    "loan": "notclaimed",
+    "d80": "none",
+    "d80p": "none",
+    "nps": "no",
+    "c80": "none",
+    "f16": "no",
+    "adv": "notpaying"
+   },
+   "expect": {
+    "n.score": 73,
+    "n.oldCan": 0,
+    "n.gap": 81900,
+    "n.lta": 3,
+    "n.meal": 0
+   }
+  },
+  {
+   "name": "Not all answered: asks for the rest",
+   "in": {
+    "band": "1750000",
+    "regime": "new"
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "The rubric adds up to 100: 15+10+10+10+5+10+10+3+4+3+10+10",
+   "eval": "Object.keys(TB.T.data().rub).reduce(function(a,k){return a+TB.T.data().rub[k][1]},0)===100||'rubric does not add up'"
+  },
+  {
+   "name": "The card and share text never carry the salary, a band or any rupee figure",
+   "eval": "(function(){var r=TB.calc['tax-gap-score'](Object.assign({_given:{}},{\"band\": \"1750000\", \"regime\": \"new\", \"rent\": \"none\", \"loan\": \"none\", \"d80\": \"none\", \"d80p\": \"none\", \"nps\": \"no\", \"c80\": \"none\", \"f16\": \"yes\", \"adv\": \"noother\"},{meal:false,enps:false,lta:false}));\nvar all=JSON.stringify(r.card)+r.share+r.text;\nif(/₹|lakh|crore|salary|1750000|17,50,000|31200|31,200/i.test(all))return 'leaks: '+all;\nreturn r.card.big==='55 / 100'||'card says '+r.card.big})()"
+  }
+ ]
+}

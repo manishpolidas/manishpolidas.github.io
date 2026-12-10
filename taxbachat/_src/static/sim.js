@@ -113,7 +113,7 @@
 
   // Tax with no planning, then each step in turn, so the savings add up to the total. Steps that cost
   // nothing come first; once the tax is ₹0, the steps after it are marked as not needed.
-  function plan(c, rg) {
+  function plan(c, rg, only) {
     var base = Math.max(0, rg === "new" ? c.S - Math.min(75000, c.S) : c.S - Math.min(50000, c.S) - c.pt);
     var ti = base, tax0 = total(ti, rg, state.age), tax = tax0, flex = c.flex, cost = 0, rows = [];
     ORDER[rg].forEach(function (k) {
@@ -126,7 +126,7 @@
       }
       var can = !s.teaser && !s.fixed && s.a > 0;
       if (can && !tax) { s.none = true; s.what = "Not needed: the steps above already bring your tax to ₹0."; }
-      s.on = can && !s.none && !off[k];
+      s.on = can && !s.none && (only ? only.indexOf(k) >= 0 : !off[k]);
       if (s.on) {
         if (s.flex) flex -= s.a;
         ti = Math.max(0, ti - s.a);
@@ -278,6 +278,7 @@
       p.hidden = !show || zero || !h;
     });
 
+    if (TB.whatifPanel) TB.whatifPanel.refresh();
     try {
       var keep = { s: state, off: off };
       ids.forEach(function (id) { keep[id] = F[id].value; });
@@ -307,6 +308,47 @@
     out.push("Figures assume salary is my only income. Open it: " + link());
     return out.join("\n");
   }
+
+
+  // ---- What-if chips. Each is worked out on a COPY of the facts, starting from the no-planning tax, in both regimes.
+  // TB.whatifSim(c, id): c is facts(); id is one of c80 nps d80 combo home enps. Typed values are never changed here.
+  var WI_KEYS = { c80: ["c80"], nps: ["nps1b"], d80: ["d80"], combo: ["c80", "nps1b", "d80"], home: ["home"], enps: ["enps"] };
+  TB.whatifSim = function (c, id) {
+    var W = TB.whatifUI, keys = WI_KEYS[id], w = {}, k, lines = [];
+    for (k in c) w[k] = c[k];
+    if (id === "home" && c.home < 200000) { w.home = 200000; lines.push(["Home-loan interest", c.home, 200000]); }
+    var side = function (rg) {
+      var P = plan(w, rg, keys), rows = P.rows.filter(function (s) { return keys.indexOf(s.k) >= 0 && s.on; });
+      var mv = rows.reduce(function (a, s) { return a + (s.flex ? s.a : 0); }, 0);
+      return W.shape(plan(w, rg, []).tax0, P.tax, mv, P.cost);
+    };
+    var out = { old: side("old"), new: side("new"), lines: lines };
+    var wr = Object.keys(off).filter(function (x) { return off[x] && keys.indexOf(x) >= 0; });
+    out.keep = lines.length || wr.length ? function () {
+      if (lines.length) F.home.value = w.home.toLocaleString("en-IN");
+      keys.forEach(function (x) { off[x] = false; });
+      render();
+    } : null;
+    out.note = "Measured from your tax with no planning. " + (id === "enps"
+      ? "The new regime allows 14% of basic; the old allows 10% (14% for government staff)."
+      : id === "home" ? "Interest on a home you live in comes off only in the old regime."
+      : "The new regime has no deduction for this, so it stays as it is.") +
+      (out.keep ? " Keeping it fills in your form and ticks the step in your plan." : " It is already part of your plan below.");
+    return out;
+  };
+  (function mountWhatIf() {
+    var base = document.currentScript && document.currentScript.src ? document.currentScript.src.replace(/[^\/]*$/, "") : TB.base + "assets/";
+    var s = document.createElement("script");
+    s.src = base + "t/dg-whatif.js";
+    s.onload = function () {
+      TB.whatifPanel = TB.whatifUI.mount({
+        after: $("#scp").parentNode,
+        ready: function () { return facts().S > 0; },
+        run: function (id) { return TB.whatifSim(facts(), id); }
+      });
+    };
+    document.head.appendChild(s);
+  })();
 
   function seg(name, val) {
     state[name] = name === "age" ? +val : val;

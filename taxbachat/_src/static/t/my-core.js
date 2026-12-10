@@ -541,6 +541,11 @@
         if (merged.length !== sa.length) { merged.sort(function (p, q) { return q.at - p.at; }); out[k] = scPut(merged).put[k]; }
         return;
       }
+      if (k === my.AUDIT_KEY && TB.audit) {
+        var mt = TB.audit.text(TB.audit.merge(TB.audit.parse(a), TB.audit.parse(b)));
+        if (mt !== a) out[k] = mt;
+        return;
+      }
       if (k === "tb-list" || k === "tb-fav") { var u = union(strArr(a), strArr(b)); if (canon(u) !== canon(strArr(a))) out[k] = JSON.stringify(u); return; }
       if (k.indexOf("tb-t-") === 0) {
         var x = json(a, null), y = json(b, null);
@@ -641,8 +646,15 @@
     keys(tb).forEach(function (y) { if (!ta[y]) yAdd.push(y); else if (canon(ta[y]) !== canon(tb[y])) yUpd.push(y); });
     keys(ta).forEach(function (y) { if (!tb[y]) yRem.push(y); });
     verbs("Savings tracker", and(yAdd.sort()), and(yUpd.sort()), and(yRem.sort()));
+    // Break statuses (the tax audit)
+    if (a[my.AUDIT_KEY] != null || b[my.AUDIT_KEY] != null) {
+      var sa = TB.audit ? TB.audit.parse(a[my.AUDIT_KEY]).s : {}, sb = TB.audit ? TB.audit.parse(b[my.AUDIT_KEY]).s : {}, sAdd = 0, sUpd = 0, sRem = 0;
+      keys(sb).forEach(function (k) { if (!sa[k]) sAdd++; else if (sa[k].s !== sb[k].s) sUpd++; });
+      keys(sa).forEach(function (k) { if (!sb[k]) sRem++; });
+      verbs("Break statuses in your tax audit", sAdd ? String(sAdd) : "", sUpd ? String(sUpd) : "", sRem ? String(sRem) : "");
+    }
     // Everything else
-    var known = function (k) { return /^tb-(profile|profiles|profile-active|tracker|t-.+|fav|list|scenarios)$/.test(k) || my.PINNED[k]; };
+    var known = function (k) { return /^tb-(profile|profiles|profile-active|tracker|t-.+|fav|list|scenarios|audit)$/.test(k) || my.PINNED[k]; };
     var oAdd = d.added.filter(function (k) { return !known(k); }).length, oUpd = d.changed.filter(function (k) { return !known(k); }).length,
       oRem = d.removed.filter(function (k) { return !known(k); }).length;
     verbs("Other settings, like your filters on the list of breaks", oAdd ? String(oAdd) : "", oUpd ? String(oUpd) : "", oRem ? String(oRem) : "");
@@ -654,6 +666,121 @@
     var d = my.diff(a, b), put = {};
     d.added.concat(d.changed).forEach(function (k) { put[k] = b[k]; });
     return { put: put, drop: d.removed };
+  };
+
+  // ---------------------------------------------------------------- the tax audit
+  // Each break is marked Applied, Not applicable or Interested (TB.audit, mylist.js, key tb-audit). The audit adds up
+  // the open breaks that fit the profile and haven't been dealt with: what's left on the table, the 31 March ones first.
+  // A break here is {slug, name, line, up (most it saves a year, at 31.2%), rate (the rate up was worked at, or null for
+  // a fixed rebate), dl ("mar31"...), dlText, regime ("both"|"old"|"new"), who: [keys], ended}.
+  my.AUDIT_KEY = "tb-audit";
+  my.audit = {};
+  var AU = my.audit;
+  AU.NAMES = { a: "Applied", n: "Not applicable", i: "Interested", u: "Not yet decided" };
+  AU.read = function (store) { return TB.audit.parse(store[my.AUDIT_KEY]); };
+  function auChange(store, m) {
+    var t = TB.audit.text(m);
+    return t ? { put: { "tb-audit": t }, drop: [] } : { put: {}, drop: store[my.AUDIT_KEY] != null ? [my.AUDIT_KEY] : [] };
+  }
+  // The change to the store for marking slug (st "" clears it; the status it already has clears it too): {put, drop}.
+  AU.mark = function (store, slug, st, now) { return auChange(store, TB.audit.mark(AU.read(store), slug, st, now)); };
+  AU.setWho = function (store, who) {
+    var m = AU.read(store);
+    m.who = who && who.length ? who : null;
+    return auChange(store, m);
+  };
+  // Who the profile's figures say you are: salaried with a salary, paying rent with rent or HRA, a home-loan borrower
+  // with interest or principal, a senior citizen at 60 or more. The profile has no "who" field of its own.
+  AU.infer = function (p) {
+    var n = function (k) { return TB.tax && p ? TB.tax.parse(p[k]) || 0 : 0; }, w = [];
+    if (n("salary") > 0) w.push("salaried");
+    if (n("rent") > 0 || n("hra") > 0) w.push("tenant");
+    if (n("home") > 0 || n("prin") > 0) w.push("home");
+    if (n("age") >= 60) w.push("senior");
+    if (p && p.res === "nr") w.push("nri");
+    return w;
+  };
+  // Does a break fit? who: the keys that count as you (empty: all). regime: the profile's, if set.
+  AU.fits = function (b, who, regime) {
+    if (b.ended) return false;
+    if (regime === "new" && b.regime === "old") return false;
+    if (regime === "old" && b.regime === "new") return false;
+    if (!who || !who.length || !b.who || !b.who.length) return true;
+    return b.who.some(function (w) { return who.indexOf(w) >= 0; });
+  };
+  // What a break saves you a year. marg: {new: rate, old: rate} (a fraction, cess included), or null for no salary.
+  // A break worked at 31.2% (the 30% slab and cess) scales to your slab: the amount it applies to (up / 0.312) times
+  // your rate. A rebate, or a break with its own rate (like 12.5% on gains), keeps its figure.
+  AU.saving = function (b, marg, regime) {
+    var up = +b.up || 0;
+    if (!up || !marg || b.rate == null || Math.abs(b.rate - 0.312) > 1e-9) return up;
+    var r = b.regime === "old" || b.regime === "new" ? b.regime : regime === "old" ? "old" : "new";
+    var m = marg[r];
+    return m == null ? up : Math.round(up / 0.312 * m);
+  };
+  // The audit. o: {breaks, store, profile, marg, who (to override the profile's)}
+  // -> {counts: {a, n, i, u}, open, list: [{...break, st, saving, mar31, event}], total, mar31, event, who, regime, skipped}
+  // Order: 31 March items first, then the biggest saving first, with breaks that depend on an event (a sale, retiring)
+  // last. total is the most the rest can save a year and leaves the event ones out (their caps run to crores); event
+  // adds them up on their own.
+  AU.run = function (o) {
+    var m = AU.read(o.store || {}), p = o.profile || {}, regime = p.regime === "new" || p.regime === "old" ? p.regime : "";
+    var who = o.who || m.who || AU.infer(p), counts = { a: 0, n: 0, i: 0, u: 0 }, open = 0, list = [], skipped = 0;
+    (o.breaks || []).forEach(function (b) {
+      if (b.ended) return;
+      open++;
+      var e = m.s[b.slug], st = e ? e.s : "";
+      counts[st || "u"]++;
+      if (st === "a" || st === "n") return;
+      if (!AU.fits(b, who, regime)) { skipped++; return; }
+      var r = {};
+      Object.keys(b).forEach(function (k) { r[k] = b[k]; });
+      r.st = st || "u";
+      r.saving = AU.saving(b, o.marg, regime);
+      r.mar31 = b.dl === "mar31";
+      r.event = b.dl === "event";   // only if a sale, retirement or other event happens: left out of the total
+      list.push(r);
+    });
+    list.sort(function (x, y) {
+      return (y.mar31 ? 1 : 0) - (x.mar31 ? 1 : 0) || (x.event ? 1 : 0) - (y.event ? 1 : 0) || y.saving - x.saving ||
+        (x.name < y.name ? -1 : x.name > y.name ? 1 : 0);
+    });
+    var tot = 0, m31 = 0, ev = 0;
+    list.forEach(function (r) { if (r.event) ev += r.saving; else tot += r.saving; if (r.mar31) m31 += r.saving; });
+    return { counts: counts, open: open, list: list, total: tot, mar31: m31, event: ev, who: who, regime: regime, skipped: skipped };
+  };
+  function inrText(n) { return TB.inr(n, true); }
+  // The plan as spreadsheet rows.
+  AU.rows = function (a, o) {
+    o = o || {};
+    var R = [["TaxBachat: my tax plan for " + (o.year || "2026-27"), o.date || ""],
+      ["Information, not advice. Savings are estimates at your slab; check them with a chartered accountant."], [],
+      ["Applied", a.counts.a, "Not applicable", a.counts.n, "Interested", a.counts.i, "Not yet decided", a.counts.u], [],
+      ["Break", "Your status", "Do it by", "Estimated saving a year (₹)", "What it is", "Link"]];
+    a.list.forEach(function (r) {
+      R.push([r.name, AU.NAMES[r.st], r.event ? "If it happens: " + (r.dlText || "an event") : r.dlText || "Any time", r.saving || "Depends", r.line || "", TB.site + "/" + r.slug + "/"]);
+    });
+    if (!a.list.length) R.push(["Nothing left on the table"]);
+    R.push(["Total still on the table (up to)", "", "", a.total], ["Of which by 31 March", "", "", a.mar31],
+      ["Breaks that depend on a sale, retirement or other event (not in the total)", "", "", a.event]);
+    return R;
+  };
+  // The plan as plain text to paste into a message to your CA.
+  AU.text = function (a, o) {
+    o = o || {};
+    var L = ["My tax plan for " + (o.year || "2026-27") + ", from TaxBachat (information, not advice).", "",
+      "Profile: " + (o.name || "Me") + (a.regime ? ", " + a.regime + " regime" : "") + ".",
+      "Applied: " + a.counts.a + ". Not applicable: " + a.counts.n + ". Interested: " + a.counts.i + ". Not yet decided: " + a.counts.u + ".",
+      "Still on the table: up to " + inrText(a.total) + " a year" + (a.mar31 ? ", of which " + inrText(a.mar31) + " by 31 March" : "") + "." +
+        (a.event ? " Breaks that depend on a sale, retirement or other event come on top and are not counted." : ""), ""];
+    a.list.forEach(function (r, n) {
+      L.push((n + 1) + ". " + r.name + (r.dlText ? " (by " + r.dlText.replace(/^at /, "") + ")" : "") + ": " +
+        (r.saving ? "up to " + inrText(r.saving) : "saving depends on you") + ". " + (r.st === "i" ? "I am interested." : "Not decided yet.") +
+        " " + TB.site + "/" + r.slug + "/");
+    });
+    if (!a.list.length) L.push("Nothing left on the table.");
+    L.push("", "Please tell me which of these fit me, what each is really worth on my numbers, and what to do before 31 March.");
+    return L.join("\n");
   };
 
   // ---------------------------------------------------------------- the report

@@ -119,6 +119,27 @@ CSS = """
   .my-pgrid .fld{grid-template-columns:minmax(0,1fr) 140px}
   .my-acts2 .btn{flex:1 1 100%}
 }
+.my-au-n{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 0}
+.my-au-n div{border:1px solid var(--rule);padding:10px 12px;border-radius:6px}
+.my-au-n b{display:block;font:600 26px var(--c);line-height:1.1}
+.my-au-n span{font-size:13.5px;color:var(--muted)}
+.my-au-who{margin:18px 0 0;padding:0;border:0;min-width:0}
+.my-au-who legend{font-weight:600;padding:0 0 6px}
+.my-au-who .au button{min-height:36px}
+.my-au-tot{margin:20px 0 0;font-size:19px}
+.my-au-tot b{font:600 28px var(--c);white-space:nowrap}
+.my-au-l{list-style:none;margin:8px 0 0;padding:0}
+.my-au-l>li{padding:14px 0;border-bottom:1px solid var(--hair)}
+.my-au-l .my-au-h{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:baseline}
+.my-au-l a{font-weight:600;font-size:16.5px;text-decoration:none}
+.my-au-l a:hover{text-decoration:underline;text-underline-offset:3px}
+.my-au-l .my-au-s{font:600 19px var(--c);white-space:nowrap;text-align:right}
+.my-au-l .my-au-s.m{font:400 14px var(--f);color:var(--muted)}
+.my-au-l p{margin:3px 0 8px;font-size:14px;color:var(--muted)}
+.my-au-l .my-au-d{color:var(--ink);font-weight:600}
+.my-au-hd{margin:22px 0 0;font-size:16px}
+.my-au-l .au button{min-height:34px}
+@media (max-width:700px){.my-au-n{grid-template-columns:repeat(2,minmax(0,1fr))}.my-au-l .au button{min-height:40px}}
 @media print{
   .my-app,.my-priv,.my-jump,.crumb,.bp .lede,noscript{display:none!important}
   .my-report{display:block}
@@ -189,7 +210,7 @@ def pages(ui):
         f'<p>The catch: your phone and your laptop each keep their own copy, and clearing this browser’s data deletes '
         f'it. <a href="#my-backup">Download a backup file</a> to keep it safe or to move it to another device.</p></div>'
         f'<nav class="my-jump" aria-label="On this page"><a href="#my-profile">Profiles</a>'
-        f'<a href="#my-saved">Saved calculations</a><a href="#my-favs">Favourites</a><a href="#my-breaks">Saved breaks</a>'
+        f'<a href="#my-saved">Saved calculations</a><a href="#my-favs">Favourites</a><a href="#my-breaks">Saved breaks</a><a href="#my-audit">My tax audit</a>'
         f'<a href="#my-tracker">Savings tracker</a><a href="#my-backup">Backup</a><a href="#my-out">Print or Excel</a></nav>'
         f'<noscript><p class="none">This page needs JavaScript: everything on it is read from this browser.</p></noscript>'
         f'<div class="my-app" id="my-app">'
@@ -236,6 +257,18 @@ def pages(ui):
         f'<div id="my-brk-l"></div>'
         f'<p class="my-more"><a href="{base}my-list/">Open My list</a>: your saved breaks with their deadlines, a calendar '
         f'file and a link to share them.</p>{msg("my-brk-msg")}</section>'
+
+        f'<section class="my-sec" id="my-audit" aria-labelledby="my-h-audit">{head("my-h-audit", "My tax audit", "my-au-c")}'
+        f'<p class="my-sub">On each break, in <a href="{base}">the list</a> or on its own page, mark it <b>Applied</b>, '
+        f'<b>Not applicable</b> or <b>Interested</b>. This adds up what is left: breaks that fit you and that you haven’t '
+        f'dealt with, the 31 March ones first, then the biggest saving at your tax slab.</p>'
+        f'<div class="my-au-n" id="my-au-n"></div><fieldset class="my-au-who" id="my-au-who"></fieldset>'
+        f'<div id="my-au-sum" aria-live="polite"></div><div id="my-au-l"></div>'
+        f'<div class="my-acts2" id="my-au-acts"><button type="button" class="btn" id="my-au-plan">Generate my plan</button>'
+        f'<button type="button" class="btn ghost" id="my-au-copy">Copy for my CA</button>'
+        f'<button type="button" class="btn ghost" id="my-au-xlsx">Download Excel (.xlsx)</button></div>'
+        f'<p class="small">The plan opens the print box: choose Save as PDF there. Savings are estimates, worked at your '
+        f'slab from the profile in use; they are not a promise. Check them with a chartered accountant.</p>{msg("my-au-msg")}</section>'
 
         f'<section class="my-sec" id="my-tracker" aria-labelledby="my-h-tracker">{head("my-h-tracker", "Savings tracker", "my-tr-who")}'
         f'<p class="my-sub">For each limit, type what you plan to put in this tax year and what you’ve done so far. It '
@@ -290,13 +323,17 @@ def pages(ui):
         "year": ui.TAX_YEAR,
         "states": ui.C.STATES,
         # name, the most it saves a year, its deadline in words and as a date ("" for a sale or exit, or any time)
+        # name, up to, deadline in words and as a date, then who it is for, regime, the rate "up to" was worked at
+        # (None for a rebate), deadline key, ended, one line: the tax audit reads these
         "breaks": {b["slug"]: [b["name"], b["upto"], dls[b["dl"]]["long"] if b["dl"] in dls else "",
-                               dls[b["dl"]]["iso"] if b["dl"] in dls else ""] for b in ui.BR},
+                               dls[b["dl"]]["iso"] if b["dl"] in dls else "", list(b["who"]), b["regime"], b.get("rate"),
+                               b["dl"], b["status"] == "ended", b["line"]] for b in ui.BR},
+        "who": {k: v[0] for k, v in ui.C.WHO.items()},
     }
     return [dict(
         rel="my/",
         title="My TaxBachat: profiles, saved calculations and savings tracker | TaxBachat",
         desc="Your profiles, saved calculations, favourite calculators and a tax-saving tracker for 2026-27, kept in this "
              "browser with no sign-up. Back it up, print it or open it in Excel.",
-        body=body, css=CSS, data=data, scripts=("tax.js", "tools.js", "t/my-core.js", "t/my-page.js"),
+        body=body, css=CSS, data=data, scripts=("tax.js", "tools.js", "mylist.js", "t/my-core.js", "t/my-page.js"),
     )]

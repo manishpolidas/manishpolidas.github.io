@@ -677,7 +677,7 @@
     }).join("") + "</ul></section>";
     return h;
   }
-  function fillReport() { $("my-report").innerHTML = reportHtml(); }
+  function fillReport() { $("my-report").innerHTML = planMode ? planHtml() : reportHtml(); }
   ui.report = reportHtml;
   addEventListener("beforeprint", fillReport);
   $("my-print").addEventListener("click", function () { fillReport(); window.print(); });
@@ -697,6 +697,136 @@
   });
 
   // ---------------------------------------------------------------- the whole page
+
+  // ---------------------------------------------------------------- the tax audit
+  // Statuses are marked on each break (mylist.js puts the buttons there and on the rows here); this adds them up.
+  function auBreaks() {
+    return Object.keys(BRK).map(function (s) {
+      var b = BRK[s];
+      return { slug: s, name: b[0], up: b[1], dlText: b[2], dlIso: b[3], who: b[4] || [], regime: b[5] || "both", rate: b[6] == null ? null : b[6],
+        dl: b[7] || "", ended: !!b[8], line: b[9] || "" };
+    });
+  }
+  // The rate on the next rupee of income at the profile's salary, cess included, in each regime; null without a salary.
+  function auMarg(p) {
+    var S = TB.tax && TB.tax.parse(p.salary);
+    if (!S) return null;
+    var base = { salary: S, age: TB.tax.parse(p.age) || 0, resident: p.res !== "nr" };
+    return { "new": TB.tax.marginal(Object.assign({ regime: "new" }, base), 10000), old: TB.tax.marginal(Object.assign({ regime: "old" }, base), 10000) };
+  }
+  function auditNow(store) {
+    var cur = my.activeProfile(P);
+    var a = my.audit.run({ breaks: auBreaks(), store: store || read(), profile: cur.p, marg: auMarg(cur.p) });
+    a.name = cur.name;
+    a.hasSalary = !!(TB.tax && TB.tax.parse(cur.p.salary));
+    return a;
+  }
+  ui.audit = function () { return auditNow(); };
+  var auAll = false, auFocus = null;
+  var AU_SHOW = 15;
+  function renderAudit(store) {
+    if (!$("my-audit")) return;
+    var a = auditNow(store), m = my.audit.read(store || read()), who = DATA.who || {};
+    $("my-au-c").textContent = a.counts.a + a.counts.n + a.counts.i ? (a.counts.a + a.counts.n + a.counts.i) + " of " + a.open + " marked" : "";
+    $("my-au-n").innerHTML = [["a", "Applied"], ["n", "Not applicable"], ["i", "Interested"], ["u", "Not yet decided"]].map(function (x) {
+      return "<div><b>" + a.counts[x[0]] + "</b><span>" + x[1] + "</span></div>";
+    }).join("");
+    $("my-au-who").innerHTML = '<legend>Breaks that count as yours</legend><div class="au" role="group" aria-label="Who you are">' +
+      Object.keys(who).map(function (k) {
+        return '<button type="button" data-who="' + esc(k) + '" aria-pressed="' + (a.who.indexOf(k) >= 0) + '">' + esc(who[k]) + "</button>";
+      }).join("") + "</div>" + '<p class="small">' + (m.who ? 'You chose these. <button type="button" class="lnk" id="my-au-auto">Use my profile instead</button>' :
+        (a.who.length ? "Picked from your profile: " + esc(a.who.map(function (k) { return who[k] || k; }).join(", ")) + ". Press any to change." : "Nothing is picked, so every break counts. Add your salary and rent to your profile, or pick yours.")) + "</p>";
+    var rows = a.list, show = auAll ? rows : rows.slice(0, AU_SHOW);
+    var sum = '<p class="my-au-tot">Still on the table: up to <b>' + inr(a.total) + "</b> a year" + (a.mar31 ? ", of which <b>" + inr(a.mar31) + "</b> by 31 March" : "") + ".</p>" +
+      (a.event ? '<p class="small">Breaks that depend on a sale, retirement or other event, worth up to ' + inr(a.event) + " if they happen, are listed last and not counted.</p>" : "");
+    sum += '<p class="small">' + plural(a.list.length, "break") + " that fit you, marked Interested or not yet decided" +
+      (a.skipped ? "; " + plural(a.skipped, "more is", "more are") + " left out because of your who, or because " + (a.regime ? "it doesn’t work in the " + a.regime + " regime" : "of the regime") : "") + ". " +
+      (a.hasSalary ? "Savings are worked at your slab (" + esc(a.name) + ")." : "No salary in your profile yet, so savings are shown at the top rate. Add it above to work them at your slab.") + "</p>";
+    $("my-au-sum").innerHTML = sum;
+    var by = function (x) { return x.mar31; }, html = "", i = 0;
+    function li(r) {
+      i++;
+      return '<li data-r="' + esc(r.slug) + '"><div class="my-au-h"><a href="' + TB.base + esc(r.slug) + '/">' + esc(r.name) + "</a>" +
+        (r.saving ? '<span class="my-au-s">' + inr(r.saving) + "</span>" : '<span class="my-au-s m">Depends</span>') + "</div>" +
+        "<p>" + (r.dlText ? '<span class="my-au-d">' + (r.dlIso ? "By " : "At ") + esc(r.dlText.replace(/^at /, "")) + ".</span> " : "") + esc(r.line) + "</p>" +
+        '<div class="au" role="group" aria-label="Your status for ' + esc(r.name) + '" data-au="' + esc(r.slug) + '">' +
+        ["a", "n", "i"].map(function (k, j) {
+          return '<button type="button" data-st="' + k + '" aria-pressed="false" tabindex="' + (j ? -1 : 0) + '">' + my.audit.NAMES[k] + "</button>";
+        }).join("") + "</div></li>";
+    }
+    var m31 = show.filter(by), rest = show.filter(function (x) { return !by(x); });
+    if (m31.length) html += '<h3 class="my-au-hd">Before 31 March 2027</h3><ul class="my-au-l">' + m31.map(li).join("") + "</ul>";
+    var plain = rest.filter(function (x) { return !x.event; }), evs = rest.filter(function (x) { return x.event; });
+    if (plain.length) html += '<h3 class="my-au-hd">' + (m31.length ? "The rest, biggest saving first" : "Biggest saving first") + '</h3><ul class="my-au-l">' + plain.map(li).join("") + "</ul>";
+    if (evs.length) html += '<h3 class="my-au-hd">Only if a sale, retirement or other event happens</h3><ul class="my-au-l">' + evs.map(li).join("") + "</ul>";
+    if (!rows.length) html = '<p class="my-none">Nothing left on the table for you. Every break that fits you is marked Applied or Not applicable.</p>';
+    if (rows.length > AU_SHOW) html += '<p><button type="button" class="lnk" id="my-au-more" aria-expanded="' + auAll + '">' +
+      (auAll ? "Show fewer" : "Show all " + rows.length) + "</button></p>";
+    $("my-au-l").innerHTML = html;
+    if (TB.audit && TB.audit.listeners) [].forEach.call($("my-au-l").querySelectorAll(".au[data-au]"), function (g) {
+      var e = m.s[g.getAttribute("data-au")], cur = e ? e.s : "";
+      [].forEach.call(g.querySelectorAll("button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-st") === cur ? "true" : "false"); });
+    });
+    ["my-au-plan", "my-au-copy", "my-au-xlsx"].forEach(function (id) { $(id).disabled = !a.list.length; });
+    if (auFocus) {
+      var f = auFocus; auFocus = null;
+      var t = $("my-au-l").querySelector('[data-r="' + f.slug + '"] button[data-st="' + f.st + '"]') ||
+        ($("my-au-l").querySelectorAll("li")[f.i] || { querySelector: function () { return null; } }).querySelector("button");
+      if (!t) { t = $("my-h-audit"); t.tabIndex = -1; }
+      if (t) t.focus();
+    }
+  }
+  $("my-au-l").addEventListener("click", function (e) {
+    var b = e.target.closest(".au button[data-st]"), more = e.target.closest("#my-au-more");
+    if (more) { auAll = !auAll; renderAudit(read()); $("my-au-more").focus(); return; }
+    if (!b) return;
+    var li = b.closest("li"), slug = li.getAttribute("data-r"), all = [].slice.call($("my-au-l").querySelectorAll("li"));
+    var was = (my.audit.read(read()).s[slug] || {}).s, st = b.getAttribute("data-st");
+    auFocus = { slug: slug, st: st, i: all.indexOf(li) };
+    var nm = (BRK[slug] || [slug])[0];
+    say("my-au-msg", was === st ? esc(nm) + ": mark cleared." : esc(nm) + ": marked " + my.audit.NAMES[st] + ".");
+  }, true);
+  $("my-au-who").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-who]"), auto = e.target.closest("#my-au-auto");
+    var store = read(), ch;
+    if (auto) ch = my.audit.setWho(store, null);
+    else if (b) {
+      var cur = auditNow(store).who.slice(), k = b.getAttribute("data-who"), i = cur.indexOf(k);
+      if (i >= 0) cur.splice(i, 1); else cur.push(k);
+      ch = my.audit.setWho(store, cur);
+    } else return;
+    if (!write(ch.put, ch.drop)) return say("my-au-msg", FULL);
+    renderAudit(read());
+    var again = b && $("my-au-who").querySelector('[data-who="' + b.getAttribute("data-who") + '"]');
+    if (again) again.focus();
+  });
+  if (TB.audit) TB.audit.listeners.push(function () { renderAudit(read()); });
+  var planMode = false;
+  function planHtml() {
+    var a = auditNow(), E = esc, T = TB.T;
+    var h = '<p class="small">Made on ' + my.dateWords(Date.now()) + " from TaxBachat, " + E(TB.site) + "/my/. Information, not advice: check with a chartered accountant before you act.</p>";
+    h += "<section><h2>My tax plan, tax year " + E(YEAR) + "</h2><p>Profile: " + E(a.name) + (a.regime ? ", " + E(a.regime) + " regime" : "") + ". Applied " + a.counts.a +
+      ", not applicable " + a.counts.n + ", interested " + a.counts.i + ", not yet decided " + a.counts.u + ".</p>" +
+      "<p><b>Still on the table: up to " + inr(a.total) + " a year</b>" + (a.mar31 ? ", of which " + inr(a.mar31) + " by 31 March." : ".") +
+      (a.event ? " Breaks that depend on an event (a sale, retirement) come on top: up to " + inr(a.event) + ", not counted." : "") + "</p></section>";
+    h += "<section><h2>What to do, 31 March first</h2>" + (a.list.length ? T.table({ head: ["Break", "Your status", "Do it by", "Saves a year"],
+      rows: a.list.map(function (r) { return [E(r.name), E(my.audit.NAMES[r.st]), E(r.event ? "If it happens: " + (r.dlText || "an event") : r.dlText ? r.dlText.replace(/^at /, "") : "Any time"), r.saving || "Depends"]; }),
+      foot: ["Total", "", "", a.total] }) : "<p>Nothing left on the table.</p>") + "</section>";
+    return h;
+  }
+  ui.plan = planHtml;
+  function planOpts() { return { year: YEAR, name: my.activeProfile(P).name, date: my.dateWords(Date.now()) }; }
+  ui.planRows = function () { return my.audit.rows(auditNow(), planOpts()); };
+  ui.planText = function () { return my.audit.text(auditNow(), planOpts()); };
+  $("my-au-plan").addEventListener("click", function () {
+    planMode = true; fillReport(); window.print(); planMode = false;
+  });
+  addEventListener("afterprint", function () { planMode = false; });
+  $("my-au-copy").addEventListener("click", function () { TB.copyText(ui.planText(), this); say("my-au-msg", "Copied. Paste it into a message to your CA."); });
+  $("my-au-xlsx").addEventListener("click", function () {
+    TB.xlsx([{ name: "My tax plan", rows: ui.planRows() }], "taxbachat-my-tax-plan.xlsx");
+    say("my-au-msg", "Downloaded <b>taxbachat-my-tax-plan.xlsx</b>. Open it in Excel, Google Sheets or Numbers.");
+  });
 
   // ---------------------------------------------------------------- named scenarios
   // Saved under a name, listed here, compared two at a time. The format and the rules are in my-core.js.
@@ -841,7 +971,7 @@
   function renderEmpty(store) {
     var st = my.migrate(store);
     var empty = !my.saved(store, null).length && !arr(store, "tb-fav").length && !arr(store, "tb-list").length &&
-      !my.hasProfileData(st) && !trackerUsed(store) && !my.scenarios(store).length;
+      !my.hasProfileData(st) && !trackerUsed(store) && !my.scenarios(store).length && store[my.AUDIT_KEY] == null;
     $("my-start").hidden = !empty;
   }
   // soft: leave alone any section that has the keyboard focus (a redraw from another tab mustn't move it).
@@ -854,6 +984,7 @@
     if (!skip("my-favs")) renderFavs(store);
     if (!skip("my-breaks")) renderBreaks(store);
     if (!skip("my-tracker")) renderTracker(store);
+    if (!skip("my-audit")) renderAudit(store);
     renderEmpty(store);
   }
   var later;

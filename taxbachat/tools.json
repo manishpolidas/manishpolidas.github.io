@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 121,
+ "count": 123,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -3068,6 +3068,38 @@
    "empty": "Choose your tax year and what happened."
   },
   {
+   "slug": "chit-fund-return-calculator",
+   "name": "Chit fund return calculator",
+   "group": "money",
+   "blurb": "The effective yearly rate of a chit for every month you could take the pot: borrowing cost early, return late.",
+   "url": "https://manishpolidas.github.io/taxbachat/chit-fund-return-calculator/",
+   "keywords": [
+    "chit",
+    "chitty",
+    "kuri",
+    "chit fund",
+    "irr",
+    "foreman",
+    "dividend",
+    "auction",
+    "bid"
+   ],
+   "example": {
+    "chit": "1000000",
+    "members": "40",
+    "comm": "5",
+    "take": "10",
+    "pat": "fall",
+    "d1": "20",
+    "dn": "5",
+    "mode": "next",
+    "fdr": "7",
+    "loanr": "14",
+    "salary": "1500000"
+   },
+   "empty": "Enter the chit details to see the result."
+  },
+  {
    "slug": "elss-calculator",
    "name": "ELSS calculator",
    "group": "schemes",
@@ -3151,6 +3183,33 @@
     "rate": "7"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "chit-bid-decision",
+   "name": "Chit bid decision: take the pot now or wait?",
+   "group": "money",
+   "blurb": "At month m, with this bid on offer: the cost of taking the pot now against waiting, and against a gold or personal loan.",
+   "url": "https://manishpolidas.github.io/taxbachat/chit-bid-decision/",
+   "keywords": [
+    "chit",
+    "bid",
+    "auction",
+    "kuri",
+    "take the pot",
+    "gold loan",
+    "chit fund"
+   ],
+   "example": {
+    "chit": "120000",
+    "members": "12",
+    "month": "6",
+    "disc": "20",
+    "comm": "5",
+    "paid": "60000",
+    "last": "5",
+    "loanr": "14"
+   },
+   "empty": "Enter the chit details to see the result."
   },
   {
    "slug": "fo-tax-calculator",

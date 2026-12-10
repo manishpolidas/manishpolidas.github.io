@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 120,
+ "count": 121,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -2570,6 +2570,45 @@
     "rg_1": "new"
    },
    "empty": "Enter your salary and the arrears for each earlier year."
+  },
+  {
+   "slug": "tax-notice-risk-checker",
+   "name": "Tax notice risk checker",
+   "group": "filing",
+   "blurb": "Before you file, see which parts of your return often draw an automated notice, ranked High, Medium or Low, with the fix for each.",
+   "url": "https://manishpolidas.github.io/taxbachat/tax-notice-risk-checker/",
+   "keywords": [
+    "notice",
+    "143(1)",
+    "mismatch",
+    "scrutiny",
+    "ais",
+    "26as",
+    "tds mismatch",
+    "refund flagged",
+    "defective",
+    "pre-filing"
+   ],
+   "example": {
+    "p_sal": "1800000",
+    "p_int": "20000",
+    "a_sal": "1800000",
+    "a_int": "60000",
+    "a_cg": "250000",
+    "t_claim": "205000",
+    "t_26as": "190000",
+    "regime": "old",
+    "d80c": "150000",
+    "d80d": "25000",
+    "d80g": "30000",
+    "g_cash": true,
+    "f16": "100000",
+    "hra": "120000",
+    "rent": "300000",
+    "x_cash": "1200000",
+    "refund": "70000"
+   },
+   "empty": "Enter your numbers to see the triggers."
   },
   {
    "slug": "business-expense-calculator",

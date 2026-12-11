@@ -1,0 +1,10 @@
+{
+ "page": "income-tax-calculator/",
+ "fn": "",
+ "cases": [
+  {
+   "name": "Employer NPS with basic blank: basic taken as half the salary, so old-regime NPS counts 10% of 10,00,000 = 1,00,000 (not 5,00,000)",
+   "eval": "var C=TB.calc['income-tax-calculator'],F=document.getElementById('tf'),mk=function(o){var v=TB.T.read(F);for(var k in o){v[k]=o[k];v._given[k]=true}return C(v)};var a=mk({salary:2000000,enps:500000}).n.oldTax,b=mk({salary:2000000,basic:1000000,enps:500000}).n.oldTax,c=mk({salary:2000000,basic:1000000,enps:100000}).n.oldTax;a===b&&b===c?true:[a,b,c].join(' ')"
+  }
+ ]
+}

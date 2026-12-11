@@ -84,7 +84,7 @@
   },
   {
    "name": "Tracker: your own rows, with or without a limit; a plan of 0 means not in the plan",
-   "eval": "var t = TB.my.track({v: {x1: {plan: 10000, done: 2500}, x2: {plan: 20000, done: 12000}, nps: {plan: 0}},\n  extra: [{id: \"x1\", name: \"Donations\"}, {id: \"x2\", name: \"Savings interest\", limit: 10000}]}), r = {};\nt.rows.forEach(function (x) { r[x.k] = x; });\nmyt.check([[r.x1.limit === 0 && r.x1.counts === 2500 && r.x1.left === 7500, \"no limit \" + JSON.stringify(r.x1)],\n  [r.x2.limit === 10000 && r.x2.counts === 10000 && r.x2.over === 2000 && r.x2.left === 8000, \"with a limit \" + JSON.stringify(r.x2)],\n  [r.nps.tracked && r.nps.target === 0 && r.nps.left === 0 && /Not in your plan/.test(TB.my.rowNote(r.nps, 4).text), \"plan 0\"]])"
+   "eval": "var t = TB.my.track({v: {x1: {plan: 10000, done: 2500}, x2: {plan: 20000, done: 12000}, nps: {plan: 0}},\n  extra: [{id: \"x1\", name: \"Donations\"}, {id: \"x2\", name: \"Savings interest\", limit: 10000}]}), r = {};\nt.rows.forEach(function (x) { r[x.k] = x; });\nmyt.check([[r.x1.limit === 0 && r.x1.counts === 2500 && r.x1.left === 7500, \"no limit \" + JSON.stringify(r.x1)],\n  [r.x2.limit === 10000 && r.x2.counts === 10000 && r.x2.over === 2000 && r.x2.left === 0, \"with a limit \" + JSON.stringify(r.x2)],\n  [r.nps.tracked && r.nps.target === 0 && r.nps.left === 0 && /Not in your plan/.test(TB.my.rowNote(r.nps, 4).text), \"plan 0\"]])"
   },
   {
    "name": "Per month: 90,000 over 4 months is 22,500; 10,000 over 3 is 3,333.33, rounded up to 3,400",

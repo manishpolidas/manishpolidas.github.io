@@ -44,7 +44,7 @@
     var mealEx = Math.min(A.meal, MEAL_YEAR);
     var hraEx = rent > 0 && A.hra > 0 ? Math.max(0, Math.min(A.hra, rent - 0.1 * bd, (metro ? 0.5 : 0.4) * bd)) : 0;
     var c80 = Math.min(150000, eepf + n("c80x"));
-    var dedOld = c80 + pt + n("ded");
+    var dedOld = c80 + Math.min(2500, pt) + n("ded");
     var age = n("age");
 
     var taxNew = function (gr) { return TB.tax.compute({ regime: "new", salary: Math.max(0, gr - mealEx + extra(capNew)), age: age }); };

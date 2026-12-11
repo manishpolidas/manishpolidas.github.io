@@ -1,0 +1,14 @@
+{
+ "page": "old-vs-new/",
+ "fn": "",
+ "cases": [
+  {
+   "name": "80D for you and family is capped at 25,000 under 60 (a 1,00,000 entry counts 25,000), and the parents box is its own 25,000 cap",
+   "eval": "(function(){var f=function(i,v){var e=document.getElementById(i);e.value=v;e.dispatchEvent(new Event('input'))};f('gross','2000000');f('d80','100000');f('d80p','100000');var t=document.getElementById('oldDl').textContent;return t.indexOf('you and family)₹25,000')>=0&&t.indexOf('parents)₹25,000')>=0?true:t})()"
+  },
+  {
+   "name": "LTA field exists and comes off in the old regime only",
+   "eval": "(function(){var f=function(i,v){var e=document.getElementById(i);e.value=v;e.dispatchEvent(new Event('input'))};f('gross','2000000');f('lta','50000');return document.getElementById('oldDl').textContent.indexOf('Leave travel allowance₹50,000')>=0&&document.getElementById('newDl').textContent.indexOf('Leave travel')<0?true:'LTA missing'})()"
+  }
+ ]
+}

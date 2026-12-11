@@ -122,7 +122,7 @@
       hint: hints.join("<br>") || (extraNote ? extraNote : ""),
       table: rows.length ? { head: ["Old regime", "Have", "Room", "Saves up to"], rows: rows } : null,
       html: html, work: work,
-      notes: ["Tax is rounded to the nearest ₹10 and includes the 4% cess. It leaves out capital gains and business income.",
+      notes: ["Tax is rounded to the nearest ₹10, as section 288B requires for the tax in the return (the other calculators on this site show it to the rupee), and includes the 4% cess. It leaves out capital gains and business income.",
         "Deductions in the table help only in the old regime, and the saving is the most each could bring at your income."],
       best: best, itr: itr.form,
       n: { taxNew: tNew, taxOld: tOld, paid: paid, diffNew: dNew, diffOld: dOld, diffBest: dBest, tiNew: nw.ti, tiOld: od.ti, gross: gross, rows: rows.length },

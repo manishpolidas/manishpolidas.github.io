@@ -128,7 +128,9 @@ def tools(ui):
                 + fld("home", "Home-loan interest a year", "Home you live in", "0", p="home"))
         + ui.fs("Deductions and other income",
                 fld("c80", "Other 80C investments", "PPF, ELSS, life insurance, children’s tuition: not your PF", "0")
-                + fld("d80", "Health insurance premiums (80D)", "You, family and parents", "0")
+                + fld("d80", "Health insurance premiums (80D): you and family", "Counted up to ₹25,000 (₹50,000 if you are 60 or older)", "0")
+                + fld("d80p", "Health insurance premiums (80D): your parents", "Counted up to ₹25,000 (₹50,000 if a parent is 60 or older)", "0")
+                + seg("parsen", "Is a parent 60 or older?", [("no", "No"), ("yes", "Yes")])
                 + fld("other", "Other income", "Interest, rent after 30%, at slab rates", "0"))
     )
     plan = dict(

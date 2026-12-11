@@ -53,8 +53,18 @@
       if (v.g_cash) add("g_cash", 3, "80G donation paid in cash over ₹2,000", "A cash gift above ₹2,000 gets no deduction.", "Leave that gift out of the claim.");
       if (v.g_unv && v.d80g > 0) add("g_unv", 2, "Donations to bodies not checked for 80G", "A gift to a body without 80G approval, or one not reported under your PAN, can be disallowed.", "Check the charity’s registration and ask for its certificate.");
 
+      // Claims above what the rules allow at all
+      if (v.d80c > 150000)
+        add("c80", 3, "80C claimed above ₹1.5 lakh", "You entered " + M(v.d80c) + " under 80C, and the limit is ₹1.5 lakh a year in total. The extra " + M(v.d80c - 150000) + " will not be allowed.", "Claim up to ₹1.5 lakh. NPS (80CCD(1B)) and health insurance (80D) have their own limits.");
+      if (old && v.d80d > 50000)
+        add("d80d", v.d80d > 100000 ? 3 : 2, "80D above the usual limits", "You entered " + M(v.d80d) + " under 80D. The limits are ₹25,000 for you and ₹25,000 for parents, or ₹50,000 each where that person is a senior citizen, so " + (v.d80d > 100000 ? "more than ₹1 lakh is not allowed." : "this fits only if you or a parent is a senior citizen. Check with your policy papers."), "Claim only the premium you can show, within the limit for each person.");
+      if (old && v.hra > 0 && ((g.rent && v.hra > v.rent) || (g.p_sal && v.p_sal > 0 && v.hra > v.p_sal) || (g.p_sal && v.p_sal > 0 && v.rent > v.p_sal)))
+        add("hra", 3, "HRA or rent looks too high", v.hra > v.rent && g.rent ? "You claim " + M(v.hra) + " of HRA against rent of " + M(v.rent) + ". HRA exemption cannot be more than the rent you actually pay, and is limited by your pay." : "HRA or rent above your salary of " + M(v.p_sal) + " is not possible to justify.", "Check the figures against your rent receipts and payslips. The HRA page shows the three-way limit.");
+
       var tds = v.t_claim;
-      if (g.refund && v.refund >= 50000 && v.refund >= 0.5 * tds) {
+      if (g.refund && v.refund > 0 && tds > 0 && v.refund > tds)
+        add("refund", 3, "Refund larger than the TDS claimed", "Your refund of " + M(v.refund) + " is more than the " + M(tds) + " of TDS you claim. A refund cannot exceed the tax you have paid, so check your figures. It can be right only if you also paid advance or self-assessment tax.", "Re-check the TDS and any advance tax in Form 26AS and your challans. " + a("refund-estimator") + "Refund estimator</a>.");
+      else if (g.refund && v.refund >= 50000 && v.refund >= 0.5 * tds) {
         var big = v.refund >= 100000 && v.refund >= 0.8 * tds;
         add("refund", big ? 3 : 2, "Large refund against TDS", "Your refund of " + M(v.refund) + " is " + (tds ? T.pct(v.refund / tds, 0) + " of the " + M(tds) + " TDS" : "large with no TDS claimed") + ". Big refunds are looked at more closely before they are paid.",
           "Be ready to show the claims behind it. " + a("refund-estimator") + "Refund estimator</a>.");
@@ -62,7 +72,7 @@
 
       var tx = [["x_cash", "cash deposits", 1e6], ["x_prop", "property", 45e5], ["x_forex", "foreign travel or remittance", 1e6], ["x_card", "credit-card spend", 1e6], ["x_inv", "share and fund purchases", 1e6]], hv = [], sum = 0;
       tx.forEach(function (t) { if (v[t[0]] >= t[2]) { hv.push(t[1] + " " + M(v[t[0]])); sum += v[t[0]]; } });
-      if (hv.length) add("hv", sum > plan ? 3 : 2, "Big transactions", "These are reported to the department: " + hv.join(", ") + (sum > plan ? ". Together they are more than the " + M(plan) + " of income you plan to report." : ". Your reported income of " + M(plan) + " covers them."),
+      if (hv.length) add("hv", sum > plan ? 3 : 2, "Big transactions", "These are reported to the department: " + hv.join(", ") + (sum > plan ? ". Together they are more than the " + M(plan) + " of income and business receipts you plan to report." : ". Your reported figure of " + M(plan) + " covers them."),
         "Be ready to say where the money came from (savings, sale, loan, gift).");
 
       if (v.fa && !v.fa_sched) add("fa", 3, "Foreign assets without Schedule FA", "Foreign assets or income must be disclosed in Schedule FA even when no tax is due. Leaving it out can bring a notice and a penalty.", "Fill it in. " + a("schedule-fa-helper") + "Schedule FA helper</a>.");
@@ -75,7 +85,7 @@
       }
 
       var n = { high: 0, med: 0, low: 0 }, lv = {};
-      ["h_sal", "h_int", "h_div", "h_rent", "h_cg", "h_biz", "tds", "newreg", "ded", "lpan", "g_cash", "g_unv", "refund", "hv", "fa", "iea", "late", "prior", "emp"].forEach(function (k) { lv["l_" + k] = 0; });
+      ["c80", "d80d", "hra", "h_sal", "h_int", "h_div", "h_rent", "h_cg", "h_biz", "tds", "newreg", "ded", "lpan", "g_cash", "g_unv", "refund", "hv", "fa", "iea", "late", "prior", "emp"].forEach(function (k) { lv["l_" + k] = 0; });
       F.forEach(function (f) { n[K[f.lvl]]++; lv["l_" + f.id] = f.lvl; });
       F.sort(function (x, y) { return y.lvl - x.lvl; });
       var vd = F.length ? "<em>" + n.high + " High, " + n.med + " Medium, " + n.low + " Low</em>" : "<em>No common triggers</em> found in what you entered";

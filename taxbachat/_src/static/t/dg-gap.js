@@ -80,7 +80,11 @@
     add("f16", v.f16 === "yes" ? 10 : 0, v.f16 === "yes" ? "You check them each year." : "Mismatches lead to notices and lost refunds.");
     add("adv", v.adv === "notpaying" ? 0 : 10, { noother: "No other income.", paying: "You pay when due.", notpaying: "Interest under sections 234B and 234C can follow." }[v.adv]);
 
-    var gap = free ? 0 : Math.max(0, Math.round((paying - Math.min(best.old.total, best.new.total)) / 100) * 100);
+    // The gap counts a switch of regime too: an old-regime user whose tax is nil (or lower) in the new regime has that to gain.
+    var gap = Math.max(0, Math.round((paying - Math.min(best.old.total, best.new.total)) / 100) * 100);
+    // A big gap should never sit beside a high score: hold the score down by the size of the gap.
+    var cap = gap >= 100000 ? 60 : gap >= 50000 ? 70 : gap >= 10000 ? 79 : gap > 0 ? 84 : 100, held = 0;
+    if (score > cap) { held = score - cap; score = cap; }
     var word = wordFor(score);
     var missed = items.filter(function (x) { return !x.na && x.pts < x.max; }).sort(function (a, b) { return (b.max - b.pts) - (a.max - a.pts); });
     var plan = missed.length ? '<h3 class="dg-h">Your action plan</h3><ol class="dg-plan">' + missed.map(function (x) {
@@ -90,6 +94,7 @@
     var rows = items.map(function (x) {
       return { cls: x.na ? "mu" : "", cells: [x.label + ". " + x.note, String(x.pts), String(x.max)] };
     });
+    if (held) rows.push({ cls: "", cells: ["Held down because the estimated gap below is large (" + T.money(gap) + " a year)", "−" + held, "0"] });
 
     return {
       verdict: "Your tax gap score: <em>" + score + " out of 100</em>",

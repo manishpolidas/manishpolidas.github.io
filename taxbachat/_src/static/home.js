@@ -128,11 +128,24 @@
   } catch (e) {}
   if (!DATA.states[t.state]) t.state = "";
 
+  // Search: every typed word has to be somewhere in the row (any order), punctuation ignored ("24b" finds "24(b)"),
+  // a few everyday words mapped to the site's wording, and a missing last letter or two forgiven on long words.
+  var SYN = { kiraya: ["rent", "kiraya"], mediclaim: ["health insurance", "mediclaim"], bima: ["insurance", "bima"], pf: ["provident fund", "pf"] };
+  var loose = function (x) { return x.toLowerCase().replace(/[^a-z0-9₹]/g, ""); };
+  rows.forEach(function (r) { r.tl = loose(r.t); });
   function qOK(r) {
     if (!t.q) return true;
     var q = t.q.toLowerCase().trim();
     var bare = q.replace(/^(section|sec\.?|u\/s|§)\s*/, "").replace(/\s+/g, "");
-    return r.t.indexOf(q) >= 0 || (bare.length > 1 && r.tn.indexOf(bare) >= 0);
+    if (r.t.indexOf(q) >= 0 || (bare.length > 1 && r.tn.indexOf(bare) >= 0)) return true;
+    var ws = q.replace(/(\d)\s*-\s*([a-z])/g, "$1$2").replace(/\b(section|sec|u\/s|§)\b\.?/g, " ").split(/\s+/).filter(Boolean);
+    return ws.length > 0 && ws.every(function (w) {
+      var alts = SYN[w] || [w];
+      return alts.some(function (x) {
+        var lx = loose(x);
+        return r.t.indexOf(x) >= 0 || (lx.length > 1 && r.tl.indexOf(lx) >= 0) || (lx.length >= 6 && r.tl.indexOf(lx.slice(0, -2)) >= 0);
+      });
+    });
   }
   function match(r, skipCat) {
     if (!qOK(r)) return false;

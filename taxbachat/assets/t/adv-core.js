@@ -336,7 +336,7 @@
     // "Not worth it": the old regime's claims when the new regime still costs less.
     var oldClaims = Math.round(mO.ded + mO.ex.hra - mO.hp);
     var lostNote = best === "new" && oldClaims > 0 ? "In the old regime you could claim about " + M(oldClaims) +
-      " (HRA, 80C, 80D and the rest), but even with the steps there it costs " + M(rO.t1 - rN.t1) + " more than the new regime, so those breaks aren’t worth chasing this year." : "";
+      " (HRA, 80C, 80D and the rest), but even with the steps there it costs " + (rO.t1 - rN.t1 < 100 ? "about the same as" : M(rO.t1 - rN.t1) + " more than") + " the new regime, so those breaks aren’t worth chasing this year." : "";
 
     var planLink = planUrl(F, best, steps);
     var html = block("Steps worth taking", steps.length ? "In the " + rgName(best) + ", which costs you less. Each step is worth what it takes off after the ones above it." : "", stepCards) +

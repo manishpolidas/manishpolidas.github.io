@@ -51,11 +51,12 @@
         if (cross < 0 && b.d > 0 && acc >= b.d) cross = i;
         return { cls: x[1] ? "" : "mu", cells: [x[0] + "<br><small>" + x[2] + "</small>", x[1], acc] };
       });
-      var reach = b.d <= max, need = b.d - usual, msg;
+      var extra = (rentY ? hra : 0) + enpsOld, have = usual + extra;   // what you can already count: 80C and 80D, plus HRA and employer NPS if you entered them
+      var reach = b.d <= max, need = b.d - have, msg;
       if (b.d === 0) msg = "The old regime is already cheaper or equal with no deductions at all.";
       else if (!reach) msg = "Even if you claimed every item below (" + T.money(max) + "), the old regime would cost more. The new regime wins at every deduction level the law allows.";
-      else if (need <= 0) msg = "The usual 80C and 80D (" + T.money(usual) + ") already gets you past the breakeven.";
-      else msg = "You need " + T.money(need) + " more than the usual 80C and 80D (" + T.money(usual) + ")." + (cross >= 0 ? " You get there once you add: " + items[cross][0] + "." : "");
+      else if (need <= 0) msg = "The usual 80C and 80D" + (extra ? " with your HRA and employer NPS" : "") + " (" + T.money(have) + ") already gets you past the breakeven.";
+      else msg = "You need " + T.money(need) + " more than the usual 80C and 80D" + (extra ? " with your HRA and employer NPS" : "") + " (" + T.money(have) + ")." + (cross >= 0 ? " You get there once you add: " + items[cross][0] + "." : "");
       var verdict = b.d === 0 ? "The old regime is already <em>cheaper</em>" : reach
         ? "The old regime wins only above <em>" + T.money(b.d) + "</em> of deductions" : "Old regime needs <em>" + T.money(b.d) + "</em> of deductions: more than you can claim";
       var newWin = !reach;
@@ -74,7 +75,7 @@
           ["Old-regime deductions that match it", "Found by bisection, with the ₹50,000 old standard deduction", b.d],
           ["Old-regime tax at that point", "", b.oldT]],
         notes: ["Tax comes from the same engine as the slab calculator (rebate, surcharge, marginal relief, cess). HRA assumes your HRA is the full " + (metro ? "50%" : "40%") + " of basic. Old-regime deductions beyond these (80E education loan, 80G donations) lower the breakeven further."],
-        n: { d: b.d, newT: b.newT, oldT: b.oldT, usual: usual, need: need, max: max, hra: hra, reach: reach ? 1 : 0, nil: 0 },
+        n: { d: b.d, newT: b.newT, oldT: b.oldT, usual: usual, have: have, need: need, max: max, hra: hra, reach: reach ? 1 : 0, nil: 0 },
         share: "At a salary of " + T.lakh(v.sal) + ", the old regime beats the new only if I claim " + T.money(b.d) + " in deductions. Check yours:",
         csv: [["Item", "Most you can claim"]].concat(items.map(function (x) { return [x[0], x[1]]; }), [["Breakeven", b.d]]),
         card: reach ? { title: "My old vs new regime breakeven", big: T.money(b.d), sub: "of deductions before the old regime beats the new one", regime: "new" }

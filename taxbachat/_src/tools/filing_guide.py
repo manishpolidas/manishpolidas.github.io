@@ -238,7 +238,7 @@ add("stcgshares", "inv", "Shares or equity funds sold within a year", "stcg shor
     "your slab. ITR-1 and ITR-4 can’t take them.",
     "Schedule Capital Gains (short-term, section 111A, now 196).", NOT14, "2", "short-term share gains",
     [("b", "tax-loss-harvesting"), ("t", "share-capital-gains-calculator"), ("t", "capital-gains-statement-analyser")])
-add("ltcgshares", "inv", "Shares or equity funds sold after a year", "ltcg long term 112a stock mutual fund sip",
+add("ltcgshares", "inv", "Shares or equity funds sold after a year", "ltcg long term 112a stock mutual fund sip elss tax saver fund",
     ["cg"], "t", "12.5% above ₹1.25 lakh a year",
     "Long-term gains on listed shares and equity funds are tax-free up to ₹1.25 lakh a year and taxed at 12.5% "
     "above it. ITR-1 and ITR-4 can take them only if they are ₹1.25 lakh or less.",

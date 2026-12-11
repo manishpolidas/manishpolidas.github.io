@@ -51,6 +51,9 @@
      "expect": {"empty": true, "emptySub": "~before the purchase date"}},
     {"name": "Redemptions in two tax years are not mixed",
      "in": {"bd_1": "2023-01-10", "sd_1": "2025-06-10", "ci_1": 100, "rv_1": 120, "bd_2": "2023-01-10", "sd_2": "2026-06-10", "ci_2": 100, "rv_2": 120},
-     "expect": {"empty": true, "emptySub": "~different tax years"}}
+     "expect": {"empty": true, "emptySub": "~different tax years"}},
+    {"name": "Other fund bought 10 Apr 2023, sold 15 Jan 2025: slab rate. Gain 50,000 on 20L in 2024-25, 30% slab = 15,000 + cess = 15,600", "in": {"ty_1": "other", "bd_1": "2023-04-10", "sd_1": "2025-01-15", "ci_1": 100000, "rv_1": 150000, "inc": 2000000, "regime": "new"}, "expect": {"n.stSlab": 50000, "n.lt112": 0, "n.tax": 15600}},
+    {"name": "Same fund sold 15 Apr 2025, over 24 months: 12.5% = 6,250 + cess = 6,500", "in": {"ty_1": "other", "bd_1": "2023-04-10", "sd_1": "2025-04-15", "ci_1": 100000, "rv_1": 150000, "inc": 2000000, "regime": "new"}, "expect": {"n.lt112": 50000, "n.stSlab": 0, "n.tax": 6500}},
+    {"name": "Impossible date 2023-02-30 is not a date: asks for it", "in": {"ty_1": "eq", "bd_1": "2023-02-30", "sd_1": "2026-06-10", "ci_1": 100, "rv_1": 120}, "expect": {"empty": true, "emptySub": "~purchase date"}}
   ]
 }

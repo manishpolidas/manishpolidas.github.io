@@ -25,8 +25,8 @@
         var g = function (key) { return !!v._given[key + "_" + r._i]; };
         if (!(r.bd || r.sd || g("ci") || g("rv"))) return;
         var miss = [];
-        if (!r.bd) miss.push("the purchase date");
-        if (!r.sd) miss.push("the redemption date");
+        if (!Q.valid(r.bd)) miss.push("the purchase date");
+        if (!Q.valid(r.sd)) miss.push("the redemption date");
         if (!g("ci")) miss.push("the amount invested");
         if (!g("rv")) miss.push("the redemption value");
         if (miss.length) { notes.push("Redemption " + (k + 1) + " is not counted yet: add " + Q.and(miss) + "."); return; }
@@ -77,7 +77,7 @@
         if (s.ty === "debt" && !Q.before(s.bd, Q.DEBT)) hint.push("<b>Redemption " + s.n + ":</b> debt fund units bought from 1 April 2023 are taxed at your slab rate however long you held them. The holding period makes no difference (section 76 of the Income-tax Act, 2025).");
         if (s.ty === "etf" && !s.f.long && s.gain > 0 && !Q.before(s.sd, Q.today())) {
           var from = Q.longFrom(s.bd, 12), left = Math.round(Q.day(from) - Q.day(s.sd));
-          if (left > 0 && left <= 120) hint.push("<b>Redemption " + s.n + " is " + left + " days short of long-term.</b> Sold on or after " + Q.words(from) + ", the gain would be taxed at 12.5% instead of your slab rate.");
+          if (left > 0 && left <= 120) hint.push("<b>Redemption " + s.n + " is " + left + (left === 1 ? " day" : " days") + " short of long-term.</b> Sold on or after " + Q.words(from) + ", the gain would be taxed at 12.5% instead of your slab rate.");
         }
         if ((s.ty === "eq") && !s.f.long && s.gain > 0 && !Q.before(s.sd, Q.today())) {
           var f2 = Q.longFrom(s.bd, 12), l2 = Math.round(Q.day(f2) - Q.day(s.sd));

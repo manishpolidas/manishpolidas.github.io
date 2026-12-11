@@ -2,7 +2,7 @@
 
 The first ₹1.25 lakh a year of long-term gains on listed shares and equity mutual funds is not taxed; above it the rate is 12.5%, in both regimes.
 
-- Worth: Up to ₹16,250 a year on ₹1.25 lakh of gains at 12.5% plus cess. The sum: ₹1,25,000 × 13%, the 12.5% rate plus 4% cess = ₹16,250.
+- Worth: Up to ₹16,250 a year on ₹1.25 lakh of gains at 12.5% plus cess, plus surcharge where it applies. The sum: ₹1,25,000 × 13%, the 12.5% rate plus 4% cess = ₹16,250.
 - Deadline: None of its own. You claim it in your return for 2026-27, due 31 July 2027 for most salaried people.
 - Regime: Works in both regimes.
 - Kind: Tax-free income. Done by: You.

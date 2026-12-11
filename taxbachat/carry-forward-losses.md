@@ -14,8 +14,8 @@ Losses on shares, property, business or F&O can be set off against future gains 
 ## How to do it
 
 1. **Report every loss in your return**: Capital losses on shares and mutual funds, and F&O losses, which count as business losses.
-2. **Know what can offset what**: A short-term capital loss can offset any capital gain; a long-term loss only long-term gains.
-3. **Use them within eight years**: Business and capital losses carry forward for eight years, and your return shows the balance each year.
+2. **Know what can offset what**: A short-term capital loss can offset any capital gain; a long-term loss only long-term gains. Capital losses never offset salary or other income. A business loss can offset other income except salary.
+3. **Use them within eight years**: Capital losses and business losses carry forward for eight years, and your return shows the balance each year. A speculative business loss, such as intraday share trading, carries forward only four years (check the current rule with a professional).
 
 ## What you need
 

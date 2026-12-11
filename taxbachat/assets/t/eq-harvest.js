@@ -80,8 +80,9 @@
       if (booked > 0) sub.push("Booking " + T.money(booked) + " of long-term gains uses the ₹1.25 lakh free limit and raises your cost, which could cut a later tax bill by up to " + T.money(later) + ".");
       if (verdict.indexOf("No harvest") === 0) {
         if (!losers.length && !gains.length) sub.push("None of your holdings shows a loss, and none is a long-term gain on listed shares or equity funds.");
+        else if (skipped.some(function (x) { return x.why === "cost"; })) sub.push("Selling would cost more than it saves.");
         else if (nb.lt112a >= Q.EXEMPT) sub.push("You have already used the ₹1.25 lakh free limit, and no loss would save tax this year.");
-        else sub.push("Selling would cost more than it saves.");
+        else sub.push("Booking your losses would save no tax this year.");
       }
 
       var cmp = [{ label: "Tax on your gains so far", value: gainsTax }, { label: "After the plan", value: afterGains, win: afterGains <= gainsTax, bar: gainsTax ? afterGains / gainsTax : 0 }];

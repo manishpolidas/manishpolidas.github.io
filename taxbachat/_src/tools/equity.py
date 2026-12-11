@@ -120,7 +120,7 @@ def tools(ui):
                  ["Unlisted", "24 months or less", "Your slab rate", "None"],
                  ["Unlisted", "More than 24 months", "12.5% with no indexation (section 112, now 197)", "None"]])
              + "<p>The 2018 rule, the ₹1.25 lakh and the 15% cap on surcharge are the same in the old and new regimes. "
-               "The 87A rebate does not reduce tax on these gains, but unused basic exemption can: a resident whose "
+               "In the new regime the 87A rebate does not reduce tax on these gains. In the old regime the rebate (up to ₹12,500, where total income is ₹5 lakh or less) can cover tax on short-term gains on listed shares and equity funds, but not on long-term gains. Unused basic exemption can reduce the gains in both regimes: a resident whose "
                "other income is below the basic exemption limit has the difference taken off the gains first.</p>"),
             ("A worked example", f"<p>You bought 500 shares of a listed company on 10 June 2024 at ₹600, paying ₹300 in "
              f"brokerage and stamp duty. You sold them on 20 October 2026 at ₹1,100, paying ₹400 in charges. Your other "
@@ -179,7 +179,7 @@ def tools(ui):
                 ("Do I pay tax if my income is below the tax limit?",
                  "If you are a resident and your other income is below the basic exemption limit (₹4 lakh in the new regime), the "
                  "gap is taken off your gains before tax. The ₹1.25 lakh free limit then applies to what is left. "
-                 "The 87A rebate does not cover tax on these gains."),
+                 "The 87A rebate: new regime, none on these gains; old regime, it can cover tax on short-term gains (income up to ₹5 lakh) but not on long-term gains."),
                 ("Is the ₹1.25 lakh for each year?",
                  "Yes, for each tax year and each person, on long-term gains from listed shares, equity mutual funds and "
                  "units of business trusts. Unused amounts do not carry over."),
@@ -417,7 +417,7 @@ def tools(ui):
                  "Choose debt fund. Lots bought from 1 April 2023 are taxed at your slab rate whatever the holding period, and older lots "
                  "become long-term, at 12.5%, after 24 months."),
                 ("What is the tax if I redeem everything in one year and earn little otherwise?",
-                 "Enter your other income: if it is below the basic exemption limit, the unused part reduces the gains first. The 87A rebate does not cover tax on 20% or 12.5% gains."),
+                 "Enter your other income: if it is below the basic exemption limit, the unused part reduces the gains first. The 87A rebate: new regime, none on these gains; old regime, it can cover the 20% short-term tax (income up to ₹5 lakh) but not the 12.5% long-term tax."),
             ])),
         ],
         sources=[ACT, MEMO, ("AMFI: investor education on capital gains statements", "https://www.amfiindia.com/")],

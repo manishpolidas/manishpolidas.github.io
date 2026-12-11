@@ -308,8 +308,8 @@ B = [
         old="72, 74, 80", new="", src="efile",
         steps=[
             ("Report every loss in your return", "Capital losses on shares and mutual funds, and F&O losses, which count as business losses."),
-            ("Know what can offset what", "A short-term capital loss can offset any capital gain; a long-term loss only long-term gains."),
-            ("Use them within eight years", "Business and capital losses carry forward for eight years, and your return shows the balance each year."),
+            ("Know what can offset what", "A short-term capital loss can offset any capital gain; a long-term loss only long-term gains. Capital losses never offset salary or other income. A business loss can offset other income except salary."),
+            ("Use them within eight years", "Capital losses and business losses carry forward for eight years, and your return shows the balance each year. A speculative business loss, such as intraday share trading, carries forward only four years (check the current rule with a professional)."),
         ],
         need=["Your broker's capital gains and profit and loss statements"],
         watch=[

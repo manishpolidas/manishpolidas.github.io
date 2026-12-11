@@ -31,7 +31,7 @@
     String(v.paste || "").split(/\r?\n/).forEach(function (line, k) {
       line = line.trim();
       if (!line) return;
-      var p = line.split(/[,;\t]|\s{2,}/).map(function (x) { return x.trim(); }).filter(Boolean);
+      var p = line.split(/\t|;|\s{2,}|,\s+/.test(line) ? /,\s+|[;\t]|\s{2,}/ : /[,;\t]|\s{2,}/).map(function (x) { return x.trim(); }).filter(Boolean);
       var dt = Q.parseDate(p[0]);
       var am = TB.tax.parse(p[1] || "", { dec: true }), nv = TB.tax.parse(p[2] || "", { dec: true });
       if (!dt || !(am > 0) || !(nv > 0) || !add(dt, am, nv, 0, "Line " + (k + 1))) bad++;

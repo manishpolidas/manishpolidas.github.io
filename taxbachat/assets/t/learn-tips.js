@@ -68,7 +68,7 @@
     var L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//TaxBachat//Tax diary//EN", "BEGIN:VEVENT", "UID:" + x.id + "@taxbachat", "DTSTAMP:" + stamp,
       "DTSTART;VALUE=DATE:" + d, "DTEND;VALUE=DATE:" + end, "SUMMARY:" + esc("TaxBachat: " + x.title),
       "DESCRIPTION:" + esc(x.what + " " + TB.site + "/tips/#" + x.id), "URL:" + TB.site + "/tips/", "TRANSP:TRANSPARENT", "END:VEVENT", "END:VCALENDAR"];
-    return L.join("\r\n") + "\r\n";
+    return L.map(TB.icsFold).join("\r\n") + "\r\n";
   }
   function save(text, name) {
     var a = document.createElement("a");
@@ -100,7 +100,7 @@
         "SUMMARY:" + esc("TaxBachat: " + x.title), "DESCRIPTION:" + esc(x.what + " " + TB.site + "/tips/#" + x.id), "URL:" + TB.site + "/tips/", "TRANSP:TRANSPARENT", "END:VEVENT");
     });
     L.push("END:VCALENDAR");
-    save(L.join("\r\n") + "\r\n", "taxbachat-diary-shown.ics");
+    save(L.map(TB.icsFold).join("\r\n") + "\r\n", "taxbachat-diary-shown.ics");
   }
 
   [].forEach.call(document.querySelectorAll("#learn-chips .learn-chip"), function (c) {

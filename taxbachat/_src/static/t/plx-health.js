@@ -12,7 +12,7 @@
       var fam = P.ages(v.ages), par = v.parents ? P.ages(v.pages) : [];
       if (!fam.length) return { empty: true, emptySub: "Enter the ages of the people you cover, you first, for example 35, 33, 5." };
       var tier = TIER[v.tier] ? v.tier : "metro";
-      var infl = P.pick(v, "infl", 10) / 100, yrs = Math.max(0, +v.years || 0);
+      var infl = Math.min(1, P.pick(v, "infl", 10) / 100), yrs = Math.min(60, Math.max(0, +v.years || 0));   // 60 years at most: beyond that the growth figure is meaningless
       var base = TIER[tier], bill = v.bill || 0;
       var stay = Math.max(base, bill);
       var grow = Math.pow(1 + infl, yrs);

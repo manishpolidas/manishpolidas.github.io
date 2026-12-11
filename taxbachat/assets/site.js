@@ -74,7 +74,11 @@
   // "tb-year" event tells calculators to run again. Other tabs follow through the storage event.
   var YRS = ["2026-27", "2025-26", "2024-25"];
   TB.years = YRS;
+  var tmpYear = null;   // a year from a shared link, for this page view only
+  TB.yc = 0;            // counts reads, so a tool can tell whether its answer uses the year
   TB.year = function () {
+    TB.yc++;
+    if (tmpYear) return tmpYear;
     var y = null;
     try { y = localStorage.getItem("tb-year"); } catch (e) {}
     return YRS.indexOf(y) >= 0 ? y : YRS[0];
@@ -95,16 +99,20 @@
       n.innerHTML = '<div class="w"><p>Calculators use the <b>' + y + '</b> slabs, rebate and standard deduction.' +
         (y === "2024-25" ? " Capital gains are still taxed at the rates in force from 23 July 2024." : "") +
         " Limits, rules and tax breaks on this site are for " + YRS[0] + " unless the page says otherwise. " +
+        (tmpYear ? 'This year came from a link and is not saved. <button type="button" id="yrkeep">Use ' + y + ' everywhere</button> or ' : "") +
         '<button type="button" id="yrback">Switch back to ' + YRS[0] + "</button></p></div>";
     }
     if (fire) try { document.dispatchEvent(new CustomEvent("tb-year", { detail: { year: y } })); } catch (e) {}
   }
-  TB.setYear = function (y) {
+  TB.setYear = function (y, once) {
     if (YRS.indexOf(y) < 0) y = YRS[0];
+    tmpYear = null;
+    if (once) { tmpYear = y; paintYear(true); return; }
     try { localStorage.setItem("tb-year", y); } catch (e) {}
     paintYear(true);
   };
   document.addEventListener("change", function (e) { if (e.target && e.target.id === "tb-yr") TB.setYear(e.target.value); });
+  document.addEventListener("click", function (e) { if (e.target && e.target.id === "yrkeep") TB.setYear(TB.year()); });
   document.addEventListener("click", function (e) { if (e.target && e.target.id === "yrback") TB.setYear(YRS[0]); });
   if (darkMQ) {
     var onDevice = function () { if (!root.hasAttribute("data-theme")) paintTheme(); };
@@ -481,6 +489,7 @@
 
 
   // Scrollable tables: reachable and named for keyboard and screen-reader users; age fields suit a number pad.
+  var seenT = {};
   function a11yPass(scope) {
     (scope || document).querySelectorAll("main table").forEach(function (t) {
       if (t.closest(".tscroll")) return;
@@ -494,7 +503,13 @@
       if (!el.hasAttribute("aria-label")) {
         var c = el.querySelector("caption"), h = el.previousElementSibling;
         var t = c ? c.textContent : h && /^H[1-6]$/.test(h.tagName) ? h.textContent : "";
-        el.setAttribute("aria-label", (t || "Table").replace(/\s+/g, " ").trim() + " (scrollable)");
+        if (!t) {   // no caption or heading: name it from its first header cell, then number repeats
+          var th = el.querySelector("th");
+          t = th && th.textContent.trim() ? "Table: " + th.textContent : "Table";
+        }
+        t = t.replace(/\s+/g, " ").trim();
+        seenT[t] = (seenT[t] || 0) + 1;
+        el.setAttribute("aria-label", t + (seenT[t] > 1 ? " " + seenT[t] : "") + " (scrollable)");
       }
     });
     (scope || document).querySelectorAll('input[inputmode="decimal"]').forEach(function (i) {

@@ -9,6 +9,7 @@
   TB.tool({
     calc: function (v) {
       if (!v.amt) return { empty: true, emptySub: "Enter the loan amount, the interest rate and the tenure." };
+      if (v.amt < 1000) return { empty: true, emptySub: "Enter a loan amount of at least ₹1,000." };
       if (!v.ten) return { empty: true, emptySub: "Enter the tenure: how many years (or months) you have to repay." };
       var n = Math.round(v.unit === "m" ? v.ten : v.ten * 12);
       if (n < 1) return { empty: true, emptySub: "That tenure is under a month: enter at least 1 month." };
@@ -91,7 +92,7 @@
           { label: "Interest with your changes", value: s.interest, win: s.interest < s0.interest - 0.5,
             rows: [["EMI at the start", s.emi], ["EMIs", String(s.months)], ["Repaid in", L.span(s.months)]] }
         ];
-        r.sub = d >= 0 ? "With your changes you pay " + lk(s.interest) + " of interest, " + lk(d) + " less than the " + lk(s0.interest) + " as planned." :
+        r.sub = Math.abs(d) < 0.5 ? "With your changes the interest stays at " + lk(s0.interest) + ", the same as planned." : d >= 0 ? "With your changes you pay " + lk(s.interest) + " of interest, " + lk(d) + " less than the " + lk(s0.interest) + " as planned." :
           "With your changes you pay " + lk(s.interest) + " of interest, " + lk(-d) + " more than the " + lk(s0.interest) + " as planned.";
         work.push(["With your changes", r.hint.replace(/<[^>]+>/g, ""), ""], ["Interest with your changes", "Added up month by month", s.interest]);
       }

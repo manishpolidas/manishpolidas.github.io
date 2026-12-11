@@ -38,7 +38,7 @@ def tools(ui):
              + fld("bill", "A recent hospital bill, if any", "A real recent bill in your city replaces the placeholder cost", "0"))
         + fs("Assumptions you can change",
              fld("infl", "Medical inflation a year, %", "An estimate, not a forecast", "10", dec=True, val="10")
-             + fld("years", "Plan for how many years", "Cover is worth reviewing every few years", "5", dec=True, val="5"))
+             + fld("years", "Plan for how many years", "Cover is worth reviewing every few years. Up to 60", "5", dec=True, val="5"))
         + opt("Tax saved by premiums (old regime)",
               fld("prem", "Premium you pay a year, you and family", "Not paid in cash", "0")
               + fld("pprem", "Premium you pay a year, parents", "", "0")

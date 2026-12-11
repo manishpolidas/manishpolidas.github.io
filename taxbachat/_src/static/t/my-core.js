@@ -776,15 +776,15 @@
     Object.keys(gt).forEach(function (g) { tot += gt[g]; });
     Object.keys(gm).forEach(function (g) { m31 += gm[g]; });
     // Nothing can save you more than the tax you pay: cap the totals at the tax on the profile's salary.
-    var cap = null;
+    var cap = null, capped = false;
     if (TB.tax && TB.tax.compute && TB.tax.parse && TB.tax.parse(p.salary)) {
       var base = { salary: TB.tax.parse(p.salary), age: TB.tax.parse(p.age) || 0, resident: p.res !== "nr" };
       var tN = TB.tax.compute(assign({ regime: "new" }, base)).total, tO = TB.tax.compute(assign({ regime: "old" }, base)).total;
       cap = regime === "new" ? tN : regime === "old" ? tO : Math.max(tN, tO);
-      if (tot > cap) tot = cap;
+      if (tot > cap) { tot = cap; capped = true; }
       if (m31 > cap) m31 = cap;
     }
-    return { counts: counts, open: open, list: list, total: tot, mar31: m31, event: ev, who: who, regime: regime, skipped: skipped, taxCap: cap };
+    return { counts: counts, open: open, list: list, total: tot, mar31: m31, event: ev, who: who, regime: regime, skipped: skipped, taxCap: cap, capped: capped, tax: cap };
   };
   function inrText(n) { return TB.inr(n, true); }
   // The plan as spreadsheet rows.
@@ -808,7 +808,7 @@
     var L = ["My tax plan for " + (o.year || "2026-27") + ", from TaxBachat (information, not advice).", "",
       "Profile: " + (o.name || "Me") + (a.regime ? ", " + a.regime + " regime" : "") + ".",
       "Applied: " + a.counts.a + ". Not applicable: " + a.counts.n + ". Interested: " + a.counts.i + ". Not yet decided: " + a.counts.u + ".",
-      "Still on the table: up to " + inrText(a.total) + " a year" + (a.mar31 ? ", of which " + inrText(a.mar31) + " by 31 March" : "") + "." +
+      "Still on the table: up to " + inrText(a.total) + " a year" + (a.capped ? " (up to your whole tax of " + inrText(a.tax) + ")" : "") + (a.mar31 ? ", of which " + inrText(a.mar31) + " by 31 March" : "") + "." +
         (a.event ? " Breaks that depend on a sale, retirement or other event come on top and are not counted." : ""), ""];
     a.list.forEach(function (r, n) {
       L.push((n + 1) + ". " + r.name + (r.dlText ? " (by " + r.dlText.replace(/^at /, "") + ")" : "") + ": " +

@@ -1,0 +1,18 @@
+{
+ "page": "income-tax-slab-calculator/?year=2024-25&ty=2024-25&inc=1800000",
+ "fn": "tax.compute",
+ "cases": [
+  {
+   "name": "G13-1/2: opening a link with year 2024-25 keeps the tool on 2024-25 (URL year wins over the follow), and does not write the visitor's stored year",
+   "eval": "(function(){var y=document.getElementById('year').value; return (y==='2024-25' && localStorage.getItem('tb-year')===null && TB.year()==='2024-25') || ('year '+y+' stored '+localStorage.getItem('tb-year'))})()"
+  },
+  {
+   "name": "G13-1: a link made now always carries the tool's own year field and ty",
+   "eval": "(function(){var l=TB.T.link(); return (/[?&]year=2024-25/.test(l) && /ty=2024-25/.test(l)) || l})()"
+  },
+  {
+   "name": "G13-2: the banner offers to keep the year",
+   "eval": "(function(){var n=document.getElementById('yrkeep'); return !!n || 'no yrkeep button'})()"
+  }
+ ]
+}

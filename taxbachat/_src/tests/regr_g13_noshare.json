@@ -1,0 +1,10 @@
+{
+ "page": "compare-job-offers/",
+ "fn": "tax.compute",
+ "cases": [
+  {
+   "name": "G13-7: personal free text (names) never goes into a link",
+   "eval": "(function(){var bad=[].filter.call(document.querySelectorAll('input[data-kind=text]'),function(e){return !/^(q|ages|pages|ctry_)/.test(e.id) && !e.hasAttribute('data-noshare')}).map(function(e){return e.id}); var f=document.querySelector('input[data-kind=text]'); if(f){f.value='Zyxwv Corp'; f.dispatchEvent(new Event('input',{bubbles:true}));} return (!bad.length && !/Zyxwv/i.test(TB.T.link())) || bad.join()||TB.T.link()})()"
+  }
+ ]
+}

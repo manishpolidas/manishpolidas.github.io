@@ -36,6 +36,7 @@
     var months = Math.max(3, job.m + depAdd - (two ? 1 : 0));
     var target = months * ess, have = G.amt(v, "have"), gap = Math.max(0, target - have);
     var covered = have / ess;
+    function cm(c) { return c > 0 && c < 0.1 ? "under 0.1" : String(Math.round(c * 10) / 10); }   // never "0 months" for money that is set aside
     var b = Math.max(1, Math.round(G.pick(v, "build", 12))), save = gap / b;
 
     // Where to keep it: the rates are assumptions the person can change.
@@ -66,9 +67,9 @@
     var verdict, sub;
     if (gap > 0) {
       verdict = "Keep <em>" + big(target) + "</em> aside: " + months + " months of essentials";
-      sub = (have ? "You have " + money(have) + ", enough for " + (Math.round(covered * 10) / 10) + " months. " : "") + "To build the other " + big(gap) + ", save <b>" + money(save) + " a month</b> for " + b + " months.";
+      sub = (have ? "You have " + money(have) + ", enough for " + (cm(covered)) + " months. " : "") + "To build the other " + big(gap) + ", save <b>" + money(save) + " a month</b> for " + b + " months.";
     } else {
-      verdict = "Your fund is complete: <em>" + (Math.round(covered * 10) / 10) + " months</em> of cover";
+      verdict = "Your fund is complete: <em>" + (cm(covered)) + " months</em> of cover";
       sub = "You have " + money(have) + " against a target of " + big(target) + " (" + months + " months of essentials).";
     }
 
@@ -77,7 +78,7 @@
       ["Months of cover", why + (depAdd ? ", plus " + depAdd + " for " + dep + (dep === 1 ? " dependant" : " dependants") + (dep > 3 ? " (capped at 3)" : "") : "") +
         (two ? ", less 1 for a second earner" : "") + (job.m + depAdd - (two ? 1 : 0) < 3 ? ", raised to the floor of 3" : ""), months + " months"],
       ["Target", money(ess) + " × " + months, target]];
-    if (have) work.push(["Already set aside", "Covers " + (Math.round(covered * 10) / 10) + " months", have]);
+    if (have) work.push(["Already set aside", "Covers " + (cm(covered)) + " months", have]);
     work.push([gap > 0 ? "Still to build" : "Ahead of target by", have ? "Target − what you have" : "", gap > 0 ? gap : have - target]);
     if (gap > 0) work.push(["Monthly saving", "Still to build ÷ " + b + " months, ignoring interest", save]);
     work.push(["In the savings account", "One month’s essentials stay in the account you use daily", first]);

@@ -41,7 +41,7 @@
   // Today, or v.asof ("2026-12-08") in tests.
   function asof(v) {
     var m = v && typeof v.asof === "string" && /^(\d{4})-(\d{2})-(\d{2})$/.exec(v.asof);
-    var d = m ? new Date(+m[1], +m[2] - 1, +m[3]) : new Date();
+    var d = m ? new Date(+m[1], +m[2] - 1, +m[3]) : (m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(TB.todayIST()), new Date(+m[1], +m[2] - 1, +m[3]));
     return new Date(d.getFullYear(), d.getMonth(), d.getDate());
   }
   var iso = function (d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); };

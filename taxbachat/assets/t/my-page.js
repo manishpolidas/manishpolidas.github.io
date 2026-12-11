@@ -476,6 +476,10 @@
     $("my-days").innerHTML = days > 0 ? "<b>" + days + "</b><span>" + (days === 1 ? "day" : "days") + " left to invest for tax year " + esc(view) +
       ". The last day is " + endW + ".</span>" : days === 0 ? "<b>Today</b><span>is the last day to invest for tax year " + esc(view) + ".</span>" :
       "<span>Tax year " + esc(view) + " ended on " + endW + ". What you did is kept here for your records and your return.</span>";
+    if (view === YEAR && /^\d{4}-04-/.test(TB.todayIST())) {
+      var prev = (parseInt(YEAR, 10) - 1) + "-" + String(parseInt(YEAR, 10) % 100).padStart(2, "0");
+      $("my-days").innerHTML += '<span>Tax year ' + esc(prev) + ' ended on ' + my.yearWords(prev) + '.' + ($("my-yr-w").hidden ? "" : " Pick it in the year list to see what you tracked.") + '</span>';
+    }
     // Regime
     var rg = cur.p.regime, hint = $("my-tr-hint"), ovn = '<a href="' + TB.base + 'old-vs-new/">old vs new regime calculator</a>';
     hint.innerHTML = rg === "new" ? "<b>Your profile says you use the new regime.</b> None of these deductions cuts your tax in it. Check the " + ovn +

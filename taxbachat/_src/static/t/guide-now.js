@@ -1,9 +1,6 @@
 /* Marks this month in a guide's plan and greys out the dates that have passed. Runs in the browser only. */
 (function () {
-  var now = new Date();
-  var pad = function (n) { return (n < 10 ? "0" : "") + n; };
-  var ym = now.getFullYear() + "-" + pad(now.getMonth() + 1);
-  var today = ym + "-" + pad(now.getDate());
+  var today = TB.todayIST(), ym = today.slice(0, 7);
   var rows = document.querySelectorAll(".guide-months > li[data-m]");
   var i, j, ms, b, pill;
   for (i = 0; i < rows.length; i++) {

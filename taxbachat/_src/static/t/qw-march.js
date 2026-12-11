@@ -4,8 +4,7 @@
   var T = TB.T, QW = TB.qw, L = TB.tax.L;
   var END = "2027-03-31T23:59:59+05:30";
   var daysLeft = function () {
-    var now = window.TB_NOW ? new Date(window.TB_NOW) : new Date();
-    return Math.floor((new Date(END).getTime() - now.getTime()) / 864e5);
+    return TB.daysLeft(END.slice(0, 10), window.TB_NOW ? new Date(window.TB_NOW).getTime() : undefined);
   };
   var EVENTS = [
     { iso: "2027-03-15", slug: "march-tax-saver", name: "Finish tax-saving investments for 2026-27 (reminder)", line: "Two weeks left to fill 80C, 80D and NPS." },

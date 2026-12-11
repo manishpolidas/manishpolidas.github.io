@@ -6,10 +6,7 @@
   var SALARIES = [800000, 1500000, 3000000];
   var TYPICAL = 175000; // 80C at ₹1.5 lakh and 80D at ₹25,000
 
-  function localToday() {
-    var d = new Date();
-    return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
-  }
+  function localToday() { return TB.todayIST(); }
   var MON = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   function fmt(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ""); return m ? +m[3] + " " + MON[+m[2] - 1] + " " + m[1] : ""; }
 

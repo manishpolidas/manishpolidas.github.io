@@ -8,10 +8,7 @@
   var $ = function (id) { return document.getElementById(id); };
 
   // Today's date in India, as YYYY-MM-DD.
-  function today() {
-    var p = new Date(Date.now() + (330 + new Date().getTimezoneOffset()) * 60000);
-    return p.getFullYear() + "-" + String(p.getMonth() + 1).padStart(2, "0") + "-" + String(p.getDate()).padStart(2, "0");
-  }
+  function today() { return TB.todayIST(); }
   function mine(x) { return who === "all" || x.who.indexOf(who) >= 0 || x.who.indexOf("all") >= 0; }
   function nice(iso) {
     var d = new Date(iso + "T12:00:00");
@@ -19,7 +16,7 @@
   }
   function left(iso) {
     var n = TB.daysLeft(iso);
-    return n <= 0 ? "today" : n === 1 ? "tomorrow" : "in " + n + " days";
+    return n < 0 ? "passed" : n === 0 ? "today" : n === 1 ? "tomorrow" : "in " + n + " days";
   }
 
   function apply() {

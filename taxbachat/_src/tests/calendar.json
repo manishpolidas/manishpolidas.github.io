@@ -32,7 +32,11 @@
   },
   {
    "name": "next up is the first future date, with a countdown",
-   "eval": "var t=document.getElementById(\"cal-next-t\").textContent,w=document.getElementById(\"cal-next-w\").textContent;var d=JSON.parse(document.getElementById(\"tb-data\").textContent).items;var now=new Date(Date.now()+(330+new Date().getTimezoneOffset())*60000).toISOString().slice(0,10);var first=d.filter(function(x){return x.iso>=now&&!x.approx})[0];(first?(t===first.title&&/(today|tomorrow|in \\d+ days)\\.$/.test(w)):/No dates left/.test(t))?true:\"next up: \"+t+\" | \"+w"
+   "eval": "var t=document.getElementById(\"cal-next-t\").textContent,w=document.getElementById(\"cal-next-w\").textContent;var d=JSON.parse(document.getElementById(\"tb-data\").textContent).items;var now=TB.todayIST();var first=d.filter(function(x){return x.iso>=now&&!x.approx})[0];(first?(t===first.title&&/(today|tomorrow|in \\d+ days)\\.$/.test(w)):/No dates left/.test(t))?true:\"next up: \"+t+\" | \"+w"
+  },
+  {
+   "name": "TB.daysLeft counts calendar days in India: 0 on the deadline day, 1 the day before, -1 the day after, whatever the time of day or the browser zone",
+   "eval": "var D=\"2027-03-31\",ms=function(s){return Date.parse(s)};var r=[TB.daysLeft(D,ms(\"2027-03-30T00:00:00+05:30\")),TB.daysLeft(D,ms(\"2027-03-30T23:59:59+05:30\")),TB.daysLeft(D,ms(\"2027-03-31T00:00:00+05:30\")),TB.daysLeft(D,ms(\"2027-03-31T23:59:59+05:30\")),TB.daysLeft(D,ms(\"2027-04-01T00:00:00+05:30\")),TB.daysLeft(D,ms(\"2027-03-30T19:00:00Z\")),TB.daysLeft(D,ms(\"2027-03-31T19:00:00Z\"))];(r.join()===\"1,1,0,0,-1,0,-1\"&&TB.todayIST(ms(\"2027-03-31T19:00:00Z\"))===\"2027-04-01\")?true:\"daysLeft: \"+r.join()"
   }
  ]
 }

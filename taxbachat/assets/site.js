@@ -210,10 +210,15 @@
     a.remove();
   };
 
-  // Days left, counted to the end of the day in India.
-  TB.daysLeft = function (iso) {
-    var end = new Date(iso + "T23:59:59+05:30").getTime();
-    return Math.ceil((end - Date.now()) / 864e5);
+  // Today's date in India (Asia/Kolkata, no daylight saving), as YYYY-MM-DD, whatever the browser's time zone is.
+  // The optional argument is a moment (ms or Date) to use instead of now, for tests.
+  TB.todayIST = function (now) {
+    var ms = now == null ? Date.now() : now instanceof Date ? now.getTime() : now;
+    return new Date(ms + 330 * 6e4).toISOString().slice(0, 10);
+  };
+  // Days left to a date: the difference in calendar days in India. 0 on the day itself, negative after it.
+  TB.daysLeft = function (iso, now) {
+    return Math.round((Date.parse(iso + "T00:00:00Z") - Date.parse(TB.todayIST(now) + "T00:00:00Z")) / 864e5);
   };
   function countdowns() {
     document.querySelectorAll("[data-left]").forEach(function (el) {

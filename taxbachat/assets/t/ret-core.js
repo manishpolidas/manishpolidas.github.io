@@ -22,7 +22,7 @@
     var m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(s || "");
     return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : null;
   };
-  R.today = function () { var d = new Date(); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()); };
+  R.today = function () { return Date.parse(TB.todayIST() + "T00:00:00Z"); };
   R.words = function (ms) { var d = new Date(ms); return d.getUTCDate() + " " + MONTHS[d.getUTCMonth()] + " " + d.getUTCFullYear(); };
   R.addMonths = function (ms, n) {
     var d = new Date(ms), t = Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + n, 1);

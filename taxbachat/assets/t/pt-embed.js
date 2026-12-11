@@ -9,10 +9,8 @@
 
   function parts(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ""); return m ? [+m[1], +m[2], +m[3]] : null; }
   function utc(iso) { var p = parts(iso); return p ? Date.UTC(p[0], p[1] - 1, p[2]) : NaN; }
-  function localToday() {
-    var d = new Date();
-    return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
-  }
+  // Today in India (Asia/Kolkata), the same as TB.todayIST on the main pages.
+  function localToday() { return new Date(Date.now() + 330 * 6e4).toISOString().slice(0, 10); }
   function days(iso, today) { return Math.round((utc(iso) - utc(today)) / 864e5); }
   function fmt(iso) {
     var p = parts(iso), d = new Date(utc(iso));
@@ -73,8 +71,8 @@
   // Count again just after midnight, so a page left open stays right.
   if (!fixed) {
     (function tick() {
-      var now = new Date(), next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 5);
-      setTimeout(function () { paint(); tick(); }, Math.min(next - now, 2147483000));
+      var ist = Date.now() + 330 * 6e4, wait = 864e5 - (ist % 864e5) + 5000; // just after midnight in India
+      setTimeout(function () { paint(); tick(); }, Math.min(wait, 2147483000));
     })();
   }
 })();

@@ -294,3 +294,6 @@ Pages: `my/` (your saved calculations, profiles and tracker), `ask/` (questions 
 `quiz/`, `myths/`, `tips/`, `calendar/` (every deadline, with calendar files), `changes/` (what changed in the law),
 `guides/` (guides for IT employees, first jobs, freelancers, NRIs coming home, seniors and more), and simple guides
 in Indian languages at `hi/`, `ta/`, `te/`, `bn/`, `mr/`, `gu/`, `kn/`, `ml/`.
+
+## Offline and install (N4)
+`build.py` `build_pwa()` writes `manifest.webmanifest` and `sw.js` (from `_src/sw.template.js`; the cache name is a hash of every asset address and the build date). Icons are drawn by `_src/icons.py` (pure Python PNG). `site.js` registers the worker with scope `/taxbachat/` only, shows "Available offline" in the footer and an "Install app" button when `beforeinstallprompt` fires. `tools/offline.py` is the `/offline/` page (noindex, not in the sitemap). Tests that do not test the worker open pages with `serviceWorkers: "block"`; `node tests/offline.js` tests it.

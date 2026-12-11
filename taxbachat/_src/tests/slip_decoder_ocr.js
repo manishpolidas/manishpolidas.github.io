@@ -7,7 +7,7 @@ const serve = require("./serve");
 (async () => {
   const { srv, base } = await serve();
   const browser = await chromium.launch();
-  const page = await browser.newPage();
+  const page = await (await browser.newContext({ serviceWorkers: "block" })).newPage();
   const reqs = [], errs = [];
   page.on("request", (r) => reqs.push(r.url()));
   page.on("pageerror", (e) => errs.push(e.message));

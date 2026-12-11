@@ -1,0 +1,38 @@
+{
+ "id": "/taxbachat/",
+ "name": "TaxBachat",
+ "short_name": "TaxBachat",
+ "description": "Income-tax breaks and calculators for India. Runs in your browser; nothing you type leaves your device.",
+ "start_url": "/taxbachat/",
+ "scope": "/taxbachat/",
+ "display": "standalone",
+ "lang": "en-IN",
+ "background_color": "#E4E6E9",
+ "theme_color": "#E4E6E9",
+ "icons": [
+  {
+   "src": "/taxbachat/assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/taxbachat/assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/taxbachat/assets/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "/taxbachat/assets/favicon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  }
+ ]
+}

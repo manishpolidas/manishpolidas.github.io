@@ -671,3 +671,7 @@ h1{overflow-wrap:anywhere;hyphens:auto}
   .bar,.crumb,.tacts,.acts2,.tfoot,button,.seg button:not([aria-pressed=true]){display:none!important}
   .fld select{-webkit-appearance:none;appearance:none;background-image:none;border:0}
 }
+
+/* Offline and install */
+.tb-off{color:var(--muted)}
+.tb-inst{margin:8px 0 0}

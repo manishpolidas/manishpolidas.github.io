@@ -537,6 +537,39 @@
       .observe(document.body, { childList: true, subtree: true });
   }
 
+  // Works offline and installable: a service worker for /taxbachat/ only (never the root site) keeps visited pages on this device.
+  TB.pwa = { key: function (u) { try { var x = new URL(u, location.href); return x.origin + x.pathname; } catch (e) { return String(u); } }, saved: false, prompt: null };
+  function offlineNote() {
+    var f = document.querySelector("footer .tb-priv");
+    if (!f || document.getElementById("tb-offline")) return;
+    var n = document.createElement("span"); n.id = "tb-offline"; n.className = "tb-off";
+    n.innerHTML = ' <span aria-hidden="true">&middot;</span> Available offline: this page is saved on this device. <a href="' + TB.base + 'offline/">About offline use</a>';
+    f.appendChild(n);
+  }
+  function installButton() {
+    var f = document.querySelector("footer .tb-priv");
+    if (!f || !TB.pwa.prompt || document.getElementById("tb-install")) return;
+    var b = document.createElement("button"); b.type = "button"; b.id = "tb-install"; b.className = "btn ghost small tb-inst";
+    b.textContent = "Install app";
+    b.addEventListener("click", function () {
+      var e = TB.pwa.prompt; if (!e) return; TB.pwa.prompt = null; b.hidden = true; e.prompt();
+    });
+    f.parentNode.insertBefore(b, f.nextSibling);
+  }
+  if ("serviceWorker" in navigator && window.self === window.top && /^(https:|http:)$/.test(location.protocol)) {
+    navigator.serviceWorker.addEventListener("message", function (e) {
+      if (e.data && e.data.t === "saved" && TB.pwa.key(e.data.url) === TB.pwa.key(location.href)) { TB.pwa.saved = true; offlineNote(); }
+    });
+    window.addEventListener("load", function () {
+      // Scope is the TaxBachat folder only, so the portfolio at the site root is not touched.
+      navigator.serviceWorker.register(TB.base + "sw.js", { scope: TB.base }).then(function () { return navigator.serviceWorker.ready; })
+        .then(function (r) { if (r.active) r.active.postMessage({ t: "save", url: location.href }); })
+        .catch(function () {});
+    });
+  }
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); TB.pwa.prompt = e; installButton(); });
+  window.addEventListener("appinstalled", function () { TB.pwa.prompt = null; var b = document.getElementById("tb-install"); if (b) b.remove(); });
+
   TB.showMine();
   privacy();
   paintTheme();

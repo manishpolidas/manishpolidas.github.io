@@ -18,8 +18,8 @@ const SITE = path.resolve(__dirname, "../..");
   if (!rels.length) { console.log("No pages match " + filters.join(" ")); process.exit(1); }
   const { srv, base } = await serve();
   const browser = await chromium.launch();
-  const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
-  const desk = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1 });
+  const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, serviceWorkers: "block" });
+  const desk = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1, serviceWorkers: "block" });
   let fail = 0, n = 0;
   for (const rel of rels) {
     const t = bySlug[rel.replace(/\/$/, "")];

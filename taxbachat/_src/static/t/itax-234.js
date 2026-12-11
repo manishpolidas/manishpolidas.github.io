@@ -18,8 +18,9 @@
       if (filed < pl.april) return { empty: true, emptySub: "A return for " + year + " can only be filed from 1 April " + pl.april.slice(0, 4) + "." };
       var paid = [g("p1"), g("p2"), g("p3"), g("p4"), g("p5")], sat = g("sat"), satd = X.ok(v.satd) ? v.satd : sat ? filed : "";
       if (sat && satd < pl.april) {
-        paid[4] += sat;
-        fix.push("Tax paid by 31 March counts as advance tax, so we’ve counted the " + money(sat) + " you paid on " + X.words(satd) + " in the 16 to 31 March window.");
+        var wi = satd <= pl.all[0].iso ? 0 : satd <= pl.all[1].iso ? 1 : satd <= pl.all[2].iso ? 2 : satd <= pl.all[3].iso ? 3 : 4;
+        paid[wi] += sat;
+        fix.push("Tax paid by 31 March counts as advance tax, so we’ve counted the " + money(sat) + " you paid on " + X.words(satd) + " as paid " + X.windows(year)[wi] + ".");
         sat = 0; satd = "";
       }
       var adv = X.sum(paid), net = Math.max(0, tax - tds), liable = net >= 10000 && !(res && age >= 60 && !business);
@@ -27,8 +28,8 @@
 
       var c = liable ? X.i234c({ year: year, due: net, paid: paid, single: single, later: later }) : { rows: [], total: 0 };
       var b = liable ? X.i234b({ year: year, assessed: net, adv: adv, sat: sat, satDate: satd, end: filed }) : { total: 0, parts: [], unpaid: 0 };
-      var satBefore = sat && satd <= due ? sat : 0, owed = Math.max(0, net - adv);
-      var a = X.i234a({ tax: owed, satBefore: satBefore, due: due, filed: filed });
+      var satBefore = sat && satd <= due ? sat : 0, satLate = sat && satd > due && satd <= filed ? sat : 0, owed = Math.max(0, net - adv);
+      var a = X.i234a({ tax: owed, satBefore: satBefore, due: due, filed: filed, paid: satLate, paidOn: satLate ? satd : "" });
       var total = a.total + b.total + c.total;
 
       // How we worked it out.
@@ -46,7 +47,8 @@
             ", rounded down to ₹100) × 1% × " + mo(p.months), p.interest]);
         });
       }
-      work.push(a.months ? [sec("234A", "423") + ": " + X.words(X.next(due)) + " to " + X.words(filed), money(a.amt) + " unpaid on the due date, rounded down to ₹100, × 1% × " + mo(a.months), a.total] :
+      work.push(a.months ? [sec("234A", "423") + ": " + X.words(X.next(due)) + " to " + X.words(filed), money(a.amt) + " unpaid on the due date, rounded down to ₹100, × 1% × " + mo(a.months) +
+          (a.m1 < a.months ? "; " + mo(a.m1) + " on the full amount, then " + mo(a.months - a.m1) + " on " + money(a.rem) + " after the " + money(satLate) + " you paid on " + X.words(satd) : ""), a.total] :
         [sec("234A", "423"), filed <= due ? "Filed by the due date, " + X.words(due) + ", so nothing is charged" : "Nothing was unpaid on the due date", 0]);
       work.push(["Interest in all", "", total]);
 

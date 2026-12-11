@@ -80,9 +80,11 @@ def _rows():
     a("rent-ind", "Rent paid by an individual or HUF who isn’t under audit (house rent)", "rent house tenant landlord 194ib flat",
       "393(1) item 2(i)", "194IB", 0.02, 600000, "all", "2%", "Rent above ₹50,000 a month (₹6 lakh a year)", I,
       "A tenant deducts once, in the last month of the tenancy or in March, on the whole year’s rent: enter the year’s rent. No TAN needed.", 0.20)
-    a("prof", "Professional fees (doctor, lawyer, CA, consultant, freelancer) and director’s fees", "professional fees consultant freelancer 194j doctor lawyer",
+    a("prof", "Professional fees (doctor, lawyer, CA, consultant, freelancer)", "professional fees consultant freelancer 194j doctor lawyer",
       "393(1) item 6(iii)", "194J(b)", 0.10, 50000, "all", "10%", "Fees above ₹50,000 a year from one client", S,
-      "Directors’ fees have no threshold. A freelancer with a nil-tax year can apply for a lower deduction certificate.", 0.20)
+      "A freelancer with a nil-tax year can apply for a lower deduction certificate. Director’s fee: see the next row.", 0.20)
+    a("dir", "Director’s fee (not salary)", "director fee sitting fee board 194j", "393(1) item 6(iii)", "194J(b)", 0.10, 0, "all", "10%",
+      "No threshold: from the first rupee", S, "Check with your company or a professional whether a payment is a fee or salary.", 0.20)
     a("tech", "Technical services, call-centre work and royalty", "technical fees royalty call centre 194j", "393(1) item 6(iii)",
       "194J(a)", 0.02, 50000, "all", "2%", "Payment above ₹50,000 a year", S, "", 0.20)
     a("contr-i", "Contractors: payee is an individual or HUF", "contractor works contract labour 194c", "393(1) item 6(i)", "194C", 0.01,

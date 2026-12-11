@@ -137,6 +137,26 @@
    "expect": {
     "empty": true
    }
+  },
+  {
+   "name": "Luxury goods at exactly 10 lakh: taxed, 1% = 10,000",
+   "in": {
+    "kind": "lux",
+    "amt": 1000000
+   },
+   "expect": {
+    "n.tcs": 10000
+   }
+  },
+  {
+   "name": "Luxury goods 9,99,999: nil",
+   "in": {
+    "kind": "lux",
+    "amt": 999999
+   },
+   "expect": {
+    "n.tcs": 0
+   }
   }
  ]
 }

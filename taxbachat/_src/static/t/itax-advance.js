@@ -63,7 +63,7 @@
         if (past) fixed += x.interest;
         var need = Math.round(x.need), toPay = Math.max(0, need - x.paid);
         rows.push({ cls: isNext ? "hi" : past ? "mu" : "", cells: [X.words(x.iso) + " (" + T.pct(x.pct) + ")", need, x.paid,
-          past ? (x.short ? "Short " + money(Math.round(x.short)) : "Paid") : toPay ? toPay : "Paid", past ? x.interest : x.interest ? "If missed: " + money(x.interest) : 0] });
+          past ? (x.short ? "Short " + money(Math.round(x.short)) : x.paid < Math.round(x.need) ? "Short " + money(Math.round(x.need) - x.paid) + ", no interest" : "Paid") : toPay ? toPay : "Paid", past ? x.interest : x.interest ? "If missed: " + money(x.interest) : 0] });
         work.push([X.words(x.iso) + ": " + T.pct(x.pct) + " of it", "Due by then " + money(need) + ", paid by then " + money(x.paid) +
           (x.free ? ": at least " + T.pct(x.tol) + ", so no interest" : x.short ? ", short by " + money(Math.round(x.short)) : ""), need]);
         if (x.interest) work.push(["Interest under 234C (now 425)" + (past ? "" : ", if not paid"), money(x.amt) + " rounded down to ₹100 × 1% × " + x.months + (x.months > 1 ? " months" : " month"), x.interest]);
@@ -72,7 +72,7 @@
       });
 
       // Paying nothing more: interest on every short instalment and, from 1 April, 234B to a return filed on 31 July.
-      var b = X.i234b({ year: YEAR, assessed: net, adv: have, end: pl.due }), skip = c.total + b.total;
+      var b = X.i234b({ year: YEAR, assessed: net, adv: have, end: business ? pl.dueBiz : pl.due }), skip = c.total + b.total;
       var verdict, sub, hint = "", left = net - have;
       if (next) {
         var payNext = Math.max(0, Math.round(next.need) - next.paid), after = c.rows.filter(function (x) { return x.iso > next.iso; })[0];
@@ -91,9 +91,9 @@
         base.n.payNext = Math.max(0, left);
       }
       if (fixed) hint = "<b>Interest already due: " + money(fixed) + ".</b> You were short at " + c.rows.filter(function (x) { return x.iso < today && x.interest; })
-        .map(function (x) { return X.words(x.iso); }).join(" and ") + ". That interest under 234C is fixed now and is paid with your tax when you file; paying on time from here keeps it from growing.";
+        .map(function (x) { return X.words(x.iso); }).join(", ").replace(/, ([^,]*)$/, " and $1") + ". That interest under 234C is fixed now and is paid with your tax when you file; paying on time from here keeps it from growing.";
       else if (skip > 0 && left > 0) hint = "<b>Skipping costs.</b> If you pay nothing more this year, interest would come to about " + money(skip) +
-        " by the time you file on 31 July 2027.";
+        " by the time you file on " + (business ? "31 August" : "31 July") + " 2027.";
       if (fixed && skip > fixed && left > 0) hint += " Paying nothing more would take it to about " + money(skip) + ".";
 
       var notes = [

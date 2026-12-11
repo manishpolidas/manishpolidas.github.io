@@ -268,7 +268,8 @@
     ["nps", /\bnps\b|\b80ccd/],
     ["d80", /\b80d\b|\bmediclaim\b|\bhealth insurance\b|\bmedical insurance\b|\binsurance premium\b/],
     ["c80", /\b80c\b|\bppf\b|\belss\b|\blic\b|\bepf\b|\bnsc\b|\btuition\b|\btax saving invest/],
-    ["gain", /\b(?:gain|gains|profit|profits|sold|sale|munafa|redeem|redeemed|redemption|booked)\b/],
+    ["ded", /\bdeductions?\b/],
+    ["gain", /\b(?:gain|gains|profit|profits|sold|sale|munafa|redeem|redeemed|redemption|booked|ltcg|stcg)\b/],
     ["salary", /\b(?:salary|ctc|package|income|earn|earns|earning|earnings|earned|kamata|kamate|kamati|tankhwah|vetan|pay|lpa|wages|pension|taxable)\b/]
   ];
 
@@ -286,6 +287,8 @@
       if (/\bage(?: is| of)?\s*$/.test(before) || /\b(?:i am|i'm|im|aged)\s*$/.test(before) && !unit && v < 130) continue;
       if (/\b(?:section|sec|u\/s)\s*$/.test(before) && !unit) continue;
       if (!unit && !m[1] && v < 1000) continue;
+      // a bare year (2026, FY 2026-27, AY 2026-27) is not an amount
+      if (!unit && !m[1] && v >= 2020 && v <= 2035 && numTxt.indexOf(",") < 0 && /^\d{4}$/.test(numTxt)) continue;
       if (!unit && /^\s*(?:th|st|nd|rd)\b/.test(after)) continue;
       var val = v * (MULT[unit] || 1);
       var per = "";
@@ -304,8 +307,12 @@
           if (d < bestD) { bestD = d; best = r[0]; }
         }
       });
-      a.role = best || "";
+      a.role = best || ""; a.rd = bestD;
     });
+    // "deductions" labels only the figure nearest to it
+    var dn = null;
+    amounts.forEach(function (a) { if (a.role === "ded" && (!dn || a.rd < dn.rd)) dn = a; });
+    amounts.forEach(function (a) { if (a.role === "ded" && a !== dn) a.role = ""; });
     var out = { amounts: amounts, text: raw.trim() };
     var by = function (role) {
       for (var i = 0; i < amounts.length; i++) if (amounts[i].role === role) return amounts[i];
@@ -313,7 +320,13 @@
     };
     var sal = by("salary");
     if (sal) { out.salary = sal.yearly; out.salaryRaw = sal; }
-    ["rent", "hra", "homeint", "eduint", "nps", "d80", "c80", "gain", "bonus"].forEach(function (k) {
+    var wsec = /(\d[\d,.]*\s*(?:crores?|cr|lakhs?|lacs?|lpa|l|k)?)\s*(?:salary\s+|income\s+|ctc\s+|package\s+)?(?:with|and|plus|\+|claiming|having)\s+(?:full\s+|max(?:imum)?\s+)?(80c|80d|nps|80ccd)\b/.exec(raw);
+    if (wsec && !out.salary) {
+      var wa = null;
+      amounts.forEach(function (a) { if (!wa && a.start <= wsec.index + wsec[0].indexOf(wsec[1]) + 1 && a.end >= wsec.index + wsec[0].indexOf(wsec[1]) + wsec[1].trim().length) wa = a; });
+      if (wa) { wa.role = "salary"; out.salary = wa.yearly; out.salaryRaw = wa; out.fullSec = wsec[2]; }
+    }
+    ["rent", "hra", "homeint", "eduint", "nps", "d80", "c80", "ded", "gain", "bonus"].forEach(function (k) {
       var a = by(k);
       if (a) out[k] = a.yearly;
     });
@@ -323,6 +336,8 @@
     if (age && +age[1] >= 18 && +age[1] <= 110) out.age = +age[1];
     if (!out.age && /\b(?:super senior|very senior|80\+|above 80|over 80)\b/.test(raw)) out.age = 80;
     else if (!out.age && /\b(?:senior citizen|senior|pensioner|retired|buzurg|bujurg)\b/.test(raw)) out.age = 60;
+    var oldR = /\bold (?:tax )?regime\b/.test(raw), newR = /\bnew (?:tax )?regime\b/.test(raw);
+    if (oldR !== newR && !/\b(?:vs|versus|or|better|best|which|compare|comparison|cheaper|choose)\b/.test(raw)) out.stated = oldR ? "old" : "new";
     out.nri = /\b(?:nri|non[- ]?resident|abroad|overseas)\b/.test(raw);
     out.business = /\b(?:business|freelanc|self[- ]?employed|consultant|profession|shop|trader|trading|dukaan|dhandha|vyapar|gig)\w*/.test(raw);
     out.taxable = /\btaxable income\b|\bincome after\b|\bnet taxable\b/.test(raw);
@@ -338,7 +353,7 @@
     var low = " " + String(text).toLowerCase() + " ";
     var resident = !n.nri, age = n.age || 0;
     var g = n.gain;
-    if (g && /\b(?:share|shares|stock|stocks|equity|mutual fund|mf|nifty|sip|etf|demat|ltcg|stcg)\b/.test(low) && !/\b(?:debt fund|property|house|flat|land|plot|intraday|f&o|futures|options)\b/.test(low)) {
+    if (g && !/\b(?:crypto|bitcoin|btc|ethereum|vda|nft)\b/.test(low) && !/\b(?:debt fund|property|house|flat|land|plot|intraday|f&o|futures|options|gold)\b/.test(low)) {
       var hold = /(\d+(?:\.\d+)?)\s*(years?|yrs?|saal|months?|mahin\w*|days?)\b/.exec(low), months = null;
       if (hold) months = parseFloat(hold[1]) * (/^(?:y|s)/.test(hold[2]) ? 12 : /^d/.test(hold[2]) ? 1 / 30 : 1);
       var lt = /long[- ]?term|ltcg|\b(?:more|over|after|above) (?:than )?(?:a |1 |one )?year/.test(low) || (months !== null && months > 12);
@@ -349,7 +364,7 @@
       return {
         kind: "gains-" + kind, gain: g, regime: "both", resident: resident,
         ltcg: { alone: lt1.total, other: Math.round(ltTax) }, stcg: { alone: st1.total, other: Math.round(stTax) },
-        assume: ["A listed-share or equity-fund gain of " + inr(g) + ". Long-term (held over 12 months): 12.5% above ₹1.25 lakh, tax-free below. Short-term: 20%. Plus 4% cess.",
+        assume: [(/\b(?:share|shares|stock|stocks|equity|mutual fund|mf|nifty|sip|etf|demat|ltcg|stcg)\b/.test(low) ? "" : "You didn’t say what the gain is on, so listed shares or an equity fund are assumed; property, gold and debt funds follow other rules, so check before relying on this. ") + "A listed-share or equity-fund gain of " + inr(g) + ". Long-term (held over 12 months): 12.5% above ₹1.25 lakh, tax-free below. Short-term: 20%. Plus 4% cess.",
           "“Alone” means you have no other income, so the basic exemption (₹4 lakh) is first used up by the gain. “With other income” means your other income already fills it, which is the usual case."],
         link: "share-capital-gains-calculator/", fallbackLink: "all/"
       };
@@ -361,13 +376,23 @@
     }
     if (/\b(?:rental|rent income|dividend|interest income|gift|lottery|agricultur\w*)\b/.test(low) && !/\b(?:salary|ctc|package|pension)\b/.test(low)) return null;
     var limitQ = /\b(?:tak|up ?to|upto|limit|free|exempt|nahi|nil|zero|below|under|upar|above|over|rental|rent income|rent received|dividend|interest|gift|lottery|agricultur\w*)\b/.test(low);
-    var inc = n.salary || (n.amounts.length === 1 && !n.gain && !limitQ ? n.amounts[0].yearly : 0);
+    var unroled = n.amounts.filter(function (a) { return !a.role; });
+    var inc = n.salary || (unroled.length === 1 && !n.gain && !limitQ ? unroled[0].yearly : 0) || (n.amounts.length === 1 && !n.gain && !limitQ && !n.c80 && !n.d80 && !n.nps && !n.homeint && !n.eduint ? n.amounts[0].yearly : 0);
     if (!inc) return null;
     var isOther = n.business || n.taxable;
-    var ded = 0, used = [];
+    var ded = 0, used = [], d80note = "";
+    if (n.fullSec === "80c" && !n.c80) n.c80 = TB.tax.L.c80;
+    if (n.fullSec === "80d" && !n.d80) n.d80 = 25000;
+    if (/^80ccd|^nps/.test(n.fullSec || "") && !n.nps) n.nps = TB.tax.L.nps1b;
+    if (n.ded) { ded += n.ded; used.push("deductions of " + inr(n.ded)); }
     if (n.c80) { ded += Math.min(n.c80, TB.tax.L.c80); used.push("80C " + inr(Math.min(n.c80, TB.tax.L.c80))); }
     if (n.nps) { ded += Math.min(n.nps, TB.tax.L.nps1b); used.push("NPS " + inr(Math.min(n.nps, TB.tax.L.nps1b))); }
-    if (n.d80) { ded += Math.min(n.d80, 100000); used.push("80D " + inr(Math.min(n.d80, 100000))); }
+    if (n.d80) {
+      var d80cap = age >= 60 ? 50000 : 25000, parentsQ = /\bparents?\b|\bmother\b|\bfather\b|\bmaa\b|\bpapa\b/.test(low);
+      if (parentsQ) d80cap += /\bsenior|\b(?:6\d|7\d|8\d) ?(?:years?|yrs?)\b/.test(low) ? 50000 : 25000;
+      ded += Math.min(n.d80, d80cap); used.push("80D " + inr(Math.min(n.d80, d80cap)));
+      d80note = age ? "" : " No age was given, so the 80D limit for you and your family is taken as ₹25,000 (₹50,000 from age 60" + (parentsQ ? "; parents have a separate limit, ₹25,000 or ₹50,000 if senior" : "") + ").";
+    }
     if (n.homeint) { ded += Math.min(n.homeint, TB.tax.L.home24b); used.push("home-loan interest " + inr(Math.min(n.homeint, TB.tax.L.home24b))); }
     if (n.eduint) { ded += n.eduint; used.push("education-loan interest " + inr(n.eduint)); }
     var o = { resident: resident, age: age, dedOld: ded, dedNew: 0 };
@@ -375,12 +400,15 @@
     var both = TB.tax.both(o);
     var assume = [];
     assume.push((isOther ? "Taxable income of " : "Salary of ") + inr(inc) + " a year" + (n.salaryRaw && n.salaryRaw.perMonth ? " (" + inr(n.salaryRaw.v) + " a month)" : "") +
-      (isOther && !n.taxable ? ", treated as business or professional income with no standard deduction and no presumptive scheme." : isOther ? ", already after deductions." : ", with the standard deduction (₹75,000 new regime, ₹50,000 old)."));
+      (isOther && !n.taxable ? ", treated as business or professional income: no standard deduction is taken off and no presumptive scheme is applied." : isOther ? ", already after deductions." : ", with the standard deduction (₹75,000 new regime, ₹50,000 old)."));
     assume.push((resident ? "Resident individual" : "Non-resident (no rebate)") + (age >= 80 ? ", age 80 or more" : age >= 60 ? ", age 60 or more" : ", under 60") + ", tax year 2026-27, 4% cess and surcharge included.");
-    assume.push(used.length ? "Old regime also takes off what you named: " + used.join(", ") + "." : "The old regime is shown with only the standard deduction; add 80C, HRA and the rest in the calculator to see it at its best.");
+    assume.push(used.length ? "Old regime also takes off what you named: " + used.join(", ") + "." + d80note : (isOther && !n.taxable ? "The old regime is shown with no deductions at all; add 80C, 80D and the rest in the calculator to see it at its best." : "The old regime is shown with only the standard deduction; add 80C, HRA and the rest in the calculator to see it at its best."));
+    if (n.fullSec) assume.push("You named " + n.fullSec.toUpperCase() + " without an amount, so its usual maximum is assumed.");
+    var yr = /\b(20[12]\d)\s*[-\/]\s*(\d{2,4})\b/.exec(low);
+    if (yr && !/^2026\s*[-\/]\s*(?:20)?27$/.test(yr[0].replace(/\s+/g, ""))) assume.push("You named " + yr[0] + ", but this sum uses the tax year 2026-27 rules.");
     if (n.rent || n.hra) assume.push("HRA isn’t included: it needs your basic pay and city; the calculator does it.");
     return { kind: isOther ? "income" : "salary", income: inc, regime: both.best, best: both.best, diff: both.diff,
-      "new": both["new"], old: both.old, resident: resident, age: age, ded: ded, assume: assume,
+      stated: n.stated || "", "new": both["new"], old: both.old, resident: resident, age: age, ded: ded, assume: assume,
       link: "old-vs-new/?salary=" + Math.round(inc), slabLink: "income-tax-slab-calculator/?inc=" + Math.round(inc) };
   }
 
@@ -390,10 +418,61 @@
   var MIN_QA = 3.2;   // a curated answer needs at least this score and enough of the question covered
   var MIN_BR = 2.2;
 
+  // Words that may surround a lone figure ("15 lakh salary", "50k per month") without being a different question.
+  var BAREW = {}; ("rs inr lakh lakhs lac lacs lpa crore crores cr k l thousand hazaar per a in for fy ay on my is the if i am have has earn earns earning earned salary income ctc package tax month monthly year yearly annum annual pm pa mine of what whats kitna kitni lagega hoga hai kya mera meri se ka ki ke me mein ho to toh get getting make making how much will do pay payable liability calculate and with").split(" ").forEach(function (w) { BAREW[w] = 1; });
+  function bareFigure(low) {
+    var s = low.replace(/(?:fy|ay|f\.y\.|a\.y\.)?\s*20[1-3]\d\s*[-\/]\s*\d{2,4}/g, " ").replace(/[₹,.\d]+/g, " ").replace(/[^a-z\s]/g, " ");
+    return s.split(/\s+/).filter(Boolean).every(function (w) { return BAREW[w]; });
+  }
+
+  // Questions that the word-match scorer gets wrong in a known way go straight to the right curated answer.
+  var YEARQ = /\b(?:(fy|ay|a\.y\.|f\.y\.|assessment year|financial year|tax year)\s*)?(20[12]\d)\s*[-\/]\s*(\d{2,4})\b/;
+  var ROUTES = [
+    [/\b(?:80d|mediclaim|health insurance|medical insurance)\b.*\b(?:limit|senior|parents?|kitna|how much|maximum|max)\b|\b(?:limit|senior|parents?|kitna|maximum|max)\b.*\b(?:80d|mediclaim|health insurance|medical insurance)\b/, "80d"],
+    [/\b87a\b|\brebate\b/, "rebate"],
+    [/\b(?:fd|fixed deposit|bank|deposit|savings)\b.*\btds\b|\btds\b.*\b(?:fd|fixed deposit|bank interest|deposit)\b/, "fd-tds", /\b(?:nri|nre|nro|senior|lottery|salary|rent|commission|freelanc|professional|property)\b/],
+    [/\brent(?:al)? income\b|\bkiraye? (?:ki |se )?(?:income|aay|kamai)\b|\bincome from rent\b/, "rental", /\bhra\b|\bpay(?:ing)? rent\b/],
+    [/\b(?:tax[- ]?free|tax[- ]?exempt|no tax|nil tax|zero tax)\b.*\b(?:up ?to|upto|till|tak)\b.*\d|\b(?:up ?to|upto)\b.*\d.*\btax[- ]?free\b/, "tax-free-12-lakh", /\b(?:hra|gratuity|leave|nps|epf|ppf|sukanya|gift|allowance|insurance|agri\w*|dividend|scss|interest|lta|bonus|perquisite|encash\w*|pension|donation|scholarship|capital|share|gain|crypto|property|gold)\b/],
+    [/\bcess\b/, "cess", /\b(?:gst|property|cess on)\b/],
+    [/\bgifts?\b.*\b(?:tax|rules?)\b|\bgift tax\b/, "gifts", /\b(?:employer|company|nri|parents?|crypto)\b/],
+    [/\b(?:both|old and new|old & new)\b.*\bregimes?\b.*|\bregimes?\b.*\bboth\b/, "regime-switch", /\b(?:hra|80c|deduction|late|belated)\b/],
+    [/\b(?:foreign|overseas|global|abroad) income\b|\bincome (?:from|earned) (?:abroad|overseas|outside india)\b/, "dtaa", /\b(?:nri|nre|nro|rnor)\b/],
+    [/\bcar loan\b|\bvehicle loan\b|\bauto loan\b/, "car-loan"],
+    [/\brefund\b.*\b(?:nahi|not|kyu|kyun|why|delay\w*|aaya|aya|received|stuck|pending|kab|status)\b|\b(?:nahi|not|kyu|kyun|why|delay\w*)\b.*\brefund\b/, "refund"],
+    [/\bnps\b.*\b(?:deduction|kitna|limit|milta|benefit)\b|\b(?:deduction|kitna|limit)\b.*\bnps\b/, "nps-extra", /\b(?:new regime|employer|withdraw\w*|maturity|tax on|vatsalya|company)\b/]
+  ];
+  function route(low, nums, best) {
+    if (best && best.exact) return null;
+    var ym = YEARQ.exec(low);
+    if (ym && /\b(?:slabs?|rates?)\b/.test(low) && !/\b(?:gst|tds|tcs|stamp|ltcg|stcg|capital|gains?)\b/.test(low) &&
+      (/^(?:ay|a\.y\.|assessment year)$/.test(ym[1] || "") || +ym[2] !== 2026)) return qaPick("slabs-other-year");
+    if (ym && !ym[1] || ym && /^(?:fy|f\.y\.|financial year|tax year)$/.test(ym[1])) {
+      if (/\b(?:slabs?|rates?)\b/.test(low) && +ym[2] === 2026 && !/\b(?:gst|tds|tcs|stamp)\b/.test(low)) return qaPick("slabs");
+    }
+    for (var i = 0; i < ROUTES.length; i++) {
+      var r = ROUTES[i];
+      if (!r[0].test(low) || (r[2] && r[2].test(low))) continue;
+      if (r[1] === "rebate") {
+        if (/\b(?:nri|non[- ]?resident|abroad|marginal|relief|surcharge|section|cess)\b/.test(low)) continue;
+        return qaPick(/\bold\b/.test(low) ? "rebate-old" : "tax-free-12-lakh");
+      }
+      var p = qaPick(r[1]);
+      if (p) return p;
+    }
+    if (/\b(?:in ?hand|take ?home|inhand)\b/.test(low) && nums.amounts.length) return qaPick("take-home");
+    return null;
+  }
+  function qaPick(id) {
+    for (var i = 0; i < qaIx.docs.length; i++) if (qaIx.docs[i].item.id === id) return { d: qaIx.docs[i], s: 99, cover: 1, raw: 99, exact: true };
+    return null;
+  }
+
+  var TAXISH = /tax|itr|incom|deduct|exempt|salar|hra|gst|tds|tcs|\bpan\b|refund|return|regime|slab|invest|loan|nps|ppf|elss|\b\d{2,3}[a-z]{1,4}\b|section|rent|gift|capital|gain|share|stock|fund|\bfd\b|deposit|pension|gratuity|bonus|ctc|nri|rebate|cess|filing|\bfile\b|notice|audit|crypto|bitcoin|property|insurance|gold|dividend|esop|rsu|epf|\bpf\b|lakh|crore|₹|\brs\b|bank|interest|payment|donat|business|freelanc|startup|msme|chit|aadhaar|\bform\b|deadline|due date|penalty|\bfee\b|house|home|flat|land|\bsold\b|child|parent|spouse|wife|husband|senior|saving|bachat|paisa|rupee|money|\bais\b|26as|\bhuf\b|trust|lottery|agri|foreign|abroad|dtaa|ltcg|stcg|\bvda\b|\bmf\b|\bsip\b|etf|demat|\blic\b|ulip|\bnsc\b|scss|sukanya|salary|ask|help|what can/;
   function haveTool(s) { return !!TLSLUG[s]; }
 
   function answer(text) {
     text = String(text == null ? "" : text).replace(/\s+/g, " ").trim().slice(0, 300);
+    text = text.replace(/\btaxx+\b|\btxa\b|\btaxe\b/gi, "tax").replace(/\brebat\b/gi, "rebate");
     var res = { text: text, intent: "none", tokens: [], qa: null, breaks: [], tools: [], nums: null, tax: null, followups: [], handoff: "" };
     if (text.length < 2) { res.intent = "empty"; return res; }
     var low = text.toLowerCase();
@@ -419,13 +498,18 @@
       if (exact) s += 20;
       if (!best || s > best.s) best = { d: d, s: s, cover: cover, raw: h.score, exact: exact };
     });
-    var numeric = (TRIGGER.test(" " + low + " ") || (nums.gain && /\btax\b/.test(low)) || (nums.salary && /\btax(?:able)?\b/.test(low) && !/\b(?:free|exempt|up ?to|upto|tak|nahi|limit)\b/.test(low))) && (nums.salary || nums.gain || nums.amounts.length);
+    var routed = route(low, nums, best);
+    if (routed) best = routed;
+    var bare = nums.amounts.length >= 1 && bareFigure(low) && !/\b(?:in|take) ?home\b|\bin hand\b|\binhand\b/.test(low);
+    var regimeQ = nums.amounts.length && /\bwhich regime\b|\bregime (?:is )?(?:better|best|cheaper)\b|\b(?:old|new) regime (?:is )?(?:better|best|cheaper)\b|\bold or new\b|\bold vs new\b|\bnew vs old\b|\bold regime\b|\bnew regime\b/.test(low) && (nums.salary || nums.amounts.length >= 1);
+    var numeric = (bare || regimeQ || nums.fullSec || TRIGGER.test(" " + low + " ") || (nums.gain && /\btax\b/.test(low)) || (nums.salary && /\btax(?:able)?\b/.test(low) && !/\b(?:free|exempt|up ?to|upto|tak|nahi|limit)\b/.test(low))) && (nums.salary || nums.gain || nums.amounts.length);
     if (numeric) {
       var t = taxFor(nums, text);
-      if (t) { res.tax = t; res.intent = "tax-calc"; }
+      if (t) { res.tax = t; res.intent = "tax-calc"; if ((bare || nums.fullSec) && !routed) best = null; }
     }
+    if (numeric && bare && best && best.exact && /\b(?:limit|free|exempt|nil|upto|up ?to)\b/.test(low)) numeric = false;
     var lost = content.length > 0 && unknown.length / content.length >= 0.5 && res.intent !== "tax-calc";
-    if (lost) best = null;
+    if (lost && !routed) best = null;
     if (best && (best.exact || (best.raw >= MIN_QA && best.cover >= 0.45))) {
       res.qa = { id: best.d.item.id, score: Math.round(best.s * 100) / 100, cover: Math.round(best.cover * 100) / 100, sure: true };
       if (res.intent !== "tax-calc") res.intent = "qa";
@@ -485,6 +569,8 @@
     if ((lost || broad) && !res.breaks.length) res.tools = [];
     if (broad) { res.intent = "broad"; res.breaks = []; res.tools = []; }
     if (res.intent === "closest" && !res.breaks.length && !res.tools.length) res.intent = "none";
+    // a question with no tax or money word in it (who is the prime minister, how to lose weight) gets no "closest" cards
+    if (!(res.qa && res.qa.sure) && res.intent !== "tax-calc" && !TAXISH.test(low)) { res.qa = null; res.breaks = []; res.tools = []; res.intent = "none"; }
     res.followups = followups(res);
     res.handoff = prompt(text, res);
     return res;

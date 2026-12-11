@@ -73,7 +73,8 @@
       // Sale
       var ss = pos(v.ss), sp = pos(v.sp), saleTax = 0, gain = 0, lt = null, saleWork = [], hintSale = "", ltOn = "";
       if (ss && sp) {
-        var sd = G.date(v.sdt), sr = pos(v.sr), vi = Math.round(pos(v.srow)) || 1, lot = vests.filter(function (x) { return x.i === vi; })[0] || vests[0];
+        var sd = G.date(v.sdt), sr = pos(v.sr), vi = Math.round(pos(v.srow)) || 1, lot = vests.filter(function (x) { return x.i === vi; })[0];
+        if (!lot) return { empty: true, emptySub: "The sale refers to vest " + vi + ", but there is no complete vest in that row. Enter the row number of a vest you filled in above." };
         if (!sd || !sr) return { empty: true, emptySub: "To tax the sale, enter its date and the exchange rate on that date." };
         if (sd < lot.d) return { empty: true, emptySub: "The sale date is before the vest date of the lot you are selling." };
         if (ss > lot.sh) return { empty: true, emptySub: "You are selling more shares (" + ss + ") than the " + lot.sh + " in vest " + lot.i + ". Sell from one vest at a time." };
@@ -102,7 +103,7 @@
         saleWork.push(["Foreign tax credit", "The lower of the foreign tax " + M(ftTax) + " and the Indian tax on that income", -ftc]);
       }
       var tot = taxAll + saleTax + (dv ? indTax - ftc : 0);
-      var verdict = "Tax on your RSUs: <em>" + M(taxAll) + "</em>";
+      var verdict = "Tax on your RSUs at vesting: <em>" + M(taxAll) + "</em>";
       var by = order.length > 1 ? "across " + order.length + " tax years" : "for tax year " + order[0];
       var notes = ["The perquisite is the value of all the shares that vested, including shares withheld to pay tax. Your employer deducts TDS on it as salary.",
         "Use the exchange rate the rules require. For the perquisite it is the State Bank of India’s TTBR on the last day of the month before the vest; for the sale, the rate on the sale date (Rule 206 of the Income-tax Rules, 2026, old rule 115). Check the notified text, and your employer’s Form 130, before filing.",
@@ -111,7 +112,7 @@
       return {
         verdict: verdict,
         sub: "Perquisites of " + M(perqAll) + " " + by + ", taxed at your slab rates. Your top slab is about " + (mr * 100).toFixed(1).replace(/\.0$/, "") + "% including cess." +
-          (whAll ? " The shares withheld were worth " + M(whAll) + "." : ""),
+          (whAll ? " The shares withheld were worth " + M(whAll) + "." : "") + ((ss && sp) || dv ? " With the sale and dividends you entered, the total tax is " + M(tot) + "." : ""),
         table: { head: ["Vest date", "Shares", "Price", "Rate", "Perquisite", "Tax"], rows: rows, foot: ["Total", "", "", "", perqAll, Math.round(taxAll)] },
         html: (cal.length ? '<h3 class="gle-h">Vesting calendar: the next 12 months</h3>' + T.table({ head: ["Vest date", "Shares", "Perquisite", "Expected tax", "Withheld"], rows: cal,
           foot: ["Expected tax in 12 months", "", "", Math.round(calTotal), ""] }) +

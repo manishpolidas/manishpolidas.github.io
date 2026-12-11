@@ -88,8 +88,8 @@
       r.credit = Math.min(r.allowed, r.india);
       credit += r.credit; ftaxAll += r.ftax; indiaAll += r.india; incAll += r.amt;
       overCap += r.ftax - r.allowed; overIndia += r.allowed - r.credit;
-      var c = r.ctry || "Country not named";
-      if (!byC[c]) { byC[c] = { inc: 0, ftax: 0, credit: 0 }; order.push(c); }
+      var c = (r.ctry || "Country not named").toLowerCase();
+      if (!byC[c]) { byC[c] = { name: r.ctry || "Country not named", inc: 0, ftax: 0, credit: 0 }; order.push(c); }
       byC[c].inc += r.amt; byC[c].ftax += r.ftax; byC[c].credit += r.credit;
     });
     credit = Math.min(credit, t.total);
@@ -161,7 +161,7 @@
       sub = "Your tax for the year is " + T.money(t.total) + (opted ? ", without the account’s growth." : ", counting the account’s growth.");
     }
     var countries = order.length > 1 ? T.table({ head: ["Country, for Schedule TR", "Income", "Tax abroad", "Credit"],
-      rows: order.map(function (c) { return [TB.esc(c), byC[c].inc, byC[c].ftax, byC[c].credit]; }) }) : "";
+      rows: order.map(function (c) { return [TB.esc(byC[c].name), byC[c].inc, byC[c].ftax, byC[c].credit]; }) }) : "";
     var csv = [["Country", "Head of income", "Income", "Income from outside India", "Tax paid outside India",
       "Tax payable on it in India", "Tax relief (the lower)", "Relief under"]].concat(rows.map(function (r) {
       return [r.ctry, KIND[r.kind][1], KIND[r.kind][0], r.amt, r.ftax, r.india, r.credit,

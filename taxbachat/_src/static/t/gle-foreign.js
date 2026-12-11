@@ -13,6 +13,7 @@
       var lrs = pos(v.lrs), prior = pos(v.prior), purpose = TCS[v.purpose] != null ? v.purpose : "inv";
       var sale = !!(n && sp), b = G.base(v);
       if (!sale && !dv && !lrs) return { empty: true, emptySub: "Enter the shares you sold (number, buy price and sale price in dollars, with the exchange rates), your dividends, or money you sent abroad." };
+      if (dv && !(pos(v.dr) || sr || br)) return { empty: true, emptySub: "For the dividends, enter the exchange rate (rupees per dollar) when they were paid. Without it the tax can’t be worked out." };
       var cost = 0, sell = 0, gain = 0, lt = null, add = {}, ltOn = "", work = [], hint = "", notes = [], bd = G.date(v.bd), sd = G.date(v.sd);
       if (sale) {
         if (!bp || !br || !sr) return { empty: true, emptySub: "For the sale, enter the buy price, and the exchange rate (rupees per dollar) on the buy date and on the sale date." };
@@ -56,8 +57,8 @@
       notes.push("File the foreign tax credit statement (Form 44, formerly Form 67) with the Indian tax on the same income, and list the shares in Schedule FA for the calendar year 2026 (January to December), along with Schedules FSI and TR for foreign income and tax relief.");
       notes.push("Rates: use the State Bank of India’s telegraphic transfer buying rate. For the sale and cost it is taken on the sale and buy dates; for dividends on the last day of the month before the dividend, as I could read it in Rule 206 of the Income-tax Rules, 2026. Check the notified text.");
       notes.push("Taken as a resident, with the same other income in every year. NRIs and RNORs are taxed differently.");
-      var verdict = sale ? (tCg > 0 || tD > 0 ? "Tax on your foreign shares: <em>" + M(tax) + "</em>" : (gain < 0 ? "A loss of <em>" + M(-gain) + "</em>: no tax" : "No tax on your foreign shares")) : "Tax on your dividends: <em>" + M(tax) + "</em>";
-      var sub = sale ? "A " + (lt ? "long-term" : "short-term") + " gain of " + M(gain) + (lt ? " at 12.5%" : " at your slab rate") + (tcs ? ". You also paid " + M(tcs) + " TCS, which is credited against this." : ".") : "";
+      var verdict = sale ? (tCg > 0 || tD > 0 ? "Tax on your foreign shares: <em>" + M(tax) + "</em>" : (gain < 0 ? "A loss of <em>" + M(-gain) + "</em>: no tax" : "No tax on your foreign shares")) : dv ? "Tax on your dividends: <em>" + M(tax) + "</em>" : (tcs > 0 ? "TCS on your remittances: <em>" + M(tcs) + "</em>, credited against your tax" : "No TCS on your remittances");
+      var sub = sale ? (gain < 0 ? "A " + (lt ? "long-term" : "short-term") + " loss of " + M(-gain) + ", so no tax on the sale" : "A " + (lt ? "long-term" : "short-term") + " gain of " + M(gain) + (lt ? " at 12.5%" : " at your slab rate")) + (tcs ? ". You also paid " + M(tcs) + " TCS, which is credited against this." : ".") : "";
       return {
         verdict: verdict, sub: sub, hint: hint,
         rows: [sale ? ["Capital gain", gain] : null, sale ? ["Tax on the gain", tCg] : null, dv ? ["Tax on dividends", tD] : null, ftc ? ["Foreign tax credit", -ftc] : null,

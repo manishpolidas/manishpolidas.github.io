@@ -203,6 +203,26 @@
     "empty": true,
     "emptySub": "~date"
    }
+  },
+  {
+   "name": "Sale referring to vest 3 when only vest 1 exists: error, not silently vest 1",
+   "in": {
+    "rate": 85,
+    "vd_1": "2026-08-15",
+    "vs_1": 10,
+    "vp_1": 200,
+    "srow": 3,
+    "ss": 5,
+    "sp": 250,
+    "sdt": "2027-09-01",
+    "sr": 88,
+    "asof": "2026-12-09",
+    "salary": 1500000
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~vest 3"
+   }
   }
  ]
 }

@@ -194,6 +194,7 @@ Each runs in the browser; nothing you type leaves it.
 - [Residential status calculator](https://manishpolidas.github.io/taxbachat/residential-status-calculator/): Resident, resident but not ordinarily resident, non-resident or deemed resident: each test shown, and what income India taxes.
 - [Which ITR form should I file?](https://manishpolidas.github.io/taxbachat/which-itr-form/): Answer a few questions to find whether you need ITR-1, 2, 3 or 4, with the reasons and the due date.
 - [India days tracker](https://manishpolidas.github.io/taxbachat/india-days-tracker/): Your trips to India turned into days for each tax year, with running totals against 182, 120 and 60 days and the days you have left.
+- [What to type where: return filing guide](https://manishpolidas.github.io/taxbachat/itr-filing-guide/): Your figures turned into a line-by-line checklist for ITR-1 or ITR-2, with where each came from and what to check it against.
 - [RNOR calculator](https://manishpolidas.github.io/taxbachat/rnor-calculator/): Coming back to India: how many years you will be RNOR, when you become ordinarily resident, and what stays untaxed meanwhile.
 - [Form 16 reader](https://manishpolidas.github.io/taxbachat/form-16-reader/): Pick your Form 16 or Form 130 PDF: your browser reads it, and you get your tax in both regimes, deductions missed and refund or tax due.
 - [HRA calculator](https://manishpolidas.github.io/taxbachat/hra-calculator/): How much of your house rent allowance is tax-free, what it saves, and 80GG if you pay rent but get no HRA.

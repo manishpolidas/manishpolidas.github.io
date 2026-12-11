@@ -1,0 +1,124 @@
+{
+ "page": "itr-filing-guide/",
+ "fn": "itr-filing-guide",
+ "cases": [
+  {
+   "name": "Nothing typed: no result",
+   "in": {},
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Salaried, 18,00,000, new regime, nothing else: ITR-1; tax = 18,00,000 - 75,000 = 17,25,000 -> 20,000+40,000+60,000+20% of 1,25,000=25,000 -> 1,45,000 + 4% cess = 1,50,800",
+   "in": {
+    "year": "2026-27",
+    "age": 34,
+    "res": "res",
+    "regime": "new",
+    "salary": 1800000,
+    "tds": 150800
+   },
+   "expect": {
+    "n.form": 1,
+    "n.tax": 150800,
+    "n.net": 0
+   }
+  },
+  {
+   "name": "Short-term gain of 30,000 on shares rules out ITR-1: ITR-2",
+   "in": {
+    "year": "2026-27",
+    "age": 34,
+    "regime": "new",
+    "salary": 1500000,
+    "stcg111a": 30000
+   },
+   "expect": {
+    "n.form": 2
+   }
+  },
+  {
+   "name": "Long-term gain of 1,00,000 on listed shares stays under 1.25 lakh: ITR-1",
+   "in": {
+    "year": "2026-27",
+    "age": 34,
+    "regime": "new",
+    "salary": 1500000,
+    "ltcg112a": 100000
+   },
+   "expect": {
+    "n.form": 1
+   }
+  },
+  {
+   "name": "Long-term gain of 2,00,000 on shares is over 1.25 lakh: ITR-2",
+   "in": {
+    "year": "2026-27",
+    "age": 34,
+    "regime": "new",
+    "salary": 1500000,
+    "ltcg112a": 200000
+   },
+   "expect": {
+    "n.form": 2
+   }
+  },
+  {
+   "name": "Business income flag: not an ITR-1/2 return; guide says so",
+   "in": {
+    "year": "2026-27",
+    "regime": "new",
+    "salary": 1500000,
+    "biz": true
+   },
+   "expect": {
+    "n.form": 3,
+    "verdict": "~ITR-1 and ITR-2"
+   }
+  },
+  {
+   "name": "Old regime sample: 18,00,000 salary, HRA 1,20,000, PT 2,500, home loan interest 2,00,000, 80C 1,50,000, 80D 25,000, FD 40,000, 90,000 LTCG 112A. Salary after exemptions and 50,000 standard = 18,00,000-1,22,500-50,000 = 16,27,500 (line 'Income from salary after these')",
+   "eval": "(function(){var r=TB.calc['itr-filing-guide']({year:'2025-26',age:34,res:'res',regime:'old',hp:'1',salary:1800000,hraex:120000,pt:2500,home:200000,fd:40000,ltcg112a:90000,c80:150000,d80:25000,tds:140000});var rows=TB.itrg.build({year:'2025-26',age:34,res:'res',regime:'old',hp:'1',salary:1800000,hraex:120000,pt:2500,home:200000,fd:40000,ltcg112a:90000,c80:150000,d80:25000,tds:140000}).rows;var f=function(s){return rows.filter(function(x){return x.label.indexOf(s)===0;})[0];};var a=f('Income from salary after these'),b=f('Total deductions under Chapter VI-A'),c=f('Income or loss from house property'),d=f('Long-term gains on listed');return (r.n.form===1&&a.amt===1627500&&b.amt===175000&&c.amt===-200000&&d.amt===90000&&f('Standard deduction').amt===50000&&f('Regime').amt==='Old regime')||('got '+JSON.stringify([r.n.form,a&&a.amt,b&&b.amt,c&&c.amt,d&&d.amt]));})()"
+  },
+  {
+   "name": "New regime hides old-only claims: with HRA and 80C typed, no 80C line and the HRA line shows 0",
+   "eval": "(function(){var rows=TB.itrg.build({year:'2026-27',age:34,regime:'new',salary:1800000,hraex:120000,c80:150000}).rows;var hra=rows.filter(function(x){return x.label.indexOf('House rent allowance')===0;})[0];var c=rows.filter(function(x){return x.label.indexOf('80C')===0;});return (hra&&hra.amt===0&&c.length===0)||'got '+JSON.stringify([hra&&hra.amt,c.length]);})()"
+  },
+  {
+   "name": "Source labels: a field marked as from a saved tool shows that name; others say typed here",
+   "eval": "(function(){var rows=TB.itrg.build({year:'2026-27',age:34,regime:'new',salary:1800000,tds:150800,_src:{salary:'Your saved income tax calculator'}}).rows;var s=rows.filter(function(x){return x.label==='Gross salary';})[0],t=rows.filter(function(x){return x.label.indexOf('TDS')===0;})[0];return (s.src==='Your saved income tax calculator'&&t.src==='You typed it on this page')||'got '+s.src+' / '+t.src;})()"
+  },
+  {
+   "name": "Refund case: TDS 1,90,000 against tax 1,50,800 gives a refund of 39,200",
+   "in": {
+    "year": "2026-27",
+    "age": 34,
+    "regime": "new",
+    "salary": 1800000,
+    "tds": 190000
+   },
+   "expect": {
+    "n.net": -39200
+   }
+  },
+  {
+   "name": "Every line has a check-against note and CSV has a header plus one row per line",
+   "eval": "(function(){var r=TB.itrg.build({year:'2026-27',age:34,regime:'old',salary:1800000,hraex:120000,c80:150000,tds:100000});var c=TB.itrg.csv(r);return (r.rows.every(function(x){return x.check&&x.src;})&&c.length===r.rows.length+1&&c[0].length===7)||'bad';})()"
+  },
+  {
+   "name": "A let-out home with rent 2,40,000 and interest 4,00,000 is a loss of 1,12,000 after 30%: ITR-2 (ITR-1 takes no loss)",
+   "in": {
+    "year": "2026-27",
+    "regime": "old",
+    "salary": 1800000,
+    "hp": "1",
+    "lrent": 240000,
+    "lint": 400000
+   },
+   "expect": {
+    "n.form": 2
+   }
+  }
+ ]
+}

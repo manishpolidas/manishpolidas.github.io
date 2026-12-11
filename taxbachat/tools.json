@@ -3008,6 +3008,30 @@
    "empty": "Fill in the names, the address and the rent to see your receipts."
   },
   {
+   "slug": "ca-handoff-pack",
+   "name": "CA hand-off pack",
+   "group": "filing",
+   "blurb": "Bundle your saved profile, regime comparison, scenarios, audit marks and documents list into one printable page for your CA.",
+   "url": "https://manishpolidas.github.io/taxbachat/ca-handoff-pack/",
+   "keywords": [
+    "ca",
+    "chartered accountant",
+    "hand-off",
+    "handoff",
+    "summary",
+    "print",
+    "pdf",
+    "documents",
+    "checklist",
+    "share with ca"
+   ],
+   "example": {
+    "cap_name": "Asha",
+    "cap_q": "Can I switch regime this year?"
+   },
+   "empty": "Your pack appears here."
+  },
+  {
    "slug": "company-car-perquisite-calculator",
    "name": "Company car perquisite calculator",
    "group": "salary",

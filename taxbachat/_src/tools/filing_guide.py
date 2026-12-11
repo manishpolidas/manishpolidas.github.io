@@ -600,7 +600,8 @@ def tools(ui):
             ("How the answer is worked out", f"<p>Four things decide it: whether you are an ordinarily resident "
              f"individual, what kinds of income you have, how much, and whether you hold anything abroad. The page "
              f"starts from the simplest form, ITR-1, and moves up each time something you tell it rules a form out. "
-             f"It lists each rule that applied under “How we worked it out”.</p>{table_forms}"),
+             f"It lists each rule that applied under “How we worked it out”. Once you know the form, "
+             f"{A('itr-filing-guide', 'What to type where')} turns your figures into a line-by-line checklist for it.</p>{table_forms}"),
             ("The limits that decide it", f"<p>These are the limits of the forms for income of 2025-26. The sale of "
              f"shares is the usual reason salaried people end up on ITR-2.</p>{table_limits}"),
             ("Three examples", ui.bullets([
@@ -783,6 +784,8 @@ def tools(ui):
                 ("Gather the documents", "Work down the first list. The small text says where to get each one."),
                 ("Follow the steps", "Do them in order: the order matters, because checking the AIS comes before "
                                      "you choose the regime and file."),
+                ("Know what to type where", f"The {A('itr-filing-guide', 'return filing guide')} turns your figures into a "
+                                           "line-by-line checklist for ITR-1 or ITR-2."),
                 ("Print or save it", "Use “Print or save as PDF” below the list. Ticks you make are kept in this "
                                      "browser and never sent anywhere.")])),
             ("Where things are on the e-filing portal", ui.table(

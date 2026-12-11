@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 132,
+ "count": 133,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -207,6 +207,44 @@
     "dep_2": "2026-12-15"
    },
    "empty": "Add your trips to see your days."
+  },
+  {
+   "slug": "itr-filing-guide",
+   "name": "What to type where: return filing guide",
+   "group": "filing",
+   "blurb": "Your figures turned into a line-by-line checklist for ITR-1 or ITR-2, with where each came from and what to check it against.",
+   "url": "https://manishpolidas.github.io/taxbachat/itr-filing-guide/",
+   "keywords": [
+    "itr filing",
+    "how to fill itr",
+    "schedule s",
+    "schedule hp",
+    "schedule cg",
+    "schedule vi-a",
+    "part b-ti",
+    "form 16 to itr",
+    "return checklist",
+    "what to enter in itr",
+    "itr-1",
+    "itr-2"
+   ],
+   "example": {
+    "year": "2025-26",
+    "age": "34",
+    "res": "res",
+    "regime": "old",
+    "hp": "1",
+    "salary": "1800000",
+    "hraex": "120000",
+    "pt": "2500",
+    "home": "200000",
+    "fd": "40000",
+    "ltcg112a": "90000",
+    "c80": "150000",
+    "d80": "25000",
+    "tds": "140000"
+   },
+   "empty": "Enter your salary and other income to see your checklist."
   },
   {
    "slug": "rnor-calculator",

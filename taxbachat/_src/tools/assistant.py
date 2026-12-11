@@ -20,7 +20,7 @@ fo-tax-calculator ppf-calculator epf-calculator nps-calculator nps-vatsalya-calc
 scss-calculator nsc-calculator kvp-calculator tax-saver-fd-calculator elss-calculator rbi-floating-rate-bonds-calculator
 atal-pension-yojana-calculator sections which-itr-form income-heads-finder pre-filing-checklist refund-estimator
 late-filing-fee-calculator updated-return-calculator revised-return-checker notice-explainer intimation-143-1-checker
-form-16-reader tds-reconciliation documents-checklist gst-calculator gst-registration-checker gst-composition-calculator
+form-16-reader ais-matcher tds-reconciliation documents-checklist gst-calculator gst-registration-checker gst-composition-calculator
 gst-itc-calculator gst-due-dates e-invoice-e-way-bill-checker gst-export-checker presumptive-tax-calculator
 tax-audit-checker freelancer-tax-calculator msme-payment-tracker residential-status-calculator india-days-tracker
 rnor-calculator nre-nro-calculator foreign-tax-credit-calculator schedule-fa-helper nri-property-tds-calculator
@@ -615,7 +615,7 @@ Q("refund", "filing", "How do I get my income tax refund and check its status?",
 Q("ais", "filing", "What are AIS and Form 26AS, and why check them?",
   "The Annual Information Statement lists the salary, interest, dividends, share sales and TDS the department knows about, and "
   "Form 26AS shows tax credits. Check both before you file: income in AIS that you leave out of your return triggers an automatic notice.",
-  br=["check-ais-and-form-26as"], tl=["tds-reconciliation"], alt=["ais form", "26as", "annual information statement", "tis ais",
+  br=["check-ais-and-form-26as"], tl=["ais-matcher", "tds-reconciliation"], alt=["ais form", "26as", "annual information statement", "tis ais",
   "ais mismatch", "tds not showing in 26as"], kw="ais 26as tds credit mismatch", s=["efile"])
 Q("notice", "filing", "I got an income tax notice. What should I do?",
   "Read what kind it is on the e-filing portal (e-Proceedings). If the department plans to adjust your return, you have 30 days to "

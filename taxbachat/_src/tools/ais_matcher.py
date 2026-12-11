@@ -1,0 +1,163 @@
+"""AIS and Form 26AS matcher: read the statement you downloaded in the browser, sort it into kinds of income and
+transactions, and set it against what you plan to report. Nothing is uploaded. See _src/TOOLS.md."""
+import re
+
+from tools.documents import CSS as DOC_CSS
+
+VERIFIED = "2026-12-11"
+
+CSS = DOC_CSS + """
+.ais-f{border-left:4px solid var(--rule);padding:.5rem .8rem;margin:.6rem 0;background:var(--face)}
+.ais-f p{margin:.25rem 0}.ais-3{border-left-color:var(--red)}.ais-2{border-left-color:var(--accText)}
+.ais-1{border-left-color:var(--muted)}.ais-l{font-weight:700;margin-right:.4rem}.ais-3 .ais-l{color:var(--red)}
+.ais-2 .ais-l{color:var(--accText)}.ais-1 .ais-l{color:var(--muted)}
+.ais-ded{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+.ais-ded th,.ais-ded td{border-bottom:1px solid var(--hair);padding:4px 6px;text-align:left}
+.ais-ded td.r,.ais-ded th.r{text-align:right}
+"""
+
+
+def ns(h):
+    """Personal figures are never saved in this browser and never put in a share link."""
+    h = re.sub(r"<(input|select|textarea)\b", r"<\1 data-nosave data-noshare", h)
+    return h.replace('<div class="seg"', '<div class="seg" data-nosave data-noshare')
+
+
+def tools(ui):
+    fld, seg, chk, E = ui.fld, ui.seg, ui.chk, ui.E
+
+    pick = (
+        '<fieldset class="fs"><legend>1. Open your AIS or Form 26AS</legend>'
+        '<div class="doc-pick">'
+        '<p class="doc-priv"><b>Your file never leaves this device.</b> Your browser reads it here. Nothing is uploaded or sent, '
+        'neither the file nor its password is kept, and the figures are gone when you close the page unless you choose to keep them below.</p>'
+        '<label class="btn doc-file">Choose a file (PDF, JSON, CSV or text)'
+        '<input type="file" accept="application/pdf,.pdf,.json,.csv,.txt,text/plain,text/csv,application/json" class="doc-input" '
+        'aria-label="Choose your AIS or Form 26AS file"></label>'
+        '<div class="doc-row doc-pwrow" hidden><input type="password" class="doc-pw" autocomplete="off" '
+        'aria-label="PDF password" placeholder="Password for this PDF">'
+        '<button type="button" class="btn small doc-pwgo">Open</button></div>'
+        '<p class="doc-status" role="status" aria-live="polite"></p>'
+        '</div>'
+        '<details class="opt2 doc-paste"><summary>Or paste the text <small>If your file won’t open</small></summary>'
+        '<p class="small">Open the file in any viewer, select all, copy, and paste here. The text stays on this device.</p>'
+        '<div class="fld ar"><textarea rows="6" class="doc-text" data-nosave data-noshare spellcheck="false" '
+        'aria-label="Text copied from your AIS or Form 26AS" placeholder="Paste the text of your AIS or Form 26AS here"></textarea></div>'
+        '<button type="button" class="btn ghost small doc-read">Read this text</button></details>'
+        '<p class="doc-sample"><button type="button" class="lnk doc-try">Try the sample (made-up data)</button></p>'
+        '</fieldset>'
+    )
+    plan = ui.fs(
+        "2. What you plan to report",
+        ns(fld("p_sal", "Salary", "Gross, a year", "0", p="salary")
+           + fld("p_int", "Interest", "Savings, deposits, post office", "0")
+           + fld("p_div", "Dividends", "", "0")
+           + fld("p_rent", "Rent received", "Before the 30% deduction", "0")
+           + fld("p_cg", "Capital gains", "The gain, not the sale value", "0")
+           + fld("p_oth", "Fees, commission, business and other income", "", "0")
+           + fld("t_claim", "TDS you will claim", "From Form 16 or your own records", "0")
+           + seg("regime", "Regime you will file in", [("new", "New"), ("old", "Old")], p="regime")
+           + fld("d_ded", "Deductions you will claim", "Old regime only: 80C, 80D and the rest, added up", "0")
+           + fld("age", "Your age on 31 March", "", "35", p="age")),
+        "Type the figures as they will appear in your return, or press the button to bring in what you kept. Leave blank what you have none of.")
+    plan += '<p class="doc-keep small"><button type="button" class="lnk ais-fill">Fill from my profile and Form 16 reader</button></p>'
+    ais = ui.fs(
+        "3. Check what was read",
+        ns(fld("a_sal", "Salary", "AIS or 26AS, before exemptions", "0")
+           + fld("a_int", "Interest", "Savings, deposits, recurring deposits", "0")
+           + fld("a_div", "Dividends", "", "0")
+           + fld("a_rent", "Rent received", "", "0")
+           + fld("a_biz", "Fees, commission, contract receipts", "", "0")
+           + fld("a_sale", "Sale of shares and units", "Sale value, not gain", "0")
+           + fld("a_tds", "TDS in total", "Tax deducted against your PAN", "0")
+           + fld("a_tcs", "TCS in total", "Tax collected at source", "0"))
+        + ui.opt("Big transactions and other entries",
+                 ns(fld("x_cash", "Cash deposited", "", "0") + fld("x_prop", "Property bought or sold", "", "0")
+                    + fld("x_card", "Credit-card payments", "", "0") + fld("x_forex", "Money sent abroad", "", "0")
+                    + fld("x_inv", "Shares and funds bought", "", "0") + fld("a_vda", "Crypto transfers", "", "0")
+                    + fld("a_refund", "Refund of an earlier year", "", "0")),
+                 "Filled from the file. Change any that is wrong.")
+        + '<div class="fld ar"><label for="ded">Deductors found <small>One per line: TAN, name, section, amount paid, TDS</small></label>'
+          '<textarea id="ded" rows="5" data-nosave data-noshare spellcheck="false" placeholder="ABCD12345E  Sample Employer Ltd  192  1800000  205170"></textarea></div>',
+        "Every figure can be changed. They are added up from the lines of your file by the words and section codes on each line.")
+    keep = ('<p class="doc-keep small"><button type="button" class="lnk doc-save">Keep these figures in this browser</button> '
+            '<button type="button" class="lnk doc-load" hidden>Load the figures I kept</button> '
+            '<button type="button" class="lnk doc-forget" hidden>Delete them</button></p>')
+    form = pick + plan + ais + keep
+
+    srcs = [
+        ("Income Tax Department: e-filing portal, where the AIS and Form 26AS are downloaded", "https://www.incometax.gov.in/iec/foportal/"),
+        ("Income-tax Rules, 2026, as notified on 20 March 2026 (PDF), rule 237",
+         "https://www.incometaxindia.gov.in/documents/d/guest/en-notified-it-rules-2026-20-03-2026-pdf"),
+    ]
+    levels = ui.table(["Level", "Meaning"], [
+        ["High", "The department holds income you have left out, or a claim that its record does not support. An adjustment is likely if you file as entered."],
+        ["Medium", "A gap or a pattern that the department’s checks often pick up. Worth fixing or keeping proof."],
+        ["Low", "Something to know or a credit you may claim. It rarely causes trouble."]])
+    rules = ui.bullets([
+        "<b>Income lower than the AIS by more than ₹1,000 and 1%.</b> The cut-off is this site’s own, the same one the notice risk checker uses. "
+        "High if you report none for that head, or the gap is ₹10,000 and 10% or more. <i>Status: Our rule of thumb.</i>",
+        "<b>TDS claimed above what the statement shows.</b> Credit is given for tax that shows against your PAN. High if the excess is ₹1,000 or more. "
+        "<i>Status: Our rule of thumb.</i>",
+        "<b>Sales of shares and units.</b> The AIS shows the sale value, so it is never set against your gain. <i>Status: Our reading of how the AIS reports sales.</i>",
+        "<b>Large transactions: ₹10 lakh each (₹45 lakh for property).</b> Levels at which banks, registrars and card companies report to the department. "
+        "High if they add up to more than your planned income. <i>Status: Resolved 2026-12-10 against rule 237 of the Income-tax Rules, 2026 (Notification 22/2026); see VERIFY.md.</i>",
+        "<b>Where a summary and its detail both appear,</b> the larger of the two is kept for each kind of income. <i>Status: This page’s own choice, to avoid counting twice.</i>",
+        "<b>The layout of the AIS and the names of its information codes are not checked here.</b> The reader goes by the words and section codes on each line and may "
+        "miss or misread a line, so check each figure against your file. <i>Status: Not confirmed against the current AIS layout.</i>",
+    ])
+    t = ui.tool
+    return [dict(
+        slug="ais-matcher",
+        group="filing",
+        order=10,
+        name="AIS and Form 26AS matcher",
+        blurb="Open the AIS or Form 26AS you downloaded: your browser reads it, finds mismatches with your return, and tells you what to do about each.",
+        keywords=["ais", "26as", "annual information statement", "form 26as", "form 168", "tds mismatch", "ais pdf", "tis", "reconcile",
+                  "high value transactions", "feedback", "mismatch"],
+        h1="AIS and Form 26AS matcher",
+        lede="Choose the AIS or Form 26AS you downloaded from the e-filing portal, as a PDF, JSON or CSV file, or paste its text. Your browser "
+             "reads it on your device and sorts it into salary, interest, dividends, sales, rent, big transactions and TDS. Set it against what "
+             "you plan to report: you get a list of mismatches, ranked, with the next step for each. Nothing is uploaded.",
+        form=form,
+        script="t/ais-check.js",
+        scripts=["t/doc-parse.js", "t/ais-parse.js"],
+        example={"p_sal": "1850000", "p_int": "18500", "p_div": "8000", "t_claim": "227930", "regime": "new", "age": "35",
+                 "a_sal": "1850000", "a_int": "79500", "a_div": "8000", "a_rent": "96000", "a_sale": "540000", "a_tds": "227930",
+                 "a_tcs": "2000", "x_cash": "1250000", "x_card": "1150000", "x_forex": "800000", "x_inv": "300000", "a_refund": "12000"},
+        related=["check-ais-and-form-26as", "reply-to-a-mismatch-notice", "claim-a-tds-refund", "rectification-request"],
+        layout="stack",
+        out_title="Your mismatches",
+        empty="Open your AIS or Form 26AS, or try the sample, to see the match.",
+        css=CSS,
+        sections=[
+            ("How it works", ui.steps([
+                ("Download the statement", "Log in to the e-filing portal, open the AIS and download it as a PDF, JSON or CSV. Form 26AS (Form 168 from tax year 2026-27) is also on the portal. "
+                 "A PDF may be password-protected: the portal’s download page says what the password is."),
+                ("Open it here", "Pick the file, or paste its text. Your browser reads it with pdf.js, loaded from this site only when you pick a PDF. If it asks for a password, "
+                 "type it: it is used once, in this page’s memory, and is not saved."),
+                ("Type what you plan to report", "Your salary, interest, dividends and the rest, as they will be in your return, and the TDS you will claim."),
+                ("Read the mismatches", "Each line says what the department holds, what you plan to report, how serious the gap is, and the next step: report the income, "
+                 "or give feedback on the AIS if the entry is wrong. The report adds the tax the gaps would bring."),
+            ])),
+            ("How to read the levels", f"<p>A line is a mismatch in the department’s records, not a forecast of a notice. Fixing it before you file costs less than answering a notice later.</p>{levels}"),
+            ("If an AIS entry is wrong", ui.bullets([
+                "Give feedback on that entry in the AIS on the e-filing portal: say it is not yours, a duplicate, or the amount is wrong, and attach proof where asked.",
+                "For a wrong TDS entry, ask the deductor to correct their TDS return. " + t("tds-reconciliation", "TDS reconciliation") + " sets Form 16, Form 26AS and the AIS side by side.",
+                "Report income that is yours and right, even when the entry is late: " + t("check-ais-and-form-26as", "how to check AIS and Form 26AS") + ".",
+                "If a notice has already come: " + t("reply-to-a-mismatch-notice", "reply to a mismatch notice") + "."])),
+            ("What it reads", "<p>It sorts each line by the words on it and by the section code of the deduction: salary (192), interest (194A and bank "
+             "interest), dividends (194), rent (194I), fees and commission (194J, 194C, 194H), sales of shares and units, cash deposits, property, credit cards, money sent abroad, tax collected at source "
+             "(206C), and refunds. Where it finds a TAN, it lists the deductor. It does <b>not</b> keep your name, PAN, or the file; a PAN found in the text is shown masked.</p>"),
+            ("The rules this page uses", rules),
+            ("Questions", ui.faq([
+                ("Is my file sent anywhere?", "No. It is opened and read in your browser. The page makes no request that carries your file, your figures or your password."),
+                ("Why did it miss a line?", "Layouts differ, and a PDF can break a row across lines. Edit the figures in step 3, or add the missing deductor line yourself."),
+                ("Does the sale value mean I owe tax on that?", "No. The AIS reports what you sold for. The tax is on the gain, which you work out from your broker’s statement."),
+            ])),
+        ],
+        sources=srcs,
+        verified=VERIFIED,
+        assume="Information, not advice. The reader goes by words and section codes, not by a fixed layout, so it can miss or misread a line: check every figure against your file. "
+               "The tax shown is on salary, interest, dividends, rent and fees, with no capital gains, and no deductions in the new regime. Verify on the e-filing portal and see a chartered accountant for a notice.",
+    )]

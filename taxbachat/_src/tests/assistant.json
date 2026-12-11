@@ -249,6 +249,138 @@
   {
    "name": "Chit fund: tax, return and safety questions go to their chit answers, with the chit pages",
    "eval": "(function(){var bad=[];[['is chit fund income taxable','chit-fund-tax'],['chit fund dividend tax free','chit-fund-tax'],['what interest rate does a chit fund give','chit-fund-return'],['is my chit fund safe','chit-fund-safe']].forEach(function(p){var r=TB.ask.answer(p[0]);if(!r.qa||r.qa.id!==p[1])bad.push(p[0]+' -> '+(r.qa&&r.qa.id))});var r=TB.ask.answer('is chit fund income taxable');if(JSON.stringify(r.breaks).indexOf('chit-fund-gain-reporting')<0)bad.push('no chit break');if(JSON.stringify(r.tools).indexOf('chit-fund-return-calculator')<0)bad.push('no chit calculator');return bad.length?bad.join('; '):true})()"
+  },
+  {
+   "name": "QA G10: income tax slab 2026-27",
+   "eval": "A(\"income tax slab 2026-27\",{\"intent\": \"qa\", \"qa\": \"slabs\", \"noTax\": true})"
+  },
+  {
+   "name": "QA G10: income tax slab 2025-26",
+   "eval": "A(\"income tax slab 2025-26\",{\"qa\": \"slabs-other-year\", \"noTax\": true})"
+  },
+  {
+   "name": "QA G10: ay 2026-27 slab",
+   "eval": "A(\"ay 2026-27 slab\",{\"qa\": \"slabs-other-year\"})"
+  },
+  {
+   "name": "QA G10: 80d limit for senior citizen parents",
+   "eval": "A(\"80d limit for senior citizen parents\",{\"qa\": \"80d\"})"
+  },
+  {
+   "name": "QA G10: rebate 87A kya hai",
+   "eval": "A(\"rebate 87A kya hai\",{\"qa\": \"tax-free-12-lakh\"})"
+  },
+  {
+   "name": "QA G10: rebat 87a",
+   "eval": "A(\"rebat 87a\",{\"qa\": \"tax-free-12-lakh\"})"
+  },
+  {
+   "name": "QA G10: fd interest tds limit",
+   "eval": "A(\"fd interest tds limit\",{\"qa\": \"fd-tds\"})"
+  },
+  {
+   "name": "QA G10: rent income kitna taxable",
+   "eval": "A(\"rent income kitna taxable\",{\"qa\": \"rental\"})"
+  },
+  {
+   "name": "QA G10: tax free upto 7 lakh",
+   "eval": "A(\"tax free upto 7 lakh\",{\"qa\": \"tax-free-12-lakh\"})"
+  },
+  {
+   "name": "QA G10: cess kitna hai",
+   "eval": "A(\"cess kitna hai\",{\"qa\": \"cess\"})"
+  },
+  {
+   "name": "QA G10: gift tax rules",
+   "eval": "A(\"gift tax rules\",{\"qa\": \"gifts\"})"
+  },
+  {
+   "name": "QA G10: can i claim both old and new regime",
+   "eval": "A(\"can i claim both old and new regime\",{\"qa\": \"regime-switch\"})"
+  },
+  {
+   "name": "QA G10: tax on foreign income",
+   "eval": "A(\"tax on foreign income\",{\"qa\": \"dtaa\"})"
+  },
+  {
+   "name": "QA G10: car loan tax benefit",
+   "eval": "A(\"car loan tax benefit\",{\"qa\": \"car-loan\"})"
+  },
+  {
+   "name": "QA G10: refund kyu nahi aaya",
+   "eval": "A(\"refund kyu nahi aaya\",{\"qa\": \"refund\"})"
+  },
+  {
+   "name": "QA G10: nps me kitna deduction milta hai",
+   "eval": "A(\"nps me kitna deduction milta hai\",{\"qa\": \"nps-extra\"})"
+  },
+  {
+   "name": "QA G10: 15 lakh salary",
+   "eval": "A(\"15 lakh salary\",{\"intent\": \"tax-calc\", \"tax\": {\"income\": 1500000, \"new.total\": 97500}})"
+  },
+  {
+   "name": "QA G10: 12 lakh",
+   "eval": "A(\"12 lakh\",{\"intent\": \"tax-calc\", \"tax\": {\"income\": 1200000, \"new.total\": 0}})"
+  },
+  {
+   "name": "QA G10: taxx on 18 lakh",
+   "eval": "A(\"taxx on 18 lakh\",{\"tax\": {\"income\": 1800000}})"
+  },
+  {
+   "name": "QA G10: tax on 15 lakh in fy 2026-27",
+   "eval": "A(\"tax on 15 lakh in fy 2026-27\",{\"tax\": {\"income\": 1500000}})"
+  },
+  {
+   "name": "QA G10: 18 LPA in hand",
+   "eval": "A(\"18 LPA in hand\",{\"qa\": \"take-home\"})"
+  },
+  {
+   "name": "QA G10: earning 60000 per month",
+   "eval": "A(\"earning 60000 per month\",{\"tax\": {\"income\": 720000}})"
+  },
+  {
+   "name": "QA G10: 50k per month",
+   "eval": "A(\"50k per month\",{\"tax\": {\"income\": 600000}})"
+  },
+  {
+   "name": "QA G10: which regime for 20 lakh with 3 lakh deductions",
+   "eval": "A(\"which regime for 20 lakh with 3 lakh deductions\",{\"tax\": {\"income\": 2000000, \"ded\": 300000}})"
+  },
+  {
+   "name": "QA G10: tax on 30 lakh old regime",
+   "eval": "A(\"tax on 30 lakh old regime\",{\"tax\": {\"income\": 3000000, \"stated\": \"old\"}})"
+  },
+  {
+   "name": "QA G10: home loan interest 2 lakh salary 20 lakh old regime better?",
+   "eval": "A(\"home loan interest 2 lakh salary 20 lakh old regime better?\",{\"tax\": {\"income\": 2000000, \"ded\": 200000}})"
+  },
+  {
+   "name": "QA G10: 40 lakh with 80c",
+   "eval": "A(\"40 lakh with 80c\",{\"tax\": {\"income\": 4000000, \"ded\": 150000}})"
+  },
+  {
+   "name": "QA G10: LTCG of 2 lakh tax",
+   "eval": "A(\"LTCG of 2 lakh tax\",{\"tax\": {\"kind\": \"gains-ltcg\", \"gain\": 200000}})"
+  },
+  {
+   "name": "QA G10: stcg of 3 lakh tax",
+   "eval": "A(\"stcg of 3 lakh tax\",{\"tax\": {\"kind\": \"gains-stcg\", \"gain\": 300000}})"
+  },
+  {
+   "name": "QA G10: i have 3 lakh capital gain tax",
+   "eval": "A(\"i have 3 lakh capital gain tax\",{\"tax\": {\"gain\": 300000}})"
+  },
+  {
+   "name": "QA G10: who is the prime minister",
+   "eval": "A(\"who is the prime minister\",{\"intent\": \"none\", \"noBr\": true})"
+  },
+  {
+   "name": "QA G10: how to lose weight",
+   "eval": "A(\"how to lose weight\",{\"intent\": \"none\", \"noBr\": true})"
+  },
+  {
+   "name": "QA G10: 20 lakh salary 80d 40000 old regime",
+   "eval": "A(\"20 lakh salary 80d 40000 old regime\",{\"tax\": {\"ded\": 25000}})"
   }
  ]
 }

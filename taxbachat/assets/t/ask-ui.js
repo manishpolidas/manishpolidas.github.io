@@ -54,7 +54,8 @@
         return '<div' + (win === k ? ' class="win"' : "") + "><small>" + label + (win === k ? ", the cheaper" : "") + "</small><b>" + inr(r.total) + "</b>" +
           '<span class="ask-small">Taxable income ' + inr(r.ti) + ", " + (r.rebate ? "rebate " + inr(r.rebate) + ", " : "") + "cess " + inr(r.cess) + "</span></div>";
       };
-      var head = t.diff ? "The " + (win === "new" ? "new" : "old") + " regime costs " + inr(t.diff) + " a year less." : "Both regimes cost the same.";
+      var st = t.stated ? t[t.stated] : null;
+      var head = (st ? "You asked about the " + t.stated + " regime: " + inr(st.total) + " a year. " : "") + (t.diff ? "The " + (win === "new" ? "new" : "old") + " regime costs " + inr(t.diff) + " a year less." : "Both regimes cost the same.");
       return "<h2>On " + inr(t.income) + " a year: " + inr(n.total) + " new regime, " + inr(o.total) + " old regime</h2><p>" + esc(head) +
         (t.diff ? " That is about " + inr(t.diff / 12) + " a month." : "") + '</p><div class="ask-tax">' + box("new", "New regime", n) + box("old", "Old regime", o) + "</div>" +
         '<ul class="ask-assume bullets">' + t.assume.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +

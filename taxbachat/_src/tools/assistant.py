@@ -202,6 +202,17 @@ Q("slabs", "regime", "What are the income tax slabs for 2026-27?",
   br=["higher-basic-exemption-for-seniors", "rebate-87a-new-regime"], tl=["income-tax-slab-calculator", "tax-by-year-comparison"],
   alt=["tax slab rates", "income tax rates this year", "new tax regime slabs", "old regime slab rates", "tax slab kya hai",
        "tax rates for fy 2026-27"], kw="slab rates percent", s=["itd"])
+Q("slabs-other-year", "regime", "What were the income tax slabs for an earlier year, such as 2025-26 or AY 2026-27?",
+  "The slabs and sums on this site are for tax year 2026-27. Earlier years used different slabs and limits, and “AY 2026-27” means the "
+  "assessment year for income earned in FY 2025-26, the year before. The year-comparison tool shows the years side by side; check the "
+  "official published rates for the exact year you need.",
+  br=["rebate-87a-new-regime"], tl=["tax-by-year-comparison", "income-tax-slab-calculator"],
+  alt=["tax slab 2025-26", "slab rates for ay 2026-27", "old year tax slabs", "previous year tax slab"], kw="slab earlier previous year ay", s=["itd"])
+Q("cess", "regime", "What is the 4% cess on income tax?",
+  "Health and education cess is 4% of your income tax (plus any surcharge), in both regimes. It is added after the slab tax and the 87A "
+  "rebate, so where the rebate brings tax to nil there is no cess to pay.",
+  br=["rebate-87a-new-regime"], tl=["income-tax-slab-calculator"], alt=["cess kitna hai", "health and education cess", "4 percent cess"],
+  kw="cess 4 percent health education surcharge", s=["itd"])
 Q("senior-exemption", "regime", "What is the tax-free income limit for senior citizens?",
   "In the old regime a resident’s first ₹3 lakh of income is tax-free from age 60 and the first ₹5 lakh from 80, against ₹2.5 lakh "
   "for everyone else. The new regime has no age-based limit, and non-residents don’t get the higher limit.",
@@ -375,6 +386,12 @@ Q("80d", "deductions", "How much can I claim under 80D for health insurance?",
   br=["health-insurance-80d", "parents-health-insurance-80d", "preventive-health-check-up"], tl=["health-insurance-80d-calculator"],
   alt=["80d limit", "mediclaim tax deduction", "health insurance tax benefit", "80d for parents", "medical insurance deduction",
        "health insurance premium deduction"], kw="80d 126 mediclaim health insurance", s=["itd"])
+Q("car-loan", "deductions", "Do I get a tax benefit on a car loan?",
+  "A loan for a car you use personally gives no deduction. If the car is used for your business or profession, the interest and "
+  "depreciation can be claimed as business expenses in proportion to that use. Interest on an electric-vehicle loan was deductible "
+  "under 80EEB (old regime) only for loans sanctioned up to 31 March 2023, so check with your lender or a CA before assuming a new loan qualifies.",
+  br=["electric-vehicle-loan-interest-80eeb", "car-from-your-employer"], tl=["car-loan-tax-calculator"],
+  alt=["car loan tax benefit", "ev loan interest"], kw="car loan deduction", s=["itd"])
 Q("home-loan-interest", "deductions", "How much home loan interest can I deduct?",
   "Up to ₹2 lakh a year of interest on a loan for the home you live in comes off your income in the old regime; nothing in the new "
   "regime. On a home you let out, the interest comes off the rent in full in both regimes. The limit drops to ₹30,000 if building "
@@ -484,6 +501,13 @@ Q("fo-intraday", "invest", "How are F&O and intraday trades taxed?",
   "gains. High turnover can need a tax audit.",
   br=["set-off-fo-losses", "traders-business-expenses"], tl=["fo-tax-calculator", "intraday-tax-calculator"], alt=["futures and options tax",
   "intraday trading tax", "f&o loss", "options trading tax", "trader tax audit"], kw="fo futures options intraday trader derivative", s=["itd"])
+Q("fd-tds", "invest", "Is TDS cut on FD interest, and up to what limit?",
+  "Banks deduct TDS at 10% on fixed-deposit interest once it crosses a yearly limit at each bank: ₹50,000 for most people and ₹1 lakh "
+  "for senior citizens, as we understand the current rules (check with your bank for the figure it applies). Without a PAN the rate is "
+  "higher. TDS is not your final tax: it is credited against your tax in AIS and Form 26AS, and if your total income is below the "
+  "taxable limit you can ask the bank not to deduct it by giving the 15G or 15H declaration.",
+  br=["tds-on-interest-for-seniors-above-1-lakh", "tax-saver-fd"], alt=["fd interest tds limit", "tds on fixed deposit interest", "bank interest tds threshold"],
+  kw="fd fixed deposit interest tds limit", s=["itd"])
 Q("dividend", "invest", "How is dividend income taxed?",
   "Dividends are added to your income and taxed at your slab rate. From 2026-27, money from a company buyback is a capital gain, "
   "not a dividend, so you pay only on the gain over what you paid.",

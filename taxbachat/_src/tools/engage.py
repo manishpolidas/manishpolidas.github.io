@@ -210,6 +210,10 @@ def pages(ui):
             "browser, and some browsers send the audio to their maker’s speech service. That is the browser’s "
             "feature, not TaxBachat’s.",
         ]) + "</section>"
+        "<section><h2>Offline copy</h2><p>Your browser can keep a copy of the pages you open and of the scripts and styles they use, "
+        f'so they open again without a network (see {ui.tool("offline", "working offline")}). This copy is stored on your device by your '
+        "browser, like any cached page. It is never sent anywhere, and it contains pages of this site, not what you typed. "
+        "Clear this site’s data in your browser (see above) to remove it.</p></section>"
         "<section><h2>Share cards</h2><p>The picture on the share card is drawn in your browser from the words in the "
         "preview. It is never uploaded; it goes only where you send it. Only a saving and a regime, which you choose, "
         "are put on it. Salary is never on a card.</p></section>"

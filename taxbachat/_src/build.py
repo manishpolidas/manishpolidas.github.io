@@ -22,6 +22,7 @@ HERE = Path(__file__).resolve().parent
 OUT = HERE.parent
 sys.path.insert(0, str(HERE))
 import config as C  # noqa: E402
+import icons  # noqa: E402
 import seo  # noqa: E402
 from validate import BREAK_MODULES  # noqa: E402
 
@@ -525,6 +526,8 @@ def copy_assets():
     for f in (HERE / "static" / "fonts").iterdir():
         shutil.copy2(f, dst / "fonts" / f.name)
     (dst / "favicon.svg").write_text(FAVICON)
+    for name, px, mask in (("icon-192.png", 192, False), ("icon-512.png", 512, False), ("icon-maskable-512.png", 512, True)):
+        (dst / name).write_bytes(icons.png(px, mask))
     ASSETS["favicon.svg"] = f"{C.BASE}assets/favicon.svg?v={hashlib.md5(FAVICON.encode()).hexdigest()[:8]}"
 
 
@@ -621,7 +624,7 @@ def footer():
         ("my/", "My TaxBachat"), ("ask/", "Ask TaxBachat"), ("calendar/", "Tax calendar"),
         ("changes/", "Changes in the law"), ("guides/", "Guides"), ("languages/", "In your language"),
         ("myths/", "Tax myths"), ("quiz/", "Tax quiz"), ("tips/", "Month by month")) if rel in EXTRA_RELS] + [
-        ("my-list/", "My list"), ("agent/", "For your agent"), ("about/", "How we check"), ("privacy/", "Privacy"),
+        ("my-list/", "My list"), ("agent/", "For your agent"), ("about/", "How we check"), ("privacy/", "Privacy"), ("offline/", "Works offline"),
         ("breaks.json", "The data (JSON)"), ("tools.json", "Calculators (JSON)"), ("llms.txt", "llms.txt"),
     ]
     ev = "".join(f'<a href="{C.BASE}{h}">{E(t)}</a>' for h, t in every)
@@ -662,12 +665,13 @@ def page(rel, title, desc, body, scripts=(), ld=None, lang="en-IN", head="", kin
         f'<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">'
         f'<meta property="og:url" content="{E(url)}"><meta property="og:locale" content="{lang.split("-")[0]}_IN">'
         f'<meta name="twitter:card" content="summary"><meta name="theme-color" content="#E4E6E9">{THEME_JS}'
-        f'<link rel="icon" href="{ASSETS["favicon.svg"]}" type="image/svg+xml">{pre}'
+        f'<link rel="icon" href="{ASSETS["favicon.svg"]}" type="image/svg+xml">'
+        f'<link rel="manifest" href="{C.BASE}manifest.webmanifest"><link rel="apple-touch-icon" href="{C.BASE}assets/icon-192.png">{pre}'
         f'<link rel="stylesheet" href="{ASSETS["site.css"]}">{head}{ldj}</head>'
         f'<body>{header()}{body}{footer()}{js}</body></html>\n'
     )
     write(rel + ("index.html" if rel == "" or rel.endswith("/") else ""), doc)
-    if not rel.startswith("embed/"):  # embeddable widgets are noindex and stay out of the sitemap
+    if not rel.startswith("embed/") and rel != "offline/":  # embeddable widgets are noindex and stay out of the sitemap
         SITEMAP.append((url, modified))
 
 
@@ -1997,6 +2001,33 @@ def build_sitemap():
                          f"{urls}</urlset>\n")
 
 
+def build_pwa():
+    """The install manifest and the service worker (scope /taxbachat/ only). The cache name changes whenever any asset or the
+    build date changes, so a new build replaces the old saved files."""
+    B = C.BASE
+    manifest = {
+        "id": B, "name": C.SITE_NAME, "short_name": C.SITE_NAME,
+        "description": "Income-tax breaks and calculators for India. Runs in your browser; nothing you type leaves your device.",
+        "start_url": B, "scope": B, "display": "standalone", "lang": "en-IN",
+        "background_color": "#E4E6E9", "theme_color": "#E4E6E9",
+        "icons": [
+            {"src": f"{B}assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+            {"src": f"{B}assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+            {"src": f"{B}assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+            {"src": f"{B}assets/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}]}
+    write("manifest.webmanifest", json.dumps(manifest, indent=1, ensure_ascii=False) + "\n")
+    ver = hashlib.md5(("|".join(f"{k}={v}" for k, v in sorted(ASSETS.items())) + C.UPDATED).encode()).hexdigest()[:10]
+    # Shell: pages and the files they need. The big engines (vendor/tesseract, vendor/pdfjs) are saved only when used.
+    shell = [B, f"{B}calculators/", f"{B}offline/", f"{B}privacy/", f"{B}assets/favicon.svg", f"{B}assets/icon-192.png"]
+    shell += [v for k, v in sorted(ASSETS.items()) if k in ("site.css", "site.js", "tax.js", "tools.js", "hub.js", "home.js")]
+    shell += [f"{B}assets/fonts/{f}" for f in ("barlow-latin-400-normal.woff2", "barlow-latin-600-normal.woff2")]
+    assert all("vendor/" not in u for u in shell)
+    sw = (HERE / "sw.template.js").read_text(encoding="utf-8")
+    for k, v in (("__CACHE__", f"tb-{ver}"), ("__BASE__", B), ("__SHELL__", json.dumps(shell, indent=1))):
+        sw = sw.replace(k, v)
+    write("sw.js", sw)
+
+
 def clean():
     assert OUT.name == "taxbachat", OUT
     for p in OUT.iterdir():
@@ -2030,6 +2061,7 @@ def main():
     build_about()
     build_files()
     build_sitemap()
+    build_pwa()
     print(f"{len(BR)} breaks, {len(SITEMAP)} pages written to {OUT}")
 
 

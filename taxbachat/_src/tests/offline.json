@@ -1,0 +1,18 @@
+{
+ "page": "offline/",
+ "fn": "offline",
+ "cases": [
+  {
+   "name": "offline page: heading, links home and to calculators, no script calls out, noindex, and the key helper strips the query string",
+   "eval": "(function(){var h=document.querySelector('article.of h1'); if(!h||h.textContent.indexOf('offline')<0) return 'heading: '+(h&&h.textContent); var a=[].map.call(document.querySelectorAll('article.of a.btn'),function(x){return x.getAttribute('href');}); if(a.indexOf('/taxbachat/')<0||a.indexOf('/taxbachat/calculators/')<0) return 'buttons: '+a; if(!document.querySelector('meta[name=robots][content=noindex]')) return 'no noindex'; var s=[].map.call(document.scripts,function(x){return x.src;}).filter(Boolean); for(var i=0;i<s.length;i++){ if(s[i].indexOf(location.origin)!==0) return 'outside script '+s[i]; } if(TB.pwa.key('/taxbachat/old-vs-new/?x=1#a')!==location.origin+'/taxbachat/old-vs-new/') return 'key: '+TB.pwa.key('/taxbachat/old-vs-new/?x=1#a'); return true;})()"
+  },
+  {
+   "name": "manifest: linked from the page, start_url and scope are the TaxBachat folder, standalone, has 192 and 512 icons that load; sw.js carries the same folder as its scope",
+   "eval": "(function(){var l=document.querySelector('link[rel=manifest]'); if(!l) return 'no manifest link'; var get=function(u){var x=new XMLHttpRequest();x.open('GET',u,false);x.send();return x;}; var r=get(l.getAttribute('href')); if(r.status!==200) return 'manifest status '+r.status; var m=JSON.parse(r.responseText); if(m.name!=='TaxBachat'||m.start_url!=='/taxbachat/'||m.scope!=='/taxbachat/'||m.display!=='standalone') return 'manifest fields '+r.responseText.slice(0,200); var sz=m.icons.map(function(i){return i.sizes;}).join(); if(sz.indexOf('192x192')<0||sz.indexOf('512x512')<0) return 'icons '+sz; for(var i=0;i<m.icons.length;i++){ if(get(m.icons[i].src).status!==200) return 'icon missing '+m.icons[i].src; } var w=get('/taxbachat/sw.js'); if(w.status!==200||w.responseText.indexOf('var BASE = \"/taxbachat/\"')<0) return 'sw.js base'; if(/vendor\\/(tesseract|pdfjs)/.test(w.responseText.split('addEventListener')[0])) return 'vendor in shell'; if(/register\\(\\s*[\"']\\/sw\\.js/.test(document.documentElement.innerHTML)) return 'root registration'; return true;})()"
+  },
+  {
+   "name": "privacy page has the offline-copy line and links to the offline page",
+   "eval": "(function(){var x=new XMLHttpRequest();x.open('GET','/taxbachat/privacy/',false);x.send(); var t=x.responseText; if(t.indexOf('Offline copy')<0) return 'no Offline copy section'; if(t.indexOf('href=\"/taxbachat/offline/\"')<0) return 'no link to offline'; return true;})()"
+  }
+ ]
+}

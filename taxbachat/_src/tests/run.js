@@ -27,7 +27,7 @@ const at = (o, p) => p.split(".").reduce((x, k) => (x == null ? undefined : x[k]
     let spec;
     try { spec = JSON.parse(fs.readFileSync(path.join(__dirname, f), "utf8")); }
     catch (e) { console.log("FAIL " + f + ": not valid JSON: " + e.message); fail++; continue; }
-    const page = await browser.newPage();
+    const page = await (await browser.newContext({ serviceWorkers: "block" })).newPage();
     const errs = [];
     page.on("pageerror", (e) => errs.push(e.message));
     page.on("console", (m) => { if (m.type() === "error") errs.push(m.text()); });

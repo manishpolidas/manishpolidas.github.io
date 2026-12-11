@@ -336,8 +336,8 @@ def tools(ui):
                  "than the real tax, you get the rest back as a refund after you file."),
                 ("Is a joining bonus or a retention bonus taxed the same way?", "Yes: both are salary when you receive them. A joining bonus you "
                  f"may have to pay back is covered in the {tool('compare-job-offers', 'job offer comparison')}."),
-                ("Is a bonus in kind, like a gift voucher, taxed?", "Gifts and vouchers from your employer are tax-free up to ₹15,000 a year in total. "
-                 "Above that the whole amount is taxed. See the break on " + ui.brk("gifts-from-your-employer", "employer gifts") + "."),
+                ("Is a bonus in kind, like a gift voucher, taxed?", "Gifts and vouchers from your employer are tax-free if they total less than ₹15,000 a year. "
+                 "At ₹15,000 or more, the whole amount is taxed. See the break on " + ui.brk("gifts-from-your-employer", "employer gifts") + "."),
             ])),
         ],
         sources=pay_sources[3:5] + pay_sources[6:8] + [

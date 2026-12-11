@@ -12,7 +12,7 @@ B = [
         lede="Under section 44ADA (now section 58), a resident professional in a listed field, or a firm that isn't an LLP, declares 50% of gross receipts as profit, or more if they really earned more, and skips books of account and the tax audit. It works in both regimes.",
         topic="biz", kind="Deduction", by="Y", regime="both",
         upto=0, basis="", rate=0.312,
-        dl="itr", who=["biz"],
+        dl="itrbiz", who=["biz"],
         old="44ADA", new="58", src="efile",
         steps=[
             ("Check you're in a listed profession", "Medical, legal, engineering, architecture, accountancy, technical consultancy, interior decoration, information technology and company secretaries, plus a few others the tax department notifies."),
@@ -45,7 +45,7 @@ B = [
         lede="Under section 44AD (now section 58), a resident individual, HUF or partnership firm (not an LLP) running a business declares 6% of turnover received by bank or digital means and 8% of the rest as profit, or more if it really earned more, and skips books of account and the tax audit. It works in both regimes.",
         topic="biz", kind="Deduction", by="Y", regime="both",
         upto=0, basis="", rate=0.312,
-        dl="itr", who=["biz"],
+        dl="itrbiz", who=["biz"],
         old="44AD", new="58", src="efile",
         steps=[
             ("Check you qualify", "Resident individuals, HUFs and partnership firms (not LLPs) running a business. Listed professions, commission, brokerage and agency income are left out."),
@@ -78,7 +78,7 @@ B = [
         lede="Under section 44AE (now section 58), anyone who owns no more than 10 goods vehicles at any time in the year declares a fixed profit for each vehicle and month, or more if they really earn more, and skips books of account and the tax audit for that business. It works in both regimes.",
         topic="biz", kind="Deduction", by="Y", regime="both",
         upto=0, basis="", rate=0.312,
-        dl="itr", who=["biz"],
+        dl="itrbiz", who=["biz"],
         old="44AE", new="58", src="efile",
         steps=[
             ("Count your vehicles", "You must not own more than 10 goods carriages at any time in the year, counting any you are buying on hire purchase or instalments."),

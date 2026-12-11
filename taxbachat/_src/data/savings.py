@@ -173,7 +173,7 @@ B = [
         old="80C, 10(10D)", new="123", src="irdai",
         steps=[
             ("Start with term cover", "A term plan gives the most cover for the premium, and the premium counts for 80C."),
-            ("Keep each premium within 10% of the sum assured", "For policies taken from April 2012, only premiums up to 10% of the sum assured count, or 15% for a person with a disability or specified illness."),
+            ("Keep each premium within 10% of the sum assured", "For policies taken from April 2012, only premiums up to 10% of the sum assured count. The limit is 15% for a person with a disability or specified illness, on policies issued from 1 April 2013."),
             ("Pay by 31 March", "Only premiums paid in the tax year count, for you, your spouse or your children."),
         ],
         need=["Premium receipts or the insurer's yearly statement"],

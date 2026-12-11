@@ -72,6 +72,7 @@ Section numbers below are the 2025 Act's unless marked "old".
 | 28 | Treaty withholding rates by country (dividends, interest, royalties, fees) from a TaxGuru table; blank cells say "check the treaty" | `dtaa-benefit-checker` `tools/biz_dtaa.py:14-24,226`; `static/t/bd-dtaa.js:26-47` | The text of each treaty (incometaxindia.gov.in treaty pages) and the protocol in force | Open. |
 | 29 | Article 11 interest ceilings: US, UK, Singapore, Canada, Australia 15%; UAE 12.5% | `nre-nro-calculator` `tools/nri_status.py:248-250`; `static/t/nri-acct.js:5` | Article 11 of each treaty | Open. |
 | 30 | Form 67 for 2025-26 income due by 31 March 2027 (end of the assessment year) | `foreign-tax-credit-calculator` `tools/nri_tax.py:131-134` | Rule 128 of the 1962 Rules as it stood for 2025-26 and the Rules, 2026 | Open: the page says to check. |
+| 31 | Form 44 (foreign tax credit, replacing Form 67) and Form 39 (arrears relief, replacing Form 10E) as the Rules, 2026 form numbers | calendar `tools/tax_calendar.py`, `tools/guides.py`, `tools/nri_tax.py`, `data/salary.py`, `data/more.py`, `data/business.py` | Rule 76 of the Rules, 2026 (as cited on `foreign-tax-credit-calculator`) | Open: not independently confirmed in this file. The calendar now matches the other pages and tells the reader to check the number on the portal. |
 
 ## 8. Filing, dates, notices and languages
 

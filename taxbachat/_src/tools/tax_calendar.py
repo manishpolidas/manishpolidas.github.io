@@ -119,7 +119,7 @@ def items():
            "The first returns under the Income-tax Act, 2025. The portal says the return “is not due until July 2027”; the date for ITR-1 and ITR-2 filers stays 31 July. Pay any tax due before you file, and check your AIS first.",
            ["sal", "inv", "senior", "nri"], FAQ, ("tool", "pre-filing-checklist", "Pre-filing checklist"), "set", kind="return"),
         _i("2027-07-31", "forms-before-itr", "Foreign tax credit form and arrears relief form: file before your return",
-           "If you claim credit for tax paid abroad (Form 67 under the old rules) or relief for salary arrears (Form 10E under the old rules), file the form on the e-filing portal before you submit your return. The Income-tax Rules, 2026 may use new form numbers.",
+           "If you claim credit for tax paid abroad (Form 44, which replaced Form 67) or relief for salary arrears (Form 39, which replaced Form 10E), file the form on the e-filing portal before you submit your return. Check the form number on the portal when you file.",
            ["sal", "inv", "nri"], RET, ("break", "relief-for-salary-arrears", "Relief for salary arrears"), "usual", kind="form"),
         _i("2027-07-31", "tdsq1-2027", "Quarterly TDS return for April to June",
            "Due for employers and others who deducted TDS.", ["biz"], TDSFAQ, None, "usual", kind="tds"),

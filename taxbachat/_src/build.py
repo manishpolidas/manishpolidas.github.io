@@ -335,6 +335,8 @@ def dl_answer(b):
     if d == "itr":
         return ("Claim it in your return for tax year 2026-27, due 31 July 2027 "
                 "(31 August 2027 with business income and no audit, 31 October 2027 with an audit).")
+    if d == "itrbiz":
+        return "Claim it in your return for tax year 2026-27, due 31 August 2027 with business or professional income and no audit (31 October 2027 with an audit)."
     if d == "event":
         return ("It has no calendar date: it comes with a sale, a job change or retirement. Where there is a time limit, "
                 "the steps say how long you have.")
@@ -350,8 +352,6 @@ def dl_short(b):
     if not d:
         return "Any time"
     D = C.DEADLINES[d]
-    if d == "itr" and b["who"] == ["biz"]:
-        return "By 31 Aug"
     return D["label"] if d == "event" else "By " + D["label"]
 
 
@@ -368,7 +368,7 @@ def answer(b):
     D = C.DEADLINES.get(d)
     if not d:
         when = "you can act on it any time in the year"
-    elif d == "itr":
+    elif d in ("itr", "itrbiz"):
         when = "you claim it in a return filed by " + D["long"]
     elif d == "event":
         when = "it comes with a sale, a job change or retirement"

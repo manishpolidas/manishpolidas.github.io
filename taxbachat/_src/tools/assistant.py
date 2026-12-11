@@ -916,13 +916,14 @@ def tools(ui):
 def pages(ui):
     E = ui.E
     n_calc = len(_tools(ui))
+    n_open = sum(1 for b in ui.BR if not b["ended"])
     body = (
         f'<article class="bp ask">{ui.crumb((None, "Ask TaxBachat"))}'
         f'<h1>Ask TaxBachat</h1>'
         f'<p class="lede">Type a tax question in your own words, in English or Hinglish. You get a short answer and the pages that '
         f'cover it, and if it is about how much tax you pay, the sum worked out in both regimes.</p>'
         f'<p class="ask-note"><b>This is a search, not a chatbot.</b> It matches your words against TaxBachat’s own pages: '
-        f'{len(ui.BR)} tax breaks, {n_calc} calculators and about a hundred common questions. There is no AI model and no server, '
+        f'{n_open} tax breaks, {n_calc} calculators and about a hundred common questions. There is no AI model and no server, '
         f'and it can be wrong or miss your case. When it has no answer it says so and offers to hand your question to Claude or '
         f'ChatGPT, with this site as context. Information, not advice.</p>'
         f'<form class="plate ask-form" id="ask-form" autocomplete="off" role="search">'

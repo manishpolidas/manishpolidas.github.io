@@ -187,7 +187,7 @@
   // Steps, tried in this order. Employer steps (emp) change your pay from next month, so this year gets part of
   // their yearly worth; together they can't be more than the taxable allowances you have to restructure.
   var STEPS = [
-    { key: "presum", rg: "both", dl: "itr", slug: function (F) { return F.prof ? "presumptive-tax-for-professionals" : "presumptive-tax-for-small-business"; },
+    { key: "presum", rg: "both", dl: "itrbiz", slug: function (F) { return F.prof ? "presumptive-tax-for-professionals" : "presumptive-tax-for-small-business"; },
       room: function (F) { return F.bizexpGiven && presOk(F) && presumptive(F) < F.profit ? F.profit - presumptive(F) : 0; },
       apply: function (F) { F.presum = true; } },
     { key: "enps", rg: "both", emp: true, dl: "mar31", slug: "employer-nps-contribution",
@@ -524,7 +524,7 @@
     items80.forEach(function (x) {
       var a = r.n(x[0]), ok = a;
       if (!a) return;
-      if (x[0] === "life" && sa && a > 0.1 * sa) { ok = 0.1 * sa; bad("only premiums up to 10% of the sum assured count (" + M(ok) + " of " + M(a) + "); the limit is 15% if the person insured has a disability or a specified illness, and policies taken before April 2012 have other limits."); }
+      if (x[0] === "life" && sa && a > 0.1 * sa) { ok = 0.1 * sa; bad("only premiums up to 10% of the sum assured count (" + M(ok) + " of " + M(a) + "); the limit is 15% if the person insured has a disability or a specified illness (policies issued from 1 April 2013), and policies taken before April 2012 have other limits."); }
       if (x[0] === "ppf" && a > LIM.c80) { ok = LIM.c80; bad("PPF takes ₹1.5 lakh a year at most: the " + M(a - LIM.c80) + " above it earns no interest and gets no deduction."); }
       if (x[0] === "scss" && age && age < 60) bad("SCSS is for people 60 or older (55 to 60 for some who retired early).");
       if (x[0] === "fees" && kids === "3") bad("each parent can count tuition fees for two children only: leave out the third child’s fees.");

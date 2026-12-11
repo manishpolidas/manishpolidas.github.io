@@ -3,7 +3,7 @@
 Losses from futures and options are business losses: they offset any other income except salary in the year, and carry forward 8 years if your return is filed on time.
 
 - Worth: Depends on your numbers.
-- Deadline: Claim it in your return for tax year 2026-27, due 31 July 2027 (31 August 2027 with business income and no audit, 31 October 2027 with an audit).
+- Deadline: Claim it in your return for tax year 2026-27, due 31 August 2027 with business or professional income and no audit (31 October 2027 with an audit).
 - Regime: Works in both regimes.
 - Kind: Timing. Done by: A CA.
 - For: Traders.

@@ -3,9 +3,8 @@
 A GST-registered business gets back the GST it paid on laptops, software, office rent and other business purchases by setting it off against the GST it collects.
 
 - Worth: Depends on your numbers.
-- Deadline: None of its own. You claim it in your return for 2026-27, due 31 July 2027 for most salaried people.
-- Regime: Works in both regimes.
-- Kind: Rebate or relief. Done by: You.
+- Deadline: None of its own. It applies to each registration and return under GST: see the GST due dates tool for filing dates.
+- Kind: Credit or relief under GST. Done by: You.
 - For: The self-employed and business owners.
 - Law: CGST Act s.16, in the GST law rather than the Income-tax Act.
 - Check it at: GST portal, https://www.gst.gov.in/

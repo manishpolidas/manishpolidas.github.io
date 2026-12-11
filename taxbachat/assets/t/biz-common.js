@@ -52,6 +52,8 @@
       ["By 15 March 2027", "100%", 1]].map(function (x) { return [x[0], x[1] + " in all", Math.round(due * x[2])]; });
   };
 
+  // An amount shown against a limit: exact rupees when it is within ₹1 lakh of it, so "₹3 crore is over the ₹3 crore limit" can't happen.
+  B.near = function (n, lim) { return Math.abs(n - lim) < 1e5 ? TB.T.money(n) : TB.T.lakh(n); };
   // "₹2.5 crore" style for limits.
   B.lim = function (n) { return TB.T.lakh(n); };
 })();

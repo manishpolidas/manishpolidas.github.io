@@ -10,11 +10,17 @@
   // Extra tax on `extra` rupees of income, at the business's rate.
   function extraTax(v, net) {
     var inc = Math.max(0, v.inc || 0), given = !!(v._given && v._given.inc);
+    if (v.ent === "co22") return { tax: Math.round(net * 0.25168), how: "At 25.168%: 22% with a flat 10% surcharge and 4% cess" };
     if (v.ent === "firm") {
-      var rf = inc + net > 1e7 ? 0.34944 : 0.312;
-      return { tax: Math.round(net * rf), how: "At " + T.pct(rf, 3).replace(/\.?0+%$/, "%") + ": 30% with 4% cess" + (rf > 0.32 ? " and 12% surcharge above ₹1 crore" : "") };
+      var f = function (x) {
+        var base = 0.30 * x, tot = base;
+        if (x > 1e7) tot = Math.min(base * 1.12, 0.30 * 1e7 + (x - 1e7));  // 12% surcharge above ₹1 crore, less marginal relief
+        return tot * 1.04;
+      };
+      var t0 = Math.round(f(inc)), t1 = Math.round(f(inc + net));
+      return { tax: t1 - t0, how: "Tax on " + T.money(Math.max(0, inc + net)) + " less tax on " + T.money(inc) + ", at 30% with 4% cess" +
+        (inc + net > 1e7 ? ", 12% surcharge above ₹1 crore and marginal relief" : "") + (given ? "" : " (enter your taxable income for the surcharge test)") };
     }
-    if (v.ent === "co22") return { tax: Math.round(net * 0.25168), how: "At 25.168%: 22% with 10% surcharge and 4% cess" };
     if (v.ent === "rate") {
       var r = Math.max(0, Math.min(100, +v.rate || 0)) / 100;
       return r ? { tax: Math.round(net * r), how: "At the " + T.pct(r, 2) + " you entered" } : { tax: null, how: "Enter your tax rate to see the extra tax." };
@@ -53,8 +59,8 @@
           // The test is made on 31 March: only a bill whose time to pay has run out by then, and is still unpaid or was paid
           // after it, loses its deduction for this year.
           if (P != null && P <= D) { status = "Paid on time"; inYear = "Deductible"; }
-          else if (D > B.END) {
-            status = "Not due until " + B.words(D) + ", so deductible this year" + (P != null ? " (paid late, on " + B.words(P) + ")" : ""); inYear = "Deductible"; risk += amt;
+          else if (D >= B.END) {
+            status = (D === B.END ? "Due on 31 March 2027, not before it, so deductible this year" : "Not due until " + B.words(D) + ", so deductible this year") + (P != null ? " (paid late, on " + B.words(P) + ")" : ""); inYear = "Deductible"; risk += amt;
             if (P == null) pay.push({ name: name, amt: amt, by: D, due: D, why: "Due by " + B.words(D) + ". Not yet overdue on 31 March 2027, so the deduction stays in 2026-27; pay by then to avoid interest." });
           }
           else if (P != null && P <= B.END) { status = "Paid late, but by 31 March 2027: interest is owed and isn’t deductible"; inYear = "Deductible"; late += amt; }
@@ -66,9 +72,10 @@
         } else {
           // A bill from an earlier year. If its time to pay ran out before that year ended and it was still unpaid then, it
           // lost its deduction there, and is deductible in the year it is paid.
-          var E = B.day((yA + 1) + "-03-31"), lostThen = D <= E && !(P != null && P <= E);
+          var E = B.day((yA + 1) + "-03-31"), lostThen = D < E && !(P != null && P <= E);
           if (lostThen && P != null && P >= B.START && P <= B.END) { status = "Last year’s late bill, paid this year: deductible in 2026-27"; inYear = "Deductible now"; carried += amt; }
           else if (lostThen && P != null && P > B.END) { status = "From " + yA + "-" + String(yA + 1).slice(2) + ", paid after 31 March 2027: deductible in the year paid"; inYear = "Not this year"; }
+          else if (lostThen && P != null && P < B.START) { var yP = B.yearOf(P); status = "From " + yA + "-" + String(yA + 1).slice(2) + ", paid on " + B.words(P) + ": deductible in " + yP + "-" + String(yP + 1).slice(2) + ", the year paid"; inYear = "Not this year"; }
           else if (!lostThen) { status = "From " + yA + "-" + String(yA + 1).slice(2) + ": deductible in its own year"; inYear = "Not this year"; }
           else {
             status = "From " + yA + "-" + String(yA + 1).slice(2) + ", unpaid: pay by 31 March 2027 to deduct it this year"; inYear = "Deductible if paid by 31 March"; claim += amt;
@@ -127,7 +134,7 @@
         hint: hints.join(" "),
         work: work,
         notes: ["Presumptive taxpayers, who don’t claim expenses, aren’t affected. Bills from medium enterprises, traders and suppliers not on Udyam are outside the rule.",
-          ex.tax == null ? ex.how : "Extra tax " + ex.how.charAt(0).toLowerCase() + ex.how.slice(1) + "."],
+          ex.tax == null ? ex.how : "Extra tax: " + ex.how.charAt(0).toLowerCase() + ex.how.slice(1) + "."],
         n: { dis: dis, lost: lost, unpaid: overdue, risk: risk, carried: carried, claim: claim, covered: covered, outside: outside,
           net: net, extra: ex.tax == null ? -1 : ex.tax, pay: pay.length },
         share: dis ? T.money(dis) + " of my MSME bills won’t be deductible in 2026-27 unless I pay them by 31 March." : "My MSME bills are all deductible in 2026-27.",

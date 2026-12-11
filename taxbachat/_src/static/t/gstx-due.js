@@ -18,7 +18,7 @@
     var add = function (y, mo, d, form, what, period, slug) { ev.push({ iso: iso(y, mo, d), form: form, what: what, period: period, slug: slug }); };
     for (var i = 0; i < 12; i++) {
       var y = 2026 + (i + 3 > 11 ? 1 : 0), mo = ((i + 3) % 12) + 1, n = nxt(y, mo), per = MON[mo - 1] + " " + y;
-      var q = (mo === 6 || mo === 9 || mo === 12 || mo === 3), qp = MON[mo - 3 < 1 ? mo + 9 : mo - 3] + " to " + MON[mo - 1] + " " + y;
+      var q = (mo === 6 || mo === 9 || mo === 12 || mo === 3), qp = MON[mo - 3] + " to " + MON[mo - 1] + " " + y;
       if (k === "reg") {
         add(n[0], n[1], 11, "GSTR-1", "Sales and other outward supplies", per);
         add(n[0], n[1], 20, "GSTR-3B", "Summary return and payment of tax", per);

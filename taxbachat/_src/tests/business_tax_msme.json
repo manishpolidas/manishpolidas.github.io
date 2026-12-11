@@ -277,6 +277,57 @@
    "expect": {
     "empty": true
    }
+  },
+  {
+   "name": "Firm with income 99,50,000 adds a 1,00,000 unpaid bill: income crosses 1 crore, so 12% surcharge with marginal relief. Tax on 1,00,50,000 = (30,00,000 + 50,000 relief cap) x 1.04 = 31,72,000; on 99,50,000 = 31,04,400; difference 67,600 (not a flat 34.944%)",
+   "in": {
+    "typ_1": "micro",
+    "amt_1": 100000,
+    "inv_1": "2027-01-01",
+    "acc_1": "2027-01-01",
+    "days_1": 30,
+    "ent": "firm",
+    "inc": 9950000
+   },
+   "expect": {
+    "n.dis": 100000,
+    "n.extra": 67600
+   }
+  },
+  {
+   "name": "A bill accepted June 2024, due July 2024, paid August 2025 (a middle year, before 1 April 2026): deducted in 2025-26, so no effect on 2026-27 and nothing to pay first",
+   "in": {
+    "typ_1": "micro",
+    "amt_1": 100000,
+    "inv_1": "2024-06-01",
+    "acc_1": "2024-06-01",
+    "days_1": 30,
+    "paid_1": "2025-08-01",
+    "ent": "firm",
+    "inc": 2000000
+   },
+   "expect": {
+    "n.dis": 0,
+    "n.claim": 0,
+    "n.carried": 0,
+    "n.pay": 0
+   }
+  },
+  {
+   "name": "A bill due exactly on 31 March 2027 and unpaid is not overdue on that day: not disallowed, counted as falling due on the last day",
+   "in": {
+    "typ_1": "micro",
+    "amt_1": 100000,
+    "inv_1": "2027-03-01",
+    "acc_1": "2027-03-01",
+    "days_1": 30,
+    "ent": "firm",
+    "inc": 2000000
+   },
+   "expect": {
+    "n.dis": 0,
+    "n.risk": 100000
+   }
   }
  ]
 }

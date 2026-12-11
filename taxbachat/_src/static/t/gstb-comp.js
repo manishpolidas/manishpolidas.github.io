@@ -14,18 +14,19 @@
       var cr = RATE[type], comp = G.r2(turn * cr / 100);
       var rr = +v.rate || 0, br = +v.brate || 0, buy = +v.buy || 0;
       var top = v.pass === "top";
-      var itc = G.r2(buy * br / 100);
+      var noItc = type === "rest" && rr === 5; // a restaurant at 5% under the regular scheme gets no input tax credit
+      var itc = noItc ? 0 : G.r2(buy * br / 100);
       var out = top ? G.r2(turn * rr / 100) : G.r2(turn - turn * 100 / (100 + rr));
       var net = Math.max(0, G.r2(out - itc)), carry = Math.max(0, G.r2(itc - out));
       var why = [];
-      if (prev > lim) why.push("Last year’s turnover of " + T.lakh(prev) + " is above the " + T.lakh(lim) + " limit.");
+      if (prev > lim) why.push("Last year’s turnover of " + (Math.abs(prev - lim) < 1e5 ? T.money(prev) : T.lakh(prev)) + " is above the " + T.lakh(lim) + " limit.");
       if (v.inter && type !== "svc") why.push("You sell goods to other states. Composition dealers cannot make inter-state supplies of goods.");
       if (v.ecom) why.push("You supply through an e-commerce operator. Composition dealers generally cannot.");
       if (v.ice) why.push("You make ice cream, pan masala or tobacco products, which are excluded.");
       var elig = !why.length;
       // With prices fixed, regular net payable (output less credit) is compared with the composition tax: the GST paid
       // on purchases is the same cash either way, recovered only under the regular scheme.
-      var regBear = top ? 0 : G.r2(out - itc);
+      var regBear = top ? 0 : net;
       var compBear = top ? G.r2(comp + itc) : comp;
       var diff = G.r2(regBear - compBear); // positive: composition cheaper
       var win = diff > 0 ? "comp" : diff < 0 ? "reg" : "tie";
@@ -54,8 +55,10 @@
         verdict: verdict, sub: sub, cmp: cmp, work: work,
         hint: elig ? "" : "<b>Not eligible:</b> " + why.join(" "),
         html: html,
-        notes: ["The comparison uses one rate for all your sales and one for all your purchases. If you sell at several rates, work out each and add them.",
-          "If most of your buyers are businesses that claim input credit, composition can cost you customers even where the tax is lower. The limit for some special-category states is lower; confirm yours on the GST portal."],
+        notes: [].concat(["The comparison uses one rate for all your sales and one for all your purchases. If you sell at several rates, work out each and add them.",
+          noItc ? "A restaurant charging 5% under the regular scheme gets no input tax credit, so none is counted for the regular scheme here. Check with a CA which rate applies to you." : "",
+          carry && !top ? "Your credit is more than your output tax by " + G.m2(carry) + ". The excess carries forward to later months; it is not a refund, so it is not counted as a saving." : "",
+          "If most of your buyers are businesses that claim input credit, composition can cost you customers even where the tax is lower. The limit for some special-category states is lower; confirm yours on the GST portal."]).filter(Boolean),
         n: { comp: comp, out: out, itc: itc, net: net, diff: diff, elig: elig ? 1 : 0, limit: lim, regBear: regBear, compBear: compBear },
         share: "GST composition check: " + (elig ? (win === "comp" ? "composition saves " + G.m2(diff) : "regular scheme is cheaper") : "not eligible") + "."
       };

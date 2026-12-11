@@ -3,8 +3,7 @@
 Freelancers and firms exporting services can bill foreign clients without paying IGST by filing a Letter of Undertaking (LUT) for each financial year before their first export invoice, instead of paying the tax and waiting for a refund.
 
 - Worth: Depends on your numbers.
-- Deadline: 31 March 2027, the last day of tax year 2026-27. What you pay or invest after it counts for next year.
-- Regime: Works in both regimes.
+- Deadline: 31 March 2027, the end of the financial year 2026-27, when turnover and eligibility are looked at. Check the exact test with your CA or the GST portal.
 - Kind: Timing. Done by: You.
 - For: The self-employed and business owners.
 - Law: IGST Act s.16, in the GST law rather than the Income-tax Act.

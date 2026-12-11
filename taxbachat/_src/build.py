@@ -327,9 +327,23 @@ def worth_math(b):
     return ""
 
 
+GST_KIND = {"Exemption": "Relief under GST", "Rebate": "Credit or relief under GST", "Lower rate": "Lower rate of GST"}
+
+
+def kind_tag(b):
+    """How the kind reads; GST pages are not about tax-free income."""
+    return GST_KIND.get(b["kind"], C.KIND_TAG[b["kind"]]) if b["gst"] else C.KIND_TAG[b["kind"]]
+
+
 def dl_answer(b):
     d = b["dl"]
     D = C.DEADLINES.get(d)
+    if b["gst"] and not d:
+        return "None of its own. It applies to each registration and return under GST: see the GST due dates tool for filing dates."
+    if b["gst"] and d == "mar31":
+        return f"{D['long']}, the end of the financial year 2026-27, when turnover and eligibility are looked at. Check the exact test with your CA or the GST portal."
+    if b["slug"] == "pay-msme-suppliers-within-45-days" and d == "mar31":
+        return f"{D['long']}, the last day of tax year 2026-27. A bill from a micro or small supplier still unpaid after its due time on that day loses its deduction for the year."
     if not d:
         return "None of its own. You claim it in your return for 2026-27, due 31 July 2027 for most salaried people."
     if d == "itr":
@@ -439,6 +453,8 @@ def aliases(b):
 
 
 def regime_tag(b):
+    if b["gst"]:
+        return ""
     return f'<span class="rg {b["regime"]}">{C.REGIMES[b["regime"]][0]}</span>'
 
 
@@ -454,7 +470,7 @@ def row(b):
         attrs += ' data-s="ended"'
     gauge = (f'<span class="g"><i style="--p:{pos(b["upto"]) * 100:.1f}%"></i></span>' if b["upto"]
              else '<span class="g d"></span>')
-    tags = [f"<span>{C.KIND_TAG[b['kind']]}</span>", f"<span>{C.BY[b['by']][1]}</span>", regime_tag(b)]
+    tags = [f"<span>{kind_tag(b)}</span>", f"<span>{C.BY[b['by']][1]}</span>", regime_tag(b)]
     if b["dl"] and not b["ended"]:
         tags.append(f'<span class="dl">{E(dl_short(b))}</span>')
     if b["newflag"]:
@@ -722,7 +738,7 @@ def md_line(b):
     dl = (" Timing: at a sale, a job change or retirement." if b["dl"] == "event"
           else f" Deadline: {C.DEADLINES[b['dl']]['label']}." if b["dl"] else "")
     ended = " (Ended.)" if b["ended"] else ""
-    return (f"- **{b['name']}** ({law_tag(b) or 'no section of its own'}; {C.REGIMES[b['regime']][0]}): {b['line']}{worth}{dl}{ended} "
+    return (f"- **{b['name']}** ({law_tag(b) or 'no section of its own'}{'' if b['gst'] else '; ' + C.REGIMES[b['regime']][0]}): {b['line']}{worth}{dl}{ended} "
             f"{b['mdurl']}")
 
 
@@ -730,8 +746,9 @@ def break_md(b):
     L = [f"# {b['name']}", "", b["lede"], ""]
     L.append(f"- Worth: {(worth_line(b) + (' ' + worth_math(b) if worth_math(b) else '')) or ('Depends on your numbers' + (', ' + b['basis'] if b['basis'] else '') + '.')}")
     L.append(f"- Deadline: {dl_answer(b)}")
-    L.append(f"- Regime: {C.REGIMES[b['regime']][1]}.")
-    L.append(f"- Kind: {C.KIND_TAG[b['kind']]}. Done by: {C.BY[b['by']][0]}.")
+    if not b["gst"]:
+        L.append(f"- Regime: {C.REGIMES[b['regime']][1]}.")
+    L.append(f"- Kind: {kind_tag(b)}. Done by: {C.BY[b['by']][0]}.")
     L.append(f"- For: {who_sentence(b)}")
     L.append(f"- Law: {law_sentence(b)}")
     name, url = C.SOURCES[b["src"]]
@@ -939,9 +956,11 @@ def dial(b):
 
 def facts(b):
     src_name, src_url = C.SOURCES[b["src"]]
-    f = [("Kind", E(C.KIND_TAG[b["kind"]])), ("Done by", E(C.BY[b["by"]][0])),
-         ("Deadline", E(dl_short(b) if b["dl"] else "None of its own")), ("Regime", E(C.REGIMES[b["regime"]][1])),
-         ("For", E(", ".join(C.WHO[w][0] for w in b["who"])))]
+    f = [("Kind", E(kind_tag(b))), ("Done by", E(C.BY[b["by"]][0])),
+         ("Deadline", E(dl_short(b) if b["dl"] else "None of its own"))]
+    if not b["gst"]:
+        f.append(("Regime", E(C.REGIMES[b["regime"]][1])))
+    f.append(("For", E(", ".join(C.WHO[w][0] for w in b["who"]))))
     k = law_kind(b)
     if k == "gst":
         f.append(("The law", E(b["old"])))
@@ -1460,7 +1479,7 @@ def build_files():
         D = C.DEADLINES.get(b["dl"])
         return {
             "slug": b["slug"], "name": b["name"], "summary": b["line"], "intro": b["lede"],
-            "topic": C.TOPICS[b["topic"]][0], "kind": C.KIND_TAG[b["kind"]], "done_by": C.BY[b["by"]][0],
+            "topic": C.TOPICS[b["topic"]][0], "kind": kind_tag(b), "done_by": C.BY[b["by"]][0],
             "regime": b["regime"], "up_to_inr": b["upto"] or None, "worked_on": b["basis"] or None,
             "rate": b["rate"], "deadline": ({"label": D["long"] if D["iso"] else D["label"], "date": D["iso"] or None}
                                             if D else None),

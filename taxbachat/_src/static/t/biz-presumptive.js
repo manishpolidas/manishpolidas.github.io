@@ -42,7 +42,8 @@
         table = { head: ["Vehicle", "Weight", "Months", "Profit taken"], rows: vl.list.map(function (x) {
           return ["Vehicle " + x.n + (x.heavy ? ", heavy" : ""), x.heavy ? x.wt + " tonnes" : "Up to 12 tonnes", String(x.mo), x.amt];
         }), foot: ["Presumptive profit", "", "", deemed] };
-        if (vl.list.length > 10) hints.push("<b>More than 10 vehicles?</b> The scheme is only for those who own 10 or fewer at every point in the year. If you had more than 10 at once, keep books instead.");
+        if (vl.list.length > 10) { ok = false; why = "veh"; }
+        else if (vl.list.length > 5) hints.push("<b>Up to 10 vehicles at any time.</b> The scheme is only for those who own 10 or fewer at every point in the year. These " + vl.list.length + " vehicles are fine if you never had more than 10 together.");
         if (vl.list.some(function (x) { return x.picked && !x.heavy; })) hints.push("<b>Not a heavy vehicle.</b> A vehicle of 12 tonnes or less gross weight is taken at ₹7,500 a month, so that is what is used.");
         if (vl.list.some(function (x) { return x.cut; })) hints.push("A year has 12 months, so months above 12 are left out.");
       } else {
@@ -75,10 +76,10 @@
 
       if (!ok) {
         r.verdict = "Presumptive tax isn’t open to you";
-        r.sub = why === "nr" ? "The schemes for a business or profession are for residents only; non-residents pay tax on actual profit from books." :
-          (K === "biz" ? "Your turnover of " + T.lakh(tot) + " is over the " + T.lakh(limit) + " limit" : "Your receipts of " + T.lakh(tot) + " are over the " + T.lakh(limit) + " limit") +
+        r.sub = why === "veh" ? "You listed " + vl.list.length + " goods vehicles. The scheme is only for those who own 10 or fewer at any time in the year, so it isn’t open if you had more than 10 together." : why === "nr" ? "The schemes for a business or profession are for residents only; non-residents pay tax on actual profit from books." :
+          (K === "biz" ? "Your turnover of " + B.near(tot, limit) + " is over the " + T.lakh(limit) + " limit" : "Your receipts of " + B.near(tot, limit) + " are over the " + T.lakh(limit) + " limit") +
           (share > 0.05 && tot <= (K === "biz" ? 3e7 : 75e5) ? ", which applies because more than 5% came in cash." : ".");
-        hints.push(K === "biz" ? "<b>Keep books instead.</b> Your profit is what your accounts show. A tax audit is needed if your turnover is over ₹1 crore, or ₹10 crore when cash receipts and payments are each 5% or less: check with the tax audit checker." :
+        hints.push(K === "veh" ? "<b>Keep books instead.</b> Your profit is what your accounts show. Check with a CA whether you also need a tax audit." : K === "biz" ? "<b>Keep books instead.</b> Your profit is what your accounts show. A tax audit is needed if your turnover is over ₹1 crore, or ₹10 crore when cash receipts and payments are each 5% or less: check with the tax audit checker." :
           "<b>Keep books instead.</b> Your profit is what your accounts show, and with receipts over ₹50 lakh you need a tax audit.");
         if (!hasAct) {
           r.hint = hints.join(" ");
@@ -136,7 +137,10 @@
       if (best === "old") hints.push("<b>The old regime costs less.</b> With business income you are in the new regime unless you choose the old regime in a return filed by its due date (Form 10-IEA under the old rules; the choice is now made in the return itself), and you can come back to the new regime only once.");
       r.hint = hints.join(" ");
 
-      if (plan.length) r.table = r.table || { head: ["Advance tax", "Share", "Paid by then"], rows: plan, foot: null };
+      if (plan.length) {
+        if (r.table) r.html = "<h3 class=\"biz-h\">Advance tax</h3><ul class=\"biz-adv\">" + plan.map(function (x) { return "<li>" + x[0] + ": " + x[1] + ", " + T.money(x[2]) + "</li>"; }).join("") + "</ul>";
+        else r.table = { head: ["Advance tax", "Share", "Paid by then"], rows: plan, foot: null };
+      }
       if (ok) r.notes.push((K === "veh" ? "No books or audit needed. " : "No books or audit needed, as long as you declare at least " + T.money(deemed) + ". ") +
         "File ITR-4 (Sugam) if your total income is up to ₹50 lakh, otherwise ITR-3, by 31 August 2027.");
       if (K !== "veh" && tot > 2e6) r.notes.push("Turnover over ₹20 lakh: check whether you need GST registration with the <a href=\"" + TB.base + "gst-registration-checker/\">GST registration checker</a>.");

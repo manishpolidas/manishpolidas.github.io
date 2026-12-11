@@ -193,15 +193,20 @@
   function parse(v, opt) {
     opt = opt || {};
     if (v == null) return 0;
-    var s = String(v).toLowerCase().replace(/[₹,\s]/g, ""), sign = 1;
-    if (opt.neg && /^[-−(]/.test(s)) { sign = -1; s = s.replace(/^[-−(]|\)$/g, ""); }
-    var m = /^([\d.]+)(cr|crore|crores|l|lakh|lakhs|lac|lacs|k|%)?$/.exec(s);
-    if (!m) return 0;
-    var n = parseFloat(m[1]) || 0, u = m[2] || "";
+    var s = String(v).toLowerCase().replace(/[₹,\s]/g, ""), sign = 1, bad = function () { if (opt.info) opt.info.bad = true; return 0; };
+    if (s === "") return 0;
+    if (/^[-−(]/.test(s)) {
+      if (!opt.neg) return bad();
+      sign = -1; s = s.replace(/^[-−(]|\)$/g, "");
+    }
+    var m = /^(\d*\.?\d+(?:e[+-]?\d+)?|\d+\.)(cr|crore|crores|l|lakh|lakhs|lac|lacs|k|%)?$/.exec(s);
+    if (!m) return bad();
+    var n = parseFloat(m[1]), u = m[2] || "";
+    if (!isFinite(n)) return bad();
     if (u[0] === "c") n *= 1e7;
     else if (u[0] === "l") n *= 1e5;
     else if (u === "k") n *= 1e3;
-    if (n > 1e10) n = 1e10; // a cap: bigger inputs only break loops and print ₹∞
+    if (n > 1e10) { n = 1e10; if (opt.info) opt.info.capped = true; } // a cap: bigger inputs only break loops and print ₹∞
     return sign * (opt.dec ? n : Math.round(n));
   }
   function num(v) { return parse(v); }

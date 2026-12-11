@@ -651,3 +651,22 @@ label:has(>input[type=checkbox]){min-height:44px;display:inline-flex;align-items
   .lnk,.tacts .lnk,.faq summary,.myths summary{min-height:32px}
   .lnk{display:inline-flex;align-items:center}
 }
+
+/* G7: narrow screens, hints, print */
+.fhint{grid-column:1/-1;color:var(--accText);font-size:13px;line-height:1.35;text-align:right}
+h1{overflow-wrap:anywhere;hyphens:auto}
+.tscroll table{max-width:none}
+@media(max-width:400px){
+  .seg button{white-space:normal;height:auto;min-height:38px;padding:5px 4px;line-height:1.2;font-size:13px}
+  .seg{flex-wrap:wrap}
+}
+@media(max-width:380px){
+  .links>a.m3{display:none}
+  .logo{font-size:17px;gap:8px}
+  h1{font-size:clamp(30px,10vw,44px)}
+  .bp h1{font-size:clamp(28px,9vw,38px)}
+}
+@media print{
+  .bar,.crumb,.tacts,.acts2,.tfoot,button,.seg button:not([aria-pressed=true]){display:none!important}
+  .fld select{-webkit-appearance:none;appearance:none;background-image:none;border:0}
+}

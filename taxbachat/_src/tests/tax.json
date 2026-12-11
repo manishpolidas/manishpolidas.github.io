@@ -36,6 +36,10 @@
     {"name": "₹3.0125 crore of equity gains: surcharge capped at 15%, 12.5% on 2.96 crore",
      "in": {"regime": "new", "ltcg112a": 30125000}, "expect": {"total": 4425200, "surcharge": 555000}},
     {"name": "compute() with salary only matches total() everywhere from 0 to ₹6 crore, both regimes, three ages",
-     "eval": "(function(){for(var s=0;s<=6e7;s+=s<5e6?7300:91000){for(var a of [30,65,85]){for(var g of ['new','old']){var x=TB.tax.compute({regime:g,age:a,other:s,std:0}).total,y=TB.tax.total(s,g,a);if(Math.abs(x-y)>1)return g+' '+a+' at '+s+': '+x+' vs '+y;}}}return true;})()"}
+     "eval": "(function(){for(var s=0;s<=6e7;s+=s<5e6?7300:91000){for(var a of [30,65,85]){for(var g of ['new','old']){var x=TB.tax.compute({regime:g,age:a,other:s,std:0}).total,y=TB.tax.total(s,g,a);if(Math.abs(x-y)>1)return g+' '+a+' at '+s+': '+x+' vs '+y;}}}return true;})()"},
+    {"name": "parse accepts 1e7 (one crore)", "eval": "TB.tax.parse('1e7')===1e7 || 'got '+TB.tax.parse('1e7')"},
+    {"name": "parse flags abc and a negative in a non-negative field as not understood; 1e12 as capped", "eval": "(function(){var a={},b={},c={};TB.tax.parse('abc',{info:a});TB.tax.parse('-5',{info:b});TB.tax.parse('1e12',{info:c});return (a.bad&&b.bad&&c.capped&&!c.bad)||'flags '+JSON.stringify([a,b,c]);})()"},
+    {"name": "parse still takes 12 lakh, and a negative where allowed", "eval": "(TB.tax.parse('12 lakh')===1200000&&TB.tax.parse('-5',{neg:true})===-5)||'bad'"},
+    {"name": "T.lakh groups digits and never prints an exponent", "eval": "(function(){var s=TB.T&&TB.T.lakh(1.8e22),t=TB.T&&TB.T.lakh(1.8e17);return (!s||!/e\\+/.test(s))&&(!t||/,/.test(t))||s+' '+t;})()"}
   ]
 }

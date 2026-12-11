@@ -5,6 +5,7 @@
   var G = (TB.gstb = TB.gstb || {});
   // Round to paise.
   G.r2 = function (n) { return Math.round(n * 100 + (n < 0 ? -1e-7 : 1e-7)) / 100; };
+  G.near = function (n, lim) { return Math.abs(n - lim) < 1e5 ? TB.T.money(n) : TB.T.lakh(n); };
   // Rupees with paise only when there are some: ₹1,180 or ₹1,180.50
   G.m2 = function (n) {
     n = G.r2(n);

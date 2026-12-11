@@ -295,6 +295,37 @@
     "empty": true,
     "emptySub": "~weight"
    }
+  },
+  {
+   "name": "11 goods vehicles: 44AE is for 10 or fewer, so not eligible (no deemed tax, books needed)",
+   "in": {
+    "kind": "veh",
+    "vt_1": "other",
+    "mo_1": 12,
+    "vt_2": "other",
+    "mo_2": 12,
+    "vt_3": "other",
+    "mo_3": 12,
+    "vt_4": "other",
+    "mo_4": 12,
+    "vt_5": "other",
+    "mo_5": 12,
+    "vt_6": "other",
+    "mo_6": 12,
+    "vt_7": "other",
+    "mo_7": 12,
+    "vt_8": "other",
+    "mo_8": 12,
+    "vt_9": "other",
+    "mo_9": 12,
+    "vt_10": "other",
+    "mo_10": 12,
+    "vt_11": "other",
+    "mo_11": 12
+   },
+   "expect": {
+    "n.eligible": 0
+   }
   }
  ]
 }

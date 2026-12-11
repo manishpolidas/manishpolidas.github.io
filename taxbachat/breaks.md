@@ -157,10 +157,10 @@ From https://manishpolidas.github.io/taxbachat/. Every break with its section in
 
 ## GST
 
-- **No GST below the registration threshold** (CGST Act s.22; Both regimes): A business supplying within its own state needs no GST registration until turnover crosses ₹20 lakh for services or, in most states, ₹40 lakh for goods; a few states, mostly in the north-east, have lower limits. https://manishpolidas.github.io/taxbachat/gst-registration-threshold.md
-- **GST composition scheme** (CGST Act s.10; Both regimes): Small traders and manufacturers with turnover up to ₹1.5 crore can pay GST at 1% of turnover, and service providers up to ₹50 lakh at 6%, with quarterly payments and one yearly return. Deadline: 31 Mar. https://manishpolidas.github.io/taxbachat/gst-composition-scheme.md
-- **Export services without paying GST, under a LUT** (IGST Act s.16; Both regimes): Freelancers and firms exporting services can bill foreign clients without paying IGST by filing a Letter of Undertaking (LUT) for each financial year before their first export invoice, instead of paying the tax and waiting for a refund. Deadline: 31 Mar. https://manishpolidas.github.io/taxbachat/export-services-under-lut.md
-- **Input tax credit on business purchases** (CGST Act s.16; Both regimes): A GST-registered business gets back the GST it paid on laptops, software, office rent and other business purchases by setting it off against the GST it collects. https://manishpolidas.github.io/taxbachat/gst-input-tax-credit.md
+- **No GST below the registration threshold** (CGST Act s.22): A business supplying within its own state needs no GST registration until turnover crosses ₹20 lakh for services or, in most states, ₹40 lakh for goods; a few states, mostly in the north-east, have lower limits. https://manishpolidas.github.io/taxbachat/gst-registration-threshold.md
+- **GST composition scheme** (CGST Act s.10): Small traders and manufacturers with turnover up to ₹1.5 crore can pay GST at 1% of turnover, and service providers up to ₹50 lakh at 6%, with quarterly payments and one yearly return. Deadline: 31 Mar. https://manishpolidas.github.io/taxbachat/gst-composition-scheme.md
+- **Export services without paying GST, under a LUT** (IGST Act s.16): Freelancers and firms exporting services can bill foreign clients without paying IGST by filing a Letter of Undertaking (LUT) for each financial year before their first export invoice, instead of paying the tax and waiting for a refund. Deadline: 31 Mar. https://manishpolidas.github.io/taxbachat/export-services-under-lut.md
+- **Input tax credit on business purchases** (CGST Act s.16): A GST-registered business gets back the GST it paid on laptops, software, office rent and other business purchases by setting it off against the GST it collects. https://manishpolidas.github.io/taxbachat/gst-input-tax-credit.md
 
 ## Startups and ESOPs
 

@@ -23,11 +23,12 @@
       if (v.nonres) must.push("You are a non-resident taxable person: registration is compulsory with no turnover limit (section 24).");
       if (v.oth && OTH[v.oth]) must.push(OTH[v.oth] + ": this is a compulsory case with no turnover limit (section 24).");
       if (v.inter && biz !== "services") must.push("You sell goods to other states. Sending goods between states needs registration from the first rupee, whatever your turnover (section 24). Narrow exemptions exist, for example for handicraft goods and job work: ask a CA if one fits.");
-      if (turn > limit) must.push("Your turnover of " + T.lakh(turn) + " is above the " + T.lakh(limit) + " limit for " + (biz === "goods" ? "goods" : biz === "services" ? "services" : "a business that supplies services, or goods and services") + (grp === "normal" ? "" : " in your state") + " (section 22).");
+      if (turn > limit) must.push("Your turnover of " + G.near(turn, limit) + " is above the " + T.lakh(limit) + " limit for " + (biz === "goods" ? "goods" : biz === "services" ? "services" : "a business that supplies services, or goods and services") + (grp === "normal" ? "" : " in your state") + " (section 22).");
       if (v.ecom && !must.length) check.push("You sell through an e-commerce operator. The Act makes registration compulsory for such sellers, with a relaxation for small sellers of goods within one state, and many marketplaces ask for a GSTIN anyway. Confirm with the marketplace and a CA.");
       if (v.ecom && must.length) must.push("You also sell through an e-commerce operator, which is itself a compulsory case.");
       if (v.rcm && !must.length) check.push("You pay GST under reverse charge (you buy something on which you, not the seller, owe the tax). That can force registration, but small businesses are exempt from registering for some of these purchases. Confirm for the supply you buy.");
       if (!turn && !must.length && !check.length) return { empty: true, emptySub: "Enter your turnover for the year, or tick a case that applies to you." };
+      if (!v.state && !must.length) return { empty: true, emptySub: "Choose your state: the turnover limit is lower in some states, so the answer depends on it." };
       var state = (TB.T.data() || {}).states || {};
       var sname = state[v.state] || "your state";
       var headroom = limit - turn, ok = !must.length && !check.length;
@@ -41,7 +42,7 @@
       }
       var reasons = must.concat(check);
       var rowsOut = [["Your turnover for the year", turn], ["Limit that applies" + (grp === "normal" ? "" : " in " + sname), limit]];
-      if (turn) rowsOut.push([headroom >= 0 ? "Room left under the limit" : "Over the limit by", Math.abs(headroom)]);
+      if (turn) rowsOut.push([headroom >= 0 ? (must.length ? "Turnover is under the limit by (another rule applies to you)" : "Room left under the limit") : "Over the limit by", Math.abs(headroom)]);
       var html = "";
       if (reasons.length) html += "<h4>Why</h4>" + G.ul(reasons);
       if (must.length) {

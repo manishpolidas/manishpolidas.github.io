@@ -3,7 +3,7 @@
 Pay registered micro and small suppliers within the agreed time, at most 45 days (15 with no written agreement); a bill unpaid and overdue at 31 March isn’t deductible until the year you pay it.
 
 - Worth: Depends on your numbers.
-- Deadline: 31 March 2027, the last day of tax year 2026-27. What you pay or invest after it counts for next year.
+- Deadline: 31 March 2027, the last day of tax year 2026-27. A bill from a micro or small supplier still unpaid after its due time on that day loses its deduction for the year.
 - Regime: Works in both regimes.
 - Kind: Timing. Done by: You.
 - For: The self-employed and business owners.

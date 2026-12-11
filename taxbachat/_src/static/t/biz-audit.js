@@ -40,7 +40,7 @@
 
       var what = prof ? "gross receipts" : "turnover", hints = [], notes = [];
       var reason = "";
-      if (turnLevel) reason = "Your " + what + " of " + T.lakh(turn) + " is over the " + T.lakh(lim) + " limit" +
+      if (turnLevel) reason = "Your " + what + " of " + B.near(turn, lim) + " is over the " + T.lakh(lim) + " limit" +
         (!prof && !(lowR && lowP) ? ", which applies because more than 5% of your " + (lowR ? "payments" : "receipts") + " are in cash." : ".");
       else if (lowLevel === 2) reason = "You declare less than the presumptive " + T.money(deemed) + " and your total income of " + T.money(ti) +
         " is above the " + T.money(ex) + " basic exemption" + (v.used && biz ? ", after using the scheme in the last five years." : ".");

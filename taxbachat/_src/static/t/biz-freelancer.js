@@ -62,13 +62,13 @@
       }
 
       if (!listed) hints.push("<b>Not a listed profession.</b> The 50% scheme is for listed professions, so your actual profit is taxed and you need books. Ask a CA whether the 6% or 8% business scheme fits your work.");
-      else if (!ok) hints.push("<b>Over the 50% scheme’s limit.</b> Your fees of " + T.lakh(fees) + " are over " + T.lakh(plim) + (share > 0.05 ? ", the limit when more than 5% comes in cash" : "") + ", so your actual profit is taxed.");
+      else if (!ok) hints.push("<b>Over the 50% scheme’s limit.</b> Your fees of " + B.near(fees, plim) + " are over " + T.lakh(plim) + (share > 0.05 ? ", the limit when more than 5% comes in cash" : "") + ", so your actual profit is taxed.");
       if (fees > 5e6) hints.push("<b>Tax audit.</b> Fees over ₹50 lakh need a tax audit unless you declare at least 50% under the scheme with cash at 5% or less; check with the <a href=\"" + TB.base + "tax-audit-checker/\">tax audit checker</a>.");
       if (ok && taxA < taxP) hints.push("<b>Your costs are high.</b> Declaring your actual profit of " + T.money(actual) + " would save " + T.money(taxP - taxA) + " of tax, but " +
         (tiA > exA ? "needs books and a tax audit, since your income is above the basic exemption; weigh the saving against a CA’s fee." : "needs books."));
       else if (ok && taxA > taxP) hints.push("<b>The 50% scheme suits you.</b> Your costs are " + T.pct(exp / fees, 0) + " of your fees, so taxing half of them costs " + T.money(taxA - taxP) + " less than your actual profit, with no books.");
-      if (rb === "old") hints.push("<b>The old regime costs less.</b> With freelance income you are in the new regime unless you file the form to leave it by the return’s due date, and you can come back only once.");
-      if (gst) hints.push("<b>GST registration needed.</b> Your fees of " + T.lakh(fees) + " are over the " + T.lakh(thr) + " limit" + (abr ? "; foreign fees count too. Exports can be billed without GST under a Letter of Undertaking: see the <a href=\"" + TB.base + "gst-export-checker/\">GST export checker</a>." : ". Indian clients then pay 18% GST on top of your fee."));
+      if (rb === "old") hints.push("<b>The old regime costs less.</b> With freelance income you are in the new regime unless you choose the old regime in a return filed by its due date (Form 10-IEA under the old rules; the choice is now made in the return itself), and you can come back to the new regime only once.");
+      if (gst) hints.push("<b>GST registration needed.</b> Your fees of " + B.near(fees, thr) + " are over the " + T.lakh(thr) + " limit" + (abr ? "; foreign fees count too. Exports can be billed without GST under a Letter of Undertaking: see the <a href=\"" + TB.base + "gst-export-checker/\">GST export checker</a>." : ". Indian clients then pay 18% GST on top of your fee."));
       if (sh && n0(v.rent) && sal) notes.push("If your employer gives you HRA for the same rent, claim it only once.");
       if (n0(v.lap)) notes.push("Laptop and equipment: 40% a year on the written-down value, 20% in the first year if first used after 3 October 2026. On the 50% scheme there is no separate claim.");
       notes.push("Clients who pay you ₹50,000 or less in a year, and people paying for personal work, don’t cut TDS. Use the TDS in your AIS if it differs.");

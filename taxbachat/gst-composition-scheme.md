@@ -3,9 +3,8 @@
 Small traders and manufacturers with turnover up to ₹1.5 crore can pay GST at 1% of turnover, and service providers up to ₹50 lakh at 6%, with quarterly payments and one yearly return.
 
 - Worth: Depends on your numbers.
-- Deadline: 31 March 2027, the last day of tax year 2026-27. What you pay or invest after it counts for next year.
-- Regime: Works in both regimes.
-- Kind: Lower rate. Done by: You.
+- Deadline: 31 March 2027, the end of the financial year 2026-27, when turnover and eligibility are looked at. Check the exact test with your CA or the GST portal.
+- Kind: Lower rate of GST. Done by: You.
 - For: The self-employed and business owners.
 - Law: CGST Act s.10, in the GST law rather than the Income-tax Act.
 - Check it at: GST portal, https://www.gst.gov.in/

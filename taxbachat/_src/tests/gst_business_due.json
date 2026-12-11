@@ -138,6 +138,18 @@
    "expect": {
     "n.left": -1
    }
+  },
+  {
+   "name": "Quarterly filer: the January to March quarter reads 'January to March 2027', not 'undefined'",
+   "in": {
+    "kind": "qrmp",
+    "state": "MH",
+    "size": "small",
+    "asof": "2026-12-10"
+   },
+   "expect": {
+    "csv": "~January to March 2027"
+   }
   }
  ]
 }

@@ -3,9 +3,8 @@
 A business supplying within its own state needs no GST registration until turnover crosses ₹20 lakh for services or, in most states, ₹40 lakh for goods; a few states, mostly in the north-east, have lower limits.
 
 - Worth: Depends on your numbers.
-- Deadline: None of its own. You claim it in your return for 2026-27, due 31 July 2027 for most salaried people.
-- Regime: Works in both regimes.
-- Kind: Tax-free income. Done by: You.
+- Deadline: None of its own. It applies to each registration and return under GST: see the GST due dates tool for filing dates.
+- Kind: Relief under GST. Done by: You.
 - For: The self-employed and business owners.
 - Law: CGST Act s.22, in the GST law rather than the Income-tax Act.
 - Check it at: GST portal, https://www.gst.gov.in/

@@ -41,15 +41,15 @@
       else work.push(["Within a state: half CGST, half SGST", "CGST " + G.m2(cgst) + " to the Centre, SGST " + G.m2(sgst) + " to the state", tax]);
       work.push(["Price with GST", "Before GST " + G.m2(base) + " + GST " + G.m2(tax), total]);
       var byRate = {};
-      L.forEach(function (x) { var b = byRate[x.rate] = byRate[x.rate] || { base: 0, tax: 0 }; b.base += x.base; b.tax += x.tax; });
+      L.forEach(function (x) { var b = byRate[x.rate] = byRate[x.rate] || { base: 0, tax: 0, cgst: 0, sgst: 0 }; b.base += x.base; b.tax += x.tax; b.cgst += x.cgst; b.sgst += x.sgst; });
       var rates = Object.keys(byRate).map(Number).sort(function (a, b) { return a - b; });
       var html = "";
       if (rates.length > 1) {
         html = "<h4>By rate, the way GST returns ask for it</h4>" + T.table({
           head: inter ? ["Rate", "Taxable value", "IGST"] : ["Rate", "Taxable value", "CGST", "SGST"],
           rows: rates.map(function (r) {
-            var b = byRate[r], h = G.r2(b.tax / 2);
-            return inter ? [G.pc(r), G.m2(b.base), G.m2(b.tax)] : [G.pc(r), G.m2(b.base), G.m2(h), G.m2(b.tax - h)];
+            var b = byRate[r];
+            return inter ? [G.pc(r), G.m2(G.r2(b.base)), G.m2(G.r2(b.tax))] : [G.pc(r), G.m2(G.r2(b.base)), G.m2(G.r2(b.cgst)), G.m2(G.r2(b.sgst))];
           })
         });
       }

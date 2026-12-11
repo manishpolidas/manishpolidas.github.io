@@ -191,8 +191,11 @@ def _rnor(ui):
         related=["rnor-status-on-return", "nre-and-fcnr-interest", "dtaa-relief-and-foreign-tax-credit"],
         sections=[
             ("How the years work out", "<p>A resident is RNOR if they were a non-resident in 9 of the 10 years before, or spent 729 days or fewer in "
-             "India in the 7 years before. Come back after ten years abroad and you are resident in the first year, RNOR for that year and the "
-             "next, and ordinarily resident from the third, once you have 730 days in seven years.</p><p>Arrive late in the tax year with few days "
+             "India in the 7 years before. Ordinarily resident means neither of those applies, so it starts once you have been in India "
+             "730 days or more across the 7 years before, and that count includes the days from the years you were abroad. Someone who spends "
+             "a full year here after ten years abroad is usually RNOR for two years, but it can be three or more if you arrive part-way "
+             "through a tax year or spend fewer than 365 days a year here, because the 730 days take longer to build up. This calculator "
+             "shows the year-by-year result for your dates.</p><p>Arrive late in the tax year with few days "
              "and you may be a non-resident that year, which pushes everything later.</p>"),
             ("What stays untaxed while you are RNOR", ui.bullets([
                 "Foreign interest, dividends, rent and capital gains on foreign assets, and salary for work abroad.",

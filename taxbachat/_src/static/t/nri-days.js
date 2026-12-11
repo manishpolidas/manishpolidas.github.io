@@ -15,6 +15,7 @@
         if (asof == null) return { empty: true, emptySub: k + " has no departure date. If you are still in India, enter today’s date in “Count up to” above." };
         d = asof;
       }
+      if (d < a && !N.dn(r.dep)) return { empty: true, emptySub: k + " has no departure date, so it is counted up to the “Count up to” date (" + N.words(d) + "), which is before the arrival date (" + N.words(a) + "). Move the “Count up to” date later, or enter the departure date." };
       if (d < a) return { empty: true, emptySub: k + ": the departure date (" + N.words(d) + ") is before the arrival date (" + N.words(a) + ")." };
       trips.push({ n: i + 1, a: a, d: d, open: !N.dn(r.dep) });
     }

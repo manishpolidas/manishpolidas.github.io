@@ -189,6 +189,17 @@
    "expect": {
     "empty": true
    }
+  },
+  {
+   "name": "Dividends with no exchange rate: asks for the rate instead of showing 0 tax",
+   "in": {
+    "salary": 2000000,
+    "dv": 100,
+    "dt": 25
+   },
+   "expect": {
+    "empty": true
+   }
   }
  ]
 }

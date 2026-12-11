@@ -84,6 +84,7 @@
         "The sale year is taken to have the same other income as you entered. A gain and a perquisite in the same year would be taxed together, which can cost more.",
         "Exercise price and fees you paid are not extra deductions: the perquisite is already the value less what you paid."];
       if (dueTxt) notes.unshift(dueTxt);
+      if (!/^(2023-24|2024-25|2025-26|2026-27)$/.test(fyEx)) notes.push("Tax years other than 2023-24 to 2026-27 are worked at 2026-27 rates. Check the rates for " + fyEx + ", and your other income is taken to be the same every year.");
       if (defer) notes.push("Deferral applies only if your employer is an eligible startup holding the Inter-Ministerial Board certificate. The period is 60 months from the end of the tax year of exercise (section 289(3) of the 2025 Act); ask payroll for your exact date.");
       if (dm) notes.push("Shares " + kindName + " become long-term after " + months + " months: a sale on or after " + dm + " is taxed at the lower long-term rate.");
       return {

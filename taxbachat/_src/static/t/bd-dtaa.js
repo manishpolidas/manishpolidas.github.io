@@ -73,6 +73,12 @@
         var html = "<h3>How the credit works</h3><ul class=\"bd-need\"><li>India taxes this income if you are resident and ordinarily resident. " + TB.esc(c.name) + " may tax it too, up to the treaty rate.</li>" +
           "<li>You get credit for the foreign tax, up to the Indian tax on the same income, by filing Form 44 (sections 159 and 160). Use the <a href=\"/taxbachat/foreign-tax-credit-calculator/\">foreign tax credit calculator</a>.</li></ul>";
         out.html = html;
+        // A resident is taxed under India's own law: the treaty only caps the foreign tax India will credit.
+        out.verdict = cap === null ? "As a resident you pay India’s tax; check the <em>" + TB.esc(c.name) + "</em> treaty for the credit limit" :
+          "As a resident, India taxes this income and credits foreign tax up to <em>" + pc(cap) + "</em>";
+        out.sub = "The treaty doesn’t lower India’s rate for a resident. It limits how much tax " + TB.esc(c.name) + " may take, and you claim credit in India for that tax, up to the Indian tax on the same income.";
+        out.rows = [["India’s own rate", pc(dom)], ["Treaty cap on foreign tax", cap === null ? "check the treaty" : (cell.up ? "up to " : "") + pc(cap)], ["Tax at India’s rate", taxDom]];
+        out.n.saving = 0;
         if (v.wh && cap !== null) {
           var allowedForeign = r0(amt * cap / 100), usable = Math.min(v.wh, allowedForeign), excess = Math.max(0, v.wh - allowedForeign);
           var ind = v.irate ? r0(amt * v.irate / 100) : null;

@@ -108,7 +108,7 @@ B = [
         watch=[
             "Certificates can take weeks, so apply as soon as the sale is agreed.",
             "Without one, the buyer deducts on the full price and you wait for a refund until your return is processed.",
-            "Sending the money abroad needs a CA's certificate and is capped at 1 million US dollars a year from an NRO account.",
+            "Sending the money abroad usually needs a CA’s certificate (Form 146), but not for small amounts (Part A, ₹5 lakh or less in the year) or where the Assessing Officer has given a certificate or order (Part D). It is capped at 1 million US dollars a year from an NRO account.",
         ],
         refs=[
             ("Income-tax Act, 2025: sections 393 and 395", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),

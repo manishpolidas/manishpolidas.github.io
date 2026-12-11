@@ -122,7 +122,9 @@
       });
     });
 
-    var hint = under ?
+    var hint = under && !value && prop ?
+      "<b>Nothing here counts towards the ₹20 lakh line</b>, because property is left out of it. The Black Money Act’s ₹10 lakh penalty has no such relief for property, so report it and every other foreign asset." :
+      under ?
       "<b>Total value " + T.money(value) + ", within ₹20 lakh.</b> The Black Money Act’s ₹10 lakh penalty for leaving foreign " +
       "assets out wouldn’t apply" + (prop ? ", except to the property, which has no such relief" : "") + ", but you must still report every one." :
       "<b>Total value " + T.money(value) + ", above ₹20 lakh.</b> Leaving any of these out of your return can bring a ₹10 lakh " +

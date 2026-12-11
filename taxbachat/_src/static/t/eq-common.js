@@ -22,7 +22,7 @@
   Q.day = function (s) { var a = ymd(s); return a ? Date.UTC(a[0], a[1] - 1, a[2]) / DAY : NaN; };
   Q.iso = function (n) { return new Date(n * DAY).toISOString().slice(0, 10); };
   Q.before = function (a, b) { return Q.day(a) < Q.day(b); };
-  Q.today = function () { var d = new Date(); return Q.iso(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / DAY); };
+  Q.today = function () { return TB.todayIST(); };
   Q.words = function (s) { var a = ymd(s); return a ? a[2] + " " + MON[a[1] - 1] + " " + a[0] : ""; };
   // The same day n months later; when the month is shorter the last day of it.
   Q.addMonths = function (s, n) {

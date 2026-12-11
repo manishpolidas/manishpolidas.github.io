@@ -393,7 +393,7 @@
   my.yearWords = function (year) { return "31 March " + (parseInt(year, 10) + 1); };
   // Days left to the end of a day in India, counted as the rest of the site counts them (TB.daysLeft).
   my.daysLeft = function (iso, now) {
-    return Math.ceil((Date.parse(iso + "T23:59:59+05:30") - (now == null ? Date.now() : now)) / 864e5);
+    return TB.daysLeft(iso, now);
   };
   // Calendar months left in the tax year, this one included: 4 in December (December to March), 0 once it ends.
   my.monthsLeft = function (year, now) {

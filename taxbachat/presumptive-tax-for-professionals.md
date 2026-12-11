@@ -3,7 +3,7 @@
 Under section 44ADA (now section 58), a resident professional in a listed field, or a firm that isn’t an LLP, declares 50% of gross receipts as profit, or more if they really earned more, and skips books of account and the tax audit. It works in both regimes.
 
 - Worth: Depends on your numbers.
-- Deadline: Claim it in your return for tax year 2026-27, due 31 July 2027 (31 August 2027 with business income and no audit, 31 October 2027 with an audit).
+- Deadline: Claim it in your return for tax year 2026-27, due 31 August 2027 with business or professional income and no audit (31 October 2027 with an audit).
 - Regime: Works in both regimes.
 - Kind: Deduction. Done by: You.
 - For: The self-employed and business owners.

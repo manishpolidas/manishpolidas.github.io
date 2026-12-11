@@ -1617,7 +1617,7 @@
     },
     {
      "title": "Keep each premium within 10% of the sum assured",
-     "detail": "For policies taken from April 2012, only premiums up to 10% of the sum assured count, or 15% for a person with a disability or specified illness."
+     "detail": "For policies taken from April 2012, only premiums up to 10% of the sum assured count. The limit is 15% for a person with a disability or specified illness, on policies issued from 1 April 2013."
     },
     {
      "title": "Pay by 31 March",
@@ -6103,8 +6103,8 @@
    "worked_on": null,
    "rate": 0.312,
    "deadline": {
-    "label": "31 July 2027",
-    "date": "2027-07-31"
+    "label": "31 August 2027",
+    "date": "2027-08-31"
    },
    "for": [
     "Trader"
@@ -6175,8 +6175,8 @@
    "worked_on": null,
    "rate": 0.312,
    "deadline": {
-    "label": "31 July 2027",
-    "date": "2027-07-31"
+    "label": "31 August 2027",
+    "date": "2027-08-31"
    },
    "for": [
     "Trader"
@@ -7323,8 +7323,8 @@
    "worked_on": null,
    "rate": 0.312,
    "deadline": {
-    "label": "31 July 2027",
-    "date": "2027-07-31"
+    "label": "31 August 2027",
+    "date": "2027-08-31"
    },
    "for": [
     "Self-employed"
@@ -7398,8 +7398,8 @@
    "worked_on": null,
    "rate": 0.312,
    "deadline": {
-    "label": "31 July 2027",
-    "date": "2027-07-31"
+    "label": "31 August 2027",
+    "date": "2027-08-31"
    },
    "for": [
     "Self-employed"
@@ -7473,8 +7473,8 @@
    "worked_on": null,
    "rate": 0.312,
    "deadline": {
-    "label": "31 July 2027",
-    "date": "2027-07-31"
+    "label": "31 August 2027",
+    "date": "2027-08-31"
    },
    "for": [
     "Self-employed"

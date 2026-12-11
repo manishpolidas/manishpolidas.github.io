@@ -903,11 +903,11 @@ DTSTART;VALUE=DATE:20270731
 DTEND;VALUE=DATE:20270801
 SUMMARY:TaxBachat: Foreign tax credit form and arrears relief form: file be
  fore your return
-DESCRIPTION:If you claim credit for tax paid abroad (Form 67 under the old 
- rules) or relief for salary arrears (Form 10E under the old rules)\, file 
- the form on the e-filing portal before you submit your return. The Income-
- tax Rules\, 2026 may use new form numbers. Details: https://manishpolidas.
- github.io/taxbachat/calendar/
+DESCRIPTION:If you claim credit for tax paid abroad (Form 44\, which replac
+ ed Form 67) or relief for salary arrears (Form 39\, which replaced Form 10
+ E)\, file the form on the e-filing portal before you submit your return. C
+ heck the form number on the portal when you file. Details: https://manishp
+ olidas.github.io/taxbachat/calendar/
 URL:https://manishpolidas.github.io/taxbachat/calendar/
 TRANSP:TRANSPARENT
 BEGIN:VALARM

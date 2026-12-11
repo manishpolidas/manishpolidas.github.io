@@ -144,7 +144,7 @@ GUIDES = [
              "a penalty under the Black Money Act. See [[foreign-tax-credit-on-rsus]]."),
             ("Get credit for US tax on dividends", "25% withheld in the US",
              "Dividends on US shares usually have 25% withheld there. India taxes the dividend too, and credits the "
-             "US tax only if you file the foreign tax credit form (Form 67 under the old rules) before or with your "
+             "US tax only if you file the foreign tax credit form (Form 44, which replaced Form 67) before or with your "
              "return. See [[foreign-tax-credit-on-rsus|credit for foreign tax on RSU and ESPP shares]] and "
              "[[dtaa-relief-and-foreign-tax-credit]]."),
             ("HRA, a home loan, or both", "50% of salary in Bengaluru, Hyderabad and Pune",
@@ -155,7 +155,7 @@ GUIDES = [
             ("Bonus and arrears", "Taxed at your top slab",
              "A bonus is part of your salary, taxed at your highest slab rate, and your employer cuts TDS on it. "
              "Salary for earlier years paid late in one lump can get [[relief-for-salary-arrears|section 89 relief]] "
-             "if you file Form 10E before your return."),
+             "if you file Form 39 (which replaced Form 10E) before your return."),
         ],
         plan=year(
             ["Tell HR which regime to use for this year’s TDS.",
@@ -431,7 +431,7 @@ GUIDES = [
             "a bonus you repaid.",
             "You are leaving a startup with ESOPs whose tax was deferred: leaving starts a 14-day clock. See "
             "[[esop-tax-deferral-at-startups]].",
-            "Arrears for earlier years need section 89 relief and Form 10E.",
+            "Arrears for earlier years need section 89 relief and Form 39 (earlier Form 10E).",
         ],
         sources=["form122", "rule205", "salaried"],
         related=["first-job", "it-employees", "multiple-incomes"],

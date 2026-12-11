@@ -523,7 +523,7 @@ def _life(ui):
         f"<b>A payout on death is tax-free</b> in both regimes, whatever the premium. {ui.brk('life-insurance-premium', 'Life insurance premiums')}.",
         "<b>Premiums count for 80C</b> (now section 123), in the old regime only, within the shared ₹1.5 lakh limit. For "
         "policies issued from 1 April 2012, the premium must not exceed 10% of the sum assured (15% for a person with "
-        "a disability or specified illness); for older ones, 20%. Stop paying within two years (five for a ULIP) and "
+        "a disability or specified illness, for policies issued from 1 April 2013); for older ones, 20%. Stop paying within two years (five for a ULIP) and "
         "the deductions are added back to your income.",
         "<b>Maturity money is tax-free only if the test is met.</b> The yearly premium must not be above 10% of the sum "
         "assured (20% for policies issued from 1 April 2003 to 31 March 2012; 15% for a disabled or specified-illness "

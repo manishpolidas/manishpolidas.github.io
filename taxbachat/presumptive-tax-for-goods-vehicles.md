@@ -3,7 +3,7 @@
 Under section 44AE (now section 58), anyone who owns no more than 10 goods vehicles at any time in the year declares a fixed profit for each vehicle and month, or more if they really earn more, and skips books of account and the tax audit for that business. It works in both regimes.
 
 - Worth: Depends on your numbers.
-- Deadline: Claim it in your return for tax year 2026-27, due 31 July 2027 (31 August 2027 with business income and no audit, 31 October 2027 with an audit).
+- Deadline: Claim it in your return for tax year 2026-27, due 31 August 2027 with business or professional income and no audit (31 October 2027 with an audit).
 - Regime: Works in both regimes.
 - Kind: Deduction. Done by: You.
 - For: The self-employed and business owners.

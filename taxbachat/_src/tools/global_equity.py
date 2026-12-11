@@ -308,7 +308,7 @@ def tools(ui):
                 ("Long-term after 24 months", "Shares held abroad count as long-term only after more than 24 months. The tax is 12.5% with no indexation. The ₹1.25 lakh exemption is for listed Indian shares only."),
                 ("Short-term at slab rate", "Sold in 24 months or less, the gain is added to your income and taxed at your slab rate, up to 30% plus cess."),
                 ("Dividends", "Dividends are taxed at your slab rate. The US withholds 25% from Indian residents; claim it as credit with Form 44 (formerly Form 67), limited to the Indian tax on the dividend."),
-                ("TCS on the money you sent", "Sending money abroad to invest attracts TCS of 20% on the amount above ₹10 lakh in the tax year; 2% for education and medical, nil when funded by a loan. "
+                ("TCS on the money you sent", "Sending money abroad to invest attracts TCS of 20% on the amount above ₹10 lakh in the tax year; 2% for education and medical, and nil only for education funded by a loan from a financial institution. "
                  f"It is a credit against your tax and is refunded if it is more. See {brk('tcs-on-foreign-remittances')}."),
             ])),
             ("Reporting", ui.bullets([

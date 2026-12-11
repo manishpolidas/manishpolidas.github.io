@@ -3,7 +3,7 @@
 Under section 44AD (now section 58), a resident individual, HUF or partnership firm (not an LLP) running a business declares 6% of turnover received by bank or digital means and 8% of the rest as profit, or more if it really earned more, and skips books of account and the tax audit. It works in both regimes.
 
 - Worth: Depends on your numbers.
-- Deadline: Claim it in your return for tax year 2026-27, due 31 July 2027 (31 August 2027 with business income and no audit, 31 October 2027 with an audit).
+- Deadline: Claim it in your return for tax year 2026-27, due 31 August 2027 with business or professional income and no audit (31 October 2027 with an audit).
 - Regime: Works in both regimes.
 - Kind: Deduction. Done by: You.
 - For: The self-employed and business owners.

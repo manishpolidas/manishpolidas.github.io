@@ -224,6 +224,7 @@ def pages(ui):
         f'<article class="bp">{ui.crumb((None, "What changed"))}<h1>What changed in the law</h1>'
         f'<p class="lede">The new Income-tax Act, the Finance Acts of 2025 and 2026, new forms and rules, CBDT notices and the GST rate cut: '
         f'each with its date, who it affects, whether it is in force, and where to read it. Last checked {CHECKED_WORDS}.</p>'
+        f'<p>See only what touches you: {ui.tool("what-changed-for-me", "What changed for me in 2026-27")}.</p>'
         f'<p><a class="btn ghost chg-feed" href="{ui.BASE}changes/feed.xml" type="application/atom+xml">Follow in a feed reader (Atom feed)</a></p>'
         f'<div class="chg-bar"><h2>Status</h2><div class="chg-chips" role="group" aria-label="Filter by status">{st_chips}</div>'
         f'<h2>Topic</h2><div class="chg-chips" role="group" aria-label="Filter by topic">{tp_chips}</div></div>'

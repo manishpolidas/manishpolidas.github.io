@@ -227,6 +227,7 @@ Each runs in the browser; nothing you type leaves it.
 - [Tax gap score](https://manishpolidas.github.io/taxbachat/tax-gap-score/): Eleven quick questions give you a score out of 100 and an estimate of the tax you may be leaving on the table.
 - [Income heads finder](https://manishpolidas.github.io/taxbachat/income-heads-finder/): Pick or search your kinds of income and see the head each falls under, whether it is taxed, and where it goes in the return.
 - [Interest calculator: 234A, 234B and 234C](https://manishpolidas.github.io/taxbachat/interest-234-calculator/): The interest for filing late, paying under 90% as advance tax and short instalments, from your dates.
+- [What changed for me in 2026-27](https://manishpolidas.github.io/taxbachat/what-changed-for-me/): Your tax in 2025-26 and 2026-27 side by side, the new section numbers for what you claim, the forms you will see and your deadlines.
 - [Home loan prepayment calculator](https://manishpolidas.github.io/taxbachat/home-loan-prepayment-calculator/): What prepaying your home loan saves in interest and EMIs, the tax deduction it costs, and whether investing would do better.
 - [NPS Vatsalya calculator](https://manishpolidas.github.io/taxbachat/nps-vatsalya-calculator/): What a child’s NPS Vatsalya account grows to by 18, the choices then, and the tax a parent saves.
 - [Salary hike calculator](https://manishpolidas.github.io/taxbachat/salary-hike-calculator/): What a raise really adds to your monthly take-home after PF, professional tax and income tax, and whether it crosses the ₹12 lakh line.

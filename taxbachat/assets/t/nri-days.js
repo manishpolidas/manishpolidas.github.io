@@ -73,9 +73,9 @@
     var cross = function (n) { return dayList.length >= n ? N.words(dayList[n - 1]) : "not reached"; };
     var yname = N.tyName(focus);
     var verdict, sub;
-    if (fc.kind === "citizen" && fc.hi && v.else !== "yes" && !fc.resident) {
+    if (fc.via === "deemed") {
       verdict = "You have spent <em>" + N.d(f.days) + "</em> in India in " + yname;
-      sub = "Days do not protect you: as a citizen with Indian income over ₹15 lakh and no other country taxing you, you are deemed resident whatever your days.";
+      sub = "Days do not protect you: as a citizen with Indian income over ₹15 lakh and no other country taxing you, you are deemed resident (as RNOR) whatever your days.";
     } else {
       verdict = "You have spent <em>" + N.d(f.days) + "</em> in India in " + yname;
       if (left < 0) sub = fc.resident ? "That already makes you resident for " + yname + ": you are " + N.d(-left) + " over the limit." : "You are non-resident on days alone.";

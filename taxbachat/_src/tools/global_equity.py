@@ -131,9 +131,7 @@ def tools(ui):
                     "Unlisted and foreign shares are long-term after 24 months, listed Indian shares after 12", pick="un")
               + chk("startup", "My employer is an eligible startup", "Holds the Inter-Ministerial Board certificate under 80-IAC, so tax at exercise can be deferred"))
         + ui.opt("Deferral at an eligible startup",
-                 ui.date("leave", "The day you leave the company", "If you know it. Leaving starts the 14 days")
-                 + sel("months", "Months after the end of the year of exercise", [("60", "60 months"), ("48", "48 months")],
-                       "60 months from the end of the tax year under section 289(3) of the 2025 Act (the same date as the old 48 months from the end of the assessment year)", pick="60"),
+                 ui.date("leave", "The day you leave the company", "If you know it. Leaving starts the 14 days. The deferral also ends 60 months after the end of the tax year of exercise (section 289(3) of the 2025 Act), the same date as the old 48 months from the end of the assessment year"),
                  "Only if the startup box is ticked")
         + ui.opt("When you sell",
                  fld("sold", "Shares sold", "Blank: all of them")

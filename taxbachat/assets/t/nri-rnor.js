@@ -36,7 +36,7 @@
       var days = y === RY ? N.tyEnd(RY) - arr + 1 : after;
       var c = N.classify({ kind: kind, sit: "home", days: days, prev4: prevSum(y, 4), prev7: prevSum(y, 7), nr10: 10 - resCount(y), inc: inc, taxElse: taxElse });
       hist[y] = { days: days, res: c.resident };
-      var why = c.status === "nr" ? "Not resident: " + days + " days, " + prevSum(y, 4) + " in the four years before" :
+      var why = c.status === "nr" ? "Not resident: " + N.d(days) + ", " + prevSum(y, 4) + " in the four years before" :
         c.status === "ror" ? "Resident in at least 2 of the last 10 years and " + prevSum(y, 7) + " days in the last 7" :
         c.why.indexOf("nine") >= 0 && c.why.indexOf("729") >= 0 ? "Non-resident in " + (10 - c.ror.resYears) + " of the last 10 years, and only " + c.ror.prev7 + " days in the last 7" :
         c.why.indexOf("nine") >= 0 ? "Non-resident in " + (10 - c.ror.resYears) + " of the last 10 years" :
@@ -84,8 +84,8 @@
       rows2.push(["Tax on your foreign income if it were taxed, each year", t2 - t1], ["Years RNOR", rn.length + " years"], ["Tax you may avoid over those years", saved]);
     }
     var work = [["Year you return", "Tax year of " + N.words(arr), N.tyName(RY)],
-      ["Days in India in the year you return", N.words(arr) + " to " + N.words(N.tyEnd(RY)) + ", both days counted", (N.tyEnd(RY) - arr + 1) + " days"],
-      ["Years abroad as non-resident, last ten years", "Each with " + vis + " days in India", abroadN + " years"]];
+      ["Days in India in the year you return", N.words(arr) + " to " + N.words(N.tyEnd(RY)) + ", both days counted", N.d(N.tyEnd(RY) - arr + 1)],
+      ["Years abroad as non-resident, last ten years", "Each with " + N.d(vis) + " in India", N.plural(abroadN, "year")]];
     if (ror1 != null) work.push(["First ordinarily resident year", "Resident in 2 or more of the last 10 years and 730 days or more in the last 7", N.tyName(ror1)]);
     return {
       verdict: verdict, sub: sub, hint: hint,

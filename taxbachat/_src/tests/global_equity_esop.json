@@ -202,6 +202,20 @@
     "n.perq": 0,
     "n.taxEx": 0
    }
+  },
+  {
+   "name": "Old 48-month input is ignored: same date as 60 months (48 months from end of assessment year = 60 from end of tax year)",
+   "in": {
+    "shares": 100,
+    "exp": 600,
+    "fmv": 500,
+    "salary": 2000000,
+    "months": "48"
+   },
+   "expect": {
+    "n.perq": 0,
+    "n.taxEx": 0
+   }
   }
  ]
 }

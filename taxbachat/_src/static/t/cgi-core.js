@@ -468,7 +468,7 @@
       (/\d/.test(u) && /\s(FUT|CE|PE)$/.test(u));
   };
   var K_EQ1 = /\b(equity savings|arbitrage|balanced advantage|dynamic asset allocation|aggressive hybrid|equity hybrid|equity (and|&) debt|hybrid equity)\b/i;
-  var K_DEBT = /\b(liquid|overnight|money market|gilt|g ?secs?|gsec|sdl|t ?bills?|treasury|debt|bonds?|corporate bond|psu debt|credit risk|dynamic bond|duration|ultra short|floater|floating rate|fixed maturity|fmp|target maturity|income|savings fund|conservative hybrid|regular savings|crisil ibx|ibx|interval fund|banking (and|&) psu|accrual)\b/i;
+  var K_DEBT = /\b(liquid|overnight|money market|gilt|g[- ]?secs?|gsec|sdl|t ?bills?|treasury|debt|bonds?|corporate bond|psu debt|credit risk|dynamic bond|duration|ultra short|floater|floating rate|fixed maturity|fmp|target maturity|income|savings fund|conservative hybrid|regular savings|crisil ibx|ibx|interval fund|banking (and|&) psu|accrual)\b/i;
   var K_OTH = /\b(gold|silver|international|global|overseas|world|nasdaq|s ?(&|and) ?p 500|hang ?seng|china|japan|taiwan|europe|us equity|us bluechip|u\.?s\.? (equity|opportunit|bluechip|specific)|emerging markets?|fund of funds?|fof|commodit(y|ies)|precious|multi asset|sovereign gold|sgb)\b/i;
   var K_EQ = /\b(equity|elss|tax ?saver|flexi ?cap|large ?cap|mid ?cap|small ?cap|multi ?cap|large (and|&) mid|focused|blue ?chip|value|contra|dividend yield|index|nifty|sensex|bse|infrastructure|pharma|healthcare|technology|consumption|banking (and|&) financial|financial services|psu|mnc|esg|momentum|quality|top \d+|opportunities|bharat 22|cpse|ltd|limited|industries)\b/i;
   var SYM_OTH = /GOLD|SILV|MON100|MONQ50|MAFANG|MASPTOP|HNGSNG|MAHKTECH|NASDAQ|HANGSENG|MOSP500|SGB/;
@@ -491,6 +491,7 @@
       return { t: "eq", why: /BEES$|ETF$/.test(u) ? "Looks like an equity ETF" : "Looks like a share’s symbol" };
     }
     if (K_EQ1.test(n)) return { t: "eq", why: "An equity-oriented hybrid or arbitrage fund, by its name" };
+    if (/\b(gold|silver|sovereign gold|sgb)\b/i.test(n)) { var gw = /\b(gold|silver|sovereign gold|sgb)\b/i.exec(n)[0]; return { t: etf || /\bsgb|sovereign gold\b/i.test(n) ? "othL" : "othU", why: "By its name (“" + gw + "”)" }; }
     if (K_DEBT.test(n)) return { t: "debt", l: etf, why: "A debt fund, by its name (“" + K_DEBT.exec(n)[0] + "”)" };
     if (K_OTH.test(n)) {
       var w = K_OTH.exec(n)[0];

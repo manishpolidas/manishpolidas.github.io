@@ -300,7 +300,7 @@ def marginal(ui):
             ("Questions", ui.faq([
                 ("Is there relief for the old regime’s ₹5 lakh rebate?", "No. At ₹5,00,001 the whole rebate is lost, "
                  "and tax on income above ₹2.5 lakh is due in full."),
-                ("Does it apply to capital gains?", "The rebate does not cover tax on gains at special rates, and the "
+                ("Does it apply to capital gains?", "In the new regime the rebate does not cover tax on gains at special rates; in the old regime it can cover short-term gains on listed shares, but not long-term gains. The "
                  "surcharge on gains and dividends is capped at 15%. Use the income tax calculator for a mix of income."),
                 ("Does my employer apply it?", "Payroll software usually does. Check the tax in Form 130 against this page."),
             ])),

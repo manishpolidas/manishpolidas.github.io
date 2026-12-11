@@ -103,7 +103,7 @@
         if (ti <= Y.rebateUpto) rebate = Math.min(slabT, Y.rebateMax);
         else if (pre > ti - Y.rebateUpto) rebate = Math.min(slabT, pre - (ti - Y.rebateUpto));
       } else if (ti <= 5e5) {
-        rebate = Math.min(12500, pre - tx.ltcg112a);
+        rebate = Math.min(12500, pre - tx.ltcg112a - tx.vda); // not on crypto (VDA) tax
       }
     }
     var slabA = Math.max(0, slabT - rebate);

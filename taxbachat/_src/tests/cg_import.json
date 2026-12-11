@@ -141,6 +141,7 @@
   {
    "name": "Big files stay fast: 20,000 sales read, classified and set off in under 3 seconds",
    "eval": "(function(){var L=['Symbol,ISIN,Qty,Buy Date,Buy Value,Sell Date,Sell Value,Charges'];for(var i=0;i<20000;i++)L.push('S'+(i%500)+',,10,01-0'+(1+i%9)+'-2025,'+(1000+i)+',15-0'+(4+i%6)+'-2026,'+(1100+i)+',1');var t=L.join('\\n'),t0=Date.now(),A=TB.cgi.run(t);var ms=Date.now()-t0;return !A.err&&A.cnt.used===20000&&ms<3000||JSON.stringify([A.err,A.cnt&&A.cnt.used,ms])})()"
-  }
- ]
+  },
+    {"name": "Names: G-Sec ETF is a debt ETF, Gold Savings Fund and Sovereign Gold Bond are gold (other), not debt", "eval": "(function(){var a=TB.cgi.auto('Nifty 10 yr Benchmark G-Sec ETF','',''),b=TB.cgi.auto('Gold Savings Fund','',''),c=TB.cgi.auto('Sovereign Gold Bond 2.5% 2028','','');return a.t==='debt'&&b.t==='othU'&&c.t==='othL'||JSON.stringify([a.t,b.t,c.t])})()"}
+  ]
 }

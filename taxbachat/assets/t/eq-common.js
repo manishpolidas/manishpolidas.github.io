@@ -9,6 +9,7 @@
   Q.EXEMPT = 125000;          // long-term gains on listed shares and equity funds that are tax-free each year
   Q.NEWRATES = "2024-07-23";  // today's capital gains rates apply to transfers from this date
   Q.GF = "2018-02-01";        // shares and units bought before this date get the 31 January 2018 value as a floor
+  Q.SPEC_END = "2025-04-01";  // from this sale date the 12.5% long-term rule (after 24 months) covers other funds too
   Q.DEBT = "2023-04-01";      // debt fund units bought from this date are taxed at slab rates whatever the holding
 
   // ---- dates, as "YYYY-MM-DD"
@@ -194,6 +195,11 @@
       o.long = Q.isLong(buy, sell, 12);
       o.bucket = o.long ? "lt112a" : "st111a";
     } else if (type === "debt" && !Q.before(buy, Q.DEBT)) {
+      o.months = 0;
+      o.bucket = "stSlab";
+    } else if (type === "other" && !Q.before(buy, Q.DEBT) && Q.before(sell, Q.SPEC_END)) {
+      // A specified mutual fund (under 35% in Indian shares) bought from 1 April 2023 is taxed at slab rates
+      // for sales up to 31 March 2025, whatever the holding.
       o.months = 0;
       o.bucket = "stSlab";
     } else {

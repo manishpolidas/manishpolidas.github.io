@@ -21,7 +21,7 @@
     2021: 317, 2022: 331, 2023: 348, 2024: 363, 2025: 376, 2026: 384 };
   P.LATEST = 2026;
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-  P.valid = function (s) { return /^\d{4}-\d{2}-\d{2}$/.test(s || "") && !isNaN(Date.parse(s)); };
+  P.valid = function (s) { return /^\d{4}-\d{2}-\d{2}$/.test(s || "") && (function (m) { var t = new Date(Date.UTC(+m[0], +m[1] - 1, +m[2])); return t.getUTCMonth() === +m[1] - 1 && t.getUTCDate() === +m[2]; })(String(s).split("-")); };
   P.fy = function (iso) { var y = +iso.slice(0, 4), m = +iso.slice(5, 7); return m >= 4 ? y : y - 1; };
   P.yearName = function (fy) { return fy + "-" + String(fy + 1).slice(2); };
   var pad = function (n) { return (n < 10 ? "0" : "") + n; };

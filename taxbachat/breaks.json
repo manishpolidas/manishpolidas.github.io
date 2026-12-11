@@ -16,7 +16,7 @@
    "done_by": "You",
    "regime": "both",
    "up_to_inr": 13000000,
-   "worked_on": "on ₹10 crore of gains, the cap, at 12.5% plus cess",
+   "worked_on": "on ₹10 crore of gains, the cap, at 12.5% plus cess, plus surcharge where it applies",
    "rate": 0.13,
    "deadline": {
     "label": "Sale or exit",
@@ -86,7 +86,7 @@
    "done_by": "You",
    "regime": "both",
    "up_to_inr": 13000000,
-   "worked_on": "on ₹10 crore invested, the cap, at 12.5% plus cess",
+   "worked_on": "on ₹10 crore invested, the cap, at 12.5% plus cess, plus surcharge where it applies",
    "rate": 0.13,
    "deadline": {
     "label": "Sale or exit",
@@ -224,7 +224,7 @@
    "done_by": "You",
    "regime": "both",
    "up_to_inr": 650000,
-   "worked_on": "on ₹50 lakh, the cap, at 12.5% plus cess",
+   "worked_on": "on ₹50 lakh, the cap, at 12.5% plus cess, plus surcharge where it applies",
    "rate": 0.13,
    "deadline": {
     "label": "Sale or exit",
@@ -2523,7 +2523,7 @@
    "done_by": "You",
    "regime": "both",
    "up_to_inr": 16250,
-   "worked_on": "on ₹1.25 lakh of gains at 12.5% plus cess",
+   "worked_on": "on ₹1.25 lakh of gains at 12.5% plus cess, plus surcharge where it applies",
    "rate": 0.13,
    "deadline": null,
    "for": [
@@ -10030,11 +10030,11 @@
     },
     {
      "title": "Know what can offset what",
-     "detail": "A short-term capital loss can offset any capital gain; a long-term loss only long-term gains."
+     "detail": "A short-term capital loss can offset any capital gain; a long-term loss only long-term gains. Capital losses never offset salary or other income. A business loss can offset other income except salary."
     },
     {
      "title": "Use them within eight years",
-     "detail": "Business and capital losses carry forward for eight years, and your return shows the balance each year."
+     "detail": "Capital losses and business losses carry forward for eight years, and your return shows the balance each year. A speculative business loss, such as intraday share trading, carries forward only four years (check the current rule with a professional)."
     }
    ],
    "need": [

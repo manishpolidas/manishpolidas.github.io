@@ -133,6 +133,7 @@
     "n.net": -4400,
     "n.tds": 20000
    }
-  }
- ]
+  },
+    {"name": "Old regime: no 87A rebate on crypto tax. Gain 1,00,000 at 30% = 30,000 + 4% cess = 31,200", "in": {"buy_1": 100000, "sell_1": 200000, "regime": "old"}, "expect": {"n.vdaTax": 31200}}
+  ]
 }

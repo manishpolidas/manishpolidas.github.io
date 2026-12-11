@@ -31,6 +31,8 @@
       if (!bond && v.bdate < Y2001 && v.fmv01 > cost) { cost = v.fmv01; usedFmv = true; }
       var gain = v.proceeds - cost - sell;
       var lt = P.longer(v.bdate, v.sdate, K[1]);
+      var specMf = k === "mf" && v.bdate >= "2023-04-01" && v.sdate < "2025-04-01";
+      if (specMf) lt = false;
       var base = P.income(v, year), intr = bond ? (v.intr || 0) : 0;
       base.other += intr;
       var work = [["What you got", "", v.proceeds],
@@ -41,7 +43,7 @@
       if (v.inh) notes.push("For inherited or gifted gold, enter the previous owner’s cost and purchase date: their cost and holding period count as yours.");
       if (intr) notes.push("The interest of " + M(intr) + " is taxed at your slab rate every year, whatever happens at maturity. It is in your other income here.");
       if (!bond && v.bdate < Y2001 && !usedFmv) notes.push("Bought before 1 April 2001? Its value on that date can replace what you paid: enter it in the 2001 box.");
-      var holdTxt = lt ? "held more than " + K[1] + " months, so long-term" : "held " + K[1] + " months or less, so short-term";
+      var holdTxt = specMf ? "a fund bought from 1 April 2023 and sold before 1 April 2025 is taxed at slab rates whatever the holding (check the fund’s equity share with the fund house), so short-term" : lt ? "held more than " + K[1] + " months, so long-term" : "held " + K[1] + " months or less, so short-term";
       var out = { n: { gain: Math.round(gain), cost: cost, lt: lt ? 1 : 0, tax: 0, exempt: 0 }, notes: notes };
 
       // Bonds redeemed through the RBI: tax-free only for an original subscriber at maturity, from 1 April 2026.

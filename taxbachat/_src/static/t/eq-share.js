@@ -34,8 +34,8 @@
         var g = function (key) { return !!v._given[key + "_" + r._i]; };
         if (!(r.bd || r.sd || g("qt") || g("bp") || g("sp"))) return;
         var miss = [];
-        if (!r.bd) miss.push("the purchase date");
-        if (!r.sd) miss.push("the sale date");
+        if (!Q.valid(r.bd)) miss.push("the purchase date");
+        if (!Q.valid(r.sd)) miss.push("the sale date");
         if (!(r.qt > 0)) miss.push("the quantity");
         if (!g("bp")) miss.push("the buy price");
         if (!g("sp")) miss.push("the sell price");

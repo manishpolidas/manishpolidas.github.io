@@ -44,6 +44,7 @@
      "expect": {"empty": true}},
     {"name": "Sale before 23 July 2024 is outside the calculator",
      "in": {"pdate": "2015-06-10", "pcost": 5000000, "sdate": "2024-07-22", "sprice": 6000000},
-     "expect": {"empty": true, "emptySub": "~23 July 2024"}}
+     "expect": {"empty": true, "emptySub": "~23 July 2024"}},
+    {"name": "Price 48L with stamp duty value 52L: buyer TDS hint shown (194-IA is on the higher figure, 52L)", "in": {"pdate": "2015-06-10", "pcost": 2000000, "sdate": "2026-08-20", "sprice": 4800000, "stamp": 5200000, "res": "res", "regime": "new"}, "expect": {"hint": "~Buyer’s TDS"}}
   ]
 }

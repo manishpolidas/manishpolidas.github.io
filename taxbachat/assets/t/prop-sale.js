@@ -136,7 +136,8 @@
       work2.push([pay < 0 ? "Refund" : "Tax left to pay", "", Math.abs(pay)]);
       out.work = work2;
       var tdsHint = "";
-      if (!tds && full >= 5e6 && res) tdsHint = "<b>Buyer’s TDS.</b> For a price of ₹50 lakh or more the buyer pays 1% of the price (or of the stamp duty value, if more) to the government: about " + M(Math.round(full / 100)) + " here. Find it in Form 26AS or the AIS and enter it above.";
+      var tdsBase = Math.max(price, stamp > 0 ? stamp : 0);
+      if (!tds && tdsBase >= 5e6 && res) tdsHint = "<b>Buyer’s TDS.</b> For a price or stamp duty value of ₹50 lakh or more the buyer pays 1% of the price (or of the stamp duty value, if more) to the government: about " + M(Math.round(tdsBase / 100)) + " here. Find it in Form 26AS or the AIS and enter it above.";
       out.hint = hint + (hint && tdsHint ? " " : "") + tdsHint;
       out.share = "Tax on my property sale: " + M(tax) + ".";
       return out;

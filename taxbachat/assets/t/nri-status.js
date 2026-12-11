@@ -26,7 +26,7 @@
 
     var verdict, sub, hint = "";
     var how = { d182: "you spent 182 days or more in India", d60: "you spent " + days + " days here after 365 days in the four years before",
-      d120: "you spent " + days + " days here, above 120, with Indian income over ₹15 lakh, after 365 days in the four years before",
+      d120: "you spent " + days + " days here, at least 120, with Indian income over ₹15 lakh, after 365 days in the four years before",
       deemed: "you are a citizen with Indian income over ₹15 lakh and no other country taxes you" };
     if (c.status === "nr") {
       verdict = "You are a <em>non-resident</em> for tax year 2026-27";
@@ -44,7 +44,7 @@
       sub = "You are resident because " + how[c.via] + ", and you meet both tests for being ordinarily resident, so India taxes your income from everywhere.";
     }
     if (c.notes.length) hint = c.notes.join(" ");
-    if (c.status === "nr" && !c.hi && c.kind !== "foreign" && c.sit !== "leave" && days >= 120) hint = (hint ? hint + " " : "") + "If your Indian income (other than from foreign sources) goes above ₹15 lakh, " + days + " days would make you resident.";
+    if (c.status === "nr" && !c.hi && c.kind !== "foreign" && c.sit === "visit" && days >= 120 && prev4 >= 365) hint = (hint ? hint + " " : "") + "If your Indian income (other than from foreign sources) goes above ₹15 lakh, " + days + " days would make you resident (as RNOR).";
     if (c.status === "nr" && c.kind === "citizen" && c.hi && v.else === "yes") hint = (hint ? hint + " " : "") + "You are not deemed resident only because another country taxes you. A country with no income tax would not count, and then you would be deemed resident.";
 
     var ror = c.ror;

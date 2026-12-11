@@ -246,6 +246,14 @@
   {
    "name": "REP: nothing entered",
    "eval": "(function(){var r=TB.calc[\"repatriation-calculator\"]({});var n=r.n||{},b=[];var st=function(s){return String(s||\"\").replace(/<[^>]+>/g,\"\").replace(/\\s+/g,\" \")};if(!!r.empty!==true)b.push(\"empty: wanted true\");return b.length?b.join(\"; \"):true;})()"
+  },
+  {
+   "name": "Repatriation: US$1m already used: no Part C, no 'Send US$0' hint",
+   "eval": "(function(){var r=TB.calc[\"repatriation-calculator\"]({\"fx\": 90, \"sent\": 1000000, \"tax\": \"y\", \"nro\": 1000000});var n=r.n||{},b=[];var st=function(s){return String(s||'').replace(/<[^>]+>/g,'').replace(/\\s+/g,' ')};var all=st(r.verdict+' '+r.sub+' '+r.hint);if(n[\"part\"]!==\"\"||n[\"ca\"]!==0)b.push(\"part\");if((all.indexOf(\"Send US$0\")>=0)==true)b.push(\"text\");if((all.indexOf(\"Nothing can go\")>=0)==false)b.push(\"text\");return b.length?b.join('; '):true})()"
+  },
+  {
+   "name": "Repatriation: more than US$1m already sent: warning note",
+   "eval": "(function(){var r=TB.calc[\"repatriation-calculator\"]({\"fx\": 90, \"sent\": 1200000, \"tax\": \"y\", \"nro\": 1000000});var n=r.n||{},b=[];var st=function(s){return String(s||'').replace(/<[^>]+>/g,'').replace(/\\s+/g,' ')};var all=st(r.verdict+' '+r.sub+' '+r.hint);if((r.notes||[]).join(\" \").indexOf(\"more than US$1 million\")<0)b.push(\"note\");return b.length?b.join('; '):true})()"
   }
  ]
 }

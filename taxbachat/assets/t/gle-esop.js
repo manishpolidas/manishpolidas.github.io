@@ -24,7 +24,7 @@
       // Deferral
       var defer = !!v.startup, dueIso = "", dueWhy = "", dueTxt = "";
       if (defer && perq) {
-        var mm = +v.months === 48 ? 48 : 60, c = [];
+        var mm = 60, c = []; // 48 months from the end of the assessment year = 60 months from the end of the tax year
         if (exd) {
           var yEnd = +G.fy(G.iso(exd)).slice(0, 4) + 1;
           c.push([G.addMonths(new Date(Date.UTC(yEnd, 2, 31)), mm), mm + " months after the end of the tax year of exercise"]);

@@ -150,6 +150,14 @@
   {
    "name": "Accounts: no amount",
    "eval": "(function(){var r=TB.calc[\"nre-nro-calculator\"]({\"amt\": 0, \"rnre\": 6, \"rnro\": 0, \"rfcnr\": 0, \"fx\": 0, \"country\": \"us\", \"hrate\": 0, \"trc\": \"y\", \"trate\": 0, \"other\": 0, \"regime\": \"new\"});var n=r.n||{},b=[];var st=function(s){return String(s||'').replace(/<[^>]+>/g,'').replace(/\\s+/g,' ')};if(!r.empty)b.push('wanted empty');return b.length?b.join('; '):true})()"
+  },
+  {
+   "name": "Status: citizen living at home, income 20 lakh, 130 days, 365 before: normal rules, not the 120-day RNOR band; ROR",
+   "eval": "(function(){var r=TB.calc[\"residential-status-calculator\"]({\"kind\": \"citizen\", \"sit\": \"home\", \"inc\": 2000000, \"days\": 130, \"prev4\": 365, \"prev7\": 1000, \"nr10\": 0, \"else\": \"yes\"});var n=r.n||{},b=[];var st=function(s){return String(s||'').replace(/<[^>]+>/g,'').replace(/\\s+/g,' ')};var all=st(r.verdict+' '+r.sub+' '+r.hint);if(n[\"ror\"]!==1)b.push(\"ror\");if(n[\"rnor\"]!==0)b.push(\"rnor\");return b.length?b.join('; '):true})()"
+  },
+  {
+   "name": "Days: citizen deemed resident (income over 15 lakh, no other tax): says deemed, not 'over the limit'",
+   "eval": "(function(){var r=TB.calc[\"india-days-tracker\"]({\"kind\": \"citizen\", \"sit\": \"visit\", \"inc\": 2000000, \"year\": \"2026\", \"count\": \"both\", \"asof\": \"\", \"else\": \"no\", \"arr_1\": \"2026-04-10\", \"dep_1\": \"2026-05-09\"});var n=r.n||{},b=[];var st=function(s){return String(s||'').replace(/<[^>]+>/g,'').replace(/\\s+/g,' ')};var all=st(r.verdict+' '+r.sub+' '+r.hint);if((all.indexOf(\"deemed resident\")>=0)==false)b.push(\"text\");if((all.indexOf(\"over the limit\")>=0)==true)b.push(\"text\");return b.length?b.join('; '):true})()"
   }
  ]
 }

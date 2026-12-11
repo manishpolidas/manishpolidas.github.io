@@ -75,6 +75,7 @@
      tax in another country).
      Returns { resident, status "ror" | "rnor" | "nr", via, thr, hi, sit, tests[], why[] }. */
   N.LAKH15 = 1500000;
+  function c0visit(s) { return s === "visit"; } // s.6(6)(c) band: a citizen or person of Indian origin on a visit only
   N.classify = function (p) {
     var kind = p.kind === "citizen" || p.kind === "pio" ? p.kind : "foreign";
     var cit = kind === "citizen", co = kind !== "foreign";
@@ -103,7 +104,7 @@
     var a = resYears >= 2, b = prev7 >= 730;
     out.ror = { a: a, b: b, resYears: resYears, prev7: prev7 };
     if (via === "deemed") { out.status = "rnor"; out.why.push("deemed"); }
-    else if (co && hi && days >= 120 && days < 182) { out.status = "rnor"; out.why.push("band"); }
+    else if (co && hi && c0visit(sit) && days >= 120 && days < 182) { out.status = "rnor"; out.why.push("band"); }
     else if (!a || !b) {
       out.status = "rnor";
       if (!a) out.why.push("nine");

@@ -39,6 +39,7 @@
         "replaces it and no Form 146 is needed.";
     }
 
+    if (nro && sendUsd < 0.5) { part = ""; ca = false; }
     var verdict, sub;
     if (!nro) {
       verdict = "No limit on <em>NRE or FCNR</em> money";
@@ -58,6 +59,8 @@
     var hint = "";
     if (nro && v.tax === "n") hint = "<b>Settle the tax first.</b> The bank and the chartered accountant need proof that the tax on " +
       "this money has been paid, through TDS or your return. Work out what you owe before you ask for Form 146.";
+    else if (nro && sendUsd < 0.5) hint = "<b>Nothing can go under this route now.</b> The US$1 million is used up, so there is no amount to put on Form 145 or Form 146 yet. " +
+      "Ask your bank about RBI’s approval, or file for the new year’s amount from 1 April 2027.";
     else if (nro && ca && !fine) hint = "<b>Part of this is over the limit.</b> Send " + N.usd(sendUsd) + " now with Form 145 and Form 146 for that " +
       "amount, and ask your bank about RBI’s approval for the rest.";
     else if (nro && ca) hint = "<b>A chartered accountant has to certify this.</b> Above ₹5 lakh a year, Form 145 Part C comes with " +
@@ -76,6 +79,7 @@
       "inheritance together, including transfers from NRO to NRE or SNRR accounts. Send it all through one bank (RBI’s direction asks for that when you send in instalments).",
       "RBI can change these limits and banks apply their own checks: confirm with your bank before you send.",
       "Dollar amounts here use the rate you entered. Your bank converts at its own rate on the day."];
+    if (sent > LIMIT) notes.unshift("You entered more than US$1 million already sent this year. Check that figure: the limit is US$1 million for the whole financial year.");
     if (nre) notes.unshift("NRE and FCNR: " + T.money(nre) + " can be sent abroad with no yearly limit, with the interest on it. " +
       "Ask your bank which forms it wants.");
 

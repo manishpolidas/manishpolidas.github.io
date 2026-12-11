@@ -1,0 +1,173 @@
+/* Payroll declaration helper: the declaration sheet, the proofs to keep, and monthly TDS before and after declaring.
+   Fields come from TB.profile (the data-p fields) and from the savings tracker (tb-tracker) in init. */
+(function () {
+  var T = TB.T, M = T.money, R = Math.round, L = TB.tax.L;
+
+  // Calendar months left in the tax year, this one included: 4 on 11 December (December to March). The date is in India.
+  function monthsLeft(iso, year) {
+    var y = +iso.slice(0, 4), m = +iso.slice(5, 7), end = parseInt(year, 10) + 1;
+    return Math.max(0, Math.min(12, end * 12 + 2 - (y * 12 + m - 1) + 1));
+  }
+  TB.payroll = { monthsLeft: monthsLeft };
+
+  var PROOF = {
+    hra: "Rent receipts or a rent agreement with bank transfers. Landlord’s name, address and PAN if rent is over ₹1,00,000 a year.",
+    epf: "Usually already on your payslip. Otherwise the PF statement.",
+    prin: "Home-loan certificate from the lender, showing principal and interest.",
+    c80x: "Premium receipts, PPF passbook or statement, ELSS statement, school or college fee receipts.",
+    nps: "NPS statement or contribution receipt showing your PRAN.",
+    enps: "Payslip or NPS statement showing your employer’s contribution. Nothing else is usually asked.",
+    d80: "Premium receipt or insurer’s certificate. Not cash, except a small preventive check-up.",
+    d80p: "Premium receipt or insurer’s certificate in your name as payer, with your parent’s age proof if they are 60 or older.",
+    home: "Interest certificate from the lender. Some employers also ask for the lender’s name and PAN.",
+    lta: "Tickets or boarding passes and the travel bills for the trip.",
+    std: "None: it is given automatically."
+  };
+
+  function tax(base, regime, extra) {
+    return TB.tax.compute(Object.assign({ year: TB.year(), regime: regime }, base, extra)).total;
+  }
+
+  function calc(v) {
+    var salary = v.salary;
+    if (!salary) return { empty: true, emptySub: "Enter your gross salary to see the sheet." };
+    var year = TB.year(), left;
+    if (v._given.months) left = v.months; else left = monthsLeft(TB.todayIST(), year);
+    if (!(left >= 0) || left > 12) return { empty: true, emptySub: "Months left should be from 0 to 12." };
+    var elapsed = 12 - left, old = v.regime === "old";
+    var basic = v._given.basic && v.basic ? v.basic : R(salary * 0.4);
+    var age = v.age;
+
+    // Each item: what you declare, what counts in the chosen regime, the limit.
+    var hraEx = 0, hraBy = "";
+    if (v.hra && v.rent) {
+      var a = v.hra, b = Math.max(0, v.rent - 0.1 * basic), c = basic * (v.city === "other" ? 0.4 : 0.5);
+      hraEx = R(Math.min(a, b, c));
+    }
+    var c80d = Math.min(L.c80, v.epf + v.prin + v.c80x);
+    var nps = Math.min(L.nps1b, v.nps);
+    var lim80 = (age >= 60 || v.sr) ? L.d80Senior : L.d80, lim80p = v.srp ? L.d80Senior : L.d80;
+    var d80 = Math.min(lim80, v.d80), d80p = Math.min(lim80p, v.d80p);
+    var home = Math.min(L.home24b, v.home), lta = v.lta;
+    var enpsCap = R(basic * (old ? L.enpsOld : L.enpsNew)), enps = Math.min(v.enps, enpsCap);
+
+    var rows = [];
+    function add(k, name, declared, counts, limit, oldOnly) {
+      if (!declared && k !== "std") return;
+      rows.push([name, declared, oldOnly && !old ? 0 : counts, oldOnly && !old ? "Old regime only" : limit, PROOF[k]]);
+    }
+    add("std", "Standard deduction", old ? L.stdOld : L.stdNew, old ? L.stdOld : L.stdNew, "₹" + (old ? "50,000" : "75,000") + " a year, given automatically");
+    add("enps", "Employer’s NPS", v.enps, enps, (old ? "10%" : "14%") + " of basic pay and DA: " + M(enpsCap));
+    add("hra", "HRA, rent paid " + M(v.rent), v.rent, hraEx, "Least of HRA received, rent less 10% of basic, " + (v.city === "other" ? "40%" : "50%") + " of basic", true);
+    add("epf", "80C: your PF", v.epf, v.epf, "All 80C items together up to " + M(L.c80), true);
+    add("prin", "80C: home-loan principal", v.prin, v.prin, "Within the same " + M(L.c80), true);
+    add("c80x", "80C: other items", v.c80x, v.c80x, "Within the same " + M(L.c80), true);
+    add("nps", "Your own NPS, 80CCD(1B)", v.nps, nps, "Up to " + M(L.nps1b) + ", over and above 80C", true);
+    add("d80", "Health insurance, 80D: self and family", v.d80, d80, "Up to " + M(lim80), true);
+    add("d80p", "Health insurance, 80D: parents", v.d80p, d80p, "Up to " + M(lim80p), true);
+    add("home", "Home-loan interest", v.home, home, "Up to " + M(L.home24b) + " for a home you live in", true);
+    add("lta", "Leave travel allowance", v.lta, lta, "Actual fare for trips in India; usually two in a block of four years", true);
+    // The 80C items are capped together: show the part that counts on the 80C lines.
+    if (old && v.epf + v.prin + v.c80x > L.c80) {
+      var over = v.epf + v.prin + v.c80x - L.c80;
+      rows.push(["80C above the limit", 0, -over, "Counts for nothing", "None: do not declare more than " + M(L.c80) + "."]);
+    }
+
+    var counted = rows.reduce(function (s, r) { return s + (typeof r[2] === "number" ? r[2] : 0); }, 0);
+
+    // Tax. Before: what payroll uses with no declaration, but with employer NPS. After: everything counted.
+    var base = { salary: salary, age: age };
+    var enpsFor = function (rg) { return Math.min(v.enps, R(basic * (rg === "old" ? L.enpsOld : L.enpsNew))); };
+    var beforeAnn = old ? tax(base, "old", { dedOld: enpsFor("old") }) : tax(base, "new", { dedNew: enpsFor("new") });
+    var afterOld = tax({ salary: salary - hraEx - lta, age: age }, "old", { dedOld: c80d + nps + d80 + d80p + enpsFor("old"), hp: -home });
+    var afterNew = tax(base, "new", { dedNew: enpsFor("new") });
+    var afterAnn = old ? afterOld : afterNew;
+    var bm = R(beforeAnn / 12);
+    var paid = v._given.paid ? v.paid : R(beforeAnn / 12 * elapsed);
+    var remBefore = Math.max(0, beforeAnn - paid), remAfter = Math.max(0, afterAnn - paid);
+    var nowM = left ? R(remBefore / left) : 0, aftM = left ? R(remAfter / left) : 0;
+    var saveM = nowM - aftM, saveY = beforeAnn - afterAnn;
+    var best = afterOld < afterNew ? "old" : "new";
+
+    var verdict, sub;
+    if (!left) { verdict = "The tax year is over"; sub = "No months are left to spread TDS. Claim what you are due in your income tax return."; }
+    else {
+      verdict = saveM > 0 ? "Declaring cuts your monthly TDS by about <em>" + M(saveM) + "</em>" : "Monthly TDS stays near <em>" + M(nowM) + "</em>";
+      sub = "Over " + left + " month" + (left > 1 ? "s" : "") + ": " + M(nowM) + " a month now, " + M(aftM) + " a month after declaring. " +
+        (old ? "" : "In the new regime nearly nothing counts beyond the standard deduction and employer NPS, so declaring changes little. ") +
+        "For the full year the " + (best === "old" ? "old" : "new") + " regime costs less, by " + M(Math.abs(afterOld - afterNew)) + " on these figures.";
+    }
+    var hint = "";
+    if (old && v.rent > 100000 && v.hra) hint += "<b>Rent over ₹1 lakh a year:</b> give your landlord’s name, address and PAN with the rent receipts. ";
+    if (v.hra && !v.rent && old) hint += "<b>HRA with no rent:</b> without rent you get no HRA exemption. ";
+    if (old && paid > afterAnn && left) hint += "<b>You may have paid more than needed:</b> the extra can come back as a refund in your return. ";
+    if (!old && (v.hra || v.c80x || v.nps || v.d80 || v.home || v.lta || v.prin)) hint += "<b>Items left out:</b> in the new regime HRA, 80C, 80D, your own NPS, home-loan interest and LTA do not count. Switch the regime to compare. ";
+    if (!v._given.paid && elapsed) hint += "TDS so far is a guess. Put the figure from your payslip for a sharper estimate.";
+
+    var checks = [
+      ["Fill in the declaration (Form 12BB, old numbering; check the current form your employer uses) at the start of the year, with your regime", "April to June, usually. Your employer sets the date."],
+      ["Keep rent receipts and the landlord’s PAN if rent is over ₹1 lakh a year", "Proofs: January to February. Your employer sets the date."],
+      ["Gather premium receipts, PPF and ELSS statements, fee receipts", "Proofs: January to February. Your employer sets the date."],
+      ["Get the home-loan interest certificate from your lender", "Usually available after 31 March; ask for a provisional one for payroll."],
+      ["Get your NPS statement for your own contribution", "Before the proofs date; invest before 31 March for the year to count."],
+      ["Keep LTA tickets and bills", "With the proofs, if your employer allows LTA in the year."],
+      ["Check the March payslip against the sheet", "After March. Claim anything missed in your return."]
+    ];
+    var html = "<h3>Proof checklist</h3><ul class=\"pd-chk\">" + checks.map(function (c) {
+      return "<li><label><input type=\"checkbox\"> <span>" + c[0] + " <span class=\"mu\">(" + c[1] + ")</span></span></label></li>";
+    }).join("") + "</ul>";
+
+    var tcsv = [["Item", "Declared", "Counts", "Limit", "Proof usually asked"]].concat(rows.map(function (r) { return [r[0], r[1], r[2], r[3], r[4]]; }));
+    tcsv.push(["Total that counts", "", counted, "", ""], [], ["Monthly TDS", "Now", "After declaring"], ["Per month, " + left + " months left", nowM, aftM],
+      ["Tax for the year, old regime", afterOld], ["Tax for the year, new regime", afterNew]);
+
+    return {
+      verdict: verdict, sub: sub,
+      cmp: left ? [
+        { label: "Monthly TDS now", value: nowM, bar: 1 },
+        { label: "After declaring", value: aftM, win: aftM < nowM, bar: nowM ? Math.min(1, aftM / nowM) : 0 }
+      ] : null,
+      table: { head: ["Item", "You declare", "Counts", "Limit", "Proof usually asked"], rows: rows, foot: ["Total that counts", "", counted, "", ""] },
+      rows: [["Tax for the year, no declaration", beforeAnn], ["Tax for the year, after declaring", afterAnn], ["Old regime, after declaring", afterOld], ["New regime", afterNew],
+        ["TDS assumed paid so far", paid], ["Months left", left]],
+      hint: hint,
+      html: html,
+      work: [
+        ["HRA exemption", old ? "Least of HRA " + M(v.hra) + ", rent less 10% of basic " + M(R(Math.max(0, v.rent - 0.1 * basic))) + ", " + (v.city === "other" ? "40%" : "50%") + " of basic " + M(R(basic * (v.city === "other" ? 0.4 : 0.5))) : "Not in the new regime", old ? hraEx : 0],
+        ["Old regime deductions", "80C " + M(c80d) + " + NPS " + M(nps) + " + 80D " + M(d80 + d80p) + " + employer NPS " + M(enpsFor("old")), c80d + nps + d80 + d80p + enpsFor("old")],
+        ["Tax now, whole year", "Standard deduction and employer NPS only, regime chosen", beforeAnn],
+        ["Tax after declaring, whole year", "All items that count", afterAnn],
+        ["TDS paid so far", v._given.paid ? "As you entered" : "Even spread of the tax now over " + elapsed + " month" + (elapsed === 1 ? "" : "s"), paid],
+        ["Monthly TDS after declaring", "Tax left over " + left + " month" + (left === 1 ? "" : "s"), aftM]
+      ],
+      notes: ["Information, not advice: your employer’s payroll works the final TDS from its own records and the form you give it.",
+        "Form 12BB (old numbering; check the current form your employer uses). Limits are the site’s figures for the year shown; see sources.",
+        "Items that do not count in your regime are listed at zero so you can see what you would leave out."],
+      n: { counted: counted, hraEx: hraEx, c80: c80d, nps: nps, d80: d80, d80p: d80p, home: home, enps: enps, left: left, beforeAnn: beforeAnn,
+        afterAnn: afterAnn, afterOld: afterOld, afterNew: afterNew, paid: paid, nowM: nowM, aftM: aftM, saveM: saveM, saveY: saveY, bm: bm, rows: rows.length },
+      share: "I worked out my payroll investment declaration for the tax year.",
+      csv: tcsv
+    };
+  }
+
+  // Fill what is blank from the savings tracker: this year's plan for the active profile.
+  function fromTracker(ctx) {
+    var s = function (k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+    var all = s("tb-tracker"), act = s("tb-profile-active"), y = TB.year();
+    var e = all && all[y] && typeof all[y] === "object" ? all[y][act] || all[y][Object.keys(all[y])[0]] : null;
+    if (!e || !e.v) return;
+    var changed = false, get = function (k) { var r = e.v[k]; if (!r) return 0; var p = r.plan != null && r.plan !== "" ? +r.plan : +r.done; return p > 0 ? p : 0; };
+    var set = function (id, n) {
+      var el = document.getElementById(id);
+      if (!el || !n || el.value.trim()) return;
+      el.value = TB.inr ? n.toLocaleString("en-IN") : String(n);
+      el.dispatchEvent(new Event("input", { bubbles: true })); changed = true;
+    };
+    var epf = TB.tax.parse((TB.profile.get() || {}).epf) || 0, prin = TB.tax.parse((TB.profile.get() || {}).prin) || 0;
+    set("c80x", Math.max(0, get("c80") - epf - prin));
+    set("nps", get("nps")); set("d80", get("d80")); set("d80p", get("d80p")); set("home", get("home"));
+    if (changed && ctx && ctx.update) ctx.update();
+  }
+
+  TB.tool({ calc: calc, init: fromTracker });
+})();

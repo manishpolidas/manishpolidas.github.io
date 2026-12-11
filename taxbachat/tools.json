@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 132,
+ "count": 133,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -1542,6 +1542,47 @@
     "regime": "old"
    },
    "empty": "Tick what applies to you to see your list."
+  },
+  {
+   "slug": "payroll-investment-declaration",
+   "name": "Payroll investment declaration helper",
+   "group": "salary",
+   "blurb": "Work out what to declare to your employer, the proofs to keep, and how your monthly TDS changes once you declare.",
+   "url": "https://manishpolidas.github.io/taxbachat/payroll-investment-declaration/",
+   "keywords": [
+    "investment declaration",
+    "form 12bb",
+    "payroll",
+    "tax proofs",
+    "rent receipts",
+    "landlord pan",
+    "tds estimate",
+    "80c proof",
+    "employer declaration",
+    "january proofs",
+    "hra proof",
+    "lta"
+   ],
+   "example": {
+    "salary": "1800000",
+    "basic": "720000",
+    "age": "30",
+    "regime": "old",
+    "hra": "300000",
+    "rent": "360000",
+    "city": "metro",
+    "epf": "86400",
+    "prin": "0",
+    "c80x": "50000",
+    "nps": "50000",
+    "enps": "0",
+    "d80": "25000",
+    "d80p": "0",
+    "home": "0",
+    "lta": "0",
+    "months": "4"
+   },
+   "empty": "Enter your gross salary to see the sheet."
   },
   {
    "slug": "foreign-tax-credit-calculator",

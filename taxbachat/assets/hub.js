@@ -2,9 +2,15 @@
 (function () {
   var D = document, TB = window.TB;
   var $ = function (id) { return D.getElementById(id); };
-  var all = JSON.parse(($("tb-hub") || {}).textContent || "[]"), by = {};
+  var all = JSON.parse(($("tb-hub") || {}).textContent || "[]"), by = Object.create(null);
   all.forEach(function (e) { by[e.slug] = e; });
-  var get = function (k, d) { try { return JSON.parse(localStorage.getItem(k) || d) || JSON.parse(d); } catch (e) { return JSON.parse(d); } };
+  var get = function (k, d) {
+    try {
+      var v = JSON.parse(localStorage.getItem(k) || d), w = JSON.parse(d);
+      if (Array.isArray(w)) return Array.isArray(v) ? v.filter(function (s) { return typeof s === "string"; }) : w;
+      return v && typeof v === "object" && !Array.isArray(v) ? v : w;
+    } catch (e) { return JSON.parse(d); }
+  };
   var card = function (e, note) {
     return '<a href="' + e.url + '"><b>' + TB.esc(e.name) + "</b><span>" + TB.esc(e.blurb) + "</span>" +
       (note ? "<i>" + TB.esc(note) + "</i>" : "") + "</a>";
@@ -19,7 +25,7 @@
   if (rec.length && $("trec")) {
     $("trecl").innerHTML = rec.map(function (s) {
       var x = get("tb-t-" + s, "null");
-      return card(by[s], x && x.summary ? "Last time: " + x.summary : "");
+      return card(by[s], x && typeof x.summary === "string" ? "Last time: " + x.summary : "");
     }).join("");
     $("trec").hidden = false;
   }

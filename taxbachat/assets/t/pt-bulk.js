@@ -32,24 +32,30 @@
   var norm = function (s) { return String(s == null ? "" : s).toLowerCase().replace(/[^a-z0-9]/g, ""); };
 
   // ---- reading the table: quotes, commas inside quotes, tabs from Excel, CRLF, a BOM
-  PT.parseTable = function (text) {
+  PT.parseTable = function (text, limit) {
     text = String(text || "").replace(/^﻿/, "");
     var lines = text.split(/\r\n|\n|\r/), firstLine = "";
     for (var k = 0; k < lines.length; k++) if (lines[k].trim()) { firstLine = lines[k]; break; }
     var d = firstLine.indexOf("\t") >= 0 ? "\t" : firstLine.indexOf(",") < 0 && firstLine.indexOf(";") >= 0 ? ";" : ",";
-    var rows = [], row = [], cell = "", q = false, i, c;
+    var rows = [], row = [], cell = "", q = false, i, c, rest = "";
     for (i = 0; i < text.length; i++) {
       c = text.charAt(i);
       if (q) {
         if (c === '"') { if (text.charAt(i + 1) === '"') { cell += '"'; i++; } else q = false; } else cell += c;
       } else if (c === '"' && cell.trim() === "") { q = true; cell = ""; }
       else if (c === d) { row.push(cell); cell = ""; }
-      else if (c === "\n" || c === "\r") { if (c === "\r" && text.charAt(i + 1) === "\n") i++; row.push(cell); rows.push(row); row = []; cell = ""; }
+      else if (c === "\n" || c === "\r") {
+        if (c === "\r" && text.charAt(i + 1) === "\n") i++;
+        row.push(cell); rows.push(row); row = []; cell = "";
+        if (limit && rows.length >= limit) { rest = text.slice(i + 1); break; }
+      }
       else cell += c;
     }
     var open = q;
     if (cell !== "" || row.length) { row.push(cell); rows.push(row); }
-    return { rows: rows, delim: d, unclosed: open };
+    var more = 0;
+    if (rest) rest.split(/\r\n|\n|\r/).forEach(function (l) { if (l.trim()) more++; });
+    return { rows: rows, delim: d, unclosed: open, more: more };
   };
 
   // ---- numbers: "12,50,000", "₹15 lakh", "75k", "1.2 cr"; blank is zero
@@ -105,7 +111,7 @@
 
   // ---- the whole table
   PT.analyse = function (text, sort) {
-    var P = PT.parseTable(text), rows = P.rows, out = { records: [], errors: [], total: 0, capped: 0, fatal: "", map: {}, ignored: [] };
+    var P = PT.parseTable(text, MAXROWS + 200), rows = P.rows, out = { records: [], errors: [], total: 0, capped: 0, fatal: "", map: {}, ignored: [] };
     var h = -1, i;
     for (i = 0; i < rows.length; i++) if (rows[i].some(function (x) { return String(x).trim() !== ""; })) { h = i; break; }
     if (h < 0) { out.fatal = "Paste your rows to see the results."; return out; }
@@ -124,7 +130,7 @@
       map = {}; ORDER.forEach(function (f, ix) { if (ix < hdr.length) map[f] = ix; });
       out.ignored = []; start = h;
     }
-    out.map = map;
+    out.map = map; out.capped = P.more || 0;
     var width = hdr.length, seen = 0;
     for (i = start; i < rows.length; i++) {
       var cells = rows[i];
@@ -244,7 +250,7 @@
       var sub = S.oldWins + " of " + S.count + " are better off in the old regime and " + S.newWins + " in the new" + (S.same ? ", and " + S.same + " pay the same either way" : "") +
         ". Choosing well saves " + T.money(S.newTax - S.best) + " compared with putting everyone in the new regime.";
       return {
-        verdict: "Tax of <em>" + T.money(S.best) + "</em> for " + S.count + (S.count === 1 ? " employee" : " employees") + ", with each in the cheaper regime",
+        verdict: "Tax of <em>" + T.money(S.best) + "</em> for " + S.count + (S.count === 1 ? " employee" : " employees") + (A.capped ? " (first " + MAXROWS.toLocaleString("en-IN") + " rows only; " + A.capped.toLocaleString("en-IN") + " more left out)" : "") + ", with each in the cheaper regime",
         sub: sub, cmp: cmp, table: table, html: html, notes: notes, csv: csv, n: n,
         text: "Bulk tax, tax year 2026-27: " + S.count + " employees, total tax " + T.money(S.best) + " in the cheaper regime for each; monthly TDS " + T.money(S.tds) + ".",
         share: "Bulk tax calculator for HR teams and CAs: tax for a whole payroll in both regimes."

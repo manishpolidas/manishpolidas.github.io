@@ -1,0 +1,10 @@
+{
+ "page": "salary-slip-decoder/",
+ "fn": "",
+ "cases": [
+  {
+   "name": "tb-fav saved as null, {} , 5 or a non-array does not throw: T.favs() gives an empty array",
+   "eval": "var out=[]; ['null','{}','5','{\"a\":1}','\"s\"','[1,\"x\"]'].forEach(function(v){localStorage.setItem('tb-fav',v); var a=TB.T.favs(); if(!Array.isArray(a)) out.push(v);}); localStorage.removeItem('tb-fav'); out.length ? 'bad: '+out.join() : TB.T.favs().length===0"
+  }
+ ]
+}

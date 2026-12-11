@@ -2,7 +2,7 @@
 February, and the monthly TDS before and after declaring. Script: static/t/pd-declare.js.
 
 Figures come from the site's own tax engine (static/tax.js) and its shared limits. The number of the employer's declaration form
-under the Income-tax Rules, 2026 was not confirmed from the repo's data, so the page says "Form 12BB (old numbering; check the
+under the Income-tax Rules, 2026 matches the site's other pages (Form 124, earlier Form 12BB; check the
 current form your employer uses)"."""
 
 VERIFIED = "2026-12-11"
@@ -70,7 +70,7 @@ def tools(ui):
         sections=[
             ("How it works", ui.steps([
                 ("Declare early", "At the start of the year you tell payroll your regime and what you plan to invest or pay. Under section 392 of the Act your employer works TDS from this. "
-                                  "The form is Form 12BB (old numbering; check the current form your employer uses)."),
+                                  "The form is Form 124 (earlier Form 12BB; your employer may use its own version)."),
                 ("Payroll deducts on the plan", "Without a declaration the old regime gets only the standard deduction, so more tax is cut each month."),
                 ("Send proofs", "In January and February most employers ask for proofs. Your employer sets the date. Anything unproven is taxed in the last months."),
                 ("Fix it in your return", "If you missed a proof or a date, you can still claim what you are due in your income tax return, with the documents.")])),

@@ -105,7 +105,7 @@
     if (!v._given.paid && elapsed) hint += "TDS so far is a guess. Put the figure from your payslip for a sharper estimate.";
 
     var checks = [
-      ["Fill in the declaration (Form 12BB, old numbering; check the current form your employer uses) at the start of the year, with your regime", "April to June, usually. Your employer sets the date."],
+      ["Fill in the declaration (Form 124, earlier Form 12BB) at the start of the year, with your regime", "April to June, usually. Your employer sets the date."],
       ["Keep rent receipts and the landlord’s PAN if rent is over ₹1 lakh a year", "Proofs: January to February. Your employer sets the date."],
       ["Gather premium receipts, PPF and ELSS statements, fee receipts", "Proofs: January to February. Your employer sets the date."],
       ["Get the home-loan interest certificate from your lender", "Usually available after 31 March; ask for a provisional one for payroll."],
@@ -141,7 +141,7 @@
         ["Monthly TDS after declaring", "Tax left over " + left + " month" + (left === 1 ? "" : "s"), aftM]
       ],
       notes: ["Information, not advice: your employer’s payroll works the final TDS from its own records and the form you give it.",
-        "Form 12BB (old numbering; check the current form your employer uses). Limits are the site’s figures for the year shown; see sources.",
+        "Form 124 (earlier Form 12BB; your employer may use its own version). Limits are the site’s figures for the year shown; see sources.",
         "Items that do not count in your regime are listed at zero so you can see what you would leave out."],
       n: { counted: counted, hraEx: hraEx, c80: c80d, nps: nps, d80: d80, d80p: d80p, home: home, enps: enps, left: left, beforeAnn: beforeAnn,
         afterAnn: afterAnn, afterOld: afterOld, afterNew: afterNew, paid: paid, nowM: nowM, aftM: aftM, saveM: saveM, saveY: saveY, bm: bm, rows: rows.length },

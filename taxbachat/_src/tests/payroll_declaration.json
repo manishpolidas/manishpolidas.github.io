@@ -40,6 +40,6 @@
      "eval": "(function(){var f=TB.payroll.monthsLeft; return f('2026-12-11','2026-27')===4 && f('2026-04-01','2026-27')===12 && f('2027-03-31','2026-27')===1 && f('2027-04-01','2026-27')===0 || 'got '+[f('2026-12-11','2026-27'),f('2026-04-01','2026-27'),f('2027-03-31','2026-27'),f('2027-04-01','2026-27')]})()"},
     {"name": "The sheet names the form as the old numbering",
      "in": {"salary": 1800000, "months": 12},
-     "expect": {"notes": "~Form 12BB (old numbering; check the current form your employer uses)"}}
+     "expect": {"notes": "~Form 124 (earlier Form 12BB; your employer may use its own version)"}}
   ]
 }

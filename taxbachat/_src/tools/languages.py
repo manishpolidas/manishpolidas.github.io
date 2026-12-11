@@ -2,6 +2,9 @@
 Each guide is built from the same five sections by one template; the words live in _lang_<code>.py.
 Every figure comes from data/*.py or TOOLS.md. See _src/TOOLS.md."""
 import importlib
+import re
+
+import config as C
 
 ORDER = ["hi", "ta", "te", "bn", "mr", "gu", "kn", "ml"]
 NOTE_EN = "This is a simple guide. The English pages are the full reference; if they differ, follow the English page."
@@ -79,7 +82,19 @@ def _links(ui, L, text):
     text = ui.E(text)
     for t, h in m.items():
         text = text.replace(t, h)
-    return text
+    return _en(text)
+
+
+def _en(html):
+    """Mark an English term in brackets, such as (taxable income), as English inside a translated page."""
+    return re.sub(r"\(([A-Za-z][A-Za-z0-9 .,/&'-]*)\)", r'(<span lang="en-IN">\1</span>)', html)
+
+
+def _hreflang(mods):
+    """Alternate links for the eight guides, the English index and x-default."""
+    out = "".join(f'<link rel="alternate" hreflang="{c}" href="{C.SITE}/{c}/">' for c in ORDER if c in mods)
+    return (out + f'<link rel="alternate" hreflang="en-IN" href="{C.SITE}/languages/">'
+            f'<link rel="alternate" hreflang="x-default" href="{C.SITE}/languages/">')
 
 
 def _ul(ui, L, items, tag="ul"):
@@ -94,12 +109,15 @@ def _guide(ui, mods, c):
     brks = ""
     for slug, nat, text in s2["items"]:
         eng = ui.BYSLUG[slug]["name"]
-        brks += (f'<div class="lang-brk"><h3>{ui.brk(slug, f"{nat} ({eng})")}</h3>'
+        brks += (f'<div class="lang-brk"><h3><a href="{ui.BYSLUG[slug]["url"]}">{ui.E(nat)} '
+                 f'(<span lang="en-IN">{ui.E(eng)}</span>)</a></h3>'
                  f'<p>{_links(ui, L, text)}</p></div>')
     dates = "".join(f"<li><b>{E(d)}</b><span>{_links(ui, L, t)}</span></li>" for d, t in s3["rows"])
+    crumb = ui.crumb((ui.BASE + "languages/", "Languages"), (None, L["native"]))
+    crumb = crumb.replace("<nav ", '<nav lang="en-IN" ', 1)
     body = (
         f'<article class="bp lang-g" lang="{c}">'
-        f'{ui.crumb((ui.BASE + "languages/", "Languages"), (None, L["native"]))}'
+        f'{crumb}'
         f'<h1 class="lang-h1">{E(L["h1"])}</h1><p>{E(L["lede"])}</p>'
         f'{sw}'
         f'<div class="lang-note"><p>{E(L["note"])}</p><p lang="en-IN">{E(NOTE_EN)}</p></div>'
@@ -115,9 +133,10 @@ def _guide(ui, mods, c):
         f'<section id="help"><h2>{E(s5["h"])}</h2>{_ul(ui, L, s5["help"])}'
         f'<div class="lang-warn"><h3>{E(s5["scam_h"])}</h3>{_ul(ui, L, s5["scam"])}</div></section>'
         f'<p class="small">{E(L["foot"])}</p>'
+        f'<p class="small" lang="en-IN">Last checked: {ui.date_words(CHECKED)}.</p>'
         f'{sw}</article>'
     )
-    return dict(rel=f"{c}/", title=L["title"], desc=L["desc"], body=body, css=CSS, lang=c)
+    return dict(rel=f"{c}/", title=L["title"], desc=L["desc"], body=body, css=CSS, lang=c, head=_hreflang(mods), modified=CHECKED)
 
 
 def _index(ui, mods):
@@ -141,9 +160,9 @@ def _index(ui, mods):
         f'{ui.tool("old-vs-new", "old vs new regime calculator")} and a page for every tax break.</p>'
         f'</article>'
     )
-    return dict(rel="languages/", title="Tax guides in Hindi, Tamil, Telugu, Bengali, Marathi, Gujarati, Kannada and Malayalam | TaxBachat",
+    return dict(rel="languages/", title="Income tax guides in 8 Indian languages | TaxBachat",
                 desc="Simple income tax guides for salaried people in eight Indian languages, for tax year 2026-27.",
-                body=body, css=CSS, lang="en-IN")
+                body=body, css=CSS, lang="en-IN", head=_hreflang(mods), modified=CHECKED)
 
 
 def pages(ui):

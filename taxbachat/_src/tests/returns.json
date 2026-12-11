@@ -296,6 +296,10 @@
   {
    "name": "2026-27: revised until 31 Mar 2028, belated to 31 Dec 2027",
    "eval": "(function(){var V=function(o){var v={_given:{}};for(var k in o){v[k]=o[k];v._given[k]=true}return v};var r=TB.ret.checker(V({\"yr\": \"2026-27\", \"status\": \"filed\", \"fix\": \"less\", \"sit\": \"none\", \"when\": \"2027-05-01\"}));var o=[(function(){var x=r.n.route;return x===\"revise\"||'n.route: got '+JSON.stringify(x)})(),(function(){var x=r.n.reviseOpen;return x===1||'n.reviseOpen: got '+JSON.stringify(x)})(),(function(){var x=r.n.belated;return x===Date.UTC(2027,11,31)||'n.belated: got '+JSON.stringify(x)})()].filter(function(z){return z!==true});return o.length?o.join('; '):true})()"
+  },
+  {
+   "name": "Interest on unpaid 1,23,456 for 1 month is rounded down to 100: 1,23,400 x 1% = 1,234",
+   "eval": "(function(){var r=TB.ret.late({_given:{inc:1,unpaid:1,fdate:1},yr:\"2025-26\",kind:\"sal\",inc:1200000,unpaid:123456,fdate:\"2026-08-01\"});return r.n.interest===1234||'interest: got '+r.n.interest})()"
   }
  ]
 }

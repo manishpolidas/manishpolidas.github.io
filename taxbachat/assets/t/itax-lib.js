@@ -94,7 +94,9 @@
     };
     if (sat > 0 && d) {
       add(start, d, short);
-      if (short - sat > 0 && end > d) add(X.next(d), end, short - sat);
+      // The month the tax is paid in is charged on the full shortfall, so the rest runs from the next 1st.
+      var p = P(d), nm = new Date(Date.UTC(p[0], p[1], 1)).toISOString().slice(0, 10);
+      if (short - sat > 0 && end >= nm) add(nm, end, short - sat);
     } else add(start, end, short);
     r.total = X.sum(r.parts.map(function (p) { return p.interest; }));
     return r;
@@ -108,7 +110,13 @@
     if (!X.ok(o.due) || !X.ok(o.filed) || o.filed <= o.due) return r;
     r.amt = X.down100((o.tax || 0) - (o.satBefore || 0));
     r.months = X.months(X.next(o.due), o.filed);
-    r.total = r.amt * 0.01 * r.months;
+    r.m1 = r.months; r.rem = r.amt;
+    // Tax paid after the due date but by the day of filing: the month it is paid in is charged on the full amount.
+    if (o.paid > 0 && X.ok(o.paidOn) && o.paidOn > o.due && o.paidOn <= o.filed) {
+      r.m1 = Math.min(r.months, X.months(X.next(o.due), o.paidOn));
+      r.rem = X.down100(Math.max(0, (o.tax || 0) - (o.satBefore || 0) - o.paid));
+    }
+    r.total = r.amt * 0.01 * r.m1 + r.rem * 0.01 * (r.months - r.m1);
     return r;
   };
 })();

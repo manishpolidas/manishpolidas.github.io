@@ -192,6 +192,16 @@
    "expect": {
     "verdict": "~Slab rates"
    }
+  },
+  {
+   "name": "Director's fee 30,000: no threshold, 10% = 3,000",
+   "in": {
+    "pay": "dir",
+    "amt": 30000
+   },
+   "expect": {
+    "n.tds": 3000
+   }
   }
  ]
 }

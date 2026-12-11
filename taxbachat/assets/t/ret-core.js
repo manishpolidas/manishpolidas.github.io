@@ -127,7 +127,8 @@
       if (paidOn < start) { rem = Math.max(0, unpaid - paid); m1 = 0; }
       else { m1 = Math.min(tot, R.months(start, paidOn)); rem = Math.max(0, unpaid - paid); }
     }
-    return { months: tot, interest: round(unpaid * 0.01 * m1 + rem * 0.01 * (tot - m1)) };
+    var d100 = function (n) { return n > 0 ? Math.floor(n / 100 + 1e-9) * 100 : 0; };
+    return { months: tot, interest: round(d100(unpaid) * 0.01 * m1 + d100(rem) * 0.01 * (tot - m1)) };
   };
   R.late = function (v) {
     var yr = v.yr === "2026-27" ? "2026-27" : "2025-26", kind = v.kind === "biz" || v.kind === "aud" ? v.kind : "sal";

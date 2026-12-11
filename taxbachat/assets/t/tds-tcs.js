@@ -12,7 +12,7 @@
     tour: [0.02, "an overseas tour package", "all"],
     oth: [0.20, "other purposes under the LRS", "lrs"],
     car: [0.01, "a motor vehicle over ₹10 lakh", "car"],
-    lux: [0.01, "luxury goods of ₹10 lakh or more", "car"],
+    lux: [0.01, "luxury goods of ₹10 lakh or more", "lux"],
     min: [0.02, "liquor, scrap, timber, tendu leaves, minerals, parking, toll or mining", "all"]
   };
 
@@ -29,6 +29,8 @@
         why = base ? "only the part of this year’s LRS payments above ₹10 lakh is taxed" : "your LRS payments this year are within ₹10 lakh";
       } else if (k[2] === "car") {
         if (amt > LRS_LIMIT) { base = amt; why = "the price is above ₹10 lakh, so TCS is on the whole price"; } else why = "the price is ₹10 lakh or less";
+      } else if (k[2] === "lux") {
+        if (amt >= LRS_LIMIT) { base = amt; why = "the price is ₹10 lakh or more, so TCS is on the whole price"; } else why = "the price is under ₹10 lakh";
       } else { base = amt; why = "no limit: TCS from the first rupee"; }
       var noPan = v.pan === "n", eff = rate;
       if (noPan && rate > 0) eff = Math.min(0.2, Math.max(2 * rate, 0.05));

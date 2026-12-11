@@ -1,0 +1,14 @@
+{
+ "page": "health-insurance-cover-calculator/",
+ "fn": "tax.compute",
+ "cases": [
+  {
+   "name": "G13-3: the ages list (non-personal text) goes into the link",
+   "eval": "(function(){var e=document.getElementById('ages'); e.value='41, 39, 6'; e.dispatchEvent(new Event('input',{bubbles:true})); var l=TB.T.link(); return /ages=41%2C%2039%2C%206/.test(l) || l})()"
+  },
+  {
+   "name": "G13-a: 100000 years is capped, no Infinity in the answer",
+   "eval": "(function(){var e=document.getElementById('years'); e.value='100000'; e.dispatchEvent(new Event('input',{bubbles:true})); var t=document.getElementById('tout').textContent+document.getElementById('tv').textContent; return !/Infinity/.test(t) || t.slice(0,200)})()"
+  }
+ ]
+}

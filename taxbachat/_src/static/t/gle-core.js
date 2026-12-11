@@ -75,7 +75,7 @@
     });
     L.push("END:VCALENDAR");
     var a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([L.join("\r\n")], { type: "text/calendar" }));
+    a.href = URL.createObjectURL(new Blob([L.map(TB.icsFold).join("\r\n") + "\r\n"], { type: "text/calendar" }));
     a.download = filename || "taxbachat.ics";
     document.body.appendChild(a);
     a.click();

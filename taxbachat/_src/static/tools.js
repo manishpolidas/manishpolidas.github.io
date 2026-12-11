@@ -73,7 +73,7 @@
   T.csv = function (rows, name) {
     var q = function (c) {
       c = c == null ? "" : String(c);
-      if (/^[=+\-@\t\r]/.test(c) && !/^-?[\d,]*\.?\d+$/.test(c)) c = "'" + c;   // stop spreadsheets running typed text as a formula
+      if (/^[=+\-@\t\r]/.test(c) && !/^-?[\d,]*\.?\d+%?$/.test(c)) c = "'" + c;   // stop spreadsheets running typed text as a formula
       return /[",\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; };
     var text = "﻿" + rows.map(function (r) { return r.map(q).join(","); }).join("\r\n");
     var a = D.createElement("a");
@@ -369,9 +369,11 @@
     }
     document.addEventListener("tb-year", function () { followYear(); run(); });
 
+    var yearUsed = !!cfg.followYear;   // does this tool's answer depend on the tax year? (set once its calculation reads TB.year)
     function run() {
-      var v = T.read(form), r;
+      var v = T.read(form), r, yc = TB.yc || 0;
       try { r = cfg.calc(v) || { empty: true }; } catch (e) { console.error(e); r = { empty: true, emptySub: "Something went wrong with these numbers." }; }
+      if ((TB.yc || 0) > yc) yearUsed = true;
       ctx.v = v; ctx.last = r;
       paint(r);
       if (cfg.followYear) {
@@ -443,20 +445,20 @@
     function link() {
       var p = [];
       fields(form).forEach(function (f) {
-        if (f.el.hasAttribute("data-noshare") || f.kind === "text") return;   // free text (names, contacts, notes) never goes into a link
+        if (f.el.hasAttribute("data-noshare") || f.el.tagName === "TEXTAREA") return;   // personal free text (names, contacts, notes) is marked data-noshare and never goes into a link
         var x = raw(f);
-        if (x !== def(f)) p.push(encodeURIComponent(f.id) + "=" + encodeURIComponent(f.kind === "num" ? String(TB.tax.parse(x, { dec: f.el.hasAttribute("data-dec"), neg: f.el.hasAttribute("data-neg") })) : x));
+        if (x !== def(f) || (f.id === "year" && f.kind === "sel")) p.push(encodeURIComponent(f.id) + "=" + encodeURIComponent(f.kind === "num" ? String(TB.tax.parse(x, { dec: f.el.hasAttribute("data-dec"), neg: f.el.hasAttribute("data-neg") })) : x));
       });
-      if (TB.year) p.push("ty=" + encodeURIComponent(TB.year()));
+      if (TB.year && yearUsed) p.push("ty=" + encodeURIComponent(TB.year()));
       return TB.site + "/" + slug + "/" + (p.length ? "?" + p.join("&") : "");
     }
     T.link = link;
     function text(r) {
-      if (r.text) return r.text + "\n\nWorked on tax year " + (TB.year ? TB.year() : "") + ". " + link();
+      if (r.text) return r.text + "\n\n" + (yearUsed ? "Worked on tax year " + TB.year() + ". " : "") + link();
       var L = [T.strip(r.verdict)];
       if (r.sub) L.push(T.strip(r.sub));
       (r.rows || []).filter(Boolean).forEach(function (x) { L.push(T.strip(x[0]) + ": " + T.strip(T.val(x[1]))); });
-      L.push("", "Worked on tax year " + (TB.year ? TB.year() : "") + ". From TaxBachat: " + link());
+      L.push("", (yearUsed ? "Worked on tax year " + TB.year() + ". " : "") + "From TaxBachat: " + link());
       return L.join("\n");
     }
 
@@ -486,8 +488,10 @@
       F.forEach(function (f) { var pk = f.el.getAttribute("data-p"); if (pk && pr2[pk] != null && pr2[pk] !== "") put(f, pr2[pk]); });
     }
     var ty = P.get("ty");
-    if (ty && TB.setYear && TB.years && TB.years.indexOf(ty) >= 0 && TB.year() !== ty) TB.setYear(ty);   // a shared link keeps its year
-    else if (!hasShared) followYear();
+    if (ty && TB.setYear && TB.years && TB.years.indexOf(ty) >= 0 && TB.year() !== ty) {
+      TB.setYear(ty, true);   // a shared link keeps its year for this page view only; the visitor's own choice is not overwritten
+      if (hasShared) Object.keys(shared).forEach(function (k) { if (byId[k]) put(byId[k], shared[k]); });   // the link's own values win over the year follow
+    } else if (!hasShared) followYear();
     if (hasShared) history.replaceState(null, "", location.pathname + location.hash);
     form.querySelectorAll("details").forEach(function (d) {
       if (d.querySelector("input,select,textarea") && fields(d).some(function (f) { var x = raw(f); return x !== def(f); })) d.open = true;

@@ -1,0 +1,14 @@
+{
+ "page": "tds-rate-finder/",
+ "fn": "tax.compute",
+ "cases": [
+  {
+   "name": "G13-4: the search word goes into the link",
+   "eval": "(function(){var e=document.getElementById('q'); e.value='rent'; e.dispatchEvent(new Event('input',{bubbles:true})); return /[?&]q=rent/.test(TB.T.link()) || TB.T.link()})()"
+  },
+  {
+   "name": "G13-13: CSV keeps negative percentages as numbers",
+   "eval": "(function(){var o=null,B=Blob; window.Blob=function(p,x){o=p[0];return new B(p,x)}; TB.T.csv([['-12.5%','=x','-abc']],'a.csv'); window.Blob=B; return /-12\\.5%,'=x,'-abc/.test(o) || o})()"
+  }
+ ]
+}

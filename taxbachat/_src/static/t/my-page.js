@@ -729,9 +729,15 @@
     var base = { salary: S, age: TB.tax.parse(p.age) || 0, resident: p.res !== "nr" };
     return { "new": TB.tax.marginal(Object.assign({ regime: "new" }, base), 10000), old: TB.tax.marginal(Object.assign({ regime: "old" }, base), 10000) };
   }
+  // The person's own tax on salary alone, in their regime (new if not set): no break can save more than this.
+  function auTax(p) {
+    var S = TB.tax && TB.tax.parse(p.salary);
+    if (!S || !TB.tax.compute) return null;
+    try { return TB.tax.compute({ regime: p.regime === "old" ? "old" : "new", salary: S, age: TB.tax.parse(p.age) || 0, resident: p.res !== "nr" }).total; } catch (e) { return null; }
+  }
   function auditNow(store) {
     var cur = my.activeProfile(P);
-    var a = my.audit.run({ breaks: auBreaks(), store: store || read(), profile: cur.p, marg: auMarg(cur.p) });
+    var a = my.audit.run({ breaks: auBreaks(), store: store || read(), profile: cur.p, marg: auMarg(cur.p), tax: auTax(cur.p) });
     a.name = cur.name;
     a.hasSalary = !!(TB.tax && TB.tax.parse(cur.p.salary));
     return a;
@@ -752,7 +758,7 @@
       }).join("") + "</div>" + '<p class="small">' + (m.who ? 'You chose these. <button type="button" class="lnk" id="my-au-auto">Use my profile instead</button>' :
         (a.who.length ? "Picked from your profile: " + esc(a.who.map(function (k) { return who[k] || k; }).join(", ")) + ". Press any to change." : "Nothing is picked, so every break counts. Add your salary and rent to your profile, or pick yours.")) + "</p>";
     var rows = a.list, show = auAll ? rows : rows.slice(0, AU_SHOW);
-    var sum = '<p class="my-au-tot">Still on the table: up to <b>' + inr(a.total) + "</b> a year" + (a.mar31 ? ", of which <b>" + inr(a.mar31) + "</b> by 31 March" : "") + ".</p>" +
+    var sum = '<p class="my-au-tot">Still on the table: up to <b>' + inr(a.total) + "</b> a year" + (a.capped ? " (up to your whole tax of <b>" + inr(a.tax) + "</b>)" : "") + (a.mar31 ? ", of which <b>" + inr(a.mar31) + "</b> by 31 March" : "") + ".</p>" +
       (a.event ? '<p class="small">Breaks that depend on a sale, retirement or other event, worth up to ' + inr(a.event) + " if they happen, are listed last and not counted.</p>" : "");
     sum += '<p class="small">' + plural(a.list.length, "break") + " that fit you, marked Interested or not yet decided" +
       (a.skipped ? "; " + plural(a.skipped, "more is", "more are") + " left out because of your who, or because " + (a.regime ? "it doesn’t work in the " + a.regime + " regime" : "of the regime") : "") + ". " +
@@ -822,7 +828,7 @@
     var h = '<p class="small">Made on ' + my.dateWords(Date.now()) + " from TaxBachat, " + E(TB.site) + "/my/. Information, not advice: check with a chartered accountant before you act.</p>";
     h += "<section><h2>My tax plan, tax year " + E(YEAR) + "</h2><p>Profile: " + E(a.name) + (a.regime ? ", " + E(a.regime) + " regime" : "") + ". Applied " + a.counts.a +
       ", not applicable " + a.counts.n + ", interested " + a.counts.i + ", not yet decided " + a.counts.u + ".</p>" +
-      "<p><b>Still on the table: up to " + inr(a.total) + " a year</b>" + (a.mar31 ? ", of which " + inr(a.mar31) + " by 31 March." : ".") +
+      "<p><b>Still on the table: up to " + inr(a.total) + " a year" + (a.capped ? " (up to your whole tax of " + inr(a.tax) + ")" : "") + "</b>" + (a.mar31 ? ", of which " + inr(a.mar31) + " by 31 March." : ".") +
       (a.event ? " Breaks that depend on an event (a sale, retirement) come on top: up to " + inr(a.event) + ", not counted." : "") + "</p></section>";
     h += "<section><h2>What to do, 31 March first</h2>" + (a.list.length ? T.table({ head: ["Break", "Your status", "Do it by", "Saves a year"],
       rows: a.list.map(function (r) { return [E(r.name), E(my.audit.NAMES[r.st]), E(r.event ? "If it happens: " + (r.dlText || "an event") : r.dlText ? r.dlText.replace(/^at /, "") : "Any time"), r.saving || "Depends"]; }),

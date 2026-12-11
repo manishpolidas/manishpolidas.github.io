@@ -875,7 +875,7 @@ def build_home():
         f'<span class="acts"><button class="lnk" id="clear" hidden>Clear filters</button>'
         f'<button class="lnk" data-copy="list">Copy this list for my agent</button></span></div>'
         f'<div class="plate sheet" id="rows"><div id="stsec" hidden></div><div class="head"><span>On the scale</span>'
-        f'<span>Break</span><span>Up to, a year</span></div><div id="fed">{"".join(row(b) for b in BR)}</div></div>'
+        f'<span>Break</span><span>Most it saves</span></div><div id="fed">{"".join(row(b) for b in BR)}</div></div>'
         f'<p class="none" id="nothing" hidden>Nothing matches. Try fewer filters, a section like 80C, or a plainer word.</p>'
         f'<p class="tags" style="margin-top:16px">Figures are for tax year {C.TAX_YEAR} under the Income-tax Act, 2025, at the '
         f'30% slab plus 4% cess unless the row says otherwise, before surcharge. Information, not advice.</p></div></div>'
@@ -923,13 +923,13 @@ def dial(b):
     if not b["upto"]:
         word = "Tax-free later" if b["kind"] == "Tax-free later" else "Depends"
         sub = E(b["basis"]) if b["basis"] else "on your own numbers."
-        return f'<div class="dial"><small>Up to, a year</small><b class="word">{word}</b><p>{sub}</p></div>'
+        return f'<div class="dial"><small>Most it saves</small><b class="word">{word}</b><p>{sub}</p></div>'
     ticks = "".join(f"M{pos(x['upto']) * 600:.1f} 26v10" for x in FIG if x is not b)
     x = pos(b["upto"]) * 600
     rw = rate_words(b["rate"], b["basis"])
     labels = "".join(f'<span style="left:{pos(v) * 100:.2f}%">{t}</span>'
                      for v, t in ((1e3, "₹1,000"), (1e4, "₹10k"), (1e5, "₹1 lakh"), (1e6, "₹10 lakh"), (1e7, "₹1 crore")))
-    return (f'<div class="dial"><small>Up to, a year</small><b>{inr(b["upto"])}</b>'
+    return (f'<div class="dial"><small>Most it saves, {per(b)}</small><b>{inr(b["upto"])}</b>'
             f'<p>{E(b["basis"])}{", " + rw if rw else ""}, before surcharge. Number {b["rank"]} of the {len(FIG)} with a figure.</p>'
             f'<svg viewBox="0 0 600 42" preserveAspectRatio="none" aria-hidden="true"><path d="M0 36h600" stroke="#000" '
             f'stroke-width="1.4"/><path d="{ticks}" stroke="#585D65" stroke-width="1" opacity=".55"/>'
@@ -1249,6 +1249,9 @@ def fld(fid, label, small="", ph="0", *, dec=False, neg=False, p=None, val="", k
     a = (" data-dec" if dec else "") + (" data-neg" if neg else "") + _pa(p)
     a += f' data-kind="{kind}"' if kind != "num" else ((' inputmode="numeric"' if fid.endswith("age") else ' inputmode="decimal"') if not neg else "")
     a += f' value="{E(val)}"' if val != "" else ""
+    # Free text (names, companies, contacts) never goes into a share link; only searches, age lists and countries may.
+    if kind == "text" and not (fid in ("q", "ages", "pages") or fid.startswith("ctry_")):
+        a += " data-noshare"
     return (f'<div class="fld"><label for="{fid}">{label}{_sm(small)}</label>'
             f'<input type="text" id="{fid}" placeholder="{ph}" autocomplete="off"{a}></div>')
 

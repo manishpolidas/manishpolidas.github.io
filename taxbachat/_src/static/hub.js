@@ -27,14 +27,21 @@
   var q = $("tq");
   if (!q) return;
   var mine = ["tfavs", "trec"].filter(function (id) { return $(id) && !$(id).hidden; });
-  var norm = function (s) { return s.toLowerCase().replace(/[^a-z0-9₹ ]+/g, " ").replace(/\s+/g, " ").trim(); };
+  var norm = function (s) {
+    return s.toLowerCase().replace(/(\d)\s*-\s*([a-z])/g, "$1$2").replace(/\b(section|sec|u\/s)\b\.?/g, " ").replace(/[^a-z0-9₹ ]+/g, " ").replace(/\s+/g, " ").trim();
+  };
+  var loose = function (s) { return s.toLowerCase().replace(/[^a-z0-9₹]/g, ""); };
+  var SYN = { kiraya: ["rent"], mediclaim: ["health insurance", "mediclaim"], bima: ["insurance"] };
   function filter() {
     var words = norm(q.value).split(" ").filter(Boolean), any = false;
     D.querySelectorAll(".tgrp").forEach(function (g) {
       var n = 0;
       g.querySelectorAll(".tcards a").forEach(function (a) {
-        var k = a.getAttribute("data-k") || "";
-        var hit = words.every(function (w) { return k.indexOf(w) >= 0; });
+        var k = a.getAttribute("data-k") || "", kl = loose(k);
+        // each word may be a little misspelt (a missing last letter or two on a long word), and punctuation is ignored
+        var hit = words.every(function (w) {
+          return (SYN[w] || [w]).some(function (x) { return k.indexOf(x) >= 0 || kl.indexOf(x) >= 0 || (x.length >= 6 && k.indexOf(x.slice(0, -2)) >= 0); });
+        });
         a.hidden = !hit;
         if (hit) n++;
       });

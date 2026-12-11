@@ -45,9 +45,9 @@
         sub = "Investments for tax year 2026-27 had to be made by 31 March 2027.";
       } else if (!total && !oldWins) {
         verdict = "The new regime is <em>cheaper</em> for you";
-        sub = "Filling every limit would still leave the old regime " + T.money(-gap) + " dearer.";
+        sub = gap === 0 ? "Filling every limit would leave the old regime costing the same as the new." : "Filling every limit would still leave the old regime " + T.money(-gap) + " dearer.";
       } else if (!oldWins) {
-        verdict = "Even filled up, the old regime costs <em>" + T.money(-gap) + " more</em>";
+        verdict = gap === 0 ? "Even filled up, the old regime <em>costs the same</em> as the new" : "Even filled up, the old regime costs <em>" + T.money(-gap) + " more</em>";
         sub = "The new regime is cheaper, so investing only to save tax is pointless. Do it only if you want the investment.";
       } else if (!fillable) {
         verdict = "You have used every limit";
@@ -73,7 +73,7 @@
           { cls: parents ? "" : "mu", cells: ["80D for parents" + (parents ? "" : " (not counted)"), dP, roomP, rows[2].lose] },
           ["NPS 80CCD(1B)", nps, roomN, rows[3].lose]
         ], foot: ["All four together", c80in + dS + dP + nps, fillable, total] },
-        cmp: [{ label: "Old regime, as you are now", value: cur }, { label: "Old regime, all gaps filled", value: full, win: oldWins }, { label: "New regime", value: newT, win: !oldWins }],
+        cmp: [{ label: "Old regime, on what you have claimed so far", value: cur }, { label: "Old regime, all gaps filled", value: full, win: oldWins }, { label: "New regime", value: newT, win: !oldWins }],
         html: html,
         hint: oldWins ? "" : "<b>Do not invest only for the tax.</b> A 5-year lock-in or a policy you do not need costs more than the tax it saves.",
         work: [["Old-regime tax now", "Salary less ₹50,000 and your deductions of " + T.money(have), cur], ["Room left in the four limits", "80C, 80D, NPS", fillable],

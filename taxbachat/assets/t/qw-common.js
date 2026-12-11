@@ -21,6 +21,8 @@
         var mid = Math.floor((lo + hi) / 2);
         if (QW.tax("old", sal, age, mid) <= newT) hi = mid; else lo = mid;
       }
+      // A rupee short of a round figure (7,99,999) is a slab-edge artefact: show the round figure, which also costs no more.
+      if ((hi + 1) % 500 === 0 && QW.tax("old", sal, age, hi + 1) <= newT) hi += 1;
       return { d: hi, newT: newT, oldT: QW.tax("old", sal, age, hi) };
     },
     // Tax-free HRA: the least of HRA received, rent over 10% of basic, and 50% (8 big cities) or 40% of basic.

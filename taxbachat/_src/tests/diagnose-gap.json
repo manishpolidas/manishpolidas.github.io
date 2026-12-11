@@ -111,7 +111,7 @@
    }
   },
   {
-   "name": "14L band: new regime with meal and NPS is nil, so the old regime can’t win and old-only checks (rent, loan, 80D, parents, NPS, 80C, LTA) score full. 15 + 10+10+10+5+10+10 + meal 0 + employer NPS 0 + LTA 3 + 0 + 0 = 73. Gap: 81,900 now, nil after meal and NPS: 81,900",
+   "name": "14L band: new regime with meal and NPS is nil, so the old regime can’t win and old-only checks (rent, loan, 80D, parents, NPS, 80C, LTA) score full. 15 + 10+10+10+5+10+10 + meal 0 + employer NPS 0 + LTA 3 + 0 + 0 = 73, held down to 70 because the 81,900 gap is over 50,000. Gap: 81,900 now, nil after meal and NPS: 81,900",
    "in": {
     "band": "1400000",
     "regime": "new",
@@ -125,7 +125,7 @@
     "adv": "notpaying"
    },
    "expect": {
-    "n.score": 73,
+    "n.score": 70,
     "n.oldCan": 0,
     "n.gap": 81900,
     "n.lta": 3,
@@ -149,6 +149,7 @@
   {
    "name": "The card and share text never carry the salary, a band or any rupee figure",
    "eval": "(function(){var r=TB.calc['tax-gap-score'](Object.assign({_given:{}},{\"band\": \"1750000\", \"regime\": \"new\", \"rent\": \"none\", \"loan\": \"none\", \"d80\": \"none\", \"d80p\": \"none\", \"nps\": \"no\", \"c80\": \"none\", \"f16\": \"yes\", \"adv\": \"noother\"},{meal:false,enps:false,lta:false}));\nvar all=JSON.stringify(r.card)+r.share+r.text;\nif(/₹|lakh|crore|salary|1750000|17,50,000|31200|31,200/i.test(all))return 'leaks: '+all;\nreturn r.card.big==='55 / 100'||'card says '+r.card.big})()"
-  }
+  },
+  {"name": "Old regime at 10L with nothing claimed: new-regime tax is nil, so switching is worth the whole old-regime tax. The gap must show it (not Rs 0) and the score must not read 'Little left to find'", "in": {"rent": "none", "loan": "none", "d80": "none", "d80p": "none", "nps": "no", "c80": "none", "f16": "yes", "adv": "noother", "band": "1000000", "regime": "old"}, "eval": "(function(){var r=TB.calc['tax-gap-score'](Object.assign(TB.T.read(document.getElementById('tf')),{band:'1000000',regime:'old',rent:'none',loan:'none',d80:'none',d80p:'none',nps:'no',c80:'none',f16:'yes',adv:'noother'}));return (r.n.gap>=100000&&r.n.score<=60&&!/Little left/.test(r.sub))||'gap '+r.n.gap+' score '+r.n.score+' '+r.sub})()"}
  ]
 }

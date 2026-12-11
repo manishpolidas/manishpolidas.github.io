@@ -133,7 +133,8 @@
     return BYK;
   };
   var norm = function (s) { return String(s == null ? "" : s).toLowerCase().replace(/&/g, "").replace(/[^a-z0-9₹]+/g, " ").trim(); };
-  F.words = function (q) { return norm(q).split(" ").filter(function (w) { return w.length > 1 || /\d/.test(w); }); };
+  var STOP = " of from the on in my for and a an to is at by with "; // small words never narrow a search
+  F.words = function (q) { return norm(q).split(" ").filter(function (w) { return (w.length > 1 || /\d/.test(w)) && STOP.indexOf(" " + w + " ") < 0; }); };
   F.match = function (it, words) {
     var hay = " " + norm(it.n + " " + (it.kw || "") + " " + it.hl) + " ";
     return words.every(function (w) { return hay.indexOf(" " + w) >= 0; });

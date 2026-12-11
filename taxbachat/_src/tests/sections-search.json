@@ -1,0 +1,14 @@
+{
+ "page": "sections/",
+ "fn": "sections",
+ "cases": [
+  {
+   "name": "Searching 80C: the first visible row is section 80C itself, not a row whose cells only join up to '80c'",
+   "eval": "(function(){var q=document.getElementById('sq');q.value='80C';q.dispatchEvent(new Event('input'));var v=[].slice.call(document.querySelectorAll('#stab tbody tr')).filter(function(r){return !r.hidden});return (v.length>0&&/^80C/.test(v[0].cells[0].textContent.trim()))||(v.length+' rows, first '+(v[0]&&v[0].cells[0].textContent))})()"
+  },
+  {
+   "name": "Punctuation is ignored: 24b and 80-C and 80CCD 1B each find a row",
+   "eval": "(function(){var q=document.getElementById('sq'),bad=[];['24b','80-C','80CCD 1B'].forEach(function(s){q.value=s;q.dispatchEvent(new Event('input'));var n=[].slice.call(document.querySelectorAll('#stab tbody tr')).filter(function(r){return !r.hidden}).length;if(!n)bad.push(s)});return bad.length===0||'no match for '+bad.join(', ')})()"
+  }
+ ]
+}

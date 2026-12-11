@@ -1,0 +1,233 @@
+{
+ "page": "hi/hra-calculator/",
+ "fn": "hra-calculator",
+ "cases": [
+  {
+   "name": "Hindi page: labels in Hindi, lang=hi on the content, language switch both ways, hreflang alternates",
+   "eval": "(function(){var a=document.querySelector('article.hi-page');if(!a||a.getAttribute('lang')!=='hi')return 'no article with lang=hi';if(document.documentElement.lang!=='en-IN')return 'html lang is '+document.documentElement.lang;var dev=/[\\u0900-\\u097F]/,bad=[],n=0;a.querySelectorAll('.calc label').forEach(function(l){n++;var t=(l.childNodes[0]||{}).textContent||'';if(t.trim()&&!dev.test(t)&&/[a-z]{3}/.test(t))bad.push(t.trim().slice(0,40))});if(n<4)return 'only '+n+' labels';if(bad.length)return 'labels still in English: '+bad.join(' | ');if(!dev.test(a.querySelector('h1').textContent))return 'h1 not in Hindi';var sw=a.querySelector('.tlang a[hreflang=\"en-IN\"]');if(!sw||sw.getAttribute('href')!=='/taxbachat/hra-calculator/')return 'no link to the English page';var al=function(h){var e=document.querySelector('link[rel=\"alternate\"][hreflang=\"'+h+'\"]');return e&&e.getAttribute('href')};if(al('hi')!=='https://manishpolidas.github.io/taxbachat/hi/hra-calculator/'||al('en-IN')!=='https://manishpolidas.github.io/taxbachat/hra-calculator/'||al('x-default')!==al('en-IN'))return 'hreflang alternates wrong';var x=new XMLHttpRequest();x.open('GET','/taxbachat/hra-calculator/',false);x.send();var d=new DOMParser().parseFromString(x.responseText,'text/html');var back=d.querySelector('.tlang a[hreflang=\"hi\"]');if(!back||back.getAttribute('href')!=='/taxbachat/hi/hra-calculator/')return 'English page has no link to the Hindi page';if(!d.querySelector('link[rel=\"alternate\"][hreflang=\"hi\"]'))return 'English page has no hreflang=hi';if(!TB.hi||!document.getElementById('tb-hi'))return 'no Hindi table';var ext=[].slice.call(document.scripts).filter(function(s){return s.src&&s.src.indexOf(location.origin)!==0});if(ext.length)return 'script from another host';return true})()"
+  },
+  {
+   "name": "Same numbers as the English page. Nothing typed: no result yet",
+   "in": {},
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Same numbers as the English page. Example, 8 cities: least of HRA 3,00,000, rent 3,60,000 − 60,000 = 3,00,000, 50% of 6,00,000 = 3,00,000 → 3,00,000 tax-free. Old tax 14,50,000 → 2,57,400; with HRA 11,50,000 → 1,57,500 + cess = 1,63,800; new 14,25,000 → 93,750 + cess = 97,500",
+   "in": {
+    "basic": 600000,
+    "hra": 300000,
+    "rent": 360000,
+    "city": "metro",
+    "salary": 1500000
+   },
+   "expect": {
+    "n.ex": 300000,
+    "n.taxed": 0,
+    "n.oldNo": 257400,
+    "n.oldTax": 163800,
+    "n.saved": 93600,
+    "n.newTax": 97500
+   }
+  },
+  {
+   "name": "Same numbers as the English page. Same pay elsewhere: 40% of 6,00,000 = 2,40,000 is least; taxed 60,000; old 12,10,000 → 1,75,500 + cess = 1,82,520, saving 2,57,400 − 1,82,520 = 74,880",
+   "in": {
+    "basic": 600000,
+    "hra": 300000,
+    "rent": 360000,
+    "city": "other",
+    "salary": 1500000
+   },
+   "expect": {
+    "n.ex": 240000,
+    "n.taxed": 60000,
+    "n.c": 240000,
+    "n.oldTax": 182520,
+    "n.saved": 74880
+   }
+  },
+  {
+   "name": "Same numbers as the English page. Rent 50,000 is under 10% of 6,00,000 = 60,000: nothing tax-free, all 2,40,000 taxed",
+   "in": {
+    "basic": 600000,
+    "hra": 240000,
+    "rent": 50000,
+    "city": "metro"
+   },
+   "expect": {
+    "n.ex": 0,
+    "n.taxed": 240000,
+    "n.b": 0
+   }
+  },
+  {
+   "name": "Same numbers as the English page. Rent sets the limit: 3,00,000 − 72,000 = 2,28,000 under HRA 3,60,000 and 50% = 3,60,000; taxed 1,32,000; rent over ₹1 lakh needs the landlord's PAN",
+   "in": {
+    "basic": 720000,
+    "hra": 360000,
+    "rent": 300000,
+    "city": "metro"
+   },
+   "expect": {
+    "n.ex": 228000,
+    "n.taxed": 132000
+   }
+  },
+  {
+   "name": "Same numbers as the English page. DA counts: basic 5,00,000 + DA 1,00,000 = 6,00,000, so the same as the example: 3,00,000 tax-free",
+   "in": {
+    "basic": 500000,
+    "da": 100000,
+    "hra": 300000,
+    "rent": 360000,
+    "city": "metro"
+   },
+   "expect": {
+    "n.ex": 300000,
+    "n.b": 300000
+   }
+  },
+  {
+   "name": "Same numbers as the English page. Six months' rent: salary 12,00,000 × 6/12 = 6,00,000, HRA 3,00,000, rent 2,40,000 − 60,000 = 1,80,000 least; taxed 6,00,000 − 1,80,000 = 4,20,000",
+   "in": {
+    "basic": 1200000,
+    "hra": 600000,
+    "rent": 240000,
+    "months": 6,
+    "city": "metro"
+   },
+   "expect": {
+    "n.ex": 180000,
+    "n.taxed": 420000,
+    "n.months": 6
+   }
+  },
+  {
+   "name": "Same numbers as the English page. Moved mid-year: 4 months at 20,000 elsewhere (80,000 − 30,000 = 50,000 least) + 8 months at 35,000 in a big city (2,80,000 − 60,000 = 2,20,000 least) = 2,70,000; taxed 3,60,000 − 2,70,000 = 90,000",
+   "in": {
+    "how": "rows",
+    "basic": 900000,
+    "hra": 360000,
+    "pm_1": 4,
+    "pr_1": 20000,
+    "pc_1": "other",
+    "pm_2": 8,
+    "pr_2": 35000,
+    "pc_2": "metro"
+   },
+   "expect": {
+    "n.ex": 270000,
+    "n.taxed": 90000,
+    "n.rent": 360000,
+    "n.months": 12
+   }
+  },
+  {
+   "name": "Same numbers as the English page. Rows that add up to 8 + 6 = 14 months are refused",
+   "in": {
+    "how": "rows",
+    "basic": 900000,
+    "hra": 360000,
+    "pm_1": 8,
+    "pr_1": 20000,
+    "pm_2": 6,
+    "pr_2": 20000
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Same numbers as the English page. No HRA, 80GG: income 8,00,000 − 50,000 = 7,50,000; least of 2,40,000 − 75,000 = 1,65,000, 5,000 × 12 = 60,000, 25% = 1,87,500 → 60,000. Old tax 65,000 → 6,90,000: 50,500 + cess = 52,520, saving 12,480; new 7,25,000 → 0",
+   "in": {
+    "rent": 240000,
+    "salary": 800000
+   },
+   "expect": {
+    "n.gg": 60000,
+    "n.saved": 12480,
+    "n.oldTax": 52520,
+    "n.newTax": 0
+   }
+  },
+  {
+   "name": "Same numbers as the English page. 80GG with 25% binding: other income 2,00,000; least of 1,20,000 − 20,000 = 1,00,000, 60,000, 25% = 50,000 → 50,000",
+   "in": {
+    "rent": 120000,
+    "other": 200000
+   },
+   "expect": {
+    "n.gg": 50000,
+    "n.l3": 50000
+   }
+  },
+  {
+   "name": "Same numbers as the English page. 80GG for 6 months: income 9,50,000; least of 1,50,000 − 95,000 = 55,000, 5,000 × 6 = 30,000, 2,37,500 → 30,000",
+   "in": {
+    "rent": 150000,
+    "months": 6,
+    "salary": 1000000
+   },
+   "expect": {
+    "n.gg": 30000,
+    "n.l2": 30000
+   }
+  },
+  {
+   "name": "Same numbers as the English page. 80GG needs some income to work on",
+   "in": {
+    "rent": 120000
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Same numbers as the English page. Gross 5,00,000 below basic 6,00,000 + HRA 3,00,000 is impossible",
+   "in": {
+    "basic": 600000,
+    "hra": 300000,
+    "rent": 300000,
+    "salary": 500000
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Same numbers as the English page. HRA and rent but no basic pay: the limits can't be worked out",
+   "in": {
+    "hra": 300000,
+    "rent": 300000
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Same numbers as the English page. HRA but no rent: all 3,00,000 taxed",
+   "in": {
+    "basic": 600000,
+    "hra": 300000
+   },
+   "expect": {
+    "n.ex": 0,
+    "n.taxed": 300000
+   }
+  },
+  {
+   "name": "Same numbers as the English page. 13 months in a year is refused",
+   "in": {
+    "basic": 600000,
+    "hra": 300000,
+    "rent": 300000,
+    "months": 13
+   },
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

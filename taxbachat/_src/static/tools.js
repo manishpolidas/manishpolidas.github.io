@@ -457,6 +457,10 @@
     }
     T.link = link;
     function text(r) {
+      var s = text0(r);
+      return TB.hiText ? TB.hiText(s) : s;
+    }
+    function text0(r) {
       if (r.text) return r.text + "\n\n" + (yearUsed ? "Worked on tax year " + TB.year() + ". " : "") + link();
       var L = [T.strip(r.verdict)];
       if (r.sub) L.push(T.strip(r.sub));

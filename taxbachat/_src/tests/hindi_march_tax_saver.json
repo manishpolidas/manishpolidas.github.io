@@ -1,0 +1,123 @@
+{
+ "page": "hi/march-tax-saver/",
+ "fn": "march-tax-saver",
+ "cases": [
+  {
+   "name": "Hindi page: labels in Hindi, lang=hi on the content, language switch both ways, hreflang alternates",
+   "eval": "(function(){var a=document.querySelector('article.hi-page');if(!a||a.getAttribute('lang')!=='hi')return 'no article with lang=hi';if(document.documentElement.lang!=='en-IN')return 'html lang is '+document.documentElement.lang;var dev=/[\\u0900-\\u097F]/,bad=[],n=0;a.querySelectorAll('.calc label').forEach(function(l){n++;var t=(l.childNodes[0]||{}).textContent||'';if(t.trim()&&!dev.test(t)&&/[a-z]{3}/.test(t))bad.push(t.trim().slice(0,40))});if(n<4)return 'only '+n+' labels';if(bad.length)return 'labels still in English: '+bad.join(' | ');if(!dev.test(a.querySelector('h1').textContent))return 'h1 not in Hindi';var sw=a.querySelector('.tlang a[hreflang=\"en-IN\"]');if(!sw||sw.getAttribute('href')!=='/taxbachat/march-tax-saver/')return 'no link to the English page';var al=function(h){var e=document.querySelector('link[rel=\"alternate\"][hreflang=\"'+h+'\"]');return e&&e.getAttribute('href')};if(al('hi')!=='https://manishpolidas.github.io/taxbachat/hi/march-tax-saver/'||al('en-IN')!=='https://manishpolidas.github.io/taxbachat/march-tax-saver/'||al('x-default')!==al('en-IN'))return 'hreflang alternates wrong';var x=new XMLHttpRequest();x.open('GET','/taxbachat/march-tax-saver/',false);x.send();var d=new DOMParser().parseFromString(x.responseText,'text/html');var back=d.querySelector('.tlang a[hreflang=\"hi\"]');if(!back||back.getAttribute('href')!=='/taxbachat/hi/march-tax-saver/')return 'English page has no link to the Hindi page';if(!d.querySelector('link[rel=\"alternate\"][hreflang=\"hi\"]'))return 'English page has no hreflang=hi';if(!TB.hi||!document.getElementById('tb-hi'))return 'no Hindi table';var ext=[].slice.call(document.scripts).filter(function(s){return s.src&&s.src.indexOf(location.origin)!==0});if(ext.length)return 'script from another host';return true})()"
+  },
+  {
+   "name": "Same numbers as the English page. Nothing typed: no result yet",
+   "in": {},
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Same numbers as the English page. Salary 15,00,000, basic 6,00,000 (EPF 12% = 72,000) + 20,000 other 80C = 92,000 used, 58,000 left; 80D 25,000 left; parents 25,000 left; NPS 50,000 left = 1,58,000. Old taxable now 14,50,000 − 92,000 = 13,58,000 → 1,12,500 + 1,07,400 = 2,19,900 × 1.04 = 2,28,696; all filled taxable 12,00,000 → 1,72,500 × 1.04 = 1,79,400; saved 49,296; new regime 97,500 is still cheaper by 81,900 less",
+   "in": {
+    "sal": 1500000,
+    "basic": 600000,
+    "c80": 20000,
+    "par": true,
+    "regime": "old"
+   },
+   "expect": {
+    "n.epf": 72000,
+    "n.room80": 58000,
+    "n.roomS": 25000,
+    "n.roomP": 25000,
+    "n.roomN": 50000,
+    "n.cur": 228696,
+    "n.full": 179400,
+    "n.total": 49296,
+    "n.newT": 97500,
+    "n.oldWins": 0
+   }
+  },
+  {
+   "name": "Same numbers as the English page. Each gap on its own at 31.2% (30% slab × 1.04): 58,000 × 0.312 = 18,096; 25,000 × 0.312 = 7,800; NPS 50,000 × 0.312 = 15,600",
+   "in": {
+    "sal": 1500000,
+    "basic": 600000,
+    "c80": 20000,
+    "par": true
+   },
+   "expect": {
+    "n.lose80": 18096,
+    "n.loseS": 7800,
+    "n.loseP": 7800,
+    "n.loseN": 15600
+   }
+  },
+  {
+   "name": "Same numbers as the English page. Salary 30,00,000, home loan 2,00,000, other deductions 5,00,000 (have 7,00,000): old taxable 22,50,000 → 1,12,500 + 3,75,000 = 4,87,500 × 1.04 = 5,07,000; filled with 80C 1,50,000 + 80D 25,000 + NPS 50,000 (taxable 20,25,000) → 4,20,000 × 1.04 = 4,36,800; saved 70,200 = 2,25,000 × 0.312; new regime 4,75,800, so old wins by 39,000",
+   "in": {
+    "sal": 3000000,
+    "home": 200000,
+    "other": 500000
+   },
+   "expect": {
+    "n.cur": 507000,
+    "n.full": 436800,
+    "n.total": 70200,
+    "n.newT": 475800,
+    "n.oldWins": 1,
+    "n.roomP": 0
+   }
+  },
+  {
+   "name": "Same numbers as the English page. Typed EPF 1,00,000 beats the 12% rule (basic 8,00,000 would give 96,000); with 1,00,000 other 80C the 80C is over the cap: used 1,50,000, nothing left",
+   "in": {
+    "sal": 3000000,
+    "basic": 800000,
+    "epf": 100000,
+    "c80": 100000
+   },
+   "expect": {
+    "n.epf": 100000,
+    "n.room80": 0
+   }
+  },
+  {
+   "name": "Same numbers as the English page. Aged 60: 80D limit 50,000, 10,000 paid leaves 40,000; senior parent limit 50,000, 20,000 paid leaves 30,000; NPS 50,000 paid leaves nothing",
+   "in": {
+    "sal": 1500000,
+    "age": 60,
+    "d80s": 10000,
+    "d80p": 20000,
+    "psen": true,
+    "nps": 50000
+   },
+   "expect": {
+    "n.roomS": 40000,
+    "n.roomP": 30000,
+    "n.roomN": 0
+   }
+  },
+  {
+   "name": "Same numbers as the English page. Premiums above the limits do not make the room negative: 80D 40,000 paid on a 25,000 limit, NPS 80,000 on 50,000",
+   "in": {
+    "sal": 1500000,
+    "d80s": 40000,
+    "nps": 80000
+   },
+   "expect": {
+    "n.roomS": 0,
+    "n.roomN": 0
+   }
+  },
+  {
+   "name": "Same numbers as the English page. On 20 March 2027 at 10 am India time there are 11 whole days before 31 March",
+   "eval": "window.TB_NOW='2027-03-20T10:00:00+05:30'; var r=TB.calc['march-tax-saver'](Object.assign(TB.T.read(document.getElementById('tf')),{sal:1500000})); delete window.TB_NOW; r.n.days===11 && r.n.closed===0 ? true : 'days '+r.n.days"
+  },
+  {
+   "name": "Same numbers as the English page. On 31 March 2027 itself there are 0 days left and the last-day wording shows",
+   "eval": "window.TB_NOW='2027-03-31T10:00:00+05:30'; var r=TB.calc['march-tax-saver'](Object.assign(TB.T.read(document.getElementById('tf')),{sal:1500000})); delete window.TB_NOW; r.n.days===0 && r.n.closed===0 && /Last day today/.test(r.html) ? true : 'days '+r.n.days"
+  },
+  {
+   "name": "Same numbers as the English page. At 1 April 2027 00:00 the window has closed and the page says what can still be claimed",
+   "eval": "window.TB_NOW='2027-04-01T00:00:00+05:30'; var r=TB.calc['march-tax-saver'](Object.assign(TB.T.read(document.getElementById('tf')),{sal:1500000})); delete window.TB_NOW; r.n.closed===1 && /closed/.test(r.verdict) && /31 July 2027/.test(r.html) ? true : 'closed '+r.n.closed"
+  }
+ ]
+}

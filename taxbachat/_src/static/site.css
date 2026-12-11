@@ -675,3 +675,10 @@ h1{overflow-wrap:anywhere;hyphens:auto}
 /* Offline and install */
 .tb-off{color:var(--muted)}
 .tb-inst{margin:8px 0 0}
+
+/* Hindi calculator pages: the language switch and Devanagari fallback fonts */
+.tlang{margin:8px 0 0;font-size:15px}
+.tlang a{display:inline-block;padding:8px 0;min-height:32px}
+[lang="hi"]{font-family:Barlow,"Noto Sans Devanagari","Nirmala UI",Mangal,sans-serif}
+.hi-page h1,.hi-page h2,.hi-page h3,.hi-page p,.hi-page li,.hi-page label,.hi-page small{letter-spacing:0}
+.hi-page .lede,.hi-page .prose p,.hi-page .prose li{line-height:1.8}

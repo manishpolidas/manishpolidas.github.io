@@ -139,6 +139,18 @@ def _guide(ui, mods, c):
     return dict(rel=f"{c}/", title=L["title"], desc=L["desc"], body=body, css=CSS, lang=c, head=_hreflang(mods), modified=CHECKED)
 
 
+def _hi_calcs(ui):
+    from tools import calc_hi
+    from tools import _hi_ui as H
+    li = "".join(f'<li><a lang="hi" hreflang="hi" href="{ui.BASE}hi/{s}/">{calc_hi.PAGES[s]["name"]}</a> '
+                 f'<span lang="en-IN">({ui.E(ui.BYSLUG[s]["name"]) if s in ui.BYSLUG else ui.E(next((t["name"] for t in ui.TOOLS if t["slug"] == s), "Old vs new regime calculator"))})</span></li>'
+                 for s in H.SLUGS)
+    return (f'<section id="hindi-calculators"><h2>Calculators in Hindi</h2>'
+            f'<p>Six of the most used calculators, with the labels, hints and results in Hindi. The sums are the same as on the '
+            f'English pages, and the numbers keep their Latin digits and Indian grouping, such as ₹12,00,000.</p>'
+            f'<ul>{li}</ul></section>')
+
+
 def _index(ui, mods):
     items = ""
     for c in ORDER:
@@ -156,6 +168,7 @@ def _index(ui, mods):
         f'<div class="lang-note"><p>{NOTE_EN}</p>'
         f'<p>Each guide is written for everyday readers, with the English tax term in brackets. It is information, not advice.</p></div>'
         f'<ul class="lang-idx">{items}</ul>'
+        f'{_hi_calcs(ui)}'
         f'<p>The full site is in English: {ui.tool("income-tax-slab-calculator", "income tax slab calculator")}, '
         f'{ui.tool("old-vs-new", "old vs new regime calculator")} and a page for every tax break.</p>'
         f'</article>'

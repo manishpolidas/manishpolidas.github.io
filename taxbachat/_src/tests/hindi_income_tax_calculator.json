@@ -1,0 +1,219 @@
+{
+ "page": "hi/income-tax-calculator/",
+ "fn": "income-tax-calculator",
+ "cases": [
+  {
+   "name": "Hindi page: labels in Hindi, lang=hi on the content, language switch both ways, hreflang alternates",
+   "eval": "(function(){var a=document.querySelector('article.hi-page');if(!a||a.getAttribute('lang')!=='hi')return 'no article with lang=hi';if(document.documentElement.lang!=='en-IN')return 'html lang is '+document.documentElement.lang;var dev=/[\\u0900-\\u097F]/,bad=[],n=0;a.querySelectorAll('.calc label').forEach(function(l){n++;var t=(l.childNodes[0]||{}).textContent||'';if(t.trim()&&!dev.test(t)&&/[a-z]{3}/.test(t))bad.push(t.trim().slice(0,40))});if(n<4)return 'only '+n+' labels';if(bad.length)return 'labels still in English: '+bad.join(' | ');if(!dev.test(a.querySelector('h1').textContent))return 'h1 not in Hindi';var sw=a.querySelector('.tlang a[hreflang=\"en-IN\"]');if(!sw||sw.getAttribute('href')!=='/taxbachat/income-tax-calculator/')return 'no link to the English page';var al=function(h){var e=document.querySelector('link[rel=\"alternate\"][hreflang=\"'+h+'\"]');return e&&e.getAttribute('href')};if(al('hi')!=='https://manishpolidas.github.io/taxbachat/hi/income-tax-calculator/'||al('en-IN')!=='https://manishpolidas.github.io/taxbachat/income-tax-calculator/'||al('x-default')!==al('en-IN'))return 'hreflang alternates wrong';var x=new XMLHttpRequest();x.open('GET','/taxbachat/income-tax-calculator/',false);x.send();var d=new DOMParser().parseFromString(x.responseText,'text/html');var back=d.querySelector('.tlang a[hreflang=\"hi\"]');if(!back||back.getAttribute('href')!=='/taxbachat/hi/income-tax-calculator/')return 'English page has no link to the Hindi page';if(!d.querySelector('link[rel=\"alternate\"][hreflang=\"hi\"]'))return 'English page has no hreflang=hi';if(!TB.hi||!document.getElementById('tb-hi'))return 'no Hindi table';var ext=[].slice.call(document.scripts).filter(function(s){return s.src&&s.src.indexOf(location.origin)!==0});if(ext.length)return 'script from another host';return true})()"
+  },
+  {
+   "name": "Same numbers as the English page. Nothing typed: no result yet",
+   "in": {},
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Same numbers as the English page. Deductions but no income: asks for income first",
+   "in": {
+    "c80": 150000
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Same numbers as the English page. ₹12.75L salary. New: 12,75,000 − 75,000 = 12,00,000, rebate takes it to nil. Old: 12,25,000 → 12,500 + 1,00,000 + 30% of 2,25,000 = 1,80,000 + 4% = 1,87,200",
+   "in": {
+    "salary": 1275000
+   },
+   "expect": {
+    "n.newTax": 0,
+    "n.oldTax": 187200,
+    "n.bestOld": 0
+   }
+  },
+  {
+   "name": "Same numbers as the English page. Worked example on the page. New: 18L − 75k + 40k interest = 17,65,000 → 1,20,000 + 20% of 1,65,000 = 1,53,000 + 4% = 1,59,120. Old: 18L − 1.2L HRA − 2,500 PT − 50k − 2L interest + 40k − 1.75L = 12,92,500 → 1,12,500 + 30% of 2,92,500 = 2,00,250 + 4% = 2,08,260. Claim 4,97,500; break-even 17,90,000 − 11,35,000 = 6,55,000; due 1,59,120 − 1,40,000 = 19,120",
+   "in": {
+    "salary": 1800000,
+    "hraex": 120000,
+    "pt": 2500,
+    "home": 200000,
+    "fd": 40000,
+    "c80": 150000,
+    "d80": 25000,
+    "tds": 140000
+   },
+   "tol": 2,
+   "expect": {
+    "n.newTax": 159120,
+    "n.oldTax": 208260,
+    "n.bestOld": 0,
+    "n.diff": 49140,
+    "n.claim": 497500,
+    "n.be": 655000,
+    "n.due": 19120
+   }
+  },
+  {
+   "name": "Same numbers as the English page. Old regime wins. New: 25L − 75k = 24,25,000 → 3,07,500 + 4% = 3,19,800. Old: 25L − 3.6L − 2,500 − 50k − 2L − 3L of deductions = 15,87,500 → 2,88,750 + 4% = 3,00,300. Claim 8,62,500, break-even 24,50,000 − 16,50,000 = 8,00,000",
+   "in": {
+    "salary": 2500000,
+    "hraex": 360000,
+    "pt": 2500,
+    "home": 200000,
+    "c80": 150000,
+    "nps1b": 50000,
+    "d80": 25000,
+    "d80p": 25000,
+    "e80": 50000
+   },
+   "tol": 2,
+   "expect": {
+    "n.newTax": 319800,
+    "n.oldTax": 300300,
+    "n.bestOld": 1,
+    "n.diff": 19500,
+    "n.claim": 862500,
+    "n.be": 800000
+   }
+  },
+  {
+   "name": "Same numbers as the English page. Resident aged 70 with pension 6L, FD 3L, savings 20k. New: 5,25,000 + 3,20,000 = 8,45,000, nil after rebate. Old: 5,50,000 + 3,20,000 − 50,000 (80TTB) = 8,20,000 → 10,000 + 64,000 = 74,000 + 4% = 76,960",
+   "in": {
+    "age": 70,
+    "salary": 600000,
+    "fd": 300000,
+    "sav": 20000
+   },
+   "expect": {
+    "n.newTax": 0,
+    "n.oldTax": 76960,
+    "n.dedOld": 50000
+   }
+  },
+  {
+   "name": "Same numbers as the English page. Let-out loss. Rent 3L − 20k tax = 2,80,000, less 30% (84,000) and 5L interest = −3,04,000. New ignores it: 14,25,000 → 93,750 + 4% = 97,500. Old caps it at −2L: 12,50,000 → 1,87,500 + 4% = 1,95,000",
+   "in": {
+    "salary": 1500000,
+    "lrent": 300000,
+    "mtax": 20000,
+    "lint": 500000
+   },
+   "expect": {
+    "n.newTax": 97500,
+    "n.oldTax": 195000,
+    "n.hpNew": 0,
+    "n.hpOld": -200000
+   }
+  },
+  {
+   "name": "Same numbers as the English page. Non-resident with ₹5L FD interest: no rebate. New: 5% of 1L = 5,000 + 4% = 5,200. Old: 5% of 2.5L = 12,500 + 4% = 13,000",
+   "in": {
+    "res": "nr",
+    "fd": 500000
+   },
+   "expect": {
+    "n.newTax": 5200,
+    "n.oldTax": 13000
+   }
+  },
+  {
+   "name": "Same numbers as the English page. Employer NPS 1.5L on basic 10L: new caps at 14% = 1,40,000 → 17,85,000 → 1,57,000 + 4% = 1,63,280; old caps at 10% = 1,00,000 → 18,50,000 → 3,67,500 + 4% = 3,82,200",
+   "in": {
+    "salary": 2000000,
+    "basic": 1000000,
+    "enps": 150000
+   },
+   "expect": {
+    "n.newTax": 163280,
+    "n.oldTax": 382200,
+    "n.dedNew": 140000,
+    "n.dedOld": 100000
+   }
+  },
+  {
+   "name": "Same numbers as the English page. Government employer: old regime caps employer NPS at 14% too, 1,40,000",
+   "in": {
+    "salary": 2000000,
+    "basic": 1000000,
+    "enps": 150000,
+    "emp": "govt"
+   },
+   "expect": {
+    "n.dedOld": 140000
+   }
+  },
+  {
+   "name": "Same numbers as the English page. Refund: ₹12.75L salary is nil in the new regime, so ₹20,000 TDS comes back",
+   "in": {
+    "salary": 1275000,
+    "tds": 20000
+   },
+   "expect": {
+    "n.due": -20000
+   }
+  },
+  {
+   "name": "Same numbers as the English page. Gains only: STCG 1L, LTCG on shares 3L. New: ₹4L tax-free slab covers 1L + (3L − 1.25L) = nil. Old: ₹2.5L slab covers 1L and 1.5L of 1.75L, 12.5% of 25,000 = 3,125 + 4% = 3,250, no rebate against it",
+   "in": {
+    "stcg111a": 100000,
+    "ltcg112a": 300000
+   },
+   "expect": {
+    "n.newTax": 0,
+    "n.oldTax": 3250
+   }
+  },
+  {
+   "name": "Same numbers as the English page. Tax year 2023-24, salary 10L. New: 9,50,000 → 15,000 + 30,000 + 7,500 = 52,500 + 4% = 54,600 (no rebate above 7L). Old: 9,50,000 → 1,02,500 + 4% = 1,06,600",
+   "in": {
+    "year": "2023-24",
+    "salary": 1000000
+   },
+   "expect": {
+    "n.newTax": 54600,
+    "n.oldTax": 106600
+   }
+  },
+  {
+   "name": "Same numbers as the English page. Family pension 9L at 50. New: a third capped at 25,000 → 8,75,000, nil. Old: capped at 15,000 → 8,85,000 → 12,500 + 77,000 = 89,500 + 4% = 93,080",
+   "in": {
+    "age": 50,
+    "fpen": 900000
+   },
+   "expect": {
+    "n.newTax": 0,
+    "n.oldTax": 93080
+   }
+  },
+  {
+   "name": "Same numbers as the English page. Home-loan interest 3L counts only 2L in the old regime: 10L − 50k − 2L = 7,50,000 → 12,500 + 50,000 = 62,500 + 4% = 65,000",
+   "in": {
+    "salary": 1000000,
+    "home": 300000
+   },
+   "expect": {
+    "n.oldTax": 65000,
+    "n.hpOld": -200000,
+    "n.newTax": 0
+   }
+  },
+  {
+   "name": "Same numbers as the English page. 80C of 2L counts as 1.5L: 15L − 50k − 1.5L = 13,00,000 → 1,12,500 + 90,000 = 2,02,500 + 4% = 2,10,600",
+   "in": {
+    "salary": 1500000,
+    "c80": 200000
+   },
+   "expect": {
+    "n.oldTax": 210600,
+    "n.dedOld": 150000
+   }
+  },
+  {
+   "name": "Same numbers as the English page. Employer NPS with basic blank: basic taken as half the salary, so old-regime NPS counts 10% of 10,00,000 = 1,00,000 (not 5,00,000)",
+   "eval": "var C=TB.calc['income-tax-calculator'],F=document.getElementById('tf'),mk=function(o){var v=TB.T.read(F);for(var k in o){v[k]=o[k];v._given[k]=true}return C(v)};var a=mk({salary:2000000,enps:500000}).n.oldTax,b=mk({salary:2000000,basic:1000000,enps:500000}).n.oldTax,c=mk({salary:2000000,basic:1000000,enps:100000}).n.oldTax;a===b&&b===c?true:[a,b,c].join(' ')"
+  }
+ ]
+}

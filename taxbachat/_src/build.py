@@ -639,12 +639,12 @@ def page(rel, title, desc, body, scripts=(), ld=None, lang="en-IN", head="", kin
     js = "".join(f'<script src="{ASSETS[s]}" defer></script>' for s in ("site.js",) + tuple(scripts))
     ldj = (f'<script type="application/ld+json">{jdump(ld)}</script>' if ld else "")
     doc = (
-        f'<!DOCTYPE html><html lang="{lang}" data-base="{C.BASE}" data-site="{C.SITE}"><head><meta charset="utf-8">'
+        f'<!DOCTYPE html><html lang="en-IN" data-base="{C.BASE}" data-site="{C.SITE}"><head><meta charset="utf-8">'
         f'<meta name="viewport" content="width=device-width,initial-scale=1">'
         f'<title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{E(url)}">'
         f'<meta property="og:type" content="website"><meta property="og:site_name" content="{C.SITE_NAME}">'
         f'<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">'
-        f'<meta property="og:url" content="{E(url)}"><meta property="og:locale" content="en_IN">'
+        f'<meta property="og:url" content="{E(url)}"><meta property="og:locale" content="{lang.split("-")[0]}_IN">'
         f'<meta name="twitter:card" content="summary"><meta name="theme-color" content="#E4E6E9">{THEME_JS}'
         f'<link rel="icon" href="{ASSETS["favicon.svg"]}" type="image/svg+xml">{pre}'
         f'<link rel="stylesheet" href="{ASSETS["site.css"]}">{head}{ldj}</head>'
@@ -1729,6 +1729,7 @@ class UI:
     tool = staticmethod(tool_link)
     rep = staticmethod(rep)
     crumb = staticmethod(crumb)
+    date_words = staticmethod(date_words)
     nw = staticmethod(nw)
     hl = staticmethod(hl)
     jdump = staticmethod(jdump)
@@ -1913,7 +1914,7 @@ def build_tools():
         for e in E_]}, ensure_ascii=False, indent=1) + "\n")
 
 
-PAGE_FIELDS = {"rel", "title", "desc", "body", "scripts", "css", "data", "lang", "ld", "nav", "head"}
+PAGE_FIELDS = {"rel", "title", "desc", "body", "scripts", "css", "data", "lang", "ld", "nav", "head", "modified"}
 EXTRA_EXT = (".ics", ".json", ".txt", ".md", ".csv", ".xml")
 
 
@@ -1961,7 +1962,7 @@ def build_extra():
         data = f'<script type="application/json" id="tb-data">{jdump(pg["data"])}</script>' if pg.get("data") is not None else ""
         body = f'<main class="w">{css}{curly(pg["body"])}</main>{data}'
         page(pg["rel"], pg["title"], pg["desc"], body, scripts=tuple(pg.get("scripts", ())), ld=pg.get("ld"),
-             lang=pg.get("lang", "en-IN"), head=pg.get("head", ""))
+             lang=pg.get("lang", "en-IN"), head=pg.get("head", ""), modified=pg.get("modified"))
 
 
 def build_sitemap():

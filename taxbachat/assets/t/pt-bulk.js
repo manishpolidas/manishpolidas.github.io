@@ -9,7 +9,7 @@
   var T = TB.T, PT = (TB.pt = TB.pt || {}), MAXROWS = 2000;
 
   var ORDER = ["name", "gross", "basic", "hra", "rent", "c80", "d80", "nps", "enps", "loan", "age", "metro"];
-  var LABEL = { gross: "Gross salary", basic: "Basic", hra: "HRA received", rent: "Rent", c80: "80C", d80: "80D", nps: "NPS employee", enps: "Employer NPS", loan: "Home loan interest", age: "Age", metro: "Metro" };
+  var LABEL = { d80p: "Parents’ 80D", gross: "Gross salary", basic: "Basic", hra: "HRA received", rent: "Rent", c80: "80C", d80: "80D", nps: "NPS employee", enps: "Employer NPS", loan: "Home loan interest", age: "Age", metro: "Metro" };
   var SYN = {
     name: "name employeename empname employee fullname staffname nameorid",
     id: "id empid employeeid empcode employeecode staffid code",
@@ -19,6 +19,8 @@
     rent: "rent rentpaid annualrent rentpaidannual",
     c80: "80c c80 section80c 80cinvestments 80cdeduction 80cclaimed 80cdeclared",
     d80: "80d d80 section80d 80dpremium healthinsurance mediclaim",
+    d80p: "parents80d d80p 80dparents parentshealthinsurance parentsmediclaim parentspremium",
+    parsen: "parentsenior parent60 parent60plus seniorparent parentsenior60 parentage60",
     nps: "npsemployee employeenps nps npsself 80ccd1b npsown npsemployeecontribution",
     enps: "employernps npsemployer employernpscontribution 80ccd2",
     loan: "homeloaninterest homeloan loaninterest housingloaninterest interestonhomeloan 24b",
@@ -74,6 +76,9 @@
     var L = TB.tax.L, senior = r.age >= 60, notes = [];
     var c80 = Math.min(r.c80, L.c80), d80 = Math.min(r.d80, senior ? L.d80Senior : L.d80), n1b = Math.min(r.nps, L.nps1b);
     var enpsNew = Math.min(r.enps, L.enpsNew * r.basic), enpsOld = Math.min(r.enps, L.enpsOld * r.basic);
+    var parLim = r.parsen ? L.d80Senior : L.d80, d80p = Math.min(r.d80p || 0, parLim);
+    if ((r.d80p || 0) > parLim) notes.push("Parents’ 80D capped at " + T.money(parLim));
+    d80 += d80p;
     var loan = Math.min(r.loan, L.home24b);
     var a = r.hra, b = Math.max(0, r.rent - 0.1 * r.basic), c = (r.metro ? 0.5 : 0.4) * r.basic;
     var hraEx = Math.min(a, b, c);
@@ -133,7 +138,7 @@
       rec.name = nm && id ? nm + " (" + id + ")" : nm || id || "Row " + rowNo;
       var extra = cells.slice(width).some(function (x) { return String(x).trim() !== ""; });
       if (extra) errs.push("More columns than the header. Put numbers with commas, like “12,50,000”, in quotes");
-      ["gross", "basic", "hra", "rent", "c80", "d80", "nps", "enps", "loan"].forEach(function (f) {
+      ["gross", "basic", "hra", "rent", "c80", "d80", "d80p", "nps", "enps", "loan"].forEach(function (f) {
         var p = PT.num(get(f));
         if (!p.ok) { errs.push(LABEL[f] + " is not a number: “" + String(get(f)).trim().slice(0, 20) + "”"); rec[f] = 0; }
         else if (p.v < 0) { errs.push(LABEL[f] + " is negative"); rec[f] = 0; }
@@ -149,6 +154,9 @@
       else if (ag.blank) { rec.age = 30; rec.ageBlank = true; }
       else if (ag.v < 18 || ag.v > 100) { errs.push("Age should be between 18 and 100"); rec.age = 30; }
       else rec.age = Math.floor(ag.v);
+      var ps = yes(get("parsen"));
+      if (ps === undefined) { errs.push("Parent 60 or older should be yes or no, not “" + String(get("parsen")).trim().slice(0, 12) + "”"); ps = false; }
+      rec.parsen = !!ps;
       var mt = yes(get("metro"));
       if (mt === undefined) { errs.push("Metro should be yes or no, not “" + String(get("metro")).trim().slice(0, 12) + "”"); mt = false; }
       rec.metro = !!mt; rec.metroBlank = mt === null;

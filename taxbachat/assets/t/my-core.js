@@ -426,7 +426,7 @@
     return {
       k: def.k, name: def.name, limit: lim, plan: plan, done: done, tracked: tracked, target: target,
       counts: lim ? Math.min(done, lim) : done,                       // what counts towards the deduction
-      left: Math.max(0, target - done),                                // what's left of the plan
+      left: Math.max(0, (lim ? Math.min(target, lim) : target) - done), // what's left of the plan, within the limit
       over: lim && done > lim ? done - lim : 0,                        // done beyond the limit, which counts for nothing
       planOver: lim && plan != null && plan > lim ? plan - lim : 0,
       share: target > 0 ? Math.min(1, done / target) : done > 0 ? 1 : 0,
@@ -435,11 +435,13 @@
   }
   // One profile's year: {v: {key: {plan, done}}, sr, psr, extra: [{id, name, limit}], at}. Returns the rows with
   // their limits and what's left, and the totals over the rows in use (a plan typed or something done).
-  my.track = function (entry) {
+  my.track = function (entry, prof) {
     entry = isObj(entry) ? entry : {};
+    // The 80D limit for you and your spouse is the senior one when the profile's age is 60 or more, unless it was set by hand.
+    var srDef = isObj(prof) && TB.tax && TB.tax.parse && TB.tax.parse(prof.age) >= 60;
     var v = isObj(entry.v) ? entry.v : {};
     var rows = my.ROWS.map(function (d) {
-      return row({ k: d.k, name: d.name, limit: d.flag && entry[d.flag] ? d.senior : d.limit, base: d }, v[d.k]);
+      return row({ k: d.k, name: d.name, limit: d.flag && (entry[d.flag] != null ? entry[d.flag] : (d.flag === "sr" && srDef)) ? d.senior : d.limit, base: d }, v[d.k]);
     });
     (Array.isArray(entry.extra) ? entry.extra : []).forEach(function (x) {
       if (isObj(x) && typeof x.id === "string" && x.id) rows.push(row({ k: x.id, name: cleanName(x.name) || "Your own", limit: rupees(x.limit), extra: true }, v[x.id]));
@@ -711,8 +713,15 @@
   // What a break saves you a year. marg: {new: rate, old: rate} (a fraction, cess included), or null for no salary.
   // A break worked at 31.2% (the 30% slab and cess) scales to your slab: the amount it applies to (up / 0.312) times
   // your rate. A rebate, or a break with its own rate (like 12.5% on gains), keeps its figure.
-  AU.saving = function (b, marg, regime) {
+  AU.saving = function (b, marg, regime, prof) {
     var up = +b.up || 0;
+    // Employer NPS: the figure is worked on the 7.5 lakh ceiling, but it is also capped at 14% (10% in the old regime)
+    // of basic pay. Use the profile's basic, or half the salary if only that is known.
+    if (up && prof && b.slug === "employer-nps-contribution") {
+      var pn = function (k) { return TB.tax && TB.tax.parse ? TB.tax.parse(prof[k]) || 0 : 0; };
+      var bs = pn("basic") || Math.round(pn("salary") * 0.5);
+      if (bs) up = Math.min(up, Math.round(Math.min(750000, bs * (regime === "old" ? 0.1 : 0.14)) * 0.312));
+    }
     if (!up || !marg || b.rate == null || Math.abs(b.rate - 0.312) > 1e-9) return up;
     var r = b.regime === "old" || b.regime === "new" ? b.regime : regime === "old" ? "old" : "new";
     var m = marg[r];
@@ -747,7 +756,7 @@
       var r = {};
       Object.keys(b).forEach(function (k) { r[k] = b[k]; });
       r.st = st || "u";
-      r.saving = AU.saving(b, o.marg, regime);
+      r.saving = AU.saving(b, o.marg, regime, p);
       r.mar31 = b.dl === "mar31";
       r.event = b.dl === "event";   // only if a sale, retirement or other event happens: left out of the total
       list.push(r);
@@ -766,7 +775,16 @@
     });
     Object.keys(gt).forEach(function (g) { tot += gt[g]; });
     Object.keys(gm).forEach(function (g) { m31 += gm[g]; });
-    return { counts: counts, open: open, list: list, total: tot, mar31: m31, event: ev, who: who, regime: regime, skipped: skipped };
+    // Nothing can save you more than the tax you pay: cap the totals at the tax on the profile's salary.
+    var cap = null;
+    if (TB.tax && TB.tax.compute && TB.tax.parse && TB.tax.parse(p.salary)) {
+      var base = { salary: TB.tax.parse(p.salary), age: TB.tax.parse(p.age) || 0, resident: p.res !== "nr" };
+      var tN = TB.tax.compute(assign({ regime: "new" }, base)).total, tO = TB.tax.compute(assign({ regime: "old" }, base)).total;
+      cap = regime === "new" ? tN : regime === "old" ? tO : Math.max(tN, tO);
+      if (tot > cap) tot = cap;
+      if (m31 > cap) m31 = cap;
+    }
+    return { counts: counts, open: open, list: list, total: tot, mar31: m31, event: ev, who: who, regime: regime, skipped: skipped, taxCap: cap };
   };
   function inrText(n) { return TB.inr(n, true); }
   // The plan as spreadsheet rows.

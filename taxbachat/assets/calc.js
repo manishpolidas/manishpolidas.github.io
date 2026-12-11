@@ -5,9 +5,9 @@
 
   var totalTax = TB.tax.total, num = TB.tax.num;
 
-  var F = {}, ids = ["gross", "basic", "other", "enps", "hra", "rent", "c80", "nps1b", "d80", "home", "e80", "g80", "oth", "pt"];
+  var F = {}, ids = ["gross", "basic", "other", "enps", "hra", "rent", "c80", "nps1b", "d80", "d80p", "lta", "home", "e80", "g80", "oth", "pt"];
   ids.forEach(function (id) { F[id] = document.getElementById(id); });
-  var state = { age: 0, emp: "pvt", city: "big" };
+  var state = { age: 0, emp: "pvt", city: "big", parsen: "no" };
 
   function read() {
     var v = {};
@@ -28,7 +28,9 @@
       "HRA exemption": Math.round(hraEx),
       "80C": Math.min(v.c80, 150000),
       "NPS, 80CCD(1B)": Math.min(v.nps1b, 50000),
-      "Health insurance, 80D": Math.min(v.d80, 100000),
+      "Health insurance, 80D (you and family)": Math.min(v.d80, age >= 60 ? 50000 : 25000),
+      "Health insurance, 80D (parents)": Math.min(v.d80p || 0, st.parsen === "yes" ? 50000 : 25000),
+      "Leave travel allowance": v.lta || 0,
       "Home loan interest": Math.min(v.home, 200000),
       "Education loan, 80E": v.e80,
       "Donations, 80G": v.g80,
@@ -53,7 +55,7 @@
           var mid = (lo + hi) / 2;
           if (totalTax(Math.max(0, income - fixedOld - mid), "old", age) > newTax) lo = mid; else hi = mid;
         }
-        be = Math.ceil(hi / 100 - 1e-6) * 100;
+        be = Math.ceil(hi - 1e-6);
       }
     } else be = 0;
     return { oldDed: oldDed, newDed: newDed, oldTI: oldTI, newTI: newTI, oldTax: oldTax, newTax: newTax,
@@ -135,7 +137,7 @@
     var capO = Math.round(basic * (st.emp === "govt" ? 0.14 : 0.1)), capN = Math.round(basic * 0.14);
     var put = 0;
     ["c80", "nps1b", "d80"].forEach(function (f) {
-      var c = f === "c80" ? 150000 : f === "nps1b" ? 50000 : 100000;
+      var c = f === "c80" ? 150000 : f === "nps1b" ? 50000 : d80Lim;
       put += Math.max(0, Math.min(w[f], c) - Math.min(v[f], c));
     });
     var mvN = Math.max(0, Math.min(w.enps, capN) - Math.min(v.enps, capN)), mvO = Math.max(0, Math.min(w.enps, capO) - Math.min(v.enps, capO));
@@ -192,14 +194,14 @@
   $("#reset").addEventListener("click", function (e) {
     e.preventDefault();
     ids.forEach(function (id) { F[id].value = ""; });
-    seg("age", 0); seg("emp", "pvt"); seg("city", "big");
+    seg("age", 0); seg("emp", "pvt"); seg("city", "big"); seg("parsen", "no");
     render();
   });
   try {
     var saved = JSON.parse(localStorage.getItem("tb-calc") || "null");
     if (saved) {
       ids.forEach(function (id) { if (saved[id] != null) F[id].value = saved[id]; });
-      if (saved.s) { seg("age", saved.s.age || 0); seg("emp", saved.s.emp || "pvt"); seg("city", saved.s.city || "big"); }
+      if (saved.s) { seg("age", saved.s.age || 0); seg("emp", saved.s.emp || "pvt"); seg("city", saved.s.city || "big"); seg("parsen", saved.s.parsen || "no"); }
     }
   } catch (e) {}
   var P = new URLSearchParams(location.search);

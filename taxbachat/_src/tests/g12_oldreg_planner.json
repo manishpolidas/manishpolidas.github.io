@@ -1,0 +1,10 @@
+{
+ "page": "it-employee-tax-planner/",
+ "fn": "",
+ "cases": [
+  {
+   "name": "80D typed as 1,00,000 counts only 25,000 (age 30): same old-regime tax as typing 25,000; senior age counts 50,000",
+   "eval": "var C=TB.calc['it-employee-tax-planner'],F=document.getElementById('tf'),mk=function(o){var v=TB.T.read(F);for(var k in o){v[k]=o[k];v._given[k]=true}return C(v)};var a=mk({fixed:3000000,age:30,d80:100000}).n.oldTax,b=mk({fixed:3000000,age:30,d80:25000}).n.oldTax,c=mk({fixed:3000000,age:65,d80:100000}).n.oldTax,d=mk({fixed:3000000,age:65,d80:50000}).n.oldTax;a===b&&c===d&&c<a?true:[a,b,c,d].join(' ')"
+  }
+ ]
+}

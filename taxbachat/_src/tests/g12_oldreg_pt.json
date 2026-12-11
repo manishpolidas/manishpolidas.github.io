@@ -1,0 +1,10 @@
+{
+ "page": "in-hand-salary-calculator/",
+ "fn": "",
+ "cases": [
+  {
+   "name": "Professional tax typed as 50,000 a year: the old-regime deduction stops at 2,500, so old tax equals that with 2,500 typed",
+   "eval": "var C=TB.calc['in-hand-salary-calculator'],F=document.getElementById('tf'),mk=function(o){var v=TB.T.read(F);for(var k in o){v[k]=o[k];v._given[k]=true}return C(v)};var a=mk({ctc:3000000,ptx:50000}).n.taxOld,b=mk({ctc:3000000,ptx:2500}).n.taxOld;a===b?true:a+' vs '+b"
+  }
+ ]
+}

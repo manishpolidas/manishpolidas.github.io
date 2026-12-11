@@ -5,6 +5,10 @@
   var T = TB.T, R = Math.round, M = T.money, CAP = 750000, L = TB.tax.L;
   var link = function (slug, text) { return "<a href=\"" + TB.base + slug + "/\">" + text + "</a>"; };
 
+  // 80D (section 126) limits: you and family 25,000 (50,000 if you are 60 or older); parents 25,000 (50,000 if a parent is 60 or older).
+  var selfLim = function (v) { return v.age >= 60 ? L.d80Senior : L.d80; };
+  var parLim = function (v) { return v.parsen === "yes" ? L.d80Senior : L.d80; };
+
   // One regime's tax for a set of pay parts. p: fixed, bonus, rsu, esop; o: changes to the inputs (nps, c80, d80, nps1b, rentOn).
   function run(v, rg, p, o) {
     o = o || {};
@@ -19,7 +23,7 @@
     }
     if (rg === "old" && o.hraUpper) hra = Math.min(v.hra, (v.city === "metro" ? 0.5 : 0.4) * basic);
     var c80 = Math.min(L.c80, v.epf + v.c80 + (o.c80 || 0));
-    var d80 = Math.min(100000, v.d80 + (o.d80 || 0));
+    var d80 = Math.min(selfLim(v), v.d80 + (o.d80 || 0)) + Math.min(parLim(v), v.d80p || 0);
     var dedOld = npsD + c80 + d80 + Math.min(L.nps1b, o.nps1b || 0);
     var t = TB.tax.compute({ regime: rg, age: v.age, salary: gross - hra, hp: -Math.min(v.home, L.hpLoss), other: v.other, dedOld: dedOld, dedNew: npsD });
     return { t: t, tax: t.total, hra: hra, npsD: npsD, lim: lim, over: over, gross: gross, c80: c80, d80: d80, basic: basic, dedOld: dedOld };
@@ -52,11 +56,11 @@
       if (best === "old") {
         var r80 = Math.max(0, L.c80 - B.c80);
         if (r80) acts.push({ s: save(run(v, best, P, { c80: r80 })), t: "Put " + M(r80) + " more into 80C (PPF, ELSS, life insurance premium, tuition fees). Your PF already uses " + M(Math.min(v.epf, L.c80)) + " of the " + M(L.c80) + " limit.", l: link("missing-tax-benefits", "Missing tax benefits") });
-        if (v.d80 < L.d80) acts.push({ s: save(run(v, best, P, { d80: L.d80 - v.d80 })), t: "Buy or top up health insurance: premiums up to " + M(L.d80) + " for you and family (80D) are deductible; parents’ premiums are extra.", l: link("health-insurance-80d-calculator", "Health insurance 80D calculator") });
+        if (v.d80 < selfLim(v)) acts.push({ s: save(run(v, best, P, { d80: selfLim(v) - v.d80 })), t: "Buy or top up health insurance: premiums up to " + M(selfLim(v)) + " for you and family (80D) are deductible; parents’ premiums have their own limit.", l: link("health-insurance-80d-calculator", "Health insurance 80D calculator") });
         acts.push({ s: save(run(v, best, P, { nps1b: L.nps1b })), t: "Add " + M(L.nps1b) + " of your own NPS contribution (80CCD(1B)): old regime only, over and above 80C.", l: link("nps-calculator", "NPS calculator") });
         if (v.hra && !v.rent) acts.push({ s: save(run(v, best, P, { hraUpper: true })), t: "You get HRA but typed no rent. If you pay rent, give payroll the receipts and the landlord’s PAN; the saving is the most it could be.", l: link("hra-calculator", "HRA calculator") });
         if (!v.home) acts.push({ s: 0, t: "Home loan? Interest up to ₹2 lakh on a home you live in comes off income in the old regime.", l: link("home-loan-tax-calculator", "Home loan tax calculator") });
-      } else if (v.rent || v.home || v.c80 || v.d80) {
+      } else if (v.rent || v.home || v.c80 || v.d80 || v.d80p) {
         acts.push({ s: 0, t: "Your rent, home-loan interest and 80C/80D amounts don’t count in the new regime. They would need to add up to more than the gap shown above to make the old regime win.", l: link("old-vs-new", "Old vs new regime") });
       }
       if (v.rsu) acts.push({ s: 0, t: "Your RSUs add " + M(addR) + " of tax. Check the value at vest, the shares your employer sells for TDS, and any foreign tax.", l: link("rsu-tax-calculator", "RSU tax calculator") });

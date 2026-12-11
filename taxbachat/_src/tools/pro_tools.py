@@ -159,6 +159,7 @@ def bulk(ui):
          ["rent", "Rent actually paid in the year.", "Old regime HRA exemption"],
          ["80C", "Provident fund, ELSS, life insurance and other 80C payments (section 123 of the 2025 Act). Capped at ₹1,50,000.", "Old regime"],
          ["80D", "Health insurance premium for self and family. Capped at ₹25,000, or ₹50,000 from age 60.", "Old regime"],
+         ["parents 80D (optional)", "Optional column. Health insurance premium for the employee’s parents, a separate limit: ₹25,000, or ₹50,000 if a parent is 60 or older (add a “parent 60 or older yes/no” column). Without these columns nothing is claimed for parents.", "Old regime"],
          ["NPS employee", "The employee’s own extra NPS contribution (80CCD(1B)). Capped at ₹50,000.", "Old regime"],
          ["employer NPS", "Employer’s NPS contribution. Allowed up to 14% of basic in the new regime and 10% in the old.", "Both regimes"],
          ["home loan interest", "Interest on a home you live in. Capped at ₹2,00,000.", "Old regime"],

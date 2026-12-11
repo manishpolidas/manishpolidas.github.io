@@ -448,7 +448,7 @@
     $("my-yr").innerHTML = years.map(function (y) {
       return '<option value="' + esc(y) + '"' + (y === view ? " selected" : "") + ">" + esc(y) + (y === YEAR ? " (this year)" : "") + "</option>";
     }).join("");
-    var cur = my.activeProfile(P), t = my.track(entry(all));
+    var cur = my.activeProfile(P), t = my.track(entry(all), cur.p);
     $("my-tr-who").textContent = "For " + cur.name + ", tax year " + view;
     $("my-tr-rows").innerHTML = t.rows.map(function (r) { return rowHtml(r, cur.p); }).join("");
     paintTracker(store);
@@ -456,7 +456,7 @@
   // Everything that follows from the numbers: limits, bars, notes, totals, days left. Leaves the inputs alone.
   function paintTracker(store) {
     store = store || read();
-    var cur = my.activeProfile(P), t = my.track(entry(trackerAll(store))), months = my.monthsLeft(view);
+    var cur = my.activeProfile(P), t = my.track(entry(trackerAll(store)), cur.p), months = my.monthsLeft(view);
     t.rows.forEach(function (r) {
       var box = null;
       [].forEach.call($("my-tr-rows").children, function (c) { if (c.getAttribute("data-k") === r.k) box = c; });
@@ -526,7 +526,7 @@
     var flag = el.getAttribute("data-flag");
     if (!flag) return;
     var e2 = entry(trackerAll());
-    if (el.checked) e2[flag] = true; else delete e2[flag];
+    e2[flag] = !!el.checked;
     if (saveEntry(e2)) paintTracker();
   });
   $("my-tr-rows").addEventListener("click", function (e) {
@@ -663,7 +663,7 @@
   // ---------------------------------------------------------------- print and Excel
 
   function reportHtml() {
-    var store = read(), cur = my.activeProfile(P), t = my.track(entry(trackerAll(store))), saved = my.saved(store, ui.tools);
+    var store = read(), cur = my.activeProfile(P), t = my.track(entry(trackerAll(store)), cur.p), saved = my.saved(store, ui.tools);
     var T = TB.T, E = esc, h = '<p class="small">Made on ' + my.dateWords(Date.now()) + " from TaxBachat, " + E(TB.site) + "/my/. Information, " +
       "not advice: check with a chartered accountant before you act.</p>";
     var rows = my.PKEYS.filter(function (k) { return cur.p[k] != null && cur.p[k] !== ""; }).map(function (k) {
@@ -700,7 +700,7 @@
   ui.csv = function () {
     var store = read(), cur = my.activeProfile(P);
     return my.csvRows({ now: Date.now(), off: -new Date().getTimezoneOffset(), year: view, name: cur.name,
-      track: my.track(entry(trackerAll(store))), saved: my.saved(store, ui.tools) });
+      track: my.track(entry(trackerAll(store)), cur.p), saved: my.saved(store, ui.tools) });
   };
   TB.T.excelBtn($("my-csv"), function () {
     TB.T.xlsx(ui.csv(), "taxbachat-" + view + "-report.xlsx", "My report " + view);

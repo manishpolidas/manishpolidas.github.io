@@ -74,7 +74,7 @@
     var excess = Math.max(0, erPf - 750000); // employer PF above Rs 7.5 lakh a year is taxed as salary
     var hraEx = P.hra(basic, hra, num(o.rent), o.metro);
     var c80 = Math.min(150000, eePf + num(o.other80c));
-    var dedOld = c80 + pt.annual + num(o.dedOther);
+    var dedOld = c80 + Math.min(2500, pt.annual) + num(o.dedOther);
     var out = { ctc: ctc, varT: varT, varPaid: varPaid, basic: basic, hra: hra, special: special, gross: gross, erPf: erPf, eePf: eePf, grat: grat,
       inPf: inPf, inGr: inGr, pfWage: pfWage, pt: pt, hraEx: hraEx, c80: c80, extra: extra, excess: excess, hraPct: hraPct, rg: {} };
     ["new", "old"].forEach(function (rg) {

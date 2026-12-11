@@ -305,7 +305,7 @@ def tools(ui):
                + fld("ppf", "PPF", "", "0")
                + fld("elss", "ELSS funds", "", "0")
                + fld("life", "Life insurance premiums", "", "0")
-               + fld("sa", "Sum assured on those policies", "Only premiums up to 10% of it count", "0")
+               + fld("sa", "Sum assured on those policies", "Only life-insurance and ULIP premiums up to 10% of it count", "0")
                + fld("fees", "Children’s tuition fees", "", "0")
                + seg("kids", "Children the fees are for", [("2", "One or two"), ("3", "Three or more")])
                + fld("prin", "Home-loan principal", "", "0", p="prin"))

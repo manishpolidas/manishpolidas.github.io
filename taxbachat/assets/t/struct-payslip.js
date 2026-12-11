@@ -25,7 +25,7 @@
     if (rg === "old") {
       if (withHra && v.hra > 0 && v.rent > 0) ex = S.hraExempt(v.basic * months, v.hra * months, v.rent * months / 12, v.city !== "other");
       o.salary = Math.max(0, gross - ex);
-      o.dedOld = Math.min(150000, v.pf * months) + v.ded + v.pt * months;
+      o.dedOld = Math.min(150000, v.pf * months) + v.ded + Math.min(2500, v.pt * months);
     }
     var r = TB.tax.compute(o);
     return { tax: r.total, ex: ex, months: months, gross: gross, r: r };

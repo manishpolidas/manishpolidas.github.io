@@ -22,10 +22,13 @@
       var pt = Math.min(g("pt"), 2500, sal - exempt);
       if (g("pt") > 2500) fix.push("Professional tax is at most ₹2,500 a year, so we counted ₹2,500.");
       // Employer NPS, 80CCD(2) (now 124): 14% of basic and DA in the new regime (10% for private employers before
-      // 2024-25), 10% in the old (14% for government staff). With no basic pay given, we don't cap it.
+      // 2024-25), 10% in the old (14% for government staff). With no basic pay given, basic is taken as half the salary.
       var govt = v.emp === "govt", basic = g("basic"), enps = Math.min(g("enps"), sal);
       var rN = y0 >= 2024 || govt ? 0.14 : 0.1, rO = govt ? 0.14 : 0.1;
-      var npsN = basic ? Math.min(enps, Math.round(basic * rN)) : enps, npsO = basic ? Math.min(enps, Math.round(basic * rO)) : enps;
+      var basicGuess = !basic && enps > 0;
+      if (basicGuess) basic = Math.round(sal * 0.5);
+      var npsN = Math.min(enps, Math.round(basic * rN)), npsO = Math.min(enps, Math.round(basic * rO));
+      if (basicGuess) fix.push("You left basic pay blank, so we took it as half your salary (" + money(basic) + ") to cap your employer’s NPS. Type the figure from your payslip for an exact answer.");
       if (g("enps") > sal) fix.push("Your employer’s NPS contribution is part of your gross salary, so it can’t be more than it.");
 
       // House property. A let-out home: rent less municipal tax, less 30%, less all the interest (a loss is
@@ -81,7 +84,7 @@
         while (hi - lo > 1) { var mid = Math.floor((lo + hi) / 2); if (oldAt(mid) > NT) lo = mid; else hi = mid; }
         be = hi;
       }
-      var beR = be == null ? null : Math.round(be / 100) * 100;
+      var beR = be; // exact rupee, as on the salary pages
 
       var best = O.total < N.total ? "old" : "new", diff = Math.abs(N.total - O.total), W = best === "old" ? O : N;
       var paid = g("tds") + g("tcs") + g("adv"), due = W.total - paid;
@@ -103,7 +106,7 @@
         var you = claim ? "Your old-regime deductions and exemptions take " + money(claim) + " off your income" : "You claim nothing that only the old regime allows";
         if (!diff) hint = "<b>A tie.</b> The new regime is the default, so you needn’t do anything to stay in it.";
         else if (best === "old") hint = "<b>Why the old regime wins.</b> " + you + ". At your income the old regime starts to win once they pass " +
-          money(beR) + (claim - beR >= 100 ? ", and you’re " + money(claim - beR) + " past that." : ".") +
+          money(beR) + (claim - beR >= 1 ? ", and you’re " + money(claim - beR) + " past that." : ".") +
           " To use it, pick the old regime in a return filed by the due date" + (biz ? ", and opt out of the new regime in the form the e-filing portal gives you, before that date" : "") + ".";
         else if (!NT) hint = "<b>Why the new regime wins.</b> It charges you nothing" + (res && N.ti <= 12e5 ? ": the rebate covers the tax on taxable income up to ₹12 lakh" : "") +
           ". The old regime could at best match it, however much you claim.";

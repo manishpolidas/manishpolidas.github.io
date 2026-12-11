@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 136,
+ "count": 137,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -393,6 +393,48 @@
     "ais": "BLRS12345A  Sample Technologies Pvt Ltd  192  1800000  205170\nDELS12345C  Sample Bank Ltd  194A  42000  4200\nMUMS12345B  Sample Mutual Fund  194  8000  0\nSample Landlord Housing Co  194I  96000  9600"
    },
    "empty": "Add at least one line to the first list and one to Form 26AS or the AIS."
+  },
+  {
+   "slug": "ais-matcher",
+   "name": "AIS and Form 26AS matcher",
+   "group": "filing",
+   "blurb": "Open the AIS or Form 26AS you downloaded: your browser reads it, finds mismatches with your return, and tells you what to do about each.",
+   "url": "https://manishpolidas.github.io/taxbachat/ais-matcher/",
+   "keywords": [
+    "ais",
+    "26as",
+    "annual information statement",
+    "form 26as",
+    "form 168",
+    "tds mismatch",
+    "ais pdf",
+    "tis",
+    "reconcile",
+    "high value transactions",
+    "feedback",
+    "mismatch"
+   ],
+   "example": {
+    "p_sal": "1850000",
+    "p_int": "18500",
+    "p_div": "8000",
+    "t_claim": "227930",
+    "regime": "new",
+    "age": "35",
+    "a_sal": "1850000",
+    "a_int": "79500",
+    "a_div": "8000",
+    "a_rent": "96000",
+    "a_sale": "540000",
+    "a_tds": "227930",
+    "a_tcs": "2000",
+    "x_cash": "1250000",
+    "x_card": "1150000",
+    "x_forex": "800000",
+    "x_inv": "300000",
+    "a_refund": "12000"
+   },
+   "empty": "Open your AIS or Form 26AS, or try the sample, to see the match."
   },
   {
    "slug": "advance-tax-calculator",

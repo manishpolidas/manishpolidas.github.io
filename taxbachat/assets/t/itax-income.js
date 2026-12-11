@@ -83,6 +83,7 @@
         var lo = 0, hi = X0;
         while (hi - lo > 1) { var mid = Math.floor((lo + hi) / 2); if (oldAt(mid) > NT) lo = mid; else hi = mid; }
         be = hi;
+        if (be % 1000 === 999) be += 1;   // a rupee short of a round figure: show the round figure, as the salary pages do
       }
       var beR = be; // exact rupee, as on the salary pages
 

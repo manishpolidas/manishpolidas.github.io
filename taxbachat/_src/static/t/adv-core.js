@@ -115,7 +115,9 @@
       govt: r.s("emp", "pvt") === "govt", filed: r.s("filed", "yes"),
       home: r.n("home"), prin: r.n("prin"), eea: r.b("eea"), parhome: r.b("parhome"),
       kids: Math.min(3, Math.round(+r.s("kids", "0") || 0)), fees: r.n("fees"), girl: r.b("girl"), hostel: r.b("hostel"),
-      par: r.s("par", "none"), parprem: r.n("parprem"), parmed: r.n("parmed"),
+      par: r.s("par", "none") === "none" && (r.n("parprem") || r.n("parmed")) ? "u60" : r.s("par", "none"),
+      parAuto: r.s("par", "none") === "none" && !!(r.n("parprem") || r.n("parmed")),
+      parprem: r.n("parprem"), parmed: r.n("parmed"),
       prem: r.n("prem"), life: r.n("life"), c80: r.n("c80"), nps: r.n("nps"), sav: r.n("sav"), fd: r.n("fd"),
       edu: r.n("edu"), ev: r.n("ev"), evok: r.b("evok"), don: r.n("don"), don100: r.n("don100"),
       dis: r.s("dis", "none"), sev: r.s("sev", "40") === "80", ill: r.n("ill"), illsr: r.b("illsr"),
@@ -369,6 +371,7 @@
 
     var notes = ["Estimates for tax year 2026-27, before any TDS already cut. Employer steps assume your employer offers them and starts them next month."];
     if (F.basicGuess) notes.push("We took basic pay as half your salary (" + M(F.basic) + "): type yours under Your pay for sharper figures.");
+    if (F.parAuto) notes.push("You typed a cost for your parents but left “Parents you look after” on No, so we took them as under 60. Pick their age band for the right limit (₹50,000 if either is 60 or older).");
     if (F.epfGuess) notes.push("We took your EPF as 12% of basic pay (" + M(F.epf) + " a year).");
     if (F.biz && !F.bizexpGiven) notes.push("With no expenses typed, we took your profit at the presumptive rate (" + M(F.profit) + ").");
     if (F.biz || F.prop || F.live !== "res" || F.ltcg + F.stcg > 5e5) notes.push("With business income, a property sale, foreign income or large gains, have a chartered accountant check your return.");
@@ -524,7 +527,7 @@
     items80.forEach(function (x) {
       var a = r.n(x[0]), ok = a;
       if (!a) return;
-      if (x[0] === "life" && sa && a > 0.1 * sa) { ok = 0.1 * sa; bad("only premiums up to 10% of the sum assured count (" + M(ok) + " of " + M(a) + "); the limit is 15% if the person insured has a disability or a specified illness (policies issued from 1 April 2013), and policies taken before April 2012 have other limits."); }
+      if ((x[0] === "life" || x[0] === "ulip") && sa && a > 0.1 * sa) { ok = 0.1 * sa; bad((x[0] === "ulip" ? "ULIP premiums too: " : "") + "only premiums up to 10% of the sum assured count (" + M(ok) + " of " + M(a) + "); the limit is 15% if the person insured has a disability or a specified illness (policies issued from 1 April 2013), and policies taken before April 2012 have other limits."); }
       if (x[0] === "ppf" && a > LIM.c80) { ok = LIM.c80; bad("PPF takes ₹1.5 lakh a year at most: the " + M(a - LIM.c80) + " above it earns no interest and gets no deduction."); }
       if (x[0] === "scss" && age && age < 60) bad("SCSS is for people 60 or older (55 to 60 for some who retired early).");
       if (x[0] === "fees" && kids === "3") bad("each parent can count tuition fees for two children only: leave out the third child’s fees.");

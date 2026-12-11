@@ -56,6 +56,7 @@
           if (totalTax(Math.max(0, income - fixedOld - mid), "old", age) > newTax) lo = mid; else hi = mid;
         }
         be = Math.ceil(hi - 1e-6);
+        if (be % 1000 === 999) be += 1;   // same rounding as the salary pages and the breakeven finder
       }
     } else be = 0;
     return { oldDed: oldDed, newDed: newDed, oldTI: oldTI, newTI: newTI, oldTax: oldTax, newTax: newTax,

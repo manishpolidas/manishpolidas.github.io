@@ -172,14 +172,19 @@
         setSeg("basis", res.basis);
         setting = false; fire();
         var checks = Object.keys(res.fields).filter(function (k) { return res.fields[k].conf === "check"; }).length;
-        var msg = "<b>Read " + res.found + " figures</b> from " + esc(label) + ", in " + (res.basis === "year" ? "a year" : "a month") + ". " + (checks ? "<b>" + checks + " to check</b>: they are tagged. " : "") +
+        var msg = (res.duplicate ? "<b>This text seems to contain the same lines more than once</b> (the slip may be pasted twice, or pages repeated), so some figures may be added up twice and look too high. Paste it once and read again. " : "") +
+          "<b>Read " + res.found + " figures</b> from " + esc(label) + ", in " + (res.basis === "year" ? "a year" : "a month") + ". " + (checks ? "<b>" + checks + " to check</b>: they are tagged. " : "") +
           "Look over each figure and change any that is wrong.";
+        if (extra) msg += "<br>" + esc(extra);
         if (res.notes.length) msg += "<br>" + res.notes.map(esc).join("<br>");
         if (res.skipped.length) msg += "<br>Not used: " + res.skipped.map(esc).join("; ") + ".";
         say(msg);
         var first = q("#basic"); if (first && !res.fields.basic) first.focus();
       }
+      var extra = "";
       function fromText(text, label) {
+        text = String(text == null ? "" : text);
+        if (text.length > SD.MAXCHARS) { say("<b>That text is too long to read here</b> (over " + Math.round(SD.MAXCHARS / 1000) + " KB). A payslip or offer letter is far shorter. Paste just the slip, or type the figures.", true); return null; }
         var res = SD.parse(text);
         if (res.found < 2) { say("<b>No pay figures found in this text.</b> It may not be a payslip or offer letter, or the columns may be scrambled. Type the figures below.", true); return null; }
         apply(res, label); return res;
@@ -190,7 +195,8 @@
         say("Reading " + esc(name) + " on this device…"); pwrow.hidden = true;
         SD.pdfText(new Uint8Array(buf.slice(0)), password).then(function (r) {
           if (r.text.replace(/\s/g, "").length < 40) { say("<b>This PDF has no text.</b> It looks like a scan. Open “Read a photo or scanned PDF” above and choose it there.", true); var d = q(".sd-ocrbox"); if (d) d.open = true; return; }
-          fromText(r.text, name);
+          extra = r.total > r.pages ? "This PDF has " + r.total + " pages: only the first " + r.pages + " were read." : "";
+          fromText(r.text, name); extra = "";
         }).catch(function (e) {
           if (e && e.name === "PasswordException") {
             pending = { buf: buf, name: name }; pwrow.hidden = false; pw.value = ""; pw.focus();
@@ -213,6 +219,12 @@
       q(".sd-try").addEventListener("click", function () { q(".sd-text").value = SD.SAMPLE; fromText(SD.SAMPLE, "a made-up payslip"); });
 
       /* The photo reader loads only when this button is pressed. */
+      var runId = 0, cancelBtn = q(".sd-cancel");
+      if (cancelBtn) cancelBtn.addEventListener("click", function () {
+        runId++; barOff(); say("Cancelled. Nothing was read. Choose another file, paste the text, or type the figures.");
+        try { var p = SD.ocrStop(); if (p && p.catch) p.catch(function () {}); } catch (x) {}
+        pick.hidden = false;
+      });
       var goBtn = q(".sd-ocr-go"), pick = q(".sd-ocr-pick"), img = q(".sd-img");
       goBtn.addEventListener("click", function () {
         goBtn.disabled = true; say("Loading the reader from this site. It runs on your device.");
@@ -221,13 +233,15 @@
           say("The reader is ready. Choose a photo or a scanned PDF. It is read here and never uploaded.");
         }).catch(function (e) {
           barOff(); goBtn.disabled = false;
-          say("<b>The reader could not start.</b> " + (/SIMD|wasm|WebAssembly|Aborted|CompileError/i.test(wait(e)) ? "This browser may be too old for it (it needs WebAssembly SIMD). " : "") + "Paste the text, or type the figures.", true);
+          say("<b>The reader could not start.</b> " + (/SIMD|wasm|WebAssembly|Aborted|CompileError/i.test(wait(e)) ? "This browser may be too old for it (it needs WebAssembly SIMD). " : "") + (/SIMD|wasm|WebAssembly|Aborted|CompileError/i.test(wait(e)) ? "" : "The reader files could not be loaded (perhaps you are offline). ") + "Paste the text, or type the figures.", true);
         });
       });
       img.addEventListener("change", function (e) {
         var f = e.target.files && e.target.files[0]; if (!f) return;
-        var done = function (text) { barOff(); fromText(text, f.name) && (q("#sd-text").value = text); };
-        var fail = function (err) { barOff(); say("<b>Couldn’t read that.</b> " + esc(wait(err)) + " Try a clearer picture, or type the figures.", true); };
+        if (f.size > SD.MAXIMG) { say("<b>That file is over 20 MB.</b> Choose a smaller photo, or type the figures.", true); e.target.value = ""; return; }
+        var run = ++runId;
+        var done = function (text) { if (run !== runId) return; barOff(); fromText(text, f.name) && (q("#sd-text").value = String(text).slice(0, SD.MAXCHARS)); };
+        var fail = function (err) { if (run !== runId) return; barOff(); say("<b>Couldn’t read that.</b> " + esc(wait(err)) + " Try a clearer picture, or type the figures.", true); };
         say("Reading " + esc(f.name) + "…"); bar("Reading the text", 0);
         if (/pdf$/i.test(f.name) || f.type === "application/pdf") fileBuf(f, function (b) { SD.ocrPdf(new Uint8Array(b), "", bar).then(done, fail); e.target.value = ""; });
         else { SD.ocr(f, bar).then(done, fail); e.target.value = ""; }

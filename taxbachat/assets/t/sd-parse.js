@@ -31,7 +31,8 @@
 
   // "12.5 LPA" -> "1250000 per annum"; "Rs. 12 lakh" -> "1200000"; "1.2 cr" -> "12000000"
   function expand(line) {
-    return line.replace(/(\d+(?:\.\d+)?)\s*(lpa|lakhs?|lacs?|lac|crores?|cr)\b\.?/gi, function (m, n, u) {
+    if (!/lpa|lakh|lac|cr/i.test(line)) return line;
+    return line.replace(/(\d{1,15}(?:\.\d{1,10})?)\s{0,8}(lpa|lakhs?|lacs?|lac|crores?|cr)\b\.?/gi, function (m, n, u) {
       var x = parseFloat(n), k = /^cr/i.test(u) ? 1e7 : 1e5;
       return Math.round(x * k) + (/^lpa$/i.test(u) ? " per annum" : "");
     });
@@ -114,9 +115,12 @@
 
   var near12 = function (a, b) { return a > 0 && Math.abs(b / a - 12) < 0.05; }; // b is a year of a
 
+  SD.MAXCHARS = 200000;
   SD.parse = function (text) {
-    var raw = String(text == null ? "" : text), isSlip = SLIP.test(raw);
-    var lines = raw.split(/\r?\n/), cols = [], section = null;
+    var raw = String(text == null ? "" : text), tooBig = raw.length > SD.MAXCHARS;
+    if (tooBig) raw = raw.slice(0, SD.MAXCHARS);
+    var isSlip = SLIP.test(raw);
+    var lines = raw.split(/\r?\n/).slice(0, 5000).map(function (l) { return l.length > 1000 ? l.slice(0, 1000) : l; }), cols = [], section = null;
     var found = {}, skipped = [], notes = [], tally = { m: 0, y: 0 };
 
     lines.forEach(function (orig) {
@@ -195,7 +199,16 @@
         notes.push("Gross less PF, professional tax and TDS is " + Math.round(exp).toLocaleString("en-IN") + ", not the net pay of " + Math.round(fields.net.v).toLocaleString("en-IN") + ". Other deductions on the slip would explain a gap.");
       }
     }
-    return { fields: fields, basis: basis, isSlip: isSlip, notes: notes, skipped: skipped, found: Object.keys(fields).length };
+    // the same block pasted twice: figures would be added up twice
+    var seenL = {}, dupL = 0, numL = 0;
+    lines.forEach(function (l) {
+      var k = l.replace(/\s+/g, " ").trim().toLowerCase();
+      if (!/\d/.test(k) || k.length < 6) return;
+      numL++; if (seenL[k]) dupL++; else seenL[k] = 1;
+    });
+    var duplicate = numL >= 6 && dupL >= 3 && dupL * 3 >= numL;
+    
+    return { fields: fields, basis: basis, isSlip: isSlip, duplicate: duplicate, truncated: tooBig, notes: notes, skipped: skipped, found: Object.keys(fields).length };
   };
 
   /* A made-up payslip for trying the page (no real person or employer). */

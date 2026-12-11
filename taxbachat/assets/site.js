@@ -30,6 +30,7 @@
     try {
       TB.list = JSON.parse(localStorage.getItem("tb-list") || "[]");
       if (!Array.isArray(TB.list)) TB.list = [];
+      TB.list = TB.list.filter(function (s) { return typeof s === "string" && s.length < 80; }).slice(0, 500);
     } catch (e) {
       TB.list = [];
     }
@@ -65,9 +66,22 @@
     if (m) m.setAttribute("content", d ? "#121417" : "#E4E6E9");
     try { document.dispatchEvent(new CustomEvent("tb-theme", { detail: { dark: d } })); } catch (e) {}
   }
+  // One small, non-blocking notice (used when the browser refuses to save).
+  TB.notice = function (msg) {
+    if (document.getElementById("tb-notice") || !document.body) return;
+    var n = document.createElement("div");
+    n.id = "tb-notice"; n.setAttribute("role", "status");
+    n.style.cssText = "position:fixed;left:12px;bottom:12px;max-width:min(92vw,360px);z-index:60;padding:8px 12px;font-size:.85rem;line-height:1.4;background:var(--face);color:var(--ink);border:1px solid var(--rule);border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.2)";
+    n.textContent = msg + " ";
+    var b = document.createElement("button");
+    b.type = "button"; b.textContent = "Dismiss"; b.style.cssText = "margin-left:6px;font:inherit;cursor:pointer;background:none;border:0;color:inherit;text-decoration:underline";
+    b.onclick = function () { if (n.parentNode) n.parentNode.removeChild(n); };
+    n.appendChild(b); document.body.appendChild(n);
+  };
+  TB.fullNotice = function () { TB.notice("Your browser storage is full: changes on this page won't be saved."); };
   TB.setTheme = function (t) {
     root.setAttribute("data-theme", t);
-    try { localStorage.setItem("tb-theme", t); } catch (e) {}
+    try { localStorage.setItem("tb-theme", t); } catch (e) { TB.fullNotice(); }
     paintTheme();
   };
   // Tax year: the picker in the header stores tb-year. TB.tax uses it when a calculation names no year; a
@@ -108,7 +122,7 @@
     if (YRS.indexOf(y) < 0) y = YRS[0];
     tmpYear = null;
     if (once) { tmpYear = y; paintYear(true); return; }
-    try { localStorage.setItem("tb-year", y); } catch (e) {}
+    try { localStorage.setItem("tb-year", y); } catch (e) { TB.fullNotice(); }
     paintYear(true);
   };
   document.addEventListener("change", function (e) { if (e.target && e.target.id === "tb-yr") TB.setYear(e.target.value); });
@@ -140,7 +154,7 @@
   TB.saveList = function () {
     try {
       localStorage.setItem("tb-list", JSON.stringify(TB.list));
-    } catch (e) {}
+    } catch (e) { TB.fullNotice(); }
     TB.showMine();
   };
   TB.toggle = function (slug) {

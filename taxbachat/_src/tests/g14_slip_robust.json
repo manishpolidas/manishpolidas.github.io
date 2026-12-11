@@ -1,0 +1,18 @@
+{
+ "page": "salary-slip-decoder/",
+ "fn": "",
+ "cases": [
+  {
+   "name": "A 200,000-digit string parses in under 1 second (no regex backtracking)",
+   "eval": "var s=new Array(200001).join('7'), t0=Date.now(); TB.sd.parse(s); TB.sd.parse('Basic '+s+' lakh'); var d=Date.now()-t0; d<1000 ? true : 'took '+d+' ms'"
+  },
+  {
+   "name": "The sample slip pasted twice is flagged as a duplicate; once is not",
+   "eval": "var a=TB.sd.parse(TB.sd.SAMPLE), b=TB.sd.parse(TB.sd.SAMPLE+'\\n'+TB.sd.SAMPLE); !a.duplicate && b.duplicate ? true : 'once='+a.duplicate+' twice='+b.duplicate"
+  },
+  {
+   "name": "Text over 200 KB is cut at the cap and flagged truncated",
+   "eval": "var r=TB.sd.parse(new Array(30001).join('Basic 50,000\\n')); r.truncated === true ? true : 'not truncated'"
+  }
+ ]
+}

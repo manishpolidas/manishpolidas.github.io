@@ -38,7 +38,8 @@ def tools(ui):
         '<input type="file" accept="image/*,application/pdf,.pdf" class="sd-img" aria-label="Choose a photo or a scanned PDF"></label></div>'
         '</details>'
         '<div class="sd-progwrap" hidden><label class="small sd-proglabel" for="sd-prog">Working</label>'
-        '<progress id="sd-prog" class="sd-prog" max="100" value="0"></progress></div>'
+        '<progress id="sd-prog" class="sd-prog" max="100" value="0"></progress>'
+        '<button type="button" class="btn ghost small sd-cancel">Cancel</button></div>'
         '<p class="sd-status" role="status" aria-live="polite"></p>'
         '</fieldset>'
     )

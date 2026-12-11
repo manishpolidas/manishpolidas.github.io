@@ -228,7 +228,7 @@
   if (m) {
     var added = 0;
     m[1].split(",").forEach(function (s) {
-      if (B[s] && TB.list.indexOf(s) < 0) { TB.list.push(s); added++; }
+      if (Object.prototype.hasOwnProperty.call(B, s) && TB.list.indexOf(s) < 0 && TB.list.length < 500) { TB.list.push(s); added++; }
     });
     TB.saveList();
     history.replaceState(null, "", location.pathname);
@@ -236,7 +236,7 @@
   }
 
   function items() {
-    return TB.list.filter(function (s) { return B[s]; }).map(function (s) {
+    return TB.list.filter(function (s) { return Object.prototype.hasOwnProperty.call(B, s); }).slice(0, 200).map(function (s) {
       var b = B[s];
       return { s: s, name: b[0], line: b[1], d: b[2], up: b[3], st: b[4], rg: b[5] };
     }).sort(function (a, b) { return ORDER[a.d] - ORDER[b.d] || b.up - a.up; });

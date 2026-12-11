@@ -34,7 +34,7 @@
         chain = chain.then(function () { return doc.getPage(p); }).then(function (pg) { return pg.getTextContent(); })
           .then(function (c) { out.push(TB.doc.linesFromItems(c.items || (c.content && c.content.items) || []).join("\n")); });
       })(p);
-      return chain.then(function () { try { doc.destroy(); } catch (e) {} return { text: out.join("\n"), pages: n }; });
+      return chain.then(function () { try { doc.destroy(); } catch (e) {} return { text: out.join("\n"), pages: n, total: doc.numPages }; });
     });
   };
   function pdfPages(bytes, password, max) {
@@ -97,7 +97,9 @@
     return loading;
   };
 
+  SD.MAXIMG = 20 * 1024 * 1024;
   SD.ocr = function (source, progress) {
+    if (source && source.size > SD.MAXIMG) return Promise.reject(new Error("That picture is over 20 MB, which is too large to read here."));
     onProg = progress || onProg;
     recCb = function (f) { if (progress) progress("Reading the text", f); };
     return SD.loadOcr(onProg).then(function (w) {

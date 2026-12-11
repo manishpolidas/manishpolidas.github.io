@@ -213,16 +213,18 @@
   // Profile: facts many tools share (salary, age, rent...), kept in this browser. Fields marked data-p use it.
   var PK = "tb-profile";
   TB.profile = {
-    get: function () { try { return JSON.parse(localStorage.getItem(PK) || "{}") || {}; } catch (e) { return {}; } },
+    get: function () { try { var o = JSON.parse(localStorage.getItem(PK) || "{}"); return o && typeof o === "object" && !Array.isArray(o) ? o : {}; } catch (e) { return {}; } },
     set: function (o) {
       var p = TB.profile.get();
       Object.keys(o).forEach(function (k) { if (o[k] === "" || o[k] == null) delete p[k]; else p[k] = o[k]; });
-      try { localStorage.setItem(PK, JSON.stringify(p)); } catch (e) {}
+      try { localStorage.setItem(PK, JSON.stringify(p)); } catch (e) { if (TB.fullNotice) TB.fullNotice(); }
       return p;
     }
   };
-  T.favs = function () { try { return JSON.parse(localStorage.getItem("tb-fav") || "[]"); } catch (e) { return []; } };
-  T.setFavs = function (a) { try { localStorage.setItem("tb-fav", JSON.stringify(a)); } catch (e) {} };
+  T.favs = function () {
+    try { var a = JSON.parse(localStorage.getItem("tb-fav") || "[]"); return Array.isArray(a) ? a.filter(function (s) { return typeof s === "string"; }) : []; } catch (e) { return []; }
+  };
+  T.setFavs = function (a) { try { localStorage.setItem("tb-fav", JSON.stringify(a)); return true; } catch (e) { if (TB.fullNotice) TB.fullNotice(); return false; } };
 
   // Repeatable rows: <fieldset data-rep="key"> with a <template> whose ids end in _{i}.
   function repIds(fs) {
@@ -413,7 +415,7 @@
     }
 
     var timer, pending = null;
-    function activePid() { try { return JSON.parse(localStorage.getItem("tb-profile-active") || "null") || ""; } catch (e) { return ""; } }
+    function activePid() { try { var p = JSON.parse(localStorage.getItem("tb-profile-active") || "null"); return typeof p === "string" ? p : ""; } catch (e) { return ""; } }
     function flush() {
       if (!pending) return;
       var r = pending; pending = null; clearTimeout(timer);
@@ -422,16 +424,17 @@
           var vals = {}, any = false;
           fields(form).forEach(function (f) {
             if (f.el.hasAttribute("data-nosave")) return;
-            var x = raw(f); vals[f.id] = x;
+            var x = raw(f); if (typeof x === "string" && x.length > 50000) x = def(f); vals[f.id] = x;
             if (x !== def(f)) any = true;
           });
           if (!any) { localStorage.removeItem(key); return; }
           localStorage.setItem(key, JSON.stringify({ v: vals, at: Date.now(), name: D.querySelector("h1").textContent,
             summary: r.empty ? "" : T.strip(r.verdict), pid: activePid() }));
-          var ix = JSON.parse(localStorage.getItem("tb-t-index") || "[]").filter(function (s) { return s !== slug; });
+          var ix0 = []; try { ix0 = JSON.parse(localStorage.getItem("tb-t-index") || "[]"); } catch (e2) {}
+          var ix = (Array.isArray(ix0) ? ix0 : []).filter(function (s) { return typeof s === "string" && s !== slug; });
           ix.unshift(slug);
           localStorage.setItem("tb-t-index", JSON.stringify(ix.slice(0, 60)));
-        } catch (e) {}
+        } catch (e) { if (TB.fullNotice) TB.fullNotice(); }
       }
     }
     function save(r) {
@@ -463,7 +466,7 @@
     }
 
     // Values: a shared link first, then what this browser saved, then the profile, then the defaults.
-    var P = new URLSearchParams(location.search), F = fields(form), byId = {}, pre = [];
+    var P = new URLSearchParams(location.search), F = fields(form), byId = Object.create(null), pre = [];
     F.forEach(function (f) { byId[f.id] = f; });
     form.querySelectorAll("[data-rep]").forEach(function (fs) { pre = pre.concat(repIds(fs)); });
     var known = function (k) {
@@ -473,7 +476,10 @@
     P.forEach(function (x, k) { if (known(k)) { shared[k] = x; hasShared = true; } });
     var saved = null;
     try { saved = JSON.parse(localStorage.getItem(key) || "null"); } catch (e) {}
-    var start = hasShared ? shared : saved && saved.v;
+    var sv = saved && typeof saved === "object" && !Array.isArray(saved) && saved.v && typeof saved.v === "object" && !Array.isArray(saved.v) ? saved.v : null;
+    if (sv) { var clean0 = Object.create(null); Object.keys(sv).forEach(function (k) { var x = sv[k]; if (x == null || typeof x !== "object") clean0[k] = x; }); sv = clean0; }
+    if (saved && typeof saved === "object" && !Array.isArray(saved)) { if (typeof saved.pid !== "string") saved = { v: sv, pid: "" }; else saved = { v: sv, pid: saved.pid }; } else saved = null;
+    var start = hasShared ? shared : sv;
     repSetup(form, start || {});
     if (cfg.prepare) cfg.prepare(start || {}, ctx);
     F = fields(form); F.forEach(function (f) { byId[f.id] = f; });

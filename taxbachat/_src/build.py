@@ -23,6 +23,7 @@ OUT = HERE.parent
 sys.path.insert(0, str(HERE))
 import config as C  # noqa: E402
 import seo  # noqa: E402
+from tools import _hi_ui as HIU  # noqa: E402
 from validate import BREAK_MODULES  # noqa: E402
 
 RESERVED = {"all", "deadlines", "topics", "for", "states", "my-list", "agent", "old-vs-new",
@@ -1319,7 +1320,7 @@ def rep(key, legend, inner, *, label="Row", add="Add another", least=1, most=30,
             f'<div class="reprows"></div><p class="repa"><button type="button" class="lnk repadd">{add}</button></p></fieldset>')
 
 
-def build_calc():
+def calc_body():
     form = (
         '<form class="plate" id="cf" autocomplete="off" onsubmit="return false">'
         '<fieldset class="fs"><legend>You</legend>'
@@ -1392,9 +1393,14 @@ def build_calc():
         f'the new regime once and come back once, by the due date of the return, so choose with care.</p></section></section>'
         f'</article></main>'
     )
+    return body
+
+
+def build_calc():
+    body = calc_body().replace("<h1>Old regime or new?</h1>", "<h1>Old regime or new?</h1>" + HIU.switch_en("old-vs-new"), 1)
     page("old-vs-new/", f"Old vs new tax regime calculator, {C.TAX_YEAR} | {C.SITE_NAME}",
          f"Which tax regime costs you less in {C.TAX_YEAR}, by how much, and the deductions at which the old regime wins.",
-         body, scripts=("tax.js", "calc.js"), kind="tool")
+         body, scripts=("tax.js", "calc.js"), kind="tool", head=HIU.alts("old-vs-new"))
 
 
 def build_sections():
@@ -1880,14 +1886,15 @@ def build_tool(t):
     body = (
         f'<main class="w tool">{css}<article class="bp">'
         f'{crumb((C.BASE + "calculators/", "Calculators"), (group_url(g), GROUPS[g][0]), (None, t["name"]))}'
-        f'<h1>{nw(t["h1"])}</h1><p class="lede">{t["lede"]}</p>'
+        f'<h1>{nw(t["h1"])}</h1>{HIU.switch_en(t["slug"])}<p class="lede">{t["lede"]}</p>'
         f'<p class="tfav"><button class="lnk" id="tfav" type="button" aria-pressed="false"><span>Add to favourites</span></button></p>'
         f'<div class="calc{lay}">{form}{out}</div>'
         f'<div class="prose tprose">{secs}</div>{rel_html}{near_html}{srcs}</article></main>{data}'
     )
     title = t.get("title") or f'{t["name"]}, {C.TAX_YEAR} | {C.SITE_NAME}'
     scripts = ("tax.js", "tools.js") + tuple(t.get("scripts", ())) + (t["script"],)
-    page(f'{t["slug"]}/', title, t.get("desc") or t["blurb"], body, scripts=scripts, kind="tool", modified=t["verified"])
+    page(f'{t["slug"]}/', title, t.get("desc") or t["blurb"], body, scripts=scripts, kind="tool", modified=t["verified"],
+         head=HIU.alts(t["slug"]) if t["slug"] in HIU.SLUGS else "")
 
 
 def cards(entries):
@@ -1940,7 +1947,7 @@ def build_tools():
         for e in E_]}, ensure_ascii=False, indent=1) + "\n")
 
 
-PAGE_FIELDS = {"rel", "title", "desc", "body", "scripts", "css", "data", "lang", "ld", "nav", "head", "modified"}
+PAGE_FIELDS = {"rel", "title", "desc", "body", "scripts", "css", "data", "lang", "ld", "nav", "head", "modified", "kind"}
 EXTRA_EXT = (".ics", ".json", ".txt", ".md", ".csv", ".xml")
 
 
@@ -1975,6 +1982,8 @@ def load_extra():
 
 
 OWN_FILES = {"sitemap.xml", "llms.txt", "breaks.json", "breaks.md", "states.json", "tools.json"}
+UI.calc_body, UI.tool_out, UI.group_url, UI.GROUPS = (staticmethod(calc_body), staticmethod(tool_out),
+                                                       staticmethod(group_url), GROUPS)
 EXTRA_PAGES, EXTRA_FILES = load_extra()
 EXTRA_RELS = {pg["rel"] for pg in EXTRA_PAGES}
 
@@ -1988,7 +1997,7 @@ def build_extra():
         data = f'<script type="application/json" id="tb-data">{jdump(pg["data"])}</script>' if pg.get("data") is not None else ""
         body = f'<main class="w">{css}{curly(pg["body"])}</main>{data}'
         page(pg["rel"], pg["title"], pg["desc"], body, scripts=tuple(pg.get("scripts", ())), ld=pg.get("ld"),
-             lang=pg.get("lang", "en-IN"), head=pg.get("head", ""), modified=pg.get("modified"))
+             lang=pg.get("lang", "en-IN"), head=pg.get("head", ""), modified=pg.get("modified"), kind=pg.get("kind"))
 
 
 def build_sitemap():

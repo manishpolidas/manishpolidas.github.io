@@ -22,7 +22,7 @@ const SITE = path.resolve(__dirname, "../..");
   const desk = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1 });
   let fail = 0, n = 0;
   for (const rel of rels) {
-    const t = bySlug[rel.replace(/\/$/, "")];
+    const t = bySlug[rel.replace(/\/$/, "").replace(/^hi\//, "")];
     const q = t && t.example && Object.keys(t.example).length
       ? "?" + Object.entries(t.example).map(([k, v]) => encodeURIComponent(k) + "=" + encodeURIComponent(v)).join("&") : "";
     for (const [name, ctx] of [["phone", phone], ["desktop", desk]]) {

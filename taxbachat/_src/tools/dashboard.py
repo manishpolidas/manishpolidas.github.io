@@ -313,7 +313,8 @@ def pages(ui):
 
         f'<section class="my-sec" id="my-out" aria-labelledby="my-h-out">{head("my-h-out", "Print or open in Excel")}'
         f'<p class="my-sub">A summary of the profile in use, its savings tracker, your saved calculations and saved breaks, '
-        f'for your records, your CA or your employer’s investment declaration.</p>'
+        f'for your records, your CA or your employer’s investment declaration. For a fuller bundle, see the '
+        f'<a href="{base}ca-handoff-pack/">CA hand-off pack</a>.</p>'
         f'<div class="my-acts2"><button type="button" class="btn" id="my-print">Print or save as PDF</button>'
         f'<button type="button" class="btn ghost" id="my-csv">Download CSV for Excel</button></div>{msg("my-out-msg")}</section>'
         f'</div><div class="my-report" id="my-report"></div></article>'

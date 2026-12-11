@@ -199,6 +199,7 @@ Each runs in the browser; nothing you type leaves it.
 - [HRA calculator](https://manishpolidas.github.io/taxbachat/hra-calculator/): How much of your house rent allowance is tax-free, what it saves, and 80GG if you pay rent but get no HRA.
 - [NRE vs NRO vs FCNR calculator](https://manishpolidas.github.io/taxbachat/nre-nro-calculator/): Which NRI account leaves you the most after tax in India and where you live, with repatriation limits and what to do when you move back.
 - [TDS reconciliation](https://manishpolidas.github.io/taxbachat/tds-reconciliation/): Match what you will declare with Form 16, Form 26AS and the AIS: TDS to claim, income you haven’t declared, and what to do about each mismatch.
+- [AIS and Form 26AS matcher](https://manishpolidas.github.io/taxbachat/ais-matcher/): Open the AIS or Form 26AS you downloaded: your browser reads it, finds mismatches with your return, and tells you what to do about each.
 - [Advance tax calculator](https://manishpolidas.github.io/taxbachat/advance-tax-calculator/): What to pay by 15 June, September, December and March, what you’re short and the interest it costs.
 - [Couple tax planner](https://manishpolidas.github.io/taxbachat/couple-tax-planner/): Two incomes, each in their own regime: who should claim 80C, health insurance, HRA and the home loan to pay least together.
 - [Documents checklist](https://manishpolidas.github.io/taxbachat/documents-checklist/): A personal list of the papers you need to file and to claim each break, with where to get each one. Ticks stay in your browser.

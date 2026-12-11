@@ -94,7 +94,7 @@ def tools(ui):
              f"points the wrong way; fixing it before you file costs less than answering a notice later. Check every "
              f"figure against your AIS and the e-filing portal.</p>{levels}"),
             ("What to do before you file", ui.steps([
-                ("Download your AIS and Form 26AS", f"Compare each head and your TDS. {ui.tool('check-ais-and-form-26as', 'How to check AIS and Form 26AS')} and the {ui.tool('tds-reconciliation', 'TDS reconciliation')} tool help."),
+                ("Download your AIS and Form 26AS", f"Compare each head and your TDS. {ui.tool('check-ais-and-form-26as', 'How to check AIS and Form 26AS')} and the {ui.tool('tds-reconciliation', 'TDS reconciliation')} tool help, and the {ui.tool('ais-matcher', 'AIS and Form 26AS matcher')} reads the file for you."),
                 ("Fix what you can at the source", "Ask the deductor to correct a wrong entry; give feedback on the AIS for a wrong one."),
                 ("Run the " + ui.tool("pre-filing-checklist", "pre-filing checklist"), "Then file, and check the " + ui.tool("intimation-143-1-checker", "intimation under 143(1)") + " when it arrives."),
             ])),

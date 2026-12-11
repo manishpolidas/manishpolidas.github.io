@@ -296,7 +296,7 @@ def tools(ui):
                 "and the tax they deposited.",
                 "<b>AIS</b>: on the e-filing portal, e-File, Income Tax Return, View AIS. It lists TDS and TCS, financial transactions reported by banks, "
                 "funds and registrars, tax payments and other information. You can download it as a PDF, JSON or CSV. The PDF and JSON files are "
-                "password-protected and made for the department’s AIS utility, so this page reads text you type or paste, not those files.",
+                "password-protected and made for the department’s AIS utility, so this page reads text you type or paste, not those files. The " + T("ais-matcher", "AIS and Form 26AS matcher") + " opens a downloaded PDF, CSV or JSON on your device and sorts it for you.",
             ])),
             ("What to do about each kind of mismatch", ui.table(
                 ["You see", "It usually means", "What to do"],

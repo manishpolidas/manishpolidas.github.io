@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 132,
+ "count": 133,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -1180,6 +1180,35 @@
     "filed": "2027-10-15"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "what-changed-for-me",
+   "name": "What changed for me in 2026-27",
+   "group": "tax",
+   "blurb": "Your tax in 2025-26 and 2026-27 side by side, the new section numbers for what you claim, the forms you will see and your deadlines.",
+   "url": "https://manishpolidas.github.io/taxbachat/what-changed-for-me/",
+   "keywords": [
+    "what changed",
+    "2026-27",
+    "income-tax act 2025",
+    "new section numbers",
+    "form 130",
+    "my tax",
+    "new act"
+   ],
+   "example": {
+    "salary": "1800000",
+    "age": "35",
+    "regime": "old",
+    "rent": "300000",
+    "hra": "120000",
+    "home": "200000",
+    "d80c": "150000",
+    "d80d": "25000",
+    "nps1b": "50000",
+    "kids": true
+   },
+   "empty": "Enter your salary or other income to see what changed for you."
   },
   {
    "slug": "home-loan-prepayment-calculator",

@@ -1,4 +1,4 @@
-/* Professional tax planning: what the four pages share.
+/* Professional tax planning: what the eight pages share (seven steps and the report).
    WHAT A SHARED FIELD MEANS (kept in the browser's "tb-pro"; every page reads the same meaning):
      ctc              yearly cost to company. The source of truth for pay: every page works pay out from it.
      basic, hra, lta, food, phone, car, enps, epfEr, gratuity, bonus
@@ -9,6 +9,11 @@
      epf              your own PF and VPF a year (blank: same as employer PF).
      rent, city, age, regime, d80self, d80par, parSenior, c80, nps1b   the same on every page.
      homeInt, homePrin, homeJoint   YOUR share of the home-loan interest and principal, a year, and whether the loan is joint.
+     STEP-PREFIX RULE: a field only one step uses carries that step's prefix (inv* step 4 invest, oi* step 5 other income, ev* step 6 life
+     events, ret* step 7 retirement), so a name never means two things. A step never reuses another step's prefix or a shared name for
+     something else; it reads shared fields via TB.pro.fill and the names above. Each step saves its result as "tb-pro-<part>" with part
+     restructure, monthly, family, invest, income, events or retire (see the report for the agreed shape), and passes its part key
+     and its own field names to TB.pro.store.clearStep.
      Step-only names, so meanings never mix: monthsPaid (step 2, months paid by this employer), famRentMonths (step 3, months of
      rent still to pay to parents), famLoanInt and famLoanPrin (step 3, the WHOLE joint loan, both names).
    Each page recomputes from the current tb-pro; nothing here keeps a stale pay figure. */
@@ -16,7 +21,7 @@
   var TB = window.TB, P = (TB.pro = TB.pro || {}), S = TB.struct || {}, K = Math.round;
   var pos = function (x) { x = +x; return isFinite(x) && x > 0 ? x : 0; };
   var given = function (x) { return x !== "" && x != null && isFinite(+x) && String(x).trim() !== ""; };
-  var KEYS = ["tb-pro", "tb-pro-restructure", "tb-pro-monthly", "tb-pro-family", "tb-pro-ticks"];
+  var KEYS = ["tb-pro", "tb-pro-restructure", "tb-pro-monthly", "tb-pro-family", "tb-pro-invest", "tb-pro-income", "tb-pro-events", "tb-pro-retire", "tb-pro-ticks"];
 
   // Fill the blanks from the CTC the same way on every page. Returns the resolved pay parts and what was assumed.
   P.fill = function (i, year) {

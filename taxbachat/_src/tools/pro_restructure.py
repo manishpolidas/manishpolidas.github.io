@@ -1,5 +1,4 @@
 """Professional tax planning, part 1: the salary restructuring planner. See _src/TOOLS.md."""
-from pathlib import Path
 
 RULES_PDF = ("Income-tax Rules, 2026, as notified on 20 March 2026 (PDF)",
              "https://www.incometaxindia.gov.in/documents/d/guest/en-notified-it-rules-2026-20-03-2026-pdf")
@@ -10,29 +9,7 @@ RULE279 = ("Income-tax Rules, 2026, rule 279: house rent allowance", "https://wm
 RULE280 = ("Income-tax Rules, 2026, rule 280: allowances that are exempt", "https://www.incometaxindia.gov.in/w/rule-280-1")
 SEC124 = ("Income-tax Act, 2025, section 124: contributions to the pension scheme", "https://www.incometaxindia.gov.in/w/section-124-98")
 
-STEPS = [("pro-salary-restructuring", "1 Restructure salary"), ("pro-monthly-tax-plan", "2 Month by month"),
-         ("pro-family-multi-year-plan", "3 Family and 3 years"), ("professional-tax-planning", "4 Your full report")]
-
-
-def _exists(slug):
-    """A sibling page is linked only when its module is in this tree, so the links never point at a page that is not built."""
-    here = Path(__file__).parent
-    needle = 'slug="' + slug + '"'
-    return slug == "pro-salary-restructuring" or any(
-        needle in f.read_text(encoding="utf-8") for f in here.glob("*.py") if f.name != Path(__file__).name)
-
-
-def strip(current):
-    parts = []
-    for slug, label in STEPS:
-        if slug == current:
-            parts.append(f'<a href="/taxbachat/{slug}/" aria-current="page"><b>{label}</b></a>')
-        elif _exists(slug):
-            parts.append(f'<a href="/taxbachat/{slug}/">{label}</a>')
-        else:
-            parts.append(f"<span>{label}</span>")
-    return ('<nav class="pro-steps" aria-label="Professional tax planning">Professional tax planning: '
-            + " · ".join(parts) + "</nav>")
+from tools._pro_steps import strip
 
 
 def tools(ui):

@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 137,
+ "count": 138,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -748,6 +748,36 @@
     "regime": "new"
    },
    "empty": "Add a redemption to see the gain and the tax."
+  },
+  {
+   "slug": "pro-salary-restructuring",
+   "name": "Salary restructuring planner",
+   "group": "salary",
+   "blurb": "Your current pay structure against the best one in each regime: tax and in-hand pay a month, each lever alone and combined, ranked.",
+   "url": "https://manishpolidas.github.io/taxbachat/pro-salary-restructuring/",
+   "keywords": [
+    "salary restructuring",
+    "ctc breakup",
+    "employer nps",
+    "hra",
+    "meal card",
+    "lta",
+    "basic pay",
+    "pay structure",
+    "tax planning",
+    "professional tax planning"
+   ],
+   "example": {
+    "ctc": "3000000",
+    "basic": "1500000",
+    "rent": "420000",
+    "city": "metro",
+    "age": "34",
+    "regime": "best",
+    "food": "0",
+    "kids": "1"
+   },
+   "empty": "Enter your numbers to see the result."
   },
   {
    "slug": "capital-gains-statement-analyser",

@@ -1,0 +1,105 @@
+{
+ "page": "pro-salary-restructuring/",
+ "fn": "pro-salary-restructuring",
+ "cases": [
+  {
+   "name": "30 lakh, big city, new regime: the repo's own worked example. Tax 4,64,568 now, 3,77,895 with meal cards 52,800, gift vouchers 14,999 and employer NPS 2,10,000; saving 86,673",
+   "eval": "(function(){var r=TB.pro.restructure({ctc:3000000,basic:1500000,rent:420000,city:'metro',year:'2026-27'});return (r.curTax.new===464568&&r.optTax.new===377895&&r.saving===86673&&r.regimeWin==='new'&&r.opt.new.s.nps===210000)||JSON.stringify([r.curTax,r.optTax,r.saving,r.opt.new.s.nps]);})()"
+  },
+  {
+   "name": "Same facts by hand: salary 30,00,000 less employer PF 36,000 less tax-free 52,800 and 14,999 = 28,96,201, NPS 2,10,000 deducted",
+   "eval": "(function(){var t=TB.tax.compute({regime:'new',salary:2896201,dedNew:210000,year:'2026-27'}).total,r=TB.pro.restructure({ctc:3000000,basic:1500000,rent:420000,city:'metro',year:'2026-27'});return (t===r.optTax.new&&r.opt.new.t.G===2896201)||t+' vs '+r.optTax.new+' G '+r.opt.new.t.G;})()"
+  },
+  {
+   "name": "Low CTC 4,50,000: nil tax in both regimes, nothing to save, no actions",
+   "eval": "(function(){var r=TB.pro.restructure({ctc:450000,year:'2026-27'});return (r.saving===0&&r.curTax.new===0&&r.curTax.old===0&&r.actions.length===0)||JSON.stringify([r.saving,r.curTax,r.actions.length]);})()"
+  },
+  {
+   "name": "12 lakh CTC, non-metro, rent 2,40,000: new regime already nil (rebate to 12 lakh), old regime tax 95,784 before, lower after; new regime wins",
+   "eval": "(function(){var r=TB.pro.restructure({ctc:1200000,rent:240000,city:'other',year:'2026-27'});return (r.curTax.new===0&&r.optTax.new===0&&r.regimeWin==='new'&&r.curTax.old===95784&&r.optTax.old<r.curTax.old&&r.saving===0)||JSON.stringify([r.curTax,r.optTax,r.regimeWin,r.saving]);})()"
+  },
+  {
+   "name": "60 lakh CTC, basic 30 lakh, new regime: tax by hand on salary 59,64,000 matches, and employer NPS is 14% of basic less nothing held back (4,20,000 max, 7.5 lakh cap not hit)",
+   "eval": "(function(){var r=TB.pro.restructure({ctc:6000000,basic:3000000,city:'metro',year:'2026-27',npsMax:true});var t=TB.tax.compute({regime:'new',salary:5964000,year:'2026-27'}).total;return (r.curTax.new===t&&r.opt.new.s.nps===420000)||JSON.stringify([r.curTax.new,t,r.opt.new.s.nps]);})()"
+  },
+  {
+   "name": "1.5 crore CTC, basic 60 lakh: optimised new-regime tax equals compute on salary 1,50,00,000 less PF 36,000, meal 52,800 and vouchers 14,999 with the NPS it chose deducted",
+   "eval": "(function(){var r=TB.pro.restructure({ctc:15000000,basic:6000000,rent:1200000,city:'metro',year:'2026-27'});var s=r.opt.new.s;var t=TB.tax.compute({regime:'new',salary:15000000-36000-52800-14999,dedNew:s.nps,year:'2026-27'}).total;return (t===r.optTax.new&&s.nps<=840000&&r.saving>0)||JSON.stringify([t,r.optTax.new,s.nps]);})()"
+  },
+  {
+   "name": "Winner flips: 24 lakh, big city, rent 6 lakh, two children in school and hostel. New wins on the current pay, old wins after restructuring (children's allowances and HRA work only in the old regime)",
+   "eval": "(function(){var r=TB.pro.restructure({ctc:2400000,basic:1200000,rent:600000,city:'metro',kids:2,hostelKids:2,year:'2026-27'});return (r.curBasis==='new'&&r.regimeWin==='old'&&r.curTax.new===283140&&r.curTax.old===365976&&r.optTax.old===217527&&r.optTax.new===221832)||JSON.stringify([r.curBasis,r.regimeWin,r.curTax,r.optTax]);})()"
+  },
+  {
+   "name": "Same flip by hand: old regime G = 24,00,000 - PF 36,000 - HRA 4,80,000 - meal 52,800 - vouchers 14,999 - education 2,88,000; deductions are the NPS chosen plus 80C of 36,000 (own PF)",
+   "eval": "(function(){var r=TB.pro.restructure({ctc:2400000,basic:1200000,rent:600000,city:'metro',kids:2,hostelKids:2,year:'2026-27'});var n=r.opt.old.s.nps;var t=TB.tax.compute({regime:'old',salary:2400000-36000-480000-52800-14999-288000,dedOld:n+36000,year:'2026-27'}).total;return (t===r.optTax.old&&r.opt.old.t.G===1528201)||t+' vs '+r.optTax.old+' G '+r.opt.old.t.G;})()"
+  },
+  {
+   "name": "Old regime wins before and after for a home-loan and rent payer: 18 lakh, rent 4.8 lakh, loan interest 2 lakh, 80C 1 lakh, parents senior",
+   "eval": "(function(){var r=TB.pro.restructure({ctc:1800000,basic:900000,rent:480000,city:'metro',homeInt:200000,c80:100000,d80self:25000,d80par:50000,parSenior:true,year:'2026-27'});return (r.curBasis==='old'&&r.regimeWin==='old'&&r.curTax.old===98904&&r.curTax.new===143312&&r.optTax.old<98904&&r.saving>0)||JSON.stringify([r.curBasis,r.regimeWin,r.curTax,r.optTax]);})()"
+  },
+  {
+   "name": "Metro against non-metro HRA: rent 7 lakh, basic 12 lakh, HRA 50%/40% of basic. Metro exempts 5,80,000 (rent less 10% of basic), non-metro 4,80,000 (40% of basic)",
+   "eval": "(function(){var a=TB.pro.restructure({ctc:2400000,basic:1200000,rent:700000,city:'metro',year:'2026-27'}),b=TB.pro.restructure({ctc:2400000,basic:1200000,rent:700000,city:'other',year:'2026-27'});return (a.cur.old.ex.hra===580000&&b.cur.old.ex.hra===480000&&a.curTax.old<b.curTax.old)||JSON.stringify([a.cur.old.ex.hra,b.cur.old.ex.hra,a.curTax.old,b.curTax.old]);})()"
+  },
+  {
+   "name": "Regime-only levers: children's allowance and LTA save nothing in the new regime, and something in the old (24 lakh, one child in a hostel, LTA fares 60,000)",
+   "eval": "(function(){var r=TB.pro.restructure({ctc:2400000,basic:960000,rent:360000,city:'other',ltaFare:60000,hostelKids:1,year:'2026-27'});return (r.alone.new.edu===0&&r.alone.new.lta===0&&r.alone.old.edu>0&&r.alone.old.lta>0)||JSON.stringify(r.alone);})()"
+  },
+  {
+   "name": "Car lease 3,00,000 on a small car is taxed at 60,000 a year, so 2,40,000 comes out of taxable salary: new-regime saving equals compute on salary less 2,40,000",
+   "eval": "(function(){var r=TB.pro.restructure({ctc:6000000,basic:3000000,city:'metro',carWant:300000,year:'2026-27'});var a=TB.tax.compute({regime:'new',salary:5964000,year:'2026-27'}).total,b=TB.tax.compute({regime:'new',salary:5964000-240000,year:'2026-27'}).total;return (r.alone.new.car===a-b&&a-b>0)||JSON.stringify([r.alone.new.car,a-b]);})()"
+  },
+  {
+   "name": "A car lease of 40,000 is below the 60,000 taxed value, so it would add tax: left out of the best structure",
+   "eval": "(function(){var r=TB.pro.restructure({ctc:6000000,basic:3000000,city:'metro',carWant:40000,year:'2026-27'});return (r.opt.new.s.car===0&&r.actions.every(function(a){return a.title.indexOf('car lease')<0;})&&r.alone.new.car<0)||JSON.stringify([r.opt.new.s.car,r.alone.new.car]);})()"
+  },
+  {
+   "name": "Employer NPS above the 7.5 lakh employer cap: 3 crore CTC, basic 1.5 crore, 14% is 21,00,000 but only 7,50,000 less employer PF 36,000 = 7,14,000 is allowed",
+   "eval": "(function(){var r=TB.pro.restructure({ctc:30000000,basic:15000000,city:'metro',npsMax:true,year:'2026-27'});return (r.opt.new.s.nps===714000)||r.opt.new.s.nps;})()"
+  },
+  {
+   "name": "Old regime employer NPS is held to 10% of basic (private employer): 30 lakh, basic 15 lakh, NPS at most 1,50,000",
+   "eval": "(function(){var r=TB.pro.restructure({ctc:3000000,basic:1500000,rent:420000,city:'metro',npsMax:true,year:'2026-27'});return (r.opt.old.s.nps===150000&&r.opt.new.s.nps===210000)||JSON.stringify([r.opt.old.s.nps,r.opt.new.s.nps]);})()"
+  },
+  {
+   "name": "Lower basic: 18 lakh with basic 12 lakh and a floor of 40%: old-regime best structure uses a lower basic and never a higher tax",
+   "eval": "(function(){var r=TB.pro.restructure({ctc:1800000,basic:1200000,rent:300000,city:'metro',minBasicPct:40,year:'2026-27'});return (r.opt.old.basic<1200000&&r.opt.old.basic>=720000&&r.optTax.old<=r.curTax.old)||JSON.stringify([r.opt.old.basic,r.curTax.old,r.optTax.old]);})()"
+  },
+  {
+   "name": "Children's allowance limits follow the year: hostel 1,08,000 a child from 2026-27, 3,600 before; education 36,000 and 1,200",
+   "eval": "(function(){var a=TB.pro.restructure.lim('2026-27'),b=TB.pro.restructure.lim('2025-26');return (a.hostel===108000&&a.edu===36000&&b.hostel===3600&&b.edu===1200)||JSON.stringify([a,b]);})()"
+  },
+  {
+   "name": "Result shape for the shared plan: v 1, a date, year, a numeric saving, a headline and ranked actions with title, rupees, by, docs and how",
+   "eval": "(function(){var r=TB.pro.restructure({ctc:3000000,basic:1500000,rent:420000,city:'metro',year:'2026-27',today:'2026-12-12'});var ok=r.v===1&&r.at==='2026-12-12'&&r.year==='2026-27'&&typeof r.saving==='number'&&typeof r.headline==='string'&&r.actions.length>0&&r.actions.every(function(a,i){return a.title&&typeof a.rupees==='number'&&typeof a.by==='string'&&Array.isArray(a.docs)&&typeof a.how==='string'&&(i===0||a.rupees<=r.actions[i-1].rupees);});return ok||JSON.stringify(r.actions);})()"
+  },
+  {
+   "name": "Chosen regime: asking for the old regime only measures the saving in the old regime (30 lakh, rent 4.2 lakh)",
+   "eval": "(function(){var r=TB.pro.restructure({ctc:3000000,basic:1500000,rent:420000,city:'metro',regime:'old',year:'2026-27'});return (r.saving===r.curTax.old-r.optTax.old&&r.regimeWin==='old')||JSON.stringify([r.saving,r.curTax,r.optTax]);})()"
+  },
+  {
+   "name": "Page calculation with form defaults: 30 lakh, basic 15 lakh, rent 4.2 lakh gives saving 86,673 and the new regime",
+   "in": {
+    "ctc": 3000000,
+    "rent": 420000,
+    "basic": 1500000,
+    "city": "metro",
+    "regime": "best"
+   },
+   "expect": {
+    "n.saving": 86673,
+    "n.win": "new",
+    "n.optNew": 377895,
+    "n.curNew": 464568
+   }
+  },
+  {
+   "name": "Nothing typed: no result",
+   "in": {},
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

@@ -212,6 +212,7 @@ Each runs in the browser; nothing you type leaves it.
 - [Share capital gains calculator](https://manishpolidas.github.io/taxbachat/share-capital-gains-calculator/): Gain or loss on shares you sold, short or long term, the ₹1.25 lakh tax-free limit, the 2018 cost rule and the tax.
 - [GST registration checker](https://manishpolidas.github.io/taxbachat/gst-registration-checker/): Must you register for GST? Your turnover, state, kind of sales and the compulsory cases, with what registration changes.
 - [Mutual fund tax calculator](https://manishpolidas.github.io/taxbachat/mutual-fund-tax-calculator/): Tax on equity, debt, gold, international and hybrid funds you sell, by fund type and holding period, with IDCW.
+- [Salary restructuring planner](https://manishpolidas.github.io/taxbachat/pro-salary-restructuring/): Your current pay structure against the best one in each regime: tax and in-hand pay a month, each lever alone and combined, ranked.
 - [Capital gains statement analyser](https://manishpolidas.github.io/taxbachat/capital-gains-statement-analyser/): Open your broker’s or fund house’s CSV to see every sale’s gain, the tax, losses set off and the ITR schedules.
 - [EMI calculator](https://manishpolidas.github.io/taxbachat/emi-calculator/): The EMI on any loan, the interest you pay year by year, and what a rate rise or a prepayment changes.
 - [EPF calculator](https://manishpolidas.github.io/taxbachat/epf-calculator/): Your provident fund at retirement and your EPS pension, with the new ₹25,000 wage ceiling and the tax rules.

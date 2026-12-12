@@ -262,7 +262,7 @@
   function scenLine(c) {
     if (!c || typeof c !== "object") return "";
     var ch = c.chosen != null ? c.chosen : c.choice != null ? c.choice : c.pick;
-    if (typeof ch === "number" && Array.isArray(c.list)) ch = c.list[ch];
+    if (typeof ch === "number" && Array.isArray(c.list)) ch = ch >= 1 ? c.list[ch - 1] : null; // index into [Today, ...list]; 0 is Today
     else if (typeof ch === "string" && Array.isArray(c.list)) { for (var i = 0; i < c.list.length; i++) if (c.list[i] && (c.list[i].id === ch || c.list[i].name === ch)) { ch = c.list[i]; break; } }
     var nm = ch && typeof ch === "object" ? (ch.name || ch.title || ch.label) : ch;
     return nm ? "Scenario chosen: " + String(nm).slice(0, 120) + "." : "";

@@ -901,7 +901,7 @@ CSS = """
 .ask-voice{margin-top:12px;font-size:14.5px;border-left:2px solid var(--acc);padding-left:12px}
 .ask-voice p{margin:0 0 8px}
 .ask-voice .btn{margin-right:8px}
-.ask-chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.ask-chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none;min-height:700px}
 .ask-chip{min-height:40px;padding:6px 12px;border:1px solid var(--rule);border-radius:999px;background:var(--face);color:var(--ink);font-size:14.5px;line-height:1.25;cursor:pointer;text-align:left}
 .ask-chip:hover,.ask-chip:focus-visible{border-color:var(--ink)}
 .ask-log{margin-top:24px;display:grid;gap:22px}
@@ -929,6 +929,8 @@ CSS = """
 .ask-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ask-how{margin-top:40px}
 .ask-how h2{margin:0 0 8px}
+@media (min-width:521px){.ask-chips{min-height:480px}}
+@media (min-width:761px){.ask-chips{min-height:0}}
 @media (max-width:520px){.ask-row .btn{flex:1 1 auto}.ask-a{padding:14px}}
 """
 

@@ -1,0 +1,10 @@
+{
+ "page": "income-tax-on-13-lakh-salary/",
+ "fn": "",
+ "cases": [
+  {
+   "name": "Page load: the calculator output reserves height before the script fills it, and the font files carry a version",
+   "eval": "var r=document.getElementById('spg-res'); var pre=[].slice.call(document.querySelectorAll('link[rel=preload][as=font]')); myc=[[parseInt(getComputedStyle(r).minHeight)>=300,'spg-res min-height '+getComputedStyle(r).minHeight],[pre.length>=3&&pre.every(function(l){return /\\.woff2\\?v=[0-9a-f]{8}$/.test(l.getAttribute('href'))}),'preloads '+pre.map(function(l){return l.getAttribute('href')}).join()]]; var bad=myc.filter(function(x){return !x[0]}).map(function(x){return x[1]}); bad.length?bad.join('; '):true"
+  }
+ ]
+}

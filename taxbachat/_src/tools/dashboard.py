@@ -32,7 +32,7 @@ CSS = """
 .my-start>p{margin:8px 0 0;max-width:68ch}
 .my-start .tcards{margin-top:6px}
 .my-pbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:16px}
-.my-chips{display:flex;flex-wrap:wrap;gap:8px}
+.my-chips{display:flex;flex-wrap:wrap;gap:8px;min-height:40px}
 .my-chips button{min-height:40px;padding:0 16px;border:1px solid var(--rule);border-radius:999px;background:var(--paper);cursor:pointer;font-size:15px}
 .my-chips button[aria-pressed=true]{background:var(--ink);color:var(--onInk);border-color:var(--ink);font-weight:600}
 .my-pbar .lnk,.my-pacts .lnk,.my-list .lnk,.my-inline .lnk{min-height:40px;font-size:14.5px}
@@ -215,7 +215,7 @@ def pages(ui):
         f'<noscript><p class="none">This page needs JavaScript: everything on it is read from this browser.</p></noscript>'
         f'<div class="my-app" id="my-app">'
 
-        f'<section class="my-start" id="my-start" hidden aria-labelledby="my-h-start"><h2 id="my-h-start">Nothing saved yet</h2>'
+        f'<section class="my-start" id="my-start" aria-labelledby="my-h-start"><h2 id="my-h-start">Nothing saved yet</h2>'
         f'<p>Use any calculator and your numbers are saved here as you type, ready to pick up later. Fill in your profile '
         f'below once, and calculators fill in your salary, rent and age for you. Good places to start:</p>'
         f'<div class="tcards">{cards}</div>'

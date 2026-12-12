@@ -512,20 +512,35 @@ def by_regime(items, sub=None):
 ASSETS = {}
 
 
+FONTS = {}  # font file name -> "name?v=hash", so a changed font gets a new URL like every other asset
+
+
 def copy_assets():
     dst = OUT / "assets"
     dst.mkdir(parents=True, exist_ok=True)
     src = HERE / "static"
+    (dst / "fonts").mkdir(exist_ok=True)
+    for f in sorted((src / "fonts").iterdir()):
+        shutil.copy2(f, dst / "fonts" / f.name)
+        FONTS[f.name] = f"{f.name}?v={hashlib.md5(f.read_bytes()).hexdigest()[:8]}"
+    # Files that load another asset by a fixed path get that asset's hash added to the path.
+    lazy = {"t/dg-whatif.js": hashlib.md5((src / "t/dg-whatif.js").read_bytes()).hexdigest()[:8]}
     for f in sorted(src.rglob("*")):
         rel = f.relative_to(src).as_posix()
         if not f.is_file() or rel.startswith("fonts/") or f.name.startswith("."):
             continue
         (dst / rel).parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(f, dst / rel)
-        ASSETS[rel] = f"{C.BASE}assets/{rel}?v={hashlib.md5(f.read_bytes()).hexdigest()[:8]}"
-    (dst / "fonts").mkdir(exist_ok=True)
-    for f in (HERE / "static" / "fonts").iterdir():
-        shutil.copy2(f, dst / "fonts" / f.name)
+        data = f.read_bytes()
+        if rel == "site.css":
+            t = data.decode("utf-8")
+            for n, v in FONTS.items():
+                t = t.replace(f"url(fonts/{n})", f"url(fonts/{v})")
+            data = t.encode("utf-8")
+        elif rel in ("calc.js", "sim.js"):
+            for k, h in lazy.items():
+                data = data.replace(f'"{k}"'.encode(), f'"{k}?v={h}"'.encode())
+        (dst / rel).write_bytes(data)
+        ASSETS[rel] = f"{C.BASE}assets/{rel}?v={hashlib.md5(data).hexdigest()[:8]}"
     (dst / "favicon.svg").write_text(FAVICON)
     for name, px, mask in (("icon-192.png", 192, False), ("icon-512.png", 512, False), ("icon-maskable-512.png", 512, True)):
         (dst / name).write_bytes(icons.png(px, mask))
@@ -656,8 +671,11 @@ def page(rel, title, desc, body, scripts=(), ld=None, lang="en-IN", head="", kin
     modified = modified or C.UPDATED
     ld = seo.graph(url, title, desc, body, kind or seo.page_kind(rel), modified,
                    [ld] if isinstance(ld, dict) else list(ld or []))
-    pre = "".join(f'<link rel="preload" href="{C.BASE}assets/fonts/{f}" as="font" type="font/woff2" crossorigin>'
-                  for f in ("barlow-latin-400-normal.woff2", "barlow-latin-600-normal.woff2"))
+    pf = ["barlow-latin-400-normal.woff2", "barlow-latin-600-normal.woff2", "barlow-latin-700-normal.woff2"]
+    h1 = re.search(r"<h1[^>]*>(.*?)</h1>", body, re.S)
+    if h1 and "₹" in h1.group(1):  # the rupee sign falls back to Barlow 700 (latin-ext): preload it so the heading does not reflow when it arrives
+        pf.append("barlow-latin-ext-700-normal.woff2")
+    pre = "".join(f'<link rel="preload" href="{C.BASE}assets/fonts/{FONTS[f]}" as="font" type="font/woff2" crossorigin>' for f in pf)
     js = "".join(f'<script src="{ASSETS[s]}" defer></script>' for s in ("site.js",) + tuple(scripts))
     ldj = (f'<script type="application/ld+json">{jdump(ld)}</script>' if ld else "")
     body_m = re.sub(r"<main(?![^>]*\bid=)", '<main id="main" tabindex="-1"', body, count=1)
@@ -2061,7 +2079,7 @@ def build_pwa():
     # Shell: pages and the files they need. The big engines (vendor/tesseract, vendor/pdfjs) are saved only when used.
     shell = [B, f"{B}calculators/", f"{B}offline/", f"{B}offline/hi/", f"{B}tools.json", f"{B}privacy/", f"{B}assets/favicon.svg", f"{B}assets/icon-192.png"]
     shell += [v for k, v in sorted(ASSETS.items()) if k in ("site.css", "site.js", "tax.js", "tools.js", "hub.js", "home.js")]
-    shell += [f"{B}assets/fonts/{f}" for f in ("barlow-latin-400-normal.woff2", "barlow-latin-600-normal.woff2")]
+    shell += [f"{B}assets/fonts/{FONTS[f]}" for f in ("barlow-latin-400-normal.woff2", "barlow-latin-600-normal.woff2", "barlow-latin-700-normal.woff2")]
     assert all("vendor/" not in u for u in shell)
     sw = (HERE / "sw.template.js").read_text(encoding="utf-8")
     for k, v in (("__CACHE__", f"tb-{ver}"), ("__BASE__", B), ("__SHELL__", json.dumps(shell, indent=1))):

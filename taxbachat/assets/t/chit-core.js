@@ -13,12 +13,13 @@
       return s;
     };
     // look outwards from zero on a grid for the nearest sign change, then bisect inside it
-    var best = null, step = 0.0025, a, b, fa, fb, k2, dir, lo, hi, flo, mid, fm, j;
+    var best = null, step = 0.0025, a, b, fa, fb, k2, dir, lo, hi, flo, mid, fm, j, memo = [null, null];
     for (k2 = 0; k2 < 1400 && best === null; k2++) {
       for (dir = 0; dir < 2; dir++) {
         a = dir ? -k2 * step : k2 * step; b = dir ? -(k2 + 1) * step : (k2 + 1) * step;
         if (b <= -0.95) continue;
-        fa = f(a); fb = f(b);
+        // the far end of one step is the near end of the next, so it is worked out once
+        fa = memo[dir] && memo[dir].x === a ? memo[dir].f : f(a); fb = f(b); memo[dir] = { x: b, f: fb };
         if (fa === 0) { best = a; break; }
         if (fa * fb < 0) {
           lo = Math.min(a, b); hi = Math.max(a, b); flo = f(lo);

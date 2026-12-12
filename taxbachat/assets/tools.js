@@ -40,11 +40,16 @@
     var p = x * 100, k = d == null ? (Math.abs(p - Math.round(p)) < 0.05 ? 0 : 1) : d;
     return p.toFixed(k).replace(/\.0+$/, "") + "%";
   };
+  var NF2 = null;
+  function nf2(x) {
+    if (NF2 === null) { try { NF2 = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 2 }); } catch (e) { NF2 = false; } }
+    return NF2 ? NF2.format(x) : x.toLocaleString("en-IN", { maximumFractionDigits: 2 });
+  }
   T.lakh = function (n) {
     var a = Math.abs(n), s = n < 0 ? "−" : "";
     if (!isFinite(a) || a >= 1e21) return "too large to show";
-    if (a >= 1e7) return s + "₹" + (Math.round(a / 1e7 * 100) / 100).toLocaleString("en-IN", { maximumFractionDigits: 2 }) + " crore";
-    if (a >= 1e5) return s + "₹" + (Math.round(a / 1e5 * 100) / 100).toLocaleString("en-IN", { maximumFractionDigits: 2 }) + " lakh";
+    if (a >= 1e7) return s + "₹" + nf2(Math.round(a / 1e7 * 100) / 100) + " crore";
+    if (a >= 1e5) return s + "₹" + nf2(Math.round(a / 1e5 * 100) / 100) + " lakh";
     return s + T.money(a);
   };
   T.val = function (x) { return typeof x === "number" ? (x < 0 ? "−" + T.money(-x) : T.money(x)) : x == null ? "" : String(x); };

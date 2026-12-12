@@ -154,6 +154,9 @@
     return x ? '<li><button type="button" class="ask-chip" data-q="' + esc(x.q) + '">' + esc(x.q) + "</button></li>" : "";
   }).join("");
 
+  // Build the search index once the page is idle, so the first question is not slow.
+  if (A.warm) { if (window.requestIdleCallback) requestIdleCallback(A.warm, { timeout: 3000 }); else setTimeout(A.warm, 500); }
+
   // The conversation so far, kept in this tab only: only the questions are stored, the answers are worked out again.
   chat.forEach(function (q) { turn(q, false); });
   var pre = /[?&]q=([^&]*)/.exec(location.search);

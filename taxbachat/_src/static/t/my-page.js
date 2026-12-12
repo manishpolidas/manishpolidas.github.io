@@ -10,7 +10,7 @@
   try { DATA = JSON.parse($("tb-data").textContent) || {}; } catch (e) {}
   var STATES = DATA.states || {}, BRK = DATA.breaks || {};
   var YEAR = my.taxYear(), view = YEAR, P = my.migrate({}), undo = null, incoming = null;
-  var ui = (my.ui = { tools: null, render: function () { render(false); } });
+  var ui = (my.ui = { tools: null, render: function () { render(false); }, loadTools: function () { return loadTools(); } });
   var FULL = "This browser wouldn’t save that: its storage may be full or switched off.";
 
   // ---------------------------------------------------------------- storage
@@ -1002,6 +1002,25 @@
       !my.hasProfileData(st) && !trackerUsed(store) && !my.scenarios(store).length && store[my.AUDIT_KEY] == null;
     $("my-start").hidden = !empty;
   }
+  // tools.json (names and links for saved calculations) is only needed once something is saved, so it is fetched
+  // after the first paint, and not at all while the page shows the empty "nothing saved yet" state. The service
+  // worker precaches it, so this still works offline.
+  var wanted = null;
+  function loadTools() {
+    if (ui.tools) return Promise.resolve(ui.tools);
+    if (wanted) return wanted;
+    try {
+      wanted = fetch(TB.base + "tools.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+        wanted = null;
+        if (j) { ui.tools = my.toolMap(j); render(true); }
+        return ui.tools;
+      }, function () { wanted = null; return null; });
+    } catch (e) { wanted = null; return Promise.resolve(null); }
+    return wanted;
+  }
+  function maybeTools() { if (!ui.tools && $("my-start").hidden) loadTools(); }
+  function idle(f) { if (window.requestIdleCallback) requestIdleCallback(f, { timeout: 1500 }); else setTimeout(f, 200); }
+  $("my-file").addEventListener("change", loadTools);
   // soft: leave alone any section that has the keyboard focus (a redraw from another tab mustn't move it).
   function render(soft) {
     sync();
@@ -1014,6 +1033,7 @@
     if (!skip("my-tracker")) renderTracker(store);
     if (!skip("my-audit")) renderAudit(store);
     renderEmpty(store);
+    if (!ui.tools) idle(maybeTools);
   }
   var later;
   addEventListener("storage", function (e) {
@@ -1023,9 +1043,4 @@
   });
   addEventListener("pageshow", function (e) { if (e.persisted) render(true); });
   render(false);
-  try {
-    fetch(TB.base + "tools.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
-      if (j) { ui.tools = my.toolMap(j); render(true); }
-    }, function () {});
-  } catch (e) {}
 })();

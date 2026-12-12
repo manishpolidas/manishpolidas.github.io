@@ -159,7 +159,7 @@
   (function mountWhatIf() {
     var base = document.currentScript && document.currentScript.src ? document.currentScript.src.replace(/[^\/]*$/, "") : TB.base + "assets/";
     var s = document.createElement("script");
-    s.src = base + "t/dg-whatif.js";
+    s.src = base + "t/dg-whatif.js?v=559eb4b3";
     s.onload = function () {
       var panel = TB.whatifUI.mount({
         after: $("#hint"),

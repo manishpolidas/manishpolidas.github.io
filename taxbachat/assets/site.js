@@ -26,8 +26,13 @@
     return "₹" + grp(n);
   };
   // Indian grouping at any size (toLocaleString loses digits above 1e15, so the big ones are grouped by hand).
+  // One shared formatter: toLocaleString("en-IN") builds a new Intl object on every call, which is slow in a 100-row table.
+  var NF = null;
   function grp(n) {
-    if (n < 1e15) return n.toLocaleString("en-IN");
+    if (n < 1e15) {
+      if (NF === null) { try { NF = new Intl.NumberFormat("en-IN"); } catch (e) { NF = false; } }
+      return NF ? NF.format(n) : n.toLocaleString("en-IN");
+    }
     var s; try { s = BigInt(n).toString(); } catch (e) { return String(n); }
     var t = s.slice(-3), r = s.slice(0, -3);
     while (r.length > 2) { t = r.slice(-2) + "," + t; r = r.slice(0, -2); }

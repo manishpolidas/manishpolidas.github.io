@@ -190,22 +190,28 @@
   }
 
   var BR = DATA.breaks || [], TL = DATA.tools || [], QA = DATA.qa || [];
-  var brIx = index(BR.map(function (b) {
+  // The search index is built the first time it is needed (a question, or the idle warm-up), not while the page loads.
+  var brIx, tlIx, qaIx, BYSLUG = {}, TLSLUG = {}, vocabList = [], built = false;
+  function ready() {
+    if (built) return;
+    built = true;
+    brIx = index(BR.map(function (b) {
     var d = doc([[b.n, 3], [b.x, 2], [(b.o || "") + " " + (b.w || ""), 3, 0, 1], [b.l, 1], [b.h || "", 1], [b.t, 1], [b.c || "", 1]]);
     d.item = b; return d;
   }));
-  var tlIx = index(TL.map(function (t) {
+    tlIx = index(TL.map(function (t) {
     var d = doc([[t.n, 3], [t.k, 3], [t.b, 1]]);
     d.item = t; return d;
   }));
-  var qaIx = index(QA.map(function (q) {
+    qaIx = index(QA.map(function (q) {
     var d = doc([[q.q, 3, 1], [(q.alt || []).join(" . "), 3, 1], [q.kw, 2, 1], [q.a, 1]]);
     d.item = q; d.qtext = [q.q].concat(q.alt || []).map(function (x) { return terms(x).join(" "); });
     return d;
   }));
-  var BYSLUG = {}, TLSLUG = {};
-  BR.forEach(function (b) { BYSLUG[b.s] = b; });
-  TL.forEach(function (t) { TLSLUG[t.s] = t; });
+    BR.forEach(function (b) { BYSLUG[b.s] = b; });
+    TL.forEach(function (t) { TLSLUG[t.s] = t; });
+    vocabList = Object.keys(vocab);
+  }
 
   // Spelling: a word we have never seen becomes the nearest word we have, if it is one or two letters away.
   function dist(a, b, max) {
@@ -228,7 +234,6 @@
     }
     return prev[lb];
   }
-  var vocabList = Object.keys(vocab);
   var fixCache = {};
   function fix(t) {
     if (vocab[t] || t.length < 4 || /\d/.test(t)) return t;
@@ -244,6 +249,7 @@
   }
 
   function queryTerms(text, extra) {
+    ready();
     var toks = terms(text).concat(extra || []).map(fix);
     var uniq = [], seen = {};
     toks.forEach(function (t) { if (!seen[t]) { seen[t] = 1; uniq.push(t); } });
@@ -468,9 +474,10 @@
   }
 
   var TAXISH = /tax|itr|incom|deduct|exempt|salar|hra|gst|tds|tcs|\bpan\b|refund|return|regime|slab|invest|loan|nps|ppf|elss|\b\d{2,3}[a-z]{1,4}\b|section|rent|gift|capital|gain|share|stock|fund|\bfd\b|deposit|pension|gratuity|bonus|ctc|nri|rebate|cess|filing|\bfile\b|notice|audit|crypto|bitcoin|property|insurance|gold|dividend|esop|rsu|epf|\bpf\b|lakh|crore|₹|\brs\b|bank|interest|payment|donat|business|freelanc|startup|msme|chit|aadhaar|\bform\b|deadline|due date|penalty|\bfee\b|house|home|flat|land|\bsold\b|child|parent|spouse|wife|husband|senior|saving|bachat|paisa|rupee|money|\bais\b|26as|\bhuf\b|trust|lottery|agri|foreign|abroad|dtaa|ltcg|stcg|\bvda\b|\bmf\b|\bsip\b|etf|demat|\blic\b|ulip|\bnsc\b|scss|sukanya|salary|ask|help|what can/;
-  function haveTool(s) { return !!TLSLUG[s]; }
+  function haveTool(s) { ready(); return !!TLSLUG[s]; }
 
   function answer(text) {
+    ready();
     text = String(text == null ? "" : text).replace(/\s+/g, " ").trim().slice(0, 300);
     text = text.replace(/\btaxx+\b|\btxa\b|\btaxe\b/gi, "tax").replace(/\brebat\b/gi, "rebate");
     var res = { text: text, intent: "none", tokens: [], qa: null, breaks: [], tools: [], nums: null, tax: null, followups: [], handoff: "" };
@@ -607,7 +614,8 @@
   TB.ask = {
     data: DATA, answer: answer, extract: extract, normalise: clean, terms: terms, prompt: prompt, taxFor: taxFor,
     qa: function (id) { for (var i = 0; i < QA.length; i++) if (QA[i].id === id) return QA[i]; return null; },
-    brk: function (slug) { return BYSLUG[slug] || null; },
-    tool: function (slug) { return TLSLUG[slug] || null; }
+    brk: function (slug) { ready(); return BYSLUG[slug] || null; },
+    tool: function (slug) { ready(); return TLSLUG[slug] || null; },
+    warm: ready
   };
 })();

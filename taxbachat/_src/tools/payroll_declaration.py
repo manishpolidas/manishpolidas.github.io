@@ -76,6 +76,7 @@ def tools(ui):
                 ("Fix it in your return", "If you missed a proof or a date, you can still claim what you are due in your income tax return, with the documents.")])),
             ("Rent receipts and landlord PAN", "<p>For HRA, employers usually ask for rent receipts or a rent agreement with bank records. When rent is more than ₹1 lakh a year, "
              "give your landlord’s name, address and PAN. Without the PAN, payroll may refuse the HRA claim. The HRA exemption itself is worked on the HRA calculator.</p>"),
+            ("Plan the whole year", "<p>For a ranked plan with dates and documents, see " + ui.tool("professional-tax-planning", "Professional tax planning") + ".</p>"),
             ("Common mistakes", ui.bullets([
                 "Declaring more than you can pay: unproven items are added back and tax is cut from the last months’ pay.",
                 "Declaring old-regime items while choosing the new regime. They do not count in the new regime.",

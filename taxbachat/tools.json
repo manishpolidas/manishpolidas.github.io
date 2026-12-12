@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 145,
+ "count": 146,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -3453,6 +3453,47 @@
     "regime": "best"
    },
    "empty": "Enter your age and retirement age to see your plan."
+  },
+  {
+   "slug": "pro-plan-tracker",
+   "name": "Track your tax plan",
+   "group": "salary",
+   "blurb": "Enter what you have paid so far to see what is behind plan, the tax it costs, your expected TDS and last-minute options before 31 March.",
+   "url": "https://manishpolidas.github.io/taxbachat/pro-plan-tracker/",
+   "keywords": [
+    "tax plan tracker",
+    "80c catch up",
+    "tds check",
+    "year end tax saving",
+    "proof submission",
+    "salaried",
+    "tax planning",
+    "behind on investments",
+    "january tax rescue",
+    "monthly tds"
+   ],
+   "example": {
+    "ctc": "2400000",
+    "basic": "960000",
+    "hra": "384000",
+    "epfEr": "115200",
+    "epf": "115200",
+    "rent": "360000",
+    "city": "metro",
+    "age": "34",
+    "regime": "old",
+    "c80": "34800",
+    "nps1b": "50000",
+    "d80self": "25000",
+    "homeInt": "0",
+    "trkMonths": "8",
+    "trkTds": "140000",
+    "trkPaidC80": "6000",
+    "trkPaidNps": "0",
+    "trkPaidRent": "180000",
+    "trkProofRent": true
+   },
+   "empty": "Enter your pay to see where you stand."
   },
   {
    "slug": "company-car-perquisite-calculator",

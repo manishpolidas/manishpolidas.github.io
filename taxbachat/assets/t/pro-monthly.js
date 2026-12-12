@@ -15,26 +15,27 @@
   function norm(i) {
     i = i || {};
     var year = i.year || TB.year(), y = parseInt(year, 10) || 2026;
-    var emp = clamp(Math.round(N(i.monthsLeft) || 12), 1, 12), f = emp / 12;
+    var emp = clamp(Math.round(N(i.monthsPaid) || 12), 1, 12), f = emp / 12;
     var basic = N(i.basic);
-    var gross = N(i.gross);
-    if (!gross) {   // shared plan fields from the other pages: the pay parts, else the CTC less what never reaches you
-      var parts = N(i.basic) + N(i.hra) + N(i.special) + N(i.lta) + N(i.food) + N(i.phone) + N(i.car);
-      if (parts) gross = parts + N(i.enps);
-      else if (N(i.ctc)) gross = Math.max(0, N(i.ctc) - N(i.epfEr) - N(i.gratuity) - N(i.bonus));
-    }
-    if (!basic) basic = R(gross * 0.4);
+    // CTC is the source of truth for pay: with a CTC, pay is CTC less employer PF, gratuity and the bonus (parts entered without the rest are
+    // special allowance, which is still pay). A pay figure typed on this page, with no CTC behind it, is used as it is.
+    var f0 = N(i.ctc) && TB.pro.fill ? TB.pro.fill(i, year) : null;
+    var gross = N(i.gross) || (f0 ? f0.gross : 0);
+    if (!basic) basic = f0 ? f0.basic : R(gross * 0.4);
+    var hraIn = f0 && !(i.hra !== "" && i.hra != null) ? f0.hra : N(i.hra);
+    var epfIn = f0 && !(i.epf !== "" && i.epf != null) ? f0.epf : N(i.epf);
     var age = N(i.age) || 30;
     var c = {
       year: year, y: y, emp: emp, f: f, s: 12 - emp, gross: gross, basic: basic, age: age, bonus: N(i.bonus),
       bm: clamp(Math.round(N(i.bmonth) || 12), 1, 12) - 1, bknown: !!i.bonusKnown,
       dm: clamp(Math.round(N(i.declMonth) || 1), 1, 12) - 1,
-      hra: N(i.hra), rent: N(i.rent), city: i.city === "other" ? "other" : "metro",
-      epf: N(i.epf), enps: N(i.enps), lta: N(i.lta), c80: N(i.c80), nps1b: N(i.nps1b),
+      hra: hraIn, rent: N(i.rent), city: i.city === "other" ? "other" : "metro",
+      epf: epfIn, enps: N(i.enps), lta: N(i.lta), c80: N(i.c80), nps1b: N(i.nps1b),
       d80self: N(i.d80self), d80par: N(i.d80par), parSenior: !!i.parSenior, homeInt: N(i.homeInt), homePrin: N(i.homePrin),
       other: N(i.other), otherTds: N(i.otherTds), prevSalary: N(i.prevSalary), prevTds: N(i.prevTds),
       regimeIn: i.regime === "old" || i.regime === "new" ? i.regime : "best", now: i.now
     };
+    c.bmMoved = c.bonus > 0 && c.bm < c.s;   // a bonus month before the joining month is paid in the joining month
     c.bm = Math.max(c.bm, c.s);
     c.dm = Math.max(c.dm, c.s);
     c.hraEx = 0;
@@ -126,17 +127,17 @@
 
     // 3. Room left under each limit, the tax it saves, and the monthly amount to reach it by 31 March.
     var togo = monthsToGo(c, at), per = function (x) { return togo > 0 ? Math.ceil(x / togo / 100) * 100 : 0; };
-    var inv = [], base = annual(c, rg, true, true).total;
-    var save = function (d) { return Math.max(0, base - annual(c, rg, true, true, d).total); };
+    var inv = [], base = annual(c, rg, true, true).total, stackD = {}, prevT = base;
     var room80c = Math.max(0, L.c80 - c.epfN - c.c80 - c.homePrin);
     var roomNps = Math.max(0, L.nps1b - c.nps1b), roomSelf = Math.max(0, c.limSelf - c.d80self), roomPar = Math.max(0, c.limPar - c.d80par);
     var roomEnps = Math.max(0, c.enpsCap(rg) - c.enps);
     var oldOnly = rg === "new";
+    // Each item is added on top of the ones before it, so what the items save adds up to the total saving.
     function item(key, name, room, d, cite, how, risk, by, kind) {
-      var s = oldOnly && kind === "old" ? 0 : save(d);
+      stackD[key] = d[key];
+      var t = annual(c, rg, true, true, stackD).total, s = Math.max(0, prevT - t); prevT = t;
       inv.push({ key: key, name: name, room: R(room), saving: R(s), monthly: per(room), cite: cite, how: how, risk: risk, by: by, oldOnly: kind === "old" });
     }
-    var all = { c80: c.c80 + room80c, nps1b: c.nps1b + roomNps, d80self: c.d80self + roomSelf, d80par: c.d80par + roomPar };
     if (room80c > 0) item("c80", "80C: PPF, ELSS, tax-saving FD, life-insurance premium, tuition fees", room80c, { c80: c.c80 + room80c },
       "Section 80C limit " + M(L.c80) + " in all, with your PF and home-loan principal counted first", "Put it in monthly from April, or by 28 March at the latest.",
       "ELSS locks for 3 years, a tax-saving FD for 5, PPF for 15. Old regime only.", z + "-03-31", "old");
@@ -151,8 +152,8 @@
       "Keep the insurer’s receipt and your parent’s age proof. Old regime only.", z + "-03-31", "old");
     if (roomEnps > 0) item("enps", "Employer’s NPS, 80CCD(2)", roomEnps, { enps: c.enps + roomEnps },
       "Up to " + Math.round((rg === "old" ? L.enpsOld : L.enpsNew) * 100) + "% of basic pay and DA: " + M(c.enpsCap(rg)), "Ask payroll to carve it out of your CTC; it works from the month they start it.",
-      "Needs your employer to offer it and your pay to be restructured; the money is locked in NPS. Works in both regimes, and is not counted in the total saving below.", z + "-03-31", "both");
-    var combined = annual(c, rg, true, true, all).total, saving = Math.max(0, base - combined);
+      "Needs your employer to offer it and your pay to be restructured; the money is locked in NPS. Works in both regimes.", z + "-03-31", "both");
+    var saving = inv.reduce(function (t, x) { return t + x.saving; }, 0);
 
     // 4. Advance tax: other income (interest, rent, freelance) is not in payroll's TDS.
     var adv = { needed: false, net: 0, rows: [], reason: "" };
@@ -187,15 +188,16 @@
 
     // 6. The shared result: actions ranked by rupees saved.
     var actions = inv.filter(function (x) { return x.room > 0 && x.key !== "enps"; }).concat(inv.filter(function (x) { return x.key === "enps"; })).map(function (x) {
-      return { title: "Put " + M(x.room) + " into " + x.name.split(":")[0].replace(/, 80.*/, ""), rupees: x.saving, by: x.by, docs: ["Payment receipt or statement"], how: x.monthly ? x.cite + ". About " + M(x.monthly) + " a month to 31 March." : x.cite + "." };
+      return { id: x.key, title: "Put " + M(x.room) + " into " + x.name.split(":")[0].replace(/, 80.*/, ""), rupees: x.saving, by: x.by, docs: ["Payment receipt or statement"], how: x.monthly ? x.cite + ". About " + M(x.monthly) + " a month to 31 March." : x.cite + "." };
     });
     actions.sort(function (a, b) { return b.rupees - a.rupees; });
-    if (rg === "old") actions.push({ title: "Give payroll your declaration early", rupees: 0, by: y + "-04-30", docs: ["Declaration form (Form 124, earlier Form 12BB)", "Rent receipts, landlord PAN if rent is over ₹1 lakh a year"], how: "Declared in April, monthly TDS is lower from the start; declared only at the January proofs, you could carry up to " + M(sip.peakExtra) + " of extra TDS." });
-    actions.push({ title: "Send proofs when payroll asks", rupees: 0, by: z + "-01-31", docs: ["Premium receipts, PPF/ELSS statements, NPS receipt, rent receipts"], how: "Unproven items are added back and tax is cut from the last months’ pay." });
-    adv.rows.forEach(function (r) { actions.push({ title: "Pay advance tax " + M(r.pay), rupees: 0, by: r.iso, docs: ["e-Pay Tax challan"], how: "Cumulative " + M(r.cum) + " by this date, on your other income." }); });
-    actions.push({ title: "Check Form 16 and file your return", rupees: 0, by: z + "-07-31", docs: ["Form 16 (mid-June)", "AIS"], how: "File by 31 July to keep the choice of regime and claim any over-deducted TDS back." });
+    var declLate = (y + "-04-30") < at;
+    if (rg === "old") actions.push({ id: "decl-early", title: "Give payroll your declaration early", rupees: 0, by: declLate ? "" : y + "-04-30", docs: ["Declaration form (Form 124, earlier Form 12BB)", "Rent receipts, landlord PAN if rent is over ₹1 lakh a year"], how: (declLate ? "If you have not yet, give it now. " : "") + "Declared in April, monthly TDS is lower from the start; declared only at the January proofs, you could carry up to " + M(sip.peakExtra) + " of extra TDS." });
+    actions.push({ id: "proofs", title: "Send proofs when payroll asks", rupees: 0, by: z + "-01-31", docs: ["Premium receipts, PPF/ELSS statements, NPS receipt, rent receipts"], how: "Unproven items are added back and tax is cut from the last months’ pay." });
+    adv.rows.forEach(function (r) { actions.push({ id: "adv-" + r.iso, title: "Pay advance tax " + M(r.pay), rupees: 0, by: r.iso, docs: ["e-Pay Tax challan"], how: "Cumulative " + M(r.cum) + " by this date, on your other income." }); });
+    actions.push({ id: "form16", title: "Check Form 16 and file your return", rupees: 0, by: z + "-07-31", docs: ["Form 16 (mid-June)", "AIS"], how: "File by 31 July to keep the choice of regime and claim any over-deducted TDS back." });
     var headline = saving > 0 ?
-      "Filling the unused room under 80C, NPS and 80D could cut your tax for " + c.year + " by about " + M(saving) + ", and your monthly TDS by about " + M(R(saving / Math.max(1, 12 - c.s))) + "." :
+      "Filling the unused room under 80C, NPS, 80D and employer NPS could cut your tax for " + c.year + " by about " + M(saving) + ", and your monthly TDS by about " + M(R(saving / Math.max(1, 12 - c.s))) + "." :
       (rg === "new" ? "In the new regime few deductions count, so your TDS follows your pay: about " + M(sch.total) + " over the year." : "You have used the limits we can see; your TDS for the year is about " + M(sch.total) + ".");
 
     // 7. How it is worked out.
@@ -214,7 +216,7 @@
       v: 1, at: at, year: c.year, saving: R(saving), headline: headline, actions: actions,
       regime: rg, rows: sch.rows, totalTds: sch.total, tax: T0, taxOld: fullOld.total, taxNew: fullNew.total, taxNoBonus: noBonus.total,
       taxUndeclared: annual(c, rg, true, false).total, over: Math.max(0, sch.total + c.prevTds - T0),
-      invest: inv, sip: sip, advance: adv, events: ev, next: next, work: work, togo: togo, hraEx: c.hraEx, norm: { s: c.s, bm: c.bm, dm: c.dm }
+      bonusMoved: c.bmMoved, invest: inv, sip: sip, advance: adv, events: ev, next: next, work: work, togo: togo, hraEx: c.hraEx, norm: { s: c.s, bm: c.bm, dm: c.dm }
     };
   }
 

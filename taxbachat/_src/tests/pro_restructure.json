@@ -100,6 +100,18 @@
    "expect": {
     "empty": true
    }
+  },
+  {
+   "name": "Headline saving equals the sum of the listed actions when the cheaper current regime differs from the best regime (CTC 50 lakh, rent 10 lakh, age 81)",
+   "eval": "(function(){var r=TB.pro.restructure({ctc:5000000,rent:1000000,age:81,city:'metro',regime:'best',today:'2026-12-12'});var s=0;r.actions.forEach(function(a){s+=a.rupees});return (s===r.saving&&r.saving>0&&r.actions.every(function(a){return !!a.id}))||'got '+s+' '+r.saving;})()"
+  },
+  {
+   "name": "A lower basic that the plan needs is its own action: CTC 75 lakh, basic 45 lakh, employer NPS fits only on a lower basic; the actions (basic may be negative) add up to the saving",
+   "eval": "(function(){var r=TB.pro.restructure({ctc:7500000,basic:4500000,hra:2250000,rent:2250000,phone:24000,c80:50000,d80self:10000,pfFull:true,age:45,city:'metro',regime:'new',today:'2026-12-12'});var s=0;r.actions.forEach(function(a){s+=a.rupees});var b=r.actions.filter(function(a){return a.id==='basic'})[0];return (s===r.saving&&b&&b.rupees<0)||'got '+s+' '+r.saving+' '+JSON.stringify(r.actions.map(function(a){return [a.id,a.rupees]}));})()"
+  },
+  {
+   "name": "Fuzz: for 60 households and every regime choice the saving is never negative and always equals the sum of the actions",
+   "eval": "(function(){var seed=7,rnd=function(){seed=(seed*16807)%2147483647;return seed/2147483647;};var bad=[];for(var i=0;i<60;i++){var ctc=Math.round((3+rnd()*80)*100000),basic=Math.round(ctc*(0.25+rnd()*0.3)),rg=['best','new','old'][i%3];var inp={ctc:ctc,basic:basic,rent:Math.round(rnd()*ctc*0.25),age:[30,62,81][i%3],city:i%2?'metro':'other',regime:rg,c80:Math.round(rnd()*150000),phone:i%4?24000:0,today:'2026-12-12'};var r=TB.pro.restructure(inp),s=0;r.actions.forEach(function(a){s+=a.rupees});if(s!==r.saving||r.saving<0)bad.push(JSON.stringify(inp)+' '+s+' '+r.saving);}return bad.length===0||bad.slice(0,2).join(' | ');})()"
   }
  ]
 }

@@ -1,6 +1,7 @@
 /* Salary restructuring planner, page: reads the form, calls TB.pro.restructure, draws the side-by-side tables, and
    keeps the shared "tb-pro" inputs and the "tb-pro-restructure" result in this browser. */
 (function () {
+  var LINK = location.search.length > 1;   // opened from a shared link: its values win this visit and nothing is saved until you edit
   var T = TB.T, M = T.money, K = Math.round, P = TB.pro;
   var SHARED = ["ctc", "basic", "hra", "special", "lta", "food", "phone", "car", "enps", "epfEr", "gratuity", "bonus", "epf", "rent", "city", "age",
     "regime", "d80self", "d80par", "parSenior", "homeInt", "homePrin", "homeJoint", "c80", "nps1b"];
@@ -71,12 +72,13 @@
   function actionsHtml(r) {
     if (!r.actions.length) return "";
     return "<ol class=\"pro-acts\">" + r.actions.map(function (a) {
-      return "<li><b>" + a.title + "</b>" + (a.rupees ? " <em>saves about " + M(a.rupees) + " a year</em>" : "") +
+      return "<li><b>" + a.title + "</b>" + (a.rupees > 0 ? " <em>saves about " + M(a.rupees) + " a year</em>" : a.rupees < 0 ? " <em>costs about " + M(-a.rupees) + " more on its own; counted in the total</em>" : "") +
         "<br>" + a.how + (a.docs.length ? "<br><small>Keep: " + a.docs.join("; ") + "</small>" : "") + "</li>";
     }).join("") + "</ol>";
   }
 
   TB.tool({
+    reset: function () { P.store.clearStep(SHARED, "restructure"); },
     calc: function (v) {
       if (!v.ctc) return { empty: true, emptySub: "Enter your CTC, the yearly total on your offer letter, and the parts you know." };
       v.today = new Date().toISOString().slice(0, 10);
@@ -85,7 +87,7 @@
       if (r.currentStruct.special < 0) return { empty: true, emptySub: "The parts you entered add up to more than your CTC. Check them against your offer letter." };
       var best = r.regimeWin, mb = r.cur[r.curBasis].inHandM, ma = r.opt[best].t.inHandM;
       var verdict = r.saving > 0 ? "A restructured salary could cut your tax by <em>" + M(r.saving) + "</em> a year" : "Restructuring saves little or no tax for you";
-      var sub = "In the " + rg(best).toLowerCase() + ", tax goes from " + M(r.curTax[r.curBasis]) + " to " + M(r.optTax[best]) + ". In-hand pay is " + M(ma) + " a month, against " + M(mb) + " now. " +
+      var sub = "Tax goes from " + M(r.curTax[r.curBasis]) + " now (" + rg(r.curBasis).toLowerCase() + ") to " + M(r.optTax[best]) + " after (" + rg(best).toLowerCase() + "). The actions below add up to the saving. In-hand pay is " + M(ma) + " a month, against " + M(mb) + " now. " +
         (r.opt[best].t.retire > r.cur[r.curBasis].retire ? M(K((r.opt[best].t.retire - r.cur[r.curBasis].retire) / 12)) + " a month more goes to PF and NPS, which is yours but locked until later. " : "") + (r.winNote || "");
       var cmp = ["new", "old"].map(function (k) {
         return { label: rg(k) + ", best structure: tax a year", value: r.optTax[k], win: r.optTax[k] <= r.optTax[k === "new" ? "old" : "new"],
@@ -104,10 +106,22 @@
       });
       work.push(["Hedges", r.hedges.join(" "), ""]);
       var notes = r.hedges.slice();
-      var csv = [["Item", "Current", "Best new", "Best old"], ["Tax a year", r.cur["new"].tax + " / " + r.cur.old.tax, r.opt["new"].t.tax, r.opt.old.t.tax], ["In-hand a month", r.cur[r.curBasis].inHandM, r.opt["new"].t.inHandM, r.opt.old.t.inHandM]];
+      var csv = [["Pay structure a year", "Current", "Best for new regime", "Best for old regime"]];
+      var cs = r.currentStruct, sn = r.opt["new"].s, so = r.opt.old.s;
+      [["Basic pay", "basic"], ["HRA", "hra"], ["Employer PF", "erPF"], ["Employer NPS", "nps"], ["Meal card", "food"], ["Phone and internet", "phone"], ["Gift vouchers", "gifts"],
+        ["Leave travel allowance", "lta"], ["Children’s education and hostel", "edu"], ["Car lease", "car"], ["Gratuity", "gratuity"], ["Bonus or variable pay", "bonus"], ["Special allowance", "special"]
+      ].forEach(function (x) { if (cs[x[1]] || sn[x[1]] || so[x[1]]) csv.push([x[0], cs[x[1]] || 0, sn[x[1]] || 0, so[x[1]] || 0]); });
+      csv.push(["Total (your CTC)", r.ctc, r.ctc, r.ctc], []);
+      csv.push(["Result a year", "Current, new regime", "Current, old regime", "Best, new regime", "Best, old regime"],
+        ["Taxable salary after exemptions", r.cur["new"].G, r.cur.old.G, r.opt["new"].t.G, r.opt.old.t.G],
+        ["Tax", r.curTax["new"], r.curTax.old, r.optTax["new"], r.optTax.old],
+        ["In-hand pay a month", r.cur["new"].inHandM, r.cur.old.inHandM, r.opt["new"].t.inHandM, r.opt.old.t.inHandM], []);
+      csv.push(["Action (the saving is the sum of these)", "Saves a year (rupees)", "Do by", "How"]);
+      r.actions.forEach(function (a) { csv.push([a.title, a.rupees, a.by, a.how]); });
+      csv.push(["Total saving a year", r.saving]);
       // Save for the report page.
       try {
-        localStorage.setItem("tb-pro-restructure", JSON.stringify({ v: 1, at: r.at, year: r.year, saving: r.saving, headline: r.headline, actions: r.actions }));
+        localStorage.setItem("tb-pro-restructure", JSON.stringify({ v: 1, at: r.at, year: r.year, saving: r.saving, regime: r.regimeWin, headline: r.headline, actions: r.actions.map(function (a) { return { id: a.id, title: a.title, rupees: a.rupees, by: a.by, docs: a.docs, how: a.how }; }) }));
       } catch (e) {}
       return { verdict: verdict, sub: sub, cmp: cmp, html: html, work: work, notes: notes, csv: csv,
         n: { saving: r.saving, win: r.regimeWin, curNew: r.curTax["new"], curOld: r.curTax.old, optNew: r.optTax["new"], optOld: r.optTax.old,
@@ -126,19 +140,22 @@
     else el.value = typeof val === "number" ? val.toLocaleString("en-IN") : val;
   };
   var shared = read("tb-pro");
-  if (!/[?&]ctc=/.test(location.search)) { SHARED.forEach(function (k) { if (shared[k] != null) setField(k, shared[k]); }); form.dispatchEvent(new Event("input", { bubbles: true })); }
-  form.addEventListener("input", save); form.addEventListener("change", save); form.addEventListener("click", function (e) { if (e.target.closest(".seg button")) setTimeout(save, 0); });
-  function save() {
-    var o = read("tb-pro");
+  if (!LINK) { SHARED.forEach(function (k) { if (shared[k] != null) setField(k, shared[k]); }); form.dispatchEvent(new Event("input", { bubbles: true })); }
+  form.addEventListener("input", save); form.addEventListener("change", save); form.addEventListener("click", function (e) { if (e.target.closest(".seg button")) var t = e.isTrusted; setTimeout(function () { if (t) LINK = false; save(); }, 0); });
+  var DEF = { city: "metro", regime: "best" };   // a choice left on its default is not saved, so opening the page stores nothing
+  function save(e) {
+    if (LINK) { if (e && e.isTrusted) LINK = false; else return; }
+    var ch = {}, o = read("tb-pro");
     SHARED.forEach(function (k) {
       var el = form.querySelector("#" + k) || form.querySelector('[data-seg="' + k + '"]');
       if (!el) return;
       var val;
-      if (el.classList.contains("seg")) { var b = el.querySelector('button[aria-pressed="true"]'); val = b ? b.getAttribute("data-v") : ""; }
+      if (el.classList.contains("seg")) { var b = el.querySelector('button[aria-pressed="true"]'); val = b ? b.getAttribute("data-v") : ""; if (val === DEF[k] && !(k in o)) val = ""; }
       else if (el.type === "checkbox") val = el.checked;
       else { val = String(el.value || "").trim(); val = val === "" ? "" : TB.tax.parse(val); }
-      if (val === "" || val == null) delete o[k]; else o[k] = BOOL[k] ? !!val : val;
+      ch[k] = BOOL[k] ? !!val : val;
     });
-    try { localStorage.setItem("tb-pro", JSON.stringify(o)); } catch (e) {}
+    if (+ch.ctc > 0) ch.gross = undefined;   // a pay figure typed on step 2 is dropped once a CTC is the source of pay
+    P.store.patch(ch);
   }
 })();

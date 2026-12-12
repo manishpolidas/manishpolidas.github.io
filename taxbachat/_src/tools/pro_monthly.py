@@ -11,7 +11,8 @@ EFILE = ("e-Filing portal: income tax returns, dates and e-Pay Tax",
          "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns")
 
 CSS = (".pro-strip{display:block;margin:0 0 .5em;font-size:.92em}.pro-strip a,.pro-strip b{white-space:nowrap}.pro-strip b{border-bottom:2px solid currentColor}"
-       ".pd-dl{margin:.4em 0;padding-left:1.2em}.pd-dl li{margin:.35em 0}")
+       ".pd-dl{margin:.4em 0;padding-left:1.2em}.pd-dl li{margin:.35em 0}"
+       "@media print{.pro-steps,.pro-strip{display:none}}")
 
 STRIP = ('<span class="pro-strip" id="pro-strip">Professional tax planning: 1 Restructure salary · <b aria-current="page">2 Month by month</b> · '
          '3 Family and 3 years · 4 Your full report</span>')
@@ -28,13 +29,13 @@ def tools(ui):
               + fld("bonus", "Bonus or variable pay in the year", "Blank means none", "0")
               + sel("bmonth", "Month the bonus is paid", MONTHS, "", pick="12")
               + chk("bknown", "Payroll counts the bonus from April", "Tick if your employer includes it in the estimate from the start")
-              + fld("monthsLeft", "Months of the year you are paid by this employer", "Blank means all 12. If you joined mid-year, count from your joining month to March", "", dec=True))
+              + fld("monthsPaid", "Months of the year you are paid by this employer", "Blank means all 12. If you joined mid-year, count from your joining month to March", "", dec=True))
         + ui.fs("Regime and declaration",
                 seg("regime", "Regime payroll uses", [("best", "Cheaper one"), ("new", "New"), ("old", "Old")], p="regime")
                 + sel("declMonth", "Month your declaration starts counting", MONTHS, "April if you declare at the start; January if you only send proofs", pick="1")
                 + fld("age", "Your age on 31 March", "", "30", p="age"))
         + ui.fs("Rent and HRA (old regime)",
-                fld("basic", "Basic pay and DA a year", "Blank means 40% of pay", "7,20,000", p="basic")
+                fld("basic", "Basic pay and DA a year", "Blank: half of your CTC from step 1, else 40% of pay", "7,20,000", p="basic")
                 + fld("hra", "HRA in your pay a year", "", "3,00,000", p="hra")
                 + fld("rent", "Rent you pay in the year", "", "3,60,000", p="rent")
                 + seg("city", "City", [("metro", "One of the eight big cities"), ("other", "Elsewhere")], p="city"))
@@ -66,7 +67,7 @@ def tools(ui):
         h1="Month-by-month salary tax plan",
         lede=STRIP + "<br>See how your employer will spread the year’s tax over April to March, what lands in your bank each month, when a bonus or a late "
              "declaration moves the TDS, and when to put money into 80C, NPS and 80D so it counts by 31 March. Your numbers stay in this browser.",
-        form=form, script="t/pro-monthly-page.js", scripts=["t/pro-monthly.js"], css=CSS, layout="stack",
+        form=form, script="t/pro-monthly-page.js", scripts=["t/struct-common.js", "t/pro-common.js", "t/pro-monthly.js"], css=CSS, layout="stack",
         example={"gross": "1800000", "bonus": "200000", "bmonth": "12", "basic": "720000", "hra": "300000", "rent": "360000", "city": "metro", "age": "30",
                  "regime": "old", "epf": "86400", "c80": "0", "nps1b": "0", "d80self": "10000", "declMonth": "1", "other": "60000"},
         related=["section-80c", "health-insurance-80d", "nps-extra-50000", "choose-the-cheaper-regime", "employer-nps-contribution", "advance-tax"],

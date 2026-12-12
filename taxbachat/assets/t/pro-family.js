@@ -3,26 +3,34 @@
    Pure: no page, no storage. pro-family-page.js reads the form and draws the result. */
 (function () {
   var TB = window.TB, pro = (TB.pro = TB.pro || {}), L = TB.tax.L, R = Math.round;
-  var START = TB.tax.YEAR, FYEND = (parseInt(START, 10) + 1) + "-03-31";
+  var START = TB.tax.YEAR, FYEND = (parseInt(START, 10) + 1) + "-03-31";   // reset from the tax-year selector at the start of every run
   var n = function (x) { x = +x; return isFinite(x) && x > 0 ? x : 0; };
   var Y3 = function (i) { var a = parseInt(START, 10) + i; return a + "-" + String(a + 1).slice(2); };
 
+  // The same lever has the same id on every page, so the report counts it once: health cover for you and for parents match step 2.
+  var ACTID = { d80s: "d80self", d80p: "d80par" };
+
   function norm(v) {
     v = v || {};
-    var o = {};
+    var o = {}, given = function (x) { return x !== "" && x != null && isFinite(+x); };
     ["ctc", "basic", "hra", "enps", "epfEr", "gratuity", "epf", "rent", "age", "d80self", "d80par", "homeInt", "homePrin", "c80", "nps1b",
-      "spouseIncome", "spouseAge", "parentsIncome", "famSpC80", "famSpBasic", "famSpHra", "famSpRent"].forEach(function (k) { o[k] = n(v[k]); });
+      "spouseIncome", "spouseAge", "parentsIncome", "famSpC80", "famSpBasic", "famSpHra", "famSpRent", "famLoanInt", "famLoanPrin"].forEach(function (k) { o[k] = n(v[k]); });
+    // Blank pay parts are filled from the CTC the way step 1 does, so the same person has the same tax on both pages.
+    if (o.ctc && TB.pro.fill) {
+      var f = TB.pro.fill(v, v.year || START);
+      o.basic = f.basic; o.hra = f.hra; o.epfEr = f.epfEr; o.epf = f.epf;
+    }
     o.payRise = Math.min(50, +v.payRise > 0 ? +v.payRise : 0);
-    o.monthsLeft = v.monthsLeft >= 1 && v.monthsLeft <= 12 ? Math.round(v.monthsLeft) : 12;
+    o.rentMonths = v.famRentMonths >= 1 && v.famRentMonths <= 12 ? Math.round(v.famRentMonths) : 12;
     o.metro = v.city !== "other";
     o.parSenior = !!v.parSenior; o.homeJoint = !!v.homeJoint; o.famParHome = !!v.famParHome;
     o.married = v.famMarried === "yes" || v.famMarried === true || o.spouseIncome > 0;
-    o.regime = v.regime;
+    o.regime = v.regime === "old" || v.regime === "new" ? v.regime : "best";
     return o;
   }
 
   // One person's tax, in both regimes, for what they claim. p is built by who(); year 0 is today's figures.
-  function ptax(p, extra) {
+  function ptax(p, extra, force) {
     var e = extra || {}, hp = e.hp || 0;
     var enpsNew = Math.min(p.enps, L.enpsNew * p.basic), enpsOld = Math.min(p.enps, L.enpsOld * p.basic);
     var nw = TB.tax.compute({ regime: "new", year: START, age: p.age, salary: Math.max(0, p.salary - enpsNew), hp: 0, other: p.other + hp });
@@ -35,26 +43,31 @@
     var ded = c80 + d80 + nps;
     var od = TB.tax.compute({ regime: "old", year: START, age: p.age, salary: Math.max(0, p.salary - enpsOld - hraEx), hp: intr > 0 ? -intr : 0,
       other: p.other + hp, dedOld: ded });
-    var best = od.total < nw.total ? "old" : "new";
-    return { nw: nw.total, od: od.total, total: Math.min(nw.total, od.total), reg: best, hraEx: R(hraEx), c80: c80, d80: d80, nps: nps, intr: intr,
+    var best = od.total < nw.total ? "old" : "new", used = force === "old" || force === "new" ? force : best;
+    return { nw: nw.total, od: od.total, total: used === "old" ? od.total : nw.total, reg: used, cheaper: best, hraEx: R(hraEx), c80: c80, d80: d80, nps: nps, intr: intr,
       ded: ded, claims: ded + hraEx + intr, enpsOld: enpsOld, nwr: nw, odr: od };
   }
 
   // The household at a given pay growth g (1 = this year) with the family moves in f switched on.
   function house(o, g, f) {
     f = f || {};
-    var sh = f.share == null ? 1 : f.share;
+    var split = f.share != null, sh = split ? f.share : 1;
+    // homeInt and homePrin are YOUR share of the loan. The whole loan (both names) is famLoanInt and famLoanPrin; it is needed to try other splits.
+    var joint = o.homeJoint && o.married && o.spouseIncome > 0 && (o.famLoanInt > 0 || o.famLoanPrin > 0);
+    var meInt = o.homeInt, mePrin = o.homePrin, spInt = 0, spPrin = 0;
+    if (joint && split) { meInt = o.famLoanInt * sh; mePrin = o.famLoanPrin * sh; spInt = o.famLoanInt * (1 - sh); spPrin = o.famLoanPrin * (1 - sh); }
+    else if (joint) { spInt = Math.max(0, o.famLoanInt - o.homeInt); spPrin = Math.max(0, o.famLoanPrin - o.homePrin); }
     var me = { salary: Math.max(0, o.ctc - o.epfEr - o.gratuity) * g, basic: o.basic * g, hra: o.hra * g, enps: o.enps * g, age: o.age, other: 0,
-      rent: o.rent, metro: o.metro, epf: o.epf * g, c80: o.c80, prin: o.homePrin * sh, intr: o.homeInt * sh,
+      rent: o.rent, metro: o.metro, epf: o.epf * g, c80: o.c80, prin: mePrin, intr: meInt,
       d80s: f.d80s != null ? f.d80s : o.d80self, d80p: f.d80p != null ? f.d80p : o.d80par, parSenior: o.parSenior, nps1b: o.nps1b };
     var parRent = 0;
-    if (f.parRent) { me.rent = o.rent * (o.monthsLeft / 12); parRent = me.rent; }
+    if (f.parRent) { me.rent = o.rent * (o.rentMonths / 12); parRent = me.rent; }
     else if (o.famParHome) me.noHra = true;
-    var a = ptax(me);
+    var a = ptax(me, null, o.regime);
     var b = null;
     if (o.married && o.spouseIncome > 0) {
       var sp = { salary: o.spouseIncome * g, basic: o.famSpBasic * g, hra: o.famSpHra * g, enps: 0, age: o.spouseAge, other: 0, rent: o.famSpRent, metro: o.metro, epf: 0,
-        c80: f.spC80 || 0, prin: o.homeJoint ? o.homePrin * (1 - sh) : 0, intr: o.homeJoint ? o.homeInt * (1 - sh) : 0,
+        c80: f.spC80 || 0, prin: spPrin, intr: spInt,
         d80s: f.spD80 || 0, d80p: 0, parSenior: false, nps1b: f.spNps || 0 };
       b = ptax(sp);
     }
@@ -82,7 +95,7 @@
   function breakEven(o, g) {
     var me = { salary: Math.max(0, o.ctc - o.epfEr - o.gratuity) * g, basic: o.basic * g, hra: o.hra * g, enps: o.enps * g, age: o.age, other: 0,
       rent: o.rent, metro: o.metro, epf: o.epf * g, c80: o.c80, prin: o.homePrin, intr: o.homeInt, d80s: o.d80self, d80p: o.d80par,
-      parSenior: o.parSenior, nps1b: o.nps1b };
+      parSenior: o.parSenior, nps1b: o.nps1b, noHra: o.famParHome };
     var t = ptax(me), base = t.claims, lo = 0, hi = Math.max(1e6, me.salary), nw = t.nw;
     var at = function (x) { return TB.tax.compute({ regime: "old", year: START, age: o.age, salary: Math.max(0, me.salary - t.enpsOld - t.hraEx),
       hp: t.intr > 0 ? -t.intr : 0, dedOld: t.ded + x }).total; };
@@ -98,7 +111,7 @@
       return { salary: Math.max(0, o.ctc - o.epfEr - o.gratuity) * g, basic: o.basic * g, hra: o.hra * g, enps: o.enps * g, age: o.age, other: 0,
         rent: o.rent, metro: o.metro, epf: o.epf * g * (c.epf == null ? 1 : c.epf), c80: o.c80 * (c.c80 == null ? 1 : c.c80),
         prin: o.homePrin * (c.c80 == null ? 1 : c.c80), intr: o.homeInt * (c.intr == null ? 1 : c.intr), d80s: o.d80self * (c.d80 == null ? 1 : c.d80),
-        d80p: o.d80par * (c.d80 == null ? 1 : c.d80), parSenior: o.parSenior, nps1b: o.nps1b * (c.nps == null ? 1 : c.nps), noHra: !!c.noHra };
+        d80p: o.d80par * (c.d80 == null ? 1 : c.d80), parSenior: o.parSenior, nps1b: o.nps1b * (c.nps == null ? 1 : c.nps), noHra: !!c.noHra || o.famParHome };
     };
     var base = ptax(mk({})).od, diff = function (c) { return Math.max(0, ptax(mk(c)).od - base); };
     return [
@@ -111,6 +124,7 @@
   }
 
   function family(input) {
+    START = (input && input.year) || (TB.year ? TB.year() : TB.tax.YEAR); FYEND = (parseInt(START, 10) + 1) + "-03-31";
     var o = norm(input);
     if (!o.ctc && !o.basic) return { empty: true };
     var base = house(o, 1), defs = [], today = new Date().toISOString().slice(0, 10);
@@ -152,7 +166,7 @@
         ["Old regime only.", "Money you gift your spouse is taxed as yours, so use their own earnings (see the clubbing note).", "Your spouse’s PF and other 80C items count first: enter them above."],
         [["80C limit", "₹1,50,000", L.c80], ["Already used by your spouse", "", -o.famSpC80], ["Room used", "", room]]);
     }
-    if (o.homeJoint && spouseOn && (o.homeInt || o.homePrin))
+    if (o.homeJoint && spouseOn && (o.famLoanInt || o.famLoanPrin))
       add("loan", "Split the joint home loan claim between you and your spouse", { share: 1 }, 0,
         "Each co-owner who repays the loan claims interest up to ₹2 lakh (a home you live in) and principal inside their own ₹1.5 lakh 80C limit. The split below is the cheapest of 0% to 100% in tenths.",
         ["Loan certificate showing both names", "Sale deed with each owner’s share", "Proof of each person’s own EMI payments"],
@@ -194,6 +208,9 @@
     var sum = moves.reduce(function (t, m) { return t + m.saving; }, 0);
     if (sum > saving && sum > 0) moves.forEach(function (m) { m.saving = R(m.saving * saving / sum); });
     moves.sort(function (a, b) { return b.saving - a.saving; });
+    // The headline is the sum of the listed moves: rounding or a plan that saves more than its moves are credited goes to the largest move.
+    var sum2 = moves.reduce(function (t, m) { return t + m.saving; }, 0);
+    if (moves.length && sum2 !== saving) moves[0].saving += saving - sum2;
     var loanMove = moves.filter(function (m) { return m.id === "loan"; })[0];
     if (loanMove) {
       var sh = pf.share;
@@ -203,7 +220,7 @@
     }
     var rentMove = moves.filter(function (m) { return m.id === "rent"; })[0];
     if (rentMove) {
-      rentMove.steps = [["Rent you claim (" + o.monthsLeft + " of 12 months)", "", R(plan.rentToParent)], ["Your HRA exemption", "", plan.a.hraEx],
+      rentMove.steps = [["Rent you claim (" + o.rentMonths + " of 12 months)", "", R(plan.rentToParent)], ["Your HRA exemption", "", plan.a.hraEx],
         ["Extra tax your parents pay (30% off the rent, their cheaper regime)", "", R(plan.par)]];
     }
 
@@ -212,21 +229,21 @@
     for (var i = 0; i < 3; i++) {
       var g = Math.pow(g1, i), b = house(o, g), p = house(o, g, pf);
       var me = b.a, be = breakEven(o, g);
-      if (firstReg == null) firstReg = me.reg;
+      if (firstReg == null) firstReg = me.cheaper;
       var worse = Math.max(me.od, me.nw);
-      if (flip == null && me.reg !== firstReg) flip = Y3(i);
-      var ps = Math.max(0, R(b.total - p.total));
-      cumPlan += ps; cumPick += worse - me.total;
-      years.push({ year: Y3(i), income: R(Math.max(0, o.ctc - o.epfEr - o.gratuity) * g), taxNew: me.nw, taxOld: me.od, best: me.reg, claims: me.claims,
+      if (flip == null && me.cheaper !== firstReg) flip = Y3(i);
+      var ps = R(b.total - p.total);   // negative when the year-1 plan costs more in this year: shown as it is, and not counted in the running saving
+      cumPlan += Math.max(0, ps); cumPick += worse - Math.min(me.od, me.nw);
+      years.push({ year: Y3(i), income: R(Math.max(0, o.ctc - o.epfEr - o.gratuity) * g), taxNew: me.nw, taxOld: me.od, best: me.cheaper, claims: me.claims,
         household: b.total, householdPlan: p.total, saving: ps, cumulative: cumPlan, cumPick: cumPick, breakEven: be, values: dedValue(o, g) });
     }
     var headline = saving > 0
       ? "Your household can cut its tax by about ₹" + saving.toLocaleString("en-IN") + " a year with these family moves."
       : "Under the figures entered, family moves would not cut your household’s tax this year" + (flip ? ", and your cheaper regime changes in " + flip + "." : ".");
     var actions = moves.map(function (m) {
-      return { title: m.title, rupees: m.saving, by: FYEND, docs: m.docs, how: m.how };
+      return { id: ACTID[m.id] || "fam-" + m.id, title: m.title, rupees: m.saving, by: FYEND, docs: m.docs, how: m.how };
     });
-    actions.push({ title: "Check before you gift money to your spouse or invest in their name", rupees: 0, by: "",
+    actions.push({ id: "gift-check", title: "Check before you gift money to your spouse or invest in their name", rupees: 0, by: "",
       docs: ["Spouse’s own bank statement", "A written loan agreement with interest actually paid, if it is a loan"],
       how: "Income from money you give your spouse is taxed as yours; only their own money, a genuine loan at interest, or income on reinvested income is theirs." });
 

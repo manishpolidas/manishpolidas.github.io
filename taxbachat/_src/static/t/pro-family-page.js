@@ -3,31 +3,37 @@
 (function () {
   var T = TB.T, M = T.money, R = Math.round, F = TB.pro.family;
   var SHARED = ["ctc", "basic", "hra", "epfEr", "enps", "gratuity", "epf", "rent", "city", "age", "regime", "d80self", "d80par", "parSenior", "c80", "nps1b",
-    "homeInt", "homePrin", "homeJoint", "spouseIncome", "spouseAge", "parentsIncome", "payRise", "monthsLeft", "famMarried", "famSpC80", "famSpBasic", "famSpHra", "famSpRent", "famParHome"];
+    "homeInt", "homePrin", "homeJoint", "spouseIncome", "spouseAge", "parentsIncome", "payRise", "famRentMonths", "famLoanInt", "famLoanPrin", "famMarried", "famSpC80", "famSpBasic", "famSpHra", "famSpRent", "famParHome"];
+  var DEF = { city: "metro", regime: "best", famMarried: "no" };   // a choice left on its default is not saved, so opening the page stores nothing
+  var P = TB.pro;
+  var LINK = location.search.length > 1, ty = function () { return TB.year ? TB.year() : ""; };   // opened from a shared link: its values win this visit and nothing is saved until you edit
   var li = function (a) { return "<li>" + a + "</li>"; };
 
-  function readPro() { try { var o = JSON.parse(localStorage.getItem("tb-pro") || "{}"); return o && typeof o === "object" && !Array.isArray(o) ? o : {}; } catch (e) { return {}; } }
+  function readPro() { return P.store.read(); }
   function setField(form, k, val) {
     var el = form.querySelector("#" + k), sg = form.querySelector("[data-seg=\"" + k + "\"]");
     if (el && el.type === "checkbox") el.checked = !!val;
-    else if (el) el.value = val;
+    else if (el) el.value = typeof val === "number" && !el.hasAttribute("data-dec") ? val.toLocaleString("en-IN") : val;
     else if (sg) [].forEach.call(sg.querySelectorAll("button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-v") === String(val) ? "true" : "false"); });
   }
   function prefill(form) {
+    if (LINK) return;
     var s = readPro();
     SHARED.forEach(function (k) { if (s[k] !== undefined && s[k] !== null && s[k] !== "") setField(form, k, s[k]); });
   }
   function save(v, r) {
+    if (LINK) return;
     try {
-      var s = readPro();
+      var s = readPro(), ch = {};
       SHARED.forEach(function (k) {
-        if (typeof v[k] === "boolean") { s[k] = v[k]; return; }
-        if (typeof v[k] === "string") { s[k] = v[k]; return; }
-        if (v._given && v._given[k]) s[k] = v[k]; else delete s[k];
+        if (typeof v[k] === "boolean") ch[k] = v[k];
+        else if (typeof v[k] === "string") ch[k] = v[k] === DEF[k] && !(k in s) ? "" : v[k];
+        else ch[k] = v._given && v._given[k] ? v[k] : undefined;
       });
-      localStorage.setItem("tb-pro", JSON.stringify(s));
+      if (+ch.ctc > 0) ch.gross = undefined;   // a pay figure typed on step 2 is dropped once a CTC is the source of pay
+      P.store.patch(ch);
       if (r && !r.empty) {
-        localStorage.setItem("tb-pro-family", JSON.stringify({ v: 1, at: r.pro.at, year: r.pro.year, saving: r.pro.saving, headline: r.pro.headline, actions: r.pro.actions }));
+        localStorage.setItem("tb-pro-family", JSON.stringify({ v: 1, at: r.pro.at, year: r.pro.year, saving: r.pro.saving, regime: r.pro.plan.a.reg, headline: r.pro.headline, actions: r.pro.actions }));
       }
     } catch (e) { /* storage full or off: the page still works */ }
   }
@@ -35,9 +41,16 @@
   function lines(r) { return r.lines.map(function (x) { return [x[0], "", x[1]]; }); }
 
   TB.tool({
-    init: function (ctx) { prefill(ctx.form); },
+    reset: function () { P.store.clearStep(SHARED, "family"); },
+    init: function (ctx) {
+      prefill(ctx.form);
+      var go = function (e) { if (e.isTrusted && LINK) { LINK = false; ctx.update(); } };
+      ctx.form.addEventListener("input", go); ctx.form.addEventListener("change", go);
+    },
     calc: function (v) {
-      var p = F(v);
+      var inp = Object.assign({}, v), g = v._given || {};
+      ["basic", "hra", "epfEr", "epf"].forEach(function (k) { if (!g[k]) inp[k] = ""; });   // blank parts are filled from the CTC, as on step 1
+      var p = F(inp);
       if (p.empty) return { empty: true, emptySub: "Enter your yearly pay package (CTC) to start." };
       var b = p.base, pl = p.plan, o = p.inputs;
       var regOf = function (t) { return t ? (t.reg === "old" ? "old regime" : "new regime") : ""; };
@@ -60,6 +73,7 @@
       if (!p.moves.length) mv = "<p>No family move cuts tax under the figures entered. Either the new regime is cheaper for the person each move would help, or the limits are already used.</p>";
       var skip = p.skipped.length ? "<p class=\"pf-n\">Left out of the plan, because they do not lower the household’s tax under these figures: " + p.skipped.map(function (m) { return m.title; }).join("; ") +
         ". The cheaper regime for that person is the new one, or there is no tax left to cut.</p>" : "";
+      if (o.homeJoint && p.spouseOn && !o.famLoanInt && !o.famLoanPrin) skip += "<p class=\"pf-n\">Your home loan is joint, but only your own share is entered. Enter the whole loan (both names) under “Whole loan” to see the best split between you and your spouse.</p>";
       var club = "<div class=\"pf-mv\"><h4>Investing in your spouse’s name: clubbing</h4><p>Money you give your spouse and invest in their name does not move the tax: the income on it is taxed as yours " +
         "(section 99, old section 64). Only your spouse’s own earnings, a genuine loan to them at interest that is actually paid, and income earned on already-clubbed income count as theirs. " +
         "Example: a gift of ₹10 lakh at 7% earns ₹70,000 a year, all taxed to you.</p>" +
@@ -70,7 +84,7 @@
         (p.firstRegime === "old" ? "new" : "old") + " regime as your pay grows.";
       else flipTxt = "<b>No change of regime in the three years.</b> The " + (p.firstRegime === "old" ? "old" : "new") + " regime stays cheaper for you each year, with today’s claims.";
       var yr = T.table({ head: ["Year", "Gross pay", "New regime", "Old regime", "Cheaper", "Household today", "With plan", "Plan saves"],
-        rows: y.map(function (a) { return [a.year, a.income, a.taxNew, a.taxOld, a.best === "old" ? "Old" : "New", a.household, a.householdPlan, a.saving]; }) });
+        rows: y.map(function (a) { return [a.year, a.income, a.taxNew, a.taxOld, a.best === "old" ? "Old" : "New", a.household, a.householdPlan, a.saving < 0 ? "Costs " + M(-a.saving) + " more: do not use" : a.saving]; }) });
       var be = T.table({ head: ["Year", "Your claims (old regime)", "Needed for old to match new", "Gap"],
         rows: y.map(function (a) { return [a.year, a.breakEven.have, a.breakEven.need == null ? "Not reachable" : a.breakEven.need,
           a.breakEven.ok ? "Old already cheaper" : a.breakEven.need == null ? "—" : M(a.breakEven.need - a.breakEven.have) + " short"]; }) });
@@ -78,7 +92,7 @@
         rows: y[0].values.map(function (x, i) { return [x[0], x[1], y[1].values[i][1], y[2].values[i][1]]; }) });
       var share = y.map(function (a) { return o.ctc ? T.pct(a.claims / Math.max(1, a.income), 0) : ""; });
       var html = "<h3>Household tax, before and after</h3>" + tbl + "<h3>Family moves, ranked by rupees saved</h3>" + mv + skip + club +
-        "<h3>This year and the next two</h3><p>" + flipTxt + " Cumulative saving from the plan over three years: <b>" + M(p.cumulative) + "</b>. Choosing the cheaper regime each year, instead of staying on the dearer one, is worth another <b>" + M(p.cumulativePick) + "</b> over the three years.</p>" + yr +
+        "<h3>This year and the next two</h3><p>" + flipTxt + " Cumulative saving from the plan over three years: <b>" + M(p.cumulative) + "</b>" + (y.some(function (a) { return a.saving < 0; }) ? " (a year where the year-1 plan would cost more is left out; check it again that year)" : "") + ". Choosing the cheaper regime each year, instead of staying on the dearer one, is worth another <b>" + M(p.cumulativePick) + "</b> over the three years.</p>" + yr +
         "<p class=\"pf-n\">Later years assume today’s slabs, rebate and limits, the same claims, a pay rise of " + (o.payRise ? o.payRise + "%" : "0%") + " a year on your and your spouse’s pay, and fixed rent, parents’ income and loan. Budgets can change any of these.</p>" +
         "<h3>Where the old regime stands</h3>" + be +
         "<h3>Which deductions lose value as pay grows</h3>" + dv +

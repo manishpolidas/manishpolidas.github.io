@@ -111,9 +111,9 @@ def tools(ui):
              "next to the best one in each regime, tax and in-hand pay a month, what each lever saves, and what to ask HR for.",
         form=form,
         script="t/pro-restructure-page.js",
-        scripts=["t/struct-common.js", "t/pro-restructure.js"],
+        scripts=["t/struct-common.js", "t/pro-common.js", "t/pro-restructure.js"],
         example={"ctc": "3000000", "basic": "1500000", "rent": "420000", "city": "metro", "age": "34", "regime": "best", "food": "0", "kids": "1"},
-        css=".pro-steps{margin:0 0 18px;padding:10px 12px;border:1px solid var(--rule);font-size:.92em}"
+        css="@media print{.pro-steps,.pro-strip{display:none}}.pro-steps{margin:0 0 18px;padding:10px 12px;border:1px solid var(--rule);font-size:.92em}"
             ".pro-steps a{white-space:nowrap}.pro-steps a[aria-current]{text-decoration:none}"
             ".pro-acts{padding-left:20px}.pro-acts li{margin:0 0 12px}.pro-acts em{font-style:normal;color:var(--accent)}",
         related=["employer-nps-contribution", "meal-vouchers", "hra-exemption", "leave-travel-allowance", "childrens-education-allowance",

@@ -233,29 +233,30 @@
       alone[rg].basic = f < c.basic ? cur[rg].tax - ev(c, rebase(c, c.cur, f), rg).tax : 0;
     });
     var curTax = { "new": cur["new"].tax, old: cur.old.tax }, optTax = { "new": opt["new"].t.tax, old: opt.old.t.tax };
-    var basis = c.regime === "best" ? (optTax.old < optTax["new"] ? "old" : "new") : c.regime;
     var curBasis = c.regime === "best" ? (curTax.old < curTax["new"] ? "old" : "new") : c.regime;
-    var curBest = c.regime === "best" ? Math.min(curTax["new"], curTax.old) : curTax[c.regime];
-    var optBest = c.regime === "best" ? Math.min(optTax["new"], optTax.old) : optTax[c.regime];
-    var saving = Math.max(0, curBest - optBest);
-    // Actions in the winning regime, ranked by what each saves in the stack.
-    var w = opt[basis], acts = [];
+    var basis = c.regime === "best" ? (optTax.old < optTax["new"] ? "old" : "new") : c.regime;
+    // The actions are the levers in the plan's regime (what each adds in the stack), a basic-pay change when the plan needs one, and a regime
+    // switch when the plan is in the other regime. Their rupees add up to the headline, which is tax now in your current regime less tax in the plan.
+    var w = opt[basis], acts = [], gainBasis = curTax[basis] - optTax[basis];
+    var sumMarg = function (m) { return Object.keys(m).reduce(function (a, k) { return a + (m[k] || 0); }, 0); };
     var rows = LEVERS.concat([{ k: "basic", name: "Basic pay share" }]);
     rows.forEach(function (L) {
-      var g = L.k === "basic" ? Math.max(0, alone[basis].basic) : w.marg[L.k];
-      if (L.k === "basic") { if (w.basic >= c.basic) return; g = Math.max(0, curTax[basis] - optTax[basis] - sumMarg(w.marg)); }
-      if (!(g > 0)) return;
-      var s = w.s, amt = L.k === "basic" ? w.basic : L.k === "edu" ? s.edu : L.k === "food" ? s.food : s[L.k];
+      var g;
+      if (L.k === "basic") { if (w.basic >= c.basic) return; g = gainBasis - sumMarg(w.marg); }
+      else { g = w.marg[L.k]; if (!(g > 0)) return; }
+      var s = w.s, amt = L.k === "basic" ? w.basic : s[L.k];
       var title = L.k === "basic" ? "Set basic pay at " + rupee(w.basic) + " a year (" + K(100 * w.basic / c.ctc) + "% of CTC)" : "Ask HR for " + L.name.toLowerCase().replace("employer nps", "employer NPS").replace("hra", "HRA").replace("phone and internet reimbursement", "a phone and internet reimbursement") + " of " + rupee(amt) + " a year";
       if (L.k === "hra") title = "Size HRA to " + rupee(amt) + " a year for your rent";
-      acts.push({ title: title, rupees: K(g), by: L.k === "lta" || L.k === "hra" ? fyEnd(c.year) : "", docs: DOCS[L.k] || [], how: HOW[L.k] || "" });
+      var how = HOW[L.k] || "";
+      if (L.k === "basic" && K(g) < 0) how = "On its own this change costs about " + rupee(-g) + " more tax, but the other actions need the room it makes (for example the employer NPS limit). It is counted in the total. " + how;
+      acts.push({ id: L.k === "nps" ? "enps" : L.k, title: title, rupees: K(g), by: L.k === "lta" || L.k === "hra" ? fyEnd(c.year) : "", docs: DOCS[L.k] || [], how: how, prereq: L.k === "basic" && K(g) < 0 });
     });
-    acts.sort(function (a, b) { return b.rupees - a.rupees; });
-    if (c.regime === "best" && basis !== curBasis) {
-      acts.push({ title: "Declare the " + (basis === "old" ? "old" : "new") + " regime to payroll", rupees: 0, by: "", docs: ["Your regime declaration to payroll"],
-        how: "After restructuring, the " + basis + " regime gives the lower tax. You can still switch when you file the return." });
+    acts.sort(function (a, b) { return (b.prereq ? 1e12 : b.rupees) - (a.prereq ? 1e12 : a.rupees); });
+    if (basis !== curBasis) {
+      acts.push({ id: "regime", title: "Declare the " + (basis === "old" ? "old" : "new") + " regime to payroll", rupees: K(curTax[curBasis] - curTax[basis]), by: "", docs: ["Your regime declaration to payroll"],
+        how: "On today’s structure the " + basis + " regime costs " + rupee(curTax[basis] - curTax[curBasis]) + " more than the " + curBasis + " regime; after the actions above it is the cheaper one. The figure here is that cost, counted in the total. You can still switch when you file the return." });
     }
-    function sumMarg(m) { return Object.keys(m).reduce(function (a, k) { return a + (m[k] || 0); }, 0); }
+    var saving = acts.reduce(function (t, a) { return t + a.rupees; }, 0);
     var winNote = c.regime === "best" ? (optTax["new"] === optTax.old ? "Both regimes give the same tax after restructuring." :
       "After restructuring, the " + basis + " regime wins by " + rupee(Math.abs(optTax.old - optTax["new"])) + " a year.") : "";
     out.saving = saving;

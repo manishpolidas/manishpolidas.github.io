@@ -638,3 +638,5 @@
   countdowns();
   paintSave();
 })();
+// A tool page whose script never started: say so once everything has loaded (tools.js removes the note when it starts).
+window.addEventListener("load", function () { var n = document.getElementById("tnoload"); if (n) n.className += " on"; });

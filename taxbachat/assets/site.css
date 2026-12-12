@@ -686,7 +686,7 @@ h1{overflow-wrap:anywhere;hyphens:auto}
 .skip{position:absolute;left:8px;top:-60px;z-index:100;padding:8px 14px;background:var(--face,#fff);color:var(--ink,#000);border:2px solid var(--ink,#000);border-radius:6px;font-weight:600;text-decoration:none}
 .skip:focus{top:8px}
 main:focus{outline:none}
-/* shown only if the calculator's script never started (it removes this note when it runs); the delay avoids a flash on slow loads */
-#tnoload{visibility:hidden;animation:tbnl 0s 6s forwards}
-@keyframes tbnl{to{visibility:visible}}
+/* shown only if the calculator's script never started: site.js adds .on after the page has loaded; tools.js removes the note when it starts */
+#tnoload{display:none}#tnoload.on{display:block}
+
 @media print{.skip,#tnoload{display:none}}

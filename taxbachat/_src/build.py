@@ -661,8 +661,14 @@ def page(rel, title, desc, body, scripts=(), ld=None, lang="en-IN", head="", kin
     js = "".join(f'<script src="{ASSETS[s]}" defer></script>' for s in ("site.js",) + tuple(scripts))
     ldj = (f'<script type="application/ld+json">{jdump(ld)}</script>' if ld else "")
     body_m = re.sub(r"<main(?![^>]*\bid=)", '<main id="main" tabindex="-1"', body, count=1)
+    hd, ft = header(), footer()
+    # The Hindi calculator pages and their offline page are Hindi throughout (the language guides keep en-IN on the root tag).
+    hl = "hi" if (rel.startswith("hi/") and rel != "hi/") or rel == "offline/hi/" else "en-IN"
+    if hl == "hi":  # Hindi chrome: the link lists (menu, sitemap) stay English and say so
+        hd = HIU.tr_html(hd.replace('<div class="mp">', '<div class="mp" lang="en-IN">'))
+        ft = HIU.tr_html(ft.replace('<nav class="sitemap"', '<nav class="sitemap" lang="en-IN"'))
     doc = (
-        f'<!DOCTYPE html><html lang="en-IN" data-base="{C.BASE}" data-site="{C.SITE}"><head><meta charset="utf-8">'
+        f'<!DOCTYPE html><html lang="{hl}" data-base="{C.BASE}" data-site="{C.SITE}"><head><meta charset="utf-8">'
         f'<meta name="viewport" content="width=device-width,initial-scale=1">'
         f'<title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{E(url)}">'
         f'<meta property="og:type" content="website"><meta property="og:site_name" content="{C.SITE_NAME}">'
@@ -672,10 +678,10 @@ def page(rel, title, desc, body, scripts=(), ld=None, lang="en-IN", head="", kin
         f'<link rel="icon" href="{ASSETS["favicon.svg"]}" type="image/svg+xml">'
         f'<link rel="manifest" href="{C.BASE}manifest.webmanifest"><link rel="apple-touch-icon" href="{C.BASE}assets/icon-192.png">{pre}'
         f'<link rel="stylesheet" href="{ASSETS["site.css"]}">{head}{ldj}</head>'
-        f'<body>{header()}{body_m}{footer()}{js}</body></html>\n'
+        f'<body>{hd}{body_m}{ft}{js}</body></html>\n'
     )
     write(rel + ("index.html" if rel == "" or rel.endswith("/") else ""), doc)
-    if not rel.startswith("embed/") and rel != "offline/":  # embeddable widgets are noindex and stay out of the sitemap
+    if not rel.startswith("embed/") and not rel.startswith("offline/"):  # embeddable widgets are noindex and stay out of the sitemap
         SITEMAP.append((url, modified))
 
 
@@ -2053,7 +2059,7 @@ def build_pwa():
     write("manifest.webmanifest", json.dumps(manifest, indent=1, ensure_ascii=False) + "\n")
     ver = hashlib.md5(("|".join(f"{k}={v}" for k, v in sorted(ASSETS.items())) + C.UPDATED).encode()).hexdigest()[:10]
     # Shell: pages and the files they need. The big engines (vendor/tesseract, vendor/pdfjs) are saved only when used.
-    shell = [B, f"{B}calculators/", f"{B}offline/", f"{B}privacy/", f"{B}assets/favicon.svg", f"{B}assets/icon-192.png"]
+    shell = [B, f"{B}calculators/", f"{B}offline/", f"{B}offline/hi/", f"{B}tools.json", f"{B}privacy/", f"{B}assets/favicon.svg", f"{B}assets/icon-192.png"]
     shell += [v for k, v in sorted(ASSETS.items()) if k in ("site.css", "site.js", "tax.js", "tools.js", "hub.js", "home.js")]
     shell += [f"{B}assets/fonts/{f}" for f in ("barlow-latin-400-normal.woff2", "barlow-latin-600-normal.woff2")]
     assert all("vendor/" not in u for u in shell)

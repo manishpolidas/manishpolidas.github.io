@@ -657,7 +657,7 @@ P = [
     (r"^<b>80D for parents \(" + A + r" left\)\.</b> Pay a premium for a health policy on your parents by non-cash mode\. ₹50,000 if either parent is 60 or older\.$",
      "<b>माता-पिता के लिए 80D ($1 बचे)।</b> माता-पिता की स्वास्थ्य पॉलिसी का प्रीमियम नक़द के अलावा किसी और तरीक़े से भरें। दोनों में से कोई 60 साल या ऊपर का हो तो ₹50,000 तक।"),
     (r"^<b>NPS 80CCD\(1B\) \(" + A + r" left\)\.</b> Pay into your NPS Tier I account by 31 March\. The money stays locked until 60, so put in only what you can leave alone\.$",
-     "<b>NPS 80CCD(1B) ($1 बचे)।</b> 31 मार्च तक अपने NPS टियर I खाते में जमा करें। पैसा 60 साल तक बंद रहता है, इसलिए उतना ही डालें जितना छोड़ सकें।"),
+     "<b>NPS में अपना योगदान, 80CCD(1B) ($1 बचे)।</b> 31 मार्च तक अपने NPS टियर I खाते में जमा करें। पैसा 60 साल तक बंद रहता है, इसलिए उतना ही डालें जितना छोड़ सकें।"),
     (r"^<b>Old-regime tax now</b>$", "पुरानी व्यवस्था का कर अभी"),
     (r"^Salary less ₹50,000 and your deductions of " + A + r"$", "वेतन घटा ₹50,000 और आपकी कटौतियाँ $1"),
     (r"^Resident individual with salary income, tax year (\d{4}-\d{2})\..*$", "वेतन की आय वाले निवासी व्यक्ति के लिए, कर वर्ष $1। आपकी डाली पुरानी व्यवस्था की कटौतियाँ गिनी जाती हैं; गिनती आपके डिवाइस की तारीख़ से होती है। यह जानकारी है, सलाह नहीं: कोई क़दम उठाने से पहले चार्टर्ड अकाउंटेंट से जाँच लें। आपके आँकड़े इसी ब्राउज़र में रहते हैं।"),
@@ -682,6 +682,118 @@ P = [
     (r"^Assumes your estimate of the year’s tax is right; .*$", "मानकर चला गया है कि साल के कर का आपका अनुमान सही है; आय बदले तो फिर से निकालें और अगली किस्त बदल लें। यह जानकारी है, सलाह नहीं: कोई क़दम उठाने से पहले चार्टर्ड अकाउंटेंट से जाँच लें। आपके आँकड़े इसी ब्राउज़र में रहते हैं।"),
 ]
 
+# ---- round-3 additions: sentences and labels the calculators write that had no entry
+E.update({
+    "Home loan interest": "गृह ऋण का ब्याज",
+    "NPS, 80CCD(1B)": "NPS में अपना योगदान, 80CCD(1B)",
+    "NPS 80CCD(1B)": "NPS में अपना योगदान, 80CCD(1B)",
+    "With business or professional income you can leave the new regime, and come back to it, only once. A chartered accountant can check your accounts and the right return form.":
+        "व्यावसायिक या पेशेवर आय हो तो आप नई व्यवस्था छोड़ सकते हैं और उसमें लौट सकते हैं, पर सिर्फ़ एक बार। आपके खाते और सही रिटर्न फ़ॉर्म चार्टर्ड अकाउंटेंट जाँच सकता है।",
+    "Non-residents get no rebate, no higher exemption at 60 or 80 and no 80TTB, and pay tax only on income earned in India. A tax treaty may cut the rate: see a chartered accountant.":
+        "अनिवासियों को छूट (rebate) नहीं मिलती, 60 या 80 साल पर ऊँची छूट-सीमा नहीं मिलती और 80TTB भी नहीं मिलता, और वे केवल भारत में कमाई आय पर कर देते हैं। कर संधि से दर घट सकती है: चार्टर्ड अकाउंटेंट से पूछें।",
+    "Long-term gains on listed shares and equity funds that are tax-free": "सूचीबद्ध शेयरों और इक्विटी फ़ंड के दीर्घकालीन लाभ जो कर-मुक्त हैं",
+    "Other income taxed at slab rates": "स्लैब दरों पर कर वाली अन्य आय",
+    "Add your gross salary to compare the two regimes.": "दोनों व्यवस्थाओं की तुलना के लिए अपना कुल वेतन डालें।",
+    "HRA is tax-free only in the old regime.": "HRA केवल पुरानी व्यवस्था में कर-मुक्त है।",
+    "Surcharge": "अधिभार (surcharge)", "Income from house property": "गृह संपत्ति से आय", "Check the gains.": "लाभ की जाँच करें।",
+    "The HRA itself is the smallest of the three limits.": "तीनों सीमाओं में सबसे छोटी सीमा HRA की अपनी रकम है।",
+    "40% of salary is the smallest of the three; in one of the eight big cities it would be 50%.":
+        "तीनों में सबसे छोटी सीमा वेतन का 40% है; आठ बड़े शहरों में से किसी में यह 50% होती।",
+    "Your rent sets the limit.": "आपका किराया सीमा तय करता है।", "The city limit applies.": "शहर की सीमा लागू होती है।",
+    "40% of salary": "वेतन का 40%", "25% of income": "आय का 25%", "Rent minus 10% of income": "किराया घटा आय का 10%",
+    "HRA for the year, including months without rent, minus the tax-free part": "साल का HRA, बिना किराए के महीनों समेत, कर-मुक्त हिस्सा घटाकर",
+    "You can deduct": "आप घटा सकते हैं", "under 80GG": "80GG के तहत", "Deduction under 80GG": "80GG के तहत कटौती",
+    "Total income before 80GG": "80GG से पहले कुल आय", "Limit 1: rent minus 10% of that income": "सीमा 1: किराया घटा उस आय का 10%",
+    "Limit 3: 25% of that income": "सीमा 3: उस आय का 25%", "Deduction": "कटौती", "Old regime tax without it": "इसके बिना पुरानी व्यवस्था का कर",
+    "80GG isn’t allowed in the new regime": "नई व्यवस्था में 80GG नहीं मिलता",
+    "80GG is for anyone who pays rent and has no HRA in their pay, salaried or self-employed.":
+        "80GG हर उस व्यक्ति के लिए है जो किराया देता है और जिसके वेतन में HRA नहीं है, चाहे वह नौकरी में हो या अपना काम करता हो।",
+    "If you own a home elsewhere, you can still claim 80GG only if you don’t treat that home as one you live in.":
+        "कहीं और आपका अपना घर हो, तब भी 80GG तभी मिल सकता है जब आप उस घर को अपना रहने का घर न मानें।",
+    "so professional tax can come off. Until then it is left out.": "ताकि पेशेवर कर घटाया जा सके। तब तक उसे शामिल नहीं किया गया है।",
+    "Skipping costs.": "न भरने की क़ीमत।",
+    "Available offline: this page is saved on this device.": "ऑफ़लाइन उपलब्ध: यह पन्ना इसी डिवाइस पर रखा है।",
+    "About offline use": "ऑफ़लाइन इस्तेमाल के बारे में",
+    "Runs in your browser. Nothing you type leaves this device.": "आपके ब्राउज़र में चलता है। आप जो लिखते हैं वह इस डिवाइस से बाहर नहीं जाता।",
+    "Privacy": "गोपनीयता", "Install app": "ऐप इंस्टॉल करें",
+    "Breaks": "छूटें", "Calculators": "कैलकुलेटर", "Calendar": "कैलेंडर", "Ask": "पूछें", "Mine": "मेरा", "Menu": "मेनू",
+    "Dark theme": "गहरा थीम", "Tax year for the calculators": "कैलकुलेटर के लिए कर वर्ष",
+})
+W.update({
+    "Interest": "ब्याज", "Other income": "अन्य आय", "Business or profession": "व्यवसाय या पेशा", "Dividends": "लाभांश",
+    "employer NPS": "नियोक्ता का NPS", "new regime": "नई व्यवस्था", "old regime": "पुरानी व्यवस्था", "advance and self-assessment tax": "अग्रिम और स्व-आकलन कर",
+})
+_RATE = r"([\d.]+%)"
+P += [
+    (r"^(\d{1,2}) (" + "|".join(MONTHS) + r") (\d{4})$", "$1 $2 $3"),
+    (r"^\(beyond the standard deduction\)\. You claim " + A + r", " + A + r" short\.$", "(मानक कटौती के अलावा)। आप $1 का दावा कर रहे हैं, $2 कम।"),
+    (r"^\(beyond the standard deduction\)\. You claim " + A + r"\.$", "(मानक कटौती के अलावा)। आप $1 का दावा कर रहे हैं।"),
+    (r"^You claim nothing that only the old regime allows\. At your income the old regime wins only once HRA, 80C, 80D, home-loan interest and the like come to more than " + A
+     + r"\. The new regime’s lower rates and " + A + r" standard deduction are worth more to you\.$",
+     "आप ऐसी कोई छूट नहीं लेते जो सिर्फ़ पुरानी व्यवस्था में मिलती है। आपकी आय पर पुरानी व्यवस्था तभी जीतती है जब HRA, 80C, 80D, गृह ऋण के ब्याज जैसी चीज़ें $1 से ज़्यादा हों। नई व्यवस्था की कम दरें और $2 की मानक कटौती आपके लिए ज़्यादा काम की हैं।"),
+    (r"^Your old-regime deductions and exemptions take " + A + r" off your income, but at your income the old regime wins only once they pass " + A + r": " + A
+     + r" more than you have\. The new regime’s lower rates and " + A + r" standard deduction are worth more to you\.$",
+     "आपकी पुरानी व्यवस्था की कटौतियाँ और छूटें आपकी आय में से $1 घटाती हैं, पर आपकी आय पर पुरानी व्यवस्था तभी जीतती है जब वे $2 से ऊपर जाएँ: आपके पास जितनी हैं उससे $3 ज़्यादा। नई व्यवस्था की कम दरें और $4 की मानक कटौती आपके लिए ज़्यादा काम की हैं।"),
+    (r"^Your old-regime deductions and exemptions take " + A + r" off your income\. At your income the old regime starts to win once they pass " + A + r", and you’re " + A
+     + r" past that\. To use it, pick the old regime in a return filed by the due date, and opt out of the new regime in the form the e-filing portal gives you, before that date\.$",
+     "आपकी पुरानी व्यवस्था की कटौतियाँ और छूटें आपकी आय में से $1 घटाती हैं। आपकी आय पर पुरानी व्यवस्था तब जीतने लगती है जब वे $2 से ऊपर जाएँ, और आप उससे $3 ऊपर हैं। इसे लेने के लिए नियत तारीख़ तक भरे रिटर्न में पुरानी व्यवस्था चुनें, और उस तारीख़ से पहले ई-फ़ाइलिंग पोर्टल के फ़ॉर्म में नई व्यवस्था से बाहर निकलने का विकल्प दें।"),
+    (r"^Short-term gains on listed shares and equity funds, " + _RATE + r"$", "सूचीबद्ध शेयरों और इक्विटी फ़ंड के अल्पकालीन लाभ, $1"),
+    (r"^Long-term gains on listed shares and equity funds, " + _RATE + r" over (.+)$", "सूचीबद्ध शेयरों और इक्विटी फ़ंड के दीर्घकालीन लाभ, $2 से ऊपर $1"),
+    (r"^Other long-term gains, " + _RATE + r"$", "अन्य दीर्घकालीन लाभ, $1"),
+    (r"^Crypto and other virtual digital assets, " + _RATE + r"$", "क्रिप्टो और अन्य वर्चुअल डिजिटल संपत्तियाँ, $1"),
+    (r"^Lottery, game-show and online-game winnings, " + _RATE + r"$", "लॉटरी, गेम-शो और ऑनलाइन गेम की जीत, $1"),
+    (r"^Surcharge, " + _RATE + r"$", "अधिभार (surcharge), $1"),
+    (r"^Tax year (\d{4}-\d{2}), non-resident$", "कर वर्ष $1, अनिवासी"),
+    (r"^Let-out home: rent " + A + r" less municipal tax " + A + r", less 30% \(" + A + r"\) and loan interest " + A
+     + r"; interest on the home you live in doesn’t count in the new regime$",
+     "किराए पर दिया घर: किराया $1, उसमें से नगरपालिका कर $2, फिर 30% ($3) और ऋण का ब्याज $4 घटाया; जिस घर में आप रहते हैं उसका ब्याज नई व्यवस्था में नहीं गिना जाता"),
+    (r"^Let-out home: rent " + A + r" less municipal tax " + A + r", less 30% \(" + A + r"\) and loan interest " + A
+     + r"; less interest on the home you live in, " + A + r"$",
+     "किराए पर दिया घर: किराया $1, उसमें से नगरपालिका कर $2, फिर 30% ($3) और ऋण का ब्याज $4 घटाया; जिस घर में आप रहते हैं उसका ब्याज $5 भी घटाया"),
+    (r"^Before 23 July 2024, short-term gains on shares were taxed at 15%, long-term gains on shares at 10% \(over (.+?) in (\d{4}-\d{2})\) and other long-term gains at 20% with indexation\. This calculator uses today’s rates, so for (\d{4}-\d{2}) the tax on gains may be off\.$",
+     "23 जुलाई 2024 से पहले शेयरों के अल्पकालीन लाभ पर 15%, दीर्घकालीन लाभ पर 10% ($2 में $1 से ऊपर) और अन्य दीर्घकालीन लाभ पर इंडेक्सेशन के साथ 20% कर लगता था। यह कैलकुलेटर आज की दरें लेता है, इसलिए $3 के लिए लाभ पर कर में फ़र्क़ हो सकता है।"),
+    (r"^Family pension after its deduction of " + A + " " + A + r", (.+)$", "पारिवारिक पेंशन, $1 की कटौती के बाद $2, $3"),
+    (r"^Family pension after its deduction of " + A + " " + A + r"$", "पारिवारिक पेंशन, $1 की कटौती के बाद $2"),
+    (r"^(.+?\.) (Your rent is over (?:₹[\d.]+ lakh) a year, so give your employer your landlord’s name, address and PAN in Form No\. 124 \(it replaced Form 12BB\), and say whether the landlord is a relative\.)$", "$1 $2"),
+    (r"^Your rent is over (₹[\d.]+ lakh) a year, so give your employer your landlord’s name, address and PAN in Form No\. 124 \(it replaced Form 12BB\), and say whether the landlord is a relative\.$",
+     "आपका किराया साल में $1 से ऊपर है, इसलिए अपने नियोक्ता को मकान मालिक का नाम, पता और PAN Form No. 124 (जिसने Form 12BB की जगह ली) में दें, और बताएँ कि मकान मालिक रिश्तेदार है या नहीं।"),
+    (r"^Rent minus 10% of salary is the smallest of the three\. Each extra " + A + r" of rent would add " + A + r" to the exemption, until rent reached " + A + r" for those months\.$",
+     "किराया घटा वेतन का 10% तीनों में सबसे छोटा है। किराए के हर अतिरिक्त $1 से छूट $2 बढ़ती, जब तक उन महीनों का किराया $3 तक न पहुँचे।"),
+    (r"^" + A + r" of your " + A + r" HRA is taxed\. (.+)$", "आपके $2 HRA में से $1 पर कर लगता है। $3"),
+    (r"^All of your HRA is tax-free\. (.+)$", "आपका पूरा HRA कर-मुक्त है। $1"),
+    (r"^HRA is tax-free only in the old regime\. (.+)$", "HRA केवल पुरानी व्यवस्था में कर-मुक्त है। $1"),
+    (r"^There it cuts your tax by " + A + r"\. (.+)$", "वहाँ यह आपका कर $1 घटाता है। $2"),
+    (r"^You pay rent and get no HRA, so section 80GG \(section 134 of the 2025 Act\) applies, in the old regime only\. (.+)$",
+     "आप किराया देते हैं और आपको HRA नहीं मिलता, इसलिए 80GG (2025 के अधिनियम की धारा 134) लागू होता है, केवल पुरानी व्यवस्था में। $1"),
+    (r"^It cuts your old-regime tax by " + A + r"\. (.+)$", "यह आपका पुरानी व्यवस्था का कर $1 घटाता है। $2"),
+    (r"^With it the old regime costs " + A + r" and the new " + A + r": the (new regime|old regime) is cheaper by " + A + r"\.$",
+     "इसके साथ पुरानी व्यवस्था में $1 और नई में $2 लगता है: $3 $4 से सस्ती है।"),
+    (r"^With it the old regime costs " + A + r" and the new " + A + r": the (new regime|old regime) is cheaper\.$",
+     "इसके साथ पुरानी व्यवस्था में $1 और नई में $2 लगता है: $3 सस्ती है।"),
+    (r"^Basic pay plus DA that your terms of employment count as salary for the (\d+) months you rented$", "मूल वेतन और DA, जिन्हें आपकी नौकरी की शर्तें वेतन गिनती हैं, उन $1 महीनों के लिए जब आपने किराया दिया"),
+    (r"^HRA for the (\d+) months you rented$", "आपने जिन $1 महीनों किराया दिया उनके लिए HRA"),
+    (r"^" + A + r" a month, for (\d+) months$", "$1 महीना, $2 महीनों के लिए"),
+    (r"^The " + A + r" a month cap applies\.$", "$1 महीने की सीमा लागू होती है।"),
+    (r"^Limit 2: " + A + r" a month$", "सीमा 2: $1 महीना"),
+    (r"^(\d+) months of rent$", "$1 महीनों का किराया"),
+    (r"^Old regime: salary less the " + A + r" standard deduction, plus other income, less your other deductions$", "पुरानी व्यवस्था: वेतन में से $1 की मानक कटौती घटाकर, अन्य आय जोड़कर, आपकी बाक़ी कटौतियाँ घटाकर"),
+    (r"^80GG never gives more than " + A + r" a year, however high the rent\. To claim it, you, your spouse and your minor children must not own a home where you live or work, and you file a declaration in Form No\. 31 \(it replaced Form 10BA\) with your return\.$",
+     "80GG में साल में $1 से ज़्यादा नहीं मिलता, किराया चाहे जितना हो। इसे लेने के लिए आप, आपके जीवनसाथी और आपके नाबालिग बच्चों का उस जगह कोई घर नहीं होना चाहिए जहाँ आप रहते या काम करते हैं, और आप रिटर्न के साथ Form No. 31 (जिसने Form 10BA की जगह ली) में घोषणा भरते हैं।"),
+    (r"^Basic pay of " + A + r" is more than the " + A + r" your fixed pay leaves after PF, gratuity and variable pay\. Lower the basic share\.$",
+     "$1 का मूल वेतन उन $2 से ज़्यादा है जो PF, ग्रेच्युटी और परिवर्तनशील वेतन के बाद आपके तय वेतन में बचते हैं। मूल वेतन का हिस्सा घटाएँ।"),
+    (r"^12% of the wage ceiling of " + A + r" a month: " + A + r" a year of wages\. It goes to your PF account, not to you\.$",
+     "वेतन सीमा $1 महीने का 12%: साल के $2 के वेतन पर। यह आपके PF खाते में जाता है, आपके हाथ में नहीं।"),
+    (r"^PF is worked on a ceiling of " + A + r" a month, so your employer’s 12% is at most " + A + r" a month\.$",
+     "PF $1 महीने की सीमा पर निकाला जाता है, इसलिए नियोक्ता का 12% अधिकतम $2 महीना है।"),
+    (r"^Your advance tax for (\d{4}-\d{2}) is fully paid\.$", "$1 का आपका अग्रिम कर पूरा भरा जा चुका है।"),
+    (r"^If you pay nothing more this year, interest would come to about " + A + r" by the time you file on " + D + r"\.$",
+     "इस साल और कुछ न भरें तो $2 को रिटर्न भरने तक ब्याज लगभग $1 बैठेगा।"),
+    (r"^Information, not advice\. Figures are for tax year (\d{4}-\d{2}) under the Income-tax Act, 2025 and the Income-tax Rules, 2026, updated (.+?)\. Check with a chartered accountant before you act\. Not affiliated with the Income Tax Department or any government body\.$",
+     "यह जानकारी है, सलाह नहीं। आँकड़े आयकर अधिनियम 2025 और आयकर नियम 2026 के तहत कर वर्ष $1 के हैं, $2 को अद्यतन। कोई क़दम उठाने से पहले चार्टर्ड अकाउंटेंट से जाँच लें। इसका आयकर विभाग या किसी सरकारी संस्था से कोई संबंध नहीं है।"),
+    (r"^([^,₹]+?) " + A + r", (.+)$", "$1 $2, $3"),
+    (r"^([^,₹]+?) " + A + r"$", "$1 $2"),
+]
+
 _C = None
 
 
@@ -697,7 +809,7 @@ def _grp(g, depth):
         return W[g]
     if g.strip() in W:
         return W[g.strip()]
-    if depth < 3:
+    if depth < 8:
         r = _tr(g.strip(), depth + 1)
         if r is not None:
             return r

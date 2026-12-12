@@ -33,7 +33,9 @@
     if (!salary) return { empty: true, emptySub: "Enter your gross salary to see the sheet." };
     var year = TB.year(), left;
     if (v._given.months) left = v.months; else left = monthsLeft(TB.todayIST(), year);
-    if (!(left >= 0) || left > 12) return { empty: true, emptySub: "Months left should be from 0 to 12." };
+    // A minus sign is read as 0 by the number parser, so look at what was typed.
+    var raw = typeof document !== "undefined" && document.getElementById("months"), neg = !!(raw && v._given.months && /^\s*[-\u2212(]/.test(raw.value));
+    if (neg || v._negMonths || !(left >= 0) || left > 12) return { verdict: "Check the months left", sub: "Months left should be from 0 to 12. Leave it blank to count from today’s date." };
     var elapsed = 12 - left, old = v.regime === "old";
     var basic = v._given.basic && v.basic ? v.basic : R(salary * 0.4);
     var age = v.age;
@@ -95,7 +97,7 @@
       verdict = saveM > 0 ? "Declaring cuts your monthly TDS by about <em>" + M(saveM) + "</em>" : "Monthly TDS stays near <em>" + M(nowM) + "</em>";
       sub = "Over " + left + " month" + (left > 1 ? "s" : "") + ": " + M(nowM) + " a month now, " + M(aftM) + " a month after declaring. " +
         (old ? "" : "In the new regime nearly nothing counts beyond the standard deduction and employer NPS, so declaring changes little. ") +
-        "For the full year the " + (best === "old" ? "old" : "new") + " regime costs less, by " + M(Math.abs(afterOld - afterNew)) + " on these figures.";
+        (afterOld === afterNew ? "For the full year the two regimes cost the same on these figures." : "For the full year the " + (best === "old" ? "old" : "new") + " regime costs less, by " + M(Math.abs(afterOld - afterNew)) + " on these figures.");
     }
     var hint = "";
     if (old && v.rent > 100000 && v.hra) hint += "<b>Rent over ₹1 lakh a year:</b> give your landlord’s name, address and PAN with the rent receipts. ";
@@ -129,9 +131,9 @@
       ] : null,
       table: { head: ["Item", "You declare", "Counts", "Limit", "Proof usually asked"], rows: rows, foot: ["Total that counts", "", counted, "", ""] },
       rows: [["Tax for the year, no declaration", beforeAnn], ["Tax for the year, after declaring", afterAnn], ["Old regime, after declaring", afterOld], ["New regime", afterNew],
-        ["TDS assumed paid so far", paid], ["Months left", left]],
+        ["TDS assumed paid so far", paid]],
       hint: hint,
-      html: html,
+      html: "<p class=\"small\">Months left in the tax year: <b>" + left + "</b>.</p>" + html,
       work: [
         ["HRA exemption", old ? "Least of HRA " + M(v.hra) + ", rent less 10% of basic " + M(R(Math.max(0, v.rent - 0.1 * basic))) + ", " + (v.city === "other" ? "40%" : "50%") + " of basic " + M(R(basic * (v.city === "other" ? 0.4 : 0.5))) : "Not in the new regime", old ? hraEx : 0],
         ["Old regime deductions", "80C " + M(c80d) + " + NPS " + M(nps) + " + 80D " + M(d80 + d80p) + " + employer NPS " + M(enpsFor("old")), c80d + nps + d80 + d80p + enpsFor("old")],

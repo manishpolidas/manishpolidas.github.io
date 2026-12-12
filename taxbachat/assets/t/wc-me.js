@@ -6,6 +6,8 @@
     return "<table class=\"tbl\"><thead><tr>" + h.map(function (x) { return "<th>" + x + "</th>"; }).join("") + "</tr></thead><tbody>" +
       r.map(function (x) { return "<tr>" + x.map(function (c) { return "<td>" + c + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table>";
   };
+  var MN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  var fmtD = function (iso) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ""); return m ? (+m[3]) + " " + MN[+m[2] - 1] + " " + m[1] : iso; };
   var link = function (s, t) { return "<a href=\"../" + s + "/\">" + t + "</a>"; };
 
   // Which saved-or-typed facts bring which sections in. regime: where the section works (both, old, new).
@@ -40,12 +42,24 @@
       // Presumptive profit: 50% for a profession, 6% or 8% of receipts for a business.
       var bizProfit = Math.round(v.biz * (v.bt === "prof" ? 0.5 : v.bt === "c" ? 0.08 : 0.06));
       var other = v.other + bizProfit;
-      var dedOld = Math.min(v.d80c, 150000) + v.d80d + Math.min(v.nps1b, 50000) + v.d80g + v.d80e + v.hra;
-      var emp = Math.min(v.nps2, v.salary * 0.14);
-      var base = { salary: v.salary, other: other, age: v.age, ltcg112a: v.ltcg, stcg111a: v.stcg, hp: old && v.home ? -Math.min(v.home, 200000) : 0,
+      var L = TB.tax.L, senior = v.age >= 60;
+      // 80D: one box, so the cap is the self limit plus the parents' highest limit (25,000/50,000 and 50,000).
+      var d80dCap = (senior ? L.d80Senior : L.d80) + L.d80Senior, d80d = Math.min(v.d80d, d80dCap);
+      // Employer NPS: 10% (old) or 14% (new) of basic pay and DA; basic is taken as 40% of salary, and the shared 7.5 lakh cap on employer contributions applies.
+      var basic = v.salary * 0.4;
+      var empFor = function (rg) { return Math.min(v.nps2, Math.round(basic * (rg === "old" ? L.enpsOld : L.enpsNew)), L.retireCap); };
+      var emp = empFor(reg), empAlt = empFor(old ? "new" : "old");
+      var dedOldNo80g = Math.min(v.d80c, L.c80) + d80d + Math.min(v.nps1b, L.nps1b) + v.d80e + v.hra;
+      // 80G: category unknown here, so it is capped at the 10% qualifying limit of adjusted gross total income (50% and 100% categories are not told apart).
+      var hpLoss = v.home ? Math.min(v.home, L.hpLoss) : 0;
+      var agti = Math.max(0, v.salary - L.stdOld + other + v.ltcg + v.stcg - dedOldNo80g - empFor("old") - hpLoss);
+      var d80g = Math.min(v.d80g, Math.round(agti * 0.1)), d80gCut = v.d80g > d80g;
+      var dedOld = dedOldNo80g + d80g;
+      var base = { salary: v.salary, other: other, age: v.age, ltcg112a: v.ltcg, stcg111a: v.stcg, hp: old && v.home ? -Math.min(v.home, L.hpLoss) : 0,
         dedOld: dedOld + emp, dedNew: emp };
-      var cmp = function (y, r) { return TB.tax.compute(Object.assign({}, base, { year: y, regime: r })); };
-      var a = cmp("2025-26", reg), b = cmp("2026-27", reg), a2 = cmp("2025-26", old ? "new" : "old"), b2 = cmp("2026-27", old ? "new" : "old");
+      var altBase = Object.assign({}, base, { dedOld: dedOld + empAlt, dedNew: empAlt, hp: old ? 0 : (v.home ? -Math.min(v.home, L.hpLoss) : 0) });
+      var cmp = function (y, r, bs) { return TB.tax.compute(Object.assign({}, bs || base, { year: y, regime: r })); };
+      var a = cmp("2025-26", reg), b = cmp("2026-27", reg), a2 = cmp("2025-26", old ? "new" : "old", altBase), b2 = cmp("2026-27", old ? "new" : "old", altBase);
       var d = a.total - b.total;
       var oth = old ? "new" : "old", cheaper = b2.total < b.total ? oth : reg;
 
@@ -55,6 +69,9 @@
       var s1 = "<h3>1. Your tax, same income, both years</h3>" + tbl(["", "2025-26", "2026-27"], [
         [(old ? "Old" : "New") + " regime (yours)", M(a.total), M(b.total)], [(old ? "New" : "Old") + " regime", M(a2.total), M(b2.total)]]) +
         "<p>" + why + (b2.total < b.total ? " For 2026-27 the " + oth + " regime would cost " + M(b.total - b2.total) + " less on these figures." : "") + "</p>" +
+        (v.d80d > d80dCap ? "<p class=\"small\">80D is counted up to " + M(d80dCap) + " here (self and parents together); your entry was higher.</p>" : "") +
+        (d80gCut ? "<p class=\"small\">Donations are counted up to 10% of your adjusted income (" + M(d80g) + "). Some gifts qualify for only half, so check the category with your tax adviser.</p>" : "") +
+        (v.nps2 > emp ? "<p class=\"small\">Employer NPS is counted up to " + (old ? "10%" : "14%") + " of basic pay and DA (basic taken as 40% of salary).</p>" : "") +
         (v.perq || v.kids ? "<p>Some tax-free limits for employer benefits rose under the Income-tax Rules, 2026 (for example the children’s education allowance and meal value). See the " + link("changes", "changes page") + ".</p>" : "");
 
       // (2) sections that apply
@@ -83,7 +100,7 @@
       var dls = D.dl.filter(function (x) { return x[3].some(function (w) { return who.indexOf(w) >= 0; }) && TB.daysLeft(x[0]) >= 0; }).slice(0, 6);
       var s4 = "<h3>4. Dates that apply to you</h3>" + (dls.length ? "<ul class=\"wc-d\">" + dls.map(function (x) {
         var n = TB.daysLeft(x[0]);
-        return "<li><b>" + x[2] + "</b>: " + x[0] + ", " + (n === 0 ? "today" : n + (n === 1 ? " day" : " days") + " left") + (x[4] !== "set" ? " (usual date: confirm)" : "") + (x[6] ? " " + link(x[6], x[7] || "More") : "") + "</li>";
+        return "<li><b>" + x[2] + "</b>: " + fmtD(x[0]) + ", " + (n === 0 ? "today" : n + (n === 1 ? " day" : " days") + " left") + (x[4] !== "set" ? " (usual date: confirm)" : "") + (x[6] ? " " + link(x[6], x[7] || "More") : "") + "</li>";
       }).join("") + "</ul>" : "<p>No dated item left for you this year. See the " + link("calendar", "tax calendar") + ".</p>");
 
       // (5) actions

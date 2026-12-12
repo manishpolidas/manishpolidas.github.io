@@ -14,7 +14,7 @@
     if (own.call(W, g)) return W[g];
     var s = g.trim();
     if (own.call(W, s)) return W[s];
-    if (d < 3) { var r = tr0(s, d + 1); if (r !== null) return r; }
+    if (d < 8) { var r = tr0(s, d + 1); if (r !== null) return r; }
     return g;
   }
   function tr0(t, d) {
@@ -66,7 +66,7 @@
     }
   }
 
-  var main = document.querySelector("main") || document.body;
+  var main = document.body;
   walk(main);
   var busy = false;
   var obs = new MutationObserver(function (recs) {

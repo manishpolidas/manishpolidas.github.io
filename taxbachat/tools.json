@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 141,
+ "count": 142,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -3267,6 +3267,52 @@
     "payRise": "8"
    },
    "empty": "Enter your pay to see your plan."
+  },
+  {
+   "slug": "pro-other-income-plan",
+   "name": "Other income and capital gains plan",
+   "group": "salary",
+   "blurb": "Tax with and without each kind of other income, advance tax dates, the ITR form it needs, and the moves that cut it, ranked by rupees.",
+   "url": "https://manishpolidas.github.io/taxbachat/pro-other-income-plan/",
+   "keywords": [
+    "capital gains tax planning",
+    "ltcg harvesting",
+    "advance tax on other income",
+    "esop rsu tax",
+    "rent received tax",
+    "fd interest tax",
+    "freelance 44ada",
+    "crypto tax",
+    "80tta",
+    "80ttb",
+    "itr form",
+    "salaried"
+   ],
+   "example": {
+    "ctc": "2400000",
+    "basic": "960000",
+    "hra": "384000",
+    "epfEr": "115200",
+    "epf": "115200",
+    "rent": "300000",
+    "city": "metro",
+    "age": "34",
+    "oiSav": "30000",
+    "oiFd": "180000",
+    "oiFdTds": "18000",
+    "oiDiv": "40000",
+    "oiRent": "240000",
+    "oiMuni": "12000",
+    "oiEqSt": "80000",
+    "oiEqLt": "210000",
+    "oiEqUnreal": "150000",
+    "oiStLoss": "20000",
+    "oiFee": "400000",
+    "oiFeeCost": "60000",
+    "oiVda": "50000",
+    "oiVdaTds": "500"
+   },
+   "empty": "Enter your pay, or any other income, to see your plan."
   },
   {
    "slug": "company-car-perquisite-calculator",

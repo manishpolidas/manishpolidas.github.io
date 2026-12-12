@@ -313,7 +313,7 @@ def build_pages(ui):
         f"<section><h2>Questions</h2>{hub_faq}</section>"
         f'<section class="sp"><h2>Related</h2><p>{ui.tool("old-vs-new", "Old vs new regime calculator")}, '
         f'{ui.tool("regime-breakeven-finder", "regime breakeven finder")}, {ui.tool("salary-simulator", "salary simulator")} and '
-        f'{ui.tool("hra-calculator", "HRA calculator")}.</p></section></div>{SOURCES}</article>')
+        f'{ui.tool("hra-calculator", "HRA calculator")}. For a full plan, see {ui.tool("professional-tax-planning", "professional tax planning")}.</p></section></div>{SOURCES}</article>')
     out.insert(0, dict(rel="income-tax-on-salary/", title="Income tax on salary 2026-27, by amount | TaxBachat",
                        desc="Income tax on every salary from ₹5 lakh to ₹1 crore in 2026-27: new vs old regime, monthly TDS and where the tax starts.",
                        body=hub_body, scripts=("tax.js", "t/spg-calc.js"), css=css, data={"salaries": SALARIES}))

@@ -916,6 +916,24 @@
    "empty": "Enter your numbers to see the result."
   },
   {
+   "slug": "professional-tax-planning",
+   "name": "Professional tax planning: your full report",
+   "group": "salary",
+   "blurb": "For salaried people: one report joining your salary restructure, month-by-month plan and family plan, ranked by rupees saved, with dates, documents and a checklist.",
+   "url": "https://manishpolidas.github.io/taxbachat/professional-tax-planning/",
+   "keywords": [
+    "tax planning",
+    "salary tax planning",
+    "tax saving report",
+    "restructure ctc",
+    "tax checklist",
+    "full tax plan",
+    "professional"
+   ],
+   "example": {},
+   "empty": "Do the steps below to build your report."
+  },
+  {
    "slug": "sip-capital-gains-calculator",
    "name": "SIP capital gains calculator",
    "group": "invest",

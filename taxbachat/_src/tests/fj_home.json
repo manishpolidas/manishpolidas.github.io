@@ -1,0 +1,9 @@
+{
+ "page": "",
+ "fn": "tax.compute",
+ "cases": [
+  {"name": "FJ: search 'rsu' lists only RSU/ESOP rows, not words that merely contain rsu",
+   "eval": "(function(){var q=document.getElementById('q');q.value='rsu';q.dispatchEvent(new Event('input',{bubbles:true}));var n=[].filter.call(document.querySelectorAll('#feed .ir, .ir'),function(e){return !e.hidden&&!(e.closest&&e.closest('[hidden]'))}).length;return n>0&&n<=3||n})()", "expect": {"": true}},
+  {"name": "FJ: no dead 'Lawyer' filter", "eval": "!document.querySelector('[data-f=h][data-v=L]')", "expect": {"": true}}
+ ]
+}

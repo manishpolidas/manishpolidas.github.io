@@ -220,26 +220,27 @@
   if (!box || !keep || !dataEl) return;
   var L = JSON.parse(dataEl.textContent);
   var B = L.breaks, DL = L.deadlines;
-  var ORDER = { dec15: 1, dec31: 2, mar15: 3, mar31: 4, itr: 5, event: 6, "": 9 };
+  var ORDER = { dec15: 1, dec31: 2, mar15: 3, mar31: 4, itr: 5, itrbiz: 5.5, event: 6, "": 9 };
   var msg = "";
 
   // A shared link: #l=slug,slug adds those breaks to this browser's list.
   var m = /#l=([\w,-]+)/.exec(location.hash);
   if (m) {
-    var added = 0;
+    var added = 0, unknown = 0;
     m[1].split(",").forEach(function (s) {
+      if (!Object.prototype.hasOwnProperty.call(B, s)) unknown++;
       if (Object.prototype.hasOwnProperty.call(B, s) && TB.list.indexOf(s) < 0 && TB.list.length < 500) { TB.list.push(s); added++; }
     });
     TB.saveList();
     history.replaceState(null, "", location.pathname);
-    msg = added ? "Added " + added + (added === 1 ? " break" : " breaks") + " from the link you opened." : "Everything in that link was already on your list.";
+    msg = added ? "Added " + added + (added === 1 ? " break" : " breaks") + " from the link you opened." : unknown ? "That link had " + (unknown === 1 ? "a break" : unknown + " breaks") + " this site does not know, so nothing was added." : "Everything in that link was already on your list.";
   }
 
   function items() {
     return TB.list.filter(function (s) { return Object.prototype.hasOwnProperty.call(B, s); }).slice(0, 200).map(function (s) {
       var b = B[s];
       return { s: s, name: b[0], line: b[1], d: b[2], up: b[3], st: b[4], rg: b[5] };
-    }).sort(function (a, b) { return ORDER[a.d] - ORDER[b.d] || b.up - a.up; });
+    }).sort(function (a, b) { return (a.d in ORDER ? ORDER[a.d] : 8) - (b.d in ORDER ? ORDER[b.d] : 8) || b.up - a.up; });
   }
   function shareUrl(list) {
     return TB.site + "/my-list/#l=" + list.map(function (x) { return x.s; }).join(",");

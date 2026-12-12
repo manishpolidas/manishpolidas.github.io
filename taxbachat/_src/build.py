@@ -820,7 +820,8 @@ def build_home():
         return f'<div class="grp"><b>{title}</b><div>{bs}</div></div>'
     panel = (
         grp("Kind", "k", [("", "Any")] + list(C.KINDS.items()))
-        + grp("Done by", "h", [("", "Any"), ("Y", "You"), ("E", "Employer"), ("C", "CA"), ("L", "Lawyer")])
+        + grp("Done by", "h", [("", "Any")] + [(k, l) for k, l in (("Y", "You"), ("E", "Employer"), ("C", "CA"), ("L", "Lawyer"))
+                                          if any(b["by"] == k for b in OPEN)])
         + grp("When", "w", [("", "Any")] + [(k, ("By " + d["label"]) if d["iso"] else d["label"])
                                           for k, d in C.DEADLINES.items()] + [("any", "Any time")])
         + grp("Worth up to", "v", [("", "Any"), ("big", "₹1 lakh+"), ("mid", "₹10,000 to ₹1 lakh"),
@@ -1017,6 +1018,20 @@ def refs_html(b):
             f'<p class="small">Last checked against these on {date_words(b["checked"])}.</p></section>')
 
 
+_CALC_FOR = None
+
+
+def calcs_for(b, n=3):
+    """Calculators that list this break as one they touch, fewest-breaks-first so the closest match comes first."""
+    global _CALC_FOR
+    if _CALC_FOR is None:
+        _CALC_FOR = {}
+        for t in sorted(TOOLS, key=lambda t: (len(t.get("related", [])), t["order"], t["name"])):
+            for r in t.get("related", []):
+                _CALC_FOR.setdefault(r, []).append(t)
+    return _CALC_FOR.get(b["slug"], [])[:n]
+
+
 def build_break(b):
     flags = []
     if b["ended"]:
@@ -1045,6 +1060,9 @@ def build_break(b):
             ("Where is it in the law?", law_sentence(b))]
     qa = "".join(f"<dt>{E(q)}</dt><dd>{E(a)}</dd>" for q, a in qas)
     rel = "".join(f'<a href="{x["url"]}"><span>{E(x["name"])}</span>{short_amount(x)}</a>' for x in related(b))
+    cs = calcs_for(b)
+    calc_box = lambda b: ('<p class="small calcs"><b>Work out your own figure:</b> ' + ", ".join(
+        f'<a href="{C.BASE}{t["slug"]}/">{E(t["name"])}</a>' for t in cs) + ".</p>") if cs else ""
     tlabel, tslug = C.TOPICS[b["topic"]]
     prompt = do_prompt(b)
 
@@ -1064,7 +1082,7 @@ def build_break(b):
         f'<h1>{nw(b["name"])}</h1><p class="lede">{E(b["lede"])}</p><p class="answer">{E(answer(b))}</p>'
         f'<div class="flags">{"".join(flags)}</div>'
         f'<div class="plate datasheet">{dial(b)}{facts(b)}</div>{nx}'
-        f'<div class="cols"><div><section id="how-to-do-it"><h2>How to do it</h2><ol class="steps">{steps}</ol>{ask_box(b)}</section>'
+        f'<div class="cols"><div><section id="how-to-do-it"><h2>How to do it</h2><ol class="steps">{steps}</ol>{calc_box(b)}{ask_box(b)}</section>'
         f'<section id="what-you-need"><h2>What you need</h2><ul class="bullets">{need}</ul></section>'
         f'<section id="watch-out-for"><h2>Watch out for</h2><ul class="bullets">{watch}</ul></section>'
         f'{refs_html(b)}'

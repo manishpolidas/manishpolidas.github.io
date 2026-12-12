@@ -31,9 +31,13 @@ PT = {
     "BR": dict(k="a", ok=0, s=[[300000, 0], [500000, 1000], [1000000, 2000], [None, 2500]]),
     "JH": dict(k="a", ok=0, s=[[300000, 0], [500000, 1200], [800000, 1800], [1000000, 2100], [None, 2500]]),
 }
-NO_PT = {"AN": "", "CH": "", "CT": "Exempted in 2011", "DH": "", "DL": "", "GA": "", "HR": "", "HP": "", "JK": "",
+NO_PT = {"AN": "", "CH": "", "CT": "Exempted in 2011", "DH": "", "DL": "", "HR": "", "HP": "", "JK": "",
          "LD": "", "OR": "Abolished from 1 April 2026", "RJ": "", "UP": "", "UT": ""}
-ASK = ["AR", "LA", "ML", "MZ", "PB"]
+ASK = ["AR", "GA", "LA", "ML", "MZ", "PB"]
+ASK_NOTE = {"GA": "Sources disagree on whether Goa levies it (some list ₹150 to ₹200 a month); check your payslip.",
+            "ML": "The state page lists up to ₹2,500 a year; check your payslip.",
+            "MZ": "The state page lists up to ₹2,500 a year; check your payslip.",
+            "PB": "Punjab's State Development Tax is up to ₹200 a month; check your payslip."}
 
 
 def _pt_data(states):
@@ -102,7 +106,7 @@ def tools(ui):
                 rows.append([name, "No professional tax" + (f" ({NO_PT[code].lower()})" if NO_PT[code] else "") + ".", "Nil",
                              "Checked" if code != "OR" else "Check your payslip"])
             else:
-                rows.append([name, "Not built here: type the figure from your payslip.", "Not built", "Check your payslip"])
+                rows.append([name, "Not built here: type the figure from your payslip. " + ASK_NOTE.get(code, "") if code in ASK_NOTE else "Not built here: type the figure from your payslip.", "Not built", "Check your payslip"])
         return table(["State or union territory", "What it takes", "Most a year", "Status"], rows)
 
     # ------------------------------------------------------------------ shared form parts

@@ -32,6 +32,8 @@ E = {
     "Share on WhatsApp": "WhatsApp पर भेजें",
     "Copy link": "लिंक कॉपी करें",
     "Print or save as PDF": "प्रिंट करें या PDF में सहेजें",
+    "Print": "प्रिंट करें",
+    "Skip to content": "सीधे मुख्य भाग पर जाएँ",
     "Download CSV for Excel": "Excel के लिए CSV डाउनलोड करें",
     "Download Excel (.xlsx)": "Excel (.xlsx) डाउनलोड करें",
     "Save as scenario": "एक परिदृश्य (scenario) के रूप में सहेजें",

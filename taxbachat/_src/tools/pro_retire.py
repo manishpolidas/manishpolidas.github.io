@@ -3,38 +3,11 @@
 Projects EPF/VPF, NPS and PPF to retirement year by year, applies the tax rules on the way and at exit, compares the regimes over the career
 and ranks what to do now. Limits come from this site's own data (data/savings.py, data/extra.py, data/salary.py, tools/leaving.py) and tax.js (TB.tax.L).
 Scripts: static/t/pro-retire.js (the sums, TB.pro.retire) and static/t/pro-retire-page.js (the form and the report)."""
-import re
-from pathlib import Path
+from tools._pro_steps import strip, CSS as STEPS_CSS
 
 VERIFIED = "2026-12-12"
 
-STEPS = [("pro-salary-restructuring", "1 Restructure salary"), ("pro-monthly-tax-plan", "2 Month by month"),
-         ("pro-family-multi-year-plan", "3 Family and 3 years"), ("pro-investment-plan", "4 Where to invest"),
-         ("pro-other-income-plan", "5 Other income"), ("pro-life-events-plan", "6 Life events"),
-         ("pro-retirement-plan", "7 Retirement"), ("professional-tax-planning", "8 Your full report")]
-_HERE = Path(__file__).resolve().parent
-
-
-def _built(slug):
-    """A step is linked only when some tools module declares its slug."""
-    needle = f'slug="{slug}"'
-    return any(needle in f.read_text(encoding="utf-8") for f in _HERE.glob("*.py"))
-
-
-def steps(base, cur="pro-retirement-plan"):
-    out = []
-    for slug, label in STEPS:
-        if slug == cur:
-            out.append(f'<a href="{base}{slug}/" aria-current="page">{label}</a>')
-        elif _built(slug):
-            out.append(f'<a href="{base}{slug}/">{label}</a>')
-        else:
-            out.append(label)
-    return '<nav class="pro-steps" aria-label="Professional tax planning"><b>Professional tax planning:</b> ' + " · ".join(out) + "</nav>"
-
-
-CSS = ("@media print{.pro-steps,.pro-strip{display:none}}.pro-steps{margin:0 0 1rem;padding:.5rem .8rem;border:1px solid var(--rule);background:var(--face);line-height:1.8}"
-       ".pro-steps a{margin:0 .15rem}.pro-steps a[aria-current]{font-weight:700;text-decoration:none;color:var(--ink)}"
+CSS = (STEPS_CSS +
        ".rt-mv{border-left:4px solid var(--rule);padding:.5rem .8rem;margin:.6rem 0;background:var(--face)}"
        ".rt-mv h4{margin:0 0 .2rem}.rt-mv p{margin:.25rem 0}.rt-mv .rt-s{font-weight:700}.rt-mv details{margin:.3rem 0}.rt-mv ul{margin:.2rem 0 .2rem 1.2rem}"
        ".rt-n{color:var(--muted)}")
@@ -43,7 +16,7 @@ CSS = ("@media print{.pro-steps,.pro-strip{display:none}}.pro-steps{margin:0 0 1
 def tools(ui):
     fld, seg, chk, fs, opt = ui.fld, ui.seg, ui.chk, ui.fs, ui.opt
     form = (
-        steps(ui.BASE)
+        strip("pro-retirement-plan")
         + fs("You and your retirement",
              fld("age", "Your age now", "Years", "35", p="age")
              + fld("retAge", "Age you plan to retire", "Years; blank means 60", "60", dec=True)

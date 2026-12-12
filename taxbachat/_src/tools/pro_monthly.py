@@ -14,8 +14,7 @@ CSS = (".pro-strip{display:block;margin:0 0 .5em;font-size:.92em}.pro-strip a,.p
        ".pd-dl{margin:.4em 0;padding-left:1.2em}.pd-dl li{margin:.35em 0}"
        "@media print{.pro-steps,.pro-strip{display:none}}")
 
-STRIP = ('<span class="pro-strip" id="pro-strip">Professional tax planning: 1 Restructure salary · <b aria-current="page">2 Month by month</b> · '
-         '3 Family and 3 years · 4 Your full report</span>')
+from tools._pro_steps import strip, CSS as STEPS_CSS
 
 MONTHS = [("1", "April"), ("2", "May"), ("3", "June"), ("4", "July"), ("5", "August"), ("6", "September"), ("7", "October"),
           ("8", "November"), ("9", "December"), ("10", "January"), ("11", "February"), ("12", "March")]
@@ -24,7 +23,8 @@ MONTHS = [("1", "April"), ("2", "May"), ("3", "June"), ("4", "July"), ("5", "Aug
 def tools(ui):
     fld, seg, sel, chk = ui.fld, ui.seg, ui.sel, ui.chk
     form = (
-        ui.fs("Your pay",
+        strip("pro-monthly-tax-plan")
+        + ui.fs("Your pay",
               fld("gross", "Pay a year, before tax", "Fixed pay including your PF and employer NPS, without the bonus", "18,00,000", p="salary")
               + fld("bonus", "Bonus or variable pay in the year", "Blank means none", "0")
               + sel("bmonth", "Month the bonus is paid", MONTHS, "", pick="12")
@@ -65,9 +65,9 @@ def tools(ui):
         keywords=["monthly tds", "salary tax month by month", "tds on salary", "bonus tds", "investment calendar", "80c by march", "sip or lump sum",
                   "advance tax salaried", "tax planning calendar", "form 16 date", "in hand salary"],
         h1="Month-by-month salary tax plan",
-        lede=STRIP + "<br>See how your employer will spread the year’s tax over April to March, what lands in your bank each month, when a bonus or a late "
+        lede="See how your employer will spread the year’s tax over April to March, what lands in your bank each month, when a bonus or a late "
              "declaration moves the TDS, and when to put money into 80C, NPS and 80D so it counts by 31 March. Your numbers stay in this browser.",
-        form=form, script="t/pro-monthly-page.js", scripts=["t/struct-common.js", "t/pro-common.js", "t/pro-monthly.js"], css=CSS, layout="stack",
+        form=form, script="t/pro-monthly-page.js", scripts=["t/struct-common.js", "t/pro-common.js", "t/pro-monthly.js"], css=CSS + STEPS_CSS, layout="stack",
         example={"gross": "1800000", "bonus": "200000", "bmonth": "12", "basic": "720000", "hra": "300000", "rent": "360000", "city": "metro", "age": "30",
                  "regime": "old", "epf": "86400", "c80": "0", "nps1b": "0", "d80self": "10000", "declMonth": "1", "other": "60000"},
         related=["section-80c", "health-insurance-80d", "nps-extra-50000", "choose-the-cheaper-regime", "employer-nps-contribution", "advance-tax"],

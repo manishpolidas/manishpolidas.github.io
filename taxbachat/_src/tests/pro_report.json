@@ -15,8 +15,8 @@
    "eval": "(function(){var S={parts:{\"restructure\": {\"v\": 1, \"at\": \"2026-12-10\", \"year\": \"2026-27\", \"saving\": 42000, \"headline\": \"Move allowances\", \"actions\": [{\"title\": \"Employer NPS\", \"rupees\": 30000, \"by\": \"2027-01-31\", \"docs\": [\"NPS statement\"], \"how\": \"Ask HR.\"}, {\"title\": \"Food coupons\", \"rupees\": 12000, \"by\": \"\", \"docs\": [], \"how\": \"Opt in.\"}]}, \"monthly\": {\"v\": 1, \"at\": \"2026-12-10\", \"year\": \"2026-27\", \"saving\": 9000, \"headline\": \"Fix TDS\", \"actions\": [{\"title\": \"Submit proofs\", \"rupees\": 9000, \"by\": \"2027-01-15\", \"docs\": [\"NPS statement\", \"Rent receipts\"], \"how\": \"Upload.\"}, {\"title\": \"Review payslip\", \"rupees\": 0, \"by\": \"2026-12-20\", \"docs\": [], \"how\": \"Check.\"}]}, \"family\": {\"v\": 1, \"at\": \"2026-12-11\", \"year\": \"2026-27\", \"saving\": 30000, \"headline\": \"Use parents\", \"actions\": [{\"title\": \"Parents health cover\", \"rupees\": 30000, \"by\": \"2027-03-31\", \"docs\": [\"Premium receipt\"], \"how\": \"Pay by bank.\"}]}},inputs:{},ticks:{},today:'2026-12-12'};var r=TB.proReport.build(S);return r.actions.map(function(a){return a.rank}).join()==='1,2,3,4,5'})()"
   },
   {
-   "name": "Missing parts: only restructure present gives total 42,000, 2 actions and two parts not done",
-   "eval": "(function(){var S={parts:{\"restructure\": {\"v\": 1, \"at\": \"2026-12-10\", \"year\": \"2026-27\", \"saving\": 42000, \"headline\": \"Move allowances\", \"actions\": [{\"title\": \"Employer NPS\", \"rupees\": 30000, \"by\": \"2027-01-31\", \"docs\": [\"NPS statement\"], \"how\": \"Ask HR.\"}, {\"title\": \"Food coupons\", \"rupees\": 12000, \"by\": \"\", \"docs\": [], \"how\": \"Opt in.\"}]}},inputs:{},ticks:{},today:'2026-12-12'};var r=TB.proReport.build(S);return r.total===42000&&r.actions.length===2&&r.partsDone===1&&r.parts.filter(function(p){return !p.done}).length===2||'bad'})()"
+   "name": "Missing parts: only restructure present gives total 42,000, 2 actions and six parts not done",
+   "eval": "(function(){var S={parts:{\"restructure\": {\"v\": 1, \"at\": \"2026-12-10\", \"year\": \"2026-27\", \"saving\": 42000, \"headline\": \"Move allowances\", \"actions\": [{\"title\": \"Employer NPS\", \"rupees\": 30000, \"by\": \"2027-01-31\", \"docs\": [\"NPS statement\"], \"how\": \"Ask HR.\"}, {\"title\": \"Food coupons\", \"rupees\": 12000, \"by\": \"\", \"docs\": [], \"how\": \"Opt in.\"}]}},inputs:{},ticks:{},today:'2026-12-12'};var r=TB.proReport.build(S);return r.total===42000&&r.actions.length===2&&r.partsDone===1&&r.parts.filter(function(p){return !p.done}).length===6||'bad'})()"
   },
   {
    "name": "Nothing saved: total 0, no actions, all three not done",
@@ -81,6 +81,46 @@
   {
    "name": "Start again on one step clears that step's inputs and its result only",
    "eval": "(function(){localStorage.setItem('tb-pro',JSON.stringify({ctc:1,basic:2,rent:3}));localStorage.setItem('tb-pro-family','{}');localStorage.setItem('tb-pro-monthly','{}');TB.pro.store.clearStep(['basic'],'family');var o=JSON.parse(localStorage.getItem('tb-pro'));var ok=o.basic===undefined&&o.ctc===1&&localStorage.getItem('tb-pro-family')===null&&localStorage.getItem('tb-pro-monthly')==='{}';localStorage.clear();return ok||JSON.stringify(o);})()"
+  },
+  {
+   "name": "Seven parts: a part with no saved result is listed as not done yet; only parts with the agreed shape count; a missing page is flagged (have list)",
+   "eval": "(function(){var S={parts:{invest:{v:1,year:'2026-27',regime:'new',saving:3000,headline:'',actions:[{id:'invest-x',title:'X',rupees:3000,docs:[],how:'h'}]},retire:{v:2,actions:[]},events:{v:1}},inputs:{},ticks:{},today:'2026-12-12',have:['pro-salary-restructuring','pro-investment-plan']};var r=TB.proReport.build(S);var names=r.parts.map(function(p){return p.id+':'+(p.done?1:0)+(p.exists?1:0)}).join();return (r.parts.length===7&&r.partsDone===1&&r.total===3000&&names==='restructure:01,monthly:00,family:00,invest:11,income:00,events:00,retire:00')||names+'|'+r.partsDone+'|'+r.total})()"
+  },
+  {
+   "name": "Score for two parts: regime fixed 'new' with one regime seen = 12, employer NPS present = 20, dated 2 with 1 late = 10, all 3 actions have a how = 20, 2 of 7 steps = 6; total 68",
+   "eval": "(function(){var r=TB.proReport.build({parts:{restructure:{v:1,year:'2026-27',regime:'new',saving:42000,headline:'',actions:[{id:'enps',title:'A',rupees:30000,by:'2027-01-31',docs:[],how:'Ask HR.'},{id:'food',title:'B',rupees:12000,by:'',docs:[],how:'Opt in.'}]},invest:{v:1,year:'2026-27',regime:'new',saving:5000,headline:'',actions:[{id:'invest-c',title:'C',rupees:5000,by:'2026-12-01',docs:[],how:'Do it.'}]}},inputs:{regime:'new',ctc:3000000,enps:100000},ticks:{},today:'2026-12-12'});var s=r.score;var got=s.parts.map(function(c){return c.id+'='+c.points}).join();return (s.total===68&&got==='regime=12,deductions=20,deadlines=10,risks=20,steps=6')||got+'|'+s.total})()"
+  },
+  {
+   "name": "Score: regime 'best' gives the full 20 on the regime measure; no inputs and no parts gives regime 0, deductions 0, deadlines 10, risks 0, steps 0 = 10",
+   "eval": "(function(){var a=TB.proReport.build({parts:{},inputs:{regime:'best'},ticks:{},today:'2026-12-12'}).score;var b=TB.proReport.build({parts:{},inputs:{},ticks:{},today:'2026-12-12'}).score;return (a.parts[0].points===20&&b.total===10&&b.parts[3].points===0)||JSON.stringify([a.parts[0].points,b.total])})()"
+  },
+  {
+   "name": "Score, old regime deductions: 80C 1,50,000 used (full), 1B 25,000 of 50,000, 80D self 25,000 of 25,000: (1+0.5+1)/3 x 20 = 16.67, rounded 17",
+   "eval": "(function(){var r=TB.proReport.build({parts:{restructure:{v:1,year:'2026-27',regime:'old',saving:1,headline:'',actions:[{id:'z',title:'z',rupees:1,docs:[],how:'h'}]}},inputs:{regime:'old',ctc:2000000,epf:100000,c80:50000,nps1b:25000,d80self:25000},ticks:{},today:'2026-12-12'});var d=r.score.parts[1];return d.points===17||d.points+' '+d.why})()"
+  },
+  {
+   "name": "A negative action takes 5 points off the risk measure: 2 actions with notes (20) minus 5 for the one that costs money = 15",
+   "eval": "(function(){var r=TB.proReport.build({parts:{restructure:{v:1,year:'2026-27',regime:'new',saving:1,headline:'',actions:[{id:'p',title:'p',rupees:100,docs:[],how:'h'},{id:'q',title:'q',rupees:-50,docs:[],how:'h'}]}},inputs:{},ticks:{},today:'2026-12-12'});return r.score.parts[3].points===15||r.score.parts[3].points})()"
+  },
+  {
+   "name": "If you do only three things: biggest three not ticked and in the total's regime: T40, T30, T10 (T50 is ticked, T20 is in the old regime and left out, T5 is fourth)",
+   "eval": "(function(){var r=TB.proReport.build({parts:{restructure:{v:1,year:'2026-27',regime:'new',saving:85000,headline:'',actions:[{id:'a',title:'T50',rupees:50000,docs:[],how:'x'},{id:'b',title:'T40',rupees:40000,by:'2027-02-01',docs:[],how:'x'},{id:'c',title:'T30',rupees:30000,docs:[],how:'x'},{id:'d',title:'T10',rupees:10000,docs:[],how:'x'},{id:'e',title:'T5',rupees:5000,docs:[],how:'x'}]},income:{v:1,year:'2026-27',regime:'old',saving:20000,headline:'',actions:[{id:'oi-f',title:'T20',rupees:20000,docs:[],how:'x'}]}},inputs:{regime:'new'},ticks:{a:1},today:'2026-12-12'});var t=r.top3.map(function(a){return a.title}).join();return (t==='T40,T30,T10'&&r.top3[0].by==='2027-02-01'&&r.total===135000)||t+'|'+r.total})()"
+  },
+  {
+   "name": "Calendar: one event per dated action that is not ticked; text has the dates, distinct ids and CRLF line ends; a tick removes its event",
+   "eval": "(function(){var S={parts:{restructure:{v:1,year:'2026-27',regime:'new',saving:42000,headline:'',actions:[{id:'enps',title:'A',rupees:30000,by:'2027-01-31',docs:[],how:'Ask HR.'},{id:'food',title:'B',rupees:12000,by:'',docs:[],how:'Opt in.'}]},invest:{v:1,year:'2026-27',regime:'new',saving:5000,headline:'',actions:[{id:'invest-c',title:'C',rupees:5000,by:'2026-12-01',docs:[],how:'Do it.'}]}},inputs:{regime:'new',ctc:3000000,enps:100000},ticks:{},today:'2026-12-12'};var r=TB.proReport.build(S);var t=TB.proReport.icsText(r);var n=(t.match(/BEGIN:VEVENT/g)||[]).length;var u=t.match(/UID:[^\\r]*/g);S.ticks={enps:1};var r2=TB.proReport.build(S);var ok=n===2&&r.events.length===2&&t.indexOf('DTSTART;VALUE=DATE:20270131')>0&&t.indexOf('DTSTART;VALUE=DATE:20261201')>0&&u[0]!==u[1]&&/^BEGIN:VCALENDAR\\r\\n/.test(t)&&/END:VCALENDAR\\r\\n$/.test(t)&&r2.events.length===1&&r2.events[0].iso==='2026-12-01';return ok||JSON.stringify([n,r.events.length,u])})()"
+  },
+  {
+   "name": "Calendar: no dated actions gives a valid empty calendar",
+   "eval": "(function(){var r=TB.proReport.build({parts:{restructure:{v:1,year:'2026-27',saving:1,headline:'',actions:[{id:'k',title:'k',rupees:1,docs:[],how:''}]}},inputs:{},ticks:{},today:'2026-12-12'});var t=TB.proReport.icsText(r);return (r.events.length===0&&t.indexOf('VEVENT')<0&&t.indexOf('END:VCALENDAR')>0)||t})()"
+  },
+  {
+   "name": "Start again on the report clears the four new keys too",
+   "eval": "(function(){var ks=['tb-pro-invest','tb-pro-income','tb-pro-events','tb-pro-retire'];ks.forEach(function(k){localStorage.setItem(k,'{}')});TB.pro.store.clearAll();var left=ks.filter(function(k){return localStorage.getItem(k)!==null});return left.length===0||left.join()})()"
+  },
+  {
+   "name": "csvRows carries the score and keeps every action row",
+   "eval": "(function(){var R=TB.proReport.build({parts:{restructure:{v:1,year:'2026-27',regime:'new',saving:42000,headline:'',actions:[{id:'enps',title:'A',rupees:30000,by:'2027-01-31',docs:[],how:'Ask HR.'},{id:'food',title:'B',rupees:12000,by:'',docs:[],how:'Opt in.'}]},invest:{v:1,year:'2026-27',regime:'new',saving:5000,headline:'',actions:[{id:'invest-c',title:'C',rupees:5000,by:'2026-12-01',docs:[],how:'Do it.'}]}},inputs:{regime:'new',ctc:3000000,enps:100000},ticks:{},today:'2026-12-12'});var rows=TB.proReport.csvRows(R,null,true);var sc=rows.filter(function(r){return /health score/.test(r[0])})[0];return (sc&&sc[1]===68&&rows.length>=7)||JSON.stringify(sc)})()"
   }
  ]
 }

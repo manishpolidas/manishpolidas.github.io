@@ -1,0 +1,78 @@
+{
+ "page": "professional-tax-planning/",
+ "tol": 0,
+ "cases": [
+  {
+   "name": "Profile only: salary 18,00,000 is offered as pay before tax, basic 7,00,000, city and regime kept; five rows from the seven keys given",
+   "eval": "(function(){var m=TB.pro.importMap({profile:{salary:1800000,basic:700000,city:'metro',regime:'new'}});var g=function(k){return m.rows.filter(function(r){return r.key===k})[0]};return m.rows.length===4&&g('gross').value===1800000&&g('basic').value===700000&&g('city').value==='metro'&&g('regime').value==='new'&&g('gross').source==='profile'||JSON.stringify(m.rows.map(function(r){return r.key}))})()"
+  },
+  {
+   "name": "Profile keys are renamed: home to homeInt and prin to homePrin, epf stays epf",
+   "eval": "(function(){var m=TB.pro.importMap({profile:{home:200000,prin:120000,epf:84000}});var k=m.rows.map(function(r){return r.key}).sort().join();return k==='epf,homeInt,homePrin'||k})()"
+  },
+  {
+   "name": "Nothing given: no rows and no notes",
+   "eval": "(function(){var m=TB.pro.importMap({});var n=TB.pro.importMap();return m.rows.length===0&&m.skipped.length===0&&n.rows.length===0})()"
+  },
+  {
+   "name": "Junk is ignored: negative, zero, text, NaN, boolean, huge, bad city, bad regime, age 5",
+   "eval": "(function(){var m=TB.pro.importMap({profile:{salary:-5,basic:0,hra:'abc',rent:NaN,home:true,prin:1e12,epf:null,city:'mars',regime:'both',age:5}});return m.rows.length===0&&m.skipped.length>=5||JSON.stringify(m)})()"
+  },
+  {
+   "name": "Text amounts with rupee sign and Indian commas are read: '₹ 1,20,000' gives 120000",
+   "eval": "(function(){var m=TB.pro.importMap({profile:{basic:'₹ 1,20,000'}});return m.rows.length===1&&m.rows[0].value===120000||JSON.stringify(m.rows)})()"
+  },
+  {
+   "name": "Form 16 only: gross 17,50,000 (171 + perquisites + profits), nps1b 50,000, regime new marked check, health 25,000 marked check",
+   "eval": "(function(){var m=TB.pro.importMap({form16:{regime:'new',fields:{gross:{v:1750000,conf:'ok'},nps1b:{v:50000,conf:'ok'},d80:{v:25000,conf:'ok'}}}});var g=function(k){return m.rows.filter(function(r){return r.key===k})[0]};return g('gross').value===1750000&&g('gross').conf==='ok'&&g('nps1b').value===50000&&g('d80self').value===25000&&g('d80self').conf==='check'&&g('regime').conf==='check'||JSON.stringify(m.rows)})()"
+  },
+  {
+   "name": "Form 16 gross is built from the three salary lines when the total is missing: 15,00,000 + 40,000 + 10,000 = 15,50,000, marked check",
+   "eval": "(function(){var m=TB.pro.importMap({form16:{fields:{s171:{v:1500000},perq:{v:40000},prof:{v:10000}}}});var r=m.rows[0];return r.key==='gross'&&r.value===1550000&&r.conf==='check'||JSON.stringify(m.rows)})()"
+  },
+  {
+   "name": "Form 16 80C total 1,50,000 includes PF: with a profile PF of 84,000 the planner's other 80C is 66,000 and says so",
+   "eval": "(function(){var m=TB.pro.importMap({profile:{epf:84000},form16:{fields:{c80:{v:150000}}}});var r=m.rows.filter(function(x){return x.key==='c80'})[0];return r&&r.value===66000&&r.conf==='check'&&/84,000/.test(r.note)||JSON.stringify(m)})()"
+  },
+  {
+   "name": "Form 16 80C with no PF known elsewhere is not offered, and the reason is given",
+   "eval": "(function(){var m=TB.pro.importMap({form16:{fields:{c80:{v:150000}}}});return m.rows.length===0&&m.skipped.length===1&&/80C/.test(m.skipped[0])||JSON.stringify(m)})()"
+  },
+  {
+   "name": "Conflict on gross: Form 16 (17,50,000) beats the profile (18,00,000) and the profile figure is kept as an alternative",
+   "eval": "(function(){var m=TB.pro.importMap({profile:{salary:1800000},form16:{fields:{gross:{v:1750000}}}});var r=m.rows[0];return r.value===1750000&&r.source==='form16'&&r.conflict===true&&r.alts.length===1&&r.alts[0].source==='profile'&&r.alts[0].value===1800000||JSON.stringify(m.rows)})()"
+  },
+  {
+   "name": "Conflict on basic: the payslip (monthly 60,000 times 12 = 7,20,000) beats the profile (7,00,000)",
+   "eval": "(function(){var m=TB.pro.importMap({profile:{basic:700000},payslip:{basis:'month',fields:{basic:{v:60000,conf:'ok'}}}});var r=m.rows[0];return r.value===720000&&r.source==='payslip'&&r.alts[0].value===700000||JSON.stringify(m.rows)})()"
+  },
+  {
+   "name": "Same value from two sources is not a conflict: profile and payslip both give 7,20,000",
+   "eval": "(function(){var m=TB.pro.importMap({profile:{basic:720000},payslip:{basis:'year',fields:{basic:{v:720000}}}});var r=m.rows[0];return r.conflict===false&&r.alts.length===0||JSON.stringify(m.rows)})()"
+  },
+  {
+   "name": "Payslip month: basic 50,000 + DA 10,000 gives 7,20,000 a year; HRA 25,000 gives 3,00,000; employer PF 6,000 gives 72,000; bonus is marked check",
+   "eval": "(function(){var m=TB.pro.importMap({payslip:{basis:'month',fields:{basic:{v:50000},da:{v:10000},hra:{v:25000},epfer:{v:6000},bonus:{v:10000}}}});var g=function(k){return m.rows.filter(function(r){return r.key===k})[0]};return g('basic').value===720000&&g('hra').value===300000&&g('epfEr').value===72000&&g('bonus').conf==='check'&&g('basic').conf==='ok'||JSON.stringify(m.rows)})()"
+  },
+  {
+   "name": "Offer letter (a year): CTC 24,00,000, NPS employer 1,20,000 and gratuity 40,000 are taken as they are, not multiplied",
+   "eval": "(function(){var m=TB.pro.importMap({payslip:{basis:'year',fields:{ctc:{v:2400000},npser:{v:120000},grat:{v:40000}}}});var g=function(k){return m.rows.filter(function(r){return r.key===k})[0]};return g('ctc').value===2400000&&g('enps').value===120000&&g('gratuity').value===40000||JSON.stringify(m.rows)})()"
+  },
+  {
+   "name": "Saved now is shown and 'same' is set only when equal: basic saved 7,00,000, offered 7,00,000 is same; HRA saved 2,00,000, offered 2,50,000 is not",
+   "eval": "(function(){var m=TB.pro.importMap({current:{basic:700000,hra:200000},profile:{basic:700000,hra:250000}});var g=function(k){return m.rows.filter(function(r){return r.key===k})[0]};return g('basic').same===true&&g('hra').same===false&&g('hra').old===200000&&TB.pro.importDefault(g('hra'))===true&&TB.pro.importDefault(g('basic'))===false||JSON.stringify(m.rows)})()"
+  },
+  {
+   "name": "Rows that are checked or in conflict start unticked: bonus (check) and a conflicted gross are not default-ticked",
+   "eval": "(function(){var m=TB.pro.importMap({profile:{salary:1800000},form16:{fields:{gross:{v:1750000}}},payslip:{basis:'month',fields:{bonus:{v:5000}}}});var g=function(k){return m.rows.filter(function(r){return r.key===k})[0]};return !TB.pro.importDefault(g('gross'))&&!TB.pro.importDefault(g('bonus'))||JSON.stringify(m.rows)})()"
+  },
+  {
+   "name": "Rows come out in the planner's field order, not source order",
+   "eval": "(function(){var m=TB.pro.importMap({profile:{epf:84000,salary:1800000,basic:700000,city:'other'}});return m.rows.map(function(r){return r.key}).join()==='gross,basic,epf,city'||m.rows.map(function(r){return r.key}).join()})()"
+  },
+  {
+   "name": "Saving ticked rows with TB.pro.store.patch keeps the other saved fields and writes the accepted one",
+   "eval": "(function(){localStorage.removeItem('tb-pro');TB.pro.store.patch({rent:240000});var m=TB.pro.importMap({profile:{basic:700000}});TB.pro.store.patch({basic:m.rows[0].value});var s=TB.pro.store.read();localStorage.removeItem('tb-pro');return s.rent===240000&&s.basic===700000||JSON.stringify(s)})()"
+  }
+ ]
+}

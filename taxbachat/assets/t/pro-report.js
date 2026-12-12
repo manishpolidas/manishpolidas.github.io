@@ -184,7 +184,7 @@
     return rows;
   }
 
-  function html(R, inp, priv) {
+  function html(R, inp, priv, S) {
     var h = "";
     var rows = inputRows(inp, priv);
     if (R.top3.length) {
@@ -228,6 +228,7 @@
     h += "</section>";
 
     if (R.docs.length) h += "<section class=\"pr-sec\"><h3>Documents to gather</h3><ul class=\"pr-doclist\">" + R.docs.map(function (d) { return "<li>" + E(d) + "</li>"; }).join("") + "</ul></section>";
+    h += hrHtml(S || { inputs: inp, parts: {}, today: "" }, R);
     h += "<section class=\"pr-sec\"><h3>Check the figures</h3><p class=\"pr-note\">These pages give information, not advice. Each saving is an estimate from what you entered under the rules built into this site; your employer’s payroll, your actual claims and the law on the day can differ. Confirm with your employer’s payroll team or a chartered accountant before you act, and check limits on the e-filing portal.</p></section>";
     return h;
   }
@@ -237,10 +238,91 @@
     var nav = document.querySelector(".pro-steps[data-have]");
     if (nav) o.have = nav.getAttribute("data-have").split(",");
     PARTS.forEach(function (p) { o.parts[p[0]] = load("tb-pro-" + p[0]); });
+    o.track = load("tb-pro-track"); o.scen = load("tb-pro-scenarios");
     return o;
   }
 
-  TB.proReport = { build: build, score: score, icsText: icsText, inputRows: inputRows, csvRows: csvRows, html: html };
+
+  /* ---------- Send to HR: a plain-text pack from what the steps saved. Pure: hrPack(S, R). Information, not an official form. ---------- */
+  var Rs = function (n) { return "Rs " + Math.round(num(n)).toLocaleString("en-IN"); };
+  // Tracker (tb-pro-track) and scenarios (tb-pro-scenarios) are optional and written by other pages; read only what is plainly there.
+  function trackLine(t) {
+    if (!t || typeof t !== "object") return "";
+    var st = String(t.status || (t.summary && t.summary.status) || "").toLowerCase();
+    var b = num(t.behind != null ? t.behind : t.summary && t.summary.behind);
+    if (/behind|late|short/.test(st) || b > 0) return "Year tracker: behind plan" + (b > 0 ? " by about " + M(b) : "") + ".";
+    if (/track|ahead|ok|on/.test(st)) return "Year tracker: on track.";
+    return "Year tracker: saved on this device; open it for the current status.";
+  }
+  function scenLine(c) {
+    if (!c || typeof c !== "object") return "";
+    var ch = c.chosen != null ? c.chosen : c.choice != null ? c.choice : c.pick;
+    var nm = ch && typeof ch === "object" ? (ch.name || ch.title || ch.label) : ch;
+    return nm ? "Scenario chosen: " + String(nm).slice(0, 120) + "." : "";
+  }
+  // Declaration amounts by section, from the inputs, held to the limits the steps cite. Old regime only, except employer NPS.
+  function declRows(inp, regime) {
+    inp = inp || {};
+    var L = (TB.tax && TB.tax.L) || {}, age = num(inp.age), ep = num(inp.epf), c80 = num(inp.c80), pr = num(inp.homePrin);
+    var rows = [];
+    var enps = num(inp.enps);
+    if (enps > 0) rows.push(["80CCD(2) employer NPS, through salary", enps, "Both regimes; a limit applies to the share of basic."]);
+    if (regime === "new") return { rows: rows, note: "In the new regime the other deductions below generally do not apply, so only the line above is a declaration. Check with payroll." };
+    var s80 = Math.min(L80C, ep + c80 + pr);
+    if (s80 > 0) rows.push(["80C (PF, other 80C and home-loan principal together)", s80, "Combined limit " + Rs(L80C) + "."]);
+    var b1 = Math.min(L1B, num(inp.nps1b));
+    if (b1 > 0) rows.push(["80CCD(1B) your own NPS", b1, "Limit " + Rs(L1B) + "."]);
+    var ds = Math.min(num(inp.d80self), age >= 60 ? 50000 : 25000);
+    if (ds > 0) rows.push(["80D health cover: you and family", ds, "Limit " + Rs(age >= 60 ? 50000 : 25000) + " at your age."]);
+    var dp = Math.min(num(inp.d80par), inp.parSenior ? 50000 : 25000);
+    if (dp > 0) rows.push(["80D health cover: parents", dp, "Limit " + Rs(inp.parSenior ? 50000 : 25000) + "."]);
+    var hi = Math.min(num(inp.homeInt), num(L.home24b) || 200000);
+    if (hi > 0) rows.push(["Section 24(b) home-loan interest", hi, "Self-occupied limit " + Rs(num(L.home24b) || 200000) + "."]);
+    if (num(inp.rent) > 0) rows.push(["HRA: rent paid a year", num(inp.rent), "Your landlord’s PAN is needed if rent is above Rs 1,00,000 a year."]);
+    return { rows: rows, note: regime === "old" ? "" : "These apply if you choose the old regime. Your plan has not fixed one yet." };
+  }
+  function hrPack(S, R) {
+    S = S || {}; R = R || build(S);
+    var inp = S.inputs || {}, regime = inp.regime === "old" || inp.regime === "new" ? inp.regime : (R.refRegime || "");
+    var out = [], d = fmtD, today = S.today || new Date().toISOString().slice(0, 10);
+    out.push("Tax planning notes for payroll", "Prepared " + d(today) + " from a free planning tool that runs in my browser. Figures are my own estimates, not an official form.", "");
+    out.push("1. Tax regime I wish to choose", regime ? "   " + (regime === "old" ? "Old regime" : "New regime") + (R.year ? " for " + R.year : "") : "   Not decided yet (my plan has not fixed one).", "");
+    var rs = (S.parts && okPart(S.parts.restructure)) ? S.parts.restructure.actions.filter(function (a) { return a && a.how && !(a.regime && regime && a.regime !== regime); }) : [];
+    out.push("2. Salary structure change requests");
+    if (rs.length) rs.forEach(function (a, i) { out.push("   " + (i + 1) + ". " + String(a.title || "") + (num(a.rupees) ? " (about " + Rs(Math.abs(num(a.rupees))) + " a year of tax effect)" : "") + ". " + String(a.how)); });
+    else out.push("   None saved. Step 1 of my plan has no change to ask for.");
+    out.push("");
+    var dr = declRows(inp, regime);
+    out.push("3. Investment declaration by section (a year)");
+    if (dr.rows.length) dr.rows.forEach(function (r) { out.push("   " + r[0] + ": " + Rs(r[1]) + (r[2] ? " (" + r[2] + ")" : "")); });
+    else out.push("   No amounts saved yet.");
+    if (dr.note) out.push("   Note: " + dr.note);
+    out.push("");
+    out.push("4. Proofs I will submit, with dates");
+    var dl = {}, order = [];
+    R.actions.forEach(function (a) { if (a.excluded) return; a.docs.forEach(function (x) { if (!(x in dl)) { dl[x] = ""; order.push(x); } if (a.by && (!dl[x] || a.by < dl[x])) dl[x] = a.by; }); });
+    order.sort(function (a, b) { return (dl[a] || "9999") < (dl[b] || "9999") ? -1 : (dl[a] || "9999") > (dl[b] || "9999") ? 1 : 0; });
+    if (order.length) order.forEach(function (x) { out.push("   - " + x + (dl[x] ? ", by " + d(dl[x]) : ", date to be confirmed with payroll")); });
+    else out.push("   None listed yet.");
+    out.push("   The date is the earliest in my plan; please tell me if payroll’s own cut-off is earlier.", "");
+    var tl = trackLine(S.track), sl = scenLine(S.scen);
+    if (tl || sl) { out.push("For my own record"); if (sl) out.push("   " + sl); if (tl) out.push("   " + tl); out.push(""); }
+    out.push("Request", "Hello, I am planning my tax for the year. Could you please update my regime choice and investment declaration as above, tell me whether any of the salary-structure changes can be made and from which month, and confirm the last date for proofs? If anything above does not fit your payroll rules, please let me know and I will adjust. Thank you.");
+    return out.join("\n");
+  }
+  function statusHtml(S) {
+    var l = [trackLine(S.track), scenLine(S.scen)].filter(Boolean);
+    return l.length ? "<p class=\"pr-note\">" + l.map(E).join("<br>") + "</p>" : "";
+  }
+  function hrHtml(S, R) {
+    var t = hrPack(S, R);
+    return "<section class=\"pr-sec pr-hr\"><h3>Send to HR</h3><p class=\"pr-note\">A plain note for your payroll team: regime, salary-structure requests, declaration amounts by section, proofs with dates and a polite request. " +
+      "It is made here from your saved steps and is not an official form. Edit it before you send.</p>" + statusHtml(S) +
+      "<p class=\"pr-noprint\"><button type=\"button\" class=\"btn\" data-hr=\"copy\">Copy the note</button> <button type=\"button\" class=\"btn ghost\" data-hr=\"txt\">Download .txt</button> <span class=\"pr-note\" role=\"status\" aria-live=\"polite\" data-hr-msg></span></p>" +
+      "<pre class=\"pr-pre\" data-hr-text>" + E(t) + "</pre></section>";
+  }
+
+  TB.proReport = { hrPack: hrPack, declRows: declRows, trackLine: trackLine, scenLine: scenLine, build: build, score: score, icsText: icsText, inputRows: inputRows, csvRows: csvRows, html: html };
 
   TB.tool({
     calc: function (v) {
@@ -249,7 +331,7 @@
       return {
         verdict: big,
         sub: R.partsDone ? R.partsDone + " of " + PARTS.length + " steps done, score " + R.score.total + " of 100, " + R.actions.length + " actions" + (" for tax year " + E(TB.year ? TB.year() : R.year)) + ". Information, not advice." : "Start with step 1. Each step saves its result in this browser, and this page joins them.",
-        html: html(R, S.inputs, priv),
+        html: html(R, S.inputs, priv, S),
         n: { total: R.total, steps: R.partsDone, actions: R.actions.length },
         text: "Professional tax plan (health score " + R.score.total + "/100): about " + M(R.total) + " a year across " + R.actions.length + " actions.\n" + R.actions.slice(0, 5).map(function (a) { return a.rank + ". " + a.title + (a.rupees ? " (" + M(a.rupees) + ")" : ""); }).join("\n"),
         csv: priv ? csvRows(R, null, true) : csvRows(R, S.inputs, false)
@@ -272,6 +354,25 @@
         a.download = "tax-plan-dates.ics";
         document.body.appendChild(a); a.click(); a.remove();
       });
+      out.addEventListener("click", function (e) {
+        var b = e.target && e.target.closest ? e.target.closest("[data-hr]") : null;
+        if (!b) return;
+        var S = gather(), txt = hrPack(S, build(S)), msg = out.querySelector("[data-hr-msg]"), say = function (m) { if (msg) msg.textContent = m; };
+        if (b.getAttribute("data-hr") === "txt") {
+          var a = document.createElement("a");
+          a.href = URL.createObjectURL(new Blob([txt], { type: "text/plain;charset=utf-8" }));
+          a.download = "tax-note-for-payroll.txt";
+          document.body.appendChild(a); a.click(); a.remove(); say("Downloaded.");
+          return;
+        }
+        var fallback = function () { var t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t); t.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (x) {} t.remove(); say(ok ? "Copied." : "Could not copy; select the note and copy it by hand."); };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { say("Copied."); }, fallback); else fallback();
+      });
+      if (TB.pro.importPanel && ctx.form && ctx.form.parentNode) {
+        var host = document.createElement("div");
+        ctx.form.parentNode.insertBefore(host, ctx.form.nextSibling);
+        TB.pro.importPanel(host, function () { ctx.update(); });
+      }
       out.addEventListener("change", function (e) {
         var t = e.target;
         if (!t || !t.getAttribute || t.getAttribute("data-tick") == null) return;

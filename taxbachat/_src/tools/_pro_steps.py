@@ -10,6 +10,8 @@ STEPS = [("pro-salary-restructuring", "1 Restructure salary"), ("pro-monthly-tax
          ("pro-other-income-plan", "5 Other income"), ("pro-life-events-plan", "6 Life events"),
          ("pro-retirement-plan", "7 Retirement"), ("professional-tax-planning", "8 Your full report")]
 
+TOOLS = [("pro-scenario-compare", "Compare scenarios"), ("pro-plan-tracker", "Track the year")]
+
 CSS = (".pro-steps{margin:0 0 1rem;padding:.5rem .8rem;border:1px solid var(--rule);border-radius:6px;background:var(--face);line-height:1.8;font-size:.92em}"
        ".pro-steps a,.pro-steps span{white-space:nowrap}.pro-steps a[aria-current]{font-weight:700;text-decoration:none;color:inherit;border-bottom:2px solid currentColor}"
        "@media print{.pro-steps{display:none}}")
@@ -32,5 +34,15 @@ def strip(current):
             have.append(slug)
         else:
             parts.append(f"<span>{label}</span>")
+    tparts = []
+    for slug, label in TOOLS:
+        if slug == current:
+            tparts.append(f'<a href="/taxbachat/{slug}/" aria-current="page">{label}</a>')
+            have.append(slug)
+        elif exists(slug):
+            tparts.append(f'<a href="/taxbachat/{slug}/">{label}</a>')
+            have.append(slug)
+        else:
+            tparts.append(f"<span>{label}</span>")
     return ('<nav class="pro-steps" aria-label="Professional tax planning steps" data-have="' + ",".join(have) + '"><b>Professional tax planning:</b> '
-            + " · ".join(parts) + "</nav>")
+            + " · ".join(parts) + "<br><b>Planner tools:</b> " + " · ".join(tparts) + "</nav>")

@@ -12,7 +12,9 @@ CSS = (".pr-sec{margin:1.2rem 0}.pr-in{display:grid;grid-template-columns:repeat
        ".pr-tick{display:flex;gap:.55rem;align-items:flex-start;font-weight:700;cursor:pointer}.pr-tick input{margin-top:.3rem}"
        ".pr-meta{color:var(--muted);margin:.2rem 0 .1rem 1.7rem}.pr-a p{margin:.25rem 0 .25rem 1.7rem}.pr-done .pr-t{text-decoration:line-through;opacity:.7}"
        ".pr-score{font-size:2rem;font-weight:700}.pr-sc{margin:.4rem 0;padding:.4rem .8rem;border-left:4px solid var(--rule);background:var(--face)}.pr-sc p{margin:.2rem 0}.pr-top{padding:.6rem .9rem;border:2px solid var(--rule);border-radius:6px;background:var(--face)}.pr-top ol{margin:.3rem 0 .2rem}.pr-late{border-left-color:var(--red)}.pr-late .pr-by{color:var(--red);font-weight:600}"
-       "@media print{.pr-noprint,.pr-edit,.pr-steps,.pro-steps,#tf{display:none}.pr-top,.pr-sc{break-inside:avoid}.pr-late .pr-by{color:inherit}.pr-a{break-inside:avoid;background:none}body.pr-priv .pr-in,body.pr-priv .pr-edit{display:none}}")
+       ".pi-box{border:1px solid var(--rule);border-radius:6px;padding:.6rem .9rem;margin:1rem 0}.pi-t{width:100%;border-collapse:collapse;margin:.5rem 0}.pi-t th,.pi-t td{text-align:left;padding:.25rem .4rem;border-bottom:1px solid var(--hair);vertical-align:top}.pi-n td{color:var(--muted);font-size:.9em}"
+       ".pr-pre{white-space:pre-wrap;word-break:break-word;font:inherit;border-left:4px solid var(--rule);background:var(--face);padding:.6rem .9rem}"
+       "@media print{.pi-box,.pr-noprint,.pr-edit,.pr-steps,.pro-steps,#tf{display:none}.pr-top,.pr-sc{break-inside:avoid}.pr-late .pr-by{color:inherit}.pr-a{break-inside:avoid;background:none}body.pr-priv .pr-in,body.pr-priv .pr-edit{display:none}}")
 
 
 def tools(ui):
@@ -31,7 +33,7 @@ def tools(ui):
              "one report, a tax health score, every action ranked by the rupees it saves, with the date to do it by, the documents to gather and a checklist. It is information, not advice.",
         form=form,
         script="t/pro-report.js",
-        scripts=("t/pro-common.js",),
+        scripts=("t/pro-common.js", "t/doc-parse.js", "t/sd-parse.js", "t/sd-ocr.js", "t/pro-import.js"),
         layout="stack",
         out_title="Your full professional tax plan",
         empty="Do the steps below to build your report.",
@@ -46,7 +48,9 @@ def tools(ui):
                 ("Retirement", "Step 7 looks at the pension side: NPS, PF and what you could draw later."),
                 ("Your full report", "This page. It only reads what the steps saved here, so a step you have not done shows as not done yet."),
             ])),
-            ("Where your data lives", "<p>Your inputs and each step’s result are kept in this browser’s own storage, under the names tb-pro, tb-pro-restructure, tb-pro-monthly, tb-pro-family, tb-pro-invest, tb-pro-income, tb-pro-events, tb-pro-retire and tb-pro-ticks. "
+            ("Fill from your documents and send to HR", "<p>The panel above the report can offer values for the planner’s fields from your saved profile, a Form 16 PDF or a payslip PDF. Each value shows its source and what is saved now, and nothing is saved until you tick it and press Save. "
+             "Files are read in this browser; nothing is uploaded. Further down, “Send to HR” builds a plain note with your regime, salary-structure requests, declaration amounts by section and proofs with dates, to copy or download. It is not an official form.</p>"),
+            ("Where your data lives", "<p>Your inputs and each step’s result are kept in this browser’s own storage, under the names tb-pro, tb-pro-restructure, tb-pro-monthly, tb-pro-family, tb-pro-invest, tb-pro-income, tb-pro-events, tb-pro-retire, tb-pro-ticks, tb-pro-track and tb-pro-scenarios. "
              "Nothing is sent to a server. Clearing your browser data removes them. Use “Remove personal details” before you print or share the file.</p>"),
             ("Also useful", ui.bullets([
                 ui.tool("salary-simulator", "Salary tax-saving simulator") + ": the most you can cut from the tax on your salary",

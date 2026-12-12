@@ -121,6 +121,34 @@
   {
    "name": "csvRows carries the score and keeps every action row",
    "eval": "(function(){var R=TB.proReport.build({parts:{restructure:{v:1,year:'2026-27',regime:'new',saving:42000,headline:'',actions:[{id:'enps',title:'A',rupees:30000,by:'2027-01-31',docs:[],how:'Ask HR.'},{id:'food',title:'B',rupees:12000,by:'',docs:[],how:'Opt in.'}]},invest:{v:1,year:'2026-27',regime:'new',saving:5000,headline:'',actions:[{id:'invest-c',title:'C',rupees:5000,by:'2026-12-01',docs:[],how:'Do it.'}]}},inputs:{regime:'new',ctc:3000000,enps:100000},ticks:{},today:'2026-12-12'});var rows=TB.proReport.csvRows(R,null,true);var sc=rows.filter(function(r){return /health score/.test(r[0])})[0];return (sc&&sc[1]===68&&rows.length>=7)||JSON.stringify(sc)})()"
+  },
+  {
+   "name": "Send to HR, old regime: 80C is capped at 1,50,000 (84,000 + 1,00,000 + 50,000 = 2,34,000), 80CCD(1B) at 50,000, 80D self at 25,000, 24(b) at 2,00,000",
+   "eval": "(function(){var S={parts:{restructure:{v:1,year:'2026-27',regime:'old',saving:50000,headline:'',actions:[{id:'enps',title:'Employer NPS',rupees:30000,by:'2027-01-31',docs:['NPS statement'],how:'Ask HR to route 30,000 into employer NPS from February.'},{id:'rent',title:'Rent',rupees:20000,by:'2027-01-15',docs:['Rent receipts','NPS statement'],how:''}]}},inputs:{regime:'old',age:35,enps:30000,epf:84000,c80:100000,homePrin:50000,nps1b:70000,d80self:30000,d80par:20000,homeInt:250000,rent:240000},ticks:{},today:'2026-12-12'};var t=TB.proReport.hrPack(S);return /80C \\(PF[^:]*: Rs 1,50,000/.test(t)&&/80CCD\\(1B\\)[^:]*: Rs 50,000/.test(t)&&/you and family: Rs 25,000/.test(t)&&/parents: Rs 20,000/.test(t)&&/24\\(b\\)[^:]*: Rs 2,00,000/.test(t)&&/Old regime/.test(t)||t})()"
+  },
+  {
+   "name": "Send to HR: salary-structure requests come only from actions with a 'how'; the proof list has NPS statement once, by its earliest date 15 Jan 2027 (rent receipts by 15 Jan too)",
+   "eval": "(function(){var S={parts:{restructure:{v:1,year:'2026-27',regime:'old',saving:50000,headline:'',actions:[{id:'enps',title:'Employer NPS',rupees:30000,by:'2027-01-31',docs:['NPS statement'],how:'Ask HR to route 30,000 into employer NPS from February.'},{id:'rent',title:'Rent',rupees:20000,by:'2027-01-15',docs:['Rent receipts','NPS statement'],how:''}]}},inputs:{regime:'old',age:35,enps:30000,epf:84000,c80:100000,homePrin:50000,nps1b:70000,d80self:30000,d80par:20000,homeInt:250000,rent:240000},ticks:{},today:'2026-12-12'};var t=TB.proReport.hrPack(S);var n=(t.match(/NPS statement/g)||[]).length;return /1\\. Employer NPS/.test(t)&&!/2\\. Rent/.test(t)&&n===1&&/NPS statement, by 15 Jan 2027/.test(t)&&/Rent receipts, by 15 Jan 2027/.test(t)||t})()"
+  },
+  {
+   "name": "Send to HR, new regime: only employer NPS is a declaration and a note explains the rest do not apply",
+   "eval": "(function(){var S={parts:{restructure:{v:1,year:'2026-27',regime:'old',saving:50000,headline:'',actions:[{id:'enps',title:'Employer NPS',rupees:30000,by:'2027-01-31',docs:['NPS statement'],how:'Ask HR to route 30,000 into employer NPS from February.'},{id:'rent',title:'Rent',rupees:20000,by:'2027-01-15',docs:['Rent receipts','NPS statement'],how:''}]}},inputs:{regime:'old',age:35,enps:30000,epf:84000,c80:100000,homePrin:50000,nps1b:70000,d80self:30000,d80par:20000,homeInt:250000,rent:240000},ticks:{},today:'2026-12-12'};S.inputs.regime='new';S.parts.restructure.regime='new';var t=TB.proReport.hrPack(S);return /80CCD\\(2\\)/.test(t)&&!/80CCD\\(1B\\)/.test(t)&&/new regime the other deductions/.test(t)&&/New regime/.test(t)||t})()"
+  },
+  {
+   "name": "Send to HR with nothing saved: says so in each section, still has the polite request, and does not throw",
+   "eval": "(function(){var t=TB.proReport.hrPack({parts:{},inputs:{},ticks:{},today:'2026-12-12'});return /Not decided yet/.test(t)&&/None saved/.test(t)&&/No amounts saved/.test(t)&&/None listed/.test(t)&&/Thank you/.test(t)||t})()"
+  },
+  {
+   "name": "Tracker line: 'behind' with 12,000 shows behind by about Rs 12,000; 'on track' says on track; junk or missing gives nothing",
+   "eval": "(function(){var a=TB.proReport.trackLine({status:'behind',behind:12000}),b=TB.proReport.trackLine({status:'On track'}),c=TB.proReport.trackLine(null),d=TB.proReport.trackLine('x');return /behind plan by about/.test(a)&&/12,000/.test(a)&&/on track/.test(b)&&c===''&&d===''||[a,b,c,d].join('|')})()"
+  },
+  {
+   "name": "Scenario line: chosen name is shown; none gives nothing; the pack has both lines only when saved and the report builds without either page",
+   "eval": "(function(){var S={parts:{restructure:{v:1,year:'2026-27',regime:'old',saving:50000,headline:'',actions:[{id:'enps',title:'Employer NPS',rupees:30000,by:'2027-01-31',docs:['NPS statement'],how:'Ask HR to route 30,000 into employer NPS from February.'},{id:'rent',title:'Rent',rupees:20000,by:'2027-01-15',docs:['Rent receipts','NPS statement'],how:''}]}},inputs:{regime:'old',age:35,enps:30000,epf:84000,c80:100000,homePrin:50000,nps1b:70000,d80self:30000,d80par:20000,homeInt:250000,rent:240000},ticks:{},today:'2026-12-12'};var t0=TB.proReport.hrPack(S);S.scen={chosen:{name:'Old regime with NPS'}};S.track={status:'behind',behind:5000};var t1=TB.proReport.hrPack(S);return TB.proReport.scenLine({})===''&&!/Scenario chosen/.test(t0)&&/Scenario chosen: Old regime with NPS/.test(t1)&&/behind plan by about/.test(t1)||t1})()"
+  },
+  {
+   "name": "Start again clears the tracker and scenario keys too",
+   "eval": "(function(){['tb-pro-track','tb-pro-scenarios'].forEach(function(k){localStorage.setItem(k,'{}')});TB.pro.store.clearAll();return !localStorage.getItem('tb-pro-track')&&!localStorage.getItem('tb-pro-scenarios')})()"
   }
  ]
 }

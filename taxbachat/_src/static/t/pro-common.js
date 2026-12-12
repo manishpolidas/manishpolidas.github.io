@@ -14,6 +14,8 @@
      something else; it reads shared fields via TB.pro.fill and the names above. Each step saves its result as "tb-pro-<part>" with part
      restructure, monthly, family, invest, income, events or retire (see the report for the agreed shape), and passes its part key
      and its own field names to TB.pro.store.clearStep.
+     Planner tools: the year tracker keeps its own data in "tb-pro-track" and its fields carry the prefix trk*; the scenario comparer keeps
+     "tb-pro-scenarios" and its fields carry sc*. Both are cleared by clearAll. "Fill from your documents" (pro-import.js) writes only shared names.
      Step-only names, so meanings never mix: monthsPaid (step 2, months paid by this employer), famRentMonths (step 3, months of
      rent still to pay to parents), famLoanInt and famLoanPrin (step 3, the WHOLE joint loan, both names).
    Each page recomputes from the current tb-pro; nothing here keeps a stale pay figure. */
@@ -21,7 +23,7 @@
   var TB = window.TB, P = (TB.pro = TB.pro || {}), S = TB.struct || {}, K = Math.round;
   var pos = function (x) { x = +x; return isFinite(x) && x > 0 ? x : 0; };
   var given = function (x) { return x !== "" && x != null && isFinite(+x) && String(x).trim() !== ""; };
-  var KEYS = ["tb-pro", "tb-pro-restructure", "tb-pro-monthly", "tb-pro-family", "tb-pro-invest", "tb-pro-income", "tb-pro-events", "tb-pro-retire", "tb-pro-ticks"];
+  var KEYS = ["tb-pro", "tb-pro-restructure", "tb-pro-monthly", "tb-pro-family", "tb-pro-invest", "tb-pro-income", "tb-pro-events", "tb-pro-retire", "tb-pro-ticks", "tb-pro-track", "tb-pro-scenarios"];
 
   // Fill the blanks from the CTC the same way on every page. Returns the resolved pay parts and what was assumed.
   P.fill = function (i, year) {

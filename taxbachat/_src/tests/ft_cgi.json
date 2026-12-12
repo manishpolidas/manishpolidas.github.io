@@ -1,0 +1,11 @@
+{
+ "page": "capital-gains-statement-analyser/",
+ "fn": "capital-gains-statement-analyser",
+ "tol": 1,
+ "cases": [
+  {
+   "name": "'2 cr' is not read as 2 rupees; '2 crore' is 2,00,00,000; a plain Cr credit mark on a big amount is dropped",
+   "eval": "(function(){var n=TB.cgi.num;return (n('2 cr')===null&&n('2 crore')===20000000&&n('5 lakh')===500000&&n('1,234.00 Cr')===1234)||[n('2 cr'),n('2 crore'),n('5 lakh'),n('1,234.00 Cr')].join()})()"
+  }
+ ]
+}

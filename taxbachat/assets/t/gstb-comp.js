@@ -32,20 +32,20 @@
       var win = diff > 0 ? "comp" : diff < 0 ? "reg" : "tie";
       var verdict;
       if (!elig) verdict = "<em>You can’t use composition</em> this year";
-      else if (win === "comp") verdict = "Composition saves you <em>" + G.m2(diff) + "</em> a year";
-      else if (win === "reg") verdict = "The regular scheme is cheaper by <em>" + G.m2(-diff) + "</em> a year";
+      else if (win === "comp") verdict = "Composition saves you <em>" + T.money(diff) + "</em> a year";
+      else if (win === "reg") verdict = "The regular scheme is cheaper by <em>" + T.money(-diff) + "</em> a year";
       else verdict = "The two schemes cost the same";
       var sub = elig ? (top
-        ? "Under the regular scheme GST is added to your prices, so customers pay " + G.m2(out) + " more and you bear none. Under composition you bear " + G.m2(compBear) + ": tax of " + G.m2(comp) + " plus " + G.m2(itc) + " of GST on purchases you can no longer claim back."
-        : "With prices fixed, you pay the government " + G.m2(net) + " under the regular scheme and " + G.m2(comp) + " under composition.") : why.join(" ");
+        ? "Under the regular scheme GST is added to your prices, so customers pay " + T.money(out) + " more and you bear none. Under composition you bear " + T.money(compBear) + ": tax of " + T.money(comp) + " plus " + T.money(itc) + " of GST on purchases you can no longer claim back."
+        : "With prices fixed, you pay the government " + T.money(net) + " under the regular scheme and " + T.money(comp) + " under composition.") : why.join(" ");
       var cmp = [
-        { label: "Composition scheme", value: G.m2(compBear), win: elig && win === "comp", rows: [["Rate on turnover", G.pc(cr)], ["Tax on " + G.m2(turn), comp]].concat(top ? [["GST on purchases you can’t claim", itc]] : []) },
-        { label: "Regular scheme", value: G.m2(regBear), win: elig && win === "reg", rows: [["Output tax", out], ["Less input tax credit", -itc], ["Net payable", net]].concat(carry ? [["Credit carried forward", carry]] : []) }
+        { label: "Composition scheme", value: T.money(compBear), win: elig && win === "comp", rows: [["Rate on turnover", G.pc(cr)], ["Tax on " + T.money(turn), comp]].concat(top ? [["GST on purchases you can’t claim", itc]] : []) },
+        { label: "Regular scheme", value: T.money(regBear), win: elig && win === "reg", rows: [["Output tax", out], ["Less input tax credit", -itc], ["Net payable", net]].concat(carry ? [["Credit carried forward", carry]] : []) }
       ];
       var work = [["Turnover", "Your sales for the year", turn],
-        ["Composition tax", G.pc(cr) + " of " + G.m2(turn) + " (" + NAME[type].toLowerCase() + ")", comp],
-        ["Output tax, regular scheme", top ? G.pc(rr) + " added on " + G.m2(turn) : "GST inside your prices: " + G.m2(turn) + " − " + G.m2(turn) + " ÷ " + String(+(1 + rr / 100).toFixed(4)), out],
-        ["Input tax credit", G.m2(buy) + " of purchases × " + G.pc(br), -itc],
+        ["Composition tax", G.pc(cr) + " of " + T.money(turn) + " (" + NAME[type].toLowerCase() + ")", comp],
+        ["Output tax, regular scheme", top ? G.pc(rr) + " added on " + T.money(turn) : "GST inside your prices: " + T.money(turn) + " − " + T.money(turn) + " ÷ " + String(+(1 + rr / 100).toFixed(4)), out],
+        ["Input tax credit", T.money(buy) + " of purchases × " + G.pc(br), -itc],
         ["Net payable, regular scheme", "Output tax less credit, not below nil", net]];
       var html = "<h4>What you give up under composition</h4>" + G.ul([
         "No input tax credit on purchases.", "You can’t charge GST on your invoices: you issue a bill of supply, so your business customers get no credit.",
@@ -57,10 +57,10 @@
         html: html,
         notes: [].concat(["The comparison uses one rate for all your sales and one for all your purchases. If you sell at several rates, work out each and add them.",
           noItc ? "A restaurant charging 5% under the regular scheme gets no input tax credit, so none is counted for the regular scheme here. Check with a CA which rate applies to you." : "",
-          carry && !top ? "Your credit is more than your output tax by " + G.m2(carry) + ". The excess carries forward to later months; it is not a refund, so it is not counted as a saving." : "",
+          carry && !top ? "Your credit is more than your output tax by " + T.money(carry) + ". The excess carries forward to later months; it is not a refund, so it is not counted as a saving." : "",
           "If most of your buyers are businesses that claim input credit, composition can cost you customers even where the tax is lower. The limit for some special-category states is lower; confirm yours on the GST portal."]).filter(Boolean),
         n: { comp: comp, out: out, itc: itc, net: net, diff: diff, elig: elig ? 1 : 0, limit: lim, regBear: regBear, compBear: compBear },
-        share: "GST composition check: " + (elig ? (win === "comp" ? "composition saves " + G.m2(diff) : "regular scheme is cheaper") : "not eligible") + "."
+        share: "GST composition check: " + (elig ? (win === "comp" ? "composition saves " + T.money(diff) : "regular scheme is cheaper") : "not eligible") + "."
       };
     }
   });

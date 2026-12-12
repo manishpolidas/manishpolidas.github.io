@@ -31,15 +31,15 @@
       var work = [];
       L.forEach(function (x) {
         if (out) {
-          work.push([x.name + ": take GST out", "Price ÷ (1 + " + G.pc(x.rate) + "), that is " + G.m2(x.total) + " ÷ " + String(+(1 + x.rate / 100).toFixed(4)), x.base]);
-          work.push([x.name + ": the GST in it", G.m2(x.total) + " − " + G.m2(x.base), x.tax]);
+          work.push([x.name + ": take GST out", "Price ÷ (1 + " + G.pc(x.rate) + "), that is " + G.m2(x.total) + " ÷ " + String(+(1 + x.rate / 100).toFixed(4)), G.m2(x.base)]);
+          work.push([x.name + ": the GST in it", G.m2(x.total) + " − " + G.m2(x.base), G.m2(x.tax)]);
         } else {
-          work.push([x.name + ": GST at " + G.pc(x.rate), G.m2(x.base) + " × " + G.pc(x.rate), x.tax]);
+          work.push([x.name + ": GST at " + G.pc(x.rate), G.m2(x.base) + " × " + G.pc(x.rate), G.m2(x.tax)]);
         }
       });
-      if (inter) work.push(["Between states: all of it is IGST", "Goes to the Centre and is shared with the destination state", igst]);
-      else work.push(["Within a state: half CGST, half SGST", "CGST " + G.m2(cgst) + " to the Centre, SGST " + G.m2(sgst) + " to the state", tax]);
-      work.push(["Price with GST", "Before GST " + G.m2(base) + " + GST " + G.m2(tax), total]);
+      if (inter) work.push(["Between states: all of it is IGST", "Goes to the Centre and is shared with the destination state", G.m2(igst)]);
+      else work.push(["Within a state: half CGST, half SGST", "CGST " + G.m2(cgst) + " to the Centre, SGST " + G.m2(sgst) + " to the state", G.m2(tax)]);
+      work.push(["Price with GST", "Before GST " + G.m2(base) + " + GST " + G.m2(tax), G.m2(total)]);
       var byRate = {};
       L.forEach(function (x) { var b = byRate[x.rate] = byRate[x.rate] || { base: 0, tax: 0, cgst: 0, sgst: 0 }; b.base += x.base; b.tax += x.tax; b.cgst += x.cgst; b.sgst += x.sgst; });
       var rates = Object.keys(byRate).map(Number).sort(function (a, b) { return a - b; });
@@ -57,7 +57,7 @@
       var hint = odd.length ? "<b>12% and 28% no longer apply to new supplies.</b> They were replaced from 22 September 2025. Use them only for an invoice dated before that." : "";
       return {
         verdict: head, sub: sub, table: tbl,
-        rows: [["Before GST", base], inter ? ["IGST", igst] : ["CGST", cgst], inter ? null : ["SGST", sgst], ["Price with GST", total]],
+        rows: [["Before GST", G.m2(base)], inter ? ["IGST", G.m2(igst)] : ["CGST", G.m2(cgst)], inter ? null : ["SGST", G.m2(sgst)], ["Price with GST", G.m2(total)]],
         html: html, hint: hint, work: work,
         notes: ["Rounded to the paisa on each item. Invoices usually show the final total to the nearest rupee, which is allowed.",
           "Check the rate for your item in the rate schedule: the same product can carry a different rate depending on its description or code."],

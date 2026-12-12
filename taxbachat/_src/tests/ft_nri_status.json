@@ -1,0 +1,11 @@
+{
+ "page": "residential-status-calculator/",
+ "fn": "residential-status-calculator",
+ "tol": 1,
+ "cases": [
+  {
+   "name": "Junk text in days gives the prompt, not a verdict",
+   "eval": "(function(){var e=document.getElementById('days');e.value='abc';var r=TB.calc['residential-status-calculator']({kind:'citizen',sit:'home',inc:0,days:0,prev4:0,prev7:0,nr10:0,else:'yes',_given:{days:true}});return (r.empty&&/number/.test(r.emptySub))||JSON.stringify(r).slice(0,200)})()"
+  }
+ ]
+}

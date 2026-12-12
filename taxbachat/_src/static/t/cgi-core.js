@@ -67,7 +67,12 @@
     if (!s) return null;
     var neg = false;
     if (/^\(.*\)$/.test(s)) { neg = true; s = s.slice(1, -1); }
-    s = s.replace(/[₹\s ]/g, "").replace(/^(rs\.?|inr)/i, "").replace(/(rs\.?|inr|cr|dr)$/i, "");
+    s = s.replace(/[₹\s ]/g, "").replace(/^(rs\.?|inr)/i, "");
+    // "2 crore" and "5 lakh" are amounts; a short number with a bare "cr" is ambiguous (credit mark or crore), so it is not read.
+    var mag = /^([\d.]+)(crores?|lakhs?|lacs?)$/i.exec(s);
+    if (mag && isFinite(+mag[1])) return +mag[1] * (/^c/i.test(mag[2]) ? 1e7 : 1e5) * (neg ? -1 : 1);
+    if (/^\d{1,3}(\.\d{1,2})?cr$/i.test(s) && !/\.\d\d$/.test(s.replace(/cr$/i, ""))) return null;
+    s = s.replace(/(rs\.?|inr|cr|dr)$/i, "");
     if (/^[-−–]/.test(s)) { neg = !neg; s = s.slice(1); }
     if (/[-−]$/.test(s)) { neg = !neg; s = s.slice(0, -1); }
     s = s.replace(/^(rs\.?|inr)/i, "");
@@ -375,7 +380,8 @@
       var fv = num(cell(c, map.fmvValue));
       if (!(fv > 0) && q) { var fp = num(cell(c, map.fmvPrice)); fv = fp > 0 ? fp * q : null; }
       var why = sd == null ? (sdT ? "the sell date “" + sdT.slice(0, 20) + "” isn’t a date we can read" : "no sell date")
-        : sv == null ? "no sell value" : "";
+        : sv == null ? "no sell value" : q === 0 ? "a quantity of zero"
+        : bv != null && bv < 0 ? "a negative buy value" : bd != null && sd < bd ? "a sell date before the buy date" : "";
       if (why) {
         if (sv == null && sd == null && !nm) return;
         bad.push({ line: r.line, nm: nm, why: why });

@@ -1,0 +1,18 @@
+{
+ "page": "in-hand-salary-calculator/",
+ "fn": "in-hand-salary-calculator",
+ "tol": 1,
+ "cases": [
+  {
+   "name": "Professional tax typed above the state maximum is capped at ₹2,500 a year",
+   "in": {
+    "ctc": 1200000,
+    "state": "KA",
+    "ptx": 99999999
+   },
+   "expect": {
+    "n.pt": 2500
+   }
+  }
+ ]
+}

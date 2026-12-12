@@ -5,7 +5,16 @@
   var T = TB.T, P = TB.prop, M = P.M;
   var CUT = "2024-07-23", Y2001 = "2001-04-01";
 
-  TB.tool({
+  // Download CSV / Excel: the result's own figures, one row each.
+  function addCsv(r) {
+    if (!r || r.empty || r.csv) return r;
+    var T = TB.T, out = [["Item", "Value"]], add = function (x) { if (x) out.push([T.strip(String(x[0])), typeof x[1] === "number" ? x[1] : T.strip(String(x[1] == null ? "" : x[1]))]); };
+    (r.rows || []).forEach(add);
+    if (!(r.rows || []).length && r.table && r.table.rows) { out = [r.table.head.map(function (h) { return T.strip(String(h)); })]; r.table.rows.forEach(function (row) { out.push(row.map(function (c) { return typeof c === "number" ? c : T.strip(String(c == null ? "" : c)); })); }); }
+    if (out.length > 1) r.csv = out;
+    return r;
+  }
+  var cfg = {
     calc: function (v) {
       var need = [];
       if (!P.valid(v.pdate)) need.push("the date you bought it");
@@ -142,5 +151,8 @@
       out.share = "Tax on my property sale: " + M(tax) + ".";
       return out;
     }
-  });
+  };
+  var calc0 = cfg.calc;
+  cfg.calc = function (v) { return addCsv(calc0(v)); };
+  TB.tool(cfg);
 })();

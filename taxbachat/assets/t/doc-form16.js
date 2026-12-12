@@ -37,6 +37,10 @@
   function calc(v) {
     var gross = v.s171 + v.perq + v.prof;
     if (!gross && !v.taxable && !v.tds) return { empty: true, emptySub: "Choose your PDF above, or type the figures from your form." };
+    if (!gross) return { empty: true, emptySub: "We could not read your gross salary (the total of Part B, section 17). Type it in the gross salary box and the result will follow. Without it the tax and refund would be wrong." };
+    var negs = ["s171", "perq", "prof", "exempt", "hra", "lta", "ptax", "tds", "moretds", "adv"].filter(function (k) { return v[k] < 0; });
+    if (negs.length) return { empty: true, emptySub: "A figure is negative (" + negs.join(", ") + "). Exemptions, TDS and salary figures on a Form 16 are not negative; check what was read or typed." };
+    if (gross > 1e9) return { empty: true, emptySub: "That gross salary is more than ₹100 crore. Check the figure; it may be misread." };
     var age = v.age || 0, res = v.res !== "nr", other = v.other + v.more, paid = v.tds + v.moretds + v.adv;
     var c80 = Math.min(v.c80, 150000), n1b = Math.min(v.nps1b, 50000), dedOld = c80 + n1b + v.nps2 + v.d80 + v.dother;
     function taxFor(rg, extra) {

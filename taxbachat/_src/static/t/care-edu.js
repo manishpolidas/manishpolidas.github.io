@@ -31,7 +31,7 @@
         if (d && v.inc > 0) s = base - TB.tax.compute({ regime: "old", other: v.inc, std: 0, age: v.age, dedOld: d }).total;
         ded += d; saved += s; if (d) yrs++;
         var label = y.fy + "-" + String(y.fy + 1).slice(2);
-        rows.push({ cls: idx < 8 ? "" : "mu", cells: [label, y.emis + " EMIs", R(y.int), R(y.prin), R(y.close), R(d), v.inc > 0 ? s : "–"] });
+        rows.push({ cls: idx < 8 ? "" : "mu", cells: [label, y.emis + (y.emis === 1 ? " EMI" : " EMIs"), R(y.int), R(y.prin), R(y.close), R(d), v.inc > 0 ? s : "–"] });
         csv.push([label, y.emis, R(y.int), R(y.prin), R(y.close), R(d), s]);
       });
       var lost = totInt - ded;
@@ -53,7 +53,7 @@
         sub: "EMI " + M(R(emi)) + " a month. Interest over the whole loan is " + M(R(totInt)) + "; " + M(R(ded)) + " of it is deductible, from " + first + " to " + lastL + ", in the old regime only.",
         cmp: [{ label: "Monthly EMI", value: R(emi) }, { label: "Total interest", value: R(totInt) }, { label: "Deductible", value: R(ded), win: true }],
         table: { head: ["Tax year", "EMIs paid", "Interest", "Principal", "Balance at 31 March", "Deductible interest", "Tax saved"], rows: rows,
-          foot: ["Total", n + " EMIs", R(totInt), R(P), "", R(ded), v.inc > 0 ? saved : "–"] },
+          foot: ["Total", n + (n === 1 ? " EMI" : " EMIs"), R(totInt), R(P), "", R(ded), v.inc > 0 ? saved : "–"] },
         hint: hint,
         work: [
           ["Monthly rate", v.rate + "% a year ÷ 12", T.pct(r, 3)],

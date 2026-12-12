@@ -54,7 +54,7 @@
 
       var r = {
         verdict: "Your EMI: <em>" + T.money(s.emi) + "</em>",
-        rows: [["Loan", P], ["Tenure", n + " EMIs (" + L.span(n) + ")"], ["Interest in your first EMI", s.rows[0].interest],
+        rows: [["Loan", P], ["Tenure", n + (n === 1 ? " EMI (" : " EMIs (") + L.span(n) + ")"], ["Interest in your first EMI", s.rows[0].interest],
           ["Total interest", s.interest], ["Total you repay", P + s.interest],
           hasStart ? ["Last EMI", L.monthOf(v.start, s.months)] : null],
         html: T.bars([["Borrowed", P, P / (P + s.interest)], ["Interest", s.interest, s.interest / (P + s.interest), "acc"]]),
@@ -73,7 +73,7 @@
         share: "My EMI on a " + lk(P) + " loan at " + rt(v.rate) + " over " + L.span(n) + ": " + T.money(s.emi) + "."
       };
       r.sub = i ? "You repay " + lk(P + s.interest) + " in all, and " + lk(s.interest) + " of it is interest." :
-        "At 0% you repay exactly what you borrow, " + lk(P) + ", in " + n + " EMIs.";
+        "At 0% you repay exactly what you borrow, " + lk(P) + ", in " + n + (n === 1 ? " EMI." : " EMIs.");
 
       if (changed) {
         var d = s0.interest - s.interest, dm = s0.months - s.months, bits = [];

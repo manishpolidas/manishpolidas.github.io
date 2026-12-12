@@ -1,0 +1,10 @@
+{
+ "page": "myths/",
+ "fn": "",
+ "cases": [
+  {
+   "name": "A malformed hash such as #% does not throw",
+   "eval": "(function(){try{location.hash='%';window.dispatchEvent(new HashChangeEvent('hashchange'));return true}catch(e){return String(e)}})()"
+  }
+ ]
+}

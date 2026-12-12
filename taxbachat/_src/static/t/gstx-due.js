@@ -63,7 +63,7 @@
       var now = /^\d{4}-\d\d-\d\d$/.test(v.asof || "") ? v.asof : today(), ev = build(v, grp), nextI = -1;
       ev.forEach(function (e, i) { e.left = days(now, e.iso); if (nextI < 0 && e.left >= 0) nextI = i; });
       var rows = ev.map(function (e, i) {
-        return { cls: i === nextI ? "hi" : e.left < 0 ? "mu" : "", cells: [words(e.iso), e.form, e.period, e.left < 0 ? "Passed" : e.left === 0 ? "Today" : e.left + " days"] };
+        return { cls: i === nextI ? "hi" : e.left < 0 ? "mu" : "", cells: [words(e.iso), e.form, e.period, e.left < 0 ? "Passed" : e.left === 0 ? "Today" : e.left + (e.left === 1 ? " day" : " days")] };
       });
       var nx = nextI >= 0 ? ev[nextI] : null, same = nx ? ev.filter(function (e) { return e.iso === nx.iso; }) : [];
       var ics = ev.filter(function (e) { return e.left >= 0; }).map(function (e) {

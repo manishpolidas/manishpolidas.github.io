@@ -1,0 +1,17 @@
+{
+ "page": "two-employers-tax-calculator/",
+ "fn": "two-employers-tax-calculator",
+ "tol": 1,
+ "cases": [
+  {
+   "name": "Tiny salaries with more TDS than tax: the working row says refund, never a negative shortfall",
+   "in": {
+    "sal1": 1,
+    "tds1": 1,
+    "sal2": 1,
+    "tds2": 1
+   },
+   "eval": "(function(){var r=TB.calc['two-employers-tax-calculator']({sal1:1,tds1:1,sal2:1,tds2:1,regime:'new',_given:{sal1:1,tds1:1,sal2:1,tds2:1}});var bad=(r.work||[]).filter(function(w){return typeof w[2]==='number'&&w[2]<0&&/Shortfall/.test(w[0])});return bad.length?'negative shortfall':true})()"
+  }
+ ]
+}

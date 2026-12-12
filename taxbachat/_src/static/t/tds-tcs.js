@@ -16,7 +16,16 @@
     min: [0.02, "liquor, scrap, timber, tendu leaves, minerals, parking, toll or mining", "all"]
   };
 
-  TB.tool({
+  // Download CSV / Excel: the result's own figures, one row each.
+  function addCsv(r) {
+    if (!r || r.empty || r.csv) return r;
+    var T = TB.T, out = [["Item", "Value"]], add = function (x) { if (x) out.push([T.strip(String(x[0])), typeof x[1] === "number" ? x[1] : T.strip(String(x[1] == null ? "" : x[1]))]); };
+    (r.rows || []).forEach(add);
+    if (!(r.rows || []).length && r.table && r.table.rows) { out = [r.table.head.map(function (h) { return T.strip(String(h)); })]; r.table.rows.forEach(function (row) { out.push(row.map(function (c) { return typeof c === "number" ? c : T.strip(String(c == null ? "" : c)); })); }); }
+    if (out.length > 1) r.csv = out;
+    return r;
+  }
+  var cfg = {
     calc: function (v) {
       var k = KINDS[v.kind] || KINDS.edu;
       var amt = v.amt || 0, prior = v.prior || 0;
@@ -60,5 +69,8 @@
         text: "TCS on " + k[1] + ": " + T.money(tcs) + " on " + T.money(amt) + "."
       };
     }
-  });
+  };
+  var calc0 = cfg.calc;
+  cfg.calc = function (v) { return addCsv(calc0(v)); };
+  TB.tool(cfg);
 })();

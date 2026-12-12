@@ -160,7 +160,10 @@
         } else amt = s.amts[0];
         if (key === "ctc" && !unit) unit = "y";
         if (amt == null || !isFinite(amt)) return;
+        // A minus sign on pay, basic or net pay is not a payslip figure we can trust: leave it for the person to type.
+        if (amt < 0 && /^(basic|gross|net|ctc)$/.test(key)) return;
         amt = Math.abs(amt);
+        if (amt > 1e10) return;
         var f = found[key];
         if (!f) found[key] = { v: amt, unit: unit, conf: "ok", label: s.label.replace(/\s+/g, " ").trim(), n: 1 };
         else if (SUMMED[key] && f.unit === unit) { f.v += amt; f.n++; f.label += " + " + s.label.replace(/\s+/g, " ").trim(); }

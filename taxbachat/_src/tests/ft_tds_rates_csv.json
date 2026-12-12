@@ -1,0 +1,11 @@
+{
+ "page": "tds-rate-finder/",
+ "fn": "tds-rate-finder",
+ "tol": 1,
+ "cases": [
+  {
+   "name": "TDS finder result carries a CSV",
+   "eval": "(function(){var r=TB.calc['tds-rate-finder']({q:'rent',pay:'',amt:0,_given:{}});return (r&&(r.csv||r.empty))?true:'no csv'})()"
+  }
+ ]
+}

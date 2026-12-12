@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 137,
+ "count": 138,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -3139,6 +3139,48 @@
     "cap_q": "Can I switch regime this year?"
    },
    "empty": "Your pack appears here."
+  },
+  {
+   "slug": "pro-family-multi-year-plan",
+   "name": "Family and 3-year tax plan",
+   "group": "salary",
+   "blurb": "Household moves with your spouse and parents, ranked by rupees saved, and your tax under both regimes for the next three years.",
+   "url": "https://manishpolidas.github.io/taxbachat/pro-family-multi-year-plan/",
+   "keywords": [
+    "family tax planning",
+    "spouse nps",
+    "rent to parents",
+    "joint home loan",
+    "80d parents",
+    "three year tax plan",
+    "regime flip",
+    "clubbing",
+    "household tax",
+    "salaried"
+   ],
+   "example": {
+    "ctc": "3000000",
+    "basic": "1200000",
+    "hra": "480000",
+    "epfEr": "144000",
+    "epf": "144000",
+    "rent": "420000",
+    "city": "metro",
+    "age": "36",
+    "d80self": "10000",
+    "d80par": "0",
+    "parSenior": true,
+    "c80": "20000",
+    "homeInt": "300000",
+    "homePrin": "120000",
+    "homeJoint": true,
+    "famMarried": "yes",
+    "spouseIncome": "1400000",
+    "spouseAge": "34",
+    "parentsIncome": "150000",
+    "payRise": "8"
+   },
+   "empty": "Enter your pay to see your plan."
   },
   {
    "slug": "company-car-perquisite-calculator",

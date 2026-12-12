@@ -690,3 +690,10 @@ main:focus{outline:none}
 #tnoload{display:none}#tnoload.on{display:block}
 
 @media print{.skip,#tnoload{display:none}}
+
+/* Below-the-fold blocks are laid out when they scroll near the screen, not on load (cuts first-load layout work on slow phones). */
+body>footer{content-visibility:auto;contain-intrinsic-size:auto 1100px}
+.tool .prose.tprose,.tool section.sp{content-visibility:auto;contain-intrinsic-size:auto 420px}
+.lang-g section:nth-of-type(n+2){content-visibility:auto;contain-intrinsic-size:auto 520px}
+#ttable{content-visibility:auto;contain-intrinsic-size:auto 420px}
+@media print{body>footer,.tool .prose.tprose,.tool section.sp,.lang-g section,#ttable{content-visibility:visible}}

@@ -182,7 +182,7 @@ def build_pages(ui):
     css = (".spg-calc{margin:1rem 0 .6rem}.spg-out{margin:.6rem 0 1rem}.spg-t th[scope=row]{text-align:left;font-weight:600}"
            ".spg-t td{text-align:right;white-space:nowrap}.spg-t small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}.spg-nb{display:flex;flex-wrap:wrap;gap:.4rem .9rem;margin:.8rem 0}"
            ".spg-nb a{min-height:40px;display:inline-flex;align-items:center}.spg-src{font-size:.9rem;color:var(--muted)}"
-           ".spg-out h2{margin-top:0}@media(min-width:560px){.spg-calc .fld{grid-template-columns:minmax(0,1fr) 220px}}")
+           ".spg-out h2{margin-top:0}#spg-res{min-height:460px}@media(min-width:560px){#spg-res{min-height:310px}}@media(min-width:560px){.spg-calc .fld{grid-template-columns:minmax(0,1fr) 220px}}")
     SOURCES = ('<section class="sp spg-src"><h2>Sources and checks</h2><p>Slabs, rebate, standard deduction, surcharge and cess '
                'for tax year 2026-27 were last checked on 10 December 2026 against the '
                '<a href="https://www.indiabudget.gov.in/" rel="noopener">Union Budget 2026-27 documents</a>, the '

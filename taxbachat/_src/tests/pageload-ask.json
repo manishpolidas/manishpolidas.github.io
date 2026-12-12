@@ -1,0 +1,10 @@
+{
+ "page": "ask/",
+ "fn": "",
+ "cases": [
+  {
+   "name": "Page load: the suggested-questions list reserves height, and the search index is built lazily but answers still work",
+   "eval": "(function(){var c=document.getElementById('ask-chips'); if(innerWidth<=760&&parseInt(getComputedStyle(c).minHeight)<300) return 'chips min-height '+getComputedStyle(c).minHeight; var r=TB.ask.answer('how much tax on 18 lakh salary'); return r&&r.intent!=='none'&&r.intent!=='empty'?true:'answer '+JSON.stringify(r&&r.intent)})()"
+  }
+ ]
+}

@@ -1,0 +1,111 @@
+{
+ "page": "pro-scenario-compare/",
+ "fn": "pro-scenario-compare",
+ "cases": [
+  {
+   "name": "Nothing typed: no result",
+   "eval": "(function(){var x=TB.pro.scenarios({today:{},list:[]});return x.empty===true||'got '+JSON.stringify(x).slice(0,60);})()"
+  },
+  {
+   "name": "Today alone, 30 lakh package, employer PF 1,44,000: salary 28,56,000 less 75,000 standard = 27,81,000; slabs 20,000+40,000+60,000+80,000+100,000+30% of 3,81,000 (1,14,300) = 4,14,300, plus 4% cess = 4,30,872",
+   "eval": "(function(){var x=TB.pro.scenarios({today:{ctc:3000000,basic:1200000,hra:480000,epfEr:144000,epf:144000,rent:420000,city:\"metro\",age:35},list:[]});return (x.today.taxNew===430872&&x.today.ti===2781000&&x.today.std===75000&&x.today.best==='new')||'got '+x.today.taxNew+' '+x.today.ti;})()"
+  },
+  {
+   "name": "An identical scenario differs by 0 in tax, take-home, locked, wealth and three-year tax and wealth, and has no drivers",
+   "eval": "(function(){var x=TB.pro.scenarios({today:{ctc:3000000,basic:1200000,hra:480000,epfEr:144000,epf:144000,rent:420000,city:\"metro\",age:35},list:[{name:'same',over:{}}]}),d=x.list[0].diff;return (d.tax===0&&d.takeHomeM===0&&d.locked===0&&d.wealth===0&&d.tax3===0&&d.wealth3===0&&x.list[0].drv.list.length===0)||JSON.stringify(d);})()"
+  },
+  {
+   "name": "Today take-home: in hand = 30,00,000 less PF 1,44,000, own PF 1,44,000 and tax 4,30,872 = 22,81,128, so 1,90,094 a month before rent; rent 4,20,000 leaves 18,61,128 = 1,55,094 a month",
+   "eval": "(function(){var x=TB.pro.scenarios({today:{ctc:3000000,basic:1200000,hra:480000,epfEr:144000,epf:144000,rent:420000,city:\"metro\",age:35},list:[]}).today;return (x.inHand===2281128&&x.spend===1861128&&x.takeHomeM===155094&&x.locked===288000&&x.wealth===2149128)||[x.inHand,x.spend,x.takeHomeM,x.locked,x.wealth].join();})()"
+  },
+  {
+   "name": "Job switch after 6 months at the same package: the standard deduction is counted once, so tax, taxable income and take-home match no switch (not 75,000 more taxable)",
+   "eval": "(function(){var x=TB.pro.scenarios({today:{ctc:3000000,basic:1200000,hra:480000,epfEr:144000,epf:144000,rent:420000,city:\"metro\",age:35},list:[{name:'j',over:{swM:6}}]}),a=x.list[0];return (a.parts===2&&a.std===75000&&a.ti===x.today.ti&&a.tax===x.today.tax&&a.diff.wealth===0&&a.diff.tax3===0)||[a.parts,a.std,a.ti,a.tax].join();})()"
+  },
+  {
+   "name": "Job switch with a 20% higher second package: year 1 salary is half at 30 lakh and half at 36 lakh = 33 lakh gross, and years 2 and 3 are the new package for the whole year with 8% growth (36 lakh then 38,88,000)",
+   "eval": "(function(){var x=TB.pro.scenarios({today:{ctc:3000000,basic:1200000,hra:480000,epfEr:144000,epf:144000,rent:420000,city:\"metro\",age:35},list:[{name:'j',over:{swM:6,ctc2:3600000}}]}),a=x.list[0];return (a.gross===3300000&&a.years[1].gross===3888000&&a.years[2].gross===4199040)||[a.gross,a.years[1].gross,a.years[2].gross].join();})()"
+  },
+  {
+   "name": "Job switch with no switch month is ignored: a second package typed with no month leaves the figures as Today and a note says so",
+   "eval": "(function(){var x=TB.pro.scenarios({today:{ctc:3000000,basic:1200000,hra:480000,epfEr:144000,epf:144000,rent:420000,city:\"metro\",age:35},list:[{name:'j',over:{ctc2:3600000}}]}),a=x.list[0];return (a.parts===1&&a.diff.tax===0&&a.notes.join(' ').indexOf('no switch month')>0)||JSON.stringify(a.notes);})()"
+  },
+  {
+   "name": "The new regime winner flips with a home loan: 18 lakh package, new regime 1,32,829 beats old 1,83,830; with 2 lakh interest, 50,000 principal and 30,000 other 80C the old regime costs 1,06,725 and wins, saving 26,104",
+   "eval": "(function(){var x=TB.pro.scenarios({today:{ctc:1800000,basic:720000,hra:360000,epfEr:86400,epf:86400,rent:360000,city:\"metro\",age:35,d80self:25000,nps1b:50000},list:[{name:'home',over:{homeInt:200000,homePrin:50000,c80:30000}}]}),t=x.today,a=x.list[0];return (t.best==='new'&&t.tax===132829&&t.taxOld===183830&&a.best==='old'&&a.tax===106725&&a.diff.tax===-26104)||[t.best,t.tax,t.taxOld,a.best,a.tax,a.diff.tax].join();})()"
+  },
+  {
+   "name": "Metro move changes HRA: basic 8 lakh, HRA 4 lakh, rent 5 lakh in the old regime: metro 50% limit leaves 4,00,000 exempt, elsewhere 40% (3,20,000) leaves 3,20,000",
+   "eval": "(function(){var x=TB.pro.scenarios({today:{ctc:2000000,basic:800000,hra:400000,epfEr:96000,epf:96000,rent:500000,city:\"metro\",age:35,regime:\"old\"},list:[{name:'m',over:{city:'other'}}]}),t=x.today,a=x.list[0];return (t.hraEx===400000&&a.hraEx===320000)||[t.hraEx,a.hraEx].join();})()"
+  },
+  {
+   "name": "A rent of 0 typed in a scenario is kept as zero rent (not 'same as Today'): HRA exemption is 0 and take-home rises by the 4,20,000 rent no longer paid, less the extra tax",
+   "eval": "(function(){var x=TB.pro.scenarios({today:{ctc:3000000,basic:1200000,hra:480000,epfEr:144000,epf:144000,rent:420000,city:\"metro\",age:35},list:[{name:'r',over:{rent:0}}]}),a=x.list[0];return (a.inputs.rent===0&&a.housing===0&&a.diff.wealth>0&&a.diff.wealth<=420000)||[a.inputs.rent,a.housing,a.diff.wealth].join();})()"
+  },
+  {
+   "name": "Three-year growth at 10% a year: gross 30,00,000, 33,00,000 and 36,30,000, and the three-year tax is the sum of the three years",
+   "eval": "(function(){var x=TB.pro.scenarios({today:{ctc:3000000,basic:1200000,hra:480000,epfEr:144000,epf:144000,rent:420000,city:\"metro\",age:35},list:[],rise:10}),t=x.today,y=t.years;return (y[0].gross===3000000&&y[1].gross===3300000&&y[2].gross===3630000&&t.tax3===y[0].tax+y[1].tax+y[2].tax&&t.tax3>3*t.tax)||[y[0].gross,y[1].gross,y[2].gross,t.tax3].join();})()"
+  },
+  {
+   "name": "Pay rise left blank is 8%, typed 0 is 0%: year-2 gross 32,40,000 against 30,00,000",
+   "eval": "(function(){var a=TB.pro.scenarios({today:{ctc:3000000,basic:1200000,hra:480000,epfEr:144000,epf:144000,rent:420000,city:\"metro\",age:35},list:[]}),b=TB.pro.scenarios({today:{ctc:3000000,basic:1200000,hra:480000,epfEr:144000,epf:144000,rent:420000,city:\"metro\",age:35},list:[],rise:0});return (a.today.years[1].gross===3240000&&b.today.years[1].gross===3000000&&a.rise===8&&b.rise===0)||[a.today.years[1].gross,b.today.years[1].gross].join();})()"
+  },
+  {
+   "name": "Extra bonus of 1,00,000 on top: gross rises 1,00,000 and the tax rises by 30% plus cess = 31,200 (taxable income is already past 24 lakh in the new regime)",
+   "eval": "(function(){var x=TB.pro.scenarios({today:{ctc:3000000,basic:1200000,hra:480000,epfEr:144000,epf:144000,rent:420000,city:\"metro\",age:35},list:[{name:'b',over:{bonusX:100000}}]}),a=x.list[0];return (a.gross===3100000&&a.diff.tax===31200)||[a.gross,a.diff.tax].join();})()"
+  },
+  {
+   "name": "Increment of 10% takes the 30 lakh package to 33 lakh and the entered basic, HRA and PF up in step (basic 13,20,000, employer PF 1,58,400)",
+   "eval": "(function(){var x=TB.pro.scenarios({today:{ctc:3000000,basic:1200000,hra:480000,epfEr:144000,epf:144000,rent:420000,city:\"metro\",age:35},list:[{name:'i',over:{inc:10}}]}),a=x.list[0];return (a.gross===3300000&&a.erPF===158400&&a.eePF===158400)||[a.gross,a.erPF,a.eePF].join();})()"
+  },
+  {
+   "name": "Employer NPS of 1,50,000 (inside 14% of basic = 1,68,000): tax falls, cash in hand falls by the NPS less the tax saved, 1,50,000 more is locked, and wealth changes by exactly the tax saved",
+   "eval": "(function(){var x=TB.pro.scenarios({today:{ctc:3000000,basic:1200000,hra:480000,epfEr:144000,epf:144000,rent:420000,city:\"metro\",age:35},list:[{name:'n',over:{enps:150000}}]}),a=x.list[0];return (a.diff.tax<0&&a.diff.locked===150000&&a.diff.wealth===-a.diff.tax&&a.diff.takeHomeM<0&&a.npsEr===150000)||JSON.stringify(a.diff);})()"
+  },
+  {
+   "name": "Winners differ: employer NPS lowers take-home a month but raises total wealth, so Today is best for take-home and the NPS scenario is best for wealth, and the page warns",
+   "eval": "(function(){var x=TB.pro.scenarios({today:{ctc:3000000,basic:1200000,hra:480000,epfEr:144000,epf:144000,rent:420000,city:\"metro\",age:35},list:[{name:'n',over:{enps:150000}}]});return (x.bestTake===0&&x.bestWealth===1&&x.differ===true)||[x.bestTake,x.bestWealth,x.differ].join();})()"
+  },
+  {
+   "name": "Spouse salary of 15 lakh: their tax in the new regime is 97,500 (14,25,000 taxable: 20,000+40,000+33,750 = 93,750 plus cess), the household keeps their pay after tax and wealth rises by 14,02,500",
+   "eval": "(function(){var x=TB.pro.scenarios({today:{ctc:3000000,basic:1200000,hra:480000,epfEr:144000,epf:144000,rent:420000,city:\"metro\",age:35},list:[{name:'s',over:{spouseIncome:1500000}}]}),a=x.list[0];return (a.spouseTax===97500&&a.spouseNet===1402500&&a.diff.wealth===1402500)||[a.spouseTax,a.spouseNet,a.diff.wealth].join();})()"
+  },
+  {
+   "name": "Choosing a scenario writes a standard-shape result: v 1, year, headline, saving = Today tax less its tax, and one action per changed lever group with ids scenarios-<lever>",
+   "eval": "(function(){var x=TB.pro.scenarios({today:{ctc:1800000,basic:720000,hra:360000,epfEr:86400,epf:86400,rent:360000,city:\"metro\",age:35,d80self:25000,nps1b:50000},list:[{name:'home',over:{homeInt:200000,homePrin:50000,c80:30000}}],chosen:1}),p=x.pro;var ids=p.actions.map(function(a){return a.id}).sort().join();return (p.v===1&&p.year==='2026-27'&&p.saving===26104&&typeof p.headline==='string'&&ids==='scenarios-deductions,scenarios-loan')&&p.actions.every(function(a){return a.id.indexOf('scenarios-')===0&&a.title&&typeof a.rupees==='number'&&a.by&&a.docs.length&&a.how})||JSON.stringify(p).slice(0,200);})()"
+  },
+  {
+   "name": "A scenario that costs more is shown as it is: forcing the old regime on the 30 lakh package raises tax by 1,11,072 and the saving is negative (-1,11,072), not 0",
+   "eval": "(function(){var x=TB.pro.scenarios({today:{ctc:3000000,basic:1200000,hra:480000,epfEr:144000,epf:144000,rent:420000,city:\"metro\",age:35},list:[{name:'o',over:{regime:'old'}}],chosen:1}),a=x.list[0];return (a.diff.tax===111072&&x.pro.saving===-111072)||[a.diff.tax,x.pro&&x.pro.saving].join();})()"
+  },
+  {
+   "name": "No scenario chosen: no result object to save (chosen 0 gives no pro)",
+   "eval": "(function(){var x=TB.pro.scenarios({today:{ctc:3000000,basic:1200000,hra:480000,epfEr:144000,epf:144000,rent:420000,city:\"metro\",age:35},list:[{name:'o',over:{regime:'old'}}],chosen:0});return (x.pro===undefined&&x.chosen===undefined)||'has pro';})()"
+  },
+  {
+   "name": "Drivers: pay rise plus a home loan are listed as separate groups, largest change in wealth first, and each group alone is measured from Today",
+   "eval": "(function(){var x=TB.pro.scenarios({today:{ctc:3000000,basic:1200000,hra:480000,epfEr:144000,epf:144000,rent:420000,city:\"metro\",age:35},list:[{name:'p',over:{ctc:4000000,homeInt:200000}}]}),d=x.list[0].drv.list;return (d.length===2&&d[0].k==='pay'&&d[1].k==='loan'&&Math.abs(d[0].wealthAlone)>=Math.abs(d[1].wealthAlone))||JSON.stringify(d.map(function(q){return q.k+':'+q.wealthAlone}));})()"
+  },
+  {
+   "name": "The tax year is followed: 2025-26 figures are used when asked (same slabs for 30 lakh in this case, tax unchanged) and the result carries the year",
+   "eval": "(function(){var x=TB.pro.scenarios({today:{ctc:3000000,basic:1200000,hra:480000,epfEr:144000,epf:144000,rent:420000,city:\"metro\",age:35},list:[],year:'2025-26'});return (x.year==='2025-26'&&x.today.taxNew===430872)||[x.year,x.today.taxNew].join();})()"
+  },
+  {
+   "name": "Page calc: Today tax 4,30,872 and a bonus scenario makes two columns",
+   "in": {
+    "ctc": 3000000,
+    "basic": 1200000,
+    "hra": 480000,
+    "epfEr": 144000,
+    "epf": 144000,
+    "city": "metro",
+    "sc1on": true,
+    "sc1bonusX": 100000
+   },
+   "expect": {
+    "n.count": 2,
+    "n.tax0": 430872
+   }
+  }
+ ]
+}

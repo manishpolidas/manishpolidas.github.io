@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 145,
+ "count": 146,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -3453,6 +3453,48 @@
     "regime": "best"
    },
    "empty": "Enter your age and retirement age to see your plan."
+  },
+  {
+   "slug": "pro-scenario-compare",
+   "name": "Compare your tax plan scenarios",
+   "group": "salary",
+   "blurb": "Up to three what-if scenarios beside today: tax in both regimes, take-home a month, money locked in, three years and what drives each gap.",
+   "url": "https://manishpolidas.github.io/taxbachat/pro-scenario-compare/",
+   "keywords": [
+    "compare tax scenarios",
+    "new job tax",
+    "buy a home tax",
+    "old vs new regime",
+    "take home salary",
+    "job switch tax",
+    "tax what if",
+    "salary planning",
+    "metro move hra",
+    "salaried"
+   ],
+   "example": {
+    "ctc": "3000000",
+    "basic": "1200000",
+    "hra": "480000",
+    "epfEr": "144000",
+    "epf": "144000",
+    "rent": "420000",
+    "city": "metro",
+    "age": "35",
+    "c80": "20000",
+    "scRise": "8",
+    "sc1on": true,
+    "sc1name": "Take the new job offer",
+    "sc1swM": "6",
+    "sc1ctc2": "3750000",
+    "sc2on": true,
+    "sc2name": "Max out old-regime deductions",
+    "sc2regime": "old",
+    "sc2c80": "6000",
+    "sc2nps1b": "50000",
+    "sc2d80self": "25000"
+   },
+   "empty": "Enter your pay to see your scenarios."
   },
   {
    "slug": "company-car-perquisite-calculator",

@@ -206,7 +206,7 @@
 
     // Which levers earn their place: each on its own, then all together, then each against the rest.
     var live = [], skipped = [], solo = function (d, st) { return R(tot(st) - tot(d.mod(st))); };
-    levers.forEach(function (d) { d.solo = solo(d, S); (d.solo > 0 ? live : skipped).push(d); });
+    levers.forEach(function (d) { d.ev = d.ev || ""; d.solo = solo(d, S); (d.solo > 0 ? live : skipped).push(d); });
     var allOn = live.reduce(function (p, d) { return d.mod(p); }, S), planTax = ptax(allOn, F), saving = Math.max(0, R(Stax.total - planTax.total));
     live.forEach(function (d) {
       var without = live.filter(function (x) { return x !== d; }).reduce(function (p, x) { return x.mod(p); }, S);

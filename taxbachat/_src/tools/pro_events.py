@@ -4,40 +4,12 @@ Limits come from this site's own data and tax.js (TB.tax.L): 80D ₹25,000 or �
 80C ₹1.5 lakh, home-loan interest ₹2 lakh, gratuity ₹20 lakh and leave encashment ₹25 lakh (tools/leaving.py), 80EEA closed for new loans (data/more.py),
 EPF before five years (data/savings.py), the 182, 120 and 60-day tests (tools/nri_status.py).
 Scripts: static/t/pro-events.js (the sums, TB.pro.events) and static/t/pro-events-page.js (the form and the report)."""
-import os, re
+from tools._pro_steps import strip, CSS as STEPS_CSS
 
 VERIFIED = "2026-12-12"
-_HERE = os.path.dirname(os.path.abspath(__file__))
-STEPS = [("pro-salary-restructuring", "1 Restructure salary"), ("pro-monthly-tax-plan", "2 Month by month"),
-         ("pro-family-multi-year-plan", "3 Family and 3 years"), ("pro-investment-plan", "4 Where to invest"),
-         ("pro-other-income-plan", "5 Other income"), ("pro-life-events-plan", "6 Life events"),
-         ("pro-retirement-plan", "7 Retirement"), ("professional-tax-planning", "8 Your full report")]
-CURRENT = "pro-life-events-plan"
 
 
-def _slugs():
-    src = ""
-    for f in os.listdir(_HERE):
-        if f.endswith(".py"):
-            with open(os.path.join(_HERE, f), encoding="utf-8") as h:
-                src += h.read()
-    return set(re.findall(r'slug="([a-z0-9-]+)"', src))
-
-
-def steps(base):
-    have, out = _slugs(), []
-    for slug, label in STEPS:
-        if slug == CURRENT:
-            out.append(f'<a href="{base}{slug}/" aria-current="page">{label}</a>')
-        elif slug in have:
-            out.append(f'<a href="{base}{slug}/">{label}</a>')
-        else:
-            out.append(f"<span>{label}</span>")
-    return '<nav class="pro-steps" aria-label="Professional tax planning"><b>Professional tax planning:</b> ' + " · ".join(out) + "</nav>"
-
-
-CSS = ("@media print{.pro-steps,.pro-strip{display:none}}.pro-steps{margin:0 0 1rem;padding:.5rem .8rem;border:1px solid var(--rule);background:var(--face);line-height:1.8}"
-       ".pro-steps a{margin:0 .15rem}.pro-steps a[aria-current]{font-weight:700;text-decoration:none;color:var(--ink)}.pro-steps span{margin:0 .15rem;color:var(--muted)}"
+CSS = (STEPS_CSS + "@media print{.pro-strip{display:none}}"
        ".pe-mv{border-left:4px solid var(--rule);padding:.5rem .8rem;margin:.6rem 0;background:var(--face)}"
        ".pe-mv h4{margin:0 0 .2rem}.pe-mv p{margin:.25rem 0}.pe-mv .pe-s{font-weight:700}"
        ".pe-mv details{margin:.3rem 0}.pe-mv ul{margin:.2rem 0 .2rem 1.2rem}.pe-n{color:var(--muted)}")
@@ -46,7 +18,7 @@ CSS = ("@media print{.pro-steps,.pro-strip{display:none}}.pro-steps{margin:0 0 1
 def tools(ui):
     fld, seg, chk, fs, tl = ui.fld, ui.seg, ui.chk, ui.fs, ui.tool
     form = (
-        steps(ui.BASE)
+        strip("pro-life-events-plan")
         + fs("Your pay, a year",
              fld("ctc", "Yearly pay package (CTC)", "Everything in the offer, bonus included. After a job switch, the new employer's package", "30,00,000", p="salary")
              + fld("basic", "Basic pay with DA", "For the HRA and employer NPS limits", "0", p="basic")
@@ -155,7 +127,7 @@ def tools(ui):
         script="t/pro-events-page.js",
         scripts=("t/struct-common.js", "t/pro-common.js", "t/pro-events.js"),
         css=CSS,
-        example={"ctc": "2400000", "basic": "960000", "hra": "384000", "epfEr": "115200", "epf": "115200", "rent": "360000", "city": "metro", "age": "33",
+        example={"ctc": "2400000", "basic": "960000", "hra": "384000", "epfEr": "115200", "epf": "115200", "rent": "360000", "city": "metro", "regime": "old", "age": "33",
                  "d80self": "0", "d80par": "0", "parSenior": True, "c80": "20000",
                  "evJob": True, "evJobMonths": "6", "evJobPrev": "900000", "evJobSign": "300000", "evJobClaw": True,
                  "evChild": True, "evChildGirl": True, "evChildSsy": "100000",

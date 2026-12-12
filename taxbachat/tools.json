@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 141,
+ "count": 142,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -3267,6 +3267,65 @@
     "payRise": "8"
    },
    "empty": "Enter your pay to see your plan."
+  },
+  {
+   "slug": "pro-life-events-plan",
+   "name": "Life events tax plan",
+   "group": "salary",
+   "blurb": "Tick the events that happened or are planned this year and see the tax change in rupees, the papers to keep, the dates and the risks.",
+   "url": "https://manishpolidas.github.io/taxbachat/pro-life-events-plan/",
+   "keywords": [
+    "life events tax",
+    "job change tax",
+    "two employers",
+    "joining bonus clawback",
+    "bonus timing",
+    "hra city move",
+    "marriage tax",
+    "new baby tax",
+    "home loan and hra",
+    "parents 80d",
+    "80ddb",
+    "gratuity leave encashment",
+    "epf withdrawal tax",
+    "section 89 relief",
+    "moving abroad residential status",
+    "salaried"
+   ],
+   "example": {
+    "ctc": "2400000",
+    "basic": "960000",
+    "hra": "384000",
+    "epfEr": "115200",
+    "epf": "115200",
+    "rent": "360000",
+    "city": "metro",
+    "regime": "old",
+    "age": "33",
+    "d80self": "0",
+    "d80par": "0",
+    "parSenior": true,
+    "c80": "20000",
+    "evJob": true,
+    "evJobMonths": "6",
+    "evJobPrev": "900000",
+    "evJobSign": "300000",
+    "evJobClaw": true,
+    "evChild": true,
+    "evChildGirl": true,
+    "evChildSsy": "100000",
+    "evHome": true,
+    "evHomeLoan": "7500000",
+    "evHomeRate": "8.5",
+    "evHomeTenure": "20",
+    "evHomeMonths": "6",
+    "evHomeDone": true,
+    "evHomeRentMonths": "6",
+    "evHomeStamp": "0",
+    "evPar": true,
+    "evParPrem": "50000"
+   },
+   "empty": "Enter your pay and tick an event to see your plan."
   },
   {
    "slug": "company-car-perquisite-calculator",

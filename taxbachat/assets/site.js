@@ -21,10 +21,19 @@
     if (n < 0) return "−" + TB.inr(-n, long);
     if (!long && n >= 1e7) {
       var c = n / 1e7;
-      return "₹" + (Math.round(c * 100) / 100).toLocaleString("en-IN") + " crore";
+      return "₹" + (c >= 1e15 ? grp(Math.round(c)) : (Math.round(c * 100) / 100).toLocaleString("en-IN")) + " crore";
     }
-    return "₹" + n.toLocaleString("en-IN");
+    return "₹" + grp(n);
   };
+  // Indian grouping at any size (toLocaleString loses digits above 1e15, so the big ones are grouped by hand).
+  function grp(n) {
+    if (n < 1e15) return n.toLocaleString("en-IN");
+    var s; try { s = BigInt(n).toString(); } catch (e) { return String(n); }
+    var t = s.slice(-3), r = s.slice(0, -3);
+    while (r.length > 2) { t = r.slice(-2) + "," + t; r = r.slice(0, -2); }
+    return (r ? r + "," : "") + t;
+  }
+  TB.grp = grp;
 
   function readList() {
     try {
@@ -78,10 +87,20 @@
     b.onclick = function () { if (n.parentNode) n.parentNode.removeChild(n); };
     n.appendChild(b); document.body.appendChild(n);
   };
-  TB.fullNotice = function () { TB.notice("Your browser storage is full: changes on this page won't be saved."); };
+  // Why a save failed: "full" when the browser reports no room left, otherwise "off" (storage switched off or blocked).
+  TB.whyNoSave = function (e) {
+    var q = function (x) { return !!x && (x.name === "QuotaExceededError" || x.name === "NS_ERROR_DOM_QUOTA_REACHED" || x.code === 22 || x.code === 1014); };
+    if (e && q(e)) return "full";
+    try { localStorage.setItem("tb-probe", "1"); localStorage.removeItem("tb-probe"); return "full"; }
+    catch (e2) { return q(e2) ? "full" : "off"; }
+  };
+  TB.fullNotice = function (e) {
+    TB.notice(TB.whyNoSave(e) === "full" ? "Your browser storage is full: changes on this page won't be saved."
+      : "This browser can't save anything here (storage is switched off or blocked), so changes on this page won't be saved.");
+  };
   TB.setTheme = function (t) {
     root.setAttribute("data-theme", t);
-    try { localStorage.setItem("tb-theme", t); } catch (e) { TB.fullNotice(); }
+    try { localStorage.setItem("tb-theme", t); } catch (e) { TB.fullNotice(e); }
     paintTheme();
   };
   // Tax year: the picker in the header stores tb-year. TB.tax uses it when a calculation names no year; a
@@ -89,10 +108,12 @@
   var YRS = ["2026-27", "2025-26", "2024-25"];
   TB.years = YRS;
   var tmpYear = null;   // a year from a shared link, for this page view only
+  var memYear = null;   // a year picked when the browser would not save it: kept for this page view
   TB.yc = 0;            // counts reads, so a tool can tell whether its answer uses the year
   TB.year = function () {
     TB.yc++;
     if (tmpYear) return tmpYear;
+    if (memYear) return memYear;
     var y = null;
     try { y = localStorage.getItem("tb-year"); } catch (e) {}
     return YRS.indexOf(y) >= 0 ? y : YRS[0];
@@ -106,7 +127,7 @@
       if (!n) {
         n = document.createElement("div");
         n.id = "yrnote"; n.className = "yrnote"; n.setAttribute("role", "status");
-        var h = document.querySelector("body > .w");
+        var h = document.querySelector("body > header, body > .w");
         if (h && h.parentNode) h.parentNode.insertBefore(n, h.nextSibling);
         else document.body.insertBefore(n, document.body.firstChild);
       }
@@ -120,9 +141,14 @@
   }
   TB.setYear = function (y, once) {
     if (YRS.indexOf(y) < 0) y = YRS[0];
-    tmpYear = null;
+    tmpYear = null; memYear = null;
     if (once) { tmpYear = y; paintYear(true); return; }
-    try { localStorage.setItem("tb-year", y); } catch (e) { TB.fullNotice(); }
+    try { localStorage.setItem("tb-year", y); }
+    catch (e) {
+      memYear = y;
+      TB.notice(TB.whyNoSave(e) === "full" ? "Your browser storage is full, so this year choice can't be saved. It applies until you leave this page."
+        : "This year choice can't be saved in this browser. It applies until you leave this page.");
+    }
     paintYear(true);
   };
   document.addEventListener("change", function (e) { if (e.target && e.target.id === "tb-yr") TB.setYear(e.target.value); });
@@ -151,6 +177,41 @@
     d.removeAttribute("open");
     d.querySelector("summary").focus();
   });
+  // Segment groups (div.seg of toggle buttons): one Tab stop per group (roving tabindex) and the arrow keys,
+  // Home and End move the choice, as a radio group does. Buttons keep aria-pressed.
+  function rove(seg) {
+    var bs = seg.querySelectorAll("button");
+    if (!bs.length) return;
+    var on = seg.querySelector('button[aria-pressed="true"]') || bs[0];
+    [].forEach.call(bs, function (b) { b.tabIndex = b === on ? 0 : -1; });
+  }
+  function roveAll() { document.querySelectorAll(".seg").forEach(rove); }
+  document.addEventListener("keydown", function (e) {
+    var b = e.target && e.target.closest && e.target.closest(".seg button");
+    if (!b || e.altKey || e.ctrlKey || e.metaKey) return;
+    var k = e.key, bs = [].slice.call(b.parentNode.querySelectorAll("button")), i = bs.indexOf(b), j;
+    if (k === "ArrowRight" || k === "ArrowDown") j = (i + 1) % bs.length;
+    else if (k === "ArrowLeft" || k === "ArrowUp") j = (i - 1 + bs.length) % bs.length;
+    else if (k === "Home") j = 0;
+    else if (k === "End") j = bs.length - 1;
+    else return;
+    e.preventDefault();
+    if (j === i) return;
+    bs[j].tabIndex = 0; bs[j].focus();
+    bs[j].click();
+    rove(b.parentNode);
+  });
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", roveAll); else roveAll();
+  try {
+    new MutationObserver(function (ms) {
+      var seen = [];
+      ms.forEach(function (m) {
+        var t = m.target, s = m.type === "attributes" ? t.closest && t.closest(".seg") : null;
+        if (s && seen.indexOf(s) < 0) { seen.push(s); rove(s); }
+        else if (m.type === "childList") roveAll();
+      });
+    }).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ["aria-pressed"] });
+  } catch (e) {}
   TB.saveList = function () {
     try {
       localStorage.setItem("tb-list", JSON.stringify(TB.list));

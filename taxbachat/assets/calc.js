@@ -197,6 +197,7 @@
     ids.forEach(function (id) { F[id].value = ""; });
     seg("age", 0); seg("emp", "pvt"); seg("city", "big"); seg("parsen", "no");
     render();
+    try { localStorage.removeItem("tb-calc"); } catch (x) {}
   });
   try {
     var saved = JSON.parse(localStorage.getItem("tb-calc") || "null");

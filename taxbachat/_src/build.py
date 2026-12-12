@@ -599,14 +599,14 @@ def header():
     cols = "".join(f'<div><b>{E(g)}</b>' + "".join(f'<a href="{h}">{yr(t)}</a>' for h, t in xs) + "</div>"
                    for g, xs in menu_links() if xs)
     _HEADER.append(
-        f'<div class="w"><div class="bar"><a class="logo" href="{B}">{LOGO}{C.SITE_NAME}</a>'
+        f'<a class="skip" href="#main">Skip to content</a><header><div class="w"><div class="bar"><a class="logo" href="{B}">{LOGO}{C.SITE_NAME}</a>'
         f'<nav class="links" aria-label="Site">{links}{mine}'
         f'<details class="menu"><summary>Menu</summary><div class="mp">{cols}</div></details>'
         f'<select class="yr" id="tb-yr" aria-label="Tax year for the calculators" title="Tax year for the calculators">'
         f'<option value="2026-27">2026-27</option><option value="2025-26">2025-26</option>'
         f'<option value="2024-25">2024-25</option></select>'
         f'<button class="theme" id="theme" type="button" aria-label="Dark theme" aria-pressed="false"></button>'
-        f'</nav></div></div>')
+        f'</nav></div></div></header>')
     return _HEADER[0]
 
 
@@ -660,6 +660,7 @@ def page(rel, title, desc, body, scripts=(), ld=None, lang="en-IN", head="", kin
                   for f in ("barlow-latin-400-normal.woff2", "barlow-latin-600-normal.woff2"))
     js = "".join(f'<script src="{ASSETS[s]}" defer></script>' for s in ("site.js",) + tuple(scripts))
     ldj = (f'<script type="application/ld+json">{jdump(ld)}</script>' if ld else "")
+    body_m = re.sub(r"<main(?![^>]*\bid=)", '<main id="main" tabindex="-1"', body, count=1)
     doc = (
         f'<!DOCTYPE html><html lang="en-IN" data-base="{C.BASE}" data-site="{C.SITE}"><head><meta charset="utf-8">'
         f'<meta name="viewport" content="width=device-width,initial-scale=1">'
@@ -671,7 +672,7 @@ def page(rel, title, desc, body, scripts=(), ld=None, lang="en-IN", head="", kin
         f'<link rel="icon" href="{ASSETS["favicon.svg"]}" type="image/svg+xml">'
         f'<link rel="manifest" href="{C.BASE}manifest.webmanifest"><link rel="apple-touch-icon" href="{C.BASE}assets/icon-192.png">{pre}'
         f'<link rel="stylesheet" href="{ASSETS["site.css"]}">{head}{ldj}</head>'
-        f'<body>{header()}{body}{footer()}{js}</body></html>\n'
+        f'<body>{header()}{body_m}{footer()}{js}</body></html>\n'
     )
     write(rel + ("index.html" if rel == "" or rel.endswith("/") else ""), doc)
     if not rel.startswith("embed/") and rel != "offline/":  # embeddable widgets are noindex and stay out of the sitemap
@@ -1730,7 +1731,7 @@ def bullets_html(items):
 
 
 def table_html(head, rows, cls=""):
-    th = "".join(f"<th>{h}</th>" for h in head)
+    th = "".join(f"<th>{h or '<span class=vh>Item</span>'}</th>" for h in head)
     tb = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows)
     return f'<div class="tscroll"><table class="tt {cls}"><thead><tr>{th}</tr></thead><tbody>{tb}</tbody></table></div>'
 
@@ -1874,7 +1875,8 @@ def build_tool(t):
     form = (f'<form class="plate" id="tf" data-tool="{t["slug"]}" autocomplete="off" onsubmit="return false">{t["form"]}'
             f'<p class="small tfoot"><button class="lnk" id="treset" type="button">Start again</button>'
             f'<button class="lnk" id="tkeep" type="button" hidden>Save to my profile</button></p></form>'
-            f'<noscript><p class="plate small">This calculator needs JavaScript. The explanation below works without it.</p></noscript>')
+            f'<noscript><p class="plate small">This calculator needs JavaScript. The explanation below works without it.</p></noscript><p class="plate small" id="tnoload" role="status">This calculator didn’t load. Reload the page; if it still doesn’t work, check your connection.</p>'
+            f'<noscript><style>#tnoload{{display:none}}</style></noscript>')
     out = t.get("out") or tool_out(t)
     secs = "".join(f'<section><h2>{h}</h2>{x}</section>' for h, x in t.get("sections", []))
     rel = [BYSLUG[r] for r in t.get("related", [])]

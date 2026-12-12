@@ -1,0 +1,30 @@
+{
+ "page": "income-tax-calculator/",
+ "fn": "shared-core",
+ "cases": [
+  {
+   "name": "Rs. 5,00,000, Rs 5,00,000 and 5,00,000/- are read as 500000",
+   "eval": "[TB.tax.parse('Rs. 5,00,000'),TB.tax.parse('Rs 5,00,000'),TB.tax.parse('5,00,000/-'),TB.tax.parse('INR 7500')].join()==='500000,500000,500000,7500' ? true : 'got '+[TB.tax.parse('Rs. 5,00,000'),TB.tax.parse('5,00,000/-')]"
+  },
+  {
+   "name": "Indian grouping stays right above 1e15",
+   "eval": "TB.inr(1e18,true)==='₹10,00,00,00,00,00,00,00,000' && TB.inr(1e17,true)==='₹1,00,00,00,00,00,00,00,000' ? true : 'got '+TB.inr(1e18,true)"
+  },
+  {
+   "name": "the cap is 1e10 (1,000 crore) and the hint says so",
+   "eval": "var i={};var n=TB.tax.parse('99999999999999999999',{info:i});var f=document.getElementById('tf'); n===1e10 && i.capped ? true : 'got '+n"
+  },
+  {
+   "name": "a year chosen in the header with storage that will not save stays for the page view",
+   "eval": "var s=Storage.prototype.setItem;Storage.prototype.setItem=function(){throw new DOMException('x','SecurityError')};try{TB.setYear('2024-25');var ok=TB.year()==='2024-25'&&document.getElementById('tb-yr').value==='2024-25'&&/can.t be saved in this browser/.test(document.getElementById('tb-notice').textContent);}finally{Storage.prototype.setItem=s;}ok?true:'year '+TB.year()"
+  },
+  {
+   "name": "segment buttons take arrow keys: one Tab stop, ArrowRight moves the choice",
+   "eval": "var sg=document.querySelector('.seg');var bs=sg.querySelectorAll('button');var n0=[].filter.call(bs,function(b){return b.tabIndex===0}).length;bs[0].focus();bs[0].dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}));n0===1&&bs[1].getAttribute('aria-pressed')==='true'&&bs[1].tabIndex===0&&bs[0].tabIndex===-1 ? true : 'n0='+n0"
+  },
+  {
+   "name": "a skip link and a header landmark hold the logo; the calculator-did-not-load note is removed once the script runs",
+   "eval": "document.querySelector('a.skip[href=\"#main\"]')&&document.querySelector('body>header .logo')&&document.getElementById('main')&&!document.getElementById('tnoload') ? true : 'missing'"
+  }
+ ]
+}

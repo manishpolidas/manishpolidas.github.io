@@ -1,0 +1,10 @@
+{
+ "page": "emi-calculator/",
+ "fn": "rate-cap",
+ "cases": [
+  {
+   "name": "a huge number in a % field is capped at 100 before the amount cap applies",
+   "eval": "var f=document.getElementById('tf'),e=[].filter.call(f.querySelectorAll('input[data-dec]'),function(i){var l=i.parentNode.querySelector('label');return l&&/%|rate/i.test(l.textContent)})[0];e.value='99999999999999';var v=TB.T.read(f);var h=e.parentNode.querySelector('.fhint');v[e.id]===100&&/100%/.test(h.textContent)?true:'got '+v[e.id]+' '+(h&&h.textContent)"
+  }
+ ]
+}

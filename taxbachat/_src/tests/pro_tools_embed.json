@@ -64,7 +64,7 @@
   },
   {
    "name": "page chrome is hidden: no header bar or footer is visible, and it is marked noindex",
-   "eval": "var h=document.querySelector('body>div.w'),f=document.querySelector('body>footer');(getComputedStyle(h).display==='none'&&getComputedStyle(f).display==='none'&&document.querySelector('meta[name=robots][content=noindex]'))?true:'chrome visible'"
+   "eval": "var h=document.querySelector('body>header,body>div.w'),f=document.querySelector('body>footer');(getComputedStyle(h).display==='none'&&getComputedStyle(f).display==='none'&&document.querySelector('meta[name=robots][content=noindex]'))?true:'chrome visible'"
   }
  ]
 }

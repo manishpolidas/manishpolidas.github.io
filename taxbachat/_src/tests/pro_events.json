@@ -1,0 +1,94 @@
+{
+ "page": "pro-life-events-plan/",
+ "fn": "pro-life-events-plan",
+ "cases": [
+  {
+   "name": "Nothing typed: no plan",
+   "eval": "(function(){var x=TB.pro.events({hra:0,epfEr:0});var r=x.empty===true;return r===true||'got '+JSON.stringify(r);})()"
+  },
+  {
+   "name": "Job switch, 16 lakh CTC, old employer paid 6 lakh in 6 months, no details given to the new one: tax on the combined 13,61,600 is 75,910; the old employer deducts nil (12 lakh a year is under the rebate line), the new one 50,560, so 25,351 is left to pay at filing",
+   "eval": "(function(){var x=TB.pro.events({ctc:1600000,basic:640000,hra:0,epfEr:76800,epf:76800,regime:\"new\",evJob:true,evJobMonths:6,evJobPrev:600000});var r=(x.events[0].cash===25351&&x.events[0].undeclared===25351&&x.events[0].steps[3][2]===75910&&x.events[0].steps[5][2]===50560)||[x.events[0].cash,x.events[0].steps.map(function(s){return s[2]}).join()];return r===true||'got '+JSON.stringify(r);})()"
+  },
+  {
+   "name": "Job switch with the previous salary given to the new employer: nothing left to pay at filing, and no action to take",
+   "eval": "(function(){var x=TB.pro.events({ctc:1600000,basic:640000,hra:0,epfEr:76800,epf:76800,regime:\"new\",evJob:true,evJobMonths:6,evJobPrev:600000,evJobDecl:true});var r=x.events[0].cash===0&&x.events[0].undeclared===25351&&x.actions.length===0;return r===true||'got '+JSON.stringify(r);})()"
+  },
+  {
+   "name": "The action to give the previous salary is a rough interest estimate: 3% of the 25,351 gap = 761",
+   "eval": "(function(){var x=TB.pro.events({ctc:1600000,basic:640000,hra:0,epfEr:76800,epf:76800,regime:\"new\",evJob:true,evJobMonths:6,evJobPrev:600000});var r=x.actions.length===1&&x.actions[0].id==='events-prev-salary'&&x.actions[0].rupees===761&&x.saving===761;return r===true||'got '+JSON.stringify(r);})()"
+  },
+  {
+   "name": "Joining bonus of 2 lakh when the new-employer pay is taxed at the 30% slab plus 4% cess: 2,00,000 x 15.6% = 31,200 at the actual marginal rate; the step shows the tax paid on a bonus that may have to be repaid",
+   "eval": "(function(){var x=TB.pro.events({ctc:1600000,basic:640000,hra:0,epfEr:76800,epf:76800,regime:\"new\",evJob:true,evJobMonths:6,evJobPrev:600000,evJobSign:200000,evJobClaw:true});var r=x.events[0].steps[8][2]===31200;return r===true||'got '+JSON.stringify(r);})()"
+  },
+  {
+   "name": "Bonus 3 lakh, can be paid this or next year, 10% rise from July: paying this year is cheaper by 9,890, so the action is to ask for it this year",
+   "eval": "(function(){var x=TB.pro.events({ctc:2400000,basic:960000,hra:384000,epfEr:115200,epf:115200,rent:360000,city:\"metro\",age:33,c80:20000,evBonus:true,evBonusAmt:300000,evBonusFlex:true,evBonusRise:10,evBonusMonth:7});var r=x.actions.length===1&&x.actions[0].id==='events-bonus-timing'&&x.actions[0].rupees===9890&&/this year/.test(x.actions[0].title);return r===true||'got '+JSON.stringify(r);})()"
+  },
+  {
+   "name": "Bonus with no pay rise: same tax in both years, so no timing action",
+   "eval": "(function(){var x=TB.pro.events({ctc:2400000,basic:960000,epfEr:115200,epf:115200,regime:\"new\",hra:0,evBonus:true,evBonusAmt:200000,evBonusFlex:true,evBonusRise:0});var r=x.actions.length===0&&x.events[0].change===52510;return r===true||'got '+JSON.stringify(r);})()"
+  },
+  {
+   "name": "Move from a big city to an elsewhere city, 6 months each, rent 3.6 lakh then 6 lakh a year, basic 9.6 lakh, HRA 3.84 lakh, old regime: HRA exemption 2,64,000 before; 1,32,000 + 1,92,000 = 3,24,000 after; tax 18,720 lower",
+   "eval": "(function(){var x=TB.pro.events({ctc:2400000,basic:960000,hra:384000,epfEr:115200,epf:115200,rent:360000,city:\"metro\",age:33,c80:20000,regime:\"old\",evMove:true,evMoveMonths:6,evMoveRent:600000,evMoveCity:\"other\"});var r=(x.events[0].change===-18720&&x.events[0].steps[0][2]===264000&&x.events[0].steps[1][2]===132000&&x.events[0].steps[2][2]===192000&&x.events[0].steps[3][2]===324000)||x.events[0].change;return r===true||'got '+JSON.stringify(r);})()"
+  },
+  {
+   "name": "Marriage, old regime, nothing declared for health: no change in tax from marriage itself; adding spouse to the policy fills the 25,000 limit = 7,800 saved at 31.2%",
+   "eval": "(function(){var x=TB.pro.events({ctc:2400000,basic:960000,hra:384000,epfEr:115200,epf:115200,rent:360000,city:\"metro\",age:33,c80:20000,regime:\"old\",evMarry:true,evMarryInc:1200000});var r=x.events[0].change===0&&x.saving===7800&&x.actions[0].id==='d80self';return r===true||'got '+JSON.stringify(r);})()"
+  },
+  {
+   "name": "Marriage in the new regime: the 80D move is not recommended (0 saved), and it is shown as skipped, not as a saving",
+   "eval": "(function(){var x=TB.pro.events({ctc:2400000,basic:960000,hra:384000,epfEr:115200,epf:115200,rent:360000,city:\"metro\",age:33,c80:20000,regime:\"new\",evMarry:true});var r=x.saving===0&&x.skipped.length===1&&x.skipped[0].id==='d80s';return r===true||'got '+JSON.stringify(r);})()"
+  },
+  {
+   "name": "New daughter, old regime, 1 lakh to Sukanya Samriddhi and the 80D limit filled: 7,800 + 4,617 = 12,417 (the 80C room shared with PF leaves 14,800 of room, so the 1 lakh counts only 14,800)",
+   "eval": "(function(){var x=TB.pro.events({ctc:2400000,basic:960000,hra:384000,epfEr:115200,epf:115200,rent:360000,city:\"metro\",age:33,c80:20000,regime:\"old\",evChild:true,evChildGirl:true,evChildSsy:100000});var r=(x.saving===12417&&x.actions.map(function(a){return a.id}).join()==='d80self,events-ssy'&&x.events[0].steps[3][2]===14800)||x.saving;return r===true||'got '+JSON.stringify(r);})()"
+  },
+  {
+   "name": "Buying a home, old regime, 75 lakh at 8.5% for 20 years, 6 months of EMI, home finished, rent stops after 6 months, 3 lakh stamp duty: rent stopping adds 56,160 of tax (HRA lost); claiming interest, principal and stamp duty saves 67,017",
+   "eval": "(function(){var x=TB.pro.events({ctc:2400000,basic:960000,hra:384000,epfEr:115200,epf:115200,rent:360000,city:\"metro\",age:33,c80:20000,regime:\"old\",evHome:true,evHomeLoan:7500000,evHomeRate:8.5,evHomeTenure:20,evHomeMonths:6,evHomeDone:true,evHomeRentMonths:6,evHomeStamp:300000});var r=(x.events[0].change===56160&&x.saving===67017&&x.actions[0].id==='events-home')||[x.events[0].change,x.saving];return r===true||'got '+JSON.stringify(r);})()"
+  },
+  {
+   "name": "EMI on 75 lakh at 8.5% for 20 years is 65,087 a month; 6 months of interest 3,17,467, principal 73,053",
+   "eval": "(function(){var x=TB.pro.events({ctc:2400000,basic:960000,hra:384000,epfEr:115200,epf:115200,rent:360000,city:\"metro\",age:33,c80:20000,regime:\"old\",evHome:true,evHomeLoan:7500000,evHomeRate:8.5,evHomeTenure:20,evHomeMonths:6,evHomeDone:true,evHomeRentMonths:6});var r=(x.events[0].steps[0][2]===65087&&x.events[0].steps[1][2]===317467&&x.events[0].steps[2][2]===73053)||x.events[0].steps.map(function(s){return s[2]}).join();return r===true||'got '+JSON.stringify(r);})()"
+  },
+  {
+   "name": "Home not finished yet: interest, principal are not claimed this year (pre-construction interest comes in five parts later), so no action",
+   "eval": "(function(){var x=TB.pro.events({ctc:2400000,basic:960000,hra:384000,epfEr:115200,epf:115200,rent:360000,city:\"metro\",age:33,c80:20000,regime:\"old\",evHome:true,evHomeLoan:7500000,evHomeRate:8.5,evHomeTenure:20,evHomeMonths:6,evHomeDone:false,evHomeRentMonths:6});var r=x.saving===0&&x.actions.length===0;return r===true||'got '+JSON.stringify(r);})()"
+  },
+  {
+   "name": "Parents moving in, senior, old regime: 80D parents 50,000 limit = 15,600; 80DDB treatment 1.5 lakh less 20,000 paid back = 1,30,000, capped at 1,00,000 = 31,200; total 46,800",
+   "eval": "(function(){var x=TB.pro.events({ctc:2400000,basic:960000,hra:384000,epfEr:115200,epf:115200,rent:360000,city:\"metro\",age:33,c80:20000,regime:\"old\",evPar:true,evParPrem:50000,parSenior:true,evParDdb:150000,evParRecv:20000});var r=(x.saving===46800&&x.actions.map(function(a){return a.id+':'+a.rupees}).join()==='events-ddb:31200,d80par:15600')||x.actions.map(function(a){return a.id+':'+a.rupees}).join();return r===true||'got '+JSON.stringify(r);})()"
+  },
+  {
+   "name": "Leaving mid-year, 10 years, last basic 80,000, covered by the gratuity law, gratuity 15 lakh: tax-free is the least of 20 lakh, 15/26 x 80,000 x 10 = 4,61,538 and 15 lakh; taxable 10,38,462. Leave encashment 4 lakh is under the limits: tax-free",
+   "eval": "(function(){var x=TB.pro.events({ctc:2400000,basic:960000,epfEr:115200,epf:115200,regime:\"new\",hra:0,evLeave:true,evLeaveMonths:6,evLeaveGrat:1500000,evLeaveYears:10,evLeaveBasic:80000,evLeaveCovered:true,evLeaveLeave:400000,evLeaveEpf:600000,evLeaveEpfTax:150000,evLeaveEpfYears:6});var r=(x.events[0].steps[1][2]===461538&&x.events[0].steps[2][2]===1038462&&x.events[0].steps[3][2]===400000&&x.events[0].steps[4][2]===0&&x.events[0].steps[5][2]===0)||x.events[0].steps.map(function(s){return s[2]}).join();return r===true||'got '+JSON.stringify(r);})()"
+  },
+  {
+   "name": "PF withdrawn after 6 years: tax-free, no EPF action; after 3 years the 1.5 lakh employer share and interest is taxed and the action to keep the PF appears",
+   "eval": "(function(){var x=TB.pro.events({ctc:2400000,basic:960000,epfEr:115200,epf:115200,regime:\"new\",hra:0,evLeave:true,evLeaveMonths:6,evLeaveEpf:600000,evLeaveEpfTax:150000,evLeaveEpfYears:3});var r=x.actions.some(function(a){return a.id==='events-epf'})&&x.events[0].steps[5][2]===150000;return r===true||'got '+JSON.stringify(r);})()"
+  },
+  {
+   "name": "Back pay of 2 lakh with 10 lakh income in the year before: relief under 89(1) is worth about 54,905 and its action id is events-arrears-relief",
+   "eval": "(function(){var x=TB.pro.events({ctc:2400000,basic:960000,hra:384000,epfEr:115200,epf:115200,rent:360000,city:\"metro\",age:33,c80:20000,evLeave:true,evLeaveMonths:6,evLeaveGrat:1500000,evLeaveYears:10,evLeaveBasic:80000,evLeaveCovered:true,evLeaveLeave:400000,evLeaveEpf:600000,evLeaveEpfTax:150000,evLeaveEpfYears:3,evLeaveArr:200000,evLeaveArrInc:1000000});var r=x.actions.some(function(a){return a.id==='events-arrears-relief'&&a.rupees===54905});return r===true||'got '+JSON.stringify(r);})()"
+  },
+  {
+   "name": "Citizen leaving for work abroad, 150 days in India: under 182, so non-resident; Indian salary for 5 months only: tax 28,808 against 7,72,824 if resident with 30 lakh of foreign pay",
+   "eval": "(function(){var x=TB.pro.events({ctc:2400000,basic:960000,hra:384000,epfEr:115200,epf:115200,rent:360000,city:\"metro\",age:33,c80:20000,evAbroad:true,evAbroadMonths:5,evAbroadDays:150,evAbroadPrior:1460,evAbroadCit:true,evAbroadFor:3000000});var r=x.events[0].resident===false&&x.events[0].asNr===28808&&x.events[0].asRes===772824;return r===true||'got '+JSON.stringify(r);})()"
+  },
+  {
+   "name": "Not a citizen leaving for work, 90 days in India this year and 1,460 in the four years before: 60 + 365 test makes the person resident",
+   "eval": "(function(){var x=TB.pro.events({ctc:2400000,basic:960000,epfEr:115200,epf:115200,regime:\"new\",evAbroad:true,evAbroadMonths:7,evAbroadDays:90,evAbroadPrior:1460,evAbroadFor:2000000});var r=x.events[0].resident===true;return r===true||'got '+JSON.stringify(r);})()"
+  },
+  {
+   "name": "The saving is the sum of the listed actions' rupees, and every action has a stable id, in a plan with marriage, a child and parents",
+   "eval": "(function(){var x=TB.pro.events({ctc:2400000,basic:960000,hra:384000,epfEr:115200,epf:115200,rent:360000,city:\"metro\",age:33,c80:20000,regime:\"old\",evMarry:true,evChild:true,evChildGirl:true,evChildSsy:100000,evPar:true,parSenior:true,evParPrem:50000});var r=(x.saving===28017&&x.actions.reduce(function(t,a){return t+a.rupees},0)===x.saving&&x.actions.map(function(a){return a.id}).sort().join()==='d80par,d80self,events-ssy')||x.saving;return r===true||'got '+JSON.stringify(r);})()"
+  },
+  {
+   "name": "Result follows the header year: the engine takes the year as its second argument",
+   "eval": "(function(){var x=TB.pro.events({ctc:2400000,basic:960000,hra:384000,epfEr:115200,epf:115200,rent:360000,city:\"metro\",age:33,c80:20000,regime:\"old\",evMarry:true});var r=(function(){var y=TB.pro.events({ctc:2400000,basic:960000,hra:384000,epfEr:115200,epf:115200,rent:360000,city:\"metro\",age:33,c80:20000,regime:\"old\",evMarry:true},'2025-26');return y.year==='2025-26'&&y.events.length===1;})();return r===true||'got '+JSON.stringify(r);})()"
+  }
+ ]
+}

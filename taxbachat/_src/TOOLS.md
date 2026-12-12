@@ -264,12 +264,7 @@ any folder). Look at your pages at 390px and 1280px wide before you finish.
   `site.js`, `tax.js`, `tools.js`, `hub.js`, `data/`, `TOOLS.md` or another agent's files. If you need a change to
   them, work around it in your own files and describe the change in your report.
 - The built site outside `_src/` is never committed by you: `git add` your files by name, never `git add -A`.
-- Commit on the branch you are on; don't push, merge, rebase or switch branches. End each commit message with:
-
-```
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01JbQBsphR5FRnXScjrsa2qJ
-```
+- Commit on the branch you are on; don't push, merge, rebase or switch branches. End each commit message with the attribution lines your brief gives you.
 
 ## Planned calculators and pages
 

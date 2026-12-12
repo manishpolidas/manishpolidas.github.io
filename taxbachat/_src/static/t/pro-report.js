@@ -248,15 +248,22 @@
   // Tracker (tb-pro-track) and scenarios (tb-pro-scenarios) are optional and written by other pages; read only what is plainly there.
   function trackLine(t) {
     if (!t || typeof t !== "object") return "";
-    var st = String(t.status || (t.summary && t.summary.status) || "").toLowerCase();
+    var so = t.status && typeof t.status === "object" ? t.status : null;
+    if (so && typeof so.onTrack === "boolean") {
+      var bb = num(so.behindBy);
+      return so.onTrack || bb <= 0 ? "Year tracker: on track." : "Year tracker: behind plan by about " + M(bb) + ".";
+    }
+    var st = so ? "" : String(t.status || (t.summary && t.summary.status) || "").toLowerCase();
     var b = num(t.behind != null ? t.behind : t.summary && t.summary.behind);
     if (/behind|late|short/.test(st) || b > 0) return "Year tracker: behind plan" + (b > 0 ? " by about " + M(b) : "") + ".";
-    if (/track|ahead|ok|on/.test(st)) return "Year tracker: on track.";
+    if (/^(on[ -]?track|ahead|ok|done)/.test(st)) return "Year tracker: on track.";
     return "Year tracker: saved on this device; open it for the current status.";
   }
   function scenLine(c) {
     if (!c || typeof c !== "object") return "";
     var ch = c.chosen != null ? c.chosen : c.choice != null ? c.choice : c.pick;
+    if (typeof ch === "number" && Array.isArray(c.list)) ch = c.list[ch];
+    else if (typeof ch === "string" && Array.isArray(c.list)) { for (var i = 0; i < c.list.length; i++) if (c.list[i] && (c.list[i].id === ch || c.list[i].name === ch)) { ch = c.list[i]; break; } }
     var nm = ch && typeof ch === "object" ? (ch.name || ch.title || ch.label) : ch;
     return nm ? "Scenario chosen: " + String(nm).slice(0, 120) + "." : "";
   }

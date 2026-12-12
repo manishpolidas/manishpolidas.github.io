@@ -1,0 +1,78 @@
+{
+ "page": "pro-plan-tracker/",
+ "fn": "pro-plan-tracker",
+ "cases": [
+  {
+   "name": "No pay entered: nothing to track",
+   "eval": "(function(){var x=TB.pro.track({year:'2026-27'});return (x.empty===true&&x.noPay===true)||'got '+JSON.stringify(x).slice(0,80);})()"
+  },
+  {
+   "name": "Pay but no plan saved and nothing declared: no rows, noPlan flag, on track",
+   "eval": "(function(){var x=TB.pro.track({ctc:2400000,basic:960000,epf:115200,epfEr:115200,regime:'old',year:'2026-27',trkMonths:6});return (x.rows.length===0&&x.noPlan===true&&x.hasPlan===false&&x.status.onTrack===true&&x.status.behindBy===0)||'got '+JSON.stringify(x.rows)+x.noPlan;})()"
+  },
+  {
+   "name": "Everything paid to plan at month 6: rent exactly at pace (180,000 of 360,000) is on track, the rest done, nothing behind",
+   "eval": "(function(){var x=TB.pro.track(Object.assign({ctc:2400000,basic:960000,hra:384000,epfEr:115200,epf:115200,rent:360000,city:\"metro\",age:34,regime:\"old\",c80:34800,nps1b:50000,d80self:25000,year:\"2026-27\",trkMonths:6},{trkPaidC80:34800,trkPaidNps:50000,trkPaidD80s:25000,trkPaidRent:180000,trkProofC80:true,trkProofNps:true,trkProofD80s:true,trkProofRent:true}));var s=x.rows.map(function(r){return r.key+':'+r.status}).join();return (s==='c80:done,d80s:done,nps:done,rent:on track'&&x.behind.length===0&&x.status.onTrack===true&&x.saving===0)||s+' '+x.saving;})()"
+  },
+  {
+   "name": "Behind in 80C in month 10: 5,000 of 34,800 paid, year gap 29,800; at the 30% slab plus 4% cess that gap costs about 29,800 x 31.2% = 9,298",
+   "eval": "(function(){var x=TB.pro.track(Object.assign({ctc:2400000,basic:960000,hra:384000,epfEr:115200,epf:115200,rent:360000,city:\"metro\",age:34,regime:\"old\",c80:34800,nps1b:50000,d80self:25000,year:\"2026-27\",trkMonths:10},{trkPaidC80:5000,trkPaidNps:50000,trkPaidD80s:25000,trkPaidRent:300000}));var r=x.rows.filter(function(r){return r.key==='c80'})[0];return (r.status==='behind'&&r.yearGap===29800&&Math.abs(r.taxIfNone-9298)<=60&&x.behindBy>=29800)||JSON.stringify(r);})()"
+  },
+  {
+   "name": "Catch-up in month 8: 29,800 over the 4 months left is 7,450 a month; with 0 months left it is paid in one go",
+   "eval": "(function(){var x=TB.pro.track(Object.assign({ctc:2400000,basic:960000,hra:384000,epfEr:115200,epf:115200,rent:360000,city:\"metro\",age:34,regime:\"old\",c80:34800,nps1b:50000,d80self:25000,year:\"2026-27\",trkMonths:8},{trkPaidC80:5000}));var r=x.rows.filter(function(r){return r.key==='c80'})[0];var y=TB.pro.track(Object.assign({ctc:2400000,basic:960000,hra:384000,epfEr:115200,epf:115200,rent:360000,city:\"metro\",age:34,regime:\"old\",c80:34800,nps1b:50000,d80self:25000,year:\"2026-27\",trkMonths:6},{trkMonths:12,trkPaidC80:5000}));var r2=y.rows.filter(function(r){return r.key==='c80'})[0];return (r.perMonth===7450&&r2.perMonth===29800&&r2.need===29800)||r.perMonth+' '+r2.perMonth;})()"
+  },
+  {
+   "name": "Lump sum before January is not due yet, not behind",
+   "eval": "(function(){var x=TB.pro.track(Object.assign({ctc:2400000,basic:960000,hra:384000,epfEr:115200,epf:115200,rent:360000,city:\"metro\",age:34,regime:\"old\",c80:34800,nps1b:50000,d80self:25000,year:\"2026-27\",trkMonths:5},{trkPaidC80:34800,trkPaidD80s:25000,trkPaidRent:150000}));var r=x.rows.filter(function(r){return r.key==='nps'})[0];return (r.status==='not due yet'&&r.gapNow===0&&x.behind.length===0)||JSON.stringify(r);})()"
+  },
+  {
+   "name": "TDS far too low (40,000 in 8 months): the monthly cut must rise by more than 30%, level jump",
+   "eval": "(function(){var x=TB.pro.track(Object.assign({ctc:2400000,basic:960000,hra:384000,epfEr:115200,epf:115200,rent:360000,city:\"metro\",age:34,regime:\"old\",c80:34800,nps1b:50000,d80self:25000,year:\"2026-27\",trkMonths:8},{trkTds:40000,trkPaidC80:34800,trkPaidNps:50000,trkPaidD80s:25000,trkPaidRent:240000,trkProofC80:true,trkProofNps:true,trkProofD80s:true,trkProofRent:true}));var t=x.tds;return (t.level==='jump'&&t.perMonth>t.run*1.3&&t.run===5000&&t.msgs.length>0&&x.status.onTrack===false)||JSON.stringify(t);})()"
+  },
+  {
+   "name": "TDS far too high (500,000 in 8 months): refund likely, and the refund is deducted-at-pace less the tax owed",
+   "eval": "(function(){var x=TB.pro.track(Object.assign({ctc:2400000,basic:960000,hra:384000,epfEr:115200,epf:115200,rent:360000,city:\"metro\",age:34,regime:\"old\",c80:34800,nps1b:50000,d80self:25000,year:\"2026-27\",trkMonths:8},{trkTds:500000,trkPaidC80:34800,trkPaidNps:50000,trkPaidD80s:25000,trkPaidRent:240000,trkProofC80:true,trkProofNps:true,trkProofD80s:true,trkProofRent:true}));var t=x.tds;return (t.level==='refund'&&t.refund===t.atPace-x.taxProj&&t.refund>0&&t.perMonth===0)||JSON.stringify(t);})()"
+  },
+  {
+   "name": "January rescue, old regime: switches on by itself in month 9; options are ranked by tax saved per rupee then shortest lock-in; the 80C room is 150,000 less PF 115,200 less 0 paid",
+   "eval": "(function(){var x=TB.pro.track(Object.assign({ctc:2400000,basic:960000,hra:384000,epfEr:115200,epf:115200,rent:360000,city:\"metro\",age:34,regime:\"old\",c80:34800,nps1b:50000,d80self:25000,year:\"2026-27\",trkMonths:9},{}));var o=x.rescue;var sorted=o.every(function(a,i){return i===0||o[i-1].per100>a.per100||(o[i-1].per100===a.per100&&o[i-1].lockN<=a.lockN)});var e=o.filter(function(a){return a.id==='elss'})[0];return (x.rescueOn===true&&x.rescueAuto===true&&sorted&&e.room===34800&&e.saves>0&&x.regime==='old'&&o.some(function(a){return a.id==='nps1b'&&a.room===50000}))||JSON.stringify(o).slice(0,300);})()"
+  },
+  {
+   "name": "January rescue, new regime: no 80C, 80D or NPS 80CCD(1B) options; the note says so",
+   "eval": "(function(){var x=TB.pro.track(Object.assign({ctc:2400000,basic:960000,hra:384000,epfEr:115200,epf:115200,rent:360000,city:\"metro\",age:34,regime:\"old\",c80:34800,nps1b:50000,d80self:25000,year:\"2026-27\",trkMonths:10},{regime:'new',trkPaidRent:100000}));var ok=x.rescue.every(function(a){return a.id==='enps'});return (x.regime==='new'&&ok&&/new regime/.test(x.rescueNote)&&x.rows.every(function(r){return r.taxIfNone===0}))||x.regime+JSON.stringify(x.rescue);})()"
+  },
+  {
+   "name": "Rescue not shown before January unless toggled",
+   "eval": "(function(){var x=TB.pro.track(Object.assign({ctc:2400000,basic:960000,hra:384000,epfEr:115200,epf:115200,rent:360000,city:\"metro\",age:34,regime:\"old\",c80:34800,nps1b:50000,d80self:25000,year:\"2026-27\",trkMonths:6},{}));var y=TB.pro.track(Object.assign({ctc:2400000,basic:960000,hra:384000,epfEr:115200,epf:115200,rent:360000,city:\"metro\",age:34,regime:\"old\",c80:34800,nps1b:50000,d80self:25000,year:\"2026-27\",trkMonths:6},{trkMonths:6,trkRescue:true}));return (x.rescueOn===false&&y.rescueOn===true&&y.rescueAuto===false)||x.rescueOn+' '+y.rescueOn;})()"
+  },
+  {
+   "name": "All done at month 12: nothing behind, no tax cost, on track, saving 0",
+   "eval": "(function(){var x=TB.pro.track(Object.assign({ctc:2400000,basic:960000,hra:384000,epfEr:115200,epf:115200,rent:360000,city:\"metro\",age:34,regime:\"old\",c80:34800,nps1b:50000,d80self:25000,year:\"2026-27\",trkMonths:12},{}));var all=TB.pro.track(Object.assign({ctc:2400000,basic:960000,hra:384000,epfEr:115200,epf:115200,rent:360000,city:\"metro\",age:34,regime:\"old\",c80:34800,nps1b:50000,d80self:25000,year:\"2026-27\",trkMonths:12},{trkMonths:12,trkPaidC80:34800,trkPaidNps:50000,trkPaidD80s:25000,trkPaidRent:360000,trkProofC80:true,trkProofNps:true,trkProofD80s:true,trkProofRent:true}));return (all.behind.length===0&&all.saving===0&&all.status.onTrack===true&&all.status.behindBy===0&&all.rows.every(function(r){return r.status==='done'}))||JSON.stringify(all.status)+all.saving;})()"
+  },
+  {
+   "name": "Ahead on rent: 200,000 paid by month 6 against a pace of 180,000 is more than 10% over, so ahead",
+   "eval": "(function(){var x=TB.pro.track(Object.assign({ctc:2400000,basic:960000,hra:384000,epfEr:115200,epf:115200,rent:360000,city:\"metro\",age:34,regime:\"old\",c80:34800,nps1b:50000,d80self:25000,year:\"2026-27\",trkMonths:6},{trkPaidRent:200000}));var r=x.rows.filter(function(r){return r.key==='rent'})[0];return (r.status==='ahead'&&r.gapNow===0)||JSON.stringify(r);})()"
+  },
+  {
+   "name": "Plan on the tracker uses the saved plan: a PPF move of 20,000 under two ids counts once; the dated action becomes a task and 80C planned = declared 34,800 capped by the room (34,800)",
+   "eval": "(function(){var x=TB.pro.track(Object.assign({ctc:2400000,basic:960000,hra:384000,epfEr:115200,epf:115200,rent:360000,city:\"metro\",age:34,regime:\"old\",c80:34800,nps1b:50000,d80self:25000,year:\"2026-27\",trkMonths:6},{}));var p={invest:{actions:[{id:'invest-ppf',title:'Put ₹20,000 into PPF',rupees:6240,by:'2027-03-31',docs:[],how:''}]},monthly:{actions:[{id:'ppf',title:'Put ₹20,000 into PPF',rupees:6240,by:'2027-03-31',docs:[],how:''}]}};var y=TB.pro.track(Object.assign({ctc:2400000,basic:960000,hra:384000,epfEr:115200,epf:115200,rent:360000,city:\"metro\",age:34,regime:\"old\",c80:34800,nps1b:50000,d80self:25000,year:\"2026-27\",trkMonths:6},{c80:10000,parts:p}));var r=y.rows.filter(function(r){return r.key==='c80'})[0];return (r.planned===30000&&r.declared===10000&&r.fromPlan===20000&&y.parts===2&&y.tasks.length===2||'x')&&(r.planned===30000&&y.tasks.some(function(t){return t.id==='ppf'}))||JSON.stringify(r)+y.tasks.length;})()"
+  },
+  {
+   "name": "Proofs not given: payroll counts nothing for NPS paid without proof, so TDS is higher than the true tax; the extra is the tax on 50,000",
+   "eval": "(function(){var x=TB.pro.track(Object.assign({ctc:2400000,basic:960000,hra:384000,epfEr:115200,epf:115200,rent:360000,city:\"metro\",age:34,regime:\"old\",c80:34800,nps1b:50000,d80self:25000,year:\"2026-27\",trkMonths:12},{}));var y=TB.pro.track(Object.assign({ctc:2400000,basic:960000,hra:384000,epfEr:115200,epf:115200,rent:360000,city:\"metro\",age:34,regime:\"old\",c80:34800,nps1b:50000,d80self:25000,year:\"2026-27\",trkMonths:6},{trkMonths:12,trkPaidNps:50000}));return (y.proofRows.length===1&&y.proofExtraTds>0&&Math.abs(y.proofExtraTds-15600)<=60&&y.actions.some(function(a){return a.id==='track-proofs'}))||y.proofExtraTds+' '+y.proofRows.length;})()"
+  },
+  {
+   "name": "Months default from the date: 15 Jan 2027 in 2026-27 is month 9; before April is 0",
+   "eval": "(function(){var b={ctc:2400000,basic:960000,epf:115200,epfEr:115200,regime:'old',c80:34800,year:'2026-27'};var a=TB.pro.track(Object.assign({asOf:'2027-01-15'},b)),c=TB.pro.track(Object.assign({asOf:'2026-02-01'},b));return (a.months===9&&c.months===0&&a.rescueOn===true)||a.months+' '+c.months;})()"
+  },
+  {
+   "name": "Result shape: actions have id, title, rupees, by, docs, how; status has onTrack and behindBy; saving is the signed tax recovered; headline is text",
+   "eval": "(function(){var x=TB.pro.track(Object.assign({ctc:2400000,basic:960000,hra:384000,epfEr:115200,epf:115200,rent:360000,city:\"metro\",age:34,regime:\"old\",c80:34800,nps1b:50000,d80self:25000,year:\"2026-27\",trkMonths:10},{trkPaidC80:0,trkPaidNps:0,trkPaidD80s:25000,trkPaidRent:300000}));var a=x.actions[0];var ks=['id','title','rupees','by','docs','how'].every(function(k){return k in a});return (ks&&/^track-/.test(a.id)&&typeof x.status.onTrack==='boolean'&&typeof x.status.behindBy==='number'&&x.saving===x.taxProj-x.taxPlan&&x.saving>0&&typeof x.headline==='string')||JSON.stringify(x.actions[0])+x.saving;})()"
+  },
+  {
+   "name": "Tax at plan matches TB.tax.compute directly (old regime, 24 lakh CTC, hand-built claims)",
+   "eval": "(function(){var x=TB.pro.track(Object.assign({ctc:2400000,basic:960000,hra:384000,epfEr:115200,epf:115200,rent:360000,city:\"metro\",age:34,regime:\"old\",c80:34800,nps1b:50000,d80self:25000,year:\"2026-27\",trkMonths:6},{}));var sal=2400000-115200,hra=Math.min(384000,360000-96000,0.5*960000);var t=TB.tax.compute({regime:'old',year:'2026-27',age:34,salary:sal-hra,dedOld:150000+25000+50000}).total;return (x.taxPlan===t)||x.taxPlan+' vs '+t;})()"
+  }
+ ]
+}

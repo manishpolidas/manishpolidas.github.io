@@ -117,7 +117,7 @@ def _tool_page(ui, t):
             f'<p class="small tfoot"><button class="lnk" id="treset" type="button">Start again</button>'
             f'<button class="lnk" id="tkeep" type="button" hidden>Save to my profile</button></p></form>'
             f'<noscript><p class="plate small">इस कैलकुलेटर के लिए JavaScript चाहिए।</p></noscript>')
-    out = ui.tool_out(dict(t, empty=EMPTY, small=p["small"], assume="", out_title=t.get("out_title")))
+    out = ui.tool_out(dict(t, empty=EMPTY, small=p["small"], assume=""))
     secs = "".join(f'<section><h2>{h}</h2>{ui.bullets(b)}</section>' for h, b in p["secs"])
     src = "".join(f'<li><a lang="en-IN" href="{ui.E(u)}" rel="noopener">{ui.E(n)}</a></li>' for n, u in t["sources"])
     srcs = (f'<section class="sp tsrc"><h2>स्रोत और जाँच</h2><p>इस पन्ने की दरें और सीमाएँ '

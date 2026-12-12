@@ -57,6 +57,14 @@ const SITE = path.resolve(__dirname, "../..");
   await page.goto(base + "gst-due-dates/", { waitUntil: "load" }).catch(() => {});
   const t = await page.evaluate(() => (document.querySelector("h1") || {}).textContent || "");
   ok(/offline, or this page has not been opened/.test(t), "unvisited page did not show the offline page: " + t);
+  // An unvisited Hindi page falls back to the Hindi offline page.
+  await page.goto(base + "hi/in-hand-salary-calculator/", { waitUntil: "load" }).catch(() => {});
+  const th2 = await page.evaluate(() => ({ h1: (document.querySelector("h1") || {}).textContent || "", lang: document.documentElement.lang }));
+  ok(/[\u0900-\u097F]/.test(th2.h1) && th2.lang === "hi", "unvisited Hindi page did not show the Hindi offline page: " + th2.h1 + " / " + th2.lang);
+  // The calculator list is saved too (the My page reads it with a JSON Accept header).
+  await page.goto(base + "calculators/", { waitUntil: "load" });
+  const tj = await page.evaluate(() => fetch("/taxbachat/tools.json", { headers: { Accept: "application/json" } }).then((r) => r.json().then((j) => !!j.tools)).catch((e) => "err " + e.message));
+  ok(tj === true, "tools.json is not available offline: " + tj);
   // The home page script still runs offline (saved scripts).
   await page.goto(base + "calculators/", { waitUntil: "load" });
   ok(await page.evaluate(() => !!(window.TB && TB.pwa)), "site.js did not run offline");
@@ -65,6 +73,24 @@ const SITE = path.resolve(__dirname, "../..");
   // New cache name replaces old ones: an old cache is deleted on activate.
   await page.evaluate(() => caches.open("tb-old0000000"));
   await page.evaluate(() => navigator.serviceWorker.getRegistration("/taxbachat/").then((r) => r.update()));
+  // A new worker version keeps the pages the visitor had saved (not only the shell), with the files they load, and drops the old cache.
+  await page.evaluate((u) => caches.open("tb-old0000000").then((c) => c.put(u, new Response("<html><body>saved</body></html>", { headers: { "content-type": "text/html" } }))), origin + "taxbachat/saved-before-upgrade/");
+  // Run the worker's own carry-over code (with a different cache name standing in for the new version) against the real caches.
+  const swSrc = fs.readFileSync(path.join(SITE, "sw.js"), "utf8").replace(/var CACHE = "[^"]+"/, 'var CACHE = "tb-upgrade0001"');
+  await page.evaluate(async ({ src }) => {
+    const old = (await caches.keys()).filter((k) => k.indexOf("tb-") === 0);
+    await new Function("self", src + "; return carryOver;")({ addEventListener() {}, location })(old);
+  }, { src: swSrc });
+  const kept = await page.evaluate(() => caches.open("tb-upgrade0001").then((c) => c.keys()).then((ks) => ks.map((k) => k.url)));
+  ok(kept.some((u) => u.endsWith("/taxbachat/saved-before-upgrade/")), "a saved page did not survive the upgrade");
+  ok(kept.some((u) => u.endsWith("/taxbachat/old-vs-new/")), "a visited page did not survive the upgrade: " + kept.length);
+  ok(kept.some((u) => u.indexOf("/taxbachat/assets/site.js") >= 0), "the files a saved page loads did not come along");
+  await page.evaluate(() => caches.delete("tb-upgrade0001"));
+  // The "save" message takes pages only: not the worker, not a JSON file.
+  await page.evaluate(() => { const c = navigator.serviceWorker.controller; ["sw.js", "breaks.json"].forEach((f) => c.postMessage({ t: "save", url: "/taxbachat/" + f })); });
+  await page.waitForTimeout(1200);
+  const junk = await page.evaluate(() => caches.keys().then((ks) => Promise.all(ks.map((k) => caches.open(k).then((c) => c.keys())))).then((a) => [].concat(...a).map((r) => r.url).filter((u) => /\/(sw\.js|breaks\.json)$/.test(u))));
+  ok(!junk.length, "the save message cached a non-page: " + junk.join(" "));
   const names = await page.evaluate(() => caches.keys());
   ok(names.filter((n) => n.indexOf("tb-") === 0).length >= 1, "no cache");
   await browser.close(); srv.close();

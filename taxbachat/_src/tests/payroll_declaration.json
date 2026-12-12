@@ -40,6 +40,10 @@
      "eval": "(function(){var f=TB.payroll.monthsLeft; return f('2026-12-11','2026-27')===4 && f('2026-04-01','2026-27')===12 && f('2027-03-31','2026-27')===1 && f('2027-04-01','2026-27')===0 || 'got '+[f('2026-12-11','2026-27'),f('2026-04-01','2026-27'),f('2027-03-31','2026-27'),f('2027-04-01','2026-27')]})()"},
     {"name": "The sheet names the form as the old numbering",
      "in": {"salary": 1800000, "months": 12},
-     "expect": {"notes": "~Form 124 (earlier Form 12BB; your employer may use its own version)"}}
-  ]
+     "expect": {"notes": "~Form 124 (earlier Form 12BB; your employer may use its own version)"}},
+  {"name": "Months left is not a rupee row in the result list", "in": {"salary": 1800000, "age": 30, "regime": "new", "months": 4}, "eval": "(function(){var r=TB.calc['payroll-investment-declaration']({_given:{months:true},salary:1800000,months:4,age:30,regime:'new',basic:0,hra:0,rent:0,city:'metro',epf:0,prin:0,c80x:0,nps:0,enps:0,d80:0,d80p:0,home:0,lta:0,paid:0,sr:false,srp:false});return !r.rows.some(function(x){return x[0]==='Months left'})||'Months left still a rupee row';})()"},
+  {"name": "Months left 13 with a salary typed: the verdict is about the months, not the salary", "in": {"salary": 1800000, "age": 30, "regime": "new", "months": 13}, "expect": {"verdict": "~Check the months left"}},
+  {"name": "Months left -2 gives the same range message as 13", "in": {"salary": 1800000, "age": 30, "regime": "new", "months": -2}, "expect": {"verdict": "~Check the months left"}},
+  {"name": "Equal tax in both regimes says so instead of 'costs less by Rs 0'", "in": {"salary": 1, "age": 30, "regime": "new", "months": 12}, "expect": {"sub": "~the two regimes cost the same"}}
+]
 }

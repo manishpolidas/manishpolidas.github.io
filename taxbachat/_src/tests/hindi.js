@@ -7,15 +7,15 @@ const serve = require("./serve");
 const tools = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../../tools.json"), "utf8")).tools;
 const ex = (s) => { const t = tools.find((x) => x.slug === s); return Object.entries((t && t.example) || {}).map(([k, v]) => k + "=" + encodeURIComponent(v)).join("&"); };
 const CASES = {
-  "old-vs-new": ["salary=1800000", "salary=600000", "salary=5500000", ""],
-  "income-tax-calculator": [ex("income-tax-calculator"), "salary=900000&tds=100000", "salary=3000000&tds=100", "salary=1275000"],
-  "hra-calculator": [ex("hra-calculator"), "basic=600000&hra=300000&rent=360000&gross=1500000", "basic=500000&hra=0&rent=240000&gross=1200000"],
+  "old-vs-new": ["salary=1800000", "salary=600000", "salary=5500000", "", "gross=1200000", "gross=1275000&basic=500000&hra=200000&rent=300000&c80=150000"],
+  "income-tax-calculator": [ex("income-tax-calculator"), "salary=900000&tds=100000", "salary=3000000&tds=100", "salary=1275000", "salary=1500000&age=35", "salary=1200000&stcg111a=200000&ltcg112a=300000", "salary=6000000&biz=500000&home=200000&lrent=300000&mtax=20000&lint=100000", "salary=2500000&age=82&oth=100000&c80=150000&d80=50000", "salary=900000&year=2023-24&c80=150000"],
+  "hra-calculator": [ex("hra-calculator"), "basic=600000&hra=300000&rent=360000&gross=1500000", "basic=500000&hra=0&rent=240000&gross=1200000", "basic=500000&da=50000&hra=250000&rent=300000&months=10", "basic=900000&hra=0&rent=240000"],
   "in-hand-salary-calculator": [ex("in-hand-salary-calculator"), "ctc=1800000&varT=200000&state=Karnataka", "ctc=600000&regime=old"],
   "march-tax-saver": [ex("march-tax-saver"), "sal=1500000&regime=old&c80=50000"],
-  "advance-tax-calculator": [ex("advance-tax-calculator"), "tax=250000&tds=100000"]
+  "advance-tax-calculator": [ex("advance-tax-calculator"), "tax=250000&tds=100000", "tax=250000&tds=250000"]
 };
 // Words that may stay Latin inside Hindi text: terms, forms and abbreviations the site keeps in English.
-const OK = /\b(TDS|TCS|HRA|PF|NPS|CTC|DA|EPF|PPF|ELSS|LTA|PAN|FD|RD|UPI|AIS|ITR|CSV|PDF|Excel|WhatsApp|Form|TaxBachat|SIP|lakh|crore)\b/g;
+const OK = /\b(80[A-Z]{1,6}|TDS|TCS|HRA|PF|NPS|CTC|DA|EPF|PPF|ELSS|LTA|PAN|FD|RD|UPI|AIS|ITR|CSV|PDF|Excel|WhatsApp|Form|TaxBachat|SIP|lakh|crore)\b/g;
 const nums = (s) => (s.match(/[−-]?₹\d(?:[\d,]*\d)?(?:\.\d+)?|\d+(?:\.\d+)?%?/g) || []).sort().join(" ");
 
 (async () => {
@@ -55,6 +55,22 @@ const nums = (s) => (s.match(/[−-]?₹\d(?:[\d,]*\d)?(?:\.\d+)?|\d+(?:\.\d+)?%
       if (left.length) bad.push("English left in the result: " + left.slice(0, 4).join(" | "));
       if (bad.length) { fail++; console.log("FAIL hi/" + slug + "/ ?" + q + "\n  " + bad.join("\n  ")); }
     }
+  }
+  // The page chrome: html lang, the header bar and the footer note are in Hindi, link lists are marked English.
+  for (const slug of Object.keys(CASES)) {
+    const p = await browser.newPage();
+    await p.goto(base + "hi/" + slug + "/");
+    await p.waitForTimeout(500);
+    const c = await p.evaluate(() => ({ lang: document.documentElement.lang, menu: document.querySelector("details.menu summary").textContent,
+      foot: document.querySelector("footer > .w > p").textContent, priv: document.querySelector("footer .tb-priv").textContent,
+      mk: !!document.querySelector("footer nav.sitemap[lang=en-IN]") && !!document.querySelector(".mp[lang=en-IN]") }));
+    n++;
+    const bad = [];
+    if (c.lang !== "hi") bad.push("html lang is " + c.lang);
+    if (!/[ऀ-ॿ]/.test(c.menu) || !/[ऀ-ॿ]/.test(c.foot) || !/[ऀ-ॿ]/.test(c.priv)) bad.push("header or footer not in Hindi: " + c.menu + " | " + c.foot.slice(0, 40) + " | " + c.priv.slice(0, 40));
+    if (!c.mk) bad.push("link lists are not marked lang=en-IN");
+    if (bad.length) { fail++; console.log("FAIL hi/" + slug + "/ chrome\n  " + bad.join("\n  ")); }
+    await p.close();
   }
   await browser.close(); srv.close();
   console.log(n + " input sets checked, " + fail + " failed");

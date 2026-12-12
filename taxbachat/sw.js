@@ -1,10 +1,6 @@
 /* TaxBachat service worker. Scope: /taxbachat/ only. Keeps pages and files on this device so they open without a network.
    Nothing here sends anything anywhere: it only reads from this site and the copies already in this browser. */
-<<<<<<< HEAD
-var CACHE = "tb-3b11d26bb3";
-=======
-var CACHE = "tb-ba92fc49fe";
->>>>>>> worktree-agent-a53aa91dbe7894308
+var CACHE = "tb-69d3143a8e";
 var BASE = "/taxbachat/";
 var SHELL = [
  "/taxbachat/",

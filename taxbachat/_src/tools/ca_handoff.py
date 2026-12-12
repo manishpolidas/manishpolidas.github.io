@@ -8,7 +8,9 @@ def tools(ui):
     names.setdefault("old-vs-new", "Old vs new regime calculator")
     names.setdefault("salary-simulator", "Salary tax-saving simulator")
     pan = fld("cap_pan", "PAN", "Optional. Not kept in this browser after you leave the page.", "ABCDE1234F", kind="text")
-    pan = pan.replace('id="cap_pan"', 'id="cap_pan" data-nosave maxlength="10"')
+    pan = pan.replace('id="cap_pan"', 'id="cap_pan" data-nosave maxlength="14" autocomplete="off"')
+    name = fld("cap_name", "Name", "Optional. Not kept in this browser after you leave the page.", "Your name", kind="text")
+    name = name.replace('id="cap_name"', 'id="cap_name" data-nosave')
     form = (
         fs("What goes in the pack",
            chk("s_profile", "Profile", "Salary, rent, home loan and the rest of the profile in use", on=True)
@@ -20,9 +22,9 @@ def tools(ui):
            + chk("s_q", "Open questions box", on=True),
            "Each section reads only what this browser has saved. A section with nothing saved says so.")
         + fs("Your details",
-             fld("cap_name", "Name", "Optional", "Your name", kind="text") + pan
+             name + pan
              + chk("cap_mask", "Mask my PAN", "Shows ABCXXXXXXF instead of the full number", on=True)
-             + chk("cap_anon", "Remove personal details", "Leaves out your name, PAN, profile name, state and scenario names"))
+             + chk("cap_anon", "Remove personal details", "Leaves out your name, PAN, profile name, state, scenario names and document-reader summaries"))
         + fs("Open questions", area("cap_q", "What do you want to ask your CA?", "One question a line", "Can I switch regime this year?\nHow is my RSU income taxed?", 5))
     )
     srcs = [("Income Tax Department: e-filing portal, AIS and Form 26AS", "https://www.incometax.gov.in/iec/foportal/")]
@@ -52,7 +54,7 @@ def tools(ui):
             ])),
             ("Questions", ui.faq([
                 ("Does the pack leave my device?", "No. It is built in your browser from what this browser saved. Nothing is uploaded, and your PAN is not stored."),
-                ("What does Remove personal details do?", "It leaves out your name, PAN, profile name, state and scenario names. Amounts stay, because a CA needs them. "
+                ("What does Remove personal details do?", "It leaves out your name, PAN, profile name, state and scenario names, and the summary lines of saved Form 16, salary slip, TDS and AIS results, which can hold names. Amounts stay, because a CA needs them. "
                  "Check the questions you type: they appear as you wrote them."),
                 ("Why is a calculator missing?", "Only a calculator you have used in this browser has a saved result. Open it, enter your figures, and come back."),
                 ("Is the regime comparison my tax?", "It is an estimate from the profile alone. Your CA will work from your documents."),
@@ -62,7 +64,7 @@ def tools(ui):
         verified="2026-12-11",
         assume="Information, not advice. The pack only repeats what this browser saved and a profile-based estimate. It is not an official document. Check every figure with your records and a chartered accountant.",
         css=".cap-doc{background:#fff;color:#111;border:1px solid var(--rule);padding:1.1rem 1.2rem;border-radius:8px}"
-            ".cap-t{font-size:1.35rem;margin:0 0 .5rem}.cap-s{margin:1rem 0;break-inside:avoid}.cap-s h3{font-size:1.05rem;margin:0 0 .35rem;border-bottom:1px solid #999}"
+            ".cap-doc{overflow-wrap:anywhere;min-width:0}.cap-doc .cap-t,.cap-doc .cap-s h3{color:#111}.cap-t{font-size:1.35rem;margin:0 0 .5rem}.cap-s{margin:1rem 0;break-inside:avoid}.cap-s h3{font-size:1.05rem;margin:0 0 .35rem;border-bottom:1px solid #999}"
             ".cap-head,.cap-kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.25rem 1rem;margin:.3rem 0}"
             ".cap-head div,.cap-kv div{display:flex;gap:.5rem;justify-content:space-between;border-bottom:1px dotted #bbb}"
             ".cap-head dt,.cap-kv dt{color:#444}.cap-head dd,.cap-kv dd{margin:0;font-weight:600;text-align:right}"

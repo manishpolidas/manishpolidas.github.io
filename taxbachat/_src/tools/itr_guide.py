@@ -17,7 +17,7 @@ CSS = """
 .itrg-a{font-weight:700;font-variant-numeric:tabular-nums}
 .itrg-n{margin:2px 0 0 32px;font-size:13.5px;color:var(--muted)}
 .itrg-l input:checked~.itrg-b{opacity:.55}
-@media print{.itrg-h .lnk{display:none}.itrg-l li{break-inside:avoid}}
+@media print{#tf,.lede,.tprose,.tsrc,.trel,.tnear,.crumb,.tfav,.tb-priv{display:none!important}.itrg-h .lnk{display:none}.itrg-l li{break-inside:avoid}}
 """
 
 

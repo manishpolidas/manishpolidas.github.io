@@ -10,21 +10,40 @@
   var ticks = function () { return json(TK) || {}; };
 
   // The figures each saved tool can give, as {field: number} with the name to show.
+  // Tax-free HRA from the saved HRA calculator, worked the way that calculator does it (allow-hra.js): the rent is for the months rented,
+  // and salary and HRA are spread over the months.
+  var fl = function (x) { return Math.max(0, +TB.tax.parse(String(x == null ? "" : x)) || 0); };
+  G.hraFrom = function (h) {
+    var sal = fl(h.basic) + fl(h.da), ex = 0;
+    if (h.how === "rows") {
+      for (var k = 1; k <= 12; k++) {
+        var pm = fl(h["pm_" + k]), pr = fl(h["pr_" + k]), pb = fl(h["pb_" + k]), ph = fl(h["ph_" + k]);
+        if (!pm || pm > 12 || !(pr || pb || ph)) continue;
+        ex += Math.round(TB.allow.hra((pb ? pb : sal / 12) * pm, (ph ? ph : fl(h.hra) / 12) * pm, pr * pm, h["pc_" + k] === "other" ? "other" : "metro").ex);
+      }
+      return ex;
+    }
+    var m = fl(h.months) > 0 ? fl(h.months) : 12;
+    if (m > 12 || !fl(h.rent)) return 0;
+    return Math.round(TB.allow.hra(sal * m / 12, fl(h.hra) * m / 12, fl(h.rent), h.city).ex);
+  };
   G.sources = function (store) {
     var out = [], get = function (slug) { var o = store("tb-t-" + slug); return o && o.v && typeof o.v === "object" ? o.v : null; };
     var tx = get("income-tax-calculator");
     if (tx) { var a = {}; NUM.concat(["age"]).forEach(function (k) { if (num(tx[k])) a[k] = num(tx[k]); }); out.push({ name: "Your saved income tax calculator", vals: a, seg: { res: tx.res, emp: tx.emp }, chk: { parsen: tx.parsen } }); }
     var f = store("tb-doc-f16");
     if (f && typeof f === "object") {
-      var b = {}, m = { s171: "salary", hra: "hraex", ptax: "pt", c80: "c80", nps1b: "nps1b", d80: "d80", tds: "tds" };
+      var b = {}, m = { hra: "hraex", lta: "lta", ptax: "pt", nps2: "enps", c80: "c80", nps1b: "nps1b", d80: "d80", tds: "tds", age: "age" };
       Object.keys(m).forEach(function (k) { if (num(f[k])) b[m[k]] = num(f[k]); });
-      if (num(f.exempt) > num(f.hra)) b.oexempt = num(f.exempt) - num(f.hra);
-      out.push({ name: "The Form 16 you kept in this browser", vals: b, seg: { regime: f.regime }, chk: {} });
+      var gross = num(f.s171) + num(f.perq) + num(f.prof);   // Form 16 gross salary: sections 17(1), 17(2) and 17(3), as the AIS matcher adds them
+      if (gross) b.salary = gross;
+      if (num(f.exempt) > num(f.hra) + num(f.lta)) b.oexempt = num(f.exempt) - num(f.hra) - num(f.lta);
+      out.push({ name: "The Form 16 you kept in this browser", vals: b, seg: { regime: f.regime, res: f.res }, chk: {} });
     }
     var h = get("hra-calculator");
-    if (h && TB.allow && num(h.basic) && num(h.hra) && (num(h.rent) || num(h.pm_1))) {
-      var ex = TB.allow.hra(num(h.basic) + num(h.da), num(h.hra), num(h.rent) * (+h.months || 12) / 12, h.city);
-      out.push({ name: "Your saved HRA calculator", vals: { hraex: Math.round(ex.ex) }, seg: {}, chk: {} });
+    if (h && TB.allow) {
+      var ex = G.hraFrom(h);
+      if (ex > 0) out.push({ name: "Your saved HRA calculator", vals: { hraex: ex }, seg: {}, chk: {} });
     }
     var l = get("home-loan-tax-calculator");
     if (l) {
@@ -51,13 +70,26 @@
       var prof = TB.profile.get(), filled = [];
       var el = function (id) { return form.querySelector("#" + id); };
       var segBtn = function (n, val) { var b = form.querySelector('.seg[data-seg="' + n + '"] button[data-v="' + val + '"]'); return b; };
-      PRE.forEach(function (s) {
-        Object.keys(s.vals).forEach(function (k) {
-          var e = el(k);
-          if (e && !e.value && !filled.some(function (x) { return x[0] === k; })) { e.value = String(s.vals[k]); filled.push([k, s.name]); }
+      // Fill once for each set of saved figures: when the same figures come round again the person may have changed or cleared a field, so leave it.
+      var PK = "tb-itrg-pre", sig = JSON.stringify(PRE.map(function (s) { return [s.name, s.vals, s.seg, s.chk]; })), seen = "";
+      try { seen = localStorage.getItem(PK) || ""; } catch (e) {}
+      var setSegs = [], SEGN = { res: "Residence", regime: "Regime", emp: "Employer" };
+      if (PRE.length && seen !== sig) {
+        PRE.forEach(function (s) {
+          Object.keys(s.vals).forEach(function (k) {
+            var e = el(k);
+            if (e && !e.value && !filled.some(function (x) { return x[0] === k; })) { e.value = String(s.vals[k]); filled.push([k, s.name]); }
+          });
+          Object.keys(s.chk).forEach(function (k) { var e = el(k); if (e && s.chk[k] && !e.checked) e.checked = true; });
+          Object.keys(s.seg || {}).forEach(function (k) {
+            var b = s.seg[k] ? segBtn(k, s.seg[k]) : null;
+            if (!b || setSegs.indexOf(k) >= 0) return;
+            setSegs.push(k);
+            if (b.getAttribute("aria-pressed") !== "true") b.click();
+          });
         });
-        Object.keys(s.chk).forEach(function (k) { var e = el(k); if (e && s.chk[k] && !e.checked) e.checked = true; });
-      });
+        try { localStorage.setItem(PK, sig); } catch (e) {}
+      }
       // Count the houses if it was left at none.
       var hv = form.querySelector('.seg[data-seg="hp"] button[aria-pressed="true"]');
       if (hv && hv.getAttribute("data-v") === "0") {
@@ -66,11 +98,16 @@
       }
       ctx.pre = PRE; ctx.prof = prof;
       TB.itrgCtx = ctx;
-      if (filled.length) {
+      if (filled.length || setSegs.length) {
         fire();
-        var names = [], note = document.getElementById("itrg-fill");
-        filled.forEach(function (x) { if (names.indexOf(x[1]) < 0) names.push(x[1]); });
-        if (note) { note.hidden = false; note.textContent = "Filled in " + filled.length + " empty fields from " + names.join(", ").toLowerCase() + ", kept in this browser. Change any of them."; }
+        var names = [], note = document.getElementById("itrg-fill"), low = function (n) { return n.charAt(0).toLowerCase() + n.slice(1); };
+        filled.forEach(function (x) { if (names.indexOf(low(x[1])) < 0) names.push(low(x[1])); });
+        PRE.forEach(function (s) { if (Object.keys(s.seg || {}).some(function (k) { return setSegs.indexOf(k) >= 0 && s.seg[k]; }) && names.indexOf(low(s.name)) < 0) names.push(low(s.name)); });
+        if (note) {
+          note.hidden = false;
+          note.textContent = "Filled in " + (filled.length ? filled.length + " empty field" + (filled.length === 1 ? "" : "s") : "your choices") + " from " + names.join(" and ") + "."
+            + (setSegs.length && filled.length ? " Also set: " + setSegs.map(function (k) { return SEGN[k].toLowerCase(); }).join(", ") + "." : "") + " Change any of them.";
+        }
       }
       document.addEventListener("change", function (e) {
         var c = e.target; if (!c || !c.getAttribute || !c.getAttribute("data-k")) return;
@@ -99,7 +136,8 @@
       if (r.other) {
         var nm = r.other === 3 ? "ITR-3" : "ITR-4";
         return { verdict: "This guide covers <em>ITR-1 and ITR-2</em>", sub: "What you entered points to " + nm + ", which has its own schedules for business or professional income.",
-          hint: "Use the <a href=\"../which-itr-form/\">ITR form finder</a> to check, and ask a chartered accountant for business accounts.", n: r.n };
+          hint: "Use the <a href=\"../which-itr-form/\">ITR form finder</a> to check, and ask a chartered accountant for business accounts.", n: r.n,
+          text: "This checklist covers ITR-1 and ITR-2 only. What was entered points to " + nm + ", which has its own schedules for business or professional income. Use the ITR form finder and ask a chartered accountant." };
       }
       var vals = { n: r.n };
       return {

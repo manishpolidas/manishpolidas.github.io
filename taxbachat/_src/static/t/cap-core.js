@@ -57,16 +57,25 @@
   };
 
   // Saved calculator results: tb-t-<slug> as {v, at, name, summary}, plus the older pinned keys. Newest focus first.
-  cap.saved = function (store, tools) {
-    var out = [];
+  // Results of the document readers can carry names and PANs in their summary line.
+  var DOCSLUG = /^(form-16-reader|salary-slip-decoder|tds-reconciliation|ais-matcher|capital-gains-statement-analyser)$/;
+  var PANG = /\b[A-Za-z]{5}\d{4}[A-Za-z]\b/g;
+  cap.activePid = function (store) { var a = json(store["tb-profile-active"], ""); return typeof a === "string" ? a : ""; };
+  cap.saved = function (store, tools, o) {
+    var out = [], anon = !!(o && o.anon), mask = !!(o && o.maskPan), act = cap.activePid(store);
+    var clean = function (s, slug) {
+      if (anon && DOCSLUG.test(slug)) return s ? "Result saved (summary left out to remove personal details)" : "";
+      return s.replace(PANG, function (m) { return anon ? "[PAN removed]" : mask ? cap.maskPan(m) : m; });
+    };
     keys(store).forEach(function (k) {
-      var slug = k.indexOf("tb-t-") === 0 && k !== "tb-t-index" ? k.slice(5) : PINNED[k];
+      var slug = k.indexOf("tb-t-") === 0 && k !== "tb-t-index" && k !== "tb-t-ca-handoff-pack" ? k.slice(5) : PINNED[k];
       if (!slug) return;
       var x = json(store[k], null);
       if (!isObj(x)) return;
+      if (typeof x.pid === "string" && x.pid && x.pid !== act) return;   // saved under another profile: the tools do not load it either
       var pinned = !!PINNED[k];
       out.push({ slug: slug, name: (tools && tools[slug]) || (!pinned && typeof x.name === "string" && clip(x.name, 80)) || words(slug),
-        summary: !pinned && typeof x.summary === "string" ? clip(x.summary, 240) : "", at: +x.at > 0 ? +x.at : 0, v: pinned ? x : isObj(x.v) ? x.v : {} });
+        summary: !pinned && typeof x.summary === "string" ? clean(clip(x.summary, 240), slug) : "", at: +x.at > 0 ? +x.at : 0, v: pinned ? x : isObj(x.v) ? x.v : {} });
     });
     out.sort(function (a, b) {
       var fa = cap.FOCUS.indexOf(a.slug), fb = cap.FOCUS.indexOf(b.slug);
@@ -149,12 +158,13 @@
   cap.assemble = function (store, o, ctx) {
     store = store || {}; o = o || {}; ctx = ctx || {};
     var on = o.on || {}, anon = !!o.anon, year = ctx.year || (TB.year ? TB.year() : "2026-27");
-    var prof = cap.profile(store), p = prof.p, S = [], sv = cap.saved(store, ctx.tools), sc = cap.scenarios(store), au = cap.audit(store, ctx.breaks);
+    var prof = cap.profile(store), p = prof.p, S = [], sv = cap.saved(store, ctx.tools, { anon: anon, maskPan: o.maskPan }), sc = cap.scenarios(store), au = cap.audit(store, ctx.breaks);
     var want = function (k) { return on[k] !== false; };
     var head = [["Prepared on", cap.dateWords(ctx.now, ctx.off)], ["Tax year", year]];
     if (!anon && clip(o.name, 60)) head.push(["Name", clip(o.name, 60)]);
     var pan = String(o.pan || "").replace(/\s+/g, "").toUpperCase();
-    if (!anon && pan) head.push(["PAN", o.maskPan ? cap.maskPan(pan) : pan]);
+    var panBad = !!pan && !cap.panOk(pan);
+    if (!anon && pan && !panBad) head.push(["PAN", o.maskPan ? cap.maskPan(pan) : pan]);
 
     if (want("profile")) {
       var kv = [];
@@ -201,7 +211,7 @@
       var qs = String(o.questions || "").split(/\n+/).map(function (x) { return clip(x, 300); }).filter(Boolean).slice(0, 30);
       S.push({ id: "q", title: "Open questions for my CA", list: qs, blanks: qs.length ? 0 : 6 });
     }
-    return { title: "Tax pack for my chartered accountant", head: head, sections: S, anon: anon, year: year };
+    return { title: "Tax pack for my chartered accountant", panBad: panBad && !anon, head: head, sections: S, anon: anon, year: year };
   };
 
   cap.html = function (m) {

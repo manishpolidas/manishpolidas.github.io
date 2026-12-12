@@ -14,6 +14,7 @@ CSS = DOC_CSS + """
 .ais-ded{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
 .ais-ded th,.ais-ded td{border-bottom:1px solid var(--hair);padding:4px 6px;text-align:left}
 .ais-ded td.r,.ais-ded th.r{text-align:right}
+@media print{#tf,.lede,.tprose,.tsrc,.trel,.tnear,.crumb,.tfav,.tb-priv{display:none!important}}
 """
 
 

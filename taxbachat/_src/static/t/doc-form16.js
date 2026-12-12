@@ -24,14 +24,14 @@
     if (v.biz) return { form: "ITR-3 or ITR-4", why: ["You have business or freelance income. ITR-4 is for the presumptive schemes, ITR-3 for everything else."] };
     if (!res) why.push("ITR-1 is only for residents.");
     if (v.cgains) why.push("Capital gains: ITR-1 takes only long-term gains on listed shares and equity funds up to ₹1.25 lakh, and no short-term gains.");
-    if (v.hp2) why.push("ITR-1 allows income from one house property only.");
+    if (v.hp2) why.push("ITR-1 takes up to two house properties, and two only in the newer forms: check the form you open.");
     if (v.foreign) why.push("ITR-1 can’t be used with a foreign asset or foreign income.");
     if (v.dirsh) why.push("ITR-1 can’t be used by a company director or someone holding unlisted shares.");
     if (v.loss) why.push("ITR-1 can’t carry forward a loss.");
     if (v.agri) why.push("ITR-1 allows farm income up to ₹5,000 only.");
     if (ti > 5e6) why.push("ITR-1 is for total income up to ₹50 lakh.");
     return why.length ? { form: "ITR-2", why: why } :
-      { form: "ITR-1 (Sahaj)", why: ["Salary, one house property and interest or dividends, with total income up to ₹50 lakh, a resident, and none of the other things you ticked, fit ITR-1."] };
+      { form: "ITR-1 (Sahaj)", why: ["Salary, house property (two houses are taken in the newer forms: check the form you open) and interest or dividends, with total income up to ₹50 lakh, a resident, and none of the other things you ticked, fit ITR-1."] };
   }
 
   function calc(v) {

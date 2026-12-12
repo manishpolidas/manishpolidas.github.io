@@ -127,7 +127,7 @@ def tools(ui):
                 + F("adv", "Advance tax or self-assessment tax paid")
                 + ns(chk("late", "I will file after the due date", "Filing late takes the old regime away if you have no business income"))
                 + ns(chk("cgains", "I sold shares, funds, property or crypto", "Capital gains decide the return form"))
-                + ns(chk("hp2", "I have more than one house property"))
+                + ns(chk("hp2", "I have more than two house properties"))
                 + ns(chk("foreign", "I have foreign assets or income"))
                 + ns(chk("biz", "I have business or freelance income"))
                 + ns(chk("dirsh", "I am a company director or hold unlisted shares"))

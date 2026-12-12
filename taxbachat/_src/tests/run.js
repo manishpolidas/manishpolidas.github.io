@@ -35,9 +35,9 @@ const at = (o, p) => p.split(".").reduce((x, k) => (x == null ? undefined : x[k]
     if (!r0 || r0.status() !== 200) { console.log("FAIL " + f + ": " + spec.page + " didn't load"); fail++; await page.close(); continue; }
     await page.waitForTimeout(100);
     for (const c of spec.cases) {
-      const out = await page.evaluate(([fn, c]) => {
+      const out = await page.evaluate(async ([fn, c]) => {
         try {
-          if (c.eval) return { r: (0, eval)(c.eval) };
+          if (c.eval) return { r: await (0, eval)(c.eval) };
           let r;
           if (fn.indexOf("tax.") === 0) {
             const g = TB.tax[fn.slice(4)];

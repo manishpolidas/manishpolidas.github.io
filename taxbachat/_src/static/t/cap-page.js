@@ -17,6 +17,7 @@
       if (!m.sections.length) return { empty: true, emptySub: "Turn on at least one section." };
       return { verdict: "Your pack has " + m.sections.length + (m.sections.length === 1 ? " section" : " sections"),
         sub: "Preview below. Print or save as PDF, or download the Excel file.", html: TB.cap.html(m), csv: TB.cap.rows(m),
+        notes: m.panBad ? ["The PAN you typed is not in the usual form (five letters, four digits, one letter), so it is left out of the pack. Check it and type it again."] : undefined,
         text: "I put together a tax pack for my CA with TaxBachat, in my browser. Nothing was uploaded." };
     }
   });

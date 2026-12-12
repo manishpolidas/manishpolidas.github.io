@@ -15,6 +15,7 @@
 
   var DATERE = /\b\d{1,2}[-\/](?:[A-Za-z]{3}|\d{1,2})[-\/]\d{2,4}\b/g;
   var PANRE = /\b[A-Z]{5}\d{4}[A-Z]\b/;
+  var SEP = "¦";   // marks the end of a descriptive prefix on a line made from JSON or CSV
   var MASKRE = /\b[X*]{5}\d{4}[A-Z*X]\b/i;
 
   // Section codes: the TDS sections are the ones named on Form 26AS; the words are the AIS's own information descriptions.
@@ -54,6 +55,15 @@
     var tanSum = {}, kwSum = {}, subT = { savings: 0, deposit: 0, recurring: 0 }, subK = { savings: 0, deposit: 0, recurring: 0 };
     KINDS.forEach(function (k) { tanSum[k] = 0; kwSum[k] = 0; });
     var s0 = String(text == null ? "" : text).replace(/ /g, " ");
+    // "18.5 lakh" and "1.2 crore" are amounts in words: write them out in digits before reading.
+    s0 = s0.replace(/(\d[\d,]*(?:\.\d+)?)\s*(lakhs?|lacs?|crores?)\b/gi, function (m, n, u) {
+      return String(Math.round(parseFloat(n.replace(/,/g, "")) * (/^cr/i.test(u) ? 1e7 : 1e5)));
+    });
+    // The same text pasted twice would count every line twice: keep one copy.
+    var ls = s0.split(/\r?\n/).map(function (x) { return x.trim(); }).filter(Boolean);
+    if (ls.length >= 2 && ls.length % 2 === 0 && ls.slice(0, ls.length / 2).join("\n") === ls.slice(ls.length / 2).join("\n")) {
+      s0 = ls.slice(0, ls.length / 2).join("\n"); out.repeated = true;
+    }
     var pm = s0.match(MASKRE) || s0.match(PANRE);
     if (pm) { var p = pm[0].toUpperCase(); out.pan = "XXXXX" + p.slice(5); }   // only ever shown masked, and never kept
     var ym = /(?:financial\s+year|\bF\.?Y\.?|previous\s+year)\s*[:\-]?\s*(20\d\d)\s*[-–]\s*(\d{2,4})/i.exec(s0);
@@ -64,7 +74,9 @@
       if (!raw || !/\d/.test(raw)) return;
       if (/^(?:page\s+\d|\d+\s*(?:of|\/)\s*\d+$)/i.test(raw)) return;
       out.lines++;
-      var rows = D.parseRows(raw), r = rows[0];
+      var cut = raw.indexOf(SEP), body = cut >= 0 ? raw.slice(cut + 1) : raw;
+      raw = raw.replace(SEP, " ");
+      var rows = D.parseRows(body), r = rows[0];
       if (r && r.tan) {
         var kind = classify(r, raw);
         if (kind === "tcs") { out.tcs += r.tds || 0; out.rows.push({ tan: r.tan, name: r.name, sec: r.sec, paid: r.paid, tds: r.tds || 0, kind: "tcs" }); out.used++; return; }
@@ -97,6 +109,8 @@
   /* ---------- other file kinds ---------- */
   A.flatten = function (j) {
     var lines = [];
+    // A parent key that names both TDS and TCS (such as "tdsTcsInfo") says nothing about one entry: the entry's own keys and section decide. (Real portal key names are not verified here.)
+    var both = function (k) { return /tds/i.test(k) && /tcs/i.test(k); };
     function words(k) { return String(k).replace(/([a-z])([A-Z])/g, "$1 $2").replace(/[_\-]+/g, " "); }
     function walk(x, path) {
       if (x == null) return;
@@ -108,11 +122,14 @@
           if (y != null && typeof y === "object") kids.push(k);
           else if (y != null && y !== "") scal.push(y);
         });
-        if (scal.length) lines.push((path.slice(-3).map(words).join(" ") + "  " + scal.join("  ")).trim());
+        if (scal.length) {
+          var pw = path.filter(function (k) { return !both(k); }).slice(-3).map(words).join(" "), hasTan = scal.some(function (s) { return /^[A-Z]{4}\d{5}[A-Z]$/.test(String(s).trim().toUpperCase()); });
+          lines.push(((hasTan && pw ? pw + " " + SEP + " " : pw + "  ") + scal.join("  ")).trim());   // for a deductor the path words describe the line, they are not part of its name
+        }
         kids.forEach(function (k) { walk(x[k], path.concat(k)); });
         return;
       }
-      lines.push((path.slice(-3).map(words).join(" ") + "  " + x).trim());
+      lines.push((path.filter(function (k) { return !both(k); }).slice(-3).map(words).join(" ") + "  " + x).trim());
     }
     walk(j, []);
     return lines.join("\n");
@@ -129,7 +146,14 @@
       else cell += c;
     }
     if (cell !== "" || row.length) { row.push(cell); rows.push(row); }
-    return rows.map(function (r) { return r.map(function (x) { return x.trim(); }).filter(Boolean).join("  "); }).join("\n");
+    return rows.map(function (r) {
+      var c = r.map(function (x) { return x.trim(); }), t = -1;
+      c.forEach(function (x, i) { if (t < 0 && /^[A-Z]{4}\d{5}[A-Z]$/.test(x.toUpperCase())) t = i; });
+      var f = c.filter(Boolean);
+      // A description cell before the deductor's name is not part of the name.
+      if (t >= 2 && c[0]) return c[0] + " " + SEP + " " + c.slice(1).filter(Boolean).join("  ");
+      return f.join("  ");
+    }).join("\n");
   };
 
   /* ---------- the comparison ---------- */

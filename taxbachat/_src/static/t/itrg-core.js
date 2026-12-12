@@ -19,7 +19,7 @@
     var r = TB.fguide.itr({ rs: v.res === "nr" ? "nr" : "res", who: "ind", sal: g("salary") > 0 ? "yes" : "", hp: String(v.hp || "0"),
       lt: lt, st: g("stcg111a") > 0 || g("stcgslab") > 0 ? "yes" : "", oth: g("ltcg112") > 0 || g("ltcg112idx") > 0 ? "yes" : "",
       vda: g("vda") > 0 ? "yes" : "", fa: v.fa ? "yes" : "", lot: g("lottery") > 0 ? "yes" : "", biz: v.biz ? "books" : "none",
-      big: R && R.ti > 5e7 ? "yes" : "", loss: letOutNet < 0 ? "yes" : "" });
+      big: R && R.ti > 5e6 ? "yes" : "", loss: letOutNet < 0 ? "yes" : "" });
     return r && r.n ? r.n.form : 0;
   };
 
@@ -59,13 +59,13 @@
     var out = { n: { form: form, tax: R.total, taxOther: X.total, ti: R.ti, lines: 0 } };
     if (form >= 3) { out.other = form; return out; }
 
-    var P = A_ITR[form], rows = [], id = 0;
+    var P = A_ITR[form], rows = [];   // a row's id is its key, so a tick stays with its line when another line comes or goes
     // Each line: schedule, label in plain words, amount or text, source (the field it came from), check-against note.
     var L = function (sched, label, amt, from, check, o) {
       o = o || {};
       if (o.skip0 && !amt) return;
       var s = o.src || (from && src[from]) || (from ? "You typed it on this page" : "Worked out here");
-      rows.push({ id: "k" + (++id) + "_" + (o.key || sched.slice(0, 3).toLowerCase()), sched: sched, label: label, amt: amt, src: s, check: check || "" });
+      rows.push({ id: "t_" + (o.key || sched.slice(0, 3).toLowerCase()), sched: sched, label: label, amt: amt, src: s, check: check || "" });
     };
     var f16 = "Form 16 (Form 130 from 2026-27), Part B", ais = "AIS and Form 26AS";
 
@@ -93,7 +93,8 @@
       L(P.hp, "Let-out home: interest on the loan (section 24(b), now 22)", lint, "lint", "The lender’s interest certificate.", { skip0: !lint, key: "hpint" });
     }
     L(P.hp, "Income or loss from house property that goes to the total", hpNet, null,
-      (old ? "A loss sets off other income up to ₹2 lakh. " : "In the new regime a loss does not set off other income. ") + "The form carries the rest forward in an ITR-2.", { src: "Added up from the lines above", skip0: !(home || lrent || lint), key: "hptot" });
+      (old ? "A loss sets off other income up to ₹2 lakh. " : "In the new regime a loss does not set off other income. ") + "The form carries the rest forward in an ITR-2." +
+      (form === 1 && +v.hp === 2 ? " Two houses in an ITR-1 is a change in the newer forms: check the form you open, and use ITR-2 if it does not take them." : ""), { src: "Added up from the lines above", skip0: !(home || lrent || lint), key: "hptot" });
 
     // Other sources
     L(P.os, "Interest from savings accounts", sav, "sav", "Bank interest certificates and the " + ais + ".", { skip0: !sav, key: "ossav" });
@@ -149,7 +150,7 @@
       net >= 0 ? "Pay it, then enter the challan, before you submit." : "Check the bank account you will receive it in is validated on the portal.", { src: "Worked out here", key: "pnet" });
 
     // Regime choice
-    rows.unshift({ id: "k0_reg", sched: P.ti, label: "Regime to choose in the return", amt: old ? "Old regime" : "New regime",
+    rows.unshift({ id: "t_reg", sched: P.ti, label: "Regime to choose in the return", amt: old ? "Old regime" : "New regime",
       src: "Your choice on this page", check: "Tax in this regime " + M(R.total) + "; in the other regime " + M(X.total) + (X.total < R.total ? " (lower)" : X.total > R.total ? " (higher)" : "") + ". The portal asks you to choose." });
 
     var seq = [P.sal, P.hp, P.os, P.cg, P.via, P.ti, P.tax], ord = {};

@@ -47,7 +47,7 @@
     if (yes(v, "big")) { rule(simple, "income above ₹50 lakh"); step("Total income above ₹50 lakh", "ITR-1 and ITR-4 stop at ₹50 lakh."); }
     if (yes(v, "sal")) step("Salary or pension", "Every form takes it.");
     if (hp === "3") { rule(simple, "more than two house properties"); step("Three or more house properties", "ITR-1 and ITR-4 take up to two."); }
-    else if (hp === "1" || hp === "2") step(hp === "1" ? "One house property" : "Two house properties", "Fine in every form: ITR-1 and ITR-4 take up to two" + (hp === "2" ? ", a change in this year’s forms." : "."));
+    else if (hp === "1" || hp === "2") step(hp === "1" ? "One house property" : "Two house properties", "Fine in every form: ITR-1 and ITR-4 take up to two" + (hp === "2" ? ", a change in the newer forms: check the form you open." : "."));
     if (v.lt === "s") step("Long-term gains on listed shares and equity funds, up to ₹1.25 lakh", "ITR-1 and ITR-4 take these.");
     if (v.lt === "b") { rule(simple, "long-term gains on shares above ₹1.25 lakh"); step("Long-term gains on listed shares and equity funds above ₹1.25 lakh", "ITR-1 and ITR-4 take them only up to ₹1.25 lakh."); }
     if (yes(v, "st")) { rule(simple, "short-term capital gains"); step("Short-term capital gains", "ITR-1 and ITR-4 can’t take any."); }

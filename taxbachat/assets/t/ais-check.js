@@ -8,6 +8,11 @@
   var KEEP = "tb-ais-keep";
   var esc = TB.esc || function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   var L = ["", "Low", "Medium", "High"];
+  // Limits that keep the page responsive: a statement is a few hundred KB at most. Longer text is refused with a message; long lists are cut on screen.
+  var MAXTXT = 3 * 1024 * 1024, MAXPDF = 30 * 1024 * 1024, MAXPAGES = 80, ROWCAP = 500;
+  var HELD = [], SHOWALL = false;   // every deductor the reader found (kept in memory only), and whether the person asked to see them all
+  var rowText = function (r) { return [r.tan, r.name, r.sec, r.paid, r.tds].join("  "); };
+  var mb = function (n) { return (n / 1048576).toFixed(n < 10485760 ? 1 : 0) + " MB"; };
   var a = function (s, t) { return "<a href=\"../" + s + "/\">" + t + "</a>"; };
   var pct = function (x) { return T.pct ? T.pct(x, 0) : Math.round(x * 100) + "%"; };
 
@@ -33,6 +38,8 @@
       var f = figures(v), p = f.p, ai = f.a;
       var heads = ["sal", "int", "div", "rent", "biz", "sale", "tds", "tcs", "cash", "prop", "card", "forex", "invest", "vda", "refund"];
       var ded = D.parseRows(v.ded || "");
+      var all = Math.max(ded.length, HELD.length), dedAll = HELD.length > ded.length ? HELD : ded;
+      if (ded.length > ROWCAP && !SHOWALL) ded = ded.slice(0, ROWCAP);
       if (!heads.some(function (k) { return (+ai[k] || 0) > 0; }) && !ded.length)
         return { empty: true, emptySub: "Open your AIS or Form 26AS, or try the sample." };
       var r = A.compare(p, ai, money, pct), F = r.findings, n = r.n;
@@ -70,7 +77,8 @@
           (x.next ? "<p><b>Next:</b> " + esc(x.next) + "</p>" : "") + "</div>";
       }).join("") || '<div class="ais-f ais-1"><p><b>Nothing to fix in what you entered.</b> That covers only the lines read from your file.</p></div>';
 
-      var dh = ded.length ? '<h3 class="small">Deductors found</h3><table class="ais-ded"><thead><tr><th>Deductor</th><th>TAN</th><th>Section</th><th class="r">Paid</th><th class="r">TDS</th></tr></thead><tbody>' +
+      var more = all > ded.length ? '<p class="small">Showing the first ' + ded.length + ' of ' + all + ' deductors. The totals above use all of them. <button type="button" class="lnk ais-showall">Show all ' + all + '</button></p>' : "";
+      var dh = ded.length ? '<h3 class="small">Deductors found</h3>' + more + '<table class="ais-ded"><thead><tr><th>Deductor</th><th>TAN</th><th>Section</th><th class="r">Paid</th><th class="r">TDS</th></tr></thead><tbody>' +
         ded.map(function (d) { return "<tr><td>" + esc(d.name || "") + "</td><td>" + esc(d.tan || "") + "</td><td>" + esc(d.sec || "") + '</td><td class="r">' + money(d.paid) + '</td><td class="r">' + money(d.tds) + "</td></tr>"; }).join("") +
         "</tbody></table>" : "";
       var nx = '<div class="doc-box"><b>Next</b><ul class="doc-next"><li>Set the deductors against Form 16 and Form 26AS: ' + a("tds-reconciliation", "TDS reconciliation") + ".</li>" +
@@ -81,7 +89,7 @@
       csv.push([], ["Head", "You plan to report", "AIS or 26AS", "Gap"]);
       rowsT.forEach(function (x) { csv.push(x); });
       csv.push([], ["TAN", "Deductor", "Section", "Paid", "TDS"]);
-      ded.forEach(function (d) { csv.push([d.tan || "", d.name || "", d.sec || "", d.paid, d.tds]); });
+      dedAll.forEach(function (d) { csv.push([d.tan || "", d.name || "", d.sec || "", d.paid, d.tds]); });
       csv.push([], ["Tax on your plan", t0.total], ["Tax with AIS income added", t1.total], ["Extra tax", extra]);
 
       return {
@@ -120,41 +128,55 @@
         return loadPdfJs().then(function (pdfjs) {
           return pdfjs.getDocument({ data: bytes, password: password || undefined, isEvalSupported: false, disableFontFace: true, verbosity: 0 }).promise;
         }).then(function (doc) {
-          var n = Math.min(doc.numPages, 80), out = [], chain = Promise.resolve();
+          var n = Math.min(doc.numPages, MAXPAGES), out = [], chain = Promise.resolve();
           for (var p = 1; p <= n; p++) (function (p) {
             chain = chain.then(function () { return doc.getPage(p); }).then(function (pg) { return pg.getTextContent(); })
               .then(function (c) { out.push(D.linesFromItems(c.content ? c.content.items : c.items).join("\n")); });
           })(p);
-          return chain.then(function () { try { doc.destroy(); } catch (e) {} return { text: out.join("\n"), pages: n }; });
+          return chain.then(function () { try { doc.destroy(); } catch (e) {} return { text: out.join("\n"), pages: n, total: doc.numPages }; });
         });
       }
 
-      function apply(res, label) {
+      function apply(res, label, skipped) {
         setting = true;
+        HELD = res.rows; SHOWALL = false;
         var c = res.cat;
         setVal("a_sal", c.salary); setVal("a_int", c.interest); setVal("a_div", c.dividend); setVal("a_rent", c.rent); setVal("a_biz", c.business);
         setVal("a_sale", c.sale); setVal("a_tds", res.tds); setVal("a_tcs", res.tcs);
         setVal("x_cash", c.cashdep); setVal("x_prop", c.property); setVal("x_card", c.card); setVal("x_forex", c.forex); setVal("x_inv", c.invest);
         setVal("a_vda", c.vda); setVal("a_refund", c.refund);
         var ta = q("#ded");
-        if (ta) ta.value = res.rows.map(function (r) {
-          return [r.tan, r.name, r.sec, r.paid, r.tds].join("  ");
-        }).join("\n");
+        if (ta) ta.value = res.rows.slice(0, ROWCAP).map(rowText).join("\n");
         setting = false;
         fire();
         var m = "<b>Read " + res.used + " line" + (res.used === 1 ? "" : "s") + "</b> from " + esc(label) + ", with " + res.rows.length + " deductor" + (res.rows.length === 1 ? "" : "s") + ". ";
         if (res.pan) m += "PAN shown as " + esc(res.pan) + ". ";
         if (res.year) m += "Year: " + esc(res.year) + ". ";
+        if (res.rows.length > ROWCAP) m += "Only the first " + ROWCAP + " deductors are listed on screen; the totals use all " + res.rows.length + ". ";
+        if (skipped) m += "<b>Only the first " + MAXPAGES + " of " + skipped + " pages were read</b>, so the totals may be too low. Download the CSV or JSON from the portal, or paste the text of the later pages. ";
+        if (res.repeated) m += "<b>The same text appeared twice</b>, so one copy was used. ";
         m += "Look over the figures in step 3 and change any that is wrong. Where a summary and its detail both appear, the larger is kept.";
-        say(m);
+        say(m, !!skipped);
       }
-      function fromText(text, label) {
+      // A paste that cannot be read must not leave the last reading on screen as if it were this one.
+      function clearRead() {
+        setting = true; HELD = []; SHOWALL = false;
+        ["a_sal", "a_int", "a_div", "a_rent", "a_biz", "a_sale", "a_tds", "a_tcs", "x_cash", "x_prop", "x_card", "x_forex", "x_inv", "a_vda", "a_refund", "ded"].forEach(function (id) { var el = form.querySelector("#" + id); if (el) el.value = ""; });
+        setting = false; fire();
+      }
+      function fromText(text, label, skipped) {
+        if (text.length > MAXTXT) { say("<b>That text is too large to read here</b> (" + mb(text.length) + "; the limit is " + mb(MAXTXT) + "). An AIS or Form 26AS is far smaller: check that you chose the right file, or paste only the part you need.", true); clearRead(); return null; }
+        // A Form 16 holds salary lines too, and would be read as an AIS with wrong figures.
+        if (/certificate under section 203|\bform\s*(?:no\.?\s*)?(?:16|130)\b/i.test(text) && !/annual information statement|\bAIS\b|26AS|taxpayer information summary/i.test(text)) {
+          say("<b>This looks like a Form 16, not an AIS or Form 26AS.</b> Reading it here would give wrong figures. Use the " + a("form-16-reader", "Form 16 reader") + " for it, and download the AIS or Form 26AS from the e-filing portal for this page. If it really is an AIS, paste its text below.", true);
+          clearRead(); return null;
+        }
         var res = A.parse(text);
         if (res.used < 1) {
-          say("<b>No AIS or Form 26AS lines found in this text.</b> It may not be one, or the columns may have scrambled. Paste the text, or type the figures in step 3.", true);
-          return null;
+          say("<b>No AIS or Form 26AS lines found in this text.</b> It may not be one, or the columns may have scrambled. Paste the text, or type the figures in step 3. The figures from your earlier reading were cleared.", true);
+          clearRead(); return null;
         }
-        apply(res, label);
+        apply(res, label, skipped);
         return res;
       }
       function open(buf, name, password) {
@@ -166,7 +188,7 @@
             return;
           }
           pending = null; pw.value = "";
-          fromText(r.text, name);
+          fromText(r.text, name, r.total > r.pages ? r.total : 0);
         }).catch(function (e) {
           var nm = e && e.name;
           if (nm === "PasswordException") {
@@ -184,6 +206,10 @@
       }
       function readFile(f) {
         var isPdf = /\.pdf$/i.test(f.name) || f.type === "application/pdf";
+        if (f.size > (isPdf ? MAXPDF : MAXTXT)) {
+          say("<b>That file is too large to read here</b> (" + mb(f.size) + "; the limit is " + mb(isPdf ? MAXPDF : MAXTXT) + "). An AIS or Form 26AS is far smaller: check that you chose the right file.", true);
+          input.value = ""; return;
+        }
         var rd = new FileReader();
         rd.onerror = function () { say("<b>Couldn’t open that file.</b>", true); };
         if (isPdf) { rd.onload = function () { open(rd.result, f.name, ""); input.value = ""; }; rd.readAsArrayBuffer(f); return; }
@@ -201,6 +227,14 @@
       var go = function () { if (pending) open(pending.buf, pending.name, pw.value); };
       q(".doc-pwgo").addEventListener("click", go);
       pw.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); go(); } });
+      var ta0 = q("#ded");
+      if (ta0) ta0.addEventListener("input", function () { if (!setting) { HELD = []; SHOWALL = false; } });
+      document.addEventListener("click", function (e) {
+        if (!e.target.closest || !e.target.closest(".ais-showall")) return;
+        SHOWALL = true;
+        if (ta0 && HELD.length) { setting = true; ta0.value = HELD.map(rowText).join("\n"); setting = false; }
+        fire();
+      });
       q(".doc-read").addEventListener("click", function () { var t = q(".doc-text").value; if (t.trim()) fromText(t, "the text you pasted"); else say("Paste the text first.", true); });
       q(".doc-try").addEventListener("click", function () {
         var set = function (id, val) { var el = form.querySelector("#" + id); if (el) el.value = val; };
@@ -248,6 +282,7 @@
       paint();
     },
     reset: function (ctx) {
+      HELD = []; SHOWALL = false;
       var s = ctx.form.querySelector(".doc-status"); if (s) { s.className = "doc-status"; s.textContent = ""; }
       var p = ctx.form.querySelector(".doc-pwrow"); if (p) p.hidden = true;
     }

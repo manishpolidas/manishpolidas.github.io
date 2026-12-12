@@ -119,6 +119,18 @@
    "expect": {
     "n.form": 2
    }
-  }
+  },
+  {"name": "ITR-1 income limit is Rs 50 lakh: total income 49,99,999 stays ITR-1, 50,00,001 goes to ITR-2", "eval": "(function(){var v={salary:4000000,res:'res',hp:'0'};var a=TB.itrg.form(v,{ti:4999999},0),b=TB.itrg.form(v,{ti:5000000},0),c=TB.itrg.form(v,{ti:5000001},0);return (a===1&&b===1&&c===2)||JSON.stringify([a,b,c]);})()"},
+  {"name": "Salary 51,00,000 new regime (total income 50,25,000) is ITR-2, not ITR-1", "in": {"salary": "5100000"}, "expect": {"n.form": 2}},
+  {"name": "Salary 50,00,000 new regime (total income 49,25,000) is ITR-1", "in": {"salary": "5000000"}, "expect": {"n.form": 1}},
+  {"name": "Salary 60 lakh and 4 crore both ITR-2", "eval": "(function(){var a=TB.itrg.build({salary:6000000,res:'res',hp:'0'}).n.form,b=TB.itrg.build({salary:40000000,res:'res',hp:'0'}).n.form;return (a===2&&b===2)||[a,b].join();})()"},
+  {"name": "Tick ids are stable: adding capital gains keeps the id of every earlier line", "eval": "(function(){var a=TB.itrg.build({salary:1500000,res:'res',hp:'0'}).rows.map(function(r){return r.id;}),b=TB.itrg.build({salary:1500000,res:'res',hp:'0',ltcg112a:100000}).rows.map(function(r){return r.id;});var miss=a.filter(function(i){return b.indexOf(i)<0;});var dup=b.filter(function(i,k){return b.indexOf(i)!==k;});return (!miss.length&&!dup.length&&a.indexOf('t_std')>=0)||JSON.stringify([miss,dup,a]);})()"},
+  {"name": "HRA calculator, same all year, 6 months: tax-free HRA 1,50,000 (rent is for the months rented; salary and HRA are x6/12)", "eval": "(function(){var x=TB.itrg.hraFrom({how:'year',basic:'600000',hra:'300000',rent:'240000',months:'6',city:'metro'});return x===150000||x;})()"},
+  {"name": "HRA calculator, full year, rent 2,40,000: 1,80,000", "eval": "(function(){var x=TB.itrg.hraFrom({how:'year',basic:'600000',hra:'300000',rent:'240000',months:'12',city:'metro'});return x===180000||x;})()"},
+  {"name": "HRA calculator in rows mode (12 months at 20,000): 1,80,000", "eval": "(function(){var x=TB.itrg.hraFrom({how:'rows',basic:'600000',hra:'300000',rent:'',pm_1:'12',pr_1:'20000'});return x===180000||x;})()"},
+  {"name": "Form 16 source: gross = 17(1)+17(2)+17(3), employer NPS, age, regime, LTA and other exempt carried", "eval": "(function(){var f={s171:'1200000',perq:'50000',prof:'2500',nps2:'50000',age:'62',regime:'old',res:'nr',hra:'100000',lta:'20000',exempt:'150000'};var s=TB.itrg.sources(function(k){return k==='tb-doc-f16'?f:null;})[0];var v=s.vals;return (v.salary===1252500&&v.enps===50000&&v.age===62&&v.hraex===100000&&v.lta===20000&&v.oexempt===30000&&s.seg.regime==='old'&&s.seg.res==='nr')||JSON.stringify(s);})()"},
+  {"name": "Income tax calculator source carries residence and employer type", "eval": "(function(){var s=TB.itrg.sources(function(k){return k==='tb-t-income-tax-calculator'?{v:{salary:'1800000',res:'nr',emp:'govt'}}:null;})[0];return (s.seg.res==='nr'&&s.seg.emp==='govt'&&s.vals.salary===1800000)||JSON.stringify(s);})()"},
+  {"name": "Non-resident salary 18 lakh gives ITR-2", "in": {"salary": "1800000", "res": "nr"}, "expect": {"n.form": 2}},
+  {"name": "Two house properties in ITR-1 is hedged on the house-property line", "eval": "(function(){var r=TB.itrg.build({salary:1500000,res:'res',hp:'2',lrent:200000,home:100000});var row=r.rows.filter(function(x){return x.id==='t_hptot';})[0];return (r.form===1&&row&&/check the form you open/.test(row.check))||JSON.stringify([r.form,row]);})()"}
  ]
 }

@@ -1,0 +1,114 @@
+{
+ "page": "pro-monthly-tax-plan/",
+ "fn": "pro-monthly-tax-plan",
+ "cases": [
+  {
+   "name": "Even spread, new regime. 18,00,000 less the 75,000 standard deduction = 17,25,000: 20,000 + 40,000 + 60,000 + 20% × 1,25,000 = 25,000 → 1,45,000 + 4% cess = 1,50,800, so 12,567 a month and 1,50,800 in all",
+   "eval": "(function(){var r=TB.pro.monthly(Object.assign({now:Date.UTC(2026,3,10)},{\"gross\": 1800000, \"regime\": \"new\"}));if(!(r.tax==150800))return \"tax \"+r.tax;if(!(r.totalTds==150800))return \"total TDS\";if(!(r.rows[0].tds==12567))return \"April TDS\";if(!(r.rows.length==12))return \"12 rows\";if(!(r.rows[11].cum==150800))return \"cumulative\";return true;})()"
+  },
+  {
+   "name": "Even spread: every month 12,566 or 12,567 and in-hand is gross 1,50,000 less TDS (no PF entered)",
+   "eval": "(function(){var r=TB.pro.monthly(Object.assign({now:Date.UTC(2026,3,10)},{\"gross\": 1800000, \"regime\": \"new\"}));if(!(r.rows.every(function(x){return x.tds>=12566&&x.tds<=12567})))return \"spread uneven\";if(!(r.rows[0].gross==150000))return \"gross\";if(!(r.rows[0].inhand==150000-12567))return \"in hand\";return true;})()"
+  },
+  {
+   "name": "Bonus month: a 2,00,000 bonus in June (month 3) lifts the year to 20,00,000 less 75,000: tax 1,92,400. The extra 41,600 (2,00,000 × 20% × 1.04) is taken in June on top of the 12,567 spread",
+   "eval": "(function(){var r=TB.pro.monthly(Object.assign({now:Date.UTC(2026,3,10)},{\"gross\": 1800000, \"regime\": \"new\", \"bonus\": 200000, \"bmonth\": 3}));if(!(r.tax==192400))return \"tax\";if(!(Math.abs(r.rows[2].tds-54167)<=1))return \"June spike \"+r.rows[2].tds;if(!(r.rows[1].tds==12567))return \"May\";if(!(r.rows[2].gross==350000))return \"June gross\";if(!(r.totalTds==192400))return \"total\";return true;})()"
+  },
+  {
+   "name": "Bonus counted from April: 1,92,400 ÷ 12 = 16,033 every month, no spike",
+   "eval": "(function(){var r=TB.pro.monthly(Object.assign({now:Date.UTC(2026,3,10)},{\"gross\": 1800000, \"regime\": \"new\", \"bonus\": 200000, \"bmonth\": 3, \"bonusKnown\": true}));if(!(r.rows[0].tds==16033))return \"April\";if(!(r.rows[2].tds==16033))return \"June\";if(!(r.totalTds==192400))return \"total\";return true;})()"
+  },
+  {
+   "name": "Bonus in March: the March TDS carries the bonus tax: 12,566 + 41,600 = 54,166",
+   "eval": "(function(){var r=TB.pro.monthly(Object.assign({now:Date.UTC(2026,3,10)},{\"gross\": 1800000, \"regime\": \"new\", \"bonus\": 200000, \"bmonth\": 12}));if(!(Math.abs(r.rows[11].tds-54166)<=1))return \"March \"+r.rows[11].tds;if(!(r.totalTds==192400))return \"total\";return true;})()"
+  },
+  {
+   "name": "Old regime, declared in April. HRA = least of 3,00,000, 3,60,000 − 72,000 = 2,88,000, 50% × 7,20,000 → 2,88,000. Taxable 18,00,000 − 50,000 − 2,88,000 − 86,400 = 13,75,600 → 12,500 + 1,00,000 + 30% × 3,75,600 = 2,25,180 + 4% = 2,34,187; 19,516 a month",
+   "eval": "(function(){var r=TB.pro.monthly(Object.assign({now:Date.UTC(2026,3,10)},{\"gross\": 1800000, \"regime\": \"old\", \"basic\": 720000, \"hra\": 300000, \"rent\": 360000, \"city\": \"metro\", \"epf\": 86400}));if(!(r.tax==234187))return \"tax \"+r.tax;if(!(r.hraEx==288000))return \"HRA\";if(!(r.rows[0].tds==19516))return \"April\";if(!(r.totalTds==234187))return \"total\";return true;})()"
+  },
+  {
+   "name": "Mid-year declaration: declaring in January (month 10). Until December payroll uses only the standard deduction and PF: 16,63,600 → 3,24,043, so 27,004 a month for nine months (2,43,033); January to March nothing is cut and 8,846 is over-deducted",
+   "eval": "(function(){var r=TB.pro.monthly(Object.assign({now:Date.UTC(2026,3,10)},{\"gross\": 1800000, \"regime\": \"old\", \"basic\": 720000, \"hra\": 300000, \"rent\": 360000, \"city\": \"metro\", \"epf\": 86400, \"declMonth\": 10}));if(!(r.rows[0].tds==27004))return \"April\";if(!(r.rows[9].tds==0&&r.rows[11].tds==0))return \"Jan-Mar zero\";if(!(r.totalTds==243033))return \"total \"+r.totalTds;if(!(r.over==8846))return \"over-deducted \"+r.over;return true;})()"
+  },
+  {
+   "name": "Declare early or late: the lump-sum route carries up to 9 × (27,004 − 19,516) = 67,392 of extra TDS by December",
+   "eval": "(function(){var r=TB.pro.monthly(Object.assign({now:Date.UTC(2026,3,10)},{\"gross\": 1800000, \"regime\": \"old\", \"basic\": 720000, \"hra\": 300000, \"rent\": 360000, \"city\": \"metro\", \"epf\": 86400, \"declMonth\": 10}));if(!(Math.abs(r.sip.peakExtra-67392)<=10))return \"peak \"+r.sip.peakExtra;if(!(r.sip.peakMonth=='December'))return \"month\";return true;})()"
+  },
+  {
+   "name": "Regime switch: 'best' picks the new regime (1,50,800) over the old (2,34,187) when little is declared",
+   "eval": "(function(){var r=TB.pro.monthly(Object.assign({now:Date.UTC(2026,3,10)},{\"gross\": 1800000, \"regime\": \"best\", \"basic\": 720000, \"hra\": 300000, \"rent\": 360000, \"city\": \"metro\", \"epf\": 86400}));if(!(r.regime=='new'))return \"best should be new\";if(!(r.tax==150800))return \"tax\";if(!(r.taxOld==234187))return \"old tax\";return true;})()"
+  },
+  {
+   "name": "Regime switch: the same pay with regime old keeps the old regime",
+   "eval": "(function(){var r=TB.pro.monthly(Object.assign({now:Date.UTC(2026,3,10)},{\"gross\": 1800000, \"regime\": \"old\", \"basic\": 720000, \"hra\": 300000, \"rent\": 360000, \"city\": \"metro\", \"epf\": 86400}));if(!(r.regime=='old'))return \"regime\";if(!(r.taxNew==150800))return \"new tax\";return true;})()"
+  },
+  {
+   "name": "Mid-year join: 6 months left (October to March) at 18,00,000 a year is 9,00,000 earned here, under the 12,00,000 rebate limit: no TDS",
+   "eval": "(function(){var r=TB.pro.monthly(Object.assign({now:Date.UTC(2026,3,10)},{\"gross\": 1800000, \"regime\": \"new\", \"monthsLeft\": 6}));if(!(r.totalTds==0))return \"TDS\";if(!(r.rows[0].joined===false))return \"April before joining\";if(!(r.rows[6].joined===true))return \"October joined\";if(!(r.rows[5].gross==0))return \"pre-join gross\";return true;})()"
+  },
+  {
+   "name": "Mid-year join with an earlier employer: 9,00,000 earlier pay (TDS 60,000) + 9,00,000 here = 18,00,000 → 1,50,800; this employer deducts 90,800 over October to March (15,133 a month)",
+   "eval": "(function(){var r=TB.pro.monthly(Object.assign({now:Date.UTC(2026,3,10)},{\"gross\": 1800000, \"regime\": \"new\", \"monthsLeft\": 6, \"prevSalary\": 900000, \"prevTds\": 60000}));if(!(r.tax==150800))return \"tax\";if(!(r.totalTds==90800))return \"TDS \"+r.totalTds;if(!(r.rows[6].tds==15133))return \"October\";return true;})()"
+  },
+  {
+   "name": "Other income needing advance tax: 3,00,000 of interest on top of 18,00,000 adds 63,700 of tax; less 10,000 TDS on it = 53,700 → 15%, 45%, 75%, 100% = 8,055 / 24,165 / 40,275 / 53,700 in all",
+   "eval": "(function(){var r=TB.pro.monthly(Object.assign({now:Date.UTC(2026,3,10)},{\"gross\": 1800000, \"regime\": \"new\", \"other\": 300000, \"otherTds\": 10000}));if(!(r.advance.needed))return \"needed\";if(!(r.advance.net==53700))return \"net \"+r.advance.net;if(!(r.advance.rows.length==4))return \"4 instalments\";if(!(r.advance.rows[0].cum==8055&&r.advance.rows[3].cum==53700))return \"cumulative\";if(!(r.advance.rows[0].iso=='2026-06-15'&&r.advance.rows[3].iso=='2027-03-15'))return \"dates\";return true;})()"
+  },
+  {
+   "name": "Other income under the 10,000 threshold: 20,000 of interest on 18,00,000 adds about 6,240, so no advance tax",
+   "eval": "(function(){var r=TB.pro.monthly(Object.assign({now:Date.UTC(2026,3,10)},{\"gross\": 1800000, \"regime\": \"new\", \"other\": 20000}));if(!(!r.advance.needed))return \"should not be needed\";if(!(r.advance.rows.length==0))return \"no rows\";return true;})()"
+  },
+  {
+   "name": "Senior citizen with other income: no advance tax for a resident aged 60 or more without business income",
+   "eval": "(function(){var r=TB.pro.monthly(Object.assign({now:Date.UTC(2026,3,10)},{\"gross\": 1800000, \"regime\": \"new\", \"other\": 300000, \"age\": 62}));if(!(!r.advance.needed))return \"senior\";if(!(/60 or more/.test(r.advance.reason)))return \"reason\";return true;})()"
+  },
+  {
+   "name": "Room under the limits: old regime, PF 86,400 leaves 63,600 of 80C; 80CCD(1B) 50,000; 80D 25,000 + 25,000. Filling 63,600 of 80C saves 19,843 at the 31.2% band",
+   "eval": "(function(){var r=TB.pro.monthly(Object.assign({now:Date.UTC(2026,3,10)},{\"gross\": 1800000, \"regime\": \"old\", \"basic\": 720000, \"hra\": 300000, \"rent\": 360000, \"city\": \"metro\", \"epf\": 86400}));if(!(r.invest[0].key=='c80'&&r.invest[0].room==63600))return \"80C room\";if(!(Math.abs(r.invest[0].saving-19843)<=2))return \"80C saving \"+r.invest[0].saving;if(!(r.invest[1].room==50000))return \"NPS\";if(!(r.saving>40000))return \"total saving\";return true;})()"
+  },
+  {
+   "name": "New regime: 80C, NPS and 80D save nothing, so the saving is 0; employer NPS still shows a saving (not in the total)",
+   "eval": "(function(){var r=TB.pro.monthly(Object.assign({now:Date.UTC(2026,3,10)},{\"gross\": 1800000, \"regime\": \"new\"}));if(!(r.saving==0))return \"saving\";if(!(r.invest.filter(function(x){return x.key=='c80'})[0].saving==0))return \"80C\";if(!(r.invest.filter(function(x){return x.key=='enps'})[0].saving>0))return \"enps\";return true;})()"
+  },
+  {
+   "name": "Monthly amount to reach the limits: on 10 April 2026 there are 12 months to go, so 63,600 ÷ 12 = 5,300 a month",
+   "eval": "(function(){var r=TB.pro.monthly(Object.assign({now:Date.UTC(2026,3,10)},{\"gross\": 1800000, \"regime\": \"old\", \"basic\": 720000, \"hra\": 300000, \"rent\": 360000, \"city\": \"metro\", \"epf\": 86400}));if(!(r.invest[0].monthly==5300))return \"April \"+r.invest[0].monthly;return true;})()"
+  },
+  {
+   "name": "Monthly amount late in the year: on 11 December 2026 there are 4 months (December to March): 63,600 ÷ 4 = 15,900",
+   "eval": "(function(){var r=TB.pro.monthly(Object.assign({now:Date.UTC(2026,11,11)},{\"gross\": 1800000, \"regime\": \"old\", \"basic\": 720000, \"hra\": 300000, \"rent\": 360000, \"city\": \"metro\", \"epf\": 86400}));if(!(r.invest[0].monthly==15900))return \"Dec \"+r.invest[0].monthly;if(!(r.togo==4))return \"months to go\";return true;})()"
+  },
+  {
+   "name": "Key dates: declaration reminder 30 April, Form 16 15 June 2027, return due 31 July 2027; on 10 April 2026 the next date is 30 April",
+   "eval": "(function(){var r=TB.pro.monthly(Object.assign({now:Date.UTC(2026,3,10)},{\"gross\": 1800000, \"regime\": \"new\"}));if(!(r.next.iso=='2026-04-30'))return \"April\";if(!(r.events.some(function(e){return e.iso=='2027-07-31'})))return \"return due 31 July 2027\";if(!(r.events.some(function(e){return e.iso=='2027-06-15'})))return \"Form 16\";return true;})()"
+  },
+  {
+   "name": "Next action in December: the proofs reminder on 15 January 2027",
+   "eval": "(function(){var r=TB.pro.monthly(Object.assign({now:Date.UTC(2026,11,11)},{\"gross\": 1800000, \"regime\": \"new\"}));if(!(r.next.iso=='2027-01-15'))return \"January \"+r.next.iso;return true;})()"
+  },
+  {
+   "name": "Shared result shape: v 1, a date, the year, a saving, a headline and ranked actions",
+   "eval": "(function(){var r=TB.pro.monthly(Object.assign({now:Date.UTC(2026,3,10)},{\"gross\": 1800000, \"regime\": \"old\", \"basic\": 720000, \"hra\": 300000, \"rent\": 360000, \"city\": \"metro\", \"epf\": 86400}));if(!(r.v===1&&/^\\d{4}-\\d{2}-\\d{2}$/.test(r.at)))return \"v/at\";if(!(r.year=='2026-27'))return \"year\";if(!(typeof r.headline=='string'&&r.headline.length>20))return \"headline\";if(!(r.actions.length>3&&r.actions.every(function(a){return a.title&&typeof a.rupees=='number'&&Array.isArray(a.docs)&&a.how})))return \"actions\";if(!(r.actions[0].rupees>=r.actions[1].rupees))return \"ranked\";return true;})()"
+  },
+  {
+   "name": "Nothing entered gives an empty plan",
+   "eval": "(function(){var r=TB.pro.monthly(Object.assign({now:Date.UTC(2026,3,10)},{}));if(!(r.empty===true))return \"empty\";return true;})()"
+  },
+  {
+   "name": "Shared tb-pro pay parts: basic 7,20,000 + HRA 3,60,000 + special 6,00,000 + LTA 20,000 + employer NPS 72,000 = 17,72,000 a year, 1,47,667 a month",
+   "eval": "(function(){var r=TB.pro.monthly(Object.assign({now:Date.UTC(2026,3,10)},{\"basic\": 720000, \"hra\": 360000, \"special\": 600000, \"lta\": 20000, \"enps\": 72000, \"regime\": \"new\"}));if(!(r.rows[0].gross==Math.round(1772000/12)))return \"gross \"+r.rows[0].gross;return true;})()"
+  },
+  {
+   "name": "The page's own calculator (TB.calc) gives the same tax: 18,00,000, new regime",
+   "in": {
+    "gross": 1800000,
+    "regime": "new"
+   },
+   "expect": {
+    "n.tax": 150800,
+    "n.totalTds": 150800,
+    "n.tdsFirst": 12567
+   }
+  }
+ ]
+}

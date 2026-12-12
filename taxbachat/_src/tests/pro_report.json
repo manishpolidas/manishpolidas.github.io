@@ -57,6 +57,30 @@
   {
    "name": "Not-done parts show a Not done yet link to the step",
    "eval": "(function(){localStorage.clear();document.getElementById('tf').dispatchEvent(new Event('input',{bubbles:true}));var h=document.getElementById('tx').innerHTML;return h.indexOf('Not done yet')>=0&&h.indexOf('../pro-monthly-tax-plan/')>=0||'missing'})()"
+  },
+  {
+   "name": "The same lever in two steps is listed once with the larger figure and a note; the total is the sum of what is listed (37,440 + 20,000 = 57,440, not 94,880)",
+   "eval": "(function(){var S={parts:{restructure:{v:1,year:'2026-27',saving:37440,headline:'',actions:[{id:'enps',title:'Ask HR for employer NPS of 1,20,000',rupees:37440,docs:[],how:''}]},monthly:{v:1,year:'2026-27',saving:57440,headline:'',actions:[{id:'enps',title:'Put 1,20,000 into Employer NPS',rupees:30000,docs:[],how:''},{id:'c80',title:'80C',rupees:20000,docs:[],how:''}]}},inputs:{},ticks:{},today:'2026-12-12'};var r=TB.proReport.build(S);var e=r.actions.filter(function(a){return a.id==='enps'});return (r.actions.length===2&&e.length===1&&e[0].rupees===37440&&e[0].also.length===1&&r.total===57440)||'got '+r.actions.length+' '+r.total+' '+JSON.stringify(e);})()"
+  },
+  {
+   "name": "A tick is kept under the action's id, so it survives a change in the amount in the title",
+   "eval": "(function(){var mk=function(t){return {parts:{restructure:{v:1,year:'2026-27',saving:1,headline:'',actions:[{id:'enps',title:t,rupees:37440,docs:[],how:''}]}},inputs:{},ticks:{enps:1},today:'2026-12-12'};};var a=TB.proReport.build(mk('NPS of 1,20,000')),b=TB.proReport.build(mk('NPS of 1,30,000'));return (a.doneCount===1&&b.doneCount===1)||'got '+a.doneCount+' '+b.doneCount;})()"
+  },
+  {
+   "name": "A negative action (a basic cut the others need) is kept with its sign and counted in the total: 1,00,000 less 30,000 = 70,000",
+   "eval": "(function(){var S={parts:{restructure:{v:1,year:'2026-27',saving:70000,headline:'',actions:[{id:'nps',title:'a',rupees:100000,docs:[],how:''},{id:'basic',title:'b',rupees:-30000,docs:[],how:''}]}},inputs:{},ticks:{},today:'2026-12-12'};var r=TB.proReport.build(S);return (r.total===70000&&r.actions[1].rupees===-30000)||'got '+r.total;})()"
+  },
+  {
+   "name": "Hand-edited inputs are not shown raw: an object regime, a text age and a numeric city are left out; a good age shows",
+   "eval": "(function(){var rows=TB.proReport.inputRows({regime:{},age:'x',city:5},false);var ok=TB.proReport.inputRows({age:'41',regime:'old',city:'metro'},false).map(function(r){return r.join('=')}).join();return (rows.length===0&&ok==='Age=41,Regime=Old,City=Metro'||ok==='City=Metro,Age=41,Regime=Old')||'got '+rows.length+' '+ok;})()"
+  },
+  {
+   "name": "Start again on the report page clears every saved planning key",
+   "eval": "(function(){['tb-pro','tb-pro-restructure','tb-pro-monthly','tb-pro-family','tb-pro-ticks'].forEach(function(k){localStorage.setItem(k,'{}')});TB.pro.store.clearAll();var left=['tb-pro','tb-pro-restructure','tb-pro-monthly','tb-pro-family','tb-pro-ticks'].filter(function(k){return localStorage.getItem(k)!==null});return left.length===0||left.join();})()"
+  },
+  {
+   "name": "Start again on one step clears that step's inputs and its result only",
+   "eval": "(function(){localStorage.setItem('tb-pro',JSON.stringify({ctc:1,basic:2,rent:3}));localStorage.setItem('tb-pro-family','{}');localStorage.setItem('tb-pro-monthly','{}');TB.pro.store.clearStep(['basic'],'family');var o=JSON.parse(localStorage.getItem('tb-pro'));var ok=o.basic===undefined&&o.ctc===1&&localStorage.getItem('tb-pro-family')===null&&localStorage.getItem('tb-pro-monthly')==='{}';localStorage.clear();return ok||JSON.stringify(o);})()"
   }
  ]
 }

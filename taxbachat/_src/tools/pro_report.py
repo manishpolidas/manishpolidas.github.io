@@ -12,12 +12,12 @@ CSS = (".pr-steps{margin:.2rem 0 1rem;padding:.55rem .8rem;border:1px solid var(
        ".pr-tick{display:flex;gap:.55rem;align-items:flex-start;font-weight:700;cursor:pointer}.pr-tick input{margin-top:.3rem}"
        ".pr-meta{color:var(--muted);margin:.2rem 0 .1rem 1.7rem}.pr-a p{margin:.25rem 0 .25rem 1.7rem}.pr-done .pr-t{text-decoration:line-through;opacity:.7}"
        ".pr-late{border-left-color:var(--red)}.pr-late .pr-by{color:var(--red);font-weight:600}"
-       "@media print{.pr-noprint,.pr-edit{display:none}.pr-a{break-inside:avoid;background:none}body.pr-priv .pr-in,body.pr-priv .pr-edit{display:none}}")
+       "@media print{.pr-noprint,.pr-edit,.pr-steps,.pro-steps,#tf{display:none}.pr-late .pr-by{color:inherit}.pr-a{break-inside:avoid;background:none}body.pr-priv .pr-in,body.pr-priv .pr-edit{display:none}}")
 
 
 def tools(ui):
     form = ui.fs("Printing",
-                 ui.chk("priv", "Remove personal details", "Hides your inputs from this page, the printout and the CSV or Excel file. The actions and rupee figures stay."))
+                 ui.chk("priv", "Remove personal details", "Hides your inputs list from this page, the printout and the CSV or Excel file. Action titles and rupee figures stay, and they are worked from your inputs."))
     return [dict(
         slug="professional-tax-planning",
         group="salary",
@@ -30,6 +30,7 @@ def tools(ui):
              "one report, every action ranked by the rupees it saves, with the date to do it by, the documents to gather and a checklist. It is information, not advice.",
         form=form,
         script="t/pro-report.js",
+        scripts=("t/pro-common.js",),
         layout="stack",
         out_title="Your full professional tax plan",
         empty="Do the steps below to build your report.",

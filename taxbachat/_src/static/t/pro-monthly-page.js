@@ -2,41 +2,44 @@
    this page's result is saved to "tb-pro-monthly" for the full report. */
 (function () {
   var T = TB.T, M = T.money, esc = TB.esc || function (s) { return String(s); };
-  var NUM = ["basic", "hra", "rent", "age", "epf", "enps", "lta", "bonus", "c80", "nps1b", "d80self", "d80par", "homeInt", "homePrin", "monthsLeft"];
+  var NUM = ["basic", "hra", "rent", "age", "epf", "enps", "lta", "bonus", "c80", "nps1b", "d80self", "d80par", "homeInt", "homePrin", "monthsPaid"];
+  var DEF = { city: "metro", regime: "best" };   // a choice left on its default is not saved
 
-  function readShared() { try { var o = JSON.parse(localStorage.getItem("tb-pro") || "{}"); return o && typeof o === "object" && !Array.isArray(o) ? o : {}; } catch (e) { return {}; } }
-  function writeShared(o) {
-    var cur = readShared();
-    Object.keys(o).forEach(function (k) { cur[k] = o[k]; });
-    try { localStorage.setItem("tb-pro", JSON.stringify(cur)); } catch (e) {}
-  }
+  var P = TB.pro;
+  var LINK = location.search.length > 1;   // opened from a shared link: its values win this visit and nothing is saved until you edit
+  function readShared() { return P.store.read(); }
+  var loc = function (n) { return (+n).toLocaleString("en-IN"); };
 
-  // Pay a year from the shared plan: the pay parts when the salary page filled them, else the CTC less what never reaches you.
-  function grossFrom(s) {
-    var n = function (k) { return +s[k] > 0 ? +s[k] : 0; };
-    var parts = n("basic") + n("hra") + n("special") + n("lta") + n("food") + n("phone") + n("car");
-    if (parts) return Math.round(parts + n("enps"));
-    if (n("ctc")) return Math.max(0, Math.round(n("ctc") - n("epfEr") - n("gratuity") - n("bonus")));
-    return 0;
-  }
-
+  // Every field comes from the current "tb-pro", so a CTC changed on step 1 reaches this page. With a CTC, pay is worked out from it
+  // (the gross box is left blank and shows it as its placeholder); the framework's own saved copy of a field never outranks tb-pro.
   function prefill(ctx) {
     var strip = document.getElementById("pro-strip");
     if (strip) strip.innerHTML = TB.pro.stripHtml("pro-monthly-tax-plan");
-    var s = readShared(), changed = false, form = ctx.form;
+    if (LINK) { var go = function (e) { if (e.isTrusted) LINK = false; }; ctx.form.addEventListener("input", go, true); ctx.form.addEventListener("click", go, true); return; }
+    var s = readShared(), changed = false, form = ctx.form, hasCtc = +s.ctc > 0;
     var setNum = function (id, n) {
       var el = document.getElementById(id);
-      if (!el || !(n > 0) || el.value.trim()) return;
-      el.value = el.hasAttribute("data-dec") ? String(n) : (+n).toLocaleString("en-IN");
-      changed = true;
+      if (!el) return;
+      var want = n > 0 ? (el.hasAttribute("data-dec") ? String(n) : loc(n)) : "";
+      if (n > 0 ? el.value !== want : hasCtc && id !== "monthsPaid" && el.value.trim()) { el.value = want; changed = true; }
     };
-    setNum("gross", s.gross || grossFrom(s));
+    var gel = document.getElementById("gross");
+    if (gel) {
+      if (hasCtc) {
+        var f = P.fill(s, TB.year());
+        if (gel.value.trim()) { gel.value = ""; changed = true; }
+        gel.placeholder = loc(f.gross);
+        gel.setAttribute("data-from-ctc", "1");
+      } else if (+s.gross > 0 && !gel.value.trim()) { gel.value = loc(s.gross); changed = true; }
+    }
     NUM.forEach(function (k) { setNum(k, +s[k]); });
     ["city", "regime"].forEach(function (k) {
-      var b = s[k] && form.querySelector('[data-seg="' + k + '"] [data-v="' + s[k] + '"]');
+      var b = null;   // match by comparing, never by building a selector from a saved value
+      [].forEach.call(form.querySelectorAll('[data-seg="' + k + '"] [data-v]'), function (x) { if (typeof s[k] === "string" && x.getAttribute("data-v") === s[k]) b = x; });
       if (b && b.getAttribute("aria-pressed") !== "true") { b.click(); changed = true; }
     });
-    if (s.parSenior === true) { var c = document.getElementById("parSenior"); if (c && !c.checked) { c.checked = true; changed = true; } }
+    var c = document.getElementById("parSenior");
+    if (c && (s.parSenior === true || hasCtc) && c.checked !== (s.parSenior === true)) { c.checked = s.parSenior === true; changed = true; }
     if (changed) ctx.update();
   }
 
@@ -85,26 +88,29 @@
   }
 
   function calc(v) {
-    var g = v._given || {};
-    var input = { gross: v.gross, bonus: v.bonus, bmonth: +v.bmonth || 12, bonusKnown: !!v.bknown, declMonth: +v.declMonth || 1, basic: v.basic, hra: v.hra, rent: v.rent,
-      city: v.city, age: v.age, regime: v.regime, epf: v.epf, enps: v.enps, lta: v.lta, c80: v.c80, nps1b: v.nps1b, d80self: v.d80self, d80par: v.d80par,
-      parSenior: !!v.parSenior, homeInt: v.homeInt, homePrin: v.homePrin, other: v.other, otherTds: v.otherTds, monthsLeft: v.monthsLeft,
+    var g = v._given || {}, sh = readShared(), pick = function (k) { return g[k] ? v[k] : ""; };
+    var input = { ctc: sh.ctc, epfEr: sh.epfEr, gratuity: sh.gratuity, gross: pick("gross"), bonus: v.bonus, bmonth: +v.bmonth || 12, bonusKnown: !!v.bknown, declMonth: +v.declMonth || 1,
+      basic: pick("basic"), hra: pick("hra"), rent: v.rent, city: v.city, age: v.age, regime: v.regime, epf: pick("epf"), enps: v.enps, lta: v.lta, c80: v.c80, nps1b: v.nps1b,
+      d80self: v.d80self, d80par: v.d80par, parSenior: !!v.parSenior, homeInt: v.homeInt, homePrin: v.homePrin, other: v.other, otherTds: v.otherTds, monthsPaid: v.monthsPaid,
       prevSalary: v.prevSalary, prevTds: v.prevTds };
     var r = TB.pro.monthly(input);
-    if (r.empty) return { empty: true, emptySub: "Enter your yearly salary to see the 12 months." };
-    // Save for the full report, and keep the shared plan in step with what this page collected.
-    var shared = { gross: v.gross };
-    NUM.forEach(function (k) { if (g[k]) shared[k] = v[k]; });
-    if (g.regime !== false && v.regime) shared.regime = v.regime;
-    shared.city = v.city; shared.parSenior = !!v.parSenior;
-    writeShared(shared);
-    try { localStorage.setItem("tb-pro-monthly", JSON.stringify({ v: 1, at: r.at, year: r.year, saving: r.saving, headline: r.headline, actions: r.actions })); } catch (e) {}
+    if (r.empty) return { empty: true, emptySub: "Enter your yearly salary to see the 12 months, or do step 1 first and it is taken from your CTC." };
+    // Save for the full report, and keep the shared plan in step with what this page collected. A pay figure is kept only when there is no CTC behind it.
+    var ch = {};
+    NUM.forEach(function (k) { ch[k] = g[k] ? v[k] : undefined; });
+    ch.gross = !(+sh.ctc > 0) && g.gross ? v.gross : undefined;
+    ["city", "regime"].forEach(function (k) { ch[k] = v[k] && (v[k] !== DEF[k] || k in sh) ? v[k] : undefined; });
+    ch.parSenior = !!v.parSenior;
+    if (!LINK) P.store.patch(ch);
+    try { localStorage.setItem("tb-pro-monthly", JSON.stringify({ v: 1, at: r.at, year: r.year, saving: r.saving, regime: r.regime, headline: r.headline, actions: r.actions })); } catch (e) {}
 
     var first = r.rows.filter(function (x) { return x.joined; })[0], last = r.rows[11];
     var nextLine = r.next ? "Next date: <b>" + esc(r.next.name) + "</b>, " + esc(r.next.iso) + (r.next.days === 0 ? " (today)" : " (in " + r.next.days + " day" + (r.next.days === 1 ? "" : "s") + ")") + "." : "All the dates for this tax year are past.";
     var hint = "";
     if (r.over > 0) hint += "<b>Over-deducted:</b> payroll takes " + M(r.over) + " more than the year’s tax on these figures; it comes back as a refund when you file. ";
     if (r.regime === "old" && r.sip.peakExtra > 0) hint += "<b>Declare early:</b> declaring in April instead of January avoids up to " + M(r.sip.peakExtra) + " of extra TDS. ";
+    if (r.bonusMoved) hint += "<b>Bonus month moved:</b> you set the bonus before the month you joined, so it is counted in your joining month. ";
+    if (+sh.ctc > 0 && !g.gross) hint += "<b>Pay is taken from your CTC on step 1</b> (CTC less employer PF, gratuity and bonus). Basic pay, HRA and your own PF you leave blank are filled the same way step 1 does. ";
     if (r.togo === 0) hint += "<b>No months left to invest this year:</b> anything paid after 31 March counts for the next tax year. ";
     return {
       verdict: "Tax for " + r.year + ": about <em>" + M(r.tax) + "</em>, " + M(r.totalTds) + " of it deducted from pay",
@@ -131,6 +137,7 @@
 
   TB.tool({
     calc: calc,
+    reset: function () { P.store.clearStep(NUM.concat(["gross", "city", "regime", "parSenior"]), "monthly"); },
     init: function (ctx) {
       prefill(ctx);
       document.addEventListener("click", function (e) {

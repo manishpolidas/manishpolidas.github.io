@@ -14,7 +14,7 @@ def steps(base):
             f'<a href="{base}professional-tax-planning/">4 Your full report</a></nav>')
 
 
-CSS = (".pro-steps{margin:0 0 1rem;padding:.5rem .8rem;border:1px solid var(--rule);background:var(--face);line-height:1.8}"
+CSS = ("@media print{.pro-steps,.pro-strip{display:none}}.pro-steps{margin:0 0 1rem;padding:.5rem .8rem;border:1px solid var(--rule);background:var(--face);line-height:1.8}"
        ".pro-steps a{margin:0 .15rem}.pro-steps a[aria-current]{font-weight:700;text-decoration:none;color:var(--ink)}"
        ".pf-mv{border-left:4px solid var(--rule);padding:.5rem .8rem;margin:.6rem 0;background:var(--face)}"
        ".pf-mv h4{margin:0 0 .2rem}.pf-mv p{margin:.25rem 0}.pf-mv .pf-s{font-weight:700}"
@@ -40,7 +40,7 @@ def tools(ui):
              + seg("city", "City", [("metro", "8 big cities"), ("other", "Elsewhere")], p="city")
              + chk("famParHome", "I live in a home my parent owns and do not claim HRA on it yet",
                    "Rent paid to a parent by bank transfer can count, if the parent shows it as income")
-             + fld("monthsLeft", "Months of rent still to pay this year", "1 to 12; blank means all 12", "12", dec=True))
+             + fld("famRentMonths", "Months of rent still to pay to your parents this year", "1 to 12; blank means all 12", "12", dec=True))
         + fs("You",
              fld("age", "Your age", "Years", "35", p="age")
              + seg("regime", "Regime you use now", [("best", "Cheaper"), ("new", "New"), ("old", "Old")], p="regime")
@@ -49,9 +49,11 @@ def tools(ui):
              + chk("parSenior", "A parent is 60 or older")
              + fld("c80", "Other 80C", "PPF, ELSS, life insurance, tuition; not your PF", "0")
              + fld("nps1b", "Your own NPS (80CCD(1B))", "Up to ₹50,000", "0")
-             + fld("homeInt", "Home-loan interest a year", "Home you live in", "0", p="home")
-             + fld("homePrin", "Home-loan principal a year", "", "0", p="prin")
-             + chk("homeJoint", "The home loan is in joint names with my spouse"))
+             + fld("homeInt", "Home-loan interest a year: your share", "Home you live in. Only the part you claim", "0", p="home")
+             + fld("homePrin", "Home-loan principal a year: your share", "Only the part you claim", "0", p="prin")
+             + chk("homeJoint", "The home loan is in joint names with my spouse")
+             + fld("famLoanInt", "Whole loan: interest a year, both names", "Needed only to find the best split between you and your spouse", "0")
+             + fld("famLoanPrin", "Whole loan: principal a year, both names", "Blank: no split is tried", "0"))
         + fs("Spouse and parents",
              seg("famMarried", "Married?", [("no", "No"), ("yes", "Yes")])
              + fld("spouseIncome", "Spouse’s salary a year", "Blank or 0 if they have no income", "0")
@@ -86,7 +88,7 @@ def tools(ui):
              "with each family move, ranked by rupees saved, then this year and the next two under both regimes.",
         form=form,
         script="t/pro-family-page.js",
-        scripts=("t/pro-family.js",),
+        scripts=("t/struct-common.js", "t/pro-common.js", "t/pro-family.js"),
         css=CSS,
         example={"ctc": "3000000", "basic": "1200000", "hra": "480000", "epfEr": "144000", "epf": "144000", "rent": "420000", "city": "metro",
                  "age": "36", "d80self": "10000", "d80par": "0", "parSenior": True, "c80": "20000", "homeInt": "300000", "homePrin": "120000",

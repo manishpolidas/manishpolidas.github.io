@@ -1,0 +1,26 @@
+{
+ "page": "my/",
+ "fn": "my-audit-conditions",
+ "cases": [
+  {
+   "name": "new-regime profile: an 80C break that is also tax-free is left out, a plain one stays",
+   "eval": "var B=[{slug:'ppf',name:'PPF',up:46800,who:['salaried'],regime:'both',rate:0.312,dl:'mar31',sec:'80C, 10(11)'},{slug:'rebate-87a-new-regime',name:'Rebate',up:60000,who:['salaried'],regime:'new',rate:null,dl:'',sec:'87A'},{slug:'transport-allowance-for-employees-with-a-disability',name:'Transport',up:56160,who:['salaried','disability'],regime:'both',rate:0.312,dl:'',sec:'10(14)'},{slug:'x-both',name:'Other',up:10000,who:['salaried'],regime:'both',rate:0.312,dl:'',sec:'10(1)'}];\nvar run=function(p){return TB.my.audit.run({breaks:B,store:{},profile:p,marg:{new:0.312,old:0.312}}).list.map(function(r){return r.slug}).join()};\nvar r=run({regime:'new',salary:'1800000'}); r==='x-both' ? true : 'got '+r"
+  },
+  {
+   "name": "taxable income over 12 lakh: the 87A rebate is not offered, disability only when asked for",
+   "eval": "var B=[{slug:'ppf',name:'PPF',up:46800,who:['salaried'],regime:'both',rate:0.312,dl:'mar31',sec:'80C, 10(11)'},{slug:'rebate-87a-new-regime',name:'Rebate',up:60000,who:['salaried'],regime:'new',rate:null,dl:'',sec:'87A'},{slug:'transport-allowance-for-employees-with-a-disability',name:'Transport',up:56160,who:['salaried','disability'],regime:'both',rate:0.312,dl:'',sec:'10(14)'},{slug:'x-both',name:'Other',up:10000,who:['salaried'],regime:'both',rate:0.312,dl:'',sec:'10(1)'}];\nvar run=function(p){return TB.my.audit.run({breaks:B,store:{},profile:p,marg:{new:0.312,old:0.312}}).list.map(function(r){return r.slug}).join()};\nvar r=run({regime:'new',salary:'1800000'}); r.indexOf('rebate')<0 && r.indexOf('transport')<0 ? true : 'got '+r"
+  },
+  {
+   "name": "salary 10 lakh, new regime: the rebate fits (taxable 9.25 lakh)",
+   "eval": "var B=[{slug:'ppf',name:'PPF',up:46800,who:['salaried'],regime:'both',rate:0.312,dl:'mar31',sec:'80C, 10(11)'},{slug:'rebate-87a-new-regime',name:'Rebate',up:60000,who:['salaried'],regime:'new',rate:null,dl:'',sec:'87A'},{slug:'transport-allowance-for-employees-with-a-disability',name:'Transport',up:56160,who:['salaried','disability'],regime:'both',rate:0.312,dl:'',sec:'10(14)'},{slug:'x-both',name:'Other',up:10000,who:['salaried'],regime:'both',rate:0.312,dl:'',sec:'10(1)'}];\nvar run=function(p){return TB.my.audit.run({breaks:B,store:{},profile:p,marg:{new:0.312,old:0.312}}).list.map(function(r){return r.slug}).join()};\nvar r=run({regime:'new',salary:'1000000'}); r.indexOf('rebate-87a-new-regime')>=0 ? true : 'got '+r"
+  },
+  {
+   "name": "old regime keeps the 80C break",
+   "eval": "var B=[{slug:'ppf',name:'PPF',up:46800,who:['salaried'],regime:'both',rate:0.312,dl:'mar31',sec:'80C, 10(11)'},{slug:'rebate-87a-new-regime',name:'Rebate',up:60000,who:['salaried'],regime:'new',rate:null,dl:'',sec:'87A'},{slug:'transport-allowance-for-employees-with-a-disability',name:'Transport',up:56160,who:['salaried','disability'],regime:'both',rate:0.312,dl:'',sec:'10(14)'},{slug:'x-both',name:'Other',up:10000,who:['salaried'],regime:'both',rate:0.312,dl:'',sec:'10(1)'}];\nvar run=function(p){return TB.my.audit.run({breaks:B,store:{},profile:p,marg:{new:0.312,old:0.312}}).list.map(function(r){return r.slug}).join()};\nvar r=run({regime:'old',salary:'1800000'}); r.indexOf('ppf')>=0 ? true : 'got '+r"
+  },
+  {
+   "name": "who including disability brings the disability break back",
+   "eval": "var B=[{slug:'ppf',name:'PPF',up:46800,who:['salaried'],regime:'both',rate:0.312,dl:'mar31',sec:'80C, 10(11)'},{slug:'rebate-87a-new-regime',name:'Rebate',up:60000,who:['salaried'],regime:'new',rate:null,dl:'',sec:'87A'},{slug:'transport-allowance-for-employees-with-a-disability',name:'Transport',up:56160,who:['salaried','disability'],regime:'both',rate:0.312,dl:'',sec:'10(14)'},{slug:'x-both',name:'Other',up:10000,who:['salaried'],regime:'both',rate:0.312,dl:'',sec:'10(1)'}];\nvar run=function(p){return TB.my.audit.run({breaks:B,store:{},profile:p,marg:{new:0.312,old:0.312}}).list.map(function(r){return r.slug}).join()};\nvar r=TB.my.audit.run({breaks:B,store:{},profile:{regime:'old',salary:'800000'},who:['salaried','disability'],marg:{new:0.2,old:0.2}}).list.map(function(r){return r.slug}).join(); r.indexOf('transport')>=0 ? true : 'got '+r"
+  }
+ ]
+}

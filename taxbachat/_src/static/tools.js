@@ -52,7 +52,7 @@
     return rows.filter(Boolean).map(function (r) { return "<dt>" + r[0] + "</dt><dd>" + T.val(r[1]) + "</dd>"; }).join("");
   };
   T.table = function (t) {
-    var cell = function (tag) { return function (c) { return "<" + tag + ">" + T.val(c) + "</" + tag + ">"; }; };
+    var cell = function (tag) { return function (c) { var x = T.val(c); return "<" + tag + ">" + (tag === "th" && x === "" ? '<span class="vh">Item</span>' : x) + "</" + tag + ">"; }; };
     var h = t.head ? "<thead><tr>" + t.head.map(cell("th")).join("") + "</tr></thead>" : "";
     var b = "<tbody>" + t.rows.map(function (r) {
       var c = Array.isArray(r) ? r : r.cells;
@@ -73,7 +73,7 @@
   T.csv = function (rows, name) {
     var q = function (c) {
       c = c == null ? "" : String(c);
-      if (/^[=+\-@\t\r]/.test(c) && !/^-?[\d,]*\.?\d+%?$/.test(c)) c = "'" + c;   // stop spreadsheets running typed text as a formula
+      if (/^[=+\-@\t\r|]/.test(c) && !/^-?[\d,]*\.?\d+%?$/.test(c)) c = "'" + c;   // stop spreadsheets running typed text as a formula
       return /[",\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; };
     var text = "﻿" + rows.map(function (r) { return r.map(q).join(","); }).join("\r\n");
     var a = D.createElement("a");
@@ -217,14 +217,14 @@
     set: function (o) {
       var p = TB.profile.get();
       Object.keys(o).forEach(function (k) { if (o[k] === "" || o[k] == null) delete p[k]; else p[k] = o[k]; });
-      try { localStorage.setItem(PK, JSON.stringify(p)); } catch (e) { if (TB.fullNotice) TB.fullNotice(); }
+      try { localStorage.setItem(PK, JSON.stringify(p)); } catch (e) { if (TB.fullNotice) TB.fullNotice(e); }
       return p;
     }
   };
   T.favs = function () {
     try { var a = JSON.parse(localStorage.getItem("tb-fav") || "[]"); return Array.isArray(a) ? a.filter(function (s) { return typeof s === "string"; }) : []; } catch (e) { return []; }
   };
-  T.setFavs = function (a) { try { localStorage.setItem("tb-fav", JSON.stringify(a)); return true; } catch (e) { if (TB.fullNotice) TB.fullNotice(); return false; } };
+  T.setFavs = function (a) { try { localStorage.setItem("tb-fav", JSON.stringify(a)); return true; } catch (e) { if (TB.fullNotice) TB.fullNotice(e); return false; } };
 
   // Repeatable rows: <fieldset data-rep="key"> with a <template> whose ids end in _{i}.
   function repIds(fs) {
@@ -345,8 +345,8 @@
         var info = {}, dec = f.el.hasAttribute("data-dec"), msg = "", x;
         x = TB.tax.parse(r, { dec: dec, neg: f.el.hasAttribute("data-neg"), info: info });
         if (info.bad) msg = BADMSG + (f.el.hasAttribute("data-neg") ? "" : ". Minus signs are not accepted here") + ".";
-        else if (info.capped) msg = "That is larger than we can work with, so we used 10,000 crore.";
         else if (dec && isRate(f.el) && Math.abs(x) > 100) { x = x < 0 ? -100 : 100; msg = "A rate above 100% is not allowed here, so we used 100%."; }
+        else if (info.capped) msg = "That is larger than we can work with, so we used 1,000 crore.";
         v[f.id] = x;
         v._given[f.id] = String(r).trim() !== "";
         var h = hintEl(f.el);
@@ -361,6 +361,7 @@
     var form = $("tf");
     if (!form) return;
     var slug = form.getAttribute("data-tool"), key = "tb-t-" + slug;
+    var nl = $("tnoload"); if (nl) nl.remove();   // the script started, so the "didn't load" note is not needed
     var emptyText = ($("tv") || {}).innerHTML || "";
     var ctx = { slug: slug, form: form, last: null, v: null, update: function () { run(); } };
     TB.calc[slug] = cfg.calc;
@@ -378,9 +379,12 @@
       if ((TB.yc || 0) > yc) yearUsed = true;
       ctx.v = v; ctx.last = r;
       paint(r);
-      if (cfg.followYear) {
+      {
         var h = D.querySelector("#tout h2"), ys = $("year");
-        if (h && ys && /^Tax year \d{4}-\d{2}$/.test(h.textContent)) h.textContent = "Tax year " + ys.value;
+        if (h && /^Tax year \d{4}-\d{2}$/.test(h.textContent)) {
+          if (cfg.followYear && ys) h.textContent = "Tax year " + ys.value;
+          else if (yearUsed && !ys && TB.year) h.textContent = "Tax year " + TB.year();
+        }
       }
       if (cfg.render) cfg.render(r, v, ctx);
       save(r);
@@ -416,27 +420,75 @@
 
     var timer, pending = null;
     function activePid() { try { var p = JSON.parse(localStorage.getItem("tb-profile-active") || "null"); return typeof p === "string" ? p : ""; } catch (e) { return ""; } }
+    // Autosave keeps what this tab changed on top of what is stored, so a second tab's newer edits are not overwritten.
+    var base = {}, linkMode = false, replaceAll = false;
+    function isRepKey(k) { return pre.some(function (a) { return k.indexOf(a + "_") === 0; }); }
+    function snap() {
+      var o = {};
+      fields(form).forEach(function (f) { if (!f.el.hasAttribute("data-nosave")) o[f.id] = raw(f); });
+      return o;
+    }
+    function readRec() {
+      try {
+        var o = JSON.parse(localStorage.getItem(key) || "null");
+        return o && typeof o === "object" && !Array.isArray(o) && o.v && typeof o.v === "object" && !Array.isArray(o.v) ? o : null;
+      } catch (e) { return null; }
+    }
+    function dropIndex() {
+      try {
+        var ix = JSON.parse(localStorage.getItem("tb-t-index") || "[]");
+        if (Array.isArray(ix) && ix.indexOf(slug) >= 0) localStorage.setItem("tb-t-index", JSON.stringify(ix.filter(function (s) { return s !== slug; })));
+      } catch (e) {}
+    }
     function flush() {
       if (!pending) return;
       var r = pending; pending = null; clearTimeout(timer);
-      {
-        try {
-          var vals = {}, any = false;
-          fields(form).forEach(function (f) {
-            if (f.el.hasAttribute("data-nosave")) return;
-            var x = raw(f); if (typeof x === "string" && x.length > 50000) x = def(f); vals[f.id] = x;
-            if (x !== def(f)) any = true;
-          });
-          if (!any) { localStorage.removeItem(key); return; }
-          localStorage.setItem(key, JSON.stringify({ v: vals, at: Date.now(), name: D.querySelector("h1").textContent,
-            summary: r.empty ? "" : T.strip(r.verdict), pid: activePid() }));
-          var ix0 = []; try { ix0 = JSON.parse(localStorage.getItem("tb-t-index") || "[]"); } catch (e2) {}
-          var ix = (Array.isArray(ix0) ? ix0 : []).filter(function (s) { return typeof s === "string" && s !== slug; });
-          ix.unshift(slug);
-          localStorage.setItem("tb-t-index", JSON.stringify(ix.slice(0, 60)));
-        } catch (e) { if (TB.fullNotice) TB.fullNotice(); }
-      }
+      if (linkMode) return;   // figures from a shared link are not saved unless the visitor keeps them
+      try {
+        var vals = {}, changed = {};
+        fields(form).forEach(function (f) {
+          if (f.el.hasAttribute("data-nosave")) return;
+          var x = raw(f); if (typeof x === "string" && x.length > 50000) x = def(f);
+          vals[f.id] = x;
+          if (base[f.id] !== x) changed[f.id] = x;
+        });
+        var cur = replaceAll ? null : readRec(), out = {}, any;
+        if (cur) {
+          Object.keys(cur.v).forEach(function (k) { var x = cur.v[k]; if ((x == null || typeof x !== "object") && !isRepKey(k)) out[k] = x; });
+          Object.keys(changed).forEach(function (k) { out[k] = changed[k]; });
+          Object.keys(vals).forEach(function (k) { if (isRepKey(k)) out[k] = vals[k]; });
+        } else out = vals;
+        any = fields(form).some(function (f) { return !f.el.hasAttribute("data-nosave") && out[f.id] != null && out[f.id] !== def(f); });
+        replaceAll = false;
+        if (!any) { if (cur) { localStorage.removeItem(key); dropIndex(); } base = vals; return; }
+        localStorage.setItem(key, JSON.stringify({ v: out, at: Date.now(), name: D.querySelector("h1").textContent,
+          summary: r.empty ? "" : T.strip(r.verdict), pid: activePid() }));
+        var ix0 = []; try { ix0 = JSON.parse(localStorage.getItem("tb-t-index") || "[]"); } catch (e2) {}
+        var ix = (Array.isArray(ix0) ? ix0 : []).filter(function (s) { return typeof s === "string" && s !== slug; });
+        ix.unshift(slug);
+        localStorage.setItem("tb-t-index", JSON.stringify(ix.slice(0, 60)));
+        base = vals;
+      } catch (e) { if (TB.fullNotice) TB.fullNotice(e); }
     }
+    // Another tab saved, reset or deleted this calculator's figures: follow it, and do not write the old ones back.
+    function reload(vals) {
+      repSetup(form, vals || {});
+      fields(form).forEach(function (f) {
+        var x = vals && vals[f.id] != null && typeof vals[f.id] !== "object" ? vals[f.id] : null;
+        if (x != null) put(f, x); else { put(f, def(f)); if (f.kind !== "seg" && f.kind !== "chk" && f.kind !== "sel") f.el.value = def(f); }
+      });
+      base = snap();
+      run(); pending = null; clearTimeout(timer);
+    }
+    window.addEventListener("storage", function (e) {
+      if (linkMode) return;
+      try { if (e.storageArea && e.storageArea !== localStorage) return; } catch (x) { return; }
+      if (e.key !== null && e.key !== key) return;
+      var cur = readRec();
+      if (!cur) { pending = null; clearTimeout(timer); reload(null); return; }   // removed (Reset or Delete everything elsewhere)
+      if (pending) return;   // this tab has edits waiting: they are merged on top when they are saved
+      reload(cur.v);
+    });
     function save(r) {
       pending = r;
       clearTimeout(timer);
@@ -503,6 +555,18 @@
       if (hasShared) Object.keys(shared).forEach(function (k) { if (byId[k]) put(byId[k], shared[k]); });   // the link's own values win over the year follow
     } else if (!hasShared) followYear();
     if (hasShared) history.replaceState(null, "", location.pathname + location.hash);
+    if (hasShared) {   // link figures are shown, not saved: the visitor's own saved figures stay until they choose to keep these
+      linkMode = true;
+      var ln = D.createElement("p");
+      ln.id = "tlinknote"; ln.className = "plate small"; ln.setAttribute("role", "status");
+      ln.innerHTML = 'These figures came from a link, so they are not saved and your own saved figures are untouched. <button type="button" class="lnk" id="tlinkkeep">Keep these</button>';
+      form.parentNode.insertBefore(ln, form);
+      ln.querySelector("button").addEventListener("click", function () {
+        linkMode = false; replaceAll = true; ln.remove();
+        pending = ctx.last || { empty: true }; flush();
+        if (!readRec()) { var m = D.createElement("small"); m.textContent = "Couldn’t save them: this browser’s storage is off or full."; form.parentNode.insertBefore(m, form); setTimeout(function () { m.remove(); }, 4000); }
+      });
+    }
     form.querySelectorAll("details").forEach(function (d) {
       if (d.querySelector("input,select,textarea") && fields(d).some(function (f) { var x = raw(f); return x !== def(f); })) d.open = true;
     });
@@ -537,8 +601,13 @@
       repSetup(form, {});
       fields(form).forEach(function (f) { put(f, def(f)); if (f.kind !== "seg" && f.kind !== "chk" && f.kind !== "sel") f.el.value = def(f); });
       try { localStorage.removeItem(key); } catch (x) {}
+      dropIndex();
+      var ln0 = $("tlinknote"); if (ln0) ln0.remove();
+      linkMode = false; replaceAll = false;
       if (cfg.reset) cfg.reset(ctx);
+      base = snap();
       run();
+      pending = null; clearTimeout(timer);
     });
     var keep = $("tkeep");
     if (keep) {
@@ -547,8 +616,9 @@
         e.preventDefault();
         var o = {};
         fields(form).forEach(function (f) { var pk = f.el.getAttribute("data-p"); if (pk) o[pk] = raw(f); });
-        TB.profile.set(o);
-        var was = keep.textContent; keep.textContent = "Saved to your profile";
+        var got = TB.profile.set(o), ok = Object.keys(o).every(function (k) { return o[k] === "" || o[k] == null ? got[k] == null : String(got[k]) === String(o[k]); });
+        try { ok = ok && Object.keys(o).every(function (k) { var q = JSON.parse(localStorage.getItem("tb-profile") || "{}"); return o[k] === "" || o[k] == null ? q[k] == null : String(q[k]) === String(o[k]); }); } catch (e) { ok = false; }
+        var was = keep.textContent; keep.textContent = ok ? "Saved to your profile" : "Couldn’t save: this browser’s storage is off or full";
         setTimeout(function () { keep.textContent = was; }, 1600);
       });
     }
@@ -631,6 +701,8 @@
     }
     window.addEventListener("beforeprint", function () { var w = $("tworkw"); if (w && !w.hidden) w.open = true; });
     if (cfg.init) cfg.init(ctx);
+    base = snap();
+    if (pf) { var pr3 = TB.profile.get(); F.forEach(function (f) { var pk = f.el.getAttribute("data-p"); if (pk && pr3[pk] != null && pr3[pk] !== "") delete base[f.id]; }); }   // profile figures that replaced old saved ones still need saving
     run();
     return ctx;
   };

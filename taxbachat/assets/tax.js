@@ -193,7 +193,7 @@
   function parse(v, opt) {
     opt = opt || {};
     if (v == null) return 0;
-    var s = String(v).toLowerCase().replace(/[₹,\s]/g, ""), sign = 1, bad = function () { if (opt.info) opt.info.bad = true; return 0; };
+    var s = String(v).toLowerCase().replace(/[₹,\s]/g, "").replace(/^(rs\.?|inr)(?=[\d.])/, "").replace(/\/-$/, ""), sign = 1, bad = function () { if (opt.info) opt.info.bad = true; return 0; };
     if (s === "") return 0;
     if (/^[-−(]/.test(s)) {
       if (!opt.neg) return bad();

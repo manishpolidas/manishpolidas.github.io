@@ -713,6 +713,22 @@
   // What a break saves you a year. marg: {new: rate, old: rate} (a fraction, cess included), or null for no salary.
   // A break worked at 31.2% (the 30% slab and cess) scales to your slab: the amount it applies to (up / 0.312) times
   // your rate. A rebate, or a break with its own rate (like 12.5% on gains), keeps its figure.
+  // Conditions a break's own text sets that the profile can answer: an 80C-style deduction does nothing in the new regime
+  // (even when the break also has a tax-free side), the 87A rebate stops above its income limit, and the disability
+  // breaks are for people who say so (the "disability" key in who). ti: the profile's taxable income by regime, or null.
+  AU.blocked = function (b, who, regime, ti) {
+    var s = String(b.sec || "").split(",")[0].replace(/\s+/g, "");
+    if (regime === "new" && b.regime === "both" && /^(80C|80CCC|80CCD\(1\)|80CCD\(1B\)|80D)$/.test(s)) return true;
+    if (b.who && b.who.indexOf("disability") >= 0 && who && who.length && who.indexOf("disability") < 0) return true;
+    if (/^87A/.test(s) || /^rebate-87a/.test(b.slug || "")) {
+      var r = regime || "new", t = ti && ti[r];
+      if (t != null) {
+        var lim = r === "old" ? TB.tax.L.rebateOld : TB.tax.rebateFor().upto;
+        if (t > lim) return true;
+      }
+    }
+    return false;
+  };
   AU.saving = function (b, marg, regime, prof) {
     var up = +b.up || 0;
     // Employer NPS: the figure is worked on the 7.5 lakh ceiling, but it is also capped at 14% (10% in the old regime)
@@ -745,6 +761,11 @@
   // adds them up on their own.
   AU.run = function (o) {
     var m = AU.read(o.store || {}), p = o.profile || {}, regime = p.regime === "new" || p.regime === "old" ? p.regime : "";
+    var ti = null, sal0 = TB.tax && TB.tax.parse ? TB.tax.parse(p.salary) : 0;
+    if (sal0) {
+      var tb0 = { salary: sal0, age: TB.tax.parse(p.age) || 0, resident: p.res !== "nr" };
+      try { ti = { "new": TB.tax.compute(assign({ regime: "new" }, tb0)).ti, old: TB.tax.compute(assign({ regime: "old" }, tb0)).ti }; } catch (e) { ti = null; }
+    }
     var who = o.who || m.who || AU.infer(p), counts = { a: 0, n: 0, i: 0, u: 0 }, open = 0, list = [], skipped = 0;
     (o.breaks || []).forEach(function (b) {
       if (b.ended) return;
@@ -752,7 +773,7 @@
       var e = m.s[b.slug], st = e ? e.s : "";
       counts[st || "u"]++;
       if (st === "a" || st === "n") return;
-      if (!AU.fits(b, who, regime)) { skipped++; return; }
+      if (!AU.fits(b, who, regime) || AU.blocked(b, who, regime, ti)) { skipped++; return; }
       var r = {};
       Object.keys(b).forEach(function (k) { r[k] = b[k]; });
       r.st = st || "u";

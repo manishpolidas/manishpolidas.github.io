@@ -640,7 +640,14 @@
   });
   $("my-wipe-ok").addEventListener("click", function () {
     var ks = Object.keys(read());
-    if (!write({}, ks)) return say("my-wipe-msg", "This browser wouldn’t delete it: its storage may be switched off.");
+    var probe = true;
+    try { localStorage.setItem("tb-probe", "1"); localStorage.removeItem("tb-probe"); } catch (e) { probe = false; }
+    if (!probe || !write({}, ks) || Object.keys(read()).length)
+      return say("my-wipe-msg", "Couldn’t delete: this browser’s storage is switched off or blocked, so nothing was removed here.");
+    try {   // this tab's session-only data
+      var sk = []; for (var i = 0; i < sessionStorage.length; i++) { var k = sessionStorage.key(i); if (my.isOurs(k)) sk.push(k); }
+      sk.forEach(function (k) { sessionStorage.removeItem(k); });
+    } catch (e) {}
     closePanel("my-wipec");
     undo = null;
     refreshList();

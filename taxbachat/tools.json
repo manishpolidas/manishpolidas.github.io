@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 141,
+ "count": 142,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -3265,6 +3265,44 @@
     "spouseAge": "34",
     "parentsIncome": "150000",
     "payRise": "8"
+   },
+   "empty": "Enter your pay to see your plan."
+  },
+  {
+   "slug": "pro-investment-plan",
+   "name": "Where to put your tax savings",
+   "group": "salary",
+   "blurb": "Where to put a yearly amount so it cuts the most tax, with lock-in, liquidity, tax on the returns and an after-tax value at your horizon.",
+   "url": "https://manishpolidas.github.io/taxbachat/pro-investment-plan/",
+   "keywords": [
+    "where to invest to save tax",
+    "80c allocation",
+    "ppf vs elss vs nps",
+    "employer nps 80ccd(2)",
+    "sukanya samriddhi",
+    "tax saving investment plan",
+    "old regime break even",
+    "80ccd(1b)",
+    "tax saver fd",
+    "salaried"
+   ],
+   "example": {
+    "ctc": "2400000",
+    "basic": "960000",
+    "hra": "384000",
+    "epfEr": "115200",
+    "epf": "115200",
+    "rent": "300000",
+    "city": "metro",
+    "age": "34",
+    "invAmt": "300000",
+    "invYears": "15",
+    "invRisk": "mid",
+    "invLiq": "mid",
+    "invEnpsOk": true,
+    "invDaughter": true,
+    "invDaughterAge": "4",
+    "regime": "best"
    },
    "empty": "Enter your pay to see your plan."
   },

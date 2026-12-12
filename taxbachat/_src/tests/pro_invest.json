@@ -1,0 +1,102 @@
+{
+ "page": "pro-investment-plan/",
+ "fn": "pro-investment-plan",
+ "cases": [
+  {
+   "name": "Nothing typed: no plan",
+   "eval": "(function(){var x=TB.pro.invest({});return x.empty===true||'got '+JSON.stringify(x).slice(0,60);})()"
+  },
+  {
+   "name": "24 lakh CTC, new regime wins: employer NPS 14% of 9.6 lakh basic = 1,34,400 goes in first; taxable 22,09,800 less that is 20,75,400, still in the 25% slab, so 1,34,400 x 25% x 1.04 = 34,944 saved",
+   "eval": "(function(){var x=TB.pro.invest({\"ctc\":2400000,\"basic\":960000,\"epfEr\":115200,\"epf\":115200,\"invAmt\":300000,\"invYears\":15,\"invEnpsOk\":true,\"invDaughter\":true,\"invDaughterAge\":4});var rk=function(k){return x.chosen.rows.filter(function(r){return r.key===k})[0]};return (x.regime==='new'&&rk('enps')&&rk('enps').amount===134400&&x.saving===34944&&x.actions[0].id==='invest-enps'&&x.actions[0].rupees===34944)||'got '+x.regime+' '+x.saving;})()"
+  },
+  {
+   "name": "24 lakh, new regime: after employer NPS, Sukanya (daughter 4) gets the next 1,50,000 and PPF the last 15,600, none with a deduction",
+   "eval": "(function(){var x=TB.pro.invest({\"ctc\":2400000,\"basic\":960000,\"epfEr\":115200,\"epf\":115200,\"invAmt\":300000,\"invYears\":15,\"invEnpsOk\":true,\"invDaughter\":true,\"invDaughterAge\":4});var rk=function(k){return x.chosen.rows.filter(function(r){return r.key===k})[0]};return (rk('ssyx')&&rk('ssyx').amount===150000&&rk('ppfx')&&rk('ppfx').amount===15600&&rk('ssyx').saved===0&&x.chosen.unplaced===0)||JSON.stringify(x.chosen.rows.map(function(r){return [r.key,r.amount]}));})()"
+  },
+  {
+   "name": "Employer NPS not ticked: nothing in the new regime cuts tax, saving 0, and the NPS lever is listed as left out",
+   "eval": "(function(){var x=TB.pro.invest({\"ctc\":2400000,\"basic\":960000,\"epfEr\":115200,\"epf\":115200,\"invAmt\":300000,\"invYears\":15});var rk=function(k){return x.chosen.rows.filter(function(r){return r.key===k})[0]};return (x.regime==='new'&&x.saving===0&&!rk('enps')&&x.chosen.skipped.length===1&&x.chosen.skipped[0].key==='enps'&&x.newCase.possible===34944)||'got '+x.saving+' '+x.chosen.skipped.length;})()"
+  },
+  {
+   "name": "20 lakh CTC with rent and a 2 lakh home loan, 5 lakh to invest: the old regime wins after investing (1,49,448 against 1,61,616); saving = 1,84,912 - 1,36,968 = 47,944 including the health top-up; actions add up to it",
+   "eval": "(function(){var x=TB.pro.invest({\"ctc\":2000000,\"basic\":800000,\"hra\":320000,\"rent\":420000,\"city\":\"metro\",\"homeInt\":200000,\"age\":38,\"invAmt\":500000,\"invYears\":20,\"invEnpsOk\":true,\"invDaughter\":true,\"invDaughterAge\":3,\"invVpfOk\":true,\"invHealthOk\":true,\"d80self\":10000});var rk=function(k){return x.chosen.rows.filter(function(r){return r.key===k})[0]};var s=x.actions.reduce(function(t,a){return t+a.rupees},0);return (x.regime==='old'&&x.base.baseline===184912&&x.saving===47944&&s===47944&&x.planOld.after<x.planNew.after)||'got '+x.regime+' '+x.saving+' '+s;})()"
+  },
+  {
+   "name": "Same person: filling the old-regime limits (80C room 1,14,000 + NPS 50,000 + employer NPS 80,000 + health) makes old win by 24,648; needs 2,04,998 more deductions to match the new regime; reachable",
+   "eval": "(function(){var x=TB.pro.invest({\"ctc\":2000000,\"basic\":800000,\"hra\":320000,\"rent\":420000,\"city\":\"metro\",\"homeInt\":200000,\"age\":38,\"invAmt\":500000,\"invYears\":20,\"invEnpsOk\":true,\"invDaughter\":true,\"invDaughterAge\":3,\"invVpfOk\":true,\"invHealthOk\":true,\"d80self\":10000});var rk=function(k){return x.chosen.rows.filter(function(r){return r.key===k})[0]};var b=x.breakEven;return (b.oldWins&&b.diff===24648&&b.reachable&&Math.abs(b.needed-204998)<=2&&b.spend===244000)||JSON.stringify(b);})()"
+  },
+  {
+   "name": "Same person: tax rooms are used in order employer NPS, 80CCD(1B), then Sukanya in 80C (1,14,000 room), and 80C does not go above its limit",
+   "eval": "(function(){var x=TB.pro.invest({\"ctc\":2000000,\"basic\":800000,\"hra\":320000,\"rent\":420000,\"city\":\"metro\",\"homeInt\":200000,\"age\":38,\"invAmt\":500000,\"invYears\":20,\"invEnpsOk\":true,\"invDaughter\":true,\"invDaughterAge\":3,\"invVpfOk\":true,\"invHealthOk\":true,\"d80self\":10000});var rk=function(k){return x.chosen.rows.filter(function(r){return r.key===k})[0]};var t=x.chosen.rows.filter(function(r){return r.saved>0}).map(function(r){return r.key+':'+r.amount}).join();return (t==='ssy:114000,enps:80000,nps1b:50000'||t==='enps:80000,nps1b:50000,ssy:114000'||t==='ssy:114000,nps1b:50000,enps:80000')||'got '+t;})()"
+  },
+  {
+   "name": "Small surplus of 50,000 in the old regime: all of it goes to employer NPS (room 80,000), one row, saved at 31.2% (30% slab, cess) = about 15,600",
+   "eval": "(function(){var x=TB.pro.invest({\"ctc\":2000000,\"basic\":800000,\"hra\":320000,\"rent\":420000,\"city\":\"metro\",\"homeInt\":200000,\"age\":38,\"invAmt\":50000,\"invYears\":15,\"invEnpsOk\":true,\"regime\":\"old\"});var rk=function(k){return x.chosen.rows.filter(function(r){return r.key===k})[0]};return (x.chosen.rows.length===1&&rk('enps').amount===50000&&Math.abs(x.saving-15600)<=1)||JSON.stringify(x.chosen.rows.map(function(r){return [r.key,r.amount,r.saved]}));})()"
+  },
+  {
+   "name": "Daughter 12 years old, no existing Sukanya: Sukanya is not used and is not offered (old regime forced, risk low)",
+   "eval": "(function(){var x=TB.pro.invest({\"ctc\":2000000,\"basic\":800000,\"hra\":320000,\"rent\":420000,\"city\":\"metro\",\"homeInt\":200000,\"age\":38,\"invAmt\":300000,\"invYears\":20,\"invDaughter\":true,\"invDaughterAge\":12,\"invRisk\":\"low\",\"regime\":\"old\"});var rk=function(k){return x.chosen.rows.filter(function(r){return r.key===k})[0]};return (!rk('ssy')&&!rk('ssyx')&&rk('ppf')&&rk('ppf').amount===114000)||JSON.stringify(x.chosen.rows.map(function(r){return [r.key,r.amount]}));})()"
+  },
+  {
+   "name": "Daughter 3 years old, risk low, old regime forced: Sukanya takes the 80C room first (1,14,000), then PPF is used for no-deduction money",
+   "eval": "(function(){var x=TB.pro.invest({\"ctc\":2000000,\"basic\":800000,\"hra\":320000,\"rent\":420000,\"city\":\"metro\",\"homeInt\":200000,\"age\":38,\"invAmt\":300000,\"invYears\":20,\"invDaughter\":true,\"invDaughterAge\":3,\"invRisk\":\"low\",\"regime\":\"old\"});var rk=function(k){return x.chosen.rows.filter(function(r){return r.key===k})[0]};return (rk('ssy')&&rk('ssy').amount===114000&&rk('ssy').saved>0)||JSON.stringify(x.chosen.rows.map(function(r){return [r.key,r.amount]}));})()"
+  },
+  {
+   "name": "High EPF already (your own PF 1,50,000 fills 80C): no 80C option gets a deduction; old regime forced, only NPS rows save tax; employer NPS 80,000 and own NPS 20,000",
+   "eval": "(function(){var x=TB.pro.invest({\"ctc\":2000000,\"basic\":800000,\"epfEr\":96000,\"epf\":150000,\"invAmt\":100000,\"invYears\":8,\"regime\":\"old\",\"invEnpsOk\":true,\"age\":40});var rk=function(k){return x.chosen.rows.filter(function(r){return r.key===k})[0]};return (x.rooms.old.c80===0&&rk('enps').amount===80000&&rk('nps1b').amount===20000&&x.chosen.rows.length===2&&x.saving===31200)||JSON.stringify([x.rooms.old.c80,x.saving,x.chosen.rows.map(function(r){return [r.key,r.amount]})]);})()"
+  },
+  {
+   "name": "Horizon 3 years, risk low, old regime: PPF (15 years) and the 5-year FD are longer than 3 years so are left out of 80C; ELSS (3-year lock-in) takes the room",
+   "eval": "(function(){var x=TB.pro.invest({\"ctc\":2000000,\"basic\":800000,\"hra\":320000,\"rent\":420000,\"city\":\"metro\",\"homeInt\":200000,\"age\":38,\"nps1b\":50000,\"invAmt\":114000,\"invYears\":3,\"invRisk\":\"low\",\"regime\":\"old\"});var rk=function(k){return x.chosen.rows.filter(function(r){return r.key===k})[0]};var sk=x.chosen.skipped.map(function(s){return s.key});return (rk('elss')&&rk('elss').amount===114000&&!rk('ppf')&&!rk('fd')&&sk.indexOf('ppf')>=0&&sk.indexOf('fd')>=0)||'got '+sk+' '+x.chosen.rows.map(function(r){return r.key});})()"
+  },
+  {
+   "name": "Horizon 20 years, risk low, old regime: PPF takes the 80C room (1,14,000) and ELSS is not used",
+   "eval": "(function(){var x=TB.pro.invest({\"ctc\":2000000,\"basic\":800000,\"hra\":320000,\"rent\":420000,\"city\":\"metro\",\"homeInt\":200000,\"age\":38,\"nps1b\":50000,\"invAmt\":114000,\"invYears\":20,\"invRisk\":\"low\",\"regime\":\"old\"});var rk=function(k){return x.chosen.rows.filter(function(r){return r.key===k})[0]};return (rk('ppf')&&rk('ppf').amount===114000&&!rk('elss'))||x.chosen.rows.map(function(r){return r.key}).join();})()"
+  },
+  {
+   "name": "PPF illustration: 1,14,000 a year at 7.1% for 20 years, paid at the start of each year, is 1,14,000 x ((1.071^20 - 1)/0.071) x 1.071, and tax-free so equal after tax",
+   "eval": "(function(){var x=TB.pro.invest({\"ctc\":2000000,\"basic\":800000,\"hra\":320000,\"rent\":420000,\"city\":\"metro\",\"homeInt\":200000,\"age\":38,\"nps1b\":50000,\"invAmt\":114000,\"invYears\":20,\"invRisk\":\"low\",\"regime\":\"old\"});var rk=function(k){return x.chosen.rows.filter(function(r){return r.key===k})[0]};var f=114000*((Math.pow(1.071,20)-1)/0.071)*1.071;var r=rk('ppf');return (Math.abs(r.fv-f)<=2&&r.post===r.fv)||'got '+r.fv+' vs '+Math.round(f);})()"
+  },
+  {
+   "name": "Editing the PPF return to 8% raises the value (same plan)",
+   "eval": "(function(){var x=TB.pro.invest({\"ctc\":2000000,\"basic\":800000,\"hra\":320000,\"rent\":420000,\"city\":\"metro\",\"homeInt\":200000,\"age\":38,\"nps1b\":50000,\"invAmt\":114000,\"invYears\":20,\"invRisk\":\"low\",\"regime\":\"old\",\"invRPpf\":8});var rk=function(k){return x.chosen.rows.filter(function(r){return r.key===k})[0]};var f=114000*((Math.pow(1.08,20)-1)/0.08)*1.08;var r=rk('ppf');return (r.rate===8&&Math.abs(r.fv-f)<=2)||'got '+r.rate+' '+r.fv;})()"
+  },
+  {
+   "name": "ELSS after tax: 1,14,000 a year for 20 years at 10%; gain above the 1.25 lakh free amount is taxed at 12.5% plus 4% cess; high risk, old regime",
+   "eval": "(function(){var x=TB.pro.invest({\"ctc\":2000000,\"basic\":800000,\"hra\":320000,\"rent\":420000,\"city\":\"metro\",\"homeInt\":200000,\"age\":38,\"nps1b\":50000,\"invAmt\":114000,\"invYears\":20,\"invRisk\":\"high\",\"regime\":\"old\"});var rk=function(k){return x.chosen.rows.filter(function(r){return r.key===k})[0]};var fv=114000*((Math.pow(1.1,20)-1)/0.1)*1.1,t=0.13*(fv-114000*20-125000);var r=rk('elss');return (r&&Math.abs(r.fv-fv)<=2&&Math.abs(r.retTax-t)<=2&&Math.abs(r.post-(fv-t))<=3)||'got '+JSON.stringify(r&&[r.fv,r.retTax,r.post]);})()"
+  },
+  {
+   "name": "Tax-saver FD after tax: interest is taxed every year at the marginal rate (31.2%), so the value is below the pre-tax value; low risk with ELSS and PPF both unavailable at a 5-year horizon",
+   "eval": "(function(){var x=TB.pro.invest({\"ctc\":2000000,\"basic\":800000,\"hra\":320000,\"rent\":420000,\"city\":\"metro\",\"homeInt\":200000,\"age\":38,\"nps1b\":50000,\"invAmt\":114000,\"invYears\":5,\"invRisk\":\"low\",\"regime\":\"old\"});var rk=function(k){return x.chosen.rows.filter(function(r){return r.key===k})[0]};var r=rk('fd')||rk('elss');return (rk('fd')&&rk('fd').post<rk('fd').fv&&Math.abs(x.marginal-0.312)<0.001)||'got '+x.chosen.rows.map(function(r){return r.key})+' '+x.marginal;})()"
+  },
+  {
+   "name": "Needing the money within a few years (high liquidity, 5-year horizon, age 35): NPS is locked until 60 so neither NPS lever is used, and ELSS leads",
+   "eval": "(function(){var x=TB.pro.invest({\"ctc\":2000000,\"basic\":800000,\"hra\":320000,\"rent\":420000,\"city\":\"metro\",\"homeInt\":200000,\"age\":38,\"age\":35,\"invAmt\":200000,\"invYears\":5,\"invLiq\":\"high\",\"invEnpsOk\":true,\"regime\":\"old\"});var rk=function(k){return x.chosen.rows.filter(function(r){return r.key===k})[0]};var sk=x.chosen.skipped.map(function(s){return s.key});return (!rk('enps')&&!rk('nps1b')&&sk.indexOf('nps1b')>=0&&sk.indexOf('enps')>=0&&!!rk('elss'))||'got '+x.chosen.rows.map(function(r){return r.key});})()"
+  },
+  {
+   "name": "Forced old regime on a profile where new is cheaper: baseline is the old tax (2,28,696), saving is that less the plan's old tax",
+   "eval": "(function(){var x=TB.pro.invest({\"ctc\":2000000,\"basic\":800000,\"hra\":320000,\"rent\":420000,\"homeInt\":200000,\"age\":38,\"invAmt\":250000,\"invYears\":10,\"regime\":\"old\",\"invEnpsOk\":true});var rk=function(k){return x.chosen.rows.filter(function(r){return r.key===k})[0]};return (x.base.baseline===228696&&x.saving===228696-x.planOld.after&&x.regime==='old'&&x.saving>0)||'got '+x.base.baseline+' '+x.saving;})()"
+  },
+  {
+   "name": "Home-loan principal of 1,00,000 and 20,000 of ELSS already used: 80C room = 1,50,000 - 36,000 PF - 1,00,000 - 20,000 = nil",
+   "eval": "(function(){var x=TB.pro.invest({\"ctc\":2000000,\"basic\":800000,\"hra\":320000,\"rent\":420000,\"city\":\"metro\",\"homeInt\":200000,\"age\":38,\"invAmt\":100000,\"invYears\":10,\"homePrin\":100000,\"invElss\":20000});var rk=function(k){return x.chosen.rows.filter(function(r){return r.key===k})[0]};return (x.rooms.old.c80===0)||'got '+x.rooms.old.c80;})()"
+  },
+  {
+   "name": "PPF already at the 1.5 lakh yearly limit: no more PPF goes in, in 80C or after it (low risk, horizon 20)",
+   "eval": "(function(){var x=TB.pro.invest({\"ctc\":2000000,\"basic\":800000,\"hra\":320000,\"rent\":420000,\"city\":\"metro\",\"homeInt\":200000,\"age\":38,\"invAmt\":300000,\"invYears\":20,\"invRisk\":\"low\",\"invPpf\":150000,\"regime\":\"old\"});var rk=function(k){return x.chosen.rows.filter(function(r){return r.key===k})[0]};return (!rk('ppf')&&!rk('ppfx')&&x.rooms.old.c80===0)||'got '+x.chosen.rows.map(function(r){return r.key});})()"
+  },
+  {
+   "name": "Large surplus of 12 lakh, new regime, high risk: employer NPS first (1,96,000 at 14% of 14 lakh basic), the rest 10,04,000 in equity with no deduction",
+   "eval": "(function(){var x=TB.pro.invest({\"ctc\":3500000,\"basic\":1400000,\"invAmt\":1200000,\"invYears\":10,\"invRisk\":\"high\",\"invEnpsOk\":true,\"age\":30});var rk=function(k){return x.chosen.rows.filter(function(r){return r.key===k})[0]};return (rk('enps').amount===196000&&rk('eqx').amount===1004000&&x.regime==='new'&&x.chosen.unplaced===0)||x.chosen.rows.map(function(r){return r.key+r.amount}).join();})()"
+  },
+  {
+   "name": "Low pay (10 lakh): the new regime tax is nil, so no investment cuts tax, saving 0 and the result says nothing is saved rather than a negative",
+   "eval": "(function(){var x=TB.pro.invest({\"ctc\":1000000,\"basic\":400000,\"invAmt\":150000,\"invYears\":10});var rk=function(k){return x.chosen.rows.filter(function(r){return r.key===k})[0]};return (x.saving===0&&x.regime==='new'&&x.base.nw===0&&/not cut|would not/.test(x.headline))||'got '+x.saving+' '+x.headline;})()"
+  },
+  {
+   "name": "Result shape: v 1, year, regime, headline, and action ids start with invest- or d80",
+   "eval": "(function(){var x=TB.pro.invest({\"ctc\":2000000,\"basic\":800000,\"hra\":320000,\"rent\":420000,\"city\":\"metro\",\"homeInt\":200000,\"age\":38,\"invAmt\":500000,\"invYears\":20,\"invEnpsOk\":true,\"invDaughter\":true,\"invDaughterAge\":3,\"invVpfOk\":true,\"invHealthOk\":true,\"d80self\":10000});var rk=function(k){return x.chosen.rows.filter(function(r){return r.key===k})[0]};return (x.v===1&&x.year===TB.year()&&x.at.length===10&&typeof x.headline==='string'&&x.actions.every(function(a){return /^(invest-|d80)/.test(a.id)&&typeof a.rupees==='number'&&Array.isArray(a.docs)}))||'bad shape';})()"
+  }
+ ]
+}

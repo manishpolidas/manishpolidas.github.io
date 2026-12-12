@@ -30,6 +30,7 @@
     o.parSenior = !!v.parSenior;
     o.oiEsopIn = !!v.oiEsopIn;
     o.oiEsopKind = /^(stl|ltl|sto|lto)$/.test(v.oiEsopKind) ? v.oiEsopKind : "ltl";
+    o.oiLossKind = v.oiLossKind === "lt" ? "lt" : "st";
     o.oiFeeProf = v.oiFeeProf === "no" ? "no" : "yes";
     o.regime = v.regime === "old" || v.regime === "new" ? v.regime : "best";
     o.oiHoldBuy = /^\d{4}-\d{2}-\d{2}$/.test(v.oiHoldBuy || "") ? v.oiHoldBuy : "";
@@ -189,16 +190,16 @@
     } else if (o.oiFee > 0 && o.oiFeeProf === "yes" && o.oiFee > PRES_LIM) notes.push("Receipts above ₹50 lakh: the 50% scheme (44ADA) is not assumed to apply.");
     else if (o.oiFee > 0) notes.push("The 50% scheme (44ADA) covers only certain professions; other freelance work is taxed on actual profit with books.");
 
-    // Book a loss before the year ends against gains made so far. Worked as a short-term loss and as a long-term one; the smaller saving is claimed.
+    // Book a loss before the year ends against gains made so far. A short-term loss sets off any gain, a long-term loss only long-term gains.
     if (o.oiLossBook > 0 && (buckets(S).stEq + buckets(S).stOth + buckets(S).ltEq + buckets(S).ltOth) > 0) {
-      var sS = copy(S, { stLoss: S.stLoss + o.oiLossBook }), sL = copy(S, { ltLoss: S.ltLoss + o.oiLossBook });
-      var tS = taxOf(o, sS, o.regime), tL = taxOf(o, sL, o.regime), gS = cur.total - tS.total, gL = cur.total - tL.total, g = Math.min(gS, gL);
+      var lt = o.oiLossKind === "lt", sB = lt ? copy(S, { ltLoss: S.ltLoss + o.oiLossBook }) : copy(S, { stLoss: S.stLoss + o.oiLossBook });
+      var tB = taxOf(o, sB, o.regime), g = cur.total - tB.total;
       if (g > 0) {
         add("book-loss", "Sell loss-making holdings before 31 March to set the loss off against your gains", g, FYEND,
           ["Contract notes and the broker’s capital gains statement", "Purchase dates for each lot"],
-          "Selling holdings that are down by " + M(o.oiLossBook) + " now sets that loss off against gains this year. A short-term loss cuts tax by " + M(gS) + " and a long-term loss by " + M(gL) + "; the smaller figure is counted, since the holding period decides which it is. " +
-          "You can buy back, but the shares you hold afterwards start a new cost and date.");
-        S = (gS <= gL ? sS : sL); cur = gS <= gL ? tS : tL;
+          "Selling holdings that are down by " + M(o.oiLossBook) + " now sets that " + (lt ? "long-term loss off against long-term gains only" : "short-term loss off against any gain") + " this year, cutting tax by " + M(g) + ". " +
+          "Check how long you held them: the holding period decides which kind of loss it is. You can buy back, but the shares you hold afterwards start a new cost and date.");
+        S = sB; cur = tB;
       }
     }
 

@@ -5,9 +5,9 @@
   var NUM = ["ctc", "basic", "hra", "epfEr", "enps", "gratuity", "epf", "rent", "age", "d80self", "d80par", "c80", "nps1b", "homeInt", "homePrin",
     "oiSav", "oiFd", "oiFdTds", "oiDiv", "oiDivTds", "oiRent", "oiMuni", "oiRentInt", "oiEqSt", "oiEqLt", "oiEqUnreal", "oiHoldGain", "oiOtherSt", "oiOtherLt",
     "oiStLoss", "oiLtLoss", "oiLossBook", "oiEsopPerq", "oiEsopGain", "oiFee", "oiFeeCost", "oiFeeTds", "oiVda", "oiVdaLoss", "oiVdaTds"];
-  var STR = ["city", "regime", "oiEsopKind", "oiFeeProf", "oiHoldBuy", "oiHoldSell"], BOOL = ["parSenior", "oiEsopIn"];
+  var STR = ["city", "regime", "oiEsopKind", "oiFeeProf", "oiLossKind", "oiHoldBuy", "oiHoldSell"], BOOL = ["parSenior", "oiEsopIn"];
   var SHARED = NUM.concat(STR, BOOL);
-  var DEF = { city: "metro", regime: "best", oiEsopKind: "ltl", oiFeeProf: "yes" };   // a choice left on its default is not saved, so opening the page stores nothing
+  var DEF = { city: "metro", regime: "best", oiEsopKind: "ltl", oiFeeProf: "yes", oiLossKind: "st" };   // a choice left on its default is not saved, so opening the page stores nothing
   var LINK = location.search.length > 1;   // opened from a shared link: its values win this visit and nothing is saved until you edit
   var li = function (a) { return "<li>" + a + "</li>"; };
   var days = function (iso) { return iso ? new Date(iso + "T00:00:00Z").toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) : ""; };

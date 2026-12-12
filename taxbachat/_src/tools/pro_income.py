@@ -4,38 +4,11 @@ Rates and limits come from this site's own data and tax.js (TB.tax, TB.tax.L): 2
 12.5% on long-term gains with the first ₹1.25 lakh a year of listed shares and equity funds tax-free, 30% on crypto, 80TTA ₹10,000 and 80TTB ₹50,000
 (old regime), the ₹10,000 advance tax threshold, Form 121 (the old 15G and 15H), the 50% presumptive scheme for listed professions.
 Scripts: static/t/pro-income.js (the sums, TB.pro.income) and static/t/pro-income-page.js (the form and the report)."""
-from pathlib import Path
+from tools._pro_steps import strip, CSS as STEPS_CSS
 
 VERIFIED = "2026-12-12"
-SELF = "pro_income.py"
 
-STEPS = [("pro-salary-restructuring", "1 Restructure salary"), ("pro-monthly-tax-plan", "2 Month by month"),
-         ("pro-family-multi-year-plan", "3 Family and 3 years"), ("pro-investment-plan", "4 Where to invest"),
-         ("pro-other-income-plan", "5 Other income"), ("pro-life-events-plan", "6 Life events"),
-         ("pro-retirement-plan", "7 Retirement"), ("professional-tax-planning", "8 Your full report")]
-
-
-def _exists(slug):
-    """A step is linked only when its module is in this tree, so no link points at a page that is not built."""
-    needle = 'slug="' + slug + '"'
-    return any(needle in f.read_text(encoding="utf-8") for f in Path(__file__).parent.glob("*.py"))
-
-
-def steps(base, current="pro-other-income-plan"):
-    parts = []
-    for slug, label in STEPS:
-        if slug == current:
-            parts.append(f'<a href="{base}{slug}/" aria-current="page">{label}</a>')
-        elif _exists(slug):
-            parts.append(f'<a href="{base}{slug}/">{label}</a>')
-        else:
-            parts.append(f"<span>{label}</span>")
-    return '<nav class="pro-steps" aria-label="Professional tax planning"><b>Professional tax planning:</b> ' + " · ".join(parts) + "</nav>"
-
-
-CSS = ("@media print{.pro-steps,.pro-strip{display:none}}.pro-steps{margin:0 0 1rem;padding:.5rem .8rem;border:1px solid var(--rule);background:var(--face);line-height:1.8}"
-       ".pro-steps a{margin:0 .15rem}.pro-steps a[aria-current]{font-weight:700;text-decoration:none;color:var(--ink)}.pro-steps span{margin:0 .15rem;color:var(--muted)}"
-       ".pi-mv{border-left:4px solid var(--rule);padding:.5rem .8rem;margin:.6rem 0;background:var(--face)}"
+CSS = STEPS_CSS + (".pi-mv{border-left:4px solid var(--rule);padding:.5rem .8rem;margin:.6rem 0;background:var(--face)}"
        ".pi-mv h4{margin:0 0 .2rem}.pi-mv p{margin:.25rem 0}.pi-mv .pi-s{font-weight:700}.pi-mv details{margin:.3rem 0}.pi-mv ul{margin:.2rem 0 .2rem 1.2rem}"
        ".pi-n{color:var(--muted)}.pi-warn{border:1px solid var(--rule);border-left:4px solid var(--ink);padding:.5rem .8rem;margin:.6rem 0}")
 
@@ -43,7 +16,7 @@ CSS = ("@media print{.pro-steps,.pro-strip{display:none}}.pro-steps{margin:0 0 1
 def tools(ui):
     fld, seg, chk, fs, opt = ui.fld, ui.seg, ui.chk, ui.fs, ui.opt
     form = (
-        steps(ui.BASE)
+        strip("pro-other-income-plan")
         + fs("Your pay, a year",
              fld("ctc", "Yearly pay package (CTC)", "Everything in the offer, bonus included. Blank: no salary", "30,00,000", p="salary")
              + fld("basic", "Basic pay with DA", "For the HRA and employer NPS limits", "0", p="basic")
@@ -87,7 +60,8 @@ def tools(ui):
              + fld("oiOtherLt", "Long-term gains on other assets", "Gold, property, unlisted or foreign shares: 12.5%", "0")
              + fld("oiStLoss", "Short-term capital loss", "Losses already sold at a loss, as a positive number", "0")
              + fld("oiLtLoss", "Long-term capital loss", "Sets off long-term gains only", "0")
-             + fld("oiLossBook", "Loss you could still book before 31 March", "Optional. Holdings that are down, not yet sold", "0"))
+             + fld("oiLossBook", "Loss you could still book before 31 March", "Optional. Holdings that are down, not yet sold", "0")
+             + seg("oiLossKind", "Those holdings were held", [("st", "12 months or less"), ("lt", "More than 12 months")]))
         + fs("ESOP or RSU",
              fld("oiEsopPerq", "Value at vest or exercise, less the price you paid", "Taxed as salary. Blank if none this year", "0")
              + chk("oiEsopIn", "That value is already in the pay entered above", "Tick if your Form 16 salary already shows it, so it is not counted twice")

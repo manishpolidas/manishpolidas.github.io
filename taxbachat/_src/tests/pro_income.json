@@ -1,0 +1,106 @@
+{
+ "page": "pro-other-income-plan/",
+ "fn": "pro-other-income-plan",
+ "cases": [
+  {
+   "name": "Nothing typed: no plan",
+   "eval": "(function(){var x=TB.pro.income({},'2026-27'); return (x.empty===true)||'got '+JSON.stringify([x.base&&x.base.total,x.plan&&x.plan.total,x.saving,x.later,x.acts&&x.acts.map(function(a){return [a.id,a.rupees]})]);})()"
+  },
+  {
+   "name": "18 lakh CTC, 3 lakh long-term share gains: 1.25 lakh is tax-free, 1,75,000 at 12.5% plus 4% cess adds 22,750",
+   "eval": "(function(){var x=TB.pro.income({\"ctc\":1800000,\"regime\":\"new\",\"age\":35,\"oiEqLt\":300000},'2026-27'); return (x.rows[0].id==='eq'&&x.rows[0].extra===22750)||'got '+JSON.stringify([x.base&&x.base.total,x.plan&&x.plan.total,x.saving,x.later,x.acts&&x.acts.map(function(a){return [a.id,a.rupees]})]);})()"
+  },
+  {
+   "name": "Same: moving 1.25 lakh of the gain into next year uses next year's exemption, saving 1,25,000 x 13% = 16,250",
+   "eval": "(function(){var x=TB.pro.income({\"ctc\":1800000,\"regime\":\"new\",\"age\":35,\"oiEqLt\":300000},'2026-27'); return (x.saving===16250&&x.acts[0].id==='income-defer-ltcg'&&x.thisYear===16250)||'got '+JSON.stringify([x.base&&x.base.total,x.plan&&x.plan.total,x.saving,x.later,x.acts&&x.acts.map(function(a){return [a.id,a.rupees]})]);})()"
+  },
+  {
+   "name": "1 lakh gain with 2 lakh unsold: room 75,000 under the 1.25 lakh limit after 50,000 sold; booking it saves 75,000 x 13% = 9,750 later, nothing this year",
+   "eval": "(function(){var x=TB.pro.income({\"ctc\":1800000,\"regime\":\"new\",\"age\":35,\"oiEqLt\":50000,\"oiEqUnreal\":200000},'2026-27'); return (x.later===9750&&x.thisYear===0&&x.saving===9750&&x.acts[0].rupees===9750)||'got '+JSON.stringify([x.base&&x.base.total,x.plan&&x.plan.total,x.saving,x.later,x.acts&&x.acts.map(function(a){return [a.id,a.rupees]})]);})()"
+  },
+  {
+   "name": "2 lakh holding bought 1 Feb 2026, sold 20 Dec 2026 is short-term at 20%; waiting to 2 Feb 2027 makes it long-term: 41,600 less 75,000 x 13% = 9,750, saving 31,850",
+   "eval": "(function(){var x=TB.pro.income({\"ctc\":1800000,\"regime\":\"new\",\"age\":35,\"oiHoldGain\":200000,\"oiHoldBuy\":\"2026-02-01\",\"oiHoldSell\":\"2026-12-20\"},'2026-27'); return (x.saving===31850&&x.acts[0].id==='income-hold-long'&&x.acts[0].by==='2027-02-02')||'got '+JSON.stringify([x.base&&x.base.total,x.plan&&x.plan.total,x.saving,x.later,x.acts&&x.acts.map(function(a){return [a.id,a.rupees]})]);})()"
+  },
+  {
+   "name": "1 lakh short-term gain: tax 20% plus cess = 20,800; booking a 60,000 short-term loss before 31 March saves 60,000 x 20.8% = 12,480",
+   "eval": "(function(){var x=TB.pro.income({\"ctc\":1800000,\"regime\":\"new\",\"age\":35,\"oiEqSt\":100000,\"oiLossBook\":60000},'2026-27'); return (x.rows[0].extra===20800&&x.acts[0].id==='income-book-loss'&&x.acts[0].rupees===12480)||'got '+JSON.stringify([x.base&&x.base.total,x.plan&&x.plan.total,x.saving,x.later,x.acts&&x.acts.map(function(a){return [a.id,a.rupees]})]);})()"
+  },
+  {
+   "name": "A 60,000 long-term loss cannot set off short-term gains, so it saves nothing",
+   "eval": "(function(){var x=TB.pro.income({\"ctc\":1800000,\"regime\":\"new\",\"age\":35,\"oiEqSt\":100000,\"oiLossBook\":60000,\"oiLossKind\":\"lt\"},'2026-27'); return (x.thisYear===0)||'got '+JSON.stringify([x.base&&x.base.total,x.plan&&x.plan.total,x.saving,x.later,x.acts&&x.acts.map(function(a){return [a.id,a.rupees]})]);})()"
+  },
+  {
+   "name": "Long-term loss 80,000 against 50,000 gain and short-term loss 10,000 with no short-term gain: 30,000 long-term and 10,000 short-term carried forward, no tax",
+   "eval": "(function(){var x=TB.pro.income({\"ctc\":1800000,\"regime\":\"new\",\"age\":35,\"oiEqLt\":50000,\"oiLtLoss\":80000,\"oiStLoss\":10000},'2026-27'); return (x.carry.carryLT===30000&&x.carry.carryST===10000&&x.base.total===x.rows.length*0+TB.tax.compute({regime:'new',year:'2026-27',age:35,salary:1764000}).total)||'got '+JSON.stringify([x.base&&x.base.total,x.plan&&x.plan.total,x.saving,x.later,x.acts&&x.acts.map(function(a){return [a.id,a.rupees]})]);})()"
+  },
+  {
+   "name": "Short-term loss 30,000 sets off long-term gain 2 lakh: 1.7 lakh left, 45,000 over the limit at 13% = 5,850 extra tax",
+   "eval": "(function(){var x=TB.pro.income({\"ctc\":1800000,\"regime\":\"new\",\"age\":35,\"oiEqLt\":200000,\"oiStLoss\":30000},'2026-27'); return (x.base.total-TB.tax.compute({regime:'new',year:'2026-27',age:35,salary:1764000}).total===5850&&x.carry.carryST===0)||'got '+JSON.stringify([x.base&&x.base.total,x.plan&&x.plan.total,x.saving,x.later,x.acts&&x.acts.map(function(a){return [a.id,a.rupees]})]);})()"
+  },
+  {
+   "name": "Senior aged 65, old regime, 10 lakh pay and 3 lakh deposit interest: 80TTB takes 50,000 off, saving 50,000 x 31.2% = 15,600",
+   "eval": "(function(){var x=TB.pro.income({\"gross\":1000000,\"age\":65,\"regime\":\"old\",\"oiFd\":300000},'2026-27'); return (x.acts[0].id==='income-80tta'&&x.acts[0].rupees===15600)||'got '+JSON.stringify([x.base&&x.base.total,x.plan&&x.plan.total,x.saving,x.later,x.acts&&x.acts.map(function(a){return [a.id,a.rupees]})]);})()"
+  },
+  {
+   "name": "Under 60, old regime: 80TTA takes only the 25,000 of savings interest, capped at 10,000; FD interest does not count",
+   "eval": "(function(){var x=TB.pro.income({\"ctc\":1200000,\"regime\":\"old\",\"age\":34,\"c80\":150000,\"oiSav\":25000,\"oiFd\":50000},'2026-27'); return (x.acts[0].id==='income-80tta'&&x.acts[0].rupees>0&&x.acts[0].rupees<=3120&&x.plan.tta===10000)||'got '+JSON.stringify([x.base&&x.base.total,x.plan&&x.plan.total,x.saving,x.later,x.acts&&x.acts.map(function(a){return [a.id,a.rupees]})]);})()"
+  },
+  {
+   "name": "New regime: no 80TTA claim is listed",
+   "eval": "(function(){var x=TB.pro.income({\"ctc\":1800000,\"regime\":\"new\",\"age\":35,\"oiSav\":25000},'2026-27'); return (x.acts.every(function(a){return a.id!=='income-80tta'}))||'got '+JSON.stringify([x.base&&x.base.total,x.plan&&x.plan.total,x.saving,x.later,x.acts&&x.acts.map(function(a){return [a.id,a.rupees]})]);})()"
+  },
+  {
+   "name": "Crypto profit 1 lakh: 30% plus cess = 31,200; a 50,000 loss saves nothing and is only noted",
+   "eval": "(function(){var x=TB.pro.income({\"ctc\":1800000,\"regime\":\"new\",\"age\":35,\"oiVda\":100000,\"oiVdaLoss\":50000},'2026-27'); return (x.rows[0].id==='vda'&&x.rows[0].extra===31200&&x.thisYear===0&&x.notes.join(' ').indexOf('cannot be set off')>=0&&x.form==='ITR-2')||'got '+JSON.stringify([x.base&&x.base.total,x.plan&&x.plan.total,x.saving,x.later,x.acts&&x.acts.map(function(a){return [a.id,a.rupees]})]);})()"
+  },
+  {
+   "name": "ESOP 4 lakh not in pay is added to salary; ticked as already in pay, it is not added again",
+   "eval": "(function(){var x=TB.pro.income({\"ctc\":1500000,\"regime\":\"new\",\"oiEsopPerq\":400000},'2026-27');var y=TB.pro.income({ctc:1500000,regime:\"new\",oiEsopPerq:400000,oiEsopIn:true},\"2026-27\"); return (x.base.total===TB.tax.compute({regime:'new',year:'2026-27',salary:1464000+400000}).total&&y.base.total===TB.tax.compute({regime:'new',year:'2026-27',salary:1464000}).total)||'got '+JSON.stringify([x.base&&x.base.total,x.plan&&x.plan.total,x.saving,x.later,x.acts&&x.acts.map(function(a){return [a.id,a.rupees]})]);})()"
+  },
+  {
+   "name": "Freelance 8 lakh receipts, 1 lakh costs: 50% scheme reports 4 lakh instead of 7 lakh; saving equals the tax difference and the form is ITR-4",
+   "eval": "(function(){var x=TB.pro.income({\"ctc\":1500000,\"regime\":\"new\",\"oiFee\":800000,\"oiFeeCost\":100000},'2026-27'); return (x.acts[0].id==='income-44ada'&&x.acts[0].rupees===TB.tax.compute({regime:'new',year:'2026-27',salary:1464000,other:700000}).total-TB.tax.compute({regime:'new',year:'2026-27',salary:1464000,other:400000}).total&&x.form==='ITR-4')||'got '+JSON.stringify([x.base&&x.base.total,x.plan&&x.plan.total,x.saving,x.later,x.acts&&x.acts.map(function(a){return [a.id,a.rupees]})]);})()"
+  },
+  {
+   "name": "Freelance on actual profit above the 50% figure: presumptive would cost more, so no 44ADA action",
+   "eval": "(function(){var x=TB.pro.income({\"ctc\":1500000,\"regime\":\"new\",\"oiFee\":800000,\"oiFeeCost\":600000},'2026-27'); return (x.acts.every(function(a){return a.id!=='income-44ada'})&&x.form==='ITR-3')||'got '+JSON.stringify([x.base&&x.base.total,x.plan&&x.plan.total,x.saving,x.later,x.acts&&x.acts.map(function(a){return [a.id,a.rupees]})]);})()"
+  },
+  {
+   "name": "Rent 3.6 lakh, municipal tax 20,000, loan interest 1 lakh: income 0.7 x 3.4 lakh - 1 lakh = 1,38,000 at the 20% slab = 28,704 with cess",
+   "eval": "(function(){var x=TB.pro.income({\"ctc\":1800000,\"regime\":\"new\",\"age\":35,\"oiRent\":360000,\"oiMuni\":20000,\"oiRentInt\":100000},'2026-27'); return (x.rows[0].id==='rent'&&x.rows[0].extra===28704)||'got '+JSON.stringify([x.base&&x.base.total,x.plan&&x.plan.total,x.saving,x.later,x.acts&&x.acts.map(function(a){return [a.id,a.rupees]})]);})()"
+  },
+  {
+   "name": "Interest 50,000 at the 20% slab = 10,400: advance tax is due, paid 15/45/75/100% by 15 Jun, 15 Sep, 15 Dec, 15 Mar",
+   "eval": "(function(){var x=TB.pro.income({\"ctc\":1800000,\"regime\":\"new\",\"age\":35,\"oiSav\":10000,\"oiFd\":40000,\"asof\":\"2026-04-01\"},'2026-27'); return (x.adv.needed&&x.adv.rows.length===4&&x.adv.rows[0].cum===1560&&x.adv.rows[1].cum===4680&&x.adv.rows[2].cum===7800&&x.adv.rows[3].cum===10400&&x.adv.rows[0].iso==='2026-06-15'&&x.adv.rows[3].iso==='2027-03-15')||'got '+JSON.stringify([x.base&&x.base.total,x.plan&&x.plan.total,x.saving,x.later,x.acts&&x.acts.map(function(a){return [a.id,a.rupees]})]);})()"
+  },
+  {
+   "name": "Dividend 1 lakh with 10,000 TDS: tax 20,800, after TDS 10,800, so advance tax is due",
+   "eval": "(function(){var x=TB.pro.income({\"ctc\":1800000,\"regime\":\"new\",\"age\":35,\"oiDiv\":100000,\"oiDivTds\":10000},'2026-27'); return (x.adv.net===10800&&x.adv.needed)||'got '+JSON.stringify([x.base&&x.base.total,x.plan&&x.plan.total,x.saving,x.later,x.acts&&x.acts.map(function(a){return [a.id,a.rupees]})]);})()"
+  },
+  {
+   "name": "Interest 20,000 is 4,160 of tax; after 2,000 TDS 2,160 is under 10,000, so no advance tax",
+   "eval": "(function(){var x=TB.pro.income({\"ctc\":1800000,\"regime\":\"new\",\"age\":35,\"oiFd\":20000,\"oiFdTds\":2000},'2026-27'); return (!x.adv.needed&&x.adv.net===2160)||'got '+JSON.stringify([x.base&&x.base.total,x.plan&&x.plan.total,x.saving,x.later,x.acts&&x.acts.map(function(a){return [a.id,a.rupees]})]);})()"
+  },
+  {
+   "name": "Senior with no business income does not pay advance tax",
+   "eval": "(function(){var x=TB.pro.income({\"ctc\":2000000,\"age\":66,\"regime\":\"new\",\"oiFd\":400000},'2026-27'); return (!x.adv.needed&&x.adv.reason.indexOf('60')>=0)||'got '+JSON.stringify([x.base&&x.base.total,x.plan&&x.plan.total,x.saving,x.later,x.acts&&x.acts.map(function(a){return [a.id,a.rupees]})]);})()"
+  },
+  {
+   "name": "Pay 6 lakh and FD interest 80,000 with 8,000 TDS: tax is nil, so Form 121 (old 15G) is listed with no rupee saving",
+   "eval": "(function(){var x=TB.pro.income({\"ctc\":600000,\"age\":30,\"regime\":\"new\",\"oiFd\":80000,\"oiFdTds\":8000},'2026-27'); return (x.plan.total===0&&x.acts[0].id==='income-form121'&&x.acts[0].rupees===0)||'got '+JSON.stringify([x.base&&x.base.total,x.plan&&x.plan.total,x.saving,x.later,x.acts&&x.acts.map(function(a){return [a.id,a.rupees]})]);})()"
+  },
+  {
+   "name": "Taxable person: no Form 121 action, TDS is a credit",
+   "eval": "(function(){var x=TB.pro.income({\"ctc\":1800000,\"regime\":\"new\",\"age\":35,\"oiFd\":80000,\"oiFdTds\":8000},'2026-27'); return (x.acts.every(function(a){return a.id!=='income-form121'}))||'got '+JSON.stringify([x.base&&x.base.total,x.plan&&x.plan.total,x.saving,x.later,x.acts&&x.acts.map(function(a){return [a.id,a.rupees]})]);})()"
+  },
+  {
+   "name": "Forms: interest only is ITR-1; short-term gains need ITR-2; crypto needs ITR-2",
+   "eval": "(function(){var x=TB.pro.income({\"ctc\":1800000,\"regime\":\"new\",\"age\":35,\"oiSav\":10000},'2026-27');var y=TB.pro.income({ctc:1800000,regime:\"new\",age:35,oiEqSt:50000},\"2026-27\"); return (x.form==='ITR-1'&&y.form==='ITR-2')||'got '+JSON.stringify([x.base&&x.base.total,x.plan&&x.plan.total,x.saving,x.later,x.acts&&x.acts.map(function(a){return [a.id,a.rupees]})]);})()"
+  },
+  {
+   "name": "Saving is the sum of the listed actions' rupees and the plan tax is the base less this year's moves",
+   "eval": "(function(){var x=TB.pro.income({\"ctc\":1800000,\"regime\":\"new\",\"age\":35,\"oiEqLt\":300000,\"oiEqSt\":100000,\"oiLossBook\":40000,\"oiEqUnreal\":50000},'2026-27'); return (x.saving===x.actions.reduce(function(t,a){return t+a.rupees},0)&&x.base.total-x.plan.total===x.thisYear)||'got '+JSON.stringify([x.base&&x.base.total,x.plan&&x.plan.total,x.saving,x.later,x.acts&&x.acts.map(function(a){return [a.id,a.rupees]})]);})()"
+  }
+ ]
+}

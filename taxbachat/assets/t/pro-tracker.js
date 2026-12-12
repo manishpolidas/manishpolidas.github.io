@@ -148,6 +148,8 @@
     function tProjWith(a) { return taxIn(o, reg, a).total; }
     // Tax a row's own shortfall costs: everything else at plan, only this row short.
     res.rows.forEach(function (row) { row.taxIfNone = reg === "old" ? Math.max(0, tProjWith(Object.assign({}, plan, (function () { var x = {}; x[row.key] = o.paid[row.key]; return x; })())) - tPlan) : 0; });
+    // In the new regime these items do not cut tax, so a gap is shown but does not count as being behind the tax plan.
+    if (reg !== "old") res.rows.forEach(function (r) { if (r.status === "behind") { r.status = "no tax effect"; r.noTax = true; } });
     res.behind = res.rows.filter(function (r) { return r.status === "behind"; });
     res.behindBy = res.behind.reduce(function (s, r) { return s + Math.max(0, r.planned - r.paid); }, 0);
     res.taxRecovered = tProj - tPlan;   // signed: negative means you are ahead of the plan
@@ -221,6 +223,7 @@
     res.status = { onTrack: res.behind.length === 0 && td.level !== "short" && td.level !== "jump", behindBy: R(res.behindBy) };
     res.saving = R(res.taxRecovered);
     res.headline = !hasPlan && !P.parts ? "No plan saved yet" : res.behind.length ? res.behind.length + " item" + (res.behind.length > 1 ? "s are" : " is") + " behind, " + M(res.behindBy) + " short of your plan; catching up saves about " + M(Math.max(0, res.taxRecovered)) + " in tax" : "You are on track with your plan";
+    if (res.status && !res.status.onTrack && !res.behind.length && (td.level === "short" || td.level === "jump")) res.headline += td.level === "short" ? ", but the tax deducted from your pay is running short of what you owe" : ", but the tax deducted from your pay may jump in the last months";
     return res;
   };
 })();

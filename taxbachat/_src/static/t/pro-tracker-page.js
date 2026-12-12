@@ -9,7 +9,7 @@
   var LINK = location.search.length > 1, edited = false;
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c]; }); };
   var li = function (a) { return "<li>" + a + "</li>"; };
-  var STAT = { "done": "Done", "ahead": "Ahead", "on track": "On track", "behind": "Behind", "not due yet": "Not due yet" };
+  var STAT = { "done": "Done", "ahead": "Ahead", "on track": "On track", "behind": "Behind", "not due yet": "Not due yet", "no tax effect": "Short, but no tax effect in the new regime" };
 
   function setField(form, k, val) {
     var el = form.querySelector("#" + k), sg = form.querySelector("[data-seg=\"" + k + "\"]");
@@ -85,7 +85,7 @@
       });
       var tbl = rows.length ? T.table({ head: ["Item", "Planned for the year", "Paid so far", "Expected by now", "Status", "Gap by year end at this pace", "Tax the gap costs", "To catch up"], rows: rows }) : "";
       var work = rows.length ? "<details><summary>How this is worked out</summary><ul>" + r.rows.map(function (x) {
-        return li("<b>" + esc(x.label) + ".</b> Planned " + M(x.planned) + " = " + M(x.declared) + " declared" + (x.fromPlan ? " + " + M(x.fromPlan) + " added by your saved plan" : "") + (x.kind === "monthly" ? ". Expected by now = " + M(x.planned) + " × " + r.months + "/12 = " + M(x.expected) + "; you are " + (x.status === "behind" ? "more than 10% under it" : x.status === "ahead" ? "more than 10% over it" : "within 10% of it") + "." : ". A lump-sum item is called late only from January (month 9 on); before that it shows as not due yet.") +
+        return li("<b>" + esc(x.label) + ".</b> Planned " + M(x.planned) + " = " + M(x.declared) + " declared" + (x.fromPlan ? " + " + M(x.fromPlan) + " added by your saved plan" : "") + (x.kind === "monthly" ? ". Expected by now = " + M(x.planned) + " × " + r.months + "/12 = " + M(x.expected) + "; you are " + (x.status === "behind" || x.noTax ? "more than 10% under it" : x.status === "ahead" ? "more than 10% over it" : "within 10% of it") + "." : ". A lump-sum item is called late only from January (month 9 on); before that it shows as not due yet.") +
           (r.regime === "old" ? " Tax the gap costs = tax with everything else at plan and this item at " + M(x.paid) + ", less tax at plan (" + M(r.taxPlan) + ")." : ""));
       }).join("") + li("Tax at plan " + M(r.taxPlan) + " in the " + r.regime + " regime (new " + M(r.taxNewPlan) + ", old " + M(r.taxOldPlan) + "). Tax at the pace you are on " + M(r.taxProj) + ". The difference is " + M(r.taxRecovered) + ".") + "</ul></details>" : "";
       var proof = r.proofRows.length ? "<div class=\"tk-box tk-short\"><h4>Proofs not given yet</h4><p>Payroll counts only what it holds. Without proofs for " + r.proofRows.map(esc).join("; ") + ", it may deduct about " + M(r.proofExtraTds) +
@@ -109,7 +109,7 @@
       r.rows.forEach(function (x) { csv.push([x.label, x.planned, x.paid, x.expected, x.status, x.yearGap, x.taxIfNone, x.need && r.months < 12 ? x.perMonth : x.need, x.proof ? "yes" : "no"]); });
       csv.push([], ["TDS so far", r.tds.so, "Tax at plan", r.taxPlan, "Tax at pace", r.taxProj, "Expected TDS a month", r.tds.perMonth || ""]);
       var work2 = [["Tax at plan (" + r.regime + " regime)", "", r.taxPlan], ["Tax at the pace you are on", "", r.taxProj], ["Difference", "", r.taxRecovered]];
-      var verdict = r.behind.length ? "<em>" + r.behind.length + " item" + (r.behind.length > 1 ? "s" : "") + " behind</em>: " + M(r.behindBy) + " short of your plan" : "You are <em>on track</em> with your plan";
+      var verdict = !r.behind.length && r.status && !r.status.onTrack ? "Your investments are <em>on track</em>; check the TDS warning below" : r.behind.length ? "<em>" + r.behind.length + " item" + (r.behind.length > 1 ? "s" : "") + " behind</em>: " + M(r.behindBy) + " short of your plan" : "You are <em>on track</em> with your plan";
       var pro = { at: new Date().toISOString(), year: r.year, regime: r.regime, saving: r.saving, headline: r.headline, actions: r.actions, status: r.status };
       return { verdict: verdict, sub: "Month " + r.months + " of 12 paid. Tax at plan " + M(r.taxPlan) + ", at your pace " + M(r.taxProj) + ".", html: html, work: work2, csv: csv, pro: pro,
         notes: ["Information, not advice. Check dates with your employer’s payroll."], share: "Tracking my tax plan: " + r.headline,

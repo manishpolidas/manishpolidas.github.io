@@ -107,13 +107,15 @@
   var bySlug = {};
   rows.forEach(function (r) { bySlug[r.slug] = r; r.tn = r.t.replace(/\s+/g, ""); });
   var OPEN = rows.filter(function (r) { return r.s !== "ended"; }).length;
-  var ORDER = { dec15: 1, dec31: 2, mar15: 3, mar31: 4, itr: 5, event: 6, "": 9 };
+  var ORDER = { dec15: 1, dec31: 2, mar15: 3, mar31: 4, itr: 5, itrbiz: 5.5, event: 6, "": 9 };
+  var ord = function (k) { return k in ORDER ? ORDER[k] : 8; };
   var DL = DATA.deadlines;
   var t = { q: "", rg: "", state: "", sort: "worth", cat: "all", who: [], k: "", h: "", w: "", v: "", n: false, o: false, more: false };
-  var sorted = "worth";
+  var sorted = "worth|";
 
   var P = new URLSearchParams(location.search);
   ["q", "rg", "state", "sort", "cat", "k", "h", "w", "v"].forEach(function (k) { if (P.get(k)) t[k] = P.get(k); });
+  if (["worth", "soon", "az", "sec"].indexOf(t.sort) < 0) t.sort = "worth";
   if (P.get("who")) t.who = P.get("who").split(",");
   t.n = P.get("n") === "1";
   t.o = P.get("o") === "1";
@@ -130,22 +132,43 @@
 
   // Search: every typed word has to be somewhere in the row (any order), punctuation ignored ("24b" finds "24(b)"),
   // a few everyday words mapped to the site's wording, and a missing last letter or two forgiven on long words.
-  var SYN = { kiraya: ["rent", "kiraya"], mediclaim: ["health insurance", "mediclaim"], bima: ["insurance", "bima"], pf: ["provident fund", "pf"] };
+  var SYN = { kiraya: ["rent", "kiraya"], mediclaim: ["health insurance", "mediclaim"], bima: ["insurance", "bima"], pf: ["provident fund", "pf"],
+    sgb: ["sovereign gold", "sgb"], ssy: ["sukanya", "ssy"], wedding: ["marriage", "wedding"], shaadi: ["marriage", "shaadi"] };
   var loose = function (x) { return x.toLowerCase().replace(/[^a-z0-9₹]/g, ""); };
-  rows.forEach(function (r) { r.tl = loose(r.t); });
+  // Words of a row: split on spaces and punctuation, plus each space-separated chunk with punctuation removed ("24(b)" -> "24b"),
+  // so a typed word has to start a word ("rsu" no longer hides inside "pursue", "rent" not inside "current").
+  function toks(x) {
+    var o = {};
+    x.toLowerCase().split(/\s+/).forEach(function (c) { var l = loose(c); if (l) o[l] = 1; });
+    x.toLowerCase().split(/[^a-z0-9₹]+/).forEach(function (c) { if (c) o[c] = 1; });
+    return Object.keys(o);
+  }
+  rows.forEach(function (r) { r.tl = loose(r.t); r.tk = toks(r.t); r.nk = toks(r.name); });
+  var starts = function (tk, lx) { return tk.some(function (w) { return w.indexOf(lx) === 0; }); };
+  function qParts(q) {
+    return q.replace(/(\d)\s*-\s*([a-z])/g, "$1$2").replace(/\b(section|sec|u\/s|§)\b\.?/g, " ").split(/\s+/).filter(Boolean);
+  }
+  function wordHit(tk, w) {
+    return (SYN[w] || [w]).some(function (x) {
+      return x.split(/\s+/).every(function (y) {
+        var ly = loose(y);
+        return ly && (starts(tk, ly) || (ly.length >= 6 && starts(tk, ly.slice(0, -2))));
+      });
+    });
+  }
   function qOK(r) {
     if (!t.q) return true;
     var q = t.q.toLowerCase().trim();
     var bare = q.replace(/^(section|sec\.?|u\/s|§)\s*/, "").replace(/\s+/g, "");
-    if (r.t.indexOf(q) >= 0 || (bare.length > 1 && r.tn.indexOf(bare) >= 0)) return true;
-    var ws = q.replace(/(\d)\s*-\s*([a-z])/g, "$1$2").replace(/\b(section|sec|u\/s|§)\b\.?/g, " ").split(/\s+/).filter(Boolean);
-    return ws.length > 0 && ws.every(function (w) {
-      var alts = SYN[w] || [w];
-      return alts.some(function (x) {
-        var lx = loose(x);
-        return r.t.indexOf(x) >= 0 || (lx.length > 1 && r.tl.indexOf(lx) >= 0) || (lx.length >= 6 && r.tl.indexOf(lx.slice(0, -2)) >= 0);
-      });
-    });
+    if (r.t.indexOf(q) >= 0 && /\d/.test(q)) return true;
+    if (bare.length > 1 && /\d/.test(bare) && r.tn.indexOf(bare) >= 0) return true;
+    var ws = qParts(q);
+    return ws.length > 0 && ws.every(function (w) { return wordHit(r.tk, w); });
+  }
+  // Rows whose name has every word rank above rows where the words are only in the small print.
+  function qScore(r) {
+    var ws = qParts(t.q.toLowerCase().trim());
+    return ws.length && ws.every(function (w) { return wordHit(r.nk, w); }) ? 2 : 1;
   }
   function match(r, skipCat) {
     if (!qOK(r)) return false;
@@ -167,9 +190,9 @@
   }
   function cmp(a, b) {
     if (t.sort === "az") return a.name.localeCompare(b.name);
-    if (t.sort === "soon") return ORDER[a.d] - ORDER[b.d] || b.o - a.o;
+    if (t.sort === "soon") return ord(a.d) - ord(b.d) || b.o - a.o;
     if (t.sort === "sec") return (!a.l - !b.l) || a.l.localeCompare(b.l, undefined, { numeric: true }) || b.o - a.o;
-    return b.o - a.o;
+    return (t.q && (b.sc || 0) - (a.sc || 0)) || b.o - a.o;
   }
   var label = function (sel) {
     var el = $(sel);
@@ -216,8 +239,10 @@
     shown = rows.filter(function (r) { return match(r); });
     var keep = new Set(shown);
     rows.forEach(function (r) { r.w.hidden = !keep.has(r); });
-    if (t.sort !== sorted) {
-      sorted = t.sort;
+    if (t.q) rows.forEach(function (r) { r.sc = qScore(r); });
+    var skey = t.sort + "|" + t.q;
+    if (skey !== sorted) {
+      sorted = skey;
       var frag = document.createDocumentFragment();
       rows.slice().sort(cmp).forEach(function (r) { frag.appendChild(r.w); });
       fed.appendChild(frag);

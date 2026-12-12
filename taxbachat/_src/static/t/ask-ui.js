@@ -51,7 +51,7 @@
     if (t.kind === "salary" || t.kind === "income") {
       var n = t["new"], o = t.old, win = t.best;
       var box = function (k, label, r) {
-        return '<div' + (win === k ? ' class="win"' : "") + "><small>" + label + (win === k ? ", the cheaper" : "") + "</small><b>" + inr(r.total) + "</b>" +
+        return '<div' + (win === k && t.diff ? ' class="win"' : "") + "><small>" + label + (win === k && t.diff ? ", the cheaper" : "") + "</small><b>" + inr(r.total) + "</b>" +
           '<span class="ask-small">Taxable income ' + inr(r.ti) + ", " + (r.rebate ? "rebate " + inr(r.rebate) + ", " : "") + "cess " + inr(r.cess) + "</span></div>";
       };
       var st = t.stated ? t[t.stated] : null;

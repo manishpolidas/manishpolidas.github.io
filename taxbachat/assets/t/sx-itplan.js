@@ -93,7 +93,7 @@
 
       return {
         verdict: diff ? "The " + name(best) + " is cheaper by <em>" + M(diff) + "</em>" : "Both regimes cost the same: <em>" + M(B.tax) + "</em>",
-        sub: "Your tax for 2026-27 is " + M(B.tax) + " in the " + name(best) + (diff ? " against " + M(W.tax) + " in the " + name(best === "new" ? "old" : "new") : "") + ". Your employer should deduct about " + M(R(tFix / 12)) + " a month on fixed pay" + (addB + addR + addE > 0 ? ", plus " + M(addB + addR + addE) + " at the bonus, vest and exercise" : "") + ".",
+        sub: "Your tax for " + TB.year() + " is " + M(B.tax) + " in the " + name(best) + (diff ? " against " + M(W.tax) + " in the " + name(best === "new" ? "old" : "new") : "") + ". Your employer should deduct about " + M(R(tFix / 12)) + " a month on fixed pay" + (addB + addR + addE > 0 ? ", plus " + M(addB + addR + addE) + " at the bonus, vest and exercise" : "") + ".",
         cmp: cmp,
         rows: [["Tax in the " + name(best), B.tax], ["TDS a month on fixed pay", R(tFix / 12)], v.bonus ? ["Extra tax on the bonus", addB] : null, v.rsu ? ["Extra tax on RSU vests", addR] : null, v.esop ? ["Extra tax on the ESOP exercise", addE] : null,
           ["Employer PF and NPS against the ₹7.5 lakh cap", capTot], capOver ? ["Above the cap, taxed", capOver] : ["Room under the cap", CAP - capTot]],
@@ -102,7 +102,7 @@
         hint: capOver ? "<b>Over the ₹7.5 lakh cap.</b> Your employer puts " + M(capTot) + " into PF and NPS; " + M(capOver) + " is taxed as a perk." : "",
         work: work, notes: notes,
         n: { newTax: n.tax, oldTax: o.tax, best: best === "old" ? 1 : 0, diff: diff, tdsMonth: R(tFix / 12), addB: addB, addR: addR, addE: addE, capOver: capOver, hra: o.hra, topSave: top ? top.s : 0, nActs: acts.length },
-        share: "My tax for 2026-27: " + M(B.tax) + " in the " + name(best) + ".",
+        share: "My tax for " + TB.year() + ": " + M(B.tax) + " in the " + name(best) + ".",
         csv: [["Item", "Amount"], ["New regime tax", n.tax], ["Old regime tax", o.tax], ["Better regime", best], ["TDS a month on fixed pay", R(tFix / 12)]]
       };
     }

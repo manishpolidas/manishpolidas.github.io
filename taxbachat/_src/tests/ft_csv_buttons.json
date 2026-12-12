@@ -1,0 +1,17 @@
+{
+ "page": "tcs-calculator/",
+ "fn": "tcs-calculator",
+ "tol": 1,
+ "cases": [
+  {
+   "name": "TCS result carries a CSV so the download buttons show",
+   "in": {
+    "kind": "edu",
+    "amt": 2500000
+   },
+   "expect": {
+    "csv.0.0": "Item"
+   }
+  }
+ ]
+}

@@ -30,7 +30,7 @@
 
   // A link to one myth must show it even if a filter would hide it.
   function toHash() {
-    var id = decodeURIComponent(location.hash.slice(1)), el = id && document.getElementById(id);
+    var id = (function () { try { return decodeURIComponent(location.hash.slice(1)); } catch (e) { return ""; } })(), el = id && document.getElementById(id);
     if (!el || !el.classList.contains("learn-m")) return;
     g = "all"; q = ""; find.value = "";
     chips.forEach(function (x) { x.setAttribute("aria-pressed", x.getAttribute("data-g") === "all" ? "true" : "false"); });

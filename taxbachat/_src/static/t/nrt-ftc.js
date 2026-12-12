@@ -36,7 +36,7 @@
         ". If you later choose section 158 (old 89A), that growth isn’t taxed again when you withdraw (Rule 74(2))." :
         "Your status depends on your days in India, so check it again each year."],
       n: { credit: 0, tax: 0, pay: 0, ftax: 0 },
-      share: "No foreign tax credit to claim for 2026-27."
+      share: "No foreign tax credit to claim for " + TB.year() + "."
     };
   }
 
@@ -186,7 +186,7 @@
       n: { credit: credit, tax: t.total, pay: pay, ftax: ftaxAll, india: indiaAll, lost: ftaxAll - credit, overCap: overCap,
         overIndia: overIndia, avg: Math.round(avg * squeeze * 1e4) / 1e4, raTax: raTax, ca: ftaxAll >= 1e5 ? 1 : 0,
         rows: rows.length, countries: order.length },
-      share: rows.length ? "My foreign tax credit for 2026-27: " + T.money(credit) + " on " + T.money(ftaxAll) + " of tax paid abroad." :
+      share: rows.length ? "My foreign tax credit for " + TB.year() + ": " + T.money(credit) + " on " + T.money(ftaxAll) + " of tax paid abroad." :
         "Foreign retirement account: " + T.money(raTax) + " of tax " + (opted ? "put off" : "this year") + ".",
       csv: rows.length ? csv : null
     };

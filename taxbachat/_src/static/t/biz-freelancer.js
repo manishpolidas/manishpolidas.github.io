@@ -10,7 +10,7 @@
     calc: function (v) {
       var n0 = function (x) { return Math.max(0, +x || 0); };
       var ind = n0(v.ind), abr = n0(v.abr), fees = ind + abr;
-      if (!fees) return { empty: true, emptySub: "Enter your fees for 2026-27 from clients in India, abroad, or both." };
+      if (!fees) return { empty: true, emptySub: "Enter your fees for " + TB.year() + " from clients in India, abroad, or both." };
       var age = +v.age || 0, sal = n0(v.sal), intr = n0(v.intr), ded = n0(v.ded);
       var rate = { "10": 0.1, "2": 0.02, "0": 0 }[v.tdsr] != null ? { "10": 0.1, "2": 0.02, "0": 0 }[v.tdsr] : 0.1;
       var tdsC = Math.round(ind * rate), tdsS = n0(v.saltds), paid = n0(v.paid);
@@ -45,7 +45,7 @@
       // Headline and the comparison.
       var hints = [], notes = [], work = [];
       var verdict = "You keep <em>" + T.money(keep) + "</em>";
-      var sub = "Of " + T.money(fees + sal + intr) + " earned in 2026-27, after " + T.money(exp) + " of costs and " + T.money(t.total) +
+      var sub = "Of " + T.money(fees + sal + intr) + " earned in " + TB.year() + ", after " + T.money(exp) + " of costs and " + T.money(t.total) +
         " of income tax " + (route === "pres" ? "on the 50% scheme" : "on your actual profit") + " in the " + regName(rb) + ".";
       var cmp;
       if (ok) {
@@ -118,7 +118,7 @@
         n: { fees: fees, exp: exp, actual: actual, pres: ok ? pres : 0, eligible: ok ? 1 : 0, taxPres: taxP == null ? -1 : taxP, taxBooks: taxA,
           tax: t.total, tds: tds, due: Math.max(0, due), adv: due >= 10000 ? due : 0, refund: Math.max(0, -due), keep: keep, extra: extra,
           gst: gst ? 1 : 0, audit: auditA ? 1 : 0, old: rb === "old" ? 1 : 0 },
-        share: "Freelancing in 2026-27: I keep " + T.money(keep) + " after " + T.money(t.total) + " of income tax.",
+        share: "Freelancing in " + TB.year() + ": I keep " + T.money(keep) + " after " + T.money(t.total) + " of income tax.",
         csv: [["Step", "How", "Amount"]].concat(work.map(function (w) { return [T.strip(w[0]), T.strip(w[1]), w[2]]; }))
       };
     }

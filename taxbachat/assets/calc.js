@@ -100,7 +100,7 @@
     if (!cardBtn) {
       var wrap = document.createElement("div");
       wrap.className = "acts2";
-      wrap.innerHTML = '<button type="button" class="btn ghost" id="egcard">Make a share card</button>';
+      wrap.innerHTML = '<button type="button" class="btn ghost" id="egcard">Make a share card</button> <button type="button" class="btn ghost" id="egcopy">Copy result</button> <button type="button" class="btn ghost" id="egprint">Print</button>';
       $("#hint").parentNode.insertBefore(wrap, $("#hint").nextSibling);
       cardBtn = $("#egcard");
       cardBtn.addEventListener("click", function () {
@@ -108,6 +108,12 @@
         var o = r2.income && TB.card.saving(Math.abs(r2.oldTax - r2.newTax), "by choosing the " + (w2 === "new" ? "New" : "Old") + " regime", w2);
         if (o) TB.card(o);
       });
+      $("#egcopy").addEventListener("click", function () {
+        var t = $("#verdict").textContent + " " + $("#sub").textContent + " Old regime " + $("#oldTax").textContent + ", new regime " + $("#newTax").textContent + ". From TaxBachat: " + location.href.split("#")[0];
+        var b = $("#egcopy"), done = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy result"; }, 1500); };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, function () {});
+      });
+      $("#egprint").addEventListener("click", function () { window.print(); });
     }
     cardBtn.parentNode.hidden = !(r.income && diff > 0);
     if (TB.whatifPanel) TB.whatifPanel.refresh();

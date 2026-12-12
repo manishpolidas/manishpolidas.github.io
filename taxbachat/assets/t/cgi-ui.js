@@ -334,7 +334,10 @@
   }
   function status(X, r) {
     var el = $("cgi-st");
-    if (!X) { el.hidden = true; el.textContent = ""; return; }
+    if (!X) {
+      if (ui.msg) { el.hidden = false; el.classList.add("bad"); el.textContent = ui.msg; return; }
+      el.hidden = true; el.textContent = ""; return;
+    }
     el.hidden = false;
     el.classList.toggle("bad", !!(X.err || (X.need && X.need.length)) || !!(r.empty && X.P));
     if (X.err) { el.textContent = X.err; return; }
@@ -401,7 +404,7 @@
 
   function loadText(text, name, ctx) {
     var ta = $("cgi_csv");
-    ui.file = name || "";
+    ui.file = name || ""; ui.msg = "";
     ui.filter = "all"; ui.page = 0;
     $("cgi_ovr").value = "";
     ta.value = text;
@@ -410,7 +413,9 @@
   function readFile(f, ctx) {
     var st = $("cgi-st");
     if (!f) return;
-    if (f.size > 25e6) { st.hidden = false; st.classList.add("bad"); st.textContent = "That file is over 25 MB. Export a smaller date range, such as one tax year."; return; }
+    ui.msg = "";
+    if (f.size > 25e6) { ui.msg = "That file is over 25 MB. Export a smaller date range, such as one tax year."; st.hidden = false; st.classList.add("bad"); st.textContent = ui.msg; ctx.update(); return; }
+    if (f.size === 0) { ui.msg = "That file is empty. Check you picked the right one."; st.hidden = false; st.classList.add("bad"); st.textContent = ui.msg; ctx.update(); return; }
     var rd = new FileReader();
     rd.onload = function () {
       var text = String(rd.result || "");
@@ -422,7 +427,7 @@
       }
       loadText(text, f.name, ctx);
     };
-    rd.onerror = function () { st.hidden = false; st.classList.add("bad"); st.textContent = "We couldn’t open that file. Try saving it again as CSV."; };
+    rd.onerror = function () { ui.msg = "We couldn’t open that file. Try saving it again as CSV."; st.hidden = false; st.classList.add("bad"); st.textContent = ui.msg; };
     rd.readAsText(f);
   }
 

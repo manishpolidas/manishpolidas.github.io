@@ -108,7 +108,7 @@
         rg === "old" && v.exempt ? ["Less HRA, LTA and other exemptions", "Old regime", -Math.min(v.exempt, sal)] : null
       ].filter(Boolean);
       r.lines.forEach(function (l) { if (l[0] !== "Salary") work.push([l[0], "", l[1]]); });
-      work.push(["Less TDS by employer 1", "", -v.tds1], ["Less TDS by employer 2", "", -v.tds2], ["Shortfall", "", short]);
+      work.push(["Less TDS by employer 1", "", -v.tds1], ["Less TDS by employer 2", "", -v.tds2], [short >= 0 ? "Shortfall" : "Extra TDS to be refunded", "", Math.abs(short)]);
       if (applies) {
         work.push(["Interest under 234C (now 425)", "1% a month on the part of each advance-tax instalment that was missed", K(it.c)]);
         if (it.b) work.push(["Interest under 234B (now 424)", it.months + " month" + (it.months === 1 ? "" : "s") + " at 1% from 1 April 2027", K(it.b)]);

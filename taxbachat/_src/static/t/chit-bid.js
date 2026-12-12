@@ -34,16 +34,19 @@
       var sub = "You get " + T.money(cash) + " now instead of " + T.money(later) + " in month " + n + ", " + k + " month" + (k > 1 ? "s" : "") + " later. " +
         (loan ? "Your loan costs " + T.pct(loan, 1) + " a year, so the chit is the " + (cheaper ? "cheaper" : "dearer") + " way to get cash now." : "");
       var cmp = [
-        { label: "Take it now", value: T.money(cash), rows: [["Discount", T.pct(e, 1)], ["Still to pay", T.money(inst * k)], ["Rate over the whole chit", paid > 0 && m > 1 ? C.srate(aa) : "enter what you paid"]], win: cheaper && !!loan },
-        { label: "Wait to month " + n, value: T.money(later), rows: [["Last-month discount", T.pct(el, 1)], ["Still to pay", T.money(inst * k)], ["Rate over the whole chit", paid > 0 && m > 1 ? C.srate(ab) : "enter what you paid"]], win: !cheaper && !!loan },
+        { label: "Take it now", value: T.money(cash), rows: [["Discount", T.pct(e, 1)], ["Still to pay", T.money(inst * k)], ["Rate over the whole chit", paid > 0 && m > 1 ? (aa == null ? noRate : C.srate(aa)) : "enter what you paid"]], win: cheaper && !!loan },
+        { label: "Wait to month " + n, value: T.money(later), rows: [["Last-month discount", T.pct(el, 1)], ["Still to pay", T.money(inst * k)], ["Rate over the whole chit", paid > 0 && m > 1 ? (ab == null ? noRate : C.srate(ab)) : "enter what you paid"]], win: !cheaper && !!loan },
         { label: "Your loan", value: loan ? T.pct(loan, 1) : "—", rows: [["Cost of waiting vs now", C.srate(ai)]] }];
 
+      // Instalments paid so far cannot exceed the chit instalment for each earlier month.
+      var paidHigh = paid > 0 && m > 1 && paid > S * (m - 1) + 0.5;
+      var noRate = "no single rate fits (you pay in more than you receive)";
       var guide = cheaper ?
         "If you need the cash now, the chit costs less than your loan by " + T.pct(loan - ai, 1) + " a year. If you don’t need it, waiting earns the gap between the two receipts." :
         "If you need the cash now, your loan is the cheaper source by " + T.pct(ai - loan, 1) + " a year. Waiting costs you nothing extra and keeps the larger pot.";
       return {
         verdict: verdict, sub: sub, cmp: cmp,
-        hint: guide + " Information, not advice: this ignores the risk that the foreman or other members default, and the chance that a lower bid comes later.",
+        hint: (paidHigh ? "<b>Check “paid so far”.</b> " + T.money(paid) + " over " + (m - 1) + " earlier month" + (m > 2 ? "s" : "") + " is more than the chit instalments of " + T.money(S * (m - 1)) + " for those months, so the whole-chit rates below may mislead. " : "") + guide + " Information, not advice: this ignores the risk that the foreman or other members default, and the chance that a lower bid comes later.",
         rows: [["Chit value", V], ["Instalment this chit", S], ["Dividend you expect each month", div], ["Instalment after dividend", inst],
           ["Instalments still to pay", inst * k], ["Paid so far", v.paid || 0], ["Paid in all, this month’s instalment included", paid + inst * (k + 1)],
           ["Extra you give up by taking it now", extra]],

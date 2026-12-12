@@ -95,7 +95,7 @@ def tools(ui):
             h1="Chit bid decision",
             lede="You are partway through a chit and a discount is on offer. See what taking the pot now costs in yearly terms, compared with waiting and with a gold loan or personal loan.",
             form=bid_form, script="t/chit-bid.js", scripts=["t/chit-core.js"],
-            example={"chit": "120000", "members": "12", "month": "6", "disc": "20", "comm": "5", "paid": "60000", "last": "5", "loanr": "14"},
+            example={"chit": "120000", "members": "12", "month": "6", "disc": "20", "comm": "5", "paid": "42500", "last": "5", "loanr": "14"},
             out_title="Now or later", empty="Enter the chit details to see the result.", layout="stack",
             assume="Remaining instalments stay the same each month, after a dividend that repeats. The pot in the last month is the chit value less the discount you enter.",
             sections=[

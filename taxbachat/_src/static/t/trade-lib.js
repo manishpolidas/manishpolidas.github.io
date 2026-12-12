@@ -158,7 +158,7 @@
       if (extra) {
         verdict = "Tax on your " + what + " profit: <em>" + M(extra) + "</em>";
         sub = M(net) + " of profit after expenses is " + (spec ? "speculative business income" : "business income") +
-          ", taxed at your slab rate on top of your other income. Your total tax for 2026-27 in the " + rname + ": " + M(t.total) + ".";
+          ", taxed at your slab rate on top of your other income. Your total tax for " + TB.year() + " in the " + rname + ": " + M(t.total) + ".";
       } else {
         verdict = "No tax on your " + what + " profit";
         sub = eaten >= net ? "Losses " + (spec && me.bizVsSpec ? "from F&O and earlier years" : "from earlier years") + " cover all " + M(net) + " of it." :
@@ -185,7 +185,7 @@
       }
     } else {
       verdict = "No " + what + " profit or loss after expenses";
-      sub = "Your expenses take the result to nil, so the trading adds no tax. Your total tax for 2026-27 in the " + rname + ": " + M(t.total) + ".";
+      sub = "Your expenses take the result to nil, so the trading adds no tax. Your total tax for " + TB.year() + " in the " + rname + ": " + M(t.total) + ".";
     }
 
     // ---------------------------------------------------------------- key figures

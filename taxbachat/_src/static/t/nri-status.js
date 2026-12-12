@@ -6,6 +6,8 @@
   function calc(v) {
     var days = N.whole(v.days), prev4 = N.whole(v.prev4), prev7 = N.whole(v.prev7), nr10 = N.num(v.nr10);
     if (v._given && !v._given.days && !days) return { empty: true, emptySub: "Enter the days you spend in India this tax year to start." };
+    var dEl = typeof document !== "undefined" && document.getElementById("days");
+    if (dEl && String(dEl.value || "").trim()) { var inf = {}; TB.tax.parse(dEl.value, { info: inf }); if (inf.bad) return { empty: true, emptySub: "Enter the days you spend in India as a number, such as 150." }; }
     if (days > 365) return { empty: true, emptySub: "A tax year has 365 days, so days in India can’t be more than 365." };
     if (prev4 > 1461) return { empty: true, emptySub: "Four tax years have at most 1,461 days. Check the days in the four years before." };
     if (prev7 > 2557) return { empty: true, emptySub: "Seven tax years have at most 2,557 days. Check the days in the seven years before." };

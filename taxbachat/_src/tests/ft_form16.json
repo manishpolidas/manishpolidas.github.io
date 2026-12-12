@@ -1,0 +1,21 @@
+{
+ "page": "form-16-reader/",
+ "fn": "form-16-reader",
+ "tol": 1,
+ "cases": [
+  {
+   "name": "No readable gross salary: no refund headline, a prompt instead",
+   "in": {
+    "tds": 205170
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~gross salary"
+   }
+  },
+  {
+   "name": "A negative exemption is rejected",
+   "eval": "(function(){var r=TB.calc['form-16-reader']({s171:1800000,perq:0,prof:0,exempt:-240000,hra:0,lta:0,ptax:0,tds:100000,moretds:0,adv:0,other:0,more:0,hp:0,c80:0,nps1b:0,nps2:0,d80:0,dother:0,regime:'new',_given:{}});return (r.empty&&/negative/.test(r.emptySub))||JSON.stringify(r).slice(0,200)})()"
+  }
+ ]
+}

@@ -29,7 +29,7 @@
     var saved = oldWo - oldW, best = Math.min(oldW, nw);
     var work = [
       ["Loan on 1 April 2026", T.money(v.out) + " at " + rt(v.rate) + " with " + L.span(n) + " left: EMI " + T.money(s.emi), v.out],
-      ["Interest in 2026-27", "The first 12 EMIs, month by month on the reducing balance", int],
+      ["Interest in " + TB.year() + "", "The first 12 EMIs, month by month on the reducing balance", int],
       ["Sanction date", v.sdate + (ok ? " is inside 1 April 2019 to 31 March 2023" : " is outside 1 April 2019 to 31 March 2023, so no deduction"), ""],
       ["Deduction", ok ? "The interest, up to ₹1,50,000 a year (section 132, formerly 80EEB)" : "None", ded]
     ];
@@ -42,18 +42,18 @@
       sub = v.sdate > TO ? "Loans sanctioned from 1 April 2023 don’t qualify for the interest deduction on an electric vehicle. You may still gain through the GST rate, depreciation for business use, or an employer’s car." :
         "Loans sanctioned before 1 April 2019 don’t qualify.";
     } else if (!sal) {
-      verdict = "Up to <em>" + T.money(ded) + "</em> of interest comes off your income in 2026-27";
+      verdict = "Up to <em>" + T.money(ded) + "</em> of interest comes off your income in " + TB.year() + "";
       sub = "Old regime only. Add your salary to see the tax this saves and whether the old regime still beats the new one.";
     } else if (nw <= oldW) {
       verdict = "The deduction saves <em>" + T.money(saved) + "</em> in the old regime, but the new regime is still <em>" + T.money(oldW - nw) + "</em> cheaper";
-      sub = "Interest of " + T.money(int) + " in 2026-27 gives a deduction of " + T.money(ded) + ". Your tax is " + T.money(nw) + " in the new regime against " + T.money(oldW) + " in the old with the deduction.";
+      sub = "Interest of " + T.money(int) + " in " + TB.year() + " gives a deduction of " + T.money(ded) + ". Your tax is " + T.money(nw) + " in the new regime against " + T.money(oldW) + " in the old with the deduction.";
     } else {
-      verdict = "The deduction saves you <em>" + T.money(saved) + "</em> of tax in 2026-27";
+      verdict = "The deduction saves you <em>" + T.money(saved) + "</em> of tax in " + TB.year() + "";
       sub = "Interest of " + T.money(int) + " gives a deduction of " + T.money(ded) + ". With it the old regime costs " + T.money(oldW) + ", which is " + T.money(nw - oldW) + " less than the new regime.";
     }
     return {
       verdict: verdict, sub: sub,
-      rows: [["Interest in 2026-27", int], ["Deduction allowed", ded],
+      rows: [["Interest in " + TB.year() + "", int], ["Deduction allowed", ded],
         sal ? ["Tax in the old regime, with the deduction", oldW] : null, sal ? ["Tax in the new regime", nw] : null,
         sal ? ["Your lower tax", best] : null].filter(Boolean),
       hint: ok ? "<b>Old regime only.</b> The deduction is not available in the new regime, so it helps only if the old regime (with your other deductions) costs you less. You can pick a regime afresh each year." : undefined,
@@ -64,7 +64,7 @@
         "The deduction is for an individual, on a loan from a bank or non-bank finance company, for an electric vehicle: one that runs only on an electric motor, with a traction battery. A hybrid doesn’t qualify. If you claim the interest elsewhere, for example as a business expense, you can’t claim it here as well."
       ],
       n: { interest: Math.round(int), ded: Math.round(ded), saved: Math.round(saved), elig: ok ? 1 : 0, oldW: Math.round(oldW), oldWo: Math.round(oldWo), nw: Math.round(nw), emi: Math.round(s.emi) },
-      share: "My electric vehicle loan interest gives a deduction of " + T.money(ded) + " in 2026-27.",
+      share: "My electric vehicle loan interest gives a deduction of " + T.money(ded) + " in " + TB.year() + ".",
       csv: [["Loan year", "EMIs paid", "Interest", "Loan left"]].concat(L.years(s.rows).map(function (g) { return [g.label, Math.round(g.paid), Math.round(g.interest), Math.round(g.close)]; }))
     };
   }

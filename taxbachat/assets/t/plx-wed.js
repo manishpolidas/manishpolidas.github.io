@@ -3,7 +3,16 @@
   var T = TB.T, M = T.money, R = Math.round, P = window.PLX;
   var ITEMS = [["venue", "Venue and decoration"], ["food", "Food and catering"], ["clothes", "Clothes and make-up"], ["jewel", "Jewellery"], ["travel", "Travel and stay for guests"], ["other", "Other"]];
 
-  TB.tool({
+  // Download CSV / Excel: the result's own figures, one row each.
+  function addCsv(r) {
+    if (!r || r.empty || r.csv) return r;
+    var T = TB.T, out = [["Item", "Value"]], add = function (x) { if (x) out.push([T.strip(String(x[0])), typeof x[1] === "number" ? x[1] : T.strip(String(x[1] == null ? "" : x[1]))]); };
+    (r.rows || []).forEach(add);
+    if (!(r.rows || []).length && r.table && r.table.rows) { out = [r.table.head.map(function (h) { return T.strip(String(h)); })]; r.table.rows.forEach(function (row) { out.push(row.map(function (c) { return typeof c === "number" ? c : T.strip(String(c == null ? "" : c)); })); }); }
+    if (out.length > 1) r.csv = out;
+    return r;
+  }
+  var cfg = {
     calc: function (v) {
       var today = 0;
       ITEMS.forEach(function (i) { today += v[i[0]] || 0; });
@@ -35,5 +44,8 @@
         n: { today: today, future: R(fut), short: R(short), monthly: R(monthly), lump: R(lump), taxableGifts: taxable, jewelFuture: R((v.jewel || 0) * g) }
       };
     }
-  });
+  };
+  var calc0 = cfg.calc;
+  cfg.calc = function (v) { return addCsv(calc0(v)); };
+  TB.tool(cfg);
 })();

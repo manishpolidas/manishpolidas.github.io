@@ -51,7 +51,7 @@
         if (ti0 <= 12e5 && ti1 > 12e5) lines.push("the ₹12 lakh rebate line: tax is nil up to it, and the rebate fades out over the next stretch");
         else if (ti0 > 12e5 && ti0 <= 12.8e5 && base.rebate) lines.push("the end of marginal relief, which is still capping your tax");
       } else if (ti0 <= 5e5 && ti1 > 5e5) lines.push("the ₹5 lakh line, above which the old-regime rebate of up to ₹12,500 is lost");
-      TB.tax.slabsFor(rg, age, true, "2026-27").forEach(function (s) {
+      TB.tax.slabsFor(rg, age, true, TB.year()).forEach(function (s) {
         if (s.from > 0 && s.from > ti0 && s.from < ti1 && !(rg === "new" && s.from === 12e5)) lines.push("the " + T.pct(s.rate) + " slab, which starts at " + T.lakh(s.from));
       });
       [[5e6, "10%"], [1e7, "15%"], [2e7, "25%"]].concat(rg === "old" ? [[5e7, "37%"]] : []).forEach(function (l) {

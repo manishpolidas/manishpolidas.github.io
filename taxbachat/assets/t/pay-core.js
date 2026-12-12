@@ -19,7 +19,7 @@
   P.pt = function (code, monthly, opt) {
     opt = opt || {};
     var D = T.data() || {}, tab = D.pt || {}, name = (D.names || {})[code] || "";
-    if (opt.override != null && opt.override >= 0 && opt.given) return { annual: round(opt.override), kind: "typed", ok: true, name: name };
+    if (opt.override != null && opt.override >= 0 && opt.given) return { annual: Math.min(round(opt.override), 2500), kind: "typed", ok: true, name: name };
     var s = tab[code];
     if (!code || !s) return { annual: 0, kind: "ask", ok: false, name: name, none: true };
     if (s.k === "none") return { annual: 0, kind: "none", ok: true, name: name, why: s.n };
@@ -132,7 +132,7 @@
 
   // A plain label for a band of extra income: which slab it sits in, and what else is going on.
   P.bandWhy = function (rg, base, from, to, rate, age) {
-    var slabs = TB.tax.slabsFor(rg, age || 0, true, "2026-27"), mid = base + (from + to) / 2, sr = 0, i;
+    var slabs = TB.tax.slabsFor(rg, age || 0, true, TB.year()), mid = base + (from + to) / 2, sr = 0, i;
     for (i = 0; i < slabs.length; i++) if (mid > slabs[i].from && mid <= slabs[i].to) sr = slabs[i].rate;
     var sur = mid > 2e7 ? (mid > 5e7 && rg === "old" ? 0.37 : 0.25) : mid > 1e7 ? 0.15 : mid > 5e6 ? 0.1 : 0;
     var exp = sr * (1 + sur) * 1.04;

@@ -28,6 +28,7 @@
       });
       var expected = Q.sum(rows.map(function (x) { return x.exp; })), credit = Q.sum(rows.map(function (x) { return x.cred; }));
       var zeros = { st111a: 0, stSlab: 0, lt112a: 0, lt112: 0 };
+      YEAR = TB.year ? TB.year() : TB.tax.YEAR;
       var tax, rate = null, verdict, sub = [], work = [], hint = [], cmp = null, treaty = 0, f121 = 0, taxNoDiv = 0;
       var oldRule = Math.min(v.ie || 0, D * 0.2);
 

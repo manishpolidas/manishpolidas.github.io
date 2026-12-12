@@ -1,0 +1,37 @@
+{
+ "page": "chit-bid-decision/",
+ "fn": "chit-bid-decision",
+ "tol": 1,
+ "cases": [
+  {
+   "name": "Paid so far above the instalments for earlier months gets a warning",
+   "in": {
+    "chit": 120000,
+    "members": 12,
+    "month": 6,
+    "disc": 20,
+    "comm": 5,
+    "paid": 60000,
+    "last": 5,
+    "loanr": 14
+   },
+   "expect": {
+    "hint": "~Check “paid so far”"
+   }
+  },
+  {
+   "name": "A consistent paid-so-far gives no such warning and no bare can't compute",
+   "in": {
+    "chit": 120000,
+    "members": 12,
+    "month": 6,
+    "disc": 20,
+    "comm": 5,
+    "paid": 42500,
+    "last": 5,
+    "loanr": 14
+   },
+   "eval": "(function(){var r=TB.calc['chit-bid-decision']({chit:120000,members:12,month:6,disc:20,comm:5,paid:42500,last:5,loanr:14,div:0,_given:{chit:1,members:1,month:1,disc:1,comm:1,paid:1,last:1,loanr:1}});var h=String(r.hint||'');return h.indexOf('Check “paid')<0||'warned'})()"
+  }
+ ]
+}

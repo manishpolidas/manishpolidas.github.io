@@ -1,0 +1,21 @@
+{
+ "page": "gst-composition-calculator/",
+ "fn": "gst-composition-calculator",
+ "tol": 1,
+ "cases": [
+  {
+   "name": "Composition verdict shows whole rupees like the rest of the card (no paise)",
+   "in": {
+    "type": "trader",
+    "turn": 8000000,
+    "buy": 5000000,
+    "rate": "18",
+    "brate": "18",
+    "pass": "incl"
+   },
+   "expect": {
+    "verdict": "~₹2,40,339"
+   }
+  }
+ ]
+}

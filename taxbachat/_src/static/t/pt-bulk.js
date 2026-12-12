@@ -63,10 +63,12 @@
     var t = String(s == null ? "" : s).trim();
     if (t === "") return { ok: true, v: 0, blank: true };
     t = t.replace(/^(₹|rs\.?|inr)\s*/i, "").replace(/\s+/g, " ");
-    var m = /^(-?)\s*(\d[\d,]*(?:\.\d+)?|\.\d+)\s*(k|l|lac|lacs|lakh|lakhs|cr|crore|crores)?$/i.exec(t);
+    var m = /^(-?)\s*(\d[\d,]*(?:\.\d+)?(?:e\d{1,2})?|\.\d+)\s*(k|l|lac|lacs|lakh|lakhs|cr|crore|crores)?$/i.exec(t);
     if (!m) return { ok: false, v: 0 };
     var x = parseFloat(m[2].replace(/,/g, "")), u = (m[3] || "").toLowerCase();
     if (u === "k") x *= 1e3; else if (u && u.charAt(0) === "l") x *= 1e5; else if (u && u.charAt(0) === "c") x *= 1e7;
+    if (!isFinite(x)) return { ok: false, v: 0 };
+    if (x > 1e10) return { ok: true, v: m[1] ? -1e10 : 1e10, capped: true };
     return { ok: true, v: m[1] ? -x : x };
   };
   var yes = function (s) {
@@ -148,10 +150,11 @@
         var p = PT.num(get(f));
         if (!p.ok) { errs.push(LABEL[f] + " is not a number: “" + String(get(f)).trim().slice(0, 20) + "”"); rec[f] = 0; }
         else if (p.v < 0) { errs.push(LABEL[f] + " is negative"); rec[f] = 0; }
+        else if (p.capped) { errs.push(LABEL[f] + " is larger than we can work with (more than 10,000 crore)"); rec[f] = 0; }
         else rec[f] = p.v;
       });
       if (String(get("gross")).trim() === "") errs.push("Gross salary is missing");
-      else if (rec.gross === 0 && PT.num(get("gross")).ok) errs.push("Gross salary is zero");
+      else if (rec.gross === 0 && PT.num(get("gross")).ok && PT.num(get("gross")).v === 0) errs.push("Gross salary is zero");
       if (rec.gross > 0 && rec.basic > rec.gross) errs.push("Basic is more than gross salary");
       if (rec.gross > 0 && rec.hra > rec.gross) errs.push("HRA is more than gross salary");
       if (rec.gross > 0 && rec.enps > rec.gross) errs.push("Employer NPS is more than gross salary");
@@ -164,6 +167,7 @@
       if (ps === undefined) { errs.push("Parent 60 or older should be yes or no, not “" + String(get("parsen")).trim().slice(0, 12) + "”"); ps = false; }
       rec.parsen = !!ps;
       var mt = yes(get("metro"));
+      if (mt === null && String(get("metro")).trim() !== "") mt = undefined;
       if (mt === undefined) { errs.push("Metro should be yes or no, not “" + String(get("metro")).trim().slice(0, 12) + "”"); mt = false; }
       rec.metro = !!mt; rec.metroBlank = mt === null;
       if (errs.length) { out.errors.push({ row: rowNo, name: rec.name, problems: errs }); continue; }
@@ -203,8 +207,16 @@
       if (file) file.addEventListener("change", function () {
         var f = file.files && file.files[0];
         if (!f) return;
+        var note = form.querySelector(".pt-filenote");
+        if (!note) { note = document.createElement("p"); note.className = "small pt-filenote"; note.setAttribute("role", "alert"); note.hidden = true; file.parentNode.insertBefore(note, file.nextSibling); }
+        note.hidden = true;
+        if (f.size > 25e6) { note.textContent = "That file is over 25 MB. Split it into smaller files, or use the first few thousand rows (this page reads 2,000 rows)."; note.hidden = false; file.value = ""; return; }
         var rd = new FileReader();
-        rd.onload = function () { ta.value = String(rd.result || ""); fire(); };
+        rd.onload = function () {
+          var txt = String(rd.result || "");
+          if (/\ufffd/.test(txt.slice(0, 20000)) && !rd.again) { rd.again = true; rd.readAsText(f, "windows-1252"); return; }
+          ta.value = txt; fire();
+        };
         rd.onerror = function () { ta.value = ""; fire(); };
         rd.readAsText(f);
       });

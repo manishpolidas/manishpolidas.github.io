@@ -212,7 +212,7 @@
         if (!/pdf$/i.test(f.name) && f.type !== "application/pdf") { say("<b>That isn’t a PDF.</b> For a photo use “Read a photo or scanned PDF”.", true); e.target.value = ""; return; }
         fileBuf(f, function (b) { readPdf(b, f.name, ""); e.target.value = ""; });
       });
-      var go = function () { if (pending) readPdf(pending.buf, pending.name, pw.value); };
+      var go = function () { if (!pending) return; if (pending.ocr) { say("Reading " + esc(pending.name) + "…"); bar("Reading the text", 0); ocrPdf(pending.buf, pw.value, pending.fail, pending.done); } else readPdf(pending.buf, pending.name, pw.value); };
       q(".sd-pwgo").addEventListener("click", go);
       pw.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); go(); } });
       q(".sd-read").addEventListener("click", function () { var t = q(".sd-text").value; if (t.trim()) fromText(t, "the text you pasted"); else say("Paste the text first.", true); });
@@ -239,13 +239,39 @@
       img.addEventListener("change", function (e) {
         var f = e.target.files && e.target.files[0]; if (!f) return;
         if (f.size > SD.MAXIMG) { say("<b>That file is over 20 MB.</b> Choose a smaller photo, or type the figures.", true); e.target.value = ""; return; }
+        if (f.size === 0) { say("<b>That file is empty.</b> Choose another photo or PDF, or type the figures.", true); e.target.value = ""; return; }
         var run = ++runId;
         var done = function (text) { if (run !== runId) return; barOff(); fromText(text, f.name) && (q("#sd-text").value = String(text).slice(0, SD.MAXCHARS)); };
-        var fail = function (err) { if (run !== runId) return; barOff(); say("<b>Couldn’t read that.</b> " + esc(wait(err)) + " Try a clearer picture, or type the figures.", true); };
-        say("Reading " + esc(f.name) + "…"); bar("Reading the text", 0);
-        if (/pdf$/i.test(f.name) || f.type === "application/pdf") fileBuf(f, function (b) { SD.ocrPdf(new Uint8Array(b), "", bar).then(done, fail); e.target.value = ""; });
-        else { SD.ocr(f, bar).then(done, fail); e.target.value = ""; }
+        var fail = function (err) {
+          if (run !== runId) return; barOff();
+          if (err && err.name === "PasswordException") {
+            pending = { buf: err._buf, name: f.name, ocr: true, fail: fail, done: done }; pwrow.hidden = false; pw.value = ""; pw.focus();
+            say(err.code === 2 ? "<b>That password didn’t open it.</b> Try again." : "<b>This PDF is password-protected.</b> Enter its password. It is used only here, on this device.", err.code === 2);
+            return;
+          }
+          var m = wait(err);
+          say("<b>Couldn’t read that.</b> " + (/image|empty|zero|invalid|format|Missing PDF|corrupt/i.test(m) ? "It does not look like a clear photo or a PDF we can read." : /20 MB/.test(m) ? esc(m) : "Something went wrong while reading it.") + " Try a clearer picture, or type the figures.", true);
+        };
+        var kind = function (u) {
+          var h = function (i, arr) { return arr.every(function (x, j) { return u[i + j] === x; }); };
+          if (h(0, [0x25, 0x50, 0x44, 0x46])) return "pdf";
+          if (h(0, [0x89, 0x50, 0x4e, 0x47]) || h(0, [0xff, 0xd8, 0xff]) || h(0, [0x47, 0x49, 0x46]) || h(0, [0x42, 0x4d]) || (h(0, [0x52, 0x49, 0x46, 0x46]) && h(8, [0x57, 0x45, 0x42, 0x50])) || h(0, [0x49, 0x49, 0x2a, 0x00]) || h(0, [0x4d, 0x4d, 0x00, 0x2a])) return "img";
+          return "";
+        };
+        var hd = new FileReader();
+        hd.onerror = function () { say("<b>Couldn’t open that file.</b>", true); e.target.value = ""; };
+        hd.onload = function () {
+          var k = kind(new Uint8Array(hd.result));
+          if (!k) { say("<b>That is not a photo or a PDF we can read.</b> Choose a JPG, PNG or PDF, or type the figures.", true); e.target.value = ""; return; }
+          say("Reading " + esc(f.name) + "…"); bar("Reading the text", 0);
+          if (k === "pdf") fileBuf(f, function (b) { ocrPdf(b, "", fail, done); e.target.value = ""; });
+          else { SD.ocr(f, bar).then(done, fail); e.target.value = ""; }
+        };
+        hd.readAsArrayBuffer(f.slice(0, 16));
       });
+      function ocrPdf(b, password, fail, done) {
+        SD.ocrPdf(new Uint8Array(b.slice(0)), password, bar).then(done, function (err) { if (err && typeof err === "object") err._buf = b; fail(err); });
+      }
 
       form.addEventListener("input", function (e) {
         if (setting || !e.target.id) return;

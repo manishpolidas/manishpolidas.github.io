@@ -52,7 +52,7 @@
       if (v.pt) work.push(["Less professional tax", "", -v.pt]);
       work.push(["Tax-free parts", "Leave " + T.money(leaveEx) + ", gratuity " + T.money(gratEx) + ", compensation " + T.money(sepEx), -exempt]);
       work.push(["Taxable settlement", "Total owed less tax-free parts and the notice shortfall", taxable]);
-      work.push(["Tax on the year", "Your salary " + T.money(v.sal || 0) + " plus the taxable settlement, 2026-27 " + (v.regime === "old" ? "old" : "new") + " regime", yearTax]);
+      work.push(["Tax on the year", "Your salary " + T.money(v.sal || 0) + " plus the taxable settlement, " + TB.year() + " " + (v.regime === "old" ? "old" : "new") + " regime", yearTax]);
       work.push(["Less tax already deducted this year", "", -(v.tds || 0)]);
       work.push(["TDS to deduct now", "Never below nil", tds]);
       work.push(["Net amount to your bank", "", net]);

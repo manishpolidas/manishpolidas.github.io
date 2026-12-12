@@ -53,7 +53,7 @@
         rows: [["Leave encashed", recv], ["Tax-free", exempt], ["Taxable", taxable], ["Extra tax this year", tx.tax], ["You keep", recv - tx.tax]],
         hint: (leaving && !govt && !days ? "<b>Leave at credit not entered.</b> We applied three limits only. Add your days of leave at credit, since the cash value of that leave (at most 30 days a year of service) can lower the tax-free part." : "") + (leaving && !govt && days > maxDays ? "<b>More leave than the law counts.</b> You have " + days + " days at credit, but only " + maxDays + " days count for the tax-free limit (" + perYear + " days a year of service, less leave used)." : ""),
         work: work,
-        notes: ["Rules: section 10(10AA) of the old Act, now section 19 of the Income-tax Act, 2025, for 2026-27."],
+        notes: ["Rules: section 10(10AA) of the old Act, now section 19 of the Income-tax Act, 2025, for " + TB.year() + "."],
         n: { recv: Math.round(recv), exempt: Math.round(exempt), taxable: Math.round(taxable), tax: tx.tax, ten: lim.ten, due: days ? Math.round(lim.due) : null, cap: lim.cap, allowedDays: allowedDays },
         share: "Of my leave encashment of " + T.money(recv) + ", " + T.money(exempt) + " is tax-free."
       };

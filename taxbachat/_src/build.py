@@ -565,6 +565,7 @@ def menu_links():
                         (B + "sections/", "Old to new section finder")]),
         ("Calculators", [(B + "calculators/", "All calculators"), (B + "old-vs-new/", "Old vs new regime"),
                          (B + "salary-simulator/", "Salary tax-saving simulator"),
+                         (B + "professional-tax-planning/", "Professional tax planning"),
                          T("income-tax-calculator", "Income tax calculator"),
                          T("in-hand-salary-calculator", "In-hand salary"), T("hra-calculator", "HRA exemption"),
                          T("capital-gains-statement-analyser", "Capital gains from a broker’s file")]),
@@ -619,6 +620,7 @@ def footer():
     every = [
         ("all/", f"All {len(OPEN)} open breaks, A to Z"), ("", "The list, with filters"),
         ("salary-simulator/", "Salary tax-saving simulator"), ("old-vs-new/", "Old vs new regime calculator"),
+        ("professional-tax-planning/", "Professional tax planning for salaried people"),
         ("sections/", "Old to new section finder"),
         ("new-for-2026-27/", "What changed for 2026-27"), ("states/", "Tax breaks by state"),
     ] + [(rel, t) for rel, t in (
@@ -875,7 +877,8 @@ def build_home():
         f'<p class="lede">All {n_open} ways to pay less income tax in India for tax year {C.TAX_YEAR}, each with what it can '
         f'save, its deadline, whether it works in the new regime and the law it comes from. Pick your state for its own. '
         f'{counts["mar31"]} have to be done by 31 March.</p>'
-        f'<p class="go2"><a href="{C.BASE}salary-simulator/">Salaried? See the most you can save on your salary</a></p>'
+        f'<p class="go2"><a href="{C.BASE}salary-simulator/">Salaried? See the most you can save on your salary</a>'
+        f' <span aria-hidden="true">&middot;</span> <a href="{C.BASE}professional-tax-planning/">Plan the whole year in depth</a></p>'
         f'<div class="plate scale"><header><b>What each can save in a year, at the 30% slab plus cess</b>'
         f'<span id="rcount">{len(FIG)} breaks with a figure.</span></header>'
         f'<div class="ruler"><svg id="rsvg" role="img" aria-label="Every break with a figure, on one rupee scale"></svg></div></div>'
@@ -909,7 +912,8 @@ def build_home():
         f'<p class="sub">Salaried people choose each year, in the return. With business income you get to leave the new '
         f'regime once and come back once, so choose with care.</p>'
         f'<div class="acts2"><a class="btn" href="{C.BASE}old-vs-new/">Compare on my salary</a>'
-        f'<a class="btn ghost" href="{C.BASE}salary-simulator/">See the most I can save</a></div></div>'
+        f'<a class="btn ghost" href="{C.BASE}salary-simulator/">See the most I can save</a>'
+        f'<a class="btn ghost" href="{C.BASE}professional-tax-planning/">Plan in depth</a></div></div>'
         f'<table class="be"><thead><tr><th>Salary</th><th>Tax, new regime</th><th>Old regime wins once deductions pass</th>'
         f'</tr></thead><tbody>{be_rows()}</tbody></table></div>'
         f'<p class="small">Salary for one person under 60, with the standard deduction in each regime; deductions are those '
@@ -1402,6 +1406,7 @@ def calc_body():
 
 def build_calc():
     body = calc_body().replace("<h1>Old regime or new?</h1>", "<h1>Old regime or new?</h1>" + HIU.switch_en("old-vs-new"), 1)
+    body = body.replace("</h1>", "</h1>" + f'<p class="go2"><a href="{C.BASE}professional-tax-planning/">Salaried? Plan your whole year in depth</a></p>', 1)
     page("old-vs-new/", f"Old vs new tax regime calculator, {C.TAX_YEAR} | {C.SITE_NAME}",
          f"Which tax regime costs you less in {C.TAX_YEAR}, by how much, and the deductions at which the old regime wins.",
          body, scripts=("tax.js", "calc.js"), kind="tool", head=HIU.alts("old-vs-new"))
@@ -1605,6 +1610,7 @@ def build_sim():
         '<p class="hint" id="shint" hidden></p>'
         f'<div class="acts2"><button class="btn" id="scp" type="button">Copy my plan</button>'
         f'<button class="btn ghost" id="swa" type="button">{WA}Share on WhatsApp</button></div>'
+        f'<p class="go2"><a href="{C.BASE}professional-tax-planning/">Want more depth? Professional tax planning: restructure your salary, plan month by month, family moves and three years</a></p>'
         '<p class="small">For a resident with salary as the only income. Includes the rebate, surcharge with marginal '
         'relief and 4% cess. A guide, not advice: check your figures with HR or a CA before you act. Your numbers stay '
         'in this browser.</p></div>'

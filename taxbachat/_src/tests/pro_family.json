@@ -1,0 +1,98 @@
+{
+ "page": "pro-family-multi-year-plan/",
+ "fn": "pro-family-multi-year-plan",
+ "cases": [
+  {
+   "name": "Nothing typed: no plan",
+   "eval": "(function(){var x=TB.pro.family({});return x.empty===true||'got '+JSON.stringify(x).slice(0,80);})()"
+  },
+  {
+   "name": "Single, 18 lakh CTC: new regime tax 1,50,800 (17,25,000 taxable: 20,000+40,000+60,000+25,000=1,45,000, plus 4% cess); with 80D topped up to 25,000 + 25,000 the old regime costs 1,43,832; saving 6,968",
+   "eval": "(function(){var x=TB.pro.family({\"ctc\":1800000,\"basic\":700000,\"hra\":280000,\"rent\":360000,\"epf\":84000,\"homeInt\":200000,\"c80\":50000,\"payRise\":10});return (x.base.total===150800&&x.plan.total===143832&&x.saving===6968&&x.base.a.reg==='new'&&x.plan.a.reg==='old')||'got '+x.base.total+' '+x.plan.total+' '+x.saving;})()"
+  },
+  {
+   "name": "Single 18 lakh: the two health moves pay only together (0 on their own, regime flips), so 6,968 is shared 3,484 each and they sum to the plan saving",
+   "eval": "(function(){var x=TB.pro.family({\"ctc\":1800000,\"basic\":700000,\"hra\":280000,\"rent\":360000,\"epf\":84000,\"homeInt\":200000,\"c80\":50000,\"payRise\":10});var ids=function(l){return l.map(function(m){return m.id}).sort().join()};return (ids(x.moves)==='d80p,d80s'&&x.moves[0].saving===3484&&x.moves[1].saving===3484&&x.moves[0].solo===0&&x.moves[0].saving+x.moves[1].saving===x.saving)||'got '+ids(x.moves)+' '+x.moves.map(function(m){return m.saving}).join();})()"
+  },
+  {
+   "name": "Single 15 lakh, new regime tax 97,500 (14,25,000 taxable: 20,000+40,000+33,750=93,750 plus cess): nothing to gain, no moves, no flip in 3 years",
+   "eval": "(function(){var x=TB.pro.family({\"ctc\":1500000,\"basic\":600000,\"payRise\":10});return (x.base.total===97500&&x.saving===0&&x.moves.length===0&&x.flipYear===null&&x.years.length===3)||'got '+x.base.total+' '+x.saving;})()"
+  },
+  {
+   "name": "Married, one earner (spouse income 0): no spouse in the household and no spouse moves; same 6,968 as the single case",
+   "eval": "(function(){var x=TB.pro.family({\"ctc\":1800000,\"basic\":700000,\"hra\":280000,\"rent\":360000,\"epf\":84000,\"homeInt\":200000,\"c80\":50000,\"payRise\":10,\"famMarried\":\"yes\"});var ids=function(l){return l.map(function(m){return m.id}).sort().join()};return (x.base.b===null&&x.spouseOn===false&&x.saving===6968&&x.moves.concat(x.skipped).every(function(m){return ['d80s','d80p'].indexOf(m.id)>=0;}))||'got '+ids(x.moves.concat(x.skipped));})()"
+  },
+  {
+   "name": "Two earners, spouse with HRA and rent, joint loan: household tax 3,69,200 today, 3,25,520 with the plan, saving 43,680; plan has the loan split 50:50, spouse NPS, spouse 80D and parents’ 80D",
+   "eval": "(function(){var x=TB.pro.family({\"ctc\":2500000,\"basic\":1000000,\"hra\":400000,\"rent\":500000,\"epf\":120000,\"epfEr\":120000,\"age\":40,\"homeInt\":400000,\"homePrin\":300000,\"homeJoint\":true,\"famMarried\":\"yes\",\"spouseIncome\":1400000,\"spouseAge\":45,\"famSpBasic\":630000,\"famSpHra\":280000,\"famSpRent\":350000,\"d80self\":25000,\"c80\":30000,\"payRise\":8});var ids=function(l){return l.map(function(m){return m.id}).sort().join()};return (x.base.total===369200&&x.plan.total===325520&&x.saving===43680&&x.planFlags.share===0.5&&ids(x.moves)==='d80p,loan,spd,spn'&&x.skipped.map(function(m){return m.id}).join()==='sp80c')||'got '+x.base.total+' '+x.plan.total+' '+ids(x.moves)+' '+x.planFlags.share;})()"
+  },
+  {
+   "name": "Two earners: the joint loan is the biggest single move (28,545) and its saving is more than it earns alone (23,140), because the plan re-splits it",
+   "eval": "(function(){var x=TB.pro.family({\"ctc\":2500000,\"basic\":1000000,\"hra\":400000,\"rent\":500000,\"epf\":120000,\"epfEr\":120000,\"age\":40,\"homeInt\":400000,\"homePrin\":300000,\"homeJoint\":true,\"famMarried\":\"yes\",\"spouseIncome\":1400000,\"spouseAge\":45,\"famSpBasic\":630000,\"famSpHra\":280000,\"famSpRent\":350000,\"d80self\":25000,\"c80\":30000,\"payRise\":8});var m=x.moves[0];return (m.id==='loan'&&m.saving===28545&&m.solo===23140)||'got '+m.id+' '+m.saving+' '+m.solo;})()"
+  },
+  {
+   "name": "Two earners, spouse earns 28 lakh with no HRA: the spouse’s new regime tax is 4,13,400, the same as TB.tax.compute, and spouse moves are left out because the new regime is cheaper",
+   "eval": "(function(){var x=TB.pro.family({\"ctc\":3000000,\"basic\":1300000,\"hra\":520000,\"rent\":600000,\"epf\":156000,\"age\":45,\"homeInt\":400000,\"homePrin\":300000,\"homeJoint\":true,\"famMarried\":\"yes\",\"spouseIncome\":2800000,\"spouseAge\":43,\"payRise\":10});var t=TB.tax.compute({regime:'new',salary:2800000}).total;return (x.base.b.nw===t&&t===413400&&x.base.b.reg==='new'&&x.skipped.map(function(m){return m.id}).sort().join()==='loan,sp80c,spd,spn')||'got '+x.base.b.nw+' '+t;})()"
+  },
+  {
+   "name": "Senior parents: a parent aged 60 or more lifts the parents’ 80D limit to 50,000, so the extra premium is 50,000; without it, 25,000",
+   "eval": "(function(){var x=TB.pro.family({\"ctc\":1800000,\"basic\":700000,\"hra\":280000,\"rent\":360000,\"epf\":84000,\"homeInt\":200000,\"c80\":50000,\"payRise\":10,\"parSenior\":true});var m=x.moves.concat(x.skipped).filter(function(m){return m.id==='d80p'})[0];var y=TB.pro.family({\"ctc\":1800000,\"basic\":700000,\"hra\":280000,\"rent\":360000,\"epf\":84000,\"homeInt\":200000,\"c80\":50000,\"payRise\":10});var k=y.moves.concat(y.skipped).filter(function(m){return m.id==='d80p'})[0];return (m.spend===50000&&k.spend===25000)||'got '+m.spend+' '+k.spend;})()"
+  },
+  {
+   "name": "Senior self (62): own 80D limit is 50,000, so the premium to add is 50,000 against 25,000 for a 40-year-old",
+   "eval": "(function(){var x=TB.pro.family({\"ctc\":1800000,\"basic\":700000,\"hra\":280000,\"rent\":360000,\"epf\":84000,\"homeInt\":200000,\"c80\":50000,\"payRise\":10,\"age\":62});var m=x.moves.concat(x.skipped).filter(function(m){return m.id==='d80s'})[0];return m.spend===50000||'got '+m.spend;})()"
+  },
+  {
+   "name": "Premium already at the limit: 25,000 for self and parents leaves no 80D move",
+   "eval": "(function(){var x=TB.pro.family({\"ctc\":1800000,\"basic\":700000,\"hra\":280000,\"rent\":360000,\"epf\":84000,\"homeInt\":200000,\"c80\":50000,\"payRise\":10,\"d80self\":25000,\"d80par\":25000});return x.moves.concat(x.skipped).length===0||'got '+x.moves.length;})()"
+  },
+  {
+   "name": "Regime flip: 30 lakh with HRA, rent and a loan, pay rising 10%: the old regime wins in 2026-27 and 2027-28 (4,69,560 vs 4,75,800; 5,67,216 vs 5,69,400) and the new regime wins in 2028-29 (6,72,360 vs 6,74,638), so the flip year is 2028-29",
+   "eval": "(function(){var x=TB.pro.family({\"ctc\":3000000,\"basic\":1300000,\"hra\":520000,\"rent\":600000,\"epf\":156000,\"age\":45,\"homeInt\":400000,\"homePrin\":300000,\"homeJoint\":true,\"famMarried\":\"yes\",\"spouseIncome\":2800000,\"spouseAge\":43,\"payRise\":10});var y=x.years;return (x.flipYear==='2028-29'&&x.firstRegime==='old'&&y[0].taxOld===469560&&y[0].taxNew===475800&&y[1].taxOld===567216&&y[2].taxNew===672360&&y[2].taxOld===674638&&y[2].best==='new')||'got '+x.flipYear+' '+JSON.stringify(y.map(function(a){return [a.taxNew,a.taxOld]}));})()"
+  },
+  {
+   "name": "Flip case: cumulative saving from the plan over three years is 15,600 + 15,600 + 13,322 = 44,522; picking the cheaper regime each year adds 10,702",
+   "eval": "(function(){var x=TB.pro.family({\"ctc\":3000000,\"basic\":1300000,\"hra\":520000,\"rent\":600000,\"epf\":156000,\"age\":45,\"homeInt\":400000,\"homePrin\":300000,\"homeJoint\":true,\"famMarried\":\"yes\",\"spouseIncome\":2800000,\"spouseAge\":43,\"payRise\":10});return (x.cumulative===44522&&x.cumulativePick===10702&&x.years[0].saving===15600&&x.years[2].saving===13322)||'got '+x.cumulative+' '+x.cumulativePick;})()"
+  },
+  {
+   "name": "Pay growth: with 8% a year the next year’s taxable-pay base is (CTC - employer PF - gratuity) x 1.08 and the year after x 1.1664",
+   "eval": "(function(){var x=TB.pro.family({\"ctc\":2500000,\"basic\":1000000,\"hra\":400000,\"rent\":500000,\"epf\":120000,\"epfEr\":120000,\"age\":40,\"homeInt\":400000,\"homePrin\":300000,\"homeJoint\":true,\"famMarried\":\"yes\",\"spouseIncome\":1400000,\"spouseAge\":45,\"famSpBasic\":630000,\"famSpHra\":280000,\"famSpRent\":350000,\"d80self\":25000,\"c80\":30000,\"payRise\":8});var b=2500000-120000;return (x.years[0].income===b&&x.years[1].income===Math.round(b*1.08)&&x.years[2].income===Math.round(b*1.08*1.08)&&x.years[1].year==='2027-28')||'got '+x.years.map(function(a){return a.income}).join();})()"
+  },
+  {
+   "name": "Rent to a parent (parents earn 3 lakh, a parent is senior, PAN and bank rent): old regime with HRA 2,80,000 flips the household to old, saving 14,560 a year, and the parents pay nothing extra in their cheaper (new) regime",
+   "eval": "(function(){var x=TB.pro.family({\"ctc\":2000000,\"basic\":800000,\"hra\":320000,\"epf\":96000,\"age\":40,\"rent\":360000,\"famParHome\":true,\"parentsIncome\":300000,\"parSenior\":true,\"d80self\":25000,\"d80par\":50000,\"c80\":54000,\"homeInt\":200000,\"nps1b\":50000,\"payRise\":0});var m=x.moves[0];return (m.id==='rent'&&x.saving===14560&&x.plan.par===0&&x.plan.a.hraEx===280000&&x.plan.a.reg==='old')||'got '+x.saving+' '+x.plan.par+' '+x.plan.a.hraEx;})()"
+  },
+  {
+   "name": "Rent to a parent with no pay rise: the saving repeats at 14,560 for all three years, 43,680 in all, and the cheaper-regime pick adds 2,18,400",
+   "eval": "(function(){var x=TB.pro.family({\"ctc\":2000000,\"basic\":800000,\"hra\":320000,\"epf\":96000,\"age\":40,\"rent\":360000,\"famParHome\":true,\"parentsIncome\":300000,\"parSenior\":true,\"d80self\":25000,\"d80par\":50000,\"c80\":54000,\"homeInt\":200000,\"nps1b\":50000,\"payRise\":0});return (x.years.every(function(a){return a.saving===14560})&&x.cumulative===43680&&x.cumulativePick===218400)||'got '+x.cumulative+' '+x.cumulativePick;})()"
+  },
+  {
+   "name": "Rent to a parent, only 6 of 12 months of rent still to pay: half the HRA is not enough to beat the new regime, so no saving and the move is left out",
+   "eval": "(function(){var x=TB.pro.family({\"ctc\":2000000,\"basic\":800000,\"hra\":320000,\"epf\":96000,\"age\":40,\"rent\":360000,\"famParHome\":true,\"parentsIncome\":300000,\"parSenior\":true,\"d80self\":25000,\"d80par\":50000,\"c80\":54000,\"homeInt\":200000,\"nps1b\":50000,\"payRise\":0,\"monthsLeft\":6});return (x.saving===0&&x.moves.length===0&&x.skipped[0].id==='rent')||'got '+x.saving;})()"
+  },
+  {
+   "name": "Rent to a parent needs the ‘I live in a parent’s home’ box: without it the move is not offered",
+   "eval": "(function(){var x=TB.pro.family({\"ctc\":2000000,\"basic\":800000,\"hra\":320000,\"epf\":96000,\"age\":40,\"rent\":360000,\"famParHome\":false,\"parentsIncome\":300000,\"parSenior\":true,\"d80self\":25000,\"d80par\":50000,\"c80\":54000,\"homeInt\":200000,\"nps1b\":50000,\"payRise\":0});return x.moves.concat(x.skipped).every(function(m){return m.id!=='rent'})||'offered';})()"
+  },
+  {
+   "name": "Spouse already uses the whole 1,50,000 80C: no spouse 80C move at all",
+   "eval": "(function(){var x=TB.pro.family({\"ctc\":2500000,\"basic\":1000000,\"hra\":400000,\"rent\":500000,\"epf\":120000,\"epfEr\":120000,\"age\":40,\"homeInt\":400000,\"homePrin\":300000,\"homeJoint\":true,\"famMarried\":\"yes\",\"spouseIncome\":1400000,\"spouseAge\":45,\"famSpBasic\":630000,\"famSpHra\":280000,\"famSpRent\":350000,\"d80self\":25000,\"c80\":30000,\"payRise\":8,\"famSpC80\":150000});return x.moves.concat(x.skipped).every(function(m){return m.id!=='sp80c'})||'offered';})()"
+  },
+  {
+   "name": "Saved result shape: version 1, year 2026-27, an ISO date, a headline, one action per move plus the clubbing check, each with a deadline of 2027-03-31 and documents",
+   "eval": "(function(){var x=TB.pro.family({\"ctc\":2500000,\"basic\":1000000,\"hra\":400000,\"rent\":500000,\"epf\":120000,\"epfEr\":120000,\"age\":40,\"homeInt\":400000,\"homePrin\":300000,\"homeJoint\":true,\"famMarried\":\"yes\",\"spouseIncome\":1400000,\"spouseAge\":45,\"famSpBasic\":630000,\"famSpHra\":280000,\"famSpRent\":350000,\"d80self\":25000,\"c80\":30000,\"payRise\":8});var a=x.actions;return (x.v===1&&x.year==='2026-27'&&/^\\d{4}-\\d\\d-\\d\\d$/.test(x.at)&&typeof x.headline==='string'&&a.length===x.moves.length+1&&a[0].by==='2027-03-31'&&a[0].docs.length>0&&a[0].rupees===x.moves[0].saving&&a[a.length-1].rupees===0&&/gift/.test(a[a.length-1].title))||'bad shape';})()"
+  },
+  {
+   "name": "Clubbing: the action warns that gifted money is taxed to the giver and is worth 0 rupees",
+   "eval": "(function(){var x=TB.pro.family({\"ctc\":1800000,\"basic\":700000,\"hra\":280000,\"rent\":360000,\"epf\":84000,\"homeInt\":200000,\"c80\":50000,\"payRise\":10});var a=x.actions[x.actions.length-1];return (a.rupees===0&&/clubbed|taxed as yours/.test(a.how))||'got '+a.how;})()"
+  },
+  {
+   "name": "Deduction values: with 18 lakh CTC, 2 lakh interest and 1.34 lakh in 80C the old-regime tax each cuts is positive and the 80C line is 1,34,000 x 30% x 1.04 = 41,808",
+   "eval": "(function(){var x=TB.pro.family({\"ctc\":1800000,\"basic\":700000,\"hra\":280000,\"rent\":360000,\"epf\":84000,\"homeInt\":200000,\"c80\":50000,\"payRise\":10});var v=x.years[0].values;return (v[0][0].indexOf('80C')===0&&Math.abs(v[0][1]-41808)<=1&&v[3][1]>0&&v[4][1]>0)||'got '+JSON.stringify(v);})()"
+  },
+  {
+   "name": "TB.pro.family is on the page and the saved headline names the saving",
+   "eval": "(function(){var x=TB.pro.family({\"ctc\":1800000,\"basic\":700000,\"hra\":280000,\"rent\":360000,\"epf\":84000,\"homeInt\":200000,\"c80\":50000,\"payRise\":10});return (typeof TB.pro.family==='function'&&x.headline.indexOf('6,968')>=0)||x.headline;})()"
+  }
+ ]
+}

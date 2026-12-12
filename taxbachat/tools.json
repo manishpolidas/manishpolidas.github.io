@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 141,
+ "count": 142,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -3267,6 +3267,49 @@
     "payRise": "8"
    },
    "empty": "Enter your pay to see your plan."
+  },
+  {
+   "slug": "pro-retirement-plan",
+   "name": "Retirement and long-term tax plan",
+   "group": "salary",
+   "blurb": "Year-by-year EPF, NPS and PPF projection, tax at exit on gratuity, leave and NPS, and whether the old regime keeps paying.",
+   "url": "https://manishpolidas.github.io/taxbachat/pro-retirement-plan/",
+   "keywords": [
+    "retirement tax planning",
+    "epf vpf interest taxable",
+    "nps exit tax",
+    "gratuity exemption",
+    "leave encashment",
+    "ppf vs vpf vs nps",
+    "employer nps",
+    "7.5 lakh cap",
+    "old vs new regime career",
+    "salaried"
+   ],
+   "example": {
+    "ctc": "3000000",
+    "basic": "1200000",
+    "hra": "480000",
+    "epfEr": "144000",
+    "epf": "300000",
+    "enps": "0",
+    "age": "35",
+    "retAge": "60",
+    "payRise": "8",
+    "retEpfBal": "1500000",
+    "retNpsBal": "400000",
+    "retPpfBal": "500000",
+    "retPpf": "100000",
+    "nps1b": "0",
+    "rent": "420000",
+    "city": "metro",
+    "retService": "6",
+    "retLeaveDays": "150",
+    "retAnnuity": "40",
+    "retGov": "private",
+    "regime": "best"
+   },
+   "empty": "Enter your age and retirement age to see your plan."
   },
   {
    "slug": "company-car-perquisite-calculator",

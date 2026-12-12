@@ -1,0 +1,102 @@
+{
+ "page": "pro-retirement-plan/",
+ "fn": "pro-retirement-plan",
+ "cases": [
+  {
+   "name": "Nothing typed: no plan",
+   "eval": "(function(){var x=TB.pro.retire({});return (x.empty===true)||'got '+JSON.stringify([x.empty,x.epfEnd,x.npsEnd,x.ppfEnd,x.saving]);})()"
+  },
+  {
+   "name": "Retirement age not above age: no plan",
+   "eval": "(function(){var x=TB.pro.retire({\"age\": 60, \"retAge\": 58});return (x.empty===true)||'got '+JSON.stringify([x.empty,x.epfEnd,x.npsEnd,x.ppfEnd,x.saving]);})()"
+  },
+  {
+   "name": "One year, no pay: PPF 1,00,000 balance + 50,000 deposit at 10% = 1,65,000",
+   "eval": "(function(){var x=TB.pro.retire({\"age\": 59, \"retAge\": 60, \"retPpfBal\": 100000, \"retPpf\": 50000, \"retRatePpf\": 10, \"retRateEpf\": 8, \"retRateNps\": 10});return (x.ppfEnd===165000&&x.years===1)||'got '+JSON.stringify([x.empty,x.epfEnd,x.npsEnd,x.ppfEnd,x.saving]);})()"
+  },
+  {
+   "name": "One year, EPF 1,00,000 at 8% plus 12,000 in: 108,000 + 12,000*(1+0.08*5.5/12)=12,440",
+   "eval": "(function(){var x=TB.pro.retire({\"age\": 59, \"retAge\": 60, \"retEpfBal\": 100000, \"epf\": 6000, \"epfEr\": 6000, \"retRateEpf\": 8});return (x.epfEnd===120440)||'got '+JSON.stringify([x.empty,x.epfEnd,x.npsEnd,x.ppfEnd,x.saving]);})()"
+  },
+  {
+   "name": "NPS 2 years, nothing contributed, 10%: 1,00,000 grows to 1,21,000",
+   "eval": "(function(){var x=TB.pro.retire({\"age\": 58, \"retAge\": 60, \"retNpsBal\": 100000, \"retRateNps\": 10});return (x.npsEnd===121000)||'got '+JSON.stringify([x.empty,x.epfEnd,x.npsEnd,x.ppfEnd,x.saving]);})()"
+  },
+  {
+   "name": "Years of projection equals retirement age less age and rows match",
+   "eval": "(function(){var x=TB.pro.retire({\"age\": 35, \"retAge\": 60, \"ctc\": 3000000, \"basic\": 1200000, \"epfEr\": 144000, \"epf\": 144000});return (x.years===25&&x.rows.length===25)||'got '+JSON.stringify([x.empty,x.epfEnd,x.npsEnd,x.ppfEnd,x.saving]);})()"
+  },
+  {
+   "name": "Own EPF 3,00,000 over limit 2,50,000: first over-limit year is this year, interest on 50,000 excess = 50,000 x 8% x 5.5/12 = 1,833 taxed",
+   "eval": "(function(){var x=TB.pro.retire({\"age\": 35, \"retAge\": 40, \"ctc\": 3000000, \"basic\": 1200000, \"epfEr\": 144000, \"epf\": 300000, \"retRateEpf\": 8});return (x.firstOver===x.rows[0].year&&x.rows[0].taxableInt===1833&&x.epfLimit===250000)||'got '+JSON.stringify([x.firstOver,x.rows[0].taxableInt]);})()"
+  },
+  {
+   "name": "No employer PF: limit is 5,00,000, so 3,00,000 own is under it",
+   "eval": "(function(){var x=TB.pro.retire({\"age\": 35, \"retAge\": 40, \"ctc\": 3000000, \"basic\": 1200000, \"epfEr\": 0, \"epf\": 300000, \"retGov\": \"private\", \"pfFull\": false});return (x.epfLimit===500000&&x.firstOver===null)||'got '+JSON.stringify([x.empty,x.epfEnd,x.npsEnd,x.ppfEnd,x.saving]);})()"
+  },
+  {
+   "name": "Gratuity private: basic 12 lakh a year no growth, 10 years total service: 15/26 x 1,00,000 x 10 = 5,76,923, all exempt",
+   "eval": "(function(){var x=TB.pro.retire({\"age\": 50, \"retAge\": 51, \"retService\": 9, \"ctc\": 2400000, \"basic\": 1200000, \"payRise\": 0});return (x.exit.grat.formula===576923&&x.exit.grat.taxable===0)||'got '+JSON.stringify([x.empty,x.epfEnd,x.npsEnd,x.ppfEnd,x.saving]);})()"
+  },
+  {
+   "name": "Gratuity private, formula over 20 lakh is capped at 20 lakh exempt",
+   "eval": "(function(){var x=TB.pro.retire({\"age\": 40, \"retAge\": 60, \"ctc\": 6000000, \"basic\": 3600000, \"epfEr\": 0, \"payRise\": 0, \"retService\": 10, \"retGov\": \"private\"});return (x.exit.grat.exempt===2000000&&x.exit.grat.taxable===x.exit.grat.received-2000000)||'got '+JSON.stringify([x.empty,x.epfEnd,x.npsEnd,x.ppfEnd,x.saving]);})()"
+  },
+  {
+   "name": "Government: gratuity wholly exempt even above 20 lakh",
+   "eval": "(function(){var x=TB.pro.retire({\"age\": 40, \"retAge\": 60, \"ctc\": 6000000, \"basic\": 3600000, \"payRise\": 0, \"retService\": 10, \"retGov\": \"govt\"});return (x.exit.grat.taxable===0&&x.exit.grat.exempt===x.exit.grat.received)||'got '+JSON.stringify([x.empty,x.epfEnd,x.npsEnd,x.ppfEnd,x.saving]);})()"
+  },
+  {
+   "name": "Leave encashment capped at 10 months' basic: basic 12 lakh no growth, 600 days = 20 months cash, exempt 10 months = 10,00,000",
+   "eval": "(function(){var x=TB.pro.retire({\"age\": 50, \"retAge\": 60, \"ctc\": 2400000, \"basic\": 1200000, \"payRise\": 0, \"retService\": 20, \"retLeaveDays\": 600, \"retGov\": \"private\"});return (x.exit.leave.exempt===1000000&&x.exit.leave.cash===2000000)||'got '+JSON.stringify([x.empty,x.epfEnd,x.npsEnd,x.ppfEnd,x.saving]);})()"
+  },
+  {
+   "name": "NPS exit: 40% annuity leaves 60% cash all tax-free",
+   "eval": "(function(){var x=TB.pro.retire({\"age\": 58, \"retAge\": 60, \"retNpsBal\": 1000000, \"retRateNps\": 0, \"retAnnuity\": 40});return (x.exit.nps.free===600000&&x.exit.nps.taxableCash===0&&x.exit.nps.annuity===400000)||'got '+JSON.stringify([x.empty,x.epfEnd,x.npsEnd,x.ppfEnd,x.saving]);})()"
+  },
+  {
+   "name": "NPS exit: private 20% annuity means 80% cash, 20 points above 60% taxed",
+   "eval": "(function(){var x=TB.pro.retire({\"age\": 58, \"retAge\": 60, \"retNpsBal\": 1000000, \"retRateNps\": 0, \"retAnnuity\": 20, \"retGov\": \"private\"});return (x.exit.nps.taxableCash===200000)||'got '+JSON.stringify([x.empty,x.epfEnd,x.npsEnd,x.ppfEnd,x.saving]);})()"
+  },
+  {
+   "name": "NPS exit: government annuity floor 40% even if 20 typed",
+   "eval": "(function(){var x=TB.pro.retire({\"age\": 58, \"retAge\": 60, \"retNpsBal\": 1000000, \"retRateNps\": 0, \"retAnnuity\": 20, \"retGov\": \"govt\"});return (x.exit.nps.annPct===40&&x.exit.nps.taxableCash===0)||'got '+JSON.stringify([x.empty,x.epfEnd,x.npsEnd,x.ppfEnd,x.saving]);})()"
+  },
+  {
+   "name": "Commuted pension, private with gratuity: 33% commuted, lump 10 lakh: all exempt (share at or below a third)",
+   "eval": "(function(){var x=TB.pro.retire({\"age\": 50, \"retAge\": 60, \"retCommuteLump\": 1000000, \"retCommutePct\": 30, \"retService\": 10, \"ctc\": 1200000, \"basic\": 600000});return (x.exit.commute.exempt===1000000)||'got '+JSON.stringify([x.empty,x.epfEnd,x.npsEnd,x.ppfEnd,x.saving]);})()"
+  },
+  {
+   "name": "Commuted pension, private with gratuity: 50% commuted lump 10 lakh: exempt one third of full value = 10 lakh x (1/3)/(0.5)",
+   "eval": "(function(){var x=TB.pro.retire({\"age\": 50, \"retAge\": 60, \"retCommuteLump\": 1000000, \"retCommutePct\": 50, \"retService\": 10, \"ctc\": 1200000, \"basic\": 600000});return (x.exit.commute.exempt===666667)||'got '+JSON.stringify([x.empty,x.epfEnd,x.npsEnd,x.ppfEnd,x.saving]);})()"
+  },
+  {
+   "name": "Government pay 30 lakh: every action's rupees are positive and the saving is their sum",
+   "eval": "(function(){var x=TB.pro.retire({\"age\": 35, \"retAge\": 60, \"ctc\": 3000000, \"basic\": 1200000, \"hra\": 480000, \"epfEr\": 144000, \"epf\": 300000, \"rent\": 420000, \"regime\": \"old\"});return (x.actions.every(function(a){return a.rupees>=0})&&x.saving===x.actions.reduce(function(t,a){return t+a.rupees},0)&&x.saving>0)||'got '+JSON.stringify([x.empty,x.epfEnd,x.npsEnd,x.ppfEnd,x.saving]);})()"
+  },
+  {
+   "name": "Old regime 30 lakh, no NPS: own NPS action present with room 50,000 and ppf action id c80",
+   "eval": "(function(){var x=TB.pro.retire({\"age\": 35, \"retAge\": 60, \"ctc\": 3000000, \"basic\": 1200000, \"hra\": 480000, \"epfEr\": 144000, \"epf\": 144000, \"regime\": \"old\"});return (x.actions.some(function(a){return a.id==='nps1b'})&&x.actions.some(function(a){return a.id==='enps'}))||'got '+JSON.stringify([x.empty,x.epfEnd,x.npsEnd,x.ppfEnd,x.saving]);})()"
+  },
+  {
+   "name": "New regime 30 lakh: own NPS and PPF are not counted as savings, employer NPS is",
+   "eval": "(function(){var x=TB.pro.retire({\"age\": 35, \"retAge\": 60, \"ctc\": 3000000, \"basic\": 1200000, \"hra\": 480000, \"epfEr\": 144000, \"epf\": 144000, \"regime\": \"new\"});return (!x.actions.some(function(a){return a.id==='nps1b'||a.id==='c80'})&&x.actions.some(function(a){return a.id==='enps'}))||'got '+JSON.stringify([x.empty,x.epfEnd,x.npsEnd,x.ppfEnd,x.saving]);})()"
+  },
+  {
+   "name": "Employer cap: EPF 1.44 lakh + NPS 5 lakh + superannuation 2 lakh = 8.44 lakh is above 7.5 lakh, so first cap year is this year",
+   "eval": "(function(){var x=TB.pro.retire({\"age\": 35, \"retAge\": 40, \"ctc\": 6000000, \"basic\": 3600000, \"epfEr\": 144000, \"enps\": 500000, \"retSuper\": 200000, \"epf\": 144000});return (x.firstErCap===x.rows[0].year&&x.rows[0].erExcess===94000)||'got '+JSON.stringify([x.empty,x.epfEnd,x.npsEnd,x.ppfEnd,x.saving]);})()"
+  },
+  {
+   "name": "Regime career: pay 12 lakh with no claims is new regime every year; no flip",
+   "eval": "(function(){var x=TB.pro.retire({\"age\": 30, \"retAge\": 40, \"ctc\": 1200000, \"basic\": 480000, \"epfEr\": 57600, \"epf\": 57600, \"payRise\": 0});return (x.regimeCareer.first==='new'&&x.regimeCareer.flip===null&&x.regimeCareer.rows.length===10)||'got '+JSON.stringify([x.empty,x.epfEnd,x.npsEnd,x.ppfEnd,x.saving]);})()"
+  },
+  {
+   "name": "Total is the sum of the three accounts",
+   "eval": "(function(){var x=TB.pro.retire({\"age\": 35, \"retAge\": 45, \"retEpfBal\": 500000, \"retNpsBal\": 200000, \"retPpfBal\": 300000});return (x.total===x.epfEnd+x.npsEnd+x.ppfEnd)||'got '+JSON.stringify([x.empty,x.epfEnd,x.npsEnd,x.ppfEnd,x.saving]);})()"
+  },
+  {
+   "name": "Corpus in today's money is smaller than the nominal corpus",
+   "eval": "(function(){var x=TB.pro.retire({\"age\": 35, \"retAge\": 55, \"retEpfBal\": 500000});return (x.totalToday<x.total&&x.totalToday>0)||'got '+JSON.stringify([x.empty,x.epfEnd,x.npsEnd,x.ppfEnd,x.saving]);})()"
+  }
+ ]
+}

@@ -1,13 +1,19 @@
-/* Professional tax planning: the hub and full report. Reads only what the three steps saved in this browser:
-   tb-pro (shared inputs), tb-pro-restructure, tb-pro-monthly, tb-pro-family, and its own ticks in tb-pro-ticks.
+/* Professional tax planning: the hub and full report. Reads only what the seven steps saved in this browser:
+   tb-pro (shared inputs), tb-pro-restructure, -monthly, -family, -invest, -income, -events, -retire, and its own ticks in tb-pro-ticks.
    Nothing here works out a tax: every figure comes from the saved results. Not advice. */
 (function () {
   var T = TB.T, M = T.money, E = function (s) { return TB.esc ? TB.esc(s) : String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c]; }); };
   var PARTS = [
     ["restructure", "Restructure salary", "pro-salary-restructuring"],
     ["monthly", "Month by month", "pro-monthly-tax-plan"],
-    ["family", "Family and 3 years", "pro-family-multi-year-plan"]
+    ["family", "Family and 3 years", "pro-family-multi-year-plan"],
+    ["invest", "Where to invest", "pro-investment-plan"],
+    ["income", "Other income", "pro-other-income-plan"],
+    ["events", "Life events", "pro-life-events-plan"],
+    ["retire", "Retirement", "pro-retirement-plan"]
   ];
+  // Limits the score measures use are the same ones the steps cite: 80C 1,50,000, 80CCD(1B) 50,000, 80D 25,000 (50,000 for a senior).
+  var L80C = 150000, L1B = 50000;
   var LABELS = [["ctc", "Cost to company"], ["gross", "Pay a year, before tax"], ["basic", "Basic with DA"], ["hra", "HRA"], ["special", "Special allowance"], ["lta", "LTA"],
     ["food", "Food coupons"], ["phone", "Phone and internet"], ["car", "Employer car lease"], ["enps", "Employer NPS"], ["epfEr", "Employer PF"],
     ["gratuity", "Gratuity"], ["bonus", "Bonus"], ["epf", "Your PF and VPF"], ["rent", "Rent you pay"], ["homeInt", "Home loan interest (your share)"],
@@ -25,16 +31,17 @@
   // A tick is kept under the action's stable id (the same lever has the same id on every step), not its title, which carries rupee amounts.
   function key(part, a) { return a.id ? String(a.id) : part + "|" + String(a.title || ""); }
 
-  // build(): the whole report from the saved pieces. Pure: pass { inputs, parts: {restructure, monthly, family}, ticks, today }.
+  // build(): the whole report from the saved pieces. Pure: pass { inputs, parts: {restructure, monthly, family, invest, income, events, retire}, ticks, today, have }.
   function build(S) {
     S = S || {};
     var ticks = S.ticks || {}, today = S.today || new Date().toISOString().slice(0, 10), acts = [], parts = [], total = 0;
     PARTS.forEach(function (p, pi) {
       var d = S.parts && S.parts[p[0]];
-      if (!okPart(d)) { parts.push({ id: p[0], name: p[1], slug: p[2], done: false, saving: 0, headline: "", at: "", year: "", count: 0 }); return; }
+      var ex = !S.have || S.have.indexOf(p[2]) >= 0;
+      if (!okPart(d)) { parts.push({ id: p[0], name: p[1], slug: p[2], exists: ex, done: false, saving: 0, headline: "", at: "", year: "", count: 0 }); return; }
       var sv = num(d.saving);
       var rgm = d.regime === "old" || d.regime === "new" ? d.regime : "";
-      parts.push({ id: p[0], name: p[1], slug: p[2], done: true, regime: rgm, saving: sv, headline: String(d.headline || ""), at: String(d.at || ""), year: String(d.year || ""), count: d.actions.length });
+      parts.push({ id: p[0], name: p[1], slug: p[2], exists: ex, done: true, regime: rgm, saving: sv, headline: String(d.headline || ""), at: String(d.at || ""), year: String(d.year || ""), count: d.actions.length });
       d.actions.forEach(function (a, i) {
         if (!a || typeof a !== "object") return;
         var by = /^\d{4}-\d{2}-\d{2}$/.test(a.by || "") ? a.by : "";
@@ -75,10 +82,78 @@
     var docs = [], seen = {};
     acts.forEach(function (a) { a.docs.forEach(function (d) { if (!seen[d]) { seen[d] = 1; docs.push(d); } }); });
     var years = parts.filter(function (p) { return p.done && p.year; }).map(function (p) { return p.year; });
+    var inp = S.inputs || {};
+    var top3 = acts.filter(function (a) { return !a.excluded && a.rupees > 0 && !a.done; }).slice(0, 3);
+    var ev = acts.filter(function (a) { return a.by && !a.done && !a.excluded; }).map(function (a) {
+      return { slug: partSlug(a.part), name: a.title, line: (a.how || a.partName) + (a.rupees > 0 ? " Saves about " + M(a.rupees) + " a year." : ""), iso: a.by };
+    });
     return {
+      score: score(inp, parts, acts, ref, today), top3: top3, events: ev,
       total: total, otherTotal: other, refRegime: ref, mixedRegimes: other !== 0 || acts.some(function (a) { return a.excluded; }), parts: parts, actions: acts, docs: docs, doneCount: dn.length, doneRupees: dn.reduce(function (s, a) { return s + a.rupees; }, 0),
       partsDone: parts.filter(function (p) { return p.done; }).length, year: years[0] || "", mixedYears: years.some(function (y) { return y !== years[0]; })
     };
+  }
+
+  function partSlug(id) { var r = ""; PARTS.forEach(function (p) { if (p[0] === id) r = p[2]; }); return r; }
+
+  // Tax health score, 0 to 100: five measures of 20 points. Each carries what it measured and how to raise it.
+  function score(inp, parts, acts, ref, today) {
+    var c = [], done = parts.filter(function (p) { return p.done; }), n = acts.length;
+    // 1. Regime chosen by comparison.
+    var rg = done.filter(function (p) { return p.regime; }).map(function (p) { return p.regime; }), same = rg.every(function (r) { return r === rg[0]; });
+    var p1 = 0, w1, r1 = "Set your regime to “Cheaper of the two” in step 1 so the plan follows whichever regime costs you less.";
+    if (inp.regime === "best") { p1 = 20; w1 = "Your regime is set to the cheaper of the two, so it was chosen by comparison."; r1 = ""; }
+    else if (inp.regime === "old" || inp.regime === "new") { p1 = !rg.length ? 8 : same ? 12 : 6; w1 = "You fixed the " + inp.regime + " regime" + (rg.length && !same ? ", and the steps worked in different regimes" : "") + ", so it was not chosen by comparison."; }
+    else if (rg.length) { p1 = 14; w1 = "No regime fixed; the steps worked their own comparison" + (same ? "." : ", but in different regimes."); if (!same) p1 = 8; }
+    else w1 = "No regime has been compared yet.";
+    c.push({ id: "regime", label: "Regime chosen by comparison", points: p1, max: 20, why: w1, raise: r1 });
+    // 2. Main deductions used against their room (old regime), or employer NPS (new regime).
+    var p2 = 0, w2, r2, have = num(inp.ctc) > 0 || num(inp.gross) > 0 || num(inp.basic) > 0;
+    if (!have || !ref) { w2 = "Needs your pay and a regime from step 1."; r2 = "Fill step 1 so the report can see what you use."; }
+    else if (ref === "new") {
+      p2 = num(inp.enps) > 0 ? 20 : 8;
+      w2 = num(inp.enps) > 0 ? "In the new regime the main one open to salaried people is employer NPS, and you have it." : "In the new regime the main deduction open to salaried people is employer NPS, and none is set.";
+      r2 = p2 < 20 ? "Ask whether your employer can pay part of your CTC as employer NPS (step 1 works the amount)." : "";
+    } else {
+      var e = num(inp.epf); try { e = TB.pro.fill(inp).epf; } catch (x) {}
+      var rows = [["80C", Math.min(L80C, e + num(inp.c80) + num(inp.homePrin)), L80C], ["80CCD(1B)", Math.min(L1B, num(inp.nps1b)), L1B],
+        ["80D self", Math.min(num(inp.d80self), num(inp.age) >= 60 ? 50000 : 25000), num(inp.age) >= 60 ? 50000 : 25000]];
+      if (num(inp.d80par) > 0 || inp.parSenior === true) rows.push(["80D parents", Math.min(num(inp.d80par), inp.parSenior === true ? 50000 : 25000), inp.parSenior === true ? 50000 : 25000]);
+      var ratio = rows.reduce(function (t, x) { return t + x[1] / x[2]; }, 0) / rows.length;
+      p2 = Math.round(20 * ratio);
+      w2 = "Old regime: " + rows.map(function (x) { return x[0] + " " + M(x[1]) + " of " + M(x[2]); }).join(", ") + ". Points are the average share of room used.";
+      var low = rows.filter(function (x) { return x[1] < x[2]; }).map(function (x) { return x[0]; });
+      r2 = low.length ? "Room left in " + low.join(", ") + ". Steps 3 and 4 show where it is worth using." : "";
+    }
+    c.push({ id: "deductions", label: "Main deductions used against their room", points: p2, max: 20, why: w2, raise: r2 });
+    // 3. Deadlines on track.
+    var dated = acts.filter(function (a) { return a.by; }), late = dated.filter(function (a) { return a.late; }).length, p3 = 10, w3 = "No dated actions yet, so nothing is late; half marks.", r3 = "Finish steps 1 and 2 to get dated actions.";
+    if (dated.length) { p3 = Math.round(20 * (1 - late / dated.length)); w3 = (dated.length - late) + " of " + dated.length + " dated actions are done or still ahead of their date."; r3 = late ? late + (late === 1 ? " date has" : " dates have") + " passed without a tick. Do them if still possible, or tick them if done." : ""; }
+    c.push({ id: "deadlines", label: "Deadlines on track", points: p3, max: 20, why: w3, raise: r3 });
+    // 4. Risky moves flagged: each action says how, and none that costs money is counted as a saving.
+    var p4 = 0, w4 = "No actions yet.", r4 = "Finish a step to get actions with their conditions.";
+    if (n) {
+      var noted = acts.filter(function (a) { return a.how; }).length, neg = acts.filter(function (a) { return a.rupees < 0 && !a.excluded; }).length;
+      p4 = Math.max(0, Math.round(20 * noted / n) - 5 * neg);
+      w4 = noted + " of " + n + " actions explain how and on what conditions" + (neg ? "; " + neg + " cost" + (neg === 1 ? "s" : "") + " money on its own (5 points off each)" : "") + ".";
+      r4 = noted < n ? "Open the steps behind the actions with no note and read their conditions." : neg ? "Check the moves that cost money and keep only those a bigger saving needs." : "";
+    }
+    c.push({ id: "risks", label: "Risky moves flagged", points: p4, max: 20, why: w4, raise: r4 });
+    // 5. Steps done.
+    var p5 = Math.round(20 * done.length / PARTS.length), missing = parts.filter(function (p) { return !p.done; }).map(function (p) { return p.name; });
+    c.push({ id: "steps", label: "Steps done", points: p5, max: 20, why: done.length + " of " + PARTS.length + " steps have a saved result.", raise: missing.length ? "Not done yet: " + missing.join(", ") + "." : "" });
+    return { total: c.reduce(function (t, x) { return t + x.points; }, 0), parts: c };
+  }
+
+  // The calendar file: one event per dated action. TB.icsText names each event by slug and date, so the slug stays the step's page
+  // and the event number is added to the id, which keeps two actions on one day from sharing an id.
+  function icsText(R) {
+    var ev = R.events || [], blocks = [];
+    ev.forEach(function (e, i) {
+      var t = TB.icsText([e]), m = t.match(/BEGIN:VEVENT[\s\S]*?END:VEVENT\r\n/);
+      if (m) blocks.push(m[0].replace("UID:" + e.slug + "-", "UID:" + e.slug + "-" + (i + 1) + "-"));
+    });
+    return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//TaxBachat//EN", "CALSCALE:GREGORIAN"].join("\r\n") + "\r\n" + blocks.join("") + "END:VCALENDAR\r\n";
   }
 
   function inputRows(inp, priv) {
@@ -102,32 +177,34 @@
 
   function csvRows(R, inp, priv) {
     var rows = [["Professional tax plan", "Information, not advice. Figures come from the steps you saved in this browser."]];
-    rows.push(["Total saving a year", R.total, "Tax year " + (TB.year ? TB.year() : R.year)], []);
+    rows.push(["Total saving a year", R.total, "Tax year " + (TB.year ? TB.year() : R.year)], ["Tax health score (out of 100)", R.score.total], []);
     rows.push(["Rank", "Step", "Action", "Saves a year (rupees)", "Do by", "Documents", "How", "Done"]);
     R.actions.forEach(function (a) { rows.push([a.rank, a.partName, a.title, a.rupees, a.by, a.docs.join("; "), a.how, a.done ? "Yes" : "No"]); });
     if (!priv && inp) { rows.push([], ["Your inputs", "Value"]); inputRows(inp, false).forEach(function (r) { rows.push(r); }); }
     return rows;
   }
 
-  function steps() {
-    return "<nav class=\"pr-steps\" aria-label=\"Professional tax planning steps\"><strong>Professional tax planning:</strong> " +
-      "<a href=\"../pro-salary-restructuring/\">1 Restructure salary</a> · <a href=\"../pro-monthly-tax-plan/\">2 Month by month</a> · " +
-      "<a href=\"../pro-family-multi-year-plan/\">3 Family and 3 years</a> · <a href=\"../professional-tax-planning/\" aria-current=\"page\">4 Your full report</a></nav>";
-  }
-
   function html(R, inp, priv) {
     var h = "";
     var rows = inputRows(inp, priv);
+    if (R.top3.length) {
+      h += "<section class=\"pr-sec pr-top\"><h3>If you do only three things</h3><ol>" + R.top3.map(function (a) {
+        return "<li><b>" + E(a.title) + "</b>: about " + M(a.rupees) + " a year" + (a.by ? ", by " + E(fmtD(a.by)) : "") + "</li>"; }).join("") + "</ol>" +
+        "<p class=\"pr-note\">The three biggest actions not yet ticked, in the regime the total uses. Information, not advice.</p></section>";
+    }
+    h += "<section class=\"pr-sec\"><h3>Tax health score</h3><p><span class=\"pr-score\">" + R.score.total + "</span> out of 100. A guide to what to look at next, not a verdict on your tax.</p>" +
+      R.score.parts.map(function (c) {
+        return "<div class=\"pr-sc\"><b>" + E(c.label) + ": " + c.points + " of " + c.max + "</b><p>" + E(c.why) + "</p>" + (c.raise ? "<p><i>To raise it:</i> " + E(c.raise) + "</p>" : "") + "</div>"; }).join("") + "</section>";
     h += "<section class=\"pr-sec\"><h3>Your inputs</h3>";
     if (priv) h += "<p class=\"pr-note\">Personal details are hidden in this view. Untick “Remove personal details” to show them.</p>";
     else if (rows.length) h += "<dl class=\"pr-in\">" + rows.map(function (r) { return "<div><dt>" + E(r[0]) + "</dt><dd>" + E(r[1]) + "</dd></div>"; }).join("") + "</dl>";
     else h += "<p class=\"pr-note\">Nothing saved yet. Your inputs are kept in this browser only.</p>";
     h += "<p class=\"pr-edit\"><a href=\"../pro-salary-restructuring/\">Edit your inputs in step 1</a></p></section>";
 
-    h += "<section class=\"pr-sec\"><h3>The three steps</h3><ol class=\"pr-parts\">" + R.parts.map(function (p) {
+    h += "<section class=\"pr-sec\"><h3>The seven steps</h3><ol class=\"pr-parts\">" + R.parts.map(function (p) {
       return "<li><b>" + E(p.name) + "</b>: " + (p.done
         ? "saves " + M(p.saving) + " a year" + (p.regime ? " in the " + p.regime + " regime" : "") + (p.at ? " (worked " + E(fmtD(p.at)) + ")" : "") + (p.headline ? ". " + E(p.headline) : "") + " <a class=\"pr-noprint\" href=\"../" + p.slug + "/\">Open</a>"
-        : "Not done yet. <a class=\"pr-noprint\" href=\"../" + p.slug + "/\">Do this step</a>") + "</li>";
+        : "Not done yet." + (p.exists === false ? " This step is not available on the site yet." : " <a class=\"pr-noprint\" href=\"../" + p.slug + "/\">Do this step</a>")) + "</li>";
     }).join("") + "</ol>";
     if (R.partsDone > 1) h += "<p class=\"pr-note\">The total is the sum of the actions listed below. A lever that two steps both list is counted once, at the larger figure. The steps still start from their own assumptions, so other overlap is possible: check the total against each step’s working.</p>";
     if (R.mixedRegimes) h += "<p class=\"pr-note\">The steps worked in different regimes. The total adds only the savings worked in the " + E(R.refRegime) + " regime; actions worked in the other regime are listed but not added (together " + M(R.otherTotal) + "). Set the same regime on each step to compare like with like.</p>";
@@ -135,6 +212,7 @@
     h += "</section>";
 
     h += "<section class=\"pr-sec\"><h3>Every action, biggest saving first</h3>";
+    if (R.events.length) h += "<p class=\"pr-noprint\"><button type=\"button\" class=\"btn\" data-ics=\"1\">Add " + R.events.length + (R.events.length === 1 ? " dated action" : " dated actions") + " to my calendar (.ics)</button> <span class=\"pr-note\">A file made in your browser; nothing is uploaded.</span></p>";
     if (!R.actions.length) h += "<p class=\"pr-note\">No actions yet. Finish a step above and they will appear here.</p>";
     else {
       h += "<p class=\"pr-note\">Tick an action when it is done. Ticks are kept in this browser. " + R.doneCount + " of " + R.actions.length + " done" + (R.doneRupees ? ", " + M(R.doneRupees) + " a year secured" : "") + ".</p><ol class=\"pr-acts\">";
@@ -156,11 +234,13 @@
 
   function gather() {
     var o = { inputs: load("tb-pro") || {}, parts: {}, ticks: load("tb-pro-ticks") || {} };
+    var nav = document.querySelector(".pro-steps[data-have]");
+    if (nav) o.have = nav.getAttribute("data-have").split(",");
     PARTS.forEach(function (p) { o.parts[p[0]] = load("tb-pro-" + p[0]); });
     return o;
   }
 
-  TB.proReport = { build: build, inputRows: inputRows, csvRows: csvRows, html: html };
+  TB.proReport = { build: build, score: score, icsText: icsText, inputRows: inputRows, csvRows: csvRows, html: html };
 
   TB.tool({
     calc: function (v) {
@@ -168,10 +248,10 @@
       var big = R.partsDone ? "Saves about <em>" + M(R.total) + "</em> a year" : "<em>No steps done yet</em>";
       return {
         verdict: big,
-        sub: R.partsDone ? R.partsDone + " of 3 steps done, " + R.actions.length + " actions" + (" for tax year " + E(TB.year ? TB.year() : R.year)) + ". Information, not advice." : "Start with step 1. Each step saves its result in this browser, and this page joins them.",
-        html: steps() + html(R, S.inputs, priv),
+        sub: R.partsDone ? R.partsDone + " of " + PARTS.length + " steps done, score " + R.score.total + " of 100, " + R.actions.length + " actions" + (" for tax year " + E(TB.year ? TB.year() : R.year)) + ". Information, not advice." : "Start with step 1. Each step saves its result in this browser, and this page joins them.",
+        html: html(R, S.inputs, priv),
         n: { total: R.total, steps: R.partsDone, actions: R.actions.length },
-        text: "Professional tax plan: about " + M(R.total) + " a year across " + R.actions.length + " actions.\n" + R.actions.slice(0, 5).map(function (a) { return a.rank + ". " + a.title + (a.rupees ? " (" + M(a.rupees) + ")" : ""); }).join("\n"),
+        text: "Professional tax plan (health score " + R.score.total + "/100): about " + M(R.total) + " a year across " + R.actions.length + " actions.\n" + R.actions.slice(0, 5).map(function (a) { return a.rank + ". " + a.title + (a.rupees ? " (" + M(a.rupees) + ")" : ""); }).join("\n"),
         csv: priv ? csvRows(R, null, true) : csvRows(R, S.inputs, false)
       };
     },
@@ -184,6 +264,14 @@
     init: function (ctx) {
       var out = document.getElementById("tx");
       if (!out) return;
+      out.addEventListener("click", function (e) {
+        var b = e.target && e.target.closest ? e.target.closest("[data-ics]") : null;
+        if (!b) return;
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([icsText(build(gather()))], { type: "text/calendar" }));
+        a.download = "tax-plan-dates.ics";
+        document.body.appendChild(a); a.click(); a.remove();
+      });
       out.addEventListener("change", function (e) {
         var t = e.target;
         if (!t || !t.getAttribute || t.getAttribute("data-tick") == null) return;

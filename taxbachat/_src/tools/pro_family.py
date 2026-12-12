@@ -6,12 +6,7 @@ Scripts: static/t/pro-family.js (the sums, TB.pro.family) and static/t/pro-famil
 
 VERIFIED = "2026-12-12"
 
-def steps(base):
-    return ('<nav class="pro-steps" aria-label="Professional tax planning"><b>Professional tax planning:</b> '
-            f'<a href="{base}pro-salary-restructuring/">1 Restructure salary</a> · '
-            f'<a href="{base}pro-monthly-tax-plan/">2 Month by month</a> · '
-            f'<a href="{base}pro-family-multi-year-plan/" aria-current="page">3 Family and 3 years</a> · '
-            f'<a href="{base}professional-tax-planning/">4 Your full report</a></nav>')
+from tools._pro_steps import strip
 
 
 CSS = ("@media print{.pro-steps,.pro-strip{display:none}}.pro-steps{margin:0 0 1rem;padding:.5rem .8rem;border:1px solid var(--rule);background:var(--face);line-height:1.8}"
@@ -25,7 +20,7 @@ CSS = ("@media print{.pro-steps,.pro-strip{display:none}}.pro-steps{margin:0 0 1
 def tools(ui):
     fld, seg, chk, fs, opt = ui.fld, ui.seg, ui.chk, ui.fs, ui.opt
     form = (
-        steps(ui.BASE)
+        strip("pro-family-multi-year-plan")
         + fs("Your pay, a year",
              fld("ctc", "Yearly pay package (CTC)", "Everything in the offer, bonus included", "30,00,000", p="salary")
              + fld("basic", "Basic pay with DA", "For the HRA and employer NPS limits", "0", p="basic")

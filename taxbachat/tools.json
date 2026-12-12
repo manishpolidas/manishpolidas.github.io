@@ -1724,6 +1724,44 @@
    "empty": "Enter your gross salary to see the sheet."
   },
   {
+   "slug": "pro-monthly-tax-plan",
+   "name": "Month-by-month salary tax plan",
+   "group": "salary",
+   "blurb": "April to March: your monthly TDS and in-hand pay, when to invest for 80C, NPS and 80D, and the dates to remember.",
+   "url": "https://manishpolidas.github.io/taxbachat/pro-monthly-tax-plan/",
+   "keywords": [
+    "monthly tds",
+    "salary tax month by month",
+    "tds on salary",
+    "bonus tds",
+    "investment calendar",
+    "80c by march",
+    "sip or lump sum",
+    "advance tax salaried",
+    "tax planning calendar",
+    "form 16 date",
+    "in hand salary"
+   ],
+   "example": {
+    "gross": "1800000",
+    "bonus": "200000",
+    "bmonth": "12",
+    "basic": "720000",
+    "hra": "300000",
+    "rent": "360000",
+    "city": "metro",
+    "age": "30",
+    "regime": "old",
+    "epf": "86400",
+    "c80": "0",
+    "nps1b": "0",
+    "d80self": "10000",
+    "declMonth": "1",
+    "other": "60000"
+   },
+   "empty": "Enter your yearly salary to see the 12 months."
+  },
+  {
    "slug": "foreign-tax-credit-calculator",
    "name": "Foreign tax credit calculator",
    "group": "nri",

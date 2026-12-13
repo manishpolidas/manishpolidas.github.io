@@ -96,6 +96,12 @@ export default function Analytics() {
 
   const totals = useMemo(() => lifetimeTotals(trips ?? []), [trips]);
   const months = useMemo(() => monthlyBuckets(trips ?? []), [trips]);
+  // Short histories read better in minutes than as fractions of an hour.
+  const timeInMinutes = months.every((m) => m.movingH + m.stoppedH < 2);
+  const timeData = useMemo(
+    () => months.map((m) => ({ ...m, movingV: timeInMinutes ? m.movingH * 60 : m.movingH, stoppedV: timeInMinutes ? m.stoppedH * 60 : m.stoppedH })),
+    [months, timeInMinutes],
+  );
   const perTrip = useMemo(() => tripSeries(trips ?? [], 20).map((p, i) => ({ ...p, idx: i })), [trips]);
 
   if (trips == null) {
@@ -222,7 +228,7 @@ export default function Analytics() {
           </BarChart>
         </ChartCard>
 
-        <ChartCard title="Average speed per trip" unit={`km/h · last ${perTrip.length} trips`}>
+        <ChartCard title="Average speed per trip" unit={`km/h · last ${perTrip.length} trip${perTrip.length === 1 ? '' : 's'}`}>
           <LineChart data={perTrip} margin={{ top: 8, right: 8, bottom: 0, left: -16 }}>
             <CartesianGrid vertical={false} stroke={GRID} />
             <XAxis dataKey="idx" type="category" tickFormatter={tripTick} tick={AXIS} axisLine={false} tickLine={false} minTickGap={24} />
@@ -240,7 +246,7 @@ export default function Analytics() {
           </LineChart>
         </ChartCard>
 
-        <ChartCard title="Max speed per trip" unit={`km/h · last ${perTrip.length} trips`}>
+        <ChartCard title="Max speed per trip" unit={`km/h · last ${perTrip.length} trip${perTrip.length === 1 ? '' : 's'}`}>
           <BarChart data={perTrip} margin={{ top: 4, right: 4, bottom: 0, left: -16 }}>
             <CartesianGrid vertical={false} stroke={GRID} />
             <XAxis dataKey="idx" type="category" tickFormatter={tripTick} tick={AXIS} axisLine={false} tickLine={false} minTickGap={24} />
@@ -253,7 +259,7 @@ export default function Analytics() {
         <div className="lg:col-span-2">
           <ChartCard
             title="Driving vs stopped time"
-            unit="hours · last 12 months"
+            unit={`${timeInMinutes ? 'minutes' : 'hours'} · last 12 months`}
             legend={
               <>
                 <LegendItem color={ACCENT} label="Driving" />
@@ -261,13 +267,13 @@ export default function Analytics() {
               </>
             }
           >
-            <BarChart data={months} margin={{ top: 4, right: 4, bottom: 0, left: -16 }}>
+            <BarChart data={timeData} margin={{ top: 4, right: 4, bottom: 0, left: -16 }}>
               <CartesianGrid vertical={false} stroke={GRID} />
               <XAxis dataKey="label" tick={AXIS} axisLine={false} tickLine={false} interval="preserveStartEnd" minTickGap={8} />
-              <YAxis tick={AXIS} axisLine={false} tickLine={false} width={44} tickFormatter={(h: number) => `${+h.toFixed(1)}`} />
+              <YAxis tick={AXIS} axisLine={false} tickLine={false} width={44} allowDecimals={!timeInMinutes} tickFormatter={(v: number) => `${+v.toFixed(1)}`} />
               <Tooltip content={<MonthTimeTip />} cursor={{ fill: CURSOR_FILL }} />
-              <Bar dataKey="movingH" stackId="t" fill={ACCENT} stroke="#10141c" strokeWidth={1} maxBarSize={36} isAnimationActive={false} />
-              <Bar dataKey="stoppedH" stackId="t" fill={STOPPED} stroke="#10141c" strokeWidth={1} radius={barRadius} maxBarSize={36} isAnimationActive={false} />
+              <Bar dataKey="movingV" stackId="t" fill={ACCENT} stroke="#10141c" strokeWidth={1} maxBarSize={36} isAnimationActive={false} />
+              <Bar dataKey="stoppedV" stackId="t" fill={STOPPED} stroke="#10141c" strokeWidth={1} radius={barRadius} maxBarSize={36} isAnimationActive={false} />
             </BarChart>
           </ChartCard>
         </div>

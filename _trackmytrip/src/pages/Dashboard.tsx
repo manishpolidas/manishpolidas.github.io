@@ -88,7 +88,7 @@ export default function Dashboard() {
       {err && <Card className="p-4 text-sm text-rose-300">Couldn't load trips: {err}</Card>}
 
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        <Stat label="Lifetime distance" value={fmtKm(total.d, 0)} unit="km" />
+        <Stat label="Lifetime distance" value={fmtKm(total.d, total.d < 100000 ? 1 : 0)} unit="km" />
         <Stat label="Trips" value={done.length} />
         <Stat label="Driving time" value={fmtDuration(total.m)} />
         <Stat label="Top speed" value={fmtKmh(total.max)} unit="km/h" />

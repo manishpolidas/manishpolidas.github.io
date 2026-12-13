@@ -12,11 +12,16 @@
  *  - Teleports (implied speed above `maxPlausibleKmh` beyond the accuracy radius) are
  *    rejected; if several consecutive fixes agree on the new position we re-anchor there
  *    without adding the unknowable distance.
- *  - Stationary jitter does not add distance: while stopped, distance is only counted when
- *    the position has moved further than the combined accuracy of the two fixes.
+ *  - Stationary jitter does not add distance: nothing is counted while stopped, and leaving
+ *    a stop needs speed *and* displacement beyond the noise radius of the stop centre on
+ *    consecutive fixes. The stretch into and out of a stop is measured via the averaged
+ *    stop centre; arrival/departure times are backdated to when they really happened.
+ *  - Time is split into moving / stopped / unknown (signal lost) and always sums to the
+ *    active duration; pauses are excluded from everything.
  *  - Distance is counted from the last *counted* point, never twice for the same stretch.
  *  - Speed comes from the GPS chip (Doppler) when available; otherwise it is derived
- *    from net displacement over a short window. With no usable fix, speed is null (never
+ *    from net displacement over a short window (zero unless the displacement exceeds the
+ *    accuracy and the path is roughly straight, which rejects zig-zag jitter). With no usable fix, speed is null (never
  *    invented).
  *  - Max speed uses the median of the last three samples so a single spike is ignored.
  *  - Moving vs stopped uses hysteresis; time during a signal loss is held as "unknown"
@@ -45,6 +50,8 @@ interface Anchor {
   lng: number;
   t: number;
   accuracy: number;
+  /** Trip distance right after this fix was counted (only set for counted fixes). */
+  d?: number;
 }
 
 interface StationaryCandidate {
@@ -55,6 +62,16 @@ interface StationaryCandidate {
   recorded: boolean;
   /** Fix time at which the current run of "speed above the stopped threshold" began (departure). */
   leaving?: number | null;
+  /** Consecutive fixes that looked like a departure (speed + outside the stop radius). */
+  out?: number;
+  /** Number of fixes averaged into the centre. */
+  n?: number;
+  /**
+   * The fixes just before the stop was detected. Detection lags a little (especially with
+   * derived speeds), so once the stop centre is known these are used to fix the arrival
+   * time and remove the jitter counted as distance between arrival and detection.
+   */
+  approach?: Anchor[];
 }
 
 /** Everything needed to restore an engine after a crash/reload (points are stored separately). */
@@ -206,6 +223,7 @@ export class TripEngine {
     s.stoppedTime += s.unknownTime;
     s.unknownTime = 0;
     // A stop still in progress at the end is the destination, not a stop along the way.
+    this.settleArrival();
     s.stationary = null;
     s.phase = 'ended';
     s.endTime = now;
@@ -290,10 +308,16 @@ export class TripEngine {
       s.jumpCandidates = [];
       s.recent = [here];
       s.speedSamples = [];
-      s.motion = reported != null && reported * 3.6 >= cfg.movingSpeedKmh ? 'moving' : 'stopped';
+      // A single fix cannot prove movement (Doppler speed at rest can read several km/h),
+      // so only a clearly high speed starts us as moving. Otherwise we start "stopped"; if
+      // we are in fact moving, the departure is detected within a few fixes and backdated.
+      s.motion = reported != null && reported * 3.6 >= 3 * cfg.movingSpeedKmh ? 'moving' : 'stopped';
       s.speed = reported == null ? null : s.motion === 'stopped' ? 0 : reported;
       s.stationary = null;
-      if (s.motion === 'stopped') this.beginStationary(here);
+      if (s.motion === 'stopped') {
+        this.beginStationary(here);
+        if (reported != null && reported * 3.6 >= cfg.stoppedSpeedKmh) s.stationary!.leaving = here.t;
+      }
       this.store(here, s.speed, true);
       return;
     }
@@ -373,12 +397,12 @@ export class TripEngine {
     // Derived speeds over a short window are dominated by position noise: they may drive
     // the display and motion state, but only well-founded values feed the max speed.
     let trustworthy = speed != null;
+    const r = s.recent;
+    const o = r[0];
+    const wdt = (here.t - o.t) / 1000;
+    const net = haversine(o.lat, o.lng, here.lat, here.lng);
     if (speed == null) {
-      const r = s.recent;
-      const o = r[0];
-      const wdt = (here.t - o.t) / 1000;
       if (wdt >= 2) {
-        const net = haversine(o.lat, o.lng, here.lat, here.lng);
         let path = 0;
         for (let i = 1; i < r.length; i++) path += haversine(r[i - 1].lat, r[i - 1].lng, r[i].lat, r[i].lng);
         // Net displacement within the position uncertainty is indistinguishable from
@@ -398,16 +422,31 @@ export class TripEngine {
     if (kmh != null) {
       if (prev === 'moving') {
         if (kmh < cfg.stoppedSpeedKmh) s.motion = 'stopped';
+        // Low reported speed but no displacement over several seconds: the Doppler reading
+        // is noise and we are standing still.
+        else if (
+          reported != null &&
+          kmh < 2 * cfg.movingSpeedKmh &&
+          wdt >= 5 &&
+          net <= Math.max(o.accuracy, here.accuracy)
+        )
+          s.motion = 'stopped';
       } else {
         // Leaving a stop needs both speed and displacement from the stop's centre beyond
         // the noise radius, so jitter and Doppler-speed noise while parked are ignored.
+        // The radius grows with the uncertainty of the stop centre itself (large right after
+        // arriving, shrinking as fixes are averaged), and two consecutive departure-like
+        // fixes are needed unless we are clearly away. The departure time is backdated
+        // (see closeStationary), so this caution costs no accuracy.
         const st = s.stationary;
         const fromStop = st ? haversine(st.wLat / st.w, st.wLng / st.w, here.lat, here.lng) : Infinity;
-        const radius = Math.max(20, 1.5 * here.accuracy);
-        const leaving =
+        const radius = Math.max(20, 1.5 * here.accuracy) + (st ? 1 / Math.sqrt(st.w) : 0);
+        const looksLeaving =
           fromStop > radius &&
           (kmh >= cfg.movingSpeedKmh || (kmh >= cfg.stoppedSpeedKmh && fromStop > 2.5 * radius)); // crawling
-        s.motion = leaving ? 'moving' : 'stopped';
+        const out = looksLeaving ? (st?.out ?? 0) + 1 : 0;
+        if (st) st.out = out;
+        s.motion = looksLeaving && (out >= 2 || fromStop > 3 * radius) ? 'moving' : 'stopped';
       }
     }
 
@@ -415,8 +454,10 @@ export class TripEngine {
     s.speed = speed == null ? null : s.motion === 'stopped' ? 0 : speed;
 
     if (s.motion === 'stopped') {
-      if (prev !== 'stopped' || !s.stationary) this.beginStationary(here, prev === 'moving' ? this.arrivalTime(here) : here.t);
-      else this.addStationary(here);
+      if (prev !== 'stopped' || !s.stationary) {
+        this.beginStationary(here);
+        if (prev === 'moving') s.stationary!.approach = s.recent.slice(0, -1);
+      } else if (!s.stationary.out) this.addStationary(here); // keep departure-like fixes out of the centre
       const st = s.stationary!;
       if (kmh != null && kmh >= cfg.stoppedSpeedKmh) st.leaving = st.leaving ?? here.t;
       else if (kmh != null) st.leaving = null;
@@ -439,6 +480,7 @@ export class TripEngine {
       const lc = s.lastCounted!;
       s.distance += haversine(lc.lat, lc.lng, here.lat, here.lng);
       s.lastCounted = here;
+      here.d = s.distance;
     }
 
     s.anchor = here;
@@ -457,7 +499,7 @@ export class TripEngine {
   private beginStationary(p: Anchor, since: number = p.t) {
     const s = this.s;
     const w = 1 / (p.accuracy * p.accuracy);
-    s.stationary = { since, wLat: p.lat * w, wLng: p.lng * w, w, recorded: false, leaving: null };
+    s.stationary = { since, wLat: p.lat * w, wLng: p.lng * w, w, recorded: false, leaving: null, out: 0, n: 1 };
     // Time between the real arrival and the detection was booked as moving: move it.
     const shift = Math.min(Math.max(0, p.t - since), s.movingTime);
     s.movingTime -= shift;
@@ -465,17 +507,39 @@ export class TripEngine {
   }
 
   /**
-   * When a stop is detected (possibly a few seconds late with derived speeds), the arrival
-   * is the earliest recent fix that is already at the stop position.
+   * Once the stop centre is reasonably known, settle what happened on arrival: the arrival
+   * is the first approach fix already at the stop, and the distance is re-measured as
+   * (a fix shortly before the stop) -> (stop centre), replacing whatever jitter was counted
+   * between the real arrival and the (slightly late) detection. Counting resumes from the
+   * stop centre on departure, so nothing real is lost or counted twice.
    */
-  private arrivalTime(here: Anchor): number {
-    const r = this.s.recent;
-    let t = here.t;
-    for (let i = r.length - 2; i >= 0; i--) {
-      if (haversine(r[i].lat, r[i].lng, here.lat, here.lng) > Math.max(5, here.accuracy)) break;
-      t = r[i].t;
+  private settleArrival() {
+    const s = this.s;
+    const st = s.stationary;
+    if (!st?.approach) return;
+    const ap = st.approach;
+    st.approach = undefined;
+    const cLat = st.wLat / st.w;
+    const cLng = st.wLng / st.w;
+    let i = ap.length - 1;
+    while (i >= 0 && haversine(ap[i].lat, ap[i].lng, cLat, cLng) <= Math.max(10, 1.5 * ap[i].accuracy)) i--;
+    if (i + 1 < ap.length) {
+      const arrival = ap[i + 1].t;
+      if (arrival < st.since) {
+        const shift = Math.min(st.since - arrival, s.movingTime);
+        s.movingTime -= shift;
+        s.stoppedTime += shift;
+        st.since = arrival;
+      }
     }
-    return t;
+    // Re-measure from the oldest counted approach fix (a few seconds before detection, so
+    // almost surely still driving): the straight line from there to the stop centre is the
+    // real path, whereas any of the last fixes may already be stop jitter.
+    const P = ap.find((x) => x.d != null);
+    if (P && P.d != null) {
+      s.distance = P.d + haversine(P.lat, P.lng, cLat, cLng);
+      s.lastCounted = { lat: cLat, lng: cLng, t: st.since, accuracy: 1 / Math.sqrt(st.w) };
+    }
   }
 
   private addStationary(p: Anchor) {
@@ -485,6 +549,8 @@ export class TripEngine {
     st.wLat += p.lat * w;
     st.wLng += p.lng * w;
     st.w += w;
+    st.n = (st.n ?? 1) + 1;
+    if (st.approach && st.n >= 5) this.settleArrival();
     if (!st.recorded && p.t - st.since >= this.s.settings.stopMinSeconds * 1000) st.recorded = true;
   }
 
@@ -495,6 +561,7 @@ export class TripEngine {
    */
   private closeStationary(at: number, force: boolean, departed = false) {
     const s = this.s;
+    if (s.stationary?.approach) this.settleArrival();
     const st = s.stationary;
     s.stationary = null;
     if (!st) return;
@@ -526,7 +593,7 @@ export class TripEngine {
     if (!force && last) {
       const d = haversine(last.lat, last.lng, p.lat, p.lng);
       const dt = p.t - last.t;
-      const keep = s.motion === 'moving' ? d >= 3 && dt >= 900 : dt >= 30000 || d > Math.max(25, 2 * p.accuracy);
+      const keep = s.motion === 'moving' ? d >= 3 && dt >= 900 : dt >= 60000; // parked: position changes are jitter
       if (!keep) return;
     }
     const pt: TrackPoint = {

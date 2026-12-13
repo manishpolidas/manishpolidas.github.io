@@ -94,8 +94,9 @@ class Route {
     const acc = o.accuracy[0] + rnd() * (o.accuracy[1] - o.accuracy[0]);
     this.fixes.push({ lat: p.lat, lng: p.lng, accuracy: acc, speed, heading: null, altitude: null, timestamp: this.t });
   }
-  /** First fix at the current time. */
-  begin() {
+  /** First fix at the current time, already travelling at `v` m/s (0 = parked). */
+  begin(v = 0) {
+    this.v = v;
     this.emit();
     return this;
   }
@@ -180,7 +181,7 @@ describe('TripEngine', () => {
 
   it('steady 60 km/h for 10 minutes: distance, avg and max speed', () => {
     const v = kmh(60);
-    const r = new Route({ seed: 7 }).begin().cruise(v, 600);
+    const r = new Route({ seed: 7 }).begin(v).cruise(v, 600);
     const eng = startEngine();
     feed(eng, r.fixes);
     const snap = eng.snapshot(r.t);
@@ -259,7 +260,7 @@ describe('TripEngine', () => {
 
   it('locates a stop at its true position', () => {
     const v = kmh(40);
-    const r = new Route({ seed: 5 }).begin().cruise(v, 30).ramp(0, 3);
+    const r = new Route({ seed: 5 }).begin(v).cruise(v, 30).ramp(0, 3);
     const stopPos = r.pos;
     r.wait(120).ramp(v, 5).cruise(v, 20);
     const eng = startEngine();
@@ -271,7 +272,7 @@ describe('TripEngine', () => {
 
   it('rejects a single-fix teleport spike', () => {
     const v = kmh(54);
-    const r = new Route({ seed: 9 }).begin().cruise(v, 60);
+    const r = new Route({ seed: 9 }).begin(v).cruise(v, 60);
     const spikeIdx = 30;
     const s = r.fixes[spikeIdx];
     const far = offset(s.lat, s.lng, 3000, 2000);
@@ -288,7 +289,7 @@ describe('TripEngine', () => {
   it('re-anchors after 3 consistent fixes following a jump, without counting the jump', () => {
     // The first fix is a bad (but accuracy-passing) fix 5 km away; the real track follows.
     const v = kmh(54);
-    const r = new Route({ seed: 13 }).begin().cruise(v, 60);
+    const r = new Route({ seed: 13 }).begin(v).cruise(v, 60);
     const wrong = offset(LAT0, LNG0, -5000, 0);
     r.fixes[0] = { ...r.fixes[0], lat: wrong.lat, lng: wrong.lng, speed: 0 };
     const eng = startEngine();
@@ -303,7 +304,7 @@ describe('TripEngine', () => {
 
   it('ignores low-accuracy fixes (80 m)', () => {
     const v = kmh(36);
-    const r = new Route({ seed: 17 }).begin().cruise(v, 120);
+    const r = new Route({ seed: 17 }).begin(v).cruise(v, 120);
     const rnd = prng(99);
     // Every third fix is a poor-accuracy fix 50-80 m off.
     r.fixes = r.fixes.map((f, i) => {
@@ -321,30 +322,39 @@ describe('TripEngine', () => {
 
   it('derives speed when fixes carry speed=null', () => {
     const v = kmh(60);
-    const r = new Route({ seed: 19, reportSpeed: false }).begin().cruise(v, 120).ramp(0, 4);
+    const r = new Route({ seed: 19, reportSpeed: false, accuracy: [8, 15] }).begin(v).cruise(v, 120).ramp(0, 4);
     const driven = r.pos;
+    const arrived = r.t;
     r.wait(120);
+    const parkedUntil = r.t;
+    r.ramp(v, 6).cruise(v, 60);
     const eng = startEngine();
+    const upTo = (t: number) => r.fixes.filter((f) => f.timestamp <= t);
     feed(eng, r.fixes.slice(0, 100));
     const mid = eng.snapshot(r.fixes[99].timestamp);
     expect(mid.motion).toBe('moving');
     expect(Math.abs(mid.currentSpeed! - v) / v).toBeLessThan(0.1);
-    feed(eng, r.fixes.slice(100));
-    const snap = eng.snapshot(r.t);
-    expect(snap.motion).toBe('stopped');
-    expect(snap.currentSpeed).toBe(0);
-    const st = snap.stats;
-    // Straight drive + a little jitter before the stop was recognised.
-    expect(st.distance).toBeGreaterThan(driven * 0.99);
-    expect(st.distance - driven).toBeLessThan(40);
-    expect(Math.abs(st.maxSpeed - v) / v).toBeLessThan(0.05);
-    expect(Math.abs(st.stoppedTime - 120_000)).toBeLessThanOrEqual(10_000);
-    expect(snap.ongoingStop).not.toBeNull();
+    feed(eng, upTo(parkedUntil).slice(100));
+    const parked = eng.snapshot(parkedUntil);
+    expect(parked.motion).toBe('stopped');
+    expect(parked.currentSpeed).toBe(0);
+    // While parked: straight drive, +/- the noise around the moment of stopping.
+    expect(Math.abs(parked.stats.distance - driven)).toBeLessThan(40);
+    expect(Math.abs(parked.stats.maxSpeed - v) / v).toBeLessThan(0.05);
+    expect(Math.abs(parked.stats.stoppedTime - 120_000)).toBeLessThanOrEqual(10_000);
+    expect(parked.ongoingStop).not.toBeNull();
+    expect(Math.abs(parked.ongoingStop!.arrival - arrived)).toBeLessThanOrEqual(6000);
+    feed(eng, r.fixes.filter((f) => f.timestamp > parkedUntil));
+    eng.end(r.t);
+    const st = eng.stats(r.t);
+    expect(Math.abs(st.distance - r.pos) / r.pos).toBeLessThan(0.01);
+    expect(eng.s.stops).toHaveLength(1);
+    expect(Math.abs(eng.s.stops[0].departure! - parkedUntil)).toBeLessThanOrEqual(6000);
   });
 
   it('handles a 60 s signal gap while driving', () => {
     const v = kmh(60);
-    const r = new Route({ seed: 23 }).begin().cruise(v, 60);
+    const r = new Route({ seed: 23 }).begin(v).cruise(v, 60);
     const lostFrom = r.t;
     r.silent(v, 60).cruise(v, 60);
     const eng = startEngine();
@@ -369,7 +379,7 @@ describe('TripEngine', () => {
 
   it('pause/resume: no distance across the pause, paused time counted, new segment', () => {
     const v = kmh(50);
-    const r = new Route({ seed: 29 }).begin().cruise(v, 60);
+    const r = new Route({ seed: 29 }).begin(v).cruise(v, 60);
     const pauseAt = r.t;
     const before = r.pos;
     r.cruise(v, 120); // the car keeps moving while paused
@@ -398,7 +408,7 @@ describe('TripEngine', () => {
 
   it('ignores duplicate and out-of-order timestamps', () => {
     const v = kmh(45);
-    const r = new Route({ seed: 31 }).begin().cruise(v, 120);
+    const r = new Route({ seed: 31 }).begin(v).cruise(v, 120);
     const clean = startEngine();
     feed(clean, r.fixes);
     const messy: RawFix[] = [];
@@ -420,7 +430,7 @@ describe('TripEngine', () => {
 
   it('max speed ignores a single speed spike', () => {
     const v = kmh(60);
-    const r = new Route({ seed: 37 }).begin().cruise(v, 120);
+    const r = new Route({ seed: 37 }).begin(v).cruise(v, 120);
     r.fixes[50] = { ...r.fixes[50], speed: 60 }; // 216 km/h reading
     const eng = startEngine();
     feed(eng, r.fixes);
@@ -455,7 +465,7 @@ describe('TripEngine', () => {
 
   it('can be restored from serialized state', () => {
     const v = kmh(50);
-    const r = new Route({ seed: 43 }).begin().cruise(v, 120);
+    const r = new Route({ seed: 43 }).begin(v).cruise(v, 120);
     const eng = startEngine();
     feed(eng, r.fixes.slice(0, 60));
     const saved = JSON.parse(JSON.stringify({ state: eng.s, points: eng.points }));

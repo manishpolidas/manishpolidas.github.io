@@ -370,6 +370,9 @@ export class TripEngine {
     s.recent.push(here);
     while (s.recent.length > 2 && here.t - s.recent[0].t > 6000) s.recent.shift();
     let speed: number | null = reported;
+    // Derived speeds over a short window are dominated by position noise: they may drive
+    // the display and motion state, but only well-founded values feed the max speed.
+    let trustworthy = speed != null;
     if (speed == null) {
       const r = s.recent;
       const o = r[0];
@@ -383,6 +386,7 @@ export class TripEngine {
         // roughly straight over a few seconds.
         const moved = net > Math.max(o.accuracy, here.accuracy) && net >= 0.5 * path;
         speed = moved ? net / wdt : 0;
+        trustworthy = wdt >= 5;
       } else if (!gap) {
         speed = s.speed; // not enough history yet: keep the previous value
       }
@@ -421,7 +425,7 @@ export class TripEngine {
     }
 
     // ---- max speed (spike-resistant)
-    if (speed != null && s.motion === 'moving') {
+    if (speed != null && trustworthy && s.motion === 'moving') {
       s.speedSamples.push(speed);
       if (s.speedSamples.length > 3) s.speedSamples.shift();
       if (s.speedSamples.length === 3) s.maxSpeed = Math.max(s.maxSpeed, median(s.speedSamples));

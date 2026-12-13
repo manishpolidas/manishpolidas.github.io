@@ -32,6 +32,8 @@ interface RouteState {
   cur: google.maps.Polyline | null;
   curSeg: number | null;
   last: google.maps.LatLng | null;
+  /** Summary mode: signature of what was drawn, to skip identical rebuilds. */
+  sig?: string;
 }
 
 const ll = (p: { lat: number; lng: number }) => ({ lat: p.lat, lng: p.lng });
@@ -231,9 +233,12 @@ export default function GoogleRouteMap({
       return;
     }
 
-    // Summary: rebuild.
+    // Summary: rebuild (skipped when the same route is passed again with a new array identity).
+    const lastP = points[points.length - 1];
+    const sig = `${firstKey}|${points.length}|${lastP ? `${lastP.lat},${lastP.lng},${lastP.seg}` : ''}|${colorBySpeed}`;
+    if (st && st.mode === 'summary' && st.sig === sig) return;
     if (st) clearOverlays(st.objs);
-    st = routeRef.current = { mode: 'summary', firstKey, count: points.length, objs: [], cur: null, curSeg: null, last: null };
+    st = routeRef.current = { mode: 'summary', firstKey, count: points.length, objs: [], cur: null, curSeg: null, last: null, sig };
     const segs = drawableSegments(points, 5000, 4);
     segs.forEach((seg, si) => {
       if (si > 0) {
@@ -296,7 +301,7 @@ export default function GoogleRouteMap({
       l.remove();
       mk.setMap(null);
     };
-  }, [map, first?.lat, first?.lng, first?.t, live]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [map, first?.lat, first?.lng, first?.t, live]);
 
   // ---- End marker.
   const last = points.length > 1 ? points[points.length - 1] : undefined;
@@ -323,7 +328,7 @@ export default function GoogleRouteMap({
       l.remove();
       mk.setMap(null);
     };
-  }, [map, drawEnd, last?.lat, last?.lng, last?.t]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [map, drawEnd, last?.lat, last?.lng, last?.t]);
 
   // ---- Stop markers (rebuilt only when stop identity changes, not on duration ticks).
   const stopSig = useMemo(
@@ -373,11 +378,20 @@ export default function GoogleRouteMap({
     return () => clearOverlays(objs);
   }, [map, showDistanceMarkers, live, points]);
 
-  // ---- Fit bounds (summary).
+  // ---- Fit bounds (summary). Only re-fits when the route actually changes, so a parent
+  // re-render with new array identities doesn't undo the user's zoom/pan.
+  const fitSigRef = useRef('');
+  useEffect(() => {
+    fitSigRef.current = '';
+  }, [map]);
   useEffect(() => {
     if (!map || live) return;
     const all: { lat: number; lng: number }[] = [...points, ...stops];
     if (!all.length) return;
+    const lastP = points[points.length - 1];
+    const sig = `${firstKeyOf(points)}|${points.length}|${lastP ? `${lastP.lat},${lastP.lng}` : ''}|${stops.length}`;
+    if (sig === fitSigRef.current) return;
+    fitSigRef.current = sig;
     let minLat = Infinity, maxLat = -Infinity, minLng = Infinity, maxLng = -Infinity;
     for (const p of all) {
       if (p.lat < minLat) minLat = p.lat;

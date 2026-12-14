@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 147,
+ "count": 151,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -33,6 +33,65 @@
    "empty": null
   },
   {
+   "slug": "vehicle-loan-emi-calculator",
+   "name": "Vehicle loan EMI calculator",
+   "group": "vehicle",
+   "blurb": "Build the on-road price, pick the down payment and see the EMI, the true cost of borrowing and every month’s schedule.",
+   "url": "https://manishpolidas.github.io/taxbachat/vehicle-loan-emi-calculator/",
+   "keywords": [
+    "vehicle loan emi",
+    "car loan emi",
+    "bike loan emi",
+    "two wheeler loan",
+    "on road price",
+    "down payment",
+    "loan to value",
+    "processing fee",
+    "used car loan",
+    "commercial vehicle loan",
+    "amortisation"
+   ],
+   "example": {
+    "ex": "1000000",
+    "rto": "100000",
+    "ins": "40000",
+    "acc": "20000",
+    "dp": "200000",
+    "rate": "9.5",
+    "ten": "5",
+    "pf": "1"
+   },
+   "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "vehicle-loan-eligibility-calculator",
+   "name": "Vehicle loan eligibility calculator",
+   "group": "vehicle",
+   "blurb": "How big a vehicle loan your income supports, the most you could pay for a vehicle, and a rule-of-thumb check on buying it.",
+   "url": "https://manishpolidas.github.io/taxbachat/vehicle-loan-eligibility-calculator/",
+   "keywords": [
+    "vehicle loan eligibility",
+    "car loan eligibility",
+    "how much car loan",
+    "foir",
+    "emi to income",
+    "co applicant",
+    "20/4/10 rule",
+    "two wheeler loan eligibility"
+   ],
+   "example": {
+    "inc": "80000",
+    "emis": "8000",
+    "foir": "50",
+    "rate": "9.5",
+    "ten": "5",
+    "ltv": "85",
+    "dp": "200000",
+    "price": "1200000"
+   },
+   "empty": "Enter your numbers to see the result."
+  },
+  {
    "slug": "missing-tax-benefits",
    "name": "Am I missing any tax benefits?",
    "group": "tax",
@@ -61,6 +120,60 @@
     "prem": "15000"
    },
    "empty": "Start with your salary. The more you fill in, the more breaks we can check."
+  },
+  {
+   "slug": "flat-vs-reducing-rate-calculator",
+   "name": "Flat vs reducing rate calculator",
+   "group": "vehicle",
+   "blurb": "Turn a dealer’s flat rate into the reducing rate it really is, or the other way round, with the EMI and the true rate after fees.",
+   "url": "https://manishpolidas.github.io/taxbachat/flat-vs-reducing-rate-calculator/",
+   "keywords": [
+    "flat rate to reducing rate",
+    "flat vs reducing",
+    "flat interest rate",
+    "reducing balance",
+    "apr",
+    "effective interest rate",
+    "two wheeler loan flat rate",
+    "processing fee",
+    "irr"
+   ],
+   "example": {
+    "amt": "800000",
+    "rate": "7",
+    "ten": "5",
+    "pf": "1",
+    "oth": "3000"
+   },
+   "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "vehicle-down-payment-planner",
+   "name": "Vehicle down payment planner",
+   "group": "vehicle",
+   "blurb": "Save for a vehicle: the down payment you will have by your date, the EMI it leaves, and buying now against waiting.",
+   "url": "https://manishpolidas.github.io/taxbachat/vehicle-down-payment-planner/",
+   "keywords": [
+    "down payment planner",
+    "car down payment",
+    "saving for a car",
+    "buy now or wait",
+    "sip for car",
+    "bike down payment",
+    "loan needed",
+    "vehicle savings plan"
+   ],
+   "example": {
+    "price": "1200000",
+    "infl": "3",
+    "mo": "18",
+    "sav": "100000",
+    "ms": "20000",
+    "ret": "6",
+    "rate": "9.5",
+    "ten": "5"
+   },
+   "empty": "Enter your numbers to see the result."
   },
   {
    "slug": "in-hand-salary-calculator",

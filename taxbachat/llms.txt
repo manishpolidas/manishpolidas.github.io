@@ -188,7 +188,11 @@
 
 Each runs in the browser; nothing you type leaves it.
 
+- [Vehicle loan EMI calculator](https://manishpolidas.github.io/taxbachat/vehicle-loan-emi-calculator/): Build the on-road price, pick the down payment and see the EMI, the true cost of borrowing and every month’s schedule.
+- [Vehicle loan eligibility calculator](https://manishpolidas.github.io/taxbachat/vehicle-loan-eligibility-calculator/): How big a vehicle loan your income supports, the most you could pay for a vehicle, and a rule-of-thumb check on buying it.
 - [Am I missing any tax benefits?](https://manishpolidas.github.io/taxbachat/missing-tax-benefits/): Answer a few questions to see the tax breaks that fit you, what each is worth, what to do and by when.
+- [Flat vs reducing rate calculator](https://manishpolidas.github.io/taxbachat/flat-vs-reducing-rate-calculator/): Turn a dealer’s flat rate into the reducing rate it really is, or the other way round, with the EMI and the true rate after fees.
+- [Vehicle down payment planner](https://manishpolidas.github.io/taxbachat/vehicle-down-payment-planner/): Save for a vehicle: the down payment you will have by your date, the EMI it leaves, and buying now against waiting.
 - [In-hand salary calculator](https://manishpolidas.github.io/taxbachat/in-hand-salary-calculator/): Your yearly CTC turned into monthly take-home: PF, gratuity, professional tax and income tax taken off, in both regimes.
 - [Income tax calculator](https://manishpolidas.github.io/taxbachat/income-tax-calculator/): Your tax in both regimes from every kind of income, which regime wins and why, and what’s left to pay.
 - [Residential status calculator](https://manishpolidas.github.io/taxbachat/residential-status-calculator/): Resident, resident but not ordinarily resident, non-resident or deemed resident: each test shown, and what income India taxes.

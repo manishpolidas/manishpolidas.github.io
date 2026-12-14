@@ -1,0 +1,391 @@
+{
+ "page": "vehicle-loan-emi-calculator/",
+ "fn": "vehicle-loan-emi-calculator",
+ "cases": [
+  {
+   "name": "Setup: LT(slug, in, expect) runs another calculator here with its own page form defaults and script, and checks it like expect does",
+   "eval": "window.LT=function(slug,inp,exp,tol){tol=tol==null?1:tol;var C=LT.c||(LT.c={});if(!C[slug]){var get=function(u){var x=new XMLHttpRequest();x.open('GET',u,false);x.send();if(x.status!==200)throw new Error(u+': '+x.status);return x.responseText;};var doc=new DOMParser().parseFromString(get(TB.base+slug+'/'),'text/html');var own=[].map.call(doc.querySelectorAll('script[src]'),function(s){return s.getAttribute('src');}).filter(function(s){return /\\/t\\/veh-b-/.test(s)&&!/veh-b-lib/.test(s);}).pop();var keep=TB.tool,got=null;TB.tool=function(cfg){got=cfg;};try{(0,eval)(get(own));}finally{TB.tool=keep;}C[slug]={form:doc.getElementById('tf'),calc:got.calc};}var v=TB.T.read(C[slug].form);Object.keys(inp).forEach(function(k){v[k]=inp[k];v._given[k]=inp[k]!==''&&inp[k]!=null;});var r=C[slug].calc(v),bad=[];var strip=function(s){return String(s).replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/\\s+/g,' ').trim();};Object.keys(exp).forEach(function(p){var g=p.split('.').reduce(function(o,k){return o==null?undefined:o[k];},r),w=exp[p],ok;if(typeof w==='number')ok=typeof g==='number'&&Math.abs(g-w)<=tol;else if(typeof w==='string'&&w[0]==='~')ok=g!=null&&strip(typeof g==='string'?g:JSON.stringify(g)).indexOf(w.slice(1))>=0;else ok=JSON.stringify(g)===JSON.stringify(w);if(!ok)bad.push(p+': wanted '+JSON.stringify(w)+', got '+JSON.stringify(typeof g==='string'?strip(g):g));});return bad.length?bad.join('; '):true;};true"
+  },
+  {
+   "name": "EMI: nothing typed, no result yet",
+   "in": {},
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "EMI: on-road 10,00,000 + 1,00,000 + 40,000 + 20,000 = 11,60,000; less 2,00,000 down = 9,60,000; r = 9.5%/12 = 0.79167%, (1+r)^60 = 1.60501, EMI = 9,60,000 × 0.0079167 × 1.60501 / 0.60501 = 20161.79; interest = EMI × 60 − 9,60,000 = 249707",
+   "in": {
+    "ex": 1000000,
+    "rto": 100000,
+    "ins": 40000,
+    "acc": 20000,
+    "dp": 200000,
+    "rate": 9.5,
+    "ten": 5
+   },
+   "expect": {
+    "n.onroad": 1160000,
+    "n.loan": 960000,
+    "n.emi": 20162,
+    "n.interest": 249707,
+    "n.total": 1409707,
+    "n.upfront": 200000,
+    "n.apr": 9.5,
+    "n.first": 7600,
+    "verdict": "~₹20,162"
+   }
+  },
+  {
+   "name": "EMI: first month interest = 0.79167% of 9,60,000 = 7,600",
+   "in": {
+    "ex": 1000000,
+    "rto": 100000,
+    "ins": 40000,
+    "acc": 20000,
+    "dp": 200000,
+    "rate": 9.5,
+    "ten": 5
+   },
+   "expect": {
+    "n.first": 7600
+   }
+  },
+  {
+   "name": "EMI: lender funds 80% of on-road 11,60,000 = 9,28,000, less than price − down payment 9,60,000, so you pay 32,000 more; EMI on 9,28,000 = 19489.73",
+   "in": {
+    "ex": 1000000,
+    "rto": 100000,
+    "ins": 40000,
+    "acc": 20000,
+    "dp": 200000,
+    "rate": 9.5,
+    "ten": 5,
+    "ltv": 80
+   },
+   "expect": {
+    "n.loan": 928000,
+    "n.topUp": 32000,
+    "n.emi": 19490,
+    "n.upfront": 232000
+   }
+  },
+  {
+   "name": "EMI: 85% of the ex-showroom price 10,00,000 = 8,50,000 caps the loan; the other 1,10,000 is yours; EMI = 17851.58",
+   "in": {
+    "ex": 1000000,
+    "rto": 100000,
+    "ins": 40000,
+    "acc": 20000,
+    "dp": 200000,
+    "rate": 9.5,
+    "ten": 5,
+    "ltv": 85,
+    "ltvon": "ex"
+   },
+   "expect": {
+    "n.loan": 850000,
+    "n.topUp": 110000,
+    "n.emi": 17852,
+    "n.upfront": 310000
+   }
+  },
+  {
+   "name": "EMI: down payment 20% of 11,60,000 = 2,32,000, loan 9,28,000, EMI 19489.73",
+   "in": {
+    "ex": 1000000,
+    "rto": 100000,
+    "ins": 40000,
+    "acc": 20000,
+    "dp": 20,
+    "rate": 9.5,
+    "ten": 5,
+    "dpu": "pct"
+   },
+   "expect": {
+    "n.dp": 232000,
+    "n.loan": 928000,
+    "n.emi": 19490
+   }
+  },
+  {
+   "name": "EMI: 1% fee on 9,60,000 = 9,600 deducted: you receive 9,50,400 but repay on 9,60,000; EMI 20161.79; the rate that repays 9,50,400 with those EMIs is 9.933% (solved to the paisa by bisection)",
+   "in": {
+    "ex": 1000000,
+    "rto": 100000,
+    "ins": 40000,
+    "acc": 20000,
+    "dp": 200000,
+    "rate": 9.5,
+    "ten": 5,
+    "pf": 1
+   },
+   "expect": {
+    "n.fee": 9600,
+    "n.net": 950400,
+    "n.P": 960000,
+    "n.emi": 20162,
+    "n.apr": 9.93,
+    "n.upfront": 209600,
+    "n.borrow": 259307
+   }
+  },
+  {
+   "name": "EMI: the same 9,600 fee added to the loan: EMI on 9,69,600 = 20363.40; you receive 9,60,000, effective rate 9.928%; day-one cash 2,00,000",
+   "in": {
+    "ex": 1000000,
+    "rto": 100000,
+    "ins": 40000,
+    "acc": 20000,
+    "dp": 200000,
+    "rate": 9.5,
+    "ten": 5,
+    "pf": 1,
+    "pfm": "add"
+   },
+   "expect": {
+    "n.P": 969600,
+    "n.net": 960000,
+    "n.emi": 20363,
+    "n.apr": 9.93,
+    "n.upfront": 200000,
+    "n.interest": 252204
+   }
+  },
+  {
+   "name": "EMI: fee of ₹12,000 in rupees paid separately: EMI unchanged, day-one cash 2,12,000, effective rate 10.042%",
+   "in": {
+    "ex": 1000000,
+    "rto": 100000,
+    "ins": 40000,
+    "acc": 20000,
+    "dp": 200000,
+    "rate": 9.5,
+    "ten": 5,
+    "pf": 12000,
+    "pfu": "amt",
+    "pfm": "sep"
+   },
+   "expect": {
+    "n.fee": 12000,
+    "n.upfront": 212000,
+    "n.emi": 20162,
+    "n.apr": 10.04
+   }
+  },
+  {
+   "name": "EMI: tenure in months: ₹5,00,000 at 10% for 36 months: 4,166.67 × 1.34818 / 0.34818 = 16133.59; interest 80809",
+   "in": {
+    "ex": 500000,
+    "rate": 10,
+    "ten": 36,
+    "unit": "m",
+    "ltv": 100
+   },
+   "expect": {
+    "n.emi": 16134,
+    "n.interest": 80809,
+    "n.months": 36
+   }
+  },
+  {
+   "name": "EMI: two-wheeler, rate, tenure and loan share left blank use the examples 12%, 36 months, 90%: on-road 1,05,000, down 10,000, loan 94500, EMI 3138.75",
+   "in": {
+    "vt": "two",
+    "ex": 90000,
+    "rto": 10000,
+    "ins": 5000,
+    "dp": 10000
+   },
+   "expect": {
+    "n.loan": 94500,
+    "n.emi": 3139,
+    "n.months": 36,
+    "sub": "~example"
+   }
+  },
+  {
+   "name": "EMI: 0%% rate, ₹10,00,000 over 24 months = 41,666.67, no interest",
+   "in": {
+    "ex": 1000000,
+    "rate": 0,
+    "ten": 24,
+    "unit": "m",
+    "ltv": 100
+   },
+   "expect": {
+    "n.emi": 41667,
+    "n.interest": 0,
+    "n.apr": 0
+   }
+  },
+  {
+   "name": "EMI: down payment covering the price asks no loan",
+   "in": {
+    "ex": 500000,
+    "dp": 500000
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~no loan"
+   }
+  },
+  {
+   "name": "EMI: 11 years is over the 10-year limit",
+   "in": {
+    "ex": 500000,
+    "ten": 11
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~10 years"
+   }
+  },
+  {
+   "name": "EMI: what-if chips: +1% rate gives EMI 20634.14; 12 months longer: EMI 17543.70 and interest 303147",
+   "in": {
+    "ex": 1000000,
+    "rto": 100000,
+    "ins": 40000,
+    "acc": 20000,
+    "dp": 200000,
+    "rate": 9.5,
+    "ten": 5
+   },
+   "expect": {
+    "n.chipRateUp": 20634,
+    "n.chipLong": 17544,
+    "n.chipInt": 303147,
+    "html": "~Rate +1%"
+   }
+  },
+  {
+   "name": "EMI: the table holds every EMI plus a subtotal row a year: 60 + 5 rows, closing balance of the last row is 0, and the CSV has a header and 60 rows",
+   "eval": "(function(){var r=TB.calc['vehicle-loan-emi-calculator'](Object.assign(TB.T.read(document.getElementById('tf')),{ex:1000000,rto:100000,ins:40000,acc:20000,dp:200000,rate:9.5,ten:5,_given:{ex:true,rate:true,ten:true,dp:true}}));var rs=r.table.rows;var last=rs[rs.length-2];var sub=rs[rs.length-1];return (rs.length===65&&Math.abs(last[5])<0.01&&sub.cls==='hi'&&Math.abs(r.table.foot[3]-249707)<2&&r.csv.length===61)||JSON.stringify([rs.length,last,sub,r.csv.length]);})()"
+  },
+  {
+   "name": "Elig: nothing typed, no result yet",
+   "eval": "LT(\"vehicle-loan-eligibility-calculator\",{},{\"empty\": true})"
+  },
+  {
+   "name": "Elig: ₹80,000 income, ₹8,000 EMIs, 50% limit: room 40,000 − 8,000 = 32,000; loan = 32,000 × (1 − 1.0079167^−60) / 0.0079167 = 1523674; price = loan / 0.85 = 1792558",
+   "eval": "LT(\"vehicle-loan-eligibility-calculator\",{\"inc\": 80000, \"emis\": 8000, \"foir\": 50, \"rate\": 9.5, \"ten\": 5, \"ltv\": 85, \"dp\": 200000},{\"n.maxEmi\": 32000, \"n.maxLoan\": 1523674, \"n.maxPrice\": 1792558, \"n.needDp\": 268884})"
+  },
+  {
+   "name": "Elig: with no down payment the lender's 85% share sets the price: loan / 0.85 = 1792558",
+   "eval": "LT(\"vehicle-loan-eligibility-calculator\",{\"inc\": 80000, \"emis\": 8000, \"foir\": 50, \"rate\": 9.5, \"ten\": 5, \"ltv\": 85},{\"n.maxPrice\": 1792558, \"n.needDp\": 268884})"
+  },
+  {
+   "name": "Elig: a co-applicant earning 40,000 lifts the room to 60,000 − 8,000 = 52,000 and the loan to 2475971",
+   "eval": "LT(\"vehicle-loan-eligibility-calculator\",{\"inc\": 80000, \"co\": 40000, \"emis\": 8000, \"foir\": 50, \"rate\": 9.5, \"ten\": 5, \"ltv\": 85},{\"n.income\": 120000, \"n.maxEmi\": 52000, \"n.maxLoan\": 2475971})"
+  },
+  {
+   "name": "Elig: EMIs of 45,000 against room of 40,000 leave nothing",
+   "eval": "LT(\"vehicle-loan-eligibility-calculator\",{\"inc\": 80000, \"emis\": 45000, \"foir\": 50},{\"n.maxEmi\": 0, \"n.maxLoan\": 0, \"verdict\": \"~No room\"})"
+  },
+  {
+   "name": "Elig: two-wheeler on ₹50,000 income, 40% limit, blank rate and tenure take the examples 12% and 36 months: loan 602150",
+   "eval": "LT(\"vehicle-loan-eligibility-calculator\",{\"vt\": \"two\", \"inc\": 50000, \"foir\": 40},{\"n.maxEmi\": 20000, \"n.maxLoan\": 602150, \"n.months\": 36, \"sub\": \"~12%\"})"
+  },
+  {
+   "name": "Elig: rule of thumb 20/4/10: 10% of 80,000 = 8,000 EMI over 48 months at 9.5% = loan 318432, price = loan / 0.8 = 398039",
+   "eval": "LT(\"vehicle-loan-eligibility-calculator\",{\"inc\": 80000, \"emis\": 8000, \"foir\": 50, \"rate\": 9.5, \"ten\": 5},{\"n.capEmi\": 8000, \"n.ruleLoan\": 318432, \"n.rulePrice\": 398039})"
+  },
+  {
+   "name": "Elig: the rule's three numbers can be edited: 15% down, 3 years, 7.5% of income gives EMI 6,000 over 36 months, loan 187307, price loan / 0.85",
+   "eval": "LT(\"vehicle-loan-eligibility-calculator\",{\"inc\": 80000, \"foir\": 50, \"rate\": 9.5, \"ten\": 5, \"rdp\": 15, \"rten\": 3, \"rcap\": 7.5},{\"n.capEmi\": 6000, \"n.ruleLoan\": 187307, \"n.rulePrice\": 220361})"
+  },
+  {
+   "name": "Elig: a ₹12,00,000 price with ₹2,00,000 down: loan 10,00,000, EMI 21001.86 is within the 32,000 limit but 2,00,000 is 16.7% down (rule wants 20), 5 years is over 4, and EMI is over 10% of income",
+   "eval": "LT(\"vehicle-loan-eligibility-calculator\",{\"inc\": 80000, \"emis\": 8000, \"foir\": 50, \"rate\": 9.5, \"ten\": 5, \"ltv\": 85, \"dp\": 200000, \"price\": 1200000},{\"n.chkLoan\": 1000000, \"n.chkEmi\": 21002, \"n.ok\": \"1000\"})"
+  },
+  {
+   "name": "Elig: foir over 100 asks again",
+   "eval": "LT(\"vehicle-loan-eligibility-calculator\",{\"inc\": 80000, \"foir\": 120},{\"empty\": true, \"emptySub\": \"~1 to 100\"})"
+  },
+  {
+   "name": "Flat: nothing typed, no result yet",
+   "eval": "LT(\"flat-vs-reducing-rate-calculator\",{},{\"empty\": true})"
+  },
+  {
+   "name": "Flat: ₹8,00,000 at 7% flat for 5 years: interest 8,00,000 × 0.07 × 5 = 2,80,000, EMI 10,80,000 / 60 = 18,000; the reducing rate that gives 18,000 is 12.504%",
+   "eval": "LT(\"flat-vs-reducing-rate-calculator\",{\"mode\": \"flat\", \"amt\": 800000, \"rate\": 7, \"ten\": 5},{\"n.emi\": 18000, \"n.interest\": 280000, \"n.red\": 12.504, \"n.flat\": 7, \"n.paid\": 1080000})"
+  },
+  {
+   "name": "Flat: read as a reducing rate, 7% on the same loan would give EMI 15840.96 and interest 150458 instead of 2,80,000",
+   "eval": "LT(\"flat-vs-reducing-rate-calculator\",{\"mode\": \"flat\", \"amt\": 800000, \"rate\": 7, \"ten\": 5},{\"n.otherEmi\": 15841, \"n.other\": 150458})"
+  },
+  {
+   "name": "Flat: 10% reducing on ₹8,00,000 for 5 years: EMI 16997.64, interest 219858, which is a flat rate of 5.496%",
+   "eval": "LT(\"flat-vs-reducing-rate-calculator\",{\"mode\": \"red\", \"amt\": 800000, \"rate\": 10, \"ten\": 5},{\"n.emi\": 16998, \"n.interest\": 219858, \"n.flat\": 5.496, \"n.red\": 10})"
+  },
+  {
+   "name": "Flat: 1% fee (8,000) and 3,000 upfront: you receive 7,89,000... less 11,000 = 7,89,000; the yearly rate that repays 7,89,000 with 18,000 × 60 is 13.118%",
+   "eval": "LT(\"flat-vs-reducing-rate-calculator\",{\"mode\": \"flat\", \"amt\": 800000, \"rate\": 7, \"ten\": 5, \"pf\": 1, \"oth\": 3000},{\"n.net\": 789000, \"n.fee\": 11000, \"n.apr\": 13.118},0.001)"
+  },
+  {
+   "name": "Flat: tenure in months, 9% reducing for 36 months on 5,00,000: EMI 15899.87",
+   "eval": "LT(\"flat-vs-reducing-rate-calculator\",{\"mode\": \"red\", \"amt\": 500000, \"rate\": 9, \"ten\": 36, \"unit\": \"m\"},{\"n.emi\": 15900, \"n.months\": 36})"
+  },
+  {
+   "name": "Flat: 0%% either way is the loan / months = 13,333; flat and reducing both 0",
+   "eval": "LT(\"flat-vs-reducing-rate-calculator\",{\"mode\": \"flat\", \"amt\": 800000, \"rate\": 0, \"ten\": 5},{\"n.emi\": 13333, \"n.red\": 0, \"n.interest\": 0})"
+  },
+  {
+   "name": "Flat: effective yearly rate of 12.504% nominal is (1 + 0.012504/... ) — (1 + 0.125041/12)^12 − 1 = 13.25%",
+   "eval": "LT(\"flat-vs-reducing-rate-calculator\",{\"mode\": \"flat\", \"amt\": 800000, \"rate\": 7, \"ten\": 5},{\"n.effy\": 13.25},0.011)"
+  },
+  {
+   "name": "Flat: fees as large as the loan are refused",
+   "eval": "LT(\"flat-vs-reducing-rate-calculator\",{\"mode\": \"flat\", \"amt\": 10000, \"rate\": 7, \"ten\": 2, \"pf\": 5000, \"pfu\": \"amt\", \"oth\": 6000},{\"empty\": true, \"emptySub\": \"~as large as the loan\"})"
+  },
+  {
+   "name": "Flat: the schedule table ends with nothing owed",
+   "eval": "LT(\"flat-vs-reducing-rate-calculator\",{\"mode\": \"flat\", \"amt\": 800000, \"rate\": 7, \"ten\": 5},{\"n.last\": 0})"
+  },
+  {
+   "name": "Down: nothing typed, no result yet",
+   "eval": "LT(\"vehicle-down-payment-planner\",{},{\"empty\": true})"
+  },
+  {
+   "name": "Down: ₹1,00,000 at 6% (0.5% a month) for 18 months + 20,000 a month: 1,00,000 × 1.005^18 + 20,000 × (1.005^18 − 1)/0.005 = 485109; price 12,00,000 × 1.03^1.5 = 1254403; loan 769294; EMI 16156.61",
+   "eval": "LT(\"vehicle-down-payment-planner\",{\"price\": 1200000, \"infl\": 3, \"mo\": 18, \"sav\": 100000, \"ms\": 20000, \"ret\": 6, \"rate\": 9.5, \"ten\": 5, \"ltv\": 100},{\"n.dp\": 485109, \"n.price\": 1254403, \"n.loan\": 769294, \"n.emi\": 16157, \"n.int\": 200102})"
+  },
+  {
+   "name": "Down: buying now with ₹1,00,000 down: loan 11,00,000, EMI 23102.05, interest 286123",
+   "eval": "LT(\"vehicle-down-payment-planner\",{\"price\": 1200000, \"infl\": 3, \"mo\": 18, \"sav\": 100000, \"ms\": 20000, \"ret\": 6, \"rate\": 9.5, \"ten\": 5, \"ltv\": 100},{\"n.nowLoan\": 1100000, \"n.nowEmi\": 23102, \"n.nowInt\": 286123})"
+  },
+  {
+   "name": "Down: waiting saves 86020 of interest; price plus interest is 1454505 against 1486123",
+   "eval": "LT(\"vehicle-down-payment-planner\",{\"price\": 1200000, \"infl\": 3, \"mo\": 18, \"sav\": 100000, \"ms\": 20000, \"ret\": 6, \"rate\": 9.5, \"ten\": 5, \"ltv\": 100},{\"n.saved\": 86020, \"n.extra\": -31617})"
+  },
+  {
+   "name": "Down: no return, no price rise: 25,000 a month for 12 months = 3,00,000 on 12,00,000; loan 9,00,000",
+   "eval": "LT(\"vehicle-down-payment-planner\",{\"price\": 1200000, \"mo\": 12, \"ms\": 25000, \"rate\": 9.5, \"ten\": 5, \"ltv\": 100},{\"n.dp\": 300000, \"n.price\": 1200000, \"n.loan\": 900000, \"n.emi\": 18902})"
+  },
+  {
+   "name": "Down: months to a 20%% down payment (2,40,000) saving 20,000 a month from nothing and no return = 12 months",
+   "eval": "LT(\"vehicle-down-payment-planner\",{\"price\": 1200000, \"mo\": 24, \"ms\": 20000, \"rate\": 9.5, \"ten\": 5, \"ltv\": 100},{\"n.reach\": 12})"
+  },
+  {
+   "name": "Down: savings beyond the price cover it all: no loan",
+   "eval": "LT(\"vehicle-down-payment-planner\",{\"price\": 500000, \"mo\": 6, \"sav\": 600000},{\"n.loan\": 0, \"n.emi\": 0, \"n.dp\": 500000, \"sub\": \"~no loan\"})"
+  },
+  {
+   "name": "Down: lender funds 80%% so at least 2,40,000 must be paid up front; savings of 1,00,000 + 10,000 × 6 = 1,60,000 are 80,000 short",
+   "eval": "LT(\"vehicle-down-payment-planner\",{\"price\": 1200000, \"mo\": 6, \"sav\": 100000, \"ms\": 10000, \"rate\": 9.5, \"ten\": 5, \"ltv\": 80},{\"n.top\": 80000, \"n.loan\": 960000})"
+  },
+  {
+   "name": "Down: buying now (0 months) gives one row in the table",
+   "eval": "LT(\"vehicle-down-payment-planner\",{\"price\": 1200000, \"mo\": 0, \"sav\": 200000, \"rate\": 9.5, \"ten\": 5, \"ltv\": 100},{\"n.rows\": 1, \"n.loan\": 1000000})"
+  },
+  {
+   "name": "Down: 5 comparison rows for 24 months: now, 6, 12, 18, 24",
+   "eval": "LT(\"vehicle-down-payment-planner\",{\"price\": 1200000, \"mo\": 24, \"sav\": 100000, \"ms\": 10000, \"ret\": 5, \"rate\": 9.5, \"ten\": 5, \"ltv\": 100},{\"n.rows\": 5})"
+  },
+  {
+   "name": "Down: no months and no date asks for them",
+   "eval": "LT(\"vehicle-down-payment-planner\",{\"price\": 1200000},{\"empty\": true, \"emptySub\": \"~months\"})"
+  }
+ ]
+}

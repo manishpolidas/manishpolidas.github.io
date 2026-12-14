@@ -262,7 +262,7 @@ def _offers(ui):
             ])),
             ("Things to know", ui.bullets([
                 "<b>Flat rates look low.</b> Interest on the full loan for the whole tenure is about 1.8 times the reducing "
-                "rate on a long loan: see the " + ui.tool("emi-calculator", "EMI calculator") + " for the reducing-rate sums.",
+                "rate on a long loan: convert it with the " + ui.tool("flat-vs-reducing-rate-calculator", "flat vs reducing rate calculator") + ", and see the " + ui.tool("vehicle-loan-emi-calculator", "vehicle loan EMI calculator") + " for the reducing-rate sums.",
                 "<b>Insurance.</b> If you would buy the cover anyway, put the same premium on every offer or none; only the "
                 "extra over what you would pay elsewhere is a cost of the offer.",
                 "<b>Fees and terms vary.</b> Processing and documentation fees, prepayment charges and discount terms "

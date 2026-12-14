@@ -275,7 +275,7 @@ def _flat(ui):
             _more(ui, "flat-vs-reducing-rate-calculator"),
             ("Questions", ui.faq([
                 ("Is a flat rate cheaper than a reducing rate?", "Only if the numbers are much lower. A flat rate is worth "
-                 "roughly 1.7 to 2 times as much as the same number on a reducing balance for a multi-year loan, so compare "
+                 "roughly 1.7 to 1.9 times as much as the same number on a reducing balance for a loan of 2 to 7 years, so compare "
                  "after converting."),
                 ("Which should I compare?", "The yearly rate with fees (APR), on the same tenure. It puts every offer on one scale."),
                 ("Why does the APR differ from the reducing rate?", "Because fees shrink the cash you receive while the EMI stays "

@@ -1,0 +1,204 @@
+{
+ "page": "vehicle-loan-balance-transfer-calculator/",
+ "fn": "vehicle-loan-balance-transfer-calculator",
+ "cases": [
+  {
+   "name": "BT: ₹4L at 12% for 36 months, EMI 13,286; new 9.5% over 36 months, EMI 12,813; costs: 3% foreclosure 12,000 + 1% fee 4,000, each + 18% GST = 18,880, + 3,000 other = 21,880",
+   "in": {
+    "out": 400000,
+    "rate": 12,
+    "left": 36,
+    "nrate": 9.5,
+    "pf": 1,
+    "fc": 3,
+    "oth": 3000
+   },
+   "expect": {
+    "n.e0": 13286,
+    "n.e1": 12813,
+    "n.costs": 21880,
+    "n.saving": -4868,
+    "n.be": -1,
+    "n.monthly": 473
+   }
+  },
+  {
+   "name": "BT: same, costs added to the new loan (4,21,880 borrowed), nothing paid upfront",
+   "in": {
+    "out": 400000,
+    "rate": 12,
+    "left": 36,
+    "nrate": 9.5,
+    "pf": 1,
+    "fc": 3,
+    "oth": 3000,
+    "fin": "added"
+   },
+   "expect": {
+    "n.e0": 13286,
+    "n.e1": 13514,
+    "n.costs": 21880,
+    "n.saving": -8220,
+    "n.be": -1,
+    "n.monthly": -228
+   }
+  },
+  {
+   "name": "BT: a 2% lower rate (10%) does not repay the costs: saving negative",
+   "in": {
+    "out": 400000,
+    "rate": 12,
+    "left": 36,
+    "nrate": 10,
+    "pf": 1,
+    "fc": 3,
+    "oth": 3000
+   },
+   "expect": {
+    "n.e0": 13286,
+    "n.e1": 12907,
+    "n.costs": 21880,
+    "n.saving": -8241,
+    "n.be": -1,
+    "n.monthly": 379
+   }
+  },
+  {
+   "name": "BT: stretching to 60 months lowers the EMI but the total is worse",
+   "in": {
+    "out": 400000,
+    "rate": 12,
+    "left": 36,
+    "nrate": 11,
+    "nten": 60,
+    "pf": 1,
+    "fc": 3,
+    "oth": 3000
+   },
+   "expect": {
+    "n.e0": 13286,
+    "n.e1": 8697,
+    "n.costs": 21880,
+    "n.saving": -65412,
+    "n.be": -1,
+    "n.monthly": 4589
+   }
+  },
+  {
+   "name": "BT: no foreclosure charge, no fee, 1.5% lower: pure rate saving",
+   "in": {
+    "out": 400000,
+    "rate": 12,
+    "left": 36,
+    "nrate": 10.5,
+    "pf": 0,
+    "fc": 0,
+    "oth": 0
+   },
+   "expect": {
+    "n.e0": 13286,
+    "n.e1": 13001,
+    "n.costs": 0,
+    "n.saving": 10251,
+    "n.be": 1,
+    "n.monthly": 285
+   }
+  },
+  {
+   "name": "BT: only 12 months left on ₹1.5L: fixed costs swamp the saving",
+   "in": {
+    "out": 150000,
+    "rate": 12,
+    "left": 12,
+    "nrate": 9,
+    "pf": 1,
+    "fc": 2,
+    "oth": 2000
+   },
+   "expect": {
+    "n.e0": 13327,
+    "n.e1": 13118,
+    "n.costs": 7310,
+    "n.saving": -4795,
+    "n.be": -1,
+    "n.monthly": 210
+   }
+  },
+  {
+   "name": "BT: bigger loan ₹8L, 60 months left, 14% to 10%: clearly worth it",
+   "in": {
+    "out": 800000,
+    "rate": 14,
+    "left": 60,
+    "nrate": 10,
+    "pf": 1,
+    "fc": 2,
+    "oth": 5000
+   },
+   "expect": {
+    "n.e0": 18615,
+    "n.e1": 16998,
+    "n.costs": 33320,
+    "n.saving": 63698,
+    "n.be": 21,
+    "n.monthly": 1617
+   }
+  },
+  {
+   "name": "BT: GST edited to 0 lowers the costs",
+   "in": {
+    "out": 400000,
+    "rate": 12,
+    "left": 36,
+    "nrate": 9.5,
+    "pf": 1,
+    "fc": 3,
+    "oth": 3000,
+    "gst": 0
+   },
+   "expect": {
+    "n.e0": 13286,
+    "n.e1": 12813,
+    "n.costs": 19000,
+    "n.saving": -1988,
+    "n.be": -1,
+    "n.monthly": 473
+   }
+  },
+  {
+   "name": "BT: rate gap needed for the base case is 3.23 points (new rate at which the saving is just zero)",
+   "in": {
+    "out": 400000,
+    "rate": 12,
+    "left": 36,
+    "nrate": 9.5,
+    "pf": 1,
+    "fc": 3,
+    "oth": 3000
+   },
+   "tol": 0.02,
+   "expect": {
+    "n.need": 3.23
+   }
+  },
+  {
+   "name": "BT: nothing typed",
+   "in": {},
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "BT: new rate left blank asks for it",
+   "in": {
+    "out": 400000,
+    "rate": 12,
+    "left": 36
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~new lender"
+   }
+  }
+ ]
+}

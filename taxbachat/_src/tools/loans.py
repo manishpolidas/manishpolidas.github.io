@@ -27,6 +27,9 @@ CSS = (
 )
 
 
+from tools import _veh_nav
+
+
 def _link(ui, slug, text):
     return ui.tool(slug, text)
 
@@ -63,6 +66,7 @@ def _emi(ui):
     return dict(
         slug="emi-calculator",
         group="money",
+        also=["vehicle"],
         order=12,
         name="EMI calculator",
         blurb="The EMI on any loan, the interest you pay year by year, and what a rate rise or a prepayment changes.",
@@ -449,6 +453,7 @@ def _car(ui):
     return dict(
         slug="car-loan-tax-calculator",
         group="money",
+        also=["vehicle"],
         order=18,
         name="Car loan tax calculator",
         blurb="The EMI and interest on a car loan, what business use lets you deduct, and buying against a car leased "
@@ -573,6 +578,7 @@ def _ev(ui):
     return dict(
         slug="ev-tax-benefit-calculator",
         group="money",
+        also=["vehicle"],
         order=20,
         name="EV tax benefit calculator",
         blurb="What an electric vehicle saves in tax: loan interest, an employer's EV, depreciation for business use, and "
@@ -644,6 +650,7 @@ def _ev(ui):
                 "<b>Road tax</b> and registration are state matters. Many states waive or cut them for EVs, for a limited "
                 "time: check your state's transport department.",
             ])),
+            _veh_nav.ev_tips(ui),
             ("Questions", ui.faq([
                 ("I took an EV loan in 2025. Is there a deduction?", "No. Only loans sanctioned between 1 April 2019 and "
                  "31 March 2023 qualify. You still gain through the 5% GST and any state road-tax waiver."),

@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 147,
+ "count": 157,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -33,6 +33,65 @@
    "empty": null
   },
   {
+   "slug": "vehicle-loan-emi-calculator",
+   "name": "Vehicle loan EMI calculator",
+   "group": "vehicle",
+   "blurb": "Build the on-road price, pick the down payment and see the EMI, the true cost of borrowing and every month’s schedule.",
+   "url": "https://manishpolidas.github.io/taxbachat/vehicle-loan-emi-calculator/",
+   "keywords": [
+    "vehicle loan emi",
+    "car loan emi",
+    "bike loan emi",
+    "two wheeler loan",
+    "on road price",
+    "down payment",
+    "loan to value",
+    "processing fee",
+    "used car loan",
+    "commercial vehicle loan",
+    "amortisation"
+   ],
+   "example": {
+    "ex": "1000000",
+    "rto": "100000",
+    "ins": "40000",
+    "acc": "20000",
+    "dp": "200000",
+    "rate": "9.5",
+    "ten": "5",
+    "pf": "1"
+   },
+   "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "vehicle-loan-eligibility-calculator",
+   "name": "Vehicle loan eligibility calculator",
+   "group": "vehicle",
+   "blurb": "How big a vehicle loan your income supports, the most you could pay for a vehicle, and a rule-of-thumb check on buying it.",
+   "url": "https://manishpolidas.github.io/taxbachat/vehicle-loan-eligibility-calculator/",
+   "keywords": [
+    "vehicle loan eligibility",
+    "car loan eligibility",
+    "how much car loan",
+    "foir",
+    "emi to income",
+    "co applicant",
+    "20/4/10 rule",
+    "two wheeler loan eligibility"
+   ],
+   "example": {
+    "inc": "80000",
+    "emis": "8000",
+    "foir": "50",
+    "rate": "9.5",
+    "ten": "5",
+    "ltv": "85",
+    "dp": "200000",
+    "price": "1200000"
+   },
+   "empty": "Enter your numbers to see the result."
+  },
+  {
    "slug": "missing-tax-benefits",
    "name": "Am I missing any tax benefits?",
    "group": "tax",
@@ -61,6 +120,60 @@
     "prem": "15000"
    },
    "empty": "Start with your salary. The more you fill in, the more breaks we can check."
+  },
+  {
+   "slug": "flat-vs-reducing-rate-calculator",
+   "name": "Flat vs reducing rate calculator",
+   "group": "vehicle",
+   "blurb": "Turn a dealer’s flat rate into the reducing rate it really is, or the other way round, with the EMI and the true rate after fees.",
+   "url": "https://manishpolidas.github.io/taxbachat/flat-vs-reducing-rate-calculator/",
+   "keywords": [
+    "flat rate to reducing rate",
+    "flat vs reducing",
+    "flat interest rate",
+    "reducing balance",
+    "apr",
+    "effective interest rate",
+    "two wheeler loan flat rate",
+    "processing fee",
+    "irr"
+   ],
+   "example": {
+    "amt": "800000",
+    "rate": "7",
+    "ten": "5",
+    "pf": "1",
+    "oth": "3000"
+   },
+   "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "vehicle-down-payment-planner",
+   "name": "Vehicle down payment planner",
+   "group": "vehicle",
+   "blurb": "Save for a vehicle: the down payment you will have by your date, the EMI it leaves, and buying now against waiting.",
+   "url": "https://manishpolidas.github.io/taxbachat/vehicle-down-payment-planner/",
+   "keywords": [
+    "down payment planner",
+    "car down payment",
+    "saving for a car",
+    "buy now or wait",
+    "sip for car",
+    "bike down payment",
+    "loan needed",
+    "vehicle savings plan"
+   ],
+   "example": {
+    "price": "1200000",
+    "infl": "3",
+    "mo": "18",
+    "sav": "100000",
+    "ms": "20000",
+    "ret": "6",
+    "rate": "9.5",
+    "ten": "5"
+   },
+   "empty": "Enter your numbers to see the result."
   },
   {
    "slug": "in-hand-salary-calculator",
@@ -690,6 +803,33 @@
    "empty": "Add a sale to see the gain and the tax."
   },
   {
+   "slug": "vehicle-loan-prepayment-calculator",
+   "name": "Vehicle loan prepayment calculator",
+   "group": "vehicle",
+   "blurb": "What a part-payment or foreclosure saves on a vehicle loan after the charges, the new EMI or tenure, and prepaying against investing.",
+   "url": "https://manishpolidas.github.io/taxbachat/vehicle-loan-prepayment-calculator/",
+   "keywords": [
+    "vehicle loan prepayment",
+    "car loan foreclosure",
+    "two wheeler loan part payment",
+    "reduce emi",
+    "reduce tenure",
+    "foreclosure charges",
+    "prepayment charge",
+    "lock-in",
+    "prepay or invest",
+    "car loan closure"
+   ],
+   "example": {
+    "out": "400000",
+    "left": "36",
+    "rate": "10",
+    "once": "100000",
+    "fee": "4"
+   },
+   "empty": "Enter your numbers to see the result."
+  },
+  {
    "slug": "gst-registration-checker",
    "name": "GST registration checker",
    "group": "business",
@@ -776,6 +916,34 @@
     "regime": "best",
     "food": "0",
     "kids": "1"
+   },
+   "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "vehicle-loan-balance-transfer-calculator",
+   "name": "Vehicle loan balance transfer calculator",
+   "group": "vehicle",
+   "blurb": "Whether moving a vehicle loan to a new lender pays after the fees and charges: monthly and total saving, break-even and the rate gap needed.",
+   "url": "https://manishpolidas.github.io/taxbachat/vehicle-loan-balance-transfer-calculator/",
+   "keywords": [
+    "vehicle loan balance transfer",
+    "car loan balance transfer",
+    "two wheeler loan transfer",
+    "refinance car loan",
+    "switch lender",
+    "lower interest rate",
+    "foreclosure charge",
+    "processing fee",
+    "break-even"
+   ],
+   "example": {
+    "out": "400000",
+    "left": "36",
+    "rate": "12",
+    "nrate": "9.5",
+    "pf": "1",
+    "fc": "3",
+    "oth": "3000"
    },
    "empty": "Enter your numbers to see the result."
   },
@@ -974,6 +1142,44 @@
     "regime": "new"
    },
    "empty": "Add your instalments and the redemption to see the gain and the tax."
+  },
+  {
+   "slug": "vehicle-loan-offer-comparison",
+   "name": "Vehicle loan offer comparison",
+   "group": "vehicle",
+   "blurb": "Up to four vehicle loan offers side by side: effective yearly cost from the actual cash flows, total outgo, and why a 0% scheme can cost interest.",
+   "url": "https://manishpolidas.github.io/taxbachat/vehicle-loan-offer-comparison/",
+   "keywords": [
+    "vehicle loan comparison",
+    "car loan offers",
+    "effective interest rate",
+    "flat vs reducing",
+    "zero interest scheme",
+    "0% finance",
+    "subvention",
+    "processing fee",
+    "bundled insurance",
+    "dealer discount",
+    "irr"
+   ],
+   "example": {
+    "price": "1000000",
+    "down": "200000",
+    "a_rate": "9.5",
+    "a_ten": "60",
+    "a_pf": "5000",
+    "a_disc": "40000",
+    "b_rate": "0",
+    "b_ten": "36",
+    "b_pf": "0",
+    "b_disc": "0",
+    "c_rt": "flat",
+    "c_rate": "6",
+    "c_ten": "60",
+    "c_pf": "5000",
+    "c_disc": "40000"
+   },
+   "empty": "Enter your numbers to see the result."
   },
   {
    "slug": "tax-loss-harvesting-calculator",
@@ -1497,6 +1703,39 @@
    "empty": "Enter your CTC and the month you joined."
   },
   {
+   "slug": "car-buy-lease-or-cash-calculator",
+   "name": "Buy, lease or pay cash for a vehicle",
+   "group": "vehicle",
+   "blurb": "The same car or two-wheeler three ways: pay cash, take a loan, or lease, with resale value and, for a salaried employee, the tax on an employer lease.",
+   "url": "https://manishpolidas.github.io/taxbachat/car-buy-lease-or-cash-calculator/",
+   "keywords": [
+    "car lease or buy",
+    "lease vs loan",
+    "cash vs car loan",
+    "buy or lease car",
+    "opportunity cost car",
+    "employer car lease",
+    "company car lease tax",
+    "two wheeler loan or cash",
+    "residual value",
+    "vehicle loan vs cash"
+   ],
+   "example": {
+    "type": "car",
+    "price": "1200000",
+    "yrs": "5",
+    "ret": "6",
+    "ins": "35000",
+    "maint": "15000",
+    "down": "240000",
+    "rate": "9.5",
+    "ten": "5",
+    "lease": "28000",
+    "lsec": "50000"
+   },
+   "empty": "Enter your numbers to see the result."
+  },
+  {
    "slug": "child-income-clubbing-calculator",
    "name": "Child income clubbing calculator",
    "group": "family",
@@ -1607,6 +1846,51 @@
    "empty": "Enter your numbers to see the result."
   },
   {
+   "slug": "ev-vs-petrol-cost-calculator",
+   "name": "EV against petrol, diesel and CNG cost",
+   "group": "vehicle",
+   "blurb": "Pick two to four fuels and compare cost per km, monthly running cost, break-even and the 5, 8 and 10-year total, with the loan EMI worked in.",
+   "url": "https://manishpolidas.github.io/taxbachat/ev-vs-petrol-cost-calculator/",
+   "keywords": [
+    "ev vs petrol",
+    "electric vs petrol cost",
+    "ev running cost",
+    "cng vs petrol",
+    "diesel vs petrol",
+    "cost per km",
+    "ev break even",
+    "electric car vs petrol car",
+    "electric scooter vs petrol scooter",
+    "battery replacement cost",
+    "ev loan"
+   ],
+   "example": {
+    "on_e": true,
+    "on_p": true,
+    "type": "car",
+    "km": "1000",
+    "lpct": "80",
+    "rate": "9.5",
+    "ten": "5",
+    "e_price": "1500000",
+    "e_eff": "6",
+    "e_home": "8",
+    "e_pub": "18",
+    "e_share": "80",
+    "e_maint": "8000",
+    "e_ins": "40000",
+    "e_res": "45",
+    "e_batt": "15000",
+    "p_price": "1200000",
+    "p_eff": "15",
+    "p_fuel": "100",
+    "p_maint": "15000",
+    "p_ins": "35000",
+    "p_res": "50"
+   },
+   "empty": "Enter your numbers to see the result."
+  },
+  {
    "slug": "relocation-allowance-calculator",
    "name": "Relocation allowance calculator",
    "group": "salary",
@@ -1640,6 +1924,48 @@
     "regime": "new"
    },
    "empty": "Enter the parts of your package to see what is taxable."
+  },
+  {
+   "slug": "vehicle-total-cost-of-ownership",
+   "name": "Vehicle total cost of ownership",
+   "group": "vehicle",
+   "blurb": "Every cost of owning a car or two-wheeler for N years: price, loan interest, insurance, fuel, upkeep, tyres, tolls and the fall in value, with the resale value left.",
+   "url": "https://manishpolidas.github.io/taxbachat/vehicle-total-cost-of-ownership/",
+   "keywords": [
+    "total cost of ownership",
+    "tco car",
+    "cost of owning a car",
+    "car running cost",
+    "cost per km car",
+    "monthly cost of a car",
+    "depreciation car",
+    "two wheeler running cost",
+    "car loan true cost"
+   ],
+   "example": {
+    "type": "car",
+    "price": "1000000",
+    "gst": "18",
+    "road": "10",
+    "reg": "15000",
+    "yrs": "5",
+    "down": "300000",
+    "rate": "9.5",
+    "ten": "5",
+    "fee": "0.5",
+    "ins": "38000",
+    "insdec": "8",
+    "km": "1000",
+    "eff": "15",
+    "fuel": "100",
+    "fuelup": "3",
+    "maint": "15000",
+    "maintup": "5",
+    "tyre": "24000",
+    "life": "40000",
+    "park": "2000"
+   },
+   "empty": "Enter your numbers to see the result."
   },
   {
    "slug": "it-employee-tax-planner",

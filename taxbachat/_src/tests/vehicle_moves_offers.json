@@ -1,0 +1,376 @@
+{
+ "page": "vehicle-loan-offer-comparison/",
+ "fn": "vehicle-loan-offer-comparison",
+ "cases": [
+  {
+   "name": "Offers: ₹10L car, ₹2L down. A reducing 9.5% 60 months (EMI 8,00,000 × 0.0079167 × 1.6049 ÷ 0.6049 = 16,801), B reducing 10.5% 60 months; no fees: effective cost equals the rate compounded monthly, 9.92% and 11.02%",
+   "in": {
+    "price": 1000000,
+    "down": 200000,
+    "a_rate": 9.5,
+    "a_ten": 60,
+    "b_rate": 10.5,
+    "b_ten": 60
+   },
+   "tol": 0.02,
+   "expect": {
+    "n.count": 2,
+    "n.loan": [
+     800000,
+     800000
+    ],
+    "n.emi": [
+     16801,
+     17195
+    ],
+    "n.apr": [
+     9.92,
+     11.02
+    ],
+    "n.outgo": [
+     1208089,
+     1231707
+    ],
+    "n.best": 1,
+    "n.cheap": 1
+   }
+  },
+  {
+   "name": "Offers: a 5,000 processing fee on A raises its effective cost above its rate",
+   "in": {
+    "price": 1000000,
+    "down": 200000,
+    "a_rate": 9.5,
+    "a_ten": 60,
+    "a_pf": 5000,
+    "b_rate": 9.5,
+    "b_ten": 60
+   },
+   "tol": 0.02,
+   "expect": {
+    "n.count": 2,
+    "n.loan": [
+     800000,
+     800000
+    ],
+    "n.emi": [
+     16801,
+     16801
+    ],
+    "n.apr": [
+     10.22,
+     9.92
+    ],
+    "n.outgo": [
+     1213089,
+     1208089
+    ],
+    "n.best": 2,
+    "n.cheap": 2
+   }
+  },
+  {
+   "name": "Offers: flat 6% for 60 months on ₹8L: EMI (8,00,000 + 8,00,000 × 6% × 5) ÷ 60 = 17,333, about 11.4% reducing, against reducing 10% (EMI 16,998)",
+   "in": {
+    "price": 1000000,
+    "down": 200000,
+    "a_rt": "flat",
+    "a_rate": 6,
+    "a_ten": 60,
+    "b_rate": 10,
+    "b_ten": 60
+   },
+   "tol": 0.02,
+   "expect": {
+    "n.count": 2,
+    "n.loan": [
+     800000,
+     800000
+    ],
+    "n.emi": [
+     17333,
+     16998
+    ],
+    "n.apr": [
+     11.4,
+     10.47
+    ],
+    "n.outgo": [
+     1240000,
+     1219858
+    ],
+    "n.best": 2,
+    "n.cheap": 2
+   }
+  },
+  {
+   "name": "Offers: 0% scheme for 36 months with no discount against 9% reducing with a ₹50,000 discount: the 0% loan is ₹8L, EMI 22,222, but effective cost is about 4.3% a year as ₹50,000 is forgone",
+   "in": {
+    "price": 1000000,
+    "down": 200000,
+    "a_rate": 0,
+    "a_ten": 36,
+    "a_disc": 0,
+    "b_rate": 9,
+    "b_ten": 60,
+    "b_disc": 50000
+   },
+   "tol": 0.02,
+   "expect": {
+    "n.count": 2,
+    "n.loan": [
+     800000,
+     750000
+    ],
+    "n.emi": [
+     22222,
+     15569
+    ],
+    "n.apr": [
+     4.32,
+     9.38
+    ],
+    "n.outgo": [
+     1000000,
+     1134126
+    ],
+    "n.best": 1,
+    "n.cheap": 1
+   }
+  },
+  {
+   "name": "Offers: three offers with fees; processing 6,000 and documentation 1,500 on C, ₹30,000 discount on A and C",
+   "in": {
+    "price": 1000000,
+    "down": 200000,
+    "a_rate": 9,
+    "a_ten": 48,
+    "a_disc": 30000,
+    "b_rate": 8.5,
+    "b_ten": 48,
+    "c_rate": 9,
+    "c_ten": 60,
+    "c_pf": 6000,
+    "c_df": 1500,
+    "c_disc": 30000
+   },
+   "tol": 0.02,
+   "expect": {
+    "n.count": 3,
+    "n.loan": [
+     770000,
+     800000,
+     770000
+    ],
+    "n.emi": [
+     19161,
+     19719,
+     15984
+    ],
+    "n.apr": [
+     9.38,
+     11.03,
+     9.84
+    ],
+    "n.outgo": [
+     1119751,
+     1146495,
+     1166536
+    ],
+    "n.best": 1,
+    "n.cheap": 1
+   }
+  },
+  {
+   "name": "Offers: bundled insurance ₹35,000 added to B's loan: loan ₹8,35,000 rather than ₹8L",
+   "in": {
+    "price": 1000000,
+    "down": 200000,
+    "a_rate": 9.5,
+    "a_ten": 60,
+    "b_rate": 9.5,
+    "b_ten": 60,
+    "b_ins": 35000,
+    "b_insm": "fin"
+   },
+   "tol": 0.02,
+   "expect": {
+    "n.count": 2,
+    "n.loan": [
+     800000,
+     835000
+    ],
+    "n.emi": [
+     16801,
+     17537
+    ],
+    "n.apr": [
+     9.92,
+     9.92
+    ],
+    "n.outgo": [
+     1208089,
+     1252193
+    ],
+    "n.best": 1,
+    "n.cheap": 1
+   }
+  },
+  {
+   "name": "Offers: insurance of ₹35,000 paid by you: loan unchanged, outgo up by ₹35,000",
+   "in": {
+    "price": 1000000,
+    "down": 200000,
+    "a_rate": 9.5,
+    "a_ten": 60,
+    "b_rate": 9.5,
+    "b_ten": 60,
+    "b_ins": 35000,
+    "b_insm": "paid"
+   },
+   "tol": 0.02,
+   "expect": {
+    "n.count": 2,
+    "n.loan": [
+     800000,
+     800000
+    ],
+    "n.emi": [
+     16801,
+     16801
+    ],
+    "n.apr": [
+     9.92,
+     9.92
+    ],
+    "n.outgo": [
+     1208089,
+     1243089
+    ],
+    "n.best": 1,
+    "n.cheap": 1
+   }
+  },
+  {
+   "name": "Offers: closing after month 24 with a 3% prepayment charge + 18% GST on the balance raises A's cost",
+   "in": {
+    "price": 1000000,
+    "down": 200000,
+    "a_rate": 9.5,
+    "a_ten": 60,
+    "a_pc": 3,
+    "b_rate": 9.5,
+    "b_ten": 60,
+    "hold": 24
+   },
+   "tol": 0.02,
+   "expect": {
+    "n.count": 2,
+    "n.loan": [
+     800000,
+     800000
+    ],
+    "n.emi": [
+     16801,
+     16801
+    ],
+    "n.apr": [
+     11.28,
+     9.92
+    ],
+    "n.outgo": [
+     1146310,
+     1127742
+    ],
+    "n.best": 2,
+    "n.cheap": 2
+   }
+  },
+  {
+   "name": "Offers: four offers, shortest tenure has the lowest total outgo",
+   "in": {
+    "price": 1000000,
+    "down": 200000,
+    "a_rate": 9,
+    "a_ten": 36,
+    "b_rate": 9,
+    "b_ten": 60,
+    "c_rate": 10,
+    "c_ten": 48,
+    "d_rate": 8.75,
+    "d_ten": 84
+   },
+   "tol": 0.02,
+   "expect": {
+    "n.count": 4,
+    "n.loan": [
+     800000,
+     800000,
+     800000,
+     800000
+    ],
+    "n.emi": [
+     25440,
+     16607,
+     20290,
+     12770
+    ],
+    "n.apr": [
+     9.38,
+     9.38,
+     10.47,
+     9.11
+    ],
+    "n.outgo": [
+     1115832,
+     1196401,
+     1173923,
+     1272679
+    ],
+    "n.best": 4,
+    "n.cheap": 1
+   }
+  },
+  {
+   "name": "Offers: one offer is not enough to compare",
+   "in": {
+    "price": 1000000,
+    "down": 200000,
+    "a_rate": 9,
+    "a_ten": 60
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~at least two offers"
+   }
+  },
+  {
+   "name": "Offers: price missing asks for it",
+   "in": {
+    "a_rate": 9,
+    "a_ten": 60,
+    "b_rate": 10,
+    "b_ten": 60
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~price"
+   }
+  },
+  {
+   "name": "Offers: discount and down payment covering the price leaves no loan",
+   "in": {
+    "price": 1000000,
+    "down": 1000000,
+    "a_rate": 9,
+    "a_ten": 60,
+    "b_rate": 10,
+    "b_ten": 60
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~loan comes to nothing"
+   }
+  }
+ ]
+}

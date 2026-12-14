@@ -27,6 +27,9 @@ CSS = (
 )
 
 
+from tools import _veh_nav
+
+
 def _link(ui, slug, text):
     return ui.tool(slug, text)
 
@@ -647,6 +650,7 @@ def _ev(ui):
                 "<b>Road tax</b> and registration are state matters. Many states waive or cut them for EVs, for a limited "
                 "time: check your state's transport department.",
             ])),
+            _veh_nav.ev_tips(ui),
             ("Questions", ui.faq([
                 ("I took an EV loan in 2025. Is there a deduction?", "No. Only loans sanctioned between 1 April 2019 and "
                  "31 March 2023 qualify. You still gain through the 5% GST and any state road-tax waiver."),

@@ -286,6 +286,7 @@ def _ev(ui):
                 + ui.tool("car-loan-tax-calculator", "car loan tax calculator") + ".",
                 "<b>GST</b> on the vehicle is part of the price you enter and varies with the vehicle.",
             ])),
+            _veh_nav.ev_tips(ui),
             ("Questions", ui.faq([
                 ("Is an EV cheaper to run?", "Per km, usually: electricity costs less per km than petrol, especially at home. "
                  "Whether it is cheaper to own depends on the price gap, how far you drive and the resale values you assume."),

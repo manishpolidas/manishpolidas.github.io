@@ -1,0 +1,200 @@
+{
+ "page": "car-buy-lease-or-cash-calculator/",
+ "fn": "car-buy-lease-or-cash-calculator",
+ "cases": [
+  {
+   "name": "Buy: nothing typed, no result yet",
+   "in": {},
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Buy: ₹12L car, ₹2.4L down, 9.5% 5y: loan 9,60,000, i=0.0079167, (1+i)^60=1.6572, EMI = 9,60,000×i×1.6572/0.6572 = 20,162; interest = 20,162×60 − 9,60,000 = 2,49,707; resale = 12L×0.85×0.88×0.9³ = 6,54,350; cash plain = 12L+1.75L+0.75L−6,54,350 = 7,95,650",
+   "in": {
+    "price": 1200000,
+    "down": 240000,
+    "rate": 9.5,
+    "ten": 5,
+    "yrs": 5,
+    "ret": 6,
+    "ins": 35000,
+    "maint": 15000,
+    "lease": 28000,
+    "lsec": 50000,
+    "linc": true
+   },
+   "expect": {
+    "n.emi": 20162,
+    "n.interest": 249707,
+    "n.resale": 654350,
+    "n.cashP": 795650,
+    "n.loanP": 1045357,
+    "n.leaseP": 1680000,
+    "n.win": "cash"
+   }
+  },
+  {
+   "name": "Buy: same case in today's rupees at 6% (each month's payment ÷ 1.06^(k/12))",
+   "in": {
+    "price": 1200000,
+    "down": 240000,
+    "rate": 9.5,
+    "ten": 5,
+    "yrs": 5,
+    "ret": 6,
+    "ins": 35000,
+    "maint": 15000,
+    "lease": 28000,
+    "lsec": 50000,
+    "linc": true
+   },
+   "expect": {
+    "n.cash": 932215,
+    "n.loan": 1019092,
+    "n.lease": 1466504,
+    "verdict": "~pay cash"
+   }
+  },
+  {
+   "name": "Buy: a 0% return makes today's rupees equal the plain totals (cash 7,95,650)",
+   "in": {
+    "price": 1200000,
+    "down": 240000,
+    "rate": 9.5,
+    "ten": 5,
+    "yrs": 5,
+    "ret": 0,
+    "ins": 35000,
+    "maint": 15000,
+    "lease": 28000,
+    "lsec": 50000,
+    "linc": true
+   },
+   "expect": {
+    "n.cash": 795650,
+    "n.cashP": 795650,
+    "n.loan": 1045357,
+    "sub": "~earn 0% a year"
+   }
+  },
+  {
+   "name": "Buy: return at which cash and the loan cost the same today (bisection on the two present values)",
+   "in": {
+    "price": 1200000,
+    "down": 240000,
+    "rate": 9.5,
+    "ten": 5,
+    "ins": 35000,
+    "maint": 15000
+   },
+   "tol": 0.05,
+   "expect": {
+    "n.cross": 9.92
+   }
+  },
+  {
+   "name": "Buy: at a 12% return the loan beats cash",
+   "in": {
+    "price": 1200000,
+    "down": 240000,
+    "rate": 9.5,
+    "ten": 5,
+    "ret": 12,
+    "ins": 35000,
+    "maint": 15000
+   },
+   "expect": {
+    "n.cash": 1026996,
+    "n.loan": 986127,
+    "n.win": "loan"
+   }
+  },
+  {
+   "name": "Buy: resale typed as 50% of the price = 6,00,000",
+   "in": {
+    "price": 1200000,
+    "down": 240000,
+    "rate": 9.5,
+    "ten": 5,
+    "ins": 35000,
+    "maint": 15000,
+    "resale": 50
+   },
+   "expect": {
+    "n.resale": 600000,
+    "n.cashP": 850000
+   }
+  },
+  {
+   "name": "Buy: 7-year loan compared over 5: balance after 60 EMIs is still owed, plus 2% closing charge and a 1% fee on 9,60,000",
+   "in": {
+    "price": 1200000,
+    "down": 240000,
+    "rate": 9.5,
+    "ten": 7,
+    "ins": 35000,
+    "maint": 15000,
+    "fore": 2,
+    "fee": 1
+   },
+   "expect": {
+    "n.emi": 15690,
+    "n.bal": 341727,
+    "n.loanP": 1135224,
+    "n.loan": 1056977
+   }
+  },
+  {
+   "name": "Buy: two-wheeler ₹1L, ₹20,000 down, 11%, tenure blank so the example 3 years is used, over 3 years: EMI = 80,000×0.0091667×1.3899/0.3899 = 2,619",
+   "in": {
+    "type": "two",
+    "price": 100000,
+    "down": 20000,
+    "rate": 11,
+    "yrs": 3,
+    "ins": 3000,
+    "maint": 3500
+   },
+   "expect": {
+    "n.emi": 2619,
+    "n.resale": 72072,
+    "n.cashP": 47428,
+    "n.loan": 63894
+   }
+  },
+  {
+   "name": "Buy: down payment above the price is refused",
+   "in": {
+    "price": 500000,
+    "down": 600000,
+    "rate": 9
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~can’t be more than the price"
+   }
+  },
+  {
+   "name": "Buy: no rate typed means no loan, only cash and the lease are compared",
+   "in": {
+    "price": 1200000,
+    "down": 240000,
+    "lease": 28000,
+    "linc": true,
+    "lsec": 0,
+    "ins": 35000,
+    "maint": 15000
+   },
+   "eval": "(function(){var f=document.getElementById('tf');var v=TB.T.read(f);Object.assign(v,{price:1200000,lease:28000,linc:true});var r=TB.calc['car-buy-lease-or-cash-calculator'](v);return r.n.loan===undefined&&r.n.lease>0&&r.table.head.length===3||JSON.stringify(r.table.head)})()"
+  },
+  {
+   "name": "Buy: employer lease ₹30,000 a month, salary ₹24L: perquisite ₹5,000 a month (rule 15(3), employer pays, small car); tax saved equals tax(salary) − tax(salary − 3,60,000 + 60,000) in each regime",
+   "eval": "(function(){var f=document.getElementById('tf');var v=TB.T.read(f);Object.assign(v,{price:1500000,lease:30000,lk:'emp',salary:2400000,oded:150000,linc:true,regime:'new'});var r=TB.calc['car-buy-lease-or-cash-calculator'](v);var C=TB.tax.compute;var nw=C({regime:'new',salary:2400000,dedOld:0}).total-C({regime:'new',salary:2400000-360000+60000,dedOld:0}).total;var od=C({regime:'old',salary:2400000,dedOld:150000}).total-C({regime:'old',salary:2400000-360000+60000,dedOld:150000}).total;return (r.n.perq===5000&&Math.abs(r.n.saveNew-nw)<=1&&Math.abs(r.n.saveOld-od)<=1&&nw>0&&od>0)||JSON.stringify(r.n)+nw+' '+od})()"
+  },
+  {
+   "name": "Buy: employer lease, big engine, you pay private running, chauffeur: 3,000 + 3,000 = ₹6,000 a month",
+   "eval": "(function(){var f=document.getElementById('tf');var v=TB.T.read(f);Object.assign(v,{price:3000000,lease:60000,lk:'emp',salary:4000000,lpay:'you',cc:'big',drv:true});var r=TB.calc['car-buy-lease-or-cash-calculator'](v);return r.n.perq===6000||JSON.stringify(r.n)})()"
+  }
+ ]
+}

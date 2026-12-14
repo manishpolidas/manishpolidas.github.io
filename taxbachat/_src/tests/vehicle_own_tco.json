@@ -1,0 +1,287 @@
+{
+ "page": "vehicle-total-cost-of-ownership/",
+ "fn": "vehicle-total-cost-of-ownership",
+ "cases": [
+  {
+   "name": "TCO: nothing typed, no result yet",
+   "in": {},
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "TCO: on-road = 10,00,000 × 1.18 + 10% road tax 1,00,000 + 15,000 = 12,95,000; resale = 12,95,000 × 0.85 × 0.88 × 0.9 × 0.9 × 0.9 = 7,06,153",
+   "in": {
+    "type": "car",
+    "price": 1000000,
+    "gst": 18,
+    "road": 10,
+    "reg": 15000,
+    "yrs": 5,
+    "down": 300000,
+    "rate": 9.5,
+    "ten": 5,
+    "fee": 0.5,
+    "ins": 38000,
+    "insdec": 8,
+    "km": 1000,
+    "eff": 15,
+    "fuel": 100,
+    "fuelup": 3,
+    "maint": 15000,
+    "maintup": 5,
+    "tyre": 24000,
+    "life": 40000,
+    "park": 2000
+   },
+   "expect": {
+    "n.onroad": 1295000,
+    "n.resale": 706153,
+    "n.dep": 588847
+   }
+  },
+  {
+   "name": "TCO: EMI on 9,95,000 at 9.5% for 60 months: i = 0.0079167, EMI = 9,95,000 × i × 1.6572 ÷ 0.6572 = 20,897; interest 5 years + 0.5% fee 4,975",
+   "in": {
+    "type": "car",
+    "price": 1000000,
+    "gst": 18,
+    "road": 10,
+    "reg": 15000,
+    "yrs": 5,
+    "down": 300000,
+    "rate": 9.5,
+    "ten": 5,
+    "fee": 0.5,
+    "ins": 38000,
+    "insdec": 8,
+    "km": 1000,
+    "eff": 15,
+    "fuel": 100,
+    "fuelup": 3,
+    "maint": 15000,
+    "maintup": 5,
+    "tyre": 24000,
+    "life": 40000,
+    "park": 2000
+   },
+   "expect": {
+    "n.emi": 20897,
+    "n.interest": 263786
+   }
+  },
+  {
+   "name": "TCO: insurance 38,000 falling 8% a year: 38,000 × (1 + 0.92 + 0.92² + 0.92³ + 0.92⁴) = 1,61,936",
+   "in": {
+    "type": "car",
+    "price": 1000000,
+    "gst": 18,
+    "road": 10,
+    "reg": 15000,
+    "yrs": 5,
+    "down": 300000,
+    "rate": 9.5,
+    "ten": 5,
+    "fee": 0.5,
+    "ins": 38000,
+    "insdec": 8,
+    "km": 1000,
+    "eff": 15,
+    "fuel": 100,
+    "fuelup": 3,
+    "maint": 15000,
+    "maintup": 5,
+    "tyre": 24000,
+    "life": 40000,
+    "park": 2000
+   },
+   "expect": {
+    "n.ins": 161936
+   }
+  },
+  {
+   "name": "TCO: fuel 12,000 km ÷ 15 × ₹100 = 80,000 in year 1, rising 3% a year = 4,24,731 over five years",
+   "in": {
+    "type": "car",
+    "price": 1000000,
+    "gst": 18,
+    "road": 10,
+    "reg": 15000,
+    "yrs": 5,
+    "down": 300000,
+    "rate": 9.5,
+    "ten": 5,
+    "fee": 0.5,
+    "ins": 38000,
+    "insdec": 8,
+    "km": 1000,
+    "eff": 15,
+    "fuel": 100,
+    "fuelup": 3,
+    "maint": 15000,
+    "maintup": 5,
+    "tyre": 24000,
+    "life": 40000,
+    "park": 2000
+   },
+   "expect": {
+    "n.fuel": 424731
+   }
+  },
+  {
+   "name": "TCO: upkeep 15,000 rising 5%, tyres 12,000 ÷ 40,000 × 24,000 = 7,200 a year, parking 24,000 a year",
+   "in": {
+    "type": "car",
+    "price": 1000000,
+    "gst": 18,
+    "road": 10,
+    "reg": 15000,
+    "yrs": 5,
+    "down": 300000,
+    "rate": 9.5,
+    "ten": 5,
+    "fee": 0.5,
+    "ins": 38000,
+    "insdec": 8,
+    "km": 1000,
+    "eff": 15,
+    "fuel": 100,
+    "fuelup": 3,
+    "maint": 15000,
+    "maintup": 5,
+    "tyre": 24000,
+    "life": 40000,
+    "park": 2000
+   },
+   "expect": {
+    "n.maint": 82884,
+    "n.tyre": 36000,
+    "n.park": 120000
+   }
+  },
+  {
+   "name": "TCO: total, cost a month and a km (total ÷ 60 months, ÷ 60,000 km)",
+   "in": {
+    "type": "car",
+    "price": 1000000,
+    "gst": 18,
+    "road": 10,
+    "reg": 15000,
+    "yrs": 5,
+    "down": 300000,
+    "rate": 9.5,
+    "ten": 5,
+    "fee": 0.5,
+    "ins": 38000,
+    "insdec": 8,
+    "km": 1000,
+    "eff": 15,
+    "fuel": 100,
+    "fuelup": 3,
+    "maint": 15000,
+    "maintup": 5,
+    "tyre": 24000,
+    "life": 40000,
+    "park": 2000
+   },
+   "tol": 0.01,
+   "expect": {
+    "n.total": 1678185,
+    "n.month": 27970,
+    "n.km": 27.97
+   }
+  },
+  {
+   "name": "TCO: cash paid out less resale equals the total (no loan left after 5 years)",
+   "in": {
+    "type": "car",
+    "price": 1000000,
+    "gst": 18,
+    "road": 10,
+    "reg": 15000,
+    "yrs": 5,
+    "down": 300000,
+    "rate": 9.5,
+    "ten": 5,
+    "fee": 0.5,
+    "ins": 38000,
+    "insdec": 8,
+    "km": 1000,
+    "eff": 15,
+    "fuel": 100,
+    "fuelup": 3,
+    "maint": 15000,
+    "maintup": 5,
+    "tyre": 24000,
+    "life": 40000,
+    "park": 2000
+   },
+   "expect": {
+    "n.cash": 2384338,
+    "n.bal": 0
+   }
+  },
+  {
+   "name": "TCO: on-road price typed (replaces the build-up), no loan, 3 years: dep 15,00,000 × (1 − 0.85×0.88×0.9) = 4,90,200; fuel 6,000 km ÷ 12 × 95 × 3 = 1,42,500; upkeep 30,000",
+   "in": {
+    "onroad": 1500000,
+    "price": 1,
+    "yrs": 3,
+    "km": 500,
+    "eff": 12,
+    "fuel": 95,
+    "maint": 10000
+   },
+   "expect": {
+    "n.onroad": 1500000,
+    "n.dep": 490200,
+    "n.fuel": 142500,
+    "n.total": 662700,
+    "n.emi": 0
+   }
+  },
+  {
+   "name": "TCO: two-wheeler ₹95,000 on the road, ₹15,000 down at 11%, tenure blank so the example 3 years, kept 2 years: EMI = 80,000 × 0.0091667 × 1.3899 ÷ 0.3899 = 2,614; balance owed at 24 months",
+   "in": {
+    "type": "two",
+    "onroad": 95000,
+    "yrs": 2,
+    "down": 15000,
+    "rate": 11,
+    "km": 600,
+    "eff": 45,
+    "fuel": 100,
+    "ins": 2000,
+    "maint": 2500
+   },
+   "expect": {
+    "n.emi": 2619,
+    "n.total": 73252,
+    "n.resale": 75240,
+    "n.bal": 29634
+   }
+  },
+  {
+   "name": "TCO: down payment above the on-road price is refused",
+   "in": {
+    "onroad": 100000,
+    "down": 200000,
+    "km": 500
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~can’t be more"
+   }
+  },
+  {
+   "name": "TCO: no kilometres typed asks for them",
+   "in": {
+    "onroad": 800000
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~kilometres"
+   }
+  }
+ ]
+}

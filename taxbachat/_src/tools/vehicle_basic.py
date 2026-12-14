@@ -5,6 +5,7 @@ The sums live in static/t/loan-lib.js (EMI and schedule) and static/t/veh-b-lib.
 """
 
 VERIFIED = "2026-12-14"
+from tools import _veh_nav
 HUB = "/taxbachat/calculators/vehicle-loans/"
 
 CSS = (
@@ -49,7 +50,7 @@ def _more(ui, skip):
     }
     items = [ui.tool(s, t) for s, t in names.items() if s != skip]
     return ("More on vehicle loans", ui.bullets(
-        [f"All of them are in the {_hub(ui)}: " + ", ".join(items) + "."]
+        [_veh_nav.line(ui, skip)[3:-4]]
         + ["Tax on a vehicle loan: business use is in the " + ui.tool("car-loan-tax-calculator", "car loan tax calculator")
            + " and electric vehicles in the " + ui.tool("ev-tax-benefit-calculator", "EV tax benefit calculator")
            + ". Prepaying or a rate change on any loan: the " + ui.tool("emi-calculator", "EMI calculator") + "."]))

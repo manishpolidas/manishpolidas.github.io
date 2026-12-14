@@ -1,3 +1,4 @@
+from tools import _veh_nav
 """Vehicle loans: the moves on a loan you have or are choosing: prepaying or foreclosing, moving it to another lender,
 and comparing offers.
 
@@ -95,6 +96,7 @@ def _prepay(ui):
                 "<b>Used for work?</b> If the vehicle earns you income, the interest may be a business expense: see the "
                 + ui.tool("car-loan-tax-calculator", "car loan tax calculator") + ".",
             ])),
+            ("More on vehicle loans", _veh_nav.line(ui, "vehicle-loan-prepayment-calculator")),
             ("Questions", ui.faq([
                 ("Should I cut the tenure or the EMI?", "Cutting the tenure saves more interest because the loan ends sooner. "
                  "Cut the EMI if you need the monthly room."),
@@ -174,6 +176,7 @@ def _bt(ui):
                 "<b>Compare other ways.</b> Part-paying from savings, in the "
                 + ui.tool("vehicle-loan-prepayment-calculator", "prepayment calculator") + ", can cut interest without a move.",
             ])),
+            ("More on vehicle loans", _veh_nav.line(ui, "vehicle-loan-balance-transfer-calculator")),
             ("Questions", ui.faq([
                 ("When does a balance transfer make sense?", "When the new rate is enough lower, the balance and the months left "
                  "are large enough, and the total saving after every cost is clearly positive. The rate-gap table shows what "
@@ -271,6 +274,7 @@ def _offers(ui):
                 "outgo. The result names both.",
                 "<b>Already have a loan?</b> See the " + ui.tool("vehicle-loan-balance-transfer-calculator", "balance transfer calculator") + ".",
             ])),
+            ("More on vehicle loans", _veh_nav.line(ui, "vehicle-loan-offer-comparison")),
             ("Questions", ui.faq([
                 ("What is the effective yearly cost?", "The yearly rate that makes the money the loan puts in your hands "
                  "equal to all your payments. It counts fees, flat-rate interest and a forgone discount, which the quoted "

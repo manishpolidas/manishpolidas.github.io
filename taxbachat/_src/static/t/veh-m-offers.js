@@ -44,9 +44,12 @@
       var byApr = os.slice().sort(function (a, b) { return a.apr - b.apr; }), byOut = os.slice().sort(function (a, b) { return a.outgo - b.outgo; });
       var best = byApr[0], cheap = byOut[0];
       var gapApr = byApr[1].apr - best.apr;
+      var tie = byApr.filter(function (o) { return Math.abs(o.apr - best.apr) < 0.00005 && Math.abs(o.outgo - best.outgo) < 1; });
       var verdict = "<em>" + best.name + "</em> is the cheapest at " + rt(best.apr) + " a year";
       var sub = cheap === best ? "It also has the lowest total outgo, " + T.money(cheap.outgo) + "." :
         "But " + cheap.name + " has the lowest total outgo, " + T.money(cheap.outgo) + ": a shorter tenure or a bigger discount can win on rupees even at a higher yearly cost.";
+      if (tie.length > 1) { var nm = tie.map(function (o) { return o.name; }); verdict = (nm.length > 2 ? nm.slice(0, -1).join(", ") + " and " + nm[nm.length - 1] : nm.join(" and ")) + " <em>cost the same</em>: " + rt(best.apr) + " a year";
+        sub = "Their yearly cost and total outgo match, so choose on service, prepayment terms or anything else that matters to you."; }
       var spread = byOut[os.length - 1].outgo - cheap.outgo;
 
       var cols = os.map(function (o) { return o.name; });

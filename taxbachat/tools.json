@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 154,
+ "count": 157,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -1703,6 +1703,39 @@
    "empty": "Enter your CTC and the month you joined."
   },
   {
+   "slug": "car-buy-lease-or-cash-calculator",
+   "name": "Buy, lease or pay cash for a vehicle",
+   "group": "vehicle",
+   "blurb": "The same car or two-wheeler three ways: pay cash, take a loan, or lease, with resale value and, for a salaried employee, the tax on an employer lease.",
+   "url": "https://manishpolidas.github.io/taxbachat/car-buy-lease-or-cash-calculator/",
+   "keywords": [
+    "car lease or buy",
+    "lease vs loan",
+    "cash vs car loan",
+    "buy or lease car",
+    "opportunity cost car",
+    "employer car lease",
+    "company car lease tax",
+    "two wheeler loan or cash",
+    "residual value",
+    "vehicle loan vs cash"
+   ],
+   "example": {
+    "type": "car",
+    "price": "1200000",
+    "yrs": "5",
+    "ret": "6",
+    "ins": "35000",
+    "maint": "15000",
+    "down": "240000",
+    "rate": "9.5",
+    "ten": "5",
+    "lease": "28000",
+    "lsec": "50000"
+   },
+   "empty": "Enter your numbers to see the result."
+  },
+  {
    "slug": "child-income-clubbing-calculator",
    "name": "Child income clubbing calculator",
    "group": "family",
@@ -1813,6 +1846,51 @@
    "empty": "Enter your numbers to see the result."
   },
   {
+   "slug": "ev-vs-petrol-cost-calculator",
+   "name": "EV against petrol, diesel and CNG cost",
+   "group": "vehicle",
+   "blurb": "Pick two to four fuels and compare cost per km, monthly running cost, break-even and the 5, 8 and 10-year total, with the loan EMI worked in.",
+   "url": "https://manishpolidas.github.io/taxbachat/ev-vs-petrol-cost-calculator/",
+   "keywords": [
+    "ev vs petrol",
+    "electric vs petrol cost",
+    "ev running cost",
+    "cng vs petrol",
+    "diesel vs petrol",
+    "cost per km",
+    "ev break even",
+    "electric car vs petrol car",
+    "electric scooter vs petrol scooter",
+    "battery replacement cost",
+    "ev loan"
+   ],
+   "example": {
+    "on_e": true,
+    "on_p": true,
+    "type": "car",
+    "km": "1000",
+    "lpct": "80",
+    "rate": "9.5",
+    "ten": "5",
+    "e_price": "1500000",
+    "e_eff": "6",
+    "e_home": "8",
+    "e_pub": "18",
+    "e_share": "80",
+    "e_maint": "8000",
+    "e_ins": "40000",
+    "e_res": "45",
+    "e_batt": "15000",
+    "p_price": "1200000",
+    "p_eff": "15",
+    "p_fuel": "100",
+    "p_maint": "15000",
+    "p_ins": "35000",
+    "p_res": "50"
+   },
+   "empty": "Enter your numbers to see the result."
+  },
+  {
    "slug": "relocation-allowance-calculator",
    "name": "Relocation allowance calculator",
    "group": "salary",
@@ -1846,6 +1924,48 @@
     "regime": "new"
    },
    "empty": "Enter the parts of your package to see what is taxable."
+  },
+  {
+   "slug": "vehicle-total-cost-of-ownership",
+   "name": "Vehicle total cost of ownership",
+   "group": "vehicle",
+   "blurb": "Every cost of owning a car or two-wheeler for N years: price, loan interest, insurance, fuel, upkeep, tyres, tolls and the fall in value, with the resale value left.",
+   "url": "https://manishpolidas.github.io/taxbachat/vehicle-total-cost-of-ownership/",
+   "keywords": [
+    "total cost of ownership",
+    "tco car",
+    "cost of owning a car",
+    "car running cost",
+    "cost per km car",
+    "monthly cost of a car",
+    "depreciation car",
+    "two wheeler running cost",
+    "car loan true cost"
+   ],
+   "example": {
+    "type": "car",
+    "price": "1000000",
+    "gst": "18",
+    "road": "10",
+    "reg": "15000",
+    "yrs": "5",
+    "down": "300000",
+    "rate": "9.5",
+    "ten": "5",
+    "fee": "0.5",
+    "ins": "38000",
+    "insdec": "8",
+    "km": "1000",
+    "eff": "15",
+    "fuel": "100",
+    "fuelup": "3",
+    "maint": "15000",
+    "maintup": "5",
+    "tyre": "24000",
+    "life": "40000",
+    "park": "2000"
+   },
+   "empty": "Enter your numbers to see the result."
   },
   {
    "slug": "it-employee-tax-planner",

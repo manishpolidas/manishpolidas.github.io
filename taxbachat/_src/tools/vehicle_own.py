@@ -30,18 +30,13 @@ GST_SRC = ("CBIC: GST rates on goods, including cars and electric vehicles",
            "https://cbic-gst.gov.in/gst-goods-services-rates.html")
 
 TYPES = [("car", "Car"), ("two", "Two-wheeler"), ("comm", "Commercial"), ("used", "Used")]
+from tools import _veh_nav
 HUB = "calculators/vehicle-loans/"
 
 
 def _near(ui, here):
-    """The vehicle loans hub and the built sibling tools, as one line."""
-    names = {"emi-calculator": "EMI calculator", "car-loan-tax-calculator": "car loan tax calculator",
-             "ev-tax-benefit-calculator": "EV tax benefit calculator",
-             "car-buy-lease-or-cash-calculator": "buy, lease or pay cash calculator",
-             "ev-vs-petrol-cost-calculator": "EV against petrol, diesel and CNG calculator",
-             "vehicle-total-cost-of-ownership": "total cost of ownership calculator"}
-    links = [ui.tool(s, n) for s, n in names.items() if s != here]
-    return (f'<p>This is part of <a href="{ui.BASE}{HUB}">Vehicle loans</a>. Related: ' + ", ".join(links) + ".</p>")
+    """The vehicle loans hub and every sibling tool, as one line."""
+    return _veh_nav.line(ui, here)
 
 
 def _type(ui):

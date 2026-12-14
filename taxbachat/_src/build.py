@@ -1748,6 +1748,9 @@ GROUPS = {
     "nri": ("NRIs and abroad", "nri", "Residential status, NRE and NRO, tax treaties, foreign tax credit and coming home."),
     "family": ("Family, seniors and retirement", "family", "Couples, parents, children, gifts, HUFs, seniors and pensions."),
     "money": ("Loans, homes and planning", "planning", "Home and car loans, rent or buy, TDS and TCS, goals and insurance."),
+    "vehicle": ("Vehicle loans", "vehicle-loans",
+                "Car, two-wheeler and EV loans: EMI, what you can borrow, the real interest rate, prepaying, refinancing, "
+                "lease or buy, and the tax angle."),
 }
 # Calculators built elsewhere in this file, listed in the hubs as well.
 PINNED = [

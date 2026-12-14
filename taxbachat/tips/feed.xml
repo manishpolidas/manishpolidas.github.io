@@ -5,8 +5,17 @@
 <link rel="self" type="application/atom+xml" href="https://manishpolidas.github.io/taxbachat/tips/feed.xml"/>
 <link rel="alternate" type="text/html" href="https://manishpolidas.github.io/taxbachat/tips/"/>
 <id>https://manishpolidas.github.io/taxbachat/tips/</id>
-<updated>2026-12-07T00:00:00+05:30</updated>
+<updated>2026-12-14T00:00:00+05:30</updated>
 <author><name>TaxBachat</name></author>
+<entry>
+<title>Your parents’ insurance has its own 80D limit</title>
+<link rel="alternate" type="text/html" href="https://manishpolidas.github.io/taxbachat/tips/#tip-parents-80d"/>
+<link rel="related" type="text/html" href="https://manishpolidas.github.io/taxbachat/parents-health-insurance-80d/"/>
+<id>https://manishpolidas.github.io/taxbachat/tips/week-2026-12-14</id>
+<updated>2026-12-14T00:00:00+05:30</updated>
+<published>2026-12-14T00:00:00+05:30</published>
+<summary type="text">A second limit of ₹25,000, or ₹50,000 if either parent is 60 or older, on top of your own. Information, not advice.</summary>
+</entry>
 <entry>
 <title>Health insurance premiums come off income</title>
 <link rel="alternate" type="text/html" href="https://manishpolidas.github.io/taxbachat/tips/#tip-health-80d"/>
@@ -69,14 +78,5 @@
 <updated>2026-10-26T00:00:00+05:30</updated>
 <published>2026-10-26T00:00:00+05:30</published>
 <summary type="text">A resident individual with taxable income up to ₹12 lakh pays no tax, which is ₹12.75 lakh of salary after the standard deduction. Information, not advice.</summary>
-</entry>
-<entry>
-<title>The standard deduction needs no bills</title>
-<link rel="alternate" type="text/html" href="https://manishpolidas.github.io/taxbachat/tips/#tip-standard-deduction"/>
-<link rel="related" type="text/html" href="https://manishpolidas.github.io/taxbachat/standard-deduction/"/>
-<id>https://manishpolidas.github.io/taxbachat/tips/week-2026-10-19</id>
-<updated>2026-10-19T00:00:00+05:30</updated>
-<published>2026-10-19T00:00:00+05:30</published>
-<summary type="text">₹75,000 off salary or pension in the new regime and ₹50,000 in the old. Nothing to prove or declare. Information, not advice.</summary>
 </entry>
 </feed>

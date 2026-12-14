@@ -63,6 +63,7 @@ def _emi(ui):
     return dict(
         slug="emi-calculator",
         group="money",
+        also=["vehicle"],
         order=12,
         name="EMI calculator",
         blurb="The EMI on any loan, the interest you pay year by year, and what a rate rise or a prepayment changes.",
@@ -449,6 +450,7 @@ def _car(ui):
     return dict(
         slug="car-loan-tax-calculator",
         group="money",
+        also=["vehicle"],
         order=18,
         name="Car loan tax calculator",
         blurb="The EMI and interest on a car loan, what business use lets you deduct, and buying against a car leased "
@@ -573,6 +575,7 @@ def _ev(ui):
     return dict(
         slug="ev-tax-benefit-calculator",
         group="money",
+        also=["vehicle"],
         order=20,
         name="EV tax benefit calculator",
         blurb="What an electric vehicle saves in tax: loan interest, an employer's EV, depreciation for business use, and "

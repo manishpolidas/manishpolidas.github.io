@@ -1,0 +1,294 @@
+{
+ "page": "vehicle-loan-prepayment-calculator/",
+ "fn": "vehicle-loan-prepayment-calculator",
+ "cases": [
+  {
+   "name": "Prepay: ₹4L at 10% over 36 months, EMI = 4,00,000 × 0.0083333 × 1.34818 ÷ 0.34818 = 12,907; interest 64,647. ₹1L now cuts the tenure: balance 3,00,000, ends in 26 EMIs, interest 34,842; saved 29,805; 4% + 18% GST charge = 4,720; break-even month 6",
+   "in": {
+    "out": 400000,
+    "left": 36,
+    "rate": 10,
+    "once": 100000,
+    "fee": 4
+   },
+   "expect": {
+    "n.saved": 29805,
+    "n.charges": 4720,
+    "n.net": 25085,
+    "n.months1": 26,
+    "n.interest1": 34842,
+    "n.be": 6,
+    "n.emi0": 12907,
+    "n.interest0": 64647
+   }
+  },
+  {
+   "name": "Prepay: same prepayment keeping the end date: new EMI = 3,00,000 over 36 months = 9,680; saved 16,162",
+   "in": {
+    "out": 400000,
+    "left": 36,
+    "rate": 10,
+    "once": 100000,
+    "fee": 4,
+    "mode": "emi"
+   },
+   "expect": {
+    "n.saved": 16162,
+    "n.charges": 4720,
+    "n.net": 11442,
+    "n.months1": 36,
+    "n.interest1": 48486,
+    "n.be": 7,
+    "n.emi1": 9680
+   }
+  },
+  {
+   "name": "Prepay: no charge means nothing to recoup, so no break-even month",
+   "in": {
+    "out": 400000,
+    "left": 36,
+    "rate": 10,
+    "once": 100000,
+    "fee": 0
+   },
+   "expect": {
+    "n.saved": 29805,
+    "n.charges": 0,
+    "n.net": 29805,
+    "n.months1": 26,
+    "n.interest1": 34842,
+    "n.be": -1
+   }
+  },
+  {
+   "name": "Prepay: ₹1L after EMI 12, month-12 balance is lower than start so less interest left to save",
+   "in": {
+    "out": 400000,
+    "left": 36,
+    "rate": 10,
+    "once": 100000,
+    "at": 12,
+    "fee": 4
+   },
+   "expect": {
+    "n.saved": 17952,
+    "n.charges": 4720,
+    "n.net": 13232,
+    "n.months1": 27,
+    "n.interest1": 46696,
+    "n.be": 18
+   }
+  },
+  {
+   "name": "Prepay: ₹5,000 extra every month from EMI 1 shortens the 36-month loan",
+   "in": {
+    "out": 400000,
+    "left": 36,
+    "rate": 10,
+    "mon": 5000,
+    "fee": 2
+   },
+   "expect": {
+    "n.saved": 20186,
+    "n.charges": 2874,
+    "n.net": 17312,
+    "n.months1": 25,
+    "n.interest1": 44461,
+    "n.be": 7
+   }
+  },
+  {
+   "name": "Prepay: ₹50,000 after every 12th EMI",
+   "in": {
+    "out": 400000,
+    "left": 36,
+    "rate": 10,
+    "yr": 50000,
+    "fee": 3
+   },
+   "expect": {
+    "n.saved": 12555,
+    "n.charges": 3540,
+    "n.net": 9015,
+    "n.months1": 28,
+    "n.interest1": 52093,
+    "n.be": 17
+   }
+  },
+  {
+   "name": "Prepay: close the loan after EMI 12 (foreclosure pays the balance then), 4% + GST on the balance",
+   "in": {
+    "out": 400000,
+    "left": 36,
+    "rate": 10,
+    "fore": 12,
+    "fee": 4
+   },
+   "expect": {
+    "n.saved": 30062,
+    "n.charges": 13202,
+    "n.net": 16860,
+    "n.months1": 12,
+    "n.interest1": 34586,
+    "n.be": 19
+   }
+  },
+  {
+   "name": "Prepay: lock-in of 6 months pushes a prepayment due now to after EMI 6",
+   "in": {
+    "out": 400000,
+    "left": 36,
+    "rate": 10,
+    "once": 100000,
+    "lock": 6,
+    "fee": 4
+   },
+   "expect": {
+    "n.saved": 23734,
+    "n.charges": 4720,
+    "n.net": 19014,
+    "n.months1": 27,
+    "n.interest1": 40913,
+    "n.be": 12
+   }
+  },
+  {
+   "name": "Prepay: GST edited to 12% on a 3% charge",
+   "in": {
+    "out": 400000,
+    "left": 36,
+    "rate": 10,
+    "once": 100000,
+    "fee": 3,
+    "gst": 12
+   },
+   "expect": {
+    "n.saved": 29805,
+    "n.charges": 3360,
+    "n.net": 26445,
+    "n.months1": 26,
+    "n.interest1": 34842,
+    "n.be": 4
+   }
+  },
+  {
+   "name": "Prepay: ₹20,000 after EMI 33 of the 36 loses to a 4% charge plus GST: saving is under the 944 charge, break-even never",
+   "in": {
+    "out": 400000,
+    "left": 36,
+    "rate": 10,
+    "once": 20000,
+    "at": 33,
+    "fee": 4
+   },
+   "expect": {
+    "n.saved": 441,
+    "n.charges": 944,
+    "n.net": -503,
+    "n.months1": 35,
+    "n.interest1": 64206,
+    "n.be": -1
+   }
+  },
+  {
+   "name": "Prepay: from the original ₹6L, 60 months at 10%, 24 paid: balance 395083, 36 left; ₹1L now",
+   "in": {
+    "src": "orig",
+    "orig": 600000,
+    "ten": 60,
+    "paid": 24,
+    "rate": 10,
+    "once": 100000,
+    "fee": 4
+   },
+   "expect": {
+    "n.out": 395083,
+    "n.months0": 36,
+    "n.saved": 29735,
+    "n.months1": 26
+   }
+  },
+  {
+   "name": "Prepay vs invest at 7% after tax: prepaying then investing the freed EMIs ends with 127400 against 122504 if the ₹1L were invested",
+   "in": {
+    "out": 400000,
+    "left": 36,
+    "rate": 10,
+    "once": 100000,
+    "fee": 4
+   },
+   "expect": {
+    "n.prepay": 127400,
+    "n.invest": 122504
+   }
+  },
+  {
+   "name": "Prepay vs invest at 18% after tax: investing wins",
+   "in": {
+    "out": 400000,
+    "left": 36,
+    "rate": 10,
+    "once": 100000,
+    "fee": 4,
+    "ret": 18
+   },
+   "expect": {
+    "n.prepay": 130532,
+    "n.invest": 164303
+   }
+  },
+  {
+   "name": "Prepay: rate not typed asks for it",
+   "in": {
+    "out": 400000,
+    "left": 36,
+    "rate": "",
+    "once": 100000
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~interest rate"
+   }
+  },
+  {
+   "name": "Prepay: no prepayment typed asks for one",
+   "in": {
+    "out": 400000,
+    "left": 36,
+    "rate": 10
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~Enter a prepayment"
+   }
+  },
+  {
+   "name": "Prepay: closing month after the loan ends is refused",
+   "in": {
+    "out": 400000,
+    "left": 36,
+    "rate": 10,
+    "fore": 40
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~36 more EMIs"
+   }
+  },
+  {
+   "name": "Prepay: all 36 paid of 36 is refused",
+   "in": {
+    "src": "orig",
+    "orig": 600000,
+    "ten": 36,
+    "paid": 36,
+    "rate": 10,
+    "once": 1000
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~fewer than the tenure"
+   }
+  }
+ ]
+}

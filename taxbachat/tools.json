@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 170,
+ "count": 171,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -2848,6 +2848,33 @@
     "goal": "2000000"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "capital-gain-type-finder",
+   "name": "Is my gain short-term or long-term?",
+   "group": "invest",
+   "blurb": "Enter what you sold and the two dates. See the holding period, whether the gain is short-term or long-term, and the calculator to use.",
+   "url": "https://manishpolidas.github.io/taxbachat/capital-gain-type-finder/",
+   "keywords": [
+    "short term or long term",
+    "holding period",
+    "capital gain type",
+    "12 months",
+    "24 months",
+    "long term capital gain",
+    "short term capital gain",
+    "inherited property holding period",
+    "debt fund holding period",
+    "gain type"
+   ],
+   "example": {
+    "kind": "list",
+    "bd": "2025-01-01",
+    "sd": "2026-01-02",
+    "inh": false,
+    "pd": ""
+   },
+   "empty": "Enter the date you bought it and the date you sold it to see the holding period."
   },
   {
    "slug": "inflation-calculator",

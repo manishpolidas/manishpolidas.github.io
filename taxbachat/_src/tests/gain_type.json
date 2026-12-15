@@ -1,0 +1,280 @@
+{
+ "page": "capital-gain-type-finder/",
+ "fn": "capital-gain-type-finder",
+ "tol": 0,
+ "cases": [
+  {
+   "name": "Listed shares 1 Jan 2025 to 1 Jan 2026: 12 months exactly, not more, so short-term",
+   "in": {
+    "kind": "list",
+    "bd": "2025-01-01",
+    "sd": "2026-01-01",
+    "inh": false,
+    "pd": ""
+   },
+   "expect": {
+    "n.long": 0,
+    "n.months": 12,
+    "n.days": 0,
+    "slug": "share-capital-gains-calculator"
+   }
+  },
+  {
+   "name": "Listed shares 1 Jan 2025 to 2 Jan 2026: day after the anniversary, long-term",
+   "in": {
+    "kind": "list",
+    "bd": "2025-01-01",
+    "sd": "2026-01-02",
+    "inh": false,
+    "pd": ""
+   },
+   "expect": {
+    "n.long": 1,
+    "n.days": 1,
+    "verdict": "~Long-term"
+   }
+  },
+  {
+   "name": "Unlisted shares 18 months: short-term (24 needed)",
+   "in": {
+    "kind": "unl",
+    "bd": "2024-01-15",
+    "sd": "2025-07-15",
+    "inh": false,
+    "pd": ""
+   },
+   "expect": {
+    "n.long": 0,
+    "n.months": 18,
+    "slug": "share-capital-gains-calculator",
+    "verdict": "~Short-term"
+   }
+  },
+  {
+   "name": "Property 25 months: long-term",
+   "in": {
+    "kind": "prop",
+    "bd": "2023-01-10",
+    "sd": "2025-02-10",
+    "inh": false,
+    "pd": ""
+   },
+   "expect": {
+    "n.long": 1,
+    "n.months": 25,
+    "slug": "property-capital-gains-calculator"
+   }
+  },
+  {
+   "name": "Inherited property: previous owner bought 1 Jan 2023, you got it 1 Sep 2024 (20 months), sold 1 Feb 2025 (5 more): 25 months, long-term",
+   "in": {
+    "kind": "prop",
+    "bd": "2024-09-01",
+    "sd": "2025-02-01",
+    "inh": true,
+    "pd": "2023-01-01"
+   },
+   "expect": {
+    "n.long": 1,
+    "n.months": 25
+   }
+  },
+  {
+   "name": "Debt fund bought 1 May 2023, sold 5 years later: short-term at slab whatever the period",
+   "in": {
+    "kind": "debt",
+    "bd": "2023-05-01",
+    "sd": "2028-05-01",
+    "inh": false,
+    "pd": ""
+   },
+   "expect": {
+    "n.long": 0,
+    "n.years": 5,
+    "slug": "mutual-fund-tax-calculator",
+    "verdict": "~Short-term"
+   }
+  },
+  {
+   "name": "Debt fund bought 1 Jan 2023, sold 1 Mar 2025 (26 months): long-term",
+   "in": {
+    "kind": "debt",
+    "bd": "2023-01-01",
+    "sd": "2025-03-01",
+    "inh": false,
+    "pd": ""
+   },
+   "expect": {
+    "n.long": 1,
+    "n.months": 26
+   }
+  },
+  {
+   "name": "Crypto held 3 years: no short/long split, 30% flat",
+   "in": {
+    "kind": "vda",
+    "bd": "2023-01-01",
+    "sd": "2026-01-01",
+    "inh": false,
+    "pd": ""
+   },
+   "expect": {
+    "n.long": -1,
+    "slug": "crypto-tax-calculator",
+    "n.years": 3
+   }
+  },
+  {
+   "name": "Leap day: 29 Feb 2024 to 28 Feb 2025 listed shares: 12 months land on 28 Feb 2025, so still short-term",
+   "in": {
+    "kind": "list",
+    "bd": "2024-02-29",
+    "sd": "2025-02-28",
+    "inh": false,
+    "pd": ""
+   },
+   "expect": {
+    "n.long": 0,
+    "n.test": 12
+   }
+  },
+  {
+   "name": "Leap day: 29 Feb 2024 to 1 Mar 2025 listed shares: long-term",
+   "in": {
+    "kind": "list",
+    "bd": "2024-02-29",
+    "sd": "2025-03-01",
+    "inh": false,
+    "pd": ""
+   },
+   "expect": {
+    "n.long": 1
+   }
+  },
+  {
+   "name": "Sell before buy: error message, no throw",
+   "in": {
+    "kind": "list",
+    "bd": "2025-06-01",
+    "sd": "2025-01-01",
+    "inh": false,
+    "pd": ""
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~before the purchase date",
+    "n.error": 1
+   }
+  },
+  {
+   "name": "Foreign shares 30 months: long-term, routed to foreign calculator",
+   "in": {
+    "kind": "frn",
+    "bd": "2023-01-01",
+    "sd": "2025-07-02",
+    "inh": false,
+    "pd": ""
+   },
+   "expect": {
+    "n.long": 1,
+    "slug": "foreign-shares-tax-calculator"
+   }
+  },
+  {
+   "name": "Gold jewellery 13 months: short-term (24 needed)",
+   "in": {
+    "kind": "gold",
+    "bd": "2025-01-01",
+    "sd": "2026-02-05",
+    "inh": false,
+    "pd": ""
+   },
+   "expect": {
+    "n.long": 0,
+    "slug": "gold-tax-calculator"
+   }
+  },
+  {
+   "name": "Gold ETF 13 months: long-term (12 needed)",
+   "in": {
+    "kind": "getf",
+    "bd": "2025-01-01",
+    "sd": "2026-02-05",
+    "inh": false,
+    "pd": ""
+   },
+   "expect": {
+    "n.long": 1,
+    "slug": "gold-tax-calculator"
+   }
+  },
+  {
+   "name": "Gold fund 13 months: short-term (24 needed)",
+   "in": {
+    "kind": "gmf",
+    "bd": "2025-01-01",
+    "sd": "2026-02-05",
+    "inh": false,
+    "pd": ""
+   },
+   "expect": {
+    "n.long": 0,
+    "slug": "gold-tax-calculator"
+   }
+  },
+  {
+   "name": "Equity fund routes to the fund calculator",
+   "in": {
+    "kind": "eqf",
+    "bd": "2024-01-01",
+    "sd": "2026-01-02",
+    "inh": false,
+    "pd": ""
+   },
+   "expect": {
+    "n.long": 1,
+    "slug": "mutual-fund-tax-calculator"
+   }
+  },
+  {
+   "name": "Other asset routes to the statement analyser, no verdict on type",
+   "in": {
+    "kind": "oth",
+    "bd": "2024-01-01",
+    "sd": "2026-01-02",
+    "inh": false,
+    "pd": ""
+   },
+   "expect": {
+    "n.long": -1,
+    "slug": "capital-gains-statement-analyser"
+   }
+  },
+  {
+   "name": "Empty input shows the empty state",
+   "in": {
+    "kind": "list",
+    "bd": "",
+    "sd": "",
+    "inh": false,
+    "pd": ""
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Inherited box ticked without previous owner's date: empty state",
+   "in": {
+    "kind": "prop",
+    "bd": "2024-01-01",
+    "sd": "2026-06-01",
+    "inh": true,
+    "pd": ""
+   },
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

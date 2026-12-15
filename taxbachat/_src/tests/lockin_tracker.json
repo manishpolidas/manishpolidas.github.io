@@ -1,0 +1,96 @@
+{
+ "page": "lock-in-tracker/",
+ "fn": "lock-in-tracker",
+ "cases": [
+  {
+   "name": "ELSS bought 15 Jan 2024 unlocks 15 Jan 2027, 31 days away: within 90 days",
+   "eval": "(function(){var R=TB.lockin.compute([{sch:'elss',amt:50000,dt:'2024-01-15'}],'2026-12-15');return (R.items[0].unlock==='2027-01-15'&&R.items[0].left===31&&R.items[0].status==='soon') ? true : JSON.stringify(R.items);})()"
+  },
+  {
+   "name": "NSC bought 1 Mar 2022 unlocks 1 Mar 2027, locked (76 days is inside 90, so check: 15 Dec to 1 Mar = 76 days)",
+   "eval": "(function(){var R=TB.lockin.compute([{sch:'nsc',amt:50000,dt:'2022-03-01'}],'2026-12-15');return (R.items[0].unlock==='2027-03-01'&&R.items[0].left===76&&R.items[0].status==='soon') ? true : JSON.stringify(R.items);})()"
+  },
+  {
+   "name": "Tax-saver FD 5 Apr 2026 unlocks 5 Apr 2031, locked",
+   "eval": "(function(){var R=TB.lockin.compute([{sch:'fd',amt:50000,dt:'2026-04-05'}],'2026-12-15');return (R.items[0].unlock==='2031-04-05'&&R.items[0].status==='locked') ? true : JSON.stringify(R.items);})()"
+  },
+  {
+   "name": "ELSS 1 Jan 2023 unlocked 1 Jan 2026: free now",
+   "eval": "(function(){var R=TB.lockin.compute([{sch:'elss',amt:50000,dt:'2023-01-01'}],'2026-12-15');return (R.items[0].unlock==='2026-01-01'&&R.items[0].status==='free'&&R.items[0].statusText==='Free now') ? true : JSON.stringify(R.items);})()"
+  },
+  {
+   "name": "Two ELSS SIP instalments give two dates, sorted by unlock date",
+   "eval": "(function(){var R=TB.lockin.compute([{sch:'elss',amt:5000,dt:'2024-03-10'},{sch:'elss',amt:5000,dt:'2024-02-10'}],'2026-12-15');return (R.items.length===2&&R.items[0].unlock==='2027-02-10'&&R.items[1].unlock==='2027-03-10') ? true : JSON.stringify(R.items);})()"
+  },
+  {
+   "name": "PPF opened 10 Jun 2018 (tax year 2018-19) matures at the end of the 15th full year after: 31 Mar 2034",
+   "eval": "(function(){var R=TB.lockin.compute([{sch:'ppf',amt:50000,dt:'2018-06-10'}],'2026-12-15');return (R.items[0].unlock==='2034-03-31'&&R.items[0].status==='locked') ? true : JSON.stringify(R.items);})()"
+  },
+  {
+   "name": "PPF opened 20 Feb 2019 is in tax year 2018-19 too: 31 Mar 2034",
+   "eval": "(function(){var R=TB.lockin.compute([{sch:'ppf',amt:50000,dt:'2019-02-20'}],'2026-12-15');return (R.items[0].unlock==='2034-03-31') ? true : JSON.stringify(R.items);})()"
+  },
+  {
+   "name": "PPF opened 1 Apr 2010 (tax year 2010-11): 31 Mar 2026, free now",
+   "eval": "(function(){var R=TB.lockin.compute([{sch:'ppf',amt:50000,dt:'2010-04-01'}],'2026-12-15');return (R.items[0].unlock==='2026-03-31'&&R.items[0].status==='free') ? true : JSON.stringify(R.items);})()"
+  },
+  {
+   "name": "Leap day: ELSS 29 Feb 2024 + 3 years has no 29 Feb 2027, so the tracker shows 1 Mar 2027 (the later day)",
+   "eval": "(function(){var R=TB.lockin.compute([{sch:'elss',amt:50000,dt:'2024-02-29'}],'2026-12-15');return (R.items[0].unlock==='2027-03-01') ? true : JSON.stringify(R.items);})()"
+  },
+  {
+   "name": "Future deposit date is pending, and still unlocks after the lock-in",
+   "eval": "(function(){var R=TB.lockin.compute([{sch:'elss',amt:50000,dt:'2027-01-10'}],'2026-12-15');return (R.items[0].status==='pending'&&R.items[0].unlock==='2030-01-10') ? true : JSON.stringify(R.items);})()"
+  },
+  {
+   "name": "Sukanya Samriddhi opened 1 Jul 2015: 21 years, 1 Jul 2036",
+   "eval": "(function(){var R=TB.lockin.compute([{sch:'ssy',amt:50000,dt:'2015-07-01'}],'2026-12-15');return (R.items[0].unlock==='2036-07-01') ? true : JSON.stringify(R.items);})()"
+  },
+  {
+   "name": "SCSS opened 1 Dec 2021: 1 Dec 2026 has passed, free now",
+   "eval": "(function(){var R=TB.lockin.compute([{sch:'scss',amt:50000,dt:'2021-12-01'}],'2026-12-15');return (R.items[0].status==='free') ? true : JSON.stringify(R.items);})()"
+  },
+  {
+   "name": "NPS with date of birth 3 Mar 1967 is 60 on 3 Mar 2027",
+   "eval": "(function(){var R=TB.lockin.compute([{sch:'nps',amt:0,dt:'1967-03-03'}],'2026-12-15');return (R.items[0].unlock==='2027-03-03'&&R.items[0].status==='soon') ? true : JSON.stringify(R.items);})()"
+  },
+  {
+   "name": "Unlock exactly today is free now",
+   "eval": "(function(){var R=TB.lockin.compute([{sch:'nsc',amt:1,dt:'2021-12-15'}],'2026-12-15');return (R.items[0].left===0&&R.items[0].status==='free') ? true : JSON.stringify(R.items);})()"
+  },
+  {
+   "name": "Empty list: no items, and the page's calc reports the empty state",
+   "eval": "(function(){var R=TB.lockin.compute([],'2026-12-15');return (R.items.length===0&&R.next12.length===0) ? true : JSON.stringify(R.items);})()"
+  },
+  {
+   "name": "Rows with no date or an impossible date are skipped",
+   "eval": "(function(){var R=TB.lockin.compute([{sch:'elss',amt:1,dt:''},{sch:'elss',amt:1,dt:'2024-02-30'},{sch:'bogus',amt:1,dt:'2024-01-01'}],'2026-12-15');return (R.items.length===0) ? true : JSON.stringify(R.items);})()"
+  },
+  {
+   "name": "Next 12 months holds ELSS Jan 2027 and NSC Mar 2027 but not the FD (2031) or the free one",
+   "eval": "(function(){var R=TB.lockin.compute([{sch:'elss',amt:50000,dt:'2024-01-15'},{sch:'nsc',amt:100000,dt:'2022-03-01'},{sch:'fd',amt:1,dt:'2026-04-05'},{sch:'elss',amt:1,dt:'2023-01-01'}],'2026-12-15');return (R.next12.length===2&&R.next12Amount===150000) ? true : JSON.stringify(R.items);})()"
+  },
+  {
+   "name": "ICS text has one VEVENT per row not yet unlocked, with unlock wording and distinct UIDs",
+   "eval": "(function(){var R=TB.lockin.compute([{sch:'elss',amt:1,dt:'2024-01-15'},{sch:'elss',amt:1,dt:'2024-01-15',lbl:'Mum'},{sch:'fd',amt:1,dt:'2026-04-05'},{sch:'elss',amt:1,dt:'2023-01-01'}],'2026-12-15');var t=TB.lockin.ics(R.items);var n=(t.match(/BEGIN:VEVENT/g)||[]).length;var u=t.match(/UID:[^\\r]*/g);return (n===3&&new Set(u).size===3&&/DTSTART;VALUE=DATE:20270115/.test(t)&&/SUMMARY:Unlocks: /.test(t)&&!/Last day/.test(t))?true:n+' '+t;})()"
+  },
+  {
+   "name": "ICS is empty when nothing is locked",
+   "eval": "TB.lockin.ics(TB.lockin.compute([{sch:'elss',amt:1,dt:'2020-01-01'}],'2026-12-15').items)===''"
+  },
+  {
+   "name": "addMonths clamps a SIP on the 31st: 31 Jan + 1 month is 28 Feb 2027",
+   "eval": "TB.lockin.addMonths('2027-01-31',1)==='2027-02-28'&&TB.lockin.addMonths('2026-11-15',3)==='2027-02-15'"
+  },
+  {
+   "name": "The calculator shows an empty state with no dated row",
+   "in": {
+    "sch_1": "elss",
+    "dt_1": ""
+   },
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

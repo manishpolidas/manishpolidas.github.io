@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 169,
+ "count": 170,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -4635,6 +4635,44 @@
     "tds": "150000"
    },
    "empty": "Add what you won to see the tax."
+  },
+  {
+   "slug": "lock-in-tracker",
+   "name": "Tax-saver lock-in and maturity tracker",
+   "group": "schemes",
+   "blurb": "List your ELSS, PPF, NSC, tax-saver FD and other lock-ins and see the date each one unlocks, with a calendar file.",
+   "url": "https://manishpolidas.github.io/taxbachat/lock-in-tracker/",
+   "keywords": [
+    "lock in tracker",
+    "elss lock in",
+    "elss sip unlock date",
+    "ppf maturity date",
+    "nsc maturity date",
+    "tax saver fd maturity",
+    "scss maturity",
+    "sukanya maturity",
+    "80c lock in period",
+    "unlock date calendar"
+   ],
+   "example": {
+    "sch_1": "elss",
+    "amt_1": "50000",
+    "dt_1": "2024-01-15",
+    "lbl_1": "My ELSS",
+    "sch_2": "ppf",
+    "amt_2": "150000",
+    "dt_2": "2015-07-01",
+    "lbl_2": "Mum's PPF",
+    "sch_3": "nsc",
+    "amt_3": "100000",
+    "dt_3": "2022-03-01",
+    "lbl_3": "",
+    "sch_4": "fd",
+    "amt_4": "100000",
+    "dt_4": "2026-04-05",
+    "lbl_4": "Bank FD"
+   },
+   "empty": "Add an investment and its date to see when it unlocks."
   },
   {
    "slug": "chit-bid-decision",

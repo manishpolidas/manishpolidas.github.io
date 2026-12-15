@@ -1,0 +1,520 @@
+{
+ "page": "business-cash-flow-planner/",
+ "fn": "business-cash-flow-planner",
+ "tol": 1,
+ "cases": [
+  {
+   "name": "₹20 lakh professional receipts, presumptive, new regime: profit 50% = 10,00,000, below the 12 lakh rebate limit so tax 0; clients deduct 10% = 2,00,000, all in excess, so a certificate may help and no advance tax",
+   "in": {
+    "kind": "prof",
+    "books": "pres",
+    "regime": "new",
+    "tdsr": "10",
+    "gst": "no",
+    "sup": "svc",
+    "state": "MH",
+    "m1": 200000,
+    "m2": 200000,
+    "m3": 200000,
+    "m4": 200000,
+    "m5": 200000,
+    "m6": 200000,
+    "m7": 200000,
+    "m8": 200000,
+    "m9": 100000,
+    "m10": 100000,
+    "m11": 100000,
+    "m12": 100000
+   },
+   "expect": {
+    "n.receipts": 2000000,
+    "n.profit": 1000000,
+    "n.tax": 0,
+    "n.tds": 200000,
+    "n.excess": 200000,
+    "n.cert": 1,
+    "n.inst": 0,
+    "n.aside": 0,
+    "html": "~lower TDS certificate may help"
+   }
+  },
+  {
+   "name": "Same figure as the site's tax engine and the freelancer core (fees ÷ 2 taxed through TB.tax.both): ₹30 lakh receipts -> profit 15,00,000 -> new regime 1,09,200",
+   "in": {
+    "kind": "prof",
+    "books": "pres",
+    "regime": "new",
+    "tdsr": "0",
+    "gst": "no",
+    "sup": "svc",
+    "state": "MH",
+    "m1": 250000,
+    "m2": 250000,
+    "m3": 250000,
+    "m4": 250000,
+    "m5": 250000,
+    "m6": 250000,
+    "m7": 250000,
+    "m8": 250000,
+    "m9": 250000,
+    "m10": 250000,
+    "m11": 250000,
+    "m12": 250000
+   },
+   "eval": "(()=>{const v=TB.T.read(document.getElementById('tf'));const m=[250000,250000,250000,250000,250000,250000,250000,250000,250000,250000,250000,250000];const o={kind:'prof',books:'pres',regime:'new',tdsr:'0',gst:'no',sup:'svc',state:'MH',_given:{}};m.forEach((x,i)=>o['m'+(i+1)]=x);const r=TB.calc['business-cash-flow-planner'](o);const e=TB.tax.both({age:0,salary:0,other:1500000,dedOld:0,dedNew:0}).new.total;return r.n.tax===e&&r.n.tax===109200?true:'got '+r.n.tax+' vs engine '+e;})()"
+  },
+  {
+   "name": "₹6 lakh a year, not registered for GST: no GST column, no GST total, no threshold warning",
+   "in": {
+    "kind": "prof",
+    "books": "pres",
+    "regime": "new",
+    "tdsr": "10",
+    "gst": "no",
+    "sup": "svc",
+    "state": "MH",
+    "m1": 50000,
+    "m2": 50000,
+    "m3": 50000,
+    "m4": 50000,
+    "m5": 50000,
+    "m6": 50000,
+    "m7": 50000,
+    "m8": 50000,
+    "m9": 50000,
+    "m10": 50000,
+    "m11": 50000,
+    "m12": 50000
+   },
+   "expect": {
+    "n.gstRows": 0,
+    "n.gst": 0,
+    "n.cross": 0,
+    "table.head.2": "TDS deducted",
+    "n.tax": 0,
+    "n.tds": 60000
+   }
+  },
+  {
+   "name": "Services ₹30 lakh registered, 18% GST, input GST 10,000 a month: GST to pay each month = 45,000 − 10,000 = 35,000; year 4,20,000",
+   "in": {
+    "kind": "prof",
+    "books": "pres",
+    "regime": "new",
+    "tdsr": "10",
+    "gst": "yes",
+    "sup": "svc",
+    "state": "MH",
+    "m1": 250000,
+    "m2": 250000,
+    "m3": 250000,
+    "m4": 250000,
+    "m5": 250000,
+    "m6": 250000,
+    "m7": 250000,
+    "m8": 250000,
+    "m9": 250000,
+    "m10": 250000,
+    "m11": 250000,
+    "m12": 250000,
+    "grate": "18",
+    "gin": 10000
+   },
+   "expect": {
+    "n.gstRows": 1,
+    "n.gst": 420000,
+    "table.rows.0.2": 35000,
+    "table.rows.5.2": 35000,
+    "table.head.2": "GST to pay"
+   }
+  },
+  {
+   "name": "Presumptive, ₹40 lakh, no TDS: profit 20,00,000, tax 2,00,000 + 4% cess = 2,08,000 (20,000 + 40,000 + 60,000 + 80,000); advance tax is one payment on 15 March",
+   "in": {
+    "kind": "prof",
+    "books": "pres",
+    "regime": "new",
+    "tdsr": "0",
+    "gst": "no",
+    "sup": "svc",
+    "state": "MH",
+    "m1": 1000000,
+    "m2": 1000000,
+    "m3": 1000000,
+    "m4": 1000000
+   },
+   "expect": {
+    "n.profit": 2000000,
+    "n.tax": 208000,
+    "n.inst": 1,
+    "n.adv": 208000,
+    "html": "~15 March 2027"
+   }
+  },
+  {
+   "name": "Presumptive: table has a single instalment row",
+   "in": {
+    "kind": "prof",
+    "books": "pres",
+    "regime": "new",
+    "tdsr": "0",
+    "gst": "no",
+    "sup": "svc",
+    "state": "MH",
+    "m1": 1000000,
+    "m2": 1000000,
+    "m3": 1000000,
+    "m4": 1000000
+   },
+   "expect": {
+    "n.inst": 1
+   }
+  },
+  {
+   "name": "Regular books: ₹50 lakh receipts less ₹20 lakh expenses = profit 30,00,000; new regime 3,00,000 + 30% × 6,00,000 = 4,80,000 + 4% cess = 4,99,200; four instalments of 15%, 45%, 75%, 100%",
+   "in": {
+    "kind": "prof",
+    "books": "reg",
+    "regime": "new",
+    "tdsr": "0",
+    "gst": "no",
+    "sup": "svc",
+    "state": "MH",
+    "m1": 500000,
+    "m2": 500000,
+    "m3": 500000,
+    "m4": 500000,
+    "m5": 500000,
+    "m6": 500000,
+    "m7": 500000,
+    "m8": 500000,
+    "m9": 500000,
+    "m10": 500000,
+    "exp": 2000000
+   },
+   "expect": {
+    "n.route": 0,
+    "n.profit": 3000000,
+    "n.tax": 499200,
+    "n.inst": 4,
+    "n.adv": 499200,
+    "html": "~By 15 June 2026"
+   }
+  },
+  {
+   "name": "Instalment amounts follow 15%, 45%, 75%, 100% of 4,99,200: 74,880 / 2,24,640 / 3,74,400 / 4,99,200",
+   "in": {
+    "kind": "prof",
+    "books": "reg",
+    "regime": "new",
+    "tdsr": "0",
+    "gst": "no",
+    "sup": "svc",
+    "state": "MH",
+    "m1": 500000,
+    "m2": 500000,
+    "m3": 500000,
+    "m4": 500000,
+    "m5": 500000,
+    "m6": 500000,
+    "m7": 500000,
+    "m8": 500000,
+    "m9": 500000,
+    "m10": 500000,
+    "exp": 2000000
+   },
+   "expect": {
+    "html": "~₹74,880"
+   }
+  },
+  {
+   "name": "Services receipts of 2,60,000 a month, not registered, 20 lakh limit: running total 18.2 lakh in month 7, 20.8 lakh in month 8 -> crosses in month 8 (November)",
+   "in": {
+    "kind": "prof",
+    "books": "pres",
+    "regime": "new",
+    "tdsr": "10",
+    "gst": "no",
+    "sup": "svc",
+    "state": "MH",
+    "m1": 260000,
+    "m2": 260000,
+    "m3": 260000,
+    "m4": 260000,
+    "m5": 260000,
+    "m6": 260000,
+    "m7": 260000,
+    "m8": 260000,
+    "m9": 260000,
+    "m10": 260000,
+    "m11": 260000,
+    "m12": 260000
+   },
+   "expect": {
+    "n.cross": 8,
+    "hint": "~crossed in Nov"
+   }
+  },
+  {
+   "name": "A zero month gives a zero row and no NaN (March has no receipts)",
+   "in": {
+    "kind": "prof",
+    "books": "pres",
+    "regime": "new",
+    "tdsr": "10",
+    "gst": "no",
+    "sup": "svc",
+    "state": "MH",
+    "m1": 100000,
+    "m2": 100000,
+    "m3": 100000,
+    "m4": 100000,
+    "m5": 100000,
+    "m6": 100000,
+    "m7": 100000,
+    "m8": 100000,
+    "m9": 100000,
+    "m10": 100000,
+    "m11": 100000,
+    "m12": 0
+   },
+   "eval": "(()=>{const o={kind:'prof',books:'pres',regime:'new',tdsr:'10',gst:'no',sup:'svc',state:'MH',_given:{}};for(let i=1;i<=11;i++)o['m'+i]=100000;o.m12=0;const r=TB.calc['business-cash-flow-planner'](o);const z=r.table.rows[11];if(JSON.stringify(r).indexOf('NaN')>=0)return 'NaN found';return z.slice(1).every(x=>x===0)&&r.table.rows.length===12?true:'row '+JSON.stringify(z);})()"
+  },
+  {
+   "name": "Regime switch: ₹30 lakh, profit 15 lakh, no TDS. New regime tax 1,09,200; old regime with ₹1.5 lakh deductions: taxable 13,50,000 = 12,500 + 1,00,000 + 1,05,000 = 2,17,500 + 4% = 2,26,200, so the set-aside changes",
+   "in": {
+    "kind": "prof",
+    "books": "pres",
+    "regime": "old",
+    "tdsr": "0",
+    "gst": "no",
+    "sup": "svc",
+    "state": "MH",
+    "m1": 250000,
+    "m2": 250000,
+    "m3": 250000,
+    "m4": 250000,
+    "m5": 250000,
+    "m6": 250000,
+    "m7": 250000,
+    "m8": 250000,
+    "m9": 250000,
+    "m10": 250000,
+    "m11": 250000,
+    "m12": 250000,
+    "ded": 150000
+   },
+   "expect": {
+    "n.tax": 226200,
+    "n.aside": 226200,
+    "n.otherTax": 109200
+   }
+  },
+  {
+   "name": "TDS below tax: 2% TDS on ₹50 lakh = 1,00,000 against tax 4,99,200 -> pay advance tax instead",
+   "in": {
+    "kind": "prof",
+    "books": "reg",
+    "regime": "new",
+    "tdsr": "2",
+    "gst": "no",
+    "sup": "svc",
+    "state": "MH",
+    "m1": 500000,
+    "m2": 500000,
+    "m3": 500000,
+    "m4": 500000,
+    "m5": 500000,
+    "m6": 500000,
+    "m7": 500000,
+    "m8": 500000,
+    "m9": 500000,
+    "m10": 500000,
+    "exp": 2000000
+   },
+   "expect": {
+    "n.tds": 100000,
+    "n.due": 399200,
+    "n.payAdv": 1,
+    "n.cert": 0,
+    "html": "~Pay advance tax instead"
+   }
+  },
+  {
+   "name": "TDS just above tax (10% = 5,00,000 vs 4,99,200): excess 800 is under ₹10,000, so no certificate message",
+   "in": {
+    "kind": "prof",
+    "books": "reg",
+    "regime": "new",
+    "tdsr": "10",
+    "gst": "no",
+    "sup": "svc",
+    "state": "MH",
+    "m1": 500000,
+    "m2": 500000,
+    "m3": 500000,
+    "m4": 500000,
+    "m5": 500000,
+    "m6": 500000,
+    "m7": 500000,
+    "m8": 500000,
+    "m9": 500000,
+    "m10": 500000,
+    "exp": 2000000
+   },
+   "expect": {
+    "n.excess": 800,
+    "n.cert": 0,
+    "html": "~roughly covers"
+   }
+  },
+  {
+   "name": "Business, presumptive: ₹1 crore with 10% cash: 6% × 90,00,000 + 8% × 10,00,000 = 6,20,000 profit, no tax after rebate",
+   "in": {
+    "kind": "biz",
+    "books": "pres",
+    "regime": "new",
+    "tdsr": "10",
+    "gst": "no",
+    "sup": "svc",
+    "state": "MH",
+    "cashr": 10,
+    "m1": 1000000,
+    "m2": 1000000,
+    "m3": 1000000,
+    "m4": 1000000,
+    "m5": 1000000,
+    "m6": 1000000,
+    "m7": 1000000,
+    "m8": 1000000,
+    "m9": 1000000,
+    "m10": 1000000
+   },
+   "expect": {
+    "n.profit": 620000,
+    "n.tax": 0,
+    "n.route": 1
+   }
+  },
+  {
+   "name": "Over the presumptive limit: ₹80 lakh professional receipts with ₹10 lakh expenses falls back to books, profit 70,00,000",
+   "in": {
+    "kind": "prof",
+    "books": "pres",
+    "regime": "new",
+    "tdsr": "10",
+    "gst": "no",
+    "sup": "svc",
+    "state": "MH",
+    "m1": 800000,
+    "m2": 800000,
+    "m3": 800000,
+    "m4": 800000,
+    "m5": 800000,
+    "m6": 800000,
+    "m7": 800000,
+    "m8": 800000,
+    "m9": 800000,
+    "m10": 800000,
+    "exp": 1000000
+   },
+   "expect": {
+    "n.route": 0,
+    "n.profit": 7000000,
+    "hint": "~over"
+   }
+  },
+  {
+   "name": "Average a month fills all 12 months: ₹1,00,000 × 12 = 12,00,000",
+   "in": {
+    "kind": "prof",
+    "books": "pres",
+    "regime": "new",
+    "tdsr": "10",
+    "gst": "no",
+    "sup": "svc",
+    "state": "MH",
+    "avg": 100000
+   },
+   "expect": {
+    "n.receipts": 1200000,
+    "n.tds": 120000
+   }
+  },
+  {
+   "name": "Safe to spend = receipts − TDS − set-aside: ₹20 lakh, TDS 2,00,000, nothing to set aside -> 18,00,000",
+   "in": {
+    "kind": "prof",
+    "books": "pres",
+    "regime": "new",
+    "tdsr": "10",
+    "gst": "no",
+    "sup": "svc",
+    "state": "MH",
+    "m1": 200000,
+    "m2": 200000,
+    "m3": 200000,
+    "m4": 200000,
+    "m5": 200000,
+    "m6": 200000,
+    "m7": 200000,
+    "m8": 200000,
+    "m9": 100000,
+    "m10": 100000,
+    "m11": 100000,
+    "m12": 100000
+   },
+   "expect": {
+    "n.safe": 1800000,
+    "table.rows.0.4": 180000
+   }
+  },
+  {
+   "name": "Client worksheet: ₹20,00,000 expected from one client at 10% -> TDS 2,00,000, and the client name appears",
+   "in": {
+    "kind": "prof",
+    "books": "pres",
+    "regime": "new",
+    "tdsr": "10",
+    "gst": "no",
+    "sup": "svc",
+    "state": "MH",
+    "m1": 200000,
+    "m2": 200000,
+    "m3": 200000,
+    "m4": 200000,
+    "m5": 200000,
+    "m6": 200000,
+    "m7": 200000,
+    "m8": 200000,
+    "m9": 100000,
+    "m10": 100000,
+    "m11": 100000,
+    "m12": 100000,
+    "cname_1": "Studio client",
+    "ctan_1": "ABCD12345E",
+    "cfee_1": 2000000,
+    "crate_1": 10
+   },
+   "expect": {
+    "n.wsTds": 200000,
+    "html": "~Studio client"
+   }
+  },
+  {
+   "name": "No receipts -> empty prompt, not zeros",
+   "in": {
+    "kind": "prof",
+    "books": "pres",
+    "regime": "new",
+    "tdsr": "10",
+    "gst": "no",
+    "sup": "svc",
+    "state": "MH"
+   },
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

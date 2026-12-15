@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 165,
+ "count": 166,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -1518,6 +1518,39 @@
     "adv": "noother"
    },
    "empty": "Answer every question to see your score."
+  },
+  {
+   "slug": "business-cash-flow-planner",
+   "name": "Freelancer and small business tax set-aside planner",
+   "group": "business",
+   "blurb": "Month by month, how much of what you receive is GST and tax, not yours to spend, with advance tax dates and a lower TDS check.",
+   "url": "https://manishpolidas.github.io/taxbachat/business-cash-flow-planner/",
+   "keywords": [
+    "tax set aside",
+    "cash flow",
+    "freelancer",
+    "gst collected",
+    "advance tax dates",
+    "tds",
+    "lower tds certificate",
+    "form 128",
+    "safe to spend",
+    "small business",
+    "44ada",
+    "monthly"
+   ],
+   "example": {
+    "kind": "prof",
+    "books": "pres",
+    "regime": "new",
+    "avg": "166667",
+    "tdsr": "10",
+    "gst": "no",
+    "cname_1": "Studio client",
+    "cfee_1": "2000000",
+    "crate_1": "10"
+   },
+   "empty": "Enter what you receive each month, or an average, to see the plan."
   },
   {
    "slug": "income-heads-finder",

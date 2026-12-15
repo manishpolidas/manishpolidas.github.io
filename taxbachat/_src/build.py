@@ -1475,7 +1475,7 @@ def build_sections():
         f'<table class="stab" id="stab"><thead><tr><th>1961 Act</th><th>2025 Act</th><th>The break</th></tr></thead>'
         f'<tbody>{tr}</tbody></table><p class="none" id="snone" hidden>No match. Try the number alone, like 80C or 54.</p>'
         f'<p class="small">{len(rows)} breaks with a checked new number. {unmapped} more still show only the 1961 section: '
-        f'their new numbers are being checked. The Income-tax Rules, 2026 replace the 1962 Rules in the same way.</p>'
+        f'their new numbers are being checked. The Income-tax Rules, 2026 replace the 1962 Rules in the same way. Looking for a form, such as Form 16 or 26AS? Use the <a href="{C.BASE}old-to-new-form-finder/">old to new form finder</a>.</p>'
         f'</article></main>'
     )
     page("sections/", f"Income-tax Act 1961 to 2025 section finder | {C.SITE_NAME}",

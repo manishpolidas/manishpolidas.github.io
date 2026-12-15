@@ -20,4 +20,8 @@ Also built: the 8-step salary tax planner (pro-*), Fill from your documents, Sen
 
 ## Rounds
 
-(none yet)
+### Round 1 (2026-12-15)
+- Built: rent-tds-calculator, property-purchase-tds-calculator (money); old-to-new-form-finder (filing). Linked from tds-rate-finder and the section finder.
+- Proposed, not built: belated-vs-updated-return-decider (overlaps belated-return-2025-26, late-filing-fee-calculator, updated-return-calculator, revised-return-checker); year-end-tax-checklist (overlaps march-tax-saver, advance-tax-calculator).
+- Rejected: live NAV or market-data tools (no network calls); any page that looks like Form 141; a separate Form 121 explainer (form-15g-15h-checker exists).
+- Still to confirm officially: rent TDS test per month vs ₹6 lakh a year; deduction month for rent TDS; co-owner share test; higher of price and stamp duty value; Form 140's old number; Form 141 covering rent; Form 168 vs 26AS/AIS wording.

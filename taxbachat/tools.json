@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 173,
+ "count": 174,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -3754,6 +3754,49 @@
     "to": "2027-03"
    },
    "empty": "Fill in the names, the address and the rent to see your receipts."
+  },
+  {
+   "slug": "tds-deductor-ledger",
+   "name": "TDS ledger for payers",
+   "group": "business",
+   "blurb": "List the payments you make and see the TDS to deduct on each, the deposit date for each month and the quarterly return dates.",
+   "url": "https://manishpolidas.github.io/taxbachat/tds-deductor-ledger/",
+   "keywords": [
+    "tds ledger",
+    "tds deductor",
+    "tds register",
+    "tds payer",
+    "tds deposit due date",
+    "tds return due date",
+    "form 140 due date",
+    "194j 194c 194h tds",
+    "tds deduct and deposit",
+    "tds calendar",
+    "tds on commission"
+   ],
+   "example": {
+    "dt_1": "2026-06-10",
+    "nm_1": "A. Mehta (CA)",
+    "nat_1": "prof",
+    "amt_1": "30000",
+    "pan_1": "y",
+    "dt_2": "2026-09-12",
+    "nm_2": "A. Mehta (CA)",
+    "nat_2": "prof",
+    "amt_2": "40000",
+    "pan_2": "y",
+    "dt_3": "2026-12-05",
+    "nm_3": "R. Traders",
+    "nat_3": "comm",
+    "amt_3": "25000",
+    "pan_3": "n",
+    "dt_4": "2027-03-12",
+    "nm_4": "S. Rao",
+    "nat_4": "contr-i",
+    "amt_4": "45000",
+    "pan_4": "y"
+   },
+   "empty": "Add a payment, with its date and what it was for, to see the TDS."
   },
   {
    "slug": "ca-handoff-pack",

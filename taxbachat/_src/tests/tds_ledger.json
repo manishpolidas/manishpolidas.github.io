@@ -1,0 +1,94 @@
+{
+ "page": "tds-deductor-ledger/",
+ "fn": "tds-deductor-ledger",
+ "cases": [
+  {
+   "name": "Commission 194H (row: 2%, limit 20,000, year's total): one 15,000 payment is below the limit, no TDS",
+   "eval": "(function(){var D=TB.T.data().rows,row=function(i){return D.filter(function(r){return r.id===i})[0]},C=function(rs,t){return TB.ledger.compute(rs,2026,t||'2026-12-15')},ok=function(c,m){return c?true:m};var R=C([{dt:'2026-06-10',nm:'A',nat:'comm',amt:15000,pan:'y'}]);return ok(row('comm').rate===0.02&&row('comm').thr===20000&&R.items[0].tds===0&&R.total===0,JSON.stringify(R.items[0]));})()"
+  },
+  {
+   "name": "Commission 194H: one 30,000 payment is above the 20,000 limit, TDS 2% = 600",
+   "eval": "(function(){var D=TB.T.data().rows,row=function(i){return D.filter(function(r){return r.id===i})[0]},C=function(rs,t){return TB.ledger.compute(rs,2026,t||'2026-12-15')},ok=function(c,m){return c?true:m};var R=C([{dt:'2026-06-10',nm:'A',nat:'comm',amt:30000,pan:'y'}]);return ok(R.items[0].tds===Math.round(30000*row('comm').rate)&&R.items[0].tds===600,JSON.stringify(R.items[0]));})()"
+  },
+  {
+   "name": "Commission 194H crossing an 'all' limit: 15,000 then 10,000 same payee, second payment carries TDS on the whole 25,000 = 500 (catch-up 15,000)",
+   "eval": "(function(){var D=TB.T.data().rows,row=function(i){return D.filter(function(r){return r.id===i})[0]},C=function(rs,t){return TB.ledger.compute(rs,2026,t||'2026-12-15')},ok=function(c,m){return c?true:m};var R=C([{dt:'2026-06-10',nm:'A',nat:'comm',amt:15000,pan:'y'},{dt:'2026-07-10',nm:'a',nat:'comm',amt:10000,pan:'y'}]);return ok(R.items[0].tds===0&&R.items[1].tds===500&&R.items[1].catchup===15000&&R.total===500,JSON.stringify(R.items));})()"
+  },
+  {
+   "name": "Limit is per payee: 15,000 to A and 15,000 to B stay below the 20,000 limit, no TDS",
+   "eval": "(function(){var D=TB.T.data().rows,row=function(i){return D.filter(function(r){return r.id===i})[0]},C=function(rs,t){return TB.ledger.compute(rs,2026,t||'2026-12-15')},ok=function(c,m){return c?true:m};var R=C([{dt:'2026-06-10',nm:'A',nat:'comm',amt:15000,pan:'y'},{dt:'2026-07-10',nm:'B',nat:'comm',amt:15000,pan:'y'}]);return ok(R.total===0,JSON.stringify(R.items));})()"
+  },
+  {
+   "name": "Excess-type row 194Q (0.1%, limit 50,00,000): 60,00,000 in one payment taxes only the 10,00,000 above = 1,000",
+   "eval": "(function(){var D=TB.T.data().rows,row=function(i){return D.filter(function(r){return r.id===i})[0]},C=function(rs,t){return TB.ledger.compute(rs,2026,t||'2026-12-15')},ok=function(c,m){return c?true:m};var r=row('goods'),R=C([{dt:'2026-08-01',nm:'Supplier',nat:'goods',amt:6000000,pan:'y'}]);return ok(r.mode==='excess'&&r.thr===5000000&&R.items[0].base===1000000&&R.items[0].tds===Math.round(1000000*r.rate)&&R.items[0].tds===1000,JSON.stringify(R.items[0]));})()"
+  },
+  {
+   "name": "Excess-type 194Q across two payments: 40,00,000 then 30,00,000 taxes only 20,00,000 above the limit on the second = 2,000",
+   "eval": "(function(){var D=TB.T.data().rows,row=function(i){return D.filter(function(r){return r.id===i})[0]},C=function(rs,t){return TB.ledger.compute(rs,2026,t||'2026-12-15')},ok=function(c,m){return c?true:m};var R=C([{dt:'2026-08-01',nm:'S',nat:'goods',amt:4000000,pan:'y'},{dt:'2026-09-01',nm:'S',nat:'goods',amt:3000000,pan:'y'}]);return ok(R.items[0].tds===0&&R.items[1].base===2000000&&R.items[1].tds===2000,JSON.stringify(R.items));})()"
+  },
+  {
+   "name": "No PAN on commission 194H: row's no-PAN rate 20% (not 2%) on 30,000 = 6,000",
+   "eval": "(function(){var D=TB.T.data().rows,row=function(i){return D.filter(function(r){return r.id===i})[0]},C=function(rs,t){return TB.ledger.compute(rs,2026,t||'2026-12-15')},ok=function(c,m){return c?true:m};var r=row('comm'),R=C([{dt:'2026-06-10',nm:'A',nat:'comm',amt:30000,pan:'n'}]);return ok(r.np===0.2&&R.items[0].rate===0.2&&R.items[0].tds===6000,JSON.stringify(R.items[0]));})()"
+  },
+  {
+   "name": "Contractor 194C individual row (1%, 30,000 one payment or 1,00,000 a year): 20,000 then 90,000 -> second crosses 1 lakh, TDS on all 1,10,000 = 1,100 (not double counted)",
+   "eval": "(function(){var D=TB.T.data().rows,row=function(i){return D.filter(function(r){return r.id===i})[0]},C=function(rs,t){return TB.ledger.compute(rs,2026,t||'2026-12-15')},ok=function(c,m){return c?true:m};var r=row('contr-i'),R=C([{dt:'2026-05-02',nm:'X',nat:'contr-i',amt:20000,pan:'y'},{dt:'2026-06-02',nm:'X',nat:'contr-i',amt:90000,pan:'y'}]);return ok(r.mode==='cont'&&r.thr===100000&&R.items[0].tds===0&&R.items[1].base===110000&&R.total===1100,JSON.stringify(R.items));})()"
+  },
+  {
+   "name": "Contractor 194C: 40,000 and then 50,000 are each above 30,000 and the total 90,000 is within 1 lakh: TDS 1% = 400 and 500, total 900",
+   "eval": "(function(){var D=TB.T.data().rows,row=function(i){return D.filter(function(r){return r.id===i})[0]},C=function(rs,t){return TB.ledger.compute(rs,2026,t||'2026-12-15')},ok=function(c,m){return c?true:m};var R=C([{dt:'2026-05-02',nm:'X',nat:'contr-i',amt:40000,pan:'y'},{dt:'2026-06-02',nm:'X',nat:'contr-i',amt:50000,pan:'y'}]);return ok(R.items[0].tds===400&&R.items[1].tds===500&&R.total===900,JSON.stringify(R.items));})()"
+  },
+  {
+   "name": "Lottery winnings 194B (30%, 'single' limit 10,000): 8,000 below, 12,000 above = 3,600 on the whole payment",
+   "eval": "(function(){var D=TB.T.data().rows,row=function(i){return D.filter(function(r){return r.id===i})[0]},C=function(rs,t){return TB.ledger.compute(rs,2026,t||'2026-12-15')},ok=function(c,m){return c?true:m};var r=row('lottery'),R=C([{dt:'2026-05-02',nm:'W',nat:'lottery',amt:8000,pan:'y'},{dt:'2026-05-09',nm:'W',nat:'lottery',amt:12000,pan:'y'}]);return ok(r.mode==='single'&&R.items[0].tds===0&&R.items[1].tds===3600,JSON.stringify(R.items));})()"
+  },
+  {
+   "name": "No-limit row 194IC (JDA, 10%, none): 1,00,000 -> 10,000 from the first rupee",
+   "eval": "(function(){var D=TB.T.data().rows,row=function(i){return D.filter(function(r){return r.id===i})[0]},C=function(rs,t){return TB.ledger.compute(rs,2026,t||'2026-12-15')},ok=function(c,m){return c?true:m};var r=row('jda'),R=C([{dt:'2026-05-02',nm:'L',nat:'jda',amt:100000,pan:'y'}]);return ok(r.mode==='none'&&R.items[0].tds===10000,JSON.stringify(R.items[0]));})()"
+  },
+  {
+   "name": "Payment 12 March 2027 -> deposit 30 April 2027; return Form 140 for Jan-Mar by 31 May 2027, Form 131 by 15 June 2027",
+   "eval": "(function(){var D=TB.T.data().rows,row=function(i){return D.filter(function(r){return r.id===i})[0]},C=function(rs,t){return TB.ledger.compute(rs,2026,t||'2026-12-15')},ok=function(c,m){return c?true:m};var R=C([{dt:'2027-03-12',nm:'A',nat:'prof',amt:100000,pan:'y'}]);return ok(R.months[0].due==='2027-04-30'&&R.quarters[0].ret==='2027-05-31'&&R.quarters[0].cert==='2027-06-15'&&R.total===10000,JSON.stringify([R.months,R.quarters]));})()"
+  },
+  {
+   "name": "Payment 12 June 2026 -> deposit 7 July 2026; return 31 July 2026",
+   "eval": "(function(){var D=TB.T.data().rows,row=function(i){return D.filter(function(r){return r.id===i})[0]},C=function(rs,t){return TB.ledger.compute(rs,2026,t||'2026-12-15')},ok=function(c,m){return c?true:m};var R=C([{dt:'2026-06-12',nm:'A',nat:'prof',amt:100000,pan:'y'}]);return ok(R.months[0].due==='2026-07-07'&&R.quarters[0].ret==='2026-07-31',JSON.stringify([R.months,R.quarters]));})()"
+  },
+  {
+   "name": "Payment in October 2026 -> Form 140 due 31 January 2027 and deposit 7 November 2026; a January 2027 payment goes to the 31 May 2027 return",
+   "eval": "(function(){var D=TB.T.data().rows,row=function(i){return D.filter(function(r){return r.id===i})[0]},C=function(rs,t){return TB.ledger.compute(rs,2026,t||'2026-12-15')},ok=function(c,m){return c?true:m};var R=C([{dt:'2026-10-20',nm:'A',nat:'prof',amt:100000,pan:'y'},{dt:'2027-01-20',nm:'B',nat:'prof',amt:100000,pan:'y'}]);return ok(R.quarters[0].ret==='2027-01-31'&&R.months[0].due==='2026-11-07'&&R.quarters[1].ret==='2027-05-31'&&R.months[1].due==='2027-02-07',JSON.stringify([R.months,R.quarters]));})()"
+  },
+  {
+   "name": "December 2026 payment of 1,00,000 professional fees (10%) -> next action: Deposit ₹10,000 by 7 January 2027 (today 15 Dec 2026)",
+   "eval": "(function(){var D=TB.T.data().rows,row=function(i){return D.filter(function(r){return r.id===i})[0]},C=function(rs,t){return TB.ledger.compute(rs,2026,t||'2026-12-15')},ok=function(c,m){return c?true:m};var R=C([{dt:'2026-12-05',nm:'A',nat:'prof',amt:100000,pan:'y'}],'2026-12-15');return ok(R.next.text==='Deposit ₹10,000 by 7 January 2027',JSON.stringify(R.next));})()"
+  },
+  {
+   "name": "ICS: June and September payments give 2 deposit events (7 Jul, 7 Oct) and 2 return events (31 Jul, 31 Oct) = 4 events",
+   "eval": "(function(){var D=TB.T.data().rows,row=function(i){return D.filter(function(r){return r.id===i})[0]},C=function(rs,t){return TB.ledger.compute(rs,2026,t||'2026-12-15')},ok=function(c,m){return c?true:m};var R=C([{dt:'2026-06-12',nm:'A',nat:'prof',amt:100000,pan:'y'},{dt:'2026-09-12',nm:'A',nat:'prof',amt:100000,pan:'y'}]);var t=TB.ledger.ics(R);return ok((t.match(/BEGIN:VEVENT/g)||[]).length===4&&R.months.length===2&&R.quarters.length===2,String((t.match(/BEGIN:VEVENT/g)||[]).length));})()"
+  },
+  {
+   "name": "Two deposits in one month to one quarter: 2 payments in June give 1 deposit event and 1 return event = 2 events",
+   "eval": "(function(){var D=TB.T.data().rows,row=function(i){return D.filter(function(r){return r.id===i})[0]},C=function(rs,t){return TB.ledger.compute(rs,2026,t||'2026-12-15')},ok=function(c,m){return c?true:m};var R=C([{dt:'2026-06-02',nm:'A',nat:'prof',amt:100000,pan:'y'},{dt:'2026-06-20',nm:'B',nat:'prof',amt:100000,pan:'y'}]);var t=TB.ledger.ics(R);return ok((t.match(/BEGIN:VEVENT/g)||[]).length===2&&R.total===20000,String(t));})()"
+  },
+  {
+   "name": "PAN-like payee label (ABCDE1234F) is cleared and counted",
+   "eval": "(function(){var D=TB.T.data().rows,row=function(i){return D.filter(function(r){return r.id===i})[0]},C=function(rs,t){return TB.ledger.compute(rs,2026,t||'2026-12-15')},ok=function(c,m){return c?true:m};var R=C([{dt:'2026-06-02',nm:'ABCDE1234F',nat:'prof',amt:100000,pan:'y'}]);return ok(R.items[0].nm===''&&R.flagged===1,JSON.stringify(R.items[0]));})()"
+  },
+  {
+   "name": "Section totals show both numbers: 194J(b) rows total to 393(1) item 6(iii) from the row",
+   "eval": "(function(){var D=TB.T.data().rows,row=function(i){return D.filter(function(r){return r.id===i})[0]},C=function(rs,t){return TB.ledger.compute(rs,2026,t||'2026-12-15')},ok=function(c,m){return c?true:m};var r=row('prof'),R=C([{dt:'2026-06-02',nm:'A',nat:'prof',amt:100000,pan:'y'}]);return ok(R.sections[0].n25===r.n25&&R.sections[0].old===r.old&&R.sections[0].tds===10000,JSON.stringify(R.sections));})()"
+  },
+  {
+   "name": "Payment outside the tax year (31 March 2026) is left out and counted",
+   "eval": "(function(){var D=TB.T.data().rows,row=function(i){return D.filter(function(r){return r.id===i})[0]},C=function(rs,t){return TB.ledger.compute(rs,2026,t||'2026-12-15')},ok=function(c,m){return c?true:m};var R=C([{dt:'2026-03-31',nm:'A',nat:'prof',amt:100000,pan:'y'}]);return ok(R.items.length===0&&R.skipped===1,JSON.stringify(R));})()"
+  },
+  {
+   "name": "Left-out rows (salary, non-resident, house rent 194IB, property, 194N, 194O) are not in the nature list",
+   "eval": "(function(){var D=TB.T.data().rows,row=function(i){return D.filter(function(r){return r.id===i})[0]},C=function(rs,t){return TB.ledger.compute(rs,2026,t||'2026-12-15')},ok=function(c,m){return c?true:m};return ok(['salary','nr','rent-ind','property','194m','cash','ecom'].every(function(i){return !row(i)})&&!!row('comm'),JSON.stringify(D.map(function(r){return r.id})));})()"
+  },
+  {
+   "name": "Empty ledger gives the empty state",
+   "eval": "(function(){var D=TB.T.data().rows,row=function(i){return D.filter(function(r){return r.id===i})[0]},C=function(rs,t){return TB.ledger.compute(rs,2026,t||'2026-12-15')},ok=function(c,m){return c?true:m};var v={_given:{}};var r=TB.calc['tds-deductor-ledger']({});return ok(r&&r.empty===true,JSON.stringify(r));})()"
+  }
+ ]
+}

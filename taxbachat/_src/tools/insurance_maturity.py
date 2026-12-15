@@ -1,0 +1,86 @@
+"""Life insurance payout tax check: is a maturity, surrender or death payout exempt, the income part, TDS and the slab tax.
+Script: static/t/ins-maturity.js. See _src/TOOLS.md."""
+
+VERIFIED = "2026-12-08"
+
+ACT = ("Income-tax Act, 2025, Schedule II (Sl. No. 2) and Note 1: sums under a life insurance or unit linked policy",
+       "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf")
+ACT393 = ("Income-tax Act, 2025, section 393(1), Sl. No. 8(i): 2% TDS on the income in a policy payout",
+          "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf")
+
+
+def tools(ui):
+    fld, seg, sel, chk, fs, datef = ui.fld, ui.seg, ui.sel, ui.chk, ui.fs, ui.date
+    form = (
+        fs("The payout",
+           sel("pay_kind", "What you received", [("mat", "Maturity payout"), ("sur", "Surrender payout (before maturity)"),
+                                                 ("dth", "Death benefit")], pick="mat")
+           + fld("pay", "Payout amount", "₹ received from the insurer", "8,50,000")
+           + fld("paid", "Total premiums paid on this policy", "₹ over the years, excluding GST", "7,00,000"))
+        + fs("The policy",
+             seg("ptype", "Type of policy", [("trad", "Traditional (endowment, money-back)"), ("ulip", "ULIP")])
+             + datef("issue", "Date the policy was issued", "From the policy schedule")
+             + fld("prem", "Yearly premium on this policy", "₹ a year", "1,00,000")
+             + fld("sa", "Sum assured", "₹ the cover on death", "10,00,000")
+             + chk("dis", "Disability or specified illness", "Tick if the insured person is disabled or has a specified illness (15% limit)")
+             + fld("oth", "Yearly premium on your other policies of the same kind issued in the same window",
+                   "Traditional policies issued from 1 April 2023, or ULIPs from 1 February 2021. 0 if none.", "0"))
+        + fs("Your tax",
+             seg("regime", "Tax regime", [("new", "New"), ("old", "Old")], p="regime")
+             + fld("inc", "Your other taxable income this year", "Salary, rent, interest and so on, after deductions. Used for the slab tax estimate.", "12,00,000"))
+    )
+    srcs = [ACT, ACT393]
+    return [dict(
+        slug="life-insurance-maturity-tax-calculator",
+        group="money", also=["filing"], order=48,
+        name="Is my life insurance payout taxable?",
+        blurb="Check a maturity, surrender or death payout against the premium limits, see the income part, the likely 2% TDS and the extra tax at your slab.",
+        keywords=["life insurance maturity", "lic maturity tax", "ulip maturity tax", "10(10d)", "endowment policy", "5 lakh premium",
+                  "2.5 lakh ulip", "194da", "393", "surrender value", "death benefit", "policy payout"],
+        h1="Is my life insurance payout taxable?",
+        lede="Enter the policy and the payout. You see whether the money is likely to be exempt and which test decides it, the income part "
+             "of the payout, the TDS the insurer may cut, and the extra tax at your slab if it is taxable.",
+        form=form,
+        script="t/ins-maturity.js",
+        example={"pay_kind": "mat", "ptype": "trad", "issue": "2023-06-15", "prem": "600000", "sa": "7500000", "dis": False, "oth": "0",
+                 "paid": "3000000", "pay": "3300000", "regime": "new", "inc": "1200000"},
+        empty="Enter the payout, the issue date and the premium to see if it is taxable.",
+        out_title="Your payout",
+        related=["ulip-maturity", "life-insurance-maturity", "life-insurance-premium"],
+        assume="A payout to the policyholder from a policy issued in India. Premium limits as on the checked date: 10% of the sum assured (15% for disability or "
+               "specified illness, policies from 1 April 2013), ₹5 lakh a year for traditional policies from 1 April 2023, ₹2.5 lakh for ULIPs from 1 February 2021. "
+               "Your policy document and your insurer's statement decide the real figures.",
+        sections=[
+            ("How this is worked out", ui.steps([
+                ("A death benefit is exempt", "A payout on the death of the insured person is exempt in every case, so nothing else is tested."),
+                ("Premium against sum assured", "For policies issued from 1 April 2012, the yearly premium should be within 10% of the sum assured, or 15% for a "
+                 "person with a disability or specified illness on policies from 1 April 2013. The limit for older policies is not checked here, so the page says so "
+                 "instead of guessing."),
+                ("The yearly premium cap", "Traditional policies issued from 1 April 2023: exempt only if the yearly premiums across such policies total ₹5 lakh or less. "
+                 "ULIPs issued from 1 February 2021: ₹2.5 lakh in total, and the excess is taxed as capital gains."),
+                ("The income part", "Payout minus the premiums paid, not below zero. This is the part a taxable traditional policy adds to your income, and the part "
+                 "the insurer's 2% TDS is worked out on (section 393(1), Sl. No. 8(i)), when the payout is above ₹1 lakh a year."),
+                ("Tax at your slab", "The page works out your tax with and without the income part, for the tax year in the header, including the rebate and 4% cess."),
+            ])),
+            ("What to check", ui.bullets([
+                f"Several policies: if your premiums cross ₹5 lakh across policies, which of them is taxed is not confirmed on this page. It shows the result as if "
+                f"this policy is the taxed one. Ask your insurer or an adviser.",
+                f"A taxable ULIP is taxed as capital gains. The split between equity and debt, and the holding period, are not worked out here. Use the "
+                f"{ui.tool('mutual-fund-tax-calculator', 'mutual fund tax calculator')} as a guide.",
+                f"Surrender before maturity: the same tests are shown as a guide, but the rules for a surrender are not confirmed on this page. Check with your insurer.",
+                f"TDS rates and limits: {ui.tool('tds-rate-finder', 'TDS rate finder')}. Cover and premium planning: "
+                f"{ui.tool('life-insurance-cover-calculator', 'life insurance cover calculator')}.",
+                f"Break pages: {ui.brk('life-insurance-maturity', 'Life insurance maturity')}, {ui.brk('ulip-maturity', 'ULIP maturity')}.",
+            ])),
+            ("Questions", ui.faq([
+                ("Is a death payout ever taxed?", "No. The death benefit is exempt in every case."),
+                ("Does an exempt payout need to go in my return?", "An exempt amount is usually reported in the exempt income part of the return. Check the form for your year."),
+                ("What does this page not cover?",
+                 "The exact limit for policies before April 2012, which policies are taxed when the ₹5 lakh total is crossed across several, how a ULIP gain is split and "
+                 "its holding period, and surrender rules. Check your policy and your insurer."),
+                ("Is my data sent anywhere?", "No. The sums run in your browser; nothing is uploaded."),
+            ])),
+        ],
+        sources=srcs,
+        verified=VERIFIED,
+    )]

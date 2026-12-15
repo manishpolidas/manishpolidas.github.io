@@ -1,0 +1,268 @@
+{
+ "page": "life-insurance-maturity-tax-calculator/",
+ "fn": "life-insurance-maturity-tax-calculator",
+ "cases": [
+  {
+   "name": "Nothing typed: empty state, no error",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "n.tds": 0
+   }
+  },
+  {
+   "name": "Death payout is exempt whatever the premium",
+   "in": {
+    "pay_kind": "dth",
+    "ptype": "trad",
+    "issue": "",
+    "prem": 900000,
+    "sa": 1000000,
+    "dis": false,
+    "oth": 0,
+    "paid": 500000,
+    "pay": 800000,
+    "regime": "new",
+    "inc": 1200000
+   },
+   "expect": {
+    "n.exempt": 1,
+    "verdict": "~exempt"
+   }
+  },
+  {
+   "name": "2020 traditional policy, premium 10% of sum assured: exempt",
+   "in": {
+    "pay_kind": "mat",
+    "ptype": "trad",
+    "issue": "2020-06-01",
+    "prem": 100000,
+    "sa": 1000000,
+    "dis": false,
+    "oth": 0,
+    "paid": 500000,
+    "pay": 800000,
+    "regime": "new",
+    "inc": 1200000
+   },
+   "expect": {
+    "n.exempt": 1,
+    "n.tds": 0
+   }
+  },
+  {
+   "name": "2023 policy, premium 6 lakh on 1 crore: over 5 lakh, taxable",
+   "in": {
+    "pay_kind": "mat",
+    "ptype": "trad",
+    "issue": "2023-06-15",
+    "prem": 600000,
+    "sa": 10000000,
+    "dis": false,
+    "oth": 0,
+    "paid": 500000,
+    "pay": 800000,
+    "regime": "new",
+    "inc": 1200000
+   },
+   "expect": {
+    "n.exempt": 0,
+    "n.taxable": 1
+   }
+  },
+  {
+   "name": "2023 policy, exactly 5 lakh: exempt",
+   "in": {
+    "pay_kind": "mat",
+    "ptype": "trad",
+    "issue": "2023-06-15",
+    "prem": 500000,
+    "sa": 10000000,
+    "dis": false,
+    "oth": 0,
+    "paid": 500000,
+    "pay": 800000,
+    "regime": "new",
+    "inc": 1200000
+   },
+   "expect": {
+    "n.exempt": 1
+   }
+  },
+  {
+   "name": "2023 policy 3 lakh plus 3 lakh on others: 6 lakh total, taxable",
+   "in": {
+    "pay_kind": "mat",
+    "ptype": "trad",
+    "issue": "2023-06-15",
+    "prem": 300000,
+    "sa": 10000000,
+    "dis": false,
+    "oth": 300000,
+    "paid": 500000,
+    "pay": 800000,
+    "regime": "new",
+    "inc": 1200000
+   },
+   "expect": {
+    "n.exempt": 0
+   }
+  },
+  {
+   "name": "ULIP March 2021, 2.6 lakh premium: taxable as capital gains",
+   "in": {
+    "pay_kind": "mat",
+    "ptype": "ulip",
+    "issue": "2021-03-10",
+    "prem": 260000,
+    "sa": 5000000,
+    "dis": false,
+    "oth": 0,
+    "paid": 500000,
+    "pay": 800000,
+    "regime": "new",
+    "inc": 1200000
+   },
+   "expect": {
+    "n.exempt": 0,
+    "n.capGains": 1,
+    "n.tds": 0,
+    "n.extra": 0
+   }
+  },
+  {
+   "name": "2015 policy, premium 12% of sum assured: not exempt",
+   "in": {
+    "pay_kind": "mat",
+    "ptype": "trad",
+    "issue": "2015-04-01",
+    "prem": 120000,
+    "sa": 1000000,
+    "dis": false,
+    "oth": 0,
+    "paid": 500000,
+    "pay": 800000,
+    "regime": "new",
+    "inc": 1200000
+   },
+   "expect": {
+    "n.exempt": 0
+   }
+  },
+  {
+   "name": "Disability flag, 2014 policy at 14%: exempt",
+   "in": {
+    "pay_kind": "mat",
+    "ptype": "trad",
+    "issue": "2014-05-01",
+    "prem": 140000,
+    "sa": 1000000,
+    "dis": true,
+    "oth": 0,
+    "paid": 500000,
+    "pay": 800000,
+    "regime": "new",
+    "inc": 1200000
+   },
+   "expect": {
+    "n.exempt": 1
+   }
+  },
+  {
+   "name": "Disability flag does not lift the limit for a 2012 policy: 14% fails",
+   "in": {
+    "pay_kind": "mat",
+    "ptype": "trad",
+    "issue": "2012-08-01",
+    "prem": 140000,
+    "sa": 1000000,
+    "dis": true,
+    "oth": 0,
+    "paid": 500000,
+    "pay": 800000,
+    "regime": "new",
+    "inc": 1200000
+   },
+   "expect": {
+    "n.exempt": 0
+   }
+  },
+  {
+   "name": "Income part 1.5 lakh on a taxable policy: TDS 2% is 3,000",
+   "in": {
+    "pay_kind": "mat",
+    "ptype": "trad",
+    "issue": "2015-04-01",
+    "prem": 120000,
+    "sa": 1000000,
+    "dis": false,
+    "oth": 0,
+    "paid": 500000,
+    "pay": 650000,
+    "regime": "new",
+    "inc": 1200000
+   },
+   "expect": {
+    "n.income": 150000,
+    "n.tds": 3000
+   }
+  },
+  {
+   "name": "Payout below premiums paid: income 0, no TDS, no extra tax",
+   "in": {
+    "pay_kind": "mat",
+    "ptype": "trad",
+    "issue": "2015-04-01",
+    "prem": 120000,
+    "sa": 1000000,
+    "dis": false,
+    "oth": 0,
+    "paid": 900000,
+    "pay": 800000,
+    "regime": "new",
+    "inc": 1200000
+   },
+   "expect": {
+    "n.income": 0,
+    "n.tds": 0,
+    "n.extra": 0
+   }
+  },
+  {
+   "name": "Pre-2012 policy: cannot tell",
+   "in": {
+    "pay_kind": "mat",
+    "ptype": "trad",
+    "issue": "2008-01-01",
+    "prem": 100000,
+    "sa": 1000000,
+    "dis": false,
+    "oth": 0,
+    "paid": 500000,
+    "pay": 800000,
+    "regime": "new",
+    "inc": 1200000
+   },
+   "expect": {
+    "n.exempt": -1
+   }
+  },
+  {
+   "name": "Taxable policy at 12 lakh other income: extra tax above zero",
+   "in": {
+    "pay_kind": "mat",
+    "ptype": "trad",
+    "issue": "2015-04-01",
+    "prem": 120000,
+    "sa": 1000000,
+    "dis": false,
+    "oth": 0,
+    "paid": 500000,
+    "pay": 650000,
+    "regime": "new",
+    "inc": 1200000
+   },
+   "eval": "(TB.calc['life-insurance-maturity-tax-calculator'](Object.assign({},{pay_kind:'mat',ptype:'trad',issue:'2015-04-01',prem:120000,sa:1000000,dis:false,oth:0,paid:500000,pay:650000,regime:'new',inc:1200000})).n.extra>0)||'no extra tax'"
+  }
+ ]
+}

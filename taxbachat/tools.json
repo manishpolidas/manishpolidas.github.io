@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 166,
+ "count": 167,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -3915,6 +3915,41 @@
     "regime": "best"
    },
    "empty": "Enter your pay to see your plan."
+  },
+  {
+   "slug": "life-insurance-maturity-tax-calculator",
+   "name": "Is my life insurance payout taxable?",
+   "group": "money",
+   "blurb": "Check a maturity, surrender or death payout against the premium limits, see the income part, the likely 2% TDS and the extra tax at your slab.",
+   "url": "https://manishpolidas.github.io/taxbachat/life-insurance-maturity-tax-calculator/",
+   "keywords": [
+    "life insurance maturity",
+    "lic maturity tax",
+    "ulip maturity tax",
+    "10(10d)",
+    "endowment policy",
+    "5 lakh premium",
+    "2.5 lakh ulip",
+    "194da",
+    "393",
+    "surrender value",
+    "death benefit",
+    "policy payout"
+   ],
+   "example": {
+    "pay_kind": "mat",
+    "ptype": "trad",
+    "issue": "2023-06-15",
+    "prem": "600000",
+    "sa": "7500000",
+    "dis": false,
+    "oth": "0",
+    "paid": "3000000",
+    "pay": "3300000",
+    "regime": "new",
+    "inc": "1200000"
+   },
+   "empty": "Enter the payout, the issue date and the premium to see if it is taxable."
   },
   {
    "slug": "pro-life-events-plan",

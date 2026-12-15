@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 161,
+ "count": 162,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -1142,6 +1142,37 @@
     "regime": "new"
    },
    "empty": "Add your instalments and the redemption to see the gain and the tax."
+  },
+  {
+   "slug": "buyback-tax-calculator",
+   "name": "Share buyback tax calculator",
+   "group": "invest",
+   "blurb": "Tax on money from a company’s share buyback as a capital gain from 2026-27, and whether tendering beats selling on the market.",
+   "url": "https://manishpolidas.github.io/taxbachat/buyback-tax-calculator/",
+   "keywords": [
+    "buyback",
+    "buy back",
+    "share buyback",
+    "tender offer",
+    "46A",
+    "section 69",
+    "capital gain",
+    "ltcg",
+    "stcg",
+    "tender ratio",
+    "acceptance ratio",
+    "listed shares"
+   ],
+   "example": {
+    "bd": "2026-06-15",
+    "tn": "100",
+    "ac": "40",
+    "bpx": "150",
+    "cps": "100",
+    "pd": "2025-05-11",
+    "mk": "140"
+   },
+   "empty": "Add the buyback date, the shares and the prices to see the tax."
   },
   {
    "slug": "vehicle-loan-offer-comparison",

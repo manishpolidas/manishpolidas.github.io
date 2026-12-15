@@ -1,0 +1,75 @@
+{
+ "page": "returning-nri-planner/",
+ "fn": "",
+ "tol": 1,
+ "cases": [
+  {
+   "name": "Abroad all 10 years, return 1 Oct 2026: 182 days in 2026-27 is resident, non-resident in 9 of 10 years so RNOR; 2027-28 RNOR (9 of 10 years non-resident, only 182 days in 7); 2028-29 RNOR (548 days in 7); ROR from 2029-30 (913 days in 7, resident in 3 years)",
+   "eval": "(function(){var v={\"ret\": \"2026-10-01\", \"kind\": \"citizen\", \"allabroad\": true, \"inc\": 0};var r=TB.calc[\"returning-nri-planner\"](v);var n=r.n||{};var b=[];var chk=function(c,m){if(!c)b.push(m)};chk(n.s0===1&&n.s1===1&&n.s2===1,'statuses '+n.s0+n.s1+n.s2);chk(n.firstRor===2029,'firstRor '+n.firstRor);chk(n.rnor===3&&n.ror===0,'counts');return b.length?b.join('; '):true})()"
+  },
+  {
+   "name": "2026-27 status equals the residential status calculator for the same inputs (182 days, 0 before, nr10 10, home)",
+   "eval": "(function(){var v={\"ret\": \"2026-10-01\", \"kind\": \"citizen\", \"allabroad\": true, \"inc\": 0};var r=TB.calc[\"returning-nri-planner\"](v);var n=r.n||{};var b=[];var chk=function(c,m){if(!c)b.push(m)};var s=TB.calc['residential-status-calculator']({kind:'citizen',sit:'home',inc:0,days:182,prev4:0,prev7:0,nr10:10,else:'yes'});chk(s.n.rnor===1&&n.s0===1,'rnor '+s.n.rnor+' '+n.s0);chk(s.n.resident===1,'resident');return b.length?b.join('; '):true})()"
+  },
+  {
+   "name": "Return 1 Feb 2027: 59 days (1 Feb to 31 Mar) and nothing before, so non-resident in 2026-27; resident from 2027-28",
+   "eval": "(function(){var v={\"ret\": \"2027-02-01\", \"kind\": \"citizen\", \"allabroad\": true, \"inc\": 0};var r=TB.calc[\"returning-nri-planner\"](v);var n=r.n||{};var b=[];var chk=function(c,m){if(!c)b.push(m)};chk(n.s0===0,'s0 '+n.s0);chk(n.s1===1,'s1 '+n.s1);return b.length?b.join('; '):true})()"
+  },
+  {
+   "name": "Return 1 Oct 2026 but only 100 expected days a year after: 2027-28 non-resident (100 days, 182 before, below 365)",
+   "eval": "(function(){var v={\"ret\": \"2026-10-01\", \"kind\": \"citizen\", \"allabroad\": true, \"inc\": 0, \"e0\": \"182\", \"e1\": \"100\", \"e2\": \"100\"};var r=TB.calc[\"returning-nri-planner\"](v);var n=r.n||{};var b=[];var chk=function(c,m){if(!c)b.push(m)};chk(n.s1===0,'s1 '+n.s1);return b.length?b.join('; '):true})()"
+  },
+  {
+   "name": "728 days in the seven years before (7 x 104): RNOR in 2026-27 by the 729-day test",
+   "eval": "(function(){var v={\"ret\": \"2026-10-01\", \"kind\": \"citizen\", \"allabroad\": false, \"inc\": 0, \"d1\": 104, \"d2\": 104, \"d3\": 104, \"d4\": 104, \"d5\": 104, \"d6\": 104, \"d7\": 104, \"d8\": 0, \"d9\": 0, \"d10\": 0};var r=TB.calc[\"returning-nri-planner\"](v);var n=r.n||{};var b=[];var chk=function(c,m){if(!c)b.push(m)};chk(n.s0===1,'s0 '+n.s0);return b.length?b.join('; '):true})()"
+  },
+  {
+   "name": "730 days in the seven years before (two full years) plus resident in 2 of the ten: not RNOR, ordinarily resident in 2026-27",
+   "eval": "(function(){var v={\"ret\": \"2026-10-01\", \"kind\": \"citizen\", \"allabroad\": false, \"inc\": 0, \"d1\": 365, \"d2\": 365, \"d3\": 0, \"d4\": 0, \"d5\": 0, \"d6\": 0, \"d7\": 0, \"d8\": 0, \"d9\": 0, \"d10\": 0};var r=TB.calc[\"returning-nri-planner\"](v);var n=r.n||{};var b=[];var chk=function(c,m){if(!c)b.push(m)};chk(n.s0===2,'s0 '+n.s0);chk(n.firstRor===2026,'firstRor '+n.firstRor);return b.length?b.join('; '):true})()"
+  },
+  {
+   "name": "729 days in the seven years before (365 + 364), resident in 2 of the ten years: RNOR by the 729 rule in 2026-27",
+   "eval": "(function(){var v={\"ret\": \"2026-10-01\", \"kind\": \"citizen\", \"allabroad\": false, \"inc\": 0, \"d1\": 365, \"d2\": 364, \"d3\": 0, \"d4\": 0, \"d5\": 0, \"d6\": 0, \"d7\": 0, \"d8\": 0, \"d9\": 0, \"d10\": 0};var r=TB.calc[\"returning-nri-planner\"](v);var n=r.n||{};var b=[];var chk=function(c,m){if(!c)b.push(m)};chk(n.s0===1,'s0 '+n.s0);return b.length?b.join('; '):true})()"
+  },
+  {
+   "name": "Citizen with Indian income over 15 lakh, 80 days a year while abroad, taxed nowhere else: deemed resident (RNOR) in the return year even on 50 days",
+   "eval": "(function(){var v={\"ret\": \"2027-02-10\", \"kind\": \"citizen\", \"allabroad\": true, \"inc\": 2000000, \"notax\": true};var r=TB.calc[\"returning-nri-planner\"](v);var n=r.n||{};var b=[];var chk=function(c,m){if(!c)b.push(m)};chk(n.s0===1,'deemed s0 '+n.s0);return b.length?b.join('; '):true})()"
+  },
+  {
+   "name": "Same citizen taxed in another country: not deemed resident, 49 days so non-resident",
+   "eval": "(function(){var v={\"ret\": \"2027-02-10\", \"kind\": \"citizen\", \"allabroad\": true, \"inc\": 2000000, \"notax\": false};var r=TB.calc[\"returning-nri-planner\"](v);var n=r.n||{};var b=[];var chk=function(c,m){if(!c)b.push(m)};chk(n.s0===0,'s0 '+n.s0);return b.length?b.join('; '):true})()"
+  },
+  {
+   "name": "NRE and FCNR held: NRE interest taxable in the RNOR years (all 3 years resident), FCNR not taxable while RNOR; 3 taxable NRE cells, 0 FCNR",
+   "eval": "(function(){var v={\"ret\": \"2026-10-01\", \"kind\": \"citizen\", \"allabroad\": true, \"inc\": 0, \"nre\": true, \"fcnr\": true};var r=TB.calc[\"returning-nri-planner\"](v);var n=r.n||{};var b=[];var chk=function(c,m){if(!c)b.push(m)};chk(n.items===2,'items '+n.items);chk(n.taxable===3,'taxable '+n.taxable);return b.length?b.join('; '):true})()"
+  },
+  {
+   "name": "NRE account in a non-resident return year: not taxable that year, taxable once resident (1 Feb 2027 return)",
+   "eval": "(function(){var v={\"ret\": \"2027-02-01\", \"kind\": \"citizen\", \"allabroad\": true, \"inc\": 0, \"nre\": true};var r=TB.calc[\"returning-nri-planner\"](v);var n=r.n||{};var b=[];var chk=function(c,m){if(!c)b.push(m)};chk(n.items===1&&n.taxable===2,'taxable '+n.taxable);return b.length?b.join('; '):true})()"
+  },
+  {
+   "name": "Schedule FA flagged only for ordinarily resident years: foreign shares, RNOR x3 -> 0 FA; ordinarily resident from 2026 -> 3 FA",
+   "eval": "(function(){var v={\"ret\": \"2026-10-01\", \"kind\": \"citizen\", \"allabroad\": true, \"inc\": 0, \"fshares\": true};var r=TB.calc[\"returning-nri-planner\"](v);var n=r.n||{};var b=[];var chk=function(c,m){if(!c)b.push(m)};chk(n.fa===0,'fa '+n.fa);return b.length?b.join('; '):true})()"
+  },
+  {
+   "name": "Schedule FA in all three years when ordinarily resident from the return year",
+   "eval": "(function(){var v={\"ret\": \"2026-10-01\", \"kind\": \"citizen\", \"allabroad\": false, \"inc\": 0, \"d1\": 365, \"d2\": 365, \"d3\": 0, \"d4\": 0, \"d5\": 0, \"d6\": 0, \"d7\": 0, \"d8\": 0, \"d9\": 0, \"d10\": 0, \"fshares\": true, \"fbank\": true};var r=TB.calc[\"returning-nri-planner\"](v);var n=r.n||{};var b=[];var chk=function(c,m){if(!c)b.push(m)};chk(n.fa===6,'fa '+n.fa);chk(n.taxable===6,'taxable '+n.taxable);return b.length?b.join('; '):true})()"
+  },
+  {
+   "name": "Planner function: years after the third reach the first ordinarily resident year",
+   "eval": "(function(){var v={\"ret\": \"2026-10-01\", \"kind\": \"citizen\", \"allabroad\": true, \"inc\": 0};var r=TB.calc[\"returning-nri-planner\"](v);var n=r.n||{};var b=[];var chk=function(c,m){if(!c)b.push(m)};var P=TB.nri.returnPlan({ret:TB.nri.dn('2026-10-01'),kind:'citizen',inc:0,taxElse:true,hist:[0,0,0,0,0,0,0,0,0,0],days:[182,366,365],hold:{}});chk(P.firstRor===2029&&P.years.length===4,'P '+P.firstRor+' '+P.years.length);return b.length?b.join('; '):true})()"
+  },
+  {
+   "name": "Too many days in a past year gives an empty state, not an error",
+   "eval": "(function(){var v={\"ret\": \"2026-10-01\", \"kind\": \"citizen\", \"d1\": 400, \"d2\": 0, \"d3\": 0, \"d4\": 0, \"d5\": 0, \"d6\": 0, \"d7\": 0, \"d8\": 0, \"d9\": 0, \"d10\": 0};var r=TB.calc[\"returning-nri-planner\"](v);var n=r.n||{};var b=[];var chk=function(c,m){if(!c)b.push(m)};chk(r.empty===true,'not empty');return b.length?b.join('; '):true})()"
+  },
+  {
+   "name": "No return date: empty state, no error",
+   "eval": "(function(){var v={};var r=TB.calc[\"returning-nri-planner\"](v);var n=r.n||{};var b=[];var chk=function(c,m){if(!c)b.push(m)};chk(r.empty===true,'not empty');return b.length?b.join('; '):true})()"
+  },
+  {
+   "name": "Checklist has the dated items and the table has three rows",
+   "eval": "(function(){var v={\"ret\": \"2026-10-01\", \"kind\": \"citizen\", \"allabroad\": true, \"inc\": 0, \"fshares\": true, \"nre\": true};var r=TB.calc[\"returning-nri-planner\"](v);var n=r.n||{};var b=[];var chk=function(c,m){if(!c)b.push(m)};chk(n.check>=6,'check '+n.check);chk(r.table.rows.length===3,'rows');return b.length?b.join('; '):true})()"
+  }
+ ]
+}

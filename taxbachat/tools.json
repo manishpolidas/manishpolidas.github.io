@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 164,
+ "count": 165,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -452,6 +452,36 @@
     "salary": "1500000"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "returning-nri-planner",
+   "name": "Moving back to India: tax planner",
+   "group": "nri",
+   "blurb": "Your status each year after you return, what changes for your NRE, FCNR and foreign holdings, and a dated checklist.",
+   "url": "https://manishpolidas.github.io/taxbachat/returning-nri-planner/",
+   "keywords": [
+    "returning nri",
+    "moving back to india",
+    "return to india",
+    "rnor",
+    "nre",
+    "fcnr",
+    "schedule fa",
+    "residential status",
+    "plan"
+   ],
+   "example": {
+    "ret": "2026-10-01",
+    "kind": "citizen",
+    "allabroad": true,
+    "inc": "0",
+    "nre": true,
+    "fcnr": true,
+    "nro": true,
+    "fshares": true,
+    "fbank": true
+   },
+   "empty": "Enter the date you return to see your plan."
   },
   {
    "slug": "nre-nro-calculator",

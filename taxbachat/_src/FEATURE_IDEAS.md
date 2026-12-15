@@ -43,3 +43,9 @@ Also built: the 8-step salary tax planner (pro-*), Fill from your documents, Sen
 - Folded in: the lower-TDS certificate check is a panel inside business-cash-flow-planner, not a separate tool (lower-tds-certificate guide exists).
 - Rejected: "this month" deadlines page (Calendar exists); co-owned or vacant property tool (rental-income-tax-calculator, multiple-properties-tax-calculator); retirement exit combiner (full-and-final-settlement-calculator); education fee tools.
 - Still to confirm: Schedule FA "ROR only" vs "every year" wording (hedged on the page); FCNR deposit duration, NRE redesignation timing and foreign retirement accounts (not covered); the ₹10,000 lower-TDS cut-off is a site rule of thumb, not a legal limit; cash-flow tax is spread in proportion to receipts.
+
+### Round 5 (2026-12-15)
+- Built: life-insurance-maturity-tax-calculator (money; death payout exempt, 10%/15% of sum assured, ₹5 lakh traditional cap from April 2023, ₹2.5 lakh ULIP cap from February 2021, 2% TDS on the income part); winnings-tax-calculator (invest; lottery, game show, horse race and online game winnings at 30% plus cess, TDS per win above ₹10,000, balance or refund).
+- Deferred: refund-interest-calculator (rate, 10% rule and 2025-Act section all unverified).
+- Rejected: donation-80g, loss-setoff, agricultural-income (still deferred from round 2); EPF excess-interest tool (epf-calculator covers it); 80GG tool (guide and myth exist; not in the new regime); small-savings rate table (needs current rates).
+- Still to confirm: pre-2012 policy premium limit; which policies are taxed once several cross ₹5 lakh; ULIP gain treatment and surrender before maturity; 194BA net-winnings formula; online gaming ban wording; surcharge on large wins.

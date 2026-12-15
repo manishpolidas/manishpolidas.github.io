@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 160,
+ "count": 161,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -2536,6 +2536,39 @@
     "amt_2": "50000"
    },
    "empty": "Enter your salary, then add the tax breaks you plan to use."
+  },
+  {
+   "slug": "disability-deduction-calculator",
+   "name": "Disability and serious illness deduction calculator",
+   "group": "family",
+   "blurb": "The deduction for your disability, a dependant’s disability and serious disease treatment, per person, and the tax it saves.",
+   "url": "https://manishpolidas.github.io/taxbachat/disability-deduction-calculator/",
+   "keywords": [
+    "80u",
+    "80dd",
+    "80ddb",
+    "disability deduction",
+    "serious illness",
+    "section 154",
+    "section 127",
+    "section 128",
+    "dependant disability"
+   ],
+   "example": {
+    "res": "1",
+    "reg": "old",
+    "inc": "1500000",
+    "age": "40",
+    "dis0": true,
+    "pct0": "45",
+    "inc1": true,
+    "rel1": "parent",
+    "ill1": true,
+    "age1": "68",
+    "sp1": "150000",
+    "re1": "50000"
+   },
+   "empty": "Enter your numbers to see the result."
   },
   {
    "slug": "emergency-fund-calculator",

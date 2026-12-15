@@ -1,0 +1,203 @@
+{
+ "page": "disability-deduction-calculator/",
+ "fn": "disability-deduction-calculator",
+ "cases": [
+  {
+   "name": "Nothing ticked: no result",
+   "in": {},
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Self 45%, resident: flat 75,000",
+   "in": {
+    "dis0": true,
+    "pct0": 45
+   },
+   "expect": {
+    "n.d80u": 75000,
+    "n.total": 75000
+   }
+  },
+  {
+   "name": "Self 80%: 1,25,000",
+   "in": {
+    "dis0": true,
+    "pct0": 80
+   },
+   "expect": {
+    "n.d80u": 125000,
+    "n.total": 125000
+   }
+  },
+  {
+   "name": "Self 39%: below 40%, nothing",
+   "in": {
+    "dis0": true,
+    "pct0": 39
+   },
+   "expect": {
+    "n.d80u": 0,
+    "n.total": 0
+   }
+  },
+  {
+   "name": "Dependant parent 85% severe: 80DD 1,25,000",
+   "in": {
+    "inc1": true,
+    "rel1": "parent",
+    "dis1": true,
+    "pct1": 85
+   },
+   "expect": {
+    "n.d80dd": 125000,
+    "n.total": 125000
+   }
+  },
+  {
+   "name": "Dependant 50%: 80DD 75,000",
+   "in": {
+    "inc1": true,
+    "dis1": true,
+    "pct1": 50
+   },
+   "expect": {
+    "n.d80dd": 75000
+   }
+  },
+  {
+   "name": "Dependant claims 80U themselves: 80DD 0",
+   "in": {
+    "inc1": true,
+    "dis1": true,
+    "pct1": 90,
+    "u1": true
+   },
+   "expect": {
+    "n.d80dd": 0,
+    "n.total": 0,
+    "hint": "~claims 80U"
+   }
+  },
+  {
+   "name": "Illness age 45, spent 2,00,000: capped 40,000",
+   "in": {
+    "ill0": true,
+    "age0": 45,
+    "sp0": 200000
+   },
+   "expect": {
+    "n.d80ddb": 40000
+   }
+  },
+  {
+   "name": "Illness age 65, spent 1,50,000, reimbursed 80,000: 70,000",
+   "in": {
+    "ill0": true,
+    "age0": 65,
+    "sp0": 150000,
+    "re0": 80000
+   },
+   "expect": {
+    "n.d80ddb": 70000
+   }
+  },
+  {
+   "name": "Illness age 65, spent 3,00,000: capped 1,00,000",
+   "in": {
+    "ill0": true,
+    "age0": 65,
+    "sp0": 300000
+   },
+   "expect": {
+    "n.d80ddb": 100000
+   }
+  },
+  {
+   "name": "Illness age 59 uses 40,000 limit",
+   "in": {
+    "ill0": true,
+    "age0": 59,
+    "sp0": 90000
+   },
+   "expect": {
+    "n.d80ddb": 40000
+   }
+  },
+  {
+   "name": "Reimbursed more than spent: 0",
+   "in": {
+    "ill0": true,
+    "age0": 65,
+    "sp0": 50000,
+    "re0": 60000
+   },
+   "expect": {
+    "n.d80ddb": 0
+   }
+  },
+  {
+   "name": "New regime: deduction 0, hint shows the old-regime value",
+   "in": {
+    "reg": "new",
+    "dis0": true,
+    "pct0": 45,
+    "inc": 1500000
+   },
+   "expect": {
+    "n.ded": 0,
+    "n.saved": 0,
+    "n.total": 75000,
+    "verdict": "~new regime"
+   }
+  },
+  {
+   "name": "Combined: self 80% (1,25,000) + parent illness age 68 spent 1,20,000 reimbursed 20,000 (1,00,000) = 2,25,000",
+   "in": {
+    "dis0": true,
+    "pct0": 80,
+    "inc1": true,
+    "rel1": "parent",
+    "ill1": true,
+    "age1": 68,
+    "sp1": 120000,
+    "re1": 20000
+   },
+   "expect": {
+    "n.d80u": 125000,
+    "n.d80ddb": 100000,
+    "n.total": 225000
+   }
+  },
+  {
+   "name": "Non-resident: nothing counts",
+   "in": {
+    "res": "0",
+    "dis0": true,
+    "pct0": 80,
+    "ill0": true,
+    "age0": 45,
+    "sp0": 100000
+   },
+   "expect": {
+    "n.ded": 0,
+    "n.total": 0
+   }
+  },
+  {
+   "name": "Tax saved at 15,00,000 old: 12,500+1,00,000+1,50,000=2,62,500 x1.04=2,73,000; on 14,25,000: 2,40,000 x1.04=2,49,600; saved 23,400",
+   "in": {
+    "dis0": true,
+    "pct0": 45,
+    "inc": 1500000,
+    "age": 40
+   },
+   "expect": {
+    "n.tax0": 273000,
+    "n.tax1": 249600,
+    "n.saved": 23400
+   }
+  }
+ ]
+}

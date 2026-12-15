@@ -67,7 +67,7 @@
       if (day(start) >= day(DEBT_FROM) && !inh) {
         r.rule = "Debt fund units bought from 1 April 2023 are short-term whatever the holding period, and taxed at your slab rate."; r.rate = "Your slab rate."; r.months = 0; r.long = false; r.fixed = true;
       } else if (day(v.bd) >= day(DEBT_FROM)) {
-        r.rule = "Debt fund units bought from 1 April 2023 are short-term whatever the holding period, and taxed at your slab rate. The date you got the units counts, not the previous owner's."; r.rate = "Your slab rate."; r.months = 0; r.long = false; r.fixed = true;
+        r.rule = "Debt fund units bought from 1 April 2023 are short-term whatever the holding period, and taxed at your slab rate. This page counts from the date you got the units; whether the previous owner's purchase date counts instead is not settled here, so check with a chartered accountant."; r.rate = "Your slab rate."; r.months = 0; r.long = false; r.fixed = true;
       } else {
         r.rule = "Debt fund units bought before 1 April 2023 are long-term when held more than 24 months."; r.rate = "Short-term: your slab rate. Long-term: 12.5% without indexation. A fund is a debt fund for this if more than 65% is in debt; check the calculator.";
       }
@@ -103,7 +103,7 @@
           ["The line used", r.months ? "Long-term when the sale date is after " + words(addMonths(r.start, r.months)) + " (" + r.months + " months on). A sale on that date is still short-term." : "No months test applies", ""]],
         hint: "Information, not advice. This page sorts the gain and does not work out tax. The calculator it points to does, with the rates for your sale date. Rules for special cases differ; check the calculator and your own papers.",
         notes: ["Rates and exemptions here are the ones the linked calculator uses for sales from 23 July 2024. This page shows no tax figure.",
-          "Each lot counts from its own purchase date. For an inherited or gifted asset the previous owner's period is added to yours, as the repo's inherited-property guide says."],
+          "Each lot counts from its own purchase date. For an inherited or gifted asset the previous owner's period is added to yours, as the site's inherited property guide explains."],
         n: { months: h.months, years: h.years, days: h.days, total: h.total, long: lt === null ? -1 : lt ? 1 : 0, test: r.months },
         slug: r.slug, text: text,
         csv: [["Asset", r.name], ["Counted from", r.start], ["Sold on", v.sd], ["Held", ht], ["Result", lt === null ? "No split" : lt ? "Long-term" : "Short-term"], ["Rule", r.rule], ["Calculator", r.slug]]

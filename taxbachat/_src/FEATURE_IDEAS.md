@@ -55,3 +55,9 @@ Also built: the 8-step salary tax planner (pro-*), Fill from your documents, Sen
 - Deferred (figures only from secondary sources): business-structure-comparator (firm/LLP 30% rate, partner remuneration cap and its 2025-Act section, company 22%/25% surcharge); ups-vs-nps-calculator (UPS pension rules, tax parity with NPS).
 - Rejected: cash-transaction checker (no checked facts); small-savings rate table (live rates); LLP-only or company-only calculators; salary TDS mid-year top-up (pro-monthly-tax-plan covers it); 2025 Act section mapper (sections page and form finder exist).
 - Still to confirm: tax on cumulative-deposit interest year by year vs at maturity (hedged); Post Office scheme limits and tenures (not stated).
+
+### Round 7 (2026-12-15)
+- Built: lock-in-tracker (schemes; ELSS per purchase, PPF end of 15th full tax year, NSC/tax-saver FD/SCSS 5 years, SSY 21 years, NPS at 60; .ics, JSON, kept in this browser); capital-gain-type-finder (invest; holding period and short/long-term per the site's calculators' own rule, routes to the right calculator, no tax maths). Fixed on merge: visitor-facing "repo" wording; hedged inherited debt fund units.
+- Next round candidate: family-return-tracker (filing; per-person status, due dates from tax_calendar, 30-day e-verify; confirm 2026-27 due dates and the e-verify window first).
+- Rejected: standalone e-verify helper (filing guide covers it); TDS-credit year check (tds-reconciliation, ais-matcher); surcharge explainer (marginal-relief-calculator); personal deadline calendar (Calendar .ics exists); cost inflation index lookup (property-capital-gains-calculator).
+- Still to confirm: leap-day lock-in convention (shows 1 March); PPF/SCSS extensions and SSY partial withdrawal (not modelled); bonds, REIT and InvIT holding periods; whether inherited debt fund units use the previous owner's date for the April 2023 rule.

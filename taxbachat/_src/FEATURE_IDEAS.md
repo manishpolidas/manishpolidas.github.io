@@ -72,3 +72,9 @@ Also built: the 8-step salary tax planner (pro-*), Fill from your documents, Sen
 - Built: tds-deductor-ledger (business, filing; payer's year ledger built from the tds-rate-finder rows: per-payee running limits with catch-up on "all" rows, 194C single/yearly limits, no-PAN rate, monthly deposit dates incl. 30 April for March, Form 140 and Form 131 dates, .ics/JSON/CSV). Rows left out: 194IA, 194IB, 194M (challan-cum-statement), 194N (bank deducts), 194O (seller PAN/Aadhaar test), salary and non-resident rows.
 - Rejected: extra-income-keep-calculator (salary-hike, bonus and marginal-relief calculators cover it); section-80c-chooser (deduction-checker, tax-saving-plan, lock-in-tracker; current rates would be user-entered); Schedule AL helper (₹1 crore limit not in the repo); VRS/retrenchment (full-and-final-settlement-calculator).
 - Still to confirm: Form 131 dates taken as statement due date + 15 days; rupee rounding of TDS; ledger works for 2026-27 only.
+
+### Round 10 (2026-12-15)
+- Improved (no new page): share-capital-gains-calculator and mutual-fund-tax-calculator gained "How did you get them?" (bought / inherited, gift or will): previous owner's cost and holding period count (Income-tax Act 2025 s.73(1) Table Sl. 1, 2(101)(c), 90(9)-(10), as cited in the inherited-property entry); 2018 floor by the previous owner's date; debt fund units keep the round-7 hedge with an optional "date you got the units". Default unchanged; share links carry the choice.
+- Deferred (rules not in the repo; the Act PDF on incometaxindia.gov.in returns Access Denied here): loss-carry-forward-register (speculative 4-year limit, set-off order); corporate-action-cost-calculator (allotment-date rules, demerger cost split).
+- Rejected: HRA / in-hand / advance-tax changes (already handled); 87A on special-rate income (tax.js handles it); joint-loan split (covered).
+- Note: proposals are now mostly improvements to existing tools; new-page gaps are thin.

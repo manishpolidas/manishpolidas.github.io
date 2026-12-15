@@ -1,0 +1,62 @@
+{
+ "page": "family-return-tracker/",
+ "fn": "family-return-tracker",
+ "cases": [
+  {
+   "name": "Salaried, documents pending: file by 31 July 2027, 228 days left, date is set by law",
+   "eval": "(function(){var R=TB.fam.compute([{\"nm\": \"Me\", \"cat\": \"sal\", \"st\": \"docs\", \"fd\": \"\", \"frm\": \"\"}],'2026-12-15');var x=R.items;return (x[0].dl==='2027-07-31'&&x[0].left===228&&x[0].action==='File by 31 July 2027'&&x[0].dueLabel==='set by law or notice') ? true : JSON.stringify(R.items);})()"
+  },
+  {
+   "name": "Business no audit: 31 August 2027 with the usual-date label",
+   "eval": "(function(){var R=TB.fam.compute([{\"nm\": \"Uncle\", \"cat\": \"biz\", \"st\": \"docs\", \"fd\": \"\", \"frm\": \"\"}],'2026-12-15');var x=R.items;return (x[0].dl==='2027-08-31'&&x[0].dueStatus==='usual'&&x[0].dueLabel.indexOf('confirm on the portal')>0) ? true : JSON.stringify(R.items);})()"
+  },
+  {
+   "name": "Audit case 31 Oct and transfer pricing 30 Nov 2027, both usual",
+   "eval": "(function(){var R=TB.fam.compute([{\"nm\": \"A\", \"cat\": \"aud\", \"st\": \"docs\", \"fd\": \"\", \"frm\": \"\"}, {\"nm\": \"B\", \"cat\": \"tp\", \"st\": \"docs\", \"fd\": \"\", \"frm\": \"\"}],'2026-12-15');var x=R.items;return (x[0].dl==='2027-10-31'&&x[1].dl==='2027-11-30'&&x[0].dueStatus==='usual'&&x[1].dueStatus==='usual') ? true : JSON.stringify(R.items);})()"
+  },
+  {
+   "name": "Filed 1 July 2027, not e-verified: e-verify by 31 July 2027 (filing day is day 0)",
+   "eval": "(function(){var R=TB.fam.compute([{\"nm\": \"Dad\", \"cat\": \"sal\", \"st\": \"filed\", \"fd\": \"2027-07-01\", \"frm\": \"\"}],'2026-12-15');var x=R.items;return (x[0].dl==='2027-07-31'&&x[0].action==='E-verify by 31 July 2027'&&x[0].dlKind==='verify') ? true : JSON.stringify(R.items);})()"
+  },
+  {
+   "name": "Filed 31 July 2027: e-verify by 30 August 2027",
+   "eval": "(function(){var R=TB.fam.compute([{\"nm\": \"Dad\", \"cat\": \"sal\", \"st\": \"filed\", \"fd\": \"2027-07-31\", \"frm\": \"\"}],'2026-12-15');var x=R.items;return (x[0].dl==='2027-08-30'&&x[0].action==='E-verify by 30 August 2027') ? true : JSON.stringify(R.items);})()"
+  },
+  {
+   "name": "Day 30 after filing is still open; day 31 has passed and points to the filing guide (counting convention: filing day is day 0)",
+   "eval": "(function(){var rw=[{nm:'D',cat:'sal',st:'filed',fd:'2027-07-01'}];var a=TB.fam.compute(rw,'2027-07-31').items[0],b=TB.fam.compute(rw,'2027-08-01').items[0];return (a.dl==='2027-07-31'&&a.left===0&&!b.dl&&b.action.indexOf('See the filing guide')>0&&b.links.indexOf('itr-filing-guide')>=0)?true:JSON.stringify([a,b]);})()"
+  },
+  {
+   "name": "Salaried filed 5 Aug 2027: filed after the due date, links the late fee calculator, e-verify by 4 Sep 2027",
+   "eval": "(function(){var R=TB.fam.compute([{\"nm\": \"Me\", \"cat\": \"sal\", \"st\": \"filed\", \"fd\": \"2027-08-05\", \"frm\": \"\"}],'2026-12-15');var x=R.items;return (x[0].late===true&&x[0].links.indexOf('late-filing-fee-calculator')>=0&&x[0].dl==='2027-09-04') ? true : JSON.stringify(R.items);})()"
+  },
+  {
+   "name": "Salaried, documents pending, today 5 Aug 2027: late, belated return by 31 December 2027",
+   "eval": "(function(){var x=TB.fam.compute([{nm:'Me',cat:'sal',st:'docs'}],'2027-08-05').items[0];return (x.late&&x.dl==='2027-12-31'&&x.action==='Late: file a belated return by 31 December 2027'&&x.links.indexOf('late-filing-fee-calculator')>=0)?true:JSON.stringify(x);})()"
+  },
+  {
+   "name": "Refund received: Done, no pending event",
+   "eval": "(function(){var R=TB.fam.compute([{\"nm\": \"Me\", \"cat\": \"sal\", \"st\": \"refund\", \"fd\": \"2027-07-01\", \"frm\": \"\"}],'2026-12-15');var x=R.items;return (x[0].action==='Done'&&x[0].dl===null&&R.pending.length===0&&TB.fam.ics(x)==='') ? true : JSON.stringify(R.items);})()"
+  },
+  {
+   "name": "Notice received: links the notice explainer, no invented date",
+   "eval": "(function(){var R=TB.fam.compute([{\"nm\": \"Me\", \"cat\": \"sal\", \"st\": \"notice\", \"fd\": \"\", \"frm\": \"\"}],'2026-12-15');var x=R.items;return (x[0].links.indexOf('notice-explainer')>=0&&x[0].dl===null) ? true : JSON.stringify(R.items);})()"
+  },
+  {
+   "name": "Five people sort by earliest pending deadline; done and undated go last",
+   "eval": "(function(){var R=TB.fam.compute([{\"nm\": \"E\", \"cat\": \"aud\", \"st\": \"docs\", \"fd\": \"\", \"frm\": \"\"}, {\"nm\": \"D\", \"cat\": \"sal\", \"st\": \"refund\", \"fd\": \"\", \"frm\": \"\"}, {\"nm\": \"C\", \"cat\": \"biz\", \"st\": \"docs\", \"fd\": \"\", \"frm\": \"\"}, {\"nm\": \"B\", \"cat\": \"sal\", \"st\": \"filed\", \"fd\": \"2027-06-01\", \"frm\": \"\"}, {\"nm\": \"A\", \"cat\": \"sal\", \"st\": \"docs\", \"fd\": \"\", \"frm\": \"\"}],'2026-12-15');var x=R.items;return (x.map(function(y){return y.name}).join()==='B,A,C,E,D') ? true : JSON.stringify(R.items);})()"
+  },
+  {
+   "name": "A PAN-like name is flagged and replaced with Person N",
+   "eval": "(function(){var R=TB.fam.compute([{\"nm\": \"ABCDE1234F\", \"cat\": \"sal\", \"st\": \"docs\", \"fd\": \"\", \"frm\": \"\"}, {\"nm\": \"abcde 1234 f\", \"cat\": \"sal\", \"st\": \"docs\", \"fd\": \"\", \"frm\": \"\"}, {\"nm\": \"Mum\", \"cat\": \"sal\", \"st\": \"docs\", \"fd\": \"\", \"frm\": \"\"}],'2026-12-15');var x=R.items;return (x[0].nameWarn&&x[0].name==='Person 1'&&x[1].nameWarn&&!x[2].nameWarn&&R.warn===2&&TB.fam.panLike('ABCDE1234F')&&!TB.fam.panLike('Mum')) ? true : JSON.stringify(R.items);})()"
+  },
+  {
+   "name": "ICS has one VEVENT per pending deadline",
+   "eval": "(function(){var R=TB.fam.compute([{\"nm\": \"A\", \"cat\": \"sal\", \"st\": \"docs\", \"fd\": \"\", \"frm\": \"\"}, {\"nm\": \"B\", \"cat\": \"biz\", \"st\": \"docs\", \"fd\": \"\", \"frm\": \"\"}, {\"nm\": \"C\", \"cat\": \"sal\", \"st\": \"filed\", \"fd\": \"2027-07-01\", \"frm\": \"\"}, {\"nm\": \"D\", \"cat\": \"sal\", \"st\": \"refund\", \"fd\": \"\", \"frm\": \"\"}],'2026-12-15');var x=R.items;return ((function(){var s=TB.fam.ics(x);return (s.match(/BEGIN:VEVENT/g)||[]).length===3&&(s.match(/UID:famreturn-/g)||[]).length===3;})()) ? true : JSON.stringify(R.items);})()"
+  },
+  {
+   "name": "Empty list gives no items and no calendar",
+   "eval": "(function(){var R=TB.fam.compute([],'2026-12-15');var x=R.items;return (x.length===0&&R.pending.length===0&&TB.fam.ics(x)==='') ? true : JSON.stringify(R.items);})()"
+  }
+ ]
+}

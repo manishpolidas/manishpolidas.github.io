@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 171,
+ "count": 172,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -4866,6 +4866,45 @@
     "salary": "1500000"
    },
    "empty": "Add your crypto sales to see the tax."
+  },
+  {
+   "slug": "family-return-tracker",
+   "name": "Family return filing tracker",
+   "group": "filing",
+   "blurb": "Track each family member’s return for 2026-27: due date, days left, e-verify date and next step, with a calendar file.",
+   "url": "https://manishpolidas.github.io/taxbachat/family-return-tracker/",
+   "keywords": [
+    "family itr tracker",
+    "itr filing tracker",
+    "e verify itr 30 days",
+    "itr due date family",
+    "track returns parents",
+    "itr status tracker",
+    "filing deadline reminder",
+    "itr e verification deadline",
+    "return filing checklist family"
+   ],
+   "example": {
+    "nm_1": "Me",
+    "cat_1": "sal",
+    "frm_1": "ITR-2",
+    "st_1": "docs",
+    "fd_1": "",
+    "nt_1": "Waiting for Form 130",
+    "nm_2": "Dad",
+    "cat_2": "sal",
+    "frm_2": "ITR-1",
+    "st_2": "filed",
+    "fd_2": "2027-07-01",
+    "nt_2": "",
+    "nm_3": "Uncle's shop",
+    "cat_3": "biz",
+    "frm_3": "ITR-4",
+    "st_3": "docs",
+    "fd_3": "",
+    "nt_3": ""
+   },
+   "empty": "Add a person to see their due date and next step."
   },
   {
    "slug": "rbi-floating-rate-bonds-calculator",

@@ -6,21 +6,26 @@
 
   function stop(msg) { return { empty: true, emptySub: msg }; }
 
-  function redeem(r, k) {
+  function redeem(r, k, inh) {
     var ty = NAME[r.ty] ? r.ty : "eq";
-    var f = Q.fund(ty, r.bd, r.sd);
+    var f = Q.fund(ty, r.bd, r.sd), asked = false;
+    // Debt fund units inherited or gifted: whether the 1 April 2023 rule looks at the previous owner's purchase date is
+    // not settled, so the date you got the units is used (the previous owner's date if you left it blank).
+    if (inh && ty === "debt" && Q.valid(r.rd)) f = Q.fund(ty, r.rd, r.sd);
+    else if (inh && ty === "debt") asked = true;
     var S = r.rv, X = r.xl || 0, B = r.ci, cost = B, gf = null;
     if (ty === "eq" && Q.before(r.bd, Q.GF)) {
       if (r.fm > 0) { cost = Q.floorCost(B, r.fm, S); gf = { applied: cost !== B }; }
       else gf = { missing: true };
     }
     return { n: k + 1, name: (r.nm || "").trim(), ty: ty, f: f, S: S, X: X, B: B, cost: cost, gf: gf, gain: S - X - cost,
-      held: Q.held(r.bd, r.sd), bd: r.bd, sd: r.sd };
+      held: Q.held(r.bd, r.sd), bd: r.bd, sd: r.sd, rd: inh && ty === "debt" ? r.rd : "", asked: asked };
   }
 
   TB.tool({
     calc: function (v) {
-      var rows = [], notes = [];
+      var rows = [], notes = [], inh = Q.inherited(v);
+      Q.relabel(inh, { bd: "Previous owner’s purchase date", ci: "Previous owner’s cost" });
       T.list(v, "m").forEach(function (r, k) {
         var g = function (key) { return !!v._given[key + "_" + r._i]; };
         if (!(r.bd || r.sd || g("ci") || g("rv"))) return;
@@ -38,7 +43,7 @@
         var r = rows[i].r, k = rows[i].k;
         if (Q.day(r.sd) < Q.day(r.bd)) return stop("Redemption " + (k + 1) + ": the redemption date is before the purchase date. Check the two dates.");
         if (Q.before(r.sd, Q.NEWRATES)) return stop("Redemption " + (k + 1) + " is before 23 July 2024, when today’s capital gains rates began. This calculator covers redemptions on or after that date.");
-        sales.push(redeem(r, k));
+        sales.push(redeem(r, k, inh));
         years[Q.taxYear(r.sd)] = 1;
       }
       if (Object.keys(years).length > 1) return stop("Your redemptions fall in different tax years (" + Q.and(Object.keys(years).sort()) + "). Each year has its own ₹1.25 lakh exemption and slabs, so enter one year at a time.");
@@ -74,7 +79,8 @@
       sales.forEach(function (s) {
         if (s.gf && s.gf.missing) hint.push("<b>Redemption " + s.n + " was bought before 1 February 2018.</b> Add the value of those units on 31 January 2018 (units × NAV) under “Exit load and the 2018 value” and your cost may rise, which cuts the gain.");
         else if (s.gf && s.gf.applied) hint.push("<b>Redemption " + s.n + ":</b> the cost is raised from " + T.money(s.B) + " to " + T.money(s.cost) + " because of the 31 January 2018 value.");
-        if (s.ty === "debt" && !Q.before(s.bd, Q.DEBT)) hint.push("<b>Redemption " + s.n + ":</b> debt fund units bought from 1 April 2023 are taxed at your slab rate however long you held them. The holding period makes no difference (section 76 of the Income-tax Act, 2025).");
+        if (inh && s.ty === "debt") hint.push("<b>Redemption " + s.n + ":</b> the 1 April 2023 rule for debt fund units is counted from the date you got the units" + (s.asked ? " (add it under “Exit load and the 2018 value”; until then the previous owner’s purchase date is used)" : "") + ". Whether the previous owner’s purchase date counts instead is not settled here, so check with a chartered accountant.");
+        if (s.ty === "debt" && !inh && !Q.before(s.bd, Q.DEBT)) hint.push("<b>Redemption " + s.n + ":</b> debt fund units bought from 1 April 2023 are taxed at your slab rate however long you held them. The holding period makes no difference (section 76 of the Income-tax Act, 2025).");
         if (s.ty === "etf" && !s.f.long && s.gain > 0 && !Q.before(s.sd, Q.today())) {
           var from = Q.longFrom(s.bd, 12), left = Math.round(Q.day(from) - Q.day(s.sd));
           if (left > 0 && left <= 120) hint.push("<b>Redemption " + s.n + " is " + left + (left === 1 ? " day" : " days") + " short of long-term.</b> Sold on or after " + Q.words(from) + ", the gain would be taxed at 12.5% instead of your slab rate.");
@@ -84,6 +90,7 @@
           if (l2 > 0 && l2 <= 120) hint.push("<b>Redemption " + s.n + " is " + l2 + (l2 === 1 ? " day" : " days") + " short of long-term.</b> Sold on or after " + Q.words(f2) + ", the gain would be taxed at 12.5% instead of 20%.");
         }
       });
+      if (inh) hint.push(Q.INH_NOTE);
       if (idcw > 10000) hint.push("<b>TDS on IDCW.</b> A fund house that pays you more than ₹10,000 of IDCW in the year deducts 10% tax. Check the credit in your AIS and Form 26AS.");
       notes.forEach(function (x) { hint.push(x); });
 

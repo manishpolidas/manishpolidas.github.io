@@ -67,6 +67,12 @@
      "expect": {"empty": true, "emptySub": "~different tax years"}},
     {"name": "A half-filled row says what is missing",
      "in": {"bd_1": "2023-01-10", "qt_1": 10},
-     "expect": {"empty": true, "emptySub": "~add the sale date"}}
+     "expect": {"empty": true, "emptySub": "~add the sale date"}},
+    {"name": "Inherited listed shares, previous owner bought 1 Jun 2020, sold 1 Dec 2026: long-term (12.5% bucket)", "in": {"how": "inherited", "bd_1": "2020-06-01", "sd_1": "2026-12-01", "qt_1": 100, "bp_1": 100, "sp_1": 250, "inc": 2000000, "regime": "new"}, "expect": {"n.long1": 1, "n.lt112a": 15000, "n.gain": 15000}},
+    {"name": "Same shares with Bought them and a buy date of 1 Oct 2026: short-term at 20%", "in": {"how": "bought", "bd_1": "2026-10-01", "sd_1": "2026-12-01", "qt_1": 100, "bp_1": 100, "sp_1": 250, "inc": 2000000, "regime": "new"}, "expect": {"n.long1": 0, "n.st111a": 15000}},
+    {"name": "Inherited at cost 100, sale 250 a share: gain 150 a share", "in": {"how": "inherited", "bd_1": "2020-06-01", "sd_1": "2026-12-01", "qt_1": 1, "bp_1": 100, "sp_1": 250, "inc": 2000000, "regime": "new"}, "expect": {"n.g1": 150}},
+    {"name": "Inherited, previous owner bought before 1 Feb 2018: the 2018 price floor applies as for a buyer (cost raised 100 to 150)", "in": {"how": "inherited", "bd_1": "2017-06-01", "sd_1": "2026-12-01", "qt_1": 1, "bp_1": 100, "sp_1": 250, "fm_1": 150, "inc": 2000000, "regime": "new"}, "expect": {"n.g1": 100, "n.long1": 1}},
+    {"name": "Inherited with a previous owner purchase before 2018 and no 2018 price: asks for it", "in": {"how": "inherited", "bd_1": "2017-06-01", "sd_1": "2026-12-01", "qt_1": 1, "bp_1": 100, "sp_1": 250, "inc": 2000000, "regime": "new"}, "expect": {"hint": "~Inherited or gifted"}},
+    {"name": "Default select left as bought: same as the existing 2024-06-10 example (27% months, tax unchanged)", "in": {"how": "bought", "bd_1": "2024-06-10", "sd_1": "2026-10-20", "qt_1": 500, "bp_1": 600, "sp_1": 1100, "bc_1": 300, "sc_1": 400, "inc": 2000000, "regime": "new"}, "expect": {"n.gain": 249300, "n.long1": 1}}
   ]
 }

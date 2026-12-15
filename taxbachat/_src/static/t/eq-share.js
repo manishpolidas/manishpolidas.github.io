@@ -29,7 +29,8 @@
 
   TB.tool({
     calc: function (v) {
-      var rows = [], notes = [];
+      var rows = [], notes = [], inh = Q.inherited(v);
+      Q.relabel(inh, { bd: "Previous owner’s purchase date", bp: "Previous owner’s cost a share", bc: "Previous owner’s charges when buying" });
       T.list(v, "s").forEach(function (r, k) {
         var g = function (key) { return !!v._given[key + "_" + r._i]; };
         if (!(r.bd || r.sd || g("qt") || g("bp") || g("sp"))) return;
@@ -90,6 +91,7 @@
           if (left > 0 && left <= 120) hint.push("<b>Sale " + s.n + " is " + left + (left === 1 ? " day" : " days") + " short of long-term.</b> Sold on or after " + Q.words(from) + ", the gain would be taxed at 12.5% instead of 20%.");
         }
       });
+      if (inh) hint.push(Q.INH_NOTE);
       notes.forEach(function (x) { hint.push(x); });
 
       // work

@@ -19,6 +19,18 @@ FUNDS = [("eq", "Equity-oriented fund (65% or more in Indian shares)"),
          ("other", "Other fund: gold or international fund of funds, hybrid under 65% in both")]
 
 
+HOW = [("bought", "Bought them"), ("inherited", "Inherited, or got by gift or will")]
+INH_URL = "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"
+INH_SRC = ("Income-tax Act, 2025, section 73(1) (Table, Sl. No. 1), sections 2(101)(c) and 90(9)-(10): cost and holding period of inherited or gifted assets", INH_URL)
+INH_NOTE = ("When you inherited them or got them by gift or will, your cost is what the previous owner paid and their holding period "
+            "counts as yours (Income-tax Act, 2025, section 73(1), Table Sl. No. 1; sections 2(101)(c) and 90(9)-(10); old sections 49(1) and 2(42A)). "
+            "Enter their purchase date and their cost.")
+
+
+def how(ui):
+    return ui.fs("How you got them", ui.sel("how", "How did you get them?", HOW, INH_NOTE, pick="bought"))
+
+
 def person(ui, note=""):
     """The few facts about the person that every calculator here needs for the tax."""
     fld, seg = ui.fld, ui.seg
@@ -68,7 +80,8 @@ def tools(ui):
                        "Only for listed shares bought before 1 February 2018: the highest price quoted that day", dec=True))
     )
     share_form = (
-        ui.rep("s", "Your sales", sale, label="Sale", add="Add another sale", most=20,
+        how(ui)
+        + ui.rep("s", "Your sales", sale, label="Sale", add="Add another sale", most=20,
                note="One row for each purchase you sold. Sold shares bought on different days? Add a row for each day.")
         + person(ui)
         + losses(ui)
@@ -166,7 +179,7 @@ def tools(ui):
                 "(section 67(7) of the Income-tax Act, 2025). If you bought on several days, enter a row for each lot "
                 f"sold, or try the {ui.tool('sip-capital-gains-calculator', 'FIFO calculator for regular purchases')}.",
                 "<b>Gift and inheritance.</b> You take the previous owner’s cost and the time they held the shares. "
-                f"See {ui.brk('inherited-property')}.",
+                f"See {ui.brk('inherited-property')}. Choose “Inherited, or got by gift or will” above and enter the previous owner’s purchase date and cost; the 31 January 2018 rule goes by their purchase date.",
                 "<b>Shares bought off the exchange.</b> A long-term gain on listed shares gets the 12.5% rate over "
                 "₹1.25 lakh only if STT was paid when you bought them, apart from cases the government has "
                 "listed (notification 60/2018 covers, for example, shares bought before 1 October 2004). Otherwise "
@@ -190,6 +203,10 @@ def tools(ui):
                  "Yes. Gains count towards advance tax. If the gain comes after an instalment date, paying the tax with "
                  "the next instalment or by 31 March avoids interest for the earlier dates. See the "
                  f"{ui.tool('advance-tax-calculator', 'advance tax calculator')}."),
+                ("What if I inherited the shares or got them as a gift?",
+                 "Choose “Inherited, or got by gift or will” and enter the previous owner’s purchase date and cost: their cost is yours and their "
+                 "holding period counts as yours (Income-tax Act, 2025, section 73(1), Table Sl. No. 1; sections 2(101)(c) and 90(9)-(10)). "
+                 "The 31 January 2018 rule goes by their purchase date."),
                 ("Where do I report share sales?",
                  "In the capital gains schedule of ITR-2 or ITR-3, sale by sale or in the broker’s summary form, along with the 31 January "
                  f"2018 price if you use it. Check your AIS first: see {ui.brk('check-ais-and-form-26as')} and the "
@@ -199,7 +216,7 @@ def tools(ui):
                  "Sales from 1 April 2024 to 22 July 2024 were taxed at 15% and 10% and are not covered."),
             ])),
         ],
-        sources=[ACT, MEMO,
+        sources=[INH_SRC, ACT, MEMO,
                  ("Income Tax Department: capital gains on shares and securities", "https://www.incometax.gov.in/iec/foportal/")],
         verified=VERIFIED,
     ))
@@ -214,10 +231,12 @@ def tools(ui):
         + fld("rv_{i}", "Redemption value", "₹: units × NAV on the day, before exit load", "8,00,000")
         + ui.opt("Exit load and the 2018 value",
                  fld("xl_{i}", "Exit load or other charges on selling", "₹. Leave out STT.", dec=True)
+                 + date("rd_{i}", "Date you got the units", "Only for inherited or gifted debt fund units: the 1 April 2023 rule is counted from this date")
                  + fld("fm_{i}", "Value of these units on 31 January 2018", "₹ (units × NAV). Only for equity funds bought before 1 February 2018.", dec=True))
     )
     mf_form = (
-        ui.rep("m", "Your redemptions", mrow, label="Redemption", add="Add another redemption", most=20,
+        how(ui)
+        + ui.rep("m", "Your redemptions", mrow, label="Redemption", add="Add another redemption", most=20,
                note="One row for each fund you sold, and one for each purchase date if you bought on several days.")
         + ui.fs("IDCW", fld("idcw", "IDCW (dividend) received from funds this year",
                             "Payouts from IDCW plans, added to your income at slab rates", "0"))
@@ -310,6 +329,11 @@ def tools(ui):
                  "A fund that invests abroad does not hold 65% in Indian shares, so it is not equity-oriented. Bought from "
                  "the fund house, it is long-term after 24 months at 12.5%; sooner, at your slab rate. An international ETF "
                  "listed on an Indian exchange follows the 12-month clock."),
+                ("What if I inherited the units or got them as a gift?",
+                 "Choose “Inherited, or got by gift or will” and enter the previous owner’s purchase date and cost: their cost is yours and their "
+                 "holding period counts as yours (Income-tax Act, 2025, section 73(1), Table Sl. No. 1; sections 2(101)(c) and 90(9)-(10)). "
+                 "For debt fund units the 1 April 2023 rule is counted from the date you got the units; whether the previous owner’s "
+                 "purchase date counts instead is not settled here, so check with a chartered accountant."),
                 ("Is there a tax-free limit for debt funds?",
                  "No. The ₹1.25 lakh limit is only for equity-oriented funds and listed shares."),
                 ("Do I need to pay tax if my income is low?",
@@ -317,7 +341,7 @@ def tools(ui):
                  "first. The 87A rebate helps with slab-rate gains but not with tax at 20% or 12.5%."),
             ])),
         ],
-        sources=[ACT, MEMO, ("AMFI: how mutual fund categories are defined (SEBI categorisation)", "https://www.amfiindia.com/")],
+        sources=[INH_SRC, ACT, MEMO, ("AMFI: how mutual fund categories are defined (SEBI categorisation)", "https://www.amfiindia.com/")],
         verified=VERIFIED,
     ))
 

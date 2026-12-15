@@ -214,6 +214,25 @@
 
   // The cost to use for a listed share or equity fund unit bought before 1 February 2018: the higher of what it
   // cost and the lower of its value on 31 January 2018 and the sale value (section 90(7) of the Income-tax Act, 2025).
+  // Inherited or gifted: the previous owner's cost and holding period are yours (section 73(1) and 90(9)-(10) of the
+  // Income-tax Act, 2025), so the dates and the cost typed in are theirs. The labels say so.
+  Q.inherited = function (v) { return v.how === "inherited"; };
+  Q.INH_NOTE = "<b>Inherited or gifted.</b> Your cost is what the previous owner paid, and the time they held it counts as yours " +
+    "(Income-tax Act, 2025, section 73(1), Table Sl. No. 1; sections 2(101)(c) and 90(9)-(10); old sections 49(1) and 2(42A)). " +
+    "The 31 January 2018 rule applies by the previous owner’s purchase date.";
+  Q.relabel = function (inh, map) {
+    if (typeof document === "undefined") return;
+    Object.keys(map).forEach(function (pre) {
+      var ls = document.querySelectorAll('label[for^="' + pre + '_"]');
+      for (var i = 0; i < ls.length; i++) {
+        var l = ls[i], n = l.firstChild;
+        if (!n || n.nodeType !== 3) continue;
+        if (l.getAttribute("data-l0") === null) l.setAttribute("data-l0", n.nodeValue);
+        n.nodeValue = inh ? map[pre] : l.getAttribute("data-l0");
+      }
+    });
+  };
+
   Q.floorCost = function (cost, fmv, sale) { return Math.max(cost, Math.min(fmv, sale)); };
 
   // ---- small helpers for results

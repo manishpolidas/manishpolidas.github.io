@@ -37,3 +37,9 @@ Also built: the 8-step salary tax planner (pro-*), Fill from your documents, Sen
 - Next round candidate: returning-nri-planner (nri; connect residential-status-calculator, rnor-calculator, nre-nro-calculator, schedule-fa-helper; reuse their JS cores).
 - Rejected: GST small-seller path tool (gst-registration-checker, gst-composition-calculator, gst-itc-calculator, gst-due-dates cover it); gift/family transfer planner (gift-tax-calculator, child-income-clubbing-calculator, couple-tax-planner); data backup (built in My TaxBachat); FAST-DS calculator (window closes 31 Dec 2026); small savings rate table (needs current rates); senior all-in-one planner (overlaps senior-citizen-tax-calculator).
 - Still to confirm: meal above ₹200 taxed on the excess or in full; month-by-month loan perk valuation; co-operative society and small finance bank interest for TDS; interest accrued vs credited.
+
+### Round 4 (2026-12-15)
+- Built: returning-nri-planner (nri; year-by-year RNOR/ROR after moving back, which income becomes taxable, account and filing steps); business-cash-flow-planner (business; 12-month receipts, GST, TDS, tax set-aside, advance tax dates, GST limit warning, lower-TDS Form 128 panel with a client worksheet).
+- Folded in: the lower-TDS certificate check is a panel inside business-cash-flow-planner, not a separate tool (lower-tds-certificate guide exists).
+- Rejected: "this month" deadlines page (Calendar exists); co-owned or vacant property tool (rental-income-tax-calculator, multiple-properties-tax-calculator); retirement exit combiner (full-and-final-settlement-calculator); education fee tools.
+- Still to confirm: Schedule FA "ROR only" vs "every year" wording (hedged on the page); FCNR deposit duration, NRE redesignation timing and foreign retirement accounts (not covered); the ₹10,000 lower-TDS cut-off is a site rule of thumb, not a legal limit; cash-flow tax is spread in proportion to receipts.

@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 163,
+ "count": 164,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -2135,6 +2135,47 @@
     "other": "60000"
    },
    "empty": "Enter your yearly salary to see the 12 months."
+  },
+  {
+   "slug": "employer-perks-tax-checker",
+   "name": "Employer perks tax checker",
+   "group": "salary",
+   "blurb": "Check gifts, loans, meals, children’s education and hostel allowances and phone bills against the April 2026 limits, and the tax on the rest.",
+   "url": "https://manishpolidas.github.io/taxbachat/employer-perks-tax-checker/",
+   "keywords": [
+    "perks",
+    "perquisite",
+    "gift voucher",
+    "employer loan",
+    "meal voucher",
+    "education allowance",
+    "hostel allowance",
+    "phone bill",
+    "reimbursement",
+    "rule 15",
+    "rule 280",
+    "salary",
+    "check my package"
+   ],
+   "example": {
+    "regime": "old",
+    "salary": "1500000",
+    "gifts": "18000",
+    "cash": "2000",
+    "pu_1": "o",
+    "bal_1": "300000",
+    "rt_1": "4",
+    "mo_1": "12",
+    "bench": "10",
+    "meals": "22",
+    "mealv": "250",
+    "edu": "72000",
+    "kids": "3",
+    "host": "216000",
+    "hkids": "2",
+    "phone": "24000"
+   },
+   "empty": "Enter the perks you receive to see what is taxable."
   },
   {
    "slug": "foreign-tax-credit-calculator",

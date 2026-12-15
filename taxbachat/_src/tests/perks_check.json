@@ -1,0 +1,240 @@
+{
+ "page": "employer-perks-tax-checker/",
+ "fn": "employer-perks-tax-checker",
+ "cases": [
+  {
+   "name": "Nothing typed: empty",
+   "in": {},
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Gifts 14,999: under the limit, nothing taxable",
+   "in": {
+    "gifts": 14999
+   },
+   "expect": {
+    "n.total": 0,
+    "n.gifts": 0
+   }
+  },
+  {
+   "name": "Gifts 15,000: not under the limit, whole amount taxed",
+   "in": {
+    "gifts": 15000
+   },
+   "expect": {
+    "n.gifts": 15000,
+    "n.total": 15000
+   }
+  },
+  {
+   "name": "Gifts 18,000: whole amount taxed per the entry",
+   "in": {
+    "gifts": 18000
+   },
+   "expect": {
+    "n.gifts": 18000
+   }
+  },
+  {
+   "name": "Cash gift 2,000 always taxed, gifts 10,000 free",
+   "in": {
+    "gifts": 10000,
+    "cash": 2000
+   },
+   "expect": {
+    "n.gifts": 0,
+    "n.cash": 2000,
+    "n.total": 2000
+   }
+  },
+  {
+   "name": "Loans total 2,00,000: no perk",
+   "in": {
+    "pu_1": "o",
+    "bal_1": 200000,
+    "rt_1": 0,
+    "mo_1": 12
+   },
+   "expect": {
+    "n.loan": 0,
+    "n.total": 0,
+    "n.loanHedge": false
+   }
+  },
+  {
+   "name": "Loan 3,00,000 at 4% vs benchmark 10%: 3,00,000 x 6% = 18,000, hedged",
+   "in": {
+    "pu_1": "o",
+    "bal_1": 300000,
+    "rt_1": 4,
+    "mo_1": 12,
+    "bench": 10
+   },
+   "expect": {
+    "n.loan": 18000,
+    "n.loanHedge": true,
+    "n.hedge": true,
+    "n.total": 18000
+   }
+  },
+  {
+   "name": "Loan 3,00,000 with no benchmark: asks for it, hedged, no value",
+   "in": {
+    "pu_1": "o",
+    "bal_1": 300000,
+    "rt_1": 4,
+    "mo_1": 12
+   },
+   "expect": {
+    "n.loan": 0,
+    "n.loanNeedsBench": true,
+    "n.hedge": true
+   }
+  },
+  {
+   "name": "Disease loan 5,00,000: exempt",
+   "in": {
+    "pu_1": "d",
+    "bal_1": 500000,
+    "rt_1": 0,
+    "mo_1": 12,
+    "bench": 10
+   },
+   "expect": {
+    "n.loan": 0,
+    "n.total": 0
+   }
+  },
+  {
+   "name": "Loan rate above benchmark: no perk",
+   "in": {
+    "pu_1": "o",
+    "bal_1": 300000,
+    "rt_1": 12,
+    "mo_1": 12,
+    "bench": 10
+   },
+   "expect": {
+    "n.loan": 0
+   }
+  },
+  {
+   "name": "Education 3 children old regime: only 2 count, 72,000 free of 1,08,000",
+   "in": {
+    "regime": "old",
+    "edu": 108000,
+    "kids": 3
+   },
+   "expect": {
+    "n.eduFree": 72000,
+    "n.edu": 36000
+   }
+  },
+  {
+   "name": "Education new regime: fully taxable",
+   "in": {
+    "regime": "new",
+    "edu": 72000,
+    "kids": 2
+   },
+   "expect": {
+    "n.eduFree": 0,
+    "n.edu": 72000
+   }
+  },
+  {
+   "name": "Hostel 2 children 9,000 x 12 x 2 = 2,16,000 tax-free",
+   "in": {
+    "regime": "old",
+    "host": 216000,
+    "hkids": 2
+   },
+   "expect": {
+    "n.hostelFree": 216000,
+    "n.hostel": 0,
+    "n.total": 0
+   }
+  },
+  {
+   "name": "Hostel new regime: taxable",
+   "in": {
+    "regime": "new",
+    "host": 216000,
+    "hkids": 2
+   },
+   "expect": {
+    "n.hostel": 216000
+   }
+  },
+  {
+   "name": "Meals 22 a month at 200: tax-free",
+   "in": {
+    "meals": 22,
+    "mealv": 200
+   },
+   "expect": {
+    "n.meals": 0,
+    "n.mealHedge": false
+   }
+  },
+  {
+   "name": "Meals 22 a month at 250: excess 50 x 264 = 13,200, hedged",
+   "in": {
+    "meals": 22,
+    "mealv": 250
+   },
+   "expect": {
+    "n.meals": 13200,
+    "n.mealHedge": true
+   }
+  },
+  {
+   "name": "Phone bills repaid against bills: not a perk",
+   "in": {
+    "phone": 24000
+   },
+   "expect": {
+    "n.phone": 0,
+    "n.total": 0
+   }
+  },
+  {
+   "name": "Flat phone allowance without bills: taxed",
+   "in": {
+    "phone": 24000,
+    "nobill": true
+   },
+   "expect": {
+    "n.phone": 24000
+   }
+  },
+  {
+   "name": "Extra tax by rate: 18,000 x 31.2% = 5,616",
+   "in": {
+    "pu_1": "o",
+    "bal_1": 300000,
+    "rt_1": 4,
+    "mo_1": 12,
+    "bench": 10,
+    "mrate": 31.2
+   },
+   "expect": {
+    "n.extra": 5616
+   }
+  },
+  {
+   "name": "Salary 15L new regime with gifts 20,000: extra tax positive",
+   "in": {
+    "salary": 1500000,
+    "regime": "new",
+    "gifts": 20000
+   },
+   "expect": {
+    "n.total": 20000
+   }
+  }
+ ]
+}

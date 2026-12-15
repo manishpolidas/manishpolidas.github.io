@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 157,
+ "count": 159,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -4360,6 +4360,29 @@
    "empty": "Enter your F&O profit and loss to see the tax."
   },
   {
+   "slug": "rent-tds-calculator",
+   "name": "Rent TDS calculator for tenants",
+   "group": "money",
+   "blurb": "Paying rent above ₹50,000 a month as an individual? See if you must deduct 2% TDS, how much, in which month and by when to deposit it.",
+   "url": "https://manishpolidas.github.io/taxbachat/rent-tds-calculator/",
+   "keywords": [
+    "rent tds",
+    "194ib",
+    "tds on rent",
+    "tenant",
+    "form 141",
+    "393",
+    "2% tds",
+    "landlord pan",
+    "deduct tds on rent"
+   ],
+   "example": {
+    "rent": "60000",
+    "months": "12"
+   },
+   "empty": "Enter the monthly rent to see whether you must deduct TDS."
+  },
+  {
    "slug": "tax-health-card",
    "name": "Tax health card",
    "group": "tax",
@@ -4383,6 +4406,34 @@
     "ais": "1"
    },
    "empty": "Enter a saving, or pick a regime or a habit, to make a card."
+  },
+  {
+   "slug": "property-purchase-tds-calculator",
+   "name": "Property purchase TDS calculator for buyers",
+   "group": "money",
+   "blurb": "Buying property from a resident? See the 1% TDS on each instalment, each buyer’s share, what the seller gets and the Form 141 due dates.",
+   "url": "https://manishpolidas.github.io/taxbachat/property-purchase-tds-calculator/",
+   "keywords": [
+    "194ia",
+    "tds on property",
+    "1% tds",
+    "buyer",
+    "form 141",
+    "393",
+    "property purchase",
+    "instalment",
+    "stamp duty value"
+   ],
+   "example": {
+    "price": "7500000",
+    "am_1": "2500000",
+    "am_2": "2500000",
+    "am_3": "2500000",
+    "dt_1": "2026-12-10",
+    "dt_2": "2027-02-10",
+    "dt_3": "2027-04-10"
+   },
+   "empty": "Enter the price to see the TDS."
   },
   {
    "slug": "crypto-tax-calculator",

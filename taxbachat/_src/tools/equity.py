@@ -176,6 +176,9 @@ def tools(ui):
                 f"<b>Losses</b> must be reported in a return filed by the due date to carry forward. "
                 f"The {ui.tool('tax-loss-harvesting-calculator', 'tax-loss harvesting calculator')} shows how to use them."])),
             ("Questions", ui.faq([
+                ("My company is buying back my shares. Is that taxed the same way?",
+                 "From tax year 2026-27, yes: buyback money is a capital gain on the shares the company accepts, at these same rates. "
+                 "Compare tendering with selling on the market in the " + ui.tool("buyback-tax-calculator", "share buyback tax calculator") + "."),
                 ("Do I pay tax if my income is below the tax limit?",
                  "If you are a resident and your other income is below the basic exemption limit (₹4 lakh in the new regime), the "
                  "gap is taken off your gains before tax. The ₹1.25 lakh free limit then applies to what is left. "

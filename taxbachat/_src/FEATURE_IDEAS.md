@@ -25,3 +25,9 @@ Also built: the 8-step salary tax planner (pro-*), Fill from your documents, Sen
 - Proposed, not built: belated-vs-updated-return-decider (overlaps belated-return-2025-26, late-filing-fee-calculator, updated-return-calculator, revised-return-checker); year-end-tax-checklist (overlaps march-tax-saver, advance-tax-calculator).
 - Rejected: live NAV or market-data tools (no network calls); any page that looks like Form 141; a separate Form 121 explainer (form-15g-15h-checker exists).
 - Still to confirm officially: rent TDS test per month vs ₹6 lakh a year; deduction month for rent TDS; co-owner share test; higher of price and stamp duty value; Form 140's old number; Form 141 covering rent; Form 168 vs 26AS/AIS wording.
+
+### Round 2 (2026-12-15)
+- Built: disability-deduction-calculator (family; old 80U/80DD/80DDB, sections 154/127/128); buyback-tax-calculator (invest; ordinary shareholders only). Linked from share-capital-gains-calculator.
+- Deferred (need Act text that could not be opened; egazette.gov.in fails certificate checks from here and incometaxindia.gov.in blocks automated fetches): donation-80g-calculator (section 133 adjusted total income), loss-setoff-planner (speculative loss years, ₹2 lakh house-property limit under the 2025 Act), agricultural-income-tax-calculator (partial integration in the new regime).
+- Rejected: cash-transaction-limits checker and TDS-deductor interest/late-fee calculator (no checked facts in the site's data); commuted pension (guide exists); NPS withdrawal tax (nps-calculator covers it).
+- Still to confirm: promoter buyback rates (Finance Act 2026 clause 34); 80DD plus 80DDB for the same person; HUF eligibility; who counts as a dependant for 80DDB.

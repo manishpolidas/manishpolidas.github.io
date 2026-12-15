@@ -49,3 +49,9 @@ Also built: the 8-step salary tax planner (pro-*), Fill from your documents, Sen
 - Deferred: refund-interest-calculator (rate, 10% rule and 2025-Act section all unverified).
 - Rejected: donation-80g, loss-setoff, agricultural-income (still deferred from round 2); EPF excess-interest tool (epf-calculator covers it); 80GG tool (guide and myth exist; not in the new regime); small-savings rate table (needs current rates).
 - Still to confirm: pre-2012 policy premium limit; which policies are taxed once several cross ₹5 lakh; ULIP gain treatment and surrender before maturity; 194BA net-winnings formula; online gaming ban wording; surcharge on large wins.
+
+### Round 6 (2026-12-15)
+- Built: deposit-return-calculator (money; bank FD cumulative and payout, RD, Post Office MIS and Time Deposit; user-entered rates; maturity, yearly interest, TDS at one bank, tax with vs without, post-tax and real yield). Fixed on merge: year column showed as money.
+- Deferred (figures only from secondary sources): business-structure-comparator (firm/LLP 30% rate, partner remuneration cap and its 2025-Act section, company 22%/25% surcharge); ups-vs-nps-calculator (UPS pension rules, tax parity with NPS).
+- Rejected: cash-transaction checker (no checked facts); small-savings rate table (live rates); LLP-only or company-only calculators; salary TDS mid-year top-up (pro-monthly-tax-plan covers it); 2025 Act section mapper (sections page and form finder exist).
+- Still to confirm: tax on cumulative-deposit interest year by year vs at maturity (hedged); Post Office scheme limits and tenures (not stated).

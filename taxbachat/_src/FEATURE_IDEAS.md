@@ -61,3 +61,9 @@ Also built: the 8-step salary tax planner (pro-*), Fill from your documents, Sen
 - Next round candidate: family-return-tracker (filing; per-person status, due dates from tax_calendar, 30-day e-verify; confirm 2026-27 due dates and the e-verify window first).
 - Rejected: standalone e-verify helper (filing guide covers it); TDS-credit year check (tds-reconciliation, ais-matcher); surcharge explainer (marginal-relief-calculator); personal deadline calendar (Calendar .ics exists); cost inflation index lookup (property-capital-gains-calculator).
 - Still to confirm: leap-day lock-in convention (shows 1 March); PPF/SCSS extensions and SSY partial withdrawal (not modelled); bonds, REIT and InvIT holding periods; whether inherited debt fund units use the previous owner's date for the April 2023 rule.
+
+### Round 8 (2026-12-15)
+- Built: family-return-tracker (filing, family; per-person status, 2026-27 due dates copied from tax_calendar with their "set"/"usual" labels and a build check that they still match, e-verify within 30 days of filing, .ics/JSON, PAN-like names cleared); advance-tax-payment-log (tax, business; 15/45/75/100% targets, presumptive single 15 March date, ₹10,000-or-more threshold, shortfall per date, next amount due; no interest maths).
+- Deferred: notice-response-tracker (the 30-day reply rule for a proposed adjustment has no official source in the repo).
+- Rejected: document retention guide (periods not in the repo); 80G donation register (80G deferred); e-verify countdown (folded into family-return-tracker).
+- Still to confirm: official source for the "usual" 2027 due dates (non-audit business, audit, transfer pricing); the portal's exact 30-day count and the result of missing it; advance tax dates applied unchanged to other tax years; the 90% test wording for payments by 31 March.

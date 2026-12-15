@@ -91,7 +91,7 @@
 
       // Lower TDS panel.
       var cert = excess >= 10000 ? 1 : 0, shortf = due >= 10000 ? 1 : 0, msg;
-      if (cert) msg = "<b>A lower TDS certificate may help.</b> Clients are likely to deduct about " + T.money(excess) + " more than your tax for the year. That money stays locked up until the refund after you file your return. A certificate in Form 128, applied for on TRACES, can ask named clients to deduct less or nothing.";
+      if (cert) msg = "<b>A lower TDS certificate may help.</b> Clients are likely to deduct about " + T.money(excess) + " more than your tax for the year. That money stays locked up until the refund after you file your return. A certificate in Form 128, applied for on TRACES, can ask named clients to deduct less or nothing. (The ₹10,000 mark used here is this tool's rule of thumb, not a legal limit.)";
       else if (shortf) msg = "<b>Pay advance tax instead.</b> TDS is less than your tax by " + T.money(due) + ", so a lower deduction would only add to what you pay in instalments.";
       else msg = "<b>TDS roughly covers your tax.</b> There is little excess to recover, so a certificate is unlikely to be worth the effort.";
       html += '<div class="cf-pan"><h3>Is a lower TDS certificate worth it?</h3>' +

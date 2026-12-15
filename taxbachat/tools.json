@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 159,
+ "count": 160,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -3593,6 +3593,35 @@
     "payRise": "8"
    },
    "empty": "Enter your pay to see your plan."
+  },
+  {
+   "slug": "old-to-new-form-finder",
+   "name": "Old to new tax form numbers",
+   "group": "filing",
+   "blurb": "Type Form 16, 26AS, 15G or 130 and see the matching number under the Income-tax Act, 2025, with what the form is and who files it.",
+   "url": "https://manishpolidas.github.io/taxbachat/old-to-new-form-finder/",
+   "keywords": [
+    "form 16",
+    "form 130",
+    "26as",
+    "form 168",
+    "15g",
+    "15h",
+    "form 121",
+    "12bb",
+    "form 124",
+    "form 13",
+    "27q",
+    "15ca",
+    "new form numbers",
+    "income-tax rules 2026",
+    "form finder",
+    "renumbered forms"
+   ],
+   "example": {
+    "q": "16"
+   },
+   "empty": "Type a form number to see its old or new pair. The full list is below."
   },
   {
    "slug": "pro-other-income-plan",

@@ -1,0 +1,184 @@
+{
+ "page": "old-to-new-form-finder/",
+ "fn": "old-to-new-form-finder",
+ "cases": [
+  {
+   "name": "16 -> 130 first, with 16A (131) lower down (exact, then same-start)",
+   "in": {
+    "q": "16"
+   },
+   "expect": {
+    "n.order": "130,131",
+    "n.exact": 1
+   }
+  },
+  {
+   "name": "Form 16 typed in full gives the same",
+   "in": {
+    "q": "Form 16"
+   },
+   "expect": {
+    "n.order": "130,131"
+   }
+  },
+  {
+   "name": "26AS -> 168 only",
+   "in": {
+    "q": "26AS"
+   },
+   "expect": {
+    "n.order": "168",
+    "verdict": "~Form 26AS is now Form 168"
+   }
+  },
+  {
+   "name": "lower case 26as works",
+   "in": {
+    "q": "26as"
+   },
+   "expect": {
+    "n.order": "168"
+   }
+  },
+  {
+   "name": "15H -> 121",
+   "in": {
+    "q": "15H"
+   },
+   "expect": {
+    "n.order": "121",
+    "verdict": "~is now Form 121"
+   }
+  },
+  {
+   "name": "15G -> 121 too (one form replaced both)",
+   "in": {
+    "q": "15g"
+   },
+   "expect": {
+    "n.order": "121"
+   }
+  },
+  {
+   "name": "130 -> old Form 16",
+   "in": {
+    "q": "130"
+   },
+   "expect": {
+    "n.order": "130",
+    "verdict": "~was Form 16"
+   }
+  },
+  {
+   "name": "Form 130 phrase",
+   "in": {
+    "q": "form 130"
+   },
+   "expect": {
+    "n.order": "130"
+   }
+  },
+  {
+   "name": "3CD -> Form 26 (one form replaced three)",
+   "in": {
+    "q": "3CD"
+   },
+   "expect": {
+    "n.order": "26",
+    "verdict": "~is now Form 26"
+   }
+  },
+  {
+   "name": "26 -> new Form 26 first, then 26QB (141) and 26AS (168) by table order",
+   "in": {
+    "q": "26"
+   },
+   "expect": {
+    "n.order": "26,141,168"
+   }
+  },
+  {
+   "name": "15 lists 121, 145, 146 (15G/15H, 15CA, 15CB)",
+   "in": {
+    "q": "15"
+   },
+   "expect": {
+    "n.order": "121,145,146"
+   }
+  },
+  {
+   "name": "27Q -> 144",
+   "in": {
+    "q": "27q"
+   },
+   "expect": {
+    "n.order": "144"
+   }
+  },
+  {
+   "name": "26QB -> 141 and the row carries a check note",
+   "in": {
+    "q": "26QB"
+   },
+   "expect": {
+    "n.order": "141",
+    "n.total": 1
+   }
+  },
+  {
+   "name": "140 has no confirmed old number: the verdict says check",
+   "in": {
+    "q": "140"
+   },
+   "expect": {
+    "n.order": "140",
+    "verdict": "~check"
+   }
+  },
+  {
+   "name": "12BB -> 124 and 12B -> 122, 12BB is not matched by 12B exactly but by prefix after it",
+   "in": {
+    "q": "12B"
+   },
+   "expect": {
+    "n.order": "122,124,125"
+   }
+  },
+  {
+   "name": "salary finds Form 130 (word search)",
+   "eval": "(function(){var r=TB.calc['old-to-new-form-finder']({q:'salary'});return r.n.order.split(',').indexOf('130')>=0||r.n.order})()"
+  },
+  {
+   "name": "Nonsense gives the no-match message",
+   "in": {
+    "q": "zzzz"
+   },
+   "expect": {
+    "n.total": 0,
+    "verdict": "~No form found"
+   }
+  },
+  {
+   "name": "Blank search is the empty state",
+   "in": {
+    "q": ""
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Digits that match nothing (999)",
+   "in": {
+    "q": "999"
+   },
+   "expect": {
+    "n.total": 0
+   }
+  },
+  {
+   "name": "The table holds a row for every form, each with a source link",
+   "eval": "(function(){var t=document.querySelectorAll('#fftab tbody tr');return (t.length>=17&&[].every.call(t,function(r){return r.querySelector('a[href^=\"https://\"]')}))||t.length})()"
+  }
+ ]
+}

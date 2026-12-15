@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 162,
+ "count": 163,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -3686,6 +3686,47 @@
     "q": "16"
    },
    "empty": "Type a form number to see its old or new pair. The full list is below."
+  },
+  {
+   "slug": "deposit-interest-tax-calculator",
+   "name": "Interest income tax and TDS planner",
+   "group": "money",
+   "blurb": "Add up savings, FD, RD and post office interest across banks: TDS bank by bank, the 80TTA or 80TTB deduction, and tax still to pay.",
+   "url": "https://manishpolidas.github.io/taxbachat/deposit-interest-tax-calculator/",
+   "keywords": [
+    "interest income",
+    "fd interest",
+    "savings interest",
+    "tds on interest",
+    "80tta",
+    "80ttb",
+    "senior citizen",
+    "post office",
+    "bank interest",
+    "194a",
+    "393",
+    "form 121",
+    "15g",
+    "15h",
+    "multiple banks"
+   ],
+   "example": {
+    "age": "u60",
+    "res": "res",
+    "regime": "old",
+    "pan": "y",
+    "inc": "800000",
+    "nm_1": "Bank A",
+    "ty_1": "sav",
+    "am_1": "12000",
+    "nm_2": "Bank A",
+    "ty_2": "fd",
+    "am_2": "45000",
+    "nm_3": "Bank B",
+    "ty_3": "fd",
+    "am_3": "30000"
+   },
+   "empty": "Add your interest to see the TDS and the tax."
   },
   {
    "slug": "pro-other-income-plan",

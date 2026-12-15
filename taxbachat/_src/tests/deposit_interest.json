@@ -1,0 +1,368 @@
+{
+ "page": "deposit-interest-tax-calculator/",
+ "fn": "deposit-interest-tax-calculator",
+ "cases": [
+  {
+   "name": "Nothing typed: no result, no error",
+   "in": {},
+   "expect": {
+    "empty": true,
+    "n.tds": 0
+   }
+  },
+  {
+   "name": "Age 40, old regime, savings 12,000: 80TTA is capped at 10,000, taxable 2,000",
+   "in": {
+    "age": "u60",
+    "res": "res",
+    "regime": "old",
+    "pan": "y",
+    "inc": 0,
+    "nm_1": "SBI",
+    "ty_1": "sav",
+    "am_1": 12000
+   },
+   "expect": {
+    "n.deduction": 10000,
+    "n.taxable": 2000,
+    "n.tds": 0
+   }
+  },
+  {
+   "name": "Same in the new regime: no 80TTA, taxable 12,000",
+   "in": {
+    "age": "u60",
+    "res": "res",
+    "regime": "new",
+    "pan": "y",
+    "inc": 0,
+    "nm_1": "SBI",
+    "ty_1": "sav",
+    "am_1": 12000
+   },
+   "expect": {
+    "n.deduction": 0,
+    "n.taxable": 12000
+   }
+  },
+  {
+   "name": "Savings 6,000 only: deduction is the 6,000 itself",
+   "in": {
+    "age": "u60",
+    "res": "res",
+    "regime": "old",
+    "pan": "y",
+    "inc": 0,
+    "nm_1": "SBI",
+    "ty_1": "sav",
+    "am_1": 6000
+   },
+   "expect": {
+    "n.deduction": 6000,
+    "n.taxable": 0
+   }
+  },
+  {
+   "name": "Two banks 40,000 each: neither passes 50,000, so no TDS",
+   "in": {
+    "age": "u60",
+    "res": "res",
+    "regime": "old",
+    "pan": "y",
+    "inc": 0,
+    "nm_1": "SBI",
+    "ty_1": "fd",
+    "am_1": 40000,
+    "nm_2": "HDFC",
+    "ty_2": "fd",
+    "am_2": 40000
+   },
+   "expect": {
+    "n.tds": 0,
+    "n.nTds": 0,
+    "n.banks": 2
+   }
+  },
+  {
+   "name": "One bank 50,000: not above the limit, no TDS",
+   "in": {
+    "age": "u60",
+    "res": "res",
+    "regime": "old",
+    "pan": "y",
+    "inc": 0,
+    "nm_1": "SBI",
+    "ty_1": "fd",
+    "am_1": 50000
+   },
+   "expect": {
+    "n.tds": 0
+   }
+  },
+  {
+   "name": "One bank 50,001: TDS 10% = 5,000.10, rounded to 5,000",
+   "in": {
+    "age": "u60",
+    "res": "res",
+    "regime": "old",
+    "pan": "y",
+    "inc": 0,
+    "nm_1": "SBI",
+    "ty_1": "fd",
+    "am_1": 50001
+   },
+   "expect": {
+    "n.tds": 5000,
+    "n.nTds": 1
+   }
+  },
+  {
+   "name": "Savings and FD at one bank are added: 30,000 + 30,000 = 60,000, TDS 6,000 (name case ignored)",
+   "in": {
+    "age": "u60",
+    "res": "res",
+    "regime": "old",
+    "pan": "y",
+    "inc": 0,
+    "nm_1": "SBI",
+    "ty_1": "sav",
+    "am_1": 30000,
+    "nm_2": " sbi ",
+    "ty_2": "fd",
+    "am_2": 30000
+   },
+   "expect": {
+    "n.tds": 6000,
+    "n.banks": 1
+   }
+  },
+  {
+   "name": "Senior old regime 90,000 at one bank: 80TTB 50,000, taxable 40,000",
+   "in": {
+    "age": "s60",
+    "res": "res",
+    "regime": "old",
+    "pan": "y",
+    "inc": 0,
+    "nm_1": "SBI",
+    "ty_1": "fd",
+    "am_1": 90000
+   },
+   "expect": {
+    "n.deduction": 50000,
+    "n.taxable": 40000,
+    "n.tds": 0
+   }
+  },
+  {
+   "name": "Senior 1,00,000: not above the limit, no TDS; 80TTB 50,000",
+   "in": {
+    "age": "s60",
+    "res": "res",
+    "regime": "old",
+    "pan": "y",
+    "inc": 0,
+    "nm_1": "SBI",
+    "ty_1": "fd",
+    "am_1": 100000
+   },
+   "expect": {
+    "n.tds": 0,
+    "n.deduction": 50000
+   }
+  },
+  {
+   "name": "Senior 1,10,000: TDS 11,000",
+   "in": {
+    "age": "s60",
+    "res": "res",
+    "regime": "old",
+    "pan": "y",
+    "inc": 0,
+    "nm_1": "SBI",
+    "ty_1": "fd",
+    "am_1": 110000
+   },
+   "expect": {
+    "n.tds": 11000
+   }
+  },
+  {
+   "name": "Under 60 with 60,000: TDS applies at the 50,000 limit, not 1 lakh",
+   "in": {
+    "age": "u60",
+    "res": "res",
+    "regime": "old",
+    "pan": "y",
+    "inc": 0,
+    "nm_1": "SBI",
+    "ty_1": "fd",
+    "am_1": 60000
+   },
+   "expect": {
+    "n.tds": 6000
+   }
+  },
+  {
+   "name": "FD interest 40,000 is not eligible for 80TTA: no deduction",
+   "in": {
+    "age": "u60",
+    "res": "res",
+    "regime": "old",
+    "pan": "y",
+    "inc": 0,
+    "nm_1": "SBI",
+    "ty_1": "fd",
+    "am_1": 40000
+   },
+   "expect": {
+    "n.deduction": 0,
+    "n.taxable": 40000
+   }
+  },
+  {
+   "name": "Savings 8,000 + FD 30,000, under 60: 80TTA only on savings, 8,000",
+   "in": {
+    "age": "u60",
+    "res": "res",
+    "regime": "old",
+    "pan": "y",
+    "inc": 0,
+    "nm_1": "SBI",
+    "ty_1": "sav",
+    "am_1": 8000,
+    "nm_2": "SBI",
+    "ty_2": "fd",
+    "am_2": 30000
+   },
+   "expect": {
+    "n.deduction": 8000,
+    "n.taxable": 30000
+   }
+  },
+  {
+   "name": "No PAN: 20% on 60,000 = 12,000",
+   "in": {
+    "age": "u60",
+    "res": "res",
+    "regime": "old",
+    "pan": "n",
+    "inc": 0,
+    "nm_1": "SBI",
+    "ty_1": "fd",
+    "am_1": 60000
+   },
+   "expect": {
+    "n.tds": 12000
+   }
+  },
+  {
+   "name": "Other (company) interest gets no bank TDS but is counted: 80,000 other, taxable 80,000",
+   "in": {
+    "age": "u60",
+    "res": "res",
+    "regime": "old",
+    "pan": "y",
+    "inc": 0,
+    "nm_1": "ABC Ltd",
+    "ty_1": "oth",
+    "am_1": 80000
+   },
+   "expect": {
+    "n.tds": 0,
+    "n.taxable": 80000,
+    "n.banks": 0
+   }
+  },
+  {
+   "name": "Rows without names are separate banks: 40,000 + 40,000 no TDS",
+   "in": {
+    "age": "u60",
+    "res": "res",
+    "regime": "old",
+    "pan": "y",
+    "inc": 0,
+    "nm_1": "",
+    "ty_1": "fd",
+    "am_1": 40000,
+    "nm_2": "",
+    "ty_2": "fd",
+    "am_2": 40000
+   },
+   "expect": {
+    "n.tds": 0,
+    "n.banks": 2
+   }
+  },
+  {
+   "name": "Non-resident is out of scope: empty with a pointer",
+   "in": {
+    "age": "u60",
+    "res": "nr",
+    "regime": "old",
+    "pan": "y",
+    "inc": 0,
+    "nm_1": "SBI",
+    "ty_1": "fd",
+    "am_1": 60000
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~NRE and NRO"
+   }
+  },
+  {
+   "name": "Other income 0, FD 40,000 under 60 old regime: below the basic exemption, no extra tax",
+   "in": {
+    "age": "u60",
+    "res": "res",
+    "regime": "old",
+    "pan": "y",
+    "inc": 0,
+    "nm_1": "SBI",
+    "ty_1": "fd",
+    "am_1": 40000
+   },
+   "expect": {
+    "n.extra": 0,
+    "n.balance": 0
+   }
+  },
+  {
+   "name": "Income 12,00,000 old regime, FD 60,000: tax rises by 60,000 x 30% + 4% cess = 18,720; TDS 6,000; balance 12,720",
+   "in": {
+    "age": "u60",
+    "res": "res",
+    "regime": "old",
+    "pan": "y",
+    "inc": 1200000,
+    "nm_1": "SBI",
+    "ty_1": "fd",
+    "am_1": 60000
+   },
+   "expect": {
+    "n.extra": 18720,
+    "n.tds": 6000,
+    "n.balance": 12720
+   }
+  },
+  {
+   "name": "Low income, FD 60,000 with TDS 6,000 and no extra tax: refund of 6,000",
+   "in": {
+    "age": "u60",
+    "res": "res",
+    "regime": "new",
+    "pan": "y",
+    "inc": 0,
+    "nm_1": "SBI",
+    "ty_1": "fd",
+    "am_1": 60000
+   },
+   "expect": {
+    "n.extra": 0,
+    "n.tds": 6000,
+    "n.balance": -6000
+   }
+  }
+ ]
+}

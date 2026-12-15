@@ -1,0 +1,95 @@
+/* Interest income tax and TDS planner: TDS bank by bank, 80TTA/80TTB, and tax on the interest through TB.tax. */
+(function () {
+  var T = TB.T, M = T.money;
+  var ELIG_TTB = { sav: 1, fd: 1, rd: 1, po: 1 };
+  var NAME = { sav: "Savings", fd: "Fixed deposit", rd: "Recurring deposit", po: "Post office deposit", oth: "Other" };
+  var a = function (s, t) { return "<a href=\"../" + s + "/\">" + t + "</a>"; };
+
+  // TDS as the TDS rate finder rounds it: to the paisa, then to the rupee.
+  function tdsOf(base, rate) { return Math.round(Math.round(base * rate * 100) / 100); }
+
+  TB.tool({
+    calc: function (v) {
+      var senior = v.age === "s60", old = v.regime === "old", noPan = v.pan === "n";
+      var rows = [], banks = [], idx = {}, total = 0, sav = 0, ttb = 0, other = 0;
+      if (v.res === "nr")
+        return { empty: true, emptySub: "NRO and NRE accounts are not covered here. See the NRE and NRO calculator." };
+      T.list(v, "b").forEach(function (r) {
+        var amt = r.am || 0;
+        if (amt <= 0) return;
+        var ty = NAME[r.ty] ? r.ty : "sav", nm = (r.nm || "").trim();
+        var key = nm ? "n:" + nm.toLowerCase() : "r:" + r._i;
+        total += amt;
+        if (ty === "sav") sav += amt;
+        if (ELIG_TTB[ty]) ttb += amt;
+        if (ty === "oth") { other += amt; return; }
+        var b = idx[key];
+        if (!b) { b = idx[key] = { name: nm || "Account " + (banks.length + 1), amt: 0, types: {} }; banks.push(b); }
+        b.amt += amt; b.types[ty] = 1;
+      });
+      if (total <= 0) return { empty: true, emptySub: "Add the interest you earn to see the TDS and the tax.", n: { total: 0, tds: 0, banks: 0, deduction: 0, taxable: 0 } };
+
+      var limit = senior ? 100000 : 50000, rate = noPan ? 0.20 : 0.10, tds = 0, nTds = 0;
+      banks.forEach(function (b) {
+        b.tds = b.amt > limit ? tdsOf(b.amt, rate) : 0;
+        tds += b.tds; if (b.tds) nTds++;
+      });
+
+      var ded = 0, dname = "";
+      if (old) {
+        if (senior) { ded = Math.min(50000, ttb); dname = "80TTB"; }
+        else { ded = Math.min(10000, sav); dname = "80TTA"; }
+      }
+      var taxable = total - ded;
+      var yr = TB.year(), inc = v.inc || 0, d0 = old ? (v.ded || 0) : 0;
+      var base = { regime: v.regime, age: senior ? 65 : 30, year: yr, other: inc, std: 0 };
+      var without = TB.tax.compute(Object.assign({}, base, { dedOld: d0, dedNew: 0 }));
+      var withI = TB.tax.compute(Object.assign({}, base, { other: inc + total, dedOld: d0 + ded, dedNew: 0 }));
+      var extra = Math.max(0, withI.total - without.total), bal = extra - tds;
+      var eff = taxable > 0 ? extra / taxable : 0;
+
+      var verdict = tds > 0 ? "TDS expected: <em>" + M(tds) + "</em>" : "No TDS expected from any bank";
+      var sub = (bal > 0 ? "Extra tax on the interest " + M(extra) + ", so about <b>" + M(bal) + "</b> still to pay as advance or self-assessment tax."
+        : tds > extra && tds > 0 ? "TDS is " + M(tds - extra) + " more than the tax on the interest, so that much can be claimed back in your return."
+        : extra > 0 ? "Extra tax on the interest is " + M(extra) + ", covered by the TDS."
+        : "The interest adds no tax at your income, so nothing is due on it.");
+
+      var tbl = { head: ["Bank or post office", "Interest", "Limit", "TDS expected"],
+        rows: banks.map(function (b) {
+          return { cls: b.tds ? "hi" : "", cells: [TB.esc(b.name), b.amt, limit, b.tds ? b.tds : "None"] };
+        }), foot: ["Total", total - other, "", tds] };
+      var notes = [];
+      if (other > 0) notes.push("Other interest of " + M(other) + " is counted as income, but its TDS rules differ from a bank's, so no TDS is worked out for it. Use the " + a("tds-rate-finder", "TDS rate finder") + ".");
+      if (!old && total > 0) notes.push("The new regime has no 80TTA or 80TTB deduction, so all the interest is taxed.");
+      if (old && !senior && sav < total) notes.push("Fixed and recurring deposit interest does not count for 80TTA; only the " + M(sav) + " from savings accounts does.");
+      if (tds > 0) notes.push("If your tax for the year will be nil, a Form 121 (the old 15G and 15H) to each bank may stop this TDS. Check with the " + a("form-15g-15h-checker", "Form 121 checker") +
+        (withI.total === 0 ? ". Your estimated tax with this interest is nil, so it is worth checking." : "."));
+      notes.push("The interest shows in your AIS. Match it with your passbooks: " + a("ais-matcher", "AIS matcher") + ". Banks decide the TDS from their own records, so it may differ from this estimate.");
+
+      var rowsOut = [["Interest, all accounts", total]];
+      if (ded) rowsOut.push([dname + " deduction (old regime)", -ded]);
+      rowsOut.push(["Taxable interest", taxable], ["Tax on the interest, with cess", extra], ["TDS expected", tds],
+        [bal >= 0 ? "Still to pay" : "Refund from TDS", Math.abs(bal)]);
+
+      return {
+        verdict: verdict, sub: sub, table: tbl, rows: rowsOut,
+        work: [["Interest", "All accounts added", total],
+          ["Deduction", old ? dname + ": " + (senior ? "up to ₹50,000 of savings, fixed, recurring and post office deposit interest" : "up to ₹10,000 of savings interest") : "None in the new regime", -ded],
+          ["Taxable interest", "Interest less deduction", taxable],
+          ["Tax without the interest", "Your other income, " + yr, without.total],
+          ["Tax with the interest", "Other income plus the taxable interest", withI.total],
+          ["Extra tax", "The difference", extra],
+          ["TDS expected", (noPan ? "20% (no PAN)" : "10%") + " on each bank above " + M(limit), tds],
+          [bal >= 0 ? "Still to pay" : "Refund", "Extra tax less TDS", Math.abs(bal)]],
+        notes: notes,
+        hint: "Information, not advice. Check each figure against your bank's TDS certificate and your AIS.",
+        n: { total: total, tds: tds, banks: banks.length, nTds: nTds, deduction: ded, taxable: taxable, extra: extra, balance: bal, taxWith: withI.total, taxWithout: without.total, eff: eff },
+        text: "Interest " + M(total) + "; TDS expected " + M(tds) + "; " + (ded ? dname + " " + M(ded) + "; " : "") + "taxable interest " + M(taxable) + "; extra tax " + M(extra) + ".",
+        csv: [["Bank or post office", "Types", "Interest", "TDS limit", "TDS expected"]].concat(banks.map(function (b) {
+          return [b.name, Object.keys(b.types).map(function (k) { return NAME[k]; }).join(" + "), b.amt, limit, b.tds];
+        })).concat([["Total", "", total - other, "", tds], [], ["Deduction", dname, ded], ["Taxable interest", "", taxable], ["Extra tax", "", extra],
+          ["Balance after TDS", bal >= 0 ? "to pay" : "refund", Math.abs(bal)]])
+      };
+    }
+  });
+})();

@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 167,
+ "count": 168,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -4571,6 +4571,35 @@
     "rate": "7"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "winnings-tax-calculator",
+   "name": "Tax on lottery, game show and race winnings",
+   "group": "invest",
+   "blurb": "Winnings from a lottery, game show, horse race or online game: the flat 30% tax plus cess, the TDS you should have seen, and what is left to pay.",
+   "url": "https://manishpolidas.github.io/taxbachat/winnings-tax-calculator/",
+   "keywords": [
+    "lottery tax",
+    "winnings tax",
+    "game show",
+    "kbc",
+    "horse race",
+    "online game",
+    "rummy",
+    "fantasy",
+    "194b",
+    "194ba",
+    "194bb",
+    "30% tax",
+    "prize money",
+    "393"
+   ],
+   "example": {
+    "ty": "lot",
+    "am_1": "500000",
+    "tds": "150000"
+   },
+   "empty": "Add what you won to see the tax."
   },
   {
    "slug": "chit-bid-decision",

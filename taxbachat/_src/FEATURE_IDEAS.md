@@ -1,0 +1,23 @@
+# Feature ideas ledger
+
+Used by the feature-scout agent so it never proposes the same thing twice.
+Every round adds: the date, what was proposed, what was built, and what was rejected (with the reason).
+
+## Already built (as of 2026-12-15, 157 calculators)
+
+- **business**: business-expense-calculator, e-invoice-e-way-bill-checker, freelancer-tax-calculator, gst-calculator, gst-composition-calculator, gst-due-dates, gst-export-checker, gst-itc-calculator, gst-registration-checker, msme-payment-tracker, presumptive-tax-calculator, tax-audit-checker
+- **family**: child-income-clubbing-calculator, couple-tax-planner, education-loan-80e-calculator, family-pension-tax-calculator, gift-tax-calculator, health-insurance-80d-calculator, huf-tax-calculator, parents-tax-planner, senior-citizen-tax-calculator
+- **filing**: ais-matcher, ca-handoff-pack, documents-checklist, form-16-reader, income-heads-finder, intimation-143-1-checker, itr-filing-guide, late-filing-fee-calculator, notice-explainer, pre-filing-checklist, refund-estimator, revised-return-checker, sections, tax-notice-risk-checker, tds-reconciliation, updated-return-calculator, which-itr-form
+- **invest**: capital-gains-exemption-calculator, capital-gains-statement-analyser, crypto-tax-calculator, dividend-tax-calculator, esop-tax-calculator, fo-tax-calculator, foreign-shares-tax-calculator, gold-tax-calculator, intraday-tax-calculator, mutual-fund-tax-calculator, property-capital-gains-calculator, rsu-tax-calculator, share-capital-gains-calculator, sip-capital-gains-calculator, tax-loss-harvesting-calculator
+- **money**: car-loan-tax-calculator, chit-bid-decision, chit-fund-return-calculator, education-cost-planner, emergency-fund-calculator, emi-calculator, ev-tax-benefit-calculator, fd-vs-debt-fund-calculator, form-15g-15h-checker, goal-savings-calculator, health-insurance-cover-calculator, home-loan-prepayment-calculator, home-loan-tax-calculator, inflation-calculator, life-insurance-cover-calculator, marriage-expense-planner, multiple-properties-tax-calculator, pan-aadhaar-link-guide, rent-vs-buy-calculator, rental-income-tax-calculator, retirement-corpus-calculator, tcs-calculator, tds-rate-finder
+- **nri**: dtaa-benefit-checker, foreign-tax-credit-calculator, india-days-tracker, nre-nro-calculator, nri-property-tds-calculator, repatriation-calculator, residential-status-calculator, rnor-calculator, schedule-fa-helper
+- **salary**: bonus-tax-calculator, bulk-tax-calculator, company-car-perquisite-calculator, compare-job-offers, employee-tax-briefing-pack, employer-nps-calculator, first-job-tax-calculator, full-and-final-settlement-calculator, gratuity-calculator, hra-calculator, in-hand-salary-calculator, it-employee-tax-planner, leave-encashment-calculator, march-tax-saver, payroll-investment-declaration, payslip-checker, pro-family-multi-year-plan, pro-investment-plan, pro-life-events-plan, pro-monthly-tax-plan, pro-other-income-plan, pro-plan-tracker, pro-retirement-plan, pro-salary-restructuring, pro-scenario-compare, professional-tax-planning, regime-breakeven-finder, relocation-allowance-calculator, rent-receipt-generator, rent-to-parents-calculator, salary-arrears-relief-calculator, salary-hike-calculator, salary-simulator, salary-slip-decoder, salary-structure-optimiser, two-employers-tax-calculator
+- **schemes**: atal-pension-yojana-calculator, elss-calculator, epf-calculator, kvp-calculator, nps-calculator, nps-vatsalya-calculator, nsc-calculator, ppf-calculator, rbi-floating-rate-bonds-calculator, scss-calculator, sukanya-samriddhi-calculator, tax-saver-fd-calculator
+- **tax**: advance-tax-calculator, deduction-checker, income-tax-calculator, income-tax-slab-calculator, interest-234-calculator, marginal-relief-calculator, missing-tax-benefits, old-vs-new, tax-by-year-comparison, tax-gap-score, tax-health-card, tax-saving-plan, what-changed-for-me, which-regime-quiz
+- **vehicle**: car-buy-lease-or-cash-calculator, ev-vs-petrol-cost-calculator, flat-vs-reducing-rate-calculator, vehicle-down-payment-planner, vehicle-loan-balance-transfer-calculator, vehicle-loan-eligibility-calculator, vehicle-loan-emi-calculator, vehicle-loan-offer-comparison, vehicle-loan-prepayment-calculator, vehicle-total-cost-of-ownership
+
+Also built: the 8-step salary tax planner (pro-*), Fill from your documents, Send to HR pack, Year tracker, Scenario compare, per-state pages, Hindi pages, offline support, salary-slip decoder with OCR, EV tax-saving tips.
+
+## Rounds
+
+(none yet)

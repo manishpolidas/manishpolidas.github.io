@@ -211,6 +211,10 @@ def tools(ui):
                  "new form numbers: Form 140 for the quarterly statement, Form 131 for the certificate, Form 130 for salary."),
                 ("How do I stop TDS I know will be refunded?", "On interest, give the bank Form 121 (old 15G and 15H): see the "
                  + ui.tool("form-15g-15h-checker", "Form 121 checker") + ". On fees or rent, apply for a lower deduction certificate (Form 128)."),
+                ("I pay high rent or I am buying a flat. Do I deduct TDS myself?", "Yes, even as an individual: on rent above ₹50,000 a month "
+                 "and on property of ₹50 lakh or more bought from a resident. Work out the amount and due dates with the "
+                 + ui.tool("rent-tds-calculator", "rent TDS calculator") + " or the "
+                 + ui.tool("property-purchase-tds-calculator", "property purchase TDS calculator") + "."),
                 ("Where do I see my TDS?", "In Form 26AS and the AIS on the e-filing portal, and in the certificate the payer gives you."),
             ])),
             ("What this page leaves out", "<p>Surcharge and cess on payments to non-residents, special rules for a few sectors, and lower deduction "

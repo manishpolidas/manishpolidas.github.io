@@ -67,3 +67,8 @@ Also built: the 8-step salary tax planner (pro-*), Fill from your documents, Sen
 - Deferred: notice-response-tracker (the 30-day reply rule for a proposed adjustment has no official source in the repo).
 - Rejected: document retention guide (periods not in the repo); 80G donation register (80G deferred); e-verify countdown (folded into family-return-tracker).
 - Still to confirm: official source for the "usual" 2027 due dates (non-audit business, audit, transfer pricing); the portal's exact 30-day count and the result of missing it; advance tax dates applied unchanged to other tax years; the 90% test wording for payments by 31 March.
+
+### Round 9 (2026-12-15)
+- Built: tds-deductor-ledger (business, filing; payer's year ledger built from the tds-rate-finder rows: per-payee running limits with catch-up on "all" rows, 194C single/yearly limits, no-PAN rate, monthly deposit dates incl. 30 April for March, Form 140 and Form 131 dates, .ics/JSON/CSV). Rows left out: 194IA, 194IB, 194M (challan-cum-statement), 194N (bank deducts), 194O (seller PAN/Aadhaar test), salary and non-resident rows.
+- Rejected: extra-income-keep-calculator (salary-hike, bonus and marginal-relief calculators cover it); section-80c-chooser (deduction-checker, tax-saving-plan, lock-in-tracker; current rates would be user-entered); Schedule AL helper (₹1 crore limit not in the repo); VRS/retrenchment (full-and-final-settlement-calculator).
+- Still to confirm: Form 131 dates taken as statement due date + 15 days; rupee rounding of TDS; ledger works for 2026-27 only.

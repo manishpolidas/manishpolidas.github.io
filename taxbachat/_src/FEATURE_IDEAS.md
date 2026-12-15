@@ -31,3 +31,9 @@ Also built: the 8-step salary tax planner (pro-*), Fill from your documents, Sen
 - Deferred (need Act text that could not be opened; egazette.gov.in fails certificate checks from here and incometaxindia.gov.in blocks automated fetches): donation-80g-calculator (section 133 adjusted total income), loss-setoff-planner (speculative loss years, ₹2 lakh house-property limit under the 2025 Act), agricultural-income-tax-calculator (partial integration in the new regime).
 - Rejected: cash-transaction-limits checker and TDS-deductor interest/late-fee calculator (no checked facts in the site's data); commuted pension (guide exists); NPS withdrawal tax (nps-calculator covers it).
 - Still to confirm: promoter buyback rates (Finance Act 2026 clause 34); 80DD plus 80DDB for the same person; HUF eligibility; who counts as a dependant for 80DDB.
+
+### Round 3 (2026-12-15)
+- Built: deposit-interest-tax-calculator (money; per-bank TDS 10%/20%, 80TTA/80TTB, tax after TDS); employer-perks-tax-checker (salary; gifts ₹15,000, loans ₹2 lakh, meals ₹200, education ₹3,000 and hostel ₹9,000 a month per child).
+- Next round candidate: returning-nri-planner (nri; connect residential-status-calculator, rnor-calculator, nre-nro-calculator, schedule-fa-helper; reuse their JS cores).
+- Rejected: GST small-seller path tool (gst-registration-checker, gst-composition-calculator, gst-itc-calculator, gst-due-dates cover it); gift/family transfer planner (gift-tax-calculator, child-income-clubbing-calculator, couple-tax-planner); data backup (built in My TaxBachat); FAST-DS calculator (window closes 31 Dec 2026); small savings rate table (needs current rates); senior all-in-one planner (overlaps senior-citizen-tax-calculator).
+- Still to confirm: meal above ₹200 taxed on the excess or in full; month-by-month loan perk valuation; co-operative society and small finance bank interest for TDS; interest accrued vs credited.

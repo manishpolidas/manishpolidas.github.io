@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 172,
+ "count": 173,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -976,6 +976,38 @@
     "oth": "3000"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "advance-tax-payment-log",
+   "name": "Advance tax payment log",
+   "group": "tax",
+   "blurb": "Log each advance tax payment and see, instalment by instalment, what is on time, what is short and what to pay next.",
+   "url": "https://manishpolidas.github.io/taxbachat/advance-tax-payment-log/",
+   "keywords": [
+    "advance tax log",
+    "advance tax tracker",
+    "advance tax payments",
+    "advance tax instalments",
+    "challan record",
+    "15 june 15 september",
+    "15 december 15 march",
+    "advance tax shortfall",
+    "section 408",
+    "presumptive advance tax"
+   ],
+   "example": {
+    "est": "100000",
+    "dt_1": "2026-06-15",
+    "amt_1": "15000",
+    "ref_1": "Challan 1",
+    "dt_2": "2026-09-16",
+    "amt_2": "30000",
+    "ref_2": "",
+    "dt_3": "2026-12-10",
+    "amt_3": "30000",
+    "ref_3": ""
+   },
+   "empty": "Enter your estimate of the year’s tax and a payment to see how it lines up with the dates."
   },
   {
    "slug": "capital-gains-statement-analyser",

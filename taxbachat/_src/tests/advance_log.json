@@ -1,0 +1,32 @@
+{
+ "page": "advance-tax-payment-log/",
+ "fn": "advance-tax-payment-log",
+ "cases": [
+  {"name": "Estimate 1,00,000: targets 15,000 / 45,000 / 75,000 / 1,00,000",
+   "eval": "(function(){var R=TB.advlog.compute({year:'2026-27',est:100000,rows:[{dt:'2026-06-15',amt:1}]},'2026-06-20');var t=R.due.map(function(d){return d.target}).join();return t==='15000,45000,75000,100000'&&R.due[0].date==='2026-06-15'&&R.due[3].date==='2027-03-15'?true:t;})()"},
+  {"name": "15,000 paid on 15 June: on time, no shortfall",
+   "eval": "(function(){var R=TB.advlog.compute({year:'2026-27',est:100000,rows:[{dt:'2026-06-15',amt:15000}]},'2026-06-20');var d=R.due[0];return d.ok&&d.diff===0&&d.status==='On time'?true:JSON.stringify(d);})()"},
+  {"name": "10,000 paid 16 June: short 15,000 at 15 June, counted for 15 September",
+   "eval": "(function(){var R=TB.advlog.compute({year:'2026-27',est:100000,rows:[{dt:'2026-06-16',amt:10000}]},'2026-06-20');var d=R.due[0];return !d.ok&&d.diff===-15000&&R.payments[0].counted==='2026-09-15'&&/15 Sep 2026/.test(R.payments[0].note)&&R.due[1].paid===10000?true:JSON.stringify(R);})()"},
+  {"name": "Estimate 8,000: no advance tax due, no targets",
+   "eval": "(function(){var R=TB.advlog.compute({year:'2026-27',est:8000,rows:[]},'2026-06-20');return R.none&&R.due.length===0?true:JSON.stringify(R);})()"},
+  {"name": "Estimate exactly 10,000 is due (repo: due if 10,000 or more)",
+   "eval": "(function(){var R=TB.advlog.compute({year:'2026-27',est:10000,rows:[]},'2026-06-20');return !R.none&&R.due[0].target===1500?true:JSON.stringify(R);})()"},
+  {"name": "Presumptive: single 100% target on 15 March 2027",
+   "eval": "(function(){var R=TB.advlog.compute({year:'2026-27',est:80000,pres:true,rows:[]},'2026-12-15');return R.due.length===1&&R.due[0].date==='2027-03-15'&&R.due[0].target===80000&&R.next.amount===80000?true:JSON.stringify(R);})()"},
+  {"name": "Overpayment shows a surplus",
+   "eval": "(function(){var R=TB.advlog.compute({year:'2026-27',est:100000,rows:[{dt:'2026-06-10',amt:30000}]},'2026-06-20');var d=R.due[0];return d.ok&&d.diff===15000&&/ahead/.test(d.status)&&R.due[1].diff===-15000?true:JSON.stringify(R.due);})()"},
+  {"name": "Payments out of order are sorted by date",
+   "eval": "(function(){var R=TB.advlog.compute({year:'2026-27',est:100000,rows:[{dt:'2026-12-01',amt:3},{dt:'2026-06-01',amt:1},{dt:'2026-09-01',amt:2}]},'2026-12-15');return R.payments.map(function(p){return p.amt}).join()==='1,2,3'?true:JSON.stringify(R.payments);})()"},
+  {"name": "Next instalment from today 2026-12-15: 75,000 paid so far -> 25,000 by 15 March 2027",
+   "eval": "(function(){var R=TB.advlog.compute({year:'2026-27',est:100000,rows:[{dt:'2026-06-14',amt:15000},{dt:'2026-09-10',amt:30000},{dt:'2026-12-10',amt:30000}]},'2026-12-15');return R.next&&R.next.date==='2027-03-15'&&R.next.amount===25000&&R.total===75000?true:JSON.stringify(R.next);})()"},
+  {"name": "Unpaid on 15 December itself: next is 15 December for the full 75,000",
+   "eval": "(function(){var R=TB.advlog.compute({year:'2026-27',est:100000,rows:[]},'2026-12-15');return R.next.date==='2026-12-15'&&R.next.amount===75000?true:JSON.stringify(R.next);})()"},
+  {"name": "Zero payments: every date short",
+   "eval": "(function(){var R=TB.advlog.compute({year:'2026-27',est:100000,rows:[]},'2027-04-02');return R.due.every(function(d){return !d.ok&&d.paid===0})&&R.due[3].status==='Short by ₹1,00,000'&&R.allPast?true:JSON.stringify(R.due);})()"},
+  {"name": "Empty input: empty state",
+   "eval": "(function(){var R=TB.advlog.compute({year:'2026-27',est:0,rows:[]},'2026-12-15');return R.empty?true:JSON.stringify(R);})()"},
+  {"name": "Payment after 15 March but by 31 March: not counted for an instalment, noted for the 90% test; 2025-26 dates follow the year",
+   "eval": "(function(){var R=TB.advlog.compute({year:'2025-26',est:100000,rows:[{dt:'2026-03-20',amt:5000}]},'2026-03-25');return R.due[0].date==='2025-06-15'&&R.due[3].date==='2026-03-15'&&R.payments[0].counted===null&&/90%/.test(R.payments[0].note)&&R.total===5000?true:JSON.stringify(R);})()"}
+ ]
+}

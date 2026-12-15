@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 168,
+ "count": 169,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -3915,6 +3915,41 @@
     "regime": "best"
    },
    "empty": "Enter your pay to see your plan."
+  },
+  {
+   "slug": "deposit-return-calculator",
+   "name": "FD, RD and Post Office deposit return after tax",
+   "group": "money",
+   "blurb": "Maturity value, interest year by year, TDS and tax on the interest, and what an FD, RD or post office deposit really earns after tax.",
+   "url": "https://manishpolidas.github.io/taxbachat/deposit-return-calculator/",
+   "keywords": [
+    "fd calculator",
+    "rd calculator",
+    "fixed deposit return",
+    "recurring deposit",
+    "post office mis",
+    "post office time deposit",
+    "post tax return",
+    "fd interest tax",
+    "tds on fd",
+    "maturity value",
+    "real return",
+    "inflation"
+   ],
+   "example": {
+    "sch": "fdc",
+    "amt": "500000",
+    "rate": "7",
+    "cmp": "q",
+    "yrs": "3",
+    "mon": "0",
+    "sen": "n",
+    "pan": "y",
+    "regime": "new",
+    "inc": "1200000",
+    "infl": "5"
+   },
+   "empty": "Enter the amount, the rate and the tenure to see the return."
   },
   {
    "slug": "life-insurance-maturity-tax-calculator",

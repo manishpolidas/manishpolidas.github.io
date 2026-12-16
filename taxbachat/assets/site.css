@@ -717,6 +717,10 @@ main select:not([multiple]):not([size]):not(.yr){background-image:var(--chev)!im
 @media(min-width:641px) and (max-width:960px){.rail{grid-auto-columns:minmax(0,1fr);overflow-x:visible;padding-top:8px}.rail button{padding-right:8px;margin-left:8px}.rail span{font-size:12.5px}}
 /* Prose pages (about, privacy): keep the intro's gap under the heading; .prose p would otherwise remove it. */
 .prose .lede{margin-top:18px}
+/* Option buttons: when even word-width buttons do not fit, the row wraps; each button's bottom rule separates the rows
+   (the last row's rule is pushed outside the box and hidden). */
+.seg{flex-wrap:wrap}
+.seg button{border-bottom:1px solid var(--rule);margin-bottom:-1px}
 /* Breadcrumbs: the current page lines up with the linked crumbs. */
 .crumb{align-items:center}
 /* Ask: the suggestion chips are buttons, not list rows. */
@@ -1334,6 +1338,7 @@ main select:not([multiple]):not([size]):not(.yr){background-image:var(--chev)!im
   :root[data-skin=editorial] .logo{font-size:17px}
   :root[data-skin=editorial] .menu summary{padding:0 6px}
 }
+:root[data-skin=editorial] .seg button{border-bottom:2px solid var(--rule);margin-bottom:-2px}
 
 /* SKIN: soft ("Soft cards"). Contract: see _src/SKINS.md. Friendly violet palette, big radii, pill nav and buttons, a
    coloured hero block and tinted chips. Every rule is scoped under :root[data-skin=soft]; dark variables sit in BOTH
@@ -1425,7 +1430,7 @@ main select:not([multiple]):not([size]):not(.yr){background-image:var(--chev)!im
 :root[data-skin=soft] .fs legend{display:inline-block;width:auto;max-width:100%;border:0;background:var(--tint);color:var(--ink);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:9px 16px;border-radius:99px;margin:22px 0 6px;line-height:1.2}
 :root[data-skin=soft] .hi-page .fs legend{letter-spacing:0;text-transform:none;font-size:15px}
 :root[data-skin=soft] .fs p{color:var(--muted)}
-:root[data-skin=soft] .seg{border-radius:99px;border-color:var(--rule);background:var(--paper)}
+:root[data-skin=soft] .seg{border-radius:20px;border-color:var(--rule);background:var(--paper)}
 :root[data-skin=soft] .seg button{border-right-color:var(--rule);height:auto;min-height:42px;font-weight:600}
 :root[data-skin=soft] .seg button[aria-pressed=true]{background:var(--ink);color:var(--onInk)}
 :root[data-skin=soft] .seg button:focus-visible{outline-offset:-3px}

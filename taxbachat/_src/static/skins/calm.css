@@ -3,6 +3,240 @@
    :root[data-skin=calm]; dark variables go in BOTH :root[data-skin=calm][data-theme=dark] and
    @media(prefers-color-scheme:dark){:root[data-skin=calm]:not([data-theme=light])}. No external URLs, no new
    fonts (the site's Barlow only). This file is appended to site.css by build.py. */
-:root[data-skin=calm]{--bg:#F5F7FA;--acc:#0B6B5F;--accText:#0B6B5F}
-:root[data-skin=calm][data-theme=dark]{--bg:#0E1624;--acc:#2FB5A3;--accText:#5FD3C3}
-@media(prefers-color-scheme:dark){:root[data-skin=calm]:not([data-theme=light]){--bg:#0E1624;--acc:#2FB5A3;--accText:#5FD3C3}}
+:root[data-skin=calm]{--bg:#F5F7FA;--face:#FFFFFF;--ink:#0F1B2D;--muted:#55627A;--rule:#D5DCE6;--hair:#E3E9F0;--acc:#0B6B5F;--accText:#0B6B5F;--green:#0B6B3A;--red:#B42318;--paper:#FFFFFF;--onInk:#FFFFFF;--onAcc:#FFFFFF;--r:10px;--fld:#7A879C;--tint:#E3F1EE;--sh:0 1px 2px rgba(15,27,45,.06),0 8px 24px rgba(15,27,45,.06);color-scheme:light;--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%230F1B2D' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E")}
+:root[data-skin=calm][data-theme=dark]{--bg:#0C1220;--face:#141C2E;--ink:#E8EDF5;--muted:#9AA7BD;--rule:#2B3650;--hair:#222C42;--acc:#3DD6B8;--accText:#3DD6B8;--green:#5FD79A;--red:#FF8A7E;--paper:#141C2E;--onInk:#0C1220;--onAcc:#0C1220;--r:10px;--fld:#6B7A96;--tint:#14303A;--sh:none;color-scheme:dark;--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%23E8EDF5' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E")}
+@media(prefers-color-scheme:dark){:root[data-skin=calm]:not([data-theme=light]){--bg:#0C1220;--face:#141C2E;--ink:#E8EDF5;--muted:#9AA7BD;--rule:#2B3650;--hair:#222C42;--acc:#3DD6B8;--accText:#3DD6B8;--green:#5FD79A;--red:#FF8A7E;--paper:#141C2E;--onInk:#0C1220;--onAcc:#0C1220;--r:10px;--fld:#6B7A96;--tint:#14303A;--sh:none;color-scheme:dark;--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%23E8EDF5' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E")}}
+/* Base */
+
+:root[data-skin=calm] body{background:linear-gradient(180deg,var(--tint) 0,var(--bg) 340px) no-repeat,var(--bg)}
+:root[data-skin=calm] :focus-visible{outline:3px solid var(--accText);outline-offset:2px}
+:root[data-skin=calm] h1,:root[data-skin=calm] h2,:root[data-skin=calm] h3,:root[data-skin=calm] .verdict,:root[data-skin=calm] .logo{letter-spacing:-.02em}
+:root[data-skin=calm] h1{line-height:1.05;font-size:clamp(34px,5vw,60px);max-width:20ch}
+:root[data-skin=calm] .bp h1{font-size:clamp(34px,5vw,56px);line-height:1.05;max-width:22ch}
+:root[data-skin=calm] .hero h1{font-size:clamp(40px,6vw,72px);max-width:18ch;margin-left:auto;margin-right:auto}
+:root[data-skin=calm] .hero{text-align:center;padding:44px 0 0}
+:root[data-skin=calm] .hero .lede{margin-left:auto;margin-right:auto;color:var(--muted)}
+:root[data-skin=calm] .hero .scale,:root[data-skin=calm] .hero .rail,:root[data-skin=calm] .hero .rail button{text-align:left}
+:root[data-skin=calm] .lede{color:var(--muted)}
+:root[data-skin=calm] h2.big{letter-spacing:-.02em}
+:root[data-skin=calm] a{text-underline-offset:3px}
+:root[data-skin=calm] .crumb{font-size:14px;padding:14px 0 0}
+:root[data-skin=calm] .crumb a{color:var(--accText);text-decoration:none}
+:root[data-skin=calm] .crumb a:hover{text-decoration:underline}
+:root[data-skin=calm] .plate,:root[data-skin=calm] .sheet,:root[data-skin=calm] .eg-box{background:var(--face);border:1px solid var(--rule);border-radius:14px;box-shadow:var(--sh)}
+:root[data-skin=calm] .eg-box{background:var(--face)}
+:root[data-skin=calm] .calc form.plate,:root[data-skin=calm] .calc>.plate{padding-left:24px;padding-right:24px}
+
+/* Header: floating pill */
+:root[data-skin=calm] header .w{padding-top:14px}
+:root[data-skin=calm] .bar{background:var(--face);border:1px solid var(--rule);border-radius:99px;padding:6px 8px 6px 16px;box-shadow:var(--sh);gap:14px}
+:root[data-skin=calm] .logo{font-size:19px;min-height:44px}
+:root[data-skin=calm] .logo svg [fill="#000"]{fill:#0B6B5F}
+:root[data-skin=calm] .logo svg [stroke="#FF4A00"]{stroke:#A8F0E0}
+:root[data-skin=calm] .links{gap:4px;align-items:center}
+:root[data-skin=calm] .links a,:root[data-skin=calm] .menu summary{min-height:44px;padding:0 12px;border-radius:10px;display:inline-flex;align-items:center}
+:root[data-skin=calm] .links a:hover,:root[data-skin=calm] .menu summary:hover,:root[data-skin=calm] .menu[open] summary{background:var(--tint);text-decoration:none}
+:root[data-skin=calm] .links .mine b{color:var(--accText)}
+:root[data-skin=calm] .mp{background:var(--face);border:1px solid var(--rule);border-radius:14px;box-shadow:0 14px 36px rgba(15,27,45,.16);top:calc(100% + 8px);right:0}
+:root[data-skin=calm] .mp a{min-height:32px;padding:5px 6px;margin:0 -6px;border-radius:8px}
+:root[data-skin=calm] .mp a:hover{background:var(--tint);text-decoration:none}
+:root[data-skin=calm] .mp b{color:var(--muted)}
+:root[data-skin=calm] .yr,:root[data-skin=calm] .theme,:root[data-skin=calm] .look summary{border-color:var(--fld);height:44px;background:transparent}
+:root[data-skin=calm] .yr{border-radius:99px;padding:0 12px;max-width:100px;min-width:44px}
+:root[data-skin=calm] .theme,:root[data-skin=calm] .look summary{width:44px;border-radius:50%}
+:root[data-skin=calm] .yr:hover,:root[data-skin=calm] .theme:hover,:root[data-skin=calm] .look summary:hover,:root[data-skin=calm] .look[open] summary{border-color:var(--accText);background:var(--tint)}
+:root[data-skin=calm] .yrnote{background:var(--tint);border-bottom:0}
+:root[data-skin=calm] .yrnote button{color:var(--accText)}
+:root[data-skin=calm] .look .lp{background:var(--face);border:1px solid var(--rule);border-radius:14px;box-shadow:0 14px 36px rgba(15,27,45,.16);width:250px}
+:root[data-skin=calm] .lk{border-radius:10px}
+:root[data-skin=calm] .lk:hover{background:var(--tint)}
+:root[data-skin=calm] .lk:has(input:focus-visible){outline:3px solid var(--accText)}
+:root[data-skin=calm] #my-look .lk{border-radius:12px;border-color:var(--rule)}
+:root[data-skin=calm] .lkg i:nth-child(2){background:var(--accText)}
+:root[data-skin=calm] .skip{border-color:var(--accText);border-radius:10px;background:var(--face)}
+
+/* Buttons and chips */
+:root[data-skin=calm] .btn,:root[data-skin=calm] .btn.acc{background:var(--acc);color:var(--onAcc);border:1px solid var(--acc);border-radius:10px;min-height:48px;padding:0 22px;font-weight:700;transition:background .15s,transform .15s}
+:root[data-skin=calm] .btn:hover{filter:brightness(1.08)}
+:root[data-skin=calm] .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--fld)}
+:root[data-skin=calm] .btn.ghost:hover{background:var(--tint);border-color:var(--accText);filter:none}
+:root[data-skin=calm] .btn.small{min-height:44px;padding:0 16px}
+:root[data-skin=calm] .btn[aria-pressed=true]{background:var(--tint);color:var(--ink);border:2px solid var(--accText)}
+:root[data-skin=calm] .btn:disabled{opacity:.5}
+:root[data-skin=calm] .lnk,:root[data-skin=calm] .go2 a,:root[data-skin=calm] .find summary,:root[data-skin=calm] .work summary,:root[data-skin=calm] .myths summary{color:var(--accText)}
+:root[data-skin=calm] .res .hid .lnk,:root[data-skin=calm] .rep .repn .lnk{color:var(--muted)}
+:root[data-skin=calm] .pill,:root[data-skin=calm] .pr .pw i{border-radius:99px;border-color:var(--fld)}
+:root[data-skin=calm] .flag{border-radius:99px;padding:3px 12px}
+:root[data-skin=calm] .flag.hot{background:var(--acc);border-color:var(--acc);color:var(--onAcc)}
+:root[data-skin=calm] .tags .dl{color:var(--ink)}
+:root[data-skin=calm] .key{border-radius:99px;border-color:var(--fld);min-height:44px;box-shadow:none;padding:0 14px}
+:root[data-skin=calm] .key[aria-pressed=true]{background:var(--tint);border-color:var(--accText);box-shadow:inset 0 0 0 1px var(--accText)}
+:root[data-skin=calm] .key[aria-pressed=true] i{background:var(--accText);box-shadow:0 0 0 3px rgba(11,107,95,.22)}
+:root[data-skin=calm] .more,:root[data-skin=calm] select{min-height:44px;border-color:var(--fld);border-radius:10px;background-color:var(--face)}
+:root[data-skin=calm] .q{border-color:var(--fld);border-radius:10px;height:48px;background:var(--face)}
+:root[data-skin=calm] .q:hover,:root[data-skin=calm] select:hover,:root[data-skin=calm] .more:hover{border-color:var(--accText)}
+:root[data-skin=calm] .q:focus-within{border-color:var(--accText);box-shadow:0 0 0 3px var(--tint),0 0 0 4px var(--accText)}
+:root[data-skin=calm] select:focus-visible,:root[data-skin=calm] .more:focus-visible{outline:3px solid var(--accText);outline-offset:2px}
+:root[data-skin=calm] select.on{border-color:var(--accText)}
+:root[data-skin=calm] .fx{background:var(--bg)}
+:root[data-skin=calm] .topics button.on,:root[data-skin=calm] .opt.on{border-color:var(--accText)}
+:root[data-skin=calm] .tog s{background:var(--fld)}
+:root[data-skin=calm] .tog[aria-pressed=true] s{background:var(--acc)}
+:root[data-skin=calm] .tog[aria-pressed=true] s:after{background:var(--face)}
+:root[data-skin=calm] .more b{color:var(--accText)}
+
+/* Forms */
+:root[data-skin=calm] .fld{border-bottom:1px solid var(--hair);padding:12px 0}
+:root[data-skin=calm] .fld label{font-weight:600}
+:root[data-skin=calm] .fld input[type=text],:root[data-skin=calm] .fld input[type=date],:root[data-skin=calm] .fld select,:root[data-skin=calm] .fld textarea,:root[data-skin=calm] .fx2 input,:root[data-skin=calm] .eg-scen-form input{height:48px;border:1px solid var(--fld);border-radius:10px;background:var(--paper);color:var(--ink)}
+:root[data-skin=calm] .fld textarea{height:auto;min-height:96px}
+:root[data-skin=calm] .fld input:focus,:root[data-skin=calm] .fld textarea:focus,:root[data-skin=calm] .fld select:focus,:root[data-skin=calm] .fx2 input:focus,:root[data-skin=calm] .eg-scen-form input:focus{outline:3px solid var(--accText);outline-offset:1px;border-color:var(--accText);box-shadow:none}
+:root[data-skin=calm] .fx2 input{background:var(--face);height:52px}
+:root[data-skin=calm] .fld input[type=text]::placeholder{color:var(--muted);opacity:1}
+:root[data-skin=calm] .fld.ck input,:root[data-skin=calm] .pr .pk input,:root[data-skin=calm] input[type=checkbox],:root[data-skin=calm] input[type=radio]{accent-color:var(--acc)}
+:root[data-skin=calm] .fld.ck input{width:24px;height:24px}
+:root[data-skin=calm] .seg{border:1px solid var(--fld);border-radius:10px;background:var(--paper)}
+:root[data-skin=calm] .seg button{border-right-color:var(--rule);min-height:44px;height:auto}
+:root[data-skin=calm] .seg button[aria-pressed=true]{background:var(--acc);color:var(--onAcc);font-weight:700}
+:root[data-skin=calm] .seg button[aria-pressed=true]:before{content:"\2713\00a0"}
+:root[data-skin=calm] .fs legend{font-size:15px;font-weight:700;color:var(--ink);border-bottom:1px solid var(--rule);padding:18px 0 8px}
+:root[data-skin=calm] .fhint{color:var(--accText)}
+:root[data-skin=calm] .hint{background:var(--tint);border-left:4px solid var(--accText);border-radius:10px;padding:12px 14px}
+:root[data-skin=calm] .how .mine,:root[data-skin=calm] .stn{border-left:3px solid var(--accText)}
+:root[data-skin=calm] .opt2,:root[data-skin=calm] .pl{border-top:1px solid var(--rule)}
+:root[data-skin=calm] .opt2 summary{min-height:48px;align-items:center;padding:8px 0;font-size:17px}
+:root[data-skin=calm] .opt2 summary:before,:root[data-skin=calm] .opt2[open] summary:before{color:var(--accText)}
+:root[data-skin=calm] .calc details,:root[data-skin=calm] .tool details.opt2{border-bottom:1px solid var(--hair)}
+:root[data-skin=calm] .work{border-top:1px solid var(--rule)}
+:root[data-skin=calm] .work summary{min-height:44px;display:flex;align-items:center}
+
+/* Result panel and regime cards */
+:root[data-skin=calm] .out{padding:24px}
+:root[data-skin=calm] .out h2{color:var(--muted)}
+:root[data-skin=calm] .verdict{font-size:clamp(28px,3vw,36px);line-height:1.1}
+:root[data-skin=calm] .verdict em{color:var(--accText)}
+:root[data-skin=calm] .cmp2{gap:12px;border-top:0;margin-top:18px}
+:root[data-skin=calm] .cmp2>div,:root[data-skin=calm] .cmp2>div+div{padding:14px 16px;border:1px solid var(--rule);border-radius:10px}
+:root[data-skin=calm] .cmp2 .win{border:2px solid var(--green);background:var(--tint)}
+:root[data-skin=calm] .cmp2 .win small:before{content:"\2713\00a0"}
+:root[data-skin=calm] .cmp2>div>b{letter-spacing:-.02em}
+:root[data-skin=calm] .cmp2 .win>b{color:var(--green)}
+:root[data-skin=calm] .bar2{border-radius:99px;height:10px;background:var(--rule)}
+:root[data-skin=calm] .bar2 i{background:var(--ink)}
+:root[data-skin=calm] .cmp2 .win .bar2 i{background:var(--green)}
+:root[data-skin=calm] .bars i{border-radius:99px;background:var(--rule)}
+:root[data-skin=calm] .bars s{background:var(--ink)}
+:root[data-skin=calm] .bars .win s{background:var(--green)}
+:root[data-skin=calm] .bars .acc s{background:var(--acc)}
+:root[data-skin=calm] .bars .mu s{background:var(--muted)}
+:root[data-skin=calm] .tdl{border-top:1px solid var(--rule)}
+:root[data-skin=calm] .tdl dd{font-weight:700}
+:root[data-skin=calm] .hint+*,:root[data-skin=calm] .tfoot{margin-top:16px}
+:root[data-skin=calm] #tfav:before{background:currentColor}
+:root[data-skin=calm] #tfav[aria-pressed=true]:before{background:var(--accText)}
+
+/* Tables */
+:root[data-skin=calm] .tt thead th,:root[data-skin=calm] .be thead th,:root[data-skin=calm] .stab thead th,:root[data-skin=calm] .eg-cmp thead th{border-bottom:1px solid var(--rule);color:var(--muted);font-weight:600}
+:root[data-skin=calm] .tt tfoot td{border-top:1px solid var(--rule);font-weight:700}
+:root[data-skin=calm] .tt tr.hi td{box-shadow:inset 0 -2px 0 var(--accText);background:var(--tint)}
+:root[data-skin=calm] .tscroll{border-radius:10px}
+:root[data-skin=calm] .be td.n,:root[data-skin=calm] .stab td.n{color:var(--green)}
+:root[data-skin=calm] .stab td.n{color:var(--accText)}
+:root[data-skin=calm] .code,:root[data-skin=calm] .codel{border-radius:10px}
+:root[data-skin=calm] .codel{background:var(--face)}
+
+/* Headings underlines and sections */
+:root[data-skin=calm] .sec{border-bottom:1px solid var(--rule);padding:30px 0 10px}
+:root[data-skin=calm] .sec h2{font-size:26px}
+:root[data-skin=calm] .cols h2,:root[data-skin=calm] .side h2,:root[data-skin=calm] .sp h2,:root[data-skin=calm] .prose h2,:root[data-skin=calm] .agent section h2,:root[data-skin=calm] .letter{border-bottom:1px solid var(--rule)}
+:root[data-skin=calm] .head{border-bottom:1px solid var(--rule)}
+:root[data-skin=calm] .rail{border-top:2px solid var(--rule)}
+:root[data-skin=calm] .rail button:before{border-color:var(--fld)}
+:root[data-skin=calm] .rail button.today:before{background:var(--accText);border-color:var(--accText)}
+:root[data-skin=calm] .rail button[aria-pressed=true]:before{background:var(--acc);border-color:var(--acc)}
+:root[data-skin=calm] .rail b{letter-spacing:-.02em}
+:root[data-skin=calm] .hero .scale{padding:16px 20px 8px}
+:root[data-skin=calm] .countdown b{color:var(--accText)}
+
+/* Lists: break rows and hubs */
+:root[data-skin=calm] .sheet{padding:0 20px;margin-top:8px}
+:root[data-skin=calm] .it.hot{box-shadow:inset 4px 0 0 var(--acc);background:var(--tint)}
+:root[data-skin=calm] .it:hover{background:transparent}
+:root[data-skin=calm] .nm{letter-spacing:-.01em}
+:root[data-skin=calm] .g i:after{background:var(--accText)}
+:root[data-skin=calm] .tags .new,:root[data-skin=calm] .tags .rg.both{color:var(--accText)}
+:root[data-skin=calm] .tags .rg.both{color:var(--green)}
+:root[data-skin=calm] .sv{min-height:44px}
+:root[data-skin=calm] .strow{padding:14px 0}
+:root[data-skin=calm] .tcards{gap:16px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin-top:16px}
+:root[data-skin=calm] .tcards a{background:var(--face);border:1px solid var(--rule);border-radius:14px;padding:18px 20px;box-shadow:var(--sh);transition:border-color .15s,transform .15s}
+:root[data-skin=calm] .tcards a:hover{border-color:var(--accText)}
+:root[data-skin=calm] .tcards a:hover b{text-decoration:none;color:var(--accText)}
+:root[data-skin=calm] .tcards b{font-size:17px;letter-spacing:-.01em}
+:root[data-skin=calm] .tcards span{color:var(--muted)}
+:root[data-skin=calm] .tcards i{color:var(--accText);font-weight:600}
+:root[data-skin=calm] .tgrp .sec h2 a:hover{text-decoration:none;color:var(--accText)}
+:root[data-skin=calm] .jump a{color:var(--accText)}
+:root[data-skin=calm] .faq details{border-bottom:1px solid var(--rule)}
+:root[data-skin=calm] .faq summary{min-height:44px;display:flex;align-items:center}
+:root[data-skin=calm] .rel a,:root[data-skin=calm] .hl a,:root[data-skin=calm] .hl .hr{border-bottom-color:var(--hair)}
+:root[data-skin=calm] .steps li:before,:root[data-skin=calm] .work li:before{color:var(--accText)}
+:root[data-skin=calm] .steps li{border-bottom-color:var(--hair)}
+:root[data-skin=calm] .how{border-bottom:1px solid var(--rule)}
+:root[data-skin=calm] .datasheet{border-radius:14px}
+:root[data-skin=calm] .dial b,:root[data-skin=calm] .rel a span:last-child,:root[data-skin=calm] .hl a span{letter-spacing:-.01em}
+:root[data-skin=calm] .facts div{border-color:var(--hair)}
+:root[data-skin=calm] .my svg{color:var(--accText)}
+:root[data-skin=calm] .tb-priv a,:root[data-skin=calm] .tlang a{color:var(--accText)}
+:root[data-skin=calm] .tlang a{display:inline-flex;align-items:center;min-height:44px}
+:root[data-skin=calm] .eg-warnbar{border-radius:10px}
+
+/* Bands and footer */
+:root[data-skin=calm] .band.dark{background:#0F1B2D;color:#fff;border-radius:0}
+:root[data-skin=calm] .dark .muted{color:#B4BFD2}
+:root[data-skin=calm] .dark .btn{background:#fff;color:#0F1B2D;border-color:#fff}
+:root[data-skin=calm] .dark .btn.ghost{background:transparent;color:#fff;border-color:#fff}
+:root[data-skin=calm] .dark .code{background:#0A1322;border-color:#2B3650;border-radius:10px}
+:root[data-skin=calm] footer{border-top:1px solid var(--rule)}
+:root[data-skin=calm] .sitemap{border-bottom-color:var(--rule)}
+:root[data-skin=calm] .sitemap a:hover{color:var(--accText)}
+:root[data-skin=calm] .sitemap a{min-height:32px}
+
+/* Hindi: keep Devanagari headings roomy */
+:root[data-skin=calm] .hi-page h1,:root[data-skin=calm] .hi-page h2,:root[data-skin=calm] .hi-page h3,:root[data-skin=calm] [lang=hi] h1,:root[data-skin=calm] [lang=hi] h2,:root[data-skin=calm] [lang=hi] h3{letter-spacing:0;line-height:1.3}
+:root[data-skin=calm] .hi-page .tlang{font-size:15px}
+
+@media(max-width:960px){
+  :root[data-skin=calm] .links>a.m1{display:none}
+  :root[data-skin=calm] .cols{gap:28px}
+  :root[data-skin=calm] .sheet{padding:0 14px}
+}
+@media(max-width:640px){
+  :root[data-skin=calm] .links>a.m2,:root[data-skin=calm] .links>a.m3{display:none}
+  :root[data-skin=calm] .theme,:root[data-skin=calm] .look summary{width:42px;height:42px}
+  :root[data-skin=calm] header .w{padding-top:10px}
+  :root[data-skin=calm] .bar{padding:4px 6px 4px 12px;gap:6px}
+  :root[data-skin=calm] .logo{font-size:17px;gap:6px}
+  :root[data-skin=calm] .links{gap:0}
+  :root[data-skin=calm] .links a,:root[data-skin=calm] .menu summary{padding:0 8px}
+  :root[data-skin=calm] .yr{max-width:76px;padding:0 4px;height:44px}
+  :root[data-skin=calm] .look .lp{border-radius:14px;width:auto}
+  :root[data-skin=calm] .mp{border-radius:14px}
+  :root[data-skin=calm] .hero{padding-top:28px}
+  :root[data-skin=calm] .hero h1{font-size:clamp(34px,10vw,44px)}
+  :root[data-skin=calm] .calc form.plate,:root[data-skin=calm] .calc>.plate{padding-left:16px;padding-right:16px}
+  :root[data-skin=calm] .out{padding:18px}
+  :root[data-skin=calm] .tcards{grid-template-columns:minmax(0,1fr)}
+  :root[data-skin=calm] .fld{grid-template-columns:minmax(0,1fr)}
+  :root[data-skin=calm] .fld input[type=text],:root[data-skin=calm] .fld input[type=date],:root[data-skin=calm] .fld select{text-align:left}
+  :root[data-skin=calm] .fld.ck{grid-template-columns:minmax(0,1fr) auto}
+  :root[data-skin=calm] .fhint{text-align:left}
+}
+@media(max-width:380px){
+  :root[data-skin=calm] .links>a.m3{display:none}
+  :root[data-skin=calm] .logo{font-size:15px}
+  :root[data-skin=calm] .links a,:root[data-skin=calm] .menu summary{padding:0 5px}
+  :root[data-skin=calm] .yr{max-width:60px}
+  :root[data-skin=calm] h1,:root[data-skin=calm] .bp h1{font-size:clamp(28px,9vw,36px)}
+}
+@media(prefers-reduced-motion:reduce){:root[data-skin=calm] .btn,:root[data-skin=calm] .tcards a{transition:none}}

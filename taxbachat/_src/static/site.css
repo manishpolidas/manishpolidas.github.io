@@ -697,3 +697,26 @@ body>footer{content-visibility:auto;contain-intrinsic-size:auto 1100px}
 .lang-g section:nth-of-type(n+2){content-visibility:auto;contain-intrinsic-size:auto 520px}
 #ttable{content-visibility:auto;contain-intrinsic-size:auto 420px}
 @media print{body>footer,.tool .prose.tprose,.tool section.sp,.lang-g section,#ttable{content-visibility:visible}}
+/* Look picker (header button and My TaxBachat): a small menu of radio buttons with a three-colour swatch each. */
+.look{position:relative;flex:none}
+.look summary{list-style:none;cursor:pointer;width:34px;height:34px;border:1px solid var(--rule);border-radius:50%;display:grid;place-items:center;user-select:none;-webkit-user-select:none}
+.look summary::-webkit-details-marker{display:none}
+.look summary:hover,.look[open] summary{border-color:var(--ink)}
+.lkg{display:flex;gap:2px}
+.lkg i{width:5px;height:14px;border-radius:2px;background:var(--ink)}
+.lkg i:nth-child(2){background:var(--acc)}
+.lkg i:nth-child(3){background:var(--muted)}
+.look .lp{position:absolute;right:0;top:calc(100% + 6px);z-index:30;width:230px;padding:6px;background:var(--face);border:1px solid var(--rule);border-radius:var(--r);box-shadow:0 14px 36px rgba(0,0,0,.18)}
+.lklist{display:grid;gap:2px}
+.lk{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 10px;border-radius:var(--r);cursor:pointer;position:relative;font-size:15px}
+.lk:hover{background:var(--hair)}
+.lk input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.lk .sw{display:flex;flex:none;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.lk .sw i{width:16px;height:22px}
+.lk .lkn{flex:1}
+.lk:has(input:checked){font-weight:600}
+.lk:has(input:checked):after{content:"\2713";color:var(--accText);font-weight:700}
+.lk:has(input:focus-visible){outline:3px solid var(--accText);outline-offset:-3px}
+#my-look .lklist{max-width:320px}
+#my-look .lk{border:1px solid var(--rule);background:var(--face)}
+@media(max-width:640px){.look .lp{position:fixed;left:12px;right:12px;top:auto;width:auto;margin-top:6px}}

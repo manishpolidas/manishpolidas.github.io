@@ -527,12 +527,15 @@ def copy_assets():
     lazy = {"t/dg-whatif.js": hashlib.md5((src / "t/dg-whatif.js").read_bytes()).hexdigest()[:8]}
     for f in sorted(src.rglob("*")):
         rel = f.relative_to(src).as_posix()
-        if not f.is_file() or rel.startswith("fonts/") or f.name.startswith("."):
+        if not f.is_file() or rel.startswith(("fonts/", "skins/")) or f.name.startswith("."):
             continue
         (dst / rel).parent.mkdir(parents=True, exist_ok=True)
         data = f.read_bytes()
         if rel == "site.css":
             t = data.decode("utf-8")
+            # Skins: every static/skins/*.css is appended, so each look ships in the one stylesheet (see SKINS.md).
+            for sk in sorted((src / "skins").glob("*.css")):
+                t += "\n" + sk.read_text("utf-8")
             for n, v in FONTS.items():
                 t = t.replace(f"url(fonts/{n})", f"url(fonts/{v})")
             data = t.encode("utf-8")
@@ -620,7 +623,7 @@ def header():
         f'<select class="yr" id="tb-yr" aria-label="Tax year for the calculators" title="Tax year for the calculators">'
         f'<option value="2026-27">2026-27</option><option value="2025-26">2025-26</option>'
         f'<option value="2024-25">2024-25</option></select>'
-        f'<button class="theme" id="theme" type="button" aria-label="Dark theme" aria-pressed="false"></button>'
+        f'{look_menu()}<button class="theme" id="theme" type="button" aria-label="Dark theme" aria-pressed="false"></button>'
         f'</nav></div></div></header>')
     return _HEADER[0]
 
@@ -661,8 +664,28 @@ def footer():
 
 
 # Runs before the page paints, so a saved dark or light choice never flashes the other theme.
+# A saved look (tb-skin: calm, editorial or soft) is applied the same way; anything else means the classic design.
 THEME_JS = ('<script>try{var t=localStorage.getItem("tb-theme");if(t==="dark"||t==="light")'
-            'document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>')
+            'document.documentElement.setAttribute("data-theme",t)}catch(e){}'
+            'try{var k=localStorage.getItem("tb-skin");if(k==="calm"||k==="editorial"||k==="soft")'
+            'document.documentElement.setAttribute("data-skin",k)}catch(e){}</script>')
+
+LOOKS = [("classic", "Classic", ("#E4E6E9", "#FF4A00", "#000000")), ("calm", "Calm fintech", ("#F5F7FA", "#0B6B5F", "#0F1B2D")),
+         ("editorial", "Bold editorial", ("#FFF4EC", "#FF4A00", "#111111")), ("soft", "Soft cards", ("#F6F3FF", "#6D4AFF", "#2A2250"))]
+
+
+def look_list(group):
+    """The four looks as radio buttons with a three-colour swatch; site.js ticks the one in use and saves a change."""
+    opts = "".join(
+        f'<label class="lk"><input type="radio" name="tb-look-{group}" value="{k}"><span class="sw" aria-hidden="true">'
+        + "".join(f'<i style="background:{c}"></i>' for c in cs) + f'</span><span class="lkn">{E(n)}</span></label>'
+        for k, n, cs in LOOKS)
+    return f'<div class="lklist" role="radiogroup" aria-label="Look">{opts}</div>'
+
+
+def look_menu():
+    return (f'<details class="look" id="look"><summary aria-label="Look" title="Choose a look"><span class="lkg" aria-hidden="true">'
+            f'<i></i><i></i><i></i></span></summary><div class="lp">{look_list("m")}</div></details>')
 
 
 def page(rel, title, desc, body, scripts=(), ld=None, lang="en-IN", head="", kind=None, modified=None):
@@ -1820,6 +1843,7 @@ class UI:
     nw = staticmethod(nw)
     hl = staticmethod(hl)
     jdump = staticmethod(jdump)
+    look_list = staticmethod(look_list)
     C = C
     BR = BR
     DEADLINES = C.DEADLINES

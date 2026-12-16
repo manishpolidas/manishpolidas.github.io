@@ -697,3 +697,53 @@ body>footer{content-visibility:auto;contain-intrinsic-size:auto 1100px}
 .lang-g section:nth-of-type(n+2){content-visibility:auto;contain-intrinsic-size:auto 520px}
 #ttable{content-visibility:auto;contain-intrinsic-size:auto 420px}
 @media print{body>footer,.tool .prose.tprose,.tool section.sp,.lang-g section,#ttable{content-visibility:visible}}
+/* Look picker (header button and My TaxBachat): a small menu of radio buttons with a three-colour swatch each. */
+.look{position:relative;flex:none}
+.look summary{list-style:none;cursor:pointer;width:34px;height:34px;border:1px solid var(--rule);border-radius:50%;display:grid;place-items:center;user-select:none;-webkit-user-select:none}
+.look summary::-webkit-details-marker{display:none}
+.look summary:hover,.look[open] summary{border-color:var(--ink)}
+.lkg{display:flex;gap:2px}
+.lkg i{width:5px;height:14px;border-radius:2px;background:var(--ink)}
+.lkg i:nth-child(2){background:var(--acc)}
+.lkg i:nth-child(3){background:var(--muted)}
+.look .lp{position:absolute;right:0;top:calc(100% + 6px);z-index:30;width:230px;padding:6px;background:var(--face);border:1px solid var(--rule);border-radius:var(--r);box-shadow:0 14px 36px rgba(0,0,0,.18)}
+.lklist{display:grid;gap:2px}
+.lk{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 10px;border-radius:var(--r);cursor:pointer;position:relative;font-size:15px}
+.lk:hover{background:var(--hair)}
+.lk input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.lk .sw{display:flex;flex:none;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.lk .sw i{width:16px;height:22px}
+.lk .lkn{flex:1}
+.lk:has(input:checked){font-weight:600}
+.lk:has(input:checked):after{content:"\2713";color:var(--accText);font-weight:700}
+.lk:has(input:focus-visible){outline:3px solid var(--accText);outline-offset:-3px}
+#my-look .lklist{max-width:320px}
+#my-look .lk{border:1px solid var(--rule);background:var(--face)}
+@media(max-width:640px){.look .lp{position:fixed;left:12px;right:12px;top:auto;width:auto;margin-top:6px}}
+
+/* SKIN: calm. Contract: see _src/SKINS.md.
+   Rules: every rule is scoped under :root[data-skin=calm] (or a descendant selector of it); light variables go in
+   :root[data-skin=calm]; dark variables go in BOTH :root[data-skin=calm][data-theme=dark] and
+   @media(prefers-color-scheme:dark){:root[data-skin=calm]:not([data-theme=light])}. No external URLs, no new
+   fonts (the site's Barlow only). This file is appended to site.css by build.py. */
+:root[data-skin=calm]{--bg:#F5F7FA;--acc:#0B6B5F;--accText:#0B6B5F}
+:root[data-skin=calm][data-theme=dark]{--bg:#0E1624;--acc:#2FB5A3;--accText:#5FD3C3}
+@media(prefers-color-scheme:dark){:root[data-skin=calm]:not([data-theme=light]){--bg:#0E1624;--acc:#2FB5A3;--accText:#5FD3C3}}
+
+/* SKIN: editorial. Contract: see _src/SKINS.md.
+   Rules: every rule is scoped under :root[data-skin=editorial] (or a descendant selector of it); light variables go in
+   :root[data-skin=editorial]; dark variables go in BOTH :root[data-skin=editorial][data-theme=dark] and
+   @media(prefers-color-scheme:dark){:root[data-skin=editorial]:not([data-theme=light])}. No external URLs, no new
+   fonts (the site's Barlow only). This file is appended to site.css by build.py. */
+:root[data-skin=editorial]{--bg:#FFF4EC;--acc:#FF4A00;--accText:#B03200}
+:root[data-skin=editorial][data-theme=dark]{--bg:#14110F;--acc:#FF5A1F;--accText:#FF8552}
+@media(prefers-color-scheme:dark){:root[data-skin=editorial]:not([data-theme=light]){--bg:#14110F;--acc:#FF5A1F;--accText:#FF8552}}
+
+/* SKIN: soft. Contract: see _src/SKINS.md.
+   Rules: every rule is scoped under :root[data-skin=soft] (or a descendant selector of it); light variables go in
+   :root[data-skin=soft]; dark variables go in BOTH :root[data-skin=soft][data-theme=dark] and
+   @media(prefers-color-scheme:dark){:root[data-skin=soft]:not([data-theme=light])}. No external URLs, no new
+   fonts (the site's Barlow only). This file is appended to site.css by build.py. */
+:root[data-skin=soft]{--bg:#F6F3FF;--acc:#6D4AFF;--accText:#5B38E6}
+:root[data-skin=soft][data-theme=dark]{--bg:#17142B;--acc:#9B85FF;--accText:#B7A8FF}
+@media(prefers-color-scheme:dark){:root[data-skin=soft]:not([data-theme=light]){--bg:#17142B;--acc:#9B85FF;--accText:#B7A8FF}}

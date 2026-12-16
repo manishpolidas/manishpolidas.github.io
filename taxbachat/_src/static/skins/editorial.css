@@ -1,0 +1,8 @@
+/* SKIN: editorial. Contract: see _src/SKINS.md.
+   Rules: every rule is scoped under :root[data-skin=editorial] (or a descendant selector of it); light variables go in
+   :root[data-skin=editorial]; dark variables go in BOTH :root[data-skin=editorial][data-theme=dark] and
+   @media(prefers-color-scheme:dark){:root[data-skin=editorial]:not([data-theme=light])}. No external URLs, no new
+   fonts (the site's Barlow only). This file is appended to site.css by build.py. */
+:root[data-skin=editorial]{--bg:#FFF4EC;--acc:#FF4A00;--accText:#B03200}
+:root[data-skin=editorial][data-theme=dark]{--bg:#14110F;--acc:#FF5A1F;--accText:#FF8552}
+@media(prefers-color-scheme:dark){:root[data-skin=editorial]:not([data-theme=light]){--bg:#14110F;--acc:#FF5A1F;--accText:#FF8552}}

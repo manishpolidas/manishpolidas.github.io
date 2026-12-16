@@ -1,0 +1,8 @@
+/* SKIN: soft. Contract: see _src/SKINS.md.
+   Rules: every rule is scoped under :root[data-skin=soft] (or a descendant selector of it); light variables go in
+   :root[data-skin=soft]; dark variables go in BOTH :root[data-skin=soft][data-theme=dark] and
+   @media(prefers-color-scheme:dark){:root[data-skin=soft]:not([data-theme=light])}. No external URLs, no new
+   fonts (the site's Barlow only). This file is appended to site.css by build.py. */
+:root[data-skin=soft]{--bg:#F6F3FF;--acc:#6D4AFF;--accText:#5B38E6}
+:root[data-skin=soft][data-theme=dark]{--bg:#17142B;--acc:#9B85FF;--accText:#B7A8FF}
+@media(prefers-color-scheme:dark){:root[data-skin=soft]:not([data-theme=light]){--bg:#17142B;--acc:#9B85FF;--accText:#B7A8FF}}

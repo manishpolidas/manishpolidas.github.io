@@ -212,6 +212,8 @@ def pages(ui):
         f'<nav class="my-jump" aria-label="On this page"><a href="#my-profile">Profiles</a>'
         f'<a href="#my-saved">Saved calculations</a><a href="#my-favs">Favourites</a><a href="#my-breaks">Saved breaks</a><a href="#my-audit">My tax audit</a>'
         f'<a href="#my-tracker">Savings tracker</a><a href="#my-backup">Backup</a><a href="#my-out">Print or Excel</a></nav>'
+        f'<section class="my-sec" id="my-look" aria-labelledby="my-h-look"><h2 id="my-h-look">Look</h2>'
+        f'<p>Pick how the site looks on this device. The choice is kept in this browser only.</p>{ui.look_list("p")}</section>'
         f'<noscript><p class="none">This page needs JavaScript: everything on it is read from this browser.</p></noscript>'
         f'<div class="my-app" id="my-app">'
 

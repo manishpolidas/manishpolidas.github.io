@@ -72,14 +72,48 @@
     else root.removeAttribute("data-theme");
   }
   function paintTheme() {
-    var d = TB.isDark(), b = document.getElementById("theme"), m = document.querySelector('meta[name="theme-color"]');
+    var d = TB.isDark(), b = document.getElementById("theme");
     if (b) {
       b.setAttribute("aria-pressed", d);
       b.title = d ? "Switch to the light theme" : "Switch to the dark theme";
     }
-    if (m) m.setAttribute("content", d ? "#121417" : "#E4E6E9");
+    paintMeta();
     try { document.dispatchEvent(new CustomEvent("tb-theme", { detail: { dark: d } })); } catch (e) {}
   }
+  // Browser bar colour: the page background of the current look and mode (read from --bg, so a skin needs no list here).
+  function paintMeta() {
+    var m = document.querySelector('meta[name="theme-color"]'), d = TB.isDark(), c = "";
+    try { c = getComputedStyle(root).getPropertyValue("--bg").trim(); } catch (e) {}
+    if (m) m.setAttribute("content", /^#[0-9a-f]{3,8}$/i.test(c) ? c : (d ? "#121417" : "#E4E6E9"));
+  }
+  // Look (skin): classic has no data-skin; the others set <html data-skin>. A head script applies a saved one before paint.
+  var SKINS = ["classic", "calm", "editorial", "soft"], memSkin = null;
+  TB.skins = SKINS;
+  TB.skin = function () {
+    var a = root.getAttribute("data-skin");
+    return SKINS.indexOf(a) > 0 ? a : "classic";
+  };
+  function readSkin() {
+    var k = null;
+    try { k = localStorage.getItem("tb-skin"); } catch (e) { k = memSkin; }
+    if (SKINS.indexOf(k) > 0) root.setAttribute("data-skin", k);
+    else root.removeAttribute("data-skin");
+  }
+  function paintSkin() {
+    var k = TB.skin();
+    document.querySelectorAll('input[name^="tb-look"]').forEach(function (r) { r.checked = r.value === k; });
+    paintMeta();
+    try { document.dispatchEvent(new CustomEvent("tb-skin", { detail: { skin: k } })); } catch (e) {}
+  }
+  TB.setSkin = function (k) {
+    if (SKINS.indexOf(k) < 0) k = "classic";
+    if (k === "classic") root.removeAttribute("data-skin"); else root.setAttribute("data-skin", k);
+    memSkin = k;
+    try {
+      if (k === "classic") localStorage.removeItem("tb-skin"); else localStorage.setItem("tb-skin", k);
+    } catch (e) { TB.fullNotice(e); }
+    paintSkin();
+  };
   // One small, non-blocking notice (used when the browser refuses to save).
   TB.notice = function (msg) {
     if (document.getElementById("tb-notice") || !document.body) return;
@@ -156,7 +190,10 @@
     }
     paintYear(true);
   };
-  document.addEventListener("change", function (e) { if (e.target && e.target.id === "tb-yr") TB.setYear(e.target.value); });
+  document.addEventListener("change", function (e) {
+    if (e.target && e.target.id === "tb-yr") TB.setYear(e.target.value);
+    if (e.target && /^tb-look/.test(e.target.name || "") && e.target.checked) TB.setSkin(e.target.value);
+  });
   document.addEventListener("click", function (e) { if (e.target && e.target.id === "yrkeep") TB.setYear(TB.year()); });
   document.addEventListener("click", function (e) { if (e.target && e.target.id === "yrback") TB.setYear(YRS[0]); });
   if (darkMQ) {
@@ -167,17 +204,17 @@
 
   // The menu in the header closes on a click outside it and on Escape.
   function closeMenus(except) {
-    document.querySelectorAll("details.menu[open]").forEach(function (d) {
+    document.querySelectorAll("details.menu[open],details.look[open]").forEach(function (d) {
       if (d !== except) d.removeAttribute("open");
     });
   }
   document.addEventListener("click", function (e) {
-    closeMenus(e.target.closest && e.target.closest("details.menu"));
+    closeMenus(e.target.closest && e.target.closest("details.menu,details.look"));
     if (e.target.closest && e.target.closest("#theme")) TB.setTheme(TB.isDark() ? "light" : "dark");
   });
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") return;
-    var d = document.querySelector("details.menu[open]");
+    var d = document.querySelector("details.menu[open],details.look[open]");
     if (!d) return;
     d.removeAttribute("open");
     d.querySelector("summary").focus();
@@ -329,12 +366,15 @@
     refresh();
     closeMenus();
     readTheme();
+    readSkin();
     paintTheme();
+    paintSkin();
     paintYear(true);
   });
   addEventListener("storage", function (e) {
     if (e.key === "tb-list") refresh();
     if (e.key === "tb-theme") { readTheme(); paintTheme(); }
+    if (e.key === "tb-skin" || e.key === null) { readSkin(); paintSkin(); }
     if (e.key === "tb-year" || e.key === null) paintYear(true);
   });
 
@@ -639,6 +679,8 @@
   TB.showMine();
   privacy();
   paintTheme();
+  readSkin();
+  paintSkin();
   paintYear(false);
   countdowns();
   paintSave();

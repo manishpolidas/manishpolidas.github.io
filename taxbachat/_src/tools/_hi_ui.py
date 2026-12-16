@@ -719,7 +719,8 @@ E.update({
     "Runs in your browser. Nothing you type leaves this device.": "आपके ब्राउज़र में चलता है। आप जो लिखते हैं वह इस डिवाइस से बाहर नहीं जाता।",
     "Privacy": "गोपनीयता", "Install app": "ऐप इंस्टॉल करें",
     "Breaks": "छूटें", "Calculators": "कैलकुलेटर", "Calendar": "कैलेंडर", "Ask": "पूछें", "Mine": "मेरा", "Menu": "मेनू",
-    "Dark theme": "गहरा थीम", "Tax year for the calculators": "कैलकुलेटर के लिए कर वर्ष",
+    "Dark theme": "गहरा थीम", "Look": "रूप", "Choose a look": "रूप चुनें", "Classic": "क्लासिक", "Calm fintech": "शांत फ़िनटेक",
+    "Bold editorial": "बोल्ड एडिटोरियल", "Soft cards": "नरम कार्ड", "Tax year for the calculators": "कैलकुलेटर के लिए कर वर्ष",
 })
 W.update({
     "Interest": "ब्याज", "Other income": "अन्य आय", "Business or profession": "व्यवसाय या पेशा", "Dividends": "लाभांश",

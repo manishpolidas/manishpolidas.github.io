@@ -1,0 +1,8 @@
+/* SKIN: calm. Contract: see _src/SKINS.md.
+   Rules: every rule is scoped under :root[data-skin=calm] (or a descendant selector of it); light variables go in
+   :root[data-skin=calm]; dark variables go in BOTH :root[data-skin=calm][data-theme=dark] and
+   @media(prefers-color-scheme:dark){:root[data-skin=calm]:not([data-theme=light])}. No external URLs, no new
+   fonts (the site's Barlow only). This file is appended to site.css by build.py. */
+:root[data-skin=calm]{--bg:#F5F7FA;--acc:#0B6B5F;--accText:#0B6B5F}
+:root[data-skin=calm][data-theme=dark]{--bg:#0E1624;--acc:#2FB5A3;--accText:#5FD3C3}
+@media(prefers-color-scheme:dark){:root[data-skin=calm]:not([data-theme=light]){--bg:#0E1624;--acc:#2FB5A3;--accText:#5FD3C3}}

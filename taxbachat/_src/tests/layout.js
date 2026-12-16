@@ -2,6 +2,7 @@
 //   node taxbachat/_src/tests/layout.js            all pages x 4 looks x 6 widths, plus the header sweep
 //   node taxbachat/_src/tests/layout.js --quick    key pages only
 //   node taxbachat/_src/tests/layout.js --header   header sweep only
+//   --skin=calm,soft  --width=768,1024  limit the page pass; CONC=2 sets tabs in parallel
 //   add --open to expand every collapsible section in the page body before checking
 // Checks, per page: no sideways scroll; no visible text overlapping other text or a control it does not belong to;
 // no text cut off by a box that hides overflow (unless it ends in an ellipsis); no text or control past the screen edge.
@@ -214,8 +215,14 @@ function scan(sel) {
   if (only) pages = pages.filter((p) => p.includes(only));
   pages = pages.filter((p) => !p || fs.existsSync(path.join(SITE, p, "index.html")));
   const jobs = [];
-  for (const skin of SKINS) for (const [vw, vh, touch] of WIDTHS) jobs.push({ skin, vw, vh, touch });
-  const CONC = 4;
+  const val = (k) => { const a = args.find((x) => x.startsWith(k + "=")); return a ? a.slice(k.length + 1).split(",") : null; };
+  const onlySkins = val("--skin"), onlyW = val("--width");
+  for (const skin of SKINS) for (const [vw, vh, touch] of WIDTHS) {
+    if (onlySkins && !onlySkins.includes(skin)) continue;
+    if (onlyW && !onlyW.includes(String(vw))) continue;
+    jobs.push({ skin, vw, vh, touch });
+  }
+  const CONC = +(process.env.CONC || 4);
   let pn = 0;
   for (const job of jobs) {
     const ctx = await browser.newContext({ viewport: { width: job.vw, height: job.vh }, hasTouch: job.touch, colorScheme: "light", serviceWorkers: "block" });
@@ -243,7 +250,7 @@ function scan(sel) {
     await ctx.close();
     console.log(`  ${job.skin} ${job.vw}px done (${pn} loads, ${fail} failing so far)`);
   }
-  fs.writeFileSync(path.join(require("os").tmpdir(), "tb-layout-report.txt"), report.join("\n"));
+  fs.writeFileSync(process.env.REPORT || path.join(require("os").tmpdir(), "tb-layout-report.txt"), report.join("\n"));
   console.log(`layout: ${n} header widths + ${pn} page loads, ${fail} failed`);
   await browser.close(); srv.close();
   process.exit(fail ? 1 : 0);

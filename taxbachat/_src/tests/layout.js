@@ -155,6 +155,7 @@ function scan(sel) {
     if (a.e.closest("label") && a.e.closest("label") === b.e.closest("label") && (a.k === "c" || b.k === "c")) continue;
     const ox = Math.min(a.r.r, b.r.r) - Math.max(a.r.l, b.r.l), oy = Math.min(a.r.b, b.r.b) - Math.max(a.r.t, b.r.t);
     if (ox <= 2 || oy <= 1) continue;
+    if (a.k === "c" && b.k === "c" && (oy <= 2 || ox <= 2)) continue;   // controls sharing a 2px border
     // text boxes include the font's full ascent and descent, so neighbouring lines touch; need a real share of overlap
     const h = Math.min(a.r.b - a.r.t, b.r.b - b.r.t);
     if (a.k === "t" && b.k === "t" && oy < 0.34 * h) continue;

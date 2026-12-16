@@ -1,8 +1,242 @@
-/* SKIN: soft. Contract: see _src/SKINS.md.
-   Rules: every rule is scoped under :root[data-skin=soft] (or a descendant selector of it); light variables go in
-   :root[data-skin=soft]; dark variables go in BOTH :root[data-skin=soft][data-theme=dark] and
-   @media(prefers-color-scheme:dark){:root[data-skin=soft]:not([data-theme=light])}. No external URLs, no new
-   fonts (the site's Barlow only). This file is appended to site.css by build.py. */
-:root[data-skin=soft]{--bg:#F6F3FF;--acc:#6D4AFF;--accText:#5B38E6}
-:root[data-skin=soft][data-theme=dark]{--bg:#17142B;--acc:#9B85FF;--accText:#B7A8FF}
-@media(prefers-color-scheme:dark){:root[data-skin=soft]:not([data-theme=light]){--bg:#17142B;--acc:#9B85FF;--accText:#B7A8FF}}
+/* SKIN: soft ("Soft cards"). Contract: see _src/SKINS.md. Friendly violet palette, big radii, pill nav and buttons, a
+   coloured hero block and tinted chips. Every rule is scoped under :root[data-skin=soft]; dark variables sit in BOTH
+   :root[data-skin=soft][data-theme=dark] and the prefers-color-scheme block (same values). No external URLs, no new
+   fonts (the site's Barlow only). Print is not restyled (it stays as classic). Appended to site.css by build.py.
+   Contrast (WCAG ratio): light ink on page 14.9, muted on card 6.8, button text on accent 7.2, accent text on card 7.2,
+   green on card 6.6, field border on card 4.1; dark ink on page 15.6, muted on card 7.0, button text on accent 7.7,
+   accent text on card 8.1, green on card 9.1, field border on card 4.1 (see the report for the full list). */
+:root[data-skin=soft]{--bg:#F4F2FF;--face:#FFFFFF;--ink:#1E1B3A;--muted:#5A5780;--rule:#7D79A8;--hair:#E6E1FA;--line:#DDD8F5;--tint:#E7E2FF;--acc:#5338D6;--accText:#5338D6;--green:#0B6B3A;--red:#B42318;--paper:#FFFFFF;--onInk:#F4F2FF;--onAcc:#FFFFFF;--r:16px;--shadow:0 2px 0 rgba(83,56,214,.08),0 12px 32px rgba(83,56,214,.10);color-scheme:light;--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%231E1B3A' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E")}
+:root[data-skin=soft][data-theme=dark]{--bg:#14122A;--face:#1E1B3F;--ink:#EEEBFF;--muted:#A9A5D6;--rule:#7C78B8;--hair:#2B2760;--line:#3A3670;--tint:#2C2766;--acc:#A99CFF;--accText:#B7ADFF;--green:#5FD79A;--red:#FF8F85;--paper:#252150;--onInk:#14122A;--onAcc:#14122A;--r:16px;--shadow:none;color-scheme:dark;--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%23EEEBFF' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E")}
+@media(prefers-color-scheme:dark){:root[data-skin=soft]:not([data-theme=light]){--bg:#14122A;--face:#1E1B3F;--ink:#EEEBFF;--muted:#A9A5D6;--rule:#7C78B8;--hair:#2B2760;--line:#3A3670;--tint:#2C2766;--acc:#A99CFF;--accText:#B7ADFF;--green:#5FD79A;--red:#FF8F85;--paper:#252150;--onInk:#14122A;--onAcc:#14122A;--r:16px;--shadow:none;color-scheme:dark;--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%23EEEBFF' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E")}}
+:root[data-skin=soft] body{font-family:var(--f)}
+:root[data-skin=soft] h1{font-size:clamp(36px,5vw,60px);line-height:1.05;letter-spacing:-.01em;max-width:none}
+:root[data-skin=soft] .bp h1{font-size:clamp(36px,5vw,60px);line-height:1.05;max-width:20ch}
+:root[data-skin=soft] .hero h1{font-size:clamp(40px,6.4vw,72px);line-height:1.02;max-width:16ch}
+:root[data-skin=soft] h2,:root[data-skin=soft] h3{letter-spacing:-.01em}
+:root[data-skin=soft] .lede{color:var(--muted)}
+:root[data-skin=soft] .hero .lede{color:inherit}
+:root[data-skin=soft] .hi-page h1,:root[data-skin=soft] .hi-page h2,:root[data-skin=soft] .hi-page h3{letter-spacing:0}
+:root[data-skin=soft] .hi-page h1{line-height:1.3}
+:root[data-skin=soft] .hi-page .hero h1{line-height:1.25}
+:root[data-skin=soft] .plate,:root[data-skin=soft] .calc form,:root[data-skin=soft] .out,:root[data-skin=soft] .mp,:root[data-skin=soft] .look .lp,:root[data-skin=soft] .sheet,:root[data-skin=soft] .datasheet{background:var(--face);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow)}
+:root[data-skin=soft] .sheet{padding:4px 22px}
+:root[data-skin=soft] .datasheet{overflow:hidden}
+:root[data-skin=soft] .plate.scale{box-shadow:none}
+:root[data-skin=soft] .calc form{padding:8px 24px 24px}
+:root[data-skin=soft] .out{padding:24px}
+:root[data-skin=soft] .fx2 input,:root[data-skin=soft] .q,:root[data-skin=soft] select,:root[data-skin=soft] .more,:root[data-skin=soft] .fld input,:root[data-skin=soft] .fld select,:root[data-skin=soft] .fld textarea{border-color:var(--rule)}
+:root[data-skin=soft] a{text-underline-offset:3px}
+:root[data-skin=soft] .crumb{font-size:14.5px}
+:root[data-skin=soft] .crumb a{color:var(--accText)}
+:root[data-skin=soft] .skip{border-radius:99px;border-color:var(--accText)}
+:root[data-skin=soft] :focus-visible{outline:3px solid var(--accText);outline-offset:2px}
+:root[data-skin=soft] .fld input:focus,:root[data-skin=soft] .fld textarea:focus,:root[data-skin=soft] .fld select:focus,:root[data-skin=soft] .fx2 input:focus,:root[data-skin=soft] .q:focus-within{outline:3px solid var(--accText);outline-offset:1px;border-color:var(--accText);box-shadow:none}
+:root[data-skin=soft] .q:focus-within input,:root[data-skin=soft] .q input:focus-visible{outline:0}
+:root[data-skin=soft] select:focus-visible,:root[data-skin=soft] .more:focus-visible{outline:3px solid var(--accText);outline-offset:2px}
+:root[data-skin=soft] .look summary:focus-visible,:root[data-skin=soft] .theme:focus-visible{outline:3px solid var(--accText);outline-offset:2px}
+:root[data-skin=soft] .bar{padding:14px 0;gap:14px}
+:root[data-skin=soft] .logo{font-size:20px;min-height:44px}
+:root[data-skin=soft] .logo svg rect{fill:var(--acc)}
+:root[data-skin=soft] .logo svg path[stroke="#fff"],:root[data-skin=soft] .logo svg path[stroke="#FF4A00"]{stroke:var(--onAcc)}
+:root[data-skin=soft] .links{gap:2px;padding:4px;background:var(--face);border:1px solid var(--line);border-radius:99px;box-shadow:var(--shadow);font-size:15px}
+:root[data-skin=soft] .links>a{line-height:40px;padding:0 12px;border-radius:99px;text-decoration:none}
+:root[data-skin=soft] .links .menu summary{min-height:40px;padding:0 12px;border-radius:99px}
+:root[data-skin=soft] .links>a:hover,:root[data-skin=soft] .links .menu summary:hover,:root[data-skin=soft] .menu[open] summary{background:var(--tint);text-decoration:none}
+:root[data-skin=soft] .links>a.mine{background:var(--acc);color:var(--onAcc)}
+:root[data-skin=soft] .links>a.mine:hover{background:var(--acc);filter:brightness(1.12)}
+:root[data-skin=soft] .links .mine b{color:var(--onAcc)}
+:root[data-skin=soft] .links>a:focus-visible,:root[data-skin=soft] .menu summary:focus-visible{outline-offset:0}
+:root[data-skin=soft] .yr{border-color:var(--rule);border-radius:99px;background:var(--paper);height:36px}
+:root[data-skin=soft] .yr:hover,:root[data-skin=soft] .theme:hover,:root[data-skin=soft] .look summary:hover,:root[data-skin=soft] .look[open] summary{border-color:var(--accText);background:var(--tint)}
+:root[data-skin=soft] .theme,:root[data-skin=soft] .look summary{width:36px;height:36px;border-color:var(--rule);background:var(--paper)}
+:root[data-skin=soft] .lkg i{background:var(--ink)}
+:root[data-skin=soft] .lkg i:nth-child(2){background:var(--acc)}
+:root[data-skin=soft] .lkg i:nth-child(3){background:var(--muted)}
+:root[data-skin=soft] .mp{padding:24px 26px}
+:root[data-skin=soft] .mp b{color:var(--muted)}
+:root[data-skin=soft] .mp a{padding:7px 8px;margin:0 -8px;border-radius:12px}
+:root[data-skin=soft] .mp a:hover{background:var(--tint);text-decoration:none}
+:root[data-skin=soft] .look .lp{padding:8px}
+:root[data-skin=soft] .lk{border-radius:14px}
+:root[data-skin=soft] .lk:hover{background:var(--tint)}
+:root[data-skin=soft] .lk:has(input:checked){background:var(--tint)}
+:root[data-skin=soft] .lk .sw{border-color:var(--rule);border-radius:8px}
+:root[data-skin=soft] .lk:has(input:focus-visible){outline:3px solid var(--accText);outline-offset:-3px}
+:root[data-skin=soft] .yrnote{background:var(--tint);border-bottom:0}
+:root[data-skin=soft] .btn,:root[data-skin=soft] .lnk.btn{border-radius:99px;background:var(--acc);color:var(--onAcc);font-weight:700;border:1px solid var(--acc)}
+:root[data-skin=soft] .btn.acc{background:var(--acc);color:var(--onAcc)}
+:root[data-skin=soft] .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+:root[data-skin=soft] .btn[aria-pressed=true]{background:var(--tint);color:var(--ink);border:1px solid var(--accText)}
+:root[data-skin=soft] .btn:hover{filter:brightness(1.1)}
+:root[data-skin=soft] .btn.ghost:hover,:root[data-skin=soft] .btn[aria-pressed=true]:hover{background:var(--tint);filter:none}
+:root[data-skin=soft] .btn:disabled{filter:none}
+:root[data-skin=soft] .lnk{color:var(--accText)}
+:root[data-skin=soft] .res .hid .lnk{color:var(--muted)}
+:root[data-skin=soft] .pill{border-radius:99px;border-color:var(--rule)}
+@media(prefers-reduced-motion:no-preference){
+:root[data-skin=soft] .btn,:root[data-skin=soft] .links>a,:root[data-skin=soft] .tcards a,:root[data-skin=soft] .it{transition:background .15s,transform .15s,filter .15s}
+:root[data-skin=soft] .tcards a:hover{transform:translateY(-2px)}
+}
+:root[data-skin=soft] .fld{border-bottom-color:var(--hair);padding:11px 0}
+:root[data-skin=soft] .fld label{font-weight:600}
+:root[data-skin=soft] .fld label small{font-weight:400}
+:root[data-skin=soft] .fld input[type=text],:root[data-skin=soft] .fld input[type=date],:root[data-skin=soft] .fld input[type=number],:root[data-skin=soft] .fld input[type=search],:root[data-skin=soft] .fld input[type=password],:root[data-skin=soft] .fld input:not([type]),:root[data-skin=soft] .fld select{height:46px;border-radius:14px;background:var(--paper);border:1px solid var(--rule)}
+:root[data-skin=soft] .fld textarea{border-radius:14px;background:var(--paper);border:1px solid var(--rule)}
+:root[data-skin=soft] .fld select{padding-left:14px;background-image:var(--chev);background-repeat:no-repeat;background-position:right 14px center}
+:root[data-skin=soft] .fld input::placeholder{color:var(--muted);opacity:1}
+:root[data-skin=soft] input[type=checkbox],:root[data-skin=soft] input[type=radio],:root[data-skin=soft] .fld.ck input,:root[data-skin=soft] .pr .pk input,:root[data-skin=soft] .pr .pk0{accent-color:var(--acc)}
+:root[data-skin=soft] .fs legend{display:inline-block;width:auto;max-width:100%;border:0;background:var(--tint);color:var(--ink);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:9px 16px;border-radius:99px;margin:22px 0 6px;line-height:1.2}
+:root[data-skin=soft] .hi-page .fs legend{letter-spacing:0;text-transform:none;font-size:15px}
+:root[data-skin=soft] .fs p{color:var(--muted)}
+:root[data-skin=soft] .seg{border-radius:99px;border-color:var(--rule);background:var(--paper)}
+:root[data-skin=soft] .seg button{border-right-color:var(--rule);height:42px;font-weight:600}
+:root[data-skin=soft] .seg button[aria-pressed=true]{background:var(--ink);color:var(--onInk)}
+:root[data-skin=soft] .seg button:focus-visible{outline-offset:-3px}
+:root[data-skin=soft] .opt2{border-top:0;border-bottom:1px solid var(--hair);margin-top:0}
+:root[data-skin=soft] .opt2 summary{min-height:52px;align-items:center;padding:6px 0;font-size:17px}
+:root[data-skin=soft] .opt2 summary:before{color:var(--accText)}
+:root[data-skin=soft] .opt2[open]{border-bottom-color:var(--line)}
+:root[data-skin=soft] .hint,:root[data-skin=soft] .stn,:root[data-skin=soft] .how .mine{background:var(--tint);border-left:0;border-radius:16px;padding:14px 16px}
+:root[data-skin=soft] .stn{margin-top:10px}
+:root[data-skin=soft] .fhint{color:var(--accText)}
+:root[data-skin=soft] .tog s{background:var(--rule)}
+:root[data-skin=soft] .tog[aria-pressed=true] s{background:var(--acc)}
+:root[data-skin=soft] .tog s:after{background:var(--paper)}
+:root[data-skin=soft] .tog[aria-pressed=true] s:after{background:var(--paper)}
+:root[data-skin=soft] .out h2{color:var(--muted)}
+:root[data-skin=soft] .verdict{letter-spacing:-.01em}
+:root[data-skin=soft] .verdict em{color:var(--accText)}
+:root[data-skin=soft] .cmp2{border-top:0;gap:12px;margin-top:18px}
+:root[data-skin=soft] .cmp2>div,:root[data-skin=soft] .cmp2>div+div{padding:16px 18px;border:1px solid var(--line);border-left:1px solid var(--line);border-radius:20px;background:var(--face)}
+:root[data-skin=soft] .cmp2 .win{border:2px solid var(--green);background:var(--tint);padding:15px 17px}
+:root[data-skin=soft] .cmp2>div>b{letter-spacing:-.01em}
+:root[data-skin=soft] .cmp2 .win>b{color:var(--green)}
+:root[data-skin=soft] .bar2,:root[data-skin=soft] .bars i{border-radius:99px;background:var(--line)}
+:root[data-skin=soft] .bar2 i{background:var(--ink)}
+:root[data-skin=soft] .bars s{border-radius:99px}
+:root[data-skin=soft] .go2 a,:root[data-skin=soft] .tgrp .sec h2 a{color:var(--accText)}
+:root[data-skin=soft] .tdl{border-top:1px solid var(--line)}
+:root[data-skin=soft] .work{border-top-color:var(--line)}
+:root[data-skin=soft] .work summary,:root[data-skin=soft] .find summary,:root[data-skin=soft] .myths summary{color:var(--accText)}
+:root[data-skin=soft] .tt thead th,:root[data-skin=soft] .be thead th,:root[data-skin=soft] .stab thead th{border-bottom:2px solid var(--line);color:var(--muted)}
+:root[data-skin=soft] .tt tfoot td{border-top:2px solid var(--ink)}
+:root[data-skin=soft] .be td.n{color:var(--green)}
+:root[data-skin=soft] .stab td.n{color:var(--accText)}
+:root[data-skin=soft] .tt tr.hi td{box-shadow:inset 0 -2px 0 var(--accText);background:var(--tint)}
+:root[data-skin=soft] .ok{color:var(--green)}
+:root[data-skin=soft] .bad{color:var(--red)}
+:root[data-skin=soft] .sec{border-bottom:1px solid var(--line);padding:30px 0 10px}
+:root[data-skin=soft] .sec h2{font-size:28px;line-height:1.15}
+:root[data-skin=soft] .cols h2,:root[data-skin=soft] .side h2,:root[data-skin=soft] .sp h2,:root[data-skin=soft] .prose h2{border-bottom:1px solid var(--line)}
+:root[data-skin=soft] .cols h2{font-size:26px}
+:root[data-skin=soft] .letter{border-bottom:1px solid var(--line)}
+:root[data-skin=soft] .it{border-bottom-color:var(--hair)}
+:root[data-skin=soft] .head{border-bottom:2px solid var(--line)}
+:root[data-skin=soft] .it.hot{box-shadow:inset 4px 0 0 var(--acc)}
+:root[data-skin=soft] .tags .new,:root[data-skin=soft] .countdown b,:root[data-skin=soft] .stab td.n{color:var(--accText)}
+:root[data-skin=soft] .tags .dl{color:var(--ink)}
+:root[data-skin=soft] .flag{border-radius:99px;padding:3px 12px;border-color:var(--rule)}
+:root[data-skin=soft] .flag.hot{background:var(--acc);border-color:var(--acc);color:var(--onAcc)}
+:root[data-skin=soft] .flag.both{border-color:var(--green);color:var(--green)}
+:root[data-skin=soft] .dial,:root[data-skin=soft] .facts div,:root[data-skin=soft] .facts div:nth-child(odd){border-color:var(--line)}
+:root[data-skin=soft] .dial{background:var(--tint);border-right:1px solid var(--line)}
+:root[data-skin=soft] .dial small,:root[data-skin=soft] .dial p{color:var(--muted)}
+:root[data-skin=soft] .facts{background:var(--face)}
+:root[data-skin=soft] .steps li{border-bottom-color:var(--hair);align-items:start;gap:0 4px}
+:root[data-skin=soft] .steps li:before,:root[data-skin=soft] .how .steps li:before{width:34px;height:34px;border-radius:50%;background:var(--tint);color:var(--accText);display:grid;place-items:center;font-size:19px;font-family:var(--f);font-weight:700}
+:root[data-skin=soft] .how{border-bottom-color:var(--line)}
+:root[data-skin=soft] .keep{border-top-color:var(--line)}
+:root[data-skin=soft] .faq details{background:var(--face);border:1px solid var(--line);border-radius:20px;padding:4px 20px;margin:10px 0}
+:root[data-skin=soft] .faq summary{min-height:48px;display:flex;align-items:center}
+:root[data-skin=soft] .faq details[open] summary{color:var(--accText)}
+:root[data-skin=soft] .faq details p{padding-bottom:12px}
+:root[data-skin=soft] .find{border-color:var(--line)}
+:root[data-skin=soft] .rel a,:root[data-skin=soft] .hl a,:root[data-skin=soft] .hl .hr,:root[data-skin=soft] .qa dd,:root[data-skin=soft] .ask li,:root[data-skin=soft] .strow,:root[data-skin=soft] .my{border-color:var(--hair)}
+:root[data-skin=soft] .rel a:hover{background:var(--tint)}
+:root[data-skin=soft] .fx{background:var(--bg);border-bottom:1px solid var(--line)}
+:root[data-skin=soft] .q{border-radius:99px;background:var(--face);padding:0 20px;height:48px}
+:root[data-skin=soft] select,:root[data-skin=soft] .more{border-radius:99px;height:48px;background-color:var(--face);padding-left:18px}
+:root[data-skin=soft] .more b{color:var(--accText)}
+:root[data-skin=soft] select.on{border-color:var(--accText)}
+:root[data-skin=soft] .fx2 input{border-radius:99px;padding:0 22px;height:52px;background:var(--face)}
+:root[data-skin=soft] .key{border-radius:99px;padding:0 16px 0 12px;min-height:40px;box-shadow:none;background:var(--face)}
+:root[data-skin=soft] .key[aria-pressed=true]{background:var(--tint);border-color:var(--accText)}
+:root[data-skin=soft] .key[aria-pressed=true] i{background:var(--acc);box-shadow:0 0 0 3px var(--tint)}
+:root[data-skin=soft] .panel{border-top-color:var(--line)}
+:root[data-skin=soft] .opt{padding:6px 10px;border-radius:99px;border:1px solid transparent;color:var(--muted)}
+:root[data-skin=soft] .opt.on{background:var(--tint);color:var(--ink);border-color:var(--accText)}
+:root[data-skin=soft] .topics{border-bottom:0;gap:8px;padding:16px 0 8px}
+:root[data-skin=soft] .topics button{padding:8px 16px;border:1px solid var(--rule);border-radius:99px;background:var(--face);color:var(--ink);min-height:40px}
+:root[data-skin=soft] .topics button.on{background:var(--tint);border-color:var(--accText);color:var(--ink)}
+:root[data-skin=soft] .res{color:var(--muted)}
+:root[data-skin=soft] .sv:hover,:root[data-skin=soft] .sv:focus-visible,:root[data-skin=soft] .sv[aria-pressed=true]{color:var(--accText)}
+:root[data-skin=soft] .tcards{gap:16px}
+:root[data-skin=soft] .tcards a{display:flex;flex-direction:column;gap:2px;padding:20px 22px;background:var(--face);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow)}
+:root[data-skin=soft] .tcards a:before{content:"\20B9";content:"\20B9" / "";width:44px;height:44px;border-radius:50%;background:var(--tint);color:var(--accText);display:grid;place-items:center;font-weight:700;font-size:20px;margin-bottom:10px}
+:root[data-skin=soft] .tcards a:hover{border-color:var(--accText)}
+:root[data-skin=soft] .tcards b{font-size:17px}
+:root[data-skin=soft] .tgrp .sec{border-bottom:0;padding-bottom:4px}
+:root[data-skin=soft] .band.dark{margin:44px max(2vw,10px) 0;border-radius:32px;background:var(--acc);color:var(--onAcc)}
+:root[data-skin=soft] .dark .muted,:root[data-skin=soft] .dark a{color:var(--onAcc)}
+:root[data-skin=soft] .dark .btn{background:var(--onAcc);color:var(--acc);border-color:var(--onAcc)}
+:root[data-skin=soft] .dark .btn.ghost{background:transparent;color:var(--onAcc);border-color:var(--onAcc)}
+:root[data-skin=soft] .dark :focus-visible{outline-color:var(--onAcc)}
+:root[data-skin=soft] .hero{margin-top:12px;padding:clamp(24px,4.5vw,52px);background:var(--acc);color:var(--onAcc);border-radius:32px}
+:root[data-skin=soft] .hero .go2 a{color:var(--onAcc)}
+:root[data-skin=soft] .hero .plate{color:var(--ink);margin-top:26px}
+:root[data-skin=soft] .hero .plate :focus-visible{outline-color:var(--accText)}
+:root[data-skin=soft] .hero :focus-visible{outline-color:var(--onAcc)}
+:root[data-skin=soft] .hero .plate :focus-visible{outline-color:var(--accText)}
+:root[data-skin=soft] .hero .rail{border-top-color:var(--onAcc)}
+:root[data-skin=soft] .hero .rail button{color:var(--onAcc);border-right-color:color-mix(in srgb,var(--onAcc) 40%,transparent)}
+:root[data-skin=soft] .hero .rail span,:root[data-skin=soft] .hero .rail em{color:var(--onAcc)}
+:root[data-skin=soft] .hero .rail button:before{background:var(--acc);border-color:var(--onAcc)}
+:root[data-skin=soft] .hero .rail button.today:before,:root[data-skin=soft] .hero .rail button[aria-pressed=true]:before{background:var(--onAcc);border-color:var(--onAcc)}
+:root[data-skin=soft] .hero .rail button[aria-pressed=true] em{text-decoration:underline;text-underline-offset:3px}
+:root[data-skin=soft] .hero .countdown b{color:var(--onAcc)}
+:root[data-skin=soft] .cal-chip,:root[data-skin=soft] .chg-chip,:root[data-skin=soft] .learn-chip,:root[data-skin=soft] .ask-chip,:root[data-skin=soft] .adv-chip,:root[data-skin=soft] .my-chips button{border-radius:99px;border-color:var(--rule);background:var(--face)}
+:root[data-skin=soft] .cal-chip[aria-pressed=true],:root[data-skin=soft] .chg-chip[aria-pressed=true],:root[data-skin=soft] .learn-chip[aria-pressed=true],:root[data-skin=soft] .my-chips button[aria-pressed=true]{background:var(--acc);color:var(--onAcc);border-color:var(--acc)}
+:root[data-skin=soft] .cal-add,:root[data-skin=soft] .learn-add{border-radius:99px;border-color:var(--rule);color:var(--accText)}
+:root[data-skin=soft] .cal-tag,:root[data-skin=soft] .learn-tag,:root[data-skin=soft] .chg-st{border-radius:99px;border-color:var(--rule)}
+:root[data-skin=soft] .cal-next{background:var(--tint)}
+:root[data-skin=soft] .cal-next .cal-nd{color:var(--accText)}
+:root[data-skin=soft] .cal-m h2{border-bottom:1px solid var(--line)}
+:root[data-skin=soft] .cal-i{border-bottom-color:var(--hair)}
+:root[data-skin=soft] .cal-dt{background:var(--tint);border-radius:16px;padding:8px 4px;align-self:start}
+:root[data-skin=soft] .cal-dt b{color:var(--ink)}
+:root[data-skin=soft] .cal-dt i{color:var(--muted)}
+:root[data-skin=soft] .cal-meta a{color:var(--accText)}
+:root[data-skin=soft] .cg-try,:root[data-skin=soft] .guide-short,:root[data-skin=soft] .lang-card,:root[data-skin=soft] .my-start,:root[data-skin=soft] .my-prev,:root[data-skin=soft] .my-inline,:root[data-skin=soft] .doc-act,:root[data-skin=soft] .learn-round,:root[data-skin=soft] .pr-top{border-color:var(--line);border-radius:20px}
+:root[data-skin=soft] .my-inline input[type=text],:root[data-skin=soft] .my-trf input,:root[data-skin=soft] .my-yr select,:root[data-skin=soft] .ask-lang select,:root[data-skin=soft] .adv-q input,:root[data-skin=soft] .learn-find,:root[data-skin=soft] .doc-row input[type=password],:root[data-skin=soft] .pt-ta,:root[data-skin=soft] .pt-code{border-radius:14px;background:var(--paper)}
+:root[data-skin=soft] .learn-opt{border-radius:14px}
+:root[data-skin=soft] .tb-priv a{color:var(--accText)}
+:root[data-skin=soft] footer{border-top-color:var(--line)}
+:root[data-skin=soft] footer a{color:var(--accText)}
+:root[data-skin=soft] .sitemap a{color:var(--ink)}
+:root[data-skin=soft] .tscroll:focus-visible{outline:3px solid var(--accText)}
+:root[data-skin=soft] #tb-notice{border-radius:16px}
+@media(max-width:640px){
+:root[data-skin=soft] h1,:root[data-skin=soft] .bp h1{font-size:clamp(30px,9vw,40px)}
+:root[data-skin=soft] .hero h1{font-size:clamp(34px,10vw,44px)}
+:root[data-skin=soft] .bar{flex-wrap:wrap;gap:8px}
+:root[data-skin=soft] .links{border-radius:26px;justify-content:space-between;width:100%;margin-left:0;flex-wrap:nowrap;gap:0}
+:root[data-skin=soft] .links>a{padding:0 9px}
+:root[data-skin=soft] .links .menu summary{padding:0 9px}
+:root[data-skin=soft] .theme,:root[data-skin=soft] .look summary{flex:none}
+:root[data-skin=soft] .links>a{line-height:44px}
+:root[data-skin=soft] .links .menu summary{min-height:44px}
+:root[data-skin=soft] .theme,:root[data-skin=soft] .look summary{width:44px;height:44px}
+:root[data-skin=soft] .yr{height:44px;max-width:82px;padding:0 8px}
+:root[data-skin=soft] .calc form{padding:4px 16px 16px}
+:root[data-skin=soft] .out{padding:18px}
+:root[data-skin=soft] .sheet{padding:2px 16px}
+:root[data-skin=soft] .hero{border-radius:24px;padding:22px 18px}
+:root[data-skin=soft] .band.dark{border-radius:24px;margin-left:8px;margin-right:8px}
+:root[data-skin=soft] .btn,:root[data-skin=soft] .key,:root[data-skin=soft] .opt,:root[data-skin=soft] .topics button,:root[data-skin=soft] .cal-chip,:root[data-skin=soft] .chg-chip,:root[data-skin=soft] .learn-chip,:root[data-skin=soft] .ask-chip,:root[data-skin=soft] .adv-chip,:root[data-skin=soft] .my-chips button,:root[data-skin=soft] .cal-add,:root[data-skin=soft] .learn-add{min-height:44px}
+:root[data-skin=soft] .seg{border-radius:20px}
+:root[data-skin=soft] .seg button{min-height:44px}
+:root[data-skin=soft] .tcards a{padding:18px}
+:root[data-skin=soft] .faq details{padding:2px 16px}
+:root[data-skin=soft] .mp{padding:18px}
+:root[data-skin=soft] .cal-dt{padding:6px 2px}
+}

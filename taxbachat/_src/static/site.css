@@ -717,6 +717,10 @@ main select:not([multiple]):not([size]):not(.yr){background-image:var(--chev)!im
 @media(min-width:641px) and (max-width:960px){.rail{grid-auto-columns:minmax(0,1fr);overflow-x:visible;padding-top:8px}.rail button{padding-right:8px;margin-left:8px}.rail span{font-size:12.5px}}
 /* Prose pages (about, privacy): keep the intro's gap under the heading; .prose p would otherwise remove it. */
 .prose .lede{margin-top:18px}
+/* Option buttons: when even word-width buttons do not fit, the row wraps; each button's bottom rule separates the rows
+   (the last row's rule is pushed outside the box and hidden). */
+.seg{flex-wrap:wrap}
+.seg button{border-bottom:1px solid var(--rule);margin-bottom:-1px}
 /* Breadcrumbs: the current page lines up with the linked crumbs. */
 .crumb{align-items:center}
 /* Ask: the suggestion chips are buttons, not list rows. */

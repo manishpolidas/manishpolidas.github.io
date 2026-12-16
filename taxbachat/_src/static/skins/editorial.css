@@ -344,3 +344,4 @@
   :root[data-skin=editorial] .logo{font-size:17px}
   :root[data-skin=editorial] .menu summary{padding:0 6px}
 }
+:root[data-skin=editorial] .seg button{border-bottom:2px solid var(--rule);margin-bottom:-2px}

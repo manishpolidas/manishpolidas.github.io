@@ -124,7 +124,7 @@
 :root[data-skin=editorial] .out{border:3px solid var(--ink);background:var(--acc);color:var(--onAcc);padding:24px;--ink:var(--onAcc);--muted:var(--onAcc);--hair:var(--onAcc);--rule:var(--onAcc);--accText:var(--onAcc);--green:var(--onAcc);--red:var(--onAcc);--tint:var(--face)}
 :root[data-skin=editorial] .out h2{font-family:var(--c);font-size:16px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--onAcc)}
 :root[data-skin=editorial] .verdict{font-family:var(--c);font-weight:600;text-transform:uppercase;font-size:clamp(34px,4vw,52px);line-height:.98;letter-spacing:0;color:var(--onAcc)}
-:root[data-skin=editorial] .verdict em{color:var(--onAcc);text-decoration:underline;text-decoration-thickness:5px;text-underline-offset:5px}
+:root[data-skin=editorial] .verdict em{color:var(--onAcc);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:3px;text-decoration-skip-ink:none}
 :root[data-skin=editorial] .out .btn{background:var(--onAcc);color:var(--acc);border-color:var(--onAcc)}
 :root[data-skin=editorial] .out .btn:hover{background:var(--face);color:var(--e-ink)}
 :root[data-skin=editorial] .out .btn.ghost,:root[data-skin=editorial] .out .btn.acc{background:var(--face);color:var(--e-ink);border-color:var(--onAcc)}
@@ -337,3 +337,10 @@
 @media(max-width:640px){:root[data-skin=editorial] .links>a.m2{display:none}:root[data-skin=editorial] .links{flex-wrap:nowrap}:root[data-skin=editorial] .links>a,:root[data-skin=editorial] .menu summary{padding:0 4px}:root[data-skin=editorial] .logo{font-size:18px;gap:6px}:root[data-skin=editorial] .yr{max-width:78px}}
 @media(max-width:380px){:root[data-skin=editorial] .links>a.m3{display:none}:root[data-skin=editorial] .logo svg{width:24px}}
 @media(max-width:640px){:root[data-skin=editorial] .links>a{display:none}:root[data-skin=editorial] .links{margin-left:auto;gap:6px}:root[data-skin=editorial] .menu summary{border:2px solid var(--ink);padding:0 10px;min-width:44px;background:var(--paper)}}
+/* Phones up to 420px: tighter header so logo, Menu, year, Look and theme fit on one row without touching. */
+@media(max-width:420px){
+  :root[data-skin=editorial] .bar{gap:8px}
+  :root[data-skin=editorial] .links{gap:4px}
+  :root[data-skin=editorial] .logo{font-size:17px}
+  :root[data-skin=editorial] .menu summary{padding:0 6px}
+}

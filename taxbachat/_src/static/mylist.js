@@ -89,7 +89,9 @@
     ".au-f .au-n{font-size:13px;color:var(--muted)}" +
     ".au-f .au-n a{color:inherit}" +
     ".au-p{margin:14px 0 0}.au-p .au-t{display:block;margin:0 0 6px}" +
-    "@media (max-width:700px){.ir.au-r .au{left:0;bottom:6px}.ir.au-r .it{padding-bottom:58px}" +
+    "@media (max-width:960px){.ir.au-r{border-bottom:1px solid var(--hair)}.ir.au-r .it{padding-bottom:10px;border-bottom:0}" +
+    ".ir.au-r .au{position:static;padding:0 72px 10px 0}.ir.au-r .sv{bottom:10px}}" +
+    "@media (max-width:700px){" +
     ".au button{min-height:40px;padding:0 12px;font-size:13.5px}}" +
     "@media print{.au,.au-f,.au-p{display:none!important}.ir[data-au-hide]{display:block}.ir.au-r .it{padding-bottom:16px}}";
   var style = D.createElement("style");

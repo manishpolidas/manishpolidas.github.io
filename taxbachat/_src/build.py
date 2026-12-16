@@ -617,7 +617,7 @@ def header():
     cols = "".join(f'<div><b>{E(g)}</b>' + "".join(f'<a href="{h}">{yr(t)}</a>' for h, t in xs) + "</div>"
                    for g, xs in menu_links() if xs)
     _HEADER.append(
-        f'<a class="skip" href="#main">Skip to content</a><header><div class="w"><div class="bar"><a class="logo" href="{B}">{LOGO}{C.SITE_NAME}</a>'
+        f'<a class="skip" href="#main">Skip to content</a><header><div class="w"><div class="bar"><a class="logo" href="{B}" aria-label="{C.SITE_NAME}">{LOGO}<span class="ln">{C.SITE_NAME}</span></a>'
         f'<nav class="links" aria-label="Site">{links}{mine}'
         f'<details class="menu"><summary>Menu</summary><div class="mp">{cols}</div></details>'
         f'<select class="yr" id="tb-yr" aria-label="Tax year for the calculators" title="Tax year for the calculators">'

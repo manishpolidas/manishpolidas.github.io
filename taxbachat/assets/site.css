@@ -726,24 +726,823 @@ body>footer{content-visibility:auto;contain-intrinsic-size:auto 1100px}
    :root[data-skin=calm]; dark variables go in BOTH :root[data-skin=calm][data-theme=dark] and
    @media(prefers-color-scheme:dark){:root[data-skin=calm]:not([data-theme=light])}. No external URLs, no new
    fonts (the site's Barlow only). This file is appended to site.css by build.py. */
-:root[data-skin=calm]{--bg:#F5F7FA;--acc:#0B6B5F;--accText:#0B6B5F}
-:root[data-skin=calm][data-theme=dark]{--bg:#0E1624;--acc:#2FB5A3;--accText:#5FD3C3}
-@media(prefers-color-scheme:dark){:root[data-skin=calm]:not([data-theme=light]){--bg:#0E1624;--acc:#2FB5A3;--accText:#5FD3C3}}
+:root[data-skin=calm]{--bg:#F5F7FA;--face:#FFFFFF;--ink:#0F1B2D;--muted:#55627A;--rule:#D5DCE6;--hair:#E3E9F0;--acc:#0B6B5F;--accText:#0B6B5F;--green:#0B6B3A;--red:#B42318;--paper:#FFFFFF;--onInk:#FFFFFF;--onAcc:#FFFFFF;--r:10px;--fld:#7A879C;--tint:#E3F1EE;--sh:0 1px 2px rgba(15,27,45,.06),0 8px 24px rgba(15,27,45,.06);color-scheme:light;--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%230F1B2D' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E")}
+:root[data-skin=calm][data-theme=dark]{--bg:#0C1220;--face:#141C2E;--ink:#E8EDF5;--muted:#9AA7BD;--rule:#2B3650;--hair:#222C42;--acc:#3DD6B8;--accText:#3DD6B8;--green:#5FD79A;--red:#FF8A7E;--paper:#141C2E;--onInk:#0C1220;--onAcc:#0C1220;--r:10px;--fld:#6B7A96;--tint:#14303A;--sh:none;color-scheme:dark;--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%23E8EDF5' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E")}
+@media(prefers-color-scheme:dark){:root[data-skin=calm]:not([data-theme=light]){--bg:#0C1220;--face:#141C2E;--ink:#E8EDF5;--muted:#9AA7BD;--rule:#2B3650;--hair:#222C42;--acc:#3DD6B8;--accText:#3DD6B8;--green:#5FD79A;--red:#FF8A7E;--paper:#141C2E;--onInk:#0C1220;--onAcc:#0C1220;--r:10px;--fld:#6B7A96;--tint:#14303A;--sh:none;color-scheme:dark;--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%23E8EDF5' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E")}}
+/* Base */
 
-/* SKIN: editorial. Contract: see _src/SKINS.md.
-   Rules: every rule is scoped under :root[data-skin=editorial] (or a descendant selector of it); light variables go in
-   :root[data-skin=editorial]; dark variables go in BOTH :root[data-skin=editorial][data-theme=dark] and
-   @media(prefers-color-scheme:dark){:root[data-skin=editorial]:not([data-theme=light])}. No external URLs, no new
-   fonts (the site's Barlow only). This file is appended to site.css by build.py. */
-:root[data-skin=editorial]{--bg:#FFF4EC;--acc:#FF4A00;--accText:#B03200}
-:root[data-skin=editorial][data-theme=dark]{--bg:#14110F;--acc:#FF5A1F;--accText:#FF8552}
-@media(prefers-color-scheme:dark){:root[data-skin=editorial]:not([data-theme=light]){--bg:#14110F;--acc:#FF5A1F;--accText:#FF8552}}
+:root[data-skin=calm] body{background:linear-gradient(180deg,var(--tint) 0,var(--bg) 340px) no-repeat,var(--bg)}
+:root[data-skin=calm] :focus-visible{outline:3px solid var(--accText);outline-offset:2px}
+:root[data-skin=calm] h1,:root[data-skin=calm] h2,:root[data-skin=calm] h3,:root[data-skin=calm] .verdict,:root[data-skin=calm] .logo{letter-spacing:-.02em}
+:root[data-skin=calm] h1{line-height:1.05;font-size:clamp(34px,5vw,60px);max-width:20ch}
+:root[data-skin=calm] .bp h1{font-size:clamp(34px,5vw,56px);line-height:1.05;max-width:22ch}
+:root[data-skin=calm] .hero h1{font-size:clamp(40px,6vw,72px);max-width:18ch;margin-left:auto;margin-right:auto}
+:root[data-skin=calm] .hero{text-align:center;padding:44px 0 0}
+:root[data-skin=calm] .hero .lede{margin-left:auto;margin-right:auto;color:var(--muted)}
+:root[data-skin=calm] .hero .scale,:root[data-skin=calm] .hero .rail,:root[data-skin=calm] .hero .rail button{text-align:left}
+:root[data-skin=calm] .lede{color:var(--muted)}
+:root[data-skin=calm] h2.big{letter-spacing:-.02em}
+:root[data-skin=calm] a{text-underline-offset:3px}
+:root[data-skin=calm] .crumb{font-size:14px;padding:14px 0 0}
+:root[data-skin=calm] .crumb a{color:var(--accText);text-decoration:none}
+:root[data-skin=calm] .crumb a:hover{text-decoration:underline}
+:root[data-skin=calm] .plate,:root[data-skin=calm] .sheet,:root[data-skin=calm] .eg-box{background:var(--face);border:1px solid var(--rule);border-radius:14px;box-shadow:var(--sh)}
+:root[data-skin=calm] .eg-box{background:var(--face)}
+:root[data-skin=calm] .calc form.plate,:root[data-skin=calm] .calc>.plate{padding-left:24px;padding-right:24px}
 
-/* SKIN: soft. Contract: see _src/SKINS.md.
-   Rules: every rule is scoped under :root[data-skin=soft] (or a descendant selector of it); light variables go in
-   :root[data-skin=soft]; dark variables go in BOTH :root[data-skin=soft][data-theme=dark] and
-   @media(prefers-color-scheme:dark){:root[data-skin=soft]:not([data-theme=light])}. No external URLs, no new
-   fonts (the site's Barlow only). This file is appended to site.css by build.py. */
-:root[data-skin=soft]{--bg:#F6F3FF;--acc:#6D4AFF;--accText:#5B38E6}
-:root[data-skin=soft][data-theme=dark]{--bg:#17142B;--acc:#9B85FF;--accText:#B7A8FF}
-@media(prefers-color-scheme:dark){:root[data-skin=soft]:not([data-theme=light]){--bg:#17142B;--acc:#9B85FF;--accText:#B7A8FF}}
+/* Header: floating pill */
+:root[data-skin=calm] header .w{padding-top:14px}
+:root[data-skin=calm] .bar{background:var(--face);border:1px solid var(--rule);border-radius:99px;padding:6px 8px 6px 16px;box-shadow:var(--sh);gap:14px}
+:root[data-skin=calm] .logo{font-size:19px;min-height:44px}
+:root[data-skin=calm] .logo svg [fill="#000"]{fill:#0B6B5F}
+:root[data-skin=calm] .logo svg [stroke="#FF4A00"]{stroke:#A8F0E0}
+:root[data-skin=calm] .links{gap:4px;align-items:center}
+:root[data-skin=calm] .links a,:root[data-skin=calm] .menu summary{min-height:44px;padding:0 12px;border-radius:10px;display:inline-flex;align-items:center}
+:root[data-skin=calm] .links a:hover,:root[data-skin=calm] .menu summary:hover,:root[data-skin=calm] .menu[open] summary{background:var(--tint);text-decoration:none}
+:root[data-skin=calm] .links .mine b{color:var(--accText)}
+:root[data-skin=calm] .mp{background:var(--face);border:1px solid var(--rule);border-radius:14px;box-shadow:0 14px 36px rgba(15,27,45,.16);top:calc(100% + 8px);right:0}
+:root[data-skin=calm] .mp a{min-height:32px;padding:5px 6px;margin:0 -6px;border-radius:8px}
+:root[data-skin=calm] .mp a:hover{background:var(--tint);text-decoration:none}
+:root[data-skin=calm] .mp b{color:var(--muted)}
+:root[data-skin=calm] .yr,:root[data-skin=calm] .theme,:root[data-skin=calm] .look summary{border-color:var(--fld);height:44px;background:transparent}
+:root[data-skin=calm] .yr{border-radius:99px;padding:0 12px;max-width:100px;min-width:44px}
+:root[data-skin=calm] .theme,:root[data-skin=calm] .look summary{width:44px;border-radius:50%}
+:root[data-skin=calm] .yr:hover,:root[data-skin=calm] .theme:hover,:root[data-skin=calm] .look summary:hover,:root[data-skin=calm] .look[open] summary{border-color:var(--accText);background:var(--tint)}
+:root[data-skin=calm] .yrnote{background:var(--tint);border-bottom:0}
+:root[data-skin=calm] .yrnote button{color:var(--accText)}
+:root[data-skin=calm] .look .lp{background:var(--face);border:1px solid var(--rule);border-radius:14px;box-shadow:0 14px 36px rgba(15,27,45,.16);width:250px}
+:root[data-skin=calm] .lk{border-radius:10px}
+:root[data-skin=calm] .lk:hover{background:var(--tint)}
+:root[data-skin=calm] .lk:has(input:focus-visible){outline:3px solid var(--accText)}
+:root[data-skin=calm] #my-look .lk{border-radius:12px;border-color:var(--rule)}
+:root[data-skin=calm] .lkg i:nth-child(2){background:var(--accText)}
+:root[data-skin=calm] .skip{border-color:var(--accText);border-radius:10px;background:var(--face)}
+
+/* Buttons and chips */
+:root[data-skin=calm] .btn,:root[data-skin=calm] .btn.acc{background:var(--acc);color:var(--onAcc);border:1px solid var(--acc);border-radius:10px;min-height:48px;padding:0 22px;font-weight:700;transition:background .15s,transform .15s}
+:root[data-skin=calm] .btn:hover{filter:brightness(1.08)}
+:root[data-skin=calm] .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--fld)}
+:root[data-skin=calm] .btn.ghost:hover{background:var(--tint);border-color:var(--accText);filter:none}
+:root[data-skin=calm] .btn.small{min-height:44px;padding:0 16px}
+:root[data-skin=calm] .btn[aria-pressed=true]{background:var(--tint);color:var(--ink);border:2px solid var(--accText)}
+:root[data-skin=calm] .btn:disabled{opacity:.5}
+:root[data-skin=calm] .lnk,:root[data-skin=calm] .go2 a,:root[data-skin=calm] .find summary,:root[data-skin=calm] .work summary,:root[data-skin=calm] .myths summary{color:var(--accText)}
+:root[data-skin=calm] .res .hid .lnk,:root[data-skin=calm] .rep .repn .lnk{color:var(--muted)}
+:root[data-skin=calm] .pill,:root[data-skin=calm] .pr .pw i{border-radius:99px;border-color:var(--fld)}
+:root[data-skin=calm] .flag{border-radius:99px;padding:3px 12px}
+:root[data-skin=calm] .flag.hot{background:var(--acc);border-color:var(--acc);color:var(--onAcc)}
+:root[data-skin=calm] .tags .dl{color:var(--ink)}
+:root[data-skin=calm] .key{border-radius:99px;border-color:var(--fld);min-height:44px;box-shadow:none;padding:0 14px}
+:root[data-skin=calm] .key[aria-pressed=true]{background:var(--tint);border-color:var(--accText);box-shadow:inset 0 0 0 1px var(--accText)}
+:root[data-skin=calm] .key[aria-pressed=true] i{background:var(--accText);box-shadow:0 0 0 3px rgba(11,107,95,.22)}
+:root[data-skin=calm] .more,:root[data-skin=calm] select{min-height:44px;border-color:var(--fld);border-radius:10px;background-color:var(--face)}
+:root[data-skin=calm] .q{border-color:var(--fld);border-radius:10px;height:48px;background:var(--face)}
+:root[data-skin=calm] .q:hover,:root[data-skin=calm] select:hover,:root[data-skin=calm] .more:hover{border-color:var(--accText)}
+:root[data-skin=calm] .q:focus-within{border-color:var(--accText);box-shadow:0 0 0 3px var(--tint),0 0 0 4px var(--accText)}
+:root[data-skin=calm] select:focus-visible,:root[data-skin=calm] .more:focus-visible{outline:3px solid var(--accText);outline-offset:2px}
+:root[data-skin=calm] select.on{border-color:var(--accText)}
+:root[data-skin=calm] .fx{background:var(--bg)}
+:root[data-skin=calm] .topics button.on,:root[data-skin=calm] .opt.on{border-color:var(--accText)}
+:root[data-skin=calm] .tog s{background:var(--fld)}
+:root[data-skin=calm] .tog[aria-pressed=true] s{background:var(--acc)}
+:root[data-skin=calm] .tog[aria-pressed=true] s:after{background:var(--face)}
+:root[data-skin=calm] .more b{color:var(--accText)}
+
+/* Forms */
+:root[data-skin=calm] .fld{border-bottom:1px solid var(--hair);padding:12px 0}
+:root[data-skin=calm] .fld label{font-weight:600}
+:root[data-skin=calm] .fld input[type=text],:root[data-skin=calm] .fld input[type=date],:root[data-skin=calm] .fld select,:root[data-skin=calm] .fld textarea,:root[data-skin=calm] .fx2 input,:root[data-skin=calm] .eg-scen-form input{height:48px;border:1px solid var(--fld);border-radius:10px;background:var(--paper);color:var(--ink)}
+:root[data-skin=calm] .fld textarea{height:auto;min-height:96px}
+:root[data-skin=calm] .fld input:focus,:root[data-skin=calm] .fld textarea:focus,:root[data-skin=calm] .fld select:focus,:root[data-skin=calm] .fx2 input:focus,:root[data-skin=calm] .eg-scen-form input:focus{outline:3px solid var(--accText);outline-offset:1px;border-color:var(--accText);box-shadow:none}
+:root[data-skin=calm] .fx2 input{background:var(--face);height:52px}
+:root[data-skin=calm] .fld input[type=text]::placeholder{color:var(--muted);opacity:1}
+:root[data-skin=calm] .fld.ck input,:root[data-skin=calm] .pr .pk input,:root[data-skin=calm] input[type=checkbox],:root[data-skin=calm] input[type=radio]{accent-color:var(--acc)}
+:root[data-skin=calm] .fld.ck input{width:24px;height:24px}
+:root[data-skin=calm] .seg{border:1px solid var(--fld);border-radius:10px;background:var(--paper)}
+:root[data-skin=calm] .seg button{border-right-color:var(--rule);min-height:44px;height:auto}
+:root[data-skin=calm] .seg button[aria-pressed=true]{background:var(--acc);color:var(--onAcc);font-weight:700}
+:root[data-skin=calm] .seg button[aria-pressed=true]:before{content:"\2713\00a0"}
+:root[data-skin=calm] .fs legend{font-size:15px;font-weight:700;color:var(--ink);border-bottom:1px solid var(--rule);padding:18px 0 8px}
+:root[data-skin=calm] .fhint{color:var(--accText)}
+:root[data-skin=calm] .hint{background:var(--tint);border-left:4px solid var(--accText);border-radius:10px;padding:12px 14px}
+:root[data-skin=calm] .how .mine,:root[data-skin=calm] .stn{border-left:3px solid var(--accText)}
+:root[data-skin=calm] .opt2,:root[data-skin=calm] .pl{border-top:1px solid var(--rule)}
+:root[data-skin=calm] .opt2 summary{min-height:48px;align-items:center;padding:8px 0;font-size:17px}
+:root[data-skin=calm] .opt2 summary:before,:root[data-skin=calm] .opt2[open] summary:before{color:var(--accText)}
+:root[data-skin=calm] .calc details,:root[data-skin=calm] .tool details.opt2{border-bottom:1px solid var(--hair)}
+:root[data-skin=calm] .work{border-top:1px solid var(--rule)}
+:root[data-skin=calm] .work summary{min-height:44px;display:flex;align-items:center}
+
+/* Result panel and regime cards */
+:root[data-skin=calm] .out{padding:24px}
+:root[data-skin=calm] .out h2{color:var(--muted)}
+:root[data-skin=calm] .verdict{font-size:clamp(28px,3vw,36px);line-height:1.1}
+:root[data-skin=calm] .verdict em{color:var(--accText)}
+:root[data-skin=calm] .cmp2{gap:12px;border-top:0;margin-top:18px}
+:root[data-skin=calm] .cmp2>div,:root[data-skin=calm] .cmp2>div+div{padding:14px 16px;border:1px solid var(--rule);border-radius:10px}
+:root[data-skin=calm] .cmp2 .win{border:2px solid var(--green);background:var(--tint)}
+:root[data-skin=calm] .cmp2 .win small:before{content:"\2713\00a0"}
+:root[data-skin=calm] .cmp2>div>b{letter-spacing:-.02em}
+:root[data-skin=calm] .cmp2 .win>b{color:var(--green)}
+:root[data-skin=calm] .bar2{border-radius:99px;height:10px;background:var(--rule)}
+:root[data-skin=calm] .bar2 i{background:var(--ink)}
+:root[data-skin=calm] .cmp2 .win .bar2 i{background:var(--green)}
+:root[data-skin=calm] .bars i{border-radius:99px;background:var(--rule)}
+:root[data-skin=calm] .bars s{background:var(--ink)}
+:root[data-skin=calm] .bars .win s{background:var(--green)}
+:root[data-skin=calm] .bars .acc s{background:var(--acc)}
+:root[data-skin=calm] .bars .mu s{background:var(--muted)}
+:root[data-skin=calm] .tdl{border-top:1px solid var(--rule)}
+:root[data-skin=calm] .tdl dd{font-weight:700}
+:root[data-skin=calm] .hint+*,:root[data-skin=calm] .tfoot{margin-top:16px}
+:root[data-skin=calm] #tfav:before{background:currentColor}
+:root[data-skin=calm] #tfav[aria-pressed=true]:before{background:var(--accText)}
+
+/* Tables */
+:root[data-skin=calm] .tt thead th,:root[data-skin=calm] .be thead th,:root[data-skin=calm] .stab thead th,:root[data-skin=calm] .eg-cmp thead th{border-bottom:1px solid var(--rule);color:var(--muted);font-weight:600}
+:root[data-skin=calm] .tt tfoot td{border-top:1px solid var(--rule);font-weight:700}
+:root[data-skin=calm] .tt tr.hi td{box-shadow:inset 0 -2px 0 var(--accText);background:var(--tint)}
+:root[data-skin=calm] .tscroll{border-radius:10px}
+:root[data-skin=calm] .be td.n,:root[data-skin=calm] .stab td.n{color:var(--green)}
+:root[data-skin=calm] .stab td.n{color:var(--accText)}
+:root[data-skin=calm] .code,:root[data-skin=calm] .codel{border-radius:10px}
+:root[data-skin=calm] .codel{background:var(--face)}
+
+/* Headings underlines and sections */
+:root[data-skin=calm] .sec{border-bottom:1px solid var(--rule);padding:30px 0 10px}
+:root[data-skin=calm] .sec h2{font-size:26px}
+:root[data-skin=calm] .cols h2,:root[data-skin=calm] .side h2,:root[data-skin=calm] .sp h2,:root[data-skin=calm] .prose h2,:root[data-skin=calm] .agent section h2,:root[data-skin=calm] .letter{border-bottom:1px solid var(--rule)}
+:root[data-skin=calm] .head{border-bottom:1px solid var(--rule)}
+:root[data-skin=calm] .rail{border-top:2px solid var(--rule)}
+:root[data-skin=calm] .rail button:before{border-color:var(--fld)}
+:root[data-skin=calm] .rail button.today:before{background:var(--accText);border-color:var(--accText)}
+:root[data-skin=calm] .rail button[aria-pressed=true]:before{background:var(--acc);border-color:var(--acc)}
+:root[data-skin=calm] .rail b{letter-spacing:-.02em}
+:root[data-skin=calm] .hero .scale{padding:16px 20px 8px}
+:root[data-skin=calm] .countdown b{color:var(--accText)}
+
+/* Lists: break rows and hubs */
+:root[data-skin=calm] .sheet{padding:0 20px;margin-top:8px}
+:root[data-skin=calm] .it.hot{box-shadow:inset 4px 0 0 var(--acc);background:var(--tint)}
+:root[data-skin=calm] .it:hover{background:transparent}
+:root[data-skin=calm] .nm{letter-spacing:-.01em}
+:root[data-skin=calm] .g i:after{background:var(--accText)}
+:root[data-skin=calm] .tags .new,:root[data-skin=calm] .tags .rg.both{color:var(--accText)}
+:root[data-skin=calm] .tags .rg.both{color:var(--green)}
+:root[data-skin=calm] .sv{min-height:44px}
+:root[data-skin=calm] .strow{padding:14px 0}
+:root[data-skin=calm] .tcards{gap:16px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin-top:16px}
+:root[data-skin=calm] .tcards a{background:var(--face);border:1px solid var(--rule);border-radius:14px;padding:18px 20px;box-shadow:var(--sh);transition:border-color .15s,transform .15s}
+:root[data-skin=calm] .tcards a:hover{border-color:var(--accText)}
+:root[data-skin=calm] .tcards a:hover b{text-decoration:none;color:var(--accText)}
+:root[data-skin=calm] .tcards b{font-size:17px;letter-spacing:-.01em}
+:root[data-skin=calm] .tcards span{color:var(--muted)}
+:root[data-skin=calm] .tcards i{color:var(--accText);font-weight:600}
+:root[data-skin=calm] .tgrp .sec h2 a:hover{text-decoration:none;color:var(--accText)}
+:root[data-skin=calm] .jump a{color:var(--accText)}
+:root[data-skin=calm] .faq details{border-bottom:1px solid var(--rule)}
+:root[data-skin=calm] .faq summary{min-height:44px;display:flex;align-items:center}
+:root[data-skin=calm] .rel a,:root[data-skin=calm] .hl a,:root[data-skin=calm] .hl .hr{border-bottom-color:var(--hair)}
+:root[data-skin=calm] .steps li:before,:root[data-skin=calm] .work li:before{color:var(--accText)}
+:root[data-skin=calm] .steps li{border-bottom-color:var(--hair)}
+:root[data-skin=calm] .how{border-bottom:1px solid var(--rule)}
+:root[data-skin=calm] .datasheet{border-radius:14px}
+:root[data-skin=calm] .dial b,:root[data-skin=calm] .rel a span:last-child,:root[data-skin=calm] .hl a span{letter-spacing:-.01em}
+:root[data-skin=calm] .facts div{border-color:var(--hair)}
+:root[data-skin=calm] .my svg{color:var(--accText)}
+:root[data-skin=calm] .tb-priv a,:root[data-skin=calm] .tlang a{color:var(--accText)}
+:root[data-skin=calm] .tlang a{display:inline-flex;align-items:center;min-height:44px}
+:root[data-skin=calm] .eg-warnbar{border-radius:10px}
+
+/* Bands and footer */
+:root[data-skin=calm] .band.dark{background:#0F1B2D;color:#fff;border-radius:0}
+:root[data-skin=calm] .dark .muted{color:#B4BFD2}
+:root[data-skin=calm] .dark .btn{background:#fff;color:#0F1B2D;border-color:#fff}
+:root[data-skin=calm] .dark .btn.ghost{background:transparent;color:#fff;border-color:#fff}
+:root[data-skin=calm] .dark .code{background:#0A1322;border-color:#2B3650;border-radius:10px}
+:root[data-skin=calm] footer{border-top:1px solid var(--rule)}
+:root[data-skin=calm] .sitemap{border-bottom-color:var(--rule)}
+:root[data-skin=calm] .sitemap a:hover{color:var(--accText)}
+:root[data-skin=calm] .sitemap a{min-height:32px}
+
+/* Hindi: keep Devanagari headings roomy */
+:root[data-skin=calm] .hi-page h1,:root[data-skin=calm] .hi-page h2,:root[data-skin=calm] .hi-page h3,:root[data-skin=calm] [lang=hi] h1,:root[data-skin=calm] [lang=hi] h2,:root[data-skin=calm] [lang=hi] h3{letter-spacing:0;line-height:1.3}
+:root[data-skin=calm] .hi-page .tlang{font-size:15px}
+
+@media(max-width:960px){
+  :root[data-skin=calm] .links>a.m1{display:none}
+  :root[data-skin=calm] .cols{gap:28px}
+  :root[data-skin=calm] .sheet{padding:0 14px}
+}
+@media(max-width:640px){
+  :root[data-skin=calm] .links>a.m2,:root[data-skin=calm] .links>a.m3{display:none}
+  :root[data-skin=calm] .theme,:root[data-skin=calm] .look summary{width:42px;height:42px}
+  :root[data-skin=calm] header .w{padding-top:10px}
+  :root[data-skin=calm] .bar{padding:4px 6px 4px 12px;gap:6px}
+  :root[data-skin=calm] .logo{font-size:17px;gap:6px}
+  :root[data-skin=calm] .links{gap:0}
+  :root[data-skin=calm] .links a,:root[data-skin=calm] .menu summary{padding:0 8px}
+  :root[data-skin=calm] .yr{max-width:76px;padding:0 4px;height:44px}
+  :root[data-skin=calm] .look .lp{border-radius:14px;width:auto}
+  :root[data-skin=calm] .mp{border-radius:14px}
+  :root[data-skin=calm] .hero{padding-top:28px}
+  :root[data-skin=calm] .hero h1{font-size:clamp(34px,10vw,44px)}
+  :root[data-skin=calm] .calc form.plate,:root[data-skin=calm] .calc>.plate{padding-left:16px;padding-right:16px}
+  :root[data-skin=calm] .out{padding:18px}
+  :root[data-skin=calm] .tcards{grid-template-columns:minmax(0,1fr)}
+  :root[data-skin=calm] .fld{grid-template-columns:minmax(0,1fr)}
+  :root[data-skin=calm] .fld input[type=text],:root[data-skin=calm] .fld input[type=date],:root[data-skin=calm] .fld select{text-align:left}
+  :root[data-skin=calm] .fld.ck{grid-template-columns:minmax(0,1fr) auto}
+  :root[data-skin=calm] .fhint{text-align:left}
+}
+@media(max-width:380px){
+  :root[data-skin=calm] .links>a.m3{display:none}
+  :root[data-skin=calm] .logo{font-size:15px}
+  :root[data-skin=calm] .links a,:root[data-skin=calm] .menu summary{padding:0 5px}
+  :root[data-skin=calm] .yr{max-width:60px}
+  :root[data-skin=calm] h1,:root[data-skin=calm] .bp h1{font-size:clamp(28px,9vw,36px)}
+}
+@media(prefers-reduced-motion:reduce){:root[data-skin=calm] .btn,:root[data-skin=calm] .tcards a{transition:none}}
+
+/* SKIN: editorial ("Bold editorial"). Contract: see _src/SKINS.md.
+   Hard 2-3px ink rules, square corners, no shadows, huge condensed uppercase headings, the orange as a solid slab.
+   Every rule is scoped under :root[data-skin=editorial]; dark variables are in BOTH the data-theme=dark block and
+   the prefers-color-scheme block. No external URLs, no new fonts (Barlow / Barlow Condensed only), no images.
+   Print is left to classic (no @media print here).
+   Contrast (light): ink #111 on bg #FBF6EC 17.5:1; muted #55504A on face #FFFDF8 7.9:1, on bg 7.4:1; #111 on orange #FF4A00 5.6:1;
+   accText #B03200 on face 6.3:1; green #09693A on face 6.7:1; red #B42318 on face 6.5:1; input border #111 on face 18.6:1.
+   Contrast (dark): ink #F4EEE4 on bg #14110E 16.3:1; muted #B1A99D on face #1D1915 7.5:1; #14110E on orange #FF6A2B 6.6:1;
+   accText #FF8F5C on face 7.8:1; green #4CC38A on face 7.9:1; red #FF8A7D on face 7.6:1; input border #8C8375 on face 4.7:1, on paper #26211B 4.2:1. */
+:root[data-skin=editorial]{--bg:#FBF6EC;--face:#FFFDF8;--ink:#111111;--muted:#55504A;--rule:#111111;--hair:#D6CCBA;--acc:#FF4A00;--accText:#B03200;--green:#09693A;--red:#B42318;--paper:#FFFDF8;--onInk:#FBF6EC;--onAcc:#111111;--r:0px;--tint:#FFE3D4;--e-ink:#111111;--e-muted:#55504A;--e-face:#FFFDF8;--e-green:#09693A;--e-red:#B42318;--e-acct:#B03200;--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%23111' stroke-width='2'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");color-scheme:light}
+:root[data-skin=editorial][data-theme=dark]{--bg:#14110E;--face:#1D1915;--ink:#F4EEE4;--muted:#B1A99D;--rule:#8C8375;--hair:#3A332B;--acc:#FF6A2B;--accText:#FF8F5C;--green:#4CC38A;--red:#FF8A7D;--paper:#26211B;--onInk:#14110E;--onAcc:#14110E;--r:0px;--tint:#3A2417;--e-ink:#F4EEE4;--e-muted:#B1A99D;--e-face:#1D1915;--e-green:#4CC38A;--e-red:#FF8A7D;--e-acct:#FF8F5C;--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%23F4EEE4' stroke-width='2'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");color-scheme:dark}
+@media(prefers-color-scheme:dark){:root[data-skin=editorial]:not([data-theme=light]){--bg:#14110E;--face:#1D1915;--ink:#F4EEE4;--muted:#B1A99D;--rule:#8C8375;--hair:#3A332B;--acc:#FF6A2B;--accText:#FF8F5C;--green:#4CC38A;--red:#FF8A7D;--paper:#26211B;--onInk:#14110E;--onAcc:#14110E;--r:0px;--tint:#3A2417;--e-ink:#F4EEE4;--e-muted:#B1A99D;--e-face:#1D1915;--e-green:#4CC38A;--e-red:#FF8A7D;--e-acct:#FF8F5C;--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%23F4EEE4' stroke-width='2'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");color-scheme:dark}}
+/* Base, type and links */
+:root[data-skin=editorial]{--hw:600}
+:root[data-skin=editorial] body{background-image:none}
+:root[data-skin=editorial] :focus-visible{outline:3px solid var(--accText);outline-offset:2px}
+:root[data-skin=editorial] h1,:root[data-skin=editorial] h2,:root[data-skin=editorial] h3{font-family:var(--c);font-weight:600}
+:root[data-skin=editorial] h1{font-size:clamp(46px,9vw,112px);line-height:.92;letter-spacing:-.005em;text-transform:uppercase;max-width:none}
+:root[data-skin=editorial] .hero{padding:36px 0 28px;border-bottom:3px solid var(--ink)}
+:root[data-skin=editorial] .hero h1{font-size:clamp(56px,11vw,132px);line-height:.9}
+:root[data-skin=editorial] .bp h1{font-size:clamp(44px,7.4vw,96px);line-height:.94;max-width:16ch;margin-top:18px}
+:root[data-skin=editorial] .lede{color:var(--ink);font-size:clamp(17px,1.7vw,21px);max-width:680px}
+:root[data-skin=editorial] .answer{border-left:6px solid var(--acc);padding-left:14px}
+:root[data-skin=editorial] .plate,:root[data-skin=editorial] .panel.on{border-radius:0}
+:root[data-skin=editorial] .plate{background:var(--face);border:2px solid var(--ink);box-shadow:none}
+:root[data-skin=editorial] p.small,:root[data-skin=editorial] .muted{color:var(--muted)}
+:root[data-skin=editorial] .hl-acc,:root[data-skin=editorial] .countdown b,:root[data-skin=editorial] .links .mine b{color:var(--accText)}
+:root[data-skin=editorial] ::selection{background:var(--acc);color:var(--onAcc)}
+
+/* Header, menus, look picker */
+:root[data-skin=editorial] header{border-bottom:3px solid var(--ink)}
+:root[data-skin=editorial] .bar{padding:14px 0;gap:14px}
+:root[data-skin=editorial] .logo{font-size:21px;letter-spacing:-.01em;min-height:44px;text-transform:none}
+:root[data-skin=editorial] .links{gap:6px 14px}
+:root[data-skin=editorial] .links a,:root[data-skin=editorial] .menu summary{min-height:44px;display:inline-flex;align-items:center;padding:0 6px;font-weight:600}
+:root[data-skin=editorial] .links a:hover,:root[data-skin=editorial] .menu summary:hover{background:var(--tint);text-decoration:none}
+:root[data-skin=editorial] .links a[aria-current],:root[data-skin=editorial] .links a[aria-current=page]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+:root[data-skin=editorial] .mp{border:3px solid var(--ink);border-radius:0;box-shadow:none;background:var(--face)}
+:root[data-skin=editorial] .mp b{color:var(--ink);font-family:var(--c);font-size:16px;letter-spacing:.06em;border-bottom:2px solid var(--ink);padding-bottom:3px;margin-bottom:4px}
+:root[data-skin=editorial] .mp a{min-height:36px;display:flex;align-items:center}
+:root[data-skin=editorial] .mp a:hover{background:var(--tint);text-decoration:none}
+:root[data-skin=editorial] .yr{border:2px solid var(--ink);border-radius:0;height:44px;min-width:44px;font-weight:600;background:var(--paper)}
+:root[data-skin=editorial] .yr:hover{border-color:var(--ink);background:var(--tint)}
+:root[data-skin=editorial] .yrnote{background:var(--tint);border-bottom:2px solid var(--ink)}
+:root[data-skin=editorial] .theme,:root[data-skin=editorial] .look summary{width:44px;height:44px;border:2px solid var(--ink);border-radius:0;background:var(--paper)}
+:root[data-skin=editorial] .theme:hover,:root[data-skin=editorial] .look summary:hover,:root[data-skin=editorial] .look[open] summary{border-color:var(--ink);background:var(--acc);color:var(--onAcc)}
+:root[data-skin=editorial] .look[open] summary .lkg i,:root[data-skin=editorial] .look summary:hover .lkg i{background:var(--onAcc)}
+:root[data-skin=editorial] .lkg i{border-radius:0}
+:root[data-skin=editorial] .look .lp{border:3px solid var(--ink);border-radius:0;box-shadow:none;background:var(--face);padding:0}
+:root[data-skin=editorial] .lk{border-radius:0;border-bottom:2px solid var(--ink);padding:0 12px}
+:root[data-skin=editorial] .lk:last-child{border-bottom:0}
+:root[data-skin=editorial] .lk:hover{background:var(--tint)}
+:root[data-skin=editorial] .lk .sw{border:2px solid var(--ink);border-radius:0}
+:root[data-skin=editorial] .lk:has(input:checked){background:var(--acc);color:var(--onAcc)}
+:root[data-skin=editorial] .lk:has(input:checked):after{color:var(--onAcc)}
+:root[data-skin=editorial] .lk:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:-5px}
+:root[data-skin=editorial] #my-look .lk{border:2px solid var(--ink);background:var(--face)}
+:root[data-skin=editorial] #my-look .lk:has(input:checked){background:var(--acc)}
+:root[data-skin=editorial] .skip{border-radius:0;border-width:3px}
+@media(max-width:640px){:root[data-skin=editorial] .look .lp{border-width:3px}:root[data-skin=editorial] .links{gap:4px}}
+
+/* Breadcrumbs */
+:root[data-skin=editorial] .crumb{color:var(--muted);font-size:14.5px;text-transform:uppercase;letter-spacing:.06em;font-weight:600;padding-top:14px}
+:root[data-skin=editorial] .crumb a{color:var(--ink);text-decoration-thickness:2px;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center;padding:0}
+
+/* Buttons and controls */
+:root[data-skin=editorial] .btn{border-radius:0;background:var(--ink);color:var(--onInk);border:2px solid var(--ink);text-transform:uppercase;letter-spacing:.05em;font-weight:700;font-size:15px;min-height:48px}
+:root[data-skin=editorial] .btn:hover{background:var(--acc);color:var(--onAcc)}
+:root[data-skin=editorial] .btn.acc{background:var(--acc);color:var(--onAcc);border-color:var(--ink)}
+:root[data-skin=editorial] .btn.acc:hover{background:var(--ink);color:var(--onInk)}
+:root[data-skin=editorial] .btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+:root[data-skin=editorial] .btn.ghost:hover{background:var(--tint);color:var(--ink)}
+:root[data-skin=editorial] .btn.small{min-height:44px;font-size:13.5px}
+:root[data-skin=editorial] .btn[aria-pressed=true]{background:var(--acc);color:var(--onAcc);border:2px solid var(--ink)}
+:root[data-skin=editorial] .btn:disabled{opacity:1;background:var(--hair);color:var(--muted);border-color:var(--muted)}
+:root[data-skin=editorial] .lnk{font-weight:600;text-decoration-thickness:2px;color:var(--ink)}
+:root[data-skin=editorial] .pill,:root[data-skin=editorial] .flag{border:2px solid var(--ink);border-radius:0;font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:12px}
+:root[data-skin=editorial] .flag.hot{background:var(--acc);color:var(--onAcc);border-color:var(--ink)}
+:root[data-skin=editorial] .flag.both{border-color:var(--green);color:var(--green)}
+:root[data-skin=editorial] .flag.old{border-color:var(--muted);color:var(--muted)}
+:root[data-skin=editorial] .key{border:2px solid var(--ink);border-radius:0;box-shadow:none;min-height:44px;font-weight:600}
+:root[data-skin=editorial] .key[aria-pressed=true]{background:var(--ink);color:var(--onInk)}
+:root[data-skin=editorial] .key[aria-pressed=true] i{background:var(--acc);box-shadow:none}
+:root[data-skin=editorial] .key i{border-radius:0;background:var(--muted)}
+:root[data-skin=editorial] .opt{min-height:44px;display:inline-flex;align-items:center;border-bottom-width:3px}
+:root[data-skin=editorial] .opt.on{font-weight:700;border-color:var(--accText)}
+:root[data-skin=editorial] .tog{min-height:44px}
+:root[data-skin=editorial] .tog s{border-radius:0;background:var(--paper);border:2px solid var(--ink);width:36px;height:22px}
+:root[data-skin=editorial] .tog s:after{border-radius:0;background:var(--ink);top:3px;left:3px}
+:root[data-skin=editorial] .tog[aria-pressed=true] s{background:var(--acc)}
+:root[data-skin=editorial] .tog[aria-pressed=true] s:after{left:17px;background:var(--ink)}
+
+/* Forms */
+:root[data-skin=editorial] .fs legend{font-family:var(--c);font-weight:600;font-size:26px;text-transform:uppercase;letter-spacing:.01em;border-bottom:3px solid var(--ink);padding-top:22px}
+:root[data-skin=editorial] .fs p{color:var(--muted)}
+:root[data-skin=editorial] .fld{border-bottom:1px solid var(--hair);padding:12px 0}
+:root[data-skin=editorial] .fld label{font-weight:600}
+:root[data-skin=editorial] .fld label small,:root[data-skin=editorial] .hint small{color:var(--muted)}
+:root[data-skin=editorial] .fld input[type=text],:root[data-skin=editorial] .fld input[type=date],:root[data-skin=editorial] .fld select,:root[data-skin=editorial] .fld textarea,:root[data-skin=editorial] .fx2 input,:root[data-skin=editorial] .eg-scen-form input,:root[data-skin=editorial] .q,:root[data-skin=editorial] select,:root[data-skin=editorial] .more{border:2px solid var(--rule);border-radius:0;background-color:var(--paper)}
+:root[data-skin=editorial] .fld input[type=text],:root[data-skin=editorial] .fld input[type=date],:root[data-skin=editorial] .fld select{height:48px;font-weight:600}
+:root[data-skin=editorial] .fld select,:root[data-skin=editorial] select{background-image:var(--chev);background-repeat:no-repeat}
+:root[data-skin=editorial] .fld input:focus,:root[data-skin=editorial] .fld textarea:focus,:root[data-skin=editorial] .fld select:focus,:root[data-skin=editorial] .fx2 input:focus{outline:3px solid var(--accText);outline-offset:1px;border-color:var(--ink);box-shadow:none;background-color:var(--paper)}
+:root[data-skin=editorial] .q:focus-within{outline:3px solid var(--accText);outline-offset:1px;border-color:var(--ink);box-shadow:none}
+:root[data-skin=editorial] .q,:root[data-skin=editorial] select,:root[data-skin=editorial] .more{height:48px}
+:root[data-skin=editorial] .q:hover,:root[data-skin=editorial] select:hover,:root[data-skin=editorial] .more:hover{border-color:var(--ink)}
+:root[data-skin=editorial] select.on{border-color:var(--ink);background-color:var(--tint)}
+:root[data-skin=editorial] select:focus-visible,:root[data-skin=editorial] .more:focus-visible{outline:3px solid var(--accText);outline-offset:1px}
+:root[data-skin=editorial] .fx2 input{height:56px;font-size:18px;background:var(--paper)}
+:root[data-skin=editorial] .fx{border-bottom:3px solid var(--ink);background:var(--bg)}
+:root[data-skin=editorial] .seg{border:2px solid var(--rule);border-radius:0;background:var(--paper)}
+:root[data-skin=editorial] .seg button{border-right:2px solid var(--rule);min-height:44px;font-weight:600}
+:root[data-skin=editorial] .seg button:last-child{border-right:0}
+:root[data-skin=editorial] .seg button[aria-pressed=true]{background:var(--ink);color:var(--onInk)}
+:root[data-skin=editorial] input[type=checkbox],:root[data-skin=editorial] input[type=radio]{accent-color:var(--accText)}
+:root[data-skin=editorial] .fld.ck input,:root[data-skin=editorial] .pr .pk input{accent-color:var(--accText)}
+:root[data-skin=editorial] .fhint,:root[data-skin=editorial] .tags .new,:root[data-skin=editorial] .tcards i{color:var(--accText)}
+:root[data-skin=editorial] .hint{border-left:6px solid var(--acc);background:var(--tint);padding:10px 14px}
+:root[data-skin=editorial] .none{color:var(--muted)}
+:root[data-skin=editorial] ::placeholder{opacity:1;color:var(--muted)}
+
+/* Calculator layout and the orange result slab */
+:root[data-skin=editorial] .calc form{padding:8px 26px 26px}
+:root[data-skin=editorial] .calc>form.plate,:root[data-skin=editorial] .calc form{background:var(--face)}
+:root[data-skin=editorial] .out{border:3px solid var(--ink);background:var(--acc);color:var(--onAcc);padding:24px;--ink:var(--onAcc);--muted:var(--onAcc);--hair:var(--onAcc);--rule:var(--onAcc);--accText:var(--onAcc);--green:var(--onAcc);--red:var(--onAcc);--tint:var(--face)}
+:root[data-skin=editorial] .out h2{font-family:var(--c);font-size:16px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--onAcc)}
+:root[data-skin=editorial] .verdict{font-family:var(--c);font-weight:600;text-transform:uppercase;font-size:clamp(34px,4vw,52px);line-height:.98;letter-spacing:0;color:var(--onAcc)}
+:root[data-skin=editorial] .verdict em{color:var(--onAcc);text-decoration:underline;text-decoration-thickness:5px;text-underline-offset:5px}
+:root[data-skin=editorial] .out .btn{background:var(--onAcc);color:var(--acc);border-color:var(--onAcc)}
+:root[data-skin=editorial] .out .btn:hover{background:var(--face);color:var(--e-ink)}
+:root[data-skin=editorial] .out .btn.ghost,:root[data-skin=editorial] .out .btn.acc{background:var(--face);color:var(--e-ink);border-color:var(--onAcc)}
+:root[data-skin=editorial] .out .btn.ghost:hover,:root[data-skin=editorial] .out .btn.acc:hover{background:var(--e-ink);color:var(--face)}
+:root[data-skin=editorial] .out .lnk{color:var(--onAcc)}
+:root[data-skin=editorial] .out :focus-visible{outline-color:var(--onAcc)}
+:root[data-skin=editorial] .out a{color:var(--onAcc)}
+:root[data-skin=editorial] .out .cmp2{border-top:3px solid var(--onAcc);gap:0}
+:root[data-skin=editorial] .out .cmp2>div{background:var(--face);--ink:var(--e-ink);--muted:var(--e-muted);--hair:var(--hair);--green:var(--e-green);--red:var(--e-red);--accText:var(--e-acct);color:var(--e-ink);padding:16px 16px 14px;border:2px solid var(--onAcc);margin:-0px}
+:root[data-skin=editorial] .out .cmp2>div+div{border-left:2px solid var(--onAcc)}
+:root[data-skin=editorial] .out .cmp2 .win{border-width:4px}
+:root[data-skin=editorial] .out .cmp2 .win>small:before{content:"\2713  "}
+:root[data-skin=editorial] .out .cmp2 small{color:var(--e-muted)}
+:root[data-skin=editorial] .out .cmp2 dt{color:var(--e-muted)}
+:root[data-skin=editorial] .out .cmp2>div>b{font-size:clamp(34px,3.6vw,48px)}
+:root[data-skin=editorial] .out .bar2,:root[data-skin=editorial] .out .bars i{background:var(--hair);--hair:#D6CCBA}
+:root[data-skin=editorial] .cmp2{border-top-width:3px}
+:root[data-skin=editorial] .cmp2 .win>b{color:var(--green)}
+:root[data-skin=editorial] .bar2{border-radius:0;height:12px}
+:root[data-skin=editorial] .bars i{border-radius:0;height:14px}
+:root[data-skin=editorial] .out .tt,:root[data-skin=editorial] .out .tdl,:root[data-skin=editorial] .out .bars,:root[data-skin=editorial] .out .work,:root[data-skin=editorial] .out .eg-cmpw,:root[data-skin=editorial] .out .tscroll{background:var(--face);--ink:var(--e-ink);--muted:var(--e-muted);--hair:var(--hair);--green:var(--e-green);--red:var(--e-red);--accText:var(--e-acct);color:var(--e-ink);padding-left:12px;padding-right:12px;border:2px solid var(--onAcc)}
+:root[data-skin=editorial] .out .tscroll .tt{border:0}
+:root[data-skin=editorial] .out .tdl{padding:0 14px}
+:root[data-skin=editorial] .out .tdl dd{padding-right:0}
+:root[data-skin=editorial] .out .bars{padding:12px 14px}
+:root[data-skin=editorial] .out .work{padding:0 12px;margin-top:14px}
+:root[data-skin=editorial] .out .hint,:root[data-skin=editorial] .out .tnotes,:root[data-skin=editorial] .out .tfoot,:root[data-skin=editorial] .out .tacts{--ink:var(--onAcc)}
+:root[data-skin=editorial] .out .hint{background:var(--face);--ink:var(--e-ink);--muted:var(--e-muted);color:var(--e-ink);border:2px solid var(--onAcc);border-left:8px solid var(--onAcc)}
+:root[data-skin=editorial] .out .ok,:root[data-skin=editorial] .out .bad{color:var(--onAcc);font-weight:700}
+:root[data-skin=editorial] .out [class*=win]{--green:var(--e-green)}
+:root[data-skin=editorial] .out .fhint{color:var(--onAcc)}
+:root[data-skin=editorial] .out p.small,:root[data-skin=editorial] .out .tnotes p,:root[data-skin=editorial] .out small{color:var(--onAcc)}
+:root[data-skin=editorial] .out .cmp2 small{color:var(--e-muted)}
+:root[data-skin=editorial] .out>*:focus-visible,:root[data-skin=editorial] .out summary:focus-visible{outline:3px solid var(--onAcc)}
+:root[data-skin=editorial] .out .tt tr.hi td{box-shadow:inset 0 -3px 0 var(--e-acct)}
+:root[data-skin=editorial] .out .plate{background:var(--face);border-color:var(--onAcc);--ink:var(--e-ink);--muted:var(--e-muted);--hair:var(--hair);--green:var(--e-green);--red:var(--e-red);--accText:var(--e-acct);color:var(--e-ink)}
+
+/* Tables */
+:root[data-skin=editorial] .tt thead th,:root[data-skin=editorial] .stab thead th,:root[data-skin=editorial] .be thead th,:root[data-skin=editorial] .eg-cmp thead th{border-bottom:3px solid var(--ink);color:var(--ink);font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:12.5px}
+:root[data-skin=editorial] .tt tfoot td{border-top:3px solid var(--ink)}
+:root[data-skin=editorial] .tt tr.hi td{box-shadow:inset 0 -3px 0 var(--acc)}
+:root[data-skin=editorial] .tt tr.mu td{color:var(--muted)}
+:root[data-skin=editorial] .tt th,:root[data-skin=editorial] .tt td,:root[data-skin=editorial] .stab td,:root[data-skin=editorial] .stab th{border-bottom-color:var(--hair)}
+:root[data-skin=editorial] .tt td,:root[data-skin=editorial] .tt th{border-bottom:1px solid var(--hair)}
+:root[data-skin=editorial] .tdl{border-top:3px solid var(--ink)}
+:root[data-skin=editorial] .stab td.n{color:var(--accText)}
+:root[data-skin=editorial] .be td.n{color:var(--green)}
+:root[data-skin=editorial] .tscroll{outline-offset:2px}
+:root[data-skin=editorial] .tscroll:focus-visible{outline:3px solid var(--accText)}
+:root[data-skin=editorial] .work{border-top:3px solid var(--ink)}
+:root[data-skin=editorial] .work summary,:root[data-skin=editorial] .opt2 summary,:root[data-skin=editorial] .find summary,:root[data-skin=editorial] .myths summary,:root[data-skin=editorial] .faq summary{min-height:44px;display:flex;align-items:center;font-weight:700}
+:root[data-skin=editorial] .opt2{border-top:3px solid var(--ink)}
+:root[data-skin=editorial] .opt2 summary{font-family:var(--c);font-size:24px;text-transform:uppercase;font-weight:600}
+:root[data-skin=editorial] .pl{border-top:3px solid var(--ink)}
+:root[data-skin=editorial] .pr.tot{border-bottom-width:3px}
+:root[data-skin=editorial] .pr .pw i{border:2px solid var(--ink);border-radius:0}
+:root[data-skin=editorial] .pr .ps b,:root[data-skin=editorial] .upto b,:root[data-skin=editorial] .dial b,:root[data-skin=editorial] .rel a span:last-child,:root[data-skin=editorial] .hl a span,:root[data-skin=editorial] .be td b,:root[data-skin=editorial] .stab td.o,:root[data-skin=editorial] .stab td.n,:root[data-skin=editorial] .tt thead,:root[data-skin=editorial] .letter,:root[data-skin=editorial] .jump{font-family:var(--c)}
+:root[data-skin=editorial] .pr .ps b{font-size:28px}
+
+/* Hub, list and cards */
+:root[data-skin=editorial] .sec{border-bottom:3px solid var(--ink);padding:34px 0 8px}
+:root[data-skin=editorial] .sec h2{font-size:clamp(30px,4.2vw,44px);text-transform:uppercase;line-height:1;letter-spacing:0}
+:root[data-skin=editorial] .sec span{color:var(--muted)}
+:root[data-skin=editorial] .tgrp .sec h2 a:hover{background:var(--acc);color:var(--onAcc);text-decoration:none}
+:root[data-skin=editorial] .tcards{display:block;gap:0;border-top:0}
+:root[data-skin=editorial] .tcards a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) 28px;gap:4px 20px;align-items:baseline;padding:16px 6px;border-bottom:2px solid var(--ink)}
+:root[data-skin=editorial] .tcards a:after{content:"\2192";font-family:var(--c);font-size:26px;grid-column:3;grid-row:1/3;align-self:center;text-align:right}
+:root[data-skin=editorial] .tcards a:hover{background:var(--tint)}
+:root[data-skin=editorial] .tcards a:hover b{text-decoration:none}
+:root[data-skin=editorial] .tcards b{font-family:var(--c);font-weight:600;font-size:clamp(22px,2.4vw,30px);line-height:1.05;text-transform:uppercase}
+:root[data-skin=editorial] .tcards span{margin:0;color:var(--muted);font-size:15.5px}
+:root[data-skin=editorial] .tcards i{grid-column:2}
+@media(max-width:640px){:root[data-skin=editorial] .tcards a{grid-template-columns:minmax(0,1fr) 28px;padding:16px 2px}:root[data-skin=editorial] .tcards a b{grid-column:1}:root[data-skin=editorial] .tcards a span,:root[data-skin=editorial] .tcards a i{grid-column:1}:root[data-skin=editorial] .tcards a:after{grid-column:2;grid-row:1}}
+:root[data-skin=editorial] .sheet{padding:0 18px}
+:root[data-skin=editorial] .head{border-bottom:3px solid var(--ink);color:var(--ink);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+:root[data-skin=editorial] .it{border-bottom:2px solid var(--ink)}
+:root[data-skin=editorial] .it:hover{background:var(--tint)}
+:root[data-skin=editorial] .it:hover .nm{text-decoration:none}
+:root[data-skin=editorial] .it.hot{box-shadow:inset 6px 0 0 var(--acc)}
+:root[data-skin=editorial] .nm{font-family:var(--c);font-weight:600;font-size:clamp(22px,2.3vw,28px);line-height:1.08;letter-spacing:0;text-transform:uppercase}
+:root[data-skin=editorial] .strow .nm{font-size:22px}
+:root[data-skin=editorial] .ds{color:var(--ink)}
+:root[data-skin=editorial] .strow .ds,:root[data-skin=editorial] .tags,:root[data-skin=editorial] .upto small,:root[data-skin=editorial] .upto em,:root[data-skin=editorial] .upto.p:before,:root[data-skin=editorial] .ended .nm,:root[data-skin=editorial] .ended .ds{color:var(--muted)}
+:root[data-skin=editorial] .tags .dl{color:var(--ink)}
+:root[data-skin=editorial] .tags .rg.both{color:var(--green)}
+:root[data-skin=editorial] .stn{border-left:4px solid var(--acc);padding-left:12px}
+:root[data-skin=editorial] .upto b{font-size:30px;font-weight:600}
+:root[data-skin=editorial] .upto b.m,:root[data-skin=editorial] .upto b.x{font-family:var(--f)}
+:root[data-skin=editorial] .g{border-bottom-width:2px}
+:root[data-skin=editorial] .g i{height:5px;bottom:-3px}
+:root[data-skin=editorial] .g i:after{width:3px}
+:root[data-skin=editorial] .sv{min-height:44px;color:var(--ink);font-weight:600}
+:root[data-skin=editorial] .topics{border-bottom:3px solid var(--ink)}
+:root[data-skin=editorial] .topics button{min-height:44px;color:var(--muted);font-weight:600;border-bottom-width:4px}
+:root[data-skin=editorial] .topics button.on{color:var(--ink);border-color:var(--acc);font-weight:700}
+:root[data-skin=editorial] .res{color:var(--muted)}
+:root[data-skin=editorial] .res b{color:var(--ink)}
+:root[data-skin=editorial] .panel{border-top:2px solid var(--ink)}
+:root[data-skin=editorial] .grp b{text-transform:uppercase;letter-spacing:.05em;font-size:13px}
+:root[data-skin=editorial] .rail{border-top:3px solid var(--ink)}
+:root[data-skin=editorial] .rail button{border-right:2px solid var(--ink);min-height:44px}
+:root[data-skin=editorial] .rail button:before{border-radius:0;background:var(--bg);border:3px solid var(--ink);width:14px;height:14px;top:-9px}
+:root[data-skin=editorial] .rail button.today:before{background:var(--ink)}
+:root[data-skin=editorial] .rail button[aria-pressed=true]:before{background:var(--acc);border-color:var(--ink)}
+:root[data-skin=editorial] .rail b{font-size:clamp(30px,3.4vw,44px)}
+:root[data-skin=editorial] .rail span{color:var(--muted)}
+:root[data-skin=editorial] .rail button:hover{background:var(--tint)}
+:root[data-skin=editorial] .rail button:hover em{text-decoration:none}
+:root[data-skin=editorial] .scale{padding:16px 18px 8px}
+:root[data-skin=editorial] .ruler text.c{font-family:var(--c)}
+:root[data-skin=editorial] .scale header span{color:var(--muted)}
+:root[data-skin=editorial] .vs .grid{gap:36px}
+:root[data-skin=editorial] .be thead th{color:var(--ink)}
+:root[data-skin=editorial] .be th,:root[data-skin=editorial] .be td{border-bottom:1px solid var(--hair)}
+:root[data-skin=editorial] .be td b{font-size:22px}
+:root[data-skin=editorial] .my svg{flex:none}
+:root[data-skin=editorial] .my i,:root[data-skin=editorial] .rail i{color:var(--muted)}
+:root[data-skin=editorial] .jump{font-size:20px}
+:root[data-skin=editorial] .jump a{font-weight:600}
+:root[data-skin=editorial] .jump a:hover{background:var(--acc);color:var(--onAcc);text-decoration:none}
+:root[data-skin=editorial] .letter{font-size:40px;border-bottom:3px solid var(--ink);text-transform:uppercase}
+:root[data-skin=editorial] .countdown{font-family:var(--c);font-weight:600;text-transform:uppercase;font-size:clamp(24px,3vw,34px)}
+:root[data-skin=editorial] .countdown b{color:var(--accText)}
+
+/* Bands and footer */
+:root[data-skin=editorial] .band.dark{background:var(--ink);color:var(--onInk);border-top:3px solid var(--acc)}
+:root[data-skin=editorial] .band.dark .muted,:root[data-skin=editorial] .band.dark p{color:var(--onInk)}
+:root[data-skin=editorial] .dark a{color:var(--onInk)}
+:root[data-skin=editorial] .dark .btn{background:var(--acc);color:var(--onAcc);border:2px solid var(--onInk)}
+:root[data-skin=editorial] .dark .btn.ghost{background:transparent;color:var(--onInk);border-color:var(--onInk)}
+:root[data-skin=editorial] .dark .btn:hover{background:var(--onInk);color:var(--ink)}
+:root[data-skin=editorial] .dark :focus-visible{outline-color:var(--acc)}
+:root[data-skin=editorial] .dark .code{background:var(--onAcc);color:var(--ink);border:2px solid var(--onInk);border-radius:0}
+:root[data-skin=editorial] h2.big{font-family:var(--c);text-transform:uppercase;font-size:clamp(40px,6vw,76px);line-height:.95;letter-spacing:0;max-width:18ch}
+:root[data-skin=editorial] footer{border-top:3px solid var(--ink)}
+:root[data-skin=editorial] .sitemap{border-bottom:2px solid var(--ink)}
+:root[data-skin=editorial] .sitemap h2{font-family:var(--c);font-size:18px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink)}
+:root[data-skin=editorial] .sitemap a{min-height:32px;display:flex;align-items:center;color:var(--muted)}
+:root[data-skin=editorial] .sitemap a:hover{color:var(--ink);background:var(--tint);text-decoration:none}
+:root[data-skin=editorial] .tb-priv,:root[data-skin=editorial] .tb-priv a{color:var(--muted)}
+:root[data-skin=editorial] .tb-priv a{color:var(--accText);font-weight:600}
+
+/* Break (guide) pages */
+:root[data-skin=editorial] .datasheet{border:3px solid var(--ink);background:var(--face)}
+:root[data-skin=editorial] .dial{border-right:2px solid var(--ink)}
+:root[data-skin=editorial] .dial b{font-size:clamp(52px,6.4vw,84px)}
+:root[data-skin=editorial] .facts div{border-bottom:1px solid var(--hair)}
+:root[data-skin=editorial] .facts div:nth-child(odd){border-right:1px solid var(--hair)}
+:root[data-skin=editorial] .facts h2{color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-family:var(--f);font-size:12.5px;font-weight:700}
+:root[data-skin=editorial] .cols h2,:root[data-skin=editorial] .side h2,:root[data-skin=editorial] .prose h2,:root[data-skin=editorial] .sp h2,:root[data-skin=editorial] .agent section h2{font-family:var(--c);text-transform:uppercase;letter-spacing:.01em;font-size:30px;line-height:1;border-bottom:3px solid var(--ink);padding-bottom:8px}
+:root[data-skin=editorial] .side h2{font-size:22px}
+:root[data-skin=editorial] .steps li:before{font-size:38px;color:var(--accText)}
+:root[data-skin=editorial] .steps li{border-bottom:2px solid var(--ink)}
+:root[data-skin=editorial] .how{border-bottom:2px solid var(--ink)}
+:root[data-skin=editorial] .how h3{font-size:30px;text-transform:uppercase}
+:root[data-skin=editorial] .how .mine{border-left:6px solid var(--acc)}
+:root[data-skin=editorial] .how h4{color:var(--ink);text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+:root[data-skin=editorial] .bullets li::marker{color:var(--accText)}
+:root[data-skin=editorial] .qa dt{font-weight:700}
+:root[data-skin=editorial] .qa dd,:root[data-skin=editorial] .ask li{border-bottom-color:var(--ink)}
+:root[data-skin=editorial] .ask span{color:var(--muted)}
+:root[data-skin=editorial] .rel a,:root[data-skin=editorial] .hl a{border-bottom:2px solid var(--ink)}
+:root[data-skin=editorial] .rel a:hover,:root[data-skin=editorial] .hl a:hover{background:var(--tint)}
+:root[data-skin=editorial] .rel a:hover span:first-child,:root[data-skin=editorial] .hl a:hover b{text-decoration:none}
+:root[data-skin=editorial] .rel a span.m,:root[data-skin=editorial] .hl a span.m,:root[data-skin=editorial] .hl a i,:root[data-skin=editorial] .hl .x{color:var(--muted)}
+:root[data-skin=editorial] .hl .hr{border-bottom:2px solid var(--ink)}
+:root[data-skin=editorial] .hl .hr a{border-bottom:0}
+:root[data-skin=editorial] .find{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+:root[data-skin=editorial] .faq details,:root[data-skin=editorial] .myths .my{border-bottom:2px solid var(--ink)}
+:root[data-skin=editorial] .faq summary{font-family:var(--c);font-size:24px;text-transform:uppercase;font-weight:600}
+:root[data-skin=editorial] .keep{border-top:3px solid var(--ink)}
+:root[data-skin=editorial] .codel{border:2px solid var(--ink);border-radius:0;background:var(--face)}
+:root[data-skin=editorial] .files a{border-bottom:2px solid var(--ink)}
+:root[data-skin=editorial] .files code{color:var(--accText)}
+:root[data-skin=editorial] .files span{color:var(--muted)}
+:root[data-skin=editorial] .state .go{margin-top:22px}
+:root[data-skin=editorial] .doit>.btn,:root[data-skin=editorial] .keepit>.btn{min-height:52px}
+
+/* Toasts, share card, saved scenarios, Hindi */
+:root[data-skin=editorial] #tb-notice{border-radius:0}
+:root[data-skin=editorial] .eg-box{border:3px solid var(--ink);border-radius:0;background:var(--bg)}
+:root[data-skin=editorial] .eg-prev{border:2px solid var(--ink)}
+:root[data-skin=editorial] .eg-scen-list>li,:root[data-skin=editorial] .eg-cmp th,:root[data-skin=editorial] .eg-cmp td{border-bottom-color:var(--hair)}
+:root[data-skin=editorial] .eg-scen-list>li{border-bottom:2px solid var(--ink)}
+:root[data-skin=editorial] .eg-cmp thead th{border-bottom:3px solid var(--ink)}
+:root[data-skin=editorial] .eg-warnbar{border:3px solid var(--red)}
+:root[data-skin=editorial] .tfav,:root[data-skin=editorial] #tfav{color:var(--ink)}
+:root[data-skin=editorial] #tfav{min-height:44px}
+:root[data-skin=editorial] #tfav span,:root[data-skin=editorial] .tlang a{font-weight:600}
+:root[data-skin=editorial] .tlang a{min-height:44px;display:inline-flex;align-items:center}
+:root[data-skin=editorial] .hi-page h1,:root[data-skin=editorial] .hi-page h2,:root[data-skin=editorial] .hi-page h3,:root[data-skin=editorial] .hi-page .nm,:root[data-skin=editorial] .hi-page .tcards b,:root[data-skin=editorial] .hi-page .fs legend,:root[data-skin=editorial] .hi-page .verdict{text-transform:none;letter-spacing:0;line-height:1.15}
+:root[data-skin=editorial][lang=hi] h1,:root[data-skin=editorial][lang=hi] .hero h1{line-height:1.1}
+:root[data-skin=editorial] .hi-page h1{font-size:clamp(38px,7vw,84px)}
+@media(max-width:640px){
+:root[data-skin=editorial] .bar{padding:6px 0}
+:root[data-skin=editorial] .hero{padding-top:24px}
+:root[data-skin=editorial] .calc form{padding:4px 16px 20px}
+:root[data-skin=editorial] .out{padding:18px}
+:root[data-skin=editorial] .out .cmp2>div+div{border-left:2px solid var(--onAcc);border-top:0}
+:root[data-skin=editorial] .out .cmp2>div{padding:14px}
+:root[data-skin=editorial] .out .cmp2>div+div{margin-top:-2px}
+}
+:root[data-skin=editorial] .btn:disabled,:root[data-skin=editorial] .lnk:disabled{opacity:1}
+:root[data-skin=editorial] .lnk:disabled{color:var(--muted);text-decoration-style:dashed}
+/* Chips, tags and boxes that tool pages style with their own rounded corners */
+:root[data-skin=editorial] [class*=chip],:root[data-skin=editorial] [class*=pill],:root[data-skin=editorial] [class*=-tag],:root[data-skin=editorial] .chg-st,:root[data-skin=editorial] .my-chips button,:root[data-skin=editorial] .lang-sw a,:root[data-skin=editorial] .lang-sw span,:root[data-skin=editorial] .fguide-tags span,:root[data-skin=editorial] .cf-pan,:root[data-skin=editorial] .cg-ex>div,:root[data-skin=editorial] .cg-try,:root[data-skin=editorial] .cg-score,:root[data-skin=editorial] .pt-brief,:root[data-skin=editorial] .doc-box{border-radius:0}
+:root[data-skin=editorial] .cal-chip,:root[data-skin=editorial] .chg-chip,:root[data-skin=editorial] .learn-chip,:root[data-skin=editorial] .ask-chip,:root[data-skin=editorial] .my-chips button,:root[data-skin=editorial] .lang-sw a,:root[data-skin=editorial] .lang-sw span{border:2px solid var(--ink);font-weight:600;min-height:44px}
+:root[data-skin=editorial] .cal-tag,:root[data-skin=editorial] .learn-tag,:root[data-skin=editorial] .chg-st,:root[data-skin=editorial] .doc-tag,:root[data-skin=editorial] .doc-conf{border:2px solid var(--ink);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+@media(max-width:960px){:root[data-skin=editorial] .links>a.m1{display:none}}
+@media(max-width:640px){:root[data-skin=editorial] .links>a.m2{display:none}:root[data-skin=editorial] .links{flex-wrap:nowrap}:root[data-skin=editorial] .links>a,:root[data-skin=editorial] .menu summary{padding:0 4px}:root[data-skin=editorial] .logo{font-size:18px;gap:6px}:root[data-skin=editorial] .yr{max-width:78px}}
+@media(max-width:380px){:root[data-skin=editorial] .links>a.m3{display:none}:root[data-skin=editorial] .logo svg{width:24px}}
+@media(max-width:640px){:root[data-skin=editorial] .links>a{display:none}:root[data-skin=editorial] .links{margin-left:auto;gap:6px}:root[data-skin=editorial] .menu summary{border:2px solid var(--ink);padding:0 10px;min-width:44px;background:var(--paper)}}
+
+/* SKIN: soft ("Soft cards"). Contract: see _src/SKINS.md. Friendly violet palette, big radii, pill nav and buttons, a
+   coloured hero block and tinted chips. Every rule is scoped under :root[data-skin=soft]; dark variables sit in BOTH
+   :root[data-skin=soft][data-theme=dark] and the prefers-color-scheme block (same values). No external URLs, no new
+   fonts (the site's Barlow only). Print is not restyled (it stays as classic). Appended to site.css by build.py.
+   Contrast (WCAG ratio): light ink on page 14.9, muted on card 6.8, button text on accent 7.2, accent text on card 7.2,
+   green on card 6.6, field border on card 4.1; dark ink on page 15.6, muted on card 7.0, button text on accent 7.7,
+   accent text on card 8.1, green on card 9.1, field border on card 4.1 (see the report for the full list). */
+:root[data-skin=soft]{--bg:#F4F2FF;--face:#FFFFFF;--ink:#1E1B3A;--muted:#5A5780;--rule:#7D79A8;--hair:#E6E1FA;--line:#DDD8F5;--tint:#E7E2FF;--acc:#5338D6;--accText:#5338D6;--green:#0B6B3A;--red:#B42318;--paper:#FFFFFF;--onInk:#F4F2FF;--onAcc:#FFFFFF;--r:16px;--shadow:0 2px 0 rgba(83,56,214,.08),0 12px 32px rgba(83,56,214,.10);color-scheme:light;--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%231E1B3A' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E")}
+:root[data-skin=soft][data-theme=dark]{--bg:#14122A;--face:#1E1B3F;--ink:#EEEBFF;--muted:#A9A5D6;--rule:#7C78B8;--hair:#2B2760;--line:#3A3670;--tint:#2C2766;--acc:#A99CFF;--accText:#B7ADFF;--green:#5FD79A;--red:#FF8F85;--paper:#252150;--onInk:#14122A;--onAcc:#14122A;--r:16px;--shadow:none;color-scheme:dark;--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%23EEEBFF' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E")}
+@media(prefers-color-scheme:dark){:root[data-skin=soft]:not([data-theme=light]){--bg:#14122A;--face:#1E1B3F;--ink:#EEEBFF;--muted:#A9A5D6;--rule:#7C78B8;--hair:#2B2760;--line:#3A3670;--tint:#2C2766;--acc:#A99CFF;--accText:#B7ADFF;--green:#5FD79A;--red:#FF8F85;--paper:#252150;--onInk:#14122A;--onAcc:#14122A;--r:16px;--shadow:none;color-scheme:dark;--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%23EEEBFF' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E")}}
+:root[data-skin=soft] body{font-family:var(--f)}
+:root[data-skin=soft] h1{font-size:clamp(36px,5vw,60px);line-height:1.05;letter-spacing:-.01em;max-width:none}
+:root[data-skin=soft] .bp h1{font-size:clamp(36px,5vw,60px);line-height:1.05;max-width:20ch}
+:root[data-skin=soft] .hero h1{font-size:clamp(40px,6.4vw,72px);line-height:1.02;max-width:16ch}
+:root[data-skin=soft] h2,:root[data-skin=soft] h3{letter-spacing:-.01em}
+:root[data-skin=soft] .lede{color:var(--muted)}
+:root[data-skin=soft] .hero .lede{color:inherit}
+:root[data-skin=soft] .hi-page h1,:root[data-skin=soft] .hi-page h2,:root[data-skin=soft] .hi-page h3{letter-spacing:0}
+:root[data-skin=soft] .hi-page h1{line-height:1.3}
+:root[data-skin=soft] .hi-page .hero h1{line-height:1.25}
+:root[data-skin=soft] .plate,:root[data-skin=soft] .calc form,:root[data-skin=soft] .out,:root[data-skin=soft] .mp,:root[data-skin=soft] .look .lp,:root[data-skin=soft] .sheet,:root[data-skin=soft] .datasheet{background:var(--face);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow)}
+:root[data-skin=soft] .sheet{padding:4px 22px}
+:root[data-skin=soft] .datasheet{overflow:hidden}
+:root[data-skin=soft] .plate.scale{box-shadow:none}
+:root[data-skin=soft] .calc form{padding:8px 24px 24px}
+:root[data-skin=soft] .out{padding:24px}
+:root[data-skin=soft] .fx2 input,:root[data-skin=soft] .q,:root[data-skin=soft] select,:root[data-skin=soft] .more,:root[data-skin=soft] .fld input,:root[data-skin=soft] .fld select,:root[data-skin=soft] .fld textarea{border-color:var(--rule)}
+:root[data-skin=soft] a{text-underline-offset:3px}
+:root[data-skin=soft] .crumb{font-size:14.5px}
+:root[data-skin=soft] .crumb a{color:var(--accText)}
+:root[data-skin=soft] .skip{border-radius:99px;border-color:var(--accText)}
+:root[data-skin=soft] :focus-visible{outline:3px solid var(--accText);outline-offset:2px}
+:root[data-skin=soft] .fld input:focus,:root[data-skin=soft] .fld textarea:focus,:root[data-skin=soft] .fld select:focus,:root[data-skin=soft] .fx2 input:focus,:root[data-skin=soft] .q:focus-within{outline:3px solid var(--accText);outline-offset:1px;border-color:var(--accText);box-shadow:none}
+:root[data-skin=soft] .q:focus-within input,:root[data-skin=soft] .q input:focus-visible{outline:0}
+:root[data-skin=soft] select:focus-visible,:root[data-skin=soft] .more:focus-visible{outline:3px solid var(--accText);outline-offset:2px}
+:root[data-skin=soft] .look summary:focus-visible,:root[data-skin=soft] .theme:focus-visible{outline:3px solid var(--accText);outline-offset:2px}
+:root[data-skin=soft] .bar{padding:14px 0;gap:14px}
+:root[data-skin=soft] .logo{font-size:20px;min-height:44px}
+:root[data-skin=soft] .logo svg rect{fill:var(--acc)}
+:root[data-skin=soft] .logo svg path[stroke="#fff"],:root[data-skin=soft] .logo svg path[stroke="#FF4A00"]{stroke:var(--onAcc)}
+:root[data-skin=soft] .links{gap:2px;padding:4px;background:var(--face);border:1px solid var(--line);border-radius:99px;box-shadow:var(--shadow);font-size:15px}
+:root[data-skin=soft] .links>a{line-height:40px;padding:0 12px;border-radius:99px;text-decoration:none}
+:root[data-skin=soft] .links .menu summary{min-height:40px;padding:0 12px;border-radius:99px}
+:root[data-skin=soft] .links>a:hover,:root[data-skin=soft] .links .menu summary:hover,:root[data-skin=soft] .menu[open] summary{background:var(--tint);text-decoration:none}
+:root[data-skin=soft] .links>a.mine{background:var(--acc);color:var(--onAcc)}
+:root[data-skin=soft] .links>a.mine:hover{background:var(--acc);filter:brightness(1.12)}
+:root[data-skin=soft] .links .mine b{color:var(--onAcc)}
+:root[data-skin=soft] .links>a:focus-visible,:root[data-skin=soft] .menu summary:focus-visible{outline-offset:0}
+:root[data-skin=soft] .yr{border-color:var(--rule);border-radius:99px;background:var(--paper);height:36px}
+:root[data-skin=soft] .yr:hover,:root[data-skin=soft] .theme:hover,:root[data-skin=soft] .look summary:hover,:root[data-skin=soft] .look[open] summary{border-color:var(--accText);background:var(--tint)}
+:root[data-skin=soft] .theme,:root[data-skin=soft] .look summary{width:36px;height:36px;border-color:var(--rule);background:var(--paper)}
+:root[data-skin=soft] .lkg i{background:var(--ink)}
+:root[data-skin=soft] .lkg i:nth-child(2){background:var(--acc)}
+:root[data-skin=soft] .lkg i:nth-child(3){background:var(--muted)}
+:root[data-skin=soft] .mp{padding:24px 26px}
+:root[data-skin=soft] .mp b{color:var(--muted)}
+:root[data-skin=soft] .mp a{padding:7px 8px;margin:0 -8px;border-radius:12px}
+:root[data-skin=soft] .mp a:hover{background:var(--tint);text-decoration:none}
+:root[data-skin=soft] .look .lp{padding:8px}
+:root[data-skin=soft] .lk{border-radius:14px}
+:root[data-skin=soft] .lk:hover{background:var(--tint)}
+:root[data-skin=soft] .lk:has(input:checked){background:var(--tint)}
+:root[data-skin=soft] .lk .sw{border-color:var(--rule);border-radius:8px}
+:root[data-skin=soft] .lk:has(input:focus-visible){outline:3px solid var(--accText);outline-offset:-3px}
+:root[data-skin=soft] .yrnote{background:var(--tint);border-bottom:0}
+:root[data-skin=soft] .btn,:root[data-skin=soft] .lnk.btn{border-radius:99px;background:var(--acc);color:var(--onAcc);font-weight:700;border:1px solid var(--acc)}
+:root[data-skin=soft] .btn.acc{background:var(--acc);color:var(--onAcc)}
+:root[data-skin=soft] .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+:root[data-skin=soft] .btn[aria-pressed=true]{background:var(--tint);color:var(--ink);border:1px solid var(--accText)}
+:root[data-skin=soft] .btn:hover{filter:brightness(1.1)}
+:root[data-skin=soft] .btn.ghost:hover,:root[data-skin=soft] .btn[aria-pressed=true]:hover{background:var(--tint);filter:none}
+:root[data-skin=soft] .btn:disabled{filter:none}
+:root[data-skin=soft] .lnk{color:var(--accText)}
+:root[data-skin=soft] .res .hid .lnk{color:var(--muted)}
+:root[data-skin=soft] .pill{border-radius:99px;border-color:var(--rule)}
+@media(prefers-reduced-motion:no-preference){
+:root[data-skin=soft] .btn,:root[data-skin=soft] .links>a,:root[data-skin=soft] .tcards a,:root[data-skin=soft] .it{transition:background .15s,transform .15s,filter .15s}
+:root[data-skin=soft] .tcards a:hover{transform:translateY(-2px)}
+}
+:root[data-skin=soft] .fld{border-bottom-color:var(--hair);padding:11px 0}
+:root[data-skin=soft] .fld label{font-weight:600}
+:root[data-skin=soft] .fld label small{font-weight:400}
+:root[data-skin=soft] .fld input[type=text],:root[data-skin=soft] .fld input[type=date],:root[data-skin=soft] .fld input[type=number],:root[data-skin=soft] .fld input[type=search],:root[data-skin=soft] .fld input[type=password],:root[data-skin=soft] .fld input:not([type]),:root[data-skin=soft] .fld select{height:46px;border-radius:14px;background:var(--paper);border:1px solid var(--rule)}
+:root[data-skin=soft] .fld textarea{border-radius:14px;background:var(--paper);border:1px solid var(--rule)}
+:root[data-skin=soft] .fld select{padding-left:14px;background-image:var(--chev);background-repeat:no-repeat;background-position:right 14px center}
+:root[data-skin=soft] .fld input::placeholder{color:var(--muted);opacity:1}
+:root[data-skin=soft] input[type=checkbox],:root[data-skin=soft] input[type=radio],:root[data-skin=soft] .fld.ck input,:root[data-skin=soft] .pr .pk input,:root[data-skin=soft] .pr .pk0{accent-color:var(--acc)}
+:root[data-skin=soft] .fs legend{display:inline-block;width:auto;max-width:100%;border:0;background:var(--tint);color:var(--ink);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:9px 16px;border-radius:99px;margin:22px 0 6px;line-height:1.2}
+:root[data-skin=soft] .hi-page .fs legend{letter-spacing:0;text-transform:none;font-size:15px}
+:root[data-skin=soft] .fs p{color:var(--muted)}
+:root[data-skin=soft] .seg{border-radius:99px;border-color:var(--rule);background:var(--paper)}
+:root[data-skin=soft] .seg button{border-right-color:var(--rule);height:42px;font-weight:600}
+:root[data-skin=soft] .seg button[aria-pressed=true]{background:var(--ink);color:var(--onInk)}
+:root[data-skin=soft] .seg button:focus-visible{outline-offset:-3px}
+:root[data-skin=soft] .opt2{border-top:0;border-bottom:1px solid var(--hair);margin-top:0}
+:root[data-skin=soft] .opt2 summary{min-height:52px;align-items:center;padding:6px 0;font-size:17px}
+:root[data-skin=soft] .opt2 summary:before{color:var(--accText)}
+:root[data-skin=soft] .opt2[open]{border-bottom-color:var(--line)}
+:root[data-skin=soft] .hint,:root[data-skin=soft] .stn,:root[data-skin=soft] .how .mine{background:var(--tint);border-left:0;border-radius:16px;padding:14px 16px}
+:root[data-skin=soft] .stn{margin-top:10px}
+:root[data-skin=soft] .fhint{color:var(--accText)}
+:root[data-skin=soft] .tog s{background:var(--rule)}
+:root[data-skin=soft] .tog[aria-pressed=true] s{background:var(--acc)}
+:root[data-skin=soft] .tog s:after{background:var(--paper)}
+:root[data-skin=soft] .tog[aria-pressed=true] s:after{background:var(--paper)}
+:root[data-skin=soft] .out h2{color:var(--muted)}
+:root[data-skin=soft] .verdict{letter-spacing:-.01em}
+:root[data-skin=soft] .verdict em{color:var(--accText)}
+:root[data-skin=soft] .cmp2{border-top:0;gap:12px;margin-top:18px}
+:root[data-skin=soft] .cmp2>div,:root[data-skin=soft] .cmp2>div+div{padding:16px 18px;border:1px solid var(--line);border-left:1px solid var(--line);border-radius:20px;background:var(--face)}
+:root[data-skin=soft] .cmp2 .win{border:2px solid var(--green);background:var(--tint);padding:15px 17px}
+:root[data-skin=soft] .cmp2>div>b{letter-spacing:-.01em}
+:root[data-skin=soft] .cmp2 .win>b{color:var(--green)}
+:root[data-skin=soft] .bar2,:root[data-skin=soft] .bars i{border-radius:99px;background:var(--line)}
+:root[data-skin=soft] .bar2 i{background:var(--ink)}
+:root[data-skin=soft] .bars s{border-radius:99px}
+:root[data-skin=soft] .go2 a,:root[data-skin=soft] .tgrp .sec h2 a{color:var(--accText)}
+:root[data-skin=soft] .tdl{border-top:1px solid var(--line)}
+:root[data-skin=soft] .work{border-top-color:var(--line)}
+:root[data-skin=soft] .work summary,:root[data-skin=soft] .find summary,:root[data-skin=soft] .myths summary{color:var(--accText)}
+:root[data-skin=soft] .tt thead th,:root[data-skin=soft] .be thead th,:root[data-skin=soft] .stab thead th{border-bottom:2px solid var(--line);color:var(--muted)}
+:root[data-skin=soft] .tt tfoot td{border-top:2px solid var(--ink)}
+:root[data-skin=soft] .be td.n{color:var(--green)}
+:root[data-skin=soft] .stab td.n{color:var(--accText)}
+:root[data-skin=soft] .tt tr.hi td{box-shadow:inset 0 -2px 0 var(--accText);background:var(--tint)}
+:root[data-skin=soft] .ok{color:var(--green)}
+:root[data-skin=soft] .bad{color:var(--red)}
+:root[data-skin=soft] .sec{border-bottom:1px solid var(--line);padding:30px 0 10px}
+:root[data-skin=soft] .sec h2{font-size:28px;line-height:1.15}
+:root[data-skin=soft] .cols h2,:root[data-skin=soft] .side h2,:root[data-skin=soft] .sp h2,:root[data-skin=soft] .prose h2{border-bottom:1px solid var(--line)}
+:root[data-skin=soft] .cols h2{font-size:26px}
+:root[data-skin=soft] .letter{border-bottom:1px solid var(--line)}
+:root[data-skin=soft] .it{border-bottom-color:var(--hair)}
+:root[data-skin=soft] .head{border-bottom:2px solid var(--line)}
+:root[data-skin=soft] .it.hot{box-shadow:inset 4px 0 0 var(--acc)}
+:root[data-skin=soft] .tags .new,:root[data-skin=soft] .countdown b,:root[data-skin=soft] .stab td.n{color:var(--accText)}
+:root[data-skin=soft] .tags .dl{color:var(--ink)}
+:root[data-skin=soft] .flag{border-radius:99px;padding:3px 12px;border-color:var(--rule)}
+:root[data-skin=soft] .flag.hot{background:var(--acc);border-color:var(--acc);color:var(--onAcc)}
+:root[data-skin=soft] .flag.both{border-color:var(--green);color:var(--green)}
+:root[data-skin=soft] .dial,:root[data-skin=soft] .facts div,:root[data-skin=soft] .facts div:nth-child(odd){border-color:var(--line)}
+:root[data-skin=soft] .dial{background:var(--tint);border-right:1px solid var(--line)}
+:root[data-skin=soft] .dial small,:root[data-skin=soft] .dial p{color:var(--muted)}
+:root[data-skin=soft] .facts{background:var(--face)}
+:root[data-skin=soft] .steps li{border-bottom-color:var(--hair);align-items:start;gap:0 4px}
+:root[data-skin=soft] .steps li:before,:root[data-skin=soft] .how .steps li:before{width:34px;height:34px;border-radius:50%;background:var(--tint);color:var(--accText);display:grid;place-items:center;font-size:19px;font-family:var(--f);font-weight:700}
+:root[data-skin=soft] .how{border-bottom-color:var(--line)}
+:root[data-skin=soft] .keep{border-top-color:var(--line)}
+:root[data-skin=soft] .faq details{background:var(--face);border:1px solid var(--line);border-radius:20px;padding:4px 20px;margin:10px 0}
+:root[data-skin=soft] .faq summary{min-height:48px;display:flex;align-items:center}
+:root[data-skin=soft] .faq details[open] summary{color:var(--accText)}
+:root[data-skin=soft] .faq details p{padding-bottom:12px}
+:root[data-skin=soft] .find{border-color:var(--line)}
+:root[data-skin=soft] .rel a,:root[data-skin=soft] .hl a,:root[data-skin=soft] .hl .hr,:root[data-skin=soft] .qa dd,:root[data-skin=soft] .ask li,:root[data-skin=soft] .strow,:root[data-skin=soft] .my{border-color:var(--hair)}
+:root[data-skin=soft] .rel a:hover{background:var(--tint)}
+:root[data-skin=soft] .fx{background:var(--bg);border-bottom:1px solid var(--line)}
+:root[data-skin=soft] .q{border-radius:99px;background:var(--face);padding:0 20px;height:48px}
+:root[data-skin=soft] select,:root[data-skin=soft] .more{border-radius:99px;height:48px;background-color:var(--face);padding-left:18px}
+:root[data-skin=soft] .more b{color:var(--accText)}
+:root[data-skin=soft] select.on{border-color:var(--accText)}
+:root[data-skin=soft] .fx2 input{border-radius:99px;padding:0 22px;height:52px;background:var(--face)}
+:root[data-skin=soft] .key{border-radius:99px;padding:0 16px 0 12px;min-height:40px;box-shadow:none;background:var(--face)}
+:root[data-skin=soft] .key[aria-pressed=true]{background:var(--tint);border-color:var(--accText)}
+:root[data-skin=soft] .key[aria-pressed=true] i{background:var(--acc);box-shadow:0 0 0 3px var(--tint)}
+:root[data-skin=soft] .panel{border-top-color:var(--line)}
+:root[data-skin=soft] .opt{padding:6px 10px;border-radius:99px;border:1px solid transparent;color:var(--muted)}
+:root[data-skin=soft] .opt.on{background:var(--tint);color:var(--ink);border-color:var(--accText)}
+:root[data-skin=soft] .topics{border-bottom:0;gap:8px;padding:16px 0 8px}
+:root[data-skin=soft] .topics button{padding:8px 16px;border:1px solid var(--rule);border-radius:99px;background:var(--face);color:var(--ink);min-height:40px}
+:root[data-skin=soft] .topics button.on{background:var(--tint);border-color:var(--accText);color:var(--ink)}
+:root[data-skin=soft] .res{color:var(--muted)}
+:root[data-skin=soft] .sv:hover,:root[data-skin=soft] .sv:focus-visible,:root[data-skin=soft] .sv[aria-pressed=true]{color:var(--accText)}
+:root[data-skin=soft] .tcards{gap:16px}
+:root[data-skin=soft] .tcards a{display:flex;flex-direction:column;gap:2px;padding:20px 22px;background:var(--face);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow)}
+:root[data-skin=soft] .tcards a:before{content:"\20B9";content:"\20B9" / "";width:44px;height:44px;border-radius:50%;background:var(--tint);color:var(--accText);display:grid;place-items:center;font-weight:700;font-size:20px;margin-bottom:10px}
+:root[data-skin=soft] .tcards a:hover{border-color:var(--accText)}
+:root[data-skin=soft] .tcards b{font-size:17px}
+:root[data-skin=soft] .tgrp .sec{border-bottom:0;padding-bottom:4px}
+:root[data-skin=soft] .band.dark{margin:44px max(2vw,10px) 0;border-radius:32px;background:var(--acc);color:var(--onAcc)}
+:root[data-skin=soft] .dark .muted,:root[data-skin=soft] .dark a{color:var(--onAcc)}
+:root[data-skin=soft] .dark .btn{background:var(--onAcc);color:var(--acc);border-color:var(--onAcc)}
+:root[data-skin=soft] .dark .btn.ghost{background:transparent;color:var(--onAcc);border-color:var(--onAcc)}
+:root[data-skin=soft] .dark :focus-visible{outline-color:var(--onAcc)}
+:root[data-skin=soft] .hero{margin-top:12px;padding:clamp(24px,4.5vw,52px);background:var(--acc);color:var(--onAcc);border-radius:32px}
+:root[data-skin=soft] .hero .go2 a{color:var(--onAcc)}
+:root[data-skin=soft] .hero .plate{color:var(--ink);margin-top:26px}
+:root[data-skin=soft] .hero .plate :focus-visible{outline-color:var(--accText)}
+:root[data-skin=soft] .hero :focus-visible{outline-color:var(--onAcc)}
+:root[data-skin=soft] .hero .plate :focus-visible{outline-color:var(--accText)}
+:root[data-skin=soft] .hero .rail{border-top-color:var(--onAcc)}
+:root[data-skin=soft] .hero .rail button{color:var(--onAcc);border-right-color:color-mix(in srgb,var(--onAcc) 40%,transparent)}
+:root[data-skin=soft] .hero .rail span,:root[data-skin=soft] .hero .rail em{color:var(--onAcc)}
+:root[data-skin=soft] .hero .rail button:before{background:var(--acc);border-color:var(--onAcc)}
+:root[data-skin=soft] .hero .rail button.today:before,:root[data-skin=soft] .hero .rail button[aria-pressed=true]:before{background:var(--onAcc);border-color:var(--onAcc)}
+:root[data-skin=soft] .hero .rail button[aria-pressed=true] em{text-decoration:underline;text-underline-offset:3px}
+:root[data-skin=soft] .hero .countdown b{color:var(--onAcc)}
+:root[data-skin=soft] .cal-chip,:root[data-skin=soft] .chg-chip,:root[data-skin=soft] .learn-chip,:root[data-skin=soft] .ask-chip,:root[data-skin=soft] .adv-chip,:root[data-skin=soft] .my-chips button{border-radius:99px;border-color:var(--rule);background:var(--face)}
+:root[data-skin=soft] .cal-chip[aria-pressed=true],:root[data-skin=soft] .chg-chip[aria-pressed=true],:root[data-skin=soft] .learn-chip[aria-pressed=true],:root[data-skin=soft] .my-chips button[aria-pressed=true]{background:var(--acc);color:var(--onAcc);border-color:var(--acc)}
+:root[data-skin=soft] .cal-add,:root[data-skin=soft] .learn-add{border-radius:99px;border-color:var(--rule);color:var(--accText)}
+:root[data-skin=soft] .cal-tag,:root[data-skin=soft] .learn-tag,:root[data-skin=soft] .chg-st{border-radius:99px;border-color:var(--rule)}
+:root[data-skin=soft] .cal-next{background:var(--tint)}
+:root[data-skin=soft] .cal-next .cal-nd{color:var(--accText)}
+:root[data-skin=soft] .cal-m h2{border-bottom:1px solid var(--line)}
+:root[data-skin=soft] .cal-i{border-bottom-color:var(--hair)}
+:root[data-skin=soft] .cal-dt{background:var(--tint);border-radius:16px;padding:8px 4px;align-self:start}
+:root[data-skin=soft] .cal-dt b{color:var(--ink)}
+:root[data-skin=soft] .cal-dt i{color:var(--muted)}
+:root[data-skin=soft] .cal-meta a{color:var(--accText)}
+:root[data-skin=soft] .cg-try,:root[data-skin=soft] .guide-short,:root[data-skin=soft] .lang-card,:root[data-skin=soft] .my-start,:root[data-skin=soft] .my-prev,:root[data-skin=soft] .my-inline,:root[data-skin=soft] .doc-act,:root[data-skin=soft] .learn-round,:root[data-skin=soft] .pr-top{border-color:var(--line);border-radius:20px}
+:root[data-skin=soft] .my-inline input[type=text],:root[data-skin=soft] .my-trf input,:root[data-skin=soft] .my-yr select,:root[data-skin=soft] .ask-lang select,:root[data-skin=soft] .adv-q input,:root[data-skin=soft] .learn-find,:root[data-skin=soft] .doc-row input[type=password],:root[data-skin=soft] .pt-ta,:root[data-skin=soft] .pt-code{border-radius:14px;background:var(--paper)}
+:root[data-skin=soft] .learn-opt{border-radius:14px}
+:root[data-skin=soft] .tb-priv a{color:var(--accText)}
+:root[data-skin=soft] footer{border-top-color:var(--line)}
+:root[data-skin=soft] footer a{color:var(--accText)}
+:root[data-skin=soft] .sitemap a{color:var(--ink)}
+:root[data-skin=soft] .tscroll:focus-visible{outline:3px solid var(--accText)}
+:root[data-skin=soft] #tb-notice{border-radius:16px}
+@media(max-width:640px){
+:root[data-skin=soft] h1,:root[data-skin=soft] .bp h1{font-size:clamp(30px,9vw,40px)}
+:root[data-skin=soft] .hero h1{font-size:clamp(34px,10vw,44px)}
+:root[data-skin=soft] .bar{flex-wrap:wrap;gap:8px}
+:root[data-skin=soft] .links{border-radius:26px;justify-content:space-between;width:100%;margin-left:0;flex-wrap:nowrap;gap:0}
+:root[data-skin=soft] .links>a{padding:0 9px}
+:root[data-skin=soft] .links .menu summary{padding:0 9px}
+:root[data-skin=soft] .theme,:root[data-skin=soft] .look summary{flex:none}
+:root[data-skin=soft] .links>a{line-height:44px}
+:root[data-skin=soft] .links .menu summary{min-height:44px}
+:root[data-skin=soft] .theme,:root[data-skin=soft] .look summary{width:44px;height:44px}
+:root[data-skin=soft] .yr{height:44px;max-width:82px;padding:0 8px}
+:root[data-skin=soft] .calc form{padding:4px 16px 16px}
+:root[data-skin=soft] .out{padding:18px}
+:root[data-skin=soft] .sheet{padding:2px 16px}
+:root[data-skin=soft] .hero{border-radius:24px;padding:22px 18px}
+:root[data-skin=soft] .band.dark{border-radius:24px;margin-left:8px;margin-right:8px}
+:root[data-skin=soft] .btn,:root[data-skin=soft] .key,:root[data-skin=soft] .opt,:root[data-skin=soft] .topics button,:root[data-skin=soft] .cal-chip,:root[data-skin=soft] .chg-chip,:root[data-skin=soft] .learn-chip,:root[data-skin=soft] .ask-chip,:root[data-skin=soft] .adv-chip,:root[data-skin=soft] .my-chips button,:root[data-skin=soft] .cal-add,:root[data-skin=soft] .learn-add{min-height:44px}
+:root[data-skin=soft] .seg{border-radius:20px}
+:root[data-skin=soft] .seg button{min-height:44px}
+:root[data-skin=soft] .tcards a{padding:18px}
+:root[data-skin=soft] .faq details{padding:2px 16px}
+:root[data-skin=soft] .mp{padding:18px}
+:root[data-skin=soft] .cal-dt{padding:6px 2px}
+}

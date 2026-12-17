@@ -71,8 +71,8 @@ Section numbers below are the 2025 Act's unless marked "old".
 |---|---|---|---|---|
 | 28 | Treaty withholding rates by country (dividends, interest, royalties, fees) from a TaxGuru table; blank cells say "check the treaty" | `dtaa-benefit-checker` `tools/biz_dtaa.py:14-24,226`; `static/t/bd-dtaa.js:26-47` | The text of each treaty (incometaxindia.gov.in treaty pages) and the protocol in force | Open. |
 | 29 | Article 11 interest ceilings: US, UK, Singapore, Canada, Australia 15%; UAE 12.5% | `nre-nro-calculator` `tools/nri_status.py:248-250`; `static/t/nri-acct.js:5` | Article 11 of each treaty | Open. |
-| 30 | Form 67 for 2025-26 income due by 31 March 2027 (end of the assessment year) | `foreign-tax-credit-calculator` `tools/nri_tax.py:131-134` | Rule 128 of the 1962 Rules as it stood for 2025-26 and the Rules, 2026 | Open: the page says to check. |
-| 31 | Form 44 (foreign tax credit, replacing Form 67) and Form 39 (arrears relief, replacing Form 10E) as the Rules, 2026 form numbers | calendar `tools/tax_calendar.py`, `tools/guides.py`, `tools/nri_tax.py`, `data/salary.py`, `data/more.py`, `data/business.py` | Rule 76 of the Rules, 2026 (as cited on `foreign-tax-credit-calculator`) | Open: not independently confirmed in this file. The calendar now matches the other pages and tells the reader to check the number on the portal. |
+| 30 | Form 67 (tax year 2025-26 and earlier) for 2025-26 income due by 31 March 2027, the end of the assessment year | `foreign-tax-credit-calculator` `tools/nri_tax.py:131-134` | Rule 128 of the 1962 Rules as it stood for 2025-26 and the Rules, 2026 | Open: the date is not confirmed; the page says to check it. That Form 67 applies to 2025-26 and earlier is not in doubt. |
+| 31 | Form 44 (foreign tax credit, replacing Form 67) and Form 39 (arrears relief, replacing Form 10E) as the Rules, 2026 form numbers | calendar `tools/tax_calendar.py`, `tools/guides.py`, `tools/nri_tax.py`, `data/salary.py`, `data/more.py`, `data/business.py` | Rule 76 of the Rules, 2026 (as cited on `foreign-tax-credit-calculator`) | Partly resolved 2026-12-17. Form 39: resolved. The e-filing portal page https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-forms (read 17 December 2026, FAQ 15 and 19) says section 157 of the 2025 Act gives relief for salary in advance or arrears, Form 10E was the form under the 1961 Act (section 89), and "The new Form no. 39 shall be applicable only for the relief claimed under the Income Tax act, 2025 and shall be applicable w.e.f. Tax Year 2026-27". Pages now say Form 39 for 2026-27 onwards and Form 10E for 2025-26 and earlier. Form 44: open; search listing of official Rule 76 page only; not opened. The foreign tax credit calculator and calendar now say Form 67 for 2025-26 and earlier and "Form 44 is reported to replace it from tax year 2026-27 (unconfirmed)". |
 
 ## 8. Filing, dates, notices and languages
 
@@ -86,9 +86,9 @@ Section numbers below are the 2025 Act's unless marked "old".
 
 ## Count
 
-**13 open rows (one partly resolved), 21 resolved rows** (34 rows). Updated 10 December 2026 after a fourth round of checks.
+**15 open rows (two partly resolved), 21 resolved rows** (36 rows; the number 31 is used twice, once in section 7 and once in section 8). Updated 17 December 2026: row 31 (section 7) partly resolved, Form 39 half.
 
-- Open rows (13): 14, 17 (partly), 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34.
+- Open rows (15): 14, 17 (partly), 24, 25, 26, 27, 28, 29, 30, 31 (section 7, partly: Form 44 half open), 31 (section 8), 32, 33, 34, 35.
 - Resolved rows (21): 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16, 18, 19, 20, 21, 22, 23.
 - The public page `verification-status` shows 12 open points, not 13: rows 25 and 26 (the Chit Funds Amendment Act) are one point there. Row 15 (NPS above 60%) is resolved here and no longer on the page.
 - Follow-up corrections for #3, #20 and #21 were made on 10 December 2026: the regime pages now say the old-regime choice is made in the return (rule 136), the ESOP deferral pages say 60 months from the end of the tax year (section 289(3)), and the property page gives section 83 for 54B.

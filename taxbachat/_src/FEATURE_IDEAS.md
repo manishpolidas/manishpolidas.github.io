@@ -90,3 +90,10 @@ Also built: the 8-step salary tax planner (pro-*), Fill from your documents, Sen
 - Ledger correction: round 5's deferred refund-interest-calculator already exists inside refund-estimator (tools/returns.py); do not build it again.
 - Deferred: listed-bond-and-debenture-tax-calculator (holding period and rate for listed bonds not in the repo).
 - Still to confirm: every non-income filing trigger threshold (VERIFY.md row 35; old 139(1) seventh proviso and Rule 12AB, now reported as section 263); whether director / unlisted shares are a duty to file (shown as "worth checking").
+
+### Round 13 (2026-12-17)
+- Verified: Form 39 (section 157) replaces Form 10E for arrears/advance salary relief from tax year 2026-27 (incometax.gov.in income-tax-forms FAQ 15 and 19, read 17 Dec 2026); every page now says Form 39 for 2026-27 onward and Form 10E for 2025-26 and earlier. VERIFY.md row 31 Form 39 half resolved.
+- Hedged everywhere: Form 44 (and Form 45) "reported to replace Form 67 from tax year 2026-27 (unconfirmed)"; Form 67 for 2025-26 and earlier.
+- Improved: the calculators' existing "Print or save as PDF" button now prints a summary (date, your inputs, result, "Information, not advice. Not an official computation or form" footer), forces a plain white palette in every look, shows only with JS; English and Hindi. About 29 calculator-style pages outside tools.js (salary pages, old-vs-new, salary-simulator) do not have it yet.
+- Rejected: Form 44/45 calculator (a form, not a sum; unconfirmed); more Hindi calculators (needs native review, VERIFY row 34).
+- Still open: Form 44/45 and Rule 76 (official page not reachable here); VERIFY row 30 Form 67 due date.

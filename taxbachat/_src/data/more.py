@@ -69,7 +69,7 @@ B = [
         steps=[
             ("NRIs: get a tax residency certificate", "To claim a treaty rate you need a residency certificate from the country you live in, plus Form 41, the declaration long known as Form 10F."),
             ("Give them to whoever pays you", "Your bank or the company paying you can then deduct TDS at the treaty rate, often 10% to 15% on interest and dividends, instead of the full rate."),
-            ("Residents: claim credit for foreign tax", "File Form 44 (Form 67 under the old rules) with proof of the tax paid abroad, within twelve months of the end of the tax year in which the income is taxed in India. Your return must be filed on time."),
+            ("Residents: claim credit for foreign tax", "File Form 67 for tax year 2025-26 and earlier (Form 44 is reported to replace it from tax year 2026-27 (unconfirmed)) with proof of the tax paid abroad, within twelve months of the end of the tax year in which the income is taxed in India. Your return must be filed on time."),
             ("Report foreign income and assets", "Show the foreign income in your return and, if you're ordinarily resident, list foreign assets in Schedule FA."),
         ],
         need=[
@@ -78,7 +78,7 @@ B = [
         ],
         watch=[
             "The credit can't exceed the Indian tax on the same income, and foreign tax you're disputing isn't credited until the dispute is settled.",
-            "Leave out Form 44 and the credit can be refused. A chartered accountant must verify it if the foreign tax is ₹1,00,000 or more.",
+            "Leave out the form (Form 67, or Form 44 as reported, unconfirmed) and the credit can be refused. A chartered accountant must verify it if the foreign tax is ₹1,00,000 or more.",
         ],
         refs=[
             ("Income-tax Act, 2025: sections 159 and 160", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),

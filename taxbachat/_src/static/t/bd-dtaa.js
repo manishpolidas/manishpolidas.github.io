@@ -27,7 +27,7 @@
         return {
           verdict: "Check the <em>" + TB.esc(c.name) + "</em> treaty for this income",
           sub: body,
-          hint: nr ? "A treaty can take this income out of India’s tax or limit it. Until you have read the article, plan for India’s rates." : "As a resident you pay India’s tax and claim credit for tax paid in " + TB.esc(c.name) + " (sections 159 and 160, Form 44).",
+          hint: nr ? "A treaty can take this income out of India’s tax or limit it. Until you have read the article, plan for India’s rates." : "As a resident you pay India’s tax and claim credit for tax paid in " + TB.esc(c.name) + " (sections 159 and 160; Form 67, or Form 44 as reported from 2026-27, unconfirmed).",
           html: "<ul class=\"bd-need\">" + papers.map(function (p) { return "<li>" + p + "</li>"; }).join("") + "</ul>",
           work: [["Kind of income", s, ""], ["India’s rate", ty.dnote, ""], ["Treaty rate", "Not given here: check the treaty", ""]],
           n: { dom: dom === null ? -1 : dom, treaty: -1 },
@@ -71,7 +71,7 @@
       } else {
         var cap = tr === null ? null : Math.min(tr, 100);
         var html = "<h3>How the credit works</h3><ul class=\"bd-need\"><li>India taxes this income if you are resident and ordinarily resident. " + TB.esc(c.name) + " may tax it too, up to the treaty rate.</li>" +
-          "<li>You get credit for the foreign tax, up to the Indian tax on the same income, by filing Form 44 (sections 159 and 160). Use the <a href=\"/taxbachat/foreign-tax-credit-calculator/\">foreign tax credit calculator</a>.</li></ul>";
+          "<li>You get credit for the foreign tax, up to the Indian tax on the same income, by filing Form 67 (sections 159 and 160; Form 44 is reported to replace it from tax year 2026-27 (unconfirmed)). Use the <a href=\"/taxbachat/foreign-tax-credit-calculator/\">foreign tax credit calculator</a>.</li></ul>";
         out.html = html;
         // A resident is taxed under India's own law: the treaty only caps the foreign tax India will credit.
         out.verdict = cap === null ? "As a resident you pay India’s tax; check the <em>" + TB.esc(c.name) + "</em> treaty for the credit limit" :

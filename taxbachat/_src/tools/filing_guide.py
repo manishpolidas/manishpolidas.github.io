@@ -806,7 +806,10 @@ def tools(ui):
                 "Leaving out the bank account check. A refund goes only to a validated account.",
                 "Filing and forgetting to e-verify. A return that is not verified within 30 days is treated as invalid.",
                 "Paying tax through the wrong challan. Self-assessment tax for tax year 2026-27 goes under that "
-                "year and that type."])),
+                "year and that type: in challan ITNS 280N, minor head 300 is self-assessment tax and 100 is advance "
+                "tax (for 2025-26 income, choose assessment year 2026-27). A payment under the wrong head or year is "
+                "not refunded through the portal: claim it in your return or ask your Assessing Officer. The CRN is "
+                "valid for 15 days (e-filing portal, e-Pay Tax and ITNS 280N FAQs)."])),
             ("Questions", ui.faq([
                 ("How long do I have to e-verify?", "30 days from filing, under a notification of 31 March 2024. If you "
                  "verify later, the return counts as filed on the day you verify, and a return never verified is treated "

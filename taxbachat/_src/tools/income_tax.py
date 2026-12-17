@@ -14,6 +14,23 @@ MEMO = ("Memorandum explaining the Finance Bill, 2026 (Budget of 1 February 2026
 SLABS = ("e-filing portal, ITR-2 FAQs: new-regime slabs from nil to ₹4 lakh up to 30% above ₹24 lakh, and the "
          "rebate for taxable income up to ₹12 lakh", "https://www.incometax.gov.in/iec/foportal/help/all-topics/"
          "e-filing-services/itr-2/itr-2-faqs")
+EPAY_FAQ = ("e-filing portal: e-Pay Tax FAQs (CRN valid 15 days; wrong payments; no refund under minor head 500)",
+            "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/e-pay-tax-faq")
+ITNS_FAQ = ("e-filing portal: create challan ITNS 280N FAQs (minor heads 100, 300, 400 and 500)",
+            "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/create-challan-through-pan-login-itns280n-faq")
+PAY_FAQ = ("e-filing portal: tax payments FAQs (choose AY 2026-27 for tax on 2025-26 income)", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/tax-payments-faq")
+# Plain checklist, not a form: see VERIFY.md, "Confirmed on the e-filing portal".
+PAY_ONLINE = [
+    "Use challan ITNS 280N in e-Pay Tax on the e-filing portal.",
+    "Pick the right minor head: 100 for advance tax, 300 for self-assessment tax, 400 for tax on regular "
+    "assessment, 500 for fees such as the late filing fee. Make one payment for each head.",
+    "For tax on 2025-26 income, choose assessment year 2026-27.",
+    "The CRN (the payment reference) is valid for 15 days. If you don’t pay by then, create a new one.",
+    "A payment under the wrong head or year is not refunded through the portal: claim it as tax paid in your "
+    "return, or ask your Assessing Officer to refund or adjust it.",
+    "Fees paid under head 500 are not refundable.",
+]
+
 NEW_ACT = ("Income Tax Department e-filing portal: objective and scope of the Income-tax Act, 2025 (tax year, "
            "section 202 for the new regime, section 58 for presumptive tax)",
            "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/objective-and-scope-new-act")
@@ -315,6 +332,8 @@ def _advance(ui):
                 "234B (now 424) adds 1% a month from 1 April until you pay. Work out both with the "
                 + ui.tool("interest-234-calculator", "interest calculator") + ".",
             ])),
+            ("How to pay tax online", ui.bullets(PAY_ONLINE) + "<p class=\"small\">From the e-filing portal’s FAQs on e-Pay "
+             "Tax, challan ITNS 280N and tax payments, read 17 December 2026. Listed under sources below.</p>"),
             ("A worked example", ui.steps([
                 ("The year’s tax", "Meera’s tax for 2026-27 comes to ₹2,50,000. Her employer will deduct ₹1,00,000 as "
                  "TDS on salary; the rest is tax on rent and capital gains. So ₹1,50,000 is due as advance tax."),
@@ -340,7 +359,7 @@ def _advance(ui):
                  "Keep the challan: you enter it in your return."),
             ])),
         ],
-        sources=[EFILE_FAQ, INT_FAQ, NEW_ACT],
+        sources=[EFILE_FAQ, INT_FAQ, EPAY_FAQ, ITNS_FAQ, PAY_FAQ, NEW_ACT],
         verified=VERIFIED,
     )
 

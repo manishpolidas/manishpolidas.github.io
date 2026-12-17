@@ -632,7 +632,7 @@ def tools(ui):
                 "Form 121 replaced Forms 15G and 15H from 1 April 2026 (rule 211 of the Income-tax Rules, 2026). It is for residents whose tax for the year will be nil.",
                 "Under 60, the dividend, interest and similar income it covers must also be within the basic exemption limit. At 60 or over, no such cap.",
                 "Give it at the start of the year to each payer, with your PAN. A declaration without a PAN is invalid.",
-                "From 1 April 2027, investors holding listed securities in demat can give one declaration to the depository, which passes it on. Not yet for 2026-27.",
+                "From 1 April 2027, investors holding listed securities in demat can give one declaration to the depository, which passes it on (reported; not on the e-filing help page). Not yet for 2026-27.",
                 f"See {ui.brk('form-15g-15h')}."])),
             ("Non-residents", ui.bullets([
                 "Dividends from Indian companies are taxed at 20% plus cess (section 207), whatever your other income, with no deduction allowed against them.",

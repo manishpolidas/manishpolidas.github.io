@@ -25,6 +25,8 @@ SRC_TCS = [
     SEC397,
 ]
 SRC_121 = [
+    ("e-filing portal: Income Tax Forms FAQs 11 to 14 (Form 121 replaces 15G and 15H; eligibility unchanged under section 393(6))",
+     "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-forms"),
     ("Income Tax Department: Rule 211 of the Income-tax Rules, 2026 (Form 121)", "https://www.incometaxindia.gov.in/w/rule-211-1"),
     ("Income Tax Department: Form 121 FAQs", "https://www.incometaxindia.gov.in/documents/d/guest/form-121-faqs"),
     ("Income Tax Department: Form 121", "https://incometaxindia.gov.in/documents/d/guest/fn-121"),
@@ -340,8 +342,8 @@ def tools(ui):
             ("Who can give it", ui.bullets([
                 "Residents only: individuals (any age) and HUFs. Companies, firms and non-residents can’t.",
                 "Your estimated tax for the whole year, on all your income, must be nil, after the rebate. In the new regime that means taxable income up to ₹12 lakh "
-                "for a resident, if none of it is taxed at special rates. The old Form 15G also required the income covered by the form to stay within the basic exemption limit; "
-                "whether Form 121 keeps that test should be checked on the form itself, so this page warns you.",
+                "for a resident, if none of it is taxed at special rates. Eligibility is unchanged (section 393(6)): the e-filing portal says the criteria “continue to be same”. "
+                "15G was for under-60s and 15H for 60 and over, and under 60 the income covered by the form must also stay within the basic exemption limit.",
                 "It covers interest, EPF withdrawals, dividends, rent, insurance commission and a few more. Salary isn’t covered: for that you give your employer Form 124.",
             ])),
             ("A worked example", "<p>Mrs Rao, 66, has a pension of ₹4,50,000 and ₹1,40,000 of FD interest at one bank. Her taxable income is "

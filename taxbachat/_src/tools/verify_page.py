@@ -54,6 +54,9 @@ ITEMS = [
     dict(id="form-67", topic="NRIs and treaties", status="open",
          plain="The last date for Form 67 (foreign tax credit). The e-filing portal says file it by the return due date, and the site now says to file it with your return. An amended rule is reported to allow a later date, up to the end of the assessment year; that is not confirmed.",
          links=["foreign-tax-credit-calculator"]),
+    dict(id="form-121-depository", topic="TDS and TCS", status="open",
+         plain="Giving Form 121 once to your depository (NSDL or CDSL) from 1 April 2027 for listed securities in demat. This is reported from the Finance Act, 2026, but is not on the e-filing portal's help page on Form 121, so the pages mark it as reported.",
+         links=["form-15g-15h"]),
     # ---- open: filing and tax authorities' practice
     dict(id="tds-sections", topic="TDS and TCS", status="open",
          plain="Section and item numbers on the TDS rate finder follow the Act as summarised in secondary sources. Check the Act before quoting one in a reply to a notice.",

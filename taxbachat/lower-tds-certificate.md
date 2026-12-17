@@ -10,7 +10,7 @@ TDS is only an advance on your tax. A freelancer billing ₹20 lakh under presum
 - Law: Under the Income-tax Act, 1961 it was section 197. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 395.
 - Check it at: Income Tax Department, https://incometaxindia.gov.in/
 - Changed for 2026-27: Form 128 replaced Form 13 from 1 April 2026, and the Finance Act, 2026 added a simpler online route for small taxpayers: the certificate is issued when conditions set in the rules are met.
-- Sources: Form 128 FAQs (Income Tax Department, PDF), https://www.incometaxindia.gov.in/documents/d/guest/form-128-faqs; Income-tax Act, 2025, section 395 (Income Tax Department, PDF), https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf (checked 2026-12-09)
+- Sources: Form 128 FAQs (Income Tax Department, PDF), https://www.incometaxindia.gov.in/documents/d/guest/form-128-faqs; Income Tax Forms FAQs 7 and 8: old 197 certificates, Form 128 (e-filing portal), https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-forms; Income-tax Act, 2025, section 395 (Income Tax Department, PDF), https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf (checked 2026-12-09)
 
 ## How to do it
 
@@ -30,5 +30,6 @@ TDS is only an advance on your tax. A freelancer billing ₹20 lakh under presum
 - It lowers TDS, not tax: pay any tax still due as advance tax.
 - Clients not named in the certificate still deduct the full rate; add new clients with a fresh application.
 - Approval takes time, so a late application helps for only part of the year.
+- A lower or nil TDS certificate under the old section 197 that covers tax year 2026-27 stays valid from 1 April 2026 (e-filing portal, Income Tax Forms FAQ 7).
 
 Page: https://manishpolidas.github.io/taxbachat/lower-tds-certificate/. Tax year 2026-27, updated 7 December 2026. Information, not advice.

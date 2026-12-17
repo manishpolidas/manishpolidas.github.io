@@ -200,6 +200,10 @@
    "expect": {
     "n.skip": 10050
    }
+  },
+  {
+   "name": "the How to pay tax online checklist is on the page: ITNS 280N, minor heads 300 and 500, CRN valid 15 days, plain list not a form",
+   "eval": "(function(){var hs=document.querySelectorAll('h2'),sec=null;for(var i=0;i<hs.length;i++){if(hs[i].textContent.indexOf('How to pay tax online')>=0){sec=hs[i];break;}} if(!sec) return 'no How to pay tax online heading'; var t=document.body.textContent; var need=['15 days','300','500','ITNS 280N','2026-27','Assessing Officer']; for(var j=0;j<need.length;j++){ if(t.indexOf(need[j])<0) return 'missing '+need[j]; } return true;})()"
   }
  ]
 }

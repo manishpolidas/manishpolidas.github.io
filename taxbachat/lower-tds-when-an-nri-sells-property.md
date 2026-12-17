@@ -9,7 +9,7 @@ When an NRI sells property in India, the buyer must deduct TDS, usually on the w
 - For: NRIs and returning Indians and homeowners and home-loan borrowers.
 - Law: Under the Income-tax Act, 1961 it was sections 195 and 197. Under the Income-tax Act, 2025 and its rules, which apply from 1 April 2026, it is sections 393(2), 395 and Rule 213.
 - Check it at: Income-tax e-filing portal, https://www.incometax.gov.in/iec/foportal/
-- Sources: Income-tax Act, 2025: sections 393 and 395, https://egazette.gov.in/WriteReadData/2025/265620.pdf; Finance Act, 2026: section 86 (amends section 395), https://egazette.gov.in/WriteReadData/2026/271439.pdf; Income-tax Rules, 2026: rule 213 (Form 128), https://www.incometaxindia.gov.in/documents/d/guest/en-notified-it-rules-2026-20-03-2026-pdf (checked 2026-12-09)
+- Sources: Income-tax Act, 2025: sections 393 and 395, https://egazette.gov.in/WriteReadData/2025/265620.pdf; Finance Act, 2026: section 86 (amends section 395), https://egazette.gov.in/WriteReadData/2026/271439.pdf; Income-tax Rules, 2026: rule 213 (Form 128), https://www.incometaxindia.gov.in/documents/d/guest/en-notified-it-rules-2026-20-03-2026-pdf; Income Tax Forms FAQs 7 and 8: old 197 certificates, Form 128 (e-filing portal), https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-forms (checked 2026-12-09)
 
 ## How to do it
 
@@ -26,6 +26,7 @@ When an NRI sells property in India, the buyer must deduct TDS, usually on the w
 ## Watch out for
 
 - Certificates can take weeks, so apply as soon as the sale is agreed.
+- A lower or nil TDS certificate under the old section 197 that covers tax year 2026-27 stays valid from 1 April 2026 (e-filing portal, Income Tax Forms FAQ 7).
 - Without one, the buyer deducts on the full price and you wait for a refund until your return is processed.
 - Sending the money abroad usually needs a CA’s certificate (Form 146), but not for small amounts (Part A, ₹5 lakh or less in the year) or where the Assessing Officer has given a certificate or order (Part D). It is capped at 1 million US dollars a year from an NRO account.
 

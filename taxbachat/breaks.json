@@ -8026,6 +8026,10 @@
      "url": "https://www.incometaxindia.gov.in/documents/d/guest/form-128-faqs"
     },
     {
+     "name": "Income Tax Forms FAQs 7 and 8: old 197 certificates, Form 128 (e-filing portal)",
+     "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-forms"
+    },
+    {
      "name": "Income-tax Act, 2025, section 395 (Income Tax Department, PDF)",
      "url": "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"
     }
@@ -8059,7 +8063,8 @@
    "watch_out": [
     "It lowers TDS, not tax: pay any tax still due as advance tax.",
     "Clients not named in the certificate still deduct the full rate; add new clients with a fresh application.",
-    "Approval takes time, so a late application helps for only part of the year."
+    "Approval takes time, so a late application helps for only part of the year.",
+    "A lower or nil TDS certificate under the old section 197 that covers tax year 2026-27 stays valid from 1 April 2026 (e-filing portal, Income Tax Forms FAQ 7)."
    ],
    "url": "https://manishpolidas.github.io/taxbachat/lower-tds-certificate/",
    "markdown": "https://manishpolidas.github.io/taxbachat/lower-tds-certificate.md"
@@ -8904,6 +8909,10 @@
     {
      "name": "Income-tax Rules, 2026: rule 213 (Form 128)",
      "url": "https://www.incometaxindia.gov.in/documents/d/guest/en-notified-it-rules-2026-20-03-2026-pdf"
+    },
+    {
+     "name": "Income Tax Forms FAQs 7 and 8: old 197 certificates, Form 128 (e-filing portal)",
+     "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-forms"
     }
    ],
    "checked": "2026-12-09",
@@ -8933,6 +8942,7 @@
    ],
    "watch_out": [
     "Certificates can take weeks, so apply as soon as the sale is agreed.",
+    "A lower or nil TDS certificate under the old section 197 that covers tax year 2026-27 stays valid from 1 April 2026 (e-filing portal, Income Tax Forms FAQ 7).",
     "Without one, the buyer deducts on the full price and you wait for a refund until your return is processed.",
     "Sending the money abroad usually needs a CA’s certificate (Form 146), but not for small amounts (Part A, ₹5 lakh or less in the year) or where the Assessing Officer has given a certificate or order (Part D). It is capped at 1 million US dollars a year from an NRO account."
    ],
@@ -10067,8 +10077,8 @@
   {
    "slug": "form-15g-15h",
    "name": "Stop TDS on interest with Form 121, the old 15G and 15H",
-   "summary": "If your tax for the year will be nil, one declaration stops TDS on your interest, dividends and similar income. Since April 2026 it is Form 121, which replaced Forms 15G and 15H. From 1 April 2027 you can give it once to your depository for listed securities in demat.",
-   "intro": "If your tax for the year will be nil, one declaration stops TDS on your interest, dividends and similar income. Since April 2026 it is Form 121, which replaced Forms 15G and 15H. From 1 April 2027 you can give it once to your depository for listed securities in demat.",
+   "summary": "If your tax for the year will be nil, one declaration stops TDS on your interest, dividends and similar income. Since April 2026 it is Form 121, which replaced Forms 15G and 15H. A single declaration to your depository may work from 1 April 2027 (reported; not on the e-filing help page).",
+   "intro": "If your tax for the year will be nil, one declaration stops TDS on your interest, dividends and similar income. Since April 2026 it is Form 121, which replaced Forms 15G and 15H. A single declaration to your depository may work from 1 April 2027 (reported; not on the e-filing help page).",
    "topic": "Every year",
    "kind": "Timing",
    "done_by": "You",
@@ -10102,12 +10112,16 @@
      "url": "https://www.incometaxindia.gov.in/documents/d/guest/en-notified-it-rules-2026-20-03-2026-pdf"
     },
     {
+     "name": "Income Tax Forms FAQs 11 to 14: Form 121, eligibility unchanged (e-filing portal)",
+     "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-forms"
+    },
+    {
      "name": "Finance Act, 2026 (Gazette of India, 1 February 2026): section 393(6)(b), from 1 April 2027",
      "url": "https://egazette.gov.in/WriteReadData/2026/269757.pdf"
     }
    ],
    "checked": "2026-12-08",
-   "changed_for_2026_27": "Forms 15G and 15H became one Form 121 from 1 April 2026. From 1 April 2027 a single declaration to your depository can cover units, interest on securities and dividends on listed securities in demat.",
+   "changed_for_2026_27": "Forms 15G and 15H became one Form 121 from 1 April 2026. From 1 April 2027 a single declaration to your depository is reported to cover units, interest on securities and dividends on listed securities in demat (reported; not on the e-filing help page).",
    "status": "open",
    "steps": [
     {
@@ -10120,7 +10134,7 @@
     },
     {
      "title": "Use your depository from April 2027",
-     "detail": "From 1 April 2027, for units, interest on securities and dividends on listed securities in your demat account, you can give one declaration to your depository, NSDL or CDSL. Until then, give Form 121 to each payer."
+     "detail": "From 1 April 2027, for units, interest on securities and dividends on listed securities in your demat account, you can give one declaration to your depository, NSDL or CDSL. This is reported; not on the e-filing help page, so check with your depository. Until then, give Form 121 to each payer."
     }
    ],
    "need": [
@@ -10129,7 +10143,8 @@
    ],
    "watch_out": [
     "A false declaration is an offence; if your income rises during the year, withdraw it.",
-    "Some bank screens may still say 15G or 15H; it is the same declaration."
+    "Some bank screens may still say 15G or 15H; it is the same declaration.",
+    "Eligibility is unchanged under section 393(6): the e-filing portal says the criteria “continue to be same”. 15G was for under-60s and 15H for 60 and over."
    ],
    "url": "https://manishpolidas.github.io/taxbachat/form-15g-15h/",
    "markdown": "https://manishpolidas.github.io/taxbachat/form-15g-15h.md"
@@ -10325,6 +10340,18 @@
      "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/e-pay-tax"
     },
     {
+     "name": "e-Pay Tax FAQs: CRN valid 15 days, wrong payments, head 500 (e-filing portal)",
+     "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/e-pay-tax-faq"
+    },
+    {
+     "name": "Create challan ITNS 280N FAQs: minor heads (e-filing portal)",
+     "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/create-challan-through-pan-login-itns280n-faq"
+    },
+    {
+     "name": "Tax payments FAQs: choose AY 2026-27 for 2025-26 income (e-filing portal)",
+     "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/tax-payments-faq"
+    },
+    {
      "name": "Income-tax Act, 2025, sections 266, 423, 424 and 425 (Income Tax Department, PDF)",
      "url": "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"
     }
@@ -10339,7 +10366,7 @@
     },
     {
      "title": "Pay through e-Pay Tax",
-     "detail": "On the e-filing portal, choose e-Pay Tax, then self-assessment tax for the right year, and pay by net banking, UPI or card."
+     "detail": "On the e-filing portal, choose e-Pay Tax, then challan ITNS 280N with minor head 300 (self-assessment tax). For tax on 2025-26 income choose assessment year 2026-27. Pay by net banking, UPI or card; the CRN (payment reference) is valid for 15 days."
     },
     {
      "title": "Pay as soon as you know the figure",
@@ -10357,7 +10384,8 @@
    "watch_out": [
     "Each payment goes first to any fee and interest, then to tax, so pay the interest too or some tax stays unpaid.",
     "Paying in full by the due date means no late-filing interest even if the return is late, though the late fee still applies.",
-    "Filing without paying leaves you in default, and the interest keeps running."
+    "Filing without paying leaves you in default, and the interest keeps running.",
+    "ITNS 280N minor heads: 100 advance tax, 300 self-assessment tax, 400 regular assessment, 500 fees such as the late filing fee; one payment per head. A payment under the wrong head or year is not refunded through the portal: claim it in your return or ask your Assessing Officer. Fees under head 500 are not refundable."
    ],
    "url": "https://manishpolidas.github.io/taxbachat/pay-self-assessment-tax-before-filing/",
    "markdown": "https://manishpolidas.github.io/taxbachat/pay-self-assessment-tax-before-filing.md"

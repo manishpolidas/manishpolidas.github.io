@@ -22,6 +22,10 @@ SRC_TCS = [
      "https://incometaxindia.gov.in/Budgets%20and%20Bills/2026/Finance_Bill-2026.pdf"),
     ("Income Tax Department: Form 124, the statement of claims given to an employer (replaces Form 12BB)",
      "https://www.incometaxindia.gov.in/documents/d/guest/fn-124"),
+    ("e-Filing portal: Link Aadhaar FAQ (₹1,000 fee, exemptions, inoperative PAN, mismatch and biometric route)",
+     "https://www.incometax.gov.in/iec/foportal/help/e-filing-link-aadhaar-faq"),
+    ("e-Filing portal: ITNS 280N challan FAQ (Fee for delay in linking PAN with Aadhaar (500))",
+     "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/create-challan-through-pan-login-itns280n-faq"),
     SEC397,
 ]
 SRC_121 = [
@@ -410,14 +414,15 @@ def tools(ui):
             ("Common mistakes", ui.bullets([
                 "Paying the fee but not submitting the link request afterwards.",
                 "A name or date of birth mismatch between PAN and Aadhaar: correct one of them first.",
-                "Thinking reactivation is instant: it can take time, up to about 30 days.",
+                "Thinking reactivation is instant: check the portal for when your PAN shows as operative.",
             ])),
             ("Questions", ui.faq([
                 ("What is the late fee?", "₹1,000, paid on the portal before the link request. The portal says the same fee applies to make an inoperative PAN work again."),
-                ("How long to reactivate?", "The Department has said within 30 days of linking; some guides say 7 to 10 working days. Check on the portal."),
+                ("How long to reactivate?", "The e-filing portal’s FAQ gives no fixed time. Check the portal for when your PAN shows as operative."),
+                ("What if my details don’t match?", "Correct PAN details with Protean or UTIITSL, or Aadhaar details with UIDAI, so both match. If linking still fails, use biometric authentication at a Protean or UTIITSL centre: take your PAN, Aadhaar and the ₹1,000 fee challan copy, and pay the centre’s charge."),
                 ("Can I still file a return?", "An inoperative PAN can block returns and refunds; link first."),
             ])),
-            ("What this page leaves out", "<p>Exemptions can change by notification. The reactivation time is from the Department’s statements and secondary guides; check the portal. "
+            ("What this page leaves out", "<p>Exemptions can change by notification. The e-filing portal gives no reactivation time; check the portal. "
              "The statutory section for the late fee wasn’t confirmed.</p>"),
         ],
         assume="Rules on the e-filing portal for tax year 2026-27. This page never asks for your PAN or Aadhaar.",

@@ -119,8 +119,18 @@ def tools(ui):
                 "<b>The return is defective or selected for checking.</b> Reply to the notice by its date."])),
             ("Check your refund status", f"<p>Log in to the {PORTAL} with your own PAN and password, then go to e-File, "
              f"Income Tax Returns, View Filed Returns, and open the return. It shows whether the return is verified, "
-             f"processed, and whether a refund has been issued or failed. If a refund fails, ask for a reissue from "
-             f"the same place. Never share your password or OTP with someone who rings you about a refund.</p>"),
+             f"processed, and whether a refund has been issued or failed. Never share your password or OTP with "
+             f"someone who rings you about a refund.</p>"),
+            ("Refund failed? Steps", steps([
+                ("Have a validated bank account", "Refund Reissue lists only validated accounts. If yours isn’t there, "
+                 "use the Add Bank Account link and validate it first."),
+                ("Open Refund Reissue", f"On the {PORTAL}, go to Services, then Refund Reissue, and click Create Refund "
+                 "Reissue Request. Pick the record and continue."),
+                ("Choose the account and e-verify", "Select the validated account, click Proceed to Verification, and "
+                 "e-verify (Aadhaar OTP, DSC or EVC)."),
+                ("Keep the Transaction ID", "A success message shows a Transaction ID; save it. A confirmation also goes "
+                 "to your registered email and mobile."),
+                ("Track it", "Use View Refund Reissue Request under Refund Reissue to see the status.")])),
             ("Questions", faq([
                 ("How long does a refund take?", "The department processes a verified return and issues the refund "
                  "afterwards. There is no fixed number of days in the law, and the time varies. If it is slow, check "
@@ -133,6 +143,8 @@ def tools(ui):
                  f"Without one the TDS stays with the department. See {ui.brk('claim-a-tds-refund')}.")])),
         ],
         sources=[SRC_437, SRC_NAV, SRC_PORTAL,
+                 ("e-Filing portal: Refund Reissue user manual (Services, Refund Reissue, Create Refund Reissue Request)",
+                  "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/refund-reissue-UM"),
                  ("Income Tax Department: section 244A of the 1961 Act, interest on refunds",
                   "https://www.incometaxindia.gov.in/w/section-244a-24")],
         verified=VERIFIED, out_title="Your result",

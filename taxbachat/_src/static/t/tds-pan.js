@@ -27,10 +27,10 @@
           sub = inop ? "Your PAN is or will be treated as inoperative until you link and the Department updates it." : "The deadline has passed, so a ₹1,000 fee applies.";
         }
         steps.push("Open the e-filing portal (www.incometax.gov.in) and choose Link Aadhaar on the home page. You need no login.");
-        if (fee) steps.push("Pay the ₹1,000 fee on the portal (e-Pay Tax, fee for delay in linking PAN with Aadhaar). Wait for the payment to show.");
+        if (fee) steps.push("Pay the ₹1,000 fee as the e-filing portal directs (e-Pay Tax, minor head 500, fee for delay in linking PAN with Aadhaar). Keep the challan copy: you need it at a biometric centre.");
         steps.push("Submit the link request with your PAN and Aadhaar, entering them on the portal only. Paying the fee alone doesn’t link them.");
-        steps.push("If your name or date of birth doesn’t match, correct it first at the PAN service provider (Protean or UTIITSL) or UIDAI.");
-        steps.push("Wait for the status to change: the Department has said reactivation takes up to 30 days. Check the portal again.");
+        steps.push("If your name, date of birth or other details don’t match, correct PAN details with Protean or UTIITSL, or Aadhaar details with UIDAI. If linking still fails, go to a biometric centre of Protean or UTIITSL with your PAN, Aadhaar and the fee challan copy.");
+        steps.push("Check the portal for when your PAN shows as operative again.");
         if (v.tds === "y" && (v.st === "i" || v.st === "n")) cost = "Until it is operative, TDS and TCS are cut at higher rates (at least 20% on most TDS), and refunds are held with no interest for that period. On ₹1,00,000 of interest, that is ₹20,000 instead of ₹10,000.";
       }
       var html = "<ol>" + steps.map(function (s) { return "<li>" + s + "</li>"; }).join("") + "</ol>";

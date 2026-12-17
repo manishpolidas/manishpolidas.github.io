@@ -308,12 +308,15 @@ B = [
             ("Read the intimation line by line", "Compare its figures with your return, AIS and Form 26AS to find exactly what differs."),
             ("Fix the cause first", "If TDS is missing because the deductor reported it wrongly, ask them to correct their TDS return before you apply."),
             ("Raise the request online", "On the e-filing portal, go to Services, then Rectification, and pick the type, such as reprocessing the return or correcting tax credit."),
+            ("Check it before you submit", "A submitted request cannot be withdrawn. Only one request of a type at a time: file the next one after CPC has acted on the first."),
+            ("Keep the reference number", "After you submit, you get a 15-digit rectification reference number by email or SMS. Keep it."),
             ("Track the result", "The portal shows the status. The department has six months from the end of the month it receives your request to decide."),
         ],
         need=["The intimation and your filed return", "Form 26AS and AIS"],
         watch=[
             "It only fixes mistakes obvious from the record; a new claim or a debatable point needs a revised or updated return, or an appeal.",
             "If your return hasn't been processed yet, file a revised return instead.",
+            "After the four years, the portal offers File rectification to AO instead.",
             "An unpaid demand can be set off against a later refund, so act on a wrong one quickly.",
         ],
         refs=[

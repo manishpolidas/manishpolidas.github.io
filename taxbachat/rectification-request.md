@@ -16,7 +16,9 @@ After you file, the Centralised Processing Centre checks your return and sends a
 1. **Read the intimation line by line**: Compare its figures with your return, AIS and Form 26AS to find exactly what differs.
 2. **Fix the cause first**: If TDS is missing because the deductor reported it wrongly, ask them to correct their TDS return before you apply.
 3. **Raise the request online**: On the e-filing portal, go to Services, then Rectification, and pick the type, such as reprocessing the return or correcting tax credit.
-4. **Track the result**: The portal shows the status. The department has six months from the end of the month it receives your request to decide.
+4. **Check it before you submit**: A submitted request cannot be withdrawn. Only one request of a type at a time: file the next one after CPC has acted on the first.
+5. **Keep the reference number**: After you submit, you get a 15-digit rectification reference number by email or SMS. Keep it.
+6. **Track the result**: The portal shows the status. The department has six months from the end of the month it receives your request to decide.
 
 ## What you need
 
@@ -27,6 +29,7 @@ After you file, the Centralised Processing Centre checks your return and sends a
 
 - It only fixes mistakes obvious from the record; a new claim or a debatable point needs a revised or updated return, or an appeal.
 - If your return hasn’t been processed yet, file a revised return instead.
+- After the four years, the portal offers File rectification to AO instead.
 - An unpaid demand can be set off against a later refund, so act on a wrong one quickly.
 
 Page: https://manishpolidas.github.io/taxbachat/rectification-request/. Tax year 2026-27, updated 7 December 2026. Information, not advice.

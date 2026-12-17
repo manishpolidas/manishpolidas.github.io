@@ -60,4 +60,5 @@
   var n0 = TB.tax.parse(sal.value);
   if (n0) sal.value = n0.toLocaleString("en-IN");
   calc();
+  TB.printWire(f, document.getElementById("spg-out"), document.getElementById("spg-print"));
 })();

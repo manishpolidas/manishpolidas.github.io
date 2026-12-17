@@ -683,6 +683,96 @@
   window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); TB.pwa.prompt = e; installButton(); });
   window.addEventListener("appinstalled", function () { TB.pwa.prompt = null; var b = document.getElementById("tb-install"); if (b) b.remove(); });
 
+  // ---- Print summary, shared by tools.js and the quick calculators (calc.js, the salary pages). At print time a short
+  // sheet goes in: the date printed, the inputs as label: value pairs, and a footer that says this is information, not
+  // advice, and not an official computation or form. TB.printDrop() takes it out again after printing.
+  var hiDoc = function () { return (root.lang || "").slice(0, 2) === "hi"; };
+  TB.printDrop = function () {
+    document.querySelectorAll(".tps").forEach(function (n) { n.remove(); });
+    document.querySelectorAll("form.tps-on").forEach(function (f) { f.classList.remove("tps-on"); });
+  };
+  // The tax year the result is for: from the result's heading, else the year picked in the header.
+  TB.printYear = function (out) {
+    var h = out && out.querySelector("h2"), m = h && h.textContent.match(/20\d\d-\d\d/);
+    if (m) return m[0];
+    var n = TB.yc, y = TB.year ? TB.year() : ""; TB.yc = n; return y;   // a peek, not a read the tool should count
+  };
+  // Inputs of a plain form, by their <label> or aria-label: typed fields that are not empty, and selects, radios,
+  // ticks and segmented buttons that were changed from how the page came.
+  TB.printRows = function (form) {
+    var rows = [], hi = hiDoc(), seen = {};
+    var clean = function (el) { if (!el) return ""; var c = el.cloneNode(true); c.querySelectorAll("small").forEach(function (s) { s.remove(); }); return c.textContent.replace(/\s+/g, " ").trim(); };
+    var labelOf = function (el) {
+      var l = el.id && form.querySelector('label[for="' + el.id + '"]');
+      if (l) return clean(l);
+      if (el.getAttribute("aria-label")) return el.getAttribute("aria-label");
+      var fld = el.closest(".fld"), lb = fld && fld.querySelector("label");
+      if (lb && !lb.contains(el)) return clean(lb);
+      var g = el.closest("[role=radiogroup],fieldset"), lg = g && (g.getAttribute("aria-label") || clean(g.querySelector("legend")));
+      return lg || el.name || el.id || "";
+    };
+    form.querySelectorAll("input,select,[data-seg],.seg").forEach(function (el) {
+      if (el.closest("[hidden]") || el.type === "hidden" || el.type === "button" || el.type === "submit") return;
+      var lab, val;
+      if (el.matches("[data-seg],.seg")) {
+        if (seen.s && seen.s.indexOf(el) >= 0) return; (seen.s = seen.s || []).push(el);
+        var bs = el.querySelectorAll("button"), on = el.querySelector('button[aria-pressed="true"]');
+        if (!on || on === bs[0]) return;
+        lab = el.getAttribute("aria-label") || labelOf(el); val = on.textContent.trim();
+      } else if (el.tagName === "SELECT") {
+        var op = el.options[el.selectedIndex];
+        if (!op || op.defaultSelected || (el.selectedIndex === 0 && ![].some.call(el.options, function (o) { return o.defaultSelected; }))) return;
+        lab = labelOf(el); val = op.textContent.trim();
+      } else if (el.type === "radio") {
+        if (!el.checked || el.defaultChecked || seen["r" + el.name]) return; seen["r" + el.name] = 1;
+        var rl = el.closest("label"); lab = labelOf(el.closest("[role=radiogroup],fieldset") || el); val = clean(rl) || el.value;
+        if (el.closest("header")) return;
+      } else if (el.type === "checkbox") {
+        if (el.checked === el.defaultChecked) return;
+        lab = labelOf(el); val = el.checked ? (hi ? "हाँ" : "Yes") : (hi ? "नहीं" : "No");
+      } else {
+        val = el.value.trim();
+        if (!val) return;
+        lab = labelOf(el);
+        if (el.inputMode === "decimal" || el.getAttribute("inputmode") === "decimal") { var nv = TB.tax && TB.tax.parse ? TB.tax.parse(val) : +val.replace(/,/g, ""); if (isFinite(nv) && nv) val = nv.toLocaleString("en-IN"); }
+      }
+      if (lab) rows.push([lab, String(val)]);
+    });
+    return rows;
+  };
+  // o: {form, out, hi, year, rows}. rows defaults to TB.printRows(form); hi to the page's language.
+  TB.printSummary = function (o) {
+    TB.printDrop();
+    var form = o.form, out = o.out; if (!out) return;
+    var hi = o.hi == null ? hiDoc() : o.hi, rows = o.rows || (form ? TB.printRows(form) : []);
+    var yr = o.year == null ? TB.printYear(out) : o.year;
+    var day = new Date().toLocaleDateString(hi ? "hi-IN" : "en-IN", { day: "numeric", month: "long", year: "numeric" });
+    var mk = function (tag, cls) { var n = document.createElement(tag); n.className = "tps " + cls; n.setAttribute("aria-hidden", "true"); return n; };
+    var head = mk("div", "tps-h");
+    head.innerHTML = "<p>" + (hi ? "प्रिंट की तारीख: " : "Printed on ") + TB.esc(day) + "</p>";
+    var h1 = document.querySelector("main h1");
+    if (h1 && h1.parentNode) h1.parentNode.insertBefore(head, h1.nextSibling); else if (form) form.parentNode.insertBefore(head, form);
+    if (rows.length && form) {
+      var box = mk("div", "tps-in");
+      box.innerHTML = "<h2>" + (hi ? "आपकी दी गई जानकारी" : "Your inputs") + "</h2><dl>" +
+        rows.map(function (r) { return "<div><dt>" + TB.esc(r[0]) + "</dt><dd>" + TB.esc(r[1]) + "</dd></div>"; }).join("") + "</dl>";
+      form.insertBefore(box, form.firstChild);
+      form.classList.add("tps-on");   // print shows this list in place of the form's fields
+    }
+    var foot = mk("p", "tps-f");
+    foot.textContent = hi
+      ? "जानकारी, सलाह नहीं। यह कोई आधिकारिक गणना या फ़ॉर्म नहीं है। TaxBachat से " + day + " को बनाया गया" + (yr ? "; आंकड़े कर वर्ष " + yr + " के लिए।" : "।")
+      : "Information, not advice. Not an official computation or form. Made with TaxBachat on " + day + (yr ? "; figures for tax year " + yr + "." : ".");
+    out.appendChild(foot);
+  };
+  // For a quick calculator: show its (server-rendered, hidden) print button and add the summary around printing.
+  TB.printWire = function (form, out, btn) {
+    if (!form || !out) return;
+    if (btn) { btn.hidden = false; btn.addEventListener("click", function (e) { e.preventDefault(); window.print(); }); }
+    window.addEventListener("beforeprint", function () { TB.printSummary({ form: form, out: out }); });
+    window.addEventListener("afterprint", TB.printDrop);
+  };
+
   TB.showMine();
   privacy();
   paintTheme();

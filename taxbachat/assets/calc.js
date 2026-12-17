@@ -100,7 +100,7 @@
     if (!cardBtn) {
       var wrap = document.createElement("div");
       wrap.className = "acts2";
-      wrap.innerHTML = '<button type="button" class="btn ghost" id="egcard">Make a share card</button> <button type="button" class="btn ghost" id="egcopy">Copy result</button> <button type="button" class="btn ghost" id="egprint">Print</button>';
+      wrap.innerHTML = '<button type="button" class="btn ghost" id="egcard">Make a share card</button> <button type="button" class="btn ghost" id="egcopy">Copy result</button>';
       $("#hint").parentNode.insertBefore(wrap, $("#hint").nextSibling);
       cardBtn = $("#egcard");
       cardBtn.addEventListener("click", function () {
@@ -113,7 +113,6 @@
         var b = $("#egcopy"), done = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy result"; }, 1500); };
         if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, function () {});
       });
-      $("#egprint").addEventListener("click", function () { window.print(); });
     }
     cardBtn.parentNode.hidden = !(r.income && diff > 0);
     if (TB.whatifPanel) TB.whatifPanel.refresh();
@@ -216,4 +215,5 @@
   if (P.get("salary")) F.gross.value = num(P.get("salary")).toLocaleString("en-IN");
   document.addEventListener("tb-year", render);
   render();
+  TB.printWire($("#cf"), $("#verdict").parentNode, $("#cprint"));
 })();

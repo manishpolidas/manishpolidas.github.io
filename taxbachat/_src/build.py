@@ -1451,7 +1451,7 @@ def calc_body():
         '</small><b id="newTax">₹0</b><div class="bar2"><i id="newBar" style="width:0"></i></div><dl id="newDl"></dl></div></div>'
         '<p class="hint" id="hint" hidden></p><p class="small">For resident individuals with salary. Includes the rebate, '
         'surcharge with marginal relief, and 4% cess. Capital gains taxed at special rates are left out. A guide, not advice. '
-        'Your numbers stay in this browser.</p></div>'
+        'Your numbers stay in this browser.</p><p class="tpr"><button class="btn ghost" id="cprint" type="button" hidden>Print or save as PDF</button></p></div>'
     )
     slabs_new = [("Up to ₹4 lakh", "Nil"), ("₹4 lakh to ₹8 lakh", "5%"), ("₹8 lakh to ₹12 lakh", "10%"),
                  ("₹12 lakh to ₹16 lakh", "15%"), ("₹16 lakh to ₹20 lakh", "20%"), ("₹20 lakh to ₹24 lakh", "25%"),

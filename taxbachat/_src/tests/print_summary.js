@@ -57,12 +57,57 @@ const SKINS = ["classic", "editorial"];
     }
     await ctx.close();
   }
+  // The quick calculators (calc.js and the salary pages) share the same summary through TB.printSummary.
+  const QUICK = [["old-vs-new/", "#cprint", "#verdict", { "#gross": "1500000", "#oth": "200000" }, ["15,00,000", "2,00,000"]],
+    ["hi/old-vs-new/", "#cprint", "#verdict", { "#gross": "1500000", "#oth": "200000" }, ["15,00,000", "2,00,000"]],
+    ["income-tax-on-15-lakh-salary/", "#spg-print", "#spg-res .verdict", { "#spg-sal": "1800000", "#spg-oth": "200000" }, ["18,00,000", "2,00,000"]]];
+  for (const skin of ["calm", "soft"]) {
+    const ctx = await browser.newContext({ serviceWorkers: "block", colorScheme: "dark" });
+    await ctx.addInitScript((k) => { try { localStorage.clear(); localStorage.setItem("tb-skin", k); } catch (e) {} }, skin);
+    for (const [rel, btn, res, fill, want] of QUICK) {
+      for (const empty of [false, true]) {
+        const page = await ctx.newPage(), errs = [], tag = `${skin}/${rel}${empty ? " (nothing entered)" : ""}`;
+        page.on("pageerror", (e) => errs.push(e.message));
+        page.on("request", (r) => { if (!r.url().startsWith(origin) && !r.url().startsWith("data:")) errs.push("calls out to " + r.url()); });
+        await page.goto(base + rel, { waitUntil: "load" });
+        n++;
+        if (!(await page.isVisible(btn))) bad(tag + ": print button not shown");
+        if (empty) { for (const k in fill) await page.fill(k, ""); }
+        else for (const k in fill) await page.fill(k, fill[k]);
+        await page.waitForTimeout(250);
+        await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
+        await page.emulateMedia({ media: "print" });
+        const r = await page.evaluate((res) => {
+          const vis = (q) => { const e = document.querySelector(q); return !!e && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== "hidden"; };
+          const out = document.querySelector(".plate.out");
+          return { list: (document.querySelector(".tps-in") || {}).innerText || "", date: vis(".tps-h"), res: vis(res),
+            disc: (document.querySelector(".tps-f") || {}).innerText || "", discVis: vis(".tps-f"), header: vis("body>header"),
+            bg: getComputedStyle(document.body).backgroundColor, outBg: getComputedStyle(out).backgroundColor };
+        }, res);
+        if (!empty) for (const w of want) if (r.list.indexOf(w) < 0) bad(tag + ": inputs list lacks " + w + " (" + r.list.slice(0, 160) + ")");
+        if (!r.date) bad(tag + ": date printed not shown");
+        if (!empty && !r.res) bad(tag + ": result not visible");
+        if (r.header) bad(tag + ": header visible in print");
+        const en = !rel.startsWith("hi/");
+        if (!r.discVis || !(en ? /Information, not advice\. Not an official computation or form\. Made with TaxBachat on .+; figures for tax year 20\d\d-\d\d\./ : /जानकारी, सलाह नहीं।.*कर वर्ष 20\d\d-\d\d/).test(r.disc)) bad(tag + ": footer disclaimer missing (" + r.disc + ")");
+        for (const c of [r.bg, r.outBg]) if (!/^rgba?\(255, 255, 255/.test(c)) bad(tag + ": background not white (" + c + ")");
+        await page.emulateMedia({ media: "screen" });
+        await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
+        if (await page.evaluate(() => document.querySelectorAll(".tps").length + document.querySelectorAll("form.tps-on").length)) bad(tag + ": print blocks left after printing");
+        if (errs.length) bad(tag + ": " + errs.join(" | "));
+        await page.close();
+      }
+    }
+    await ctx.close();
+  }
   // Without the script the button stays hidden.
   {
     const ctx = await browser.newContext({ javaScriptEnabled: false, serviceWorkers: "block" }), page = await ctx.newPage();
-    await page.goto(base + "income-tax-calculator/", { waitUntil: "load" });
-    n++;
-    if (await page.isVisible("#tprint")) bad("no-JS: print button shown");
+    for (const [rel, btn] of [["income-tax-calculator/", "#tprint"], ["old-vs-new/", "#cprint"], ["hi/old-vs-new/", "#cprint"], ["income-tax-on-15-lakh-salary/", "#spg-print"]]) {
+      await page.goto(base + rel, { waitUntil: "load" });
+      n++;
+      if (await page.isVisible(btn)) bad("no-JS: print button shown on " + rel);
+    }
     await ctx.close();
   }
   await browser.close(); srv.close();

@@ -177,7 +177,7 @@ def build_pages(ui):
                     + ui.fld("spg-oth", "Any other old-regime deductions", "HRA exemption, education loan interest, donations", "0")
                     + ui.sel("spg-age", "Your age on 31 March 2027", age, small="Only the old regime changes with age", pick="30"))
             + '</form><div class="plate out spg-out" id="spg-out" aria-live="polite"><h2>Tax year 2026-27</h2>'
-              '<div id="spg-res"></div></div>')
+              '<div id="spg-res"></div><p class="tpr"><button class="btn ghost" id="spg-print" type="button" hidden>Print or save as PDF</button></p></div>')
 
     css = (".spg-calc{margin:1rem 0 .6rem}.spg-out{margin:.6rem 0 1rem}.spg-t th[scope=row]{text-align:left;font-weight:600}"
            ".spg-t td{text-align:right;white-space:nowrap}.spg-t small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}.spg-nb{display:flex;flex-wrap:wrap;gap:.4rem .9rem;margin:.8rem 0}"

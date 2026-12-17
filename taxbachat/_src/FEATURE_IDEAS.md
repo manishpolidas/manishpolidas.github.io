@@ -97,3 +97,9 @@ Also built: the 8-step salary tax planner (pro-*), Fill from your documents, Sen
 - Improved: the calculators' existing "Print or save as PDF" button now prints a summary (date, your inputs, result, "Information, not advice. Not an official computation or form" footer), forces a plain white palette in every look, shows only with JS; English and Hindi. About 29 calculator-style pages outside tools.js (salary pages, old-vs-new, salary-simulator) do not have it yet.
 - Rejected: Form 44/45 calculator (a form, not a sum; unconfirmed); more Hindi calculators (needs native review, VERIFY row 34).
 - Still open: Form 44/45 and Rule 76 (official page not reachable here); VERIFY row 30 Form 67 due date.
+
+### Round 14 (2026-12-17)
+- Verified: Form 67 is due by the return due date (incometax.gov.in form67-faq and return-applicable-1, quoted 17 Dec 2026); pages now say "file Form 67 with your return"; the later end-of-assessment-year date is mentioned only as reported. VERIFY row 30 open but mitigated.
+- Verified: ITR-1 bars (director, unlisted shares, foreign asset or signing authority, foreign income, losses, income above ₹50 lakh, 194N) from return-applicable-1; must-i-file-itr-checker now says "You cannot use ITR-1" for those. VERIFY row 35 partly resolved (filing thresholds still open).
+- Improved: print summary now shared (TB.printSummary in site.js) and added to old-vs-new (English and Hindi) and the 25 salary pages; 8 other quick calculators already had it.
+- Still open: Form 44/45 under rule 76 (official pages 403 here); non-income filing thresholds.

@@ -14,7 +14,7 @@ export function channel(referrer) {
 
 export function measure() {
 	const choice = document.getElementById('count-visits')
-	if (!choice || !SITE.host.test(location.hostname)) return
+	if (!choice || !SITE.host?.test(location.hostname)) return
 	document.getElementById('privacy').hidden = false
 	const badge = document.getElementById('watchers')
 	let nextPulse,

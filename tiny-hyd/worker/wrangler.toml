@@ -47,7 +47,7 @@ required = []
 # back within it sees aircraft at once. "0" turns it off: the object rests a minute after the last ask, as before.
 [vars]
 UA_CONTACT = ""
-FEEDS = "adsbLol"
+FEEDS = "adsbLol,flyItaly"
 IDLE_GRACE_MS = "300000"
 
 # Cloudflare's own record of each turn (CPU time, outcome), for the test deployment (docs/HOSTING.md §7.9).

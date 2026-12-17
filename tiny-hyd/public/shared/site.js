@@ -36,8 +36,12 @@ const HYD = {
 	stands: 'authored/stands.json',
 	/** The control tower's name in the map, and the short label drawn on it. */
 	tower: 'Air Traffic Control',
-	/** The address the page is served at once deployed (tiny-hyd.<account>.workers.dev): measuring visits is only on there. */
-	host: /^tiny-hyd\.[a-z0-9-]+\.workers\.dev$/,
+	/**
+	 * The address where the page counts anonymous visits (public/shared/measure.js): off (undefined) until the Worker
+	 * has its insights key (tools/insights/key.mjs), as /api/visit answers 404 without it. To turn it on, set it to
+	 * the deployed address, e.g. /^tiny-hyd\.manish08\.workers\.dev$/.
+	 */
+	host: undefined,
 }
 
 export const SITE = HYD

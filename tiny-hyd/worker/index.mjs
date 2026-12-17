@@ -4,6 +4,7 @@ import { insights } from './insights.mjs'
 import owner from './build/owner.json'
 import airport from './build/airport.json'
 import { createApi } from './api.mjs'
+import { kvAssets } from './kvassets.mjs'
 export { Field } from './field.mjs'
 
 const publicAirport = { ...airport }
@@ -25,6 +26,7 @@ export default {
 		if (path.startsWith('/api/')) return api.fetch(req, env)
 		// (Only a path with no static file comes here: wrangler.toml run_worker_first is /api/* alone.)
 		if (req.method !== 'GET' && req.method !== 'HEAD') return new Response('', { status: 405 })
-		return env.ASSETS.fetch(req)
+		// Static assets where deployed with them (wrangler.toml), else the files kept in KV (wrangler.kv.toml).
+		return (env.ASSETS ?? kvAssets(env.STATIC)).fetch(req)
 	},
 }

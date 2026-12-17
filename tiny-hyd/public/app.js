@@ -63,7 +63,7 @@ const BAKE_AT = Date.UTC(2026, 10, 30, 5, 0)
 
 let countVisit
 // A missing or blocked analytics module must never prevent the airport from loading.
-if (SITE.host.test(location.hostname)) {
+if (SITE.host?.test(location.hostname)) {
 	import('./shared/measure.js').then(({ measure }) => { countVisit = measure() }).catch(() => {})
 }
 

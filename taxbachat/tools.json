@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 176,
+ "count": 177,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -1120,6 +1120,36 @@
     "pass": "incl"
    },
    "empty": "Enter your sales to compare."
+  },
+  {
+   "slug": "must-i-file-itr-checker",
+   "name": "Must I file an ITR? checker",
+   "group": "filing",
+   "blurb": "Income below the exemption limit? See whether a deposit, bill, trip, TDS or foreign asset still means you must file, and when filing is worth it anyway.",
+   "url": "https://manishpolidas.github.io/taxbachat/must-i-file-itr-checker/",
+   "keywords": [
+    "must i file itr",
+    "is itr mandatory",
+    "who must file income tax return",
+    "itr below exemption limit",
+    "seventh proviso 139(1)",
+    "file itr if income below 2.5 lakh",
+    "electricity bill 1 lakh itr",
+    "foreign travel 2 lakh itr",
+    "50 lakh savings deposit itr",
+    "tds 25000 itr",
+    "nil return"
+   ],
+   "example": {
+    "age": "u60",
+    "res": "res",
+    "regime": "new",
+    "inc": "300000",
+    "dsav": "6000000",
+    "tds": "12000",
+    "refund": true
+   },
+   "empty": "Enter your income or a fact about the year to see the answer."
   },
   {
    "slug": "regime-breakeven-finder",

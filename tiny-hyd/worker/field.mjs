@@ -27,6 +27,8 @@ const SEARCHES_PER_ALARM = 3
 const LOOKUPS_PER_ALARM = 4
 /** What is kept in storage is written this often, in ms. */
 const SAVE_MS = 15_000
+/** Watched round the clock (ALWAYS_WATCH): the longest it lets pass between two alarms, in ms (an idle object is put away after about 10 s). */
+const KEEP_AWAKE_MS = 8_000
 /** The page's answer is the same for every viewer for this long, in ms. */
 const LIVE_MS = 2000
 /** The longest the Worker hands out one /api/live answer, in ms (worker/index.mjs; docs/POSITIONS.md §3.3). */
@@ -267,7 +269,9 @@ export class Field extends DurableObject {
 			await this.ctx.storage.put({ state: w.dump(now), learned: w.learned, standFixes: w.standFixes, lol: this.lol, watch: { since: this.watching, gatheringSince: this.gatheringSince, asked: this.lastAsked } })
 		}
 		if (resting) return
-		const next = w.waiting() ? now + PIECE_MS : this.nextPoll
+		// Watched round the clock, it wakes at least every KEEP_AWAKE_MS between polls (doing nothing but this), so that
+		// Cloudflare does not put it away and start it afresh with no aircraft until the next poll (an empty sky).
+		const next = Math.min(w.waiting() ? now + PIECE_MS : this.nextPoll, this.always ? now + KEEP_AWAKE_MS : Infinity)
 		await this.ctx.storage.setAlarm(Math.max(next, Date.now() + 1))
 	}
 

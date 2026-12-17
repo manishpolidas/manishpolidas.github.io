@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 174,
+ "count": 175,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -5025,6 +5025,37 @@
     "age": "30"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "epf-withdrawal-tax-calculator",
+   "name": "EPF withdrawal tax calculator",
+   "group": "salary",
+   "blurb": "Is your PF withdrawal tax-free? The five-year rule, the TDS that would be cut, how to avoid it and the tax on the taxable part.",
+   "url": "https://manishpolidas.github.io/taxbachat/epf-withdrawal-tax-calculator/",
+   "keywords": [
+    "epf withdrawal",
+    "pf withdrawal tax",
+    "tds on pf",
+    "192a",
+    "392(7)",
+    "five years",
+    "5 years",
+    "form 15g",
+    "form 121",
+    "provident fund",
+    "premature withdrawal",
+    "uan",
+    "pf final settlement"
+   ],
+   "example": {
+    "yrs": "3",
+    "ee": "60000",
+    "er": "25000",
+    "int": "15000",
+    "pan": "y",
+    "f15": "n"
+   },
+   "empty": "Enter your years of service and the amount to see the result."
   },
   {
    "slug": "esop-tax-calculator",

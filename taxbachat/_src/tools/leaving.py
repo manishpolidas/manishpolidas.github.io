@@ -293,7 +293,7 @@ def tools(ui):
                 "Gratuity is shown if you have five years of service (one year for fixed-term staff).",
                 "Notice recovery is on the basis your contract states, for the right number of days.",
                 "Tax deducted: your total TDS for the year matches the tax on your salary; claim any refund when you file your return.",
-                "Employer PF for the month is paid; your UAN shows the exit date. File your PF claim and transfer separately.",
+                "Employer PF for the month is paid; your UAN shows the exit date. File your PF claim and transfer separately. Withdrawing instead? See the " + ui.tool("epf-withdrawal-tax-calculator", "EPF withdrawal tax calculator") + ".",
             ])),
             ("How the tax is worked out", kv(ui,
                 

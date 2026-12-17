@@ -298,6 +298,7 @@ def _epf(ui):
                 f"{e['ceil_from']}, so the calculator shows a range when it matters. Ask EPFO for your own figure.",
             ])),
             ("Tax on EPF", ui.bullets([
+                "Withdrawing before five years? See the tax and TDS with the " + ui.tool("epf-withdrawal-tax-calculator", "EPF withdrawal tax calculator") + ".",
                 "<b>Your share</b>, EPF and VPF, counts for section 80C (now section 123) in the old regime, within "
                 "₹1,50,000.",
                 f"<b>Interest</b> is tax-free on your own contributions up to ₹2,50,000 a year (₹5,00,000 if your "

@@ -204,6 +204,7 @@ def tools(ui):
                 "Forgetting that the limit is per bank, not across your banks.",
                 "Not checking Form 26AS: if the payer deducted but didn’t deposit or report, you won’t get credit. Ask them to correct their statement.",
                 "Giving a PAN that isn’t linked to Aadhaar: see the " + ui.tool("pan-aadhaar-link-guide", "PAN-Aadhaar link guide") + ".",
+                "Taking out your PF before five years of service? See the " + ui.tool("epf-withdrawal-tax-calculator", "EPF withdrawal tax calculator") + ".",
             ])),
             ("Questions", ui.faq([
                 ("Is the section number I used to know still valid?", "Not in law: from 1 April 2026 the Income-tax Act, 2025 applies, so TDS on a payment "
@@ -334,6 +335,7 @@ def tools(ui):
                 "You tell the payer that your tax on your total income for the year will be nil, so no TDS should be cut. You must still file a return if your income is "
                 "above the exemption limit, and report the income.",
                 "It is made for each tax year and given separately to each bank or payer, with your PAN. The payer gives it a unique number and reports it in their quarterly statement.",
+                "It also stops TDS on an early EPF withdrawal when your tax is nil: see the " + ui.tool("epf-withdrawal-tax-calculator", "EPF withdrawal tax calculator") + ".",
             ])),
             ("Who can give it", ui.bullets([
                 "Residents only: individuals (any age) and HUFs. Companies, firms and non-residents can’t.",

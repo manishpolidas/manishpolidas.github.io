@@ -12,7 +12,7 @@ marginal-relief-calculator tax-by-year-comparison missing-tax-benefits deduction
 in-hand-salary-calculator bonus-tax-calculator salary-hike-calculator compare-job-offers first-job-tax-calculator
 salary-structure-optimiser two-employers-tax-calculator payslip-checker hra-calculator rent-to-parents-calculator
 employer-nps-calculator company-car-perquisite-calculator gratuity-calculator leave-encashment-calculator
-full-and-final-settlement-calculator salary-arrears-relief-calculator share-capital-gains-calculator
+full-and-final-settlement-calculator salary-arrears-relief-calculator share-capital-gains-calculator epf-withdrawal-tax-calculator
 mutual-fund-tax-calculator sip-capital-gains-calculator tax-loss-harvesting-calculator dividend-tax-calculator
 capital-gains-statement-analyser property-capital-gains-calculator capital-gains-exemption-calculator gold-tax-calculator
 crypto-tax-calculator esop-tax-calculator rsu-tax-calculator foreign-shares-tax-calculator intraday-tax-calculator
@@ -438,7 +438,7 @@ Q("disability", "deductions", "What deductions are there for disability?",
 Q("epf-tax", "deductions", "Is EPF tax-free?",
   "Your 12% contribution counts for 80C in the old regime. The interest is tax-free in both regimes on contributions up to ₹2.5 lakh "
   "a year; interest on more is taxed each year. The whole balance is tax-free if you withdraw after five years of continuous service.",
-  br=["epf-and-vpf", "epf-withdrawal-after-five-years", "employer-pf-contribution"], tl=["epf-calculator"], alt=["epf interest tax",
+  br=["epf-and-vpf", "epf-withdrawal-after-five-years", "employer-pf-contribution"], tl=["epf-calculator", "epf-withdrawal-tax-calculator"], alt=["epf interest tax",
   "pf withdrawal tax", "pf tax free after 5 years", "vpf tax", "epf withdrawal tax"], kw="epf pf provident fund vpf", s=["epfo"])
 Q("sukanya", "deductions", "How is Sukanya Samriddhi taxed?",
   "For a daughter under 10: ₹250 to ₹1.5 lakh a year for 15 years. Deposits count for 80C in the old regime, and the interest and "

@@ -19,7 +19,7 @@ CALCS = {
     "compare-job-offers", "first-job-tax-calculator", "salary-structure-optimiser", "two-employers-tax-calculator",
     "payslip-checker", "hra-calculator", "rent-to-parents-calculator", "employer-nps-calculator",
     "company-car-perquisite-calculator", "gratuity-calculator", "leave-encashment-calculator",
-    "full-and-final-settlement-calculator", "salary-arrears-relief-calculator",
+    "full-and-final-settlement-calculator", "salary-arrears-relief-calculator", "epf-withdrawal-tax-calculator",
     "share-capital-gains-calculator", "mutual-fund-tax-calculator", "sip-capital-gains-calculator",
     "tax-loss-harvesting-calculator", "dividend-tax-calculator", "capital-gains-statement-analyser",
     "property-capital-gains-calculator", "capital-gains-exemption-calculator", "gold-tax-calculator",

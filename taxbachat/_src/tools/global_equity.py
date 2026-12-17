@@ -14,9 +14,9 @@ S_TCS = ("TaxGuru: TCS rate chart for tax year 2026-27 under the Income-tax Act,
 S_BUDGET = ("Union Budget 2026-27: tax reform documents", "https://www.indiabudget.gov.in/doc/taxreform.pdf")
 S_RULES = ("Income Tax Department: Income-tax Rules, 2026 (Rule 206, exchange rates; Rule 76, foreign tax credit)",
            "https://www.incometaxindia.gov.in/income-tax-rule-2026")
-S_FTC = ("Income Tax Department: Form 44 and Form 45 FAQs (foreign tax credit, replacing Form 67)",
+S_FTC = ("Income Tax Department: Form 44 and Form 45 FAQs (foreign tax credit; reported to replace Form 67, unconfirmed)",
          "https://www.incometaxindia.gov.in/documents/d/guest/form-44-45-faqs")
-S_FTC2 = ("TaxGuru: Form 44 and Form 45, the foreign tax credit forms (replacing Form 67)",
+S_FTC2 = ("TaxGuru: Form 44 and Form 45, the foreign tax credit forms (reported to replace Form 67, unconfirmed)",
           "https://taxguru.in/income-tax/foreign-tax-credit-forms-44-45-form-67.html")
 S_VDA = ("Income Tax Department: taxation of virtual digital assets", "https://www.incometaxindia.gov.in/w/taxation-of-virtual-digital-asset-vda-")
 S_115 = ("Income Tax Department: section 115BBH of the 1961 Act (30% on virtual digital assets)",
@@ -238,7 +238,7 @@ def tools(ui):
                  "For the sale, the rate on the date of sale (Rule 206 of the Income-tax Rules, 2026, which replaces rule 115). Confirm the exact dates in the rule text."),
                 ("At sale: capital gains", "Cost is the perquisite already taxed. Foreign shares held more than 24 months are long-term, taxed at 12.5% with no indexation. "
                  "Held 24 months or less, the gain is taxed at your slab rate."),
-                ("Dividends and foreign tax", "Dividends are taxed at your slab rate. US tax withheld on them can be claimed as credit through Form 44 (formerly Form 67), up to the Indian tax on that income."),
+                ("Dividends and foreign tax", "Dividends are taxed at your slab rate. US tax withheld on them can be claimed as credit through Form 67 (for 2025-26 and earlier; Form 44 is reported to replace it from tax year 2026-27 (unconfirmed)), up to the Indian tax on that income."),
                 ("Report the shares", "List the shares in Schedule FA for the calendar year (January to December) even if you sold nothing. Not reporting foreign assets can bring a penalty under the Black Money Act."),
             ])),
             ("A worked example", "<p>Meera, on a salary of ₹30 lakh, has 100 shares vest at $200 with the exchange rate at ₹85: 100 × $200 × 85 = ₹17,00,000, with 35 shares withheld to pay tax. "
@@ -253,7 +253,7 @@ def tools(ui):
                 ("Does my employer cut TDS on RSUs?", "Yes, the Indian employer should deduct TDS on the perquisite along with your salary. Foreign employers’ Indian arms usually "
                  "sell shares to cover it. Compare the Form 130 with the calculator."),
                 ("What if the share price falls after vest?", "You still pay tax on the value at vest. A later fall is a capital loss that offsets other capital gains."),
-                ("Do I pay US tax too?", "Vesting income earned while working in India is generally not US taxed. Dividends are, through withholding; credit it in India with Form 44."),
+                ("Do I pay US tax too?", "Vesting income earned while working in India is generally not US taxed. Dividends are, through withholding; credit it in India with Form 67 (Form 44 is reported to replace it from tax year 2026-27 (unconfirmed))."),
             ])),
         ],
         sources=[S_RULES, S_FTC, S_FTC2, S_ESOP, S_ACT, S_BUDGET], verified=VERIFIED)
@@ -305,7 +305,7 @@ def tools(ui):
                  "The rupee’s fall is part of your gain. The rule is Rule 206 of the Income-tax Rules, 2026 (old rule 115); check its dates."),
                 ("Long-term after 24 months", "Shares held abroad count as long-term only after more than 24 months. The tax is 12.5% with no indexation. The ₹1.25 lakh exemption is for listed Indian shares only."),
                 ("Short-term at slab rate", "Sold in 24 months or less, the gain is added to your income and taxed at your slab rate, up to 30% plus cess."),
-                ("Dividends", "Dividends are taxed at your slab rate. The US withholds 25% from Indian residents; claim it as credit with Form 44 (formerly Form 67), limited to the Indian tax on the dividend."),
+                ("Dividends", "Dividends are taxed at your slab rate. The US withholds 25% from Indian residents; claim it as credit with Form 67 (for 2025-26 and earlier; Form 44 is reported to replace it from tax year 2026-27 (unconfirmed)), limited to the Indian tax on the dividend."),
                 ("TCS on the money you sent", "Sending money abroad to invest attracts TCS of 20% on the amount above ₹10 lakh in the tax year; 2% for education and medical, and nil only for education funded by a loan from a financial institution. "
                  f"It is a credit against your tax and is refunded if it is more. See {brk('tcs-on-foreign-remittances')}."),
             ])),
@@ -313,7 +313,7 @@ def tools(ui):
                 "<b>Schedule FA</b> lists every foreign asset held at any time in the calendar year (for tax year 2026-27, January to December 2026): initial, peak and closing value, "
                 "and dividends and sale proceeds. Leaving it out can bring a penalty of ₹10 lakh under the Black Money Act.",
                 "<b>Schedule FSI</b> shows the foreign income, such as dividends and the gain, and the tax paid abroad. <b>Schedule TR</b> claims the credit.",
-                f"File the foreign tax credit statement, Form 44, through the e-filing portal. Our {ui.tool('schedule-fa-helper', 'Schedule FA helper')} and "
+                f"File the foreign tax credit statement (Form 67 for 2025-26 and earlier; Form 44 reported from 2026-27, unconfirmed) through the e-filing portal. Our {ui.tool('schedule-fa-helper', 'Schedule FA helper')} and "
                 f"{ui.tool('foreign-tax-credit-calculator', 'foreign tax credit calculator')} help with the details."])),
             ("US estate tax: a short note", "<p>A person who is not a US citizen or resident can owe US estate tax on US-situated assets, including shares of US companies and "
              "ETFs, at rates up to 40%, with an exemption of only $60,000 for non-residents. India and the US have no estate tax treaty. This matters mainly for large "

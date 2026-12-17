@@ -54,7 +54,7 @@
       work.push([net >= 0 ? "Left to pay" : "Refund", "", Math.abs(net)]);
 
       if (lostFtc > 0) notes.push("Foreign tax of " + M(lostFtc) + " is more than the Indian tax on those dividends, so that part gets no credit. It can’t be carried forward.");
-      notes.push("File the foreign tax credit statement (Form 44, formerly Form 67) with the Indian tax on the same income, and list the shares in Schedule FA for the calendar year 2026 (January to December), along with Schedules FSI and TR for foreign income and tax relief.");
+      notes.push("File the foreign tax credit statement (Form 67; Form 44 is reported to replace it from tax year 2026-27 (unconfirmed)) with the Indian tax on the same income, and list the shares in Schedule FA for the calendar year 2026 (January to December), along with Schedules FSI and TR for foreign income and tax relief.");
       notes.push("Rates: use the State Bank of India’s telegraphic transfer buying rate. For the sale and cost it is taken on the sale and buy dates; for dividends on the last day of the month before the dividend, as I could read it in Rule 206 of the Income-tax Rules, 2026. Check the notified text.");
       notes.push("The tax year is taken from the sale date you enter, not from the year picker in the header.");
       notes.push("Taken as a resident, with the same other income in every year. NRIs and RNORs are taxed differently.");

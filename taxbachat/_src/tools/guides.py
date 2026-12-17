@@ -144,7 +144,7 @@ GUIDES = [
              "a penalty under the Black Money Act. See [[foreign-tax-credit-on-rsus]]."),
             ("Get credit for US tax on dividends", "25% withheld in the US",
              "Dividends on US shares usually have 25% withheld there. India taxes the dividend too, and credits the "
-             "US tax only if you file the foreign tax credit form (Form 44, which replaced Form 67) before or with your "
+             "US tax only if you file the foreign tax credit form (Form 67 for 2025-26 and earlier; Form 44 reported from 2026-27, unconfirmed) before or with your "
              "return. See [[foreign-tax-credit-on-rsus|credit for foreign tax on RSU and ESPP shares]] and "
              "[[dtaa-relief-and-foreign-tax-credit]]."),
             ("HRA, a home loan, or both", "50% of salary in Bengaluru, Hyderabad and Pune",

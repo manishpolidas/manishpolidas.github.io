@@ -79,7 +79,7 @@ def _ftc(ui, fld, seg, sel, chk):
         group="nri", also=["invest"], order=30, who=["nri", "esop", "inv"],
         name="Foreign tax credit calculator",
         blurb="Credit for tax paid abroad on salary, dividends and interest, income by income and country by country, "
-              "with the foreign tax credit form (Form 67, or Form 44 from 2026-27 if confirmed).",
+              "with Form 67 (Form 44 reported; unconfirmed).",
         keywords=["form 67", "form 44", "ftc", "dtaa", "section 90", "section 91", "159", "160", "rule 128", "rule 76",
                   "89a", "401k", "ira", "rsu dividends", "us dividends", "double taxation", "schedule fsi"],
         h1="Foreign tax credit calculator",
@@ -128,9 +128,9 @@ def _ftc(ui, fld, seg, sel, chk):
                 "deducted the tax (a US broker’s Form 1042-S, for example), or your own signed statement with the "
                 "payment receipt or proof of deduction.",
                 "<b>Disputed foreign tax</b> isn’t credited until the dispute is settled. Within six months of the "
-                "end of the month it’s settled, file Form 45 with proof that you paid, and the credit is given for "
+                "end of the month it’s settled, file Form 45 (as reported) with proof that you paid, and the credit is given for "
                 "the original year.",
-                "If the other country later refunds tax you took credit for, file Form 44 again for that year.",
+                "If the other country later refunds tax you took credit for, file Form 44 (as reported) again for that year.",
                 "Income of 2025-26 and earlier follows the old rules and Form 67. For 2025-26 it is understood to be "
                 "due by the end of the assessment year, 31 March 2027, with a return filed on time or late. Check "
                 "this date before you rely on it.",
@@ -160,7 +160,7 @@ def _ftc(ui, fld, seg, sel, chk):
                 "again when you withdraw, and foreign tax on that part doesn’t count for credit.",
             ])),
             ("Common mistakes", ui.bullets([
-                "Not filing the form (Form 67, or Form 44 if confirmed for 2026-27): the credit can be refused even though you paid "
+                "Not filing the form (Form 67; Form 44 reported for 2026-27, unconfirmed): the credit can be refused even though you paid "
                 "the tax abroad.",
                 "Claiming all the foreign tax: the credit stops at the Indian tax on that income.",
                 "Using the wrong exchange rate: convert the foreign tax at SBI’s telegraphic transfer buying rate on "

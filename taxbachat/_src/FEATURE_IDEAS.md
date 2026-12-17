@@ -126,3 +126,9 @@ Also built: the 8-step salary tax planner (pro-*), Fill from your documents, Sen
 - Softened: AIS feedback options no longer named ("choose the option that fits, as listed on the portal"), since the AIS FAQ does not list them.
 - Added: AIS facts on ais-matcher (PDF/JSON/CSV; modified value shown beside reported; TIS pre-fills the return; 26AS only TDS/TCS from AY 2023-24; feedback can be changed any number of times; acknowledgement).
 - Next: ITR-3 page, Form 26 / tax audit help, TDS on property (26QB successor), outstanding demand help, 26AS help.
+
+### Round 19 (2026-12-17)
+- Fixed (incomplete): presumptive pages said "ITR-4 (ITR-3 above ₹50 lakh)"; now one shared phrase (ITR4_OR_3) lists the portal's ITR-4 bars (director, unlisted shares, foreign assets/income, STCG or 112A above ₹1.25 lakh, loss to carry forward, deferred ESOP tax, special-rate income); ITR-4 for residents other than NOR. Source: incometax.gov.in individual-business-profession help.
+- TDS on property/rent: certificate downloaded from TRACES (Form 141 FAQ 22); deposit within 30 days of month end (FAQ 11) and Schedule E from 1 Oct 2026 (FAQ 1) cited.
+- Tax audit: Form 26 merges 3CA/3CB/3CD for tax year 2026-27, report due 30 Sep 2027; old forms for AY 2026-27 due 30 Sep 2026; thresholds unchanged (income-tax-forms FAQ 28-30). Calendar audit date now "set".
+- Next: response-to-outstanding-demand help (FAQ URL 404'd), 26AS mismatch FAQ (undated), ITR-3 page.

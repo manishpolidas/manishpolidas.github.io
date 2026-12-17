@@ -409,7 +409,7 @@ function wake() {
  * The model is the airport in its clearing in the clouds: the aerodrome's fence and AREA_M round it. The view may not
  * zoom out beyond showing it all, nor move its middle off it, and only aircraft over it are shown.
  */
-const AREA_M = 1300
+const AREA_M = SITE.area ?? 1300
 let areaBox
 /** The area's box in map metres [minX, minY, maxX, maxY]. */
 const area = () => {

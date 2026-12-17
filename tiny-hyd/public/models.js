@@ -29,6 +29,7 @@ import { lightsFor, LIGHT } from './lights.js'
 import { overlap } from './shared/footprint.js'
 import { serviceWays, turnAtLane } from './service.js'
 import { pace, reached, along, facing } from './pace.js'
+import { SITE } from './shared/site.js'
 
 const TILT = Math.SQRT1_2
 const D = Math.PI / 180
@@ -267,11 +268,12 @@ function outlinePx(lengthPx) {
  */
 const CLOUD_M = 60
 /** The cloud deck's size (m), the clearing's reach beyond the aerodrome's fence (m), and how soft its edge is (m). */
-const CLOUD_SIZE_M = 24_000
+// (Wide enough to cover the model's whole reach, site.js `area`, on every side of the airfield: 24 km for Tiny BLR's.)
+const CLOUD_SIZE_M = Math.max(24_000, 2 * (SITE.area ?? 0) + 30_000)
 const CLEARING_M = 650
 const CLEARING_SOFT_M = 600
 /** How many times the cloud pattern repeats across the deck, and how fast it drifts (deck widths a second). */
-const CLOUD_REPEAT = 7
+const CLOUD_REPEAT = Math.round((7 * CLOUD_SIZE_M) / 24_000)
 const CLOUD_DRIFT = [0.0000035, 0.0000012]
 /** The deck moves on in steps of this many milliseconds, so that it costs a redraw a second, not one every frame. */
 const CLOUD_STEP_MS = 1000

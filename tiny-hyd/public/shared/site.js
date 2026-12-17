@@ -34,6 +34,12 @@ const HYD = {
 	terminalFor: () => 'RGIA Terminal 1',
 	/** The airport's published stand rules (src/world.mjs), from the repository's root. */
 	stands: 'authored/stands.json',
+	/**
+	 * How far round the aerodrome's fence the model reaches, in m: aircraft within it are drawn, and the view may zoom out
+	 * to all of it. 20 km keeps arrivals in sight down final and departures in the climb (receivers lose RGIA's
+	 * arrivals about 12 km out); Tiny BLR drew only 1.3 km round the fence.
+	 */
+	area: 20_000,
 	/** The control tower's name in the map, and the short label drawn on it. */
 	tower: 'Air Traffic Control',
 	/**

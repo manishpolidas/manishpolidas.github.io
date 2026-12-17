@@ -206,8 +206,9 @@ const answers = (v) => Object.assign(v, { seen: [], onAnswer: (d, c) => v.seen.p
 	for (const state of [{ at: back - 20_000, tracks: [['801753', { at: back - 20_000, keep: { line: 'no', skips: 3 } }]], delay: { ms: 'x', gaps: [null, 'y'] } }, { at: back - 90_000, tracks: [['801753', null], ['80177e', { at: back - 90_000, keep: 'x' }]], delay: { ms: 50_000, gaps: [] } }, { at: back - 24 * 3600_000, parked: [], tracks: [], delay: { ms: 90_000, gaps: [] } }]) {
 		const s = storage()
 		s.kept.set('state', state)
-		const v = answers({ at: back, for: 2 * MIN })
-		const b = await lifecycle({ polls, visits: [v], start: back, end: back + 2 * MIN, env: on, store: s })
+		// (Four minutes: the page draws at least site.js delayMinS, 150 s at RGIA, behind.)
+		const v = answers({ at: back, for: 4 * MIN })
+		const b = await lifecycle({ polls, visits: [v], start: back, end: back + 4 * MIN, env: on, store: s })
 		const label = `from ${JSON.stringify(state).slice(0, 60)}…`
 		assert.ok(b.visits[0].firstLive !== undefined && b.visits[0].staleHeld === 0, `${label}: live aircraft, none old`)
 		assert.ok(v.seen.some(([, d]) => d.aircraft.some((ac) => ac.hex === '801753')), `${label}: VTIRO drawn`)

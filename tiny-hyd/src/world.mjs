@@ -122,10 +122,15 @@ const TURN_MAX_DEG = 450
 /** m/s: heard moving faster than this, it was rolling, not standing (STALE_MS). */
 const ROLLING_MS = 2
 /** The hosted page draws at least and at most this far behind, in ms (World.followGaps). */
-const HOSTED_MIN_MS = 45_000
-const HOSTED_MAX_MS = 150_000
+// (site.js delayMinS: at RGIA 150 s, so that a departure first heard climbing out, a minute or more after it lifted off,
+// can still be drawn from its take-off roll: departureBehind.)
+const HOSTED_MIN_MS = (SITE.delayMinS ?? 45) * 1000
+const HOSTED_MAX_MS = Math.max(150_000, HOSTED_MIN_MS + 30_000)
 /** In the air the hosted page coasts an aircraft on straight from its last report for this long, in ms, then drops it. */
 const HOSTED_COAST_MS = 20_000
+/** A departure drawn from its take-off (departureBehind): how long it waits lined up first (ms), and its roll (m, paths takeoff). */
+const TAKEOFF_WAIT_MS = 20_000
+const TAKEOFF_RUN_M = 1520
 /**
  * m: a coast does not sink below this (or below where it was heard, if lower): flying straight on at the rate it was
  * coming down, it would otherwise reach the ground short of anywhere it lands, and stand there, said to be on final
@@ -1450,6 +1455,40 @@ export class World {
 		if (tr.role !== 'arr') out.info.waits = true
 	}
 
+	/**
+	 * For a departure first heard in the air at fix `f`: the runway end it took off from, if it is climbing out along that
+	 * runway's centreline (low, climbing, its track the runway's), and the line that brings it there: lined up on the end
+	 * for TAKEOFF_WAIT_MS, rolling (paths takeoff: about 40 s, 1.5 km), lifting off, and climbing straight to `f` at `f.t`.
+	 * { pts, phases, rw }, or undefined. Receivers lose RGIA's aircraft low down, so most departures are first heard
+	 * several km out; drawn from there, none was ever seen on the runway.
+	 */
+	departureBehind(tr, f) {
+		if (f.z > 1500 || (f.vs ?? 0) < 0.5 || f.trk === undefined) return undefined
+		let best
+		for (const e of this.ends) {
+			const dir = unit(e.hdg)
+			const rel = [f.x - e.pos[0], f.y - e.pos[1]]
+			const along = dot(rel, dir)
+			const across = Math.abs(rel[0] * dir[1] - rel[1] * dir[0])
+			if (along < TAKEOFF_RUN_M + 300 || along > 20_000 || across > 200 + 0.08 * along || Math.abs(angDiff(f.trk, e.hdg)) > 25) continue
+			if (!best || across < best.across) best = { e, dir, along, across }
+		}
+		if (!best) return undefined
+		const { e, dir, along } = best
+		// The climb from lift-off to the fix, at the mean of lift-off speed and the speed heard, its height rising faster at
+		// first (as a climb-out does), and the roll before it.
+		const v = (76 + Math.max(76, f.gs ?? 76)) / 2
+		const climbMs = ((along - TAKEOFF_RUN_M) / v) * 1000
+		const [run, lift] = takeoff(e.pos, dir, 0)
+		const roll = f.t - climbMs - (lift - 0)
+		const pts = [[roll - TAKEOFF_WAIT_MS, e.pos[0], e.pos[1], 0, e.hdg], [roll, e.pos[0], e.pos[1], 0, e.hdg]]
+		for (const q of run) if (q[3] === 0 && q[0] > 0) pts.push([roll + q[0], q[1], q[2], 0])
+		const l = [pts.at(-1)[1], pts.at(-1)[2]]
+		for (const k of [0.15, 0.35, 0.6, 0.8]) pts.push([roll + lift + climbMs * k, l[0] + (f.x - l[0]) * k, l[1] + (f.y - l[1]) * k, f.z * Math.sqrt(k)])
+		pts.push([f.t, f.x, f.y, f.z])
+		return { pts, phases: [[roll - TAKEOFF_WAIT_MS, 'lined up'], [roll, 'take-off'], [roll + lift, 'climb']], rw: e.id }
+	}
+
 	/** A landing from `p` at speed `v0` along `dir`: the roll-out, slowing at `brake` m/s², then the taxi to its stand. */
 	arrive(tr, p, dir, v0, t0, out, brake = 1.5) {
 		out.phases.push([t0, 'landing'])
@@ -2016,6 +2055,15 @@ export class World {
 				tr.line = [[g.t, g.x, g.y, 0, 0, 0, 0, g.trk ?? g.dir ?? 0]]
 				tr.phases = [[g.t, 'on the ground']]
 				return this.splice(tr, now, true)
+			}
+			// Hosted, a departure first heard climbing out along a runway's centreline is drawn from its take-off: lined up
+			// on that runway, rolling, lifting off, and climbing through where and when it was first heard (departureBehind).
+			const back = this.hosted && !last.ground && tr.role === 'dep' && !retry ? this.departureBehind(tr, last) : undefined
+			if (back) {
+				tr.line = lay([...back.pts, ...plan.filter((q) => q[0] > last.t)])
+				tr.phases = [...back.phases, ...tr.plan.phases.filter((ph) => ph[0] > last.t)]
+				tr.plan.info.rw = back.rw
+				return
 			}
 			// Hosted, one first heard flying appears where it was heard, at the height and going the way heard, and nothing
 			// before: a past of its own, taken back below the ground, stood it on the runway, said to be climbing, until the

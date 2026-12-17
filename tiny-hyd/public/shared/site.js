@@ -46,6 +46,11 @@ const HYD = {
 	 * receivers lose them at about 12 km, so Tiny BLR's 1,000 m within 25 km came too late to catch them on final.
 	 */
 	busy: { lowM: 3000, nearM: 40_000 },
+	/**
+	 * The least the hosted page draws behind live, in s (src/world.mjs HOSTED_MIN_MS; Tiny BLR's was 45). Departures are
+	 * first heard climbing out a minute or more after lift-off; 150 s keeps their take-off roll ahead of what is drawn.
+	 */
+	delayMinS: 150,
 	/** The control tower's name in the map, and the short label drawn on it. */
 	tower: 'Air Traffic Control',
 	/**

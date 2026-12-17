@@ -178,7 +178,7 @@
       var why = "The AIS shows " + money(s) + " of " + h[2] + " and you plan to report " + (plan ? money(plan) : "none") + ": " + money(gap) + " less" + (plan ? " (" + pct(gap / s) + ")" : "") +
         ". The department compares the return with this record and can adjust the income.";
       var next = (h[0] === "biz" ? "Add it as business, professional or other income after your expenses." : "Add " + (plan ? "the difference" : "it") + " to your return.") +
-        " If the entry is wrong or not yours, give feedback on it in the AIS (mark it as not mine, duplicate or wrong amount) and keep your proof.";
+        " If the entry is wrong or not yours, give feedback on it in the AIS (choose the feedback option that fits, as listed on the portal (Optional button in the Feedback column)) and keep your proof.";
       if (h[0] === "sal") next = "Check it against your Form 16 or Form 130 (AIS salary is before exemptions and the standard deduction, so it can be higher than taxable salary). Report salary as gross; if the entry is wrong, ask the employer to correct their TDS return, or give feedback in the AIS.";
       add("h_" + h[0], lvl, h[1] + ": AIS is higher than your plan", why, next);
     });

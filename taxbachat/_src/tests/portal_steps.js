@@ -1,13 +1,25 @@
 // Checks on built pages: steps confirmed on the e-filing portal (17 Dec 2026). Run: node tests/portal_steps.js
 const fs = require("fs"), path = require("path");
 const root = path.join(__dirname, "..", "..");
-const read = (slug) => fs.readFileSync(path.join(root, slug, "index.html"), "utf8");
+const read = (slug) => fs.readFileSync(slug.endsWith(".js") ? path.join(root, slug) : path.join(root, slug, "index.html"), "utf8");
 const checks = [
+  ["assets/t/ais-parse.js", (h) => !h.includes("not mine") || "ais-parse still names options"],
   ["pan-aadhaar-link-guide", (h) => !h.includes("30 days") || "PAN guide still says 30 days"],
   ["refund-estimator", (h) => h.includes("Refund Reissue") || "no Refund Reissue route"],
   ["refund-estimator", (h) => !h.includes("from the same place") || "old reissue wording"],
   ["rectification-request", (h) => h.includes("withdrawn") || "no withdrawal note"],
   ["rectification-request", (h) => h.includes("AO") || "no AO route"],
+  ["advance-tax-calculator", (h) => h.includes("Challan Correction") || "no Challan Correction"],
+  ["advance-tax-calculator", (h) => h.includes("7 days") || "no 7 days"],
+  ["advance-tax-calculator", (h) => h.includes("30 days") || "no 30 days"],
+  ["pay-self-assessment-tax-before-filing", (h) => h.includes("Challan Correction") || "no Challan Correction"],
+  ["pay-self-assessment-tax-before-filing", (h) => h.includes("7 days") || "no 7 days"],
+  ["pay-self-assessment-tax-before-filing", (h) => h.includes("30 days") || "no 30 days"],
+  ["pre-filing-checklist", (h) => h.includes("Challan Correction") || "no Challan Correction"],
+  ["pre-filing-checklist", (h) => h.includes("7 days") || "no 7 days"],
+  ["pre-filing-checklist", (h) => h.includes("30 days") || "no 30 days"],
+  ["ais-matcher", (h) => !h.includes("not mine") || "ais-matcher still names options"],
+  ["ais-matcher", (h) => h.includes("JSON") || "no JSON format"],
 ];
 let bad = 0;
 for (const [slug, fn] of checks) { const r = fn(read(slug)); if (r !== true) { bad++; console.log("FAIL", slug, r); } }

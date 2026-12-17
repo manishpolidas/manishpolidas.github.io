@@ -654,6 +654,7 @@ def tools(ui):
             ("Income Tax Department: ITR-4 (Sugam) FAQs, AY 2026-27", f"{PORTAL}itr%204-faqs"),
             ("Income Tax Department: ITR-2 FAQs, AY 2026-27", f"{PORTAL}itr-2/itr-2-faqs"),
             ("Income Tax Department: forms for salaried individuals, AY 2026-27", "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1"),
+            ("Income Tax Department: senior and super senior citizens, AY 2026-27 (who can file ITR-2)", "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-2"),
             ("Income Tax Department: Income Tax Returns FAQs under the Act, 2025 (section 263, late fee, time limits)", f"{PORTAL}%20income%20tax%20returns-faq"),
             ("Income Tax Department: e-verify your return FAQs (30 days, otherwise treated as not filed)", "https://www.incometax.gov.in/iec/foportal/help/e-filing-e-verify-your-return-faq"),
             ("Income Tax Department: ITR downloads (forms on the portal)", "https://www.incometax.gov.in/iec/foportal/downloads/income-tax-returns"),
@@ -809,7 +810,7 @@ def tools(ui):
                 "year and that type: in challan ITNS 280N, minor head 300 is self-assessment tax and 100 is advance "
                 "tax (for 2025-26 income, choose assessment year 2026-27). A payment under the wrong head or year is "
                 "not refunded through the portal: claim it in your return or ask your Assessing Officer. The CRN is "
-                "valid for 15 days (e-filing portal, e-Pay Tax and ITNS 280N FAQs)."])),
+                "valid for 15 days (e-filing portal, e-Pay Tax and ITNS 280N FAQs). Paid under the wrong assessment year or head? You can fix it yourself with Challan Correction on the e-filing portal, once per challan: the assessment year within 7 days of payment, the major or minor head within 30 days (challans for AY 2020-21 onward, minor heads 100, 300 and 400). After that, ask your Assessing Officer (e-filing portal, Challan Correction FAQs)."])),
             ("Questions", ui.faq([
                 ("How long do I have to e-verify?", "30 days from filing, under a notification of 31 March 2024. If you "
                  "verify later, the return counts as filed on the day you verify, and a return never verified is treated "
@@ -830,6 +831,7 @@ def tools(ui):
             ("Income Tax Department: e-verification and the 30-day timeline", f"{PORTAL}itr-v-faqs30-days-timeline-e-verification-returns"),
             ("Income Tax Department: My Bank Account (validation and refunds)", f"{PORTAL}my-bank-account"),
             ("Income Tax Department: e-Pay Tax", f"{PORTAL}e-pay-tax"),
+            ("Income Tax Department: Challan Correction FAQs (assessment year within 7 days, head within 30 days, once per challan)", "https://www.incometax.gov.in/iec/foportal/help/ChallanCorrectionRequest-FAQ"),
             ("Income Tax Department: AIS and giving feedback", f"{PORTAL}ais-annual-information-statement"),
             ("Income Tax Department: Form 168 (earlier Form 26AS), annual tax statement", "https://www.incometaxindia.gov.in/tax-services/process-annual-tax-statement-e-filing-form-26as-form-168"),
             ("Income Tax Department: ITR-1 FAQs (documents to keep, e-verification)", f"{PORTAL}ITR1-FAQ"),

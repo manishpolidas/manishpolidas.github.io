@@ -376,10 +376,11 @@ B = [
             "Each payment goes first to any fee and interest, then to tax, so pay the interest too or some tax stays unpaid.",
             "Paying in full by the due date means no late-filing interest even if the return is late, though the late fee still applies.",
             "Filing without paying leaves you in default, and the interest keeps running.",
-            "ITNS 280N minor heads: 100 advance tax, 300 self-assessment tax, 400 regular assessment, 500 fees such as the late filing fee; one payment per head. A payment under the wrong head or year is not refunded through the portal: claim it in your return or ask your Assessing Officer. Fees under head 500 are not refundable.",
+            "ITNS 280N minor heads: 100 advance tax, 300 self-assessment tax, 400 regular assessment, 500 fees such as the late filing fee; one payment per head. A payment under the wrong head or year is not refunded through the portal: claim it in your return or ask your Assessing Officer. Paid under the wrong assessment year or head? You can fix it yourself with Challan Correction on the e-filing portal, once per challan: the assessment year within 7 days of payment, the major or minor head within 30 days (challans for AY 2020-21 onward, minor heads 100, 300 and 400). After that, ask your Assessing Officer. Fees under head 500 are not refundable.",
         ],
         refs=[
             ("e-Pay Tax (e-filing portal)", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/e-pay-tax"),
+            ("Challan Correction FAQs (e-filing portal): assessment year within 7 days, head within 30 days, once per challan", "https://www.incometax.gov.in/iec/foportal/help/ChallanCorrectionRequest-FAQ"),
             ("e-Pay Tax FAQs: CRN valid 15 days, wrong payments, head 500 (e-filing portal)", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/e-pay-tax-faq"),
             ("Create challan ITNS 280N FAQs: minor heads (e-filing portal)", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/create-challan-through-pan-login-itns280n-faq"),
             ("Tax payments FAQs: choose AY 2026-27 for 2025-26 income (e-filing portal)", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/tax-payments-faq"),

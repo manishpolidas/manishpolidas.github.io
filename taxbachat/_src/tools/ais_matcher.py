@@ -4,7 +4,7 @@ import re
 
 from tools.documents import CSS as DOC_CSS
 
-VERIFIED = "2026-12-11"
+VERIFIED = "2026-12-17"
 
 CSS = DOC_CSS + """
 .ais-f{border-left:4px solid var(--rule);padding:.5rem .8rem;margin:.6rem 0;background:var(--face)}
@@ -88,6 +88,7 @@ def tools(ui):
 
     srcs = [
         ("Income Tax Department: e-filing portal, where the AIS and Form 26AS are downloaded", "https://www.incometax.gov.in/iec/foportal/"),
+        ("e-filing portal: AIS FAQs (formats, feedback, TIS, Form 26AS from AY 2023-24), read 17 December 2026", "https://www.incometax.gov.in/iec/foportal/ais-faq"),
         ("Income-tax Rules, 2026, as notified on 20 March 2026 (PDF), rule 237",
          "https://www.incometaxindia.gov.in/documents/d/guest/en-notified-it-rules-2026-20-03-2026-pdf"),
     ]
@@ -143,10 +144,17 @@ def tools(ui):
             ])),
             ("How to read the levels", f"<p>A line is a mismatch in the department’s records, not a forecast of a notice. Fixing it before you file costs less than answering a notice later.</p>{levels}"),
             ("If an AIS entry is wrong", ui.bullets([
-                "Give feedback on that entry in the AIS on the e-filing portal: say it is not yours, a duplicate, or the amount is wrong, and attach proof where asked.",
+                "Give feedback on that entry in the AIS on the e-filing portal: choose the feedback option that fits, as listed on the portal (Optional button in the Feedback column), and attach proof where asked.",
                 "For a wrong TDS entry, ask the deductor to correct their TDS return. " + t("tds-reconciliation", "TDS reconciliation") + " sets Form 16, Form 26AS and the AIS side by side.",
                 "Report income that is yours and right, even when the entry is late: " + t("check-ais-and-form-26as", "how to check AIS and Form 26AS") + ".",
                 "If a notice has already come: " + t("reply-to-a-mismatch-notice", "reply to a mismatch notice") + "."])),
+            ("What the e-filing portal says about the AIS", ui.bullets([
+                "You can download the AIS as a PDF, JSON or CSV file.",
+                "After you give feedback, the AIS shows your modified value beside the reported value.",
+                "The Taxpayer Information Summary (TIS) is a category-wise summary of the AIS. Its values, as you accept them or as the source confirms them, are used to pre-fill your return where they apply.",
+                "From AY 2023-24, Form 26AS shows only TDS and TCS. Other information about you is in the AIS.",
+                "There is no limit on how many times you can modify feedback you gave, and you can download an acknowledgement receipt for it."]) +
+             "<p class=\"small\">From the e-filing portal’s AIS FAQs, read 17 December 2026. Listed under sources below.</p>"),
             ("What it reads", "<p>It sorts each line by the words on it and by the section code of the deduction: salary (192), interest (194A and bank "
              "interest), dividends (194), rent (194I), fees and commission (194J, 194C, 194H), sales of shares and units, cash deposits, property, credit cards, money sent abroad, tax collected at source "
              "(206C), and refunds. Where it finds a TAN, it lists the deductor. It does <b>not</b> keep your name, PAN, or the file; a PAN found in the text is shown masked.</p>"),

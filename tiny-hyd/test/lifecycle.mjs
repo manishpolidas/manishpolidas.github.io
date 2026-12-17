@@ -198,8 +198,8 @@ const answers = (v) => Object.assign(v, { seen: [], onAnswer: (d, c) => v.seen.p
 		}
 		return put(k, v)
 	}
-	const r = await lifecycle({ polls, visits: [{ at: first.at, for: 5 * MIN }], start: first.at, end: first.at + 5 * MIN, restarts: [first.at + 2 * MIN + 500], env: on, store })
-	assert.ok(failed && r.counts.restarts === 1)
+	const r = await lifecycle({ polls, visits: [{ at: first.at, for: 5 * MIN }], start: first.at, end: first.at + 5 * MIN, restarts: [first.at + 2 * MIN + 20_000], env: on, store }) // (after at least one save, SAVE_MS 15 s, has failed)
+	assert.ok(failed && r.counts.restarts === 1, JSON.stringify({ failed, counts: r.counts }))
 	assert.ok(r.counts.feedAsks <= clean.counts.feedAsks + 1, `asks ${r.counts.feedAsks}, ${clean.counts.feedAsks} when nothing failed`)
 	assert.ok(r.visits[0].at[180]?.live > 0, 'aircraft after the restart')
 	// (801753, VTIRO, is in the fixture: its broken line is met when it is heard.)

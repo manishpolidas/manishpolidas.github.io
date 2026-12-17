@@ -53,7 +53,9 @@ assert.ok(failed(checkLive({ ...live, aircraft: [{ heard: now + 60_000 }] }, now
 
 // wrangler.toml names the keys as required, so that Wrangler refuses a deploy that would lack them.
 const toml = readFileSync(new URL('../worker/wrangler.toml', import.meta.url), 'utf8')
-assert.match(toml, new RegExp(`^\\[secrets\\]\\nrequired = \\[${REQUIRED_SECRETS.map((n) => `"${n}"`).join(', ')}\\]$`, 'm'))
+// No [secrets] section in either config: with one, wrangler deploy stops keeping the secrets set on the Worker.
+assert.doesNotMatch(toml, /^\[secrets\]/m, 'wrangler.toml must not have a [secrets] section')
+assert.doesNotMatch(readFileSync(new URL('../worker/wrangler.kv.toml', import.meta.url), 'utf8'), /^\[secrets\]/m, 'wrangler.kv.toml must not have a [secrets] section')
 
 // Local Git only. Do not invoke Wrangler, load credentials or contact a remote.
 const root = mkdtempSync(path.join(tmpdir(), 'tiny-blr-preflight-'))

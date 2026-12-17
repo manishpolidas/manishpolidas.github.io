@@ -29,4 +29,11 @@ export default {
 		// Static assets where deployed with them (wrangler.toml), else the files kept in KV (wrangler.kv.toml).
 		return (env.ASSETS ?? kvAssets(env.STATIC)).fetch(req)
 	},
+	/**
+	 * Each minute (wrangler.toml [triggers]): the airport's object is asked as a page would, so that it is awake and its
+	 * alarm armed even with nobody watching and straight after a deploy (field.mjs fetch arms it).
+	 */
+	async scheduled(event, env, ctx) {
+		ctx.waitUntil(env.FIELD.get(env.FIELD.idFromName('VOHS')).fetch('https://field/live').then((r) => r.body?.cancel()))
+	},
 }

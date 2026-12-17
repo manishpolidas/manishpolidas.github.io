@@ -79,6 +79,7 @@ export class Field extends DurableObject {
 		this.keys = Object.fromEntries(Object.entries(KEYS).map(([n, k]) => [n, env[k.name] || undefined]))
 		this.perDay = this.keys.adsbLol ? 1000 : 500
 		this.graceMs = Math.max(0, Number(env.IDLE_GRACE_MS ?? GRACE_MS) || 0)
+		this.always = env.ALWAYS_WATCH === '1'
 		this.status = {}
 		this.lastAsked = 0
 		this.watching = 0
@@ -139,7 +140,9 @@ export class Field extends DurableObject {
 	 * and adsb.lol's count outside its reserve last. Its end is a rest like any other.
 	 */
 	watched(now) {
-		if (this.viewed(now)) return true
+		// ALWAYS_WATCH (wrangler.toml): asked round the clock, so that every arrival is followed onto its stand and the
+		// aprons are full when a page opens; adsb.lol's pace (src/pace.mjs) spreads its allowance over the day.
+		if (this.always || this.viewed(now)) return true
 		// (A count kept from an earlier UTC day is today's 0; a clock that has stepped back holds no grace open.)
 		const lol = this.lol
 		const today = lol.day === new Date(now).toISOString().slice(0, 10)
@@ -165,7 +168,10 @@ export class Field extends DurableObject {
 			}
 			this.lastAsked = now
 			if (woken) await this.ctx.storage.put('watch', { since: this.watching, gatheringSince: this.gatheringSince, asked: now })
-			if (woken || (await this.ctx.storage.getAlarm()) === null) await this.ctx.storage.setAlarm(now)
+			// Armed at once when it rests, has no alarm, or has not run one since it was started (a deploy can cancel the
+			// alarm under way and leave none that fires), or the one set is overdue by more than 30 s.
+			const alarmAt = await this.ctx.storage.getAlarm()
+			if (woken || alarmAt === null || this.count.alarms === 0 || alarmAt < now - 30_000) await this.ctx.storage.setAlarm(now)
 			// (`hosted`: the page fetches less often; `kept`: the longest the Worker hands this out, which the page draws
 			// further behind by; public/app.js.)
 			if (woken || !this.live || now - this.live.at > LIVE_MS) {

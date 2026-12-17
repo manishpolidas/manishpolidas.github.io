@@ -31,15 +31,23 @@ Everything particular to RGIA is in **`public/shared/site.js`**, read by the ser
 
 From OpenStreetMap (17 Dec 2026): both runways, 169 taxiways, 87 stands, 46 jet bridges, 219 buildings.
 
+## Data in place
+
+- **Satellite ground** (`public/ground/`, from `tools/ground/`; settings in `tools/ground/ground_site.py`): Sentinel-2
+  scene S2B_T44QKE_20260313 (13 Mar 2026, dry season) for the ground colour and farm plots, a year of the same tile for
+  greenness, ESA WorldCover 2021 for land cover, and Meta/WRI canopy height for 26,000 trees.
+- **Stand rules and docking guidance** (`authored/stands.json`): from the India eAIP, AIRAC AMDT 11/2026, VOHS AD 2.9
+  and AD 2.23: 29 rules (stands 54–60 centre/L/R, cargo 200–204, 26/27 A/B) and 56 stands with visual docking guidance.
+- **X-Plane layout** (fetched, not committed: GPL v2 only): `node tools/data/xplane.mjs` writes
+  `data/xplane-vohs.json` from Gateway scenery 110818 (May 2026). It names 52 of OpenStreetMap's unnamed stands, adds
+  34, places 75 more exactly, and names taxiways J1, J2 and B4. Run it before a deploy.
+
 ## Still to do
 
-- **Baked map tiles** (`tools/bake/`) and **satellite ground pictures** (`public/ground/`, from `tools/ground/`):
-  without them the page paints the map itself from OpenStreetMap, as in the screenshots. Making them needs
-  Sentinel-2, ESA WorldCover and canopy-height data for the Hyderabad box.
-- **The X-Plane layout** (`node tools/data/xplane.mjs`, writes `data/xplane-vohs.json`): stand names and which airline
-  uses which stands. Needs gateway.x-plane.com.
-- **Stand rules and docking guidance** from the India eAIP (VOHS AD 2.9 and AD 2.20) into `authored/stands.json`, as
-  `{ "stands": { "<ref>": { "blocks": ["<ref>", ...], "when": "any" | "widebody" } }, "dockingGuidance": ["<ref>", ...] }`.
+- **Arrivals on the hosted site:** receivers stop hearing RGIA arrivals about 12 km out, and the hosted model (the
+  Cloudflare Worker) drops an aircraft that falls silent in the air instead of landing it by plan. The local server
+  lands them. Until the Worker does too, the deployed page will show few aircraft at the field itself.
+- **Baked map tiles** (`tools/bake/`): optional; the page paints the map itself from the data above.
 - **Recorded Hyderabad traffic** for movement tests: leave the server running a few hours and keep
   `data/positions.ndjson`.
 
@@ -55,9 +63,13 @@ you do it, with your own Cloudflare account:
 1. `npx wrangler@4 login`.
 2. Get a free adsb.lol API key and put it in `.env` as `ADSB_LOL_KEY=...` (never commit `.env`). Optionally
    `UA_CONTACT=you@example.com`, sent to the data sources so that they can reach you.
-3. `npm start` once, so that `data/airport.json` exists.
+3. `npm start` once, so that `data/airport.json` exists, and `node tools/data/xplane.mjs` for the stand layout.
 4. Dry run: `node tools/deploy/deploy.mjs`. Then, from a clean checkout of `main`: `node tools/deploy/deploy.mjs --yes`.
 5. `SITE_URL=https://tiny-hyd.<your account>.workers.dev node tools/deploy/verify.mjs`.
+
+To try the Worker on your own machine first, with live data: `node tools/deploy/local.mjs` (Miniflare, port 8790;
+`NODE_USE_ENV_PROXY=1` behind an HTTPS proxy), then `node tools/deploy/verify.mjs --url http://127.0.0.1:8790
+--no-wrangler`.
 
 ## Where the data comes from
 
@@ -67,6 +79,7 @@ you do it, with your own Cloudflare account:
 | Where each callsign flies | Virtual Radar Server standing data (CC0), via vrs-standing-data.adsb.lol | once per callsign |
 | Who each aircraft is (model, operator, year built) | Virtual Radar Server standing data (CC0), on GitHub | once per transponder prefix a week |
 | Weather | aviationweather.gov METAR for VOHS; Open-Meteo nowcast | every 10 and 15 min |
+| Ground pictures | Sentinel-2, ESA WorldCover, Meta/WRI canopy height | made once, in `public/ground/` |
 | Map | OpenStreetMap | once a month |
 
 There is no airport flight feed (gates, off-block and on-block times): the model works from what receivers hear and

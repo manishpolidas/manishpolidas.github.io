@@ -1,5 +1,252 @@
 {
-	"source": "Rajiv Gandhi International Airport, Hyderabad (VOHS). Stand rules from the India eAIP (VOHS AD 2.9 and AD 2.20) are not entered yet: until they are, no stand blocks another and every stand is taken as marshalled. Format as in Tiny BLR's tools/fixtures/vobl-stands.json.",
-	"stands": {},
-	"dockingGuidance": []
+	"source": "India eAIP (Airports Authority of India), AIRAC AMDT 11/2026 effective 26 NOV 2026, VOHS AD 2.9 item 1 (visual docking guidance) and AD 2.23 part I, parking stands (the MARS stands 54-60, the cargo stands 200-204, and table 1A for stands 26B and 27A). Facts only, taken from AAI's publication; copyright Airports Authority of India.",
+	"notes": {
+		"any": "whenever this stand is used, the stands in blocks must be empty",
+		"MARS": "54 to 60 are multiple-aircraft ramp systems: a centre stand (one widebody) or its L and R stands (two narrowbodies), never both",
+		"59R": "with a B757-200 on 59R, 58L and 59L take only aircraft of 27.5 m span or less (an ATR 72-600): a span limit, not a block, so not entered",
+		"refs": "keys are the eAIP's stand numbers. OpenStreetMap names stands 40-62 the same way; the L and R stands of 54-60 and most remote and cargo stands are unnamed in the map (#n there), so their rules wait until the map names them"
+	},
+	"stands": {
+		"26B": {
+			"blocks": [
+				"26A"
+			],
+			"when": "any"
+		},
+		"27A": {
+			"blocks": [
+				"27B"
+			],
+			"when": "any"
+		},
+		"54": {
+			"blocks": [
+				"54L",
+				"54R"
+			],
+			"when": "any"
+		},
+		"54L": {
+			"blocks": [
+				"54"
+			],
+			"when": "any"
+		},
+		"54R": {
+			"blocks": [
+				"54"
+			],
+			"when": "any"
+		},
+		"55": {
+			"blocks": [
+				"55L",
+				"55R"
+			],
+			"when": "any"
+		},
+		"55L": {
+			"blocks": [
+				"55"
+			],
+			"when": "any"
+		},
+		"55R": {
+			"blocks": [
+				"55"
+			],
+			"when": "any"
+		},
+		"56": {
+			"blocks": [
+				"56L",
+				"56R"
+			],
+			"when": "any"
+		},
+		"56L": {
+			"blocks": [
+				"56"
+			],
+			"when": "any"
+		},
+		"56R": {
+			"blocks": [
+				"56"
+			],
+			"when": "any"
+		},
+		"57": {
+			"blocks": [
+				"57L",
+				"57R"
+			],
+			"when": "any"
+		},
+		"57L": {
+			"blocks": [
+				"57"
+			],
+			"when": "any"
+		},
+		"57R": {
+			"blocks": [
+				"57"
+			],
+			"when": "any"
+		},
+		"58": {
+			"blocks": [
+				"58L",
+				"58R"
+			],
+			"when": "any"
+		},
+		"58L": {
+			"blocks": [
+				"58"
+			],
+			"when": "any"
+		},
+		"58R": {
+			"blocks": [
+				"58"
+			],
+			"when": "any"
+		},
+		"59": {
+			"blocks": [
+				"59L",
+				"59R"
+			],
+			"when": "any"
+		},
+		"59L": {
+			"blocks": [
+				"59"
+			],
+			"when": "any"
+		},
+		"59R": {
+			"blocks": [
+				"59"
+			],
+			"when": "any"
+		},
+		"60": {
+			"blocks": [
+				"60L",
+				"60R"
+			],
+			"when": "any"
+		},
+		"60L": {
+			"blocks": [
+				"60"
+			],
+			"when": "any"
+		},
+		"60R": {
+			"blocks": [
+				"60"
+			],
+			"when": "any"
+		},
+		"200": {
+			"blocks": [
+				"201"
+			],
+			"when": "any"
+		},
+		"201": {
+			"blocks": [
+				"200",
+				"202"
+			],
+			"when": "any"
+		},
+		"202": {
+			"blocks": [
+				"201"
+			],
+			"when": "any"
+		},
+		"203": {
+			"blocks": [
+				"203L"
+			],
+			"when": "any"
+		},
+		"203L": {
+			"blocks": [
+				"203",
+				"204"
+			],
+			"when": "any"
+		},
+		"204": {
+			"blocks": [
+				"203L"
+			],
+			"when": "any"
+		}
+	},
+	"dockingGuidance": [
+		"3",
+		"4",
+		"5",
+		"6",
+		"7",
+		"8",
+		"9",
+		"13",
+		"14",
+		"39",
+		"40",
+		"41",
+		"42",
+		"43",
+		"44",
+		"45",
+		"46",
+		"47",
+		"48",
+		"49",
+		"50",
+		"51",
+		"52",
+		"53",
+		"54L",
+		"54",
+		"54R",
+		"55L",
+		"55",
+		"55R",
+		"56L",
+		"56",
+		"56R",
+		"57L",
+		"57",
+		"57R",
+		"58L",
+		"58",
+		"58R",
+		"59L",
+		"59",
+		"59R",
+		"60L",
+		"60",
+		"60R",
+		"61",
+		"62",
+		"63L",
+		"63",
+		"63R",
+		"64",
+		"65",
+		"66",
+		"67",
+		"68",
+		"69"
+	]
 }

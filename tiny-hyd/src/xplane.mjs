@@ -1,16 +1,21 @@
 // What the X-Plane Scenery Gateway's layout of the airport (data/xplane-<icao>.json, made by tools/data/xplane.mjs; GPL)
 // adds to the map from OpenStreetMap: a name for every stand, the point where the nose wheel stops, the heading where
 // OpenStreetMap's is off, the stands OpenStreetMap lacks, each stand's size letter and airlines, and the service roads.
-// docs/DATA.md §3.1. The taxi graph stays OpenStreetMap's; only the stands' own links into it are touched.
+// The taxi graph stays OpenStreetMap's; only the stands' own links into it are touched.
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
-import { inside } from '../public/shared/laws.js'
 import { DATA } from './config.mjs'
 import { dist, bearing, unit, angDiff } from '../public/shared/geo.js'
 import { SITE } from '../public/shared/site.js'
 
 /** An unnamed OpenStreetMap stand takes the name of the nearest X-Plane stand not yet named, within this (m). */
 const PAIR_M = 80
+/**
+ * A named stand with no X-Plane stand of its name takes an X-Plane stand within this (m) whose name is used twice in
+ * the layout or already belongs to another stand: a mislabelled copy (VOHS 110818 has two stands called 56, the second
+ * where OpenStreetMap and the stand sequence put 57).
+ */
+const RELABEL_M = 40
 /** X-Plane's heading is taken where OpenStreetMap's (the bearing from the nearest taxiway node) is this far off, degrees. */
 const HEADING_OFF = 10
 /** A stand whose heading is not the way its link arrives is entered through a point this far (m) behind it, on its axis. */
@@ -28,67 +33,6 @@ function toSegment(p, a, b) {
 /** Stand numbers as both sources write them: the eAIP's 02 is the map's 2. */
 const plain = (ref) => String(ref).replace(/^0+(?=\d)/, '')
 
-// An arrival recorded westbound on L1 stops at stand 26. The nearest-lane
-// rule links that stand only to L3, forcing a trip to the far end of the
-// apron and back. Infer a second stand approach on the same paved apron.
-// This is a modelled lead-in, not a surveyed taxiway between parallel lanes.
-function apronEntry(airport, xp, taxi) {
-	const stand = airport.stands.find((s) => s.ref === '26')
-	if (stand?.node === undefined || stand.kind !== 'gate') return
-	const { nodes, edges } = airport.graph
-	const heading = xp.stands.find((s) => s.ref === stand.ref)?.hdg ?? stand.hdg
-	const lane = xp.taxi.edges.filter((e) => e.name === 'L1' && e.kind !== 'runway')
-	if (!lane.length) return
-	let from
-	let best = 10
-	for (const i of taxi) {
-		const p = nodes[i]
-		const d = dist(p, stand.pos)
-		if (d > 145 || d < 100 || !lane.some((e) => toSegment(p, e.a, e.b) < 4)) continue
-		const angle = Math.abs(angDiff(bearing(p, stand.pos), heading))
-		if (angle < best) [from, best] = [i, angle]
-	}
-	if (from === undefined || edges.some(([a, b]) => a === from && b === stand.node)) return
-	// Reject the link if either map lacks continuous apron under the main gear.
-	const a = nodes[from], b = stand.pos
-	const dir = unit(bearing(a, b))
-	for (let i = 0; i <= 32; i++) for (const offset of [-5, 0, 5]) {
-		const p = [a[0] + (b[0] - a[0]) * i / 32 + offset * dir[1], a[1] + (b[1] - a[1]) * i / 32 - offset * dir[0]]
-		if (!airport.aprons?.some((s) => !s.disused && inside(p, s.poly))) return
-		if (!xp.pavements?.some((s) => s.name?.startsWith('Apron ') && inside(p, s.poly))) return
-		if (airport.buildings?.some((s) => inside(p, s.poly))) return
-	}
-	edges.push([from, stand.node, 2, -1])
-}
-
-// The OSM service road bends under the left wing at the X-Plane position
-// of stand 87. Use the corresponding Gr11 bend between 86 and 87. Move
-// the shared junction on both roads, leaving all other roads alone.
-function serviceBend(airport, xp) {
-	const road = xp.roads?.filter((r) => r.name === 'Gr11')
-	if (!road?.length || !airport.stands.some((s) => s.ref === '87' && dist(s.pos, [533, 591]) < 3)) return
-	const nodes = road.flatMap((r) => [r.a, r.b])
-	const moves = new Map()
-	for (const [key, target] of [
-		['510.7,538.1', [502, 533]],
-		['514.2,551.5', [499, 554]],
-		['515.1,599.2', [500, 594]],
-		['511.3,606.7', [505, 604]],
-	]) {
-		const point = nodes.find((p) => dist(p, target) < 2)
-		if (!point) return
-		moves.set(key, point)
-	}
-	// If the source map changes, never move just part of the bend.
-	const roads = airport.roads?.filter((r) => r.cls === 'service') ?? []
-	const bend = [...moves.keys()]
-	if (!roads.some(({ line }) => line.some((p, i) => p.join(',') === bend[0] && bend.every((key, j) => line[i + j]?.join(',') === key)))) return
-	for (const r of roads) for (const [i, p] of r.line.entries()) {
-		const next = moves.get(p.join(','))
-		if (next) r.line[i] = [...next]
-	}
-}
-
 /** The layout as kept in data/, or undefined where it has not been fetched. */
 export function readXplane(file = path.join(DATA, `xplane-${SITE.icao.toLowerCase()}.json`)) {
 	try {
@@ -100,24 +44,43 @@ export function readXplane(file = path.join(DATA, `xplane-${SITE.icao.toLowerCas
 
 /**
  * Merges X-Plane layout `xp` into `airport` (osm.mjs's map), changing it. Call before calibrateStands and before the
- * model is made. Returns what it did: { named, added, moved, turned, unnamed: [refs still made up], taxiways: [names given] }.
+ * model is made. Returns what it did: { named, added, moved, turned, relabelled, skipped (X-Plane stands left out because their name was
+ * taken), unnamed: [refs still made up], taxiways: [names given] }.
  */
 export function applyXplane(airport, xp) {
-	const done = { named: 0, added: 0, moved: 0, turned: 0, unnamed: [], taxiways: [] }
+	const done = { named: 0, added: 0, moved: 0, turned: 0, relabelled: 0, skipped: 0, unnamed: [], taxiways: [] }
 	if (!xp?.stands?.length) return done
 	const { nodes, edges } = airport.graph
-	const byRef = new Map(xp.stands.map((s) => [plain(s.ref), s]))
+	// The X-Plane stands by name: a layout can give two stands one name.
+	const byRef = new Map()
+	for (const x of xp.stands) byRef.set(plain(x.ref), [...(byRef.get(plain(x.ref)) ?? []), x])
 	const pair = new Map()
-	// Stands of the same name are the same stand.
-	for (const s of airport.stands) if (byRef.has(plain(s.ref))) pair.set(s, byRef.get(plain(s.ref)))
-	// An unnamed stand is the nearest X-Plane stand that no named one claimed: nearest pairs first, each used once.
+	// Stands of the same name are the same stand (where the name is used twice, the nearer).
+	for (const s of airport.stands) {
+		const same = byRef.get(plain(s.ref))
+		if (same) pair.set(s, same.reduce((m, x) => (dist(s.pos, x.pos) < dist(s.pos, m.pos) ? x : m)))
+	}
 	const claimed = new Set(pair.values())
-	const loose = airport.stands.filter((s) => s.ref.startsWith('#'))
-	const near = loose.flatMap((s) => xp.stands.filter((x) => !claimed.has(x)).map((x) => [dist(s.pos, x.pos), s, x])).filter(([d]) => d < PAIR_M).sort((a, b) => a[0] - b[0])
-	for (const [, s, x] of near) {
+	// A named stand left without a partner takes a mislabelled copy near it, keeping its own name: nearest pairs first.
+	const named = new Set(airport.stands.map((s) => plain(s.ref)))
+	const copy = (x) => byRef.get(plain(x.ref)).length > 1 || named.has(plain(x.ref))
+	const lone = airport.stands.filter((s) => !s.ref.startsWith('#') && !pair.has(s))
+	const relabel = lone.flatMap((s) => xp.stands.filter((x) => !claimed.has(x) && copy(x)).map((x) => [dist(s.pos, x.pos), s, x])).filter(([d]) => d < RELABEL_M).sort((a, b) => a[0] - b[0])
+	for (const [, s, x] of relabel) {
 		if (pair.has(s) || claimed.has(x)) continue
 		pair.set(s, x)
 		claimed.add(x)
+		done.relabelled++
+	}
+	// An unnamed stand is the nearest X-Plane stand that no named one claimed: nearest pairs first, each used once, and
+	// never a name another stand already has.
+	const loose = airport.stands.filter((s) => s.ref.startsWith('#'))
+	const near = loose.flatMap((s) => xp.stands.filter((x) => !claimed.has(x)).map((x) => [dist(s.pos, x.pos), s, x])).filter(([d]) => d < PAIR_M).sort((a, b) => a[0] - b[0])
+	for (const [, s, x] of near) {
+		if (pair.has(s) || claimed.has(x) || named.has(plain(x.ref))) continue
+		pair.set(s, x)
+		claimed.add(x)
+		named.add(plain(x.ref))
 		s.ref = x.ref
 		done.named++
 	}
@@ -157,9 +120,15 @@ export function applyXplane(airport, xp) {
 		}
 		if (way === undefined || Math.abs(angDiff(way, s.hdg)) > HEADING_OFF) leadIn(s)
 	}
-	// The stands OpenStreetMap lacks.
+	// The stands OpenStreetMap lacks. Never a second stand of a name already used: the model knows stands by name.
+	const used = new Set(airport.stands.map((s) => plain(s.ref)))
 	for (const x of xp.stands) {
 		if (claimed.has(x)) continue
+		if (used.has(plain(x.ref))) {
+			done.skipped++
+			continue
+		}
+		used.add(plain(x.ref))
 		const s = { ref: x.ref, pos: [...x.pos], hdg: x.hdg, size: x.size, kind: x.kind, airlines: x.airlines?.length ? x.airlines : undefined }
 		if (leadIn(s)) {
 			airport.stands.push(s)
@@ -185,18 +154,8 @@ export function applyXplane(airport, xp) {
 		done.taxiways.push(name)
 	})
 	done.unnamed = airport.stands.filter((s) => s.ref.startsWith('#')).map((s) => s.ref)
-	apronEntry(airport, xp, taxi)
-	serviceBend(airport, xp)
-	// At the west end of 09L the centreline bends before the edge of the
-	// concrete does. Keep the actual A11 flare separate from apron parking
-	// and from the runway. Select it by the shared taxi node, not an export id.
-	const a11 = xp.taxi.edges.filter((e) => e.name === 'A11')
-	const junctions = a11.flatMap((e) => [e.a, e.b]).filter((p) =>
-		a11.filter((e) => dist(e.a, p) < 0.1 || dist(e.b, p) < 0.1).length > 1)
-	const surfaces = xp.pavements?.filter(({ name, poly }) => name?.startsWith('Taxiway ') && junctions.some((p) => inside(p, poly)))
-	if (surfaces?.length) airport.taxiPavements = surfaces.map(({ poly }) => ({ poly }))
 	// The service roads and where ground vehicles wait, for the page's turnaround vehicles.
 	airport.service = { roads: xp.roads, parking: xp.vehicleParking, destinations: xp.vehicleDestinations, driveOnLeft: xp.driveOnLeft }
-	airport.xplane = { source: xp.source, sceneryId: xp.sceneryId, author: xp.author }
+	airport.xplane = { source: xp.source, sceneryId: xp.sceneryId, author: xp.author, status: xp.status }
 	return done
 }

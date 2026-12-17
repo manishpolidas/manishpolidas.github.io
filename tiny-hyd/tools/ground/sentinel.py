@@ -10,10 +10,13 @@ import numpy as np
 import rasterio
 from rasterio.warp import transform
 from PIL import Image, ImageFilter
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))  # this folder's ground_site.py, also under python3 -I
+import ground_site
 
-SCENE = sys.argv[1] if len(sys.argv) > 1 else 'S2B_T43PGQ_20260313T052208_L2A'
-ORIGIN = (13.1983, 77.7065)  # as public/shared/geo.js
-EXTENT = (-4300, -3500, 5100, 5500)  # map metres: x0, y0, x1, y1, round the map's data with a margin
+SCENE = sys.argv[1] if len(sys.argv) > 1 else ground_site.SCENE
+ORIGIN = ground_site.ORIGIN  # as public/shared/geo.js
+EXTENT = ground_site.EXTENT  # map metres: x0, y0, x1, y1, round the map's data with a margin
 M_PER_PX = 10  # Sentinel-2's own resolution
 
 KY = 6378137 * math.pi / 180
@@ -26,8 +29,7 @@ gy = y1 - (np.arange(h) + 0.5) * M_PER_PX
 X, Y = np.meshgrid(gx, gy)
 lat = ORIGIN[0] + Y / KY
 lon = ORIGIN[1] + X / KX
-year, month = SCENE.split('_')[2][:4], int(SCENE.split('_')[2][4:6])
-url = f'/vsicurl/https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/43/P/GQ/{year}/{month}/{SCENE}/TCI.tif'
+url = '/vsicurl/' + ground_site.scene_url(SCENE)
 with rasterio.Env(AWS_NO_SIGN_REQUEST='YES', GDAL_DISABLE_READDIR_ON_OPEN='EMPTY_DIR'):
 	with rasterio.open(url) as src:
 		ux, uy = transform('EPSG:4326', src.crs, lon.ravel().tolist(), lat.ravel().tolist())

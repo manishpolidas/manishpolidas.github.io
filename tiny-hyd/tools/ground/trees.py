@@ -13,12 +13,15 @@ import numpy as np
 import rasterio
 from rasterio.warp import transform
 from PIL import Image, ImageFilter
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))  # this folder's ground_site.py, also under python3 -I
+import ground_site
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
-UA = 'tiny-blr/0.1 (personal prototype; local use)'  # as src/config.mjs
-ORIGIN = (13.1983, 77.7065)  # as public/shared/geo.js
+UA = f'{ground_site.SLUG}/0.1 (ground tools; local use)'  # as src/config.mjs
+ORIGIN = ground_site.ORIGIN  # as public/shared/geo.js
 BASE = 'https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float'
-TILES = ['123303312', '123303310']  # the two that hold the map (found in the set's tiles.geojson)
+TILES = ground_site.quadkeys()  # the level-9 tiles that hold the map
 REACH_M = 1500  # as public/props.js
 MIN_H = 3
 APART_M = 4
@@ -35,20 +38,27 @@ w, h = int(x1 - x0), int(y1 - y0)  # a metre a pixel, north up
 keep = os.path.join(ROOT, 'out/canopy/window.npy')
 os.makedirs(os.path.dirname(keep), exist_ok=True)
 if '--fresh' in sys.argv or not os.path.exists(keep):
-	X, Y = np.meshgrid(x0 + np.arange(w) + 0.5, y1 - np.arange(h) - 0.5)
-	lon, lat = ORIGIN[1] + X / KX, ORIGIN[0] + Y / KY
 	chm = np.zeros((h, w), np.uint8)
 	when = None
+	# In strips of STRIP rows, so that a large airfield's grid (RGIA's is about 12 × 11 km at a metre a pixel) never
+	# has to be held, or transformed, all at once.
+	STRIP = 400
+	xs = x0 + np.arange(w) + 0.5
 	with rasterio.Env(AWS_NO_SIGN_REQUEST='YES', GDAL_DISABLE_READDIR_ON_OPEN='EMPTY_DIR', GDAL_HTTP_USERAGENT=UA):
 		for tile in TILES:
 			with rasterio.open(f'/vsicurl/{BASE}/chm/{tile}.tif') as src:
-				ux, uy = transform('EPSG:4326', src.crs, lon.ravel().tolist(), lat.ravel().tolist())
-				cols, rows = ~src.transform * (np.array(ux).reshape(h, w), np.array(uy).reshape(h, w))
-				ok = (rows >= 0) & (rows < src.height) & (cols >= 0) & (cols < src.width)
-				if not ok.any(): continue
-				r0, r1, c0, c1 = int(rows[ok].min()), int(rows[ok].max()) + 1, int(cols[ok].min()), int(cols[ok].max()) + 1
-				block = src.read(1, window=((r0, r1), (c0, c1)))
-				chm[ok] = block[np.clip(rows[ok].astype(int) - r0, 0, r1 - r0 - 1), np.clip(cols[ok].astype(int) - c0, 0, c1 - c0 - 1)]
+				for s0 in range(0, h, STRIP):
+					s1 = min(h, s0 + STRIP)
+					X, Y = np.meshgrid(xs, y1 - np.arange(s0, s1) - 0.5)
+					lon, lat = ORIGIN[1] + X / KX, ORIGIN[0] + Y / KY
+					ux, uy = transform('EPSG:4326', src.crs, lon.ravel(), lat.ravel())
+					cols, rows = ~src.transform * (np.asarray(ux).reshape(X.shape), np.asarray(uy).reshape(X.shape))
+					ok = (rows >= 0) & (rows < src.height) & (cols >= 0) & (cols < src.width)
+					if not ok.any(): continue
+					r0, r1, c0, c1 = int(rows[ok].min()), int(rows[ok].max()) + 1, int(cols[ok].min()), int(cols[ok].max()) + 1
+					block = src.read(1, window=((r0, r1), (c0, c1)))
+					part = chm[s0:s1]
+					part[ok] = block[np.clip(rows[ok].astype(int) - r0, 0, r1 - r0 - 1), np.clip(cols[ok].astype(int) - c0, 0, c1 - c0 - 1)]
 		# When the picture the heights were read from was taken, at the airport's middle (YYYYMMDD in the set's date layer).
 		try:
 			with rasterio.open(f'/vsicurl/{BASE}/CHM_acquisition_date.tif') as src:

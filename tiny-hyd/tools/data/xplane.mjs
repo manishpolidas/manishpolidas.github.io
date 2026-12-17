@@ -3,8 +3,9 @@
 // their headings, sizes and airlines; the taxi network's names; the service roads and where ground vehicles park;
 // runways, pavement outlines and the tower. docs/DATA.md §3.1.
 //
-// usage: node tools/data/xplane.mjs [--icao VOHS] [--fresh]
-// The gateway's answer is kept in data/xplane-VOHS-scenery.json and read from there next time (--fresh asks again).
+// usage: node tools/data/xplane.mjs [--icao VOHS] [--scenery ID] [--fresh]
+// The gateway's answer is kept in data/xplane-VOHS-scenery.json (data/xplane-VOHS-<ID>-scenery.json for --scenery) and
+// read from there next time (--fresh asks again). --scenery takes a scenery other than the gateway's recommended one.
 // Everything derived from it stays in data/ (GPL): never copy it into authored/ or public/.
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
 import { inflateRawSync } from 'node:zlib'
@@ -13,8 +14,21 @@ import { DATA, UA } from '../../src/config.mjs'
 import { toXY } from '../../public/shared/geo.js'
 import { SITE } from '../../public/shared/site.js'
 
+/**
+ * Sceneries chosen over the gateway's recommended one, by airport. VOHS: the recommended scenery (57224, December 2017)
+ * predates RGIA's terminal expansion: its 09L/27R ends lie 330-360 m from where OpenStreetMap and the eAIP put them,
+ * seven of its contact stands fall inside today's terminal, and only 19 of OpenStreetMap's 87 stands have one of its
+ * stands within 40 m. Orion1918's rework (110818, May 2026, "to reflect current airport layout") has every runway end
+ * within 7 m, 75 of the 87 stands within 40 m and none on a building, with a named taxi network and service roads.
+ * The gateway's moderators declined it for its boundary and 3D objects, which this project does not use; like every
+ * upload it is under the GPL (version 2 only, see NOTICE).
+ */
+const SCENERY = { VOHS: '110818' }
+
 const args = process.argv.slice(2)
 const icao = args.includes('--icao') ? args[args.indexOf('--icao') + 1] : SITE.icao
+/** A scenery chosen by its id instead of the recommended one (see SCENERY below). */
+const chosen = args.includes('--scenery') ? args[args.indexOf('--scenery') + 1] : SCENERY[icao]
 const API = 'https://gateway.x-plane.com/apiv1'
 const get = async (url) => {
 	const res = await fetch(url, { headers: { 'User-Agent': UA } })
@@ -23,10 +37,10 @@ const get = async (url) => {
 }
 
 await mkdir(DATA, { recursive: true })
-const kept = path.join(DATA, `xplane-${icao}-scenery.json`)
+const kept = path.join(DATA, chosen ? `xplane-${icao}-${chosen}-scenery.json` : `xplane-${icao}-scenery.json`)
 let scenery = args.includes('--fresh') ? undefined : await readFile(kept, 'utf8').then(JSON.parse, () => undefined)
 if (!scenery) {
-	const id = (await get(`${API}/airport/${icao}`)).airport.recommendedSceneryId
+	const id = chosen ?? (await get(`${API}/airport/${icao}`)).airport.recommendedSceneryId
 	scenery = (await get(`${API}/scenery/${id}`)).scenery
 	await writeFile(kept, JSON.stringify(scenery))
 	console.log(`fetched scenery ${id} from the gateway`)
@@ -54,7 +68,8 @@ const text = unzip(Buffer.from(scenery.masterZipBlob, 'base64'), `${icao}.dat`).
 const r1 = (v) => Math.round(v * 10) / 10
 const at = (lat, lon) => toXY(+lat, +lon).map(r1)
 const out = {
-	source: 'X-Plane Scenery Gateway (GPL)', icao, sceneryId: scenery.sceneryId, author: scenery.userName, approved: scenery.dateApproved ?? scenery.dateAccepted, read: new Date().toISOString(),
+	source: 'X-Plane Scenery Gateway (GPL)', icao, sceneryId: scenery.sceneryId, author: scenery.userName, uploaded: scenery.dateUploaded,
+	status: scenery.dateApproved ? 'approved' : scenery.dateDeclined ? 'declined' : 'pending', approved: scenery.dateApproved ?? undefined, read: new Date().toISOString(),
 	driveOnLeft: false, tower: undefined, runways: [], stands: [], taxi: { nodes: [], edges: [] }, roads: [], vehicleParking: [], vehicleDestinations: [], pavements: [],
 }
 const node = new Map()
@@ -90,7 +105,7 @@ out.roads = out.roads.map(ends)
 await writeFile(path.join(DATA, `xplane-${icao.toLowerCase()}.json`), JSON.stringify(out))
 const letters = {}
 for (const s of out.stands) letters[s.size ?? '?'] = (letters[s.size ?? '?'] ?? 0) + 1
-console.log(`scenery ${out.sceneryId} by ${out.author}, approved ${out.approved}`)
+console.log(`scenery ${out.sceneryId} by ${out.author}, uploaded ${out.uploaded}, ${out.status}${out.approved ? ' ' + out.approved : ''}`)
 console.log(`${out.stands.length} stands (${Object.entries(letters).map(([k, v]) => `${v} ${k}`).join(', ')}), ${out.stands.filter((s) => s.airlines?.length).length} with airlines`)
 console.log(`${node.size} taxi nodes, ${out.taxi.edges.length} taxi edges, ${new Set(out.taxi.edges.map((e) => e.name).filter(Boolean)).size} names; ${out.roads.length} service-road edges, ${out.vehicleParking.length} vehicle parking spots, ${out.vehicleDestinations.length} destinations`)
 console.log(`${out.runways.length} runways, ${out.pavements.length} pavement outlines, tower ${out.tower ? 'at ' + out.tower.pos : 'not given'}, drive on left: ${out.driveOnLeft}`)

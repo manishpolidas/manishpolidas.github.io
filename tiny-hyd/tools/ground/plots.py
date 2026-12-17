@@ -1,6 +1,6 @@
 # Farm plots and village houses round the airport, drawn from an open Sentinel-2 scene (Copernicus Sentinel data; see
 # sentinel.py) and the map's own data. Outside the aerodrome's fence the land is a patchwork of small farm plots, too
-# small for 10 m pixels to show: this lays out plots as long rectangles (strips, as Karnataka's plots are), turned to
+# small for 10 m pixels to show: this lays out plots as long rectangles (strips, as the Deccan's plots are), turned to
 # the fields' own direction where the scene shows it, each coloured by what the scene sees there. Where the scene shows
 # built-up ground with no building mapped, it places small houses. Writes public/ground/plots.json:
 #   { cell: size (m), palette: ['#rrggbb', ...], cells: { 'i,j': [[colour, x1, y1, x2, y2, ...], ...] },
@@ -14,10 +14,13 @@ import numpy as np
 import rasterio
 from rasterio.warp import transform
 from PIL import Image, ImageDraw
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))  # this folder's ground_site.py, also under python3 -I
+import ground_site
 
-SCENE = sys.argv[1] if len(sys.argv) > 1 else 'S2B_T43PGQ_20260313T052208_L2A'
-ORIGIN = (13.1983, 77.7065)
-EXTENT = (-4300, -3500, 5100, 5500)
+SCENE = sys.argv[1] if len(sys.argv) > 1 else ground_site.SCENE
+ORIGIN = ground_site.ORIGIN
+EXTENT = ground_site.EXTENT
 CELL_M = 240  # plots are laid out in cells this size, each with its own field direction
 PLOT_M = (18, 80)  # a plot's shortest and longest side
 MASK_M = 2.5  # resolution of the masks plots and houses are kept out of
@@ -31,8 +34,7 @@ x0, y0, x1, y1 = EXTENT
 # The scene at 10 m on the map's grid (as sentinel.py), unsmoothed.
 w10, h10 = (x1 - x0) // 10, (y1 - y0) // 10
 X, Y = np.meshgrid(x0 + (np.arange(w10) + 0.5) * 10, y1 - (np.arange(h10) + 0.5) * 10)
-year, month = SCENE.split('_')[2][:4], int(SCENE.split('_')[2][4:6])
-url = f'/vsicurl/https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/43/P/GQ/{year}/{month}/{SCENE}/TCI.tif'
+url = '/vsicurl/' + ground_site.scene_url(SCENE)
 with rasterio.Env(AWS_NO_SIGN_REQUEST='YES', GDAL_DISABLE_READDIR_ON_OPEN='EMPTY_DIR'):
 	with rasterio.open(url) as src:
 		ux, uy = transform('EPSG:4326', src.crs, (ORIGIN[1] + X.ravel() / KX).tolist(), (ORIGIN[0] + Y.ravel() / KY).tolist())

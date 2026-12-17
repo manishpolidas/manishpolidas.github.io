@@ -13,17 +13,20 @@ import numpy as np
 import rasterio
 from rasterio.warp import transform
 from PIL import Image
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))  # this folder's ground_site.py, also under python3 -I
+import ground_site
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 UA = 'tiny-blr/0.1 (personal prototype; local use)'  # as src/config.mjs
-ORIGIN = (13.1983, 77.7065)  # as public/shared/geo.js
-EXTENT = (-4300, -3500, 5100, 5500)  # map metres, as sentinel.py
-TILE = '43PGQ'
+ORIGIN = ground_site.ORIGIN  # as public/shared/geo.js
+EXTENT = ground_site.EXTENT  # map metres, as sentinel.py
+TILE = ground_site.SCENE.split('_')[1]  # the scenes' MGRS tile (T44QKE at RGIA), as the default scene's
 MONTHS = 12
 MAX_CLOUD = 10  # per cent of the whole scene
 PER_MONTH = 2  # at most this many scenes from one month, the clearest
 # Hyderabad's rain comes from June to October; the rest of the year is dry.
-WET = {6, 7, 8, 9, 10, 11}
+WET = {6, 7, 8, 9, 10}
 # Scene classification values that are not ground: no data, saturated, cloud shadow, cloud (medium, high), cirrus.
 NOT_GROUND = [0, 1, 3, 8, 9, 10]
 BOA_OFFSET = 1000
@@ -56,7 +59,7 @@ fresh = '--fresh' in sys.argv
 listing = os.path.join(KEEP, 'scenes.json')
 if fresh or not os.path.exists(listing):
 	# The scenes of the last 12 months over the airport with little cloud, from Element 84's open catalogue.
-	end = datetime.datetime.utcnow()
+	end = datetime.datetime.now(datetime.UTC).replace(tzinfo=None)
 	start = end - datetime.timedelta(days=30.5 * MONTHS)
 	body = {'collections': ['sentinel-2-c1-l2a'], 'bbox': [LON.min(), LAT.min(), LON.max(), LAT.max()], 'datetime': f'{start:%Y-%m-%dT00:00:00Z}/{end:%Y-%m-%dT23:59:59Z}', 'query': {'eo:cloud_cover': {'lt': MAX_CLOUD}}, 'limit': 200}
 	req = urllib.request.Request('https://earth-search.aws.element84.com/v1/search', json.dumps(body).encode(), {'Content-Type': 'application/json', 'User-Agent': UA})
@@ -95,7 +98,7 @@ with np.errstate(all='ignore'):
 # ESA WorldCover 2021 (CC BY 4.0): the class of each 10 m.
 cover = os.path.join(KEEP, 'worldcover.npy')
 if fresh or not os.path.exists(cover):
-	np.save(cover, window('https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N12E075_Map.tif'))
+	np.save(cover, window(ground_site.worldcover_url()))
 wc = np.load(cover)
 Image.fromarray(wc.astype(np.uint8)).save(os.path.join(OUT, 'worldcover.png'), optimize=True)
 names = {10: 'trees', 20: 'shrub', 30: 'grass', 40: 'crop', 50: 'built', 60: 'bare', 80: 'water', 90: 'wetland'}

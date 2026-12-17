@@ -127,7 +127,9 @@ for (const [osm, least] of [[1187680997, 620], [251031354, 610]]) {
 }
 const pack = new URL('../worker/build/airport.json', import.meta.url)
 // The deployed pack is the same map with the X-Plane layout over it: held to the same bay floor (lanes may differ).
-if (existsSync(pack)) check('worker/build/airport.json', JSON.parse(readFileSync(pack)), { bays: 3900 })
+// With the X-Plane layout in it, the pack has stands on the apron that OpenStreetMap's "Ground Vehicles" lot (way
+// 1175636912) is drawn over, and the bays on them go: 3899 against the map's 4051 (17 Dec 2026).
+if (existsSync(pack)) check('worker/build/airport.json', JSON.parse(readFileSync(pack)), { bays: 3800 })
 else console.log('worker/build/airport.json: not here (node tools/deploy/map.mjs makes it); skipped')
 
 // A made-up airfield: a 160 by 90 m car park with a straight two-way aisle through it long enough to carry traffic, a

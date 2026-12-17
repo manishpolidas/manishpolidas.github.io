@@ -1,9 +1,5 @@
-// Service-road turnoffs and the two bends reported on recorded traffic.
+// Service-road turnoffs. (How the X-Plane layout's stands are matched to the map's: test/xplane.mjs.)
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
-import { applyXplane, readXplane } from '../src/xplane.mjs'
-import { makeGraph } from '../src/graph.mjs'
-import { field, wheels } from '../public/shared/laws.js'
 import { serviceWays, turnAtLane } from '../public/service.js'
 
 const road = { a: [0, 0], b: [120, 0] }
@@ -49,43 +45,4 @@ const offset = [[31, 116], [16, 5]]
 turnAtLane(offset, 26)
 assert.deepEqual(offset.at(-1), [16, 5])
 
-const xp = readXplane()
-if (xp) {
-	const airport = () => JSON.parse(readFileSync(new URL('../tools/fixtures/airport.json', import.meta.url)))
-	const a = airport()
-	const bare = field(a)
-	const wheelsAtBend = wheels({ x: -2193.9, y: 933.6, hdg: 90, type: 'B38M', cat: 'A3' })
-	assert.equal(wheelsAtBend.filter(bare.onPavement).length, 1)
-	applyXplane(a, xp)
-	// Both roads must still meet at the same junction beside stand 87.
-	const junctions = (map, x, y) => map.roads.filter((r) => r.line.some((p) => p[0] === x && p[1] === y)).length
-	assert.equal(junctions(a, 499.6, 593.5), 2)
-	assert.equal(junctions(a, 515.1, 599.2), 0)
-	const changed = airport()
-	changed.roads.find((r) => r.line.some(([x, y]) => x === 514.2 && y === 551.5)).line = []
-	applyXplane(changed, xp)
-	assert.equal(junctions(changed, 499.6, 593.5), 0)
-	const checked = field(a)
-	assert.ok(wheelsAtBend.every(checked.onPavement))
-	assert.equal(checked.onPavement([-2240, 934]), false)
-	assert.equal(checked.onRunway([-2194, 934]), false)
-	const g = makeGraph(a.graph)
-	const gate = a.stands.find((s) => s.ref === '26')
-	const start = g.nearest([296, 501])
-	const path = g.taxi(start, gate.node)
-	assert.ok(path.len < 500)
-	assert.ok(g.nodes[path.path.at(-2)][1] > 495)
-	// Neither the apron name alone nor a straight bearing permits a shortcut.
-	const blocked = airport()
-	blocked.buildings.push({ poly: [[-40, 440], [-15, 440], [-15, 450], [-40, 450]] })
-	applyXplane(blocked, xp)
-	assert.ok(makeGraph(blocked.graph).taxi(start, gate.node).len > 900)
-	const old = airport()
-	applyXplane(old, { ...xp, pavements: [] })
-	const original = makeGraph(old.graph)
-	assert.ok(original.taxi(start, gate.node).len > 900)
-	assert.deepEqual(a.graph.edges.filter((e) => e[2] !== 2), old.graph.edges.filter((e) => e[2] !== 2))
-	assert.ok(!g.taxi(start, g.nearest([-34, 459])).path.includes(gate.node))
-	console.log('A11 main wheels and L1 stand entry OK')
-}
 console.log('Service access OK')

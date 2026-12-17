@@ -125,7 +125,10 @@ def tools(ui):
             ])),
         ],
         sources=[("Income Tax Department: e-filing portal, return forms and utilities", "https://www.incometax.gov.in/iec/foportal/"),
+                 ("Income Tax Department: ITR-1 (Sahaj) FAQs (who can use it, up to two house properties)", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/ITR1-FAQ"),
+                 ("Income Tax Department: ITR-4 (Sugam) FAQs (who can use it, 44AD, 44ADA and 44AE)", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/itr%204-faqs"),
+                 ("Income Tax Department: e-verify your return FAQs (30 days to verify)", "https://www.incometax.gov.in/iec/foportal/help/e-filing-e-verify-your-return-faq"),
                  ("Income-tax Act, 2025 on India Code", "https://www.indiacode.nic.in/")],
-        verified="2026-12-11",
+        verified="2026-12-17",
         assume="Information, not advice. A checklist to help you fill your return yourself, built only from what you enter. Field labels, schedule names and section numbers on the portal may differ; verify each line on the form you open.",
     )]

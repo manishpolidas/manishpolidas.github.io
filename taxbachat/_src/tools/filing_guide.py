@@ -3,7 +3,7 @@
 The logic lives in static/t/fguide-lib.js (TB.fguide.itr, .heads, .list); each page loads it with a small script.
 The income list below is the page's data (JSON in the page), so the finder and its tests read the same list."""
 
-VERIFIED = "2026-12-09"
+VERIFIED = "2026-12-17"
 PORTAL = "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/"
 
 HEADS = {
@@ -536,7 +536,9 @@ def tools(ui):
                     [("none", "None"), ("pres", "Presumptive scheme (44AD, 44ADA, 44AE)"),
                      ("books", "With books of account"), ("firm", "Pay from a firm I am a partner in")],
                     "Freelancing, consulting, YouTube and shops count as business or profession", pick="none")
-                + chk("fo", "I trade futures and options, or intraday"))
+                + chk("fo", "I trade futures and options, or intraday")
+                + chk("gv", "I own more than ten goods vehicles (trucks or lorries) that I ply, hire or lease",
+                      "Section 44AE covers up to ten at any time in the year"))
         + ui.opt("Other things that decide it",
                  chk("fa", "I hold assets or earn income abroad", "Bank account, shares, property, or signing authority")
                  + chk("dir", "I am a director of a company, or held unlisted shares")
@@ -556,7 +558,8 @@ def tools(ui):
           "use ITR-4", "Nothing: it takes every kind of income"],
          ["ITR-4 (Sugam)", "A resident individual or HUF with up to ₹50 lakh whose business or professional income is "
           "presumptive (44AD, 44ADA, 44AE), plus the everyday income ITR-1 takes",
-          "The things above except 194N, and regular accounts instead of the presumptive scheme"]])
+          "The things above except 194N, and regular accounts instead of the presumptive scheme, or more than ten "
+          "goods vehicles under 44AE"]])
     table_limits = ui.table(
         ["What you have", "ITR-1 and ITR-4", "ITR-2 and ITR-3"],
         [["Residential status", "Resident and ordinarily resident only", "Any"],
@@ -652,6 +655,7 @@ def tools(ui):
             ("Income Tax Department: ITR-2 FAQs, AY 2026-27", f"{PORTAL}itr-2/itr-2-faqs"),
             ("Income Tax Department: forms for salaried individuals, AY 2026-27", "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1"),
             ("Income Tax Department: Income Tax Returns FAQs under the Act, 2025 (section 263, late fee, time limits)", f"{PORTAL}%20income%20tax%20returns-faq"),
+            ("Income Tax Department: e-verify your return FAQs (30 days, otherwise treated as not filed)", "https://www.incometax.gov.in/iec/foportal/help/e-filing-e-verify-your-return-faq"),
             ("Income Tax Department: ITR downloads (forms on the portal)", "https://www.incometax.gov.in/iec/foportal/downloads/income-tax-returns"),
             ("Memorandum to the Finance Bill, 2026 (due date for non-audit business returns)", "https://www.indiabudget.gov.in/doc/memo.pdf"),
         ],

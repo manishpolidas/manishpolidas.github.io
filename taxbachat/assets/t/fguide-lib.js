@@ -7,7 +7,8 @@
    All three are pure functions of the form values. TB.fguide.expect(name, input, want) runs one of them for the
    tests and returns true or a message saying what differs.
    The rules are those of the return forms for income of 2025-26 (notified on 30 March 2026), checked on
-   8 December 2026. Links: A("slug") is a calculator or page, B("slug") a break; filing_guide.py checks both. */
+   8 December 2026; the ITR-1 and ITR-4 bars (two houses, ESOP deferral, ten goods vehicles under 44AE) were re-read
+   on the e-filing portal's ITR-1 and ITR-4 FAQs on 17 December 2026. Links: A("slug") is a calculator or page, B("slug") a break; filing_guide.py checks both. */
 (function () {
   var TB = window.TB, T = TB.T, F = (TB.fguide = {});
   var BASE = "/taxbachat/", PORTAL = "https://www.incometax.gov.in/iec/foportal/";
@@ -66,6 +67,7 @@
     if (biz === "pres") { biz1("business or professional income"); step("Presumptive business or professional income", "ITR-4 is made for it, unless something else rules ITR-4 out. ITR-3 takes it too."); }
     if (biz === "books") { biz1("business or professional income"); rule([4], "keeping regular accounts instead of the presumptive scheme"); step("Business or profession with regular accounts", "Needs ITR-3."); }
     if (biz === "firm") { biz1("pay from a firm you’re a partner in"); rule([4], "a partner’s pay from a firm, which isn’t presumptive income"); step("Salary, interest or commission from a firm or LLP you’re a partner in", "Business income, so it needs ITR-3. Your share of the firm’s profit is tax-free."); }
+    if (yes(v, "gv")) { rule([4], "more than ten goods vehicles, which section 44AE doesn’t cover"); step("More than ten goods vehicles", "Section 44AE covers only someone who owns not more than ten goods carriages at any time in the year, so ITR-4 is out and the business goes in ITR-3."); }
     if (fo) { biz1("F&O or intraday trading"); rule([4], "trading, which is reported with its actual profit or loss"); step("F&O or intraday trading", "Business income, reported with its actual profit or loss in ITR-3, which also keeps a loss for later years."); }
 
     var bizAny = biz !== "none" || fo;

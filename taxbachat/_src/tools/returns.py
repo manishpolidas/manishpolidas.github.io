@@ -1,7 +1,7 @@
 """Refunds and late, revised and updated returns: four calculators in the "filing" group. The sums are in
 static/t/ret-core.js; each page has a one-line script that hands its function to TB.tool. See _src/TOOLS.md."""
 
-VERIFIED = "2026-12-09"
+VERIFIED = "2026-12-17"
 
 SRC_ACT = ("Finance Act, 2026 (Gazette of 30 March 2026): section 263(5) and 263(6) amended, section 267(5) "
            "substituted, section 428 substituted (the late fee and the fee for a late revised return), section 439(13A)",
@@ -18,6 +18,13 @@ SRC_DUE = ("Press Information Bureau: CBDT extends the due date for audit-case r
            "2026 (Circular 07/2026)", "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2316050&reg=3&lang=1")
 SRC_PORTAL = ("Income-tax e-filing portal: returns, refunds and rectification help",
               "https://www.incometax.gov.in/iec/foportal/")
+SRC_RFAQ = ("Income Tax Department: Income Tax Returns FAQs (FAQ 7: belated return by 31 December 2026, fee ₹1,000 up "
+            "to ₹5 lakh of income and ₹5,000 above; FAQ 12 and 13: time limits and the updated return)",
+            "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/%20income%20tax%20returns-faq")
+SRC_ITR1 = ("Income Tax Department: ITR-1 (Sahaj) FAQs (FAQ 19: from AY 2026-27 a revised return can be filed up to the "
+            "end of the assessment year, 31 March)", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/ITR1-FAQ")
+SRC_EV = ("Income Tax Department: e-verify your return FAQs (30 days; otherwise treated as not filed; condonation of delay)",
+          "https://www.incometax.gov.in/iec/foportal/help/e-filing-e-verify-your-return-faq")
 SRC_CAL = ("TaxGuru: AY 2026-27 ITR due dates under the Finance Act, 2026 (31 July, 31 August, 31 October, "
            "31 December belated, 31 March revised; old-regime choice for business income in a return filed by the due date)",
            "https://taxguru.in/income-tax/ay-2026-27-itr-due-dates-finance-act-2026.html")
@@ -209,7 +216,7 @@ def tools(ui):
                 ("The last date has passed. What now?", f"File an updated return, which costs extra tax. See the "
                  f"{tool('updated-return-calculator', 'updated return calculator')}.")])),
         ],
-        sources=[SRC_ACT, SRC_ACT_COPY, SRC_MEMO, SRC_DUE, SRC_CAL, SRC_PORTAL],
+        sources=[SRC_ACT, SRC_ACT_COPY, SRC_MEMO, SRC_DUE, SRC_CAL, SRC_RFAQ, SRC_EV, SRC_PORTAL],
         verified=VERIFIED, out_title="Your result",
     )
 
@@ -382,7 +389,7 @@ def tools(ui):
                 ("What if the department already processed my return?", "You can still revise, if the window is open and "
                  "the assessment is not complete. The intimation is then replaced when the revised return is processed.")])),
         ],
-        sources=[SRC_ACT, SRC_ACT_COPY, SRC_MEMO, SRC_NAV, SRC_CAL, SRC_PORTAL],
+        sources=[SRC_ACT, SRC_ACT_COPY, SRC_MEMO, SRC_NAV, SRC_CAL, SRC_ITR1, SRC_RFAQ, SRC_EV, SRC_PORTAL],
         verified=VERIFIED, out_title="Your result",
     )
     return [refund, late, updated, revised]

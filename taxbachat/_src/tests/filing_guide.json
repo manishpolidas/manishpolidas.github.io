@@ -263,6 +263,42 @@
   {
    "name": "List: the steps always end with e-verifying within 30 days",
    "eval": "TB.fguide.expect('list', {\"sal\": true}, {\"text\": \"~E-verify within 30 days\"})"
+  },
+  {
+   "name": "ITR portal 17 Dec: two houses with salary: ITR-1",
+   "eval": "TB.fguide.expect('itr', {\"rs\": \"res\", \"sal\": true, \"hp\": \"2\"}, {\"n.form\": 1, \"n.out1\": 0})"
+  },
+  {
+   "name": "ITR portal 17 Dec: three houses: ITR-1 and ITR-4 out, ITR-2",
+   "eval": "TB.fguide.expect('itr', {\"rs\": \"res\", \"sal\": true, \"hp\": \"3\"}, {\"n.form\": 2, \"n.out1\": 1, \"n.out4\": 1})"
+  },
+  {
+   "name": "ITR portal 17 Dec: short-term gains rule out ITR-1 and ITR-4",
+   "eval": "TB.fguide.expect('itr', {\"rs\": \"res\", \"sal\": true, \"st\": true}, {\"n.form\": 2, \"n.out1\": 1, \"n.out4\": 1})"
+  },
+  {
+   "name": "ITR portal 17 Dec: 112A gains of 1,25,000 (up to 1.25 lakh): ITR-1",
+   "eval": "TB.fguide.expect('itr', {\"rs\": \"res\", \"sal\": true, \"lt\": \"s\"}, {\"n.form\": 1, \"n.out1\": 0})"
+  },
+  {
+   "name": "ITR portal 17 Dec: 112A gains of 1,26,000 (above 1.25 lakh): not ITR-1",
+   "eval": "TB.fguide.expect('itr', {\"rs\": \"res\", \"sal\": true, \"lt\": \"b\"}, {\"n.form\": 2, \"n.out1\": 1})"
+  },
+  {
+   "name": "ITR portal 17 Dec: non-resident: not ITR-1",
+   "eval": "TB.fguide.expect('itr', {\"rs\": \"nr\", \"sal\": true}, {\"n.form\": 2, \"n.out1\": 1})"
+  },
+  {
+   "name": "ITR portal 17 Dec: lottery rules out ITR-1 and ITR-4",
+   "eval": "TB.fguide.expect('itr', {\"rs\": \"res\", \"sal\": true, \"lot\": true}, {\"n.form\": 2, \"n.out1\": 1, \"n.out4\": 1})"
+  },
+  {
+   "name": "ITR portal 17 Dec: presumptive with 11 goods vehicles under 44AE: not ITR-4, so ITR-3",
+   "eval": "TB.fguide.expect('itr', {\"rs\": \"res\", \"biz\": \"pres\", \"gv\": true}, {\"n.form\": 3, \"n.out4\": 1, \"hint\": \"~Without more than ten goods vehicles\"})"
+  },
+  {
+   "name": "ITR portal 17 Dec: presumptive with deferred startup ESOP tax: not ITR-4, so ITR-3",
+   "eval": "TB.fguide.expect('itr', {\"rs\": \"res\", \"biz\": \"pres\", \"esop\": true}, {\"n.form\": 3, \"n.out4\": 1})"
   }
  ]
 }

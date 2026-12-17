@@ -4,7 +4,7 @@ the e-verify window is the one in data/basics.py and the portal FAQ cited on too
 See _src/TOOLS.md."""
 import tools.tax_calendar as cal
 
-VERIFIED = "2026-12-15"
+VERIFIED = "2026-12-17"
 
 # Each date the script uses must still be the calendar's date and status; the build stops if the calendar moves.
 _NEED = {"itr12-ty2627": ("2027-07-31", "set"), "itr34-ty2627": ("2027-08-31", "usual"), "itr-audit-ty2627": ("2027-10-31", "usual"),
@@ -68,7 +68,7 @@ def tools(ui):
             ("How the e-verify date is counted", ui.bullets([
                 "A return is not complete until you e-verify it, by Aadhaar OTP or net banking, within 30 days of filing.",
                 "This tracker counts the day you file as day 0, so the last day is 30 days later. Filed on 1 July: 31 July. Check the exact count on the portal, whose FAQ is linked below.",
-                "If the 30 days are missed, this page does not say what follows. See the " + ui.tool("itr-filing-guide", "filing guide") + ".",
+                "If the 30 days are missed, the portal’s e-verify FAQ says the return is treated as not filed, with all the consequences of not filing; you can ask for condonation of the delay with a reason, and the return counts only once that is approved. See the " + ui.tool("itr-filing-guide", "filing guide") + ".",
             ])),
             ("Before you file for each person", ui.bullets([
                 ui.tool("which-itr-form", "Which ITR form?"), ui.tool("pre-filing-checklist", "Pre-filing checklist"),
@@ -82,7 +82,8 @@ def tools(ui):
                 ("Does it check the portal for me?", "No. It is not linked to the income tax portal. You update each status yourself."),
             ])),
         ],
-        sources=[("e-filing portal: 30 days to e-verify", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/itr-v-faqs30-days-timeline-e-verification-returns"),
+        sources=[("e-filing portal: e-verify your return FAQs (30 days; otherwise treated as not filed; condonation)", "https://www.incometax.gov.in/iec/foportal/help/e-filing-e-verify-your-return-faq"),
+                 ("e-filing portal: 30 days to e-verify", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/itr-v-faqs30-days-timeline-e-verification-returns"),
                  ("e-filing portal: return filing FAQs (Income-tax Act, 2025)", cal.FAQ[1])],
         verified=VERIFIED,
         css=".fr-keep{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}.fr-imp{cursor:pointer}.fr-msg{margin:6px 0 0;font-size:14px}"

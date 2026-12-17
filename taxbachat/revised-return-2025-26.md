@@ -10,7 +10,7 @@ Spotted a mistake or a missed deduction in your 2025-26 return? You can file a r
 - Law: Under the Income-tax Act, 1961 it was section 139(5). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is not in this site's finder yet, so check the Act's mapping table.
 - Check it at: Income-tax e-filing portal, https://www.incometax.gov.in/iec/foportal/
 - Changed for 2026-27: Open until 31 March 2027 (Finance Act 2026), up from 31 December.
-- Sources: e-Filing portal: help on income tax returns, https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns (checked 2026-12-08)
+- Sources: e-Filing portal: help on income tax returns, https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns; e-Filing portal: ITR-1 FAQs (FAQ 19: from AY 2026-27 a revised return is open to 31 March of the assessment year), https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/ITR1-FAQ; e-Filing portal: e-verify your return FAQs (30 days), https://www.incometax.gov.in/iec/foportal/help/e-filing-e-verify-your-return-faq (checked 2026-12-17)
 
 ## How to do it
 

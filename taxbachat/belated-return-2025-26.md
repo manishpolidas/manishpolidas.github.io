@@ -9,7 +9,7 @@ Missed the 2025-26 deadline? You can still file a belated return until 31 Decemb
 - For: Salaried people, the self-employed and business owners, senior citizens and investors.
 - Law: Under the Income-tax Act, 1961 it was sections 139(4) and 234F. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is not in this site's finder yet, so check the Act's mapping table.
 - Check it at: Income-tax e-filing portal, https://www.incometax.gov.in/iec/foportal/
-- Sources: e-Filing portal: help on income tax returns, https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns (checked 2026-12-08)
+- Sources: e-Filing portal: help on income tax returns, https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns; e-Filing portal: Income Tax Returns FAQs (FAQ 7: belated return by 31 December 2026, fee ₹1,000 or ₹5,000), https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/%20income%20tax%20returns-faq; e-Filing portal: e-verify your return FAQs (30 days, or the return is treated as not filed), https://www.incometax.gov.in/iec/foportal/help/e-filing-e-verify-your-return-faq (checked 2026-12-17)
 
 ## How to do it
 

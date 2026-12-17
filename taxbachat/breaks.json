@@ -9549,9 +9549,17 @@
     {
      "name": "e-Filing portal: help on income tax returns",
      "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns"
+    },
+    {
+     "name": "e-Filing portal: Income Tax Returns FAQs (FAQ 7: belated return by 31 December 2026, fee ₹1,000 or ₹5,000)",
+     "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/%20income%20tax%20returns-faq"
+    },
+    {
+     "name": "e-Filing portal: e-verify your return FAQs (30 days, or the return is treated as not filed)",
+     "url": "https://www.incometax.gov.in/iec/foportal/help/e-filing-e-verify-your-return-faq"
     }
    ],
-   "checked": "2026-12-08",
+   "checked": "2026-12-17",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -9620,9 +9628,17 @@
     {
      "name": "e-Filing portal: help on income tax returns",
      "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns"
+    },
+    {
+     "name": "e-Filing portal: ITR-1 FAQs (FAQ 19: from AY 2026-27 a revised return is open to 31 March of the assessment year)",
+     "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/ITR1-FAQ"
+    },
+    {
+     "name": "e-Filing portal: e-verify your return FAQs (30 days)",
+     "url": "https://www.incometax.gov.in/iec/foportal/help/e-filing-e-verify-your-return-faq"
     }
    ],
-   "checked": "2026-12-08",
+   "checked": "2026-12-17",
    "changed_for_2026_27": "Open until 31 March 2027 (Finance Act 2026), up from 31 December.",
    "status": "open",
    "steps": [

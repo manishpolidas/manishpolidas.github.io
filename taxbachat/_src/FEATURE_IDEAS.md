@@ -114,3 +114,9 @@ Also built: the 8-step salary tax planner (pro-*), Fill from your documents, Sen
 - Added: "How to pay tax online" list on advance-tax-calculator, the self-assessment tax guide and the pre-filing checklist (ITNS 280N; minor heads 100/300/400/500; AY 2026-27 for 2025-26 income; CRN valid 15 days; wrong-head payments claimed in the return or via the Assessing Officer; head 500 not refundable). Old s.197 certificate for 2026-27 stays valid (lower-TDS pages). Form 121 eligibility unchanged under s.393(6).
 - Hedged: Form 121 depository declaration from 1 Apr 2027 (not on the help page; VERIFY row 36).
 - Not reached / still open: PAN-Aadhaar fee amount, Form 26QB/26QC successors, Form 121 thresholds, refund/AIS/26AS help pages.
+
+### Round 17 (2026-12-17)
+- Fixed (portal did not support the site): PAN-Aadhaar guide said reactivation takes "up to 30 days" (removed; the Link Aadhaar FAQ gives no period); payment step now "pay the ₹1,000 fee as the portal directs" (minor head 500 per the ITNS 280N FAQ; keep the challan copy). Refund estimator said "ask for a reissue from the same place"; now the manual's route (Services > Refund Reissue > create request, validated bank account, e-verify, Transaction ID, View Refund Reissue Request) and a "Refund failed? Steps" list.
+- Added to rectification guide (rectification FAQ): after 4 years file rectification with the AO; a submitted request cannot be withdrawn; one request of a type at a time; keep the 15-digit reference number.
+- Confirmed and cited: ₹1,000 PAN-Aadhaar fee, exempt groups, inoperative-PAN effects (no refund, no interest for the period, higher TDS/TCS).
+- Next: AIS FAQ (https://www.incometax.gov.in/iec/foportal/ais-faq), Challan Correction FAQ, ITR-2/3, Form 26, TDS on property.

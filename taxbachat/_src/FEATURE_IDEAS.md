@@ -84,3 +84,9 @@ Also built: the 8-step salary tax planner (pro-*), Fill from your documents, Sen
 - Also: layout fixes across all four looks and tests/layout.js (every page x 4 looks x 6 widths).
 - Deferred: advance-tax "reduce from this quarter" panel (weak, no new source).
 - Still to confirm (official pages returned 403 here): speculation loss carry-forward period (shown as 4 years, unconfirmed); house property loss in a late return under the 2025 Act; EPF pre-5-year split (employer share as salary, own share only to the extent of 80C claimed); whether EPF TDS applies at exactly ₹50,000 (repo row says above ₹50,000; the older rule cut TDS from ₹50,000; page flags it).
+
+### Round 12 (2026-12-17)
+- Built: must-i-file-itr-checker (filing; basic exemption from tax.js for regime and age, plus the non-income triggers: deposits, electricity, foreign travel, TDS+TCS, turnover, professional receipts, foreign assets; "must file" / "probably don't have to" / "worth filing" for refunds, losses, director, unlisted shares); 31 December deadline card on the home page, calculators hub and filing category (belated 2025-26 return closes 31 Dec 2026; revised open to 31 Mar 2027 with a fee after 31 Dec; dates from config.DEADLINES with a build check; hides itself after the date; hidden without JS).
+- Ledger correction: round 5's deferred refund-interest-calculator already exists inside refund-estimator (tools/returns.py); do not build it again.
+- Deferred: listed-bond-and-debenture-tax-calculator (holding period and rate for listed bonds not in the repo).
+- Still to confirm: every non-income filing trigger threshold (VERIFY.md row 35; old 139(1) seventh proviso and Rule 12AB, now reported as section 263); whether director / unlisted shares are a duty to file (shown as "worth checking").

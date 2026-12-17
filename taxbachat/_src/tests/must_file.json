@@ -1,0 +1,28 @@
+{
+ "page": "must-i-file-itr-checker/",
+ "fn": "must-i-file-itr-checker",
+ "cases": [
+  {"name": "Nothing typed: no result", "in": {}, "expect": {"empty": true}},
+  {"name": "₹3L income (below ₹4L new-regime exemption) + ₹60L savings deposits: must file on deposits", "in": {"inc": 300000, "dsav": 6000000}, "expect": {"n.status": "must", "n.t_dsav": 1, "n.t_inc": 0, "html": "~reported threshold"}},
+  {"name": "Savings deposits exactly ₹50L: ₹50 lakh or more, so must", "in": {"dsav": 5000000}, "expect": {"n.t_dsav": 1}},
+  {"name": "₹1.2Cr current account deposits: must", "in": {"inc": 200000, "dcur": 12000000}, "expect": {"n.status": "must", "n.t_dcur": 1}},
+  {"name": "Current account exactly ₹1Cr: not above, no trigger", "in": {"dcur": 10000000}, "expect": {"n.t_dcur": 0, "n.status": "none"}},
+  {"name": "Electricity ₹1.2L: must", "in": {"inc": 200000, "elec": 120000}, "expect": {"n.status": "must", "n.t_elec": 1}},
+  {"name": "Foreign trip ₹2.5L: must", "in": {"inc": 200000, "trav": 250000}, "expect": {"n.status": "must", "n.t_trav": 1}},
+  {"name": "TDS ₹30,000 at 35, income ₹2L: ₹25,000 level met, must", "in": {"age": "u60", "inc": 200000, "tds": 30000}, "expect": {"n.status": "must", "n.t_tds": 1, "n.tdsLvl": 25000}},
+  {"name": "Same at 65 (resident): ₹50,000 level not met, not by TDS; worth filing to get it back", "in": {"age": "60", "inc": 200000, "tds": 30000}, "expect": {"n.t_tds": 0, "n.tdsLvl": 50000, "n.status": "worth", "n.t_tdsback": 1}},
+  {"name": "Income ₹2L only + refund wanted: worth filing", "in": {"inc": 200000, "refund": true}, "expect": {"n.status": "worth", "n.t_refund": 1, "verdict": "~worth it"}},
+  {"name": "Loss to carry forward only: worth filing, links the register", "in": {"inc": 100000, "loss": true}, "expect": {"n.status": "worth", "html": "~Loss carry-forward register"}},
+  {"name": "NRI with nothing: not required, with hedge", "in": {"res": "nr", "inc": 0}, "expect": {"n.status": "none", "verdict": "~probably don't", "sub": "~non-resident"}},
+  {"name": "NRI with a foreign asset: the residents-only trigger does not apply", "in": {"res": "nr", "inc": 0, "fa": true}, "expect": {"n.t_fa": 0, "n.status": "none"}},
+  {"name": "Resident with a foreign asset, no income: must", "in": {"inc": 0, "fa": true}, "expect": {"n.t_fa": 1, "n.status": "must"}},
+  {"name": "Income ₹5L, new regime (exemption ₹4L): must", "in": {"regime": "new", "inc": 500000}, "expect": {"n.status": "must", "n.t_inc": 1, "n.ex": 400000}},
+  {"name": "Income ₹2.8L, old regime, below 60 (exemption ₹2.5L): must", "in": {"regime": "old", "age": "u60", "inc": 280000}, "expect": {"n.status": "must", "n.ex": 250000}},
+  {"name": "Income ₹2.8L, old regime, 60 to 79 (exemption ₹3L): not by income", "in": {"regime": "old", "age": "60", "inc": 280000}, "expect": {"n.t_inc": 0, "n.ex": 300000}},
+  {"name": "Old regime, 80+: exemption ₹5L", "in": {"regime": "old", "age": "80", "inc": 450000}, "expect": {"n.t_inc": 0, "n.ex": 500000}},
+  {"name": "Old regime, 65, non-resident: exemption stays ₹2.5L", "in": {"regime": "old", "age": "60", "res": "nr", "inc": 280000}, "expect": {"n.t_inc": 1, "n.ex": 250000}},
+  {"name": "Business turnover ₹70L: must", "in": {"turn": 7000000}, "expect": {"n.t_turn": 1, "n.status": "must"}},
+  {"name": "Professional receipts ₹12L: must", "in": {"prof": 1200000}, "expect": {"n.t_prof": 1}},
+  {"name": "Director only: a check, not a duty", "in": {"inc": 100000, "dir": true}, "expect": {"n.t_dir": 1, "n.must": 0}}
+ ]
+}

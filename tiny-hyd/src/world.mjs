@@ -199,8 +199,8 @@ export function parkedUntil(since, assumed, type, cat) {
 /** The least position accuracy (NACp) a ground report needs to move an aircraft already placed: 9 is within 30 m. */
 const GROUND_NACP_MIN = 9
 /** Aircraft count as close at hand below this height (m above the field) and within this distance (m). */
-const BUSY_LOW_M = 1000
-const BUSY_NEAR_M = 25_000
+const BUSY_LOW_M = SITE.busy?.lowM ?? 1000
+const BUSY_NEAR_M = SITE.busy?.nearM ?? 25_000
 const MIN = 60_000
 
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1]

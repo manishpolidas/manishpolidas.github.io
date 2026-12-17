@@ -40,6 +40,12 @@ const HYD = {
 	 * arrivals about 12 km out); Tiny BLR drew only 1.3 km round the fence.
 	 */
 	area: 20_000,
+	/**
+	 * When the field counts as busy (src/world.mjs busy), so that adsb.lol is asked at its quick pace: an aircraft below
+	 * `lowM` within `nearM` of the airport. Wide at RGIA: arrivals are still above 1,000 m until about 15 km out and
+	 * receivers lose them at about 12 km, so Tiny BLR's 1,000 m within 25 km came too late to catch them on final.
+	 */
+	busy: { lowM: 3000, nearM: 40_000 },
 	/** The control tower's name in the map, and the short label drawn on it. */
 	tower: 'Air Traffic Control',
 	/**

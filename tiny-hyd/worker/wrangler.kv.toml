@@ -6,6 +6,9 @@ main = "index.mjs"
 compatibility_date = "2026-11-01"
 compatibility_flags = ["nodejs_compat"]
 workers_dev = true
+# Variables set in the dashboard (the feed keys, if saved there as Text) are kept by every deploy; without this a
+# deploy replaces them with [vars] below and the keys are lost.
+keep_vars = true
 
 # The page's files from Workers KV (worker/kvassets.mjs), put there by tools/deploy/kv.mjs: for an account or a
 # machine where Cloudflare's static-assets upload cannot be used. Otherwise the same as wrangler.toml.
@@ -53,7 +56,7 @@ new_sqlite_classes = ["Field"]
 # back within it sees aircraft at once. "0" turns it off: the object rests a minute after the last ask, as before.
 [vars]
 UA_CONTACT = ""
-FEEDS = "adsbLol,flyItaly"
+FEEDS = "adsbLol"
 IDLE_GRACE_MS = "300000"
 # Asked round the clock (worker/field.mjs watched), so that the aprons fill with every arrival.
 ALWAYS_WATCH = "1"

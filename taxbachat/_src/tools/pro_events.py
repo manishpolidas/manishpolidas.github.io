@@ -152,7 +152,7 @@ def tools(ui):
                 "<b>Gratuity and leave.</b> Gratuity is tax-free up to the least of ₹20 lakh over your career, 15 ÷ 26 × last basic × years, and what you received. Leave encashment on leaving is tax-free up to the least of the cash, "
                 "₹25 lakh over your career and 10 months’ average pay. See the " + tl("gratuity-calculator", "gratuity") + " and " + tl("leave-encashment-calculator", "leave encashment") + " calculators. <i>Status: from this site’s calculators; the leave-day cap is not worked here.</i>",
                 "<b>PF before five years.</b> The employer’s share and the interest are taxed, and 10% TDS applies on ₹50,000 or more. Moving the PF to the new employer keeps service continuous. <i>Status: from this site’s PF page.</i>",
-                "<b>Arrears.</b> Relief for back pay is worked here before the dedicated calculator’s exact method, with cess. See the " + tl("salary-arrears-relief-calculator", "arrears relief calculator") + " for Form 10E style numbers.",
+                "<b>Arrears.</b> Relief for back pay is worked here before the dedicated calculator’s exact method, with cess. See the " + tl("salary-arrears-relief-calculator", "arrears relief calculator") + " for Form 39 style numbers.",
                 "<b>Residence.</b> 182 days makes you resident; 60 days plus 365 in the four years before also does, except for a citizen leaving for work abroad (182 only). See the " + tl("residential-status-calculator", "residential status calculator") + ". "
                 "<i>Status: from this site’s page; the 120-day and deemed-resident rules are not worked here.</i>",
             ])),

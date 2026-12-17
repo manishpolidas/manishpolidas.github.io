@@ -93,7 +93,7 @@
           { label: "After relief", value: after, win: relief > 0, rows: [["Saving", saving]] }],
         table: { head: ["Year", "Arrears", "Income that year", "Tax without", "Tax with", "Extra tax"], rows: lines,
           foot: ["Earlier years", total, "", "", "", Math.round(B)] },
-        hint: "<b>File Form 39 first.</b> Form 39 (which replaced Form 10E) is filed on the e-filing portal before you file your return, which then claims the relief. For the tax year 2026-27 onwards, Form 39 applies.",
+        hint: "<b>File Form 39 first.</b> Form 39 (which replaced Form 10E) is filed on the e-filing portal before you file your return, which then claims the relief. For the tax year 2026-27 onwards, Form 39 applies; for 2025-26 and earlier, the old Form 10E (section 89).",
         work: work,
         notes: ["Tax for years before 2023-24 uses slab tables built into this page, checked against the Finance Acts of those years. Your age today is used for every year.",
           "The relief is the tax this year on the arrears less the tax the same arrears would have caused in the earlier years, as Rule 21AA’s method did; the new Rule 73 of the Income-tax Rules, 2026 carries it on."],

@@ -2306,7 +2306,7 @@
    "slug": "foreign-tax-credit-calculator",
    "name": "Foreign tax credit calculator",
    "group": "nri",
-   "blurb": "Credit for tax paid abroad on salary, dividends and interest, income by income and country by country, with Form 44.",
+   "blurb": "Credit for tax paid abroad on salary, dividends and interest, income by income and country by country, with the foreign tax credit form (Form 67, or Form 44 from 2026-27 if confirmed).",
    "url": "https://manishpolidas.github.io/taxbachat/foreign-tax-credit-calculator/",
    "keywords": [
     "form 67",

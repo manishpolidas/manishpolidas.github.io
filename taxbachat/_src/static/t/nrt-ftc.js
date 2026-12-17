@@ -17,8 +17,9 @@
     oth: ["Other income", "Other sources", "slab"]
   };
   var NOTIFIED = { us: "the US", uk: "the UK", ca: "Canada" };
-  var FORM44 = "File Form 44 (old Form 67) on the e-filing portal by 31 March 2028 for tax year 2026-27, with your " +
-    "return filed by its due date or as a belated return, and keep proof of the foreign tax.";
+  var FORM44 = "File the foreign tax credit form on the e-filing portal: Form 67 for tax year 2025-26 and earlier. " +
+    "Form 44 is reported to replace it from tax year 2026-27 (unconfirmed), with a reported deadline of 31 March 2028, " +
+    "the return filed by its due date or as a belated return. Keep proof of the foreign tax.";
 
   function notTaxed(st, ra) {
     var nr = st === "nr";
@@ -135,8 +136,8 @@
     var notes = [];
     if (rows.length) {
       notes.push(FORM44);
-      notes.push(ftaxAll >= 1e5 ? "Your foreign tax is ₹1 lakh or more, so a chartered accountant must verify Form 44 (Rule 76(16))." :
-        "Your foreign tax is under ₹1 lakh, so you can file Form 44 without a chartered accountant’s verification.");
+      notes.push(ftaxAll >= 1e5 ? "Your foreign tax is ₹1 lakh or more, so a chartered accountant must verify the form (reported under Rule 76(16) for Form 44)." :
+        "Your foreign tax is under ₹1 lakh, so as reported you can file it without a chartered accountant’s verification.");
       if (rows.some(function (r) { return !r.treaty; })) notes.push("Income from a country with no tax treaty gets " +
         "relief under section 160 (old section 91), worked out the same way.");
       notes.push("Convert foreign tax at SBI’s telegraphic transfer buying rate on the last day of the month before the " +

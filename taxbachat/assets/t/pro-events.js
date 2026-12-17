@@ -344,8 +344,8 @@
           var then = R(TB.tax.compute({ regime: "new", year: py, age: o.age, salary: o.evLeaveArrInc + o.evLeaveArr }).total - TB.tax.compute({ regime: "new", year: py, age: o.age, salary: o.evLeaveArrInc }).total);
           arrRelief = Math.max(0, now - then);
           arrNote = "Extra tax this year because of the arrears: " + inr(now) + ". The same back pay in " + py + " would have added " + inr(then) + " (new regime, on the income you entered).";
-          if (arrRelief > 0) outside.push({ id: "events-arrears-relief", title: "Claim relief for the arrears (section 89(1))", rupees: arrRelief, by: "", docs: ["Form 10E (Form 39 under the new Act: check the form for this year)", "Statement of the arrears by year", "Your income and tax for each earlier year"],
-            how: "File Form 10E before the return, then claim the relief in it. " + arrNote + " This is a rough worked figure with cess; the arrears calculator works it as the form does." });
+          if (arrRelief > 0) outside.push({ id: "events-arrears-relief", title: "Claim relief for the arrears (section 157, old section 89(1))", rupees: arrRelief, by: "", docs: ["Form 39 for arrears received in tax year 2026-27 onwards (Form 10E for 2025-26 and earlier)", "Statement of the arrears by year", "Your income and tax for each earlier year"],
+            how: "File Form 39 (Form 10E for 2025-26 and earlier) before the return, then claim the relief in it. " + arrNote + " This is a rough worked figure with cess; the arrears calculator works it as the form does." });
         }
       }
       detail("leave", { change: chg("leave"), after: R(tot(stL)),
@@ -358,8 +358,8 @@
           lv.tds ? "TDS of about " + inr(lv.tds) + " (10%) comes off a PF withdrawal of ₹50,000 or more taken before five years. It is not the final tax: it is set against your tax when you file." : "",
           arrNote, "Income that stops mid-year can leave tax over-deducted: file the return to get a refund, and check whether advance tax is due on any income you still have.",
           "A sabbatical without pay cuts your taxable income, which can bring the rebate into play; the figures above already show it."].filter(Boolean),
-        docs: ["Full-and-final settlement statement", "Gratuity and leave encashment calculation sheets", "Form 16 for the months worked", "PF withdrawal or transfer acknowledgment", "Form 10E for arrears relief"],
-        dates: ["Within the PF window after you leave: decide between transfer and withdrawal", "Before filing: Form 10E if you claim arrears relief", "Within " + ITR + ": file to claim any refund"],
+        docs: ["Full-and-final settlement statement", "Gratuity and leave encashment calculation sheets", "Form 16 for the months worked", "PF withdrawal or transfer acknowledgment", "Form 39 for arrears relief (Form 10E for 2025-26 and earlier)"],
+        dates: ["Within the PF window after you leave: decide between transfer and withdrawal", "Before filing: Form 39 (Form 10E for 2025-26 and earlier) if you claim arrears relief", "Within " + ITR + ": file to claim any refund"],
         risks: ["Gratuity from earlier jobs counts against the same ₹20 lakh career limit; leave encashment against ₹25 lakh.", "Withdrawing PF before five years makes part of it taxable and can break your service count."],
         links: [["gratuity-calculator", "Gratuity calculator"], ["leave-encashment-calculator", "Leave encashment calculator"], ["full-and-final-settlement-calculator", "Full and final settlement calculator"], ["salary-arrears-relief-calculator", "Arrears relief calculator"]] });
     }

@@ -79,7 +79,7 @@ def _ftc(ui, fld, seg, sel, chk):
         group="nri", also=["invest"], order=30, who=["nri", "esop", "inv"],
         name="Foreign tax credit calculator",
         blurb="Credit for tax paid abroad on salary, dividends and interest, income by income and country by country, "
-              "with Form 44.",
+              "with the foreign tax credit form (Form 67, or Form 44 from 2026-27 if confirmed).",
         keywords=["form 67", "form 44", "ftc", "dtaa", "section 90", "section 91", "159", "160", "rule 128", "rule 76",
                   "89a", "401k", "ira", "rsu dividends", "us dividends", "double taxation", "schedule fsi"],
         h1="Foreign tax credit calculator",
@@ -107,16 +107,18 @@ def _ftc(ui, fld, seg, sel, chk):
                 ("Take the lower figure, income by income", "For each kind of income from each country, the credit is "
                  "the lower of the foreign tax and the Indian tax on that income (Rule 76(7) of the Income-tax Rules, "
                  "2026, which replaced Rule 128). Foreign tax above what the treaty allows doesn’t count."),
-                ("Add up, and file Form 44", "The credits come off your tax, surcharge and cess. File Form 44 (old "
-                 "Form 67) on the e-filing portal with proof of the foreign tax."),
+                ("Add up, and file the form", "The credits come off your tax, surcharge and cess. File the foreign tax "
+                 "credit form (Form 67 for 2025-26 and earlier; see below for 2026-27) on the e-filing portal with "
+                 "proof of the foreign tax."),
             ])),
             ("A worked example", "<p>Priya works in Bengaluru on a salary of ₹30 lakh. Her US employer’s shares paid "
              "her ₹2,00,000 of dividends this year, and the US withheld 25%, ₹50,000. In the new regime:</p>"
              + example_tbl + "<p>The other ₹15,555 of US tax isn’t credited. India doesn’t refund foreign tax above "
              "the Indian tax on the same income or carry it forward.</p>"),
-            ("Form 44: the form that makes the credit count", ui.bullets([
-                "Form 44 replaces Form 67 from tax year 2026-27, under Rule 76 of the Income-tax Rules, 2026. File it "
-                "on the e-filing portal.",
+            ("The form that makes the credit count", ui.bullets([
+                "Form 67 is the form for tax year 2025-26 and earlier. Form 44 is reported to replace it from tax year "
+                "2026-27, under Rule 76 of the Income-tax Rules, 2026 (unconfirmed: check the form on the e-filing "
+                "portal). The points below are as reported for 2026-27.",
                 "<b>Deadline:</b> within 12 months of the end of the tax year, so by 31 March 2028 for 2026-27, as "
                 "long as your return is filed by its due date or as a belated return. With an updated return, file "
                 "it by the day you file that return.",
@@ -129,9 +131,9 @@ def _ftc(ui, fld, seg, sel, chk):
                 "end of the month it’s settled, file Form 45 with proof that you paid, and the credit is given for "
                 "the original year.",
                 "If the other country later refunds tax you took credit for, file Form 44 again for that year.",
-                "Income of 2025-26 still follows the old rules and Form 67, which had to be filed by the end of the "
-                "assessment year, 31 March 2027, with a return filed on time or late. Check this before you rely "
-                "on it.",
+                "Income of 2025-26 and earlier follows the old rules and Form 67. For 2025-26 it is understood to be "
+                "due by the end of the assessment year, 31 March 2027, with a return filed on time or late. Check "
+                "this date before you rely on it.",
             ])),
             ("Treaty relief and relief without a treaty", "<p>India has tax treaties (double taxation avoidance "
              "agreements, or DTAAs) with most countries Indians work and invest in. With a treaty, relief is under "
@@ -158,7 +160,7 @@ def _ftc(ui, fld, seg, sel, chk):
                 "again when you withdraw, and foreign tax on that part doesn’t count for credit.",
             ])),
             ("Common mistakes", ui.bullets([
-                "Not filing Form 44 (or Form 67 for earlier years): the credit can be refused even though you paid "
+                "Not filing the form (Form 67, or Form 44 if confirmed for 2026-27): the credit can be refused even though you paid "
                 "the tax abroad.",
                 "Claiming all the foreign tax: the credit stops at the Indian tax on that income.",
                 "Using the wrong exchange rate: convert the foreign tax at SBI’s telegraphic transfer buying rate on "

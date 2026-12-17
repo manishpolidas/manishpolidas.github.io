@@ -100,3 +100,20 @@ function fly({ again } = {}) {
 }
 
 console.log('hosted final: ok')
+
+// Every size of aircraft, on final to every runway end, gets a stand it can taxi to (some stands, those the X-Plane
+// layout adds, have no lead-in in the taxi graph; one picked there left AIC8UU with no plan past the roll-out).
+{
+	const { unit } = await import('../public/shared/geo.js')
+	for (const id of airport.runways.flatMap((r) => r.ends.map((e) => e.id)))
+		for (const type of ['A20N', 'B738', 'B788', 'B77W', 'AT76']) {
+			const w = Object.assign(new World(structuredClone(airport), {}, STAND_RULES), { hosted: true, lateMs: 45_000 })
+			const e = w.ends.find((x) => x.id === id)
+			const d = unit(e.hdg)
+			let now = T0
+			for (let out = 20_000; out >= 12_000; out -= 2250, now += 30_000) w.ingest([{ hex: 'abc123', callsign: 'AIC8UU', type, src: 'test', t: now, x: e.pos[0] - d[0] * out, y: e.pos[1] - d[1] * out, altFt: (ELEV_M + out * SLOPE) / FT, ground: false, gs: V, trk: e.hdg, vs: -V * SLOPE }], now)
+			const info = w.tracks.get('abc123')?.plan?.info ?? {}
+			assert.ok(info.final && info.stand, `${type} on final to ${id} is flown in to a stand (stand ${info.stand}, final ${info.final})`)
+		}
+	console.log('hosted final: every type on every runway end gets a reachable stand')
+}

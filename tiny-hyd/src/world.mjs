@@ -1456,10 +1456,14 @@ export class World {
 		const run = slowing(p, dir, v0, EXIT_MS, brake, t0)
 		out.pts.push(...run)
 		const at = run.at(-1) ?? [t0, p[0], p[1], 0]
-		const stand = this.targetStand(tr)
 		const from = this.g.nearest([at[1], at[2]], 150, (i) => this.g.onRunway[i] === 1)
-		if (!stand || from < 0) return
-		const r = this.offRunway(from, stand.node, dir)
+		if (from < 0) return
+		// Only a stand it can taxi to from the runway: some stands (those the X-Plane layout adds) have no lead-in in the
+		// taxi graph, and one picked there left the landing with no plan past the roll-out (AIC8UU on 09R at RGIA).
+		const routes = new Map()
+		const reachable = (s) => s && (routes.has(s.ref) ? routes.get(s.ref) : routes.set(s.ref, this.offRunway(from, s.node, dir)).get(s.ref))
+		const stand = this.targetStand(tr, reachable)
+		const r = stand && reachable(stand)
 		if (!r) return
 		// (Without the runway nodes it has already rolled past: it never steps back to one.)
 		this.park(drive(this.taxiFrom([at[1], at[2]], dir, r.path), at[0], { v0: Math.min(v0, EXIT_MS), cap: this.cap, creep: 55 }).slice(1), stand, r, at[0], out)

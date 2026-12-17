@@ -78,3 +78,9 @@ Also built: the 8-step salary tax planner (pro-*), Fill from your documents, Sen
 - Deferred (rules not in the repo; the Act PDF on incometaxindia.gov.in returns Access Denied here): loss-carry-forward-register (speculative 4-year limit, set-off order); corporate-action-cost-calculator (allotment-date rules, demerger cost split).
 - Rejected: HRA / in-hand / advance-tax changes (already handled); 87A on special-rate income (tax.js handles it); joint-loan split (covered).
 - Note: proposals are now mostly improvements to existing tools; new-page gaps are thin.
+
+### Round 11 (2026-12-17)
+- Built: loss-carry-forward-register (invest, filing; losses by year and type, set-off against this year's income, oldest first, carry-forward and expiry, late-return warning, old vs new regime for house property loss); epf-withdrawal-tax-calculator (salary; tax-free after 5 years or a forced exit, TDS from the tds_tcs row with the no-PAN rate, Form 121 note, hedged split of the taxable parts before 5 years, rough extra tax).
+- Also: layout fixes across all four looks and tests/layout.js (every page x 4 looks x 6 widths).
+- Deferred: advance-tax "reduce from this quarter" panel (weak, no new source).
+- Still to confirm (official pages returned 403 here): speculation loss carry-forward period (shown as 4 years, unconfirmed); house property loss in a late return under the 2025 Act; EPF pre-5-year split (employer share as salary, own share only to the extent of 80C claimed); whether EPF TDS applies at exactly ₹50,000 (repo row says above ₹50,000; the older rule cut TDS from ₹50,000; page flags it).

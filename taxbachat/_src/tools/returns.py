@@ -376,6 +376,8 @@ def tools(ui):
                  "is the one that counts, but the rules on opting out of the new regime depend on whether you have business "
                  "income. Ask a chartered accountant before you switch."),
                 ("How many times can I revise?", "As often as you like inside the window. Each one replaces the last."),
+                ("I left out a loss. Does revising help?", "A revised return filed in time can report it. See what it can be set off against in the "
+                 + tool("loss-carry-forward-register", "loss carry-forward register") + "."),
                 ("I filed late. Can I revise?", "Yes. A belated return can be revised within the same time."),
                 ("What if the department already processed my return?", "You can still revise, if the window is open and "
                  "the assessment is not complete. The intimation is then replaced when the revised return is processed.")])),

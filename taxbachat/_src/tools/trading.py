@@ -196,6 +196,7 @@ def tools(ui):
                 "Using ITR-2. Business income needs ITR-3.",
                 "Treating same-day futures and options as intraday. F&O on a recognised exchange is a non-speculative "
                 "business: use the " + tool("fo-tax-calculator", "F&O tax calculator") + ".",
+                "Losing track of earlier losses. The " + tool("loss-carry-forward-register", "loss carry-forward register") + " shows what is left and when it expires.",
                 "Forgetting advance tax. Seniors are excused only when they have no business income.",
             ])),
             ("Questions", ui.faq([
@@ -220,6 +221,7 @@ def tools(ui):
             ("Related calculators", ui.bullets([
                 tool("fo-tax-calculator", "F&O tax calculator") + ": futures and options, a non-speculative business.",
                 tool("advance-tax-calculator", "Advance tax calculator") + ": instalments on all your income.",
+                tool("loss-carry-forward-register", "Loss carry-forward register") + ": track losses by year and see when each expires.",
                 tool("tax-audit-checker", "Tax audit checker") + ": every business, not just trading.",
                 tool("interest-234-calculator", "Interest on late advance tax") + ": what a missed instalment costs.",
                 tool("which-itr-form", "Which ITR form") + ": ITR-3 or another.",
@@ -376,6 +378,7 @@ def tools(ui):
                 tool("intraday-tax-calculator", "Intraday trading tax calculator") + ": shares bought and sold the "
                 "same day, a speculative business.",
                 tool("advance-tax-calculator", "Advance tax calculator") + ": instalments on all your income.",
+                 tool("loss-carry-forward-register", "Loss carry-forward register") + ": what is left of each loss and when it expires.",
                 tool("tax-audit-checker", "Tax audit checker") + ": every business, not just trading.",
                 tool("presumptive-tax-calculator", "Presumptive tax calculator") + ": sections 44AD and 44ADA.",
                 tool("share-capital-gains-calculator", "Share capital gains calculator") + ": gains your loss can "

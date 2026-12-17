@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 175,
+ "count": 176,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -2928,6 +2928,45 @@
     "years": "10"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "loss-carry-forward-register",
+   "name": "Loss carry-forward register",
+   "group": "invest",
+   "blurb": "List losses by tax year and type. See what this year’s income can absorb, what carries forward, when each loss expires, and why.",
+   "url": "https://manishpolidas.github.io/taxbachat/loss-carry-forward-register/",
+   "keywords": [
+    "carry forward loss",
+    "set off loss",
+    "brought forward loss",
+    "capital loss carry forward",
+    "house property loss set off",
+    "speculation loss carry forward",
+    "business loss carry forward",
+    "loss expiry",
+    "8 years loss",
+    "f&o loss carry forward"
+   ],
+   "example": {
+    "yr_1": "2022-23",
+    "typ_1": "stcl",
+    "amt_1": "60000",
+    "ot_1": "yes",
+    "yr_2": "2024-25",
+    "typ_2": "biz",
+    "amt_2": "150000",
+    "ot_2": "yes",
+    "yr_3": "2026-27",
+    "typ_3": "hp",
+    "amt_3": "300000",
+    "ot_3": "yes",
+    "i_sal": "1200000",
+    "i_biz": "40000",
+    "i_ltcg": "90000",
+    "regime": "old",
+    "cy": "2026-27"
+   },
+   "empty": "Add a loss with its tax year and amount to see what can be set off."
   },
   {
    "slug": "bulk-tax-calculator",

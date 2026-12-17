@@ -108,3 +108,9 @@ Also built: the 8-step salary tax planner (pro-*), Fill from your documents, Sen
 - Checked the site's key filing claims against incometax.gov.in help pages: no contradictions. Confirmed and cited: belated return by 31 Dec 2026 with ₹1,000 / ₹5,000 fee; revised return to 31 Mar of the AY from AY 2026-27; e-verify within 30 days or the return is treated as not filed (condonation possible); ITR-1 up to two house properties and its exclusions; ITR-4 exclusions; updated return 48 months, one per year, no refund increase. Recorded in VERIFY.md "Confirmed on the e-filing portal".
 - Added: which-itr-form question for more than ten goods vehicles (44AE, rules out ITR-4); 9 chooser test cases.
 - Still hedged: revised-return fee after 31 Dec; updated-return additional-tax percentages; Form 44/45; non-income filing thresholds.
+
+### Round 16 (2026-12-17)
+- Checked tax payment, Form 121 and Form 128 claims against incometax.gov.in help pages: no contradictions.
+- Added: "How to pay tax online" list on advance-tax-calculator, the self-assessment tax guide and the pre-filing checklist (ITNS 280N; minor heads 100/300/400/500; AY 2026-27 for 2025-26 income; CRN valid 15 days; wrong-head payments claimed in the return or via the Assessing Officer; head 500 not refundable). Old s.197 certificate for 2026-27 stays valid (lower-TDS pages). Form 121 eligibility unchanged under s.393(6).
+- Hedged: Form 121 depository declaration from 1 Apr 2027 (not on the help page; VERIFY row 36).
+- Not reached / still open: PAN-Aadhaar fee amount, Form 26QB/26QC successors, Form 121 thresholds, refund/AIS/26AS help pages.

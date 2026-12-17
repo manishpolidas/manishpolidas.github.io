@@ -1271,8 +1271,18 @@ export class World {
 	plan(tr, now) {
 		const out = this.planAhead(tr, now)
 		if (!this.hosted) return out
-		// Hosted: where it was heard, and nothing played beyond (on the ground), or a short straight coast (in the air).
 		const last = tr.fixes.at(-1)
+		// Hosted, an arrival heard on final (lined up with a runway end, low and coming down: finalFor) is flown in by plan
+		// all the same: down the approach, onto the runway, off it and to a stand, as the local planner does. Receivers
+		// lose aircraft low on final (at RGIA about 12 km out, 450 m up), and coasted straight on and dropped, almost none
+		// was ever drawn at the airport. Heard again, its line is re-laid from just ahead of what the page draws (splice):
+		// in the air onto the truth, and, drawn landed but heard flying, held and faded across (hold), never taxied back.
+		if (!last.ground && tr.role === 'arr' && tr.final && out.info.rw && out.info.stand) {
+			for (const k of ['go', 'holdAt', 'leave', 'waits']) delete out.info[k]
+			out.info.final = true
+			return out
+		}
+		// Hosted: where it was heard, and nothing played beyond (on the ground), or a short straight coast (in the air).
 		const t = last.t
 		const now_ = out.phases.filter((ph) => ph[0] <= t).at(-1)?.[1] ?? out.phases[0]?.[1] ?? (last.ground ? 'holding' : 'overflight')
 		out.phases.splice(0, Infinity, [t, now_])
@@ -2604,12 +2614,16 @@ export class World {
 					const snap = dist([last.x, last.y], s.pos) < STAND_SNAP
 					drop = this.settle(tr, tr.stand, snap ? s.pos : [last.x, last.y], snap ? s.hdg : (last.dir ?? s.hdg), false, now)
 				}
-			} else if (tr.plan.info.stand && tr.role === 'arr' && !tr.plan.info.short && !(this.hosted && !last.ground)) {
-				// A landing followed to its stand by plan alone is left standing there. (Not hosted from the air, where no plan
-				// is played: VT-YAV, quiet on final, was put on its stand, and then drawn taxiing out of it to where it was heard.)
+			} else if (tr.plan.info.stand && tr.role === 'arr' && !tr.plan.info.short && !(this.hosted && !last.ground && !tr.plan.info.final)) {
+				// A landing followed to its stand by plan alone is left standing there. (Hosted from the air only when it was
+				// flown in from final by plan (plan()): VT-YAV, quiet on final, was put on its stand, and then drawn taxiing out
+				// of it to where it was heard, when hosted lines were not laid that far and the stand was a guess.)
 				if (quiet > 75_000 && now > lineEnd + this.delayMs + this.lateMs) {
 					const s = this.stands.find((x) => x.ref === tr.plan.info.stand)
-					drop = this.settle(tr, s.ref, s.pos, s.hdg, true, now)
+					// Flown in from final by plan, its line cleared by a rest (ingest) before its plan had it on the stand: it may
+					// still be on its way, and is let go (drawn again when next heard) rather than put on the stand early.
+					if (tr.plan.info.final && !tr.line?.length && (tr.plan.pts.at(-1)?.[0] ?? 0) > now) drop = true
+					else drop = this.settle(tr, s.ref, s.pos, s.hdg, true, now)
 				}
 			} else if (last.ground) drop = quiet > 90_000 && now > lineEnd + this.delayMs + this.lateMs && ((planned && !tr.plan.info.waits) || quiet > 6 * MIN)
 			// In the air, heard or not, before the page reaches the end of its line (rounds come every 6 s or so): it would
@@ -2682,8 +2696,13 @@ export class World {
 		}
 		const flight = (f) => f && { id: f.id, kind: f.kind, flight: f.flight, airline: f.airline, code: f.code, place: f.place, city: f.city, terminal: f.terminal, gate: f.gate, belt: f.belt, sched: f.sched, est: f.est, status: f.status, ms: f.ms }
 		const aircraft = []
+		// Hosted and rested (no poll taken in for a minute, as ingest counts a rest), before the next poll: an arrival flown
+		// in from final by plan (plan()) and not heard since is left out, its line being from before the rest (kept in
+		// memory, no prune runs while the object rests). The poll parks it on its stand, or lets it go (prune).
+		const rested = this.hosted && this.tookIn && now - this.tookIn > 60_000
 		for (const tr of this.tracks.values()) {
 			if (!tr.line?.length) continue
+			if (rested && tr.plan?.info.final && !tr.fixes.at(-1).ground) continue
 			const last = tr.fixes.at(-1)
 			aircraft.push({
 				id: tr.reg ?? tr.hex,

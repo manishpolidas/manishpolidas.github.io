@@ -93,6 +93,18 @@ if (new URLSearchParams(location.search).get('bake') !== '1') window.firstLive =
 	.flight .c { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.flight .n::after { content: "●"; color: transparent; margin-left: 4px; font-size: 9px; }
 	.flight.live .n::after { color: var(--good); }
+	/* Where you are (Locate me): a blue dot on the ground with its accuracy round it, and the button that asks. */
+	#me { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 2; }
+	#me .acc { position: absolute; border-radius: 50%; background: rgb(31 111 235 / 0.14); border: 1px solid rgb(31 111 235 / 0.45); transform: translate(-50%, -50%); }
+	#me .dot { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: #1f6feb; border: 3px solid #fff; box-shadow: 0 1px 6px rgb(0 0 0 / 0.35); }
+	#me .dot::after { content: ""; position: absolute; inset: -9px; border-radius: 50%; border: 2px solid rgb(31 111 235 / 0.5); animation: me-pulse 2s ease-out infinite; }
+	@keyframes me-pulse { from { transform: scale(0.6); opacity: 1 } to { transform: scale(1.6); opacity: 0 } }
+	@media (prefers-reduced-motion: reduce) { #me .dot::after { animation: none; } }
+	#locate { position: fixed; right: 12px; bottom: 40px; width: 44px; height: 44px; padding: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--paper); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 4px 16px rgb(15 25 40 / 0.18); z-index: 3; }
+	#locate svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+	#locate.on { color: #fff; background: var(--accent); border-color: var(--accent); }
+	#locate.wait svg { animation: me-spin 1.2s linear infinite; }
+	@keyframes me-spin { to { transform: rotate(360deg) } }
 	#credit { position: fixed; left: 12px; bottom: 8px; font-size: 11px; color: var(--soft); background: var(--paper); padding: 2px 8px; border-radius: 6px; }
 	#intro { position: fixed; inset: 0; z-index: 20; overflow: hidden; background: #b9c2cf; transition: opacity 0.9s ease; }
 	#intro.gone { opacity: 0; pointer-events: none; }
@@ -129,6 +141,8 @@ if (new URLSearchParams(location.search).get('bake') !== '1') window.firstLive =
 		#follow { margin: 8px 0 4px; }
 		#toast { bottom: 30px; }
 		#credit { left: 0; right: 0; bottom: 0; border-radius: 0; font-size: 10px; text-align: center; }
+		#locate { top: 72px; bottom: auto; right: 8px; }
+		#hud.open ~ #locate { display: none; }
 	}
 	/* The compact button keeps the status available when the welcome card is dismissed. */
 	#hud:has(#flight-status[aria-expanded="true"]) .wait { display: none; }
@@ -248,6 +262,8 @@ if (new URLSearchParams(location.search).get('bake') !== '1') window.firstLive =
 	<button id="visit-show" hidden>Show me a plane →</button>
 </section>
 
+<div id="me" hidden><span class="acc"></span><span class="dot"></span></div>
+<button id="locate" title="Show where you are (your location stays on this device)" aria-label="Show where you are" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></svg></button>
 <div id="credit">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · flight data <span id="credit-short">adsb.lol</span> · <a id="more" href="#credits">more</a></div>
 <div id="msg"></div>
 <!-- While the airport loads: an aircraft cruising over the clouds, then the clouds part. -->

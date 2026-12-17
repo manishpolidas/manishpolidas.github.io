@@ -11,7 +11,7 @@ import { field as lawField, breaches as lawBreaches, pairs as lawPairs } from '.
 import { footprint } from './shared/footprint.js'
 import { createModels, shapeOf } from './models.js'
 import { livery } from './shared/types.js'
-import { ORIGIN, FT } from './shared/geo.js'
+import { ORIGIN, FT, toXY } from './shared/geo.js'
 import { weatherFrom, drawWeather, weatherStep } from './weather.js'
 import { createTiles } from './tiles.js'
 import { loadGround } from './ground.js'
@@ -852,6 +852,7 @@ function frame(ts) {
 			drawNames(ctx, view, airport, night)
 			for (const it of named) label(it)
 		}
+		placeMe()
 		next()
 		return
 	}
@@ -903,6 +904,7 @@ function frame(ts) {
 		})
 	}
 	for (const it of items) if (it.hit && !(it.fade < 0.5) && (labels || it.id === selected || it.id === hovered) && (!it.parked || it.id === selected || it.id === hovered)) label(it)
+	placeMe()
 	next()
 }
 
@@ -1452,6 +1454,70 @@ $('b-flip').onclick = () => {
 	touch()
 }
 $('b-home').onclick = home
+
+// Where you are (the round button): the browser's own location, asked for only when the button is pressed, used only
+// on this page and never sent anywhere. Shown as a dot with its accuracy, the view taken to it once; pressed again, off.
+/** { x, y } map metres, `acc` m, or undefined. */
+let me
+let meWatch
+let meCentred = false
+/** The closest the view goes when it takes you to where you are (CSS px a metre): a few km across on a phone. */
+const ME_SCALE = 0.35
+function placeMe() {
+	const el = $('me')
+	if (!me || !inArea(me.x, me.y)) {
+		el.hidden = true
+		return
+	}
+	const [sx, sy] = view.project(me.x, me.y, 0)
+	el.hidden = sx < -100 || sx > W + 100 || sy < -100 || sy > H + 100
+	el.style.transform = `translate(${sx}px, ${sy}px)`
+	// The accuracy lies on the ground: as wide as it is, foreshortened up the view as the ground is.
+	const acc = el.firstElementChild
+	const r = Math.max(10, me.acc * view.scale)
+	acc.style.width = `${2 * r}px`
+	acc.style.height = `${2 * Math.max(10, me.acc * view.scale * TILT)}px`
+	acc.style.display = r > 9000 ? 'none' : ''
+}
+function stopMe(word) {
+	if (meWatch !== undefined) navigator.geolocation.clearWatch(meWatch)
+	meWatch = me = undefined
+	meCentred = false
+	$('locate').classList.remove('on', 'wait')
+	$('locate').setAttribute('aria-pressed', 'false')
+	$('me').hidden = true
+	if (word) toast(word)
+	wake()
+}
+$('locate').onclick = () => {
+	if (meWatch !== undefined) return stopMe()
+	if (!navigator.geolocation) return toast('This browser cannot tell where you are.')
+	$('locate').classList.add('on', 'wait')
+	$('locate').setAttribute('aria-pressed', 'true')
+	meWatch = navigator.geolocation.watchPosition(
+		(pos) => {
+			$('locate').classList.remove('wait')
+			const [x, y] = toXY(pos.coords.latitude, pos.coords.longitude)
+			me = { x, y, acc: pos.coords.accuracy ?? 50 }
+			if (!meCentred) {
+				meCentred = true
+				if (inArea(x, y)) {
+					select(undefined)
+					visitPoint(x, y, Math.max(view.scale, ME_SCALE))
+					toast(me.acc > 1000 ? `You are about here (to within ${(me.acc / 1000).toFixed(1)} km).` : 'You are here.')
+				} else {
+					const km = Math.hypot(x, y) / 1000
+					const dirs = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west']
+					const way = dirs[Math.round(((Math.atan2(-x, -y) * 180) / Math.PI + 360) / 45) % 8]
+					toast(`You are ${km < 100 ? km.toFixed(0) : Math.round(km / 10) * 10} km from the airport, beyond the model: it lies to your ${way}.`)
+				}
+			}
+			wake()
+		},
+		(err) => stopMe(err.code === 1 ? 'Location permission was refused: allow it in your browser settings to see where you are.' : 'Could not tell where you are just now.'),
+		{ enableHighAccuracy: true, maximumAge: 15_000, timeout: 20_000 },
+	)
+}
 
 /** Opens the card of a thing that is not an aircraft: `kind` a THINGS entry. */
 function showThing(kind) {

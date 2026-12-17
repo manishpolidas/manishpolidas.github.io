@@ -1953,7 +1953,7 @@ def tool_out(t):
         f'<div class="acts2"><button class="btn" id="tcopy" type="button" disabled>Copy result</button>'
         f'<button class="btn ghost" id="twa" type="button" disabled>{WA}Share on WhatsApp</button></div>'
         f'<p class="tacts"><button class="lnk" id="tlink" type="button" disabled>Copy link</button>'
-        f'<button class="lnk" id="tprint" type="button" disabled>Print or save as PDF</button>'
+        f'<button class="lnk" id="tprint" type="button" hidden disabled>Print or save as PDF</button>'
         f'<button class="lnk" id="tcsv" type="button" hidden>Download CSV for Excel</button></p>'
         f'<p class="small">{small}</p></div>'
     )

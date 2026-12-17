@@ -691,6 +691,26 @@ main:focus{outline:none}
 #tnoload{display:none}#tnoload.on{display:block}
 
 @media print{.skip,#tnoload{display:none}}
+/* Print summary (tools.js adds .tps blocks at print time and removes them after): a plain light page with the title,
+   the date printed, the inputs as a two-column list, the result and an "information, not advice" footer. It must never
+   look like an official form: no boxes to fill, no emblems, no form numbers. Every look prints in this one palette. */
+.tps{display:none}
+@media print{
+  :root,:root[data-skin],:root[data-theme],:root[data-skin][data-theme]{--bg:#fff!important;--face:#fff!important;--paper:#fff!important;--ink:#111!important;--muted:#444!important;--rule:#999!important;--hair:#ccc!important;--line:#ccc!important;--tint:#fff!important;--acc:#111!important;--accText:#111!important;--green:#111!important;--red:#111!important;--onInk:#fff!important;--onAcc:#111!important;--shadow:none!important;color-scheme:light!important}
+  html,body,main,.tool,.calc,.bp,.bp h1,.plate,.out{background:#fff!important;background-image:none!important;color:#111!important;box-shadow:none!important}
+  *{box-shadow:none!important;text-shadow:none!important}
+  body>header,header.bar,nav,.links,.crumb,body>footer,#look,.tlang,.tfav,.trel,.tnear,.acts2,.tacts,.hub,.hubs,.related{display:none!important}
+  .tps{display:block!important}
+  .tps-h p{margin:2px 0 10px;font-size:12pt;color:#444}
+  #tf.tps-on{border:0!important;padding:0!important}
+  #tout{break-inside:auto!important}
+  #tf.tps-on>*:not(.tps-in){display:none!important}
+  .tps-in h2{font-size:14pt;margin:0 0 6px}
+  .tps-in dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 24px;margin:0;font-size:10.5pt}
+  .tps-in dl>div{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-bottom:1px solid #ddd;break-inside:avoid}
+  .tps-in dt{color:#444}.tps-in dd{margin:0;font-weight:600;text-align:right;color:#111}
+  .tps-f{margin:14px 0 0;padding-top:6px;border-top:1px solid #999;font-size:9.5pt;color:#444}
+}
 
 /* Below-the-fold blocks are laid out when they scroll near the screen, not on load (cuts first-load layout work on slow phones). */
 body>footer{content-visibility:auto;contain-intrinsic-size:auto 1100px}

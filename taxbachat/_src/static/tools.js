@@ -705,6 +705,62 @@
       paintFav();
     }
     window.addEventListener("beforeprint", function () { var w = $("tworkw"); if (w && !w.hidden) w.open = true; });
+    // Print summary: at print time, a short sheet goes in: the date printed, the inputs as label: value pairs (from the
+    // form's labelled fields; empty, hidden and untouched fields in closed sections are left out) and a footer that says
+    // this is information, not advice, and not an official computation or form. It is removed after printing.
+    if ($("tprint")) $("tprint").hidden = false;   // the button needs the script, so it stays hidden without it
+    var hiP = (D.documentElement.lang || "").slice(0, 2) === "hi";
+    function printYear() {
+      var h = D.querySelector("#tout h2, .out h2"), m = h && h.textContent.match(/20\d\d-\d\d/);
+      if (m) return m[0];
+      var n = TB.yc, y = TB.year ? TB.year() : ""; TB.yc = n; return y;   // a peek, not a read the tool should count
+    }
+    function printRows() {
+      var rows = [];
+      fields(form).forEach(function (f) {
+        var el = f.el, x = raw(f);
+        if (f.kind === "text" || el.type === "hidden" || el.closest("[hidden]")) return;
+        if (x === "" || x == null) return;
+        var shut = el.closest("details:not([open])"), same = x === def(f);
+        if (shut && same) return;                                  // an optional section nobody opened or changed
+        if (!shut && !el.getClientRects().length && !(f.kind === "seg")) return;   // not shown on screen
+        if (f.kind === "chk" && same && x === "0") return;          // unticked boxes left as they were
+        var shown = x;
+        if (f.kind === "seg") { var pb = el.querySelector('button[aria-pressed="true"]') || el.querySelector("button"); shown = pb ? pb.textContent.trim() : x; }
+        else if (f.kind === "sel") { var op = el.options[el.selectedIndex]; shown = op ? op.textContent.trim() : x; }
+        else if (f.kind === "chk") shown = x === "1" ? (hiP ? "हाँ" : "Yes") : (hiP ? "नहीं" : "No");
+        else if (f.kind === "num" && !el.hasAttribute("data-dec")) { var nv = TB.tax.parse(x, { neg: el.hasAttribute("data-neg") }); shown = isFinite(nv) ? nv.toLocaleString("en-IN") : x; }
+        rows.push([labelOf(f), String(shown)]);
+      });
+      return rows;
+    }
+    function dropPrint() { D.querySelectorAll(".tps").forEach(function (n) { n.remove(); }); form.classList.remove("tps-on"); }
+    window.addEventListener("beforeprint", function () {
+      dropPrint();
+      var out = $("tout"); if (!out) return;
+      var now = new Date(), day = now.toLocaleDateString(hiP ? "hi-IN" : "en-IN", { day: "numeric", month: "long", year: "numeric" });
+      var yr = printYear(), rows = printRows();
+      var head = D.createElement("div");
+      head.className = "tps tps-h"; head.setAttribute("aria-hidden", "true");
+      head.innerHTML = "<p>" + (hiP ? "प्रिंट की तारीख: " : "Printed on ") + TB.esc(day) + "</p>";
+      var h1 = D.querySelector("main h1");
+      if (h1 && h1.parentNode) h1.parentNode.insertBefore(head, h1.nextSibling); else form.parentNode.insertBefore(head, form);
+      if (rows.length) {
+        var box = D.createElement("div");
+        box.className = "tps tps-in"; box.setAttribute("aria-hidden", "true");
+        box.innerHTML = "<h2>" + (hiP ? "आपकी दी गई जानकारी" : "Your inputs") + "</h2><dl>" +
+          rows.map(function (r) { return "<div><dt>" + TB.esc(r[0]) + "</dt><dd>" + TB.esc(r[1]) + "</dd></div>"; }).join("") + "</dl>";
+        form.insertBefore(box, form.firstChild);
+        form.classList.add("tps-on");   // print shows this list in place of the form's fields
+      }
+      var foot = D.createElement("p");
+      foot.className = "tps tps-f"; foot.setAttribute("aria-hidden", "true");
+      foot.textContent = hiP
+        ? "जानकारी, सलाह नहीं। यह कोई आधिकारिक गणना या फ़ॉर्म नहीं है। TaxBachat से " + day + " को बनाया गया" + (yr ? "; आंकड़े कर वर्ष " + yr + " के लिए।" : "।")
+        : "Information, not advice. Not an official computation or form. Made with TaxBachat on " + day + (yr ? "; figures for tax year " + yr + "." : ".");
+      out.appendChild(foot);
+    });
+    window.addEventListener("afterprint", dropPrint);
     if (cfg.init) cfg.init(ctx);
     base = snap();
     if (pf) { var pr3 = TB.profile.get(); F.forEach(function (f) { var pk = f.el.getAttribute("data-p"); if (pk && pr3[pk] != null && pr3[pk] !== "") delete base[f.id]; }); }   // profile figures that replaced old saved ones still need saving

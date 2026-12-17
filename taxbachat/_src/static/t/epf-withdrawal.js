@@ -31,7 +31,7 @@
 
       var tds = 0, rate = 0, why = "", avoid = 0, notes = [];
       if (free) { why = five ? "Five years of continuous service: no TDS" : "Exit beyond your control: no TDS"; avoid = 1; }
-      else if (total <= THR) { why = "Payout is " + M(THR) + " or less: no TDS"; avoid = 1; }
+      else if (total <= THR) { why = "Payout is " + M(THR) + " or less: no TDS" + (total === THR ? " (at exactly " + M(THR) + " this is not certain: the older rule cut TDS from " + M(THR) + ", so check with your employer or EPFO)" : ""); avoid = 1; }
       else if (f15 && pan) {
         why = "Form 121 given: no TDS"; avoid = 1;
         if (!nilTax) notes.push("<b>Careful:</b> on these figures your tax for the year is not nil, so Form 121 should not be given. A false declaration can be penalised.");

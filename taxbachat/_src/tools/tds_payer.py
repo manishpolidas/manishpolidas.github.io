@@ -3,7 +3,14 @@ property from a resident). Scripts: static/t/tdsp-*.js. See _src/TOOLS.md."""
 
 from tools.tds_tcs import SRC_TDS
 
-VERIFIED = "2026-12-15"
+VERIFIED = "2026-12-17"
+# Form 141 FAQs read 17 Dec 2026: deposit "within 30 days from the end of the month" (FAQ 11), Schedule E from
+# 1 October 2026 (FAQ 1), "User can download TDS certificate by logging to TDS-TRACES portal" (FAQ 22).
+F141_FAQ = ("e-Filing portal: Form 141 challan-cum-statement FAQs (deposit within 30 days from the end of the month, FAQ 11; "
+            "certificate from TRACES, FAQ 22)",
+            "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/form-141-challan-cum-statement-deduction-tax-us-3931")
+F141_UM = ("e-Filing portal: Form 141 challan-cum-statement user manual",
+           "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/form-141-challan-cum-statement-deduction-tax-us-3931-UM")
 MONTHS = ["April", "May", "June", "July", "August", "September", "October", "November", "December", "January", "February", "March"]
 SMALL = ("A guide, not advice: check the rules and with a chartered accountant before you deduct. Your numbers stay in this browser.")
 CSS = ".fld select{max-width:100%;min-width:0}"
@@ -47,7 +54,7 @@ def _rent(ui):
                 ("Pick the month", "One deduction a year: in the last month of the tenancy, or in March if the tenancy runs on. It comes out of that month’s rent. "
                  "This is how the TDS rate finder describes it; check the current rule before relying on it."),
                 ("Deposit", "Within 30 days from the end of the month of deduction, by the Form 141 challan-cum-statement on the e-filing portal. No TAN is needed. "
-                 "The landlord’s certificate comes from the portal."),
+                 "The landlord can download the TDS certificate from the TRACES portal (Form 141 FAQs 11 and 22)."),
             ])),
             ("Worked example", "<p>Rent ₹60,000 a month for all 12 months is ₹7,20,000 for the year. At 2%, the TDS is ₹14,400, deducted from March’s rent: "
              "the tenant pays the landlord ₹45,600 for March and deposits ₹14,400 by 30 April. With no PAN, 20% would be ₹1,44,000.</p>"),
@@ -74,7 +81,7 @@ def _rent(ui):
             ])),
         ],
         assume="Tax year 2026-27, rent paid by an individual or HUF not under tax audit to a resident landlord.",
-        sources=SRC_TDS, verified=VERIFIED)
+        sources=SRC_TDS + [F141_FAQ, F141_UM], verified=VERIFIED)
 
 
 def _prop(ui):
@@ -116,7 +123,7 @@ def _prop(ui):
                  "Section 393(1), table item 3(i) of the Income-tax Act, 2025 (old section 194IA). Not for agricultural land in a rural area; not when the seller is a non-resident."),
                 ("Apply the rate to each payment", "1% of each instalment, including the token and advances. If a seller has no PAN or an inoperative one, 20% on that seller’s share (section 397)."),
                 ("Split it", "Each buyer deducts on their share; each seller’s share of the price is tested for PAN separately."),
-                ("Deposit", "Within 30 days from the end of the month of deduction, through the Form 141 challan-cum-statement on the e-filing portal. No TAN is needed. The seller gets a certificate from the portal."),
+                ("Deposit", "Within 30 days from the end of the month of deduction, through the Form 141 challan-cum-statement on the e-filing portal. No TAN is needed. The seller can download the TDS certificate from the TRACES portal (Form 141 FAQs 11 and 22)."),
             ])),
             ("Worked example", "<p>₹75 lakh paid in three instalments of ₹25 lakh. The price is above ₹50 lakh, so each instalment carries 1%: ₹25,000 deducted and ₹24,75,000 paid to the seller, "
              "₹75,000 in all. Two equal buyers each deduct ₹12,500 from each instalment.</p>"),
@@ -142,7 +149,7 @@ def _prop(ui):
             ])),
         ],
         assume="Tax year 2026-27, buying house, flat or non-agricultural land from a resident seller.",
-        sources=SRC_TDS, verified=VERIFIED)
+        sources=SRC_TDS + [F141_FAQ, F141_UM], verified=VERIFIED)
 
 
 def tools(ui):

@@ -24,6 +24,7 @@ GST3B = ("GST portal: GSTR-3B FAQs", "https://tutorial.gst.gov.in/userguide/retu
 QRMP = ("GST portal: advisory on the quarterly return with monthly payment scheme", "https://tutorial.gst.gov.in/offlineutilities/returns/QRMP_Advisory.pdf")
 GSTHOME = ("GST portal", "https://www.gst.gov.in/")
 ACT = ("Income-tax Act, 2025 on India Code", "https://www.indiacode.nic.in/")
+FORMSFAQ = ("Income-tax e-filing portal: Income Tax Forms FAQs (tax audit, FAQs 28 to 30)", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-forms")
 ITR1 = ("Income-tax e-filing portal: ITR-1 (Sahaj) FAQs", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/ITR1-FAQ")
 
 WHO = [("all", "Everyone"), ("sal", "Salaried"), ("inv", "Investor"), ("biz", "Business or freelancer"),
@@ -129,8 +130,9 @@ def items():
         _i("2027-09-15", "adv2-2027", "Second advance tax instalment for 2027-28, 45% in all",
            "Tax year 2027-28.", ADVWHO, ADV, ("break", "advance-tax", "How advance tax works"), "set", kind="advance"),
         _i("2027-09-30", "audit-report-2027", "Tax audit report due",
-           "If your business needs a tax audit, the auditor’s report is due one month before the return date: 30 September 2027 if the return is due on 31 October.",
-           ["biz"], FAQ, ("tool", "tax-audit-checker", "Tax audit checker"), "usual", kind="return"),
+           "If your business needs a tax audit, the auditor’s report is due one month before the return date: 30 September 2027 if the return is due on 31 October. "
+           "Form 26 replaces Forms 3CA/3CB/3CD for tax year 2026-27 (audit report due 30 September 2027); for 2025-26 (AY 2026-27) the old forms applied, due 30 September 2026.",
+           ["biz"], FORMSFAQ, ("tool", "tax-audit-checker", "Tax audit checker"), "set", kind="return"),
         _i("2027-10-31", "itr-audit-ty2627", "File your return for 2026-27 (audit cases)",
            "Due for people whose accounts need a tax audit.", ["biz"], FAQ, ("tool", "tax-audit-checker", "Tax audit checker"), "usual", kind="return"),
         _i("2027-10-31", "tdsq2-2027", "Quarterly TDS return for July to September",

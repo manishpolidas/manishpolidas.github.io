@@ -404,8 +404,8 @@ def _tds(ui, fld, seg, sel, chk):
              "₹9,55,500 more with him at the sale, money he would otherwise wait for as a refund.</p>"),
             ("Your duties as the buyer", ui.bullets([
                 "<b>Individual or HUF, paying on or after 1 October 2026:</b> no TAN needed. Pay the TDS with Form 141 "
-                "(Schedule E) on the e-filing portal using your PAN, within 30 days from the end of the month you "
-                "deduct, and give the seller Form 132 within 15 days after that.",
+                "(Schedule E, from 1 October 2026: Form 141 FAQ 1) on the e-filing portal using your PAN, within 30 days "
+                "from the end of the month you deduct (FAQ 11), and give the seller Form 132 within 15 days after that.",
                 "<b>Before 1 October 2026, or if you’re a company or firm:</b> get a TAN (Form 135, old Form 49B) "
                 "before you deduct, deposit the TDS by the 7th of the next month (30 April for March), file the "
                 "quarterly statement in Form 144 (old Form 27Q) by 31 July, 31 October, 31 January or 31 May, and give "
@@ -451,7 +451,10 @@ def _tds(ui, fld, seg, sel, chk):
                   "219 (deposit and statements)", R26),
                  ("Income-tax (Fifth Amendment) Rules, 2026: Form 141 Schedule E for individual and HUF buyers from "
                   "1 October 2026", AMD5),
-                 ("e-Filing portal: Form 141 Schedule E user manual", F141E)],
+                 ("e-Filing portal: Form 141 Schedule E user manual", F141E),
+                 ("e-Filing portal: Form 141 challan-cum-statement FAQs (Schedule E from 1 October 2026, FAQ 1; deposit "
+                  "within 30 days from the end of the month, FAQ 11)", "https://www.incometax.gov.in/iec/foportal/help/"
+                  "all-topics/e-filing-services/form-141-challan-cum-statement-deduction-tax-us-3931")],
         verified=CHECKED,
     )
 

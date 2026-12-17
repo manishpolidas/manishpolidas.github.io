@@ -2,6 +2,14 @@
 # upto is worked at 31.2% (30% slab + 4% cess) unless rate says otherwise; 0 means it depends.
 # GST rows keep their GST Act reference in `old`; it is not a section of the 1961 Act.
 
+# Which return for presumptive income: the ITR-4 bars in Note 1 of the e-filing portal's business and profession
+# page (AY 2026-27, read 17 Dec 2026). One phrase, used on every page that names the form.
+ITR4_SRC = ("Which return for business and profession: ITR-4 and its bars, Note 1 (e-filing portal)",
+            "https://www.incometax.gov.in/iec/foportal/help/individual-business-profession")
+ITR4_OR_3 = ("ITR-4, if your total income is up to ₹50 lakh and none of these apply: you are a company director, "
+             "held unlisted shares, have foreign assets or income, short-term capital gains (or 112A gains above "
+             "₹1.25 lakh), a loss to carry forward, deferred ESOP tax, or special-rate income; otherwise ITR-3")
+
 B = [
     # ------------------------------------------------------------------ biz
     dict(
@@ -17,7 +25,7 @@ B = [
         steps=[
             ("Check you're in a listed profession", "Medical, legal, engineering, architecture, accountancy, technical consultancy, interior decoration, information technology and company secretaries, plus a few others the tax department notifies."),
             ("Check your receipts", "Total receipts for the year must be ₹75 lakh or less if no more than 5% came in cash, or ₹50 lakh or less otherwise. A cheque that isn't account payee counts as cash."),
-            ("Declare at least 50% as profit", "Show half your receipts as profit, or more if you earned more, in ITR-4 (ITR-3 if your total income is over ₹50 lakh) by 31 August 2027. No books or audit are needed."),
+            ("Declare at least 50% as profit", "Show half your receipts as profit, or more if you earned more, and file by 31 August 2027 in " + ITR4_OR_3 + ". No books or audit are needed."),
             ("Pay advance tax by 15 March", "On presumptive tax you can pay the whole year's advance tax in one instalment by 15 March."),
         ],
         need=[
@@ -30,10 +38,11 @@ B = [
         ],
         refs=[
             ("Section 58 of the Income-tax Act, 2025 (Income Tax Department)", "https://www.incometaxindia.gov.in/w/section-58-144"),
+            ITR4_SRC,
             ("Tax payments FAQs: advance tax and Form 168 (e-filing portal)", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/tax-payments-faq"),
             ("Finance Bill, 2026 Memorandum: new return due dates for business and professional income with no audit (Ministry of Finance)", "https://www.indiabudget.gov.in/doc/memo.pdf"),
         ],
-        checked="2026-12-09",
+        checked="2026-12-17",
         newflag=True,
         changed="The return for business or professional income that needs no audit is now due 31 August, a month later than the 31 July for salaried people. The three presumptive schemes (44AD, 44ADA, 44AE) are also now one section, 58.",
     ),
@@ -51,7 +60,7 @@ B = [
             ("Check you qualify", "Resident individuals, HUFs and partnership firms (not LLPs) running a business. Listed professions, commission, brokerage and agency income are left out."),
             ("Check your turnover", "Up to ₹3 crore if no more than 5% of receipts came in cash, otherwise up to ₹2 crore."),
             ("Declare 6% or 8% as profit", "6% of turnover received by bank, UPI or card during the year or by the return's due date, and 8% of the rest. Show more if you really earned more."),
-            ("Pay advance tax by 15 March and file", "One advance tax payment by 15 March covers the year. File ITR-4 (ITR-3 if your total income is over ₹50 lakh) by 31 August 2027, as no audit is needed."),
+            ("Pay advance tax by 15 March and file", "One advance tax payment by 15 March covers the year. File by 31 August 2027, as no audit is needed, in " + ITR4_OR_3 + "."),
         ],
         need=[
             "Turnover for the year, split between digital and cash receipts",
@@ -63,10 +72,11 @@ B = [
         ],
         refs=[
             ("Section 58 of the Income-tax Act, 2025 (Income Tax Department)", "https://www.incometaxindia.gov.in/w/section-58-144"),
+            ITR4_SRC,
             ("FAQs on presumptive taxation (Income Tax Department)", "https://www.incometaxindia.gov.in/documents/d/guest/faqs-on-tax-on-presumptive-taxation-scheme"),
             ("Finance Bill, 2026 Memorandum: new return due dates for business and professional income with no audit (Ministry of Finance)", "https://www.indiabudget.gov.in/doc/memo.pdf"),
         ],
-        checked="2026-12-09",
+        checked="2026-12-17",
         newflag=True,
         changed="The return for business or professional income that needs no audit is now due 31 August, a month later than the 31 July for salaried people. The three presumptive schemes (44AD, 44ADA, 44AE) are also now one section, 58.",
     ),
@@ -83,7 +93,7 @@ B = [
         steps=[
             ("Count your vehicles", "You must not own more than 10 goods carriages at any time in the year, counting any you are buying on hire purchase or instalments."),
             ("Work out the deemed profit", "Heavy goods vehicles (over 12,000 kg gross weight): ₹1,000 a tonne of gross vehicle weight for each month or part month owned. Others: ₹7,500 a month or part month."),
-            ("Declare it in your return", "Show at least that profit in ITR-4 (ITR-3 if your total income is over ₹50 lakh) by 31 August 2027; no books or audit are needed."),
+            ("Declare it in your return", "Show at least that profit and file by 31 August 2027 (no books or audit are needed) in " + ITR4_OR_3 + "."),
         ],
         need=[
             "Registration certificates showing each vehicle's gross weight",
@@ -95,10 +105,11 @@ B = [
         ],
         refs=[
             ("Section 58 of the Income-tax Act, 2025 (Income Tax Department)", "https://www.incometaxindia.gov.in/w/section-58-144"),
+            ITR4_SRC,
             ("FAQs on presumptive taxation (Income Tax Department)", "https://www.incometaxindia.gov.in/documents/d/guest/faqs-on-tax-on-presumptive-taxation-scheme"),
             ("Finance Bill, 2026 Memorandum: new return due dates for business and professional income with no audit (Ministry of Finance)", "https://www.indiabudget.gov.in/doc/memo.pdf"),
         ],
-        checked="2026-12-09",
+        checked="2026-12-17",
         newflag=True,
         changed="The return for business or professional income that needs no audit is now due 31 August, a month later than the 31 July for salaried people. The three presumptive schemes (44AD, 44ADA, 44AE) are also now one section, 58.",
     ),

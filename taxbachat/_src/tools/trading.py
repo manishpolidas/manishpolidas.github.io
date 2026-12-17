@@ -1,7 +1,9 @@
 """Trading calculators: intraday share trading (a speculative business) and futures and options (a
 non-speculative business). The sums for both are in static/t/trade-lib.js. See _src/TOOLS.md."""
 
-VERIFIED = "2026-12-09"
+VERIFIED = "2026-12-17"
+
+from tools.business_tax import AUDIT_FORMS, S_FORMS
 
 SOURCES = [
     ("NSE circular NSE/FATAX/73524 (31 March 2026): STT rates on futures and options from 1 April 2026",
@@ -21,6 +23,7 @@ SOURCES = [
     ("TaxGuru: provisions on tax audit under the Income-tax Act, 2025 (section 63 limits, section 263 due dates of "
      "31 August and 31 October)",
      "https://taxguru.in/income-tax/provisions-related-tax-audit-income-tax-act-2025-faqs.html"),
+    S_FORMS,
     ("ICAI: draft guidance note on tax audit under section 63 of the Income-tax Act, 2025 (1 December 2026)",
      "https://www.icai.org/post/dtc-exp-draft-01dec2026"),
 ]
@@ -178,6 +181,7 @@ def tools(ui):
                  "<b>Dates.</b> With an audit, the accountant files the report in Form 26, which replaced Forms 3CA, "
                  "3CB and 3CD, by 30 September 2027, and your return is due by 31 October 2027. Without one, ITR-3 is "
                  "due by 31 August 2027.",
+                 AUDIT_FORMS + " (e-filing portal, Income Tax Forms FAQs 29 and 30.)",
              ])),
             ("Expenses you can claim", ui.bullets([
                 "Brokerage, exchange transaction charges, SEBI fees, stamp duty and the GST on them.",
@@ -344,6 +348,7 @@ def tools(ui):
                 "accountant before you choose it.",
                 "<b>Dates with an audit.</b> The accountant files Form 26 (it replaced Forms 3CA, 3CB and 3CD) by "
                 "30 September 2027, and the return is due by 31 October 2027.",
+                AUDIT_FORMS + " (e-filing portal, Income Tax Forms FAQs 29 and 30.)",
             ])),
             ("STT on F&O from 1 April 2026", "<p>The Budget of 1 February 2026 raised securities transaction tax "
              "on futures and options from 1 April 2026. It is a business expense, so it comes off your profit.</p>"

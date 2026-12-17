@@ -10,13 +10,13 @@ Under section 44ADA (now section 58), a resident professional in a listed field,
 - Law: Under the Income-tax Act, 1961 it was section 44ADA. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 58.
 - Check it at: Income-tax e-filing portal, https://www.incometax.gov.in/iec/foportal/
 - Changed for 2026-27: The return for business or professional income that needs no audit is now due 31 August, a month later than the 31 July for salaried people. The three presumptive schemes (44AD, 44ADA, 44AE) are also now one section, 58.
-- Sources: Section 58 of the Income-tax Act, 2025 (Income Tax Department), https://www.incometaxindia.gov.in/w/section-58-144; Tax payments FAQs: advance tax and Form 168 (e-filing portal), https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/tax-payments-faq; Finance Bill, 2026 Memorandum: new return due dates for business and professional income with no audit (Ministry of Finance), https://www.indiabudget.gov.in/doc/memo.pdf (checked 2026-12-09)
+- Sources: Section 58 of the Income-tax Act, 2025 (Income Tax Department), https://www.incometaxindia.gov.in/w/section-58-144; Which return for business and profession: ITR-4 and its bars, Note 1 (e-filing portal), https://www.incometax.gov.in/iec/foportal/help/individual-business-profession; Tax payments FAQs: advance tax and Form 168 (e-filing portal), https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/tax-payments-faq; Finance Bill, 2026 Memorandum: new return due dates for business and professional income with no audit (Ministry of Finance), https://www.indiabudget.gov.in/doc/memo.pdf (checked 2026-12-17)
 
 ## How to do it
 
 1. **Check you’re in a listed profession**: Medical, legal, engineering, architecture, accountancy, technical consultancy, interior decoration, information technology and company secretaries, plus a few others the tax department notifies.
 2. **Check your receipts**: Total receipts for the year must be ₹75 lakh or less if no more than 5% came in cash, or ₹50 lakh or less otherwise. A cheque that isn’t account payee counts as cash.
-3. **Declare at least 50% as profit**: Show half your receipts as profit, or more if you earned more, in ITR-4 (ITR-3 if your total income is over ₹50 lakh) by 31 August 2027. No books or audit are needed.
+3. **Declare at least 50% as profit**: Show half your receipts as profit, or more if you earned more, and file by 31 August 2027 in ITR-4, if your total income is up to ₹50 lakh and none of these apply: you are a company director, held unlisted shares, have foreign assets or income, short-term capital gains (or 112A gains above ₹1.25 lakh), a loss to carry forward, deferred ESOP tax, or special-rate income; otherwise ITR-3. No books or audit are needed.
 4. **Pay advance tax by 15 March**: On presumptive tax you can pay the whole year’s advance tax in one instalment by 15 March.
 
 ## What you need

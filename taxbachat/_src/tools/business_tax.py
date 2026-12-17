@@ -1,21 +1,28 @@
 """Income tax for the self-employed: presumptive tax, the tax audit test, freelancers, and paying MSME suppliers on time.
 Scripts: static/t/biz-common.js (shared helpers) and one biz-*.js per calculator. See _src/TOOLS.md."""
 
-VERIFIED = "2026-12-08"
+VERIFIED = "2026-12-17"
+
+from data.business import ITR4_OR_3
+
+AUDIT_FORMS = ("Form 26 replaces Forms 3CA/3CB/3CD for tax year 2026-27 (audit report due 30 September 2027); for 2025-26 (AY 2026-27) the old forms applied, due 30 September 2026.")
 
 # What was read for these pages. The Income Tax Department's own section pages (incometaxindia.gov.in) refused
 # automated reading, so the statutory text was read as reproduced in the articles below.
 S_FAQ = ("Income Tax Department e-filing portal: Income Tax Returns FAQs under the Income-tax Act, 2025 (due dates, "
          "section 263, section 428 fee)",
          "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/%20income%20tax%20returns-faq")
-S_EFILE = ("Income Tax Department e-filing portal: business and profession, returns and forms (ITR-4 for presumptive "
-           "income)", "https://www.incometax.gov.in/iec/foportal/help/individual-business-profession")
+S_EFILE = ("Income Tax Department e-filing portal: business and profession, returns and forms (ITR-4 and its bars, "
+           "Note 1, AY 2026-27)", "https://www.incometax.gov.in/iec/foportal/help/individual-business-profession")
 S_58 = ("Text of section 58 of the Income-tax Act, 2025 set beside sections 44AD, 44ADA and 44AE (TaxGuru)",
         "https://taxguru.in/income-tax/audit-rules-under-presumptive-taxation-scheme-it-act-1961-vs-it-act-2025.html")
 S_58B = ("Section 58 table: business, goods carriages and professions (TaxGuru)",
          "https://taxguru.in/income-tax/analysis-presumptive-taxation-section-58-income-tax-act-2025.html")
 S_583 = ("Section 58(3): is a tax audit compulsory below 6% or 8%? (TaxGuru, June 2026)",
          "https://taxguru.in/income-tax/income-6-percent-8-percent-tax-audit-compulsory-section-583.html")
+S_FORMS = ("Income Tax Department e-filing portal: Income Tax Forms FAQs (tax audit FAQs 28 to 30: Form 26 for tax "
+           "year 2026-27, Forms 3CA, 3CB and 3CD for AY 2026-27)",
+           "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-forms")
 S_63 = ("Section 63 of the Income-tax Act, 2025: tax audit limits, Form 26 and the specified date (TaxGuru)",
         "https://taxguru.in/income-tax/provisions-related-tax-audit-income-tax-act-2025-faqs.html")
 S_63B = ("Section 63(1) table: the lower-profit audit trigger (TaxGuru)", "https://taxguru.in/?p=1039920")
@@ -114,8 +121,7 @@ def tools(ui):
                  "declare at least the presumptive profit."),
                 ("One advance tax payment", "For a business or profession on presumptive tax, the whole year’s advance "
                  "tax can be paid in one go by 15 March 2027. Goods vehicle owners pay in the usual four instalments."),
-                ("File the simple return", "ITR-4 (Sugam) has been the return for presumptive income where total "
-                 "income is up to ₹50 lakh; otherwise ITR-3. The forms for tax year 2026-27 are due to be notified in "
+                ("File the simple return", "For presumptive income the return is " + ITR4_OR_3 + " (Note 1 of the e-filing portal’s business and profession page, AY 2026-27). The forms for tax year 2026-27 are due to be notified in "
                  "2027. A return without a tax audit is due by 31 August 2027."),
             ])),
             ("The three schemes side by side", "<p>The Income-tax Act, 2025 put the three old sections into one, "
@@ -264,6 +270,7 @@ def tools(ui):
                  ["Return, with an audit", "31 October 2027"],
                  ["Return, business or profession without an audit", "31 August 2027"],
                  ["Return, everyone else", "31 July 2027"]], cls="biz-txt") +
+             f"<p>{AUDIT_FORMS} (e-filing portal, Income Tax Forms FAQs 29 and 30.)</p>"
              "<p>The government sometimes extends these dates; for 2025-26 it moved the audit report to 21 October "
              "2026. Plan for the dates in the law.</p>"),
             ("A worked example", "<p>Ravi trades electronics. His turnover is ₹1.5 crore, of which ₹15 lakh came in "
@@ -299,7 +306,7 @@ def tools(ui):
                  "law and also needs the tax audit report if it crosses these limits."),
             ])),
         ],
-        sources=[S_63, S_63B, S_58, S_583, S_FB, S_FB2, S_FAQ],
+        sources=[S_FORMS, S_63, S_63B, S_58, S_583, S_FB, S_FB2, S_FAQ],
         verified=VERIFIED,
     )
 
@@ -407,7 +414,7 @@ def tools(ui):
                 "pay 18% GST on top, and exports can go out without GST under a Letter of Undertaking: see the "
                 f"{tool('gst-export-checker', 'GST export checker')} and the "
                 f"{tool('gst-registration-checker', 'GST registration checker')}.",
-                "<b>Return.</b> On the 50% scheme, ITR-4 if your total income is up to ₹50 lakh, otherwise ITR-3. Due "
+                "<b>Return.</b> On the 50% scheme, " + ITR4_OR_3 + ". Due "
                 "31 August 2027 if you don’t need an audit.",
             ])),
             ("Common mistakes", ui.bullets([

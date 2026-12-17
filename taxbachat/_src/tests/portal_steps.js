@@ -20,6 +20,14 @@ const checks = [
   ["pre-filing-checklist", (h) => h.includes("30 days") || "no 30 days"],
   ["ais-matcher", (h) => !h.includes("not mine") || "ais-matcher still names options"],
   ["ais-matcher", (h) => h.includes("JSON") || "no JSON format"],
+  ["property-purchase-tds-calculator", (h) => h.includes("TRACES portal") || "no TRACES wording"],
+  ["property-purchase-tds-calculator", (h) => !h.includes("gets a certificate from the portal") || "old certificate wording"],
+  ["rent-tds-calculator", (h) => h.includes("TRACES portal") || "no TRACES wording"],
+  ["presumptive-tax-for-professionals", (h) => h.includes("company director") || "no ITR-4 bars"],
+  ["presumptive-tax-for-small-business", (h) => h.includes("company director") || "no ITR-4 bars"],
+  ["presumptive-tax-for-goods-vehicles", (h) => h.includes("company director") || "no ITR-4 bars"],
+  ["presumptive-tax-calculator", (h) => h.includes("company director") || "no ITR-4 bars"],
+  ["tax-audit-checker", (h) => h.includes("30 September 2026") || "no AY 2026-27 audit date"],
 ];
 let bad = 0;
 for (const [slug, fn] of checks) { const r = fn(read(slug)); if (r !== true) { bad++; console.log("FAIL", slug, r); } }

@@ -299,6 +299,34 @@
   {
    "name": "ITR portal 17 Dec: presumptive with deferred startup ESOP tax: not ITR-4, so ITR-3",
    "eval": "TB.fguide.expect('itr', {\"rs\": \"res\", \"biz\": \"pres\", \"esop\": true}, {\"n.form\": 3, \"n.out4\": 1})"
+  },
+  {
+   "name": "ITR portal Note 1: 44ADA professional, ₹30 lakh, nothing else: ITR-4",
+   "eval": "TB.fguide.expect('itr', {\"rs\": \"res\", \"biz\": \"pres\"}, {\"n.form\": 4, \"n.out4\": 0})"
+  },
+  {
+   "name": "ITR portal Note 1: presumptive plus a short-term gain: ITR-3",
+   "eval": "TB.fguide.expect('itr', {\"rs\": \"res\", \"biz\": \"pres\", \"st\": true}, {\"n.form\": 3})"
+  },
+  {
+   "name": "ITR portal Note 1: 44AD plus a loss to carry forward: ITR-3",
+   "eval": "TB.fguide.expect('itr', {\"rs\": \"res\", \"biz\": \"pres\", \"loss\": true}, {\"n.form\": 3, \"n.out4\": 1})"
+  },
+  {
+   "name": "ITR portal Note 1: presumptive plus a foreign bank account: ITR-3",
+   "eval": "TB.fguide.expect('itr', {\"rs\": \"res\", \"biz\": \"pres\", \"fa\": true}, {\"n.form\": 3, \"n.out4\": 1})"
+  },
+  {
+   "name": "ITR portal Note 1: presumptive and a company director: ITR-3",
+   "eval": "TB.fguide.expect('itr', {\"rs\": \"res\", \"biz\": \"pres\", \"dir\": true}, {\"n.form\": 3, \"n.out4\": 1})"
+  },
+  {
+   "name": "ITR portal Note 1: presumptive with total income of ₹55 lakh: ITR-3",
+   "eval": "TB.fguide.expect('itr', {\"rs\": \"res\", \"biz\": \"pres\", \"big\": true}, {\"n.form\": 3, \"n.out4\": 1})"
+  },
+  {
+   "name": "ITR portal: presumptive but not ordinarily resident: ITR-4 out, so ITR-3",
+   "eval": "TB.fguide.expect('itr', {\"rs\": \"rnor\", \"biz\": \"pres\"}, {\"n.form\": 3})"
   }
  ]
 }

@@ -151,7 +151,7 @@ CATS = dict(
              cert="Form 130 (old Form 16) after the year ends."),
     I=dict(dep="Within 30 days from the end of the month of deduction, through a challan-cum-statement on the e-filing portal (Form 141). No TAN is needed.",
            ret="No quarterly statement: the Form 141 challan-cum-statement is the report.",
-           cert="A certificate from the portal for the payee (check the form for your payment)."),
+           cert="The payee can download the TDS certificate from the TRACES portal (Form 141 FAQ 22)."),
     NR=dict(dep="By the 7th of the next month (30 April for March).",
             ret="Quarterly statement in Form 144 (old Form 27Q).",
             cert="Form 131 (old Form 16A) within 15 days of the statement’s due date."),

@@ -556,7 +556,7 @@ def tools(ui):
           "Business or professional income, including F&O and a partner’s pay from a firm"],
          ["ITR-3", "An individual or HUF with business or professional income who keeps accounts, trades, or can’t "
           "use ITR-4", "Nothing: it takes every kind of income"],
-         ["ITR-4 (Sugam)", "A resident individual or HUF with up to ₹50 lakh whose business or professional income is "
+         ["ITR-4 (Sugam)", "A resident individual or HUF (not one who is “not ordinarily resident”) with up to ₹50 lakh whose business or professional income is "
           "presumptive (44AD, 44ADA, 44AE), plus the everyday income ITR-1 takes",
           "The things above except 194N, and regular accounts instead of the presumptive scheme, or more than ten "
           "goods vehicles under 44AE"]])
@@ -620,7 +620,8 @@ def tools(ui):
                 "for the year.",
                 "Holding foreign shares, RSUs or a foreign bank account and still choosing ITR-1. Those need "
                 "Schedule FA, which only ITR-2 and ITR-3 have.",
-                "Choosing ITR-4 when you keep books, trade F&O or have a loss to carry forward.",
+                "Choosing ITR-4 when you keep books, trade F&O, have a loss to carry forward, are a company director, held "
+                "unlisted shares or have foreign assets or income.",
                 "Picking the wrong form and finding out from a defective-return notice. You then have to file again "
                 "on the right form."])),
             ("Forms and due dates for tax year 2026-27", f"<p>Returns for tax year 2026-27 are filed in 2027 under "
@@ -653,6 +654,7 @@ def tools(ui):
             ("Income Tax Department: ITR-1 (Sahaj) FAQs, AY 2026-27", f"{PORTAL}ITR1-FAQ"),
             ("Income Tax Department: ITR-4 (Sugam) FAQs, AY 2026-27", f"{PORTAL}itr%204-faqs"),
             ("Income Tax Department: ITR-2 FAQs, AY 2026-27", f"{PORTAL}itr-2/itr-2-faqs"),
+            ("Income Tax Department: business and profession, AY 2026-27 (ITR-4 for residents other than not ordinarily resident; Note 1 bars)", "https://www.incometax.gov.in/iec/foportal/help/individual-business-profession"),
             ("Income Tax Department: forms for salaried individuals, AY 2026-27", "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1"),
             ("Income Tax Department: senior and super senior citizens, AY 2026-27 (who can file ITR-2)", "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-2"),
             ("Income Tax Department: Income Tax Returns FAQs under the Act, 2025 (section 263, late fee, time limits)", f"{PORTAL}%20income%20tax%20returns-faq"),

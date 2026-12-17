@@ -1158,8 +1158,10 @@ DTEND;VALUE=DATE:20271001
 SUMMARY:TaxBachat: Tax audit report due
 DESCRIPTION:If your business needs a tax audit\, the auditor’s report is 
  due one month before the return date: 30 September 2027 if the return is d
- ue on 31 October. Details: https://manishpolidas.github.io/taxbachat/calen
- dar/
+ ue on 31 October. Form 26 replaces Forms 3CA/3CB/3CD for tax year 2026-27 
+ (audit report due 30 September 2027)\; for 2025-26 (AY 2026-27) the old fo
+ rms applied\, due 30 September 2026. Details: https://manishpolidas.github
+ .io/taxbachat/calendar/
 URL:https://manishpolidas.github.io/taxbachat/calendar/
 TRANSP:TRANSPARENT
 BEGIN:VALARM

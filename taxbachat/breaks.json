@@ -7345,6 +7345,10 @@
      "url": "https://www.incometaxindia.gov.in/w/section-58-144"
     },
     {
+     "name": "Which return for business and profession: ITR-4 and its bars, Note 1 (e-filing portal)",
+     "url": "https://www.incometax.gov.in/iec/foportal/help/individual-business-profession"
+    },
+    {
      "name": "Tax payments FAQs: advance tax and Form 168 (e-filing portal)",
      "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/tax-payments-faq"
     },
@@ -7353,7 +7357,7 @@
      "url": "https://www.indiabudget.gov.in/doc/memo.pdf"
     }
    ],
-   "checked": "2026-12-09",
+   "checked": "2026-12-17",
    "changed_for_2026_27": "The return for business or professional income that needs no audit is now due 31 August, a month later than the 31 July for salaried people. The three presumptive schemes (44AD, 44ADA, 44AE) are also now one section, 58.",
    "status": "open",
    "steps": [
@@ -7367,7 +7371,7 @@
     },
     {
      "title": "Declare at least 50% as profit",
-     "detail": "Show half your receipts as profit, or more if you earned more, in ITR-4 (ITR-3 if your total income is over ₹50 lakh) by 31 August 2027. No books or audit are needed."
+     "detail": "Show half your receipts as profit, or more if you earned more, and file by 31 August 2027 in ITR-4, if your total income is up to ₹50 lakh and none of these apply: you are a company director, held unlisted shares, have foreign assets or income, short-term capital gains (or 112A gains above ₹1.25 lakh), a loss to carry forward, deferred ESOP tax, or special-rate income; otherwise ITR-3. No books or audit are needed."
     },
     {
      "title": "Pay advance tax by 15 March",
@@ -7420,6 +7424,10 @@
      "url": "https://www.incometaxindia.gov.in/w/section-58-144"
     },
     {
+     "name": "Which return for business and profession: ITR-4 and its bars, Note 1 (e-filing portal)",
+     "url": "https://www.incometax.gov.in/iec/foportal/help/individual-business-profession"
+    },
+    {
      "name": "FAQs on presumptive taxation (Income Tax Department)",
      "url": "https://www.incometaxindia.gov.in/documents/d/guest/faqs-on-tax-on-presumptive-taxation-scheme"
     },
@@ -7428,7 +7436,7 @@
      "url": "https://www.indiabudget.gov.in/doc/memo.pdf"
     }
    ],
-   "checked": "2026-12-09",
+   "checked": "2026-12-17",
    "changed_for_2026_27": "The return for business or professional income that needs no audit is now due 31 August, a month later than the 31 July for salaried people. The three presumptive schemes (44AD, 44ADA, 44AE) are also now one section, 58.",
    "status": "open",
    "steps": [
@@ -7446,7 +7454,7 @@
     },
     {
      "title": "Pay advance tax by 15 March and file",
-     "detail": "One advance tax payment by 15 March covers the year. File ITR-4 (ITR-3 if your total income is over ₹50 lakh) by 31 August 2027, as no audit is needed."
+     "detail": "One advance tax payment by 15 March covers the year. File by 31 August 2027, as no audit is needed, in ITR-4, if your total income is up to ₹50 lakh and none of these apply: you are a company director, held unlisted shares, have foreign assets or income, short-term capital gains (or 112A gains above ₹1.25 lakh), a loss to carry forward, deferred ESOP tax, or special-rate income; otherwise ITR-3."
     }
    ],
    "need": [
@@ -7495,6 +7503,10 @@
      "url": "https://www.incometaxindia.gov.in/w/section-58-144"
     },
     {
+     "name": "Which return for business and profession: ITR-4 and its bars, Note 1 (e-filing portal)",
+     "url": "https://www.incometax.gov.in/iec/foportal/help/individual-business-profession"
+    },
+    {
      "name": "FAQs on presumptive taxation (Income Tax Department)",
      "url": "https://www.incometaxindia.gov.in/documents/d/guest/faqs-on-tax-on-presumptive-taxation-scheme"
     },
@@ -7503,7 +7515,7 @@
      "url": "https://www.indiabudget.gov.in/doc/memo.pdf"
     }
    ],
-   "checked": "2026-12-09",
+   "checked": "2026-12-17",
    "changed_for_2026_27": "The return for business or professional income that needs no audit is now due 31 August, a month later than the 31 July for salaried people. The three presumptive schemes (44AD, 44ADA, 44AE) are also now one section, 58.",
    "status": "open",
    "steps": [
@@ -7517,7 +7529,7 @@
     },
     {
      "title": "Declare it in your return",
-     "detail": "Show at least that profit in ITR-4 (ITR-3 if your total income is over ₹50 lakh) by 31 August 2027; no books or audit are needed."
+     "detail": "Show at least that profit and file by 31 August 2027 (no books or audit are needed) in ITR-4, if your total income is up to ₹50 lakh and none of these apply: you are a company director, held unlisted shares, have foreign assets or income, short-term capital gains (or 112A gains above ₹1.25 lakh), a loss to carry forward, deferred ESOP tax, or special-rate income; otherwise ITR-3."
     }
    ],
    "need": [

@@ -44,7 +44,26 @@ for (const id of airport.runways.flatMap((r) => r.ends.map((e) => e.id))) {
 	}
 	console.log(`hosted departure ${id}: lined up ${(roll - first[0]).toFixed(0)} s, roll from ${(roll - T0 / 1000).toFixed(0)} s, page at ${(drawn - T0 / 1000).toFixed(0)} s`)
 }
-// Not for one heard high, or off the centreline: it appears where heard, as before.
+// One that has already turned (ETH3695 at RGIA: first heard 11.7 km east of 09R's start, 1.7 km off its centreline,
+// heading 225°, 586 m up): drawn from the runway in use, straight on ahead and round to where it was heard.
+{
+	const w = Object.assign(new World(structuredClone(airport), {}, STAND_RULES), { hosted: true, lateMs: 45_000 })
+	w.routes.set('ETH3695', { from: { code: 'HYD' }, to: { code: 'ADD' }, src: 'vrs' })
+	const e = w.ends.find((x) => x.id === '09R')
+	const d = unit(e.hdg)
+	const n = [d[1], -d[0]]
+	const fx = e.pos[0] + d[0] * 11_750 + n[0] * 1655
+	const fy = e.pos[1] + d[1] * 11_750 + n[1] * 1655
+	w.ingest([{ hex: '040123', callsign: 'ETH3695', reg: 'ETAUP', type: 'B788', src: 'test', t: T0, x: fx, y: fy, altFt: (ELEV_M + 586) / FT, ground: false, gs: 110, trk: 225, vs: 6 }], T0)
+	for (let i = 0; i < 50 && w.waiting(); i++) w.updateNext(T0)
+	const ac = w.snapshot(T0).aircraft.find((a) => a.id === 'ETAUP')
+	assert.ok(ac && Math.hypot(ac.path[0][1] - e.pos[0], ac.path[0][2] - e.pos[1]) < 5 && ac.path[0][3] < 0.5, 'turned: starts lined up on 09R, the end in use')
+	const q = on(ac.path, T0 / 1000, 1).p
+	assert.ok(Math.hypot(q[0] - fx, q[1] - fy) < 40 && Math.abs(q[2] - 586) < 25, 'turned: through where it was heard')
+	for (let t = ac.path[0][0]; t < T0 / 1000; t += 1) assert.ok(on(ac.path, t, 1).p[2] > -0.5, 'turned: never below the ground')
+	console.log('hosted departure, already turned: drawn from 09R')
+}
+// Not for one heard high, or far off: it appears where heard, as before.
 {
 	const w = Object.assign(new World(structuredClone(airport), {}, STAND_RULES), { hosted: true, lateMs: 45_000 })
 	w.routes.set('IGO2551', { from: { code: 'HYD' }, to: { code: 'DEL' }, src: 'vrs' })

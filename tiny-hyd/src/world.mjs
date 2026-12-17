@@ -131,6 +131,9 @@ const HOSTED_COAST_MS = 20_000
 /** A departure drawn from its take-off (departureBehind): how long it waits lined up first (ms), and its roll (m, paths takeoff). */
 const TAKEOFF_WAIT_MS = 20_000
 const TAKEOFF_RUN_M = 1520
+/** One first heard flying that has already turned is drawn from the runway in use if heard within this of the airport (m), climbing straight ahead this far after lift-off (m) before it turns. */
+const DEPARTED_NEAR_M = 20_000
+const CLIMB_AHEAD_M = 3000
 /**
  * m: a coast does not sink below this (or below where it was heard, if lower): flying straight on at the rate it was
  * coming down, it would otherwise reach the ground short of anywhere it lands, and stand there, said to be on final
@@ -1213,7 +1216,8 @@ export class World {
 		const p90 = Math.max(g.length ? g[Math.min(g.length - 1, Math.floor(0.9 * g.length))] : 0, this.expectedGapMs ?? 0)
 		const want = clamp(1.5 * p90, HOSTED_MIN_MS, HOSTED_MAX_MS)
 		const step = this.tookIn ? ((now - this.tookIn) / MIN) * 5000 : Infinity
-		this.delayMs = this.tookIn ? this.delayMs + clamp(want - this.delayMs, -step, step) : want
+		// (Never under the least, whatever it was before: a restart may bring back a delay kept under an older least.)
+		this.delayMs = Math.max(HOSTED_MIN_MS, this.tookIn ? this.delayMs + clamp(want - this.delayMs, -step, step) : want)
 	}
 
 	/** How many pieces are waiting, when the host does them one at a time (updateNext). */
@@ -1462,8 +1466,10 @@ export class World {
 	 * { pts, phases, rw }, or undefined. Receivers lose RGIA's aircraft low down, so most departures are first heard
 	 * several km out; drawn from there, none was ever seen on the runway.
 	 */
-	departureBehind(tr, f) {
+	departureBehind(tr, f, now = f.t) {
 		if (f.z > 1500 || (f.vs ?? 0) < 0.5 || f.trk === undefined) return undefined
+		// The runway it climbs out along, where it is still on that centreline; else, one that has already turned (most
+		// at RGIA do, soon after take-off), from the end in use, if it is still near (DEPARTED_NEAR_M).
 		let best
 		for (const e of this.ends) {
 			const dir = unit(e.hdg)
@@ -1471,20 +1477,37 @@ export class World {
 			const along = dot(rel, dir)
 			const across = Math.abs(rel[0] * dir[1] - rel[1] * dir[0])
 			if (along < TAKEOFF_RUN_M + 300 || along > 20_000 || across > 200 + 0.08 * along || Math.abs(angDiff(f.trk, e.hdg)) > 25) continue
-			if (!best || across < best.across) best = { e, dir, along, across }
+			if (!best || across < best.across) best = { e, dir, along, across, straight: true }
 		}
-		if (!best) return undefined
-		const { e, dir, along } = best
-		// The climb from lift-off to the fix, at the mean of lift-off speed and the speed heard, its height rising faster at
-		// first (as a climb-out does), and the roll before it.
-		const v = (76 + Math.max(76, f.gs ?? 76)) / 2
-		const climbMs = ((along - TAKEOFF_RUN_M) / v) * 1000
+		if (!best) {
+			if (Math.hypot(f.x, f.y) > DEPARTED_NEAR_M) return undefined
+			const e = this.ends.find((x) => x.id === SITE.depEnd[this.activeDir(now)]) ?? this.ends[0]
+			if (!e) return undefined
+			best = { e, dir: unit(e.hdg), straight: false }
+		}
+		const { e, dir } = best
 		const [run, lift] = takeoff(e.pos, dir, 0)
-		const roll = f.t - climbMs - (lift - 0)
+		const rolled = run.filter((q) => q[3] === 0 && q[0] > 0)
+		const l = [rolled.at(-1)[1], rolled.at(-1)[2]]
+		// Its way from lift-off: straight to the fix, or straight on ahead CLIMB_AHEAD_M and then round to it.
+		const way = best.straight ? [l, [f.x, f.y]] : [l, [l[0] + dir[0] * CLIMB_AHEAD_M, l[1] + dir[1] * CLIMB_AHEAD_M], [f.x, f.y]]
+		const legs = way.slice(1).map((p, k) => dist(way[k], p))
+		const total = legs.reduce((a, b) => a + b, 0)
+		// At the mean of lift-off speed and the speed heard; its height rising faster at first, as a climb-out does.
+		const v = (76 + Math.max(76, f.gs ?? 76)) / 2
+		const climbMs = (total / v) * 1000
+		const roll = f.t - climbMs - lift
 		const pts = [[roll - TAKEOFF_WAIT_MS, e.pos[0], e.pos[1], 0, e.hdg], [roll, e.pos[0], e.pos[1], 0, e.hdg]]
-		for (const q of run) if (q[3] === 0 && q[0] > 0) pts.push([roll + q[0], q[1], q[2], 0])
-		const l = [pts.at(-1)[1], pts.at(-1)[2]]
-		for (const k of [0.15, 0.35, 0.6, 0.8]) pts.push([roll + lift + climbMs * k, l[0] + (f.x - l[0]) * k, l[1] + (f.y - l[1]) * k, f.z * Math.sqrt(k)])
+		for (const q of rolled) pts.push([roll + q[0], q[1], q[2], 0])
+		for (const k of [0.12, 0.25, 0.4, 0.55, 0.7, 0.85]) {
+			let d = total * k
+			let i = 0
+			while (i < legs.length - 1 && d > legs[i]) d -= legs[i++]
+			const a = way[i]
+			const b = way[i + 1]
+			const u = Math.min(1, d / legs[i])
+			pts.push([roll + lift + climbMs * k, a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, f.z * Math.sqrt(k)])
+		}
 		pts.push([f.t, f.x, f.y, f.z])
 		return { pts, phases: [[roll - TAKEOFF_WAIT_MS, 'lined up'], [roll, 'take-off'], [roll + lift, 'climb']], rw: e.id }
 	}
@@ -2058,7 +2081,7 @@ export class World {
 			}
 			// Hosted, a departure first heard climbing out along a runway's centreline is drawn from its take-off: lined up
 			// on that runway, rolling, lifting off, and climbing through where and when it was first heard (departureBehind).
-			const back = this.hosted && !last.ground && tr.role === 'dep' && !retry ? this.departureBehind(tr, last) : undefined
+			const back = this.hosted && !last.ground && tr.role === 'dep' && !retry ? this.departureBehind(tr, last, now) : undefined
 			if (back) {
 				tr.line = lay([...back.pts, ...plan.filter((q) => q[0] > last.t)])
 				tr.phases = [...back.phases, ...tr.plan.phases.filter((ph) => ph[0] > last.t)]
@@ -2736,7 +2759,7 @@ export class World {
 		// six old gaps, one of 90 s, put it straight to 126 s, and the returning visitor waited half as long again.)
 		// (Found afresh before tookIn is set: taken whole, as on a first start, not stepped from DELAY_MS.)
 		if (this.hosted && d.delay) {
-			if (Number.isFinite(d.delay.ms) && now - d.at <= d.delay.ms + this.lateMs) Object.assign(this, { delayMs: d.delay.ms, gaps: Array.isArray(d.delay.gaps) ? d.delay.gaps.filter(Number.isFinite) : [] })
+			if (Number.isFinite(d.delay.ms) && now - d.at <= d.delay.ms + this.lateMs) Object.assign(this, { delayMs: Math.max(this.hosted ? HOSTED_MIN_MS : 0, d.delay.ms), gaps: Array.isArray(d.delay.gaps) ? d.delay.gaps.filter(Number.isFinite) : [] })
 			else this.followGaps(now)
 			this.tookIn = d.at
 		}

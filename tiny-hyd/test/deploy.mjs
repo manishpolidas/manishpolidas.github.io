@@ -33,7 +33,8 @@ assert.ok(checkBindings(good).every((c) => !/value|=/.test(c.what)))
 // Health.
 const health = { adsbLol: { day: '2026-12-13', asked: 1, of: 1000 }, worker: { limiter: 'on', limited: 0, limiterErrors: 0 }, feeds: { adsbLol: { ok: true }, flyItaly: { ok: true } } }
 assert.deepEqual(failed(checkHealth(health)), [])
-assert.match(failed(checkHealth({ ...health, adsbLol: { ...health.adsbLol, of: 500 } }))[0], /adsb.lol key in use \(500/)
+assert.match(failed(checkHealth({ ...health, adsbLol: { ...health.adsbLol, of: 500 } }, { keyed: true }))[0], /adsb.lol key in use \(500/)
+assert.deepEqual(failed(checkHealth({ ...health, adsbLol: { ...health.adsbLol, of: 500 } })), [], 'no key: 500 a day is fine')
 assert.match(failed(checkHealth({ ...health, worker: { limiter: 'missing' } }))[0], /request limit on \(missing\)/)
 assert.deepEqual(failed(checkHealth({ ...health, feeds: { ...health.feeds, flyItaly: { ok: false, off: true, why: 'no key' } } })), [], 'FlyItalyADSB left out on purpose')
 assert.match(failed(checkHealth({ ...health, feeds: { ...health.feeds, flyItaly: { ok: false, why: 'timeout' } } }))[0], /FlyItalyADSB answering \(timeout\)/)

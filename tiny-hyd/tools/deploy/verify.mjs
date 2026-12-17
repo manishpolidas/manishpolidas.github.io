@@ -9,7 +9,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { checkBindings, checkHealth, checkLive } from './checks.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
-export const SITE = process.env.SITE_URL ?? 'https://tiny-hyd.workers.dev'
+export const SITE = process.env.SITE_URL ?? 'https://tiny-hyd.manish08.workers.dev'
 
 /** Runs Wrangler (read-only commands only) in worker/ and returns its JSON. */
 const wrangler = (...args) => JSON.parse(execFileSync('npx', ['--yes', 'wrangler@4', ...args, '--json'], { cwd: path.join(root, 'worker'), env: { ...process.env, WRANGLER_HIDE_BANNER: 'true' }, stdio: ['ignore', 'pipe', 'ignore'] }).toString())
@@ -30,7 +30,7 @@ const json = (s) => {
 	}
 }
 
-export async function verify({ url = SITE, waitS = 180, useWrangler = true, log = console.log } = {}) {
+export async function verify({ url = SITE, waitS = 180, useWrangler = true, keyed = false, log = console.log } = {}) {
 	const results = []
 	const add = (list) => {
 		for (const c of list) log(`${c.ok ? 'ok  ' : 'FAIL'} ${c.what}`)
@@ -69,7 +69,7 @@ export async function verify({ url = SITE, waitS = 180, useWrangler = true, log 
 	if (live.status !== 200) add([{ ok: false, what: `/api/live answers 200 (${live.status || live.error})` }])
 	else add(checkLive(json(live.body)))
 	const health = await get(`${url}/api/health`)
-	add(health.status === 200 ? checkHealth(json(health.body)) : [{ ok: false, what: `/api/health answers 200 (${health.status || health.error})` }])
+	add(health.status === 200 ? checkHealth(json(health.body), { keyed }) : [{ ok: false, what: `/api/health answers 200 (${health.status || health.error})` }])
 	const failed = results.filter((c) => !c.ok)
 	log(failed.length ? `\n${failed.length} check(s) FAILED. If this follows a deploy: docs/LAUNCH.md §8, "If the check fails".` : '\nAll checks passed.')
 	return failed.length === 0
@@ -78,6 +78,6 @@ export async function verify({ url = SITE, waitS = 180, useWrangler = true, log 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
 	const args = process.argv.slice(2)
 	const opt = (n, d) => (args.includes(`--${n}`) ? args[args.indexOf(`--${n}`) + 1] : d)
-	const ok = await verify({ url: opt('url', SITE), waitS: +opt('wait', 180), useWrangler: !args.includes('--no-wrangler') })
+	const ok = await verify({ url: opt('url', SITE), waitS: +opt('wait', 180), useWrangler: !args.includes('--no-wrangler'), keyed: args.includes('--keyed') })
 	process.exitCode = ok ? 0 : 1
 }

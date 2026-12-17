@@ -2,8 +2,11 @@
 // bindings by name and type (never a secret's value), /api/health, and /api/live. Pure, so that test/deploy.mjs can try
 // them on made-up answers. Each check is { ok, what }.
 
-/** The feed keys the Worker needs (src/config.mjs KEYS). Without ADSB_LOL_KEY adsb.lol allows 500 asks a day, not 1,000. */
-export const REQUIRED_SECRETS = ['ADSB_LOL_KEY']
+/**
+ * The feed keys the Worker cannot run without (src/config.mjs KEYS): none. ADSB_LOL_KEY is optional: without it
+ * adsb.lol allows 500 asks a day, not 1,000. Set it as a secret in the Cloudflare dashboard to double that.
+ */
+export const REQUIRED_SECRETS = []
 /** The other bindings by name and type: the airport's Durable Object, the request limit and the static files. */
 export const REQUIRED_BINDINGS = { FIELD: 'durable_object_namespace', PER_ADDRESS: 'ratelimit', ASSETS: 'assets' }
 /** The newest report of any aircraft must be at most this old (s) once the model has had time to ask. */
@@ -16,19 +19,22 @@ export function checkBindings(bindings = []) {
 	const has = new Map(bindings.map((b) => [b.name, b.type]))
 	return [
 		...REQUIRED_SECRETS.map((n) => check(has.get(n) === 'secret_text', `secret ${n} is set`)),
+		// An optional key, where given, must be a secret: a plain variable shows its value in the dashboard and API.
+		...['ADSB_LOL_KEY', 'FLYITALYADSB_KEY'].filter((n) => has.has(n) && !REQUIRED_SECRETS.includes(n)).map((n) => check(has.get(n) === 'secret_text', `secret ${n} is set`)),
 		...Object.entries(REQUIRED_BINDINGS).map(([n, type]) => check(has.get(n) === type, `binding ${n} (${type})`)),
 	]
 }
 
 /** /api/health: the limit on and working, adsb.lol's key in use, every position source answering. */
-export function checkHealth(h) {
+/** `keyed`: whether the Worker was given ADSB_LOL_KEY, so that adsb.lol should allow 1,000 asks a day. */
+export function checkHealth(h, { keyed = false } = {}) {
 	if (!h || typeof h !== 'object') return [check(false, '/api/health answers JSON')]
 	const feeds = h.feeds ?? {}
 	return [
 		check(true, '/api/health answers JSON'),
 		check(h.worker?.limiter === 'on', `request limit on (${h.worker?.limiter ?? 'not reported'})`),
 		check(!h.worker?.limiterErrors, `request limit not failing (${h.worker?.limiterErrors ?? 0} errors)`),
-		check(h.adsbLol?.of === 1000, `adsb.lol key in use (${h.adsbLol?.of ?? '?'} asks a day; 500 means no key)`),
+		keyed ? check(h.adsbLol?.of === 1000, `adsb.lol key in use (${h.adsbLol?.of ?? '?'} asks a day; 500 means no key)`) : check(h.adsbLol?.of === 500 || h.adsbLol?.of === 1000, `adsb.lol daily allowance known (${h.adsbLol?.of ?? '?'} asks a day)`),
 		check(feeds.adsbLol?.ok === true, 'adsb.lol answering'),
 		// FlyItalyADSB is optional for Tiny HYD (it needs a key of its own): checked only where it is asked.
 		...(feeds.flyItaly && !feeds.flyItaly.off ? [check(feeds.flyItaly.ok === true, `FlyItalyADSB answering${feeds.flyItaly.why ? ` (${feeds.flyItaly.why})` : ''}`)] : []),

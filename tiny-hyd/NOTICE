@@ -48,7 +48,8 @@ Map and ground data
 - Sentinel-2 imagery: contains modified Copernicus Sentinel data 2026 (public/ground/sentinel.png, sentinel.webp,
   green.png, green-dry.png, green-wet.png, plots.json), under the Copernicus data's free and open licence. Scene
   S2B_T44QKE_20260313T052208_L2A and the clearest scenes of tile 44QKE over the past year, from Element 84's
-  Earth Search catalogue on AWS.
+  Earth Search catalogue on AWS. The country round the airport (public/ground/region.webp and public/ground/region/,
+  tools/ground/region.py) also from tiles 44QKD, 43QHV and 43QHU of the same pass.
 - ESA WorldCover: (c) ESA WorldCover project 2021 / contains modified Copernicus Sentinel data (2021) processed by
   the ESA WorldCover consortium, under CC BY 4.0 (public/ground/worldcover.png).
 - Canopy height: Meta and World Resources Institute, High Resolution Canopy Height Maps, under CC BY 4.0

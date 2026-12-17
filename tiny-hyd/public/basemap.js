@@ -54,6 +54,10 @@ const AO_ALPHA = 0.32
 const STRIP_END_M = 60
 /** From this scale (CSS px per metre) the farmland is drawn as its plots; further out the plots blur into the picture. */
 const PLOTS_FROM = 0.35
+/** From this scale (CSS px per metre) the country round is drawn from its close-up tiles: the overview's 25 m pixels would show. */
+const REGION_TILES_FROM = 0.08
+/** The country round's mean colour (tools/ground/region.py's dry-season Deccan), painted beyond its picture. */
+const REGION_EDGE = '#9c8a70'
 const bunds = new Map()
 /** A plot's bund colour: its own, darker. */
 const bund = (hex) => {
@@ -227,6 +231,35 @@ export function drawBase(ctx, v, airport, { k = 1, night = 0, shadow, bridges = 
 		ctx.stroke()
 	}
 
+	if (airport.ground?.region?.img) {
+		// The country round it, as far as the model reaches (tools/ground/region.py, 25 m a pixel), under the near picture.
+		const [x0, y0, x1, y1] = airport.ground.region.extent
+		// Round it, the land's own mean colour, so that a corner of the window turned past the picture is not a gap.
+		ctx.fillStyle = REGION_EDGE
+		ctx.fillRect(x0 - 30_000, y0 - 30_000, x1 - x0 + 60_000, y1 - y0 + 60_000)
+		ctx.save()
+		ctx.translate(x0, y1)
+		ctx.scale(1, -1)
+		ctx.imageSmoothingQuality = 'high'
+		ctx.drawImage(airport.ground.region.img, 0, 0, x1 - x0, y1 - y0)
+		ctx.restore()
+		// Close enough that the overview's 25 m would show as blur: the close-up tiles in view (5 m a pixel), as they come.
+		const t = airport.ground.region.tiles
+		if (t && s >= REGION_TILES_FROM) {
+			for (let i = Math.floor((seen[0] - t.x0) / t.size); i <= Math.floor((seen[2] - t.x0) / t.size); i++)
+				for (let j = Math.floor((seen[1] - t.y0) / t.size); j <= Math.floor((seen[3] - t.y0) / t.size); j++) {
+					const img = t.get(i, j)
+					if (!img) continue
+					const tx = t.x0 + i * t.size
+					const ty = t.y0 + j * t.size
+					ctx.save()
+					ctx.translate(tx, ty + t.size)
+					ctx.scale(1, -1)
+					ctx.drawImage(img, 0, 0, t.size, t.size)
+					ctx.restore()
+				}
+		}
+	}
 	if (airport.ground?.extent) {
 		// The ground as Sentinel-2 saw it, 10 m a pixel, north up (its rows run north to south, so flip it onto the map).
 		const [x0, y0, x1, y1] = airport.ground.extent

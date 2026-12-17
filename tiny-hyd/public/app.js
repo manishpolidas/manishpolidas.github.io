@@ -435,7 +435,9 @@ function areaOnView() {
 function minScale() {
 	if (!area() || !W) return 0.03
 	const [r0, r1, u0, u1] = areaOnView()
-	return Math.min(W / (r1 - r0), H / ((u1 - u0) * TILT))
+	// In clouds, the whole area may show at once (what is round it is cloud). Over the real country round (site.js
+	// clouds off), the window is always filled by the area, so that nothing beyond the ground pictures shows on a phone.
+	return (SITE.clouds === false ? Math.max : Math.min)(W / (r1 - r0), H / ((u1 - u0) * TILT))
 }
 /** Keeps the view within the area: zoomed in at least to minScale, its middle over the area. */
 function keepInArea() {
@@ -1670,6 +1672,12 @@ try {
 	const groundReady = groundRequest.then((g) => {
 		airport.ground = { ...g, field: airport.ground?.field }
 		baseDrawn = vectorDrawn = undefined
+		// Each close-up tile of the country round, as it comes, is painted in (ground.js).
+		if (g.region?.tiles)
+			g.region.tiles.onLoad = () => {
+				baseDrawn = vectorDrawn = undefined
+				wake()
+			}
 	})
 	$('intro-step').textContent = 'Building the terminals…'
 	// The painted map alone (baking, or no tiles): the infield's colours too, before anything is drawn, as before.
@@ -1680,7 +1688,7 @@ try {
 			console.warn('Using the base infield colours', err)
 		})
 	}
-	if (params.get('flat') !== '1') models = createModels($('models'), airport, { bake, clouds: params.get('clouds') !== '0', turnarounds: params.get('turnaround') === '1', outline: +(params.get('outline') ?? 1), probe: params.get('probe') === '1' ? { render: false } : undefined })
+	if (params.get('flat') !== '1') models = createModels($('models'), airport, { bake, clouds: SITE.clouds !== false && params.get('clouds') !== '0', turnarounds: params.get('turnaround') === '1', outline: +(params.get('outline') ?? 1), probe: params.get('probe') === '1' ? { render: false } : undefined })
 	// Once it is known where the baked tiles reach, and the ground pictures have come, the 3D layer makes its trees and
 	// houses (apart, those the tiles show). `?grade=0.5` fixes how much of the scene grade the live models take
 	// (docs/BLEND.md); none in the bake.

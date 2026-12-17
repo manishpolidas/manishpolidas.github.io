@@ -40,6 +40,8 @@ const HYD = {
 	 * arrivals about 12 km out); Tiny BLR drew only 1.3 km round the fence.
 	 */
 	area: 20_000,
+	/** Whether the model sits in a clearing in the clouds (Tiny BLR's look). Off: the real country round RGIA is painted instead (tools/ground/region.py). */
+	clouds: false,
 	/**
 	 * When the field counts as busy (src/world.mjs busy), so that adsb.lol is asked at its quick pace: an aircraft below
 	 * `lowM` within `nearM` of the airport. Wide at RGIA: arrivals are still above 1,000 m until about 15 km out and

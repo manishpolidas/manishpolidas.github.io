@@ -1,0 +1,5 @@
+{
+	"source": "Rajiv Gandhi International Airport, Hyderabad (VOHS). Stand rules from the India eAIP (VOHS AD 2.9 and AD 2.20) are not entered yet: until they are, no stand blocks another and every stand is taken as marshalled. Format as in Tiny BLR's tools/fixtures/vobl-stands.json.",
+	"stands": {},
+	"dockingGuidance": []
+}

@@ -15,7 +15,7 @@ India’s tax treaties stop the same income being fully taxed twice: NRIs can pa
 
 1. **NRIs: get a tax residency certificate**: To claim a treaty rate you need a residency certificate from the country you live in, plus Form 41, the declaration long known as Form 10F.
 2. **Give them to whoever pays you**: Your bank or the company paying you can then deduct TDS at the treaty rate, often 10% to 15% on interest and dividends, instead of the full rate.
-3. **Residents: claim credit for foreign tax**: File Form 67 for tax year 2025-26 and earlier (Form 44 is reported to replace it from tax year 2026-27 (unconfirmed)) with proof of the tax paid abroad, within twelve months of the end of the tax year in which the income is taxed in India. Your return must be filed on time.
+3. **Residents: claim credit for foreign tax**: For tax year 2025-26 and earlier, file Form 67 with proof of the tax paid abroad. File Form 67 with your return, by the return due date: the e-filing portal’s Form 67 help says so. An amended rule is reported to allow it up to the end of the assessment year; don’t rely on that. Form 44 is reported to replace it from tax year 2026-27 (unconfirmed).
 4. **Report foreign income and assets**: Show the foreign income in your return and, if you’re ordinarily resident, list foreign assets in Schedule FA.
 
 ## What you need

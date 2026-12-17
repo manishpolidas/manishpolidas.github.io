@@ -23,6 +23,8 @@
   {"name": "Old regime, 65, non-resident: exemption stays ₹2.5L", "in": {"regime": "old", "age": "60", "res": "nr", "inc": 280000}, "expect": {"n.t_inc": 1, "n.ex": 250000}},
   {"name": "Business turnover ₹70L: must", "in": {"turn": 7000000}, "expect": {"n.t_turn": 1, "n.status": "must"}},
   {"name": "Professional receipts ₹12L: must", "in": {"prof": 1200000}, "expect": {"n.t_prof": 1}},
-  {"name": "Director only: a check, not a duty", "in": {"inc": 100000, "dir": true}, "expect": {"n.t_dir": 1, "n.must": 0}}
+  {"name": "Director only: a check, not a duty", "in": {"inc": 100000, "dir": true}, "expect": {"n.t_dir": 1, "n.must": 0}},
+  {"name": "Director: confirmed ITR-1 bar line, still not a duty to file", "in": {"inc": 100000, "dir": true}, "expect": {"n.itr1": 1, "n.must": 0, "html": "~You cannot use ITR-1 (the simplest form)"}},
+  {"name": "Unlisted shares: confirmed ITR-1 bar line, still not a duty to file", "in": {"inc": 100000, "unl": true}, "expect": {"n.itr1": 1, "n.t_unl": 1, "n.must": 0, "html": "~You cannot use ITR-1 (the simplest form)"}}
  ]
 }

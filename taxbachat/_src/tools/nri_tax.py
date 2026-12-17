@@ -131,9 +131,9 @@ def _ftc(ui, fld, seg, sel, chk):
                 "end of the month it’s settled, file Form 45 (as reported) with proof that you paid, and the credit is given for "
                 "the original year.",
                 "If the other country later refunds tax you took credit for, file Form 44 (as reported) again for that year.",
-                "Income of 2025-26 and earlier follows the old rules and Form 67. For 2025-26 it is understood to be "
-                "due by the end of the assessment year, 31 March 2027, with a return filed on time or late. Check "
-                "this date before you rely on it.",
+                "Income of 2025-26 and earlier follows the old rules and Form 67. File Form 67 with your return, by "
+                "the return due date: the e-filing portal’s Form 67 help says so. An amended rule is reported to "
+                "allow it up to the end of the assessment year; don’t rely on that.",
             ])),
             ("Treaty relief and relief without a treaty", "<p>India has tax treaties (double taxation avoidance "
              "agreements, or DTAAs) with most countries Indians work and invest in. With a treaty, relief is under "

@@ -52,7 +52,7 @@ ITEMS = [
          plain="The treaty ceilings on bank interest used in the NRE and NRO comparison (15% for the US, UK, Singapore, Canada and Australia; 12.5% for the UAE) come from secondary sources.",
          links=["nre-nro-calculator"]),
     dict(id="form-67", topic="NRIs and treaties", status="open",
-         plain="The date for filing Form 67 (foreign tax credit) for income of 2025-26: the end of the assessment year, 31 March 2027. The page says to check this before relying on it.",
+         plain="The last date for Form 67 (foreign tax credit). The e-filing portal says file it by the return due date, and the site now says to file it with your return. An amended rule is reported to allow a later date, up to the end of the assessment year; that is not confirmed.",
          links=["foreign-tax-credit-calculator"]),
     # ---- open: filing and tax authorities' practice
     dict(id="tds-sections", topic="TDS and TCS", status="open",

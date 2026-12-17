@@ -80,8 +80,9 @@ def tools(ui):
                 "The deposit, electricity, travel, TDS, turnover and receipts levels come from the old Act's seventh proviso to section 139(1) "
                 "and Rule 12AB. The 2025 Act moved filing to section 263; this page has not confirmed where these levels now sit, so each is "
                 "labelled \"reported threshold, check the e-filing portal\".",
-                "Being a director or holding unlisted shares is shown as something to check, not as a duty to file: the e-filing portal "
-                "confirms only that such a person cannot use ITR-1 or ITR-4.",
+                "Being a director or holding unlisted shares is shown as something to check, not as a duty to file. What is confirmed, by the "
+                "e-filing portal's ITR applicability page (read 17 December 2026): a director, a holder of unlisted equity shares, and anyone "
+                "with an asset or signing authority outside India cannot use ITR-1.",
                 "At 75 or more, with only pension and interest from the bank that pays the pension, you may not need to file. See "
                 "<a href=\"/taxbachat/no-return-at-75-with-pension-and-interest/\">no return at 75</a>.",
             ])),

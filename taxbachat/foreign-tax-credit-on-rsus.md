@@ -16,7 +16,7 @@ Dividends on a foreign parent’s RSU or ESPP shares are often taxed abroad firs
 
 1. **Find the foreign tax withheld**: Your broker’s yearly tax statement (Form 1042-S in the US) shows tax withheld on dividends.
 2. **Convert at the right rate**: Use SBI’s telegraphic transfer buying rate on the last day of the month before the tax was withheld.
-3. **File the form with your return**: File Form 67 (for 2025-26 and earlier; Form 44 is reported to replace it from tax year 2026-27 (unconfirmed)) on the e-filing portal before or with your return, with proof of the foreign tax. The outer limit is 12 months after the tax year ends.
+3. **File the form with your return**: File Form 67 (for 2025-26 and earlier; Form 44 is reported to replace it from tax year 2026-27 (unconfirmed)) on the e-filing portal, with proof of the foreign tax. File Form 67 with your return, by the return due date: the e-filing portal’s Form 67 help says so. An amended rule is reported to allow it up to the end of the assessment year; don’t rely on that. Form 44 is reported to have a 12-month limit (unconfirmed).
 4. **Report the shares in Schedule FA**: Foreign shares and accounts go in the foreign assets schedule every year, even if you sold nothing.
 
 ## What you need

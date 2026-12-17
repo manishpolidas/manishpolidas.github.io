@@ -34,8 +34,12 @@
       if (v.prof > 1e6) add("prof", "must", "Professional receipts above ₹10 lakh", "Your gross receipts were " + M(v.prof) + ". Level: more than ₹10 lakh " + REP + ".");
       if (v.fa && res) add("fa", "must", "Foreign asset or signing authority", "A resident with an asset outside India, or signing authority for a foreign account, must file and fill Schedule FA, whatever the income " +
         "<small>(reported, check the e-filing portal; not ordinarily residents may be outside this)</small>. " + a("schedule-fa-helper", "Schedule FA helper") + ".");
-      if (v.dir) add("dir", "check", "Director of a company", "As far as this page can confirm, this alone does not make filing compulsory, but if you file you cannot use ITR-1 or ITR-4. " + a("which-itr-form", "Which ITR form") + ".");
-      if (v.unl) add("unl", "check", "Unlisted equity shares", "As far as this page can confirm, this alone does not make filing compulsory, but if you file you cannot use ITR-1 or ITR-4. " + a("which-itr-form", "Which ITR form") + ".");
+      // ITR-1 bars confirmed on the e-filing portal's ITR applicability page (17 Dec 2026); the duty to file is not.
+      var itr1 = " <b>You cannot use ITR-1 (the simplest form)</b>; see " + a("which-itr-form", "which ITR form") + " <small>(confirmed: e-filing portal, ITR applicability page)</small>.";
+      if (v.fa && res) F[F.length - 1].why += itr1;
+      n.itr1 = ((v.fa && res) || v.dir || v.unl) ? 1 : 0;
+      if (v.dir) add("dir", "check", "Director of a company", "Worth checking: as far as this page can confirm, this alone does not make filing compulsory." + itr1 + " It also rules out ITR-4.");
+      if (v.unl) add("unl", "check", "Unlisted equity shares", "Worth checking: as far as this page can confirm, this alone does not make filing compulsory." + itr1 + " It also rules out ITR-4.");
       if (v.refund) add("refund", "worth", "You want a refund", "Tax deducted comes back only through a return. " + a("refund-estimator", "Refund estimator") + " and " + a("claim-a-tds-refund", "claiming a TDS refund") + ".");
       else if (v.tds > 0 && !n.t_tds) add("tdsback", "worth", "Tax was deducted", "If more tax was deducted (" + M(v.tds) + ") than you owe, a return is the only way to get it back. " + a("refund-estimator", "Refund estimator") + ".");
       if (v.loss) add("loss", "worth", "A loss to carry forward", "A loss carries forward only in a return filed by the due date. " + a("loss-carry-forward-register", "Loss carry-forward register") + ".");

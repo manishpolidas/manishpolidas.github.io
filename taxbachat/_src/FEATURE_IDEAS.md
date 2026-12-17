@@ -103,3 +103,8 @@ Also built: the 8-step salary tax planner (pro-*), Fill from your documents, Sen
 - Verified: ITR-1 bars (director, unlisted shares, foreign asset or signing authority, foreign income, losses, income above ₹50 lakh, 194N) from return-applicable-1; must-i-file-itr-checker now says "You cannot use ITR-1" for those. VERIFY row 35 partly resolved (filing thresholds still open).
 - Improved: print summary now shared (TB.printSummary in site.js) and added to old-vs-new (English and Hindi) and the 25 salary pages; 8 other quick calculators already had it.
 - Still open: Form 44/45 under rule 76 (official pages 403 here); non-income filing thresholds.
+
+### Round 15 (2026-12-17)
+- Checked the site's key filing claims against incometax.gov.in help pages: no contradictions. Confirmed and cited: belated return by 31 Dec 2026 with ₹1,000 / ₹5,000 fee; revised return to 31 Mar of the AY from AY 2026-27; e-verify within 30 days or the return is treated as not filed (condonation possible); ITR-1 up to two house properties and its exclusions; ITR-4 exclusions; updated return 48 months, one per year, no refund increase. Recorded in VERIFY.md "Confirmed on the e-filing portal".
+- Added: which-itr-form question for more than ten goods vehicles (44AE, rules out ITR-4); 9 chooser test cases.
+- Still hedged: revised-return fee after 31 Dec; updated-return additional-tax percentages; Form 44/45; non-income filing thresholds.

@@ -120,3 +120,9 @@ Also built: the 8-step salary tax planner (pro-*), Fill from your documents, Sen
 - Added to rectification guide (rectification FAQ): after 4 years file rectification with the AO; a submitted request cannot be withdrawn; one request of a type at a time; keep the 15-digit reference number.
 - Confirmed and cited: ₹1,000 PAN-Aadhaar fee, exempt groups, inoperative-PAN effects (no refund, no interest for the period, higher TDS/TCS).
 - Next: AIS FAQ (https://www.incometax.gov.in/iec/foportal/ais-faq), Challan Correction FAQ, ITR-2/3, Form 26, TDS on property.
+
+### Round 18 (2026-12-17)
+- Added: Challan Correction (e-filing portal FAQ): once per challan; assessment year within 7 days, major/minor head within 30 days; AY 2020-21 onward, minor heads 100/300/400; then the Assessing Officer. On advance-tax-calculator, pay-self-assessment-tax-before-filing and pre-filing-checklist.
+- Softened: AIS feedback options no longer named ("choose the option that fits, as listed on the portal"), since the AIS FAQ does not list them.
+- Added: AIS facts on ais-matcher (PDF/JSON/CSV; modified value shown beside reported; TIS pre-fills the return; 26AS only TDS/TCS from AY 2023-24; feedback can be changed any number of times; acknowledgement).
+- Next: ITR-3 page, Form 26 / tax audit help, TDS on property (26QB successor), outstanding demand help, 26AS help.

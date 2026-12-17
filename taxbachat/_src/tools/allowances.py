@@ -381,6 +381,8 @@ def _home(ui):
                  "for up to two homes."),
                 ("Should I prepay the loan?", "Prepaying cuts interest you would otherwise deduct. See the "
                  + ui.tool("home-loan-prepayment-calculator", "home loan prepayment calculator") + "."),
+                ("What if my loss is more than ₹2 lakh?", "In the old regime the rest carries forward against house property income for 8 years. Track it with the "
+                 + ui.tool("loss-carry-forward-register", "loss carry-forward register") + "."),
             ])),
         ],
         sources=[ACT, FINACT, FINBILL, EFILE, RULES],

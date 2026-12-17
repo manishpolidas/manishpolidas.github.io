@@ -188,6 +188,7 @@ def tools(ui):
                  "<b>Intraday:</b> a same-day buy and sell of shares is a speculative business. Profit is taxed at "
                  "your slab rate; a loss only reduces speculative profit and carries forward 4 years (section 113). "
                  "See the " + ui.tool("intraday-tax-calculator", "intraday tax calculator") + ".",
+                 "<b>Earlier losses:</b> the " + ui.tool("loss-carry-forward-register", "loss carry-forward register") + " shows what is left of each and when it expires.",
                  "<b>Rebate:</b> in the new regime, the rebate that clears tax up to ₹12 lakh doesn’t cover the 20% and "
                  "12.5% gains, though unused basic exemption does for residents.",
              ])),

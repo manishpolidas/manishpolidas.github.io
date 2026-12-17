@@ -551,6 +551,8 @@ def tools(ui):
                  f"cost goes up. See {ui.brk('harvest-long-term-gains')}."),
                 ("What about my mutual fund SIP lots?",
                  f"Units sell first-in first-out, so you cannot pick a loss-making lot. Use the {ui.tool('sip-capital-gains-calculator', 'SIP capital gains calculator')} to see which lots a sale would use."),
+                ("How do I keep track of losses I carry forward?",
+                 f"Use the {ui.tool('loss-carry-forward-register', 'loss carry-forward register')}: it shows what each loss can be set off against and when it expires."),
             ])),
         ],
         sources=[ACT, MEMO],

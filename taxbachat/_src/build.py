@@ -926,6 +926,7 @@ def build_home():
         f'<p class="lede">All {n_open} ways to pay less income tax in India for tax year {C.TAX_YEAR}, each with what it can '
         f'save, its deadline, whether it works in the new regime and the law it comes from. Pick your state for its own. '
         f'{counts["mar31"]} have to be done by 31 March.</p>'
+        f'{deadline_card()}'
         f'<p class="go2"><a href="{C.BASE}salary-simulator/">Salaried? See the most you can save on your salary</a>'
         f' <span aria-hidden="true">&middot;</span> <a href="{C.BASE}professional-tax-planning/">Plan the whole year in depth</a></p>'
         f'<div class="plate scale"><header><b>What each can save in a year, at the 30% slab plus cess</b>'
@@ -1172,6 +1173,25 @@ def build_all():
             f'{groups}</article></main>')
     page("all/", f"Every income-tax break in India, A to Z ({C.TAX_YEAR}) | {C.SITE_NAME}",
          f"{count_words(BR)} income-tax breaks in India for {C.TAX_YEAR}, A to Z, with what each saves and its deadline.", body)
+
+
+def deadline_card():
+    """A short dated card for the 31 December belated-return deadline. Built hidden: site.js shows it only up to and
+    including the date (India time) and removes it after, so with scripts off nothing out of date can show."""
+    D, R = C.DEADLINES["dec31"], C.DEADLINES["mar31"]
+    bel, rev = BYSLUG["belated-return-2025-26"], BYSLUG["revised-return-2025-26"]
+    assert D["long"] in bel["line"], "dec31 deadline and the belated-return page disagree"
+    assert R["long"] in rev["line"], "mar31 deadline and the revised-return page disagree"
+    tslugs = {t["slug"] for t in TOOLS}
+    links = [(bel["slug"], "Belated return for 2025-26"), (rev["slug"], "Revised return for 2025-26"),
+             ("late-filing-fee-calculator", "Late fee calculator"), ("revised-return-checker", "Revised return checker"),
+             ("updated-return-calculator", "Updated return calculator")]
+    links = [(s, n) for s, n in links if s in BYSLUG or s in tslugs]
+    return (f'<aside class="hint dlcard" data-until="{D["iso"]}" hidden aria-label="Deadline"><p>'
+            f'<b>Belated 2025-26 return: last day {E(D["long"])}</b>, <span data-left="{D["iso"]}"></span>. '
+            f'A revised return can still go in until {E(R["long"])}, with a fee after {E(D["long"])}. '
+            f'Per the dates on those pages: '
+            + ", ".join(f'<a href="{C.BASE}{s}/">{E(n)}</a>' for s, n in links) + '.</p></aside>')
 
 
 def build_deadlines():
@@ -2000,6 +2020,7 @@ def build_tools():
         f'<p class="lede">{n} calculators and checkers for tax year {C.TAX_YEAR}, from your take-home pay to capital gains, '
         f'GST and NRI rules. Each shows how it worked out the answer. Your numbers stay in this browser. '
         f'Want a quick answer for one salary? See <a href="{C.BASE}income-tax-on-salary/">income tax by salary, from ₹5 lakh to ₹1 crore</a>.</p>'
+        f'{deadline_card()}'
         f'<div class="fx2"><label class="vh" for="tq">Find a calculator</label>'
         f'<input id="tq" type="search" placeholder="Find a calculator: HRA, gratuity, crypto, GST…" autocomplete="off"></div>'
         f'<section id="tfavs" hidden><div class="sec"><h2>Your favourites</h2><span>Kept in this browser</span></div>'
@@ -2018,7 +2039,7 @@ def build_tools():
         if not es:
             continue
         body = (f'<main class="w"><article class="bp">{crumb((C.BASE + "calculators/", "Calculators"), (None, name))}'
-                f'<h1>{nw(name)}</h1><p class="lede">{E(line)}</p>{cards(es)}'
+                f'<h1>{nw(name)}</h1><p class="lede">{E(line)}</p>{deadline_card() if g == "filing" else ""}{cards(es)}'
                 f'<p class="small" style="margin-top:28px"><a href="{C.BASE}calculators/">All {n} calculators</a></p></article></main>')
         page(f"calculators/{slug}/", f"{name} calculators, {C.TAX_YEAR} | {C.SITE_NAME}", line, body)
     write("tools.json", json.dumps({"tax_year": C.TAX_YEAR, "count": n, "tools": [

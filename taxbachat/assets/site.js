@@ -345,6 +345,13 @@
   TB.daysLeft = function (iso, now) {
     return Math.round((Date.parse(iso + "T00:00:00Z") - Date.parse(TB.todayIST(now) + "T00:00:00Z")) / 864e5);
   };
+  // Dated cards: built hidden; shown up to and including their last day (India time), removed after it.
+  function dated() {
+    document.querySelectorAll("[data-until]").forEach(function (el) {
+      if (TB.daysLeft(el.getAttribute("data-until")) >= 0) el.hidden = false;
+      else el.parentNode.removeChild(el);
+    });
+  }
   function countdowns() {
     document.querySelectorAll("[data-left]").forEach(function (el) {
       var n = TB.daysLeft(el.getAttribute("data-left"));
@@ -682,6 +689,7 @@
   readSkin();
   paintSkin();
   paintYear(false);
+  dated();
   countdowns();
   paintSave();
 })();

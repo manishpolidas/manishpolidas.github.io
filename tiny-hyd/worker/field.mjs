@@ -117,6 +117,9 @@ export class Field extends DurableObject {
 		this.watching = watch?.since ?? 0
 		this.lastAsked = watch?.asked ?? 0
 		this.gatheringSince = watch?.gatheringSince ?? this.watching
+		// Polled round the clock (ALWAYS_WATCH), a quiet field's gap between polls (up to src/pace.mjs STILL_MS, 4 min)
+		// is not a rest.
+		if (this.always) w.restMs = 6 * 60_000
 		if (state) w.restore(state, Date.now())
 		this.stale = !!state
 	}
@@ -179,7 +182,7 @@ export class Field extends DurableObject {
 				// After a rest, until a poll is taken in: a line ending before the time the page draws would only hold an
 				// aircraft where it was before the rest, old, not live (docs/LAUNCH.md §10). Left out of every answer until
 				// then, not only the first: the wake's poll can wait seconds on the feed.
-				if (this.stale && now - (this.world.tookIn ?? now) > 60_000) {
+				if (this.stale && now - (this.world.tookIn ?? now) > this.world.restMs) {
 					const drawn = (now - this.world.delayMs - this.world.lateMs) / 1000
 					snap.aircraft = snap.aircraft.filter((a) => a.path?.at(-1)?.[0] >= drawn)
 				}

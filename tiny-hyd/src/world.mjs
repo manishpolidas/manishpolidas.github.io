@@ -244,6 +244,12 @@ export class World {
 		 * no plan is played beyond its last report on the ground, nor more than a short straight coast in the air.
 		 */
 		this.hosted = false
+		/**
+		 * A gap this long (ms) between two polls counts as a rest (ingest): what was drawn is dropped and each aircraft
+		 * starts afresh. 60 s where polls come every few seconds; the Worker that polls round the clock at adsb.lol's
+		 * slower pace (minutes when quiet) sets it longer (worker/field.mjs), or every poll would wipe its plans.
+		 */
+		this.restMs = 60_000
 		this.delayMs = DELAY_MS
 		/**
 		 * How much further behind than delayMs the page draws, in ms: the hosted page, its answer handed out up to 30 s
@@ -806,7 +812,7 @@ export class World {
 	ingest(reports, now) {
 		// Nothing was taken in for a while (the server rests when no page is open): what was being drawn is stale, and
 		// every aircraft starts afresh from where it is now heard.
-		const rested = this.tookIn && now - this.tookIn > 60_000
+		const rested = this.tookIn && now - this.tookIn > this.restMs
 		// A hosted viewer can still be watching the previous poll. Keep
 		// its ground line until the entire display delay has elapsed.
 		const stillDrawn = this.hosted && now - this.tookIn <= this.delayMs + this.lateMs
@@ -2699,7 +2705,7 @@ export class World {
 		// Hosted and rested (no poll taken in for a minute, as ingest counts a rest), before the next poll: an arrival flown
 		// in from final by plan (plan()) and not heard since is left out, its line being from before the rest (kept in
 		// memory, no prune runs while the object rests). The poll parks it on its stand, or lets it go (prune).
-		const rested = this.hosted && this.tookIn && now - this.tookIn > 60_000
+		const rested = this.hosted && this.tookIn && now - this.tookIn > this.restMs
 		for (const tr of this.tracks.values()) {
 			if (!tr.line?.length) continue
 			if (rested && tr.plan?.info.final && !tr.fixes.at(-1).ground) continue

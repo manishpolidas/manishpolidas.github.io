@@ -1,9 +1,3 @@
 {
- "_about": "Known gaps found by tests/share_all.js. Key: slug|field|check (Hindi pages are hi/<slug>), '*' matches any part. A key listed here prints SKIP and doesn't fail the run; when it no longer matches, the test prints FIXED? and the entry should go.",
- "hi/advance-tax-calculator|*|path": "Copy link on the Hindi page gives the English page's address (tools.js link() is TB.site + '/' + slug + '/'), so the person it is sent to lands on the English page.",
- "hi/hra-calculator|*|path": "As above: the link leaves the Hindi path.",
- "hi/in-hand-salary-calculator|*|path": "As above: the link leaves the Hindi path.",
- "hi/income-tax-calculator|*|path": "As above: the link leaves the Hindi path.",
- "hi/march-tax-saver|*|path": "As above: the link leaves the Hindi path.",
- "hi/income-tax-calculator|*|result": "After inputs are edited, the 'Why the old regime wins' sentence stays in English after its Hindi heading (only the <b> part is translated; the English text includes ', and you're ₹X past that'); the same figures opened from a link show the Hindi sentence. A translation gap in static/hi.js re-rendering, seen through the round trip."
+ "_about": "Known gaps found by tests/share_all.js. Key: slug|field|check (Hindi pages are hi/<slug>), '*' matches any part. A key listed here prints SKIP and doesn't fail the run; when it no longer matches, the test prints FIXED? and the entry should go."
 }

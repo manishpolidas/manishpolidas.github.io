@@ -71,15 +71,34 @@
     }
   }
 
+  // The element's whole inner HTML into Hindi in one go, if the table has it (true when it did).
+  function whole(el) {
+    if (!el || el.nodeType !== 1 || SKIP[el.tagName] || el.getAttribute("lang") === "en-IN" || !el.firstChild) return false;
+    var h = el.innerHTML;
+    if (h.length >= 1500) return false;
+    var r = tr(h);
+    if (r === h) return false;
+    el.innerHTML = r;
+    walk(el);   // its attributes, and any part the whole entry left in English
+    return true;
+  }
+
   var main = document.body;
   walk(main);
   var busy = false;
   var obs = new MutationObserver(function (recs) {
     if (busy) return;
     busy = true;
+    // When a script sets an element's innerHTML, its new children arrive one by one; walking them alone would put
+    // "<b>Heading.</b>" into Hindi first, and the sentence around it (a table entry for the whole innerHTML, as the first
+    // walk of the page uses) would then never match. So the element whose children changed is tried whole first.
+    var done = [];
     recs.forEach(function (m) {
-      if (m.type === "characterData") walk(m.target.parentElement);
-      else m.addedNodes.forEach(function (n) { walk(n.nodeType === 1 ? n : n.parentElement); });
+      if (m.type === "characterData") return walk(m.target.parentElement);
+      var t = m.target;
+      if (done.indexOf(t) >= 0) return;
+      if (whole(t)) { done.push(t); return; }
+      m.addedNodes.forEach(function (n) { walk(n.nodeType === 1 ? n : n.parentElement); });
     });
     obs.takeRecords();
     busy = false;

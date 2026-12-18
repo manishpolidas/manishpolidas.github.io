@@ -518,7 +518,10 @@
         if (x !== def(f) || (f.id === "year" && f.kind === "sel")) p.push(encodeURIComponent(f.id) + "=" + encodeURIComponent(f.kind === "num" ? String(TB.tax.parse(x, { dec: f.el.hasAttribute("data-dec"), neg: f.el.hasAttribute("data-neg") })) : x));
       });
       if (TB.year && yearUsed) p.push("ty=" + encodeURIComponent(TB.year()));
-      return TB.site + "/" + slug + "/" + (p.length ? "?" + p.join("&") : "");
+      // A Hindi calculator page (<html lang="hi">, built at hi/<slug>/) links to itself, not to the English page.
+      // Read from the page, not location, so a page opened offline or from a copy still links to the site.
+      var lp = document.documentElement.lang === "hi" ? "hi/" : "";
+      return TB.site + "/" + lp + slug + "/" + (p.length ? "?" + p.join("&") : "");
     }
     T.link = link;
     function text(r) {

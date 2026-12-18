@@ -13,8 +13,8 @@
 //   what-changed-for-me               ltcg, stcg (n.n2026 with less without)
 //   capital-gains-exemption-calculator  "other asset", rate "listed shares" (112A), nothing reinvested (n.taxFull); long-term only
 //   esop-tax-calculator               an Indian-listed ESOP share with no perquisite (exercise price = value), sold (n.taxSale)
-//   ask                               TB.ask.taxFor: "alone" (no other income) and "with other income" (basic exemption
-//                                     already used); compared only where those assumptions hold (see ASK below)
+//   ask                               TB.ask.taxFor: "alone" at ₹0, and "with other income" given as n.other (what the
+//                                     gain adds on top of it, the site's engine) at every other income
 // Pages left out, by design: dividend-tax-calculator and buyback-tax-calculator (no sale gain is taxed under 112A/111A;
 // a buyback is a dividend plus a capital loss), child-income-clubbing-calculator (the child's gains are clubbed with a
 // parent's income, a different question), loss-carry-forward-register, capital-gain-type-finder and which-itr-form
@@ -29,7 +29,7 @@
 //   exemption + ₹1; STCG ₹2 lakh; LTCG ₹5 lakh with a ₹2 lakh short-term loss. Every page agrees; at ₹20 lakh the
 //   figures are also worked out from the site's own rates (TB.tax.SPECIAL, TB.tax.L.cess). Then sweeps of ₹0 to ₹6 lakh
 //   in ₹5,000 steps (LTCG and STCG at ₹20 lakh, LTCG at ₹10 lakh, across the ₹12 lakh rebate line): tax never falls,
-//   and every page agrees at every step (Ask only at ₹20 lakh, see ASK_INCOMES).
+//   and every page agrees at every step.
 // Known bugs are reported as SKIP with a FIXME and don't fail the run (pattern of tests/regime_crosscheck.js); once
 // fixed, the test says so and the FIXME entry should be removed.
 //   node taxbachat/_src/tests/cg_crosscheck.js [-v]     (build first)
@@ -44,7 +44,6 @@ const SWEEP = []; for (let g = 0; g <= 600000; g += 5000) SWEEP.push(g);
 
 // Known bugs: check key -> note. The check still runs; a pass prints "FIXED?" so the entry can go.
 const FIXME = {
-  "LTCG ₹5 lakh|₹10,00,000|ask/": "FIXME: Ask's \"with other income\" figure for a ₹5 lakh long-term share gain is ₹48,750 ((₹5,00,000 − ₹1,25,000) × 12.5% + 4% cess), but with ₹10 lakh of slab income every calculator says the gain adds ₹90,350: total income goes from ₹10 lakh to ₹15 lakh, past the ₹12 lakh rebate limit, so the ₹40,000 + cess (₹41,600) of slab tax the rebate covered becomes payable too. Ask assumes only that other income fills the basic exemption and doesn't mention the rebate. (STCG ₹2 lakh on ₹10 lakh stays within ₹12 lakh, so it agrees.) Either Ask should say it assumes income above the rebate limit, or work the rebate in"
 };
 
 // ---- per-page sums, run in the page. Each takes a list of scenarios {inc, lt, st, stl} (listed long-term gain,
@@ -154,19 +153,15 @@ const PAGES = {
     const r = __R("esop-tax-calculator", { shares: 1, exp: 100, fmv: 100, exd: dt[0], sd: dt[1], sp: 100 + g, list: "in", other: s.inc, salary: 0, regime: "new" });
     return r.empty ? null : r.n.taxSale;
   }),
-  // "alone": no other income. "other": the basic exemption is already used by other income, no surcharge (ASK).
+  // "alone": no other income. "other": what the gain adds on top of the other income passed in.
   "ask/": (sc) => sc.map((s) => {
     if ((s.lt != null) === (s.st != null) || s.stl) return null;
     if (!(s.lt || s.st)) return 0;   // no gain: Ask reads the question as something else
-    const t = TB.ask.taxFor({ gain: s.lt != null ? s.lt : s.st }, s.lt != null ? "ltcg on shares" : "stcg on shares");
+    const t = TB.ask.taxFor({ gain: s.lt != null ? s.lt : s.st, other: s.inc }, s.lt != null ? "ltcg on shares" : "stcg on shares");
     const k = s.lt != null ? t.ltcg : t.stcg;
     return s.inc === 0 ? k.alone : k.other;
   })
 };
-// Ask's "with other income" figure assumes the other income fills the basic exemption, gets no rebate interplay and
-// no surcharge: it is compared at ₹10 lakh and ₹20 lakh, and "alone" at ₹0. At ₹60 lakh it is left out by design
-// (no surcharge in a one-line answer).
-const ASK_INCOMES = [0, 1000000, 2000000];
 
 (async () => {
   const { srv, base } = await serve();
@@ -219,7 +214,7 @@ const ASK_INCOMES = [0, 1000000, 2000000];
       catch (e) { errs.push(rel + ": " + e.message.split("\n")[0]); return sc.map(() => null); }
     };
     got[rel] = await call(scen);
-    for (let k = 0; k < SWEEPS.length; k++) if (rel !== "ask/" || SWEEPS[k][2] === MAIN) sw[k][rel] = await call(SWEEPS[k][1]);
+    for (let k = 0; k < SWEEPS.length; k++) sw[k][rel] = await call(SWEEPS[k][1]);
     await p.close();
   }
 
@@ -229,7 +224,6 @@ const ASK_INCOMES = [0, 1000000, 2000000];
   scen.forEach((s, i) => {
     const want = got[ref][i], line = [inr(s.inc) + " income, " + s.name + ": " + inr(want)];
     for (const rel of Object.keys(PAGES)) {
-      if (rel === "ask/" && !ASK_INCOMES.includes(s.inc)) continue;
       const v = got[rel][i];
       if (v === null) continue;
       if (rel !== ref) line.push(rel.replace(/\/$/, "") + "=" + inr(v));

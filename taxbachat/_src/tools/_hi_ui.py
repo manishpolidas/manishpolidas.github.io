@@ -678,7 +678,7 @@ P = [
      "<b>पुरानी व्यवस्था क्यों जीतती है।</b> पुरानी व्यवस्था की आपकी कटौतियाँ और छूटें आपकी आय में से $1 घटाती हैं। आपकी आय पर पुरानी व्यवस्था तब जीतने लगती है जब वे $2 से ऊपर जाएँ। इसके लिए समय पर भरे रिटर्न में पुरानी व्यवस्था चुनें।"),
     (r"^<b>Why the old regime wins\.</b> Your old-regime deductions and exemptions take " + A + r" off your income\. At your income the old regime starts to win once they pass " + A + r", and you’re " + A + r" past that\. To use it, pick the old regime in a return filed by the due date\.$",
      "<b>पुरानी व्यवस्था क्यों जीतती है।</b> पुरानी व्यवस्था की आपकी कटौतियाँ और छूटें आपकी आय में से $1 घटाती हैं। आपकी आय पर पुरानी व्यवस्था तब जीतने लगती है जब वे $2 से ऊपर जाएँ, और आप उससे $3 ऊपर हैं। इसके लिए समय पर भरे रिटर्न में पुरानी व्यवस्था चुनें।"),
-    (r"^With more than ₹10,000 still to pay after TDS, advance tax may be due: see the (<a [^>]+>)advance tax calculator(</a>)\.$",
+    (r"^With ₹10,000 or more still to pay after TDS, advance tax may be due: see the (<a [^>]+>)advance tax calculator(</a>)\.$",
      "TDS के बाद ₹10,000 से ज़्यादा भरना बाकी हो तो अग्रिम कर देय हो सकता है: $1अग्रिम कर कैलकुलेटर$2 देखें।"),
     (r"^The tax-free part of your HRA, old regime only\. The (<a [^>]+>)HRA calculator(</a>) works it out\.$",
      "आपके HRA का कर-मुक्त हिस्सा, केवल पुरानी व्यवस्था में। $1HRA कैलकुलेटर (HRA calculator)$2 इसे निकाल देता है।"),

@@ -1,6 +1,6 @@
 /* TaxBachat service worker. Scope: /taxbachat/ only. Keeps pages and files on this device so they open without a network.
    Nothing here sends anything anywhere: it only reads from this site and the copies already in this browser. */
-var CACHE = "tb-da6e92861c";
+var CACHE = "tb-893ec836b8";
 var BASE = "/taxbachat/";
 var SHELL = [
  "/taxbachat/",
@@ -11,7 +11,7 @@ var SHELL = [
  "/taxbachat/privacy/",
  "/taxbachat/assets/favicon.svg",
  "/taxbachat/assets/icon-192.png",
- "/taxbachat/assets/hi.js?v=6cabf52b",
+ "/taxbachat/assets/hi.js?v=5269d050",
  "/taxbachat/assets/home.js?v=a3b2aa12",
  "/taxbachat/assets/hub.js?v=26c9932f",
  "/taxbachat/assets/site.css?v=04709ea8",

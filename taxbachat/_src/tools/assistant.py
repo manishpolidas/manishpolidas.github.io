@@ -668,7 +668,7 @@ Q("notice", "filing", "I got an income tax notice. What should I do?",
   alt=["income tax notice reply", "143(1) intimation", "notice from income tax department", "tax notice kya karein", "mismatch notice"],
   kw="notice intimation 143 reply demand", s=["efile"])
 Q("advance-tax", "filing", "Who has to pay advance tax and when?",
-  "Anyone who will owe more than ₹10,000 of tax after TDS: 15% by 15 June, 45% by 15 September, 75% by 15 December and all of it by "
+  "Anyone who will owe ₹10,000 or more of tax after TDS: 15% by 15 June, 45% by 15 September, 75% by 15 December and all of it by "
   "15 March, or interest of 1% a month runs. Resident seniors with no business income don’t have to, and presumptive businesses pay "
   "all of it by 15 March.",
   br=["advance-tax", "advance-tax-by-15-march", "no-advance-tax-for-seniors", "one-advance-tax-payment-for-presumptive-tax"],

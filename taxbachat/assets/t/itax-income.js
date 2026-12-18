@@ -192,7 +192,7 @@
         notes.push("<b>Check the gains.</b> Before 23 July 2024, short-term gains on shares were taxed at 15%, long-term gains on shares at 10% (over ₹1 lakh in 2023-24) and other long-term gains at 20% with indexation. This calculator uses today’s rates, so for " + year + " the tax on gains may be off.");
       if (biz) notes.push("With business or professional income you can leave the new regime, and come back to it, only once. A chartered accountant can check your accounts and the right return form.");
       if (!res) notes.push("Non-residents get no rebate, no higher exemption at 60 or 80 and no 80TTB, and pay tax only on income earned in India. A tax treaty may cut the rate: see a chartered accountant.");
-      if (due >= 10000 && !g("adv") && year === "2026-27") notes.push("With more than ₹10,000 still to pay after TDS, advance tax may be due: see the <a href=\"" + TB.base + "advance-tax-calculator/\">advance tax calculator</a>.");
+      if (due >= 10000 && !g("adv") && year === "2026-27") notes.push("With ₹10,000 or more still to pay after TDS, advance tax may be due: see the <a href=\"" + TB.base + "advance-tax-calculator/\">advance tax calculator</a>.");
       if (lint > 2e5 && letOut < -2e5 && best === "old") notes.push("In the old regime only ₹2 lakh of a house property loss comes off other income this year. The rest can be carried forward for eight years if you file on time.");
 
       var csv = [["", "New regime", "Old regime"]].concat(trows.map(function (x) { return [T.strip(x[0]), x[1], x[2]]; }), [foot]);

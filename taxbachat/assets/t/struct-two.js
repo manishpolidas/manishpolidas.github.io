@@ -4,8 +4,7 @@
   var K = function (n) { return Math.round(n); };
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
-  // Advance tax instalments of tax year 2026-27: date, share of the tax due, months of interest on a miss.
-  var INST = [["2026-06-15", 0.15, 3], ["2026-09-15", 0.45, 3], ["2026-12-15", 0.75, 3], ["2027-03-15", 1, 1]];
+  var I = TB.itax, YEAR = "2026-27", PL = I.plan(YEAR);   // advance tax dates and interest rules: itax-lib.js
   var DUE = "2027-07-31";   // due date of the return for salaried people
 
   function taxOn(v, rg, sal, share) {
@@ -16,20 +15,24 @@
 
   function parts(iso) { var a = iso.split("-"); return { y: +a[0], m: +a[1], d: +a[2] }; }
 
-  // Interest if the whole shortfall B is paid on one day: sections 234C and 234B (now 425 and 424), and 234A (now 423).
+  // Interest if the whole shortfall B is paid on one day: sections 234C and 234B (now 425 and 424), and 234A (now 423),
+  // worked by TB.itax as on the interest calculator: each shortfall rounded down to ₹100, 1% a month or part of one.
   function interest(B, iso, applies) {
     var out = { c: 0, b: 0, a: 0, months: 0 };
     if (!applies || B <= 0) return out;
-    var d = parts(iso);
-    var advance = iso <= "2027-03-31";
-    INST.forEach(function (x) {
-      var paid = advance && iso <= x[0];
-      if (!paid) out.c += 0.01 * x[2] * x[1] * B;
-    });
-    if (!advance) {
-      out.months = S.monthsInclusive(2027, 4, d.y, d.m);
-      out.b = 0.01 * out.months * B;
-      if (iso > DUE) out.a = 0.01 * S.monthsInclusive(2027, 8, d.y, d.m) * B;
+    var paid = [0, 0, 0, 0, 0];
+    if (iso <= PL.last) {
+      // Advance tax: the first window the payment falls in (by 15 June ... 16 to 31 March).
+      var k = 0;
+      while (k < 4 && iso > PL.all[k].iso) k++;
+      paid[k] = B;
+    }
+    out.c = I.i234c({ year: YEAR, due: B, paid: paid }).total;
+    if (iso > PL.last) {
+      var b = I.i234b({ year: YEAR, assessed: B, adv: 0, sat: B, satDate: iso, end: iso });
+      out.b = b.total;
+      out.months = b.parts.length ? b.parts[0].months : 0;
+      out.a = I.i234a({ tax: B, due: DUE, filed: iso }).total;
     }
     return out;
   }
@@ -110,7 +113,7 @@
       r.lines.forEach(function (l) { if (l[0] !== "Salary") work.push([l[0], "", l[1]]); });
       work.push(["Less TDS by employer 1", "", -v.tds1], ["Less TDS by employer 2", "", -v.tds2], [short >= 0 ? "Shortfall" : "Extra TDS to be refunded", "", Math.abs(short)]);
       if (applies) {
-        work.push(["Interest under 234C (now 425)", "1% a month on the part of each advance-tax instalment that was missed", K(it.c)]);
+        work.push(["Interest under 234C (now 425)", "1% a month on the part of each advance-tax instalment that was missed, rounded down to ₹100", K(it.c)]);
         if (it.b) work.push(["Interest under 234B (now 424)", it.months + " month" + (it.months === 1 ? "" : "s") + " at 1% from 1 April 2027", K(it.b)]);
         if (it.a) work.push(["Interest under 234A (now 423)", "1% a month from the due date, 31 July 2027", K(it.a)]);
       }

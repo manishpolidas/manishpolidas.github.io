@@ -164,7 +164,7 @@ GUIDES = [
             ["Start a vesting record: for each vest or ESPP purchase, the date, the number of shares, the value "
              "payroll used and the tax withheld."],
             ["15 June: first advance tax instalment, 15% of the year’s tax, if sales of shares or dividends will "
-             "leave you owing more than ₹10,000 after TDS. See [[advance-tax]]."],
+             "leave you owing ₹10,000 or more after TDS. See [[advance-tax]]."],
             ["Check your payslip shows the tax on any vest this quarter.",
              "Last year’s return, with Schedule FA, if you haven’t filed it yet."],
             ["Check AIS for dividends and share sales it already knows about. See [[check-ais-and-form-26as]]."],
@@ -398,7 +398,7 @@ GUIDES = [
                 "Request the PF transfer online with Form 13 and check the passbook shows the old balance. See "
                 "[[transfer-epf-when-changing-jobs]]."]),
             ("15 December and 15 March", "2026-12 2027-03", [
-                "If TDS from both jobs will fall more than ₹10,000 short, pay advance tax to cut the interest. See "
+                "If TDS from both jobs will fall ₹10,000 or more short, pay advance tax to cut the interest. See "
                 "[[advance-tax-by-15-march]]."]),
             ("January to March 2027", "2027-01 2027-02 2027-03", [
                 "Proofs to the new employer by its deadline; old-regime savings by 31 March. See [[section-80c]]."]),
@@ -578,7 +578,7 @@ GUIDES = [
              "consultancy, 44ADA lets you declare half the receipts as profit with no books, next to your salary. "
              "See [[presumptive-tax-for-professionals]]."),
             ("Pay advance tax on it", "Over ₹10,000 a year",
-             "If the tax on side income, after any TDS by clients, is more than ₹10,000 for the year, pay advance "
+             "If the tax on side income, after any TDS by clients, is ₹10,000 or more for the year, pay advance "
              "tax: in one go by 15 March on 44ADA, or in four instalments otherwise. See "
              "[[one-advance-tax-payment-for-presumptive-tax]] and [[advance-tax]]."),
             ("The regime choice gets stickier", "Once in a lifetime",
@@ -1510,7 +1510,7 @@ GUIDES = [
             ["Renew rent agreements in writing. Three or more homes? Decide which two count as self-occupied. See "
              "[[two-self-occupied-homes]]."],
             ["Pay property tax: it counts in the year you pay it. See [[municipal-taxes-on-a-rented-home]]."],
-            ["15 June: 15% of the year’s tax if rent leaves more than ₹10,000 to pay. See [[advance-tax]]."],
+            ["15 June: 15% of the year’s tax if rent leaves ₹10,000 or more to pay. See [[advance-tax]]."],
             ["File last year’s return by 31 July."],
             ["Ask your lender for a provisional interest certificate."],
             ["15 September: 45%."],

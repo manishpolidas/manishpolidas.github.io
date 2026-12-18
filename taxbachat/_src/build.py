@@ -2071,6 +2071,29 @@ STALE_TEXT = [
     ("home_prompt", "build.py home_prompt(): breaks for tax year 2026-27, many end on 31 March 2027", "2027-03-31"),
     ("adv-core.js", "static/t/adv-core.js: months left and the revised-return line for tax year 2026-27", "2027-03-31"),
     ("biz-common.js", "static/t/biz-common.js: instalment dates roll with the year; the tax worked out is 2026-27's", "2027-03-31"),
+    # Filing season for tax year 2026-27: JS wording that switches by itself the day after its date (India time). Check it
+    # reads right after the switch, then move these on to tax year 2027-28.
+    ("fguide-lib.js", "static/t/fguide-lib.js: 2026-27 forms note switches to 'check the e-filing portal for the forms for 2026-27': confirm the forms are out", "2027-03-31"),
+    ("biz-freelancer.js", "static/t/biz-freelancer.js: 'Advance tax, all by 15 March 2027' switches to 'was due by 15 March 2027'", "2027-03-15"),
+    ("biz-presumptive.js", "static/t/biz-presumptive.js: 'All by 15 March 2027 on presumptive tax' switches to 'Was due by 15 March 2027'", "2027-03-15"),
+    ("fguide-lib.js", "static/t/fguide-lib.js: step 'File by 31 July 2027' switches to the late-return step (until 31 December 2027)", "2027-07-31"),
+    ("sim.js", "static/sim.js: 'choose it when you file by 31 July 2027' switches to the past form", "2027-07-31"),
+    ("adv-core.js", "static/t/adv-core.js nextDate(): 'Your 2026-27 return is due' switches to 'was due on 31 July 2027'", "2027-07-31"),
+    ("pay-first.js", "static/t/pay-first.js: 'The deadline is 31 July 2027' and 'File your return by 31 July 2027' switch to the late-return form", "2027-07-31"),
+    ("qw-march.js", "static/t/qw-march.js: '(usually due 31 July 2027)' switches to the late-return form", "2027-07-31"),
+    ("itax-advance.js", "static/t/itax-advance.js: 'by 31 July 2027, and no interest runs' and 'by the time you file on 31 July/August 2027' switch", "2027-07-31"),
+    ("struct-two.js", "static/t/struct-two.js: pay-date table row '31 July 2027, the due date' and 234A row (labels of fact; no switch)", "2027-07-31"),
+    ("family-returns", "tools/family_returns.py: due-date rows for tax year 2026-27 (31 July to 31 December 2027); lint only", "2027-07-31"),
+    ("guides", "tools/guides.py: guide steps 'File by 31 July 2027' / 'by 31 August 2027'; lint only", "2027-07-31"),
+    ("fguide-lib.js", "static/t/fguide-lib.js: business step 'File by 31 August 2027' switches to the audit / late-return step", "2027-08-31"),
+    ("biz-common.js", "static/t/biz-common.js B.fileBy(): 'by 31 August 2027' (freelancer, presumptive) switches to the late-return form", "2027-08-31"),
+    ("biz-audit.js", "static/t/biz-audit.js: 'Return due 31 August 2027' rows and note switch to 'was due'", "2027-08-31"),
+    ("trade-lib.js", "static/t/trade-lib.js: 'file your return by 31 August 2027 to keep it' and the ITR-3 row switch", "2027-08-31"),
+    ("guides", "tools/guides.py: guide steps 'by 31 August 2027'; lint only", "2027-08-31"),
+    ("biz-audit.js", "static/t/biz-audit.js and trade-lib.js: 'Form 26 by 30 September 2027' switches to 'was due'", "2027-09-30"),
+    ("biz-audit.js", "static/t/biz-audit.js, biz-common.js, trade-lib.js: '31 October 2027' (audit cases) switches to 'was due'", "2027-10-31"),
+    ("fguide-lib.js", "static/t/fguide-lib.js, biz-common.js, pay-first.js, trade-lib.js, adv-core.js: late-return wording 'until 31 December 2027'", "2027-12-31"),
+    ("calendar", "tools/tax_calendar.py: the 2027 rows run to the late return on 31 December 2027; add 2028 rows; lint only", "2027-12-31"),
 ]
 
 

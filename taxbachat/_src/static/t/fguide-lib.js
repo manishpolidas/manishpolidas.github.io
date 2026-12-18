@@ -11,6 +11,8 @@
    on the e-filing portal's ITR-1 and ITR-4 FAQs on 17 December 2026. Links: A("slug") is a calculator or page, B("slug") a break; filing_guide.py checks both. */
 (function () {
   var TB = window.TB, T = TB.T, F = (TB.fguide = {});
+  // Dated text: true once an India-time date is past (site.js TB.daysLeft); the wording switches the day after.
+  var gone = function (iso) { return !!(TB.daysLeft && TB.daysLeft(iso) < 0); };
   var BASE = "/taxbachat/", PORTAL = "https://www.incometax.gov.in/iec/foportal/";
   var A = function (slug, text) { return '<a href="' + BASE + slug + '/">' + text + "</a>"; };
   var B = A;
@@ -104,7 +106,8 @@
     } else change = "Short-term gains, over ₹1.25 lakh of long-term gains on shares, other capital gains, crypto, a third house, assets abroad, income above ₹50 lakh or keeping regular accounts would mean ITR-3.";
 
     var notes = [
-      "These rules come from the return forms notified on 30 March 2026 for income of 2025-26. Returns for tax year 2026-27 are filed in 2027 on new forms under the Income-tax Rules, 2026, which aren’t out yet: check them when they’re released.",
+      "These rules come from the return forms notified on 30 March 2026 for income of 2025-26. Returns for tax year 2026-27 are filed in 2027 on new forms under the Income-tax Rules, 2026" +
+        (gone("2027-03-31") ? ": check the e-filing portal for the forms for 2026-27." : ", which aren’t out yet: check them when they’re released."),
       "Under the Income-tax Act, 2025 the return is filed under section 263 (the old 139), and on the e-filing portal you pick a tax year instead of an assessment year."
     ];
     if (bizAny) notes.push("With business income the new regime applies unless you choose the old regime in a return filed by the due date (Form 10-IEA under the old rules; the choice is now made in the return itself), and you can switch back only once.");
@@ -240,9 +243,15 @@
       "With no business income you choose in the return itself, filed by the due date; a late return is taxed in the new regime. ") + "Work out your tax both ways with the " + A("old-vs-new", "old vs new regime calculator") + ".");
     s("s-bank", "Pre-validate your bank account", "On the " + P + ": My Profile, then My Bank Account. Only a validated account can be named for a refund, so do it before you file. A validated account can also generate an EVC to verify your return.");
     s("s-pay", "Pay any tax due before you file", "If your tax is more than your TDS and advance tax, pay the rest through e-Pay Tax on the portal as self-assessment tax for tax year 2026-27, then enter the challan in your return. Filing with tax still unpaid can make the return defective and adds interest.");
-    s("s-file", "File by " + (biz ? "31 August 2027" : "31 July 2027"), "On the portal: e-File, then Income Tax Returns, then File Income Tax Return, choosing tax year 2026-27. " +
-      (biz ? "With business income it is due on 31 August 2027, or 31 October 2027 if your accounts need a tax audit." : "It is due on 31 July 2027.") +
-      " A late return is possible until 31 December 2027, with a fee. Not sure which form? " + A("which-itr-form", "Find your ITR form") + ".");
+    // From the day after the due date (1 August, or 1 September with business income) the step is about a late return.
+    var late = gone(biz ? "2027-08-31" : "2027-07-31"), audOpen = biz && !gone("2027-10-31");
+    s("s-file", !late ? "File by " + (biz ? "31 August 2027" : "31 July 2027") : audOpen ? "File by 31 October 2027 with a tax audit, or late by 31 December 2027" : "File a late return by 31 December 2027",
+      "On the portal: e-File, then Income Tax Returns, then File Income Tax Return, choosing tax year 2026-27. " +
+      (!late ? (biz ? "With business income it is due on 31 August 2027, or 31 October 2027 if your accounts need a tax audit." : "It is due on 31 July 2027.") +
+        " A late return is possible until 31 December 2027, with a fee." :
+        (audOpen ? "The 31 August 2027 due date has passed; it is 31 October 2027 if your accounts need a tax audit. Otherwise you" : "The due date has passed. You") +
+        " can still file a late return until 31 December 2027, with a fee of ₹1,000, or ₹5,000 if your income is over ₹5 lakh.") +
+      " Not sure which form? " + A("which-itr-form", "Find your ITR form") + ".");
     s("s-ver", "E-verify within 30 days", "Use an Aadhaar OTP, net banking, or an EVC from your pre-validated bank or demat account, or post the signed ITR-V to the CPC in Bengaluru so it arrives within 30 days. Verify late and the return counts as filed on the day you verify; never verify it and it doesn’t count at all.");
     s("s-after", "Watch for the intimation and your refund", "After processing, the department emails an intimation (under section 143(1), now 270). If it proposes a change, you have 30 days to reply. Track any refund on the portal.");
     s("s-keep", "Keep your proofs", "Returns go in without attachments, so keep the receipts, certificates and statements in case the department asks for them.");

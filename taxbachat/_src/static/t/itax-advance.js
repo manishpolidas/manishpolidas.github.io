@@ -49,7 +49,8 @@
       if (res && age >= 60 && !business) return Object.assign(base, {
         verdict: "No advance tax <em>for you</em>",
         sub: "Residents aged 60 or more with no business or professional income don’t pay advance tax. Pay the " + money(net) +
-          " as self-assessment tax before you file, by 31 July 2027, and no interest runs.",
+          (TB.daysLeft && TB.daysLeft("2027-07-31") < 0 ? " as self-assessment tax before you file. The due date, 31 July 2027, has passed: interest for a late return (234A, now 423) applies to tax left unpaid after it." :
+          " as self-assessment tax before you file, by 31 July 2027, and no interest runs."),
         work: head.concat([["Resident, 60 or older, no business income?", "Then advance tax doesn’t apply, and nor does interest for missing it", "Yes"]]),
         hint: "<b>File on time.</b> Interest for a late return (234A, now 423) still applies to tax left unpaid after the due date.",
         n: { net: net, payNext: 0, fixed: 0, paid: have, skip: 0, due: net - have }
@@ -93,7 +94,8 @@
       if (fixed) hint = "<b>Interest already due: " + money(fixed) + ".</b> You were short at " + c.rows.filter(function (x) { return x.iso < today && x.interest; })
         .map(function (x) { return X.words(x.iso); }).join(", ").replace(/, ([^,]*)$/, " and $1") + ". That interest under 234C is fixed now and is paid with your tax when you file; paying on time from here keeps it from growing.";
       else if (skip > 0 && left > 0) hint = "<b>Skipping costs.</b> If you pay nothing more this year, interest would come to about " + money(skip) +
-        " by the time you file on " + (business ? "31 August" : "31 July") + " 2027.";
+        (TB.daysLeft && TB.daysLeft(business ? "2027-08-31" : "2027-07-31") < 0 ? " by the due date, " + (business ? "31 August" : "31 July") + " 2027, and interest of 1% a month runs until you pay." :
+        " by the time you file on " + (business ? "31 August" : "31 July") + " 2027.");
       if (fixed && skip > fixed && left > 0) hint += " Paying nothing more would take it to about " + money(skip) + ".";
 
       var notes = [

@@ -236,3 +236,12 @@ Also built: the 8-step salary tax planner (pro-*), Fill from your documents, Sen
 - JS: biz-common.js instalment dates now roll with the tax year (15 June 2027 … 15 March 2028 after 31 March); biz-cashflow passes the year; adv-core.js notes the year has ended. No tax arithmetic changed.
 - The copy-paste prompt (textarea) reworded to be right before and after the date.
 - Lint covers these; tests/stale_dates.js checks 20 Mar and 2 Apr 2027 on 12 pages.
+
+### Round 37 (2026-12-18)
+- Filing season (from 1 April 2027): a site-wide strip "Tax year 2026-27 has ended. These calculators use the 2026-27 rules — use them to file your 2026-27 return (due 31 July 2027; 31 August 2027 with business income without audit). Rates for 2027-28 have not been added yet." (also in Hindi); year picker's first option reads "2026-27 (file now)"; value unchanged. Config NEXT_YEAR_RATES=False removes the strip once 2027-28 slabs are added. Due dates now constants in tools/filing_guide.py.
+- Fixed site.js dated(): an element with both start and end dates could show before its start.
+- Dated JS text switches after its date (India time): filing guide's filing step (late return to 31 Dec 2027 with the existing fee text), forms note after 31 Mar, simulator and deduction checker after 31 July, business tools (15 March advance tax, 31 Aug / 30 Sep / 31 Oct dates), pay-first, qw-march, itax-advance. No arithmetic changed; wording reused from the site.
+- Lint: 21 more STALE_TEXT rows through 31 Dec 2027 (incl. lint-only rows for family_returns.py, guides.py, tax_calendar.py 2027 rows, struct-two.js).
+- Kept: the NSC example's "2027-28 ₹7,700" line (interest a deposit earns that year, not a 2027-28 rate), allowlisted in the test.
+- New tests: filing_season.js, filing_dates.js.
+- Rejected: placeholder or estimated 2027-28 slabs; auto-switching the default year to 2027-28.

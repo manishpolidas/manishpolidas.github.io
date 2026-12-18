@@ -62,9 +62,10 @@
       if (K === "fo") notes.push("F&O turnover is the total of the profit or loss on each trade, ignoring minus signs. File by the due date to carry a loss forward.");
       if (!hasP && scope) notes.push("Enter the profit you will declare to check the lower-profit rule; until then the presumptive " + T.money(deemed) + " is assumed.");
 
-      var rows = level ? [["Audit report (Form 26) due", "30 September 2027"], ["Return due", "31 October 2027"],
+      var was = function (iso) { return B.gone(iso) ? " was due" : " due"; };
+      var rows = level ? [["Audit report (Form 26)" + was("2027-09-30"), "30 September 2027"], ["Return" + was("2027-10-31"), "31 October 2027"],
         ["Fee if the report is up to a month late", 75000], ["Fee after that", 150000]] :
-        [["Return due", "31 August 2027"], ["Books of account", lower ? "Needed for what you declare" : scope ? "Not needed on the presumptive scheme" : "Check section 62’s limits"]];
+        [["Return" + was("2027-08-31"), "31 August 2027"], ["Books of account", lower ? "Needed for what you declare" : scope ? "Not needed on the presumptive scheme" : "Check section 62’s limits"]];
 
       var table = { head: ["Test", "You", "Rule", "Result"], rows: [
         [prof ? "Gross receipts" : "Turnover", turn, "Audit above " + T.lakh(lim), overT ? "Over" : "Within"],
@@ -90,7 +91,7 @@
         table: table,
         hint: hints.join(" "),
         notes: notes.concat([level ? "The audit is by a chartered accountant in practice, filed on the e-filing portal before your return." :
-          "A return for a business or profession without an audit is due by 31 August 2027."]),
+          (B.gone("2027-08-31") ? "A return for a business or profession without an audit was due by 31 August 2027; " + B.LATE + "." : "A return for a business or profession without an audit is due by 31 August 2027.")]),
         work: work,
         n: { audit: level, over: overT ? 1 : 0, scope: scope ? 1 : 0, deemed: deemed, ti: ti, limit: lim },
         share: (level === 2 ? "I need a tax audit for 2026-27." : level === 1 ? "I probably need a tax audit for 2026-27." : "I don’t need a tax audit for 2026-27.") + " " + T.strip(reason),

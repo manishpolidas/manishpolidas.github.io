@@ -57,7 +57,7 @@
         sub = "Filled up, the old regime costs " + T.money(full) + " against " + T.money(newT) + " in the new regime, " + T.money(gap) + " less." + (v.regime === "new" ? " You said the new regime: switch your choice when you file or tell your employer." : "");
       }
       var count = closed
-        ? "<p class=\"qw-cd\"><b>31 March 2027 has passed.</b> Money paid or invested by 31 March counts even if you tell your employer late: claim it in your return (usually due 31 July 2027), with the receipts. Nothing paid in April or later counts for 2026-27. Start the next year’s plan in April.</p>"
+        ? "<p class=\"qw-cd\"><b>31 March 2027 has passed.</b> Money paid or invested by 31 March counts even if you tell your employer late: claim it in your return (" + (TB.daysLeft && TB.daysLeft("2027-07-31") < 0 ? "due 31 July 2027; a late return is possible until 31 December 2027, with a fee" : "usually due 31 July 2027") + "), with the receipts. Nothing paid in April or later counts for 2026-27. Start the next year’s plan in April.</p>"
         : "<p class=\"qw-cd\"><b>" + (days === 0 ? "Last day today" : days + " day" + (days === 1 ? "" : "s") + " left") + "</b> until 31 March 2027, the last day for tax year 2026-27.</p>";
       var ways = rows.filter(function (r) { return r.room > 0; }).map(function (r) {
         return "<li><b>" + WAYS[r.k][0] + " (" + T.money(r.room) + " left).</b> " + WAYS[r.k][1] + "</li>";

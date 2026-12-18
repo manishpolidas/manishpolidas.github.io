@@ -4,6 +4,15 @@
 (function () {
   var TB = window.TB;
   var B = (TB.biz = TB.biz || {});
+  // Dated text for tax year 2026-27's return: true once an India-time date is past (site.js TB.daysLeft).
+  B.gone = function (iso) { return !!(TB.daysLeft && TB.daysLeft(iso) < 0); };
+  B.LATE = "a late return is possible until 31 December 2027, with a fee of ₹1,000, or ₹5,000 if your income is over ₹5 lakh";
+  // "by 31 August 2027" (with audit: "... or by 31 October 2027 with an audit") until 31 August 2027, then the late-return form.
+  B.fileBy = function (audit) {
+    if (!B.gone("2027-08-31")) return "by 31 August 2027" + (audit ? " or by 31 October 2027 with an audit" : "");
+    if (audit && !B.gone("2027-10-31")) return "by 31 October 2027 with an audit; without one the 31 August 2027 due date has passed, and " + B.LATE;
+    return "late: the due date has passed, and " + B.LATE;
+  };
   var MON = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
     "November", "December"];
 

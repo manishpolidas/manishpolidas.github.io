@@ -10,6 +10,8 @@
   var off = {};
   var money = function (n) { return TB.inr(n, true); };
   var yr = function () { return TB.year ? TB.year() : "2026-27"; };
+  // Dated text: true once an India-time date is past (site.js TB.daysLeft); the wording switches the day after.
+  var gone = function (iso) { return !!(TB.daysLeft && TB.daysLeft(iso) < 0); };
   var MEAL = 52800, PHONE = 24000, GIFTS = 14999, RET_CAP = 750000;
 
   function given(id) { return F[id].value.trim() !== ""; }
@@ -244,7 +246,8 @@
     else if (show) {
       if (win === "old") hint = "<b>The old regime wins by " + money(N.tax - O.tax) + "</b>" +
         (O.cost ? ", but only with " + money(O.cost) + " of new investments and premiums this year." : ".") +
-        " Tell your employer at the start of the year, or choose it when you file by 31 July 2027.";
+        (gone("2027-07-31") ? " Tell your employer at the start of the year, or choose it in your return. The due date, 31 July 2027, has passed; a late return is taxed in the new regime." :
+          " Tell your employer at the start of the year, or choose it when you file by 31 July 2027.");
       else if (O.tax > N.tax) hint = "<b>The new regime wins by " + money(O.tax - N.tax) + "</b>, even with every old-regime step you ticked. " +
         "Skip investing just for tax; the pay switches below are what help.";
       else hint = "<b>Both regimes cost the same</b> with these steps.";

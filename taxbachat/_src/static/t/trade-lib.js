@@ -24,6 +24,9 @@
   var ORDERS = [["other", "stcg", "ltcg"], ["stcg", "other", "ltcg"], ["other", "ltcg", "stcg"],
     ["stcg", "ltcg", "other"], ["ltcg", "other", "stcg"], ["ltcg", "stcg", "other"]];
   var DUE = "31 August 2027", DUE_AUDIT = "31 October 2027";
+  // Dated text: true once an India-time date is past (site.js TB.daysLeft); the wording switches the day after.
+  var gone = function (iso) { return !!(TB.daysLeft && TB.daysLeft(iso) < 0); };
+  var LATE = "a late return is possible until 31 December 2027, with a fee of ₹1,000, or ₹5,000 if your income is over ₹5 lakh";
   // Advance tax dates for 2026-27: label, date, share of the year's tax paid by then, short label for the table.
   L.DATES = [["15 June 2026", "2026-06-15", 0.15, "15 Jun 2026"], ["15 September 2026", "2026-09-15", 0.45, "15 Sep 2026"],
     ["15 December 2026", "2026-12-15", 0.75, "15 Dec 2026"], ["15 March 2027", "2027-03-15", 1, "15 Mar 2027"]];
@@ -170,7 +173,7 @@
       if (spec) {
         verdict = "Your intraday loss of <em>" + M(lossAmt) + "</em> carries forward";
         sub = "A speculative loss offsets only speculative profit, so it can’t reduce your salary, other income" +
-          (otherNet > 0 ? " or F&O profit" : "") + ". Use it against intraday profit in the next four years; file your return by " + DUE + " to keep it.";
+          (otherNet > 0 ? " or F&O profit" : "") + ". Use it against intraday profit in the next four years; " + (gone("2027-08-31") ? "only a return filed by the due date, " + DUE + ", keeps it, and that date has passed." : "file your return by " + DUE + " to keep it.");
       } else if (saved) {
         verdict = "Your F&O loss saves <em>" + M(saved) + "</em> this year";
         sub = M(me.setoff) + " of it is set off against your " + words(tgt) + (me.cfBiz ? ", and " + M(me.cfBiz) +
@@ -178,7 +181,7 @@
       } else if (me.cfBiz) {
         verdict = (me.setoff ? "<em>" + M(me.cfBiz) + "</em> of your F&O loss carries forward" : "Your F&O loss of <em>" + M(lossAmt) + "</em> carries forward");
         sub = "A business loss can’t be set off against salary. Use it against business income, F&O and intraday profit included, " +
-          "in the next eight years; file your return by " + DUE + " to keep it.";
+          "in the next eight years; " + (gone("2027-08-31") ? "only a return filed by the due date, " + DUE + ", keeps it, and that date has passed." : "file your return by " + DUE + " to keep it.");
       } else {
         verdict = "Your F&O loss is used up, but saves no tax";
         sub = "The law sets it off against your " + words(tgt) + ", which wasn’t taxed anyway, so nothing is left to carry forward.";
@@ -193,7 +196,7 @@
       [cap(what) + (net < 0 ? " loss" : " profit") + " after expenses", Math.abs(net)],
       ["Turnover for the tax audit test", bk.turnover],
       ["Tax audit", aud.need ? (aud.why === "turnover" ? "Needed: turnover over " + aud.limWords : "Likely: see below") : "Not needed"],
-      ["Return", "ITR-3, by " + due],
+      ["Return", gone(aud.need ? "2027-10-31" : "2027-08-31") ? "ITR-3, due by " + due + ", which has passed; " + LATE : "ITR-3, by " + due],
       me.cfSpec ? ["Speculative loss to carry forward, four years", me.cfSpec] : null,
       me.cfBiz ? ["Business loss to carry forward, eight years", me.cfBiz] : null,
       adv.need ? (adv.next ? ["Advance tax to pay by " + adv.next.label, adv.now || "Paid up"] : ["Advance tax still to pay", adv.now || "Paid up"]) :
@@ -254,7 +257,9 @@
     // ---------------------------------------------------------------- hints and notes
     if (aud.need && aud.why === "turnover")
       hints.push("<b>Tax audit needed.</b> Your business turnover of " + M(aud.t) + " is above the " + aud.limWords + " limit. A chartered " +
-        "accountant audits your accounts and files Form 26 by 30 September 2027, and your return is due by " + DUE_AUDIT + ".");
+        (gone("2027-10-31") ? "accountant audits your accounts; Form 26 was due by 30 September 2027 and your return by " + DUE_AUDIT + "." :
+        gone("2027-09-30") ? "accountant audits your accounts; Form 26 was due by 30 September 2027, and your return is due by " + DUE_AUDIT + "." :
+        "accountant audits your accounts and files Form 26 by 30 September 2027, and your return is due by " + DUE_AUDIT + "."));
     if (aud.need && aud.why === "presumptive")
       hints.push("<b>A tax audit is likely.</b> You used presumptive tax in the last five years and now declare less than 6% of your " +
         what + " turnover as profit, with income above the basic exemption. See a chartered accountant: you need an audit, and you can’t " +

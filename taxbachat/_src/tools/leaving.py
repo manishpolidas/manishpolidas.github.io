@@ -262,6 +262,7 @@ def tools(ui):
         example={"emp": "pvt", "lastday": "2026-12-11", "gross": "100000", "basic": "40000", "dpaid": "11", "dmonth": "31", "years": "10",
                  "leaveD": "20", "grat": "230769", "nreq": "90", "nserved": "60", "nbasis": "basic", "pf": "4800", "pt": "200",
                  "sal": "2000000", "tds": "190000", "regime": "new", "age": "35"},
+        next=[("gratuity-calculator", "Gratuity calculator"), ("leave-encashment-calculator", "Leave encashment calculator"), ("epf-withdrawal-tax-calculator", "Tax on an EPF withdrawal")],
         related=["gratuity", "leave-encashment", "retrenchment-compensation", "voluntary-retirement-compensation",
                  "relief-for-salary-arrears", "professional-tax-deduction"],
         who=["salaried"],

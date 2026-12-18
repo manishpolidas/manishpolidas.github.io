@@ -1,5 +1,5 @@
 // "What next" links under a calculator's result (build.py next_links, tools.js paint): hidden while there is no
-// result, shown once there is one, every link resolves, shown once only; the Hindi HRA page has the heading in Hindi,
+// result, shown once there is one, every link resolves, shown once only; the Hindi HRA and income tax pages have the heading in Hindi,
 // and a tool with its own next steps gets no second block.
 //   node taxbachat/_src/tests/next_links.js   (build first)
 const fs = require("fs"), path = require("path");
@@ -9,7 +9,8 @@ const SITE = path.resolve(__dirname, "../..");
 const TOOLS = JSON.parse(fs.readFileSync(path.join(SITE, "tools.json"), "utf8")).tools;
 const EX = Object.fromEntries(TOOLS.map((t) => [t.slug, t.example || {}]));
 const CASES = ["gratuity-calculator", "leave-encashment-calculator", "epf-calculator", "ppf-calculator", "nps-calculator",
-  "hra-calculator", "home-loan-tax-calculator", "hi/hra-calculator"];
+  "hra-calculator", "home-loan-tax-calculator", "hi/hra-calculator",
+  "in-hand-salary-calculator", "presumptive-tax-calculator", "full-and-final-settlement-calculator", "hi/income-tax-calculator"];
 
 (async () => {
   const { srv, base } = await serve();
@@ -46,7 +47,7 @@ const CASES = ["gratuity-calculator", "leave-encashment-calculator", "epf-calcul
   }
   // Tools that render their own next steps, or name none, get no generic block.
   const page = await browser.newPage();
-  for (const rel of ["share-capital-gains-calculator", "income-tax-calculator"]) {
+  for (const rel of ["share-capital-gains-calculator", "interest-234-calculator"]) {
     await page.goto(base + rel + "/");
     ok(await page.locator("#tnext").count() === 0, rel + ": has a What next block");
   }

@@ -72,6 +72,7 @@ def optimiser(ui):
         script="t/struct-optimiser.js",
         scripts=["t/struct-common.js"],
         example={"ctc": "3000000", "regime": "new", "city": "metro"},
+        next=[("in-hand-salary-calculator", "Your in-hand salary"), ("employer-nps-calculator", "Employer NPS contribution"), ("old-vs-new", "Old regime or new?")],
         related=["employer-nps-contribution", "meal-vouchers", "gifts-from-your-employer", "phone-and-internet-bills",
                  "hra-exemption", "leave-travel-allowance", "car-from-your-employer", "standard-deduction"],
         sections=[

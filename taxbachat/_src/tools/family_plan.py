@@ -297,6 +297,7 @@ def _huf(ui):
         form=form, script="t/fam-huf.js", css=CSS,
         example={"rent": "600000", "oth": "100000", "c80": "150000", "d80": "25000", "k_inc": "2400000", "k_reg": "new"},
         who=["highearner", "inv", "parent"],
+        next=[("gift-tax-calculator", "Tax on gifts to the HUF"), ("income-tax-calculator", "Your own income tax"), ("which-itr-form", "Which ITR form?")],
         related=["huf-as-a-separate-taxpayer", "avoid-clubbing-with-your-spouse", "gifts-from-relatives", "section-80c", "health-insurance-80d"],
         empty="Enter the HUF’s income to see its tax.",
         assume="It treats the HUF as a resident with no capital gains or business income, and the karta as a resident under 60. An HUF gets no rebate under section 156 and no standard deduction.",

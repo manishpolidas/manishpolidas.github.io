@@ -170,6 +170,7 @@ def _itax(ui):
         assume="For an individual, with figures for the whole year. Gains are after this year’s losses. Interest "
                "for paying late, losses brought forward, agricultural income and the ₹7.5 lakh ceiling on employer "
                "retirement contributions are left out.",
+        next=[("tax-saving-plan", "Plan your tax saving"), ("which-itr-form", "Which ITR form?"), ("advance-tax-calculator", "Work out your advance tax")],
         related=["choose-the-cheaper-regime", "standard-deduction", "rebate-87a-new-regime", "hra-exemption",
                  "section-80c", "employer-nps-contribution", "home-loan-interest-24b",
                  "house-property-loss-against-salary", "savings-interest-80tta", "ltcg-exemption-on-shares",
@@ -304,6 +305,7 @@ def _advance(ui):
         assume="Assumes your estimate of the year’s tax is right; if your income changes, work it out again and adjust "
                "the next instalment.",
         css=".itax-cal{margin:16px 0 0}.itax-cal small{display:block;margin-top:6px;font-size:13px;color:var(--muted)}",
+        next=[("advance-tax-payment-log", "Log your advance tax payments"), ("interest-234-calculator", "Interest for paying late"), ("income-tax-calculator", "Income tax calculator")],
         related=["advance-tax", "advance-tax-by-15-march", "no-advance-tax-for-seniors",
                  "one-advance-tax-payment-for-presumptive-tax", "pay-self-assessment-tax-before-filing",
                  "presumptive-tax-for-professionals"],

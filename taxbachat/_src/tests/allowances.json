@@ -45,6 +45,10 @@
     {"name": "HRA but no rent: all 3,00,000 taxed",
      "in": {"basic": 600000, "hra": 300000}, "expect": {"n.ex": 0, "n.taxed": 300000, "hint": "~No rent"}},
     {"name": "13 months in a year is refused",
-     "in": {"basic": 600000, "hra": 300000, "rent": 300000, "months": 13}, "expect": {"empty": true, "emptySub": "~1 to 12"}}
+     "in": {"basic": 600000, "hra": 300000, "rent": 300000, "months": 13}, "expect": {"empty": true, "emptySub": "~1 to 12"}},
+    {"name": "Rent 60,000 is exactly 10% of 6,00,000: rent − 60,000 = 0 is least, so nothing tax-free, all 2,40,000 taxed", "in": {"basic": 600000, "hra": 240000, "rent": 60000, "city": "metro"}, "expect": {"n.ex": 0, "n.taxed": 240000, "n.b": 0, "hint": "~below 10% of your salary"}},
+    {"name": "Rent 60,001, one rupee over 10% of 6,00,000: 60,001 − 60,000 = 1 tax-free, 2,39,999 taxed", "in": {"basic": 600000, "hra": 240000, "rent": 60001, "city": "metro"}, "tol": 0, "expect": {"n.ex": 1, "n.taxed": 239999, "n.b": 1}},
+    {"name": "80GG, rent under 10% of income: no HRA, salary 10,50,000 − 50,000 = 10,00,000; rent 90,000 − 1,00,000 < 0, so deduction 0, never negative", "in": {"hra": 0, "rent": 90000, "salary": 1050000}, "tol": 0, "expect": {"n.ti": 1000000, "n.l1": 0, "n.gg": 0, "verdict": "~₹0"}},
+    {"name": "80GG cap: income 10,00,000, rent 3,00,000; least of 3,00,000 − 1,00,000 = 2,00,000, 5,000 × 12 = 60,000, 25% = 2,50,000 → 60,000", "in": {"hra": 0, "rent": 300000, "salary": 1050000}, "tol": 0, "expect": {"n.ti": 1000000, "n.l1": 200000, "n.l2": 60000, "n.l3": 250000, "n.gg": 60000, "hint": "~₹5,000 a month cap applies"}}
   ]
 }

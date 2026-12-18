@@ -67,6 +67,7 @@ def tools(ui):
         + _you(ui))
     crypto = dict(
         slug="crypto-tax-calculator",
+        next=[("advance-tax-calculator", "Advance tax on the gain"), ("which-itr-form", "Which ITR form to file")],
         group="invest", order=70, who=["inv"],
         name="Crypto tax calculator",
         blurb="30% on every crypto gain with no deduction but the cost, no set-off of losses, the 1% TDS as a credit, and staking and gifts.",
@@ -142,6 +143,7 @@ def tools(ui):
         + _you(ui, "Used to find the tax rate. The year of sale is taken to have the same other income."))
     esop = dict(
         slug="esop-tax-calculator",
+        next=[("share-capital-gains-calculator", "Tax when you sell Indian listed shares"), ("foreign-shares-tax-calculator", "Tax when you sell foreign shares"), ("schedule-fa-helper", "Report foreign shares in Schedule FA")],
         group="invest", also=["salary"], order=72, who=["esop", "startup"],
         name="ESOP tax calculator",
         blurb="Tax when you exercise stock options (salary at slab rates), when an eligible startup lets you wait, and when you sell.",
@@ -216,6 +218,7 @@ def tools(ui):
         + _you(ui))
     rsu = dict(
         slug="rsu-tax-calculator",
+        next=[("foreign-shares-tax-calculator", "Tax when you sell the shares"), ("schedule-fa-helper", "Report them in Schedule FA"), ("foreign-tax-credit-calculator", "Credit for tax withheld abroad")],
         group="invest", also=["salary"], order=74, who=["esop", "nri"],
         name="RSU tax calculator",
         blurb="Tax on each RSU vest at your slab rate, a calendar of vests and expected tax, the sale, and credit for US tax on dividends.",
@@ -285,6 +288,7 @@ def tools(ui):
         + _you(ui))
     foreign = dict(
         slug="foreign-shares-tax-calculator",
+        next=[("foreign-tax-credit-calculator", "Credit for tax withheld abroad"), ("schedule-fa-helper", "Report them in Schedule FA")],
         group="invest", also=["nri"], order=76, who=["inv"],
         name="Foreign shares tax calculator",
         blurb="Tax on US shares and ETFs bought under the Liberalised Remittance Scheme: long-term after 24 months at 12.5%, dividend credit, TCS, Schedule FA.",

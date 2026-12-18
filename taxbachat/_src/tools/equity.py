@@ -374,6 +374,7 @@ def tools(ui):
     )
     out.append(dict(
         slug="sip-capital-gains-calculator",
+        next=[("tax-loss-harvesting-calculator", "Use the ₹1.25 lakh exemption before 31 March"), ("advance-tax-calculator", "Advance tax on the gain"), ("which-itr-form", "Which ITR form to file")],
         group="invest",
         also=["tax"],
         order=12,
@@ -480,6 +481,7 @@ def tools(ui):
     )
     out.append(dict(
         slug="tax-loss-harvesting-calculator",
+        next=[("share-capital-gains-calculator", "Tax on the shares you sell"), ("advance-tax-calculator", "Advance tax on what is left")],
         group="invest",
         also=["tax"],
         order=13,
@@ -579,6 +581,7 @@ def tools(ui):
     )
     out.append(dict(
         slug="dividend-tax-calculator",
+        next=[("advance-tax-calculator", "Advance tax on dividends"), ("income-tax-calculator", "Your full income tax")],
         group="invest",
         also=["tax"],
         order=14,

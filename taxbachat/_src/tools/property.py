@@ -74,6 +74,7 @@ def tools(ui):
                 ["2025-26", "376"], ["2026-27", "384"]]
     sale = dict(
         slug="property-capital-gains-calculator",
+        next=[("capital-gains-exemption-calculator", "Save the tax under 54 or 54EC"), ("advance-tax-calculator", "Advance tax on the gain"), ("which-itr-form", "Which ITR form to file")],
         group="invest", also=["money", "nri"], order=30,
         who=["home", "landlord", "inv", "nri"],
         name="Property capital gains calculator",
@@ -195,6 +196,7 @@ def tools(ui):
         + _person(ui))
     ex = dict(
         slug="capital-gains-exemption-calculator",
+        next=[("property-capital-gains-calculator", "Work out the gain on a property"), ("gold-tax-calculator", "Work out the gain on gold"), ("advance-tax-calculator", "Advance tax on what stays taxable")],
         group="invest", also=["money", "family"], order=32,
         who=["home", "landlord", "inv", "farmer", "nri"],
         name="Capital gains exemption calculator",
@@ -296,6 +298,7 @@ def tools(ui):
         + _person(ui))
     gold = dict(
         slug="gold-tax-calculator",
+        next=[("capital-gains-exemption-calculator", "Save the tax by buying a house (54F)"), ("advance-tax-calculator", "Advance tax on the gain")],
         group="invest", also=["money"], order=36,
         who=["inv", "home", "senior"],
         name="Gold tax calculator",

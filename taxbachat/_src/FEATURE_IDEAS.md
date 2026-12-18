@@ -337,3 +337,18 @@ Also built: the 8-step salary tax planner (pro-*), Fill from your documents, Sen
 - Salary pages' hand-written sentences guarded by WRITTEN_FOR (build warns after a Budget change).
 - Own NPS spill-over rule extended to Form 16, ITR guide and the pro planners. Earlier-year notes fixed (₹7 lakh rebate for 2023-24/2024-25).
 - MAINTAINING.md: after-Budget steps.
+
+### Round 51 (2026-12-18) — 6 features in parallel
+- New page `before-31-march-checklist`: year-end to-dos by situation (salaried / business / investor / senior), dates from config.DEADLINES, wording read from linked pages, items hide after their date (IST).
+- Phone result bar (static/rbar.js, `rbar=True` per tool) on 15 long calculators and their Hindi pages.
+- "How we worked it out" panel ends on the headline figure on 6 calculators; new panel on old-vs-new (tests/working_panel.js).
+- Budget readiness finished: tax.js single source for the old rebate; total() and compute() now apply rebateMax the same way (a latent Budget bug); cross-check test points derived from tax.js; pro-invest on npsOwn; 0 hard-coded Budget figures left.
+- tests/interest_crosscheck.js (10 pages): found two-employers 234C not rounding shortfalls to ₹100 (fixed: uses TB.itax); "₹10,000 or more" wording aligned site-wide.
+- tests/retire_crosscheck.js: found 6 gratuity / leave / commuted-pension disagreements (fixed in round 52).
+
+### Round 52 (2026-12-18) — 5 jobs in parallel
+- F&F page: service from dates, gratuity part-year rule and 30-days-a-year leave limit shared with the calculators (TB.leave.leaveLimits, TB.leave.yearsCounted).
+- Pro retirement / life events: same gratuity rules; blank commuted share = 100% (smallest exemption), stated on both pages.
+- tests/homeloan_crosscheck.js (18 pages, 964 checks). Open: multiple-properties treats a late-finished self-occupied home as deemed let-out at nil (₹37,440 less tax); Ask misreads "salary ₹15,00,000 … interest ₹2,00,000".
+- tests/property_cg_crosscheck.js (11 pages, 363 checks). Open: advance-tax and other-income plan have no 20%-with-indexation field (understate tax); CII table held in 3 places (test guards drift); inherited-property indexation date rule worth checking.
+- tests/tds_salary_crosscheck.js (13 pages, 1,085 checks): no disagreements.

@@ -290,7 +290,7 @@ footer{border-top:1px solid var(--rule);padding:26px 0 60px;font-size:14px;color
 .steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);padding:16px 0;border-bottom:1px solid var(--hair)}
 .steps li:before{content:counter(s);font-family:var(--c);font-weight:600;font-size:28px;line-height:1}
 .steps b{display:block;font-weight:600;font-size:17px}
-.steps span{display:block;font-size:15.5px;margin-top:2px;max-width:62ch}
+.steps li>div>span{display:block;font-size:15.5px;margin-top:2px;max-width:62ch}
 .bullets{margin:12px 0 0;padding-left:20px;font-size:15.5px}
 .bullets li{margin:6px 0;max-width:62ch}
 .find{margin-top:18px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}

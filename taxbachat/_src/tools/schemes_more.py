@@ -4,11 +4,13 @@ Scripts: static/t/smore-elss.js, smore-rfrb.js, smore-apy.js. Tests: tests/schem
 Rates and charts live in the dicts below so an update is one edit here.
 """
 import config as C  # noqa: E402
+from taxjs import F  # noqa: E402  Budget figures, read from static/tax.js
 
 CHECKED = "2026-12-09"
 
 # ELSS. ret: a sober default for the expected yearly return of an equity fund (not a forecast).
-ELSS = dict(ret=10, ppf=7.1, fd=7.0, c80=150000, exempt=125000, ltRate=0.125, lock=36)
+# c80, exempt and ltRate are TB.tax.L.c80, TB.tax.L.ltcgExempt and the 112A rate in TB.tax.SPECIAL (static/tax.js).
+ELSS = dict(ret=10, ppf=7.1, fd=7.0, c80=F.L["c80"], exempt=F.L["ltcgExempt"], ltRate=F.special["ltcg112a"], lock=36)
 
 # RBI Floating Rate Savings Bonds, 2020 (Taxable). Coupon = NSC rate + 0.35%; NSC is 7.7% for the quarter in config.RATE_QTR
 # and the RBI kept the coupon at 8.05% for 1 July to 31 December 2026. Reset each 1 January and 1 July.
@@ -18,7 +20,7 @@ RFRB = dict(rate=8.05, nsc=7.7, spread=0.35, min=1000, tenure=7, tds=0.10, fd=7.
 # Atal Pension Yojana: PFRDA's "Indicative monthly contribution under APY" chart (rupees a month).
 # Each row: joining age, years of contribution, then the monthly contribution for a pension of 1,000 ... 5,000 a month.
 APY = dict(
-    pensions=[1000, 2000, 3000, 4000, 5000], corpus=[170000, 340000, 510000, 680000, 850000], c80=150000,
+    pensions=[1000, 2000, 3000, 4000, 5000], corpus=[170000, 340000, 510000, 680000, 850000], c80=F.L["c80"],
     chart=[
         [18, 42, 42, 84, 126, 168, 210], [19, 41, 46, 92, 138, 183, 228], [20, 40, 50, 100, 150, 198, 248],
         [21, 39, 54, 108, 162, 215, 269], [22, 38, 59, 117, 177, 234, 292], [23, 37, 64, 127, 192, 254, 318],

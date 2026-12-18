@@ -5,7 +5,10 @@
   if (!f || !out || !window.TB || !TB.tax) return;
   var sal = document.getElementById("spg-sal"), set = document.getElementById("spg-set"),
     oth = document.getElementById("spg-oth"), age = document.getElementById("spg-age");
-  var SETS = { none: 0, c80: 150000, c80dn: 225000, loan: 225000 };
+  // The sets of old-regime deductions the page tests, from TB.tax.L (as tools/salary_pages.py deduction_sets()):
+  // 80C; 80C, 80D and own NPS under 80CCD(1B); and those with home-loan interest at the section 24(b) limit.
+  var L = TB.tax.L, DN = L.c80 + L.d80 + L.nps1b;
+  var SETS = { none: 0, c80: L.c80, c80dn: DN, loan: DN };
   var inr = function (n) { return TB.inr(n, true); };
   var PF = 0.06; // 12% of a basic pay assumed to be 50% of gross
 
@@ -36,7 +39,7 @@
       out.appendChild(e); return;
     }
     var k = set.value;
-    var b = TB.tax.both({ salary: s, year: "2026-27", age: +age.value || 30, dedOld: (SETS[k] || 0) + extra, hp: k === "loan" ? -200000 : 0 });
+    var b = TB.tax.both({ salary: s, year: "2026-27", age: +age.value || 30, dedOld: (SETS[k] || 0) + extra, hp: k === "loan" ? -L.home24b : 0 });
     var n = b["new"], o = b.old, pf = Math.round(s * PF);
     var v = document.createElement("p"); v.className = "verdict";
     var em = document.createElement("em");

@@ -1,75 +1,5 @@
 [
  {
-  "file": "data/basics.py",
-  "literal": "0.312",
-  "figure": "config.TOP_RATE",
-  "count": 10,
-  "reason": "FIXME: should read from source: rate=0.312 repeats config.TOP_RATE, which build.py already fills in when rate is left out; drop it so a change to the top slab or cess reaches the break"
- },
- {
-  "file": "data/basics.py",
-  "literal": "12500",
-  "figure": "old-regime rebate (tax.js baseTax)",
-  "count": 1,
-  "reason": "FIXME: should read from source: upto of the old-regime rebate break is the rebate itself (tax.js baseTax); data/*.py cannot read tax.js, update both at a Budget"
- },
- {
-  "file": "data/basics.py",
-  "literal": "60000",
-  "figure": "rebateFor().max (new-regime rebate)",
-  "count": 1,
-  "reason": "FIXME: should read from source: upto of the new-regime rebate break is TB.tax.rebateFor().max; update with tax.js at a Budget"
- },
- {
-  "file": "data/business.py",
-  "literal": "0.312",
-  "figure": "config.TOP_RATE",
-  "count": 16,
-  "reason": "FIXME: should read from source: rate=0.312 repeats config.TOP_RATE, which build.py already fills in when rate is left out; drop it so a change to the top slab or cess reaches the break"
- },
- {
-  "file": "data/extra.py",
-  "literal": "0.312",
-  "figure": "config.TOP_RATE",
-  "count": 5,
-  "reason": "FIXME: should read from source: rate=0.312 repeats config.TOP_RATE, which build.py already fills in when rate is left out; drop it so a change to the top slab or cess reaches the break"
- },
- {
-  "file": "data/health_family.py",
-  "literal": "0.312",
-  "figure": "config.TOP_RATE",
-  "count": 8,
-  "reason": "FIXME: should read from source: rate=0.312 repeats config.TOP_RATE, which build.py already fills in when rate is left out; drop it so a change to the top slab or cess reaches the break"
- },
- {
-  "file": "data/home_invest.py",
-  "literal": "0.312",
-  "figure": "config.TOP_RATE",
-  "count": 7,
-  "reason": "FIXME: should read from source: rate=0.312 repeats config.TOP_RATE, which build.py already fills in when rate is left out; drop it so a change to the top slab or cess reaches the break"
- },
- {
-  "file": "data/more.py",
-  "literal": "0.312",
-  "figure": "config.TOP_RATE",
-  "count": 17,
-  "reason": "FIXME: should read from source: rate=0.312 repeats config.TOP_RATE, which build.py already fills in when rate is left out; drop it so a change to the top slab or cess reaches the break"
- },
- {
-  "file": "data/salary.py",
-  "literal": "0.312",
-  "figure": "config.TOP_RATE",
-  "count": 22,
-  "reason": "FIXME: should read from source: rate=0.312 repeats config.TOP_RATE, which build.py already fills in when rate is left out; drop it so a change to the top slab or cess reaches the break"
- },
- {
-  "file": "data/savings.py",
-  "literal": "0.312",
-  "figure": "config.TOP_RATE",
-  "count": 18,
-  "reason": "FIXME: should read from source: rate=0.312 repeats config.TOP_RATE, which build.py already fills in when rate is left out; drop it so a change to the top slab or cess reaches the break"
- },
- {
   "file": "static/calc.js",
   "literal": "150000",
   "figure": "TB.tax.L.c80",
@@ -539,34 +469,6 @@
   "reason": "TDS/TCS of ₹50,000 for a senior that makes filing compulsory (rule 12AB), not 80D"
  },
  {
-  "file": "static/t/my-core.js",
-  "literal": "0.312",
-  "figure": "config.TOP_RATE",
-  "count": 3,
-  "reason": "FIXME: should read from source: the 31.2% a break's saving assumes (config.TOP_RATE, and b.rate compared to it); pass TOP_RATE in page data"
- },
- {
-  "file": "static/t/my-core.js",
-  "literal": "150000",
-  "figure": "TB.tax.L.c80",
-  "count": 1,
-  "reason": "fallback limits used only if tax.js is missing: (TB.tax && TB.tax.L) || {...}"
- },
- {
-  "file": "static/t/my-core.js",
-  "literal": "25000",
-  "figure": "TB.tax.L.d80",
-  "count": 1,
-  "reason": "fallback limits used only if tax.js is missing: (TB.tax && TB.tax.L) || {...}"
- },
- {
-  "file": "static/t/my-core.js",
-  "literal": "50000",
-  "figure": "TB.tax.L.stdOld / TB.tax.L.nps1b / TB.tax.L.d80Senior / TB.tax.L.ttb",
-  "count": 2,
-  "reason": "fallback limits used only if tax.js is missing: (TB.tax && TB.tax.L) || {...}"
- },
- {
   "file": "static/t/nr-check.js",
   "literal": "150000",
   "figure": "TB.tax.L.c80",
@@ -579,13 +481,6 @@
   "figure": "TB.tax.L.stdOld / TB.tax.L.nps1b / TB.tax.L.d80Senior / TB.tax.L.ttb",
   "count": 2,
   "reason": "FIXME: should read from source: senior 80D cap (d80d > 50000): use TB.tax.L.d80Senior; the other hit is a ₹50,000 'unproven claims' threshold of the tool's own"
- },
- {
-  "file": "static/t/nri-acct.js",
-  "literal": "0.312",
-  "figure": "config.TOP_RATE",
-  "count": 1,
-  "reason": "FIXME: should read from source: DOMESTIC_TDS, the 30% slab plus cess: use config.TOP_RATE / the top slab"
  },
  {
   "file": "static/t/nri-acct.js",
@@ -854,13 +749,6 @@
   "reason": "fallback when page data is missing (D.c80 || 150000); D comes from tools/schemes_more.py ELSS (FIXME there)"
  },
  {
-  "file": "static/t/spg-calc.js",
-  "literal": "150000",
-  "figure": "TB.tax.L.c80",
-  "count": 1,
-  "reason": "FIXME: should read from source: the '80C' deduction preset on the salary hub (and 225000 = 80C + 80CCD(1B) + 80D): build it from TB.tax.L"
- },
- {
   "file": "static/t/sret-epf.js",
   "literal": "25000",
   "figure": "TB.tax.L.d80",
@@ -1102,22 +990,15 @@
   "file": "tools/salary_pages.py",
   "literal": "1200000",
   "figure": "TB.tax.L.rebateNew / rebateFor().upto (new-regime rebate limit) / new-regime slab edge",
-  "count": 3,
-  "reason": "FIXME: should read from source: the rebate line in the salary pages' rebate row (n['ti'] <= 1200000 and its 'over ₹12 lakh' text); one hit is the SALARIES list (fine)"
+  "count": 1,
+  "reason": "SALARIES, the list of salary pages, an amount and not the rebate limit (the rebate row reads taxjs.F.rebate_upto)"
  },
  {
   "file": "tools/salary_pages.py",
   "literal": "1275000",
   "figure": "nil-tax salary, new regime (rebateNew + stdNew)",
-  "count": 2,
-  "reason": "FIXME: should read from source: EXEMPT = 1275000, the nil-tax salary (rebate limit + standard deduction); one hit is the SALARIES list (fine)"
- },
- {
-  "file": "tools/salary_pages.py",
-  "literal": "150000",
-  "figure": "TB.tax.L.c80",
   "count": 1,
-  "reason": "FIXME: should read from source: the '80C' deduction preset in the page script SETS (and 225000 = 80C + 80CCD(1B) + 80D)"
+  "reason": "SALARIES, the list of salary pages, an amount (the nil-tax salary itself is taxjs.F.nil_salary)"
  },
  {
   "file": "tools/salary_pages.py",
@@ -1141,32 +1022,11 @@
   "reason": "SALARIES, the list of salary pages, amounts not slab edges"
  },
  {
-  "file": "tools/schemes_more.py",
-  "literal": "0.125",
-  "figure": "SPECIAL.ltcg112a (LTCG rate 112A) / SPECIAL.ltcg112 (LTCG rate 112)",
-  "count": 1,
-  "reason": "FIXME: should read from source: ELSS ltRate, page data for smore-elss.js (Python cannot read tax.js: keep in step at a Budget)"
- },
- {
-  "file": "tools/schemes_more.py",
-  "literal": "125000",
-  "figure": "TB.tax.L.ltcgExempt",
-  "count": 1,
-  "reason": "FIXME: should read from source: ELSS exempt, page data for smore-elss.js (keep in step with TB.tax.L.ltcgExempt)"
- },
- {
-  "file": "tools/schemes_more.py",
-  "literal": "150000",
-  "figure": "TB.tax.L.c80",
-  "count": 2,
-  "reason": "FIXME: should read from source: ELSS and APY c80, page data (keep in step with TB.tax.L.c80)"
- },
- {
   "file": "tools/schemes_retire.py",
   "literal": "150000",
   "figure": "TB.tax.L.c80",
-  "count": 10,
-  "reason": "FIXME: should read from source: NPS c80 page data (1 of 10; the other 9 are the PPF deposit cap and PPF worked examples, a scheme rule)"
+  "count": 9,
+  "reason": "PPF deposit cap and the PPF worked examples, a scheme rule, not 80C (NPS c80 reads taxjs.F.L)"
  },
  {
   "file": "tools/schemes_retire.py",
@@ -1186,15 +1046,15 @@
   "file": "tools/schemes_save.py",
   "literal": "150000",
   "figure": "TB.tax.L.c80",
-  "count": 3,
-  "reason": "FIXME: should read from source: c80 page data (and tax-saver FD max, an 80C figure); SSY max is a scheme rule"
+  "count": 2,
+  "reason": "SSY max deposit and the tax-saver FD max deposit (Bank Term Deposit Scheme, 2006), scheme rules amended on their own; c80 page data reads taxjs.F.L"
  },
  {
   "file": "tools/schemes_save.py",
   "literal": "50000",
   "figure": "TB.tax.L.stdOld / TB.tax.L.nps1b / TB.tax.L.d80Senior / TB.tax.L.ttb",
-  "count": 2,
-  "reason": "FIXME: should read from source: ttb page data (80TTB cap, TB.tax.L.ttb); the other hit is the 194A TDS limit, statutory"
+  "count": 1,
+  "reason": "the 194A TDS limit on interest, statutory and not in tax.js (ttb page data reads taxjs.F.L)"
  },
  {
   "file": "tools/slip_decoder.py",

@@ -1,6 +1,6 @@
 # Extra breaks across topics. Style: plain second person, specific figures, Indian money
 # formats (₹1,50,000 or ₹1.5 lakh; ₹10 crore), British/Indian spelling. Tax year 2026-27.
-# upto is worked at 31.2% (30% slab + 4% cess) unless rate says otherwise.
+# upto is worked at 31.2% (30% slab + 4% cess: config.TOP_RATE, which build.py fills in) unless rate says otherwise.
 
 B = [
     dict(
@@ -10,7 +10,7 @@ B = [
         line="Interest on money borrowed from relatives or friends to buy or build your home comes off your income like bank-loan interest, up to ₹2 lakh a year for a home you live in, in the old regime. The principal gets no 80C deduction.",
         lede="The home-loan interest deduction isn't limited to banks. If a parent, another relative or a friend lends you money to buy or build a home, the interest you pay them counts the same way, backed by their certificate of the interest paid. Repaying the principal gets nothing: 80C counts only loans from banks, housing finance companies and other listed lenders.",
         topic="home", kind="Deduction", by="Y", regime="old",
-        upto=62400, basis="on ₹2 lakh of interest, the cap for a home you live in", rate=0.312,
+        upto=62400, basis="on ₹2 lakh of interest, the cap for a home you live in",
         dl="", who=["home", "salaried"],
         old="24(b)", new="22", src="itd",
         steps=[
@@ -102,7 +102,7 @@ B = [
         line="Interest on tax-free bonds from public-sector companies such as NHAI, REC, PFC and IRFC, mostly issued between 2011 and 2016, is fully tax-free in both regimes, even when you buy them on the stock exchange. Gains on selling them are taxed.",
         lede="There have been no new issues since 2016, but many of these bonds still have years to run and trade on the NSE and BSE. For someone paying 31.2%, each 1% of tax-free yield is worth about 1.45% of taxable interest.",
         topic="invest", kind="Exemption", by="Y", regime="both",
-        upto=0, basis="", rate=0.312,
+        upto=0, basis="",
         dl="", who=["inv", "senior", "highearner"],
         old="10(15)(iv)(h)", new="11, Sch. II", src="itd",
         steps=[
@@ -217,7 +217,7 @@ B = [
         line="If your job needs a uniform and your salary includes an allowance to buy or maintain it, what you actually spend on the uniform is tax-free in the old regime.",
         lede="Police and defence staff, nurses, airline crew, hotel staff and many factory workers wear a uniform on duty. When the employer pays a uniform allowance, the part spent on buying, tailoring, washing and repairing it isn't taxed.",
         topic="salary", kind="Exemption", by="E", regime="old",
-        upto=0, basis="", rate=0.312,
+        upto=0, basis="",
         dl="", who=["salaried", "govt", "armed"],
         old="10(14)(i), Rule 2BB", new="11, Sch. III", src="itd",
         steps=[
@@ -244,7 +244,7 @@ B = [
         line="What your employer pays into your EPF, usually 12% of basic pay and DA, isn't taxed as salary in either regime, as long as its EPF, NPS and superannuation payments for you stay within ₹7.5 lakh a year in total.",
         lede="The employer's share is pay that isn't taxed when it goes in, earns tax-free interest, and comes out tax-free after five years of service. The main limit is a ₹7.5 lakh yearly ceiling on all the retirement money your employer puts in for you.",
         topic="retire", kind="Exemption", by="E", regime="both",
-        upto=44928, basis="on an example basic pay and DA of ₹12 lakh: the employer's 12% is ₹1,44,000 kept out of tax, at 31.2% for the 30% slab. Check your own basic pay and DA. The ₹7.5 lakh ceiling is shared by employer EPF, NPS and superannuation together", rate=0.312,
+        upto=44928, basis="on an example basic pay and DA of ₹12 lakh: the employer's 12% is ₹1,44,000 kept out of tax, at 31.2% for the 30% slab. Check your own basic pay and DA. The ₹7.5 lakh ceiling is shared by employer EPF, NPS and superannuation together",
         dl="", who=["salaried", "govt", "highearner"],
         old="17(2)(vii), 17(2)(viia)", new="17(1)(h), 17(1)(i)", src="itd",
         steps=[
@@ -270,7 +270,7 @@ B = [
         line="Ask HR to move part of your pay out of fully taxed special allowance into parts taxed less or not at all, such as employer NPS, meal cards and phone bills, usually when the year starts. Several still help in the new regime.",
         lede="Your cost to company is a fixed total, but how it is split decides your tax. Many employers run a flexible benefit plan where you choose the split once a year. Pick the parts that work in your regime: in the new regime, HRA, LTA and children's allowances save nothing.",
         topic="salary", kind="Structure", by="E", regime="both",
-        upto=0, basis="", rate=0.312,
+        upto=0, basis="",
         dl="", who=["salaried", "highearner"],
         old="10(14), 17(2), 80CCD(2)", new="17, 124, Sch. III", src="itd",
         steps=[

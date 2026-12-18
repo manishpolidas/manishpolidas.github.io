@@ -1,6 +1,8 @@
 # Every year: regimes, rebates, returns, advance tax, refunds and losses. Style: plain
 # second person, specific figures, Indian money formats, British/Indian spelling.
-# Tax year 2026-27. upto is worked at 31.2% (30% slab + 4% cess) unless rate says otherwise.
+# Tax year 2026-27. upto is worked at 31.2% (30% slab + 4% cess: config.TOP_RATE, which build.py fills in) unless rate says otherwise.
+
+from taxjs import F, rupees  # the rebate figures, read from static/tax.js
 
 B = [
     dict(
@@ -9,7 +11,7 @@ B = [
         short="Pick your regime",
         line="The new regime is the default, but if you have no business income you can choose the old one each year in a return filed on time. Work out your tax both ways: the difference is your saving.",
         topic="basics", kind="Lower rate", by="Y", regime="both",
-        upto=0, basis="", rate=0.312,
+        upto=0, basis="",
         dl="itr", who=["salaried", "govt", "senior", "biz"],
         old="115BAC", new="202", src="efile",
         steps=[
@@ -30,11 +32,11 @@ B = [
     ),
     dict(
         slug="rebate-87a-new-regime",
-        name="No tax up to ₹12 lakh (87A rebate, new regime)",
+        name=f"No tax up to {rupees(F.rebate_upto)} (87A rebate, new regime)",
         short="87A rebate, new regime",
-        line="In the new regime, a rebate of up to ₹60,000 wipes out the tax for resident individuals with taxable income up to ₹12 lakh, which is ₹12.75 lakh of salary after the standard deduction.",
+        line=f"In the new regime, a rebate of up to {rupees(F.rebate_max)} wipes out the tax for resident individuals with taxable income up to {rupees(F.rebate_upto)}, which is {rupees(F.nil_salary)} of salary after the standard deduction.",
         topic="basics", kind="Rebate", by="Y", regime="new",
-        upto=60000, basis="a rebate, on taxable income up to ₹12 lakh", rate=None,
+        upto=F.rebate_max, basis=f"a rebate, on taxable income up to {rupees(F.rebate_upto)}", rate=None,
         dl="", who=["salaried", "senior", "student", "biz"],
         old="87A", new="156", src="efile",
         steps=[
@@ -54,11 +56,11 @@ B = [
     ),
     dict(
         slug="rebate-87a-old-regime",
-        name="Rebate up to ₹12,500 (87A, old regime)",
+        name=f"Rebate up to {rupees(F.old_rebate)} (87A, old regime)",
         short="87A rebate, old regime",
-        line="In the old regime, resident individuals with taxable income up to ₹5 lakh get a rebate of up to ₹12,500, so they pay no tax. Go ₹1 over and the whole rebate is lost.",
+        line=f"In the old regime, resident individuals with taxable income up to {rupees(F.L['rebateOld'])} get a rebate of up to {rupees(F.old_rebate)}, so they pay no tax. Go ₹1 over and the whole rebate is lost.",
         topic="basics", kind="Rebate", by="Y", regime="old",
-        upto=12500, basis="a rebate, on taxable income up to ₹5 lakh", rate=None,
+        upto=F.old_rebate, basis=f"a rebate, on taxable income up to {rupees(F.L['rebateOld'])}", rate=None,
         dl="", who=["salaried", "senior", "student"],
         old="87A", new="156", src="efile",
         steps=[
@@ -106,7 +108,7 @@ B = [
         short="File on time for old regime",
         line="If you have no business income, you can pick the old regime only in a return filed by the due date, 31 July. File late and you are taxed in the new regime, losing HRA, 80C and the rest.",
         topic="basics", kind="No penalty", by="Y", regime="old",
-        upto=0, basis="", rate=0.312,
+        upto=0, basis="",
         dl="itr", who=["salaried", "govt", "senior"],
         old="115BAC(6)", new="202", src="efile",
         steps=[
@@ -131,7 +133,7 @@ B = [
         line="Missed the 2025-26 deadline? You can file a belated return in a window that closes on 31 December 2026, with a late fee of ₹1,000 if income is up to ₹5 lakh and ₹5,000 above that, plus interest on unpaid tax.",
         ends="2026-12-31", ended_text="This window has closed;", ended_link=("see your options", "return-routes-2025-26/"),
         topic="basics", kind="No penalty", by="Y", regime="both",
-        upto=0, basis="", rate=0.312,
+        upto=0, basis="",
         dl="dec31", who=["salaried", "biz", "senior", "inv"],
         old="139(4), 234F", new="", src="efile",
         steps=[
@@ -161,7 +163,7 @@ B = [
         short="Revised return 2025-26",
         line="Spotted a mistake or a missed deduction in your 2025-26 return? You can file a revised return until 31 March 2027, three months longer than before.",
         topic="basics", kind="Timing", by="Y", regime="both",
-        upto=0, basis="", rate=0.312,
+        upto=0, basis="",
         dl="mar31", who=["salaried", "biz", "inv", "senior"],
         old="139(5)", new="", src="efile",
         newflag=True, changed="Open until 31 March 2027 (Finance Act 2026), up from 31 December.",
@@ -190,7 +192,7 @@ B = [
         short="Updated return",
         line="Left income out of an earlier return? An updated return lets you declare it up to four years after the assessment year ends, paying 25% to 70% extra on the tax and interest, far less than a penalty.",
         topic="basics", kind="No penalty", by="Y", regime="both",
-        upto=0, basis="", rate=0.312,
+        upto=0, basis="",
         dl="mar31", who=["salaried", "biz", "inv", "nri"],
         old="139(8A), 140B", new="263", src="efile",
         newflag=True, changed="From 2026-27 an updated return can also cut a loss you claimed, or answer a reassessment notice (Finance Act 2026).",
@@ -216,7 +218,7 @@ B = [
         short="Advance tax",
         line="If you will owe ₹10,000 or more of tax for the year after TDS, pay it in instalments: 15% by 15 June, 45% by 15 September, 75% by 15 December and all of it by 15 March, to avoid interest of 1% a month.",
         topic="basics", kind="No penalty", by="Y", regime="both",
-        upto=0, basis="", rate=0.312,
+        upto=0, basis="",
         dl="dec15", who=["biz", "inv", "landlord", "trader", "highearner"],
         old="208, 211, 234B, 234C", new="", src="efile",
         steps=[
@@ -240,7 +242,7 @@ B = [
         short="Advance tax by 15 March",
         line="Pay all of the year's advance tax by 15 March. Missing it costs 1% interest, but tax paid by 31 March still counts as advance tax, which avoids the bigger monthly interest that follows.",
         topic="basics", kind="No penalty", by="Y", regime="both",
-        upto=0, basis="", rate=0.312,
+        upto=0, basis="",
         dl="mar15", who=["biz", "inv", "trader", "highearner", "landlord"],
         old="211, 234B, 234C", new="", src="efile",
         steps=[
@@ -264,7 +266,7 @@ B = [
         short="Check AIS and 26AS",
         line="Your Annual Information Statement lists the salary, interest, dividends, share sales and TDS the department knows about. Checking it before you file avoids notices and missed TDS credit.",
         topic="basics", kind="No penalty", by="Y", regime="both",
-        upto=0, basis="", rate=0.312,
+        upto=0, basis="",
         dl="itr", who=["salaried", "inv", "biz", "senior"],
         old="139", new="263", src="efile",
         steps=[
@@ -289,7 +291,7 @@ B = [
         short="TDS refund",
         line="If more tax was deducted from your salary, interest or other income than you owe, the extra comes back when you file, with interest of 0.5% a month. You need a pre-validated bank account.",
         topic="basics", kind="Timing", by="Y", regime="both",
-        upto=0, basis="", rate=0.312,
+        upto=0, basis="",
         dl="itr", who=["salaried", "senior", "student", "inv", "nri"],
         old="237, 244A", new="", src="efile",
         steps=[
@@ -313,7 +315,7 @@ B = [
         short="Carry forward losses",
         line="Losses on shares, property, business or F&O can be set off against future gains and income for up to eight years, but only if you report them in a return filed on time.",
         topic="basics", kind="Timing", by="Y", regime="both",
-        upto=0, basis="", rate=0.312,
+        upto=0, basis="",
         dl="itr", who=["inv", "trader", "biz", "landlord"],
         old="72, 74, 80", new="", src="efile",
         steps=[

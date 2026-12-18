@@ -1,5 +1,5 @@
 # Health, and kids and family. Same style as data/salary.py.
-# upto is worked at 31.2% (30% slab + 4% cess) unless rate says otherwise.
+# upto is worked at 31.2% (30% slab + 4% cess: config.TOP_RATE, which build.py fills in) unless rate says otherwise.
 
 B = [
     # ---------------------------------------------------------------- Health
@@ -9,7 +9,7 @@ B = [
         short="Health insurance (80D)",
         line="Premiums for health insurance on you, your spouse and your children come off income: up to ₹25,000 a year, or ₹50,000 if you or your spouse is 60 or older.",
         topic="health", kind="Deduction", by="Y", regime="old",
-        upto=15600, basis="on ₹50,000 if you or your spouse is 60 or older (₹25,000 below 60)", rate=0.312,
+        upto=15600, basis="on ₹50,000 if you or your spouse is 60 or older (₹25,000 below 60)",
         dl="mar31", who=["salaried", "govt", "biz", "parent", "senior"],
         old="80D", new="126", src="efile",
         steps=[
@@ -37,7 +37,7 @@ B = [
         short="Parents' health insurance",
         line="A second 80D limit for your parents' health insurance: up to ₹25,000 a year, or ₹50,000 if either parent is 60 or older, on top of your own.",
         topic="health", kind="Deduction", by="Y", regime="old",
-        upto=15600, basis="on ₹50,000, for parents 60 or older", rate=0.312,
+        upto=15600, basis="on ₹50,000, for parents 60 or older",
         dl="mar31", who=["parents", "salaried", "govt", "biz"],
         old="80D", new="126", src="efile",
         steps=[
@@ -64,7 +64,7 @@ B = [
         short="Health check-ups",
         line="Up to ₹5,000 a year spent on health check-ups for you, your family or your parents counts inside the 80D limits, and it can be paid in cash.",
         topic="health", kind="Deduction", by="Y", regime="old",
-        upto=1560, basis="on ₹5,000 of check-ups", rate=0.312,
+        upto=1560, basis="on ₹5,000 of check-ups",
         dl="mar31", who=["salaried", "govt", "biz", "parent", "parents", "senior"],
         old="80D", new="126", src="efile",
         steps=[
@@ -89,7 +89,7 @@ B = [
         short="Uninsured senior's medical bills",
         line="If you, your spouse or your parents are 60 or older and have no health insurance, medical bills up to ₹50,000 a year count under 80D in place of premiums.",
         topic="health", kind="Deduction", by="Y", regime="old",
-        upto=15600, basis="on ₹50,000 of medical bills", rate=0.312,
+        upto=15600, basis="on ₹50,000 of medical bills",
         dl="mar31", who=["senior", "parents"],
         old="80D", new="126", src="efile",
         steps=[
@@ -114,7 +114,7 @@ B = [
         short="Serious disease treatment",
         line="What you spend treating cancer, chronic kidney failure, AIDS, certain neurological diseases, haemophilia or thalassaemia comes off income: up to ₹40,000, or ₹1 lakh for a patient 60 or older.",
         topic="health", kind="Deduction", by="Y", regime="old",
-        upto=31200, basis="on ₹1 lakh, for a patient 60 or older", rate=0.312,
+        upto=31200, basis="on ₹1 lakh, for a patient 60 or older",
         dl="", who=["salaried", "govt", "biz", "senior", "parents", "disability"],
         old="80DDB", new="128", src="efile",
         steps=[
@@ -141,7 +141,7 @@ B = [
         short="Dependant with a disability",
         line="If you look after a spouse, child, parent, brother or sister with a disability, a flat ₹75,000 comes off your income, or ₹1.25 lakh for severe disability, however much you spend.",
         topic="health", kind="Deduction", by="Y", regime="old",
-        upto=39000, basis="on ₹1.25 lakh, for severe disability (80% or more)", rate=0.312,
+        upto=39000, basis="on ₹1.25 lakh, for severe disability (80% or more)",
         dl="", who=["disability", "parents", "parent"],
         old="80DD", new="127", src="efile",
         steps=[
@@ -167,7 +167,7 @@ B = [
         short="Your disability (80U)",
         line="If you are resident in India and have a disability certified at 40% or more, ₹75,000 comes off your income every year, or ₹1.25 lakh at 80% or more, with no bills needed.",
         topic="health", kind="Deduction", by="Y", regime="old",
-        upto=39000, basis="on ₹1.25 lakh, for severe disability (80% or more)", rate=0.312,
+        upto=39000, basis="on ₹1.25 lakh, for severe disability (80% or more)",
         dl="", who=["disability"],
         old="80U", new="154", src="efile",
         steps=[
@@ -217,7 +217,7 @@ B = [
         short="Minor child's income",
         line="A minor child's income from investments is added to the parent who earns more, but the first ₹1,500 a year for each child is exempt in the old regime.",
         topic="family", kind="Exemption", by="Y", regime="old",
-        upto=468, basis="on ₹1,500, per child", rate=0.312,
+        upto=468, basis="on ₹1,500, per child",
         dl="", who=["parent"],
         old="10(32)", new="11, Sch. III", src="efile",
         steps=[

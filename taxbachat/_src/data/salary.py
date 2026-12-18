@@ -1,6 +1,6 @@
 # Your salary. Style: plain second person, specific figures, Indian money formats
 # (₹1,50,000 or ₹1.5 lakh; ₹10 crore), British/Indian spelling. Tax year 2026-27.
-# upto is worked at 31.2% (30% slab + 4% cess) unless rate says otherwise.
+# upto is worked at 31.2% (30% slab + 4% cess: config.TOP_RATE, which build.py fills in) unless rate says otherwise.
 
 B = [
     dict(
@@ -9,7 +9,7 @@ B = [
         short="Standard deduction",
         line="₹75,000 comes off salary or pension in the new regime and ₹50,000 in the old, with no bills, no proof and nothing to declare.",
         topic="salary", kind="Deduction", by="E", regime="both",
-        upto=23400, basis="on ₹75,000, in the new regime", rate=0.312,
+        upto=23400, basis="on ₹75,000, in the new regime",
         dl="", who=["salaried", "govt", "senior"],
         old="16(ia)", new="19", src="efile",
         steps=[
@@ -35,7 +35,7 @@ B = [
         line="If you pay rent, part of the HRA in your salary is tax-free: the least of the HRA itself, rent minus 10% of salary, and 50% of salary in eight big cities (40% elsewhere).",
         lede="If you live in rented housing and your salary includes house rent allowance, part or all of the HRA is tax-free in the old regime. From April 2026 Bengaluru, Hyderabad, Pune and Ahmedabad join Mumbai, Delhi, Kolkata and Chennai in the 50% group.",
         topic="salary", kind="Exemption", by="E", regime="old",
-        upto=0, basis="", rate=0.312,
+        upto=0, basis="",
         dl="itr", who=["salaried", "govt", "tenant"],
         old="10(13A), Rule 2A", new="11, Sch. III, Rule 279", src="efile",
         newflag=True, changed="Bengaluru, Hyderabad, Pune and Ahmedabad now get the 50% limit, up from 40%.",
@@ -67,7 +67,7 @@ B = [
         short="Meal vouchers",
         line="Meals at work, and paid meal vouchers you can use only at places that sell food, are tax-free up to ₹200 a meal from April 2026, up from ₹50, in both regimes.",
         topic="salary", kind="Exemption", by="E", regime="both",
-        upto=16474, basis="on ₹52,800 of meal vouchers, one ₹200 meal a working day", rate=0.312,
+        upto=16474, basis="on ₹52,800 of meal vouchers, one ₹200 meal a working day",
         dl="", who=["salaried"],
         old="17(2)(viii), Rule 3(7)(iii)", new="17(1), Rule 15", src="itd",
         newflag=True, changed="₹200 a meal, up from ₹50.",
@@ -93,7 +93,7 @@ B = [
         short="Family pension",
         line="A family pension, paid to the family after an employee dies, is taxed only after a deduction of a third of it, capped at ₹25,000 in the new regime and ₹15,000 in the old.",
         topic="salary", kind="Deduction", by="Y", regime="both",
-        upto=7800, basis="on ₹25,000, in the new regime", rate=0.312,
+        upto=7800, basis="on ₹25,000, in the new regime",
         dl="", who=["senior", "govt"],
         old="57(iia)", new="93", src="efile",
         steps=[
@@ -117,7 +117,7 @@ B = [
         short="Employer NPS",
         line="What your employer puts into your NPS comes off your income up to 14% of basic pay and DA in the new regime and 10% in the old (14% for government staff), on top of the ₹1.5 lakh 80C limit. The ₹7.5 lakh yearly ceiling on employer money is shared with employer PF and superannuation, not extra.",
         topic="salary", kind="Deduction", by="E", regime="both",
-        upto=52416, basis="on an example basic pay and DA of ₹12 lakh: 14% is ₹1,68,000 deducted, at 31.2% for the 30% slab. Your own limit is 14% (new regime) or 10% (old) of your basic pay and DA, so check your figures. The ₹7.5 lakh ceiling is shared with employer PF and superannuation", rate=0.312,
+        upto=52416, basis="on an example basic pay and DA of ₹12 lakh: 14% is ₹1,68,000 deducted, at 31.2% for the 30% slab. Your own limit is 14% (new regime) or 10% (old) of your basic pay and DA, so check your figures. The ₹7.5 lakh ceiling is shared with employer PF and superannuation",
         dl="mar31", who=["salaried", "govt", "highearner"],
         old="80CCD(2)", new="124", src="pfrda",
         steps=[
@@ -143,7 +143,7 @@ B = [
         short="LTA",
         line="The fare for trips within India while on leave, for you and your family, is tax-free twice in each four-year block; the current block runs from 2026 to 2029. Old regime only.",
         topic="salary", kind="Exemption", by="E", regime="old",
-        upto=0, basis="", rate=0.312,
+        upto=0, basis="",
         dl="", who=["salaried", "govt"],
         old="10(5), Rule 2B", new="11, Sch. III, Rule 278", src="itd",
         steps=[
@@ -170,7 +170,7 @@ B = [
         short="Professional tax",
         line="The professional tax your state takes from your salary, at most ₹2,500 a year, comes off taxable salary in the old regime.",
         topic="salary", kind="Deduction", by="E", regime="old",
-        upto=780, basis="on ₹2,500, the most a state can levy", rate=0.312,
+        upto=780, basis="on ₹2,500, the most a state can levy",
         dl="", who=["salaried", "govt"],
         old="16(iii)", new="19", src="efile",
         steps=[
@@ -194,7 +194,7 @@ B = [
         short="Employer gifts",
         line="Gifts in kind, gift vouchers and tokens from your employer are tax-free if they add up to less than ₹15,000 in the tax year, up from ₹5,000, in both regimes.",
         topic="salary", kind="Exemption", by="E", regime="both",
-        upto=4680, basis="on ₹14,999 of gifts in the year", rate=0.312,
+        upto=4680, basis="on ₹14,999 of gifts in the year",
         dl="", who=["salaried"],
         old="17(2)(viii), Rule 3(7)(iv)", new="17(1), Rule 15", src="itd",
         newflag=True, changed="Under ₹15,000 a year, up from ₹5,000.",
@@ -220,7 +220,7 @@ B = [
         short="Employer loans",
         line="A loan from your employer at little or no interest isn't taxed as a perk if your loans from it total ₹2 lakh or less, up from ₹20,000; loans to treat diseases listed in the rules are exempt at any size.",
         topic="salary", kind="Exemption", by="E", regime="both",
-        upto=0, basis="", rate=0.312,
+        upto=0, basis="",
         dl="", who=["salaried"],
         old="17(2)(viii), Rule 3(7)(i)", new="17(1), Rule 15", src="itd",
         newflag=True, changed="₹2 lakh, up from ₹20,000.",
@@ -246,7 +246,7 @@ B = [
         short="Children's education allowance",
         line="₹3,000 a month for each of two children is tax-free from April 2026, up from ₹100, when your salary includes a children's education allowance. Old regime only.",
         topic="salary", kind="Exemption", by="E", regime="old",
-        upto=22464, basis="on ₹72,000 a year for two children", rate=0.312,
+        upto=22464, basis="on ₹72,000 a year for two children",
         dl="", who=["salaried", "govt", "parent"],
         old="10(14)(ii), Rule 2BB(2)", new="11, Sch. III, Rule 280", src="itd",
         newflag=True, changed="₹3,000 a month a child, up from ₹100.",
@@ -272,7 +272,7 @@ B = [
         short="Hostel allowance",
         line="₹9,000 a month for each of two children living in a hostel is tax-free from April 2026, up from ₹300, when your salary includes a hostel allowance. Old regime only.",
         topic="salary", kind="Exemption", by="E", regime="old",
-        upto=67392, basis="on ₹2,16,000 a year for two children in hostels", rate=0.312,
+        upto=67392, basis="on ₹2,16,000 a year for two children in hostels",
         dl="", who=["salaried", "govt", "parent"],
         old="10(14)(ii), Rule 2BB(2)", new="11, Sch. III, Rule 280", src="itd",
         newflag=True, changed="₹9,000 a month a child, up from ₹300.",
@@ -298,7 +298,7 @@ B = [
         short="Transport allowance (disability)",
         line="If you are blind, hearing- and speech-impaired or have an orthopaedic disability of the legs, transport allowance is tax-free up to ₹15,000 a month in metro cities and ₹8,000 elsewhere, in both regimes.",
         topic="salary", kind="Exemption", by="E", regime="both",
-        upto=56160, basis="on ₹1,80,000 a year, ₹15,000 a month in a metro city", rate=0.312,
+        upto=56160, basis="on ₹1,80,000 a year, ₹15,000 a month in a metro city",
         dl="", who=["salaried", "govt", "disability"],
         old="10(14)(ii), Rule 2BB(2)", new="11, Sch. III, Rule 280", src="itd",
         newflag=True, changed="₹15,000 a month in metro cities and ₹8,000 elsewhere, up from ₹3,200 everywhere.",
@@ -318,7 +318,7 @@ B = [
         short="Work travel allowances",
         line="Allowances for travel on tour or transfer, daily allowance while away on duty, and conveyance for official work are tax-free to the extent you spend them on work, in both regimes.",
         topic="salary", kind="Exemption", by="E", regime="both",
-        upto=0, basis="", rate=0.312,
+        upto=0, basis="",
         dl="", who=["salaried", "govt"],
         old="10(14)(i), Rule 2BB(1)", new="11, Sch. III, Rule 280", src="itd",
         steps=[
@@ -343,7 +343,7 @@ B = [
         short="Phone and internet",
         line="When your employer pays or repays your phone bills, mobile included, for official use and against the bills, it is not a taxable perk, in either regime. The rule does not name broadband; ask payroll about an internet bill.",
         topic="salary", kind="Exemption", by="E", regime="both",
-        upto=7488, basis="on ₹24,000 a year of phone bills, an example sum and not a legal limit", rate=0.312,
+        upto=7488, basis="on ₹24,000 a year of phone bills, an example sum and not a legal limit",
         dl="", who=["salaried"],
         old="17(2), Rule 3(7)(ix)", new="17(1), Rule 15", src="itd",
         steps=[
@@ -368,7 +368,7 @@ B = [
         short="Company car",
         line="A company car you also use privately is taxed at a flat ₹5,000 a month (up to 1.6 litres, electric cars included) or ₹7,000 for bigger cars, plus ₹3,000 for a driver, often far less than the car costs.",
         topic="salary", kind="Structure", by="E", regime="both",
-        upto=0, basis="", rate=0.312,
+        upto=0, basis="",
         dl="", who=["salaried", "highearner"],
         old="17(2), Rule 3(2)", new="17(1), Rule 15", src="itd",
         newflag=True, changed="₹5,000 or ₹7,000 a month, up from ₹1,800 or ₹2,400; a driver is ₹3,000, up from ₹900.",
@@ -394,7 +394,7 @@ B = [
         short="Company housing",
         line="A house your employer owns and gives you is taxed on only 10% of your salary in cities of over 40 lakh people, 7.5% in cities of 15 to 40 lakh and 5% elsewhere, by the 2011 census, in both regimes.",
         topic="salary", kind="Structure", by="E", regime="both",
-        upto=0, basis="", rate=0.312,
+        upto=0, basis="",
         dl="", who=["salaried", "tenant"],
         old="17(2), Rule 3(1)", new="17(1), Rule 15", src="itd",
         steps=[
@@ -420,7 +420,7 @@ B = [
         short="Gratuity",
         line="Gratuity when you leave or retire is tax-free up to ₹20 lakh over your career for private-sector staff, and in full for government employees, in both regimes.",
         topic="salary", kind="Exemption", by="E", regime="both",
-        upto=624000, basis="on ₹20 lakh, the lifetime limit", rate=0.312,
+        upto=624000, basis="on ₹20 lakh, the lifetime limit",
         dl="event", who=["salaried", "govt", "senior"],
         old="10(10)", new="19", src="itd",
         steps=[
@@ -445,7 +445,7 @@ B = [
         short="Leave encashment",
         line="Cash for unused leave when you retire or resign is tax-free up to ₹25 lakh over your career for non-government staff, and in full for government employees, in both regimes.",
         topic="salary", kind="Exemption", by="E", regime="both",
-        upto=780000, basis="on ₹25 lakh, the lifetime limit", rate=0.312,
+        upto=780000, basis="on ₹25 lakh, the lifetime limit",
         dl="event", who=["salaried", "govt", "senior"],
         old="10(10AA)", new="19", src="itd",
         steps=[
@@ -470,7 +470,7 @@ B = [
         short="VRS compensation",
         line="Compensation under a voluntary retirement scheme is tax-free up to ₹5 lakh, once in a lifetime, in both regimes.",
         topic="salary", kind="Exemption", by="E", regime="both",
-        upto=156000, basis="on ₹5 lakh, once in a lifetime", rate=0.312,
+        upto=156000, basis="on ₹5 lakh, once in a lifetime",
         dl="event", who=["salaried", "govt", "senior"],
         old="10(10C), Rule 2BA", new="19, Rule 20", src="itd",
         steps=[
@@ -495,7 +495,7 @@ B = [
         short="Retrenchment compensation",
         line="Compensation when you are laid off is tax-free up to the lower of ₹5 lakh and 15 days' average pay for each year of service, in both regimes.",
         topic="salary", kind="Exemption", by="E", regime="both",
-        upto=156000, basis="on ₹5 lakh", rate=0.312,
+        upto=156000, basis="on ₹5 lakh",
         dl="event", who=["salaried"],
         old="10(10B)", new="19", src="itd",
         steps=[
@@ -520,7 +520,7 @@ B = [
         short="Commuted pension",
         line="Taking part of your pension as a lump sum is tax-free in full for government employees; others get a third of the full commuted value tax-free if they also got gratuity, or half if they didn't.",
         topic="salary", kind="Exemption", by="E", regime="both",
-        upto=0, basis="", rate=0.312,
+        upto=0, basis="",
         dl="event", who=["senior", "govt", "salaried"],
         old="10(10A)", new="19", src="itd",
         steps=[
@@ -567,7 +567,7 @@ B = [
         short="Claim missed deductions",
         line="Missed your employer's proof deadline? HRA, 80C, 80D and home-loan interest left out of your TDS can still be claimed in your ITR in the old regime, and the extra tax comes back as a refund.",
         topic="salary", kind="Timing", by="Y", regime="old",
-        upto=0, basis="", rate=0.312,
+        upto=0, basis="",
         dl="itr", who=["salaried", "govt"],
         old="139", new="263", src="efile",
         steps=[

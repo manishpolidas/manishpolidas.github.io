@@ -395,9 +395,11 @@ Q("car-loan", "deductions", "Do I get a tax benefit on a car loan?",
 Q("home-loan-interest", "deductions", "How much home loan interest can I deduct?",
   "Up to ₹2 lakh a year of interest on a loan for the home you live in comes off your income in the old regime; nothing in the new "
   "regime. On a home you let out, the interest comes off the rent in full in both regimes. The limit drops to ₹30,000 if building "
-  "isn’t finished within five years.",
-  br=["home-loan-interest-24b", "interest-on-a-let-out-home"], tl=["home-loan-tax-calculator"], alt=["home loan tax benefit",
-  "24b deduction", "housing loan interest deduction", "home loan interest 2 lakh", "ghar ke loan par tax chhut", "home loan emi tax saving"],
+  "isn’t finished within five years. Interest on money borrowed from relatives or friends counts too. In the old regime up to "
+  "₹2 lakh of house property loss offsets salary each year, and the rest carries forward for 8 years.",
+  br=["home-loan-interest-24b", "interest-on-a-let-out-home", "loan-from-family-for-a-home", "house-property-loss-against-salary"], tl=["home-loan-tax-calculator"], alt=["home loan tax benefit",
+  "24b deduction", "housing loan interest deduction", "home loan interest 2 lakh", "ghar ke loan par tax chhut", "home loan emi tax saving",
+  "loan from family for home", "house property loss set off against salary"],
   kw="home loan interest 24b housing", s=["itd"])
 Q("home-loan-principal", "deductions", "Is home loan principal deductible?",
   "Yes, under 80C: the principal in your EMIs, plus stamp duty and registration fees in the year you buy, up to the ₹1.5 lakh 80C limit "
@@ -423,8 +425,12 @@ Q("edu-loan", "deductions", "Is education loan interest deductible?",
   "education loan tax saving"], kw="education loan 80e", s=["itd"])
 Q("donations", "deductions", "How are donations deducted under 80G?",
   "In the old regime, donations to registered charities come off income: for most, half of what you give, counting gifts up to 10% "
-  "of your income, and all of it for some funds such as PM CARES. A cash gift over ₹2,000 gets nothing, and you need the charity’s Form 114 (once Form 10BE).",
-  br=["donations-80g", "relief-funds-80g"], alt=["80g donation", "donation tax benefit", "charity donation deduction"], kw="80g donation charity", s=["itd"])
+  "of your income, and all of it for some funds such as PM CARES. A cash gift over ₹2,000 gets nothing, and you need the charity’s Form 114 (once Form 10BE). "
+  "Money given to a registered political party or electoral trust comes off in full in the old regime if not paid in cash (80GGC); with "
+  "no business income, donations to approved research bodies also come off in full (80GGA).",
+  br=["donations-80g", "relief-funds-80g", "political-donations-80ggc", "research-and-rural-development-80gga"],
+  alt=["80g donation", "donation tax benefit", "charity donation deduction", "80ggc", "political party donation", "80gga",
+       "research donation deduction"], kw="80g donation charity", s=["itd"])
 Q("80tta", "deductions", "Is savings account interest taxable?",
   "Yes, it is added to your income, but up to ₹10,000 a year of savings interest comes off in the old regime (80TTA), unless you are "
   "a resident aged 60 or more, who get 80TTB’s ₹50,000 on all deposit interest. Fixed deposit interest doesn’t qualify for 80TTA.",
@@ -465,10 +471,11 @@ Q("senior-benefits", "deductions", "What tax benefits do senior citizens get?",
 # ---- investments and capital gains
 Q("shares-tax", "invest", "How are profits on shares taxed?",
   "Listed shares and equity funds held up to 12 months: short-term gains at 20%. Held longer: long-term gains at 12.5%, and the first "
-  "₹1.25 lakh a year is tax-free. Add 4% cess. The ₹12 lakh rebate doesn’t cover these gains.",
-  br=["ltcg-exemption-on-shares", "long-term-holding-periods", "harvest-long-term-gains"], tl=["share-capital-gains-calculator"],
+  "₹1.25 lakh a year is tax-free. Add 4% cess. The ₹12 lakh rebate doesn’t cover these gains. "
+  "For shares and equity funds bought before 1 February 2018, your cost is the higher of what you paid and the 31 January 2018 price.",
+  br=["ltcg-exemption-on-shares", "long-term-holding-periods", "harvest-long-term-gains", "shares-bought-before-february-2018"], tl=["share-capital-gains-calculator"],
   alt=["capital gains tax on shares", "stcg ltcg shares", "share market profit tax", "stock market tax", "ltcg 1.25 lakh",
-       "share bechne par tax", "how much tax on selling shares"], kw="shares stock equity capital gains ltcg stcg", s=["itd"])
+       "share bechne par tax", "how much tax on selling shares", "grandfathering shares 2018", "31 january 2018 price"], kw="shares stock equity capital gains ltcg stcg", s=["itd"])
 Q("mf-tax", "invest", "How are mutual funds taxed?",
   "Equity funds are taxed like shares: 20% if sold within 12 months, 12.5% above ₹1.25 lakh of gains after that. Debt funds "
   "bought from April 2023 are taxed at your slab rate however long you hold them; older units pay 12.5% after 24 months. Switching "
@@ -479,17 +486,24 @@ Q("mf-tax", "invest", "How are mutual funds taxed?",
 Q("property-gains", "invest", "How is tax on selling a house or land worked out?",
   "Held over 24 months, the gain is long-term and taxed at 12.5% without indexation. If you are a resident and bought before "
   "23 July 2024, you pay the lower of 12.5% without indexation and 20% with it. Sold sooner, the gain is added to your income and "
-  "taxed at your slab rate.",
-  br=["indexation-choice-on-property", "indexation-on-property-bought-from-july-2024", "long-term-holding-periods"],
+  "taxed at your slab rate. For property owned before 1 April 2001, your cost can be its value on that date. A price within 10% of "
+  "the stamp duty value is usually accepted as your price.",
+  br=["indexation-choice-on-property", "indexation-on-property-bought-from-july-2024", "long-term-holding-periods",
+      "property-bought-before-2001", "sell-within-10-percent-of-circle-rate"],
   tl=["property-capital-gains-calculator"], alt=["capital gains on property", "tax on selling flat", "property sale tax",
-  "ghar bechne par tax", "plot sale capital gains", "sell house tax"], kw="property house land flat plot sale capital gains", s=["itd"])
+  "ghar bechne par tax", "plot sale capital gains", "sell house tax", "property bought before 2001", "fair market value 2001",
+  "circle rate sale", "sold below stamp duty value"], kw="property house land flat plot sale capital gains", s=["itd"])
 Q("save-property-gains", "invest", "How can I save tax on property sale gains?",
   "Put the long-term gain into another house in India (section 54: bought a year before or two years after, or built in three), or up "
   "to ₹50 lakh into 54EC bonds within six months. If the money is from selling shares or land, section 54F needs the whole net "
-  "proceeds in one house. Unspent gains can wait in a Capital Gains Account until your return’s due date.",
-  br=["section-54-new-house", "section-54ec-bonds", "section-54f-house-from-any-asset", "capital-gains-account-scheme"],
+  "proceeds in one house. Unspent gains can wait in a Capital Gains Account until your return’s due date. Sell farmland you or your parents farmed "
+  "for 2 years and buy more within 2 years, and the gain isn’t taxed up to the new land’s cost (54B); compensation for urban farmland the "
+  "government acquires can be tax-free too.",
+  br=["section-54-new-house", "section-54ec-bonds", "section-54f-house-from-any-asset", "capital-gains-account-scheme",
+      "section-54b-agricultural-land", "compulsory-acquisition-of-farmland"],
   tl=["capital-gains-exemption-calculator"], alt=["section 54", "54ec bonds", "reinvest capital gains", "capital gains exemption",
-  "avoid capital gains tax on house"], kw="54 54ec 54f exemption reinvest", s=["itd"])
+  "avoid capital gains tax on house", "54b agricultural land", "farmland sale tax",
+  "land acquisition compensation tax"], kw="54 54ec 54f 54b farmland exemption reinvest", s=["itd"])
 Q("crypto", "invest", "How is crypto taxed in India?",
   "Gains from crypto and other virtual digital assets are taxed at a flat 30% (plus cess), with no deduction except what you paid for "
   "the asset, and a loss can’t be set off against other income. Transfers also carry 1% TDS. Report them in your return.",
@@ -558,10 +572,11 @@ Q("inherit", "invest", "I inherited a property. Is it taxed?",
   br=["inherited-property"], alt=["inherited property tax", "will property tax", "ancestral property sale"], kw="inherit inheritance ancestral", s=["itd"])
 Q("rental", "invest", "How is rental income taxed?",
   "Rent after municipal taxes is house property income, and 30% of it is deducted for repairs whatever you spend, in both regimes. "
-  "Interest on a loan for the let-out home also comes off in full. The rest is taxed at your slab rate.",
-  br=["30-percent-deduction-on-rent", "municipal-taxes-on-a-rented-home", "interest-on-a-let-out-home", "co-own-a-rental"],
+  "Interest on a loan for the let-out home also comes off in full. The rest is taxed at your slab rate. Rent arrears or unpaid rent you recover later are taxed in the year you get them, less a flat 30%.",
+  br=["30-percent-deduction-on-rent", "municipal-taxes-on-a-rented-home", "interest-on-a-let-out-home", "co-own-a-rental",
+      "arrears-and-unrealised-rent"],
   tl=["rental-income-tax-calculator", "multiple-properties-tax-calculator"], alt=["rent income tax", "income from house property",
-  "landlord tax", "kiraya income tax"], kw="rental rent landlord house property", s=["itd"])
+  "landlord tax", "kiraya income tax", "rent arrears tax", "unrealised rent"], kw="rental rent landlord house property", s=["itd"])
 Q("second-house", "invest", "What if I own more than one house?",
   "You can treat up to two homes you own as self-occupied, so neither is taxed on a notional rent. A third home is taxed on what it "
   "could earn in rent, even if it is empty. In the old regime the ₹2 lakh interest cap covers both self-occupied homes together.",
@@ -799,6 +814,51 @@ Q("vrs-retrenchment", "salary", "Is VRS or retrenchment compensation taxable?",
   br=["voluntary-retirement-compensation", "retrenchment-compensation"], tl=["full-and-final-settlement-calculator"],
   alt=["vrs compensation tax", "voluntary retirement tax free", "retrenchment compensation tax", "layoff compensation taxable",
        "vrs ka paisa tax free hai", "severance pay tax"], kw="vrs voluntary retirement retrenchment layoff severance compensation", s=["itd"])
+# ---- answers that give every guide a home
+Q("pension-lump-family", "salary", "Is commuted pension or family pension taxable?",
+  "Taking part of your pension as a lump sum is tax-free in full for government employees; others get a third of the full commuted value "
+  "tax-free if they also got gratuity, or half if they didn’t. A family pension, paid to the family after an employee dies, is taxed only "
+  "after a deduction of a third of it, capped at ₹25,000 in the new regime and ₹15,000 in the old.",
+  br=["commuted-pension", "family-pension-deduction"], tl=["family-pension-tax-calculator"],
+  alt=["commuted pension taxable", "pension lump sum tax", "family pension tax", "family pension deduction", "pension commutation tax",
+       "family pension par tax"], kw="commuted commutation family pension lump sum", s=["itd"])
+Q("employer-housing-loans", "salary", "Are company housing, employer loans and group health cover taxed?",
+  "A house your employer owns and gives you is taxed on only 10%, 7.5% or 5% of your salary, by city size, in both regimes. A loan from "
+  "your employer at little or no interest isn’t taxed as a perk if your loans from it total ₹2 lakh or less. Health insurance your "
+  "employer buys for you and your family is not added to your taxable salary, in either regime.",
+  br=["housing-from-your-employer", "interest-free-loans-from-your-employer", "employer-group-health-insurance"],
+  tl=["employer-perks-tax-checker"],
+  alt=["company accommodation perquisite", "rent free accommodation tax", "interest free loan from employer perquisite", "employer loan perk",
+       "group health insurance taxable", "company quarter tax"], kw="perquisite perk accommodation housing employer loan group health insurance", s=["itd"])
+Q("work-allowances", "salary", "Are travel, daily and hostel allowances tax-free?",
+  "Allowances for travel on tour or transfer, daily allowance while away on duty, and conveyance for official work are tax-free to the "
+  "extent you spend them on work, in both regimes. A hostel allowance of ₹9,000 a month for each of two children is tax-free from "
+  "April 2026, in the old regime only.",
+  br=["travel-and-daily-allowances-for-work", "hostel-allowance"], tl=["employer-perks-tax-checker"],
+  alt=["daily allowance taxable", "travel allowance tax", "tour allowance", "conveyance allowance", "hostel allowance exemption",
+       "children hostel allowance"], kw="travel daily conveyance tour transfer hostel allowance", s=["itd"])
+Q("nsc", "deductions", "Is NSC interest taxable, and does it count for 80C?",
+  "NSC is a five-year post office certificate. What you put in counts for 80C in the old regime, and so does each year’s interest, "
+  "which is reinvested, but the interest is taxable.",
+  br=["nsc"], tl=["nsc-calculator"], alt=["nsc interest taxable", "national savings certificate tax", "nsc 80c", "nsc par tax lagta hai"],
+  kw="nsc national savings certificate post office", s=["itd"])
+Q("presumptive-goods-vehicles", "biz", "How is a truck or goods vehicle owner taxed?",
+  "Own up to 10 goods vehicles? Profit is taken as ₹1,000 a month for each tonne of a heavy vehicle’s gross tonnage and ₹7,500 a month for "
+  "each other one, or more if you really earn more, with no books or audit (section 44AE).",
+  br=["presumptive-tax-for-goods-vehicles"], tl=["presumptive-tax-calculator"],
+  alt=["44ae", "truck owner tax", "transporter income tax", "goods vehicle presumptive tax", "truck wale ka tax"],
+  kw="44ae truck lorry goods vehicle transport presumptive", s=["itd"])
+Q("pay-family", "biz", "Can I pay my family a salary from my business?",
+  "A parent or adult child who really works in your business can be paid a fair salary: it comes off your business income and is taxed "
+  "at their own slab, often nil with the ₹12 lakh rebate.",
+  br=["pay-family-for-real-work"], alt=["salary to family member business", "pay salary to parents from business",
+       "pay son salary in business", "family ko salary dena"], kw="family salary business relative wages", s=["itd"])
+Q("foreign-retirement-89a", "nri", "How is my US 401(k) or foreign pension account taxed in India?",
+  "Back from the US, UK or Canada with a 401(k), IRA or pension account there? You can choose to pay Indian tax on its growth only when "
+  "you withdraw, as those countries do, instead of every year (section 89A).",
+  br=["foreign-retirement-accounts-89a"], alt=["401k tax india", "89a relief", "ira tax india", "foreign pension account tax",
+       "returning nri 401k"], kw="401k ira 89a foreign retirement pension account", s=["itd"])
+
 Q("tax-free-receipts", "misc", "Are scholarships, Agniveer Seva Nidhi or accident compensation taxable?",
   "Several receipts are tax-free. A scholarship granted to meet the cost of education is fully tax-free, whoever pays it. For Agniveers, "
   "the Seva Nidhi paid out after four years is tax-free. From 2026-27, interest a Motor Accident Claims Tribunal awards on compensation "

@@ -62,8 +62,9 @@
         cmp: [{ label: "You and family", value: R(dS), rows: [["Limit", limS]] }, { label: "Your parents", value: R(dP), rows: [["Limit", limP]] }],
         rows: [["Total deduction", R(D)], tax ? ["Tax saved", tax.saved] : null, ["Room still left", R(spare)]],
         hint: hint, work: work,
-        notes: ["Premiums count only if paid by a mode other than cash. Only the preventive check-up can be paid in cash.",
-          "A senior is 60 or older at any time in the year and resident in India. Parents-in-law don’t count for you; your spouse claims for their own parents."],
+        notes: [(v.pself && v.bself) || (v.ppar && v.bpar) ? "Medical bills count only for a senior with no health insurance. If the same person has a policy, only the premium counts." : "",
+          "Premiums count only if paid by a mode other than cash. Only the preventive check-up can be paid in cash.",
+          "A senior is 60 or older at any time in the year and resident in India. Parents-in-law don’t count for you; your spouse claims for their own parents."].filter(Boolean),
         n: { dS: R(dS), dP: R(dP), ded: R(D), saved: tax ? tax.saved : 0, cS: R(cS), cP: R(cP), spare: R(spare), tax0: tax ? tax.before : 0, tax1: tax ? tax.after : 0 },
         share: "My health insurance deduction under 80D: " + M(R(D)) + (tax ? ", saving " + M(tax.saved) + " in tax." : "."),
         csv: [["Item", "Amount"], ["You and family", R(dS)], ["Parents", R(dP)], ["Total 80D", R(D)], ["Tax saved", tax ? tax.saved : 0]]

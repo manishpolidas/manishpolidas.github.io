@@ -24,6 +24,13 @@
     {"name": "Gross salary below basic pay is refused",
      "in": {"basic": 1200000, "salary": 1000000}, "expect": {"empty": true, "emptySub": "~gross salary"}},
     {"name": "No basic pay: nothing to work on",
-     "in": {"salary": 1000000}, "expect": {"empty": true, "emptySub": "~basic pay"}}
+     "in": {"salary": 1000000}, "expect": {"empty": true, "emptySub": "~basic pay"}},
+    {"name": "14% of 5,00,000 = 70,000 + employer PF 6,80,000 = 7,50,000: at the cap, not above it, no perk", "in": {"basic": 500000, "salary": 2000000, "regime": "new", "epfer": 680000}, "expect": {"n.C": 70000, "n.total": 750000, "n.X": 0, "n.acc": 0}},
+    {"name": "PF 6,80,001: 7,50,001 is 1 above the cap; return on it 1 ÷ 2 × 9% = 0.045 → 0", "in": {"basic": 500000, "salary": 2000000, "regime": "new", "epfer": 680001}, "expect": {"n.total": 750001, "n.X": 1, "n.acc": 0, "hint": "~Over the ₹7.5 lakh cap"}},
+    {"name": "PF 7,00,000: 7,70,000, excess 20,000; the tool's rule taxes half a year's return on it, 20,000 ÷ 2 × 9% = 900", "in": {"basic": 500000, "salary": 2000000, "regime": "new", "epfer": 700000}, "expect": {"n.total": 770000, "n.X": 20000, "n.acc": 900}},
+    {"name": "Contribution 0%: nothing paid, nothing deducted", "in": {"basic": 500000, "salary": 2000000, "regime": "new", "pct": 0}, "expect": {"n.C": 0, "n.D": 0, "n.over": 0, "n.saved": 0}},
+    {"name": "Contribution 100%: 5,00,000 paid, 14% = 70,000 deducted, 4,30,000 taxed as salary", "in": {"basic": 500000, "salary": 2000000, "regime": "new", "pct": 100}, "expect": {"n.C": 500000, "n.D": 70000, "n.over": 430000, "hint": "~taxed as salary"}},
+    {"name": "Contribution 101% is refused", "in": {"basic": 500000, "salary": 2000000, "regime": "new", "pct": 101}, "expect": {"empty": true, "emptySub": "~from 0 to 100"}},
+    {"name": "Superannuation 50,000 + PF 6,30,000 + NPS 70,000 = 7,50,000: no perk", "in": {"basic": 500000, "salary": 2000000, "regime": "new", "epfer": 630000, "saf": 50000}, "expect": {"n.total": 750000, "n.X": 0}}
   ]
 }

@@ -174,3 +174,10 @@ Also built: the 8-step salary tax planner (pro-*), Fill from your documents, Sen
   - Shares: bought 31 Jan vs 1 Feb 2018 (grandfathering); LTCG exactly ₹1.25 lakh vs ₹1,25,100. Property: bought 22 vs 23 July 2024 (indexation option); indexed cost above the price.
   - HRA: rent exactly 10% of salary and ₹1 over; 80GG never negative and at the ₹5,000 a month cap. Advance tax: ₹1 under the 12% and 36% safe limits; 15 vs 16 December; age exactly 60. Home loan: ₹2 lakh interest cap and ₹1 over; 80EE/80EEA leftovers; let-out loss ₹2 lakh and ₹1 over.
 - Gap noted (not a bug): gratuity calculator has no "paid while still in the job" option, though data/salary.py says it is taxed.
+
+### Round 27 (2026-12-18)
+- Gratuity calculator: new "Still working (paid during the job)" option; whole amount taxable as salary, per data/salary.py ("Gratuity paid while you are still in the job is taxed"); 5-year test, formula and ₹20 lakh limit not applied.
+- Rent TDS without PAN: result now shows a range (e.g. ₹60,000 to ₹1,44,000) with the old 194-IB last-month cap marked "not confirmed for the 2025 Act"; VERIFY row 37 opened.
+- 80D: note when premium and bills are both entered: bills count only for a senior with no health insurance (arithmetic unchanged; one field can cover an insured and an uninsured senior).
+- Tests added (all worked independently, no disagreements): 80D combinations and caps; employer NPS at the ₹7.5 lakh combined cap and ₹1 over, accretion; crypto gifts and 1% TDS at ₹50,000/₹50,001 and a custom threshold; rent TDS small cases.
+- Not reviewed yet: monthly salary TDS.

@@ -245,3 +245,8 @@ Also built: the 8-step salary tax planner (pro-*), Fill from your documents, Sen
 - Kept: the NSC example's "2027-28 ₹7,700" line (interest a deposit earns that year, not a 2027-28 rate), allowlisted in the test.
 - New tests: filing_season.js, filing_dates.js.
 - Rejected: placeholder or estimated 2027-28 slabs; auto-switching the default year to 2027-28.
+
+### Round 38 (2026-12-18)
+- One test command: `python3 tests/all.py [--fast] [--date YYYY-MM-DD] [--strict]` (build first, then validate/links/seo, then all node tests 4 at a time; auto-discovers tests/*.js; table with timings; build's Stale/Warning lines in the summary; exit 1 on any failure). Fast ≈ 90 s; full ≈ 14-16 min (layout on every page is the longest).
+- Pinned date: tests/clock.js (via serve.js) pins every browser to noon IST on TB_TODAY; run.js JSON files/cases can carry "today".
+- Full suite run as of today, 2027-01-05 and 2027-04-10: 27/27 each after fixes. Found and fixed a real bug: after 31 March 2027 the Hindi march-tax-saver page showed its "window has closed" message in English (now translated). quick_wins_march.json and home_ctas.js now pin their dates.

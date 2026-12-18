@@ -74,7 +74,8 @@ def tools(ui):
             ("What this page does not do", bullets([
                 "It does not file anything or reach the e-filing portal: it runs in your browser.",
                 f"It does not decide whether condonation will be granted; see {cond} in the return filing guide.",
-                "It does not cover other tax years: use the revised return checker for those."])),
+                "It does not cover other tax years: use the revised return checker for those.",
+                f"Not sure which year your income belongs to? {tool('tax-year-converter', 'Which year is it?')} gives the year and the Act."])),
             ("Questions", faq([
                 ("Why does the date matter?", f"A belated return is possible until {D['long']}. After that, a "
                  f"return you never filed can only go in as an updated return or after condonation. A filed return can be "

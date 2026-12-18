@@ -563,6 +563,32 @@
     "n.exempt": 2000000,
     "n.taxable": 250000
    }
+  },
+  {
+   "name": "Still working, gratuity paid 3,00,000: no exemption, all 3,00,000 taxable",
+   "in": {
+    "sector": "cov",
+    "how": "working",
+    "joined": "",
+    "left": "",
+    "basic": 0,
+    "da": 0,
+    "total": 0,
+    "rule50": false,
+    "avg10": 0,
+    "recv": 300000,
+    "prior": 0,
+    "sal": 0,
+    "regime": "new",
+    "age": 35,
+    "oth": 0,
+    "ded": 0
+   },
+   "expect": {
+    "n.gratuity": 300000,
+    "n.exempt": 0,
+    "n.taxable": 300000
+   }
   }
  ]
 }

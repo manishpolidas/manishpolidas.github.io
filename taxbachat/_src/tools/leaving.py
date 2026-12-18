@@ -46,7 +46,9 @@ def tools(ui):
               + sel("how", "How your service ends", [
                   ("norm", "Resignation, retirement or termination"),
                   ("fixed", "A fixed-term contract ends"),
-                  ("death", "Death or disablement")], pick="norm")
+                  ("death", "Death or disablement"),
+                  ("working", "Still working (paid during the job)")],
+                  "If you are still working, only the gratuity paid is needed, under What you actually received.", pick="norm")
               + date("joined", "Date you joined")
               + date("left", "Your last working day", "The gratuity runs to the end of this day"))
         + ui.fs("Your pay each month",

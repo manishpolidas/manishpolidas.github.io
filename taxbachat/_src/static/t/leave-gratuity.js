@@ -4,6 +4,23 @@
 
   TB.tool({
     calc: function (v) {
+      if (v.how === "working") {
+        // The guide says only: "Gratuity paid while you are still in the job is taxed." No exemption, no 5-year test, no ceiling.
+        if (!v.recv) return { empty: true, emptySub: "Enter the gratuity you were paid while still in the job, under What you actually received." };
+        var txw = LV.extraTax(v, v.recv);
+        return {
+          verdict: "All <em>" + T.money(v.recv) + "</em> of this gratuity is taxable",
+          sub: "Gratuity paid while you are still in the job gets no tax-free part. It is added to your salary, costing about " + T.money(txw.tax) + " in tax.",
+          rows: [["Gratuity paid", v.recv], ["Tax-free", 0], ["Taxable", v.recv], ["Extra tax this year", txw.tax], ["You keep", v.recv - txw.tax]],
+          hint: "<b>Still in the job.</b> The five-year qualifying service, the 15-day formula and the ₹20 lakh limit apply to gratuity on leaving, so they are not used here.",
+          work: [["Gratuity paid", "As you entered it", v.recv], ["Tax-free part", "None while you are still in the job", 0],
+            ["Taxable part", "Added to your salary", v.recv], ["Extra tax", "Tax with the gratuity less tax without it, cess included", txw.tax]],
+          notes: ["“Gratuity paid while you are still in the job is taxed.” So the whole amount is taxed as salary.",
+            "The tax is the difference in your 2026-27 tax with and without it, at " + (v.regime === "old" ? "old" : "new") + " regime rates. Your employer may deduct TDS differently."],
+          n: { gratuity: Math.round(v.recv), legal: 0, exempt: 0, taxable: Math.round(v.recv), tax: txw.tax, eligible: 0, taxFormula: 0 },
+          share: "My gratuity paid while still in the job is " + T.money(v.recv) + ", all of it taxable."
+        };
+      }
       var s = LV.service(v.joined, v.left);
       if (!v.joined || !v.left) return { empty: true, emptySub: "Enter the date you joined and your last working day." };
       if (!s) return { empty: true, emptySub: "Your last working day must be on or after the day you joined." };

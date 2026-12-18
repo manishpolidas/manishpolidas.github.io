@@ -1,68 +1,5 @@
 [
  {
-  "file": "static/calc.js",
-  "literal": "150000",
-  "figure": "TB.tax.L.c80",
-  "count": 3,
-  "reason": "FIXME: should read from source: 80C cap in the old-regime deductions and the 'fill 80C' what-if: use TB.tax.L.c80"
- },
- {
-  "file": "static/calc.js",
-  "literal": "25000",
-  "figure": "TB.tax.L.d80",
-  "count": 3,
-  "reason": "FIXME: should read from source: 80D caps (25000 / 50000 senior): use TB.tax.L.d80 / d80Senior"
- },
- {
-  "file": "static/calc.js",
-  "literal": "50000",
-  "figure": "TB.tax.L.stdOld / TB.tax.L.nps1b / TB.tax.L.d80Senior / TB.tax.L.ttb",
-  "count": 5,
-  "reason": "FIXME: should read from source: old standard deduction and senior 80D caps (80CCD(1B) now comes from TB.tax.npsOwn): use TB.tax.L.stdOld / d80Senior"
- },
- {
-  "file": "static/calc.js",
-  "literal": "75000",
-  "figure": "TB.tax.L.stdNew",
-  "count": 1,
-  "reason": "FIXME: should read from source: new-regime standard deduction: use TB.tax.L.stdNew"
- },
- {
-  "file": "static/sim.js",
-  "literal": "1200000",
-  "figure": "TB.tax.L.rebateNew / rebateFor().upto (new-regime rebate limit) / new-regime slab edge",
-  "count": 3,
-  "reason": "FIXME: should read from source: rebate line (12e5) in the salary simulator's notes, and 1270588 (end of marginal relief) next to it: use TB.tax.rebateFor().upto"
- },
- {
-  "file": "static/sim.js",
-  "literal": "150000",
-  "figure": "TB.tax.L.c80",
-  "count": 5,
-  "reason": "FIXME: should read from source: 80C cap in the simulator's 80C step: use TB.tax.L.c80"
- },
- {
-  "file": "static/sim.js",
-  "literal": "25000",
-  "figure": "TB.tax.L.d80",
-  "count": 2,
-  "reason": "FIXME: should read from source: 80D caps in the simulator: use TB.tax.L.d80 / d80Senior"
- },
- {
-  "file": "static/sim.js",
-  "literal": "50000",
-  "figure": "TB.tax.L.stdOld / TB.tax.L.nps1b / TB.tax.L.d80Senior / TB.tax.L.ttb",
-  "count": 2,
-  "reason": "FIXME: should read from source: 80CCD(1B) step amount: use TB.tax.L.nps1b"
- },
- {
-  "file": "static/sim.js",
-  "literal": "75000",
-  "figure": "TB.tax.L.stdNew",
-  "count": 1,
-  "reason": "FIXME: should read from source: standard deductions (75000 / 50000) in the simulator's base: use TB.tax.L.stdNew / stdOld"
- },
- {
   "file": "static/t/adv-core.js",
   "literal": "125000",
   "figure": "TB.tax.L.ltcgExempt",
@@ -190,45 +127,10 @@
  },
  {
   "file": "static/t/itax-income.js",
-  "literal": "1200000",
-  "figure": "TB.tax.L.rebateNew / rebateFor().upto (new-regime rebate limit) / new-regime slab edge",
-  "count": 2,
-  "reason": "FIXME: should read from source: rebate line in the 'why it is nil' / 'why new wins' notes: use TB.tax.rebateFor().upto (the ₹12 lakh in the text with it)"
- },
- {
-  "file": "static/t/itax-income.js",
-  "literal": "150000",
-  "figure": "TB.tax.L.c80",
-  "count": 2,
-  "reason": "FIXME: should read from source: 80C cap and its 'capped' note: use TB.tax.L.c80"
- },
- {
-  "file": "static/t/itax-income.js",
   "literal": "25000",
   "figure": "TB.tax.L.d80",
-  "count": 3,
-  "reason": "FIXME: should read from source: 80D caps: use TB.tax.L.d80 (one hit is the family-pension cap 57(iia))"
- },
- {
-  "file": "static/t/itax-income.js",
-  "literal": "400000",
-  "figure": "new-regime slab edge",
   "count": 1,
-  "reason": "FIXME: should read from source: basic exemption in the new regime (first slab edge) in the 'why nil' note: use TB.tax.slabsFor"
- },
- {
-  "file": "static/t/itax-income.js",
-  "literal": "50000",
-  "figure": "TB.tax.L.stdOld / TB.tax.L.nps1b / TB.tax.L.d80Senior / TB.tax.L.ttb",
-  "count": 2,
-  "reason": "FIXME: should read from source: 80TTB and senior 80D caps (80CCD(1B) now comes from TB.tax.npsOwn): use TB.tax.L.ttb / d80Senior"
- },
- {
-  "file": "static/t/itax-income.js",
-  "literal": "75000",
-  "figure": "TB.tax.L.stdNew",
-  "count": 2,
-  "reason": "FIXME: should read from source: N.std === 75000 picks the wording '75,000': use TB.tax.L.stdNew and format it"
+  "reason": "family pension deduction cap, section 57(iia) (₹25,000 new regime from 2024-25): not a TB.tax.L figure; the 80D caps now read TB.tax.L.d80 / d80Senior"
  },
  {
   "file": "static/t/itrg-core.js",
@@ -242,7 +144,7 @@
   "literal": "12500",
   "figure": "old-regime rebate (tax.js baseTax)",
   "count": 1,
-  "reason": "FIXME: should read from source: old-regime rebate in the relief-89 tax: the figure is a literal in tax.js baseTax too; export it (TB.tax.L) and read it"
+  "reason": "old-regime rebate for past tax years (relief 89 / 157 works years before 2023-24 from its own tables): a settled rule for those years that a new Budget does not change, so it stays a literal; the current year reads TB.tax.L.rebateOldMax"
  },
  {
   "file": "static/t/leave-fnf.js",
@@ -294,20 +196,6 @@
   "reason": "DTAA treaty rate for the UAE (12.5%), not the LTCG rate"
  },
  {
-  "file": "static/t/pay-bonus.js",
-  "literal": "1200000",
-  "figure": "TB.tax.L.rebateNew / rebateFor().upto (new-regime rebate limit) / new-regime slab edge",
-  "count": 4,
-  "reason": "FIXME: should read from source: rebate line (12e5, and 12.8e5 for the end of marginal relief) in the bonus notes: use TB.tax.rebateFor().upto"
- },
- {
-  "file": "static/t/pay-bonus.js",
-  "literal": "500000",
-  "figure": "TB.tax.L.rebateOld",
-  "count": 2,
-  "reason": "FIXME: should read from source: old-regime rebate line: use TB.tax.L.rebateOld"
- },
- {
   "file": "static/t/pay-core.js",
   "literal": "150000",
   "figure": "TB.tax.L.c80",
@@ -320,27 +208,6 @@
   "figure": "TB.tax.L.d80",
   "count": 1,
   "reason": "PF wage ceiling (P.CEIL, ₹25,000 a month, EPFO), not 80D"
- },
- {
-  "file": "static/t/pay-first.js",
-  "literal": "150000",
-  "figure": "TB.tax.L.c80",
-  "count": 1,
-  "reason": "FIXME: should read from source: 80C cap: use TB.tax.L.c80"
- },
- {
-  "file": "static/t/pay-first.js",
-  "literal": "400000",
-  "figure": "new-regime slab edge",
-  "count": 1,
-  "reason": "FIXME: should read from source: basic exemption by regime (4e5 new, 2.5e5 old) for 'must you file': use TB.tax.slabsFor"
- },
- {
-  "file": "static/t/pay-hike.js",
-  "literal": "1200000",
-  "figure": "TB.tax.L.rebateNew / rebateFor().upto (new-regime rebate limit) / new-regime slab edge",
-  "count": 7,
-  "reason": "FIXME: should read from source: rebate line (12e5, and 12.8e5) in the hike notes: use TB.tax.rebateFor().upto"
  },
  {
   "file": "static/t/plx-edu.js",
@@ -490,13 +357,6 @@
   "reason": "FIXME: should read from source: 80C cap in the slip decoder: use TB.tax.L.c80"
  },
  {
-  "file": "static/t/slab.js",
-  "literal": "1200000",
-  "figure": "TB.tax.L.rebateNew / rebateFor().upto (new-regime rebate limit) / new-regime slab edge",
-  "count": 3,
-  "reason": "FIXME: should read from source: rebate line in the slab calculator's notes: use TB.tax.rebateFor().upto"
- },
- {
   "file": "static/t/smore-apy.js",
   "literal": "150000",
   "figure": "TB.tax.L.c80",
@@ -574,34 +434,6 @@
   "reason": "PF wage ceiling (S.PF_CEIL, S.O. 5109(E)), not 80D"
  },
  {
-  "file": "static/t/struct-common.js",
-  "literal": "50000",
-  "figure": "TB.tax.L.stdOld / TB.tax.L.nps1b / TB.tax.L.d80Senior / TB.tax.L.ttb",
-  "count": 1,
-  "reason": "FIXME: should read from source: S.STD old standard deduction: use TB.tax.L.stdOld"
- },
- {
-  "file": "static/t/struct-common.js",
-  "literal": "75000",
-  "figure": "TB.tax.L.stdNew",
-  "count": 1,
-  "reason": "FIXME: should read from source: S.STD new standard deduction: use TB.tax.L.stdNew"
- },
- {
-  "file": "static/t/struct-marginal.js",
-  "literal": "1200000",
-  "figure": "TB.tax.L.rebateNew / rebateFor().upto (new-regime rebate limit) / new-regime slab edge",
-  "count": 1,
-  "reason": "fallback only if TB.tax.rebateFor is missing; reads rebateFor().upto otherwise"
- },
- {
-  "file": "static/t/struct-marginal.js",
-  "literal": "500000",
-  "figure": "TB.tax.L.rebateOld",
-  "count": 1,
-  "reason": "FIXME: should read from source: old-regime rebate line: use TB.tax.L.rebateOld"
- },
- {
   "file": "static/t/struct-optimiser.js",
   "literal": "150000",
   "figure": "TB.tax.L.c80",
@@ -621,27 +453,6 @@
   "figure": "TB.tax.L.d80",
   "count": 2,
   "reason": "professional-tax slab (Maharashtra, Karnataka: from ₹25,000 a month), not 80D"
- },
- {
-  "file": "static/t/tds-15g.js",
-  "literal": "400000",
-  "figure": "new-regime slab edge",
-  "count": 1,
-  "reason": "FIXME: should read from source: basic exemption by regime for Form 15G/15H: use TB.tax.slabsFor"
- },
- {
-  "file": "static/t/tyc.js",
-  "literal": "50000",
-  "figure": "TB.tax.L.stdOld / TB.tax.L.nps1b / TB.tax.L.d80Senior / TB.tax.L.ttb",
-  "count": 1,
-  "reason": "tax-year converter: 2023-24 standard deduction, a past year's fixed figure"
- },
- {
-  "file": "static/t/tyc.js",
-  "literal": "75000",
-  "figure": "TB.tax.L.stdNew",
-  "count": 3,
-  "reason": "FIXME: should read from source: standard deduction by year (2024-25 and 2025-26 are fixed; 2026-27 repeats tax.js YEARS std, which tax.js does not export): export it and read it"
  },
  {
   "file": "static/t/veh-b-lib.js",

@@ -6,6 +6,8 @@
    TB.tax.both({...})                  compute() in each regime, and which costs less
    TB.tax.marginal({...}, step)        tax on the next rupees of slab income, as a rate
    TB.tax.slabsFor(regime, age, resident, year)
+   TB.tax.rebateFor(year), stdFor(year), reliefEnd(year)   new-regime rebate {upto, max}, standard deduction on
+                                       salary, and the income where the rebate's marginal relief runs out
    TB.tax.num("15l")                   typed amounts to whole rupees; TB.tax.parse(v, {dec, neg}) keeps decimals or a minus
    TB.tax.L                            limits for 2026-27 that many tools share */
 (function () {
@@ -227,13 +229,30 @@
     return { b1: b1, ccd1: ccd1, c80: inC, ccd1In: inC - Math.min(lim.c80, items) };
   }
 
+  // Where the new-regime rebate's marginal relief runs out: the income at which tax at slab rates first equals the
+  // income over the rebate limit (₹12,70,588.24 in 2026-27). Not rounded; below it, relief can apply.
+  function reliefEnd(y) {
+    var Y = YEARS[chosen(y)], u = Y.rebateUpto, prev = 0;
+    for (var i = 0; i < Y.slabs.length; i++) {
+      var top = Y.slabs[i][0], r = Y.slabs[i][1], lo = Math.max(prev, u);
+      if (top > lo && r < 1) {
+        var x = lo + (slabTax(lo, Y.slabs) - (lo - u)) / (1 - r);
+        if (x <= top) return x;
+      }
+      prev = top;
+    }
+    return u;
+  }
+
   TB.tax = {
     YEAR: YEAR, YEARS: Object.keys(YEARS), total: total, compute: compute, both: both, marginal: marginal,
-    slabsFor: slabsFor, npsOwn: npsOwn, rebateFor: function (y) { var Y = YEARS[chosen(y)]; return { upto: Y.rebateUpto, max: Y.rebateMax }; }, num: num, parse: parse, SPECIAL: SPECIAL.map(function (s) { return { key: s[0], rate: s[1], label: s[5] }; }),
+    slabsFor: slabsFor, npsOwn: npsOwn, rebateFor: function (y) { var Y = YEARS[chosen(y)]; return { upto: Y.rebateUpto, max: Y.rebateMax }; },
+    stdFor: function (y) { return YEARS[chosen(y)].std; }, reliefEnd: reliefEnd, num: num, parse: parse, SPECIAL: SPECIAL.map(function (s) { return { key: s[0], rate: s[1], label: s[5] }; }),
     // Limits for tax year 2026-27 that many tools share. Check a tool's own sources before relying on one.
     L: {
       stdNew: 75000, stdOld: 50000, c80: 150000, nps1b: 50000, d80: 25000, d80Senior: 50000, checkup: 5000,
       home24b: 200000, hpLoss: 200000, ltcgExempt: EX112A, tta: 10000, ttb: 50000, rebateNew: 12e5, rebateOld: 5e5,
+      rebateOldMax: 12500, // the old-regime rebate (87A, now 156) up to rebateOld; baseTax() and core() hold it too
       enpsNew: 0.14, enpsOld: 0.1, retireCap: 750000, giftFree: 50000, meal: 200, cess: 0.04
     }
   };

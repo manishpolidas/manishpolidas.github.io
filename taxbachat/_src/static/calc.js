@@ -3,7 +3,7 @@
   var TB = window.TB;
   var $ = function (s) { return document.querySelector(s); };
 
-  var totalTax = TB.tax.total, num = TB.tax.num;
+  var totalTax = TB.tax.total, num = TB.tax.num, L = TB.tax.L;
 
   var F = {}, ids = ["gross", "basic", "other", "enps", "hra", "rent", "c80", "nps1b", "d80", "d80p", "lta", "home", "e80", "g80", "oth", "pt"];
   ids.forEach(function (id) { F[id] = document.getElementById(id); });
@@ -30,14 +30,14 @@
     // Your own NPS over ₹50,000 counts under 80CCD(1), up to 10% of basic, inside the 80C limit (TB.tax.npsOwn).
     var nps = TB.tax.npsOwn(v.nps1b, basic * 0.1, v.c80);
     var oldDed = {
-      "Standard deduction": hasSalary ? Math.min(50000, v.gross) : 0,
+      "Standard deduction": hasSalary ? Math.min(L.stdOld, v.gross) : 0,
       "Professional tax": Math.min(v.pt, 2500),
       "HRA exemption": Math.round(hraEx),
-      "80C": Math.min(v.c80, 150000),
+      "80C": Math.min(v.c80, L.c80),
       "NPS, 80CCD(1B)": nps.b1,
       "NPS over ₹50,000, 80CCD(1), within the 80C limit": Math.round(nps.ccd1In),
-      "Health insurance, 80D (you and family)": Math.min(v.d80, age >= 60 ? 50000 : 25000),
-      "Health insurance, 80D (parents)": Math.min(v.d80p || 0, st.parsen === "yes" ? 50000 : 25000),
+      "Health insurance, 80D (you and family)": Math.min(v.d80, age >= 60 ? L.d80Senior : L.d80),
+      "Health insurance, 80D (parents)": Math.min(v.d80p || 0, st.parsen === "yes" ? L.d80Senior : L.d80),
       "Leave travel allowance": v.lta || 0,
       "Home loan interest": Math.min(v.home, 200000),
       "Education loan, 80E": v.e80,
@@ -46,7 +46,7 @@
       "Employer NPS, 80CCD(2)": npsOld
     };
     var newDed = {
-      "Standard deduction": hasSalary ? Math.min(75000, v.gross) : 0,
+      "Standard deduction": hasSalary ? Math.min(L.stdNew, v.gross) : 0,
       "Employer NPS, 80CCD(2)": npsNew
     };
     var sum = function (o) { return Object.keys(o).reduce(function (a, k) { return a + o[k]; }, 0); };
@@ -154,10 +154,10 @@
     var W = TB.whatifUI, w = {}, k;
     for (k in v) w[k] = v[k];
     var basic = basicOf(v);
-    var d80Lim = st.age >= 60 ? 50000 : 25000;
+    var d80Lim = st.age >= 60 ? L.d80Senior : L.d80;
     var want = {};
-    if (id === "c80" || id === "combo") want.c80 = Math.max(v.c80, 150000);
-    if (id === "nps" || id === "combo") want.nps1b = Math.max(v.nps1b, 50000);
+    if (id === "c80" || id === "combo") want.c80 = Math.max(v.c80, L.c80);
+    if (id === "nps" || id === "combo") want.nps1b = Math.max(v.nps1b, L.nps1b);
     if (id === "d80" || id === "combo") want.d80 = Math.max(v.d80, d80Lim);
     if (id === "home") want.home = Math.max(v.home, 200000);
     if (id === "enps") want.enps = Math.max(v.enps, Math.round(basic * 0.14));
@@ -167,7 +167,7 @@
     var capO = Math.round(basic * (st.emp === "govt" ? 0.14 : 0.1)), capN = Math.round(basic * 0.14);
     var put = 0;
     ["c80", "nps1b", "d80"].forEach(function (f) {
-      var c = f === "c80" ? 150000 : f === "nps1b" ? 50000 : d80Lim;
+      var c = f === "c80" ? L.c80 : f === "nps1b" ? L.nps1b : d80Lim;
       put += Math.max(0, Math.min(w[f], c) - Math.min(v[f], c));
     });
     var mvN = Math.max(0, Math.min(w.enps, capN) - Math.min(v.enps, capN)), mvO = Math.max(0, Math.min(w.enps, capO) - Math.min(v.enps, capO));

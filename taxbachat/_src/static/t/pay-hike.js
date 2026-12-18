@@ -24,12 +24,12 @@
       var eff = dGross ? dTax / dGross : 0, keep = dCtc ? dYear / dCtc : 0;
       var hikePct = (newC / v.ctc - 1);
 
-      var hint = "", ti0 = A.ti, ti1 = B.ti;
+      var hint = "", ti0 = A.ti, ti1 = B.ti, upto = TB.tax.rebateFor(TB.year()).upto, end = TB.tax.reliefEnd(TB.year()), U = T.lakh(upto);
       if (rg === "new") {
-        if (ti0 <= 12e5 && ti1 <= 12e5) hint = "<b>Still under the ₹12 lakh line.</b> Taxable income stays at or below ₹12 lakh (" + T.lakh(ti1) + " after the " + (up ? "hike" : "change") + "), so the rebate keeps your tax at nil.";
-        else if (ti0 <= 12e5 && ti1 > 12e5) hint = "<b>This crosses the ₹12 lakh line.</b> Your taxable income goes from " + T.lakh(ti0) + " to " + T.lakh(ti1) + ". Above ₹12 lakh the rebate fades out through marginal relief: your tax is capped at the income above the line" + (B.fixed.rebate && ti1 < 12.8e5 ? ", so almost all of the part over ₹12 lakh goes in tax for now" : "") + ".";
-        else if (ti0 > 12e5 && A.fixed.rebate && ti0 < 12.8e5) hint = "<b>You are in the marginal relief stretch</b> just above ₹12 lakh, where most of each extra rupee goes in tax. The effect fades out by about ₹12.7 lakh of taxable income.";
-        else if (ti0 > 12e5 && ti1 <= 12e5) hint = "<b>This takes you under the ₹12 lakh line.</b> Your taxable income falls from " + T.lakh(ti0) + " to " + T.lakh(ti1) + ", so the rebate brings the tax to nil.";
+        if (ti0 <= upto && ti1 <= upto) hint = "<b>Still under the " + U + " line.</b> Taxable income stays at or below " + U + " (" + T.lakh(ti1) + " after the " + (up ? "hike" : "change") + "), so the rebate keeps your tax at nil.";
+        else if (ti0 <= upto && ti1 > upto) hint = "<b>This crosses the " + U + " line.</b> Your taxable income goes from " + T.lakh(ti0) + " to " + T.lakh(ti1) + ". Above " + U + " the rebate fades out through marginal relief: your tax is capped at the income above the line" + (B.fixed.rebate && ti1 < end ? ", so almost all of the part over " + U + " goes in tax for now" : "") + ".";
+        else if (ti0 > upto && A.fixed.rebate && ti0 < end) hint = "<b>You are in the marginal relief stretch</b> just above " + U + ", where most of each extra rupee goes in tax. The effect fades out by about " + T.lakh(Math.floor(end / 1e4) * 1e4) + " of taxable income.";
+        else if (ti0 > upto && ti1 <= upto) hint = "<b>This takes you under the " + U + " line.</b> Your taxable income falls from " + T.lakh(ti0) + " to " + T.lakh(ti1) + ", so the rebate brings the tax to nil.";
       }
       if (!hint && dTax > 0) hint = "<b>Tax on the " + word + " pay.</b> Taxable income goes from " + T.lakh(ti0) + " to " + T.lakh(ti1) + ". The extra pay is taxed at " + T.pct(eff, 1) + " on average.";
       if (b.pt.annual !== a.pt.annual && b.pt.kind === "slab") hint += " Professional tax also moves, from " + M(a.pt.annual) + " to " + M(b.pt.annual) + " a year.";

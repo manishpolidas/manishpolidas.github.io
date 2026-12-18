@@ -27,7 +27,6 @@ const DEV = /[ऀ-ॿ]/;
 const MONTHS_EN = /\b(January|February|March|April|May|June|July|August|September|October|November|December)\b/;
 // Known bugs: [edge, page, check] -> note. The check still runs; a pass prints "FIXED?" so the entry can go.
 const FIXME = {
-  "31 March 2027|salary-simulator/|countdown on the same line": "FIXME: the salary simulator's 31 March step shows its countdown (', today', ', in N days') on a line of its own: the <span data-days> inside the step's <b> (build.py, the 'By 31 March 2027' step) is made display:block by '.steps span' in static/site.css",
 };
 
 const SAVER = "sal=1500000&regime=old&age=30&basic=600000&c80=20000&par=true";

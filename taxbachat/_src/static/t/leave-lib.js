@@ -28,6 +28,8 @@
     var x = Math.max(0, Math.round((+years || 0) * 1e6) / 1e6), y = Math.floor(x);
     return covered ? y + (x - y > 0.5 ? 1 : 0) : y;
   };
+  // Service as years with a fraction (5 years 6 months = 5.5), for the leave limit of 30 days for each year of service.
+  L.decimal = function (s) { return s.y + s.m / 12 + s.d / 365; };
   L.words = function (s) {
     var p = [];
     if (s.y) p.push(s.y + (s.y === 1 ? " year" : " years"));
@@ -46,6 +48,27 @@
     if (t == null) return null;
     while (n > 0) { t += DAY; var w = new Date(t).getUTCDay(); if (w !== 0 && w !== 6) n--; }
     return t;
+  };
+
+  // Leave encashed on retirement or resignation, private employer (section 10(10AA), now section 19): the tax-free part is the
+  // lowest of four limits. o: recv (cash received), days (leave at credit, 0 if not known), avg (average monthly salary),
+  // years (service, decimals allowed), perYear (leave given each year; the law counts at most 30), availed (days taken or
+  // encashed earlier), prior (tax-free leave encashment used earlier in the career).
+  var LEAVE_CAP = 2500000;
+  L.leaveLimits = function (o) {
+    var days = o.days || 0, avg = o.avg || 0;
+    var perYear = Math.min(o.perYear || 30, 30);
+    var maxDays = Math.max(0, perYear * (o.years || 0) - (o.availed || 0));
+    var allowedDays = Math.min(days, maxDays);
+    var lim = {
+      cash: o.recv || 0,
+      cap: Math.max(0, LEAVE_CAP - (o.prior || 0)),
+      ten: 10 * avg,
+      due: days ? allowedDays / 30 * avg : Infinity
+    };
+    var exempt = Math.min(lim.cash, lim.cap, lim.ten, lim.due);
+    return { lim: lim, exempt: exempt, low: Object.keys(lim).filter(function (k) { return lim[k] === exempt; })[0],
+      perYear: perYear, maxDays: maxDays, allowedDays: allowedDays };
   };
 
   // Tax for 2026-27 on salary v.sal (plus other income v.oth), with and without an extra lump sum taxed as salary.

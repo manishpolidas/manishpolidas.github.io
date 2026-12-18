@@ -1,11 +1,13 @@
 // The same exit pay gives the same tax-free part and the same tax on every page that works it out, tax year 2026-27.
-//   Gratuity           gratuity-calculator (the reference: it counts service from dates), full-and-final-settlement-calculator,
+//   Gratuity           gratuity-calculator (the reference: it counts service from dates), full-and-final-settlement-calculator
+//                      (also from dates; both count years with TB.leave.rounded in leave-lib.js),
 //                      pro-life-events-plan (its "Leaving a job" event, TB.pro.events) and pro-retirement-plan (its exit
 //                      table, TB.pro.retire): employer covered by the gratuity law, and not covered, at 4.9, 5, 5.5 and 20
 //                      years, and at the ₹20 lakh ceiling (read from leave-gratuity.js, CEIL).
 //   Leave encashment   leave-encashment-calculator (the reference), full-and-final-settlement-calculator,
 //                      pro-life-events-plan and pro-retirement-plan: at the 10-month limit, at the ₹25 lakh career limit
-//                      (read from leave-encash.js, CAP), either side of each, and at the 30-days-a-year entitlement limit.
+//                      (read from leave-lib.js, LEAVE_CAP), either side of each, and at the 30-days-a-year entitlement limit.
+//                      leave-encashment-calculator and full-and-final-settlement-calculator share TB.leave.leaveLimits.
 //   Notice pay         full-and-final-settlement-calculator: notice pay received is taxed in full, as a bonus is; a notice
 //                      shortfall netted from the settlement cuts the tax by what pro-life-events-plan's job-switch note says.
 //   Total tax (F&F)    salary + gratuity + leave encashment at ₹8 lakh, ₹15 lakh and ₹50 lakh of salary, new and old
@@ -22,7 +24,8 @@
 //   - full-and-final-settlement-calculator and pro-retirement-plan have no "not covered by the gratuity law" choice: they
 //     use 15/26 of basic for every private employer. They get the covered cases only.
 //   - pro-life-events-plan asks for "Years of service counted for gratuity" (its hint: a part year over six months counts
-//     as a full year), so it is given the counted years, not the raw service. The other pages take raw service.
+//     as a full year), so it is given the counted years, not the raw service. The other pages take raw service:
+//     gratuity-calculator and full-and-final-settlement-calculator as dates, the rest as years.
 //   - pro-life-events-plan does not work the 30-days-a-year leave limit (its note says so and links the calculators), so
 //     it gets no entitlement-limit leave case.
 //   - pro-retirement-plan works the tax on exit pay in the retirement year, on pension income only and in the cheaper
@@ -47,25 +50,23 @@ const lit = (file, re) => {
 };
 // Limits as the site's own code has them
 const GRAT_CAP = lit("leave-gratuity.js", /\bCEIL\s*=\s*(\d+)/);
-const LEAVE_CAP = lit("leave-encash.js", /\bCAP\s*=\s*(\d+)/);
+const LEAVE_CAP = lit("leave-lib.js", /\bLEAVE_CAP\s*=\s*(\d+)/);
 const CAPS_ELSEWHERE = {   // the same limits typed into the other pages' code; each must equal the reference
   "pro-retire.js GRAT_CAP": lit("pro-retire.js", /\bGRAT_CAP\s*=\s*(\d+)/),
   "pro-retire.js LEAVE_CAP": lit("pro-retire.js", /\bLEAVE_CAP\s*=\s*(\d+)/),
   "leave-fnf.js gratuity": lit("leave-fnf.js", /Math\.min\(grat,\s*(\d+)/),
-  "leave-fnf.js leave": lit("leave-fnf.js", /Math\.min\(leaveAmt,\s*(\d+)/),
   "pro-events.js gratuity": lit("pro-events.js", /Math\.min\(([\de.]+),\s*gCap/),
   "pro-events.js leave": lit("pro-events.js", /Math\.min\(o\.evLeaveLeave,\s*([\de.]+)/)
 };
 
 // Known bugs: check key -> note. The check still runs; a pass prints "FIXED?" so the entry can go.
 const FIXME = {
-  "gratuity|covered 4.9 years, basic ₹50,000|full-and-final-settlement-calculator/": "FIXME: the F&F calculator multiplies by the years as typed (4.9). Its own hint says a part year over six months counts as a full year, so 4 years 10 months should count as 5, as on gratuity-calculator: 15/26 × ₹50,000 × 4.9 = ₹1,41,346 tax-free against ₹1,44,231",
-  "gratuity|covered 5.5 years, basic ₹50,000|full-and-final-settlement-calculator/": "FIXME: the F&F calculator multiplies by 5.5 years as typed. A part year of exactly six months does not count (only more than six does), so the law counts 5 years: ₹1,58,654 tax-free against ₹1,44,231 on gratuity-calculator",
-  "leave|L5 entitlement: 5 years, 240 days at credit|full-and-final-settlement-calculator/": "FIXME: the F&F calculator does not apply the limit of 30 days of leave for each year of service (it has the years field). 5 years entitle at most 150 days: ₹2,50,000 tax-free on leave-encashment-calculator and pro-retirement-plan, ₹4,00,000 on the F&F calculator (all 240 days)",
 };
 
 const inr = (n) => (n < 0 ? "−₹" : "₹") + Math.abs(Math.round(Number(n))).toLocaleString("en-IN");
 const LEFT = "2026-11-30";
+// Joining date for years of service (in whole months) ending on LEFT, for the pages that take dates: 5 → 2021-12-01.
+const joinedFor = (years) => { const d = new Date(Date.UTC(2026, 11, 1)); d.setUTCMonth(d.getUTCMonth() - Math.round(years * 12)); return d.toISOString().slice(0, 10); };
 // Service at exit: dates for gratuity-calculator, raw years for the pages that take a number, and the years the law
 // counts for a covered employer (a part year over six months counts) and for one not covered (completed years).
 const SERVICE = [
@@ -120,7 +121,7 @@ const RUN = {
     const C = TB.calc["full-and-final-settlement-calculator"], F = document.getElementById("tf");
     return cases.map((c) => {
       const v = TB.T.read(F);
-      Object.assign(v, { emp: "pvt", lastday: "", gross: c.gross || c.basic * 2, basic: c.basic, dpaid: c.dpaid || 0, dmonth: 30, years: c.years || 0,
+      Object.assign(v, { emp: "pvt", lastday: "", gross: c.gross || c.basic * 2, basic: c.basic, dpaid: c.dpaid || 0, dmonth: 30, joined: c.joined || "", lastday: c.joined ? c.left : "",
         leaveD: c.leaveD || 0, leaveRate: 0, grat: c.grat || 0, bonus: c.bonus || 0, npay: c.npay || 0, sep: "none", sepAmt: 0,
         nreq: c.nreq || 0, nserved: c.nserved || 0, nbasis: c.nbasis || "basic", claw: c.claw || 0, pf: 0, pt: 0, tds: 0,
         sal: c.sal || 0, regime: c.regime || "new", age: 35, oth: 0, ded: 0 });
@@ -196,7 +197,7 @@ const RUN = {
   // ---- 1. gratuity: tax-free part for the same service, pay and amount paid
   {
     const ref = await run("grat", GRAT.map((c) => ({ ...c, left: LEFT })));
-    const fnf = await run("fnf", GRAT.map((c) => ({ basic: c.basic, years: c.dec, grat: c.recv })));
+    const fnf = await run("fnf", GRAT.map((c) => ({ basic: c.basic, joined: c.joined, left: LEFT, grat: c.recv })));
     const ev = await run("events", GRAT.map((c) => ({ basic: c.basic, years: c.dec, cov: c.cov, grat: c.recv })));   // years as served; the page counts them
     const rt = await run("retire", GRAT.map((c) => ({ basic: c.basic, years: c.dec, grat: c.recv })));
     GRAT.forEach((c, i) => {
@@ -222,7 +223,7 @@ const RUN = {
   // ---- 2. leave encashment
   {
     const ref = await run("leave", LEAVE);
-    const fnf = await run("fnf", LEAVE.map((c) => ({ basic: c.avg, years: c.years, leaveD: c.days })));
+    const fnf = await run("fnf", LEAVE.map((c) => ({ basic: c.avg, joined: joinedFor(c.years), left: LEFT, leaveD: c.days })));
     const ev = await run("events", LEAVE.map((c) => ({ basic: c.avg, years: c.years, leave: c.cash })));
     const rt = await run("retire", LEAVE.map((c) => ({ basic: c.avg, years: c.years, days: c.days })));
     LEAVE.forEach((c, i) => {
@@ -248,7 +249,7 @@ const RUN = {
     for (const sal of INCOMES) for (const regime of ["new", "old"]) cases.push({ sal, regime });
     const g = await run("grat", cases.map((c) => ({ joined: "2016-12-01", left: LEFT, basic: FNF_B, recv: FNF_GRAT, sal: c.sal, regime: c.regime })));
     const l = await run("leave", cases.map((c) => ({ avg: FNF_B, years: FNF_YRS, days: FNF_DAYS, sal: c.sal, regime: c.regime })));
-    const fnfIn = (c, o) => Object.assign({ basic: FNF_B, years: FNF_YRS, sal: c.sal, regime: c.regime }, o);
+    const fnfIn = (c, o) => Object.assign({ basic: FNF_B, joined: joinedFor(FNF_YRS), left: LEFT, sal: c.sal, regime: c.regime }, o);
     const fAll = await run("fnf", cases.map((c) => fnfIn(c, { grat: FNF_GRAT, leaveD: FNF_DAYS })));
     const fG = await run("fnf", cases.map((c) => fnfIn(c, { grat: FNF_GRAT })));
     const fL = await run("fnf", cases.map((c) => fnfIn(c, { leaveD: FNF_DAYS })));
@@ -333,7 +334,7 @@ const RUN = {
     });
     const fc = [];
     for (const y of yrs) for (const basic of pays) for (const grat of [0, big]) for (const leaveD of [0, 900]) for (const short of [0, 90])
-      fc.push({ basic, gross: basic * 2, years: y, grat, leaveD, nreq: short, nserved: 0, nbasis: "gross", claw: short ? 500000 : 0, sal: short ? 0 : 1500000,
+      fc.push({ basic, gross: basic * 2, joined: joinedFor(y || 0.5), left: LEFT, grat, leaveD, nreq: short, nserved: 0, nbasis: "gross", claw: short ? 500000 : 0, sal: short ? 0 : 1500000,
         tag: y + "y " + basic + " grat " + grat + " leave " + leaveD + " short " + short });
     (await run("fnf", fc)).forEach((n, i) => {
       if (n.empty) return;

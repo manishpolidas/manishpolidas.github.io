@@ -343,10 +343,24 @@ Q("before-march", "salary", "What should I do before 31 March?",
   "long-term gains tax-free, book losses to offset gains, and pay the last advance tax instalment by 15 March. Employers often "
   "want proofs earlier, in January to March.",
   br=["section-80c", "harvest-long-term-gains", "tax-loss-harvesting", "advance-tax-by-15-march", "nps-extra-50000"],
-  pg=["deadlines/"], alt=["year end tax planning", "march tax saving", "last date for tax saving investment", "31 march deadline"],
+  tl=["march-tax-saver"], pg=["deadlines/"], alt=["year end tax planning", "march tax saving", "last date for tax saving investment", "31 march deadline"],
   kw="march year end deadline planning", s=["itd"])
 
 # ---- deductions and savings
+Q("march-gap", "salary", "How much of 80C, 80D and NPS is left to fill before 31 March, and is it worth it?",
+  "Room left is each limit minus what you have paid: ₹1.5 lakh for 80C (your EPF counts), ₹25,000 for 80D (₹50,000 at 60 or older), "
+  "the same for your parents, and ₹50,000 for NPS under 80CCD(1B), in the old regime only. If filling every gap still leaves the "
+  "old regime dearer than the new, investing for the tax costs more than it saves.",
+  br=["section-80c", "health-insurance-80d"], tl=["march-tax-saver"],
+  alt=["last minute tax saving", "room left in 80c", "is it worth investing before 31 march", "unused 80c limit"],
+  kw="last minute gap room unused", s=["itd"])
+Q("investment-proofs", "salary", "My employer wants investment proofs. What if I miss the date?",
+  "In January and February most employers ask for proofs of what you declared; your employer sets the date. For HRA: rent receipts "
+  "or an agreement with bank records, and the landlord’s PAN when rent is more than ₹1 lakh a year. Anything unproven is taxed in the "
+  "last months’ pay. Miss the date and you can still claim it in your return, with the documents, and get the extra tax back as a refund.",
+  br=["claim-what-your-employer-missed", "hra-exemption"], tl=["payroll-investment-declaration"],
+  alt=["employer asking for investment proofs", "hr wants tax proofs", "missed investment proof deadline", "investment proof kab dena hai"],
+  kw="proof proofs declaration hr payroll 12bb", s=["itd"])
 Q("80c", "deductions", "What is Section 80C and what counts?",
   "Up to ₹1.5 lakh a year in PPF, ELSS, EPF, life insurance, children’s tuition fees, home-loan principal, NSC, a five-year "
   "tax-saver FD, Sukanya Samriddhi and similar comes off your taxable income, in the old regime only. One ₹1.5 lakh limit covers "
@@ -450,6 +464,12 @@ Q("sukanya", "deductions", "How is Sukanya Samriddhi taxed?",
   "For a daughter under 10: ₹250 to ₹1.5 lakh a year for 15 years. Deposits count for 80C in the old regime, and the interest and "
   "maturity amount are tax-free in both regimes.",
   br=["sukanya-samriddhi"], tl=["sukanya-samriddhi-calculator"], alt=["ssy tax benefit", "sukanya samriddhi yojana"], kw="sukanya ssy daughter", s=["nsi"])
+Q("ppf-ssy-minimum", "deductions", "What is the minimum PPF or Sukanya Samriddhi deposit before 31 March?",
+  "At least ₹500 a tax year in PPF and ₹250 in Sukanya Samriddhi. Miss it and the account is discontinued (PPF) or in default "
+  "(Sukanya) until you pay ₹50 for each year missed, plus the missed deposits. A deposit after 5 March earns nothing until April.",
+  br=["ppf", "sukanya-samriddhi"], tl=["ppf-calculator", "sukanya-samriddhi-calculator"],
+  alt=["ppf minimum deposit", "ssy minimum deposit", "minimum amount in ppf every year", "ppf minimum kitna dalna hai"],
+  kw="minimum discontinued default revive", s=["nsi"])
 Q("scss", "deductions", "What is the tax on SCSS and other senior citizen schemes?",
   "SCSS, for people 60 or over, takes up to ₹30 lakh for five years. Deposits count for 80C in the old regime; the interest is taxable, "
   "with TDS once it passes ₹1 lakh a year.",
@@ -595,6 +615,13 @@ Q("belated", "filing", "I missed the deadline. Can I still file my 2025-26 retur
   "forward. After 31 December only an updated return is possible.",
   br=["belated-return-2025-26", "updated-return"], tl=["late-filing-fee-calculator"], alt=["belated return", "late itr filing", "missed itr deadline",
   "itr late kaise bharein", "itr not filed 2025-26", "section 234f late fee", "last date belated return"], kw="belated late missed 234f fee", s=["itd"])
+Q("belated-missed", "filing", "I missed the 31 December deadline for a belated 2025-26 return. What now?",
+  "A belated 2025-26 return can be filed until 31 December 2026. After that, a return never filed can only go in as an updated return "
+  "(ITR-U), open until 31 March 2031, or after condonation. An updated return must add tax, costs 25% to 70% extra on the tax and "
+  "interest, and can’t raise a refund or add a loss. For a refund or loss, on genuine hardship, ask for condonation of the delay.",
+  br=["updated-return", "belated-return-2025-26"], tl=["return-routes-2025-26", "updated-return-calculator"],
+  alt=["missed 31 december deadline", "itr after 31 december", "belated return date passed", "31 december ke baad itr"],
+  kw="after condonation passed", s=["itd"])
 Q("late-fee", "filing", "What is the penalty for filing late?",
   "A late fee of ₹1,000 if your income is up to ₹5 lakh and ₹5,000 above that, plus interest of 1% a month on any tax unpaid after "
   "the due date. Paying your tax in full by the due date avoids the interest, though the fee still applies.",
@@ -651,6 +678,13 @@ Q("interest-234", "filing", "What interest is charged on late or short tax payme
   "fee and interest, then to tax, so pay the interest too or some tax stays unpaid.",
   br=["pay-self-assessment-tax-before-filing", "advance-tax-by-15-march"], tl=["interest-234-calculator"], alt=["234a 234b 234c",
   "interest on late tax", "self assessment tax"], kw="interest 234a 234b 234c self assessment", s=["itd"])
+Q("advance-tax-missed", "filing", "I missed an advance tax date. What now?",
+  "Pay as soon as you can. The interest on a missed instalment is 1% a month on the shortfall, fixed at three months whatever day "
+  "you pay (one month for 15 March), so catch up by the next date. Tax paid by 31 March still counts as advance tax; under 90% paid "
+  "by then, 1% a month runs from 1 April until you pay.",
+  br=["advance-tax", "advance-tax-by-15-march"], tl=["advance-tax-calculator", "interest-234-calculator"],
+  alt=["missed advance tax", "advance tax not paid on time", "forgot advance tax instalment", "missed 15 december advance tax", "advance tax miss ho gaya"],
+  kw="missed late forgot shortfall 234c", s=["itd"])
 Q("tds-claim", "filing", "What is TDS and how do I claim it back?",
   "TDS is tax your employer, bank or client deducts and deposits in your name. It shows in Form 26AS and AIS, and you claim it as "
   "credit when you file; any extra comes back as a refund with interest of 0.5% a month. If you owe no tax, give the bank a no-TDS "
@@ -991,6 +1025,7 @@ def _data(ui):
     have_t = {t["s"] for t in tools}
     ids = set()
     qa = []
+    srcs = {}  # (name, url) -> index in the page's src list; each question's s holds indices, resolved in ask-core.js
     for q in _QA:
         assert q["id"] not in ids, f"assistant: two questions with id {q['id']}"
         ids.add(q["id"])
@@ -1007,8 +1042,9 @@ def _data(ui):
             name, url = ui.C.SOURCES[ui.BYSLUG[s]["src"]]
             if [name, url] not in src:
                 src.append([name, url])
-        qa.append(dict(id=q["id"], c=q["c"], q=q["q"], a=q["a"].replace("{nb}", str(len(breaks))), br=q["br"], tl=q["tl"], pg=q["pg"], alt=q["alt"], kw=q["kw"],
-                       s=src[:3]))
+        # Empty br, tl and pg lists are left out; ask-core.js puts them back as empty lists.
+        qa.append(_lean(dict(id=q["id"], c=q["c"], q=q["q"], a=q["a"].replace("{nb}", str(len(breaks))), br=q["br"], tl=q["tl"], pg=q["pg"], alt=q["alt"], kw=q["kw"],
+                             s=[srcs.setdefault(tuple(x), len(srcs)) for x in src[:3]]), ("br", "tl", "pg")))
     assert len(qa) >= 80, f"assistant: only {len(qa)} curated questions"
     # Warning only: guides that no curated answer links to.
     linked = {s for q in _QA for s in q["br"]}
@@ -1020,7 +1056,7 @@ def _data(ui):
     return _curly(dict(
         # Calculators come from tools.json (fetched by ask-core.js, saved offline by sw.js); only ones missing from it go in the page.
         year=ui.TAX_YEAR, updated=ui.C.UPDATED_WORDS, breaks=breaks, tools=[t for t in tools if t["s"] not in ui.HUB_SLUGS],
-        tj=ui.C.BASE + "tools.json", qa=qa, chips=CHIPS,
+        tj=ui.C.BASE + "tools.json", qa=qa, src=[list(k) for k in srcs], chips=CHIPS,
         pages={k: v for k, v in PAGES.items()}, nb=len(breaks)))
 
 

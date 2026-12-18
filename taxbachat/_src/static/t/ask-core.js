@@ -190,6 +190,11 @@
   }
 
   var BR = DATA.breaks || [], TL = DATA.tools || [], QA = DATA.qa || [];
+  // To keep the page small, tools/assistant.py leaves out empty br, tl and pg lists and gives sources as indices into DATA.src.
+  QA.forEach(function (q) {
+    q.br = q.br || []; q.tl = q.tl || []; q.pg = q.pg || [];
+    q.s = (q.s || []).map(function (i) { return (DATA.src || [])[i]; }).filter(Boolean);
+  });
   // Calculators: tools.json, fetched once (same site; the service worker keeps it for offline use). Until it arrives, answers
   // come from the breaks and questions only, and a "tb-ask-tools" event on document says when calculators can be linked.
   var toolsReady = false;

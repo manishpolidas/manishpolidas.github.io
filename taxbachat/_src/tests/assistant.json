@@ -485,6 +485,78 @@
   {
    "name": "Regression after coverage: donation 80g",
    "eval": "A(\"donation 80g\",{\"intent\": \"qa\", \"qa\": \"donations\", \"br\": []})"
+  },
+  {
+   "name": "December to March: belated-missed (phrase) “I missed the 31 December belated return deadline”",
+   "eval": "A(\"I missed the 31 December belated return deadline\",{\"intent\": \"qa\", \"qa\": \"belated-missed\", \"br\": [\"updated-return\"]})"
+  },
+  {
+   "name": "December to March: belated-missed (paraphrase) “can I file my ITR after 31 December”",
+   "eval": "A(\"can I file my ITR after 31 December\",{\"intent\": \"qa\", \"qa\": \"belated-missed\", \"br\": [\"updated-return\"]})"
+  },
+  {
+   "name": "December to March: belated-missed (paraphrase) “belated return date passed, what now”",
+   "eval": "A(\"belated return date passed, what now\",{\"intent\": \"qa\", \"qa\": \"belated-missed\", \"br\": [\"updated-return\"]})"
+  },
+  {
+   "name": "December to March: advance-tax-missed (phrase) “I missed an advance tax date”",
+   "eval": "A(\"I missed an advance tax date\",{\"intent\": \"qa\", \"qa\": \"advance-tax-missed\", \"br\": [\"advance-tax\"]})"
+  },
+  {
+   "name": "December to March: advance-tax-missed (paraphrase) “forgot to pay the 15 December advance tax instalment”",
+   "eval": "A(\"forgot to pay the 15 December advance tax instalment\",{\"intent\": \"qa\", \"qa\": \"advance-tax-missed\", \"br\": [\"advance-tax\"]})"
+  },
+  {
+   "name": "December to March: advance-tax-missed (paraphrase) “advance tax not paid on time”",
+   "eval": "A(\"advance tax not paid on time\",{\"intent\": \"qa\", \"qa\": \"advance-tax-missed\", \"br\": [\"advance-tax\"]})"
+  },
+  {
+   "name": "December to March: investment-proofs (phrase) “my employer wants investment proofs”",
+   "eval": "A(\"my employer wants investment proofs\",{\"intent\": \"qa\", \"qa\": \"investment-proofs\", \"br\": [\"claim-what-your-employer-missed\"]})"
+  },
+  {
+   "name": "December to March: investment-proofs (paraphrase) “HR is asking for tax saving proofs”",
+   "eval": "A(\"HR is asking for tax saving proofs\",{\"intent\": \"qa\", \"qa\": \"investment-proofs\", \"br\": [\"claim-what-your-employer-missed\"]})"
+  },
+  {
+   "name": "December to March: investment-proofs (paraphrase) “what if I miss the investment proof deadline”",
+   "eval": "A(\"what if I miss the investment proof deadline\",{\"intent\": \"qa\", \"qa\": \"investment-proofs\", \"br\": [\"claim-what-your-employer-missed\"]})"
+  },
+  {
+   "name": "December to March: before-march (phrase) “what should I do before 31 March”",
+   "eval": "A(\"what should I do before 31 March\",{\"intent\": \"qa\", \"qa\": \"before-march\", \"br\": [\"section-80c\"]})"
+  },
+  {
+   "name": "December to March: before-march (paraphrase) “year end tax planning before march”",
+   "eval": "A(\"year end tax planning before march\",{\"intent\": \"qa\", \"qa\": \"before-march\", \"br\": [\"section-80c\"]})"
+  },
+  {
+   "name": "December to March: march-gap (phrase) “how much more should I invest in 80C before 31 March”",
+   "eval": "A(\"how much more should I invest in 80C before 31 March\",{\"intent\": \"qa\", \"qa\": \"march-gap\", \"br\": [\"section-80c\"]})"
+  },
+  {
+   "name": "December to March: march-gap (paraphrase) “is last minute tax saving worth it”",
+   "eval": "A(\"is last minute tax saving worth it\",{\"intent\": \"qa\", \"qa\": \"march-gap\", \"br\": [\"section-80c\"]})"
+  },
+  {
+   "name": "December to March: ppf-ssy-minimum (phrase) “PPF/SSY minimum before year end”",
+   "eval": "A(\"PPF/SSY minimum before year end\",{\"intent\": \"qa\", \"qa\": \"ppf-ssy-minimum\", \"br\": [\"ppf\"]})"
+  },
+  {
+   "name": "December to March: ppf-ssy-minimum (paraphrase) “minimum amount to deposit in PPF every year”",
+   "eval": "A(\"minimum amount to deposit in PPF every year\",{\"intent\": \"qa\", \"qa\": \"ppf-ssy-minimum\", \"br\": [\"ppf\"]})"
+  },
+  {
+   "name": "December to March: ppf-ssy-minimum (paraphrase) “sukanya samriddhi minimum deposit”",
+   "eval": "A(\"sukanya samriddhi minimum deposit\",{\"intent\": \"qa\", \"qa\": \"ppf-ssy-minimum\", \"br\": [\"sukanya-samriddhi\"]})"
+  },
+  {
+   "name": "December to March: the new answers link their pages, and no two curated answers share an id, question or answer",
+   "eval": "(function(){var want={'belated-missed':'return-routes-2025-26','advance-tax-missed':'interest-234-calculator','investment-proofs':'payroll-investment-declaration','before-march':'march-tax-saver','march-gap':'march-tax-saver','ppf-ssy-minimum':'sukanya-samriddhi-calculator'},bad=[];Object.keys(want).forEach(function(id){var q=TB.ask.qa(id);if(!q)bad.push('no '+id);else if(q.tl.indexOf(want[id])<0)bad.push(id+' lacks '+want[id])});var seen={};TB.ask.data.qa.forEach(function(q){['id','q','a'].forEach(function(k){var key=k+':'+q[k].toLowerCase();if(seen[key])bad.push('duplicate '+k+' '+q.id);seen[key]=1})});return bad.length?bad.join('; '):true})()"
+  },
+  {
+   "name": "Page data: sources given as indices are resolved to a name and an https link, and empty link lists come back as lists",
+   "eval": "(function(){var bad=[];TB.ask.data.qa.forEach(function(q){if(!q.s.length)bad.push(q.id+' no source');q.s.forEach(function(x){if(!x||!x[0]||!/^https:\\/\\//.test(x[1]))bad.push(q.id+' bad source '+JSON.stringify(x))});['br','tl','pg'].forEach(function(k){if(!Array.isArray(q[k]))bad.push(q.id+' '+k)})});return bad.length?bad.join('; '):true})()"
   }
  ]
 }

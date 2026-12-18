@@ -147,3 +147,8 @@ Also built: the 8-step salary tax planner (pro-*), Fill from your documents, Sen
 - Not found on the portal help pages: Form 10F/TRC, HUF help, Form 26AS help, Form 12BB. Treaty rows 28-29 stay open.
 - Decided against a per-page "checked against the portal" badge: every page already shows its last-checked date and sources; one date per page would overclaim.
 - The e-filing help pages are now largely covered; future rounds should look for new user needs or improvements.
+
+### Round 22 (2026-12-18)
+- Ask: 8 new curated answers linking 21 guides that no answer reached (VRS/retrenchment; tax-free receipts: scholarships, Agniveer, MACT interest, disaster compensation, gallantry/disability pensions; Sikkim and Scheduled Tribe; Mahila Samman, PMVVY, tax-free bonds; uniform/phone/internet/disability transport allowances and the ended ₹15,000 medical reimbursement; reverse mortgage; book/patent royalty; uninsured senior's medical bills, new-employee deduction). Text copied from each guide's own line, hedges kept.
+- Fixed: donations now say "Form 114 (once Form 10BE)" everywhere (Ask, deduction checker, documents, advisor, filing guide), matching the donations-80g guide.
+- Added: build warning "Ask coverage: N guides without an answer"; N = 21 now (e.g. commuted-pension, hostel-allowance, nsc, political-donations-80ggc, shares-bought-before-february-2018). Next round: cover these.

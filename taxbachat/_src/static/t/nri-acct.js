@@ -5,7 +5,8 @@
   // Treaty ceiling on interest (Article 11), for interest a bank pays an individual. Check the treaty before relying on it.
   var TREATY = { us: 15, uk: 15, ae: 12.5, sg: 15, ca: 15, au: 15 };
   var NAME = { us: "United States", uk: "United Kingdom", ae: "UAE", sg: "Singapore", ca: "Canada", au: "Australia", other: "your country" };
-  var DOMESTIC_TDS = 0.312; // 30% plus 4% cess; surcharge only above ₹50 lakh of income
+  // TDS on NRO interest: the top slab (30%) plus 4% cess, from tax.js; surcharge only above ₹50 lakh of income.
+  var DOMESTIC_TDS = Math.round(TB.tax.slabsFor("new", 30, true, TB.tax.YEAR).pop().rate * (1 + TB.tax.L.cess) * 1e6) / 1e6;
 
   function calc(v) {
     var amt = N.num(v.amt);

@@ -1,5 +1,5 @@
 # NRIs and abroad, seniors, special cases, and breaks that have ended. Tax year 2026-27.
-# upto is worked at 31.2% (30% slab + 4% cess) unless rate says otherwise; 0 means it depends.
+# upto is worked at 31.2% (30% slab + 4% cess: config.TOP_RATE, which build.py fills in) unless rate says otherwise; 0 means it depends.
 
 B = [
     # ------------------------------------------------------------------ nri
@@ -9,7 +9,7 @@ B = [
         short="NRE and FCNR interest",
         line="While you're an NRI, interest on NRE accounts and FCNR deposits is tax-free in India, and no TDS is cut. Interest on an NRO account is taxed, with TDS of 30% plus cess.",
         topic="nri", kind="Exemption", by="Y", regime="both",
-        upto=0, basis="", rate=0.312,
+        upto=0, basis="",
         dl="", who=["nri"],
         old="10(4)(ii), 10(15)(iv)(fa)", new="11, Sch. IV", src="itd",
         steps=[
@@ -37,7 +37,7 @@ B = [
         short="RNOR status after you return",
         line="Moving back to India? For usually two, sometimes three, years you can be ‘resident but not ordinarily resident’, and income you earn abroad, such as foreign interest, rent or gains, stays out of Indian tax.",
         topic="nri", kind="Exemption", by="C", regime="both",
-        upto=0, basis="", rate=0.312,
+        upto=0, basis="",
         dl="", who=["nri"],
         old="6(6)", new="6(13)", src="itd",
         steps=[
@@ -63,7 +63,7 @@ B = [
         short="DTAA and foreign tax credit",
         line="India's tax treaties stop the same income being fully taxed twice: NRIs can pay a treaty's lower rate on Indian interest and dividends, and residents get credit for tax paid abroad if they file the foreign tax credit form with their return.",
         topic="nri", kind="Rebate", by="C", regime="both",
-        upto=0, basis="", rate=0.312,
+        upto=0, basis="",
         dl="itr", who=["nri", "inv"],
         old="90, 91", new="159, 160, Rules 75, 76", src="efile",
         steps=[
@@ -125,7 +125,7 @@ B = [
         short="Foreign retirement accounts (89A)",
         line="Back from the US, UK or Canada with a 401(k), IRA or pension account there? You can choose to pay Indian tax on its growth only when you withdraw, as those countries do, instead of every year.",
         topic="nri", kind="Tax later", by="C", regime="both",
-        upto=0, basis="", rate=0.312,
+        upto=0, basis="",
         dl="itr", who=["nri"],
         old="89A", new="158, Rule 74", src="efile",
         steps=[
@@ -282,7 +282,7 @@ B = [
         short="Agricultural income",
         line="Income from farming land in India, such as selling your crops or renting out farmland, is tax-free. Above ₹5,000 it can still raise the rate on your other income, through partial integration.",
         topic="special", kind="Exemption", by="Y", regime="both",
-        upto=0, basis="", rate=0.312,
+        upto=0, basis="",
         dl="", who=["farmer"],
         old="10(1)", new="2(5), 11, Sch. II", src="itd",
         steps=[
@@ -311,7 +311,7 @@ B = [
         short="Sikkimese income, 10(26AAA)",
         line="A Sikkimese individual pays no income tax on income from a source in Sikkim, or on dividends and interest on securities wherever they come from.",
         topic="special", kind="Exemption", by="Y", regime="both",
-        upto=0, basis="", rate=0.312,
+        upto=0, basis="",
         dl="", who=["salaried", "govt", "biz"],
         old="10(26AAA)", new="11, Sch. III", src="itd",
         steps=[
@@ -335,7 +335,7 @@ B = [
         short="Scheduled Tribe exemption, 10(26)",
         line="A member of a Scheduled Tribe living in Arunachal Pradesh, Manipur, Mizoram, Nagaland, Tripura, specified tribal areas of Assam and Meghalaya, or Ladakh pays no tax on income from there, or on dividends and interest on securities.",
         topic="special", kind="Exemption", by="Y", regime="both",
-        upto=0, basis="", rate=0.312,
+        upto=0, basis="",
         dl="", who=["salaried", "govt", "biz"],
         old="10(26)", new="11, Sch. III", src="itd",
         steps=[
@@ -362,7 +362,7 @@ B = [
         short="Agniveer Corpus Fund (80CCH)",
         line="Agniveers: the government's share paid into the Agniveer Corpus Fund comes off your income in both regimes, your own 30% in the old regime, and the Seva Nidhi paid out after four years is tax-free.",
         topic="special", kind="Deduction", by="E", regime="both",
-        upto=0, basis="", rate=0.312,
+        upto=0, basis="",
         dl="", who=["armed"],
         old="80CCH", new="125, 11, Sch. II", src="itd",
         steps=[
@@ -387,7 +387,7 @@ B = [
         short="Gallantry and disability pensions",
         line="Pensions and family pensions for gallantry awards such as the Param Vir Chakra, Maha Vir Chakra and Vir Chakra are tax-free. So is the disability pension of armed forces and paramilitary personnel invalided out because of their service, now in the Act itself.",
         topic="special", kind="Exemption", by="Y", regime="both",
-        upto=0, basis="", rate=0.312,
+        upto=0, basis="",
         dl="", who=["armed", "disability", "govt"],
         old="10(18), CBDT circulars", new="11, Sch. III", src="itd",
         steps=[
@@ -414,7 +414,7 @@ B = [
         short="Motor accident claim interest",
         line="From 2026-27, interest a Motor Accident Claims Tribunal awards on compensation to an accident victim or their family is tax-free, and no TDS is cut from it.",
         topic="special", kind="Exemption", by="Y", regime="both",
-        upto=0, basis="", rate=0.312,
+        upto=0, basis="",
         dl="", who=["disability", "inv"],
         old="56(2)(viii), 194A", new="11, Sch. III, 393(4)", src="itd",
         newflag=True,
@@ -441,7 +441,7 @@ B = [
         short="EV loan interest (80EEB)",
         line="Only for loans sanctioned between 1 April 2019 and 31 March 2023; new loans cannot claim. If your loan to buy an electric vehicle was sanctioned in that window, up to ₹1.5 lakh of interest a year comes off your income in the old regime, until the loan is repaid.",
         topic="special", kind="Deduction", by="Y", regime="old",
-        upto=46800, basis="on ₹1.5 lakh of interest", rate=0.312,
+        upto=46800, basis="on ₹1.5 lakh of interest",
         dl="", who=["salaried", "biz"],
         old="80EEB", new="132", src="itd",
         steps=[
@@ -466,7 +466,7 @@ B = [
         short="Disaster compensation",
         line="Compensation the central or a state government or a local authority pays you or your heirs because of a disaster, such as a flood, cyclone or earthquake, is tax-free.",
         topic="special", kind="Exemption", by="Y", regime="both",
-        upto=0, basis="", rate=0.312,
+        upto=0, basis="",
         dl="", who=["farmer", "home"],
         old="10(10BC)", new="11, Sch. III", src="itd",
         steps=[
@@ -490,7 +490,7 @@ B = [
         short="Scholarships",
         line="A scholarship granted to meet the cost of education is fully tax-free, whoever pays it: the government, a university, a trust or a company.",
         topic="special", kind="Exemption", by="Y", regime="both",
-        upto=0, basis="", rate=0.312,
+        upto=0, basis="",
         dl="", who=["student"],
         old="10(16)", new="11, Sch. II", src="itd",
         steps=[
@@ -512,7 +512,7 @@ B = [
         short="Debt fund indexation",
         line="Debt fund units bought from 1 April 2023 are taxed at your slab rate however long you hold them, and older units lost indexation in July 2024: they now pay 12.5% after 24 months.",
         topic="invest", kind="Lower rate", by="Y", regime="both",
-        upto=0, basis="", rate=0.312,
+        upto=0, basis="",
         dl="", who=["inv"],
         old="50AA, 112", new="76, 197", src="itd",
         status="ended",
@@ -601,7 +601,7 @@ B = [
         short="₹15,000 medical reimbursement",
         line="Employers used to pay up to ₹15,000 a year of your medical bills tax-free. That ended in 2018-19, when the standard deduction replaced it along with the transport allowance.",
         topic="salary", kind="Exemption", by="E", regime="both",
-        upto=0, basis="", rate=0.312,
+        upto=0, basis="",
         dl="", who=["salaried"],
         old="17(2)", new="17(2)", src="itd",
         status="ended",
@@ -623,7 +623,7 @@ B = [
         short="80EEA for new loans",
         line="Ended for new loans: the extra ₹1.5 lakh under 80EEA is only for loans sanctioned from 1 April 2019 to 31 March 2022 (existing loans: see \"Affordable-housing loan interest: only for loans sanctioned April 2019 to March 2022\"). A new loan gets only the usual ₹2 lakh interest limit, in the old regime.",
         topic="home", kind="Deduction", by="Y", regime="old",
-        upto=0, basis="", rate=0.312,
+        upto=0, basis="",
         dl="", who=["home"],
         old="80EEA", new="131", src="itd",
         status="ended",
@@ -645,7 +645,7 @@ B = [
         short="Chit fund gain and discount",
         line="A chit fund is not tax-free by default. Add up what you paid in and what you received; the cautious way is to report any net gain as other income. Whether the dividend is taxable is unsettled, and a discount you give up is not clearly deductible for a person not in business.",
         topic="invest", kind="Structure", by="Y", regime="both",
-        upto=0, basis="", rate=0.312,
+        upto=0, basis="",
         dl="", who=["salaried", "inv"],
         old="56", new="", src="itd",
         steps=[

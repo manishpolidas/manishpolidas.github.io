@@ -4,6 +4,7 @@ Rates and limits live in the dicts below, each with the period it applies to, so
 update is one edit here. The scripts read them from the page (TB.T.data()), and the form defaults use them too.
 """
 import config as C  # noqa: E402
+from taxjs import F  # noqa: E402  Budget figures, read from static/tax.js
 
 CHECKED = "2026-12-09"
 
@@ -22,15 +23,15 @@ EPF = dict(
     cap=750000,  # employer EPF, NPS and superannuation together, a year
     min_pension=1000, eps_age=58, eps_min_years=10, bonus_after=20,
 )
-# National Pension System, Tier I.
+# National Pension System, Tier I. b1 and c80 are TB.tax.L.nps1b and TB.tax.L.c80 (static/tax.js).
 NPS = dict(
     lump_max=dict(pvt=0.8, self=0.8, govt=0.6), tax_free=0.6, small=800000,
-    b1=50000, c80=150000, ccd1=dict(pvt=0.10, govt=0.10, self=0.20),
+    b1=F.L["nps1b"], c80=F.L["c80"], ccd1=dict(pvt=0.10, govt=0.10, self=0.20),
     ccd2=dict(new=0.14, old_pvt=0.10, old_govt=0.14), cap=750000,
     exit_from="December 2025",
 )
 # NPS Vatsalya, for children under 18.
-VATSALYA = dict(min=250, small=800000, lump_max=0.8, b1=50000, wd=0.25, wd_after=3)
+VATSALYA = dict(min=250, small=800000, lump_max=0.8, b1=F.L["nps1b"], wd=0.25, wd_after=3)
 
 GOV = "https://www.pib.gov.in/PressReleasePage.aspx?PRID="
 

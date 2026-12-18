@@ -5,6 +5,7 @@ announces them by the last working day of the quarter before (next due by 31 Dec
 March 2027). Rates are % a year.
 """
 import config as C  # noqa: E402
+from taxjs import F  # noqa: E402  Budget figures, read from static/tax.js
 
 QUARTER = C.RATE_QTR["span"]
 RATES = dict(ssy=8.2, scss=8.2, nsc=7.7, kvp=7.5, ppf=7.1, td5=7.5)
@@ -18,7 +19,7 @@ DATA = dict(
     scss=dict(min=1000, step=1000, max=3000000),
     nsc=dict(min=1000), kvp=dict(min=1000), fd=dict(max=150000),
     tds=dict(senior=100000, other=50000, rate=0.10),
-    ttb=50000, c80=150000, elssDefault=10,
+    ttb=F.L["ttb"], c80=F.L["c80"], elssDefault=10,  # TB.tax.L (static/tax.js)
 )
 
 CSS = (".ssav-h{font-size:15px;font-weight:600;margin:24px 0 0}"

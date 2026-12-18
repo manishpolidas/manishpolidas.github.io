@@ -1,5 +1,5 @@
 # Working for yourself, GST, and startups and ESOPs. Tax year 2026-27.
-# upto is worked at 31.2% (30% slab + 4% cess) unless rate says otherwise; 0 means it depends.
+# upto is worked at 31.2% (30% slab + 4% cess: config.TOP_RATE, which build.py fills in) unless rate says otherwise; 0 means it depends.
 # GST rows keep their GST Act reference in `old`; it is not a section of the 1961 Act.
 
 # Which return for presumptive income: the ITR-4 bars in Note 1 of the e-filing portal's business and profession
@@ -19,7 +19,7 @@ B = [
         line="Doctors, lawyers, engineers, technical consultants and other listed professionals with receipts up to ₹75 lakh (₹50 lakh if over 5% came in cash) can declare half as profit and keep no books.",
         lede="Under section 44ADA (now section 58), a resident professional in a listed field, or a firm that isn't an LLP, declares 50% of gross receipts as profit, or more if they really earned more, and skips books of account and the tax audit. It works in both regimes.",
         topic="biz", kind="Deduction", by="Y", regime="both",
-        upto=0, basis="", rate=0.312,
+        upto=0, basis="",
         dl="itrbiz", who=["biz"],
         old="44ADA", new="58", src="efile",
         steps=[
@@ -53,7 +53,7 @@ B = [
         line="A small business with turnover up to ₹3 crore (if cash receipts are 5% or less; ₹2 crore otherwise) can declare 6% of digital receipts and 8% of cash receipts as profit, with no books or audit.",
         lede="Under section 44AD (now section 58), a resident individual, HUF or partnership firm (not an LLP) running a business declares 6% of turnover received by bank or digital means and 8% of the rest as profit, or more if it really earned more, and skips books of account and the tax audit. It works in both regimes.",
         topic="biz", kind="Deduction", by="Y", regime="both",
-        upto=0, basis="", rate=0.312,
+        upto=0, basis="",
         dl="itrbiz", who=["biz"],
         old="44AD", new="58", src="efile",
         steps=[
@@ -87,7 +87,7 @@ B = [
         line="Own up to 10 goods vehicles? Profit is taken as ₹1,000 a tonne of gross weight a month for each heavy vehicle and ₹7,500 a month for each other one, or more if you really earn more, with no books or audit.",
         lede="Under section 44AE (now section 58), anyone who owns no more than 10 goods vehicles at any time in the year declares a fixed profit for each vehicle and month, or more if they really earn more, and skips books of account and the tax audit for that business. It works in both regimes.",
         topic="biz", kind="Deduction", by="Y", regime="both",
-        upto=0, basis="", rate=0.312,
+        upto=0, basis="",
         dl="itrbiz", who=["biz"],
         old="44AE", new="58", src="efile",
         steps=[
@@ -119,7 +119,7 @@ B = [
         short="Business expenses",
         line="Keep books instead of using presumptive tax, and every expense laid out wholly for the business comes off its income: rent, staff, internet, software, travel, professional fees and more.",
         topic="biz", kind="Deduction", by="Y", regime="both",
-        upto=0, basis="", rate=0.312,
+        upto=0, basis="",
         dl="", who=["biz"],
         old="30-37", new="28-34", src="efile",
         steps=[
@@ -148,7 +148,7 @@ B = [
         short="Depreciation timing",
         line="Laptops, machinery, furniture and vehicles are written off over years; one used for under 180 days in the year gets half the rate, so an asset in use by early October gets a full year's depreciation.",
         topic="biz", kind="Timing", by="Y", regime="both",
-        upto=0, basis="", rate=0.312,
+        upto=0, basis="",
         dl="mar31", who=["biz"],
         old="32", new="33", src="efile",
         steps=[
@@ -174,7 +174,7 @@ B = [
         short="Advance tax in one go",
         line="On presumptive tax for a business or profession (the old 44AD and 44ADA, now section 58), you can pay the whole year's advance tax in one instalment by 15 March instead of four, with no interest for the earlier dates.",
         topic="biz", kind="No penalty", by="Y", regime="both",
-        upto=0, basis="", rate=0.312,
+        upto=0, basis="",
         dl="mar15", who=["biz"],
         old="211", new="408", src="efile",
         steps=[
@@ -202,7 +202,7 @@ B = [
         short="Pay MSMEs on time",
         line="Pay registered micro and small suppliers within the agreed time, at most 45 days (15 with no written agreement); a bill unpaid and overdue at 31 March isn't deductible until the year you pay it.",
         topic="biz", kind="Timing", by="Y", regime="both",
-        upto=0, basis="", rate=0.312,
+        upto=0, basis="",
         dl="mar31", who=["biz"],
         old="43B(h)", new="37(2)(g)", src="efile",
         steps=[
@@ -230,7 +230,7 @@ B = [
         short="New-hire deduction (80JJAA)",
         line="A business that needs a tax audit and adds employees earning up to ₹25,000 a month can deduct an extra 30% of their pay for three years, on top of the pay itself, in either regime.",
         topic="biz", kind="Deduction", by="C", regime="both",
-        upto=0, basis="", rate=0.312,
+        upto=0, basis="",
         dl="", who=["biz", "startup"],
         old="80JJAA", new="146", src="efile",
         steps=[
@@ -259,7 +259,7 @@ B = [
         short="Pay family who work with you",
         line="A parent or adult child who really works in your business can be paid a fair salary: it comes off your business income and is taxed at their own slab, often nil with the ₹12 lakh rebate.",
         topic="biz", kind="Structure", by="Y", regime="both",
-        upto=0, basis="", rate=0.312,
+        upto=0, basis="",
         dl="", who=["biz", "parent"],
         old="40A(2), 64(1)(ii), 64(1A)", new="36, 99", src="itd",
         steps=[
@@ -287,7 +287,7 @@ B = [
         short="Freelancer home office",
         line="Working from home and keeping regular books? The work share of rent, electricity, internet and phone, and depreciation on your laptop, comes off your freelance income.",
         topic="biz", kind="Deduction", by="Y", regime="both",
-        upto=0, basis="", rate=0.312,
+        upto=0, basis="",
         dl="", who=["biz"],
         old="30-37", new="28-34", src="efile",
         steps=[
@@ -314,7 +314,7 @@ B = [
         short="Authors' royalty (80QQB)",
         line="A resident author can deduct up to ₹3 lakh of royalty from a literary, artistic or scientific book each year, in the old regime.",
         topic="biz", kind="Deduction", by="Y", regime="old",
-        upto=93600, basis="on ₹3 lakh of royalty", rate=0.312,
+        upto=93600, basis="on ₹3 lakh of royalty",
         dl="", who=["biz"],
         old="80QQB", new="151", src="efile",
         steps=[
@@ -339,7 +339,7 @@ B = [
         short="Patent royalty (80RRB)",
         line="A resident individual who holds an Indian patent as its inventor can deduct up to ₹3 lakh a year of royalty from it, in the old regime.",
         topic="biz", kind="Deduction", by="Y", regime="old",
-        upto=93600, basis="on ₹3 lakh of patent royalty", rate=0.312,
+        upto=93600, basis="on ₹3 lakh of patent royalty",
         dl="", who=["biz", "startup"],
         old="80RRB", new="152", src="efile",
         steps=[
@@ -477,7 +477,7 @@ B = [
         short="Startup tax holiday (80-IAC)",
         line="A DPIIT-recognised startup company or LLP incorporated before 1 April 2030 can deduct all its profit for any three straight years out of its first ten, once it has the Inter-Ministerial Board certificate.",
         topic="startup", kind="Deduction", by="C", regime="both",
-        upto=0, basis="", rate=0.312,
+        upto=0, basis="",
         dl="", who=["startup"],
         old="80-IAC", new="140", src="startup",
         steps=[
@@ -507,7 +507,7 @@ B = [
         short="ESOP tax deferral",
         line="At an eligible startup, tax on ESOPs isn't paid at exercise but within 14 days of the earliest of: five years after the end of the tax year you got the shares, selling them, or leaving the company.",
         topic="startup", kind="Tax later", by="E", regime="both",
-        upto=0, basis="", rate=0.312,
+        upto=0, basis="",
         dl="event", who=["esop", "startup"],
         old="192(1C), 191(2)", new="392(3), 289(3)", src="startup",
         steps=[
@@ -535,7 +535,7 @@ B = [
         short="Angel tax abolished",
         line="Since 2024-25 a company raising money at a premium over the shares' fair value no longer pays tax on that premium, so founders can raise at the price investors agree to.",
         topic="startup", kind="Exemption", by="C", regime="both",
-        upto=0, basis="", rate=0.312,
+        upto=0, basis="",
         dl="", who=["startup"],
         old="56(2)(viib), omitted", new="", src="startup",
         steps=[
@@ -559,7 +559,7 @@ B = [
         short="Foreign tax credit on RSUs",
         line="Dividends on a foreign parent's RSU or ESPP shares are often taxed abroad first (25% is withheld in the US); you get credit for that tax in India if you file Form 67 with your return (for 2025-26 and earlier; Form 44 is reported to replace it from tax year 2026-27 (unconfirmed)).",
         topic="startup", kind="Rebate", by="Y", regime="both",
-        upto=0, basis="", rate=0.312,
+        upto=0, basis="",
         dl="itr", who=["esop", "nri"],
         old="90, 91", new="159, 160", src="efile",
         newflag=True,

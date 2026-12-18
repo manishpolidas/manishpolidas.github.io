@@ -1,5 +1,5 @@
 # Your home, rentals, investing, selling property and giving. Same style as data/salary.py.
-# upto is worked at 31.2% (30% slab + 4% cess) unless rate says otherwise:
+# upto is worked at 31.2% (30% slab + 4% cess: config.TOP_RATE, which build.py fills in) unless rate says otherwise:
 # long-term capital gains at 13% (12.5% + cess).
 
 B = [
@@ -10,7 +10,7 @@ B = [
         short="Home loan interest",
         line="Up to ₹2 lakh a year of interest on a loan to buy or build the home you live in comes off your income in the old regime.",
         topic="home", kind="Deduction", by="Y", regime="old",
-        upto=62400, basis="on ₹2 lakh of interest", rate=0.312,
+        upto=62400, basis="on ₹2 lakh of interest",
         dl="", who=["home", "salaried"],
         old="24(b)", new="22(1)(b), 22(2)", src="efile",
         refs=[("Income-tax Act, 2025, sections 21, 22 and 202 (Gazette of India, 21 August 2025)",
@@ -60,7 +60,7 @@ B = [
         short="Joint home loan",
         line="When two co-owners are both borrowers and both pay the EMIs, each claims up to ₹2 lakh of interest and ₹1.5 lakh of principal, doubling what a couple can deduct in the old regime.",
         topic="home", kind="Structure", by="Y", regime="old",
-        upto=109200, basis="for a second co-owner: ₹2 lakh of interest and ₹1.5 lakh of principal", rate=0.312,
+        upto=109200, basis="for a second co-owner: ₹2 lakh of interest and ₹1.5 lakh of principal",
         dl="", who=["home", "salaried"],
         old="24(b), 26, 80C", new="22, 24, 123", src="efile",
         refs=[("Income-tax Act, 2025, sections 22, 24 and 123 (Gazette of India, 21 August 2025)",
@@ -84,7 +84,7 @@ B = [
         short="Affordable housing loan (80EEA)",
         line="Only for loans sanctioned between April 2019 and March 2022; new loans cannot claim. If your home loan was sanctioned in that window for a first home with a stamp duty value up to ₹45 lakh, another ₹1.5 lakh of interest comes off in the old regime, on top of the ₹2 lakh.",
         topic="home", kind="Deduction", by="Y", regime="old",
-        upto=46800, basis="on ₹1.5 lakh of interest", rate=0.312,
+        upto=46800, basis="on ₹1.5 lakh of interest",
         dl="", who=["home"],
         old="80EEA", new="131", src="efile",
         refs=[("Income-tax Act, 2025, section 131 (Gazette of India, 21 August 2025)",
@@ -108,7 +108,7 @@ B = [
         short="First home loan (80EE)",
         line="Only for loans sanctioned in 2016-17; new loans cannot claim. A home loan sanctioned in 2016-17, up to ₹35 lakh, for a first home worth up to ₹50 lakh, gets another ₹50,000 of interest off each year in the old regime until it is repaid.",
         topic="home", kind="Deduction", by="Y", regime="old",
-        upto=15600, basis="on ₹50,000 of interest", rate=0.312,
+        upto=15600, basis="on ₹50,000 of interest",
         dl="", who=["home"],
         old="80EE", new="130", src="efile",
         refs=[("Income-tax Act, 2025, section 130 (Gazette of India, 21 August 2025)",
@@ -245,7 +245,7 @@ B = [
         short="House property loss set-off",
         line="In the old regime up to ₹2 lakh of loss from house property, mostly home loan interest, offsets salary and other income each year, and the rest carries forward for 8 years.",
         topic="rental", kind="Deduction", by="Y", regime="old",
-        upto=62400, basis="on ₹2 lakh of loss", rate=0.312,
+        upto=62400, basis="on ₹2 lakh of loss",
         dl="itr", who=["landlord", "home", "salaried"],
         old="71(3A), 71B", new="109(1)(b), 110", src="efile",
         refs=[("Income-tax Act, 2025, sections 109, 110 and 202 (Gazette of India, 21 August 2025)",
@@ -439,7 +439,7 @@ B = [
         short="Savings interest (80TTA)",
         line="Up to ₹10,000 a year of interest on savings accounts with banks, co-operative banks and the post office comes off income in the old regime, unless you are a resident aged 60 or more. A Hindu undivided family can claim it too.",
         topic="invest", kind="Deduction", by="Y", regime="old",
-        upto=3120, basis="on ₹10,000 of interest", rate=0.312,
+        upto=3120, basis="on ₹10,000 of interest",
         dl="", who=["salaried", "inv", "student"],
         old="80TTA", new="153", src="efile",
         refs=[("Income-tax Act, 2025, section 153: deduction for interest on deposits", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf")],
@@ -462,7 +462,7 @@ B = [
         short="Senior's interest (80TTB)",
         line="If you are a resident aged 60 or more, up to ₹50,000 a year of interest from bank, co-operative bank and post office deposits, savings and fixed alike, comes off income in the old regime.",
         topic="senior", kind="Deduction", by="Y", regime="old",
-        upto=15600, basis="on ₹50,000 of interest", rate=0.312,
+        upto=15600, basis="on ₹50,000 of interest",
         dl="", who=["senior"],
         old="80TTB", new="153", src="efile",
         refs=[("Income-tax Act, 2025, section 153: deduction for interest on deposits", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),

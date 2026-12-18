@@ -22,13 +22,13 @@ FUNDS = [("eq", "Equity-oriented fund (65% or more in Indian shares)"),
 HOW = [("bought", "Bought them"), ("inherited", "Inherited, or got by gift or will")]
 INH_URL = "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"
 INH_SRC = ("Income-tax Act, 2025, section 73(1) (Table, Sl. No. 1), sections 2(101)(c) and 90(9)-(10): cost and holding period of inherited or gifted assets", INH_URL)
-INH_NOTE = ("When you inherited them or got them by gift or will, your cost is what the previous owner paid and their holding period "
-            "counts as yours (Income-tax Act, 2025, section 73(1), Table Sl. No. 1; sections 2(101)(c) and 90(9)-(10); old sections 49(1) and 2(42A)). "
-            "Enter their purchase date and their cost.")
+HOW_HINT = ("<b>Bought them</b>: enter your own purchase date and price. "
+            "<b>Inherited, or got by gift or will</b>: enter the previous owner’s purchase date and cost, "
+            "as their holding period and cost count as yours.")
 
 
-def how(ui):
-    return ui.fs("How you got them", ui.sel("how", "How did you get them?", HOW, INH_NOTE, pick="bought"))
+def how(ui, what="shares you sold"):
+    return ui.fs("How you got them", ui.sel("how", f"Did you buy the {what}, or inherit them?", HOW, HOW_HINT, pick="bought"))
 
 
 def person(ui, note=""):
@@ -235,7 +235,7 @@ def tools(ui):
                  + fld("fm_{i}", "Value of these units on 31 January 2018", "₹ (units × NAV). Only for equity funds bought before 1 February 2018.", dec=True))
     )
     mf_form = (
-        how(ui)
+        how(ui, "units you redeemed")
         + ui.rep("m", "Your redemptions", mrow, label="Redemption", add="Add another redemption", most=20,
                note="One row for each fund you sold, and one for each purchase date if you bought on several days.")
         + ui.fs("IDCW", fld("idcw", "IDCW (dividend) received from funds this year",

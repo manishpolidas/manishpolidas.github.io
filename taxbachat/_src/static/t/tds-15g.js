@@ -28,12 +28,12 @@
       var nil = t.total === 0;
       if (ok && !nil) { ok = false; reasons.push("Your estimated tax is " + T.money(t.total) + ", not nil. Form 121 is only for people whose tax for the year will be nil."); }
       if (ok && cg > 0) cautions.push("Part of your income is taxed at special rates, and the rebate doesn’t cover that. Check your tax with a chartered accountant before you sign.");
-      var exempt = regime === "old" ? (senior ? 300000 : 250000) : 400000;
+      var exempt = TB.tax.slabsFor(regime, senior ? 60 : 0, true, t.year)[0].to;
       if (ok && !senior && v.pamt > exempt) cautions.push("The old Form 15G also required income covered by the form to be within the basic exemption limit (" + T.money(exempt) + " here). Check the current form before you sign.");
       var needs = !!v.pamt && v.pamt > limit;
       if (ok && v.pamt && !needs && limit) cautions.push("This payer deducts no TDS below " + T.money(limit) + " a year, so you may not need the form for this payer at all.");
       var verdict = ok ? "Yes, you can give Form 121" : "No, you can’t give Form 121";
-      var work = [["Estimated taxable income", "", v.inc || 0], ["Tax on it, " + (regime === "new" ? "new" : "old") + " regime, after rebate", "Rebate makes tax nil in the new regime up to ₹12 lakh", t.total],
+      var work = [["Estimated taxable income", "", v.inc || 0], ["Tax on it, " + (regime === "new" ? "new" : "old") + " regime, after rebate", "Rebate makes tax nil in the new regime up to " + T.lakh(TB.tax.rebateFor(t.year).upto), t.total],
         ["Test: is the tax nil?", "", nil ? "Yes" : "No"]];
       if (v.pamt) work.push(["TDS limit for " + k[2], senior ? "Senior citizen limit" : "Limit under 60", limit]);
       var html = "";

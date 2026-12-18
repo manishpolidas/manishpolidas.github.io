@@ -12,7 +12,7 @@
   S.PF_CEIL = 25000;            // monthly PF wage ceiling from 17 September 2026 (S.O. 5109(E))
   S.PF_CEIL_OLD = 15000;        // the ceiling before that
   S.CAR = { small: 5000, big: 7000, driver: 3000 };   // a month, employer pays running costs (rule 15)
-  S.STD = { "new": 75000, old: 50000 };
+  S.STD = { "new": TB.tax.L.stdNew, old: TB.tax.L.stdOld };
 
   // HRA a year, rent a year, basic (with DA) a year: the least of the three limits.
   S.hraExempt = function (basic, hra, rent, metro) {

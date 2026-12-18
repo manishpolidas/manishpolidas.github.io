@@ -4,7 +4,7 @@
   var K = function (n) { return Math.round(n); };
 
   // The rebate limit follows the tax year picked in the header: 12 lakh from 2025-26, 7 lakh before.
-  function rebateTh() { return TB.tax.rebateFor ? TB.tax.rebateFor().upto : 12e5; }
+  function rebateTh() { return TB.tax.rebateFor().upto; }
   function lk(th) { return "₹" + (th >= 1e7 ? +(th / 1e7).toFixed(2) + " crore" : +(th / 1e5).toFixed(2) + " lakh"); }
   var ZONES = {
     get "new"() {
@@ -89,9 +89,10 @@
         verdict = "No tax: the rebate covers <em>" + money(r.slabTax) + "</em>";
         sub = ti ? "Taxable income of " + money(ti) + " is at or under " + lk(zs[0].th) + ", so a resident pays nothing. Relief starts above " + lk(zs[0].th) + " and runs out at " + T.lakh(K(zs[0].end)) + "." : "No income taxed.";
         if (ti) hint = "<b>You have " + money(zs[0].th - ti) + " of room</b> before the rebate stops covering your tax.";
-      } else if (rg === "old" && ti <= 5e5) {
+      } else if (rg === "old" && ti <= TB.tax.L.rebateOld) {
+        var oldUpto = TB.tax.L.rebateOld;
         verdict = "No tax after the old-regime rebate";
-        sub = "The rebate takes off up to ₹12,500 for taxable income up to ₹5 lakh. There is no marginal relief in the old regime: at ₹5,00,001 the tax is " + money(comp("old", 500001).total) + ".";
+        sub = "The rebate takes off up to " + money(TB.tax.L.rebateOldMax) + " for taxable income up to " + lk(oldUpto) + ". There is no marginal relief in the old regime: at " + money(oldUpto + 1) + " the tax is " + money(comp("old", oldUpto + 1).total) + ".";
       } else {
         verdict = "No marginal relief applies at <em>" + money(ti) + "</em>";
         sub = "Your tax is " + money(r.total) + ". Marginal relief applies only in a band just above " + (rg === "new" ? lk(zs[0].th) + ", ₹50 lakh, ₹1 crore and ₹2 crore" : "₹50 lakh, ₹1 crore, ₹2 crore and ₹5 crore") + " of taxable income.";

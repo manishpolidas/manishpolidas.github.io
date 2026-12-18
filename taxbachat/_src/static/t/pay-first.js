@@ -19,13 +19,13 @@
       var hraEx = P.hra(s.basic * f, s.hra * f, (v.rent || 0) * f, v.city === "metro");
 
       function tax(k) {
-        var d = k === "old" ? Math.min(150000, pf + (v.other80c || 0)) + pt + (v.dedOther || 0) : 0;
+        var d = k === "old" ? Math.min(TB.tax.L.c80, pf + (v.other80c || 0)) + pt + (v.dedOther || 0) : 0;
         return TB.tax.compute({ regime: k, salary: Math.max(0, earned + join - (k === "old" ? hraEx : 0)), other: other, dedOld: d });
       }
       var tN = tax("new"), tO = tax("old"), t = rg === "new" ? tN : tO, q = rg === "new" ? tO : tN;
       // The return is compulsory when income before Chapter VI-A deductions is above the basic exemption.
       var before = function (k) { var x = k === "new" ? tN : tO; return Math.max(0, x.ti + (k === "old" ? x.ded : 0)); };
-      var limit = rg === "new" ? 4e5 : 2.5e5, must = before(rg) > limit;
+      var limit = TB.tax.slabsFor(rg, 0, true, t.year)[0].to, must = before(rg) > limit;
       var tdsM = t.total / months;
       var joined = P.MONTHS[m0] + (m0 < 9 ? " 2026" : " 2027");
 

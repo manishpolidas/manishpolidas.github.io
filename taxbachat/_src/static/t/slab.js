@@ -20,14 +20,14 @@
       });
       var next = TB.tax.marginal(o, 10000);
       var name = rg === "new" ? "new regime" : "old regime";
-      var hint = "";
-      if (rg === "new" && res && v.inc <= 12e5 && r.slabTax) hint = "<b>Nil tax.</b> The rebate takes off all " + T.money(r.slabTax) + " because your income is ₹12 lakh or less.";
-      else if (rg === "new" && res && r.rebate) hint = "<b>Marginal relief.</b> Your tax is capped at the " + T.money(v.inc - 12e5) + " you earn above ₹12 lakh, so " + T.money(r.rebate) + " comes off.";
+      var hint = "", reb = TB.tax.rebateFor(r.year), L = TB.tax.L, upto = T.lakh(reb.upto);
+      if (rg === "new" && res && v.inc <= reb.upto && r.slabTax) hint = "<b>Nil tax.</b> The rebate takes off all " + T.money(r.slabTax) + " because your income is " + upto + " or less.";
+      else if (rg === "new" && res && r.rebate) hint = "<b>Marginal relief.</b> Your tax is capped at the " + T.money(v.inc - reb.upto) + " you earn above " + upto + ", so " + T.money(r.rebate) + " comes off.";
       else if (r.relief) hint = "<b>Marginal relief on surcharge.</b> Crossing a surcharge line can’t cost more than the income above it, so " + T.money(r.relief) + " comes off.";
-      else if (!res && v.inc <= 12e5 && r.slabTax && rg === "new") hint = "<b>No rebate for non-residents.</b> A resident on this income would pay nothing.";
+      else if (!res && v.inc <= reb.upto && r.slabTax && rg === "new") hint = "<b>No rebate for non-residents.</b> A resident on this income would pay nothing.";
 
       var work = [["Income taxed at slab rates", "", v.inc], ["Tax slab by slab", "Each slab’s rate on the part of your income inside it", r.slabTax]];
-      if (r.rebate) work.push(["Less the rebate", rg === "new" ? "Up to ₹60,000 for income up to ₹12 lakh, with marginal relief above it" : "Up to ₹12,500 for income up to ₹5 lakh", -r.rebate]);
+      if (r.rebate) work.push(["Less the rebate", rg === "new" ? "Up to " + T.money(reb.max) + " for income up to " + upto + ", with marginal relief above it" : "Up to " + T.money(L.rebateOldMax) + " for income up to " + T.lakh(L.rebateOld), -r.rebate]);
       if (r.surcharge) work.push(["Add surcharge at " + T.pct(r.surRate), "On income above ₹50 lakh", r.surcharge]);
       if (r.relief) work.push(["Less marginal relief on surcharge", "", -r.relief]);
       work.push(["Add cess at 4%", "Health and education cess on the tax and surcharge", r.cess], ["Total tax", "", r.total]);

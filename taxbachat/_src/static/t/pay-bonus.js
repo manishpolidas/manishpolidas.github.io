@@ -46,13 +46,13 @@
       var top = bands.length ? Math.max.apply(null, bands.map(function (b) { return b.rate; })) : 0;
 
       // Lines the bonus crosses.
-      var lines = [], ti1 = noNps.ti;
+      var lines = [], ti1 = noNps.ti, L = TB.tax.L, upto = TB.tax.rebateFor(TB.year()).upto;
       if (rg === "new") {
-        if (ti0 <= 12e5 && ti1 > 12e5) lines.push("the ₹12 lakh rebate line: tax is nil up to it, and the rebate fades out over the next stretch");
-        else if (ti0 > 12e5 && ti0 <= 12.8e5 && base.rebate) lines.push("the end of marginal relief, which is still capping your tax");
-      } else if (ti0 <= 5e5 && ti1 > 5e5) lines.push("the ₹5 lakh line, above which the old-regime rebate of up to ₹12,500 is lost");
+        if (ti0 <= upto && ti1 > upto) lines.push("the " + T.lakh(upto) + " rebate line: tax is nil up to it, and the rebate fades out over the next stretch");
+        else if (ti0 > upto && ti0 <= TB.tax.reliefEnd(TB.year()) && base.rebate) lines.push("the end of marginal relief, which is still capping your tax");
+      } else if (ti0 <= L.rebateOld && ti1 > L.rebateOld) lines.push("the " + T.lakh(L.rebateOld) + " line, above which the old-regime rebate of up to " + T.money(L.rebateOldMax) + " is lost");
       TB.tax.slabsFor(rg, age, true, TB.year()).forEach(function (s) {
-        if (s.from > 0 && s.from > ti0 && s.from < ti1 && !(rg === "new" && s.from === 12e5)) lines.push("the " + T.pct(s.rate) + " slab, which starts at " + T.lakh(s.from));
+        if (s.from > 0 && s.from > ti0 && s.from < ti1 && !(rg === "new" && s.from === upto)) lines.push("the " + T.pct(s.rate) + " slab, which starts at " + T.lakh(s.from));
       });
       [[5e6, "10%"], [1e7, "15%"], [2e7, "25%"]].concat(rg === "old" ? [[5e7, "37%"]] : []).forEach(function (l) {
         if (ti0 <= l[0] && ti1 > l[0]) lines.push("the " + T.lakh(l[0]) + " surcharge line: surcharge of " + l[1] + " starts on the tax, with marginal relief so you never pay more than the extra income");

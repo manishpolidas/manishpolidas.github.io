@@ -14,6 +14,7 @@
     calc: function (v) {
       var g = function (k) { return Math.max(0, +v[k] || 0); };
       var year = TB.tax.YEARS.indexOf(v.year) >= 0 ? v.year : TB.tax.YEAR, y0 = +year.slice(0, 4);
+      var L = TB.tax.L, reb = TB.tax.rebateFor(year), stdN = TB.tax.stdFor(year);
       var age = Math.round(g("age")), res = v.res !== "nr", senior = res && age >= 60, fix = [];
 
       // Salary. Tax-free allowances and professional tax count only in the old regime.
@@ -34,7 +35,7 @@
       // House property. A let-out home: rent less municipal tax, less 30%, less all the interest (a loss is
       // possible). The home you live in: interest up to ₹2 lakh, old regime only.
       var lrent = g("lrent"), mtax = g("mtax"), lint = g("lint"), home = g("home");
-      var nav = Math.max(0, lrent - mtax), r30 = Math.round(nav * 0.3), letOut = nav - r30 - lint, soi = Math.min(home, 200000);
+      var nav = Math.max(0, lrent - mtax), r30 = Math.round(nav * 0.3), letOut = nav - r30 - lint, soi = Math.min(home, L.home24b);
       if (mtax > lrent && lrent) fix.push("Municipal tax is more than the rent, so the let-out home’s value is nil before interest.");
 
       // Other income at slab rates. Family pension: a third comes off, up to ₹25,000 new (₹15,000 before
@@ -55,21 +56,21 @@
         "Enter your gross salary, or open a group below for other income." };
 
       // Deductions. Old regime: 80C and the rest, within their limits. Both regimes: employer NPS, 80CCH, 80JJAA.
-      var tta = senior ? 0 : Math.min(sav, 10000), ttb = senior ? Math.min(sav + fd, 50000) : 0;
-      var d80 = Math.min(g("d80"), res && age >= 60 ? 50000 : 25000) + Math.min(g("d80p"), v.parsen ? 50000 : 25000);
+      var tta = senior ? 0 : Math.min(sav, L.tta), ttb = senior ? Math.min(sav + fd, L.ttb) : 0;
+      var d80 = Math.min(g("d80"), res && age >= 60 ? L.d80Senior : L.d80) + Math.min(g("d80p"), v.parsen ? L.d80Senior : L.d80);
       // Your own NPS: ₹50,000 under 80CCD(1B); above that, 80CCD(1) inside the ₹1.5 lakh 80C limit, up to 10% of basic pay
       // (half the salary if basic is blank) or, with no salary, 20% of gross income (TB.tax.npsOwn, shared with the other pages).
       var nb = sal ? (v._given && v._given.basic || basic ? basic : Math.round(sal * 0.5)) : 0;
       var npsSp = TB.tax.npsOwn(g("nps1b"), sal ? 0.1 * nb : 0.2 * income, g("c80"));
-      var DO = [["80C", Math.min(g("c80"), 150000)], ["80CCD(1)", npsSp.ccd1In], ["80CCD(1B)", npsSp.b1], ["80D", d80], ["80E", g("e80")],
+      var DO = [["80C", Math.min(g("c80"), L.c80)], ["80CCD(1)", npsSp.ccd1In], ["80CCD(1B)", npsSp.b1], ["80D", d80], ["80E", g("e80")],
         ["80G", g("g80")], [senior ? "80TTB" : "80TTA", tta + ttb], ["other deductions", g("odd")], ["employer NPS", npsO],
         ["80CCH and 80JJAA", g("dboth")]];
       var DN = [["employer NPS", npsN], ["80CCH and 80JJAA", g("dboth")]];
-      if (g("c80") > 150000) fix.push("80C is capped at ₹1.5 lakh, so we counted ₹1,50,000.");
-      if (g("nps1b") > 50000) {
-        if (npsSp.ccd1In) fix.push("Your own NPS over ₹50,000 counts under 80CCD(1), inside the ₹1.5 lakh 80C limit: we counted " + money(npsSp.b1) + " under 80CCD(1B) and " + money(npsSp.ccd1In) + " under 80CCD(1).");
-        else if (npsSp.ccd1) fix.push("80CCD(1B) is capped at ₹50,000. Your NPS above it counts under 80CCD(1), but that shares the ₹1.5 lakh 80C limit, which is already full.");
-        else fix.push("80CCD(1B) is capped at ₹50,000. NPS above it counts under 80CCD(1) only up to 10% of basic pay, which leaves nothing here.");
+      if (g("c80") > L.c80) fix.push("80C is capped at " + T.lakh(L.c80) + ", so we counted " + money(L.c80) + ".");
+      if (g("nps1b") > L.nps1b) {
+        if (npsSp.ccd1In) fix.push("Your own NPS over " + money(L.nps1b) + " counts under 80CCD(1), inside the " + T.lakh(L.c80) + " 80C limit: we counted " + money(npsSp.b1) + " under 80CCD(1B) and " + money(npsSp.ccd1In) + " under 80CCD(1).");
+        else if (npsSp.ccd1) fix.push("80CCD(1B) is capped at " + money(L.nps1b) + ". Your NPS above it counts under 80CCD(1), but that shares the " + T.lakh(L.c80) + " 80C limit, which is already full.");
+        else fix.push("80CCD(1B) is capped at " + money(L.nps1b) + ". NPS above it counts under 80CCD(1) only up to 10% of basic pay, which leaves nothing here.");
       }
 
       var base = { year: year, age: age, resident: res, div: div };
@@ -104,7 +105,7 @@
       if (!N.total && !O.total) {
         verdict = "Your tax: <em>nil</em>";
         sub = "Neither regime charges tax on this income for " + year + "." + (paid ? " The " + money(paid) + " of tax you’ve paid comes back as a refund when you file." : "");
-        hint = res && N.ti <= 12e5 && N.ti > 4e5 ? "<b>Why it’s nil.</b> Your taxable income is " + money(N.ti) + " in the new regime: the rebate covers the tax on income up to ₹12 lakh for residents." : "";
+        hint = res && N.ti <= reb.upto && N.ti > TB.tax.slabsFor("new", age, res, year)[0].to ? "<b>Why it’s nil.</b> Your taxable income is " + money(N.ti) + " in the new regime: the rebate covers the tax on income up to " + T.lakh(reb.upto) + " for residents." : "";
       } else {
         verdict = "Your tax: <em>" + money(W.total) + "</em>" + (diff ? " in the " + rg(best) : " in either regime");
         sub = (diff ? "The " + rg(best) + " costs " + money(diff) + " less than the " + rg(best === "old" ? "new" : "old") + ". " : "Both regimes cost the same. ") +
@@ -117,12 +118,12 @@
         else if (best === "old") hint = "<b>Why the old regime wins.</b> " + you + ". At your income the old regime starts to win once they pass " +
           money(beR) + (claim - beR >= 1 ? ", and you’re " + money(claim - beR) + " past that." : ".") +
           " To use it, pick the old regime in a return filed by the due date" + (biz ? ", and opt out of the new regime in the form the e-filing portal gives you, before that date" : "") + ".";
-        else if (!NT) hint = "<b>Why the new regime wins.</b> It charges you nothing" + (res && N.ti <= 12e5 ? ": the rebate covers the tax on taxable income up to ₹12 lakh" : "") +
+        else if (!NT) hint = "<b>Why the new regime wins.</b> It charges you nothing" + (res && N.ti <= reb.upto ? ": the rebate covers the tax on taxable income up to " + T.lakh(reb.upto) : "") +
           ". The old regime could at best match it, however much you claim.";
         else if (be == null) hint = "<b>Why the new regime wins.</b> " + you + (claim ? ", but at" : ". At") + " your income the old regime can’t catch up however much you claim: most of your tax is on income the deductions can’t touch.";
         else hint = "<b>Why the new regime wins.</b> " + you + (claim ? ", but at your income the old regime wins only once they pass " + money(beR) +
           ": " + money(Math.max(0, beR - claim)) + " more than you have." : ". At your income the old regime wins only once HRA, 80C, 80D, home-loan interest and the like come to more than " + money(beR) + ".") +
-          " The new regime’s lower rates" + (sal ? " and ₹" + (N.std === 75000 ? "75,000" : "50,000") + " standard deduction" : "") + " are worth more to you.";
+          " The new regime’s lower rates" + (sal ? " and " + money(stdN) + " standard deduction" : "") + " are worth more to you.";
       }
 
       // Both regimes, side by side.
@@ -171,7 +172,7 @@
         r.lines.forEach(function (l) {
           var lab = l[0], how = "";
           if (lab === "Salary") { lab = k === "old" && (exempt || pt) ? "Salary after allowances and professional tax" : "Gross salary"; if (k === "old" && (exempt || pt)) return out.push([lab, "", l[1]]); }
-          else if (lab === "Standard deduction") how = k === "new" ? "₹" + (r.std === 75000 ? "75,000" : "50,000") + " on salary or pension" : "₹50,000 on salary or pension";
+          else if (lab === "Standard deduction") how = money(k === "new" ? stdN : L.stdOld) + " on salary or pension";
           else if (/house property/.test(lab)) how = hpHow(k);
           else if (lab === "Other income taxed at slab rates") how = list(parts(k === "new" ? fpN : fpO).map(function (p) { return [p[0][0].toUpperCase() + p[0].slice(1), p[1]]; }));
           else if (lab === "Deductions") how = list(k === "new" ? DN : DO) + (r.ded < sum(k === "new" ? DN : DO) ? ", limited to your income at slab rates" : "");

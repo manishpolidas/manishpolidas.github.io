@@ -16,6 +16,7 @@
       var top = v.pass === "top";
       var noItc = type === "rest" && rr === 5; // a restaurant at 5% under the regular scheme gets no input tax credit
       var itc = noItc ? 0 : G.r2(buy * br / 100);
+      var itcNeg = Math.abs(itc) < 0.5 ? 0 : -itc; // under half a rupee shows as ₹0, not −₹0
       var out = top ? G.r2(turn * rr / 100) : G.r2(turn - turn * 100 / (100 + rr));
       var net = Math.max(0, G.r2(out - itc)), carry = Math.max(0, G.r2(itc - out));
       var why = [];
@@ -40,12 +41,12 @@
         : "With prices fixed, you pay the government " + T.money(net) + " under the regular scheme and " + T.money(comp) + " under composition.") : why.join(" ");
       var cmp = [
         { label: "Composition scheme", value: T.money(compBear), win: elig && win === "comp", rows: [["Rate on turnover", G.pc(cr)], ["Tax on " + T.money(turn), comp]].concat(top ? [["GST on purchases you can’t claim", itc]] : []) },
-        { label: "Regular scheme", value: T.money(regBear), win: elig && win === "reg", rows: [["Output tax", out], ["Less input tax credit", -itc], ["Net payable", net]].concat(carry ? [["Credit carried forward", carry]] : []) }
+        { label: "Regular scheme", value: T.money(regBear), win: elig && win === "reg", rows: [["Output tax", out], ["Less input tax credit", itcNeg], ["Net payable", net]].concat(carry ? [["Credit carried forward", carry]] : []) }
       ];
       var work = [["Turnover", "Your sales for the year", turn],
         ["Composition tax", G.pc(cr) + " of " + T.money(turn) + " (" + NAME[type].toLowerCase() + ")", comp],
         ["Output tax, regular scheme", top ? G.pc(rr) + " added on " + T.money(turn) : "GST inside your prices: " + T.money(turn) + " − " + T.money(turn) + " ÷ " + String(+(1 + rr / 100).toFixed(4)), out],
-        ["Input tax credit", T.money(buy) + " of purchases × " + G.pc(br), -itc],
+        ["Input tax credit", T.money(buy) + " of purchases × " + G.pc(br), itcNeg],
         ["Net payable, regular scheme", "Output tax less credit, not below nil", net]];
       var html = "<h4>What you give up under composition</h4>" + G.ul([
         "No input tax credit on purchases.", "You can’t charge GST on your invoices: you issue a bill of supply, so your business customers get no credit.",

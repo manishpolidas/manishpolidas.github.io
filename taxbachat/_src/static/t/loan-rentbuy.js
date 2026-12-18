@@ -143,6 +143,8 @@
       } else notes.push("Add your salary to include tax: the home-loan deductions, the HRA exemption a renter keeps, and the tax when you sell. Without it the comparison is before income tax.");
       notes.push("Left out: a renter’s deposit and moving costs, a buyer’s interiors, insurance and repairs beyond maintenance, and what security or the freedom to move is worth to you.");
 
+      // Growth at a 0% return is a float crumb either side of 0; under half a rupee shows as ₹0, not −₹0.
+      var growth = end.nwR - v.down - s.stamp - end.addR; if (Math.abs(growth) < 0.5) growth = 0;
       var label = "Net worth by year if you buy and if you rent and invest. After " + H + " years: buying " + T.lakh(end.nwB) + ", renting " + T.lakh(end.nwR) + ".";
       return {
         verdict: verdict,
@@ -151,7 +153,7 @@
           { label: "Buy: net worth after " + H + (H === 1 ? " year" : " years"), value: end.nwB, win: diff > 0,
             rows: [["Home, less selling costs", end.value - end.sellCost], ["Loan left", end.bal ? -end.bal : 0], o.tax ? ["Tax on the sale", -end.tax] : null, ["Investments", end.pb]].filter(Boolean) },
           { label: "Rent and invest: net worth", value: end.nwR, win: diff < 0,
-            rows: [["Invested at the start", v.down + s.stamp], ["Added over the years", end.addR], ["Growth", end.nwR - v.down - s.stamp - end.addR]] }
+            rows: [["Invested at the start", v.down + s.stamp], ["Added over the years", end.addR], ["Growth", growth]] }
         ],
         html: '<div class="loan-ch"><p class="loan-lg"><span><i></i>Buy</span><span><i class="r"></i>Rent and invest</span></p><div id="loan-ch"></div></div>' + T.table({ head: head, rows: trows }),
         rows: rows,

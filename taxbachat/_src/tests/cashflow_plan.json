@@ -515,6 +515,70 @@
    "expect": {
     "empty": true
    }
+  },
+  {
+   "name": "Other income 9999999999999 (input fuzz): the tax on it, shared over ₹1 lakh a month of receipts, is far more than the receipts after TDS, so nothing is safe to spend (never a negative figure) and the hint says why",
+   "in": {
+    "kind": "prof",
+    "books": "pres",
+    "regime": "new",
+    "tdsr": "10",
+    "gst": "no",
+    "sup": "svc",
+    "state": "MH",
+    "m1": 100000,
+    "m2": 100000,
+    "m3": 100000,
+    "m4": 100000,
+    "m5": 100000,
+    "m6": 100000,
+    "m7": 100000,
+    "m8": 100000,
+    "m9": 100000,
+    "m10": 100000,
+    "m11": 100000,
+    "m12": 100000,
+    "oth": 9999999999999
+   },
+   "expect": {
+    "n.safe": 0,
+    "n.s1": 0,
+    "sub": "~nothing is safe to spend, as the tax to set aside is more than what is left after TDS (it includes the tax on your other income)",
+    "hint": "~Nothing is safe to spend this year."
+   }
+  },
+  {
+   "name": "₹12 lakh receipts (profit 6,00,000) and ₹50 lakh other income, new regime: on 56,00,000 slab tax 12,60,000 + 10% surcharge 1,26,000 + 4% cess = 14,41,440; each month's share 1,20,120 less TDS 10,000 = 1,10,120 set aside (13,21,440 a year), 20,120 more than the 90,000 left after TDS, so safe to spend 0 and 2,41,440 short over the year; the hint names the other income",
+   "in": {
+    "kind": "prof",
+    "books": "pres",
+    "regime": "new",
+    "tdsr": "10",
+    "gst": "no",
+    "sup": "svc",
+    "state": "MH",
+    "m1": 100000,
+    "m2": 100000,
+    "m3": 100000,
+    "m4": 100000,
+    "m5": 100000,
+    "m6": 100000,
+    "m7": 100000,
+    "m8": 100000,
+    "m9": 100000,
+    "m10": 100000,
+    "m11": 100000,
+    "m12": 100000,
+    "oth": 5000000
+   },
+   "expect": {
+    "n.safe": 0,
+    "n.tds": 120000,
+    "hint": "~because the tax includes the tax on your other income of ₹50,00,000",
+    "n.tax": 1441440,
+    "n.aside": 1321440,
+    "n.short": 241440
+   }
   }
  ]
 }

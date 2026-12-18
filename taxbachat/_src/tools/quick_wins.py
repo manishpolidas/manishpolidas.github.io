@@ -98,6 +98,7 @@ def tools(ui):
                       + fld("home", "Home-loan interest paid", "Self-occupied house, up to ₹2 lakh counts", "0", p="home")
                       + fld("other", "Other old-regime deductions you already have", "HRA exemption, employer NPS, education loan interest", "0"))),
         script="t/qw-march.js", scripts=["t/qw-common.js"],
+        next=[("tds-rest-of-year-calculator", "TDS on your January to March payslips")],
         example={"sal": "1500000", "regime": "old", "age": "30", "basic": "600000", "c80": "20000", "par": "true"},
         css=css,
         related=["section-80c", "health-insurance-80d", "parents-health-insurance-80d", "nps-extra-50000", "choose-the-cheaper-regime"],

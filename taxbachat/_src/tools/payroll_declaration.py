@@ -57,6 +57,7 @@ def tools(ui):
         lede="Tell your employer your planned investments early in the year, then send proofs in January and February. Enter your plan to get a declaration sheet, "
              "the proofs usually asked for, and your monthly TDS before and after declaring.",
         form=form, script="t/pd-declare.js", css=CSS, layout="stack",
+        next=[("tds-rest-of-year-calculator", "TDS for the rest of the year, from your tax and TDS so far")],
         example={"salary": "1800000", "basic": "720000", "age": "30", "regime": "old", "hra": "300000", "rent": "360000", "city": "metro",
                  "epf": "86400", "prin": "0", "c80x": "50000", "nps": "50000", "enps": "0", "d80": "25000", "d80p": "0", "home": "0", "lta": "0", "months": "4"},
         related=["section-80c", "health-insurance-80d", "nps-extra-50000", "choose-the-cheaper-regime",

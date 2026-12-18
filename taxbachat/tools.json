@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 180,
+ "count": 181,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -2248,6 +2248,33 @@
     "months": "4"
    },
    "empty": "Enter your gross salary to see the sheet."
+  },
+  {
+   "slug": "tds-rest-of-year-calculator",
+   "name": "TDS for the rest of the year",
+   "group": "salary",
+   "blurb": "What your January to March payslips will likely deduct: the tax left for the year spread over the months to March.",
+   "url": "https://manishpolidas.github.io/taxbachat/tds-rest-of-year-calculator/",
+   "keywords": [
+    "tds january",
+    "tds february",
+    "tds march",
+    "remaining tds",
+    "monthly tds",
+    "tds rest of year",
+    "tds on salary",
+    "payslip tds",
+    "tax left",
+    "tds over deducted",
+    "refund",
+    "months left"
+   ],
+   "example": {
+    "tax": "120000",
+    "tds": "80000",
+    "months": "3"
+   },
+   "empty": "Enter your tax for the year to see the months left."
   },
   {
    "slug": "pro-monthly-tax-plan",

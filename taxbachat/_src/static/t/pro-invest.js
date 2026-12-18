@@ -39,7 +39,13 @@
     return o;
   }
 
-  // The compute() input for this person in one regime, with extra claims a: enps (employer NPS), c80, nps (80CCD(1B)), d80s, d80p, extra (any deduction).
+  // Your own NPS in the old regime: TB.tax.npsOwn, the rule every page shares. Up to L.nps1b counts under 80CCD(1B); what is
+  // above it counts under 80CCD(1), up to 10% of basic (L.enpsOld), inside the 80C limit with the other 80C items.
+  var npsSplit = function (o, a) {
+    a = a || {};
+    return TB.tax.npsOwn(o.nps1b + (a.nps || 0), L.enpsOld * o.basic, o.epf + o.c80used + o.homePrin + (a.c80 || 0));
+  };
+  // The compute() input for this person in one regime, with extra claims a: enps (employer NPS), c80, nps (own NPS), d80s, d80p, extra (any deduction).
   function inpOf(o, reg, a) {
     a = a || {};
     var sal = Math.max(0, o.ctc - o.epfEr - o.gratuity);
@@ -49,15 +55,15 @@
     }
     var eo = Math.min(o.enps + (a.enps || 0), L.enpsOld * o.basic), hraEx = 0;
     if (o.rent > 0 && o.hra > 0) hraEx = Math.max(0, Math.min(o.hra, o.rent - 0.1 * o.basic, (o.metro ? 0.5 : 0.4) * o.basic));
-    var c80 = Math.min(L.c80, o.epf + o.c80used + o.homePrin + (a.c80 || 0));
+    var sp = npsSplit(o, a), c80 = sp.c80;
     var d80 = Math.min(o.d80self + (a.d80s || 0), o.age >= 60 ? L.d80Senior : L.d80) + Math.min(o.d80par + (a.d80p || 0), o.parSenior ? L.d80Senior : L.d80);
-    var nps = Math.min(o.nps1b + (a.nps || 0), L.nps1b), intr = Math.min(o.homeInt, L.home24b);
+    var nps = sp.b1, intr = Math.min(o.homeInt, L.home24b);
     return { regime: "old", year: START, age: o.age, salary: Math.max(0, sal - eo - hraEx), hp: intr > 0 ? -intr : 0, dedOld: c80 + d80 + nps + (a.extra || 0) };
   }
   var taxOf = function (o, reg, a) { return TB.tax.compute(inpOf(o, reg, a)); };
   var rooms = function (o, reg) {
-    var enps = Math.max(0, (reg === "new" ? L.enpsNew : L.enpsOld) * o.basic - o.enps);
-    return { enps: R(enps), c80: Math.max(0, L.c80 - o.epf - o.c80used - o.homePrin), nps: Math.max(0, L.nps1b - o.nps1b),
+    var enps = Math.max(0, (reg === "new" ? L.enpsNew : L.enpsOld) * o.basic - o.enps), sp = npsSplit(o);
+    return { enps: R(enps), c80: Math.max(0, L.c80 - sp.c80), nps: Math.max(0, L.nps1b - sp.b1),
       d80s: Math.max(0, (o.age >= 60 ? L.d80Senior : L.d80) - o.d80self), d80p: Math.max(0, (o.parSenior ? L.d80Senior : L.d80) - o.d80par) };
   };
 

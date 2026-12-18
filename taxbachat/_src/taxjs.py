@@ -14,14 +14,13 @@ and data/*.py:
     F.slabs                # new-regime slabs for config.TAX_YEAR: [(from, to or None, rate), ...]
     F.special["ltcg112a"]  # TB.tax.SPECIAL rates by key, e.g. 0.125
     F.top_rate             # top new-regime slab plus cess, 0.312: must equal config.TOP_RATE
-    F.old_rebate           # old-regime rebate, 12500: the literal in baseTax(), the one figure tax.js does not export
+    F.old_rebate           # old-regime rebate, 12500: TB.tax.L.rebateOldMax (on taxable income up to L.rebateOld)
     rupees(F.rebate_upto)  # '₹12 lakh': a figure as the pages write it
 
 The build needs node already (tools/salary_pages.py runs the engine), and fails loudly here if it is missing or
 tax.js does not run. Change tax.js at a Budget, rebuild, and every page that reads these follows.
 """
 import json
-import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -47,7 +46,7 @@ console.log(JSON.stringify({ year: T.YEAR, L: L, rebate: r, special: sp, reliefE
 
 
 class Figures:
-    def __init__(self, d, src):
+    def __init__(self, d):
         if d["year"] != C.TAX_YEAR:
             raise RuntimeError(f"taxjs: static/tax.js YEAR {d['year']} is not config.TAX_YEAR {C.TAX_YEAR}")
         self.year = d["year"]
@@ -64,10 +63,7 @@ class Figures:
         if self.top_rate != C.TOP_RATE:
             raise RuntimeError(f"taxjs: config.TOP_RATE {C.TOP_RATE} is not the top slab plus cess in static/tax.js, "
                                f"{self.top_rate}: update config.TOP_RATE and the upto of the breaks in data/*.py")
-        m = re.search(r"Math\.max\(0, tax - (\d+)\)", src)
-        if not m:
-            raise RuntimeError("taxjs: the old-regime rebate (Math.max(0, tax - N) in baseTax) is not in static/tax.js")
-        self.old_rebate = int(m.group(1))
+        self.old_rebate = self.L["rebateOldMax"]
 
 
 def read():
@@ -78,7 +74,7 @@ def read():
     r = subprocess.run([node, "-e", NODE], env=env, capture_output=True, text=True, timeout=60)
     if r.returncode != 0:
         raise RuntimeError("taxjs: node failed running static/tax.js:\n" + r.stderr)
-    return Figures(json.loads(r.stdout), TAX_JS.read_text(encoding="utf-8"))
+    return Figures(json.loads(r.stdout))
 
 
 def rupees(n):

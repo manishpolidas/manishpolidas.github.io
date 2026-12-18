@@ -42,20 +42,6 @@
   "reason": "80EEA deduction cap (₹1.5 lakh, a closed scheme's statutory limit), not the 80C limit; the 80C cap reads TB.tax.L.c80"
  },
  {
-  "file": "static/t/ask-core.js",
-  "literal": "25000",
-  "figure": "TB.tax.L.d80",
-  "count": 3,
-  "reason": "FIXME: should read from source: 80D caps in Ask's 80D answer: use TB.tax.L.d80 / d80Senior"
- },
- {
-  "file": "static/t/ask-core.js",
-  "literal": "50000",
-  "figure": "TB.tax.L.stdOld / TB.tax.L.nps1b / TB.tax.L.d80Senior / TB.tax.L.ttb",
-  "count": 2,
-  "reason": "FIXME: should read from source: senior 80D caps in Ask's 80D answer: use TB.tax.L.d80Senior"
- },
- {
   "file": "static/t/biz-audit.js",
   "literal": "150000",
   "figure": "TB.tax.L.c80",
@@ -142,7 +128,7 @@
  {
   "file": "static/t/leave-arrears.js",
   "literal": "12500",
-  "figure": "old-regime rebate (tax.js baseTax)",
+  "figure": "TB.tax.L.rebateOldMax (old-regime rebate)",
   "count": 1,
   "reason": "old-regime rebate for past tax years (relief 89 / 157 works years before 2023-24 from its own tables): a settled rule for those years that a new Budget does not change, so it stays a literal; the current year reads TB.tax.L.rebateOldMax"
  },

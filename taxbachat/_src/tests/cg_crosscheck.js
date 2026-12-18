@@ -24,11 +24,13 @@
 // salary = income + the new-regime standard deduction, read from TB.tax.L), new regime, resident, sales in October 2026.
 // Pages that take only the year's net gains (no losses) get the long-term gain less the short-term loss, which is where
 // the loss goes under the set-off rules here (and the check that the loss pages land there is the point).
-// Checks, for each income level (₹0, ₹10 lakh, ₹20 lakh, ₹60 lakh: no income, rebate zone, plain, surcharge):
+// Checks, for each income level (₹0, ₹10 lakh, ₹20 lakh, ₹60 lakh: no income, rebate zone, plain, surcharge; the
+// middle two are set from the new-regime rebate limit in static/tax.js, ₹2 lakh under it and ₹8 lakh over it, so they
+// stay in those zones after a Budget):
 //   LTCG ₹5 lakh; LTCG exactly at the yearly exemption (TB.tax.L.ltcgExempt, which must equal TB.eq.EXEMPT);
 //   exemption + ₹1; STCG ₹2 lakh; LTCG ₹5 lakh with a ₹2 lakh short-term loss. Every page agrees; at ₹20 lakh the
 //   figures are also worked out from the site's own rates (TB.tax.SPECIAL, TB.tax.L.cess). Then sweeps of ₹0 to ₹6 lakh
-//   in ₹5,000 steps (LTCG and STCG at ₹20 lakh, LTCG at ₹10 lakh, across the ₹12 lakh rebate line): tax never falls,
+//   in ₹5,000 steps (LTCG and STCG at ₹20 lakh, LTCG at ₹10 lakh, across the rebate line): tax never falls,
 //   and every page agrees at every step.
 // Known bugs are reported as SKIP with a FIXME and don't fail the run (pattern of tests/regime_crosscheck.js); once
 // fixed, the test says so and the FIXME entry should be removed.
@@ -37,10 +39,12 @@ const { chromium } = require("playwright");
 const serve = require("./serve");
 
 const TODAY = new Date("2026-12-18T12:00:00+05:30");   // tax year 2026-27, whatever the real clock or TB_TODAY says
-const INCOMES = [0, 1000000, 2000000, 6000000];
-const MAIN = 2000000;                                   // the income for the absolute figures and the sweeps
-const REB = 1000000;                                    // an income in the rebate zone, for a second long-term sweep
+const SURCH = 6000000;                                  // an income with surcharge (over the ₹50 lakh line)
 const SWEEP = []; for (let g = 0; g <= 600000; g += 5000) SWEEP.push(g);
+// Set from the site's figures once the first page is open: the income for the absolute figures and the sweeps (over the
+// rebate limit, so no rebate, and under the surcharge line with the largest gain), and one in the rebate zone (under
+// the limit, so the sweep's gains carry it across the line), for a second long-term sweep.
+let MAIN, REB, INCOMES;
 
 // Known bugs: check key -> note. The check still runs; a pass prints "FIXED?" so the entry can go.
 const FIXME = {
@@ -189,10 +193,13 @@ const PAGES = {
     const p = await open("share-capital-gains-calculator/");
     K = await p.evaluate(() => {
       const r = {}; TB.tax.SPECIAL.forEach((s) => { r[s.key] = s.rate; });
-      return { ex: TB.tax.L.ltcgExempt, exEq: TB.eq.EXEMPT, lt: r.ltcg112a, st: r.stcg111a, cess: TB.tax.L.cess, std: TB.tax.L.stdNew };
+      return { ex: TB.tax.L.ltcgExempt, exEq: TB.eq.EXEMPT, lt: r.ltcg112a, st: r.stcg111a, cess: TB.tax.L.cess, std: TB.tax.L.stdNew,
+        upto: TB.tax.rebateFor(TB.tax.YEAR).upto, basic: TB.tax.slabsFor("new", 35, true, TB.tax.YEAR)[0].to };
     });
     await p.close();
   }
+  MAIN = K.upto + 800000; REB = K.upto - 200000; INCOMES = [0, REB, MAIN, SURCH];
+  if (!(MAIN + SWEEP[SWEEP.length - 1] < 5e6 && REB > K.basic && REB + SWEEP[SWEEP.length - 1] > K.upto)) throw new Error("income levels out of their zones");
   check("one exemption|TB.tax.L.ltcgExempt = TB.eq.EXEMPT", K.ex === K.exEq, "tax.js says " + inr(K.ex) + ", eq-common.js says " + inr(K.exEq));
 
   const CASES = [
@@ -245,10 +252,11 @@ const PAGES = {
   for (const [name, w] of Object.entries(want))
     check("from the rates|" + name, at(name) === w, inr(MAIN) + " income, " + name + ": " + ref + " says " + inr(at(name)) + ", wanted " + inr(w) +
       " (exemption " + inr(K.ex) + ", " + K.lt * 100 + "% / " + K.st * 100 + "%, " + K.cess * 100 + "% cess)");
-  // ₹0 income: the ₹4 lakh basic exemption (new regime) is used against the gains first, so ₹5 lakh LTCG and ₹2 lakh STCG are free
-  for (const name of ["LTCG ₹5 lakh", "STCG ₹2 lakh"]) {
-    const v = got[ref][scen.findIndex((s) => s.inc === 0 && s.name === name)];
-    check("no income: basic exemption used|" + name, v === 0, "₹0 income, " + name + ": " + inr(v) + ", wanted ₹0");
+  // ₹0 income: the basic exemption (new regime, ₹4 lakh in 2026-27) is used against the gains first, so ₹5 lakh LTCG
+  // (less the yearly exemption) and ₹2 lakh STCG are free while they fit inside it; anything over it pays its rate plus cess
+  for (const [name, taxed, rate] of [["LTCG ₹5 lakh", Math.max(0, 500000 - K.ex), K.lt], ["STCG ₹2 lakh", 200000, K.st]]) {
+    const v = got[ref][scen.findIndex((s) => s.inc === 0 && s.name === name)], w = Math.round(Math.max(0, taxed - K.basic) * rate * c);
+    check("no income: basic exemption used|" + name, v === w, "₹0 income, " + name + ": " + inr(v) + ", wanted " + inr(w) + " (basic exemption " + inr(K.basic) + ")");
   }
 
   // ---- 3. sweeps: tax never falls as the gain rises, and every page agrees at every step

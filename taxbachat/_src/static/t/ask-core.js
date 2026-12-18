@@ -415,16 +415,17 @@
     var isOther = n.business || n.taxable;
     var ded = 0, used = [], d80note = "";
     if (n.fullSec === "80c" && !n.c80) n.c80 = TB.tax.L.c80;
-    if (n.fullSec === "80d" && !n.d80) n.d80 = 25000;
+    if (n.fullSec === "80d" && !n.d80) n.d80 = TB.tax.L.d80;
     if (/^80ccd|^nps/.test(n.fullSec || "") && !n.nps) n.nps = TB.tax.L.nps1b;
     if (n.ded) { ded += n.ded; used.push("deductions of " + inr(n.ded)); }
     if (n.c80) { ded += Math.min(n.c80, TB.tax.L.c80); used.push("80C " + inr(Math.min(n.c80, TB.tax.L.c80))); }
     if (n.nps) { ded += Math.min(n.nps, TB.tax.L.nps1b); used.push("NPS " + inr(Math.min(n.nps, TB.tax.L.nps1b))); }
     if (n.d80) {
-      var d80cap = age >= 60 ? 50000 : 25000, parentsQ = /\bparents?\b|\bmother\b|\bfather\b|\bmaa\b|\bpapa\b/.test(low);
-      if (parentsQ) d80cap += /\bsenior|\b(?:6\d|7\d|8\d) ?(?:years?|yrs?)\b/.test(low) ? 50000 : 25000;
+      var d80lo = TB.tax.L.d80, d80hi = TB.tax.L.d80Senior;
+      var d80cap = age >= 60 ? d80hi : d80lo, parentsQ = /\bparents?\b|\bmother\b|\bfather\b|\bmaa\b|\bpapa\b/.test(low);
+      if (parentsQ) d80cap += /\bsenior|\b(?:6\d|7\d|8\d) ?(?:years?|yrs?)\b/.test(low) ? d80hi : d80lo;
       ded += Math.min(n.d80, d80cap); used.push("80D " + inr(Math.min(n.d80, d80cap)));
-      d80note = age ? "" : " No age was given, so the 80D limit for you and your family is taken as ₹25,000 (₹50,000 from age 60" + (parentsQ ? "; parents have a separate limit, ₹25,000 or ₹50,000 if senior" : "") + ").";
+      d80note = age ? "" : " No age was given, so the 80D limit for you and your family is taken as " + inr(d80lo) + " (" + inr(d80hi) + " from age 60" + (parentsQ ? "; parents have a separate limit, " + inr(d80lo) + " or " + inr(d80hi) + " if senior" : "") + ").";
     }
     if (n.homeint) { ded += Math.min(n.homeint, TB.tax.L.home24b); used.push("home-loan interest " + inr(Math.min(n.homeint, TB.tax.L.home24b))); }
     if (n.eduint) { ded += n.eduint; used.push("education-loan interest " + inr(n.eduint)); }

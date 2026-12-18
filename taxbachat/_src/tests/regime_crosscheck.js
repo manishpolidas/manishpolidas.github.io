@@ -9,11 +9,14 @@
 //   income-tax-on-salary       the hub's salary calculator (spg-calc.js), typed in
 //   income-tax-on-*-salary     the static table (data-spg) and the prefilled calculator of each salary page whose
 //                              salary is one of the gross values below
+// The gross values around the nil-tax line are worked out from static/tax.js as the page loads it (rebateFor().upto +
+// TB.tax.L.stdNew, reliefEnd()), so after a Budget they still sit on the line, just over it, inside the marginal-relief
+// zone and above it; the surcharge points (₹50 lakh and up) are fixed.
 // Checks, for each gross value: every page agrees; absolute values only where they follow from the site's own limits
 // (TB.tax.L: stdNew, rebateNew, cess). Then: new-regime tax never falls as gross rises in ₹1,000 steps from ₹5 lakh
 // to ₹30 lakh (every page above, all 2,501 steps), take-home on the in-hand calculator never falls over the same
-// sweep, and with ₹1.5 lakh of 80C, old-vs-new names the same cheaper regime (and old-regime tax) as the income tax
-// calculator and the salary pages.
+// sweep, and with the full 80C limit (TB.tax.L.c80), old-vs-new names the same cheaper regime (and old-regime tax) as
+// the income tax calculator and the salary pages.
 // Known bugs are reported as SKIP with a FIXME and don't fail the run (pattern of tests/date_edges.js); once fixed,
 // the test says so and the FIXME entry should be removed.
 //   node taxbachat/_src/tests/regime_crosscheck.js      (build first)
@@ -23,9 +26,19 @@ const serve = require("./serve");
 
 const SITE = path.join(__dirname, "..", "..");
 const TODAY = new Date("2026-12-18T12:00:00+05:30");   // tax year 2026-27, whatever the real clock or TB_TODAY says
-const GROSS = [775000, 1275000, 1276000, 1300000, 1500000, 5000000, 6000000, 10000000, 25000000, 60000000];
+// The gross values: set from the site's figures once the first page is open (see grossPoints()).
+let GROSS, C80;
+const SURCHARGE_POINTS = [5000000, 6000000, 10000000, 25000000, 60000000];   // ₹50 lakh line and above
+// From tax.js: nil = the largest gross with nil tax (rebate limit + standard deduction, ₹12,75,000 in 2026-27);
+// end = the gross where the rebate's marginal relief runs out (₹13,45,588). Points: well below the line (₹7,75,000),
+// on it, ₹1,000 over it, inside the relief zone (₹13,00,000) and in the slabs above it (₹15,00,000).
+function grossPoints(F) {
+  const nil = F.rebateUpto + F.L.stdNew, end = F.reliefEnd + F.L.stdNew;
+  const above = Math.ceil(end / 100000) * 100000 + 100000;
+  if (!(nil + 25000 < end)) throw new Error("the marginal-relief zone is under ₹25,000 wide: pick a new point inside it");
+  return [nil - 500000, nil, nil + 1000, nil + 25000, above, ...SURCHARGE_POINTS];
+}
 const SWEEP = []; for (let g = 500000; g <= 3000000; g += 1000) SWEEP.push(g);
-const C80 = 150000;
 const SAL_PAGE = (g) => "income-tax-on-" + (g >= 1e7 ? +(g / 1e7).toFixed(2) + "-crore" : String(+(g / 1e5).toFixed(2)).replace(".", "-") + "-lakh") + "-salary/";
 
 // Known bugs: check key -> note. The check still runs; a pass prints "FIXED?" so the entry can go.
@@ -144,9 +157,14 @@ function staticPage(rel) {
   // ---- 1. every page, every gross value and the sweep, salary only; and with 80C where a page takes it
   const got = {}, got80 = {}, sweep = {};
   let L;
+  {
+    const p = await open("income-tax-calculator/");
+    const F = await p.evaluate(() => ({ L: TB.tax.L, rebateUpto: TB.tax.rebateFor(TB.tax.YEAR).upto, reliefEnd: TB.tax.reliefEnd(TB.tax.YEAR) }));
+    await p.close();
+    L = F.L; C80 = L.c80; GROSS = grossPoints(F);
+  }
   for (const [rel, fn] of Object.entries(PAGES)) {
     const p = await open(rel);
-    if (!L) L = await p.evaluate(() => TB.tax.L);
     got[rel] = await p.evaluate(`(${fn})(${JSON.stringify(GROSS)}, 0)`);
     sweep[rel] = await p.evaluate(`(${fn})(${JSON.stringify(SWEEP)}, 0)`);
     if (["income-tax-calculator/", "old-vs-new/", "income-tax-on-salary/"].includes(rel))
@@ -191,7 +209,7 @@ function staticPage(rel) {
   for (const g of GROSS.filter((x) => x <= zeroUpTo)) {
     check("nil up to std + rebate|" + inr(g), at(got[ref], g).nw === 0, inr(g) + " gross: " + inr(at(got[ref], g).nw) + ", wanted ₹0 (up to " + inr(zeroUpTo) + ")");
   }
-  const g1 = 1276000, over = g1 - zeroUpTo;    // marginal relief: tax is the income over ₹12 lakh, plus cess
+  const g1 = zeroUpTo + 1000, over = g1 - zeroUpTo;    // marginal relief: tax is the income over the rebate limit, plus cess
   check("marginal relief|" + inr(g1), at(got[ref], g1).nw === Math.round(over * (1 + L.cess)),
     inr(g1) + " gross: " + inr(at(got[ref], g1).nw) + ", wanted " + inr(Math.round(over * (1 + L.cess))) + " (" + inr(over) + " over the line plus " + L.cess * 100 + "% cess)");
 
@@ -216,7 +234,7 @@ function staticPage(rel) {
       " (tax " + inr(prev.takeTax) + " → " + inr(first.takeTax) + ")");
   }
 
-  // ---- 4. ₹1.5 lakh 80C, old regime: old-vs-new's verdict (and old-regime tax) matches the income tax calculator
+  // ---- 4. the full 80C limit (₹1.5 lakh), old regime: old-vs-new's verdict (and old-regime tax) matches the income tax calculator
   const t80 = [];
   for (const g of GROSS) {
     const a = at(got80[ref], g);
@@ -245,7 +263,7 @@ function staticPage(rel) {
   Object.keys(FIXME).filter((k) => !seen.has(k)).forEach((k) => console.log("FIXME entry matches no check (remove it): " + k));
   if (process.argv.includes("-v")) {
     console.log("\nNew-regime tax, salary only:\n  " + table.join("\n  "));
-    console.log("\nWith ₹1.5 lakh 80C (income-tax-calculator):\n  " + t80.join("\n  "));
+    console.log("\nWith " + inr(C80) + " 80C (income-tax-calculator):\n  " + t80.join("\n  "));
     console.log("\nSalary pages compared: " + salPages.join(", "));
   }
   console.log(`regime cross-check: ${Object.keys(PAGES).length} pages + ${salPages.length} salary pages, ${GROSS.length} gross values, ` +

@@ -57,22 +57,32 @@ const HRA = [
 ];
 // Deduction cases at ₹15 lakh, basic ₹6 lakh. epf = own PF (80C), c80 = other 80C items, n1b = own NPS,
 // enps = employer NPS, d80s / d80p = premiums for self and parents, age = own age, psen = a parent 60+.
-const B = { sal: 1500000, basic: 600000 };
-const DED = [
-  { id: "C1 80C ₹3 lakh: EPF + PPF + ELSS", ...B, epf: 72000, c80: 228000 },
-  { id: "C2 80C ₹3 lakh in one item", ...B, c80: 300000 },
-  { id: "C3 80C ₹3 lakh, all EPF", ...B, epf: 300000 },
-  { id: "D1 80D self ₹30,000", ...B, d80s: 30000 },
-  { id: "D2 80D self ₹20,000 + parents ₹30,000", ...B, d80s: 20000, d80p: 30000 },
-  { id: "D3 80D senior parents ₹60,000", ...B, d80s: 30000, d80p: 60000, psen: true },
-  { id: "D4 80D senior self ₹60,000 (age 62)", ...B, d80s: 60000, age: 62 },
-  { id: "D5 80D senior self and parents", ...B, d80s: 60000, d80p: 70000, psen: true, age: 65 },
-  { id: "N1 own NPS ₹60,000", ...B, n1b: 60000 },
-  { id: "N2 employer NPS ₹1 lakh (10% / 14% of basic)", ...B, enps: 100000 },
-  { id: "N3 employer NPS ₹50,000, under both limits", ...B, enps: 50000 },
-  { id: "A1 everything", ...B, epf: 72000, c80: 228000, n1b: 60000, enps: 100000, d80s: 30000, d80p: 60000, psen: true },
-  { id: "A2 everything, high pay", sal: 4000000, basic: 1600000, epf: 192000, c80: 150000, n1b: 50000, enps: 300000, d80s: 25000, d80p: 50000, psen: true }
-];
+// The amounts are set from the limits in static/tax.js (TB.tax.L, read from the page), so after a Budget each case still
+// sits where it says: over a cap, under it or at it. In 2026-27: 80C ₹3 lakh (twice the limit), 80D self ₹30,000 /
+// ₹20,000, parents ₹30,000, seniors ₹60,000 and ₹70,000, own NPS ₹60,000, employer NPS ₹1 lakh / ₹50,000 / ₹3 lakh.
+function dedCases(L) {
+  const inr = (n) => "₹" + Math.round(n).toLocaleString("en-IN");
+  const B = { sal: 1500000, basic: 600000 }, epf = Math.round(0.12 * B.basic);
+  const c80x2 = 2 * L.c80, d80o = L.d80 + 5000, d80u = L.d80 - 5000, srO = L.d80Senior + 10000, srO2 = L.d80Senior + 20000, n1bO = L.nps1b + 10000;
+  const enpsHi = (b, by) => Math.round(Math.max(L.enpsOld, L.enpsNew) * b) + by, enpsLo = Math.round(Math.min(L.enpsOld, L.enpsNew) * B.basic) - 10000;
+  const H = { sal: 4000000, basic: 1600000 };
+  return [
+    { id: "C1 80C " + inr(c80x2) + ": EPF + PPF + ELSS", ...B, epf, c80: c80x2 - epf },
+    { id: "C2 80C " + inr(c80x2) + " in one item", ...B, c80: c80x2 },
+    { id: "C3 80C " + inr(c80x2) + ", all EPF", ...B, epf: c80x2 },
+    { id: "D1 80D self " + inr(d80o), ...B, d80s: d80o },
+    { id: "D2 80D self " + inr(d80u) + " + parents " + inr(d80o), ...B, d80s: d80u, d80p: d80o },
+    { id: "D3 80D senior parents " + inr(srO), ...B, d80s: d80o, d80p: srO, psen: true },
+    { id: "D4 80D senior self " + inr(srO) + " (age 62)", ...B, d80s: srO, age: 62 },
+    { id: "D5 80D senior self and parents", ...B, d80s: srO, d80p: srO2, psen: true, age: 65 },
+    { id: "N1 own NPS " + inr(n1bO), ...B, n1b: n1bO },
+    { id: "N2 employer NPS " + inr(enpsHi(B.basic, 16000)) + " (over 10% / 14% of basic)", ...B, enps: enpsHi(B.basic, 16000) },
+    { id: "N3 employer NPS " + inr(enpsLo) + ", under both limits", ...B, enps: enpsLo },
+    { id: "A1 everything", ...B, epf, c80: c80x2 - epf, n1b: n1bO, enps: enpsHi(B.basic, 16000), d80s: d80o, d80p: srO, psen: true },
+    { id: "A2 everything, high pay", ...H, epf: Math.round(0.12 * H.basic), c80: L.c80, n1b: L.nps1b, enps: enpsHi(H.basic, 76000), d80s: L.d80, d80p: L.d80Senior, psen: true }
+  ];
+}
+let DED;
 const KEYS = ["epf", "c80", "n1b", "enps", "d80s", "d80p", "psen", "age", "hra", "rent"];
 
 // ---- page adapters, run in the page. Each takes a case and returns what the page reports:
@@ -191,7 +201,7 @@ const PAGES = {
   }` },
   "health-insurance-80d-calculator/": { has: ["d80s", "d80p", "psen", "age"], only: true, fn: `(c) => {
     const F = document.getElementById("tf"), v = TB.T.read(F);
-    const o = { pself: c.d80s || 0, ppar: c.d80p || 0, selfsr: (c.age || 0) >= 60, parsr: !!c.psen, age: c.age || 0, inc: c.sal - 50000 };
+    const o = { pself: c.d80s || 0, ppar: c.d80p || 0, selfsr: (c.age || 0) >= 60, parsr: !!c.psen, age: c.age || 0, inc: c.sal - TB.tax.L.stdOld };
     Object.assign(v, o); for (const k in o) v._given[k] = !!o[k];
     const r = TB.calc["health-insurance-80d-calculator"](v);
     return r.empty ? { empty: r.emptySub } : { d80s: r.n.dS, d80p: r.n.dP };
@@ -246,6 +256,7 @@ const PAGES = {
     return KEYS.every((k) => !c[k] || P.has.includes(k));
   };
   const L = await (await open("income-tax-calculator/")).evaluate(() => TB.tax.L);
+  DED = dedCases(L);
   const log = [];
 
   // ---- 1. HRA. Reference: hra-calculator; expected value: the statute's least of three (and ₹0 when basic is 0).

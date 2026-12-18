@@ -7,8 +7,7 @@
 The single sources, read here rather than typed out again:
   - static/tax.js: TB.tax.L (standard deductions, 80C, 80CCD(1B), 80D, 80TTB, LTCG exemption, rebate limits), the
     new-regime slabs (TB.tax.slabsFor) and rebate (TB.tax.rebateFor) for config.TAX_YEAR, the special rates
-    (TB.tax.SPECIAL: 12.5% LTCG, 20% STCG), and the old-regime rebate (the literal in baseTax(), the one figure
-    tax.js does not export);
+    (TB.tax.SPECIAL: 12.5% LTCG, 20% STCG), and the old-regime rebate (TB.tax.L.rebateOldMax);
   - config.py: TOP_RATE (30% slab plus cess), the rate a break's saving assumes (build.py fills it in).
   - derived: the nil-tax salary in the new regime, rebate limit plus standard deduction (₹12.75 lakh).
 The 1 February Budget can change any of these. The test scans tools/*.py (tools/_hi_ui.py included), data/*.py and
@@ -74,8 +73,7 @@ def figures():
     for k, label in [("ltcg112a", "LTCG rate 112A"), ("ltcg112", "LTCG rate 112"), ("stcg111a", "STCG rate 111A")]:
         add(sp[k], "SPECIAL." + k + " (" + label + ")")
         add(round(sp[k] * 100, 6), "SPECIAL." + k + " as a percent (" + label + ")")
-    m = re.search(r"Math\.max\(0, tax - (\d+)\)", open(tax_js, encoding="utf-8").read())
-    add(int(m.group(1)), "old-regime rebate (tax.js baseTax)")
+    add(L["rebateOldMax"], "TB.tax.L.rebateOldMax (old-regime rebate)")
     add(C.TOP_RATE, "config.TOP_RATE")
     add(d["rebate"]["upto"] + L["stdNew"], "nil-tax salary, new regime (rebateNew + stdNew)")
     if d["year"] != C.TAX_YEAR:

@@ -639,7 +639,7 @@
     row("relief-funds-80g", "Relief funds (80G, 100%)", g100, g100, 0);
     row("political-donations-80ggc", "Political parties (80GGC)", ggc, ggc, 0);
     if (g50 > q50) bad("donations to most charities count only up to 10% of your income after other deductions (" + M(0.1 * agti) + "), and then half of that.");
-    if (g50 || g100) good("each 80G donation needs Form 10BE from the charity, under your PAN.");
+    if (g50 || g100) good("each 80G donation needs Form 114 (once Form 10BE) from the charity, under your PAN.");
     if (r.b("gcash")) bad("a cash donation over ₹2,000 gets nothing under 80G, and political donations in cash get nothing at all.");
 
     var g80all = g80 + g100 + ggc;

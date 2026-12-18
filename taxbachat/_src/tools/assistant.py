@@ -423,7 +423,7 @@ Q("edu-loan", "deductions", "Is education loan interest deductible?",
   "education loan tax saving"], kw="education loan 80e", s=["itd"])
 Q("donations", "deductions", "How are donations deducted under 80G?",
   "In the old regime, donations to registered charities come off income: for most, half of what you give, counting gifts up to 10% "
-  "of your income, and all of it for some funds such as PM CARES. A cash gift over ₹2,000 gets nothing, and you need Form 10BE.",
+  "of your income, and all of it for some funds such as PM CARES. A cash gift over ₹2,000 gets nothing, and you need the charity’s Form 114 (once Form 10BE).",
   br=["donations-80g", "relief-funds-80g"], alt=["80g donation", "donation tax benefit", "charity donation deduction"], kw="80g donation charity", s=["itd"])
 Q("80tta", "deductions", "Is savings account interest taxable?",
   "Yes, it is added to your income, but up to ₹10,000 a year of savings interest comes off in the old regime (80TTA), unless you are "
@@ -793,6 +793,67 @@ Q("what-is-this", "misc", "What can Ask TaxBachat do?",
   "to hand your question to Claude or ChatGPT.",
   alt=["help", "how does this work", "what can i ask", "hi", "hello", "namaste"], kw="help hello hi about", s=["itd"])
 
+Q("vrs-retrenchment", "salary", "Is VRS or retrenchment compensation taxable?",
+  "Compensation under a voluntary retirement scheme is tax-free up to ₹5 lakh, once in a lifetime, in both regimes. Compensation when "
+  "you are laid off is tax-free up to the lower of ₹5 lakh and 15 days’ average pay for each year of service, in both regimes.",
+  br=["voluntary-retirement-compensation", "retrenchment-compensation"], tl=["full-and-final-settlement-calculator"],
+  alt=["vrs compensation tax", "voluntary retirement tax free", "retrenchment compensation tax", "layoff compensation taxable",
+       "vrs ka paisa tax free hai", "severance pay tax"], kw="vrs voluntary retirement retrenchment layoff severance compensation", s=["itd"])
+Q("tax-free-receipts", "misc", "Are scholarships, Agniveer Seva Nidhi or accident compensation taxable?",
+  "Several receipts are tax-free. A scholarship granted to meet the cost of education is fully tax-free, whoever pays it. For Agniveers, "
+  "the Seva Nidhi paid out after four years is tax-free. From 2026-27, interest a Motor Accident Claims Tribunal awards on compensation "
+  "is tax-free, with no TDS. Government compensation for a disaster such as a flood, cyclone or earthquake is tax-free, and so are "
+  "pensions for gallantry awards and the disability pension of forces personnel invalided out because of their service.",
+  br=["scholarships", "agniveer-corpus-fund", "mact-interest", "disaster-compensation", "gallantry-and-disability-pensions"],
+  tl=["income-heads-finder"],
+  alt=["is scholarship taxable", "scholarship tax free", "agniveer seva nidhi tax", "agniveer corpus fund tax", "mact interest taxable",
+       "accident claim interest tax", "flood compensation taxable", "disability pension tax free", "gallantry award pension tax",
+       "scholarship par tax lagta hai"], kw="scholarship agniveer seva nidhi mact accident claim disaster flood gallantry disability pension tax-free", s=["itd"])
+Q("sikkim-tribal", "misc", "Do Sikkimese people and Scheduled Tribe members in the North-East pay income tax?",
+  "A Sikkimese individual pays no income tax on income from a source in Sikkim, or on dividends and interest on securities. A member of "
+  "a Scheduled Tribe living in Arunachal Pradesh, Manipur, Mizoram, Nagaland, Tripura, specified tribal areas of Assam and Meghalaya, or "
+  "Ladakh pays no tax on income from there, or on dividends and interest on securities.",
+  br=["sikkim-income-exemption", "scheduled-tribe-exemption"],
+  alt=["sikkim income tax exemption", "scheduled tribe income tax", "st exemption income tax north east", "ladakh tribal income tax"],
+  kw="sikkim sikkimese scheduled tribe st north east ladakh exemption", s=["itd"])
+Q("small-savings-old", "invest", "Is Mahila Samman, PMVVY or tax-free bond income taxable?",
+  "Mahila Samman Savings Certificate interest was always taxable and never counted for 80C; it took new money only until 31 March 2025. "
+  "The PMVVY pension, from the LIC scheme closed to new buyers on 31 March 2023, is taxable. Interest on tax-free bonds from public-sector "
+  "companies such as NHAI, REC, PFC and IRFC is fully tax-free in both regimes, even bought on the stock exchange; gains on selling them are taxed.",
+  br=["mahila-samman-savings-certificate", "pradhan-mantri-vaya-vandana-yojana", "tax-free-bonds"],
+  tl=["deposit-interest-tax-calculator", "nsc-calculator", "kvp-calculator"],
+  alt=["mahila samman certificate interest taxable", "mahila samman savings certificate tax", "pmvvy pension taxable",
+       "vaya vandana tax", "tax free bonds interest", "nhai tax free bond", "mahila samman par tax"],
+  kw="mahila samman mssc pmvvy vaya vandana tax-free bonds nhai rec pfc irfc", s=["itd"])
+Q("employer-allowances", "salary", "Are uniform, phone bill and transport allowances tax-free?",
+  "What you actually spend on a uniform your job needs is tax-free in the old regime. Phone bills, mobile included, that your employer "
+  "pays or repays for official use and against the bills are not a taxable perk, in either regime; the rule does not name broadband, so ask "
+  "payroll about an internet bill. Transport allowance is tax-free, up to ₹15,000 a month in metro cities and ₹8,000 elsewhere, only for "
+  "employees with certain disabilities. The old ₹15,000 tax-free medical reimbursement ended in 2018-19.",
+  br=["uniform-allowance", "phone-and-internet-bills", "transport-allowance-for-employees-with-a-disability", "medical-reimbursement-15000"],
+  tl=["employer-perks-tax-checker", "salary-structure-optimiser"],
+  alt=["uniform allowance taxable", "phone bill reimbursement tax", "mobile bill reimbursement taxable", "internet allowance tax",
+       "transport allowance exemption", "medical reimbursement 15000", "conveyance allowance tax free"],
+  kw="uniform phone mobile internet broadband transport conveyance medical reimbursement allowance", s=["itd"])
+Q("reverse-mortgage", "invest", "Is money from a reverse mortgage taxable?",
+  "No. If you are 60 or over and own your home, a reverse mortgage pays you a monthly sum or a lump sum against it. What you receive is "
+  "a loan, so it isn’t taxed, and pledging the house isn’t a sale.",
+  br=["reverse-mortgage"], alt=["reverse mortgage tax", "reverse mortgage income taxable", "senior citizen reverse mortgage"],
+  kw="reverse mortgage senior home loan", s=["itd"])
+Q("royalty", "biz", "Is there a deduction for book or patent royalty?",
+  "In the old regime, a resident author can deduct up to ₹3 lakh a year of royalty from a literary, artistic or scientific book, and a "
+  "resident individual who holds an Indian patent as its inventor can deduct up to ₹3 lakh a year of royalty from it.",
+  br=["royalty-for-authors", "patent-royalty"], tl=["income-heads-finder"],
+  alt=["author royalty tax", "book royalty deduction", "patent royalty deduction", "80qqb", "80rrb"],
+  kw="royalty author book patent inventor 80qqb 80rrb", s=["itd"])
+Q("other-gaps", "deductions", "Can I claim an uninsured senior’s medical bills, or extra pay for new employees?",
+  "If you, your spouse or your parents are 60 or older and have no health insurance, medical bills up to ₹50,000 a year count under 80D "
+  "in place of premiums. A business that needs a tax audit and adds employees earning up to ₹25,000 a month can deduct an extra 30% of "
+  "their pay for three years, in either regime.",
+  br=["medical-bills-of-an-uninsured-senior", "new-employee-deduction"], tl=["health-insurance-80d-calculator"],
+  alt=["medical bills senior citizen 80d no insurance", "parents medical expenses without insurance", "80jjaa new employee deduction",
+       "additional employee cost deduction"], kw="uninsured senior medical bills 80d 80jjaa new employees", s=["itd"])
+
 Q("chit-fund-tax", "invest", "Is chit fund income taxable?",
   "Not safely tax-free. Add up what you paid in and what you received (the prize and any dividends); the cautious way is to report any net "
   "gain as income from other sources. Tribunals have taken both views on whether the dividend is taxable, and we found no ruling that settles "
@@ -824,6 +885,8 @@ def _curly(x):
         return {k: _curly(v) for k, v in x.items()}
     return x
 
+
+ASK_COVERAGE_SKIP_TOPICS = set()  # topics whose guides need no curated answer; keep short and explicit
 
 CHIPS = ["tax-free-12-lakh", "regime-choose", "hra-how", "80c", "shares-tax", "belated", "gratuity", "crypto", "advance-tax", "nri-status"]
 
@@ -882,6 +945,11 @@ def _data(ui):
         qa.append(dict(id=q["id"], c=q["c"], q=q["q"], a=q["a"].replace("{nb}", str(len(breaks))), br=q["br"], tl=q["tl"], pg=q["pg"], alt=q["alt"], kw=q["kw"],
                        s=src[:3]))
     assert len(qa) >= 80, f"assistant: only {len(qa)} curated questions"
+    # Warning only: guides that no curated answer links to.
+    linked = {s for q in _QA for s in q["br"]}
+    skip = {b["slug"] for b in ui.BR if b["topic"] in ASK_COVERAGE_SKIP_TOPICS}
+    gaps = sorted(have_b - linked - skip)
+    print(f"Ask coverage: {len(gaps)} guides without an answer" + (": " + ", ".join(gaps) if gaps else ""))
     for c in CHIPS:
         assert c in ids, c
     return _curly(dict(

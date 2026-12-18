@@ -261,7 +261,7 @@ def tools(ui):
                 "loses a month of their worth. Investments for 80C and NPS can wait until 31 March, but not later.",
                 "<b>Not telling your employer.</b> Declare rent, investments and premiums to payroll so less tax is "
                 "cut each month. Anything missed can still go in your return.",
-                "<b>Claiming without papers.</b> Keep receipts, certificates and Form 10BE for donations: claims are "
+                "<b>Claiming without papers.</b> Keep receipts, certificates and Form 114 (once Form 10BE) for donations: claims are "
                 "matched against your employer’s records and the AIS."])),
             ("Questions", ui.faq([
                 ("Does this send my answers anywhere?", "No. The sums run in your browser and your answers stay "

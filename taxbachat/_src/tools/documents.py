@@ -371,7 +371,7 @@ def tools(ui):
         ("e80", "Savings and deductions", "Education-loan interest certificate", "Your lender.",
          "Only the interest counts, for up to eight years; there is no upper limit.", "education-loan-interest-80e", ["e80"]),
         ("g80", "Giving", "Donation receipts: the charity’s name, address, PAN and 80G registration number, your PAN, the amount and how you paid", "The charity.",
-         "Ask for the Form 10BE certificate. Cash over ₹2,000 gets no deduction.", "donations-80g", ["g80"]),
+         "Ask for the Form 114 certificate (once Form 10BE). Cash over ₹2,000 gets no deduction.", "donations-80g", ["g80"]),
         ("polit", "Giving", "Receipt from the political party and proof of non-cash payment", "The party.",
          "", "political-donations-80ggc", ["polit"]),
         ("int", "Other income", "Interest certificates: savings, fixed and recurring deposits, post office, bonds", "Your bank’s website or app; the post office passbook.",

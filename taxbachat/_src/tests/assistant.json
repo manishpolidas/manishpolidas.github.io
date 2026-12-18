@@ -381,6 +381,38 @@
   {
    "name": "QA G10: 20 lakh salary 80d 40000 old regime",
    "eval": "A(\"20 lakh salary 80d 40000 old regime\",{\"tax\": {\"ded\": 25000}})"
+  },
+  {
+   "name": "Coverage: scholarship",
+   "eval": "A(\"is scholarship taxable\",{\"intent\": \"qa\", \"qa\": \"tax-free-receipts\", \"br\": [\"scholarships\"]})"
+  },
+  {
+   "name": "Coverage: Agniveer",
+   "eval": "A(\"agniveer seva nidhi tax\",{\"intent\": \"qa\", \"qa\": \"tax-free-receipts\", \"br\": [\"agniveer-corpus-fund\"]})"
+  },
+  {
+   "name": "Coverage: Mahila Samman",
+   "eval": "A(\"mahila samman certificate interest taxable\",{\"intent\": \"qa\", \"qa\": \"small-savings-old\", \"br\": [\"mahila-samman-savings-certificate\"]})"
+  },
+  {
+   "name": "Coverage: uniform allowance",
+   "eval": "A(\"uniform allowance taxable\",{\"intent\": \"qa\", \"qa\": \"employer-allowances\", \"br\": [\"uniform-allowance\"]})"
+  },
+  {
+   "name": "Regression: 80c unchanged",
+   "eval": "A(\"what investments count for 80C\",{\"intent\": \"qa\", \"qa\": \"80c\", \"br\": [\"section-80c\", \"ppf\"]})"
+  },
+  {
+   "name": "Regression: gratuity unchanged",
+   "eval": "A(\"how much gratuity is tax free\",{\"intent\": \"qa\", \"qa\": \"gratuity\", \"br\": [\"gratuity\"]})"
+  },
+  {
+   "name": "Coverage: VRS answer links the full and final calculator",
+   "eval": "(function(){var r=TB.ask.answer('VRS compensation tax');return r.qa&&r.qa.id==='vrs-retrenchment'&&TB.ask.qa(r.qa.id).tl.indexOf('full-and-final-settlement-calculator')>=0&&r.breaks.some(function(b){return b.slug==='voluntary-retirement-compensation'})||JSON.stringify(r.qa&&r.qa.id)})()"
+  },
+  {
+   "name": "80G answer names Form 114",
+   "eval": "(function(){var r=TB.ask.answer('80g form');return r.qa&&r.qa.id==='donations'&&TB.ask.qa(r.qa.id).a.indexOf('Form 114')>=0||JSON.stringify(r.qa&&r.qa.id)})()"
   }
  ]
 }

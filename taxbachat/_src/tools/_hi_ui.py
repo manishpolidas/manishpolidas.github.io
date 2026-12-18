@@ -1,7 +1,7 @@
 """Hindi strings for the Hindi calculator pages at hi/<slug>/ (see calc_hi.py).
 
 One table serves two jobs: build.py runs it over the page's HTML so labels, hints and buttons are in Hindi before any
-script runs, and static/hi.js runs the same table over what the calculator writes (verdicts, rows, notes), so the
+script runs, and static/hi.js (build.py writes the table into it, one cached file for every Hindi page) runs the same table over what the calculator writes (verdicts, rows, notes), so the
 calculation code is untouched and every number is the one the English page works out. Numbers keep Latin digits and
 Indian grouping (₹12,00,000). Text with no entry stays in English; tests/hindi.json lists what must be covered.
 Terms follow tools/_lang_hi.py. The translations are not yet checked by a Hindi-speaking reader.
@@ -731,6 +731,52 @@ E.update({
     "Dark theme": "गहरा थीम", "Look": "रूप", "Choose a look": "रूप चुनें", "Classic": "क्लासिक", "Calm fintech": "शांत फ़िनटेक",
     "Bold editorial": "बोल्ड एडिटोरियल", "Soft cards": "नरम कार्ड", "Tax year for the calculators": "कैलकुलेटर के लिए कर वर्ष",
 })
+# ---- site menu and footer link lists (build.py menu_links() and footer(); topic and reader names from config.py)
+E.update({
+    "Tax breaks": "कर छूटें", "All breaks, with filters": "सभी छूटें, फ़िल्टर के साथ", "A to Z": "A से Z",
+    "By state": "राज्य के हिसाब से", "Old to new section finder": "पुरानी से नई धारा खोजें",
+    "All calculators": "सभी कैलकुलेटर", "Old vs new regime": "पुरानी बनाम नई व्यवस्था",
+    "Salary tax-saving simulator": "वेतन पर कर-बचत सिम्युलेटर", "Professional tax planning": "पूरी कर योजना (रिपोर्ट)",
+    "Income tax calculator": "आयकर कैलकुलेटर", "In-hand salary": "हाथ में आने वाला वेतन",
+    "Capital gains from a broker’s file": "ब्रोकर की फ़ाइल से पूँजीगत लाभ",
+    "Plan and file": "योजना और रिटर्न", "Tax calendar": "कर कैलेंडर", "Before 31 March": "31 मार्च से पहले",
+    "Am I missing a tax benefit?": "क्या मुझसे कोई कर लाभ छूट रहा है?", "Which ITR form?": "कौन-सा ITR फ़ॉर्म?",
+    "Read my Form 16": "मेरा फ़ॉर्म 16 पढ़ें", "I got a tax notice": "मुझे कर नोटिस मिला है",
+    "Learn": "जानें", "Guides for your situation": "आपकी स्थिति के लिए गाइड", "Ask a question": "सवाल पूछें",
+    "Changes in the law": "क़ानून में बदलाव", "Tax myths": "कर से जुड़े भ्रम", "Tax quiz": "कर क्विज़",
+    "Month by month": "महीने-दर-महीने", "In your language": "आपकी भाषा में",
+    "Yours": "आपका", "My TaxBachat": "मेरा TaxBachat", "My saved breaks": "मेरी सहेजी छूटें",
+    "For your AI agent": "आपके AI एजेंट के लिए", "How we check": "हम कैसे जाँचते हैं",
+    "Topics": "विषय", "80C and savings": "80C और बचत", "Retirement and NPS": "रिटायरमेंट और NPS",
+    "Site": "साइट", "Breadcrumb": "आप यहाँ हैं", "Health": "स्वास्थ्य", "Kids and family": "बच्चे और परिवार", "Your home": "आपका घर", "Rentals": "किराये की आय", "Investing": "निवेश",
+    "Selling property": "संपत्ति बेचना", "Giving": "दान", "Working for yourself": "अपना काम-धंधा",
+    "Startups and ESOPs": "स्टार्टअप और ESOP", "Seniors": "वरिष्ठ नागरिक", "Every year": "हर साल",
+    "Special cases": "ख़ास मामले", "NRIs and abroad": "NRI और विदेश",
+    "Who it’s for": "किसके लिए", "Salaried": "वेतनभोगी", "Government job": "सरकारी नौकरी",
+    "Self-employed": "स्वरोज़गार", "Startup founder": "स्टार्टअप संस्थापक", "ESOPs or RSUs": "ESOP या RSU",
+    "Investor": "निवेशक", "Trader": "ट्रेडर", "High earner": "ऊँची आय वाले", "Home loan": "गृह ऋण",
+    "Paying rent": "किराया देने वाले", "Landlord": "मकान-मालिक", "Parent": "माता-पिता",
+    "Supporting parents": "माता-पिता का सहारा", "I donate": "दान देने वाले", "Senior citizen": "वरिष्ठ नागरिक",
+    "Farmer": "किसान", "Disability": "दिव्यांगता", "First job": "पहली नौकरी", "Armed forces": "सशस्त्र बल",
+    "Salary and pay": "वेतन और भुगतान", "Investments and capital gains": "निवेश और पूँजीगत लाभ",
+    "Savings schemes": "बचत योजनाएँ", "Filing and notices": "रिटर्न और नोटिस",
+    "Business, freelancing and GST": "व्यवसाय, फ़्रीलांसिंग और GST",
+    "Family, seniors and retirement": "परिवार, वरिष्ठ नागरिक और रिटायरमेंट",
+    "Loans, homes and planning": "ऋण, घर और योजना", "Vehicle loans": "वाहन ऋण",
+    "Deadlines": "अंतिम तारीख़ें", "Sale or exit": "बिक्री या निकास", "Every page": "हर पन्ना",
+    "The list, with filters": "सूची, फ़िल्टर के साथ", "Old vs new regime calculator": "पुरानी बनाम नई व्यवस्था कैलकुलेटर",
+    "Professional tax planning for salaried people": "वेतनभोगियों के लिए पूरी कर योजना (रिपोर्ट)",
+    "Tax breaks by state": "राज्यवार कर छूटें", "Ask TaxBachat": "TaxBachat से पूछें", "Guides": "गाइड",
+    "My list": "मेरी सूची", "For your agent": "आपके एजेंट के लिए", "Works offline": "ऑफ़लाइन भी चलता है",
+    "The data (JSON)": "डेटा (JSON)", "Calculators (JSON)": "कैलकुलेटर (JSON)",
+    # empty-form hints (tools.js)
+    "Enter your gross salary, or open a group below for other income.": "अपना कुल वेतन डालें, या दूसरी आय के लिए नीचे कोई समूह खोलें।",
+    "Enter your basic pay, the HRA in your salary and the rent you pay.": "अपना मूल वेतन, वेतन में मिलने वाला HRA और आपका दिया किराया डालें।",
+})
+P += [
+    (r'^What changed for (?:<span class="yr">)?(\d{4}-\d{2})(?:</span>)?$', "$1 में क्या बदला"),
+    (r"^All (\d+) open breaks, A to Z$", "सभी $1 खुली छूटें, A से Z"),
+]
 W.update({
     "Interest": "ब्याज", "Other income": "अन्य आय", "Business or profession": "व्यवसाय या पेशा", "Dividends": "लाभांश",
     "employer NPS": "नियोक्ता का NPS", "new regime": "नई व्यवस्था", "old regime": "पुरानी व्यवस्था", "advance and self-assessment tax": "अग्रिम और स्व-आकलन कर",

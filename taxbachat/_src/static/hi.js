@@ -1,11 +1,16 @@
-/* Hindi pages: puts the words of the page and of what the calculator writes into Hindi. The table is in the page
-   (id tb-hi, made from tools/_hi_ui.py). The calculation code is not touched, so the figures are the English page's.
-   Text with no entry stays in English. */
+/* Hindi pages: puts the words of the page and of what the calculator writes into Hindi. The table is written into
+   this file by build.py (from tools/_hi_ui.py), so every Hindi page shares one cached copy; a page may add its own
+   entries in <script type="application/json" id="tb-hi">. The calculation code is not touched, so the figures are the
+   English page's. Text with no entry stays in English. */
 (function () {
-  var TB = window.TB, node = document.getElementById("tb-hi");
-  if (!TB || !node) return;
-  var D;
-  try { D = JSON.parse(node.textContent); } catch (e) { return; }
+  var TB = window.TB, D = /*HI_DICT*/null, node = document.getElementById("tb-hi");
+  if (!TB || !D) return;
+  if (node) try {
+    var x = JSON.parse(node.textContent), k;
+    for (k in x.e || {}) D.e[k] = x.e[k];
+    for (k in x.w || {}) D.w[k] = x.w[k];
+    D.p = (x.p || []).concat(D.p);
+  } catch (e) {}
   var E = D.e, W = D.w, own = Object.prototype.hasOwnProperty;
   var P = D.p.map(function (x) { return [new RegExp(x[0]), x[1]]; });
   var ENT = { "&amp;": "&", "&lt;": "<", "&gt;": ">", "&nbsp;": " ", "&#39;": "'", "&quot;": '"' };

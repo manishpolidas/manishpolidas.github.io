@@ -158,7 +158,6 @@ def pages(ui):
             scripts = ("tax.js", "tools.js") + tuple(t.get("scripts", ())) + (t["script"],)
             data, verified = t.get("data"), t["verified"]
         body = H.tr_html(body)
-        body += f'<script type="application/json" id="tb-hi">{H.table_json()}</script>'
         out.append(dict(rel=f"hi/{slug}/", title=p["title"], desc=p["desc"], body=body, scripts=scripts + ("hi.js",),
                         data=data, lang="hi", head=H.alts(slug), modified=verified, kind="tool"))
     return out

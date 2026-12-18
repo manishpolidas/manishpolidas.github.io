@@ -928,6 +928,8 @@ def build_home():
         f'<p class="lede">All {n_open} ways to pay less income tax in India for tax year {C.TAX_YEAR}, each with what it can '
         f'save, its deadline, whether it works in the new regime and the law it comes from. Pick your state for its own. '
         f'{counts["mar31"]} have to be done by 31 March.</p>'
+        f'<p class="hctas"><a class="btn small" href="{C.BASE}tax-saving-plan/">Plan my tax saving</a>'
+        f'<a class="btn small" href="{C.BASE}march-tax-saver/">How much room is left before 31 March</a></p>'
         f'{deadline_card()}'
         f'<p class="go2"><a href="{C.BASE}salary-simulator/">Salaried? See the most you can save on your salary</a>'
         f' <span aria-hidden="true">&middot;</span> <a href="{C.BASE}professional-tax-planning/">Plan the whole year in depth</a></p>'
@@ -2097,10 +2099,13 @@ def build_tool(t):
     ex = t.get("example") if t.get("sample") else None
     sample = (f'<p class="small tsample"><a href="{C.BASE}{t["slug"]}/?{E(urlencode(ex))}&amp;sample=1" id="tsample">Try sample numbers</a> '
               f'to see how it works.</p>' if ex else "")
+    # The planners link back to the full list of breaks on the home page.
+    back = (f'<p class="small tback"><a href="{C.BASE}#list">Browse all {len(OPEN)} breaks</a></p>'
+            if t["slug"] in ("tax-saving-plan", "march-tax-saver") else "")
     body = (
         f'<main class="w tool">{css}<article class="bp">'
         f'{crumb((C.BASE + "calculators/", "Calculators"), (group_url(g), GROUPS[g][0]), (None, t["name"]))}'
-        f'<h1>{nw(t["h1"])}</h1>{HIU.switch_en(t["slug"])}<p class="lede">{t["lede"]}</p>'
+        f'{back}<h1>{nw(t["h1"])}</h1>{HIU.switch_en(t["slug"])}<p class="lede">{t["lede"]}</p>'
         f'{sample}<p class="tfav"><button class="lnk" id="tfav" type="button" aria-pressed="false"><span>Add to favourites</span></button></p>'
         f'<div class="calc{lay}">{form}{out}</div>'
         f'<div class="prose tprose">{secs}</div>{rel_html}{near_html}{srcs}</article></main>{data}'

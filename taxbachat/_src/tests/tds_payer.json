@@ -179,6 +179,9 @@
   },
     {"name": "no PAN, 3 months at 60,000: 1,80,000 × 20% = 36,000, below one month's rent, so no cap question", "in": {"rent": 60000, "months": 3, "pan": "n"}, "expect": {"n.tds": 36000, "n.capq": 0, "n.net": 24000, "verdict": "~Deduct ₹36,000"}},
     {"name": "PAN, 10,000 a month: not above 50,000, no TDS", "in": {"rent": 10000, "months": 12}, "expect": {"n.tds": 0, "n.applies": 0}},
-    {"name": "PAN, 55,000 for 1 month: 2% = 1,100", "in": {"rent": 55000, "months": 1}, "expect": {"n.tds": 1100, "n.applies": 1}}
+    {"name": "PAN, 55,000 for 1 month: 2% = 1,100", "in": {"rent": 55000, "months": 1}, "expect": {"n.tds": 1100, "n.applies": 1}},
+    {"name": "months huge (1e10): counted as the 12 months to March, no RangeError; 60,000 x 12 x 2% = 14,400, with the note on extra months", "in": {"rent": 60000, "months": 9999999999}, "expect": {"n.months": 12, "n.rent_total": 720000, "n.tds": 14400, "notes": "~More months than remain"}},
+    {"name": "months 13 from April: still the 'more months' note, 12 months counted", "in": {"rent": 60000, "months": 13}, "expect": {"n.months": 12, "n.tds": 14400, "notes": "~More months than remain"}},
+    {"name": "rows with huge months (1e10 each): plan stops at 12 months of the first row; 12 x 60,000 x 2% = 14,400", "in": {"pm_1": 9999999999, "pr_1": 60000, "pm_2": 9999999999, "pr_2": 70000}, "expect": {"n.months": 12, "n.rent_total": 720000, "n.tds": 14400}}
   ]
 }

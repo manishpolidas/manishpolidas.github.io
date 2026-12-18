@@ -9,9 +9,11 @@
     calc: function (v) {
       var fy = parseInt(TB.year(), 10), start = Math.min(11, Math.max(0, parseInt(v.start, 10) || 0));
       var rows = T.list(v, "per").filter(function (x) { return (+x.pm || 0) > 0 && (+x.pr || 0) > 0; });
-      var plan = [], i;
-      if (rows.length) rows.forEach(function (x) { for (i = 0; i < Math.round(+x.pm); i++) plan.push(+x.pr); });
-      else { var n = Math.round(v.months || 0); for (i = 0; i < n; i++) plan.push(v.rent || 0); }
+      // The plan is one tax year, at most 12 months: stop at 13 entries (one past the year, so the "more months than
+      // remain" note still shows) before any loop, so a huge months figure can't build a huge array or freeze the page.
+      var plan = [], i, MAXM = 13;
+      if (rows.length) rows.forEach(function (x) { for (i = 0; i < Math.min(MAXM, Math.round(+x.pm)) && plan.length < MAXM; i++) plan.push(+x.pr); });
+      else { var n = Math.min(MAXM, Math.round(v.months || 0)); for (i = 0; i < n; i++) plan.push(v.rent || 0); }
       if (!plan.length || !plan.some(function (x) { return x > 0; })) return { empty: true, emptySub: "Enter the monthly rent and the months you pay it." };
       var capped = plan.length > 12 - start;
       plan = plan.slice(0, 12 - start);

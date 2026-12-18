@@ -8,12 +8,18 @@ const tools = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../../tools.js
 const ex = (s) => { const t = tools.find((x) => x.slug === s); return Object.entries((t && t.example) || {}).map(([k, v]) => k + "=" + encodeURIComponent(v)).join("&"); };
 const CASES = {
   "old-vs-new": ["salary=1800000", "salary=600000", "salary=5500000", "", "gross=1200000", "gross=1275000&basic=500000&hra=200000&rent=300000&c80=150000"],
-  "income-tax-calculator": [ex("income-tax-calculator"), "salary=900000&tds=100000", "salary=3000000&tds=100", "salary=1275000", "salary=1500000&age=35", "salary=1200000&stcg111a=200000&ltcg112a=300000", "salary=6000000&biz=500000&home=200000&lrent=300000&mtax=20000&lint=100000", "salary=2500000&age=82&oth=100000&c80=150000&d80=50000", "salary=900000&year=2023-24&c80=150000"],
-  "hra-calculator": [ex("hra-calculator"), "basic=600000&hra=300000&rent=360000&gross=1500000", "basic=500000&hra=0&rent=240000&gross=1200000", "basic=500000&da=50000&hra=250000&rent=300000&months=10", "basic=900000&hra=0&rent=240000"],
-  "in-hand-salary-calculator": [ex("in-hand-salary-calculator"), "ctc=1800000&varT=200000&state=Karnataka", "ctc=600000&regime=old"],
-  "march-tax-saver": [ex("march-tax-saver"), "sal=1500000&regime=old&c80=50000"],
-  "advance-tax-calculator": [ex("advance-tax-calculator"), "tax=250000&tds=100000", "tax=250000&tds=250000"]
+  "income-tax-calculator": [ex("income-tax-calculator"), "salary=900000&tds=100000", "salary=3000000&tds=100", "salary=1275000", "salary=1500000&age=35", "salary=1200000&stcg111a=200000&ltcg112a=300000", "salary=6000000&biz=500000&home=200000&lrent=300000&mtax=20000&lint=100000", "salary=2500000&age=82&oth=100000&c80=150000&d80=50000", "salary=900000&year=2023-24&c80=150000", "salary=2400000&res=nr&tds=300000", "salary=60000000&tds=15000000", "salary=1275001", "salary=1600000&year=2025-26&c80=150000"],
+  "hra-calculator": [ex("hra-calculator"), "basic=600000&hra=300000&rent=360000&gross=1500000", "basic=500000&hra=0&rent=240000&gross=1200000", "basic=500000&da=50000&hra=250000&rent=300000&months=10", "basic=900000&hra=0&rent=240000", "basic=600000&hra=240000&rent=300000&city=other&salary=1200000", "basic=480000&hra=200000&rent=180000&months=7", "basic=800000&hra=320000&rent=60000&salary=1500000", "basic=600000&hra=300000&rent=200000", "basic=600000&hra=300000&rent=0", "basic=400000&hra=300000&rent=500000&city=metro"],
+  "in-hand-salary-calculator": [ex("in-hand-salary-calculator"), "ctc=1800000&varT=200000&state=Karnataka", "ctc=600000&regime=old", "ctc=4500000&varT=0", "ctc=1500000&state=DL", "ctc=900000&state=MH&woman=1"],
+  "march-tax-saver": [ex("march-tax-saver"), "sal=1500000&regime=old&c80=50000", "sal=1800000&regime=new", "sal=1400000&regime=old&c80=150000&basic=560000"],
+  "advance-tax-calculator": [ex("advance-tax-calculator"), "tax=250000&tds=100000", "tax=250000&tds=250000", "tax=8000", "how=inc&salary=1800000&age=60&res=res", "tax=400000&tds=50000&p1=0&p2=20000", "tax=5000&tds=8000"]
 };
+// Every built Hindi calculator page needs at least one input set above.
+{
+  const hiDir = path.resolve(__dirname, "../../hi");
+  const missing = fs.readdirSync(hiDir).filter((d) => fs.existsSync(path.join(hiDir, d, "index.html")) && !CASES[d]);
+  if (missing.length) { console.log("FAIL: Hindi calculator page(s) with no CASES entry in tests/hindi.js: " + missing.join(", ")); process.exit(1); }
+}
 // Words that may stay Latin inside Hindi text: terms, forms and abbreviations the site keeps in English.
 const OK = /\b(80[A-Z]{1,6}|TDS|TCS|HRA|PF|NPS|CTC|DA|EPF|PPF|ELSS|LTA|PAN|FD|RD|UPI|AIS|ITR|CSV|PDF|Excel|WhatsApp|Form|TaxBachat|SIP|lakh|crore)\b/g;
 const nums = (s) => (s.match(/[−-]?₹\d(?:[\d,]*\d)?(?:\.\d+)?|\d+(?:\.\d+)?%?/g) || []).sort().join(" ");

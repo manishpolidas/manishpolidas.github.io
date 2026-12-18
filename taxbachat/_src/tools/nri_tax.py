@@ -76,6 +76,7 @@ def _ftc(ui, fld, seg, sel, chk):
          ["Credit: the lower of ₹50,000 and ₹34,445", "₹34,445"], ["Tax Priya pays in India", "₹5,03,755"]])
     return dict(
         slug="foreign-tax-credit-calculator",
+        next=[("schedule-fa-helper", "Fill Schedule FA"), ("foreign-shares-tax-calculator", "Tax on foreign shares")],
         group="nri", also=["invest"], order=30, who=["nri", "esop", "inv"],
         name="Foreign tax credit calculator",
         blurb="Credit for tax paid abroad on salary, dividends and interest, income by income and country by country, "
@@ -239,6 +240,7 @@ def _fa(ui, fld, seg, sel, chk):
          ["G", "Other income from outside India not covered above", "Income, and whether it’s taxable to you"]])
     return dict(
         slug="schedule-fa-helper",
+        next=[("foreign-tax-credit-calculator", "Claim foreign tax credit"), ("foreign-shares-tax-calculator", "Tax on foreign shares")],
         group="nri", also=["filing"], order=32, who=["nri", "esop", "inv"],
         name="Schedule FA helper",
         blurb="Who must report foreign assets, which table each one goes in, the calendar-year period, and a "
@@ -360,6 +362,7 @@ def _tds(ui, fld, seg, sel, chk):
          ["Above ₹5 crore", "14.95%", "39% (42.74% if the seller left the new regime)"]])
     return dict(
         slug="nri-property-tds-calculator",
+        next=[("property-capital-gains-calculator", "Capital gains on the property"), ("repatriation-calculator", "Send the money abroad")],
         group="nri", also=["money", "invest"], order=40, who=["nri", "home"],
         name="TDS on property bought from an NRI",
         blurb="TDS when the seller is an NRI: 12.5% or 30% plus surcharge and cess on the price, what a lower "
@@ -486,6 +489,7 @@ def _rep(ui, fld, seg, sel, chk):
           "family maintenance and savings", "No"]])
     return dict(
         slug="repatriation-calculator",
+        next=[("nre-nro-calculator", "NRE, NRO or FCNR?"), ("nri-property-tds-calculator", "TDS when an NRI sells property")],
         group="nri", also=["money"], order=45, who=["nri"],
         name="NRO repatriation calculator",
         blurb="How much you can send abroad from NRO this year under the US$1 million limit, which Form 145 part "

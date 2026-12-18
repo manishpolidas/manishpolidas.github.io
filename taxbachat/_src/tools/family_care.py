@@ -55,6 +55,7 @@ def _health(ui):
     )
     return dict(
         slug="health-insurance-80d-calculator",
+        next=[("parents-tax-planner", "Plan tax for your parents"), ("old-vs-new", "Old regime or new?")],
         group="family",
         also=["tax"],
         order=30,
@@ -134,6 +135,7 @@ def _edu(ui):
     )
     return dict(
         slug="education-loan-80e-calculator",
+        next=[("old-vs-new", "Old regime or new?"), ("deduction-checker", "Check which deductions you can claim")],
         group="family",
         also=["money"],
         order=40,
@@ -143,7 +145,7 @@ def _edu(ui):
         h1="Education loan interest (80E) calculator",
         lede="Enter the loan, the rate and the years. See the EMI, the interest you pay each tax year and the tax you save "
              "on it in the old regime, for the eight years the deduction lasts.",
-        form=form, script="t/care-edu.js", scripts=["t/care-common.js"], layout="stack",
+        form=form, script="t/care-edu.js", layout="stack",
         example={"loan": "1000000", "rate": "9.5", "years": "10", "sfy": "2026", "smon": "0", "inc": "1200000", "age": "30"},
         assume="Assumes a fixed rate, equal monthly EMIs from the month you choose and the same income every year, in the old regime "
                "on the 2026-27 slabs. A floating rate or a part-payment changes the schedule.",
@@ -209,6 +211,7 @@ def _senior(ui):
     )
     return dict(
         slug="senior-citizen-tax-calculator",
+        next=[("health-insurance-80d-calculator", "Health insurance deduction"), ("old-vs-new", "Old regime or new?")],
         group="family",
         order=10,
         name="Senior citizen tax calculator",
@@ -288,6 +291,7 @@ def _fpen(ui):
     )
     return dict(
         slug="family-pension-tax-calculator",
+        next=[("senior-citizen-tax-calculator", "Senior citizen tax"), ("old-vs-new", "Old regime or new?")],
         group="family",
         also=["salary"],
         order=50,
@@ -355,6 +359,7 @@ def _parents(ui):
     )
     return dict(
         slug="parents-tax-planner",
+        next=[("health-insurance-80d-calculator", "Health insurance deduction"), ("senior-citizen-tax-calculator", "Senior citizen tax")],
         group="family",
         order=60,
         name="Parents tax planner",

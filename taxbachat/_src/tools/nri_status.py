@@ -1,6 +1,8 @@
 """Residence and NRI accounts (group "nri"): residential status, a days-in-India tracker, RNOR after returning, and
-NRE vs NRO vs FCNR. The sums are in static/t/nri-*.js; nri-core.js holds the residence tests, and every page here loads
-all five scripts so tests/nri_status.json can reach each calculator as TB.calc[slug] from one page."""
+NRE vs NRO vs FCNR. The sums are in static/t/nri-*.js; nri-core.js holds the residence tests. The residential status
+page loads all five scripts so tests/nri_status.json can reach each calculator as TB.calc[slug] from one page; the other
+pages skip nri-status.js, which only registers its own calculator (the returning-NRI planner keeps it: its tests check
+status there too)."""
 
 CHECKED = "2026-12-09"
 ACT = "https://www.indiacode.nic.in/"
@@ -18,7 +20,7 @@ CSS = (
 
 
 def _scripts(own):
-    return tuple(s for s in ALL if s != own)
+    return tuple(s for s in ALL if s != own and (own == "t/nri-status.js" or s != "t/nri-status.js"))
 
 
 KIND = [("citizen", "Indian citizen"), ("pio", "Person of Indian origin (foreign passport)"), ("foreign", "Foreign national")]
@@ -130,6 +132,7 @@ def _days(ui):
     )
     return dict(
         slug="india-days-tracker", group="nri", order=6, who=["nri"],
+        next=[("residential-status-calculator", "Check your residential status"), ("rnor-calculator", "Will you be RNOR?")],
         name="India days tracker",
         blurb="Your trips to India turned into days for each tax year, with running totals against 182, 120 and 60 days and the days you have left.",
         keywords=["days in india", "182 days", "120 days", "60 days", "travel", "trips", "nri days", "passport stamps"],
@@ -178,6 +181,7 @@ def _rnor(ui):
     )
     return dict(
         slug="rnor-calculator", group="nri", order=7, who=["nri"],
+        next=[("returning-nri-planner", "Plan your return to India"), ("nre-nro-calculator", "NRE, NRO or FCNR?"), ("foreign-shares-tax-calculator", "Tax on foreign shares")],
         name="RNOR calculator",
         blurb="Coming back to India: how many years you will be RNOR, when you become ordinarily resident, and what stays untaxed meanwhile.",
         keywords=["rnor", "returning nri", "moving back", "resident but not ordinarily resident", "foreign income", "fcnr", "rfc"],
@@ -240,6 +244,7 @@ def _acct(ui):
     )
     return dict(
         slug="nre-nro-calculator", group="nri", also=["money"], order=8, who=["nri"],
+        next=[("repatriation-calculator", "Move money abroad"), ("residential-status-calculator", "Check your residential status")],
         name="NRE vs NRO vs FCNR calculator",
         blurb="Which NRI account leaves you the most after tax in India and where you live, with repatriation limits and what to do when you move back.",
         keywords=["nre", "nro", "fcnr", "nri account", "interest tds", "dtaa", "form 10f", "repatriation", "tax residency certificate"],

@@ -11,7 +11,7 @@
     calc: function (v) {
       var who = v.who === "govt" || v.who === "self" ? v.who : "pvt";
       var emp = who === "self" ? 0 : Math.max(0, v.emp), own = Math.max(0, v.own), bal = Math.max(0, v.bal || 0);
-      if (!own && !emp && !bal) return { empty: true, emptySub: who === "self" ? "Enter what you put into NPS each year." : "Enter what you and your employer put into NPS each year." };
+      if (!own && !emp && !bal) return { empty: true, emptySub: (v._given.age ? "Now enter " : "Enter ") + (who === "self" ? "what you put into NPS each year." : "what you and your employer put into NPS each year.") };
       if (!v._given.age || v.age < 18 || v.age > 84) return { empty: true, emptySub: "Enter your age: NPS is for people from 18." };
       var ex = v._given.exit ? v.exit : 60;
       if (ex < 60) return { empty: true, emptySub: "This works out NPS at 60 or later. Leaving before 60 has stricter rules, with most of the money going into an annuity." };

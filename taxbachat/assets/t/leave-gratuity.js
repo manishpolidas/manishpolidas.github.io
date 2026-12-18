@@ -22,7 +22,7 @@
         };
       }
       var s = LV.service(v.joined, v.left);
-      if (!v.joined || !v.left) return { empty: true, emptySub: "Enter the date you joined and your last working day." };
+      if (!v.joined || !v.left) return { empty: true, emptySub: !v.joined ? "Enter the date you joined and your last working day." : "Now enter your last working day to see your gratuity." };
       if (!s) return { empty: true, emptySub: "Your last working day must be on or after the day you joined." };
       var sector = v.sector || "cov", how = v.how || "norm";
       var yrsR = LV.rounded(s), yrsC = s.y;

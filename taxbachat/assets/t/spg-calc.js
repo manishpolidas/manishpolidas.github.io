@@ -17,8 +17,19 @@
     return tr;
   }
 
+  // Links to other tools carry the salary in their query (data-spg-q names the field); keep them in step.
+  var cmp = document.getElementById("spg-cmp");
+  function lakh(s) { return s >= 1e7 ? "₹" + +(s / 1e7).toFixed(2) + " crore" : "₹" + +(s / 1e5).toFixed(2) + " lakh"; }
+  function links(s) {
+    document.querySelectorAll("a[data-spg-q]").forEach(function (a) {
+      a.href = a.href.split("?")[0] + "?" + a.getAttribute("data-spg-q") + "=" + s;
+    });
+    if (cmp) cmp.textContent = "Compare old and new regime at " + lakh(s);
+  }
+
   function calc() {
     var s = TB.tax.parse(sal.value), extra = TB.tax.parse(oth.value);
+    if (s) links(Math.round(s));
     out.textContent = "";
     if (!s) {
       var e = document.createElement("p"); e.className = "small"; e.textContent = "Enter a gross salary to see both regimes.";

@@ -179,7 +179,7 @@ def build_pages(ui):
             + '</form><div class="plate out spg-out" id="spg-out" aria-live="polite"><h2>Tax year 2026-27</h2>'
               '<div id="spg-res"></div><p class="tpr"><button class="btn ghost" id="spg-print" type="button" hidden>Print or save as PDF</button></p></div>')
 
-    css = (".spg-calc{margin:1rem 0 .6rem}.spg-out{margin:.6rem 0 1rem}.spg-t th[scope=row]{text-align:left;font-weight:600}"
+    css = (".spg-cta{margin:.2rem 0 .4rem}.spg-calc{margin:1rem 0 .6rem}.spg-out{margin:.6rem 0 1rem}.spg-t th[scope=row]{text-align:left;font-weight:600}"
            ".spg-t td{text-align:right;white-space:nowrap}.spg-t small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}.spg-nb{display:flex;flex-wrap:wrap;gap:.4rem .9rem;margin:.8rem 0}"
            ".spg-nb a{min-height:40px;display:inline-flex;align-items:center}.spg-src{font-size:.9rem;color:var(--muted)}"
            ".spg-out h2{margin-top:0}#spg-res{min-height:460px}@media(min-width:560px){#spg-res{min-height:310px}}@media(min-width:560px){.spg-calc .fld{grid-template-columns:minmax(0,1fr) 220px}}")
@@ -247,10 +247,15 @@ def build_pages(ui):
         faqs = [common[0]] + specific[:1] + [common[1], regime_q] + specific[1:] + [raise_q, common[2]]
         prev_s = SALARIES[i - 1] if i else None
         next_s = SALARIES[i + 1] if i + 1 < len(SALARIES) else None
+        def sal_link(slug_, text, q="salary"):
+            # Targets that read the salary from the query: old-vs-new (calc.js), salary-simulator (sim.js) and
+            # hra-calculator (tools.js, field id "salary"). spg-calc.js keeps the value in step with the mini calculator.
+            return f'<a href="{BASE}{slug_}/?{q}={s}" data-spg-q="{q}">{ui.E(text)}</a>'
         nb = "".join(f'<a href="{BASE}{slug(t)}/">Income tax on {label(t)} salary</a>' for t in (prev_s, next_s) if t)
         body = (
             f'<article class="bp">{ui.crumb((BASE + "income-tax-on-salary/", "Income tax on salary"), (None, L))}'
             f'<h1>Income tax on a {L} salary, 2026-27</h1><p class="lede">{lede}</p>'
+            f'<p class="spg-cta"><a class="btn" id="spg-cmp" href="{BASE}old-vs-new/?salary={s}" data-spg-q="salary">Compare old and new regime at {L}</a></p>'
             f'{calc_form(inr(s, True)[1:], "Gross salary for the year")}'
             f'<div class="prose">'
             f"<section><h2>The sum for a {L} salary</h2><p>New regime, salaried resident under 60, tax year 2026-27. "
@@ -261,9 +266,9 @@ def build_pages(ui):
             f"<section><h2>Questions about tax on {L}</h2>{ui.faq(faqs)}</section>"
             f'<section class="sp"><h2>Nearby salaries and tools</h2><div class="spg-nb">{nb}'
             f'<a href="{BASE}income-tax-on-salary/">All salaries</a></div><p>Compare in full with the '
-            f"{ui.tool('old-vs-new', 'old vs new regime calculator')}, build your pay with the "
-            f"{ui.tool('salary-simulator', 'salary simulator')}, or work out your HRA exemption with the "
-            f"{ui.tool('hra-calculator', 'HRA calculator')}. The slab by slab sum for any income is in the "
+            f"{sal_link('old-vs-new', 'old vs new regime calculator')}, build your pay with the "
+            f"{sal_link('salary-simulator', 'salary simulator')}, or work out your HRA exemption with the "
+            f"{sal_link('hra-calculator', 'HRA calculator')}. The slab by slab sum for any income is in the "
             f"{ui.tool('income-tax-slab-calculator', 'income tax slab calculator')}.</p></section></div>{SOURCES}</article>")
         title = f"Income tax on {L} salary 2026-27 | TaxBachat"
         assert len(title) < 60, title

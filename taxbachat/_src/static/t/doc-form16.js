@@ -2,7 +2,7 @@
    the text is turned into figures by TB.doc.parseForm16 (doc-parse.js); the report is TB.tax on those figures.
    Nothing is uploaded, and the figures are saved only if the person presses "Keep these figures". */
 (function () {
-  var T = TB.T, D = TB.doc, money = T.money;
+  var T = TB.T, D = TB.doc, money = T.money, L = TB.tax.L;
   var SRC = (document.currentScript && document.currentScript.src) || "";
   var BASE = SRC ? SRC.replace(/t\/doc-form16\.js.*$/, "") : "/taxbachat/assets/";
   var KEEP = "tb-doc-f16";
@@ -23,7 +23,7 @@
     var why = [];
     if (v.biz) return { form: "ITR-3 or ITR-4", why: ["You have business or freelance income. ITR-4 is for the presumptive schemes, ITR-3 for everything else."] };
     if (!res) why.push("ITR-1 is only for residents.");
-    if (v.cgains) why.push("Capital gains: ITR-1 takes only long-term gains on listed shares and equity funds up to ₹1.25 lakh, and no short-term gains.");
+    if (v.cgains) why.push("Capital gains: ITR-1 takes only long-term gains on listed shares and equity funds up to " + T.lakh(L.ltcgExempt) + ", and no short-term gains.");
     if (v.hp2) why.push("ITR-1 takes up to two house properties, and two only in the newer forms: check the form you open.");
     if (v.foreign) why.push("ITR-1 can’t be used with a foreign asset or foreign income.");
     if (v.dirsh) why.push("ITR-1 can’t be used by a company director or someone holding unlisted shares.");
@@ -42,7 +42,10 @@
     if (negs.length) return { empty: true, emptySub: "A figure is negative (" + negs.join(", ") + "). Exemptions, TDS and salary figures on a Form 16 are not negative; check what was read or typed." };
     if (gross > 1e9) return { empty: true, emptySub: "That gross salary is more than ₹100 crore. Check the figure; it may be misread." };
     var age = v.age || 0, res = v.res !== "nr", other = v.other + v.more, paid = v.tds + v.moretds + v.adv;
-    var c80 = Math.min(v.c80, 150000), n1b = Math.min(v.nps1b, 50000), dedOld = c80 + n1b + v.nps2 + v.d80 + v.dother;
+    // Own NPS typed in the 80CCD(1B) box: TB.tax.npsOwn, the rule every page shares. Up to L.nps1b counts under 80CCD(1B); the
+    // rest under 80CCD(1), up to 10% of basic pay (the form has no basic: half of the 17(1) salary is assumed), inside the 80C limit.
+    var npsSp = TB.tax.npsOwn(v.nps1b, 0.1 * 0.5 * Math.max(0, v.s171), v.c80);
+    var c80 = npsSp.c80, n1b = npsSp.b1, dedOld = c80 + n1b + v.nps2 + v.d80 + v.dother;
     function taxFor(rg, extra) {
       var exempt = rg === "old" ? v.exempt : Math.max(0, v.exempt - v.hra - v.lta);
       var o = { regime: rg, year: v.yr, age: age, resident: res, salary: Math.max(0, gross - exempt - (rg === "old" ? v.ptax : 0)), hp: v.hp, other: other };
@@ -72,6 +75,9 @@
       if (Math.abs(sl - v.taxon) > 1) hints.push("<b>The form’s tax differs from the slab tax.</b> On a taxable income of " + money(v.taxable) + " the slabs give " +
         money(sl) + ", and the form shows " + money(v.taxon) + " before cess. Check the figure, or your age.");
     }
+    var npsNote = !npsSp.ccd1 ? "" : "Your own NPS above " + money(L.nps1b) + ": " + money(npsSp.b1) + " counts under 80CCD(1B) and " + money(npsSp.ccd1) +
+        " under 80CCD(1), inside the " + T.lakh(L.c80) + " 80C limit (taken as up to 10% of basic pay, with basic assumed to be half your 17(1) salary): " +
+        money(npsSp.ccd1In) + " of it fits alongside your 80C of " + money(Math.min(L.c80, Math.max(0, v.c80))) + ".";
     if (v.net && Math.abs(r10(v.net) - r10(v.regime === "old" ? od.total : nw.total)) > 10 && !hints.length)
       hints.push("The net tax payable on your form is " + money(v.net) + ". We get " + money(v.regime === "old" ? tOld : tNew) + " in the regime it used, " +
         "as we add other income you entered and don’t apply rounding in the same way. Small differences are normal.");
@@ -83,12 +89,12 @@
       var add = function (slug, label, claimed, room, note) {
         rows.push([link(slug, label), claimed == null ? "—" : claimed, room == null ? note || "Depends on your bills" : room, room == null ? "—" : worth(room)]);
       };
-      var lim80d = age >= 60 ? 50000 : 25000;
-      if (c80 < 150000) add("section-80c", "80C (PPF, ELSS, fees)", c80, 150000 - c80);
-      if (n1b < 50000) add("nps-extra-50000", "NPS, extra ₹50,000", n1b, 50000 - n1b);
+      var lim80d = age >= 60 ? L.d80Senior : L.d80;
+      if (c80 < L.c80) add("section-80c", "80C (PPF, ELSS, fees)", c80, L.c80 - c80);
+      if (n1b < L.nps1b) add("nps-extra-50000", "NPS, extra " + money(L.nps1b), n1b, L.nps1b - n1b);
       if (v.d80 < lim80d) add("health-insurance-80d", "Health insurance, family", v.d80, lim80d - v.d80);
-      add("parents-health-insurance-80d", "Health insurance, parents", null, 25000, "");
-      if (v.hp >= 0) add("home-loan-interest-24b", "Home-loan interest", null, 200000);
+      add("parents-health-insurance-80d", "Health insurance, parents", null, L.d80, "");
+      if (v.hp >= 0) add("home-loan-interest-24b", "Home-loan interest", null, L.home24b);
       if (!v.hra && !v.exempt) add("hra-exemption", "HRA, if you pay rent", null, null, "Depends on your rent");
       add("education-loan-interest-80e", "Education-loan interest", null, null, "All of the interest");
       add("donations-80g", "Donations (80G)", null, null, "Half or all of the gift");
@@ -127,7 +133,7 @@
       table: rows.length ? { head: ["Old regime", "Have", "Room", "Saves up to"], rows: rows } : null,
       html: html, work: work,
       notes: ["Tax is rounded to the nearest ₹10, as section 288B requires for the tax in the return (the other calculators on this site show it to the rupee), and includes the 4% cess. It leaves out capital gains and business income.",
-        "Deductions in the table help only in the old regime, and the saving is the most each could bring at your income."],
+        "Deductions in the table help only in the old regime, and the saving is the most each could bring at your income.", npsNote].filter(Boolean),
       best: best, itr: itr.form,
       n: { taxNew: tNew, taxOld: tOld, paid: paid, diffNew: dNew, diffOld: dOld, diffBest: dBest, tiNew: nw.ti, tiOld: od.ti, gross: gross, rows: rows.length },
       share: "Read your Form 16 in your browser, with nothing uploaded, and see your tax in both regimes.",

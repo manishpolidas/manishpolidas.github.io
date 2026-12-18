@@ -1,6 +1,6 @@
 /* Interest income tax and TDS planner: TDS bank by bank, 80TTA/80TTB, and tax on the interest through TB.tax. */
 (function () {
-  var T = TB.T, M = T.money;
+  var T = TB.T, M = T.money, L = TB.tax.L;
   var ELIG_TTB = { sav: 1, fd: 1, rd: 1, po: 1 };
   var NAME = { sav: "Savings", fd: "Fixed deposit", rd: "Recurring deposit", po: "Post office deposit", oth: "Other" };
   var a = function (s, t) { return "<a href=\"../" + s + "/\">" + t + "</a>"; };
@@ -37,8 +37,8 @@
 
       var ded = 0, dname = "";
       if (old) {
-        if (senior) { ded = Math.min(50000, ttb); dname = "80TTB"; }
-        else { ded = Math.min(10000, sav); dname = "80TTA"; }
+        if (senior) { ded = Math.min(L.ttb, ttb); dname = "80TTB"; }
+        else { ded = Math.min(L.tta, sav); dname = "80TTA"; }
       }
       var taxable = total - ded;
       var yr = TB.year(), inc = v.inc || 0, d0 = old ? (v.ded || 0) : 0;
@@ -75,7 +75,7 @@
       return {
         verdict: verdict, sub: sub, table: tbl, rows: rowsOut,
         work: [["Interest", "All accounts added", total],
-          ["Deduction", old ? dname + ": " + (senior ? "up to ₹50,000 of savings, fixed, recurring and post office deposit interest" : "up to ₹10,000 of savings interest") : "None in the new regime", -ded],
+          ["Deduction", old ? dname + ": " + (senior ? "up to " + M(L.ttb) + " of savings, fixed, recurring and post office deposit interest" : "up to " + M(L.tta) + " of savings interest") : "None in the new regime", -ded],
           ["Taxable interest", "Interest less deduction", taxable],
           ["Tax without the interest", "Your other income, " + yr, without.total],
           ["Tax with the interest", "Other income plus the taxable interest", withI.total],

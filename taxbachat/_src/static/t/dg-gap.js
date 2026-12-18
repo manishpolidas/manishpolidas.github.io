@@ -11,11 +11,11 @@
   var ACT = {
     regime: ["Check which regime costs you less", link("choose-the-cheaper-regime", "Choosing the cheaper regime") + " and the " + link("regime-breakeven-finder", "regime breakeven finder")],
     rent: ["Give HR your rent receipts", "Part of your HRA can be tax-free: " + link("hra-exemption", "HRA exemption") + ", " + link("hra-calculator", "HRA calculator")],
-    loan: ["Claim your home-loan interest", "Up to ₹2 lakh comes off in the old regime: " + link("home-loan-interest-24b", "home-loan interest") + ", " + link("home-loan-tax-calculator", "home loan calculator")],
+    loan: ["Claim your home-loan interest", "Up to " + T.lakh(L.home24b) + " comes off in the old regime: " + link("home-loan-interest-24b", "home-loan interest") + ", " + link("home-loan-tax-calculator", "home loan calculator")],
     d80: ["Buy or claim health cover for your family", link("health-insurance-80d", "Health insurance, 80D") + ", " + link("health-insurance-80d-calculator", "80D calculator")],
     d80p: ["Pay a health premium for your parents", link("parents-health-insurance-80d", "Parents’ health insurance, 80D")],
-    nps: ["Put ₹50,000 into your own NPS", link("nps-extra-50000", "The extra ₹50,000 for NPS") + ", " + link("nps-calculator", "NPS calculator")],
-    c80: ["Use the full ₹1.5 lakh under 80C", link("section-80c", "Section 80C") + ", " + link("elss-calculator", "ELSS calculator")],
+    nps: ["Put " + T.money(L.nps1b) + " into your own NPS", link("nps-extra-50000", "The extra ₹50,000 for NPS") + ", " + link("nps-calculator", "NPS calculator")],
+    c80: ["Use the full " + T.lakh(L.c80) + " under 80C", link("section-80c", "Section 80C") + ", " + link("elss-calculator", "ELSS calculator")],
     meal: ["Ask HR for a meal card", link("meal-vouchers", "Meal vouchers up to ₹200 a meal")],
     enps: ["Ask HR to pay part of your pay into NPS", link("employer-nps-contribution", "Employer NPS") + ", " + link("employer-nps-calculator", "employer NPS calculator")],
     lta: ["Claim your leave travel allowance", link("leave-travel-allowance", "Leave travel allowance")],
@@ -37,17 +37,17 @@
     };
     // What you claim now (round figures for each answer), and what you could claim.
     var cur = {
-      old: (v.c80 === "full" ? 150000 : v.c80 === "part" ? 75000 : 0) + (v.nps === "yes" ? 50000 : 0) +
-        (v.d80 === "full" ? 25000 : v.d80 === "small" ? 10000 : 0) + (v.d80p === "paid" ? 25000 : 0) +
+      old: (v.c80 === "full" ? L.c80 : v.c80 === "part" ? L.c80 / 2 : 0) + (v.nps === "yes" ? L.nps1b : 0) +
+        (v.d80 === "full" ? L.d80 : v.d80 === "small" ? 10000 : 0) + (v.d80p === "paid" ? L.d80 : 0) +
         (v.loan === "claimed" ? 100000 : 0) + (v.rent === "claimed" ? Math.round(S * 0.1) : 0),
       sh: { o: (v.meal ? MEAL : 0) + (v.enps ? enpsO : 0), n: (v.meal ? MEAL : 0) + (v.enps ? enpsN : 0) }
     };
     var pot = {
-      old: 150000 + 50000 + 25000 + (v.d80p === "na" ? 0 : 25000) + (v.loan === "none" ? 0 : 100000) + (v.rent === "none" ? 0 : Math.round(S * 0.1)),
+      old: L.c80 + L.nps1b + L.d80 + (v.d80p === "na" ? 0 : L.d80) + (v.loan === "none" ? 0 : 100000) + (v.rent === "none" ? 0 : Math.round(S * 0.1)),
       sh: { o: MEAL + enpsO, n: MEAL + enpsN }
     };
-    // The most the old regime could ever deduct for you: could it beat the new regime at all?
-    var top = both(Math.round(S * 0.25) + 200000 + 150000 + 50000 + 75000, { o: MEAL + enpsO, n: MEAL + enpsN });
+    // The most the old regime could ever deduct for you (80D: a senior parent's limit on top of yours): could it beat the new regime at all?
+    var top = both(Math.round(S * 0.25) + L.home24b + L.c80 + L.nps1b + L.d80 + L.d80Senior, { o: MEAL + enpsO, n: MEAL + enpsN });
     var oldCan = top.old.total < top.new.total;
     var free = both(0, { o: 0, n: 0 }).new.total === 0;
     var now = both(cur.old, cur.sh), best = both(pot.old, pot.sh);
@@ -70,10 +70,10 @@
     else add("regime", 0, "The " + (chosen === "old" ? "new" : "old") + " regime would cost you about " + inr(paying - cheaper) + " less on what you claim now.");
     add("rent", v.rent === "notclaimed" ? 0 : 10, v.rent === "none" ? "No rent, nothing to claim." : v.rent === "claimed" ? "Rent receipts with HR." : "You pay rent but haven’t declared it.");
     add("loan", v.loan === "notclaimed" ? 0 : 10, v.loan === "none" ? "No loan, nothing to claim." : v.loan === "claimed" ? "You claim the interest." : "You have a loan and don’t claim the interest.");
-    add("d80", { full: 10, small: 5, none: 0 }[v.d80], { full: "Premium of ₹25,000 or more.", small: "Cover under ₹25,000 a year.", none: "No cover you claim." }[v.d80]);
+    add("d80", { full: 10, small: 5, none: 0 }[v.d80], { full: "Premium of " + inr(L.d80) + " or more.", small: "Cover under " + inr(L.d80) + " a year.", none: "No cover you claim." }[v.d80]);
     add("d80p", v.d80p === "none" ? 0 : 5, { paid: "You pay it.", na: "Doesn’t apply to you.", none: "Your parents’ cover isn’t claimed." }[v.d80p]);
-    add("nps", { yes: 10, unsure: 3, no: 0 }[v.nps], { yes: "₹50,000 in your own NPS.", unsure: "Not sure: check your NPS statement.", no: "Nothing in your own NPS." }[v.nps]);
-    add("c80", { full: 10, part: 5, none: 0 }[v.c80], { full: "The full ₹1.5 lakh.", part: "Part of the limit.", none: "None, or unknown." }[v.c80]);
+    add("nps", { yes: 10, unsure: 3, no: 0 }[v.nps], { yes: inr(L.nps1b) + " in your own NPS.", unsure: "Not sure: check your NPS statement.", no: "Nothing in your own NPS." }[v.nps]);
+    add("c80", { full: 10, part: 5, none: 0 }[v.c80], { full: "The full " + T.lakh(L.c80) + ".", part: "Part of the limit.", none: "None, or unknown." }[v.c80]);
     add("meal", v.meal ? 3 : 0, v.meal ? "You use a meal card." : "No meal card yet.");
     add("enps", v.enps ? 4 : 0, v.enps ? "Your employer pays into your NPS." : "No employer NPS yet.");
     add("lta", v.lta ? 3 : 0, v.lta ? "You claim LTA." : "LTA not claimed.");
@@ -102,7 +102,7 @@
       table: { head: ["What we checked, and why", "Points", "Out of"], rows: rows, foot: ["Your score", String(score), "100"] },
       html: plan + TB.dg.cardHtml(),
       notes: ["The rupee figure is an estimate from round figures, not a promise. It is the tax you pay now less the tax in the cheaper regime if you claimed what you left out. It assumes " +
-        T.money(MEAL) + " of meal vouchers, employer NPS at 14% (new) or 10% (old) of basic pay with basic at half of pay, 80C ₹1.5 lakh, own NPS ₹50,000, 80D ₹25,000 for you and for your parents, home-loan interest of ₹1 lakh and HRA of 10% of pay where they apply."],
+        T.money(MEAL) + " of meal vouchers, employer NPS at 14% (new) or 10% (old) of basic pay with basic at half of pay, 80C " + T.lakh(L.c80) + ", own NPS " + T.money(L.nps1b) + ", 80D " + T.money(L.d80) + " for you and for your parents, home-loan interest of ₹1 lakh and HRA of 10% of pay where they apply."],
       n: { score: score, gap: gap, free: free ? 1 : 0, oldCan: oldCan ? 1 : 0, regime: items[0].pts, rent: items[1].pts, loan: items[2].pts, d80: items[3].pts, d80p: items[4].pts, nps: items[5].pts, c80: items[6].pts, meal: items[7].pts, enps: items[8].pts, lta: items[9].pts, f16: items[10].pts, adv: items[11].pts },
       card: card,
       text: "My tax gap score: " + score + " out of 100 (" + word + "). Worked out on TaxBachat, free and private.",

@@ -197,5 +197,21 @@
     "empty": true
    }
   }
+,
+  {
+   "name": "Deductions above the pay: 50,000 + 20,000 + 30,000 a month = 12,00,000 a year, but own PF 1,00,000 a month (12,00,000) + professional tax 200 (2,400) = 12,02,400 is more than that, so no take-home figure (it would be negative) and the reason is given (input fuzz)",
+   "in": {"basis": "month", "basic": 50000, "hra": 20000, "special": 30000, "epfee": 100000, "pt": 200, "city": "metro"},
+   "expect": {"empty": true, "emptySub": "~Your PF and professional tax (₹12,02,400 a year) are more than your gross pay of ₹12,00,000"}
+  },
+  {
+   "name": "Employer NPS of 10,00,000 a month on pay of 12,00,000 a year: the NPS above 14% of basic is taxed as pay, so the tax alone passes the gross pay; no negative take-home, a message instead (input fuzz)",
+   "in": {"basis": "month", "basic": 50000, "hra": 20000, "special": 30000, "npser": 1000000, "city": "metro"},
+   "expect": {"empty": true, "emptySub": "~come to more than your gross pay of ₹12,00,000"}
+  },
+  {
+   "name": "Employer NPS of 1,00,000 a month on the same pay still leaves a take-home: 12,00,000 less new-regime tax of 2,70,660 = 9,29,340 a year, 77,445 a month (unchanged by the check)",
+   "in": {"basis": "month", "basic": 50000, "hra": 20000, "special": 30000, "npser": 100000, "city": "metro"},
+   "expect": {"n.takeNew": 929340, "n.monthNew": 77445, "n.taxNew": 270660}
+  }
  ]
 }

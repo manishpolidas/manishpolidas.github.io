@@ -4,11 +4,13 @@
   var T = TB.T, S = TB.struct, money = T.money;
   var K = function (n) { return Math.round(n); };
 
+  var PT_MAX = 2500;   // Article 276 of the Constitution: professional tax is at most Rs 2,500 a year
+
   function inputs(v) {
     var pct = v.basicpct || 0;
     return {
       ctc: v.ctc, regime: v.regime === "old" ? "old" : "new", metro: v.city !== "other", rent: v.rent,
-      basicPct: pct, pfFull: v.pf === "full", other: v.other, pt: v.pt, c80: v.c80, ded: v.ded,
+      basicPct: pct, pfFull: v.pf === "full", other: v.other, pt: Math.min(v.pt, PT_MAX), ptCapped: v.pt > PT_MAX, c80: v.c80, ded: v.ded,
       basic0: v.basic0, hra0: v.hra0, hra0Given: !!(v._given && v._given.hra0),
       meals: Math.min(31, v.meals), phone: v.phone * 12, books: v.books, lta: v.lta,
       car: v.car * 12, big: v.carsz === "b", driver: !!v.driver, npsMax: !!v.npsmax
@@ -206,6 +208,7 @@
       work.push(["Take-home a year", "CTC less employer-only costs, your PF, professional tax and tax", p.takeAfter]);
 
       var notes = [];
+      if (c.ptCapped) notes.push("Professional tax is at most ₹2,500 a year, so we counted ₹2,500.");
       p.steps.forEach(function (s) { if (!s.on && s.why) notes.push("<b>" + s.name + " left out.</b> " + s.why + "."); });
       if (c.npsMax !== true && p.byk.nps && p.nps < Math.min(K(S.ENPS[rg] * p.basic), Math.max(0, S.RET_CAP - p.erPF))) {
         notes.push("<b>Employer NPS is set at " + money(p.nps) + ".</b> More would not lower your tax further, so the rest stays in your pay. Tick the box to use the full limit anyway.");

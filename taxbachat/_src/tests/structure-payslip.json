@@ -44,6 +44,13 @@
      "expect": {"n.tdsExpected": 6484, "n.hraEx": 300000, "n.check": 1, "n.flag": 1, "n.ok": 4}},
     {"name": "Basic pay of 20% of gross (20,000 of 1,00,000) gets a check about the labour codes; PF 12% of 20,000 = 2,400 is right",
      "in": {"month": "2026-11", "basic": 20000, "hra": 10000, "special": 70000, "pf": 2400, "pt": 200, "tds": 0, "net": 97400, "regime": "new", "state": "MH"},
-     "expect": {"n.check": 1, "n.ok": 5, "n.pfMin": 2400}}
+     "expect": {"n.check": 1, "n.ok": 5, "n.pfMin": 2400}},
+    {"name": "Deductions above the pay: gross 50,000 + 20,000 + 30,000 = 1,00,000 but PF 1,00,000 + professional tax 200 = 1,00,200, so the lines give 1,00,000 - 1,00,200 = -200. Flagged as deductions more than pay, and the row shows the 200 excess, not a negative net pay (input fuzz)",
+     "in": {"month": "2026-11", "basic": 50000, "hra": 20000, "special": 30000, "pf": 100000, "pt": 200, "tds": 0, "regime": "new", "state": "MH"},
+     "expect": {"n.netExpected": -200, "n.flag": 1, "html": "~are more than the gross pay of ₹1,00,000, by ₹200", "rows.3": ["Deductions more than gross pay by", 200]}},
+    {"name": "Other deductions of 97,000 on a gross of 1,00,000 with PF 3,000 and professional tax 200: 1,00,000 - 1,00,200 = -200, flagged even with net pay 0 typed",
+     "in": {"month": "2026-11", "basic": 50000, "hra": 20000, "special": 30000, "pf": 3000, "pt": 200, "tds": 0, "odd": 97000, "net": 0, "regime": "new", "state": "MH"},
+     "expect": {"n.netExpected": -200, "n.flag": 1, "html": "~are more than the gross pay of ₹1,00,000, by ₹200"}}
+
   ]
 }

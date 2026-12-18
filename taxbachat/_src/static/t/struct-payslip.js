@@ -129,7 +129,10 @@
       // 5. Net pay
       var net = gross - v.pf - v.pt - v.tds - v.odd;
       n.netExpected = net;
-      if (!v.net) items.push(item("skip", "Net pay adds up", "Add the net pay from your payslip to check the sum. The lines you entered give " + money(net) + ".", "Enter the net pay."));
+      var dedAll = v.pf + v.pt + v.tds + v.odd;
+      if (net < 0) items.push(item("flag", "Net pay adds up", "The deductions you entered (PF, professional tax, TDS and other deductions, " + money(dedAll) + ") are more than the gross pay of " + money(gross) + ", by " + money(-net) + ". A payslip cannot take more than it pays.",
+        "Check each deduction for a typing slip, such as a yearly figure in a monthly line, or an amount entered twice."));
+      else if (!v.net) items.push(item("skip", "Net pay adds up", "Add the net pay from your payslip to check the sum. The lines you entered give " + money(net) + ".", "Enter the net pay."));
       else if (Math.abs(v.net - net) <= 1) items.push(item("ok", "Net pay adds up", "Gross " + money(gross) + " less PF, professional tax, TDS and other deductions of " + money(v.pf + v.pt + v.tds + v.odd) + " is " + money(net) + ", as on your slip.", "Nothing to do."));
       else items.push(item("flag", "Net pay adds up", "The lines give " + money(net) + " but the slip shows " + money(v.net) + ", a difference of " + money(Math.abs(v.net - net)) + (v.net < net ? " less" : " more") + ".", "Look for a deduction you did not enter (a loan, an advance, insurance, a reimbursement), or ask HR for a breakdown."));
 
@@ -160,7 +163,7 @@
 
       return {
         verdict: verdict, sub: sub, html: html,
-        rows: [["Projected tax for the year", A.tax], ["Tax a month, " + rg + " regime", exp], ["Tax a month, " + other + " regime", alt], ["Net pay from the lines you entered", net]],
+        rows: [["Projected tax for the year", A.tax], ["Tax a month, " + rg + " regime", exp], ["Tax a month, " + other + " regime", alt], net < 0 ? ["Deductions more than gross pay by", -net] : ["Net pay from the lines you entered", net]],
         work: work, n: n,
         notes: ["A guide from the lines you entered. Payroll also counts perks, other income and deductions it knows of, so a small gap is normal."],
         csv: [["Check", "Result", "Finding", "What to do"]].concat(items.map(function (x) { return [x.title, LABEL[x.st], T.strip(x.found), T.strip(x.todo)]; })),

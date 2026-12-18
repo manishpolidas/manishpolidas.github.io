@@ -386,6 +386,90 @@
   {
    "name": "Down: no months and no date asks for them",
    "eval": "LT(\"vehicle-down-payment-planner\",{\"price\": 1200000},{\"empty\": true, \"emptySub\": \"~months\"})"
+  },
+  {
+   "name": "EMI: a processing fee of 1,00,000% of the loan is refused, not '−₹95,90,40,000 received'",
+   "in": {
+    "ex": 1000000,
+    "rto": 100000,
+    "ins": 40000,
+    "acc": 20000,
+    "dp": 200000,
+    "rate": 9.5,
+    "ten": 5,
+    "pf": 100000,
+    "pfu": "pct"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~from 0 to 100"
+   }
+  },
+  {
+   "name": "EMI: a fee of 100% of the loan is allowed when added to the loan: 9,60,000 + 9,60,000 = 19,20,000 worked on",
+   "in": {
+    "ex": 1000000,
+    "rto": 100000,
+    "ins": 40000,
+    "acc": 20000,
+    "dp": 200000,
+    "rate": 9.5,
+    "ten": 5,
+    "pf": 100,
+    "pfu": "pct",
+    "pfm": "add"
+   },
+   "expect": {
+    "n.fee": 960000,
+    "n.P": 1920000
+   }
+  },
+  {
+   "name": "EMI: a fee in rupees as large as the loan, deducted from it, is refused (you would receive nothing)",
+   "in": {
+    "ex": 1000000,
+    "rto": 100000,
+    "ins": 40000,
+    "acc": 20000,
+    "dp": 200000,
+    "rate": 9.5,
+    "ten": 5,
+    "pf": 960000,
+    "pfu": "amt",
+    "pfm": "ded"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~can’t be as large as the loan"
+   }
+  },
+  {
+   "name": "EMI: every field 1.5 (₹2 prices, 1.5% funded) makes a loan under ₹1: asked to check the inputs, not 'EMI ₹0, interest −₹0'",
+   "in": {
+    "ex": 2,
+    "rto": 2,
+    "ins": 2,
+    "acc": 2,
+    "war": 2,
+    "oth": 2,
+    "dp": 2,
+    "ltv": 1.5,
+    "rate": 1.5,
+    "ten": 1.5,
+    "pf": 1.5
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~less than ₹1"
+   }
+  },
+  {
+   "name": "EMI: ₹10 loan at 1.5% for 18 months; the 'Rate −1%' chip (0.5%) changes the interest by under a rupee and shows no '−₹0'",
+   "eval": "(function(){var v=TB.T.read(document.getElementById('tf')),i={\"ex\": 10, \"rto\": 0, \"ins\": 0, \"acc\": 0, \"war\": 0, \"oth\": 0, \"dp\": 0, \"ltv\": 100, \"rate\": 1.5, \"ten\": 1.5, \"unit\": \"y\", \"pf\": 0};Object.keys(i).forEach(function(k){v[k]=i[k];v._given[k]=true;});var r=TB.calc['vehicle-loan-emi-calculator'](v);return !r.empty&&r.html.indexOf('Rate −1%')>=0&&!/[-−]₹0(?![\\d,])/.test(r.html)||JSON.stringify(r.empty?r.emptySub:r.html.replace(/<[^>]+>/g,' '));})()"
+  },
+  {
+   "name": "Elig: a price of 1,00,000 under the 2,00,000 down payment needs no loan: 'None', EMI 0, never −₹1,00,000",
+   "eval": "LT(\"vehicle-loan-eligibility-calculator\",{\"inc\": 80000, \"emis\": 8000, \"foir\": 50, \"rate\": 9.5, \"ten\": 5, \"ltv\": 85, \"dp\": 200000, \"price\": 100000},{\"n.chkLoan\": 0, \"n.chkEmi\": 0, \"rows.1.1\": \"~None: your down payment covers the price\"})"
   }
  ]
 }

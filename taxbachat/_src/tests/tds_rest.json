@@ -1,0 +1,241 @@
+{
+ "page": "tds-rest-of-year-calculator/",
+ "fn": "tds-rest-of-year-calculator",
+ "today": "2026-12-18",
+ "cases": [
+  {
+   "name": "Nothing typed: no result yet",
+   "in": {},
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "1,20,000 tax, 80,000 TDS so far, 3 months: 40,000 left ÷ 3 = 13,333.33, rounded to the nearest rupee 13,333; March takes 40,000 − 13,333 × 2 = 13,334. Average so far 80,000 ÷ 9 = 8,888.9 → 8,889; 13,333 − 8,889 = 4,444 more a month",
+   "in": {
+    "tax": 120000,
+    "tds": 80000,
+    "months": 3
+   },
+   "tol": 0,
+   "expect": {
+    "n.rem": 40000,
+    "n.monthly": 13333,
+    "n.last": 13334,
+    "n.avg": 8889,
+    "n.elapsed": 9,
+    "n.over": 0,
+    "verdict": "~₹13,333 a month in TDS, January to March",
+    "sub": "~Typical; your employer’s payroll may differ",
+    "hint": "~₹4,444 a month above your average so far of ₹8,889"
+   }
+  },
+  {
+   "name": "1,20,000 tax, 90,000 TDS so far, 3 months: 30,000 ÷ 3 = 10,000 a month exactly, March also 10,000. Average so far 90,000 ÷ 9 = 10,000: the same",
+   "in": {
+    "tax": 120000,
+    "tds": 90000,
+    "months": 3
+   },
+   "tol": 0,
+   "expect": {
+    "n.rem": 30000,
+    "n.monthly": 10000,
+    "n.last": 10000,
+    "n.avg": 10000,
+    "hint": "~The same as your average so far"
+   }
+  },
+  {
+   "name": "60,000 tax, 70,000 TDS so far: nothing more is deducted, 10,000 comes back as a refund when the return is filed",
+   "in": {
+    "tax": 60000,
+    "tds": 70000,
+    "months": 3
+   },
+   "tol": 0,
+   "expect": {
+    "n.monthly": 0,
+    "n.rem": 0,
+    "n.over": 10000,
+    "verdict": "~No more TDS: you are ₹10,000 over",
+    "sub": "~₹10,000 extra comes back as a refund when you file your return"
+   }
+  },
+  {
+   "name": "Estimate 0 with no TDS: nothing to deduct",
+   "in": {
+    "tax": 0,
+    "tds": 0,
+    "months": 3
+   },
+   "expect": {
+    "n.monthly": 0,
+    "n.rem": 0,
+    "n.over": 0,
+    "verdict": "~Nothing to deduct"
+   }
+  },
+  {
+   "name": "TDS so far equals the tax: no more needed",
+   "in": {
+    "tax": 120000,
+    "tds": 120000,
+    "months": 2
+   },
+   "expect": {
+    "n.monthly": 0,
+    "verdict": "~No more TDS is needed"
+   }
+  },
+  {
+   "name": "1 month left: the whole balance 40,000 comes off in March",
+   "in": {
+    "tax": 120000,
+    "tds": 80000,
+    "months": 1
+   },
+   "tol": 0,
+   "expect": {
+    "n.monthly": 40000,
+    "n.last": 40000,
+    "verdict": "~₹40,000 a month in TDS in March"
+   }
+  },
+  {
+   "name": "0 months left: a message, no division by zero; 40,000 still due is paid before filing",
+   "in": {
+    "tax": 120000,
+    "tds": 80000,
+    "months": 0
+   },
+   "expect": {
+    "n.monthly": 0,
+    "n.left": 0,
+    "n.rem": 40000,
+    "verdict": "~No months are left",
+    "sub": "~pay it yourself before you file"
+   }
+  },
+  {
+   "name": "0 months left and paid over: refund note",
+   "in": {
+    "tax": 60000,
+    "tds": 70000,
+    "months": 0
+   },
+   "expect": {
+    "n.over": 10000,
+    "sub": "~comes back as a refund"
+   }
+  },
+  {
+   "name": "Negative tax is rejected",
+   "in": {
+    "tax": -120000,
+    "tds": 80000,
+    "months": 3
+   },
+   "expect": {
+    "verdict": "~Check your figures"
+   }
+  },
+  {
+   "name": "Negative TDS so far is rejected",
+   "in": {
+    "tax": 120000,
+    "tds": -5000,
+    "months": 3
+   },
+   "expect": {
+    "verdict": "~Check your figures"
+   }
+  },
+  {
+   "name": "Negative months are rejected",
+   "in": {
+    "tax": 120000,
+    "tds": 80000,
+    "months": -1
+   },
+   "expect": {
+    "verdict": "~Check the months left"
+   }
+  },
+  {
+   "name": "13 months are rejected",
+   "in": {
+    "tax": 120000,
+    "tds": 80000,
+    "months": 13
+   },
+   "expect": {
+    "verdict": "~Check the months left"
+   }
+  },
+  {
+   "name": "2.5 months are rejected (a whole number)",
+   "in": {
+    "tax": 120000,
+    "tds": 80000,
+    "months": 2.5
+   },
+   "expect": {
+    "verdict": "~Check the months left"
+   }
+  },
+  {
+   "name": "Months blank on 31 December 2026 (India): December to March = 4; 40,000 ÷ 4 = 10,000",
+   "today": "2026-12-31",
+   "in": {
+    "tax": 120000,
+    "tds": 80000
+   },
+   "expect": {
+    "n.left": 4,
+    "n.monthly": 10000,
+    "verdict": "~December to March"
+   }
+  },
+  {
+   "name": "Months blank on 1 January 2027: January to March = 3; 40,000 ÷ 3 → 13,333",
+   "today": "2027-01-01",
+   "in": {
+    "tax": 120000,
+    "tds": 80000
+   },
+   "expect": {
+    "n.left": 3,
+    "n.monthly": 13333
+   }
+  },
+  {
+   "name": "Months blank on 1 March 2027: March only = 1; the whole 40,000",
+   "today": "2027-03-01",
+   "in": {
+    "tax": 120000,
+    "tds": 80000
+   },
+   "expect": {
+    "n.left": 1,
+    "n.monthly": 40000
+   }
+  },
+  {
+   "name": "Months rule: 1 April 12, 18 December 4, 31 December 4, 1 January 3, 28 February 2, 31 March 1",
+   "eval": "(function(){var f=TB.tdsRest.monthsLeft,g=[f('2026-04-01'),f('2026-12-18'),f('2026-12-31'),f('2027-01-01'),f('2027-02-28'),f('2027-03-31')];return g.join()==='12,4,4,3,2,1'||'got '+g})()"
+  },
+  {
+   "name": "India time: 31 December 2026 at 19:00 UTC is already 1 January 2027 in India, so 3 months",
+   "eval": "(function(){var d=TB.todayIST(Date.parse('2026-12-31T19:00:00Z')),m=TB.tdsRest.monthsLeft(d);return (d==='2027-01-01'&&m===3)||'got '+d+' '+m})()"
+  },
+  {
+   "name": "The page states the months rule and links the income tax calculator",
+   "eval": "(function(){var t=document.body.textContent;return (t.indexOf('January 3, February 2, March 1')>0&&!!document.querySelector('#tf a[href$=\"income-tax-calculator/\"]'))||'rule or link missing'})()"
+  },
+  {
+   "name": "A minus typed in the form is kept and rejected, not read as 0",
+   "eval": "(function(){var f=document.getElementById('tf');document.getElementById('tax').value='1,20,000';document.getElementById('tds').value='-5,000';document.getElementById('months').value='3';var v=TB.T.read(f),r=TB.calc['tds-rest-of-year-calculator'](v);document.getElementById('tax').value='';document.getElementById('tds').value='';document.getElementById('months').value='';return /Check your figures/.test(r.verdict)||('got '+v.tds+' '+r.verdict)})()"
+  }
+ ]
+}

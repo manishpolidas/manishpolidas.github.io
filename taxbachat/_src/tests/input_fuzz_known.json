@@ -1,0 +1,3 @@
+{
+ "_about": "Known bugs found by tests/input_fuzz.js. Key: slug|field|value|check, '*' matches any part, field '*all' is the all-fields pass. A key listed here prints SKIP and doesn't fail the run; when it no longer matches, the test prints FIXED? and the entry should go."
+}

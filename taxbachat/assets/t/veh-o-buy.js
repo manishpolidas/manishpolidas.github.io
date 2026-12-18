@@ -15,6 +15,8 @@
       var N = 12 * H, ret = v._given.ret ? v.ret : 6;
       if (ret < 0 || ret > 30) return { empty: true, emptySub: "Enter the yearly return on your spare money after tax in per cent, such as 6." };
       var price = v.price, ins = v.ins || 0, maint = v.maint || 0;
+      var badD = V.ratesBad(v, ["d1", "d2", "d3"]);
+      if (badD) return { empty: true, emptySub: badD };
       var rates = V.rates(v, kind, ["d1", "d2", "d3"]);
       var resale = v._given.resale ? price * Math.min(100, v.resale) / 100 : price * V.retain(rates, H);
       var P = price - v.down, ten = v._given.ten ? v.ten : kind.ten;

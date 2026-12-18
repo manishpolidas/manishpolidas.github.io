@@ -48,12 +48,12 @@
 
       return {
         verdict: verdict, sub: sub, cmp: cmp,
-        rows: [["HUF’s tax", hufPays], ["Karta’s extra tax if it were his income", kExtra], ["Tax saved by the HUF", saving]],
+        rows: [["HUF’s tax", hufPays], ["Karta’s extra tax if it were his income", kExtra], saving < 0 ? ["Extra tax with the HUF", -saving] : ["Tax saved by the HUF", saving]],
         hint: member ? "" : "<b>No rebate for an HUF.</b> A resident individual with income up to ₹12 lakh pays nothing in the new regime. An HUF pays tax above its ₹4 lakh basic exemption (₹2.5 lakh in the old regime).",
         work: work,
         notes: ["Only income that truly belongs to the HUF saves tax: ancestral or inherited property and what it earns. Your own salary can’t go through it."],
         n: { hufNew: tn, hufOld: to, huf: hufPays, karta: kExtra, saving: saving, income: Math.round(income), reg: best },
-        share: "My HUF’s tax: " + T.money(hufPays) + " (saves " + T.money(saving) + ")."
+        share: "My HUF’s tax: " + T.money(hufPays) + (saving < 0 ? " (costs " + T.money(-saving) + " more than in my hands)." : " (saves " + T.money(saving) + ").")
       };
     }
   });

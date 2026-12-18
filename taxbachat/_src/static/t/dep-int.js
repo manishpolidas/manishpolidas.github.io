@@ -62,6 +62,7 @@
       if (other > 0) notes.push("Other interest of " + M(other) + " is counted as income, but its TDS rules differ from a bank's, so no TDS is worked out for it. Use the " + a("tds-rate-finder", "TDS rate finder") + ".");
       if (!old && total > 0) notes.push("The new regime has no 80TTA or 80TTB deduction, so all the interest is taxed.");
       if (old && !senior && sav < total) notes.push("Fixed and recurring deposit interest does not count for 80TTA; only the " + M(sav) + " from savings accounts does.");
+      if (tds > 0 && sav > 0) notes.push("Savings account interest is counted towards each bank's TDS limit here. Many banks do not deduct TDS on savings interest, and we have not confirmed the rule, so the TDS may be lower: check with your bank.");
       if (tds > 0) notes.push("If your tax for the year will be nil, a Form 121 (the old 15G and 15H) to each bank may stop this TDS. Check with the " + a("form-15g-15h-checker", "Form 121 checker") +
         (withI.total === 0 ? ". Your estimated tax with this interest is nil, so it is worth checking." : "."));
       notes.push("The interest shows in your AIS. Match it with your passbooks: " + a("ais-matcher", "AIS matcher") + ". Banks decide the TDS from their own records, so it may differ from this estimate.");

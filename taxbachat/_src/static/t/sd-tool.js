@@ -53,6 +53,9 @@
     var cash = gross - eepf - pt;
     var hNew = cash - tn.total, hOld = cash - to.total;
     var best = hOld > hNew ? "old" : "new", diff = Math.abs(hOld - hNew);
+    if (Math.max(hNew, hOld) < 0) return { empty: true, emptySub: (eepf + pt > gross ? "Your PF and professional tax (" + M(eepf + pt) + " a year) are more than your gross pay of " + M(gross) + "."
+      : "With these figures your PF, professional tax and the income tax on your pay, including employer PF and NPS above the tax-free limits, come to more than your gross pay of " + M(gross) + ".") +
+      " Nothing would be left to take home. Check those lines, and the month or year choice." };
     var mo = function (x) { return Math.round(x / 12); };
 
     var verdict = "You take home about <em>" + M(mo(best === "new" ? hNew : hOld)) + "</em> a month";

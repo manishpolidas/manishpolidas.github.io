@@ -84,7 +84,10 @@
         for (var k = 0; k < 50; k++) { var mid = (lo + hi) / 2; if (f(mid) > 0) lo = mid; else hi = mid; }
         be = (lo + hi) / 2;
       }
-      var net = saved - lost - fees, cut = s0.months - s1.months;
+      // Under half a rupee shows as ₹0; keep its sign off so it doesn't read "−₹0".
+      if (Math.abs(fees) < 0.5) fees = 0;
+      var net = saved - lost - fees; if (Math.abs(net) < 0.5) net = 0;
+      var cut = s0.months - s1.months;
       var emi1 = s1.months ? (mode === "emi" ? s1.rows[0].emi : s1.emi) : 0;
       var endWord = L.span(n0);
 
@@ -116,7 +119,7 @@
       if (v.yearly > 0) work.push(["Prepay every 12 EMIs", T.money(v.yearly) + " a year while the loan lasts", -(s1.extra - s1.extra0)]);
       work.push(["Interest after prepaying", mode === "ten" ? "Same EMI, " + s1.months + " EMIs" : "Lower EMI, same end date", s1.interest],
         ["Interest saved", "", saved]);
-      if (old) work.push(["Tax deduction lost", tax ? "Interest up to ₹2 lakh a year is deducted in the old regime; less interest means a smaller deduction" : "Add your salary to work this out", -lost]);
+      if (old) work.push(["Tax deduction lost", tax ? "Interest up to ₹2 lakh a year is deducted in the old regime; less interest means a smaller deduction" : "Add your salary to work this out", lost ? -lost : 0]);
       if (fees) work.push(["Prepayment charges", rt(fee * 100) + " of what you prepay", -fees]);
       work.push(["Net saving", "", net],
         ["Prepay, then invest what it frees", "EMIs you no longer pay are invested at " + rt(ret * 100) + " a year after tax until the original end", g.A],
@@ -139,7 +142,7 @@
         ],
         rows: [
           ["Interest saved", saved],
-          old ? ["Tax deduction lost (old regime)" + (tax ? "" : "<small>Add your salary to work it out</small>"), -lost] : ["Tax effect", "None in the new regime"],
+          old ? ["Tax deduction lost (old regime)" + (tax ? "" : "<small>Add your salary to work it out</small>"), lost ? -lost : 0] : ["Tax effect", "None in the new regime"],
           fees ? ["Prepayment charges", -fees] : null,
           ["Net saving", net],
           ["What the loan costs you after tax now", tax && mt > 0 ? rt(post) + " a year" : rt(pct) + " a year"],

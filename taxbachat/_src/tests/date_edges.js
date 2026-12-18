@@ -27,10 +27,6 @@ const DEV = /[ऀ-ॿ]/;
 const MONTHS_EN = /\b(January|February|March|April|May|June|July|August|September|October|November|December)\b/;
 // Known bugs: [edge, page, check] -> note. The check still runs; a pass prints "FIXED?" so the entry can go.
 const FIXME = {
-  "31 March 2027|hi/*|menu after": "FIXME: from 1 April 2027 the Hindi pages' menu shows the English 'Tax saving' (build.py menu_links MAR31_FROM item; no entry in tools/_hi_ui.py)",
-  "15 March 2027|hi/advance-tax-calculator/?tax=250000&tds=100000|month names in Hindi": "FIXME: from 16 March 2027 the Hindi advance tax calculator leaves the four-date list in its 'Interest already due' hint in English ('15 June 2026, 15 September 2026, 15 December 2026 and 15 March 2027')",
-  "31 March 2027|hi/march-tax-saver/?sal=1500000&regime=old&age=30&basic=600000&c80=20000&par=true|english before": "FIXME: on 31 March 2027 the Hindi last-minute saver's countdown reads 'आज आख़िरी दिन है until 31 March 2027, the last day for tax year 2026-27.' (tools/_hi_ui.py has a pattern for '<b>N days left</b> until ...' but none for '<b>Last day today</b> until ...')",
-  "31 July 2027|hi/advance-tax-calculator/?how=inc&salary=1800000&age=60&res=res|english after": "FIXME: from 1 August 2027 the Hindi advance tax calculator shows the senior-citizen sentence in English ('... The due date, 31 July 2027, has passed: ...'; no pattern in tools/_hi_ui.py)"
 };
 
 const SAVER = "sal=1500000&regime=old&age=30&basic=600000&c80=20000&par=true";

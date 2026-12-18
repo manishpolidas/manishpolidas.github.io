@@ -1,0 +1,21 @@
+{
+	"name": "tiny-hyd",
+	"license": "GPL-2.0-or-later",
+	"version": "0.1.0",
+	"private": true,
+	"description": "A small live model of Rajiv Gandhi International Airport, Hyderabad, adapted from Tiny BLR.",
+	"type": "module",
+	"scripts": {
+		"insights": "node tools/insights/server.mjs",
+		"start": "node scripts/dev.mjs",
+		"serve": "node server.mjs",
+		"test": "node test/startup.mjs && node test/layout.mjs && node test/sim.mjs && node test/taxi.mjs && node test/routes.mjs && node test/xplane.mjs && node test/pace.mjs && node test/feeds.mjs && node test/parking.mjs && node test/lights.mjs && node test/cards.mjs && node test/sizes.mjs && node test/api.mjs && node test/hosted-final.mjs && node test/hosted-departure.mjs && node test/counts.mjs && node test/lifecycle.mjs && node test/net.mjs && node test/usage.mjs && node test/insights.mjs && node test/deploy.mjs"
+	},
+	"engines": {
+		"node": ">=20"
+	},
+	"devDependencies": {
+		"miniflare": "^4.20260730.0",
+		"playwright": "^1.65.1"
+	}
+}

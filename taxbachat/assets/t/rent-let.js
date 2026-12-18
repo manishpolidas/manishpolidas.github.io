@@ -45,6 +45,11 @@
       else if (inc < 0) verdict = "Your loss from this house: <em>" + M(loss) + "</em>";
       else verdict = "Nothing is taxed on this house: <em>" + M(0) + "</em>";
       if (noOther) sub = "Add your salary or other income to see the tax it adds. The house shows " + (inc < 0 ? "a loss of " + M(loss) : "income of " + M(inc)) + " after the 30% deduction and interest.";
+      else if (inc < 0)   // a loss lowers tax only in the old regime, up to ₹2 lakh (section 109); the new regime does not set it off
+        sub = (oAdd < 0 ? "It cuts your tax in the old regime by " + M(-oAdd) + ", as up to ₹2 lakh of the loss comes off your other income"
+          : "It doesn’t lower your tax in the old regime, which is " + M(oW.total) + " with or without the loss") +
+          ". In the new regime the loss can’t reduce your other income, so your tax there is unchanged. You pay "
+          + M(Math.min(oW.total, nW.total)) + " in all in the " + best + " regime" + (diff ? ", " + M(diff) + " less than in the other" : "") + ".";
       else sub = "It adds " + M(oAdd) + " to your tax in the old regime and " + M(nAdd) + " in the new. You pay " + M(Math.min(oW.total, nW.total)) + " in all in the " + best + " regime" + (diff ? ", " + M(diff) + " less than in the other" : "") + ".";
 
       var hint = "";
@@ -62,7 +67,7 @@
         I ? ["Less home-loan interest", -R(I)] : null,
         pre5 ? ["Less pre-construction interest, part " + step + " of 5", -R(pre5)] : null,
         bfUsed ? ["Less loss brought forward", -bfUsed] : null,
-        ["Income or loss from house property", inc],
+        loss ? ["Loss from house property", loss] : ["Income or loss from house property", inc],
         loss ? ["Set off against other income, old regime", setoff] : null,
         cfNow ? ["Carried forward, old regime", cfNow] : null,
         bfLeft ? ["Earlier loss still to carry forward", bfLeft] : null,
@@ -95,7 +100,7 @@
       return {
         verdict: verdict, sub: sub,
         cmp: [
-          { label: "Old regime", value: oW.total, win: best === "old", rows: [["House adds", oAdd], ["Loss set off", setoff]] },
+          { label: "Old regime", value: oW.total, win: best === "old", rows: [oAdd < 0 ? ["House saves", -oAdd] : ["House adds", oAdd], ["Loss set off", setoff]] },
           { label: "New regime", value: nW.total, win: best === "new", rows: [["House adds", nAdd], ["Loss used", 0]] }
         ],
         rows: rows, hint: hint, work: work, notes: notes,

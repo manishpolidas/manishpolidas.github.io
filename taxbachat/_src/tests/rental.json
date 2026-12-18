@@ -197,6 +197,52 @@
     "n.nav": 0,
     "n.hp": 0
    }
+  },
+  {
+   "name": "Loss wording: rent 20,000, interest 4,00,000, salary 20L: loss 2,32,000; old regime tax falls by 2,00,000 x 30% x 1.04 = 62,400, said as a cut, no minus; new regime unchanged",
+   "in": {
+    "rent": 20000,
+    "int": 400000,
+    "salary": 2000000
+   },
+   "expect": {
+    "n.oldAdd": -62400,
+    "n.newAdd": 0,
+    "sub": "~It cuts your tax in the old regime by ₹62,400",
+    "cmp.0.rows.0": [
+     "House saves",
+     62400
+    ]
+   }
+  },
+  {
+   "name": "Loss with rent blank: interest 2,00,000 and salary 20L: loss 2,00,000, all set off in the old regime: 2,00,000 x 30% x 1.04 = 62,400 less tax; new regime unchanged",
+   "in": {
+    "int": 200000,
+    "salary": 2000000
+   },
+   "expect": {
+    "n.loss": 200000,
+    "n.oldAdd": -62400,
+    "n.newAdd": 0,
+    "sub": "~It cuts your tax in the old regime by ₹62,400",
+    "cmp.0.rows.0": [
+     "House saves",
+     62400
+    ]
+   }
+  },
+  {
+   "name": "Loss but no tax to cut: interest 3,00,000, salary 5L: old tax is 0 either way, said as not lowered",
+   "in": {
+    "int": 300000,
+    "salary": 500000
+   },
+   "expect": {
+    "n.oldAdd": 0,
+    "n.newAdd": 0,
+    "sub": "~It doesn’t lower your tax in the old regime"
+   }
   }
  ]
 }

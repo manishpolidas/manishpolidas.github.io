@@ -289,6 +289,26 @@
     "empty": true,
     "emptySub": "~fewer than the tenure"
    }
+  },
+  {
+   "name": "Prepay: one-time prepayment ₹2 at 4% + 18% GST: charges 2 × 0.0472 = ₹0.09 show 'Less than ₹1', not '−₹0'",
+   "in": {
+    "out": 400000,
+    "left": 36,
+    "rate": 10,
+    "once": 2,
+    "fee": 4
+   },
+   "expect": {
+    "rows.1": [
+     "Charges and GST on them",
+     "Less than ₹1"
+    ]
+   }
+  },
+  {
+   "name": "Prepay (shared formatter TB.T.val): −0.3 rounds to ₹0 with no minus; −0.6 is −₹1; −5,000 is −₹5,000",
+   "eval": "(TB.T.val(-0.3)==='₹0'&&TB.T.val(-0.6)==='−₹1'&&TB.T.val(-5000)==='−₹5,000'&&TB.T.val(0.3)==='₹0'&&TB.T.lakh(-0.3)==='₹0')||[TB.T.val(-0.3),TB.T.val(-0.6),TB.T.val(-5000),TB.T.lakh(-0.3)].join(' | ')"
   }
  ]
 }

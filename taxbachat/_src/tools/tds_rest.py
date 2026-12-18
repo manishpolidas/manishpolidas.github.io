@@ -1,0 +1,73 @@
+"""TDS for the rest of the year: the tax for the year less the TDS deducted so far, spread evenly over the months left to March.
+Script: static/t/tds-rest.js (TB.calc["tds-rest-of-year-calculator"], helpers on TB.tdsRest).
+
+No tax figures of its own: the person types the tax for the year (or works it out on the income tax calculator).
+Rule checked on the e-filing portal's TDS compliance FAQ (questions 19 and 20), 2026-12-18: salary TDS for tax year 2026-27 is
+under section 392(1) of the Income-tax Act, 2025, deducted at the time of payment, with the computation reset from 1 April 2026
+"considering projected income, deductions, and tax regime". The even spread over the months left is the usual payroll method, not
+a figure from the Act, so the page calls it typical."""
+
+VERIFIED = "2026-12-18"
+
+FAQ = ("e-Filing portal: TDS compliance FAQ, questions 19 and 20 (TDS on salary under section 392(1) of the Income-tax Act, 2025)",
+       "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/tds-compliance")
+
+
+def tools(ui):
+    fld = ui.fld
+    form = (
+        ui.fs("Your tax and TDS",
+              fld("tax", "Tax for the year, estimated", f"Your whole tax for tax year {ui.TAX_YEAR}, cess included", "1,20,000", neg=True)
+              + fld("tds", "TDS deducted so far", "Add up the TDS on your payslips from April, or read it from your last payslip", "80,000", neg=True)
+              + fld("months", "Months left, this month included", "Blank counts from today’s date in India: January 3, February 2, March 1; "
+                    "April to December, the months to March with this one included", "", dec=True, neg=True),
+              "Don’t know your tax for the year? Work it out on the " + ui.tool("income-tax-calculator", "income tax calculator")
+              + " and come back.")
+    )
+    rest = dict(
+        slug="tds-rest-of-year-calculator", group="salary", order=27,
+        name="TDS for the rest of the year",
+        title="TDS for the rest of the year: January to March payslips",
+        desc="See what TDS your payslips are likely to show for the months left to March: the tax for the year less the TDS so far, spread evenly.",
+        blurb="What your January to March payslips will likely deduct: the tax left for the year spread over the months to March.",
+        keywords=["tds january", "tds february", "tds march", "remaining tds", "monthly tds", "tds rest of year", "tds on salary",
+                  "payslip tds", "tax left", "tds over deducted", "refund", "months left"],
+        h1="TDS for the rest of the year",
+        lede="Enter your tax for the year and the TDS your employer has deducted so far. See the tax still to come off your pay, what that "
+             "works out to each month until March, and whether you have already paid more than enough.",
+        form=form, script="t/tds-rest.js",
+        example={"tax": "120000", "tds": "80000", "months": "3"},
+        related=["choose-the-cheaper-regime", "section-80c"],
+        who=["salaried"],
+        out_title="Your TDS to March",
+        empty="Enter your tax for the year to see the months left.",
+        next=[("march-tax-saver", "Cut the tax before 31 March"), ("payroll-investment-declaration", "Check your declaration and proofs")],
+        assume="A resident with salary from one employer, tax year " + ui.TAX_YEAR + ". The tax left is spread evenly over the months left, rounded to the nearest "
+               "rupee, with the last month taking the rupee or two left over. That is typical; your employer’s payroll may differ, for example "
+               "after a bonus, a late declaration or proofs it did not accept.",
+        sections=[
+            ("How it works", ui.steps([
+                ("The rule", "Your employer deducts TDS on salary when it pays you, under section 392(1) of the Income-tax Act, 2025, working from "
+                             "your projected income, deductions and regime for the year."),
+                ("The usual method", "Each month payroll works out the tax for the whole year, takes off the TDS already deducted and divides "
+                                     "the rest by the months left. This page does the same with your figures."),
+                ("Months left", "This month counts. January leaves 3 months (January, February, March), February 2 and March 1. From April to "
+                                "December it is the months up to March, this one included: 12 in April, 4 in December. The date is India’s."),
+                ("Already over", "If the TDS so far is more than the tax for the year, payroll typically deducts nothing more. The extra comes back "
+                                 "as a refund when you file your return.")])),
+            ("A worked example", "<p>Tax for the year ₹1,20,000, TDS so far ₹80,000, three months left (January to March). Tax left: ₹40,000. "
+             "₹40,000 ÷ 3 = ₹13,333.33, so about ₹13,333 a month, with ₹13,334 in March. Nine months have gone, so the average so far was "
+             "₹80,000 ÷ 9 = ₹8,889 a month: each of the last three payslips takes about ₹4,444 more.</p>"),
+            ("Questions", ui.faq([
+                ("Why does my TDS jump in January?", "Often because proofs were not accepted, a bonus was paid or the regime changed. The tax for the "
+                 "year went up and fewer months are left to spread it over."),
+                ("What if no months are left?", "Tax still due can no longer come out of this year’s salary. Pay it yourself before you file your return; "
+                 "the " + ui.tool("advance-tax-calculator", "advance tax calculator") + " shows the dates and any interest."),
+                ("My payslip shows a different figure. Who is right?", "Your employer’s payroll works from its own records: what you declared, the "
+                 "proofs it accepted, a bonus or arrears. Ask payroll for its working. Whatever is over or short is settled in your return."),
+            ])),
+        ],
+        sources=[FAQ],
+        verified=VERIFIED,
+    )
+    return [rest]

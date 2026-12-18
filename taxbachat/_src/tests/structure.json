@@ -30,6 +30,13 @@
     {"name": "A tiny car lease of 3,000 a month (36,000 a year) is below the perk of 60,000, so it would add tax and is left out",
      "in": {"ctc": 2400000, "car": 3000}, "expect": {"n.lease": 0}},
     {"name": "New regime has no HRA exemption: rent of 4,20,000 changes nothing in the new regime plan",
-     "in": {"ctc": 2000000, "regime": "new", "rent": 420000}, "expect": {"n.hra": 0}}
+     "in": {"ctc": 2000000, "regime": "new", "rent": 420000}, "expect": {"n.hra": 0}},
+    {"name": "Professional tax is at most 2,500 a year (Article 276): 1,00,000 typed in the old regime gives the same plan as 2,500 (tax 7,02,156 to 6,34,203, take-home 1,78,441 a month) and says it was capped (input fuzz)",
+     "in": {"ctc": 3000000, "regime": "old", "city": "metro", "pt": 100000},
+     "expect": {"n.taxBeforeOld": 702156, "n.taxAfterOld": 634203, "n.takeAfter": 178441, "n.takeBefore": 185279, "notes.0": "~at most ₹2,500 a year, so we counted ₹2,500"}},
+    {"name": "Professional tax 9999999999999 in the new regime is counted as 2,500 too: take-home 1,94,800 a month, not a negative figure (input fuzz)",
+     "in": {"ctc": 3000000, "regime": "new", "city": "metro", "pt": 9999999999999},
+     "expect": {"n.takeAfter": 194800, "n.takeBefore": 205078, "n.saved": 86673}}
+
   ]
 }

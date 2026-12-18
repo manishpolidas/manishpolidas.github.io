@@ -282,6 +282,104 @@
     "empty": true,
     "emptySub": "~kilometres"
    }
+  },
+  {
+   "name": "TCO: a year-1 fall in value of 1,00,000% is refused, not a resale of −₹82,99,37,632",
+   "in": {
+    "type": "car",
+    "price": 1000000,
+    "gst": 18,
+    "road": 10,
+    "reg": 15000,
+    "yrs": 5,
+    "down": 300000,
+    "rate": 9.5,
+    "ten": 5,
+    "fee": 0.5,
+    "ins": 38000,
+    "insdec": 8,
+    "km": 1000,
+    "eff": 15,
+    "fuel": 100,
+    "fuelup": 3,
+    "maint": 15000,
+    "maintup": 5,
+    "tyre": 24000,
+    "life": 40000,
+    "park": 2000,
+    "d1": 100000
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~from 0 to 100"
+   }
+  },
+  {
+   "name": "TCO: 'Year 3 and later' = 9999999999999 is refused, not '₹1.6e+25 a km'",
+   "in": {
+    "type": "car",
+    "price": 1000000,
+    "gst": 18,
+    "road": 10,
+    "reg": 15000,
+    "yrs": 5,
+    "down": 300000,
+    "rate": 9.5,
+    "ten": 5,
+    "fee": 0.5,
+    "ins": 38000,
+    "insdec": 8,
+    "km": 1000,
+    "eff": 15,
+    "fuel": 100,
+    "fuelup": 3,
+    "maint": 15000,
+    "maintup": 5,
+    "tyre": 24000,
+    "life": 40000,
+    "park": 2000,
+    "d3": 9999999999999
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~from 0 to 100"
+   }
+  },
+  {
+   "name": "TCO: a year-1 fall of 100% leaves a resale of ₹0 and the whole 12,95,000 on-road price as the fall in value",
+   "in": {
+    "type": "car",
+    "price": 1000000,
+    "gst": 18,
+    "road": 10,
+    "reg": 15000,
+    "yrs": 5,
+    "down": 300000,
+    "rate": 9.5,
+    "ten": 5,
+    "fee": 0.5,
+    "ins": 38000,
+    "insdec": 8,
+    "km": 1000,
+    "eff": 15,
+    "fuel": 100,
+    "fuelup": 3,
+    "maint": 15000,
+    "maintup": 5,
+    "tyre": 24000,
+    "life": 40000,
+    "park": 2000,
+    "d1": 100
+   },
+   "expect": {
+    "n.resale": 0,
+    "n.dep": 1295000,
+    "sub": "~worth about ₹0 at the end"
+   }
+  },
+  {
+   "name": "TCO: cost a km uses Indian grouping and paise, never e+ (car on ₹1,000 crore insurance a year, 1 km a month)",
+   "eval": "(function(){var v=TB.T.read(document.getElementById('tf')),i={\"type\": \"car\", \"price\": 1000000, \"gst\": 18, \"road\": 10, \"reg\": 15000, \"yrs\": 5, \"down\": 300000, \"rate\": 9.5, \"ten\": 5, \"fee\": 0.5, \"ins\": 10000000000, \"insdec\": 8, \"km\": 1, \"eff\": 15, \"fuel\": 100, \"fuelup\": 3, \"maint\": 15000, \"maintup\": 5, \"tyre\": 24000, \"life\": 40000, \"park\": 2000};Object.keys(i).forEach(function(k){v[k]=i[k];v._given[k]=true;});var r=TB.calc['vehicle-total-cost-of-ownership'](v),t=r.verdict+' '+JSON.stringify(r.rows);return (!/\\d[eE][+-]?\\d/.test(t)&&/₹[\\d,]+\\.\\d\\d a km/.test(r.verdict))||t;})()"
   }
  ]
 }

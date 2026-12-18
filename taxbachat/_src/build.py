@@ -1654,7 +1654,7 @@ def calc_body():
         f'<p class="lede">Put in your salary and what you claim, and see which regime costs less for tax year {C.TAX_YEAR}, '
         f'by how much, and the deductions at which the old one starts to win. Not sure what you could claim? The '
         f'<a href="{C.BASE}salary-simulator/">salary simulator</a> works out the most you can save, step by step.</p>'
-        f'<div class="calc">{form}{out}</div>'
+        f'<div class="calc"{rbar_attr(True)}>{form}{out}</div>'
         f'<div class="vs" style="margin-top:48px"><div class="grid"><div><h2 style="margin:0 0 8px">The new regime</h2>'
         f'<table class="be"><thead><tr><th>Taxable income</th><th>Rate</th></tr></thead><tbody>{tbl(slabs_new)}</tbody></table>'
         f'<p class="small">No tax up to ₹12 lakh of taxable income, through the rebate, with marginal relief just above it. '
@@ -1683,7 +1683,7 @@ def build_calc():
     body = body.replace("</h1>", "</h1>" + f'<p class="go2"><a href="{C.BASE}professional-tax-planning/">Salaried? Plan your whole year in depth</a></p>', 1)
     page("old-vs-new/", f"Old vs new tax regime calculator, {C.TAX_YEAR} | {C.SITE_NAME}",
          f"Which tax regime costs you less in {C.TAX_YEAR}, by how much, and the deductions at which the old regime wins.",
-         body, scripts=("tax.js", "calc.js"), kind="tool", head=HIU.alts("old-vs-new"))
+         body, scripts=rbar_scripts(True) + ("tax.js", "calc.js"), kind="tool", head=HIU.alts("old-vs-new"))
 
 
 def build_sections():
@@ -1951,7 +1951,7 @@ def build_sim():
         f'<h1>{nw("How much tax can you save on your salary?")}</h1>'
         f'<p class="lede">Put in your salary and see the most you can cut your tax for {C.TAX_YEAR}, in the new regime and '
         f'the old: each step, what it saves, how to do it and what to watch out for.</p>'
-        f'<div class="calc">{form}{out}</div>{plans}'
+        f'<div class="calc"{rbar_attr(True)}>{form}{out}</div>{plans}'
         f'<section class="vs"><div class="sec"><h2>How to do each step</h2><span>Works in both regimes</span></div>'
         f'{hows[0]}</section>'
         f'<section class="vs"><div class="sec"><h2>Old regime only</h2><span>Rent, invest, insure, borrow</span></div>'
@@ -1966,7 +1966,8 @@ def build_sim():
     )
     page("salary-simulator/", f"Salary tax-saving simulator, {C.TAX_YEAR} | {C.SITE_NAME}",
          f"Enter your salary and see the most you can save in tax in {C.TAX_YEAR}, in the old and new regimes, step by "
-         f"step, with how to do each and what to watch out for.", body, scripts=("tax.js", "sim.js"), kind="tool")
+         f"step, with how to do each and what to watch out for.", body, scripts=rbar_scripts(True) + ("tax.js", "sim.js"),
+         kind="tool")
 
 
 # ---------------------------------------------------------------- calculators from _src/tools/
@@ -1998,7 +1999,7 @@ PINNED = [
 ]
 TOOL_FIELDS = {"slug", "group", "name", "blurb", "h1", "lede", "form", "script", "sources", "verified", "title", "desc",
                "out", "empty", "out_title", "small", "sections", "related", "keywords", "example", "data", "css",
-               "layout", "regime", "also", "scripts", "who", "order", "kind", "assume", "sample", "pre", "ids", "rates", "next"}
+               "layout", "regime", "also", "scripts", "who", "order", "kind", "assume", "sample", "pre", "ids", "rates", "next", "rbar"}
 
 
 def steps_html(items):
@@ -2253,6 +2254,15 @@ def group_url(g):
     return f'{C.BASE}calculators/{GROUPS[g][1]}/'
 
 
+def rbar_attr(on):
+    """Opt-in phone result bar (static/rbar.js): a tool with rbar=True gets this on its .calc and loads rbar.js."""
+    return " data-rbar" if on else ""
+
+
+def rbar_scripts(on):
+    return ("rbar.js",) if on else ()
+
+
 def next_links(t):
     """'What next' links under a tool's result, from its optional next=[(slug, label), ...]. Hidden until there is a
     result (tools.js shows it); every slug must be a calculator in tools.json."""
@@ -2328,11 +2338,11 @@ def build_tool(t):
         f'{crumb((C.BASE + "calculators/", "Calculators"), (group_url(g), GROUPS[g][0]), (None, t["name"]))}'
         f'{back}<h1>{nw(t["h1"])}</h1>{HIU.switch_en(t["slug"])}<p class="lede">{t["lede"]}</p>{rnote}{advance_next(False) if t["slug"] == "advance-tax-calculator" else ""}{t.get("pre", "")}'
         f'{sample}<p class="tfav"><button class="lnk" id="tfav" type="button" aria-pressed="false"><span>Add to favourites</span></button></p>'
-        f'<div class="calc{lay}">{form}{out}</div>'
+        f'<div class="calc{lay}"{rbar_attr(t.get("rbar"))}>{form}{out}</div>'
         f'<div class="prose tprose">{secs}</div>{rel_html}{near_html}{srcs}</article></main>{data}'
     )
     title = t.get("title") or f'{t["name"]}, {C.TAX_YEAR} | {C.SITE_NAME}'
-    scripts = ("tax.js", "tools.js") + tuple(t.get("scripts", ())) + (t["script"],)
+    scripts = rbar_scripts(t.get("rbar")) + ("tax.js", "tools.js") + tuple(t.get("scripts", ())) + (t["script"],)
     page(f'{t["slug"]}/', title, t.get("desc") or t["blurb"], body, scripts=scripts, kind="tool", modified=t["verified"],
          head=HIU.alts(t["slug"]) if t["slug"] in HIU.SLUGS else "")
 
@@ -2438,6 +2448,7 @@ def load_extra():
 OWN_FILES = {"sitemap.xml", "llms.txt", "breaks.json", "breaks.md", "states.json", "tools.json"}
 UI.calc_body, UI.tool_out, UI.group_url, UI.GROUPS = (staticmethod(calc_body), staticmethod(tool_out),
                                                        staticmethod(group_url), GROUPS)
+UI.rbar_attr, UI.rbar_scripts = staticmethod(rbar_attr), staticmethod(rbar_scripts)
 EXTRA_PAGES, EXTRA_FILES = load_extra()
 EXTRA_RELS = {pg["rel"] for pg in EXTRA_PAGES}
 

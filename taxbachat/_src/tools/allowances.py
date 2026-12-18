@@ -74,7 +74,7 @@ def _hra(ui):
         ["Limit 1: HRA received", "₹3,00,000"], ["Limit 2: rent minus 10% of salary (₹3,60,000 − ₹60,000)", "₹3,00,000"],
         ["Limit 3: 50% of salary in Bengaluru", "₹3,00,000"], ["Tax-free HRA, the least", "₹3,00,000"]])
     return dict(
-        slug="hra-calculator",
+        slug="hra-calculator", rbar=True,
         next=[("rent-receipt-generator", "Make rent receipts"), ("old-vs-new", "Old regime or new?")],
         group="salary",
         order=8,
@@ -302,7 +302,7 @@ def _home(ui):
         ["80EE or 80EEA", "₹50,000 or ₹1,50,000 more, for old loans that qualify", "Nothing"],
     ])
     return dict(
-        slug="home-loan-tax-calculator",
+        slug="home-loan-tax-calculator", rbar=True,
         next=[("home-loan-prepayment-calculator", "Prepay the loan or not?"), ("old-vs-new", "Old regime or new?")],
         group="money",
         also=["salary"],

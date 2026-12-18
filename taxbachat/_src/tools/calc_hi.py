@@ -129,7 +129,7 @@ def _tool_page(ui, t):
     body = (f'{css}<article class="bp hi-page tool" lang="hi">{crumb}<h1>{p["h1"]}</h1>{_switch(slug)}'
             f'<p class="lede">{p["lede"]}</p>'
             f'<p class="tfav"><button class="lnk" id="tfav" type="button" aria-pressed="false"><span>Add to favourites</span></button></p>'
-            f'<div class="calc{lay}">{form}{_to_hi_links(out)}</div><div class="prose tprose">{secs}</div>'
+            f'<div class="calc{lay}"{ui.rbar_attr(t.get("rbar"))}>{form}{_to_hi_links(out)}</div><div class="prose tprose">{secs}</div>'
             f'{_tail(slug)}{srcs}</article>')
     return slug, body, t
 
@@ -151,11 +151,11 @@ def pages(ui):
     for slug in H.SLUGS:
         p = PAGES[slug]
         if slug == "old-vs-new":
-            body, scripts, data, verified = _calc_page(ui), ("tax.js", "calc.js"), None, C.UPDATED
+            body, scripts, data, verified = _calc_page(ui), ui.rbar_scripts(True) + ("tax.js", "calc.js"), None, C.UPDATED
         else:
             t = by[slug]
             _, body, _ = _tool_page(ui, t)
-            scripts = ("tax.js", "tools.js") + tuple(t.get("scripts", ())) + (t["script"],)
+            scripts = ui.rbar_scripts(t.get("rbar")) + ("tax.js", "tools.js") + tuple(t.get("scripts", ())) + (t["script"],)
             data, verified = t.get("data"), t["verified"]
         body = H.tr_html(body)
         out.append(dict(rel=f"hi/{slug}/", title=p["title"], desc=p["desc"], body=body, scripts=scripts + ("hi.js",),

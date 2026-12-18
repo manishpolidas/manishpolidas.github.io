@@ -87,7 +87,7 @@ def tools(ui):
         + losses(ui)
     )
     out.append(dict(
-        slug="share-capital-gains-calculator",
+        slug="share-capital-gains-calculator", rbar=True,
         group="invest",
         also=["tax"],
         order=10,

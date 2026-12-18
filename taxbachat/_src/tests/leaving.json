@@ -432,6 +432,137 @@
    "expect": {
     "empty": true
    }
+  },
+  {
+   "name": "Resigning on exactly 5 years (1 Jan 2016 to 31 Dec 2020, last day counted): eligible; 60,000 x 15 / 26 x 5 = 1,73,077",
+   "in": {
+    "sector": "cov",
+    "how": "norm",
+    "joined": "2016-01-01",
+    "left": "2020-12-31",
+    "basic": 60000,
+    "da": 0,
+    "total": 0,
+    "rule50": false,
+    "avg10": 0,
+    "recv": 0,
+    "prior": 0,
+    "sal": 0,
+    "regime": "new",
+    "age": 35,
+    "oth": 0,
+    "ded": 0
+   },
+   "expect": {
+    "n.eligible": 1,
+    "n.years": 5,
+    "n.gratuity": 173077
+   }
+  },
+  {
+   "name": "One day short (left 30 Dec 2020 = 4 years 11 months 30 days), resigning: not eligible, nothing due",
+   "in": {
+    "sector": "cov",
+    "how": "norm",
+    "joined": "2016-01-01",
+    "left": "2020-12-30",
+    "basic": 60000,
+    "da": 0,
+    "total": 0,
+    "rule50": false,
+    "avg10": 0,
+    "recv": 0,
+    "prior": 0,
+    "sal": 0,
+    "regime": "new",
+    "age": 35,
+    "oth": 0,
+    "ded": 0
+   },
+   "expect": {
+    "n.eligible": 0,
+    "n.years": 4,
+    "n.gratuity": 0
+   }
+  },
+  {
+   "name": "11 years 6 months 1 day (1 Jan 2016 to 1 Jul 2027) is over six months, rounds up to 12: 60,000 x 15 / 26 x 12 = 4,15,385",
+   "in": {
+    "sector": "cov",
+    "how": "norm",
+    "joined": "2016-01-01",
+    "left": "2027-07-01",
+    "basic": 60000,
+    "da": 0,
+    "total": 0,
+    "rule50": false,
+    "avg10": 0,
+    "recv": 0,
+    "prior": 0,
+    "sal": 0,
+    "regime": "new",
+    "age": 35,
+    "oth": 0,
+    "ded": 0
+   },
+   "expect": {
+    "n.years": 11,
+    "n.yearsRounded": 12,
+    "n.gratuity": 415385
+   }
+  },
+  {
+   "name": "Whole 20L limit used at earlier jobs: room 0, so 0 tax-free and all 3,80,769 (60,000 x 15 / 26 x 11) taxable",
+   "in": {
+    "sector": "cov",
+    "how": "norm",
+    "joined": "2016-01-01",
+    "left": "2026-12-31",
+    "basic": 60000,
+    "da": 0,
+    "total": 0,
+    "rule50": false,
+    "avg10": 0,
+    "recv": 0,
+    "prior": 2000000,
+    "sal": 0,
+    "regime": "new",
+    "age": 35,
+    "oth": 0,
+    "ded": 0
+   },
+   "expect": {
+    "n.gratuity": 380769,
+    "n.exempt": 0,
+    "n.taxable": 380769
+   }
+  },
+  {
+   "name": "Not covered: average 1,00,000 x 15 / 30 x 45 completed years = 22,50,000; tax-free capped at 20,00,000, taxable 2,50,000",
+   "in": {
+    "sector": "not",
+    "how": "norm",
+    "joined": "1981-01-01",
+    "left": "2025-12-31",
+    "basic": 0,
+    "da": 0,
+    "total": 0,
+    "rule50": false,
+    "avg10": 100000,
+    "recv": 0,
+    "prior": 0,
+    "sal": 0,
+    "regime": "new",
+    "age": 35,
+    "oth": 0,
+    "ded": 0
+   },
+   "expect": {
+    "n.years": 45,
+    "n.gratuity": 2250000,
+    "n.exempt": 2000000,
+    "n.taxable": 250000
+   }
   }
  ]
 }

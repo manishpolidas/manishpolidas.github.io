@@ -324,6 +324,123 @@
     "empty": true,
     "emptySub": "~years of service"
    }
+  },
+  {
+   "name": "Avg 50,000, 150 days, 5 years, none used: cash 150/30 x 50,000 = 2,50,000; leave due 5 x 30 = 150 days = 2,50,000; 10 months 5,00,000; exempt 2,50,000, taxable 0",
+   "in": {
+    "when": "leave",
+    "sector": "pvt",
+    "avg": 50000,
+    "years": 5,
+    "credit": 150,
+    "perYear": 30,
+    "availed": 0,
+    "recv": 0,
+    "prior": 0,
+    "sal": 0,
+    "regime": "new",
+    "age": 50,
+    "oth": 0,
+    "ded": 0
+   },
+   "expect": {
+    "n.recv": 250000,
+    "n.exempt": 250000,
+    "n.taxable": 0
+   }
+  },
+  {
+   "name": "Same with 1 day used: leave due 149 days = 149/30 x 50,000 = 2,48,333 exempt; 2,50,000 - 2,48,333 = 1,667 taxable",
+   "in": {
+    "when": "leave",
+    "sector": "pvt",
+    "avg": 50000,
+    "years": 5,
+    "credit": 150,
+    "perYear": 30,
+    "availed": 1,
+    "recv": 0,
+    "prior": 0,
+    "sal": 0,
+    "regime": "new",
+    "age": 50,
+    "oth": 0,
+    "ded": 0
+   },
+   "expect": {
+    "n.allowedDays": 149,
+    "n.exempt": 248333,
+    "n.taxable": 1667
+   }
+  },
+  {
+   "name": "Same with the whole 25L career limit used earlier: limit left 0, exempt 0, taxable 2,50,000",
+   "in": {
+    "when": "leave",
+    "sector": "pvt",
+    "avg": 50000,
+    "years": 5,
+    "credit": 150,
+    "perYear": 30,
+    "availed": 0,
+    "recv": 0,
+    "prior": 2500000,
+    "sal": 0,
+    "regime": "new",
+    "age": 50,
+    "oth": 0,
+    "ded": 0
+   },
+   "expect": {
+    "n.exempt": 0,
+    "n.taxable": 250000
+   }
+  },
+  {
+   "name": "Amount only 5,00,000 on avg 50,000: cash 5,00,000 equals 10 months 5,00,000; all exempt",
+   "in": {
+    "when": "leave",
+    "sector": "pvt",
+    "avg": 50000,
+    "years": 20,
+    "credit": 0,
+    "perYear": 30,
+    "availed": 0,
+    "recv": 500000,
+    "prior": 0,
+    "sal": 0,
+    "regime": "new",
+    "age": 50,
+    "oth": 0,
+    "ded": 0
+   },
+   "expect": {
+    "n.exempt": 500000,
+    "n.taxable": 0
+   }
+  },
+  {
+   "name": "Amount only 5,00,001 on avg 50,000: 10 months' average 5,00,000 is the least; taxable 1",
+   "in": {
+    "when": "leave",
+    "sector": "pvt",
+    "avg": 50000,
+    "years": 20,
+    "credit": 0,
+    "perYear": 30,
+    "availed": 0,
+    "recv": 500001,
+    "prior": 0,
+    "sal": 0,
+    "regime": "new",
+    "age": 50,
+    "oth": 0,
+    "ded": 0
+   },
+   "expect": {
+    "n.exempt": 500000,
+    "n.taxable": 1
+   }
   }
  ]
 }

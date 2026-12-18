@@ -738,7 +738,7 @@
   window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); TB.pwa.prompt = e; installButton(); });
   window.addEventListener("appinstalled", function () { TB.pwa.prompt = null; var b = document.getElementById("tb-install"); if (b) b.remove(); });
 
-  // ---- Print summary, shared by tools.js and the quick calculators (calc.js, the salary pages). At print time a short
+  // ---- Print summary, shared by tools.js and the quick calculators (calc.js, the salary pages, the salary simulator). At print time a short
   // sheet goes in: the date printed, the inputs as label: value pairs, and a footer that says this is information, not
   // advice, and not an official computation or form. TB.printDrop() takes it out again after printing.
   var hiDoc = function () { return (root.lang || "").slice(0, 2) === "hi"; };

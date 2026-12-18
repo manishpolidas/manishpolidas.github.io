@@ -453,4 +453,5 @@
   if (["basic", "hra", "epf", "lta", "pt", "edu"].some(given) || state.par !== "u60") $("#sopt").open = true;
   document.addEventListener("tb-year", render);
   render();
+  TB.printWire($("#sf"), $("#sv").parentNode, $("#sprint"));
 })();

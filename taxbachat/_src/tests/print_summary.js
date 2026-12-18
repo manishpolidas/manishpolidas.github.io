@@ -57,10 +57,11 @@ const SKINS = ["classic", "editorial"];
     }
     await ctx.close();
   }
-  // The quick calculators (calc.js and the salary pages) share the same summary through TB.printSummary.
+  // The quick calculators (calc.js, the salary pages and the salary simulator) share the same summary through TB.printSummary.
   const QUICK = [["old-vs-new/", "#cprint", "#verdict", { "#gross": "1500000", "#oth": "200000" }, ["15,00,000", "2,00,000"]],
     ["hi/old-vs-new/", "#cprint", "#verdict", { "#gross": "1500000", "#oth": "200000" }, ["15,00,000", "2,00,000"]],
-    ["income-tax-on-15-lakh-salary/", "#spg-print", "#spg-res .verdict", { "#spg-sal": "1800000", "#spg-oth": "200000" }, ["18,00,000", "2,00,000"]]];
+    ["income-tax-on-15-lakh-salary/", "#spg-print", "#spg-res .verdict", { "#spg-sal": "1800000", "#spg-oth": "200000" }, ["18,00,000", "2,00,000"]],
+    ["salary-simulator/", "#sprint", "#sv", { "#salary": "1800000", "#rent": "25000" }, ["18,00,000", "25,000"]]];
   for (const skin of ["calm", "soft"]) {
     const ctx = await browser.newContext({ serviceWorkers: "block", colorScheme: "dark" });
     await ctx.addInitScript((k) => { try { localStorage.clear(); localStorage.setItem("tb-skin", k); } catch (e) {} }, skin);
@@ -103,7 +104,7 @@ const SKINS = ["classic", "editorial"];
   // Without the script the button stays hidden.
   {
     const ctx = await browser.newContext({ javaScriptEnabled: false, serviceWorkers: "block" }), page = await ctx.newPage();
-    for (const [rel, btn] of [["income-tax-calculator/", "#tprint"], ["old-vs-new/", "#cprint"], ["hi/old-vs-new/", "#cprint"], ["income-tax-on-15-lakh-salary/", "#spg-print"]]) {
+    for (const [rel, btn] of [["income-tax-calculator/", "#tprint"], ["old-vs-new/", "#cprint"], ["hi/old-vs-new/", "#cprint"], ["income-tax-on-15-lakh-salary/", "#spg-print"], ["salary-simulator/", "#sprint"]]) {
       await page.goto(base + rel, { waitUntil: "load" });
       n++;
       if (await page.isVisible(btn)) bad("no-JS: print button shown on " + rel);

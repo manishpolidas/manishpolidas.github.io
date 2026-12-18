@@ -66,9 +66,9 @@
       var exit = "<h3>At exit</h3>" + T.table({ head: ["Item", "Amount", "Tax-free", "Taxed as income"], rows: [
         ["NPS lump sum (" + (100 - x.nps.annPct) + "% cash)", x.nps.cash, x.nps.free, x.nps.taxableCash],
         ["NPS annuity (" + x.nps.annPct + "% of corpus buys a pension of about " + M(x.nps.pension) + " a year at " + o.rAnn + "%)", x.nps.annuity, "Taxed as pension, year by year", x.nps.pension + " a year"],
-        ["Gratuity (service " + x.grat.service + " years" + (x.grat.eligible ? "" : ", under 5: usually not payable") + ")", x.grat.received, x.grat.exempt, x.grat.taxable],
+        ["Gratuity (" + x.grat.service + " years counted" + (x.grat.service !== x.grat.completed ? ", a part year over six months counts as a full year" : "") + (x.grat.eligible ? "" : "; under 5 completed years: usually not payable") + ")", x.grat.received, x.grat.exempt, x.grat.taxable],
         ["Leave encashment (" + x.leave.days + " days)", x.leave.cash, x.leave.exempt, x.leave.taxable],
-        ["Commuted pension lump sum", x.commute.lump, x.commute.exempt, x.commute.taxable],
+        ["Commuted pension lump sum" + (x.commute.lump && !o.gov ? (x.commute.pctAssumed ? " (share commuted not entered: 100% assumed, which gives the smallest tax-free part; enter your share for the exact figure)" : " (" + x.commute.pct + "% of the pension commuted)") : ""), x.commute.lump, x.commute.exempt, x.commute.taxable],
         ["EPF and VPF withdrawal", p.epfEnd, x.epf.taxFreeNow ? "Tax-free (5 years of service)" : "Check: under 5 years of service", x.epf.taxableAcct > 0 ? "Interest on the taxed account was taxed as it was earned" : 0]] }) +
         "<p>In a year whose only income is your pension (about " + M(x.tax.pensionIncome) + " a year), tax is about <b>" + M(x.tax.pension) + "</b> in the " + rg(x.tax.reg) + ". Taking the taxable exit amounts in that year adds about <b>" + M(x.tax.lumpExtra) +
         "</b>. If they fall in a year when you still draw salary, the tax is higher; spreading them over years can lower it.</p>" +

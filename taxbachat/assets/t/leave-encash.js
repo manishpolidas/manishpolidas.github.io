@@ -1,6 +1,6 @@
 /* Leave encashment calculator: the four limits, the tax-free part and the tax on the rest. */
 (function () {
-  var T = TB.T, LV = TB.leave, CAP = 2500000;
+  var T = TB.T, LV = TB.leave;
 
   TB.tool({
     calc: function (v) {
@@ -10,23 +10,15 @@
       if (!days && !v.recv) return { empty: true, emptySub: "Enter the days of leave at credit, or the amount you received." };
       if (leaving && !govt && days && !(v.years > 0)) return { empty: true, emptySub: "Enter your years of service. The limit on leave you are entitled to counts 30 days for each year, so it can’t be worked out without it." };
       var recv = v.recv > 0 ? v.recv : days / 30 * v.avg;
-      var perYear = Math.min(v.perYear || 30, 30);
-      var maxDays = Math.max(0, perYear * (v.years || 0) - (v.availed || 0));
-      var allowedDays = Math.min(days, maxDays);
-      var lim = {
-        cash: recv,
-        cap: Math.max(0, CAP - (v.prior || 0)),
-        ten: 10 * v.avg,
-        due: days ? allowedDays / 30 * v.avg : Infinity
-      };
+      var q = LV.leaveLimits({ recv: recv, days: days, avg: v.avg, years: v.years, perYear: v.perYear, availed: v.availed, prior: v.prior });
+      var lim = q.lim, perYear = q.perYear, maxDays = q.maxDays, allowedDays = q.allowedDays;
       var exempt = 0, why = "";
       if (leaving) {
         if (govt) { exempt = recv; why = "Government employees pay no tax on leave encashment at retirement or resignation."; }
         else {
-          exempt = Math.min(lim.cash, lim.cap, lim.ten, lim.due);
+          exempt = q.exempt;
           var names = { cash: "the cash received", cap: "the ₹25 lakh career limit", ten: "10 months’ average salary", due: "the leave you are entitled to" };
-          var low = Object.keys(lim).filter(function (k) { return lim[k] === exempt; })[0];
-          why = "The lowest of the four limits is " + names[low] + ".";
+          why = "The lowest of the four limits is " + names[q.low] + ".";
         }
       } else why = "Leave encashed while you are still working is fully taxed.";
       var taxable = Math.max(0, recv - exempt);

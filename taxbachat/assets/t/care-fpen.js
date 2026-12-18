@@ -15,11 +15,13 @@
       var taxableOld = exempt ? 0 : fp - dOld, taxableNew = exempt ? 0 : fp - dNew;
 
       // Commuted pension: exempt in full for government employees; otherwise a third (with gratuity) or half of the full value.
-      var comm = v.comm || 0, commEx = 0, full = 0;
+      var comm = v.comm || 0, commEx = 0, full = 0, pctAssumed = false;
       if (comm) {
         if (v.ctype === "govt") commEx = comm;
         else {
+          // Share left blank: 100% is assumed, as on pro-retirement-plan. It gives the smallest tax-free part; the page says so.
           var frac = v.ctype === "grat" ? 1 / 3 : 1 / 2, pc = Math.min(100, Math.max(1, v.cpct || 100)) / 100;
+          pctAssumed = !(v.cpct > 0);
           full = comm / pc; commEx = Math.min(comm, full * frac);
         }
       }
@@ -50,7 +52,7 @@
       var hints = [];
       if (!exempt && fp) hints.push("<b>Not salary.</b> A family pension goes under income from other sources, so the ₹50,000 and ₹75,000 standard deduction does not apply to it. The deduction is a third or the cap, whichever is less.");
       if (!exempt && fp && ownBest < pick.total) hints.push("The same amount paid to an employee as their own pension would be salary and cost " + M(ownBest) + " in tax, so the family pension deduction is the smaller one here.");
-      if (comm) hints.push("<b>Commuted pension.</b> " + (v.ctype === "govt" ? "For a government employee the whole lump sum is exempt." : "Full value of the pension: " + M(R(full)) + ". Exempt share: " + (v.ctype === "grat" ? "a third (you also got gratuity)" : "half (no gratuity)") + " of that, " + M(R(commEx)) + ".") + " The monthly pension left after commuting is still taxed.");
+      if (comm) hints.push("<b>Commuted pension.</b> " + (v.ctype === "govt" ? "For a government employee the whole lump sum is exempt." : "Full value of the pension: " + M(R(full)) + ". Exempt share: " + (v.ctype === "grat" ? "a third (you also got gratuity)" : "half (no gratuity)") + " of that, " + M(R(commEx)) + "." + (pctAssumed ? " You did not enter the share commuted, so 100% is assumed, which gives the smallest tax-free part. Enter your share (often 33 or 50) for the exact figure." : "")) + " The monthly pension left after commuting is still taxed.");
       if (!pick.total && (fp || comm)) hints.push("Your tax is nil. Ask the bank or pension office to stop TDS on the pension by a Form 121 declaration if you expect no tax for the year.");
 
       var work = [["Family pension received", "", fp]];

@@ -3580,12 +3580,12 @@
    ],
    "example": {
     "emp": "pvt",
+    "joined": "2016-12-12",
     "lastday": "2026-12-11",
     "gross": "100000",
     "basic": "40000",
     "dpaid": "11",
     "dmonth": "31",
-    "years": "10",
     "leaveD": "20",
     "grat": "230769",
     "nreq": "90",

@@ -843,7 +843,7 @@ Q("nsc", "deductions", "Is NSC interest taxable, and does it count for 80C?",
   br=["nsc"], tl=["nsc-calculator"], alt=["nsc interest taxable", "national savings certificate tax", "nsc 80c", "nsc par tax lagta hai"],
   kw="nsc national savings certificate post office", s=["itd"])
 Q("presumptive-goods-vehicles", "biz", "How is a truck or goods vehicle owner taxed?",
-  "Own up to 10 goods vehicles? Profit is taken as ₹1,000 a month for each tonne of a heavy vehicle’s gross tonnage and ₹7,500 a month for "
+  "Own up to 10 goods vehicles? Profit is taken as ₹1,000 a month per tonne of each heavy vehicle’s registered GVW (gross vehicle rating) and ₹7,500 a month for "
   "each other one, or more if you really earn more, with no books or audit (section 44AE).",
   br=["presumptive-tax-for-goods-vehicles"], tl=["presumptive-tax-calculator"],
   alt=["44ae", "truck owner tax", "transporter income tax", "goods vehicle presumptive tax", "truck wale ka tax"],

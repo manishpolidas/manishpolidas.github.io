@@ -177,13 +177,13 @@
     F.epf.placeholder = c.S ? fmt(c.epf) : "auto";
   }
 
-  function link() {
+  function link(here) {
     var p = [];
     ids.forEach(function (id) { if (given(id)) p.push(id + "=" + num(F[id].value)); });
     p.push("age=" + state.age, "emp=" + state.emp, "city=" + state.city, "par=" + state.par);
     var o = Object.keys(off).filter(function (k) { return off[k]; });
     if (o.length) p.push("off=" + o.join(","));
-    return TB.site + "/salary-simulator/?" + p.join("&");
+    return (here ? location.origin + location.pathname : TB.site + "/salary-simulator/") + "?" + p.join("&");
   }
 
   var last = null;
@@ -285,9 +285,14 @@
     try {
       var keep = { s: state, off: off };
       ids.forEach(function (id) { keep[id] = F[id].value; });
-      localStorage.setItem("tb-sim", JSON.stringify(keep));
+      var ks = JSON.stringify(keep);
+      if (ks !== savedStr) { localStorage.setItem("tb-sim", ks); savedStr = ks; }
+      TB.recent("salary-simulator", c.S > 0 ? keep : null, $("#sv").textContent, ks !== lastRec);
+      lastRec = ks;
     } catch (e) {}
   }
+  var savedStr = null, lastRec = null;
+  try { savedStr = lastRec = localStorage.getItem("tb-sim"); } catch (e) {}
 
   function planText() {
     var L = last, c = L.c;
@@ -402,7 +407,10 @@
     off = {};
     seg("age", 0); seg("emp", "pvt"); seg("city", "big"); seg("par", "u60");
     render();
+    try { localStorage.removeItem("tb-sim"); savedStr = lastRec = null; } catch (x) {}
+    TB.recent("salary-simulator", null);
   });
+  if ($("#slink")) $("#slink").addEventListener("click", function () { if (last && last.c.S) TB.copyText(link(true), this); });
   $("#scp").addEventListener("click", function () { if (last && last.c.S) TB.copyText(planText(), this); });
   $("#swa").addEventListener("click", function () {
     if (!last || !last.c.S) return;
@@ -420,18 +428,26 @@
     if (s.city === "big" || s.city === "other") seg("city", s.city);
     if (s.par === "u60" || s.par === "60" || s.par === "none") seg("par", s.par);
   }
+  try {
+    var saved = JSON.parse(localStorage.getItem("tb-sim") || "null");
+    if (saved) { load(saved); off = saved.off || {}; }
+  } catch (e) {}
+  // A shared link: its figures go over what was saved; anything that is not a plain amount or a known choice is ignored.
   var P = new URLSearchParams(location.search);
-  if (P.get("salary")) {
-    var o = {};
-    P.forEach(function (v, k) { o[k] = v; });
+  if (location.search) {
+    var o = {}, okSeg = function (k, x) { return /^[a-z0-9]{1,8}$/.test(x) && !!document.querySelector('[data-seg="' + k + '"] button[data-v="' + x + '"]'); };
+    P.forEach(function (v, k) {
+      v = String(v).trim();
+      if (ids.indexOf(k) >= 0 && /^\d{1,12}(\.\d+)?$/.test(v) && +v > 0) o[k] = String(Math.round(+v));
+      else if ((k === "age" || k === "emp" || k === "city" || k === "par") && okSeg(k, v)) o[k] = v;
+    });
+    if (o.salary) {
+      ids.forEach(function (id) { F[id].value = ""; });
+      off = {};
+      (P.get("off") || "").split(",").forEach(function (k) { if (Object.prototype.hasOwnProperty.call(STEPS, k)) off[k] = true; });
+    }
     load(o);
-    (P.get("off") || "").split(",").forEach(function (k) { if (STEPS[k]) off[k] = true; });
-    history.replaceState(null, "", location.pathname);
-  } else {
-    try {
-      var saved = JSON.parse(localStorage.getItem("tb-sim") || "null");
-      if (saved) { load(saved); off = saved.off || {}; }
-    } catch (e) {}
+    try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {}
   }
   // Open the optional part when it holds anything, so nothing is hidden that changes the answer.
   if (["basic", "hra", "epf", "lta", "pt", "edu"].some(given) || state.par !== "u60") $("#sopt").open = true;

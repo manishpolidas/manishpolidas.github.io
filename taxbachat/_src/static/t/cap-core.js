@@ -70,6 +70,7 @@
     keys(store).forEach(function (k) {
       var slug = k.indexOf("tb-t-") === 0 && k !== "tb-t-index" && k !== "tb-t-ca-handoff-pack" ? k.slice(5) : PINNED[k];
       if (!slug) return;
+      if (PINNED[k] && isObj(json(store["tb-t-" + slug], null))) return;   // the page also keeps its Recent entry: use that one
       var x = json(store[k], null);
       if (!isObj(x)) return;
       if (typeof x.pid === "string" && x.pid && x.pid !== act) return;   // saved under another profile: the tools do not load it either

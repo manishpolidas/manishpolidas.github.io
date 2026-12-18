@@ -270,6 +270,27 @@
     TB.saveList();
     return i < 0;
   };
+  // "Recent" for a calculator with its own script: tb-t-<slug> as {v, at, name, summary} and the slug first in
+  // tb-t-index (newest first, at most 60), as tools.js writes them. v null drops both. bump false keeps the
+  // time and the order (the page only opened, or the year changed) and refreshes the summary.
+  TB.recent = function (slug, v, summary, bump) {
+    try {
+      var key = "tb-t-" + slug, ix0 = [];
+      try { ix0 = JSON.parse(localStorage.getItem("tb-t-index") || "[]"); } catch (e) {}
+      var ix = (Array.isArray(ix0) ? ix0 : []).filter(function (s) { return typeof s === "string" && s !== slug; });
+      if (!v) {
+        if (localStorage.getItem(key) != null) localStorage.removeItem(key);
+        if (Array.isArray(ix0) && ix0.indexOf(slug) >= 0) localStorage.setItem("tb-t-index", JSON.stringify(ix));
+        return;
+      }
+      var cur = null; try { cur = JSON.parse(localStorage.getItem(key) || "null"); } catch (e) {}
+      if (!bump && !cur) return;
+      var h = document.querySelector("h1");
+      localStorage.setItem(key, JSON.stringify({ v: v, at: bump || !cur || typeof cur.at !== "number" ? Date.now() : cur.at,
+        name: h ? h.textContent.trim() : slug, summary: String(summary || "").replace(/\s+/g, " ").trim() }));
+      if (bump) { ix.unshift(slug); localStorage.setItem("tb-t-index", JSON.stringify(ix.slice(0, 60))); }
+    } catch (e) { if (TB.fullNotice) TB.fullNotice(e); }
+  };
   TB.copyText = function (text, btn) {
     var was = btn.textContent;
     var done = function (ok) {

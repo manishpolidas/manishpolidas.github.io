@@ -1612,7 +1612,8 @@ def calc_body():
         '</small><b id="newTax">₹0</b><div class="bar2"><i id="newBar" style="width:0"></i></div><dl id="newDl"></dl></div></div>'
         '<p class="hint" id="hint" hidden></p><p class="small">For resident individuals with salary. Includes the rebate, '
         'surcharge with marginal relief, and 4% cess. Capital gains taxed at special rates are left out. A guide, not advice. '
-        'Your numbers stay in this browser.</p><p class="tpr"><button class="btn ghost" id="cprint" type="button" hidden>Print or save as PDF</button></p></div>'
+        'Your numbers stay in this browser.</p><p class="tpr"><button class="btn ghost" id="clink" type="button">Copy link</button> '
+        '<button class="btn ghost" id="cprint" type="button" hidden>Print or save as PDF</button></p></div>'
     )
     slabs_new = [("Up to ₹4 lakh", "Nil"), ("₹4 lakh to ₹8 lakh", "5%"), ("₹8 lakh to ₹12 lakh", "10%"),
                  ("₹12 lakh to ₹16 lakh", "15%"), ("₹16 lakh to ₹20 lakh", "20%"), ("₹20 lakh to ₹24 lakh", "25%"),
@@ -1856,7 +1857,8 @@ def build_sim():
         '<div class="bar2"><i id="oBar" style="width:0"></i></div><dl id="oDl"></dl></div></div>'
         '<p class="hint" id="shint" hidden></p>'
         f'<div class="acts2"><button class="btn" id="scp" type="button">Copy my plan</button>'
-        f'<button class="btn ghost" id="swa" type="button">{WA}Share on WhatsApp</button></div>'
+        f'<button class="btn ghost" id="swa" type="button">{WA}Share on WhatsApp</button>'
+        '<button class="btn ghost" id="slink" type="button">Copy link</button></div>'
         f'<p class="go2"><a href="{C.BASE}professional-tax-planning/">Want more depth? Professional tax planning: restructure your salary, plan month by month, family moves and three years</a></p>'
         '<p class="small">For a resident with salary as the only income. Includes the rebate, surcharge with marginal '
         'relief and 4% cess. A guide, not advice: check your figures with HR or a CA before you act. Your numbers stay '

@@ -268,3 +268,10 @@ Also built: the 8-step salary tax planner (pro-*), Fill from your documents, Sen
 - Likely disagreement: rent TDS. The site tests ₹6 lakh on the yearly total; the Department's brief and the section 393 table (seen only in search snippets) say "₹50,000 for a month or part of a month". No official source opened here (incometaxindia.gov.in and indiabudget 403; India Code fails TLS on its side; portal pages silent). So the arithmetic is unchanged but every rent row and the rent calculator now say: the official threshold is worded per month; a month above ₹50,000 may need TDS even if the year is below ₹6 lakh; check before relying on it. VERIFY open row 38. The individual/HUF rent calculator already tests month by month.
 - Checked: the presumptive pages already carry the ITR-4 bars (ITR4_OR_3, round 19); no change.
 - MAINTAINER: confirm the rent threshold wording in the enacted text; if monthly, switch the rent rows to a per-month test.
+
+### Round 42 (2026-12-18)
+- old-vs-new and salary-simulator: "Copy link" with the user's inputs (validated on load, query stripped), and they now appear in Recent (TB.recent in site.js); /my/ no longer lists them twice.
+- Home: "Pick up where you left off" strip for returning visitors (up to 3 recent calculators with "Last time: …"; escaped; unknown slugs and bad data ignored).
+- Empty states: all 15 most-used calculators already showed a hint; gratuity and NPS now update the hint after the first field. tests/empty_states.js guards it.
+- New tests: share_recent.js, home_continue.js, empty_states.js.
+- USER RULE from now on: at least 5 features per round, built in parallel.

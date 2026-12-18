@@ -119,9 +119,25 @@
     try {
       var keep = { s: state };
       ids.forEach(function (id) { keep[id] = F[id].value; });
-      localStorage.setItem("tb-calc", JSON.stringify(keep));
+      var ks = JSON.stringify(keep);
+      if (ks !== savedStr) { localStorage.setItem("tb-calc", ks); savedStr = ks; }
+      TB.recent("old-vs-new", r.income > 0 ? keep : null, $("#verdict").textContent, ks !== lastRec);
+      lastRec = ks;
     } catch (e) {}
   }
+  var savedStr = null, lastRec = null;
+  try { savedStr = lastRec = localStorage.getItem("tb-calc"); } catch (e) {}
+  // The page address with what is typed, as the other calculators' "Copy link" builds it.
+  function shareLink() {
+    var p = [];
+    ids.forEach(function (id) { var n = num(F[id].value); if (F[id].value.trim() !== "" && n) p.push((id === "gross" ? "salary" : id) + "=" + n); });
+    ["age", "emp", "city", "parsen"].forEach(function (k) {
+      var d = document.querySelector('[data-seg="' + k + '"] button');
+      if (d && String(state[k]) !== d.getAttribute("data-v")) p.push(k + "=" + encodeURIComponent(state[k]));
+    });
+    return location.origin + location.pathname + (p.length ? "?" + p.join("&") : "");
+  }
+  if ($("#clink")) $("#clink").addEventListener("click", function () { TB.copyText(shareLink(), this); });
 
   // ---- What-if chips. Each works on a COPY of what is typed and returns the change in tax and take-home in both regimes.
   // TB.whatifCalc(v, st, id): v the fields (numbers), st {age, emp, city}, id one of c80 nps d80 combo home enps.
@@ -202,7 +218,8 @@
     ids.forEach(function (id) { F[id].value = ""; });
     seg("age", 0); seg("emp", "pvt"); seg("city", "big"); seg("parsen", "no");
     render();
-    try { localStorage.removeItem("tb-calc"); } catch (x) {}
+    try { localStorage.removeItem("tb-calc"); savedStr = lastRec = null; } catch (x) {}
+    TB.recent("old-vs-new", null);
   });
   try {
     var saved = JSON.parse(localStorage.getItem("tb-calc") || "null");
@@ -211,8 +228,19 @@
       if (saved.s) { seg("age", saved.s.age || 0); seg("emp", saved.s.emp || "pvt"); seg("city", saved.s.city || "big"); seg("parsen", saved.s.parsen || "no"); }
     }
   } catch (e) {}
-  var P = new URLSearchParams(location.search);
-  if (P.get("salary")) F.gross.value = num(P.get("salary")).toLocaleString("en-IN");
+  // A shared link: its figures go over what was saved; anything that is not a plain amount or a known choice is ignored.
+  if (location.search) {
+    var P = new URLSearchParams(location.search);
+    ids.forEach(function (id) {
+      var x = id === "gross" ? (P.get("salary") != null ? P.get("salary") : P.get("gross")) : P.get(id);
+      if (x != null && /^\d{1,12}(\.\d+)?$/.test(x.trim()) && +x > 0) F[id].value = Math.round(+x).toLocaleString("en-IN");
+    });
+    ["age", "emp", "city", "parsen"].forEach(function (k) {
+      var x = P.get(k);
+      if (x != null && /^[a-z0-9]{1,8}$/.test(x) && document.querySelector('[data-seg="' + k + '"] button[data-v="' + x + '"]')) seg(k, x);
+    });
+    try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {}
+  }
   document.addEventListener("tb-year", render);
   render();
   TB.printWire($("#cf"), $("#verdict").parentNode, $("#cprint"));

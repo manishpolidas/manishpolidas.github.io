@@ -173,6 +173,7 @@
     keys(store).forEach(function (k) {
       var pinned = my.PINNED[k], slug = k.indexOf("tb-t-") === 0 && k !== "tb-t-index" ? k.slice(5) : pinned;
       if (!slug) return;
+      if (pinned && isObj(json(store["tb-t-" + pinned], null))) return;   // the page also keeps its Recent entry: list that one
       var x = json(store[k], null);
       if (!isObj(x)) return;
       var t = tools ? tools[slug] : null;
@@ -192,7 +193,9 @@
   };
   // What deleting one saved calculation writes: drop its key, take it out of the index.
   my.dropSaved = function (store, key) {
-    var slug = key.indexOf("tb-t-") === 0 ? key.slice(5) : "", put = {}, drop = [key];
+    var slug = key.indexOf("tb-t-") === 0 ? key.slice(5) : my.PINNED[key] || "", put = {}, drop = [key];
+    Object.keys(my.PINNED).forEach(function (p) { if (my.PINNED[p] === slug && p !== key && store[p] != null) drop.push(p); });   // old vs new and the simulator keep two keys
+    if (slug && key.indexOf("tb-t-") !== 0 && store["tb-t-" + slug] != null) drop.push("tb-t-" + slug);
     if (slug && store["tb-t-index"] != null) {
       var ix = strArr(store["tb-t-index"]).filter(function (s) { return s !== slug; });
       put["tb-t-index"] = JSON.stringify(ix);

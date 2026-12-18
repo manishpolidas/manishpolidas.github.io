@@ -283,6 +283,14 @@ E = {
     "Total tax": "कुल कर",
     "advance tax calculator": "अग्रिम कर कैलकुलेटर",
     "Tax in the new regime": "नई व्यवस्था में कर",
+    "The same in either regime": "दोनों व्यवस्थाओं में बराबर",
+    # old vs new: "How we worked it out"
+    "With the rebate, surcharge and 4% cess": "छूट (rebate), सरचार्ज और 4% सेस के साथ",
+    "Saving in the new regime": "नई व्यवस्था में बचत",
+    "Saving in the old regime": "पुरानी व्यवस्था में बचत",
+    "The difference between the two": "दोनों का अंतर",
+    "Difference": "अंतर",
+    "Both regimes cost the same": "दोनों व्यवस्थाओं में कर बराबर है",
     "Tax in the old regime": "पुरानी व्यवस्था में कर",
     # ---- HRA calculator
     "Your salary": "आपका वेतन",
@@ -724,6 +732,8 @@ P = [
     # advance tax
     (r"^Pay <em>" + A + r"</em> by " + D + r"$", "$2 तक <em>$1</em> भरें"),
     (r"^Nothing to pay <em>by " + D + r"</em>$", "$1 तक <em>कुछ भरना नहीं</em>"),
+    (r"^Pay by " + D + r"$", "$1 तक भरें"),
+    (r"^Advance tax for the year " + A + r", paid so far " + A + r"$", "साल का अग्रिम कर $1, अब तक भरा $2"),
     (r"^That brings what you’ve paid to (\d+%) of the " + A + r" of advance tax due for (\d{4}-\d{2})\.$", "इससे आपका भरा हुआ कर $3 के देय अग्रिम कर $2 का $1 हो जाता है।"),
     (r"^You’ve already paid (\d+%) of the " + A + r" due for (\d{4}-\d{2})\.$", "आप $3 के देय $2 का $1 पहले ही भर चुके हैं।"),
     (r"^Short " + A + r"$", "कमी $1"),

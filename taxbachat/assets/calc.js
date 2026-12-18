@@ -75,6 +75,26 @@
       return "<dt>" + TB.esc(k) + "</dt><dd>" + TB.inr(o[k], true) + "</dd>";
     }).join("");
   }
+  // "How we worked it out": each regime from income to tax, then the difference, which is the headline figure.
+  function work(r, win, diff) {
+    var w = $("#cworkw"), v = read();
+    if (!w) return;
+    w.hidden = !r.income;
+    if (w.hidden) return;
+    var amt = function (n) { return n <= -0.5 ? "−" + TB.inr(-n, true) : TB.inr(n, true); };
+    var steps = [];
+    [["old", r.oldDed, r.oldTI, r.oldTax], ["new", r.newDed, r.newTI, r.newTax]].forEach(function (x) {
+      steps.push([x[0] === "old" ? "Old regime" : "New regime", "", ""]);
+      if (v.gross) steps.push(["Gross salary", "", v.gross]);
+      if (v.other) steps.push(["Other income", "", v.other]);
+      Object.keys(x[1]).forEach(function (k) { if (x[1][k]) steps.push([k, "", -x[1][k]]); });
+      steps.push(["Taxable income", "", x[2]], ["Tax in the " + x[0] + " regime", "With the rebate, surcharge and 4% cess", x[3]]);
+    });
+    steps.push(win ? ["Saving in the " + win + " regime", "The difference between the two", diff] : ["Difference", "Both regimes cost the same", 0]);
+    $("#cwork").innerHTML = steps.map(function (s) {
+      return "<li><b>" + TB.esc(s[0]) + "</b>" + (s[1] ? "<span>" + s[1] + "</span>" : "") + (s[2] !== "" ? "<em>" + amt(s[2]) + "</em>" : "") + "</li>";
+    }).join("");
+  }
   function render() {
     var v = read();
     var r = compute(v);
@@ -104,6 +124,7 @@
     }
     $("#hint").innerHTML = hint;
     $("#hint").hidden = !hint;
+    work(r, win, diff);
     var cardBtn = $("#egcard");
     if (!cardBtn) {
       var wrap = document.createElement("div");

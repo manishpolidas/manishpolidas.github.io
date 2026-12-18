@@ -14,7 +14,7 @@
           rows: [["Gratuity paid", v.recv], ["Tax-free", 0], ["Taxable", v.recv], ["Extra tax this year", txw.tax], ["You keep", v.recv - txw.tax]],
           hint: "<b>Still in the job.</b> The five-year qualifying service, the 15-day formula and the ₹20 lakh limit apply to gratuity on leaving, so they are not used here.",
           work: [["Gratuity paid", "As you entered it", v.recv], ["Tax-free part", "None while you are still in the job", 0],
-            ["Taxable part", "Added to your salary", v.recv], ["Extra tax", "Tax with the gratuity less tax without it, cess included", txw.tax]],
+            ["Extra tax", "Tax with the gratuity less tax without it, cess included", txw.tax], ["Taxable part", "All of it, added to your salary", v.recv]],
           notes: ["“Gratuity paid while you are still in the job is taxed.” So the whole amount is taxed as salary.",
             "The tax is the difference in your 2026-27 tax with and without it, at " + (v.regime === "old" ? "old" : "new") + " regime rates. Your employer may deduct TDS differently."],
           n: { gratuity: Math.round(v.recv), legal: 0, exempt: 0, taxable: Math.round(v.recv), tax: txw.tax, eligible: 0, taxFormula: 0 },
@@ -35,7 +35,7 @@
           verdict: "Your gratuity of <em>" + T.money(v.recv) + "</em> is fully tax-free",
           sub: "Government employees pay no tax on gratuity, under both regimes.",
           rows: [["Gratuity received", v.recv], ["Tax-free", v.recv], ["Taxable", 0]],
-          work: [["Gratuity received", "As you entered it", v.recv], ["Tax-free", "All of it for government staff", v.recv], ["Tax on it", "", 0]],
+          work: [["Gratuity received", "As you entered it", v.recv], ["Tax on it", "", 0], ["Tax-free", "All of it for government staff", v.recv]],
           n: { gratuity: v.recv, exempt: v.recv, taxable: 0, tax: 0, years: yrsC, yearsRounded: yrsR }
         };
       }
@@ -80,6 +80,7 @@
       work.push(["Tax-free part", "The least of the limit, the formula amount and the amount paid", exempt]);
       work.push(["Taxable part", "Added to your salary", taxable]);
       work.push(["Extra tax", "Tax with the gratuity less tax without it, cess included", tx.tax]);
+      work.push(["Your gratuity", "Tax-free part plus taxable part", exempt + taxable]);   // the headline figure
 
       var verdict, sub;
       if (!eligible && !recv) {

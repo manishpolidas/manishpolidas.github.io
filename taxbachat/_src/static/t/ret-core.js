@@ -99,6 +99,8 @@
         r.work.push(["Refund that earns interest", "Only TDS, TCS and advance tax are counted here", base]);
         r.work.push(["Interest", "0.5% × " + months + " months × " + money(base), interest]);
       }
+      // The last step is the headline figure: the refund, with any interest on top of it.
+      r.work.push(["Your refund", "Paid less tax" + (interest ? "; the " + money(interest) + " of interest comes on top" : ""), refund]);
     }
     r.notes = ["Interest on a refund is taxable in the year you receive it. Check your refund status on the " + TB.ret.out("https://www.incometax.gov.in/iec/foportal/", "e-filing portal") + " under e-File, Income Tax Returns, View Filed Returns; never share your password or OTP with anyone who calls about a refund."];
     r.share = refund > 0 ? "My estimated income tax refund for " + yr + ": " + money(refund) + "." : "My income tax for " + yr + ": " + (due > 0 ? money(due) + " to pay." : "nothing to pay or get back.");

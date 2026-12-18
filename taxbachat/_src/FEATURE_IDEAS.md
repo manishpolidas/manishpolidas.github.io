@@ -167,3 +167,10 @@ Also built: the 8-step salary tax planner (pro-*), Fill from your documents, Sen
 - Income tax page now explains the new-regime relief above ₹12 lakh and the old-regime ₹5 lakh cliff.
 - Year label "Tax year X" added to results that used the header year without naming it (8 tools seen); tax.js counts fallbacks (TB.tyc), no figure changed.
 - Deferred: small-savings minimum-deposit card (PPF/SSY/NPS minimums and penalties not sourced in the repo).
+
+### Round 26 (2026-12-18)
+- Quality pass on calculators outside tax.js: no JS-versus-guide disagreement, no bug. Added 35 boundary tests, each worked independently first:
+  - Gratuity: exactly 5 years vs a day short; 6-month rounding; ₹20 lakh cap used; uncapped non-covered amount above ₹20 lakh. Leave encashment: one-day shortfall; cap used; amount-only at the 10-month limit and ₹1 over.
+  - Shares: bought 31 Jan vs 1 Feb 2018 (grandfathering); LTCG exactly ₹1.25 lakh vs ₹1,25,100. Property: bought 22 vs 23 July 2024 (indexation option); indexed cost above the price.
+  - HRA: rent exactly 10% of salary and ₹1 over; 80GG never negative and at the ₹5,000 a month cap. Advance tax: ₹1 under the 12% and 36% safe limits; 15 vs 16 December; age exactly 60. Home loan: ₹2 lakh interest cap and ₹1 over; 80EE/80EEA leftovers; let-out loss ₹2 lakh and ₹1 over.
+- Gap noted (not a bug): gratuity calculator has no "paid while still in the job" option, though data/salary.py says it is taxed.

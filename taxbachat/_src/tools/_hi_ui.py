@@ -550,6 +550,18 @@ E = {
     "You get no HRA, so this works out the deduction for rent under 80GG instead. Enter your salary or other income: it depends on your total income.": "आपको HRA नहीं मिलता, इसलिए यह किराए की कटौती 80GG के तहत निकालता है। अपना वेतन या दूसरी आय डालें: यह आपकी कुल आय पर निर्भर है।",
     "80D for parents (not counted)": "माता-पिता के लिए 80D (गिना नहीं गया)",
     "Remove": "हटाएँ", "Add another": "एक और जोड़ें", "None": "कोई नहीं",
+    # Result notes found by the rare-input cases in tests/hindi.js, with the other branches of the same messages.
+    "Note.": "ध्यान दें।",
+    "Why it’s nil.": "कर शून्य क्यों है।",
+    "80C is capped at ₹1.5 lakh, so we counted ₹1,50,000.": "80C की सीमा ₹1.5 लाख है, इसलिए हमने ₹1,50,000 गिना।",
+    "80CCD(1B) is capped at ₹50,000.": "80CCD(1B) की सीमा ₹50,000 है।",
+    "Professional tax is at most ₹2,500 a year, so we counted ₹2,500.": "पेशेवर कर साल में अधिकतम ₹2,500 होता है, इसलिए हमने ₹2,500 गिना।",
+    "Your employer’s NPS contribution is part of your gross salary, so it can’t be more than it.": "आपके नियोक्ता का NPS योगदान आपके कुल वेतन का हिस्सा है, इसलिए यह उससे ज़्यादा नहीं हो सकता।",
+    "Municipal tax is more than the rent, so the let-out home’s value is nil before interest.": "नगरपालिका कर किराए से ज़्यादा है, इसलिए ब्याज से पहले किराए पर दिए घर का मूल्य शून्य है।",
+    "Enter your basic pay: two of the three limits are worked out on basic pay and DA.": "अपना मूल वेतन डालें: तीन में से दो सीमाएँ मूल वेतन और DA पर निकाली जाती हैं।",
+    "Your gross salary is less than your basic pay, DA and HRA together. Gross salary includes all three: check the figures.": "आपका कुल वेतन आपके मूल वेतन, DA और HRA के जोड़ से कम है। कुल वेतन में तीनों शामिल होते हैं: आँकड़े जाँचें।",
+    "Enter the months and the rent for each period.": "हर अवधि के महीने और किराया डालें।",
+    "Enter the rent you pay.": "आपका दिया किराया डालें।",
 }
 
 # Pieces that appear inside a sentence: a captured "new" or "old", and the like.
@@ -576,6 +588,23 @@ W.update(STATES)
 W.update(dict(zip(MONTHS, MONTHS_HI)))
 
 P = [
+    # Result notes found by the rare-input cases in tests/hindi.js.
+    (r"^<b>Note\.</b> (.+)$", "<b>ध्यान दें।</b> $1"),
+    (r"^Your tax-free allowances came to more than your salary, so we counted " + A + r"\.$", "आपके कर-मुक्त भत्ते आपके वेतन से ज़्यादा थे, इसलिए हमने $1 गिना।"),
+    (r"^You left basic pay blank, so we took it as half your salary \(" + A + r"\) to cap your employer’s NPS\. Type the figure from your payslip for an exact answer\.$",
+     "आपने मूल वेतन खाली छोड़ा, इसलिए नियोक्ता के NPS की सीमा के लिए हमने इसे आपके वेतन का आधा ($1) माना। सटीक जवाब के लिए अपनी वेतन पर्ची (payslip) का आँकड़ा डालें।"),
+    (r"^<b>Why it’s nil\.</b> (.+)$", "<b>कर शून्य क्यों है।</b> $1"),
+    (r"^Your taxable income is " + A + r" in the new regime: the rebate covers the tax on income up to ₹12 lakh for residents\.$",
+     "नई व्यवस्था में आपकी कर योग्य आय $1 है: निवासियों के लिए छूट (rebate) ₹12 लाख तक की आय के कर को ढक लेती है।"),
+    (r"^<b>Professional tax\.</b> We have not built (.+)’s slab, so it is left out\. Type your payslip’s figure under ‘Professional tax’ to include it\.$",
+     "<b>पेशेवर कर।</b> हमने $1 का स्लैब नहीं बनाया है, इसलिए इसे छोड़ दिया गया है। इसे जोड़ने के लिए ‘पेशेवर कर’ में अपनी वेतन पर्ची (payslip) का आँकड़ा डालें।"),
+    (r"^<b>Professional tax\.</b> (.+)’s slab is taken from published tables we could not match to the state’s own notification\. Compare with your payslip, or type your figure\.$",
+     "<b>पेशेवर कर।</b> $1 का स्लैब प्रकाशित तालिकाओं से लिया गया है, जिन्हें हम राज्य की अपनी अधिसूचना से मिला नहीं पाए। अपनी वेतन पर्ची से मिलाएँ, या अपना आँकड़ा डालें।"),
+    (r"^<b>Employer PF above ₹7\.5 lakh</b> a year is taxed as salary: " + A + r" is added to your income\.$",
+     "<b>साल में ₹7.5 लाख से ऊपर का नियोक्ता PF</b> वेतन की तरह कर योग्य है: $1 आपकी आय में जोड़ा गया है।"),
+    (r"^The new regime would leave you " + A + r" a year better off\.$", "नई व्यवस्था में आपके हाथ में साल में $1 ज़्यादा बचेंगे।"),
+    (r"^The old regime would leave you " + A + r" a year better off with the deductions you entered\.$", "आपकी डाली कटौतियों के साथ पुरानी व्यवस्था में आपके हाथ में साल में $1 ज़्यादा बचेंगे।"),
+    (r"^(.+?\.(?:</b>)?) ((?:<b>Employer PF above|The (?:new|old) regime would leave you ).+)$", "$1 $2"),
     (r"^₹([\d.]+) lakh$", "₹$1 लाख"),
     (r"^₹([\d.]+) crore$", "₹$1 करोड़"),
     (r"^(Period|Row) (\d+)$", "$1 $2"),

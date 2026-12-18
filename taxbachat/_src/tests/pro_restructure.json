@@ -113,5 +113,16 @@
    "name": "Fuzz: for 60 households and every regime choice the saving is never negative and always equals the sum of the actions",
    "eval": "(function(){var seed=7,rnd=function(){seed=(seed*16807)%2147483647;return seed/2147483647;};var bad=[];for(var i=0;i<60;i++){var ctc=Math.round((3+rnd()*80)*100000),basic=Math.round(ctc*(0.25+rnd()*0.3)),rg=['best','new','old'][i%3];var inp={ctc:ctc,basic:basic,rent:Math.round(rnd()*ctc*0.25),age:[30,62,81][i%3],city:i%2?'metro':'other',regime:rg,c80:Math.round(rnd()*150000),phone:i%4?24000:0,today:'2026-12-12'};var r=TB.pro.restructure(inp),s=0;r.actions.forEach(function(a){s+=a.rupees});if(s!==r.saving||r.saving<0)bad.push(JSON.stringify(inp)+' '+s+' '+r.saving);}return bad.length===0||bad.slice(0,2).join(' | ');})()"
   }
+,
+  {
+   "name": "Professional tax is at most 2,500 a year (Article 276): 9999999999999 typed gives the same result as 2,500 (in-hand 2,05,078 a month now, 1,94,800 after; old-regime tax 6,17,916) and says it was capped (input fuzz)",
+   "in": {"ctc": 3000000, "basic": 1500000, "rent": 420000, "city": "metro", "pt": 9999999999999},
+   "expect": {"n.inHandNowM": 205078, "n.inHandAfterM": 194800, "n.curOld": 617916, "n.saving": 86673, "notes": "~Professional tax is at most ₹2,500 a year, so we counted ₹2,500."}
+  },
+  {
+   "name": "Own PF of 30,00,000 a year on a CTC of 30,00,000: nothing would be left in hand, so no negative in-hand figure; a message asks to check the PF (input fuzz)",
+   "in": {"ctc": 3000000, "basic": 1500000, "rent": 420000, "city": "metro", "epf": 3000000},
+   "expect": {"empty": true, "emptySub": "~Check your own PF"}
+  }
  ]
 }

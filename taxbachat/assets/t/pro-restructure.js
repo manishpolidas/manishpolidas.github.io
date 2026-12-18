@@ -33,6 +33,7 @@
     c.hra = has(i.hra) && String(i.hra) !== "" ? pos(i.hra) : K(hraPct * c.basic);
     if (!(String(i.hra == null ? "" : i.hra) !== "")) a.push("HRA taken as " + (c.metro ? "50" : "40") + "% of basic");
     ["lta", "food", "phone", "car", "enps", "gratuity", "bonus", "rent", "d80self", "d80par", "homeInt", "homePrin", "c80", "nps1b", "pt"].forEach(function (k) { c[k] = pos(i[k]); });
+    if (c.pt > 2500) { c.pt = 2500; c.ptCapped = true; }   // Article 276 of the Constitution: at most Rs 2,500 a year
     c.pfFull = !!i.pfFull;
     c.pfOf = function (basic) { return K(S.PF_RATE * (c.pfFull ? basic : Math.min(basic, L.pfCeil))); };
     c.epfEr = String(i.epfEr == null ? "" : i.epfEr) !== "" ? pos(i.epfEr) : c.pfOf(c.basic);
@@ -89,7 +90,7 @@
     }
     o[rg === "old" ? "dedOld" : "dedNew"] = d;
     var t = TB.tax.compute(o);
-    var cash = c.ctc - s.gratuity - s.erPF - eePF - s.nps - s.car - (rg === "old" ? Math.min(2500, c.pt) : c.pt) - t.total;
+    var cash = c.ctc - s.gratuity - s.erPF - eePF - s.nps - s.car - c.pt - t.total;
     return { rg: rg, tax: t.total, t: t, ex: ex, exTot: exTot, G: o.salary, over: over, ded: d, npsDed: npsDed, d80c: d80c, d80d: d80d, nps1b: b1, hi: hi,
       eePF: eePF, inHand: cash, inHandM: K(cash / 12), retire: s.erPF + eePF + s.nps };
   }
@@ -273,6 +274,7 @@
       "The labour-code basic floor is not read from the Act here: the " + c.minPct + "% floor is your own input.",
       "Employer NPS up to 10% of basic in the old regime is for private employers; government employers can reach 14%."
     ];
+    if (c.ptCapped) out.hedges.push("Professional tax is at most ₹2,500 a year, so we counted ₹2,500.");
     if (c.mismatch) out.hedges.push("The special allowance you entered differs from CTC less the other parts by " + rupee(Math.abs(c.mismatch)) + "; we used the remainder of CTC.");
     out.sensitivity = [40, 45, 50, 55, 60].map(function (pc) {
       var B = K(c.ctc * pc / 100), r = { pc: pc, basic: B };

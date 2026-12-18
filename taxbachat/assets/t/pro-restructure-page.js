@@ -86,6 +86,7 @@
       if (r.empty) return { empty: true, emptySub: "Enter your CTC." };
       if (r.currentStruct.special < 0) return { empty: true, emptySub: "The parts you entered add up to more than your CTC. Check them against your offer letter." };
       var best = r.regimeWin, mb = r.cur[r.curBasis].inHandM, ma = r.opt[best].t.inHandM;
+      if (Math.min(r.cur[r.curBasis].inHand, r.opt[best].t.inHand) < 0) return { empty: true, emptySub: "With these figures your own PF and the tax on your pay come to more than your pay, so nothing would be left in hand. Check your own PF: it is usually 12% of basic pay, and even with voluntary PF it is at most all of your basic pay." };
       var verdict = r.saving > 0 ? "A restructured salary could cut your tax by <em>" + M(r.saving) + "</em> a year" : "Restructuring saves little or no tax for you";
       var sub = "Tax goes from " + M(r.curTax[r.curBasis]) + " now (" + rg(r.curBasis).toLowerCase() + ") to " + M(r.optTax[best]) + " after (" + rg(best).toLowerCase() + "). The actions below add up to the saving. In-hand pay is " + M(ma) + " a month, against " + M(mb) + " now. " +
         (r.opt[best].t.retire > r.cur[r.curBasis].retire ? M(K((r.opt[best].t.retire - r.cur[r.curBasis].retire) / 12)) + " a month more goes to PF and NPS, which is yours but locked until later. " : "") + (r.winNote || "");

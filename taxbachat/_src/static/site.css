@@ -400,6 +400,10 @@ footer{border-top:1px solid var(--rule);padding:26px 0 60px;font-size:14px;color
 
 /* Salary simulator */
 .go2{margin:14px 0 0;font-size:16px}
+.hctas{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+.hctas .btn{white-space:normal;line-height:1.25}
+.tback{margin:0 0 6px}
+.tback a:before{content:"\2190  "}
 .go2 a{font-weight:600;text-underline-offset:3px}
 .go2 a:after{content:" \2192"}
 .opt2{margin-top:14px;border-top:2px solid var(--ink)}

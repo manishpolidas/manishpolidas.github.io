@@ -208,3 +208,10 @@ Also built: the 8-step salary tax planner (pro-*), Fill from your documents, Sen
 ### Round 32 (2026-12-18)
 - 24 more guides got a "Work out your <topic>" button (71 total), each checked against the calculator's purpose: e.g. belated-return-2025-26 → late-filing-fee-calculator, revised-return-2025-26 → revised-return-checker, choose-the-cheaper-regime and standard-deduction → income-tax-calculator, inherited-property and property-bought-before-2001 → property-capital-gains-calculator, meal vouchers / employer gifts / interest-free loans → employer-perks-tax-checker, 80DDB → disability-deduction-calculator.
 - 6 guides deliberately without a button (no calculator works out their main figure): business-expenses, chit-fund-gain-reporting, life-insurance-premium, lower-tds-certificate, no-return-at-75-with-pension-and-interest, reply-to-a-mismatch-notice. Build warning now clean.
+
+### Round 33 (2026-12-18)
+- Home: "Plan my tax saving" and "How much room is left before 31 March" buttons after the lede (no planner link before); planners link back to "Browse all 163 breaks" (count from the data).
+- Which ITR form: "Quick start" presets (salaried only → ITR-1; salary + shares/funds → ITR-2; freelancer/professional and small business, presumptive → ITR-4), visible pressed state, nothing preselected; next-step links to itr-filing-guide and, for presumptive, presumptive-tax-calculator.
+- Refund estimator: "Already filed and waiting for your refund?" block before the form (not e-verified, bank account not pre-validated, mismatch, adjusted against a demand, failed refund → reissue), all from the page's existing text and citations; claim-a-tds-refund links to it.
+- Merge note: build.py conflicted on the calculator-page header line (planner back link vs refund "pre" block); both kept, built output checked.
+- New tests: home_ctas.js, itr_presets.js, refund_waiting.js.

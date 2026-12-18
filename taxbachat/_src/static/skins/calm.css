@@ -15,6 +15,7 @@
 :root[data-skin=calm] .bp h1{font-size:clamp(34px,5vw,56px);line-height:1.05;max-width:22ch}
 :root[data-skin=calm] .hero h1{font-size:clamp(40px,6vw,72px);max-width:18ch;margin-left:auto;margin-right:auto}
 :root[data-skin=calm] .hero{text-align:center;padding:44px 0 0}
+:root[data-skin=calm] .hero .hctas{justify-content:center}
 :root[data-skin=calm] .hero .lede{margin-left:auto;margin-right:auto;color:var(--muted)}
 :root[data-skin=calm] .hero .scale,:root[data-skin=calm] .hero .rail,:root[data-skin=calm] .hero .rail button{text-align:left}
 :root[data-skin=calm] .lede{color:var(--muted)}

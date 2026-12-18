@@ -215,3 +215,9 @@ Also built: the 8-step salary tax planner (pro-*), Fill from your documents, Sen
 - Refund estimator: "Already filed and waiting for your refund?" block before the form (not e-verified, bank account not pre-validated, mismatch, adjusted against a demand, failed refund → reissue), all from the page's existing text and citations; claim-a-tds-refund links to it.
 - Merge note: build.py conflicted on the calculator-page header line (planner back link vs refund "pre" block); both kept, built output checked.
 - New tests: home_ctas.js, itr_presets.js, refund_waiting.js.
+
+### Round 34 (2026-12-18)
+- Advance tax: the guide's h1 was "Pay advance tax by 15 December" (stale from 16 Dec); now "Pay advance tax on time: the four dates". Both the guide and advance-tax-calculator show a "Next advance tax date" strip computed in the browser from the existing INSTALMENTS table (e.g. 15 March 2027, 100%; "all dates have passed" after 15 March); hidden without JS; removed after 31 March 2027.
+- Residential status: hints for days, the 4- and 7-year day totals, years as non-resident and Indian income; "Next steps" links to returning-nri-planner, NRI property TDS pages and the portal's non-resident help.
+- Share and mutual fund calculators: clearer first question ("Did you buy the shares you sold, or inherit them?") with a one-line hint; after a non-zero result, links to advance-tax-calculator, which-itr-form ("short-term gains, or long-term gains above ₹1.25 lakh, usually mean ITR-2") and capital-gains-statement-analyser.
+- New tests: advance_tax_next.js, residential_hints.js, cg_next_steps.js.

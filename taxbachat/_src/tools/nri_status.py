@@ -36,15 +36,15 @@ def _status(ui):
         ui.fs("You", sel("kind", "Who you are", KIND, "A person of Indian origin, or a parent or grandparent born in undivided India, "
                          "counts with citizens for the visitor rules", pick="citizen")
               + sel("sit", "Your situation this tax year", SIT, "The 182-day relief for work abroad is for citizens", pick="home")
-              + fld("inc", "Indian income this year, not counting foreign sources", "Salary for work in India, Indian rent, interest and "
-                    "gains. Over ₹15 lakh changes the rules for citizens", "0")
+              + fld("inc", "Indian income this year, not counting foreign sources", "Your income in India, other than from foreign sources: "
+                    "salary for work in India, Indian rent, interest and gains. Over ₹15 lakh changes the rules for citizens", "0")
               + seg("else", "Are you liable to tax in another country?", [("yes", "Yes"), ("no", "No")],
                     "Because you live there or are domiciled there. A country with no income tax counts as No"))
         + ui.fs("Days in India",
-                fld("days", "Days in India, 1 April 2026 to 31 March 2027", "Count the day you arrive and the day you leave", "0", dec=False)
-                + fld("prev4", "Days in India in the four tax years before", "2022-23 to 2025-26. At most 1,461", "0")
-                + fld("prev7", "Days in India in the seven tax years before", "2019-20 to 2025-26, including those four. Only for ordinarily resident or not", "0")
-                + fld("nr10", "Years as a non-resident in the ten tax years before", "Out of 2016-17 to 2025-26", "0", dec=True))
+                fld("days", "Days in India, 1 April 2026 to 31 March 2027", "Days you were in India in this tax year (1 April to 31 March). Count the day you arrive and the day you leave", "0", dec=False)
+                + fld("prev4", "Days in India in the four tax years before", "Days in India in the 4 tax years before this one, added together: 2022-23 to 2025-26. At most 1,461", "0")
+                + fld("prev7", "Days in India in the seven tax years before", "Days in India in the 7 tax years before this one, added together: 2019-20 to 2025-26, including those four. Only for ordinarily resident or not", "0")
+                + fld("nr10", "Years as a non-resident in the ten tax years before", "How many of the tax years 2016-17 to 2025-26 you were a non-resident. Only for ordinarily resident or not", "0", dec=True))
     )
     return dict(
         slug="residential-status-calculator", group="nri", order=5, who=["nri"],

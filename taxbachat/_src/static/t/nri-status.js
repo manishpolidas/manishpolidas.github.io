@@ -64,8 +64,14 @@
     var taxed = N.taxedNow(c.status);
     var notes = ["Section 6 of the Income-tax Act, 2025 (the same section number as under the 1961 Act). Days in earlier years follow the 1961 Act, which has the same tests.",
       "Tax status is separate from FEMA status, which decides what your bank account is called and what you may remit."];
+    var go = function (s, t) { return "<li><a href=\"../" + s + "/\">" + t + "</a></li>"; };
+    var html = "<h3 class=\"nri-sub\">Next steps</h3><ul>" +
+      go("returning-nri-planner", "Returning NRI planner: your status year by year after you move back") +
+      go("nri-property-tds-calculator", "NRI property TDS calculator: the tax a buyer deducts when you sell") +
+      go("lower-tds-when-an-nri-sells-property", "Lower TDS when an NRI sells property") +
+      "<li><a href=\"https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/non-resident\" target=\"_blank\" rel=\"noopener\">Income Tax Department: non-resident help page</a></li></ul>";
     return {
-      verdict: verdict, sub: sub, hint: hint,
+      verdict: verdict, sub: sub, hint: hint, html: html,
       rows: rows,
       table: { head: ["Income", "Taxed in India?"], rows: taxed },
       work: work, notes: notes,

@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 178,
+ "count": 179,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -512,6 +512,32 @@
     "other": "2000000"
    },
    "empty": "Enter an amount and at least one interest rate."
+  },
+  {
+   "slug": "tax-year-converter",
+   "name": "Which year is it? Tax year and assessment year",
+   "group": "filing",
+   "blurb": "Turn a date into its financial year, the old assessment year and the Act that applies: the 1961 Act up to 2025-26, tax year 2026-27 under the 2025 Act.",
+   "url": "https://manishpolidas.github.io/taxbachat/tax-year-converter/",
+   "keywords": [
+    "assessment year",
+    "ay",
+    "fy",
+    "financial year",
+    "previous year",
+    "tax year",
+    "ay vs fy",
+    "which assessment year",
+    "ay 2026-27",
+    "tax year 2026-27",
+    "income-tax act 2025",
+    "year converter"
+   ],
+   "example": {
+    "by": "date",
+    "when": "2026-03-15"
+   },
+   "empty": "Enter a date or a financial year."
   },
   {
    "slug": "tds-reconciliation",

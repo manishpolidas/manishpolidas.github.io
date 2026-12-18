@@ -14,12 +14,13 @@
    }
   },
   {
-   "name": "₹250 a year, the minimum: accepted; 15 deposits = 3,750",
+   "name": "₹250 a year, the minimum: accepted; 15 deposits = 3,750; year-1 interest 250 × 8.2% = 20.50, rounded to ₹21",
    "in": {
     "dep": 250
    },
    "expect": {
-    "n.deposits": 3750
+    "n.deposits": 3750,
+    "n.y1": 21
    }
   },
   {

@@ -7,6 +7,8 @@
   var TB = window.TB, T = TB.T;
   var S = (TB.ssav = {});
   var M = function (n) { return T.money(Math.round(n)); };
+  // Round to the rupee after clearing float noise (8.2/100 * 250 = 20.4999..., which should be 21).
+  var R1 = function (n) { return Math.round(Math.round(n * 100) / 100); };
   var data = function () { return T.data() || {}; };
   // 0.082 -> "8.2%", 0.0775 -> "7.75%"
   var rp = function (r) { return +(r * 100).toFixed(2) + "%"; };
@@ -83,7 +85,7 @@
       for (var y = 1; y <= k.term; y++) {
         var inn = y <= k.payYears ? dep : 0, out = 0;
         if (want && y === wy) { o.cap = Math.floor(bal / 2); out = Math.min(want, o.cap); o.wd = out; }
-        var it = Math.round((bal - out) * r + inn * r * part);
+        var it = R1((bal - out) * r + inn * r * part);
         bal = bal - out + inn + it;
         o.dep += inn; o.int += it;
         if (y === k.payYears) o.y15 = bal;
@@ -179,7 +181,7 @@
     amt = Math.floor(Math.min(amt, k.max) / k.step) * k.step;
     var p = person(v, 60), senior = p.age >= 60;
     var years = { "5": 5, "8": 8, "11": 11 }[v.ext] || 5;
-    var q = Math.round(amt * r / 4), yr = q * 4;
+    var q = R1(amt * r / 4), yr = q * 4;
     var oint = Math.max(0, v.oint || 0), same = Math.max(0, v.same || 0);
     // 80TTB (now section 153): a resident aged 60 or more takes up to ₹50,000 of deposit interest off, old regime only.
     var ttbFor = function (pp, x) { return pp.regime === "old" && pp.age >= 60 ? Math.min(d.ttb, x) : 0; };
@@ -275,7 +277,7 @@
     // the one you bought in, plus n − 1. For years 1 to 4 it is "deemed reinvested": a fresh 80C investment too.
     var val = amt, list = [];
     for (var y = 1; y <= 5; y++) {
-      var it = val * r, iR = Math.round(it), re = y < 5 ? iR : 0, use = old ? Math.min(re, room) : 0;
+      var it = val * r, iR = R1(it), re = y < 5 ? iR : 0, use = old ? Math.min(re, room) : 0;
       list.push({ y: y, year: y0 + y, start: val, it: iR, re: re, use: use, t: tax(p, p.other + iR, p.c80 + use) - base, end: val + it });
       val += it;
     }

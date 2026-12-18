@@ -221,14 +221,14 @@ def tools(ui):
     f_form = (
         ui.fs("Your last month",
               seg("emp", "Employer", [("pvt", "Private"), ("govt", "Government")])
-              + date("lastday", "Your last working day", "Shows the date your payment is due")
+              + date("joined", "Date you joined", "Needed for the tax-free parts of leave, gratuity and retrenchment compensation")
+              + date("lastday", "Your last working day", "Shows the date your payment is due, and ends your service")
               + fld("gross", "Monthly gross pay", "All pay for a full month, before deductions", "1,00,000")
               + fld("basic", "Monthly basic pay and DA", "", "40,000")
               + fld("dpaid", "Days you are paid for in the last month", "", "15", dec=True)
-              + fld("dmonth", "Days in that month", "Your payslip may use 30 or 26", "30", dec=True)
-              + fld("years", "Years of service", "A part year over six months counts as a full year. Used for gratuity and retrenchment limits.", "0", dec=True))
+              + fld("dmonth", "Days in that month", "Your payslip may use 30 or 26", "30", dec=True))
         + ui.fs("What you are owed",
-                fld("leaveD", "Leave days to be encashed", "", "0", dec=True)
+                fld("leaveD", "Leave days to be encashed", "Tax-free for at most 30 days for each year of service", "0", dec=True)
                 + fld("leaveRate", "Pay for one day of leave", "Leave blank to use basic pay ÷ 30", "0")
                 + fld("grat", "Gratuity", "Use the gratuity calculator; blank if none", "0")
                 + fld("bonus", "Bonus, incentive or other dues", "Taxed as salary", "0")
@@ -259,7 +259,7 @@ def tools(ui):
         form=f_form,
         script="t/leave-fnf.js",
         scripts=LIB,
-        example={"emp": "pvt", "lastday": "2026-12-11", "gross": "100000", "basic": "40000", "dpaid": "11", "dmonth": "31", "years": "10",
+        example={"emp": "pvt", "joined": "2016-12-12", "lastday": "2026-12-11", "gross": "100000", "basic": "40000", "dpaid": "11", "dmonth": "31",
                  "leaveD": "20", "grat": "230769", "nreq": "90", "nserved": "60", "nbasis": "basic", "pf": "4800", "pt": "200",
                  "sal": "2000000", "tds": "190000", "regime": "new", "age": "35"},
         next=[("gratuity-calculator", "Gratuity calculator"), ("leave-encashment-calculator", "Leave encashment calculator"), ("epf-withdrawal-tax-calculator", "Tax on an EPF withdrawal")],
@@ -273,7 +273,7 @@ def tools(ui):
             ("What goes into a full and final settlement", ui.steps([
                 ("Salary for the days you worked", "Monthly gross × days paid ÷ days in the month, for the last month."),
                 ("Leave encashment", "Unused leave days × a day’s pay, as your leave policy sets it, usually basic ÷ 30."),
-                ("Gratuity", "Due on five years of service for most people. Use the gratuity calculator."),
+                ("Gratuity", "Due on five years of service for most people. Use the gratuity calculator. For the tax-free part, a part year of more than six months counts as a full year; six months or less is dropped."),
                 ("Bonus and other dues", "Performance bonus, variable pay, reimbursements and anything the offer letter promises."),
                 ("Compensation", "Retrenchment compensation or a voluntary retirement payout, each partly tax-free."),
                 ("Less what the employer may recover", "A notice period shortfall, a joining or retention bonus clawback, your PF, professional tax and TDS."),
@@ -303,7 +303,7 @@ def tools(ui):
             ("How the tax is worked out", kv(ui,
                 
                 [["Salary for last month, bonus, notice pay", "Taxed as salary"],
-                 ["Leave encashment", "Taxed, except the exempt part on retirement or resignation (see the leave encashment calculator)"],
+                 ["Leave encashment", "Taxed, except the exempt part on retirement or resignation: the least of the amount, ₹25 lakh, 10 months’ pay and 30 days’ pay for each year of service (see the leave encashment calculator)"],
                  ["Gratuity", "Tax-free up to the limits in the gratuity calculator"],
                  ["Retrenchment compensation", "Tax-free up to the least of the amount, ₹5 lakh, and 15 days’ average pay for each year of service"],
                  ["VRS compensation", "Tax-free up to ₹5 lakh, once in a lifetime, if the scheme meets the rules"],

@@ -197,3 +197,10 @@ Also built: the 8-step salary tax planner (pro-*), Fill from your documents, Sen
 - Ask page: tools come from the precached tools.json (same origin; works offline); answers redo once tools arrive; empty break fields left out. 259 KB → 197 KB raw (73 → 54 KB gzip). Ask still answers from breaks and Q&A if tools.json fails.
 - Home page left as is (removing per-row aliases would save only about 5 KB gzip).
 - New test: tests/slim_pages.js (size budgets, search parity, favourites/recents, late and offline Ask tool links).
+
+### Round 31 (2026-12-18)
+- UX from search landings. Salary pages: "Compare old and new regime at ₹N lakh" button under the lede; links to old-vs-new, salary-simulator and hra-calculator carry ?salary=N and follow edits in the mini calculator (in-hand and slab calculators skipped: their fields are CTC / income after deductions, not salary).
+- Guides: 47 guides get a "Work out your <topic>" button after the lede, from an explicit GUIDE_CALC map in build.py (build fails if a mapped slug is missing); HRA calculator gets "Try sample numbers" (labelled as sample, not saved). Build warns about 30 more guides that could get a button (next: add the clear ones).
+- Fixed a test gap: the salary-page link check skipped links with a query string; it now checks them (5,209 checks).
+- Not done: example result on an empty old-vs-new form (risk of mistaking it for the user's own figure).
+- New tests: tests/salary_ctas.js, tests/guide_ctas.js.

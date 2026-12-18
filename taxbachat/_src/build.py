@@ -16,7 +16,7 @@ import re
 import shutil
 import sys
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urlencode
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent
@@ -1083,6 +1083,75 @@ def calcs_for(b, n=3):
     return _CALC_FOR.get(b["slug"], [])[:n]
 
 
+# A guide's own calculator, for the button under its lede. Only obvious one-to-one pairs: the calculator works out the
+# very figure the guide is about. Everything else keeps the "Work out your own figure" list further down the page.
+GUIDE_CALC = {
+    "hra-exemption": ("hra-calculator", "HRA exemption"),
+    "hra-and-home-loan-together": ("hra-calculator", "HRA alongside a home loan"),
+    "pay-rent-to-your-parents": ("rent-to-parents-calculator", "saving from rent paid to parents"),
+    "gratuity": ("gratuity-calculator", "tax-free gratuity"),
+    "leave-encashment": ("leave-encashment-calculator", "tax-free leave encashment"),
+    "home-loan-interest-24b": ("home-loan-tax-calculator", "home-loan tax saving"),
+    "section-80c": ("tax-saving-plan", "80C tax-saving plan"),
+    "health-insurance-80d": ("health-insurance-80d-calculator", "80D deduction"),
+    "parents-health-insurance-80d": ("health-insurance-80d-calculator", "80D deduction for parents"),
+    "education-loan-interest-80e": ("education-loan-80e-calculator", "80E deduction"),
+    "electric-vehicle-loan-interest-80eeb": ("ev-tax-benefit-calculator", "EV loan tax saving"),
+    "disabled-dependant-80dd": ("disability-deduction-calculator", "80DD deduction"),
+    "own-disability-80u": ("disability-deduction-calculator", "80U deduction"),
+    "ppf": ("ppf-calculator", "PPF maturity"),
+    "nsc": ("nsc-calculator", "NSC interest"),
+    "elss": ("elss-calculator", "ELSS saving"),
+    "tax-saver-fd": ("tax-saver-fd-calculator", "tax-saver FD return"),
+    "sukanya-samriddhi": ("sukanya-samriddhi-calculator", "Sukanya Samriddhi maturity"),
+    "senior-citizens-savings-scheme": ("scss-calculator", "SCSS interest"),
+    "nps-extra-50000": ("nps-calculator", "NPS deduction"),
+    "employer-nps-contribution": ("employer-nps-calculator", "employer NPS saving"),
+    "nps-vatsalya": ("nps-vatsalya-calculator", "NPS Vatsalya saving"),
+    "advance-tax": ("advance-tax-calculator", "advance tax instalments"),
+    "relief-for-salary-arrears": ("salary-arrears-relief-calculator", "arrears relief"),
+    "marginal-relief-12-lakh": ("marginal-relief-calculator", "marginal relief"),
+    "updated-return": ("updated-return-calculator", "updated-return tax"),
+    "epf-withdrawal-after-five-years": ("epf-withdrawal-tax-calculator", "EPF withdrawal tax"),
+    "life-insurance-maturity": ("life-insurance-maturity-tax-calculator", "tax on the maturity amount"),
+    "family-pension-deduction": ("family-pension-tax-calculator", "family pension tax"),
+    "car-from-your-employer": ("company-car-perquisite-calculator", "company car perquisite"),
+    "gifts-from-relatives": ("gift-tax-calculator", "tax on gifts"),
+    "presumptive-tax-for-small-business": ("presumptive-tax-calculator", "presumptive income"),
+    "presumptive-tax-for-professionals": ("presumptive-tax-calculator", "presumptive income"),
+    "gst-composition-scheme": ("gst-composition-calculator", "composition-scheme GST"),
+    "gst-input-tax-credit": ("gst-itc-calculator", "input tax credit"),
+    "tax-loss-harvesting": ("tax-loss-harvesting-calculator", "tax-loss harvesting saving"),
+    "buyback-taxed-as-capital-gains": ("buyback-tax-calculator", "buyback tax"),
+    "minor-child-income-1500": ("child-income-clubbing-calculator", "child income clubbing"),
+    "huf-as-a-separate-taxpayer": ("huf-tax-calculator", "HUF tax"),
+    "rnor-status-on-return": ("rnor-calculator", "RNOR status"),
+    "lower-tds-when-an-nri-sells-property": ("nri-property-tds-calculator", "TDS on an NRI property sale"),
+    "dtaa-relief-and-foreign-tax-credit": ("foreign-tax-credit-calculator", "foreign tax credit"),
+    "esop-tax-deferral-at-startups": ("esop-tax-calculator", "ESOP tax"),
+    "sovereign-gold-bonds-at-maturity": ("gold-tax-calculator", "gold bond tax"),
+    "tcs-on-foreign-remittances": ("tcs-calculator", "TCS on a remittance"),
+    "nre-and-fcnr-interest": ("nre-nro-calculator", "NRE and NRO interest tax"),
+    "ulip-maturity": ("life-insurance-maturity-tax-calculator", "ULIP maturity tax"),
+}
+
+
+def guide_calc(b):
+    """(tool, topic) for the button under a guide's lede, or None."""
+    m = GUIDE_CALC.get(b["slug"])
+    return (TOOLBY[m[0]], m[1]) if m else None
+
+
+def calc_link_check():
+    """Warn (not fail) about guides that a calculator made for them (one listing three breaks or fewer) points to,
+    but that have no button to it under the lede."""
+    assert all(g in BYSLUG and t in TOOLBY for g, (t, _) in GUIDE_CALC.items()), "GUIDE_CALC names a missing guide or calculator"
+    miss = sorted({r for t in TOOLS if len(t.get("related", [])) <= 3 for r in t.get("related", [])
+                   if r in BYSLUG and r not in GUIDE_CALC})
+    if miss:
+        print(f"Warning: {len(miss)} guides have a matching calculator but no button to it near the top: " + ", ".join(miss))
+
+
 def build_break(b):
     flags = []
     if b["ended"]:
@@ -1116,6 +1185,9 @@ def build_break(b):
         f'<a href="{C.BASE}{t["slug"]}/">{E(t["name"])}</a>' for t in cs) + ".</p>") if cs else ""
     tlabel, tslug = C.TOPICS[b["topic"]]
     prompt = do_prompt(b)
+    gc = guide_calc(b)
+    tocalc = (f'<p class="tocalc"><a class="btn small" href="{C.BASE}{gc[0]["slug"]}/">Work out your {E(gc[1])}</a></p>'
+              if gc else "")
 
     keep = [f'<button class="btn ghost small" id="save" data-slug="{b["slug"]}"{" data-ended" if b["ended"] else ""} aria-pressed="false">Save to my list</button>']
     D = C.DEADLINES.get(b["dl"])
@@ -1130,7 +1202,7 @@ def build_break(b):
 
     body = (
         f'<main class="w"><article class="bp">{crumb((C.BASE + "topics/" + tslug + "/", tlabel), (None, b["name"]))}'
-        f'<h1>{nw(b["name"])}</h1><p class="lede">{E(b["lede"])}</p><p class="answer">{E(answer(b))}</p>'
+        f'<h1>{nw(b["name"])}</h1><p class="lede">{E(b["lede"])}</p>{tocalc}<p class="answer">{E(answer(b))}</p>'
         f'<div class="flags">{"".join(flags)}</div>'
         f'<div class="plate datasheet">{dial(b)}{facts(b)}</div>{nx}'
         f'<div class="cols"><div><section id="how-to-do-it"><h2>How to do it</h2><ol class="steps">{steps}</ol>{calc_box(b)}{ask_box(b)}</section>'
@@ -1809,7 +1881,7 @@ PINNED = [
 ]
 TOOL_FIELDS = {"slug", "group", "name", "blurb", "h1", "lede", "form", "script", "sources", "verified", "title", "desc",
                "out", "empty", "out_title", "small", "sections", "related", "keywords", "example", "data", "css",
-               "layout", "regime", "also", "scripts", "who", "order", "kind", "assume"}
+               "layout", "regime", "also", "scripts", "who", "order", "kind", "assume", "sample"}
 
 
 def steps_html(items):
@@ -1988,11 +2060,14 @@ def build_tool(t):
     data = f'<script type="application/json" id="tb-data">{jdump(t["data"])}</script>' if t.get("data") is not None else ""
     css = f'<style>{t["css"]}</style>' if t.get("css") else ""
     lay = " stack" if t.get("layout") == "stack" else ""
+    ex = t.get("example") if t.get("sample") else None
+    sample = (f'<p class="small tsample"><a href="{C.BASE}{t["slug"]}/?{E(urlencode(ex))}&amp;sample=1" id="tsample">Try sample numbers</a> '
+              f'to see how it works.</p>' if ex else "")
     body = (
         f'<main class="w tool">{css}<article class="bp">'
         f'{crumb((C.BASE + "calculators/", "Calculators"), (group_url(g), GROUPS[g][0]), (None, t["name"]))}'
         f'<h1>{nw(t["h1"])}</h1>{HIU.switch_en(t["slug"])}<p class="lede">{t["lede"]}</p>'
-        f'<p class="tfav"><button class="lnk" id="tfav" type="button" aria-pressed="false"><span>Add to favourites</span></button></p>'
+        f'{sample}<p class="tfav"><button class="lnk" id="tfav" type="button" aria-pressed="false"><span>Add to favourites</span></button></p>'
         f'<div class="calc{lay}">{form}{out}</div>'
         f'<div class="prose tprose">{secs}</div>{rel_html}{near_html}{srcs}</article></main>{data}'
     )
@@ -2167,6 +2242,7 @@ def main():
     clean()
     copy_assets()
     build_home()
+    calc_link_check()
     for b in BR:
         build_break(b)
     build_all()

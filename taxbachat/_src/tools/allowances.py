@@ -90,6 +90,7 @@ def _hra(ui):
         scripts=["t/allow-common.js"],
         css=CSS,
         example={"basic": "600000", "hra": "300000", "rent": "360000", "city": "metro", "salary": "1500000"},
+        sample=True,
         assume="Assumes salary, HRA and rent are spread evenly over the months you give, and that you are a resident.",
         related=["hra-exemption", "pay-rent-to-your-parents", "hra-and-home-loan-together",
                  "claim-what-your-employer-missed", "choose-the-cheaper-regime", "file-on-time-to-keep-old-regime"],

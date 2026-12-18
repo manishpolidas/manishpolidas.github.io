@@ -92,6 +92,7 @@ E = {
     "Plan your tax saving": "अपनी कर बचत की योजना बनाएँ",
     "Work out your advance tax": "अपना अग्रिम कर (advance tax) निकालें",
     "Log your advance tax payments": "अग्रिम कर के भुगतान दर्ज करें",
+    "TDS on your January to March payslips": "जनवरी से मार्च की सैलरी स्लिप पर TDS",
     "Interest for paying late": "देर से भरने पर ब्याज",
     "You": "आप",
     "Your age": "आपकी उम्र",

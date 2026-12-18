@@ -1170,6 +1170,10 @@ GUIDE_CALC_SKIP = {
 }
 
 
+# A second link under a guide's lede, to a part of a calculator page: guide slug -> (path under BASE, text).
+GUIDE_NEXT = {"claim-a-tds-refund": ("refund-estimator/#waiting", "Filed already and the refund is late?")}
+
+
 def guide_calc(b):
     """(tool, topic) for the button under a guide's lede, or None."""
     m = GUIDE_CALC.get(b["slug"])
@@ -1222,6 +1226,9 @@ def build_break(b):
     gc = guide_calc(b)
     tocalc = (f'<p class="tocalc"><a class="btn small" href="{C.BASE}{gc[0]["slug"]}/">Work out your {E(gc[1])}</a></p>'
               if gc else "")
+    if b["slug"] in GUIDE_NEXT:
+        nx_path, nx_text = GUIDE_NEXT[b["slug"]]
+        tocalc += f'<p class="small tonext"><a href="{C.BASE}{nx_path}">{E(nx_text)}</a></p>'
 
     keep = [f'<button class="btn ghost small" id="save" data-slug="{b["slug"]}"{" data-ended" if b["ended"] else ""} aria-pressed="false">Save to my list</button>']
     D = C.DEADLINES.get(b["dl"])
@@ -1915,7 +1922,7 @@ PINNED = [
 ]
 TOOL_FIELDS = {"slug", "group", "name", "blurb", "h1", "lede", "form", "script", "sources", "verified", "title", "desc",
                "out", "empty", "out_title", "small", "sections", "related", "keywords", "example", "data", "css",
-               "layout", "regime", "also", "scripts", "who", "order", "kind", "assume", "sample"}
+               "layout", "regime", "also", "scripts", "who", "order", "kind", "assume", "sample", "pre", "ids"}
 
 
 def steps_html(items):
@@ -2077,7 +2084,10 @@ def build_tool(t):
             f'<noscript><p class="plate small">This calculator needs JavaScript. The explanation below works without it.</p></noscript><p class="plate small" id="tnoload" role="status">This calculator didn’t load. Reload the page; if it still doesn’t work, check your connection.</p>'
             f'<noscript><style>#tnoload{{display:none}}</style></noscript>')
     out = t.get("out") or tool_out(t)
-    secs = "".join(f'<section><h2>{h}</h2>{x}</section>' for h, x in t.get("sections", []))
+    ids = t.get("ids", {})
+    assert set(ids) <= {h for h, _ in t.get("sections", [])}, f"{t['slug']}: ids name a missing section"
+    secs = "".join(f'<section{f" id={chr(34)}{ids[h]}{chr(34)}" if h in ids else ""}><h2>{h}</h2>{x}</section>'
+                   for h, x in t.get("sections", []))
     rel = [BYSLUG[r] for r in t.get("related", [])]
     rel_html = f'<section class="sp trel"><h2>Tax breaks this touches</h2>{hl(rel)}</section>' if rel else ""
     near = [e for e in hub_entries() if (e["group"] == g or g in e.get("also", [])) and e["slug"] != t["slug"]][:6]
@@ -2100,7 +2110,7 @@ def build_tool(t):
     body = (
         f'<main class="w tool">{css}<article class="bp">'
         f'{crumb((C.BASE + "calculators/", "Calculators"), (group_url(g), GROUPS[g][0]), (None, t["name"]))}'
-        f'<h1>{nw(t["h1"])}</h1>{HIU.switch_en(t["slug"])}<p class="lede">{t["lede"]}</p>'
+        f'<h1>{nw(t["h1"])}</h1>{HIU.switch_en(t["slug"])}<p class="lede">{t["lede"]}</p>{t.get("pre", "")}'
         f'{sample}<p class="tfav"><button class="lnk" id="tfav" type="button" aria-pressed="false"><span>Add to favourites</span></button></p>'
         f'<div class="calc{lay}">{form}{out}</div>'
         f'<div class="prose tprose">{secs}</div>{rel_html}{near_html}{srcs}</article></main>{data}'

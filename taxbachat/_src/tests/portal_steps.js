@@ -37,6 +37,11 @@ const checks = [
   ["itr-filing-guide", (h) => h.includes("approved before") || "no approved-before note"],
   ["itr-filing-guide", (h) => { const m = h.match(/Filing after the delay is condoned[\s\S]*?<\/section>/); return (m && !/within[^<]{0,80}years/.test(m[0])) || "condonation section missing or states a time limit"; }],
   ["belated-return-2025-26", (h) => h.includes("filing after condonation") || "no condonation pointer"],
+  ["refund-estimator", (h) => { const w = h.indexOf('id="waiting"'), l = h.indexOf('class="lede"'), f = h.indexOf("<input", l);
+    return (l > 0 && f > 0 && w > l && w < f) || "#waiting missing or not between the lede and the form"; }],
+  ["refund-estimator", (h) => (h.includes('id="status"') && h.includes('id="reissue"') && h.includes('href="#status"') && h.includes('href="#reissue"')) || "#waiting anchors missing"],
+  ["refund-estimator", (h) => ["claim-a-tds-refund/", "reply-to-a-mismatch-notice/", "notice-explainer/"].every((u) => h.slice(h.indexOf('id="waiting"'), h.indexOf("</section>", h.indexOf('id="waiting"'))).includes(u)) || "#waiting links missing"],
+  ["claim-a-tds-refund", (h) => h.includes('href="/taxbachat/refund-estimator/#waiting"') || "no link to #waiting"],
 ];
 let bad = 0;
 for (const [slug, fn] of checks) { const r = fn(read(slug)); if (r !== true) { bad++; console.log("FAIL", slug, r); } }

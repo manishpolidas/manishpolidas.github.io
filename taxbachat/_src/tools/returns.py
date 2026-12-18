@@ -36,7 +36,8 @@ PORTAL = '<a href="https://www.incometax.gov.in/iec/foportal/" rel="noopener">e-
 def tools(ui):
     E, fld, seg, sel, chk, date = ui.E, ui.fld, ui.seg, ui.sel, ui.chk, ui.date
     tool, faq, steps, bullets, table = ui.tool, ui.faq, ui.steps, ui.bullets, ui.table
-    css = (".ret-note{font-size:13px;color:var(--muted)}")
+    css = (".ret-note{font-size:13px;color:var(--muted)}"
+           ".ret-wait{margin:10px 0 14px}.ret-wait h2{font-size:17px;margin:0 0 4px}.ret-wait .bullets{margin:0}")
 
     # ------------------------------------------------------------------ refund estimator
     refund_form = (
@@ -80,6 +81,19 @@ def tools(ui):
         h1="Income tax refund estimator",
         lede="Put your tax for the year against what has already been paid. You see the refund or the tax still due, "
              "the interest a refund earns, and what usually holds a refund up.",
+        pre=('<section class="ret-wait" id="waiting"><h2>Already filed and waiting for your refund?</h2>' + bullets([
+            "<b>Not e-verified?</b> A return that is not e-verified within 30 days is treated as not filed. "
+            "<a href=\"#status\">Check your refund status</a>.",
+            "<b>Bank account not pre-validated?</b> Refunds go only to an account in your name, linked to your PAN and "
+            f"validated on the portal. See {ui.brk('claim-a-tds-refund')}.",
+            "<b>Figures don’t match?</b> TDS that doesn’t show in Form 26AS, or AIS income your return leaves out, can "
+            f"cut the refund or lead to a notice. See {ui.brk('reply-to-a-mismatch-notice')}.",
+            "<b>Adjusted against an old demand?</b> The department can set the refund off against a past demand after "
+            f"writing to you. Reply on the portal if you disagree; the {tool('notice-explainer', 'notice explainer')} "
+            "covers it.",
+            "<b>Refund failed?</b> Ask for it again through Refund Reissue. "
+            "<a href=\"#reissue\">Refund Reissue steps</a>."]) + "</section>"),
+        ids={"Check your refund status": "status", "Refund failed? Steps": "reissue"},
         form=refund_form,
         script="t/ret-refund.js", scripts=["t/ret-core.js"],
         css=css,

@@ -4,6 +4,8 @@
 (function () {
   var T = TB.T, L = TB.loan, V = TB.vo;
   var rt = function (x) { return +(+x).toFixed(2) + "%"; };
+  // Rupees with paise, Indian grouping, never e+ notation (toFixed switches to it at 1e21).
+  var km2 = function (x) { return "₹" + (+x).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
   var EGK = { car: "1,000", two: "600", comm: "3,000", used: "800" };
 
   TB.tool({
@@ -16,6 +18,8 @@
       if (N < 1 || N > 15) return { empty: true, emptySub: "Enter the years you will keep it, from 1 to 15." };
       if (!(v.km > 0)) return { empty: true, emptySub: "Enter the kilometres you drive in a month, such as 1,000." };
       if (v.down > onroad) return { empty: true, emptySub: "The down payment can’t be more than the on-road price (" + T.money(onroad) + ")." };
+      var badD = V.ratesBad(v, ["d1", "d2", "d3"]);
+      if (badD) return { empty: true, emptySub: badD };
       var rates = V.rates(v, kind, ["d1", "d2", "d3"]);
       var P = onroad - v.down, loanOn = P > 0 && v._given.rate, ten = v._given.ten ? v.ten : kind.ten, s = null;
       if (loanOn) {
@@ -53,7 +57,7 @@
         { label: "Parking and tolls", value: tot.park }
       ].filter(function (p) { return p.value > 0.5; });
       var big = parts.slice().sort(function (a, b) { return b.value - a.value; })[0];
-      var verdict = "Owning it for " + V.yrs(N) + " costs about <em>" + T.money(tot.total) + "</em>: " + T.money(perMonth) + " a month, " + "₹" + perKm.toFixed(2) + " a km";
+      var verdict = "Owning it for " + V.yrs(N) + " costs about <em>" + T.money(tot.total) + "</em>: " + T.money(perMonth) + " a month, " + km2(perKm) + " a km";
       var sub = "You would still have a vehicle worth about " + T.money(resale) + " at the end (an estimate)" + (bal > 0 ? ", with " + T.money(bal) + " of the loan still owed" : "") + ". The biggest part is " + big.label.toLowerCase() + ", " + Math.round(big.value / tot.total * 100) + "% of the total.";
 
       var head = ["Year", "Fall in value", "Interest and fee", "Insurance", "Fuel", "Upkeep", "Tyres", "Parking, tolls", "Total", "Value at year end"];
@@ -63,7 +67,7 @@
       var html = '<div class="vo-split">' + V.donut(parts, "Where the cost goes: " + parts.map(function (p) { return p.label + " " + Math.round(p.value / tot.total * 100) + "%"; }).join(", ")) + V.legend(parts) + "</div>" +
         '<div class="vo-bars">' + T.bars(parts.map(function (p, i) { return [p.label, p.value, p.value / mx, i === 0 && p === big ? "win" : "mu"]; })) + "</div>";
       var rowsBox = [
-        ["Total cost over " + V.yrs(N), tot.total], ["Cost a month", perMonth], ["Cost a km, ₹", "₹" + perKm.toFixed(2)],
+        ["Total cost over " + V.yrs(N), tot.total], ["Cost a month", perMonth], ["Cost a km, ₹", km2(perKm)],
         ["Cash you pay out in " + V.yrs(N), cashOut], loanOn ? ["Loan still owed at the end", bal] : null, ["Resale value at the end", resale]
       ].filter(Boolean);
       var hint = "<b>Used for business or a profession?</b> The work share of the interest, depreciation and running costs can be a business expense, which lowers what the vehicle costs after tax. This page counts none of it: see the " +

@@ -46,13 +46,14 @@
     return NF2 ? NF2.format(x) : x.toLocaleString("en-IN", { maximumFractionDigits: 2 });
   }
   T.lakh = function (n) {
-    var a = Math.abs(n), s = n < 0 ? "−" : "";
+    var a = Math.abs(n), s = n <= -0.5 ? "−" : "";
     if (!isFinite(a) || a >= 1e21) return "too large to show";
     if (a >= 1e7) return s + "₹" + nf2(Math.round(a / 1e7 * 100) / 100) + " crore";
     if (a >= 1e5) return s + "₹" + nf2(Math.round(a / 1e5 * 100) / 100) + " lakh";
     return s + T.money(a);
   };
-  T.val = function (x) { return typeof x === "number" ? (x < 0 ? "−" + T.money(-x) : T.money(x)) : x == null ? "" : String(x); };
+  // A negative under half a rupee rounds to ₹0, so it gets no minus ("−₹0").
+  T.val = function (x) { return typeof x === "number" ? (x <= -0.5 ? "−" + T.money(-x) : T.money(x)) : x == null ? "" : String(x); };
   T.dl = function (rows) {
     return rows.filter(Boolean).map(function (r) { return "<dt>" + r[0] + "</dt><dd>" + T.val(r[1]) + "</dd>"; }).join("");
   };

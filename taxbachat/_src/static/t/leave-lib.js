@@ -21,6 +21,13 @@
   };
   // A part year counts as a full year only if it is more than six months.
   L.rounded = function (s) { return s.y + (s.m > 6 || (s.m === 6 && s.d > 0) ? 1 : 0); };
+  // The same rules for service typed as years (4.9 = 4 years and about 11 months), as the planners take it: an employer
+  // covered by the gratuity law counts a part year over six months as a full year (5.5 is exactly six months, so 5);
+  // one not covered counts completed years only.
+  L.yearsCounted = function (years, covered) {
+    var x = Math.max(0, Math.round((+years || 0) * 1e6) / 1e6), y = Math.floor(x);
+    return covered ? y + (x - y > 0.5 ? 1 : 0) : y;
+  };
   L.words = function (s) {
     var p = [];
     if (s.y) p.push(s.y + (s.y === 1 ? " year" : " years"));

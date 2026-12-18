@@ -61,10 +61,7 @@ const CAPS_ELSEWHERE = {   // the same limits typed into the other pages' code; 
 const FIXME = {
   "gratuity|covered 4.9 years, basic ₹50,000|full-and-final-settlement-calculator/": "FIXME: the F&F calculator multiplies by the years as typed (4.9). Its own hint says a part year over six months counts as a full year, so 4 years 10 months should count as 5, as on gratuity-calculator: 15/26 × ₹50,000 × 4.9 = ₹1,41,346 tax-free against ₹1,44,231",
   "gratuity|covered 5.5 years, basic ₹50,000|full-and-final-settlement-calculator/": "FIXME: the F&F calculator multiplies by 5.5 years as typed. A part year of exactly six months does not count (only more than six does), so the law counts 5 years: ₹1,58,654 tax-free against ₹1,44,231 on gratuity-calculator",
-  "gratuity|covered 4.9 years, basic ₹50,000|pro-retirement-plan/": "FIXME: the retirement plan counts completed years only (Math.floor), so 4 years 10 months is 4 years: ₹1,15,385 tax-free against ₹1,44,231 on gratuity-calculator (5 years: a part year over six months counts for a covered employer)",
-  "gratuity|not covered 4.9 years, basic ₹50,000|pro-life-events-plan/": "FIXME: for an employer not covered by the gratuity law, the tax-free formula counts completed years only (4), but pro-life-events-plan's years field says to round a part year over six months up (5): ½ × ₹50,000 × 5 = ₹1,25,000 against ₹1,00,000 on gratuity-calculator",
   "leave|L5 entitlement: 5 years, 240 days at credit|full-and-final-settlement-calculator/": "FIXME: the F&F calculator does not apply the limit of 30 days of leave for each year of service (it has the years field). 5 years entitle at most 150 days: ₹2,50,000 tax-free on leave-encashment-calculator and pro-retirement-plan, ₹4,00,000 on the F&F calculator (all 240 days)",
-  "commuted pension|no share commuted typed, no gratuity|pro-retirement-plan/": "FIXME: with a commuted lump sum but no share commuted typed, pro-retirement-plan makes the whole ₹6,00,000 taxable (exempt 0); family-pension-tax-calculator takes a blank share as 100% and exempts half, ₹3,00,000. One of them should change: ask for the share, or read blank the same way"
 };
 
 const inr = (n) => (n < 0 ? "−₹" : "₹") + Math.abs(Math.round(Number(n))).toLocaleString("en-IN");
@@ -200,7 +197,7 @@ const RUN = {
   {
     const ref = await run("grat", GRAT.map((c) => ({ ...c, left: LEFT })));
     const fnf = await run("fnf", GRAT.map((c) => ({ basic: c.basic, years: c.dec, grat: c.recv })));
-    const ev = await run("events", GRAT.map((c) => ({ basic: c.basic, years: c.cov ? c.cnt : c.cnt, cov: c.cov, grat: c.recv })));
+    const ev = await run("events", GRAT.map((c) => ({ basic: c.basic, years: c.dec, cov: c.cov, grat: c.recv })));   // years as served; the page counts them
     const rt = await run("retire", GRAT.map((c) => ({ basic: c.basic, years: c.dec, grat: c.recv })));
     GRAT.forEach((c, i) => {
       const want = ref[i].exempt;

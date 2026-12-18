@@ -133,12 +133,13 @@
     // ---- 8. Leaving a job
     var lv = null;
     if (o.evLeave) {
-      var mo = o.evLeaveMonths, yrs = o.evLeaveYears, lb = o.evLeaveBasic || 0;
+      // Years typed as served; counted by the gratuity rules (TB.leave.yearsCounted, as on gratuity-calculator).
+      var mo = o.evLeaveMonths, yrs = TB.leave.yearsCounted(o.evLeaveYears, o.evLeaveCovered), lb = o.evLeaveBasic || 0;
       var gCap = o.evLeaveCovered ? 15 / 26 * lb * yrs : 0.5 * lb * yrs;
       var gEx = o.evLeaveGrat > 0 ? Math.min(2e6, gCap, o.evLeaveGrat) : 0, gTax = Math.max(0, o.evLeaveGrat - gEx);
       var lEx = o.evLeaveLeave > 0 ? Math.min(o.evLeaveLeave, 2.5e6, 10 * lb) : 0, lTax = Math.max(0, o.evLeaveLeave - lEx);
       var short = o.evLeaveEpf > 0 && o.evLeaveEpfYears < 5, eTax = short ? Math.min(o.evLeaveEpf, o.evLeaveEpfTax) : 0;
-      lv = { gEx: gEx, gTax: gTax, lEx: lEx, lTax: lTax, eTax: eTax, short: short, tds: short && o.evLeaveEpf >= 50000 ? R(o.evLeaveEpf * 0.1) : 0, mo: mo, arr: o.evLeaveArr };
+      lv = { yrs: yrs, gEx: gEx, gTax: gTax, lEx: lEx, lTax: lTax, eTax: eTax, short: short, tds: short && o.evLeaveEpf >= 50000 ? R(o.evLeaveEpf * 0.1) : 0, mo: mo, arr: o.evLeaveArr };
       evs.push({ id: "leave", title: "Leaving a job or a sabbatical", apply: function (p) {
         var f = mo / 12;
         return cp(p, { salary: p.salary * f + gTax + lTax + eTax + o.evLeaveArr, basic: p.basic * f, hra: p.hra * f, enps: p.enps * f, epf: p.epf * f });
@@ -354,7 +355,7 @@
       }
       detail("leave", { change: chg("leave"), after: R(tot(stL)),
         steps: [["Salary for the " + lv.mo + " months you are paid", "", R(gross * lv.mo / 12)],
-          ["Gratuity: tax-free part", o.evLeaveCovered ? "least of ₹20 lakh, 15/26 × last basic × years, and received" : "least of ₹20 lakh, ½ × last basic × years, and received", R(lv.gEx)], ["Gratuity: taxable part", "", R(lv.gTax)],
+          ["Gratuity: tax-free part", o.evLeaveCovered ? "least of ₹20 lakh, 15/26 × last basic × " + lv.yrs + " years (a part year over six months counts as a full year), and received" : "least of ₹20 lakh, ½ × last basic × " + lv.yrs + " completed years, and received", R(lv.gEx)], ["Gratuity: taxable part", "", R(lv.gTax)],
           ["Leave encashment: tax-free part", "least of received, ₹25 lakh and 10 months’ pay", R(lv.lEx)], ["Leave encashment: taxable part", "", R(lv.lTax)],
           ["PF: taxable part", lv.short ? "under 5 years: employer share and interest" : "5 years or more: tax-free", R(lv.eTax)], ["Arrears added this year", "", R(o.evLeaveArr)],
           ["Tax with the event", "", R(tot(stL))], ["Tax change against a full year of pay", "", chg("leave")]],

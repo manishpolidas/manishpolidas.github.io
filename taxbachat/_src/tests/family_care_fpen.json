@@ -18,6 +18,8 @@
     {"name": "Government employee: whole lump sum exempt",
      "in": {"comm": 500000, "ctype": "govt"}, "expect": {"n.commEx": 500000, "n.commTax": 0}},
     {"name": "As your own pension 60,000 is salary, the standard deduction wipes it out: tax nil",
-     "in": {"fp": 60000}, "expect": {"n.own": 0}}
-  ]
+     "in": {"fp": 60000}, "expect": {"n.own": 0}},
+  {"name": "Commuted ₹6,00,000, share left blank, no gratuity: 100% assumed (the smallest tax-free part), half exempt = 3,00,000, and the page says so", "in": {"comm": 600000, "ctype": "nogr"}, "expect": {"n.commEx": 300000, "n.commTax": 300000, "hint": "~100% is assumed"}},
+  {"name": "Commuted ₹6,00,000 with 100% typed: the same 3,00,000 as blank, and no assumption note", "eval": "(function(){var C=TB.calc['family-pension-tax-calculator'],v=TB.T.read(document.getElementById('tf'));Object.assign(v,{kind:'fam',fp:0,oth:0,age:62,ded:0,ctype:'nogr',comm:600000,cpct:100});var r=C(v);return (r.n.commEx===300000&&!/is assumed/.test(r.hint||''))||'got '+JSON.stringify([r.n.commEx,r.hint]);})()"}
+ ]
 }

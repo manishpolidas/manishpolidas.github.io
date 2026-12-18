@@ -101,6 +101,11 @@
   {
    "name": "Own NPS over 50,000 counts under 80CCD(1) inside 80C (TB.tax.npsOwn): this year's old-regime tax is 9,360 lower with 80,000 than with 50,000",
    "eval": "(function(){var b={ctc:2400000,basic:1200000,epfEr:21600,epf:21600,city:'metro',regime:'old',age:34,age:35,retAge:60};var a=TB.pro.retire(Object.assign({},b,{nps1b:50000})).rows[0],c=TB.pro.retire(Object.assign({},b,{nps1b:80000})).rows[0];return (a.taxOld-c.taxOld===9360&&c.claims-a.claims===30000)||'got '+[a.taxOld,c.taxOld,a.claims,c.claims];})()"
-  }
-]
+  },
+  {"name": "Gratuity, 4.9 years at exit: a part year over six months counts, the formula is 15/26 × 50,000 × 5 = 1,44,231 (as gratuity-calculator); under 5 completed years nothing is paid by default", "eval": "(function(){var x=TB.pro.retire({\"age\": 59, \"retAge\": 60, \"basic\": 600000, \"retService\": 3.9, \"payRise\": 0});return (x.exit.grat.service===5&&x.exit.grat.completed===4&&x.exit.grat.formula===144231&&x.exit.grat.received===0&&x.exit.grat.eligible===false)||'got '+JSON.stringify([x.exit&&x.exit.grat,x.exit&&x.exit.commute]);})()"},
+  {"name": "Gratuity, 5.5 years at exit: exactly six months does not count, 5 years: 1,44,231 tax-free", "eval": "(function(){var x=TB.pro.retire({\"age\": 59, \"retAge\": 60, \"basic\": 600000, \"retService\": 4.5, \"payRise\": 0, \"retGrat\": 3000000});return (x.exit.grat.service===5&&x.exit.grat.exempt===144231)||'got '+JSON.stringify([x.exit&&x.exit.grat,x.exit&&x.exit.commute]);})()"},
+  {"name": "Commuted 6,00,000, share blank, no gratuity: 100% assumed as on family-pension-tax-calculator, half exempt = 3,00,000", "eval": "(function(){var x=TB.pro.retire({\"age\": 59, \"retAge\": 60, \"retService\": 2, \"retGrat\": 0, \"retCommuteLump\": 600000});return (x.exit.commute.pctAssumed===true&&x.exit.commute.pct===100&&x.exit.commute.exempt===300000)||'got '+JSON.stringify([x.exit&&x.exit.grat,x.exit&&x.exit.commute]);})()"},
+  {"name": "Commuted 6,00,000, share blank, with gratuity: 100% assumed, a third exempt = 2,00,000", "eval": "(function(){var x=TB.pro.retire({\"age\": 59, \"retAge\": 60, \"retService\": 2, \"retGrat\": 500000, \"retCommuteLump\": 600000, \"retCommutePct\": \"\"});return (x.exit.commute.pctAssumed===true&&x.exit.commute.exempt===200000)||'got '+JSON.stringify([x.exit&&x.exit.grat,x.exit&&x.exit.commute]);})()"},
+  {"name": "Commuted 6,00,000, 50% typed, no gratuity: no assumption, all exempt", "eval": "(function(){var x=TB.pro.retire({\"age\": 59, \"retAge\": 60, \"retService\": 2, \"retGrat\": 0, \"retCommuteLump\": 600000, \"retCommutePct\": 50});return (x.exit.commute.pctAssumed===false&&x.exit.commute.exempt===600000)||'got '+JSON.stringify([x.exit&&x.exit.grat,x.exit&&x.exit.commute]);})()"}
+ ]
 }

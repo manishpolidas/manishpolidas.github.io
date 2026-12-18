@@ -97,6 +97,9 @@
   {
    "name": "Own NPS over 50,000 is held to 10% of basic for 80CCD(1): basic 2,00,000 lets only 20,000 more count (6,240 less tax)",
    "eval": "(function(){var b={ctc:2400000,basic:200000,epfEr:21600,epf:21600,city:'metro',regime:'old',age:34,evMarry:true};var a=TB.pro.events(Object.assign({},b,{nps1b:50000})).base,c=TB.pro.events(Object.assign({},b,{nps1b:80000})).base;return (a.od-c.od===6240&&c.c80===41600)||'got '+[a.od,c.od,c.c80];})()"
-  }
-]
+  },
+  {"name": "Leaving, employer not covered, 4.9 years typed: completed years only, ½ × 50,000 × 4 = 1,00,000 tax-free (as gratuity-calculator)", "eval": "(function(){var x=TB.pro.events({ctc:1500000,basic:750000,regime:'new',hra:0,evLeave:true,evLeaveMonths:12,evLeaveGrat:3000000,evLeaveYears:4.9,evLeaveBasic:50000,evLeaveCovered:false});var d=x.events.filter(function(e){return e.id==='leave'})[0];return (d.steps[1][2]===100000)||'got '+d.steps[1][2];})()"},
+  {"name": "Leaving, covered employer, 4.9 years typed: a part year over six months counts, 15/26 × 50,000 × 5 = 1,44,231", "eval": "(function(){var x=TB.pro.events({ctc:1500000,basic:750000,regime:'new',hra:0,evLeave:true,evLeaveMonths:12,evLeaveGrat:3000000,evLeaveYears:4.9,evLeaveBasic:50000,evLeaveCovered:true});var d=x.events.filter(function(e){return e.id==='leave'})[0];return (d.steps[1][2]===144231)||'got '+d.steps[1][2];})()"},
+  {"name": "Leaving, covered employer, 5.5 years typed: exactly six months does not count, 5 years = 1,44,231", "eval": "(function(){var x=TB.pro.events({ctc:1500000,basic:750000,regime:'new',hra:0,evLeave:true,evLeaveMonths:12,evLeaveGrat:3000000,evLeaveYears:5.5,evLeaveBasic:50000,evLeaveCovered:true});var d=x.events.filter(function(e){return e.id==='leave'})[0];return (d.steps[1][2]===144231)||'got '+d.steps[1][2];})()"}
+ ]
 }

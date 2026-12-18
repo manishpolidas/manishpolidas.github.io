@@ -88,7 +88,7 @@ def tools(ui):
              chk("evLeave", "I am leaving a job, or taking a break, this year")
              + fld("evLeaveMonths", "Months you are paid this year", "0 to 12", "6", dec=True)
              + fld("evLeaveGrat", "Gratuity received", "", "0")
-             + fld("evLeaveYears", "Years of service counted for gratuity", "Completed years, a part year over 6 months counts as a full year", "0", dec=True)
+             + fld("evLeaveYears", "Years of service with this employer", "As served, e.g. 4.5 for four and a half years. Counted for you: a part year over six months is a full year if your employer is covered by the gratuity law, completed years only if not", "0", dec=True)
              + fld("evLeaveBasic", "Last monthly basic pay with DA", "", "0")
              + chk("evLeaveCovered", "My employer is covered by the gratuity law", "Most private employers with 10 or more staff are")
              + fld("evLeaveLeave", "Leave encashment received", "", "0")
@@ -126,7 +126,7 @@ def tools(ui):
              "tax change in rupees, the papers to keep, the dates and the risks, and the actions ranked by rupees saved.",
         form=form,
         script="t/pro-events-page.js",
-        scripts=("t/struct-common.js", "t/pro-common.js", "t/pro-events.js"),
+        scripts=("t/leave-lib.js", "t/struct-common.js", "t/pro-common.js", "t/pro-events.js"),
         css=CSS,
         example={"ctc": "2400000", "basic": "960000", "hra": "384000", "epfEr": "115200", "epf": "115200", "rent": "360000", "city": "metro", "regime": "old", "age": "33",
                  "d80self": "0", "d80par": "0", "parSenior": True, "c80": "20000",

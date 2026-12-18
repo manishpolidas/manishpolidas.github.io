@@ -99,16 +99,21 @@
     var epfEnd = eB, npsEnd = nB, ppfEnd = pB;
 
     // ---- Exit rules
-    var svcYears = Math.floor(svc0 + N), x = {};
-    var form = 15 / 26 * basicM * svcYears;
+    // Completed years for the 5-year test, leave and EPF; for the gratuity formula the law (covered employer, as this plan
+    // assumes) counts a part year over six months as a full year: TB.leave.yearsCounted, as on gratuity-calculator.
+    var svcYears = Math.floor(Math.round((svc0 + N) * 1e6) / 1e6), gratYears = TB.leave.yearsCounted(svc0 + N, true), x = {};
+    var form = 15 / 26 * basicM * gratYears;
     var gratGot = has(v.retGrat) ? n(v.retGrat) : (svcYears >= 5 ? form : 0);
-    x.grat = { service: svcYears, formula: R(form), received: R(gratGot), exempt: R(o.gov ? gratGot : Math.min(GRAT_CAP, form, gratGot)), eligible: svcYears >= 5 };
+    x.grat = { service: gratYears, completed: svcYears, formula: R(form), received: R(gratGot), exempt: R(o.gov ? gratGot : Math.min(GRAT_CAP, form, gratGot)), eligible: svcYears >= 5 };
     x.grat.taxable = Math.max(0, x.grat.received - x.grat.exempt);
     var leaveCash = o.retLeaveDays / 30 * basicM, leaveCap30 = svcYears * basicM;
     x.leave = { days: o.retLeaveDays, cash: R(leaveCash), tenMonths: R(10 * basicM), entitle: R(leaveCap30), exempt: R(o.gov ? leaveCash : Math.min(leaveCash, LEAVE_CAP, 10 * basicM, leaveCap30)) };
     x.leave.taxable = Math.max(0, x.leave.cash - x.leave.exempt);
-    var cl = o.retCommuteLump, cp = o.commutePct / 100, frac = x.grat.received > 0 ? 1 / 3 : 1 / 2;
-    x.commute = { lump: cl, pct: o.commutePct, exempt: !cl ? 0 : o.gov ? cl : (cp > 0 ? (cp <= frac ? cl : R(cl * frac / cp)) : 0), frac: frac === 1 / 3 ? "a third" : "half" };
+    // Share commuted left blank: 100% is assumed, as on family-pension-tax-calculator. It gives the smallest tax-free part, so
+    // the plan never overstates the exemption; the report says so and asks for the share.
+    var pctAssumed = o.retCommuteLump > 0 && !(o.commutePct > 0), pctUsed = pctAssumed ? 100 : o.commutePct;
+    var cl = o.retCommuteLump, cp = pctUsed / 100, frac = x.grat.received > 0 ? 1 / 3 : 1 / 2;
+    x.commute = { lump: cl, pct: pctUsed, pctAssumed: pctAssumed, exempt: !cl ? 0 : o.gov ? cl : (cp > 0 ? (cp <= frac ? cl : R(cl * frac / cp)) : 0), frac: frac === 1 / 3 ? "a third" : "half" };
     x.commute.taxable = Math.max(0, cl - x.commute.exempt);
     // NPS: 60% of the corpus is tax-free; the annuity share buys a pension taxed as income; cash above 60% is taxed at slab rates (this site's reading).
     var cash = npsEnd * (1 - o.annPct / 100), free = Math.min(cash, 0.6 * npsEnd), cashTax = Math.max(0, cash - free), ann = npsEnd * o.annPct / 100, pen = ann * o.rAnn / 100;

@@ -48,12 +48,12 @@ def tools(ui):
              "Every return here is an assumption, not a promise and not a forecast.")
         + fs("At exit",
              fld("retAnnuity", "Share of NPS used to buy an annuity, %", "At least 40% for government staff, 20% for others; blank means 40%", "40", dec=True)
-             + fld("retService", "Years of service with this employer so far", "For gratuity and leave", "0", dec=True)
+             + fld("retService", "Years of service with this employer so far", "For gratuity and leave; 4.5 for four and a half years", "0", dec=True)
              + fld("retGrat", "Gratuity you expect, if your employer pays a set figure", "Blank: the legal formula", "0")
              + fld("retLeaveDays", "Leave at credit when you retire, days", "For leave encashment", "0", dec=True)
              + fld("retPension", "Other pension a month", "Employer pension, if any", "0")
              + fld("retCommuteLump", "Commuted pension lump sum you expect", "If you plan to commute part of a pension", "0")
-             + fld("retCommutePct", "Share of pension commuted, %", "For example 33 or 50", "0", dec=True))
+             + fld("retCommutePct", "Share of pension commuted, %", "For example 33 or 50. Blank: 100%, the smallest tax-free part", "0", dec=True))
         + fs("Other claims you make now",
              fld("rent", "Rent paid a year", "", "0", p="rent")
              + seg("city", "City", [("metro", "8 big cities"), ("other", "Elsewhere")], p="city")
@@ -86,7 +86,7 @@ def tools(ui):
              "EPF and VPF, NPS and PPF, the tax on the way and at exit, which regime pays over your career, and what to do with the next rupee.",
         form=form,
         script="t/pro-retire-page.js",
-        scripts=("t/struct-common.js", "t/pro-common.js", "t/pro-retire.js"),
+        scripts=("t/leave-lib.js", "t/struct-common.js", "t/pro-common.js", "t/pro-retire.js"),
         css=CSS,
         example={"ctc": "3000000", "basic": "1200000", "hra": "480000", "epfEr": "144000", "epf": "300000", "enps": "0", "age": "35", "retAge": "60", "payRise": "8",
                  "retEpfBal": "1500000", "retNpsBal": "400000", "retPpfBal": "500000", "retPpf": "100000", "nps1b": "0", "rent": "420000", "city": "metro",

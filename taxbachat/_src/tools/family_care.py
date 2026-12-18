@@ -287,7 +287,7 @@ def _fpen(ui):
                  sel("ctype", "Who you are", [("govt", "Government employee"), ("grat", "Other employee who also got gratuity"),
                                               ("nogr", "Other employee with no gratuity")], pick="govt")
                  + fld("comm", "Lump sum received")
-                 + fld("cpct", "Share of pension commuted, %", "For example 33 or 50", dec=True, ph="100"), small="Optional")
+                 + fld("cpct", "Share of pension commuted, %", "For example 33 or 50. Blank: 100%, the smallest tax-free part", dec=True, ph="100"), small="Optional")
     )
     return dict(
         slug="family-pension-tax-calculator",

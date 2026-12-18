@@ -1133,6 +1133,40 @@ GUIDE_CALC = {
     "tcs-on-foreign-remittances": ("tcs-calculator", "TCS on a remittance"),
     "nre-and-fcnr-interest": ("nre-nro-calculator", "NRE and NRO interest tax"),
     "ulip-maturity": ("life-insurance-maturity-tax-calculator", "ULIP maturity tax"),
+    "belated-return-2025-26": ("late-filing-fee-calculator", "late filing fee"),
+    "revised-return-2025-26": ("revised-return-checker", "correction route"),
+    "choose-the-cheaper-regime": ("income-tax-calculator", "tax under both regimes"),
+    "standard-deduction": ("income-tax-calculator", "tax after the standard deduction"),
+    "carry-forward-losses": ("loss-carry-forward-register", "carried-forward losses"),
+    "check-ais-and-form-26as": ("ais-matcher", "AIS and Form 26AS gaps"),
+    "claim-a-tds-refund": ("refund-estimator", "TDS refund"),
+    "employer-pf-contribution": ("epf-calculator", "EPF balance"),
+    "epf-and-vpf": ("epf-calculator", "EPF and VPF balance"),
+    "gifts-to-adult-children": ("gift-tax-calculator", "tax on gifts to children"),
+    "inherited-property": ("property-capital-gains-calculator", "gain on inherited property"),
+    "property-bought-before-2001": ("property-capital-gains-calculator", "gain on property bought before 2001"),
+    "long-term-holding-periods": ("capital-gain-type-finder", "holding period"),
+    "meal-vouchers": ("employer-perks-tax-checker", "tax on meal vouchers"),
+    "gifts-from-your-employer": ("employer-perks-tax-checker", "tax on gifts from your employer"),
+    "interest-free-loans-from-your-employer": ("employer-perks-tax-checker", "perquisite on an employer loan"),
+    "restructure-your-ctc": ("salary-structure-optimiser", "best salary structure"),
+    "presumptive-tax-for-goods-vehicles": ("presumptive-tax-calculator", "presumptive income"),
+    "specified-diseases-80ddb": ("disability-deduction-calculator", "80DDB deduction"),
+    "foreign-tax-credit-on-rsus": ("foreign-tax-credit-calculator", "foreign tax credit on RSUs"),
+    "hold-esop-shares-for-long-term-rates": ("esop-tax-calculator", "tax on selling ESOP shares"),
+    "gst-registration-threshold": ("gst-registration-checker", "GST registration need"),
+    "export-services-under-lut": ("gst-export-checker", "export status under GST"),
+    "pay-msme-suppliers-within-45-days": ("msme-payment-tracker", "MSME payment deadlines"),
+}
+
+# Guides a calculator lists but where no calculator works out the guide's main question; kept off the warning.
+GUIDE_CALC_SKIP = {
+    "business-expenses": "broad",
+    "chit-fund-gain-reporting": "reporting",
+    "life-insurance-premium": "premium",
+    "lower-tds-certificate": "application",
+    "no-return-at-75-with-pension-and-interest": "indirect",
+    "reply-to-a-mismatch-notice": "procedural",
 }
 
 
@@ -1147,7 +1181,7 @@ def calc_link_check():
     but that have no button to it under the lede."""
     assert all(g in BYSLUG and t in TOOLBY for g, (t, _) in GUIDE_CALC.items()), "GUIDE_CALC names a missing guide or calculator"
     miss = sorted({r for t in TOOLS if len(t.get("related", [])) <= 3 for r in t.get("related", [])
-                   if r in BYSLUG and r not in GUIDE_CALC})
+                   if r in BYSLUG and r not in GUIDE_CALC and r not in GUIDE_CALC_SKIP})
     if miss:
         print(f"Warning: {len(miss)} guides have a matching calculator but no button to it near the top: " + ", ".join(miss))
 

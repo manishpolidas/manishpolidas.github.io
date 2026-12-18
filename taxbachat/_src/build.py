@@ -1198,6 +1198,16 @@ GUIDE_CALC_SKIP = {
     "reply-to-a-mismatch-notice": "procedural",
 }
 
+# Guides with no button above: a short "Related tools" line under the lede instead (guide slug -> calculator slugs).
+GUIDE_RELATED = {
+    "business-expenses": ["business-expense-calculator", "presumptive-tax-calculator", "freelancer-tax-calculator"],
+    "chit-fund-gain-reporting": ["chit-fund-return-calculator", "chit-bid-decision"],
+    "life-insurance-premium": ["deduction-checker", "tax-saving-plan", "life-insurance-cover-calculator"],
+    "lower-tds-certificate": ["tds-rate-finder", "form-15g-15h-checker"],
+    "no-return-at-75-with-pension-and-interest": ["must-i-file-itr-checker", "senior-citizen-tax-calculator"],
+    "reply-to-a-mismatch-notice": ["ais-matcher", "notice-explainer", "tax-notice-risk-checker"],
+}
+
 
 # A second link under a guide's lede, to a part of a calculator page: guide slug -> (path under BASE, text).
 GUIDE_NEXT = {"claim-a-tds-refund": ("refund-estimator/#waiting", "Filed already and the refund is late?")}
@@ -1213,10 +1223,22 @@ def calc_link_check():
     """Warn (not fail) about guides that a calculator made for them (one listing three breaks or fewer) points to,
     but that have no button to it under the lede."""
     assert all(g in BYSLUG and t in TOOLBY for g, (t, _) in GUIDE_CALC.items()), "GUIDE_CALC names a missing guide or calculator"
+    assert set(GUIDE_RELATED) == set(GUIDE_CALC_SKIP), "every GUIDE_CALC_SKIP guide needs a GUIDE_RELATED line, and only those"
+    assert all(t in TOOLBY for ts in GUIDE_RELATED.values() for t in ts), "GUIDE_RELATED names a missing calculator"
     miss = sorted({r for t in TOOLS if len(t.get("related", [])) <= 3 for r in t.get("related", [])
                    if r in BYSLUG and r not in GUIDE_CALC and r not in GUIDE_CALC_SKIP})
     if miss:
         print(f"Warning: {len(miss)} guides have a matching calculator but no button to it near the top: " + ", ".join(miss))
+
+
+def guide_link_check(b, body):
+    """Fail the build if a guide's body (nav and footer are added later) links to itself, or to no calculator and
+    no other guide."""
+    hrefs = re.findall(r'href="' + re.escape(C.BASE) + r'([a-z0-9-]+)/', body)
+    if b["slug"] in hrefs:
+        sys.exit(f"Guide {b['slug']} links to itself")
+    if not any(h in TOOLBY or h in BYSLUG for h in hrefs):
+        sys.exit(f"Guide {b['slug']} links to no calculator and no other guide")
 
 
 def build_break(b):
@@ -1258,6 +1280,9 @@ def build_break(b):
     if b["slug"] in GUIDE_NEXT:
         nx_path, nx_text = GUIDE_NEXT[b["slug"]]
         tocalc += f'<p class="small tonext"><a href="{C.BASE}{nx_path}">{E(nx_text)}</a></p>'
+    if b["slug"] in GUIDE_RELATED:
+        tocalc += ('<p class="small torel"><b>Related tools:</b> ' + ", ".join(
+            f'<a href="{C.BASE}{t}/">{E(TOOLBY[t]["name"])}</a>' for t in GUIDE_RELATED[b["slug"]]) + ".</p>")
 
     keep = [f'<button class="btn ghost small" id="save" data-slug="{b["slug"]}"{" data-ended" if b["ended"] else ""} aria-pressed="false">Save to my list</button>']
     D = C.DEADLINES.get(b["dl"])
@@ -1297,6 +1322,7 @@ def build_break(b):
         f'<textarea id="tb-do" hidden>{E(prompt)}</textarea><textarea id="tb-md" hidden>{E(break_md(b))}</textarea>'
     )
     title = f"{b['name']}: what it saves in {C.TAX_YEAR} | {C.SITE_NAME}"
+    guide_link_check(b, body)
     page(b["slug"] + "/", title, b["line"], body, scripts=("mylist.js",), kind="break", modified=b.get("checked") or C.UPDATED)
     write(b["slug"] + ".md", break_md(b))
 

@@ -211,7 +211,6 @@ def _senior(ui):
     )
     return dict(
         slug="senior-citizen-tax-calculator",
-        next=[("health-insurance-80d-calculator", "Health insurance deduction"), ("old-vs-new", "Old regime or new?")],
         group="family",
         order=10,
         name="Senior citizen tax calculator",

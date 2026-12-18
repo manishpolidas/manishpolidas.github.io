@@ -284,3 +284,10 @@ Also built: the 8-step salary tax planner (pro-*), Fill from your documents, Sen
 5. Size budgets (raw and gzip, +10%) on the 12 largest pages and big assets (tests/page_budgets.js; --update to regenerate).
 - Possible unused scripts (heuristic, unverified): itax-lib.js on income-tax-calculator; care-common.js on education-loan-80e; nri-status.js on 4 NRI tools. Next round: confirm and remove if unused.
 - Skipped from the scout list: share links for gratuity/PPF etc. (already present via tools.js) and a regime explainer (old-vs-new already explains why a regime wins).
+
+### Round 44 (2026-12-18) — 5 features in parallel
+- What-next links on 10 investment calculators (tests/next_links_invest.js).
+- Print summary on the salary simulator (`#sprint`, TB.printWire).
+- What-next links on 12 salary and business tools, with Hindi labels.
+- Hindi parity: 28 rare-input cases (hindi.js now 81 input sets) and translated result messages.
+- Unused scripts dropped (itax-lib on income-tax-calculator, care-common on education-loan-80e, nri-status on 3 NRI pages; kept on returning-nri-planner); what-next links on 20 NRI, GST, loan and family tools. Merge fix: duplicate `next=` on senior-citizen-tax-calculator removed.

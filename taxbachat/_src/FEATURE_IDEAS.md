@@ -156,3 +156,8 @@ Also built: the 8-step salary tax planner (pro-*), Fill from your documents, Sen
 ### Round 23 (2026-12-18)
 - Ask coverage now 0: every guide is linked from an Ask answer. 7 new answers (commuted and family pension; employer housing, loans and group cover; travel/daily and hostel allowances; NSC; presumptive tax for goods vehicles; paying family for real work; foreign retirement accounts 89A) and 6 answers extended (donations: 80GGC, 80GGA; shares: pre-Feb 2018; property: pre-2001, within 10% of circle rate; saving property gains: 54B, farmland acquisition; home loan: family loan, house property loss; rental: arrears/unrealised rent). Text from each guide's own line.
 - Wording: goods-vehicle answer says "per tonne of each heavy vehicle's registered GVW" (accurate, and keeps "how to lose weight" from matching a tax answer).
+
+### Round 24 (2026-12-18)
+- Built: proof tracker on payroll-investment-declaration (tick each declared item's proof; extra tax and extra monthly TDS if unproven, from the page's own engine; new-regime items show "no effect"; unproven first, "x of n"; employer proof date with days left or "date passed: claim it in your return"; landlord PAN flag above ₹1 lakh rent; saved in this browser, cleared by Reset).
+- Built: return-routes-2025-26 (filed or not, need a change, any date: belated open to 31 Dec 2026 with the late fee; after that, updated return and filing after condonation; revised to 31 Mar 2027 with the repo's hedged fee note; then updated return). Dates from config.DEADLINES with build checks; linked from the belated and revised pages and the deadline card.
+- Rejected: shared "try an example" button (thin evidence, many files).

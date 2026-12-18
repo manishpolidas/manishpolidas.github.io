@@ -8,7 +8,16 @@
     var y = +iso.slice(0, 4), m = +iso.slice(5, 7), end = parseInt(year, 10) + 1;
     return Math.max(0, Math.min(12, end * 12 + 2 - (y * 12 + m - 1) + 1));
   }
-  TB.payroll = { monthsLeft: monthsLeft };
+  // Proof season: which declared items have their proof ready, the landlord's PAN, and the employer's proofs date. Kept in this browser.
+  var PKEY = "tb-pd-proofs";
+  function proofState() {
+    try { var o = JSON.parse(localStorage.getItem(PKEY) || "null"); if (o && typeof o === "object" && !Array.isArray(o)) return { t: o.t && typeof o.t === "object" ? o.t : {}, d: typeof o.d === "string" ? o.d : "" }; } catch (e) {}
+    return { t: {}, d: "" };
+  }
+  function saveProofs(o) {
+    try { if (!Object.keys(o.t).length && !o.d) localStorage.removeItem(PKEY); else localStorage.setItem(PKEY, JSON.stringify(o)); } catch (e) { if (TB.fullNotice) TB.fullNotice(e); }
+  }
+  TB.payroll = { monthsLeft: monthsLeft, PKEY: PKEY };
 
   var PROOF = {
     hra: "Rent receipts or a rent agreement with bank transfers. Landlord’s name, address and PAN if rent is over ₹1,00,000 a year.",
@@ -91,6 +100,48 @@
     var saveM = nowM - aftM, saveY = beforeAnn - afterAnn;
     var best = afterOld < afterNew ? "old" : "new";
 
+    // Proofs: for each declared item, the extra tax for the year if it is not proven (the same working with that item left out).
+    function afterWith(d) {
+      if (!old) return tax(base, "new", { dedNew: d.enps ? 0 : enpsFor("new") });
+      var c = Math.min(L.c80, (d.epf ? 0 : v.epf) + (d.prin ? 0 : v.prin) + (d.c80x ? 0 : v.c80x));
+      return tax({ salary: salary - (d.hra ? 0 : hraEx) - (d.lta ? 0 : lta), age: age }, "old",
+        { dedOld: c + (d.nps ? 0 : nps) + (d.d80 ? 0 : d80) + (d.d80p ? 0 : d80p) + (d.enps ? 0 : enpsFor("old")), hp: -(d.home ? 0 : home) });
+    }
+    var ps = v._proofs || proofState(), pt = ps.t || {}, today = v._today || TB.todayIST();
+    var PITEMS = [["hra", "HRA: rent receipts", v.hra && v.rent, true], ["epf", "80C: your PF", v.epf, true], ["prin", "80C: home-loan principal", v.prin, true],
+      ["c80x", "80C: other items", v.c80x, true], ["nps", "Your own NPS, 80CCD(1B)", v.nps, true], ["enps", "Employer’s NPS", v.enps, false],
+      ["d80", "80D: self and family", v.d80, true], ["d80p", "80D: parents", v.d80p, true], ["home", "Home-loan interest", v.home, true], ["lta", "Leave travel allowance", v.lta, true]];
+    var pf = {}, plist = PITEMS.filter(function (x) { return x[2] > 0; }).map(function (x, i) {
+      var d = {}; d[x[0]] = 1;
+      var extra = !old && x[3] ? 0 : Math.max(0, afterWith(d) - afterAnn);
+      pf[x[0]] = extra;
+      return { k: x[0], name: x[1], extra: extra, none: !old && x[3], ok: !!pt[x[0]], i: i };
+    });
+    plist.sort(function (a, b) { return (a.ok - b.ok) || (a.i - b.i); });
+    var pReady = plist.filter(function (x) { return x.ok; }).length, pText = "Proofs ready: " + pReady + " of " + plist.length;
+    var pDays = null, pDate = "";
+    if (ps.d && /^\d{4}-\d{2}-\d{2}$/.test(ps.d)) {
+      pDays = Math.round((Date.parse(ps.d + "T00:00:00Z") - Date.parse(today + "T00:00:00Z")) / 864e5);
+      pDate = pDays < 0 ? "Date passed: you can still claim what you are due in your income tax return, with the documents."
+        : pDays === 0 ? "The proofs date is today." : pDays + " day" + (pDays === 1 ? "" : "s") + " left to the proofs date.";
+    }
+    var pOpen = plist.filter(function (x) { return !x.ok; }).reduce(function (s2, x) { return s2 + x.extra; }, 0);
+    var phtml = "<h3>Proofs</h3><p><b id=\"pdpcount\">" + pText + "</b>" + (plist.length ? "" : ". Declare an item above to track its proof") + "</p>" +
+      "<div class=\"fld\"><label for=\"pddate\">Employer’s proof date <small>Optional. Your employer sets the date and which proofs it accepts.</small></label>" +
+      "<input type=\"date\" id=\"pddate\" data-nosave" + (ps.d ? " value=\"" + ps.d.replace(/[^0-9-]/g, "") + "\"" : "") + "></div>" +
+      (pDate ? "<p class=\"small\" id=\"pdpdate\">" + pDate + "</p>" : "") +
+      "<ul class=\"pd-chk\" id=\"pdproofs\">" + plist.map(function (x) {
+        var eff = x.none ? "no effect in the new regime" : !x.extra ? "no effect on these figures"
+          : "if not proven, about " + M(x.extra) + " more tax for the year" + (left ? ", " + M(R(x.extra / left)) + " a month over " + left + " month" + (left > 1 ? "s" : "") : "");
+        var pan = x.k === "hra" && old && v.rent > 100000
+          ? "<br><label><input type=\"checkbox\" data-pf=\"pan\" data-nosave" + (pt.pan ? " checked" : "") + "> <span>Landlord’s PAN in hand</span></label>" +
+            (pt.pan ? "" : " <b>Rent over ₹1 lakh a year:</b> without the landlord’s PAN, payroll may refuse the HRA claim.") : "";
+        return "<li><label><input type=\"checkbox\" data-pf=\"" + x.k + "\" data-nosave" + (x.ok ? " checked" : "") + "> <span><b>" + x.name + "</b>: proof ready " +
+          "<span class=\"mu\">(" + eff + ")</span></span></label>" + pan + "</li>";
+      }).join("") + "</ul>" +
+      (pOpen && old ? "<p class=\"small\">Not yet ready: about " + M(pOpen) + " more tax for the year if none of these is proven (each figure above is on its own).</p>" : "") +
+      "<p class=\"small mu\">Your employer sets the date and which proofs it accepts. An estimate, not your payslip.</p>";
+
     var verdict, sub;
     if (!left) { verdict = "The tax year is over"; sub = "No months are left to spread TDS. Claim what you are due in your income tax return."; }
     else {
@@ -133,7 +184,8 @@
       rows: [["Tax for the year, no declaration", beforeAnn], ["Tax for the year, after declaring", afterAnn], ["Old regime, after declaring", afterOld], ["New regime", afterNew],
         ["TDS assumed paid so far", paid]],
       hint: hint,
-      html: "<p class=\"small\">Months left in the tax year: <b>" + left + "</b>.</p>" + html,
+      html: "<p class=\"small\">Months left in the tax year: <b>" + left + "</b>.</p>" + phtml + html,
+      proofs: { text: pText, date: pDate },
       work: [
         ["HRA exemption", old ? "Least of HRA " + M(v.hra) + ", rent less 10% of basic " + M(R(Math.max(0, v.rent - 0.1 * basic))) + ", " + (v.city === "other" ? "40%" : "50%") + " of basic " + M(R(basic * (v.city === "other" ? 0.4 : 0.5))) : "Not in the new regime", old ? hraEx : 0],
         ["Old regime deductions", "80C " + M(c80d) + " + NPS " + M(nps) + " + 80D " + M(d80 + d80p) + " + employer NPS " + M(enpsFor("old")), c80d + nps + d80 + d80p + enpsFor("old")],
@@ -146,7 +198,8 @@
         "Form 124 (earlier Form 12BB; your employer may use its own version). Limits are the site’s figures for the year shown; see sources.",
         "Items that do not count in your regime are listed at zero so you can see what you would leave out."],
       n: { counted: counted, hraEx: hraEx, c80: c80d, nps: nps, d80: d80, d80p: d80p, home: home, enps: enps, left: left, beforeAnn: beforeAnn,
-        afterAnn: afterAnn, afterOld: afterOld, afterNew: afterNew, paid: paid, nowM: nowM, aftM: aftM, saveM: saveM, saveY: saveY, bm: bm, rows: rows.length },
+        afterAnn: afterAnn, afterOld: afterOld, afterNew: afterNew, paid: paid, nowM: nowM, aftM: aftM, saveM: saveM, saveY: saveY, bm: bm, rows: rows.length,
+        pReady: pReady, pTotal: plist.length, pf: pf, pDays: pDays },
       share: "I worked out my payroll investment declaration for the tax year.",
       csv: tcsv
     };
@@ -171,5 +224,25 @@
     if (changed && ctx && ctx.update) ctx.update();
   }
 
-  TB.tool({ calc: calc, init: fromTracker });
+  // Ticks and the date are saved as they change; the page's Reset clears them.
+  function render(r, v, ctx) {
+    var box = document.getElementById("tx");
+    if (!box || r.empty) return;
+    box.querySelectorAll("input[data-pf]").forEach(function (cb) {
+      cb.addEventListener("change", function () {
+        var o = proofState(), k = cb.getAttribute("data-pf");
+        if (cb.checked) o.t[k] = 1; else delete o.t[k];
+        saveProofs(o); ctx.update();
+        var again = document.querySelector('#tx input[data-pf="' + k + '"]'); if (again) again.focus();
+      });
+    });
+    var dt = document.getElementById("pddate");
+    if (dt) dt.addEventListener("change", function () {
+      var o = proofState(); o.d = /^\d{4}-\d{2}-\d{2}$/.test(dt.value) ? dt.value : "";
+      saveProofs(o); ctx.update();
+      var again = document.getElementById("pddate"); if (again) again.focus();
+    });
+  }
+
+  TB.tool({ calc: calc, init: fromTracker, render: render, reset: function () { try { localStorage.removeItem(PKEY); } catch (e) {} } });
 })();

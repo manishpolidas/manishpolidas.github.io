@@ -221,3 +221,10 @@ Also built: the 8-step salary tax planner (pro-*), Fill from your documents, Sen
 - Residential status: hints for days, the 4- and 7-year day totals, years as non-resident and Indian income; "Next steps" links to returning-nri-planner, NRI property TDS pages and the portal's non-resident help.
 - Share and mutual fund calculators: clearer first question ("Did you buy the shares you sold, or inherit them?") with a one-line hint; after a non-zero result, links to advance-tax-calculator, which-itr-form ("short-term gains, or long-term gains above ₹1.25 lakh, usually mean ITR-2") and capital-gains-statement-analyser.
 - New tests: advance_tax_next.js, residential_hints.js, cg_next_steps.js.
+
+### Round 35 (2026-12-18)
+- Stale-date audit. Fixed what goes stale on 1 Jan 2027: small-savings quarter now one constant (config.RATE_QTR) read by 10 rate pages and the goal tools; a "Rates are reset every quarter; check the current rate on India Post or the National Savings Institute" line always shows, plus "These were the rates for October to December 2026" from 1 Jan (data-from). Belated-return guide retitled "Belated return for 2025-26"; from 1 Jan shows "This window has closed; see your options" → return-routes-2025-26. FAST-DS (foreign-tax-credit-on-rsus) and the Odisha/Telangana EV road-tax waivers show "This was due to end on 31 December 2026; check whether it was extended" from 1 Jan.
+- New generic site.js [data-from]; break fields ends / ended_text / ended_link; state rows ends.
+- Build lint (warnings): STALE_TEXT + stale_lint() prints "Stale soon" within 14 days and "STALE" after. Today: 7 items for 31 Dec 2026 (rates quarter, RFRB coupon, PPF next-quarter note, FAST-DS, belated, 2 EV waivers).
+- MAINTAINER: when the January-March 2027 small-savings rates are notified (late Dec), update config.RATE_QTR and the rates; also RFRB coupon and the PPF "next quarter" note.
+- Next round: the 31 March 2027 batch (home/hub "before 31 March" wording, ~40 guides with "by 31 March", biz-common.js hard-coded 2026 instalment dates, revised return 2025-26 closing, 2021-22 updated-return window).

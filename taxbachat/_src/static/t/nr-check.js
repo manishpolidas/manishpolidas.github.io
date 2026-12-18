@@ -1,6 +1,6 @@
 /* Tax notice risk checker: lists the common triggers that apply to the facts entered. Not a prediction. */
 (function () {
-  var T = TB.T, M = T.money;
+  var T = TB.T, M = T.money, LIM = TB.tax.L;
   var heads = [["sal", "Salary", "salary"], ["int", "Interest", "interest"], ["div", "Dividends", "dividends"],
     ["rent", "Rent", "rent"], ["cg", "Capital gains", "capital gains"], ["biz", "Business receipts", "business receipts"]];
   var L = ["", "Low", "Medium", "High"], K = ["", "low", "med", "high"];
@@ -54,10 +54,11 @@
       if (v.g_unv && v.d80g > 0) add("g_unv", 2, "Donations to bodies not checked for 80G", "A gift to a body without 80G approval, or one not reported under your PAN, can be disallowed.", "Check the charity’s registration and ask for its certificate.");
 
       // Claims above what the rules allow at all
-      if (v.d80c > 150000)
-        add("c80", 3, "80C claimed above ₹1.5 lakh", "You entered " + M(v.d80c) + " under 80C, and the limit is ₹1.5 lakh a year in total. The extra " + M(v.d80c - 150000) + " will not be allowed.", "Claim up to ₹1.5 lakh. NPS (80CCD(1B)) and health insurance (80D) have their own limits.");
-      if (old && v.d80d > 50000)
-        add("d80d", v.d80d > 100000 ? 3 : 2, "80D above the usual limits", "You entered " + M(v.d80d) + " under 80D. The limits are ₹25,000 for you and ₹25,000 for parents, or ₹50,000 each where that person is a senior citizen, so " + (v.d80d > 100000 ? "more than ₹1 lakh is not allowed." : "this fits only if you or a parent is a senior citizen. Check with your policy papers."), "Claim only the premium you can show, within the limit for each person.");
+      if (v.d80c > LIM.c80)
+        add("c80", 3, "80C claimed above " + T.lakh(LIM.c80), "You entered " + M(v.d80c) + " under 80C, and the limit is " + T.lakh(LIM.c80) + " a year in total. The extra " + M(v.d80c - LIM.c80) + " will not be allowed.", "Claim up to " + T.lakh(LIM.c80) + ". NPS (80CCD(1B)) and health insurance (80D) have their own limits.");
+      var d80max = 2 * LIM.d80Senior;
+      if (old && v.d80d > LIM.d80Senior)
+        add("d80d", v.d80d > d80max ? 3 : 2, "80D above the usual limits", "You entered " + M(v.d80d) + " under 80D. The limits are " + M(LIM.d80) + " for you and " + M(LIM.d80) + " for parents, or " + M(LIM.d80Senior) + " each where that person is a senior citizen, so " + (v.d80d > d80max ? "more than " + T.lakh(d80max) + " is not allowed." : "this fits only if you or a parent is a senior citizen. Check with your policy papers."), "Claim only the premium you can show, within the limit for each person.");
       if (old && v.hra > 0 && ((g.rent && v.hra > v.rent) || (g.p_sal && v.p_sal > 0 && v.hra > v.p_sal) || (g.p_sal && v.p_sal > 0 && v.rent > v.p_sal)))
         add("hra", 3, "HRA or rent looks too high", v.hra > v.rent && g.rent ? "You claim " + M(v.hra) + " of HRA against rent of " + M(v.rent) + ". HRA exemption cannot be more than the rent you actually pay, and is limited by your pay." : "HRA or rent above your salary of " + M(v.p_sal) + " is not possible to justify.", "Check the figures against your rent receipts and payslips. The HRA page shows the three-way limit.");
 

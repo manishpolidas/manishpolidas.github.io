@@ -1,7 +1,7 @@
-/* Deposit return after tax: FD, RD and post office deposits. The TDS limits, rates and 80TTB rule are copied from static/t/dep-int.js
-   (interest income and TDS planner); the tax on the interest goes through TB.tax like there. */
+/* Deposit return after tax: FD, RD and post office deposits. The TDS limits and rates are copied from static/t/dep-int.js
+   (interest income and TDS planner); the 80TTB cap is TB.tax.L.ttb and the tax on the interest goes through TB.tax like there. */
 (function () {
-  var T = TB.T, M = T.money;
+  var T = TB.T, M = T.money, L = TB.tax.L;
   var NAME = { fdc: "Bank FD, cumulative", fdp: "Bank FD, interest paid out", rd: "Recurring deposit", mis: "Post Office Monthly Income Scheme", td: "Post Office Time Deposit" };
   var NPY = { q: 4, m: 12, y: 1 };
   var a = function (s, t) { return "<a href=\"../" + s + "/\">" + t + "</a>"; };
@@ -52,7 +52,7 @@
       function taxOn(i) {
         i = Math.round(i); if (i <= 0) return 0;
         if (cache[i] != null) return cache[i];
-        var ded = old && senior ? Math.min(50000, i) : 0;
+        var ded = old && senior ? Math.min(L.ttb, i) : 0;
         var w = TB.tax.compute(Object.assign({}, base, { other: inc + i, dedOld: ded, dedNew: 0 }));
         return (cache[i] = Math.max(0, w.total - without.total));
       }

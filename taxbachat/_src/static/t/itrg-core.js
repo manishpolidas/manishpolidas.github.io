@@ -2,7 +2,7 @@
    TB.itrg.build(v) is a pure function, so tests can check it. The page script (itrg-page.js) fills the form from
    what other tools saved in this browser and keeps the ticks. TB.tax does every sum of tax. */
 (function () {
-  var T = TB.T, M = T.money;
+  var T = TB.T, M = T.money, LIM = TB.tax.L;
   var G = (TB.itrg = {});
   var YEARS = ["2026-27", "2025-26", "2024-25", "2023-24"];
 
@@ -15,7 +15,7 @@
 
   G.form = function (v, R, letOutNet) {
     var g = function (k) { return Math.max(0, +v[k] || 0); };
-    var lt = g("ltcg112a") > 125000 ? "b" : g("ltcg112a") > 0 ? "s" : "";
+    var lt = g("ltcg112a") > LIM.ltcgExempt ? "b" : g("ltcg112a") > 0 ? "s" : "";
     var r = TB.fguide.itr({ rs: v.res === "nr" ? "nr" : "res", who: "ind", sal: g("salary") > 0 ? "yes" : "", hp: String(v.hp || "0"),
       lt: lt, st: g("stcg111a") > 0 || g("stcgslab") > 0 ? "yes" : "", oth: g("ltcg112") > 0 || g("ltcg112idx") > 0 ? "yes" : "",
       vda: g("vda") > 0 ? "yes" : "", fa: v.fa ? "yes" : "", lot: g("lottery") > 0 ? "yes" : "", biz: v.biz ? "books" : "none",
@@ -35,7 +35,7 @@
     if (!basic && enps > 0) basic = Math.round(sal * 0.5);
     var npsN = Math.min(enps, Math.round(basic * rN)), npsO = Math.min(enps, Math.round(basic * rO));
     var lrent = g("lrent"), mtax = g("mtax"), lint = g("lint"), home = g("home");
-    var nav = Math.max(0, lrent - mtax), r30 = Math.round(nav * 0.3), letOut = nav - r30 - lint, soi = Math.min(home, 200000);
+    var nav = Math.max(0, lrent - mtax), r30 = Math.round(nav * 0.3), letOut = nav - r30 - lint, soi = Math.min(home, LIM.home24b);
     var sav = g("sav"), fd = g("fd"), div = g("div"), fpen = g("fpen"), oth = g("oth"), lot = g("lottery");
     var third = Math.round(fpen / 3), fpN = Math.min(third, y0 >= 2024 ? 25000 : 15000), fpO = Math.min(third, 15000);
     var SP = { stcg111a: g("stcg111a"), ltcg112a: g("ltcg112a"), ltcg112: g("ltcg112"), ltcg112idx: g("ltcg112idx"), vda: g("vda"), lottery: lot };
@@ -43,10 +43,13 @@
     var income = sal + lrent + sav + fd + div + fpen + oth + stslab + lot + SP.stcg111a + SP.ltcg112a + SP.ltcg112 + SP.ltcg112idx + SP.vda;
     if (!income) return { empty: true };
 
-    var tta = senior ? 0 : Math.min(sav, 10000), ttb = senior ? Math.min(sav + fd, 50000) : 0;
-    var d80 = Math.min(g("d80"), age >= 60 ? 50000 : 25000) + Math.min(g("d80p"), v.parsen ? 50000 : 25000);
-    var c80 = Math.min(g("c80"), 150000), n1b = Math.min(g("nps1b"), 50000);
-    var dOldSum = c80 + n1b + d80 + g("e80") + g("g80") + tta + ttb + g("odd") + npsO + g("dboth"), dNewSum = npsN + g("dboth");
+    var tta = senior ? 0 : Math.min(sav, LIM.tta), ttb = senior ? Math.min(sav + fd, LIM.ttb) : 0;
+    var d80 = Math.min(g("d80"), age >= 60 ? LIM.d80Senior : LIM.d80) + Math.min(g("d80p"), v.parsen ? LIM.d80Senior : LIM.d80);
+    // Your own NPS: TB.tax.npsOwn, the rule every page shares. Up to LIM.nps1b under 80CCD(1B); the rest under 80CCD(1), up to
+    // 10% of basic pay (half the salary if basic is blank) or, with no salary, 20% of gross income, inside the 80C limit.
+    var npsSp = TB.tax.npsOwn(g("nps1b"), sal ? 0.1 * (g("basic") || Math.round(sal * 0.5)) : 0.2 * income, g("c80"));
+    var c80 = Math.min(g("c80"), LIM.c80), ccd1 = npsSp.ccd1In, n1b = npsSp.b1;
+    var dOldSum = c80 + ccd1 + n1b + d80 + g("e80") + g("g80") + tta + ttb + g("odd") + npsO + g("dboth"), dNewSum = npsN + g("dboth");
     var slabN = sav + fd + fpen - fpN + oth + stslab, slabO = sav + fd + fpen - fpO + oth + stslab;
     var base = { year: year, age: age, resident: res, div: div };
     Object.keys(SP).forEach(function (k) { base[k] = SP[k]; });
@@ -54,7 +57,7 @@
     var N = run({ regime: "new", salary: sal, hp: letOut, other: slabN, dedNew: dNewSum });
     var O = run({ regime: "old", salary: sal - exempt - pt, hp: letOut - soi, other: slabO, dedOld: dOldSum });
     var R = old ? O : N, X = old ? N : O;
-    var hpNet = old ? Math.max(-200000, letOut - soi) : Math.max(0, letOut);
+    var hpNet = old ? Math.max(-LIM.hpLoss, letOut - soi) : Math.max(0, letOut);
     var form = G.form(v, R, letOut);
     var out = { n: { form: form, tax: R.total, taxOther: X.total, ti: R.ti, lines: 0 } };
     if (form >= 3) { out.other = form; return out; }
@@ -84,7 +87,7 @@
     L(P.sal, "Income from salary after these", salNet, null, f16 + ": income chargeable under the head Salaries.", { src: "Added up from the lines above", key: "salnet" });
 
     // House property
-    if (home && old) L(P.hp, "Home you live in: interest on the home loan (section 24(b), now 22)", Math.min(home, 200000), "home", "The lender’s interest certificate. The cap is ₹2 lakh.", { key: "hpself" });
+    if (home && old) L(P.hp, "Home you live in: interest on the home loan (section 24(b), now 22)", soi, "home", "The lender’s interest certificate. The cap is " + T.lakh(LIM.home24b) + ".", { key: "hpself" });
     if (home && !old) L(P.hp, "Home you live in: interest on the home loan", 0, "home", "The new regime allows nothing for it: leave it blank.", { key: "hpself0" });
     if (lrent || lint || mtax) {
       L(P.hp, "Let-out home: rent received in the year", lrent, "lrent", "Your rent receipts and bank credits. Also look for rent in the " + ais + ".", { key: "hprent" });
@@ -93,7 +96,7 @@
       L(P.hp, "Let-out home: interest on the loan (section 24(b), now 22)", lint, "lint", "The lender’s interest certificate.", { skip0: !lint, key: "hpint" });
     }
     L(P.hp, "Income or loss from house property that goes to the total", hpNet, null,
-      (old ? "A loss sets off other income up to ₹2 lakh. " : "In the new regime a loss does not set off other income. ") + "The form carries the rest forward in an ITR-2." +
+      (old ? "A loss sets off other income up to " + T.lakh(LIM.hpLoss) + ". " : "In the new regime a loss does not set off other income. ") + "The form carries the rest forward in an ITR-2." +
       (form === 1 && +v.hp === 2 ? " Two houses in an ITR-1 is a change in the newer forms: check the form you open, and use ITR-2 if it does not take them." : ""), { src: "Added up from the lines above", skip0: !(home || lrent || lint), key: "hptot" });
 
     // Other sources
@@ -109,7 +112,7 @@
 
     // Capital gains: ITR-1 takes only long-term gains on listed shares and funds, up to ₹1.25 lakh
     if (SP.ltcg112a) L(P.cg, form === 1 ? "Long-term gains on listed shares and equity funds (section 112A, now 198)" : "Long-term gains on listed shares and equity funds (section 112A, now 198), in the 112A table",
-      SP.ltcg112a, "ltcg112a", "Your broker’s capital gains statement and the " + ais + ". Enter the gain before the ₹1.25 lakh exemption: the form applies it.", { key: "cg112a" });
+      SP.ltcg112a, "ltcg112a", "Your broker’s capital gains statement and the " + ais + ". Enter the gain before the " + T.lakh(LIM.ltcgExempt) + " exemption: the form applies it.", { key: "cg112a" });
     if (form === 2) {
       L(P.cg, "Short-term gains on listed shares and equity funds (section 111A; new number not confirmed here)", SP.stcg111a, "stcg111a", "The broker’s statement and the " + ais + ".", { skip0: !SP.stcg111a, key: "cg111a" });
       L(P.cg, "Other long-term gains without indexation (section 112, now 197)", SP.ltcg112, "ltcg112", "Sale deed, purchase deed, cost records, the " + ais + ".", { skip0: !SP.ltcg112, key: "cg112" });
@@ -121,6 +124,7 @@
     // Deductions (Chapter VI-A). In the new regime only employer NPS and a few others are allowed.
     if (old) {
       L(P.via, "80C (now 123): PPF, EPF, ELSS, life cover, tuition fees and the like", c80, "c80", "Your receipts and certificates. Form 16 lists what your employer has seen.", { skip0: !c80, key: "v80c" });
+      L(P.via, "Your own NPS above " + M(LIM.nps1b) + ", 80CCD(1) (now 124), inside the " + T.lakh(LIM.c80) + " 80C limit", ccd1, "nps1b", "The NPS statement. What is above " + M(LIM.nps1b) + " counts here, up to 10% of basic pay, after your 80C items.", { skip0: !ccd1, key: "v1" });
       L(P.via, "Your own NPS, 80CCD(1B) (now 124)", n1b, "nps1b", "The NPS statement.", { skip0: !n1b, key: "v1b" });
       L(P.via, "Health insurance, 80D (now 126)", d80, "d80", "Premium receipts.", { skip0: !d80, key: "v80d" });
       L(P.via, "Education-loan interest, 80E (now 129)", g("e80"), "e80", "The lender’s interest certificate.", { skip0: !g("e80"), key: "v80e" });

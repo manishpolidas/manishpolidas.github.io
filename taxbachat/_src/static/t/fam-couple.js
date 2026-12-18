@@ -2,7 +2,7 @@
    total: who invests under 80C, who pays the family health premium, how a joint home loan is split, who pays the rent.
    All tax comes from TB.tax.compute; this file only decides who claims what. */
 (function () {
-  var T = TB.T, CAP80C = TB.tax.L.c80, INT_CAP = TB.tax.L.home24b;
+  var T = TB.T, CAP80C = TB.tax.L.c80, INT_CAP = TB.tax.L.home24b, D80 = TB.tax.L.d80, D80SR = TB.tax.L.d80Senior;
 
   function person(v, k) {
     var g = function (f) { return v[k + "_" + f] || 0; };
@@ -15,7 +15,7 @@
     var hraEx = 0;
     if (c.rent > 0 && p.hra > 0) hraEx = Math.max(0, Math.min(p.hra, c.rent - 0.1 * p.basic, (c.metro ? 0.5 : 0.4) * p.basic, p.sal));
     var c80 = Math.min(CAP80C, p.f80 + c.prin + c.i80);
-    var d80 = Math.min(25000, c.dself) + Math.min(p.psr ? 50000 : 25000, p.dpar);
+    var d80 = Math.min(D80, c.dself) + Math.min(p.psr ? D80SR : D80, p.dpar);
     var oth = p.oth + c.club;
     var nw = TB.tax.compute({ regime: "new", salary: p.sal, other: oth });
     var od = TB.tax.compute({ regime: "old", salary: p.sal - hraEx, other: oth, hp: c.intr > 0 ? -Math.min(INT_CAP, c.intr) : 0, ded: c80 + d80 });
@@ -49,7 +49,7 @@
       });
     };
     for (var pass = 0; pass < 3; pass++) {
-      var xs = [0, m.P], ys = [0, m.F, 25000, 50000], i;
+      var xs = [0, m.P], ys = [0, m.F, D80, D80SR], i;
       var sx = Math.max(5000, Math.ceil(m.P / 100 / 1000) * 1000), sy = Math.max(1000, Math.ceil(m.F / 100 / 1000) * 1000);
       for (i = 0; i <= m.P; i += sx) xs.push(i);
       xs.push(Math.max(0, Math.min(m.P, CAP80C - m.A.f80)), Math.max(0, Math.min(m.P, m.P - (CAP80C - m.B.f80))));

@@ -192,6 +192,92 @@
   {
    "name": "Return form: salary and interest only is ITR-1; capital gains make it ITR-2; freelance income ITR-3 or ITR-4",
    "eval": "(function(){var f=function(o){return TB.calc['form-16-reader'](Object.assign({_given:{},yr:'2025-26',regime:'new',age:0,res:'res',s171:1e6,perq:0,prof:0,exempt:0,hra:0,lta:0,std:0,ptax:0,hp:0,other:0,c80:0,nps1b:0,nps2:0,d80:0,dother:0,taxable:0,taxon:0,rebate:0,surch:0,cess:0,relief:0,net:0,tds:0,more:0,moretds:0,adv:0,late:false,tan:'',period:''},o)).itr}; return (f({})==='ITR-1 (Sahaj)'&&f({cgains:true})==='ITR-2'&&f({biz:true})==='ITR-3 or ITR-4'&&f({res:'nr'})==='ITR-2') || JSON.stringify([f({}),f({cgains:true}),f({biz:true})])})()"
+  },
+  {
+   "name": "Own NPS 1,00,000 typed in the 80CCD(1B) box (TB.tax.npsOwn): 50,000 under 80CCD(1B), 50,000 under 80CCD(1) (cap 10% of an assumed basic of half of 18,00,000 = 90,000) inside 80C with 1,00,000 of 80C = 1,50,000. Old: 18,00,000 - 50,000 - 2,00,000 = 15,50,000: 12,500 + 1,00,000 + 1,65,000 = 2,77,500, cess 11,100, 2,88,600",
+   "in": {
+    "yr": "2026-27",
+    "regime": "old",
+    "age": 0,
+    "s171": 1800000,
+    "exempt": 0,
+    "hra": 0,
+    "lta": 0,
+    "std": 50000,
+    "ptax": 0,
+    "hp": 0,
+    "other": 0,
+    "c80": 100000,
+    "nps1b": 100000,
+    "nps2": 0,
+    "d80": 0,
+    "dother": 0,
+    "taxable": 0,
+    "taxon": 0,
+    "net": 0,
+    "tds": 0
+   },
+   "expect": {
+    "n.tiOld": 1550000,
+    "n.taxOld": 288600
+   }
+  },
+  {
+   "name": "Own NPS 1,00,000 on a 17(1) salary of 6,00,000: 80CCD(1) capped at 10% of 3,00,000 = 30,000; deductions 50,000 + 80,000 = 1,30,000; old taxable 6,00,000 - 50,000 - 1,30,000 = 4,20,000",
+   "in": {
+    "yr": "2026-27",
+    "regime": "old",
+    "age": 0,
+    "s171": 600000,
+    "exempt": 0,
+    "hra": 0,
+    "lta": 0,
+    "std": 50000,
+    "ptax": 0,
+    "hp": 0,
+    "other": 0,
+    "c80": 50000,
+    "nps1b": 100000,
+    "nps2": 0,
+    "d80": 0,
+    "dother": 0,
+    "taxable": 0,
+    "taxon": 0,
+    "net": 0,
+    "tds": 0
+   },
+   "expect": {
+    "n.tiOld": 420000
+   }
+  },
+  {
+   "name": "Own NPS 1,00,000 with 80C already 1,50,000: the excess has no room; old taxable 18,00,000 - 50,000 - 2,00,000 = 15,50,000 as before",
+   "in": {
+    "yr": "2026-27",
+    "regime": "old",
+    "age": 0,
+    "s171": 1800000,
+    "exempt": 0,
+    "hra": 0,
+    "lta": 0,
+    "std": 50000,
+    "ptax": 0,
+    "hp": 0,
+    "other": 0,
+    "c80": 150000,
+    "nps1b": 100000,
+    "nps2": 0,
+    "d80": 0,
+    "dother": 0,
+    "taxable": 0,
+    "taxon": 0,
+    "net": 0,
+    "tds": 0
+   },
+   "expect": {
+    "n.tiOld": 1550000,
+    "n.taxOld": 288600
+   }
   }
  ]
 }

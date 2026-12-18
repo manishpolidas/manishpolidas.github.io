@@ -44,8 +44,8 @@
     var regime = v.regime === "old" ? "old" : "new", senior = !!v.senior;
     var given = !!(v._given && v._given.income), base = G.amt(v, "income");
     var places = [
-      { name: "Savings account", r: rs, cap: senior ? 50000 : 10000, access: "Instant, any time", note: "80TTA or 80TTB" },
-      { name: "Sweep-in FD", r: rf, cap: senior ? 50000 : 0, access: "Same day, in lots", note: "" },
+      { name: "Savings account", r: rs, cap: senior ? TB.tax.L.ttb : TB.tax.L.tta, access: "Instant, any time", note: "80TTA or 80TTB" },
+      { name: "Sweep-in FD", r: rf, cap: senior ? TB.tax.L.ttb : 0, access: "Same day, in lots", note: "" },
       { name: "Liquid fund", r: rl, cap: 0, access: "Usually the next working day", note: "" }
     ];
     places.forEach(function (p) {
@@ -89,7 +89,7 @@
       "<b>Keep it separate.</b> An emergency fund works only if it is not mixed with money meant for something else. A separate account, or a sweep-in FD linked to one, makes it harder to spend by accident.";
 
     var tx = [
-      "<b>Savings account interest</b> is added to your income and taxed at your slab rate. In the old regime, up to ₹10,000 of it is deducted under 80TTA (153 in the new Act); at 60 or more, 80TTB lets you deduct up to ₹50,000 of savings and deposit interest together. The new regime allows neither.",
+      "<b>Savings account interest</b> is added to your income and taxed at your slab rate. In the old regime, up to " + money(TB.tax.L.tta) + " of it is deducted under 80TTA (153 in the new Act); at 60 or more, 80TTB lets you deduct up to " + money(TB.tax.L.ttb) + " of savings and deposit interest together. The new regime allows neither.",
       "<b>FD interest</b> is taxed at your slab rate every year, even if the FD pays out only at maturity. A bank deducts 10% TDS once your interest from it passes ₹50,000 in a year (₹1 lakh for a senior citizen). TDS is not the tax: it is credited against what you owe.",
       "<b>A liquid fund’s gain</b> is taxed at your slab rate when you sell the units, as the fund holds debt and money market instruments (units bought from 1 April 2023). Nothing is deducted at source for a resident. The table shows each year’s gain as if sold that year."
     ];

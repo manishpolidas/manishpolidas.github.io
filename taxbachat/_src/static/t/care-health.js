@@ -2,22 +2,22 @@
    ₹5,000 preventive check-up inside those limits, medical bills of an uninsured senior, multi-year premiums spread
    over the years of cover, and the tax saved in the old regime. */
 (function () {
-  var T = TB.T, M = T.money, R = Math.round;
+  var T = TB.T, M = T.money, R = Math.round, L = TB.tax.L;
 
   TB.tool({
     calc: function (v) {
       var yS = Math.max(1, +v.yself || 1), yP = Math.max(1, +v.ypar || 1);
       var any = v.pself || v.cself || v.bself || v.ppar || v.cpar || v.bpar;
       if (!any) return { empty: true, emptySub: "Enter a premium, a check-up bill or the medical bills of an uninsured senior, for you or your parents." };
-      var limS = v.selfsr ? 50000 : 25000, limP = v.parsr ? 50000 : 25000;
+      var limS = v.selfsr ? L.d80Senior : L.d80, limP = v.parsr ? L.d80Senior : L.d80;
       var premS = v.pself / yS, premP = v.ppar / yP;
       var billS = v.selfsr ? v.bself : 0, billP = v.parsr ? v.bpar : 0;
       var ignored = (!v.selfsr && v.bself) || (!v.parsr && v.bpar);
 
       var baseS = Math.min(limS, premS + billS), baseP = Math.min(limP, premP + billP);
       // The ₹5,000 check-up is one limit for everyone together and sits inside the two limits above.
-      var cS = Math.min(v.cself, 5000, limS - baseS);
-      var cP = Math.min(v.cpar, 5000 - cS, limP - baseP);
+      var cS = Math.min(v.cself, L.checkup, limS - baseS);
+      var cP = Math.min(v.cpar, L.checkup - cS, limP - baseP);
       cS = Math.max(0, cS); cP = Math.max(0, cP);
       var dS = baseS + cS, dP = baseP + cP, D = dS + dP;
       var spare = (limS - dS) + (limP - dP);
@@ -39,16 +39,16 @@
       if (tax && tax.saved === 0 && D) hint += " Your income is too low for the deduction to cut your tax in the old regime.";
 
       var work = [
-        ["Limit for you, your spouse and children", v.selfsr ? "₹50,000 because you or your spouse is 60 or older" : "₹25,000: nobody covered is 60 or older", limS],
+        ["Limit for you, your spouse and children", v.selfsr ? M(L.d80Senior) + " because you or your spouse is 60 or older" : M(L.d80) + ": nobody covered is 60 or older", limS],
         ["Premium counted this year", yS > 1 ? M(v.pself) + " spread over " + yS + " years" : "Paid by card, UPI, net banking or cheque", R(premS)]
       ];
       if (billS) work.push(["Medical bills of an uninsured senior", "In place of a premium", billS]);
-      if (v.cself) work.push(["Preventive check-up counted", "Up to ₹5,000 for the whole family, inside the limit", R(cS)]);
+      if (v.cself) work.push(["Preventive check-up counted", "Up to " + M(L.checkup) + " for the whole family, inside the limit", R(cS)]);
       work.push(["Deduction for you and your family", "The smaller of what you spent and the limit", R(dS)]);
-      work.push(["Limit for your parents", v.parsr ? "₹50,000 because a parent is 60 or older" : "₹25,000: neither parent is 60 or older", limP]);
+      work.push(["Limit for your parents", v.parsr ? M(L.d80Senior) + " because a parent is 60 or older" : M(L.d80) + ": neither parent is 60 or older", limP]);
       work.push(["Premium counted this year", yP > 1 ? M(v.ppar) + " spread over " + yP + " years" : "", R(premP)]);
       if (billP) work.push(["Medical bills of an uninsured senior parent", "In place of a premium", billP]);
-      if (v.cpar) work.push(["Preventive check-up counted", "What is left of the ₹5,000 after yours", R(cP)]);
+      if (v.cpar) work.push(["Preventive check-up counted", "What is left of the " + M(L.checkup) + " after yours", R(cP)]);
       work.push(["Deduction for your parents", "The smaller of what you spent and the limit", R(dP)]);
       work.push(["Total 80D deduction", "", R(D)]);
       if (tax) {

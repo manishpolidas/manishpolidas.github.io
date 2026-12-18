@@ -101,8 +101,8 @@
   "file": "static/t/allow-home.js",
   "literal": "150000",
   "figure": "TB.tax.L.c80",
-  "count": 4,
-  "reason": "FIXME: should read from source: 80C cap in the home-loan principal room (3 of 4; the 4th is the 80EEA cap): use TB.tax.L.c80"
+  "count": 1,
+  "reason": "80EEA deduction cap (₹1.5 lakh, a closed scheme's statutory limit), not the 80C limit; the 80C cap reads TB.tax.L.c80"
  },
  {
   "file": "static/t/ask-core.js",
@@ -133,25 +133,11 @@
   "reason": "late fee for the tax-audit report (statutory penalty), not the standard deduction"
  },
  {
-  "file": "static/t/cap-core.js",
-  "literal": "150000",
-  "figure": "TB.tax.L.c80",
-  "count": 1,
-  "reason": "FIXME: should read from source: 80C cap: use TB.tax.L.c80"
- },
- {
   "file": "static/t/care-fpen.js",
   "literal": "25000",
   "figure": "TB.tax.L.d80",
   "count": 1,
   "reason": "family-pension deduction 57(iia) in the new regime (₹25,000), a different figure that only coincides with 80D; it has no single source either (see the report)"
- },
- {
-  "file": "static/t/care-health.js",
-  "literal": "25000",
-  "figure": "TB.tax.L.d80",
-  "count": 2,
-  "reason": "FIXME: should read from source: 80D caps for self and parents: use TB.tax.L.d80 / d80Senior"
  },
  {
   "file": "static/t/care-parents.js",
@@ -162,73 +148,24 @@
  },
  {
   "file": "static/t/care-parents.js",
-  "literal": "25000",
-  "figure": "TB.tax.L.d80",
-  "count": 1,
-  "reason": "FIXME: should read from source: 80D cap for parents: use TB.tax.L.d80"
- },
- {
-  "file": "static/t/care-parents.js",
-  "literal": "50000",
-  "figure": "TB.tax.L.stdOld / TB.tax.L.nps1b / TB.tax.L.d80Senior / TB.tax.L.ttb",
-  "count": 1,
-  "reason": "FIXME: should read from source: senior 80D cap for parents: use TB.tax.L.d80Senior"
- },
- {
-  "file": "static/t/care-parents.js",
   "literal": "75000",
   "figure": "TB.tax.L.stdNew",
   "count": 1,
   "reason": "80DD disability deduction (₹75,000), not the standard deduction"
  },
  {
-  "file": "static/t/care-senior.js",
-  "literal": "50000",
-  "figure": "TB.tax.L.stdOld / TB.tax.L.nps1b / TB.tax.L.d80Senior / TB.tax.L.ttb",
-  "count": 1,
-  "reason": "FIXME: should read from source: 80TTB cap: use TB.tax.L.ttb"
- },
- {
   "file": "static/t/dep-int.js",
   "literal": "50000",
   "figure": "TB.tax.L.stdOld / TB.tax.L.nps1b / TB.tax.L.d80Senior / TB.tax.L.ttb",
-  "count": 2,
-  "reason": "FIXME: should read from source: 80TTB cap (line with ded = Math.min(50000, ttb)): use TB.tax.L.ttb; the other hit is the 194A TDS limit, statutory"
+  "count": 1,
+  "reason": "194A TDS threshold (₹50,000, ₹1 lakh for a senior), statutory, not the 80TTB cap; 80TTB reads TB.tax.L.ttb"
  },
  {
   "file": "static/t/dep-return.js",
   "literal": "50000",
   "figure": "TB.tax.L.stdOld / TB.tax.L.nps1b / TB.tax.L.d80Senior / TB.tax.L.ttb",
-  "count": 2,
-  "reason": "FIXME: should read from source: 80TTB cap (old && senior): use TB.tax.L.ttb; the other hit is the 194A TDS limit, statutory"
- },
- {
-  "file": "static/t/dg-gap.js",
-  "literal": "150000",
-  "figure": "TB.tax.L.c80",
-  "count": 3,
-  "reason": "FIXME: should read from source: 80C cap in the gap diagnosis: use TB.tax.L.c80"
- },
- {
-  "file": "static/t/dg-gap.js",
-  "literal": "25000",
-  "figure": "TB.tax.L.d80",
-  "count": 4,
-  "reason": "FIXME: should read from source: 80D caps in the gap diagnosis: use TB.tax.L.d80"
- },
- {
-  "file": "static/t/dg-gap.js",
-  "literal": "50000",
-  "figure": "TB.tax.L.stdOld / TB.tax.L.nps1b / TB.tax.L.d80Senior / TB.tax.L.ttb",
-  "count": 2,
-  "reason": "FIXME: should read from source: 80CCD(1B) in the gap diagnosis: use TB.tax.L.nps1b"
- },
- {
-  "file": "static/t/dg-gap.js",
-  "literal": "75000",
-  "figure": "TB.tax.L.stdNew",
-  "count": 2,
-  "reason": "FIXME: should read from source: half the 80C cap and the standard deduction in the gap diagnosis: use TB.tax.L"
+  "count": 1,
+  "reason": "194A TDS threshold (₹50,000, ₹1 lakh for a senior), statutory, not the 80TTB cap; 80TTB reads TB.tax.L.ttb"
  },
  {
   "file": "static/t/disab-calc.js",
@@ -243,48 +180,6 @@
   "figure": "TB.tax.L.stdNew",
   "count": 1,
   "reason": "80U / 80DD disability deduction, not the standard deduction"
- },
- {
-  "file": "static/t/doc-form16.js",
-  "literal": "150000",
-  "figure": "TB.tax.L.c80",
-  "count": 3,
-  "reason": "FIXME: should read from source: 80C cap in the Form 16 check: use TB.tax.L.c80"
- },
- {
-  "file": "static/t/doc-form16.js",
-  "literal": "25000",
-  "figure": "TB.tax.L.d80",
-  "count": 2,
-  "reason": "FIXME: should read from source: 80D caps in the Form 16 check: use TB.tax.L.d80"
- },
- {
-  "file": "static/t/doc-form16.js",
-  "literal": "50000",
-  "figure": "TB.tax.L.stdOld / TB.tax.L.nps1b / TB.tax.L.d80Senior / TB.tax.L.ttb",
-  "count": 4,
-  "reason": "FIXME: should read from source: 80CCD(1B) and senior 80D caps in the Form 16 check: use TB.tax.L.nps1b / d80Senior"
- },
- {
-  "file": "static/t/fam-couple.js",
-  "literal": "25000",
-  "figure": "TB.tax.L.d80",
-  "count": 3,
-  "reason": "FIXME: should read from source: 80D caps for the couple split (and the chart's 25000/50000 ticks): use TB.tax.L.d80 / d80Senior"
- },
- {
-  "file": "static/t/fam-huf.js",
-  "literal": "25000",
-  "figure": "TB.tax.L.d80",
-  "count": 1,
-  "reason": "FIXME: should read from source: 80D cap for the HUF (80C already reads L.c80): use TB.tax.L.d80"
- },
- {
-  "file": "static/t/goal-emergency.js",
-  "literal": "50000",
-  "figure": "TB.tax.L.stdOld / TB.tax.L.nps1b / TB.tax.L.d80Senior / TB.tax.L.ttb",
-  "count": 2,
-  "reason": "FIXME: should read from source: 80TTB cap shown for a senior's savings and sweep-in FD: use TB.tax.L.ttb"
  },
  {
   "file": "static/t/goal-retirement.js",
@@ -337,31 +232,10 @@
  },
  {
   "file": "static/t/itrg-core.js",
-  "literal": "125000",
-  "figure": "TB.tax.L.ltcgExempt",
-  "count": 1,
-  "reason": "FIXME: should read from source: LTCG exemption picks ITR form wording: use TB.tax.L.ltcgExempt"
- },
- {
-  "file": "static/t/itrg-core.js",
-  "literal": "150000",
-  "figure": "TB.tax.L.c80",
-  "count": 1,
-  "reason": "FIXME: should read from source: 80C cap: use TB.tax.L.c80"
- },
- {
-  "file": "static/t/itrg-core.js",
   "literal": "25000",
   "figure": "TB.tax.L.d80",
-  "count": 3,
-  "reason": "FIXME: should read from source: 80D caps: use TB.tax.L.d80 (one hit is the family-pension cap 57(iia))"
- },
- {
-  "file": "static/t/itrg-core.js",
-  "literal": "50000",
-  "figure": "TB.tax.L.stdOld / TB.tax.L.nps1b / TB.tax.L.d80Senior / TB.tax.L.ttb",
-  "count": 2,
-  "reason": "FIXME: should read from source: 80TTB and senior 80D caps: use TB.tax.L.ttb / d80Senior"
+  "count": 1,
+  "reason": "family-pension deduction cap, section 57(iia) (₹25,000 in the new regime), not 80D; the 80D caps read TB.tax.L"
  },
  {
   "file": "static/t/leave-arrears.js",
@@ -407,17 +281,10 @@
  },
  {
   "file": "static/t/nr-check.js",
-  "literal": "150000",
-  "figure": "TB.tax.L.c80",
-  "count": 2,
-  "reason": "FIXME: should read from source: 80C cap in the notice-risk check: use TB.tax.L.c80"
- },
- {
-  "file": "static/t/nr-check.js",
   "literal": "50000",
   "figure": "TB.tax.L.stdOld / TB.tax.L.nps1b / TB.tax.L.d80Senior / TB.tax.L.ttb",
-  "count": 2,
-  "reason": "FIXME: should read from source: senior 80D cap (d80d > 50000): use TB.tax.L.d80Senior; the other hit is a ₹50,000 'unproven claims' threshold of the tool's own"
+  "count": 1,
+  "reason": "the tool's own threshold for unproven deductions above Form 16 (₹50,000), not a Budget figure; the 80D cap reads TB.tax.L.d80Senior"
  },
  {
   "file": "static/t/nri-acct.js",

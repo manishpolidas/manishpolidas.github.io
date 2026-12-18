@@ -3,7 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<link rel="icon" href="data:,">
+<link rel="icon" href="/favicon.png" type="image/png">
+<!-- Installable: Add to Home Screen opens it full screen, as an app (manifest.webmanifest). -->
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#1f6feb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tiny HYD">
+<meta name="description" content="Live flights at Hyderabad's Rajiv Gandhi International Airport, on a small 3D model of the airport.">
 <title>Tiny HYD</title>
 <script>
 // What is live, asked for before anything else loads (public/app.js takes it as its first answer): on a model just
@@ -68,9 +76,11 @@ if (new URLSearchParams(location.search).get('bake') !== '1') window.firstLive =
 	/* The flight card: the airline's colour down its edge, the route as its largest line, Follow, and Details folded. */
 	#card { top: 12px; right: 12px; width: 300px; padding: 12px 14px 8px 18px; max-height: calc(100vh - 44px); overflow: auto; }
 	#card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; border-radius: 12px 0 0 12px; background: var(--stripe, #6f7f95); }
+	#card .share { right: 38px; top: 7px; padding: 4px 6px; }
+	#card .share svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 	#card .x { position: absolute; top: 6px; right: 8px; border: 0; background: none; font-size: 20px; line-height: 1; padding: 2px 6px; color: var(--soft); }
 	#grip { display: none; }
-	.who { font-weight: 550; color: var(--soft); padding-right: 24px; }
+	.who { font-weight: 550; color: var(--soft); padding-right: 60px; }
 	.route { font-size: 20px; font-weight: 650; letter-spacing: -0.01em; line-height: 1.2; margin: 1px 0 6px; padding-right: 18px; }
 	/* With no route, what is not known sits under the headline, smaller. */
 	.sub { color: var(--soft); font-weight: 550; margin: -4px 0 6px; }
@@ -83,10 +93,12 @@ if (new URLSearchParams(location.search).get('bake') !== '1') window.firstLive =
 	#toast { left: 50%; bottom: 40px; transform: translateX(-50%); padding: 8px 14px; font-weight: 550; }
 	#board { display: flex; flex-direction: column; max-height: 45vh; margin: 0 -14px; }
 	#board .tabs { display: flex; border-bottom: 1px solid var(--line); }
+	#find { font: inherit; margin: 2px 14px 6px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--chip); color: var(--ink); }
+	#find:focus { outline: none; border-color: var(--accent); }
 	#board .tabs button { flex: 1; border: 0; border-radius: 0; background: none; padding: 6px; font-weight: 550; color: var(--soft); border-bottom: 2px solid transparent; }
 	#board .tabs button.on { color: var(--ink); border-bottom-color: var(--accent); }
 	#rows { overflow: auto; }
-	.flight { display: grid; grid-template-columns: 40px 58px 1fr auto; gap: 6px; padding: 6px 14px; border-bottom: 1px solid var(--line); align-items: baseline; font-size: 12px; }
+	.flight { display: grid; grid-template-columns: 62px 64px 1fr auto; gap: 6px; padding: 6px 14px; border-bottom: 1px solid var(--line); align-items: baseline; font-size: 12px; }
 	.flight.live { cursor: pointer; } .flight.live:hover { background: var(--chip); }
 	.flight .t { font-variant-numeric: tabular-nums; font-weight: 550; }
 	.flight .s { color: var(--soft); text-align: right; }
@@ -215,7 +227,8 @@ if (new URLSearchParams(location.search).get('bake') !== '1') window.firstLive =
 		</div>
 		<details id="d-flights" class="fold"><summary>Flights</summary>
 			<div id="board">
-				<div class="tabs"><button id="t-arr" class="on">Arrivals</button><button id="t-dep">Departures</button></div>
+				<input id="find" type="search" placeholder="Find a flight, airline, city or stand" aria-label="Find a flight" autocomplete="off" spellcheck="false">
+				<div class="tabs"><button id="t-arr" class="on">Arrivals</button><button id="t-dep">Departures</button><button id="t-gate">At the gates</button></div>
 				<div id="rows"></div>
 			</div>
 		</details>
@@ -242,6 +255,7 @@ if (new URLSearchParams(location.search).get('bake') !== '1') window.firstLive =
 
 <div id="card" class="card" hidden>
 	<div id="grip" title="Pull up for details"></div>
+	<button id="share" class="x share" title="Share this flight" aria-label="Share this flight"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M5 12v7.5h14V12"/></svg></button>
 	<button id="close" class="x" title="Close (Esc)" aria-label="Close">×</button>
 	<div id="face"></div>
 	<button id="follow" title="Keep this aircraft in the middle (F)">Follow</button>

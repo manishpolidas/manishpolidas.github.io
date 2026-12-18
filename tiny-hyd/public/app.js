@@ -10,14 +10,14 @@ import { fadeAt, cameBack, FADE_S } from './shared/skips.js'
 import { field as lawField, breaches as lawBreaches, pairs as lawPairs } from './shared/laws.js'
 import { footprint } from './shared/footprint.js'
 import { createModels, shapeOf } from './models.js'
-import { livery } from './shared/types.js'
+import { livery, AIRLINES, flightNumber } from './shared/types.js'
 import { ORIGIN, FT, toXY } from './shared/geo.js'
 import { weatherFrom, drawWeather, weatherStep } from './weather.js'
 import { createTiles } from './tiles.js'
 import { loadGround } from './ground.js'
 import { loadField } from './infield.js'
 import { MAP_VERSION } from './shared/layout.js'
-import { flightCard, welcome, liveLine, weatherLine, troubleLine, linkLine, waitingFor, thingCard, thingKind } from './shared/cards.js'
+import { flightCard, welcome, liveLine, weatherLine, troubleLine, linkLine, waitingFor, thingCard, thingKind, todayLine } from './shared/cards.js'
 import { getJson, createPoller } from './shared/net.js'
 import { ATC_TOWER, FIRE_STATION } from './shared/landmarks.js'
 import { SITE } from './shared/site.js'
@@ -241,7 +241,7 @@ function paintBase(covered) {
 		drawSigns(octx, v, airport)
 		octx.setTransform(1, 0, 0, 1, 0, 0)
 	}
-	baseDrawn = { cx: view.cx, cy: view.cy, scale: view.scale, up: view.up, padX, padY, night, shadow, covered }
+	baseDrawn = { cx: view.cx, cy: view.cy, scale: view.scale, up: view.up, padX, padY, night, shadow, covered, at: performance.now() }
 	over.style.transform = ''
 }
 
@@ -333,12 +333,17 @@ async function introUntilReady(first, ground) {
 }
 
 /** Moves and scales the kept picture to fit the view, and says whether it must be drawn again. */
+/** While the fingers turn the map, the painted map is drawn again at most this often (ms). */
+const TURN_PAINT_MS = 80
 function placeBase(now) {
 	// The tiles follow the view by themselves; they say whether the painted map is needed under them.
 	const on = tilesOn()
 	$('tiles').style.visibility = on ? '' : 'hidden'
 	const covered = on && tiles.layer.draw(view, W, H, dpr, night)
 	models?.tiled(on)
+	// Turned (by the fingers, a frame at a time), the painted map is drawn again at most every TURN_PAINT_MS: painting is
+	// the slowest thing the page does, and the aircraft and buildings follow every frame meanwhile.
+	if (baseDrawn && baseDrawn.up !== view.up && baseDrawn.covered === covered && now - (baseDrawn.at ?? 0) < TURN_PAINT_MS && pinch?.turning) return
 	if (!baseDrawn || baseDrawn.up !== view.up || baseDrawn.covered !== covered) return paintBase(covered)
 	const k = view.scale / baseDrawn.scale
 	const dx = (baseDrawn.cx - view.cx) * view.scale
@@ -357,6 +362,8 @@ function placeBase(now) {
 function home() {
 	fly = undefined
 	$('visit-home').hidden = true
+	// The way the map faces too, after a turn of the fingers (or Turn), back to the opening view's.
+	if (view.up !== HOME_UP) view.turn(HOME_UP)
 	// Framed on the runways and aprons, the airport itself, rather than all of its fenced land.
 	const core = [...airport.runways.flatMap((r) => r.line), ...airport.aprons.flatMap((a) => a.poly)]
 	const b = core.length ? [Math.min(...core.map((p) => p[0])), Math.min(...core.map((p) => p[1])), Math.max(...core.map((p) => p[0])), Math.max(...core.map((p) => p[1]))] : airport.box
@@ -454,6 +461,8 @@ function keepInArea() {
 
 /** The closest view, in the screen's own pixels a metre: beyond it the 8 px/m ground is plainly softer than the models (docs/BLEND.md §3.4). */
 const NEAREST_PX = 12
+/** The way the opening view faces (view.js), which Reset goes back to. */
+const HOME_UP = 172
 
 function zoomAt(sx, sy, factor) {
 	const g = view.ground(sx, sy)
@@ -789,6 +798,7 @@ function frame(ts) {
 		items.push({ id, parked: p, ac: { ...p, id, standGuessed: p.assumed, role: 'parked' }, x: p.x, y: p.y, z: 0, hdg: p.hdg, speed: 0, phase: 'parked', fade })
 	}
 	checkLaws(ts / 1000, list)
+	if (wanted) seekWanted()
 
 	// Following the selected aircraft, the view glides along with it.
 	const followed = follow && items.find((it) => it.id === selected)
@@ -1301,6 +1311,7 @@ function aboutData(behind, waitS) {
 		['Drawn behind', `${Math.round(behind)} s`],
 		since && ['Watching since', hm(since)],
 		['Last hour', `${s.landedHour} landed, ${s.departedHour} took off${s.watched ? ', as seen here' : ''}`],
+		todayLine(s) && ['Today', todayLine(s)],
 		(s.taxiInMin !== undefined || s.taxiOutMin !== undefined) && ['Typical taxi', `in ${mins(s.taxiInMin)}, out ${mins(s.taxiOutMin)} min`],
 		['Runways', r.arr || r.dep ? [r.arr && `landing ${at(r.arr)}`, r.dep && `departing ${at(r.dep)}`].filter(Boolean).join(', ') : `direction ${r.dir}, from the wind`],
 		// docs/LAWS.md §4.3: what this page has caught itself drawing wrong since it opened, by law.
@@ -1398,19 +1409,62 @@ function toast(text) {
 
 let boardKind = 'arr'
 /** Without the airport's feed, the board lists what is on the map: every arrival and departure being followed. */
+/** How long until `ms` (from what the page is drawing), as people say it: 'now', 'in 4 min'; `about` adds '~'. */
+const inMin = (ms, about) => {
+	const m = Math.round(ms / 60_000)
+	return m <= 0 ? 'now' : `${about ? '~' : ''}in ${m} min`
+}
+/** The airline's name for a callsign, from its ICAO prefix (IGO: IndiGo), else nothing. */
+const airlineOf = (callsign) => AIRLINES[(callsign ?? '').slice(0, 3)]?.name
+/** What people call a flight: its number from the route or the callsign (6E432), else the callsign itself (AIC9DE, which has no public number), else the registration. */
+const flightName = (ac) => ac.route?.flight ?? flightNumber(ac.callsign) ?? ac.callsign ?? ac.reg ?? ac.id
+/** The board's search: what is typed, matched against flight, airline, city, registration, type and stand. */
+let boardQuery = ''
+const matches = (...words) => !boardQuery || words.some((w) => w && String(w).toLowerCase().replace(/\s+/g, '').includes(boardQuery))
+
+/** Without the airport's feed, the board lists what is on the map: arrivals and departures being followed, and the aircraft at the gates. */
 function liveBoard() {
+	const now = drawnNow()
+	if (boardKind === 'gate') {
+		const rows = items.filter((it) => it.parked).map((it) => {
+			const p = it.parked
+			return { live: it.id, stand: p.stand ?? '', flight: flightName(p), airline: airlineOf(p.callsign), reg: p.reg, type: p.type, since: p.since }
+		}).filter((r) => matches(r.flight, r.airline, r.reg, r.type, r.stand, `stand${r.stand}`))
+		rows.sort((a, b) => String(a.stand).localeCompare(String(b.stand), 'en', { numeric: true }))
+		$('rows').innerHTML = rows.map((r) => `<div class="flight live" data-reg="${esc(r.live)}" data-fly="1"><span class="t">${esc(r.stand)}</span><span class="n">${esc(r.flight ?? '')}</span><span class="c">${esc([r.airline, r.type].filter(Boolean).join(' · '))}</span><span class="s">${r.since ? `since ${hm(r.since)}` : ''}</span></div>`).join('') || `<div class="flight"><span></span><span></span><span class="c">${boardQuery ? 'No aircraft at the gates matches.' : 'No aircraft at the gates yet: each arrival is parked here.'}</span></div>`
+		return
+	}
 	const rows = items.filter((it) => !it.parked && it.ac.role === boardKind).map((it) => {
 		const rt = it.ac.route
 		const other = boardKind === 'arr' ? rt?.from : rt?.to
 		const s = it.ac.seen ?? {}
-		return { live: it.id, when: boardKind === 'arr' ? s.lan : s.atot, flight: rt?.flight ?? it.ac.callsign ?? it.ac.reg ?? it.id, city: other?.city ?? other?.code ?? it.ac.type ?? '', note: it.phase + (it.ac.stand ? ` · stand ${it.ac.stand}` : it.ac.rw ? ` · ${it.ac.rw}` : '') }
-	})
+		const phases = it.ac.phases ?? []
+		const at = (name) => phases.find((p) => p[1] === name)?.[0] * 1000
+		// When: an arrival's touchdown, from its plan, else from how far out it is and how fast (marked ~); a
+		// departure's take-off, to come or done.
+		let when = ''
+		if (boardKind === 'arr') {
+			const land = at('landing')
+			if (land && land > now) when = inMin(land - now)
+			else if (land) when = `landed ${hm(land + (serverNow() - now))}`
+			else if (!it.ac.ground && it.speed > 30) when = inMin((Math.hypot(it.x, it.y) / it.speed) * 1250, true)
+			else if (s.lan) when = `landed ${hm(s.lan)}`
+		} else {
+			const off = at('take-off')
+			if (off && off > now) when = `off ${inMin(off - now)}`
+			else if (off) when = `off ${hm(off + (serverNow() - now))}`
+			else if (s.atot) when = `off ${hm(s.atot)}`
+		}
+		const flight = flightName(it.ac)
+		return { live: it.id, when, flight, airline: airlineOf(it.ac.callsign), reg: it.ac.reg, city: other?.city ?? other?.code ?? it.ac.type ?? '', note: it.phase + (it.ac.stand ? ` · stand ${it.ac.stand}` : it.ac.rw ? ` · ${it.ac.rw}` : ''), stand: it.ac.stand }
+	}).filter((r) => matches(r.flight, r.airline, r.reg, r.city, r.stand, r.live))
 	const order = ['approach', 'final', 'landing', 'taxi-in', 'parked', 'pushback', 'holding', 'taxi-out', 'lined up', 'take-off', 'climb']
 	rows.sort((a, b) => order.indexOf(a.note.split(' ')[0]) - order.indexOf(b.note.split(' ')[0]))
-	$('rows').innerHTML = rows.map((r) => `<div class="flight live" data-reg="${esc(r.live)}"><span class="t">${r.when ? hm(r.when) : ''}</span><span class="n">${esc(r.flight)}</span><span class="c">${esc(r.city)}</span><span class="s">${esc(r.note)}</span></div>`).join('') || '<div class="flight"><span></span><span></span><span class="c">None being followed right now.</span></div>'
+	$('rows').innerHTML = rows.map((r) => `<div class="flight live" data-reg="${esc(r.live)}"><span class="t">${esc(r.when)}</span><span class="n">${esc(r.flight)}</span><span class="c">${esc(r.city)}</span><span class="s">${esc(r.note)}</span></div>`).join('') || `<div class="flight"><span></span><span></span><span class="c">${boardQuery ? 'No flight matches.' : 'None being followed right now.'}</span></div>`
 }
 
 function renderBoard() {
+	if (boardKind === 'gate') return liveBoard()
 	if (!board) return boardFailed ? liveBoard() : undefined
 	if (!board.arrivals.length && !board.departures.length) return liveBoard()
 	const list = boardKind === 'arr' ? board.arrivals : board.departures
@@ -1423,13 +1477,19 @@ function renderBoard() {
 $('rows').onclick = (e) => {
 	const row = e.target.closest('.flight.live')
 	const it = row && items.find((x) => x.id === row.dataset.reg)
-	// Opening a card does not move the map; its Follow does (docs/CARDS.md §5).
-	if (it) select(it.id)
+	// Opening a card does not move the map; its Follow does (docs/CARDS.md §5). An aircraft at the gates, which never
+	// moves, is flown to: there is no other way to find it among the stands.
+	if (!it) return
+	if (row.dataset.fly) visitPoint(it.x, it.y, Math.max(view.scale, 2))
+	select(it.id)
 }
-for (const kind of ['arr', 'dep']) $(`t-${kind}`).onclick = () => {
+for (const kind of ['arr', 'dep', 'gate']) $(`t-${kind}`).onclick = () => {
 	boardKind = kind
-	$('t-arr').classList.toggle('on', kind === 'arr')
-	$('t-dep').classList.toggle('on', kind === 'dep')
+	for (const k of ['arr', 'dep', 'gate']) $(`t-${k}`).classList.toggle('on', k === kind)
+	renderBoard()
+}
+$('find').oninput = () => {
+	boardQuery = $('find').value.toLowerCase().replace(/\s+/g, '')
 	renderBoard()
 }
 $('d-flights').ontoggle = () => {
@@ -1540,6 +1600,39 @@ function select(id) {
 	renderCard()
 }
 $('close').onclick = () => select(undefined)
+// A flight named in the address (?flight=6E432, or a registration, or a callsign), as Share makes: its card is opened
+// and followed as soon as it is on the map; if it is not within a minute of live data, the page says so.
+const norm = (v) => String(v ?? '').toLowerCase().replace(/[\s-]+/g, '')
+let wanted = norm(params.get('flight')) || undefined
+let wantedSince
+function seekWanted() {
+	if (!data) return
+	wantedSince ??= performance.now()
+	const it = items.find((x) => [x.id, x.ac.reg, x.ac.callsign, x.ac.route?.flight, x.ac.callsign && flightNumber(x.ac.callsign)].some((v) => v && norm(v) === wanted))
+	if (it) {
+		wanted = undefined
+		$('hud').classList.remove('open')
+		toggleVisit(false)
+		visitPoint(it.x, it.y, Math.max(view.scale, it.parked ? 2 : 0.6))
+		select(it.id)
+		follow = !it.parked
+		renderCard()
+	} else if (performance.now() - wantedSince > 60_000) {
+		toast(`${params.get('flight')} is not near Hyderabad just now.`)
+		wanted = undefined
+	}
+}
+// Share: a link to this flight (above), through the phone's own share sheet where there is one, else copied.
+$('share').onclick = () => {
+	const it = items.find((x) => x.id === selected)
+	if (!it) return
+	const name = flightName(it.ac)
+	const url = `${location.origin}/?flight=${encodeURIComponent(norm(name))}`
+	const text = `${name} live at Hyderabad airport`
+	if (navigator.share) navigator.share({ title: text, text, url }).catch(() => {})
+	else navigator.clipboard?.writeText(url).then(() => toast('Link copied.'), () => toast(url))
+	countVisit?.('share')
+}
 $('follow').onclick = () => {
 	follow = !follow
 	if (follow) countVisit?.('follow')
@@ -1638,19 +1731,39 @@ stage.addEventListener('pointerdown', (e) => {
 		renderCard()
 	}
 	if (fingers.size === 1) drag = { x: e.clientX, y: e.clientY, moved: 0 }
-	else if (fingers.size === 2) {
-		const [a, b] = [...fingers.values()]
-		pinch = Math.hypot(a[0] - b[0], a[1] - b[1])
-		drag = undefined
-	}
+	else if (fingers.size === 2) pinch = twoFingers(), (drag = undefined)
 })
+/**
+ * Two fingers on the map: how far apart (px), the line between them (degrees, clockwise on the screen), their middle,
+ * and the twist so far. Spread, they zoom; moved together, they pan; twisted past TWIST_DEG, they turn the map, all
+ * about the ground under their middle, which stays under it.
+ */
+const TWIST_DEG = 10
+const twoFingers = (was) => {
+	const [a, b] = [...fingers.values()]
+	return { d: Math.hypot(a[0] - b[0], a[1] - b[1]), ang: (Math.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.PI, mid: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], twist: was?.twist ?? 0, turning: was?.turning ?? false }
+}
+const angDelta = (a, b) => ((((a - b) % 360) + 540) % 360) - 180
+function moveTwoFingers(was, now) {
+	// The ground under the fingers' middle before, kept under their middle after.
+	const g = view.ground(was.mid[0], was.mid[1])
+	view.scale = Math.max(minScale(), Math.min(NEAREST_PX / dpr, 7, view.scale * (now.d / was.d)))
+	const turn = angDelta(now.ang, was.ang)
+	now.twist = was.twist + turn
+	now.turning = was.turning || Math.abs(now.twist) > TWIST_DEG
+	// The map goes round with the fingers: turned clockwise on the screen, north goes clockwise, so the bearing at the
+	// top of the screen goes back.
+	if (now.turning) view.turn(view.up - (was.turning ? turn : now.twist))
+	view.cx = g[0] * view.r[0] + g[1] * view.r[1] - (now.mid[0] - W / 2) / view.scale
+	view.cy = g[0] * view.u[0] + g[1] * view.u[1] + (now.mid[1] - H / 2) / (view.scale * TILT)
+	touch()
+}
 stage.addEventListener('pointermove', (e) => {
 	if (fingers.has(e.pointerId)) fingers.set(e.pointerId, [e.clientX, e.clientY])
 	if (fingers.size === 2 && pinch) {
-		const [a, b] = [...fingers.values()]
-		const d = Math.hypot(a[0] - b[0], a[1] - b[1])
-		zoomAt((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, d / pinch)
-		pinch = d
+		const now = twoFingers(pinch)
+		moveTwoFingers(pinch, now)
+		pinch = now
 	} else if (drag && fingers.size === 1) {
 		const dx = e.clientX - drag.x
 		const dy = e.clientY - drag.y
@@ -1686,6 +1799,11 @@ stage.addEventListener('pointercancel', lift)
 stage.addEventListener('wheel', (e) => {
 	fly = undefined
 	e.preventDefault()
+	// With Shift held, the wheel turns the map (a mouse's way of turning it with two fingers), about the pointer.
+	if (e.shiftKey) {
+		const was = { d: 1, ang: 0, mid: [e.clientX, e.clientY], twist: 0, turning: true }
+		return moveTwoFingers(was, { ...was, ang: (e.deltaY || e.deltaX) * 0.15 })
+	}
 	zoomAt(e.clientX, e.clientY, Math.exp(-e.deltaY * (e.ctrlKey ? 0.012 : 0.0018)))
 }, { passive: false })
 stage.addEventListener('dblclick', (e) => zoomAt(e.clientX, e.clientY, 1.8))

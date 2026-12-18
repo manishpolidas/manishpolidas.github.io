@@ -1,0 +1,16 @@
+{
+	"name": "Tiny HYD: live Hyderabad airport",
+	"short_name": "Tiny HYD",
+	"description": "A small live model of Rajiv Gandhi International Airport, Hyderabad: real flights landing, taxiing and taking off.",
+	"start_url": "/",
+	"scope": "/",
+	"display": "standalone",
+	"orientation": "any",
+	"background_color": "#b9c2cf",
+	"theme_color": "#1f6feb",
+	"icons": [
+		{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+		{ "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+		{ "src": "/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+	]
+}

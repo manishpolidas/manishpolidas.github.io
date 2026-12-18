@@ -57,9 +57,9 @@
         ["Limit 1: rent minus 10% of that income", M(rentY) + " − " + M(R(0.1 * ti)), R(l1)],
         ["Limit 2: ₹5,000 a month", mo + " months of rent", l2],
         ["Limit 3: 25% of that income", "", R(l3)],
-        ["Deduction", "The least of the three", d],
         ["Old regime tax without it", "", o0.total], ["Old regime tax with it", "", o1.total],
-        ["New regime tax", "80GG isn’t allowed in the new regime", nw.total]
+        ["New regime tax", "80GG isn’t allowed in the new regime", nw.total],
+        ["Deduction", "The least of the three", d]
       ],
       notes: ["80GG is for anyone who pays rent and has no HRA in their pay, salaried or self-employed.",
         "If you own a home elsewhere, you can still claim 80GG only if you don’t treat that home as one you live in."],
@@ -118,19 +118,19 @@
         work.push(["Salary for HRA", "Basic pay plus DA that your terms of employment count as salary" + mo, R(one.sal)],
           ["Limit 1: HRA received", mo ? "HRA" + mo : "", R(one.h.a)],
           ["Limit 2: rent minus 10% of salary", M(one.rent) + " − " + M(R(0.1 * one.sal)), R(one.h.b)],
-          ["Limit 3: " + A.pct(one.city) + " of salary", A.where(one.city), R(one.h.c)],
-          ["Tax-free HRA", "The least of the three", ex]);
+          ["Limit 3: " + A.pct(one.city) + " of salary", A.where(one.city), R(one.h.c)]);
       } else {
         P.list.forEach(function (p) {
           work.push(["Period " + p.n + ": " + (+p.m.toFixed(1)) + " months", "Least of HRA " + M(R(p.h.a)) + ", rent minus 10% of salary " + M(R(p.h.b)) + " and " + A.pct(p.city) + " of salary " + M(R(p.h.c)), p.ex]);
         });
-        work.push(["Tax-free HRA", "Each period worked out on its own and added up", ex]);
         table = { head: ["Period", "Months", "Rent", "HRA", "Rent − 10%", "50% or 40%", "Tax-free"],
           rows: P.list.map(function (p) { return [String(p.n), String(+p.m.toFixed(1)), R(p.rent), R(p.hra), R(p.h.b), R(p.h.c), p.ex]; }),
           foot: ["Total", String(+P.months.toFixed(1)), rentY, R(hraIn), R(b), R(c), ex] };
       }
       work.push(["Taxed HRA", "HRA for the year" + (P.months < 12 ? ", including months without rent," : "") + " minus the tax-free part", taxed]);
       if (t) work.push(["Old regime tax without the exemption", "", t.oNo], ["Old regime tax with it", "", t.oW], ["New regime tax", "HRA fully taxed", t.nw]);
+      // The last step is the headline figure.
+      work.push(["Tax-free HRA", one && !rows ? "The least of the three" : "Each period worked out on its own and added up", ex]);
 
       return {
         verdict: "Tax-free HRA: <em>" + M(ex) + "</em> a year",

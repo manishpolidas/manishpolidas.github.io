@@ -181,8 +181,10 @@
         return out;
       };
       var steps = work(N, "new").concat(work(O, "old"));
-      if (paid) steps.push(["Tax in the " + rg(best), "The cheaper regime", W.total], ["Less TDS, TCS and advance tax", list([["TDS", g("tds")], ["TCS", g("tcs")], ["advance and self-assessment tax", g("adv")]]), -paid],
+      if (paid) steps.push(["Paid so far", list([["TDS", g("tds")], ["TCS", g("tcs")], ["advance and self-assessment tax", g("adv")]]), paid],
         [due >= 0 ? "Still to pay" : "Refund due", due >= 0 ? "Pay it as self-assessment tax before you file" : "Claim it in your return", Math.abs(due)]);
+      // The last step is the headline figure: the tax in the cheaper regime.
+      steps.push(["Tax in the " + rg(best), diff ? "The cheaper regime" : "The same in either regime", W.total]);
 
       // Small print.
       var notes = fix.map(function (f) { return "<b>Note.</b> " + f; });

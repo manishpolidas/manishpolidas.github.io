@@ -119,6 +119,9 @@
       }
       if (single) notes.unshift("With presumptive income under 44AD or 44ADA (now section 58), all of the year’s advance tax is due in one go by 15 March.");
       if (eng && eng.lines) work = eng.lines.map(function (l) { return [l[0], "", l[1]]; }).concat(work.slice(1));
+      // The last step is the headline figure: what to pay next, or what is left.
+      if (next) work.push(["Pay by " + X.words(next.iso), "Due by then " + money(Math.round(next.need)) + ", paid by then " + money(next.paid), base.n.payNext]);
+      else work.push(["Left to pay", "Advance tax for the year " + money(net) + ", paid so far " + money(have), Math.max(0, left)]);
       base.n.fixed = fixed;
       base.n.skip = skip;
       base.n.due = left;

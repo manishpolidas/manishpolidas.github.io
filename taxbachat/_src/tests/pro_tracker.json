@@ -73,6 +73,14 @@
   {
    "name": "Tax at plan matches TB.tax.compute directly (old regime, 24 lakh CTC, hand-built claims)",
    "eval": "(function(){var x=TB.pro.track(Object.assign({ctc:2400000,basic:960000,hra:384000,epfEr:115200,epf:115200,rent:360000,city:\"metro\",age:34,regime:\"old\",c80:34800,nps1b:50000,d80self:25000,year:\"2026-27\",trkMonths:6},{}));var sal=2400000-115200,hra=Math.min(384000,360000-96000,0.5*960000);var t=TB.tax.compute({regime:'old',year:'2026-27',age:34,salary:sal-hra,dedOld:150000+25000+50000}).total;return (x.taxPlan===t)||x.taxPlan+' vs '+t;})()"
+  },
+  {
+   "name": "Own NPS over 50,000 is planned and counts under 80CCD(1) inside 80C (TB.tax.npsOwn): 80,000 planned, tax at plan 9,360 below 50,000",
+   "eval": "(function(){var b={ctc:2400000,basic:1200000,epfEr:21600,epf:21600,city:'metro',regime:'old',age:34,year:'2026-27',trkMonths:6};var a=TB.pro.track(Object.assign({},b,{nps1b:50000})),c=TB.pro.track(Object.assign({},b,{nps1b:80000}));return (a.taxPlan-c.taxPlan===9360&&c.plan.nps===80000)||'got '+[a.taxPlan,c.taxPlan,c.plan.nps];})()"
+  },
+  {
+   "name": "Own NPS over 50,000 with 80C already full: the plan holds NPS at 50,000 (no 80C room for 80CCD(1))",
+   "eval": "(function(){var x=TB.pro.track({ctc:2400000,basic:1200000,epfEr:21600,epf:21600,city:'metro',regime:'old',age:34,year:'2026-27',trkMonths:6,nps1b:80000,c80:150000});return (x.plan.nps===50000&&x.plan.c80===128400)||'got '+JSON.stringify(x.plan);})()"
   }
- ]
+]
 }

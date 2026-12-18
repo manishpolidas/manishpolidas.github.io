@@ -7,6 +7,7 @@ Scripts: static/t/pro-scenarios.js (the sums, TB.pro.scenarios) and static/t/pro
 
 VERIFIED = "2026-12-12"
 
+import config as C
 from tools._pro_steps import strip, CSS as STEPS_CSS
 
 
@@ -71,7 +72,7 @@ def tools(ui):
              + fld("d80par", "Health premium: your parents", "Paid in the year", "0")
              + chk("parSenior", "A parent is 60 or older")
              + fld("c80", "Other 80C", "PPF, ELSS, life insurance, tuition; not your PF", "0")
-             + fld("nps1b", "Your own NPS (80CCD(1B))", "Up to ₹50,000", "0")
+             + fld("nps1b", "Your own NPS (80CCD(1B))", "Over ₹50,000 counts under 80CCD(1), within the 80C limit", "0")
              + fld("homeInt", "Home-loan interest a year: your share", "Only the part you claim", "0", p="home")
              + fld("homePrin", "Home-loan principal a year: your share", "Only the part you claim", "0", p="prin")
              + fld("spouseIncome", "Spouse’s salary a year", "Blank or 0 if none", "0"))
@@ -131,7 +132,7 @@ def tools(ui):
                 ("Why is “left to spend” lower when I save more?", "Because money you put into your own investments or loan principal is no longer spendable. It reappears in “locked in”, and the total wealth row counts both."),
             ])),
         ],
-        sources=srcs,
+        sources=srcs + [C.NPS_80CCE],
         verified=VERIFIED,
         assume="Information, not advice. A planning aid based on what you type and on this site’s own data. Later years assume today’s slabs and limits. "
                "Check each figure with the Income Tax Department’s portal and see a chartered accountant before you act.",

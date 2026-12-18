@@ -9,6 +9,7 @@ RULE279 = ("Income-tax Rules, 2026, rule 279: house rent allowance", "https://wm
 RULE280 = ("Income-tax Rules, 2026, rule 280: allowances that are exempt", "https://www.incometaxindia.gov.in/w/rule-280-1")
 SEC124 = ("Income-tax Act, 2025, section 124: contributions to the pension scheme", "https://www.incometaxindia.gov.in/w/section-124-98")
 
+import config as C
 from tools._pro_steps import strip
 
 
@@ -58,7 +59,7 @@ def tools(ui):
               + fld("d80self", "Health insurance for you and family, a year", "")
               + fld("d80par", "Health insurance for parents, a year", "")
               + chk("parSenior", "A parent is 60 or older")
-              + fld("nps1b", "Your own NPS, a year", "Extra ₹50,000 deduction, old regime")
+              + fld("nps1b", "Your own NPS, a year", "Old regime: ₹50,000 under 80CCD(1B); more counts under 80CCD(1), within the 80C limit")
               + fld("pt", "Professional tax, a year", "Old regime only, up to ₹2,500"),
               "Optional")
     )
@@ -122,7 +123,7 @@ def tools(ui):
                 ("Why can the old regime win after restructuring?", "HRA, LTA and children’s allowances only work there. If you have rent, a home loan or 80C savings, the old regime may now be lower."),
             ])),
         ],
-        sources=srcs,
+        sources=srcs + [C.NPS_80CCE],
         verified="2026-12-12",
         assume="Assumes a private-sector, resident employee with salary as the only income, at today’s rules. Children’s allowance limits are those from April 2026.",
     )]

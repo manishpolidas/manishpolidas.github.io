@@ -518,13 +518,6 @@
   "reason": "80EEB cap for EV loans (₹1.5 lakh, loans 2019-2023), not the 80C cap"
  },
  {
-  "file": "static/t/loan-rentbuy.js",
-  "literal": "150000",
-  "figure": "TB.tax.L.c80",
-  "count": 1,
-  "reason": "FIXME: should read from source: C80 = 150000 in rent-vs-buy: use TB.tax.L.c80"
- },
- {
   "file": "static/t/must-file.js",
   "literal": "25000",
   "figure": "TB.tax.L.d80",
@@ -617,13 +610,6 @@
  },
  {
   "file": "static/t/pay-core.js",
-  "literal": "150000",
-  "figure": "TB.tax.L.c80",
-  "count": 1,
-  "reason": "FIXME: should read from source: 80C cap in pay-core: use TB.tax.L.c80"
- },
- {
-  "file": "static/t/pay-core.js",
   "literal": "25000",
   "figure": "TB.tax.L.d80",
   "count": 1,
@@ -658,20 +644,6 @@
   "reason": "cost of a degree (₹12 lakh), an amount not the rebate limit"
  },
  {
-  "file": "static/t/plx-health.js",
-  "literal": "25000",
-  "figure": "TB.tax.L.d80",
-  "count": 2,
-  "reason": "FIXME: should read from source: 80D caps: use TB.tax.L.d80"
- },
- {
-  "file": "static/t/plx-health.js",
-  "literal": "50000",
-  "figure": "TB.tax.L.stdOld / TB.tax.L.nps1b / TB.tax.L.d80Senior / TB.tax.L.ttb",
-  "count": 2,
-  "reason": "FIXME: should read from source: senior 80D caps: use TB.tax.L.d80Senior"
- },
- {
   "file": "static/t/pro-common.js",
   "literal": "25000",
   "figure": "TB.tax.L.d80",
@@ -700,74 +672,11 @@
   "reason": "FIXME: should read from source: LTCG rate for the harvest value: use TB.tax.SPECIAL"
  },
  {
-  "file": "static/t/pro-invest-page.js",
-  "literal": "150000",
-  "figure": "TB.tax.L.c80",
-  "count": 1,
-  "reason": "FIXME: should read from source: 80C cap in the room table: use TB.tax.L.c80"
- },
- {
-  "file": "static/t/pro-invest-page.js",
-  "literal": "25000",
-  "figure": "TB.tax.L.d80",
-  "count": 2,
-  "reason": "FIXME: should read from source: 80D caps in the room table: use TB.tax.L.d80"
- },
- {
-  "file": "static/t/pro-invest-page.js",
-  "literal": "50000",
-  "figure": "TB.tax.L.stdOld / TB.tax.L.nps1b / TB.tax.L.d80Senior / TB.tax.L.ttb",
-  "count": 3,
-  "reason": "FIXME: should read from source: 80CCD(1B) and senior 80D caps in the room table: use TB.tax.L.nps1b / d80Senior"
- },
- {
   "file": "static/t/pro-invest.js",
   "literal": "0.125",
   "figure": "SPECIAL.ltcg112a (LTCG rate 112A) / SPECIAL.ltcg112 (LTCG rate 112)",
   "count": 1,
   "reason": "FIXME: should read from source: LT_RATE (it already reads L.cess): use TB.tax.SPECIAL"
- },
- {
-  "file": "static/t/pro-report.js",
-  "literal": "150000",
-  "figure": "TB.tax.L.c80",
-  "count": 1,
-  "reason": "FIXME: should read from source: L80C = 150000: use TB.tax.L.c80"
- },
- {
-  "file": "static/t/pro-report.js",
-  "literal": "25000",
-  "figure": "TB.tax.L.d80",
-  "count": 8,
-  "reason": "FIXME: should read from source: 80D caps in the report: use TB.tax.L.d80"
- },
- {
-  "file": "static/t/pro-report.js",
-  "literal": "50000",
-  "figure": "TB.tax.L.stdOld / TB.tax.L.nps1b / TB.tax.L.d80Senior / TB.tax.L.ttb",
-  "count": 8,
-  "reason": "FIXME: should read from source: L1B and senior 80D caps in the report: use TB.tax.L.nps1b / d80Senior"
- },
- {
-  "file": "static/t/pro-restructure.js",
-  "literal": "150000",
-  "figure": "TB.tax.L.c80",
-  "count": 1,
-  "reason": "FIXME: should read from source: 80C cap: use TB.tax.L.c80"
- },
- {
-  "file": "static/t/pro-restructure.js",
-  "literal": "25000",
-  "figure": "TB.tax.L.d80",
-  "count": 2,
-  "reason": "FIXME: should read from source: 80D caps: use TB.tax.L.d80"
- },
- {
-  "file": "static/t/pro-restructure.js",
-  "literal": "50000",
-  "figure": "TB.tax.L.stdOld / TB.tax.L.nps1b / TB.tax.L.d80Senior / TB.tax.L.ttb",
-  "count": 3,
-  "reason": "FIXME: should read from source: 80CCD(1B) and senior 80D caps: use TB.tax.L.nps1b / d80Senior"
  },
  {
   "file": "static/t/pro-retire.js",
@@ -780,22 +689,8 @@
   "file": "static/t/pro-scenarios-page.js",
   "literal": "150000",
   "figure": "TB.tax.L.c80",
-  "count": 2,
-  "reason": "FIXME: should read from source: 'max out' scenario 80C (the other hit is a home-loan principal example amount): use TB.tax.L.c80"
- },
- {
-  "file": "static/t/pro-scenarios-page.js",
-  "literal": "25000",
-  "figure": "TB.tax.L.d80",
   "count": 1,
-  "reason": "FIXME: should read from source: 'max out' scenario 80D: use TB.tax.L.d80"
- },
- {
-  "file": "static/t/pro-scenarios-page.js",
-  "literal": "50000",
-  "figure": "TB.tax.L.stdOld / TB.tax.L.nps1b / TB.tax.L.d80Senior / TB.tax.L.ttb",
-  "count": 2,
-  "reason": "FIXME: should read from source: 'max out' scenario 80CCD(1B) / senior 80D: use TB.tax.L"
+  "reason": "home-loan principal in the 'Buy a home' preset, an example amount (the 'max out' preset reads TB.tax.L.c80)"
  },
  {
   "file": "static/t/pro-tracker.js",
@@ -810,13 +705,6 @@
   "figure": "new-regime slab edge",
   "count": 1,
   "reason": "sample salaries for the brief, amounts not slab edges"
- },
- {
-  "file": "static/t/sd-tool.js",
-  "literal": "150000",
-  "figure": "TB.tax.L.c80",
-  "count": 1,
-  "reason": "FIXME: should read from source: 80C cap in the slip decoder: use TB.tax.L.c80"
  },
  {
   "file": "static/t/slab.js",
@@ -936,20 +824,6 @@
   "figure": "TB.tax.L.rebateOld",
   "count": 1,
   "reason": "FIXME: should read from source: old-regime rebate line: use TB.tax.L.rebateOld"
- },
- {
-  "file": "static/t/struct-optimiser.js",
-  "literal": "150000",
-  "figure": "TB.tax.L.c80",
-  "count": 1,
-  "reason": "FIXME: should read from source: 80C cap: use TB.tax.L.c80"
- },
- {
-  "file": "static/t/struct-payslip.js",
-  "literal": "150000",
-  "figure": "TB.tax.L.c80",
-  "count": 1,
-  "reason": "FIXME: should read from source: 80C cap: use TB.tax.L.c80"
  },
  {
   "file": "static/t/struct-payslip.js",

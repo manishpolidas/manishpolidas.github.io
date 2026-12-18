@@ -97,6 +97,10 @@
   {
    "name": "Corpus in today's money is smaller than the nominal corpus",
    "eval": "(function(){var x=TB.pro.retire({\"age\": 35, \"retAge\": 55, \"retEpfBal\": 500000});return (x.totalToday<x.total&&x.totalToday>0)||'got '+JSON.stringify([x.empty,x.epfEnd,x.npsEnd,x.ppfEnd,x.saving]);})()"
+  },
+  {
+   "name": "Own NPS over 50,000 counts under 80CCD(1) inside 80C (TB.tax.npsOwn): this year's old-regime tax is 9,360 lower with 80,000 than with 50,000",
+   "eval": "(function(){var b={ctc:2400000,basic:1200000,epfEr:21600,epf:21600,city:'metro',regime:'old',age:34,age:35,retAge:60};var a=TB.pro.retire(Object.assign({},b,{nps1b:50000})).rows[0],c=TB.pro.retire(Object.assign({},b,{nps1b:80000})).rows[0];return (a.taxOld-c.taxOld===9360&&c.claims-a.claims===30000)||'got '+[a.taxOld,c.taxOld,a.claims,c.claims];})()"
   }
- ]
+]
 }

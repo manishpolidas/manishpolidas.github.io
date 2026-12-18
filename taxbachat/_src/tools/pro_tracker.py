@@ -5,6 +5,7 @@ Scripts: static/t/pro-tracker.js (the sums, TB.pro.track) and static/t/pro-track
 
 VERIFIED = "2026-12-12"
 
+import config as C
 from tools._pro_steps import strip, CSS as STEPS_CSS
 
 CSS = (STEPS_CSS + ".tk-box{border-left:4px solid var(--rule);padding:.5rem .8rem;margin:.6rem 0;background:var(--face)}.tk-box h4{margin:0 0 .2rem}"
@@ -33,7 +34,7 @@ def tools(ui):
              + seg("city", "City", [("metro", "8 big cities"), ("other", "Elsewhere")], p="city") + fld("age", "Your age", "Years", "35", p="age")
              + seg("regime", "Regime you use now", [("best", "Cheaper"), ("new", "New"), ("old", "Old")], p="regime")
              + fld("d80self", "Health premium planned: you and family", "A year", "0") + fld("d80par", "Health premium planned: your parents", "A year", "0")
-             + chk("parSenior", "A parent is 60 or older") + fld("c80", "Other 80C planned", "A year, not your PF", "0") + fld("nps1b", "Own NPS planned (80CCD(1B))", "Up to ₹50,000", "0")
+             + chk("parSenior", "A parent is 60 or older") + fld("c80", "Other 80C planned", "A year, not your PF", "0") + fld("nps1b", "Own NPS planned (80CCD(1B))", "Over ₹50,000 counts under 80CCD(1), within the 80C limit", "0")
              + fld("homeInt", "Home-loan interest planned a year", "Your share", "0", p="home") + fld("homePrin", "Home-loan principal planned a year", "Your share", "0", p="prin"))
     )
     srcs = [
@@ -79,7 +80,7 @@ def tools(ui):
                 ("Why is nothing shown as behind in the new regime?", "Because 80C, 80D and 80CCD(1B) do not cut tax there, so a gap costs nothing in tax."),
             ])),
         ],
-        sources=srcs,
+        sources=srcs + [C.NPS_80CCE],
         verified=VERIFIED,
         assume="Information, not advice. A planning aid based on what you type and on this site’s own data. Check each figure with the Income Tax Department’s portal "
                "and your employer’s payroll, and see a chartered accountant before you act.",

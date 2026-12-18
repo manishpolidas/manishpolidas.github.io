@@ -89,10 +89,10 @@
         : "<p>The new regime leaves you with the lower tax" + (p.planOld.after > p.planNew.after ? " (" + M(p.planNew.after) + " against " + M(p.planOld.after) + " in the old regime even after investing)" : "") + ".</p>";
       var switchNote = p.regimeGap > 0 ? "<p class=\"pi-n\">Moving to the old regime costs " + M(p.regimeGap) + " more than staying put before any of the moves; the saving above is after that.</p>" : "";
 
-      var rmO = p.rooms.old;
+      var rmO = p.rooms.old, LT = TB.tax.L;
       var roomT = T.table({ head: ["Tax room, old regime", "Limit", "Left today"], rows: [
-        ["80C (with your PF, home-loan principal and other 80C)", 150000, rmO.c80], ["NPS, 80CCD(1B)", 50000, rmO.nps],
-        ["Employer NPS, 80CCD(2), 10% of basic", R(0.1 * o.basic), rmO.enps], ["Health cover, you", o.age >= 60 ? 50000 : 25000, rmO.d80s], ["Health cover, parents", o.parSenior ? 50000 : 25000, rmO.d80p]] });
+        ["80C (with your PF, home-loan principal and other 80C)", LT.c80, rmO.c80], ["NPS, 80CCD(1B)", LT.nps1b, rmO.nps],
+        ["Employer NPS, 80CCD(2), 10% of basic", R(0.1 * o.basic), rmO.enps], ["Health cover, you", o.age >= 60 ? LT.d80Senior : LT.d80, rmO.d80s], ["Health cover, parents", o.parSenior ? LT.d80Senior : LT.d80, rmO.d80p]] });
       var asm = T.table({ head: ["Option", "Assumed return a year", "Source"], rows: [["EPF and VPF", o.rate.epf + "%", "8.25% reported for 2025-26"], ["PPF", o.rate.ppf + "%", "Government rate in this site’s checks"],
         ["Sukanya Samriddhi", o.rate.ssy + "%", "Government rate in this site’s checks"], ["Tax-saver FD", o.rate.fd + "%", "Assumed; bank rates vary"],
         ["ELSS and equity funds", o.rate.elss + "%", "Assumed; not a promise"], ["NPS", o.rate.nps + "%", "Assumed; depends on the mix you pick"]] });

@@ -57,6 +57,10 @@
   {
    "name": "Words for amounts: 15 lakh, 5L and 25k parse to 15,00,000, 5,00,000 and 25,000",
    "eval": "(function(){var A=TB.pt.analyse(\"name,gross salary,basic,HRA received,rent,80C,80D,NPS employee,employer NPS,home loan interest,age,metro yes/no\\nK,15 lakh,6L,3l,0,0,25k,0,0,0,34,no\",'file');var r=A.records[0];if(!r)return 'no record; errors: '+JSON.stringify(A.errors);var bad=[];if(!(Math.abs(r.gross-1500000)<=1))bad.push('gross '+r.gross);if(!(Math.abs(r.basic-600000)<=1))bad.push('basic '+r.basic);if(!(Math.abs(r.hra-300000)<=1))bad.push('hra '+r.hra);if(!(Math.abs(r.d80-25000)<=1))bad.push('d80 '+r.d80);;return bad.length?bad.join('; '):true})()"
+  },
+  {
+   "name": "Employee NPS over 50,000 counts under 80CCD(1) inside 80C (TB.tax.npsOwn): 80,000 cuts old tax by 9,360 against 50,000, with a note; with no basic nothing spills and the cap note stays",
+   "eval": "(function(){var A=TB.pt.analyse(\"name,gross salary,basic,HRA received,rent,80C,80D,NPS employee,employer NPS,home loan interest,age,metro yes/no\\nK,2400000,1200000,0,0,21600,0,80000,0,0,34,no\\nJ,2400000,1200000,0,0,21600,0,50000,0,0,34,no\\nM,2400000,0,0,0,21600,0,80000,0,0,34,no\",'file');var k=A.records[0],j=A.records[1],m=A.records[2];return (j.oldTax-k.oldTax===9360&&k.c80===51600&&k.nps===50000&&/80CCD\\(1\\)/.test(k.notes.join())&&m.oldTax===j.oldTax&&/NPS capped at ₹50,000/.test(m.notes.join()))||JSON.stringify(A.records.map(function(r){return [r.oldTax,r.c80,r.nps,r.notes]}));})()"
   }
- ]
+]
 }

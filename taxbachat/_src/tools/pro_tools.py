@@ -2,6 +2,8 @@
 employee tax briefing pack. See _src/TOOLS.md."""
 import importlib
 
+import config as C
+
 CHECKED = "2026-12-10"
 EMBED = "embed/next-deadline/"
 
@@ -160,7 +162,7 @@ def bulk(ui):
          ["80C", "Provident fund, ELSS, life insurance and other 80C payments (section 123 of the 2025 Act). Capped at ₹1,50,000.", "Old regime"],
          ["80D", "Health insurance premium for self and family. Capped at ₹25,000, or ₹50,000 from age 60.", "Old regime"],
          ["parents 80D (optional)", "Optional column. Health insurance premium for the employee’s parents, a separate limit: ₹25,000, or ₹50,000 if a parent is 60 or older (add a “parent 60 or older yes/no” column). Without these columns nothing is claimed for parents.", "Old regime"],
-         ["NPS employee", "The employee’s own extra NPS contribution (80CCD(1B)). Capped at ₹50,000.", "Old regime"],
+         ["NPS employee", "The employee’s own NPS contribution: ₹50,000 under 80CCD(1B); more counts under 80CCD(1), up to 10% of basic, within the 80C limit.", "Old regime"],
          ["employer NPS", "Employer’s NPS contribution. Allowed up to 14% of basic in the new regime and 10% in the old.", "Both regimes"],
          ["home loan interest", "Interest on a home you live in. Capped at ₹2,00,000.", "Old regime"],
          ["age", "Age on 31 March 2027. Blank is treated as under 60.", "Old regime slabs and 80D"],
@@ -234,7 +236,8 @@ def bulk(ui):
               "person’s full income and the proofs they give, so confirm with a chartered accountant before you act.",
         sources=[("Income-tax Act, 2025 on India Code", "https://www.indiacode.nic.in/"),
                  ("Income Tax Department: Form 124 FAQs (declarations to the employer)", "https://www.incometaxindia.gov.in/documents/d/guest/form-124-faqs"),
-                 ("Income-tax Rules, 2026, rule 279: house rent allowance", "https://wm.incometaxindia.gov.in/web/guest/w/rule-279-1")],
+                 ("Income-tax Rules, 2026, rule 279: house rent allowance", "https://wm.incometaxindia.gov.in/web/guest/w/rule-279-1"),
+                 C.NPS_80CCE],
         verified=CHECKED,
     )]
 

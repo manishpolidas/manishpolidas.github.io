@@ -42,9 +42,12 @@
     var enpsNew = Math.min(enps, L.enpsNew * basic), enpsOld = Math.min(enps, L.enpsOld * basic);
     var nw = TB.tax.compute({ regime: "new", year: START, age: o.age, salary: Math.max(0, salary - enpsNew), other: other });
     var hraEx = o.rent > 0 && hra > 0 ? Math.max(0, Math.min(hra, o.rent - 0.1 * basic, (o.metro ? 0.5 : 0.4) * basic)) : 0;
-    var c80 = Math.min(L.c80, epf + Math.min(PPF_MAX, o.retPpf) + o.c80 + o.homePrin + (adj.c80 || 0));
+    // Your own NPS: TB.tax.npsOwn, the rule every page shares. Over ₹50,000 it counts under 80CCD(1), up to 10% of basic,
+    // inside the 80C limit.
+    var sp = TB.tax.npsOwn(o.nps1b + (adj.nps1b || 0), L.enpsOld * basic, epf + Math.min(PPF_MAX, o.retPpf) + o.c80 + o.homePrin + (adj.c80 || 0));
+    var c80 = sp.c80;
     var d80 = Math.min(o.d80self, o.age >= 60 ? L.d80Senior : L.d80) + Math.min(o.d80par, o.parSenior ? L.d80Senior : L.d80);
-    var nps = Math.min(L.nps1b, o.nps1b + (adj.nps1b || 0)), intr = Math.min(o.homeInt, L.home24b);
+    var nps = sp.b1, intr = Math.min(o.homeInt, L.home24b);
     var ded = c80 + d80 + nps;
     var od = TB.tax.compute({ regime: "old", year: START, age: o.age, salary: Math.max(0, salary - enpsOld - hraEx), hp: intr > 0 ? -intr : 0, other: other, dedOld: ded });
     var best = od.total < nw.total ? "old" : "new", used = force === "old" || force === "new" ? force : best;

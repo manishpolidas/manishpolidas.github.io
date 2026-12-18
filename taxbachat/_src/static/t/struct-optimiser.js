@@ -23,7 +23,7 @@
   function taxOf(c, rg, G, nps, eePF) {
     var o = { regime: rg, salary: Math.max(0, G) };
     var d = nps;
-    if (rg === "old") d += Math.min(150000, eePF + c.c80) + c.ded + Math.min(2500, c.pt);
+    if (rg === "old") d += Math.min(TB.tax.L.c80, eePF + c.c80) + c.ded + Math.min(2500, c.pt);
     o[rg === "old" ? "dedOld" : "dedNew"] = d;
     return TB.tax.compute(o);
   }

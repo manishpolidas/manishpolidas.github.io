@@ -106,6 +106,40 @@
     "n.count": 2,
     "n.tax0": 430872
    }
+  },
+  {
+   "name": "Own NPS over 50,000 counts under 80CCD(1) inside 80C (TB.tax.npsOwn): with 50,000 Today's old-regime tax is 5,09,122",
+   "in": {
+    "ctc": 2400000,
+    "basic": 1200000,
+    "epfEr": 21600,
+    "epf": 21600,
+    "city": "metro",
+    "regime": "old",
+    "sc1on": true,
+    "sc1bonusX": 100000,
+    "nps1b": 50000
+   },
+   "expect": {
+    "n.tax0": 509122
+   }
+  },
+  {
+   "name": "Own NPS of 80,000: the 30,000 over 50,000 counts under 80CCD(1), so Today's tax is 9,360 lower, 4,99,762",
+   "in": {
+    "ctc": 2400000,
+    "basic": 1200000,
+    "epfEr": 21600,
+    "epf": 21600,
+    "city": "metro",
+    "regime": "old",
+    "sc1on": true,
+    "sc1bonusX": 100000,
+    "nps1b": 80000
+   },
+   "expect": {
+    "n.tax0": 499762
+   }
   }
  ]
 }

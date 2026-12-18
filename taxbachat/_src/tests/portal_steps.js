@@ -28,6 +28,11 @@ const checks = [
   ["presumptive-tax-for-goods-vehicles", (h) => h.includes("company director") || "no ITR-4 bars"],
   ["presumptive-tax-calculator", (h) => h.includes("company director") || "no ITR-4 bars"],
   ["tax-audit-checker", (h) => h.includes("30 September 2026") || "no AY 2026-27 audit date"],
+  ["notice-explainer", (h) => h.includes("undisputed") || "no undisputed part"],
+  ["notice-explainer", (h) => h.includes("confirmed") || "no confirmed demand"],
+  ["notice-explainer", (h) => h.includes("5 MB") || "no 5 MB limit"],
+  ["notice-explainer", (h) => !h.includes("15 days from the date of the notice") || "defective card still says 15 days from the date"],
+  ["intimation-143-1-checker", (h) => h.includes("undisputed") || "no undisputed part"],
 ];
 let bad = 0;
 for (const [slug, fn] of checks) { const r = fn(read(slug)); if (r !== true) { bad++; console.log("FAIL", slug, r); } }

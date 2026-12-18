@@ -8,13 +8,15 @@ VERIFIED = "2026-12-09"
 PORTAL = "https://www.incometax.gov.in/iec/foportal/"
 EPROC = "https://www.incometax.gov.in/iec/foportal/help/respond-to-e-proceedings"
 EPROC_FAQ = "https://www.incometax.gov.in/iec/foportal/help/respond-to-e-proceedings-faq"
+DEMAND_FAQ = "https://www.incometax.gov.in/iec/foportal/help/respond-to-outstanding-demand-faq"
 RECT = "https://www.incometax.gov.in/iec/foportal/help/how-to-perform-rectification"
 REASS = "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/reassessment-proceedings"
 ACT = "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"
 
 SOURCES = [
     ("e-Proceedings FAQs (e-filing portal): notices you can answer, 15 days for a defective return, no edits after you submit", EPROC_FAQ),
-    ("e-Proceedings user manual (e-filing portal)", EPROC),
+    ("e-Proceedings user manual (e-filing portal): View Notice, Seek/View Adjournment, remarks up to 4,000 characters, 5 MB per attachment", EPROC),
+    ("Respond to Outstanding Demand FAQs (e-filing portal): disagree in full or part, pay the undisputed part, no response means the demand is confirmed", DEMAND_FAQ),
     ("Reassessment proceedings FAQs for the 2025 Act (e-filing portal): 148 is now 280, old-Act cases continue under the 1961 Act", REASS),
     ("Raise a rectification request (e-filing portal)", RECT),
     ("e-filing portal home page: Authenticate notice/order issued by ITD", PORTAL),
@@ -55,7 +57,9 @@ NOTICES = [
          deadline="Pay within 30 days of the notice date, or respond on the portal under Outstanding Demand. A response is allowed even after the 30 days, but interest runs until it is cleared.",
          steps=["Find the cause: compare the intimation with your return, Form 26AS and AIS (the intimation checker on this site does this).",
                 "If the demand is right, pay through e-Pay Tax and mark it paid.",
-                "If it is wrong, go to Pending Actions, then Response to Outstanding Demand, and choose Disagree, with reasons, or Partly agree.",
+                "If it is wrong, go to Pending Actions, then Response to Outstanding Demand, and choose Disagree with demand (in full or in part). Pick reasons from the list, or Others and type your own.",
+                "If you disagree with only part of it, pay the part you do not dispute.",
+                "If you do not respond, the demand is treated as confirmed: it is adjusted against a refund due to you, or shown as payable against your PAN.",
                 "If the cause is a processing mistake (missed TDS, an ignored challan), also file a rectification request under Services, then Rectification."],
          docs=["Return, intimation, Form 26AS, AIS", "Challans for tax you paid", "Form 130 (old Form 16) and TDS certificates"],
          ca="If the demand is large, involves a disallowed claim you want to defend, or has been pending for months.",
@@ -78,10 +82,12 @@ NOTICES = [
          kw="defective return 139(9) invalid return notice incomplete mismatch schedule balance sheet name pan",
          what="Your return has missing or inconsistent information, so the department says it is not a valid return yet. Common causes: TDS claimed but the income left out, gross income entered as nil while tax is paid, a name that does not match PAN, or no balance sheet for a business return.",
          level=3, why="Until fixed, the return may be treated as not filed: late fee, interest and loss of carry-forward can follow.",
-         deadline="15 days from the date of the notice, or the period the notice states. You can ask for more time (Seek Adjournment).",
+         deadline="The time given in the notice. The portal\u2019s e-Proceedings FAQ says 15 days from receiving the notice, or the time the notice specifies; the e-Proceedings user guide gives no number. You can ask for an extension.",
          steps=["Log in and go to Pending Actions, then e-Proceedings, and open the 139(9) notice.",
                 "Read the defect listed.",
+                "On the portal: Pending Actions, then e-Proceedings, then View Notice. Choose Agree and upload the corrected return (JSON), or Disagree and write why the defect is wrong.",
                 "Either correct the ITR online and submit, or, if the due date for filing has not passed, file a fresh or revised return.",
+                "Keep the Transaction ID shown after you submit.",
                 "Keep the acknowledgement of the corrected return and e-verify it."],
          docs=["Your return", "Form 26AS and AIS", "Form 130 or the books of account for a business return"],
          ca="If it concerns a business return, balance sheet or losses.",
@@ -145,7 +151,9 @@ NOTICES = [
          level=2, why="Interest of 1% a month runs on the unpaid amount.",
          deadline="Pay within 30 days of the notice, or respond on the portal. Some cases allow a stay while an appeal is pending; ask a CA.",
          steps=["Log in and open the demand under Pending Actions, then Response to Outstanding Demand.",
-                "Pick Agree and pay, Disagree, or Partly agree. For disagree, give the reason (for example, already paid, or demand is wrong).",
+                "Agree and pay, or choose Disagree with demand (in full or in part) and pick reasons from the list (Others if yours is not there), for example already paid.",
+                "If you disagree with only part of it, pay the undisputed part.",
+                "If you do not respond, the demand is treated as confirmed and may be adjusted against a refund or shown as payable against your PAN.",
                 "To pay, use e-Pay Tax with the challan type the demand needs.",
                 "If you think the order itself is wrong, appeal under 246A (new section 357) to the Commissioner (Appeals), usually within 30 days of the order."],
          docs=["The notice and the order behind it", "Challans of payments already made", "Form 26AS"],
@@ -284,6 +292,10 @@ def tools(ui):
             ("How notices reach you", ui.bullets([
                 "Notices appear on the e-filing portal under <b>Pending Actions, then e-Proceedings</b>, and are emailed and texted to your registered contacts. Check there first.",
                 "You can answer online. You need not visit an office. You can also add a chartered accountant as your representative on the portal.",
+                "To reply: Pending Actions, then e-Proceedings, then View Notice. For a notice from an Assessing Officer you can also choose Seek/View Adjournment.",
+                "For a defective return notice under 139(9): Agree and upload the corrected return, or Disagree and give the reason.",
+                "For other notices you can send a partial response (in more than one go) or a full response, with written remarks up to 4,000 characters and attachments of up to 5 MB each.",
+                "Note the Transaction ID shown after you submit.",
                 "You cannot edit a response after submitting it, so keep your documents ready before you start.",
                 "Ask for more time under Seek Adjournment before the date, not after."])),
             ("Spotting a fake notice", fake_html + f'<p>Authenticate a notice on the <a href="{PORTAL}" rel="noopener">e-filing portal</a>, under Authenticate notice/order issued by ITD. Never pay through a link in a message.</p>'),
@@ -355,7 +367,7 @@ def tools(ui):
                 ("Rectification", "Under Services, then Rectification on the portal, to fix a mistake that is clear from the record. The department has six months to decide. Time limit: four years from the end of the financial year of the order."),
                 ("Revised return", "Used when you want to change figures yourself and the time to revise has not passed."),
                 ("Updated return", "Used to add income you left out, with extra tax. It is not for claiming a refund."),
-                ("Reply to an outstanding demand", "Pending Actions, then Response to Outstanding Demand: agree and pay, disagree with reasons, or partly agree."),
+                ("Reply to an outstanding demand", "Pending Actions, then Response to Outstanding Demand: agree and pay, or disagree in full or in part with reasons from a list (Others allowed). Pay the undisputed part. With no response the demand is confirmed and may be adjusted against a refund or shown as payable against your PAN."),
                 ("Grievance", "Use the portal’s grievance service if nothing moves."),
             ])),
             ("Example", "<p>Your return shows total income ₹10,50,000 and taxes paid ₹60,000. The intimation shows deductions ₹50,000 lower, total income ₹11,00,000 and taxes paid ₹40,000. The checker flags deductions down ₹50,000, income up ₹50,000 and credit down ₹20,000, which usually means the deduction was restricted and ₹20,000 of TDS is missing from Form 26AS.</p>"),

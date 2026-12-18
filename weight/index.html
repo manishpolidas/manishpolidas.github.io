@@ -12,6 +12,13 @@
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <link rel="manifest" href="./manifest.webmanifest">
+<script>
+  // Apply the saved theme before first paint so there is no flash.
+  try {
+    var t = localStorage.getItem('weightlog.v1.theme');
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+  } catch (_) {}
+</script>
 <style>
   :root {
     color-scheme: light;
@@ -35,8 +42,9 @@
     --radius: 12px;
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
+  /* Theme: "auto" (no data-theme) follows the system; data-theme="light" or "dark" overrides it. */
   @media (prefers-color-scheme: dark) {
-    :root {
+    :root:where(:not([data-theme="light"])) {
       color-scheme: dark;
       --page: #0b0b0b;
       --surface: #191919;
@@ -50,6 +58,20 @@
       --series-2: #e76624;
       --good-text: #53c556;
     }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --page: #0b0b0b;
+    --surface: #191919;
+    --text: #efefef;
+    --text-2: #9c9c9c;
+    --grid: #303030;
+    --axis: #474747;
+    --border: rgba(255, 255, 255, 0.10);
+    --accent-wash: rgba(51, 140, 237, 0.14);
+    --series-1: #338ced;
+    --series-2: #e76624;
+    --good-text: #53c556;
   }
 
   * { box-sizing: border-box; }
@@ -68,6 +90,13 @@
   }
   header.top h1 { font-size: 20px; margin: 0; font-weight: 650; }
   header.top p { margin: 2px 0 0; color: var(--text-2); font-size: 13px; }
+  .theme-seg { flex: none; }
+  .theme-seg button { display: inline-flex; align-items: center; gap: 5px; }
+  .theme-seg svg { width: 15px; height: 15px; flex: none; }
+  @media (max-width: 520px) {
+    .theme-seg .t-label { display: none; }
+    .theme-seg button { padding: 6px 8px; }
+  }
 
   nav.tabs {
     display: flex; gap: 4px; padding: 4px; border-radius: 10px;
@@ -240,6 +269,20 @@
     <div>
       <h1>Weight gain tracker</h1>
       <p id="subtitle">Slow, steady gain</p>
+    </div>
+    <div class="seg theme-seg" role="group" aria-label="Theme" id="themeSeg">
+      <button type="button" data-mode="auto" title="Auto: follow your device" aria-label="Auto theme (follow device)">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg>
+        <span class="t-label">Auto</span>
+      </button>
+      <button type="button" data-mode="light" title="Light" aria-label="Light theme">
+        <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3.05 3.05l1.06 1.06M11.89 11.89l1.06 1.06M3.05 12.95l1.06-1.06M11.89 4.11l1.06-1.06"/></svg>
+        <span class="t-label">Light</span>
+      </button>
+      <button type="button" data-mode="dark" title="Dark" aria-label="Dark theme">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.75 5.75 0 1 1 6.4 2.5a4.6 4.6 0 0 0 7.1 7.1z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <span class="t-label">Dark</span>
+      </button>
     </div>
   </header>
 
@@ -1296,6 +1339,25 @@
     save(); resetForm(); renderAll(); toast('All data deleted');
   });
 
+  // ---------- Theme ----------
+  const THEME_KEY = KEY + '.theme';
+  function applyTheme(mode) {
+    const m = mode === 'light' || mode === 'dark' ? mode : 'auto';
+    if (m === 'auto') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', m);
+    $$('#themeSeg button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === m)));
+  }
+  $('#themeSeg').addEventListener('click', (ev) => {
+    const b = ev.target.closest('button[data-mode]'); if (!b) return;
+    const m = b.dataset.mode;
+    try {
+      if (m === 'auto') localStorage.removeItem(THEME_KEY);
+      else localStorage.setItem(THEME_KEY, m);
+    } catch (_) { /* storage blocked: theme still applies for this visit */ }
+    applyTheme(m);
+  });
+  try { applyTheme(localStorage.getItem(THEME_KEY)); } catch (_) { applyTheme('auto'); }
+
   // ---------- Tabs ----------
   function showTab() {
     const name = (location.hash || '#track').slice(1);
@@ -1313,7 +1375,10 @@
   showTab();
 
   // Data saved in other tabs
-  window.addEventListener('storage', (ev) => { if (ev.key === KEY) { state = load(); renderAll(); } });
+  window.addEventListener('storage', (ev) => {
+    if (ev.key === KEY) { state = load(); renderAll(); }
+    else if (ev.key === THEME_KEY) applyTheme(ev.newValue);
+  });
 
   // Offline + installable
   if ('serviceWorker' in navigator && location.protocol === 'https:') {

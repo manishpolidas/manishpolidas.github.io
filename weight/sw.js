@@ -1,6 +1,6 @@
 /* Weight tracker service worker: offline app shell. All data lives in localStorage,
    so nothing here touches weigh-ins. Bump CACHE when the shell changes. */
-const CACHE = 'weight-v1';
+const CACHE = 'weight-v2';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png'];
 
 self.addEventListener('install', (e) => {

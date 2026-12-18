@@ -568,7 +568,8 @@
       linkMode = true;
       var ln = D.createElement("p");
       ln.id = "tlinknote"; ln.className = "plate small"; ln.setAttribute("role", "status");
-      ln.innerHTML = 'These figures came from a link, so they are not saved and your own saved figures are untouched. <button type="button" class="lnk" id="tlinkkeep">Keep these</button>';
+      ln.innerHTML = (P.get("sample") === "1" ? '<b>Sample numbers — replace with yours.</b> They are not saved' : 'These figures came from a link, so they are not saved')
+        + ' and your own saved figures are untouched. <button type="button" class="lnk" id="tlinkkeep">Keep these</button>';
       form.parentNode.insertBefore(ln, form);
       ln.querySelector("button").addEventListener("click", function () {
         linkMode = false; replaceAll = true; ln.remove();

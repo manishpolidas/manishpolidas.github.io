@@ -317,6 +317,7 @@ def _rentbuy(ui):
          ["Ahead by", "", "₹33.9 lakh"]])
     return dict(
         slug="rent-vs-buy-calculator",
+        next=[("home-loan-tax-calculator", "Tax benefit on the home loan"), ("emi-calculator", "Work out the EMI")],
         group="money",
         order=14,
         name="Rent vs buy calculator",

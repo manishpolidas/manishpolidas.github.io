@@ -64,6 +64,7 @@ def tools(ui):
               fld("oi", "IGST", "Balance in your electronic credit ledger", "0") + fld("oc", "CGST", "", "0") + fld("os", "SGST", "", "0")))
     itc = dict(
         slug="gst-itc-calculator", group="business", order=40,
+        next=[("gst-due-dates", "When to file and pay"), ("e-invoice-e-way-bill-checker", "E-invoice and e-way bill")],
         name="GST input tax credit and cash to pay calculator",
         blurb="For one month: output tax, credit from GSTR-2B, blocked credit, reversals, the set-off order and the cash left to pay under each head.",
         keywords=["itc", "input tax credit", "gstr-3b", "set off", "17(5)", "blocked credit", "rule 42", "rule 43", "180 days", "gstr-2b", "cash ledger"],
@@ -126,6 +127,7 @@ def tools(ui):
          ["Tax paid late", "Interest at 18% a year", "", "24% a year on credit wrongly claimed and used"]])
     due = dict(
         slug="gst-due-dates", group="business", order=45,
+        next=[("gst-itc-calculator", "Work out input tax credit"), ("advance-tax-calculator", "Advance tax on your income")],
         name="GST due dates 2026-27",
         blurb="Your GST return calendar for tax year 2026-27 by taxpayer type and state, the next due date, late fees and a calendar file.",
         keywords=["gstr-1", "gstr-3b", "qrmp", "iff", "cmp-08", "gstr-4", "gstr-9", "gstr-9c", "itc-04", "gstr-7", "gstr-8", "late fee", "due date"],
@@ -180,6 +182,7 @@ def tools(ui):
              + chk("exg", "On the exempt goods list", "Such as some fresh produce, or goods moved in hand carts")))
     ei = dict(
         slug="e-invoice-e-way-bill-checker", group="business", order=50,
+        next=[("gst-due-dates", "GST due dates"), ("gst-itc-calculator", "Work out input tax credit")],
         name="E-invoice and e-way bill checker",
         blurb="Do you need e-invoices (turnover above ₹5 crore), an e-way bill (consignment above ₹50,000) and how many days the bill stays valid.",
         keywords=["e-invoice", "irn", "e-way bill", "ewb", "50000", "5 crore", "30 days", "validity", "200 km"],
@@ -228,6 +231,7 @@ def tools(ui):
              + fld("rate", "IGST rate", "", "18", dec=True, val="18")))
     ex = dict(
         slug="gst-export-checker", group="business", order=55,
+        next=[("gst-itc-calculator", "Work out input tax credit"), ("gst-due-dates", "GST due dates")],
         name="GST export checker",
         blurb="Is your service an export under the IGST Act, LUT or IGST with a refund, the papers to keep, and a note on goods.",
         keywords=["export of services", "lut", "rfd-11", "zero rated", "firc", "freelancer", "igst refund", "foreign client"],

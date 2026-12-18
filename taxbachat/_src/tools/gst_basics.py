@@ -63,6 +63,7 @@ def tools(ui):
         "<b>1.5% and 0.25%</b>: cut and polished diamonds, and rough diamonds."])
     c = dict(
         slug="gst-calculator", group="business", order=10,
+        next=[("gst-registration-checker", "Do you need GST registration?"), ("gst-composition-calculator", "Composition scheme or regular?")],
         name="GST calculator",
         blurb="Add GST to a price or take it out of a GST-inclusive price, split into CGST, SGST or IGST, with several items at their own rates.",
         keywords=["gst", "cgst", "sgst", "igst", "reverse gst", "inclusive", "exclusive", "tax invoice", "18%", "5%"],
@@ -131,6 +132,7 @@ def tools(ui):
     )
     r = dict(
         slug="gst-registration-checker", group="business", order=11,
+        next=[("gst-composition-calculator", "Composition scheme or regular?"), ("gst-due-dates", "GST due dates")],
         name="GST registration checker",
         blurb="Must you register for GST? Your turnover, state, kind of sales and the compulsory cases, with what registration changes.",
         keywords=["gst registration", "threshold", "40 lakh", "20 lakh", "e-commerce", "voluntary", "gstin", "reverse charge", "casual"],
@@ -193,6 +195,7 @@ def tools(ui):
     )
     m = dict(
         slug="gst-composition-calculator", group="business", order=12,
+        next=[("gst-registration-checker", "Do you need GST registration?"), ("presumptive-tax-calculator", "Income tax on your turnover")],
         name="GST composition scheme calculator",
         blurb="Can you use the composition scheme, and does it cost less than regular GST for your sales and purchases?",
         keywords=["composition", "cmp-08", "gstr-4", "1.5 crore", "bill of supply", "restaurant 5%", "6% services"],

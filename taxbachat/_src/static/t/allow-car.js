@@ -61,6 +61,7 @@
         (t ? "In the " + A.name(rg) + " it costs you " + M(t.cost) + " in tax, " + T.pct(t.cost / V, 1) + " of the value." : "Add your salary to see the tax it costs.") : why;
       var hint = "";
       if (t && v.k) hint = t.gain > 0 ? "<b>The company car saves you " + M(t.gain) + " a year.</b> Taking the " + M(v.k) + " car budget as salary would cost " + M(t.cash) + " in tax; with the car you are taxed on " + M(V) + " instead, costing " + M(t.cost) + "." :
+        t.gain < 0 ? "<b>Salary is cheaper here.</b> Taking the " + M(v.k) + " as salary costs " + M(t.cash) + " in tax against " + M(t.cost) + " for the car: the car costs you " + M(-t.gain) + " more in tax a year." :
         "<b>Salary costs no more here.</b> Taking the " + M(v.k) + " as salary costs " + M(t.cash) + " in tax against " + M(t.cost) + " for the car.";
       else if (V && per) hint = "<b>Compare it with salary.</b> Enter what the car costs your employer a year (lease, fuel, upkeep, insurance, driver) to see the tax you save over taking that money as salary.";
       if (own === "emp" && use !== "off" && !why) hint += (hint ? " " : "") + "Leaving the job, or buying the car at the end of a lease, can bring its own tax: ask your employer for the lease terms.";
@@ -72,10 +73,10 @@
           { label: "Take it as salary: tax a year", value: t.cash, win: t.cash < t.cost, rows: [["Taxed on", v.k]] }
         ] : null,
         rows: [["Taxable value for the year", V], per ? ["A month", per] : null, t ? ["Tax it costs you", t.cost] : null,
-          t ? ["Your tax without the car", t.t0] : null, t ? ["Your tax with it", t.t1] : null, t && v.k ? ["Tax saved over taking it as salary", t.gain] : null],
+          t ? ["Your tax without the car", t.t0] : null, t ? ["Your tax with it", t.t1] : null, t && v.k ? (t.gain < 0 ? ["Extra tax over taking it as salary", -t.gain] : ["Tax saved over taking it as salary", t.gain]) : null],
         hint: hint,
         work: how.concat(t ? [["Your tax without the car", A.name(rg), t.t0], ["Your tax with it", "", t.t1], ["Tax the car costs", "", t.cost]] : [],
-          t && v.k ? [["Tax if paid as salary instead", M(v.k) + " more salary", t.cash], ["Saved with the car", "", t.gain]] : []),
+          t && v.k ? [["Tax if paid as salary instead", M(v.k) + " more salary", t.cash], t.gain < 0 ? ["Extra tax with the car", "", -t.gain] : ["Saved with the car", "", t.gain]] : []),
         notes: ["The car is taxed the same way in both regimes.",
           why && V === 0 ? why : "These are the values in rule 15 of the Income-tax Rules, 2026, from 1 April 2026. An electric car counts with cars up to 1.6 litres."],
         n: { value: V, month: per, cost: t ? t.cost : 0, cash: t && v.k ? t.cash : 0, gain: t && v.k ? t.gain : 0 },

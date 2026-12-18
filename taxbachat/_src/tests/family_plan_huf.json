@@ -17,6 +17,9 @@
     {"name": "Senior member lifts 80D to ₹50,000: ₹8L interest − 1.5L − 50,000 = 6L: 12,500 + 20,000 = 32,500 +4% = 33,800; without senior the cap is 25,000 and tax 39,000",
      "in": {"oth": 800000, "c80": 150000, "d80": 50000, "sr": true, "k_inc": 2400000, "k_reg": "new"}, "expect": {"n.hufOld": 33800}},
     {"name": "Same without a senior member: 80D capped at ₹25,000: 6.25L: 12,500 + 25,000 = 37,500 +4% = 39,000",
-     "in": {"oth": 800000, "c80": 150000, "d80": 50000, "sr": false, "k_inc": 2400000, "k_reg": "new"}, "expect": {"n.hufOld": 39000}}
+     "in": {"oth": 800000, "c80": 150000, "d80": 50000, "sr": false, "k_inc": 2400000, "k_reg": "new"}, "expect": {"n.hufOld": 39000}},
+    {"name": "Karta's income 0: the HUF pays 4,940 (old regime) and the karta would pay nil, so the HUF costs 4,940 more: worded as extra tax, never a negative saving",
+     "in": {"rent": 600000, "oth": 100000, "c80": 150000, "d80": 25000, "k_inc": 0, "k_reg": "new"},
+     "expect": {"n.huf": 4940, "n.karta": 0, "n.saving": -4940, "sub": "~HUF costs ₹4,940 more", "rows.2.0": "Extra tax with the HUF", "rows.2.1": 4940, "share": "~costs ₹4,940 more"}}
   ]
 }

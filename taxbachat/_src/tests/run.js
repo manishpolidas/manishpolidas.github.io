@@ -34,6 +34,8 @@ const at = (o, p) => p.split(".").reduce((x, k) => (x == null ? undefined : x[k]
     const r0 = await page.goto(base + spec.page, { waitUntil: "load" });
     if (!r0 || r0.status() !== 200) { console.log("FAIL " + f + ": " + spec.page + " didn't load"); fail++; await page.close(); continue; }
     await page.waitForTimeout(100);
+    // The Ask page fetches its calculator list (tools.json) after load: wait for it, so answers can link calculators.
+    await page.waitForFunction(() => !(window.TB && TB.ask) || TB.ask.toolsReady, null, { timeout: 5000 }).catch(() => {});
     for (const c of spec.cases) {
       const out = await page.evaluate(async ([fn, c]) => {
         try {

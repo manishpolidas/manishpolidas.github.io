@@ -9,7 +9,7 @@
        tax:    null or the sum worked out with TB.tax in both regimes (see taxFor)
    TB.ask.normalise(text), TB.ask.terms(text), TB.ask.extract(text), TB.ask.prompt(text, result)
 
-   Reads its content from the page's JSON data (built by tools/assistant.py). Nothing here makes a network request. */
+   Reads its content from the page's JSON data (built by tools/assistant.py). The only network request is for the site's own tools.json. */
 (function () {
   var TB = window.TB;
   if (!TB) return;
@@ -190,13 +190,31 @@
   }
 
   var BR = DATA.breaks || [], TL = DATA.tools || [], QA = DATA.qa || [];
+  // Calculators: tools.json, fetched once (same site; the service worker keeps it for offline use). Until it arrives, answers
+  // come from the breaks and questions only, and a "tb-ask-tools" event on document says when calculators can be linked.
+  var toolsReady = false;
+  function toolsDone() { toolsReady = true; if (TB.ask) TB.ask.toolsReady = true; try { document.dispatchEvent(new Event("tb-ask-tools")); } catch (e) {} }
+  if (DATA.tj && window.fetch) {
+    fetch(DATA.tj, { headers: { Accept: "application/json" } }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (!j || !Array.isArray(j.tools)) return toolsDone();
+      var have = {}, list = [];
+      j.tools.forEach(function (t) {
+        if (!t || typeof t.slug !== "string" || have[t.slug]) return;
+        have[t.slug] = 1;
+        list.push({ s: t.slug, n: String(t.name || ""), b: String(t.blurb || ""), k: (Array.isArray(t.keywords) ? t.keywords : []).join(" "), g: String(t.group || "") });
+      });
+      TL.forEach(function (t) { if (!have[t.s]) list.push(t); });
+      TL = list; built = false; vocab = {}; fixCache = {}; BYSLUG = {}; TLSLUG = {};
+      toolsDone();
+    }).catch(function () { toolsDone(); });
+  } else toolsReady = true;
   // The search index is built the first time it is needed (a question, or the idle warm-up), not while the page loads.
   var brIx, tlIx, qaIx, BYSLUG = {}, TLSLUG = {}, vocabList = [], built = false;
   function ready() {
     if (built) return;
     built = true;
     brIx = index(BR.map(function (b) {
-    var d = doc([[b.n, 3], [b.x, 2], [(b.o || "") + " " + (b.w || ""), 3, 0, 1], [b.l, 1], [b.h || "", 1], [b.t, 1], [b.c || "", 1]]);
+    var d = doc([[b.n, 3], [b.x || "", 2], [(b.o || "") + " " + (b.w || ""), 3, 0, 1], [b.l, 1], [b.h || "", 1], [b.t, 1], [b.c || "", 1]]);
     d.item = b; return d;
   }));
     tlIx = index(TL.map(function (t) {
@@ -616,6 +634,7 @@
     qa: function (id) { for (var i = 0; i < QA.length; i++) if (QA[i].id === id) return QA[i]; return null; },
     brk: function (slug) { ready(); return BYSLUG[slug] || null; },
     tool: function (slug) { ready(); return TLSLUG[slug] || null; },
+    toolsReady: toolsReady,
     warm: ready
   };
 })();

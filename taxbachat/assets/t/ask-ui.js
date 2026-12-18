@@ -113,8 +113,15 @@
     return h;
   }
 
+  // An answer worked out before the calculator list arrived is worked out again once it does, so its calculator links appear.
+  var early = [];
+  if (!A.toolsReady) D.addEventListener("tb-ask-tools", function () {
+    early.forEach(function (x) { if (x.sec.isConnected) x.sec.querySelector(".ask-a").innerHTML = render(A.answer(x.q)); });
+    early = [];
+  });
   function turn(q, animate) {
     var res = A.answer(q), sec = D.createElement("section");
+    if (!A.toolsReady) early.push({ q: q, sec: sec });
     sec.className = "ask-turn";
     sec.innerHTML = '<p class="ask-q"><span class="ask-sr">You asked: </span>' + esc(q) + '</p><div class="plate ask-a">' + render(res) + "</div>";
     log.appendChild(sec);

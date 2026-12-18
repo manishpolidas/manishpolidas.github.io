@@ -2,8 +2,14 @@
 (function () {
   var D = document, TB = window.TB;
   var $ = function (id) { return D.getElementById(id); };
-  var all = JSON.parse(($("tb-hub") || {}).textContent || "[]"), by = Object.create(null);
-  all.forEach(function (e) { by[e.slug] = e; });
+  // The list comes from the cards already on the page: name, blurb and link from each card, extra search words from data-k.
+  var by = Object.create(null), cardsAll = [].slice.call(D.querySelectorAll(".tgrp .tcards a[data-s]"));
+  var txt = function (a, sel) { var x = a.querySelector(sel); return x ? x.textContent : ""; };
+  cardsAll.forEach(function (a) {
+    var e = { slug: a.getAttribute("data-s"), name: txt(a, "b"), blurb: txt(a, "span"), url: a.getAttribute("href") };
+    a._k = (e.name + " " + e.blurb + " " + (a.getAttribute("data-k") || "")).toLowerCase();
+    if (!by[e.slug]) by[e.slug] = e;
+  });
   var get = function (k, d) {
     try {
       var v = JSON.parse(localStorage.getItem(k) || d), w = JSON.parse(d);
@@ -43,7 +49,7 @@
     D.querySelectorAll(".tgrp").forEach(function (g) {
       var n = 0;
       g.querySelectorAll(".tcards a").forEach(function (a) {
-        var k = a.getAttribute("data-k") || "", kl = loose(k);
+        var k = a._k || "", kl = a._kl || (a._kl = loose(k));
         // each word may be a little misspelt (a missing last letter or two on a long word), and punctuation is ignored
         var hit = words.every(function (w) {
           return (SYN[w] || [w]).some(function (x) { return k.indexOf(x) >= 0 || kl.indexOf(x) >= 0 || (x.length >= 6 && k.indexOf(x.slice(0, -2)) >= 0); });

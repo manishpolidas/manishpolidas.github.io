@@ -1925,6 +1925,7 @@ def load_tools():
 TOOLS = load_tools()
 TOOLBY = {t["slug"]: t for t in TOOLS}
 UI.TOOLS = TOOLS
+UI.HUB_SLUGS = {p["slug"] for p in PINNED} | {t["slug"] for t in TOOLS}  # every calculator in tools.json
 
 
 def hub_entries():
@@ -2001,10 +2002,24 @@ def build_tool(t):
          head=HIU.alts(t["slug"]) if t["slug"] in HIU.SLUGS else "")
 
 
+def extra_keys(e):
+    """Search words for a card that its name and blurb do not already contain (hub.js searches the card text too)."""
+    seen = (e["name"] + " " + e["blurb"]).lower()
+    ks = []
+    for k in e.get("keywords", []):
+        k = k.lower()
+        if k not in seen:
+            ks.append(k)
+            seen += " " + k
+    return " ".join(ks)
+
+
 def cards(entries):
-    return '<div class="tcards">' + "".join(
-        f'<a href="{e["url"]}" data-s="{e["slug"]}" data-k="{E((e["name"] + " " + e["blurb"] + " " + " ".join(e.get("keywords", []))).lower())}">'
-        f'<b>{E(e["name"])}</b><span>{E(e["blurb"])}</span></a>' for e in entries) + "</div>"
+    def one(e):
+        k = extra_keys(e)
+        return (f'<a href="{e["url"]}" data-s="{e["slug"]}"' + (f' data-k="{E(k)}"' if k else "") + '>'
+                f'<b>{E(e["name"])}</b><span>{E(e["blurb"])}</span></a>')
+    return '<div class="tcards">' + "".join(one(e) for e in entries) + "</div>"
 
 
 def build_tools():
@@ -2032,7 +2047,6 @@ def build_tools():
         f'<div class="tcards" id="trecl"></div></section>'
         f'<p class="none" id="tnone" hidden>No calculator matches that. Try fewer words.</p>'
         f'{"".join(secs)}</article></main>'
-        f'<script type="application/json" id="tb-hub">{jdump([dict(slug=e["slug"], name=e["name"], blurb=e["blurb"], url=e["url"]) for e in E_])}</script>'
     )
     page("calculators/", f"Tax calculators for India, {C.TAX_YEAR} | {C.SITE_NAME}",
          f"{n} free income-tax, GST and money calculators for tax year {C.TAX_YEAR}: salary, HRA, capital gains, "

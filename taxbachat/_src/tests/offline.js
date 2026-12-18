@@ -31,7 +31,7 @@ const SITE = path.resolve(__dirname, "../..");
   const page = await ctx.newPage();
   const outside = [];
   page.on("request", (r) => { if (!r.url().startsWith(origin) && !r.url().startsWith("data:")) outside.push(r.url()); });
-  const pages = ["", "calculators/", "old-vs-new/"];
+  const pages = ["", "calculators/", "old-vs-new/", "ask/"];
   for (const rel of pages) {
     await page.goto(base + rel, { waitUntil: "load" });
     await page.evaluate(() => navigator.serviceWorker.ready.then(() => 1));
@@ -68,6 +68,11 @@ const SITE = path.resolve(__dirname, "../..");
   // The home page script still runs offline (saved scripts).
   await page.goto(base + "calculators/", { waitUntil: "load" });
   ok(await page.evaluate(() => !!(window.TB && TB.pwa)), "site.js did not run offline");
+  // Ask, offline: its calculator list (tools.json) comes from the saved copy, so it still finds a calculator.
+  await page.goto(base + "ask/", { waitUntil: "load" });
+  await page.waitForFunction(() => window.TB && TB.ask && TB.ask.toolsReady, null, { timeout: 8000 }).catch(() => {});
+  const askT = await page.evaluate(() => TB.ask.answer("gratuity calculator").tools.map((t) => t.slug).join(" ")).catch((e) => "err " + e.message);
+  ok(/gratuity/.test(askT), "Ask offline found no gratuity calculator: " + askT);
   await ctx.setOffline(false);
   ok(!outside.length, "requests to other origins: " + outside.join(" "));
   // New cache name replaces old ones: an old cache is deleted on activate.
@@ -95,5 +100,5 @@ const SITE = path.resolve(__dirname, "../..");
   ok(names.filter((n) => n.indexOf("tb-") === 0).length >= 1, "no cache");
   await browser.close(); srv.close();
   if (bad.length) { console.log("FAIL offline\n  " + bad.join("\n  ")); process.exit(1); }
-  console.log("offline: ok (manifest, worker scope, 3 pages reload offline, unvisited page shows the offline page)");
+  console.log("offline: ok (manifest, worker scope, 4 pages reload offline, Ask finds a calculator offline, unvisited page shows the offline page)");
 })();

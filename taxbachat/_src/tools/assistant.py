@@ -962,12 +962,17 @@ def _index(ui):
     for b in ui.BR:
         who = " ".join(C.WHO[w][0] for w in b["who"])
         dl = C.DEADLINES.get(b["dl"])
-        out.append(dict(
+        # Empty or zero fields are left out (ask-core.js and ask-ui.js read a missing one as empty) to keep the page small.
+        out.append(_lean(dict(
             s=b["slug"], n=b["name"], l=b["line"], t=C.TOPICS[b["topic"]][0], r=b["regime"], u=b["upto"] or 0,
             b=b["basis"], d=(dl["label"] if dl else ""), o=b["old"], w=b["new"],
             x=(ALIAS.get(b["slug"], "") + " " + b.get("short", "")).strip(), h=who, e=1 if b.get("status") == "ended" else 0,
-            c=(b.get("changed") or "") if b.get("newflag") else ""))
+            c=(b.get("changed") or "") if b.get("newflag") else ""), ("u", "d", "x", "h", "e", "c")))
     return out
+
+
+def _lean(d, opt):
+    return {k: v for k, v in d.items() if k not in opt or v}
 
 
 def _tools(ui):
@@ -1013,7 +1018,9 @@ def _data(ui):
     for c in CHIPS:
         assert c in ids, c
     return _curly(dict(
-        year=ui.TAX_YEAR, updated=ui.C.UPDATED_WORDS, breaks=breaks, tools=tools, qa=qa, chips=CHIPS,
+        # Calculators come from tools.json (fetched by ask-core.js, saved offline by sw.js); only ones missing from it go in the page.
+        year=ui.TAX_YEAR, updated=ui.C.UPDATED_WORDS, breaks=breaks, tools=[t for t in tools if t["s"] not in ui.HUB_SLUGS],
+        tj=ui.C.BASE + "tools.json", qa=qa, chips=CHIPS,
         pages={k: v for k, v in PAGES.items()}, nb=len(breaks)))
 
 

@@ -1,0 +1,70 @@
+{
+ "index.html": {
+  "raw": 273408,
+  "gz": 53248
+ },
+ "ask/index.html": {
+  "raw": 218112,
+  "gz": 60416
+ },
+ "tax-saving-plan/index.html": {
+  "raw": 144384,
+  "gz": 41984
+ },
+ "calculators/index.html": {
+  "raw": 123904,
+  "gz": 31744
+ },
+ "tips/index.html": {
+  "raw": 111616,
+  "gz": 22528
+ },
+ "my/index.html": {
+  "raw": 108544,
+  "gz": 31744
+ },
+ "myths/index.html": {
+  "raw": 90112,
+  "gz": 20480
+ },
+ "income-heads-finder/index.html": {
+  "raw": 84992,
+  "gz": 22528
+ },
+ "calendar/index.html": {
+  "raw": 77824,
+  "gz": 14336
+ },
+ "all/index.html": {
+  "raw": 75776,
+  "gz": 22528
+ },
+ "missing-tax-benefits/index.html": {
+  "raw": 74752,
+  "gz": 21504
+ },
+ "deduction-checker/index.html": {
+  "raw": 72704,
+  "gz": 20480
+ },
+ "assets/hi.js": {
+  "raw": 147456,
+  "gz": 34816
+ },
+ "assets/site.css": {
+  "raw": 153600,
+  "gz": 27648
+ },
+ "assets/t/adv-core.js": {
+  "raw": 80896,
+  "gz": 26624
+ },
+ "assets/t/my-core.js": {
+  "raw": 57344,
+  "gz": 19456
+ },
+ "assets/t/my-page.js": {
+  "raw": 68608,
+  "gz": 19456
+ }
+}

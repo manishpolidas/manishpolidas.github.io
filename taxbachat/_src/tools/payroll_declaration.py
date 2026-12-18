@@ -11,7 +11,8 @@ S392 = ("Income-tax Act, 2025, section 392: tax deducted from salary", "https://
 RULES = ("Income-tax Rules, 2026: Notification No. 22/2026, G.S.R. 198(E), 20 March 2026",
          "https://www.incometaxindia.gov.in/w/notification-no.-22/2026-f.-no.-370142/41/2025-tpl-/-g.s.r.-198-e-")
 R279 = ("Rule 279: HRA limits for Schedule III item 11", "https://www.incometaxindia.gov.in/w/rule-279-1")
-EFILE = ("e-Filing portal: salaried individuals, deductions and house property loss",
+EFILE = ("e-Filing portal: salaried individuals, deductions and house property loss (80C, 80CCC and 80CCD(1) share one "
+         "₹1,50,000 limit; 80CCD(1B) adds up to ₹50,000 for NPS)",
          "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1")
 
 CSS = (".pd-chk{list-style:none;padding:0;margin:.4em 0}.pd-chk li{margin:.45em 0}.pd-chk label{display:flex;gap:.55em;align-items:flex-start}"
@@ -35,7 +36,7 @@ def tools(ui):
                 + fld("prin", "Home-loan principal you repay in the year", "", "0", p="prin")
                 + fld("c80x", "Other 80C: PPF, ELSS, life insurance, tuition fees", "Blank means none", "50,000"))
         + ui.fs("Other deductions",
-                fld("nps", "Your own NPS, 80CCD(1B)", "Over and above 80C", "50,000")
+                fld("nps", "Your own NPS, 80CCD(1B)", "Up to ₹50,000 over and above 80C; more counts under 80CCD(1), within the 80C limit", "50,000")
                 + fld("enps", "Employer’s NPS a year", "Paid by your employer through payroll", "0")
                 + fld("d80", "Health insurance for you, spouse, children", "80D", "25,000")
                 + chk("sr", "You or your spouse is 60 or older", "Raises the limit")

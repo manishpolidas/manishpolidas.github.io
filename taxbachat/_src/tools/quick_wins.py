@@ -1,10 +1,12 @@
 """Two high-intent tools: the old vs new regime breakeven finder and the last-minute tax saver before 31 March."""
+import config as C
 
 SRC = [("Income Tax Department: tax slabs, rebate and deductions for individuals", "https://incometaxindia.gov.in/"),
        ("Union Budget 2026-27: Finance Bill and Memorandum", "https://www.indiabudget.gov.in/"),
        ("Income-tax Act, 2025 on India Code", "https://www.indiacode.nic.in/"),
        ("NPS Trust and PFRDA: tier I contributions and tax benefits", "https://www.pfrda.org.in/"),
-       ("EPFO: employee contribution of 12%", "https://www.epfindia.gov.in/")]
+       ("EPFO: employee contribution of 12%", "https://www.epfindia.gov.in/"),
+       C.NPS_80CCE]
 
 
 def tools(ui):
@@ -94,7 +96,7 @@ def tools(ui):
                       + fld("d80p", "80D premium paid for your parents", "Paid so far", "0")
                       + chk("par", "I can pay a health premium for my parents", "Counts the parents’ limit as room")
                       + chk("psen", "A parent is 60 or older", "Lifts their limit to ₹50,000")
-                      + fld("nps", "NPS you paid yourself, 80CCD(1B)", "Tier I, over and above 80C", "0")
+                      + fld("nps", "NPS you paid yourself, 80CCD(1B)", "Tier I, over and above 80C; above ₹50,000 it counts under 80CCD(1), within the 80C limit", "0")
                       + fld("home", "Home-loan interest paid", "Self-occupied house, up to ₹2 lakh counts", "0", p="home")
                       + fld("other", "Other old-regime deductions you already have", "HRA exemption, employer NPS, education loan interest", "0"))),
         script="t/qw-march.js", scripts=["t/qw-common.js"],

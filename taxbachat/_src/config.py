@@ -53,6 +53,13 @@ RATE_QTR = {"label": "October to December 2026", "span": "1 October to 31 Decemb
 RATE_CHECK = [("India Post", "https://www.indiapost.gov.in/banking-services/savings"),
               ("the National Savings Institute", "https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=178")]
 
+# Your own NPS: the rule static/tax.js TB.tax.npsOwn applies on every page with an own-NPS field, and the page that
+# states it (read 18 December 2026): 80C, 80CCC and 80CCD(1) share one ₹1,50,000 limit; 80CCD(1B) gives up to ₹50,000
+# more, "excluding deduction claimed under 80CCD (1)". Cited in the sources of the pages that use the rule.
+NPS_80CCE = ("e-filing portal, ITR-1 help: 80C, 80CCC and 80CCD(1) share one ₹1,50,000 limit; 80CCD(1B) adds up to "
+             "₹50,000 for NPS, excluding what is claimed under 80CCD(1)",
+             "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1")
+
 # Deadlines in the order the rail shows them. iso is the last day.
 DEADLINES = {
     "dec15": dict(label="15 Dec", long="15 December 2026", iso="2026-12-15",

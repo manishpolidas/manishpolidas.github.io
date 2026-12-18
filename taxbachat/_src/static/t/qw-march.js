@@ -24,12 +24,16 @@
       if (v.sal < 5e4) return { empty: true, emptySub: "Enter your gross salary for the whole year, not a month." };
       var age = v.age || 30, days = daysLeft();
       var epf = v._given && v._given.epf ? v.epf : Math.round((v.basic || 0) * 0.12);
-      var c80in = Math.min(L.c80, epf + v.c80), room80 = L.c80 - c80in;
+      // Your own NPS over ₹50,000 counts under 80CCD(1), up to 10% of basic (half the salary if basic is blank), inside
+      // the 80C limit (TB.tax.npsOwn, the rule the other pages share).
+      var basicN = v._given && v._given.basic ? v.basic : Math.round(v.sal * 0.5);
+      var sp = TB.tax.npsOwn(v.nps, 0.1 * basicN, epf + v.c80);
+      var c80in = sp.c80, room80 = L.c80 - c80in;
       var limS = QW.d80Self(age), limP = QW.d80Par(v.psen);
       var dS = Math.min(limS, v.d80s), roomS = limS - dS;
       var parents = v.par || v.d80p > 0;
       var dP = Math.min(limP, v.d80p), roomP = parents ? limP - dP : 0;
-      var nps = Math.min(L.nps1b, v.nps), roomN = L.nps1b - nps;
+      var nps = sp.b1, roomN = L.nps1b - nps;
       var home = Math.min(L.home24b, v.home), other = v.other || 0;
       var have = c80in + dS + dP + nps + home + other;
       var oldT = function (extra) { return QW.tax("old", v.sal, age, have + extra); };
@@ -68,7 +72,7 @@
       return {
         verdict: verdict, sub: sub,
         table: { head: ["Limit", "Used", "Room left", "Tax you lose if unused"], rows: [
-          ["80C (EPF counted)", c80in, room80, rows[0].lose],
+          [sp.ccd1In ? "80C (EPF and your NPS over ₹50,000 counted)" : "80C (EPF counted)", c80in, room80, rows[0].lose],
           ["80D for you", dS, roomS, rows[1].lose],
           { cls: parents ? "" : "mu", cells: ["80D for parents" + (parents ? "" : " (not counted)"), dP, roomP, rows[2].lose] },
           ["NPS 80CCD(1B)", nps, roomN, rows[3].lose]

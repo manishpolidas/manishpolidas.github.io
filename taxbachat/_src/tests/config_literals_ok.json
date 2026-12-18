@@ -87,8 +87,8 @@
   "file": "static/calc.js",
   "literal": "50000",
   "figure": "TB.tax.L.stdOld / TB.tax.L.nps1b / TB.tax.L.d80Senior / TB.tax.L.ttb",
-  "count": 6,
-  "reason": "FIXME: should read from source: old standard deduction, 80CCD(1B) and senior 80D caps: use TB.tax.L.stdOld / nps1b / d80Senior"
+  "count": 5,
+  "reason": "FIXME: should read from source: old standard deduction and senior 80D caps (80CCD(1B) now comes from TB.tax.npsOwn): use TB.tax.L.stdOld / d80Senior"
  },
  {
   "file": "static/calc.js",
@@ -458,8 +458,8 @@
   "file": "static/t/itax-income.js",
   "literal": "50000",
   "figure": "TB.tax.L.stdOld / TB.tax.L.nps1b / TB.tax.L.d80Senior / TB.tax.L.ttb",
-  "count": 3,
-  "reason": "FIXME: should read from source: 80TTB, 80CCD(1B) and senior 80D caps: use TB.tax.L.ttb / nps1b / d80Senior"
+  "count": 2,
+  "reason": "FIXME: should read from source: 80TTB and senior 80D caps (80CCD(1B) now comes from TB.tax.npsOwn): use TB.tax.L.ttb / d80Senior"
  },
  {
   "file": "static/t/itax-income.js",

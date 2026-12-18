@@ -57,12 +57,20 @@
       // Deductions. Old regime: 80C and the rest, within their limits. Both regimes: employer NPS, 80CCH, 80JJAA.
       var tta = senior ? 0 : Math.min(sav, 10000), ttb = senior ? Math.min(sav + fd, 50000) : 0;
       var d80 = Math.min(g("d80"), res && age >= 60 ? 50000 : 25000) + Math.min(g("d80p"), v.parsen ? 50000 : 25000);
-      var DO = [["80C", Math.min(g("c80"), 150000)], ["80CCD(1B)", Math.min(g("nps1b"), 50000)], ["80D", d80], ["80E", g("e80")],
+      // Your own NPS: ₹50,000 under 80CCD(1B); above that, 80CCD(1) inside the ₹1.5 lakh 80C limit, up to 10% of basic pay
+      // (half the salary if basic is blank) or, with no salary, 20% of gross income (TB.tax.npsOwn, shared with the other pages).
+      var nb = sal ? (v._given && v._given.basic || basic ? basic : Math.round(sal * 0.5)) : 0;
+      var npsSp = TB.tax.npsOwn(g("nps1b"), sal ? 0.1 * nb : 0.2 * income, g("c80"));
+      var DO = [["80C", Math.min(g("c80"), 150000)], ["80CCD(1)", npsSp.ccd1In], ["80CCD(1B)", npsSp.b1], ["80D", d80], ["80E", g("e80")],
         ["80G", g("g80")], [senior ? "80TTB" : "80TTA", tta + ttb], ["other deductions", g("odd")], ["employer NPS", npsO],
         ["80CCH and 80JJAA", g("dboth")]];
       var DN = [["employer NPS", npsN], ["80CCH and 80JJAA", g("dboth")]];
       if (g("c80") > 150000) fix.push("80C is capped at ₹1.5 lakh, so we counted ₹1,50,000.");
-      if (g("nps1b") > 50000) fix.push("80CCD(1B) is capped at ₹50,000.");
+      if (g("nps1b") > 50000) {
+        if (npsSp.ccd1In) fix.push("Your own NPS over ₹50,000 counts under 80CCD(1), inside the ₹1.5 lakh 80C limit: we counted " + money(npsSp.b1) + " under 80CCD(1B) and " + money(npsSp.ccd1In) + " under 80CCD(1).");
+        else if (npsSp.ccd1) fix.push("80CCD(1B) is capped at ₹50,000. Your NPS above it counts under 80CCD(1), but that shares the ₹1.5 lakh 80C limit, which is already full.");
+        else fix.push("80CCD(1B) is capped at ₹50,000. NPS above it counts under 80CCD(1) only up to 10% of basic pay, which leaves nothing here.");
+      }
 
       var base = { year: year, age: age, resident: res, div: div };
       SP.forEach(function (k) { base[k] = sp[k]; });

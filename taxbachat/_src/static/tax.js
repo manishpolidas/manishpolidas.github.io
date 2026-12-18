@@ -212,9 +212,24 @@
   }
   function num(v) { return parse(v); }
 
+  // Your own NPS (Tier I) in the old regime, the one rule every page uses. Up to ₹50,000 counts under 80CCD(1B)
+  // (room1b: what NPS Vatsalya leaves of it; all of it if not given). What is above that counts under 80CCD(1), up to
+  // cap (10% of basic pay and DA for an employee, 20% of gross total income for anyone else), inside the one ₹1.5 lakh
+  // limit of 80CCE that 80C and 80CCC share: 80CCD(1B) is "excluding deduction claimed under 80CCD(1)" (e-filing
+  // portal, ITR-1 help). c80: the other 80C items, before the limit.
+  // Returns b1 (80CCD(1B)), ccd1 (80CCD(1) before the ₹1.5 lakh limit), c80 (80C and 80CCD(1) together, within the
+  // limit) and ccd1In (the part of ccd1 that fits; the 80C items count first).
+  function npsOwn(own, cap, c80, room1b) {
+    var lim = TB.tax.L, o = Math.max(0, +own || 0), items = Math.max(0, +c80 || 0);
+    var b1 = Math.min(o, room1b == null ? lim.nps1b : Math.max(0, Math.min(lim.nps1b, room1b)));
+    var ccd1 = Math.max(0, Math.min(o - b1, +cap || 0));
+    var inC = Math.min(lim.c80, items + ccd1);
+    return { b1: b1, ccd1: ccd1, c80: inC, ccd1In: inC - Math.min(lim.c80, items) };
+  }
+
   TB.tax = {
     YEAR: YEAR, YEARS: Object.keys(YEARS), total: total, compute: compute, both: both, marginal: marginal,
-    slabsFor: slabsFor, rebateFor: function (y) { var Y = YEARS[chosen(y)]; return { upto: Y.rebateUpto, max: Y.rebateMax }; }, num: num, parse: parse, SPECIAL: SPECIAL.map(function (s) { return { key: s[0], rate: s[1], label: s[5] }; }),
+    slabsFor: slabsFor, npsOwn: npsOwn, rebateFor: function (y) { var Y = YEARS[chosen(y)]; return { upto: Y.rebateUpto, max: Y.rebateMax }; }, num: num, parse: parse, SPECIAL: SPECIAL.map(function (s) { return { key: s[0], rate: s[1], label: s[5] }; }),
     // Limits for tax year 2026-27 that many tools share. Check a tool's own sources before relying on one.
     L: {
       stdNew: 75000, stdOld: 50000, c80: 150000, nps1b: 50000, d80: 25000, d80Senior: 50000, checkup: 5000,

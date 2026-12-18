@@ -9,10 +9,13 @@
   var selfLim = function (v) { return v.age >= 60 ? L.d80Senior : L.d80; };
   var parLim = function (v) { return v.parsen === "yes" ? L.d80Senior : L.d80; };
 
+  // A typed basic pay is used as typed, 0 included (then no HRA is exempt); only a blank field is taken as 40% of fixed pay.
+  var basicGiven = function (v) { return v._given ? !!v._given.basic : !!v.basic; };
+
   // One regime's tax for a set of pay parts. p: fixed, bonus, rsu, esop; o: changes to the inputs (nps, c80, d80, nps1b, rentOn).
   function run(v, rg, p, o) {
     o = o || {};
-    var basic = v.basic || R(0.4 * v.fixed), nps = o.nps != null ? o.nps : v.enps;
+    var basic = basicGiven(v) ? v.basic : R(0.4 * v.fixed), nps = o.nps != null ? o.nps : v.enps;
     var over = Math.max(0, v.epfer + nps - CAP);
     var gross = p.fixed + p.bonus + p.rsu + p.esop + over;
     var lim = R((rg === "new" ? L.enpsNew : L.enpsOld) * basic), npsD = Math.min(nps, lim);
@@ -39,7 +42,7 @@
       var n = run(v, "new", P), o = run(v, "old", P);
       var best = o.tax < n.tax ? "old" : "new", B = best === "old" ? o : n, W = best === "old" ? n : o;
       var diff = W.tax - B.tax, name = function (r) { return r === "new" ? "new regime" : "old regime"; };
-      var basicAssumed = !v.basic;
+      var basicAssumed = !basicGiven(v);
 
       // TDS: tax on fixed pay alone is spread over 12 months; each extra part adds its own tax in the month it lands.
       var tFix = run(v, best, P0).tax;

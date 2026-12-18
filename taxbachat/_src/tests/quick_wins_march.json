@@ -24,6 +24,7 @@
     {"name": "On 31 March 2027 itself there are 0 days left and the last-day wording shows",
      "eval": "window.TB_NOW='2027-03-31T10:00:00+05:30'; var r=TB.calc['march-tax-saver'](Object.assign(TB.T.read(document.getElementById('tf')),{sal:1500000})); delete window.TB_NOW; r.n.days===0 && r.n.closed===0 && /Last day today/.test(r.html) ? true : 'days '+r.n.days"},
     {"name": "At 1 April 2027 00:00 the window has closed and the page says what can still be claimed",
-     "eval": "window.TB_NOW='2027-04-01T00:00:00+05:30'; var r=TB.calc['march-tax-saver'](Object.assign(TB.T.read(document.getElementById('tf')),{sal:1500000})); delete window.TB_NOW; r.n.closed===1 && /closed/.test(r.verdict) && /31 July 2027/.test(r.html) ? true : 'closed '+r.n.closed"}
+     "eval": "window.TB_NOW='2027-04-01T00:00:00+05:30'; var r=TB.calc['march-tax-saver'](Object.assign(TB.T.read(document.getElementById('tf')),{sal:1500000})); delete window.TB_NOW; r.n.closed===1 && /closed/.test(r.verdict) && /31 July 2027/.test(r.html) ? true : 'closed '+r.n.closed"},
+    {"name": "Own NPS ₹60,000, EPF typed as 0, basic 6,00,000: ₹50,000 under 80CCD(1B), ₹10,000 under 80CCD(1) inside 80C (TB.tax.npsOwn). 13,90,000 taxable → 2,38,680", "in": {"sal": 1500000, "basic": 600000, "epf": 0, "nps": 60000, "regime": "old"}, "expect": {"n.cur": 238680}}
   ]
 }

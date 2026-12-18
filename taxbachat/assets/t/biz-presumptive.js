@@ -118,7 +118,7 @@
         " at slab rates", ""]);
       b.lines.forEach(function (l) { work.push([l[0], "", l[1]]); });
       if (paid) work.push(["Less TDS and advance tax paid", "", -paid]);
-      if (due > 0) work.push([due >= 10000 ? "Advance tax to pay" : "Left to pay with your return", due >= 10000 ? (K !== "veh" && ok ? "All by 15 March 2027 on presumptive tax" : "15%, 45%, 75% and 100% by 15 June, September, December and March") : "Under ₹10,000, so no advance tax", due]);
+      if (due > 0) work.push([due >= 10000 ? "Advance tax to pay" : "Left to pay with your return", due >= 10000 ? (K !== "veh" && ok ? (B.gone("2027-03-15") ? "Was due by 15 March 2027 on presumptive tax; a shortfall can cost interest" : "All by 15 March 2027 on presumptive tax") : "15%, 45%, 75% and 100% by 15 June, September, December and March") : "Under ₹10,000, so no advance tax", due]);
       else if (due < 0) work.push(["Refund due", "TDS is more than the tax", -due]);
 
       if (ok && hasAct && act < deemed) {
@@ -142,7 +142,7 @@
         else r.table = { head: ["Advance tax", "Share", "Paid by then"], rows: plan, foot: null };
       }
       if (ok) r.notes.push((K === "veh" ? "No books or audit needed. " : "No books or audit needed, as long as you declare at least " + T.money(deemed) + ". ") +
-        "File ITR-4 (Sugam) if your total income is up to ₹50 lakh, otherwise ITR-3, by 31 August 2027.");
+        "File ITR-4 (Sugam) if your total income is up to ₹50 lakh, otherwise ITR-3, " + B.fileBy(false) + ".");
       if (K !== "veh" && tot > 2e6) r.notes.push("Turnover over ₹20 lakh: check whether you need GST registration with the <a href=\"" + TB.base + "gst-registration-checker/\">GST registration checker</a>.");
       if (due > 0 && due >= 10000 && K !== "veh" && ok) r.notes.push("Advance tax paid late costs 1% interest; after 31 March it runs at 1% a month until you pay.");
 

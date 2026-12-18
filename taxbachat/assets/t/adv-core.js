@@ -477,8 +477,12 @@
       ["mar15", "Advance tax: all of the year’s tax not covered by TDS, if it is ₹10,000 or more."]);
     if (steps.some(function (s) { return s.dl === "mar31"; }) || best === "old") keys.push(["mar31", "Last day to invest or pay for this year’s deductions: 80C, NPS, health insurance, donations."]);
     keys.push(["itr", "Your 2026-27 return is due (31 August with business income)."]);
+    if (F.biz) keys.push(["itrbiz", "Your 2026-27 return with business income is due (31 October with a tax audit)."]);
     var hit = null;
     keys.forEach(function (k) { var d = dlOf(k[0]); if (d && d.iso >= today && (!hit || d.iso < hit[0].iso)) hit = [d, k[1]]; });
+    // After the due date, up to the last day for a late return: the past form.
+    if (!hit && today > "2027-07-31" && today <= "2027-12-31")
+      return "<b>Your 2026-27 return was due on 31 July 2027</b> (31 August with business income). A late return is possible until 31 December 2027, with a fee of ₹1,000, or ₹5,000 if your income is over ₹5 lakh.";
     if (!hit) return "";
     return "<b>Next date: " + hit[0].long + ".</b> " + hit[1];
   }

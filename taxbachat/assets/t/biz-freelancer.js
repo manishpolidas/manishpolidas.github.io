@@ -72,7 +72,7 @@
       if (sh && n0(v.rent) && sal) notes.push("If your employer gives you HRA for the same rent, claim it only once.");
       if (n0(v.lap)) notes.push("Laptop and equipment: 40% a year on the written-down value, 20% in the first year if first used after 3 October 2026. On the 50% scheme there is no separate claim.");
       notes.push("Clients who pay you ₹50,000 or less in a year, and people paying for personal work, don’t cut TDS. Use the TDS in your AIS if it differs.");
-      notes.push(route === "pres" ? "File ITR-4 (Sugam) if your total income is up to ₹50 lakh, otherwise ITR-3, by 31 August 2027." : "File ITR-3 with a profit and loss account, by 31 August 2027 or by 31 October 2027 with an audit.");
+      notes.push(route === "pres" ? "File ITR-4 (Sugam) if your total income is up to ₹50 lakh, otherwise ITR-3, " + B.fileBy(false) + "." : "File ITR-3 with a profit and loss account, " + B.fileBy(true) + ".");
 
       work.push(["Fees from clients in India", rate ? "Before TDS of " + T.pct(rate) : "No TDS", ind]);
       if (abr) work.push(["Fees from clients abroad", "No Indian TDS", abr]);
@@ -90,7 +90,7 @@
       if (tdsC) work.push(["Less TDS by clients", "A credit against your tax", -tdsC]);
       if (tdsS) work.push(["Less TDS by your employer", "", -tdsS]);
       if (paid) work.push(["Less advance tax paid", "", -paid]);
-      work.push([due > 0 ? "Left to pay" : due < 0 ? "Refund due" : "Nothing left to pay", due >= 10000 ? (route === "pres" ? "Advance tax, all by 15 March 2027" : "Advance tax in four instalments") : due > 0 ? "Under ₹10,000: no advance tax, pay with your return" : "", Math.abs(due)]);
+      work.push([due > 0 ? "Left to pay" : due < 0 ? "Refund due" : "Nothing left to pay", due >= 10000 ? (B.gone("2027-03-15") ? "Advance tax for 2026-27 was due by 15 March 2027; a shortfall can cost interest" : route === "pres" ? "Advance tax, all by 15 March 2027" : "Advance tax in four instalments") : due > 0 ? "Under ₹10,000: no advance tax, pay with your return" : "", Math.abs(due)]);
       work.push(["What you keep", "Fees, salary and other income, less costs and tax", keep]);
 
       var rows = [

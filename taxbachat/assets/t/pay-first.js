@@ -1,6 +1,9 @@
 /* First job tax calculator: the month you joined to salary earned this tax year, tax, TDS, and whether to file a return. */
 (function () {
   var T = TB.T, P = TB.pay, M = T.money;
+  // Dated text: true once an India-time date is past (site.js TB.daysLeft); the wording switches the day after.
+  var gone = function (iso) { return !!(TB.daysLeft && TB.daysLeft(iso) < 0); };
+  var LATE = "a late return is possible until 31 December 2027, with a fee of ₹1,000, or ₹5,000 if your income is over ₹5 lakh";
 
   TB.tool({
     calc: function (v) {
@@ -31,7 +34,7 @@
         (t.total ? "Your employer should cut about " + M(tdsM) + " a month." : "Your employer should cut no tax from your salary.");
 
       var hint = must ?
-        "<b>File a return.</b> Your income before deductions, " + M(before(rg)) + ", is above the " + M(limit) + " the " + nm + " lets you earn tax-free, so filing is compulsory, even if you owe nothing. The deadline is 31 July 2027." :
+        "<b>File a return.</b> Your income before deductions, " + M(before(rg)) + ", is above the " + M(limit) + " the " + nm + " lets you earn tax-free, so filing is compulsory, even if you owe nothing. " + (gone("2027-07-31") ? "The due date, 31 July 2027, has passed: " + LATE + "." : "The deadline is 31 July 2027.") :
         "<b>File anyway.</b> Your income, " + M(before(rg)) + ", is under the " + M(limit) + " limit, so the law does not force you. File a return all the same if TDS was cut (to get it back), and because an ITR is the proof of income that visa officers and banks ask for.";
       if (!must && tN.total === 0 && tO.total === 0) hint += " With no tax due, any TDS on your payslips comes back as a refund.";
       if (q.total < t.total) hint += " <b>The " + (rg === "new" ? "old" : "new") + " regime</b> would leave you " + M(t.total - q.total) + " better off here.";
@@ -67,7 +70,7 @@
         "<b>Choose your regime.</b> The new regime is the default. If your savings, rent and loans add up to a lot, tell payroll you want the old one, with your investment declaration (Form 124).",
         "<b>Bank account.</b> Give payroll the account you want to be paid in and keep it active.",
         "<b>Form 130.</b> After the year ends, your employer gives you Form 130 (earlier Form 16), the certificate of salary and TDS. Check it against the AIS in the e-filing portal.",
-        "<b>File your return</b> by 31 July 2027, even if you owe nothing."
+        (gone("2027-07-31") ? "<b>File your return</b>, even if you owe nothing. The due date, 31 July 2027, has passed: " + LATE + "." : "<b>File your return</b> by 31 July 2027, even if you owe nothing.")
       ].map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>";
 
       return {

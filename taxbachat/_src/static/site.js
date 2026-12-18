@@ -828,6 +828,25 @@
     window.addEventListener("afterprint", TB.printDrop);
   };
 
+  // Accessibility: calculator results are a polite live region (role=status), and calculator pages, where the form
+  // comes after the heading and intro, get a "Skip to calculator" link next to "Skip to content".
+  function a11yCalc() {
+    var outs = document.querySelectorAll(".calc .out");
+    for (var i = 0; i < outs.length; i++) {
+      if (!outs[i].getAttribute("role")) outs[i].setAttribute("role", "status");
+      if (!outs[i].getAttribute("aria-live")) outs[i].setAttribute("aria-live", "polite");
+    }
+    var form = document.querySelector("main .calc form"), skip = document.querySelector("a.skip");
+    if (!form || !skip || document.querySelector("a.skip-calc")) return;
+    if (!form.id) form.id = "calcform";
+    if (!form.hasAttribute("tabindex")) form.setAttribute("tabindex", "-1");
+    var a = document.createElement("a");
+    a.className = "skip skip-calc";
+    a.href = "#" + form.id;
+    a.textContent = document.documentElement.lang === "hi" ? "कैलकुलेटर पर जाएँ" : "Skip to calculator";
+    skip.parentNode.insertBefore(a, skip.nextSibling);
+  }
+
   TB.showMine();
   privacy();
   paintTheme();
@@ -838,6 +857,7 @@
   dated();
   countdowns();
   paintSave();
+  a11yCalc();
 })();
 // A tool page whose script never started: say so once everything has loaded (tools.js removes the note when it starts).
 window.addEventListener("load", function () { var n = document.getElementById("tnoload"); if (n) n.className += " on"; });

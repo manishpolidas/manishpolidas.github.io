@@ -9,6 +9,10 @@
   var START = TB.tax.YEAR, EX = L.ltcgExempt, CESS = 1 + L.cess;
   var n = function (x) { x = +x; return isFinite(x) && x > 0 ? x : 0; };
   var M = function (x) { return TB.inr ? TB.inr(R(x), true) : "₹" + R(x).toLocaleString("en-IN"); };
+  // Capital gains rates from tax.js (TB.tax.SPECIAL), and the figures as the text shows them ("12.5%", "₹1.25 lakh").
+  var SP = {}; TB.tax.SPECIAL.forEach(function (s) { SP[s.key] = s.rate; });
+  var pc = function (r) { return Math.round(r * 1000) / 10 + "%"; };
+  var EXL = "₹" + Math.round(EX / 1000) / 100 + " lakh", LTP = pc(SP.ltcg112a), STP = pc(SP.stcg111a);
   var ADV = 10000;   // advance tax applies when the tax left after TDS is this much or more (the site's figure, see adv-core.js)
   var PRES_LIM = 5e6;   // 44ADA receipts limit used here: ₹50 lakh (₹75 lakh needs 5% or less in cash: not assumed)
 
@@ -210,7 +214,7 @@
       if (d3 > 0) {
         add("defer-ltcg", "Move " + M(mv) + " of long-term share gains into next tax year", d3, FYEND,
           ["Broker’s capital gains statement", "Contract notes showing each sale date"],
-          "Your long-term gains on listed shares and equity funds are " + M(bk1.ltEq) + ", " + M(excess) + " over the ₹1.25 lakh tax-free limit. Selling " + M(mv) + " of it after 31 March uses next year’s fresh ₹1.25 lakh instead, " +
+          "Your long-term gains on listed shares and equity funds are " + M(bk1.ltEq) + ", " + M(excess) + " over the " + EXL + " tax-free limit. Selling " + M(mv) + " of it after 31 March uses next year’s fresh " + EXL + " instead, " +
           "so the saving is " + M(d3) + " if next year’s exemption is unused. A fall in price while you wait is a risk.");
         S = s3; cur = t3; taxes.deferred = mv;
       }
@@ -222,8 +226,8 @@
       if (d4 > 0) {
         add("hold-long", "Hold the share or fund until " + words(S.holdFrom) + ", when the gain turns long-term", d4, S.holdFrom,
           ["Purchase contract note or statement showing the buy date", "Sale date plan"],
-          "Bought " + words(o.oiHoldBuy) + " and planned to sell " + words(o.oiHoldSell) + ": under a year, so the " + M(S.hold) + " gain is short-term at 20%. Sold on or after " + words(S.holdFrom) +
-          " it is long-term at 12.5%, with the first ₹1.25 lakh a year tax-free. The saving is " + M(d4) + ". The price can move while you wait.");
+          "Bought " + words(o.oiHoldBuy) + " and planned to sell " + words(o.oiHoldSell) + ": under a year, so the " + M(S.hold) + " gain is short-term at " + STP + ". Sold on or after " + words(S.holdFrom) +
+          " it is long-term at " + LTP + ", with the first " + EXL + " a year tax-free. The saving is " + M(d4) + ". The price can move while you wait.");
         S = s4; cur = t4;
         if (S.holdFrom > FYEND) notes.push("The long-term date, " + words(S.holdFrom) + ", falls after 31 March, so waiting moves the sale into the next tax year.");
       }
@@ -233,13 +237,13 @@
 
     // Harvest: sell and re-buy up to the unused exemption so the cost resets. The saving comes when you sell later.
     var used = Math.min(bkP.ltEq, EX), room = Math.max(0, EX - bkP.ltEq), unreal = Math.min(room, o.oiEqUnreal);
-    var hv = R(unreal * 0.125 * CESS);
+    var hv = R(unreal * SP.ltcg112a * CESS);
     if (room > 0 && (o.oiEqUnreal > 0 || o.oiEqSt + o.oiEqLt + o.oiHoldGain > 0)) {
       add("harvest-ltcg", "Book long-term gains up to " + M(room) + " before 31 March (tax-free) and buy back", hv, FYEND,
         ["Broker’s capital gains statement", "Contract notes for the sale and the re-purchase"],
         (o.oiEqUnreal > 0 ? "You have " + M(o.oiEqUnreal) + " of long-term gain not yet booked. " : "Enter the long-term gain still sitting in your holdings to see the figure. ") +
-        "Selling up to " + M(room) + " (the part of the ₹1.25 lakh limit your sales have not used) costs no tax, and buying back resets your cost, so that much is never taxed later. " +
-        "The saving, " + M(hv) + (o.oiEqUnreal > 0 ? "" : " per ₹" + room.toLocaleString("en-IN") + " booked, at most") + ", comes when you later sell at today’s 12.5% plus cess, before any surcharge. Brokerage and STT apply, and the buy-back price can differ from your sale price.", "later");
+        "Selling up to " + M(room) + " (the part of the " + EXL + " limit your sales have not used) costs no tax, and buying back resets your cost, so that much is never taxed later. " +
+        "The saving, " + M(hv) + (o.oiEqUnreal > 0 ? "" : " per ₹" + room.toLocaleString("en-IN") + " booked, at most") + ", comes when you later sell at today’s " + LTP + " plus cess, before any surcharge. Brokerage and STT apply, and the buy-back price can differ from your sale price.", "later");
       later += hv;
     }
 
@@ -289,7 +293,7 @@
     var bP = buckets(S), why = [], stAny = bP.stEq + bP.stOth > 0 || S.stLoss > 0;
     var ltBig = Math.max(0, bP.ltEq - S.defer) > EX || bP.ltOth > 0;
     if (stAny) why.push("short-term capital gains or losses");
-    if (ltBig) why.push("long-term gains above ₹1.25 lakh on listed shares, or long-term gains on other assets");
+    if (ltBig) why.push("long-term gains above " + EXL + " on listed shares, or long-term gains on other assets");
     if (S.vda > 0 || o.oiVdaLoss > 0) why.push("crypto (Schedule VDA)");
     if (S.ltLoss > 0 || carry.carryST + carry.carryLT > 0) why.push("capital losses to set off or carry forward");
     if (S.esop && /o$/.test(S.esopKind)) why.push("shares that may be foreign or unlisted (Schedule FA may apply)");
@@ -299,7 +303,7 @@
     var form = biz ? (feeRoute === "pres" && !heavy ? "ITR-4" : "ITR-3") : (heavy ? "ITR-2" : "ITR-1");
     var formNote = biz ? (heavy ? "Freelance income with capital gains or other items that ITR-4 does not take means ITR-3." :
       "Freelance income reported under the 50% scheme can go in ITR-4 if nothing else rules it out; on actual profit with books it goes in ITR-3.") :
-      (heavy ? "These items rule out ITR-1." : "Salary, interest, dividends, rent from up to two homes and long-term share gains up to ₹1.25 lakh fit ITR-1.");
+      (heavy ? "These items rule out ITR-1." : "Salary, interest, dividends, rent from up to two homes and long-term share gains up to " + EXL + " fit ITR-1.");
     var formNow = biz ? (o.oiFeeProf === "yes" && presOk && !heavy ? "ITR-4 (50% scheme) or ITR-3 (actual profit)" : "ITR-3") : form;
 
     acts.sort(function (a, b2) { return b2.rupees - a.rupees; });

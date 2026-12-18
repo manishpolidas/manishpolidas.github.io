@@ -4,7 +4,10 @@
    tests can call them on TB.my. my-page.js does the reading, writing and drawing. */
 (function () {
   var TB = window.TB, my = (TB.my = TB.my || {});
-  var L = (TB.tax && TB.tax.L) || { c80: 150000, nps1b: 50000, d80: 25000, d80Senior: 50000, home24b: 200000 };
+  var L = TB.tax.L; // tax.js loads first on every page that has this script
+  // The rate a break's "up to" is worked at: the top new-regime slab plus cess, 31.2% (config.TOP_RATE, the same
+  // definition; taxjs.py fails the build if the two differ).
+  var TOP = Math.round(TB.tax.slabsFor("new", 30, true, TB.tax.YEAR).pop().rate * (1 + L.cess) * 1e6) / 1e6;
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
     "November", "December"];
 
@@ -739,12 +742,12 @@
     if (up && prof && b.slug === "employer-nps-contribution") {
       var pn = function (k) { return TB.tax && TB.tax.parse ? TB.tax.parse(prof[k]) || 0 : 0; };
       var bs = pn("basic") || Math.round(pn("salary") * 0.5);
-      if (bs) up = Math.min(up, Math.round(Math.min(750000, bs * (regime === "old" ? 0.1 : 0.14)) * 0.312));
+      if (bs) up = Math.min(up, Math.round(Math.min(L.retireCap, bs * (regime === "old" ? L.enpsOld : L.enpsNew)) * TOP));
     }
-    if (!up || !marg || b.rate == null || Math.abs(b.rate - 0.312) > 1e-9) return up;
+    if (!up || !marg || b.rate == null || Math.abs(b.rate - TOP) > 1e-9) return up;
     var r = b.regime === "old" || b.regime === "new" ? b.regime : regime === "old" ? "old" : "new";
     var m = marg[r];
-    return m == null ? up : Math.round(up / 0.312 * m);
+    return m == null ? up : Math.round(up / TOP * m);
   };
   // Breaks that share one limit (80C and its look-alikes 1.5 lakh, 80D, 80CCD(1B) 50,000, 24(b) 2 lakh, 112A 1.25 lakh):
   // the total counts the biggest of a group once, not each break's full limit.

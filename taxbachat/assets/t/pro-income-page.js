@@ -38,12 +38,15 @@
     } catch (e) { /* storage full or off: the page still works */ }
   }
 
+  // Capital gains rates and the LTCG exemption, from tax.js.
+  var SP = {}; TB.tax.SPECIAL.forEach(function (s) { SP[s.key] = s.rate; });
+  var EX = TB.tax.L.ltcgExempt, EXL = T.lakh(EX), pc = function (r) { return T.pct(r, 1); };
   var HOW = {
     interest: "Slab rates. 80TTA or 80TTB comes off in the old regime only.",
     dividend: "Slab rates, on top of your salary.",
     rent: "Rent less municipal tax, less 30%, less loan interest, at slab rates.",
-    eq: "Short-term 20%; long-term 12.5% above ₹1.25 lakh a year.",
-    othg: "Long-term 12.5%; short-term and debt funds bought after 1 April 2023 at slab rates.",
+    eq: "Short-term " + pc(SP.stcg111a) + "; long-term " + pc(SP.ltcg112a) + " above " + EXL + " a year.",
+    othg: "Long-term " + pc(SP.ltcg112) + "; short-term and debt funds bought after 1 April 2023 at slab rates.",
     loss: "Short-term loss sets off any gain; long-term loss only long-term gains.",
     perq: "Salary: slab rates, usually already in Form 16.",
     esop: "A capital gain: the bucket depends on listed or foreign and how long held.",
@@ -79,7 +82,7 @@
       if (!mv) mv = "<p>No move cuts tax under the figures entered. Either the limits are used, or the new regime is cheaper and these moves work only in the old one.</p>";
 
       var ex = p.ex, bk = pl.b, ltCg = bk.ltEq;
-      var exLine = ltCg > 0 || ex.room > 0 ? "<p>Long-term gains on listed shares and equity funds after losses: " + M(ltCg) + ". Tax-free limit for the year ₹1,25,000: " + M(Math.min(ltCg, 125000)) + " used, " + M(ex.room) + " left. Only the part above the limit is taxed, at 12.5%.</p>" : "";
+      var exLine = ltCg > 0 || ex.room > 0 ? "<p>Long-term gains on listed shares and equity funds after losses: " + M(ltCg) + ". Tax-free limit for the year " + M(EX) + ": " + M(Math.min(ltCg, EX)) + " used, " + M(ex.room) + " left. Only the part above the limit is taxed, at " + pc(SP.ltcg112a) + ".</p>" : "";
 
       var adv;
       if (p.adv.needed) {
@@ -104,7 +107,7 @@
       var work = [["Total income tax today, " + regName(b.rg), "Salary, each income in its own bucket, losses set off, then slab, special rates and cess", b.total]];
       (b.res.lines || []).forEach(function (x) { work.push([x[0], "", x[1]]); });
       work.push(["Total income tax with the moves", "", pl.total], ["This year’s moves save", "", p.thisYear]);
-      if (p.later) work.push(["Later-year saving from booking gains tax-free now", "At 12.5% plus 4% cess on the gain booked", p.later]);
+      if (p.later) work.push(["Later-year saving from booking gains tax-free now", "At " + pc(SP.ltcg112a) + " plus " + pc(TB.tax.L.cess) + " cess on the gain booked", p.later]);
       var verdict = p.saving > 0 ? "Your other-income moves are worth <em>" + M(p.saving) + "</em>" : "No move cuts the tax on your other income this year";
       var sub = "Tax " + M(b.total) + " today, " + M(pl.total) + " with this year’s moves" + (p.later ? "; " + M(p.later) + " more comes in later years" : "") + ".";
       var csv = [["Move", "Rupees", "By"]].concat(p.acts.map(function (a) { return [a.title, a.rupees, a.by]; }));

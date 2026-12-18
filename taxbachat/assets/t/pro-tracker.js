@@ -75,20 +75,24 @@
     return { add: { c80: sum(add.c80), nps: sum(add.nps), d80s: sum(add.d80s), d80p: sum(add.d80p) }, levers: add, tasks: Object.keys(tasks).map(function (k) { return tasks[k]; }), parts: seen };
   }
 
+  // Your own NPS: TB.tax.npsOwn, the rule every page shares. Over ₹50,000 it counts under 80CCD(1), up to 10% of basic,
+  // inside the 80C limit, so it also uses up 80C room.
+  function npsSplit(o, nps, items) { return TB.tax.npsOwn(nps || 0, L.enpsOld * o.basic, items); }
+
   // Tax in one regime for the amounts in a (what is claimed on each row).
   function taxIn(o, reg, a) {
     a = a || {};
     var enpsCap = (reg === "new" ? L.enpsNew : L.enpsOld) * o.basic, en = Math.min(o.enps, enpsCap + (a.enpsX || 0));
     if (reg === "new") return TB.tax.compute({ regime: "new", year: o.year, age: o.age, salary: Math.max(0, o.sal - en) });
     var hraEx = o.rent > 0 && o.hra > 0 ? Math.max(0, Math.min(o.hra, (a.rent || 0) - 0.1 * o.basic, (o.metro ? 0.5 : 0.4) * o.basic)) : 0;
-    var c80 = Math.min(L.c80, o.epf + (a.c80 || 0) + (a.prin || 0));
+    var sp = npsSplit(o, a.nps, o.epf + (a.c80 || 0) + (a.prin || 0)), c80 = sp.c80;
     var d80 = Math.min(a.d80s || 0, o.age >= 60 ? L.d80Senior : L.d80) + Math.min(a.d80p || 0, o.parSenior ? L.d80Senior : L.d80);
-    var intr = Math.min(a.home || 0, L.home24b), nps = Math.min(a.nps || 0, L.nps1b);
+    var intr = Math.min(a.home || 0, L.home24b), nps = sp.b1;
     return TB.tax.compute({ regime: "old", year: o.year, age: o.age, salary: Math.max(0, o.sal - en - hraEx), hp: intr > 0 ? -intr : 0, dedOld: c80 + d80 + nps });
   }
   // The room each row has left in the old regime, given what is claimed in a.
   function room(o, a) {
-    return { c80: Math.max(0, L.c80 - o.epf - (a.c80 || 0) - (a.prin || 0)), nps: Math.max(0, L.nps1b - (a.nps || 0)),
+    return { c80: Math.max(0, L.c80 - o.epf - (a.c80 || 0) - (a.prin || 0) - npsSplit(o, a.nps, 0).ccd1), nps: Math.max(0, L.nps1b - (a.nps || 0)),
       d80s: Math.max(0, (o.age >= 60 ? L.d80Senior : L.d80) - (a.d80s || 0)), d80p: Math.max(0, (o.parSenior ? L.d80Senior : L.d80) - (a.d80p || 0)) };
   }
 
@@ -110,7 +114,8 @@
     var room0 = Math.max(0, L.c80 - o.epf - o.homePrin);
     plan.c80 = Math.min(plan.c80, room0);
     plan.d80s = Math.min(plan.d80s, o.age >= 60 ? L.d80Senior : L.d80); plan.d80p = Math.min(plan.d80p, o.parSenior ? L.d80Senior : L.d80);
-    plan.nps = Math.min(plan.nps, L.nps1b);
+    // Own NPS: ₹50,000 under 80CCD(1B), and more only as far as 80CCD(1) has room (10% of basic, inside what 80C leaves).
+    plan.nps = Math.min(plan.nps, L.nps1b + Math.min(L.enpsOld * o.basic, Math.max(0, room0 - plan.c80)));
     var hasPlan = ROWS.some(function (r) { return plan[r.key] > 0; });
     var tasks = P.tasks.map(function (t) { return Object.assign({}, t, { done: o.done.indexOf(t.id) >= 0, overdue: !!o.asOf && o.done.indexOf(t.id) < 0 && t.by < o.asOf }); });
     var res = { empty: false, year: o.year, months: o.months, parts: P.parts, hasPlan: hasPlan, tasks: tasks, plan: plan, noPlan: !hasPlan && !P.parts };

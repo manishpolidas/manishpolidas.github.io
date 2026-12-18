@@ -15,7 +15,7 @@
       if (!rent && !oth && !div) return { empty: true, emptySub: "Enter the HUF’s rent, interest or dividends to see its tax." };
       var member = v.src === "member", k = g("k_inc"), kreg = v.k_reg === "old" ? "old" : "new";
 
-      var c80 = Math.min(L.c80, g("c80")), d80 = Math.min(v.sr ? 50000 : 25000, g("d80"));
+      var c80 = Math.min(L.c80, g("c80")), d80 = Math.min(v.sr ? L.d80Senior : L.d80, g("d80"));
       var hn = TB.tax.compute({ regime: "new", hp: hp, other: oth, div: div });
       var ho = TB.tax.compute({ regime: "old", hp: hp, other: oth, div: div, ded: c80 + d80 });
       var tn = noRebate(hn), to = noRebate(ho), best = to < tn ? "old" : "new", huf = Math.min(tn, to);

@@ -21,6 +21,9 @@
     cash: 2000, advance: 10000, pro: 7500000, trade: 30000000
   });
 
+  // The long-term rate on listed shares and equity funds (112A), from tax.js.
+  var LT112A = TB.tax.SPECIAL.filter(function (s) { return s.key === "ltcg112a"; })[0].rate;
+
   var M = function (n) { return TB.inr(Math.round(n), true); };
   var pad = function (n) { return (n < 10 ? "0" : "") + n; };
   var copy = function (o) { var x = {}; for (var k in o) x[k] = o[k]; return x; };
@@ -451,7 +454,7 @@
     if (F.unreal && F.ltcg < LIM.ltcg) {
       var h = Math.min(F.unreal, LIM.ltcg - F.ltcg);
       add("harvest-long-term-gains", "sell and buy back up to " + M(h) + " of long-term gains on shares or equity funds by 31 March: they’re tax-free now, and it saves about " +
-        M(h * 0.125 * 1.04) + " of tax when you sell later.");
+        M(h * LT112A * (1 + L.cess)) + " of tax when you sell later.");
     }
     if (F.loss && (F.ltcg > LIM.ltcg || F.stcg)) add("tax-loss-harvesting");
     if (F.prop) { add("section-54-new-house"); add("section-54ec-bonds"); add("capital-gains-account-scheme"); }

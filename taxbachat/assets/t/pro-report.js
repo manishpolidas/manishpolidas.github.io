@@ -12,8 +12,15 @@
     ["events", "Life events", "pro-life-events-plan"],
     ["retire", "Retirement", "pro-retirement-plan"]
   ];
-  // Limits the score measures use are the same ones the steps cite: 80C 1,50,000, 80CCD(1B) 50,000, 80D 25,000 (50,000 for a senior).
-  var L80C = 150000, L1B = 50000;
+  // Limits the score measures use are the ones the steps use, read from TB.tax.L: 80C, 80CCD(1B), 80D (more for a senior).
+  var LT = TB.tax.L, L80C = LT.c80, L1B = LT.nps1b;
+  var d80Lim = function (senior) { return senior ? LT.d80Senior : LT.d80; };
+  // Your own NPS: TB.tax.npsOwn, the rule every page shares. Over the 80CCD(1B) limit it counts under 80CCD(1), up to 10% of
+  // basic, inside the 80C limit. basic: the step-1 basic pay (TB.pro.fill), 0 if it can't be worked out.
+  function npsSplit(inp, items) {
+    var b = num(inp.basic); try { b = TB.pro.fill(inp).basic; } catch (x) {}
+    return TB.tax.npsOwn(num(inp.nps1b), LT.enpsOld * b, items);
+  }
   var LABELS = [["ctc", "Cost to company"], ["gross", "Pay a year, before tax"], ["basic", "Basic with DA"], ["hra", "HRA"], ["special", "Special allowance"], ["lta", "LTA"],
     ["food", "Food coupons"], ["phone", "Phone and internet"], ["car", "Employer car lease"], ["enps", "Employer NPS"], ["epfEr", "Employer PF"],
     ["gratuity", "Gratuity"], ["bonus", "Bonus"], ["epf", "Your PF and VPF"], ["rent", "Rent you pay"], ["homeInt", "Home loan interest (your share)"],
@@ -116,9 +123,10 @@
       r2 = p2 < 20 ? "Ask whether your employer can pay part of your CTC as employer NPS (step 1 works the amount)." : "";
     } else {
       var e = num(inp.epf); try { e = TB.pro.fill(inp).epf; } catch (x) {}
-      var rows = [["80C", Math.min(L80C, e + num(inp.c80) + num(inp.homePrin)), L80C], ["80CCD(1B)", Math.min(L1B, num(inp.nps1b)), L1B],
-        ["80D self", Math.min(num(inp.d80self), num(inp.age) >= 60 ? 50000 : 25000), num(inp.age) >= 60 ? 50000 : 25000]];
-      if (num(inp.d80par) > 0 || inp.parSenior === true) rows.push(["80D parents", Math.min(num(inp.d80par), inp.parSenior === true ? 50000 : 25000), inp.parSenior === true ? 50000 : 25000]);
+      var ns = npsSplit(inp, e + num(inp.c80) + num(inp.homePrin));
+      var rows = [["80C", ns.c80, L80C], ["80CCD(1B)", ns.b1, L1B],
+        ["80D self", Math.min(num(inp.d80self), d80Lim(num(inp.age) >= 60)), d80Lim(num(inp.age) >= 60)]];
+      if (num(inp.d80par) > 0 || inp.parSenior === true) rows.push(["80D parents", Math.min(num(inp.d80par), d80Lim(inp.parSenior === true)), d80Lim(inp.parSenior === true)]);
       var ratio = rows.reduce(function (t, x) { return t + x[1] / x[2]; }, 0) / rows.length;
       p2 = Math.round(20 * ratio);
       w2 = "Old regime: " + rows.map(function (x) { return x[0] + " " + M(x[1]) + " of " + M(x[2]); }).join(", ") + ". Points are the average share of room used.";
@@ -275,14 +283,15 @@
     var enps = num(inp.enps);
     if (enps > 0) rows.push(["80CCD(2) employer NPS, through salary", enps, "Both regimes; a limit applies to the share of basic."]);
     if (regime === "new") return { rows: rows, note: "In the new regime the other deductions below generally do not apply, so only the line above is a declaration. Check with payroll." };
-    var s80 = Math.min(L80C, ep + c80 + pr);
+    var s80 = Math.min(L80C, ep + c80 + pr), ns = npsSplit(inp, ep + c80 + pr);
     if (s80 > 0) rows.push(["80C (PF, other 80C and home-loan principal together)", s80, "Combined limit " + Rs(L80C) + "."]);
-    var b1 = Math.min(L1B, num(inp.nps1b));
+    var b1 = ns.b1;
     if (b1 > 0) rows.push(["80CCD(1B) your own NPS", b1, "Limit " + Rs(L1B) + "."]);
-    var ds = Math.min(num(inp.d80self), age >= 60 ? 50000 : 25000);
-    if (ds > 0) rows.push(["80D health cover: you and family", ds, "Limit " + Rs(age >= 60 ? 50000 : 25000) + " at your age."]);
-    var dp = Math.min(num(inp.d80par), inp.parSenior ? 50000 : 25000);
-    if (dp > 0) rows.push(["80D health cover: parents", dp, "Limit " + Rs(inp.parSenior ? 50000 : 25000) + "."]);
+    if (ns.ccd1In > 0) rows.push(["80CCD(1) your own NPS above " + Rs(L1B), ns.ccd1In, "Up to 10% of basic pay, inside the combined 80C limit of " + Rs(L80C) + "."]);
+    var ds = Math.min(num(inp.d80self), d80Lim(age >= 60));
+    if (ds > 0) rows.push(["80D health cover: you and family", ds, "Limit " + Rs(d80Lim(age >= 60)) + " at your age."]);
+    var dp = Math.min(num(inp.d80par), d80Lim(inp.parSenior));
+    if (dp > 0) rows.push(["80D health cover: parents", dp, "Limit " + Rs(d80Lim(inp.parSenior)) + "."]);
     var hi = Math.min(num(inp.homeInt), num(L.home24b) || 200000);
     if (hi > 0) rows.push(["Section 24(b) home-loan interest", hi, "Self-occupied limit " + Rs(num(L.home24b) || 200000) + "."]);
     if (num(inp.rent) > 0) rows.push(["HRA: rent paid a year", num(inp.rent), "Your landlord’s PAN is needed if rent is above Rs 1,00,000 a year."]);

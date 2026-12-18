@@ -6,7 +6,12 @@
   var DAY = 864e5;
   var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-  Q.EXEMPT = 125000;          // long-term gains on listed shares and equity funds that are tax-free each year
+  // Rates and the yearly exemption come from tax.js (TB.tax.SPECIAL, TB.tax.L), so a Budget change is made there once.
+  Q.SP = {};                  // special rates by key: stcg111a, ltcg112a, ltcg112, ltcg112idx, ...
+  TB.tax.SPECIAL.forEach(function (s) { Q.SP[s.key] = s.rate; });
+  Q.EXEMPT = TB.tax.L.ltcgExempt;   // long-term gains on listed shares and equity funds that are tax-free each year
+  Q.pc = function (r) { return TB.T.pct(r, 1); };       // 0.125 -> "12.5%"
+  Q.exL = function () { return TB.T.lakh(Q.EXEMPT); };  // "₹1.25 lakh"
   Q.NEWRATES = "2024-07-23";  // today's capital gains rates apply to transfers from this date
   Q.GF = "2018-02-01";        // shares and units bought before this date get the 31 January 2018 value as a floor
   Q.SPEC_END = "2025-04-01";  // from this sale date the 12.5% long-term rule (after 24 months) covers other funds too
@@ -89,9 +94,9 @@
     var curStl = stl, curLtl = ltl;
     var segs = [
       { k: "stSlab", lt: false, cap: b.stSlab, rate: slab == null ? 0.3 : slab / 1.04 },
-      { k: "st111a", lt: false, cap: b.st111a, rate: 0.2 },
-      { k: "lt112", lt: true, cap: b.lt112, rate: 0.125 },
-      { k: "lt112a", lt: true, cap: Math.max(0, b.lt112a - Q.EXEMPT), rate: 0.125 },
+      { k: "st111a", lt: false, cap: b.st111a, rate: Q.SP.stcg111a },
+      { k: "lt112", lt: true, cap: b.lt112, rate: Q.SP.ltcg112 },
+      { k: "lt112a", lt: true, cap: Math.max(0, b.lt112a - Q.EXEMPT), rate: Q.SP.ltcg112a },
       { k: "lt112a", lt: true, cap: Math.min(b.lt112a, Q.EXEMPT), rate: 0 }
     ];
     var take = function (pool, list) {
@@ -141,10 +146,10 @@
     } else {
       verdict = "<em>No tax</em> on these " + noun;
       if (taxable <= 0) sub.push("Losses cancel the gains.");
-      else if (b.st111a + b.stSlab + b.lt112 === 0 && b.lt112a <= Q.EXEMPT) sub.push("The gains are long-term gains on listed shares and equity funds, within the ₹1.25 lakh a year that is tax-free.");
+      else if (b.st111a + b.stSlab + b.lt112 === 0 && b.lt112a <= Q.EXEMPT) sub.push("The gains are long-term gains on listed shares and equity funds, within the " + Q.exL() + " a year that is tax-free.");
       else sub.push("Your other income is low enough that the unused basic exemption or the rebate covers the tax.");
     }
-    if (extra > 0 && b.lt112a > 0 && b.lt112a <= Q.EXEMPT) sub.push("Your long-term gains on listed shares and equity funds are inside the ₹1.25 lakh free limit.");
+    if (extra > 0 && b.lt112a > 0 && b.lt112a <= Q.EXEMPT) sub.push("Your long-term gains on listed shares and equity funds are inside the " + Q.exL() + " free limit.");
     if (cf > 0) sub.push("A loss of " + T.money(cf) + " carries forward for 8 years if you file your return by the due date.");
     return { verdict: verdict, sub: sub };
   };
@@ -152,11 +157,11 @@
   Q.typeRows = function (d, names) {
     var b = d.n1.b, free = Math.min(b.lt112a, Q.EXEMPT), out = [];
     names = names || {};
-    if (b.st111a) out.push([names.st111a || "Short-term, listed shares and equity funds (20%)", b.st111a]);
+    if (b.st111a) out.push([names.st111a || "Short-term, listed shares and equity funds (" + Q.pc(Q.SP.stcg111a) + ")", b.st111a]);
     if (b.stSlab) out.push([names.stSlab || "Short-term, taxed at your slab rate", b.stSlab]);
     if (b.lt112a) out.push([names.lt112a || "Long-term, listed shares and equity funds", b.lt112a]);
-    if (b.lt112a) out.push(["Of which tax-free, up to ₹1.25 lakh a year", -free]);
-    if (b.lt112) out.push([names.lt112 || "Long-term, other assets (12.5%)", b.lt112]);
+    if (b.lt112a) out.push(["Of which tax-free, up to " + Q.exL() + " a year", -free]);
+    if (b.lt112) out.push([names.lt112 || "Long-term, other assets (" + Q.pc(Q.SP.ltcg112) + ")", b.lt112]);
     out.push(["Your tax with these gains", d.t1.total], ["Your tax without them", d.t0.total], ["Extra tax", d.extra]);
     return out;
   };
@@ -164,7 +169,7 @@
   Q.workTail = function (d) {
     var T = TB.T, n1 = d.n1, b = n1.b, free = Math.min(b.lt112a, Q.EXEMPT), w = [];
     if (n1.usedST || n1.usedLT) w.push(["Losses set off", "A short-term loss meets any gain, a long-term loss only long-term gains. Brought-forward losses work the same way.", -(n1.usedST + n1.usedLT)]);
-    if (b.lt112a) w.push(["Tax-free long-term gains on listed shares and equity funds", "The first ₹1,25,000 a year (section 198 of the Income-tax Act, 2025; 112A before)", -free]);
+    if (b.lt112a) w.push(["Tax-free long-term gains on listed shares and equity funds", "The first " + T.money(Q.EXEMPT) + " a year (section 198 of the Income-tax Act, 2025; 112A before)", -free]);
     w.push(["Tax on your income and these gains", "Slabs, special rates, rebate, surcharge and cess, worked out by the same engine as the slab calculator", d.t1.total]);
     w.push(["Less tax without them", "Your other income, and any other gains you entered", -d.t0.total]);
     w.push(["Extra tax", "", d.extra]);
@@ -207,7 +212,7 @@
       o.long = Q.isLong(buy, sell, o.months);
       o.bucket = o.long ? "lt112" : "stSlab";
     }
-    o.label = ({ lt112a: "Long-term, 12.5% over ₹1.25 lakh", st111a: "Short-term, 20%", lt112: "Long-term, 12.5%",
+    o.label = ({ lt112a: "Long-term, " + Q.pc(Q.SP.ltcg112a) + " over " + Q.exL(), st111a: "Short-term, " + Q.pc(Q.SP.stcg111a), lt112: "Long-term, " + Q.pc(Q.SP.ltcg112),
       stSlab: o.months === 0 ? "Slab rate, whatever the holding" : "Short-term, slab rate" })[o.bucket];
     return o;
   };
@@ -222,7 +227,7 @@
     if (!Math.round(gain || 0)) return "";
     return '<p class="nx" id="cg-next"><b>Next steps:</b> ' + [
       ["advance-tax-calculator", "Gains can mean advance tax"],
-      ["which-itr-form", "Which ITR form? (short-term gains, or long-term gains above ₹1.25 lakh, usually mean ITR-2)"],
+      ["which-itr-form", "Which ITR form? (short-term gains, or long-term gains above " + Q.exL() + ", usually mean ITR-2)"],
       ["capital-gains-statement-analyser", "Got a broker statement?"]
     ].map(function (t) { return '<a href="../' + t[0] + '/">' + t[1] + "</a>"; }).join(" · ") + "</p>";
   };

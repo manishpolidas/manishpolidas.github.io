@@ -1,6 +1,6 @@
 /* TaxBachat: the most a salaried person can cut their tax in 2026-27, step by step, in each regime. */
 (function () {
-  var TB = window.TB, total = TB.tax.total, num = TB.tax.num;
+  var TB = window.TB, total = TB.tax.total, num = TB.tax.num, L = TB.tax.L;
   var $ = function (s) { return document.querySelector(s); };
   var D = JSON.parse(document.getElementById("tb-sim").textContent);
   var ids = ["salary", "rent", "home", "prin", "basic", "hra", "epf", "lta", "pt", "edu"];
@@ -9,6 +9,8 @@
   var state = { age: 0, emp: "pvt", city: "big", par: "u60" };
   var off = {};
   var money = function (n) { return TB.inr(n, true); };
+  // ₹12 lakh, ₹12.75 lakh, ₹1.5 lakh: figures read from tax.js, for the notes.
+  var lakh = function (n) { return "₹" + Math.round(n / 1e3) / 100 + " lakh"; };
   var yr = function () { return TB.year ? TB.year() : "2026-27"; };
   // Dated text: true once an India-time date is past (site.js TB.daysLeft); the wording switches the day after.
   var gone = function (iso) { return !!(TB.daysLeft && TB.daysLeft(iso) < 0); };
@@ -70,37 +72,37 @@
     },
     c80: function (c) {
       // Your EPF and home-loan principal count first; only the gap needs new money.
-      var epf = Math.min(c.epf, 150000), prin = Math.min(c.prin, 150000 - epf), more = 150000 - epf - prin;
-      if (!more) return { a: 150000, put: "Nothing extra", what: epf && prin
-        ? "Your EPF and home-loan principal fill the ₹1.5 lakh limit by themselves."
-        : (epf ? "Your EPF of " + money(c.epf) : "Your home-loan principal of " + money(c.prin)) + " fills the ₹1.5 lakh limit by itself." };
+      var cap = L.c80, epf = Math.min(c.epf, cap), prin = Math.min(c.prin, cap - epf), more = cap - epf - prin;
+      if (!more) return { a: cap, put: "Nothing extra", what: epf && prin
+        ? "Your EPF and home-loan principal fill the " + lakh(cap) + " limit by themselves."
+        : (epf ? "Your EPF of " + money(c.epf) : "Your home-loan principal of " + money(c.prin)) + " fills the " + lakh(cap) + " limit by itself." };
       var have = epf && prin ? "Your EPF and home-loan principal cover " + money(epf + prin) + ". "
         : epf ? "Your EPF covers " + money(epf) + ". " : prin ? "Your home-loan principal covers " + money(prin) + ". " : "";
-      return { a: 150000, cost: more, put: money(more) + " invested",
+      return { a: cap, cost: more, put: money(more) + " invested",
         what: have + "Invest " + money(more) + (have ? " more" : "") + " by 31 March: ELSS, PPF or a tax-saver FD, or count " +
           (c.prin ? "children’s tuition fees" : "tuition fees and home-loan principal") + " you already pay." };
     },
     nps1b: function () {
-      return { a: 50000, cost: 50000, what: "Put ₹50,000 into your own NPS account, on top of 80C.", put: "Locked until 60" };
+      return { a: L.nps1b, cost: L.nps1b, what: "Put " + money(L.nps1b) + " into your own NPS account, on top of 80C.", put: "Locked until 60" };
     },
     d80: function () {
-      var a = state.age >= 60 ? 50000 : 25000;
+      var a = state.age >= 60 ? L.d80Senior : L.d80;
       return { a: a, cost: a, put: money(a) + " premium",
-        what: "Pay up to " + money(a) + " a year for health insurance for you, your spouse and children; up to ₹5,000 of check-ups counts within it." };
+        what: "Pay up to " + money(a) + " a year for health insurance for you, your spouse and children; up to " + money(L.checkup) + " of check-ups counts within it." };
     },
     d80p: function () {
       if (state.par === "none") return null;
-      var a = state.par === "60" ? 50000 : 25000;
+      var a = state.par === "60" ? L.d80Senior : L.d80;
       return { a: a, cost: a, put: money(a) + " premium",
         what: "Pay up to " + money(a) + " a year for your parents’ health insurance" +
-          (state.par === "60" ? ", the higher limit as one of them is 60 or over." : "; the limit is ₹50,000 if one of them is 60 or over.") };
+          (state.par === "60" ? ", the higher limit as one of them is 60 or over." : "; the limit is " + money(L.d80Senior) + " if one of them is 60 or over.") };
     },
     home: function (c, rg) {
       if (rg === "new") return c.home ? { teaser: true, what: "Not in the new regime: interest on a home you live in comes off only in the old regime." } : null;
-      if (!c.home) return { teaser: true, ask: ["home", "Add your home loan"], what: "Paying interest on a loan for a home you live in? Up to ₹2 lakh of it a year comes off." };
-      var a = Math.min(c.home, 200000);
+      if (!c.home) return { teaser: true, ask: ["home", "Add your home loan"], what: "Paying interest on a loan for a home you live in? Up to " + lakh(L.home24b) + " of it a year comes off." };
+      var a = Math.min(c.home, L.home24b);
       return { a: a, put: "Lender’s certificate",
-        what: "Claim " + money(a) + " of home-loan interest" + (c.home > 200000 ? ", the limit for a home you live in." : ".") +
+        what: "Claim " + money(a) + " of home-loan interest" + (c.home > L.home24b ? ", the limit for a home you live in." : ".") +
           (c.prin ? " Your principal is counted in 80C above." : " The principal you repay counts in 80C too: enter it above.") };
     },
     edu: function (c) {
@@ -116,7 +118,7 @@
   // Tax with no planning, then each step in turn, so the savings add up to the total. Steps that cost
   // nothing come first; once the tax is ₹0, the steps after it are marked as not needed.
   function plan(c, rg, only) {
-    var base = Math.max(0, rg === "new" ? c.S - Math.min(75000, c.S) : c.S - Math.min(50000, c.S) - c.pt);
+    var base = Math.max(0, rg === "new" ? c.S - Math.min(L.stdNew, c.S) : c.S - Math.min(L.stdOld, c.S) - c.pt);
     var ti = base, tax0 = total(ti, rg, state.age), tax = tax0, flex = c.flex, cost = 0, rows = [];
     ORDER[rg].forEach(function (k) {
       var s = STEPS[k](c, rg);
@@ -190,7 +192,7 @@
   function render() {
     var c = facts();
     placeholders(c);
-    var N = plan(c, "new"), O = plan(c, "old");
+    var N = plan(c, "new"), O = plan(c, "old"), reb = TB.tax.rebateFor(yr());
     var base = N.tax0, best = Math.min(N.tax, O.tax);
     var win = O.tax < N.tax ? "old" : "new", save = base - best;
     last = { c: c, N: N, O: O, base: base, best: best, win: win };
@@ -212,7 +214,7 @@
       sub.textContent = "";
     } else if (!base) {
       v.innerHTML = "You pay <em>no tax</em> in the new regime.";
-      sub.textContent = "With the ₹75,000 standard deduction, salary up to ₹12.75 lakh is tax-free through the rebate. " +
+      sub.textContent = "With the " + money(L.stdNew) + " standard deduction, salary up to " + lakh(reb.upto + L.stdNew) + " is tax-free through the rebate. " +
         "Invest for your goals, not for tax.";
     } else if (save > 0) {
       v.innerHTML = "You could cut your tax by up to <em>" + money(save) + "</em> a year.";
@@ -242,7 +244,7 @@
 
     var hint = "";
     if (zero) hint = "<b>Nothing to plan.</b> No investment or pay switch can beat ₹0, so the old regime can only cost you more. " +
-      "If your salary rises above ₹12.75 lakh, come back: just above that line, each rupee you move out of taxable pay cuts your tax by about a rupee.";
+      "If your salary rises above " + lakh(reb.upto + L.stdNew) + ", come back: just above that line, each rupee you move out of taxable pay cuts your tax by about a rupee.";
     else if (show) {
       if (win === "old") hint = "<b>The old regime wins by " + money(N.tax - O.tax) + "</b>" +
         (O.cost ? ", but only with " + money(O.cost) + " of new investments and premiums this year." : ".") +
@@ -251,10 +253,10 @@
       else if (O.tax > N.tax) hint = "<b>The new regime wins by " + money(O.tax - N.tax) + "</b>, even with every old-regime step you ticked. " +
         "Skip investing just for tax; the pay switches below are what help.";
       else hint = "<b>Both regimes cost the same</b> with these steps.";
-      if (N.base > 12e5 && N.ti <= 12e5 && N.rows.some(function (s) { return s.on; }))
-        hint += " Your new-regime steps bring taxable income to ₹12 lakh or less, so the rebate wipes out the tax.";
-      else if (N.ti > 12e5 && N.ti < 1270588)
-        hint += " Just above ₹12 lakh, marginal relief caps your tax at the amount over ₹12 lakh, so each rupee you move out of taxable pay cuts tax by about a rupee.";
+      if (N.base > reb.upto && N.ti <= reb.upto && N.rows.some(function (s) { return s.on; }))
+        hint += " Your new-regime steps bring taxable income to " + lakh(reb.upto) + " or less, so the rebate wipes out the tax.";
+      else if (N.ti > reb.upto && N.ti < Math.floor(TB.tax.reliefEnd(yr())))
+        hint += " Just above " + lakh(reb.upto) + ", marginal relief caps your tax at the amount over " + lakh(reb.upto) + ", so each rupee you move out of taxable pay cuts tax by about a rupee.";
     }
     $("#shint").innerHTML = hint;
     $("#shint").hidden = !hint;
@@ -300,7 +302,7 @@
       "Salary " + money(c.S) + (c.rent ? ", rent " + money(c.rent / 12) + " a month" : "") + ".",
       "Tax with no planning, new regime (the default): " + money(L.base) + "."];
     if (!L.base) {
-      out.push("Salary up to ₹12.75 lakh is tax-free in the new regime through the rebate, so there is nothing to plan. " +
+      out.push("Salary up to " + lakh(TB.tax.rebateFor(yr()).upto + TB.tax.L.stdNew) + " is tax-free in the new regime through the rebate, so there is nothing to plan. " +
         "The old regime with no planning: " + money(L.O.tax0) + ".", "");
       out.push("Figures assume salary is my only income. Open it: " + link());
       return out.join("\n");
@@ -324,7 +326,7 @@
   TB.whatifSim = function (c, id) {
     var W = TB.whatifUI, keys = WI_KEYS[id], w = {}, k, lines = [];
     for (k in c) w[k] = c[k];
-    if (id === "home" && c.home < 200000) { w.home = 200000; lines.push(["Home-loan interest", c.home, 200000]); }
+    if (id === "home" && c.home < L.home24b) { w.home = L.home24b; lines.push(["Home-loan interest", c.home, L.home24b]); }
     var side = function (rg) {
       var P = plan(w, rg, keys), rows = P.rows.filter(function (s) { return keys.indexOf(s.k) >= 0 && s.on; });
       var mv = rows.reduce(function (a, s) { return a + (s.flex ? s.a : 0); }, 0);

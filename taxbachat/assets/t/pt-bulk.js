@@ -82,7 +82,10 @@
   // ---- one employee's tax in both regimes
   PT.rowTax = function (r) {
     var L = TB.tax.L, senior = r.age >= 60, notes = [];
-    var c80 = Math.min(r.c80, L.c80), d80 = Math.min(r.d80, senior ? L.d80Senior : L.d80), n1b = Math.min(r.nps, L.nps1b);
+    // Employee NPS: TB.tax.npsOwn, the rule every page shares. Over ₹50,000 it counts under 80CCD(1), up to 10% of basic,
+    // inside the 80C limit (so c80 below includes that part).
+    var own = TB.tax.npsOwn(r.nps, L.enpsOld * r.basic, r.c80);
+    var c80 = own.c80, d80 = Math.min(r.d80, senior ? L.d80Senior : L.d80), n1b = own.b1;
     var enpsNew = Math.min(r.enps, L.enpsNew * r.basic), enpsOld = Math.min(r.enps, L.enpsOld * r.basic);
     var parLim = r.parsen ? L.d80Senior : L.d80, d80p = Math.min(r.d80p || 0, parLim);
     if ((r.d80p || 0) > parLim) notes.push("Parents’ 80D capped at " + T.money(parLim));
@@ -92,7 +95,8 @@
     var hraEx = Math.min(a, b, c);
     if (r.c80 > L.c80) notes.push("80C capped at " + T.money(L.c80));
     if (r.d80 > (senior ? L.d80Senior : L.d80)) notes.push("80D capped at " + T.money(senior ? L.d80Senior : L.d80));
-    if (r.nps > L.nps1b) notes.push("NPS capped at " + T.money(L.nps1b));
+    if (own.ccd1In > 0) notes.push("NPS over " + T.money(L.nps1b) + ": " + T.money(own.ccd1In) + " counted under 80CCD(1), within the 80C limit");
+    if (r.nps > n1b + own.ccd1In + 0.5) notes.push("NPS capped at " + T.money(n1b + own.ccd1In));
     if (r.enps > enpsOld + 0.5) notes.push("Employer NPS above " + T.pct(L.enpsOld) + " of basic in the old regime" + (r.enps > enpsNew + 0.5 ? " and " + T.pct(L.enpsNew) + " in the new" : ""));
     if (r.loan > L.home24b) notes.push("Loan interest capped at " + T.money(L.home24b));
     if (r.hra > 0 && r.rent === 0) notes.push("No rent given, so no HRA exemption");

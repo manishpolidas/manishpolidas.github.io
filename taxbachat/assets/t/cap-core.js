@@ -119,11 +119,11 @@
   cap.regime = function (p, year) {
     var S = num(p.salary);
     if (!S || !TB.tax || !TB.tax.compute) return null;
-    var hra = cap.hraExempt(p), c80 = Math.min(150000, num(p.prin) + num(p.epf));
+    var hra = cap.hraExempt(p), c80 = Math.min(TB.tax.L.c80, num(p.prin) + num(p.epf));
     var base = { age: num(p.age), resident: p.res !== "nr", year: year };
     var nw = TB.tax.compute(Object.assign({ regime: "new", salary: S }, base));
     var od = TB.tax.compute(Object.assign({ regime: "old", salary: Math.max(0, S - hra), dedOld: c80, hp: -num(p.home) }, base));
-    return { nw: nw.total, od: od.total, best: od.total < nw.total ? "old" : "new", diff: Math.abs(nw.total - od.total), hra: hra, c80: c80, home: Math.min(200000, num(p.home)) };
+    return { nw: nw.total, od: od.total, best: od.total < nw.total ? "old" : "new", diff: Math.abs(nw.total - od.total), hra: hra, c80: c80, home: Math.min(TB.tax.L.home24b, num(p.home)) };
   };
 
   // Documents to bring, from what the profile, saved results and audit show applies. [[document, why]]

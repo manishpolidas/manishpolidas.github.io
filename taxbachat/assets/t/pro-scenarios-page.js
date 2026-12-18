@@ -186,7 +186,7 @@
     var rent = +t.rent || 0, ctc = +t.ctc || 0, o, name;
     if (key === "job") { name = "Take the new job offer"; o = { swM: 6, ctc2: Math.round(ctc * 1.25 / 1000) * 1000 }; }
     else if (key === "home") { name = "Buy a home"; o = { homeInt: 200000, homePrin: 150000, rent: 0 }; }
-    else if (key === "max") { name = "Max out old-regime deductions"; o = { regime: "old", c80: Math.max(0, 150000 - f.epf - (+t.homePrin || 0)), nps1b: 50000, d80self: (+t.age >= 60 ? 50000 : 25000) }; }
+    else if (key === "max") { name = "Max out old-regime deductions"; var LT = TB.tax.L; o = { regime: "old", c80: Math.max(0, LT.c80 - f.epf - (+t.homePrin || 0)), nps1b: LT.nps1b, d80self: (+t.age >= 60 ? LT.d80Senior : LT.d80) }; }
     else { name = "Move to a metro"; o = { city: "metro", rent: rent > 0 ? Math.round(rent * 1.5) : 360000 }; }
     clearSlot(form, n);
     Object.keys(o).forEach(function (kk) { setField(form, "sc" + n + kk, o[kk]); });

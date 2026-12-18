@@ -4,7 +4,7 @@
    section 202), a joint loan, and the first-home deductions 80EE and 80EEA (now sections 130 and 131).
    Both regimes side by side. Uses TB.allow from allow-common.js. */
 (function () {
-  var T = TB.T, A = TB.allow, R = Math.round, M = T.money;
+  var T = TB.T, A = TB.allow, R = Math.round, M = T.money, L = TB.tax.L;
   var STEP = { "2026": 1, "2025": 2, "2024": 3, "2023": 4, "2022": 5 };
 
   TB.tool({
@@ -40,7 +40,7 @@
 
       // 80C (section 123): principal and stamp duty for buying or building, once the home is finished.
       var pIn = !fix && !notYet ? P + v.stamp : 0;
-      var base80 = Math.min(150000, v.epf + v.c80), c80use = R(Math.min(Math.max(0, 150000 - v.epf - v.c80), pIn));
+      var base80 = Math.min(L.c80, v.epf + v.c80), c80use = R(Math.min(Math.max(0, L.c80 - v.epf - v.c80), pIn));
       var salOld = Math.max(0, v.salary - v.hrax), inc = { other: v.other, age: v.age };
       var oB = TB.tax.compute(Object.assign({ regime: "old", salary: salOld, hp: hpBase, dedOld: base80 + v.dedx }, inc));
       var oW = TB.tax.compute(Object.assign({ regime: "old", salary: salOld, hp: hpOld, dedOld: base80 + c80use + v.dedx + extra80 }, inc));
@@ -95,10 +95,10 @@
       else work.push(["Interest", "Capped at " + M(cap) + " for a home you live in, old regime only", R(dedCur)]);
       if (pre5) work.push(["Pre-construction interest", M(R(v.pre * s)) + " ÷ 5, part " + step + " of 5" + (let_ ? "" : ", inside the same cap"), let_ ? -R(pre5) : R(dedPre)]);
       work.push([let_ ? "Income from the house" : "Loss from the house, old regime", let_ ? "Negative is a loss" : "", hpOld]);
-      if (setoff) work.push(["Set off against other income, old regime", "Up to ₹2 lakh a year", -setoff]);
+      if (setoff) work.push(["Set off against other income, old regime", "Up to " + T.lakh(L.hpLoss) + " a year", -setoff]);
       if (cf) work.push(["Carried forward, old regime", "Against house income for up to 8 years", cf]);
       if (extra80) work.push([v.first === "ee" ? "80EE" : "80EEA", "Interest above the limit, up to " + M(e80), extra80]);
-      work.push(["80C room left", "₹1,50,000 less EPF " + M(v.epf) + " and other 80C " + M(v.c80), Math.max(0, 150000 - v.epf - v.c80)],
+      work.push(["80C room left", M(L.c80) + " less EPF " + M(v.epf) + " and other 80C " + M(v.c80), Math.max(0, L.c80 - v.epf - v.c80)],
         ["Principal and stamp duty used", M(R(pIn)) + " paid", c80use],
         ["Old regime tax without the loan", "", oB.total], ["Old regime tax with it", "", oW.total],
         ["New regime tax without the loan", "", nB.total], ["New regime tax with it", let_ ? "Interest comes off the rent; a loss isn’t set off" : "Nothing for a home you live in", nW.total],
@@ -106,7 +106,7 @@
 
       var notes = ["The old regime counts the interest on a home you live in, principal and stamp duty, and 80EE or 80EEA; the new regime counts interest only on a home you let out, against its rent.",
         "To use the old regime you must file your return by the due date, 31 July for most salaried people."];
-      if (s < 1) notes.push("Each co-owner who is also a borrower and pays from their own money claims their own share in their own return, with their own ₹2 lakh and ₹1.5 lakh limits.");
+      if (s < 1) notes.push("Each co-owner who is also a borrower and pays from their own money claims their own share in their own return, with their own " + T.lakh(L.home24b) + " and " + T.lakh(L.c80) + " limits.");
       if (v.first && v.first !== "no") notes.push(v.first === "ee" ? "80EE needs a loan sanctioned from 1 April 2016 to 31 March 2017, of up to ₹35 lakh, for a home worth up to ₹50 lakh, and no other home owned then." :
         "80EEA needs a loan sanctioned from 1 April 2019 to 31 March 2022, for a home with a stamp duty value up to ₹45 lakh, no other home owned then, and no claim under 80EE.");
 

@@ -2,13 +2,13 @@
    80DDB for specified diseases, 80DD for a dependant with a disability, and by investing in their names
    (a gift to a parent is not clubbed; their own slab and senior benefits apply). Each idea alone, then all together. */
 (function () {
-  var T = TB.T, M = T.money, R = Math.round;
+  var T = TB.T, M = T.money, R = Math.round, L = TB.tax.L;
 
   TB.tool({
     calc: function (v) {
       if (!v.salary && !v.other) return { empty: true, emptySub: "Enter your gross salary or other income so your tax can be worked out." };
       var page = +v.page || 0, sr = page >= 60;
-      var d80d = sr ? Math.min(50000, v.pprem + v.pbills) : Math.min(25000, v.pprem);
+      var d80d = sr ? Math.min(L.d80Senior, v.pprem + v.pbills) : Math.min(L.d80, v.pprem);
       var d80ddb = Math.min(v.ddb, sr ? 100000 : 40000);
       var d80dd = v.dis === "80" ? 125000 : v.dis === "40" ? 75000 : 0;
       var inc = v.gift * v.rate / 100;
@@ -17,7 +17,7 @@
       };
       var par = function (add) {
         var bi = v.pint + add;
-        return TB.care.both({ salary: v.ppen, other: bi, age: page }, page >= 60 ? Math.min(50000, bi) : 0);
+        return TB.care.both({ salary: v.ppen, other: bi, age: page }, page >= 60 ? Math.min(L.ttb, bi) : 0);
       };
       var base = me(0, inc), pBase = par(0);
       var ideas = [
@@ -47,8 +47,8 @@
       hints.push("For rent paid to a parent for HRA, see the <a href=\"../rent-to-parents-calculator/\">rent to parents calculator</a>; it is not counted here.");
 
       var work = [
-        ["Parent’s age group", sr ? "60 or older: ₹50,000 limit for 80D, ₹1 lakh for 80DDB" : "Under 60: ₹25,000 limit for 80D, ₹40,000 for 80DDB", ""],
-        ["80D for your parents", sr ? "Premium and bills of an uninsured senior, up to ₹50,000" : "Premium up to ₹25,000", R(d80d)],
+        ["Parent’s age group", sr ? "60 or older: " + M(L.d80Senior) + " limit for 80D, ₹1 lakh for 80DDB" : "Under 60: " + M(L.d80) + " limit for 80D, ₹40,000 for 80DDB", ""],
+        ["80D for your parents", sr ? "Premium and bills of an uninsured senior, up to " + M(L.d80Senior) : "Premium up to " + M(L.d80), R(d80d)],
         ["80DDB", "Spent, net of insurance, up to the limit", R(d80ddb)],
         ["80DD", v.dis === "80" ? "₹1.25 lakh for 80% or more" : v.dis === "40" ? "₹75,000 for 40% to 79%" : "None", d80dd],
         ["Total extra deduction", "Old regime only", R(dAll)],

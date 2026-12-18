@@ -3,7 +3,7 @@
   var T = TB.T;
   var YEARS = ["2023-24", "2024-25", "2025-26", "2026-27"];
   var KEY = function (y) { return y.slice(2, 4) + y.slice(5); };
-  var STD = { "2023-24": 50000, "2024-25": 75000, "2025-26": 75000, "2026-27": 75000 };
+  var STD = function (y) { return TB.tax.stdFor(y); };   // the new regime's standard deduction that year (tax.js)
   var WHY = {
     "2024-25": "Budget of July 2024: the new regime’s standard deduction rose from ₹50,000 to ₹75,000 and the slabs widened (nil to ₹3 lakh, then 5% up to ₹7 lakh, 10% to ₹10 lakh, 15% to ₹12 lakh).",
     "2025-26": "Budget of February 2025: new slabs of ₹4 lakh each (nil to ₹4 lakh, then 5% to 25%, 30% above ₹24 lakh) and a rebate that makes income up to ₹12 lakh tax-free.",
@@ -45,7 +45,7 @@
         var y = YEARS[i], p = YEARS[i - 1];
         var now = res[y].nw.total, was = res[p].nw.total, saved = was - now;
         var stdPart = 0;
-        if (STD[y] !== STD[p]) stdPart = one(v, y, "new", STD[p]).total - now;
+        if (STD(y) !== STD(p)) stdPart = one(v, y, "new", STD(p)).total - now;
         var line = "<b>" + p + " to " + y + ".</b> ";
         if (saved === 0) line += "Your tax is the same, " + (now ? T.money(now) : "nil") + ". ";
         else if (saved > 0) line += "You pay " + T.money(saved) + " less. ";

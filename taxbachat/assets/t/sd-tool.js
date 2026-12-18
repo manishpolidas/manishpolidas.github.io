@@ -43,7 +43,7 @@
     var extra = function (cap) { return Math.max(Math.max(0, nps - cap), agg); };
     var mealEx = Math.min(A.meal, MEAL_YEAR);
     var hraEx = rent > 0 && A.hra > 0 ? Math.max(0, Math.min(A.hra, rent - 0.1 * bd, (metro ? 0.5 : 0.4) * bd)) : 0;
-    var c80 = Math.min(150000, eepf + n("c80x"));
+    var c80 = Math.min(TB.tax.L.c80, eepf + n("c80x"));
     var dedOld = c80 + Math.min(2500, pt) + n("ded");
     var age = n("age");
 

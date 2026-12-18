@@ -9,7 +9,9 @@
   // Assumed yearly returns, % a year. Not forecasts: PPF 7.1, Sukanya 8.2 (NSI rates, this site's own checks), EPF 8.25 (the 2025-26 rate
   // reported); the other three are placeholders the user can change.
   var RATES = { epf: 8.25, ppf: 7.1, ssy: 8.2, fd: 7, elss: 10, nps: 9 };
-  var LT_RATE = 0.125 * (1 + L.cess);   // long-term gain on equity funds above the yearly tax-free amount, with cess
+  // Long-term gain on equity funds above the yearly tax-free amount (112A rate from tax.js), with cess.
+  var LT = TB.tax.SPECIAL.filter(function (s) { return s.key === "ltcg112a"; })[0].rate, LT_RATE = LT * (1 + L.cess);
+  var LTP = Math.round(LT * 1000) / 10 + "%", EXL = "₹" + Math.round(L.ltcgExempt / 1000) / 100 + " lakh";
   var HOME = L.c80;
 
   function norm(v) {
@@ -64,7 +66,7 @@
     var r = rate / 100, fv = function (x) { return x === 0 ? c * yrs : c * (Math.pow(1 + x, yrs) - 1) / x * (1 + x); };
     var raw = fv(r), post = raw, tax = 0, how;
     if (key === "fd") { post = fv(r * (1 - m)); tax = raw - post; how = "interest taxed every year at " + R(m * 1000) / 10 + "%, so it grows at " + R(rate * (1 - m) * 100) / 100 + "% a year"; }
-    else if (key === "elss") { var gain = raw - c * yrs; tax = LT_RATE * Math.max(0, gain - L.ltcgExempt); post = raw - tax; how = "gain above ₹" + L.ltcgExempt.toLocaleString("en-IN") + " taxed at 12.5% plus cess when sold"; }
+    else if (key === "elss") { var gain = raw - c * yrs; tax = LT_RATE * Math.max(0, gain - L.ltcgExempt); post = raw - tax; how = "gain above ₹" + L.ltcgExempt.toLocaleString("en-IN") + " taxed at " + LTP + " plus cess when sold"; }
     else if (key === "nps") { tax = 0.4 * raw * m; post = raw - tax; how = "60% tax-free; the other 40% treated as taxed at " + R(m * 1000) / 10 + "% (this site's reading)"; }
     else how = "interest and maturity tax-free";
     return { fv: R(raw), post: R(post), tax: R(tax), how: how };
@@ -76,11 +78,11 @@
     ssy: { name: "Sukanya Samriddhi (daughter)", lock: "21 years from opening; part out from 18 for education", liq: "Low", tax: "Interest and maturity tax-free", rk: "ssy", vk: "ssy", deduct: "old" },
     vpf: { name: "VPF (extra PF through payroll)", lock: "Until you leave work; early withdrawal can be taxed", liq: "Low to medium", tax: "Tax-free while your yearly PF deposits stay within ₹2.5 lakh (check)", rk: "epf", vk: "epf", deduct: "old" },
     ppf: { name: "PPF", lock: "15 years; part-withdrawals from year 7", liq: "Low", tax: "Interest and maturity tax-free", rk: "ppf", vk: "ppf", deduct: "old" },
-    elss: { name: "ELSS fund", lock: "3 years", liq: "Medium", tax: "Gains above ₹1.25 lakh a year taxed at 12.5% when sold", rk: "elss", vk: "elss", deduct: "old" },
+    elss: { name: "ELSS fund", lock: "3 years", liq: "Medium", tax: "Gains above " + EXL + " a year taxed at " + LTP + " when sold", rk: "elss", vk: "elss", deduct: "old" },
     fd: { name: "5-year tax-saver FD", lock: "5 years, no early exit", liq: "Low", tax: "Interest taxed at your slab rate every year", rk: "fd", vk: "fd", deduct: "old" },
     ppfx: { name: "PPF (no deduction)", lock: "15 years; part-withdrawals from year 7", liq: "Low", tax: "Interest and maturity tax-free", rk: "ppf", vk: "ppf" },
     ssyx: { name: "Sukanya Samriddhi (no deduction)", lock: "21 years from opening; part out from 18", liq: "Low", tax: "Interest and maturity tax-free", rk: "ssy", vk: "ssy" },
-    eqx: { name: "Equity fund (no deduction)", lock: "None; ELSS 3 years if you use one", liq: "High", tax: "Gains above ₹1.25 lakh a year taxed at 12.5% when sold", rk: "elss", vk: "elss" },
+    eqx: { name: "Equity fund (no deduction)", lock: "None; ELSS 3 years if you use one", liq: "High", tax: "Gains above " + EXL + " a year taxed at " + LTP + " when sold", rk: "elss", vk: "elss" },
     fdx: { name: "Bank FD or short-term deposit", lock: "As you choose", liq: "High", tax: "Interest taxed at your slab rate every year", rk: "fd", vk: "fd" }
   };
 

@@ -217,6 +217,15 @@
   // Inherited or gifted: the previous owner's cost and holding period are yours (section 73(1) and 90(9)-(10) of the
   // Income-tax Act, 2025), so the dates and the cost typed in are theirs. The labels say so.
   Q.inherited = function (v) { return v.how === "inherited"; };
+  // Next steps under a result with a gain or loss: links to tools that follow on from it. Empty when there is none.
+  Q.next = function (gain) {
+    if (!Math.round(gain || 0)) return "";
+    return '<p class="nx" id="cg-next"><b>Next steps:</b> ' + [
+      ["advance-tax-calculator", "Gains can mean advance tax"],
+      ["which-itr-form", "Which ITR form? (short-term gains, or long-term gains above ₹1.25 lakh, usually mean ITR-2)"],
+      ["capital-gains-statement-analyser", "Got a broker statement?"]
+    ].map(function (t) { return '<a href="../' + t[0] + '/">' + t[1] + "</a>"; }).join(" · ") + "</p>";
+  };
   Q.INH_NOTE = "<b>Inherited or gifted.</b> Your cost is what the previous owner paid, and the time they held it counts as yours " +
     "(Income-tax Act, 2025, section 73(1), Table Sl. No. 1; sections 2(101)(c) and 90(9)-(10); old sections 49(1) and 2(42A)). " +
     "The 31 January 2018 rule applies by the previous owner’s purchase date.";

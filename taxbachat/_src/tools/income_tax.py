@@ -130,7 +130,9 @@ def _itax(ui):
              "yes, and a loss cuts other income by up to ₹2 lakh"),
         rule("80C, 80CCD(1B), 80D, 80E, 80G, 80TTA, 80TTB", "none of them", "yes, within their limits"),
         rule("Family pension", "a third off, up to ₹25,000", "a third off, up to ₹15,000"),
-        rule("Rebate, 87A, now 156 (residents)", "nil tax up to ₹12 lakh of taxable income", "nil tax up to ₹5 lakh"),
+        rule("Rebate, 87A, now 156 (residents)", "nil tax up to ₹12 lakh of taxable income; just above it, tax "
+             "can’t exceed the income over ₹12 lakh", "nil tax up to ₹5 lakh; one rupee over and the full tax "
+             "is due, with no relief"),
         rule("Tax-free slab", "₹4 lakh at any age", "₹2.5 lakh; ₹3 lakh at 60, ₹5 lakh at 80 (residents)"),
         rule("Highest surcharge", "25%", "37%, above ₹5 crore"),
     ])

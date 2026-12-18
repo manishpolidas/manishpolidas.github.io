@@ -38,7 +38,8 @@
   }
   // Tax before surcharge and cess, after the rebate: nil up to ₹12 lakh in the new regime with marginal
   // relief above it, and up to ₹12,500 off up to ₹5 lakh in the old.
-  function chosen(y) { return YEARS[y] ? y : (TB.year ? TB.year() : YEAR); }
+  // TB.tyc counts calculations that fell back to the picked year, so a tool can label its result with it.
+  function chosen(y) { if (YEARS[y]) return y; TB.tyc = (TB.tyc || 0) + 1; return TB.year ? TB.year() : YEAR; }
   function baseTax(inc, regime, age, year) {
     var Y = YEARS[chosen(year)];
     var tax = slabTax(inc, regime === "new" ? Y.slabs : OLD(age));

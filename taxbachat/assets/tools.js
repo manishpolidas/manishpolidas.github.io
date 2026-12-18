@@ -379,7 +379,7 @@
 
     var yearUsed = !!cfg.followYear;   // does this tool's answer depend on the tax year? (set once its calculation reads TB.year)
     function run() {
-      var v = T.read(form), r, yc = TB.yc || 0;
+      var v = T.read(form), r, yc = TB.yc || 0, tyc = TB.tyc || 0;
       try { r = cfg.calc(v) || { empty: true }; } catch (e) { console.error(e); r = { empty: true, emptySub: "Something went wrong with these numbers." }; }
       if ((TB.yc || 0) > yc) yearUsed = true;
       ctx.v = v; ctx.last = r;
@@ -390,6 +390,10 @@
           if (cfg.followYear && ys) h.textContent = "Tax year " + ys.value;
           else if (yearUsed && !ys && TB.year) h.textContent = "Tax year " + TB.year();
         }
+        // A tax figure worked on the picked year, under a heading that doesn't name it: say which year.
+        var tyl = $("tyl"), showYr = h && !r.empty && (TB.tyc || 0) > tyc && TB.year && !/20\d\d-\d\d/.test(h.textContent);
+        if (showYr && !tyl) { tyl = D.createElement("p"); tyl.id = "tyl"; tyl.className = "small"; h.parentNode.insertBefore(tyl, h.nextSibling); }
+        if (tyl) { tyl.hidden = !showYr; if (showYr) tyl.textContent = "Tax year " + TB.year(); }
       }
       if (cfg.render) cfg.render(r, v, ctx);
       save(r);

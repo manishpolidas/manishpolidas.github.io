@@ -20,6 +20,22 @@
   {
    "name": "Hub ₹14L new = 81,900: taxable 13,25,000; 60,000 + 15% of 1,25,000 (18,750) = 78,750; cess 3,150",
    "eval": "(function(){var g=(+document.querySelector('[data-spg=\"1400000.new\"]').dataset.n);return g===81900||'got '+g+', wanted 81900'})()"
+  },
+  {
+   "name": "Boundary a: ₹12,75,001 new: taxable 12,00,001, rebate relief caps tax at the 1 rupee over; 1",
+   "eval": "(function(){var g=TB.tax.compute({\"salary\": 1275001, \"regime\": \"new\", \"year\": \"2026-27\"}).total;return g===1||'got '+g+', wanted 1'})()"
+  },
+  {
+   "name": "Boundary c: ₹13.5L new: taxable 12,75,000; 71,250 is under the 75,000 over ₹12L, no relief; + 4% = 74,100",
+   "eval": "(function(){var g=TB.tax.compute({\"salary\": 1350000, \"regime\": \"new\", \"year\": \"2026-27\"}).total;return g===74100||'got '+g+', wanted 74100'})()"
+  },
+  {
+   "name": "Boundary d: ₹5,50,000 old: taxable 5,00,000, rebate wipes 12,500; nil",
+   "eval": "(function(){var g=TB.tax.compute({\"salary\": 550000, \"regime\": \"old\", \"year\": \"2026-27\"}).total;return g===0||'got '+g+', wanted 0'})()"
+  },
+  {
+   "name": "Boundary d: ₹5,50,001 old: taxable 5,00,001, no rebate and no relief; 12,500 + 4% = 13,000",
+   "eval": "(function(){var g=TB.tax.compute({\"salary\": 550001, \"regime\": \"old\", \"year\": \"2026-27\"}).total;return g===13000||'got '+g+', wanted 13000'})()"
   }
  ],
  "tol": 0

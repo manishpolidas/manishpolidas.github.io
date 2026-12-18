@@ -617,7 +617,7 @@ def tools(ui):
                  ["Resident who has not given a PAN", "20%", "Whatever the amount", "397(2)"],
                  ["Non-resident", "20% plus cess", "None; the treaty rate can be lower", "207, 393(2)"],
                  ["Resident, foreign company", "None in India", "", "Taxed in your return"]])
-             + "<p>The ₹10,000 limit was ₹5,000 until 2024-25.</p>"),
+             + "<p>The ₹10,000 limit was ₹5,000 until 2024-25. We have not yet confirmed the ₹10,000 figure from an official text, so check with the company or fund house.</p>"),
             ("A worked example", "<p>Your other income is ₹20 lakh in the new regime. Company A paid you ₹50,000 in dividend and Company B paid ₹8,000.</p>"
              + ui.table(["Step", "Sum", "Amount"],
                         [["Dividends", "₹50,000 + ₹8,000", "₹58,000"],

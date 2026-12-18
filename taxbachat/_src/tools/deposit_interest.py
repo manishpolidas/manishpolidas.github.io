@@ -63,7 +63,8 @@ def tools(ui):
                 ("Group the interest by bank", "Rows with the same bank name are added together, because the limit is per bank across all its branches. "
                  "A row with no name counts as a bank of its own."),
                 ("Check the TDS limit", "TDS at 10% is expected once one bank's interest passes ₹50,000 a year (₹1 lakh if you are 60 or over). "
-                 "Savings account interest counts. Without a valid PAN the rate is 20%. The tax is worked out on the whole interest from that bank, and rounded to the rupee."),
+                 "Savings account interest is counted here; many banks do not deduct TDS on savings interest, and we have not confirmed the rule, "
+                 "so check with your bank. Without a valid PAN the rate is 20%. The tax is worked out on the whole interest from that bank, and rounded to the rupee."),
                 ("Take the deduction (old regime only)", "Under 60: up to ₹10,000 of savings interest (80TTA, section 153 of the 2025 Act). "
                  "60 or over: up to ₹50,000 of savings, fixed and recurring deposit and post office deposit interest (80TTB). "
                  "Fixed and recurring deposit interest does not count for 80TTA. There is no such deduction in the new regime."),

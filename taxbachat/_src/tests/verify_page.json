@@ -3,8 +3,8 @@
  "fn": "verification-status",
  "cases": [
   {
-   "name": "page loads with the heading, 15 open items (count line agrees with the list), each with an id and an Affects link",
-   "eval": "(function(){var h=document.querySelector('article.vs h1'); if(!h) return 'no heading'; if(h.textContent.indexOf('still being checked')<0) return 'heading wrong'; var li=document.querySelectorAll('ol.vs-ol > li.vs-i'); if(li.length!==15) return 'need 15 items, got '+li.length; var c=document.getElementById('vs-count'); if(!c||c.textContent.indexOf('15')!==0) return 'count line: '+(c&&c.textContent); for(var i=0;i<li.length;i++){ if(!li[i].querySelector('.vs-l a')) return 'item '+i+' has no link'; if(!li[i].id) return 'item '+i+' has no id'; } return true;})()"
+   "name": "page loads with the heading, 18 open items (count line agrees with the list), each with an id and an Affects link",
+   "eval": "(function(){var h=document.querySelector('article.vs h1'); if(!h) return 'no heading'; if(h.textContent.indexOf('still being checked')<0) return 'heading wrong'; var li=document.querySelectorAll('ol.vs-ol > li.vs-i'); if(li.length!==18) return 'need 18 items, got '+li.length; var c=document.getElementById('vs-count'); if(!c||c.textContent.indexOf('18')!==0) return 'count line: '+(c&&c.textContent); for(var i=0;i<li.length;i++){ if(!li[i].querySelector('.vs-l a')) return 'item '+i+' has no link'; if(!li[i].id) return 'item '+i+' has no id'; } return true;})()"
   },
   {
    "name": "every Affects link points inside the site and every item has real text; the print button and information-not-advice note are present",

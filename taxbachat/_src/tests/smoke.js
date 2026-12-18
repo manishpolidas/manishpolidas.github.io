@@ -61,6 +61,21 @@ const SITE = path.resolve(__dirname, "../..");
       if (info.sw > info.W + 1) bad.push("scrolls sideways (" + info.sw + "px > " + info.W + "px): " + info.wide.join(", "));
       if (!info.h1) bad.push("no h1");
       if (q && info.shown === false) bad.push("example values show no result: " + info.v.trim().slice(0, 80));
+      if (rel === "payroll-investment-declaration/" && name === "desktop") {
+        // A proof tick survives a reload; Reset clears it.
+        const sel = "#tx input[data-pf]";
+        if (!(await page.$(sel))) bad.push("no proof checkboxes");
+        else {
+          const k = await page.getAttribute(sel, "data-pf");
+          if (await page.$("#tlinkkeep")) await page.click("#tlinkkeep");   // keep the example figures so the sheet is there after the reload
+          await page.click("#tx input[data-pf=\"" + k + "\"]"); await page.waitForTimeout(100);
+          await page.reload({ waitUntil: "load" }); await page.waitForTimeout(250);
+          if (!(await page.isChecked('#tx input[data-pf="' + k + '"]'))) bad.push("proof tick lost on reload");
+          { const tx = await page.textContent("#tx"); if (!/Proofs ready: 1 of/.test(tx)) bad.push("proof count not shown after reload: " + tx.slice(0, 120)); }
+          await page.click("#treset"); await page.waitForTimeout(100);
+          if (await page.evaluate(() => localStorage.getItem(TB.payroll.PKEY))) bad.push("Reset left the proof ticks");
+        }
+      }
       if (bad.length) { fail++; console.log("FAIL " + rel + " (" + name + ")\n     " + bad.join("\n     ")); }
       n++;
       await page.close();

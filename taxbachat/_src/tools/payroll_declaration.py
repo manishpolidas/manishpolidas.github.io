@@ -76,6 +76,11 @@ def tools(ui):
                 ("Fix it in your return", "If you missed a proof or a date, you can still claim what you are due in your income tax return, with the documents.")])),
             ("Rent receipts and landlord PAN", "<p>For HRA, employers usually ask for rent receipts or a rent agreement with bank records. When rent is more than ₹1 lakh a year, "
              "give your landlord’s name, address and PAN. Without the PAN, payroll may refuse the HRA claim. The HRA exemption itself is worked on the HRA calculator.</p>"),
+            ("Proofs in January and February", "<p>The Proofs list under your sheet shows, for each item you declared, the extra tax if it is not proven. "
+             "Tick each one as its proof is ready; the ticks and the date stay in this browser and Reset clears them. Your employer sets the date and which proofs it accepts. "
+             "An estimate, not your payslip.</p><p>Papers to gather: " + ui.tool("documents-checklist", "Documents checklist") + ". Rent receipts: "
+             + ui.tool("rent-receipt-generator", "Rent receipt generator") + ". Short of 80C before 31 March: " + ui.tool("march-tax-saver", "March tax saver")
+             + ". What you can claim: " + ui.tool("deduction-checker", "Deduction checker") + " and " + ui.tool("tax-saving-plan", "Tax saving plan") + ".</p>"),
             ("Plan the whole year", "<p>For a ranked plan with dates and documents, see " + ui.tool("professional-tax-planning", "Professional tax planning") + ".</p>"),
             ("Common mistakes", ui.bullets([
                 "Declaring more than you can pay: unproven items are added back and tax is cut from the last months’ pay.",

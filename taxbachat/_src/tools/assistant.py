@@ -466,8 +466,9 @@ Q("sukanya", "deductions", "How is Sukanya Samriddhi taxed?",
   br=["sukanya-samriddhi"], tl=["sukanya-samriddhi-calculator"], alt=["ssy tax benefit", "sukanya samriddhi yojana"], kw="sukanya ssy daughter", s=["nsi"])
 Q("ppf-ssy-minimum", "deductions", "What is the minimum PPF or Sukanya Samriddhi deposit before 31 March?",
   "At least ₹500 a tax year in PPF and ₹250 in Sukanya Samriddhi. Miss it and the account is discontinued (PPF) or in default "
-  "(Sukanya) until you pay ₹50 for each year missed, plus the missed deposits. A deposit after 5 March earns nothing until April.",
-  br=["ppf", "sukanya-samriddhi"], tl=["ppf-calculator", "sukanya-samriddhi-calculator"],
+  "(Sukanya) until you pay the missed deposits plus a ₹50 fee: ₹50 for each year missed in Sukanya; in PPF the scheme text doesn’t make clear whether it is once or for each year. "
+  "The keep-alive checker works it out. A deposit after 5 March earns nothing until April.",
+  br=["ppf", "sukanya-samriddhi"], tl=["ppf-ssy-keep-alive-checker", "ppf-calculator", "sukanya-samriddhi-calculator"],
   alt=["ppf minimum deposit", "ssy minimum deposit", "minimum amount in ppf every year", "ppf minimum kitna dalna hai"],
   kw="minimum discontinued default revive", s=["nsi"])
 Q("scss", "deductions", "What is the tax on SCSS and other senior citizen schemes?",

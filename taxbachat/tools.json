@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 179,
+ "count": 180,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -4956,6 +4956,33 @@
     "stcg": "200000"
    },
    "empty": "Enter your F&O profit and loss to see the tax."
+  },
+  {
+   "slug": "ppf-ssy-keep-alive-checker",
+   "name": "PPF and Sukanya keep-alive checker",
+   "group": "schemes",
+   "blurb": "The minimum to put in by 31 March so a PPF or Sukanya Samriddhi account doesn’t lapse, and what reviving a lapsed one costs.",
+   "url": "https://manishpolidas.github.io/taxbachat/ppf-ssy-keep-alive-checker/",
+   "keywords": [
+    "ppf minimum deposit",
+    "ppf discontinued",
+    "revive ppf account",
+    "ppf penalty",
+    "sukanya minimum deposit",
+    "sukanya default",
+    "ssy penalty",
+    "ssy revive",
+    "inactive ppf",
+    "31 march deposit reminder"
+   ],
+   "example": {
+    "ppf": true,
+    "ppf_miss": "0",
+    "ssy": true,
+    "ssy_miss": "2",
+    "ssy_yrs": "6"
+   },
+   "empty": "Tick PPF or Sukanya Samriddhi to start."
   },
   {
    "slug": "rent-tds-calculator",

@@ -91,7 +91,7 @@ def _ppf(ui):
         "<b>One account each.</b> You can also open one as guardian for each minor child, but what you put in your "
         "own and your children’s accounts shares the same ₹1,50,000.",
         "<b>Miss a year and it lapses.</b> An account that doesn’t get the ₹500 minimum is discontinued. To revive it "
-        "before maturity, pay ₹500 for each year missed plus a ₹50 fee for each.",
+        "before maturity, pay ₹500 for each year missed plus a ₹50 fee. The scheme text doesn’t make clear whether the fee is paid once or for each year; ask your post office or bank.",
         "<b>Loans in years 3 to 6.</b> From the third tax year (counting the year you open it as the first) to the "
         "sixth, you can borrow up to 25% of the balance at the end of the second year before the year you borrow. "
         "Repay the loan within 36 months, then interest at 1% a year; if it isn’t repaid in 36 months, the interest "

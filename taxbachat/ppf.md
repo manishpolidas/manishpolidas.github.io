@@ -25,7 +25,7 @@ PPF takes ₹500 to ₹1.5 lakh a year for 15 years. Deposits count for 80C in t
 
 ## Watch out for
 
-- Miss the ₹500 minimum in a year and the account is discontinued until you pay ₹50 for each year missed, plus the missed deposits.
+- Miss the ₹500 minimum in a year and the account is discontinued until you pay the missed deposits (₹500 for each year) plus a ₹50 fee; ask your post office or bank whether the fee is once or for each year.
 - Deposits above ₹1.5 lakh in a year earn no interest and get no deduction.
 - Your own account and any you run for a minor child share the ₹1.5 lakh limit.
 

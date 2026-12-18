@@ -1,0 +1,61 @@
+{
+ "page": "sukanya-samriddhi-calculator/",
+ "fn": "sukanya-samriddhi-calculator",
+ "tol": 0,
+ "cases": [
+  {
+   "name": "₹249 a year: under the ₹250 minimum, no result",
+   "in": {
+    "dep": 249
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~₹250"
+   }
+  },
+  {
+   "name": "₹250 a year, the minimum: accepted; 15 deposits = 3,750",
+   "in": {
+    "dep": 250
+   },
+   "expect": {
+    "n.deposits": 3750
+   }
+  },
+  {
+   "name": "₹1,50,000 a year, the cap: 15 × 1,50,000 = 22,50,000; the hint is the new-regime note, not the cap warning",
+   "in": {
+    "dep": 150000,
+    "regime": "new"
+   },
+   "expect": {
+    "n.deposits": 2250000,
+    "n.y1": 12300,
+    "n.maturity": 7182127,
+    "hint": "~No 80C in the new regime"
+   }
+  },
+  {
+   "name": "₹1,50,001 a year: over the cap, counted as 1,50,000, so the same 22,50,000 and 71,82,127, with the cap warning",
+   "in": {
+    "dep": 150001
+   },
+   "expect": {
+    "n.deposits": 2250000,
+    "n.maturity": 7182127,
+    "hint": "~₹1.5 lakh a year is the most"
+   }
+  },
+  {
+   "name": "Girl aged 9: under 10, so the account can be opened; she is 9 + 21 = 30 at maturity",
+   "in": {
+    "dep": 150000,
+    "gage": 9
+   },
+   "expect": {
+    "n.ageAtMaturity": 30,
+    "n.deposits": 2250000
+   }
+  }
+ ]
+}

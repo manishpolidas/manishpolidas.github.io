@@ -1,0 +1,23 @@
+{
+ "page": "winnings-tax-calculator/",
+ "fn": "winnings-tax-calculator",
+ "tol": 0,
+ "cases": [
+  {"name": "Lottery, one win exactly 10,000: TDS only on a single win above 10,000, so none; tax still 10,000 × 31.2% = 3,120",
+   "in": {"ty": "lot", "am_1": 10000}, "expect": {"n.tdsExpected": 0, "n.tax": 3120}},
+  {"name": "Lottery, one win 10,001: TDS 30% = 3,000.30, rounds to 3,000; tax 10,001 × 31.2% = 3,120.31, rounds to 3,120",
+   "in": {"ty": "lot", "am_1": 10001}, "expect": {"n.tdsExpected": 3000, "n.tax": 3120}},
+  {"name": "Two wins, 10,000 and 10,001: TDS line by line, none on the first and 3,000 on the second; tax on 20,001 = 6,240.31, so 6,240",
+   "in": {"ty": "lot", "am_1": 10000, "am_2": 10001}, "expect": {"n.total": 20001, "n.tdsExpected": 3000, "n.tax": 6240, "n.wins": 2}},
+  {"name": "Two wins of 6,000: 12,000 together is above 10,000, but each single win is not, so no TDS; tax 12,000 × 31.2% = 3,744",
+   "in": {"ty": "show", "am_1": 6000, "am_2": 6000}, "expect": {"n.tdsExpected": 0, "n.tax": 3744}},
+  {"name": "Horse race, one win 10,001: TDS 3,000",
+   "in": {"ty": "horse", "am_1": 10001}, "expect": {"n.tdsExpected": 3000}},
+  {"name": "Game show, one win 10,001 with TDS of 3,000 deducted: tax 3,120, so 120 still to pay",
+   "in": {"ty": "show", "am_1": 10001, "tds": 3000}, "expect": {"n.tax": 3120, "n.balance": 120}},
+  {"name": "Online game, net winnings 5,000 (withdrawals 15,000 less deposits 10,000): no limit, TDS 30% = 1,500; tax 1,560",
+   "in": {"ty": "online", "dep": 10000, "wd": 15000, "op": 0, "cl": 0}, "expect": {"n.total": 5000, "n.tdsExpected": 1500, "n.tax": 1560}},
+  {"name": "Online game, withdrawals equal deposits: net winnings nil, no tax",
+   "in": {"ty": "online", "dep": 10000, "wd": 10000, "op": 0, "cl": 0}, "expect": {"empty": true, "n.tax": 0}}
+ ]
+}

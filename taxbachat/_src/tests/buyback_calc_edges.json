@@ -1,0 +1,31 @@
+{
+ "page": "buyback-tax-calculator/",
+ "fn": "buyback-tax-calculator",
+ "tol": 0,
+ "cases": [
+  {"name": "Buyback on 31 March 2026: before the 1 April 2026 start, not covered",
+   "in": {"bd": "2026-03-31", "pd": "2025-01-10", "tn": 100, "bpx": 150, "cps": 100}, "expect": {"empty": true}},
+  {"name": "Buyback on 1 April 2026: covered; long-term (bought 10 January 2025), gain 5,000 within the 1.25 lakh, tax nil",
+   "in": {"bd": "2026-04-01", "pd": "2025-01-10", "tn": 100, "bpx": 150, "cps": 100}, "expect": {"n.gain": 5000, "n.long": 1, "n.tax": 0}},
+  {"name": "Bought 31 May 2025, buyback 31 May 2026: exactly 12 months, not more, so short-term; 20% of 5,000 + 4% cess = 1,040",
+   "in": {"bd": "2026-05-31", "pd": "2025-05-31", "tn": 100, "bpx": 150, "cps": 100}, "expect": {"n.long": 0, "n.tax": 1040}},
+  {"name": "Bought 31 May 2025, buyback 1 June 2026: more than 12 months, long-term, tax nil",
+   "in": {"bd": "2026-06-01", "pd": "2025-05-31", "tn": 100, "bpx": 150, "cps": 100}, "expect": {"n.long": 1, "n.tax": 0}},
+  {"name": "Long-term gain exactly 1,25,000 (1,000 × 125), nothing else: all of it within the exemption, tax nil",
+   "in": {"bd": "2026-06-15", "pd": "2025-05-11", "tn": 1000, "bpx": 225, "cps": 100}, "expect": {"n.gain": 125000, "n.free": 125000, "n.taxable": 0, "n.tax": 0}},
+  {"name": "Long-term gain 1,25,001: 1 rupee over the exemption, taxable 1, 12.5% + cess = 0.13, rounds to 0",
+   "in": {"bd": "2026-06-15", "pd": "2025-05-11", "tn": 1, "bpx": 125101, "cps": 100}, "expect": {"n.gain": 125001, "n.free": 125000, "n.taxable": 1, "n.tax": 0}},
+  {"name": "Long-term gain 1,26,000: 1,000 over the exemption, 12.5% = 125, cess 5, tax 130",
+   "in": {"bd": "2026-06-15", "pd": "2025-05-11", "tn": 1000, "bpx": 226, "cps": 100}, "expect": {"n.taxable": 1000, "n.tax": 130}},
+  {"name": "Other long-term gains 1,24,999 leave 1 rupee free: gain 5,000, free 1, taxable 4,999 × 12.5% × 1.04 = 649.87, so 650",
+   "in": {"bd": "2026-06-15", "pd": "2025-05-11", "tn": 100, "bpx": 150, "cps": 100, "oth_lt": 124999}, "expect": {"n.free": 1, "n.taxable": 4999, "n.tax": 650}},
+  {"name": "Bonus shares, cost 0, short-term: 100 × 150 = 15,000 all gain, 20% + cess = 3,120",
+   "in": {"bd": "2026-06-15", "pd": "2025-11-27", "tn": 100, "bpx": 150, "cps": 0}, "expect": {"n.gain": 15000, "n.tax": 3120}},
+  {"name": "Buyback price equal to cost: gain 0, no tax",
+   "in": {"bd": "2026-06-15", "pd": "2025-11-27", "tn": 100, "bpx": 100, "cps": 100}, "expect": {"n.gain": 0, "n.tax": 0}},
+  {"name": "All 100 tendered accepted: nothing left",
+   "in": {"bd": "2026-06-15", "pd": "2025-11-27", "tn": 100, "ac": 100, "bpx": 150, "cps": 100}, "expect": {"n.left": 0, "n.gain": 5000}},
+  {"name": "None accepted: no buyback money, no result",
+   "in": {"bd": "2026-06-15", "pd": "2025-11-27", "tn": 100, "ac": 0, "bpx": 150, "cps": 100}, "expect": {"empty": true}}
+ ]
+}

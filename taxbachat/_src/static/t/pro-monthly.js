@@ -16,12 +16,13 @@
     i = i || {};
     var year = i.year || TB.year(), y = parseInt(year, 10) || 2026;
     var emp = clamp(Math.round(N(i.monthsPaid) || 12), 1, 12), f = emp / 12;
-    var basic = N(i.basic);
+    // A typed basic pay is used as typed, 0 included (then no HRA is exempt); only a blank field is filled in.
+    var basicGiven = i.basic !== "" && i.basic != null, basic = N(i.basic);
     // CTC is the source of truth for pay: with a CTC, pay is CTC less employer PF, gratuity and the bonus (parts entered without the rest are
     // special allowance, which is still pay). A pay figure typed on this page, with no CTC behind it, is used as it is.
     var f0 = N(i.ctc) && TB.pro.fill ? TB.pro.fill(i, year) : null;
     var gross = N(i.gross) || (f0 ? f0.gross : 0);
-    if (!basic) basic = f0 ? f0.basic : R(gross * 0.4);
+    if (!basicGiven) basic = f0 ? f0.basic : R(gross * 0.4);
     var hraIn = f0 && !(i.hra !== "" && i.hra != null) ? f0.hra : N(i.hra);
     var epfIn = f0 && !(i.epf !== "" && i.epf != null) ? f0.epf : N(i.epf);
     var age = N(i.age) || 30;
@@ -47,6 +48,8 @@
     c.limSelf = c.age >= 60 ? L.d80Senior : L.d80;
     c.limPar = c.parSenior ? L.d80Senior : L.d80;
     c.enpsCap = function (rg) { return R(c.basic * f * (rg === "old" ? L.enpsOld : L.enpsNew)); };
+    // Your own NPS over ₹50,000 counts under 80CCD(1), up to 10% of basic, inside the 80C limit (TB.tax.npsOwn).
+    c.npsOwn = function (nps, items80) { return TB.tax.npsOwn(nps, c.basic * f * L.enpsOld, items80); };
     return c;
   }
 
@@ -60,7 +63,8 @@
     if (rg === "new") { o.salary = salary; o.dedNew = enps; return TB.tax.compute(o); }
     var ded = Math.min(L.c80, c.epfN) + enps;
     if (declared) {
-      ded = Math.min(L.c80, c.epfN + pick("c80") + pick("homePrin")) + Math.min(L.nps1b, pick("nps1b")) + enps +
+      var sp = c.npsOwn(pick("nps1b"), c.epfN + pick("c80") + pick("homePrin"));
+      ded = sp.c80 + sp.b1 + enps +
         Math.min(c.limSelf, pick("d80self")) + Math.min(c.limPar, pick("d80par"));
       salary -= Math.min(salary, c.hraEx + Math.min(c.lta, salary));
       o.hp = -N(pick("homeInt"));
@@ -128,7 +132,7 @@
     // 3. Room left under each limit, the tax it saves, and the monthly amount to reach it by 31 March.
     var togo = monthsToGo(c, at), per = function (x) { return togo > 0 ? Math.ceil(x / togo / 100) * 100 : 0; };
     var inv = [], base = annual(c, rg, true, true).total, stackD = {}, prevT = base;
-    var room80c = Math.max(0, L.c80 - c.epfN - c.c80 - c.homePrin);
+    var room80c = Math.max(0, L.c80 - c.epfN - c.c80 - c.homePrin - c.npsOwn(c.nps1b, 0).ccd1);
     var roomNps = Math.max(0, L.nps1b - c.nps1b), roomSelf = Math.max(0, c.limSelf - c.d80self), roomPar = Math.max(0, c.limPar - c.d80par);
     var roomEnps = Math.max(0, c.enpsCap(rg) - c.enps);
     var oldOnly = rg === "new";

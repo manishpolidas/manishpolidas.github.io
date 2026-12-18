@@ -17,7 +17,7 @@
 // EPF + the other 80C items there. Tax figures are compared with income-tax-calculator given the same claims.
 // By design, not checked:
 //   - "Basic 0" on hra-calculator and rent-to-parents-calculator: they ask for basic pay rather than show a figure.
-//     (Pages that read a typed 0 as blank are FIXME entries below.)
+//     Every other page takes a typed 0 as 0 (no exemption); only a blank basic is filled in.
 //   - couple-tax-planner has no age (self 80D at the under-60 limit), no NPS fields, and reports the cheaper
 //     regime's tax only; its HRA is also capped at the salary.
 //   - salary-simulator is a planner: its 80C, 80D and NPS steps are the most you could claim, not what you typed.
@@ -36,21 +36,9 @@ const serve = require("./serve");
 const TODAY = new Date("2026-12-18T12:00:00+05:30");   // tax year 2026-27, whatever the real clock or TB_TODAY says
 
 // Known bugs: check key -> note. The check still runs; a pass prints "FIXED?" so the entry can go.
-const FIXME = {
-  "old-regime tax|N1 own NPS ₹60,000|deduction-checker/": "FIXME: ₹60,000 of own NPS typed as 80CCD(1B), salary ₹15 lakh, basic ₹6 lakh, 80C otherwise empty. deduction-checker counts ₹50,000 under 80CCD(1B) and moves the other ₹10,000 into 80CCD(1) inside the empty 80C room (adv-core.js A.check: ccd1 = own NPS over the 1B room, up to 10% of basic), so its old-regime tax is ₹2,38,680. income-tax-calculator, old-vs-new, payroll-investment-declaration, tax-saving-plan and pro-monthly-tax-plan cap the field at ₹50,000 and drop the ₹10,000: ₹2,41,800 (₹3,120 more). The law allows the excess under 80CCD(1) within 80C, so deduction-checker looks right and the others under-count while 80C has room; with 80C full (case A1) all agree. Decide whether the 80CCD(1B) fields should spill over into 80C or say that they don't"
-};
-// Basic pay typed as 0: the HRA limits of 10% and 50% / 40% of basic are then ₹0 and ₹0, so nothing is exempt, as
-// deduction-checker, salary-simulator and couple-tax-planner work it out (hra-calculator and rent-to-parents-calculator
-// ask for basic pay instead). These pages read a typed 0 like a blank field and assume a basic pay.
-const BASIC0 = "FIXME: basic pay typed as 0 (salary ₹8 lakh, HRA ₹2 lakh, rent ₹2.4 lakh) is read as blank: old-vs-new assumes 50% of " +
-  "salary as basic (exemption ₹2,00,000 metro, ₹1,60,000 elsewhere; old-regime tax ₹23,400 / ₹31,720), it-employee-tax-planner, " +
-  "payroll-investment-declaration and pro-monthly-tax-plan assume 40% (₹1,60,000 / ₹1,28,000; old-regime tax ₹31,720 / ₹38,376). " +
-  "deduction-checker, salary-simulator and couple-tax-planner take the 0: no exemption, old-regime tax ₹65,000. A typed 0 is not " +
-  "blank; decide whether these pages should keep the 0 or say they replaced it";
-for (const c of ["H7 basic 0, metro", "H8 basic 0, non-metro"]) {
-  for (const rel of ["old-vs-new/", "it-employee-tax-planner/", "payroll-investment-declaration/"]) FIXME["HRA|" + c + "|" + rel] = BASIC0;
-  for (const rel of ["old-vs-new/", "it-employee-tax-planner/", "payroll-investment-declaration/", "pro-monthly-tax-plan/"]) FIXME["HRA old-regime tax|" + c + "|" + rel] = BASIC0;
-}
+// (Basic pay typed as 0, and own NPS over ₹50,000 spilling into 80CCD(1) within 80C via TB.tax.npsOwn, were fixed on
+// 18 December 2026.)
+const FIXME = {};
 
 // ---- cases. All yearly. sal = gross salary (employer NPS inside it), metro = one of the big cities.
 const HRA = [
@@ -114,12 +102,12 @@ const PAGES = {
     return r.empty ? { empty: r.emptySub } : { hra: r.n.ex };
   }` },
   "old-vs-new/": { has: ["hra", "rent", "epf", "c80", "n1b", "enps", "d80s", "d80p", "psen", "age"], fold: true, fn: `(c) => {
-    const set = (id, x) => { const e = document.getElementById(id); e.value = x ? String(x) : ""; e.dispatchEvent(new Event("input")); };
+    const set = (id, x, keep0) => { const e = document.getElementById(id); e.value = x || (keep0 && x === 0) ? String(x) : ""; e.dispatchEvent(new Event("input")); };
     const seg = (k, x) => document.querySelector('[data-seg="' + k + '"] button[data-v="' + x + '"]').click();
     document.querySelectorAll("main input").forEach((e) => { if (!/checkbox|radio|hidden/.test(e.type) && e.value) set(e.id, ""); });
     seg("city", c.metro === false ? "other" : "big"); seg("parsen", c.psen ? "yes" : "no");
     seg("age", (c.age || 0) >= 80 ? "80" : (c.age || 0) >= 60 ? "60" : "0");
-    set("basic", c.basic); set("hra", c.hra); set("rent", c.rent); set("c80", (c.epf || 0) + (c.c80 || 0)); set("nps1b", c.n1b);
+    set("basic", c.basic, true); set("hra", c.hra); set("rent", c.rent); set("c80", (c.epf || 0) + (c.c80 || 0)); set("nps1b", c.n1b);
     set("enps", c.enps); set("d80", c.d80s); set("d80p", c.d80p); set("gross", c.sal);
     const rs = (t) => +(t.replace(/[^\\d]/g, "") || 0);
     const row = (dl, name) => { const dt = [...document.querySelectorAll("#" + dl + " dt")].find((d) => d.textContent.trim() === name); return dt ? rs(dt.nextElementSibling.textContent) : 0; };

@@ -109,6 +109,8 @@
    "expect": {
     "empty": true
    }
-  }
+  },
+  {"name": "Basic pay typed as 0 is 0, not blank: no HRA exemption. Old: 8,00,000 − 50,000 = 7,50,000 → 65,000 with cess", "in": {"fixed": 800000, "basic": 0, "hra": 200000, "rent": 240000, "city": "metro"}, "expect": {"n.hra": 0, "n.oldTax": 65000}},
+  {"name": "Basic pay left blank still means 40% of fixed pay (3,20,000): HRA 1,60,000 in a big city", "in": {"fixed": 800000, "basic": "", "hra": 200000, "rent": 240000, "city": "metro"}, "expect": {"n.hra": 160000}}
  ]
 }

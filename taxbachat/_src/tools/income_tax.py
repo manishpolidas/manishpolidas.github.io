@@ -1,6 +1,8 @@
 """Core income-tax calculators: the full income tax calculator (both regimes, every head of income), the advance
 tax calculator and the interest calculator for 234A, 234B and 234C. Scripts: static/t/itax-*.js."""
 
+import config as C
+
 VERIFIED = "2026-12-09"
 
 EFILE_FAQ = ("Income Tax Department e-filing portal: tax payments under the Income-tax Act, 2025 (sections 404, 408, "
@@ -98,7 +100,7 @@ def _itax(ui):
         + ui.opt("Deductions",
                  fld("c80", "80C, now section 123", "EPF, PPF, ELSS, life cover, tuition fees, home-loan principal and "
                      "more: up to ₹1.5 lakh")
-                 + fld("nps1b", "Your own NPS, 80CCD(1B)", "Up to ₹50,000 more")
+                 + fld("nps1b", "Your own NPS, 80CCD(1B)", "Up to ₹50,000 more. Above that it counts under 80CCD(1), within the ₹1.5 lakh 80C limit")
                  + fld("d80", "Health insurance for you and your family, 80D", "Up to ₹25,000, or ₹50,000 if you’re 60 "
                        "or older")
                  + fld("d80p", "Health insurance for your parents, 80D", "Up to ₹25,000, or ₹50,000 if a parent is 60 "
@@ -233,7 +235,7 @@ def _itax(ui):
                 + ui.tool("home-loan-tax-calculator", "home loan tax calculator"),
             ])),
         ],
-        sources=[SLABS, MEMO, EFILE_FAQ, NEW_ACT],
+        sources=[SLABS, MEMO, EFILE_FAQ, NEW_ACT, C.NPS_80CCE],
         verified=VERIFIED,
     )
 

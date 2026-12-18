@@ -169,6 +169,9 @@
   {
    "name": "LTA exemption is the travel cost, not prorated by months: old regime, joining October, 12,00,000 × 6/12 = 6,00,000 less 50,000 = 5,50,000 → 22,500 + cess = 23,400; a 40,000 LTA claim takes the full 40,000 off: 5,10,000 → 14,500 + cess = 15,080",
    "eval": "(function(){var P=function(o){return TB.pro.monthly(Object.assign({now:Date.UTC(2026,3,10),regime:'new'},o));};var a=P({gross:1200000,monthsPaid:6,regime:'old'}),b=P({gross:1200000,monthsPaid:6,regime:'old',lta:40000});if(a.tax!==23400)return 'no LTA '+a.tax;return b.tax===15080||'with LTA '+b.tax;})()"
-  }
+  },
+  {"name": "Basic pay typed as 0 is 0, not blank: no HRA exemption; old regime 7,50,000 taxable → 65,000", "eval": "(function(){var r=TB.pro.monthly({now:Date.UTC(2026,3,10),gross:800000,basic:0,hra:200000,rent:240000,city:'metro',regime:'old'});if(r.hraEx!==0)return 'hraEx '+r.hraEx;if(r.taxOld!==65000)return 'taxOld '+r.taxOld;return true;})()"},
+  {"name": "Basic pay left blank still means 40% of pay (3,20,000): HRA 1,60,000", "eval": "(function(){var r=TB.pro.monthly({now:Date.UTC(2026,3,10),gross:800000,basic:'',hra:200000,rent:240000,city:'metro',regime:'old'});return r.hraEx===160000?true:'hraEx '+r.hraEx;})()"},
+  {"name": "Own NPS ₹60,000, no other 80C: ₹50,000 under 80CCD(1B), ₹10,000 under 80CCD(1) inside 80C (TB.tax.npsOwn). 13,90,000 taxable → 2,38,680", "eval": "(function(){var r=TB.pro.monthly({now:Date.UTC(2026,3,10),gross:1500000,basic:600000,epf:0,nps1b:60000,regime:'old'});return r.taxOld===238680?true:'taxOld '+r.taxOld;})()"}
  ]
 }

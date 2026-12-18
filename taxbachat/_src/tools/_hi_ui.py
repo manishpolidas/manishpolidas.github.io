@@ -239,7 +239,7 @@ E = {
     "Optional. All but the last are for the old regime only. 80TTA and 80TTB are worked out from your interest.": "वैकल्पिक। आख़िरी को छोड़कर बाक़ी सिर्फ़ पुरानी व्यवस्था के लिए हैं। 80TTA और 80TTB आपके ब्याज से निकाले जाते हैं।",
     "80C, now section 123": "80C, अब धारा 123",
     "EPF, PPF, ELSS, life cover, tuition fees, home-loan principal and more: up to ₹1.5 lakh": "EPF, PPF, ELSS, जीवन बीमा, ट्यूशन फ़ीस, गृह ऋण की मूल राशि और बहुत कुछ: ₹1.5 लाख तक",
-    "Up to ₹50,000 more": "₹50,000 और",
+    "Up to ₹50,000 more. Above that it counts under 80CCD(1), within the ₹1.5 lakh 80C limit": "₹50,000 और। इससे ऊपर की रकम 80CCD(1) में, 80C की ₹1.5 लाख की सीमा के भीतर गिनी जाती है",
     "Health insurance for you and your family, 80D": "आपके और परिवार के स्वास्थ्य बीमा के लिए, 80D",
     "Up to ₹25,000, or ₹50,000 if you’re 60 or older": "₹25,000 तक, या 60 साल या ऊपर के हों तो ₹50,000",
     "Health insurance for your parents, 80D": "माता-पिता के स्वास्थ्य बीमा के लिए, 80D",
@@ -441,7 +441,7 @@ E = {
     "A parent is 60 or older": "माता-पिता में कोई 60 साल या ऊपर का है",
     "Lifts their limit to ₹50,000": "उनकी सीमा ₹50,000 हो जाती है",
     "NPS you paid yourself, 80CCD(1B)": "आपने ख़ुद जो NPS भरा, 80CCD(1B)",
-    "Tier I, over and above 80C": "टियर I, 80C के ऊपर",
+    "Tier I, over and above 80C; above ₹50,000 it counts under 80CCD(1), within the 80C limit": "टियर I, 80C के ऊपर; ₹50,000 से ऊपर की रकम 80CCD(1) में, 80C की सीमा के भीतर गिनी जाती है",
     "Home-loan interest paid": "भरा हुआ गृह ऋण का ब्याज",
     "Self-occupied house, up to ₹2 lakh counts": "ख़ुद के रहने का घर, ₹2 लाख तक गिना जाता है",
     "Other old-regime deductions you already have": "पुरानी व्यवस्था की दूसरी कटौतियाँ जो आपके पास पहले से हैं",
@@ -833,6 +833,19 @@ W.update({
     "Interest": "ब्याज", "Other income": "अन्य आय", "Business or profession": "व्यवसाय या पेशा", "Dividends": "लाभांश",
     "employer NPS": "नियोक्ता का NPS", "new regime": "नई व्यवस्था", "old regime": "पुरानी व्यवस्था", "advance and self-assessment tax": "अग्रिम और स्व-आकलन कर",
 })
+# Your own NPS over ₹50,000: 80CCD(1) inside the 80C limit (TB.tax.npsOwn), on old-vs-new and the income tax calculator.
+E.update({
+    "NPS over ₹50,000, 80CCD(1), within the 80C limit": "₹50,000 से ऊपर का NPS, 80CCD(1), 80C की सीमा के भीतर",
+    "80C (EPF and your NPS over ₹50,000 counted)": "80C (EPF और ₹50,000 से ऊपर का आपका NPS गिना हुआ)",
+    "80CCD(1B) is capped at ₹50,000. Your NPS above it counts under 80CCD(1), but that shares the ₹1.5 lakh 80C limit, which is already full.":
+        "80CCD(1B) की सीमा ₹50,000 है। इससे ऊपर का आपका NPS 80CCD(1) में गिना जाता है, पर वह 80C की ₹1.5 लाख की सीमा में आता है, जो पहले ही भर चुकी है।",
+    "80CCD(1B) is capped at ₹50,000. NPS above it counts under 80CCD(1) only up to 10% of basic pay, which leaves nothing here.":
+        "80CCD(1B) की सीमा ₹50,000 है। इससे ऊपर का NPS 80CCD(1) में मूल वेतन के 10% तक ही गिना जाता है, जिससे यहाँ कुछ नहीं बचता।",
+})
+P += [
+    (r"^Your own NPS over ₹50,000 counts under 80CCD\(1\), inside the ₹1\.5 lakh 80C limit: we counted " + A + r" under 80CCD\(1B\) and " + A + r" under 80CCD\(1\)\.$",
+     "₹50,000 से ऊपर का आपका अपना NPS 80CCD(1) में, 80C की ₹1.5 लाख की सीमा के भीतर गिना जाता है: हमने $1 80CCD(1B) में और $2 80CCD(1) में गिना।"),
+]
 _RATE = r"([\d.]+%)"
 P += [
     (r"^(\d{1,2}) (" + "|".join(MONTHS) + r") (\d{4})$", "$1 $2 $3"),

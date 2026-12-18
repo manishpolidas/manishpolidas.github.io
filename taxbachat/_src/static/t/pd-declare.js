@@ -46,7 +46,9 @@
     var raw = typeof document !== "undefined" && document.getElementById("months"), neg = !!(raw && v._given.months && /^\s*[-\u2212(]/.test(raw.value));
     if (neg || v._negMonths || !(left >= 0) || left > 12) return { verdict: "Check the months left", sub: "Months left should be from 0 to 12. Leave it blank to count from today’s date." };
     var elapsed = 12 - left, old = v.regime === "old";
-    var basic = v._given.basic && v.basic ? v.basic : R(salary * 0.4);
+    // A typed basic pay is used as typed, 0 included (then no HRA is exempt and employer NPS gets no room); only a
+    // blank field is taken as 40% of the salary.
+    var basic = v._given.basic ? v.basic : R(salary * 0.4);
     var age = v.age;
 
     // Each item: what you declare, what counts in the chosen regime, the limit.
@@ -55,8 +57,9 @@
       var a = v.hra, b = Math.max(0, v.rent - 0.1 * basic), c = basic * (v.city === "other" ? 0.4 : 0.5);
       hraEx = R(Math.min(a, b, c));
     }
-    var c80d = Math.min(L.c80, v.epf + v.prin + v.c80x);
-    var nps = Math.min(L.nps1b, v.nps);
+    // Your own NPS: ₹50,000 under 80CCD(1B), the rest under 80CCD(1) up to 10% of basic, inside the 80C limit (TB.tax.npsOwn).
+    var sp = TB.tax.npsOwn(v.nps, L.enpsOld * basic, v.epf + v.prin + v.c80x), ccd1 = sp.ccd1;
+    var c80d = sp.c80, nps = sp.b1;
     var lim80 = (age >= 60 || v.sr) ? L.d80Senior : L.d80, lim80p = v.srp ? L.d80Senior : L.d80;
     var d80 = Math.min(lim80, v.d80), d80p = Math.min(lim80p, v.d80p);
     var home = Math.min(L.home24b, v.home), lta = v.lta;
@@ -73,14 +76,14 @@
     add("epf", "80C: your PF", v.epf, v.epf, "All 80C items together up to " + M(L.c80), true);
     add("prin", "80C: home-loan principal", v.prin, v.prin, "Within the same " + M(L.c80), true);
     add("c80x", "80C: other items", v.c80x, v.c80x, "Within the same " + M(L.c80), true);
-    add("nps", "Your own NPS, 80CCD(1B)", v.nps, nps, "Up to " + M(L.nps1b) + ", over and above 80C", true);
+    add("nps", "Your own NPS, 80CCD(1B)", v.nps, nps + ccd1, ccd1 || v.nps > L.nps1b ? "Up to " + M(L.nps1b) + " under 80CCD(1B); the rest under 80CCD(1), up to 10% of basic (" + M(L.enpsOld * basic) + "), within the same " + M(L.c80) + " as 80C" : "Up to " + M(L.nps1b) + ", over and above 80C", true);
     add("d80", "Health insurance, 80D: self and family", v.d80, d80, "Up to " + M(lim80), true);
     add("d80p", "Health insurance, 80D: parents", v.d80p, d80p, "Up to " + M(lim80p), true);
     add("home", "Home-loan interest", v.home, home, "Up to " + M(L.home24b) + " for a home you live in", true);
     add("lta", "Leave travel allowance", v.lta, lta, "Actual fare for trips in India; usually two in a block of four years", true);
     // The 80C items are capped together: show the part that counts on the 80C lines.
-    if (old && v.epf + v.prin + v.c80x > L.c80) {
-      var over = v.epf + v.prin + v.c80x - L.c80;
+    if (old && v.epf + v.prin + v.c80x + ccd1 > L.c80) {
+      var over = v.epf + v.prin + v.c80x + ccd1 - L.c80;
       rows.push(["80C above the limit", 0, -over, "Counts for nothing", "None: do not declare more than " + M(L.c80) + "."]);
     }
 
@@ -103,7 +106,7 @@
     // Proofs: for each declared item, the extra tax for the year if it is not proven (the same working with that item left out).
     function afterWith(d) {
       if (!old) return tax(base, "new", { dedNew: d.enps ? 0 : enpsFor("new") });
-      var c = Math.min(L.c80, (d.epf ? 0 : v.epf) + (d.prin ? 0 : v.prin) + (d.c80x ? 0 : v.c80x));
+      var c = Math.min(L.c80, (d.epf ? 0 : v.epf) + (d.prin ? 0 : v.prin) + (d.c80x ? 0 : v.c80x) + (d.nps ? 0 : ccd1));
       return tax({ salary: salary - (d.hra ? 0 : hraEx) - (d.lta ? 0 : lta), age: age }, "old",
         { dedOld: c + (d.nps ? 0 : nps) + (d.d80 ? 0 : d80) + (d.d80p ? 0 : d80p) + (d.enps ? 0 : enpsFor("old")), hp: -(d.home ? 0 : home) });
     }

@@ -528,8 +528,9 @@
       ["scss", "senior-citizens-savings-scheme", "SCSS"], ["ulip", "section-80c", "ULIP premiums"], ["c80ccc", "section-80c", "Pension plans (80CCC)"]];
     var sa = r.n("sa"), kids = r.s("kids", "2");
     var vats = r.n("vats"), own1b = r.n("nps1b"), nps1 = r.n("nps1"), ownNps = own1b + nps1;
-    var room1b = Math.max(0, LIM.nps1b - Math.min(vats, LIM.nps1b)), to1b = Math.min(ownNps, room1b);
-    var ccd1cap = S ? 0.1 * basic : 0.2 * O, ccd1 = Math.min(ownNps - to1b, ccd1cap);
+    // TB.tax.npsOwn: the ₹50,000 of 80CCD(1B) first, the rest under 80CCD(1) inside 80C (the rule every page shares)
+    var room1b = Math.max(0, LIM.nps1b - Math.min(vats, LIM.nps1b)), ccd1cap = S ? 0.1 * basic : 0.2 * O;
+    var npsSplit = TB.tax.npsOwn(ownNps, ccd1cap, 0, room1b), to1b = npsSplit.b1, ccd1 = npsSplit.ccd1;
     var left = LIM.c80, poolIn = 0, entered80 = 0, c80 = 0;
     items80.forEach(function (x) {
       var a = r.n(x[0]), ok = a;
@@ -735,7 +736,14 @@
       var selfLim = P.age >= 60 ? LIM.d80sr : LIM.d80, parLim = P.par === "60" ? LIM.d80sr : LIM.d80;
       switch (m[0]) {
         case "c80": o.ded = take("c80", a, LIM.c80); if (o.ded < a) o.why = "over the ₹1.5 lakh 80C limit"; break;
-        case "nps1b": o.ded = take("nps1b", a, LIM.nps1b); if (o.ded < a) o.why = "over the ₹50,000 under 80CCD(1B)"; break;
+        case "nps1b":
+          if (x.slug !== "nps-extra-50000") { o.ded = take("nps1b", a, LIM.nps1b); if (o.ded < a) o.why = "over the ₹50,000 under 80CCD(1B)"; break; }
+          // Your own NPS: TB.tax.npsOwn, the rule every page shares. Over ₹50,000 it counts under 80CCD(1), inside 80C.
+          var ccdCap = P.S ? LIM.enpsOld * P.basic : 0.2 * P.O, sp = TB.tax.npsOwn(a, ccdCap, 0, LIM.nps1b - (used.nps1b || 0));
+          o.d1b = take("nps1b", sp.b1, LIM.nps1b); o.dC = take("c80", take("ccd1", sp.ccd1, ccdCap), LIM.c80); o.ded = o.d1b + o.dC;
+          if (o.dC) o.why = M(o.dC) + " of it over ₹50,000 counts under 80CCD(1), inside the ₹1.5 lakh 80C limit";
+          if (o.ded < a) o.why = (o.why ? o.why + "; " : "") + M(a - o.ded) + " is over " + (a - o.d1b > sp.ccd1 ? (P.S ? "10% of basic pay" : "20% of your income") + " under 80CCD(1)" : "the ₹1.5 lakh 80C limit") + " and counts for nothing";
+          break;
         case "enps":
           o.ded = take("enpsO", a, (P.govt ? LIM.enpsGovt : LIM.enpsOld) * P.basic); o.dedNew = take("enpsN", a, LIM.enpsNew * P.basic);
           if (o.dedNew < a) o.why = "over 14% of basic pay"; else if (o.ded < a) o.why = "over " + (P.govt ? 14 : 10) + "% of basic in the old regime"; break;
@@ -865,8 +873,8 @@
         return [info(x.slug).name, x.amt ? M(x.amt) + " planned" : "", -worth[k]];
       }), [["Tax with the plan", "", mine.c.total]]),
       n: { saved: saved, savedOther: savedO, base: base[rg].total, tax: mine.c.total, taxOther: theirs.c.total, counted: mine.counted, countedOther: theirs.counted,
-        left: left, monthly: Math.round(monthly), months: months, rows: rows.length, events: cal.length, c80: mine.al.reduce(function (s, o) { return s + (o.g === "c80" ? o.ded : 0); }, 0),
-        nps1b: mine.al.reduce(function (s, o) { return s + (o.g === "nps1b" ? o.ded : 0); }, 0), w1: worth[0] || 0, w2: worth[1] || 0, w3: worth[2] || 0 },
+        left: left, monthly: Math.round(monthly), months: months, rows: rows.length, events: cal.length, c80: mine.al.reduce(function (s, o) { return s + (o.g === "c80" ? o.ded : o.dC || 0); }, 0),
+        nps1b: mine.al.reduce(function (s, o) { return s + (o.g === "nps1b" ? (o.d1b != null ? o.d1b : o.ded) : 0); }, 0), w1: worth[0] || 0, w2: worth[1] || 0, w3: worth[2] || 0 },
       share: "My tax-saving plan for 2026-27 saves about " + M(saved) + ". Make yours:"
     };
   };

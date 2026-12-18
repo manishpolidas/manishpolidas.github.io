@@ -10,6 +10,8 @@ so they stay in step with the break pages. Limits live in adv-core.js and TB.tax
 import re
 from pathlib import Path
 
+import config as C
+
 CORE = Path(__file__).resolve().parent.parent / "static" / "t" / "adv-core.js"
 
 SOURCES = [
@@ -20,6 +22,7 @@ SOURCES = [
     ("TaxGuru: Chapter VI-A deductions reorganised as Chapter VIII of the Income-tax Act, 2025",
      "https://taxguru.in/income-tax/chapter-vi-a-deductions-reorganised-chapter-viii-income-tax-act-2025.html"),
     ("PFRDA: NPS, NPS Vatsalya and the 80CCD deductions", "https://www.pfrda.org.in/"),
+    C.NPS_80CCE,
     ("National Savings Institute: PPF, NSC, SCSS and Sukanya Samriddhi", "https://www.nsiindia.gov.in/"),
 ]
 VERIFIED = "2026-12-09"

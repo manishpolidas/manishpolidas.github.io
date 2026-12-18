@@ -15,6 +15,7 @@
     {"name": "Tax-saver FD and NSC share 80C with PPF: 60,000 + 60,000 + 60,000 fill 1.5L then 30,000 is over", "in": {"asof": "2026-12-08", "salary": 1500000, "regime": "old", "age": 30, "b_1": "ppf", "amt_1": 60000, "b_2": "nsc", "amt_2": 60000, "b_3": "tax-saver-fd", "amt_3": 60000}, "expect": {"n.c80": 150000, "n.saved": 46800, "n.w3": 9360.0}},
     {"name": "A break that is a task, not a deduction (advance tax) is listed but not counted", "in": {"asof": "2026-12-08", "salary": 1500000, "regime": "old", "age": 30, "b_1": "advance-tax", "amt_1": 0, "b_2": "ppf", "amt_2": 100000}, "expect": {"n.saved": 31200, "n.rows": 2, "notes": "~Not counted"}},
     {"name": "No rows yet gives no result", "in": {"asof": "2026-12-08", "salary": 1500000}, "expect": {"empty": true}},
-    {"name": "No salary gives no result", "in": {"asof": "2026-12-08", "b_1": "ppf", "amt_1": 100000}, "expect": {"empty": true}}
+    {"name": "No salary gives no result", "in": {"asof": "2026-12-08", "b_1": "ppf", "amt_1": 100000}, "expect": {"empty": true}},
+    {"name": "Own NPS ₹60,000 in the NPS row, basic 6,00,000: ₹50,000 under 80CCD(1B), ₹10,000 under 80CCD(1) inside 80C (TB.tax.npsOwn). 13,90,000 taxable → 2,38,680", "in": {"asof": "2026-12-08", "salary": 1500000, "basic": 600000, "regime": "old", "age": 30, "b_1": "nps-extra-50000", "amt_1": 60000}, "expect": {"n.nps1b": 50000, "n.c80": 10000, "n.tax": 238680}}
   ]
 }

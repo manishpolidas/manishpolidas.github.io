@@ -14,6 +14,7 @@ CSS = (".pro-strip{display:block;margin:0 0 .5em;font-size:.92em}.pro-strip a,.p
        ".pd-dl{margin:.4em 0;padding-left:1.2em}.pd-dl li{margin:.35em 0}"
        "@media print{.pro-steps,.pro-strip{display:none}}")
 
+import config as C
 from tools._pro_steps import strip, CSS as STEPS_CSS
 
 MONTHS = [("1", "April"), ("2", "May"), ("3", "June"), ("4", "July"), ("5", "August"), ("6", "September"), ("7", "October"),
@@ -44,7 +45,7 @@ def tools(ui):
                 + fld("enps", "Employer’s NPS a year", "Paid through payroll; both regimes", "0")
                 + fld("c80", "Other 80C: PPF, ELSS, life insurance, tuition fees", "Blank means none", "0")
                 + fld("homePrin", "Home-loan principal repaid in the year", "Counts within 80C", "0", p="prin")
-                + fld("nps1b", "Your own NPS, 80CCD(1B)", "", "0")
+                + fld("nps1b", "Your own NPS, 80CCD(1B)", "Over ₹50,000 counts under 80CCD(1), within the 80C limit", "0")
                 + fld("d80self", "Health insurance for you, spouse, children", "80D", "0")
                 + fld("d80par", "Health insurance for your parents", "80D", "0")
                 + chk("parSenior", "A parent is 60 or older", "Raises their 80D limit")
@@ -96,7 +97,7 @@ def tools(ui):
                 ("Do I need advance tax if I am salaried?", "Only if the tax on your other income, after TDS on it, is ₹10,000 or more. Residents aged 60 or over with no business income do not pay it."),
             ])),
         ],
-        sources=[S392, RULES, EFILE],
+        sources=[S392, RULES, EFILE, C.NPS_80CCE],
         verified=VERIFIED,
     )
     return [plan]

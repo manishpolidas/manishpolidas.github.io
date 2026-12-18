@@ -45,6 +45,9 @@
     {"name": "Sale before 23 July 2024 is outside the calculator",
      "in": {"pdate": "2015-06-10", "pcost": 5000000, "sdate": "2024-07-22", "sprice": 6000000},
      "expect": {"empty": true, "emptySub": "~23 July 2024"}},
-    {"name": "Price 48L with stamp duty value 52L: buyer TDS hint shown (194-IA is on the higher figure, 52L)", "in": {"pdate": "2015-06-10", "pcost": 2000000, "sdate": "2026-08-20", "sprice": 4800000, "stamp": 5200000, "res": "res", "regime": "new"}, "expect": {"hint": "~Buyer’s TDS"}}
+    {"name": "Price 48L with stamp duty value 52L: buyer TDS hint shown (194-IA is on the higher figure, 52L)", "in": {"pdate": "2015-06-10", "pcost": 2000000, "sdate": "2026-08-20", "sprice": 4800000, "stamp": 5200000, "res": "res", "regime": "new"}, "expect": {"hint": "~Buyer’s TDS"}},
+    {"name": "Bought 22 Jul 2024, sold 20 Aug 2026 (resident): indexation offered; idx cost 50L x 384/363 = 52,89,256, gain 7,10,744, tax (7,10,744 - 4L) x 20% x 1.04 = 64,635 beats flat (10L - 4L) x 12.5% x 1.04 = 78,000", "in": {"pcost": 5000000, "sdate": "2026-08-20", "sprice": 6000000, "res": "res", "regime": "new", "pdate": "2024-07-22"}, "expect": {"n.tax125": 78000, "n.taxIdx": 64635, "n.idx": 1, "n.tax": 64635}},
+    {"name": "Bought 23 Jul 2024: no indexation choice, flat (10L - 4L) x 12.5% x 1.04 = 78,000, with the before-23-July-2024 note", "in": {"pcost": 5000000, "sdate": "2026-08-20", "sprice": 6000000, "res": "res", "regime": "new", "pdate": "2024-07-23"}, "expect": {"n.tax": 78000, "n.idx": 0, "n.method": "flat", "notes": "~Indexation is only for property acquired before 23 July 2024"}},
+    {"name": "Indexed cost 50L x 384/254 = 75,59,055 is above the 70L price: indexed gain negative, indexed tax 0; flat gain 20L would cost (20L - 4L) x 12.5% x 1.04 = 2,08,000", "in": {"pcost": 5000000, "sdate": "2026-08-20", "sprice": 7000000, "res": "res", "regime": "new", "pdate": "2015-06-10"}, "expect": {"n.gain": 2000000, "n.gainIdx": -559055, "n.tax125": 208000, "n.taxIdx": 0, "n.tax": 0, "n.idx": 1}}
   ]
 }

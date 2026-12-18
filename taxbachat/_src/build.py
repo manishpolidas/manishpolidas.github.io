@@ -1245,7 +1245,7 @@ def build_break(b):
 
     body = (
         f'<main class="w"><article class="bp">{crumb((C.BASE + "topics/" + tslug + "/", tlabel), (None, b["name"]))}'
-        f'<h1>{nw(b["name"])}</h1><p class="lede">{E(b["lede"])}</p>{tocalc}<p class="answer">{E(answer(b))}</p>'
+        f'<h1>{nw(b["name"])}</h1><p class="lede">{E(b["lede"])}</p>{advance_next() if b["slug"] == "advance-tax" else ""}{tocalc}<p class="answer">{E(answer(b))}</p>'
         f'<div class="flags">{"".join(flags)}</div>'
         f'<div class="plate datasheet">{dial(b)}{facts(b)}</div>{nx}'
         f'<div class="cols"><div><section id="how-to-do-it"><h2>How to do it</h2><ol class="steps">{steps}</ol>{calc_box(b)}{ask_box(b)}</section>'
@@ -1290,6 +1290,22 @@ def build_all():
             f'{groups}</article></main>')
     page("all/", f"Every income-tax break in India, A to Z ({C.TAX_YEAR}) | {C.SITE_NAME}",
          f"{count_words(BR)} income-tax breaks in India for {C.TAX_YEAR}, A to Z, with what each saves and its deadline.", body)
+
+
+def advance_next(calc=True):
+    """The next advance tax date, for the advance tax guide and calculator: built hidden from the instalment table,
+    filled in and shown by site.js from today's date in India, removed after 31 March."""
+    from tools.income_tax import INSTALMENTS
+    y = int(C.TAX_YEAR[:4])
+    mon = {"June": 6, "September": 9, "December": 12, "March": 3}
+    dates = []
+    for when, pct, _tol, _int in INSTALMENTS:
+        d, m = when.split()
+        yy = y + 1 if mon[m] < 4 else y
+        dates.append(f"{yy}-{mon[m]:02d}-{int(d):02d}|{when} {yy}|{pct}")
+    calc_attr = f' data-calc="{C.BASE}advance-tax-calculator/"' if calc else ""
+    return (f'<aside class="hint atnext" data-atnext="{E(";".join(dates))}" data-year="{C.TAX_YEAR}"'
+            f'{calc_attr} data-until="{y + 1}-03-31" hidden aria-label="Next advance tax date"><p></p></aside>')
 
 
 def deadline_card():
@@ -2115,7 +2131,7 @@ def build_tool(t):
     body = (
         f'<main class="w tool">{css}<article class="bp">'
         f'{crumb((C.BASE + "calculators/", "Calculators"), (group_url(g), GROUPS[g][0]), (None, t["name"]))}'
-        f'{back}<h1>{nw(t["h1"])}</h1>{HIU.switch_en(t["slug"])}<p class="lede">{t["lede"]}</p>{t.get("pre", "")}'
+        f'{back}<h1>{nw(t["h1"])}</h1>{HIU.switch_en(t["slug"])}<p class="lede">{t["lede"]}</p>{advance_next(False) if t["slug"] == "advance-tax-calculator" else ""}{t.get("pre", "")}'
         f'{sample}<p class="tfav"><button class="lnk" id="tfav" type="button" aria-pressed="false"><span>Add to favourites</span></button></p>'
         f'<div class="calc{lay}">{form}{out}</div>'
         f'<div class="prose tprose">{secs}</div>{rel_html}{near_html}{srcs}</article></main>{data}'

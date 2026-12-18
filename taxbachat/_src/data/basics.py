@@ -208,7 +208,7 @@ B = [
     ),
     dict(
         slug="advance-tax",
-        name="Pay advance tax by 15 December",
+        name="Pay advance tax on time: the four dates",
         short="Advance tax",
         line="If you will owe ₹10,000 or more of tax for the year after TDS, pay it in instalments: 15% by 15 June, 45% by 15 September, 75% by 15 December and all of it by 15 March, to avoid interest of 1% a month.",
         topic="basics", kind="No penalty", by="Y", regime="both",

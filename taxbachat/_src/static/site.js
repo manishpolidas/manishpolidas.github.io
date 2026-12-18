@@ -352,6 +352,24 @@
       else el.parentNode.removeChild(el);
     });
   }
+  // The next advance tax date (advance tax guide and calculator), from the instalment table in data-atnext
+  // ("iso|15 June 2026|15%;..."). Runs before dated(), which removes it after 31 March.
+  function atnext() {
+    document.querySelectorAll("[data-atnext]").forEach(function (el) {
+      var rows = el.getAttribute("data-atnext").split(";").map(function (r) { return r.split("|"); });
+      var last = rows[rows.length - 1], next = null, p = el.querySelector("p"), calc = el.getAttribute("data-calc");
+      for (var i = 0; i < rows.length && !next; i++) if (TB.daysLeft(rows[i][0]) >= 0) next = rows[i];
+      if (next) {
+        var n = TB.daysLeft(next[0]);
+        p.innerHTML = "<b>Next advance tax date: " + next[1] + "</b>" + (n === 0 ? ", today" : ", in " + n + (n === 1 ? " day" : " days")) +
+          ". By then, " + next[2] + " of the year’s advance tax in all" +
+          (next === last ? "." : " (presumptive income: all of it by " + last[1] + ").");
+      } else {
+        p.innerHTML = "<b>All advance tax dates for " + el.getAttribute("data-year") + " have passed.</b> " +
+          (calc ? "See the <a href=\"" + calc + "\">advance tax calculator</a> for the interest." : "The calculator below works out the interest.");
+      }
+    });
+  }
   function countdowns() {
     document.querySelectorAll("[data-left]").forEach(function (el) {
       var n = TB.daysLeft(el.getAttribute("data-left"));
@@ -779,6 +797,7 @@
   readSkin();
   paintSkin();
   paintYear(false);
+  atnext();
   dated();
   countdowns();
   paintSave();

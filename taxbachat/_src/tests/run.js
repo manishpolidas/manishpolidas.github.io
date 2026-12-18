@@ -21,7 +21,8 @@ const at = (o, p) => p.split(".").reduce((x, k) => (x == null ? undefined : x[k]
 
 (async () => {
   const args = process.argv.slice(2), verbose = args.includes("-v"), filter = args.find((a) => a !== "-v") || "";
-  const files = fs.readdirSync(__dirname).filter((f) => f.endsWith(".json") && f !== "page_budgets.json" && f !== "input_fuzz_known.json" && f !== "hindi_fuzz_known.json" && f.includes(filter)).sort();
+  // Allowlists and budgets are not test-case files: page_budgets.json, *_known.json, *_ok.json.
+  const files = fs.readdirSync(__dirname).filter((f) => f.endsWith(".json") && f !== "page_budgets.json" && !/_(known|ok)\.json$/.test(f) && f.includes(filter)).sort();
   if (!files.length) { console.log("No test files match " + filter); process.exit(1); }
   const { srv, base } = await serve();
   const browser = await chromium.launch();

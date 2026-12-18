@@ -1,0 +1,1206 @@
+[
+ {
+  "file": "data/basics.py",
+  "literal": "0.312",
+  "figure": "config.TOP_RATE",
+  "count": 10,
+  "reason": "FIXME: should read from source: rate=0.312 repeats config.TOP_RATE, which build.py already fills in when rate is left out; drop it so a change to the top slab or cess reaches the break"
+ },
+ {
+  "file": "data/basics.py",
+  "literal": "12500",
+  "figure": "old-regime rebate (tax.js baseTax)",
+  "count": 1,
+  "reason": "FIXME: should read from source: upto of the old-regime rebate break is the rebate itself (tax.js baseTax); data/*.py cannot read tax.js, update both at a Budget"
+ },
+ {
+  "file": "data/basics.py",
+  "literal": "60000",
+  "figure": "rebateFor().max (new-regime rebate)",
+  "count": 1,
+  "reason": "FIXME: should read from source: upto of the new-regime rebate break is TB.tax.rebateFor().max; update with tax.js at a Budget"
+ },
+ {
+  "file": "data/business.py",
+  "literal": "0.312",
+  "figure": "config.TOP_RATE",
+  "count": 16,
+  "reason": "FIXME: should read from source: rate=0.312 repeats config.TOP_RATE, which build.py already fills in when rate is left out; drop it so a change to the top slab or cess reaches the break"
+ },
+ {
+  "file": "data/extra.py",
+  "literal": "0.312",
+  "figure": "config.TOP_RATE",
+  "count": 5,
+  "reason": "FIXME: should read from source: rate=0.312 repeats config.TOP_RATE, which build.py already fills in when rate is left out; drop it so a change to the top slab or cess reaches the break"
+ },
+ {
+  "file": "data/health_family.py",
+  "literal": "0.312",
+  "figure": "config.TOP_RATE",
+  "count": 8,
+  "reason": "FIXME: should read from source: rate=0.312 repeats config.TOP_RATE, which build.py already fills in when rate is left out; drop it so a change to the top slab or cess reaches the break"
+ },
+ {
+  "file": "data/home_invest.py",
+  "literal": "0.312",
+  "figure": "config.TOP_RATE",
+  "count": 7,
+  "reason": "FIXME: should read from source: rate=0.312 repeats config.TOP_RATE, which build.py already fills in when rate is left out; drop it so a change to the top slab or cess reaches the break"
+ },
+ {
+  "file": "data/more.py",
+  "literal": "0.312",
+  "figure": "config.TOP_RATE",
+  "count": 17,
+  "reason": "FIXME: should read from source: rate=0.312 repeats config.TOP_RATE, which build.py already fills in when rate is left out; drop it so a change to the top slab or cess reaches the break"
+ },
+ {
+  "file": "data/salary.py",
+  "literal": "0.312",
+  "figure": "config.TOP_RATE",
+  "count": 22,
+  "reason": "FIXME: should read from source: rate=0.312 repeats config.TOP_RATE, which build.py already fills in when rate is left out; drop it so a change to the top slab or cess reaches the break"
+ },
+ {
+  "file": "data/savings.py",
+  "literal": "0.312",
+  "figure": "config.TOP_RATE",
+  "count": 18,
+  "reason": "FIXME: should read from source: rate=0.312 repeats config.TOP_RATE, which build.py already fills in when rate is left out; drop it so a change to the top slab or cess reaches the break"
+ },
+ {
+  "file": "static/calc.js",
+  "literal": "150000",
+  "figure": "TB.tax.L.c80",
+  "count": 3,
+  "reason": "FIXME: should read from source: 80C cap in the old-regime deductions and the 'fill 80C' what-if: use TB.tax.L.c80"
+ },
+ {
+  "file": "static/calc.js",
+  "literal": "25000",
+  "figure": "TB.tax.L.d80",
+  "count": 3,
+  "reason": "FIXME: should read from source: 80D caps (25000 / 50000 senior): use TB.tax.L.d80 / d80Senior"
+ },
+ {
+  "file": "static/calc.js",
+  "literal": "50000",
+  "figure": "TB.tax.L.stdOld / TB.tax.L.nps1b / TB.tax.L.d80Senior / TB.tax.L.ttb",
+  "count": 6,
+  "reason": "FIXME: should read from source: old standard deduction, 80CCD(1B) and senior 80D caps: use TB.tax.L.stdOld / nps1b / d80Senior"
+ },
+ {
+  "file": "static/calc.js",
+  "literal": "75000",
+  "figure": "TB.tax.L.stdNew",
+  "count": 1,
+  "reason": "FIXME: should read from source: new-regime standard deduction: use TB.tax.L.stdNew"
+ },
+ {
+  "file": "static/sim.js",
+  "literal": "1200000",
+  "figure": "TB.tax.L.rebateNew / rebateFor().upto (new-regime rebate limit) / new-regime slab edge",
+  "count": 3,
+  "reason": "FIXME: should read from source: rebate line (12e5) in the salary simulator's notes, and 1270588 (end of marginal relief) next to it: use TB.tax.rebateFor().upto"
+ },
+ {
+  "file": "static/sim.js",
+  "literal": "150000",
+  "figure": "TB.tax.L.c80",
+  "count": 5,
+  "reason": "FIXME: should read from source: 80C cap in the simulator's 80C step: use TB.tax.L.c80"
+ },
+ {
+  "file": "static/sim.js",
+  "literal": "25000",
+  "figure": "TB.tax.L.d80",
+  "count": 2,
+  "reason": "FIXME: should read from source: 80D caps in the simulator: use TB.tax.L.d80 / d80Senior"
+ },
+ {
+  "file": "static/sim.js",
+  "literal": "50000",
+  "figure": "TB.tax.L.stdOld / TB.tax.L.nps1b / TB.tax.L.d80Senior / TB.tax.L.ttb",
+  "count": 2,
+  "reason": "FIXME: should read from source: 80CCD(1B) step amount: use TB.tax.L.nps1b"
+ },
+ {
+  "file": "static/sim.js",
+  "literal": "75000",
+  "figure": "TB.tax.L.stdNew",
+  "count": 1,
+  "reason": "FIXME: should read from source: standard deductions (75000 / 50000) in the simulator's base: use TB.tax.L.stdNew / stdOld"
+ },
+ {
+  "file": "static/t/adv-core.js",
+  "literal": "0.125",
+  "figure": "SPECIAL.ltcg112a (LTCG rate 112A) / SPECIAL.ltcg112 (LTCG rate 112)",
+  "count": 1,
+  "reason": "FIXME: should read from source: LTCG rate in the 'tax when you sell later' line: use TB.tax.SPECIAL (ltcg112a) and TB.tax.L.cess"
+ },
+ {
+  "file": "static/t/adv-core.js",
+  "literal": "125000",
+  "figure": "TB.tax.L.ltcgExempt",
+  "count": 1,
+  "reason": "80U / 80DD severe-disability deduction (₹1.25 lakh), a different section that only coincides with the LTCG exemption"
+ },
+ {
+  "file": "static/t/adv-core.js",
+  "literal": "150000",
+  "figure": "TB.tax.L.c80",
+  "count": 2,
+  "reason": "80EEA and 80EEB caps (₹1.5 lakh each), separate home-loan / EV-loan sections closed to new loans, not the 80C cap"
+ },
+ {
+  "file": "static/t/adv-core.js",
+  "literal": "75000",
+  "figure": "TB.tax.L.stdNew",
+  "count": 1,
+  "reason": "80U / 80DD disability deduction (₹75,000), a different section that only coincides with the standard deduction"
+ },
+ {
+  "file": "static/t/ais-parse.js",
+  "literal": "800000",
+  "figure": "new-regime slab edge",
+  "count": 1,
+  "reason": "sample AIS text for the parser's demo, an amount not a limit"
+ },
+ {
+  "file": "static/t/allow-car.js",
+  "literal": "400000",
+  "figure": "new-regime slab edge",
+  "count": 1,
+  "reason": "car-perquisite rule (salary of ₹4 lakh or less), not the new-regime slab edge"
+ },
+ {
+  "file": "static/t/allow-home.js",
+  "literal": "150000",
+  "figure": "TB.tax.L.c80",
+  "count": 4,
+  "reason": "FIXME: should read from source: 80C cap in the home-loan principal room (3 of 4; the 4th is the 80EEA cap): use TB.tax.L.c80"
+ },
+ {
+  "file": "static/t/ask-core.js",
+  "literal": "0.125",
+  "figure": "SPECIAL.ltcg112a (LTCG rate 112A) / SPECIAL.ltcg112 (LTCG rate 112)",
+  "count": 1,
+  "reason": "FIXME: should read from source: LTCG rate in Ask's worked answer (0.2 STCG next to it): use TB.tax.SPECIAL and TB.tax.L.cess"
+ },
+ {
+  "file": "static/t/ask-core.js",
+  "literal": "25000",
+  "figure": "TB.tax.L.d80",
+  "count": 3,
+  "reason": "FIXME: should read from source: 80D caps in Ask's 80D answer: use TB.tax.L.d80 / d80Senior"
+ },
+ {
+  "file": "static/t/ask-core.js",
+  "literal": "50000",
+  "figure": "TB.tax.L.stdOld / TB.tax.L.nps1b / TB.tax.L.d80Senior / TB.tax.L.ttb",
+  "count": 2,
+  "reason": "FIXME: should read from source: senior 80D caps in Ask's 80D answer: use TB.tax.L.d80Senior"
+ },
+ {
+  "file": "static/t/biz-audit.js",
+  "literal": "150000",
+  "figure": "TB.tax.L.c80",
+  "count": 1,
+  "reason": "late fee for the tax-audit report (statutory penalty), not the 80C cap"
+ },
+ {
+  "file": "static/t/biz-audit.js",
+  "literal": "75000",
+  "figure": "TB.tax.L.stdNew",
+  "count": 1,
+  "reason": "late fee for the tax-audit report (statutory penalty), not the standard deduction"
+ },
+ {
+  "file": "static/t/buyback-calc.js",
+  "literal": "0.125",
+  "figure": "SPECIAL.ltcg112a (LTCG rate 112A) / SPECIAL.ltcg112 (LTCG rate 112)",
+  "count": 1,
+  "reason": "FIXME: should read from source: LTCG rate (and 0.2 STCG) for buyback proceeds: use TB.tax.SPECIAL"
+ },
+ {
+  "file": "static/t/cap-core.js",
+  "literal": "150000",
+  "figure": "TB.tax.L.c80",
+  "count": 1,
+  "reason": "FIXME: should read from source: 80C cap: use TB.tax.L.c80"
+ },
+ {
+  "file": "static/t/care-fpen.js",
+  "literal": "25000",
+  "figure": "TB.tax.L.d80",
+  "count": 1,
+  "reason": "family-pension deduction 57(iia) in the new regime (₹25,000), a different figure that only coincides with 80D; it has no single source either (see the report)"
+ },
+ {
+  "file": "static/t/care-health.js",
+  "literal": "25000",
+  "figure": "TB.tax.L.d80",
+  "count": 2,
+  "reason": "FIXME: should read from source: 80D caps for self and parents: use TB.tax.L.d80 / d80Senior"
+ },
+ {
+  "file": "static/t/care-parents.js",
+  "literal": "125000",
+  "figure": "TB.tax.L.ltcgExempt",
+  "count": 1,
+  "reason": "80DD severe-disability deduction (₹1.25 lakh), not the LTCG exemption"
+ },
+ {
+  "file": "static/t/care-parents.js",
+  "literal": "25000",
+  "figure": "TB.tax.L.d80",
+  "count": 1,
+  "reason": "FIXME: should read from source: 80D cap for parents: use TB.tax.L.d80"
+ },
+ {
+  "file": "static/t/care-parents.js",
+  "literal": "50000",
+  "figure": "TB.tax.L.stdOld / TB.tax.L.nps1b / TB.tax.L.d80Senior / TB.tax.L.ttb",
+  "count": 1,
+  "reason": "FIXME: should read from source: senior 80D cap for parents: use TB.tax.L.d80Senior"
+ },
+ {
+  "file": "static/t/care-parents.js",
+  "literal": "75000",
+  "figure": "TB.tax.L.stdNew",
+  "count": 1,
+  "reason": "80DD disability deduction (₹75,000), not the standard deduction"
+ },
+ {
+  "file": "static/t/care-senior.js",
+  "literal": "50000",
+  "figure": "TB.tax.L.stdOld / TB.tax.L.nps1b / TB.tax.L.d80Senior / TB.tax.L.ttb",
+  "count": 1,
+  "reason": "FIXME: should read from source: 80TTB cap: use TB.tax.L.ttb"
+ },
+ {
+  "file": "static/t/cgi-ui.js",
+  "literal": "125000",
+  "figure": "TB.tax.L.ltcgExempt",
+  "count": 2,
+  "reason": "FIXME: should read from source: LTCG exemption in the capital-gains import hints: use TB.tax.L.ltcgExempt"
+ },
+ {
+  "file": "static/t/dep-int.js",
+  "literal": "50000",
+  "figure": "TB.tax.L.stdOld / TB.tax.L.nps1b / TB.tax.L.d80Senior / TB.tax.L.ttb",
+  "count": 2,
+  "reason": "FIXME: should read from source: 80TTB cap (line with ded = Math.min(50000, ttb)): use TB.tax.L.ttb; the other hit is the 194A TDS limit, statutory"
+ },
+ {
+  "file": "static/t/dep-return.js",
+  "literal": "50000",
+  "figure": "TB.tax.L.stdOld / TB.tax.L.nps1b / TB.tax.L.d80Senior / TB.tax.L.ttb",
+  "count": 2,
+  "reason": "FIXME: should read from source: 80TTB cap (old && senior): use TB.tax.L.ttb; the other hit is the 194A TDS limit, statutory"
+ },
+ {
+  "file": "static/t/dg-gap.js",
+  "literal": "150000",
+  "figure": "TB.tax.L.c80",
+  "count": 3,
+  "reason": "FIXME: should read from source: 80C cap in the gap diagnosis: use TB.tax.L.c80"
+ },
+ {
+  "file": "static/t/dg-gap.js",
+  "literal": "25000",
+  "figure": "TB.tax.L.d80",
+  "count": 4,
+  "reason": "FIXME: should read from source: 80D caps in the gap diagnosis: use TB.tax.L.d80"
+ },
+ {
+  "file": "static/t/dg-gap.js",
+  "literal": "50000",
+  "figure": "TB.tax.L.stdOld / TB.tax.L.nps1b / TB.tax.L.d80Senior / TB.tax.L.ttb",
+  "count": 2,
+  "reason": "FIXME: should read from source: 80CCD(1B) in the gap diagnosis: use TB.tax.L.nps1b"
+ },
+ {
+  "file": "static/t/dg-gap.js",
+  "literal": "75000",
+  "figure": "TB.tax.L.stdNew",
+  "count": 2,
+  "reason": "FIXME: should read from source: half the 80C cap and the standard deduction in the gap diagnosis: use TB.tax.L"
+ },
+ {
+  "file": "static/t/disab-calc.js",
+  "literal": "125000",
+  "figure": "TB.tax.L.ltcgExempt",
+  "count": 1,
+  "reason": "80U / 80DD severe-disability deduction, not the LTCG exemption"
+ },
+ {
+  "file": "static/t/disab-calc.js",
+  "literal": "75000",
+  "figure": "TB.tax.L.stdNew",
+  "count": 1,
+  "reason": "80U / 80DD disability deduction, not the standard deduction"
+ },
+ {
+  "file": "static/t/doc-form16.js",
+  "literal": "150000",
+  "figure": "TB.tax.L.c80",
+  "count": 3,
+  "reason": "FIXME: should read from source: 80C cap in the Form 16 check: use TB.tax.L.c80"
+ },
+ {
+  "file": "static/t/doc-form16.js",
+  "literal": "25000",
+  "figure": "TB.tax.L.d80",
+  "count": 2,
+  "reason": "FIXME: should read from source: 80D caps in the Form 16 check: use TB.tax.L.d80"
+ },
+ {
+  "file": "static/t/doc-form16.js",
+  "literal": "50000",
+  "figure": "TB.tax.L.stdOld / TB.tax.L.nps1b / TB.tax.L.d80Senior / TB.tax.L.ttb",
+  "count": 4,
+  "reason": "FIXME: should read from source: 80CCD(1B) and senior 80D caps in the Form 16 check: use TB.tax.L.nps1b / d80Senior"
+ },
+ {
+  "file": "static/t/eq-common.js",
+  "literal": "0.125",
+  "figure": "SPECIAL.ltcg112a (LTCG rate 112A) / SPECIAL.ltcg112 (LTCG rate 112)",
+  "count": 2,
+  "reason": "FIXME: should read from source: LTCG rates in the equity tools' buckets: use TB.tax.SPECIAL"
+ },
+ {
+  "file": "static/t/eq-common.js",
+  "literal": "0.2",
+  "figure": "SPECIAL.stcg111a (STCG rate 111A)",
+  "count": 1,
+  "reason": "FIXME: should read from source: STCG 111A rate in the equity tools' buckets: use TB.tax.SPECIAL"
+ },
+ {
+  "file": "static/t/eq-common.js",
+  "literal": "125000",
+  "figure": "TB.tax.L.ltcgExempt",
+  "count": 1,
+  "reason": "FIXME: should read from source: Q.EXEMPT, the LTCG exemption: use TB.tax.L.ltcgExempt"
+ },
+ {
+  "file": "static/t/eq-harvest.js",
+  "literal": "0.125",
+  "figure": "SPECIAL.ltcg112a (LTCG rate 112A) / SPECIAL.ltcg112 (LTCG rate 112)",
+  "count": 1,
+  "reason": "FIXME: should read from source: LTCG rate in the harvest 'tax later' figure: use TB.tax.SPECIAL and TB.tax.L.cess"
+ },
+ {
+  "file": "static/t/fam-couple.js",
+  "literal": "25000",
+  "figure": "TB.tax.L.d80",
+  "count": 3,
+  "reason": "FIXME: should read from source: 80D caps for the couple split (and the chart's 25000/50000 ticks): use TB.tax.L.d80 / d80Senior"
+ },
+ {
+  "file": "static/t/fam-huf.js",
+  "literal": "25000",
+  "figure": "TB.tax.L.d80",
+  "count": 1,
+  "reason": "FIXME: should read from source: 80D cap for the HUF (80C already reads L.c80): use TB.tax.L.d80"
+ },
+ {
+  "file": "static/t/goal-emergency.js",
+  "literal": "50000",
+  "figure": "TB.tax.L.stdOld / TB.tax.L.nps1b / TB.tax.L.d80Senior / TB.tax.L.ttb",
+  "count": 2,
+  "reason": "FIXME: should read from source: 80TTB cap shown for a senior's savings and sweep-in FD: use TB.tax.L.ttb"
+ },
+ {
+  "file": "static/t/goal-inflation.js",
+  "literal": "0.125",
+  "figure": "SPECIAL.ltcg112a (LTCG rate 112A) / SPECIAL.ltcg112 (LTCG rate 112)",
+  "count": 1,
+  "reason": "FIXME: should read from source: LTCG rate (and 0.2 STCG) in the inflation comparison: use TB.tax.SPECIAL"
+ },
+ {
+  "file": "static/t/goal-retirement.js",
+  "literal": "800000",
+  "figure": "new-regime slab edge",
+  "count": 1,
+  "reason": "NPS small-corpus limit (₹8 lakh, PFRDA rule), not a slab edge"
+ },
+ {
+  "file": "static/t/itax-income.js",
+  "literal": "1200000",
+  "figure": "TB.tax.L.rebateNew / rebateFor().upto (new-regime rebate limit) / new-regime slab edge",
+  "count": 2,
+  "reason": "FIXME: should read from source: rebate line in the 'why it is nil' / 'why new wins' notes: use TB.tax.rebateFor().upto (the ₹12 lakh in the text with it)"
+ },
+ {
+  "file": "static/t/itax-income.js",
+  "literal": "150000",
+  "figure": "TB.tax.L.c80",
+  "count": 2,
+  "reason": "FIXME: should read from source: 80C cap and its 'capped' note: use TB.tax.L.c80"
+ },
+ {
+  "file": "static/t/itax-income.js",
+  "literal": "25000",
+  "figure": "TB.tax.L.d80",
+  "count": 3,
+  "reason": "FIXME: should read from source: 80D caps: use TB.tax.L.d80 (one hit is the family-pension cap 57(iia))"
+ },
+ {
+  "file": "static/t/itax-income.js",
+  "literal": "400000",
+  "figure": "new-regime slab edge",
+  "count": 1,
+  "reason": "FIXME: should read from source: basic exemption in the new regime (first slab edge) in the 'why nil' note: use TB.tax.slabsFor"
+ },
+ {
+  "file": "static/t/itax-income.js",
+  "literal": "50000",
+  "figure": "TB.tax.L.stdOld / TB.tax.L.nps1b / TB.tax.L.d80Senior / TB.tax.L.ttb",
+  "count": 3,
+  "reason": "FIXME: should read from source: 80TTB, 80CCD(1B) and senior 80D caps: use TB.tax.L.ttb / nps1b / d80Senior"
+ },
+ {
+  "file": "static/t/itax-income.js",
+  "literal": "75000",
+  "figure": "TB.tax.L.stdNew",
+  "count": 2,
+  "reason": "FIXME: should read from source: N.std === 75000 picks the wording '75,000': use TB.tax.L.stdNew and format it"
+ },
+ {
+  "file": "static/t/itrg-core.js",
+  "literal": "125000",
+  "figure": "TB.tax.L.ltcgExempt",
+  "count": 1,
+  "reason": "FIXME: should read from source: LTCG exemption picks ITR form wording: use TB.tax.L.ltcgExempt"
+ },
+ {
+  "file": "static/t/itrg-core.js",
+  "literal": "150000",
+  "figure": "TB.tax.L.c80",
+  "count": 1,
+  "reason": "FIXME: should read from source: 80C cap: use TB.tax.L.c80"
+ },
+ {
+  "file": "static/t/itrg-core.js",
+  "literal": "25000",
+  "figure": "TB.tax.L.d80",
+  "count": 3,
+  "reason": "FIXME: should read from source: 80D caps: use TB.tax.L.d80 (one hit is the family-pension cap 57(iia))"
+ },
+ {
+  "file": "static/t/itrg-core.js",
+  "literal": "50000",
+  "figure": "TB.tax.L.stdOld / TB.tax.L.nps1b / TB.tax.L.d80Senior / TB.tax.L.ttb",
+  "count": 2,
+  "reason": "FIXME: should read from source: 80TTB and senior 80D caps: use TB.tax.L.ttb / d80Senior"
+ },
+ {
+  "file": "static/t/leave-arrears.js",
+  "literal": "12500",
+  "figure": "old-regime rebate (tax.js baseTax)",
+  "count": 1,
+  "reason": "FIXME: should read from source: old-regime rebate in the relief-89 tax: the figure is a literal in tax.js baseTax too; export it (TB.tax.L) and read it"
+ },
+ {
+  "file": "static/t/leave-fnf.js",
+  "literal": "2000000",
+  "figure": "new-regime slab edge",
+  "count": 1,
+  "reason": "gratuity exemption cap (₹20 lakh), not a slab edge"
+ },
+ {
+  "file": "static/t/loan-ev.js",
+  "literal": "150000",
+  "figure": "TB.tax.L.c80",
+  "count": 1,
+  "reason": "80EEB cap for EV loans (₹1.5 lakh, loans 2019-2023), not the 80C cap"
+ },
+ {
+  "file": "static/t/loan-rentbuy.js",
+  "literal": "150000",
+  "figure": "TB.tax.L.c80",
+  "count": 1,
+  "reason": "FIXME: should read from source: C80 = 150000 in rent-vs-buy: use TB.tax.L.c80"
+ },
+ {
+  "file": "static/t/must-file.js",
+  "literal": "25000",
+  "figure": "TB.tax.L.d80",
+  "count": 1,
+  "reason": "TDS/TCS of ₹25,000 (₹50,000 senior) that makes filing compulsory (rule 12AB), not 80D"
+ },
+ {
+  "file": "static/t/must-file.js",
+  "literal": "50000",
+  "figure": "TB.tax.L.stdOld / TB.tax.L.nps1b / TB.tax.L.d80Senior / TB.tax.L.ttb",
+  "count": 1,
+  "reason": "TDS/TCS of ₹50,000 for a senior that makes filing compulsory (rule 12AB), not 80D"
+ },
+ {
+  "file": "static/t/my-core.js",
+  "literal": "0.312",
+  "figure": "config.TOP_RATE",
+  "count": 3,
+  "reason": "FIXME: should read from source: the 31.2% a break's saving assumes (config.TOP_RATE, and b.rate compared to it); pass TOP_RATE in page data"
+ },
+ {
+  "file": "static/t/my-core.js",
+  "literal": "150000",
+  "figure": "TB.tax.L.c80",
+  "count": 1,
+  "reason": "fallback limits used only if tax.js is missing: (TB.tax && TB.tax.L) || {...}"
+ },
+ {
+  "file": "static/t/my-core.js",
+  "literal": "25000",
+  "figure": "TB.tax.L.d80",
+  "count": 1,
+  "reason": "fallback limits used only if tax.js is missing: (TB.tax && TB.tax.L) || {...}"
+ },
+ {
+  "file": "static/t/my-core.js",
+  "literal": "50000",
+  "figure": "TB.tax.L.stdOld / TB.tax.L.nps1b / TB.tax.L.d80Senior / TB.tax.L.ttb",
+  "count": 2,
+  "reason": "fallback limits used only if tax.js is missing: (TB.tax && TB.tax.L) || {...}"
+ },
+ {
+  "file": "static/t/nr-check.js",
+  "literal": "150000",
+  "figure": "TB.tax.L.c80",
+  "count": 2,
+  "reason": "FIXME: should read from source: 80C cap in the notice-risk check: use TB.tax.L.c80"
+ },
+ {
+  "file": "static/t/nr-check.js",
+  "literal": "50000",
+  "figure": "TB.tax.L.stdOld / TB.tax.L.nps1b / TB.tax.L.d80Senior / TB.tax.L.ttb",
+  "count": 2,
+  "reason": "FIXME: should read from source: senior 80D cap (d80d > 50000): use TB.tax.L.d80Senior; the other hit is a ₹50,000 'unproven claims' threshold of the tool's own"
+ },
+ {
+  "file": "static/t/nri-acct.js",
+  "literal": "0.312",
+  "figure": "config.TOP_RATE",
+  "count": 1,
+  "reason": "FIXME: should read from source: DOMESTIC_TDS, the 30% slab plus cess: use config.TOP_RATE / the top slab"
+ },
+ {
+  "file": "static/t/nri-acct.js",
+  "literal": "12.5",
+  "figure": "SPECIAL.ltcg112a as a percent (LTCG rate 112A) / SPECIAL.ltcg112 as a percent (LTCG rate 112)",
+  "count": 1,
+  "reason": "DTAA treaty rate for the UAE (12.5%), not the LTCG rate"
+ },
+ {
+  "file": "static/t/nrt-tds.js",
+  "literal": "0.125",
+  "figure": "SPECIAL.ltcg112a (LTCG rate 112A) / SPECIAL.ltcg112 (LTCG rate 112)",
+  "count": 1,
+  "reason": "FIXME: should read from source: TDS on an NRI's long-term gain follows the 112 rate: use TB.tax.SPECIAL"
+ },
+ {
+  "file": "static/t/pay-bonus.js",
+  "literal": "1200000",
+  "figure": "TB.tax.L.rebateNew / rebateFor().upto (new-regime rebate limit) / new-regime slab edge",
+  "count": 4,
+  "reason": "FIXME: should read from source: rebate line (12e5, and 12.8e5 for the end of marginal relief) in the bonus notes: use TB.tax.rebateFor().upto"
+ },
+ {
+  "file": "static/t/pay-bonus.js",
+  "literal": "500000",
+  "figure": "TB.tax.L.rebateOld",
+  "count": 2,
+  "reason": "FIXME: should read from source: old-regime rebate line: use TB.tax.L.rebateOld"
+ },
+ {
+  "file": "static/t/pay-core.js",
+  "literal": "150000",
+  "figure": "TB.tax.L.c80",
+  "count": 1,
+  "reason": "FIXME: should read from source: 80C cap in pay-core: use TB.tax.L.c80"
+ },
+ {
+  "file": "static/t/pay-core.js",
+  "literal": "25000",
+  "figure": "TB.tax.L.d80",
+  "count": 1,
+  "reason": "PF wage ceiling (P.CEIL, ₹25,000 a month, EPFO), not 80D"
+ },
+ {
+  "file": "static/t/pay-first.js",
+  "literal": "150000",
+  "figure": "TB.tax.L.c80",
+  "count": 1,
+  "reason": "FIXME: should read from source: 80C cap: use TB.tax.L.c80"
+ },
+ {
+  "file": "static/t/pay-first.js",
+  "literal": "400000",
+  "figure": "new-regime slab edge",
+  "count": 1,
+  "reason": "FIXME: should read from source: basic exemption by regime (4e5 new, 2.5e5 old) for 'must you file': use TB.tax.slabsFor"
+ },
+ {
+  "file": "static/t/pay-hike.js",
+  "literal": "1200000",
+  "figure": "TB.tax.L.rebateNew / rebateFor().upto (new-regime rebate limit) / new-regime slab edge",
+  "count": 7,
+  "reason": "FIXME: should read from source: rebate line (12e5, and 12.8e5) in the hike notes: use TB.tax.rebateFor().upto"
+ },
+ {
+  "file": "static/t/plx-edu.js",
+  "literal": "1200000",
+  "figure": "TB.tax.L.rebateNew / rebateFor().upto (new-regime rebate limit) / new-regime slab edge",
+  "count": 2,
+  "reason": "cost of a degree (₹12 lakh), an amount not the rebate limit"
+ },
+ {
+  "file": "static/t/plx-health.js",
+  "literal": "25000",
+  "figure": "TB.tax.L.d80",
+  "count": 2,
+  "reason": "FIXME: should read from source: 80D caps: use TB.tax.L.d80"
+ },
+ {
+  "file": "static/t/plx-health.js",
+  "literal": "50000",
+  "figure": "TB.tax.L.stdOld / TB.tax.L.nps1b / TB.tax.L.d80Senior / TB.tax.L.ttb",
+  "count": 2,
+  "reason": "FIXME: should read from source: senior 80D caps: use TB.tax.L.d80Senior"
+ },
+ {
+  "file": "static/t/pro-common.js",
+  "literal": "25000",
+  "figure": "TB.tax.L.d80",
+  "count": 1,
+  "reason": "PF wage ceiling fallback (S.PF_CEIL || 25000), not 80D"
+ },
+ {
+  "file": "static/t/pro-events.js",
+  "literal": "150000",
+  "figure": "TB.tax.L.c80",
+  "count": 2,
+  "reason": "Sukanya deposit cap (₹1.5 lakh, a scheme rule); the 80C room on the same line reads L.c80"
+ },
+ {
+  "file": "static/t/pro-income-page.js",
+  "literal": "125000",
+  "figure": "TB.tax.L.ltcgExempt",
+  "count": 1,
+  "reason": "FIXME: should read from source: LTCG exemption (and '₹1,25,000' in the text): use TB.tax.L.ltcgExempt"
+ },
+ {
+  "file": "static/t/pro-income.js",
+  "literal": "0.125",
+  "figure": "SPECIAL.ltcg112a (LTCG rate 112A) / SPECIAL.ltcg112 (LTCG rate 112)",
+  "count": 1,
+  "reason": "FIXME: should read from source: LTCG rate for the harvest value: use TB.tax.SPECIAL"
+ },
+ {
+  "file": "static/t/pro-invest-page.js",
+  "literal": "150000",
+  "figure": "TB.tax.L.c80",
+  "count": 1,
+  "reason": "FIXME: should read from source: 80C cap in the room table: use TB.tax.L.c80"
+ },
+ {
+  "file": "static/t/pro-invest-page.js",
+  "literal": "25000",
+  "figure": "TB.tax.L.d80",
+  "count": 2,
+  "reason": "FIXME: should read from source: 80D caps in the room table: use TB.tax.L.d80"
+ },
+ {
+  "file": "static/t/pro-invest-page.js",
+  "literal": "50000",
+  "figure": "TB.tax.L.stdOld / TB.tax.L.nps1b / TB.tax.L.d80Senior / TB.tax.L.ttb",
+  "count": 3,
+  "reason": "FIXME: should read from source: 80CCD(1B) and senior 80D caps in the room table: use TB.tax.L.nps1b / d80Senior"
+ },
+ {
+  "file": "static/t/pro-invest.js",
+  "literal": "0.125",
+  "figure": "SPECIAL.ltcg112a (LTCG rate 112A) / SPECIAL.ltcg112 (LTCG rate 112)",
+  "count": 1,
+  "reason": "FIXME: should read from source: LT_RATE (it already reads L.cess): use TB.tax.SPECIAL"
+ },
+ {
+  "file": "static/t/pro-report.js",
+  "literal": "150000",
+  "figure": "TB.tax.L.c80",
+  "count": 1,
+  "reason": "FIXME: should read from source: L80C = 150000: use TB.tax.L.c80"
+ },
+ {
+  "file": "static/t/pro-report.js",
+  "literal": "25000",
+  "figure": "TB.tax.L.d80",
+  "count": 8,
+  "reason": "FIXME: should read from source: 80D caps in the report: use TB.tax.L.d80"
+ },
+ {
+  "file": "static/t/pro-report.js",
+  "literal": "50000",
+  "figure": "TB.tax.L.stdOld / TB.tax.L.nps1b / TB.tax.L.d80Senior / TB.tax.L.ttb",
+  "count": 8,
+  "reason": "FIXME: should read from source: L1B and senior 80D caps in the report: use TB.tax.L.nps1b / d80Senior"
+ },
+ {
+  "file": "static/t/pro-restructure.js",
+  "literal": "150000",
+  "figure": "TB.tax.L.c80",
+  "count": 1,
+  "reason": "FIXME: should read from source: 80C cap: use TB.tax.L.c80"
+ },
+ {
+  "file": "static/t/pro-restructure.js",
+  "literal": "25000",
+  "figure": "TB.tax.L.d80",
+  "count": 2,
+  "reason": "FIXME: should read from source: 80D caps: use TB.tax.L.d80"
+ },
+ {
+  "file": "static/t/pro-restructure.js",
+  "literal": "50000",
+  "figure": "TB.tax.L.stdOld / TB.tax.L.nps1b / TB.tax.L.d80Senior / TB.tax.L.ttb",
+  "count": 3,
+  "reason": "FIXME: should read from source: 80CCD(1B) and senior 80D caps: use TB.tax.L.nps1b / d80Senior"
+ },
+ {
+  "file": "static/t/pro-retire.js",
+  "literal": "150000",
+  "figure": "TB.tax.L.c80",
+  "count": 1,
+  "reason": "PPF_MAX, the PPF deposit cap (scheme rule), not the 80C cap"
+ },
+ {
+  "file": "static/t/pro-scenarios-page.js",
+  "literal": "150000",
+  "figure": "TB.tax.L.c80",
+  "count": 2,
+  "reason": "FIXME: should read from source: 'max out' scenario 80C (the other hit is a home-loan principal example amount): use TB.tax.L.c80"
+ },
+ {
+  "file": "static/t/pro-scenarios-page.js",
+  "literal": "25000",
+  "figure": "TB.tax.L.d80",
+  "count": 1,
+  "reason": "FIXME: should read from source: 'max out' scenario 80D: use TB.tax.L.d80"
+ },
+ {
+  "file": "static/t/pro-scenarios-page.js",
+  "literal": "50000",
+  "figure": "TB.tax.L.stdOld / TB.tax.L.nps1b / TB.tax.L.d80Senior / TB.tax.L.ttb",
+  "count": 2,
+  "reason": "FIXME: should read from source: 'max out' scenario 80CCD(1B) / senior 80D: use TB.tax.L"
+ },
+ {
+  "file": "static/t/pro-tracker.js",
+  "literal": "150000",
+  "figure": "TB.tax.L.c80",
+  "count": 1,
+  "reason": "PPF deposit cap (scheme rule) on the PPF row"
+ },
+ {
+  "file": "static/t/pt-brief.js",
+  "literal": "800000",
+  "figure": "new-regime slab edge",
+  "count": 1,
+  "reason": "sample salaries for the brief, amounts not slab edges"
+ },
+ {
+  "file": "static/t/sd-tool.js",
+  "literal": "150000",
+  "figure": "TB.tax.L.c80",
+  "count": 1,
+  "reason": "FIXME: should read from source: 80C cap in the slip decoder: use TB.tax.L.c80"
+ },
+ {
+  "file": "static/t/slab.js",
+  "literal": "1200000",
+  "figure": "TB.tax.L.rebateNew / rebateFor().upto (new-regime rebate limit) / new-regime slab edge",
+  "count": 3,
+  "reason": "FIXME: should read from source: rebate line in the slab calculator's notes: use TB.tax.rebateFor().upto"
+ },
+ {
+  "file": "static/t/smore-apy.js",
+  "literal": "150000",
+  "figure": "TB.tax.L.c80",
+  "count": 1,
+  "reason": "fallback when page data has no c80 (D.c80 || 150000); D.c80 comes from tools/schemes_more.py (FIXME there)"
+ },
+ {
+  "file": "static/t/smore-elss.js",
+  "literal": "0.125",
+  "figure": "SPECIAL.ltcg112a (LTCG rate 112A) / SPECIAL.ltcg112 (LTCG rate 112)",
+  "count": 1,
+  "reason": "fallback when page data is missing (D.ltRate || 0.125); D comes from tools/schemes_more.py ELSS (FIXME there)"
+ },
+ {
+  "file": "static/t/smore-elss.js",
+  "literal": "125000",
+  "figure": "TB.tax.L.ltcgExempt",
+  "count": 1,
+  "reason": "fallback when page data is missing (D.exempt || 125000); D comes from tools/schemes_more.py ELSS (FIXME there)"
+ },
+ {
+  "file": "static/t/smore-elss.js",
+  "literal": "150000",
+  "figure": "TB.tax.L.c80",
+  "count": 1,
+  "reason": "fallback when page data is missing (D.c80 || 150000); D comes from tools/schemes_more.py ELSS (FIXME there)"
+ },
+ {
+  "file": "static/t/spg-calc.js",
+  "literal": "150000",
+  "figure": "TB.tax.L.c80",
+  "count": 1,
+  "reason": "FIXME: should read from source: the '80C' deduction preset on the salary hub (and 225000 = 80C + 80CCD(1B) + 80D): build it from TB.tax.L"
+ },
+ {
+  "file": "static/t/sret-epf.js",
+  "literal": "25000",
+  "figure": "TB.tax.L.d80",
+  "count": 1,
+  "reason": "PF wage ceiling fallback (D.ceil || 25000), not 80D"
+ },
+ {
+  "file": "static/t/sret-epf.js",
+  "literal": "500000",
+  "figure": "TB.tax.L.rebateOld",
+  "count": 1,
+  "reason": "EPF interest threshold fallback (₹5 lakh with no employer contribution), not the old-regime rebate"
+ },
+ {
+  "file": "static/t/sret-nps.js",
+  "literal": "800000",
+  "figure": "new-regime slab edge",
+  "count": 1,
+  "reason": "NPS small-corpus limit fallback (₹8 lakh, PFRDA rule), not a slab edge"
+ },
+ {
+  "file": "static/t/sret-nvat.js",
+  "literal": "800000",
+  "figure": "new-regime slab edge",
+  "count": 1,
+  "reason": "NPS Vatsalya small-corpus limit fallback (₹8 lakh, PFRDA rule), not a slab edge"
+ },
+ {
+  "file": "static/t/sret-ppf.js",
+  "literal": "150000",
+  "figure": "TB.tax.L.c80",
+  "count": 1,
+  "reason": "PPF deposit cap fallback (D.max || 150000), a scheme rule"
+ },
+ {
+  "file": "static/t/ssav-calc.js",
+  "literal": "150000",
+  "figure": "TB.tax.L.c80",
+  "count": 1,
+  "reason": "fallback when page data has no c80 (d.c80 || 150000); d.c80 comes from tools/schemes_save.py (FIXME there)"
+ },
+ {
+  "file": "static/t/struct-common.js",
+  "literal": "25000",
+  "figure": "TB.tax.L.d80",
+  "count": 1,
+  "reason": "PF wage ceiling (S.PF_CEIL, S.O. 5109(E)), not 80D"
+ },
+ {
+  "file": "static/t/struct-common.js",
+  "literal": "50000",
+  "figure": "TB.tax.L.stdOld / TB.tax.L.nps1b / TB.tax.L.d80Senior / TB.tax.L.ttb",
+  "count": 1,
+  "reason": "FIXME: should read from source: S.STD old standard deduction: use TB.tax.L.stdOld"
+ },
+ {
+  "file": "static/t/struct-common.js",
+  "literal": "75000",
+  "figure": "TB.tax.L.stdNew",
+  "count": 1,
+  "reason": "FIXME: should read from source: S.STD new standard deduction: use TB.tax.L.stdNew"
+ },
+ {
+  "file": "static/t/struct-marginal.js",
+  "literal": "1200000",
+  "figure": "TB.tax.L.rebateNew / rebateFor().upto (new-regime rebate limit) / new-regime slab edge",
+  "count": 1,
+  "reason": "fallback only if TB.tax.rebateFor is missing; reads rebateFor().upto otherwise"
+ },
+ {
+  "file": "static/t/struct-marginal.js",
+  "literal": "500000",
+  "figure": "TB.tax.L.rebateOld",
+  "count": 1,
+  "reason": "FIXME: should read from source: old-regime rebate line: use TB.tax.L.rebateOld"
+ },
+ {
+  "file": "static/t/struct-optimiser.js",
+  "literal": "150000",
+  "figure": "TB.tax.L.c80",
+  "count": 1,
+  "reason": "FIXME: should read from source: 80C cap: use TB.tax.L.c80"
+ },
+ {
+  "file": "static/t/struct-payslip.js",
+  "literal": "150000",
+  "figure": "TB.tax.L.c80",
+  "count": 1,
+  "reason": "FIXME: should read from source: 80C cap: use TB.tax.L.c80"
+ },
+ {
+  "file": "static/t/struct-payslip.js",
+  "literal": "25000",
+  "figure": "TB.tax.L.d80",
+  "count": 2,
+  "reason": "professional-tax slab (Maharashtra, Karnataka: from ₹25,000 a month), not 80D"
+ },
+ {
+  "file": "static/t/tds-15g.js",
+  "literal": "400000",
+  "figure": "new-regime slab edge",
+  "count": 1,
+  "reason": "FIXME: should read from source: basic exemption by regime for Form 15G/15H: use TB.tax.slabsFor"
+ },
+ {
+  "file": "static/t/trade-lib.js",
+  "literal": "1200000",
+  "figure": "TB.tax.L.rebateNew / rebateFor().upto (new-regime rebate limit) / new-regime slab edge",
+  "count": 1,
+  "reason": "FIXME: should read from source: rebate line in the trading note: use TB.tax.rebateFor().upto"
+ },
+ {
+  "file": "static/t/trade-lib.js",
+  "literal": "125000",
+  "figure": "TB.tax.L.ltcgExempt",
+  "count": 1,
+  "reason": "FIXME: should read from source: LTCG exemption: use TB.tax.L.ltcgExempt"
+ },
+ {
+  "file": "static/t/tyc.js",
+  "literal": "50000",
+  "figure": "TB.tax.L.stdOld / TB.tax.L.nps1b / TB.tax.L.d80Senior / TB.tax.L.ttb",
+  "count": 1,
+  "reason": "tax-year converter: 2023-24 standard deduction, a past year's fixed figure"
+ },
+ {
+  "file": "static/t/tyc.js",
+  "literal": "75000",
+  "figure": "TB.tax.L.stdNew",
+  "count": 3,
+  "reason": "FIXME: should read from source: standard deduction by year (2024-25 and 2025-26 are fixed; 2026-27 repeats tax.js YEARS std, which tax.js does not export): export it and read it"
+ },
+ {
+  "file": "static/t/veh-b-lib.js",
+  "literal": "12.5",
+  "figure": "SPECIAL.ltcg112a as a percent (LTCG rate 112A) / SPECIAL.ltcg112 as a percent (LTCG rate 112)",
+  "count": 1,
+  "reason": "used-vehicle loan interest rate (12.5%), not the LTCG rate"
+ },
+ {
+  "file": "tools/_spg_content.py",
+  "literal": "1200000",
+  "figure": "TB.tax.L.rebateNew / rebateFor().upto (new-regime rebate limit) / new-regime slab edge",
+  "count": 1,
+  "reason": "hand-written content keyed by salary-page amount (C[1200000]); a salary, not the rebate limit. The prose itself is reviewed with the salary pages"
+ },
+ {
+  "file": "tools/_spg_content.py",
+  "literal": "1275000",
+  "figure": "nil-tax salary, new regime (rebateNew + stdNew)",
+  "count": 1,
+  "reason": "hand-written content keyed by salary-page amount (C[1275000]); the prose about the nil-tax salary is reviewed with the salary pages"
+ },
+ {
+  "file": "tools/_spg_content.py",
+  "literal": "1600000",
+  "figure": "new-regime slab edge",
+  "count": 1,
+  "reason": "hand-written content keyed by salary-page amount (C[1600000])"
+ },
+ {
+  "file": "tools/_spg_content.py",
+  "literal": "2400000",
+  "figure": "new-regime slab edge",
+  "count": 1,
+  "reason": "hand-written content keyed by salary-page amount (C[2400000])"
+ },
+ {
+  "file": "tools/_spg_content.py",
+  "literal": "800000",
+  "figure": "new-regime slab edge",
+  "count": 1,
+  "reason": "hand-written content keyed by salary-page amount (C[800000])"
+ },
+ {
+  "file": "tools/assistant.py",
+  "literal": "150000",
+  "figure": "TB.tax.L.c80",
+  "count": 1,
+  "reason": "search words people type ('1.5 lakh 150000') for Ask's matcher, not a computation"
+ },
+ {
+  "file": "tools/assistant.py",
+  "literal": "50000",
+  "figure": "TB.tax.L.stdOld / TB.tax.L.nps1b / TB.tax.L.d80Senior / TB.tax.L.ttb",
+  "count": 3,
+  "reason": "search words people type for Ask's matcher, not a computation"
+ },
+ {
+  "file": "tools/assistant.py",
+  "literal": "75000",
+  "figure": "TB.tax.L.stdNew",
+  "count": 1,
+  "reason": "search words people type for Ask's matcher, not a computation"
+ },
+ {
+  "file": "tools/biz_dtaa.py",
+  "literal": "12.5",
+  "figure": "SPECIAL.ltcg112a as a percent (LTCG rate 112A) / SPECIAL.ltcg112 as a percent (LTCG rate 112)",
+  "count": 1,
+  "reason": "DTAA interest rate (12.5%), a treaty figure, not the LTCG rate"
+ },
+ {
+  "file": "tools/must_file.py",
+  "literal": "25000",
+  "figure": "TB.tax.L.d80",
+  "count": 1,
+  "reason": "search words people type ('tds 25000 itr') for the must-file page, not a computation"
+ },
+ {
+  "file": "tools/pay.py",
+  "literal": "25000",
+  "figure": "TB.tax.L.d80",
+  "count": 4,
+  "reason": "professional-tax slabs by state, not 80D"
+ },
+ {
+  "file": "tools/pay.py",
+  "literal": "400000",
+  "figure": "new-regime slab edge",
+  "count": 2,
+  "reason": "professional-tax slabs by state (annual), not a slab edge"
+ },
+ {
+  "file": "tools/pay.py",
+  "literal": "75000",
+  "figure": "TB.tax.L.stdNew",
+  "count": 1,
+  "reason": "professional-tax slabs by state (Tamil Nadu), not the standard deduction"
+ },
+ {
+  "file": "tools/pay.py",
+  "literal": "800000",
+  "figure": "new-regime slab edge",
+  "count": 1,
+  "reason": "professional-tax slabs by state (Jharkhand), not a slab edge"
+ },
+ {
+  "file": "tools/salary_pages.py",
+  "literal": "1200000",
+  "figure": "TB.tax.L.rebateNew / rebateFor().upto (new-regime rebate limit) / new-regime slab edge",
+  "count": 3,
+  "reason": "FIXME: should read from source: the rebate line in the salary pages' rebate row (n['ti'] <= 1200000 and its 'over ₹12 lakh' text); one hit is the SALARIES list (fine)"
+ },
+ {
+  "file": "tools/salary_pages.py",
+  "literal": "1275000",
+  "figure": "nil-tax salary, new regime (rebateNew + stdNew)",
+  "count": 2,
+  "reason": "FIXME: should read from source: EXEMPT = 1275000, the nil-tax salary (rebate limit + standard deduction); one hit is the SALARIES list (fine)"
+ },
+ {
+  "file": "tools/salary_pages.py",
+  "literal": "150000",
+  "figure": "TB.tax.L.c80",
+  "count": 1,
+  "reason": "FIXME: should read from source: the '80C' deduction preset in the page script SETS (and 225000 = 80C + 80CCD(1B) + 80D)"
+ },
+ {
+  "file": "tools/salary_pages.py",
+  "literal": "1600000",
+  "figure": "new-regime slab edge",
+  "count": 1,
+  "reason": "SALARIES, the list of salary pages, amounts not slab edges"
+ },
+ {
+  "file": "tools/salary_pages.py",
+  "literal": "2400000",
+  "figure": "new-regime slab edge",
+  "count": 1,
+  "reason": "SALARIES, the list of salary pages, amounts not slab edges"
+ },
+ {
+  "file": "tools/salary_pages.py",
+  "literal": "800000",
+  "figure": "new-regime slab edge",
+  "count": 1,
+  "reason": "SALARIES, the list of salary pages, amounts not slab edges"
+ },
+ {
+  "file": "tools/schemes_more.py",
+  "literal": "0.125",
+  "figure": "SPECIAL.ltcg112a (LTCG rate 112A) / SPECIAL.ltcg112 (LTCG rate 112)",
+  "count": 1,
+  "reason": "FIXME: should read from source: ELSS ltRate, page data for smore-elss.js (Python cannot read tax.js: keep in step at a Budget)"
+ },
+ {
+  "file": "tools/schemes_more.py",
+  "literal": "125000",
+  "figure": "TB.tax.L.ltcgExempt",
+  "count": 1,
+  "reason": "FIXME: should read from source: ELSS exempt, page data for smore-elss.js (keep in step with TB.tax.L.ltcgExempt)"
+ },
+ {
+  "file": "tools/schemes_more.py",
+  "literal": "150000",
+  "figure": "TB.tax.L.c80",
+  "count": 2,
+  "reason": "FIXME: should read from source: ELSS and APY c80, page data (keep in step with TB.tax.L.c80)"
+ },
+ {
+  "file": "tools/schemes_retire.py",
+  "literal": "150000",
+  "figure": "TB.tax.L.c80",
+  "count": 10,
+  "reason": "FIXME: should read from source: NPS c80 page data (1 of 10; the other 9 are the PPF deposit cap and PPF worked examples, a scheme rule)"
+ },
+ {
+  "file": "tools/schemes_retire.py",
+  "literal": "25000",
+  "figure": "TB.tax.L.d80",
+  "count": 1,
+  "reason": "PF wage ceiling (EPFO), not 80D"
+ },
+ {
+  "file": "tools/schemes_retire.py",
+  "literal": "800000",
+  "figure": "new-regime slab edge",
+  "count": 2,
+  "reason": "NPS / NPS Vatsalya small-corpus limit (PFRDA rule), not a slab edge"
+ },
+ {
+  "file": "tools/schemes_save.py",
+  "literal": "150000",
+  "figure": "TB.tax.L.c80",
+  "count": 3,
+  "reason": "FIXME: should read from source: c80 page data (and tax-saver FD max, an 80C figure); SSY max is a scheme rule"
+ },
+ {
+  "file": "tools/schemes_save.py",
+  "literal": "50000",
+  "figure": "TB.tax.L.stdOld / TB.tax.L.nps1b / TB.tax.L.d80Senior / TB.tax.L.ttb",
+  "count": 2,
+  "reason": "FIXME: should read from source: ttb page data (80TTB cap, TB.tax.L.ttb); the other hit is the 194A TDS limit, statutory"
+ },
+ {
+  "file": "tools/slip_decoder.py",
+  "literal": "12.5",
+  "figure": "SPECIAL.ltcg112a as a percent (LTCG rate 112A) / SPECIAL.ltcg112 as a percent (LTCG rate 112)",
+  "count": 1,
+  "reason": "'12.5 LPA' in help text, a salary example, not the LTCG rate"
+ }
+]

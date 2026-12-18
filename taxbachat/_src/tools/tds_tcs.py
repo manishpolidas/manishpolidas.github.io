@@ -67,7 +67,8 @@ def _rows():
       "The limit is per bank (all its branches together), not across your banks.", 0.20)
     a("int-bank", "Interest from a bank, co-operative bank or post office, under 60", "fd interest bank deposit rd 194a post office savings",
       "393(1) item 5(ii)", "194A", 0.10, 50000, "all", "10%", "Interest above ₹50,000 a year from each bank", S,
-      "Savings account interest counts too. Use Form 121 if your tax for the year is nil.", 0.20)
+      "This site counts savings account interest towards the limit; many banks do not deduct TDS on it, and we have not confirmed the rule, "
+      "so check with your bank. Use Form 121 if your tax for the year is nil.", 0.20)
     a("int-other", "Interest from a company, firm or an individual (not a bank)", "interest company deposit nbfc 194a loan",
       "393(1) item 5(iii)", "194A", 0.10, 10000, "all", "10%", "Interest above ₹10,000 a year", S,
       "Interest paid by an individual or HUF who isn’t subject to audit needs no TDS.", 0.20)
@@ -75,7 +76,8 @@ def _rows():
       "193", 0.10, 10000, "all", "10%", "Interest above ₹10,000 a year", S, "", 0.20)
     a("dividend", "Dividend from a company", "dividend 194 company shares", "393(1) item 7", "194", 0.10, 10000, "all", "10%",
       "Dividend above ₹10,000 a year to a resident individual", S,
-      "Mutual fund income is in its own row. Dividends are taxed in your return whether or not TDS is cut.", 0.20)
+      "Mutual fund income is in its own row. Dividends are taxed in your return whether or not TDS is cut. "
+      "The ₹10,000 limit is not yet confirmed from an official text (one summary we cite says there is no limit), so check with the company.", 0.20)
     a("mf", "Income from mutual fund units", "mutual fund units 194k dividend", "393(1) item 4(i)", "194K", 0.10, 10000, "all", "10%",
       "Income above ₹10,000 a year", S, "Capital gains on a resident’s redemption are not covered.", 0.20)
     RENT_TT = ("The official threshold is worded as ₹50,000 for a month or part of a month; this tool checks the yearly total (₹6 lakh) — a month above ₹50,000 may need TDS even if the year is below ₹6 lakh. Check before relying on it.")
@@ -295,7 +297,9 @@ def tools(ui):
             ("Questions", ui.faq([
                 ("Is TCS an extra tax?", "No. It is an advance against your income tax, like TDS. You claim it in your return."),
                 ("Does the ₹10 lakh limit reset every year?", "Yes, each financial year (1 April to 31 March)."),
-                ("What about the luxury goods list?", "The government notifies the list and the limits. Check the current list before relying on this page."),
+                ("What about the luxury goods list?", "The government notifies the list and the limits. Check the current list before relying on this page. "
+                 "This page charges TCS on luxury goods from exactly ₹10 lakh; the law may say goods of a value exceeding ₹10 lakh, which would make "
+                 "exactly ₹10 lakh nil. We have not confirmed the wording."),
             ])),
             ("What this page leaves out", "<p>Rates for goods such as liquor and scrap (taken from a secondary summary of section 394), the exact list of luxury goods, "
              "and TCS on the sale of other items. The ₹10 lakh limit is taken as one limit across education, medical and other LRS purposes; the luxury goods limit "

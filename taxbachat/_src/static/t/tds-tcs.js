@@ -64,7 +64,8 @@
         rows: rows, work: steps,
         hint: "<b>Getting it back.</b> " + how,
         notes: ["TCS is under section 394 of the Income-tax Act, 2025 (old section 206C), rates for tax year 2026-27.",
-          noPan ? "With no valid PAN, or an inoperative one, the higher rate applies: see the PAN-Aadhaar link guide." : ""].filter(Boolean),
+          noPan ? "With no valid PAN, or an inoperative one, the higher rate applies: see the PAN-Aadhaar link guide." : "",
+          k[2] === "lux" ? "Luxury goods: this page charges TCS from exactly ₹10 lakh. The law may say goods of a value exceeding ₹10 lakh, which would make exactly ₹10 lakh nil; we have not confirmed the wording, so check with the seller." : ""].filter(Boolean),
         n: n,
         text: "TCS on " + k[1] + ": " + T.money(tcs) + " on " + T.money(amt) + "."
       };

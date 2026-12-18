@@ -407,3 +407,28 @@
   R.onHover(R.hover);
   R.sweep();
 })();
+
+/* Returning visitors: the calculators last used in this browser (same saved entries the calculators hub reads). */
+(function () {
+  var D = document, TB = window.TB, box = D.getElementById("hcont"), list = D.getElementById("hcontl");
+  if (!box || !list) return;
+  try {
+    var DATA = JSON.parse(D.getElementById("tb-data").textContent), known = Object.create(null);
+    (DATA.tools || []).forEach(function (s) { known[s] = 1; });
+    var get = function (k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } };
+    var ix = get("tb-t-index");
+    if (!Array.isArray(ix)) return;
+    var out = [];
+    for (var i = 0; i < ix.length && out.length < 3; i++) {
+      var s = ix[i];
+      if (typeof s !== "string" || !known[s]) continue;
+      var x = get("tb-t-" + s);
+      if (!x || typeof x !== "object" || Array.isArray(x) || typeof x.name !== "string" || !x.name) continue;
+      out.push('<a href="' + DATA.base + s + '/"><b>' + TB.esc(x.name) + "</b>" +
+        (typeof x.summary === "string" && x.summary ? "<span>Last time: " + TB.esc(x.summary) + "</span>" : "") + "</a>");
+    }
+    if (!out.length) return;
+    list.innerHTML = out.join("");
+    box.hidden = false;
+  } catch (e) {}
+})();

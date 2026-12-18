@@ -872,7 +872,8 @@ def build_home():
     pick = next((s for s in ("section-80c", "80c", "80c-deductions", "ppf", "employer-nps-contribution") if s in BYSLUG
                  and BYSLUG[s]["upto"]), pts[len(pts) // 3][0] if pts else "")
     data = {"pts": pts, "pick": pick, "states": state_payload(),
-            "deadlines": {k: v["label"] for k, v in C.DEADLINES.items()}}
+            "deadlines": {k: v["label"] for k, v in C.DEADLINES.items()},
+            "base": C.BASE, "tools": sorted(t["slug"] for t in TOOLS)}
 
     rail = [f'<button class="today" data-when=""><em>Today</em><b>{n_open}</b><span>open breaks</span></button>']
     for k, d in C.DEADLINES.items():
@@ -953,6 +954,9 @@ def build_home():
         f'<p class="hctas"><a class="btn small" href="{C.BASE}tax-saving-plan/">Plan my tax saving</a>'
         f'<a class="btn small" href="{C.BASE}march-tax-saver/"{MAR31_UNTIL}>How much room is left before 31 March</a>'
         f'<a class="btn small" href="{C.BASE}tax-saving-plan/"{MAR31_FROM}>Plan next year’s tax saving</a></p>'
+        f'<section id="hcont" hidden><div class="sec"><h2>Pick up where you left off</h2>'
+        f'<span><a href="{C.BASE}my/">All your saved calculators</a></span></div>'
+        f'<div class="tcards" id="hcontl"></div></section>'
         f'{deadline_card()}'
         f'<p class="go2"><a href="{C.BASE}salary-simulator/">Salaried? See the most you can save on your salary</a>'
         f' <span aria-hidden="true">&middot;</span> <a href="{C.BASE}professional-tax-planning/">Plan the whole year in depth</a></p>'

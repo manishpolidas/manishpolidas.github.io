@@ -1,0 +1,74 @@
+Tiny HYD
+A small live model of Rajiv Gandhi International Airport, Hyderabad.
+
+Tiny HYD is a modified version of Tiny BLR (https://github.com/notacp/tiny-blr), a small live model of Kempegowda
+International Airport, Bengaluru.
+
+Copyright (C) 2026 Pradyumn Khanchandani (Tiny BLR)
+
+Modified December 2026 for Hyderabad: the airport's names, codes, position, elevation, runway habits, terminal and
+stand rules moved into public/shared/site.js and set for RGIA (VOHS); everything particular to Bengaluru removed (its
+hand-drawn landmarks, stand rules, satellite ground pictures, recorded traffic and the tests and tools built on it,
+and its planning documents); the tests moved onto a frozen copy of the Hyderabad map; Hyderabad's own ground
+pictures, stand rules and X-Plane layout brought in (below). These modifications are under
+the same licence as Tiny BLR.
+
+This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public
+License as published by the Free Software Foundation, either version 2 of the License, or (at your option) any
+later version. It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the
+implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See LICENSE for the licence's full text.
+
+The X-Plane Scenery Gateway's airport data, and what is derived from it (below), is under GPL version 2 only: the
+Gateway's terms for uploads (https://gateway.x-plane.com/docs/TermsAndConditionsForUploadOfAirportScenery.pdf) grant
+use "under the terms of the Gnu Public License version 2", with no "or later". This project's own code is version 2
+or later, so the two can be combined under version 2.
+
+Not affiliated with the airport, its operator or any airline. Not for navigation.
+
+
+What is not ours, and its licence
+=================================
+
+Code and tools
+
+- three.js r187 (public/vendor/three.min.js): MIT licence, copyright the three.js authors. The licence text is in
+  public/vendor/three.LICENSE.txt.
+- The Blender skills in .claude/skills (scenario-blender-*): copied from Scenario Inc.'s repository
+  https://github.com/scenario-labs/skills (pinned in skills-lock.json), under the MIT licence, copyright (c) 2026
+  Scenario Inc.; the licence text is in .claude/skills/LICENSE.
+
+Map and ground data
+
+- OpenStreetMap: map data (c) OpenStreetMap contributors, under the Open Database Licence 1.0
+  (https://opendatacommons.org/licenses/odbl/1-0/). The map is built from it on first run into data/airport.json,
+  which is not in this repository; tools/fixtures/airport.json, a copy for the tests, is.
+- X-Plane Scenery Gateway (https://gateway.x-plane.com): scenery 110818 of VOHS (stands, service roads, taxiway
+  names), under the GNU GPL version 2 only. tools/data/xplane.mjs fetches it into data/xplane-vohs.json, which is not
+  in this repository; the hosted page's map includes what is derived from it.
+- Sentinel-2 imagery: contains modified Copernicus Sentinel data 2026 (public/ground/sentinel.png, sentinel.webp,
+  green.png, green-dry.png, green-wet.png, plots.json), under the Copernicus data's free and open licence. Scene
+  S2B_T44QKE_20260313T052208_L2A and the clearest scenes of tile 44QKE over the past year, from Element 84's
+  Earth Search catalogue on AWS. The country round the airport (public/ground/region.webp and public/ground/region/,
+  tools/ground/region.py) also from tiles 44QKD, 43QHV and 43QHU of the same pass.
+- ESA WorldCover: (c) ESA WorldCover project 2021 / contains modified Copernicus Sentinel data (2021) processed by
+  the ESA WorldCover consortium, under CC BY 4.0 (public/ground/worldcover.png).
+- Canopy height: Meta and World Resources Institute, High Resolution Canopy Height Maps, under CC BY 4.0
+  (public/ground/trees.json).
+- Stand restrictions and visual docking guidance (authored/stands.json) are facts taken from the India eAIP,
+  published by the Airports Authority of India, AIRAC AMDT 11/2026 (effective 26 NOV 2026), VOHS AD 2.9 and AD 2.23.
+  The eAIP is the copyright of AAI. No text or chart from it is reproduced here. They will be removed on AAI's request.
+
+Flight data, asked for while the page runs (none of it is kept in this repository)
+
+- Positions: adsb.lol contributors, under the Open Database Licence 1.0; adsb.fi.
+- Routes and aircraft: Virtual Radar Server standing data, CC0 (https://github.com/vradarserver/standing-data).
+- adsbdb (adsbdb.com): a second source of flight routes, off by default. Its route data may not be republished
+  without its owner's permission; it is not used on the public page and none of its data is in this repository.
+- Weather: Open-Meteo (https://open-meteo.com), CC BY 4.0.
+
+The baked tiles
+
+The map's baked tiles (public/tiles and public/tiles-styled) are not in this repository. They are made from the data
+above by the tools in tools/bake: bake.mjs draws them from the page in headless Chrome, mask.mjs and restyle.mjs make
+the styled set, compose.py joins them, and seamcheck.py checks the joins. Being drawn from the map,
+they carry its licences: OpenStreetMap's, the X-Plane layout's where it is in the map, and the ground data's.

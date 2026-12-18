@@ -30,7 +30,7 @@ const SAL_PAGE = (g) => "income-tax-on-" + (g >= 1e7 ? +(g / 1e7).toFixed(2) + "
 
 // Known bugs: check key -> note. The check still runs; a pass prints "FIXED?" so the entry can go.
 const FIXME = {
-  "take-home never falls|in-hand-salary-calculator/": "FIXME: just above ₹12.75 lakh gross the in-hand calculator's yearly take-home falls by about ₹100 for each ₹1,000 more gross (₹12,76,000 to ₹13,45,000, 70 steps). Marginal relief caps the new-regime tax at the income over ₹12 lakh, then 4% cess goes on top (₹1,000 over → ₹1,040 tax), and own PF (6% of gross) rises too. This follows the rebate rule as tax.js applies it, so it may be the law rather than a bug; decide, then either explain it on the page or keep this entry"
+  "take-home never falls|in-hand-salary-calculator/": "FIXME: just above ₹12.75 lakh gross the in-hand calculator's yearly take-home falls by about ₹100 for each ₹1,000 more gross (₹12,76,000 to ₹13,45,000, 70 steps). Marginal relief caps the new-regime tax at the income over ₹12 lakh, then 4% cess goes on top (₹1,000 over → ₹1,040 tax), and own PF (6% of gross) rises too. Reviewed 18 Dec 2026: expected, not a bug. Cess applies on top of the marginal-relief tax, and the rising PF is the employee's own saving, so the dip is real; keep this entry so a change in that zone is noticed"
 };
 
 // ---- per-page sums, run in the page. Each takes a list of gross values and returns [{g, nw, old?, win?, take?}].

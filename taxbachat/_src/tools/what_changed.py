@@ -1,4 +1,5 @@
 """What changed for me in 2026-27: a personal summary of the new-Act changes, built from what the person enters or has saved."""
+import config as C
 from tools import tax_calendar as _cal
 
 SLUGS = [
@@ -94,7 +95,7 @@ def tools(ui):
                 ("Is my data sent anywhere?", "No. The sums run in your browser and nothing is uploaded."),
             ])),
         ],
-        sources=srcs,
+        sources=srcs + [C.NPS_80CCE],
         verified="2026-12-11",
         assume="Information, not advice. A resident taxed on the income you enter; employer NPS is taken as within its limit and home-loan interest "
                "as a self-occupied home. Presumptive profit uses the usual 50%, 6% and 8% rates. Not an official source: check the e-filing portal.",

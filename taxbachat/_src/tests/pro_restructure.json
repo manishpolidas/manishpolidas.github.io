@@ -123,6 +123,14 @@
    "name": "Own PF of 30,00,000 a year on a CTC of 30,00,000: nothing would be left in hand, so no negative in-hand figure; a message asks to check the PF (input fuzz)",
    "in": {"ctc": 3000000, "basic": 1500000, "rent": 420000, "city": "metro", "epf": 3000000},
    "expect": {"empty": true, "emptySub": "~Check your own PF"}
+  },
+  {
+   "name": "Own NPS over 50,000 counts under 80CCD(1) inside 80C (TB.tax.npsOwn): 80,000 against 50,000 cuts old-regime tax by 30,000 x 31.2% = 9,360",
+   "eval": "(function(){var b={ctc:2400000,basic:1200000,epfEr:21600,epf:21600,city:'metro',regime:'old',age:34,rent:0};var a=TB.pro.restructure(Object.assign({},b,{nps1b:50000})).cur.old,c=TB.pro.restructure(Object.assign({},b,{nps1b:80000})).cur.old;return (a.tax-c.tax===9360&&c.nps1b===50000&&c.d80c===51600)||'got '+[a.tax,c.tax,c.nps1b,c.d80c];})()"
+  },
+  {
+   "name": "Own NPS over 50,000 with 80C already full (other 80C 1,50,000): nothing more counts, tax as with 50,000",
+   "eval": "(function(){var b={ctc:2400000,basic:1200000,epfEr:21600,epf:21600,city:'metro',regime:'old',age:34,rent:0,c80:150000};var a=TB.pro.restructure(Object.assign({},b,{nps1b:50000})).cur.old,c=TB.pro.restructure(Object.assign({},b,{nps1b:80000})).cur.old;return (a.tax===c.tax&&c.d80c===150000)||'got '+[a.tax,c.tax,c.d80c];})()"
   }
- ]
+]
 }

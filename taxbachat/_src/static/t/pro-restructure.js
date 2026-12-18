@@ -81,9 +81,12 @@
     var o = { regime: rg, salary: Math.max(0, G), age: c.age, year: c.year };
     var d = npsDed, d80c = 0, d80d = 0, b1 = 0, hi = 0;
     if (rg === "old") {
-      d80c = Math.min(150000, eePF + c.c80 + c.homePrin);
-      d80d = Math.min(c.d80self, c.age >= 60 ? 50000 : 25000) + Math.min(c.d80par, c.parSenior ? 50000 : 25000);
-      b1 = Math.min(50000, c.nps1b);
+      // Your own NPS: TB.tax.npsOwn, the rule every page shares. Over ₹50,000 it counts under 80CCD(1), up to 10% of
+      // basic, inside the 80C limit.
+      var TL = TB.tax.L, sp = TB.tax.npsOwn(c.nps1b, TL.enpsOld * s.basic, eePF + c.c80 + c.homePrin);
+      d80c = sp.c80;
+      d80d = Math.min(c.d80self, c.age >= 60 ? TL.d80Senior : TL.d80) + Math.min(c.d80par, c.parSenior ? TL.d80Senior : TL.d80);
+      b1 = sp.b1;
       hi = Math.min(200000, c.homeInt);
       d += d80c + d80d + b1 + Math.min(2500, c.pt);
       if (hi) o.hp = -hi;

@@ -125,6 +125,10 @@
   {
    "name": "Step 3 action ids are stable lever ids: health cover for you is d80self and for parents d80par, as on step 2",
    "eval": "(function(){var r=TB.pro.family({ctc:1800000,basic:900000,hra:0,epfEr:0,epf:0,age:40});var ids=r.actions.map(function(a){return a.id});return (ids.every(function(x){return !!x})&&(r.moves.length===0||ids.indexOf('d80self')>=0||ids.indexOf('d80par')>=0))||ids.join();})()"
+  },
+  {
+   "name": "Own NPS over 50,000 counts under 80CCD(1) inside 80C (TB.tax.npsOwn): 80,000 against 50,000 cuts your old-regime tax by 9,360",
+   "eval": "(function(){var b={ctc:2400000,basic:1200000,epfEr:21600,epf:21600,city:'metro',regime:'old',age:34};var a=TB.pro.family(Object.assign({},b,{nps1b:50000})).base.a,c=TB.pro.family(Object.assign({},b,{nps1b:80000})).base.a;return (a.od-c.od===9360&&c.c80===51600&&c.nps===50000)||'got '+[a.od,c.od,c.c80,c.nps];})()"
   }
- ]
+]
 }

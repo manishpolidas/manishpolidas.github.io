@@ -3,6 +3,7 @@
 Projects EPF/VPF, NPS and PPF to retirement year by year, applies the tax rules on the way and at exit, compares the regimes over the career
 and ranks what to do now. Limits come from this site's own data (data/savings.py, data/extra.py, data/salary.py, tools/leaving.py) and tax.js (TB.tax.L).
 Scripts: static/t/pro-retire.js (the sums, TB.pro.retire) and static/t/pro-retire-page.js (the form and the report)."""
+import config as C
 from tools._pro_steps import strip, CSS as STEPS_CSS
 
 VERIFIED = "2026-12-12"
@@ -32,7 +33,7 @@ def tools(ui):
              + fld("retSuper", "Employer superannuation fund", "A year, if any; counts toward the ₹7.5 lakh employer cap", "0")
              + fld("gratuity", "Gratuity in the package", "Not paid out while you work", "0")
              + fld("epf", "Your own PF and VPF a year", "Blank: same as employer PF", "0", p="epf")
-             + fld("nps1b", "Your own NPS a year (80CCD(1B))", "Up to ₹50,000", "0")
+             + fld("nps1b", "Your own NPS a year (80CCD(1B))", "Over ₹50,000 counts under 80CCD(1), within the 80C limit", "0")
              + fld("retPpf", "PPF deposit a year", "Up to ₹1.5 lakh", "0"))
         + fs("What you have saved now",
              fld("retEpfBal", "EPF and VPF balance", "From your passbook", "0")
@@ -116,7 +117,7 @@ def tools(ui):
                 ("Why is there no tax figure?", "Tax needs your pay package. Without it the page still projects the three accounts and the exit rules."),
             ])),
         ],
-        sources=srcs,
+        sources=srcs + [C.NPS_80CCE],
         verified=VERIFIED,
         assume="Information, not advice, and not from the Income Tax Department or any official body. Returns are your assumptions. Later years assume today’s slabs and limits. "
                "Check each figure with the Income Tax Department’s portal and see a chartered accountant before you act.",

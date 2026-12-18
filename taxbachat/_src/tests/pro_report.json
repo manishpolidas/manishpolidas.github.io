@@ -149,6 +149,10 @@
   {
    "name": "Start again clears the tracker and scenario keys too",
    "eval": "(function(){['tb-pro-track','tb-pro-scenarios'].forEach(function(k){localStorage.setItem(k,'{}')});TB.pro.store.clearAll();return !localStorage.getItem('tb-pro-track')&&!localStorage.getItem('tb-pro-scenarios')})()"
+  },
+  {
+   "name": "Payroll declaration: own NPS 80,000 is 50,000 under 80CCD(1B) and 30,000 under 80CCD(1) inside the 80C limit (TB.tax.npsOwn); 50,000 adds no 80CCD(1) row",
+   "eval": "(function(){var i={ctc:2400000,basic:1200000,epfEr:21600,epf:21600,age:34,nps1b:80000};var r=TB.proReport.declRows(i,'old').rows,q=TB.proReport.declRows(Object.assign({},i,{nps1b:50000}),'old').rows;var g=function(rs,s){var x=rs.filter(function(z){return z[0].indexOf(s)===0})[0];return x?x[1]:0};return (g(r,'80CCD(1B)')===50000&&g(r,'80CCD(1) ')===30000&&g(q,'80CCD(1) ')===0&&q.length===2)||JSON.stringify(r);})()"
   }
- ]
+]
 }

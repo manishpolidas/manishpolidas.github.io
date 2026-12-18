@@ -4,6 +4,7 @@ Limits come from this site's own data and tax.js (TB.tax.L): 80D ₹25,000 or �
 80C ₹1.5 lakh, home-loan interest ₹2 lakh, gratuity ₹20 lakh and leave encashment ₹25 lakh (tools/leaving.py), 80EEA closed for new loans (data/more.py),
 EPF before five years (data/savings.py), the 182, 120 and 60-day tests (tools/nri_status.py).
 Scripts: static/t/pro-events.js (the sums, TB.pro.events) and static/t/pro-events-page.js (the form and the report)."""
+import config as C
 from tools._pro_steps import strip, CSS as STEPS_CSS
 
 VERIFIED = "2026-12-12"
@@ -37,7 +38,7 @@ def tools(ui):
              + fld("d80par", "Health premium: your parents", "Paid in the year", "0")
              + chk("parSenior", "A parent is 60 or older")
              + fld("c80", "Other 80C", "PPF, ELSS, life insurance, tuition; not your PF", "0")
-             + fld("nps1b", "Your own NPS (80CCD(1B))", "Up to ₹50,000", "0")
+             + fld("nps1b", "Your own NPS (80CCD(1B))", "Over ₹50,000 counts under 80CCD(1), within the 80C limit", "0")
              + fld("homeInt", "Home-loan interest a year (a home you already have)", "Your share, the part you claim", "0", p="home")
              + fld("homePrin", "Home-loan principal a year (a home you already have)", "Your share, the part you claim", "0", p="prin"),
              "Tick the events below that are planned or have happened this tax year. Events that are not ticked are ignored.")
@@ -162,7 +163,7 @@ def tools(ui):
                 ("Where is the spouse and family planning?", "On " + tl("pro-family-multi-year-plan", "the family and 3-year step") + ", which splits rent, loans and health cover across the household."),
             ])),
         ],
-        sources=srcs,
+        sources=srcs + [C.NPS_80CCE],
         verified=VERIFIED,
         assume="Information, not advice. A planning aid based on what you type and on this site’s own data, assuming today’s slabs and limits. "
                "Check each figure with the Income Tax Department’s portal and see a chartered accountant before you act.",

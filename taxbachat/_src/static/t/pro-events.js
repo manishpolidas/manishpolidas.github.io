@@ -50,6 +50,10 @@
       epf: o.epf, c80: o.c80, prin: o.homePrin, intr: o.homeInt, d80s: o.d80self, d80p: o.d80par, parSenior: o.parSenior, nps1b: o.nps1b,
       stamp: 0, ssy: 0, ddb: 0, resident: true, hraEx: null };
   }
+  // Your own NPS: TB.tax.npsOwn, the rule every page shares. Over ₹50,000 it counts under 80CCD(1), up to 10% of basic,
+  // inside the 80C limit. ccd1(p): that part, which also uses up 80C room.
+  var npsSplit = function (p, items) { return TB.tax.npsOwn(p.nps1b, L.enpsOld * p.basic, items); };
+  var ccd1 = function (p) { return npsSplit(p, 0).ccd1; };
   var cp = function (p, ch) { var q = Object.assign({}, p); Object.keys(ch || {}).forEach(function (k) { q[k] = ch[k]; }); return q; };
 
   // One person's tax in both regimes for what they claim; force "old" or "new" fixes the regime, anything else takes the cheaper.
@@ -57,9 +61,9 @@
     var enpsNew = Math.min(p.enps, L.enpsNew * p.basic), enpsOld = Math.min(p.enps, L.enpsOld * p.basic);
     var nw = TB.tax.compute({ regime: "new", year: START, age: p.age, salary: Math.max(0, p.salary - enpsNew), hp: 0, other: p.other, resident: p.resident });
     var hraEx = p.hraEx != null ? p.hraEx : (p.rent > 0 && p.hra > 0 ? Math.max(0, Math.min(p.hra, p.rent - 0.1 * p.basic, (p.metro ? 0.5 : 0.4) * p.basic)) : 0);
-    var s80 = p.age >= 60 ? L.d80Senior : L.d80, c80 = Math.min(L.c80, p.epf + p.c80 + p.prin + p.stamp + p.ssy);
+    var sp = npsSplit(p, p.epf + p.c80 + p.prin + p.stamp + p.ssy), s80 = p.age >= 60 ? L.d80Senior : L.d80, c80 = sp.c80;
     var d80 = Math.min(p.d80s, s80) + Math.min(p.d80p, p.parSenior ? L.d80Senior : L.d80);
-    var nps = Math.min(p.nps1b, L.nps1b), intr = Math.min(p.intr, L.home24b), ded = c80 + d80 + nps + p.ddb;
+    var nps = sp.b1, intr = Math.min(p.intr, L.home24b), ded = c80 + d80 + nps + p.ddb;
     var od = TB.tax.compute({ regime: "old", year: START, age: p.age, salary: Math.max(0, p.salary - enpsOld - hraEx), hp: intr > 0 ? -intr : 0, other: p.other,
       dedOld: ded, resident: p.resident });
     var best = od.total < nw.total ? "old" : "new", used = force === "old" || force === "new" ? force : best;
@@ -179,7 +183,7 @@
         risks: ["Old regime only, and only if you are resident in India.", "Only the listed diseases count; ordinary hospital bills do not.", "The parent must depend on you."],
         steps: [["Treatment cost", "", o.evParDdb], ["Paid back by insurance or employer", "", -o.evParRecv], ["Limit", inr(ddbCap), ddbCap], ["Deduction", "", ddb]] });
     if (o.evChild && o.evChildGirl) {
-      var room = Math.max(0, L.c80 - (S.epf + S.c80 + S.prin + S.stamp)), dep = o.evChildSsy > 0 ? Math.min(o.evChildSsy, 150000) : Math.min(150000, room);
+      var room = Math.max(0, L.c80 - (S.epf + S.c80 + S.prin + S.stamp + ccd1(S))), dep = o.evChildSsy > 0 ? Math.min(o.evChildSsy, 150000) : Math.min(150000, room);
       if (dep > 0) addLever({ id: "ssy", title: "Sukanya Samriddhi deposit of " + inr(dep) + " for your daughter", mod: function (p) { return cp(p, { ssy: dep }); }, spend: dep,
         how: "For a daughter under 10: ₹250 to ₹1.5 lakh a year for 15 years. Deposits count for 80C in the old regime inside the ₹1.5 lakh limit shared with your PF; interest and the maturity amount are tax-free in both regimes.",
         docs: ["Girl’s birth certificate", "Your and your guardian ID and address proof", "Deposit receipts or passbook"],
@@ -299,7 +303,7 @@
       detail("child", { change: 0, after: base.total,
         steps: [["A child does not change your slabs: no tax change on its own", "", 0],
           ["Health cover limit for you, spouse and children", inr(lim), lim], ["Already declared", "", -o.d80self],
-          ["80C room left after your PF and other 80C", "", Math.max(0, L.c80 - (S.epf + S.c80 + S.prin + S.stamp))]],
+          ["80C room left after your PF and other 80C", "", Math.max(0, L.c80 - (S.epf + S.c80 + S.prin + S.stamp + ccd1(S)))]],
         notes: ["Add the child to your health policy: the family limit of " + inr(lim) + " covers a child.",
           "A children’s education allowance from your employer, if your pay includes one, is ₹3,000 a month for each of two children from April 2026 (old regime only; this site’s allowance page). It applies once the child is in school.",
           "School tuition fees count under 80C in the old regime later, inside the same ₹1.5 lakh limit, for up to two children.",

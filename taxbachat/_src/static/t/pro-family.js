@@ -37,9 +37,12 @@
     var hraEx = 0;
     if (p.rent > 0 && p.hra > 0 && !p.noHra)
       hraEx = Math.max(0, Math.min(p.hra, p.rent - 0.1 * p.basic, (p.metro ? 0.5 : 0.4) * p.basic));
-    var s80 = p.age >= 60 ? L.d80Senior : L.d80, c80 = Math.min(L.c80, p.epf + p.c80 + p.prin);
+    // Your own NPS: TB.tax.npsOwn, the rule every page shares. Over ₹50,000 it counts under 80CCD(1), up to 10% of basic
+    // (20% of income without a salary), inside the 80C limit.
+    var sp = TB.tax.npsOwn(p.nps1b, p.salary > 0 ? L.enpsOld * p.basic : 0.2 * p.other, p.epf + p.c80 + p.prin);
+    var s80 = p.age >= 60 ? L.d80Senior : L.d80, c80 = sp.c80;
     var d80 = Math.min(p.d80s, s80) + Math.min(p.d80p, p.parSenior ? L.d80Senior : L.d80);
-    var nps = Math.min(p.nps1b, L.nps1b), intr = Math.min(p.intr, L.home24b);
+    var nps = sp.b1, intr = Math.min(p.intr, L.home24b);
     var ded = c80 + d80 + nps;
     var od = TB.tax.compute({ regime: "old", year: START, age: p.age, salary: Math.max(0, p.salary - enpsOld - hraEx), hp: intr > 0 ? -intr : 0,
       other: p.other + hp, dedOld: ded });

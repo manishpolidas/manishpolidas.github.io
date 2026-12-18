@@ -25,9 +25,11 @@
       hra = Math.max(0, Math.min(v.hra, v.rent - 0.1 * basic, half));
     }
     if (rg === "old" && o.hraUpper) hra = Math.min(v.hra, (v.city === "metro" ? 0.5 : 0.4) * basic);
-    var c80 = Math.min(L.c80, v.epf + v.c80 + (o.c80 || 0));
+    // Your own NPS (o.nps1b, the suggestion below): TB.tax.npsOwn, the rule every page shares. Over ₹50,000 it counts
+    // under 80CCD(1), up to 10% of basic, inside the 80C limit.
+    var own = TB.tax.npsOwn(o.nps1b || 0, L.enpsOld * basic, v.epf + v.c80 + (o.c80 || 0)), c80 = own.c80;
     var d80 = Math.min(selfLim(v), v.d80 + (o.d80 || 0)) + Math.min(parLim(v), v.d80p || 0);
-    var dedOld = npsD + c80 + d80 + Math.min(L.nps1b, o.nps1b || 0);
+    var dedOld = npsD + c80 + d80 + own.b1;
     var t = TB.tax.compute({ regime: rg, age: v.age, salary: gross - hra, hp: -Math.min(v.home, L.hpLoss), other: v.other, dedOld: dedOld, dedNew: npsD });
     return { t: t, tax: t.total, hra: hra, npsD: npsD, lim: lim, over: over, gross: gross, c80: c80, d80: d80, basic: basic, dedOld: dedOld };
   }

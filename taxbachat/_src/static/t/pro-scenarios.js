@@ -86,9 +86,12 @@
     var npsDedOld = Math.min(enps, L.enpsOld * s.basic, Math.max(0, (S.RET_CAP || 750000) - s.erPF)), npsDedNew = Math.min(enps, L.enpsNew * s.basic, Math.max(0, (S.RET_CAP || 750000) - s.erPF));
     var hraEx = rent > 0 && s.hra > 0 ? Math.max(0, Math.min(s.hra, rent - 0.1 * s.basic, (metro ? 0.5 : 0.4) * s.basic)) : 0;
     var ltaEx = lta;   // taken as fully claimed against tickets: the page says so
-    var c80 = Math.min(L.c80, s.eePF + num(i.c80) + num(i.homePrin));
+    // Your own NPS: TB.tax.npsOwn, the rule every page shares. Over ₹50,000 it counts under 80CCD(1), up to 10% of basic,
+    // inside the 80C limit (so c80 below includes that part).
+    var npsSp = TB.tax.npsOwn(num(i.nps1b), L.enpsOld * s.basic, s.eePF + num(i.c80) + num(i.homePrin));
+    var c80 = npsSp.c80;
     var d80 = Math.min(num(i.d80self), age >= 60 ? L.d80Senior : L.d80) + Math.min(num(i.d80par), i.parSenior ? L.d80Senior : L.d80);
-    var b1 = Math.min(L.nps1b, num(i.nps1b)), intr = Math.min(L.home24b, num(i.homeInt));
+    var b1 = npsSp.b1, intr = Math.min(L.home24b, num(i.homeInt));
     var nw = TB.tax.compute({ regime: "new", year: START, age: age, salary: Math.max(0, G), dedNew: npsDedNew });
     var od = TB.tax.compute({ regime: "old", year: START, age: age, salary: Math.max(0, G - hraEx - ltaEx), hp: intr > 0 ? -intr : 0, dedOld: npsDedOld + c80 + d80 + b1 });
     var best = od.total < nw.total ? "old" : "new", used = i.regime === "old" || i.regime === "new" ? i.regime : best, T = used === "old" ? od : nw, tax = T.total;

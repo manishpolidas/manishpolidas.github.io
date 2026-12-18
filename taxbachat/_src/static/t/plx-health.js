@@ -33,7 +33,7 @@
       // 80D, old regime: one limit for you, your spouse and children together, and one for parents together.
       var senior = (fam[0] >= 60) || (fam.length > 1 && fam[1] >= 60);
       var psenior = par.some(function (a) { return a >= 60; });
-      var limS = senior ? 50000 : 25000, limP = psenior ? 50000 : 25000;
+      var LT = TB.tax.L, limS = senior ? LT.d80Senior : LT.d80, limP = psenior ? LT.d80Senior : LT.d80;
       var dS = Math.min(limS, v.prem), dP = v.parents ? Math.min(limP, v.pprem) : 0, D = dS + dP;
       var tax = null;
       if (v.inc && D) {

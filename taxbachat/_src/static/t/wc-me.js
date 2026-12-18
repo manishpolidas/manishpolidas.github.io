@@ -49,7 +49,10 @@
       var basic = v.salary * 0.4;
       var empFor = function (rg) { return Math.min(v.nps2, Math.round(basic * (rg === "old" ? L.enpsOld : L.enpsNew)), L.retireCap); };
       var emp = empFor(reg), empAlt = empFor(old ? "new" : "old");
-      var dedOldNo80g = Math.min(v.d80c, L.c80) + d80d + Math.min(v.nps1b, L.nps1b) + v.d80e + v.hra;
+      // Your own NPS: TB.tax.npsOwn, the rule every page shares. Over ₹50,000 it counts under 80CCD(1), up to 10% of basic
+      // (20% of income without a salary), inside the 80C limit.
+      var own = TB.tax.npsOwn(v.nps1b, v.salary > 0 ? L.enpsOld * basic : 0.2 * other, v.d80c);
+      var dedOldNo80g = own.c80 + d80d + own.b1 + v.d80e + v.hra;
       // 80G: category unknown here, so it is capped at the 10% qualifying limit of adjusted gross total income (50% and 100% categories are not told apart).
       var hpLoss = v.home ? Math.min(v.home, L.hpLoss) : 0;
       var agti = Math.max(0, v.salary - L.stdOld + other + v.ltcg + v.stcg - dedOldNo80g - empFor("old") - hpLoss);

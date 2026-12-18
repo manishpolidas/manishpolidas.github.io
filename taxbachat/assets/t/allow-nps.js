@@ -42,7 +42,8 @@
       if (me.C > v.salary) return { empty: true, emptySub: "That contribution is more than your whole salary. Lower the percentage." };
 
       var years = v._given.age && v.age > 0 && v.age < 60 ? 60 - v.age : 0, P = years ? pot(me.C, years, ret, g) : null;
-      var verdict = "Employer NPS saves you <em>" + M(me.saved) + "</em> in tax a year";
+      var costs = me.saved < 0, savedLab = costs ? "Extra tax a year" : "Tax saved a year", savedVal = Math.abs(me.saved);
+      var verdict = costs ? "Employer NPS adds <em>" + M(-me.saved) + "</em> to your tax a year" : "Employer NPS saves you <em>" + M(me.saved) + "</em> in tax a year";
       var sub = "Your employer puts in " + M(me.C) + " (" + T.pct(me.C / S, 1) + " of basic pay and DA); you can deduct up to " + M(me.lim) + " in the " + A.name(rg) + ". " +
         "If it comes out of your salary, your take-home falls by " + M(-me.take) + " a year, " + M(R(-me.take / 12)) + " a month, while " + M(me.C) + " goes into your pension.";
       if (me.take >= 0) sub = "Your employer puts in " + M(me.C) + "; the tax saved covers it, so your take-home doesn’t fall.";
@@ -51,6 +52,7 @@
       if (me.X1) hint = "<b>Over the ₹7.5 lakh cap.</b> Your employer’s EPF, NPS and superannuation come to " + M(me.T1) + " a year; the " + M(me.X1) + " above ₹7.5 lakh is taxed as a perk, and so are the returns on it each year (about " + M(me.acc1) + " this year at " + T.pct(ret, 1) + ", growing as the excess builds up).";
       else hint = "<b>Room under the ₹7.5 lakh cap:</b> " + M(CAP - me.T1) + ". Your employer’s EPF, NPS and superannuation together stay under it, so none of it is taxed as a perk.";
       if (me.over) hint += " " + M(me.over) + " of the NPS is above the " + T.pct(me.rate) + " limit and is taxed as salary" + (rg === "old" && v.emp !== "govt" ? "; in the new regime the limit is 14%." : ".");
+      if (costs) hint = "<b>It adds tax instead of saving it.</b> What is taxed as a perk or as salary is more than the deduction. " + hint;
 
       var work = [
         ["Salary for the NPS limit", "Basic pay plus DA", S],
@@ -61,13 +63,13 @@
       if (me.over) work.push(["Taxed as salary", "The part above the limit", me.over]);
       work.push(["Employer’s EPF, NPS and superannuation", M(v.epfer) + " + " + M(me.C) + " + " + M(v.saf), me.T1]);
       if (me.X1) work.push(["Above ₹7.5 lakh, taxed as a perk", "", me.X1], ["Returns on the excess, taxed this year", "Half a year at " + T.pct(ret, 1) + " (rule 16), an estimate", me.acc1]);
-      work.push(["Tax without employer NPS", "The same money paid as salary", me.t0], ["Tax with it", "", me.t1], ["Tax saved", "", me.saved],
+      work.push(["Tax without employer NPS", "The same money paid as salary", me.t0], ["Tax with it", "", me.t1], [costs ? "Extra tax" : "Tax saved", costs ? "Tax with it minus tax without" : "", savedVal],
         ["Change in take-home", "Tax saved minus the contribution", me.take]);
       if (P) work.push(["Pension pot at 60", years + " years of contributions rising " + T.pct(g, 1) + " a year, earning " + T.pct(ret, 1), R(P.pot)]);
 
       var lab = function (x) { return (x.rg === "new" ? "New regime" : "Old regime") + ", up to " + T.pct(x.rate); };
       var cmp = (rg === "new" ? [me, other] : [other, me]).map(function (x) {
-        return { label: lab(x), value: x.saved, win: x.t1 < (x === me ? other.t1 : me.t1),
+        return { label: lab(x), value: x.saved < 0 ? M(-x.saved) + " more tax" : x.saved, win: x.t1 < (x === me ? other.t1 : me.t1),
           rows: [["Contribution", x.C], ["Tax with it", x.t1], ["Take-home change", x.take]] };
       });
       var notes = ["This assumes your employer moves the contribution out of your salary, as most corporate NPS plans do. If it is paid on top of your salary, your take-home doesn’t fall at all.",
@@ -76,13 +78,13 @@
 
       return {
         verdict: verdict, sub: sub, cmp: cmp,
-        rows: [["Employer’s NPS a year", me.C], ["Deducted from your income", me.D], ["Tax saved a year", me.saved], ["Take-home change a year", me.take],
+        rows: [["Employer’s NPS a year", me.C], ["Deducted from your income", me.D], [savedLab, savedVal], ["Take-home change a year", me.take],
           me.X1 ? ["Taxed as a perk, above ₹7.5 lakh", me.X1] : null, me.acc1 ? ["Returns on the excess, taxed (estimate)", me.acc1] : null,
           P ? ["Pension pot at 60 from this", R(P.pot)] : null, P ? ["Of which contributions", R(P.paid)] : null],
         hint: hint, work: work, notes: notes,
         n: { lim: me.lim, C: me.C, D: me.D, over: me.over, total: me.T1, X: me.X1, acc: me.acc1, t0: me.t0, t1: me.t1, saved: me.saved,
           take: me.take, otherSaved: other.saved, pot: P ? R(P.pot) : 0, paid: P ? R(P.paid) : 0, years: years },
-        share: "My employer’s NPS contribution saves me " + M(me.saved) + " in tax a year.",
+        share: costs ? "My employer’s NPS contribution adds " + M(-me.saved) + " to my tax a year." : "My employer’s NPS contribution saves me " + M(me.saved) + " in tax a year.",
         csv: [["Item", "New regime", "Old regime"]].concat((function () {
           var n = me.rg === "new" ? me : other, o = me.rg === "new" ? other : me;
           return [["Deduction limit", n.lim, o.lim], ["Contribution", n.C, o.C], ["Deducted", n.D, o.D], ["Tax without", n.t0, o.t0],

@@ -31,6 +31,12 @@
     {"name": "Contribution 0%: nothing paid, nothing deducted", "in": {"basic": 500000, "salary": 2000000, "regime": "new", "pct": 0}, "expect": {"n.C": 0, "n.D": 0, "n.over": 0, "n.saved": 0}},
     {"name": "Contribution 100%: 5,00,000 paid, 14% = 70,000 deducted, 4,30,000 taxed as salary", "in": {"basic": 500000, "salary": 2000000, "regime": "new", "pct": 100}, "expect": {"n.C": 500000, "n.D": 70000, "n.over": 430000, "hint": "~taxed as salary"}},
     {"name": "Contribution 101% is refused", "in": {"basic": 500000, "salary": 2000000, "regime": "new", "pct": 101}, "expect": {"empty": true, "emptySub": "~from 0 to 100"}},
-    {"name": "Superannuation 50,000 + PF 6,30,000 + NPS 70,000 = 7,50,000: no perk", "in": {"basic": 500000, "salary": 2000000, "regime": "new", "epfer": 630000, "saf": 50000}, "expect": {"n.total": 750000, "n.X": 0}}
+    {"name": "Superannuation 50,000 + PF 6,30,000 + NPS 70,000 = 7,50,000: no perk", "in": {"basic": 500000, "salary": 2000000, "regime": "new", "epfer": 630000, "saf": 50000}, "expect": {"n.total": 750000, "n.X": 0}},
+    {"name": "Costs tax, 100% of basic: 12,00,000 paid, 1,68,000 deducted; total 13,44,000 is 5,94,000 over ₹7.5L plus 26,730 returns; tax 3,19,800 → 4,61,052, adds 1,41,252: worded as extra tax, never a negative saving",
+     "in": {"basic": 1200000, "salary": 2500000, "regime": "new", "epfer": 144000, "pct": 100},
+     "expect": {"n.saved": -141252, "verdict": "~adds ₹1,41,252 to your tax", "rows.2.0": "Extra tax a year", "rows.2.1": 141252, "hint": "~adds tax instead of saving it", "share": "~adds ₹1,41,252", "cmp.0.value": "₹1,41,252 more tax"}},
+    {"name": "Costs tax, employer EPF 9,00,000 + NPS 1,68,000 = 10,68,000, 3,18,000 over ₹7.5L: 3,68,706 → 3,71,065, adds 2,359",
+     "in": {"basic": 1200000, "salary": 2500000, "regime": "new", "epfer": 900000},
+     "expect": {"n.saved": -2359, "verdict": "~adds ₹2,359 to your tax", "rows.2.0": "Extra tax a year", "rows.2.1": 2359}}
   ]
 }

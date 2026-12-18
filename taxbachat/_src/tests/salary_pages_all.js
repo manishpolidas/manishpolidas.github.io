@@ -83,7 +83,7 @@ for (const d of dirs) ok(hub.includes(BASE + d + "/"), "hub does not link to " +
 
 // Links.
 for (const [d, html] of Object.entries(docs)) {
-  for (const m of html.matchAll(/href="(\/taxbachat\/[^"#?]*)"/g)) {
+  for (const m of html.matchAll(/href="(\/taxbachat\/[^"#?]*)(?:[?#][^"]*)?"/g)) {
     const rel = m[1].slice(BASE.length), p = path.join(SITE, rel);
     const exists = rel === "" || fs.existsSync(path.join(p, "index.html")) || (fs.existsSync(p) && fs.statSync(p).isFile());
     ok(exists || planned.has(rel.split("/")[0]), d + ": broken link " + m[1]);

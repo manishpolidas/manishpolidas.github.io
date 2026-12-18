@@ -666,8 +666,10 @@ P = [
      "<b>नई व्यवस्था क्यों जीतती है।</b> आप ऐसा कुछ नहीं माँग रहे जो सिर्फ़ पुरानी व्यवस्था में मिलता है। आपकी आय पर पुरानी व्यवस्था तभी जीतती है जब HRA, 80C, 80D, गृह ऋण का ब्याज वग़ैरह मिलाकर $1 से ज़्यादा हों। नई व्यवस्था की कम दरें और ₹$2 की मानक कटौती आपके लिए ज़्यादा फ़ायदे की हैं।"),
     (r"^<b>Why the new regime wins\.</b> Your old-regime deductions and exemptions take " + A + r" off your income, but at your income the old regime wins only once they pass " + A + r": " + A + r" more than you have\. The new regime’s lower rates and ₹(\d+,\d+) standard deduction are worth more to you\.$",
      "<b>नई व्यवस्था क्यों जीतती है।</b> पुरानी व्यवस्था की आपकी कटौतियाँ और छूटें आपकी आय में से $1 घटाती हैं, पर आपकी आय पर पुरानी व्यवस्था तभी जीतती है जब वे $2 से ऊपर जाएँ: यानी आपके पास जितनी हैं उससे $3 और। नई व्यवस्था की कम दरें और ₹$4 की मानक कटौती आपके लिए ज़्यादा फ़ायदे की हैं।"),
-    (r"^<b>Why the old regime wins\.</b> Your old-regime deductions and exemptions take " + A + r" off your income\. At your income the old regime starts to win once they pass " + A + r"(?:, and you’re " + A + r" past that)?\. To use it, pick the old regime in a return filed by the due date\.$",
+    (r"^<b>Why the old regime wins\.</b> Your old-regime deductions and exemptions take " + A + r" off your income\. At your income the old regime starts to win once they pass " + A + r"\. To use it, pick the old regime in a return filed by the due date\.$",
      "<b>पुरानी व्यवस्था क्यों जीतती है।</b> पुरानी व्यवस्था की आपकी कटौतियाँ और छूटें आपकी आय में से $1 घटाती हैं। आपकी आय पर पुरानी व्यवस्था तब जीतने लगती है जब वे $2 से ऊपर जाएँ। इसके लिए समय पर भरे रिटर्न में पुरानी व्यवस्था चुनें।"),
+    (r"^<b>Why the old regime wins\.</b> Your old-regime deductions and exemptions take " + A + r" off your income\. At your income the old regime starts to win once they pass " + A + r", and you’re " + A + r" past that\. To use it, pick the old regime in a return filed by the due date\.$",
+     "<b>पुरानी व्यवस्था क्यों जीतती है।</b> पुरानी व्यवस्था की आपकी कटौतियाँ और छूटें आपकी आय में से $1 घटाती हैं। आपकी आय पर पुरानी व्यवस्था तब जीतने लगती है जब वे $2 से ऊपर जाएँ, और आप उससे $3 ऊपर हैं। इसके लिए समय पर भरे रिटर्न में पुरानी व्यवस्था चुनें।"),
     (r"^With more than ₹10,000 still to pay after TDS, advance tax may be due: see the (<a [^>]+>)advance tax calculator(</a>)\.$",
      "TDS के बाद ₹10,000 से ज़्यादा भरना बाकी हो तो अग्रिम कर देय हो सकता है: $1अग्रिम कर कैलकुलेटर$2 देखें।"),
     (r"^The tax-free part of your HRA, old regime only\. The (<a [^>]+>)HRA calculator(</a>) works it out\.$",
@@ -918,9 +920,53 @@ P += [
      "इस साल और कुछ न भरें तो $2 को रिटर्न भरने तक ब्याज लगभग $1 बैठेगा।"),
     (r"^Information, not advice\. Figures are for tax year (\d{4}-\d{2}) under the Income-tax Act, 2025 and the Income-tax Rules, 2026, updated (.+?)\. Check with a chartered accountant before you act\. Not affiliated with the Income Tax Department or any government body\.$",
      "यह जानकारी है, सलाह नहीं। आँकड़े आयकर अधिनियम 2025 और आयकर नियम 2026 के तहत कर वर्ष $1 के हैं, $2 को अद्यतन। कोई क़दम उठाने से पहले चार्टर्ड अकाउंटेंट से जाँच लें। इसका आयकर विभाग या किसी सरकारी संस्था से कोई संबंध नहीं है।"),
+    # Rare-input result text found by tests/hindi_fuzz.js (before the two catch-alls below, which would take
+    # "Interest already due: ₹1,350." as a label and an amount).
+    (r"^Employer PF and gratuity \(" + A + r" a year\) are part of your CTC but not your pay: they build up in your PF account and your gratuity\.$",
+     "नियोक्ता का PF और ग्रेच्युटी (साल में $1) आपके CTC का हिस्सा हैं पर आपके वेतन का नहीं: ये आपके PF खाते और ग्रेच्युटी में जमा होते हैं।"),
+    (r"^Both regimes cost the same\. (.+)$", "दोनों व्यवस्थाओं में कर बराबर है। $1"),
+    (r"^You’ve paid " + A + r" in TDS, TCS and advance tax, so " + A + r" comes back as a refund\.$",
+     "आपने TDS, TCS और अग्रिम कर में $1 भरा है, इसलिए $2 रिफंड के रूप में वापस आता है।"),
+    (r"^After the " + A + r" of TDS, TCS and advance tax you’ve paid, " + A + r" is still to pay\.$",
+     "आपने TDS, TCS और अग्रिम कर में जो $1 भरा है उसके बाद $2 अभी भरना बाकी है।"),
+    (r"^Your old-regime deductions and exemptions take " + A + r" off your income\. At your income the old regime starts to win once they pass " + A
+     + r"\. To use it, pick the old regime in a return filed by the due date\.$",
+     "आपकी पुरानी व्यवस्था की कटौतियाँ और छूटें आपकी आय में से $1 घटाती हैं। आपकी आय पर पुरानी व्यवस्था तब जीतने लगती है जब वे $2 से ऊपर जाएँ। इसे लेने के लिए नियत तारीख़ तक भरे रिटर्न में पुरानी व्यवस्था चुनें।"),
+    (r"^Your old-regime deductions and exemptions take " + A + r" off your income\. At your income the old regime starts to win once they pass " + A + r", and you’re " + A
+     + r" past that\. To use it, pick the old regime in a return filed by the due date\.$",
+     "आपकी पुरानी व्यवस्था की कटौतियाँ और छूटें आपकी आय में से $1 घटाती हैं। आपकी आय पर पुरानी व्यवस्था तब जीतने लगती है जब वे $2 से ऊपर जाएँ, और आप उससे $3 ऊपर हैं। इसे लेने के लिए नियत तारीख़ तक भरे रिटर्न में पुरानी व्यवस्था चुनें।"),
+    (r"^Your old-regime deductions and exemptions take " + A + r" off your income\. At your income the old regime starts to win once they pass " + A
+     + r"\. To use it, pick the old regime in a return filed by the due date, and opt out of the new regime in the form the e-filing portal gives you, before that date\.$",
+     "आपकी पुरानी व्यवस्था की कटौतियाँ और छूटें आपकी आय में से $1 घटाती हैं। आपकी आय पर पुरानी व्यवस्था तब जीतने लगती है जब वे $2 से ऊपर जाएँ। इसे लेने के लिए नियत तारीख़ तक भरे रिटर्न में पुरानी व्यवस्था चुनें, और उस तारीख़ से पहले ई-फ़ाइलिंग पोर्टल के फ़ॉर्म में नई व्यवस्था से बाहर निकलने का विकल्प दें।"),
+    (r"^Your old-regime deductions and exemptions take " + A + r" off your income, but at your income the old regime can’t catch up however much you claim: most of your tax is on income the deductions can’t touch\.$",
+     "आपकी पुरानी व्यवस्था की कटौतियाँ और छूटें आपकी आय में से $1 घटाती हैं, पर आपकी आय पर आप कितनी भी कटौती माँगें, पुरानी व्यवस्था बराबरी नहीं कर पाती: आपका ज़्यादातर कर उस आय पर है जिसे कटौतियाँ छू नहीं सकतीं।"),
+    (r"^Leaving the gaps unfilled costs you <em>" + A + r"</em> in tax$", "खाली जगह न भरने पर आपको <em>$1</em> ज़्यादा कर देना पड़ता है"),
+    (r"^Filled up, the old regime costs " + A + r" against " + A + r" in the new regime, " + A + r" less\.$",
+     "सब भरने पर पुरानी व्यवस्था में $1 कर लगेगा, जबकि नई व्यवस्था में $2: यानी $3 कम।"),
+    (r"^(Filled up, .+? less\.) (You said the new regime: .+)$", "$1 $2"),
+    (r"^Nothing is left to fill\. The old regime is " + A + r" cheaper than the new\.$", "भरने के लिए कुछ नहीं बचा। पुरानी व्यवस्था नई से $1 सस्ती है।"),
+    (r"^Interest already due: " + A + r"\.$", "ब्याज जो अभी बन चुका है: $1।"),
+    (r"^You were short at (.+?)\. That interest under 234C is fixed now and is paid with your tax when you file; paying on time from here keeps it from growing\.$",
+     "$1 पर आपके भुगतान में कमी थी। 234C का वह ब्याज अब तय हो चुका है और रिटर्न भरते समय कर के साथ भरा जाता है; यहाँ से समय पर भरने पर वह बढ़ेगा नहीं।"),
+    (r"^You were short at (.+?)\. That interest under 234C is fixed now and is paid with your tax when you file; paying on time from here keeps it from growing\. Paying nothing more would take it to about " + A + r"\.$",
+     "$1 पर आपके भुगतान में कमी थी। 234C का वह ब्याज अब तय हो चुका है और रिटर्न भरते समय कर के साथ भरा जाता है; यहाँ से समय पर भरने पर वह बढ़ेगा नहीं। और कुछ न भरा तो वह लगभग $2 तक पहुँचेगा।"),
     (r"^([^,₹]+?) " + A + r", (.+)$", "$1 $2, $3"),
     (r"^([^,₹]+?) " + A + r"$", "$1 $2"),
 ]
+
+E.update({
+    "Months you paid rent should be from 1 to 12.": "किराया देने के महीने 1 से 12 के बीच होने चाहिए।",
+    "After employer PF, gratuity and variable pay nothing is left to pay you each month. Check the figures.":
+        "नियोक्ता के PF, ग्रेच्युटी और परिवर्तनशील वेतन के बाद आपको हर महीने देने के लिए कुछ नहीं बचता। आँकड़े जाँच लें।",
+    "In the old regime only ₹2 lakh of a house property loss comes off other income this year. The rest can be carried forward for eight years if you file on time.":
+        "पुरानी व्यवस्था में मकान से नुक़सान का सिर्फ़ ₹2 लाख ही इस साल दूसरी आय में से घटता है। बाकी नुक़सान आठ साल तक आगे ले जाया जा सकता है, अगर आप समय पर रिटर्न भरें।",
+    "A tie.": "बराबरी।",
+    "The new regime is the default, so you needn’t do anything to stay in it.": "नई व्यवस्था अपने आप लागू होती है, इसलिए उसमें बने रहने के लिए आपको कुछ नहीं करना है।",
+    "The TDS, TCS and advance tax you’ve paid covers it exactly.": "आपका भरा TDS, TCS और अग्रिम कर कर को ठीक-ठीक पूरा करता है।",
+    "You claim nothing that only the old regime allows. At your income the old regime can’t catch up however much you claim: most of your tax is on income the deductions can’t touch.":
+        "आप ऐसी कोई छूट नहीं लेते जो सिर्फ़ पुरानी व्यवस्था में मिलती है। आपकी आय पर आप कितनी भी कटौती माँगें, पुरानी व्यवस्था बराबरी नहीं कर पाती: आपका ज़्यादातर कर उस आय पर है जिसे कटौतियाँ छू नहीं सकतीं।",
+    "You said the new regime: switch your choice when you file or tell your employer.": "आपने नई व्यवस्था चुनी है: रिटर्न भरते समय अपना चुनाव बदलें या अपने नियोक्ता को बताएँ।",
+})
 
 _C = None
 

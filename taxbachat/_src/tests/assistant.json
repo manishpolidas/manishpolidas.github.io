@@ -179,6 +179,10 @@
    "eval": "A(\"tax on 3 lakh profit on shares held 2 years\",{\"intent\": \"tax-calc\", \"tax\": {\"kind\": \"gains-ltcg\", \"ltcg.other\": 22750, \"ltcg.alone\": 0}})"
   },
   {
+   "name": "Numeric: ₹5 lakh long-term gain on shares with a ₹10.75 lakh salary (₹10 lakh after the standard deduction): total income goes past ₹12 lakh, so the ₹41,600 of slab tax the rebate covered is payable too: 48,750 + 41,600 = 90,350 (as the calculators, tests/cg_crosscheck.js)",
+   "eval": "A(\"tax on 5 lakh ltcg on shares, my salary is 10.75 lakh\",{\"intent\": \"tax-calc\", \"tax\": {\"kind\": \"gains-ltcg\", \"otherInc\": 1075000, \"ltcg.other\": 90350, \"ltcg.lost\": true, \"ltcg.alone\": 0}})"
+  },
+  {
    "name": "Numeric: crypto gain of ₹1 lakh: 30% plus 4% cess = 31,200",
    "eval": "A(\"crypto profit 1 lakh tax\",{\"intent\": \"tax-calc\", \"tax\": {\"kind\": \"crypto\", \"total\": 31200}})"
   },

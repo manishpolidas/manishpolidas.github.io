@@ -388,13 +388,17 @@
       var lt = /long[- ]?term|ltcg|\b(?:more|over|after|above) (?:than )?(?:a |1 |one )?year/.test(low) || (months !== null && months > 12);
       var st = /short[- ]?term|stcg|\bwithin (?:a |1 |one )?year|\b(?:less|under) than (?:a |1 |one )?year/.test(low) || (months !== null && months <= 12);
       var kind = lt && !st ? "ltcg" : st && !lt ? "stcg" : "both";
-      var lt1 = TB.tax.compute({ regime: "new", resident: resident, ltcg112a: g }), st1 = TB.tax.compute({ regime: "new", resident: resident, stcg111a: g });
-      var ltTax = Math.max(0, g - TB.tax.L.ltcgExempt) * 0.125 * 1.04, stTax = g * 0.2 * 1.04;
+      // What the gain adds to the year's tax (new regime, the site's engine): alone, and on top of the other income
+      // named (salary, or slab income for business or "taxable"), else other income that just fills the basic exemption.
+      var oi = n.other || n.salary || 0, sal = oi && !n.other && !n.business && !n.taxable;
+      var b0 = { regime: "new", resident: resident, age: age }, bo = Object.assign({}, b0, oi ? (sal ? { salary: oi } : { other: oi }) : { other: TB.tax.slabsFor("new")[0].to });
+      var add = function (b, k) { var o = {}; o[k] = g; var w = TB.tax.compute(Object.assign({}, b, o)), w0 = TB.tax.compute(b); return { t: w.total - w0.total, lost: w.rebate < w0.rebate }; };
+      var lo = add(bo, "ltcg112a"), so = add(bo, "stcg111a");
       return {
-        kind: "gains-" + kind, gain: g, regime: "both", resident: resident,
-        ltcg: { alone: lt1.total, other: Math.round(ltTax) }, stcg: { alone: st1.total, other: Math.round(stTax) },
+        kind: "gains-" + kind, gain: g, regime: "both", resident: resident, otherInc: oi, salaried: !!sal,
+        ltcg: { alone: add(b0, "ltcg112a").t, other: lo.t, lost: lo.lost }, stcg: { alone: add(b0, "stcg111a").t, other: so.t, lost: so.lost },
         assume: [(/\b(?:share|shares|stock|stocks|equity|mutual fund|mf|nifty|sip|etf|demat|ltcg|stcg)\b/.test(low) ? "" : "You didn’t say what the gain is on, so listed shares or an equity fund are assumed; property, gold and debt funds follow other rules, so check before relying on this. ") + "A listed-share or equity-fund gain of " + inr(g) + ". Long-term (held over 12 months): 12.5% above ₹1.25 lakh, tax-free below. Short-term: 20%. Plus 4% cess.",
-          "“Alone” means you have no other income, so the basic exemption (₹4 lakh) is first used up by the gain. “With other income” means your other income already fills it, which is the usual case."],
+          oi ? "“Alone” means no other income. “With other income” is what the gain adds to the tax on your " + inr(oi) + (sal ? " salary" : " of other income") + ", new regime." : "“Alone” means you have no other income, so the basic exemption (₹4 lakh) is first used up by the gain. “With other income” means your other income already fills it, which is the usual case."],
         link: "share-capital-gains-calculator/", fallbackLink: "all/"
       };
     }

@@ -183,13 +183,6 @@
  },
  {
   "file": "static/t/ask-core.js",
-  "literal": "0.125",
-  "figure": "SPECIAL.ltcg112a (LTCG rate 112A) / SPECIAL.ltcg112 (LTCG rate 112)",
-  "count": 1,
-  "reason": "FIXME: should read from source: LTCG rate in Ask's worked answer (0.2 STCG next to it): use TB.tax.SPECIAL and TB.tax.L.cess"
- },
- {
-  "file": "static/t/ask-core.js",
   "literal": "25000",
   "figure": "TB.tax.L.d80",
   "count": 3,

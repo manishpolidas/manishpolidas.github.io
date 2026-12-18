@@ -37,7 +37,6 @@ const TDS = 20000;   // typed-in tax = net + TDS, so every page also takes TDS o
 
 // Known disagreements: check key -> note. The check still runs; a pass prints "FIXED?" so the entry can go.
 const FIXME = {
-  "234C matches the interest calculator|two-employers-tax-calculator": "FIXME: the two-employers calculator (struct-two.js interest()) works 234C on the exact share of the shortfall at each instalment (1% × months × 15% / 45% / 75% / 100% of it), without rounding each instalment's shortfall down to ₹100 as itax-lib.js and the interest calculator do, so it says ₹2 to ₹5 more. Found 18 Dec 2026: shortfall ₹1,12,400 paid on 31 July 2027: ₹5,676 vs ₹5,672; ₹2,65,800: ₹13,423 vs ₹13,419; ₹81,900: ₹4,136 vs ₹4,131; paid 1 September 2026 on ₹81,900: ₹369 vs ₹366. Fix: use TB.itax.i234c (or round each instalment's shortfall down to ₹100) in struct-two.js"
 };
 
 (async () => {

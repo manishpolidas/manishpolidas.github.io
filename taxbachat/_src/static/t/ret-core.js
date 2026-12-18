@@ -88,7 +88,7 @@
       interest ? ["Interest on the refund", interest] : null, interest ? ["Refund with interest", refund + interest] : null];
     if (refund > 0 && !rd && !thresholdMiss) r.hint = "<b>Add the dates to see the interest.</b> Interest is 0.5% for every month or part of a month, so each month adds about " + money(perMonth) + ".";
     if (refund > 0 && v.filed === "late" && !fd) r.hint = "<b>Add the date you filed.</b> For a late return, interest is counted only from that date.";
-    if (due > 0) r.hint = "<b>Pay before you file.</b> Pay the balance through e-Pay Tax as self-assessment tax and put the challan in your return. If more than ₹10,000 is due after TDS, interest under sections 234B and 234C may apply: try the " + TB.ret.link("interest-234-calculator", "interest 234 calculator") + ".";
+    if (due > 0) r.hint = "<b>Pay before you file.</b> Pay the balance through e-Pay Tax as self-assessment tax and put the challan in your return. If ₹10,000 or more is due after TDS, interest under sections 234B and 234C may apply: try the " + TB.ret.link("interest-234-calculator", "interest 234 calculator") + ".";
     r.work = [["Tax for the year", how + (comp ? ": taxable income " + money(comp.ti) : ""), tax],
       ["Add up what is already paid", "TDS, TCS, advance tax and self-assessment tax", paid],
       [refund > 0 ? "Paid more than the tax: refund" : due > 0 ? "Paid less than the tax: balance due" : "Paid exactly the tax", "Paid " + money(paid) + " less tax " + money(tax), refund > 0 ? refund : due]];

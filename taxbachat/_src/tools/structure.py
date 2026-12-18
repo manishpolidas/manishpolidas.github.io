@@ -172,7 +172,7 @@ def two_employers(ui):
              "interest if you wait.",
         form=form,
         script="t/struct-two.js",
-        scripts=["t/struct-common.js"],
+        scripts=["t/struct-common.js", "t/itax-lib.js"],
         example={"sal1": "800000", "tds1": "0", "sal2": "800000", "tds2": "0", "regime": "new"},
         related=["standard-deduction", "advance-tax", "pay-self-assessment-tax-before-filing", "claim-what-your-employer-missed",
                  "transfer-epf-when-changing-jobs", "check-ais-and-form-26as"],

@@ -374,7 +374,8 @@ def tools(ui):
             ("Deadlines by tax year", rev_tbl
              + "<p>A revised return after nine months from the end of the tax year (31 December) carries a fee of ₹1,000 "
                "if total income is ₹5 lakh or less and ₹5,000 above that: section 428(b) of the Act, and section 234I of "
-               "the 1961 Act for 2025-26. A revised return is also barred once the assessment is complete.</p>"),
+               "the 1961 Act for 2025-26. A revised return is also barred once the assessment is complete.</p>"
+             f"<p>For 2025-26, see every route still open on a date: {tool('return-routes-2025-26', 'your 2025-26 options today')}.</p>"),
             ("Which route fixes what", table(
                 ["Route", "Use it when"],
                 [["Revised return (section 263(5), 139(5) in the 1961 Act)", "You filed a return and found an omission or a wrong statement: "

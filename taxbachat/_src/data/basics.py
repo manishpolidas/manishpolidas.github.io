@@ -144,7 +144,7 @@ B = [
             "Business and capital losses from a late return can't be carried forward.",
             "With no business income, a late return is taxed in the new regime.",
             "After 31 December only an updated return is possible, at a cost of extra tax.",
-            "Missed even the belated deadline? See filing after condonation, on the return filing guide.",
+            "Missed even the belated deadline? See filing after condonation, on the return filing guide, and every route still open on the 2025-26 return options page.",
         ],
         refs=[
             ("e-Filing portal: help on income tax returns", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns"),

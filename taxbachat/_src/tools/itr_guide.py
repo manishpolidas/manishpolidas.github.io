@@ -112,7 +112,7 @@ def tools(ui):
                 ("Print it or take it to a spreadsheet", "Use Print for a paper copy and Download CSV or Excel for a sheet. Your ticks stay in this browser."),
             ])),
             ("Where each kind of figure goes", f"<p>The portal’s forms change every year, so treat this as a map, not a promise of exact names.</p>{forms}"),
-            ("Filing after the delay is condoned", ui.steps([
+            ("Filing after the delay is condoned", '<div id="after-condonation">' + ui.steps([
                 ("Ask for condonation first", "Missed the deadline for a return claiming a refund or carrying a loss forward? In genuine hardship "
                  "you can ask for condonation of the delay under section 119(2)(b) of the Income-tax Act, 1961."),
                 ("Wait for approval", "File only after the request is approved. The portal’s manual says: “Please ensure that the condonation "
@@ -121,7 +121,7 @@ def tools(ui):
                  "through the offline utility only."),
                 ("Enter the order details", "In the utility’s filing information, enter the Document Identification Number (DIN) and the date "
                  "of the condonation order."),
-            ])),
+            ]) + '</div>'),
             ("What this page does not do", ui.bullets([
                 "It is not the return and does not file anything. Field labels on the portal may differ from the plain words used here.",
                 "Section numbers are shown as the 1961 Act number and the 2025 Act number only where this site has confirmed the new one. For the rest it says so; use the portal’s list.",

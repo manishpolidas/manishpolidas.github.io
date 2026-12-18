@@ -1,0 +1,24 @@
+{
+ "page": "return-routes-2025-26/",
+ "fn": "return-routes-2025-26",
+ "cases": [
+  {"name": "30 Dec 2026, not filed: belated return open, 1 day left to 31 December 2026 (config.DEADLINES dec31)",
+   "in": {"filed": "no", "fix": "no", "when": "2026-12-30"},
+   "expect": {"n.route": "belated", "n.daysLeft": 1, "verdict": "~1 day left", "sub": "~₹1,000"}},
+  {"name": "18 Dec 2026, not filed: belated open, 13 days left (18 to 31 December)",
+   "in": {"filed": "no", "when": "2026-12-18"},
+   "expect": {"n.route": "belated", "n.daysLeft": 13, "verdict": "~13 days left", "sub": "~31 December 2026"}},
+  {"name": "2 Jan 2027, not filed: belated closed; updated return to 31 March 2031 and condonation",
+   "in": {"filed": "no", "when": "2027-01-02"},
+   "expect": {"n.route": "closed", "n.daysLeft": -1, "sub": "~31 March 2031", "hint": "~condonation"}},
+  {"name": "2 Jan 2027, filed, needs change: revise by 31 March 2027, with the reported fee after 31 December",
+   "in": {"filed": "yes", "fix": "yes", "when": "2027-01-02"},
+   "expect": {"n.route": "revise", "n.fee": 1, "verdict": "~31 March 2027", "hint": "~reported"}},
+  {"name": "1 Apr 2027, filed, needs change: revision closed, updated return",
+   "in": {"filed": "yes", "fix": "yes", "when": "2027-04-01"},
+   "expect": {"n.route": "update", "verdict": "~Revision closed", "sub": "~updated return"}},
+  {"name": "20 Dec 2026, filed, needs change: revise with no fee yet",
+   "in": {"filed": "yes", "fix": "yes", "when": "2026-12-20"},
+   "expect": {"n.route": "revise", "n.fee": 0}}
+ ]
+}

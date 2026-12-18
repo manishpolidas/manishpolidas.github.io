@@ -28,6 +28,6 @@ Missed the 2025-26 deadline? You can still file a belated return until 31 Decemb
 - Business and capital losses from a late return can’t be carried forward.
 - With no business income, a late return is taxed in the new regime.
 - After 31 December only an updated return is possible, at a cost of extra tax.
-- Missed even the belated deadline? See filing after condonation, on the return filing guide.
+- Missed even the belated deadline? See filing after condonation, on the return filing guide, and every route still open on the 2025-26 return options page.
 
 Page: https://manishpolidas.github.io/taxbachat/belated-return-2025-26/. Tax year 2026-27, updated 7 December 2026. Information, not advice.

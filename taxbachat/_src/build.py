@@ -1185,7 +1185,8 @@ def deadline_card():
     tslugs = {t["slug"] for t in TOOLS}
     links = [(bel["slug"], "Belated return for 2025-26"), (rev["slug"], "Revised return for 2025-26"),
              ("late-filing-fee-calculator", "Late fee calculator"), ("revised-return-checker", "Revised return checker"),
-             ("updated-return-calculator", "Updated return calculator")]
+             ("updated-return-calculator", "Updated return calculator"),
+             ("return-routes-2025-26", "Your 2025-26 options today")]
     links = [(s, n) for s, n in links if s in BYSLUG or s in tslugs]
     return (f'<aside class="hint dlcard" data-until="{D["iso"]}" hidden aria-label="Deadline"><p>'
             f'<b>Belated 2025-26 return: last day {E(D["long"])}</b>, <span data-left="{D["iso"]}"></span>. '

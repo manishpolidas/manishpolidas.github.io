@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 177,
+ "count": 178,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -4588,6 +4588,32 @@
     "when": "2026-12-09"
    },
    "empty": "Enter the income you left out to see the cost."
+  },
+  {
+   "slug": "return-routes-2025-26",
+   "name": "2025-26 return: your options today",
+   "group": "filing",
+   "blurb": "Missed the deadline or found a mistake in your 2025-26 return? See which routes are still open today: belated, revised or updated return, or filing after condonation.",
+   "url": "https://manishpolidas.github.io/taxbachat/return-routes-2025-26/",
+   "keywords": [
+    "belated return",
+    "revised return",
+    "updated return",
+    "missed itr deadline",
+    "itr after 31 december",
+    "condonation",
+    "2025-26",
+    "late itr",
+    "139(4)",
+    "139(5)",
+    "139(8a)"
+   ],
+   "example": {
+    "filed": "no",
+    "fix": "no",
+    "when": "2026-12-18"
+   },
+   "empty": "Say whether you filed your 2025-26 return."
   },
   {
    "slug": "gst-export-checker",

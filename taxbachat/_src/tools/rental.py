@@ -84,6 +84,7 @@ def _let(ui):
         form=form, css=CSS,
         script="t/rent-let.js",
         example={"rent": "30000", "mtax": "20000", "int": "200000", "salary": "1500000", "months": "12"},
+        next=[("multiple-properties-tax-calculator", "Tax on more than one house"), ("home-loan-tax-calculator", "Home loan tax benefit"), ("old-vs-new", "Old regime or new?")],
         related=["30-percent-deduction-on-rent", "municipal-taxes-on-a-rented-home", "interest-on-a-let-out-home",
                  "house-property-loss-against-salary", "arrears-and-unrealised-rent", "co-own-a-rental", "pre-construction-interest"],
         sections=[

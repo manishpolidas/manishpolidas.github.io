@@ -21,7 +21,7 @@ const at = (o, p) => p.split(".").reduce((x, k) => (x == null ? undefined : x[k]
 
 (async () => {
   const args = process.argv.slice(2), verbose = args.includes("-v"), filter = args.find((a) => a !== "-v") || "";
-  const files = fs.readdirSync(__dirname).filter((f) => f.endsWith(".json") && f.includes(filter)).sort();
+  const files = fs.readdirSync(__dirname).filter((f) => f.endsWith(".json") && f !== "page_budgets.json" && f.includes(filter)).sort();
   if (!files.length) { console.log("No test files match " + filter); process.exit(1); }
   const { srv, base } = await serve();
   const browser = await chromium.launch();

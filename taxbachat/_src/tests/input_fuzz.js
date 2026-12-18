@@ -97,7 +97,9 @@ function knownFor(key) {
   return knownKeys.find((k) => { const q = k.split("|"); return q.length === 4 && q.every((x, i) => x === "*" || x === p[i]); });
 }
 
-(async () => {
+// tests/hindi_fuzz.js reuses the page-side helpers and checks; the run below starts only when this file is run itself
+module.exports = { VALUES, CHECKS, init, setup, trial, ctxOf };
+if (require.main === module) (async () => {
   const args = process.argv.slice(2), listAll = args.includes("--list"), only = args.filter((a) => !a.startsWith("--"));
   const t0 = Date.now();
   let tools = JSON.parse(fs.readFileSync(path.join(SITE, "tools.json"), "utf8")).tools;

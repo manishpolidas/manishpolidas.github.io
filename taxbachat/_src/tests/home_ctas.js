@@ -1,4 +1,5 @@
 // The home page shows two buttons to the tax-saving planners near the top; the planners link back to the list.
+// The 31 March button shows only up to 31 March 2027, so the clock is set to a day before it.
 //   node taxbachat/_src/tests/home_ctas.js      (build first)
 const { chromium } = require("playwright");
 const serve = require("./serve");
@@ -11,6 +12,7 @@ const SKINS = ["", "calm", "editorial", "soft"];
   const ctx = await browser.newContext({ serviceWorkers: "block", viewport: { width: 390, height: 844 } });
   let fail = 0;
   const bad = (m) => { fail++; console.log("FAIL " + m); };
+  await ctx.clock.setFixedTime(new Date("2027-01-05T12:00:00+05:30"));
   const page = await ctx.newPage(), errs = [];
   page.on("pageerror", (e) => errs.push(e.message));
   await page.goto(base, { waitUntil: "load" });

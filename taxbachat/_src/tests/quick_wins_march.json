@@ -1,6 +1,7 @@
 {
   "page": "march-tax-saver/",
   "fn": "march-tax-saver",
+  "today": "2027-01-05",
   "cases": [
     {"name": "Nothing typed: no result yet", "in": {}, "expect": {"empty": true}},
     {"name": "Salary 15,00,000, basic 6,00,000 (EPF 12% = 72,000) + 20,000 other 80C = 92,000 used, 58,000 left; 80D 25,000 left; parents 25,000 left; NPS 50,000 left = 1,58,000. Old taxable now 14,50,000 − 92,000 = 13,58,000 → 1,12,500 + 1,07,400 = 2,19,900 × 1.04 = 2,28,696; all filled taxable 12,00,000 → 1,72,500 × 1.04 = 1,79,400; saved 49,296; new regime 97,500 is still cheaper by 81,900 less",

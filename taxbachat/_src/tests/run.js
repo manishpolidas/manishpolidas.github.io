@@ -9,9 +9,12 @@
 //                  "eval": "JS that returns true, or a message saying what's wrong",
 //                  "expect": { "n.total": 97500, "verdict": "~₹97,500", "empty": true } } ] }
 // A string that starts with ~ must appear in the value (HTML tags removed).
+// "today": "YYYY-MM-DD" on the file pins the page's clock (noon IST) before it loads; on a case, while that case runs.
+// Otherwise the clock is TB_TODAY if set (tests/all.py --date), else the real one.
 const fs = require("fs"), path = require("path");
 const { chromium } = require("playwright");
 const serve = require("./serve");
+const clock = require("./clock");
 
 const strip = (s) => String(s).replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
 const at = (o, p) => p.split(".").reduce((x, k) => (x == null ? undefined : x[k]), o);
@@ -31,12 +34,14 @@ const at = (o, p) => p.split(".").reduce((x, k) => (x == null ? undefined : x[k]
     const errs = [];
     page.on("pageerror", (e) => errs.push(e.message));
     page.on("console", (m) => { if (m.type() === "error") errs.push(m.text()); });
+    if (spec.today) await page.clock.setFixedTime(clock.at(spec.today));
     const r0 = await page.goto(base + spec.page, { waitUntil: "load" });
     if (!r0 || r0.status() !== 200) { console.log("FAIL " + f + ": " + spec.page + " didn't load"); fail++; await page.close(); continue; }
     await page.waitForTimeout(100);
     // The Ask page fetches its calculator list (tools.json) after load: wait for it, so answers can link calculators.
     await page.waitForFunction(() => !(window.TB && TB.ask) || TB.ask.toolsReady, null, { timeout: 5000 }).catch(() => {});
     for (const c of spec.cases) {
+      if (c.today) await page.clock.setFixedTime(clock.at(c.today));
       const out = await page.evaluate(async ([fn, c]) => {
         try {
           if (c.eval) return { r: await (0, eval)(c.eval) };
@@ -57,6 +62,7 @@ const at = (o, p) => p.split(".").reduce((x, k) => (x == null ? undefined : x[k]
           return { r: JSON.parse(JSON.stringify(r === undefined ? null : r, (k, x) => (x === Infinity ? "Infinity" : x))) };
         } catch (e) { return { err: String((e && e.stack) || e) }; }
       }, [spec.fn || "", c]);
+      if (c.today) await page.clock.setFixedTime(spec.today || clock.today ? clock.at(spec.today || clock.today) : new Date());
       const bad = [];
       if (out.err) bad.push(out.err);
       else if (c.eval) { if (out.r !== true) bad.push(typeof out.r === "string" ? out.r : "returned " + JSON.stringify(out.r)); }

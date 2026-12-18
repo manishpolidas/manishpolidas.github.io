@@ -1,5 +1,6 @@
 // Serves the repository root on a free port, so pages load at /taxbachat/... as they do on GitHub Pages.
 const http = require("http"), fs = require("fs"), path = require("path");
+require("./clock");   // pins the date when TB_TODAY is set
 const ROOT = path.resolve(__dirname, "../../..");
 const TYPES = {
   ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css",

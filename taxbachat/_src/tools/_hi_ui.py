@@ -462,6 +462,11 @@ E = {
     "Even filled up, the old regime <em>costs the same</em> as the new": "सब भरने पर भी पुरानी व्यवस्था में <em>उतना ही कर</em> लगेगा जितना नई में",
     "You have used every limit": "आप हर सीमा भर चुके हैं",
     "Last day today": "आज आख़िरी दिन है",
+    "The window for 2026-27 has <em>closed</em>": "2026-27 के लिए यह समय <em>ख़त्म</em> हो चुका है",
+    "Investments for tax year 2026-27 had to be made by 31 March 2027.": "कर वर्ष 2026-27 के निवेश 31 मार्च 2027 तक करने थे।",
+    "due 31 July 2027; a late return is possible until 31 December 2027, with a fee":
+        "नियत तारीख़ 31 जुलाई 2027 थी; देर से रिटर्न 31 दिसंबर 2027 तक शुल्क के साथ भरा जा सकता है",
+    "usually due 31 July 2027": "आम तौर पर नियत तारीख़ 31 जुलाई 2027",
     # ---- advance tax calculator
     "Your tax for the year": "साल का आपका कर",
     "Your tax": "आपका कर",
@@ -660,6 +665,8 @@ P = [
     (r"^Your tax is the year’s tax split evenly over 12 months.*$", "आपका कर साल के कर को 12 महीनों में बराबर बाँटकर निकाला गया है, सिर्फ़ तय वेतन पर, मानक कटौती के साथ। मान लिया गया है कि आप निवासी हैं, 60 से कम उम्र के हैं, और इस नौकरी के अलावा कोई आय नहीं है। पुरानी व्यवस्था में आपके किराए से निकली HRA की छूट, 80C (₹1.5 लाख तक) और आपकी डाली दूसरी कटौतियाँ ली जाती हैं।"),
     # last-minute saver
     (r"^Even filled up, the old regime costs <em>" + A + r" more</em>$", "सब भरने पर भी पुरानी व्यवस्था में <em>$1 ज़्यादा</em> कर लगेगा"),
+    (r"^<b>31 March 2027 has passed\.</b> Money paid or invested by 31 March counts even if you tell your employer late: claim it in your return \((.+)\), with the receipts\. Nothing paid in April or later counts for (\d{4}-\d{2})\. Start the next year’s plan in April\.$",
+     "<b>31 मार्च 2027 बीत चुका है।</b> 31 मार्च तक भरा या लगाया गया पैसा गिना जाता है, भले ही नियोक्ता को देर से बताएँ: इसे अपने रिटर्न में दिखाएँ ($1), रसीदों के साथ। अप्रैल या उसके बाद भरा पैसा $2 में नहीं गिना जाता। अगले साल की योजना अप्रैल में शुरू करें।"),
     (r"^<b>(\d+) days? left</b> until (.+), the last day for tax year (\d{4}-\d{2})\.$", "<b>$1 दिन बचे हैं</b> $2 तक, जो कर वर्ष $3 की आख़िरी तारीख़ है।"),
     (r"^<b>80C room \(" + A + r" left\)\.</b> ELSS fund: 3-year lock-in, market risk, you can start with ₹500\. PPF: deposit by 31 March \(cheque cleared or online\) in an existing account, 15-year lock-in\. Tax-saver FD: 5-year lock-in, interest is taxed\.$",
      "<b>80C की गुंजाइश ($1 बची)।</b> ELSS फ़ंड: 3 साल की लॉक-इन, बाज़ार का जोखिम, ₹500 से शुरू कर सकते हैं। PPF: मौजूदा खाते में 31 मार्च तक जमा करें (चेक क्लियर हो या ऑनलाइन), 15 साल की लॉक-इन। टैक्स-सेवर FD: 5 साल की लॉक-इन, ब्याज पर कर लगता है।"),

@@ -1,0 +1,97 @@
+"""Runs every check, keeps going after a failure, prints a table and exits 1 if anything failed.
+
+    python3 taxbachat/_src/tests/all.py [--fast] [--date YYYY-MM-DD] [--strict]
+
+Order: build.py alone (its "Stale soon" / "STALE" / "Warning" lines are listed at the end), then validate.py,
+links.py and seo_check.py, then the browser and node tests four at a time: run.js, every tests/*.js (found by
+name; serve.js and clock.js are helpers), smoke.js and salary_pages_all.js.
+  --fast    smoke.js on key pages only, layout.js on key pages only (--pages --open --quick), no OCR check.
+            Full mode: smoke.js on every page, layout.js on every page with sections open (--pages --open),
+            slip_decoder_ocr.js. The header sweep (layout.js --header) is left to be run by hand: it is long.
+  --date    pins the browser clock to noon IST on that day (env TB_TODAY, see tests/clock.js). Tests that set
+            their own clock keep it. Default: the real clock.
+  --strict  a STALE or Warning line from build.py fails the run.
+Timings go to tests/.last_run.txt."""
+import argparse
+import concurrent.futures as cf
+import datetime
+import os
+import re
+import subprocess
+import sys
+import time
+
+TESTS = os.path.dirname(os.path.abspath(__file__))
+SRC = os.path.dirname(TESTS)
+HELPERS = {"serve.js", "clock.js"}
+# fast-mode smoke pages (smoke.js matches part of a path): the main calculators, the tools most people open, Hindi
+SMOKE_KEY = ["income-tax-slab-calculator/", "hra-calculator/", "which-regime-quiz/", "capital-gains-calculator/",
+             "advance-tax-calculator/", "calendar/", "ask/", "refund-estimator/", "salary-slip-decoder/",
+             "hi/old-vs-new/"]
+
+
+def run(name, cmd, env):
+    t = time.time()
+    p = subprocess.run(cmd, cwd=SRC, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    return name, p.returncode == 0, time.time() - t, p.stdout
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--fast", action="store_true")
+    ap.add_argument("--date")
+    ap.add_argument("--strict", action="store_true")
+    a = ap.parse_args()
+    env = dict(os.environ)
+    if a.date:
+        datetime.date.fromisoformat(a.date)
+        env["TB_TODAY"] = a.date
+    py, node = sys.executable, "node"
+    t0 = time.time()
+    results = []
+
+    name, ok, secs, out = run("build.py", [py, "build.py"], env)
+    notes = [l for l in out.splitlines() if re.search(r"Stale soon|STALE|Warning", l)]
+    if a.strict and any(re.search(r"STALE|Warning", l) for l in notes):
+        ok = False
+    results.append((name, ok, secs, out))
+    print(("PASS " if ok else "FAIL ") + name, flush=True)
+
+    for f in ["validate.py", "tests/links.py", "tests/seo_check.py"]:
+        results.append(run(os.path.basename(f), [py, f], env))
+        print(("PASS " if results[-1][1] else "FAIL ") + results[-1][0], flush=True)
+
+    jobs = [("run.js", [node, "tests/run.js"])]
+    for f in sorted(os.listdir(TESTS)):
+        if not f.endswith(".js") or f in HELPERS or f == "run.js":
+            continue
+        cmd = [node, "tests/" + f]
+        if f == "smoke.js" and a.fast:
+            cmd += SMOKE_KEY
+        elif f == "layout.js":
+            cmd += ["--pages", "--open"] + (["--quick"] if a.fast else [])
+        elif f == "slip_decoder_ocr.js" and a.fast:
+            continue
+        jobs.append((" ".join([f] + cmd[2:])[:40], cmd))
+    with cf.ThreadPoolExecutor(4) as pool:
+        for r in pool.map(lambda j: run(j[0], j[1], env), jobs):
+            results.append(r)
+            print(("PASS " if r[1] else "FAIL ") + r[0], flush=True)
+
+    total = time.time() - t0
+    failed = [r for r in results if not r[1]]
+    mode = ("fast" if a.fast else "full") + ", date " + (a.date or "today (real clock)") + (", strict" if a.strict else "")
+    lines = ["%-42s %-4s %7.1fs" % (n, "PASS" if ok else "FAIL", s) for n, ok, s, _ in results]
+    lines.append("%d passed, %d failed, %.0fs in all (%s)" % (len(results) - len(failed), len(failed), total, mode))
+    print("\n" + "\n".join(lines))
+    if notes:
+        print("\nbuild.py notes:\n  " + "\n  ".join(notes))
+    for n, _, _, out in failed:
+        print("\n--- " + n + " (last 8 lines)\n" + "\n".join(out.rstrip().splitlines()[-8:]))
+    with open(os.path.join(TESTS, ".last_run.txt"), "w") as fh:
+        fh.write(datetime.datetime.now().isoformat(timespec="seconds") + "\n" + "\n".join(lines) + "\n")
+    sys.exit(1 if failed else 0)
+
+
+if __name__ == "__main__":
+    main()

@@ -258,6 +258,10 @@ python3 tests/links.py                          # every link in the built site
 `tests/serve.js` serves the site on a free port for your own Playwright checks (`require("playwright")` works from
 any folder). Look at your pages at 390px and 1280px wide before you finish.
 
+Everything at once: `python3 tests/all.py --fast` (a minute or two; drop `--fast` for every page, the full layout pass
+and OCR). `--date 2027-04-10` pins the browser clock to that day (tests/clock.js); a JSON case file or case can set
+`"today"`. `--strict` fails on STALE or Warning lines from the build. Timings go to tests/.last_run.txt.
+
 ## Git
 
 - Edit and commit only the files your brief names. Never edit `build.py`, `config.py`, `validate.py`, `site.css`,

@@ -460,6 +460,8 @@ TOOL_LABELS = [
 
 
 CSS = """
+.fguide-quick{margin:0 0 12px}
+.fguide-next{display:block;margin-top:6px}
 .fguide-forms{list-style:none;margin:14px 0 0;padding:0}
 .fguide-forms li{border:1px solid var(--rule);border-radius:var(--r);padding:10px 12px;margin:0 0 8px;background:var(--paper)}
 .fguide-forms li.fguide-pick{border:2px solid var(--ink)}
@@ -508,8 +510,15 @@ def tools(ui):
     itr_url = lambda: f"{PORTAL}ITR1-FAQ"
 
     # ---------------------------------------------------------------- which ITR form
+    quick = ('<div class="fld sg fguide-quick"><label id="fgq-l">Quick start<small>Fills the form for a common case; '
+             'change anything after</small></label><div class="seg" id="fgq" role="group" aria-labelledby="fgq-l">'
+             + "".join(f'<button type="button" data-preset="{k}" aria-pressed="false">{t}</button>'
+                       for k, t in [("sal", "Salaried only"), ("shares", "Salary + shares or mutual funds"),
+                                    ("free", "Freelancer or professional"), ("shop", "Small business")])
+             + "</div></div>")
     form1 = (
-        ui.fs("About you",
+        quick
+        + ui.fs("About you",
               sel("rs", "Where you lived for tax in 2026-27",
                   [("", "Choose one"), ("res", "Resident"), ("rnor", "Resident but not ordinarily resident (RNOR)"),
                    ("nr", "Non-resident")],

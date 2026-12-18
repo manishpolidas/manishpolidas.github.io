@@ -327,6 +327,22 @@
   {
    "name": "ITR portal: presumptive but not ordinarily resident: ITR-4 out, so ITR-3",
    "eval": "TB.fguide.expect('itr', {\"rs\": \"rnor\", \"biz\": \"pres\"}, {\"n.form\": 3})"
+  },
+  {
+   "name": "ITR quick start: salaried only gives ITR-1",
+   "eval": "TB.fguide.expect('itr', {\"rs\": \"res\", \"who\": \"ind\", \"hp\": \"0\", \"lt\": \"n\", \"biz\": \"none\", \"sal\": true}, {\"n.form\": 1, \"verdict\": \"~ITR-1\"})"
+  },
+  {
+   "name": "ITR quick start: salary with short-term share or fund gains and small long-term gains gives ITR-2",
+   "eval": "TB.fguide.expect('itr', {\"rs\": \"res\", \"who\": \"ind\", \"hp\": \"0\", \"lt\": \"s\", \"biz\": \"none\", \"sal\": true, \"st\": true}, {\"n.form\": 2, \"verdict\": \"~ITR-2\"})"
+  },
+  {
+   "name": "ITR quick start: freelancer or professional on the presumptive scheme (44ADA) gives ITR-4",
+   "eval": "TB.fguide.expect('itr', {\"rs\": \"res\", \"who\": \"ind\", \"hp\": \"0\", \"lt\": \"n\", \"biz\": \"pres\"}, {\"n.form\": 4, \"verdict\": \"~ITR-4\"})"
+  },
+  {
+   "name": "ITR quick start: small business on the presumptive scheme (44AD) gives ITR-4",
+   "eval": "TB.fguide.expect('itr', {\"rs\": \"res\", \"who\": \"ind\", \"hp\": \"0\", \"lt\": \"n\", \"biz\": \"pres\"}, {\"n.form\": 4, \"verdict\": \"~ITR-4\"})"
   }
  ]
 }

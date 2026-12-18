@@ -17,6 +17,13 @@
     {"name": "Bills for someone not a senior are left out; only the 10,000 premium counts",
      "in": {"pself": 10000, "bself": 30000}, "expect": {"n.dS": 10000, "hint": "~only for a senior"}},
     {"name": "Income 2,00,000 old regime: tax is nil before and after, so nothing saved",
-     "in": {"pself": 20000, "inc": 200000, "age": 35}, "expect": {"n.saved": 0, "n.ded": 20000}}
+     "in": {"pself": 20000, "inc": 200000, "age": 35}, "expect": {"n.saved": 0, "n.ded": 20000}},
+    {"name": "Self senior and parents senior, premiums 60,000 each: each capped at 50,000 → 1,00,000", "in": {"selfsr": true, "parsr": true, "pself": 60000, "ppar": 60000}, "expect": {"n.dS": 50000, "n.dP": 50000, "n.ded": 100000}},
+    {"name": "Self 25,000 (limit 25,000) + senior parent 50,000 (limit 50,000) → 75,000", "in": {"pself": 25000, "ppar": 50000, "parsr": true}, "expect": {"n.dS": 25000, "n.dP": 50000, "n.ded": 75000}},
+    {"name": "Self premium exactly 25,000 fills the limit: check-up 5,000 has room 25,000 − 25,000 = 0 → deduction 25,000", "in": {"pself": 25000, "cself": 5000}, "expect": {"n.cS": 0, "n.dS": 25000, "n.ded": 25000, "n.spare": 25000}},
+    {"name": "Check-up 8,000 alone: 5,000 counted, 8,000 − 5,000 = 3,000 lost", "in": {"cself": 8000}, "expect": {"n.cS": 5000, "n.ded": 5000, "hint": "~₹3,000"}},
+    {"name": "Parents premium 90,000 for 2 years: 45,000 this year, capped at 25,000 (non-senior)", "in": {"ppar": 90000, "ypar": "2"}, "expect": {"n.dP": 25000, "n.ded": 25000}},
+    {"name": "Senior parents premium 50,000 fills the 50,000 limit; check-up 5,000 has no room → stays 50,000", "in": {"ppar": 50000, "cpar": 5000, "parsr": true}, "expect": {"n.cP": 0, "n.dP": 50000, "n.ded": 50000}},
+    {"name": "Premium and medical bills for the same group: the note on who the bills count for appears; arithmetic unchanged (20,000 + 10,000 = 30,000)", "in": {"selfsr": true, "pself": 20000, "bself": 10000}, "expect": {"n.dS": 30000, "notes": "~If the same person has a policy, only the premium counts"}}
   ]
 }

@@ -58,6 +58,9 @@ ITEMS = [
          plain="Giving Form 121 once to your depository (NSDL or CDSL) from 1 April 2027 for listed securities in demat. This is reported from the Finance Act, 2026, but is not on the e-filing portal's help page on Form 121, so the pages mark it as reported.",
          links=["form-15g-15h"]),
     # ---- open: filing and tax authorities' practice
+    dict(id="rent-tds-no-pan-cap", topic="TDS and TCS", status="open",
+         plain="Rent TDS when the landlord has no PAN: the old law (194-IB) capped the 20% deduction at the last month’s rent. Whether the 2025 Act keeps that cap is not confirmed, so the rent TDS calculator shows both figures and asks you to check before you deduct.",
+         links=["rent-tds-calculator"]),
     dict(id="tds-sections", topic="TDS and TCS", status="open",
          plain="Section and item numbers on the TDS rate finder follow the Act as summarised in secondary sources. Check the Act before quoting one in a reply to a notice.",
          links=["tds-rate-finder"]),

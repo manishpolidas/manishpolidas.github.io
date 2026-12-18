@@ -291,3 +291,12 @@ Also built: the 8-step salary tax planner (pro-*), Fill from your documents, Sen
 - What-next links on 12 salary and business tools, with Hindi labels.
 - Hindi parity: 28 rare-input cases (hindi.js now 81 input sets) and translated result messages.
 - Unused scripts dropped (itax-lib on income-tax-calculator, care-common on education-loan-80e, nri-status on 3 NRI pages; kept on returning-nri-planner); what-next links on 20 NRI, GST, loan and family tools. Merge fix: duplicate `next=` on senior-citizen-tax-calculator removed.
+
+### Round 45 (2026-12-18) — 6 features in parallel
+- New page `tax-year-converter` ("Which year is it?"): FY / AY / tax year and which Act applies, sourced from the e-filing portal's new-Act FAQ (Q8, Q21); linked from return-routes-2025-26 and itr-filing-guide.
+- New page `ppf-ssy-keep-alive-checker`: yearly minimums and revival cost from the 2019 scheme texts (India Post copies). The PPF ₹50 fee (once or per year) is unclear in the text, so it is hedged there and now everywhere else too (VERIFY row 39).
+- Ask: 5 seasonal answers (missed belated deadline, missed advance tax date, investment proofs, 80C/80D/NPS room before 31 March, PPF/SSY minimum); Ask page data compacted to stay under 200 KB.
+- Tests: 113 boundary cases in 7 *_edges.json files (TCS, TDS rate finder, deposit interest, PPF, SSY, buyback, winnings). Found and fixed: Sukanya year-1 interest rounded down by float noise (250 × 8.2% gave ₹20, now ₹21).
+- tests/rate_quarter.py: every page, source line and STALE_TEXT row must agree with config.RATE_QTR.
+- tests/date_edges.js: 256 checks at 23:59/00:00 IST on 31 Dec, 15 Mar, 31 Mar, 31 Jul (also in Los Angeles time). 5 bugs found, skipped as FIXME for round 46.
+- Open points from the edge tests (unsourced on the site's own sources; not changed): luxury-goods TCS "₹10 lakh or more" vs "exceeding"; dividend TDS source says "no limit"; savings interest counted toward bank TDS limit.

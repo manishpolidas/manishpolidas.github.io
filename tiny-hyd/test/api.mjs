@@ -3,7 +3,7 @@
 // /api/* runs the Worker. Then the object itself (worker/field.mjs, in Node with stand-ins): however many watch, the
 // feeds are asked as often as for one. And the visitors simulated (tools/launch/visitors.mjs). Run with `npm test`.
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { register } from 'node:module'
 import { createApi, LIMITED_S, LIVE_MAX_MS, BOARD_MS } from '../worker/api.mjs'
 import { simulate } from '../tools/launch/visitors.mjs'
@@ -226,7 +226,9 @@ for (const mode of ['hang', 'throw', '500']) {
 	assert.match(toml, /^\[\[ratelimits\]\]\nname = "PER_ADDRESS"\nnamespace_id = "\d+"\n\n {2}\[ratelimits\.simple\]\n {2}limit = \d+\n {2}period = (10|60)$/m)
 	const index = readFileSync(new URL('../worker/index.mjs', import.meta.url), 'utf8')
 	assert.match(index, /startsWith\('\/api\/'\)\) return api\.fetch/)
-	assert.match(readFileSync(new URL('../public/index.html', import.meta.url), 'utf8'), /<link rel="icon" href="data:,">/, 'no /favicon.ico ask to run the Worker')
+	// An icon named in the page, and there, so that no browser guesses at /favicon.ico (which would run the Worker).
+	const icon = /<link rel="icon" href="([^"]+)"/.exec(readFileSync(new URL('../public/index.html', import.meta.url), 'utf8'))?.[1]
+	assert.ok(icon === 'data:,' || (icon?.startsWith('/') && existsSync(new URL('../public' + icon, import.meta.url))), 'no /favicon.ico ask to run the Worker')
 }
 
 // The object (worker/field.mjs) with stand-in storage and feeds: one viewer or a hundred, across four Worker

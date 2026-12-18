@@ -210,6 +210,12 @@ const GROUND_NACP_MIN = 9
 const BUSY_LOW_M = SITE.busy?.lowM ?? 1000
 const BUSY_NEAR_M = SITE.busy?.nearM ?? 25_000
 const MIN = 60_000
+/** One aircraft's landing (or take-off) noted twice within this (ms) is the same one: heard and drawn (noteMove). */
+const MOVE_ONCE_MS = 20 * MIN
+/** A landing or take-off drawn longer ago than this (ms) is not counted when first seen (countMoves): a line restored. */
+const MOVE_COUNTED_MS = 30 * MIN
+/** The IST date of `t` (ms), 'YYYY-MM-DD'. */
+const istDay = (t) => new Date(t + IST_MS).toISOString().slice(0, 10)
 
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1]
 const median = (a) => (a.length ? a.slice().sort((x, y) => x - y)[a.length >> 1] : undefined)
@@ -241,6 +247,8 @@ export class World {
 		this.rwUse = {}
 		this.metar = undefined
 		this.events = []
+		/** Landings and take-offs since 00:00 IST (countDay): { day: 'YYYY-MM-DD' in IST, landed, departed }. Kept across restarts. */
+		this.today = { day: '', landed: 0, departed: 0 }
 		/**
 		 * Tracks still to be brought up to date, and then re-planned, when the host does them one at a time
 		 * (updateNext): set `deferred` to a Set. Unset, each poll does them all at once.
@@ -1012,13 +1020,13 @@ export class World {
 				tr.landedAt = tr.obs.lan = f.t
 				const e = this.runwayAt([f.x, f.y], last.trk, now) ?? this.runwayAt([last.x, last.y], last.trk, now)
 				if (e) this.rwUse.arr = { id: e.id, at: f.t }
-				this.events.push({ at: f.t, kind: 'landed', id: tr.reg ?? tr.hex, rw: e?.id })
+				this.noteMove('landed', tr, f.t, e?.id)
 			} else if (!f.ground && last.ground) {
 				tr.liftedAt = tr.obs.atot = f.t
 				if (tr.obs.aobt) this.seenTaxi.out.push({ at: f.t, min: (f.t - tr.obs.aobt) / MIN })
 				const e = this.runwayAt([last.x, last.y], f.trk, now) ?? this.runwayAt([f.x, f.y], f.trk, now)
 				if (e) this.rwUse.dep = { id: e.id, at: f.t }
-				this.events.push({ at: f.t, kind: 'took off', id: tr.reg ?? tr.hex, rw: e?.id })
+				this.noteMove('took off', tr, f.t, e?.id)
 			}
 		}
 		this.usage.observe(last, f)
@@ -2662,6 +2670,7 @@ export class World {
 	}
 
 	prune(now) {
+		this.countMoves(now)
 		for (const tr of this.tracks.values()) {
 			const last = tr.fixes.at(-1)
 			const quiet = now - tr.heard
@@ -2720,6 +2729,51 @@ export class World {
 		while (this.events.length > 400) this.events.shift()
 	}
 
+	/**
+	 * Notes a landing or take-off (`kind` 'landed' or 'took off') of `tr` at `at` (ms) on runway end `rw`: in `events`
+	 * (the last hour's counts, the page's word) and in today's counts. Once per movement: heard on the ground and drawn
+	 * by plan, the same landing is noted once (the same aircraft, the same kind, within MOVE_ONCE_MS). Returns whether
+	 * it was new.
+	 */
+	noteMove(kind, tr, at, rw) {
+		const id = tr.reg ?? tr.hex
+		if (this.events.some((e) => e.id === id && e.kind === kind && Math.abs(e.at - at) < MOVE_ONCE_MS)) return false
+		this.events.push({ at, kind, id, rw })
+		this.countDay(kind, at)
+		return true
+	}
+
+	/** Adds a landing or take-off at `at` (ms) to today's counts, today being the IST date: a new date starts them at 0. */
+	countDay(kind, at) {
+		const day = istDay(at)
+		if (day < this.today.day) return
+		if (day > this.today.day) this.today = { day, landed: 0, departed: 0 }
+		if (kind === 'landed') this.today.landed++
+		else this.today.departed++
+	}
+
+	/**
+	 * Landings and take-offs as the page draws them: each aircraft whose line has reached the start of a 'landing' or
+	 * 'take-off' phase by the time the page is drawing (`now` less the delay), noted at that moment. So that arrivals
+	 * flown in from final by plan, and departures drawn from their take-off roll (departureBehind), are counted, where
+	 * no receiver heard them touch down or lift off; a movement planned but never drawn (the aircraft heard elsewhere and
+	 * its line laid again) is not.
+	 */
+	countMoves(now) {
+		const drawn = now - (this.hosted ? this.delayMs : DELAY_MS)
+		for (const tr of this.tracks.values()) {
+			if (!tr.line?.length || tr.synthetic) continue
+			const phases = tr.phases ?? tr.plan?.phases ?? []
+			for (const [t, name] of phases) {
+				const kind = name === 'landing' ? 'landed' : name === 'take-off' ? 'took off' : undefined
+				if (!kind || !(t > 0) || t > drawn || t < drawn - MOVE_COUNTED_MS) continue
+				// (Not before the line begins: a line that starts mid-roll was heard there, and that report counted it.)
+				if (t < tr.line[0][0] - 1000) continue
+				this.noteMove(kind, tr, t, tr.plan?.info?.rw)
+			}
+		}
+	}
+
 	settle(tr, stand, pos, hdg, assumed, now) {
 		const s = this.stands.find((x) => x.ref === stand)
 		if (s) this.evict(tr, { ...s, pos, hdg: hdg ?? s.hdg })
@@ -2738,6 +2792,7 @@ export class World {
 			rwUse: this.rwUse,
 			seenTaxi: this.seenTaxi,
 			events: this.events,
+			today: this.today,
 			// The hosted delay and the gaps it follows (World.followGaps): started afresh, the page is drawn as far behind.
 			delay: { ms: this.delayMs, gaps: this.gaps },
 		}
@@ -2749,6 +2804,8 @@ export class World {
 		// Parked aircraft keep their own clock (prune drops them 16 h after they parked), so a server that was off
 		// overnight still finds the apron as it left it; what was moving is only worth keeping for a few hours.
 		for (const p of d.parked ?? []) if (now < (p.until ?? parkedUntil(p.since, p.assumed, p.type, p.cat))) this.parked.set(p.reg ?? p.hex, p)
+		// Today's counts, whatever the rest: a restart (a deploy) later the same IST day carries on from them.
+		if (d.today?.day === istDay(now) && Number.isFinite(d.today.landed) && Number.isFinite(d.today.departed)) this.today = { day: d.today.day, landed: d.today.landed, departed: d.today.departed }
 		if (now - d.at > 6 * 60 * MIN) return
 		this.memo = new Map(d.tracks ?? [])
 		this.seenTaxi = d.seenTaxi ?? this.seenTaxi
@@ -2832,6 +2889,7 @@ export class World {
 				taxiOutMin: median(this.seenTaxi.out.map((x) => x.min)),
 				landedHour: this.events.filter((e) => e.kind === 'landed' && hour(e.at)).length,
 				departedHour: this.events.filter((e) => e.kind === 'took off' && hour(e.at)).length,
+				...this.todayCounts(now),
 				flights: 0,
 			}
 		}
@@ -2844,8 +2902,15 @@ export class World {
 			taxiOutMin: median(taxiOut),
 			landedHour: fl.filter((f) => hour(f.ms.lan)).length,
 			departedHour: fl.filter((f) => hour(f.ms.atot)).length,
+			...this.todayCounts(now),
 			flights: fl.length,
 		}
+	}
+
+	/** Today's counts (since 00:00 IST) at `now`: 0 when none has been noted today. */
+	todayCounts(now) {
+		const fresh = this.today.day === istDay(now)
+		return { landedToday: fresh ? this.today.landed : 0, departedToday: fresh ? this.today.departed : 0 }
 	}
 
 	/** Arrivals and departures around now, for the board. */

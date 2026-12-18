@@ -305,6 +305,15 @@ export const welcome = (delayS) => `A small live model of ${SITE.city} airport. 
  * has only just started following the airport, and nothing is drawn yet: the time drawn reaches that start in this
  * many seconds (both from the answer's own times, never guessed). `none`: nothing at all to draw.
  */
+/**
+ * The day's landings and take-offs for the About panel (World.stats landedToday, departedToday): "41 landed, 38 took
+ * off (since midnight IST)". Undefined where the server sends no day counts.
+ */
+export function todayLine({ landedToday, departedToday } = {}) {
+	if (!Number.isFinite(landedToday) || !Number.isFinite(departedToday)) return undefined
+	return `${landedToday} landed, ${departedToday} took off (since midnight IST)`
+}
+
 export function liveLine({ arr, dep, dir, moving, parked, waitS, gatherS, none }) {
 	if (gatherS) return `Gathering positions: the map catches up in about ${gatherS} s.`
 	if (none) return 'No aircraft on the map just now.'

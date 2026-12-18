@@ -300,3 +300,19 @@ Also built: the 8-step salary tax planner (pro-*), Fill from your documents, Sen
 - tests/rate_quarter.py: every page, source line and STALE_TEXT row must agree with config.RATE_QTR.
 - tests/date_edges.js: 256 checks at 23:59/00:00 IST on 31 Dec, 15 Mar, 31 Mar, 31 Jul (also in Los Angeles time). 5 bugs found, skipped as FIXME for round 46.
 - Open points from the edge tests (unsourced on the site's own sources; not changed): luxury-goods TCS "₹10 lakh or more" vs "exceeding"; dividend TDS source says "no limit"; savings interest counted toward bank TDS limit.
+
+### Round 46 (2026-12-18) — 6 features in parallel
+- Hindi: translated the 4 date-switched lines the edge tests found (Tax saving menu item, four-date advance tax list, last-day countdown, late senior-citizen sentence).
+- TDS/TCS open points checked: luxury-goods TCS at exactly ₹10 lakh, dividend TDS ₹10,000 limit, savings interest in the bank TDS limit. None confirmable from an official text reachable here, so each is hedged on its page and listed (VERIFY rows 40–42; public verification page now 18 points).
+- tests/regime_crosscheck.js: 7 pages give the same new-regime tax at 10 salaries and a 2,501-step sweep; the take-home dip just above ₹12.75 lakh (cess on marginal relief, rising own PF) reviewed as expected.
+- New page `tds-rest-of-year-calculator`: spreads the tax still to deduct over the remaining payslips (source: e-filing portal TDS FAQ Q19–Q20, section 392(1)).
+- tests/input_fuzz.js: blank/0/negative/huge/text/decimal on all 180 calculators (~17,000 trials); found 20 bugs (fixed in round 47).
+- (Pending: salary-simulator countdown CSS fix.)
+
+### Round 47 (2026-12-18) — 5 bug-fix groups in parallel (all from input_fuzz)
+- Rent TDS months capped (crash/freeze); rental loss wording ("saves ₹X" old regime, no set-off new regime).
+- Employer NPS, HUF, company car: "adds / costs ₹X more" instead of negative savings.
+- Vehicle: depreciation and fee 0–100%, no e+ notation, no negative loan; shared T.val/T.lakh no longer print "−₹0".
+- Cash-flow planner: safe-to-spend floored at ₹0 with the shortfall shown; rent-vs-buy, prepayment, GST composition "−₹0" fixed.
+- Payslip checker / slip decoder warn when deductions exceed pay; professional tax capped at ₹2,500 (Article 276) in the structure optimiser and pro restructuring.
+- input_fuzz_known.json is now empty.

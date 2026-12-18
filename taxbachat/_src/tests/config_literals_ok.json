@@ -134,13 +134,6 @@
  },
  {
   "file": "static/t/adv-core.js",
-  "literal": "0.125",
-  "figure": "SPECIAL.ltcg112a (LTCG rate 112A) / SPECIAL.ltcg112 (LTCG rate 112)",
-  "count": 1,
-  "reason": "FIXME: should read from source: LTCG rate in the 'tax when you sell later' line: use TB.tax.SPECIAL (ltcg112a) and TB.tax.L.cess"
- },
- {
-  "file": "static/t/adv-core.js",
   "literal": "125000",
   "figure": "TB.tax.L.ltcgExempt",
   "count": 1,
@@ -210,13 +203,6 @@
   "reason": "late fee for the tax-audit report (statutory penalty), not the standard deduction"
  },
  {
-  "file": "static/t/buyback-calc.js",
-  "literal": "0.125",
-  "figure": "SPECIAL.ltcg112a (LTCG rate 112A) / SPECIAL.ltcg112 (LTCG rate 112)",
-  "count": 1,
-  "reason": "FIXME: should read from source: LTCG rate (and 0.2 STCG) for buyback proceeds: use TB.tax.SPECIAL"
- },
- {
   "file": "static/t/cap-core.js",
   "literal": "150000",
   "figure": "TB.tax.L.c80",
@@ -271,13 +257,6 @@
   "figure": "TB.tax.L.stdOld / TB.tax.L.nps1b / TB.tax.L.d80Senior / TB.tax.L.ttb",
   "count": 1,
   "reason": "FIXME: should read from source: 80TTB cap: use TB.tax.L.ttb"
- },
- {
-  "file": "static/t/cgi-ui.js",
-  "literal": "125000",
-  "figure": "TB.tax.L.ltcgExempt",
-  "count": 2,
-  "reason": "FIXME: should read from source: LTCG exemption in the capital-gains import hints: use TB.tax.L.ltcgExempt"
  },
  {
   "file": "static/t/dep-int.js",
@@ -357,34 +336,6 @@
   "reason": "FIXME: should read from source: 80CCD(1B) and senior 80D caps in the Form 16 check: use TB.tax.L.nps1b / d80Senior"
  },
  {
-  "file": "static/t/eq-common.js",
-  "literal": "0.125",
-  "figure": "SPECIAL.ltcg112a (LTCG rate 112A) / SPECIAL.ltcg112 (LTCG rate 112)",
-  "count": 2,
-  "reason": "FIXME: should read from source: LTCG rates in the equity tools' buckets: use TB.tax.SPECIAL"
- },
- {
-  "file": "static/t/eq-common.js",
-  "literal": "0.2",
-  "figure": "SPECIAL.stcg111a (STCG rate 111A)",
-  "count": 1,
-  "reason": "FIXME: should read from source: STCG 111A rate in the equity tools' buckets: use TB.tax.SPECIAL"
- },
- {
-  "file": "static/t/eq-common.js",
-  "literal": "125000",
-  "figure": "TB.tax.L.ltcgExempt",
-  "count": 1,
-  "reason": "FIXME: should read from source: Q.EXEMPT, the LTCG exemption: use TB.tax.L.ltcgExempt"
- },
- {
-  "file": "static/t/eq-harvest.js",
-  "literal": "0.125",
-  "figure": "SPECIAL.ltcg112a (LTCG rate 112A) / SPECIAL.ltcg112 (LTCG rate 112)",
-  "count": 1,
-  "reason": "FIXME: should read from source: LTCG rate in the harvest 'tax later' figure: use TB.tax.SPECIAL and TB.tax.L.cess"
- },
- {
   "file": "static/t/fam-couple.js",
   "literal": "25000",
   "figure": "TB.tax.L.d80",
@@ -404,13 +355,6 @@
   "figure": "TB.tax.L.stdOld / TB.tax.L.nps1b / TB.tax.L.d80Senior / TB.tax.L.ttb",
   "count": 2,
   "reason": "FIXME: should read from source: 80TTB cap shown for a senior's savings and sweep-in FD: use TB.tax.L.ttb"
- },
- {
-  "file": "static/t/goal-inflation.js",
-  "literal": "0.125",
-  "figure": "SPECIAL.ltcg112a (LTCG rate 112A) / SPECIAL.ltcg112 (LTCG rate 112)",
-  "count": 1,
-  "reason": "FIXME: should read from source: LTCG rate (and 0.2 STCG) in the inflation comparison: use TB.tax.SPECIAL"
  },
  {
   "file": "static/t/goal-retirement.js",
@@ -588,13 +532,6 @@
   "reason": "DTAA treaty rate for the UAE (12.5%), not the LTCG rate"
  },
  {
-  "file": "static/t/nrt-tds.js",
-  "literal": "0.125",
-  "figure": "SPECIAL.ltcg112a (LTCG rate 112A) / SPECIAL.ltcg112 (LTCG rate 112)",
-  "count": 1,
-  "reason": "FIXME: should read from source: TDS on an NRI's long-term gain follows the 112 rate: use TB.tax.SPECIAL"
- },
- {
   "file": "static/t/pay-bonus.js",
   "literal": "1200000",
   "figure": "TB.tax.L.rebateNew / rebateFor().upto (new-regime rebate limit) / new-regime slab edge",
@@ -679,20 +616,6 @@
   "reason": "Sukanya deposit cap (₹1.5 lakh, a scheme rule); the 80C room on the same line reads L.c80"
  },
  {
-  "file": "static/t/pro-income-page.js",
-  "literal": "125000",
-  "figure": "TB.tax.L.ltcgExempt",
-  "count": 1,
-  "reason": "FIXME: should read from source: LTCG exemption (and '₹1,25,000' in the text): use TB.tax.L.ltcgExempt"
- },
- {
-  "file": "static/t/pro-income.js",
-  "literal": "0.125",
-  "figure": "SPECIAL.ltcg112a (LTCG rate 112A) / SPECIAL.ltcg112 (LTCG rate 112)",
-  "count": 1,
-  "reason": "FIXME: should read from source: LTCG rate for the harvest value: use TB.tax.SPECIAL"
- },
- {
   "file": "static/t/pro-invest-page.js",
   "literal": "150000",
   "figure": "TB.tax.L.c80",
@@ -712,13 +635,6 @@
   "figure": "TB.tax.L.stdOld / TB.tax.L.nps1b / TB.tax.L.d80Senior / TB.tax.L.ttb",
   "count": 3,
   "reason": "FIXME: should read from source: 80CCD(1B) and senior 80D caps in the room table: use TB.tax.L.nps1b / d80Senior"
- },
- {
-  "file": "static/t/pro-invest.js",
-  "literal": "0.125",
-  "figure": "SPECIAL.ltcg112a (LTCG rate 112A) / SPECIAL.ltcg112 (LTCG rate 112)",
-  "count": 1,
-  "reason": "FIXME: should read from source: LT_RATE (it already reads L.cess): use TB.tax.SPECIAL"
  },
  {
   "file": "static/t/pro-report.js",
@@ -957,20 +873,6 @@
   "figure": "new-regime slab edge",
   "count": 1,
   "reason": "FIXME: should read from source: basic exemption by regime for Form 15G/15H: use TB.tax.slabsFor"
- },
- {
-  "file": "static/t/trade-lib.js",
-  "literal": "1200000",
-  "figure": "TB.tax.L.rebateNew / rebateFor().upto (new-regime rebate limit) / new-regime slab edge",
-  "count": 1,
-  "reason": "FIXME: should read from source: rebate line in the trading note: use TB.tax.rebateFor().upto"
- },
- {
-  "file": "static/t/trade-lib.js",
-  "literal": "125000",
-  "figure": "TB.tax.L.ltcgExempt",
-  "count": 1,
-  "reason": "FIXME: should read from source: LTCG exemption: use TB.tax.L.ltcgExempt"
  },
  {
   "file": "static/t/tyc.js",

@@ -4,6 +4,8 @@
 (function () {
   var TB = window.TB, T = TB.T, N = TB.nrt;
   var NEW_RULES = N.ymd(2026, 10, 1);
+  // The long-term rate (section 112, other assets) and cess, from tax.js.
+  var LT = TB.tax.SPECIAL.filter(function (s) { return s.key === "ltcg112"; })[0].rate, CESS = 1 + TB.tax.L.cess;
 
   // Surcharge on the amount paid, for an individual seller: 10% above 50 lakh, 15% above 1 crore, 25% above 2 crore,
   // 37% above 5 crore (25% if the seller is in the new regime). Long-term gains: never above 15%.
@@ -27,9 +29,9 @@
     if (!price) return { empty: true, emptySub: "Enter the sale price: what you pay the seller in all." };
     var lt = v.term !== "st", regime = v.sreg === "old" ? "old" : "new", co = v.buyer === "co";
     var cost = N.amt(v.cost), exp = N.amt(v.exp), ex = N.amt(v.ex), sdv = N.amt(v.sdv), oinc = N.amt(v.oinc);
-    var base = lt ? 0.125 : 0.3;
+    var base = lt ? LT : 0.3;
     var sur = surcharge(price, lt, regime);
-    var rate = base * (1 + sur) * 1.04;
+    var rate = base * (1 + sur) * CESS;
     var tds = Math.round(price * rate);
     var net = price - tds;
 
@@ -63,18 +65,18 @@
     var pct = N.rate(rate);
     var work = [
       ["What you pay the seller", "The whole price: you can’t safely work out the seller’s gain", price],
-      ["Rate", lt ? "Long-term gain, owned over 24 months: 12.5%" : "Short-term gain, 24 months or less: 30%", N.rate(base)],
+      ["Rate", lt ? "Long-term gain, owned over 24 months: " + N.rate(LT) : "Short-term gain, 24 months or less: 30%", N.rate(base)],
       ["Surcharge", sur ? "On the " + T.money(price) + " you pay" + (lt && sur >= 0.15 ? " (capped at 15% for long-term gains)" : "") :
         "None up to ₹50 lakh", N.rate(sur)],
-      ["Cess", "Health and education cess on tax and surcharge", "4%"],
-      ["All-in rate", N.rate(base) + " × (1 + " + N.rate(sur) + ") × 1.04", pct],
+      ["Cess", "Health and education cess on tax and surcharge", N.rate(TB.tax.L.cess)],
+      ["All-in rate", N.rate(base) + " × (1 + " + N.rate(sur) + ") × " + CESS, pct],
       ["TDS to deduct", T.money(price) + " × " + pct, tds],
       ["You pay the seller", "Price less TDS", net]
     ];
     if (cert) {
       work.push(["Seller’s gain", "Price" + (cons !== price ? " (stamp duty value, as it’s over 110% of the price)" : "") +
         " less cost, selling costs and the gain reinvested", gain]);
-      work.push(["Seller’s tax on that gain", (lt ? "12.5%" : "Slab rates") + ", with surcharge by the seller’s total income, and cess", cert.tax]);
+      work.push(["Seller’s tax on that gain", (lt ? N.rate(LT) : "Slab rates") + ", with surcharge by the seller’s total income, and cess", cert.tax]);
       work.push(["TDS with a certificate", "The lower of that tax and the TDS above, our estimate", cert.tds]);
     }
 

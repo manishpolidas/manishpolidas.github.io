@@ -8,17 +8,21 @@
   var MAPS = "tb-cgi-maps", PAGE = 50;
   var ui = { sig: "", built: "", gf: null, file: "", filter: "all", page: 0, X: null, ctx: null };
 
+  // Rates and the LTCG exemption from tax.js (the keys st20, lt125 are names only).
+  var SP = {}; TB.tax.SPECIAL.forEach(function (s) { SP[s.key] = s.rate; });
+  var EX = TB.tax.L.ltcgExempt, EXL = T.lakh(EX), pc = function (r) { return T.pct(r, 1); };
+  var ST = pc(SP.stcg111a), LT = pc(SP.ltcg112a), LT2 = pc(SP.ltcg112);
   var BN = {
-    st20: ["Short-term gains on listed shares and equity funds", "20%"],
-    lt125: ["Long-term gains on listed shares and equity funds", "12.5% above ₹1.25 lakh"],
-    lt112: ["Other long-term gains", "12.5%"],
+    st20: ["Short-term gains on listed shares and equity funds", ST],
+    lt125: ["Long-term gains on listed shares and equity funds", LT + " above " + EXL],
+    lt112: ["Other long-term gains", LT2],
     stslab: ["Other short-term gains", "Slab rate"],
     st76: ["Debt funds bought from 1 April 2023", "Slab rate"],
     intra: ["Intraday trading, as business income", "Slab rate"],
     fo: ["F&O, as business income", "Not counted here"]
   };
   var TAXED = {
-    st20: "Short-term, 20%", lt125: "Long-term, 12.5%", lt112: "Long-term, 12.5%", stslab: "Short-term, slab rate",
+    st20: "Short-term, " + ST, lt125: "Long-term, " + LT, lt112: "Long-term, " + LT2, stslab: "Short-term, slab rate",
     st76: "Slab rate, however long held", intra: "Intraday, business income", fo: "F&O, not counted"
   };
   // Sections: the Income-tax Act, 1961 for sales in 2025-26; the Income-tax Act, 2025 for 2026-27.
@@ -123,7 +127,7 @@
 
     // Losses: what was set off against what, and what carries forward.
     var so = [];
-    var nm = function (k) { return k === "st20" ? "short-term gains at 20%" : k === "stslab" ? "other short-term gains" : k === "st76" ? "debt fund gains at slab rate" : k === "lt112" ? "other long-term gains" : "long-term gains on shares and equity funds"; };
+    var nm = function (k) { return k === "st20" ? "short-term gains at " + ST : k === "stslab" ? "other short-term gains" : k === "st76" ? "debt fund gains at slab rate" : k === "lt112" ? "other long-term gains" : "long-term gains on shares and equity funds"; };
     S.log.forEach(function (x) { so.push([(x[0] === "lt" ? "Long-term" : "Short-term") + " loss against " + nm(x[1]), -Math.round(x[2])]); });
     var setoff = "";
     if (S.stLoss || S.ltLoss || v.bf_st || v.bf_lt || v.bf_sp || S.net.intra < 0) {
@@ -151,9 +155,9 @@
 
     // Which return, and where each figure goes.
     var biz = used("intra") || used("fo");
-    var onlySmall = !biz && cg.every(function (k) { return k === "lt125" || !used(k); }) && S.net.lt125 <= 125000 && !S.ltLoss && !cf && !v.bf_st && !v.bf_lt;
+    var onlySmall = !biz && cg.every(function (k) { return k === "lt125" || !used(k); }) && S.net.lt125 <= EX && !S.ltLoss && !cf && !v.bf_st && !v.bf_lt;
     var form = biz ? "<b>ITR-3</b>, because intraday or F&O trading is business income."
-      : onlySmall ? "<b>ITR-1</b> can work: your only gains are long-term gains on shares and equity funds of ₹1.25 lakh or less. Check its other conditions."
+      : onlySmall ? "<b>ITR-1</b> can work: your only gains are long-term gains on shares and equity funds of " + EXL + " or less. Check its other conditions."
       : "<b>ITR-2</b>, or ITR-3 if you also have business income.";
     var where = cg.concat(["intra", "fo"]).filter(used).map(function (k) {
       var s = sec(k, yr);
@@ -161,7 +165,7 @@
     });
     if (lossesUsed || cf) where.push("<b>Losses:</b> set off within Schedule CG; what’s left goes to Schedule CFL to carry forward" +
       (v.bf_st || v.bf_lt || v.bf_sp ? ", and losses from earlier years are used in Schedule BFLA" : "") + ".");
-    if (L.st20 || L.lt125 || L.lt112) where.push("<b>Gains at 20% and 12.5%</b> also show in Schedule SI, income taxed at special rates.");
+    if (L.st20 || L.lt125 || L.lt112) where.push("<b>Gains at " + ST + " and " + (LT === LT2 ? LT : LT + " or " + LT2) + "</b> also show in Schedule SI, income taxed at special rates.");
     var itr = '<h3 class="cgi-h">Which return, and where each figure goes</h3><p class="cgi-p">Form: ' + form + ' See ' +
       '<a href="' + TB.base + 'which-itr-form/">which ITR form</a>.</p>' + '<ul class="bullets cgi-ul">' + where.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>" +
       '<p class="small">Schedule names are from the current return forms, for tax year 2025-26. ' +
@@ -177,9 +181,9 @@
       "Your total tax for the year: " + T.money(t.total) + " in the " + rg + ", against " + T.money(S.none.total) + " without these sales.";
 
     var rws = [
-      L.st20 ? ["Short-term gains taxed at 20%", L.st20] : null,
-      L.lt125 ? ["Long-term gains on shares and equity funds<small>" + T.money(S.exempt) + " of it tax-free, the rest at 12.5%</small>", L.lt125] : null,
-      L.lt112 ? ["Other long-term gains, taxed at 12.5%", L.lt112] : null,
+      L.st20 ? ["Short-term gains taxed at " + ST, L.st20] : null,
+      L.lt125 ? ["Long-term gains on shares and equity funds<small>" + T.money(S.exempt) + " of it tax-free, the rest at " + LT + "</small>", L.lt125] : null,
+      L.lt112 ? ["Other long-term gains, taxed at " + LT2, L.lt112] : null,
       L.stslab + L.st76 ? ["Gains taxed at your slab rate", L.stslab + L.st76] : null,
       S.spTax ? ["Intraday profit, taxed as business income", S.spTax] : null,
       cf ? ["Capital loss to carry forward", cf] : null,
@@ -191,7 +195,7 @@
     var hint = "";
     if (cnt.nobuy) hint = "<b>Some sales are left out.</b> " + plural(cnt.nobuy, "sale") + " had no buy in the file, so this tax is too low. See “Check these”.";
     else if (A.need.some(function (n) { return !n.given; })) hint = "<b>Bought before 1 February 2018?</b> Enter the 31 January 2018 price under the file to cut the taxable gain.";
-    else if (L.lt125 && L.lt125 <= 125000) hint = "<b>No tax on your long-term gains on shares and equity funds:</b> the first ₹1.25 lakh a year is tax-free.";
+    else if (L.lt125 && L.lt125 <= EX) hint = "<b>No tax on your long-term gains on shares and equity funds:</b> the first " + EXL + " a year is tax-free.";
     else if (S.cf.st + S.cf.lt) hint = "<b>File your return by the due date</b> to carry forward " + T.money(S.cf.st + S.cf.lt) + " of capital losses for 8 years.";
 
     var work = [["Read your file", plural(P.data.length, "row") + " with data; " + plural(cnt.used, "sale") + " in tax year " + yr +
@@ -357,7 +361,7 @@
   }
   function autoName(r) { var a = r.x._a; return a ? C.TYPES[a.t] : C.TYPES.eq; }
   function ovrOf(id) { return parseO($("cgi_ovr").value)[id] || ""; }
-  var FILTERS = [["all", "All rows"], ["look", "Need a look"], ["st20", "Short-term, 20%"], ["lt", "Long-term, 12.5%"],
+  var FILTERS = [["all", "All rows"], ["look", "Need a look"], ["st20", "Short-term, " + ST], ["lt", "Long-term, " + (LT === LT2 ? LT : LT + " / " + LT2)],
     ["slab", "Slab rate"], ["intra", "Intraday"], ["out", "Left out"]];
   function pick(r, f) {
     if (f === "all") return true;

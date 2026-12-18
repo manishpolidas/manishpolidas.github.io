@@ -5,6 +5,10 @@
 (function () {
   var TB = window.TB, T = TB.T, G = TB.goal;
   var money = T.money, big = G.big;
+  // Long-term rates on land and buildings, from tax.js: plain (section 112) and, for property bought before
+  // 23 July 2024, with indexation.
+  var SP = {}; TB.tax.SPECIAL.forEach(function (s) { SP[s.key] = s.rate; });
+  var R_PLAIN = SP.ltcg112, R_IDX = SP.ltcg112idx, P_PLAIN = T.pct(R_PLAIN, 1), P_IDX = T.pct(R_IDX, 1);
 
   /*CII*/
   var CII = [["2001-02", 100], ["2002-03", 105], ["2003-04", 109], ["2004-05", 113], ["2005-06", 117], ["2006-07", 122],
@@ -100,17 +104,17 @@
     var sub = "The index rose from " + IDX[a] + " to " + IDX[b] + ", or " + r1((f - 1) * 100) + "%.";
     var g1 = 0, g2 = 0, t1 = 0, t2 = 0;
     if (S) {
-      g1 = Math.max(0, S - C); g2 = Math.max(0, S - ic); t1 = g1 * 0.125; t2 = g2 * 0.2;
-      var lower = t1 <= t2 ? "12.5% without indexation" : "20% with indexation";
-      rows.push(["Gain without indexation", g1], ["Gain with indexation", g2], ["Tax at 12.5% on the first", t1], ["Tax at 20% on the second", t2]);
-      work.push(["Gain without indexation", money(S) + " − " + money(C), g1], ["Tax at 12.5%", "Before cess and surcharge", t1],
-        ["Gain with indexation", money(S) + " − " + money(ic) + (S < ic ? ", a loss, so nil" : ""), g2], ["Tax at 20%", "Before cess and surcharge", t2]);
+      g1 = Math.max(0, S - C); g2 = Math.max(0, S - ic); t1 = g1 * R_PLAIN; t2 = g2 * R_IDX;
+      var lower = t1 <= t2 ? P_PLAIN + " without indexation" : P_IDX + " with indexation";
+      rows.push(["Gain without indexation", g1], ["Gain with indexation", g2], ["Tax at " + P_PLAIN + " on the first", t1], ["Tax at " + P_IDX + " on the second", t2]);
+      work.push(["Gain without indexation", money(S) + " − " + money(C), g1], ["Tax at " + P_PLAIN, "Before cess and surcharge", t1],
+        ["Gain with indexation", money(S) + " − " + money(ic) + (S < ic ? ", a loss, so nil" : ""), g2], ["Tax at " + P_IDX, "Before cess and surcharge", t2]);
       verdict += ". The lower tax is <em>" + money(Math.min(t1, t2)) + "</em>";
-      sub = "At " + lower + " (before 4% cess and any surcharge). " + sub;
+      sub = "At " + lower + " (before " + T.pct(TB.tax.L.cess) + " cess and any surcharge). " + sub;
     }
-    var hint = yr(a) >= 2025 ? "<b>No indexation for property bought on or after 23 July 2024.</b> Land and buildings bought from that date pay 12.5% on the plain gain." :
-      yr(a) === 2024 ? "<b>Indexation is only for land or a building bought before 23 July 2024.</b> A purchase in 2024-25 after that date pays 12.5% on the plain gain." :
-        "<b>Indexation is allowed only on land and buildings bought before 23 July 2024</b>, held for more than 24 months and sold by a resident individual or HUF, who pay the lower of 12.5% without it and 20% with it. Gold, unlisted shares and debt funds no longer get it.";
+    var hint = yr(a) >= 2025 ? "<b>No indexation for property bought on or after 23 July 2024.</b> Land and buildings bought from that date pay " + P_PLAIN + " on the plain gain." :
+      yr(a) === 2024 ? "<b>Indexation is only for land or a building bought before 23 July 2024.</b> A purchase in 2024-25 after that date pays " + P_PLAIN + " on the plain gain." :
+        "<b>Indexation is allowed only on land and buildings bought before 23 July 2024</b>, held for more than 24 months and sold by a resident individual or HUF, who pay the lower of " + P_PLAIN + " without it and " + P_IDX + " with it. Gold, unlisted shares and debt funds no longer get it.";
     return {
       verdict: verdict, sub: sub, rows: rows, work: work, hint: hint,
       notes: ["Index each improvement by its own year: improvement × index of the sale year ÷ index of the year it was made. Property owned before 1 April 2001 uses its 1 April 2001 value and the index of 2001-02, which is 100.",

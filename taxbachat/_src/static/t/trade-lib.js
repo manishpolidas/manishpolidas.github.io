@@ -17,6 +17,8 @@
    Tax itself is never worked out here: TB.tax.compute does it. */
 (function () {
   var T = TB.T;
+  // The short-term rate on listed shares (111A), from tax.js.
+  var STCG = TB.tax.SPECIAL.filter(function (s) { return s.key === "stcg111a"; })[0].rate;
   var pos = function (x) { return Math.max(0, +x || 0); };
   var L = (TB.trade = { pos: pos });
   var M = function (n) { return T.money(n); };
@@ -165,7 +167,7 @@
       } else {
         verdict = "No tax on your " + what + " profit";
         sub = eaten >= net ? "Losses " + (spec && me.bizVsSpec ? "from F&O and earlier years" : "from earlier years") + " cover all " + M(net) + " of it." :
-          rg === "new" && o.res && t.ti <= 12e5 ? "Your total income of " + M(t.ti) + " is within ₹12 lakh, so the rebate covers the tax." :
+          rg === "new" && o.res && t.ti <= TB.tax.rebateFor().upto ? "Your total income of " + M(t.ti) + " is within " + T.lakh(TB.tax.rebateFor().upto) + ", so the rebate covers the tax." :
           "Your income stays within the tax-free limit.";
       }
     } else if (net < 0) {
@@ -241,8 +243,8 @@
     if (me.bfsUsed) work.push(["Less speculative losses from earlier years", "Only against speculative profit", -me.bfsUsed]);
     if (me.bfbUsed) work.push(["Less business losses from earlier years", "Against any business profit", -me.bfbUsed]);
     if (u.other) work.push(["Business loss set off against interest and other income", "Never against salary", -u.other]);
-    if (u.stcg) work.push(["Business loss set off against short-term gains", "Taxed at 20%, so this saves the most", -u.stcg]);
-    if (u.ltcg) work.push(["Business loss set off against long-term gains", "Before the ₹1.25 lakh exemption", -u.ltcg]);
+    if (u.stcg) work.push(["Business loss set off against short-term gains", "Taxed at " + T.pct(STCG, 1) + ", so this saves the most", -u.stcg]);
+    if (u.ltcg) work.push(["Business loss set off against long-term gains", "Before the " + T.lakh(TB.tax.L.ltcgExempt) + " exemption", -u.ltcg]);
     if (me.cfSpec) work.push(["Speculative loss carried forward", "Four tax years, against speculative profit only", me.cfSpec]);
     if (me.cfBiz) work.push(["Business loss carried forward", "Eight tax years, against business income only", me.cfBiz]);
     work.push(["Trading income left to tax", "After the set-offs above; it joins your other income at slab rates", me.spec + me.biz]);
@@ -273,8 +275,8 @@
     if (aud.near)
       hints.push("<b>Close to the audit limit.</b> Your turnover is " + T.pct(aud.t / aud.lim) + " of the " + aud.limWords +
         " limit. Count every trade, and check the turnover with your chartered accountant before 31 March 2027.");
-    if (!spec && u.ltcg && pos(o.ltcg) <= 125000)
-      notes.push("Part of the loss goes against long-term gains that the ₹1.25 lakh exemption would have left untaxed. The return’s " +
+    if (!spec && u.ltcg && pos(o.ltcg) <= TB.tax.L.ltcgExempt)
+      notes.push("Part of the loss goes against long-term gains that the " + T.lakh(TB.tax.L.ltcgExempt) + " exemption would have left untaxed. The return’s " +
         "set-off schedule works this way; ask a chartered accountant if it matters to you.");
     if (spec && bk.row && !pos(v.stt)) {
       var sold = bk.rows.reduce(function (a, r) { return a + r.sell; }, 0);

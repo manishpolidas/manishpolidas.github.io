@@ -204,3 +204,7 @@ Also built: the 8-step salary tax planner (pro-*), Fill from your documents, Sen
 - Fixed a test gap: the salary-page link check skipped links with a query string; it now checks them (5,209 checks).
 - Not done: example result on an empty old-vs-new form (risk of mistaking it for the user's own figure).
 - New tests: tests/salary_ctas.js, tests/guide_ctas.js.
+
+### Round 32 (2026-12-18)
+- 24 more guides got a "Work out your <topic>" button (71 total), each checked against the calculator's purpose: e.g. belated-return-2025-26 → late-filing-fee-calculator, revised-return-2025-26 → revised-return-checker, choose-the-cheaper-regime and standard-deduction → income-tax-calculator, inherited-property and property-bought-before-2001 → property-capital-gains-calculator, meal vouchers / employer gifts / interest-free loans → employer-perks-tax-checker, 80DDB → disability-deduction-calculator.
+- 6 guides deliberately without a button (no calculator works out their main figure): business-expenses, chit-fund-gain-reporting, life-insurance-premium, lower-tds-certificate, no-return-at-75-with-pension-and-interest, reply-to-a-mismatch-notice. Build warning now clean.

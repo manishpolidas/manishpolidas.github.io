@@ -1381,6 +1381,15 @@ def deadline_card():
             + ", ".join(f'<a href="{C.BASE}{s}/">{E(n)}</a>' for s, n in links) + '.</p></aside>')
 
 
+def ye_link(key):
+    """On the 15 March and 31 March deadline pages, up to that date: a link to the checklist by situation."""
+    D = C.DEADLINES.get(key)
+    if key not in ("mar15", "mar31") or "before-31-march-checklist/" not in EXTRA_RELS:
+        return ""
+    return (f'<p class="hint" data-until="{D["iso"]}" hidden>What to do by this date if you are salaried, self-employed, an investor '
+            f'or a senior citizen: <a href="{C.BASE}before-31-march-checklist/">the checklist by situation</a>.</p>')
+
+
 def build_deadlines():
     for key, D in C.DEADLINES.items():
         items = [b for b in OPEN if b["dl"] == key]
@@ -1409,7 +1418,7 @@ def build_deadlines():
                          f'<span>{sum(1 for b in OPEN if b["dl"] == k)}</span></a>'
                          for k, d in C.DEADLINES.items() if k != key)
         body = (f'<main class="w"><article class="bp">{crumb((None, "Deadlines"), (None, D["long"] if D["iso"] else D["label"]))}'
-                f'<h1>{nw(D["title"])}</h1>{count}<p class="lede">{E(lede)}</p>{year_end_note({"dl": key, "ended": False}) if key == "mar31" else ""}{acts}{groups or "<p class=none>None right now.</p>"}'
+                f'<h1>{nw(D["title"])}</h1>{count}<p class="lede">{E(lede)}</p>{year_end_note({"dl": key, "ended": False}) if key == "mar31" else ""}{ye_link(key)}{acts}{groups or "<p class=none>None right now.</p>"}'
                 f'<section class="sp"><h2>The other deadlines</h2><div class="hl">{others}</div></section></article></main>')
         page(f"deadlines/{D['slug']}/", f"{D['title']} ({C.TAX_YEAR}) | {C.SITE_NAME}", lede, body)
 
@@ -2127,6 +2136,9 @@ STALE_TEXT = [
     ("biz-audit.js", "static/t/biz-audit.js, biz-common.js, trade-lib.js: '31 October 2027' (audit cases) switches to 'was due'", "2027-10-31"),
     ("fguide-lib.js", "static/t/fguide-lib.js, biz-common.js, pay-first.js, trade-lib.js, adv-core.js: late-return wording 'until 31 December 2027'", "2027-12-31"),
     ("calendar", "tools/tax_calendar.py: the 2027 rows run to the late return on 31 December 2027; add 2028 rows; lint only", "2027-12-31"),
+    # The year-end checklist: its items drop off by themselves after 15 and 31 March 2027 (India time); after 31 March
+    # it shows only the ended note. Move config.DEADLINES mar15 / mar31 and the calendar rows it reads on to 2027-28.
+    ("before-31-march-checklist", "tools/year_end_checklist.py: tax year 2026-27 checklist, dates from config.DEADLINES mar15 / mar31 and tools/tax_calendar.py", "2027-03-31"),
 ]
 
 

@@ -90,6 +90,7 @@ What expires when (from `STALE_TEXT` as of this writing; the list in `build.py` 
 | 2027-03-31 | guides | build.py year_end_note(): 31 March 2027 guides switch to the 2027-28 note |
 | 2027-03-31 | home_prompt | build.py home_prompt(): breaks for tax year 2026-27, many end on 31 March 2027 |
 | 2027-03-31 | adv-core.js | static/t/adv-core.js: months left and the revised-return line for tax year 2026-27 |
+| 2027-03-31 | before-31-march-checklist | tools/year_end_checklist.py: tax year 2026-27 checklist; dates from config.DEADLINES mar15 / mar31 and tools/tax_calendar.py |
 | 2027-03-31 | biz-common.js | static/t/biz-common.js: instalment dates roll with the year; the tax worked out is 2026-27's |
 | 2027-03-31 | fguide-lib.js | static/t/fguide-lib.js: 2026-27 forms note switches to 'check the e-filing portal for the forms for 2026-27': confirm the forms are out |
 | 2027-07-31 | fguide-lib.js | static/t/fguide-lib.js: step 'File by 31 July 2027' switches to the late-return step (until 31 December 2027) |

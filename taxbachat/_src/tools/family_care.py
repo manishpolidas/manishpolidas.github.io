@@ -210,7 +210,7 @@ def _senior(ui):
                  + chk("same", "My pension and interest are all with the one bank that pays my pension", "For the 75-and-over no-return rule"))
     )
     return dict(
-        slug="senior-citizen-tax-calculator",
+        slug="senior-citizen-tax-calculator", rbar=True,
         group="family",
         order=10,
         name="Senior citizen tax calculator",

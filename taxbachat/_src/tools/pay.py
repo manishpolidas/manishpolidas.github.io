@@ -164,7 +164,7 @@ def tools(ui):
 
     ex_gross = 1099140
     inhand = dict(
-        slug="in-hand-salary-calculator", group="salary", order=5,
+        slug="in-hand-salary-calculator", rbar=True, group="salary", order=5,
         name="In-hand salary calculator",
         blurb="Your yearly CTC turned into monthly take-home: PF, gratuity, professional tax and income tax taken off, in both regimes.",
         keywords=["take home", "net salary", "ctc to in hand", "ctc", "salary after tax", "pf", "gratuity", "professional tax",
@@ -374,7 +374,7 @@ def tools(ui):
               "Optional")
     )
     hike = dict(
-        slug="salary-hike-calculator", group="salary", order=16,
+        slug="salary-hike-calculator", rbar=True, group="salary", order=16,
         name="Salary hike calculator",
         blurb="What a raise really adds to your monthly take-home after PF, professional tax and income tax, and whether it crosses the ₹12 lakh line.",
         keywords=["hike", "raise", "increment", "appraisal", "salary increase", "pay rise", "ctc hike", "revised ctc", "new ctc"],
@@ -472,7 +472,7 @@ def tools(ui):
               + fld("dedOther", "Other deductions a year", "80D, home-loan interest, NPS 80CCD(1B)"), "Optional")
     )
     offers = dict(
-        slug="compare-job-offers", group="salary", order=17, layout="stack",
+        slug="compare-job-offers", rbar=True, group="salary", order=17, layout="stack",
         name="Compare job offers",
         blurb="Two or three offers side by side: take-home a month and a year after tax, with variable pay, joining bonus, stock and benefits, first year and later years.",
         keywords=["job offer", "compare offers", "offer letter", "joining bonus", "clawback", "stock", "rsu", "variable pay", "ctc", "which job"],

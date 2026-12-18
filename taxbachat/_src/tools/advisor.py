@@ -465,7 +465,7 @@ def tools(ui):
     plan_data["list"] = _search_list(ui)
 
     plan = dict(
-        slug="tax-saving-plan",
+        slug="tax-saving-plan", rbar=True,
         group="tax",
         also=["invest"],
         order=32,

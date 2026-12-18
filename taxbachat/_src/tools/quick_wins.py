@@ -77,7 +77,7 @@ def tools(ui):
     )
 
     march = dict(
-        slug="march-tax-saver", group="salary", also=["tax"], order=14,
+        slug="march-tax-saver", rbar=True, group="salary", also=["tax"], order=14,
         name="Last-minute tax saver before 31 March",
         blurb="How much room is left in 80C, 80D and NPS, the tax you lose by leaving it unused, and whether it is worth filling.",
         keywords=["31 march", "last minute", "tax saving", "80c", "elss", "ppf", "nps", "80d", "countdown", "reminder"],

@@ -153,7 +153,7 @@ def _itax(ui):
         ("What’s left to pay", "₹1,59,120 − ₹1,40,000 TDS = ₹19,120, paid as self-assessment tax before she files."),
     ])
     return dict(
-        slug="income-tax-calculator",
+        slug="income-tax-calculator", rbar=True,
         group="tax",
         order=5,
         name="Income tax calculator",
@@ -287,7 +287,7 @@ def _advance(ui):
     sched = ui.table(["Pay by", "Share of the year’s advance tax, in all", "No interest if you’ve paid at least",
                       "Interest on a shortfall"], INSTALMENTS)
     return dict(
-        slug="advance-tax-calculator",
+        slug="advance-tax-calculator", rbar=True,
         group="tax",
         also=["business", "invest"],
         order=10,

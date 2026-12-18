@@ -347,7 +347,7 @@ def tools(ui):
               + sel("state", "Your state, for the GST limit", states, p="state"))
     )
     freelancer = dict(
-        slug="freelancer-tax-calculator",
+        slug="freelancer-tax-calculator", rbar=True,
         group="business",
         also=["tax", "salary"],
         order=10,

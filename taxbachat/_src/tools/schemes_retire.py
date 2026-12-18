@@ -404,7 +404,7 @@ def _nps(ui):
                  + fld("epfemp", "Employer’s EPF and superannuation, a year", "For the ₹7.5 lakh limit"))
     )
     return dict(
-        slug="nps-calculator",
+        slug="nps-calculator", rbar=True,
         next=[("tax-saving-plan", "Plan your tax saving"), ("deduction-checker", "Check which deductions you can claim")],
         group="schemes",
         layout="stack",

@@ -38,15 +38,15 @@
     }
     return tax;
   }
-  // Tax before surcharge and cess, after the rebate: nil up to ₹12 lakh in the new regime with marginal
-  // relief above it, and up to ₹12,500 off up to ₹5 lakh in the old.
+  // Tax before surcharge and cess, after the rebate: up to rebateMax off up to the rebate limit in the new regime (nil
+  // up to ₹12 lakh in 2026-27, as compute() does) with marginal relief above it, and up to L.rebateOldMax (₹12,500) off up to L.rebateOld (₹5 lakh) in the old.
   // TB.tyc counts calculations that fell back to the picked year, so a tool can label its result with it.
   function chosen(y) { if (YEARS[y]) return y; TB.tyc = (TB.tyc || 0) + 1; return TB.year ? TB.year() : YEAR; }
   function baseTax(inc, regime, age, year) {
     var Y = YEARS[chosen(year)];
     var tax = slabTax(inc, regime === "new" ? Y.slabs : OLD(age));
-    if (regime === "new") tax = inc <= Y.rebateUpto ? 0 : Math.min(tax, inc - Y.rebateUpto);
-    else if (inc <= 5e5) tax = Math.max(0, tax - 12500);
+    if (regime === "new") tax = inc <= Y.rebateUpto ? Math.max(0, tax - Y.rebateMax) : Math.min(tax, inc - Y.rebateUpto);
+    else if (inc <= LIM.rebateOld) tax = Math.max(0, tax - LIM.rebateOldMax);
     return tax;
   }
   function sRate(inc, regime) {
@@ -78,6 +78,14 @@
     ["lottery", 0.3, false, false, true, "Lottery, game-show and online-game winnings, 30%"]
   ];
   var EX112A = 125000;
+  // Limits for tax year 2026-27 that many tools share (exported as TB.tax.L). Check a tool's own sources before
+  // relying on one. stdNew and rebateNew are this year's entry in YEARS (one source). The old-regime rebate (87A, now
+  // 156): up to rebateOldMax on taxable income up to rebateOld.
+  var LIM = {
+    stdNew: YEARS[YEAR].std, stdOld: 50000, c80: 150000, nps1b: 50000, d80: 25000, d80Senior: 50000, checkup: 5000,
+    home24b: 200000, hpLoss: 200000, ltcgExempt: EX112A, tta: 10000, ttb: 50000, rebateNew: YEARS[YEAR].rebateUpto, rebateOld: 5e5,
+    rebateOldMax: 12500, enpsNew: 0.14, enpsOld: 0.1, retireCap: 750000, giftFree: 50000, meal: 200, cess: 0.04
+  };
   var pos = function (x) { return Math.max(0, +x || 0); };
 
   function core(o, rg, Y, age, res, normal, sp) {
@@ -105,8 +113,8 @@
         // Not against tax at special rates. Just above the limit, tax can't exceed the income over it.
         if (ti <= Y.rebateUpto) rebate = Math.min(slabT, Y.rebateMax);
         else if (pre > ti - Y.rebateUpto) rebate = Math.min(slabT, pre - (ti - Y.rebateUpto));
-      } else if (ti <= 5e5) {
-        rebate = Math.min(12500, pre - tx.ltcg112a - tx.vda); // not on crypto (VDA) tax
+      } else if (ti <= LIM.rebateOld) {
+        rebate = Math.min(LIM.rebateOldMax, pre - tx.ltcg112a - tx.vda); // not on crypto (VDA) tax
       }
     }
     var slabA = Math.max(0, slabT - rebate);
@@ -125,7 +133,7 @@
     var year = chosen(o.year), Y = YEARS[year];
     var age = +o.age || 0, res = o.resident !== false;
     var salary = pos(o.salary);
-    var std = o.std != null ? Math.min(pos(o.std), salary) : Math.min(salary, rg === "new" ? Y.std : 50000);
+    var std = o.std != null ? Math.min(pos(o.std), salary) : Math.min(salary, rg === "new" ? Y.std : LIM.stdOld);
     // A loss from house property comes off other income only in the old regime, up to ₹2 lakh a year.
     var hp = +o.hp || 0, hpUsed = hp < 0 ? (rg === "old" ? Math.max(hp, -2e5) : 0) : hp;
     var other = pos(o.other) + pos(o.div);
@@ -248,13 +256,7 @@
     YEAR: YEAR, YEARS: Object.keys(YEARS), total: total, compute: compute, both: both, marginal: marginal,
     slabsFor: slabsFor, npsOwn: npsOwn, rebateFor: function (y) { var Y = YEARS[chosen(y)]; return { upto: Y.rebateUpto, max: Y.rebateMax }; },
     stdFor: function (y) { return YEARS[chosen(y)].std; }, reliefEnd: reliefEnd, num: num, parse: parse, SPECIAL: SPECIAL.map(function (s) { return { key: s[0], rate: s[1], label: s[5] }; }),
-    // Limits for tax year 2026-27 that many tools share. Check a tool's own sources before relying on one.
-    L: {
-      stdNew: 75000, stdOld: 50000, c80: 150000, nps1b: 50000, d80: 25000, d80Senior: 50000, checkup: 5000,
-      home24b: 200000, hpLoss: 200000, ltcgExempt: EX112A, tta: 10000, ttb: 50000, rebateNew: 12e5, rebateOld: 5e5,
-      rebateOldMax: 12500, // the old-regime rebate (87A, now 156) up to rebateOld; baseTax() and core() hold it too
-      enpsNew: 0.14, enpsOld: 0.1, retireCap: 750000, giftFree: 50000, meal: 200, cess: 0.04
-    }
+    L: LIM // limits for 2026-27 that many tools share (above)
   };
   TB.totalTax = total;
 })();

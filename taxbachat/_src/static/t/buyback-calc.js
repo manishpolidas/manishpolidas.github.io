@@ -4,14 +4,16 @@
   var T = TB.T, Q = TB.eq;
   var START = "2026-04-01";   // buybacks from this date are capital gains (section 69 of the Income-tax Act, 2025, as substituted)
 
-  // Tax on a gain: long-term 12.5% over what is left of the ₹1.25 lakh, short-term 20%, then 4% cess.
+  // Tax on a gain: long-term at the 112A rate over what is left of the yearly exemption, short-term at the 111A rate,
+  // then cess. Rates, exemption and cess from tax.js (Q.SP, Q.EXEMPT, TB.tax.L.cess).
+  var CESS = TB.tax.L.cess;
   function taxOn(gain, long, othLT) {
-    var free = 0, taxable = 0, rate = long ? 0.125 : 0.2;
+    var free = 0, taxable = 0, rate = long ? Q.SP.ltcg112a : Q.SP.stcg111a;
     if (gain > 0) {
       if (long) { free = Math.min(gain, Math.max(0, Q.EXEMPT - Q.pos(othLT))); taxable = gain - free; }
       else taxable = gain;
     }
-    var base = taxable * rate, cess = base * 0.04;
+    var base = taxable * rate, cess = base * CESS;
     return { gain: gain, free: free, taxable: taxable, rate: rate, base: base, cess: cess, tax: Math.round(base + cess) };
   }
 
@@ -37,7 +39,7 @@
       var long = Q.isLong(v.pd, v.bd, 12), held = Q.held(v.pd, v.bd);
       var proceeds = acc * v.bpx, cost = acc * v.cps, gain = proceeds - cost;
       var t = taxOn(gain, long, v.oth_lt), net = proceeds - t.tax;
-      var left = v.tn - acc, label = long ? "Long-term, 12.5% over ₹1.25 lakh" : "Short-term, 20%";
+      var left = v.tn - acc, label = long ? "Long-term, " + Q.pc(Q.SP.ltcg112a) + " over " + Q.exL() : "Short-term, " + Q.pc(Q.SP.stcg111a);
 
       var verdict, sub = [];
       if (gain < 0) {
@@ -49,23 +51,23 @@
         sub.push("That is " + T.pct(t.tax / gain, 1) + " of the " + T.money(gain) + " you gained.");
       } else {
         verdict = "<em>No tax</em> on this buyback";
-        sub.push(gain === 0 ? "The buyback price equals your cost." : "A long-term gain within the ₹1.25 lakh a year that is tax-free for listed shares and equity funds.");
+        sub.push(gain === 0 ? "The buyback price equals your cost." : "A long-term gain within the " + Q.exL() + " a year that is tax-free for listed shares and equity funds.");
       }
       sub.push("Held " + held + ": " + (long ? "long-term" : "short-term") + ".");
       if (left > 0) sub.push(left + " of your tendered shares were not accepted and stay with you.");
       sub = sub.join(" ");
 
       var rows = [["Money received from the buyback", proceeds], ["What these shares cost you", -cost], ["Gain or loss", gain]];
-      if (t.free) rows.push(["Of which tax-free, up to ₹1.25 lakh a year", -t.free]);
-      rows.push(["Tax with 4% cess", t.tax], ["Net money in your hand", net]);
+      if (t.free) rows.push(["Of which tax-free, up to " + Q.exL() + " a year", -t.free]);
+      rows.push(["Tax with " + Q.pc(CESS) + " cess", t.tax], ["Net money in your hand", net]);
 
       var work = [
         ["Money received", acc + " accepted shares × " + T.money(v.bpx), proceeds],
         ["Cost", acc + " × " + T.money(v.cps), -cost],
         ["Gain or loss", "Held " + held + " from " + Q.words(v.pd) + " to " + Q.words(v.bd) + ": " + (long ? "long-term (more than 12 months)" : "short-term (12 months or less)"), gain]
       ];
-      if (gain > 0 && long) work.push(["Tax-free part", "The ₹1,25,000 a year for long-term gains on listed shares and equity funds is shared with " + T.money(Q.pos(v.oth_lt)) + " of other gains you entered", -t.free]);
-      if (gain > 0) work.push(["Tax at " + Q.rate(t.rate), T.money(t.taxable) + " × " + Q.rate(t.rate), t.base], ["Cess at 4%", "On the tax", t.cess]);
+      if (gain > 0 && long) work.push(["Tax-free part", "The " + T.money(Q.EXEMPT) + " a year for long-term gains on listed shares and equity funds is shared with " + T.money(Q.pos(v.oth_lt)) + " of other gains you entered", -t.free]);
+      if (gain > 0) work.push(["Tax at " + Q.rate(t.rate), T.money(t.taxable) + " × " + Q.rate(t.rate), t.base], ["Cess at " + Q.pc(CESS), "On the tax", t.cess]);
       work.push(["Net money", "Money received less tax", net]);
 
       var hint = [], n = { gain: gain, long: long ? 1 : 0, tax: t.tax, net: net, free: t.free, taxable: t.taxable, loss: gain < 0 ? -gain : 0, left: left };
@@ -85,7 +87,7 @@
       }
       if (gain < 0) hint.push("A loss can lower tax on other gains: see the tax-loss harvesting calculator linked below.");
       if (hint.length) out.hint = hint.join("<br>");
-      out.notes = ["Surcharge and the unused basic exemption are not included; they matter only at high or very low incomes. STT and other charges on the buyback are not deducted. Rates as on this site for 2026-27: 20% short-term, 12.5% long-term over ₹1.25 lakh a year."];
+      out.notes = ["Surcharge and the unused basic exemption are not included; they matter only at high or very low incomes. STT and other charges on the buyback are not deducted. Rates as on this site for 2026-27: " + Q.pc(Q.SP.stcg111a) + " short-term, " + Q.pc(Q.SP.ltcg112a) + " long-term over " + Q.exL() + " a year."];
       out.csv = [["Shares accepted", "Buyback price", "Cost a share", "Held", "Gain or loss", "Tax", "Net money"],
         [acc, v.bpx, v.cps, held, Math.round(gain), t.tax, Math.round(net)]];
       out.share = "Tax on my share buyback: " + T.money(t.tax) + " on a " + (gain < 0 ? "loss" : "gain") + " of " + T.money(Math.abs(gain)) + ".";

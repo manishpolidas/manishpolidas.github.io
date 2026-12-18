@@ -61,7 +61,7 @@
         if (room <= 0.5) return;
         var a = Math.min(p.ug, room), frac = a / p.ug, cost = p.vl * frac * pct;
         room -= a;
-        harvest.push({ p: p, a: a, frac: frac, cost: cost, later: a * 0.125 * 1.04 });
+        harvest.push({ p: p, a: a, frac: frac, cost: cost, later: a * Q.SP.ltcg112a * (1 + TB.tax.L.cess) });
         cur = add(cur, "lt112a", a);
       });
       var finalTax = taxOf(cur);
@@ -77,11 +77,11 @@
       else if (booked > 0) verdict = "You can book <em>" + T.money(booked) + "</em> of long-term gains tax-free";
       else verdict = "No harvest worth doing this year";
       if (saved > 0.5) sub.push("Trading costs of about " + T.money(costLoss) + " bring the net saving to " + T.money(saved - costLoss) + ".");
-      if (booked > 0) sub.push("Booking " + T.money(booked) + " of long-term gains uses the ₹1.25 lakh free limit and raises your cost, which could cut a later tax bill by up to " + T.money(later) + ".");
+      if (booked > 0) sub.push("Booking " + T.money(booked) + " of long-term gains uses the " + Q.exL() + " free limit and raises your cost, which could cut a later tax bill by up to " + T.money(later) + ".");
       if (verdict.indexOf("No harvest") === 0) {
         if (!losers.length && !gains.length) sub.push("None of your holdings shows a loss, and none is a long-term gain on listed shares or equity funds.");
         else if (skipped.some(function (x) { return x.why === "cost"; })) sub.push("Selling would cost more than it saves.");
-        else if (nb.lt112a >= Q.EXEMPT) sub.push("You have already used the ₹1.25 lakh free limit, and no loss would save tax this year.");
+        else if (nb.lt112a >= Q.EXEMPT) sub.push("You have already used the " + Q.exL() + " free limit, and no loss would save tax this year.");
         else sub.push("Booking your losses would save no tax this year.");
       }
 
@@ -102,7 +102,7 @@
 
       var rows = [["Tax on your gains so far", gainsTax], ["Tax on them after the plan", afterGains], ["Tax saved this year", saved]];
       if (costLoss || costGain) rows.push(["Estimated cost of selling and buying back", costLoss + costGain]);
-      if (booked) rows.push(["Long-term gains booked within the ₹1.25 lakh limit", booked], ["Possible saving on a later sale", later]);
+      if (booked) rows.push(["Long-term gains booked within the " + Q.exL() + " limit", booked], ["Possible saving on a later sale", later]);
       var cf = cfAfter.cfST + cfAfter.cfLT, cf0 = cfNow.cfST + cfNow.cfLT;
       if (cf > cf0 + 0.5 || cf > 0.5) rows.push(["Losses carried forward after the plan", cf]);
 
@@ -114,7 +114,7 @@
       var work = [["Gains so far", "Short-term shares and funds " + T.money(rest.g.st111a) + ", long-term " + T.money(rest.g.lt112a) + (rest.g.stSlab || rest.g.lt112 ? ", other " + T.money(rest.g.stSlab + rest.g.lt112) : ""), rest.g.st111a + rest.g.lt112a + rest.g.stSlab + rest.g.lt112],
         ["Tax on them now", "Losses brought forward are set off first, then the free limit and the rates are applied on top of your other income", gainsTax]];
       plan.forEach(function (x) { work.push(["Book " + TB.esc(x.p.name), "Loss of " + T.money(x.a) + " (" + WHAT[x.p.b] + "). " + (x.p.ug < 0 ? "A short-term loss meets any gain; a long-term loss only long-term gains." : ""), x.save]); });
-      work.push(["Room left in the ₹1.25 lakh free limit", "₹1,25,000 less long-term gains on listed shares and equity funds after the losses", Q.pos(Q.EXEMPT - Math.max(0, nb.lt112a))]);
+      work.push(["Room left in the " + Q.exL() + " free limit", T.money(Q.EXEMPT) + " less long-term gains on listed shares and equity funds after the losses", Q.pos(Q.EXEMPT - Math.max(0, nb.lt112a))]);
       harvest.forEach(function (x) { work.push(["Book a gain on " + TB.esc(x.p.name), "Up to the room left; tax now is nil, and your cost for next time goes up by the same amount", x.a]); });
       work.push(["Tax on your gains after the plan", "", afterGains]);
 

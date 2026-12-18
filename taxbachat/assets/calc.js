@@ -9,25 +9,33 @@
   ids.forEach(function (id) { F[id] = document.getElementById(id); });
   var state = { age: 0, emp: "pvt", city: "big", parsen: "no" };
 
+  // A field holds a figure (0 included), not blank and not something the parser can't read.
+  function given(el) { var info = {}; TB.tax.parse(el.value, { info: info }); return el.value.trim() !== "" && !info.bad; }
   function read() {
     var v = {};
     ids.forEach(function (id) { v[id] = num(F[id].value); });
+    v.basicGiven = given(F.basic);   // a typed 0 is 0: no HRA exemption, no employer NPS room
     return v;
   }
+  // Basic pay: as typed, 0 included; blank (or not passed) is half the salary.
+  function basicOf(v) { return v.basicGiven || v.basic ? v.basic : Math.round(v.gross * 0.5); }
   function compute(v, st) {
     st = st || state;
     var age = st.age;
     var hasSalary = v.gross > 0;
-    var basic = v.basic || Math.round(v.gross * 0.5);
+    var basic = basicOf(v);
     var npsNew = Math.min(v.enps, Math.round(basic * 0.14));
     var npsOld = Math.min(v.enps, Math.round(basic * (st.emp === "govt" ? 0.14 : 0.1)));
     var hraEx = Math.max(0, Math.min(v.hra, Math.max(0, v.rent - basic * 0.1), basic * (st.city === "big" ? 0.5 : 0.4)));
+    // Your own NPS over ₹50,000 counts under 80CCD(1), up to 10% of basic, inside the 80C limit (TB.tax.npsOwn).
+    var nps = TB.tax.npsOwn(v.nps1b, basic * 0.1, v.c80);
     var oldDed = {
       "Standard deduction": hasSalary ? Math.min(50000, v.gross) : 0,
       "Professional tax": Math.min(v.pt, 2500),
       "HRA exemption": Math.round(hraEx),
       "80C": Math.min(v.c80, 150000),
-      "NPS, 80CCD(1B)": Math.min(v.nps1b, 50000),
+      "NPS, 80CCD(1B)": nps.b1,
+      "NPS over ₹50,000, 80CCD(1), within the 80C limit": Math.round(nps.ccd1In),
       "Health insurance, 80D (you and family)": Math.min(v.d80, age >= 60 ? 50000 : 25000),
       "Health insurance, 80D (parents)": Math.min(v.d80p || 0, st.parsen === "yes" ? 50000 : 25000),
       "Leave travel allowance": v.lta || 0,
@@ -130,7 +138,7 @@
   // The page address with what is typed, as the other calculators' "Copy link" builds it.
   function shareLink() {
     var p = [];
-    ids.forEach(function (id) { var n = num(F[id].value); if (F[id].value.trim() !== "" && n) p.push((id === "gross" ? "salary" : id) + "=" + n); });
+    ids.forEach(function (id) { var n = num(F[id].value); if (n || id === "basic" && given(F[id])) p.push((id === "gross" ? "salary" : id) + "=" + n); });
     ["age", "emp", "city", "parsen"].forEach(function (k) {
       var d = document.querySelector('[data-seg="' + k + '"] button');
       if (d && String(state[k]) !== d.getAttribute("data-v")) p.push(k + "=" + encodeURIComponent(state[k]));
@@ -145,7 +153,7 @@
   TB.whatifCalc = function (v, st, id) {
     var W = TB.whatifUI, w = {}, k;
     for (k in v) w[k] = v[k];
-    var basic = v.basic || Math.round(v.gross * 0.5);
+    var basic = basicOf(v);
     var d80Lim = st.age >= 60 ? 50000 : 25000;
     var want = {};
     if (id === "c80" || id === "combo") want.c80 = Math.max(v.c80, 150000);
@@ -210,7 +218,8 @@
     F[id].addEventListener("input", render);
     F[id].addEventListener("blur", function () {
       var n = num(F[id].value);
-      F[id].value = n ? n.toLocaleString("en-IN") : "";
+      // A typed 0 for basic pay stays 0 (blank means half the salary); elsewhere 0 and blank are the same.
+      F[id].value = n ? n.toLocaleString("en-IN") : id === "basic" && given(F[id]) ? "0" : "";
     });
   });
   $("#reset").addEventListener("click", function (e) {
@@ -233,7 +242,7 @@
     var P = new URLSearchParams(location.search);
     ids.forEach(function (id) {
       var x = id === "gross" ? (P.get("salary") != null ? P.get("salary") : P.get("gross")) : P.get(id);
-      if (x != null && /^\d{1,12}(\.\d+)?$/.test(x.trim()) && +x > 0) F[id].value = Math.round(+x).toLocaleString("en-IN");
+      if (x != null && /^\d{1,12}(\.\d+)?$/.test(x.trim()) && (+x > 0 || id === "basic")) F[id].value = Math.round(+x).toLocaleString("en-IN");
     });
     ["age", "emp", "city", "parsen"].forEach(function (k) {
       var x = P.get(k);

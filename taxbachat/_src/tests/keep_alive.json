@@ -1,0 +1,246 @@
+{
+ "page": "ppf-ssy-keep-alive-checker/",
+ "fn": "ppf-ssy-keep-alive-checker",
+ "today": "2026-12-18",
+ "cases": [
+  {
+   "name": "Nothing ticked: empty, asks to tick a scheme",
+   "in": {
+    "ppf": false,
+    "ssy": false
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~Tick PPF or Sukanya"
+   }
+  },
+  {
+   "name": "0 years missed in both: nothing to revive; minimums ₹500 PPF and ₹250 Sukanya; 18 Dec 2026 to 31 Mar 2027 is 13+31+28+31 = 103 days",
+   "in": {
+    "ppf": true,
+    "ppf_miss": 0,
+    "ssy": true,
+    "ssy_miss": 0,
+    "ssy_yrs": 3
+   },
+   "expect": {
+    "n.ppf_min": 500,
+    "n.ppf_arrears": 0,
+    "n.ppf_fee": 0,
+    "n.ppf_revive": 0,
+    "n.ssy_min": 250,
+    "n.ssy_revive": 0,
+    "n.ssy_total": 250,
+    "n.days": 103,
+    "sub": "~Nothing to revive",
+    "verdict": "~31 March 2027"
+   }
+  },
+  {
+   "name": "PPF 1 year missed: arrears 1 × ₹500 = ₹500; ₹50 fee shown but no total (once or per year unclear in para 6(2)); hedged",
+   "in": {
+    "ppf": true,
+    "ppf_miss": 1
+   },
+   "expect": {
+    "n.ppf_arrears": 500,
+    "n.ppf_fee": 50,
+    "n.ppf_revive": null,
+    "hint": "~Check with your post office or bank",
+    "rows": "~Ask your post office or bank"
+   }
+  },
+  {
+   "name": "PPF 3 years missed: arrears 3 × ₹500 = ₹1,500; still no PPF total",
+   "in": {
+    "ppf": true,
+    "ppf_miss": 3
+   },
+   "expect": {
+    "n.ppf_arrears": 1500,
+    "n.ppf_min": 500,
+    "n.ppf_revive": null,
+    "verdict": "~₹1,500 of missed deposits"
+   }
+  },
+  {
+   "name": "Sukanya 1 year missed, opened 5 years ago: 1 × ₹250 + 1 × ₹50 = ₹300 to regularise; + ₹250 this year = ₹550",
+   "in": {
+    "ssy": true,
+    "ssy_miss": 1,
+    "ssy_yrs": 5
+   },
+   "expect": {
+    "n.ssy_arrears": 250,
+    "n.ssy_penalty": 50,
+    "n.ssy_revive": 300,
+    "n.ssy_total": 550,
+    "n.ssy_ok": 1
+   }
+  },
+  {
+   "name": "Sukanya 2 years missed, opened 6 years ago: 2 × ₹250 + 2 × ₹50 = ₹600; + ₹250 = ₹850",
+   "in": {
+    "ssy": true,
+    "ssy_miss": 2,
+    "ssy_yrs": 6
+   },
+   "expect": {
+    "n.ssy_arrears": 500,
+    "n.ssy_penalty": 100,
+    "n.ssy_revive": 600,
+    "n.ssy_total": 850,
+    "verdict": "~₹850"
+   }
+  },
+  {
+   "name": "Sukanya at 14 full years (15 not completed): still regularisable, 1 missed = ₹300, total ₹550",
+   "in": {
+    "ssy": true,
+    "ssy_miss": 1,
+    "ssy_yrs": 14
+   },
+   "expect": {
+    "n.ssy_ok": 1,
+    "n.ssy_revive": 300,
+    "n.ssy_total": 550
+   }
+  },
+  {
+   "name": "Sukanya at 15 full years with 2 missed: past the 15-year period, can't be regularised; no figure, nothing to deposit",
+   "in": {
+    "ssy": true,
+    "ssy_miss": 2,
+    "ssy_yrs": 15
+   },
+   "expect": {
+    "n.ssy_ok": 0,
+    "n.ssy_revive": null,
+    "n.ssy_total": 0,
+    "n.ssy_min": 0,
+    "verdict": "~can’t be regularised"
+   }
+  },
+  {
+   "name": "Sukanya at 18 full years with 0 missed: nothing due, deposits have ended",
+   "in": {
+    "ssy": true,
+    "ssy_miss": 0,
+    "ssy_yrs": 18
+   },
+   "expect": {
+    "n.ssy_ok": 1,
+    "n.ssy_total": 0,
+    "verdict": "~nothing due"
+   }
+  },
+  {
+   "name": "Invalid: PPF years missed -1 rejected",
+   "in": {
+    "ppf": true,
+    "ppf_miss": -1
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~whole number from 0 to 15"
+   }
+  },
+  {
+   "name": "Invalid: PPF years missed 2.5 rejected",
+   "in": {
+    "ppf": true,
+    "ppf_miss": 2.5
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~whole number"
+   }
+  },
+  {
+   "name": "Invalid: PPF years missed 16 rejected (above 15)",
+   "in": {
+    "ppf": true,
+    "ppf_miss": 16
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Invalid: Sukanya 3 missed but opened 2 full years ago",
+   "in": {
+    "ssy": true,
+    "ssy_miss": 3,
+    "ssy_yrs": 2
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~can’t be more than"
+   }
+  },
+  {
+   "name": "Invalid: Sukanya missed year with no years since opening entered",
+   "in": {
+    "ssy": true,
+    "ssy_miss": 1
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~full years since the account was opened"
+   }
+  },
+  {
+   "name": "Invalid: Sukanya years since opening 22 rejected",
+   "in": {
+    "ssy": true,
+    "ssy_miss": 0,
+    "ssy_yrs": 22
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Reminder: one calendar event on 31 March 2027 with both schemes",
+   "in": {
+    "ppf": true,
+    "ppf_miss": 0,
+    "ssy": true,
+    "ssy_miss": 0,
+    "ssy_yrs": 1
+   },
+   "expect": {
+    "ics.0.iso": "2027-03-31",
+    "ics.0.slug": "ppf-ssy-keep-alive-checker",
+    "ics.0.line": "~at least ₹500 into PPF and at least ₹250 into Sukanya",
+    "html": "~Add a 31 March reminder"
+   }
+  },
+  {
+   "name": "On 31 March 2027 itself: 0 days, 'That is today.'",
+   "in": {
+    "ppf": true,
+    "ppf_miss": 0
+   },
+   "expect": {
+    "n.days": 0,
+    "sub": "~That is today.",
+    "verdict": "~31 March 2027"
+   },
+   "today": "2027-03-31"
+  },
+  {
+   "name": "On 2 April 2027 the deadline moves to 31 March 2028: 28+31+30+31+31+30+31+30+31+31+29+31 = 364 days",
+   "in": {
+    "ppf": true,
+    "ppf_miss": 0
+   },
+   "expect": {
+    "n.days": 364,
+    "verdict": "~31 March 2028",
+    "rows": "~minimum for 2027-28"
+   },
+   "today": "2027-04-02"
+  }
+ ]
+}

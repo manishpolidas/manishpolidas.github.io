@@ -161,3 +161,9 @@ Also built: the 8-step salary tax planner (pro-*), Fill from your documents, Sen
 - Built: proof tracker on payroll-investment-declaration (tick each declared item's proof; extra tax and extra monthly TDS if unproven, from the page's own engine; new-regime items show "no effect"; unproven first, "x of n"; employer proof date with days left or "date passed: claim it in your return"; landlord PAN flag above ₹1 lakh rent; saved in this browser, cleared by Reset).
 - Built: return-routes-2025-26 (filed or not, need a change, any date: belated open to 31 Dec 2026 with the late fee; after that, updated return and filing after condonation; revised to 31 Mar 2027 with the repo's hedged fee note; then updated return). Dates from config.DEADLINES with build checks; linked from the belated and revised pages and the deadline card.
 - Rejected: shared "try an example" button (thin evidence, many files).
+
+### Round 25 (2026-12-18)
+- No bug found in tax.js. Added 19 boundary tests, each checked by an independent slab calculation: new-regime rebate marginal relief (₹12,75,001 → ₹1; ₹13,00,000 → ₹26,000; ₹13,50,000 → ₹74,100); old-regime ₹5 lakh cliff (₹5,50,001 → ₹13,000); senior and super-senior old slabs at ages 59/60/79/80 and non-resident at 70; surcharge marginal relief at ₹50 lakh (old and new); new-regime 25% surcharge cap at ₹5 crore; old 37% band; 2024-25 ₹7 lakh rebate relief. Copied key cases into old-vs-new and salary-page tests.
+- Income tax page now explains the new-regime relief above ₹12 lakh and the old-regime ₹5 lakh cliff.
+- Year label "Tax year X" added to results that used the header year without naming it (8 tools seen); tax.js counts fallbacks (TB.tyc), no figure changed.
+- Deferred: small-savings minimum-deposit card (PPF/SSY/NPS minimums and penalties not sourced in the repo).

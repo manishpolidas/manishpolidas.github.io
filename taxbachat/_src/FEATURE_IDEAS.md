@@ -275,3 +275,12 @@ Also built: the 8-step salary tax planner (pro-*), Fill from your documents, Sen
 - Empty states: all 15 most-used calculators already showed a hint; gratuity and NPS now update the hint after the first field. tests/empty_states.js guards it.
 - New tests: share_recent.js, home_continue.js, empty_states.js.
 - USER RULE from now on: at least 5 features per round, built in parallel.
+
+### Round 43 (2026-12-18) — 5 features in parallel
+1. "What next" links under results (generic `next=` tool field, build-checked slugs): gratuity, leave encashment, EPF, PPF, NPS, HRA (+ Hindi), home-loan tax.
+2. Accessibility: role="status" on all calculator result panels; "Skip to calculator" link; visible focus outlines ≥5:1 in all 4 looks (inputs no longer lose their outline); reduced motion turns off transitions, animations and smooth scrolling.
+3. Guides without a calculator: "Related tools" line on the 6 skip-list guides; build fails if a guide links to itself or to nothing.
+4. Advance tax: "No advance tax needed" under ₹10,000; shortfall note links to interest-234-calculator with the user's figures.
+5. Size budgets (raw and gzip, +10%) on the 12 largest pages and big assets (tests/page_budgets.js; --update to regenerate).
+- Possible unused scripts (heuristic, unverified): itax-lib.js on income-tax-calculator; care-common.js on education-loan-80e; nri-status.js on 4 NRI tools. Next round: confirm and remove if unused.
+- Skipped from the scout list: share links for gratuity/PPF etc. (already present via tools.js) and a regime explainer (old-vs-new already explains why a regime wins).

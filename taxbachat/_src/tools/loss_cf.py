@@ -4,7 +4,7 @@ on the site's other pages), VERIFY.md row 2 for the house property cap and the n
 the late-return exception for house property loss are shown hedged: not confirmed from an official page when written.
 Script: static/t/loss-cf.js. Rows are saved in this browser only by the shared autosave in tools.js. See _src/TOOLS.md."""
 
-VERIFIED = "2026-12-17"
+VERIFIED = "2026-12-18"
 
 TYPES = [("hp", "House property loss"),
          ("biz", "Business loss (non-speculative, including F&O)"),
@@ -40,7 +40,9 @@ def tools(ui):
                  + fld("i_oth", "Other sources", "Interest, dividends and the like", "0"))
             + fs("The year", seg("regime", "Regime", [("new", "New"), ("old", "Old")], "House property loss against other income needs the old regime", p="regime")
                  + sel("cy", "Current tax year", CUR_YEARS, pick="")))
-    srcs = [("Income-tax Act, 2025 as amended (Income Tax Department, PDF)",
+    srcs = [("Which ITR applies: ITR-3 help, section 24(b) in the new regime (e-filing portal)",
+             "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-3"),
+            ("Income-tax Act, 2025 as amended (Income Tax Department, PDF)",
              "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
             ("Set-off and carry forward of losses: FAQ (e-filing portal)",
              "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/set-offcarry-forward-losses")]
@@ -72,7 +74,7 @@ def tools(ui):
                "Your returns and the Act decide the real position.",
         sections=[
             ("What each loss can be set off against", ui.table(["Loss", "This year's loss", "Brought forward", "Years"], [
-                ["House property", "House property income, then up to ₹2 lakh against other heads in the old regime only; in the new regime, none against other heads",
+                ["House property", "House property income, then up to ₹2 lakh against other heads in the old regime only; in the new regime, none against other heads and no carry forward",
                  "House property income only", "8"],
                 ["Business (non-speculative)", "Any head except salary", "Business income only", "8"],
                 ["Speculation business", "Speculation profit only", "Speculation profit only", "4 (unconfirmed)"],
@@ -83,7 +85,9 @@ def tools(ui):
                 "A loss is carried forward only if the return for that year was filed by the due date. Under the 1961 Act a house property loss was "
                 "the exception; this page treats it the same way and flags it, as the 2025 Act position is not confirmed here.",
                 "The speculation period of 4 years matches the 1961 Act and the rest of this site; it is shown as unconfirmed for the 2025 Act.",
-                "The new regime: a house property loss cannot reduce other income, and interest on a home you live in is not deductible there at all.",
+                "The new regime: a house property loss cannot be set off against any other head and cannot be carried forward, as the e-filing portal's ITR help says; "
+                "interest on a home you live in is not deductible there at all. Whether a loss brought forward from an old-regime year can still be used "
+                "is not stated there, so the page flags it.",
                 "Capital loss on shares can never reduce salary or other income. See the " + ui.tool("tax-loss-harvesting-calculator", "tax-loss harvesting calculator") + ".",
             ])),
             ("Related calculators", ui.bullets([

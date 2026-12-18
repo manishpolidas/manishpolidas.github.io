@@ -1,5 +1,5 @@
 /* Loss carry-forward register. Pure core: TB.lossCF(input). This year's own losses are set off first (house property up to
-   ₹2 lakh against other heads, old regime only; business loss against any head but salary), then brought-forward losses,
+   ₹2 lakh against other heads, old regime only; in the new regime none, and no carry forward, per the e-filing portal's ITR help; business loss against any head but salary), then brought-forward losses,
    oldest first, each only against the heads the Act allows. A loss can be used in the LIFE tax years after its own year.
    Speculation: 4 years, unconfirmed for the 2025 Act. A late return stops carry forward, except house property (1961 Act
    section 80; unconfirmed for the 2025 Act, so flagged). Rows are kept in this browser by the shared autosave. */
@@ -46,6 +46,7 @@
     cur.concat(bf).forEach(function (it) {
       if (it.status) return;
       var lastYr = cy === y0(it.last);
+      if (it.left && it.y === cy && it.typ === "hp" && !old) { it.status = "newreg"; it.lost = it.left; it.left = 0; it.note = "New regime: cannot be set off against other heads or carried forward; the rest is lost."; return; }
       if (it.left && it.y === cy && !it.ot && it.typ !== "hp") { it.status = "late"; it.lost = it.left; it.left = 0; it.note = "Set off what this year allows; the rest cannot be carried forward if the return is filed late."; return; }
       if (it.left && lastYr) { it.status = "lapses"; it.lost = it.left; it.left = 0; it.note = cy ? "This is the last year to use it; the rest lapses after " + it.last + "." : ""; return; }
       it.status = it.left ? "carried" : "used";
@@ -54,7 +55,8 @@
     var tot = { setoff: 0, carried: 0, lapsed: 0 };
     items.forEach(function (it) { tot.setoff += it.used; tot.carried += it.left; tot.lapsed += it.lost || 0; });
     // Warnings
-    if (items.some(function (it) { return it.typ === "hp" && it.y === cy; }) && !old) warn.push("New regime: a house property loss cannot be set off against salary or other heads; it can reduce house property income only, and the rest is carried forward. A loss on a home you live in does not arise in the new regime, as its interest is not deductible.");
+    if (items.some(function (it) { return it.typ === "hp" && it.y === cy; }) && !old) warn.push("New regime: a house property loss cannot be set off against any other head and cannot be carried forward, as the e-filing portal's ITR help says. Only house property income of the same year absorbs it; the rest is lost. A loss on a home you live in does not arise in the new regime, as its interest is not deductible.");
+    if (!old && bf.some(function (it) { return it.typ === "hp" && it.status !== "expired"; })) warn.push("New regime: the portal's page does not say whether a house property loss brought forward from an old-regime year can still be used. This page sets it off against house property income only; check before relying on it.");
     if (old && cur.some(function (it) { return it.typ === "hp" && it.left; }) && cap.v <= 0) warn.push("Old regime: only ₹2 lakh of house property loss can reduce other income in a year; the rest carries forward against house property income.");
     if (items.some(function (it) { return it.typ === "hp" && !it.ot; })) warn.push("A house property loss in a late return: under the 1961 Act it could still be carried forward. This page assumes the same under the 2025 Act; that is not confirmed here, so check before relying on it.");
     if (items.some(function (it) { return it.typ === "spec"; })) warn.push("Speculation loss: 4 years of carry forward is the 1961 Act rule; not confirmed for the 2025 Act here.");
@@ -66,7 +68,7 @@
   }
   TB.lossCF = compute;
 
-  var STAT = { used: "Set off in full", carried: "Carried forward", lapses: "Lapses after this year", expired: "Expired", late: "Lost: late return", future: "Left out" };
+  var STAT = { used: "Set off in full", carried: "Carried forward", lapses: "Lapses after this year", expired: "Expired", late: "Lost: late return", newreg: "Lost: new regime", future: "Left out" };
   TB.tool({
     calc: function (v) {
       var rows = T.list(v, "lc").map(function (r) { return { yr: r.yr, typ: r.typ, amt: r.amt, ot: r.ot }; });

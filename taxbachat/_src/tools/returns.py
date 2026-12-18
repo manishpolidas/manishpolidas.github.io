@@ -223,7 +223,7 @@ def tools(ui):
                 ["What", "On time", "Filed late"],
                 [["Old regime (no business income)", "Choose it in the return", "Not allowed: new regime only"],
                  ["Business and capital losses", "Carry forward up to eight years", "Not carried forward"],
-                 ["Loss on a let-out house", "Carries forward", "Still carries forward"],
+                 ["Loss on a let-out house", "Carries forward in the old regime; not in the new", "Old regime: still carries forward; new regime: never carried forward"],
                  ["Interest on a refund", "From 1 April", "From the day you file"],
                  ["Fee", "None", "₹1,000 or ₹5,000"]])),
             ("Worked example", "<p>Arun’s total income for 2025-26 is ₹12 lakh and he still owes ₹40,000 after TDS. He files on "

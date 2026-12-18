@@ -73,6 +73,7 @@ def tools(ui):
 
     gratuity = dict(
         slug="gratuity-calculator",
+        next=[("full-and-final-settlement-calculator", "Work out your full and final settlement"), ("leave-encashment-calculator", "Leave encashment calculator"), ("old-vs-new", "Old regime or new?")],
         group="salary",
         order=40,
         name="Gratuity calculator",
@@ -158,6 +159,7 @@ def tools(ui):
 
     leave = dict(
         slug="leave-encashment-calculator",
+        next=[("full-and-final-settlement-calculator", "Work out your full and final settlement"), ("gratuity-calculator", "Gratuity calculator")],
         group="salary",
         order=41,
         name="Leave encashment calculator",

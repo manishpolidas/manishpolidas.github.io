@@ -107,6 +107,7 @@ def _ppf(ui):
     ])
     return dict(
         slug="ppf-calculator", rates=True,
+        next=[("tax-saving-plan", "Plan your tax saving"), ("deduction-checker", "Check which deductions you can claim")],
         group="schemes",
         layout="stack",
         order=10,
@@ -238,6 +239,7 @@ def _epf(ui):
     )
     return dict(
         slug="epf-calculator",
+        next=[("epf-withdrawal-tax-calculator", "Tax on an EPF withdrawal"), ("tax-saving-plan", "Plan your tax saving")],
         group="schemes",
         layout="stack",
         also=["salary"],
@@ -402,6 +404,7 @@ def _nps(ui):
     )
     return dict(
         slug="nps-calculator",
+        next=[("tax-saving-plan", "Plan your tax saving"), ("deduction-checker", "Check which deductions you can claim")],
         group="schemes",
         layout="stack",
         also=["salary"],

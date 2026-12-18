@@ -422,6 +422,9 @@
         }).join("");
       }
       slot("tnotes", on && r.notes && r.notes.length, on && r.notes ? r.notes.map(function (n) { return "<p>" + n + "</p>"; }).join("") : "");
+      // "What next" links (build.py next_links): shown only with a result, and not when the result has its own next steps.
+      var nx = $("tnext");
+      if (nx) nx.hidden = !on || !!D.querySelector("#tout .nx:not(#tnext)");
       ["tcopy", "twa", "tlink", "tprint", "tscen"].forEach(function (id) { var b = $(id); if (b) b.disabled = !on; });
       var csv = $("tcsv"); if (csv) csv.hidden = !(on && r.csv);
       var xb = csv && csv.parentNode.querySelector(".xlsxbtn"); if (xb) xb.hidden = csv.hidden;

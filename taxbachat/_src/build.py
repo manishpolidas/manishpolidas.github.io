@@ -1971,7 +1971,7 @@ PINNED = [
 ]
 TOOL_FIELDS = {"slug", "group", "name", "blurb", "h1", "lede", "form", "script", "sources", "verified", "title", "desc",
                "out", "empty", "out_title", "small", "sections", "related", "keywords", "example", "data", "css",
-               "layout", "regime", "also", "scripts", "who", "order", "kind", "assume", "sample", "pre", "ids", "rates"}
+               "layout", "regime", "also", "scripts", "who", "order", "kind", "assume", "sample", "pre", "ids", "rates", "next"}
 
 
 def steps_html(items):
@@ -2226,6 +2226,18 @@ def group_url(g):
     return f'{C.BASE}calculators/{GROUPS[g][1]}/'
 
 
+def next_links(t):
+    """'What next' links under a tool's result, from its optional next=[(slug, label), ...]. Hidden until there is a
+    result (tools.js shows it); every slug must be a calculator in tools.json."""
+    nx = t.get("next") or []
+    for slug, _ in nx:
+        assert slug in UI.HUB_SLUGS and slug != t["slug"], f"{t['slug']}: next names an unknown calculator {slug}"
+    if not nx:
+        return ""
+    return ('<p class="nx" id="tnext" hidden><b>What next:</b> '
+            + " · ".join(f'<a href="{C.BASE}{s}/">{E(l)}</a>' for s, l in nx) + "</p>")
+
+
 def tool_out(t):
     empty = t.get("empty", "Enter your numbers to see the result.")
     small = t.get("small") or ("A guide, not advice: check with a chartered accountant before you act. "
@@ -2239,7 +2251,7 @@ def tool_out(t):
         f'<div id="tx" hidden></div>'
         f'<p class="hint" id="thint" hidden></p>'
         f'<details class="work" id="tworkw" hidden><summary>How we worked it out</summary><ol id="twork"></ol></details>'
-        f'<div class="tnotes" id="tnotes" hidden></div>'
+        f'<div class="tnotes" id="tnotes" hidden></div>{next_links(t)}'
         f'<div class="acts2"><button class="btn" id="tcopy" type="button" disabled>Copy result</button>'
         f'<button class="btn ghost" id="twa" type="button" disabled>{WA}Share on WhatsApp</button></div>'
         f'<p class="tacts"><button class="lnk" id="tlink" type="button" disabled>Copy link</button>'

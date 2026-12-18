@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1b64be">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Weight">
+<title>Weight Gain Tracker</title>
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<style>
+  :root {
+    color-scheme: light;
+    --page: #f9f9f9;
+    --surface: #ffffff;
+    --text: #191919;
+    --text-2: #666666;
+    --grid: #e7e7e7;
+    --axis: #c2c2c2;
+    --border: rgba(11, 11, 11, 0.10);
+    --accent: #1b64be;
+    --accent-hover: #1757ac;
+    --accent-wash: rgba(37, 125, 224, 0.10);
+    --series-1: #257de0;
+    --series-2: #f47230;
+    --good: #0aac23;
+    --good-text: #006c10;
+    --warning: #fbb315;
+    --serious: #f18a59;
+    --critical: #dc3c3d;
+    --radius: 12px;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --page: #0b0b0b;
+      --surface: #191919;
+      --text: #efefef;
+      --text-2: #9c9c9c;
+      --grid: #303030;
+      --axis: #474747;
+      --border: rgba(255, 255, 255, 0.10);
+      --accent-wash: rgba(51, 140, 237, 0.14);
+      --series-1: #338ced;
+      --series-2: #e76624;
+      --good-text: #53c556;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--text);
+    line-height: 1.45;
+    -webkit-text-size-adjust: 100%;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 16px 16px 64px; }
+
+  header.top {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 8px 0 12px;
+  }
+  header.top h1 { font-size: 20px; margin: 0; font-weight: 650; }
+  header.top p { margin: 2px 0 0; color: var(--text-2); font-size: 13px; }
+
+  nav.tabs {
+    display: flex; gap: 4px; padding: 4px; border-radius: 10px;
+    background: var(--surface); border: 1px solid var(--border);
+    position: sticky; top: 8px; z-index: 5; margin-bottom: 16px;
+  }
+  nav.tabs a {
+    flex: 1; text-align: center; padding: 8px 10px; border-radius: 7px;
+    color: var(--text-2); text-decoration: none; font-weight: 600; font-size: 14px;
+  }
+  nav.tabs a[aria-current="page"] { background: var(--accent-wash); color: var(--text); }
+
+  section[data-tab] { display: none; }
+  section[data-tab].active { display: block; }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 16px; margin-bottom: 16px;
+  }
+  .card h2 { font-size: 16px; margin: 0 0 4px; font-weight: 650; }
+  .card .sub { color: var(--text-2); font-size: 13px; margin: 0 0 12px; }
+
+  .grid { display: grid; gap: 16px; }
+  @media (min-width: 720px) { .grid.two { grid-template-columns: 1fr 1fr; } }
+
+  /* Hero + tiles */
+  .hero { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 24px; }
+  .hero .label { color: var(--text-2); font-size: 13px; }
+  .hero .value { font-size: 52px; font-weight: 650; line-height: 1; letter-spacing: -0.5px; }
+  .hero .value small { font-size: 20px; font-weight: 600; color: var(--text-2); margin-left: 4px; }
+  .hero .meta { color: var(--text-2); font-size: 13px; padding-bottom: 4px; }
+
+  .tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 16px; }
+  @media (min-width: 720px) { .tiles { grid-template-columns: repeat(4, 1fr); } }
+  .tile { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+  .tile .label { color: var(--text-2); font-size: 12px; }
+  .tile .value { font-size: 20px; font-weight: 650; margin-top: 2px; }
+  .tile .delta { font-size: 12px; color: var(--text-2); margin-top: 2px; }
+
+  /* Goal meter */
+  .meter { margin-top: 16px; }
+  .meter .row { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-2); margin-bottom: 6px; }
+  .meter .track { height: 8px; border-radius: 99px; background: var(--accent-wash); overflow: hidden; }
+  .meter .fill { height: 100%; border-radius: 99px; background: var(--series-1); width: 0; transition: width .3s; }
+
+  /* Coach */
+  .coach { display: flex; gap: 12px; align-items: flex-start; }
+  .coach .icon {
+    flex: none; width: 28px; height: 28px; border-radius: 50%;
+    display: grid; place-items: center; font-weight: 700; font-size: 15px; color: #fff;
+  }
+  .coach[data-status="good"] .icon { background: var(--good); }
+  .coach[data-status="warning"] .icon { background: var(--warning); color: #0b0b0b; }
+  .coach[data-status="serious"] .icon { background: var(--serious); color: #0b0b0b; }
+  .coach[data-status="info"] .icon { background: var(--accent); }
+  .coach .status-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--text-2); }
+  .coach p { margin: 2px 0 0; }
+
+  /* Forms */
+  form.log { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  form.log .full { grid-column: 1 / -1; }
+  label.field { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--text-2); }
+  input, select, textarea {
+    font: inherit; font-size: 16px; color: var(--text); background: var(--surface);
+    border: 1px solid var(--axis); border-radius: 8px; padding: 9px 10px; width: 100%;
+  }
+  input:focus, select:focus, button:focus-visible, a:focus-visible, svg:focus-visible {
+    outline: 2px solid var(--series-1); outline-offset: 1px;
+  }
+  .btn {
+    font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
+    border: 1px solid transparent; border-radius: 8px; padding: 10px 14px;
+    background: var(--accent); color: #fff;
+  }
+  .btn:hover { background: var(--accent-hover); }
+  .btn.ghost { background: transparent; color: var(--text); border-color: var(--axis); }
+  .btn.ghost:hover { background: var(--accent-wash); }
+  .btn.small { font-size: 13px; padding: 5px 9px; }
+  .btn.danger { background: transparent; color: var(--critical); border-color: var(--critical); }
+  .btn.danger:hover { background: rgba(220, 60, 61, 0.08); }
+  .row-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .hint { font-size: 12px; color: var(--text-2); margin: 8px 0 0; }
+  .toast {
+    position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%) translateY(20px);
+    background: var(--text); color: var(--page); padding: 10px 16px; border-radius: 8px;
+    font-size: 14px; opacity: 0; pointer-events: none; transition: .2s; z-index: 20;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* Chart */
+  .chart-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; padding: 2px; }
+  .seg button {
+    font: inherit; font-size: 13px; font-weight: 600; border: 0; background: transparent;
+    color: var(--text-2); padding: 5px 10px; border-radius: 6px; cursor: pointer;
+  }
+  .seg button[aria-pressed="true"] { background: var(--accent-wash); color: var(--text); }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; color: var(--text-2); margin-bottom: 4px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .key-line { width: 16px; height: 2px; border-radius: 2px; background: var(--series-1); }
+  .key-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--series-2); }
+  .key-ref { width: 16px; height: 0; border-top: 1.5px dashed var(--text-2); }
+  .chart-box { position: relative; }
+  #chart { display: block; width: 100%; height: 280px; touch-action: pan-y; }
+  #chart .grid line { stroke: var(--grid); stroke-width: 1; }
+  #chart .axis-text { fill: var(--text-2); font-size: 11px; font-variant-numeric: tabular-nums; }
+  #chart .baseline { stroke: var(--axis); stroke-width: 1; }
+  #chart .ref { stroke: var(--text-2); stroke-width: 1.5; stroke-dasharray: 6 4; fill: none; }
+  #chart .ref-label { fill: var(--text-2); font-size: 11px; }
+  #chart .trend { stroke: var(--series-1); stroke-width: 2; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+  #chart .dot { fill: var(--series-2); stroke: var(--surface); stroke-width: 2; }
+  #chart .end-label { fill: var(--text); font-size: 12px; font-weight: 600; }
+  #chart .cross { stroke: var(--axis); stroke-width: 1; }
+  #chart .focus-dot { fill: var(--series-2); stroke: var(--surface); stroke-width: 2; }
+  .tooltip {
+    position: absolute; pointer-events: none; background: var(--surface); color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.12); min-width: 150px; display: none;
+  }
+  .tooltip .date { color: var(--text-2); margin-bottom: 4px; }
+  .tooltip .tr { display: flex; align-items: center; gap: 8px; }
+  .tooltip .tr strong { font-variant-numeric: tabular-nums; min-width: 52px; }
+  .tooltip .tr .k { width: 12px; height: 0; border-top: 2px solid; }
+  .tooltip .tr .k.dot { width: 8px; height: 8px; border-radius: 50%; border: 0; background: var(--series-2); }
+  .tooltip .tr .k.ref { border-top: 1.5px dashed var(--text-2); }
+  .tooltip .note { margin-top: 4px; color: var(--text-2); max-width: 220px; }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--grid); vertical-align: middle; }
+  th { font-size: 12px; color: var(--text-2); font-weight: 600; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td.note { color: var(--text-2); max-width: 220px; overflow-wrap: anywhere; }
+  td.date { white-space: nowrap; }
+  td.actions { text-align: right; white-space: nowrap; }
+  .empty { color: var(--text-2); font-size: 14px; padding: 8px 0; }
+
+  /* Plan */
+  .target-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  @media (min-width: 720px) { .target-row { grid-template-columns: repeat(4, 1fr); } }
+  .meal { border-top: 1px solid var(--grid); padding: 12px 0; }
+  .meal:first-of-type { border-top: 0; padding-top: 4px; }
+  .meal-head { display: flex; justify-content: space-between; gap: 8px; font-weight: 650; }
+  .meal-head .num { color: var(--text-2); font-weight: 500; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .meal ul { margin: 6px 0 0; padding: 0; list-style: none; }
+  .meal li { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; padding: 2px 0; }
+  .meal li .num { color: var(--text-2); font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 13px; }
+  .total-bar { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 12px; border-radius: 10px; background: var(--accent-wash); font-weight: 600; margin-top: 8px; }
+  ul.tips { margin: 0; padding-left: 18px; }
+  ul.tips li { margin: 6px 0; }
+  .note-box { border-left: 3px solid var(--axis); padding: 4px 0 4px 12px; color: var(--text-2); font-size: 13px; margin: 12px 0 0; }
+  .assumed { border-left-color: var(--warning); }
+
+  /* Settings */
+  .settings { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .settings .full { grid-column: 1 / -1; }
+  .inline { display: flex; gap: 8px; }
+  .inline > * { flex: 1; }
+
+  @media (max-width: 420px) {
+    .hero .value { font-size: 46px; }
+    td.note, th.note, .trend-col { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Weight gain tracker</h1>
+      <p id="subtitle">Slow, steady gain</p>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Sections">
+    <a href="#track" data-tab-link="track">Track</a>
+    <a href="#plan" data-tab-link="plan">Diet plan</a>
+    <a href="#settings" data-tab-link="settings">Settings</a>
+  </nav>
+
+  <!-- TRACK -->
+  <section data-tab="track">
+    <div class="card">
+      <div class="hero">
+        <div>
+          <div class="label">Trend weight</div>
+          <div class="value" id="heroValue">–</div>
+        </div>
+        <div class="meta" id="heroMeta"></div>
+      </div>
+      <div class="tiles">
+        <div class="tile"><div class="label">Since start</div><div class="value" id="tSince">–</div><div class="delta" id="tSinceSub"></div></div>
+        <div class="tile"><div class="label">Weekly rate</div><div class="value" id="tRate">–</div><div class="delta" id="tRateSub"></div></div>
+        <div class="tile"><div class="label">BMI</div><div class="value" id="tBmi">–</div><div class="delta" id="tBmiSub"></div></div>
+        <div class="tile"><div class="label">To goal</div><div class="value" id="tGoal">–</div><div class="delta" id="tGoalSub"></div></div>
+      </div>
+      <div class="meter" aria-hidden="true">
+        <div class="row"><span id="mStart"></span><span id="mPct"></span><span id="mGoal"></span></div>
+        <div class="track"><div class="fill" id="mFill"></div></div>
+      </div>
+    </div>
+
+    <div class="grid two">
+      <div class="card">
+        <h2 id="formTitle">Log weight</h2>
+        <p class="sub">Weigh in the morning, after the bathroom, before eating.</p>
+        <form class="log" id="logForm" autocomplete="off">
+          <label class="field">Date
+            <input type="date" id="fDate" required>
+          </label>
+          <label class="field">Weight (kg)
+            <input type="number" id="fWeight" inputmode="decimal" step="0.1" min="30" max="250" placeholder="65.0" required>
+          </label>
+          <label class="field full">Note (optional)
+            <input type="text" id="fNote" maxlength="140" placeholder="e.g. started gym, ate late">
+          </label>
+          <div class="full row-actions">
+            <button class="btn" type="submit" id="fSubmit">Save</button>
+            <button class="btn ghost" type="button" id="fCancel" hidden>Cancel</button>
+            <button class="btn danger" type="button" id="fDelete" hidden style="margin-left:auto">Delete</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Coach</h2>
+        <p class="sub">Based on your last 4 weeks of weigh-ins</p>
+        <div class="coach" id="coach" data-status="info">
+          <div class="icon" id="coachIcon" aria-hidden="true">i</div>
+          <div>
+            <div class="status-label" id="coachLabel">Getting started</div>
+            <p id="coachText"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="chart-head">
+        <div>
+          <h2>Progress</h2>
+        </div>
+        <div class="seg" role="group" aria-label="Time range" id="rangeSeg">
+          <button type="button" data-range="30">1M</button>
+          <button type="button" data-range="90">3M</button>
+          <button type="button" data-range="all">All</button>
+          <button type="button" data-range="goal">To goal</button>
+        </div>
+      </div>
+      <div class="legend">
+        <span><i class="key-line"></i>Trend</span>
+        <span><i class="key-dot"></i>Weigh-in</span>
+        <span><i class="key-ref"></i><span id="legendPace">Target pace</span></span>
+      </div>
+      <div class="chart-box" id="chartBox">
+        <svg id="chart" tabindex="0" role="img" aria-label="Weight chart"></svg>
+        <div class="tooltip" id="tooltip" role="status" aria-live="polite"></div>
+      </div>
+      <p class="hint">Daily weight swings 0.5–2 kg with water and food. Judge progress by the blue trend line, not single days.</p>
+    </div>
+
+    <div class="card">
+      <h2>Weekly averages</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Week of</th><th class="num">Average</th><th class="num">Change</th><th class="num">Weigh-ins</th></tr></thead>
+          <tbody id="weeksBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>History</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Date</th><th class="num">Weight</th><th class="num">Change</th><th class="num trend-col">Trend</th><th class="note">Note</th><th></th></tr></thead>
+          <tbody id="historyBody"></tbody>
+        </table>
+      </div>
+      <div class="row-actions" style="margin-top:10px"><button class="btn ghost small" type="button" id="showAll" hidden>Show all</button></div>
+    </div>
+  </section>
+
+  <!-- PLAN -->
+  <section data-tab="plan">
+    <div class="card">
+      <h2>Your daily targets</h2>
+      <p class="sub" id="planSub"></p>
+      <div class="target-row">
+        <div class="tile"><div class="label">Calories</div><div class="value" id="pKcal">–</div><div class="delta" id="pKcalSub"></div></div>
+        <div class="tile"><div class="label">Protein</div><div class="value" id="pProtein">–</div><div class="delta" id="pProteinSub"></div></div>
+        <div class="tile"><div class="label">Maintenance (est.)</div><div class="value" id="pMaint">–</div><div class="delta">calories to stay the same</div></div>
+        <div class="tile"><div class="label">Surplus</div><div class="value" id="pSurplus">–</div><div class="delta" id="pSurplusSub"></div></div>
+      </div>
+      <p class="note-box" id="coachAdjust" hidden></p>
+      <p class="note-box assumed" id="assumedNote" hidden></p>
+    </div>
+
+    <div class="card">
+      <h2>Sample non-veg day</h2>
+      <p class="sub">Easy to cook, mostly home food. Quantities are approximate; values are rough averages.</p>
+      <div id="meals"></div>
+      <div class="total-bar"><span>Day total</span><span id="dayTotal"></span></div>
+      <p class="note-box" id="dayDiff"></p>
+    </div>
+
+    <div class="grid two">
+      <div class="card">
+        <h2>Easy add-ons</h2>
+        <p class="sub">To raise calories without feeling stuffed</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Add</th><th class="num">kcal</th><th class="num">Protein</th></tr></thead>
+            <tbody id="addonsBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Swaps for variety</h2>
+        <p class="sub">Rotate these so you don't get bored</p>
+        <ul class="tips">
+          <li><strong>Chicken curry</strong> ↔ egg curry (3 eggs), mutton curry (100 g), prawn masala (150 g), chicken biryani (1 plate, ~600 kcal)</li>
+          <li><strong>Fish curry</strong> ↔ grilled chicken, keema with peas, tandoori chicken (2 pieces)</li>
+          <li><strong>Omelette</strong> ↔ egg bhurji, boiled eggs, egg paratha</li>
+          <li><strong>Rice</strong> ↔ rotis, paratha, poha or upma (same portion)</li>
+          <li><strong>Peanuts</strong> ↔ almonds, roasted chana, trail mix, peanut chikki</li>
+          <li><strong>Busy day</strong>: 1 scoop whey in milk + banana covers a missed meal (~400 kcal, 33 g protein)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Protein cheat sheet (non-veg first)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Food</th><th>Portion</th><th class="num">kcal</th><th class="num">Protein</th></tr></thead>
+          <tbody id="proteinBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>How to gain slowly and mostly muscle</h2>
+      <ul class="tips">
+        <li><strong>Lift 3–4 times a week.</strong> Squats, push-ups or bench press, rows, deadlifts, overhead press. Add a little weight or reps each week. Without training, extra food turns mostly into fat.</li>
+        <li><strong>Aim for 0.25–0.5 kg a week.</strong> Faster than that is mostly fat. About 1–2 kg a month is a good pace.</li>
+        <li><strong>Eat 4–5 times a day</strong> and don't skip breakfast. Drinking calories (milk, smoothies) is easiest when you don't feel hungry.</li>
+        <li><strong>Protein at every meal</strong>: eggs, chicken, fish, curd, dal.</li>
+        <li><strong>Sleep 7–9 hours.</strong> That's when muscle is built.</li>
+        <li><strong>Weigh daily, or at least 3–4 times a week</strong>, under the same conditions. Look at the weekly average and the trend, never one day.</li>
+        <li><strong>Adjust every 2–3 weeks</strong> using the Coach card: add 100–200 kcal if the trend is flat, trim a bit if it's above 0.5 kg a week.</li>
+      </ul>
+      <p class="note-box">General guidance, not medical advice. If you struggle to gain despite eating more for 6–8 weeks, or have digestive issues, check with a doctor (thyroid and gut issues are common causes).</p>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section data-tab="settings">
+    <div class="card">
+      <h2>Profile and goal</h2>
+      <p class="sub">Used for BMI, calorie targets and the target pace line.</p>
+      <form class="settings" id="settingsForm" autocomplete="off">
+        <label class="field">Height
+          <span class="inline">
+            <input type="number" id="sFt" min="4" max="7" step="1" inputmode="numeric" aria-label="Feet">
+            <input type="number" id="sIn" min="0" max="11.9" step="0.1" inputmode="decimal" aria-label="Inches">
+          </span>
+          <span id="sCm" class="hint" style="margin:0"></span>
+        </label>
+        <label class="field">Age
+          <input type="number" id="sAge" min="14" max="90" step="1" inputmode="numeric">
+        </label>
+        <label class="field">Sex (for the calorie formula)
+          <select id="sSex">
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+          </select>
+        </label>
+        <label class="field">Activity
+          <select id="sActivity">
+            <option value="1.2">Desk job, little exercise</option>
+            <option value="1.375">Light: exercise 1–3 days/week</option>
+            <option value="1.55">Moderate: exercise 3–5 days/week</option>
+            <option value="1.725">Very active: 6–7 days/week</option>
+          </select>
+        </label>
+        <label class="field">Start date
+          <input type="date" id="sStartDate" required>
+        </label>
+        <label class="field">Start weight (kg)
+          <input type="number" id="sStartKg" min="30" max="250" step="0.1" inputmode="decimal" required>
+        </label>
+        <label class="field">Goal weight (kg)
+          <input type="number" id="sGoal" min="30" max="250" step="0.1" inputmode="decimal" required>
+        </label>
+        <label class="field">Target pace (kg per week)
+          <select id="sRate">
+            <option value="0.2">0.2 (very slow)</option>
+            <option value="0.25">0.25 (slow, ~1 kg/month)</option>
+            <option value="0.35">0.35</option>
+            <option value="0.5">0.5 (upper limit for lean gain)</option>
+          </select>
+        </label>
+        <div class="full row-actions">
+          <button class="btn" type="submit">Save settings</button>
+        </div>
+        <p class="hint full" id="healthyRange"></p>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Your data</h2>
+      <p class="sub">Everything is saved only in this browser on this device. Nothing is uploaded. Export a backup now and then, and import it on another device or browser.</p>
+      <div class="row-actions">
+        <button class="btn ghost" type="button" id="exportJson">Export backup (JSON)</button>
+        <button class="btn ghost" type="button" id="exportCsv">Export CSV</button>
+        <button class="btn ghost" type="button" id="importBtn">Import JSON or CSV</button>
+        <input type="file" id="importFile" accept=".json,.csv,application/json,text/csv" hidden>
+      </div>
+      <p class="hint" id="backupInfo"></p>
+      <p class="hint">CSV import format: one row per day, <code>date,weight_kg,note</code> with dates as YYYY-MM-DD. Imported rows replace entries on the same date.</p>
+      <div class="row-actions" style="margin-top:16px">
+        <button class="btn danger" type="button" id="resetAll">Delete all data</button>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  // ---------- Constants ----------
+  const KEY = 'weightlog.v1';
+  const DAY = 86400000;
+  const KCAL_PER_KG = 7700;           // energy in ~1 kg of body-weight change
+  const TREND_ALPHA = 0.1;            // daily smoothing for the trend line
+  const RATE_WINDOW_DAYS = 28;
+  const START = { date: '2026-12-18', kg: 65 };
+  const DEFAULT_SETTINGS = {
+    heightCm: 182.88, age: 25, sex: 'male', activity: 1.375,
+    startDate: START.date, startKg: START.kg, goalKg: 72, rateKg: 0.25,
+    assumed: true,
+  };
+
+  // Approximate values (home cooking, typical portions).
+  const MEALS = [
+    { name: 'Breakfast', time: '7–9 am', items: [
+      ['3-egg omelette or bhurji (1 tsp oil)', 255, 19],
+      ['2 slices whole-wheat toast (or 1 plain paratha)', 160, 7],
+      ['250 ml whole milk', 155, 8],
+      ['1 banana', 105, 1],
+    ]},
+    { name: 'Mid-morning', time: '11 am', items: [
+      ['30 g roasted peanuts (a handful)', 170, 7],
+      ['1 fruit (apple, guava, orange)', 80, 1],
+    ]},
+    { name: 'Lunch', time: '1–2 pm', items: [
+      ['1½ cups cooked rice (~240 g)', 310, 6],
+      ['Chicken curry, 120 g boneless chicken', 250, 28],
+      ['1 bowl dal', 150, 9],
+      ['1 bowl curd (150 g)', 90, 5],
+    ]},
+    { name: 'Evening', time: '5 pm', items: [
+      ['250 ml whole milk', 155, 8],
+      ['1 banana', 105, 1],
+    ]},
+    { name: 'Dinner', time: '8–9 pm', items: [
+      ['3 rotis with 1 tsp ghee', 285, 9],
+      ['Fish curry or grilled fish, 120 g', 200, 23],
+      ['1 bowl vegetable sabzi', 120, 3],
+    ]},
+  ];
+
+  const ADDONS = [
+    ['1 tbsp peanut butter (on toast or in milk)', 95, 4],
+    ['1 tbsp ghee or oil in cooking', 120, 0],
+    ['2 boiled eggs', 150, 12],
+    ['250 ml whole milk', 155, 8],
+    ['Turn evening milk into a smoothie: + 1 tbsp peanut butter + 20 g oats', 170, 7],
+    ['30 g almonds or cashews', 170, 6],
+    ['1 scoop whey protein (in milk adds 155 more)', 120, 24],
+    ['½ cup extra rice + 1 roti', 230, 5],
+    ['4 dates', 110, 1],
+  ];
+
+  const PROTEIN_FOODS = [
+    ['Chicken breast, cooked', '100 g', 165, 31],
+    ['Chicken thigh, cooked', '100 g', 210, 26],
+    ['Fish (rohu, surmai, basa), cooked', '100 g', 130, 22],
+    ['Prawns, cooked', '100 g', 100, 24],
+    ['Mutton (lean), cooked', '100 g', 250, 25],
+    ['Tuna, canned in water', '100 g', 115, 26],
+    ['Egg, whole', '1 large', 75, 6],
+    ['Egg whites', '3 large', 50, 11],
+    ['Paneer', '100 g', 265, 18],
+    ['Milk, whole', '250 ml', 155, 8],
+    ['Greek yogurt / hung curd', '150 g', 100, 15],
+    ['Whey protein', '1 scoop (30 g)', 120, 24],
+    ['Soya chunks, dry', '50 g', 170, 26],
+    ['Dal, cooked', '1 bowl', 150, 9],
+    ['Peanut butter', '2 tbsp', 190, 8],
+  ];
+
+  // ---------- Helpers ----------
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => Array.from(document.querySelectorAll(s));
+  const pad = (n) => String(n).padStart(2, '0');
+  const isYmd = (s) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(toMs(s));
+  function toMs(ymd) { const [y, m, d] = ymd.split('-').map(Number); return Date.UTC(y, m - 1, d); }
+  function fromMs(ms) { const t = new Date(ms); return `${t.getUTCFullYear()}-${pad(t.getUTCMonth() + 1)}-${pad(t.getUTCDate())}`; }
+  function todayYmd() { const n = new Date(); return `${n.getFullYear()}-${pad(n.getMonth() + 1)}-${pad(n.getDate())}`; }
+  const daysBetween = (a, b) => Math.round((toMs(b) - toMs(a)) / DAY);
+  const fmtDate = (ymd, opts = { day: 'numeric', month: 'short', year: 'numeric' }) =>
+    new Intl.DateTimeFormat('en-GB', { ...opts, timeZone: 'UTC' }).format(new Date(toMs(ymd)));
+  const fmtShort = (ymd) => fmtDate(ymd, { day: 'numeric', month: 'short' });
+  const fmtRow = (ymd) => ymd.slice(0, 4) === todayYmd().slice(0, 4)
+    ? fmtDate(ymd, { weekday: 'short', day: 'numeric', month: 'short' })
+    : fmtDate(ymd, { day: 'numeric', month: 'short', year: 'numeric' });
+  const kg = (v, d = 1) => (v == null || isNaN(v)) ? '–' : v.toFixed(d);
+  const signed = (v, d = 1) => {
+    if (v == null || isNaN(v)) return '–';
+    const r = Number(v.toFixed(d));
+    return (r > 0 ? '+' : r < 0 ? '−' : '±') + Math.abs(r).toFixed(d);
+  };
+  const round50 = (v) => Math.round(v / 50) * 50;
+  const fmtInt = (v) => Math.round(v).toLocaleString('en-IN');
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const el = (tag, props = {}, ...kids) => {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(props)) {
+      if (k === 'class') n.className = v;
+      else if (k === 'text') n.textContent = v;
+      else if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
+      else n.setAttribute(k, v);
+    }
+    for (const c of kids) if (c != null) n.append(c);
+    return n;
+  };
+  function toast(msg) {
+    const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  // ---------- State ----------
+  function sanitizeEntries(list) {
+    const map = new Map();
+    for (const e of list || []) {
+      const w = Number(e.w ?? e.weight ?? e.kg);
+      const d = e.d ?? e.date;
+      if (!isYmd(d) || !(w >= 20 && w <= 400)) continue;
+      map.set(d, { d, w: Math.round(w * 10) / 10, n: typeof (e.n ?? e.note) === 'string' ? String(e.n ?? e.note).slice(0, 140) : '' });
+    }
+    return Array.from(map.values()).sort((a, b) => a.d.localeCompare(b.d));
+  }
+  function sanitizeSettings(s) {
+    const out = { ...DEFAULT_SETTINGS };
+    if (!s || typeof s !== 'object') return out;
+    const num = (v, lo, hi) => { const n = Number(v); return n >= lo && n <= hi ? n : undefined; };
+    const pick = {
+      heightCm: num(s.heightCm, 120, 230), age: num(s.age, 14, 90), activity: num(s.activity, 1.1, 2),
+      startKg: num(s.startKg, 20, 400), goalKg: num(s.goalKg, 20, 400), rateKg: num(s.rateKg, 0.05, 1),
+    };
+    for (const [k, v] of Object.entries(pick)) if (v !== undefined) out[k] = v;
+    if (s.sex === 'male' || s.sex === 'female') out.sex = s.sex;
+    if (isYmd(s.startDate)) out.startDate = s.startDate;
+    if (typeof s.assumed === 'boolean') out.assumed = s.assumed;
+    return out;
+  }
+  function load() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(KEY));
+      if (raw && Array.isArray(raw.entries)) {
+        return { entries: sanitizeEntries(raw.entries), settings: sanitizeSettings(raw.settings), meta: raw.meta || {} };
+      }
+    } catch (_) { /* fall through to a fresh start */ }
+    return {
+      entries: [{ d: START.date, w: START.kg, n: 'Starting weight' }],
+      settings: { ...DEFAULT_SETTINGS },
+      meta: { created: todayYmd() },
+    };
+  }
+  let state = load();
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); }
+    catch (_) { toast('Could not save: browser storage is full or blocked'); }
+  }
+  save();
+
+  // ---------- Calculations ----------
+  function withTrend(entries) {
+    let t = null, prev = null;
+    return entries.map((e) => {
+      if (t === null) t = e.w;
+      else {
+        const gap = Math.max(1, daysBetween(prev, e.d));
+        t += (1 - Math.pow(1 - TREND_ALPHA, gap)) * (e.w - t);
+      }
+      prev = e.d;
+      return { ...e, t };
+    });
+  }
+
+  // Least-squares slope of raw weigh-ins over the last RATE_WINDOW_DAYS, in kg/week.
+  function weeklyRate(series) {
+    if (series.length < 2) return null;
+    const last = series[series.length - 1].d;
+    const pts = series.filter((e) => daysBetween(e.d, last) <= RATE_WINDOW_DAYS);
+    if (pts.length < 2) return null;
+    const span = daysBetween(pts[0].d, last);
+    if (span < 7) return null;
+    const xs = pts.map((p) => daysBetween(pts[0].d, p.d));
+    const ys = pts.map((p) => p.w);
+    const mx = xs.reduce((a, b) => a + b, 0) / xs.length;
+    const my = ys.reduce((a, b) => a + b, 0) / ys.length;
+    let num = 0, den = 0;
+    for (let i = 0; i < xs.length; i++) { num += (xs[i] - mx) * (ys[i] - my); den += (xs[i] - mx) ** 2; }
+    return den ? { kgPerWeek: (num / den) * 7, span, n: pts.length } : null;
+  }
+
+  const bmi = (w, hCm) => w / ((hCm / 100) ** 2);
+
+  function bmr(w, s) {
+    return 10 * w + 6.25 * s.heightCm - 5 * s.age + (s.sex === 'female' ? -161 : 5);
+  }
+
+  function targets(w, s) {
+    const maint = bmr(w, s) * s.activity;
+    const surplus = (s.rateKg * KCAL_PER_KG) / 7;
+    return {
+      maint: round50(maint), surplus: Math.round(surplus), kcal: round50(maint + surplus),
+      proteinLo: Math.round(w * 1.6 / 5) * 5, proteinHi: Math.round(w * 2.0 / 5) * 5,
+    };
+  }
+
+  // Target pace: start weight rising at rateKg/week until it reaches the goal.
+  function paceAt(ymd, s) {
+    const days = daysBetween(s.startDate, ymd);
+    const v = s.startKg + (s.rateKg / 7) * days * Math.sign(s.goalKg - s.startKg || 1);
+    return s.goalKg >= s.startKg ? Math.min(Math.max(v, s.startKg), s.goalKg) : Math.max(Math.min(v, s.startKg), s.goalKg);
+  }
+  function goalDateAtPace(s) {
+    const weeks = Math.abs(s.goalKg - s.startKg) / s.rateKg;
+    return fromMs(toMs(s.startDate) + Math.round(weeks * 7) * DAY);
+  }
+
+  function coachAdvice(rate, s) {
+    if (!rate) {
+      return { status: 'info', icon: 'i', label: 'Getting started',
+        text: `Log your weight daily (or at least 3–4 times a week). After about a week, this card shows your real weekly rate and whether to eat more or less. Until then, aim for the calorie target in the Diet plan tab.` };
+    }
+    const r = rate.kgPerWeek, diff = s.rateKg - r, rs = `${signed(r, 2)} kg/week`;
+    const kcal = (k, lo, hi) => clamp(round50(Math.abs(k) * KCAL_PER_KG / 7), lo, hi);
+    if (r < -0.05) {
+      return { status: 'serious', icon: '!', label: 'Losing weight',
+        text: `You're at ${rs}. Add about ${kcal(diff, 200, 500)} kcal a day, for example a glass of milk with peanut butter and 2 boiled eggs. Re-check in 2 weeks.` };
+    }
+    if (r > 0.6) {
+      return { status: 'serious', icon: '!', label: 'Too fast',
+        text: `You're gaining ${rs}. Above about 0.5 kg/week most of the extra is fat. Cut about ${kcal(r - s.rateKg, 150, 400)} kcal a day (less oil, ghee or sweets) and keep protein the same.` };
+    }
+    if (diff > 0.1) {
+      return { status: 'warning', icon: '↑', label: 'Slower than planned',
+        text: `You're at ${rs}, target is +${s.rateKg} kg/week. Add about ${kcal(diff, 100, 400)} kcal a day (see Easy add-ons). Give it 2 weeks before changing again.` };
+    }
+    if (diff < -0.15) {
+      return { status: 'warning', icon: '↓', label: 'A bit fast',
+        text: `You're at ${rs}, target is +${s.rateKg} kg/week. If you're lifting and strength is going up, that's fine. Otherwise trim about ${kcal(diff, 100, 300)} kcal a day.` };
+    }
+    return { status: 'good', icon: '✓', label: 'On track',
+      text: `You're at ${rs}, right around your +${s.rateKg} kg/week target. Keep eating the same and keep training.` };
+  }
+
+  // ---------- Rendering: Track ----------
+  let editing = null;
+  let showAllHistory = false;
+  let range = localStorage.getItem(KEY + '.range') || 'all';
+
+  function renderTrack() {
+    const s = state.settings;
+    const series = withTrend(state.entries);
+    const last = series[series.length - 1];
+    const rate = weeklyRate(series);
+    const trend = last ? last.t : s.startKg;
+
+    $('#subtitle').textContent = `${s.startKg} kg → ${s.goalKg} kg at ${s.rateKg} kg/week`;
+
+    // Hero
+    $('#heroValue').replaceChildren(document.createTextNode(kg(trend)), el('small', { text: 'kg' }));
+    $('#heroMeta').textContent = last
+      ? `Last weigh-in ${kg(last.w)} kg on ${fmtDate(last.d)}${last.d === todayYmd() ? ' (today)' : ''}`
+      : 'No weigh-ins yet';
+
+    // Tiles
+    const since = trend - s.startKg;
+    $('#tSince').textContent = `${signed(since)} kg`;
+    const weeksIn = Math.max(0, daysBetween(s.startDate, last ? last.d : todayYmd()) / 7);
+    $('#tSinceSub').textContent = `${weeksIn < 1 ? Math.round(weeksIn * 7) + ' days' : weeksIn.toFixed(1) + ' weeks'} since ${fmtShort(s.startDate)}`;
+
+    $('#tRate').textContent = rate ? `${signed(rate.kgPerWeek, 2)} kg` : '–';
+    $('#tRateSub').textContent = rate ? `per week · target +${s.rateKg}` : 'needs ~1 week of data';
+
+    const b = bmi(trend, s.heightCm);
+    $('#tBmi').textContent = b.toFixed(1);
+    $('#tBmiSub').textContent = b < 18.5 ? 'underweight (< 18.5)' : b < 25 ? 'healthy range 18.5–24.9' : 'above 25';
+
+    const toGo = s.goalKg - trend;
+    $('#tGoal').textContent = Math.abs(toGo) < 0.05 ? 'Reached' : `${kg(Math.abs(toGo))} kg`;
+    let eta = '';
+    if (toGo > 0.05) {
+      const usePace = rate && rate.kgPerWeek > 0.05 ? rate.kgPerWeek : s.rateKg;
+      const etaDate = fromMs(toMs(last ? last.d : todayYmd()) + Math.round((toGo / usePace) * 7) * DAY);
+      eta = `~${fmtDate(etaDate, { month: 'short', year: 'numeric' })} at ${rate && rate.kgPerWeek > 0.05 ? 'current' : 'target'} pace`;
+    } else if (toGo <= 0.05) eta = `goal ${s.goalKg} kg`;
+    $('#tGoalSub').textContent = eta;
+
+    // Meter
+    const pct = clamp((trend - s.startKg) / ((s.goalKg - s.startKg) || 1), 0, 1);
+    $('#mStart').textContent = `Start ${s.startKg} kg`;
+    $('#mGoal').textContent = `Goal ${s.goalKg} kg`;
+    $('#mPct').textContent = `${Math.round(pct * 100)}%`;
+    $('#mFill').style.width = `${pct * 100}%`;
+
+    // Coach
+    const c = coachAdvice(rate, s);
+    $('#coach').dataset.status = c.status;
+    $('#coachIcon').textContent = c.icon;
+    $('#coachLabel').textContent = c.label;
+    $('#coachText').textContent = c.text;
+
+    $('#legendPace').textContent = `Target pace (+${s.rateKg} kg/week)`;
+    $$('#rangeSeg button').forEach((bt) => bt.setAttribute('aria-pressed', String(bt.dataset.range === range)));
+
+    renderWeeks(series);
+    renderHistory(series);
+    drawChart(series);
+  }
+
+  function renderWeeks(series) {
+    const body = $('#weeksBody');
+    body.replaceChildren();
+    if (!series.length) { body.append(el('tr', {}, el('td', { colspan: 4, class: 'empty', text: 'No data yet' }))); return; }
+    const weeks = new Map();
+    for (const e of series) {
+      const ms = toMs(e.d);
+      const dow = (new Date(ms).getUTCDay() + 6) % 7;
+      const wk = fromMs(ms - dow * DAY);
+      if (!weeks.has(wk)) weeks.set(wk, []);
+      weeks.get(wk).push(e.w);
+    }
+    const rows = Array.from(weeks.entries()).sort((a, b) => a[0].localeCompare(b[0]))
+      .map(([wk, ws]) => ({ wk, avg: ws.reduce((a, b) => a + b, 0) / ws.length, n: ws.length }));
+    rows.forEach((r, i) => { r.change = i ? r.avg - rows[i - 1].avg : null; });
+    for (const r of rows.slice(-10).reverse()) {
+      body.append(el('tr', {},
+        el('td', { text: fmtDate(r.wk) }),
+        el('td', { class: 'num', text: `${kg(r.avg, 2)} kg` }),
+        el('td', { class: 'num', text: r.change == null ? '–' : signed(r.change, 2) }),
+        el('td', { class: 'num', text: String(r.n) }),
+      ));
+    }
+  }
+
+  function renderHistory(series) {
+    const body = $('#historyBody');
+    body.replaceChildren();
+    if (!series.length) {
+      body.append(el('tr', {}, el('td', { colspan: 6, class: 'empty', text: 'No weigh-ins yet. Add one above.' })));
+      $('#showAll').hidden = true;
+      return;
+    }
+    const rows = series.map((e, i) => ({ ...e, change: i ? e.w - series[i - 1].w : null })).reverse();
+    const visible = showAllHistory ? rows : rows.slice(0, 14);
+    for (const r of visible) {
+      body.append(el('tr', {},
+        el('td', { class: 'date', text: fmtRow(r.d) }),
+        el('td', { class: 'num', text: `${kg(r.w)} kg` }),
+        el('td', { class: 'num', text: r.change == null ? '–' : signed(r.change) }),
+        el('td', { class: 'num trend-col', text: kg(r.t) }),
+        el('td', { class: 'note', text: r.n || '' }),
+        el('td', { class: 'actions' },
+          el('button', { class: 'btn ghost small', type: 'button', text: 'Edit', 'aria-label': `Edit or delete ${fmtDate(r.d)}`, onclick: () => startEdit(r.d) }),
+        ),
+      ));
+    }
+    $('#showAll').hidden = rows.length <= 14;
+    $('#showAll').textContent = showAllHistory ? 'Show recent' : `Show all ${rows.length}`;
+  }
+
+  // ---------- Chart ----------
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const sv = (tag, attrs = {}) => { const n = document.createElementNS(SVGNS, tag); for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v); return n; };
+  let chartCtx = null;
+
+  function niceStep(span, target = 5) {
+    const raw = span / target;
+    const steps = [0.1, 0.2, 0.25, 0.5, 1, 2, 2.5, 5, 10, 20];
+    return steps.find((st) => st >= raw) || 50;
+  }
+
+  function drawChart(series) {
+    const svg = $('#chart');
+    const s = state.settings;
+    const W = Math.max(280, svg.clientWidth || svg.parentElement.clientWidth);
+    const H = 280;
+    const m = { l: 40, r: 78, t: 18, b: 28 };
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.replaceChildren();
+
+    const today = todayYmd();
+    const firstD = series.length ? series[0].d : s.startDate;
+    const lastD = series.length ? series[series.length - 1].d : today;
+    let x1 = lastD > today ? lastD : today;
+    let x0;
+    if (range === 'goal') {
+      x0 = firstD < s.startDate ? firstD : s.startDate;
+      const gd = goalDateAtPace(s);
+      x1 = fromMs(Math.max(toMs(x1), toMs(gd) + 14 * DAY));
+    } else if (range === 'all') {
+      x0 = firstD < s.startDate ? firstD : s.startDate;
+    } else {
+      x0 = fromMs(toMs(x1) - Number(range) * DAY);
+    }
+    if (daysBetween(x0, x1) < 14) x1 = fromMs(toMs(x0) + 14 * DAY);
+
+    const vis = series.filter((e) => e.d >= x0 && e.d <= x1);
+    const ys = [];
+    vis.forEach((e) => { ys.push(e.w, e.t); });
+    ys.push(paceAt(x0, s), paceAt(x1, s));
+    if (range === 'goal') ys.push(s.goalKg);
+    let yMin = Math.min(...ys), yMax = Math.max(...ys);
+    if (yMax - yMin < 2) { const mid = (yMax + yMin) / 2; yMin = mid - 1; yMax = mid + 1; }
+    const step = niceStep(yMax - yMin + 0.6);
+    yMin = Math.floor((yMin - 0.3) / step) * step;
+    yMax = Math.ceil((yMax + 0.3) / step) * step;
+
+    const pw = W - m.l - m.r, ph = H - m.t - m.b;
+    const t0 = toMs(x0), t1 = toMs(x1);
+    const X = (ymd) => m.l + ((toMs(ymd) - t0) / (t1 - t0)) * pw;
+    const Y = (v) => m.t + (1 - (v - yMin) / (yMax - yMin)) * ph;
+
+    // Clip
+    const defs = sv('defs');
+    const clip = sv('clipPath', { id: 'plotClip' });
+    clip.append(sv('rect', { x: m.l, y: m.t - 6, width: pw, height: ph + 12 }));
+    defs.append(clip);
+    svg.append(defs);
+
+    // Grid + y ticks
+    const g = sv('g', { class: 'grid' });
+    for (let v = yMin; v <= yMax + 1e-9; v += step) {
+      const y = Y(v);
+      g.append(sv('line', { x1: m.l, x2: m.l + pw, y1: y, y2: y }));
+      const t = sv('text', { x: m.l - 6, y: y + 4, 'text-anchor': 'end', class: 'axis-text' });
+      t.textContent = Number.isInteger(step) ? v.toFixed(0) : v.toFixed(step < 0.25 ? 1 : (step % 0.5 ? 2 : 1));
+      g.append(t);
+    }
+    svg.append(g);
+    svg.append(sv('line', { x1: m.l, x2: m.l + pw, y1: m.t + ph, y2: m.t + ph, class: 'baseline' }));
+
+    // X ticks
+    const totalDays = daysBetween(x0, x1);
+    const maxTicks = Math.max(2, Math.floor(pw / 70));
+    const tickEvery = [1, 2, 3, 7, 14, 30, 61, 91, 182, 365].find((d) => totalDays / d <= maxTicks) || 365;
+    for (let d = 0; d <= totalDays; d += tickEvery) {
+      const ymd = fromMs(t0 + d * DAY);
+      const t = sv('text', { x: X(ymd), y: H - 8, 'text-anchor': 'middle', class: 'axis-text' });
+      t.textContent = totalDays > 300 ? fmtDate(ymd, { month: 'short', year: '2-digit' }) : fmtShort(ymd);
+      svg.append(t);
+    }
+
+    const plot = sv('g', { 'clip-path': 'url(#plotClip)' });
+    svg.append(plot);
+
+    // Labels in the right margin: placed in priority order; required ones nudge, optional ones drop.
+    const placed = [];
+    const marginLabel = (y, text, cls, optional) => {
+      let yy = y;
+      for (let tries = 0; tries < 4; tries++) {
+        const hit = placed.find((p) => Math.abs(p - yy) < 13);
+        if (hit === undefined) break;
+        if (optional) return;
+        yy = hit + (yy <= hit ? -13 : 13);
+      }
+      placed.push(yy);
+      const t = sv('text', { x: m.l + pw + 6, y: yy + 4, class: cls });
+      t.textContent = text;
+      svg.append(t);
+    };
+
+    // Trend end label first: it is the number the chart is about.
+    const lastVis = vis[vis.length - 1];
+    if (lastVis && X(lastVis.d) > m.l + pw - 40) marginLabel(Y(lastVis.t), `${kg(lastVis.t)} kg`, 'end-label', false);
+    else if (lastVis) {
+      const lbl = sv('text', { x: X(lastVis.d) + 8, y: Y(lastVis.t) - 8, class: 'end-label' });
+      lbl.textContent = `${kg(lastVis.t)} kg`;
+      plot.append(lbl);
+    }
+
+    // Goal reference line
+    const goalVisible = s.goalKg >= yMin && s.goalKg <= yMax;
+    if (goalVisible) {
+      plot.append(sv('line', { x1: m.l, x2: m.l + pw, y1: Y(s.goalKg), y2: Y(s.goalKg), class: 'ref' }));
+      marginLabel(Y(s.goalKg), `Goal ${s.goalKg} kg`, 'ref-label', false);
+    }
+
+    // Target pace reference line (sampled at start, goal-hit date, and edges)
+    const paceDates = [x0, x1, s.startDate, goalDateAtPace(s)].filter((d) => d >= x0 && d <= x1).sort();
+    const pacePts = [...new Set(paceDates)].map((d) => [X(d), Y(paceAt(d, s))]);
+    if (pacePts.length >= 2) {
+      plot.append(sv('path', { d: 'M' + pacePts.map((p) => p.join(',')).join('L'), class: 'ref' }));
+      const endPace = paceAt(x1, s);
+      if (!goalVisible || Math.abs(endPace - s.goalKg) > 0.05) marginLabel(Y(endPace), `Pace ${kg(endPace)}`, 'ref-label', true);
+    }
+
+    // Trend line
+    if (series.length >= 2) {
+      plot.append(sv('path', { d: 'M' + series.map((e) => `${X(e.d).toFixed(1)},${Y(e.t).toFixed(1)}`).join('L'), class: 'trend' }));
+    }
+
+    // Weigh-in dots
+    const r = vis.length > 120 ? 3 : 4;
+    for (const e of vis) plot.append(sv('circle', { cx: X(e.d), cy: Y(e.w), r, class: 'dot' }));
+
+    // Hover layer
+    const cross = sv('line', { class: 'cross', y1: m.t, y2: m.t + ph, visibility: 'hidden' });
+    const focusDot = sv('circle', { r: 5, class: 'focus-dot', visibility: 'hidden' });
+    svg.append(cross, focusDot);
+    const hit = sv('rect', { x: m.l, y: m.t, width: pw, height: ph, fill: 'transparent' });
+    svg.append(hit);
+
+    svg.setAttribute('aria-label', vis.length
+      ? `Weight chart from ${fmtDate(x0)} to ${fmtDate(x1)}. Latest trend ${kg(lastVis.t)} kg, goal ${s.goalKg} kg. Use left and right arrow keys to step through weigh-ins.`
+      : 'Weight chart with no weigh-ins in this range');
+
+    chartCtx = { vis, X, Y, m, pw, ph, W, cross, focusDot, s, idx: -1 };
+  }
+
+  function showPoint(i) {
+    const c = chartCtx; if (!c || !c.vis.length) return;
+    c.idx = clamp(i, 0, c.vis.length - 1);
+    const e = c.vis[c.idx];
+    const x = c.X(e.d);
+    c.cross.setAttribute('x1', x); c.cross.setAttribute('x2', x); c.cross.setAttribute('visibility', 'visible');
+    c.focusDot.setAttribute('cx', x); c.focusDot.setAttribute('cy', c.Y(e.w)); c.focusDot.setAttribute('visibility', 'visible');
+
+    const tip = $('#tooltip');
+    const row = (cls, value, name) => el('div', { class: 'tr' }, el('i', { class: 'k ' + cls }), el('strong', { text: value }), el('span', { text: name }));
+    tip.replaceChildren(
+      el('div', { class: 'date', text: fmtDate(e.d, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }) }),
+      row('dot', `${kg(e.w)} kg`, 'Weigh-in'),
+      (() => { const r = row('', `${kg(e.t)} kg`, 'Trend'); r.firstChild.style.borderColor = 'var(--series-1)'; return r; })(),
+      row('ref', `${kg(paceAt(e.d, c.s))} kg`, 'Target pace'),
+      ...(e.n ? [el('div', { class: 'note', text: e.n })] : []),
+    );
+    tip.style.display = 'block';
+    const box = $('#chartBox').getBoundingClientRect();
+    const scale = box.width / c.W;
+    const px = x * scale;
+    const tw = tip.offsetWidth;
+    let left = px + 12;
+    if (left + tw > box.width) left = px - tw - 12;
+    tip.style.left = Math.max(0, left) + 'px';
+    tip.style.top = (c.m.t * scale + 4) + 'px';
+  }
+  function hidePoint() {
+    const c = chartCtx; if (!c) return;
+    c.cross.setAttribute('visibility', 'hidden'); c.focusDot.setAttribute('visibility', 'hidden');
+    $('#tooltip').style.display = 'none';
+  }
+  function nearestIndex(clientX) {
+    const c = chartCtx; if (!c || !c.vis.length) return -1;
+    const svg = $('#chart');
+    const rect = svg.getBoundingClientRect();
+    const x = (clientX - rect.left) * (c.W / rect.width);
+    let best = 0, bd = Infinity;
+    c.vis.forEach((e, i) => { const d = Math.abs(c.X(e.d) - x); if (d < bd) { bd = d; best = i; } });
+    return best;
+  }
+  const chartEl = $('#chart');
+  chartEl.addEventListener('pointermove', (ev) => { const i = nearestIndex(ev.clientX); if (i >= 0) showPoint(i); });
+  chartEl.addEventListener('pointerdown', (ev) => { const i = nearestIndex(ev.clientX); if (i >= 0) showPoint(i); });
+  chartEl.addEventListener('pointerleave', (ev) => { if (ev.pointerType === 'mouse') hidePoint(); });
+  chartEl.addEventListener('focus', () => { if (chartCtx && chartCtx.vis.length) showPoint(chartCtx.vis.length - 1); });
+  chartEl.addEventListener('blur', hidePoint);
+  chartEl.addEventListener('keydown', (ev) => {
+    if (!chartCtx || !chartCtx.vis.length) return;
+    if (ev.key === 'ArrowLeft') { showPoint(chartCtx.idx - 1); ev.preventDefault(); }
+    else if (ev.key === 'ArrowRight') { showPoint(chartCtx.idx + 1); ev.preventDefault(); }
+    else if (ev.key === 'Home') { showPoint(0); ev.preventDefault(); }
+    else if (ev.key === 'End') { showPoint(chartCtx.vis.length - 1); ev.preventDefault(); }
+    else if (ev.key === 'Escape') hidePoint();
+  });
+  let resizeT;
+  window.addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(() => drawChart(withTrend(state.entries)), 120); });
+
+  $('#rangeSeg').addEventListener('click', (ev) => {
+    const b = ev.target.closest('button[data-range]'); if (!b) return;
+    range = b.dataset.range;
+    localStorage.setItem(KEY + '.range', range);
+    renderTrack();
+  });
+
+  // ---------- Log form ----------
+  function resetForm() {
+    editing = null;
+    $('#fDate').value = todayYmd();
+    $('#fDate').max = todayYmd();
+    $('#fWeight').value = '';
+    $('#fNote').value = '';
+    $('#formTitle').textContent = 'Log weight';
+    $('#fSubmit').textContent = 'Save';
+    $('#fCancel').hidden = true;
+    $('#fDelete').hidden = true;
+    const existing = state.entries.find((e) => e.d === todayYmd());
+    $('#fWeight').placeholder = existing ? kg(existing.w) : (state.entries.length ? kg(state.entries[state.entries.length - 1].w) : '65.0');
+  }
+  function startEdit(d) {
+    const e = state.entries.find((x) => x.d === d); if (!e) return;
+    editing = d;
+    $('#fDate').value = e.d;
+    $('#fWeight').value = e.w;
+    $('#fNote').value = e.n || '';
+    $('#formTitle').textContent = `Edit ${fmtDate(d)}`;
+    $('#fSubmit').textContent = 'Update';
+    $('#fCancel').hidden = false;
+    $('#fDelete').hidden = false;
+    $('#logForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    $('#fWeight').focus({ preventScroll: true });
+  }
+  function removeEntry(d) {
+    if (!confirm(`Delete the weigh-in on ${fmtDate(d)}?`)) return;
+    state.entries = state.entries.filter((e) => e.d !== d);
+    save(); resetForm(); renderAll(); toast('Deleted');
+  }
+  $('#fCancel').addEventListener('click', resetForm);
+  $('#fDelete').addEventListener('click', () => { if (editing) removeEntry(editing); });
+  $('#logForm').addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const d = $('#fDate').value;
+    const w = parseFloat(String($('#fWeight').value).replace(',', '.'));
+    const n = $('#fNote').value.trim().slice(0, 140);
+    if (!isYmd(d)) { toast('Pick a date'); return; }
+    if (!(w >= 30 && w <= 250)) { toast('Enter a weight between 30 and 250 kg'); return; }
+    const prev = state.entries.filter((e) => e.d < d).pop();
+    if (prev && Math.abs(w - prev.w) > 3 && !confirm(`That's ${signed(w - prev.w)} kg from ${fmtDate(prev.d)} (${kg(prev.w)} kg). Save anyway?`)) return;
+    const exists = state.entries.find((e) => e.d === d);
+    if (exists && editing !== d && !confirm(`You already logged ${kg(exists.w)} kg on ${fmtDate(d)}. Replace it?`)) return;
+    state.entries = state.entries.filter((e) => e.d !== d && e.d !== editing);
+    state.entries.push({ d, w: Math.round(w * 10) / 10, n });
+    state.entries.sort((a, b) => a.d.localeCompare(b.d));
+    save();
+    const wasEditing = editing;
+    resetForm(); renderAll();
+    toast(wasEditing ? 'Updated' : `Saved ${kg(w)} kg`);
+  });
+  $('#showAll').addEventListener('click', () => { showAllHistory = !showAllHistory; renderHistory(withTrend(state.entries)); });
+
+  // ---------- Plan ----------
+  function renderPlan() {
+    const s = state.settings;
+    const series = withTrend(state.entries);
+    const w = series.length ? series[series.length - 1].t : s.startKg;
+    const t = targets(w, s);
+    const rate = weeklyRate(series);
+
+    $('#planSub').textContent = `For ${kg(w)} kg, ${heightLabel(s.heightCm)}, age ${s.age}, gaining ${s.rateKg} kg/week. Recalculates as your weight changes.`;
+    $('#pKcal').textContent = fmtInt(t.kcal);
+    $('#pKcalSub').textContent = 'kcal a day';
+    $('#pProtein').textContent = `${t.proteinLo}–${t.proteinHi} g`;
+    $('#pProteinSub').textContent = '1.6–2.0 g per kg';
+    $('#pMaint').textContent = fmtInt(t.maint);
+    $('#pSurplus').textContent = `+${fmtInt(t.surplus)}`;
+    $('#pSurplusSub').textContent = `kcal for +${s.rateKg} kg/week`;
+
+    const adj = $('#coachAdjust');
+    const c = coachAdvice(rate, s);
+    if (rate && c.status !== 'good') {
+      adj.hidden = false;
+      adj.textContent = `Your weigh-ins say: ${c.label.toLowerCase()} (${signed(rate.kgPerWeek, 2)} kg/week). ${c.text.split('. ').slice(1).join('. ')}`;
+    } else if (rate) {
+      adj.hidden = false;
+      adj.textContent = `Your weigh-ins say you're on track (${signed(rate.kgPerWeek, 2)} kg/week). Whatever you're eating now is right.`;
+    } else adj.hidden = true;
+
+    const an = $('#assumedNote');
+    an.hidden = !s.assumed;
+    an.textContent = 'Age (25), sex and activity level are placeholders. Set yours in Settings for a better estimate. Formulas are only a starting point: your weekly trend is what tells you the real number.';
+
+    // Meals
+    const box = $('#meals');
+    box.replaceChildren();
+    let tk = 0, tp = 0;
+    for (const meal of MEALS) {
+      const mk = meal.items.reduce((a, i) => a + i[1], 0), mp = meal.items.reduce((a, i) => a + i[2], 0);
+      tk += mk; tp += mp;
+      box.append(el('div', { class: 'meal' },
+        el('div', { class: 'meal-head' }, el('span', { text: `${meal.name} · ${meal.time}` }), el('span', { class: 'num', text: `${fmtInt(mk)} kcal · ${mp} g` })),
+        el('ul', {}, ...meal.items.map(([name, k, p]) => el('li', {}, el('span', { text: name }), el('span', { class: 'num', text: `${k} kcal · ${p} g` })))),
+      ));
+    }
+    $('#dayTotal').textContent = `≈ ${fmtInt(tk)} kcal · ${tp} g protein`;
+    const diff = t.kcal - tk;
+    $('#dayDiff').textContent = Math.abs(diff) < 100
+      ? `This day matches your ${fmtInt(t.kcal)} kcal target.`
+      : diff > 0
+        ? `Your target is ${fmtInt(t.kcal)} kcal, so add about ${fmtInt(round50(diff))} kcal from the add-ons below.`
+        : `Your target is ${fmtInt(t.kcal)} kcal, so eat about ${fmtInt(round50(-diff))} kcal less (smaller rice or roti portions, skip the mid-morning fruit).`;
+
+    const ab = $('#addonsBody'); ab.replaceChildren();
+    for (const [name, k, p] of ADDONS) ab.append(el('tr', {}, el('td', { text: name }), el('td', { class: 'num', text: `+${k}` }), el('td', { class: 'num', text: `${p} g` })));
+    const pb = $('#proteinBody'); pb.replaceChildren();
+    for (const [name, portion, k, p] of PROTEIN_FOODS) pb.append(el('tr', {}, el('td', { text: name }), el('td', { text: portion }), el('td', { class: 'num', text: String(k) }), el('td', { class: 'num', text: `${p} g` })));
+  }
+
+  // ---------- Settings ----------
+  function heightLabel(cm) {
+    const totalIn = cm / 2.54;
+    let ft = Math.floor(totalIn / 12), inch = Math.round((totalIn - ft * 12) * 10) / 10;
+    if (inch >= 12) { ft += 1; inch = 0; }
+    return `${ft}′${inch % 1 ? inch.toFixed(1) : inch}″`;
+  }
+  function fillSettings() {
+    const s = state.settings;
+    const totalIn = s.heightCm / 2.54;
+    let ft = Math.floor(totalIn / 12), inch = Math.round((totalIn - ft * 12) * 10) / 10;
+    if (inch >= 12) { ft += 1; inch = 0; }
+    $('#sFt').value = ft; $('#sIn').value = inch;
+    $('#sCm').textContent = `${s.heightCm.toFixed(1)} cm`;
+    $('#sAge').value = s.age;
+    $('#sSex').value = s.sex;
+    $('#sActivity').value = String(s.activity);
+    $('#sStartDate').value = s.startDate;
+    $('#sStartKg').value = s.startKg;
+    $('#sGoal').value = s.goalKg;
+    const rs = $('#sRate');
+    if (![...rs.options].some((o) => Number(o.value) === s.rateKg)) rs.append(el('option', { value: String(s.rateKg), text: String(s.rateKg) }));
+    rs.value = String([...rs.options].find((o) => Number(o.value) === s.rateKg).value);
+    const h2 = (s.heightCm / 100) ** 2;
+    $('#healthyRange').textContent = `Healthy BMI range for ${heightLabel(s.heightCm)}: ${kg(18.5 * h2)}–${kg(24.9 * h2)} kg. A goal around BMI 21–22 (${kg(21 * h2)}–${kg(22 * h2)} kg) is a common middle target.`;
+    const lastExport = state.meta.lastExport;
+    $('#backupInfo').textContent = lastExport ? `Last backup: ${fmtDate(lastExport)}` : 'No backup exported yet.';
+  }
+  ['#sFt', '#sIn'].forEach((id) => $(id).addEventListener('input', () => {
+    const cm = ((Number($('#sFt').value) || 0) * 12 + (Number($('#sIn').value) || 0)) * 2.54;
+    $('#sCm').textContent = `${cm.toFixed(1)} cm`;
+  }));
+  $('#settingsForm').addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const cm = ((Number($('#sFt').value) || 0) * 12 + (Number($('#sIn').value) || 0)) * 2.54;
+    const next = sanitizeSettings({
+      heightCm: cm, age: $('#sAge').value, sex: $('#sSex').value, activity: $('#sActivity').value,
+      startDate: $('#sStartDate').value, startKg: $('#sStartKg').value, goalKg: $('#sGoal').value,
+      rateKg: $('#sRate').value, assumed: false,
+    });
+    if (Math.abs(next.heightCm - cm) > 0.5) { toast('Check your height'); return; }
+    state.settings = next;
+    save(); renderAll(); toast('Settings saved');
+  });
+
+  // ---------- Import / export ----------
+  function download(name, text, type) {
+    const blob = new Blob([text], { type });
+    const a = el('a', { href: URL.createObjectURL(blob), download: name });
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    state.meta.lastExport = todayYmd(); save(); fillSettings();
+  }
+  const csvCell = (v) => /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v;
+  $('#exportJson').addEventListener('click', () => {
+    download(`weight-backup-${todayYmd()}.json`, JSON.stringify({ app: 'weightlog', version: 1, exported: todayYmd(), entries: state.entries, settings: state.settings }, null, 2), 'application/json');
+  });
+  $('#exportCsv').addEventListener('click', () => {
+    const series = withTrend(state.entries);
+    const lines = ['date,weight_kg,trend_kg,note', ...series.map((e) => [e.d, e.w.toFixed(1), e.t.toFixed(2), csvCell(e.n || '')].join(','))];
+    download(`weight-${todayYmd()}.csv`, lines.join('\n') + '\n', 'text/csv');
+  });
+  function parseCsv(text) {
+    const out = [];
+    for (const line of text.split(/\r?\n/)) {
+      if (!line.trim()) continue;
+      const cells = []; let cur = '', q = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (q) { if (ch === '"' && line[i + 1] === '"') { cur += '"'; i++; } else if (ch === '"') q = false; else cur += ch; }
+        else if (ch === '"') q = true; else if (ch === ',') { cells.push(cur); cur = ''; } else cur += ch;
+      }
+      cells.push(cur);
+      const [d, w, third, fourth] = cells.map((c) => c.trim());
+      if (!isYmd(d)) continue;
+      // Accept both date,weight,note and our export's date,weight,trend,note
+      const note = fourth !== undefined ? fourth : (third !== undefined && isNaN(Number(third)) ? third : '');
+      out.push({ d, w: Number(w), n: note });
+    }
+    return out;
+  }
+  $('#importBtn').addEventListener('click', () => $('#importFile').click());
+  $('#importFile').addEventListener('change', async (ev) => {
+    const file = ev.target.files[0]; ev.target.value = '';
+    if (!file) return;
+    if (file.size > 2_000_000) { toast('File is too large'); return; }
+    const text = await file.text();
+    let incoming = [], settings = null;
+    try {
+      if (/^\s*[{[]/.test(text)) {
+        const j = JSON.parse(text);
+        incoming = sanitizeEntries(Array.isArray(j) ? j : j.entries);
+        if (j && j.settings) settings = sanitizeSettings(j.settings);
+      } else incoming = sanitizeEntries(parseCsv(text));
+    } catch (_) { toast('Could not read that file'); return; }
+    if (!incoming.length) { toast('No valid rows found'); return; }
+    const overlap = incoming.filter((e) => state.entries.some((x) => x.d === e.d)).length;
+    if (!confirm(`Import ${incoming.length} weigh-ins${overlap ? ` (${overlap} replace existing dates)` : ''}${settings ? ' and the saved settings' : ''}?`)) return;
+    const map = new Map(state.entries.map((e) => [e.d, e]));
+    incoming.forEach((e) => map.set(e.d, e));
+    state.entries = sanitizeEntries(Array.from(map.values()));
+    if (settings) state.settings = settings;
+    save(); renderAll(); toast(`Imported ${incoming.length} weigh-ins`);
+  });
+  $('#resetAll').addEventListener('click', () => {
+    if (!confirm('Delete all weigh-ins and settings from this browser? Export a backup first if you might want them.')) return;
+    if (!confirm('Really delete everything? This cannot be undone.')) return;
+    state = { entries: [], settings: { ...DEFAULT_SETTINGS, startDate: todayYmd() }, meta: {} };
+    save(); resetForm(); renderAll(); toast('All data deleted');
+  });
+
+  // ---------- Tabs ----------
+  function showTab() {
+    const name = (location.hash || '#track').slice(1);
+    const tab = ['track', 'plan', 'settings'].includes(name) ? name : 'track';
+    $$('section[data-tab]').forEach((sec) => sec.classList.toggle('active', sec.dataset.tab === tab));
+    $$('[data-tab-link]').forEach((a) => { if (a.dataset.tabLink === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    if (tab === 'track') drawChart(withTrend(state.entries));
+  }
+  window.addEventListener('hashchange', showTab);
+
+  function renderAll() { renderTrack(); renderPlan(); fillSettings(); }
+
+  resetForm();
+  renderAll();
+  showTab();
+
+  // Data saved in other tabs
+  window.addEventListener('storage', (ev) => { if (ev.key === KEY) { state = load(); renderAll(); } });
+
+  // Offline + installable
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+})();
+</script>
+</body>
+</html>

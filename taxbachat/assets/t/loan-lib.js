@@ -58,7 +58,8 @@
         else if (emi <= bal * i + 0.005) { emi = L.emi(bal, pct, Math.max(1, left)); stuck = true; }
         end = m - 1 + L.nper(bal, pct, emi);
       }
-      var open = bal, int = bal * i, pay = Math.min(emi, bal + int), prin = pay - int;
+      // The last scheduled EMI clears whatever rounding has left (a rupee or so on a very large loan), not a month more.
+      var open = bal, int = bal * i, pay = m === end ? bal + int : Math.min(emi, bal + int), prin = pay - int;
       bal = Math.max(0, bal - prin);
       if (bal < 0.005) bal = 0;
       var ex = o.extra && bal > 0 ? Math.min(bal, Math.max(0, o.extra(m) || 0)) : 0;

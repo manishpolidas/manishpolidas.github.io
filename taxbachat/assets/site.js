@@ -345,11 +345,24 @@
   TB.daysLeft = function (iso, now) {
     return Math.round((Date.parse(iso + "T00:00:00Z") - Date.parse(TB.todayIST(now) + "T00:00:00Z")) / 864e5);
   };
-  // Dated cards: built hidden; shown up to and including their last day (India time), removed after it.
+  // The small-savings quarter (config.RATE_QTR), from data-rateq="end|label" on the root tag. rateNote() is the line
+  // for results drawn by a script: after the quarter's last day it says these were that quarter's rates.
+  var rq = (root.getAttribute("data-rateq") || "|").split("|");
+  TB.rateQ = { end: rq[0], label: rq[1] };
+  TB.rateNote = function (short, now) {
+    var past = rq[0] && TB.daysLeft(rq[0], now) < 0;
+    return (past ? "These were the rates for " + rq[1] + ". " : "") +
+      (short ? "Check" : "Rates are reset every quarter; check") + " the current rate on India Post or the National Savings Institute.";
+  };
+  // Dated text, all by India time. [data-until]: built hidden; shown up to and including its last day, removed after it.
+  // [data-from]: built hidden; shown from that day on (a note that something has ended).
   function dated() {
     document.querySelectorAll("[data-until]").forEach(function (el) {
       if (TB.daysLeft(el.getAttribute("data-until")) >= 0) el.hidden = false;
       else el.parentNode.removeChild(el);
+    });
+    document.querySelectorAll("[data-from]").forEach(function (el) {
+      if (TB.daysLeft(el.getAttribute("data-from")) <= 0) el.hidden = false;
     });
   }
   // The next advance tax date (advance tax guide and calculator), from the instalment table in data-atnext

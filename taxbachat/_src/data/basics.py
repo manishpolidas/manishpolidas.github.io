@@ -126,9 +126,10 @@ B = [
     ),
     dict(
         slug="belated-return-2025-26",
-        name="File a late return for 2025-26 by 31 December",
+        name="Belated return for 2025-26",
         short="Belated return 2025-26",
-        line="Missed the 2025-26 deadline? You can still file a belated return until 31 December 2026, with a late fee of ₹1,000 if income is up to ₹5 lakh and ₹5,000 above that, plus interest on unpaid tax.",
+        line="Missed the 2025-26 deadline? You can file a belated return in a window that closes on 31 December 2026, with a late fee of ₹1,000 if income is up to ₹5 lakh and ₹5,000 above that, plus interest on unpaid tax.",
+        ends="2026-12-31", ended_text="This window has closed;", ended_link=("see your options", "return-routes-2025-26/"),
         topic="basics", kind="No penalty", by="Y", regime="both",
         upto=0, basis="", rate=0.312,
         dl="dec31", who=["salaried", "biz", "senior", "inv"],

@@ -3,13 +3,14 @@
 Scripts: static/t/smore-elss.js, smore-rfrb.js, smore-apy.js. Tests: tests/schemes_more_*.json.
 Rates and charts live in the dicts below so an update is one edit here.
 """
+import config as C  # noqa: E402
 
 CHECKED = "2026-12-09"
 
 # ELSS. ret: a sober default for the expected yearly return of an equity fund (not a forecast).
 ELSS = dict(ret=10, ppf=7.1, fd=7.0, c80=150000, exempt=125000, ltRate=0.125, lock=36)
 
-# RBI Floating Rate Savings Bonds, 2020 (Taxable). Coupon = NSC rate + 0.35%; NSC is 7.7% for October to December 2026
+# RBI Floating Rate Savings Bonds, 2020 (Taxable). Coupon = NSC rate + 0.35%; NSC is 7.7% for the quarter in config.RATE_QTR
 # and the RBI kept the coupon at 8.05% for 1 July to 31 December 2026. Reset each 1 January and 1 July.
 RFRB = dict(rate=8.05, nsc=7.7, spread=0.35, min=1000, tenure=7, tds=0.10, fd=7.0, rate_for="1 July to 31 December 2026",
             lock=dict(a60=6, a70=5, a80=4))
@@ -77,12 +78,12 @@ def tools(ui):
              + fld("c80", "Other 80C you already claim", "EPF, PPF, life cover, tuition fees, home-loan principal", "0")
              + fld("gains", "Other long-term equity gains in the year you sell", "Shares and equity funds. They use up the same ₹1.25 lakh exemption", "0"))
         + opt("Compare with",
-              fld("pr", "PPF rate, % a year", "7.1% for October to December 2026", "7.1", dec=True, val=str(ELSS["ppf"]))
+              fld("pr", "PPF rate, % a year", f"7.1% for {C.RATE_QTR['label']}", "7.1", dec=True, val=str(ELSS["ppf"]))
               + fld("fr", "Tax-saver FD rate, % a year", "Five-year tax-saver deposits: ask your bank. Interest is taxed at your slab", "7", dec=True, val=str(ELSS["fd"])),
               small="Optional")
     )
     elss = dict(
-        slug="elss-calculator", group="schemes", also=["invest"], order=60,
+        slug="elss-calculator", rates=True, group="schemes", also=["invest"], order=60,
         name="ELSS calculator",
         blurb="A SIP or lump sum in an ELSS fund: when each instalment unlocks, the 80C tax saved, the tax on gains, and PPF and a tax-saver FD alongside.",
         keywords=["elss", "tax saving mutual fund", "sip", "80c", "lock-in", "equity linked savings scheme", "3 year lock in", "123"],
@@ -156,7 +157,7 @@ def tools(ui):
         + opt("Compare with a bank FD", fld("fd", "Bank FD rate, % a year", "A bank’s rate for a five or seven-year FD, interest paid out", "7", dec=True, val=str(RFRB["fd"])), small="Optional")
     )
     rfrb = dict(
-        slug="rbi-floating-rate-bonds-calculator", group="schemes", also=["money"], order=70,
+        slug="rbi-floating-rate-bonds-calculator", rates=True, group="schemes", also=["money"], order=70,
         name="RBI floating rate savings bonds calculator",
         blurb="Half-yearly interest on the RBI Floating Rate Savings Bonds, 2020 (Taxable), after TDS and your slab, against a bank FD.",
         keywords=["frsb", "rbi bonds", "floating rate savings bond", "8.05", "rbi retail direct", "7 year bond", "senior citizen premature"],
@@ -172,7 +173,7 @@ def tools(ui):
         who=["senior", "inv"],
         sections=[
             ("How it works", ui.steps([
-                ("The rate is linked to the NSC", f"The coupon is the National Savings Certificate rate plus 0.35 percentage points. NSC pays {RFRB['nsc']}% for October to December 2026, so the bond pays {RFRB['rate']}%."),
+                ("The rate is linked to the NSC", f"The coupon is the National Savings Certificate rate plus 0.35 percentage points. NSC pays {RFRB['nsc']}% for {C.RATE_QTR['label']}, so the bond pays {RFRB['rate']}%."),
                 ("It resets twice a year", "The coupon is reset on 1 January and 1 July, from the NSC rate then. Interest is paid on the same two dates, with no compounding, so each payment is half of a year’s interest."),
                 ("Seven years, then the money comes back", "The bonds are repayable seven years after issue. Interest stops at maturity."),
                 ("Interest is taxed at your slab", "The interest is added to your income and taxed at your slab rate. The bank or post office deducts TDS before paying it, and you settle the rest in your return."),

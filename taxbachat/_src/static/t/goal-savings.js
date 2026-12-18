@@ -27,10 +27,10 @@
   function places(n, girl, g) {
     var L = [], fit = function (ok, text) { return '<span class="' + (ok ? "ok" : "bad") + '">' + text + "</span>"; };
     if (girl && (g === "edu" || g === "wed"))
-      L.push("<b>Sukanya Samriddhi</b>, for a daughter under 10: 8.2% for October to December 2026, tax-free, and in the old regime deposits count for 80C. " +
+      L.push("<b>Sukanya Samriddhi</b>, for a daughter under 10: 8.2% for " + TB.rateQ.label + ", tax-free, and in the old regime deposits count for 80C. " +
         fit(true, "Half can come out once she turns 18 or passes Class 10, for her education; the account matures 21 years after opening.") +
         ' <a href="../sukanya-samriddhi-calculator/">Sukanya Samriddhi calculator</a>');
-    L.push("<b>PPF</b>: 7.1% for October to December 2026, tax-free, 80C in the old regime. " +
+    L.push("<b>PPF</b>: 7.1% for " + TB.rateQ.label + ", tax-free, 80C in the old regime. " + TB.rateNote() + " " +
       (n >= 15 ? fit(true, "Fits: it matures after 15 years.") : n >= 7 ? fit(true, "Partly: one withdrawal a year is allowed from the seventh year.") :
         fit(false, "Locked in too long for this goal.")) + ' <a href="../ppf-calculator/">PPF calculator</a>');
     L.push("<b>ELSS funds</b>: equity funds with a three-year lock-in for each instalment, 80C in the old regime; long-term gains above ₹1.25 lakh a year are taxed at 12.5%. " +

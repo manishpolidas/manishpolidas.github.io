@@ -253,7 +253,7 @@ S = {
               dict(name="No road tax on electric vehicles, for now",
                    line="Odisha's road-tax and registration-fee waiver on electric vehicles is due to end on 31 "
                         "December 2026; register a new EV by then to get it.",
-                   kind="Road tax", dl="dec31")],
+                   kind="Road tax", dl="dec31", ends="2026-12-31")],
         notes={"professional-tax-deduction": "Odisha abolished professional tax from 1 April 2026, so for 2026-27 "
                                              "there is normally nothing to claim.",
                "hra-exemption": _hra40("Odisha")}),
@@ -322,7 +322,7 @@ S = {
               dict(name="No road tax on electric vehicles, for now",
                    line="Telangana's road-tax waiver on electric vehicles is due to end on 31 December 2026; register "
                         "a new EV by then to keep it.",
-                   kind="Road tax", dl="dec31")],
+                   kind="Road tax", dl="dec31", ends="2026-12-31")],
         notes={"professional-tax-deduction": "Up to ₹200 a month here; claim what your pay slips show, in the old regime.",
                "hra-exemption": "Hyderabad is a 50% HRA city from April 2026; elsewhere in Telangana the limit is 40%."}),
     "TR": dict(

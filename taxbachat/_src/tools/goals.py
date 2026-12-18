@@ -1,6 +1,7 @@
 """Planning calculators with the tax angle: retirement corpus, goal savings, emergency fund, life cover,
 inflation and the Cost Inflation Index, and FD vs debt fund vs arbitrage fund. Scripts: static/t/goal-*.js,
 which share static/t/goal-common.js. See _src/TOOLS.md."""
+import config as C  # noqa: E402
 
 VERIFIED = "2026-12-08"
 
@@ -75,7 +76,7 @@ def _retirement(ui):
               + chk("npsgov", "NPS through a government job", "Government subscribers buy an annuity with at least "
                     "40% of NPS; others with 20%")
               + fld("epfr", "EPF interest, %", "8.25% for 2025-26", "8.25", dec=True, val="8.25")
-              + fld("ppfr", "PPF interest, %", "7.1% for October to December 2026", "7.1", dec=True, val="7.1"),
+              + fld("ppfr", "PPF interest, %", f"7.1% for {C.RATE_QTR['label']}", "7.1", dec=True, val="7.1"),
               "Optional: monthly saving and rates")
     )
     how = ui.steps([
@@ -132,7 +133,7 @@ def _retirement(ui):
         f"their name is theirs, not yours, so it is often taxed at a lower slab. "
         f"{ui.brk('invest-in-your-parents-names', 'Investing through your parents')}.",
         "At 60 or over they can put up to ₹30 lakh into the Senior Citizens' Savings Scheme, which pays 8.2% for "
-        "October to December 2026, quarterly. The interest is taxable. "
+        f"{C.RATE_QTR['label']}, quarterly. The interest is taxable. "
         f"{ui.brk('senior-citizens-savings-scheme', 'SCSS')}.",
         "Banks cut no TDS on a senior's interest until it passes ₹1 lakh a year from that bank, and a Form 121 "
         f"declaration (the old 15H) stops it when their tax will be nil. {ui.brk('form-15g-15h', 'Form 121')}.",
@@ -173,7 +174,7 @@ def _retirement(ui):
          "short, the monthly support that would fill the gap this year, rising with prices."),
     ])
     return dict(
-        slug="retirement-corpus-calculator",
+        slug="retirement-corpus-calculator", rates=True,
         group="money",
         also=["family"],
         order=30,
@@ -259,11 +260,11 @@ def _goal(ui):
         "in 2025-26.",
     ])
     where = ui.bullets([
-        f"<b>Sukanya Samriddhi</b> for a daughter under 10: 8.2% for October to December 2026, tax-free in both "
+        f"<b>Sukanya Samriddhi</b> for a daughter under 10: 8.2% for {C.RATE_QTR['label']}, tax-free in both "
         f"regimes, and 80C in the old. Deposits run 15 years; half can be withdrawn for her education once she turns 18 or passes Class 10, and "
         f"the account matures 21 years after opening. {ui.brk('sukanya-samriddhi', 'Sukanya Samriddhi')}, "
         f"{ui.tool('sukanya-samriddhi-calculator', 'Sukanya Samriddhi calculator')}.",
-        f"<b>PPF</b>: 7.1% for October to December 2026, tax-free, 80C in the old regime; 15-year term, partial "
+        f"<b>PPF</b>: 7.1% for {C.RATE_QTR['label']}, tax-free, 80C in the old regime; 15-year term, partial "
         f"withdrawals from the seventh year. {ui.brk('ppf', 'PPF')}, {ui.tool('ppf-calculator', 'PPF calculator')}.",
         f"<b>ELSS</b>: equity funds with a three-year lock-in that count for 80C in the old regime. Long-term gains "
         f"above ₹1.25 lakh a year are taxed at 12.5%. {ui.brk('elss', 'ELSS')}, "
@@ -299,7 +300,7 @@ def _goal(ui):
          f"{ui.tool('life-insurance-cover-calculator', 'life insurance cover calculator')} explains the rules."),
     ])
     return dict(
-        slug="goal-savings-calculator",
+        slug="goal-savings-calculator", rates=True,
         group="money",
         order=32,
         name="Goal savings calculator",

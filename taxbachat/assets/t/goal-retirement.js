@@ -100,10 +100,10 @@
 
     var notes = [
       "Inflation and returns are assumptions, not promises: one percentage point either way changes the answer a lot, so try a few. We work in whole years.",
-      "EPF earned 8.25% for 2025-26 and PPF pays 7.1% for October to December 2026; the PPF rate is reset every quarter. PPF runs 15 years and can be extended in five-year blocks, so we assume it stays invested.",
+      "EPF earned 8.25% for 2025-26 and PPF pays 7.1% for " + TB.rateQ.label + "; the PPF rate is reset every quarter. " + TB.rateNote(true) + " PPF runs 15 years and can be extended in five-year blocks, so we assume it stays invested.",
       "We count the whole NPS corpus in the pot. At least " + (gov ? "40%" : "20%") + " must buy an annuity, which pays a pension for life rather than a lump sum" + (fN && fN <= 8e5 ? "; a corpus of ₹8 lakh or less can be taken out in full" : "") + "."
     ];
-    if (pa) notes.push("Money you give your parents is a gift from a relative, so it isn’t taxed, and the interest it earns in their name is taxed as their income, often at a lower rate. At 60 or more they can put up to ₹30 lakh in the Senior Citizens’ Savings Scheme (8.2% for October to December 2026, taxable); in the old regime they can deduct up to ₹50,000 of deposit interest, and banks cut no TDS until a senior’s interest passes ₹1 lakh a year.");
+    if (pa) notes.push("Money you give your parents is a gift from a relative, so it isn’t taxed, and the interest it earns in their name is taxed as their income, often at a lower rate. At 60 or more they can put up to ₹30 lakh in the Senior Citizens’ Savings Scheme (8.2% for " + TB.rateQ.label + ", taxable); in the old regime they can deduct up to ₹50,000 of deposit interest, and banks cut no TDS until a senior’s interest passes ₹1 lakh a year.");
 
     var csv = [["Step", "How", "Amount"]].concat(work.map(function (w) { return [T.strip(w[0]), T.strip(w[1]), typeof w[2] === "number" ? Math.round(w[2]) : w[2]]; }));
     return {

@@ -584,6 +584,7 @@ B = [
             ("Forms 44 and 45 (reported; unconfirmed): FAQs on foreign tax credit (Income Tax Department)", "https://www.incometaxindia.gov.in/documents/d/guest/form-44-45-faqs"),
             ("FAST-DS 2026: FAQs on the foreign assets disclosure scheme (e-filing portal)", "https://www.incometax.gov.in/iec/foportal/newdownloads/form1/of%20fast-ds-faq"),
         ],
+        ends="2026-12-31",  # FAST-DS 2026 closes on 31 December 2026 (watch list)
         checked="2026-12-09",
     ),
     dict(

@@ -3,12 +3,13 @@
 Rates and limits live in the dicts below, each with the period it applies to, so a quarterly or yearly
 update is one edit here. The scripts read them from the page (TB.T.data()), and the form defaults use them too.
 """
+import config as C  # noqa: E402
 
 CHECKED = "2026-12-09"
 
 # Public Provident Fund. The rate is set every quarter by the Ministry of Finance.
 PPF = dict(
-    rate=7.1, rate_for="1 October to 31 December 2026",
+    rate=7.1, rate_for=C.RATE_QTR["span"],
     next="The rate for January to March 2027 is due by 31 December 2026.",
     min=500, max=150000, now=2026,  # now: the tax year (by its first calendar year) the projection starts in
 )
@@ -105,7 +106,7 @@ def _ppf(ui):
         "education, or a change in your residency, and the interest is cut by 1% a year for the whole period.",
     ])
     return dict(
-        slug="ppf-calculator",
+        slug="ppf-calculator", rates=True,
         group="schemes",
         layout="stack",
         order=10,
@@ -192,8 +193,8 @@ def _ppf(ui):
             ])),
         ],
         sources=[
-            ("Ministry of Finance, Department of Economic Affairs: small savings rates by quarter, including "
-             "October to December 2026", "https://dea.gov.in/budget-division/475"),
+            ("Ministry of Finance, Department of Economic Affairs: small savings rates by quarter, including " +
+             C.RATE_QTR["label"], "https://dea.gov.in/budget-division/475"),
             ("Public Provident Fund Scheme, 2019 (G.S.R. 915(E), 12 December 2019), India Post",
              "https://www.indiapost.gov.in/documents/offerings/schemesandservices/posb/PublicProvidentFundScheme2019English.pdf"),
             ("Income Tax Department: section navigator, 10(11) to Schedule II of the Income-tax Act, 2025",

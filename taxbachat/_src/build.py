@@ -7,6 +7,7 @@ Reads config.py and data/*.py, writes every HTML page, the Markdown and JSON
 files for agents, and copies static/ into assets/. Everything in taxbachat/
 except _src/ is generated, so edit the data or this file, never the output.
 """
+import datetime
 import hashlib
 import html
 import importlib
@@ -711,7 +712,7 @@ def page(rel, title, desc, body, scripts=(), ld=None, lang="en-IN", head="", kin
     if hl == "hi":  # Hindi chrome: header, menu, footer and its link lists, from tools/_hi_ui.py
         hd, ft = HIU.tr_html(hd), HIU.tr_html(ft)
     doc = (
-        f'<!DOCTYPE html><html lang="{hl}" data-base="{C.BASE}" data-site="{C.SITE}"><head><meta charset="utf-8">'
+        f'<!DOCTYPE html><html lang="{hl}" data-base="{C.BASE}" data-site="{C.SITE}" data-rateq="{C.RATE_QTR['end']}|{C.RATE_QTR['label']}"><head><meta charset="utf-8">'
         f'<meta name="viewport" content="width=device-width,initial-scale=1">'
         f'<title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{E(url)}">'
         f'<meta property="og:type" content="website"><meta property="og:site_name" content="{C.SITE_NAME}">'
@@ -1245,7 +1246,7 @@ def build_break(b):
 
     body = (
         f'<main class="w"><article class="bp">{crumb((C.BASE + "topics/" + tslug + "/", tlabel), (None, b["name"]))}'
-        f'<h1>{nw(b["name"])}</h1><p class="lede">{E(b["lede"])}</p>{advance_next() if b["slug"] == "advance-tax" else ""}{tocalc}<p class="answer">{E(answer(b))}</p>'
+        f'<h1>{nw(b["name"])}</h1><p class="lede">{E(b["lede"])}</p>{ended_note(b)}{advance_next() if b["slug"] == "advance-tax" else ""}{tocalc}<p class="answer">{E(answer(b))}</p>'
         f'<div class="flags">{"".join(flags)}</div>'
         f'<div class="plate datasheet">{dial(b)}{facts(b)}</div>{nx}'
         f'<div class="cols"><div><section id="how-to-do-it"><h2>How to do it</h2><ol class="steps">{steps}</ol>{calc_box(b)}{ask_box(b)}</section>'
@@ -1413,7 +1414,7 @@ def build_states():
         kind = "Union territory" if code in C.UNION_TERRITORIES else "State"
         items.append(f'<a href="{C.BASE}states/{state_slug(name)}/"><b>{E(name)}</b><i>{E(summ)}</i>'
                      f'<span class="m">{kind}{", " + str(n) + (" item" if n == 1 else " items") if n else ""}</span></a>')
-        rows = "".join(f'<div class="strow"><span class="nm">{E(r["name"])}</span><span class="ds">{E(r["line"])}</span>'
+        rows = "".join(f'<div class="strow"><span class="nm">{E(r["name"])}</span><span class="ds">{E(r["line"])}{ended_note(r, "span")}</span>'
                        f'<span class="tags"><span>{E(r["kind"])}</span>'
                        f'{"<span class=dl>By " + E(C.DEADLINES[r["dl"]]["label"]) + "</span>" if r.get("dl") else ""}'
                        f'</span></div>' for r in st.get("rows", []))
@@ -1940,7 +1941,7 @@ PINNED = [
 ]
 TOOL_FIELDS = {"slug", "group", "name", "blurb", "h1", "lede", "form", "script", "sources", "verified", "title", "desc",
                "out", "empty", "out_title", "small", "sections", "related", "keywords", "example", "data", "css",
-               "layout", "regime", "also", "scripts", "who", "order", "kind", "assume", "sample", "pre", "ids"}
+               "layout", "regime", "also", "scripts", "who", "order", "kind", "assume", "sample", "pre", "ids", "rates"}
 
 
 def steps_html(items):
@@ -1960,6 +1961,58 @@ def table_html(head, rows, cls=""):
 
 def faq_html(items):
     return '<div class="faq">' + "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in items) + "</div>"
+
+
+def day_after(iso):
+    return (datetime.date.fromisoformat(iso) + datetime.timedelta(days=1)).isoformat()
+
+
+def rate_note():
+    """Beside small-savings rates: a neutral line that is true in any quarter, and, from the day after the quarter in
+    config.RATE_QTR ends (site.js shows [data-from]), a lead-in saying these were that quarter's rates."""
+    R = C.RATE_QTR
+    links = " or ".join(f'{"the " if n.startswith("the ") else ""}<a href="{u}">{E(n.removeprefix("the "))}</a>' for n, u in C.RATE_CHECK)
+    return (f'<span class="ratenote"><span data-from="{day_after(R["end"])}" hidden>These were the rates for {E(R["label"])}. </span>'
+            f'Rates are reset every quarter; check the current rate on {links}.</span>')
+
+
+def ended_note(b, tag="p"):
+    """For text that holds a date something ends on (field "ends"): a note shown only from the day after, by site.js.
+    "ended_text" overrides the default wording; "ended_link" is (link text, path under the site)."""
+    if not b.get("ends"):
+        return ""
+    t = b.get("ended_text") or f"This was due to end on {date_words(b['ends'])}; check whether it was extended."
+    lk = b.get("ended_link")
+    t = E(t) + (f' <a href="{C.BASE}{lk[1]}">{E(lk[0])}</a>.' if lk else "")
+    if tag == "span":
+        return f' <span class="endnote" data-from="{day_after(b["ends"])}" hidden><b>{t}</b></span>'
+    return f'<p class="hint endnote" data-from="{day_after(b["ends"])}" hidden><b>{t}</b></p>'
+
+
+# Dated wording the build can't check: (what, where, the last day it is right). stale_lint() warns 14 days ahead and
+# after; break fields "ends" and state rows' "ends" are added to it. Update or remove an entry once its text is updated.
+STALE_TEXT = [
+    ("small-savings-rates", f"config.RATE_QTR, {C.RATE_QTR['label']}", C.RATE_QTR["end"]),
+    ("rbi-floating-rate-bonds-calculator", "tools/schemes_more.py RFRB coupon for 1 July to 31 December 2026", "2026-12-31"),
+    ("ppf-calculator", "tools/schemes_retire.py PPF next: rate for January to March 2027 due by 31 December 2026", "2026-12-31"),
+    ("revised-return-2025-26", "data/basics.py: revised return until 31 March 2027", "2027-03-31"),
+    ("updated-return", "data/basics.py: 2021-22 window closes on 31 March 2027", "2027-03-31"),
+    ("biz-common.js", "static/t/biz-common.js: 2026-27 advance tax instalment dates", "2027-03-31"),
+]
+
+
+def stale_lint(today=None):
+    """Warnings only: print dated text that is past its last day, or within 14 days of it (India time)."""
+    if today is None:
+        today = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(minutes=330)).date()
+    rows = list(STALE_TEXT) + [(b["slug"], "break field ends", b["ends"]) for b in BR if b.get("ends")]
+    rows += [(f"states/{state_slug(C.STATES[c])}", r["name"], r["ends"]) for c, st in S.items() for r in st.get("rows", []) if r.get("ends")]
+    for slug, what, iso in rows:
+        n = (datetime.date.fromisoformat(iso) - today).days
+        if n < 0:
+            print(f"STALE: {slug} {iso} ({what})")
+        elif n <= 14:
+            print(f"Stale soon: {slug} {iso} ({what})")
 
 
 def brk(slug, text=None):
@@ -2128,10 +2181,11 @@ def build_tool(t):
     # The planners link back to the full list of breaks on the home page.
     back = (f'<p class="small tback"><a href="{C.BASE}#list">Browse all {len(OPEN)} breaks</a></p>'
             if t["slug"] in ("tax-saving-plan", "march-tax-saver") else "")
+    rnote = f'<p class="small ratenote">{rate_note()}</p>' if t.get("rates") else ""  # small-savings rates on the page
     body = (
         f'<main class="w tool">{css}<article class="bp">'
         f'{crumb((C.BASE + "calculators/", "Calculators"), (group_url(g), GROUPS[g][0]), (None, t["name"]))}'
-        f'{back}<h1>{nw(t["h1"])}</h1>{HIU.switch_en(t["slug"])}<p class="lede">{t["lede"]}</p>{advance_next(False) if t["slug"] == "advance-tax-calculator" else ""}{t.get("pre", "")}'
+        f'{back}<h1>{nw(t["h1"])}</h1>{HIU.switch_en(t["slug"])}<p class="lede">{t["lede"]}</p>{rnote}{advance_next(False) if t["slug"] == "advance-tax-calculator" else ""}{t.get("pre", "")}'
         f'{sample}<p class="tfav"><button class="lnk" id="tfav" type="button" aria-pressed="false"><span>Add to favourites</span></button></p>'
         f'<div class="calc{lay}">{form}{out}</div>'
         f'<div class="prose tprose">{secs}</div>{rel_html}{near_html}{srcs}</article></main>{data}'
@@ -2328,6 +2382,7 @@ def main():
     build_sitemap()
     build_pwa()
     print(f"{len(BR)} breaks, {len(SITEMAP)} pages written to {OUT}")
+    stale_lint()
 
 
 if __name__ == "__main__":

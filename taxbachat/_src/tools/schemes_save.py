@@ -4,8 +4,9 @@ All five pages share one script, static/t/ssav-calc.js. Update the rates below e
 announces them by the last working day of the quarter before (next due by 31 December 2026, for January to
 March 2027). Rates are % a year.
 """
+import config as C  # noqa: E402
 
-QUARTER = "1 October to 31 December 2026"
+QUARTER = C.RATE_QTR["span"]
 RATES = dict(ssy=8.2, scss=8.2, nsc=7.7, kvp=7.5, ppf=7.1, td5=7.5)
 KVP_MONTHS = 115  # the months a KVP takes to double at RATES["kvp"]
 CHECKED = "2026-12-09"
@@ -28,7 +29,7 @@ CSS = (".ssav-h{font-size:15px;font-weight:600;margin:24px 0 0}"
 # Sources read for these pages (December 2026). nsiindia.gov.in, indiapost.gov.in and dea.gov.in pages were read
 # through search results; their PDFs could not be opened from where this was built.
 S_RATES = [
-    ("Small savings rates for 1 October to 31 December 2026: DEA office memorandum of 30 September 2026, as reproduced",
+    ("Small savings rates for " + QUARTER + ": DEA office memorandum of 30 September 2026, as reproduced",
      "https://taxguru.in/finance/small-savings-interest-rates-unchanged-october-december-2026.html"),
     ("Department of Economic Affairs: small savings notices", "https://dea.gov.in/budget-division/475"),
     ("National Savings Institute: interest rates on small savings", "https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=132"),
@@ -82,7 +83,7 @@ def tools(ui):
                 "tax-free in both regimes"],
     ])
     ssy = dict(
-        slug="sukanya-samriddhi-calculator", group="schemes", also=["family"], order=30,
+        slug="sukanya-samriddhi-calculator", rates=True, group="schemes", also=["family"], order=30,
         name="Sukanya Samriddhi calculator",
         blurb="What your daughter gets at 21 from yearly deposits, year by year, with the 80C tax saving and a withdrawal at 18.",
         keywords=["ssy", "sukanya", "sukanya samriddhi yojana", "girl child", "daughter", "80c", "10(11a)", "post office"],
@@ -192,7 +193,7 @@ def tools(ui):
                 "old regime"],
     ])
     scss = dict(
-        slug="scss-calculator", group="schemes", also=["family"], order=35,
+        slug="scss-calculator", rates=True, group="schemes", also=["family"], order=35,
         name="SCSS calculator",
         blurb="Quarterly income from the Senior Citizens’ Savings Scheme before and after tax, with TDS, 80C, 80TTB and early closure.",
         keywords=["scss", "senior citizen savings scheme", "senior citizens", "post office", "quarterly interest", "80ttb",
@@ -283,7 +284,7 @@ def tools(ui):
              + fld("age", "Your age", "60 or more changes the old regime’s slabs", "35", p="age"))
     )
     nsc = dict(
-        slug="nsc-calculator", group="schemes", order=45,
+        slug="nsc-calculator", rates=True, group="schemes", order=45,
         name="NSC calculator",
         blurb="National Savings Certificate: maturity value, the interest to declare each year, and the 80C on reinvested interest.",
         keywords=["nsc", "national savings certificate", "post office", "80c", "accrued interest", "reinvested interest"],
@@ -374,7 +375,7 @@ def tools(ui):
              + fld("age", "Your age", "60 or more changes the old regime’s slabs", "35", p="age"))
     )
     kvp = dict(
-        slug="kvp-calculator", group="schemes", order=55,
+        slug="kvp-calculator", rates=True, group="schemes", order=55,
         name="Kisan Vikas Patra (KVP) calculator",
         blurb="When your KVP doubles, the interest year by year, and the tax if you declare it each year or all at maturity.",
         keywords=["kvp", "kisan vikas patra", "double money", "115 months", "post office", "accrual"],
@@ -470,7 +471,7 @@ def tools(ui):
                   "10", dec=True))
     )
     fd = dict(
-        slug="tax-saver-fd-calculator", group="schemes", order=50,
+        slug="tax-saver-fd-calculator", rates=True, group="schemes", order=50,
         name="Tax-saver FD calculator",
         blurb="A five-year tax-saver deposit after tax on the interest, with the 80C saving, TDS, and PPF and ELSS side by side.",
         keywords=["tax saver fd", "5 year fd", "fixed deposit", "80c", "tds", "post office time deposit", "bank fd"],

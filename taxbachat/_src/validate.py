@@ -15,7 +15,7 @@ import config as C  # noqa: E402
 BREAK_MODULES = ["salary", "savings", "basics", "health_family", "home_invest", "business", "more", "extra"]
 REQUIRED = ["slug", "name", "short", "line", "topic", "kind", "by", "regime", "upto", "basis",
             "dl", "who", "old", "new", "src", "steps", "need", "watch"]
-ALLOWED = set(REQUIRED) | {"lede", "rate", "newflag", "changed", "status", "refs", "checked"}
+ALLOWED = set(REQUIRED) | {"lede", "rate", "newflag", "changed", "status", "refs", "checked", "ends", "ended_text", "ended_link"}
 
 
 def load(names):

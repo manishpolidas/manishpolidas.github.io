@@ -914,7 +914,7 @@
     // Clip
     const defs = sv('defs');
     const clip = sv('clipPath', { id: 'plotClip' });
-    clip.append(sv('rect', { x: m.l, y: m.t - 6, width: pw, height: ph + 12 }));
+    clip.append(sv('rect', { x: m.l - 6, y: m.t - 6, width: pw + 12, height: ph + 12 }));
     defs.append(clip);
     svg.append(defs);
 

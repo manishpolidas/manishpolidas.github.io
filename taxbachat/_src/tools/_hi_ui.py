@@ -85,6 +85,8 @@ E = {
     # ---- old vs new (build.py page, calc.js)
     "Old vs new": "पुरानी बनाम नई",
     "Old regime or new?": "पुरानी व्यवस्था या नई?",
+    "What next:": "आगे क्या:",
+    "Make rent receipts": "किराये की रसीदें बनाएँ",
     "You": "आप",
     "Your age": "आपकी उम्र",
     "On 31 March 2027": "31 मार्च 2027 को",

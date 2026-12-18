@@ -71,6 +71,7 @@ _src/tests/<area>.json      cases for node tests/run.js
 | `example` | `{field: value}` that shows a typical result; the smoke test opens the page with these |
 | `sections` | `[(heading, html)]` under the calculator: how it works, the rules, a worked example, questions |
 | `related` | slugs of breaks in `data/*.py` it touches (shown as links with their worth) |
+| `next` | `[(slug, label)]` of calculators to try after this one, shown as "What next" under the result only when there is one (not when the result has its own `.nx` next steps); each slug must be in tools.json |
 | `sources`, `verified` | see Accuracy. Both required. |
 | `keywords` | words people might search for on the hub (`["80gg", "rent receipts"]`) |
 | `order` | 1 to 99, lower comes first in its group (default 50) |

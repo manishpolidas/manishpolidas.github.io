@@ -316,3 +316,24 @@ Also built: the 8-step salary tax planner (pro-*), Fill from your documents, Sen
 - Cash-flow planner: safe-to-spend floored at ₹0 with the shortfall shown; rent-vs-buy, prepayment, GST composition "−₹0" fixed.
 - Payslip checker / slip decoder warn when deductions exceed pay; professional tax capped at ₹2,500 (Article 276) in the structure optimiser and pro restructuring.
 - input_fuzz_known.json is now empty.
+- Round 46 addendum: salary-simulator countdown CSS fixed (`.steps li>div>span`), checked on 306 pages × 4 themes × 2 widths.
+
+### Round 48 (2026-12-18) — 5 test features in parallel
+- tests/config_literals.py: finds hard-coded copies of Budget figures (slabs, rebate, standard deduction, 80C/80D/NPS/80TTB caps, CG rates/exemption, top rate); dry run showed the core engine follows tax.js. 109 copies found (fixed in round 50).
+- tests/cg_crosscheck.js: 13 pages agree on listed-equity CG tax (5 cases × 4 incomes, 3 sweeps). Found: Ask ignored the ₹12 lakh rebate (fixed in round 49).
+- tests/deduction_crosscheck.js: HRA/80C/80D/NPS across 15 pages. Found: basic typed as 0 treated as blank on 4 pages; own NPS over ₹50,000 dropped on 5 pages (fixed in round 49).
+- tests/share_all.js: Copy link round trip on 187 pages. Found: Hindi links opened English pages; one Hindi note reverted to English after edits (fixed in round 49).
+- tests/hindi_fuzz.js: odd inputs on the 6 Hindi calculators. Found 7 untranslated message groups (fixed in round 49).
+
+### Round 49 (2026-12-18) — fixes for round 48 findings
+- Hindi: 7 message groups translated; hi.js now translates a rewritten element as a whole before its children.
+- Copy link keeps the page language (tools.js link()).
+- Shared TB.tax.npsOwn: own NPS above ₹50,000 counts under 80CCD(1) within the ₹1.5 lakh 80CCE limit (e-filing portal ITR-1 help, cited). Basic typed as 0 now means 0.
+- Ask computes CG tax with TB.tax.compute (rebate and surcharge included).
+- tests/run.js skips any *_known.json / *_ok.json allowlist.
+
+### Round 50 (2026-12-18) — Budget readiness, 5 groups in parallel
+- Salary core, deduction caps, payroll/pro planners, capital gains and build-time Python data now read figures from static/tax.js (new exports: L.rebateOldMax, stdFor, reliefEnd; Python via taxjs.py). Hard-coded copies down from 109 to 2.
+- Salary pages' hand-written sentences guarded by WRITTEN_FOR (build warns after a Budget change).
+- Own NPS spill-over rule extended to Form 16, ITR guide and the pro planners. Earlier-year notes fixed (₹7 lakh rebate for 2023-24/2024-25).
+- MAINTAINING.md: after-Budget steps.

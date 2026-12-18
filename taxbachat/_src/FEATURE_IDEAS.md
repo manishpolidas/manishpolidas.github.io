@@ -132,3 +132,11 @@ Also built: the 8-step salary tax planner (pro-*), Fill from your documents, Sen
 - TDS on property/rent: certificate downloaded from TRACES (Form 141 FAQ 22); deposit within 30 days of month end (FAQ 11) and Schedule E from 1 Oct 2026 (FAQ 1) cited.
 - Tax audit: Form 26 merges 3CA/3CB/3CD for tax year 2026-27, report due 30 Sep 2027; old forms for AY 2026-27 due 30 Sep 2026; thresholds unchanged (income-tax-forms FAQ 28-30). Calendar audit date now "set".
 - Next: response-to-outstanding-demand help (FAQ URL 404'd), 26AS mismatch FAQ (undated), ITR-3 page.
+
+### Round 20 (2026-12-18)
+- Added (respond-to-outstanding-demand FAQ): three responses incl. disagree in full or part with listed reasons; pay the undisputed part; no response means the demand is confirmed and may be adjusted against a refund or shown payable against the PAN. "Agreeing is final" not added (not in the FAQ text).
+- Added (e-Proceedings guide): Pending Actions > e-Proceedings > View Notice; adjournment only for officer notices; 139(9) agree with corrected return or disagree with reason; partial/full response, remarks up to 4,000 characters, attachments up to 5 MB, keep the Transaction ID.
+- Reworded: defective return (139(9)) response time now "the time given in the notice; the e-Proceedings FAQ says 15 days from receiving it, or the time the notice specifies; you can ask for an extension".
+- Checked: no page says seniors get a higher basic exemption in the new regime (myth cards correctly say it is false). The portal's senior-citizen page states one; it looks stale and is not cited.
+- Note: a dashboard test that prints "Saved yesterday" can flake when run across midnight.
+- Next: 26AS help, NRI and HUF help pages, condonation-of-delay help; or a non-verification improvement (round 20 suggested a "last checked against the portal" note per page).

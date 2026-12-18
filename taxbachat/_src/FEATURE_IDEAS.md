@@ -255,3 +255,10 @@ Also built: the 8-step salary tax planner (pro-*), Fill from your documents, Sen
 - FIXED an error from round 11: the loss-carry-forward-register carried new-regime house-property loss forward. The portal (return-applicable-3 and -1, section 24(b) table, new regime) says the loss "cannot be set off against any other heads in schedule CYLA and cannot be carry forward to further years". Register now marks it "Lost: new regime" (same-year HP income only); old-regime brought-forward losses kept with a "check before relying on it" warning. late-filing-fee-calculator's "what a late return gives up" row also corrected. VERIFY.md confirmed line added.
 - New MAINTAINING.md (quick start, quarterly small-savings update with all 13 files, yearly switch, STALE_TEXT lint and a what-expires-when table, VERIFY.md, adding tools/guides, release checklist); tests/maintaining_doc.py checks every named code identifier and path still exists.
 - Rejected: separate house-property loss planner (the register covers it); per-page "checked" badge (rejected in round 21).
+
+### Round 40 (2026-12-18)
+- Rule audit of early tools against portal pages: no disagreement in 8 rules (87A amounts and resident-only; ITR-1 bars; 80TTA/80TTB/80D/80CCD(1B)/80C/80CCD(2) limits; 80GG limits). Citations added to VERIFY.md.
+- 80GG: portal says Form 10BA is mandatory with its acknowledgement number in Schedule 80GG; deduction checker, HRA calculator and HRA guide now say "File Form 10BA (now Form No. 31) ... Schedule 80GG". Form No. 31 replacing 10BA recorded as NOT confirmed on the portal.
+- Noted: the portal's return-applicable-1 still says "One House Property" for ITR-1; the ITR-1 FAQ says up to two (site follows the FAQ). return-applicable-3's new-regime 87A row is out of date (₹20,000 / ₹7 lakh); not cited for that.
+- Not confirmed on the portal: new-regime 87A on special-rate income; old-regime 87A against 112A; gift relatives list; 80GG own-house condition.
+- Next audit targets: family pension deduction, HRA with own house, TDS thresholds, 44AD/44ADA conditions (look for ITR-2/3/4 FAQs).

@@ -228,3 +228,11 @@ Also built: the 8-step salary tax planner (pro-*), Fill from your documents, Sen
 - Build lint (warnings): STALE_TEXT + stale_lint() prints "Stale soon" within 14 days and "STALE" after. Today: 7 items for 31 Dec 2026 (rates quarter, RFRB coupon, PPF next-quarter note, FAST-DS, belated, 2 EV waivers).
 - MAINTAINER: when the January-March 2027 small-savings rates are notified (late Dec), update config.RATE_QTR and the rates; also RFRB coupon and the PPF "next quarter" note.
 - Next round: the 31 March 2027 batch (home/hub "before 31 March" wording, ~40 guides with "by 31 March", biz-common.js hard-coded 2026 instalment dates, revised return 2025-26 closing, 2021-22 updated-return window).
+
+### Round 36 (2026-12-18)
+- 31 March 2027 batch, all date-aware (unchanged until 31 March; switches on 1 April 2027): home lede line, "How much room is left before 31 March" button → "Plan next year's tax saving", menu "Before 31 March" → "Tax saving", salary-simulator step, 31-March hub note. Day counts already blank when past (checked).
+- 34 guides with a 31 March deadline get "Tax year 2026-27 ended on 31 March 2027. The same steps apply for 2027-28, by 31 March 2028." from 1 April.
+- Closing windows: revised-return-2025-26 (→ return routes) and the 2021-22 updated-return window ("the oldest year you can still update is 2022-23", consistent with the 48-month rule confirmed in round 15).
+- JS: biz-common.js instalment dates now roll with the tax year (15 June 2027 … 15 March 2028 after 31 March); biz-cashflow passes the year; adv-core.js notes the year has ended. No tax arithmetic changed.
+- The copy-paste prompt (textarea) reworded to be right before and after the date.
+- Lint covers these; tests/stale_dates.js checks 20 Mar and 2 Apr 2027 on 12 pages.

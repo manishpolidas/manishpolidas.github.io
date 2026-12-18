@@ -42,11 +42,11 @@
 
       var chk = null, rows = [];
       if (v.price > 0) {
-        var loan = Math.min(v.price - dp, (v.price * ltv) / 100), e = loan > 0 ? L.emi(loan, rate, n) : 0, dpShare = ((v.price - loan) / v.price) * 100;
+        var loan = Math.max(0, Math.min(v.price - dp, (v.price * ltv) / 100)), e = loan > 0 ? L.emi(loan, rate, n) : 0, dpShare = ((v.price - loan) / v.price) * 100;
         var ok1 = e <= maxEmi + 0.5, ok2 = dpShare >= rdp - 1e-9, ok3 = n <= Math.round(rten * 12), ok4 = e <= capEmi + 0.5;
         var mk = function (ok) { return ok ? "Within" : "Over"; };
         chk = { price: v.price, loan: loan, emi: e, ok: [ok1, ok2, ok3, ok4] };
-        rows = [["Vehicle price you have in mind", v.price], ["Loan it needs (after your down payment and the lender’s share)", loan], ["EMI on it", e],
+        rows = [["Vehicle price you have in mind", v.price], ["Loan it needs (after your down payment and the lender’s share)", loan >= 0.5 ? loan : "None: your down payment covers the price"], ["EMI on it", e],
           ["Lender’s limit (" + foir + "% of income)", mk(ok1) + " the limit: " + M(e) + " against " + M(maxEmi) + " of room"],
           ["Rule of thumb: down payment " + rdp + "% or more", (ok2 ? "Yes" : "No") + ": " + +dpShare.toFixed(1) + "%"],
           ["Rule of thumb: tenure " + rten + " years or less", (ok3 ? "Yes" : "No") + ": " + L.span(n)],

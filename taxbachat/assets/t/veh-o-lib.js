@@ -1,6 +1,7 @@
 /* Vehicle ownership: sums shared by the buy-lease-or-cash, EV-or-petrol and total-cost-of-ownership calculators.
    TB.vo.TYPES            the four vehicle kinds and the example values that change with each (examples, not quotes)
    TB.vo.kind(v)          the kind picked in a form
+   TB.vo.ratesBad(v, keys) a message if a typed yearly fall in value is outside 0 to 100%
    TB.vo.retain(rates, t) the share of the price left after t years, from yearly depreciation rates in per cent
    TB.vo.pv(flows, r)     today's value of month-by-month payments (index 0 is today) at r per cent a year
    TB.vo.loan(o)          what a loan costs inside a time window: payments, the balance and closing charge at the end
@@ -31,6 +32,11 @@
   // The three yearly rates: what the user typed, else the example for the kind.
   V.rates = function (v, kind, keys) {
     return keys.map(function (k, i) { return v._given[k] ? v[k] : kind.dep[i]; });
+  };
+  // A message if a typed fall in value is outside 0 to 100% (above 100 would leave a negative value), else "".
+  V.ratesBad = function (v, keys) {
+    return keys.some(function (k) { return v._given[k] && !(v[k] >= 0 && v[k] <= 100); }) ?
+      "Enter the fall in value each year as a percentage from 0 to 100, such as 15." : "";
   };
 
   // Today's value of payments: flows[k] is paid k months from now. r is a rate a year in per cent.

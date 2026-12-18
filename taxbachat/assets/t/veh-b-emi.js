@@ -27,7 +27,10 @@
       if (n > 120) return { empty: true, emptySub: "Enter a tenure of 10 years (120 months) or less." };
       var rate = v._given.rate ? v.rate : d.rate;
       if (rate > 50) return { empty: true, emptySub: "That rate looks too high: enter the yearly rate in per cent, such as 9.5." };
+      if (R(loan) < 1) return { empty: true, emptySub: "The loan works out to less than ₹1: check the prices, the down payment and the share your lender funds." };
+      if (v.pfu !== "amt" && v.pf > 100) return { empty: true, emptySub: "Enter the processing fee as a percentage of the loan, from 0 to 100, such as 1." };
       var fee = v.pfu === "amt" ? v.pf : (loan * v.pf) / 100, how = v.pfm === "add" ? "add" : v.pfm === "sep" ? "sep" : "ded";
+      if (how === "ded" && fee >= loan) return { empty: true, emptySub: "A processing fee deducted from the loan can’t be as large as the loan (" + M(loan) + ")." };
       var P = how === "add" ? loan + fee : loan, net = how === "add" ? loan : loan - fee;
       var s = L.schedule({ P: P, pct: rate, n: n });
       var apr = V.solveRate(net, s.emi, n), interest = s.interest;
@@ -57,7 +60,7 @@
       var chips = [["Rate −1%", -1, 0, "rate"], ["Rate +1%", 1, 0, "rate"], ["12 months shorter", 0, -12, "ten"], ["12 months longer", 0, 12, "ten"]]
         .filter(function (c) { return c[3] === "rate" ? (c[1] > 0 || rate >= 1) : (c[2] > 0 ? n + 12 <= 120 : n - 12 >= 1); })
         .map(function (c) {
-          var q = scen(c[1], c[2]), dI = q.int - interest;
+          var q = scen(c[1], c[2]), dI = R(q.int) - R(interest);   // whole rupees, so a fraction never shows as "−₹0"
           return { f: c[3], v: c[3] === "rate" ? +q.r.toFixed(2) : +(v.unit === "m" ? q.n : q.n / 12).toFixed(2), label: c[0],
             sub: "EMI " + M(q.emi) + ", interest " + (dI >= 0 ? "+" : "−") + M(Math.abs(dI)) + " vs now" };
         });

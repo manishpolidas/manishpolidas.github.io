@@ -136,7 +136,7 @@
         ],
         rows: [
           ["Interest saved", saved],
-          ["Charges and GST on them", ch ? -ch : "None"],
+          ["Charges and GST on them", ch >= 0.5 ? -ch : ch > 0 ? "Less than ₹1" : "None"],
           ["Net saving", net],
           ["Break-even", ch ? (be == null ? "Never: charges are more than the interest saved" : be === 0 ? "At once" : "Month " + be) : "No charge to recoup"],
           ["Investing beats prepaying above", bR === 0 ? "0%" : bR === Infinity ? "50%" : rt(bR * 100) + " a year after tax"]

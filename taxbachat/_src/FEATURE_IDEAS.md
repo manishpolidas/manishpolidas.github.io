@@ -262,3 +262,9 @@ Also built: the 8-step salary tax planner (pro-*), Fill from your documents, Sen
 - Noted: the portal's return-applicable-1 still says "One House Property" for ITR-1; the ITR-1 FAQ says up to two (site follows the FAQ). return-applicable-3's new-regime 87A row is out of date (₹20,000 / ₹7 lakh); not cited for that.
 - Not confirmed on the portal: new-regime 87A on special-rate income; old-regime 87A against 112A; gift relatives list; 80GG own-house condition.
 - Next audit targets: family pension deduction, HRA with own house, TDS thresholds, 44AD/44ADA conditions (look for ITR-2/3/4 FAQs).
+
+### Round 41 (2026-12-18)
+- Rule audit: family pension, HRA/80GG, 194A/194J thresholds and presumptive limits show no contradiction with portal pages (caps not stated there stay unconfirmed).
+- Likely disagreement: rent TDS. The site tests ₹6 lakh on the yearly total; the Department's brief and the section 393 table (seen only in search snippets) say "₹50,000 for a month or part of a month". No official source opened here (incometaxindia.gov.in and indiabudget 403; India Code fails TLS on its side; portal pages silent). So the arithmetic is unchanged but every rent row and the rent calculator now say: the official threshold is worded per month; a month above ₹50,000 may need TDS even if the year is below ₹6 lakh; check before relying on it. VERIFY open row 38. The individual/HUF rent calculator already tests month by month.
+- Checked: the presumptive pages already carry the ITR-4 bars (ITR4_OR_3, round 19); no change.
+- MAINTAINER: confirm the rent threshold wording in the enacted text; if monthly, switch the rent rows to a per-month test.

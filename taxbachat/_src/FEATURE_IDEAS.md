@@ -191,3 +191,9 @@ Also built: the 8-step salary tax planner (pro-*), Fill from your documents, Sen
 - EMI: the last scheduled instalment clears the rounding balance (₹1,000 crore at 50% for 30 years now 360 EMIs, not 361); no existing figure changed.
 - Hindi: menu, footer and link labels translated (about 90 entries, e.g. Tax breaks = कर छूटें, Tax calendar = कर कैलेंडर, Home loan = गृह ऋण); official source titles stay English. The shared dictionary moved from each page into the cached assets/hi.js: Hindi pages 149-162 KB → 30-42 KB; English pages don't load it. Tests: each Hindi page under 100 KB, no English chrome labels, dictionary precached by the service worker.
 - Accessibility check: no visible unlabelled form controls and no unnamed buttons across the built site.
+
+### Round 30 (2026-12-18)
+- Calculators hub: removed the duplicate tool list (tb-hub) and keywords already in each card's text; search reads the visible cards. 204 KB → 112 KB raw (45.9 → 27.7 KB gzip). Same results for 12 test searches; one false match removed ("itr-4" no longer finds rent TDS through run-together keywords).
+- Ask page: tools come from the precached tools.json (same origin; works offline); answers redo once tools arrive; empty break fields left out. 259 KB → 197 KB raw (73 → 54 KB gzip). Ask still answers from breaks and Q&A if tools.json fails.
+- Home page left as is (removing per-row aliases would save only about 5 KB gzip).
+- New test: tests/slim_pages.js (size budgets, search parity, favourites/recents, late and offline Ask tool links).

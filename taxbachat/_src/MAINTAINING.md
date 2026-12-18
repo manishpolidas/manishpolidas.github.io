@@ -57,11 +57,11 @@ What exists today (2026-27 is the current year):
 After a Budget changes slabs, the rebate, the standard deduction, deduction caps or capital-gains rates:
 
 - Change them only in `static/tax.js` (`YEARS`, `L`, `SPECIAL`). Pages read them from there; build-time Python reads
-  them through `taxjs.py` (it runs `tax.js` under node).
+  them through `taxjs.py` (it runs `static/tax.js` under node).
 - `tests/config_literals.py` fails if a copy of one of these figures is typed into page code; whitelisted copies are in
   `tests/config_literals_ok.json`, each with its reason.
 - The salary pages' hand-written sentences in `tools/_spg_content.py` can't follow by themselves: the build warns when
-  `tax.js` no longer matches `WRITTEN_FOR`. Reread those sentences, then update `WRITTEN_FOR`.
+  `static/tax.js` no longer matches `WRITTEN_FOR`. Reread those sentences, then update `WRITTEN_FOR`.
 - Then run `tests/regime_crosscheck.js`, `tests/cg_crosscheck.js` and `tests/deduction_crosscheck.js`; their fixed
   gross points and pinned values may need new figures.
 

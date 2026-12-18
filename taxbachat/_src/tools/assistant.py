@@ -670,7 +670,7 @@ Q("tcs", "filing", "What is TCS on money sent abroad?",
 # ---- NRIs
 Q("nri-status", "nri", "Who counts as an NRI for income tax?",
   "You are a resident if you spend 182 days or more in India in the year, or 60 days or more in the year and 365 days or more in the "
-  "four years before. For an Indian citizen visiting India, the 60 days becomes 182, or 120 if Indian income is over ₹15 lakh. "
+  "four years before. For an Indian citizen or person of Indian origin visiting India, the 60 days becomes 182, or 120 if Indian income is over ₹15 lakh. "
   "Otherwise you are a non-resident. Citizenship alone doesn’t decide it.",
   br=["rnor-status-on-return"], tl=["residential-status-calculator", "india-days-tracker"], alt=["nri residential status", "182 days rule",
   "resident or non resident", "who is nri", "nri days in india", "residency rules"], kw="nri non resident residential status 182 days", s=["res"])

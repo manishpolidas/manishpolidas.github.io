@@ -72,6 +72,7 @@ def tools(ui):
             ])),
         ],
         sources=[("Income Tax Department: non-resident FAQs (section 6 tests)", NRFAQ),
+                 ("Income Tax Department: non-resident help page FAQs 5, 9, 10 (729 days; status worked out per tax year)", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/non-resident"),
                  ("Income-tax Act, 2025: section 6 (residence) and Schedule IV", "https://egazette.gov.in/WriteReadData/2025/265620.pdf")],
-        verified="2026-12-09",
+        verified="2026-12-18",
     )]

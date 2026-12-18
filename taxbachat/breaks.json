@@ -9579,9 +9579,13 @@
     {
      "name": "e-Filing portal: e-verify your return FAQs (30 days, or the return is treated as not filed)",
      "url": "https://www.incometax.gov.in/iec/foportal/help/e-filing-e-verify-your-return-faq"
+    },
+    {
+     "name": "e-Filing portal: user manual on filing a return after condonation of delay (119(2)(b), 139(9A))",
+     "url": "https://www.incometax.gov.in/iec/foportal/help/raise-e-filing-service-requests-um"
     }
    ],
-   "checked": "2026-12-17",
+   "checked": "2026-12-18",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -9609,7 +9613,8 @@
    "watch_out": [
     "Business and capital losses from a late return can’t be carried forward.",
     "With no business income, a late return is taxed in the new regime.",
-    "After 31 December only an updated return is possible, at a cost of extra tax."
+    "After 31 December only an updated return is possible, at a cost of extra tax.",
+    "Missed even the belated deadline? See filing after condonation, on the return filing guide."
    ],
    "url": "https://manishpolidas.github.io/taxbachat/belated-return-2025-26/",
    "markdown": "https://manishpolidas.github.io/taxbachat/belated-return-2025-26.md"

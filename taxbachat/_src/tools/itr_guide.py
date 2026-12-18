@@ -112,6 +112,16 @@ def tools(ui):
                 ("Print it or take it to a spreadsheet", "Use Print for a paper copy and Download CSV or Excel for a sheet. Your ticks stay in this browser."),
             ])),
             ("Where each kind of figure goes", f"<p>The portal’s forms change every year, so treat this as a map, not a promise of exact names.</p>{forms}"),
+            ("Filing after the delay is condoned", ui.steps([
+                ("Ask for condonation first", "Missed the deadline for a return claiming a refund or carrying a loss forward? In genuine hardship "
+                 "you can ask for condonation of the delay under section 119(2)(b) of the Income-tax Act, 1961."),
+                ("Wait for approval", "File only after the request is approved. The portal’s manual says: “Please ensure that the condonation "
+                 f"request is approved before filing ITR”. For a return you are still in time for, see the {A('belated-return-2025-26', 'belated return page')}."),
+                ("Choose the right filing type", "Pick “u/s 139(9A) - After Condonation of delay u/s 119(2)(b)”. This return can be filed "
+                 "through the offline utility only."),
+                ("Enter the order details", "In the utility’s filing information, enter the Document Identification Number (DIN) and the date "
+                 "of the condonation order."),
+            ])),
             ("What this page does not do", ui.bullets([
                 "It is not the return and does not file anything. Field labels on the portal may differ from the plain words used here.",
                 "Section numbers are shown as the 1961 Act number and the 2025 Act number only where this site has confirmed the new one. For the rest it says so; use the portal’s list.",
@@ -128,7 +138,8 @@ def tools(ui):
                  ("Income Tax Department: ITR-1 (Sahaj) FAQs (who can use it, up to two house properties)", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/ITR1-FAQ"),
                  ("Income Tax Department: ITR-4 (Sugam) FAQs (who can use it, 44AD, 44ADA and 44AE)", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/itr%204-faqs"),
                  ("Income Tax Department: e-verify your return FAQs (30 days to verify)", "https://www.incometax.gov.in/iec/foportal/help/e-filing-e-verify-your-return-faq"),
+                 ("Income Tax Department: user manual on filing a return after condonation of delay (119(2)(b), 139(9A))", "https://www.incometax.gov.in/iec/foportal/help/raise-e-filing-service-requests-um"),
                  ("Income-tax Act, 2025 on India Code", "https://www.indiacode.nic.in/")],
-        verified="2026-12-17",
+        verified="2026-12-18",
         assume="Information, not advice. A checklist to help you fill your return yourself, built only from what you enter. Field labels, schedule names and section numbers on the portal may differ; verify each line on the form you open.",
     )]

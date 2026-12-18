@@ -144,13 +144,15 @@ B = [
             "Business and capital losses from a late return can't be carried forward.",
             "With no business income, a late return is taxed in the new regime.",
             "After 31 December only an updated return is possible, at a cost of extra tax.",
+            "Missed even the belated deadline? See filing after condonation, on the return filing guide.",
         ],
         refs=[
             ("e-Filing portal: help on income tax returns", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns"),
             ("e-Filing portal: Income Tax Returns FAQs (FAQ 7: belated return by 31 December 2026, fee ₹1,000 or ₹5,000)", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/%20income%20tax%20returns-faq"),
             ("e-Filing portal: e-verify your return FAQs (30 days, or the return is treated as not filed)", "https://www.incometax.gov.in/iec/foportal/help/e-filing-e-verify-your-return-faq"),
+            ("e-Filing portal: user manual on filing a return after condonation of delay (119(2)(b), 139(9A))", "https://www.incometax.gov.in/iec/foportal/help/raise-e-filing-service-requests-um"),
         ],
-        checked="2026-12-17",
+        checked="2026-12-18",
     ),
     dict(
         slug="revised-return-2025-26",

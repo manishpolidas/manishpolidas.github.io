@@ -33,6 +33,10 @@ const checks = [
   ["notice-explainer", (h) => h.includes("5 MB") || "no 5 MB limit"],
   ["notice-explainer", (h) => !h.includes("15 days from the date of the notice") || "defective card still says 15 days from the date"],
   ["intimation-143-1-checker", (h) => h.includes("undisputed") || "no undisputed part"],
+  ["itr-filing-guide", (h) => h.includes("139(9A)") || "no 139(9A) filing after condonation"],
+  ["itr-filing-guide", (h) => h.includes("approved before") || "no approved-before note"],
+  ["itr-filing-guide", (h) => { const m = h.match(/Filing after the delay is condoned[\s\S]*?<\/section>/); return (m && !/within[^<]{0,80}years/.test(m[0])) || "condonation section missing or states a time limit"; }],
+  ["belated-return-2025-26", (h) => h.includes("filing after condonation") || "no condonation pointer"],
 ];
 let bad = 0;
 for (const [slug, fn] of checks) { const r = fn(read(slug)); if (r !== true) { bad++; console.log("FAIL", slug, r); } }

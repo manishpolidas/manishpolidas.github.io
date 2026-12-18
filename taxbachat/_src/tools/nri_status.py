@@ -95,6 +95,7 @@ def _status(ui):
             ])),
         ],
         sources=[("Income Tax Department: non-resident FAQs (section 6 tests)", NRFAQ),
+                 ("Income Tax Department: non-resident help page FAQs 1, 3, 4, 5 (182, 60/120 and 365 days; ₹15 lakh; deemed resident; 729 days)", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/non-resident"),
                  ("Income-tax Act, 2025, section 6, on India Code", ACT),
                  ("Income-tax Rules, 2026 (Rule 8, ship crew)", RULES)],
         verified=CHECKED,

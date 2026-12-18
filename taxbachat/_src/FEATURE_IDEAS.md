@@ -181,3 +181,8 @@ Also built: the 8-step salary tax planner (pro-*), Fill from your documents, Sen
 - 80D: note when premium and bills are both entered: bills count only for a senior with no health insurance (arithmetic unchanged; one field can cover an insured and an uninsured senior).
 - Tests added (all worked independently, no disagreements): 80D combinations and caps; employer NPS at the ₹7.5 lakh combined cap and ₹1 over, accretion; crypto gifts and 1% TDS at ₹50,000/₹50,001 and a custom threshold; rent TDS small cases.
 - Not reviewed yet: monthly salary TDS.
+
+### Round 28 (2026-12-18)
+- Quality pass finished: no bug in monthly TDS or in-hand. Added 10 monthly-TDS tests (₹12,75,000/₹12,75,001 and ₹13 lakh relief; October joiner; previous employer pay and TDS, incl. TDS above the year's tax; ₹10,000 advance-tax line; age 59 vs 60; bonus in the joining month; LTA not prorated for part-year, since the exemption is the travel cost) and 4 EMI tests (0% rate, 1 month, amount 0, largest amount at 8.5% for 30 years).
+- Hindi: 19 more parity input sets (53 total) found English sentences in Hindi result panels on the HRA and advance-tax pages; translated them and the other branches of the same functions (no arithmetic changed; machine-assisted, VERIFY row 34). The test now fails if a Hindi calculator page has no parity case.
+- Noted: EMI at ₹1,000 crore, 50%, 30 years shows 361 instalments (rounding leaves a few rupees); extreme, not fixed yet.

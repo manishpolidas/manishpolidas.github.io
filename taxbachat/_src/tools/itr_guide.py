@@ -127,6 +127,7 @@ def tools(ui):
                 "Section numbers are shown as the 1961 Act number and the 2025 Act number only where this site has confirmed the new one. For the rest it says so; use the portal’s list.",
                 "Tax for tax year 2026-27 is filed in 2027 on forms notified under the Income-tax Rules, 2026. They were not out when this page was checked, so lines follow the latest forms (for income of 2025-26). Check each line against the form you open.",
                 "ITR-3 and ITR-4 (business and professional income) are not covered. Use the form finder.",
+                f"Not sure which year your income belongs to, or what “AY” means? See {A('tax-year-converter', 'Which year is it?')}",
             ])),
             ("Questions", ui.faq([
                 ("Does the portal fill some of this for me?", "Often it pre-fills salary, interest, TDS and some gains from your Form 26AS and AIS. Compare what it filled with the figures here; if they differ, find out why before you submit."),

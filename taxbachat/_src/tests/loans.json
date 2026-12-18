@@ -63,6 +63,8 @@
      "eval": "LT('home-loan-prepayment-calculator',{out:3000000,rate:8.5,left:18,once:500000,regime:'old'},{'n.taxLost':0,'sub':'~Add your salary'})"},
     {"name": "Prepay: 2% charge on ₹5L = 10,000 off the 13,06,087 saving = 12,96,087",
      "eval": "LT('home-loan-prepayment-calculator',{out:3000000,rate:8.5,left:18,once:500000,fee:2},{'n.fees':10000,'n.net':1296087})"},
+    {"name": "Prepay, every field 1.5 (input fuzz): charges of 1.5% on a ₹1.5 prepayment are 2 paise and the saving is under a rupee, so no charges row and net saving ₹0, not −₹0",
+     "eval": "LT('home-loan-prepayment-calculator',{out:1.5,rate:1.5,left:1.5,once:1.5,yearly:1.5,fee:1.5,ret:1.5},{'n.fees':0,'rows.2':null,'rows.3':['Net saving',0]})"},
     {"name": "Prepay: prepaying more than you owe clears the loan: all 28,67,364 of interest saved, 216 months cut",
      "eval": "LT('home-loan-prepayment-calculator',{out:3000000,rate:8.5,left:18,once:4000000},{'n.saved':2867364,'n.months1':0,'n.cut':216,'verdict':'~clears the loan'})"},
     {"name": "Prepay: at 0% there is no interest to save, so investing wins at any return",
@@ -94,6 +96,8 @@
      "eval": "LT('rent-vs-buy-calculator',{price:8000000,down:8000000,maint:48000,rent:25000},{'n.emi':0,'n.loan':0,'n.nwB':38275961,'n.nwR':39897793},2)"},
     {"name": "Rent vs buy, prices flat (0%) for 10y: renting ahead by 66,93,872",
      "eval": "LT('rent-vs-buy-calculator',{price:8000000,down:1600000,maint:48000,rate:8.5,ten:20,rent:25000,app:0,yrs:10},{'n.diff':-6693872,'n.be':0},2)"},
+    {"name": "Rent vs buy, investments earn 0%: growth on the rent side is a float crumb around 0, shown as ₹0, not −₹0 (input fuzz)",
+     "eval": "LT('rent-vs-buy-calculator',{price:8000000,down:1600000,maint:48000,rate:8.5,ten:20,rent:25000,ret:0},{'cmp.1.rows.2':['Growth',0]})"},
 
     {"name": "Car loan: nothing typed, no result yet",
      "eval": "LT('car-loan-tax-calculator',{},{'empty':true})"},

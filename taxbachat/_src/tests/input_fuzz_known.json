@@ -16,10 +16,6 @@
   "pro-salary-restructuring|*|huge|negative ₹": "FIXME: professional tax / own PF 9999999999999 (pt not capped at ₹2,500): 'In-hand pay is −₹83,31,35,325 a month'",
   "vehicle-loan-eligibility-calculator|*|*|negative ₹": "FIXME: down payment above the price (dp huge, or price 1,00,000 under the ₹2 lakh example down payment) shows the loan needed '(after your down payment and the lender’s share) −₹1,00,000'",
   "vehicle-loan-emi-calculator|pf|*|negative ₹": "FIXME: processing fee % above 100 (1,00,000) shows 'The fee is deducted, so you receive −₹95,90,40,000'; the label 'Processing fee' doesn't say %, so tools.js isRate() doesn't cap it",
-  "business-cash-flow-planner|oth|huge|negative ₹": "FIXME: other income 9999999999999 shows '−₹3,89,78,43,996 is safe to spend'",
-  "rent-vs-buy-calculator|ret|*|−₹0 (minus zero)": "FIXME: investment return blank / 0 / -1 / abc shows 'Growth −₹0'",
-  "home-loan-prepayment-calculator|*all|1.5|−₹0 (minus zero)": "FIXME: every field 1.5 shows 'Prepayment charges −₹0 Net saving −₹0' (a fraction of a rupee rounded with the minus kept)",
-  "gst-composition-calculator|*|1.5|−₹0 (minus zero)": "FIXME: purchases 1.5 (₹2) shows 'Less input tax credit −₹0'",
   "vehicle-loan-prepayment-calculator|once|1.5|−₹0 (minus zero)": "FIXME: one-time prepayment 1.5 (₹2) shows 'Charges and GST on them −₹0'",
   "vehicle-loan-emi-calculator|*all|1.5|−₹0 (minus zero)": "FIXME: every field 1.5 shows 'What if Rate −1% EMI ₹0, interest −₹0'"
 }

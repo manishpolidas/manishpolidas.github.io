@@ -69,8 +69,13 @@
       // Set aside: the year's tax shared by receipts, less that month's TDS; none when TDS covers it.
       var aside = rec.map(function (x, k) { return Math.max(0, Math.round(tax * x / total) - tds[k]); });
       var asideT = aside.reduce(function (a, b) { return a + b; }, 0);
-      var safe = rec.map(function (x, k) { return x - tds[k] - aside[k]; });
+      // The tax shared out includes the tax on other income, so with large other income the set-aside can be more than
+      // a month's receipts after TDS. Safe to spend never goes below 0; the shortfall has to come from elsewhere.
+      var safe = rec.map(function (x, k) { return Math.max(0, x - tds[k] - aside[k]); });
       var safeT = safe.reduce(function (a, b) { return a + b; }, 0);
+      var shortBy = rec.reduce(function (a, x, k) { return a + Math.max(0, tds[k] + aside[k] - x); }, 0);
+      if (shortBy >= 0.5) hints.push("<b>Nothing is safe to spend " + (safeT ? "in some months" : "this year") + ".</b> The tax to set aside is more than your receipts after TDS by " + T.money(shortBy) +
+        (oth ? ", because the tax includes the tax on your other income of " + T.money(oth) + ". Plan to pay that part from the other income or your savings." : ". Plan to pay the rest from your savings."));
 
       var head = ["Month", "Receipts"].concat(reg ? ["GST to pay"] : []).concat(["TDS deducted", "Tax to set aside", "Safe to spend"]);
       var body = rec.map(function (x, k) {
@@ -127,7 +132,7 @@
 
       return {
         verdict: "Set aside <em>" + T.money(asideT) + "</em> for tax",
-        sub: "Of " + T.money(total) + " received in " + yr + ", " + T.money(tdsT) + " is TDS clients deduct and " + T.money(safeT) + " is safe to spend" + (reg ? ", with GST of " + T.money(gstT) + " passed on separately" : "") + ". Income tax for the year is " + T.money(tax) + " in the " + (rg === "new" ? "new" : "old") + " regime" + (other.total < tax ? "; the " + (rg === "new" ? "old" : "new") + " regime would cost " + T.money(tax - other.total) + " less." : "."),
+        sub: "Of " + T.money(total) + " received in " + yr + ", " + T.money(tdsT) + " is TDS clients deduct and " + (safeT ? T.money(safeT) + " is safe to spend" : "nothing is safe to spend, as the tax to set aside is more than what is left after TDS" + (oth ? " (it includes the tax on your other income)" : "")) + (reg ? ", with GST of " + T.money(gstT) + " passed on separately" : "") + ". Income tax for the year is " + T.money(tax) + " in the " + (rg === "new" ? "new" : "old") + " regime" + (other.total < tax ? "; the " + (rg === "new" ? "old" : "new") + " regime would cost " + T.money(tax - other.total) + " less." : "."),
         table: { head: head, rows: body, foot: foot },
         html: html,
         hint: hints.join(" "),
@@ -137,7 +142,7 @@
         n: { receipts: total, profit: profit, tax: tax, tds: tdsT, due: Math.max(0, due), excess: excess, aside: asideT, safe: safeT,
           gst: gstT, gstRows: reg ? 1 : 0, cross: cross, inst: plan.length, adv: plan.length ? due : 0, cert: cert, payAdv: shortf,
           route: route === "pres" ? 1 : 0, otherTax: other.total, wsTds: wsT,
-          m1: aside[0], m8: aside[7], s1: safe[0] },
+          m1: aside[0], m8: aside[7], s1: safe[0], short: shortBy },
         share: "My tax set-aside plan for " + yr + ": " + T.money(asideT) + " for income tax.",
         csv: csv
       };

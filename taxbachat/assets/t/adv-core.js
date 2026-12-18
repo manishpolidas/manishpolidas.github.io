@@ -431,7 +431,7 @@
     o.u80 = "A flat " + M(c.u80) + " with a disability certificate, however much you spend.";
     o.dd80 = "A flat " + M(c.dd80) + " with the dependant’s disability certificate.";
     o.ddb = M(c.ddb) + ", with a specialist’s prescription; insurance payouts come off it.";
-    o.gg = "The least of ₹60,000, 25% of your income and rent over 10% of your income. You need to file a declaration with your return.";
+    o.gg = "The least of ₹60,000, 25% of your income and rent over 10% of your income. File Form 10BA (now Form No. 31) on the e-filing portal and enter its acknowledgement number in Schedule 80GG of your return.";
     o.g80 = (F.don ? "Half of " + M(Math.min(F.don, (c.g80 - F.don100) * 2)) + " given to charities" : "") + (F.don && F.don100 ? ", plus " : "") +
       (F.don100 ? M(F.don100) + " to relief funds or parties in full" : "") + ". Never in cash over ₹2,000.";
     return o;
@@ -636,7 +636,7 @@
       if (own || home) bad("80GG isn’t allowed when you own a home in the city where you live, or claim a home you live in elsewhere.");
       else {
         gg = Math.max(0, Math.min(LIM.gg, 0.25 * ati, rent - 0.1 * ati));
-        good("with no HRA in your pay, rent counts under 80GG: the least of ₹60,000, 25% of your income and rent over 10% of it. File the declaration with your return.");
+        good("with no HRA in your pay, rent counts under 80GG: the least of ₹60,000, 25% of your income and rent over 10% of it. File Form 10BA (now Form No. 31) on the e-filing portal and enter its acknowledgement number in Schedule 80GG of your return.");
       }
       row(null, "Rent with no HRA (80GG, now 134)", rent, gg, 0);
     } else if (hra || rent) row("hra-exemption", "HRA exemption", rent, hraEx, 0);
@@ -662,7 +662,7 @@
 
     var papers = [];
     used.forEach(function (s) { info(s).need.forEach(function (p) { if (papers.indexOf(p) < 0) papers.push(p); }); });
-    if (gg) papers.push("Rent receipts and the 80GG declaration for your return");
+    if (gg) papers.push("Rent receipts, and the acknowledgement number of Form 10BA (now Form No. 31) for Schedule 80GG");
     var html = (flags.length ? '<div class="adv-sec"><h3>What to check</h3><ul class="bullets adv-ul">' + flags.map(function (f) { return "<li>" + f + "</li>"; }).join("") + "</ul></div>" : "") +
       (papers.length ? '<div class="adv-sec"><h3>Papers to keep</h3><ul class="bullets adv-ul">' + papers.map(function (p) { return "<li>" + TB.esc(p) + "</li>"; }).join("") + "</ul></div>" : "");
     var verdict = allowOld ? "You can claim about <em>" + M(allowOld) + "</em> in the old regime" : allowNew ? "You can claim <em>" + M(allowNew) + "</em> in either regime" : "Nothing you entered counts <em>yet</em>";

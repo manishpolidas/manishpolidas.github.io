@@ -124,8 +124,8 @@ def _hra(ui):
                 "<b>Not for a home you own.</b> The home you rent must not be owned by you.",
                 f"<b>No HRA in your pay?</b> Section 80GG (now section 134) lets you deduct the least of rent minus 10% "
                 f"of your total income, ₹5,000 a month and 25% of total income, in the old regime, if you, your spouse "
-                f"or minor child own no home where you live or work. You file a declaration in Form No. 31 (it "
-                f"replaced Form 10BA).",
+                f"or minor child own no home where you live or work. You file Form No. 31 (it "
+                f"replaced Form 10BA) on the e-filing portal and enter its acknowledgement number in Schedule 80GG of your return.",
             ])),
             ("Common mistakes", ui.bullets([
                 "Counting the whole salary: only basic pay and DA that your terms of employment count as salary go into the limits.",

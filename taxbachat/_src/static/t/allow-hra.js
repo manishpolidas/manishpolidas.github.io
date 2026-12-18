@@ -51,7 +51,7 @@
       ],
       rows: [["Deduction under 80GG", d], ["Old regime tax with it", o1.total], ["New regime tax", nw.total], ["Tax saved in the old regime", saved]],
       hint: (d === l2 && l2 < l1 ? "<b>The ₹5,000 a month cap applies.</b> 80GG never gives more than ₹60,000 a year, however high the rent. " : "") +
-        "To claim it, you, your spouse and your minor children must not own a home where you live or work, and you file a declaration in Form No. 31 (it replaced Form 10BA) with your return.",
+        "To claim it, you, your spouse and your minor children must not own a home where you live or work, and you file Form No. 31 (it replaced Form 10BA) on the e-filing portal and enter its acknowledgement number in Schedule 80GG of your return.",
       work: [
         ["Total income before 80GG", "Old regime: salary less the ₹50,000 standard deduction, plus other income, less your other deductions", ti],
         ["Limit 1: rent minus 10% of that income", M(rentY) + " − " + M(R(0.1 * ti)), R(l1)],

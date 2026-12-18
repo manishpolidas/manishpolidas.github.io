@@ -40,7 +40,7 @@
       var base = { n: { net: net, payNext: 0, fixed: 0, paid: have, skip: 0, due: 0 } };
 
       if (net < 10000) return Object.assign(base, {
-        verdict: "No advance tax <em>to pay</em>",
+        verdict: "No advance tax <em>needed</em>",
         sub: net ? "Your tax after TDS and TCS is " + money(net) + ", under ₹10,000. Pay it as self-assessment tax before you file." :
           "Your TDS and TCS cover your tax for the year.",
         work: head.concat([["Under ₹10,000?", "Advance tax is due only when the year’s tax after TDS and TCS is ₹10,000 or more", "Yes"]]),
@@ -104,6 +104,19 @@
         "If what you pay by 31 March is under 90% of the advance tax due, interest under 234B (now 424) runs at 1% a month from 1 April until you pay."
       ];
       notes.push("This calculator plans advance tax for " + YEAR + ", whichever tax year is chosen at the top of the page, because the due dates belong to that year.");
+      // Short at a date that has passed: the interest calculator, with these figures filled in through its link.
+      var shortAt = c.rows.filter(function (x) { return x.iso < today && x.paid < Math.round(x.need); }), link = "";
+      if (shortAt.length) {
+        var q = ["year=" + YEAR, "tax=" + Math.round(tax)];
+        if (tds) q.push("tds=" + Math.round(tds));
+        paid.forEach(function (x, i) { if (x) q.push("p" + (i + 1) + "=" + Math.round(x)); });
+        if (age) q.push("age=" + age);
+        if (!res) q.push("res=nr");
+        if (single || business) q.push("bt=" + (single ? "pres" : "yes"));
+        link = TB.base + "interest-234-calculator/?" + q.join("&");
+        notes.unshift("You paid less than was due by " + shortAt.map(function (x) { return X.words(x.iso); }).join(", ").replace(/, ([^,]*)$/, " and $1") +
+          ". <a href=\"" + link + "\">Work out the interest in detail</a> on the interest calculator, with your figures filled in.");
+      }
       if (single) notes.unshift("With presumptive income under 44AD or 44ADA (now section 58), all of the year’s advance tax is due in one go by 15 March.");
       if (eng && eng.lines) work = eng.lines.map(function (l) { return [l[0], "", l[1]]; }).concat(work.slice(1));
       base.n.fixed = fixed;
@@ -111,7 +124,7 @@
       base.n.due = left;
       if (ics.length) base.n.events = ics.length;
       return Object.assign(base, {
-        verdict: verdict, sub: sub, hint: hint, notes: notes, work: work,
+        verdict: verdict, sub: sub, hint: hint, notes: notes, work: work, i234url: link,
         table: { head: ["Due date", "Due by then", "Paid by then", "Still to pay", "Interest, 234C"], rows: rows },
         rows: [["Advance tax for the year", net], ["Paid so far", have], left > 0 ? ["Left to pay", left] : null, fixed ? ["Interest already due", fixed] : null],
         html: ics.length ? '<p class="itax-cal"><button class="btn ghost" type="button" data-itax-ics>Add the due dates to my calendar</button>' +

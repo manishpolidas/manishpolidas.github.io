@@ -48,7 +48,7 @@
    "expect": {
     "n.net": 5000,
     "n.payNext": 0,
-    "verdict": "~No advance tax to pay"
+    "verdict": "~No advance tax needed"
    }
   },
   {
@@ -212,6 +212,9 @@
  {"name": "On 16 Dec, nothing paid: Dec adds 75,000 × 3% = 2,250, so 4,050; next 1,00,000 by 15 March", "in": {"tax": 100000, "asof": "2026-12-16"}, "tol": 0, "expect": {"n.payNext": 100000, "n.fixed": 4050, "verdict": "~by 15 March 2027"}},
  {"name": "Resident aged exactly 60, no business: no advance tax (60 or more)", "in": {"tax": 80000, "age": 60, "res": "res", "bt": "no", "asof": "2026-12-09"}, "expect": {"n.payNext": 0, "verdict": "~No advance tax for you"}},
  {"name": "Resident aged 59: liable; 75% of 80,000 = 60,000 by 15 Dec", "in": {"tax": 80000, "age": 59, "res": "res", "bt": "no", "asof": "2026-12-09"}, "tol": 0, "expect": {"n.payNext": 60000}},
- {"name": "Non-resident aged 60: the senior exemption is for residents only; 75% of 80,000 = 60,000 by 15 Dec", "in": {"tax": 80000, "age": 60, "res": "nr", "bt": "no", "asof": "2026-12-09"}, "tol": 0, "expect": {"n.payNext": 60000}}
+ {"name": "Non-resident aged 60: the senior exemption is for residents only; 75% of 80,000 = 60,000 by 15 Dec", "in": {"tax": 80000, "age": 60, "res": "nr", "bt": "no", "asof": "2026-12-09"}, "tol": 0, "expect": {"n.payNext": 60000}},
+ {"name": "Tax after TDS 9,999: just under ₹10,000, so no advance tax needed", "in": {"tax": 9999, "asof": "2026-12-09"}, "expect": {"n.net": 9999, "n.payNext": 0, "verdict": "~No advance tax needed", "sub": "~under ₹10,000"}},
+ {"name": "Short at June and September (tax 1,00,000, TDS 20,000, 5,000 paid by 15 June, age 45): a note links to the interest calculator with these figures", "in": {"tax": 100000, "tds": 20000, "p1": 5000, "age": 45, "asof": "2026-12-09"}, "expect": {"notes": "~You paid less than was due by 15 June 2026 and 15 September 2026. Work out the interest in detail", "i234url": "~interest-234-calculator/?year=2026-27&tax=100000&tds=20000&p1=5000&age=45"}},
+ {"name": "Paid on time so far: no interest-calculator note", "in": {"tax": 100000, "p1": 15000, "p2": 30000, "asof": "2026-12-09"}, "expect": {"i234url": ""}}
 ]
 }

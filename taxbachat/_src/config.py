@@ -41,6 +41,9 @@ BASE = "/taxbachat/"
 TAX_YEAR = "2026-27"
 UPDATED = "2026-12-07"
 UPDATED_WORDS = "7 December 2026"
+# Set True once the 2027-28 slabs are in the calculators: the "tax year 2026-27 has ended" strip (April to December
+# 2027, build.py season_strip()) is then not built.
+NEXT_YEAR_RATES = False
 TOP_RATE = 0.312  # 30% slab plus 4% cess, before surcharge
 
 # Small-savings rates (PPF, Sukanya, SCSS, NSC, KVP and the NSC-linked RBI bond) are set every quarter. Every page

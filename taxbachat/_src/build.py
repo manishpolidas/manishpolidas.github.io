@@ -26,6 +26,7 @@ import config as C  # noqa: E402
 import icons  # noqa: E402
 import seo  # noqa: E402
 from tools import _hi_ui as HIU  # noqa: E402
+from tools import filing_guide as FG  # noqa: E402
 from validate import BREAK_MODULES  # noqa: E402
 
 RESERVED = {"all", "deadlines", "topics", "for", "states", "my-list", "agent", "old-vs-new",
@@ -633,6 +634,23 @@ def header():
     return _HEADER[0]
 
 
+# The filing-season strip under the header, every page, 1 April to 31 December 2027 (India time, site.js dated()):
+# the calculators still hold 2026-27's rules, the year whose return is filed then. Built hidden, so without JS it
+# never shows. Not built once config.NEXT_YEAR_RATES is True. Listed in STALE_TEXT.
+SEASON_FROM, SEASON_UNTIL = "2027-04-01", "2027-12-31"
+SEASON_TEXT = (f"Tax year 2026-27 has ended. These calculators use the 2026-27 rules — use them to file your 2026-27 return "
+               f"(due {FG.DUE_NOBIZ}; {FG.DUE_BIZ_NOAUDIT} with business income without audit). "
+               f"Rates for 2027-28 have not been added yet.")
+HIU.add_season(SEASON_TEXT, FG.DUE_NOBIZ, FG.DUE_BIZ_NOAUDIT)  # Hindi pages get the strip in Hindi (tr_html)
+
+
+def season_strip():
+    if getattr(C, "NEXT_YEAR_RATES", False):
+        return ""
+    return (f'<div class="season" id="season" role="note" data-from="{SEASON_FROM}" data-until="{SEASON_UNTIL}" hidden>'
+            f'<div class="w"><p>{E(SEASON_TEXT)}</p></div></div>')
+
+
 def footer():
     used_t = {b["topic"] for b in BR}
     used_w = {w for b in BR for w in b["who"]}
@@ -707,7 +725,7 @@ def page(rel, title, desc, body, scripts=(), ld=None, lang="en-IN", head="", kin
     js = "".join(f'<script src="{ASSETS[s]}" defer></script>' for s in ("site.js",) + tuple(scripts))
     ldj = (f'<script type="application/ld+json">{jdump(ld)}</script>' if ld else "")
     body_m = re.sub(r"<main(?![^>]*\bid=)", '<main id="main" tabindex="-1"', body, count=1)
-    hd, ft = header(), footer()
+    hd, ft = header() + season_strip(), footer()
     # The Hindi calculator pages and their offline page are Hindi throughout (the language guides keep en-IN on the root tag).
     hl = "hi" if (rel.startswith("hi/") and rel != "hi/") or rel == "offline/hi/" else "en-IN"
     if hl == "hi":  # Hindi chrome: header, menu, footer and its link lists, from tools/_hi_ui.py
@@ -2047,6 +2065,7 @@ STALE_TEXT = [
     ("rbi-floating-rate-bonds-calculator", "tools/schemes_more.py RFRB coupon for 1 July to 31 December 2026", "2026-12-31"),
     ("ppf-calculator", "tools/schemes_retire.py PPF next: rate for January to March 2027 due by 31 December 2026", "2026-12-31"),
     ("home", "build.py: home lede and button, menu item, salary simulator list (MAR31_UNTIL / MAR31_FROM)", "2027-03-31"),
+    ("season", "build.py season_strip(): 2026-27 filing-season strip; add 2027-28 slabs, then set NEXT_YEAR_RATES", SEASON_UNTIL),
     ("guides", "build.py year_end_note(): 31 March 2027 guides switch to the 2027-28 note", "2027-03-31"),
     ("guides", "build.py year_end_note(): 15 March 2027 guides switch to the 2027-28 note", "2027-03-15"),
     ("home_prompt", "build.py home_prompt(): breaks for tax year 2026-27, many end on 31 March 2027", "2027-03-31"),

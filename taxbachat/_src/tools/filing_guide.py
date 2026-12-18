@@ -4,6 +4,9 @@ The logic lives in static/t/fguide-lib.js (TB.fguide.itr, .heads, .list); each p
 The income list below is the page's data (JSON in the page), so the finder and its tests read the same list."""
 
 VERIFIED = "2026-12-17"
+# Return due dates for tax year 2026-27, in the table below and in the filing-season strip build.py shows from April 2027.
+DUE_NOBIZ = "31 July 2027"          # ITR-1, ITR-2: no business income
+DUE_BIZ_NOAUDIT = "31 August 2027"  # ITR-3, ITR-4: business or profession with no audit (Finance Act, 2026)
 PORTAL = "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/"
 
 HEADS = {
@@ -582,8 +585,8 @@ def tools(ui):
          ["Losses to carry forward", "Not allowed", "Allowed"]], cls="fguide-lim")
     due_table = ui.table(
         ["Who", "Due date for tax year 2026-27"],
-        [["Individuals and HUFs with no business income (ITR-1, ITR-2)", "31 July 2027"],
-         ["Business or profession with accounts that need no audit, and partners of such firms (ITR-3, ITR-4)", "31 August 2027"],
+        [["Individuals and HUFs with no business income (ITR-1, ITR-2)", DUE_NOBIZ],
+         ["Business or profession with accounts that need no audit, and partners of such firms (ITR-3, ITR-4)", DUE_BIZ_NOAUDIT],
          ["Accounts that need a tax audit", "31 October 2027"],
          ["Late return, with a fee of ₹1,000 (income up to ₹5 lakh) or ₹5,000", "31 December 2027"],
          ["Revised return", "31 March 2028"],

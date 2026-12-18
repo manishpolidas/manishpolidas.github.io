@@ -69,6 +69,9 @@ button,select,input,textarea{font:inherit;color:inherit}
 .mp .yr{white-space:nowrap}
 .yr{flex:none;height:34px;max-width:92px;padding:0 6px;border:1px solid var(--rule);border-radius:17px;background:transparent;color:inherit;font:600 13px var(--c);cursor:pointer}
 .yr:hover{border-color:var(--ink)}
+@media(min-width:641px){.yr.filenow{max-width:150px}}
+.season{background:var(--face);border-bottom:1px solid var(--rule);font-size:13.5px;line-height:1.4}
+.season p{margin:0;padding:7px 0}
 .yrnote{background:var(--face);border-bottom:1px solid var(--rule);font-size:13.5px;line-height:1.4}
 .yrnote p{margin:0;padding:7px 0}
 .yrnote button{background:none;border:0;padding:0;font:inherit;color:var(--accText);text-decoration:underline;text-underline-offset:3px;cursor:pointer}

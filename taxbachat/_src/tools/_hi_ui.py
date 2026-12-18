@@ -948,3 +948,17 @@ def switch_en(slug):
         return ""
     return (f'<p class="tlang"><a lang="hi" hreflang="hi" href="{C.BASE}hi/{slug}/">{LANG_NAME} में देखें</a>'
             f' <span lang="hi">(this calculator in Hindi)</span></p>')
+
+
+def hi_date(d):
+    """"31 July 2027" -> "31 जुलाई 2027"."""
+    for en, hi in zip(MONTHS, MONTHS_HI):
+        d = d.replace(en, hi)
+    return d
+
+
+def add_season(en, nobiz, biz):
+    """The filing-season strip (build.py season_strip()): its English text, with the two due dates, gets a Hindi entry."""
+    E[en] = (f"कर वर्ष 2026-27 ख़त्म हो चुका है। ये कैलकुलेटर 2026-27 के नियमों पर चलते हैं — इनसे अपना 2026-27 का रिटर्न "
+             f"भरें (अंतिम तारीख़ {hi_date(nobiz)}; कारोबार या पेशे की आय हो और ऑडिट (audit) ज़रूरी न हो तो {hi_date(biz)})। "
+             f"2027-28 की दरें अभी नहीं जोड़ी गई हैं।")

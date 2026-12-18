@@ -160,6 +160,9 @@
   function paintYear(fire) {
     var y = TB.year(), s = document.getElementById("tb-yr"), n = document.getElementById("yrnote");
     if (s && s.value !== y) s.value = y;
+    // From 1 April 2027 the newest year is the one being filed: its label says so (the value stays, for links).
+    if (s && s.options[0] && TB.daysLeft("2027-04-01") <= 0)
+      s.classList.add("filenow"), s.options[0].text = YRS[0] + (root.getAttribute("lang") === "hi" ? " (अभी रिटर्न भरें)" : " (file now)");
     root.setAttribute("data-year", y);
     if (y === YRS[0]) { if (n) n.parentNode.removeChild(n); }
     else {
@@ -358,7 +361,7 @@
   // [data-from]: built hidden; shown from that day on (a note that something has ended).
   function dated() {
     document.querySelectorAll("[data-until]").forEach(function (el) {
-      if (TB.daysLeft(el.getAttribute("data-until")) >= 0) el.hidden = false;
+      if (TB.daysLeft(el.getAttribute("data-until")) >= 0) { if (!el.hasAttribute("data-from")) el.hidden = false; }
       else el.parentNode.removeChild(el);
     });
     document.querySelectorAll("[data-from]").forEach(function (el) {

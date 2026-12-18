@@ -1885,6 +1885,7 @@ def build_sim():
         f'<div class="acts2"><button class="btn" id="scp" type="button">Copy my plan</button>'
         f'<button class="btn ghost" id="swa" type="button">{WA}Share on WhatsApp</button>'
         '<button class="btn ghost" id="slink" type="button">Copy link</button></div>'
+        '<p class="tpr"><button class="btn ghost" id="sprint" type="button" hidden>Print or save as PDF</button></p>'
         f'<p class="go2"><a href="{C.BASE}professional-tax-planning/">Want more depth? Professional tax planning: restructure your salary, plan month by month, family moves and three years</a></p>'
         '<p class="small">For a resident with salary as the only income. Includes the rebate, surcharge with marginal '
         'relief and 4% cess. A guide, not advice: check your figures with HR or a CA before you act. Your numbers stay '

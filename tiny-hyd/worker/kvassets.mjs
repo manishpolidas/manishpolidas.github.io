@@ -2,7 +2,7 @@
 // wrangler.kv.toml and tools/deploy/kv.mjs). Same answer shape as env.ASSETS.fetch: the file by its path ("/" is
 // index.html), with its type and caching, or 404. Each file is one KV key, its path without the leading slash.
 
-const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', json: 'application/json', png: 'image/png', webp: 'image/webp', glb: 'model/gltf-binary', txt: 'text/plain; charset=utf-8', css: 'text/css; charset=utf-8', svg: 'image/svg+xml' }
+const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', json: 'application/json', png: 'image/png', webp: 'image/webp', glb: 'model/gltf-binary', txt: 'text/plain; charset=utf-8', css: 'text/css; charset=utf-8', svg: 'image/svg+xml', webmanifest: 'application/manifest+json' }
 
 /** An object with fetch(req), as env.ASSETS has, over the KV namespace `kv`. */
 export function kvAssets(kv) {

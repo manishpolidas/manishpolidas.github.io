@@ -140,3 +140,10 @@ Also built: the 8-step salary tax planner (pro-*), Fill from your documents, Sen
 - Checked: no page says seniors get a higher basic exemption in the new regime (myth cards correctly say it is false). The portal's senior-citizen page states one; it looks stale and is not cited.
 - Note: a dashboard test that prints "Saved yesterday" can flake when run across midnight.
 - Next: 26AS help, NRI and HUF help pages, condonation-of-delay help; or a non-verification improvement (round 20 suggested a "last checked against the portal" note per page).
+
+### Round 21 (2026-12-18)
+- Added: "Filing after the delay is condoned" on itr-filing-guide (e-filing service requests manual: get condonation approved first; filing type 139(9A) after condonation u/s 119(2)(b); offline utility only; enter the order's DIN and date; no time limit stated), with a pointer from belated-return-2025-26.
+- Checked NRI residency against the portal's non-resident FAQ (182 days; 120 days for visiting citizens or persons of Indian origin with income over ₹15 lakh; deemed resident 6(7); NOR 9 of 10 years or 729 days in 7; status per tax year; 115G now 216): calculators matched; the assistant now names persons of Indian origin too. Cited on residential-status-calculator and returning-nri-planner.
+- Not found on the portal help pages: Form 10F/TRC, HUF help, Form 26AS help, Form 12BB. Treaty rows 28-29 stay open.
+- Decided against a per-page "checked against the portal" badge: every page already shows its last-checked date and sources; one date per page would overclaim.
+- The e-filing help pages are now largely covered; future rounds should look for new user needs or improvements.

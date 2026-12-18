@@ -25,7 +25,7 @@
       });
       var base = { n: { rent_total: total, months: months, tds: 0, applies: 0, rate: 0, net: 0, shortfall: 0, cap: 0 } };
       if (v.payer === "biz")
-        return Object.assign(base, { verdict: "This tool covers individuals and HUFs only", sub: "A company, firm or person under tax audit follows the business rule: 10% once the rent is above ₹6 lakh a year, with a TAN and quarterly statements. See the " + a("tds-rate-finder", "TDS rate finder") + ".", notes: ["Information, not advice."] });
+        return Object.assign(base, { verdict: "This tool covers individuals and HUFs only", sub: "A company, firm or person under tax audit follows the business rule: 10% once the rent crosses the limit (the official wording is ₹50,000 for a month or part of a month; the TDS rate finder checks the yearly total of ₹6 lakh, so check before relying on it), with a TAN and quarterly statements. See the " + a("tds-rate-finder", "TDS rate finder") + ".", notes: ["Information, not advice."] });
       if (v.res === "nri")
         return Object.assign(base, { verdict: "An NRI landlord is a different rule", sub: "Rent to a non-resident is under the non-resident rules, at higher rates, with a TAN. See the " + a("nri-property-tds-calculator", "NRI property TDS calculator") + " and the " + a("tds-rate-finder", "TDS rate finder") + ".", notes: ["Information, not advice."] });
       var applies = share > LIM;

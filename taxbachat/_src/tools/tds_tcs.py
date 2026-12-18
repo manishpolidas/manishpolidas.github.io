@@ -78,13 +78,14 @@ def _rows():
       "Mutual fund income is in its own row. Dividends are taxed in your return whether or not TDS is cut.", 0.20)
     a("mf", "Income from mutual fund units", "mutual fund units 194k dividend", "393(1) item 4(i)", "194K", 0.10, 10000, "all", "10%",
       "Income above ₹10,000 a year", S, "Capital gains on a resident’s redemption are not covered.", 0.20)
+    RENT_TT = ("The official threshold is worded as ₹50,000 for a month or part of a month; this tool checks the yearly total (₹6 lakh) — a month above ₹50,000 may need TDS even if the year is below ₹6 lakh. Check before relying on it.")
     a("rent-bld", "Rent of land, building or furniture paid by a business or professional", "rent office shop landlord 194i",
-      "393(1) item 2(ii)", "194I(b)", 0.10, 600000, "all", "10%", "Rent above ₹6 lakh a year (₹50,000 a month)", S,
+      "393(1) item 2(ii)", "194I(b)", 0.10, 600000, "all", "10%", RENT_TT, S,
       "Applies to the whole rent once the limit is crossed. Paid by a company, a firm, or a person subject to audit.", 0.20)
     a("rent-mach", "Rent of plant, machinery or equipment", "rent machinery equipment 194i", "393(1) item 2(ii)", "194I(a)", 0.02, 600000,
-      "all", "2%", "Rent above ₹6 lakh a year", S, "", 0.20)
+      "all", "2%", RENT_TT, S, "", 0.20)
     a("rent-ind", "Rent paid by an individual or HUF who isn’t under audit (house rent)", "rent house tenant landlord 194ib flat",
-      "393(1) item 2(i)", "194IB", 0.02, 600000, "all", "2%", "Rent above ₹50,000 a month (₹6 lakh a year)", I,
+      "393(1) item 2(i)", "194IB", 0.02, 600000, "all", "2%", RENT_TT, I,
       "A tenant deducts once, in the last month of the tenancy or in March, on the whole year’s rent: enter the year’s rent. No TAN needed.", 0.20)
     a("prof", "Professional fees (doctor, lawyer, CA, consultant, freelancer)", "professional fees consultant freelancer 194j doctor lawyer",
       "393(1) item 6(iii)", "194J(b)", 0.10, 50000, "all", "10%", "Fees above ₹50,000 a year from one client", S,

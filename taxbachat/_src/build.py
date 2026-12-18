@@ -539,6 +539,9 @@ def copy_assets():
             for n, v in FONTS.items():
                 t = t.replace(f"url(fonts/{n})", f"url(fonts/{v})")
             data = t.encode("utf-8")
+        elif rel == "hi.js":  # the Hindi table, shared by every Hindi page through this one cached file
+            data = data.replace(b"/*HI_DICT*/null", HIU.table_json().encode("utf-8"), 1)
+            assert b"/*HI_DICT*/" not in data
         elif rel in ("calc.js", "sim.js"):
             for k, h in lazy.items():
                 data = data.replace(f'"{k}"'.encode(), f'"{k}?v={h}"'.encode())
@@ -705,9 +708,8 @@ def page(rel, title, desc, body, scripts=(), ld=None, lang="en-IN", head="", kin
     hd, ft = header(), footer()
     # The Hindi calculator pages and their offline page are Hindi throughout (the language guides keep en-IN on the root tag).
     hl = "hi" if (rel.startswith("hi/") and rel != "hi/") or rel == "offline/hi/" else "en-IN"
-    if hl == "hi":  # Hindi chrome: the link lists (menu, sitemap) stay English and say so
-        hd = HIU.tr_html(hd.replace('<div class="mp">', '<div class="mp" lang="en-IN">'))
-        ft = HIU.tr_html(ft.replace('<nav class="sitemap"', '<nav class="sitemap" lang="en-IN"'))
+    if hl == "hi":  # Hindi chrome: header, menu, footer and its link lists, from tools/_hi_ui.py
+        hd, ft = HIU.tr_html(hd), HIU.tr_html(ft)
     doc = (
         f'<!DOCTYPE html><html lang="{hl}" data-base="{C.BASE}" data-site="{C.SITE}"><head><meta charset="utf-8">'
         f'<meta name="viewport" content="width=device-width,initial-scale=1">'
@@ -2127,7 +2129,7 @@ def build_pwa():
     ver = hashlib.md5(("|".join(f"{k}={v}" for k, v in sorted(ASSETS.items())) + C.UPDATED).encode()).hexdigest()[:10]
     # Shell: pages and the files they need. The big engines (vendor/tesseract, vendor/pdfjs) are saved only when used.
     shell = [B, f"{B}calculators/", f"{B}offline/", f"{B}offline/hi/", f"{B}tools.json", f"{B}privacy/", f"{B}assets/favicon.svg", f"{B}assets/icon-192.png"]
-    shell += [v for k, v in sorted(ASSETS.items()) if k in ("site.css", "site.js", "tax.js", "tools.js", "hub.js", "home.js")]
+    shell += [v for k, v in sorted(ASSETS.items()) if k in ("site.css", "site.js", "tax.js", "tools.js", "hub.js", "home.js", "hi.js")]
     shell += [f"{B}assets/fonts/{FONTS[f]}" for f in ("barlow-latin-400-normal.woff2", "barlow-latin-600-normal.woff2", "barlow-latin-700-normal.woff2")]
     assert all("vendor/" not in u for u in shell)
     sw = (HERE / "sw.template.js").read_text(encoding="utf-8")

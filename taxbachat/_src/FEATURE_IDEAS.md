@@ -186,3 +186,8 @@ Also built: the 8-step salary tax planner (pro-*), Fill from your documents, Sen
 - Quality pass finished: no bug in monthly TDS or in-hand. Added 10 monthly-TDS tests (₹12,75,000/₹12,75,001 and ₹13 lakh relief; October joiner; previous employer pay and TDS, incl. TDS above the year's tax; ₹10,000 advance-tax line; age 59 vs 60; bonus in the joining month; LTA not prorated for part-year, since the exemption is the travel cost) and 4 EMI tests (0% rate, 1 month, amount 0, largest amount at 8.5% for 30 years).
 - Hindi: 19 more parity input sets (53 total) found English sentences in Hindi result panels on the HRA and advance-tax pages; translated them and the other branches of the same functions (no arithmetic changed; machine-assisted, VERIFY row 34). The test now fails if a Hindi calculator page has no parity case.
 - Noted: EMI at ₹1,000 crore, 50%, 30 years shows 361 instalments (rounding leaves a few rupees); extreme, not fixed yet.
+
+### Round 29 (2026-12-18)
+- EMI: the last scheduled instalment clears the rounding balance (₹1,000 crore at 50% for 30 years now 360 EMIs, not 361); no existing figure changed.
+- Hindi: menu, footer and link labels translated (about 90 entries, e.g. Tax breaks = कर छूटें, Tax calendar = कर कैलेंडर, Home loan = गृह ऋण); official source titles stay English. The shared dictionary moved from each page into the cached assets/hi.js: Hindi pages 149-162 KB → 30-42 KB; English pages don't load it. Tests: each Hindi page under 100 KB, no English chrome labels, dictionary precached by the service worker.
+- Accessibility check: no visible unlabelled form controls and no unnamed buttons across the built site.

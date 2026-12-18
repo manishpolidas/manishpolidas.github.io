@@ -591,7 +591,8 @@ def menu_links():
                          T("income-tax-calculator", "Income tax calculator"),
                          T("in-hand-salary-calculator", "In-hand salary"), T("hra-calculator", "HRA exemption"),
                          T("capital-gains-statement-analyser", "Capital gains from a broker’s file")]),
-        ("Plan and file", [P("calendar/", "Tax calendar"), (B + "deadlines/31-march/", "Before 31 March"),
+        ("Plan and file", [P("calendar/", "Tax calendar"), (B + "deadlines/31-march/", "Before 31 March", MAR31_UNTIL),
+                           (B + "tax-saving-plan/", "Tax saving", MAR31_FROM),
                            T("missing-tax-benefits", "Am I missing a tax benefit?"),
                            T("which-itr-form", "Which ITR form?"), T("form-16-reader", "Read my Form 16"),
                            T("notice-explainer", "I got a tax notice")]),
@@ -618,7 +619,7 @@ def header():
     mine = (f'<a class="mine m2" id="mine" href="{B}my/" data-always>Mine<b></b></a>' if "my/" in EXTRA_RELS
             else f'<a class="mine m2" id="mine" href="{B}my-list/" hidden>My list<b></b></a>')
     yr = lambda t: re.sub(r"(\d{4}-\d{2})", r'<span class="yr">\1</span>', E(t))
-    cols = "".join(f'<div><b>{E(g)}</b>' + "".join(f'<a href="{h}">{yr(t)}</a>' for h, t in xs) + "</div>"
+    cols = "".join(f'<div><b>{E(g)}</b>' + "".join(f'<a href="{x[0]}"{x[2] if len(x) > 2 else ""}>{yr(x[1])}</a>' for x in xs) + "</div>"
                    for g, xs in menu_links() if xs)
     _HEADER.append(
         f'<a class="skip" href="#main">Skip to content</a><header><div class="w"><div class="bar"><a class="logo" href="{B}" aria-label="{C.SITE_NAME}">{LOGO}<span class="ln">{C.SITE_NAME}</span></a>'
@@ -777,7 +778,8 @@ def home_prompt():
     return (f"Read {C.SITE}/breaks.md, the list of every income-tax break in India for tax year 2026-27. "
             "I'll attach last year's ITR, my Form 16 (now Form 130) and my AIS; if they aren't attached, ask me for them, "
             "or for the figures you need, before you start. First tell me whether the old or the new regime is cheaper for me. "
-            "Then tell me which breaks apply to me, what each is worth on my numbers and which I have to act on by 31 March. "
+            "Then tell me which breaks apply to me, what each is worth on my numbers and which have a deadline, and when "
+            "(many end on 31 March 2027, the last day of the tax year). "
             "For each one that fits, open its page (the .md link on its line) and use its steps, what you need and what to watch "
             "out for to tell me exactly what to do and by when. Never count two that share a limit twice (80C's ₹1.5 lakh covers "
             "many), and say what you would need to know to be sure.")
@@ -928,9 +930,11 @@ def build_home():
         f'<main><div class="w"><section class="hero"><h1>Every tax break in the Act.</h1>'
         f'<p class="lede">All {n_open} ways to pay less income tax in India for tax year {C.TAX_YEAR}, each with what it can '
         f'save, its deadline, whether it works in the new regime and the law it comes from. Pick your state for its own. '
-        f'{counts["mar31"]} have to be done by 31 March.</p>'
+        f'<span{MAR31_UNTIL}>{counts["mar31"]} have to be done by 31 March.</span>'
+        f'<span{MAR31_FROM}>Tax year 2026-27 ended on 31 March 2027. The same steps apply for 2027-28, by 31 March 2028.</span></p>'
         f'<p class="hctas"><a class="btn small" href="{C.BASE}tax-saving-plan/">Plan my tax saving</a>'
-        f'<a class="btn small" href="{C.BASE}march-tax-saver/">How much room is left before 31 March</a></p>'
+        f'<a class="btn small" href="{C.BASE}march-tax-saver/"{MAR31_UNTIL}>How much room is left before 31 March</a>'
+        f'<a class="btn small" href="{C.BASE}tax-saving-plan/"{MAR31_FROM}>Plan next year’s tax saving</a></p>'
         f'{deadline_card()}'
         f'<p class="go2"><a href="{C.BASE}salary-simulator/">Salaried? See the most you can save on your salary</a>'
         f' <span aria-hidden="true">&middot;</span> <a href="{C.BASE}professional-tax-planning/">Plan the whole year in depth</a></p>'
@@ -1246,7 +1250,7 @@ def build_break(b):
 
     body = (
         f'<main class="w"><article class="bp">{crumb((C.BASE + "topics/" + tslug + "/", tlabel), (None, b["name"]))}'
-        f'<h1>{nw(b["name"])}</h1><p class="lede">{E(b["lede"])}</p>{ended_note(b)}{advance_next() if b["slug"] == "advance-tax" else ""}{tocalc}<p class="answer">{E(answer(b))}</p>'
+        f'<h1>{nw(b["name"])}</h1><p class="lede">{E(b["lede"])}</p>{ended_note(b)}{year_end_note(b)}{advance_next() if b["slug"] == "advance-tax" else ""}{tocalc}<p class="answer">{E(answer(b))}</p>'
         f'<div class="flags">{"".join(flags)}</div>'
         f'<div class="plate datasheet">{dial(b)}{facts(b)}</div>{nx}'
         f'<div class="cols"><div><section id="how-to-do-it"><h2>How to do it</h2><ol class="steps">{steps}</ol>{calc_box(b)}{ask_box(b)}</section>'
@@ -1357,7 +1361,7 @@ def build_deadlines():
                          f'<span>{sum(1 for b in OPEN if b["dl"] == k)}</span></a>'
                          for k, d in C.DEADLINES.items() if k != key)
         body = (f'<main class="w"><article class="bp">{crumb((None, "Deadlines"), (None, D["long"] if D["iso"] else D["label"]))}'
-                f'<h1>{nw(D["title"])}</h1>{count}<p class="lede">{E(lede)}</p>{acts}{groups or "<p class=none>None right now.</p>"}'
+                f'<h1>{nw(D["title"])}</h1>{count}<p class="lede">{E(lede)}</p>{year_end_note({"dl": key, "ended": False}) if key == "mar31" else ""}{acts}{groups or "<p class=none>None right now.</p>"}'
                 f'<section class="sp"><h2>The other deadlines</h2><div class="hl">{others}</div></section></article></main>')
         page(f"deadlines/{D['slug']}/", f"{D['title']} ({C.TAX_YEAR}) | {C.SITE_NAME}", lede, body)
 
@@ -1859,14 +1863,16 @@ def build_sim():
          "Give your employer your proofs with Form 124, the old Form 12BB: rent receipts, your landlord’s PAN if the rent "
          "is over ₹1 lakh a year, premium receipts, investment statements and the home-loan interest certificate."),
         ("By 31 March 2027<span data-days=\"2027-03-31\"></span>",
-         "The last day to invest, pay premiums or donate for 2026-27. Money paid on 1 April counts for next year."),
+         "The last day to invest, pay premiums or donate for 2026-27. Money paid on 1 April counts for next year.", MAR31_UNTIL),
+        ("Tax year 2026-27 has ended",
+         "It ended on 31 March 2027. The same steps apply for 2027-28, by 31 March 2028.", MAR31_FROM),
         ("By mid-June 2027",
          "Your employer gives you Form 130, the old Form 16. Check it against your AIS and Form 26AS on the income-tax portal."),
         ("By 31 July 2027",
          "File your return. With salary and no business income you choose the regime in it, and can claim anything your "
          "employer missed. Pay any tax still due before you file."),
     ]
-    when_html = "".join(f"<li><div><b>{t}</b><span>{E(d)}</span></div></li>" for t, d in when)
+    when_html = "".join(f"<li{x[2] if len(x) > 2 else ''}><div><b>{x[0]}</b><span>{E(x[1])}</span></div></li>" for x in when)
     care = [
         ("Tax saved isn’t money earned.", "₹1.5 lakh in 80C saves at most ₹46,800, and only in the old regime. Invest in "
          "what you would want anyway, and know the lock-in: ELSS 3 years, a tax-saver FD 5, PPF 15, NPS until 60."),
@@ -1976,6 +1982,51 @@ def rate_note():
             f'Rates are reset every quarter; check the current rate on {links}.</span>')
 
 
+# The 31 March 2027 wording on the home page, the menu and the salary simulator: built hidden, shown by site.js up to
+# 31 March 2027 (MAR31_UNTIL) or from 1 April 2027 (MAR31_FROM), India time. Listed in STALE_TEXT.
+MAR31_UNTIL = ' data-until="2027-03-31" hidden'
+MAR31_FROM = ' data-from="2027-04-01" hidden'
+
+
+def _btext(b):
+    out = []
+    def walk(x):
+        if isinstance(x, str):
+            out.append(x)
+        elif isinstance(x, (list, tuple)):
+            for y in x:
+                walk(y)
+        elif isinstance(x, dict):
+            for y in x.values():
+                walk(y)
+    walk({k: b.get(k) for k in ("name", "line", "lede", "steps", "need", "watch", "changed", "basis")})
+    return " ".join(out)
+
+
+def year_end_kind(b):
+    """"mar31" for an open guide that says 31 March (the tax year's last day), "mar15" for one due on 15 March,
+    else None. Guides with their own "ends" note (a window that closes for good) are left to it."""
+    if b.get("ended") or b.get("ends"):
+        return None
+    if b["dl"] == "mar31" or "31 March" in _btext(b):
+        return "mar31"
+    if b["dl"] == "mar15":
+        return "mar15"
+    return None
+
+
+def year_end_note(b):
+    """One line under a guide's lede, shown by site.js once its date for tax year 2026-27 has passed."""
+    k = year_end_kind(b)
+    if k == "mar31":
+        return ('<p class="hint endnote yearend" data-from="2027-04-01" hidden><b>Tax year 2026-27 ended on 31 March 2027. '
+                'The same steps apply for 2027-28, by 31 March 2028.</b></p>')
+    if k == "mar15":
+        return ('<p class="hint endnote yearend" data-from="2027-03-16" hidden><b>The 15 March 2027 date has passed. '
+                'The same steps apply for 2027-28, by 15 March 2028.</b></p>')
+    return ""
+
+
 def ended_note(b, tag="p"):
     """For text that holds a date something ends on (field "ends"): a note shown only from the day after, by site.js.
     "ended_text" overrides the default wording; "ended_link" is (link text, path under the site)."""
@@ -1995,9 +2046,12 @@ STALE_TEXT = [
     ("small-savings-rates", f"config.RATE_QTR, {C.RATE_QTR['label']}", C.RATE_QTR["end"]),
     ("rbi-floating-rate-bonds-calculator", "tools/schemes_more.py RFRB coupon for 1 July to 31 December 2026", "2026-12-31"),
     ("ppf-calculator", "tools/schemes_retire.py PPF next: rate for January to March 2027 due by 31 December 2026", "2026-12-31"),
-    ("revised-return-2025-26", "data/basics.py: revised return until 31 March 2027", "2027-03-31"),
-    ("updated-return", "data/basics.py: 2021-22 window closes on 31 March 2027", "2027-03-31"),
-    ("biz-common.js", "static/t/biz-common.js: 2026-27 advance tax instalment dates", "2027-03-31"),
+    ("home", "build.py: home lede and button, menu item, salary simulator list (MAR31_UNTIL / MAR31_FROM)", "2027-03-31"),
+    ("guides", "build.py year_end_note(): 31 March 2027 guides switch to the 2027-28 note", "2027-03-31"),
+    ("guides", "build.py year_end_note(): 15 March 2027 guides switch to the 2027-28 note", "2027-03-15"),
+    ("home_prompt", "build.py home_prompt(): breaks for tax year 2026-27, many end on 31 March 2027", "2027-03-31"),
+    ("adv-core.js", "static/t/adv-core.js: months left and the revised-return line for tax year 2026-27", "2027-03-31"),
+    ("biz-common.js", "static/t/biz-common.js: instalment dates roll with the year; the tax worked out is 2026-27's", "2027-03-31"),
 ]
 
 

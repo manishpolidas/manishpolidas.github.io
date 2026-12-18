@@ -80,9 +80,9 @@
       var foot = ["Year", total].concat(reg ? [gstT] : []).concat([tdsT, asideT, safeT]);
 
       // Advance tax on the tax left after TDS (percentages and dates from biz-common.js; one payment by 15 March on the presumptive scheme).
-      var plan = B.advance(due, route === "pres"), sched = [], prev = 0;
+      var plan = B.advance(due, route === "pres", Date.UTC(y0, 3, 1)), sched = [], prev = 0;
       plan.forEach(function (p) {
-        var lab = String(p[0]).replace("2026", y0).replace("2027", y0 + 1);
+        var lab = String(p[0]);
         sched.push([lab, p[1], p[2], p[2] - prev]); prev = p[2];
       });
       var html = "";

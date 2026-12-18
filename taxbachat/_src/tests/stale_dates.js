@@ -1,6 +1,7 @@
 // Dated wording around 31 December 2026: small-savings rate notes, the belated-return window, FAST-DS and the EV
 // road-tax waivers. Before the date the live wording shows; from 1 January 2027 the "these were the rates" and
-// "was due to end" notes show.   node taxbachat/_src/tests/stale_dates.js      (build first)
+// "was due to end" notes show. Around 31 March 2027: the home page, menu, 31 March hub, salary simulator and guides
+// switch to 2027-28 wording, closing windows say they have closed, and business instalment dates roll on.   node taxbachat/_src/tests/stale_dates.js      (build first)
 const path = require("path"), fs = require("fs");
 const { chromium } = require("playwright");
 const serve = require("./serve");
@@ -53,6 +54,70 @@ const WERE = "These were the rates for October to December 2026";
     }
     await ctx.close();
   }
+  // 31 March 2027: on 20 March everything reads as today; on 2 April the 2027-28 wording shows.
+  const GUIDES = fs.readdirSync(SITE).filter((d) => {
+    const f = path.join(SITE, d, "index.html");
+    return fs.existsSync(f) && fs.readFileSync(f, "utf8").includes('yearend" data-from="2027-04-01"');
+  }).sort();
+  if (GUIDES.length < 20) bad(`only ${GUIDES.length} guides with the 31 March 2027 note`);
+  const SAMPLE = [0, 1, 2, 3, 4].map((i) => GUIDES[Math.floor(i * GUIDES.length / 5)] + "/");
+  const NOTE = "Tax year 2026-27 ended on 31 March 2027. The same steps apply for 2027-28, by 31 March 2028.";
+  const NEG = /(^|[^\d])-\d+ days?\b|in -\d|, in -/;
+  for (const [when, after] of [["2027-03-20T12:00:00+05:30", false], ["2027-04-02T12:00:00+05:30", true]]) {
+    const ctx = await browser.newContext({ serviceWorkers: "block" });
+    const pages = ["", "deadlines/31-march/", "calendar/", "salary-simulator/", "revised-return-2025-26/", "updated-return/",
+      "freelancer-tax-calculator/"].concat(SAMPLE);
+    for (const rel of pages) {
+      const page = await ctx.newPage(), errs = [], tag = `${when.slice(0, 10)}/${rel || "home"}`;
+      await page.clock.setFixedTime(new Date(when));
+      page.on("pageerror", (e) => errs.push(e.message));
+      page.on("console", (m) => { if (m.type() === "error") errs.push("console: " + m.text()); });
+      await page.goto(base + rel, { waitUntil: "load" });
+      const info = await page.evaluate(() => {
+        const vis = (e) => !!e && !e.closest("[hidden]");
+        const a = (h, t) => [...document.querySelectorAll("a")].filter((x) => x.getAttribute("href") === h && x.textContent.trim() === t);
+        return {
+          main: document.querySelector("main").innerText, body: document.body.innerText,
+          mts: a("/taxbachat/march-tax-saver/", "How much room is left before 31 March").filter(vis).length,
+          next: a("/taxbachat/tax-saving-plan/", "Plan next year’s tax saving").filter(vis).length,
+          navOld: a("/taxbachat/deadlines/31-march/", "Before 31 March").filter(vis).length,
+          navNew: a("/taxbachat/tax-saving-plan/", "Tax saving").filter(vis).length,
+          ends: [...document.querySelectorAll(".endnote")].filter(vis).map((e) => ({ text: e.innerText,
+            hrefs: [...e.querySelectorAll("a")].map((x) => x.getAttribute("href")) })),
+          adv: TB.biz && TB.biz.advance ? TB.biz.advance(100000, false).map((r) => r[0]).concat(TB.biz.advance(100000, true).map((r) => r[0])) : null
+        };
+      });
+      if (NEG.test(info.body)) errs.push("negative day count: " + info.body.match(NEG)[0]);
+      const has = (t) => info.main.includes(t);
+      if (rel === "") {
+        if (info.mts !== (after ? 0 : 1)) errs.push(`march-tax-saver button x${info.mts}`);
+        if (info.next !== (after ? 1 : 0)) errs.push(`next-year button x${info.next}`);
+        if (info.navOld !== (after ? 0 : 1) || info.navNew !== (after ? 1 : 0)) errs.push(`menu old x${info.navOld} new x${info.navNew}`);
+        if (has("have to be done by 31 March") === after) errs.push("lede 31 March wording wrong");
+        if (has(NOTE) !== after) errs.push("lede 2027-28 wording wrong");
+      } else if (rel === "salary-simulator/") {
+        if (has("By 31 March 2027") === after || has("Tax year 2026-27 has ended") !== after) errs.push("31 March step wrong");
+      } else if (rel === "revised-return-2025-26/") {
+        const ok = info.ends.some((e) => e.text.includes("The revised return window for 2025-26 has closed") && e.hrefs.includes("/taxbachat/return-routes-2025-26/"));
+        if (ok !== after || info.ends.length !== (after ? 1 : 0)) errs.push("closed note wrong: " + JSON.stringify(info.ends));
+        if (!has("until 31 March 2027")) errs.push("live wording missing");
+      } else if (rel === "updated-return/") {
+        if (info.ends.some((e) => e.text.includes("The 2021-22 window closed on 31 March 2027")) !== after) errs.push("updated-return note wrong");
+      } else if (rel === "freelancer-tax-calculator/") {
+        const want = after ? ["By 15 June 2027", "By 15 September 2027", "By 15 December 2027", "By 15 March 2028", "By 15 March 2028"]
+          : ["By 15 June 2026", "By 15 September 2026", "By 15 December 2026", "By 15 March 2027", "By 15 March 2027"];
+        if (JSON.stringify(info.adv) !== JSON.stringify(want)) errs.push("instalments " + JSON.stringify(info.adv));
+      } else if (rel === "calendar/") {
+        // the calendar says "passed" for past dates
+      } else {
+        if (!has("31 March")) errs.push("no 31 March wording");
+        if (info.ends.some((e) => e.text.includes(NOTE)) !== after) errs.push("year-end note " + (after ? "missing" : "shown early"));
+      }
+      if (errs.length) bad(tag + ": " + errs.join("; "));
+      await page.close();
+    }
+    await ctx.close();
+  }
   // Scripts off: the neutral rate line shows, the dated notes stay hidden.
   {
     const ctx = await browser.newContext({ javaScriptEnabled: false, serviceWorkers: "block" }), p = await ctx.newPage();
@@ -62,6 +127,6 @@ const WERE = "These were the rates for October to December 2026";
     await ctx.close();
   }
   await browser.close(); srv.close();
-  console.log(fail ? fail + " failures" : "stale dates: all checks passed");
+  console.log(fail ? fail + " failures" : `stale dates: all checks passed (31 March 2027 note on ${GUIDES.length} guides)`);
   process.exit(fail ? 1 : 0);
 })();

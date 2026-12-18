@@ -47,6 +47,7 @@
   var iso = function (d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); };
   // Months of tax year 2026-27 left, this one included: 4 on 8 December 2026 (December to March); 0 once it is over.
   function monthsLeft(d) { return Math.max(0, Math.min(12, (2027 - d.getFullYear()) * 12 + 3 - d.getMonth())); }
+  var YEAR_OVER = "Tax year 2026-27 ended on 31 March 2027: these figures are for that year. What you pay or invest now counts for 2027-28.";
   function monthEnds(d, n) {
     var out = [];
     for (var i = 0; i < n; i++) out.push(iso(new Date(d.getFullYear(), d.getMonth() + i + 1, 0)));
@@ -375,6 +376,7 @@
     if (F.epfGuess) notes.push("We took your EPF as 12% of basic pay (" + M(F.epf) + " a year).");
     if (F.biz && !F.bizexpGiven) notes.push("With no expenses typed, we took your profit at the presumptive rate (" + M(F.profit) + ").");
     if (F.biz || F.prop || F.live !== "res" || F.ltcg + F.stcg > 5e5) notes.push("With business income, a property sale, foreign income or large gains, have a chartered accountant check your return.");
+    if (!months) notes.unshift(YEAR_OVER);
 
     var csv = [["What", "Regime", "Amount this year", "Worth this year (Rs)", "Deadline", "Page"]];
     steps.forEach(function (s) { var d = dlOf(s.dl); csv.push([info(s.slug).name, rgName(best), s.amt, s.worth, d ? d.long : "", TB.site + "/" + s.slug + "/"]); });
@@ -437,7 +439,8 @@
   function alsoList(F, best, day) {
     var a = [], add = function (slug, text) { a.push(link(slug) + ": " + (text || info(slug).line)); };
     if (F.filed === "no") add("belated-return-2025-26");
-    else add("revised-return-2025-26", "missed a deduction in last year’s return? A revised return for 2025-26 can be filed until 31 March 2027.");
+    else if (iso(day) <= "2027-03-31") add("revised-return-2025-26", "missed a deduction in last year’s return? A revised return for 2025-26 can be filed until 31 March 2027.");
+    else a.push(link("return-routes-2025-26", "Your 2025-26 options today") + ": the revised return window for 2025-26 closed on 31 March 2027.");
     if (F.S && best === "old") add("claim-what-your-employer-missed");
     if (F.lta) add("leave-travel-allowance");
     if (F.rent && F.home) add("hra-and-home-loan-together");
@@ -834,7 +837,8 @@
       hint = "<b>In the " + rgName(og) + "</b> this plan would save " + M(savedO) + " and you’d pay " + M(theirs.c.total) + ", " + M(theirs.c.total - mine.c.total) +
         " more than in the " + rgName(rg) + ". Salaried people can choose the regime each year when they file.";
     else if (next) hint = "<b>Next date: " + next.long + ".</b> " + TB.esc(cap1(next.what || "")) + ".";
-    var notes = ["Rows fill their limits in the order you list them; a shared limit such as 80C’s ₹1.5 lakh is counted once. Your plan is saved in this browser."];
+    var notes = months ? [] : [YEAR_OVER];
+    notes.push("Rows fill their limits in the order you list them; a shared limit such as 80C’s ₹1.5 lakh is counted once. Your plan is saved in this browser.");
     if (why.length) notes.push("Not all of it counts: " + why.join(" "));
     if (todo) notes.push("Rows marked Not counted are things to do or check; their effect on tax isn’t worked out here: open each page.");
     if (!r.g("basic") && rows.some(function (x) { return PMAP[x.slug] && PMAP[x.slug][0] === "enps"; })) notes.push("We took basic pay as half your salary for the employer NPS limit.");

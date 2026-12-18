@@ -19,7 +19,7 @@ const SKINS = ["", "calm", "editorial", "soft"];
     await page.evaluate((s) => { if (s) document.documentElement.dataset.skin = s; else delete document.documentElement.dataset.skin; }, skin);
     for (const [slug, label] of CTAS) {
       const r = await page.evaluate(([href, label]) => {
-        const as = [...document.querySelectorAll("main a")].filter((a) => a.getAttribute("href") === href);
+        const as = [...document.querySelectorAll("main a")].filter((a) => a.getAttribute("href") === href && !a.closest("[hidden]"));
         const a = as[0];
         if (!a) return { count: 0 };
         const b = a.getBoundingClientRect(), cs = getComputedStyle(a);

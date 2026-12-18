@@ -165,6 +165,8 @@ B = [
         dl="mar31", who=["salaried", "biz", "inv", "senior"],
         old="139(5)", new="", src="efile",
         newflag=True, changed="Open until 31 March 2027 (Finance Act 2026), up from 31 December.",
+        ends="2027-03-31", ended_text="The revised return window for 2025-26 has closed;",
+        ended_link=("see your options", "return-routes-2025-26/"),
         steps=[
             ("Find what was wrong", "Compare your return with AIS and Form 26AS, and look for missed deductions or income."),
             ("File the revised return", "Choose a revised return and give the acknowledgement number and date of the original."),
@@ -192,6 +194,7 @@ B = [
         dl="mar31", who=["salaried", "biz", "inv", "nri"],
         old="139(8A), 140B", new="263", src="efile",
         newflag=True, changed="From 2026-27 an updated return can also cut a loss you claimed, or answer a reassessment notice (Finance Act 2026).",
+        ends="2027-03-31", ended_text="The 2021-22 window closed on 31 March 2027; the oldest year you can still update is 2022-23.",
         steps=[
             ("Work out the extra tax", "25% of the tax and interest within 12 months of the end of the assessment year, 50% within 24 months, 60% within 36 and 70% within 48."),
             ("Pay before you file", "Pay the tax, interest and extra tax through e-Pay Tax, then file the updated return with the challan details."),

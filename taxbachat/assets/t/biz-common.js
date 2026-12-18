@@ -1,5 +1,5 @@
 /* Shared by the business calculators (presumptive tax, tax audit, freelancer, MSME payments): dates, the basic
-   exemption, the parts of a form that suit one kind of work, and the advance tax timetable for tax year 2026-27.
+   exemption, the parts of a form that suit one kind of work, and the advance tax timetable for the tax year today falls in.
    Income tax itself always comes from TB.tax. */
 (function () {
   var TB = window.TB;
@@ -45,11 +45,14 @@
 
   // Advance tax for 2026-27 on `due` (tax after TDS). Nothing is due below ₹10,000. On presumptive business or
   // professional income it can all be paid by 15 March; otherwise 15%, 45%, 75% and 100% by the four dates.
-  B.advance = function (due, oneGo) {
+  // The dates are those of the tax year today falls in (India time), so from 1 April 2027 they are 2027-28's; `now`
+  // (ms or Date) is for tests.
+  B.advance = function (due, oneGo, now) {
     if (due < 10000) return [];
-    if (oneGo) return [["By 15 March 2027", "All of it", due]];
-    return [["By 15 June 2026", "15%", 0.15], ["By 15 September 2026", "45%", 0.45], ["By 15 December 2026", "75%", 0.75],
-      ["By 15 March 2027", "100%", 1]].map(function (x) { return [x[0], x[1] + " in all", Math.round(due * x[2])]; });
+    var y = B.yearOf(B.day(TB.todayIST(now)));
+    if (oneGo) return [["By 15 March " + (y + 1), "All of it", due]];
+    return [["By 15 June " + y, "15%", 0.15], ["By 15 September " + y, "45%", 0.45], ["By 15 December " + y, "75%", 0.75],
+      ["By 15 March " + (y + 1), "100%", 1]].map(function (x) { return [x[0], x[1] + " in all", Math.round(due * x[2])]; });
   };
 
   // An amount shown against a limit: exact rupees when it is within ₹1 lakh of it, so "₹3 crore is over the ₹3 crore limit" can't happen.

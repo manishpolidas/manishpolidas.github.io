@@ -15,7 +15,10 @@ async function get(url, as = 'json', ms = 12_000, extra = {}, seen) {
 	seen?.(res.headers)
 	if (res.status === 404 && as === 'json') return undefined
 	if (!res.ok) {
-		const e = new Error(`${new URL(url).host} answered ${res.status}`)
+		// With the source's own word on why, where it gives one (a short plain-text or JSON reason), for the panel and
+		// /api/health: a refusal (403) says whether a key was revoked, expired or blocked.
+		const why = (await res.text().catch(() => '')).replace(/\s+/g, ' ').trim().slice(0, 160)
+		const e = new Error(`${new URL(url).host} answered ${res.status}${why && !why.startsWith('<') ? `: ${why}` : ''}`)
 		e.status = res.status
 		// How long the source asks to be left alone, in seconds, when it says.
 		e.retryAfter = Number(res.headers.get('retry-after')) || undefined
@@ -85,6 +88,9 @@ export async function positions(names, keys, st, now, mark, ready = () => true, 
 			mark(n, false, { off: true, why: 'no key' })
 			return false
 		}
+		// (A refusal's rest kept from before, longer than any now given, as after LEFT_OUT_MS was shortened: no longer than
+		// that. A rest the source asked for itself, after a 429 (`busy`), is kept to the letter.)
+		if (s.rest !== 'busy' && s.until > now + LEFT_OUT_MS) s.until = now + LEFT_OUT_MS
 		return now >= (s.until ?? 0) && now - (s.last ?? 0) >= FLOOR_MS[n] && ready(n)
 	})
 	for (const n of asked) st[n].last = now
@@ -96,14 +102,16 @@ export async function positions(names, keys, st, now, mark, ready = () => true, 
 		if (r.status === 'fulfilled') {
 			reports.push(...r.value)
 			by.set(n, r.value)
+			st[n].rest = undefined
 			return mark(n, true, { n: r.value.length, ...(r.value.used !== undefined ? { usedMonth: r.value.used } : {}) })
 		}
 		const e = r.reason
 		if (e.status === 403) {
+			st[n].rest = 'refused'
 			st[n].until = now + LEFT_OUT_MS
 			return mark(n, false, { off: true, why: 'answered 403', error: e.message })
 		}
-		if (e.status === 429) st[n].until = Date.now() + (e.retryAfter ? e.retryAfter * 1000 : ADSB_LOL_REST_MS)
+		if (e.status === 429) (st[n].until = Date.now() + (e.retryAfter ? e.retryAfter * 1000 : ADSB_LOL_REST_MS)), (st[n].rest = 'busy')
 		mark(n, false, { error: e.message })
 	})
 	return { reports, asked, by }

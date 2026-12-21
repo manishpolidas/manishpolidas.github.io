@@ -80,7 +80,9 @@ export const FLOOR_MS = { adsbLol: 0, adsbFi: 1000, flyItaly: 10_000 }
 /** Each source's key: the setting it is read from, the header it goes in, and whether the source answers without one. */
 export const KEYS = { adsbLol: { name: 'ADSB_LOL_KEY', header: 'x-api-key' }, flyItaly: { name: 'FLYITALYADSB_KEY', header: 'X-Api-Key', needed: true } }
 /** A source that answers 403 is left out for this long, in ms. */
-export const LEFT_OUT_MS = 3600_000
+// (5 min, was an hour: at RGIA adsb.lol is the only source, and an hour of an empty sky for a passing refusal was worse
+// than asking again; a refusal costs the source nothing.)
+export const LEFT_OUT_MS = 5 * 60_000
 /**
  * Which position sources are asked: a setting (FEEDS, names comma-separated), adsb.lol and adsb.fi on the Mac. The
  * Worker has its own (worker/wrangler.toml: adsb.lol and FlyItalyADSB, as adsb.fi does not answer Cloudflare).

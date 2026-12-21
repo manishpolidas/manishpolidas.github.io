@@ -10,7 +10,7 @@ import { World } from '../src/world.mjs'
 import * as feeds from '../src/feeds.mjs'
 import { slim } from '../src/live.mjs'
 import { lolGap } from '../src/pace.mjs'
-import { EVERY, IDLE_MS, AIRCRAFT_FILE_MS, FLOOR_MS, KEYS, ADSB_LOL_RESERVE } from '../src/config.mjs'
+import { EVERY, IDLE_MS, AIRCRAFT_FILE_MS, FLOOR_MS, KEYS, ADSB_LOL_RESERVE, LEFT_OUT_MS } from '../src/config.mjs'
 import airport from './build/airport.json'
 import authored from '../authored/stands.json'
 
@@ -346,7 +346,9 @@ export class Field extends DurableObject {
 		// The next poll: when the first source is due again.
 		const due = this.feeds.filter((n) => !(KEYS[n]?.needed && !this.keys[n])).map((n) => {
 			const s = this.asked[n] ?? { last: 0, until: 0 }
-			return Math.max(n === 'adsbLol' ? lol.due : s.last + Math.max(FLOOR_MS[n], EVERY.adsb, PACE_MS[n] ?? 0), s.until ?? 0)
+			// (A refusal's rest no longer than LEFT_OUT_MS, as feeds.positions caps it; a rest the source asked for, kept.)
+			const until = s.rest === 'busy' ? (s.until ?? 0) : Math.min(s.until ?? 0, now + LEFT_OUT_MS)
+			return Math.max(n === 'adsbLol' ? lol.due : s.last + Math.max(FLOOR_MS[n], EVERY.adsb, PACE_MS[n] ?? 0), until)
 		})
 		this.nextPoll = due.length ? Math.min(...due) : now + 60_000
 	}

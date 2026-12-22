@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://health.googleapis.com https://oauth2.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#dc3c3d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Heart SOS">
+<title>Heart Emergency Card</title>
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<style>
+  :root {
+    color-scheme: light;
+    --page: #f9f9f9;
+    --surface: #ffffff;
+    --text: #191919;
+    --text-2: #666666;
+    --grid: #e7e7e7;
+    --axis: #c2c2c2;
+    --border: rgba(11, 11, 11, 0.10);
+    --accent: #1b64be;
+    --accent-hover: #1757ac;
+    --accent-wash: rgba(37, 125, 224, 0.10);
+    --series-1: #257de0;
+    --good: #0aac23;
+    --good-text: #006c10;
+    --warning: #fbb315;
+    --serious: #f18a59;
+    --critical: #dc3c3d;
+    --critical-hover: #c53132;
+    --critical-wash: rgba(220, 60, 61, 0.08);
+    --warning-wash: rgba(251, 179, 21, 0.14);
+    --paper: #fff8f7;
+    --paper-minor: #f6caca;
+    --paper-major: #e59a9a;
+    --trace: #1a1a1a;
+    --radius: 12px;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --page: #0b0b0b;
+      --surface: #191919;
+      --text: #efefef;
+      --text-2: #9c9c9c;
+      --grid: #303030;
+      --axis: #474747;
+      --border: rgba(255, 255, 255, 0.10);
+      --accent: #338ced;
+      --accent-hover: #4d9bf0;
+      --accent-wash: rgba(51, 140, 237, 0.14);
+      --series-1: #338ced;
+      --good-text: #53c556;
+      --critical-wash: rgba(220, 60, 61, 0.16);
+      --warning-wash: rgba(251, 179, 21, 0.12);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--text);
+    line-height: 1.45;
+    -webkit-text-size-adjust: 100%;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 12px 16px 64px; padding-top: max(12px, env(safe-area-inset-top)); }
+  a { color: var(--accent); }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; word-break: break-all; }
+
+  header.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 0 12px; }
+  header.top h1 { font-size: 20px; margin: 0; font-weight: 650; }
+  header.top p { margin: 2px 0 0; color: var(--text-2); font-size: 13px; }
+
+  .pill {
+    flex: none; display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text-2); white-space: nowrap;
+  }
+  .pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--axis); }
+  .pill.good::before { background: var(--good); }
+  .pill.warning::before { background: var(--warning); }
+  .pill.critical::before { background: var(--critical); }
+
+  /* Emergency call bar: always first, always visible */
+  .sos {
+    background: var(--critical-wash); border: 1px solid rgba(220, 60, 61, 0.35);
+    border-radius: var(--radius); padding: 12px; margin-bottom: 12px;
+  }
+  .sos-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .call {
+    flex: 1 1 220px; display: flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 56px; border-radius: 10px; background: var(--critical); color: #fff;
+    font-size: 20px; font-weight: 750; text-decoration: none; letter-spacing: 0.2px;
+  }
+  .call:hover { background: var(--critical-hover); }
+  .call svg { width: 22px; height: 22px; }
+  .contact {
+    flex: 1 1 140px; display: flex; align-items: center; justify-content: center; text-align: center;
+    min-height: 56px; padding: 6px 12px; border-radius: 10px; background: var(--surface);
+    border: 1px solid var(--border); color: var(--text); font-weight: 650; text-decoration: none; font-size: 15px;
+  }
+  .contact small { display: block; color: var(--text-2); font-weight: 500; font-size: 12px; }
+  .sos p { margin: 10px 2px 0; font-size: 14px; }
+
+  nav.tabs {
+    display: flex; gap: 4px; padding: 4px; border-radius: 10px;
+    background: var(--surface); border: 1px solid var(--border);
+    position: sticky; top: 8px; z-index: 5; margin-bottom: 14px;
+  }
+  nav.tabs a {
+    flex: 1; text-align: center; padding: 8px 6px; border-radius: 7px;
+    color: var(--text-2); text-decoration: none; font-weight: 600; font-size: 14px;
+  }
+  nav.tabs a[aria-current="page"] { background: var(--accent-wash); color: var(--accent); }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 16px; margin-bottom: 14px;
+  }
+  .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+  .card h2 { font-size: 16px; margin: 0; font-weight: 650; }
+  .card h3 { font-size: 14px; margin: 16px 0 6px; font-weight: 650; }
+  .muted { color: var(--text-2); font-size: 13px; margin: 6px 0 0; }
+  .note { color: var(--text-2); font-size: 13px; margin: 10px 0 0; }
+  .loading .strip, .loading .chart, .loading .hero, .loading .stats { opacity: 0.45; transition: opacity 0.2s; }
+
+  .btn {
+    appearance: none; border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    font: inherit; font-size: 14px; font-weight: 600; padding: 8px 14px; border-radius: 8px; cursor: pointer;
+    min-height: 40px; display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+  }
+  .btn:hover { background: var(--accent-wash); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.primary:hover { background: var(--accent-hover); }
+  .btn.danger { color: var(--critical); }
+  .btn:disabled { opacity: 0.55; cursor: default; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+  .banner { border-radius: 10px; padding: 10px 12px; margin-bottom: 14px; font-size: 14px; border: 1px solid var(--border); background: var(--surface); }
+  .banner.demo { background: var(--warning-wash); border-color: rgba(251, 179, 21, 0.5); font-weight: 600; }
+  .banner.error { background: var(--critical-wash); border-color: rgba(220, 60, 61, 0.4); }
+  .banner.info { background: var(--accent-wash); border-color: transparent; }
+  .banner .btn { margin-top: 8px; }
+
+  ol.steps { margin: 4px 0 0; padding-left: 22px; font-size: 14px; }
+  ol.steps li { margin: 3px 0; }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700;
+    padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); color: var(--text);
+  }
+  .badge .ic {
+    display: inline-flex; width: 16px; height: 16px; border-radius: 50%; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 800; background: var(--text-2); color: var(--surface);
+  }
+  .badge.critical { background: var(--critical); border-color: var(--critical); color: #fff; }
+  .badge.critical .ic { background: #fff; color: var(--critical); }
+  .badge.warning { background: var(--warning); border-color: var(--warning); color: #0b0b0b; }
+  .badge.warning .ic { background: #0b0b0b; color: var(--warning); }
+
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; margin-bottom: 10px; }
+  .meta b { font-weight: 650; }
+  .meta span { color: var(--text-2); }
+
+  /* ECG paper: kept light in dark mode, as printed strips are */
+  .strip { background: var(--paper); border-radius: 8px; padding: 6px 6px 2px; border: 1px solid rgba(229, 154, 154, 0.6); }
+  .strip .row { margin-bottom: 4px; }
+  .strip .cap { display: flex; justify-content: space-between; font-size: 11px; color: #7a4a4a; padding: 0 2px; font-variant-numeric: tabular-nums; }
+  .strip svg { display: block; width: 100%; height: auto; }
+  .strip .empty { color: #7a4a4a; font-size: 14px; padding: 24px 8px; text-align: center; }
+
+  .hero { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .hero .big { font-size: 44px; font-weight: 750; letter-spacing: -1px; font-variant-numeric: tabular-nums; line-height: 1.05; }
+  .hero .unit { font-size: 16px; color: var(--text-2); font-weight: 600; }
+  .hero .ago { font-size: 13px; color: var(--text-2); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0 6px; }
+  .stat { border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+  .stat .k { font-size: 12px; color: var(--text-2); }
+  .stat .v { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .flag { display: flex; gap: 10px; align-items: flex-start; border-radius: 10px; padding: 10px 12px; margin-top: 10px; font-size: 14px; }
+  .flag.critical { background: var(--critical-wash); border: 1px solid rgba(220, 60, 61, 0.4); }
+  .flag.warning { background: var(--warning-wash); border: 1px solid rgba(251, 179, 21, 0.5); }
+  .flag .ic { flex: none; width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; }
+  .flag.critical .ic { background: var(--critical); color: #fff; }
+  .flag.warning .ic { background: var(--warning); color: #0b0b0b; }
+
+  .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; padding: 2px; gap: 2px; }
+  .seg button {
+    appearance: none; border: 0; background: transparent; color: var(--text-2); font: inherit; font-size: 13px;
+    font-weight: 600; padding: 5px 10px; border-radius: 6px; cursor: pointer; min-width: 40px;
+  }
+  .seg button[aria-pressed="true"] { background: var(--accent-wash); color: var(--accent); }
+
+  .chart { position: relative; margin-top: 8px; }
+  .chart svg { display: block; width: 100%; overflow: visible; }
+  .chart:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+  .chart .tip {
+    position: absolute; top: 0; pointer-events: none; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; padding: 6px 10px; font-size: 13px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12); white-space: nowrap;
+  }
+  .chart .tip b { font-size: 15px; font-variant-numeric: tabular-nums; }
+  .chart .tip span { display: block; color: var(--text-2); font-size: 12px; }
+  .chart-empty { color: var(--text-2); font-size: 14px; padding: 28px 0; text-align: center; }
+
+  details { margin-top: 10px; font-size: 14px; }
+  details summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; margin-top: 8px; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--grid); }
+  th { color: var(--text-2); font-weight: 600; }
+  td.num, th.num { text-align: right; }
+
+  dl.id { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 16px; margin: 4px 0 0; font-size: 14px; }
+  dl.id dt { color: var(--text-2); }
+  dl.id dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+  .ecg-list { display: flex; flex-direction: column; gap: 6px; }
+  .ecg-item {
+    appearance: none; text-align: left; font: inherit; color: var(--text); cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface);
+  }
+  .ecg-item[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .ecg-item .when { font-weight: 650; font-size: 14px; }
+  .ecg-item .sub { color: var(--text-2); font-size: 13px; }
+
+  form.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  form.grid .full { grid-column: 1 / -1; }
+  label.f { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--text-2); font-weight: 600; }
+  input, select, textarea {
+    font: inherit; font-size: 15px; color: var(--text); background: var(--surface);
+    border: 1px solid var(--axis); border-radius: 8px; padding: 8px 10px; width: 100%;
+  }
+  textarea { min-height: 64px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: var(--accent); }
+  .contact-row { display: grid; grid-template-columns: 1.3fr 1fr 1.3fr; gap: 8px; }
+  .saved { font-size: 13px; color: var(--good-text); font-weight: 600; min-height: 1.2em; }
+
+  .copy-line { display: flex; gap: 8px; align-items: center; margin: 4px 0 10px; flex-wrap: wrap; }
+  .copy-line code { background: var(--page); border: 1px solid var(--border); padding: 6px 8px; border-radius: 6px; flex: 1 1 260px; }
+  ol.setup { padding-left: 20px; font-size: 14px; }
+  ol.setup li { margin: 6px 0; }
+  pre.raw { max-height: 360px; overflow: auto; background: var(--page); border: 1px solid var(--border); border-radius: 8px; padding: 10px; font-size: 12px; }
+  ul.limits { padding-left: 20px; font-size: 14px; margin: 6px 0 0; }
+  ul.limits li { margin: 4px 0; }
+
+  footer { color: var(--text-2); font-size: 12px; margin-top: 18px; }
+  footer p { margin: 6px 0; }
+
+  /* Responder view: full screen, large type, printable */
+  .responder {
+    position: fixed; inset: 0; z-index: 50; overflow: auto; background: #ffffff; color: #111111;
+    padding: 20px 18px 40px; color-scheme: light;
+  }
+  .responder .inner { max-width: 900px; margin: 0 auto; }
+  .responder .bar { display: flex; gap: 8px; justify-content: flex-end; margin-bottom: 8px; flex-wrap: wrap; }
+  .responder .btn { background: #fff; color: #111; border-color: rgba(0,0,0,0.2); }
+  .responder h2 { font-size: 26px; margin: 0 0 2px; }
+  .responder .lead { font-size: 15px; color: #555; margin: 0 0 14px; }
+  .responder dl.id { font-size: 17px; gap: 8px 18px; }
+  .responder dl.id dt { color: #555; }
+  .responder h3 { font-size: 18px; margin: 20px 0 6px; border-top: 1px solid #ddd; padding-top: 14px; }
+  .responder .meta { font-size: 16px; }
+  .responder .meta span { color: #555; }
+  .responder .caveat { font-size: 13px; color: #555; margin-top: 12px; }
+  .responder .badge { color: #111; border-color: rgba(0,0,0,0.2); }
+  .responder .badge.critical { color: #fff; }
+
+  @media (max-width: 560px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    form.grid { grid-template-columns: 1fr; }
+    .contact-row { grid-template-columns: 1fr 1fr; }
+    .contact-row input:last-child { grid-column: 1 / -1; }
+    nav.tabs a { font-size: 13px; padding: 8px 2px; }
+    .hero .big { font-size: 40px; }
+  }
+  @media print {
+    body { background: #fff; }
+    .wrap { display: none !important; }
+    .responder, .responder[hidden] { display: block !important; position: static; overflow: visible; padding: 0; }
+    .responder .no-print { display: none !important; }
+    .responder .strip .row { break-inside: avoid; }
+    .strip { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Heart Emergency Card</h1>
+      <p>Your Fitbit ECG and heart rate, ready to show a responder</p>
+    </div>
+    <span class="pill" id="connPill">Not connected</span>
+  </header>
+
+  <section class="sos" aria-label="Emergency call">
+    <div class="sos-row" id="sosRow">
+      <a class="call" id="callBtn" href="tel:112">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+        <span id="callLabel">Call 112</span>
+      </a>
+    </div>
+    <p><b>Chest pain or pressure, fainting, trouble breathing, or sudden weakness?</b> Call now. Don't wait for this page or your watch.</p>
+  </section>
+
+  <nav class="tabs" aria-label="Sections">
+    <a href="#emergency" data-view="emergency">Emergency</a>
+    <a href="#ecg" data-view="ecg">ECG history</a>
+    <a href="#card" data-view="card">Medical ID</a>
+    <a href="#setup" data-view="setup">Setup</a>
+  </nav>
+
+  <div class="banner demo" id="demoBanner" hidden>
+    Demo data: made-up readings so you can see how this page works. This is not your heart.
+  </div>
+  <div class="banner" id="msgBanner" role="status" hidden></div>
+
+  <main>
+    <!-- EMERGENCY -->
+    <section id="view-emergency" data-view-panel="emergency">
+      <div class="card">
+        <div class="card-head">
+          <h2>Record an ECG now</h2>
+          <button class="btn primary" id="refreshBtn" type="button">Refresh data</button>
+        </div>
+        <ol class="steps">
+          <li>On your watch, open the <b>ECG</b> app.</li>
+          <li>Sit still with your arm resting on a table. Hold your thumb and index finger on opposite corners of the watch for 30 seconds.</li>
+          <li>Open the <b>Fitbit app</b> on your phone so the recording syncs.</li>
+          <li>Tap <b>Refresh data</b>, then <b>Show to responder</b>.</li>
+        </ol>
+        <p class="muted" id="syncLine">No data loaded yet.</p>
+      </div>
+
+      <div class="card" id="ecgCard">
+        <div class="card-head">
+          <h2>Latest ECG</h2>
+          <span id="ecgBadge"></span>
+        </div>
+        <div class="meta" id="ecgMeta"></div>
+        <div class="strip" id="ecgStrip"><div class="empty">No ECG recordings loaded.</div></div>
+        <p class="note" id="ecgNote"></p>
+        <div class="btn-row">
+          <button class="btn primary" type="button" data-action="responder">Show to responder</button>
+        </div>
+      </div>
+
+      <div class="card" id="hrCard">
+        <div class="card-head">
+          <h2>Heart rate</h2>
+          <div class="seg" role="group" aria-label="Time range" id="rangeSeg">
+            <button type="button" data-range="1">1h</button>
+            <button type="button" data-range="3">3h</button>
+            <button type="button" data-range="12">12h</button>
+            <button type="button" data-range="24">24h</button>
+          </div>
+        </div>
+        <div class="hero"><span class="big" id="hrNow">--</span><span class="unit">bpm</span><span class="ago" id="hrAgo"></span></div>
+        <div id="hrFlag"></div>
+        <div class="stats" id="hrStats"></div>
+        <div class="chart" id="hrChart" tabindex="0"></div>
+        <details>
+          <summary>Table view</summary>
+          <div id="hrTable"></div>
+        </details>
+        <p class="note">Heart rate comes from the watch's light sensor. It shows how fast your heart beats, not the shape of each beat, so it can't show a heart attack.</p>
+      </div>
+
+      <div class="card" id="irnCard" hidden>
+        <div class="card-head"><h2>Irregular rhythm alerts</h2></div>
+        <div id="irnList"></div>
+        <p class="note">Alerts your watch raised while checking your pulse in the background for signs of AFib.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Medical ID</h2>
+          <a class="btn" href="#card">Edit</a>
+        </div>
+        <div id="idSummary"></div>
+      </div>
+    </section>
+
+    <!-- ECG HISTORY -->
+    <section id="view-ecg" data-view-panel="ecg" hidden>
+      <div class="card">
+        <div class="card-head"><h2>ECG recordings</h2></div>
+        <div class="ecg-list" id="ecgList"></div>
+      </div>
+      <div class="card" id="ecgDetailCard" hidden>
+        <div class="card-head">
+          <h2 id="ecgDetailTitle">Recording</h2>
+          <span id="ecgDetailBadge"></span>
+        </div>
+        <div class="meta" id="ecgDetailMeta"></div>
+        <div class="strip" id="ecgDetailStrip"></div>
+        <p class="note" id="ecgDetailNote"></p>
+        <div class="btn-row">
+          <button class="btn primary" type="button" data-action="responder">Show this strip to a responder</button>
+          <button class="btn" type="button" id="csvBtn">Download CSV (time, mV)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEDICAL ID -->
+    <section id="view-card" data-view-panel="card" hidden>
+      <div class="card">
+        <div class="card-head">
+          <h2>Medical ID</h2>
+          <span class="saved" id="savedNote" aria-live="polite"></span>
+        </div>
+        <p class="muted" style="margin-bottom:12px">Saved only in this browser on this device. Fill in what a paramedic would need to know.</p>
+        <form class="grid" id="idForm" autocomplete="off">
+          <label class="f">Emergency number to call
+            <input name="emergencyNumber" inputmode="tel" placeholder="112">
+          </label>
+          <label class="f">Name
+            <input name="name" autocomplete="name">
+          </label>
+          <label class="f">Date of birth
+            <input name="dob" type="date">
+          </label>
+          <label class="f">Blood type
+            <select name="blood">
+              <option value="">Unknown</option>
+              <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+              <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+            </select>
+          </label>
+          <label class="f full">Medical conditions
+            <textarea name="conditions" placeholder="e.g. high blood pressure, past heart attack, AFib"></textarea>
+          </label>
+          <label class="f full">Medications (name and dose)
+            <textarea name="medications" placeholder="e.g. aspirin 81 mg daily"></textarea>
+          </label>
+          <label class="f full">Allergies
+            <textarea name="allergies" placeholder="e.g. penicillin"></textarea>
+          </label>
+          <label class="f full">Implanted devices
+            <input name="devices" placeholder="e.g. pacemaker, stent">
+          </label>
+          <label class="f">Doctor
+            <input name="doctor">
+          </label>
+          <label class="f">Doctor's phone
+            <input name="doctorPhone" type="tel" inputmode="tel">
+          </label>
+          <div class="full">
+            <div class="f" style="font-size:13px;color:var(--text-2);font-weight:600;margin-bottom:4px">Emergency contacts (shown as call buttons at the top)</div>
+            <div class="contact-row" style="margin-bottom:8px">
+              <input name="c1Name" placeholder="Name" aria-label="Contact 1 name">
+              <input name="c1Rel" placeholder="Relation" aria-label="Contact 1 relation">
+              <input name="c1Phone" type="tel" inputmode="tel" placeholder="Phone" aria-label="Contact 1 phone">
+            </div>
+            <div class="contact-row" style="margin-bottom:8px">
+              <input name="c2Name" placeholder="Name" aria-label="Contact 2 name">
+              <input name="c2Rel" placeholder="Relation" aria-label="Contact 2 relation">
+              <input name="c2Phone" type="tel" inputmode="tel" placeholder="Phone" aria-label="Contact 2 phone">
+            </div>
+            <div class="contact-row">
+              <input name="c3Name" placeholder="Name" aria-label="Contact 3 name">
+              <input name="c3Rel" placeholder="Relation" aria-label="Contact 3 relation">
+              <input name="c3Phone" type="tel" inputmode="tel" placeholder="Phone" aria-label="Contact 3 phone">
+            </div>
+          </div>
+          <label class="f full">Other notes for responders
+            <textarea name="notes" placeholder="e.g. language, who to call first, DNR status"></textarea>
+          </label>
+        </form>
+      </div>
+    </section>
+
+    <!-- SETUP -->
+    <section id="view-setup" data-view-panel="setup" hidden>
+      <div class="card">
+        <div class="card-head"><h2>1. Try it with demo data</h2></div>
+        <p class="muted">See how the page works before you connect anything.</p>
+        <div class="btn-row">
+          <button class="btn" type="button" id="demoBtn">Load demo data</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>2. Connect your Fitbit</h2>
+          <span class="pill" id="connPill2">Not connected</span>
+        </div>
+        <p class="muted">Fitbit data now comes through Google's <b>Google Health API</b>; the old Fitbit Web API was switched off in late 2026. You need a free Google Cloud project that only you use. One-time setup, about 10 minutes:</p>
+        <ol class="setup">
+          <li>Make sure your Fitbit account is moved to your Google account (the Fitbit app prompts you to do this).</li>
+          <li>Open <b>console.cloud.google.com</b>, sign in with that Google account, and create a project.</li>
+          <li>Go to <b>APIs &amp; Services → Library</b>, search for <b>Google Health API</b>, and enable it.</li>
+          <li>Open <b>Google Auth Platform</b> (OAuth consent screen). Choose <b>External</b>, leave the app in <b>Testing</b>, and add your own Google account under <b>Test users</b>. Under <b>Data access</b>, add the two scopes listed under <i>Advanced</i> below.</li>
+          <li>Go to <b>Clients → Create client → Web application</b> and enter:
+            <div class="copy-line"><span style="font-size:13px;color:var(--text-2);min-width:150px">Authorized JavaScript origin</span><code id="originVal"></code><button class="btn" type="button" data-copy="originVal">Copy</button></div>
+            <div class="copy-line"><span style="font-size:13px;color:var(--text-2);min-width:150px">Authorized redirect URI</span><code id="redirectVal"></code><button class="btn" type="button" data-copy="redirectVal">Copy</button></div>
+          </li>
+          <li>Copy the <b>Client ID</b>, paste it below, and tap <b>Connect with Google</b>. Google will warn that the app isn't verified; that's expected for your own Testing-mode app. Choose <b>Continue</b>.</li>
+        </ol>
+        <label class="f" style="margin-top:8px">Client ID
+          <input id="clientIdInput" placeholder="1234567890-abc123.apps.googleusercontent.com" spellcheck="false" autocapitalize="off">
+        </label>
+        <div class="btn-row">
+          <button class="btn primary" type="button" id="connectBtn">Connect with Google</button>
+          <button class="btn" type="button" id="disconnectBtn" hidden>Disconnect</button>
+        </div>
+        <p class="muted">Each sign-in lasts about an hour, and nothing is refreshed in the background. In an emergency, tap <b>Connect with Google</b> again; it takes one tap if you're already signed in to Google in this browser.</p>
+        <details>
+          <summary>Advanced: permissions (scopes)</summary>
+          <p class="muted">One per line. Read-only. If Google refuses the ECG scope, remove that line: you'll still get heart rate. To also load irregular rhythm alerts, add that scope from Google's scope list.</p>
+          <textarea id="scopesInput" rows="3" spellcheck="false" style="font-family:ui-monospace,Menlo,monospace;font-size:12px"></textarea>
+          <div class="btn-row"><button class="btn" type="button" id="scopesReset">Reset to default</button></div>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>3. Heart rate alert levels</h2></div>
+        <p class="muted">The page flags your latest reading when it's above or below these. They don't diagnose anything; ask your doctor what levels make sense for you.</p>
+        <form class="grid" id="thrForm" style="margin-top:10px">
+          <label class="f">Flag if above (bpm)<input name="high" type="number" min="60" max="250" inputmode="numeric"></label>
+          <label class="f">Flag if below (bpm)<input name="low" type="number" min="20" max="80" inputmode="numeric"></label>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>What this can and can't do</h2></div>
+        <ul class="limits">
+          <li><b>Not a 12-lead ECG.</b> Your watch records one lead (Lead I) for 30 seconds. It can show rhythm problems like AFib. It cannot rule out a heart attack.</li>
+          <li><b>Not live.</b> Data reaches Google only when the Fitbit app syncs, so the newest reading can be minutes old. The page shows how old every reading is.</li>
+          <li><b>ECG needs a watch with the ECG app</b> (for example Sense, Sense 2, Charge 5, Charge 6, or Pixel Watch) and a country where the app is available. Other models still give heart rate.</li>
+          <li><b>No alarms.</b> This page can't watch you in the background or call anyone. Your phone's own emergency SOS does that better.</li>
+          <li><b>Not a medical device</b> and not reviewed by any regulator. In an emergency, call for help first.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Data on this device</h2></div>
+        <p class="muted">Readings go straight from Google to this browser and are saved here so they're still visible offline. Nothing is sent to this website or anyone else.</p>
+        <div class="btn-row">
+          <button class="btn danger" type="button" id="clearBtn">Delete all saved data</button>
+        </div>
+        <details>
+          <summary>Last responses from Google (for troubleshooting)</summary>
+          <pre class="raw" id="rawOut">Nothing yet.</pre>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Not a medical device. This page displays readings your watch has already recorded. It does not diagnose, and a normal-looking result never means you're safe if you feel unwell.</p>
+  </footer>
+</div>
+
+<div class="responder" id="responder" hidden role="dialog" aria-modal="true" aria-labelledby="respTitle">
+  <div class="inner">
+    <div class="bar no-print">
+      <button class="btn" type="button" id="printBtn">Print / save PDF</button>
+      <button class="btn" type="button" id="respClose">Close</button>
+    </div>
+    <div id="respBody"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  // ---------- small helpers ----------
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const LS = {
+    get(k, d) { try { const v = localStorage.getItem('heart.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+    set(k, v) { try { localStorage.setItem('heart.' + k, JSON.stringify(v)); return true; } catch { return false; } },
+    del(k) { try { localStorage.removeItem('heart.' + k); } catch { /* ignore */ } },
+  };
+  function h(tag, attrs, ...kids) {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (v == null || v === false) continue;
+      if (k === 'class') el.className = v;
+      else if (k === 'text') el.textContent = v;
+      else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+      else el.setAttribute(k, v === true ? '' : v);
+    }
+    for (const c of kids.flat(Infinity)) if (c != null && c !== false) el.append(c.nodeType ? c : String(c));
+    return el;
+  }
+  const svgNS = 'http://www.w3.org/2000/svg';
+  function s(tag, attrs) {
+    const el = document.createElementNS(svgNS, tag);
+    for (const [k, v] of Object.entries(attrs || {})) if (v != null) el.setAttribute(k, v);
+    return el;
+  }
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const telHref = (n) => 'tel:' + String(n || '').replace(/[^\d+*#]/g, '');
+
+  // ---------- constants ----------
+  const API = 'https://health.googleapis.com/v4/users/me/dataTypes/';
+  const AUTH_URL = 'https://accounts.google.com/o/oauth2/v2/auth';
+  const REVOKE_URL = 'https://oauth2.googleapis.com/revoke';
+  const DEFAULT_SCOPES = [
+    'https://www.googleapis.com/auth/googlehealth.health_metrics_and_measurements.readonly',
+    'https://www.googleapis.com/auth/googlehealth.ecg.readonly',
+  ];
+  const REDIRECT_URI = new URL('./', location.href).href;
+  const MIN = 60000, HOUR = 3600000, DAY = 86400000;
+
+  function defaultEmergencyNumber() {
+    const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || '');
+    if (/^(America|US|Canada)\//.test(tz) || tz === 'Pacific/Honolulu') return '911';
+    if (/^Australia\//.test(tz)) return '000';
+    if (tz === 'Pacific/Auckland') return '111';
+    if (tz === 'Europe/London') return '999';
+    return '112';
+  }
+
+  // ---------- state ----------
+  const state = {
+    demo: LS.get('demo', false),
+    token: LS.get('token', null),
+    hr: [],          // [[ms, bpm], ...] ascending
+    ecgs: [],        // newest first: {start, end, cls, bpm, fs, mv:number[], device}
+    irn: [],         // [{start}]
+    irnStatus: 'unknown',
+    fetchedAt: null,
+    fromCache: false,
+    range: LS.get('range', 3),
+    selectedEcg: 0,
+    raw: {},
+    busy: false,
+    filterMode: 'filter',
+  };
+  const settings = Object.assign({ high: 120, low: 40 }, LS.get('thresholds', {}));
+  let idData = LS.get('id', {});
+
+  function validToken() {
+    const t = state.token;
+    return t && t.access_token && t.expires_at > Date.now() ? t : null;
+  }
+
+  // ---------- formatting ----------
+  const fmtTime = (ms) => new Date(ms).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  const fmtTimeSec = (ms) => new Date(ms).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' });
+  function fmtWhen(ms) {
+    const d = new Date(ms), now = new Date();
+    const sameDay = d.toDateString() === now.toDateString();
+    const yest = new Date(now.getTime() - DAY).toDateString() === d.toDateString();
+    if (sameDay) return 'Today ' + fmtTime(ms);
+    if (yest) return 'Yesterday ' + fmtTime(ms);
+    return d.toLocaleDateString([], { month: 'short', day: 'numeric', year: d.getFullYear() === now.getFullYear() ? undefined : 'numeric' }) + ', ' + fmtTime(ms);
+  }
+  function fmtAgo(ms) {
+    const d = Date.now() - ms;
+    if (d < 45000) return 'just now';
+    if (d < HOUR) return Math.round(d / MIN) + ' min ago';
+    if (d < DAY) return (Math.round(d / HOUR * 10) / 10).toString().replace(/\.0$/, '') + ' h ago';
+    const days = Math.round(d / DAY);
+    return days + (days === 1 ? ' day ago' : ' days ago');
+  }
+  const humanize = (s) => String(s || '').toLowerCase().replace(/_/g, ' ').replace(/^\w/, (c) => c.toUpperCase());
+
+  function clsInfo(raw) {
+    const r = String(raw || '').toUpperCase();
+    if (r.includes('ATRIAL') || r.includes('AFIB')) {
+      return { label: 'Atrial fibrillation', status: 'critical', icon: '!',
+        note: 'The watch found signs of atrial fibrillation (AFib) in this recording. Show this strip to a doctor or paramedic.' };
+    }
+    if (r.includes('SINUS') || r === 'NORMAL') {
+      return { label: 'Sinus rhythm', status: 'neutral', icon: '•',
+        note: 'No signs of AFib in this recording. This does not rule out a heart attack or other heart problems.' };
+    }
+    if (r.includes('INCONCLUSIVE') || r.includes('UNREADABLE') || r.includes('UNCLASSIFIABLE')) {
+      const why = r.includes('HIGH') ? ' (high heart rate)' : r.includes('LOW') ? ' (low heart rate)' : '';
+      return { label: 'Inconclusive' + why, status: 'warning', icon: '?',
+        note: 'The watch couldn\u2019t classify this recording. A clinician can still read the strip.' };
+    }
+    return { label: humanize(r) || 'Not classified', status: 'neutral', icon: '•', note: '' };
+  }
+  function badge(raw) {
+    const c = clsInfo(raw);
+    return h('span', { class: 'badge ' + c.status }, c.status === 'neutral' ? null : h('span', { class: 'ic', 'aria-hidden': 'true', text: c.icon }), c.label);
+  }
+
+  // ---------- parsing API responses (defensive: field names checked against several spellings) ----------
+  function dig(obj, keys, depth = 4) {
+    if (!obj || typeof obj !== 'object') return undefined;
+    let level = [obj];
+    for (let d = 0; d <= depth && level.length; d++) {
+      for (const k of keys) for (const o of level) if (o[k] !== undefined && o[k] !== null) return o[k];
+      const next = [];
+      for (const o of level) for (const v of Object.values(o)) if (v && typeof v === 'object' && !Array.isArray(v)) next.push(v);
+      level = next;
+    }
+    return undefined;
+  }
+  function findByKey(obj, re, depth = 3) {
+    if (!obj || typeof obj !== 'object' || depth < 0) return undefined;
+    for (const [k, v] of Object.entries(obj)) if (re.test(k) && (typeof v === 'number' || typeof v === 'string')) return v;
+    for (const v of Object.values(obj)) if (v && typeof v === 'object' && !Array.isArray(v)) {
+      const r = findByKey(v, re, depth - 1); if (r !== undefined) return r;
+    }
+    return undefined;
+  }
+  function parseHr(p) {
+    const x = p.heartRate || p.heart_rate || p;
+    const bpm = Number(dig(x, ['beatsPerMinute', 'beats_per_minute', 'bpm']));
+    const t = Date.parse(dig(x, ['physicalTime', 'physical_time', 'time', 'startTime']) || '');
+    return (Number.isFinite(bpm) && bpm > 0 && bpm < 300 && Number.isFinite(t)) ? [t, bpm] : null;
+  }
+  function parseEcg(p) {
+    const e = p.electrocardiogram || p;
+    const raw = dig(e, ['waveformSamples', 'waveform_samples', 'samples']);
+    const samples = Array.isArray(raw) ? raw.map(Number) : [];
+    const scale = Number(dig(e, ['millivoltsScalingFactor', 'millivolts_scaling_factor', 'scalingFactor'])) || 1000;
+    const start = Date.parse(dig(e, ['startTime', 'start_time', 'physicalTime']) || '');
+    const end = Date.parse(dig(e, ['endTime', 'end_time']) || '');
+    let fs = Number(dig(e, ['samplingFrequencyHertz', 'samplingFrequencyHz', 'samplingFrequency', 'sampling_frequency_hertz']));
+    if (!(fs > 0)) fs = Number(findByKey(e, /sampl.*(freq|rate)/i));
+    if (!(fs > 0) && end > start && samples.length) fs = samples.length / ((end - start) / 1000);
+    if (!(fs > 0)) fs = 250;
+    let cls = dig(e, ['classification', 'resultClassification', 'result']);
+    if (cls && typeof cls === 'object') cls = Object.values(cls).find((v) => typeof v === 'string');
+    const bpm = Number(dig(e, ['beatsPerMinuteAvg', 'beats_per_minute_avg', 'averageHeartRate', 'averageBeatsPerMinute']));
+    const device = dig(p.dataSource || p.data_source || {}, ['displayName', 'deviceDisplayName', 'model']);
+    return {
+      start: Number.isFinite(start) ? start : null,
+      end: Number.isFinite(end) ? end : null,
+      cls: String(cls || ''),
+      bpm: Number.isFinite(bpm) && bpm > 0 ? Math.round(bpm) : null,
+      fs,
+      mv: samples.map((v) => Math.round((v / scale) * 1000) / 1000),
+      device: typeof device === 'string' ? device : '',
+    };
+  }
+  function parseIrn(p) {
+    const x = p.irregularRhythmNotification || p.irregular_rhythm_notification || p;
+    const t = Date.parse(dig(x, ['startTime', 'start_time', 'physicalTime']) || '');
+    return Number.isFinite(t) ? { start: t } : null;
+  }
+
+  // ---------- Google OAuth (browser-only token flow; no server, no secret) ----------
+  function randomString() {
+    const a = new Uint8Array(16); crypto.getRandomValues(a);
+    return Array.from(a, (b) => b.toString(16).padStart(2, '0')).join('');
+  }
+  function connect() {
+    const clientId = (LS.get('clientId', '') || '').trim();
+    if (!clientId) {
+      go('setup');
+      showMsg('error', 'Paste your Google Client ID first (step 2 below).');
+      $('#clientIdInput').focus();
+      return;
+    }
+    const st = randomString();
+    LS.set('oauthState', { v: st, at: Date.now() });
+    const scopes = (LS.get('scopes', DEFAULT_SCOPES.join('\n')) || '').split(/\s+/).filter(Boolean).join(' ');
+    const u = new URL(AUTH_URL);
+    u.search = new URLSearchParams({
+      client_id: clientId, redirect_uri: REDIRECT_URI, response_type: 'token',
+      scope: scopes, include_granted_scopes: 'true', state: st,
+    }).toString();
+    location.assign(u.href);
+  }
+  function handleAuthRedirect() {
+    const frag = location.hash.slice(1);
+    if (!/(^|&)(access_token|error)=/.test(frag)) return null;
+    const p = new URLSearchParams(frag);
+    const expected = LS.get('oauthState', null);
+    LS.del('oauthState');
+    history.replaceState(null, '', location.pathname + location.search + '#emergency');
+    if (p.get('error')) {
+      showMsg('error', 'Google sign-in didn\u2019t finish (' + p.get('error') + '). Check that your account is a test user, then try again.');
+      return 'error';
+    }
+    if (!expected || expected.v !== p.get('state') || Date.now() - expected.at > 30 * MIN) {
+      showMsg('error', 'The sign-in reply didn\u2019t match this page, so it was ignored. Tap Connect with Google again.');
+      return 'error';
+    }
+    state.token = {
+      access_token: p.get('access_token'),
+      expires_at: Date.now() + (Number(p.get('expires_in')) || 3600) * 1000 - MIN,
+      scope: p.get('scope') || '',
+    };
+    LS.set('token', state.token);
+    if (state.demo) { state.demo = false; LS.set('demo', false); }
+    return 'ok';
+  }
+  function disconnect() {
+    const t = state.token;
+    if (t && t.access_token) {
+      fetch(REVOKE_URL, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'token=' + encodeURIComponent(t.access_token) }).catch(() => {});
+    }
+    state.token = null; LS.del('token');
+    renderAll();
+    showMsg('info', 'Disconnected. Saved readings stay on this device until you delete them.');
+  }
+
+  // ---------- Google Health API ----------
+  class ApiError extends Error { constructor(kind, msg, status) { super(msg); this.kind = kind; this.status = status; } }
+  const iso = (ms) => new Date(ms).toISOString().replace(/\.\d{3}Z$/, 'Z');
+
+  async function authFetch(url) {
+    const tok = validToken();
+    if (!tok) throw new ApiError('auth', 'Sign in with Google to load your data.');
+    let res;
+    try {
+      res = await fetch(url, { headers: { Authorization: 'Bearer ' + tok.access_token, Accept: 'application/json' } });
+    } catch {
+      throw new ApiError('network', 'Couldn\u2019t reach Google. You may be offline, or the browser blocked the request.');
+    }
+    let body = null;
+    try { body = await res.json(); } catch { /* empty */ }
+    if (res.status === 401) {
+      state.token = null; LS.del('token');
+      throw new ApiError('auth', 'Your Google sign-in expired. Tap Connect with Google to sign in again.', 401);
+    }
+    if (!res.ok) {
+      const msg = (body && body.error && body.error.message) || res.statusText || 'request failed';
+      throw new ApiError(res.status === 403 ? 'forbidden' : 'http', 'Google Health API ' + res.status + ': ' + msg, res.status);
+    }
+    return body || {};
+  }
+
+  // Lists data points of one type between two times, following page tokens.
+  async function listPoints(dataType, filterField, startMs, endMs, { pageSize = 1000, maxPages = 30 } = {}) {
+    const out = [];
+    let pageToken = '';
+    const mode = state.filterMode; // fixed per call: parallel calls may flip the shared setting
+    for (let i = 0; i < maxPages; i++) {
+      const q = new URLSearchParams();
+      if (mode === 'filter') {
+        q.set('filter', filterField + ' >= "' + iso(startMs) + '" AND ' + filterField + ' < "' + iso(endMs) + '"');
+      } else {
+        q.set('startTime', iso(startMs)); q.set('endTime', iso(endMs));
+      }
+      q.set('pageSize', String(pageSize));
+      if (pageToken) q.set('pageToken', pageToken);
+      let body;
+      try {
+        body = await authFetch(API + dataType + '/dataPoints?' + q.toString());
+      } catch (err) {
+        // If the filter syntax is rejected, retry once with plain start/end parameters.
+        if (err.status === 400 && mode === 'filter' && i === 0) {
+          state.filterMode = 'range';
+          return listPoints(dataType, filterField, startMs, endMs, { pageSize, maxPages });
+        }
+        throw err;
+      }
+      const pts = body.dataPoints || body.data_points || [];
+      out.push(...pts);
+      if (i === 0) state.raw[dataType] = body;
+      pageToken = body.nextPageToken || body.next_page_token || '';
+      if (!pageToken || !pts.length) break;
+    }
+    return out;
+  }
+
+  async function fetchHr(now) {
+    // Recent window first so the newest readings are never cut off by page limits.
+    const recent = await listPoints('heart-rate', 'heart_rate.sample_time.physical_time', now - 3 * HOUR, now + 5 * MIN);
+    const older = await listPoints('heart-rate', 'heart_rate.sample_time.physical_time', now - DAY, now - 3 * HOUR).catch(() => []);
+    const map = new Map();
+    for (const p of older.concat(recent)) { const r = parseHr(p); if (r) map.set(r[0], r[1]); }
+    return Array.from(map.entries()).sort((a, b) => a[0] - b[0]);
+  }
+  async function fetchEcgs(now) {
+    const field = 'electrocardiogram.interval.start_time';
+    let pts = await listPoints('electrocardiogram', field, now - 30 * DAY, now + 5 * MIN, { pageSize: 10, maxPages: 5 });
+    if (!pts.length) pts = await listPoints('electrocardiogram', field, now - 365 * DAY, now + 5 * MIN, { pageSize: 10, maxPages: 5 });
+    return pts.map(parseEcg).filter((e) => e.start).sort((a, b) => b.start - a.start).slice(0, 10);
+  }
+  async function fetchIrn(now) {
+    const pts = await listPoints('irregular-rhythm-notification', 'irregular_rhythm_notification.interval.start_time', now - 90 * DAY, now + 5 * MIN, { pageSize: 50, maxPages: 2 });
+    return pts.map(parseIrn).filter(Boolean).sort((a, b) => b.start - a.start);
+  }
+
+  async function refresh() {
+    if (state.busy) return;
+    if (state.demo) { loadDemo(); renderAll(); showMsg('info', 'Demo data reloaded.'); return; }
+    if (!validToken()) {
+      showMsg('error', LS.get('clientId', '') ? 'Your Google sign-in has expired (they last about an hour).' : 'Connect your Fitbit first, or load demo data from Setup.', true);
+      return;
+    }
+    setBusy(true);
+    const now = Date.now();
+    const [hr, ecg, irn] = await Promise.allSettled([fetchHr(now), fetchEcgs(now), fetchIrn(now)]);
+    const problems = [];
+    if (hr.status === 'fulfilled') state.hr = hr.value; else problems.push(['Heart rate', hr.reason]);
+    if (ecg.status === 'fulfilled') state.ecgs = ecg.value; else problems.push(['ECG', ecg.reason]);
+    if (irn.status === 'fulfilled') { state.irn = irn.value; state.irnStatus = 'ok'; } else { state.irnStatus = 'unavailable'; }
+    if (hr.status === 'fulfilled' || ecg.status === 'fulfilled') {
+      state.fetchedAt = now; state.fromCache = false; state.selectedEcg = 0;
+      saveSnapshot();
+    }
+    setBusy(false);
+    renderAll();
+    if (problems.length) {
+      const auth = problems.find(([, e]) => e && e.kind === 'auth');
+      if (auth) showMsg('error', auth[1].message, true);
+      else showMsg('error', problems.map(([what, e]) => what + ': ' + (e && e.message ? e.message : 'failed')).join('\n') + (state.fetchedAt ? '\nShowing the last saved data where it failed.' : ''));
+    } else {
+      hideMsg();
+    }
+  }
+
+  function saveSnapshot() {
+    const snap = {
+      fetchedAt: state.fetchedAt,
+      hr: { t: state.hr.map((p) => Math.round(p[0] / 1000)), v: state.hr.map((p) => p[1]) },
+      ecgs: state.ecgs.map((e) => Object.assign({}, e, { mv: undefined, uv: e.mv.map((x) => Math.round(x * 1000)) })),
+      irn: state.irn, irnStatus: state.irnStatus,
+    };
+    if (!LS.set('snapshot', snap)) {
+      snap.ecgs = snap.ecgs.slice(0, 3);
+      LS.set('snapshot', snap);
+    }
+  }
+  function loadSnapshot() {
+    const snap = LS.get('snapshot', null);
+    if (!snap) return false;
+    try {
+      state.hr = (snap.hr.t || []).map((t, i) => [t * 1000, snap.hr.v[i]]);
+      state.ecgs = (snap.ecgs || []).map((e) => Object.assign({}, e, { mv: (e.uv || []).map((x) => x / 1000), uv: undefined }));
+      state.irn = snap.irn || []; state.irnStatus = snap.irnStatus || 'unknown';
+      state.fetchedAt = snap.fetchedAt; state.fromCache = true;
+      return true;
+    } catch { return false; }
+  }
+
+  // ---------- demo data (shaped like real API responses, then parsed by the same code) ----------
+  function mulberry32(a) {
+    return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  }
+  function synthEcg({ seconds = 30, fs = 250, bpm = 76, afib = false, noise = 0.012, seed = 1 }) {
+    const rnd = mulberry32(seed);
+    const n = seconds * fs, out = new Array(n);
+    const beats = [];
+    for (let t = 0.35; t < seconds + 0.5;) {
+      beats.push(t);
+      const rr = 60 / bpm;
+      t += afib ? rr * (0.55 + rnd() * 0.9) : rr * (1 + (rnd() - 0.5) * 0.07);
+    }
+    const waves = afib
+      ? [[-0.08, -0.03, 0.010], [0.95, 0, 0.011], [-0.2, 0.032, 0.012], [0.24, 0.25, 0.048]]
+      : [[0.11, -0.17, 0.024], [-0.09, -0.034, 0.009], [1.0, 0, 0.011], [-0.21, 0.034, 0.012], [0.28, 0.27, 0.05]];
+    let bi = 0;
+    for (let i = 0; i < n; i++) {
+      const ti = i / fs;
+      while (bi < beats.length - 1 && beats[bi + 1] < ti - 0.6) bi++;
+      let v = 0;
+      for (let j = Math.max(0, bi - 1); j < Math.min(beats.length, bi + 4); j++) {
+        const d = ti - beats[j];
+        if (d < -0.4 || d > 0.6) continue;
+        for (const [a, mu, sd] of waves) v += a * Math.exp(-((d - mu) ** 2) / (2 * sd * sd));
+      }
+      v += 0.05 * Math.sin(2 * Math.PI * 0.22 * ti);
+      if (afib) v += 0.035 * Math.sin(2 * Math.PI * 6.1 * ti + 1.7 * Math.sin(2 * Math.PI * 0.6 * ti));
+      v += (rnd() - 0.5) * 2 * noise;
+      out[i] = Math.round(v * 1000);
+    }
+    return out;
+  }
+  function loadDemo() {
+    const now = Date.now();
+    const rnd = mulberry32(42);
+    const ecgPoint = (startMs, cls, bpm, opts) => ({
+      name: 'demo/' + startMs,
+      dataSource: { displayName: 'Demo watch' },
+      electrocardiogram: {
+        interval: { startTime: iso(startMs), endTime: iso(startMs + 30000) },
+        classification: cls, beatsPerMinuteAvg: String(bpm), samplingFrequencyHertz: 250,
+        millivoltsScalingFactor: 1000, waveformSamples: synthEcg(Object.assign({ bpm }, opts)),
+      },
+    });
+    const ecgPts = [
+      ecgPoint(now - 4 * MIN, 'SINUS_RHYTHM', 96, { seed: 7 }),
+      ecgPoint(now - 9 * DAY - 3 * HOUR, 'ATRIAL_FIBRILLATION', 104, { afib: true, seed: 11 }),
+      ecgPoint(now - 21 * DAY, 'INCONCLUSIVE', 82, { noise: 0.09, seed: 5 }),
+    ];
+    // 24 h of heart rate every 10 s, with a workout, a sleep dip, and a charging gap.
+    const hrPts = [];
+    let v = 70;
+    for (let t = now - DAY; t <= now - 40000; t += 10000) {
+      const hoursAgo = (now - t) / HOUR;
+      if (hoursAgo > 9 && hoursAgo < 9.45) continue; // watch off the wrist
+      const hod = new Date(t).getHours() + new Date(t).getMinutes() / 60;
+      let target = (hod >= 0 && hod < 7) ? 57 : 74;
+      if (hoursAgo > 5 && hoursAgo < 5.8) target = 138;
+      if (hoursAgo < 0.35) target = 97;
+      v += (target - v) * 0.06 + (rnd() - 0.5) * 3;
+      hrPts.push({ heartRate: { sampleTime: { physicalTime: iso(t) }, beatsPerMinute: String(Math.round(v)) } });
+    }
+    const irnPts = [{ irregularRhythmNotification: { interval: { startTime: iso(now - 9 * DAY - 5 * HOUR), endTime: iso(now - 9 * DAY - 4 * HOUR) } } }];
+    state.hr = hrPts.map(parseHr).filter(Boolean);
+    state.ecgs = ecgPts.map(parseEcg).sort((a, b) => b.start - a.start);
+    state.irn = irnPts.map(parseIrn).filter(Boolean);
+    state.irnStatus = 'ok';
+    state.fetchedAt = now; state.fromCache = false; state.selectedEcg = 0;
+    state.raw = { note: 'Demo mode: generated locally, no request was sent.' };
+  }
+  function setDemo(on) {
+    state.demo = on; LS.set('demo', on);
+    if (on) loadDemo();
+    else { state.hr = []; state.ecgs = []; state.irn = []; state.fetchedAt = null; state.raw = {}; loadSnapshot(); }
+    renderAll();
+  }
+
+  // ---------- ECG strip (standard paper: 25 mm/s, 10 mm/mV, 1 mm and 5 mm grid) ----------
+  const ROW_MM = 25, BASE_MM = 15, MARGIN_MM = 8;
+  function renderStrip(el, ecg, { width, secondsPerRow } = {}) {
+    el.replaceChildren();
+    if (!ecg || !ecg.mv || !ecg.mv.length) {
+      el.append(h('div', { class: 'empty', text: ecg ? 'This recording has no waveform data.' : 'No ECG recordings loaded.' }));
+      return;
+    }
+    const fs = ecg.fs || 250;
+    const total = ecg.mv.length / fs;
+    const w = width || el.clientWidth || 700;
+    if (!secondsPerRow) {
+      // Largest row length (in seconds) that keeps 1 mm boxes at least ~2.2 px wide.
+      secondsPerRow = [10, 6, 5, 3].find((sec) => (w - 14) / (MARGIN_MM + sec * 25) >= 2.2) || 3;
+    }
+    const rows = Math.ceil(total / secondsPerRow - 1e-6);
+    for (let r = 0; r < rows; r++) {
+      const t0 = r * secondsPerRow, t1 = Math.min(total, t0 + secondsPerRow);
+      const i0 = Math.floor(t0 * fs), i1 = Math.min(ecg.mv.length, Math.ceil(t1 * fs));
+      const seg = ecg.mv.slice(i0, i1);
+      const sorted = seg.slice().sort((a, b) => a - b);
+      const median = sorted[Math.floor(sorted.length / 2)] || 0;
+      const W = MARGIN_MM + secondsPerRow * 25;
+      const svg = s('svg', { viewBox: '0 0 ' + W + ' ' + ROW_MM, preserveAspectRatio: 'xMinYMin meet', role: 'img',
+        'aria-label': 'ECG ' + t0.toFixed(0) + ' to ' + t1.toFixed(0) + ' seconds' });
+      let minor = '', major = '';
+      for (let x = 0; x <= W + 1e-6; x += 1) {
+        const isMajor = Math.round(x - MARGIN_MM) % 5 === 0 && x >= MARGIN_MM;
+        (isMajor ? (major += 'M' + x + ' 0V' + ROW_MM) : (minor += 'M' + x + ' 0V' + ROW_MM));
+      }
+      for (let y = 0; y <= ROW_MM; y += 1) {
+        const isMajor = Math.abs(y - BASE_MM) % 5 === 0;
+        (isMajor ? (major += 'M0 ' + y + 'H' + W) : (minor += 'M0 ' + y + 'H' + W));
+      }
+      svg.append(s('rect', { width: W, height: ROW_MM, fill: '#fff8f7' }));
+      svg.append(s('path', { d: minor, stroke: '#f6caca', 'stroke-width': 0.5, 'vector-effect': 'non-scaling-stroke', fill: 'none' }));
+      svg.append(s('path', { d: major, stroke: '#e59a9a', 'stroke-width': 1, 'vector-effect': 'non-scaling-stroke', fill: 'none' }));
+      // 1 mV calibration pulse, 0.2 s wide
+      const b = BASE_MM;
+      svg.append(s('path', { d: 'M0.5 ' + b + 'H1.5V' + (b - 10) + 'H6.5V' + b + 'H7.5', stroke: '#1a1a1a', 'stroke-width': 1.3, 'vector-effect': 'non-scaling-stroke', fill: 'none', 'stroke-linejoin': 'miter' }));
+      let d = '';
+      for (let i = 0; i < seg.length; i++) {
+        const x = MARGIN_MM + (i / fs) * 25;
+        const y = clamp(BASE_MM - (seg[i] - median) * 10, -2, ROW_MM + 2);
+        d += (i ? 'L' : 'M') + x.toFixed(2) + ' ' + y.toFixed(2);
+      }
+      svg.append(s('path', { d, stroke: '#1a1a1a', 'stroke-width': 1.3, 'vector-effect': 'non-scaling-stroke', fill: 'none', 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
+      const cap = h('div', { class: 'cap' },
+        h('span', { text: t0.toFixed(0) + '\u2013' + t1.toFixed(0) + ' s' }),
+        r === 0 ? h('span', { text: '25 mm/s \u00b7 10 mm/mV \u00b7 Lead I' }) : null);
+      el.append(h('div', { class: 'row' }, cap, svg));
+    }
+  }
+  function ecgMeta(el, ecg) {
+    el.replaceChildren();
+    if (!ecg) return;
+    const bits = [
+      ['Recorded', ecg.start ? fmtWhen(ecg.start) + ' (' + fmtAgo(ecg.start) + ')' : 'unknown time'],
+      ['Average heart rate', ecg.bpm ? ecg.bpm + ' bpm' : '\u2014'],
+      ['Length', ecg.mv.length ? Math.round(ecg.mv.length / ecg.fs) + ' s' : '\u2014'],
+    ];
+    if (ecg.device) bits.push(['Device', ecg.device]);
+    for (const [k, v] of bits) el.append(h('div', null, h('span', { text: k + ': ' }), h('b', { text: v })));
+  }
+
+  // ---------- heart-rate chart ----------
+  function hrWindow() {
+    const end = Date.now();
+    const start = end - state.range * HOUR;
+    return { start, end, pts: state.hr.filter((p) => p[0] >= start && p[0] <= end) };
+  }
+  function niceTicks(t0, t1, plotWidth) {
+    const span = t1 - t0;
+    // Smallest step that leaves ~72 px per label ("10:30 AM" at 11 px).
+    const steps = [10, 15, 30, 60, 120, 180, 240, 360, 720].map((x) => x * MIN);
+    const step = steps.find((st) => (span / st) * 72 <= plotWidth) || 12 * HOUR;
+    const out = [];
+    const first = Math.ceil(t0 / step) * step;
+    for (let t = first; t <= t1; t += step) out.push(t);
+    return out;
+  }
+  function renderHrChart() {
+    const el = $('#hrChart');
+    el.replaceChildren();
+    const { start, end, pts } = hrWindow();
+    if (!pts.length) {
+      el.append(h('div', { class: 'chart-empty', text: state.hr.length
+        ? 'No readings in the last ' + state.range + ' h. Latest was ' + fmtWhen(state.hr[state.hr.length - 1][0]) + '.'
+        : 'No heart-rate data loaded.' }));
+      el.removeAttribute('aria-label');
+      return;
+    }
+    const W = Math.max(280, el.clientWidth || 600), H = 220;
+    const m = { l: 34, r: 74, t: 12, b: 24 };
+    const vals = pts.map((p) => p[1]);
+    const lo = Math.min(...vals), hi = Math.max(...vals);
+    const y0 = Math.floor((Math.min(lo, settings.low) - 10) / 20) * 20;
+    const y1 = Math.ceil((Math.max(hi, settings.high) + 10) / 20) * 20;
+    const X = (t) => m.l + (t - start) / (end - start) * (W - m.l - m.r);
+    const Y = (v) => m.t + (1 - (v - y0) / (y1 - y0)) * (H - m.t - m.b);
+    const svg = s('svg', { viewBox: '0 0 ' + W + ' ' + H, height: H, 'aria-hidden': 'true' });
+    const cs = getComputedStyle(document.documentElement);
+    const col = (n) => cs.getPropertyValue(n).trim();
+    // grid + y labels
+    for (let v = y0; v <= y1; v += 20) {
+      svg.append(s('line', { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), stroke: v === y0 ? col('--axis') : col('--grid'), 'stroke-width': 1 }));
+      const tx = s('text', { x: m.l - 6, y: Y(v) + 4, 'text-anchor': 'end', 'font-size': 11, fill: col('--text-2') }); tx.textContent = v; svg.append(tx);
+    }
+    for (const t of niceTicks(start, end, W - m.l - m.r)) {
+      const tx = s('text', { x: X(t), y: H - 6, 'text-anchor': 'middle', 'font-size': 11, fill: col('--text-2') }); tx.textContent = fmtTime(t); svg.append(tx);
+    }
+    // reference lines (alert levels): dashed, secondary ink, named with number
+    for (const [name, v] of [['Alert', settings.high], ['Alert', settings.low]]) {
+      if (v < y0 || v > y1) continue;
+      svg.append(s('line', { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), stroke: col('--text-2'), 'stroke-width': 1.5, 'stroke-dasharray': '6 4' }));
+      const tx = s('text', { x: W - m.r + 6, y: Y(v) + 4, 'font-size': 11, fill: col('--text-2') }); tx.textContent = name + ' ' + v; svg.append(tx);
+    }
+    // line, broken where the watch had no readings for > 5 min
+    let d = '';
+    for (let i = 0; i < pts.length; i++) {
+      const gap = i === 0 || pts[i][0] - pts[i - 1][0] > 5 * MIN;
+      d += (gap ? 'M' : 'L') + X(pts[i][0]).toFixed(1) + ' ' + Y(pts[i][1]).toFixed(1);
+    }
+    svg.append(s('path', { d, fill: 'none', stroke: col('--series-1'), 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
+    const last = pts[pts.length - 1];
+    svg.append(s('circle', { cx: X(last[0]), cy: Y(last[1]), r: 4, fill: col('--series-1'), stroke: col('--surface'), 'stroke-width': 2 }));
+    // hover layer
+    const cross = s('line', { y1: m.t, y2: H - m.b, stroke: col('--axis'), 'stroke-width': 1, visibility: 'hidden' });
+    const dot = s('circle', { r: 4, fill: col('--series-1'), stroke: col('--surface'), 'stroke-width': 2, visibility: 'hidden' });
+    svg.append(cross, dot);
+    el.append(svg);
+    const tip = h('div', { class: 'tip', hidden: true });
+    el.append(tip);
+    el.setAttribute('aria-label', 'Heart rate chart, last ' + state.range + ' hours: ' + pts.length + ' readings, from ' + lo + ' to ' + hi + ' bpm. Use left and right arrow keys to read values.');
+    el.setAttribute('role', 'application');
+    let idx = pts.length - 1;
+    const show = (i) => {
+      idx = clamp(i, 0, pts.length - 1);
+      const p = pts[idx];
+      const x = X(p[0]), y = Y(p[1]);
+      cross.setAttribute('x1', x); cross.setAttribute('x2', x); cross.setAttribute('visibility', 'visible');
+      dot.setAttribute('cx', x); dot.setAttribute('cy', y); dot.setAttribute('visibility', 'visible');
+      tip.replaceChildren(h('b', { text: p[1] + ' bpm' }), h('span', { text: fmtWhen(p[0]).replace(fmtTime(p[0]), fmtTimeSec(p[0])) }));
+      tip.hidden = false;
+      const scale = el.clientWidth / W;
+      const px = x * scale;
+      tip.style.left = clamp(px + 12, 0, el.clientWidth - tip.offsetWidth) + 'px';
+      if (px + 12 + tip.offsetWidth > el.clientWidth) tip.style.left = Math.max(0, px - 12 - tip.offsetWidth) + 'px';
+    };
+    const hide = () => { cross.setAttribute('visibility', 'hidden'); dot.setAttribute('visibility', 'hidden'); tip.hidden = true; };
+    const nearest = (clientX) => {
+      const r = svg.getBoundingClientRect();
+      const t = start + ((clientX - r.left) * (W / r.width) - m.l) / (W - m.l - m.r) * (end - start);
+      let a = 0, b = pts.length - 1;
+      while (b - a > 1) { const mid = (a + b) >> 1; if (pts[mid][0] < t) a = mid; else b = mid; }
+      return Math.abs(pts[a][0] - t) <= Math.abs(pts[b][0] - t) ? a : b;
+    };
+    el.onpointermove = (e) => show(nearest(e.clientX));
+    el.onpointerleave = hide;
+    el.onblur = hide;
+    el.onkeydown = (e) => {
+      const step = Math.max(1, Math.round(pts.length / 100));
+      if (e.key === 'ArrowLeft') { show(idx - step); e.preventDefault(); }
+      else if (e.key === 'ArrowRight') { show(idx + step); e.preventDefault(); }
+      else if (e.key === 'Home') { show(0); e.preventDefault(); }
+      else if (e.key === 'End') { show(pts.length - 1); e.preventDefault(); }
+      else if (e.key === 'Escape') hide();
+    };
+    el.onfocus = () => show(idx);
+  }
+  function renderHrTable() {
+    const el = $('#hrTable');
+    el.replaceChildren();
+    const { start, end, pts } = hrWindow();
+    if (!pts.length) { el.append(h('p', { class: 'muted', text: 'No readings in this range.' })); return; }
+    const bucket = ({ 1: 5, 3: 10, 12: 30, 24: 60 })[state.range] * MIN;
+    const rows = [];
+    for (let t = Math.floor(start / bucket) * bucket; t < end; t += bucket) {
+      const v = pts.filter((p) => p[0] >= t && p[0] < t + bucket).map((p) => p[1]);
+      if (!v.length) continue;
+      rows.push([t, Math.min(...v), Math.round(v.reduce((a, b) => a + b, 0) / v.length), Math.max(...v), v.length]);
+    }
+    const tbl = h('table', null,
+      h('thead', null, h('tr', null, h('th', { text: 'From' }), h('th', { class: 'num', text: 'Min' }), h('th', { class: 'num', text: 'Avg' }), h('th', { class: 'num', text: 'Max' }), h('th', { class: 'num', text: 'Readings' }))),
+      h('tbody', null, rows.reverse().map((r) => h('tr', null, h('td', { text: fmtWhen(r[0]) }), h('td', { class: 'num', text: r[1] }), h('td', { class: 'num', text: r[2] }), h('td', { class: 'num', text: r[3] }), h('td', { class: 'num', text: r[4] })))));
+    el.append(tbl);
+  }
+  function hrSummary() {
+    const { pts } = hrWindow();
+    const last = state.hr[state.hr.length - 1] || null;
+    if (!pts.length) return { last, n: 0 };
+    const v = pts.map((p) => p[1]);
+    return { last, n: v.length, min: Math.min(...v), max: Math.max(...v), avg: Math.round(v.reduce((a, b) => a + b, 0) / v.length) };
+  }
+
+  // ---------- rendering ----------
+  function flagEl(status, text) {
+    return h('div', { class: 'flag ' + status }, h('span', { class: 'ic', 'aria-hidden': 'true', text: '!' }), h('div', { text }));
+  }
+  function emergencyNumber() { return (idData.emergencyNumber || '').trim() || defaultEmergencyNumber(); }
+
+  function renderHeader() {
+    const num = emergencyNumber();
+    $('#callBtn').href = telHref(num);
+    $('#callLabel').textContent = 'Call ' + num;
+    $$('#sosRow .contact').forEach((n) => n.remove());
+    for (const i of [1, 2, 3]) {
+      const phone = (idData['c' + i + 'Phone'] || '').trim();
+      if (!phone) continue;
+      const name = (idData['c' + i + 'Name'] || '').trim() || 'Contact ' + i;
+      const rel = (idData['c' + i + 'Rel'] || '').trim();
+      $('#sosRow').append(h('a', { class: 'contact', href: telHref(phone) }, h('span', null, 'Call ' + name, rel ? h('small', { text: rel }) : null)));
+    }
+    let cls = '', label = 'Not connected';
+    if (state.demo) { cls = 'warning'; label = 'Demo data'; }
+    else if (validToken()) { cls = 'good'; label = 'Connected \u00b7 ' + Math.max(1, Math.round((state.token.expires_at - Date.now()) / MIN)) + ' min left'; }
+    else if (state.token || LS.get('clientId', '')) { label = 'Signed out'; }
+    for (const id of ['#connPill', '#connPill2']) { const p = $(id); p.className = 'pill ' + cls; p.textContent = label; }
+    $('#demoBanner').hidden = !state.demo;
+    $('#connectBtn').textContent = validToken() ? 'Sign in again' : 'Connect with Google';
+    $('#disconnectBtn').hidden = !state.token;
+    $('#demoBtn').textContent = state.demo ? 'Exit demo' : 'Load demo data';
+  }
+
+  function renderSync() {
+    const el = $('#syncLine');
+    if (!state.fetchedAt) { el.textContent = 'No data loaded yet. Connect your Fitbit in Setup, or load demo data.'; return; }
+    const parts = [(state.fromCache ? 'Saved data from ' : 'Updated ') + fmtWhen(state.fetchedAt) + ' (' + fmtAgo(state.fetchedAt) + ')'];
+    if (state.hr.length) parts.push('heart rate up to ' + fmtTime(state.hr[state.hr.length - 1][0]));
+    if (state.ecgs[0]) parts.push('latest ECG ' + fmtWhen(state.ecgs[0].start));
+    el.textContent = parts.join(' \u00b7 ') + (state.fromCache && !state.demo ? '. Tap Refresh data for the latest.' : '.');
+  }
+
+  function renderLatestEcg() {
+    const ecg = state.ecgs[0] || null;
+    $('#ecgBadge').replaceChildren(ecg ? badge(ecg.cls) : '');
+    ecgMeta($('#ecgMeta'), ecg);
+    renderStrip($('#ecgStrip'), ecg);
+    const note = $('#ecgNote');
+    note.replaceChildren();
+    if (!ecg) {
+      note.textContent = state.fetchedAt ? 'No ECG recordings found in the last year. Your watch model may not have the ECG app, or the ECG permission was not granted.' : '';
+      return;
+    }
+    const c = clsInfo(ecg.cls);
+    if (ecg.start && Date.now() - ecg.start > 30 * MIN) note.append(flagEl('warning', 'This ECG is ' + fmtAgo(ecg.start).replace(' ago', '') + ' old. Record a new one now (steps above), then refresh.'));
+    note.append(h('div', { style: 'margin-top:8px', text: c.note + ' Single-lead watch ECG: it can show rhythm problems, but it can\u2019t rule out a heart attack, which needs a 12-lead ECG.' }));
+  }
+
+  function renderHr() {
+    const sum = hrSummary();
+    const segBtns = $$('#rangeSeg button');
+    segBtns.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.range) === state.range)));
+    $('#hrNow').textContent = sum.last ? sum.last[1] : '--';
+    $('#hrAgo').textContent = sum.last ? 'at ' + fmtWhen(sum.last[0]) + ' (' + fmtAgo(sum.last[0]) + ')' : '';
+    const flag = $('#hrFlag');
+    flag.replaceChildren();
+    if (sum.last) {
+      const num = emergencyNumber();
+      if (sum.last[1] >= settings.high) flag.append(flagEl('critical', 'Latest heart rate ' + sum.last[1] + ' bpm is above your alert level (' + settings.high + '). If you feel unwell, call ' + num + ' now.'));
+      else if (sum.last[1] <= settings.low) flag.append(flagEl('critical', 'Latest heart rate ' + sum.last[1] + ' bpm is below your alert level (' + settings.low + '). If you feel faint or unwell, call ' + num + ' now.'));
+      if (Date.now() - sum.last[0] > 20 * MIN) flag.append(flagEl('warning', 'The latest heart-rate reading is ' + fmtAgo(sum.last[0]).replace(' ago', '') + ' old. Open the Fitbit app to sync, then refresh.'));
+    }
+    const stats = $('#hrStats');
+    stats.replaceChildren();
+    const cell = (k, v) => h('div', { class: 'stat' }, h('div', { class: 'k', text: k }), h('div', { class: 'v', text: v }));
+    stats.append(
+      cell('Lowest (' + state.range + 'h)', sum.n ? sum.min + ' bpm' : '\u2014'),
+      cell('Average (' + state.range + 'h)', sum.n ? sum.avg + ' bpm' : '\u2014'),
+      cell('Highest (' + state.range + 'h)', sum.n ? sum.max + ' bpm' : '\u2014'),
+      cell('Readings', sum.n ? String(sum.n) : '\u2014'),
+    );
+    renderHrChart();
+    renderHrTable();
+  }
+
+  function renderIrn() {
+    const card = $('#irnCard');
+    if (!state.irn.length) { card.hidden = true; return; }
+    card.hidden = false;
+    const list = $('#irnList');
+    list.replaceChildren(h('ul', { class: 'limits' }, state.irn.slice(0, 10).map((a) => h('li', { text: fmtWhen(a.start) + ' (' + fmtAgo(a.start) + ')' }))));
+  }
+
+  function idRows() {
+    const rows = [];
+    const add = (k, v) => { if (v && String(v).trim()) rows.push([k, String(v).trim()]); };
+    add('Name', idData.name);
+    if (idData.dob) {
+      const dob = new Date(idData.dob + 'T00:00:00');
+      if (!isNaN(dob)) {
+        const now = new Date();
+        let age = now.getFullYear() - dob.getFullYear();
+        if (now < new Date(now.getFullYear(), dob.getMonth(), dob.getDate())) age--;
+        add('Age', age + ' (born ' + dob.toLocaleDateString([], { year: 'numeric', month: 'short', day: 'numeric' }) + ')');
+      }
+    }
+    add('Blood type', idData.blood);
+    add('Conditions', idData.conditions);
+    add('Medications', idData.medications);
+    add('Allergies', idData.allergies);
+    add('Implanted devices', idData.devices);
+    if (idData.doctor || idData.doctorPhone) add('Doctor', [idData.doctor, idData.doctorPhone].filter(Boolean).join(', '));
+    const cs = [1, 2, 3].map((i) => [idData['c' + i + 'Name'], idData['c' + i + 'Rel'] ? '(' + idData['c' + i + 'Rel'] + ')' : '', idData['c' + i + 'Phone']].filter(Boolean).join(' ')).filter(Boolean);
+    add('Emergency contacts', cs.join('\n'));
+    add('Notes', idData.notes);
+    return rows;
+  }
+  function renderIdSummary() {
+    const el = $('#idSummary');
+    el.replaceChildren();
+    const rows = idRows();
+    if (!rows.length) { el.append(h('p', { class: 'muted' }, 'Not filled in yet. ', h('a', { href: '#card', text: 'Add your medical details' }), ' so a responder can see them.')); return; }
+    el.append(h('dl', { class: 'id' }, rows.map(([k, v]) => [h('dt', { text: k }), h('dd', { text: v })])));
+  }
+
+  function renderEcgHistory() {
+    const list = $('#ecgList');
+    list.replaceChildren();
+    if (!state.ecgs.length) {
+      list.append(h('p', { class: 'muted', text: 'No ECG recordings loaded.' }));
+      $('#ecgDetailCard').hidden = true;
+      return;
+    }
+    state.selectedEcg = clamp(state.selectedEcg, 0, state.ecgs.length - 1);
+    state.ecgs.forEach((e, i) => {
+      list.append(h('button', { class: 'ecg-item', type: 'button', 'aria-pressed': String(i === state.selectedEcg), onclick: () => { state.selectedEcg = i; renderEcgHistory(); } },
+        h('span', null, h('span', { class: 'when', text: e.start ? fmtWhen(e.start) : 'Unknown time' }), h('br'), h('span', { class: 'sub', text: (e.bpm ? e.bpm + ' bpm avg \u00b7 ' : '') + (e.start ? fmtAgo(e.start) : '') })),
+        badge(e.cls)));
+    });
+    const e = state.ecgs[state.selectedEcg];
+    $('#ecgDetailCard').hidden = false;
+    $('#ecgDetailTitle').textContent = state.selectedEcg === 0 ? 'Latest recording' : 'Recording';
+    $('#ecgDetailBadge').replaceChildren(badge(e.cls));
+    ecgMeta($('#ecgDetailMeta'), e);
+    renderStrip($('#ecgDetailStrip'), e);
+    $('#ecgDetailNote').textContent = clsInfo(e.cls).note;
+  }
+
+  function renderSetup() {
+    $('#originVal').textContent = location.origin;
+    $('#redirectVal').textContent = REDIRECT_URI;
+    const ci = $('#clientIdInput');
+    if (document.activeElement !== ci) ci.value = LS.get('clientId', '') || '';
+    const sc = $('#scopesInput');
+    if (document.activeElement !== sc) sc.value = LS.get('scopes', DEFAULT_SCOPES.join('\n'));
+    const f = $('#thrForm');
+    if (!f.contains(document.activeElement)) { f.high.value = settings.high; f.low.value = settings.low; }
+    $('#rawOut').textContent = Object.keys(state.raw).length ? JSON.stringify(state.raw, (k, v) => (Array.isArray(v) && v.length > 12 && typeof v[0] === 'number') ? v.slice(0, 12).concat(['\u2026 ' + (v.length - 12) + ' more']) : v, 2) : 'Nothing yet.';
+  }
+
+  function renderAll() {
+    renderHeader();
+    renderSync();
+    renderLatestEcg();
+    renderHr();
+    renderIrn();
+    renderIdSummary();
+    renderEcgHistory();
+    renderSetup();
+    if (!$('#responder').hidden) renderResponder();
+  }
+
+  // ---------- responder view ----------
+  function renderResponder(printWidth) {
+    const body = $('#respBody');
+    body.replaceChildren();
+    const rows = idRows();
+    body.append(h('h2', { id: 'respTitle', text: 'Medical information' + (idData.name ? ' \u2014 ' + idData.name : '') }));
+    body.append(h('p', { class: 'lead', text: 'Shown from the patient\u2019s phone at ' + fmtWhen(Date.now()) + '.' + (state.demo ? ' DEMO DATA, NOT A REAL PATIENT.' : '') }));
+    if (rows.length) body.append(h('dl', { class: 'id' }, rows.filter(([k]) => k !== 'Name').map(([k, v]) => [h('dt', { text: k }), h('dd', { text: v })])));
+    else body.append(h('p', { class: 'lead', text: 'No medical ID filled in.' }));
+
+    const ecg = state.ecgs[state.selectedEcg] || state.ecgs[0];
+    body.append(h('h3', { text: 'ECG from watch (single lead, Lead I)' }));
+    if (ecg) {
+      body.append(h('div', { class: 'meta' }, badge(ecg.cls),
+        h('div', null, h('span', { text: 'Recorded: ' }), h('b', { text: ecg.start ? fmtWhen(ecg.start) + ' (' + fmtAgo(ecg.start) + ')' : 'unknown' })),
+        h('div', null, h('span', { text: 'Avg HR: ' }), h('b', { text: ecg.bpm ? ecg.bpm + ' bpm' : '\u2014' }))));
+      const strip = h('div', { class: 'strip' });
+      body.append(strip);
+      renderStrip(strip, ecg, printWidth ? { width: printWidth, secondsPerRow: 10 } : {});
+    } else {
+      body.append(h('p', { class: 'lead', text: 'No ECG recording available.' }));
+    }
+
+    body.append(h('h3', { text: 'Heart rate from watch (optical sensor)' }));
+    const last = state.hr[state.hr.length - 1];
+    if (last) {
+      const recent = state.hr.filter((p) => p[0] >= Date.now() - 3 * HOUR).map((p) => p[1]);
+      body.append(h('div', { class: 'meta' },
+        h('div', null, h('span', { text: 'Latest: ' }), h('b', { text: last[1] + ' bpm at ' + fmtWhen(last[0]) + ' (' + fmtAgo(last[0]) + ')' })),
+        recent.length ? h('div', null, h('span', { text: 'Last 3 h: ' }), h('b', { text: 'min ' + Math.min(...recent) + ', avg ' + Math.round(recent.reduce((a, b) => a + b, 0) / recent.length) + ', max ' + Math.max(...recent) + ' bpm' })) : null));
+    } else {
+      body.append(h('p', { class: 'lead', text: 'No heart-rate data available.' }));
+    }
+    body.append(h('p', { class: 'caveat', text: 'Consumer wearable data (Fitbit / Google). 30-second single-lead ECG; paper speed 25 mm/s, gain 10 mm/mV, 1 mV calibration pulse at the start of each row. Watch classification is limited to AFib vs sinus rhythm. Not a substitute for a 12-lead ECG.' }));
+  }
+  let lastFocus = null;
+  function openResponder() {
+    lastFocus = document.activeElement;
+    $('#responder').hidden = false; // visible first so the strip can measure its width
+    renderResponder();
+    document.body.style.overflow = 'hidden';
+    $('#respClose').focus();
+  }
+  function closeResponder() {
+    $('#responder').hidden = true;
+    document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  // ---------- messages ----------
+  function showMsg(kind, text, withConnect) {
+    const b = $('#msgBanner');
+    b.className = 'banner ' + kind;
+    b.replaceChildren(...text.split('\n').flatMap((line, i) => i ? [h('br'), line] : [line]));
+    if (withConnect && LS.get('clientId', '')) b.append(h('div', null, h('button', { class: 'btn primary', type: 'button', onclick: connect, text: 'Connect with Google' })));
+    else if (withConnect) b.append(h('div', null, h('a', { class: 'btn', href: '#setup', text: 'Open Setup' })));
+    b.hidden = false;
+  }
+  function hideMsg() { $('#msgBanner').hidden = true; }
+  function setBusy(on) {
+    state.busy = on;
+    const btn = $('#refreshBtn');
+    btn.disabled = on; btn.textContent = on ? 'Loading\u2026' : 'Refresh data';
+    $('#view-emergency').classList.toggle('loading', on);
+  }
+
+  // ---------- routing ----------
+  const VIEWS = ['emergency', 'ecg', 'card', 'setup'];
+  function go(v) { if (location.hash !== '#' + v) location.hash = v; else route(); }
+  function route() {
+    let v = location.hash.slice(1);
+    if (!VIEWS.includes(v)) v = 'emergency';
+    for (const p of $$('[data-view-panel]')) p.hidden = p.dataset.viewPanel !== v;
+    for (const a of $$('nav.tabs a')) a.toggleAttribute('aria-current', false), a.dataset.view === v && a.setAttribute('aria-current', 'page');
+    // charts measure their width, so draw them once visible
+    if (v === 'emergency') { renderLatestEcg(); renderHrChart(); }
+    if (v === 'ecg') renderEcgHistory();
+    if (v === 'setup') renderSetup();
+  }
+
+  // ---------- events ----------
+  function bind() {
+    window.addEventListener('hashchange', () => {
+      const auth = handleAuthRedirect();
+      route();
+      if (auth) { renderAll(); if (auth === 'ok') refresh(); }
+    });
+    $('#refreshBtn').addEventListener('click', refresh);
+    $('#connectBtn').addEventListener('click', () => {
+      const v = $('#clientIdInput').value.trim();
+      if (v) LS.set('clientId', v);
+      connect();
+    });
+    $('#disconnectBtn').addEventListener('click', disconnect);
+    $('#clientIdInput').addEventListener('change', (e) => { LS.set('clientId', e.target.value.trim()); renderHeader(); });
+    $('#scopesInput').addEventListener('change', (e) => LS.set('scopes', e.target.value));
+    $('#scopesReset').addEventListener('click', () => { LS.del('scopes'); $('#scopesInput').value = DEFAULT_SCOPES.join('\n'); });
+    $('#demoBtn').addEventListener('click', () => { setDemo(!state.demo); if (state.demo) go('emergency'); });
+    $('#clearBtn').addEventListener('click', () => {
+      if (!confirm('Delete saved readings, medical ID, settings and sign-in from this browser?')) return;
+      if (state.token) disconnect();
+      for (const k of Object.keys(localStorage)) if (k.startsWith('heart.')) localStorage.removeItem(k);
+      idData = {}; Object.assign(settings, { high: 120, low: 40 });
+      state.demo = false; state.hr = []; state.ecgs = []; state.irn = []; state.fetchedAt = null; state.raw = {}; state.token = null;
+      loadIdForm(); renderAll();
+      showMsg('info', 'All saved data deleted from this browser.');
+    });
+    $$('#rangeSeg button').forEach((b) => b.addEventListener('click', () => { state.range = Number(b.dataset.range); LS.set('range', state.range); renderHr(); }));
+    $$('[data-action="responder"]').forEach((b) => b.addEventListener('click', openResponder));
+    $('#respClose').addEventListener('click', closeResponder);
+    $('#printBtn').addEventListener('click', () => window.print());
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#responder').hidden) closeResponder(); });
+    window.addEventListener('beforeprint', () => renderResponder(720));
+    window.addEventListener('afterprint', () => { if (!$('#responder').hidden) renderResponder(); });
+    $$('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+      const text = $('#' + b.dataset.copy).textContent;
+      try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; } catch { b.textContent = 'Select and copy'; }
+      setTimeout(() => { b.textContent = 'Copy'; }, 1500);
+    }));
+    $('#csvBtn').addEventListener('click', () => {
+      const e = state.ecgs[state.selectedEcg];
+      if (!e) return;
+      const lines = ['time_s,millivolts'];
+      e.mv.forEach((v, i) => lines.push((i / e.fs).toFixed(4) + ',' + v));
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv' });
+      const a = h('a', { href: URL.createObjectURL(blob), download: 'ecg-' + (e.start ? new Date(e.start).toISOString().slice(0, 16).replace(/[:T]/g, '') : 'recording') + '.csv' });
+      document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    });
+    // medical ID: autosave
+    let t;
+    $('#idForm').addEventListener('input', () => {
+      clearTimeout(t);
+      t = setTimeout(() => {
+        const fd = new FormData($('#idForm'));
+        idData = Object.fromEntries(Array.from(fd.entries()).map(([k, v]) => [k, String(v)]));
+        const ok = LS.set('id', idData);
+        $('#savedNote').textContent = ok ? 'Saved on this device' : 'Couldn\u2019t save (storage full or blocked)';
+        renderHeader(); renderIdSummary(); renderHr();
+      }, 300);
+    });
+    $('#thrForm').addEventListener('input', () => {
+      const f = $('#thrForm');
+      const hi = Number(f.high.value), lo = Number(f.low.value);
+      if (hi >= 60 && hi <= 250) settings.high = hi;
+      if (lo >= 20 && lo <= 80) settings.low = lo;
+      LS.set('thresholds', { high: settings.high, low: settings.low });
+      renderHr();
+    });
+    let rt;
+    window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { renderLatestEcg(); renderHrChart(); if (!$('#view-ecg').hidden) renderEcgHistory(); if (!$('#responder').hidden) renderResponder(); }, 150); });
+    // keep "x min ago" labels and the sign-in timer honest
+    setInterval(() => { if (!state.busy) { renderHeader(); renderSync(); } }, 60000);
+  }
+  function loadIdForm() {
+    const f = $('#idForm');
+    for (const el of f.elements) if (el.name) el.value = idData[el.name] || '';
+    f.emergencyNumber.placeholder = defaultEmergencyNumber();
+  }
+
+  // ---------- start ----------
+  bind();
+  loadIdForm();
+  const auth = handleAuthRedirect();
+  if (state.demo) loadDemo(); else loadSnapshot();
+  route();
+  renderAll();
+  if (auth === 'ok') refresh();
+
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+})();
+</script>
+</body>
+</html>

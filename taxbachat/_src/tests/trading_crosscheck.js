@@ -62,14 +62,6 @@ let MAIN, REB;                                          // set from tax.js once 
 
 // Known bugs: check key -> note. The check still runs; a pass prints "FIXED?" so the entry can go.
 const FIXME = {
-  // Same facts, two answers. A trader with ₹1.5 crore of F&O turnover, ₹3 lakh profit (2%, under 6%), ₹20 lakh other
-  // income and no presumptive income in the last five years: the F&O and intraday pages (TB.trade.audit in
-  // trade-lib.js) say "Tax audit: Not needed", applying the rule only to someone who left presumptive tax; the tax audit
-  // checker (biz-audit.js, section 58(3) of the 2025 Act) says level 1, "probably needed", reading the new Act as
-  // dropping that condition. One reading should be picked and used on all three pages (or the trading pages should
-  // at least say the checker's caveat).
-  "audit, profit under 6%, presumptive never used|tax-audit-checker vs trading pages":
-    "F&O and intraday pages: no audit; tax-audit-checker: probably (level 1), for ₹1.5 crore turnover and 2% profit with no presumptive history"
 };
 
 const HELP = `
@@ -418,15 +410,25 @@ const TRADE = {
     }
     // The limits themselves: ₹10 crore with little cash, ₹1 crore otherwise.
     check("audit limits|tax-audit-checker", CHK.lim === 1e8 && CHK.limC === 1e7, "checker limits " + inr(CHK.lim) + " and " + inr(CHK.limC));
-    // Presumptive rule: ₹1.5 crore turnover, ₹3 lakh profit (2%, under 6%), income above the basic exemption.
-    for (const used of [true, false]) {
-      const t = 15000000, p = 300000;
-      const cA = await ev("tax-audit-checker/", (a) => __R("tax-audit-checker", { kind: "fo", turn: a.t, profit: a.p, oth: a.MAIN, age: 35, regime: "new", cpay: "low", used: a.used }).n, { t, p, MAIN, used });
-      const tr = await both((a) => [__RN("fo-tax-calculator", { fprof: (a.t + a.p) / 2, floss: (a.t - a.p) / 2, other: a.MAIN, age: 35, presum: a.used }),
-        __RN("intraday-tax-calculator", { win: (a.t + a.p) / 2, lose: (a.t - a.p) / 2, other: a.MAIN, age: 35, presum: a.used })], { t, p, MAIN, used });
-      const lvl = cA.audit, tag = used ? "presumptive used in the last five years" : "presumptive never used";
-      check("audit, profit under 6%, " + tag + "|tax-audit-checker vs trading pages", tr[0].audit === tr[1].audit && (lvl >= 1 ? 1 : 0) === tr[0].audit,
-        inr(t) + " turnover, " + inr(p) + " profit, " + inr(MAIN) + " other income: F&O page audit " + tr[0].audit + ", intraday page " + tr[1].audit + ", tax audit checker level " + lvl + " (2 needed, 1 probably, 0 not)");
+    // Presumptive rule (TB.auditRule in audit-rule.js, one rule on all three pages): ₹3 lakh profit, ₹20 lakh other
+    // income. Levels must match: 2 needed, 1 probably (section 58(3), never used the scheme), 0 not.
+    //   [label, turnover, used the scheme in the last five years, more than 5% cash, level wanted]
+    const PRES = [
+      ["opted out within the lock-in, profit under 6%", 15000000, true, false, 2],     // section 58(7), (8)
+      ["presumptive never used, profit under 6%", 15000000, false, false, 1],          // section 58(3): probably
+      ["turnover above the ₹3 crore scheme limit, lock-in", 35000000, true, false, 0],
+      ["turnover above the ₹3 crore scheme limit, never used", 35000000, false, false, 0],
+      ["cash edge: ₹2.5 crore all by bank, never used", 25000000, false, false, 1],
+      ["cash edge: ₹2.5 crore, more than 5% in cash, never used", 25000000, false, true, 2]
+    ];
+    for (const [tag, t, used, cash, want] of PRES) {
+      const p = 300000;
+      const cA = await ev("tax-audit-checker/", (a) => __R("tax-audit-checker", { kind: "fo", turn: a.t, profit: a.p, oth: a.MAIN, age: 35, regime: "new", cpay: a.cash ? "high" : "low", used: a.used }).n, { t, p, MAIN, used, cash });
+      const tr = await both((a) => [__RN("fo-tax-calculator", { fprof: (a.t + a.p) / 2, floss: (a.t - a.p) / 2, other: a.MAIN, age: 35, presum: a.used, cash: a.cash }),
+        __RN("intraday-tax-calculator", { win: (a.t + a.p) / 2, lose: (a.t - a.p) / 2, other: a.MAIN, age: 35, presum: a.used, cash: a.cash })], { t, p, MAIN, used, cash });
+      const lvl = cA.audit;
+      check("audit, " + tag + "|tax-audit-checker vs trading pages", tr[0].auditLevel === lvl && tr[1].auditLevel === lvl && lvl === want && tr[0].audit === (want ? 1 : 0),
+        inr(t) + " turnover, " + inr(p) + " profit, " + inr(MAIN) + " other income: F&O page level " + tr[0].auditLevel + ", intraday page " + tr[1].auditLevel + ", tax audit checker level " + lvl + ", wanted " + want + " (2 needed, 1 probably, 0 not)");
     }
   }
 

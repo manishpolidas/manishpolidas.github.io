@@ -4,7 +4,7 @@
  "law": "Income-tax Act, 2025",
  "updated": "2026-12-07",
  "note": "Information, not advice. Figures are at the 30% slab plus 4% cess before surcharge unless rate says otherwise. Many breaks share a cap, so never add them up.",
- "count": 208,
+ "count": 214,
  "breaks": [
   {
    "slug": "section-54-new-house",
@@ -10227,6 +10227,330 @@
    "markdown": "https://manishpolidas.github.io/taxbachat/partners-share-of-firm-profit.md"
   },
   {
+   "slug": "when-you-need-books-of-account",
+   "name": "No books of account needed below ₹2.5 lakh income and ₹25 lakh turnover",
+   "summary": "An individual or HUF in business, or in a profession that isn’t on the listed ones, needn’t keep books of account unless business income went over ₹2.5 lakh or turnover over ₹25 lakh in any of the last three years. Doctors, lawyers, engineers and other listed professionals must always keep them.",
+   "intro": "An individual or HUF in business, or in a profession that isn’t on the listed ones, needn’t keep books of account unless business income went over ₹2.5 lakh or turnover over ₹25 lakh in any of the last three years. Doctors, lawyers, engineers and other listed professionals must always keep them.",
+   "topic": "Working for yourself",
+   "kind": "Saves interest or a penalty",
+   "done_by": "You",
+   "regime": "both",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": 0.312,
+   "deadline": null,
+   "for": [
+    "Self-employed"
+   ],
+   "law": {
+    "income_tax_act_1961": "44AA, 271A",
+    "income_tax_act_2025": "62, 441",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was sections 44AA and 271A. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 62 and 441."
+   },
+   "source": {
+    "name": "Income Tax Department",
+    "url": "https://incometaxindia.gov.in/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025: section 62, maintenance of books of account (Gazette page 96), and section 441, penalty",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    }
+   ],
+   "checked": "2026-12-22",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Check whether you’re a listed professional",
+     "detail": "Legal, medical, engineering, architecture, accountancy, technical consultancy, interior decoration, information technology and company secretaries, and any profession the Board notifies, must keep books whatever they earn."
+    },
+    {
+     "title": "Otherwise check the last three years",
+     "detail": "As an individual or HUF, you need books if your business or professional income was over ₹2.5 lakh, or turnover or gross receipts over ₹25 lakh, in any one of the three years before this one. In a business started this year, look at what you expect this year."
+    },
+    {
+     "title": "Firms use lower figures",
+     "detail": "For a firm or anyone else who isn’t an individual or HUF, the figures are ₹1.2 lakh of income and ₹10 lakh of turnover."
+    },
+    {
+     "title": "Keep what the Rules list, for as long as they say",
+     "detail": "The Income-tax Rules set which books and documents to keep, and for how long."
+    }
+   ],
+   "need": [
+    "Turnover and business income for each of the last three years"
+   ],
+   "watch_out": [
+    "Declare less than the presumptive profit (section 58, the old 44AD or 44ADA) and you must keep books, whatever your turnover (section 62(2)(c)).",
+    "Not keeping books you’re required to can cost a ₹25,000 penalty (section 441)."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/when-you-need-books-of-account/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/when-you-need-books-of-account.md"
+  },
+  {
+   "slug": "tax-audit-limit-with-digital-payments",
+   "name": "No tax audit up to ₹10 crore of turnover if 95% is digital",
+   "summary": "A business needs a tax audit once turnover passes ₹1 crore, but the limit becomes ₹10 crore if cash is no more than 5% of both what you receive and what you pay. Professionals need one above ₹50 lakh of receipts, and no one does who declares the presumptive profit.",
+   "intro": "A business needs a tax audit once turnover passes ₹1 crore, but the limit becomes ₹10 crore if cash is no more than 5% of both what you receive and what you pay. Professionals need one above ₹50 lakh of receipts, and no one does who declares the presumptive profit.",
+   "topic": "Working for yourself",
+   "kind": "Saves interest or a penalty",
+   "done_by": "A CA",
+   "regime": "both",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": 0.312,
+   "deadline": null,
+   "for": [
+    "Self-employed"
+   ],
+   "law": {
+    "income_tax_act_1961": "44AB, 271B",
+    "income_tax_act_2025": "63, 446",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was sections 44AB and 271B. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 63 and 446."
+   },
+   "source": {
+    "name": "Income Tax Department",
+    "url": "https://incometaxindia.gov.in/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025: section 63, tax audit (Gazette page 97), section 58(3) and (10), and section 446, penalty",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    },
+    {
+     "name": "Form 26, the tax audit report (Income Tax Department)",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/form-no-26-1"
+    }
+   ],
+   "checked": "2026-12-22",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Add up your cash",
+     "detail": "Cash received, as a share of all receipts, and cash paid, as a share of all payments. A cheque or draft that isn’t account payee counts as cash."
+    },
+    {
+     "title": "Check your limit",
+     "detail": "Both 5% or less: no audit until business turnover passes ₹10 crore. Otherwise ₹1 crore. For a profession, gross receipts over ₹50 lakh."
+    },
+    {
+     "title": "Use presumptive tax if it fits",
+     "detail": "Declare at least the presumptive profit under section 58 (the old 44AD, 44ADA or 44AE) and section 63 doesn’t apply, so a professional with up to ₹75 lakh of receipts, no more than 5% of it in cash, who declares half as profit needs no audit."
+    },
+    {
+     "title": "Get the audit done a month before the return",
+     "detail": "The report, in Form 26, is due one month before your return’s due date: 30 September 2027 for a return due 31 October 2027."
+    }
+   ],
+   "need": [
+    "Bank statements and cash book, to show the cash share of receipts and payments"
+   ],
+   "watch_out": [
+    "Declare less than the presumptive profit with income above the basic exemption and you need an audit at any turnover.",
+    "Missing the audit can cost 0.5% of turnover or receipts, up to ₹1.5 lakh (section 446)."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/tax-audit-limit-with-digital-payments/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/tax-audit-limit-with-digital-payments.md"
+  },
+  {
+   "slug": "unabsorbed-depreciation-carries-forward",
+   "name": "Depreciation your profit can’t absorb carries forward with no time limit",
+   "summary": "In a year when business profit is smaller than the depreciation due, the part that isn’t allowed isn’t lost: it’s added to next year’s depreciation, and so on with no time limit, unlike a business loss, which lapses after eight years.",
+   "intro": "In a year when business profit is smaller than the depreciation due, the part that isn’t allowed isn’t lost: it’s added to next year’s depreciation, and so on with no time limit, unlike a business loss, which lapses after eight years.",
+   "topic": "Working for yourself",
+   "kind": "Timing",
+   "done_by": "A CA",
+   "regime": "both",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": 0.312,
+   "deadline": null,
+   "for": [
+    "Self-employed"
+   ],
+   "law": {
+    "income_tax_act_1961": "32(2)",
+    "income_tax_act_2025": "33(11), 112(3)",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 32(2). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 33(11) and 112(3)."
+   },
+   "source": {
+    "name": "Income Tax Department",
+    "url": "https://incometaxindia.gov.in/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025: section 33(11) (Gazette page 57), section 112(3) and section 202(2)(b)(i)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    }
+   ],
+   "checked": "2026-12-22",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Work out profit before depreciation",
+     "detail": "Depreciation is allowed only up to the business profit before it. If that profit is already a loss, no depreciation is allowed that year."
+    },
+    {
+     "title": "Carry the rest forward",
+     "detail": "What isn’t allowed is added to next year’s depreciation and treated as that year’s, and so on until it’s used."
+    },
+    {
+     "title": "Use the business loss first",
+     "detail": "Where a business loss is also carried forward, it is set off before the unabsorbed depreciation, so the loss, which has an eight-year limit, goes first."
+    },
+    {
+     "title": "Keep the depreciation schedule going",
+     "detail": "Show the written-down value of each block and the amount carried forward in every return."
+    }
+   ],
+   "need": [
+    "Your depreciation schedule and the amounts carried forward from earlier years"
+   ],
+   "watch_out": [
+    "On presumptive tax (section 58) there’s no separate depreciation, so nothing to carry forward; the written-down value still falls as if it had been claimed (section 58(6)).",
+    "In the new regime, depreciation carried forward from additional depreciation on new machinery can’t be set off."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/unabsorbed-depreciation-carries-forward/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/unabsorbed-depreciation-carries-forward.md"
+  },
+  {
+   "slug": "sell-your-business-as-a-going-concern",
+   "name": "Sell your whole business as a going concern for capital gains",
+   "summary": "Sell a business you’ve owned for over 36 months as a going concern, for one lump sum with no values put on single assets, and the gain is a long-term capital gain taxed at 12.5%, not business profit at your slab rate.",
+   "intro": "Sell a business you’ve owned for over 36 months as a going concern, for one lump sum with no values put on single assets, and the gain is a long-term capital gain taxed at 12.5%, not business profit at your slab rate.",
+   "topic": "Working for yourself",
+   "kind": "Lower rate",
+   "done_by": "A CA",
+   "regime": "both",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": 0.13,
+   "deadline": {
+    "label": "Sale or exit",
+    "date": null
+   },
+   "for": [
+    "Self-employed"
+   ],
+   "law": {
+    "income_tax_act_1961": "50B",
+    "income_tax_act_2025": "77, 2(103)",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 50B. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 77 and 2(103)."
+   },
+   "source": {
+    "name": "Income Tax Department",
+    "url": "https://incometaxindia.gov.in/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025: section 77, slump sale (Gazette page 124), section 2(103) and section 197",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    }
+   ],
+   "checked": "2026-12-22",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Sell it as one unit",
+     "detail": "The whole business, or a unit or division of it, for a lump sum, without values assigned to individual assets and liabilities. Values fixed only for stamp duty don’t count as assigned."
+    },
+    {
+     "title": "Check how long you’ve held it",
+     "detail": "Over 36 months: long-term capital gain at 12.5%. 36 months or less: short-term, taxed at your slab rate."
+    },
+    {
+     "title": "Work out the net worth",
+     "detail": "Your cost is the net worth: the written-down value of depreciable assets plus the book value of the rest, less liabilities in the books. Revaluations are ignored, and goodwill you built yourself counts as nil."
+    },
+    {
+     "title": "Get the accountant’s report",
+     "detail": "A CA certifies the net worth in the prescribed report, by the tax audit date one month before your return is due."
+    }
+   ],
+   "need": [
+    "The sale agreement",
+    "Balance sheet on the date of sale, and the depreciation schedule"
+   ],
+   "watch_out": [
+    "The fair market value of what is transferred, worked out as the Rules say, is treated as the sale price, so selling cheap doesn’t cut the tax.",
+    "Selling the assets one by one instead is taxed asset by asset: stock as business income, depreciable assets through their block."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/sell-your-business-as-a-going-concern/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/sell-your-business-as-a-going-concern.md"
+  },
+  {
+   "slug": "patent-royalty-taxed-at-10-percent",
+   "name": "Royalty from an Indian patent taxed at 10%",
+   "summary": "A resident who holds a patent developed and registered in India can choose to pay just 10% (plus cess) on royalty from it, with no expenses deducted, in either regime, instead of slab rates.",
+   "intro": "A resident who holds a patent developed and registered in India can choose to pay just 10% (plus cess) on royalty from it, with no expenses deducted, in either regime, instead of slab rates.",
+   "topic": "Working for yourself",
+   "kind": "Lower rate",
+   "done_by": "You",
+   "regime": "both",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": 0.312,
+   "deadline": {
+    "label": "31 July 2027",
+    "date": "2027-07-31"
+   },
+   "for": [
+    "Self-employed",
+    "Startup founder"
+   ],
+   "law": {
+    "income_tax_act_1961": "115BBF",
+    "income_tax_act_2025": "194",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 115BBF. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 194."
+   },
+   "source": {
+    "name": "Income Tax Department",
+    "url": "https://incometaxindia.gov.in/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025: section 194(1), Table serial 2, and section 194(2)(c) (Gazette pages 217 to 218)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    }
+   ],
+   "checked": "2026-12-22",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Check the patent qualifies",
+     "detail": "Granted under the Patents Act, 1970, registered in India, and developed here: at least 75% of the spending on the invention incurred in India. You must be a resident patentee."
+    },
+    {
+     "title": "Choose the rate in your return",
+     "detail": "Opt for it by the due date for filing the return for the year. The 10% applies to the gross royalty, with no deduction for any expense or allowance."
+    },
+    {
+     "title": "Compare with the ₹3 lakh deduction",
+     "detail": "In the old regime an individual inventor can deduct up to ₹3 lakh of patent royalty instead (section 152). On larger royalties the flat rate usually wins."
+    }
+   ],
+   "need": [
+    "The patent registration",
+    "Licence agreement and royalty statements"
+   ],
+   "watch_out": [
+    "Opt in and then, in any of the next five years, don’t offer the royalty at this rate, and you can’t use it for the five years after that.",
+    "Expenses on the patent, including what you paid to develop it, aren’t deducted from the royalty taxed at 10%."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/patent-royalty-taxed-at-10-percent/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/patent-royalty-taxed-at-10-percent.md"
+  },
+  {
    "slug": "lower-tds-certificate",
    "name": "Lower or nil TDS certificate for freelancers",
    "summary": "If clients deduct 10% TDS from your professional fees but your tax for the year will be lower, apply for a lower or nil deduction certificate in Form 128, the old Form 13, instead of waiting months for a refund.",
@@ -13343,6 +13667,67 @@
    ],
    "url": "https://manishpolidas.github.io/taxbachat/plantation-replanting-subsidy/",
    "markdown": "https://manishpolidas.github.io/taxbachat/plantation-replanting-subsidy.md"
+  },
+  {
+   "slug": "carbon-credits-taxed-at-10-percent",
+   "name": "Income from selling carbon credits is taxed at 10%",
+   "summary": "Income from transferring carbon credits, such as those earned by a solar plant, a biogas unit or a forestry project, is taxed at a flat 10% (plus cess) in either regime, with no expense deducted against it.",
+   "intro": "Income from transferring carbon credits, such as those earned by a solar plant, a biogas unit or a forestry project, is taxed at a flat 10% (plus cess) in either regime, with no expense deducted against it.",
+   "topic": "Special cases",
+   "kind": "Lower rate",
+   "done_by": "You",
+   "regime": "both",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": 0.312,
+   "deadline": null,
+   "for": [
+    "Farmer",
+    "Self-employed"
+   ],
+   "law": {
+    "income_tax_act_1961": "115BBG",
+    "income_tax_act_2025": "194",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 115BBG. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 194."
+   },
+   "source": {
+    "name": "Income Tax Department",
+    "url": "https://incometaxindia.gov.in/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025: section 194(1), Table serial 3, and section 194(2)(a), carbon credit (Gazette page 218)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    }
+   ],
+   "checked": "2026-12-22",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Check it’s a carbon credit as the Act defines it",
+     "detail": "One credit is a reduction of one tonne of carbon dioxide, or its equivalent in other gases, validated under the United Nations climate framework and tradable at its market price."
+    },
+    {
+     "title": "Keep the credit income separate",
+     "detail": "The 10% applies to the income from transferring the credits, not to the power, gas or crop the project also sells."
+    },
+    {
+     "title": "Report it at the special rate",
+     "detail": "Show it in your return as income taxed at 10%; it’s charged at that rate whatever your slab."
+    }
+   ],
+   "need": [
+    "The registry statement of credits issued and transferred",
+    "The sale contract or the aggregator’s payment statement"
+   ],
+   "watch_out": [
+    "No expense or allowance comes off this income, so project costs can’t be set against it.",
+    "Only credits validated under the UN framework fit the Act’s definition; for any other kind, ask a CA how the income is taxed."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/carbon-credits-taxed-at-10-percent/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/carbon-credits-taxed-at-10-percent.md"
   },
   {
    "slug": "government-awards-and-rewards",

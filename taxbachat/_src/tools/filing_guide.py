@@ -607,7 +607,8 @@ def tools(ui):
         out_title="Your ITR form",
         related=["ltcg-exemption-on-shares", "presumptive-tax-for-professionals", "presumptive-tax-for-small-business",
                  "carry-forward-losses", "file-on-time-to-keep-old-regime", "check-ais-and-form-26as",
-                 "belated-return-2025-26", "rnor-status-on-return"],
+                 "belated-return-2025-26", "rnor-status-on-return", "partner-salary-and-interest-from-a-firm",
+                 "partners-share-of-firm-profit"],
         assume="This uses the return forms notified on 30 March 2026 for income of 2025-26 (the latest on the portal), "
                "as the forms for tax year 2026-27 aren’t out yet. It doesn’t cover companies, firms, trusts or "
                "ITR-5 to ITR-7.",
@@ -704,7 +705,9 @@ def tools(ui):
         empty="Tick the kinds of income you had, or search for one.",
         out_title="Your income, head by head",
         related=["standard-deduction", "30-percent-deduction-on-rent", "ltcg-exemption-on-shares", "agricultural-income",
-                 "gifts-from-relatives", "carry-forward-losses", "savings-interest-80tta", "family-pension-deduction"],
+                 "gifts-from-relatives", "carry-forward-losses", "savings-interest-80tta", "family-pension-deduction",
+                 "tea-coffee-and-rubber-growers", "plantation-replanting-subsidy", "government-awards-and-rewards",
+                 "money-from-your-huf", "partners-share-of-firm-profit", "mp-and-mla-allowances"],
         assume="It covers everyday income of an individual. Facts that change a result, such as your residential "
                "status, your tax regime, or how long you held an asset, can change the tax: ask a chartered "
                "accountant about anything unusual.",

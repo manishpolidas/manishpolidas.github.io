@@ -144,7 +144,10 @@ def tools(ui):
                  "pers_2": "25", "cat_3": "prof", "amt_3": "100000", "tds_3": "on", "at_1": "comp", "add_1": "100000",
                  "half_1": "on"},
         related=["business-expenses", "depreciation-and-the-180-day-rule", "pay-msme-suppliers-within-45-days",
-                 "presumptive-tax-for-professionals"],
+                 "presumptive-tax-for-professionals", "additional-depreciation-on-new-machinery", "write-off-bad-debts",
+                 "pay-taxes-bonus-and-loan-interest-before-filing", "in-house-scientific-research",
+                 "business-donations-for-research", "preliminary-expenses-over-five-years", "biodegradable-waste-business",
+                 "tea-coffee-and-rubber-development-account"],
         assume="Assumes you are a resident individual, the costs are for the business, and each kind of asset is entered once. "
                "Depreciation is the group’s rate on its written-down value; sales of assets, additional depreciation "
                "and brought-forward losses are left out. A business loss is set against other income but not salary.",

@@ -65,7 +65,8 @@ def tools(ui):
         empty="Enter the perks you receive to see what is taxable.",
         out_title="Your perks",
         related=["gifts-from-your-employer",
-                 "interest-free-loans-from-your-employer", "meal-vouchers"],
+                 "interest-free-loans-from-your-employer", "meal-vouchers", "laptop-from-your-employer",
+                 "employer-paid-hospital-treatment", "free-education-for-employees-children"],
         assume="Resident salaried employee. Amounts are for one tax year. Your employer's payroll decides how each perk is valued and reported; "
                "this page works from the limits on this site and is a check, not a payslip.",
         sections=[

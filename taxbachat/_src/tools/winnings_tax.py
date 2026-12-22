@@ -43,7 +43,7 @@ def tools(ui):
         example={"ty": "lot", "am_1": "500000", "tds": "150000"},
         empty="Add what you won to see the tax.",
         out_title="Tax on your winnings",
-        related=[],
+        related=["government-awards-and-rewards"],
         assume="Winnings taxed at a flat 30% plus 4% cess, with no deduction and no set-off of losses. Surcharge is not worked out. "
                "TDS is estimated at 30% for a single win above ₹10,000. Your own return and the payer's certificate decide the real figures.",
         sections=[

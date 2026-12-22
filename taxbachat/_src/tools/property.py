@@ -219,7 +219,7 @@ def tools(ui):
                "chartered accountant’s check. Tax left is the extra tax on your other income, with cess.",
         related=["section-54-new-house", "section-54f-house-from-any-asset", "section-54ec-bonds",
                  "capital-gains-account-scheme", "section-54b-agricultural-land", "rural-agricultural-land",
-                 "compulsory-acquisition-of-farmland"],
+                 "compulsory-acquisition-of-farmland", "shift-a-factory-out-of-a-city", "factory-land-taken-by-the-government"],
         sections=[
             ("The four ways to save the tax", table(
                 ["Section", "You sold", "You put it into", "Time", "Limit"], [

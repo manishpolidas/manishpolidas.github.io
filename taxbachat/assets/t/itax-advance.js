@@ -25,7 +25,7 @@
       if (inc) {
         eng = TB.tax.compute({ regime: v.regime === "old" ? "old" : "new", year: YEAR, age: age, resident: res, salary: g("salary"),
           other: g("biz") + g("other"), div: g("div"), stcg111a: g("stcg111a"), ltcg112a: g("ltcg112a"), ltcg112: g("ltcg112"),
-          vda: g("vda"), ded: g("ded") });
+          ltcg112idx: g("ltcg112idx"), vda: g("vda"), ded: g("ded") });
         tax = eng.total;
         if (!eng.ti) return { empty: true, emptySub: "Enter your income for the year, or switch to typing in your tax." };
       } else {

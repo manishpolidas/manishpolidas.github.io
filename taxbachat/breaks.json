@@ -4,7 +4,7 @@
  "law": "Income-tax Act, 2025",
  "updated": "2026-12-07",
  "note": "Information, not advice. Figures are at the 30% slab plus 4% cess before surcharge unless rate says otherwise. Many breaks share a cap, so never add them up.",
- "count": 179,
+ "count": 196,
  "breaks": [
   {
    "slug": "section-54-new-house",
@@ -5968,6 +5968,65 @@
    "markdown": "https://manishpolidas.github.io/taxbachat/invest-in-your-parents-names.md"
   },
   {
+   "slug": "money-from-your-huf",
+   "name": "Money you get from your HUF is tax-free",
+   "summary": "As a member of a Hindu Undivided Family, what you receive out of the family’s income isn’t taxed in your hands, because the HUF is taxed on that income, in either regime.",
+   "intro": "As a member of a Hindu Undivided Family, what you receive out of the family’s income isn’t taxed in your hands, because the HUF is taxed on that income, in either regime.",
+   "topic": "Kids and family",
+   "kind": "Tax-free income",
+   "done_by": "You",
+   "regime": "both",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": 0.312,
+   "deadline": null,
+   "for": [
+    "Parent",
+    "High earner"
+   ],
+   "law": {
+    "income_tax_act_1961": "10(2)",
+    "income_tax_act_2025": "11, Sch. III",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 10(2). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 11 and Schedule III."
+   },
+   "source": {
+    "name": "Income Tax Department",
+    "url": "https://incometaxindia.gov.in/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025: Schedule III, serial 1, and section 99(3)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    }
+   ],
+   "checked": "2026-12-22",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Check it’s paid out of the HUF’s income",
+     "detail": "From the family’s income, or, for an impartible estate, from the estate’s income."
+    },
+    {
+     "title": "Pay it from the HUF’s bank account",
+     "detail": "So the source is clear."
+    },
+    {
+     "title": "Show it as exempt",
+     "detail": "Report it as exempt income in your return."
+    }
+   ],
+   "need": [
+    "The HUF’s bank statement showing the payment"
+   ],
+   "watch_out": [
+    "Income from property a member put into the HUF without payment is still taxed as that member’s income, so it isn’t covered."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/money-from-your-huf/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/money-from-your-huf.md"
+  },
+  {
    "slug": "minor-child-with-disability",
    "name": "A child with a disability: their income isn’t added to yours",
    "summary": "A minor child’s investment income is normally added to a parent’s. Not if the child has a disability of the kind the 80U deduction covers: that income is taxed in the child’s own return, with the child’s own slabs and rebate.",
@@ -7519,6 +7578,132 @@
    "markdown": "https://manishpolidas.github.io/taxbachat/inherited-property.md"
   },
   {
+   "slug": "shift-a-factory-out-of-a-city",
+   "name": "Move a factory out of a city, or into an SEZ, without tax on the gain",
+   "summary": "Sell the land, buildings or machinery of an industrial undertaking in a notified urban area while moving it out of the city, or into a Special Economic Zone, and spend the gain on the new site, plant and move, and the gain isn’t taxed.",
+   "intro": "Sell the land, buildings or machinery of an industrial undertaking in a notified urban area while moving it out of the city, or into a Special Economic Zone, and spend the gain on the new site, plant and move, and the gain isn’t taxed.",
+   "topic": "Selling property",
+   "kind": "Tax-free income",
+   "done_by": "A CA",
+   "regime": "both",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": 0.312,
+   "deadline": {
+    "label": "Sale or exit",
+    "date": null
+   },
+   "for": [
+    "Self-employed"
+   ],
+   "law": {
+    "income_tax_act_1961": "54G, 54GA",
+    "income_tax_act_2025": "87, 88",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was sections 54G and 54GA. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 87 and 88."
+   },
+   "source": {
+    "name": "Income Tax Department",
+    "url": "https://incometaxindia.gov.in/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025: sections 87 and 88",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    }
+   ],
+   "checked": "2026-12-22",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Check the area",
+     "detail": "The undertaking must be in an urban area the central government has declared for this, and move to an area outside it, or to an SEZ anywhere."
+    },
+    {
+     "title": "Reinvest within the window",
+     "detail": "From one year before to three years after the sale: new machinery or plant, land or buildings in the new area, the cost of shifting, and other costs the government’s scheme lists."
+    },
+    {
+     "title": "Deposit what’s unspent before filing",
+     "detail": "In a Capital Gains Account Scheme account by your return’s due date."
+    }
+   ],
+   "need": [
+    "Sale deeds or invoices for the old assets",
+    "Bills for the new site, plant and the move"
+   ],
+   "watch_out": [
+    "Gain above what you reinvest is taxed.",
+    "Sell the new assets within three years and the exempt gain is taxed then."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/shift-a-factory-out-of-a-city/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/shift-a-factory-out-of-a-city.md"
+  },
+  {
+   "slug": "factory-land-taken-by-the-government",
+   "name": "Factory land taken by the government: rebuild within 3 years",
+   "summary": "If the government compulsorily acquires land or buildings your industrial undertaking used for the two years before, the gain isn’t taxed to the extent you buy or build land or buildings within three years to re-establish it or set up another.",
+   "intro": "If the government compulsorily acquires land or buildings your industrial undertaking used for the two years before, the gain isn’t taxed to the extent you buy or build land or buildings within three years to re-establish it or set up another.",
+   "topic": "Selling property",
+   "kind": "Tax-free income",
+   "done_by": "A CA",
+   "regime": "both",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": 0.312,
+   "deadline": {
+    "label": "Sale or exit",
+    "date": null
+   },
+   "for": [
+    "Self-employed"
+   ],
+   "law": {
+    "income_tax_act_1961": "54D",
+    "income_tax_act_2025": "84, 89",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 54D. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 84 and 89."
+   },
+   "source": {
+    "name": "Income Tax Department",
+    "url": "https://incometaxindia.gov.in/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025: sections 84 and 89",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    }
+   ],
+   "checked": "2026-12-22",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Check the use",
+     "detail": "The land or building was used for the undertaking’s business for the two years before the acquisition."
+    },
+    {
+     "title": "Buy or build within 3 years",
+     "detail": "Land or buildings to shift or re-establish the undertaking, or to set up another. If the compensation came later, the three years run from when you received it."
+    },
+    {
+     "title": "Deposit what’s unspent before filing",
+     "detail": "In a Capital Gains Account Scheme account by your return’s due date."
+    }
+   ],
+   "need": [
+    "The acquisition award and compensation receipts",
+    "Purchase or construction bills for the new site"
+   ],
+   "watch_out": [
+    "Gain above the cost of the new land or building is taxed.",
+    "Sell the new asset within three years and the exempt gain is taxed then."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/factory-land-taken-by-the-government/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/factory-land-taken-by-the-government.md"
+  },
+  {
    "slug": "sell-within-10-percent-of-circle-rate",
    "name": "No deemed gain when the price is within 10% of the circle rate",
    "summary": "Sell land or a building below its stamp duty value and the tax law usually treats that value as your price. Not when the stamp duty value is no more than 110% of the price, and the buyer then escapes tax on the gap too.",
@@ -7936,6 +8121,83 @@
    ],
    "url": "https://manishpolidas.github.io/taxbachat/research-and-rural-development-80gga/",
    "markdown": "https://manishpolidas.github.io/taxbachat/research-and-rural-development-80gga.md"
+  },
+  {
+   "slug": "business-donations-for-research",
+   "name": "Donations for research from a business",
+   "summary": "If you have business or professional income, money you give to an approved research association, university, college or institution for scientific, social science or statistical research comes off your business income in full, in the old regime.",
+   "intro": "If you have business or professional income, money you give to an approved research association, university, college or institution for scientific, social science or statistical research comes off your business income in full, in the old regime.",
+   "topic": "Giving",
+   "kind": "Deduction",
+   "done_by": "You",
+   "regime": "old",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": 0.312,
+   "deadline": {
+    "label": "31 March 2027",
+    "date": "2027-03-31"
+   },
+   "for": [
+    "Self-employed",
+    "I donate"
+   ],
+   "law": {
+    "income_tax_act_1961": "35(1)(ii), 35(1)(iia), 35(1)(iii), 35(2AA)",
+    "income_tax_act_2025": "45(3)",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was sections 35(1)(ii), 35(1)(iia), 35(1)(iii) and 35(2AA). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 45(3)."
+   },
+   "source": {
+    "name": "Income-tax e-filing portal",
+    "url": "https://www.incometax.gov.in/iec/foportal/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025: section 45(3) to (5), payments for scientific research, and section 202(2)(a)(ix)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    },
+    {
+     "name": "Income-tax Rules, 2026, rule 31: statement (Form 15) and certificate (Form 16) for research donations",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/en-notified-it-rules-2026-20-03-2026-pdf"
+    },
+    {
+     "name": "Deductions for individuals with business income: 80GGA is not for those with business income (e-filing portal)",
+     "url": "https://www.incometax.gov.in/iec/foportal/help/individual-business-profession"
+    }
+   ],
+   "checked": "2026-12-22",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Check the approval",
+     "detail": "The research association, university, college or institution should be approved and notified for scientific research, or for social science or statistical research. A company whose main object is scientific research needs its own approval."
+    },
+    {
+     "title": "Or fund an approved programme",
+     "detail": "Money given to a national laboratory, a university or an IIT, with a direction to use it for a research programme the prescribed authority has approved, also counts."
+    },
+    {
+     "title": "Pay by bank before 31 March and get the certificate",
+     "detail": "An approved association, institution or company gives you a certificate in Form 16 of the 2026 Rules (not the salary one) and reports your PAN in its Form 15 by 31 May."
+    },
+    {
+     "title": "Claim it against business income",
+     "detail": "It comes off your business or professional income in an old-regime return."
+    }
+   ],
+   "need": [
+    "The donee’s certificate and its approval",
+    "Proof of payment"
+   ],
+   "watch_out": [
+    "Old regime only.",
+    "With no business income, use the donations deduction for research instead (80GGA, now section 135).",
+    "The deduction stays even if the donee’s approval is withdrawn after you pay."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/business-donations-for-research/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/business-donations-for-research.md"
   },
   {
    "slug": "presumptive-tax-for-professionals",
@@ -8632,6 +8894,530 @@
    ],
    "url": "https://manishpolidas.github.io/taxbachat/home-office-costs-for-freelancers/",
    "markdown": "https://manishpolidas.github.io/taxbachat/home-office-costs-for-freelancers.md"
+  },
+  {
+   "slug": "additional-depreciation-on-new-machinery",
+   "name": "Extra 20% depreciation on new machinery for manufacturers",
+   "summary": "A business that manufactures or produces goods, or generates, transmits or distributes power, can write off an extra 20% of the cost of new plant and machinery in the year it’s put to use, on top of normal depreciation, in the old regime.",
+   "intro": "A business that manufactures or produces goods, or generates, transmits or distributes power, can write off an extra 20% of the cost of new plant and machinery in the year it’s put to use, on top of normal depreciation, in the old regime.",
+   "topic": "Working for yourself",
+   "kind": "Deduction",
+   "done_by": "A CA",
+   "regime": "old",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": 0.312,
+   "deadline": {
+    "label": "31 March 2027",
+    "date": "2027-03-31"
+   },
+   "for": [
+    "Self-employed"
+   ],
+   "law": {
+    "income_tax_act_1961": "32(1)(iia)",
+    "income_tax_act_2025": "33(8), 33(9)",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 32(1)(iia). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 33(8) and 33(9)."
+   },
+   "source": {
+    "name": "Income Tax Department",
+    "url": "https://incometaxindia.gov.in/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025: section 33(8) and (9), additional depreciation, and section 202(2)(a)(vi)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    }
+   ],
+   "checked": "2026-12-22",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Check your business qualifies",
+     "detail": "You manufacture or produce an article or thing, or generate, transmit or distribute power."
+    },
+    {
+     "title": "Check the machine qualifies",
+     "detail": "New plant or machinery that no one used before you, in India or abroad. Ships, aircraft, office appliances, road vehicles, machines installed in an office or a home, and anything written off in full in one year don’t count."
+    },
+    {
+     "title": "Put it to use early for the full 20%",
+     "detail": "Used for under 180 days in the year, you get 10% now and the other 10% next year. Bought and put to use by 31 March, it still gets the first 10% this year."
+    },
+    {
+     "title": "Claim it in the depreciation schedule",
+     "detail": "With books of account, in an old-regime return."
+    }
+   ],
+   "need": [
+    "Purchase invoice showing the machine is new",
+    "The installation and first-use dates"
+   ],
+   "watch_out": [
+    "Old regime only: section 202, the new regime, leaves out section 33(8).",
+    "Not on presumptive tax (section 58), where depreciation is built into the deemed profit."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/additional-depreciation-on-new-machinery/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/additional-depreciation-on-new-machinery.md"
+  },
+  {
+   "slug": "write-off-bad-debts",
+   "name": "Write off debts you can’t recover",
+   "summary": "Money a customer owes you that was already counted in your income, and that you can’t recover, comes off your business income in the year you write it off in your books as irrecoverable, in both regimes.",
+   "intro": "Money a customer owes you that was already counted in your income, and that you can’t recover, comes off your business income in the year you write it off in your books as irrecoverable, in both regimes.",
+   "topic": "Working for yourself",
+   "kind": "Deduction",
+   "done_by": "You",
+   "regime": "both",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": 0.312,
+   "deadline": null,
+   "for": [
+    "Self-employed"
+   ],
+   "law": {
+    "income_tax_act_1961": "36(1)(vii)",
+    "income_tax_act_2025": "31(2)",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 36(1)(vii). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 31(2)."
+   },
+   "source": {
+    "name": "Income Tax Department",
+    "url": "https://incometaxindia.gov.in/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025: section 31(2) and (3), bad debts, and section 38, recovery taxed",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    }
+   ],
+   "checked": "2026-12-22",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Check it was income first",
+     "detail": "The debt must have been counted in your income for this or an earlier year, like an unpaid sales invoice or professional fee. Money lent in a banking or money-lending business also counts."
+    },
+    {
+     "title": "Write it off in your books",
+     "detail": "Record it as irrecoverable in the year’s accounts. A provision for doubtful debts isn’t enough."
+    },
+    {
+     "title": "Keep the record of chasing it",
+     "detail": "Reminders, legal notices, or a note of why it can’t be recovered."
+    },
+    {
+     "title": "Tax what comes back later",
+     "detail": "Anything you recover after the write-off is income in the year it comes in."
+    }
+   ],
+   "need": [
+    "The invoice and the customer’s ledger account",
+    "Letters or notices showing you tried to recover it"
+   ],
+   "watch_out": [
+    "On presumptive tax (section 58) there’s no separate claim: the deemed profit covers everything.",
+    "A personal loan to a friend or relative isn’t a business debt, so writing it off saves no tax."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/write-off-bad-debts/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/write-off-bad-debts.md"
+  },
+  {
+   "slug": "pay-taxes-bonus-and-loan-interest-before-filing",
+   "name": "Pay taxes, staff bonus and bank interest before you file",
+   "summary": "Some business costs count only in the year they’re paid: taxes and fees, the employer’s PF, superannuation and gratuity contributions, staff bonus, commission and leave encashment, and interest to banks. Paid by your return’s due date, they still count for 2026-27.",
+   "intro": "Some business costs count only in the year they’re paid: taxes and fees, the employer’s PF, superannuation and gratuity contributions, staff bonus, commission and leave encashment, and interest to banks. Paid by your return’s due date, they still count for 2026-27.",
+   "topic": "Working for yourself",
+   "kind": "Timing",
+   "done_by": "You",
+   "regime": "both",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": 0.312,
+   "deadline": {
+    "label": "31 August 2027",
+    "date": "2027-08-31"
+   },
+   "for": [
+    "Self-employed"
+   ],
+   "law": {
+    "income_tax_act_1961": "43B",
+    "income_tax_act_2025": "37",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 43B. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 37."
+   },
+   "source": {
+    "name": "Income Tax Department",
+    "url": "https://incometaxindia.gov.in/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025: section 37, deductions on actual payment, and section 29(1)(e), employees’ contributions",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    }
+   ],
+   "checked": "2026-12-22",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "List what’s unpaid at 31 March",
+     "detail": "GST, professional tax and other taxes, duties and fees; your contribution as employer to PF, superannuation, gratuity or other staff welfare funds; staff bonus and commission; leave encashment; and interest due to banks, co-operative banks and public financial institutions."
+    },
+    {
+     "title": "Pay before you file",
+     "detail": "Paid by your return’s due date (31 August 2027 with no audit, 31 October 2027 with one), it’s deducted in 2026-27. Paid later, it moves to the year you pay."
+    },
+    {
+     "title": "Pay interest, don’t roll it into a loan",
+     "detail": "Bank interest converted into a new loan, debenture or other deferred liability doesn’t count as paid."
+    }
+   ],
+   "need": [
+    "Challans and bank statements showing the dates you paid"
+   ],
+   "watch_out": [
+    "Your employees’ own PF and ESI share, deducted from their pay, has to reach the fund by that fund’s due date; the return due date doesn’t save it.",
+    "Bills of micro and small suppliers don’t get this grace: they have to be paid by 31 March (see paying small suppliers within 45 days)."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/pay-taxes-bonus-and-loan-interest-before-filing/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/pay-taxes-bonus-and-loan-interest-before-filing.md"
+  },
+  {
+   "slug": "in-house-scientific-research",
+   "name": "Your own research spending, equipment included, in full",
+   "summary": "A business doing scientific research related to its own work deducts the full cost in the year it’s spent, research equipment included but not land, instead of depreciating it, in both regimes. Research costs in the three years before the business starts count in its first year.",
+   "intro": "A business doing scientific research related to its own work deducts the full cost in the year it’s spent, research equipment included but not land, instead of depreciating it, in both regimes. Research costs in the three years before the business starts count in its first year.",
+   "topic": "Working for yourself",
+   "kind": "Deduction",
+   "done_by": "A CA",
+   "regime": "both",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": 0.312,
+   "deadline": null,
+   "for": [
+    "Self-employed",
+    "Startup founder"
+   ],
+   "law": {
+    "income_tax_act_1961": "35(1)(i), 35(1)(iv)",
+    "income_tax_act_2025": "45(1)",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was sections 35(1)(i) and 35(1)(iv). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 45(1)."
+   },
+   "source": {
+    "name": "Income Tax Department",
+    "url": "https://incometaxindia.gov.in/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025: section 45(1), (6) and (7), expenditure on scientific research; section 202(2)(a)(ix) leaves out only section 45(3)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    }
+   ],
+   "checked": "2026-12-22",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Check the research is tied to your business",
+     "detail": "Scientific research related to the business you carry on, such as developing or testing your products."
+    },
+    {
+     "title": "Keep research costs separate",
+     "detail": "Salaries of research staff, materials used in research, and research equipment, each in their own account heads."
+    },
+    {
+     "title": "Claim equipment in full",
+     "detail": "Capital spent on research, other than on land, comes off in full in the year, and that asset then gets no depreciation."
+    },
+    {
+     "title": "Count costs from before you started",
+     "detail": "Research capital spending in the three years before the business began counts in the year it begins, and so do research salaries and materials to the extent the prescribed authority certifies them."
+    }
+   ],
+   "need": [
+    "Invoices and payroll records for the research",
+    "A note of what research was done and how it relates to the business"
+   ],
+   "watch_out": [
+    "The separate deduction for an approved in-house R&D facility (section 45(2)) is only for companies.",
+    "Capital research spending larger than your profit carries forward like unabsorbed depreciation."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/in-house-scientific-research/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/in-house-scientific-research.md"
+  },
+  {
+   "slug": "preliminary-expenses-over-five-years",
+   "name": "Costs of setting up a business, written off over five years",
+   "summary": "A resident setting up a business, extending one or adding a new unit can deduct a fifth of the cost of feasibility and project reports, market surveys, engineering services and legal drafting each year for five years, within 5% of the project cost, in both regimes.",
+   "intro": "A resident setting up a business, extending one or adding a new unit can deduct a fifth of the cost of feasibility and project reports, market surveys, engineering services and legal drafting each year for five years, within 5% of the project cost, in both regimes.",
+   "topic": "Working for yourself",
+   "kind": "Deduction",
+   "done_by": "A CA",
+   "regime": "both",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": 0.312,
+   "deadline": null,
+   "for": [
+    "Self-employed",
+    "Startup founder"
+   ],
+   "law": {
+    "income_tax_act_1961": "35D",
+    "income_tax_act_2025": "44",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 35D. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 44."
+   },
+   "source": {
+    "name": "Income Tax Department",
+    "url": "https://incometaxindia.gov.in/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025: section 44, amortisation of preliminary expenses",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    },
+    {
+     "name": "Income-tax Rules, 2026: rules 27 and 28 (Forms 5 and 6)",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/en-notified-it-rules-2026-20-03-2026-pdf"
+    }
+   ],
+   "checked": "2026-12-22",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "List the qualifying costs",
+     "detail": "Feasibility and project reports, market or other surveys the business needs, engineering services, and legal fees for drafting agreements to set up or run the business."
+    },
+    {
+     "title": "Mind the 5% cap",
+     "detail": "The total that qualifies is capped at 5% of the cost of the project: the fixed assets, such as land, buildings, plant and machinery, in the books at the end of the year the business or new unit starts."
+    },
+    {
+     "title": "Get the accounts audited",
+     "detail": "Anyone other than a company or co-operative needs the accounts for the year of the spending audited by a CA by the tax audit date, with the report in Form 6 of the 2026 Rules for the first year of the claim."
+    },
+    {
+     "title": "File Form 5 and claim a fifth a year",
+     "detail": "File the statement in Form 5 one month before your return’s due date, and deduct one fifth each year for five years from the year the business or new unit starts."
+    }
+   ],
+   "need": [
+    "Invoices for the reports, surveys and legal work",
+    "The project cost from your books, and the CA’s audit report"
+   ],
+   "watch_out": [
+    "The same cost can’t also be claimed under another section.",
+    "Company formation costs, such as registration fees and share issue costs, count only for companies."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/preliminary-expenses-over-five-years/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/preliminary-expenses-over-five-years.md"
+  },
+  {
+   "slug": "biodegradable-waste-business",
+   "name": "Five tax-free years for a biodegradable waste business",
+   "summary": "Profit from collecting and processing or treating biodegradable waste to generate power, make bio-fertilisers, bio-pesticides or bio-gas, or make pellets or briquettes for fuel or organic manure is fully deducted for its first five years, in the old regime.",
+   "intro": "Profit from collecting and processing or treating biodegradable waste to generate power, make bio-fertilisers, bio-pesticides or bio-gas, or make pellets or briquettes for fuel or organic manure is fully deducted for its first five years, in the old regime.",
+   "topic": "Working for yourself",
+   "kind": "Deduction",
+   "done_by": "A CA",
+   "regime": "old",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": 0.312,
+   "deadline": null,
+   "for": [
+    "Self-employed",
+    "Startup founder",
+    "Farmer"
+   ],
+   "law": {
+    "income_tax_act_1961": "80JJA",
+    "income_tax_act_2025": "145",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 80JJA. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 145."
+   },
+   "source": {
+    "name": "Income-tax e-filing portal",
+    "url": "https://www.incometax.gov.in/iec/foportal/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025: section 145, and section 202(2)(a)(xii)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    },
+    {
+     "name": "Deductions for individuals with business income: 80JJA (e-filing portal)",
+     "url": "https://www.incometax.gov.in/iec/foportal/help/individual-business-profession"
+    }
+   ],
+   "checked": "2026-12-22",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Check the activity",
+     "detail": "Collecting and processing or treating biodegradable waste for power, bio-fertilisers, bio-pesticides or other biological agents, bio-gas, or pellets or briquettes for fuel or organic manure."
+    },
+    {
+     "title": "Count five years from the start",
+     "detail": "The whole profit of that business is deducted for five years in a row, beginning with the year it starts."
+    },
+    {
+     "title": "Keep its accounts apart",
+     "detail": "So the profit of the waste business can be shown on its own."
+    },
+    {
+     "title": "Claim it in an old-regime return",
+     "detail": "In the deductions part of the return, ITR-3 for an individual."
+    }
+   ],
+   "need": [
+    "Accounts of the waste business",
+    "Records of the waste collected and what it was turned into"
+   ],
+   "watch_out": [
+    "Old regime only.",
+    "A business that started in 2022-23 has 2026-27 as its fifth and last year."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/biodegradable-waste-business/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/biodegradable-waste-business.md"
+  },
+  {
+   "slug": "partner-salary-and-interest-from-a-firm",
+   "name": "A firm deducts partners’ pay and up to 12% interest",
+   "summary": "A partnership firm, taxed at 30%, deducts the pay of working partners and up to 12% simple interest on partners’ capital, within set limits, if the deed allows it. Partners pay tax on what the firm deducts at their own slab rates, often lower.",
+   "intro": "A partnership firm, taxed at 30%, deducts the pay of working partners and up to 12% simple interest on partners’ capital, within set limits, if the deed allows it. Partners pay tax on what the firm deducts at their own slab rates, often lower.",
+   "topic": "Working for yourself",
+   "kind": "Structure",
+   "done_by": "A CA",
+   "regime": "both",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": 0.312,
+   "deadline": null,
+   "for": [
+    "Self-employed"
+   ],
+   "law": {
+    "income_tax_act_1961": "40(b)",
+    "income_tax_act_2025": "35(e), 26(2)(g)",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 40(b). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 35(e) and 26(2)(g)."
+   },
+   "source": {
+    "name": "Income Tax Department",
+    "url": "https://incometaxindia.gov.in/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025: section 35(e), partners’ pay and interest, and section 26(2)(g)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    },
+    {
+     "name": "Finance Act, 2026: First Schedule, Part I-B, Paragraph C, firms taxed at 30%",
+     "url": "https://egazette.gov.in/WriteReadData/2026/271439.pdf"
+    }
+   ],
+   "checked": "2026-12-22",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Write it into the deed",
+     "detail": "The partnership deed must authorise the pay and the interest. Amounts for a period before the deed, or not authorised by an earlier deed, aren’t allowed."
+    },
+    {
+     "title": "Pay only working partners",
+     "detail": "Pay counts only for partners actively running the business. Interest on capital can go to any partner."
+    },
+    {
+     "title": "Stay within the limit",
+     "detail": "Total partners’ pay up to the higher of ₹3 lakh or 90% of the first ₹6 lakh of book profit, plus 60% of the rest; interest up to 12% simple a year."
+    },
+    {
+     "title": "Partners show it as business income",
+     "detail": "What the firm deducts is taxed in each partner’s return as business income."
+    }
+   ],
+   "need": [
+    "The partnership deed",
+    "The firm’s book profit for the year"
+   ],
+   "watch_out": [
+    "Pay to a partner who isn’t a working partner isn’t deductible.",
+    "Interest above 12% a year isn’t deductible in the firm."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/partner-salary-and-interest-from-a-firm/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/partner-salary-and-interest-from-a-firm.md"
+  },
+  {
+   "slug": "partners-share-of-firm-profit",
+   "name": "A partner’s share of firm profit is tax-free",
+   "summary": "A firm pays tax on its own profit, so your share of that profit as a partner, in the ratio the partnership deed sets, isn’t taxed again in your hands, in either regime.",
+   "intro": "A firm pays tax on its own profit, so your share of that profit as a partner, in the ratio the partnership deed sets, isn’t taxed again in your hands, in either regime.",
+   "topic": "Working for yourself",
+   "kind": "Tax-free income",
+   "done_by": "You",
+   "regime": "both",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": 0.312,
+   "deadline": null,
+   "for": [
+    "Self-employed"
+   ],
+   "law": {
+    "income_tax_act_1961": "10(2A)",
+    "income_tax_act_2025": "11, Sch. III",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 10(2A). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 11 and Schedule III."
+   },
+   "source": {
+    "name": "Income Tax Department",
+    "url": "https://incometaxindia.gov.in/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025: Schedule III, serial 2",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    }
+   ],
+   "checked": "2026-12-22",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Check the firm is taxed as a firm",
+     "detail": "It files its own return and pays tax on its profit."
+    },
+    {
+     "title": "Take the share the deed sets",
+     "detail": "The exemption covers your share in the profit-sharing ratio of the partnership deed."
+    },
+    {
+     "title": "Show it as exempt",
+     "detail": "Report the share as exempt income in your return; pay and interest from the firm are taxed separately as business income."
+    }
+   ],
+   "need": [
+    "The partnership deed",
+    "The firm’s statement of your share"
+   ],
+   "watch_out": [
+    "Pay, commission and interest from the firm aren’t part of the tax-free share."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/partners-share-of-firm-profit/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/partners-share-of-firm-profit.md"
   },
   {
    "slug": "lower-tds-certificate",
@@ -11547,6 +12333,322 @@
    ],
    "url": "https://manishpolidas.github.io/taxbachat/scholarships/",
    "markdown": "https://manishpolidas.github.io/taxbachat/scholarships.md"
+  },
+  {
+   "slug": "tea-coffee-and-rubber-growers",
+   "name": "Tea, coffee and rubber growers: only part of the income is taxed",
+   "summary": "If you grow and process your own tea, coffee or rubber, only part of the income from selling it is taxed as business income: 40% for tea, 25% for coffee grown and cured (40% if also roasted and ground) and 35% for rubber. The rest is tax-free agricultural income.",
+   "intro": "If you grow and process your own tea, coffee or rubber, only part of the income from selling it is taxed as business income: 40% for tea, 25% for coffee grown and cured (40% if also roasted and ground) and 35% for rubber. The rest is tax-free agricultural income.",
+   "topic": "Special cases",
+   "kind": "Tax-free income",
+   "done_by": "A CA",
+   "regime": "both",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": 0.312,
+   "deadline": null,
+   "for": [
+    "Farmer",
+    "Self-employed"
+   ],
+   "law": {
+    "income_tax_act_1961": "Rule 7A, Rule 7B, Rule 8",
+    "income_tax_act_2025": "Rule 271",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 and its rules it was Rule 7A, Rule 7B and Rule 8. Under the Income-tax Act, 2025 and its rules, which apply from 1 April 2026, it is Rule 271."
+   },
+   "source": {
+    "name": "Income Tax Department",
+    "url": "https://incometaxindia.gov.in/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Rules, 2026: rules 270 and 271, income partly agricultural and partly from business",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/en-notified-it-rules-2026-20-03-2026-pdf"
+    },
+    {
+     "name": "Income-tax Act, 2025: Schedule II, serial 1, agricultural income",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    }
+   ],
+   "checked": "2026-12-22",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Check what you sell",
+     "detail": "Tea grown and manufactured by you; coffee grown and cured by you, or also roasted and ground; or latex, crepe or block rubber made from your own plants."
+    },
+    {
+     "title": "Work out the income as business income",
+     "detail": "Compute the whole income as if it were from business, then take the taxed share: 40% for tea, 25% or 40% for coffee, 35% for rubber."
+    },
+    {
+     "title": "Count replanting costs",
+     "detail": "The cost of replacing bushes or plants that died or became useless, in an area already planted and not abandoned, is allowed in working out that income."
+    },
+    {
+     "title": "Report the rest as agricultural income",
+     "detail": "The other 60% to 75% goes in your return as agricultural income: not taxed, though above ₹5,000 it can raise the rate on your other income."
+    }
+   ],
+   "need": [
+    "Accounts of the estate and the factory",
+    "Sale records for the tea, coffee or rubber"
+   ],
+   "watch_out": [
+    "Leaf, beans or latex bought from other growers aren’t covered: income from processing them is all business income.",
+    "For other crops you process yourself, such as sugarcane you crush, the market value of your own produce comes off the business income instead (rule 270)."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/tea-coffee-and-rubber-growers/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/tea-coffee-and-rubber-growers.md"
+  },
+  {
+   "slug": "tea-coffee-and-rubber-development-account",
+   "name": "Tea, coffee and rubber growers: deposit up to 40% of profit",
+   "summary": "If you grow and manufacture tea, coffee or rubber in India, what you deposit in a special account with NABARD or the Board’s deposit scheme comes off your business profit, up to 40% of it, in the old regime. The money has to be used as the scheme allows.",
+   "intro": "If you grow and manufacture tea, coffee or rubber in India, what you deposit in a special account with NABARD or the Board’s deposit scheme comes off your business profit, up to 40% of it, in the old regime. The money has to be used as the scheme allows.",
+   "topic": "Special cases",
+   "kind": "Deduction",
+   "done_by": "A CA",
+   "regime": "old",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": 0.312,
+   "deadline": null,
+   "for": [
+    "Farmer",
+    "Self-employed"
+   ],
+   "law": {
+    "income_tax_act_1961": "33AB",
+    "income_tax_act_2025": "48, Sch. IX",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 33AB. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 48 and Schedule IX."
+   },
+   "source": {
+    "name": "Income Tax Department",
+    "url": "https://incometaxindia.gov.in/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025: section 48 and Schedule IX, and section 202(2)(a)(vii)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    },
+    {
+     "name": "Income-tax Rules, 2026: rule 290 (Form 182)",
+     "url": "https://www.incometaxindia.gov.in/documents/d/guest/en-notified-it-rules-2026-20-03-2026-pdf"
+    }
+   ],
+   "checked": "2026-12-22",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Deposit in time",
+     "detail": "Within six months of the year’s end or by your return’s due date, whichever is earlier: for 2026-27, by 30 September 2027 at the latest."
+    },
+    {
+     "title": "Deduct the smaller amount",
+     "detail": "The deposit, or 40% of the profit of the business before this deduction."
+    },
+    {
+     "title": "Get the accounts audited",
+     "detail": "By a CA, with the report in Form 182 of the 2026 Rules, by the tax audit date."
+    },
+    {
+     "title": "Use the money as the scheme says",
+     "detail": "Withdraw only for the scheme’s purposes, or on closing the business, death, partition of an HUF, dissolution of a firm or liquidation."
+    }
+   ],
+   "need": [
+    "Deposit receipts",
+    "The CA’s audit report in Form 182"
+   ],
+   "watch_out": [
+    "Old regime only.",
+    "Money spent on what the scheme bars, such as office appliances or machinery for an office or a home, or released and not used within the year, is taxed as profit that year.",
+    "A firm’s deduction can’t be claimed again by its partners."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/tea-coffee-and-rubber-development-account/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/tea-coffee-and-rubber-development-account.md"
+  },
+  {
+   "slug": "plantation-replanting-subsidy",
+   "name": "Replanting subsidy for tea, coffee, rubber and cardamom is tax-free",
+   "summary": "A subsidy from the Tea, Coffee or Rubber Board, or the Spices Board for cardamom, under a notified scheme to replant or replace bushes and plants, or to rejuvenate or consolidate plantation land, isn’t taxed, in either regime.",
+   "intro": "A subsidy from the Tea, Coffee or Rubber Board, or the Spices Board for cardamom, under a notified scheme to replant or replace bushes and plants, or to rejuvenate or consolidate plantation land, isn’t taxed, in either regime.",
+   "topic": "Special cases",
+   "kind": "Tax-free income",
+   "done_by": "You",
+   "regime": "both",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": 0.312,
+   "deadline": null,
+   "for": [
+    "Farmer",
+    "Self-employed"
+   ],
+   "law": {
+    "income_tax_act_1961": "10(30), 10(31)",
+    "income_tax_act_2025": "11, Sch. III",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was sections 10(30) and 10(31). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 11 and Schedule III."
+   },
+   "source": {
+    "name": "Income Tax Department",
+    "url": "https://incometaxindia.gov.in/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025: Schedule III, serial 21 and Note 5",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    }
+   ],
+   "checked": "2026-12-22",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Check the scheme",
+     "detail": "It must be a scheme the central government has notified, for replanting, replacement, rejuvenation or consolidation."
+    },
+    {
+     "title": "Get the Board’s certificate",
+     "detail": "A certificate from the Board of the amount paid to you in the year."
+    },
+    {
+     "title": "File it with your return",
+     "detail": "Give the certificate to the Assessing Officer with your return, or within the further time the officer allows."
+    }
+   ],
+   "need": [
+    "The Board’s certificate of the subsidy paid"
+   ],
+   "watch_out": [
+    "Other grants and subsidies aren’t covered by this."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/plantation-replanting-subsidy/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/plantation-replanting-subsidy.md"
+  },
+  {
+   "slug": "government-awards-and-rewards",
+   "name": "Awards set up or approved by the government are tax-free",
+   "summary": "Money or a prize in kind from an award the central or a state government instituted in the public interest, or another body’s award the central government has approved, is tax-free in both regimes. So is a government reward for a purpose it has approved.",
+   "intro": "Money or a prize in kind from an award the central or a state government instituted in the public interest, or another body’s award the central government has approved, is tax-free in both regimes. So is a government reward for a purpose it has approved.",
+   "topic": "Special cases",
+   "kind": "Tax-free income",
+   "done_by": "You",
+   "regime": "both",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": 0.312,
+   "deadline": null,
+   "for": [
+    "Salaried",
+    "First job",
+    "Government job"
+   ],
+   "law": {
+    "income_tax_act_1961": "10(17A)",
+    "income_tax_act_2025": "11, Sch. II",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 10(17A). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 11 and Schedule II."
+   },
+   "source": {
+    "name": "Income Tax Department",
+    "url": "https://incometaxindia.gov.in/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025: Schedule II, serial 10",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    }
+   ],
+   "checked": "2026-12-22",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Check who set up the award",
+     "detail": "The central or a state government, in the public interest, or a body whose award the central government has approved for this."
+    },
+    {
+     "title": "Keep the award letter",
+     "detail": "The citation and the letter or record of payment."
+    },
+    {
+     "title": "Show it as exempt",
+     "detail": "Report it as exempt income in your return."
+    }
+   ],
+   "need": [
+    "The award letter and payment record"
+   ],
+   "watch_out": [
+    "A prize from a private body or contest is taxed unless the central government has approved that award."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/government-awards-and-rewards/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/government-awards-and-rewards.md"
+  },
+  {
+   "slug": "mp-and-mla-allowances",
+   "name": "Daily and constituency allowances of MPs and MLAs",
+   "summary": "The daily allowance of Members of Parliament and of state legislatures, and of their committees, is tax-free in the old regime, as are MPs’ constituency allowance and MLAs’ constituency allowance under state law.",
+   "intro": "The daily allowance of Members of Parliament and of state legislatures, and of their committees, is tax-free in the old regime, as are MPs’ constituency allowance and MLAs’ constituency allowance under state law.",
+   "topic": "Special cases",
+   "kind": "Tax-free income",
+   "done_by": "You",
+   "regime": "old",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": 0.312,
+   "deadline": null,
+   "for": [
+    "Government job"
+   ],
+   "law": {
+    "income_tax_act_1961": "10(17)",
+    "income_tax_act_2025": "11, Sch. III",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 10(17). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 11 and Schedule III."
+   },
+   "source": {
+    "name": "Income Tax Department",
+    "url": "https://incometaxindia.gov.in/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025: Schedule III, serials 5 to 7, and section 202(2)(a)(i)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    }
+   ],
+   "checked": "2026-12-22",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Check which allowances are covered",
+     "detail": "Daily allowance for membership of Parliament, a state legislature or any of their committees; MPs’ constituency allowance under the Members of Parliament (Constituency Allowance) Rules, 1986; and MLAs’ constituency allowance under state law."
+    },
+    {
+     "title": "Choose the old regime",
+     "detail": "The new regime, section 202, leaves these exemptions out."
+    },
+    {
+     "title": "Show them as exempt",
+     "detail": "Report them as exempt income in your return."
+    }
+   ],
+   "need": [
+    "Statements of allowances from the Parliament or legislature secretariat"
+   ],
+   "watch_out": [
+    "Old regime only: in the new regime these allowances are taxed."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/mp-and-mla-allowances/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/mp-and-mla-allowances.md"
   },
   {
    "slug": "medical-reimbursement-15000",

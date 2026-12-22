@@ -39,7 +39,7 @@
       "Health insurance, 80D (you and family)": Math.min(v.d80, age >= 60 ? L.d80Senior : L.d80),
       "Health insurance, 80D (parents)": Math.min(v.d80p || 0, st.parsen === "yes" ? L.d80Senior : L.d80),
       "Leave travel allowance": v.lta || 0,
-      "Home loan interest": Math.min(v.home, 200000),
+      "Home loan interest": Math.min(v.home, L.home24b),
       "Education loan, 80E": v.e80,
       "Donations, 80G": v.g80,
       "Other deductions": v.oth,
@@ -180,7 +180,7 @@
     if (id === "c80" || id === "combo") want.c80 = Math.max(v.c80, L.c80);
     if (id === "nps" || id === "combo") want.nps1b = Math.max(v.nps1b, L.nps1b);
     if (id === "d80" || id === "combo") want.d80 = Math.max(v.d80, d80Lim);
-    if (id === "home") want.home = Math.max(v.home, 200000);
+    if (id === "home") want.home = Math.max(v.home, L.home24b);
     if (id === "enps") want.enps = Math.max(v.enps, Math.round(basic * 0.14));
     var lines = [];
     Object.keys(want).forEach(function (f) { if (want[f] !== v[f]) { w[f] = want[f]; lines.push([WI_LABEL[f] || f, v[f], want[f]]); } });

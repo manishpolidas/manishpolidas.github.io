@@ -136,6 +136,18 @@
         if (res && !elig) notes.push("Indexation is only for property acquired before 23 July 2024.");
       }
       out.n.tax = tax;
+      // The "Advance tax on the gain" link takes this sale to the advance tax page (tax year TB.tax.YEAR only), with the
+      // gain in the box for the rate used here: 20% with indexation when that wins, 12.5% otherwise, slab income if
+      // short-term. Your other figures go with it; the buyer's TDS goes in as TDS.
+      if (year === TB.tax.YEAR) {
+        var q = { how: "inc", regime: base.regime, res: res ? "res" : "nr", salary: base.salary, other: base.other, tds: tds };
+        if (v.age > 0) q.age = v.age;
+        if (base.regime === "old" && base.dedOld) q.ded = base.dedOld;
+        if (!lt) q.other = base.other + Math.max(0, gain);
+        else q[useIdx ? "ltcg112idx" : "ltcg112"] = Math.max(0, useG);
+        out.adv = Object.keys(q).filter(function (k) { return q[k] !== "" && q[k] != null && q[k] !== 0; })
+          .map(function (k) { return k + "=" + encodeURIComponent(typeof q[k] === "number" ? Math.round(q[k]) : q[k]); }).join("&");
+      }
       var pay = tax - tds;
       out.n.pay = pay;
       if (tds) rows.push(["Less TDS the buyer deducted", -tds]);
@@ -151,6 +163,13 @@
       out.share = "Tax on my property sale: " + M(tax) + ".";
       return out;
     }
+  };
+  // Point "Advance tax on the gain" at the advance tax page with this sale filled in (out.adv), or back to the plain page.
+  cfg.render = function (r) {
+    var a = document.querySelector('#tnext a[href$="/advance-tax-calculator/"], #tnext a[data-href0]');
+    if (!a) return;
+    if (!a.hasAttribute("data-href0")) a.setAttribute("data-href0", a.getAttribute("href"));
+    a.setAttribute("href", a.getAttribute("data-href0") + (r && !r.empty && r.adv ? "?" + r.adv : ""));
   };
   var calc0 = cfg.calc;
   cfg.calc = function (v) { return addCsv(calc0(v)); };

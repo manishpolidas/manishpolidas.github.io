@@ -11,7 +11,7 @@
   // Heads each loss may reduce: [this year's loss, brought-forward loss]
   var CUR = { hp: ["hp"], biz: ["biz", "spec", "hp", "oth", "stcg", "ltcg"], spec: ["spec"], stcl: ["stcg", "ltcg"], ltcl: ["ltcg"] };
   var BF = { hp: ["hp"], biz: ["biz", "spec"], spec: ["spec"], stcl: ["stcg", "ltcg"], ltcl: ["ltcg"] };
-  var HP_OTHER = ["sal", "oth", "biz", "spec", "stcg", "ltcg"], HP_CAP = 200000;
+  var HP_OTHER = ["sal", "oth", "biz", "spec", "stcg", "ltcg"];
 
   function num(x) { if (typeof x === "number") return isFinite(x) ? x : 0; var n = TB.tax && TB.tax.parse ? TB.tax.parse(String(x == null ? "" : x)) : parseFloat(String(x).replace(/[^\d.]/g, "")); return isFinite(n) ? n : 0; }
   function y0(s) { var m = /^(\d{4})-(\d{2})$/.exec(String(s || "")); return m ? +m[1] : null; }
@@ -36,7 +36,7 @@
     }
     var cur = items.filter(function (it) { return it.y === cy; }), bf = items.filter(function (it) { return it.y < cy; }).sort(function (a, b) { return a.y - b.y || a.i - b.i; });
     items.filter(function (it) { return it.y > cy; }).forEach(function (it) { it.status = "future"; it.left = 0; it.note = "After the current year; left out."; });
-    var cap = { v: HP_CAP };
+    var cap = { v: TB.tax.L.hpLoss };
     cur.forEach(function (it) { take(it, CUR[it.typ]); if (it.typ === "hp" && old) take(it, HP_OTHER, cap); });
     bf.forEach(function (it) {
       if (cy > y0(it.last)) { it.status = "expired"; it.lost = it.left; it.left = 0; it.note = "Expired: the last year to use it was " + it.last + "."; return; }

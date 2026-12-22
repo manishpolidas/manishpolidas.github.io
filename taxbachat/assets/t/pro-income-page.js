@@ -3,7 +3,7 @@
 (function () {
   var T = TB.T, M = T.money, P = TB.pro, F = P.income;
   var NUM = ["ctc", "basic", "hra", "epfEr", "enps", "gratuity", "epf", "rent", "age", "d80self", "d80par", "c80", "nps1b", "homeInt", "homePrin",
-    "oiSav", "oiFd", "oiFdTds", "oiDiv", "oiDivTds", "oiRent", "oiMuni", "oiRentInt", "oiEqSt", "oiEqLt", "oiEqUnreal", "oiHoldGain", "oiOtherSt", "oiOtherLt",
+    "oiSav", "oiFd", "oiFdTds", "oiDiv", "oiDivTds", "oiRent", "oiMuni", "oiRentInt", "oiEqSt", "oiEqLt", "oiEqUnreal", "oiHoldGain", "oiOtherSt", "oiOtherLt", "oiOtherLtIdx",
     "oiStLoss", "oiLtLoss", "oiLossBook", "oiEsopPerq", "oiEsopGain", "oiFee", "oiFeeCost", "oiFeeTds", "oiVda", "oiVdaLoss", "oiVdaTds"];
   var STR = ["city", "regime", "oiEsopKind", "oiFeeProf", "oiLossKind", "oiHoldBuy", "oiHoldSell"], BOOL = ["parSenior", "oiEsopIn"];
   var SHARED = NUM.concat(STR, BOOL);
@@ -46,7 +46,7 @@
     dividend: "Slab rates, on top of your salary.",
     rent: "Rent less municipal tax, less 30%, less loan interest, at slab rates.",
     eq: "Short-term " + pc(SP.stcg111a) + "; long-term " + pc(SP.ltcg112a) + " above " + EXL + " a year.",
-    othg: "Long-term " + pc(SP.ltcg112) + "; short-term and debt funds bought after 1 April 2023 at slab rates.",
+    othg: "Long-term " + pc(SP.ltcg112) + ", or " + pc(SP.ltcg112idx) + " with indexation on land or buildings bought before 23 July 2024; short-term and debt funds bought after 1 April 2023 at slab rates.",
     loss: "Short-term loss sets off any gain; long-term loss only long-term gains.",
     perq: "Salary: slab rates, usually already in Form 16.",
     esop: "A capital gain: the bucket depends on listed or foreign and how long held.",

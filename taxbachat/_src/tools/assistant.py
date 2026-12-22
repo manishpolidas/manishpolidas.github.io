@@ -1216,6 +1216,20 @@ Q("patent-carbon-10", "biz", "Are patent royalty and carbon credits taxed at 10%
   kw="patent royalty 10 percent carbon credit 115bbf 115bbg section 194", s=["itd"])
 # ---- END business-computation block
 
+# ---- BEGIN round-60 business-structure
+Q("business-structure", "biz", "Should I run my business as a sole proprietor, a partnership or LLP, or a private limited company?",
+  "On tax alone it depends on the profit and how you take it out. A sole proprietor pays slab rates on the whole profit. A firm or LLP "
+  "pays 30% on what is left after working partners’ pay and up to 12% interest on capital, which partners pay tax on at their own slab "
+  "rates; their share of the profit is tax-free. A company pays 22% (section 200, the old 115BAA) or 25% plus surcharge and cess, but "
+  "salary and dividends you take out are taxed again at your rate. Audit, filings and liability are not tax and often decide it.",
+  br=["partner-salary-and-interest-from-a-firm", "partners-share-of-firm-profit", "presumptive-tax-for-small-business"],
+  tl=["business-structure-tax-comparison", "partner-remuneration-calculator", "presumptive-tax-calculator"],
+  alt=["sole proprietor vs private limited", "llp vs private limited company tax", "partnership vs company which is better for tax",
+       "proprietorship or llp", "should i form a company to save tax", "pvt ltd company tax saving", "company banau ya llp",
+       "director salary or dividend", "business structure tax comparison", "115baa company tax"],
+  kw="sole proprietor proprietorship partnership firm llp company private limited pvt structure 22% 115baa section 200 dividend director", s=["itd"])
+# ---- END round-60 business-structure
+
 # ---- calculators no answer named before (added December 2026). Wording and figures are from each calculator's own page.
 Q("vehicle-loan", "misc", "How much car or bike loan can I get, and what will the EMI be?",
   "A loan for a vehicle you use personally gives no tax deduction, so this is about cash. The EMI depends on the on-road price less your "

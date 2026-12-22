@@ -967,6 +967,10 @@ def build_home():
     if MYTHS:
         def my(m):
             src = f"<i>{E(m['law'])}</i>"
+            # BEGIN round-60 business-structure: a myth may link to the calculator that works it out (m["tool"]).
+            if m.get("tool"):
+                src += f' <a class="lnk" href="{C.BASE}{m["tool"]}/">Compare the tax</a>'
+            # END round-60 business-structure
             return f'<div class="my">{X_MARK}<div><b>{E(m["claim"])}</b><span>{E(m["truth"])}</span>{src}</div></div>'
         first, rest = MYTHS[:6], MYTHS[6:]
         more = f'<details><summary>Show all {len(MYTHS)}</summary>{"".join(my(m) for m in rest)}</details>' if rest else ""

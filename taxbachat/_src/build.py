@@ -746,9 +746,11 @@ def page(rel, title, desc, body, scripts=(), ld=None, lang="en-IN", head="", kin
     write(rel + ("index.html" if rel == "" or rel.endswith("/") else ""), doc)
     if not rel.startswith("embed/") and not rel.startswith("offline/"):  # embeddable widgets are noindex and stay out of the sitemap
         SITEMAP.append((url, modified))
+        PAGE_INFO[url] = (title, desc)
 
 
 SITEMAP = []
+PAGE_INFO = {}  # url -> (title, description) of every page in the sitemap; llms.txt lists those it has no other line for
 
 
 def write(rel, text):
@@ -1421,7 +1423,13 @@ def build_deadlines():
         body = (f'<main class="w"><article class="bp">{crumb((None, "Deadlines"), (None, D["long"] if D["iso"] else D["label"]))}'
                 f'<h1>{nw(D["title"])}</h1>{count}<p class="lede">{E(lede)}</p>{year_end_note({"dl": key, "ended": False}) if key == "mar31" else ""}{ye_link(key)}{acts}{groups or "<p class=none>None right now.</p>"}'
                 f'<section class="sp"><h2>The other deadlines</h2><div class="hl">{others}</div></section></article></main>')
-        page(f"deadlines/{D['slug']}/", f"{D['title']} ({C.TAX_YEAR}) | {C.SITE_NAME}", lede, body)
+        desc = lede[:-1] + f", tax year {C.TAX_YEAR}"  # the description names the first breaks, as many as fit
+        for i, b in enumerate(items):
+            nxt = desc + ((": " if len(items) == 1 else ". Among them: ") if i == 0 else "; ") + b["name"]
+            if len(nxt) > 155:
+                break
+            desc = nxt
+        page(f"deadlines/{D['slug']}/", f"{D['title']} ({C.TAX_YEAR}) | {C.SITE_NAME}", desc + ".", body)
 
 
 def count_words(items):
@@ -1843,6 +1851,11 @@ def build_files():
     if EXTRA_PAGES:
         L += ["", "## Other pages", ""]
         L += [f"- [{pg['title']}]({C.SITE}/{pg['rel']}): {pg['desc']}" for pg in EXTRA_PAGES]
+    listed = set(re.findall(r"\]\((\S+?)\)", "\n".join(L))) | {b["abs"] for b in BR} | {C.SITE + "/"}
+    hubs = [(u, t, d) for u, (t, d) in PAGE_INFO.items() if u not in listed]
+    if hubs:
+        L += ["", "## Lists and hubs", "", "Breaks grouped by topic, by who you are, by deadline and by state, and the calculator groups.", ""]
+        L += [f"- [{re.sub(r' [|] ' + re.escape(C.SITE_NAME) + '$', '', t)}]({u}): {d}" for u, t, d in sorted(hubs)]
     write("llms.txt", "\n".join(L) + "\n")
 
 
@@ -2368,7 +2381,8 @@ def build_tool(t):
         f'<div class="calc{lay}"{rbar_attr(t.get("rbar"))}>{form}{out}</div>'
         f'<div class="prose tprose">{secs}</div>{rel_html}{near_html}{srcs}</article></main>{data}'
     )
-    title = t.get("title") or f'{t["name"]}, {C.TAX_YEAR} | {C.SITE_NAME}'
+    title = t.get("title") or (f'{t["name"]} ({C.TAX_YEAR}) | {C.SITE_NAME}' if t["name"].endswith("?")  # not "taxable?, 2026-27"
+                               else f'{t["name"]}, {C.TAX_YEAR} | {C.SITE_NAME}')
     scripts = rbar_scripts(t.get("rbar")) + ("tax.js", "tools.js") + tuple(t.get("scripts", ())) + (t["script"],)
     page(f'{t["slug"]}/', title, t.get("desc") or t["blurb"], body, scripts=scripts, kind="tool", modified=t["verified"],
          head=HIU.alts(t["slug"]) if t["slug"] in HIU.SLUGS else "")

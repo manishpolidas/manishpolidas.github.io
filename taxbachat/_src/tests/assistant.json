@@ -715,6 +715,22 @@
    "eval": "A(\"capital expenditure deduction for a cold storage\",{\"intent\": \"qa\", \"qa\": \"capital-spending-35ad\"})"
   },
   {
+   "name": "Co-operative society guide: cooperative-society-80p, its own question",
+   "eval": "A(\"Can a co-operative society deduct its profit?\",{\"intent\": \"qa\", \"qa\": \"cooperative-society-80p\", \"br\": [\"co-operative-society-deduction\"]})"
+  },
+  {
+   "name": "Co-operative society guide: cooperative-society-80p, paraphrase: 80P deduction",
+   "eval": "A(\"80P deduction\",{\"intent\": \"qa\", \"qa\": \"cooperative-society-80p\"})"
+  },
+  {
+   "name": "Co-operative society guide: cooperative-society-80p, paraphrase: is a milk cooperative society taxable",
+   "eval": "A(\"is a milk cooperative society taxable\",{\"intent\": \"qa\", \"qa\": \"cooperative-society-80p\"})"
+  },
+  {
+   "name": "Co-operative society guide: cooperative-society-80p, paraphrase: credit society tax exemption",
+   "eval": "A(\"credit society tax exemption\",{\"intent\": \"qa\", \"qa\": \"cooperative-society-80p\"})"
+  },
+  {
    "name": "Break index: loaded from ask-index.js (window.TB_ASK_INDEX), not the page data, with every break",
    "eval": "(function(){var ix=window.TB_ASK_INDEX;if(!ix||!ix.breaks||!ix.lk)return 'no TB_ASK_INDEX';if(JSON.parse(document.getElementById('tb-data').textContent).breaks)return 'breaks still in page data';if(TB.ask.data.breaks.length!==ix.breaks.length||TB.ask.data.breaks.length<190)return 'breaks '+TB.ask.data.breaks.length;return TB.ask.answer('superannuation fund payout').breaks.some(function(b){return b.slug==='superannuation-fund-payouts'})||'search misses a break'})()"
   }

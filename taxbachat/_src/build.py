@@ -1241,6 +1241,7 @@ GUIDE_CALC_SKIP = {
     "preliminary-expenses-over-five-years": "business: broad",
     "biodegradable-waste-business": "business: broad",
     "partners-share-of-firm-profit": "no firm calculator",
+    "co-operative-society-deduction": "society-level; no calculator",
     "shift-a-factory-out-of-a-city": "capital gains: the exemption tool covers houses and farmland, not factories",
     "factory-land-taken-by-the-government": "capital gains: the exemption tool covers houses and farmland, not factories",
     "tea-coffee-and-rubber-growers": "no agricultural income calculator",
@@ -1283,6 +1284,7 @@ GUIDE_RELATED = {
     "biodegradable-waste-business": [
         "business-expense-calculator", "presumptive-tax-calculator", "income-tax-calculator"],
     "partners-share-of-firm-profit": ["which-itr-form", "income-heads-finder", "income-tax-calculator"],
+    "co-operative-society-deduction": ["which-itr-form", "tax-audit-checker", "income-heads-finder"],
     "shift-a-factory-out-of-a-city": [
         "capital-gains-exemption-calculator", "property-capital-gains-calculator", "advance-tax-calculator"],
     "factory-land-taken-by-the-government": [

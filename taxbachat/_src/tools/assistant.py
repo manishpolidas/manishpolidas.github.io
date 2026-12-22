@@ -1060,6 +1060,14 @@ Q("factory-waste-awards", "misc", "Are a government award, factory relocation ga
   alt=["award money taxable", "prize from government tax free", "10(17a)", "54d", "54g", "compulsory acquisition factory", "80jja",
        "biodegradable waste deduction"], kw="award prize reward government factory acquisition relocation urban sez biodegradable waste bio-gas", s=["itd"])
 
+Q("cooperative-society-80p", "biz", "Can a co-operative society deduct its profit?",
+  "Yes, a co-operative society, not its members, deducts all its profit from credit to members, a cottage industry, marketing members’ "
+  "crops, fishing or supplying members’ milk, plus interest from other co-operatives and godown rent (80P, now section 149). Profit from "
+  "other activities comes off up to ₹1 lakh for a consumers’ society or ₹50,000 for others. Lost if the society opts for the 22% or 15% rate.",
+  br=["co-operative-society-deduction"], tl=["which-itr-form"],
+  alt=["80p", "80p deduction", "section 149 co-operative", "cooperative society deduction", "co-op society income tax",
+       "credit society tax exemption", "milk society tax", "dairy cooperative income tax"],
+  kw="80p co-operative cooperative coop society credit dairy milk fishing godown warehouse consumers primary agricultural pacs", s=["itd"])
 
 def _curly(x):
     if isinstance(x, str):

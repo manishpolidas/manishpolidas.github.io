@@ -38,10 +38,10 @@
 //     the basic exemption.
 //   - the guides' "most it saves" figures (₹6,50,000 for 54EC, ₹1.3 crore for 54) are the cap × 13% (12.5% plus cess),
 //     without surcharge, as their basis line says; only the caps behind them are checked.
-// Cost Inflation Index: held in three places, not one. TB.prop.CII in static/t/prop-lib.js (the sums on the property,
-// gold and exemption pages), the CII list in static/t/goal-inflation.js (the inflation calculator's sums and the table
-// tools/goals.py prints), and cii_rows in tools/property.py (the table printed on the property page). This test checks
-// the three agree year by year.
+// Cost Inflation Index: one copy, TB.CII in static/t/cii.js. prop-lib.js (TB.prop.CII, the property, gold and
+// exemption pages) and goal-inflation.js (the inflation calculator) read it in the browser; tools/property.py and
+// tools/goals.py print their tables from it through taxjs.cii(). This test checks the calculators and both printed
+// tables follow TB.CII year by year, and that no second copy of the table has crept back into static/, tools/ or data/.
 // Known bugs are reported as SKIP with a FIXME and don't fail the run (pattern of tests/cg_crosscheck.js); once fixed,
 // the test says so and the FIXME entry should be removed.
 //   node taxbachat/_src/tests/property_cg_crosscheck.js [-v]     (build first)
@@ -128,7 +128,7 @@ const fyName = (y) => y + "-" + String(y + 1).slice(2);
     const p = await open("property-capital-gains-calculator/");
     K = await p.evaluate(() => {
       const r = {}; TB.tax.SPECIAL.forEach((s) => { r[s.key] = s.rate; });
-      return { flat: r.ltcg112, idx: r.ltcg112idx, cess: TB.tax.L.cess, CII: TB.prop.CII, LATEST: TB.prop.LATEST,
+      return { flat: r.ltcg112, idx: r.ltcg112idx, cess: TB.tax.L.cess, CII: TB.CII, LATEST: TB.CII_LATEST, propSame: TB.prop.CII === TB.CII && TB.prop.LATEST === TB.CII_LATEST,
         upto: TB.tax.rebateFor(TB.tax.YEAR).upto, std: TB.tax.L.stdNew, basic: TB.tax.slabsFor("new", 35, true, TB.tax.YEAR)[0].to };
     });
     await p.close();
@@ -465,7 +465,7 @@ const fyName = (y) => y + "-" + String(y + 1).slice(2);
     await p.close();
   }
 
-  // ---- 7. inflation calculator: indexed cost, the two gains and the lower option; and the CII in all three copies
+  // ---- 7. inflation calculator: indexed cost, the two gains and the lower option; and every page follows cii.js
   let ciiInf = {};
   {
     const rel = "inflation-calculator/", p = await open(rel);
@@ -483,27 +483,38 @@ const fyName = (y) => y + "-" + String(y + 1).slice(2);
           ", " + inr(w) + " with cess; property page " + m.method + ", " + inr(m.tax));
       }
     });
-    ciiInf = await p.evaluate(() => {
-      const out = {}; for (let y = 2001; y <= 2026; y++) {
+    ciiInf = await p.evaluate((last) => {
+      const out = {}; for (let y = 2001; y <= last; y++) {
         const a = y + "-" + String(y + 1).slice(2), r = __R("inflation-calculator", { mode: "past", src: "cii", pamt: 100, ifrom: a, ito: a });
         out[a] = r.empty ? null : +(r.rows.find((x) => x && /^Index in/.test(x[0])) || [])[1];
       }
       return { calc: out, page: __CIITABLE() };
-    });
+    }, K.LATEST);
     await p.close();
   }
   {
     const years = Object.keys(K.CII).map(Number);
-    check("CII years|TB.prop.CII", years[0] === 2001 && years[years.length - 1] === K.LATEST && years.length === K.LATEST - 2000,
-      "TB.prop.CII runs " + years[0] + " to " + years[years.length - 1] + " (" + years.length + " years), TB.prop.LATEST is " + K.LATEST);
+    check("CII years|TB.CII", years[0] === 2001 && years[years.length - 1] === K.LATEST && years.length === K.LATEST - 2000,
+      "TB.CII runs " + years[0] + " to " + years[years.length - 1] + " (" + years.length + " years), TB.CII_LATEST is " + K.LATEST);
+    check("CII read from cii.js|prop-lib.js", K.propSame, "TB.prop.CII / TB.prop.LATEST are not TB.CII / TB.CII_LATEST");
     const diffs = [], printed = [];
     years.forEach((y) => {
       const a = fyName(y), w = K.CII[y];
-      if (ciiInf.calc[a] !== w) diffs.push(a + ": inflation calculator " + ciiInf.calc[a] + ", TB.prop.CII " + w);
-      if (a in ciiInf.page && ciiInf.page[a] !== w) diffs.push(a + ": inflation page table " + ciiInf.page[a] + ", TB.prop.CII " + w);
-      if (a in tableCII) { printed.push(a); if (tableCII[a] !== w) diffs.push(a + ": property page table " + tableCII[a] + ", TB.prop.CII " + w); }
+      if (ciiInf.calc[a] !== w) diffs.push(a + ": inflation calculator " + ciiInf.calc[a] + ", TB.CII " + w);
+      if (a in ciiInf.page && ciiInf.page[a] !== w) diffs.push(a + ": inflation page table " + ciiInf.page[a] + ", TB.CII " + w);
+      if (a in tableCII) { printed.push(a); if (tableCII[a] !== w) diffs.push(a + ": property page table " + tableCII[a] + ", TB.CII " + w); }
     });
-    check("CII identical|prop-lib.js, goal-inflation.js, tools/property.py", !diffs.length, diffs.join("; "));
+    check("CII follows cii.js|goal-inflation.js, tools/property.py, tools/goals.py", !diffs.length, diffs.join("; "));
+    // No second copy: a table entry for the latest year ("2026-27", 384 or 2026: 384) outside cii.js.
+    const la = fyName(K.LATEST), lv = K.CII[K.LATEST], copies = [];
+    const entry = new RegExp("[\"']" + la + "[\"']\\s*,\\s*[\"']?" + lv + "\\b|\\b" + K.LATEST + "\\s*:\\s*" + lv + "\\b");
+    const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).forEach((e) => {
+      const f = path.join(d, e.name);
+      if (e.isDirectory()) walk(f);
+      else if (/\.(js|py)$/.test(e.name) && f !== path.join(SRC, "static/t/cii.js") && entry.test(fs.readFileSync(f, "utf8"))) copies.push(path.relative(SRC, f));
+    });
+    ["static", "tools", "data"].forEach((d) => walk(path.join(SRC, d)));
+    check("CII one copy|static/t/cii.js", !copies.length, "a CII table entry for " + la + " outside static/t/cii.js: " + copies.join(", "));
     check("CII tables printed|both pages", Object.keys(ciiInf.page).length === years.length && printed.length > 0 && printed.indexOf(fyName(K.LATEST)) >= 0,
       "inflation page prints " + Object.keys(ciiInf.page).length + " years, property page " + printed.length + " (" + printed.join(", ") + ")");
   }

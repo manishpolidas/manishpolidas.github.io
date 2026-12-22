@@ -67,10 +67,14 @@ After a Budget changes slabs, the rebate, the standard deduction, deduction caps
 - Then run every `tests/*_crosscheck.js` (`ls taxbachat/_src/tests/*_crosscheck.js`; `tests/all.py` runs them all). Their gross points, income levels and deduction amounts are worked out from
   `static/tax.js` (rebate limit, standard deduction, `TB.tax.L` caps), so they follow a Budget; only the surcharge
   points are fixed. A failure there is a page that did not follow.
-- Each July the CBDT notifies the next Cost Inflation Index. It is held in three places: `P.CII` and `P.LATEST` in
-  `static/t/prop-lib.js`, the CII list (between its CII and END comments) in `static/t/goal-inflation.js`, and
-  `cii_rows` in `tools/property.py`. Add the year to all three; `tests/property_cg_crosscheck.js` fails if they
-  disagree.
+- Each July the CBDT notifies the next Cost Inflation Index. It is held in one place, `TB.CII` and `TB.CII_LATEST` in
+  `static/t/cii.js`: add the year there and rebuild. The property, gold and exemption pages (`static/t/prop-lib.js`)
+  and the inflation calculator (`static/t/goal-inflation.js`) read it in the browser, and the tables
+  `tools/property.py` and `tools/goals.py` print read it at build time through `taxjs.cii()`.
+  `tests/property_cg_crosscheck.js` fails if a page does not follow it or a second copy of the table turns up in
+  `static/`, `tools/` or `data/`. Then update the dated wording that names the notification (the "2026-27 figure of
+  384 was notified" lines in `tools/property.py` and `tools/goals.py`) and the "sales up to 31 March 2027" checks in
+  `static/t/prop-sale.js` and `static/t/prop-gold.js`.
 
 ## The STALE_TEXT lint
 

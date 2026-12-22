@@ -1,6 +1,6 @@
 /* Shared sums for the property and gold calculators and the capital gains exemption planner (TB.prop).
 
-   TB.prop.CII                  Cost Inflation Index by the year a tax year starts (2001 is 2001-02)
+   TB.prop.CII                  Cost Inflation Index by the year a tax year starts (2001 is 2001-02), from cii.js
    TB.prop.fy(iso)              the tax year a date falls in, as its first year (2026-03-31 is 2025)
    TB.prop.yearName(fy)         2026 -> "2026-27"
    TB.prop.valid(iso)           a usable YYYY-MM-DD date
@@ -10,16 +10,13 @@
    TB.prop.extra(base, add)     the extra tax a gain causes: compute() with it, less compute() without it
    TB.prop.income(v)            the inputs every one of these pages shares, as a TB.tax.compute argument
 
-   Cost Inflation Index: notified under section 48 of the Income-tax Act, 1961 and, from 1 April 2026, section 72(8)
-   of the Income-tax Act, 2025. 2025-26 is 376 (notification 70/2025), 2026-27 is 384 (notification 85/2026, S.O.
-   3889(E), 15 July 2026). The rest is the long-standing table. Tax itself comes from TB.tax.compute. */
+   The Cost Inflation Index comes from cii.js (TB.CII), which pages load before this. Tax itself comes from
+   TB.tax.compute. */
 (function () {
   var P = (TB.prop = {});
   var T = TB.T;
-  P.CII = { 2001: 100, 2002: 105, 2003: 109, 2004: 113, 2005: 117, 2006: 122, 2007: 129, 2008: 137, 2009: 148, 2010: 167,
-    2011: 184, 2012: 200, 2013: 220, 2014: 240, 2015: 254, 2016: 264, 2017: 272, 2018: 280, 2019: 289, 2020: 301,
-    2021: 317, 2022: 331, 2023: 348, 2024: 363, 2025: 376, 2026: 384 };
-  P.LATEST = 2026;
+  P.CII = TB.CII;
+  P.LATEST = TB.CII_LATEST;
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   P.valid = function (s) { return /^\d{4}-\d{2}-\d{2}$/.test(s || "") && (function (m) { var t = new Date(Date.UTC(+m[0], +m[1] - 1, +m[2])); return t.getUTCMonth() === +m[1] - 1 && t.getUTCDate() === +m[2]; })(String(s).split("-")); };
   P.fy = function (iso) { var y = +iso.slice(0, 4), m = +iso.slice(5, 7); return m >= 4 ? y : y - 1; };

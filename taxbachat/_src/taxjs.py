@@ -16,6 +16,7 @@ and data/*.py:
     F.top_rate             # top new-regime slab plus cess, 0.312: must equal config.TOP_RATE
     F.old_rebate           # old-regime rebate, 12500: TB.tax.L.rebateOldMax (on taxable income up to L.rebateOld)
     rupees(F.rebate_upto)  # '₹12 lakh': a figure as the pages write it
+    cii()                  # [("2001-02", 100), ..., ("2026-27", 384)]: the Cost Inflation Index from static/t/cii.js
 
 The build needs node already (tools/salary_pages.py runs the engine), and fails loudly here if it is missing or
 tax.js does not run. Change tax.js at a Budget, rebuild, and every page that reads these follows.
@@ -75,6 +76,36 @@ def read():
     if r.returncode != 0:
         raise RuntimeError("taxjs: node failed running static/tax.js:\n" + r.stderr)
     return Figures(json.loads(r.stdout))
+
+
+CII_JS = SRC / "static" / "t" / "cii.js"
+CII_NODE = r"""
+const fs = require("fs"), vm = require("vm");
+const ctx = { window: {} }; ctx.window.window = ctx.window;
+vm.runInNewContext(fs.readFileSync(process.env.CII_JS, "utf8"), ctx);
+console.log(JSON.stringify({ cii: ctx.window.TB.CII, latest: ctx.window.TB.CII_LATEST }));
+"""
+_cii = None
+
+
+def cii():
+    """The Cost Inflation Index from static/t/cii.js, the one copy the pages' scripts also load, as
+    [("2001-02", 100), ..., (latest, index)], every year from 2001-02 with none missing. Read once per build."""
+    global _cii
+    if _cii is None:
+        node = shutil.which("node")
+        if not node:
+            raise RuntimeError("taxjs: node is required at build time (the CII comes from static/t/cii.js) but was not found")
+        r = subprocess.run([node, "-e", CII_NODE], env={"PATH": "", "CII_JS": str(CII_JS)},
+                           capture_output=True, text=True, timeout=60)
+        if r.returncode != 0:
+            raise RuntimeError("taxjs: node failed running static/t/cii.js:\n" + r.stderr)
+        d = json.loads(r.stdout)
+        years = sorted(int(y) for y in d["cii"])
+        if years[0] != 2001 or years != list(range(2001, d["latest"] + 1)):
+            raise RuntimeError(f"taxjs: static/t/cii.js should run 2001 to CII_LATEST {d['latest']} with no gaps: {years}")
+        _cii = [(f"{y}-{str(y + 1)[2:]}", int(d["cii"][str(y)])) for y in years]
+    return list(_cii)
 
 
 def rupees(n):

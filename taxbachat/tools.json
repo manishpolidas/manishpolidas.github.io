@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 184,
+ "count": 185,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -1578,6 +1578,41 @@
     "age": "30"
    },
    "empty": "Paste a payslip or offer letter, choose a file, or type the figures."
+  },
+  {
+   "slug": "special-allowances-calculator",
+   "name": "Special allowances: how much is tax-free",
+   "group": "salary",
+   "blurb": "Remote-area, field-area, high-altitude, island, Siachen, running, underground, helper and research allowances: the tax-free part and the tax it saves.",
+   "url": "https://manishpolidas.github.io/taxbachat/special-allowances-calculator/",
+   "keywords": [
+    "special allowance",
+    "remote area allowance",
+    "tough location allowance",
+    "field area allowance",
+    "high altitude allowance",
+    "siachen allowance",
+    "island allowance",
+    "counter insurgency",
+    "running allowance",
+    "underground allowance",
+    "helper allowance",
+    "research allowance",
+    "rule 2bb",
+    "10(14)",
+    "rule 280",
+    "armed forces",
+    "defence"
+   ],
+   "example": {
+    "regime": "old",
+    "ty_1": "ha3",
+    "am_1": "35000",
+    "mo_1": "12",
+    "basic": "80000",
+    "salary": "1800000"
+   },
+   "empty": "Pick an allowance and type what you get a month."
   },
   {
    "slug": "tax-gap-score",

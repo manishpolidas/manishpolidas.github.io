@@ -1219,6 +1219,12 @@ GUIDE_CALC = {
     "relief-funds-80g": ("donation-deduction-calculator", "deduction for relief fund donations"),
     "political-donations-80ggc": ("donation-deduction-calculator", "80GGC deduction"),
     "research-and-rural-development-80gga": ("donation-deduction-calculator", "80GGA deduction"),
+    "remote-area-allowance": ("special-allowances-calculator", "tax-free remote area allowance"),
+    "armed-forces-field-and-high-altitude-allowances": ("special-allowances-calculator", "tax-free field and high-altitude allowances"),
+    "running-allowance-for-transport-staff": ("special-allowances-calculator", "tax-free running allowance"),
+    "underground-allowance-for-miners": ("special-allowances-calculator", "tax-free underground allowance"),
+    "helper-allowance": ("special-allowances-calculator", "tax-free helper allowance"),
+    "academic-and-research-allowance": ("special-allowances-calculator", "tax-free research allowance"),
 }
 
 # Guides a calculator lists but where no calculator works out the guide's main question; kept off the warning.
@@ -1229,12 +1235,6 @@ GUIDE_CALC_SKIP = {
     "lower-tds-certificate": "application",
     "no-return-at-75-with-pension-and-interest": "indirect",
     "reply-to-a-mismatch-notice": "procedural",
-    "remote-area-allowance": "allowance: tools take the tax-free amount, not the place limits",
-    "armed-forces-field-and-high-altitude-allowances": "allowance: tools take the tax-free amount, not the place limits",
-    "running-allowance-for-transport-staff": "allowance: tools take the tax-free amount, not the 70% rule",
-    "underground-allowance-for-miners": "allowance: tools take the tax-free amount, not the 15% of basic limit",
-    "helper-allowance": "allowance: tax-free only to what you spend",
-    "academic-and-research-allowance": "allowance: tax-free only to what you spend",
     "laptop-from-your-employer": "no perk to work out",
     "employer-paid-hospital-treatment": "no perk to work out",
     "free-education-for-employees-children": "perk: the perks checker covers the education allowance, not free schooling",
@@ -1264,14 +1264,6 @@ GUIDE_RELATED = {
     "lower-tds-certificate": ["tds-rate-finder", "form-15g-15h-checker"],
     "no-return-at-75-with-pension-and-interest": ["must-i-file-itr-checker", "senior-citizen-tax-calculator"],
     "reply-to-a-mismatch-notice": ["ais-matcher", "notice-explainer", "tax-notice-risk-checker"],
-    "remote-area-allowance": ["salary-slip-decoder", "salary-structure-optimiser", "income-tax-calculator"],
-    "armed-forces-field-and-high-altitude-allowances": [
-        "salary-slip-decoder", "income-tax-calculator", "regime-breakeven-finder"],
-    "running-allowance-for-transport-staff": [
-        "salary-slip-decoder", "salary-structure-optimiser", "income-tax-calculator"],
-    "underground-allowance-for-miners": ["salary-slip-decoder", "income-tax-calculator", "regime-breakeven-finder"],
-    "helper-allowance": ["salary-slip-decoder", "salary-structure-optimiser", "income-tax-calculator"],
-    "academic-and-research-allowance": ["salary-slip-decoder", "salary-structure-optimiser", "income-tax-calculator"],
     "laptop-from-your-employer": ["employer-perks-tax-checker", "salary-slip-decoder", "salary-structure-optimiser"],
     "employer-paid-hospital-treatment": [
         "employer-perks-tax-checker", "disability-deduction-calculator", "health-insurance-cover-calculator"],

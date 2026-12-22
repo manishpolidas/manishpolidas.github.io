@@ -380,3 +380,12 @@ Also built: the 8-step salary tax planner (pro-*), Fill from your documents, Sen
 - Senior pages: 80TTB on SCSS interest; "80 or over" choice on deposit and Form 121 pages; advance-tax note for 60+; 1 April birthday note on every "age on 31 March" field.
 - RNOR calculator accepts 366 days; presumptive GST note from ₹10 lakh in the four north-eastern states.
 - Open for later: gift-threshold wording in the Ask "gifts" answer and gifts break ("₹50,000 a year in total" should be per kind of gift); ~140 break descriptions cut at 160 characters.
+
+### Round 57 (2026-12-22) — last of the 53-57 batch
+- 126 break pages and 27 other pages get complete search descriptions (optional `meta` on breaks); seo_new.py fails on any cut "…".
+- Gift wording site-wide: money, each house or plot, and other gifts each have their own ₹50,000 test (section 92(2)(m)); family_crosscheck scans for the old wording.
+- New calculator `business-capex-tax-calculator` (additional depreciation 33(8)-(9), section 46, Rules 2026 depreciation rates, 180-day rule).
+- tests/tds_crosscheck.js (318 checks): 8 disagreements fixed — shared rent TDS helper, Form 121 hedges, finder contractor double-count bug, NRI property wording.
+- Hindi pages for gratuity-calculator and ppf-ssy-keep-alive-checker (10 Hindi calculators); keep-alive field names and checklist live status.
+- Pre-release sweep: full suite 62/62 today; fast at 2027-01-01, 03-16, 04-01, 08-01, 2028-01-05 all pass after fixing one date-bound test.
+- Maintainer items due 1 Jan 2027: RATE_QTR (Jan-Mar rates), RFRB coupon, PPF next-quarter line, FAST-DS and belated-2025-26 `ends`, Odisha/Telangana EV rows.

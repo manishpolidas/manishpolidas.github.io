@@ -22,7 +22,8 @@
       var months = R(yrs * 12), sv = v.save, grown = sv * Math.pow(1 + r, yrs);
       var short = Math.max(0, fut - grown), monthly = months >= 1 ? P.sip(short, r, months) : 0, lump = months >= 1 ? 0 : short;
       var rows = ITEMS.filter(function (i) { return v[i[0]]; }).map(function (i) { return [i[1], v[i[0]], R(v[i[0]] * g)]; });
-      // Gifts from relatives or on the occasion of the marriage are exempt; other gifts over ₹50,000 in the year are taxable in full.
+      // Gifts from relatives or on the occasion of the marriage are exempt; other money gifts over ₹50,000 in the year are taxable in full
+      // (jewellery, shares and other property have their own ₹50,000 test, section 92(2)(m)).
       var oth = v.gother || 0, taxable = oth > 50000 ? oth : 0, cash = v.gcash || 0;
       var verdict = short ? "Save about <em>" + (months >= 1 ? M(R(monthly)) + "</em> a month" : M(R(short)) + "</em> now") : "Your savings already cover the budget";
       var work = [
@@ -33,7 +34,7 @@
       ];
       if (months >= 1 && short) work.push(["Monthly saving", months + " months at " + T.pct(r, 1) + " a year", R(monthly)]);
       var hints = [];
-      if (taxable) hints.push("<b>" + M(taxable) + " of gifts is taxable.</b> Gifts from people who are not relatives, at times other than the wedding itself, are taxed in full once they pass ₹50,000 in the year. Work out the tax with the <a href=\"../gift-tax-calculator/\">gift tax calculator</a>.");
+      if (taxable) hints.push("<b>" + M(taxable) + " of gifts is taxable.</b> Money gifts from people who are not relatives, at times other than the wedding itself, are taxed in full once they pass ₹50,000 in the year. Jewellery, shares and other gifts are tested against ₹50,000 on their own. Work out the tax with the <a href=\"../gift-tax-calculator/\">gift tax calculator</a>.");
       if (cash >= 200000) hints.push("<b>A cash gift of ₹2 lakh or more from one person in a day can draw a penalty equal to the amount,</b> even when the gift itself is tax-free. Ask for a bank transfer or cheque.");
       return {
         verdict: verdict, sub: "The budget comes to about " + M(R(fut)) + " at the wedding date, against " + M(today) + " today.",

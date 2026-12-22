@@ -2393,7 +2393,7 @@
    "slug": "gift-tax-calculator",
    "name": "Gift tax calculator",
    "group": "family",
-   "blurb": "Is a gift of money, property or shares taxable? From relatives it isn’t; from others, over ₹50,000 a year it is, in full.",
+   "blurb": "Is a gift of money, property or shares taxable? From relatives it isn’t; from others, money and other property each have their own ₹50,000 limit.",
    "url": "https://manishpolidas.github.io/taxbachat/gift-tax-calculator/",
    "keywords": [
     "gift",

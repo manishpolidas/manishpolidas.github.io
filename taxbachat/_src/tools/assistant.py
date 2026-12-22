@@ -1369,6 +1369,32 @@ Q("lock-in", "deductions", "When can I take out my ELSS, PPF, NSC or tax-saver F
   kw="lock-in lockin unlock maturity date elss ppf nsc tax-saver", s=["itd"])
 # ---- end of the December 2026 block
 
+# ---- BEGIN round-60 capital-gains block (transfers that are not taxed, joint development agreements)
+Q("not-a-transfer", "invest", "Is giving property or shares as a gift, or by will, taxed as a sale?",
+  "No. Passing on an asset by gift, by will or into an irrevocable trust, and sharing out assets on an HUF partition, aren’t transfers "
+  "for capital gains (section 70, the old 47), so the giver pays no capital gains tax. When the new owner sells, their cost is what the "
+  "previous owner paid and the previous owner’s years of holding count as theirs. A gift from someone who isn’t a relative can still be "
+  "the receiver’s income, and a Sovereign Gold Bond redeemed at maturity is left out only if an individual held it from issue.",
+  br=["transfers-that-are-not-taxed", "inherited-property", "gifts-from-relatives", "sovereign-gold-bonds-at-maturity"],
+  alt=["is gift a transfer", "section 47 transfer", "gift of property capital gains", "transfer by will capital gains",
+       "huf partition capital gains", "gift shares to son tax", "property gift karne par tax", "transactions not regarded as transfer",
+       "cost of gifted property", "holding period of gifted asset"],
+  kw="gift will irrevocable trust partition huf not transfer 47 section 70 cost previous owner holding period", s=["itd"])
+Q("joint-development", "invest", "If I give my land to a builder for flats, when is the gain taxed?",
+  "Under a registered joint development agreement, an individual or HUF pays capital gains tax in the year the completion certificate is "
+  "issued, not when signing (section 67(14), the old 45(5A)). The sale price is the stamp duty value of your share in the project on "
+  "that date plus any money received, and the same figure becomes the cost of the flats you get. The builder deducts 10% TDS on money it "
+  "pays you. Sell your share before completion and the gain is taxed in the year of sale.",
+  br=["joint-development-agreement", "long-term-holding-periods"],
+  alt=["joint development agreement tax", "jda capital gains", "45(5a)", "land to builder for flats tax", "builder ko zameen di flat ke badle",
+       "redevelopment agreement capital gains", "collaboration agreement tax", "194ic tds", "development agreement completion certificate tax"],
+  kw="joint development agreement jda builder developer land flats completion certificate 45(5a) 67(14) collaboration", s=["itd"])
+ALIAS.update({
+    "joint-development-agreement": "jda joint development agreement builder developer land for flats 45(5a) collaboration",
+    "transfers-that-are-not-taxed": "gift will huf partition not a transfer section 47 irrevocable trust",
+})
+# ---- END round-60 capital-gains block
+
 
 def _curly(x):
     if isinstance(x, str):

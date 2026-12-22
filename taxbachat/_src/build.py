@@ -1340,6 +1340,9 @@ GUIDE_RELATED = {
 
 # A second link under a guide's lede, to a part of a calculator page: guide slug -> (path under BASE, text).
 GUIDE_NEXT = {"claim-a-tds-refund": ("refund-estimator/#waiting", "Filed already and the refund is late?")}
+# ---- BEGIN round-60 capital-gains block
+GUIDE_NEXT["transfers-that-are-not-taxed"] = ("inherited-property/", "Selling property you inherited? How the cost and years carry over")
+# ---- END round-60 capital-gains block
 
 
 def guide_calc(b):

@@ -4,7 +4,7 @@
  "law": "Income-tax Act, 2025",
  "updated": "2026-12-07",
  "note": "Information, not advice. Figures are at the 30% slab plus 4% cess before surcharge unless rate says otherwise. Many breaks share a cap, so never add them up.",
- "count": 202,
+ "count": 203,
  "breaks": [
   {
    "slug": "section-54-new-house",
@@ -8967,6 +8967,73 @@
    "markdown": "https://manishpolidas.github.io/taxbachat/pay-msme-suppliers-within-45-days.md"
   },
   {
+   "slug": "cash-payment-limits",
+   "name": "Keep within the cash limits",
+   "summary": "Take or repay a loan or property advance of ₹20,000 or more, or receive ₹2 lakh or more, only by bank: cash draws a penalty equal to the amount. A business cost paid over ₹10,000 in cash in a day isn’t deductible.",
+   "intro": "Sections 185, 186 and 188 of the Income-tax Act, 2025 (the old 269SS, 269ST and 269T) bar cash for loans, deposits and property advances of ₹20,000 or more, taken or repaid, and for receipts of ₹2 lakh or more; sections 450, 451 and 453 set a penalty equal to the amount. Section 36(4) (the old 40A(3)) disallows a business expense paid in cash above ₹10,000 to one person in a day. All of it applies in both regimes.",
+   "topic": "Working for yourself",
+   "kind": "Saves interest or a penalty",
+   "done_by": "You",
+   "regime": "both",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": 0.312,
+   "deadline": null,
+   "for": [
+    "Self-employed",
+    "Landlord",
+    "Home loan"
+   ],
+   "law": {
+    "income_tax_act_1961": "269SS, 269ST, 269T, 40A(3)",
+    "income_tax_act_2025": "185, 186, 188, 36(4)",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was sections 269SS, 269ST, 269T and 40A(3). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 185, 186, 188 and 36(4)."
+   },
+   "source": {
+    "name": "Income Tax Department",
+    "url": "https://incometaxindia.gov.in/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025: sections 185, 186 and 188 (cash loans, receipts and repayments), 36(4) to (6) (cash business expenses) and 450, 451 and 453 (penalties)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    }
+   ],
+   "checked": "2026-12-22",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Take loans and property advances by bank",
+     "detail": "A loan, deposit or advance for immovable property of ₹20,000 or more, counting what is still unpaid from the same person, comes only by account payee cheque, account payee draft or electronic transfer (section 185)."
+    },
+    {
+     "title": "Receive ₹2 lakh or more by bank",
+     "detail": "₹2 lakh or more from one person in a day, for one transaction, or for one event or occasion can’t be taken in cash (section 186). That covers sales, fees and wedding gifts alike."
+    },
+    {
+     "title": "Repay by bank too",
+     "detail": "A loan, deposit or property advance of ₹20,000 or more, with its interest, is repaid only by account payee cheque, account payee draft or electronic transfer (section 188)."
+    },
+    {
+     "title": "Pay business costs over ₹10,000 by bank",
+     "detail": "Cash over ₹10,000 to one person in a day isn’t deductible (over ₹35,000 for hiring goods carriages), and a later cash payment that size against an earlier year’s expense is taxed as business income (section 36(4) to (6))."
+    }
+   ],
+   "need": [
+    "Bank or UPI records for every loan, advance and large receipt",
+    "Who each loan, deposit or advance came from, and what is still unpaid"
+   ],
+   "watch_out": [
+    "The penalty is the whole amount taken, received or repaid in cash, not the tax on it (sections 450, 451 and 453).",
+    "Loans taken from or repaid to the Government, a bank, a post office savings bank or a co-operative bank are outside sections 185 and 188.",
+    "A cheque or draft that isn’t account payee doesn’t count as paying by bank."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/cash-payment-limits/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/cash-payment-limits.md"
+  },
+  {
    "slug": "new-employee-deduction",
    "name": "Extra 30% for hiring new employees",
    "summary": "A business that needs a tax audit and adds employees earning up to ₹25,000 a month can deduct an extra 30% of their pay for three years, on top of the pay itself, in either regime.",
@@ -11797,9 +11864,9 @@
    ],
    "law": {
     "income_tax_act_1961": "237, 244A",
-    "income_tax_act_2025": null,
+    "income_tax_act_2025": "431, 437",
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was sections 237 and 244A. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is not in this site's finder yet, so check the Act's mapping table."
+    "in_words": "Under the Income-tax Act, 1961 it was sections 237 and 244A. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 431 and 437."
    },
    "source": {
     "name": "Income-tax e-filing portal",
@@ -11809,9 +11876,13 @@
     {
      "name": "e-Filing portal: help on income tax returns",
      "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns"
+    },
+    {
+     "name": "Income-tax Act, 2025: section 437 (interest on refunds, 0.5% a month or part of a month) and section 92(1) (income from other sources)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
     }
    ],
-   "checked": "2026-12-08",
+   "checked": "2026-12-22",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -11833,7 +11904,8 @@
    ],
    "watch_out": [
     "File on time: refund interest runs from 1 April for a return filed by the due date, but only from the filing date for a late one.",
-    "If you owe no tax, give the bank a no-TDS declaration so it doesn’t deduct in the first place."
+    "If you owe no tax, give the bank a no-TDS declaration so it doesn’t deduct in the first place.",
+    "The interest on a refund is itself taxable, as income from other sources in the year you get it, and none is paid on a refund under 10% of your tax."
    ],
    "url": "https://manishpolidas.github.io/taxbachat/claim-a-tds-refund/",
    "markdown": "https://manishpolidas.github.io/taxbachat/claim-a-tds-refund.md"

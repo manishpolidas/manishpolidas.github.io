@@ -7,9 +7,9 @@ If more tax was deducted from your salary, interest or other income than you owe
 - Regime: Works in both regimes.
 - Kind: Timing. Done by: You.
 - For: Salaried people, senior citizens, students and first-jobbers, investors and NRIs and returning Indians.
-- Law: Under the Income-tax Act, 1961 it was sections 237 and 244A. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is not in this site's finder yet, so check the Act's mapping table.
+- Law: Under the Income-tax Act, 1961 it was sections 237 and 244A. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 431 and 437.
 - Check it at: Income-tax e-filing portal, https://www.incometax.gov.in/iec/foportal/
-- Sources: e-Filing portal: help on income tax returns, https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns (checked 2026-12-08)
+- Sources: e-Filing portal: help on income tax returns, https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns; Income-tax Act, 2025: section 437 (interest on refunds, 0.5% a month or part of a month) and section 92(1) (income from other sources), https://egazette.gov.in/WriteReadData/2025/265620.pdf (checked 2026-12-22)
 
 ## How to do it
 
@@ -25,5 +25,6 @@ If more tax was deducted from your salary, interest or other income than you owe
 
 - File on time: refund interest runs from 1 April for a return filed by the due date, but only from the filing date for a late one.
 - If you owe no tax, give the bank a no-TDS declaration so it doesn’t deduct in the first place.
+- The interest on a refund is itself taxable, as income from other sources in the year you get it, and none is paid on a refund under 10% of your tax.
 
 Page: https://manishpolidas.github.io/taxbachat/claim-a-tds-refund/. Tax year 2026-27, updated 7 December 2026. Information, not advice.

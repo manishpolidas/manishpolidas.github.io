@@ -54,10 +54,7 @@ FIELD = ["cfa", "mfa", "ci"]       # Sl. Nos. 4, 5 and 9: claiming one of these 
 REMOTE = ["r1", "r2", "r3"]
 RUN_SHARE = 70                     # Sl. No. 6: 70% of the allowance
 
-# The result table sits on the orange result panel in the editorial look, where its accent focus ring is under 3:1;
-# ring it in the panel's own ink, as editorial.css does for the panel's other controls (tests/a11y_new2.js).
-CSS = (":root[data-skin=editorial] .out #ttable .tscroll:focus-visible{outline-color:var(--onAcc)}"
-       ".sa-row .fld:first-child{grid-template-columns:minmax(0,1fr)}.sa-row .fld select{width:100%}"
+CSS = (".sa-row .fld:first-child{grid-template-columns:minmax(0,1fr)}.sa-row .fld select{width:100%}"
        ".sa-if[hidden]{display:none}")
 
 

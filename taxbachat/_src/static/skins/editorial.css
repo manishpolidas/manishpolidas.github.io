@@ -175,6 +175,7 @@
 :root[data-skin=editorial] .be td.n{color:var(--green)}
 :root[data-skin=editorial] .tscroll{outline-offset:2px}
 :root[data-skin=editorial] .tscroll:focus-visible{outline:3px solid var(--accText)}
+:root[data-skin=editorial] .out .tscroll:focus-visible{outline-color:var(--onAcc)}
 :root[data-skin=editorial] .work{border-top:3px solid var(--ink)}
 :root[data-skin=editorial] .work summary,:root[data-skin=editorial] .opt2 summary,:root[data-skin=editorial] .find summary,:root[data-skin=editorial] .myths summary,:root[data-skin=editorial] .faq summary{min-height:44px;display:flex;align-items:center;font-weight:700}
 :root[data-skin=editorial] .opt2{border-top:3px solid var(--ink)}

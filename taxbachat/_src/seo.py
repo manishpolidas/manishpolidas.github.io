@@ -1,8 +1,9 @@
 """SEO helpers used by build.py: title and description fitting, and structured data (JSON-LD).
 
 Everything here works from the page's own HTML, so the markup cannot drift from what the page shows:
-FAQ pairs are read from the rendered FAQ blocks, breadcrumbs from the visible breadcrumb nav.
+FAQ pairs are read from the rendered FAQ blocks (dated text as shown on the build date, India time), breadcrumbs from the visible breadcrumb nav.
 """
+import datetime
 import re
 from html.parser import HTMLParser
 
@@ -66,15 +67,29 @@ def fit_desc(desc):
     return d
 
 
+def india_today():
+    """Today's date in India: the build date that dated text ([data-until] / [data-from]) is read at."""
+    return (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(minutes=330)).date().isoformat()
+
+
+def dated_off(a, today):
+    """True if an element with these attributes is not shown on `today` (site.js dated(): data-until shown up to and
+    including its day, data-from from its day on, both only between them)."""
+    u, f = a.get("data-until"), a.get("data-from")
+    return bool((u and today > u) or (f and today < f))
+
+
 _BLOCK = ("div", "dl", "nav", "details", "section", "ul", "ol", "table", "aside", "article", "main")
 
 
 class Scan(HTMLParser):
     """Reads a page body: FAQ pairs as shown, the breadcrumb, and the first h1."""
 
-    def __init__(self):
+    def __init__(self, today=None):
         super().__init__(convert_charrefs=True)
         self.faq, self.crumbs, self.h1 = [], [], ""
+        self.today = today or india_today()
+        self.off = None        # [tag, depth] of dated text not shown at build date: its text is left out
         self.depth = 0
         self.faqat = self.qaat = None
         self.det = None        # [question, answer parts, inside summary]
@@ -85,6 +100,13 @@ class Scan(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if self.off is not None:
+            if tag == self.off[0]:
+                self.off[1] += 1
+            return
+        if dated_off(a, self.today) and tag not in ("br", "img", "input", "hr", "wbr", "meta", "link"):
+            self.off = [tag, 1]
+            return
         cls = (a.get("class") or "").split()
         if tag in _BLOCK:
             self.depth += 1
@@ -111,6 +133,12 @@ class Scan(HTMLParser):
             self.in_h1 = self.seen_h1 = True
 
     def handle_endtag(self, tag):
+        if self.off is not None:
+            if tag == self.off[0]:
+                self.off[1] -= 1
+                if not self.off[1]:
+                    self.off = None
+            return
         if tag == "summary" and self.det is not None:
             self.det[2] = False
         elif tag == "details" and self.det is not None:
@@ -137,6 +165,8 @@ class Scan(HTMLParser):
             self.depth -= 1
 
     def handle_data(self, d):
+        if self.off is not None:
+            return
         if self.det is not None:
             if self.det[2]:
                 self.det[0] += d

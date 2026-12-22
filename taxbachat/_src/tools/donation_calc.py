@@ -22,11 +22,6 @@ TYPES = [
 MODES = [("bank", "Bank transfer, cheque, card or UPI"), ("cash", "Cash"), ("kind", "In kind (goods, food, clothes)")]
 
 
-# The result table sits on the orange result panel in the editorial look, where its accent focus ring is under 3:1;
-# ring it in the panel's own ink, as editorial.css does for the panel's other controls (tests/a11y_new2.js).
-CSS = ":root[data-skin=editorial] .out #ttable .tscroll:focus-visible{outline-color:var(--onAcc)}"
-
-
 def tools(ui):
     fld, sel, seg, chk = ui.fld, ui.sel, ui.seg, ui.chk
     row = (sel("ty_{i}", "Given to", TYPES, pick="half")
@@ -56,7 +51,6 @@ def tools(ui):
         lede="List what you gave this year. See how much each donation is worth as a deduction after the 50% rule, the 10% limit "
              "and the cash rule, what the limits cost you, and the tax it saves in the old regime.",
         form=form, script="t/donation-calc.js", rbar=True,
-        css=CSS,
         example={"reg": "old", "gti": "1200000", "oded": "150000", "age": "40",
                  "ty_1": "full", "am_1": "25000", "md_1": "bank",
                  "ty_2": "half", "am_2": "1,50,000", "md_2": "bank",

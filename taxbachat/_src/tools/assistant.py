@@ -1369,6 +1369,22 @@ Q("lock-in", "deductions", "When can I take out my ELSS, PPF, NSC or tax-saver F
   kw="lock-in lockin unlock maturity date elss ppf nsc tax-saver", s=["itd"])
 # ---- end of the December 2026 block
 
+# ---- BEGIN round-60 property-gap (deal below the stamp duty value: sections 78, 53 and 92(2)(m) of the 2025 Act)
+Q("property-below-circle-rate", "invest", "I am buying or selling property below the circle rate. Who pays tax on the gap?",
+  "Possibly both sides. The seller: if the stamp duty value is more than 110% of the price, the whole stamp duty value is taken as the "
+  "sale price for capital gains (section 50C, now 78; for a builder’s stock, 43CA, now 53). The buyer: if the gap is more than the "
+  "higher of ₹50,000 and 10% of the price, the whole gap is income from other sources (56(2)(x), now 92(2)(m)), unless bought from a "
+  "relative. If the agreement was signed before registration and part of the price was paid by cheque or bank transfer by then, the "
+  "stamp duty value on the agreement date is used.",
+  br=["sell-within-10-percent-of-circle-rate", "gifts-from-relatives"],
+  tl=["property-deal-value-gap-checker", "property-capital-gains-calculator"],
+  alt=["50c", "section 50c", "56(2)(x) property", "buy property below circle rate", "circle rate less than sale price tax",
+       "stamp duty value more than sale price", "ready reckoner rate difference tax", "guidance value difference tax",
+       "agreement value less than stamp duty value", "circle rate se kam mein property", "section 78 stamp duty value",
+       "92(2)(m) property", "43ca"],
+  kw="circle rate stamp duty value ready reckoner guidance value 50c 56(2)(x) 43ca 110% gap buyer seller agreement date", s=["itd"])
+# ---- END round-60 property-gap
+
 
 def _curly(x):
     if isinstance(x, str):

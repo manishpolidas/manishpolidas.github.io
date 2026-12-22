@@ -1,0 +1,402 @@
+{
+ "page": "donation-deduction-calculator/",
+ "fn": "donation-deduction-calculator",
+ "cases": [
+  {
+   "name": "Nothing typed: no result",
+   "in": {},
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "A row with amount 0 only: no result",
+   "in": {
+    "reg": "old",
+    "age": 40,
+    "biz": false,
+    "gti": 1000000,
+    "ty_1": "half",
+    "am_1": 0,
+    "md_1": "bank"
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Donation but no income typed: asks for gross total income",
+   "in": {
+    "reg": "old",
+    "ty_1": "half",
+    "am_1": 10000,
+    "md_1": "bank"
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~gross total income"
+   }
+  },
+  {
+   "name": "100% fund: PM CARES 50,000 by bank, GTI 10,00,000, no other deductions. Deduction 50,000. Old tax on 10L = (12,500 + 20% of 5L) x 1.04 = 1,17,000; on 9.5L = (12,500 + 90,000) x 1.04 = 1,06,600; saved 10,400",
+   "in": {
+    "reg": "old",
+    "age": 40,
+    "biz": false,
+    "gti": 1000000,
+    "oded": 0,
+    "ty_1": "full",
+    "am_1": 50000,
+    "md_1": "bank"
+   },
+   "expect": {
+    "n.ded": 50000,
+    "n.tax0": 117000,
+    "n.tax1": 106600,
+    "n.saved": 10400,
+    "n.over": 0
+   }
+  },
+  {
+   "name": "50% within the limit: charity 40,000, GTI 10L, other deductions 1.5L. Adjusted GTI 8.5L, limit 85,000, 40,000 counts, 50% = 20,000. Tax on 8.5L 85,800, on 8.3L (12,500+66,000)x1.04 = 81,640, saved 4,160",
+   "in": {
+    "reg": "old",
+    "age": 40,
+    "biz": false,
+    "gti": 1000000,
+    "oded": 150000,
+    "ty_1": "half",
+    "am_1": 40000,
+    "md_1": "bank"
+   },
+   "expect": {
+    "n.agti": 850000,
+    "n.cap": 85000,
+    "n.ded": 20000,
+    "n.saved": 4160,
+    "n.over": 0,
+    "n.lostLim": 0
+   }
+  },
+  {
+   "name": "Limit binding: charity 2,00,000, adjusted GTI 8.5L, only 85,000 counts, 50% = 42,500; 1,15,000 ignored costs 57,500. Tax on 8,07,500 = (12,500+61,500)x1.04 = 76,960, saved 8,840",
+   "in": {
+    "reg": "old",
+    "age": 40,
+    "biz": false,
+    "gti": 1000000,
+    "oded": 150000,
+    "ty_1": "half",
+    "am_1": 200000,
+    "md_1": "bank"
+   },
+   "expect": {
+    "n.ded": 42500,
+    "n.over": 115000,
+    "n.lostLim": 57500,
+    "n.saved": 8840,
+    "hint": "~above the 10% limit"
+   }
+  },
+  {
+   "name": "Both 100% and 50% under the limit: family planning 60,000 uses the 85,000 limit first (60,000 at 100%), then 25,000 of the 60,000 charity gift at 50% = 12,500; deduction 72,500, 35,000 over",
+   "in": {
+    "reg": "old",
+    "age": 40,
+    "biz": false,
+    "gti": 1000000,
+    "oded": 150000,
+    "ty_1": "fullfp",
+    "am_1": 60000,
+    "md_1": "bank",
+    "ty_2": "half",
+    "am_2": 60000,
+    "md_2": "bank"
+   },
+   "expect": {
+    "n.ded": 72500,
+    "n.over": 35000,
+    "n.lostLim": 17500
+   }
+  },
+  {
+   "name": "Cash exactly 2,000 to a charity counts (rule is for over 2,000): 50% = 1,000",
+   "in": {
+    "reg": "old",
+    "age": 40,
+    "biz": false,
+    "gti": 1000000,
+    "oded": 150000,
+    "ty_1": "half",
+    "am_1": 2000,
+    "md_1": "cash"
+   },
+   "expect": {
+    "n.ded": 1000,
+    "n.cash": 0
+   }
+  },
+  {
+   "name": "Cash 2,001 to a charity: nothing",
+   "in": {
+    "reg": "old",
+    "age": 40,
+    "biz": false,
+    "gti": 1000000,
+    "oded": 150000,
+    "ty_1": "half",
+    "am_1": 2001,
+    "md_1": "cash"
+   },
+   "expect": {
+    "n.ded": 0,
+    "n.cash": 2001,
+    "hint": "~paid in cash gets nothing"
+   }
+  },
+  {
+   "name": "Cash 5,000 to PM CARES: over 2,000, nothing even for a 100% fund",
+   "in": {
+    "reg": "old",
+    "age": 40,
+    "biz": false,
+    "gti": 1000000,
+    "ty_1": "full",
+    "am_1": 5000,
+    "md_1": "cash"
+   },
+   "expect": {
+    "n.ded": 0,
+    "n.cash": 5000
+   }
+  },
+  {
+   "name": "Cash 1,000 to a political party: any cash gets nothing under section 137",
+   "in": {
+    "reg": "old",
+    "age": 40,
+    "biz": false,
+    "gti": 1000000,
+    "ty_1": "party",
+    "am_1": 1000,
+    "md_1": "cash"
+   },
+   "expect": {
+    "n.ded": 0,
+    "n.cash": 1000
+   }
+  },
+  {
+   "name": "Research body 2,000 in cash, no business income: allowed (135 refuses only cash over 2,000)",
+   "in": {
+    "reg": "old",
+    "age": 40,
+    "biz": false,
+    "gti": 1000000,
+    "ty_1": "research",
+    "am_1": 2000,
+    "md_1": "cash"
+   },
+   "expect": {
+    "n.ded": 2000
+   }
+  },
+  {
+   "name": "Mixed: PM CARES 10,000 bank, charity 3,000 cash (out), party 20,000 bank, party 1,000 cash (out), charity 5,000 in kind (out), charity 10,000 UPI. Adjusted GTI 10L-20,000 = 9.8L, limit 98,000; 10,000 at 50% = 5,000. Deduction 10,000+20,000+5,000 = 35,000",
+   "in": {
+    "reg": "old",
+    "age": 40,
+    "biz": false,
+    "gti": 1000000,
+    "oded": 0,
+    "ty_1": "full",
+    "am_1": 10000,
+    "md_1": "bank",
+    "ty_2": "half",
+    "am_2": 3000,
+    "md_2": "cash",
+    "ty_3": "party",
+    "am_3": 20000,
+    "md_3": "bank",
+    "ty_4": "party",
+    "am_4": 1000,
+    "md_4": "cash",
+    "ty_5": "half",
+    "am_5": 5000,
+    "md_5": "kind",
+    "ty_6": "half",
+    "am_6": 10000,
+    "md_6": "bank"
+   },
+   "expect": {
+    "n.given": 49000,
+    "n.ded": 35000,
+    "n.cash": 4000,
+    "n.kind": 5000,
+    "n.agti": 980000,
+    "n.cap": 98000
+   }
+  },
+  {
+   "name": "Other deductions lower adjusted GTI: GTI 6L less 2L = 4L, limit 40,000; charity 50,000: 40,000 counts, 20,000 deduction",
+   "in": {
+    "reg": "old",
+    "age": 40,
+    "biz": false,
+    "gti": 600000,
+    "oded": 200000,
+    "ty_1": "half",
+    "am_1": 50000,
+    "md_1": "bank"
+   },
+   "expect": {
+    "n.agti": 400000,
+    "n.cap": 40000,
+    "n.ded": 20000,
+    "n.over": 10000
+   }
+  },
+  {
+   "name": "Same with no other deductions: GTI 6L, limit 60,000; all 50,000 counts, 25,000 deduction",
+   "in": {
+    "reg": "old",
+    "age": 40,
+    "biz": false,
+    "gti": 600000,
+    "oded": 0,
+    "ty_1": "half",
+    "am_1": 50000,
+    "md_1": "bank"
+   },
+   "expect": {
+    "n.agti": 600000,
+    "n.cap": 60000,
+    "n.ded": 25000,
+    "n.over": 0
+   }
+  },
+  {
+   "name": "Party gift lowers adjusted GTI: GTI 10L less party 2L = 8L, limit 80,000; charity 1.5L: 80,000 counts, 40,000; total 2,40,000",
+   "in": {
+    "reg": "old",
+    "age": 40,
+    "biz": false,
+    "gti": 1000000,
+    "oded": 0,
+    "ty_1": "party",
+    "am_1": 200000,
+    "md_1": "bank",
+    "ty_2": "half",
+    "am_2": 150000,
+    "md_2": "bank"
+   },
+   "expect": {
+    "n.agti": 800000,
+    "n.ded": 240000,
+    "n.over": 70000
+   }
+  },
+  {
+   "name": "Research 50,000 with business income: nothing",
+   "in": {
+    "reg": "old",
+    "age": 40,
+    "biz": true,
+    "gti": 1000000,
+    "ty_1": "research",
+    "am_1": 50000,
+    "md_1": "bank"
+   },
+   "expect": {
+    "n.ded": 0,
+    "n.biz": 50000
+   }
+  },
+  {
+   "name": "Research 50,000, no business income: all of it",
+   "in": {
+    "reg": "old",
+    "age": 40,
+    "biz": false,
+    "gti": 1000000,
+    "ty_1": "research",
+    "am_1": 50000,
+    "md_1": "bank"
+   },
+   "expect": {
+    "n.ded": 50000
+   }
+  },
+  {
+   "name": "PM's Drought Relief Fund 1,00,000: 50% with no limit = 50,000 even on GTI 3L (limit would be 30,000)",
+   "in": {
+    "reg": "old",
+    "age": 40,
+    "biz": false,
+    "gti": 300000,
+    "ty_1": "drought",
+    "am_1": 100000,
+    "md_1": "bank"
+   },
+   "expect": {
+    "n.ded": 50000,
+    "n.over": 0
+   }
+  },
+  {
+   "name": "Deductions can't pass GTI: GTI 3L, other 1.5L, party 5L: capped at 1.5L, 3.5L lost; tax 0 either way",
+   "in": {
+    "reg": "old",
+    "age": 40,
+    "biz": false,
+    "gti": 300000,
+    "oded": 150000,
+    "ty_1": "party",
+    "am_1": 500000,
+    "md_1": "bank"
+   },
+   "expect": {
+    "n.ded": 150000,
+    "n.lostGti": 350000,
+    "n.saved": 0,
+    "n.agti": 0
+   }
+  },
+  {
+   "name": "GTI typed as 0: charity 10,000 gets nothing (limit 0)",
+   "in": {
+    "reg": "old",
+    "age": 40,
+    "biz": false,
+    "gti": 0,
+    "ty_1": "half",
+    "am_1": 10000,
+    "md_1": "bank"
+   },
+   "expect": {
+    "n.ded": 0,
+    "n.cap": 0,
+    "n.over": 10000
+   }
+  },
+  {
+   "name": "New regime: no deduction; worth 50,000 and 10,400 in the old regime",
+   "in": {
+    "reg": "new",
+    "age": 40,
+    "biz": false,
+    "gti": 1000000,
+    "ty_1": "full",
+    "am_1": 50000,
+    "md_1": "bank"
+   },
+   "expect": {
+    "n.ded": 0,
+    "n.total": 50000,
+    "n.saved": 0,
+    "n.worth": 10400,
+    "verdict": "~new regime gives you no deduction"
+   }
+  }
+ ]
+}

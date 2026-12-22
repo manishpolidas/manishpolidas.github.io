@@ -1269,6 +1269,11 @@ GUIDE_CALC = {
     "uniform-allowance": ("salary-allowances-tax-free-calculator", "tax-free uniform allowance"),
     "travel-and-daily-allowances-for-work": ("salary-allowances-tax-free-calculator", "tax-free travel and daily allowances"),
 }
+# ---- BEGIN round-60 NRI block (GUIDE_CALC additions)
+GUIDE_CALC.update({
+    "seafarer-residency-rule": ("residential-status-calculator", "residential status"),
+})
+# ---- END round-60 NRI block
 
 # Guides a calculator lists but where no calculator works out the guide's main question; kept off the warning.
 GUIDE_CALC_SKIP = {

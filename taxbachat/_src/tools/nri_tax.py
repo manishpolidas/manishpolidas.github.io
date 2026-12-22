@@ -511,7 +511,8 @@ def _rep(ui, fld, seg, sel, chk):
         assume="Assumes the money is your own, held in an NRO account, and the US$1 million limit for each financial "
                "year set by RBI under FEMA. Banks apply these rules their own way, and RBI can change them: confirm "
                "with your bank before you send.",
-        related=["lower-tds-when-an-nri-sells-property", "nre-and-fcnr-interest", "dtaa-relief-and-foreign-tax-credit"],
+        related=["lower-tds-when-an-nri-sells-property", "nre-and-fcnr-interest", "dtaa-relief-and-foreign-tax-credit",
+                 "nri-special-20-percent-regime"],
         sections=[
             ("How much you can send", ui.bullets([
                 "<b>NRE and FCNR:</b> money in these accounts, and their interest, can be sent abroad freely, with no "

@@ -598,7 +598,10 @@ def tools(ui):
                 "Decide the regime and tell payroll early: the new regime is the default; to use the old one give your employer your investment declaration, Form 124 (it replaced Form 12BB).",
                 "Keep rent receipts, insurance premiums and investment proofs if you will claim them.",
                 "After March, collect Form 130 (formerly Form 16) and check it against your AIS (Annual Information Statement) in the e-filing portal.",
-                f"File your return by 31 July 2027. See the {tool('pan-aadhaar-link-guide', 'PAN and Aadhaar guide')} for the link.",
+                ui.until("2027-07-31", "File your return by 31 July 2027.",
+                         "The due date, 31 July 2027, has passed: a late return can still be filed by 31 December 2027, "
+                         "with a fee.")
+                + f" See the {tool('pan-aadhaar-link-guide', 'PAN and Aadhaar guide')} for the link.",
             ])),
             ("Common mistakes", ui.bullets([
                 "Believing that no tax means no return. Check the limit, and file if TDS was cut.",

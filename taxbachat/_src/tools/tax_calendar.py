@@ -318,7 +318,10 @@ def pages(ui):
     faq = ui.faq([
         ("Which date is mine if I am salaried with no other income?",
          "Mostly 15 June (Form 130 from your employer), your employer’s proof deadline in January or February, 31 March if you save tax in the old regime, "
-         "and 31 July 2027 to file your return. Advance tax applies to you only if you have other income and owe ₹10,000 or more after TDS."),
+         + ui.until("2027-07-31", "and 31 July 2027 to file your return.",
+                    "and 31 July to file your return (for 2026-27 that date, 31 July 2027, has passed: a late return can "
+                    "still be filed by 31 December 2027, with a fee).")
+         + " Advance tax applies to you only if you have other income and owe ₹10,000 or more after TDS."),
         ("Why are two years’ returns on this page?",
          "The return for income earned in 2025-26 is filed under the Income-tax Act, 1961 and is due in 2026 (late until 31 December 2026, revised until 31 March 2027). "
          "The return for 2026-27 is the first under the Income-tax Act, 2025 and is filed in 2027."),

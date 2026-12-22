@@ -47,8 +47,12 @@ def tools(ui):
                   "condonation", "2025-26", "late itr", "139(4)", "139(5)", "139(8a)"],
         h1="Missed or need to fix your 2025-26 return? Your options today",
         lede=f"Say whether you filed your 2025-26 return and whether it needs a change. You get the routes still open on "
-             f"today’s date, the last day for each, and what each costs. The belated return closes on {E(D['long'])}; "
-             f"a revised return on {E(R['long'])}.",
+             f"today’s date, the last day for each, and what each costs. "
+             + ui.until(D["iso"], f"The belated return closes on {E(D['long'])}; a revised return on {E(R['long'])}.",
+                        ui.until(R["iso"], f"The belated return closed on {E(D['long'])}; a revised return can be filed "
+                                 f"until {E(R['long'])}.",
+                                 f"The belated return closed on {E(D['long'])} and the revised return on "
+                                 f"{E(R['long'])}.")),
         form=form,
         script="t/ret-routes.js", scripts=["t/ret-core.js"],
         css=".ret-note{font-size:13px;color:var(--muted)}", layout="stack",
@@ -80,8 +84,10 @@ def tools(ui):
                 f"Not sure which year your income belongs to? {tool('tax-year-converter', 'Which year is it?')} gives the year and the Act."])),
             ("Questions", faq([
                 ("Why does the date matter?", f"A belated return is possible until {D['long']}. After that, a "
-                 f"return you never filed can only go in as an updated return or after condonation. A filed return can be "
-                 f"revised until {R['long']}."),
+                 f"return you never filed can only go in as an updated return or after condonation. "
+                 + ui.until(R["iso"], f"A filed return can be revised until {R['long']}.",
+                            f"A filed return was open to revision until {R['long']}; after that, only an updated "
+                            f"return can change it.")),
                 ("Do I have to e-verify?", "Yes. A return, revised or not, counts only once it is verified, within 30 days.")])),
         ],
         sources=[RET.SRC_RFAQ, RET.SRC_ITR1, RET.SRC_CAL, RET.SRC_EV, RET.SRC_ACT, RET.SRC_PORTAL],

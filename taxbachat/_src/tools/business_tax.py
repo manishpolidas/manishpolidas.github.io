@@ -121,7 +121,10 @@ def tools(ui):
                 ("No books, no audit", "You don’t need to keep books of account or get a tax audit, as long as you "
                  "declare at least the presumptive profit."),
                 ("One advance tax payment", "For a business or profession on presumptive tax, the whole year’s advance "
-                 "tax can be paid in one go by 15 March 2027. Goods vehicle owners pay in the usual four instalments."),
+                 + ui.until("2027-03-15", "tax can be paid in one go by 15 March 2027.",
+                            "tax is paid in one go by 15 March: 15 March 2027 for 2026-27 has passed, and for 2027-28 it "
+                            "is 15 March 2028.")
+                 + " Goods vehicle owners pay in the usual four instalments."),
                 ("File the simple return", "For presumptive income the return is " + ITR4_OR_3 + " (Note 1 of the e-filing portal’s business and profession page, AY 2026-27). The forms for tax year 2026-27 are due to be notified in "
                  "2027. A return without a tax audit is due by 31 August 2027."),
             ])),

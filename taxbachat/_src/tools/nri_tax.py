@@ -315,8 +315,11 @@ def _fa(ui, fld, seg, sel, chk):
                  "Check your status each year: it usually changes after two or three years back."),
                 ("Is there a minimum balance below which I needn’t report?", "No. Every foreign account and asset "
                  "goes in, whatever its value. The ₹20 lakh line only decides whether the penalty applies."),
-                ("I filed my 2025-26 return without Schedule FA. What now?", "File a revised return, which for "
-                 "2025-26 you can do until 31 March 2027, or ask a CA about an updated return."),
+                ("I filed my 2025-26 return without Schedule FA. What now?", ui.until(
+                    "2027-03-31", "File a revised return, which for 2025-26 you can do until 31 March 2027, or ask a CA "
+                    "about an updated return.",
+                    "The window to revise a 2025-26 return closed on 31 March 2027, so ask a CA about an updated "
+                    "return.")),
                 ("Do I convert at the rate on the day I file?", "No. Use the rates for the dates in the calendar "
                  "year that each value belongs to, as above."),
             ])),

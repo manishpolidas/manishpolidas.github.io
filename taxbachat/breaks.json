@@ -4,7 +4,7 @@
  "law": "Income-tax Act, 2025",
  "updated": "2026-12-07",
  "note": "Information, not advice. Figures are at the 30% slab plus 4% cess before surcharge unless rate says otherwise. Many breaks share a cap, so never add them up.",
- "count": 169,
+ "count": 179,
  "breaks": [
   {
    "slug": "section-54-new-house",
@@ -354,6 +354,73 @@
    "markdown": "https://manishpolidas.github.io/taxbachat/gratuity.md"
   },
   {
+   "slug": "armed-forces-field-and-high-altitude-allowances",
+   "name": "Field-area, high-altitude, island and Siachen allowances",
+   "summary": "Special allowances for field areas, counter-insurgency, high altitude, island duty and Siachen are tax-free up to fixed limits, from ₹4,500 a month to ₹42,500 for Siachen. Old regime only.",
+   "intro": "Rule 280 sets the tax-free part of each allowance: compensatory field area ₹13,500 a month (₹8,000 for the modified one), counter-insurgency and highly active field area ₹22,000, high altitude ₹4,500 to ₹7,000 (₹30,000 everywhere in Jammu and Kashmir, Ladakh, Sikkim and Uttarakhand), island duty 10% to 20% of basic pay, and Siachen ₹42,500.",
+   "topic": "Your salary",
+   "kind": "Tax-free income",
+   "done_by": "Your employer",
+   "regime": "old",
+   "up_to_inr": 159120,
+   "worked_on": "on ₹5,10,000 a year, ₹42,500 a month of Siachen allowance",
+   "rate": 0.312,
+   "deadline": null,
+   "for": [
+    "Armed forces",
+    "Government job",
+    "Salaried"
+   ],
+   "law": {
+    "income_tax_act_1961": "10(14)(ii), Rule 2BB(2)",
+    "income_tax_act_2025": "11, Sch. III, Rule 280",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 and its rules it was section 10(14)(ii) and Rule 2BB(2). Under the Income-tax Act, 2025 and its rules, which apply from 1 April 2026, it is section 11, Schedule III and Rule 280."
+   },
+   "source": {
+    "name": "Income-tax e-filing portal",
+    "url": "https://www.incometax.gov.in/iec/foportal/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Rules, 2026, rule 280(2), Table Sl. Nos. 4, 5, 9, 11, 13, 14 and 15, and rule 280(3) (PDF, e-filing portal)",
+     "url": "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf"
+    }
+   ],
+   "checked": "2026-12-22",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Match your allowance to the table",
+     "detail": "Rule 280’s table, Sl. Nos. 4, 5, 9, 11, 13, 14 and 15, names each allowance, the places it covers and its limit."
+    },
+    {
+     "title": "Let the pay office apply it",
+     "detail": "Your pay office or employer exempts the allowance up to the limit before working out TDS in the old regime."
+    },
+    {
+     "title": "Check Form 16 or Form 130",
+     "detail": "The exempt allowance should be shown separately, not inside taxable salary."
+    },
+    {
+     "title": "Or claim it in your return",
+     "detail": "If it was taxed, choose the old regime in your ITR and show the exempt part there."
+    }
+   ],
+   "need": [
+    "Pay slips showing each allowance",
+    "Posting orders for the area"
+   ],
+   "watch_out": [
+    "Old regime only: compare with the new regime, which taxes these allowances but has lower rates.",
+    "Field-area allowance exemptions can’t be combined with the remote-area allowance exemption for the same posting.",
+    "Only the limit is tax-free; anything above it is salary."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/armed-forces-field-and-high-altitude-allowances/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/armed-forces-field-and-high-altitude-allowances.md"
+  },
+  {
    "slug": "voluntary-retirement-compensation",
    "name": "Voluntary retirement compensation up to ₹5 lakh",
    "summary": "Compensation under a voluntary retirement scheme is tax-free up to ₹5 lakh, once in a lifetime, in both regimes.",
@@ -549,6 +616,66 @@
    ],
    "url": "https://manishpolidas.github.io/taxbachat/joint-home-loan/",
    "markdown": "https://manishpolidas.github.io/taxbachat/joint-home-loan.md"
+  },
+  {
+   "slug": "running-allowance-for-transport-staff",
+   "name": "Running allowance for transport staff",
+   "summary": "If you work on buses, trains, planes or other transport and get an allowance for personal expenses while on the run instead of a daily allowance, 70% of it is tax-free, up to ₹25,000 a month. Old regime only.",
+   "intro": "If you work on buses, trains, planes or other transport and get an allowance for personal expenses while on the run instead of a daily allowance, 70% of it is tax-free, up to ₹25,000 a month. Old regime only.",
+   "topic": "Your salary",
+   "kind": "Tax-free income",
+   "done_by": "Your employer",
+   "regime": "old",
+   "up_to_inr": 93600,
+   "worked_on": "on ₹3,00,000 a year, the ₹25,000-a-month limit",
+   "rate": 0.312,
+   "deadline": null,
+   "for": [
+    "Salaried",
+    "Government job"
+   ],
+   "law": {
+    "income_tax_act_1961": "10(14)(ii), Rule 2BB(2)",
+    "income_tax_act_2025": "11, Sch. III, Rule 280",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 and its rules it was section 10(14)(ii) and Rule 2BB(2). Under the Income-tax Act, 2025 and its rules, which apply from 1 April 2026, it is section 11, Schedule III and Rule 280."
+   },
+   "source": {
+    "name": "Income-tax e-filing portal",
+    "url": "https://www.incometax.gov.in/iec/foportal/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Rules, 2026, rule 280(2), Table Sl. No. 6, and rule 280(3) (PDF, e-filing portal)",
+     "url": "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf"
+    }
+   ],
+   "checked": "2026-12-22",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Check you qualify",
+     "detail": "You work in a transport system, running it from one place to another, and get no daily allowance for those journeys."
+    },
+    {
+     "title": "Work out 70%",
+     "detail": "70% of the allowance is exempt, but no more than ₹25,000 a month."
+    },
+    {
+     "title": "Let payroll exempt it",
+     "detail": "Your employer leaves the exempt part out before working out TDS in the old regime."
+    }
+   ],
+   "need": [
+    "Pay slips showing the running or kilometrage allowance"
+   ],
+   "watch_out": [
+    "Old regime only.",
+    "Not if you also get a daily allowance for the same duty."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/running-allowance-for-transport-staff/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/running-allowance-for-transport-staff.md"
   },
   {
    "slug": "royalty-for-authors",
@@ -2320,6 +2447,71 @@
    "markdown": "https://manishpolidas.github.io/taxbachat/specified-diseases-80ddb.md"
   },
   {
+   "slug": "remote-area-allowance",
+   "name": "Remote and tough-location allowances",
+   "summary": "A special allowance for working in a remote or tough location is tax-free up to ₹7,000, ₹4,500 or ₹1,500 a month, depending on the place, in the north-east, the Himalayan states, the islands and the Sundarbans. Old regime only.",
+   "intro": "Rule 280 lists remote and tough-location postings in three bands: the remotest places, such as Arunachal Pradesh, Sikkim, Nagaland, Lakshadweep, the Andaman and Nicobar Islands and parts of Himachal Pradesh, Jammu and Kashmir, Ladakh and Uttarakhand, at ₹7,000 a month; a second band, including Manipur, at ₹4,500; and the rest of Himachal Pradesh, Meghalaya, Assam, the Sundarbans and scheduled tribal and bad-climate areas at ₹1,500.",
+   "topic": "Your salary",
+   "kind": "Tax-free income",
+   "done_by": "Your employer",
+   "regime": "old",
+   "up_to_inr": 26208,
+   "worked_on": "on ₹84,000 a year, ₹7,000 a month in the remotest band",
+   "rate": 0.312,
+   "deadline": null,
+   "for": [
+    "Salaried",
+    "Government job"
+   ],
+   "law": {
+    "income_tax_act_1961": "10(14)(ii), Rule 2BB(2)",
+    "income_tax_act_2025": "11, Sch. III, Rule 280",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 and its rules it was section 10(14)(ii) and Rule 2BB(2). Under the Income-tax Act, 2025 and its rules, which apply from 1 April 2026, it is section 11, Schedule III and Rule 280."
+   },
+   "source": {
+    "name": "Income-tax e-filing portal",
+    "url": "https://www.incometax.gov.in/iec/foportal/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Rules, 2026, rule 280(2), Table Sl. Nos. 1 to 3, and rule 280(3) (PDF, e-filing portal)",
+     "url": "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf"
+    }
+   ],
+   "checked": "2026-12-22",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Find your place in the table",
+     "detail": "Rule 280’s table (Sl. Nos. 1 to 3) names the states, districts and tehsils in each band. Your posting decides the limit, not where your family lives."
+    },
+    {
+     "title": "Check the allowance is named",
+     "detail": "It must be paid as a special compensatory, remote-locality or tough-location allowance, not folded into a general special allowance."
+    },
+    {
+     "title": "Let payroll exempt it",
+     "detail": "Your employer treats the allowance, up to the monthly limit, as exempt before working out TDS in the old regime."
+    },
+    {
+     "title": "Or claim it in your return",
+     "detail": "If payroll taxed it, choose the old regime in your ITR and show the exempt part there."
+    }
+   ],
+   "need": [
+    "A posting order or salary slip showing the allowance and where you work"
+   ],
+   "watch_out": [
+    "Old regime only: the new regime taxes it in full.",
+    "It can’t be claimed together with the field-area or counter-insurgency allowance exemptions for the same posting.",
+    "Only the months you are posted there count."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/remote-area-allowance/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/remote-area-allowance.md"
+  },
+  {
    "slug": "standard-deduction",
    "name": "Standard deduction",
    "summary": "₹75,000 comes off salary or pension in the new regime and ₹50,000 in the old, with no bills, no proof and nothing to declare.",
@@ -2449,6 +2641,141 @@
    ],
    "url": "https://manishpolidas.github.io/taxbachat/childrens-education-allowance/",
    "markdown": "https://manishpolidas.github.io/taxbachat/childrens-education-allowance.md"
+  },
+  {
+   "slug": "free-education-for-employees-children",
+   "name": "Free schooling for your children through your employer",
+   "summary": "Free or cheaper education for your child at a school your employer owns, or at another school because of your job, is not taxed while its value is up to ₹3,000 a month a child, in either regime.",
+   "intro": "Free or cheaper education for your child at a school your employer owns, or at another school because of your job, is not taxed while its value is up to ₹3,000 a month a child, in either regime.",
+   "topic": "Kids and family",
+   "kind": "Tax-free income",
+   "done_by": "Your employer",
+   "regime": "both",
+   "up_to_inr": 22464,
+   "worked_on": "on ₹72,000 a year, ₹3,000 a month for each of two children",
+   "rate": 0.312,
+   "deadline": null,
+   "for": [
+    "Salaried",
+    "Government job",
+    "Parent"
+   ],
+   "law": {
+    "income_tax_act_1961": "17(2), Rule 3(5)",
+    "income_tax_act_2025": "17(1), Rule 15",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 and its rules it was section 17(2) and Rule 3(5). Under the Income-tax Act, 2025 and its rules, which apply from 1 April 2026, it is section 17(1) and Rule 15."
+   },
+   "source": {
+    "name": "Income-tax e-filing portal",
+    "url": "https://www.incometax.gov.in/iec/foportal/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Rules, 2026, rule 15(4), Table III, Sl. No. 3 (PDF, e-filing portal)",
+     "url": "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf"
+    }
+   ],
+   "checked": "2026-12-22",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Check how the schooling is given",
+     "detail": "It counts when the school is owned and run by your employer, or when another school gives free or cheaper places because of your job, such as through a tie-up."
+    },
+    {
+     "title": "Compare with a nearby school",
+     "detail": "The benefit is valued at the cost of education in a similar school nearby, less what you pay."
+    },
+    {
+     "title": "Stay within ₹3,000 a month a child",
+     "detail": "Up to that, nothing is added to your salary; above it, the rule values the benefit as a perk."
+    }
+   ],
+   "need": [
+    "A note from your employer or the school of the fee concession"
+   ],
+   "watch_out": [
+    "Fees your employer repays for any school you choose are salary, not this benefit.",
+    "Free education given another way, such as paying the school directly, is valued at what the employer spends."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/free-education-for-employees-children/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/free-education-for-employees-children.md"
+  },
+  {
+   "slug": "rent-without-hra-80gg",
+   "name": "Rent you pay with no HRA (80GG)",
+   "summary": "If you pay rent and get no HRA, because you are self-employed or your salary has none, you can deduct up to ₹5,000 a month in the old regime: the least of that, 25% of total income and rent minus 10% of total income.",
+   "intro": "If you pay rent and get no HRA, because you are self-employed or your salary has none, you can deduct up to ₹5,000 a month in the old regime: the least of that, 25% of total income and rent minus 10% of total income.",
+   "topic": "Your home",
+   "kind": "Deduction",
+   "done_by": "You",
+   "regime": "old",
+   "up_to_inr": 18720,
+   "worked_on": "on ₹60,000 a year, the ₹5,000-a-month cap",
+   "rate": 0.312,
+   "deadline": {
+    "label": "31 July 2027",
+    "date": "2027-07-31"
+   },
+   "for": [
+    "Paying rent",
+    "Self-employed",
+    "Salaried"
+   ],
+   "law": {
+    "income_tax_act_1961": "80GG, Rule 11B",
+    "income_tax_act_2025": "134, Rule 65",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 and its rules it was section 80GG and Rule 11B. Under the Income-tax Act, 2025 and its rules, which apply from 1 April 2026, it is section 134 and Rule 65."
+   },
+   "source": {
+    "name": "Income-tax e-filing portal",
+    "url": "https://www.incometax.gov.in/iec/foportal/"
+   },
+   "sources": [
+    {
+     "name": "e-filing portal, ITR-1 help: section 80GG, its three limits and the Form 10BA requirement",
+     "url": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1"
+    },
+    {
+     "name": "Income-tax Rules, 2026, rule 65 and Form No. 31: declaration for the deduction under section 134 for rent paid (PDF, e-filing portal)",
+     "url": "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf"
+    }
+   ],
+   "checked": "2026-12-22",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Check you get no HRA",
+     "detail": "It is for freelancers, the self-employed, and employees whose salary has no house rent allowance."
+    },
+    {
+     "title": "Check you own no home where you live or work",
+     "detail": "Neither you, your spouse nor your minor child may own a home in the place where you live or work, and you must not be claiming another home as self-occupied."
+    },
+    {
+     "title": "Work out the three limits",
+     "detail": "You deduct the least of rent paid minus 10% of total income, 25% of total income, and ₹5,000 a month."
+    },
+    {
+     "title": "File Form 31, then your return",
+     "detail": "Form 31 (it replaced Form 10BA) is the declaration of rent and landlord details, filed on the e-filing portal. Enter its acknowledgement number in the 80GG schedule of your return, filed in the old regime by 31 July."
+    }
+   ],
+   "need": [
+    "Rent agreement and rent receipts, or bank records of the rent",
+    "Landlord’s name, address and PAN"
+   ],
+   "watch_out": [
+    "Old regime only.",
+    "Not if your salary includes HRA; then the HRA exemption is the route.",
+    "Total income here is before this deduction, leaving out long-term capital gains and short-term gains on listed shares and equity funds."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/rent-without-hra-80gg/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/rent-without-hra-80gg.md"
   },
   {
    "slug": "meal-vouchers",
@@ -4267,6 +4594,245 @@
    "markdown": "https://manishpolidas.github.io/taxbachat/travel-and-daily-allowances-for-work.md"
   },
   {
+   "slug": "underground-allowance-for-miners",
+   "name": "Underground allowance for miners",
+   "summary": "If you work in underground mines, an underground allowance is tax-free up to 15% of your basic pay. Old regime only.",
+   "intro": "If you work in underground mines, an underground allowance is tax-free up to 15% of your basic pay. Old regime only.",
+   "topic": "Your salary",
+   "kind": "Tax-free income",
+   "done_by": "Your employer",
+   "regime": "old",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": 0.312,
+   "deadline": null,
+   "for": [
+    "Salaried",
+    "Government job"
+   ],
+   "law": {
+    "income_tax_act_1961": "10(14)(ii), Rule 2BB(2)",
+    "income_tax_act_2025": "11, Sch. III, Rule 280",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 and its rules it was section 10(14)(ii) and Rule 2BB(2). Under the Income-tax Act, 2025 and its rules, which apply from 1 April 2026, it is section 11, Schedule III and Rule 280."
+   },
+   "source": {
+    "name": "Income-tax e-filing portal",
+    "url": "https://www.incometax.gov.in/iec/foportal/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Rules, 2026, rule 280(2), Table Sl. No. 12, and rule 280(3) (PDF, e-filing portal)",
+     "url": "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf"
+    }
+   ],
+   "checked": "2026-12-22",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Check the allowance is named",
+     "detail": "It must be paid as an underground allowance for working in uncongenial, unnatural conditions in underground mines."
+    },
+    {
+     "title": "Work out 15% of basic pay",
+     "detail": "That is the most that is tax-free; the rest of the allowance is salary."
+    },
+    {
+     "title": "Let payroll exempt it",
+     "detail": "Your employer leaves the exempt part out before working out TDS in the old regime."
+    }
+   ],
+   "need": [
+    "Pay slips showing basic pay and the underground allowance"
+   ],
+   "watch_out": [
+    "Old regime only.",
+    "Only work underground counts, not surface jobs at a mine."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/underground-allowance-for-miners/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/underground-allowance-for-miners.md"
+  },
+  {
+   "slug": "helper-allowance",
+   "name": "Helper allowance",
+   "summary": "If your employer pays an allowance for a helper you engage to do your official work, what you actually spend on the helper is tax-free. Old regime only.",
+   "intro": "If your employer pays an allowance for a helper you engage to do your official work, what you actually spend on the helper is tax-free. Old regime only.",
+   "topic": "Your salary",
+   "kind": "Tax-free income",
+   "done_by": "Your employer",
+   "regime": "old",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": 0.312,
+   "deadline": null,
+   "for": [
+    "Salaried",
+    "Government job"
+   ],
+   "law": {
+    "income_tax_act_1961": "10(14)(i), Rule 2BB(1)",
+    "income_tax_act_2025": "11, Sch. III, Rule 280",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 and its rules it was section 10(14)(i) and Rule 2BB(1). Under the Income-tax Act, 2025 and its rules, which apply from 1 April 2026, it is section 11, Schedule III and Rule 280."
+   },
+   "source": {
+    "name": "Income-tax e-filing portal",
+    "url": "https://www.incometax.gov.in/iec/foportal/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Rules, 2026, rule 280(1)(e) and 280(3) (PDF, e-filing portal)",
+     "url": "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf"
+    }
+   ],
+   "checked": "2026-12-22",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Check the helper is for work",
+     "detail": "The helper must be engaged for the duties of your job, not for your home."
+    },
+    {
+     "title": "Pay by bank and keep records",
+     "detail": "Payments, an agreement or receipts from the helper show what you spent."
+    },
+    {
+     "title": "Hand the proof to payroll",
+     "detail": "Your employer exempts what you spent, up to the allowance; any unspent part is salary."
+    }
+   ],
+   "need": [
+    "Proof of payments to the helper"
+   ],
+   "watch_out": [
+    "Old regime only.",
+    "Only what you actually spend is exempt."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/helper-allowance/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/helper-allowance.md"
+  },
+  {
+   "slug": "academic-and-research-allowance",
+   "name": "Academic and research allowance",
+   "summary": "Teachers and researchers in educational and research institutions: an allowance for academic, research and training work is tax-free to the extent you spend it on that work. Old regime only.",
+   "intro": "Teachers and researchers in educational and research institutions: an allowance for academic, research and training work is tax-free to the extent you spend it on that work. Old regime only.",
+   "topic": "Your salary",
+   "kind": "Tax-free income",
+   "done_by": "Your employer",
+   "regime": "old",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": 0.312,
+   "deadline": null,
+   "for": [
+    "Salaried",
+    "Government job"
+   ],
+   "law": {
+    "income_tax_act_1961": "10(14)(i), Rule 2BB(1)",
+    "income_tax_act_2025": "11, Sch. III, Rule 280",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 and its rules it was section 10(14)(i) and Rule 2BB(1). Under the Income-tax Act, 2025 and its rules, which apply from 1 April 2026, it is section 11, Schedule III and Rule 280."
+   },
+   "source": {
+    "name": "Income-tax e-filing portal",
+    "url": "https://www.incometax.gov.in/iec/foportal/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Rules, 2026, rule 280(1)(f) and 280(3) (PDF, e-filing portal)",
+     "url": "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf"
+    }
+   ],
+   "checked": "2026-12-22",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Check the allowance is named",
+     "detail": "It must be granted to encourage academic, research and training pursuits in an educational or research institution, such as a research or book allowance."
+    },
+    {
+     "title": "Keep bills",
+     "detail": "Books, journals, conference fees and research costs show what you spent."
+    },
+    {
+     "title": "Hand the bills to payroll",
+     "detail": "Your employer exempts what you spent, up to the allowance; any unspent part is salary."
+    }
+   ],
+   "need": [
+    "Bills for books, journals, courses or research costs"
+   ],
+   "watch_out": [
+    "Old regime only.",
+    "Only what you actually spend on the work is exempt."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/academic-and-research-allowance/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/academic-and-research-allowance.md"
+  },
+  {
+   "slug": "laptop-from-your-employer",
+   "name": "A laptop, tablet or phone from your employer",
+   "summary": "Using a laptop, computer, tablet or mobile phone your employer owns or hires is not a taxable perk, even at home, in either regime. If you later buy it, its value drops 50% a year it was in use.",
+   "intro": "Using a laptop, computer, tablet or mobile phone your employer owns or hires is not a taxable perk, even at home, in either regime. If you later buy it, its value drops 50% a year it was in use.",
+   "topic": "Your salary",
+   "kind": "Tax-free income",
+   "done_by": "Your employer",
+   "regime": "both",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": 0.312,
+   "deadline": null,
+   "for": [
+    "Salaried"
+   ],
+   "law": {
+    "income_tax_act_1961": "17(2), Rule 3(7)(vii)",
+    "income_tax_act_2025": "17(1), Rule 15",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 and its rules it was section 17(2) and Rule 3(7)(vii). Under the Income-tax Act, 2025 and its rules, which apply from 1 April 2026, it is section 17(1) and Rule 15."
+   },
+   "source": {
+    "name": "Income-tax e-filing portal",
+    "url": "https://www.incometax.gov.in/iec/foportal/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Rules, 2026, rule 15(5), Table IV, Sl. Nos. 7 and 8 (PDF, e-filing portal)",
+     "url": "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf"
+    }
+   ],
+   "checked": "2026-12-22",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Ask for the device instead of an allowance",
+     "detail": "A laptop or phone the employer owns is not taxed; a cash allowance to buy your own is salary."
+    },
+    {
+     "title": "Use it freely",
+     "detail": "Rule 15 values the use of other movable assets at 10% of cost a year, but leaves out laptops, computers, tablets and mobile phones."
+    },
+    {
+     "title": "Buying it when you leave",
+     "detail": "If your employer sells it to you, the taxable value is its cost less 50% for each completed year it was used (reducing balance), less what you pay."
+    }
+   ],
+   "need": [
+    "Nothing beyond the device being in your employer’s name"
+   ],
+   "watch_out": [
+    "The device must belong to or be hired by your employer.",
+    "A gift of the device outright can be a perk; ask payroll how they treat it."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/laptop-from-your-employer/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/laptop-from-your-employer.md"
+  },
+  {
    "slug": "car-from-your-employer",
    "name": "A car from your employer",
    "summary": "A company car you also use privately is taxed at a flat ₹5,000 a month (up to 1.6 litres, electric cars included) or ₹7,000 for bigger cars, plus ₹3,000 for a driver, often far less than the car costs.",
@@ -4864,6 +5430,67 @@
    ],
    "url": "https://manishpolidas.github.io/taxbachat/employer-group-health-insurance/",
    "markdown": "https://manishpolidas.github.io/taxbachat/employer-group-health-insurance.md"
+  },
+  {
+   "slug": "employer-paid-hospital-treatment",
+   "name": "Hospital treatment your employer pays for",
+   "summary": "When your employer pays for your treatment for a serious illness on the prescribed list, such as cancer, heart surgery or a fracture needing surgery, in a hospital the Chief Commissioner has approved, it is not a taxable perk, in either regime.",
+   "intro": "When your employer pays for your treatment for a serious illness on the prescribed list, such as cancer, heart surgery or a fracture needing surgery, in a hospital the Chief Commissioner has approved, it is not a taxable perk, in either regime.",
+   "topic": "Health",
+   "kind": "Tax-free income",
+   "done_by": "Your employer",
+   "regime": "both",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": 0.312,
+   "deadline": null,
+   "for": [
+    "Salaried",
+    "Government job"
+   ],
+   "law": {
+    "income_tax_act_1961": "17(2)",
+    "income_tax_act_2025": "17(2)(b)(ii), Rule 18",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 17(2). Under the Income-tax Act, 2025 and its rules, which apply from 1 April 2026, it is section 17(2)(b)(ii) and Rule 18."
+   },
+   "source": {
+    "name": "Income-tax e-filing portal",
+    "url": "https://www.incometax.gov.in/iec/foportal/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Rules, 2026, rule 18: medical treatment of prescribed diseases in approved hospitals, for section 17(2)(b)(ii) (PDF, e-filing portal)",
+     "url": "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf"
+    }
+   ],
+   "checked": "2026-12-22",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Check the illness is on the list",
+     "detail": "Rule 18(3) lists cancer, tuberculosis, AIDS, surgery on the heart, lungs, brain, kidneys, liver and other organs, eye, ear, nose and throat surgery, fractures needing surgery, gynaecological and obstetric surgery, and hospital stays of at least three days for burns, mental illness and some other conditions."
+    },
+    {
+     "title": "Check the hospital is approved",
+     "detail": "It must be approved by the Principal Chief Commissioner or Chief Commissioner of Income-tax under rule 18; ask the hospital or your employer."
+    },
+    {
+     "title": "Claim it through your employer",
+     "detail": "Hand over the bills; payroll leaves the amount out of your taxable salary."
+    }
+   ],
+   "need": [
+    "Hospital bills and discharge summary",
+    "The hospital’s approval details"
+   ],
+   "watch_out": [
+    "A fixed medical allowance, or repayment of everyday medical bills, is taxed as salary.",
+    "A loan from your employer for these illnesses is also not a perk, except the part repaid by your insurer."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/employer-paid-hospital-treatment/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/employer-paid-hospital-treatment.md"
   },
   {
    "slug": "gifts-to-adult-children",

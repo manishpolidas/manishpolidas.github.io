@@ -1,7 +1,7 @@
 /* Inflation calculator: what an amount today will cost in future, what a past amount is worth today (at a rate you
    choose or by the government's Cost Inflation Index), and the indexed cost of an asset for capital gains.
-   The Cost Inflation Index table below is the one the CBDT notified, 2001-02 (100) to 2026-27 (384): tools/goals.py
-   reads it from here to print the table on the page, so edit it in this one place. */
+   The Cost Inflation Index comes from cii.js (TB.CII), loaded before this; tools/goals.py prints the same table
+   through taxjs.cii(). */
 (function () {
   var TB = window.TB, T = TB.T, G = TB.goal;
   var money = T.money, big = G.big;
@@ -10,13 +10,9 @@
   var SP = {}; TB.tax.SPECIAL.forEach(function (s) { SP[s.key] = s.rate; });
   var R_PLAIN = SP.ltcg112, R_IDX = SP.ltcg112idx, P_PLAIN = T.pct(R_PLAIN, 1), P_IDX = T.pct(R_IDX, 1);
 
-  /*CII*/
-  var CII = [["2001-02", 100], ["2002-03", 105], ["2003-04", 109], ["2004-05", 113], ["2005-06", 117], ["2006-07", 122],
-    ["2007-08", 129], ["2008-09", 137], ["2009-10", 148], ["2010-11", 167], ["2011-12", 184], ["2012-13", 200],
-    ["2013-14", 220], ["2014-15", 240], ["2015-16", 254], ["2016-17", 264], ["2017-18", 272], ["2018-19", 280],
-    ["2019-20", 289], ["2020-21", 301], ["2021-22", 317], ["2022-23", 331], ["2023-24", 348], ["2024-25", 363],
-    ["2025-26", 376], ["2026-27", 384]];
-  /*END*/
+  // Rows of [tax year, index], such as 2001-02 and 100, built from cii.js (TB.CII), the one copy of the index.
+  var CII = Object.keys(TB.CII).map(Number).sort(function (a, b) { return a - b; })
+    .map(function (y) { return [y + "-" + String(y + 1).slice(2), TB.CII[y]]; });
   var IDX = {};
   CII.forEach(function (r) { IDX[r[0]] = r[1]; });
   var yr = function (fy) { return +fy.slice(0, 4); };

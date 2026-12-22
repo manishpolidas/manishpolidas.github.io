@@ -1189,6 +1189,7 @@ GUIDE_CALC = {
     "gst-registration-threshold": ("gst-registration-checker", "GST registration need"),
     "export-services-under-lut": ("gst-export-checker", "export status under GST"),
     "pay-msme-suppliers-within-45-days": ("msme-payment-tracker", "MSME payment deadlines"),
+    "partner-salary-and-interest-from-a-firm": ("partner-remuneration-calculator", "partners’ pay and interest a firm can deduct"),
 }
 
 # Guides a calculator lists but where no calculator works out the guide's main question; kept off the warning.

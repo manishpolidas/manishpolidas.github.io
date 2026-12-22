@@ -74,7 +74,9 @@ def optimiser(ui):
         example={"ctc": "3000000", "regime": "new", "city": "metro"},
         next=[("in-hand-salary-calculator", "Your in-hand salary"), ("employer-nps-calculator", "Employer NPS contribution"), ("old-vs-new", "Old regime or new?")],
         related=["employer-nps-contribution", "meal-vouchers", "gifts-from-your-employer", "phone-and-internet-bills",
-                 "hra-exemption", "leave-travel-allowance", "car-from-your-employer", "standard-deduction"],
+                 "hra-exemption", "leave-travel-allowance", "car-from-your-employer", "standard-deduction",
+                 "remote-area-allowance", "running-allowance-for-transport-staff", "helper-allowance",
+                 "academic-and-research-allowance"],
         sections=[
             ("How this differs from the salary simulator", f"<p>The {ui.tool('salary-simulator', 'salary simulator')} shows "
              "the most you could cut your tax, step by step, from the salary you have, and includes things you pay for yourself, "

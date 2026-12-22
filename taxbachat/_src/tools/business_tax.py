@@ -236,7 +236,7 @@ def tools(ui):
         css=hide_css,
         example={"kind": "biz", "turn": "15000000", "cash": "1500000", "profit": "500000"},
         related=["business-expenses", "presumptive-tax-for-small-business", "presumptive-tax-for-professionals",
-                 "traders-business-expenses", "new-employee-deduction"],
+                 "traders-business-expenses", "new-employee-deduction", "partner-salary-and-interest-from-a-firm"],
         assume="Assumes you are a resident individual, HUF or firm, and that a business loss isn’t set off against "
                "salary.",
         sections=[
@@ -492,7 +492,8 @@ def tools(ui):
         layout="stack",
         example={"sup_1": "Asha Packaging", "typ_1": "micro", "amt_1": "250000", "inv_1": "2027-02-01",
                  "acc_1": "2027-02-03", "days_1": "30"},
-        related=["pay-msme-suppliers-within-45-days", "business-expenses", "presumptive-tax-for-small-business"],
+        related=["pay-msme-suppliers-within-45-days", "business-expenses", "presumptive-tax-for-small-business",
+                 "pay-taxes-bonus-and-loan-interest-before-filing"],
         assume="Assumes each bill is an expense of the year it was received, and treats a blank paid date as unpaid on "
                "31 March 2027.",
         sections=[

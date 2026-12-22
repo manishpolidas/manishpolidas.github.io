@@ -1190,6 +1190,7 @@ GUIDE_CALC = {
     "export-services-under-lut": ("gst-export-checker", "export status under GST"),
     "pay-msme-suppliers-within-45-days": ("msme-payment-tracker", "MSME payment deadlines"),
     "partner-salary-and-interest-from-a-firm": ("partner-remuneration-calculator", "partners’ pay and interest a firm can deduct"),
+    "rent-without-hra-80gg": ("hra-calculator", "80GG deduction"),
 }
 
 # Guides a calculator lists but where no calculator works out the guide's main question; kept off the warning.
@@ -1200,6 +1201,31 @@ GUIDE_CALC_SKIP = {
     "lower-tds-certificate": "application",
     "no-return-at-75-with-pension-and-interest": "indirect",
     "reply-to-a-mismatch-notice": "procedural",
+    "remote-area-allowance": "allowance: tools take the tax-free amount, not the place limits",
+    "armed-forces-field-and-high-altitude-allowances": "allowance: tools take the tax-free amount, not the place limits",
+    "running-allowance-for-transport-staff": "allowance: tools take the tax-free amount, not the 70% rule",
+    "underground-allowance-for-miners": "allowance: tools take the tax-free amount, not the 15% of basic limit",
+    "helper-allowance": "allowance: tax-free only to what you spend",
+    "academic-and-research-allowance": "allowance: tax-free only to what you spend",
+    "laptop-from-your-employer": "no perk to work out",
+    "employer-paid-hospital-treatment": "no perk to work out",
+    "free-education-for-employees-children": "perk: the perks checker covers the education allowance, not free schooling",
+    "additional-depreciation-on-new-machinery": "business: the expense tool leaves out additional depreciation",
+    "write-off-bad-debts": "business: a book entry, no figure to work out",
+    "pay-taxes-bonus-and-loan-interest-before-filing": "business: timing rule",
+    "in-house-scientific-research": "business: broad",
+    "business-donations-for-research": "business: broad",
+    "preliminary-expenses-over-five-years": "business: broad",
+    "biodegradable-waste-business": "business: broad",
+    "partners-share-of-firm-profit": "no firm calculator",
+    "shift-a-factory-out-of-a-city": "capital gains: the exemption tool covers houses and farmland, not factories",
+    "factory-land-taken-by-the-government": "capital gains: the exemption tool covers houses and farmland, not factories",
+    "tea-coffee-and-rubber-growers": "no agricultural income calculator",
+    "tea-coffee-and-rubber-development-account": "no agricultural income calculator",
+    "plantation-replanting-subsidy": "no agricultural income calculator",
+    "government-awards-and-rewards": "exempt: nothing to work out",
+    "money-from-your-huf": "exempt: nothing to work out",
+    "mp-and-mla-allowances": "exempt: nothing to work out",
 }
 
 # Guides with no button above: a short "Related tools" line under the lede instead (guide slug -> calculator slugs).
@@ -1210,6 +1236,43 @@ GUIDE_RELATED = {
     "lower-tds-certificate": ["tds-rate-finder", "form-15g-15h-checker"],
     "no-return-at-75-with-pension-and-interest": ["must-i-file-itr-checker", "senior-citizen-tax-calculator"],
     "reply-to-a-mismatch-notice": ["ais-matcher", "notice-explainer", "tax-notice-risk-checker"],
+    "remote-area-allowance": ["salary-slip-decoder", "salary-structure-optimiser", "income-tax-calculator"],
+    "armed-forces-field-and-high-altitude-allowances": [
+        "salary-slip-decoder", "income-tax-calculator", "regime-breakeven-finder"],
+    "running-allowance-for-transport-staff": [
+        "salary-slip-decoder", "salary-structure-optimiser", "income-tax-calculator"],
+    "underground-allowance-for-miners": ["salary-slip-decoder", "income-tax-calculator", "regime-breakeven-finder"],
+    "helper-allowance": ["salary-slip-decoder", "salary-structure-optimiser", "income-tax-calculator"],
+    "academic-and-research-allowance": ["salary-slip-decoder", "salary-structure-optimiser", "income-tax-calculator"],
+    "laptop-from-your-employer": ["employer-perks-tax-checker", "salary-slip-decoder", "salary-structure-optimiser"],
+    "employer-paid-hospital-treatment": [
+        "employer-perks-tax-checker", "disability-deduction-calculator", "health-insurance-cover-calculator"],
+    "free-education-for-employees-children": [
+        "employer-perks-tax-checker", "pro-salary-restructuring", "education-cost-planner"],
+    "additional-depreciation-on-new-machinery": [
+        "business-expense-calculator", "tax-audit-checker", "presumptive-tax-calculator"],
+    "write-off-bad-debts": ["business-expense-calculator", "presumptive-tax-calculator", "freelancer-tax-calculator"],
+    "pay-taxes-bonus-and-loan-interest-before-filing": [
+        "business-expense-calculator", "msme-payment-tracker", "tax-audit-checker"],
+    "in-house-scientific-research": ["business-expense-calculator", "tax-audit-checker", "presumptive-tax-calculator"],
+    "business-donations-for-research": [
+        "business-expense-calculator", "deduction-checker", "freelancer-tax-calculator"],
+    "preliminary-expenses-over-five-years": [
+        "business-expense-calculator", "presumptive-tax-calculator", "freelancer-tax-calculator"],
+    "biodegradable-waste-business": [
+        "business-expense-calculator", "presumptive-tax-calculator", "income-tax-calculator"],
+    "partners-share-of-firm-profit": ["which-itr-form", "income-heads-finder", "income-tax-calculator"],
+    "shift-a-factory-out-of-a-city": [
+        "capital-gains-exemption-calculator", "property-capital-gains-calculator", "advance-tax-calculator"],
+    "factory-land-taken-by-the-government": [
+        "capital-gains-exemption-calculator", "property-capital-gains-calculator", "advance-tax-calculator"],
+    "tea-coffee-and-rubber-growers": ["income-heads-finder", "business-expense-calculator", "income-tax-calculator"],
+    "tea-coffee-and-rubber-development-account": [
+        "business-expense-calculator", "income-heads-finder", "income-tax-calculator"],
+    "plantation-replanting-subsidy": ["income-heads-finder", "business-expense-calculator", "income-tax-calculator"],
+    "government-awards-and-rewards": ["income-heads-finder", "winnings-tax-calculator", "income-tax-calculator"],
+    "money-from-your-huf": ["huf-tax-calculator", "gift-tax-calculator", "income-heads-finder"],
+    "mp-and-mla-allowances": ["income-heads-finder", "income-tax-calculator", "regime-breakeven-finder"],
 }
 
 

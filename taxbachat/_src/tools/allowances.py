@@ -94,7 +94,8 @@ def _hra(ui):
         sample=True,
         assume="Assumes salary, HRA and rent are spread evenly over the months you give, and that you are a resident.",
         related=["hra-exemption", "pay-rent-to-your-parents", "hra-and-home-loan-together",
-                 "claim-what-your-employer-missed", "choose-the-cheaper-regime", "file-on-time-to-keep-old-regime"],
+                 "claim-what-your-employer-missed", "choose-the-cheaper-regime", "file-on-time-to-keep-old-regime",
+                 "rent-without-hra-80gg"],
         sections=[
             ("How HRA is worked out", ui.steps([
                 ("Find your salary for HRA", "Basic pay plus dearness allowance, if your terms of employment count it as salary. Other "

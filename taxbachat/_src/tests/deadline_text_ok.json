@@ -166,5 +166,19 @@
   "date": "31 July 2027",
   "context": "31 July 2027, the due date of your return",
   "reason": "Input hint on the two-employers calculator: the default day for 234B/234C (STALE_TEXT struct-two.js, a label of fact)"
+ },
+ {
+  "check": "date",
+  "deadline": "year end",
+  "date": "1st April",
+  "context": "The Act, section 3(1):“tax year” means the twelve months period of the",
+  "reason": "Act section 3(1) quoted on the glossary: the start of the tax year, not a year-end deadline"
+ },
+ {
+  "check": "date",
+  "deadline": "return due",
+  "date": "30 September 2027",
+  "context": "30 September 2027 for a return due 31 October 2027.",
+  "reason": "tax audit report date (one month before the 31 October audit-case return date), not the return due date"
  }
 ]

@@ -148,7 +148,7 @@
    }
   },
   {
-   "name": "Dividends $100 x 85 = 8,500; Indian tax 15% + cess = 1,326; US tax 25% = $25 x 85 = 2,125 is more, so credit capped at 1,326",
+   "name": "Dividends $100 x 85 = 8,500 in 2026-27 with the vest's 1,70,000 perquisite (10 x 200 x 85) as salary: slab income 15,00,000 + 1,70,000 - 75,000 + 8,500 = 16,03,500, tax 20,000 + 40,000 + 60,000 + 20% x 3,500 (700) = 1,20,700 + cess 4,828 = 1,25,528; without the dividend 15,95,000: 1,19,250 + cess = 1,24,020, so the dividend adds 1,508. Credit (Rule 76(7)(a), average rate): 1,25,528 / 16,03,500 x 8,500 = 665; US tax $25 x 85 = 2,125 is more, so credit 665",
    "in": {
     "rate": 85,
     "asof": "2026-12-09",
@@ -161,11 +161,13 @@
    },
    "expect": {
     "n.divInr": 8500,
-    "n.ftc": 1326
+    "n.divTax": 1508,
+    "n.ftc": 665,
+    "n.divIndia": 665
    }
   },
   {
-   "name": "US tax withheld only $10 = 850 is below the Indian 1,326: credit is 850",
+   "name": "US tax withheld only $5 = 425 is below the Indian tax on the dividend at the average rate, 665 (case above): credit is 425",
    "in": {
     "rate": 85,
     "asof": "2026-12-09",
@@ -174,10 +176,10 @@
     "vs_1": 10,
     "vp_1": 200,
     "dv": 100,
-    "dt": 10
+    "dt": 5
    },
    "expect": {
-    "n.ftc": 850
+    "n.ftc": 425
    }
   },
   {
@@ -222,6 +224,22 @@
    "expect": {
     "empty": true,
     "emptySub": "~vest 3"
+   }
+  },
+  {
+   "name": "Vest of 1000 shares x $20 x 85 = 17,00,000 on 15 August 2026 with no cash salary. No other salary: the perquisite is salary (section 17(2)), so the 75,000 standard deduction applies to it. 17,00,000 - 75,000 = 16,25,000: 20,000 + 40,000 + 60,000 + 20% x 25,000 (5,000) = 1,25,000 + cess 5,000 = 1,30,000 (as income-tax-calculator with 17 lakh salary; regression: it was taxed as other income, 1,45,600)",
+   "in": {
+    "rate": 85,
+    "asof": "2026-12-09",
+    "salary": 0,
+    "vd_1": "2026-08-15",
+    "vs_1": 1000,
+    "vp_1": 20
+   },
+   "expect": {
+    "n.perq": 1700000,
+    "n.tax": 130000,
+    "n.tax2627": 130000
    }
   }
  ]

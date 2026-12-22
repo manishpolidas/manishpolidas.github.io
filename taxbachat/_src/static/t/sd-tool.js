@@ -6,7 +6,9 @@
   var link = function (slug, text, q) { var h = (data().links || {})[slug]; return h ? '<a href="' + h + (q || "") + '">' + text + "</a>" : text; };
   var KEYS = ["basic", "da", "hra", "lta", "special", "conv", "medical", "bonus", "meal", "tel", "gross", "ctc", "epfer", "npser", "grat", "ins", "epfee", "pt", "tds", "net"];
   var EARN = ["basic", "da", "hra", "lta", "special", "conv", "medical", "bonus", "meal", "tel"];
-  var MEAL_YEAR = 200 * 22 * 12; // Rs 200 a meal, one meal on each of about 22 working days, 12 months
+  // A meal card is tax-free up to ₹200 a meal (TB.tax.L.meal, rule 15): meals a month (default 22 working days, at
+  // most 31) × 12, as salary-structure-optimiser and employer-perks-tax-checker count it.
+  var mealYear = function (v) { var k = +v.meals > 0 ? Math.min(31, +v.meals) : 22; return { k: k, cap: ((TB.tax.L && TB.tax.L.meal) || 200) * k * 12 }; };
   var ceil1 = function (x) { return Math.round(x); };
 
   function calc(v) {
@@ -41,6 +43,7 @@
     var capNew = (L.enpsNew || 0.14) * bd, capOld = (L.enpsOld || 0.1) * bd, retire = L.retireCap || 750000;
     var agg = Math.max(0, erpf + nps - retire);
     var extra = function (cap) { return Math.max(Math.max(0, nps - cap), agg); };
+    var MY = mealYear(v), MEAL_YEAR = MY.cap;
     var mealEx = Math.min(A.meal, MEAL_YEAR);
     var hraEx = rent > 0 && A.hra > 0 ? Math.max(0, Math.min(A.hra, rent - 0.1 * bd, (metro ? 0.5 : 0.4) * bd)) : 0;
     var c80 = Math.min(TB.tax.L.c80, eepf + n("c80x"));
@@ -91,7 +94,7 @@
     else if (A.hra > 0 && rent > 0 && best === "new" && hraEx > 0) save.push("<b>HRA only helps in the old regime.</b> Your HRA exemption is worth " + M(hraEx) + " a year in the old regime, but the new regime still leaves you with more after tax. " + link("old-vs-new", "Old vs new regime calculator") + ".");
     if (A.lta > 0) save.push("<b>LTA unclaimed.</b> The " + M(A.lta) + " of LTA is taxed here. In the old regime the fare for trips within India on leave is tax-free, with bills, for two journeys in a four-year block. " + link("leave-travel-allowance", "How LTA works") + ".");
     if (gross > 0 && (A.special + other) / gross > 0.4 && bd / gross < 0.5) save.push("<b>A large special allowance.</b> It is " + Math.round((A.special + other) / gross * 100) + "% of your pay and basic pay is " + Math.round(bd / gross * 100) + "%. A structure that routes part of it into employer NPS, a meal card or other tax-free pay can raise your take-home. " + link("salary-structure-optimiser", "Salary structure optimiser") + ".");
-    if (A.meal > MEAL_YEAR) save.push("<b>Meal card above the limit.</b> Only ₹52,800 a year (₹200 a meal, one a working day) is tax-free here; the rest is taxed.");
+    if (A.meal > MEAL_YEAR) save.push("<b>Meal card above the limit.</b> Only " + M(MEAL_YEAR) + " a year (₹200 a meal, " + MY.k + " meals a month) is tax-free here; the rest is taxed. If you have more meals on it, change the meals a month.");
 
     // Buttons
     var totalCtc = ctc > 0 ? ctc : gross + erpf + nps + grat + ins;
@@ -132,7 +135,7 @@
     var warn = hints.join("<br>");
 
     var work = [["Gross pay", m === 12 ? "Monthly figures times 12" : "As given", gross]];
-    if (mealEx) work.push(["Less tax-free meal card", "Up to ₹200 a meal", -mealEx]);
+    if (mealEx) work.push(["Less tax-free meal card", "Up to ₹200 a meal, " + MY.k + " meals a month: " + M(MEAL_YEAR) + " a year", -mealEx]);
     if (extra(capNew)) work.push(["Add employer money above the limit", "NPS over 14% of basic and DA, or PF and NPS over ₹7.5 lakh", extra(capNew)]);
     tn.lines.forEach(function (l) { work.push(["New regime: " + l[0], "", l[1]]); });
     if (hraEx) work.push(["Old regime: HRA tax-free", "Least of HRA, rent less 10% of basic and DA, and 50% or 40% of basic and DA", -hraEx]);

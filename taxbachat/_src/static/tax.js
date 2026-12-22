@@ -5,6 +5,8 @@
                                        rebate, surcharge with its 15% cap and marginal relief, and 4% cess
    TB.tax.both({...})                  compute() in each regime, and which costs less
    TB.tax.marginal({...}, step)        tax on the next rupees of slab income, as a rate
+   TB.tax.ftc({...}, rows)             foreign tax credit (Rule 76(7)(a), old rule 128(8)): each foreign income's
+                                       Indian tax at the average rate, and the lower of it and the foreign tax
    TB.tax.slabsFor(regime, age, resident, year)
    TB.tax.rebateFor(year), stdFor(year), reliefEnd(year)   new-regime rebate {upto, max}, standard deduction on
                                        salary, and the income where the rebate's marginal relief runs out
@@ -195,6 +197,37 @@
     var a = compute(o), b = compute(Object.assign({}, o, { other: pos(o.other) + step }));
     return (b.total - a.total) / step;
   }
+  // Foreign tax credit, Rule 76(7)(a) of the Income-tax Rules, 2026 (old rule 128(8)): for each source, "the lower of
+  // the tax payable under the Act on such income and the foreign tax paid on such income". The rule doesn't say how to
+  // find the Indian tax on one income; this takes the average rate, as section 160(3)(c) defines the "Indian rate of
+  // tax" (tax after reliefs ÷ total income) for countries with no treaty, and as treaties' "attributable to that
+  // income" is commonly read: the tax on income at slab rates ÷ that income, times the foreign income (after its share
+  // of the standard deduction for salary); a long-term gain under section 112 (old) takes its share of the tax on those
+  // gains. o is compute()'s input with the foreign income already in it. rows: [{kind: "slab" | "sal" | "ltcg", amt,
+  // ftax}], ftax being the foreign tax that can count (after any treaty cap). Returns t (compute(o)), tL and tS (the
+  // tax on long-term gains and the rest), avg, squeeze (below 1 when deductions leave less slab income than the
+  // foreign income), rows with inc, india and credit, and credit (their sum, no more than the year's tax).
+  function ftc(o, rows) {
+    var t = compute(o);
+    var tL = Math.min(t.total, Math.round((t.specialBy.ltcg112 || 0) * (1 + Math.min(t.surRate, 0.15)) * (1 + LIM.cess)));
+    var tS = t.total - tL, avg = t.normal > 0 ? tS / t.normal : 0, fL = pos(o.ltcg112);
+    var stdShare = t.salary > 0 ? t.std / t.salary : 0, slab = 0;
+    var out = (rows || []).map(function (r) {
+      var x = { kind: r.kind === "sal" || r.kind === "ltcg" ? r.kind : "slab", amt: pos(r.amt), ftax: pos(r.ftax) };
+      x.inc = x.kind === "sal" ? x.amt * (1 - stdShare) : x.amt;
+      x.india = x.kind === "ltcg" ? (fL ? tL * Math.min(1, x.amt / fL) : 0) : x.inc * avg;
+      if (x.kind !== "ltcg") slab += x.india;
+      return x;
+    });
+    var squeeze = slab > tS + 0.5 ? tS / slab : 1, credit = 0;
+    out.forEach(function (x) {
+      if (x.kind !== "ltcg") x.india *= squeeze;
+      x.india = Math.round(x.india);
+      x.credit = Math.min(x.ftax, x.india);
+      credit += x.credit;
+    });
+    return { t: t, tL: tL, tS: tS, avg: avg, squeeze: squeeze, rows: out, credit: Math.min(credit, t.total) };
+  }
   function slabsFor(regime, age, res, year) {
     var s = regime === "old" ? OLD(+age || 0, res) : YEARS[chosen(year)].slabs, prev = 0;
     return s.map(function (x) { var r = { from: prev, to: x[0], rate: x[1] }; prev = x[0]; return r; });
@@ -253,7 +286,7 @@
   }
 
   TB.tax = {
-    YEAR: YEAR, YEARS: Object.keys(YEARS), total: total, compute: compute, both: both, marginal: marginal,
+    YEAR: YEAR, YEARS: Object.keys(YEARS), total: total, compute: compute, both: both, marginal: marginal, ftc: ftc,
     slabsFor: slabsFor, npsOwn: npsOwn, rebateFor: function (y) { var Y = YEARS[chosen(y)]; return { upto: Y.rebateUpto, max: Y.rebateMax }; },
     stdFor: function (y) { return YEARS[chosen(y)].std; }, reliefEnd: reliefEnd, num: num, parse: parse, SPECIAL: SPECIAL.map(function (s) { return { key: s[0], rate: s[1], label: s[5] }; }),
     L: LIM // limits for 2026-27 that many tools share (above)

@@ -7,8 +7,10 @@
    TB.gle.fy(iso)                     the tax year a date falls in: "2026-27"
    TB.gle.longTerm(from, to, months)  held for more than `months` months?
    TB.gle.base(v)                     the person's other income, as TB.tax.compute takes it
-   TB.gle.tax(b, add, year)           tax with the extra income in `add` (stcg111a, ltcg112a, ltcg112, other, div, vda)
+   TB.gle.tax(b, add, year)           tax with the extra income in `add` (salary, stcg111a, ltcg112a, ltcg112, other, div,
+                                      vda); a perquisite goes in `salary`, so the standard deduction applies to it
    TB.gle.extra(b, add, year)         the tax those extras add to the base
+   TB.gle.ftcDiv(b, add, div, ftax, year)  credit for foreign tax on a dividend: TB.tax.ftc with `add` and the dividend
    Tax itself is never worked out here: TB.tax.compute does it. */
 (function () {
   var T = TB.T;
@@ -43,13 +45,20 @@
     return { regime: v.regime === "old" ? "old" : "new", age: G.pos(v.age), resident: true,
       salary: G.pos(v.salary), other: G.pos(v.other), ded: G.pos(v.ded) };
   };
-  G.tax = function (b, add, year) {
+  G.input = function (b, add, year) {
     add = add || {};
-    var o = { regime: b.regime, year: G.engineYear(year || "2026-27"), age: b.age, resident: true, salary: b.salary,
+    var o = { regime: b.regime, year: G.engineYear(year || "2026-27"), age: b.age, resident: true, salary: b.salary + G.pos(add.salary),
       other: b.other + G.pos(add.other), div: G.pos(add.div), stcg111a: G.pos(add.stcg111a), ltcg112a: G.pos(add.ltcg112a),
       ltcg112: G.pos(add.ltcg112), vda: G.pos(add.vda) };
     if (b.regime === "old") o.dedOld = b.ded;
-    return TB.tax.compute(o);
+    return o;
+  };
+  G.tax = function (b, add, year) { return TB.tax.compute(G.input(b, add, year)); };
+  // The foreign tax credit on dividends (Rule 76(7)(a)), the same sum as foreign-tax-credit-calculator: the dividend is
+  // added to `add`, and its Indian tax is the average rate on income at slab rates times the dividend (TB.tax.ftc).
+  G.ftcDiv = function (b, add, div, ftax, year) {
+    var r = TB.tax.ftc(G.input(b, Object.assign({}, add, { div: G.pos(add && add.div) + div }), year), [{ kind: "slab", amt: div, ftax: ftax }]);
+    return { india: r.rows[0].india, credit: r.credit, avg: r.avg * r.squeeze };
   };
   G.extra = function (b, add, year) { return G.tax(b, add, year).total - G.tax(b, {}, year).total; };
   G.marginal = function (b, year, step) {

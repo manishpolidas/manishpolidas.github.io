@@ -216,6 +216,20 @@
     "n.perq": 0,
     "n.taxEx": 0
    }
+  },
+  {
+   "name": "Perquisite 1000 x (1,800 - 100) = 17,00,000 with no cash salary. No other salary: the perquisite is salary (section 17(2)), so the 75,000 standard deduction applies to it. 17,00,000 - 75,000 = 16,25,000: 20,000 + 40,000 + 60,000 + 20% x 25,000 (5,000) = 1,25,000 + cess 5,000 = 1,30,000 (as income-tax-calculator with 17 lakh salary; regression: it was taxed as other income, 1,45,600)",
+   "in": {
+    "shares": 1000,
+    "exp": 100,
+    "fmv": 1800,
+    "salary": 0,
+    "exd": "2026-08-15"
+   },
+   "expect": {
+    "n.perq": 1700000,
+    "n.taxEx": 130000
+   }
   }
  ]
 }

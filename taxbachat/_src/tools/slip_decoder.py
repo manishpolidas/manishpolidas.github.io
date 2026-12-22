@@ -55,6 +55,7 @@ def tools(ui):
         + F("medical", "Medical allowance")
         + F("bonus", "Bonus, variable or performance pay", "Paid in cash")
         + F("meal", "Meal card or food coupons", "Tax-free up to ₹200 a meal when it is a card or coupon")
+        + F("meals", "Meals a month on the meal card", "Days you eat from it, up to 31; 22 working days if blank", ph="22", val="22")
         + F("tel", "Telephone or internet reimbursement")
         + F("gross", "Gross pay on the document", "Used to check the parts; blank means the parts added up")
     )
@@ -128,8 +129,8 @@ def tools(ui):
             "A figure for a month is multiplied by 12. A payslip with a one-off bonus or arrears will overstate the year: remove them first.",
             "HRA is tax-free only in the old regime, and only when you give your rent. The tax-free part is the least of the HRA you get, "
             "rent less 10% of basic pay with DA, and 50% (a Big 8 city) or 40% of basic pay with DA.",
-            "A meal card or food coupons are tax-free up to ₹200 a meal, counted as one meal on each of about 22 working days a month, "
-            "₹52,800 a year, in both regimes. A cash meal allowance is fully taxed.",
+            "A meal card or food coupons are tax-free up to ₹200 a meal, for the meals a month you give (22 working days unless you change it, "
+            "₹52,800 a year), in both regimes. A cash meal allowance is fully taxed.",
             "LTA, conveyance, medical and telephone allowances are counted as taxable pay. LTA is tax-free in the old regime only against travel bills.",
             "Employer NPS is tax-free up to 14% of basic pay and DA in the new regime and 10% in the old. Employer PF, NPS and superannuation "
             "together above ₹7.5 lakh a year are taxed. Both are in the sums.",

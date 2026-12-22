@@ -1,0 +1,114 @@
+[
+ {
+  "break": "80eea-for-new-home-loans",
+  "topic": "home-loan interest",
+  "figure": "₹1.5 lakh",
+  "count": 1,
+  "reason": "80EEA's own extra interest deduction (₹1.5 lakh, closed to new loans), on top of the 24(b) ₹2 lakh, not TB.tax.L.home24b"
+ },
+ {
+  "break": "80eea-for-new-home-loans",
+  "topic": "home-loan interest",
+  "figure": "₹45 lakh",
+  "count": 1,
+  "reason": "80EEA eligibility: stamp duty value of the home up to ₹45 lakh, a condition not a deduction limit"
+ },
+ {
+  "break": "affordable-housing-80eea",
+  "topic": "home-loan interest",
+  "figure": "₹1.5 lakh",
+  "count": 2,
+  "reason": "80EEA's own extra interest deduction (₹1.5 lakh), on top of the 24(b) ₹2 lakh, not TB.tax.L.home24b"
+ },
+ {
+  "break": "affordable-housing-80eea",
+  "topic": "home-loan interest",
+  "figure": "₹45 lakh",
+  "count": 1,
+  "reason": "80EEA eligibility: stamp duty value of the home up to ₹45 lakh, a condition not a deduction limit"
+ },
+ {
+  "break": "buyback-taxed-as-capital-gains",
+  "topic": "long-term gains",
+  "figure": "17.5%",
+  "count": 1,
+  "reason": "extra buyback tax for a non-company promoter, on top of the 12.5% long-term rate (30% in all); not a SPECIAL rate"
+ },
+ {
+  "break": "buyback-taxed-as-capital-gains",
+  "topic": "long-term gains",
+  "figure": "22%",
+  "count": 1,
+  "reason": "effective buyback rate for a domestic-company promoter (12.5% + 9.5%); not a SPECIAL rate"
+ },
+ {
+  "break": "buyback-taxed-as-capital-gains",
+  "topic": "long-term gains",
+  "figure": "9.5%",
+  "count": 1,
+  "reason": "extra buyback tax for a domestic-company promoter, on top of the 12.5% long-term rate; not a SPECIAL rate"
+ },
+ {
+  "break": "donations-80g",
+  "topic": "gifts",
+  "figure": "₹2,000",
+  "count": 2,
+  "reason": "80G cash limit (cash donations over ₹2,000 get no deduction); 'gift' here means a donation, not the ₹50,000 gift rule"
+ },
+ {
+  "break": "electric-vehicle-loan-interest-80eeb",
+  "topic": "home-loan interest",
+  "figure": "₹1.5 lakh",
+  "count": 3,
+  "reason": "80EEB's own EV-loan interest deduction (₹1.5 lakh), a different section from 24(b)"
+ },
+ {
+  "break": "gifts-from-your-employer",
+  "topic": "gifts",
+  "figure": "₹14,999",
+  "count": 1,
+  "reason": "employer gifts: the basis works the saving on just under the ₹15,000 perk limit (Rule 15), not the ₹50,000 gift rule"
+ },
+ {
+  "break": "gifts-from-your-employer",
+  "topic": "gifts",
+  "figure": "₹15,000",
+  "count": 1,
+  "reason": "employer gifts and vouchers are tax-free under ₹15,000 a year (perquisite rule), not the ₹50,000 gift rule"
+ },
+ {
+  "break": "meal-vouchers",
+  "topic": "meals",
+  "figure": "₹50",
+  "count": 1,
+  "reason": "the old ₹50-a-meal limit, quoted as what ₹200 replaced"
+ },
+ {
+  "break": "meal-vouchers",
+  "topic": "meals",
+  "figure": "₹52,800",
+  "count": 1,
+  "reason": "worked example: ₹200 a meal x 22 days x 12 months, the yearly amount the saving is worked on"
+ },
+ {
+  "break": "medical-reimbursement-15000",
+  "topic": "80D",
+  "figure": "₹15,000",
+  "count": 1,
+  "reason": "the old tax-free medical reimbursement (ended 2018-19), not an 80D limit"
+ },
+ {
+  "break": "rebate-87a-old-regime",
+  "topic": "rebate",
+  "figure": "₹1",
+  "count": 1,
+  "reason": "'Go ₹1 over and the whole rebate is lost': an illustration of the cliff, not a figure"
+ },
+ {
+  "break": "tcs-on-foreign-remittances",
+  "topic": "gifts",
+  "figure": "₹10 lakh",
+  "count": 1,
+  "reason": "LRS TCS threshold (20% above ₹10 lakh for gifts abroad and investing), not the ₹50,000 gift rule"
+ }
+]

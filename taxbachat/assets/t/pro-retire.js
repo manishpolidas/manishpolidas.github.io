@@ -59,8 +59,10 @@
   }
 
   // After-tax value factor of an NPS rupee at exit, and the tax rate on the pension, in a year whose only income is the pension.
-  function pensionTax(income, age) {
-    var a = TB.tax.compute({ regime: "new", year: START, age: age, salary: income }).total, b = TB.tax.compute({ regime: "old", year: START, age: age, salary: income }).total;
+  // sal: an employer's pension (and lump sums taxed as salary), with the standard deduction; other: an annuity bought from an
+  // insurer (the NPS annuity), which is income from other sources, as on senior-citizen-tax-calculator.
+  function pensionTax(sal, age, other) {
+    var a = TB.tax.compute({ regime: "new", year: START, age: age, salary: sal, other: other || 0 }).total, b = TB.tax.compute({ regime: "old", year: START, age: age, salary: sal, other: other || 0 }).total;
     return { nw: a, od: b, best: Math.min(a, b), reg: b < a ? "old" : "new" };
   }
 
@@ -122,7 +124,7 @@
     var cash = npsEnd * (1 - o.annPct / 100), free = Math.min(cash, 0.6 * npsEnd), cashTax = Math.max(0, cash - free), ann = npsEnd * o.annPct / 100, pen = ann * o.rAnn / 100;
     x.nps = { corpus: R(npsEnd), annPct: o.annPct, cash: R(cash), free: R(free), taxableCash: R(cashTax), annuity: R(ann), pension: R(pen), minAnn: o.gov ? 40 : 20 };
     var penOther = o.retPension * 12;
-    var base = pensionTax(pen + penOther, Math.max(60, o.retAge)), withLump = pensionTax(pen + penOther + cashTax + x.grat.taxable + x.leave.taxable + x.commute.taxable, Math.max(60, o.retAge));
+    var base = pensionTax(penOther, Math.max(60, o.retAge), pen), withLump = pensionTax(penOther + cashTax + x.grat.taxable + x.leave.taxable + x.commute.taxable, Math.max(60, o.retAge), pen);
     x.tax = { pension: base.best, reg: base.reg, lumpExtra: Math.max(0, withLump.best - base.best), pensionIncome: R(pen + penOther) };
     var yrsSvc = svcYears;
     x.epf = { balance: R(epfEnd), taxFreeNow: yrsSvc >= 5, taxableAcct: R(ta), service: yrsSvc };
@@ -144,7 +146,7 @@
         var a = { other: int0c + erEx0c }; Object.keys(adj).forEach(function (k) { a[k] = adj[k] * amt; });
         var t = taxAt(o, 1, a, o.regime).total; return Math.max(0, b0.total - t);
       };
-      var mpen = (pensionTax(pen + penOther + 100000, Math.max(60, o.retAge)).best - base.best) / 100000;
+      var mpen = (pensionTax(penOther, Math.max(60, o.retAge), pen + 100000).best - base.best) / 100000;
       var vAmt = Math.min(unit, roomVpf), vEx = unit - vAmt, rE2 = o.rEpf / 100;
       // VPF above the limit: its interest is taxed each year at today's marginal rate.
       var mRate = TB.tax.marginal({ regime: b0.reg, year: START, age: o.age, salary: b0.salary }, 10000);

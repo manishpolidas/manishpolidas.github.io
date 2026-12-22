@@ -50,7 +50,8 @@
       else why = "Below the limit: this payment is within ₹30,000 and the year's total is within " + T.money(thr);
     } else {
       if (prior > thr) { base = amt; why = "The year's limit of " + T.money(thr) + " was already crossed"; }
-      else if (total > thr) { base = total - g.dbase; why = "The year's total to this person reached " + T.money(total) + ", over the " + T.money(thr) + " limit, so TDS is on all of it"; }
+      // EPF (392(7)) applies from the limit itself ("₹ 50000 or more"); the other rows above it.
+      else if (row.id === "epf" ? total >= thr : total > thr) { base = total - g.dbase; why = "The year's total to this person reached " + T.money(total) + ", " + (total > thr ? "over" : "at") + " the " + T.money(thr) + " limit, so TDS is on all of it"; }
       else why = "Below the limit: the year's total " + T.money(total) + " is within " + T.money(thr);
     }
     return { base: base, why: why, catchup: Math.max(0, base - amt) };

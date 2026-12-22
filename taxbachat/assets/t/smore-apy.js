@@ -19,9 +19,13 @@
       if (!row) return { empty: true, emptySub: "No chart row for that age." };
       var years = 60 - age, mon = row[2 + k], perPay = mon * STEP[fq], n = PER[fq];
       var yearly = perPay * n, total = yearly * years, corpus = CORPUS[k];
-      var old = v.regime === "old", c0 = Math.max(0, v.c80 || 0), room = Math.max(0, (D.c80 || 150000) - c0);
-      var ded = Math.min(yearly, room), perYear = 0;
-      if (old && v.salary) perYear = tax(v, c0) - tax(v, c0 + ded);
+      // APY is a pension scheme under section 80CCD, so the shared rule for your own NPS applies (TB.tax.npsOwn):
+      // up to ₹50,000 under 80CCD(1B) first, the rest under 80CCD(1) inside the ₹1.5 lakh 80CCE limit. The 80CCD(1)
+      // cap is taken as 10% of salary (an employee's limit; the page has no basic pay box).
+      var old = v.regime === "old", c0 = Math.max(0, v.c80 || 0), lim = TB.tax.L;
+      var np = TB.tax.npsOwn(yearly, Math.round((v.salary || 0) * 0.1), c0);
+      var ded = np.b1 + np.ccd1In, perYear = 0;
+      if (old && v.salary) perYear = tax(v, Math.min(lim.c80, c0)) - tax(v, Math.min(lim.c80, c0) + ded);
       var saveTot = Math.round(perYear * years);
       var out = pen * 12;
       var be = total / out; // years of pension to get back what you paid
@@ -42,10 +46,14 @@
         ["Total you pay", T.money(yearly) + " × " + years, total],
         ["Returned to your nominee", "Fixed in the scheme for this pension, after you and your spouse have both died", corpus]
       ].filter(Boolean);
-      if (old && v.salary) work.push(["Tax saved a year", "Your tax without and with " + T.money(ded) + " deducted (old regime)", Math.round(perYear)]);
+      if (old && v.salary) {
+        if (np.b1) work.push(["Under 80CCD(1B)", "The extra ₹50,000 for NPS-type pension schemes, outside the ₹1.5 lakh limit", np.b1]);
+        if (yearly > np.b1) work.push(["Under 80CCD(1)", "Inside the ₹1.5 lakh limit shared with 80C", np.ccd1In]);
+        work.push(["Tax saved a year", "Your tax without and with " + T.money(ded) + " deducted (old regime)", Math.round(perYear)]);
+      }
 
       var hint = "";
-      if (!old) hint = "<b>No deduction in the new regime.</b> Your own APY contribution under section 80CCD(1) is deducted only in the old regime.";
+      if (!old) hint = "<b>No deduction in the new regime.</b> Your own APY contribution under section 80CCD (80CCD(1B), up to ₹50,000, then 80CCD(1)) is deducted only in the old regime.";
       else if (!v.salary) hint = "<b>Add your salary</b> under “Your tax” to see what the 80CCD deduction saves in the old regime.";
       if (v.taxpayer && v.member) hint += (hint ? " " : "") + "<b>You can keep your account</b> if you joined before 1 October 2022. No new income-tax payer can open one.";
       if (approx) hint += (hint ? " " : "") + "<b>Check the amount with your bank.</b> PFRDA’s chart is for monthly payments; the " + NAME[fq] + " figure here is " + STEP[fq] + " times the monthly one, and the bank’s own figure for this frequency can differ by a few rupees.";
@@ -61,7 +69,7 @@
         notes: ["The pension is fixed by the government’s guarantee at the amount you pick; the contribution depends on your joining age. Paying late adds a charge, and an account left unpaid is eventually closed: see the rules below.",
           "The chart is PFRDA’s “Indicative monthly contribution” chart. Contribution can change for new joiners; for you it stays as it was on the day you joined."],
         work: work,
-        n: { monthly: mon, payment: perPay, yearly: yearly, years: years, total: total, corpus: corpus, yearlyPension: out, saveYear: Math.round(perYear), saveTotal: saveTot, breakEven: Math.round(be * 10) / 10 },
+        n: { monthly: mon, payment: perPay, yearly: yearly, years: years, total: total, corpus: corpus, yearlyPension: out, ded80ccd1b: np.b1, ded80ccd1: np.ccd1In, saveYear: Math.round(perYear), saveTotal: saveTot, breakEven: Math.round(be * 10) / 10 },
         share: "Atal Pension Yojana: joining at " + age + " for " + T.money(pen) + " a month costs " + T.money(mon) + " a month for " + years + " years.",
         csv: csv
       };

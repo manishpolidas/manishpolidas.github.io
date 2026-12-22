@@ -241,11 +241,21 @@
   function items() {
     return TB.list.filter(function (s) { return Object.prototype.hasOwnProperty.call(B, s); }).slice(0, 200).map(function (s) {
       var b = B[s];
-      return { s: s, name: b[0], line: b[1], d: b[2], up: b[3], st: b[4], rg: b[5] };
+      return { s: s, name: b[0], line: b[1], d: b[2], up: b[3], st: b[4], rg: b[5], law: b[6] || "" };
     }).sort(function (a, b) { return (a.d in ORDER ? ORDER[a.d] : 8) - (b.d in ORDER ? ORDER[b.d] : 8) || b.up - a.up; });
   }
   function shareUrl(list) {
     return TB.site + "/my-list/#l=" + list.map(function (x) { return x.s; }).join(",");
+  }
+  // The printed list: a plain table with the section and the deadline, shown only on paper.
+  function plain(n) {
+    return '<div class="mlp"><p>My tax-saving list for tax year 2026-27, from ' + TB.esc(TB.site) + '/. Information, not advice.</p>' +
+      '<table><thead><tr><th scope="col">Break</th><th scope="col">Section</th><th scope="col">Deadline</th><th scope="col">Saves up to</th></tr></thead><tbody>' +
+      n.map(function (x) {
+        var dl = x.st === "ended" ? "Ended" : DL[x.d] ? (DL[x.d].iso ? "By " : "") + DL[x.d].label : "Any time";
+        return "<tr><td><b>" + TB.esc(x.name) + "</b><br>" + TB.esc(x.line) + "</td><td>" + TB.esc(x.law || "None of its own") +
+          "</td><td>" + TB.esc(dl) + "</td><td>" + (x.up ? TB.inr(x.up) : "Depends") + "</td></tr>";
+      }).join("") + "</tbody></table></div>";
   }
   function render() {
     var n = items();
@@ -260,14 +270,16 @@
       '<div class="acts2">' +
       (dated.length ? '<button class="btn" id="ics">Add ' + dated.length + (dated.length === 1 ? " deadline" : " deadlines") + " to my calendar</button>" : "") +
       '<button class="btn ghost" id="cp">Copy for my agent</button>' +
-      '<button class="btn ghost" id="wa">Share on WhatsApp</button></div>' +
+      '<button class="btn ghost" id="wa">Share on WhatsApp</button>' +
+      '<button class="btn ghost" id="pr">Print this list</button>' +
+      '<button class="btn ghost" id="clr">Clear my list</button></div>' +
       (dated.length ? '<p class="small">The calendar file reminds you a week before each deadline and the day before. Breaks without a date stay off it.</p>' : "") +
       '<div class="hl" style="margin-top:18px">' + n.map(function (x) {
         var right = x.up ? TB.inr(x.up) : DL[x.d] ? (DL[x.d].iso ? "By " : "") + DL[x.d].label : "Any time";
         return '<div class="hr"><a href="' + TB.base + x.s + '/"' + (x.st === "ended" ? ' class="ended"' : "") + "><b>" + TB.esc(x.name) +
           "</b><i>" + TB.esc(x.line) + "</i><span" + (x.up ? "" : ' class="m"') + ">" + right + "</span></a>" +
           '<button class="x" data-rm="' + x.s + '">Remove</button></div>';
-      }).join("") + "</div>";
+      }).join("") + "</div>" + plain(n);
     keep.hidden = false;
     keep.innerHTML = "<h2>Keep this list</h2><p>Nothing is stored on a server: your list lives in this browser. To open it on your phone or send it to family or your CA, use this link.</p>" +
       '<div class="acts2"><button class="btn" id="cl">Copy the link</button></div><p class="small" style="overflow-wrap:anywhere">' + TB.esc(shareUrl(n)) + "</p>";
@@ -285,6 +297,16 @@
       TB.whatsapp("My tax-saving list for 2026-27:\n" + n.map(function (x) { return "• " + x.name; }).join("\n") + "\n\nOpen it: " + shareUrl(n));
     };
     D.getElementById("cl").onclick = function () { TB.copyText(shareUrl(n), this); };
+    D.getElementById("pr").onclick = function () { window.print(); };
+    D.getElementById("clr").onclick = function () {
+      if (!window.confirm("Remove all " + n.length + (n.length === 1 ? " break" : " breaks") + " from your list? This cannot be undone.")) return;
+      TB.list.length = 0;
+      TB.saveList();
+      msg = "Your list is cleared.";
+      render();
+      var h = D.querySelector("h1");
+      if (h) { h.tabIndex = -1; h.focus(); }
+    };
   }
   box.addEventListener("click", function (e) {
     var b = e.target.closest("[data-rm]");

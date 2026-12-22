@@ -462,6 +462,18 @@ def regime_tag(b):
     return f'<span class="rg {b["regime"]}">{C.REGIMES[b["regime"]][0]}</span>'
 
 
+def has_calc(slug):
+    """True if a calculator is linked to this break: the button under its lede, its Related tools line, or a
+    calculator that lists it (the home page's "Has a calculator" filter)."""
+    global _CALC_SLUGS
+    if _CALC_SLUGS is None:
+        _CALC_SLUGS = set(GUIDE_CALC) | set(GUIDE_RELATED) | {r for t in TOOLS for r in t.get("related", [])}
+    return slug in _CALC_SLUGS
+
+
+_CALC_SLUGS = None
+
+
 def row(b):
     d = {
         "slug": b["slug"], "c": b["topic"], "f": " ".join(b["who"]), "k": b["kind"], "h": b["by"],
@@ -472,6 +484,8 @@ def row(b):
         attrs += " data-n"
     if b["ended"]:
         attrs += ' data-s="ended"'
+    if has_calc(b["slug"]):
+        attrs += " data-cl"
     gauge = (f'<span class="g"><i style="--p:{pos(b["upto"]) * 100:.1f}%"></i></span>' if b["upto"]
              else '<span class="g d"></span>')
     tags = [f"<span>{kind_tag(b)}</span>", f"<span>{C.BY[b['by']][1]}</span>", regime_tag(b)]
@@ -901,7 +915,9 @@ def build_home():
         + grp("Worth up to", "v", [("", "Any"), ("big", "₹1 lakh+"), ("mid", "₹10,000 to ₹1 lakh"),
                                    ("small", "Under ₹10,000"), ("dep", "Depends")])
         + '<div class="grp"><b>Show</b><div><button class="tog" data-t="n" aria-pressed="false"><s></s>Changed for 2026-27</button>'
-          '<button class="tog" data-t="o" aria-pressed="false"><s></s>Hide ended</button></div></div>'
+          '<button class="tog" data-t="o" aria-pressed="false"><s></s>Hide ended</button>'
+          '<button class="tog" data-t="c" aria-pressed="false"><s></s>Has a calculator<i class="tc"></i></button>'
+          '<button class="tog" data-t="m" aria-pressed="false"><s></s>Saved only<i class="tc"></i></button></div></div>'
     )
     tcount = {k: sum(1 for b in OPEN if b["topic"] == k) for k in C.TOPICS}
     topics = f'<button class="on" data-cat="all">All<sup>{n_open}</sup></button>' + "".join(
@@ -982,7 +998,8 @@ def build_home():
         f'<div class="panel" id="panel">{panel}</div><div class="topics" id="topics">{topics}</div>'
         f'<div class="res" id="res"><span id="rtext"><b>{n_open}</b> of {n_open} breaks, worth most first.</span>'
         f'<span class="acts"><button class="lnk" id="clear" hidden>Clear filters</button>'
-        f'<button class="lnk" data-copy="list">Copy this list for my agent</button></span></div>'
+        f'<button class="lnk" data-copy="list">Copy this list for my agent</button>'
+        f'<a class="lnk" id="mylk" href="{C.BASE}my-list/">My saved breaks (<b>0</b>)</a></span></div>'
         f'<div class="plate sheet" id="rows"><div id="stsec" hidden></div><div class="head"><span>On the scale</span>'
         f'<span>Break</span><span>Most it saves</span></div><div id="fed">{"".join(row(b) for b in BR)}</div></div>'
         f'<p class="none" id="nothing" hidden>Nothing matches. Try fewer filters, a section like 80C, or a plainer word.</p>'
@@ -1580,7 +1597,7 @@ def build_states():
 
 
 def build_mylist():
-    data = {"breaks": {b["slug"]: [b["name"], b["line"], b["dl"], b["upto"], b["status"], b["regime"]] for b in BR},
+    data = {"breaks": {b["slug"]: [b["name"], b["line"], b["dl"], b["upto"], b["status"], b["regime"], law_tag(b)] for b in BR},
             "deadlines": {k: {"label": v["label"], "iso": v["iso"]} for k, v in C.DEADLINES.items()}}
     body = (f'<main class="w"><article class="bp">{crumb((None, "My list"))}<h1>My list</h1>'
             f'<p class="lede">The breaks you saved, soonest deadline first. It is kept in this browser, with no sign-up.</p>'

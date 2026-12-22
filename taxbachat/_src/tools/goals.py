@@ -2,6 +2,7 @@
 inflation and the Cost Inflation Index, and FD vs debt fund vs arbitrage fund. Scripts: static/t/goal-*.js,
 which share static/t/goal-common.js. See _src/TOOLS.md."""
 import config as C  # noqa: E402
+import taxjs  # noqa: E402
 
 VERIFIED = "2026-12-08"
 
@@ -601,14 +602,8 @@ def _life(ui):
 
 
 def _cii_rows():
-    """The Cost Inflation Index table is read from goal-inflation.js so there is one copy to maintain."""
-    import re
-    from pathlib import Path
-    js = (Path(__file__).resolve().parent.parent / "static" / "t" / "goal-inflation.js").read_text(encoding="utf-8")
-    block = js.split("/*CII*/", 1)[1].split("/*END*/", 1)[0]
-    rows = [(a, int(b)) for a, b in re.findall(r'\["(\d{4}-\d{2})",\s*(\d+)\]', block)]
-    assert len(rows) == 26 and rows[0] == ("2001-02", 100) and rows[-1][0] == "2026-27", rows
-    return rows
+    """The Cost Inflation Index table, from static/t/cii.js (the one copy) through taxjs."""
+    return taxjs.cii()
 
 
 def _inflation(ui):
@@ -714,7 +709,7 @@ def _inflation(ui):
         lede="See what an amount will cost in future, what a past amount is worth today, and the indexed cost of "
              "an asset using the Cost Inflation Index the government notifies for capital gains.",
         form=form,
-        scripts=("t/goal-common.js",),
+        scripts=("t/goal-common.js", "t/cii.js"),
         script="t/goal-inflation.js",
         css=CSS,
         example={"amt": "100000", "years": "10"},

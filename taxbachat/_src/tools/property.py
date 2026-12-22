@@ -1,5 +1,6 @@
 """Property and gold: capital gains on a property sale, the exemptions that can cut it, and tax on gold.
-The sums are in static/t/prop-lib.js (shared), prop-sale.js, prop-exempt.js and prop-gold.js. See _src/TOOLS.md."""
+The sums are in static/t/prop-lib.js (shared, with the CII from static/t/cii.js), prop-sale.js, prop-exempt.js and prop-gold.js. See _src/TOOLS.md."""
+import taxjs  # noqa: E402
 
 VERIFIED = "2026-12-09"
 
@@ -69,9 +70,8 @@ def tools(ui):
     sale_example = {"pdate": "2015-06-10", "pcost": "4500000", "impd_1": "2019-03-15", "impa_1": "500000",
                     "sdate": "2026-08-20", "sprice": "9000000", "stamp": "9000000", "tcost": "100000",
                     "salary": "1500000", "res": "res", "regime": "new"}
-    cii_rows = [["2001-02", "100"], ["2005-06", "117"], ["2010-11", "167"], ["2015-16", "254"], ["2019-20", "289"],
-                ["2020-21", "301"], ["2021-22", "317"], ["2022-23", "331"], ["2023-24", "348"], ["2024-25", "363"],
-                ["2025-26", "376"], ["2026-27", "384"]]
+    # The printed table: a sample of early years, then every year from 2019-20, from static/t/cii.js via taxjs.
+    cii_rows = [[a, str(i)] for a, i in taxjs.cii() if a in ("2001-02", "2005-06", "2010-11", "2015-16") or a >= "2019-20"]
     sale = dict(
         slug="property-capital-gains-calculator",
         next=[("capital-gains-exemption-calculator", "Save the tax under 54 or 54EC"), ("advance-tax-calculator", "Advance tax on the gain"), ("which-itr-form", "Which ITR form to file")],
@@ -87,7 +87,7 @@ def tools(ui):
              "after the buyer’s 1% TDS.",
         form=sale_form,
         script="t/prop-sale.js",
-        scripts=["t/prop-lib.js"],
+        scripts=["t/cii.js", "t/prop-lib.js"],
         css=CSS,
         example=sale_example,
         empty="Enter your property’s purchase and sale details to see the tax.",
@@ -209,7 +209,7 @@ def tools(ui):
              "exempt it all, and your deadlines.",
         form=ex_form,
         script="t/prop-exempt.js",
-        scripts=["t/prop-lib.js"],
+        scripts=["t/cii.js", "t/prop-lib.js"],
         css=CSS,
         example={"gain": "5000000", "asset": "house", "sdate": "2026-08-20", "newhouse": "3000000", "bonds": "0",
                  "salary": "0", "res": "res", "regime": "new"},
@@ -311,7 +311,7 @@ def tools(ui):
              "1 April 2026.",
         form=gold_form,
         script="t/prop-gold.js",
-        scripts=["t/prop-lib.js"],
+        scripts=["t/cii.js", "t/prop-lib.js"],
         css=CSS,
         example={"kind": "phys", "bdate": "2023-01-01", "cost": "2000000", "gst": "60000", "sdate": "2026-08-20",
                  "proceeds": "3000000", "salary": "0", "res": "res", "regime": "new"},

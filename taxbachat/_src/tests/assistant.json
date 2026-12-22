@@ -1453,6 +1453,50 @@
   {
    "name": "Reach: rbi-floating-rate-bonds-calculator from “rbi bond vs fd”",
    "eval": "TLR(\"rbi bond vs fd\",\"rbi-bonds\",\"rbi-floating-rate-bonds-calculator\")"
+  },
+  {
+   "name": "Round 60: gift of property is not a sale goes to the not-a-transfer answer",
+   "eval": "A(\"Is giving property as a gift taxed as a sale for capital gains?\",{\"intent\": \"qa\", \"qa\": \"not-a-transfer\", \"br\": [\"transfers-that-are-not-taxed\", \"inherited-property\"]})"
+  },
+  {
+   "name": "Round 60: section 47 by its old number",
+   "eval": "A(\"section 47 transfer\",{\"intent\": \"qa\", \"qa\": \"not-a-transfer\", \"br\": [\"transfers-that-are-not-taxed\"]})"
+  },
+  {
+   "name": "Round 60: HUF partition capital gains",
+   "eval": "A(\"huf partition capital gains\",{\"intent\": \"qa\", \"qa\": \"not-a-transfer\"})"
+  },
+  {
+   "name": "Round 60: Hinglish, property gift",
+   "eval": "A(\"property gift karne par tax\",{\"intent\": \"qa\", \"qa\": \"not-a-transfer\"})"
+  },
+  {
+   "name": "Round 60: joint development agreement",
+   "eval": "A(\"joint development agreement tax\",{\"intent\": \"qa\", \"qa\": \"joint-development\", \"br\": [\"joint-development-agreement\"]})"
+  },
+  {
+   "name": "Round 60: land to a builder for flats",
+   "eval": "A(\"I gave my land to a builder for flats, when is the gain taxed?\",{\"intent\": \"qa\", \"qa\": \"joint-development\", \"br\": [\"joint-development-agreement\"]})"
+  },
+  {
+   "name": "Round 60: JDA by the old section 45(5A)",
+   "eval": "A(\"45(5a) capital gains\",{\"intent\": \"qa\", \"qa\": \"joint-development\"})"
+  },
+  {
+   "name": "Round 60: Hinglish, land to builder",
+   "eval": "A(\"builder ko zameen di flat ke badle\",{\"intent\": \"qa\", \"qa\": \"joint-development\"})"
+  },
+  {
+   "name": "Round 60: inheritance question still goes to its own answer",
+   "eval": "A(\"I inherited a property. Is it taxed?\",{\"intent\": \"qa\", \"qa\": \"inherit\", \"br\": [\"inherited-property\"]})"
+  },
+  {
+   "name": "Round 60: gift question still goes to the gifts answer",
+   "eval": "A(\"Are gifts taxable?\",{\"intent\": \"qa\", \"qa\": \"gifts\"})"
+  },
+  {
+   "name": "Round 60: 54EC still goes to save-property-gains",
+   "eval": "A(\"54ec bonds\",{\"intent\": \"qa\", \"qa\": \"save-property-gains\", \"br\": [\"section-54ec-bonds\"]})"
   }
  ]
 }

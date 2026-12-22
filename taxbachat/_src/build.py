@@ -705,7 +705,8 @@ def footer():
         ("my/", "My TaxBachat"), ("ask/", "Ask TaxBachat"), ("calendar/", "Tax calendar"),
         ("changes/", "Changes in the law"), ("guides/", "Guides"), ("languages/", "In your language"),
         ("whats-new/", "What’s new on TaxBachat"),
-        ("myths/", "Tax myths"), ("quiz/", "Tax quiz"), ("tips/", "Month by month")) if rel in EXTRA_RELS] + [
+        ("myths/", "Tax myths"), ("quiz/", "Tax quiz"), ("tips/", "Month by month"),
+        ("glossary/", "Tax glossary")) if rel in EXTRA_RELS] + [
         ("my-list/", "My list"), ("agent/", "For your agent"), ("about/", "How we check"), ("privacy/", "Privacy"), ("offline/", "Works offline"),
         ("breaks.json", "The data (JSON)"), ("tools.json", "Calculators (JSON)"), ("llms.txt", "llms.txt"),
     ]

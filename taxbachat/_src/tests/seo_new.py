@@ -31,7 +31,8 @@ import validate  # noqa: E402
 BREAK_SLUGS = {b["slug"] for _, b in validate.load(validate.BREAK_MODULES)}
 
 KNOWN = {"WebSite", "Organization", "Article", "WebApplication", "BreadcrumbList", "FAQPage", "ListItem", "Question",
-         "Answer", "Offer", "WebPage", "CollectionPage", "ItemList", "HowTo", "HowToStep", "Dataset", "DataDownload"}
+         "Answer", "Offer", "WebPage", "CollectionPage", "ItemList", "HowTo", "HowToStep", "Dataset", "DataDownload",
+         "DefinedTermSet", "DefinedTerm"}
 SKIP_LISTS = ("embed/", "offline/")
 
 

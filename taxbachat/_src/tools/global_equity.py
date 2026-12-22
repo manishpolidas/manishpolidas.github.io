@@ -99,7 +99,7 @@ def tools(ui):
             ("Staking, mining, airdrops and gifts", ui.bullets([
                 "<b>Staking, mining and airdrops.</b> There is no specific rule. The usual view is that the value on the day you receive them is income at your slab rate "
                 "(income from other sources, or business income for mining as a business), and that value becomes your cost when you later sell. Ask a CA if the amounts are large.",
-                "<b>Gifts of crypto.</b> Gifts from relatives are not taxed. From anyone else, the total in a year above ₹50,000 is taxed on the receiver at slab rates; "
+                "<b>Gifts of crypto.</b> Gifts from relatives are not taxed. From anyone else, crypto counts as other property, like jewellery or shares: once their total in a year passes ₹50,000 the whole of it is taxed on the receiver at slab rates. Money gifts have their own ₹50,000 limit; "
                 f"see {brk('gifts-from-relatives')}.",
                 "<b>Swapping one coin for another</b> is a sale of the first coin at its value on the day."])),
             ("A worked example", "<p>Priya has a salary of ₹15 lakh. She sells Bitcoin bought for ₹3,00,000 for ₹5,00,000, a gain of ₹2,00,000, and Ether bought for ₹2,00,000 for "

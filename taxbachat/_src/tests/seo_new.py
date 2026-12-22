@@ -3,7 +3,8 @@
 Every built page, the new calculators, checklist and break pages included:
 - <title> of 15 to 60 characters and <meta name="description"> present once each; no two pages share a description;
   title and description differ; no "None", "{", "?,", a double-escaped entity or empty bits left from a template.
-- break pages: the description is never cut mid-sentence with "…" (give a long `line` a `meta` in data/*.py instead).
+- no description is cut mid-sentence with "…": give a long break `line` a `meta` in data/*.py, and any other page a
+  `desc` of 70 to 160 characters where it is built (tools/*.py, or build.py for topics and states).
 - canonical present once, absolute, under the site, ending in "/".
 - og:title, og:description, og:url, og:type present once each.
 - hreflang: each alternate URL is built, each page lists itself, an x-default is given, and every page it names
@@ -85,8 +86,10 @@ def check():
             if re.search(r"\bNone\b|\{|\}|\s[,.]|^\s|\s$|  |\?,|,,|\.\.(?!\.)|&[a-z#0-9]+;", v):
                 errs.append(f"{w}: {label} looks unfinished: {v!r}")
         descs.setdefault(d, []).append(w)
-        if w.rstrip("/") in BREAK_SLUGS and d.rstrip().endswith("…"):
-            errs.append(f"{w}: description is cut mid-sentence (add a meta of 70 to 160 characters to the break): {d!r}")
+        if d.rstrip().endswith("…"):
+            fix = ("add a meta of 70 to 160 characters to the break" if w.rstrip("/") in BREAK_SLUGS else
+                   "give the page a desc of 70 to 160 characters at its source in tools/*.py or build.py")
+            errs.append(f"{w}: description is cut mid-sentence ({fix}): {d!r}")
 
         cans = re.findall(r'<link rel="canonical" href="(.*?)">', head)
         if len(cans) != 1 or not cans[0].startswith(C.SITE + "/") or not cans[0].endswith("/"):

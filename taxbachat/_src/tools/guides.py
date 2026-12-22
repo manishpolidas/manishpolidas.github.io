@@ -328,8 +328,8 @@ GUIDES = [
         line="Two employers in one year, your old salary, notice pay, full and final settlement, PF, gratuity and "
              "joining bonuses.",
         title="Tax guide for changing jobs, 2026-27",
-        desc="Switching jobs in 2026-27: two employers in one year, declaring the old salary on Form 122, notice pay "
-             "and buy-outs, full and final settlement, PF transfer, gratuity and joining bonuses.",
+        desc="Switching jobs in 2026-27: two employers in one year, the old salary on Form 122, notice pay, "
+             "full and final settlement, PF transfer and gratuity.",
         h1="Changing jobs: keep the tax straight",
         lede="A job change splits your year across two employers who don’t talk to each other. That is where most "
              "surprises come from: too little tax cut, the standard deduction counted twice, and PF withdrawn by "
@@ -444,8 +444,8 @@ GUIDES = [
         line="Freelancing full time: presumptive tax under 44ADA, TDS from clients, advance tax, GST and foreign "
              "clients.",
         title="Tax guide for freelancers, 2026-27",
-        desc="Freelancing full time in 2026-27: presumptive tax under 44ADA, TDS from clients, advance tax by 15 "
-             "March, GST registration and exports under a LUT, and your return.",
+        desc="Freelancing full time in 2026-27: presumptive tax under 44ADA, TDS from clients, advance tax, "
+             "GST registration, exports under a LUT and your return.",
         h1="Freelancing full time: your 2026-27 plan",
         lede="Freelance income is taxed as income from a profession. For most freelancers presumptive tax keeps it "
              "simple: declare half your receipts as profit, keep no books, and pay the year’s tax in one go by 15 "
@@ -875,7 +875,7 @@ GUIDES = [
         line="A job or assignment outside India: your residence, foreign salary, foreign tax credit, NRE and NRO "
              "accounts.",
         title="Tax guide for working abroad, 2026-27",
-        desc="Working abroad in 2026-27: when you become non-resident, how foreign salary is treated, NRE and NRO "
+        desc="Working abroad in 2026-27: when you become non-resident, foreign salary, NRE and NRO "
              "accounts, treaty rates, foreign tax credit and Indian property.",
         h1="Working abroad: what India taxes and what it doesn’t",
         lede="Leave India for a job abroad and you can become non-resident for tax in the same year. India then "
@@ -1071,8 +1071,8 @@ GUIDES = [
         line="Planning your parents’ retirement and their taxes: gifts, deposits in their names, health cover, rent "
              "and Form 121.",
         title="Tax guide for your parents’ retirement, 2026-27",
-        desc="Planning your parents’ retirement and their taxes: gifting money, deposits in their names, health "
-             "insurance under 80D, paying them rent, Form 121 and their own returns.",
+        desc="Your parents’ retirement and their taxes: gifting money, deposits in their names, 80D health "
+             "insurance, paying them rent, Form 121 and their returns.",
         h1="Your parents’ retirement: income, savings and tax",
         lede="Money you give your parents becomes theirs, and so does the tax on what it earns, usually at a much "
              "lower rate than yours. With the old regime’s limits for seniors and health cover deductions, a little "
@@ -1165,7 +1165,7 @@ GUIDES = [
              "child’s name and gifts.",
         title="Tax guide for families, 2026-27",
         desc="Tax for couples and parents in 2026-27: two sets of limits, joint home loans, tuition fees, children’s "
-             "allowances, Sukanya Samriddhi, a child’s income and gifts.",
+             "allowances, Sukanya Samriddhi and gifts.",
         h1="Tax for families: couples, children and the household",
         lede="Each adult in a family is taxed separately, with their own ₹12 lakh line, their own 80C limit and "
              "their own exemptions. Most family tax planning is about using both sets well, within the clubbing "
@@ -1259,7 +1259,7 @@ GUIDES = [
         line="Presumptive tax under 44AD, books and expenses, depreciation, GST, paying MSME suppliers and advance "
              "tax.",
         title="Tax guide for small business owners, 2026-27",
-        desc="Running a small business in 2026-27: presumptive tax under 44AD, books and expenses, depreciation, "
+        desc="Running a small business in 2026-27: presumptive tax under 44AD, books, depreciation, "
              "GST registration and composition, MSME payments and advance tax.",
         h1="Running a small business: your 2026-27 plan",
         lede="A shop, trading or manufacturing business can choose between presumptive tax, which taxes a fixed "
@@ -1359,7 +1359,7 @@ GUIDES = [
              "and the return.",
         title="Tax guide for investors and traders, 2026-27",
         desc="Investing and trading in 2026-27: capital gains rates, the ₹1.25 lakh exemption, holding periods, "
-             "harvesting gains and losses, F&O and intraday, and carrying losses forward.",
+             "harvesting, F&O and intraday, and carrying losses forward.",
         h1="Investing and trading: the tax rules for 2026-27",
         lede="How long you held something decides most of the tax: long-term gains on listed shares pay 12.5% above "
              "₹1.25 lakh a year, short-term ones 20%. Trading in F&O or intraday is a business, with its own "

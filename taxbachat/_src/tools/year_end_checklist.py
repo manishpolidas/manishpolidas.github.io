@@ -121,7 +121,7 @@ def pages(ui):
            ".ye-go{display:block;margin-top:4px}.ye-out.ye-off{display:none}")
     return [dict(rel=REL, title=f"Before {m31['long']}: a tax checklist by situation | {ui.C.SITE_NAME}",
                  desc=f"Salaried, freelancer, investor or senior citizen: what to do by {m15['long']} and {m31['long']} "
-                      f"for tax year {ui.TAX_YEAR}, each linked to the calculator that works it out.",
+                      f"for tax year {ui.TAX_YEAR}, each linked to its calculator.",
                  body=body, css=css, scripts=("t/year-end.js",),
                  data={"who": ALL, "items": {f"ye-{i[0]}": dict(key=i[1], who=i[2]) for i in items}})]
 

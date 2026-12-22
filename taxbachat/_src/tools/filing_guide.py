@@ -343,8 +343,8 @@ add("giftrel", "gift", "Gifts from relatives, wedding gifts and inheritance", "p
     "gifts from relatives", [("b", "gifts-from-relatives"), ("t", "gift-tax-calculator")])
 add("giftother", "gift", "Gifts from friends or others above ₹50,000 in a year", "present cash gift non relative",
     ["os"], "t", "Taxed in full at slab rates",
-    "Gifts from people who aren’t relatives are tax-free up to ₹50,000 a year in total. Go above it and the whole "
-    "amount is taxed.",
+    "From people who aren’t relatives, once money gifts pass ₹50,000 in a year the whole sum is taxed, not just the "
+    "excess. Other gifts such as jewellery or shares, and each house or plot, are tested against ₹50,000 on their own.",
     "Schedule Other Sources.", ANY, "1", "gifts from non-relatives", [("b", "gifts-from-relatives"), ("t", "gift-tax-calculator")])
 add("lottery", "gift", "Lottery, crossword puzzles, card games or game-show winnings", "prize jackpot kbc raffle",
     ["os"], "t", "Taxed at a flat 30%",
@@ -742,8 +742,9 @@ def tools(ui):
                 "Counting a loan or a refund as income."])),
             ("Questions", ui.faq([
                 ("Is gift money taxable?", "Gifts from relatives, on your marriage and by inheritance aren’t taxed, "
-                 "whatever the amount. Gifts from anyone else are tax-free up to ₹50,000 a year in total; above that "
-                 "the whole amount is taxed as other-sources income."),
+                 "whatever the amount. From anyone else, once money gifts pass ₹50,000 in a year the "
+                 "whole sum is taxed as other-sources income, not just the excess. Other gifts such as jewellery or shares, "
+                 "and each house or plot, are tested against ₹50,000 on their own."),
                 ("Is savings account interest taxable?", "Yes, as other-sources income. In the old regime up to ₹10,000 "
                  "of it is deductible (₹50,000 for seniors); the new regime has no such deduction."),
                 ("Where does income from selling shares go?", "It is capital gains, in Schedule Capital Gains (and "

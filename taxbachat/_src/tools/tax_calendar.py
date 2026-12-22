@@ -357,8 +357,8 @@ def pages(ui):
                                           src=x["src"][1], approx=x["approx"], status=x["status"]) for x in its],
                 site=ui.SITE, checked=CHECKED)
     return [dict(rel="calendar/", title="Tax calendar 2026-27: every income tax and GST deadline | TaxBachat",
-                 desc="Advance tax, TDS, ITR due dates, Form 130, 31 March and GST dates for tax year 2026-27 and the 2027 filing season, "
-                      "by who you are, with a countdown and calendar files.",
+                 desc="Advance tax, TDS, ITR, Form 130, 31 March and GST dates for 2026-27 and the 2027 filing season, "
+                      "by who you are, with a countdown.",
                  body=body, scripts=("t/cal-page.js",), css=CSS, data=data)]
 
 

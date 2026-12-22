@@ -178,7 +178,7 @@ def tools(ui):
              + fld("infl", "Wedding cost inflation a year, %", "An estimate, not a forecast", "6", dec=True, val="6")
              + fld("ret", "Return on your savings a year, %", "An assumption, before tax", "7", dec=True, val="7"))
         + opt("Check gifts you expect or have taken",
-              fld("gother", "Gifts from people who are not relatives, at times other than the wedding", "In the same tax year, in total", "0")
+              fld("gother", "Money gifts from people who are not relatives, at times other than the wedding", "In the same tax year, in total. Jewellery, shares and other gifts have their own ₹50,000 limit", "0")
               + fld("gcash", "Largest cash gift from one person in one day", "", "0"), "Optional"))
     wed = dict(
         slug="marriage-expense-planner", group="money", also=["family"], order=42,
@@ -203,7 +203,7 @@ def tools(ui):
             ("Worked example", "<p>Costs of ₹16 lakh today, 2 years to go, 10% inflation and no return: ₹16 lakh × 1.21 = ₹19.36 lakh. With ₹1 lakh saved, ₹18.36 lakh remains: ₹76,500 a month for 24 months.</p>"),
             ("Gifts and tax", ui.bullets([
                 "<b>On the occasion of the marriage.</b> Gifts you receive on your own marriage are tax-free whatever the amount and from anyone (section 92(2)(m), 92(3) of the Income-tax Act, 2025; old section 56(2)(x)). Gifts at other times, such as a birthday or anniversary, are not covered.",
-                "<b>Other gifts.</b> Gifts from people who are not relatives are tax-free up to ₹50,000 in the year in total. Above that, the whole amount is taxed as your income. Gifts from relatives are tax-free. See the " + ui.tool("gift-tax-calculator", "gift tax calculator") + ".",
+                "<b>Other gifts.</b> From people who aren’t relatives, once money gifts pass ₹50,000 in a year the whole sum is taxed as your income, not just the excess. Other gifts such as jewellery or shares, and each house or plot, are tested against ₹50,000 on their own. Gifts from relatives are tax-free. See the " + ui.tool("gift-tax-calculator", "gift tax calculator") + ".",
                 "<b>Engagement or roka gifts.</b> Whether a gift before the wedding is “on the occasion of” it can be argued. Ask a chartered accountant if the amount is large.",
                 "<b>Cash.</b> Receiving ₹2 lakh or more in cash from one person in a day can draw a penalty equal to the amount (section 269ST in the old Act; section 186 of the 2025 Act). Use a bank transfer or cheque.",
                 "<b>Keep a gift list.</b> Write down who gave what and how, with the bank record for big items. It answers any question from the department later.",
@@ -216,7 +216,7 @@ def tools(ui):
                 "Treating birthday gifts from friends as wedding gifts."])),
             ("Questions", ui.faq([
                 ("Are wedding gifts taxed?", "Gifts received on the occasion of your marriage are not, whatever the amount and from anyone."),
-                ("Is a gift from my friend taxed?", "At the wedding, no. At another time, a total of ₹50,000 or less in the year is fine; more is taxed in full."),
+                ("Is a gift from my friend taxed?", "At the wedding, no. At another time, money gifts from people who aren’t relatives are fine up to ₹50,000 in the year; past that the whole sum is taxed. Other gifts such as jewellery or shares are tested against ₹50,000 on their own."),
                 ("Does the bride’s family pay tax on what they give?", "A gift you give is not your income. The person who receives it is the one the tax rules look at."),
             ])),
         ],

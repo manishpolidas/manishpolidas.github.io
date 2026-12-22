@@ -39,6 +39,8 @@ def tools(ui):
         slug="return-routes-2025-26",
         group="filing", order=54, who=["salaried", "biz", "inv", "senior"],
         name="2025-26 return: your options today",
+        desc="Missed the deadline or found a mistake in your 2025-26 return? See which routes are still open: belated, "
+             "revised or updated return, or condonation.",
         blurb=f"Missed the deadline or found a mistake in your 2025-26 return? See which routes are still open today: "
               f"belated, revised or updated return, or filing after condonation.",
         keywords=["belated return", "revised return", "updated return", "missed itr deadline", "itr after 31 december",

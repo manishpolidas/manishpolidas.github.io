@@ -214,7 +214,7 @@ def _gift(ui):
         group="family",
         order=30,
         name="Gift tax calculator",
-        blurb="Is a gift of money, property or shares taxable? From relatives it isn’t; from others, over ₹50,000 a year it is, in full.",
+        blurb="Is a gift of money, property or shares taxable? From relatives it isn’t; from others, money and other property each have their own ₹50,000 limit.",
         keywords=["gift", "gift tax", "inheritance", "relatives", "56(2)(x)", "stamp duty value", "gift deed", "will", "clubbing"],
         h1="Gift tax calculator",
         lede="India has no gift tax on the giver. The person who receives a gift is taxed on it only if it comes from someone who isn’t a relative and passes ₹50,000. "
@@ -256,7 +256,7 @@ def _gift(ui):
                 "No gift deed or bank record. Keep both for large gifts."])),
             ("Questions", ui.faq([
                 ("Do I pay tax on a gift from my parents?", "No. Parents are relatives, and the exemption has no limit."),
-                ("Are wedding gifts taxed?", "Gifts received on the occasion of your marriage are exempt, from anyone. Gifts on a birthday or anniversary from non-relatives count towards the ₹50,000."),
+                ("Are wedding gifts taxed?", "Gifts received on the occasion of your marriage are exempt, from anyone. Gifts on a birthday or anniversary from non-relatives are not: money gifts count towards their ₹50,000 limit, and other gifts such as jewellery or shares are tested against ₹50,000 on their own."),
                 ("Does the giver pay anything?", "Not under the Income-tax Act: there is no gift tax. Stamp duty may apply when a property is gifted, as state law decides."),
             ])),
         ],

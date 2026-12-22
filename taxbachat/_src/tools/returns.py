@@ -369,6 +369,8 @@ def tools(ui):
         slug="revised-return-checker",
         group="filing", order=55, who=["salaried", "biz", "inv", "senior"],
         name="Revised return checker",
+        desc="Found a mistake in a filed return? See whether to revise it, file an updated return, ask for rectification "
+             "or reply to a notice, and by when.",
         blurb="Found a mistake in a filed return? See whether to revise it, file an updated return, ask for rectification or "
               "reply to a notice, with the deadline for your year.",
         keywords=["revised return", "139(5)", "263(5)", "rectification", "154", "287", "mistake in itr", "wrong itr",

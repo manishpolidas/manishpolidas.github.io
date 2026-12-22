@@ -13,6 +13,8 @@
 //   - gifts: a gift from others of exactly the threshold is free and one rupee more makes the whole amount taxable, for
 //     money, land and other property alike, in both regimes; gifts from relatives are exempt whatever the size; the
 //     extra tax is the engine's; the Ask answer and the break summary state the same threshold and the same rule;
+//     no page or page script on gifts makes ₹50,000 one limit for all kinds together (money, each house or plot
+//     and other property each have their own, section 92(2)(m));
 //   - minor child: the exemption is the per-child figure times the number of children (up to the income), old regime
 //     only; the income goes to the parent who earns more; the extra tax is the engine's; Ask and the break agree;
 //   - spouse: income from money given to a spouse costs the giver the same extra tax on the gift calculator and the
@@ -129,7 +131,25 @@ const FIXME = {};
       inr(split) + " of money and " + inr(split) + " of jewellery from friends: the text (“in total”) makes " + inr(askTaxable) + " taxable, the calculator " + inr(mixed.n.taxable));
   }
   check("whole amount taxed over the line|ask answer gifts", /whole amount/.test(AD.qa.gifts), "the answer should say the whole amount is taxed: “" + AD.qa.gifts + "”");
-  check("Ask routes gift questions to the gifts answer|ask", AD.routes.gifts === "gifts" && AD.routes.gifts2 === "gifts", "routed to " + AD.routes.gifts + " and " + AD.routes.gifts2);
+  // Every page and page script: no sentence on gifts may make the ₹50,000 one limit for all kinds together
+  // (section 92(2)(m): money, each house or plot, and other property each have their own). A sentence that names
+  // money, or says "each"/"own", is about one kind.
+  {
+    const bad = [], one = /in total|a total of|total(?:s)? ₹50,000|altogether|combined/i;
+    const scan = (file, txt) => {
+      txt.replace(/<[^>]+>/g, " ").split(/(?<=[.;?!])\s+/).forEach((s) => {
+        if (/gift/i.test(s) && /₹50,000|LIM/.test(s) && one.test(s) && !/money|cash|\beach\b|\bown\b|crypto/i.test(s)) bad.push(file + ": “" + s.trim().slice(0, 160) + "”");
+      });
+    };
+    for (const d of fs.readdirSync(SITE)) {
+      const f = path.join(SITE, d, "index.html");
+      if (fs.existsSync(f)) scan(d + "/", fs.readFileSync(f, "utf8"));
+    }
+    const T = path.join(__dirname, "..", "static", "t");
+    for (const f of fs.readdirSync(T)) if (f.endsWith(".js")) scan("t/" + f, fs.readFileSync(path.join(T, f), "utf8"));
+    check("no single ₹50,000 limit for all gifts together|site", bad.length === 0, bad.slice(0, 8).join("\n      "));
+  }
+  check("Ask routes gift questions to the gifts answer|ask",AD.routes.gifts === "gifts" && AD.routes.gifts2 === "gifts", "routed to " + AD.routes.gifts + " and " + AD.routes.gifts2);
   {
     const t = (AD.br["gifts-to-adult-children"] || {}).l || "", m = money(t);
     const lakh = [...t.matchAll(/₹([\d.]+) lakh/g)].map((x) => +x[1] * 1e5);

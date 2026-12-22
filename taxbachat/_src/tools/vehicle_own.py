@@ -349,6 +349,8 @@ def _tco(ui):
         order=22,
         name="Vehicle total cost of ownership",
         title="Vehicle total cost of ownership calculator | TaxBachat",
+        desc="Every cost of owning a car or two-wheeler for N years: price, loan interest, insurance, fuel, upkeep, "
+             "tyres, tolls and the fall in value.",
         blurb="Every cost of owning a car or two-wheeler for N years: price, loan interest, insurance, fuel, upkeep, tyres, "
               "tolls and the fall in value, with the resale value left.",
         keywords=["total cost of ownership", "tco car", "cost of owning a car", "car running cost", "cost per km car",

@@ -21,7 +21,7 @@
       var giftTax = gifts > GIFT_LIMIT ? gifts : 0;
       var recv = stake + giftTax;
       if (!rows.length && !recv) {
-        return { empty: true, emptySub: gifts && !stake ? "Gifts of ₹50,000 or less in a year from people who aren’t relatives are not taxed. Add your trades, or staking, mining or airdrop income, to see tax." :
+        return { empty: true, emptySub: gifts && !stake ? "Crypto received as a gift counts as other property, like jewellery or shares: ₹50,000 or less of it in a year from people who aren’t relatives is not taxed. Money gifts have their own ₹50,000 limit. Add your trades, or staking, mining or airdrop income, to see tax." :
           "Add each sale: what you paid and what you got. A trade with neither adds nothing. You can also enter staking, mining or airdrop income." };
       }
       var b = G.base(v);
@@ -54,7 +54,7 @@
       else if (losses && !gains) hint = "<b>No tax, and no relief.</b> A crypto loss can’t be set off against salary, shares or other crypto, and can’t be carried forward.";
       var notes = ["Fees you paid on selling, " + (sfees ? M(sfees) + " here, " : "") + "are not deducted: only the cost of buying counts. The TDS and the 30% are on the sale value and the gain.",
         "An exchange that handles the trade deducts the 1% TDS and shows it in Form 26AS and your AIS. Use the figure there; each trade can be deducted separately, so the estimate above is rough."];
-      if (gifts && !giftTax) notes.push("Gifts of " + M(gifts) + " from people who aren’t relatives total ₹50,000 or less in the year, so no tax. Gifts from relatives are never taxed.");
+      if (gifts && !giftTax) notes.push("Gifts of " + M(gifts) + " in crypto from people who aren’t relatives are ₹50,000 or less in the year, so no tax. Crypto counts as other property: add any jewellery, shares or similar gifts from them in the year to this total; money gifts have their own ₹50,000 limit. Gifts from relatives are never taxed.");
       var verdict = !rows.length ? "Tax on your crypto income: <em>" + M(total) + "</em>" : total ? "Tax on your crypto: <em>" + M(total) + "</em>" : "No tax on your crypto this year";
       return {
         verdict: verdict,

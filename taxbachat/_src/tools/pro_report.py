@@ -26,6 +26,7 @@ def tools(ui):
         group="salary",
         order=12,
         name="Professional tax planning: your full report",
+        desc="For salaried people: one report of all your planning steps, ranked by rupees saved, with a tax health score, your top three actions and dates.",
         blurb="For salaried people: one report joining all your planning steps, ranked by rupees saved, with a tax health score, your top three actions, dates and a calendar file.",
         keywords=["tax planning", "salary tax planning", "tax saving report", "restructure ctc", "tax checklist", "full tax plan", "professional"],
         h1="Professional tax planning: your full report",

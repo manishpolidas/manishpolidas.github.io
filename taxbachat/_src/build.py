@@ -1536,8 +1536,11 @@ def build_topics():
         names = [b["name"] for b in sorted(live, key=lambda b: b["o"], reverse=True)[:2]]
         lede = (f"{label}: {count_words(items)} income-tax breaks for tax year {C.TAX_YEAR}, worth most first, "
                 f"by the regime they work in.")
-        desc = (f"{label}: {count_words(items)} income-tax breaks for {C.TAX_YEAR}"
-                + (f", such as {' and '.join(names)}" if names else "") + ", sorted by regime.")
+        for k in (2, 1, 0):   # as many example names as fit whole in a description
+            desc = (f"{label}: {count_words(items)} income-tax breaks for {C.TAX_YEAR}"
+                    + (f", such as {' and '.join(names[:k])}" if names[:k] else "") + ", sorted by regime.")
+            if len(desc) <= seo.DESC_MAX:
+                break
         body = (f'<main class="w"><article class="bp">{crumb((C.BASE + "topics/", "Topics"), (None, label))}<h1>{nw(label)}</h1>'
                 f'<p class="lede">{E(lede)}</p>{by_regime(items)}</article></main>')
         page(f"topics/{slug}/", f"{label}: tax breaks in India, {C.TAX_YEAR} | {C.SITE_NAME}", desc, body)
@@ -1591,8 +1594,16 @@ def build_states():
         kinds = sorted({r["kind"] for r in st.get("rows", [])})
         sdesc = (f"Tax breaks in {name}. {summ}" if st.get("summary") else
                  f"{name} ({kind.lower()}): no state-specific tax item is listed yet, so every all-India income-tax break still applies.")
-        if kinds and st.get("summary"):
-            sdesc += f" Covers {', '.join(k.lower() for k in kinds[:3])}."
+        if len(sdesc) > seo.DESC_MAX and st.get("summary"):   # too long: a shorter lead, then whole "; " clauses, never a cut "…"
+            parts = summ.rstrip(".").split("; ")
+            sdesc = f"{name}: {parts[0]}."
+            for q in parts[1:]:
+                if len(sdesc[:-1] + "; " + q + ".") > seo.DESC_MAX:
+                    break
+                sdesc = sdesc[:-1] + "; " + q + "."
+        covers = f" Covers {', '.join(k.lower() for k in kinds[:3])}."
+        if kinds and st.get("summary") and len(sdesc + covers) <= seo.DESC_MAX:
+            sdesc += covers
         page(f"states/{state_slug(name)}/", f"Tax breaks in {name}, {C.TAX_YEAR} | {C.SITE_NAME}", sdesc, body)
     body = (f'<main class="w"><article class="bp">{crumb((None, "States"))}<h1>Tax breaks by state</h1>'
             f'<p class="lede">Income tax is national, but your state sets professional tax, stamp duty on a home and a few '

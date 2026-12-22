@@ -325,7 +325,7 @@ def tools(ui):
         form=(fs("You",
                  seg("res", "Where do you live for tax?", [("res", "Resident"), ("nr", "Non-resident")])
                  + seg("who", "You are", [("ind", "An individual"), ("huf", "An HUF"), ("oth", "A company, firm or other")])
-                 + sel("age", "Your age on 31 March 2027", [("u60", "Under 60 (old Form 15G)"), ("s60", "60 or over (old Form 15H)")], pick="u60")
+                 + sel("age", "Your age on 31 March 2027", [("u60", "Under 60 (old Form 15G)"), ("s60", "60 to 79 (old Form 15H)"), ("s80", "80 or over (old Form 15H)")], pick="u60")
                  + seg("regime", "Tax regime", [("new", "New"), ("old", "Old")], p="regime"))
               + fs("Your income this year",
                    fld("inc", "Estimated total taxable income", "After the standard deduction and any deductions you will claim, before tax", "4,00,000")

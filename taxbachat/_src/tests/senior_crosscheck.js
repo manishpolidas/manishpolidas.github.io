@@ -5,8 +5,8 @@
 //   refund-estimator                TB.calc with age, the year's tax worked out from income
 //   advance-tax-calculator          TB.calc, "work it out from my income", and its senior exemption
 //   interest-234-calculator         TB.calc: 234B and 234C, and the senior exemption from them
-//   deposit-interest-tax-calculator TB.calc: one bank, under 60 / 60 or over, 80TTB, TDS
-//   deposit-return-calculator       TB.calc: a one-year FD paying out its interest, senior or not, TDS
+//   deposit-interest-tax-calculator TB.calc: one bank, under 60 / 60 to 79 / 80 or over, 80TTB, TDS
+//   deposit-return-calculator       TB.calc: a one-year FD paying out its interest, at each age group, TDS
 //   form-15g-15h-checker            TB.calc: Form 121 (old 15G/15H), the tax on the income and the bank's TDS limit
 //   scss-calculator                 TB.calc (TB.ssav.scss): tax with the SCSS interest, 80TTB, TDS
 //   health-insurance-80d-calculator TB.calc: 80D limits for you and your parents, tax saved
@@ -30,31 +30,11 @@ const TODAY = new Date("2026-12-22T12:00:00+05:30");   // tax year 2026-27, what
 const AGES = [59, 60, 65, 79, 80, 85];
 const PENSIONS = [0, 300000, 600000, 1000000];
 
-// Known bugs: check key -> note. The check still runs; a pass prints "FIXED?" so the entry can go.
+// Known bugs: check key -> note. The check still runs; a pass prints "FIXED?" so the entry can go. None open now.
 const FIXME = {};
-const fx = (keys, note) => keys.forEach((k) => { FIXME[k] = note; });
-fx(["same tax|senior-citizen-tax-calculator (SCSS)|old|age 60", "same tax|senior-citizen-tax-calculator (SCSS)|old|age 65",
-  "same tax|senior-citizen-tax-calculator (SCSS)|old|age 79", "same tax|senior-citizen-tax-calculator (SCSS)|old|age 80",
-  "same tax|senior-citizen-tax-calculator (SCSS)|old|age 85"],
-  "FIXME: the senior citizen tax calculator gives no 80TTB on SCSS interest (\"SCSS interest: taxable, with no 80TTB\"), while the SCSS calculator takes it under 80TTB with the bank interest. " +
-  "SCSS is a deposit with a post office or bank, which 80TTB covers, and the site's 80TTB guide says post office deposits count. It matters while bank interest is under the ₹50,000 cap. E.g. 65, ₹6 lakh pension, ₹40,000 bank interest, ₹8,200 SCSS interest, old regime: " +
-  "SCSS calculator ₹20,800, senior calculator ₹22,506 (₹8,200 more taxed at 20% plus cess)");
-fx(["same tax|deposit-interest-tax-calculator/|old|age 80", "same tax|deposit-interest-tax-calculator/|old|age 85",
-  "same tax|deposit-return-calculator/|old|age 80", "same tax|deposit-return-calculator/|old|age 85",
-  "same tax|form-15g-15h-checker/|old|age 80", "same tax|form-15g-15h-checker/|old|age 85"],
-  "FIXME: the deposit interest calculator, the deposit return calculator and the Form 121 checker have only \"under 60\" and \"60 or over\", and work out the tax at age 65, " +
-  "so an 80-year-old's old-regime tax uses the ₹3 lakh exemption, not ₹5 lakh. Only income over the ₹5 lakh rebate line is affected (below it the rebate makes both nil, so the Form 121 verdict is right). " +
-  "E.g. 80, no pension, ₹5,51,000 FD interest (₹5,01,000 after 80TTB), old regime: income tax calculator and senior calculator ₹208, these pages ₹10,608 (the deposit return calculator's tax on the interest is off by the same ₹10,400 only when the interest takes income over the line; " +
-  "with ₹6 lakh pension and ₹60,000 interest the deposit interest calculator and the Form 121 checker say ₹22,880 against ₹12,480)");
-const APRIL1 = "FIXME (wording): the page asks for \"your age on 31 March\" but does not say that someone born on 1 April is counted as a year older (the law treats the age as reached the day before the birthday). " +
-  "Born 1 April 1967: 60 for 2026-27. Typing 59 instead of 60 on the income tax calculator, ₹6 lakh pension and ₹60,000 FD interest, old regime: ₹35,880 instead of ₹22,880, and no 80TTB, ₹50,000 80D or advance-tax exemption";
 const AGE_PAGES = ["senior-citizen-tax-calculator/", "income-tax-calculator/", "refund-estimator/", "advance-tax-calculator/", "interest-234-calculator/",
-  "deposit-interest-tax-calculator/", "form-15g-15h-checker/", "scss-calculator/", "health-insurance-80d-calculator/", "parents-tax-planner/", "family-pension-tax-calculator/"];
-AGE_PAGES.forEach((p) => { FIXME["birthday on 1 April explained|" + p] = APRIL1; });
-fx(["advance-tax exemption|income-tax-calculator/|age 60|res", "advance-tax exemption|income-tax-calculator/|age 79|res", "advance-tax exemption|income-tax-calculator/|age 80|res"],
-  "FIXME: the income tax calculator notes \"With ₹10,000 or more still to pay after TDS, advance tax may be due\" for a resident aged 60 or more with no business income. " +
-  "The advance tax calculator, the interest calculator (no 234B/234C) and the senior citizen calculator all say advance tax does not apply. E.g. resident 60, ₹15 lakh pension, new regime: " +
-  "₹97,500 to pay, the income tax calculator points to advance tax, the advance tax calculator says \"No advance tax for you\"");
+  "deposit-interest-tax-calculator/", "deposit-return-calculator/", "form-15g-15h-checker/", "scss-calculator/", "health-insurance-80d-calculator/", "parents-tax-planner/",
+  "family-pension-tax-calculator/"];
 
 // In each page: __R(slug, inputs) reads the form, types the inputs in (as tests/run.js does) and runs the page's sum;
 // __REF the reference tax.
@@ -98,12 +78,12 @@ const PAGES = {
   }),
   "deposit-interest-tax-calculator/": (sc) => sc.map((s, i) => {
     if (s.res === false || !s.B) return { i, tax: null };
-    const r = __R("deposit-interest-tax-calculator", { age: s.age >= 60 ? "s60" : "u60", res: "res", regime: s.rg, pan: "y", inc: s.P - __STD(s.P, s.rg), ded: 0, nm_1: "Bank A", ty_1: "fd", am_1: s.B });
+    const r = __R("deposit-interest-tax-calculator", { age: s.age >= 80 ? "s80" : s.age >= 60 ? "s60" : "u60", res: "res", regime: s.rg, pan: "y", inc: s.P - __STD(s.P, s.rg), ded: 0, nm_1: "Bank A", ty_1: "fd", am_1: s.B });
     return { i, tax: r.empty ? null : r.n.taxWith, ded: r.n.deduction };
   }),
   "deposit-return-calculator/": (sc) => sc.map((s, i) => {
     if (s.res === false || !s.B) return { i, tax: null };
-    const r = __R("deposit-return-calculator", { sch: "fdp", amt: s.B * 10, rate: 10, yrs: 1, mon: 0, sen: s.age >= 60 ? "y" : "n", pan: "y", regime: s.rg, inc: s.P - __STD(s.P, s.rg) });
+    const r = __R("deposit-return-calculator", { sch: "fdp", amt: s.B * 10, rate: 10, yrs: 1, mon: 0, sen: s.age >= 80 ? "y80" : s.age >= 60 ? "y" : "n", pan: "y", regime: s.rg, inc: s.P - __STD(s.P, s.rg) });
     // its figure is the tax the interest adds: add back the tax without it
     return { i, tax: r.empty ? null : r.n.tax + __REF(Object.assign({}, s, { B: 0 })).total };
   }),
@@ -111,7 +91,7 @@ const PAGES = {
     if (s.res === false) return { i, tax: null };
     const ti = Math.round(__REF(s).ti);
     if (!ti) return { i, tax: null };
-    const r = __R("form-15g-15h-checker", { age: s.age >= 60 ? "s60" : "u60", res: "res", who: "ind", regime: s.rg, inc: ti, cg: 0, kind: "bank", pamt: s.B });
+    const r = __R("form-15g-15h-checker", { age: s.age >= 80 ? "s80" : s.age >= 60 ? "s60" : "u60", res: "res", who: "ind", regime: s.rg, inc: ti, cg: 0, kind: "bank", pamt: s.B });
     return { i, tax: r.empty ? null : r.n.tax, ok: r.n && r.n.ok };
   }),
   "scss-calculator/": (sc) => sc.map((s, i) => {
@@ -247,11 +227,11 @@ const SCSS_PAGES = ["scss-calculator/", "senior-citizen-tax-calculator (SCSS)"];
     const pg = async (rel, fn) => { const q = await open(rel); const r = await q.evaluate(fn, lims); await q.close(); return r; };
     (await pg("deposit-interest-tax-calculator/", (lm) => [59, 60, 80].map((age) => [0, 1].map((d) => {
       const at = (age >= 60 ? lm.s : lm.u) + d;
-      return ["deposit-interest-tax-calculator/", age, at, __R("deposit-interest-tax-calculator", { age: age >= 60 ? "s60" : "u60", res: "res", regime: "new", pan: "y", inc: 0, nm_1: "A", ty_1: "fd", am_1: at }).n.tds > 0];
+      return ["deposit-interest-tax-calculator/", age, at, __R("deposit-interest-tax-calculator", { age: age >= 80 ? "s80" : age >= 60 ? "s60" : "u60", res: "res", regime: "new", pan: "y", inc: 0, nm_1: "A", ty_1: "fd", am_1: at }).n.tds > 0];
     })).flat())).forEach((x) => rows.push(x));
     (await pg("deposit-return-calculator/", (lm) => [59, 60, 80].map((age) => [0, 1].map((d) => {
       const at = (age >= 60 ? lm.s : lm.u) + d;
-      return ["deposit-return-calculator/", age, at, __R("deposit-return-calculator", { sch: "fdp", amt: at * 10, rate: 10, yrs: 1, mon: 0, sen: age >= 60 ? "y" : "n", pan: "y", regime: "new", inc: 0 }).n.tds1 > 0];
+      return ["deposit-return-calculator/", age, at, __R("deposit-return-calculator", { sch: "fdp", amt: at * 10, rate: 10, yrs: 1, mon: 0, sen: age >= 80 ? "y80" : age >= 60 ? "y" : "n", pan: "y", regime: "new", inc: 0 }).n.tds1 > 0];
     })).flat())).forEach((x) => rows.push(x));
     (await pg("senior-citizen-tax-calculator/", (lm) => [60, 80].map((age) => [0, 1].map((d) => {
       const at = lm.s + d, r = __R("senior-citizen-tax-calculator", { age, pen: 0, bint: at, scss: 0, ann: 0, rent: 0, ded: 0, res: "res" });
@@ -261,9 +241,9 @@ const SCSS_PAGES = ["scss-calculator/", "senior-citizen-tax-calculator (SCSS)"];
       const lim = age >= 60 ? T.senior : T.other;
       check("bank TDS limit|" + rel + "|" + (age >= 60 ? "60+" : "under 60"), cut === at > lim, rel + " age " + age + ", " + inr(at) + " of interest at one bank: " + (cut ? "TDS" : "no TDS") + "; the limit is " + inr(lim));
     }
-    const g = await pg("form-15g-15h-checker/", () => ["u60", "s60"].map((a) => __R("form-15g-15h-checker", { age: a, res: "res", who: "ind", regime: "new", inc: 100000, kind: "bank", pamt: 1 }).n.limit));
+    const g = await pg("form-15g-15h-checker/", () => ["u60", "s60", "s80"].map((a) => __R("form-15g-15h-checker", { age: a, res: "res", who: "ind", regime: "new", inc: 100000, kind: "bank", pamt: 1 }).n.limit));
     check("bank TDS limit|form-15g-15h-checker/|under 60", g[0] === T.other, "Form 121 checker's bank limit under 60 " + inr(g[0]) + ", SCSS page data " + inr(T.other));
-    check("bank TDS limit|form-15g-15h-checker/|60+", g[1] === T.senior, "Form 121 checker's bank limit at 60+ " + inr(g[1]) + ", SCSS page data " + inr(T.senior));
+    check("bank TDS limit|form-15g-15h-checker/|60+", g[1] === T.senior && g[2] === T.senior, "Form 121 checker's bank limit at 60-79 " + inr(g[1]) + ", at 80+ " + inr(g[2]) + ", SCSS page data " + inr(T.senior));
   }
 
   // ---- 5. Form 121 (15H): allowed exactly when the tax worked out is nil; the senior calculator offers it then too

@@ -363,6 +363,42 @@
     "n.tds": 6000,
     "n.balance": -6000
    }
+  },
+  {
+   "name": "Age 80 or over, old regime, FD interest 5,51,000: 80TTB 50,000, taxable 5,01,000; 5 lakh exempt at 80, 1,000 × 20% = 200 ×1.04 = 208; TDS 10% above the senior limit",
+   "in": {
+    "age": "s80",
+    "res": "res",
+    "regime": "old",
+    "pan": "y",
+    "inc": 0,
+    "nm_1": "Bank A",
+    "ty_1": "fd",
+    "am_1": 551000
+   },
+   "expect": {
+    "n.deduction": 50000,
+    "n.taxWith": 208,
+    "n.tds": 55100
+   }
+  },
+  {
+   "name": "The same at 60 to 79: 3 lakh exempt, 10,000 + 1,000 × 20% = 10,200 ×1.04 = 10,608",
+   "in": {
+    "age": "s60",
+    "res": "res",
+    "regime": "old",
+    "pan": "y",
+    "inc": 0,
+    "nm_1": "Bank A",
+    "ty_1": "fd",
+    "am_1": 551000
+   },
+   "expect": {
+    "n.deduction": 50000,
+    "n.taxWith": 10608,
+    "n.tds": 55100
+   }
   }
  ]
 }

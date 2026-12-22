@@ -201,7 +201,7 @@ def _senior(ui):
         + ui.fs("Your income for the year",
                 fld("pen", "Pension from a former employer", "Taxed as salary; the standard deduction comes off", "4,00,000")
                 + fld("bint", "Interest on bank, co-operative bank and post office deposits", "Savings, fixed and recurring deposits", "1,20,000")
-                + fld("scss", "Senior Citizens Savings Scheme interest", "Taxable; not counted for 80TTB here")
+                + fld("scss", "Senior Citizens Savings Scheme interest", "Taxable; counts for 80TTB with your deposit interest")
                 + fld("ann", "Annuity and other income", "Annuity from an insurer, dividends and the like")
                 + fld("rent", "Rent received a year", "30% comes off automatically"))
         + ui.opt("Deductions and other facts",
@@ -222,7 +222,7 @@ def _senior(ui):
         form=form, script="t/care-senior.js", scripts=["t/care-common.js"], css=CSS,
         example={"age": "68", "pen": "400000", "bint": "120000", "res": "res"},
         assume="Assumes you are 60 or older at any time in 2026-27. Rent is shown after the 30% deduction with no municipal tax. "
-               "SCSS interest is treated as ordinary taxable interest and not claimed under 80TTB.",
+               "SCSS interest is taxable and counts for 80TTB with your other deposit interest, within the one ₹50,000 cap.",
         next=[("form-15g-15h-checker", "Can you file Form 15H?"), ("scss-calculator", "Senior Citizens Savings Scheme"), ("health-insurance-80d-calculator", "Health insurance deduction (80D)")],
         related=["higher-basic-exemption-for-seniors", "deposit-interest-for-seniors-80ttb", "no-return-at-75-with-pension-and-interest",
                  "no-advance-tax-for-seniors", "tds-on-interest-for-seniors-above-1-lakh", "form-15g-15h", "family-pension-deduction",
@@ -252,7 +252,7 @@ def _senior(ui):
              "80TTB ₹50,000 = ₹4,20,000; ₹1,20,000 above ₹3 lakh at 5% is ₹6,000, less the ₹12,500 rebate, nil. His bank will cut 10% TDS on "
              "the interest above ₹1 lakh unless he gives Form 121.</p>"),
             ("Common mistakes", ui.bullets([
-                "Counting SCSS or annuity income under 80TTB: it covers deposits with banks, co-operative banks and the post office.",
+                "Counting annuity or rent under 80TTB: it covers deposits with banks, co-operative banks and the post office (SCSS included), up to ₹50,000 in all.",
                 "Forgetting the interest on savings accounts, which is taxable even without TDS.",
                 "Giving Form 121 when your tax will not be nil.",
                 "Thinking Form 125 works with interest from a second bank or with rent.",

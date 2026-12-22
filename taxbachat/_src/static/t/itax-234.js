@@ -23,7 +23,7 @@
         fix.push("Tax paid by 31 March counts as advance tax, so we’ve counted the " + money(sat) + " you paid on " + X.words(satd) + " as paid " + X.windows(year)[wi] + ".");
         sat = 0; satd = "";
       }
-      var adv = X.sum(paid), net = Math.max(0, tax - tds), liable = net >= 10000 && !(res && age >= 60 && !business);
+      var adv = X.sum(paid), net = Math.max(0, tax - tds), liable = net >= 10000 && !X.noAdvance(res, age, business);
       var later = [0, g("g2"), g("g3"), g("g4"), g("g5")];
 
       var c = liable ? X.i234c({ year: year, due: net, paid: paid, single: single, later: later }) : { rows: [], total: 0 };

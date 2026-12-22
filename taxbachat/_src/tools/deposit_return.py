@@ -22,7 +22,7 @@ def tools(ui):
            + fld("yrs", "Tenure: years", "", "1")
            + fld("mon", "Tenure: months", "", "0"))
         + fs("You and your tax",
-             seg("sen", "Senior citizen (60 or over)", [("n", "No"), ("y", "Yes")])
+             seg("sen", "Your age on 31 March", [("n", "Under 60"), ("y", "60 to 79"), ("y80", "80 or over")], "60 or over raises the TDS limit and brings 80TTB")
              + seg("pan", "PAN given to the bank", [("y", "Yes, a valid PAN"), ("n", "No")], small="Without a valid PAN the TDS rate is higher")
              + seg("regime", "Tax regime", [("new", "New"), ("old", "Old")], p="regime")
              + fld("inc", "Your other taxable income in a year", "Salary, rent, pension and so on. 0 if none.", "6,00,000")

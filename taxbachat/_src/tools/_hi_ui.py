@@ -327,6 +327,8 @@ E = {
     "Other income a year": "साल की दूसरी आय",
     "Interest and other income taxed at slab rates": "ब्याज और दूसरी आय, जिन पर स्लैब की दर से कर लगता है",
     "Your age on 31 March 2027": "31 मार्च 2027 को आपकी उम्र",
+    "Someone born on 1 April is counted as turning a year older on 31 March, the day before.":
+        "1 अप्रैल को जन्मे व्यक्ति को एक दिन पहले, 31 मार्च को ही, एक साल बड़ा हुआ गिना जाता है।",
     "Period": "अवधि",
     "HRA you get": "आपको मिलने वाला HRA",
     "Rent minus 10% of salary": "किराया घटा वेतन का 10%",
@@ -682,6 +684,8 @@ P = [
      "<b>पुरानी व्यवस्था क्यों जीतती है।</b> पुरानी व्यवस्था की आपकी कटौतियाँ और छूटें आपकी आय में से $1 घटाती हैं। आपकी आय पर पुरानी व्यवस्था तब जीतने लगती है जब वे $2 से ऊपर जाएँ, और आप उससे $3 ऊपर हैं। इसके लिए समय पर भरे रिटर्न में पुरानी व्यवस्था चुनें।"),
     (r"^With ₹10,000 or more still to pay after TDS, advance tax may be due: see the (<a [^>]+>)advance tax calculator(</a>)\.$",
      "TDS के बाद ₹10,000 से ज़्यादा भरना बाकी हो तो अग्रिम कर देय हो सकता है: $1अग्रिम कर कैलकुलेटर$2 देखें।"),
+    (r"^As a resident aged 60 or more with no business or professional income, you pay no advance tax: pay what is left as self-assessment tax before you file\. See the (<a [^>]+>)advance tax calculator(</a>)\.$",
+     "60 साल या उससे ऊपर के निवासी, जिनकी कोई व्यावसायिक या पेशेवर आय नहीं है, अग्रिम कर नहीं भरते: जो बचा है उसे रिटर्न भरने से पहले स्व-आकलन कर के रूप में भरें। $1अग्रिम कर कैलकुलेटर$2 देखें।"),
     (r"^The tax-free part of your HRA, old regime only\. The (<a [^>]+>)HRA calculator(</a>) works it out\.$",
      "आपके HRA का कर-मुक्त हिस्सा, केवल पुरानी व्यवस्था में। $1HRA कैलकुलेटर (HRA calculator)$2 इसे निकाल देता है।"),
     (r"^For an individual, with figures for the whole year\. .*$", "एक व्यक्ति के लिए, पूरे साल के आँकड़ों के साथ। यह जानकारी है, सलाह नहीं: कोई क़दम उठाने से पहले चार्टर्ड अकाउंटेंट से जाँच लें। आपके आँकड़े इसी ब्राउज़र में रहते हैं।"),

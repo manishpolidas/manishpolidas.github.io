@@ -16,7 +16,7 @@
   TB.tool({
     calc: function (v) {
       if (!v.inc && !v.pamt) return { empty: true, emptySub: "Enter your estimated taxable income for the year." };
-      var senior = v.age === "s60", k = KINDS[v.kind] || KINDS.other;
+      var senior = v.age === "s60" || v.age === "s80", k = KINDS[v.kind] || KINDS.other;
       var limit = senior ? k[1] : k[0];
       var reasons = [], cautions = [];
       var ok = true;
@@ -24,11 +24,11 @@
       if (v.who === "oth") { ok = false; reasons.push("Only individuals and HUFs can give it. Companies and firms can’t."); }
       var regime = v.regime === "old" ? "old" : "new";
       var cg = Math.min(v.cg || 0, v.inc || 0);
-      var t = TB.tax.compute({ regime: regime, age: senior ? 65 : 30, resident: v.res !== "nr", other: Math.max(0, (v.inc || 0) - cg), std: 0, ltcg112: cg });
+      var t = TB.tax.compute({ regime: regime, age: v.age === "s80" ? 80 : senior ? 65 : 30, resident: v.res !== "nr", other: Math.max(0, (v.inc || 0) - cg), std: 0, ltcg112: cg });
       var nil = t.total === 0;
       if (ok && !nil) { ok = false; reasons.push("Your estimated tax is " + T.money(t.total) + ", not nil. Form 121 is only for people whose tax for the year will be nil."); }
       if (ok && cg > 0) cautions.push("Part of your income is taxed at special rates, and the rebate doesn’t cover that. Check your tax with a chartered accountant before you sign.");
-      var exempt = TB.tax.slabsFor(regime, senior ? 60 : 0, true, t.year)[0].to;
+      var exempt = TB.tax.slabsFor(regime, v.age === "s80" ? 80 : senior ? 60 : 0, true, t.year)[0].to;
       if (ok && !senior && v.pamt > exempt) cautions.push("The old Form 15G also required income covered by the form to be within the basic exemption limit (" + T.money(exempt) + " here). Check the current form before you sign.");
       var needs = !!v.pamt && v.pamt > limit;
       if (ok && v.pamt && !needs && limit) cautions.push("This payer deducts no TDS below " + T.money(limit) + " a year, so you may not need the form for this payer at all.");

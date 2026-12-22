@@ -26,7 +26,7 @@ def tools(ui):
            + fld("am_{i}", "Interest for the year", "₹ from the passbook, certificate or AIS", "12,000"))
     form = (
         fs("You",
-           sel("age", "Your age on 31 March", [("u60", "Under 60"), ("s60", "60 or over")], pick="u60", p=None)
+           sel("age", "Your age on 31 March", [("u60", "Under 60"), ("s60", "60 to 79"), ("s80", "80 or over")], pick="u60", p=None)
            + seg("res", "Where you live for tax", [("res", "Resident"), ("nr", "Non-resident")], p="res")
            + seg("regime", "Tax regime", [("new", "New"), ("old", "Old")], p="regime")
            + seg("pan", "PAN given to the banks", [("y", "Yes, a valid PAN"), ("n", "No")], small="Without a valid PAN the TDS rate is higher"),

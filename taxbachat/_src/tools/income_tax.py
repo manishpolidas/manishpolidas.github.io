@@ -164,6 +164,7 @@ def _itax(ui):
         lede="Add your salary and any other income, and see your tax for the year in the new and old regimes side by "
              "side: which one costs less, why, and what you still owe after TDS. Covers 2023-24 to 2026-27.",
         form=form,
+        scripts=["t/itax-lib.js"],
         script="t/itax-income.js",
         example={"salary": "1800000", "hraex": "120000", "pt": "2500", "home": "200000", "fd": "40000",
                  "c80": "150000", "d80": "25000", "tds": "140000"},

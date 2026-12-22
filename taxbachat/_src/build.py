@@ -1550,6 +1550,19 @@ def _sm(small):
     return f"<small>{small}</small>" if small else ""
 
 
+# A field asking for the age on 31 March says how a 1 April birthday counts: the law takes an age as reached the day
+# before the birthday, so someone born on 1 April 1967 is 60 for all of 2026-27 (tests/senior_crosscheck.js).
+BORN_1_APRIL = "Someone born on 1 April is counted as turning a year older on 31 March, the day before."
+
+
+def _age_sm(label, small):
+    """The small hint of a field, with the 1 April note added when the field asks for an age on 31 March."""
+    if re.search(r"\bage\b", label, re.I) and "31 March" in label + " " + (small or ""):
+        note = f'<span class="b1a">{BORN_1_APRIL}</span>'
+        return f"{small} {note}" if small else note
+    return small
+
+
 def _pa(p):
     return f' data-p="{p}"' if p else ""
 
@@ -1563,7 +1576,7 @@ def fld(fid, label, small="", ph="0", *, dec=False, neg=False, p=None, val="", k
     # Free text (names, companies, contacts) never goes into a share link; only searches, age lists and countries may.
     if kind == "text" and not (fid in ("q", "ages", "pages") or fid.startswith("ctry_")):
         a += " data-noshare"
-    return (f'<div class="fld"><label for="{fid}">{label}{_sm(small)}</label>'
+    return (f'<div class="fld"><label for="{fid}">{label}{_sm(_age_sm(label, small))}</label>'
             f'<input type="text" id="{fid}" placeholder="{ph}" autocomplete="off"{a}></div>')
 
 
@@ -1571,13 +1584,13 @@ def seg(name, label, opts, small="", *, p=None, pick=0):
     bs = "".join(f'<button type="button" data-v="{v}" aria-pressed="{"true" if i == pick else "false"}"'
                  f'{" data-default" if i == pick and pick else ""}>{t}</button>' for i, (v, t) in enumerate(opts))
     aria = E(re.sub(r"<[^>]+>", "", label))
-    return (f'<div class="fld sg"><label>{label}{_sm(small)}</label><div class="seg" data-seg="{name}" role="group" '
+    return (f'<div class="fld sg"><label>{label}{_sm(_age_sm(label, small))}</label><div class="seg" data-seg="{name}" role="group" '
             f'aria-label="{aria}"{_pa(p)}>{bs}</div></div>')
 
 
 def sel(fid, label, opts, small="", *, p=None, pick=None):
     os_ = "".join(f'<option value="{E(v)}"{" selected" if v == pick else ""}>{E(t)}</option>' for v, t in opts)
-    return f'<div class="fld"><label for="{fid}">{label}{_sm(small)}</label><select id="{fid}"{_pa(p)}>{os_}</select></div>'
+    return f'<div class="fld"><label for="{fid}">{label}{_sm(_age_sm(label, small))}</label><select id="{fid}"{_pa(p)}>{os_}</select></div>'
 
 
 def chk(fid, label, small="", *, on=False, p=None):

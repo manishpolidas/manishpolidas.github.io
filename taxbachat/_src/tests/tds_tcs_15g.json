@@ -105,6 +105,50 @@
    "expect": {
     "empty": true
    }
+  },
+  {
+   "name": "80 or over, old regime, income 5,01,000: 5 lakh exempt at 80, 1,000 × 20% ×1.04 = 208, not nil; senior bank limit",
+   "in": {
+    "age": "s80",
+    "regime": "old",
+    "inc": 501000,
+    "kind": "bank",
+    "pamt": 60000
+   },
+   "expect": {
+    "n.ok": 0,
+    "n.tax": 208,
+    "n.limit": 100000
+   }
+  },
+  {
+   "name": "60 to 79, old regime, income 5,01,000: 3 lakh exempt, 10,000 + 200 = 10,200 ×1.04 = 10,608",
+   "in": {
+    "age": "s60",
+    "regime": "old",
+    "inc": 501000,
+    "kind": "bank",
+    "pamt": 60000
+   },
+   "expect": {
+    "n.ok": 0,
+    "n.tax": 10608,
+    "n.limit": 100000
+   }
+  },
+  {
+   "name": "80 or over, old regime, income 5,00,000: nil at the 80+ exemption, can give",
+   "in": {
+    "age": "s80",
+    "regime": "old",
+    "inc": 500000,
+    "kind": "bank",
+    "pamt": 60000
+   },
+   "expect": {
+    "n.ok": 1,
+    "n.tax": 0
+   }
   }
  ]
 }

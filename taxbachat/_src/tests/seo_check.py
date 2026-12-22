@@ -1,9 +1,10 @@
 """SEO checks on the built site.   python3 taxbachat/_src/tests/seo_check.py   (build first)
 
-JSON-LD parses; FAQ answers in it equal the visible answers (read here with a separate regex pass, not the
+JSON-LD parses; FAQ answers in it equal the visible answers as shown today, India time (read here with a separate regex pass, not the
 builder's parser); one FAQPage per page; titles at most 60 characters and unique; descriptions 70 to 160;
 canonical and og tags agree with title and description; sitemap lists every page with a lastmod.
 """
+import datetime
 import html
 import json
 import re
@@ -20,7 +21,22 @@ def text(s):
     return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", s)).split())
 
 
+TODAY = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(minutes=330)).date().isoformat()
+DATED = re.compile(r'<(span|p|b|em|i|small|strong)\b([^>]*\bdata-(?:until|from)="[^"]*"[^>]*)>(.*?)</\1>', re.S)
+
+
+def as_shown(s, today=TODAY):
+    """Dated text as site.js dated() leaves it on `today` (India time): [data-until] gone after its day, [data-from]
+    absent before its day. The FAQPage markup carries the text shown on the build date."""
+    def keep(m):
+        a = dict(re.findall(r'(data-until|data-from)="([^"]*)"', m.group(2)))
+        u, f = a.get("data-until"), a.get("data-from")
+        return "" if (u and today > u) or (f and today < f) else m.group(0)
+    return DATED.sub(keep, s)
+
+
 def visible_faq(s):
+    s = as_shown(s)
     out = []
     for blk in re.findall(r'<div class="[^"]*\bfaq\b[^"]*">(.*?)</div>', s, re.S):
         out += [(text(q), text(a)) for q, a in re.findall(r"<details><summary>(.*?)</summary>(.*?)</details>", blk, re.S)]

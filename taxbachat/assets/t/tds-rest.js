@@ -26,6 +26,10 @@
 
     var rem = tax - tds, due = Math.max(0, rem), over = Math.max(0, -rem), elapsed = 12 - left;
     var monthly = left && due ? R(due / left) : 0, last = left && due ? due - monthly * (left - 1) : 0;
+    // A few rupees over many months: rounding up would leave March below zero (₹5 over 7 months is ₹1 a month and −₹1 in
+    // March), so round down and let March take the rest.
+    var down = last < 0;
+    if (down) { monthly = Math.floor(due / left); last = due - monthly * (left - 1); }
     var avg = elapsed ? R(tds / elapsed) : null;
     var how = given ? plural(left, "month") + " as you entered" : plural(left, "month") + " from today’s date in India (" + today + ")";
     var typical = "Typical; your employer’s payroll may differ.";
@@ -66,7 +70,7 @@
     var work = [["Tax for the year", "As you entered", tax], ["Less TDS so far", "", tds],
       [over ? "Paid over" : "Tax left", over ? "TDS so far minus the tax for the year" : "Tax for the year minus TDS so far", over || due],
       ["Months left", how, plural(left, "month")]];
-    if (left && due) work.push(["Each month", M(due) + " ÷ " + left + ", rounded to the nearest rupee", monthly]);
+    if (left && due) work.push(["Each month", M(due) + " ÷ " + left + (down ? ", rounded down so March is not below zero" : ", rounded to the nearest rupee"), monthly]);
     if (left > 1 && last !== monthly) work.push(["March", M(due) + " − " + M(monthly) + " × " + (left - 1), last]);
     if (avg != null) work.push(["Average so far", M(tds) + " ÷ " + plural(elapsed, "month"), avg]);
 

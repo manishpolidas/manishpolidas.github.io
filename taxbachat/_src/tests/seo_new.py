@@ -3,6 +3,7 @@
 Every built page, the new calculators, checklist and break pages included:
 - <title> of 15 to 60 characters and <meta name="description"> present once each; no two pages share a description;
   title and description differ; no "None", "{", "?,", a double-escaped entity or empty bits left from a template.
+- break pages: the description is never cut mid-sentence with "…" (give a long `line` a `meta` in data/*.py instead).
 - canonical present once, absolute, under the site, ending in "/".
 - og:title, og:description, og:url, og:type present once each.
 - hreflang: each alternate URL is built, each page lists itself, an x-default is given, and every page it names
@@ -24,6 +25,9 @@ ROOT = Path(__file__).resolve().parents[3]
 SITE = ROOT / "taxbachat"
 sys.path.insert(0, str(ROOT / "taxbachat" / "_src"))
 import config as C  # noqa: E402
+import validate  # noqa: E402
+
+BREAK_SLUGS = {b["slug"] for _, b in validate.load(validate.BREAK_MODULES)}
 
 KNOWN = {"WebSite", "Organization", "Article", "WebApplication", "BreadcrumbList", "FAQPage", "ListItem", "Question",
          "Answer", "Offer", "WebPage", "CollectionPage", "ItemList", "HowTo", "HowToStep", "Dataset", "DataDownload"}
@@ -81,6 +85,8 @@ def check():
             if re.search(r"\bNone\b|\{|\}|\s[,.]|^\s|\s$|  |\?,|,,|\.\.(?!\.)|&[a-z#0-9]+;", v):
                 errs.append(f"{w}: {label} looks unfinished: {v!r}")
         descs.setdefault(d, []).append(w)
+        if w.rstrip("/") in BREAK_SLUGS and d.rstrip().endswith("…"):
+            errs.append(f"{w}: description is cut mid-sentence (add a meta of 70 to 160 characters to the break): {d!r}")
 
         cans = re.findall(r'<link rel="canonical" href="(.*?)">', head)
         if len(cans) != 1 or not cans[0].startswith(C.SITE + "/") or not cans[0].endswith("/"):

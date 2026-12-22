@@ -15,7 +15,7 @@ import config as C  # noqa: E402
 BREAK_MODULES = ["salary", "savings", "basics", "health_family", "home_invest", "business", "more", "extra"]
 REQUIRED = ["slug", "name", "short", "line", "topic", "kind", "by", "regime", "upto", "basis",
             "dl", "who", "old", "new", "src", "steps", "need", "watch"]
-ALLOWED = set(REQUIRED) | {"lede", "rate", "newflag", "changed", "status", "refs", "checked", "ends", "ended_text", "ended_link"}
+ALLOWED = set(REQUIRED) | {"lede", "rate", "newflag", "changed", "status", "refs", "checked", "ends", "ended_text", "ended_link", "meta"}
 
 
 def load(names):
@@ -44,6 +44,8 @@ def check_breaks(items):
                 errs.append(f"{where}: unknown key {k}")
         if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", s):
             errs.append(f"{where}: bad slug")
+        if "meta" in b and not (70 <= len(b["meta"]) <= 160 and b["meta"].endswith(".")):
+            errs.append(f"{where}: meta (the search description) must be 70 to 160 characters ending in a full stop")
         if s in seen:
             errs.append(f"{where}: duplicate slug (also in {seen[s]})")
         seen[s] = mod

@@ -579,8 +579,9 @@ Q("lottery", "invest", "How are lottery and online game winnings taxed?",
   "exemption and rebate don’t reduce it.",
   alt=["lottery tax", "dream11 winnings tax", "online game winning tax", "game show winning tax"], kw="lottery winnings game dream11", s=["itd"])
 Q("gifts", "invest", "Are gifts taxable?",
-  "Money or property from a relative, gifts on your marriage and inheritances are not taxed, whatever the amount. Gifts from others "
-  "are tax-free up to ₹50,000 a year in total; above that the whole amount is taxed. What a gift earns afterwards is taxed as income.",
+  "Money or property from a relative, gifts on your marriage and inheritances are not taxed, whatever the amount. From others, money "
+  "gifts are tax-free up to ₹50,000 a year; above that the whole amount is taxed. Other gifts such as jewellery or shares have their own "
+  "₹50,000 limit, and so does each house or plot. What a gift earns afterwards is taxed as income.",
   br=["gifts-from-relatives", "gifts-to-adult-children"], tl=["gift-tax-calculator"], alt=["gift tax india", "gift from parents tax",
   "gift from friend tax", "wedding gift tax", "cash gift limit"], kw="gift gifts inheritance", s=["itd"])
 Q("agri", "invest", "Is agricultural income taxable?",

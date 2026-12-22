@@ -72,7 +72,7 @@ M = [
     dict(
         claim="Cash gifts of up to ₹2 lakh are fine and tax-free.",
         truth="Taking ₹2 lakh or more in cash from one person in a day, or for one event such as a wedding, is "
-              "banned and draws a penalty equal to the whole amount. Gifts above ₹50,000 a year from people who "
+              "banned and draws a penalty equal to the whole amount. Money gifts above ₹50,000 a year from people who "
               "aren't close relatives are taxed as your income.",
         law="Sec 269ST, 271DA and 56(2)(x), 1961 Act",
     ),

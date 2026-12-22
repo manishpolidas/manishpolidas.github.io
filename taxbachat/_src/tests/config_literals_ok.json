@@ -1,5 +1,12 @@
 [
  {
+  "file": "tools/special_allowances.py",
+  "literal": "25000",
+  "figure": "TB.tax.L.d80",
+  "count": 1,
+  "reason": "Rule 280(2) Table Sl. No. 6: running allowance cap of ₹25,000 a month, not the 80D limit"
+ },
+ {
   "file": "static/t/adv-core.js",
   "literal": "125000",
   "figure": "TB.tax.L.ltcgExempt",

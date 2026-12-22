@@ -733,6 +733,22 @@
   {
    "name": "Break index: loaded from ask-index.js (window.TB_ASK_INDEX), not the page data, with every break",
    "eval": "(function(){var ix=window.TB_ASK_INDEX;if(!ix||!ix.breaks||!ix.lk)return 'no TB_ASK_INDEX';if(JSON.parse(document.getElementById('tb-data').textContent).breaks)return 'breaks still in page data';if(TB.ask.data.breaks.length!==ix.breaks.length||TB.ask.data.breaks.length<190)return 'breaks '+TB.ask.data.breaks.length;return TB.ask.answer('superannuation fund payout').breaks.some(function(b){return b.slug==='superannuation-fund-payouts'})||'search misses a break'})()"
+  },
+  {
+   "name": "Regression: NRIs and Schedule FA: the answer doesn't say 'Yes'; only the ordinarily resident fill it (as schedule-fa-helper)",
+   "eval": "(function(){var r=TB.ask.answer('Do NRIs need to fill schedule FA?'),a=r.qa?TB.ask.qa(r.qa.id).a:'';return !/^Yes\\b/.test(a)&&/ordinarily resident/.test(a)&&/NRIs and RNORs/.test(a)?true:'answer: '+(r.qa&&r.qa.id)+' '+a})()"
+  },
+  {
+   "name": "Regression: ₹5 lakh gain on RSU shares held 3 years, salary 20 lakh: foreign shares, long-term after 24 months at 12.5% on the whole gain, no ₹1.25 lakh exemption: 5,00,000 x 12.5% x 1.04 = 65,000 (as foreign-shares-tax-calculator)",
+   "eval": "A(\"How much tax on a 5 lakh gain on my RSU shares held 3 years with 20 lakh salary?\",{\"intent\": \"tax-calc\", \"tax\": {\"kind\": \"gains-ltcg\", \"foreign\": true, \"months\": 24, \"ltcg.other\": 65000}})"
+  },
+  {
+   "name": "Regression: ₹5 lakh gain on US shares sold after 18 months, salary 20 lakh: short-term (24-month line), at slab rates: 19,25,000 to 24,25,000 is 75,000 x 20% + 4,00,000 x 25% + 25,000 x 30% = 1,22,500, + cess = 1,27,400 (as foreign-shares-tax-calculator)",
+   "eval": "A(\"How much tax on a 5 lakh gain on US shares sold after 18 months with 20 lakh salary?\",{\"intent\": \"tax-calc\", \"tax\": {\"kind\": \"gains-stcg\", \"foreign\": true, \"stcg.other\": 127400}})"
+  },
+  {
+   "name": "Indian listed shares keep the 12-month line and the ₹1.25 lakh exemption: 5 lakh on shares held 18 months with 20 lakh salary: (5,00,000 - 1,25,000) x 12.5% x 1.04 = 48,750",
+   "eval": "A(\"How much tax on a 5 lakh gain on shares sold after 18 months with 20 lakh salary?\",{\"intent\": \"tax-calc\", \"tax\": {\"kind\": \"gains-ltcg\", \"foreign\": false, \"ltcg.other\": 48750}})"
   }
  ]
 }

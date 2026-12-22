@@ -9,6 +9,7 @@
     return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
   }
   var rate = function (r) { return Math.round(r * 1000) / 1000; };
+  var FTC_NOTE = "Rule 76(7)(a) of the Income-tax Rules, 2026 (old rule 128) caps the credit at “the tax payable under the Act on such income”. It doesn’t say how to work that out; this takes your average rate of Indian tax on income at slab rates times the dividend, as section 160 does for countries with no treaty and as the foreign tax credit calculator does. That is often less than what the dividend adds to your tax, so some foreign tax may go uncredited. Check with a CA if the amount matters.";
 
   TB.tool({
     init: function (ctx) {
@@ -39,13 +40,13 @@
       var byFy = {}, order = [];
       vests.forEach(function (x) {
         if (!byFy[x.fy]) { byFy[x.fy] = { fy: x.fy, perq: 0, wh: 0, list: [] }; order.push(x.fy); }
-        var g = byFy[x.fy], before = G.extra(b, { other: g.perq }, x.fy);
+        var g = byFy[x.fy], before = G.extra(b, { salary: g.perq }, x.fy);
         g.perq += x.perq; g.wh += x.whVal; g.list.push(x);
-        x.tax = G.extra(b, { other: g.perq }, x.fy) - before;
+        x.tax = G.extra(b, { salary: g.perq }, x.fy) - before;
       });
       order.sort();
       var perqAll = 0, taxAll = 0, whAll = 0;
-      order.forEach(function (f) { var g = byFy[f]; g.tax = G.extra(b, { other: g.perq }, f); perqAll += g.perq; taxAll += g.tax; whAll += g.wh; });
+      order.forEach(function (f) { var g = byFy[f]; g.tax = G.extra(b, { salary: g.perq }, f); perqAll += g.perq; taxAll += g.tax; whAll += g.wh; });
       var mr = G.marginal({ regime: b.regime, age: b.age, salary: b.salary + (byFy["2026-27"] ? byFy["2026-27"].perq : perqAll), other: b.other, ded: b.ded }, "2026-27");
 
       var work = [], rows = [];
@@ -94,13 +95,16 @@
       }
 
       // Dividends and foreign tax credit
-      var dv = pos(v.dv), dr = pos(v.dr) || common, dt = pos(v.dt), ftc = 0, divInr = 0, ftTax = 0, indTax = 0;
+      var dv = pos(v.dv), dr = pos(v.dr) || common, dt = pos(v.dt), ftc = 0, divInr = 0, ftTax = 0, indTax = 0, fc = null;
       if (dv) {
-        divInr = dv * dr; ftTax = dt * dr; indTax = G.extra(b, { div: divInr });
-        ftc = Math.min(ftTax, indTax);
+        // Dividends are taken as this tax year's (2026-27), on top of the year's perquisites from vests.
+        var bD = Object.assign({}, b, { salary: b.salary + (byFy["2026-27"] ? byFy["2026-27"].perq : 0) });
+        divInr = dv * dr; ftTax = dt * dr; indTax = G.extra(bD, { div: divInr });
+        fc = G.ftcDiv(bD, {}, divInr, ftTax); ftc = fc.credit;
         saleWork.push(["Dividends in rupees", dv + " × ₹" + rate(dr), divInr]);
-        saleWork.push(["Indian tax on the dividends", "At your slab rate; the surcharge is capped at 15%", indTax]);
-        saleWork.push(["Foreign tax credit", "The lower of the foreign tax " + M(ftTax) + " and the Indian tax on that income", -ftc]);
+        saleWork.push(["Indian tax on the dividends", "What they add to your tax at slab rates; the surcharge is capped at 15%", indTax]);
+        saleWork.push(["Foreign tax credit", "The lower of the foreign tax " + M(ftTax) + " and the Indian tax on that income at your average rate, " +
+          (fc.avg * 100).toFixed(2) + "% × " + M(divInr) + " = " + M(fc.india), -ftc]);
       }
       var tot = taxAll + saleTax + (dv ? indTax - ftc : 0);
       var verdict = "Tax on your RSUs at vesting: <em>" + M(taxAll) + "</em>";
@@ -108,6 +112,7 @@
       var notes = ["The perquisite is the value of all the shares that vested, including shares withheld to pay tax. Your employer deducts TDS on it as salary.",
         "Use the exchange rate the rules require. For the perquisite it is the State Bank of India’s TTBR on the last day of the month before the vest; for the sale, the rate on the sale date (Rule 206 of the Income-tax Rules, 2026, old rule 115). Check the notified text, and your employer’s Form 130, before filing.",
         "Tax years other than 2023-24 to 2026-27 are worked at 2026-27 rates. Your other income is taken to be the same every year."];
+      if (dv) notes.push(FTC_NOTE);
       if (!cal.length) notes.push("No vests fall in the 12 months from " + G.words(G.iso(asof)) + ". Add your future vests, with the price you expect, to see the calendar.");
       return {
         verdict: verdict,
@@ -121,7 +126,7 @@
         rows: [["Perquisites", perqAll], ["Tax on perquisites", taxAll], ss && sp ? ["Capital gain", gain] : null, ss && sp ? ["Tax on the sale", saleTax] : null,
           dv ? ["Foreign tax credit on dividends", -ftc] : null, ["Total tax", tot]],
         work: work.concat(saleWork), notes: notes, ics: ics,
-        n: { perq: perqAll, tax: taxAll, mr: Math.round(mr * 1000) / 1000, gain: gain, saleTax: saleTax, lt: lt ? 1 : 0, ftc: ftc, divInr: divInr,
+        n: { perq: perqAll, tax: taxAll, mr: Math.round(mr * 1000) / 1000, gain: gain, saleTax: saleTax, lt: lt ? 1 : 0, ftc: ftc, divInr: divInr, divTax: indTax, divIndia: fc ? fc.india : 0,
           cal: cal.length, calTax: Math.round(calTotal), wh: whAll, vests: vests.length, tax2627: byFy["2026-27"] ? byFy["2026-27"].tax : 0 },
         share: "My RSU tax: " + M(taxAll) + " on " + M(perqAll) + " of perquisites.",
         csv: [["Vest date", "Shares", "Price", "Rate", "Perquisite", "Tax"]].concat(rows.map(function (x) { return x.cells; }))

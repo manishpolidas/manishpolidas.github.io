@@ -1,7 +1,7 @@
 /* Foreign tax credit calculator. Credit for tax paid abroad, source by source and country by country (Rule 76 of the
    Income-tax Rules, 2026, old Rule 128): the lower of the foreign tax and the Indian tax on that income. The Indian
    tax on an income is the average rate of tax on income at slab rates times that income (12.5% plus surcharge, capped
-   at 15%, and cess on long-term gains). Also the section 158 (old 89A) choice for retirement accounts in Canada, the
+   at 15%, and cess on long-term gains): TB.tax.ftc in static/tax.js, which the RSU and foreign-shares calculators use too. Also the section 158 (old 89A) choice for retirement accounts in Canada, the
    US and the UK, which moves the Indian tax on their growth to the year you withdraw. */
 (function () {
   var TB = window.TB, T = TB.T, N = TB.nrt;
@@ -58,42 +58,30 @@
     if (st !== "ror") return notTaxed(st, ra);
 
     var sal = N.amt(v.sal), oth = N.amt(v.oth), ded = N.amt(v.ded), age = N.amt(v.age);
-    var fSal = 0, fSlab = 0, fL = 0;
+    var fSal = 0, fSlab = 0, fDiv = 0, fL = 0;
     rows.forEach(function (r) {
       var c = KIND[r.kind][2];
-      if (c === "sal") fSal += r.amt; else if (c === "ltcg") fL += r.amt; else fSlab += r.amt;
+      if (c === "sal") fSal += r.amt; else if (c === "ltcg") fL += r.amt; else if (r.kind === "div") fDiv += r.amt; else fSlab += r.amt;
     });
     var raIn = ra && !opted ? ra : 0;
-    var o = { regime: rg, age: age, salary: sal + fSal, other: oth + fSlab + raIn, ltcg112: fL, dedOld: ded, dedNew: 0 };
-    var t = TB.tax.compute(o);
+    // Dividends go in `div`: taxed at slab rates, with the surcharge on them capped at 15%.
+    var o = { regime: rg, age: age, salary: sal + fSal, other: oth + fSlab + raIn, div: fDiv, ltcg112: fL, dedOld: ded, dedNew: 0 };
 
-    // Split the year's tax between long-term gains (12.5%, surcharge capped at 15%, cess) and income at slab rates.
-    var tL = Math.min(t.total, Math.round((t.specialBy.ltcg112 || 0) * (1 + Math.min(t.surRate, 0.15)) * 1.04));
-    var tS = t.total - tL;
-    var avg = t.normal > 0 ? tS / t.normal : 0;
-    var stdShare = o.salary > 0 ? t.std / o.salary : 0;
-    var slabIndia = 0;
-    rows.forEach(function (r) {
-      var c = KIND[r.kind][2];
-      r.inc = c === "sal" ? r.amt * (1 - stdShare) : r.amt;
-      r.india = c === "ltcg" ? (fL ? tL * r.amt / fL : 0) : r.inc * avg;
-      if (c !== "ltcg") slabIndia += r.india;
-    });
-    // Deductions can leave less slab income than the foreign income: the Indian tax on it can't pass the tax itself.
-    var squeeze = slabIndia > tS + 0.5 ? tS / slabIndia : 1;
-    var credit = 0, ftaxAll = 0, indiaAll = 0, incAll = 0, overCap = 0, overIndia = 0, byC = {}, order = [];
-    rows.forEach(function (r) {
-      if (KIND[r.kind][2] !== "ltcg") r.india *= squeeze;
-      r.india = Math.round(r.india);
-      r.allowed = r.cap > 0 ? Math.min(r.ftax, Math.round(r.amt * r.cap / 100)) : r.ftax;
-      r.credit = Math.min(r.allowed, r.india);
-      credit += r.credit; ftaxAll += r.ftax; indiaAll += r.india; incAll += r.amt;
+    // The Indian tax on each income and the credit: TB.tax.ftc (static/tax.js), shared with the RSU and foreign-shares
+    // calculators. Each income's Indian tax is the average rate on income at slab rates times it; a long-term gain
+    // takes its share of the tax on long-term gains.
+    rows.forEach(function (r) { r.allowed = r.cap > 0 ? Math.min(r.ftax, Math.round(r.amt * r.cap / 100)) : r.ftax; });
+    var F = TB.tax.ftc(o, rows.map(function (r) { return { kind: KIND[r.kind][2], amt: r.amt, ftax: r.allowed }; }));
+    var t = F.t, tL = F.tL, tS = F.tS, avg = F.avg, squeeze = F.squeeze;
+    var credit = F.credit, ftaxAll = 0, indiaAll = 0, incAll = 0, overCap = 0, overIndia = 0, byC = {}, order = [];
+    rows.forEach(function (r, k) {
+      r.inc = F.rows[k].inc; r.india = F.rows[k].india; r.credit = F.rows[k].credit;
+      ftaxAll += r.ftax; indiaAll += r.india; incAll += r.amt;
       overCap += r.ftax - r.allowed; overIndia += r.allowed - r.credit;
       var c = (r.ctry || "Country not named").toLowerCase();
       if (!byC[c]) { byC[c] = { name: r.ctry || "Country not named", inc: 0, ftax: 0, credit: 0 }; order.push(c); }
       byC[c].inc += r.amt; byC[c].ftax += r.ftax; byC[c].credit += r.credit;
     });
-    credit = Math.min(credit, t.total);
     var pay = t.total - credit;
 
     // The retirement account: the tax on its growth this year, paid now or put off to the year you withdraw.

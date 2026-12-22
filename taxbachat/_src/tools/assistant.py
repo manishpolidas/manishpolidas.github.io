@@ -565,10 +565,11 @@ Q("esop-rsu", "invest", "How are ESOPs and RSUs taxed?",
   tl=["esop-tax-calculator", "rsu-tax-calculator"], alt=["esop tax", "rsu tax india", "espp tax", "stock options tax", "esop perquisite"],
   kw="esop rsu espp stock options", s=["itd"])
 Q("foreign-shares", "invest", "Do I report foreign shares and accounts?",
-  "Yes. Foreign shares and accounts go in Schedule FA, and leaving them out can bring a penalty under the Black Money Act. If tax "
+  "If you are resident and ordinarily resident in India, your foreign shares and accounts go in Schedule FA, and leaving them "
+  "out can bring a penalty under the Black Money Act. NRIs and RNORs (resident but not ordinarily resident) don’t fill Schedule FA. If tax "
   "was withheld abroad, claim credit with the foreign tax credit form (long known as Form 67).",
   br=["foreign-tax-credit-on-rsus", "dtaa-relief-and-foreign-tax-credit"], tl=["schedule-fa-helper", "foreign-tax-credit-calculator"],
-  alt=["schedule fa", "foreign assets itr", "form 67", "us stocks tax india"], kw="foreign schedule fa form 67 us stocks", s=["itd"])
+  alt=["schedule fa", "foreign assets itr", "form 67", "us stocks tax india", "do nris fill schedule fa"], kw="foreign schedule fa form 67 us stocks", s=["itd"])
 Q("gold", "invest", "How is gold taxed?",
   "Physical gold held over 24 months is long-term (12.5%); sold sooner, the gain is taxed at your slab rate. A Sovereign Gold Bond’s gain "
   "at maturity is tax-free from 2026-27 only for an original buyer who held it throughout; its 2.5% interest is always taxable.",

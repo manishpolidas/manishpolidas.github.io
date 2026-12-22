@@ -15,7 +15,7 @@
       var kindName = { "in": "listed on an Indian exchange", un: "unlisted", fo: "listed abroad" }[kind];
 
       // Step 1: exercise
-      var t0 = G.tax(b, {}, fyEx).total, tEx = G.tax(b, { other: perq }, fyEx).total - t0;
+      var t0 = G.tax(b, {}, fyEx).total, tEx = G.tax(b, { salary: perq }, fyEx).total - t0;
       var mr = perq ? G.marginal({ regime: b.regime, age: b.age, salary: b.salary + perq, other: b.other, ded: b.ded }, fyEx) : 0;
       var cost = fmv * n; // cost of the shares for capital gains is the exercise-date value
       var work = [["Fair market value less exercise price", M(fmv) + " − " + M(ex) + " = " + M(fmv - ex) + " a share × " + n + " shares", perq]];

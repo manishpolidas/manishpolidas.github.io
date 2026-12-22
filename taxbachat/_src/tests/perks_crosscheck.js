@@ -34,13 +34,7 @@ for (const big of [false, true]) for (const er of [true, false]) for (const drv 
 const carName = (c) => (c.big ? "over 1.6 l" : "up to 1.6 l") + ", " + (c.er ? "employer pays running" : "you pay private running") + (c.drv ? ", driver" : "");
 
 // Known bugs: check key -> note. The check still runs; a pass prints "FIXED?" so the entry can go.
-const MEAL26 = "FIXME: the salary slip decoder keeps at most ₹52,800 of a meal card tax-free (MEAL_YEAR in sd-tool.js: ₹200 × 22 working days × 12), while salary-structure-optimiser (up to 31 meals a month) and employer-perks-tax-checker allow ₹200 for every meal had. A ₹62,400 card (26 meals a month) is ₹9,600 more taxable on the decoder: on ₹18 lakh, new regime ₹1,39,818 against ₹1,37,821 (₹1,997 more), old ₹3,34,526 against ₹3,31,531; on ₹40 lakh, new ₹7,71,326 against ₹7,68,331, old ₹10,20,926 against ₹10,17,931. Rule 15 has no 22-meal cap; the decoder has no meals-a-month box to know better";
-const FIXME = {
-  "same meal limit|26 a month|₹18,00,000|new|salary-slip-decoder/": MEAL26,
-  "same meal limit|26 a month|₹18,00,000|old|salary-slip-decoder/": MEAL26,
-  "same meal limit|26 a month|₹40,00,000|new|salary-slip-decoder/": MEAL26,
-  "same meal limit|26 a month|₹40,00,000|old|salary-slip-decoder/": MEAL26
-};
+const FIXME = {};
 
 // Fills the page's form the way tests/run.js does, then runs its calculation.
 const RUN = `window.__run = function (slug, inp) {
@@ -287,7 +281,7 @@ const RUN = `window.__run = function (slug, inp) {
     }
     for (const meals of [22, 26]) for (const s of [SAL[1], SAL[2]]) {
       const meal = meals * 12 * 200, free = struct[meals + "|new"].meal;
-      const a = await sd({ basic: s / 2, special: s / 2 - meal, meal });
+      const a = await sd({ basic: s / 2, special: s / 2 - meal, meal, meals });
       for (const rg of RG) {
         const got = rg === "new" ? a.taxNew : a.taxOld, want = await ref(s - free, rg);
         check("same meal limit|" + meals + " a month|" + inr(s) + "|" + rg + "|salary-slip-decoder/", got === want,

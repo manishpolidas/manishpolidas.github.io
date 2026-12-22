@@ -67,9 +67,10 @@
     }
     var lt = t.ltcg, st = t.stcg, rows = [], w = t.otherInc ? " with your " + inr(t.otherInc) + (t.salaried ? " salary" : " of other income") : "";
     var reb = function (k) { return k.lost ? "; the gain takes your income past " + inr(TB.tax.L.rebateNew) + ", so slab tax the rebate covered is payable too." : "."; };
-    if (t.kind !== "gains-stcg") rows.push("Long-term (held over 12 months): " + inr(lt.alone) + " if you have no other income, " + inr(lt.other) + (w || " if your other income already fills the ₹4 lakh basic exemption") + reb(lt));
-    if (t.kind !== "gains-ltcg") rows.push("Short-term (12 months or less): " + inr(st.alone) + " with no other income, " + inr(st.other) + (w || " otherwise") + reb(st));
-    return "<h2>Tax on " + inr(t.gain) + " of gains on shares or equity funds</h2><ul class=\"bullets\">" + rows.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
+    var mo = t.months || 12;
+    if (t.kind !== "gains-stcg") rows.push("Long-term (held over " + mo + " months): " + inr(lt.alone) + " if you have no other income, " + inr(lt.other) + (w || " if your other income already fills the ₹4 lakh basic exemption") + reb(lt));
+    if (t.kind !== "gains-ltcg") rows.push("Short-term (" + mo + " months or less): " + inr(st.alone) + " with no other income, " + inr(st.other) + (w || " otherwise") + reb(st));
+    return "<h2>Tax on " + inr(t.gain) + (t.foreign ? " of gains on foreign or unlisted shares" : " of gains on shares or equity funds") + "</h2><ul class=\"bullets\">" + rows.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
       (t.kind === "gains-both" ? '<p class="ask-small">You didn’t say how long you held them, so both are shown.</p>' : "") +
       '<ul class="ask-assume bullets">' + t.assume.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
   }

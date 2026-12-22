@@ -160,7 +160,7 @@
    }
   },
   {
-   "name": "Dividends $100 x 85 = 8,500 at the 20% slab + cess = 1,768; US tax $25 = 2,125, credit capped at 1,768 and 357 lost",
+   "name": "Dividends $100 x 85 = 8,500 at the 20% slab + cess = 1,768 added to the tax; US tax $25 = 2,125. Credit (Rule 76(7)(a)) at the average rate: slab income 20,00,000 - 75,000 + 8,500 = 19,33,500, tax 20,000 + 40,000 + 60,000 + 20% x 3,33,500 (66,700) = 1,86,700 + cess 7,468 = 1,94,168; 1,94,168 / 19,33,500 x 8,500 = 854 credited, 1,271 lost, 1,768 - 854 = 914 to pay",
    "in": {
     "salary": 2000000,
     "dv": 100,
@@ -169,9 +169,10 @@
    },
    "expect": {
     "n.taxDiv": 1768,
-    "n.ftc": 1768,
-    "n.lostFtc": 357,
-    "n.total": 0
+    "n.divIndia": 854,
+    "n.ftc": 854,
+    "n.lostFtc": 1271,
+    "n.total": 914
    }
   },
   {
@@ -199,6 +200,27 @@
    },
    "expect": {
     "empty": true
+   }
+  },
+  {
+   "name": "Dividends with a long-term sale in the same year: the credit's average rate is on income at slab rates only, so the 12.5% gain does not change it. Salary 20L, gain 10 x (300 - 150) x 85 = 12,750 long-term; dividend $100 x 85 = 8,500, US tax $25 = 2,125: credit 854 as without the sale (case above)",
+   "in": {
+    "salary": 2000000,
+    "n": 10,
+    "bp": 150,
+    "br": 85,
+    "bd": "2023-01-10",
+    "sp": 300,
+    "sr": 85,
+    "sd": "2026-10-10",
+    "dv": 100,
+    "dt": 25,
+    "dr": 85
+   },
+   "expect": {
+    "n.lt": 1,
+    "n.ftc": 854,
+    "n.divIndia": 854
    }
   }
  ]

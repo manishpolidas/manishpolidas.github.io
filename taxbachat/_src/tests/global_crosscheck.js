@@ -23,8 +23,8 @@
 //   4. Dividends from foreign shares at slab rates: the Indian tax is the same on RSU, foreign-shares and the income tax
 //      calculator, and equals slab-rate other income below the surcharge line; the credit for tax withheld abroad keeps
 //      the NRI cross-check's rules (no more than the foreign tax, no more than the Indian tax on that income) on every
-//      page, and the pages give the same credit (the FTC page uses the average rate, RSU and foreign shares the tax the
-//      dividend adds: FIXME below).
+//      page, and the pages give the same credit: all three use TB.tax.ftc (Rule 76(7)(a): the lower of the foreign tax
+//      and the Indian tax on that income, the latter at the average rate on income at slab rates).
 //   5. Schedule FA for foreign shares only for the ordinarily resident (FA helper), and Ask agrees.
 //   6. Crypto: 30% (TB.tax.SPECIAL vda) on the gain, the same on the crypto calculator, the income tax calculator and
 //      Ask; a loss is not set off; the gain type finder applies no holding period.
@@ -39,50 +39,7 @@ const TODAY = new Date("2026-12-22T12:00:00+05:30");   // tax year 2026-27, what
 const FX = 80;                                          // rupees a dollar, on every date
 
 // Known bugs: check key -> note. The check still runs; a pass prints "FIXED?" so the entry can go.
-const FIXME = {
-  // 1. A perquisite with no cash salary: no standard deduction on ESOP and RSU.
-  "perquisite tax = income tax calculator (salary)|salary ₹0, perquisite ₹17,00,000":
-    "esop-tax-calculator and rsu-tax-calculator add the perquisite to the year's income as other income (TB.gle.extra " +
-    "with `other`, gle-esop.js / gle-rsu.js), so with no other salary it gets no ₹75,000 standard deduction. A perquisite " +
-    "is salary (section 17(2)), and income-tax-calculator with it as salary gives the deduction: ESOP and RSU ₹1,45,600, " +
-    "income tax calculator ₹1,30,000 (₹15,600 more). With any salary of ₹75,000 or more the pages agree.",
-  // 4. Credit for tax withheld abroad on foreign dividends: marginal (RSU, foreign shares) against average (FTC page).
-  // Both stay within the NRI cross-check's caps (no more than the foreign tax or the Indian tax on that income);
-  // they read "the Indian tax on that income" differently.
-  "dividend credit: foreign-tax-credit-calculator = RSU and foreign shares|salary ₹12,00,000, dividend ₹1,00,000, tax abroad ₹25,000":
-    "rsu-tax-calculator and foreign-shares-tax-calculator cap the credit at the tax the dividend adds to the year " +
-    "(TB.gle.extra: ₹26,000, here including the rebate it costs), so they credit ₹25,000; foreign-tax-credit-calculator " +
-    "caps it at the average rate on slab income × the dividend (nrt-ftc.js, Rule 76 / old 128 as the page reads it): ₹2,122.",
-  "dividend credit: foreign-tax-credit-calculator = RSU and foreign shares|salary ₹12,00,000, dividend ₹2,00,000, tax abroad ₹50,000":
-    "Marginal against average, as above: RSU and foreign shares ₹50,000 (the dividend adds ₹81,900, the rebate lost " +
-    "included), foreign-tax-credit-calculator ₹12,362.",
-  "dividend credit: foreign-tax-credit-calculator = RSU and foreign shares|salary ₹12,00,000, dividend ₹2,00,000, tax abroad ₹2,00,000":
-    "Marginal against average: RSU and foreign shares ₹81,900 (all the tax the dividend adds), " +
-    "foreign-tax-credit-calculator ₹12,362.",
-  "dividend credit: foreign-tax-credit-calculator = RSU and foreign shares|salary ₹20,00,000, dividend ₹1,00,000, tax abroad ₹25,000":
-    "Marginal against average: RSU and foreign shares ₹22,100 (the dividend adds ₹22,100 at 20%-25% + cess), " +
-    "foreign-tax-credit-calculator ₹10,593. The common US case (25% withheld) at a ₹20 lakh salary.",
-  "dividend credit: foreign-tax-credit-calculator = RSU and foreign shares|salary ₹20,00,000, dividend ₹2,00,000, tax abroad ₹50,000":
-    "Marginal against average: RSU and foreign shares ₹48,100, foreign-tax-credit-calculator ₹22,635.",
-  "dividend credit: foreign-tax-credit-calculator = RSU and foreign shares|salary ₹20,00,000, dividend ₹2,00,000, tax abroad ₹2,00,000":
-    "Marginal against average: RSU and foreign shares ₹48,100, foreign-tax-credit-calculator ₹22,635.",
-  "dividend credit: foreign-tax-credit-calculator = RSU and foreign shares|salary ₹60,00,000, dividend ₹2,00,000, tax abroad ₹2,00,000":
-    "Marginal against average: RSU and foreign shares ₹68,640 (dividend in `div`, surcharge capped at 15%), " +
-    "foreign-tax-credit-calculator ₹52,951 (average rate; the page puts the dividend in other income, full surcharge).",
-  // 5. Schedule FA
-  "Ask: Schedule FA only for residents|NRI question":
-    "Ask answers 'Do NRIs need to fill schedule FA?' with its foreign-shares answer (tools/assistant.py), which starts " +
-    "'Yes. Foreign shares and accounts go in Schedule FA', while schedule-fa-helper (and the returning-NRI planner) say " +
-    "Schedule FA is only for the ordinarily resident (must = 0 for NRI and RNOR).",
-  // 6. Ask's tax on a gain on RSU / US shares
-  "Ask: gain on RSU / US shares|long-term, ₹5,00,000, salary ₹20,00,000":
-    "TB.ask.answer('How much tax on a 5 lakh gain on my RSU shares held 3 years …') answers with listed Indian shares " +
-    "(taxFor in ask-core.js: 112A, ₹1.25 lakh exempt; qa shares-tax, link share-capital-gains-calculator): ₹48,750 with " +
-    "other income, against ₹65,000 (12.5% on the whole gain + cess) on foreign-shares-tax-calculator.",
-  "Ask: gain on RSU / US shares|held 18 months, ₹5,00,000, salary ₹20,00,000":
-    "TB.ask.answer('… gain on US shares sold after 18 months …') takes the 12-month line for listed Indian shares, so " +
-    "calls it long-term: ₹48,750, against short-term at slab rates (24-month line) on foreign-shares-tax-calculator: ₹1,27,400."
-};
+const FIXME = {};
 
 // Runs a calculator in its own page: the form's values (TB.T.read), then `over` on top, marked as typed in.
 // Rows (name_1, name_2 ...) in `over` replace the form's rows of that name. (As tests/nri_crosscheck.js.)
@@ -220,15 +177,12 @@ const RUN = `function (slug, over) {
     const ftc = await runAll("foreign-tax-credit-calculator", cases.map((c) => ({ st: "ror", regime: "new", age: 30, sal: c.sal, oth: 0, ctry_1: "US", kind_1: "div", amt_1: c.d, ftax_1: c.t, dtaa_1: "y", cap_1: 0 })));
     const itc = await itcExtra(cases.map((c) => ({ sal: c.sal, add: { div: c.d } })));
     const slab = await itcExtra(cases.map((c) => ({ sal: c.sal, add: { oth: c.d } })));
-    // The RSU page shows only the credit: its Indian tax on the dividend is read with tax abroad well above it.
-    const rsuBig = await runAll("rsu-tax-calculator", cases.map((c) => ({ cur: "USD", rate: FX, asof: "2026-12-22", vd_1: "2024-06-15", vs_1: 1, vp_1: 1, vw_1: 0, vr_1: 0,
-      dv: c.d / FX, dt: c.d / FX, dr: FX, salary: c.sal, regime: "new" })));
     cases.forEach((c, k) => {
       const tag = "salary " + inr(c.sal) + ", dividend " + inr(c.d) + ", tax abroad " + inr(c.t), r = rsu[k], f = fsh[k], x = ftc[k];
       if (r.empty || f.empty || x.empty) { check("dividend runs|" + tag, false, [r, f, x].map((y) => y.emptySub).join(" | ")); return; }
       if (c.t === 0) {
-        check("dividend at slab: RSU = foreign shares = income tax calculator|" + tag, near(rsuBig[k].n.ftc, f.n.taxDiv) && near(f.n.taxDiv, itc[k]),
-          "RSU " + inr(rsuBig[k].n.ftc) + ", foreign shares " + inr(f.n.taxDiv) + ", income-tax-calculator (dividends) " + inr(itc[k]));
+        check("dividend at slab: RSU = foreign shares = income tax calculator|" + tag, near(r.n.divTax, f.n.taxDiv) && near(f.n.taxDiv, itc[k]),
+          "RSU " + inr(r.n.divTax) + ", foreign shares " + inr(f.n.taxDiv) + ", income-tax-calculator (dividends) " + inr(itc[k]));
         if (c.sal < 5000000) check("dividend at slab = slab-rate other income|" + tag, near(f.n.taxDiv, slab[k]), "foreign shares " + inr(f.n.taxDiv) + ", income-tax-calculator with it as other income " + inr(slab[k]));
         return;
       }

@@ -67,7 +67,14 @@
      "name": "Scheduled Tribe income exemption",
      "line": "Members of a Scheduled Tribe living in Arunachal Pradesh pay no income tax on income from there, or on dividends and interest on securities.",
      "kind": "Exemption",
-     "dl": ""
+     "dl": "",
+     "refs": [
+      [
+       "Income-tax Act, 2025: Schedule III, serial 19",
+       "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+      ]
+     ],
+     "checked": "2026-12-09"
     }
    ],
    "notes": [
@@ -100,7 +107,14 @@
      "name": "Scheduled Tribe income exemption",
      "line": "Members of a Scheduled Tribe living in Assam’s specified tribal areas, such as Bodoland, Karbi Anglong and Dima Hasao, pay no income tax on income from there, or on dividends and interest on securities.",
      "kind": "Exemption",
-     "dl": ""
+     "dl": "",
+     "refs": [
+      [
+       "Income-tax Act, 2025: Schedule III, serial 19",
+       "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+      ]
+     ],
+     "checked": "2026-12-09"
     }
    ],
    "notes": [
@@ -165,7 +179,9 @@
      "name": "No road tax on electric vehicles",
      "line": "Chandigarh waives road tax and registration fees on electric vehicles bought and registered in the city, under its EV policy, which runs to September 2027. The cash subsidy has ended.",
      "kind": "Road tax",
-     "dl": ""
+     "dl": "",
+     "ends": "2027-09-30",
+     "ended_text": "Chandigarh’s EV policy was due to end in September 2027; check whether it was extended."
     }
    ],
    "notes": [
@@ -258,7 +274,8 @@
      "name": "No road tax on electric vehicles",
      "line": "Under its EV Policy 2.0, in force from 1 July 2026 to 31 March 2030, Delhi waives road tax on electric cars costing up to ₹30 lakh; check the current rules with the transport department.",
      "kind": "Road tax",
-     "dl": ""
+     "dl": "",
+     "ends": "2030-03-31"
     }
    ],
    "notes": [
@@ -312,7 +329,13 @@
      "name": "Professional tax",
      "line": "Gujarat charges professional tax of up to ₹200 a month on salaries, deducted by your employer; lower salaries pay nothing. Slabs as last published; check the current slabs with your state’s department or your employer.",
      "kind": "Professional tax",
-     "dl": ""
+     "dl": "",
+     "refs": [
+      [
+       "Commercial Tax Department, Gujarat: professional tax",
+       "https://commercialtax.gujarat.gov.in/"
+      ]
+     ]
     },
     {
      "name": "Reduced road tax on electric vehicles",
@@ -465,7 +488,14 @@
      "name": "Professional tax",
      "line": "Nil on salaries below ₹25,000 a month from April 2025; above that, ₹200 a month and ₹300 in February, ₹2,500 a year. Slabs as last published; check the current slabs with your state’s department or your employer.",
      "kind": "Professional tax",
-     "dl": ""
+     "dl": "",
+     "refs": [
+      [
+       "Karnataka Commercial Taxes Department: professional tax",
+       "https://ctax.kar.nic.in/"
+      ]
+     ],
+     "checked": "2026-12-09"
     },
     {
      "name": "EV road tax waiver, two-wheelers only",
@@ -525,7 +555,14 @@
      "name": "Scheduled Tribe income exemption",
      "line": "Members of a Scheduled Tribe living in Ladakh pay no income tax on income from there, or on dividends and interest on securities.",
      "kind": "Exemption",
-     "dl": ""
+     "dl": "",
+     "refs": [
+      [
+       "Income-tax Act, 2025: Schedule III, serial 19",
+       "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+      ]
+     ],
+     "checked": "2026-12-09"
     }
    ],
    "notes": [
@@ -617,7 +654,14 @@
      "name": "Professional tax",
      "line": "₹200 a month, and ₹300 in February, on salaries above ₹10,000 a month (₹2,500 a year). Men earning ₹7,501 to ₹10,000 pay ₹175 a month; women earning up to ₹25,000 a month pay nothing. Slabs as last published; check the current slabs with your state’s department or your employer.",
      "kind": "Professional tax",
-     "dl": ""
+     "dl": "",
+     "refs": [
+      [
+       "Maharashtra Goods and Services Tax Department: professional tax",
+       "https://mahagst.gov.in/"
+      ]
+     ],
+     "checked": "2026-12-09"
     },
     {
      "name": "Lower stamp duty for women",
@@ -629,7 +673,8 @@
      "name": "No road tax on electric vehicles",
      "line": "Maharashtra waives road tax on electric vehicles under its EV policy until 31 March 2030.",
      "kind": "Road tax",
-     "dl": ""
+     "dl": "",
+     "ends": "2030-03-31"
     }
    ],
    "notes": [
@@ -662,7 +707,14 @@
      "name": "Scheduled Tribe income exemption",
      "line": "Members of a Scheduled Tribe living in Manipur pay no income tax on income from there, or on dividends and interest on securities.",
      "kind": "Exemption",
-     "dl": ""
+     "dl": "",
+     "refs": [
+      [
+       "Income-tax Act, 2025: Schedule III, serial 19",
+       "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+      ]
+     ],
+     "checked": "2026-12-09"
     }
    ],
    "notes": [
@@ -700,7 +752,14 @@
      "name": "Scheduled Tribe income exemption",
      "line": "Members of a Scheduled Tribe living in Meghalaya’s specified tribal areas in the Khasi, Jaintia and Garo Hills pay no income tax on income from there, or on dividends and interest on securities.",
      "kind": "Exemption",
-     "dl": ""
+     "dl": "",
+     "refs": [
+      [
+       "Income-tax Act, 2025: Schedule III, serial 19",
+       "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+      ]
+     ],
+     "checked": "2026-12-09"
     }
    ],
    "notes": [
@@ -738,7 +797,14 @@
      "name": "Scheduled Tribe income exemption",
      "line": "Members of a Scheduled Tribe living in Mizoram pay no income tax on income from there, or on dividends and interest on securities.",
      "kind": "Exemption",
-     "dl": ""
+     "dl": "",
+     "refs": [
+      [
+       "Income-tax Act, 2025: Schedule III, serial 19",
+       "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+      ]
+     ],
+     "checked": "2026-12-09"
     }
    ],
    "notes": [
@@ -776,7 +842,14 @@
      "name": "Scheduled Tribe income exemption",
      "line": "Members of a Scheduled Tribe living in Nagaland pay no income tax on income from there, or on dividends and interest on securities.",
      "kind": "Exemption",
-     "dl": ""
+     "dl": "",
+     "refs": [
+      [
+       "Income-tax Act, 2025: Schedule III, serial 19",
+       "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+      ]
+     ],
+     "checked": "2026-12-09"
     }
    ],
    "notes": [
@@ -947,7 +1020,14 @@
      "name": "Sikkimese income is tax-free",
      "line": "Sikkimese individuals pay no income tax on income from a source in Sikkim, or on dividends and interest on securities.",
      "kind": "Exemption",
-     "dl": ""
+     "dl": "",
+     "refs": [
+      [
+       "Income-tax Act, 2025: Schedule III, serial 20 and Note 4",
+       "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+      ]
+     ],
+     "checked": "2026-12-09"
     },
     {
      "name": "Professional tax",
@@ -985,7 +1065,14 @@
      "name": "Professional tax",
      "line": "Charged half-yearly by your local body on half-yearly income, up to ₹1,250 a half-year, ₹2,500 a year.",
      "kind": "Professional tax",
-     "dl": ""
+     "dl": "",
+     "refs": [
+      [
+       "Greater Chennai Corporation: professional tax",
+       "https://chennaicorporation.gov.in/"
+      ]
+     ],
+     "checked": "2026-12-09"
     },
     {
      "name": "No road tax on electric vehicles",
@@ -1059,7 +1146,14 @@
      "name": "Scheduled Tribe income exemption",
      "line": "Members of a Scheduled Tribe living in Tripura pay no income tax on income from there, or on dividends and interest on securities.",
      "kind": "Exemption",
-     "dl": ""
+     "dl": "",
+     "refs": [
+      [
+       "Income-tax Act, 2025: Schedule III, serial 19",
+       "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+      ]
+     ],
+     "checked": "2026-12-09"
     }
    ],
    "notes": [
@@ -1103,7 +1197,9 @@
      "name": "Road tax relief on electric vehicles made in UP",
      "line": "Uttar Pradesh waives road tax only on electric vehicles made in the state, until October 2027.",
      "kind": "Road tax",
-     "dl": ""
+     "dl": "",
+     "ends": "2027-10-31",
+     "ended_text": "This waiver was due to end in October 2027; check whether it was extended."
     }
    ],
    "notes": [
@@ -1157,7 +1253,14 @@
      "name": "Professional tax",
      "line": "Nil up to ₹10,000 a month, then ₹110 (to ₹15,000), ₹130 (to ₹25,000), ₹150 (to ₹40,000) and ₹200 a month above ₹40,000. Slabs as last published; check the current slabs with your state’s department or your employer.",
      "kind": "Professional tax",
-     "dl": ""
+     "dl": "",
+     "refs": [
+      [
+       "West Bengal Directorate of Commercial Taxes: professional tax",
+       "https://www.wbcomtax.gov.in/"
+      ]
+     ],
+     "checked": "2026-12-09"
     }
    ],
    "notes": [

@@ -401,22 +401,37 @@
     if (g && !/\b(?:crypto|bitcoin|btc|ethereum|vda|nft)\b/.test(low) && !/\b(?:debt fund|property|house|flat|land|plot|intraday|f&o|futures|options|gold)\b/.test(low)) {
       var hold = /(\d+(?:\.\d+)?)\s*(years?|yrs?|saal|months?|mahin\w*|days?)\b/.exec(low), months = null;
       if (hold) months = parseFloat(hold[1]) * (/^(?:y|s)/.test(hold[2]) ? 12 : /^d/.test(hold[2]) ? 1 / 30 : 1);
-      var lt = /long[- ]?term|ltcg|\b(?:more|over|after|above) (?:than )?(?:a |1 |one )?year/.test(low) || (months !== null && months > 12);
-      var st = /short[- ]?term|stcg|\bwithin (?:a |1 |one )?year|\b(?:less|under) than (?:a |1 |one )?year/.test(low) || (months !== null && months <= 12);
+      // RSUs, US or other foreign shares and unlisted shares: long-term only after 24 months, 12.5% on the whole gain
+      // (no ₹1.25 lakh exemption) and slab rates if sooner, as foreign-shares-tax-calculator works it.
+      var foreign = /\b(?:rsus?|foreign (?:shares?|stocks?|equit\w*|compan\w*)|overseas|abroad|international (?:shares?|stocks?)|nasdaq|nyse|unlisted|u\.?s\.? (?:listed |tech )?(?:shares?|stocks?|equit\w*|compan\w*|etfs?)|american (?:shares?|stocks?)|us-listed|listed (?:abroad|in the us|outside india))\b/.test(low);
+      var line = foreign ? 24 : 12, yr = foreign ? "" : "(?:a |1 |one )?";
+      var lt = /long[- ]?term|ltcg/.test(low) || (!foreign && /\b(?:more|over|after|above) (?:than )?(?:a |1 |one )?year/.test(low)) || (foreign && /\b(?:more|over|after|above) (?:than )?(?:2|two) years/.test(low)) || (months !== null && months > line);
+      var st = /short[- ]?term|stcg/.test(low) || (!foreign && /\bwithin (?:a |1 |one )?year|\b(?:less|under) than (?:a |1 |one )?year/.test(low)) || (foreign && /\bwithin (?:a |1 |one |2 |two )?years?|\b(?:less|under) than (?:a |1 |one |2 |two )?years?/.test(low)) || (months !== null && months <= line);
       var kind = lt && !st ? "ltcg" : st && !lt ? "stcg" : "both";
       // What the gain adds to the year's tax (new regime, the site's engine): alone, and on top of the other income
       // named (salary, or slab income for business or "taxable"), else other income that just fills the basic exemption.
       var oi = n.other || n.salary || 0, sal = oi && !n.other && !n.business && !n.taxable;
       var b0 = { regime: "new", resident: resident, age: age }, bo = Object.assign({}, b0, oi ? (sal ? { salary: oi } : { other: oi }) : { other: TB.tax.slabsFor("new")[0].to });
-      var add = function (b, k) { var o = {}; o[k] = g; var w = TB.tax.compute(Object.assign({}, b, o)), w0 = TB.tax.compute(b); return { t: w.total - w0.total, lost: w.rebate < w0.rebate }; };
-      var lo = add(bo, "ltcg112a"), so = add(bo, "stcg111a");
-      return {
-        kind: "gains-" + kind, gain: g, regime: "both", resident: resident, otherInc: oi, salaried: !!sal,
-        ltcg: { alone: add(b0, "ltcg112a").t, other: lo.t, lost: lo.lost }, stcg: { alone: add(b0, "stcg111a").t, other: so.t, lost: so.lost },
+      var add = function (b, k) { var o = {}; o[k] = (+b[k] || 0) + g; var w = TB.tax.compute(Object.assign({}, b, o)), w0 = TB.tax.compute(b); return { t: w.total - w0.total, lost: w.rebate < w0.rebate }; };
+      var kL = foreign ? "ltcg112" : "ltcg112a", kS = foreign ? "other" : "stcg111a";
+      var lo = add(bo, kL), so = add(bo, kS);
+      var res0 = {
+        kind: "gains-" + kind, gain: g, regime: "both", resident: resident, otherInc: oi, salaried: !!sal, foreign: foreign, months: line,
+        ltcg: { alone: add(b0, kL).t, other: lo.t, lost: lo.lost }, stcg: { alone: add(b0, kS).t, other: so.t, lost: so.lost }
+      };
+      if (foreign) {
+        var r112 = TB.tax.SPECIAL.filter(function (x) { return x.key === "ltcg112"; })[0].rate;
+        return Object.assign(res0, {
+          assume: ["A gain of " + inr(g) + " on foreign or unlisted shares (RSUs, US stocks). Long-term (held over 24 months): " + (r112 * 100) + "% on the whole gain, with no ₹1.25 lakh exemption (that is only for listed Indian shares and equity funds). Short-term (24 months or less): added to your income at your slab rates. Plus 4% cess. The cost of RSU shares is their value at vest, in rupees.",
+            oi ? "“Alone” means no other income. “With other income” is what the gain adds to the tax on your " + inr(oi) + (sal ? " salary" : " of other income") + ", new regime." : "“Alone” means you have no other income, so the basic exemption (₹4 lakh) is first used up by the gain. “With other income” means your other income already fills it, which is the usual case."],
+          link: "foreign-shares-tax-calculator/", fallbackLink: "all/"
+        });
+      }
+      return Object.assign(res0, {
         assume: [(/\b(?:share|shares|stock|stocks|equity|mutual fund|mf|nifty|sip|etf|demat|ltcg|stcg)\b/.test(low) ? "" : "You didn’t say what the gain is on, so listed shares or an equity fund are assumed; property, gold and debt funds follow other rules, so check before relying on this. ") + "A listed-share or equity-fund gain of " + inr(g) + ". Long-term (held over 12 months): 12.5% above ₹1.25 lakh, tax-free below. Short-term: 20%. Plus 4% cess.",
           oi ? "“Alone” means no other income. “With other income” is what the gain adds to the tax on your " + inr(oi) + (sal ? " salary" : " of other income") + ", new regime." : "“Alone” means you have no other income, so the basic exemption (₹4 lakh) is first used up by the gain. “With other income” means your other income already fills it, which is the usual case."],
         link: "share-capital-gains-calculator/", fallbackLink: "all/"
-      };
+      });
     }
     if (g && /\b(?:crypto|bitcoin|btc|ethereum|vda|nft)\b/.test(low)) {
       var c = TB.tax.compute({ regime: "new", resident: resident, vda: g });
@@ -577,6 +592,7 @@
       var pick = { salary: ["choose-the-cheaper-regime", "rebate-87a-new-regime", "standard-deduction"], income: ["choose-the-cheaper-regime", "rebate-87a-new-regime"],
         "gains-ltcg": ["ltcg-exemption-on-shares", "long-term-holding-periods"], "gains-stcg": ["long-term-holding-periods", "ltcg-exemption-on-shares"],
         "gains-both": ["ltcg-exemption-on-shares", "long-term-holding-periods"], crypto: [] }[res.tax.kind] || [];
+      if (res.tax.foreign) pick = ["long-term-holding-periods"];
       if (res.tax.age >= 60) pick = ["higher-basic-exemption-for-seniors"].concat(pick);
       pick.forEach(function (s) { if (BYSLUG[s] && !seen[s]) { seen[s] = 1; res.breaks.push({ slug: s, score: 0, via: "tax" }); } });
       brHits = [];

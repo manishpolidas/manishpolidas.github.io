@@ -117,7 +117,7 @@ const FIXME = {
   const AD = await ask.evaluate(() => {
     const d = JSON.parse(document.getElementById("tb-data").textContent), qa = {}, br = {};
     d.qa.forEach((q) => { qa[q.id] = q.a; });
-    d.breaks.forEach((b) => { br[b.s] = { l: b.l, r: b.r }; });
+    TB.ask.data.breaks.forEach((b) => { br[b.s] = { l: b.l, r: b.r }; });  // the break index is in ask-index.js; ask-core.js restores r
     const route = (q) => { const a = TB.ask.answer(q); return a && a.qa ? a.qa.id : null; };
     return { qa, br, routes: { gifts: route("Are gifts taxable?"), gifts2: route("gift tax rules"), clubbing: route("Does my spouse’s income get added to mine?"),
       clubbing2: route("clubbing of income minor child"), huf: route("What is an HUF and does it save tax?") } };

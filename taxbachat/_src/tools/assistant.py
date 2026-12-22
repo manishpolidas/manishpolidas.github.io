@@ -5,6 +5,7 @@ common questions with short answers, and the hand-off text. static/t/ask-core.js
 
 Every answer here either repeats a figure that is in data/*.py, or says in `src` where else it was checked.
 """
+import json
 import re
 
 PLANNED = set("""income-tax-slab-calculator old-vs-new income-tax-calculator advance-tax-calculator interest-234-calculator
@@ -969,6 +970,94 @@ Q("chit-fund-safe", "invest", "Is my chit fund safe?",
   pg=["chit-fund-safety-checklist/"], tl=["chit-fund-return-calculator"],
   alt=["is chit fund safe", "chit fund fraud", "chit fund registered", "how to check a chit fund", "kuri safe", "chit fund cheating"],
   kw="chit fund kuri safe registered foreman registrar fraud", s=["itd"])
+# ---- round 53 guides
+Q("rent-no-hra", "deductions", "I pay rent but get no HRA. Can I deduct the rent?",
+  "Yes, in the old regime, if you are self-employed or your salary has no HRA (80GG): the least of ₹5,000 a month, 25% of total income "
+  "and rent minus 10% of total income. You, your spouse or minor child must own no home where you live or work. File Form 31 (it "
+  "replaced Form 10BA) on the e-filing portal, then your return.",
+  br=["rent-without-hra-80gg"], tl=["hra-calculator"],
+  alt=["80gg", "rent deduction without hra", "self employed rent deduction", "freelancer rent deduction", "form 10ba", "form 31 rent",
+       "hra nahi milta rent deduction"], kw="80gg rent no hra form 31 10ba self-employed freelancer", s=["itd"])
+Q("posting-allowances", "salary", "Are field-area, remote-area, underground or running allowances tax-free?",
+  "In the old regime only, up to fixed limits: field-area, high-altitude, island and Siachen allowances from ₹4,500 a month to ₹42,500 "
+  "for Siachen; remote-area allowances up to ₹7,000, ₹4,500 or ₹1,500 a month by place; underground allowance for miners up to 15% of "
+  "basic pay; and 70% of a running allowance for transport staff, up to ₹25,000 a month. Anything above the limit is salary.",
+  br=["armed-forces-field-and-high-altitude-allowances", "remote-area-allowance", "underground-allowance-for-miners",
+      "running-allowance-for-transport-staff"],
+  alt=["siachen allowance tax", "high altitude allowance exemption", "field area allowance", "remote area allowance", "army allowance tax free",
+       "underground allowance", "running allowance railway", "loco pilot running allowance"],
+  kw="field area high altitude island siachen remote tough location underground mine miner running transport railway army forces", s=["itd"])
+Q("work-expense-allowances", "salary", "Are research, helper, MP and MLA allowances tax-free?",
+  "In the old regime only. An academic, research and training allowance for teachers and researchers, and a helper allowance for "
+  "official work, are tax-free to the extent you spend them on that. The daily allowance of MPs and MLAs, and their constituency "
+  "allowances, are tax-free too.",
+  br=["academic-and-research-allowance", "helper-allowance", "mp-and-mla-allowances"],
+  alt=["research allowance taxable", "book allowance tax", "academic allowance exemption", "helper allowance", "mp salary tax",
+       "mla allowance tax", "constituency allowance"], kw="academic research book teacher professor helper mp mla constituency legislator", s=["itd"])
+Q("employer-devices-schooling", "salary", "Is a laptop, my child’s schooling or hospital treatment from my employer taxed?",
+  "Not in either regime. Using a laptop, tablet or phone your employer owns or hires isn’t a taxable perk, even at home. Free education "
+  "for your child at a school your employer owns, or because of your job, isn’t taxed up to ₹3,000 a month a child. Treatment your "
+  "employer pays for a serious illness on the prescribed list, such as cancer or heart surgery, in an approved hospital isn’t a perk.",
+  br=["laptop-from-your-employer", "free-education-for-employees-children", "employer-paid-hospital-treatment"], tl=["employer-perks-tax-checker"],
+  alt=["company laptop perquisite", "office laptop tax", "company phone perk", "free education employer children", "employer school fees perk",
+       "employer paid hospital bill", "medical treatment by employer taxable"],
+  kw="laptop tablet mobile phone computer device school education children hospital treatment cancer illness perk", s=["itd"])
+Q("huf-firm-share", "family", "Is money from my HUF or my share of a firm’s profit taxed?",
+  "No, in either regime. What a member receives out of an HUF’s income isn’t taxed, as the HUF pays tax on it. A partner’s share of "
+  "firm profit isn’t taxed again either. The firm, taxed at 30%, deducts working partners’ pay and up to 12% simple interest on capital "
+  "if the deed allows; partners pay tax on those at their own slab rates.",
+  br=["money-from-your-huf", "partners-share-of-firm-profit", "partner-salary-and-interest-from-a-firm"], tl=["huf-tax-calculator"],
+  alt=["huf money taxable for member", "partner share of profit taxable", "partnership firm profit share tax", "partner remuneration tax",
+       "interest on partner capital", "40(b)"], kw="huf member partner partnership firm share profit remuneration interest capital deed", s=["itd"])
+Q("business-timing", "biz", "Can I deduct unpaid bills, bad debts or setting-up costs?",
+  "Taxes, the employer’s PF, staff bonus and bank interest count for 2026-27 if paid by your return’s due date (43B). A debt already counted "
+  "as income comes off in the year you write it off as irrecoverable. Costs of setting up, extending or adding a unit, such as project "
+  "reports and market surveys, come off a fifth a year for five years (35D). Both regimes.",
+  br=["pay-taxes-bonus-and-loan-interest-before-filing", "write-off-bad-debts", "preliminary-expenses-over-five-years"], tl=["business-expense-calculator"],
+  alt=["43b", "bad debt written off", "irrecoverable debt deduction", "35d", "preliminary expenses", "bonus paid before return",
+       "gst paid late deduction"], kw="43b unpaid bonus bank interest bad debt write off preliminary setting up project report", s=["itd"])
+Q("research-machinery", "biz", "What deductions are there for research or new machinery?",
+  "A business doing scientific research for its own work deducts the full cost in the year spent, equipment included but not land, in "
+  "both regimes. In the old regime, donations to approved research bodies come off business income in full, and manufacturers write off an "
+  "extra 20% of new plant and machinery in the year it is put to use.",
+  br=["in-house-scientific-research", "business-donations-for-research", "additional-depreciation-on-new-machinery"],
+  alt=["r&d deduction", "scientific research deduction", "35(1)", "additional depreciation", "32(1)(iia)", "research donation business"],
+  kw="research r&d scientific equipment donation university machinery plant manufacturer additional depreciation", s=["itd"])
+Q("plantations", "biz", "How are tea, coffee and rubber growers taxed?",
+  "If you grow and process your own, only part of the income is business income: 40% for tea, 25% for coffee grown and cured (40% if also "
+  "roasted and ground) and 35% for rubber; the rest is agricultural. In the old regime, deposits with NABARD or the Board’s scheme come "
+  "off profit, up to 40% of it. A notified Board subsidy to replant is tax-free.",
+  br=["tea-coffee-and-rubber-growers", "tea-coffee-and-rubber-development-account", "plantation-replanting-subsidy"],
+  alt=["tea estate income tax", "coffee plantation tax", "rubber plantation tax", "rule 7a 7b 8", "33ab", "replanting subsidy taxable", "cardamom subsidy"],
+  kw="tea coffee rubber cardamom plantation estate grower nabard board subsidy replant", s=["itd"])
+Q("ups-superannuation", "salary", "Are Unified Pension Scheme or superannuation fund lump sums taxable?",
+  "Not at retirement, in either regime. Central government staff in the UPS take two lump sums tax-free: a tenth of last basic pay and "
+  "DA for each six months of service, and up to 60% of their own corpus. An approved superannuation fund’s payout is tax-free on death, "
+  "as a lump sum in place of the annuity at retirement or incapacity, or moved into NPS. Annuities and the assured payout are taxed as pension.",
+  br=["unified-pension-scheme-lump-sums", "superannuation-fund-payouts"],
+  alt=["ups lump sum tax", "unified pension scheme tax", "ups 60 percent withdrawal tax", "superannuation fund withdrawal tax",
+       "superannuation commutation tax free", "superannuation transfer to nps"], kw="ups unified pension scheme superannuation fund annuity lump sum corpus", s=["itd"])
+Q("perk-tax-abroad", "salary", "Is the tax my employer pays on my perks, or a government posting abroad allowance, taxed?",
+  "Neither, in both regimes. If your employer chooses to pay the income tax on a perk in kind, such as a company flat or car, that tax "
+  "isn’t added to your income, though the perk itself is still taxed. An Indian citizen in government service posted abroad gets the "
+  "allowances and perks paid abroad tax-free; the salary itself is taxed in India.",
+  br=["tax-on-perks-paid-by-your-employer", "allowances-for-government-service-abroad"], tl=["employer-perks-tax-checker"],
+  alt=["employer paid tax on perquisites", "10(10cc)", "tax borne by employer", "foreign allowance government employee",
+       "embassy staff allowance tax", "10(7)"], kw="employer bears tax perquisite perk in kind foreign allowance embassy mission abroad government", s=["itd"])
+Q("capital-spending-35ad", "biz", "Can a cold chain, warehouse, hotel or hospital deduct its capital spending?",
+  "Yes, in the old regime. A new cold chain, farm-produce or sugar warehouse, two-star-plus hotel, 100-bed hospital, notified affordable "
+  "housing project, bee-keeping or other listed business deducts all its capital spending except land, goodwill and financial instruments "
+  "in the year spent (35AD). The asset then gets no depreciation.",
+  br=["capital-spending-of-specified-businesses"],
+  alt=["35ad", "cold storage deduction", "warehouse capital expenditure deduction", "hotel capital expenditure deduction",
+       "hospital 100 beds deduction"], kw="35ad cold chain warehouse hotel hospital affordable housing capital expenditure specified business", s=["itd"])
+Q("factory-waste-awards", "misc", "Are a government award, factory relocation gains or waste-processing profit taxed?",
+  "An award the government set up, or one the central government approved, is tax-free in both regimes. Gains on factory land the government "
+  "takes, or on moving a factory out of a city or into an SEZ, aren’t taxed to the extent you reinvest. In the old regime, profit from "
+  "processing biodegradable waste is fully deducted for its first five years.",
+  br=["government-awards-and-rewards", "factory-land-taken-by-the-government", "shift-a-factory-out-of-a-city", "biodegradable-waste-business"],
+  alt=["award money taxable", "prize from government tax free", "10(17a)", "54d", "54g", "compulsory acquisition factory", "80jja",
+       "biodegradable waste deduction"], kw="award prize reward government factory acquisition relocation urban sez biodegradable waste bio-gas", s=["itd"])
 
 
 def _curly(x):
@@ -981,6 +1070,8 @@ def _curly(x):
     return x
 
 
+INDEX_JSON = None  # set by _data(); build.py puts it into static/t/ask-index.js
+
 ASK_COVERAGE_SKIP_TOPICS = set()  # topics whose guides need no curated answer; keep short and explicit
 
 CHIPS = ["tax-free-12-lakh", "regime-choose", "hra-how", "80c", "shares-tax", "belated", "gratuity", "crypto", "advance-tax", "nri-status"]
@@ -991,18 +1082,33 @@ def _sec_terms(s):
     return s
 
 
-def _index(ui):
+def _index(ui, lk):
+    """lk collects the repeated labels: each break's topic (t), deadline (d) and who-for (h) go in as indices into lk's lists,
+    which ask-core.js turns back into the labels on load, and regime (r) is left out when it is "both". This keeps the page
+    under its size budget."""
     C = ui.C
     out = []
+
+    def ix(kind, label):
+        lst = lk[kind]
+        if label not in lst:
+            lst.append(label)
+        return lst.index(label)
     for b in ui.BR:
-        who = " ".join(C.WHO[w][0] for w in b["who"])
         dl = C.DEADLINES.get(b["dl"])
         # Empty or zero fields are left out (ask-core.js and ask-ui.js read a missing one as empty) to keep the page small.
-        out.append(_lean(dict(
-            s=b["slug"], n=b["name"], l=b["line"], t=C.TOPICS[b["topic"]][0], r=b["regime"], u=b["upto"] or 0,
-            b=b["basis"], d=(dl["label"] if dl else ""), o=b["old"], w=b["new"],
-            x=(ALIAS.get(b["slug"], "") + " " + b.get("short", "")).strip(), h=who, e=1 if b.get("status") == "ended" else 0,
-            c=(b.get("changed") or "") if b.get("newflag") else ""), ("u", "d", "x", "h", "e", "c")))
+        d = _lean(dict(
+            s=b["slug"], n=b["name"], l=b["line"], t=ix("t", C.TOPICS[b["topic"]][0]), r=b["regime"], u=b["upto"] or 0,
+            b=b["basis"], o=b["old"], w=b["new"],
+            x=(ALIAS.get(b["slug"], "") + " " + b.get("short", "")).strip(), e=1 if b.get("status") == "ended" else 0,
+            c=(b.get("changed") or "") if b.get("newflag") else ""), ("u", "x", "e", "c"))
+        if d["r"] == "both":
+            del d["r"]  # the common case; ask-core.js puts it back
+        if dl:
+            d["d"] = ix("d", dl["label"])
+        if b["who"]:
+            d["h"] = [ix("h", C.WHO[w][0]) for w in b["who"]]
+        out.append(d)
     return out
 
 
@@ -1020,7 +1126,8 @@ def _tools(ui):
 
 
 def _data(ui):
-    breaks = _index(ui)
+    lk = dict(t=[], d=[], h=[])
+    breaks = _index(ui, lk)
     have_b = {b["s"] for b in breaks}
     tools = _tools(ui)
     have_t = {t["s"] for t in tools}
@@ -1054,9 +1161,13 @@ def _data(ui):
     print(f"Ask coverage: {len(gaps)} guides without an answer" + (": " + ", ".join(gaps) if gaps else ""))
     for c in CHIPS:
         assert c in ids, c
+    # The break index (breaks and the lk labels) goes in static/t/ask-index.js, filled in by build.py from INDEX_JSON,
+    # not in the page: ask-core.js reads it from window.TB_ASK_INDEX. The page keeps the questions and answers.
+    global INDEX_JSON
+    INDEX_JSON = json.dumps(_curly(dict(breaks=breaks, lk=lk)), ensure_ascii=False, separators=(",", ":"))
     return _curly(dict(
         # Calculators come from tools.json (fetched by ask-core.js, saved offline by sw.js); only ones missing from it go in the page.
-        year=ui.TAX_YEAR, updated=ui.C.UPDATED_WORDS, breaks=breaks, tools=[t for t in tools if t["s"] not in ui.HUB_SLUGS],
+        year=ui.TAX_YEAR, updated=ui.C.UPDATED_WORDS, tools=[t for t in tools if t["s"] not in ui.HUB_SLUGS],
         tj=ui.C.BASE + "tools.json", qa=qa, src=[list(k) for k in srcs], chips=CHIPS,
         pages={k: v for k, v in PAGES.items()}, nb=len(breaks)))
 
@@ -1164,4 +1275,4 @@ def pages(ui):
         title=f"Ask TaxBachat: tax questions answered from this site | {ui.C.SITE_NAME}",
         desc="Ask a tax question in English or Hinglish and get a short answer, the matching tax breaks and calculators, and your "
              "income tax worked out in both regimes. A search over TaxBachat’s own pages, not a chatbot.",
-        body=body, css=CSS, scripts=("tax.js", "t/ask-core.js", "t/ask-ui.js"), data=_data(ui))]
+        body=body, css=CSS, scripts=("tax.js", "t/ask-index.js", "t/ask-core.js", "t/ask-ui.js"), data=_data(ui))]

@@ -2,7 +2,7 @@
 The same list, with file and line references, is in _src/VERIFY.md. Keep the two in step: ITEMS is the source for the page."""
 import config as C  # noqa: E402
 
-CHECKED_WORDS = "10 December 2026"
+CHECKED_WORDS = "22 December 2026"
 
 # Each item: id, topic, plain (what we show visitors, one or two sentences), links (slugs of pages it affects), status.
 # Only items with status "open" go on the page. Resolved items are kept here so the counts match VERIFY.md (NPS #15 is resolved: Schedule III item 6 gives the 60%; tax on the rest is our reading, stated on the page).
@@ -15,6 +15,10 @@ ITEMS = [
     dict(id="eps-pension", topic="Retirement savings", status="open",
          plain="The EPS pension estimate (pensionable salary times years of service, divided by 70) and the ₹1,000 minimum pension are still being checked against EPFO. The ₹25,000 wage ceiling from 17 September 2026 is confirmed by the Ministry of Labour.",
          links=["epf-calculator"]),
+    dict(id="ups-lump-sums", topic="Retirement savings", status="open",
+         plain="How the Unified Pension Scheme lump sum is worked out (a tenth of last basic pay and DA for each six months of service) and the 60% corpus "
+               "withdrawal come from the pension regulator's January 2025 draft regulations; the final regulations are still being checked. The tax exemption itself is in the Act.",
+         links=["unified-pension-scheme-lump-sums"]),
     dict(id="small-savings", topic="Retirement savings", status="resolved",
          plain="Small-savings rates (PPF 7.1%, Sukanya 8.2%, SCSS 8.2% and the rest) are for " + C.RATE_QTR["label"] + ", read from a copy of the government memorandum. "
                "The January to March 2027 rates have not been announced yet and are due by 31 December 2026.",
@@ -92,6 +96,7 @@ ITEMS = [
     dict(id="r-landlord", status="resolved"), dict(id="r-80g", status="resolved"), dict(id="r-esop", status="resolved"),
     dict(id="r-54b", status="resolved"), dict(id="r-115bbh", status="resolved"), dict(id="r-vda-tds", status="resolved"),
     dict(id="r-nps60", status="resolved"), dict(id="r-sft", status="resolved"), dict(id="r-rule280", status="resolved"),
+    dict(id="r-form31", status="resolved"),  # VERIFY.md #43: Form No. 31 for 80GG (rule 65)
 ]
 
 

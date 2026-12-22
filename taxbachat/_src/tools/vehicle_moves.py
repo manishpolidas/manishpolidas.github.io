@@ -225,7 +225,7 @@ def _offers(ui):
         order=12,
         name="Vehicle loan offer comparison",
         title="Vehicle Loan Offer Comparison: Effective Cost",
-        desc="Compare up to four car, two-wheeler or commercial vehicle loan offers: flat or reducing rate, fees, bundled insurance and forgone discounts, as effective yearly cost.",
+        desc="Compare up to four car, two-wheeler or commercial vehicle loan offers: flat or reducing rate, fees, insurance and lost discounts, as effective yearly cost.",
         blurb="Up to four vehicle loan offers side by side: effective yearly cost from the actual cash flows, total outgo, and why a 0% scheme can cost interest.",
         keywords=["vehicle loan comparison", "car loan offers", "effective interest rate", "flat vs reducing", "zero interest scheme",
                   "0% finance", "subvention", "processing fee", "bundled insurance", "dealer discount", "irr"],

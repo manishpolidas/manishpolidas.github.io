@@ -397,7 +397,7 @@ def tools(ui):
         ("agri", "Special cases", "Land records and sale bills for your farm income", "The land records office; your buyers.",
          "Farm income is tax-free but is counted to work out the rate on your other income if it is over ₹5,000.", "agricultural-income", ["agri"]),
         ("gifts", "Special cases", "Gift deeds or bank proof, and proof of relationship for gifts from relatives", "The giver.",
-         "Gifts from relatives are tax-free; from others, only up to ₹50,000 in the year.", "gifts-from-relatives", ["gift"]),
+         "Gifts from relatives are tax-free; from others, money and other property each have their own ₹50,000 limit.", "gifts-from-relatives", ["gift"]),
         ("loss", "Special cases", "Acknowledgements and computations of the earlier years’ returns where the loss arose", "Your e-filing account, under filed returns.",
          "A loss can be carried forward only if it was in a return filed on time.", "carry-forward-losses", ["loss"]),
         ("nri", "Special cases", "Passport pages showing your days in India, a tax residency certificate, and NRO and NRE statements", "Your passport; your foreign tax office; your bank.",

@@ -1077,7 +1077,7 @@ def tips_page(ui):
 <p class="sp"><a class="lnk" href="{ui.BASE}quiz/">Take the tax quiz</a> · <a class="lnk" href="{ui.BASE}myths/">Read the tax myths</a></p>
 </article>"""
     return dict(rel="tips/", title="Tax diary 2026-27: what to do each month | TaxBachat",
-                desc="A month-by-month tax diary from April 2026 to March 2027 and the filing season after: regime declaration, advance tax, AIS, Form 130, filing, proofs and the 31 March rush, with a calendar file.",
+                desc="A month-by-month tax diary for April 2026 to March 2027 and the filing season: regime choice, advance tax, AIS, Form 130, proofs and the 31 March rush.",
                 body=body, scripts=("t/learn-tips.js",), css=CSS_TIPS, data=dict(items=items_js, tips=tips_js, week0=WEEK0),
                 head=f'<link rel="alternate" type="application/atom+xml" title="TaxBachat weekly tax tip" href="{ui.BASE}tips/feed.xml">')
 

@@ -234,8 +234,8 @@ def pages(ui):
         f'<p class="small">Every item links to the official page it comes from. We list only what we could confirm; if you cannot find a change here, '
         f'it may not be checked yet. Dates of deadlines are in the {ui.tool("calendar", "tax calendar")}. Information, not advice.</p></article>')
     return [dict(rel="changes/", title="What changed in income tax and GST: Income-tax Act 2025, Finance Act 2026 | TaxBachat",
-                 desc="The Income-tax Act, 2025 and Rules, 2026, the Finance Acts of 2025 and 2026, new forms, CBDT notices and the September 2025 GST rate cut: "
-                      "date, who it affects, status and source.",
+                 desc="The Income-tax Act, 2025 and Rules, 2026, the Finance Acts of 2025 and 2026, new forms, CBDT notices and the 2025 GST rate cut, "
+                      "with dates and sources.",
                  body=body, scripts=("t/chg-page.js",), css=CSS)]
 
 

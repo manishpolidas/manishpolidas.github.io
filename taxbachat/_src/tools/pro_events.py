@@ -117,7 +117,7 @@ def tools(ui):
         order=48,
         name="Life events tax plan",
         title="Life events tax plan for salaried people",
-        desc="See the tax effect of a job switch, bonus timing, a move, marriage, a child, a home, parents' care, leaving a job or going abroad, with actions ranked in rupees.",
+        desc="See the tax effect of a job switch, bonus timing, a move, marriage, a child, a home, parents' care, leaving a job or going abroad, ranked in rupees.",
         blurb="Tick the events that happened or are planned this year and see the tax change in rupees, the papers to keep, the dates and the risks.",
         keywords=["life events tax", "job change tax", "two employers", "joining bonus clawback", "bonus timing", "hra city move", "marriage tax", "new baby tax",
                   "home loan and hra", "parents 80d", "80ddb", "gratuity leave encashment", "epf withdrawal tax", "section 89 relief", "moving abroad residential status", "salaried"],

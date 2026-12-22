@@ -171,6 +171,33 @@ B = [
             "Old regime only.",
         ],
     ),
+    dict(
+        slug="rent-without-hra-80gg",
+        name="Rent you pay with no HRA (80GG)",
+        short="Rent with no HRA (80GG)",
+        line="If you pay rent and get no HRA, because you are self-employed or your salary has none, you can deduct up to ₹5,000 a month in the old regime: the least of that, 25% of total income and rent minus 10% of total income.",
+        topic="home", kind="Deduction", by="Y", regime="old",
+        upto=18720, basis="on ₹60,000 a year, the ₹5,000-a-month cap",
+        dl="itr", who=["tenant", "biz", "salaried"],
+        old="80GG, Rule 11B", new="134, Rule 65", src="efile",
+        steps=[
+            ("Check you get no HRA", "It is for freelancers, the self-employed, and employees whose salary has no house rent allowance."),
+            ("Check you own no home where you live or work", "Neither you, your spouse nor your minor child may own a home in the place where you live or work, and you must not be claiming another home as self-occupied."),
+            ("Work out the three limits", "You deduct the least of rent paid minus 10% of total income, 25% of total income, and ₹5,000 a month."),
+            ("File Form 31, then your return", "Form 31 (it replaced Form 10BA) is the declaration of rent and landlord details, filed on the e-filing portal. Enter its acknowledgement number in the 80GG schedule of your return, filed in the old regime by 31 July."),
+        ],
+        need=["Rent agreement and rent receipts, or bank records of the rent", "Landlord's name, address and PAN"],
+        watch=[
+            "Old regime only.",
+            "Not if your salary includes HRA; then the HRA exemption is the route.",
+            "Total income here is before this deduction, leaving out long-term capital gains and short-term gains on listed shares and equity funds.",
+        ],
+        refs=[
+            ("e-filing portal, ITR-1 help: section 80GG, its three limits and the Form 10BA requirement", "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1"),
+            ("Income-tax Rules, 2026, rule 65 and Form No. 31: declaration for the deduction under section 134 for rent paid (PDF, e-filing portal)", "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf"),
+        ],
+        checked="2026-12-22",
+    ),
 
     # ---------------------------------------------------------------- Rentals
     dict(

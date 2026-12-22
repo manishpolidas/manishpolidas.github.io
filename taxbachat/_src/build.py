@@ -1412,7 +1412,7 @@ def build_break(b):
     )
     title = f"{b['name']}: what it saves in {C.TAX_YEAR} | {C.SITE_NAME}"
     guide_link_check(b, body)
-    page(b["slug"] + "/", title, b["line"], body, scripts=("mylist.js",), kind="break", modified=b.get("checked") or C.UPDATED)
+    page(b["slug"] + "/", title, b.get("meta") or b["line"], body, scripts=("mylist.js",), kind="break", modified=b.get("checked") or C.UPDATED)
     write(b["slug"] + ".md", break_md(b))
 
 

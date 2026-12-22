@@ -34,10 +34,7 @@ const SITE = path.join(__dirname, "..", "..");
 const TODAY = new Date("2026-12-22T12:00:00+05:30");   // tax year 2026-27, whatever the real clock or TB_TODAY says
 
 // Known disagreements: check key -> note. The check still runs; a pass prints "FIXED?" so the entry can go.
-const FIXME = {
-  "gift threshold per kind|ask vs gift-tax-calculator": "FIXME: the Ask answer \"gifts\" (tools/assistant.py) and the break summary of gifts-from-relatives say gifts from others are tax-free up to ₹50,000 \"a year in total\", so ₹30,000 of money plus ₹30,000 of jewellery (₹60,000 in total) would be taxable. The gift tax calculator tests each kind as its own lot (section 92(2)(m) of the 2025 Act, the old 56(2)(x): sums of money, each immovable property, and other property each have their own ₹50,000 line) and taxes none of it. The calculator follows the Act; the wording in the answer and the summary is the one to fix (\"₹50,000 a year for each kind: money, and other property\")",
-  "gift threshold per kind|break gifts-from-relatives vs gift-tax-calculator": "FIXME: see the entry above; the same \"in total\" wording is in the gifts-from-relatives break summary"
-};
+const FIXME = {};
 
 (async () => {
   const { srv, base } = await serve();

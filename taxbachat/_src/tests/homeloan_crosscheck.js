@@ -28,7 +28,7 @@
 //     that year's interest (to the rupee, give or take ₹1 for paise of interest);
 //   - blank and zero inputs: no "NaN", "Infinity", "undefined" or "−₹0" in what the page shows.
 // The caps (TB.tax.L.home24b, TB.tax.L.hpLoss, the standard deductions) are read from static/tax.js; the ₹30,000 limit
-// for repairs or a late-finished home is read from the home loan calculator's code.
+// for repairs or a late-finished home is the TB.tax.L field the home loan calculator's code names (home24bLow).
 // By design, not compared:
 //   - Ask answers salary questions only: a question about rent received gets a curated answer, not a sum
 //     (taxFor returns null for "rental"), so it has no let-out case. It takes the interest as a deduction rather than as a
@@ -55,17 +55,7 @@ const YEAR = "2026-27";
 const SALARIES = [1500000, 2500000];
 
 // Known disagreements: check key -> note. The check still runs; a pass prints "FIXED?" so the entry can go.
-const FIXME = {
-  "₹ before both figures: the same sum|ask|salary ₹15,00,000, interest ₹2,00,000": "FIXME: Ask, 'My salary is ₹15,00,000 and home loan interest is " +
-    "₹2,00,000. How much tax?' gives no sum: the ₹15,00,000 is read as the home-loan interest (homeint ₹15,00,000, no salary) and the curated " +
-    "home-loan-interest answer is shown instead. Without the ₹ signs, or with '15 lakh', it works out old-regime tax ₹1,95,000 (checked above). Found 18 Dec 2026",
-  "the lower limit|multiple-properties-tax-calculator|interest ₹1,50,000, limit ₹30,000": "FIXME: one home you live in, late-finished (₹30,000 limit), " +
-    "₹1,50,000 interest, salary ₹20 lakh, no 'rent it could fetch' typed. The home loan calculator deducts ₹30,000 (old-regime tax ₹4,04,040). " +
-    "multiple-properties-tax-calculator tries treating the home as deemed let out instead, at a nil annual value because the rent it could fetch is blank, " +
-    "so all ₹1,50,000 of interest becomes a loss set off against salary (house property −₹1,50,000, old-regime tax ₹3,66,600, ₹37,440 less) and it advises " +
-    "treating no home as self-occupied. A deemed-let-out home is taxed on the rent it could fetch, which is never nil; the page's 'enter an expected rent' " +
-    "hint shows only with more than two homes. With a rent it could fetch typed (₹2,40,000) the two pages agree (checked below). Found 18 Dec 2026"
-};
+const FIXME = {};
 
 (async () => {
   const { srv, base } = await serve();
@@ -106,8 +96,8 @@ const FIXME = {
 
   // ---- the site's own limits
   const R0 = await (await open("home-loan-tax-calculator/")).evaluate(() => {
-    const L = TB.tax.L, src = TB.calc["home-loan-tax-calculator"].toString(), m = /v\.late \? (\d+) : (\d+)/.exec(src);
-    return { cap: L.home24b, loss: L.hpLoss, stdOld: L.stdOld, stdNew: L.stdNew, cap30: m ? +m[1] : null, capHl: m ? +m[2] : null };
+    const L = TB.tax.L, src = TB.calc["home-loan-tax-calculator"].toString(), m = /v\.late \? L\.(\w+) : L\.(\w+)/.exec(src);
+    return { cap: L.home24b, loss: L.hpLoss, stdOld: L.stdOld, stdNew: L.stdNew, cap30: m ? L[m[1]] : null, capHl: m ? L[m[2]] : null };
   });
   check("limits read from tax.js and the home loan calculator", R0.cap > 0 && R0.loss > 0 && R0.cap30 > 0 && R0.stdOld > 0, JSON.stringify(R0));
   check("the home loan calculator's own self-occupied cap is TB.tax.L.home24b|home-loan-tax-calculator", R0.capHl === R0.cap,

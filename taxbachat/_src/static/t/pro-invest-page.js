@@ -93,8 +93,8 @@
       var roomT = T.table({ head: ["Tax room, old regime", "Limit", "Left today"], rows: [
         ["80C (with your PF, home-loan principal and other 80C)", LT.c80, rmO.c80], ["NPS, 80CCD(1B)", LT.nps1b, rmO.nps],
         ["Employer NPS, 80CCD(2), 10% of basic", R(0.1 * o.basic), rmO.enps], ["Health cover, you", o.age >= 60 ? LT.d80Senior : LT.d80, rmO.d80s], ["Health cover, parents", o.parSenior ? LT.d80Senior : LT.d80, rmO.d80p]] });
-      var asm = T.table({ head: ["Option", "Assumed return a year", "Source"], rows: [["EPF and VPF", o.rate.epf + "%", "8.25% reported for 2025-26"], ["PPF", o.rate.ppf + "%", "Government rate in this site’s checks"],
-        ["Sukanya Samriddhi", o.rate.ssy + "%", "Government rate in this site’s checks"], ["Tax-saver FD", o.rate.fd + "%", "Assumed; bank rates vary"],
+      var asm = T.table({ head: ["Option", "Assumed return a year", "Source"], rows: [["EPF and VPF", o.rate.epf + "%", "8.25% reported for 2025-26"], ["PPF", o.rate.ppf + "%", o.rateGiven.ppf ? "Your figure" : "Government rate for " + TB.rateQ.label],
+        ["Sukanya Samriddhi", o.rate.ssy + "%", o.rateGiven.ssy ? "Your figure" : "Government rate for " + TB.rateQ.label], ["Tax-saver FD", o.rate.fd + "%", "Assumed; bank rates vary"],
         ["ELSS and equity funds", o.rate.elss + "%", "Assumed; not a promise"], ["NPS", o.rate.nps + "%", "Assumed; depends on the mix you pick"]] });
 
       var html = "<h3>Your plan</h3>" + verdictLine + tbl + left + switchNote + "<h3>Each option, with the working</h3>" + cards + healthHtml + skipped +
@@ -107,7 +107,7 @@
       var verdict = p.saving > 0 ? "Your plan can save <em>" + M(p.saving) + "</em> of tax this year" : "No tax saved this year; the plan is for returns";
       var csv = [["Where it goes", "Put in a year", "Tax saved this year", "Lock-in", "Reach it", "Return taxed", "Assumed return %", "Worth after tax at horizon"]].concat(c.rows.map(function (r) { return [r.name, r.amount, r.saved, r.lock, r.liq, r.tax, r.rate, r.post]; }));
       return { verdict: verdict, sub: p.headline, html: html, work: work, csv: csv, pro: p,
-        notes: ["Information, not advice. Values use assumed returns you can change."],
+        notes: ["Information, not advice. Values use assumed returns you can change.", "PPF and Sukanya Samriddhi: " + TB.rateNote()],
         share: "My investment plan for tax: " + p.headline,
         n: { saving: p.saving, rows: c.rows.length, oldWins: be.oldWins ? 1 : 0, needed: be.needed, post: c.rows.reduce(function (t, r) { return t + r.post; }, 0) } };
     },

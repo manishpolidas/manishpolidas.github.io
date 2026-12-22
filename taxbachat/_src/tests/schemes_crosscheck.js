@@ -63,13 +63,7 @@ const CFG = JSON.parse(execFileSync("python3", ["-c", [
 ].join("\n")], { cwd: SRC, encoding: "utf8" }));
 
 // Known disagreements: check key -> note. The check still runs; a pass prints "FIXED?" so the entry can go.
-const FIXME = {
-  "quarter note shown on 2027-01-01|pro-investment-plan/": "FIXME: pro-investment-plan's rate table shows PPF 7.1% and Sukanya 8.2% as \"Government rate in this site’s checks\" (static/t/pro-invest.js RATES, typed in, not read from config). On 1 January 2027 the October to December 2026 quarter has ended but the page shows no \"These were the rates for October to December 2026\" note (no .ratenote, no TB.rateNote()). Found 22 Dec 2026",
-  "quarter note shown on 2027-01-01|pro-retirement-plan/": "FIXME: pro-retirement-plan's PPF default is \"Assumed 7.1%; reset every quarter\" (static/t/pro-retire.js, typed in) and its moves table says \"PPF (7.1% assumed)\". On 1 January 2027 it shows no \"These were the rates for October to December 2026\" note. Labelled an assumption, so arguably by design; decide and either add TB.rateNote() or move this to a by-design note. Found 22 Dec 2026",
-  "no past due date on 2027-01-01|ppf-calculator/": "FIXME: ppf-calculator's notes read \"The rate for January to March 2027 is due by 31 December 2026\" (tools/schemes_retire.py PPF next) and keep saying it on 1 January 2027 and after. STALE_TEXT lists the row (ends 2026-12-31), so the build warns, but the page doesn't switch by itself; a [data-until] or a past-tense form would. Found 22 Dec 2026",
-  "same rule|deposit-return-calculator/ Time Deposit vs tax-saver-fd-calculator/ (post office)": "FIXME: a 5-year Post Office Time Deposit of ₹1,00,000 at 7.5%: deposit-return-calculator treats it as cumulative (interest reinvested, maturity ₹1,44,995, interest ₹44,995); tax-saver-fd-calculator's post office option follows the scheme rule, compounded quarterly and paid out yearly (₹7,714 a year, ₹38,568 over five years). India Post: interest payable annually but calculated quarterly. The two pages differ by ₹6,427 on the same deposit. Found 22 Dec 2026",
-  "80C cap|elss-calculator/ PPF comparison, SIP over the cap": "FIXME: elss-calculator caps each instalment at ₹1.5 lakh (static/t/smore-elss.js ppf() and fd(): Math.min(x.a, C80)), not each year's total. A ₹20,000 SIP (₹2.4 lakh a year) for 5 years, held 15: its PPF comparison is ₹28,51,578, but PPF takes at most ₹1.5 lakh a year (₹17,82,234 paid monthly). The page's own hint says \"PPF and a tax-saver FD take at most ₹1.5 lakh a year, so the comparison puts in no more than that\"; the FD comparison has the same gap. Found 22 Dec 2026"
-};
+const FIXME = {};
 
 const P = 100000;   // the principal for lump-sum schemes
 const SAL = 2000000; // salary for the 80C cases: every rupee of 80C is at the 30% slab in the old regime

@@ -3,7 +3,9 @@
 Limits come from this site's own data (data/savings.py, data/salary.py, data/home_invest.py) and tax.js (TB.tax.L): 80C ₹1.5 lakh, 80CCD(1B) ₹50,000,
 employer NPS 14% (new) or 10% (old) of basic pay, 80D ₹25,000 or ₹50,000, long-term equity gains 12.5% over ₹1.25 lakh. Rates are assumptions the user edits.
 Scripts: static/t/pro-invest.js (the sums, TB.pro.invest) and static/t/pro-invest-page.js (the form and the report)."""
+import config as C
 from tools._pro_steps import strip, CSS as STEPS_CSS
+from tools.schemes_save import RATES as SRATES  # the small-savings rates the scheme pages use (config.RATE_QTR)
 
 VERIFIED = "2026-12-12"
 
@@ -58,8 +60,8 @@ def tools(ui):
              + chk("parSenior", "A parent is 60 or older"))
         + ui.opt("Change the returns this page assumes",
              fld("invREpf", "EPF and VPF, % a year", "Blank: 8.25", "8.25", dec=True)
-             + fld("invRPpf", "PPF, % a year", "Blank: 7.1", "7.1", dec=True)
-             + fld("invRSsy", "Sukanya Samriddhi, % a year", "Blank: 8.2", "8.2", dec=True)
+             + fld("invRPpf", "PPF, % a year", f"Blank: {SRATES['ppf']:g}, the rate for {C.RATE_QTR['label']}", f"{SRATES['ppf']:g}", dec=True)
+             + fld("invRSsy", "Sukanya Samriddhi, % a year", f"Blank: {SRATES['ssy']:g}, the rate for {C.RATE_QTR['label']}", f"{SRATES['ssy']:g}", dec=True)
              + fld("invRFd", "Tax-saver FD, % a year", "Blank: 7", "7", dec=True)
              + fld("invRElss", "ELSS and equity funds, % a year", "Blank: 10", "10", dec=True)
              + fld("invRNps", "NPS, % a year", "Blank: 9", "9", dec=True))
@@ -84,6 +86,8 @@ def tools(ui):
         lede="Step 4 of 8 in professional tax planning. Enter what you can invest each year, how long you can wait and how much risk you are comfortable with. "
              "You get the money spread over the options that cut tax, cheapest tax room first, in the regime that leaves you the lowest tax.",
         form=form,
+        rates=True,  # the small-savings quarter note under the lede (build.py rate_note())
+        data=dict(rates=dict(ppf=SRATES["ppf"], ssy=SRATES["ssy"])),  # read by static/t/pro-invest.js
         script="t/pro-invest-page.js",
         scripts=("t/struct-common.js", "t/pro-common.js", "t/pro-invest.js"),
         css=CSS,
@@ -102,7 +106,8 @@ def tools(ui):
                 "<b>80C.</b> Up to ₹1.5 lakh a year in the old regime, shared by your own PF, PPF, ELSS, Sukanya, tax-saver FD, life insurance premium and home-loan principal. <i>Status: from this site’s savings pages, checked 2026-12-08.</i>",
                 "<b>NPS.</b> Your own contribution up to ₹50,000 under 80CCD(1B) on top of 80C, old regime only. Employer NPS up to 14% of basic pay and DA in the new regime and 10% in the old, in both. "
                 "Locked until 60. 60% of the corpus is tax-free; the tax on the rest is our reading. <i>Status: resolved on this site’s checks, 2026-12-10.</i>",
-                "<b>PPF and Sukanya.</b> ₹1.5 lakh a year each at most; interest and maturity tax-free. Sukanya for a daughter under 10 at opening. Rates (7.1% and 8.2%) as in this site’s checks; the next quarter’s rates are not out. <i>Status: rates confirmed from the NSI table, 2026-12-10.</i>",
+                "<b>PPF and Sukanya.</b> ₹1.5 lakh a year each at most; interest and maturity tax-free. Sukanya for a daughter under 10 at opening. "
+                f"Rates ({SRATES['ppf']:g}% and {SRATES['ssy']:g}%) for {C.RATE_QTR['label']}, the same as on this site’s PPF and Sukanya pages; reset every quarter. <i>Status: rates confirmed from the NSI table, 2026-12-10.</i>",
                 "<b>ELSS.</b> Three-year lock-in. Long-term equity gains above ₹1.25 lakh a year are taxed at 12.5%. <i>Status: from this site’s ELSS page; the ₹1.25 lakh is shared with all your other equity gains.</i>",
                 "<b>Tax-saver FD.</b> Five years, interest taxed every year at your slab rate. <i>Status: from this site’s tax-saver FD page.</i>",
                 "<b>VPF.</b> Counts for 80C as part of your PF. Interest is tax-free only while your own yearly PF deposits stay within ₹2.5 lakh (₹5 lakh with no employer share). <i>Status: not confirmed in this site’s data; check the Income Tax Department’s site.</i>",

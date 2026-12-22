@@ -33,7 +33,8 @@ The rates (PPF, Sukanya, SCSS, NSC, KVP, the 5-year post-office deposit and the 
    - `tools/schemes_more.py` (`RFRB` coupon = NSC + 0.35, `ELSS` PPF comparison)
    - `tools/goals.py`, `tools/pro_retire.py`, `tools/verify_page.py` (defaults and sentences)
    - `static/t/ssav-calc.js`, `static/t/sret-ppf.js`, `static/t/smore-elss.js`, `static/t/goal-savings.js`,
-     `static/t/goal-retirement.js`, `static/t/pro-retire.js`, `static/t/pro-invest.js`
+     `static/t/goal-retirement.js` (`static/t/pro-retire.js` and `static/t/pro-invest.js` read PPF and Sukanya from
+     `RATES` through the page data, and show the quarter note)
    - the matching `tests/*.json` cases
    A grep such as `grep -rnE "\b(7\.1|8\.2|7\.7|7\.5)\b" tools static/t data` (with the old rates) finds strays.
 4. Move the `STALE_TEXT` rows for the quarter (small-savings-rates, ppf-calculator, rbi-floating-rate-bonds-calculator).

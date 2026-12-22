@@ -106,6 +106,20 @@
   {"name": "Gratuity, 5.5 years at exit: exactly six months does not count, 5 years: 1,44,231 tax-free", "eval": "(function(){var x=TB.pro.retire({\"age\": 59, \"retAge\": 60, \"basic\": 600000, \"retService\": 4.5, \"payRise\": 0, \"retGrat\": 3000000});return (x.exit.grat.service===5&&x.exit.grat.exempt===144231)||'got '+JSON.stringify([x.exit&&x.exit.grat,x.exit&&x.exit.commute]);})()"},
   {"name": "Commuted 6,00,000, share blank, no gratuity: 100% assumed as on family-pension-tax-calculator, half exempt = 3,00,000", "eval": "(function(){var x=TB.pro.retire({\"age\": 59, \"retAge\": 60, \"retService\": 2, \"retGrat\": 0, \"retCommuteLump\": 600000});return (x.exit.commute.pctAssumed===true&&x.exit.commute.pct===100&&x.exit.commute.exempt===300000)||'got '+JSON.stringify([x.exit&&x.exit.grat,x.exit&&x.exit.commute]);})()"},
   {"name": "Commuted 6,00,000, share blank, with gratuity: 100% assumed, a third exempt = 2,00,000", "eval": "(function(){var x=TB.pro.retire({\"age\": 59, \"retAge\": 60, \"retService\": 2, \"retGrat\": 500000, \"retCommuteLump\": 600000, \"retCommutePct\": \"\"});return (x.exit.commute.pctAssumed===true&&x.exit.commute.exempt===200000)||'got '+JSON.stringify([x.exit&&x.exit.grat,x.exit&&x.exit.commute]);})()"},
-  {"name": "Commuted 6,00,000, 50% typed, no gratuity: no assumption, all exempt", "eval": "(function(){var x=TB.pro.retire({\"age\": 59, \"retAge\": 60, \"retService\": 2, \"retGrat\": 0, \"retCommuteLump\": 600000, \"retCommutePct\": 50});return (x.exit.commute.pctAssumed===false&&x.exit.commute.exempt===600000)||'got '+JSON.stringify([x.exit&&x.exit.grat,x.exit&&x.exit.commute]);})()"}
+  {"name": "Commuted 6,00,000, 50% typed, no gratuity: no assumption, all exempt", "eval": "(function(){var x=TB.pro.retire({\"age\": 59, \"retAge\": 60, \"retService\": 2, \"retGrat\": 0, \"retCommuteLump\": 600000, \"retCommutePct\": 50});return (x.exit.commute.pctAssumed===false&&x.exit.commute.exempt===600000)||'got '+JSON.stringify([x.exit&&x.exit.grat,x.exit&&x.exit.commute]);})()"},
+  {
+   "name": "PPF assumption defaults to the configured PPF rate (tb-data, from tools/schemes_save.py RATES), still editable",
+   "eval": "(function(){var d=TB.T.data().ppf,a=TB.pro.retireNorm({}).rPpf,b=TB.pro.retireNorm({retRatePpf:8}).rPpf;return (typeof d==='number'&&a===d&&b===8)||'got '+JSON.stringify([d,a,b]);})()"
+  },
+  {
+   "name": "On 31 December 2026 no 'These were the rates' note",
+   "today": "2026-12-31",
+   "eval": "(function(){var t=TB.calc['pro-retirement-plan'](Object.assign(TB.T.read(document.getElementById('tf')),{age:35,retAge:60,ctc:2000000,basic:800000,retPpf:150000})).notes.join(' ');return t.indexOf('These were the rates')<0||t;})()"
+  },
+  {
+   "name": "On 1 January 2027 the result says these were the rates for the configured quarter",
+   "today": "2027-01-01",
+   "eval": "(function(){var t=TB.calc['pro-retirement-plan'](Object.assign(TB.T.read(document.getElementById('tf')),{age:35,retAge:60,ctc:2000000,basic:800000,retPpf:150000})).notes.join(' ');return t.indexOf('These were the rates for '+TB.rateQ.label)>=0||t;})()"
+  }
  ]
 }

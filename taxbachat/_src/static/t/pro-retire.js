@@ -7,6 +7,9 @@
   var TB = window.TB, pro = (TB.pro = TB.pro || {}), L = TB.tax.L, R = Math.round;
   var START = TB.tax.YEAR, FYEND = (parseInt(START, 10) + 1) + "-03-31";
   var LIM_EPF = 250000, LIM_EPF_NOER = 500000, GRAT_CAP = 2000000, LEAVE_CAP = 2500000, PPF_MAX = 150000, ER_CAP = 750000, MID = 5.5 / 12;
+  // The default PPF assumption: the government rate for config.RATE_QTR, from the page's data (tools/schemes_save.py RATES, the
+  // table the scheme pages use). Still an assumption: the user can type another.
+  var PPF_RATE = (((TB.T && TB.T.data && TB.T.data()) || {}).ppf);
   var n = function (x) { x = +x; return isFinite(x) && x > 0 ? x : 0; };
   var has = function (x) { return x !== "" && x != null && isFinite(+x) && String(x).trim() !== ""; };
   var yl = function (i) { var a = parseInt(START, 10) + i; return a + "-" + String(a + 1).slice(2); };
@@ -20,7 +23,7 @@
     o.payRise = Math.min(50, n(v.payRise));
     o.rEpf = has(v.retRateEpf) ? Math.min(30, n(v.retRateEpf)) : 8.25;
     o.rNps = has(v.retRateNps) ? Math.min(30, n(v.retRateNps)) : 10;
-    o.rPpf = has(v.retRatePpf) ? Math.min(30, n(v.retRatePpf)) : 7.1;
+    o.rPpf = has(v.retRatePpf) ? Math.min(30, n(v.retRatePpf)) : PPF_RATE;
     o.rAnn = has(v.retRateAnn) ? Math.min(20, n(v.retRateAnn)) : 6;
     o.infl = has(v.retInfl) ? Math.min(20, n(v.retInfl)) : 6;
     o.commutePct = Math.min(100, n(v.retCommutePct));

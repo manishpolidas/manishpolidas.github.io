@@ -234,6 +234,20 @@
    "expect": {
     "n.deposits": 1920000
    }
+  },
+  {
+   "name": "The 'next rate is due by 31 December 2026' sentence shows on its last day, India time",
+   "today": "2026-12-31",
+   "eval": "(function(){var v=TB.T.read(document.getElementById('tf'));v.dep=150000;v._given.dep=true;var t=TB.calc['ppf-calculator'](v).notes[0];return /is due by 31 December 2026/.test(t)||'notes[0]: '+t;})()"
+  },
+  {
+   "name": "...and is gone from the result on 1 January 2027 (data-until in the page text, TB.daysLeft in the result)",
+   "today": "2027-01-01",
+   "eval": "(function(){var v=TB.T.read(document.getElementById('tf'));v.dep=150000;v._given.dep=true;var t=TB.calc['ppf-calculator'](v).notes[0];return !/is due by/.test(t)||'notes[0]: '+t;})()"
+  },
+  {
+   "name": "The page text's 'next' sentence is wrapped in data-until=RATE_QTR end",
+   "eval": "(function(){var e=[].slice.call(document.querySelectorAll('[data-until]')).filter(function(x){return /is due by/.test(x.textContent);});return (e.length>0&&e.every(function(x){return x.getAttribute('data-until')===TB.rateQ.end;}))||'found '+e.length;})()"
   }
  ]
 }

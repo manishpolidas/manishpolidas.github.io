@@ -5,12 +5,16 @@ Rates and charts live in the dicts below so an update is one edit here.
 """
 import config as C  # noqa: E402
 from taxjs import F  # noqa: E402  Budget figures, read from static/tax.js
+from tools.schemes_retire import PPF as _PPF  # noqa: E402  PPF's yearly maximum
+from tools.schemes_save import DATA as _SAVE  # noqa: E402  the tax-saver FD's maximum for 80C
 
 CHECKED = "2026-12-09"
 
 # ELSS. ret: a sober default for the expected yearly return of an equity fund (not a forecast).
 # c80, exempt and ltRate are TB.tax.L.c80, TB.tax.L.ltcgExempt and the 112A rate in TB.tax.SPECIAL (static/tax.js).
-ELSS = dict(ret=10, ppf=7.1, fd=7.0, c80=F.L["c80"], exempt=F.L["ltcgExempt"], ltRate=F.special["ltcg112a"], lock=36)
+# ppfMax and fdMax cap each year's total in the PPF and tax-saver FD comparison (the scheme data, not a typed copy).
+ELSS = dict(ret=10, ppf=7.1, fd=7.0, c80=F.L["c80"], exempt=F.L["ltcgExempt"], ltRate=F.special["ltcg112a"], lock=36,
+            ppfMax=_PPF["max"], fdMax=_SAVE["fd"]["max"])
 
 # RBI Floating Rate Savings Bonds, 2020 (Taxable). Coupon = NSC rate + 0.35%; NSC is 7.7% for the quarter in config.RATE_QTR
 # and the RBI kept the coupon at 8.05% for 1 July to 31 December 2026. Reset each 1 January and 1 July.

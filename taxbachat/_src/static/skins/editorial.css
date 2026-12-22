@@ -159,6 +159,7 @@
 :root[data-skin=editorial] .out p.small,:root[data-skin=editorial] .out .tnotes p,:root[data-skin=editorial] .out small{color:var(--onAcc)}
 :root[data-skin=editorial] .out .cmp2 small{color:var(--e-muted)}
 :root[data-skin=editorial] .out>*:focus-visible,:root[data-skin=editorial] .out summary:focus-visible{outline:3px solid var(--onAcc)}
+:root[data-skin=editorial] .out .work summary:focus-visible{outline-color:var(--e-ink)}
 :root[data-skin=editorial] .out .tt tr.hi td{box-shadow:inset 0 -3px 0 var(--e-acct)}
 :root[data-skin=editorial] .out .plate{background:var(--face);border-color:var(--onAcc);--ink:var(--e-ink);--muted:var(--e-muted);--hair:var(--hair);--green:var(--e-green);--red:var(--e-red);--accText:var(--e-acct);color:var(--e-ink)}
 

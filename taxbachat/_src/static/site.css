@@ -718,7 +718,7 @@ main:focus{outline:none}
   .rbar.on{transform:none;visibility:visible}
   .rbar-t{flex:1;margin:0;font-weight:600;font-size:15px;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
   .rbar-a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 4px;color:var(--onInk);font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
-  :root .rbar-a:focus-visible{outline:2px solid var(--onInk);outline-offset:1px}
+  html:root .rbar-a:focus-visible{outline:2px solid var(--onInk);outline-offset:1px}
   html.rbar-on{scroll-padding-bottom:calc(var(--rbar-h,60px) + 12px)}
   html.rbar-on #tb-notice{bottom:calc(var(--rbar-h,60px) + 12px)!important}
 }
@@ -811,6 +811,8 @@ main select:not([multiple]):not([size]):not(.yr){background-image:var(--chev)!im
 :root a:focus-visible,:root button:focus-visible,:root input:focus-visible,:root select:focus-visible,
 :root textarea:focus-visible,:root summary:focus-visible,:root .seg button:focus-visible,:root [tabindex]:not([tabindex="-1"]):focus-visible{outline:2px solid var(--accText);outline-offset:2px}
 :root .fld input:focus-visible,:root .fld select:focus-visible,:root .fld textarea:focus-visible,:root .fx2 input:focus-visible{outline:2px solid var(--accText);outline-offset:1px}
+/* A date field's calendar button takes focus on its own, and the field is then not :focus: ring the field. */
+html:root input[type=date]:focus-within:not(:focus){outline:2px solid var(--accText);outline-offset:1px}
 /* .seg clips overflow, so the ring goes inside the button with a paper gap (readable on a pressed, ink button too) */
 html:root .seg button:focus-visible{outline:2px solid var(--accText);outline-offset:-4px;box-shadow:inset 0 0 0 2px var(--paper)}
 .skip-calc:focus{left:180px}

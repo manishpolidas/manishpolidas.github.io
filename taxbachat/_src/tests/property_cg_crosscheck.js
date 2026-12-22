@@ -8,8 +8,9 @@
 //   capital-gain-type-finder            kind "prop": long-term or short-term for the same two dates (n.long, n.test)
 //   income-tax-calculator               stcgslab / ltcg112 / ltcg112idx (n.newTax with less without)
 //   itr-filing-guide                    stcgslab / ltcg112 / ltcg112idx (n.tax with less without)
-//   advance-tax-calculator              other / ltcg112, "work it out from my income" (n.net with less without)
-//   pro-other-income-plan               oiOtherSt / oiOtherLt (n.base with less without)
+//   advance-tax-calculator              other / ltcg112 / ltcg112idx, "work it out from my income" (n.net with less
+//                                       without); and the property page's "Advance tax on the gain" link, which fills it in
+//   pro-other-income-plan               oiOtherSt / oiOtherLt / oiOtherLtIdx (n.base with less without)
 //   nri-property-tds-calculator         the seller's own tax on the gain (n.taxOnGain), against the property page with
 //                                       "Non-resident" and the exemption page with res "nr"
 //   property-purchase-tds-calculator    1% TDS against the property page's buyer's-TDS hint
@@ -54,16 +55,11 @@ const TODAY = new Date("2026-12-18T12:00:00+05:30");   // tax year 2026-27, what
 const SRC = path.resolve(__dirname, "..");
 const SALE = "2026-10-20";                              // every sale but the holding-period edges: tax year 2026-27
 
-// Known bugs: check key -> note. The check still runs; a pass prints "FIXED?" so the entry can go.
-// The advance tax page and the other-income plan have no box for a long-term gain taxed at 20% with indexation, so a
-// property sale where indexation wins (the property page's "Long-term gain" row is then the indexed gain) can only go
-// in their 12.5% box, and the tax comes out lower than the property page's.
-const IDX_NOTE = (page) => page + " has no field for long-term gains with indexation (20%, ltcg112idx); the indexed gain the property page " +
-  "shows can only be entered as 12.5% other long-term gains, which understates the tax when indexation wins.";
-const FIXME = {
-  "a gain taxed at 20% with indexation|advance-tax-calculator/": IDX_NOTE("advance-tax-calculator"),
-  "a gain taxed at 20% with indexation|pro-other-income-plan/": IDX_NOTE("pro-other-income-plan")
-};
+// Known bugs: check key -> note. The check still runs; a pass prints "FIXED?" so the entry can go. None at present.
+// (Fixed 2026-12-22: the advance tax page and the other-income plan had no box for a long-term gain taxed at 20% with
+// indexation, so the indexed gain went in their 12.5% box and the tax came out low, e.g. ₹2,85,591 against ₹4,56,945.
+// Section 3b below keeps that from coming back.)
+const FIXME = {};
 
 const HELP = `
   window.__R = function (slug, inp) {
@@ -264,17 +260,19 @@ const fyName = (y) => y + "-" + String(y + 1).slice(2);
       const run = (g) => __N("itr-filing-guide", { res: "res", oth: s.inc, regime: "new", [k]: g ? s.useG : 0 }, "tax");
       return run(1) - run(0);
     }),
-    // No 20% box: a long-term gain goes in "other long-term gains" (12.5%), as the property page's figure.
+    // A long-term gain goes in the 20% indexed box when the property page chose indexation, else in the 12.5% box.
     "advance-tax-calculator/": (sc) => sc.map((s) => {
       if (s.res !== "res" || s.m.method === "none") return null;
+      const idx = s.m.method === "idx";
       const run = (g) => __N("advance-tax-calculator", { how: "inc", other: s.inc + (g && !s.m.lt ? s.useG : 0), regime: "new", res: "res", tds: 0,
-        ltcg112: g && s.m.lt ? s.useG : 0 }, "net");
+        ltcg112: g && s.m.lt && !idx ? s.useG : 0, ltcg112idx: g && idx ? s.useG : 0 }, "net");
       return run(1) - run(0);
     }),
     "pro-other-income-plan/": (sc) => sc.map((s) => {
       if (s.res !== "res" || s.m.method === "none") return null;
+      const idx = s.m.method === "idx";
       const run = (g) => __R("pro-other-income-plan", { gross: s.inc + TB.tax.L.stdNew, regime: "new", age: 35,
-        oiOtherSt: g && !s.m.lt ? s.useG : 0, oiOtherLt: g && s.m.lt ? s.useG : 0 });
+        oiOtherSt: g && !s.m.lt ? s.useG : 0, oiOtherLt: g && s.m.lt && !idx ? s.useG : 0, oiOtherLtIdx: g && idx ? s.useG : 0 });
       const a = run(1), b = run(0);
       return a.empty ? null : a.n.base - (b.empty ? 0 : b.n.base);
     }),
@@ -293,24 +291,82 @@ const fyName = (y) => y + "-" + String(y + 1).slice(2);
     got[rel] = (await ev(p, rel, fn, cases)) || cases.map(() => null);
     await p.close();
   }
-  const table = [], NOIDX = { "advance-tax-calculator/": [], "pro-other-income-plan/": [] };
+  const table = [];
   cases.forEach((s, i) => {
     const line = [inr(s.inc) + " " + s.res + ", " + s.id + ": " + inr(s.m.tax) + " (" + s.m.method + ", gain " + inr(s.useG) + ")"];
     for (const rel of Object.keys(OTHERS)) {
       const v = got[rel][i];
       if (v === null) continue;
       line.push(rel.replace(/\/$/, "") + "=" + inr(v));
-      if (NOIDX[rel] && s.m.method === "idx") {   // no 20% box on these two: gathered into one check each, below
-        if (v !== s.m.tax) NOIDX[rel].push(inr(s.inc) + ", " + s.id + ": " + inr(v) + " against " + inr(s.m.tax) + " (indexed gain " + inr(s.useG) + ")");
-        continue;
-      }
       check(s.id + "|" + inr(s.inc) + "|" + rel, v === s.m.tax, s.res + ", " + inr(s.inc) + " other income, " + s.id + ": " + rel + " says " + inr(v) +
         ", property-capital-gains-calculator says " + inr(s.m.tax) + " (" + s.m.method + ", gain " + inr(s.useG) + ")");
     }
     table.push(line.join("\n      "));
   });
-  for (const rel of Object.keys(NOIDX))
-    check("a gain taxed at 20% with indexation|" + rel, !NOIDX[rel].length, NOIDX[rel].length + " sales where indexation wins differ from the property page: " + NOIDX[rel].join("; "));
+  // ---- 3b. regression (the 20% indexed box on the advance tax page and the other-income plan, 2026-12-22)
+  // Where indexation wins, the indexed gain in the 12.5% box gives less tax than the property page, and in the 20% box
+  // the same: the two boxes are taxed apart. Every resident sale where indexation wins, at every income.
+  {
+    const idxCases = cases.filter((s) => s.res === "res" && s.m.method === "idx" && s.useG > 0);
+    check("regression: sales where indexation wins|property page", idxCases.length >= 3, idxCases.length + " resident sales where indexation wins, with a gain");
+    for (const rel of ["advance-tax-calculator/", "pro-other-income-plan/"]) {
+      const p = await open(rel);
+      const v = await ev(p, rel, (sc) => sc.map((s) => {
+        const adv = location.pathname.indexOf("advance-tax") >= 0;
+        const run = (k, g) => adv
+          ? __N("advance-tax-calculator", { how: "inc", other: s.inc, regime: "new", res: "res", tds: 0, ltcg112: 0, ltcg112idx: 0, [k]: g }, "net")
+          : (function () { const r = __R("pro-other-income-plan", { gross: s.inc + TB.tax.L.stdNew, regime: "new", age: 35, oiOtherSt: 0, oiOtherLt: 0, oiOtherLtIdx: 0,
+            [k === "ltcg112" ? "oiOtherLt" : "oiOtherLtIdx"]: g }); return r.empty ? 0 : r.n.base; })();
+        const z = run("ltcg112", 0);
+        return [run("ltcg112", s.useG) - z, run("ltcg112idx", s.useG) - z];
+      }), idxCases);
+      const label = { "advance-tax-calculator/": "ltcg112idx", "pro-other-income-plan/": "oiOtherLtIdx" }[rel];
+      idxCases.forEach((s, i) => {
+        const x = v && v[i];
+        check("regression: 20% indexed box|" + s.id + "|" + inr(s.inc) + "|" + rel, x && x[1] === s.m.tax && x[0] < x[1],
+          inr(s.inc) + ", " + s.id + ": " + rel + " gain of " + inr(s.useG) + " in " + label + " " + inr(x && x[1]) + " (property page " + inr(s.m.tax) +
+          "), in the 12.5% box " + inr(x && x[0]) + " (should be less)");
+      });
+      // The form has the box (a field with that id), so a visitor can enter it.
+      const has = await p.evaluate((id) => !!document.getElementById(id), label);
+      check("regression: the form has the 20% indexed box|" + rel, has, rel + " has no #" + label + " field");
+      await p.close();
+    }
+  }
+  // The property page's "Advance tax on the gain" link: opened from a real result, it fills the advance tax page with
+  // the gain in the box for the rate the property page used, and that page's tax goes up by the property page's tax.
+  {
+    const pick = ["idx wins (2015)", "flat wins (2023)", "short-term", "large gain, surcharge (2012)"];
+    const want = { "idx wins (2015)": "ltcg112idx", "flat wins (2023)": "ltcg112", "short-term": "other", "large gain, surcharge (2012)": "ltcg112idx" };
+    for (const id of pick) {
+      const s = cases.find((c) => c.res === "res" && c.inc === MAIN && c.id === id);
+      if (!s) { check("advance tax link|" + id, false, "no such sale"); continue; }
+      if (id === "large gain, surcharge (2012)" && s.m.method !== "idx") want[id] = "ltcg112";
+      const q = new URLSearchParams({ acq: "buy", pdate: s.pdate, pcost: s.pcost, sdate: s.sdate, sprice: s.sprice, salary: 0, other: s.inc, regime: "new", res: "res", age: 35 });
+      const pp = await open("property-capital-gains-calculator/?" + q.toString());
+      let href = null;
+      try {
+        await pp.waitForFunction(() => { const a = document.querySelector("#tnext a[data-href0]"); return a && a.getAttribute("href").indexOf("?") > 0; }, null, { timeout: 5000 });
+        href = await pp.evaluate(() => document.querySelector("#tnext a[data-href0]").getAttribute("href"));
+      } catch (e) { errs.push("property page link, " + id + ": " + e.message.split("\n")[0]); }
+      await pp.close();
+      if (!href) { check("advance tax link|" + id, false, "the link carries no figures"); continue; }
+      const lq = new URLSearchParams(href.split("?")[1]), k = want[id];
+      const gotG = k === "other" ? +lq.get("other") - s.inc : +lq.get(k);
+      const other = ["ltcg112", "ltcg112idx"].filter((x) => x !== k && lq.get(x));
+      check("advance tax link: the right box|" + id, gotG === s.useG && !other.length && lq.get("how") === "inc",
+        id + ": link " + href + "; wanted " + k + " = " + inr(s.useG) + (other.length ? ", and nothing in " + other.join(", ") : ""));
+      const ap = await open("advance-tax-calculator/" + href.slice(href.indexOf("?")));
+      const d = await ev(ap, "advance-tax-calculator/", (x) => {
+        const withIt = __R("advance-tax-calculator", {});
+        const without = __R("advance-tax-calculator", x.k === "other" ? { other: x.inc } : { [x.k]: 0 });
+        return [withIt.empty ? null : withIt.n.net, without.empty ? 0 : without.n.net];
+      }, { k, inc: s.inc });
+      await ap.close();
+      check("advance tax link: the tax matches|" + id, d && d[0] - d[1] === s.m.tax,
+        id + ": the advance tax page opened from the link adds " + inr(d && d[0] - d[1]) + ", the property page says " + inr(s.m.tax));
+    }
+  }
   // Both options, put straight into the income tax calculator: the 12.5% and 20% figures the property page compares.
   {
     const rel = "income-tax-calculator/", p = await open(rel);

@@ -17,7 +17,7 @@
   var PRES_LIM = 5e6;   // 44ADA receipts limit used here: ₹50 lakh (₹75 lakh needs 5% or less in cash: not assumed)
 
   var NUM = ["ctc", "basic", "hra", "enps", "epfEr", "gratuity", "epf", "gross", "rent", "age", "d80self", "d80par", "homeInt", "homePrin", "c80", "nps1b",
-    "oiSav", "oiFd", "oiFdTds", "oiDiv", "oiDivTds", "oiRent", "oiMuni", "oiRentInt", "oiEqSt", "oiEqLt", "oiEqUnreal", "oiHoldGain", "oiOtherSt", "oiOtherLt",
+    "oiSav", "oiFd", "oiFdTds", "oiDiv", "oiDivTds", "oiRent", "oiMuni", "oiRentInt", "oiEqSt", "oiEqLt", "oiEqUnreal", "oiHoldGain", "oiOtherSt", "oiOtherLt", "oiOtherLtIdx",
     "oiStLoss", "oiLtLoss", "oiLossBook", "oiEsopPerq", "oiEsopGain", "oiFee", "oiFeeCost", "oiFeeTds", "oiVda", "oiVdaLoss", "oiVdaTds"];
 
   function norm(v, year) {
@@ -63,25 +63,26 @@
     }
     var perq = o.oiEsopPerq;
     return { sav: o.oiSav, fd: o.oiFd, div: o.oiDiv, rent: o.oiRent, muni: o.oiMuni, rentInt: o.oiRentInt,
-      eqSt: o.oiEqSt, eqLt: o.oiEqLt, otherSt: o.oiOtherSt, otherLt: o.oiOtherLt, stLoss: o.oiStLoss, ltLoss: o.oiLtLoss,
+      eqSt: o.oiEqSt, eqLt: o.oiEqLt, otherSt: o.oiOtherSt, otherLt: o.oiOtherLt, otherLtIdx: o.oiOtherLtIdx, stLoss: o.oiStLoss, ltLoss: o.oiLtLoss,
       perq: perq, salAdj: o.oiEsopIn ? 0 : perq, esop: o.oiEsopGain, esopKind: o.oiEsopKind,
       hold: holdLong === null ? 0 : o.oiHoldGain, holdLong: holdLong, holdFrom: holdFrom,
       fee: o.oiFee > 0 ? Math.max(0, o.oiFee - o.oiFeeCost) : 0, vda: o.oiVda, tta: false, defer: 0 };
   }
   var copy = function (S, ch) { var x = {}; for (var k in S) x[k] = S[k]; for (var j in (ch || {})) x[j] = ch[j]; return x; };
 
-  // The four buckets of capital gains: listed equity short and long term, and everything else short (slab) and long (12.5%).
+  // The five buckets of capital gains: listed equity short and long term, everything else short (slab) and long (12.5%), and
+  // long-term gains on land or buildings bought before 23 July 2024 that a resident has taxed at 20% with indexation (ltIdx).
   function buckets(S) {
-    var b = { stEq: S.eqSt, ltEq: S.eqLt, stOth: S.otherSt, ltOth: S.otherLt };
+    var b = { stEq: S.eqSt, ltEq: S.eqLt, stOth: S.otherSt, ltOth: S.otherLt, ltIdx: S.otherLtIdx || 0 };
     if (S.hold) b[S.holdLong ? "ltEq" : "stEq"] += S.hold;
     if (S.esop) b[{ stl: "stEq", ltl: "ltEq", sto: "stOth", lto: "ltOth" }[S.esopKind]] += S.esop;
     return b;
   }
   // Short-term loss sets off any gain; long-term loss only long-term gains. The orders tried are the ones that can differ in tax.
-  var ST_ORD = [["stEq", "stOth", "ltOth", "ltEq"], ["stOth", "stEq", "ltOth", "ltEq"]];
-  var LT_ORD = [["ltOth", "ltEq"], ["ltEq", "ltOth"]];
+  var ST_ORD = [["stEq", "ltIdx", "stOth", "ltOth", "ltEq"], ["stOth", "stEq", "ltIdx", "ltOth", "ltEq"]];
+  var LT_ORD = [["ltIdx", "ltOth", "ltEq"], ["ltEq", "ltIdx", "ltOth"]];
   function setoff(b, stL, ltL, so, lo) {
-    var x = { stEq: b.stEq, ltEq: b.ltEq, stOth: b.stOth, ltOth: b.ltOth }, st = stL, lt = ltL;
+    var x = { stEq: b.stEq, ltEq: b.ltEq, stOth: b.stOth, ltOth: b.ltOth, ltIdx: b.ltIdx }, st = stL, lt = ltL;
     LT_ORD[lo].forEach(function (k) { var t = Math.min(lt, x[k]); x[k] -= t; lt -= t; });
     ST_ORD[so].forEach(function (k) { var t = Math.min(st, x[k]); x[k] -= t; st -= t; });
     return { b: x, carryST: st, carryLT: lt };
@@ -109,7 +110,7 @@
       var s = setoff(bk, S.stLoss, S.ltLoss, so, lo), b = s.b;
       b.ltEq = Math.max(0, b.ltEq - S.defer);
       var r = TB.tax.compute({ regime: rg, year: START, age: o.age, salary: salary, hp: hp,
-        other: S.sav + S.fd + b.stOth + S.fee, div: S.div, stcg111a: b.stEq, ltcg112a: b.ltEq, ltcg112: b.ltOth, vda: S.vda, dedOld: ded, dedNew: 0 });
+        other: S.sav + S.fd + b.stOth + S.fee, div: S.div, stcg111a: b.stEq, ltcg112a: b.ltEq, ltcg112: b.ltOth, ltcg112idx: b.ltIdx, vda: S.vda, dedOld: ded, dedNew: 0 });
       if (!best || r.total < best.r.total) best = { r: r, set: s, b: b };
     }
     return { total: best.r.total, res: best.r, set: best.set, b: best.b, tta: tta, hraEx: R(hraEx), letOut: R(letOut), salary: salary, ded: ded, rg: rg };
@@ -128,7 +129,7 @@
     ["dividend", "Dividends", function (S) { return copy(S, { div: 0 }); }],
     ["rent", "Rent from a let-out home", function (S) { return copy(S, { rent: 0, muni: 0, rentInt: 0 }); }],
     ["eq", "Gains on listed shares and equity funds", function (S) { return copy(S, { eqSt: 0, eqLt: 0, hold: 0 }); }],
-    ["othg", "Other capital gains (debt funds, gold, property, unlisted)", function (S) { return copy(S, { otherSt: 0, otherLt: 0 }); }],
+    ["othg", "Other capital gains (debt funds, gold, property, unlisted)", function (S) { return copy(S, { otherSt: 0, otherLt: 0, otherLtIdx: 0 }); }],
     ["loss", "Capital losses set off", function (S) { return copy(S, { stLoss: 0, ltLoss: 0 }); }],
     ["perq", "ESOP or RSU value at vest or exercise (salary)", function (S, o) { return copy(S, { salAdj: o.oiEsopIn ? -Math.min(S.perq, o.salary) : 0 }); }],
     ["esop", "Sale of ESOP or RSU shares", function (S) { return copy(S, { esop: 0 }); }],
@@ -136,7 +137,7 @@
     ["vda", "Crypto and other virtual digital assets", function (S) { return copy(S, { vda: 0 }); }]
   ];
   var has = function (S, k) {
-    return { interest: S.sav + S.fd, dividend: S.div, rent: S.rent + S.rentInt, eq: S.eqSt + S.eqLt + S.hold, othg: S.otherSt + S.otherLt,
+    return { interest: S.sav + S.fd, dividend: S.div, rent: S.rent + S.rentInt, eq: S.eqSt + S.eqLt + S.hold, othg: S.otherSt + S.otherLt + S.otherLtIdx,
       loss: S.stLoss + S.ltLoss, perq: S.perq, esop: S.esop, fee: S.fee, vda: S.vda }[k] > 0;
   };
 
@@ -195,7 +196,7 @@
     else if (o.oiFee > 0) notes.push("The 50% scheme (44ADA) covers only certain professions; other freelance work is taxed on actual profit with books.");
 
     // Book a loss before the year ends against gains made so far. A short-term loss sets off any gain, a long-term loss only long-term gains.
-    if (o.oiLossBook > 0 && (buckets(S).stEq + buckets(S).stOth + buckets(S).ltEq + buckets(S).ltOth) > 0) {
+    if (o.oiLossBook > 0 && (buckets(S).stEq + buckets(S).stOth + buckets(S).ltEq + buckets(S).ltOth + buckets(S).ltIdx) > 0) {
       var lt = o.oiLossKind === "lt", sB = lt ? copy(S, { ltLoss: S.ltLoss + o.oiLossBook }) : copy(S, { stLoss: S.stLoss + o.oiLossBook });
       var tB = taxOf(o, sB, o.regime), g = cur.total - tB.total;
       if (g > 0) {
@@ -291,7 +292,7 @@
 
     // Which return form.
     var bP = buckets(S), why = [], stAny = bP.stEq + bP.stOth > 0 || S.stLoss > 0;
-    var ltBig = Math.max(0, bP.ltEq - S.defer) > EX || bP.ltOth > 0;
+    var ltBig = Math.max(0, bP.ltEq - S.defer) > EX || bP.ltOth > 0 || bP.ltIdx > 0;
     if (stAny) why.push("short-term capital gains or losses");
     if (ltBig) why.push("long-term gains above " + EXL + " on listed shares, or long-term gains on other assets");
     if (S.vda > 0 || o.oiVdaLoss > 0) why.push("crypto (Schedule VDA)");

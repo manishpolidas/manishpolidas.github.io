@@ -270,6 +270,9 @@ def _advance(ui):
               + fld("stcg111a", "Short-term gains on shares and equity funds", "20%")
               + fld("ltcg112a", "Long-term gains on shares and equity funds", "12.5% over ₹1.25 lakh")
               + fld("ltcg112", "Other long-term gains", "12.5%")
+              + fld("ltcg112idx", "Long-term gain on land or a building, taxed at 20% with indexation",
+                    "Bought before 23 July 2024, if 20% on the indexed gain is less (residents only). Enter that gain "
+                    "here, not in the 12.5% box.")
               + fld("vda", "Crypto gains and winnings", "30%")
               + fld("ded", "Deductions", "Old regime: 80C, 80D, home-loan interest and the rest. Either regime: your "
                     "employer’s NPS.")

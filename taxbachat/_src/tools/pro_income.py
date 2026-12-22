@@ -58,6 +58,8 @@ def tools(ui):
         + fs("Other gains and losses, sold this year",
              fld("oiOtherSt", "Short-term gains on other assets", "Debt funds bought after 1 April 2023, bonds, and anything else taxed at slab rates", "0")
              + fld("oiOtherLt", "Long-term gains on other assets", "Gold, property, unlisted or foreign shares: 12.5%", "0")
+             + fld("oiOtherLtIdx", "Long-term gain on land or a building, taxed at 20% with indexation",
+                   "Bought before 23 July 2024, if 20% on the indexed gain is less (residents only). Not in the 12.5% box too", "0")
              + fld("oiStLoss", "Short-term capital loss", "Losses already sold at a loss, as a positive number", "0")
              + fld("oiLtLoss", "Long-term capital loss", "Sets off long-term gains only", "0")
              + fld("oiLossBook", "Loss you could still book before 31 March", "Optional. Holdings that are down, not yet sold", "0")
@@ -117,7 +119,7 @@ def tools(ui):
                 "<b>Dividends.</b> Added to income at slab rates; no deduction for interest paid on money borrowed to invest is assumed. <i>Status: this site’s dividend calculator.</i>",
                 "<b>Rent received.</b> Rent less municipal tax paid, less a flat 30% for repairs, less loan interest. A loss comes off other income only in the old regime, up to ₹2 lakh a year. <i>Status: this site’s house-property pages.</i>",
                 "<b>Listed shares and equity funds.</b> Short-term gains (12 months or less) at 20%. Long-term gains at 12.5% over ₹1.25 lakh a year, which is tax-free. These rates are for sales from 23 July 2024. <i>Status: tax.js and this site’s capital gains pages.</i>",
-                "<b>Other assets.</b> Long-term gains at 12.5%; short-term gains and debt funds bought after 1 April 2023 at slab rates. <i>Status: this site’s capital gains pages; confirm the type of fund with the factsheet.</i>",
+                "<b>Other assets.</b> Long-term gains at 12.5%. A resident selling land or a building bought before 23 July 2024 can instead pay 20% on the gain with indexation, if that is less: enter that gain in its own box. Short-term gains and debt funds bought after 1 April 2023 at slab rates. <i>Status: this site’s capital gains pages; confirm the type of fund with the factsheet.</i>",
                 "<b>ESOP or RSU.</b> The value at vest or exercise, less what you paid, is salary and is already in Form 16. The sale later is a capital gain on the sale price less that value. Foreign shares are long-term after 24 months. Some start-up employees can defer the tax. <i>Status: this site’s ESOP calculator.</i>",
                 "<b>Freelance income.</b> Profit is receipts less costs. A listed profession can instead report 50% of receipts (section 44ADA, now section 58) with no books; the limit used here is ₹50 lakh of receipts. <i>Status: this site’s freelancer pages; ₹75 lakh with 5% or less in cash is not assumed.</i>",
                 "<b>Crypto.</b> 30% flat on the gain after the cost of buying, no other cost, no set-off of losses, no carry forward, and 1% TDS at source. <i>Status: this site’s crypto calculator.</i>",

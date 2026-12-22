@@ -7,7 +7,7 @@
 //                 quoted in VERIFY.md); each quoted bar must still be in VERIFY.md. Bars no VERIFY.md row quotes are
 //                 taken from which-itr-form's own "It can’t be used if you have" table and listed with -v.
 //   2. live       pages that work a form out are run with the same facts, where their questions can say them:
-//                   itr-filing-guide            TB.calc (n.form; a business points to ITR-3 or ITR-4)
+//                   itr-filing-guide            TB.calc (n.form; a business, presumptive or on books, points to ITR-4 or ITR-3)
 //                   form-16-reader              TB.calc (r.itr, e.g. "ITR-2", "ITR-3 or ITR-4")
 //                   income-heads-finder         TB.fguide.heads (n.form; 4 means "ITR-4 or ITR-3")
 //                   capital-gains-statement-analyser   a broker CSV, the "Form:" line of the result
@@ -198,14 +198,6 @@ const NO_FORM = ["return-routes-2025-26/", "old-to-new-form-finder/", "partner-s
 
 // Known disagreements: check key -> note. The check still runs; a pass prints "FIXED?" so the entry can go.
 const FIXME = {
-  // a single "business" tick on the filing guide is sent to which-itr-form as books of account
-  "live|itr-filing-guide/|pres": "FIXME: itr-filing-guide has one “I have business or professional income” tick and asks which-itr-form with biz \"books\" (static/t/itrg-core.js G.form), so a presumptive filer with nothing else is told “What you entered points to ITR-3”; which-itr-form gives ITR-4. Ask whether the income is presumptive, or say “ITR-3 or ITR-4”.",
-  // form-16-reader: one tick for every capital gain
-  "live|form-16-reader/|ltcg-s": "FIXME: form-16-reader has one tick, “I sold shares, funds, property or crypto”, and any tick gives ITR-2 (static/t/doc-form16.js itrForm), though its own reason says ITR-1 takes long-term gains on listed shares up to ₹1.25 lakh. which-itr-form gives ITR-1 for ₹90,000 of such gains.",
-  "live|form-16-reader/|priya": "FIXME: as for ltcg-s: form-16-reader's single capital-gains tick gives ITR-2 for Priya (salary, one let-out flat, equity-fund gains under ₹1.25 lakh), whom which-itr-form's own example puts on ITR-1.",
-  // capital-gains-statement-analyser: the exemption figure is shadowed
-  "live|capital-gains-statement-analyser/|ltcg-s": "FIXME: capital-gains-statement-analyser never says ITR-1. In static/t/cgi-ui.js `var EX` is declared twice in the same scope (line 13, the ₹1.25 lakh exemption; line 44, the object of “Left out” reasons), so `S.net.lt125 <= EX` compares a number with an object and is always false: ₹90,000 of long-term share gains gets “ITR-2, or ITR-3 if you also have business income”. The same shadowing hides its “No tax on your long-term gains” hint (line 198). which-itr-form gives ITR-1.",
-  "live|capital-gains-statement-analyser/|priya": "FIXME: as for ltcg-s (the shadowed EX in static/t/cgi-ui.js): ITR-2 for gains under ₹1.25 lakh; which-itr-form gives ITR-1.",
   // the presumptive pages' one phrase (ITR4_OR_3 in data/business.py) lists Note 1's bars, not the ITR-4 FAQ's
   "text|itr4-or-3|pres-3h": "FIXME: ITR4_OR_3 (data/business.py, on the three presumptive breaks, presumptive-tax-calculator and freelancer-tax-calculator) lists the bars of Note 1 of the business and profession page, which leave out more than two houses; the ITR-4 FAQ (VERIFY.md) and which-itr-form bar ITR-4 for three houses. With presumptive income and three houses the phrase says ITR-4, which-itr-form ITR-3.",
   "text|itr4-or-3|pres-agri": "FIXME: as for pres-3h: ITR4_OR_3 leaves out farming income over ₹5,000, which the ITR-4 FAQ (VERIFY.md) and which-itr-form bar. With presumptive income and ₹5,000+ of farming income the phrase says ITR-4, which-itr-form ITR-3.",
@@ -240,7 +232,7 @@ const LIVE = {
     for (const [id, f] of list) {
       if (f.rs === "rnor" || f.huf || f.agri || f.dir || f.unl || f.loss || f.esop || f.cash || f.gv) { o[id] = null; continue; }
       const v = TB.T.read(F);
-      Object.assign(v, { year: "2026-27", res: f.rs, regime: "new", age: 35, hp: String(f.hp), fa: !!f.fa, biz: f.biz !== "none" || !!f.fo,
+      Object.assign(v, { year: "2026-27", res: f.rs, regime: "new", age: 35, hp: String(f.hp), fa: !!f.fa, biz: f.biz !== "none" || !!f.fo, bizkind: f.biz === "pres" && !f.fo ? "pres" : "books",
         salary: f.big ? 6000000 : f.sal ? 1500000 : 0, fd: 50000, lrent: f.hp ? 300000 : 0, ltcg112a: f.lt === "b" ? 200000 : f.lt === "s" ? 90000 : 0,
         stcg111a: f.st ? 50000 : 0, ltcg112: f.oth ? 300000 : 0, vda: f.vda ? 100000 : 0, lottery: f.lot ? 100000 : 0 });
       if (v._given) Object.keys(v).forEach((k) => { v._given[k] = true; });
@@ -255,7 +247,8 @@ const LIVE = {
     for (const [id, f] of list) {
       if (!f.sal || f.rs === "rnor" || f.huf || f.lot || f.esop || f.cash || f.gv) { o[id] = null; continue; }
       const v = TB.T.read(F);
-      Object.assign(v, { s171: f.big ? 6000000 : 1500000, res: f.rs, cgains: !!(f.lt || f.st || f.oth || f.vda), hp2: f.hp > 2, foreign: !!f.fa,
+      Object.assign(v, { s171: f.big ? 6000000 : 1500000, res: f.rs, cgains: !!(f.lt || f.st || f.oth || f.vda),
+        cgkind: f.lt === "s" && !f.st && !f.oth && !f.vda ? "lt" : "other", hp2: f.hp > 2, foreign: !!f.fa,
         biz: f.biz !== "none" || !!f.fo, dirsh: !!(f.dir || f.unl), loss: !!f.loss, agri: !!f.agri, tds: 100000 });
       const r = C(v);
       o[id] = { forms: [...new Set([...String(r.itr || "").matchAll(/ITR-([1-4])/g)].map((m) => +m[1]))], said: "Return form: " + r.itr };

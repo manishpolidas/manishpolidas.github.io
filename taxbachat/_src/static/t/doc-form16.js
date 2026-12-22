@@ -19,19 +19,25 @@
   var PARSE_KEY = { net: "net", surch: "surch" };
 
   /* ---------- the report ---------- */
+  // The form itself is which-itr-form's (TB.fguide.itr) on the facts this page asks; the reasons are this page's words for them.
   function itrForm(v, ti, res) {
     var why = [];
     if (v.biz) return { form: "ITR-3 or ITR-4", why: ["You have business or freelance income. ITR-4 is for the presumptive schemes, ITR-3 for everything else."] };
+    var smallLt = v.cgains && v.cgkind === "lt";
     if (!res) why.push("ITR-1 is only for residents.");
-    if (v.cgains) why.push("Capital gains: ITR-1 takes only long-term gains on listed shares and equity funds up to " + T.lakh(L.ltcgExempt) + ", and no short-term gains.");
+    if (v.cgains && !smallLt) why.push("Capital gains: ITR-1 takes only long-term gains on listed shares and equity funds up to " + T.lakh(L.ltcgExempt) + ", and no short-term gains.");
     if (v.hp2) why.push("ITR-1 takes up to two house properties, and two only in the newer forms: check the form you open.");
     if (v.foreign) why.push("ITR-1 can’t be used with a foreign asset or foreign income.");
     if (v.dirsh) why.push("ITR-1 can’t be used by a company director or someone holding unlisted shares.");
     if (v.loss) why.push("ITR-1 can’t carry forward a loss.");
     if (v.agri) why.push("ITR-1 allows farm income up to ₹5,000 only.");
     if (ti > 5e6) why.push("ITR-1 is for total income up to ₹50 lakh.");
-    return why.length ? { form: "ITR-2", why: why } :
-      { form: "ITR-1 (Sahaj)", why: ["Salary, house property (two houses are taken in the newer forms: check the form you open) and interest or dividends, with total income up to ₹50 lakh, a resident, and none of the other things you ticked, fit ITR-1."] };
+    var yn = function (b) { return b ? "yes" : ""; };
+    var n = TB.fguide.itr({ rs: res ? "res" : "nr", who: "ind", sal: "yes", hp: v.hp2 ? "3" : "0", lt: smallLt ? "s" : "",
+      oth: yn(v.cgains && !smallLt), fa: yn(v.foreign), dir: yn(v.dirsh), loss: yn(v.loss), agri: yn(v.agri), big: yn(ti > 5e6), biz: "none" }).n.form;
+    if (n !== 1) return { form: "ITR-2", why: why };
+    return { form: "ITR-1 (Sahaj)", why: ["Salary, house property (two houses are taken in the newer forms: check the form you open) and interest or dividends, with total income up to ₹50 lakh, a resident, and none of the other things you ticked, fit ITR-1." +
+      (smallLt ? " ITR-1 also takes long-term gains on listed shares and equity funds of up to " + T.lakh(L.ltcgExempt) + "." : "")] };
   }
 
   function calc(v) {
@@ -163,6 +169,12 @@
     });
   }
 
+  // What was sold is asked only once the capital-gains box is ticked.
+  function kindShown(form) {
+    var c = form.querySelector("#cgains"), k = form.querySelector("#cgkind");
+    if (c && k) k.closest(".fld").hidden = !c.checked;
+  }
+
   TB.tool({
     calc: calc,
     init: function (ctx) {
@@ -251,6 +263,11 @@
       pw.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); go(); } });
       q(".doc-read").addEventListener("click", function () { var t = q(".doc-text").value; if (t.trim()) fromText(t, "the text you pasted"); else say("Paste the text of your form first.", true); });
       q(".doc-try").addEventListener("click", function () { fromText(D.SAMPLE, "a made-up Form 16"); });
+      // What was sold is asked only once the capital-gains box is ticked.
+      var showKind = function () { kindShown(form); };
+      form.addEventListener("change", showKind);
+      form.addEventListener("input", showKind);
+      showKind();
       form.addEventListener("input", function (e) { if (!setting && e.target.id && e.target.closest) { var b = q('.doc-conf[data-for="' + e.target.id + '"]'); if (b && !b.hidden) { b.setAttribute("data-c", "none"); b.textContent = "Edited"; } } });
 
       // Keeping figures in this browser is the person's choice.
@@ -274,7 +291,7 @@
           var el = form.querySelector("#" + id);
           if (el) { if (el.type === "checkbox") el.checked = o[id] === "1"; else el.value = o[id]; } else setSeg(id, o[id]);
         });
-        setting = false; fire(); say("Loaded the figures you kept in this browser.");
+        setting = false; showKind(); fire(); say("Loaded the figures you kept in this browser.");
       });
       kforget.addEventListener("click", function () { try { localStorage.removeItem(KEEP); } catch (e) {} paint(); say("Deleted the figures kept in this browser."); });
       paint();
@@ -283,6 +300,7 @@
       ctx.form.querySelectorAll(".doc-conf").forEach(function (b) { b.hidden = true; });
       var s = ctx.form.querySelector(".doc-status"); if (s) { s.className = "doc-status"; s.textContent = ""; }
       var p = ctx.form.querySelector(".doc-pwrow"); if (p) p.hidden = true;
+      kindShown(ctx.form);
     }
   });
 })();

@@ -35,7 +35,10 @@ def tools(ui):
              + seg("hp", "House properties you own", [("0", "None"), ("1", "One"), ("2", "Two"), ("3", "Three or more")],
                    "Counted for the form choice")
              + chk("fa", "I hold assets or earn income abroad")
-             + chk("biz", "I have business or professional income"))
+             + chk("biz", "I have business or professional income")
+             + sel("bizkind", "How that income is worked out",
+                   [("books", "From regular accounts (books)"), ("pres", "Presumptive scheme: section 44AD, 44ADA or 44AE")],
+                   "Presumptive income can go in ITR-4; accounts need ITR-3"))
         + fs("Salary",
              fld("salary", "Gross salary for the year", "Form 16 (Form 130 from 2026-27) shows it", "15,00,000", p="salary")
              + fld("hraex", "HRA exemption", f"Tax-free HRA, old regime only. The {A('hra-calculator', 'HRA calculator')} works it out.")

@@ -278,6 +278,18 @@
     "n.tiOld": 1550000,
     "n.taxOld": 288600
    }
-  }
+  },
+  {
+  "name": "Return form follows which-itr-form (TB.fguide.itr): long-term gains on listed shares or equity funds up to the exemption (ITR-1 takes them) stay ITR-1; any other sale is ITR-2; the kind is ignored when the box is not ticked",
+  "eval": "(function(){var f=function(o){return TB.calc['form-16-reader'](Object.assign({_given:{},yr:'2025-26',regime:'new',age:0,res:'res',s171:1e6,perq:0,prof:0,exempt:0,hra:0,lta:0,std:0,ptax:0,hp:0,other:0,c80:0,nps1b:0,nps2:0,d80:0,dother:0,taxable:0,taxon:0,rebate:0,surch:0,cess:0,relief:0,net:0,tds:0,more:0,moretds:0,adv:0,late:false,tan:'',period:''},o)).itr};var g=[f({cgains:true,cgkind:'lt'}),f({cgains:true,cgkind:'other'}),f({cgains:false,cgkind:'other'}),f({cgains:true})];return (g[0]==='ITR-1 (Sahaj)'&&g[1]==='ITR-2'&&g[2]==='ITR-1 (Sahaj)'&&g[3]==='ITR-2')||JSON.stringify(g)})()"
+ },
+  {
+  "name": "Small long-term share gains still go to ITR-2 when something else rules ITR-1 out: a non-resident, more than two houses, a foreign asset, income over 50 lakh; business stays ITR-3 or ITR-4",
+  "eval": "(function(){var f=function(o){return TB.calc['form-16-reader'](Object.assign({_given:{},yr:'2025-26',regime:'new',age:0,res:'res',s171:1e6,perq:0,prof:0,exempt:0,hra:0,lta:0,std:0,ptax:0,hp:0,other:0,c80:0,nps1b:0,nps2:0,d80:0,dother:0,taxable:0,taxon:0,rebate:0,surch:0,cess:0,relief:0,net:0,tds:0,more:0,moretds:0,adv:0,late:false,tan:'',period:''},o)).itr};var c={cgains:true,cgkind:'lt'},g=[f(Object.assign({res:'nr'},c)),f(Object.assign({hp2:true},c)),f(Object.assign({foreign:true},c)),f(Object.assign({s171:6e6},c)),f(Object.assign({biz:true},c))];return (g[0]==='ITR-2'&&g[1]==='ITR-2'&&g[2]==='ITR-2'&&g[3]==='ITR-2'&&g[4]==='ITR-3 or ITR-4')||JSON.stringify(g)})()"
+ },
+  {
+  "name": "The question of what was sold shows only once the capital-gains box is ticked, with a label",
+  "eval": "(function(){var f=document.getElementById('tf'),c=f.querySelector('#cgains'),k=f.querySelector('#cgkind'),w=k.closest('.fld'),lab=f.querySelector('label[for=cgkind]');var a=w.hidden;c.checked=true;c.dispatchEvent(new Event('change',{bubbles:true}));var b=w.hidden;c.checked=false;c.dispatchEvent(new Event('change',{bubbles:true}));return (a===true&&b===false&&w.hidden===true&&!!lab&&/What you sold/.test(lab.textContent))||JSON.stringify([a,b,w.hidden,!!lab])})()"
+ }
  ]
 }

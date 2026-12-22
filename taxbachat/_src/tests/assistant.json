@@ -929,6 +929,422 @@
   {
    "name": "Round 59 Ask links: before-march links the 31 March checklist page",
    "eval": "TB.ask.qa('before-march').pg.indexOf('before-31-march-checklist/')>=0"
+  },
+  {
+   "name": "Helper for the Reach cases: a question lands on its curated answer for sure, and that answer links the calculator",
+   "eval": "window.TLR=function(q,id,s){var r=TB.ask.answer(q),bad=[];if(!r.qa||r.qa.id!==id)bad.push('qa '+(r.qa&&r.qa.id)+' not '+id);else if(!r.qa.sure)bad.push('qa '+id+' not sure');if(!r.tools.some(function(t){return t.slug===s}))bad.push('no calculator '+s+' in '+r.tools.map(function(t){return t.slug}).join(' '));return bad.length?q+': '+bad.join('; '):true};true"
+  },
+  {
+   "name": "Reach: vehicle-loan-emi-calculator from “what will be the emi on my car loan”",
+   "eval": "TLR(\"what will be the emi on my car loan\",\"car-loan\",\"vehicle-loan-emi-calculator\")"
+  },
+  {
+   "name": "Reach: vehicle-loan-emi-calculator from “two wheeler emi on 1 lakh”",
+   "eval": "TLR(\"two wheeler emi on 1 lakh\",\"vehicle-loan\",\"vehicle-loan-emi-calculator\")"
+  },
+  {
+   "name": "Reach: vehicle-loan-emi-calculator from “bike loan emi kitni hogi”",
+   "eval": "TLR(\"bike loan emi kitni hogi\",\"vehicle-loan\",\"vehicle-loan-emi-calculator\")"
+  },
+  {
+   "name": "Reach: vehicle-loan-eligibility-calculator from “how much car loan can I get on my salary”",
+   "eval": "TLR(\"how much car loan can I get on my salary\",\"car-loan\",\"vehicle-loan-eligibility-calculator\")"
+  },
+  {
+   "name": "Reach: vehicle-loan-eligibility-calculator from “how expensive a bike can I afford on my income”",
+   "eval": "TLR(\"how expensive a bike can I afford on my income\",\"vehicle-loan\",\"vehicle-loan-eligibility-calculator\")"
+  },
+  {
+   "name": "Reach: vehicle-down-payment-planner from “how much down payment should I save for a car”",
+   "eval": "TLR(\"how much down payment should I save for a car\",\"vehicle-loan\",\"vehicle-down-payment-planner\")"
+  },
+  {
+   "name": "Reach: emi-calculator from “emi calculator for a personal loan”",
+   "eval": "TLR(\"emi calculator for a personal loan\",\"vehicle-loan\",\"emi-calculator\")"
+  },
+  {
+   "name": "Reach: flat-vs-reducing-rate-calculator from “flat rate vs reducing rate”",
+   "eval": "TLR(\"flat rate vs reducing rate\",\"vehicle-loan-switch\",\"flat-vs-reducing-rate-calculator\")"
+  },
+  {
+   "name": "Reach: flat-vs-reducing-rate-calculator from “convert flat interest rate to reducing balance rate”",
+   "eval": "TLR(\"convert flat interest rate to reducing balance rate\",\"vehicle-loan-switch\",\"flat-vs-reducing-rate-calculator\")"
+  },
+  {
+   "name": "Reach: vehicle-loan-offer-comparison from “compare car loan offers from two banks”",
+   "eval": "TLR(\"compare car loan offers from two banks\",\"car-loan\",\"vehicle-loan-offer-comparison\")"
+  },
+  {
+   "name": "Reach: vehicle-loan-offer-comparison from “compare two wheeler loan offers”",
+   "eval": "TLR(\"compare two wheeler loan offers\",\"vehicle-loan-switch\",\"vehicle-loan-offer-comparison\")"
+  },
+  {
+   "name": "Reach: vehicle-loan-prepayment-calculator from “should I prepay my car loan”",
+   "eval": "TLR(\"should I prepay my car loan\",\"car-loan\",\"vehicle-loan-prepayment-calculator\")"
+  },
+  {
+   "name": "Reach: vehicle-loan-prepayment-calculator from “bike loan foreclosure charges worth it”",
+   "eval": "TLR(\"bike loan foreclosure charges worth it\",\"vehicle-loan-switch\",\"vehicle-loan-prepayment-calculator\")"
+  },
+  {
+   "name": "Reach: vehicle-loan-balance-transfer-calculator from “car loan balance transfer to a lower rate”",
+   "eval": "TLR(\"car loan balance transfer to a lower rate\",\"car-loan\",\"vehicle-loan-balance-transfer-calculator\")"
+  },
+  {
+   "name": "Reach: vehicle-loan-balance-transfer-calculator from “refinance my two wheeler at a lower rate”",
+   "eval": "TLR(\"refinance my two wheeler at a lower rate\",\"vehicle-loan-switch\",\"vehicle-loan-balance-transfer-calculator\")"
+  },
+  {
+   "name": "Reach: car-buy-lease-or-cash-calculator from “should I buy a car in cash or lease it”",
+   "eval": "TLR(\"should I buy a car in cash or lease it\",\"vehicle-buy\",\"car-buy-lease-or-cash-calculator\")"
+  },
+  {
+   "name": "Reach: ev-vs-petrol-cost-calculator from “is an electric car cheaper than petrol”",
+   "eval": "TLR(\"is an electric car cheaper than petrol\",\"vehicle-buy\",\"ev-vs-petrol-cost-calculator\")"
+  },
+  {
+   "name": "Reach: vehicle-total-cost-of-ownership from “what is the total cost of owning a car”",
+   "eval": "TLR(\"what is the total cost of owning a car\",\"vehicle-buy\",\"vehicle-total-cost-of-ownership\")"
+  },
+  {
+   "name": "Reach: ev-tax-benefit-calculator from “tax benefit on an electric car”",
+   "eval": "TLR(\"tax benefit on an electric car\",\"car-loan\",\"ev-tax-benefit-calculator\")"
+  },
+  {
+   "name": "Reach: which-regime-quiz from “which regime quiz”",
+   "eval": "TLR(\"which regime quiz\",\"regime-choose\",\"which-regime-quiz\")"
+  },
+  {
+   "name": "Reach: regime-breakeven-finder from “how much deduction do I need for the old regime to be better”",
+   "eval": "TLR(\"how much deduction do I need for the old regime to be better\",\"regime-choose\",\"regime-breakeven-finder\")"
+  },
+  {
+   "name": "Reach: income-tax-calculator from “income tax calculator for all my income”",
+   "eval": "TLR(\"income tax calculator for all my income\",\"how-tax-calculated\",\"income-tax-calculator\")"
+  },
+  {
+   "name": "Reach: what-changed-for-me from “what changed for me under the new act”",
+   "eval": "TLR(\"what changed for me under the new act\",\"new-for-2026-27\",\"what-changed-for-me\")"
+  },
+  {
+   "name": "Reach: old-to-new-form-finder from “what is the new number of form 16”",
+   "eval": "TLR(\"what is the new number of form 16\",\"section-numbers\",\"old-to-new-form-finder\")"
+  },
+  {
+   "name": "Reach: pro-salary-restructuring from “how to restructure my salary to save tax”",
+   "eval": "TLR(\"how to restructure my salary to save tax\",\"save-tax-salary\",\"pro-salary-restructuring\")"
+  },
+  {
+   "name": "Reach: it-employee-tax-planner from “tax planning for software engineers”",
+   "eval": "TLR(\"tax planning for software engineers\",\"save-tax-salary\",\"it-employee-tax-planner\")"
+  },
+  {
+   "name": "Reach: rent-receipt-generator from “rent receipt generator for hra”",
+   "eval": "TLR(\"rent receipt generator for hra\",\"hra-pan\",\"rent-receipt-generator\")"
+  },
+  {
+   "name": "Reach: rent-receipt-generator from “rent receipt kaise banaye”",
+   "eval": "TLR(\"rent receipt kaise banaye\",\"hra-pan\",\"rent-receipt-generator\")"
+  },
+  {
+   "name": "Reach: relocation-allowance-calculator from “is relocation allowance taxable”",
+   "eval": "TLR(\"is relocation allowance taxable\",\"work-allowances\",\"relocation-allowance-calculator\")"
+  },
+  {
+   "name": "Reach: pro-investment-plan from “where should I invest to save tax”",
+   "eval": "TLR(\"where should I invest to save tax\",\"80c\",\"pro-investment-plan\")"
+  },
+  {
+   "name": "Reach: tax-saver-fd-calculator from “does a 5 year tax saver fd count for 80c”",
+   "eval": "TLR(\"does a 5 year tax saver fd count for 80c\",\"80c\",\"tax-saver-fd-calculator\")"
+  },
+  {
+   "name": "Reach: nps-vatsalya-calculator from “nps vatsalya tax benefit for my child”",
+   "eval": "TLR(\"nps vatsalya tax benefit for my child\",\"nps-extra\",\"nps-vatsalya-calculator\")"
+  },
+  {
+   "name": "Reach: health-insurance-cover-calculator from “how much health cover do I need”",
+   "eval": "TLR(\"how much health cover do I need\",\"80d\",\"health-insurance-cover-calculator\")"
+  },
+  {
+   "name": "Reach: disability-deduction-calculator from “80ddb serious illness deduction”",
+   "eval": "TLR(\"80ddb serious illness deduction\",\"disability\",\"disability-deduction-calculator\")"
+  },
+  {
+   "name": "Reach: life-insurance-maturity-tax-calculator from “is lic maturity taxable”",
+   "eval": "TLR(\"is lic maturity taxable\",\"life-insurance\",\"life-insurance-maturity-tax-calculator\")"
+  },
+  {
+   "name": "Reach: life-insurance-cover-calculator from “how much term insurance do I need”",
+   "eval": "TLR(\"how much term insurance do I need\",\"life-insurance\",\"life-insurance-cover-calculator\")"
+  },
+  {
+   "name": "Reach: capital-gains-statement-analyser from “analyse my broker capital gains statement”",
+   "eval": "TLR(\"analyse my broker capital gains statement\",\"shares-tax\",\"capital-gains-statement-analyser\")"
+  },
+  {
+   "name": "Reach: fd-vs-debt-fund-calculator from “fd vs debt fund after tax”",
+   "eval": "TLR(\"fd vs debt fund after tax\",\"mf-tax\",\"fd-vs-debt-fund-calculator\")"
+  },
+  {
+   "name": "Reach: buyback-tax-calculator from “how is a share buyback taxed”",
+   "eval": "TLR(\"how is a share buyback taxed\",\"dividend\",\"buyback-tax-calculator\")"
+  },
+  {
+   "name": "Reach: loss-carry-forward-register from “when does my carried forward loss expire”",
+   "eval": "TLR(\"when does my carried forward loss expire\",\"loss-carry\",\"loss-carry-forward-register\")"
+  },
+  {
+   "name": "Reach: foreign-shares-tax-calculator from “tax on US shares”",
+   "eval": "TLR(\"tax on US shares\",\"foreign-shares\",\"foreign-shares-tax-calculator\")"
+  },
+  {
+   "name": "Reach: winnings-tax-calculator from “tax on kbc winnings”",
+   "eval": "TLR(\"tax on kbc winnings\",\"lottery\",\"winnings-tax-calculator\")"
+  },
+  {
+   "name": "Reach: chit-bid-decision from “should I bid in my chit and take the pot now”",
+   "eval": "TLR(\"should I bid in my chit and take the pot now\",\"chit-fund-return\",\"chit-bid-decision\")"
+  },
+  {
+   "name": "Reach: inflation-calculator from “cost inflation index table”",
+   "eval": "TLR(\"cost inflation index table\",\"property-gains\",\"inflation-calculator\")"
+  },
+  {
+   "name": "Reach: advance-tax-payment-log from “track my advance tax payments”",
+   "eval": "TLR(\"track my advance tax payments\",\"advance-tax\",\"advance-tax-payment-log\")"
+  },
+  {
+   "name": "Reach: business-cash-flow-planner from “how much should a freelancer set aside for tax”",
+   "eval": "TLR(\"how much should a freelancer set aside for tax\",\"presumptive-pro\",\"business-cash-flow-planner\")"
+  },
+  {
+   "name": "Reach: itr-filing-guide from “how to fill itr line by line”",
+   "eval": "TLR(\"how to fill itr line by line\",\"which-itr\",\"itr-filing-guide\")"
+  },
+  {
+   "name": "Reach: must-i-file-itr-checker from “must I file itr if income is below the exemption limit”",
+   "eval": "TLR(\"must I file itr if income is below the exemption limit\",\"must-file\",\"must-i-file-itr-checker\")"
+  },
+  {
+   "name": "Reach: tax-notice-risk-checker from “how to avoid an income tax notice”",
+   "eval": "TLR(\"how to avoid an income tax notice\",\"notice\",\"tax-notice-risk-checker\")"
+  },
+  {
+   "name": "Reach: family-return-tracker from “track itr due dates for my family”",
+   "eval": "TLR(\"track itr due dates for my family\",\"itr-due\",\"family-return-tracker\")"
+  },
+  {
+   "name": "Reach: ca-handoff-pack from “what documents to give my ca”",
+   "eval": "TLR(\"what documents to give my ca\",\"documents\",\"ca-handoff-pack\")"
+  },
+  {
+   "name": "Reach: returning-nri-planner from “moving back to india tax planning”",
+   "eval": "TLR(\"moving back to india tax planning\",\"returning-nri\",\"returning-nri-planner\")"
+  },
+  {
+   "name": "Reach: dtaa-benefit-checker from “dtaa rate on interest for nri”",
+   "eval": "TLR(\"dtaa rate on interest for nri\",\"dtaa\",\"dtaa-benefit-checker\")"
+  },
+  {
+   "name": "Reach: education-cost-planner from “how much will my child's study abroad cost”",
+   "eval": "TLR(\"how much will my child's study abroad cost\",\"tuition\",\"education-cost-planner\")"
+  },
+  {
+   "name": "Reach: professional-tax-planning from “full tax planning report”",
+   "eval": "TLR(\"full tax planning report\",\"tax-plan\",\"professional-tax-planning\")"
+  },
+  {
+   "name": "Reach: pro-monthly-tax-plan from “month by month tax plan for my salary”",
+   "eval": "TLR(\"month by month tax plan for my salary\",\"tax-plan\",\"pro-monthly-tax-plan\")"
+  },
+  {
+   "name": "Reach: pro-scenario-compare from “compare tax scenarios if I change job”",
+   "eval": "TLR(\"compare tax scenarios if I change job\",\"tax-plan\",\"pro-scenario-compare\")"
+  },
+  {
+   "name": "Reach: pro-plan-tracker from “I am behind on my tax saving investments”",
+   "eval": "TLR(\"I am behind on my tax saving investments\",\"tax-plan\",\"pro-plan-tracker\")"
+  },
+  {
+   "name": "Reach: pro-other-income-plan from “tax planning for other income and capital gains”",
+   "eval": "TLR(\"tax planning for other income and capital gains\",\"tax-plan\",\"pro-other-income-plan\")"
+  },
+  {
+   "name": "Reach: pro-family-multi-year-plan from “family tax planning with spouse and parents”",
+   "eval": "TLR(\"family tax planning with spouse and parents\",\"tax-plan\",\"pro-family-multi-year-plan\")"
+  },
+  {
+   "name": "Reach: missing-tax-benefits from “am I missing any tax benefits”",
+   "eval": "TLR(\"am I missing any tax benefits\",\"missing-benefits\",\"missing-tax-benefits\")"
+  },
+  {
+   "name": "Reach: tax-gap-score from “tax gap score”",
+   "eval": "TLR(\"tax gap score\",\"missing-benefits\",\"tax-gap-score\")"
+  },
+  {
+   "name": "Reach: tax-health-card from “share my tax savings card”",
+   "eval": "TLR(\"share my tax savings card\",\"missing-benefits\",\"tax-health-card\")"
+  },
+  {
+   "name": "Reach: missing-tax-benefits from “koi tax benefit chhoot to nahi raha”",
+   "eval": "TLR(\"koi tax benefit chhoot to nahi raha\",\"missing-benefits\",\"missing-tax-benefits\")"
+  },
+  {
+   "name": "Reach: bulk-tax-calculator from “calculate tax for all employees from a csv”",
+   "eval": "TLR(\"calculate tax for all employees from a csv\",\"hr-bulk\",\"bulk-tax-calculator\")"
+  },
+  {
+   "name": "Reach: employee-tax-briefing-pack from “tax briefing handout for employees”",
+   "eval": "TLR(\"tax briefing handout for employees\",\"hr-bulk\",\"employee-tax-briefing-pack\")"
+  },
+  {
+   "name": "Reach: payslip-checker from “check my payslip”",
+   "eval": "TLR(\"check my payslip\",\"payslip-check\",\"payslip-checker\")"
+  },
+  {
+   "name": "Reach: salary-slip-decoder from “decode my offer letter ctc breakup”",
+   "eval": "TLR(\"decode my offer letter ctc breakup\",\"payslip-check\",\"salary-slip-decoder\")"
+  },
+  {
+   "name": "Reach: compare-job-offers from “which job offer is better after tax”",
+   "eval": "TLR(\"which job offer is better after tax\",\"job-offer\",\"compare-job-offers\")"
+  },
+  {
+   "name": "Reach: salary-hike-calculator from “how much will my salary hike add to take home”",
+   "eval": "TLR(\"how much will my salary hike add to take home\",\"job-offer\",\"salary-hike-calculator\")"
+  },
+  {
+   "name": "Reach: salary-hike-calculator from “hike ke baad in hand kitna”",
+   "eval": "TLR(\"hike ke baad in hand kitna\",\"job-offer\",\"salary-hike-calculator\")"
+  },
+  {
+   "name": "Reach: first-job-tax-calculator from “I am a fresher, will I pay income tax”",
+   "eval": "TLR(\"I am a fresher, will I pay income tax\",\"first-job\",\"first-job-tax-calculator\")"
+  },
+  {
+   "name": "Reach: first-job-tax-calculator from “pehli naukri par tax”",
+   "eval": "TLR(\"pehli naukri par tax\",\"first-job\",\"first-job-tax-calculator\")"
+  },
+  {
+   "name": "Reach: rent-tds-calculator from “do I need to deduct tds on rent above 50000”",
+   "eval": "TLR(\"do I need to deduct tds on rent above 50000\",\"tds-payer\",\"rent-tds-calculator\")"
+  },
+  {
+   "name": "Reach: property-purchase-tds-calculator from “tds when buying a flat”",
+   "eval": "TLR(\"tds when buying a flat\",\"tds-payer\",\"property-purchase-tds-calculator\")"
+  },
+  {
+   "name": "Reach: tds-deductor-ledger from “tds ledger for my business payments”",
+   "eval": "TLR(\"tds ledger for my business payments\",\"tds-payer\",\"tds-deductor-ledger\")"
+  },
+  {
+   "name": "Reach: capital-gain-type-finder from “is my gain short term or long term”",
+   "eval": "TLR(\"is my gain short term or long term\",\"gain-type\",\"capital-gain-type-finder\")"
+  },
+  {
+   "name": "Reach: e-invoice-e-way-bill-checker from “when is an e-way bill needed”",
+   "eval": "TLR(\"when is an e-way bill needed\",\"e-invoice\",\"e-invoice-e-way-bill-checker\")"
+  },
+  {
+   "name": "Reach: e-invoice-e-way-bill-checker from “e-invoice turnover limit”",
+   "eval": "TLR(\"e-invoice turnover limit\",\"e-invoice\",\"e-invoice-e-way-bill-checker\")"
+  },
+  {
+   "name": "Reach: rbi-floating-rate-bonds-calculator from “is rbi floating rate bond interest taxable”",
+   "eval": "TLR(\"is rbi floating rate bond interest taxable\",\"rbi-bonds\",\"rbi-floating-rate-bonds-calculator\")"
+  },
+  {
+   "name": "Reach: goal-savings-calculator from “how much should I save every month for a goal”",
+   "eval": "TLR(\"how much should I save every month for a goal\",\"money-goals\",\"goal-savings-calculator\")"
+  },
+  {
+   "name": "Reach: emergency-fund-calculator from “emergency fund kitna hona chahiye”",
+   "eval": "TLR(\"emergency fund kitna hona chahiye\",\"money-goals\",\"emergency-fund-calculator\")"
+  },
+  {
+   "name": "Reach: inflation-calculator from “inflation calculator”",
+   "eval": "TLR(\"inflation calculator\",\"money-goals\",\"inflation-calculator\")"
+  },
+  {
+   "name": "Reach: retirement-corpus-calculator from “how much money do I need to retire”",
+   "eval": "TLR(\"how much money do I need to retire\",\"retirement-plan\",\"retirement-corpus-calculator\")"
+  },
+  {
+   "name": "Reach: pro-retirement-plan from “retirement tax planning”",
+   "eval": "TLR(\"retirement tax planning\",\"retirement-plan\",\"pro-retirement-plan\")"
+  },
+  {
+   "name": "Reach: atal-pension-yojana-calculator from “atal pension yojana”",
+   "eval": "TLR(\"atal pension yojana\",\"retirement-plan\",\"atal-pension-yojana-calculator\")"
+  },
+  {
+   "name": "Reach: pro-life-events-plan from “how does marriage change my tax”",
+   "eval": "TLR(\"how does marriage change my tax\",\"life-events\",\"pro-life-events-plan\")"
+  },
+  {
+   "name": "Reach: marriage-expense-planner from “shaadi ka kharcha”",
+   "eval": "TLR(\"shaadi ka kharcha\",\"life-events\",\"marriage-expense-planner\")"
+  },
+  {
+   "name": "Reach: rent-vs-buy-calculator from “should I rent or buy a house”",
+   "eval": "TLR(\"should I rent or buy a house\",\"rent-or-buy\",\"rent-vs-buy-calculator\")"
+  },
+  {
+   "name": "Reach: home-loan-prepayment-calculator from “should I prepay my home loan or invest”",
+   "eval": "TLR(\"should I prepay my home loan or invest\",\"rent-or-buy\",\"home-loan-prepayment-calculator\")"
+  },
+  {
+   "name": "Reach: lock-in-tracker from “when does my elss unlock”",
+   "eval": "TLR(\"when does my elss unlock\",\"lock-in\",\"lock-in-tracker\")"
+  },
+  {
+   "name": "Reach: lock-in-tracker from “lock in kab khatam hoga”",
+   "eval": "TLR(\"lock in kab khatam hoga\",\"lock-in\",\"lock-in-tracker\")"
+  },
+  {
+   "name": "Reach: rent-vs-buy-calculator from “ghar kharidu ya kiraye pe rahu”",
+   "eval": "TLR(\"ghar kharidu ya kiraye pe rahu\",\"rent-or-buy\",\"rent-vs-buy-calculator\")"
+  },
+  {
+   "name": "Reach: rent-vs-buy-calculator from “ghar lena chahiye ya kiraye par rehna”",
+   "eval": "TLR(\"ghar lena chahiye ya kiraye par rehna\",\"rent-or-buy\",\"rent-vs-buy-calculator\")"
+  },
+  {
+   "name": "Reach: home-loan-prepayment-calculator from “home loan prepay karu ya invest”",
+   "eval": "TLR(\"home loan prepay karu ya invest\",\"rent-or-buy\",\"home-loan-prepayment-calculator\")"
+  },
+  {
+   "name": "Reach: ev-vs-petrol-cost-calculator from “ev ya petrol kaun sasta”",
+   "eval": "TLR(\"ev ya petrol kaun sasta\",\"vehicle-buy\",\"ev-vs-petrol-cost-calculator\")"
+  },
+  {
+   "name": "Reach: rent-tds-calculator from “kiraye par tds”",
+   "eval": "TLR(\"kiraye par tds\",\"tds-payer\",\"rent-tds-calculator\")"
+  },
+  {
+   "name": "Reach: retirement-corpus-calculator from “retirement ke liye kitna paisa chahiye”",
+   "eval": "TLR(\"retirement ke liye kitna paisa chahiye\",\"retirement-plan\",\"retirement-corpus-calculator\")"
+  },
+  {
+   "name": "Reach: salary-slip-decoder from “salary slip samjhao”",
+   "eval": "TLR(\"salary slip samjhao\",\"payslip-check\",\"salary-slip-decoder\")"
+  },
+  {
+   "name": "Reach: e-invoice-e-way-bill-checker from “e way bill kab lagta hai”",
+   "eval": "TLR(\"e way bill kab lagta hai\",\"e-invoice\",\"e-invoice-e-way-bill-checker\")"
+  },
+  {
+   "name": "Reach: compare-job-offers from “job offer compare karna hai”",
+   "eval": "TLR(\"job offer compare karna hai\",\"job-offer\",\"compare-job-offers\")"
+  },
+  {
+   "name": "Reach: vehicle-loan-emi-calculator from “gaadi loan emi”",
+   "eval": "TLR(\"gaadi loan emi\",\"vehicle-loan\",\"vehicle-loan-emi-calculator\")"
+  },
+  {
+   "name": "Reach: rbi-floating-rate-bonds-calculator from “rbi bond vs fd”",
+   "eval": "TLR(\"rbi bond vs fd\",\"rbi-bonds\",\"rbi-floating-rate-bonds-calculator\")"
   }
  ]
 }

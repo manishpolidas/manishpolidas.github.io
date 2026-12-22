@@ -33,8 +33,6 @@ const TODAY = new Date("2026-12-22T12:00:00+05:30");   // tax year 2026-27, what
 
 // Known disagreements: check key -> note. The check still runs; a pass prints "FIXED?" so the entry can go.
 const FIXME = {
-  "presumptive GST note|services|₹10,00,001": "FIXME: the presumptive calculator has no state field and notes GST registration only above ₹20 lakh of turnover (tot > 2e6 in biz-presumptive.js). In Manipur, Mizoram, Nagaland and Tripura the registration limit for services is ₹10 lakh (gstb-reg.js LIM.ne4), so a profession there with ₹10,00,001 to ₹20,00,000 of receipts must register and the page says nothing. A low-severity gap (the note is a pointer to the checker), but a real one",
-  "presumptive GST note|both|₹10,00,001": "FIXME: same as the services entry: ₹10 lakh limit for goods and services together in the four north-eastern states, no note on the presumptive calculator below ₹20 lakh"
 };
 
 // ---- constants read from the code

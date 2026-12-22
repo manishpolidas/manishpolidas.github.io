@@ -143,7 +143,9 @@
       }
       if (ok) r.notes.push((K === "veh" ? "No books or audit needed. " : "No books or audit needed, as long as you declare at least " + T.money(deemed) + ". ") +
         "File ITR-4 (Sugam) if your total income is up to ₹50 lakh, otherwise ITR-3, " + B.fileBy(false) + ".");
-      if (K !== "veh" && tot > 2e6) r.notes.push("Turnover over ₹20 lakh: check whether you need GST registration with the <a href=\"" + TB.base + "gst-registration-checker/\">GST registration checker</a>.");
+      var gstChk = " with the <a href=\"" + TB.base + "gst-registration-checker/\">GST registration checker</a>.";
+      if (K !== "veh" && tot > 2e6) r.notes.push("Turnover over ₹20 lakh: check whether you need GST registration" + gstChk);
+      else if (K !== "veh" && tot > 1e6) r.notes.push("Turnover over ₹10 lakh: in Manipur, Mizoram, Nagaland and Tripura a business supplying services needs GST registration from ₹10 lakh; check" + gstChk);
       if (due > 0 && due >= 10000 && K !== "veh" && ok) r.notes.push("Advance tax paid late costs 1% interest; after 31 March it runs at 1% a month until you pay.");
 
       r.n.declared = profit;

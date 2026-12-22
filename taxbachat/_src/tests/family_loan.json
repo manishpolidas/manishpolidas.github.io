@@ -1,0 +1,387 @@
+{
+ "page": "family-loan-note-generator/",
+ "fn": "family-loan-note-generator",
+ "cases": [
+  {
+   "name": "Blank: no amount, so nothing to show yet",
+   "in": {
+    "lender": "",
+    "borrower": "",
+    "rel": "parent",
+    "extra": "",
+    "mode": "bank",
+    "rate": 0,
+    "purpose": "other",
+    "plan": "lump",
+    "on": "2026-06-01",
+    "due": "",
+    "months": 0,
+    "first": "",
+    "amt": 0
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Amount but no repayment date for a lump sum: asks for it",
+   "in": {
+    "lender": "",
+    "borrower": "",
+    "rel": "parent",
+    "extra": "",
+    "mode": "bank",
+    "rate": 0,
+    "purpose": "other",
+    "plan": "lump",
+    "on": "2026-06-01",
+    "due": "",
+    "months": 0,
+    "first": "",
+    "amt": 50000
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~repayment date"
+   }
+  },
+  {
+   "name": "Repayment date before the loan date: asks again",
+   "in": {
+    "lender": "",
+    "borrower": "",
+    "rel": "parent",
+    "extra": "",
+    "mode": "bank",
+    "rate": 0,
+    "purpose": "other",
+    "plan": "lump",
+    "on": "2026-06-01",
+    "due": "2026-05-01",
+    "months": 0,
+    "first": "",
+    "amt": 50000
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~must be after"
+   }
+  },
+  {
+   "name": "₹19,999 in cash, 0%: under ₹20,000, so no cash warning; loan with interest 19,999 is under ₹20,000, so cash repayment allowed",
+   "in": {
+    "lender": "",
+    "borrower": "",
+    "rel": "parent",
+    "extra": "",
+    "mode": "cash",
+    "rate": 0,
+    "purpose": "other",
+    "plan": "lump",
+    "on": "2026-06-01",
+    "due": "2026-12-01",
+    "months": 0,
+    "first": "",
+    "amt": 19999
+   },
+   "expect": {
+    "n.cashBad": 0,
+    "n.repayBank": 0,
+    "n.paid": 19999,
+    "n.interest": 0,
+    "hint": ""
+   }
+  },
+  {
+   "name": "₹20,000 in cash, 0%: 20,000 is ‘20,000 or more’, so taking it in cash breaks section 185 and repaying needs a bank (188)",
+   "in": {
+    "lender": "",
+    "borrower": "",
+    "rel": "parent",
+    "extra": "",
+    "mode": "cash",
+    "rate": 0,
+    "purpose": "other",
+    "plan": "lump",
+    "on": "2026-06-01",
+    "due": "2026-12-01",
+    "months": 0,
+    "first": "",
+    "amt": 20000
+   },
+   "expect": {
+    "n.cashBad": 1,
+    "n.repayBank": 1,
+    "hint": "~Do not pay this in cash",
+    "html": "~Not allowed in cash"
+   }
+  },
+  {
+   "name": "₹20,000 by bank transfer: no cash warning, but repayment still through a bank",
+   "in": {
+    "lender": "",
+    "borrower": "",
+    "rel": "parent",
+    "extra": "",
+    "mode": "bank",
+    "rate": 0,
+    "purpose": "other",
+    "plan": "lump",
+    "on": "2026-06-01",
+    "due": "2026-12-01",
+    "months": 0,
+    "first": "",
+    "amt": 20000
+   },
+   "expect": {
+    "n.cashBad": 0,
+    "n.repayBank": 1
+   }
+  },
+  {
+   "name": "Interest counts for repaying: ₹19,000 at 12% from 1 Apr 2026 to 1 Apr 2027 = 365 days, 19,000 x 12% = 2,280; 21,280 is ₹20,000 or more",
+   "in": {
+    "lender": "",
+    "borrower": "",
+    "rel": "parent",
+    "extra": "",
+    "mode": "bank",
+    "rate": 12,
+    "purpose": "other",
+    "plan": "lump",
+    "on": "2026-04-01",
+    "due": "2027-04-01",
+    "months": 0,
+    "first": "",
+    "amt": 19000
+   },
+   "expect": {
+    "n.interest": 2280,
+    "n.paid": 21280,
+    "n.repayBank": 1,
+    "n.cashBad": 0
+   }
+  },
+  {
+   "name": "Lump sum: ₹2,00,000 at 6% simple for 365 days = 12,000; repaid 2,12,000 in one payment",
+   "in": {
+    "lender": "",
+    "borrower": "",
+    "rel": "parent",
+    "extra": "",
+    "mode": "bank",
+    "rate": 6,
+    "purpose": "other",
+    "plan": "lump",
+    "on": "2026-04-01",
+    "due": "2027-04-01",
+    "months": 0,
+    "first": "",
+    "amt": 200000
+   },
+   "expect": {
+    "n.interest": 12000,
+    "n.paid": 212000,
+    "n.count": 1,
+    "verdict": "~₹2,12,000"
+   }
+  },
+  {
+   "name": "Lump sum 0% interest: ₹5,00,000 back as ₹5,00,000; ₹5 lakh shows the lawyer and stamp-paper note",
+   "in": {
+    "lender": "",
+    "borrower": "",
+    "rel": "parent",
+    "extra": "",
+    "mode": "bank",
+    "rate": 0,
+    "purpose": "other",
+    "plan": "lump",
+    "on": "2026-06-01",
+    "due": "2028-06-01",
+    "months": 0,
+    "first": "",
+    "amt": 500000
+   },
+   "expect": {
+    "n.interest": 0,
+    "n.paid": 500000,
+    "n.big": 1,
+    "hint": "~stamp paper",
+    "html": "~interest-free"
+   }
+  },
+  {
+   "name": "₹4,99,999: under ₹5 lakh, no large-sum hint",
+   "in": {
+    "lender": "",
+    "borrower": "",
+    "rel": "parent",
+    "extra": "",
+    "mode": "bank",
+    "rate": 0,
+    "purpose": "other",
+    "plan": "lump",
+    "on": "2026-06-01",
+    "due": "2028-06-01",
+    "months": 0,
+    "first": "",
+    "amt": 499999
+   },
+   "expect": {
+    "n.big": 0,
+    "hint": ""
+   }
+  },
+  {
+   "name": "Monthly, 0%: ₹1,20,000 over 12 = ₹10,000 a month, total 1,20,000, no interest",
+   "in": {
+    "lender": "",
+    "borrower": "",
+    "rel": "parent",
+    "extra": "",
+    "mode": "bank",
+    "rate": 0,
+    "purpose": "other",
+    "plan": "emi",
+    "on": "2026-06-01",
+    "due": "",
+    "months": 12,
+    "first": "",
+    "amt": 120000
+   },
+   "expect": {
+    "n.emi": 10000,
+    "n.last": 10000,
+    "n.paid": 120000,
+    "n.interest": 0,
+    "n.count": 12,
+    "n.prinTotal": 120000
+   }
+  },
+  {
+   "name": "Monthly, 0%, uneven: ₹1,00,000 over 3 = 33,333.33, rounded 33,333 twice, last 33,334; total 1,00,000",
+   "in": {
+    "lender": "",
+    "borrower": "",
+    "rel": "parent",
+    "extra": "",
+    "mode": "bank",
+    "rate": 0,
+    "purpose": "other",
+    "plan": "emi",
+    "on": "2026-06-01",
+    "due": "",
+    "months": 3,
+    "first": "",
+    "amt": 100000
+   },
+   "expect": {
+    "n.emi": 33333,
+    "n.last": 33334,
+    "n.paid": 100000
+   }
+  },
+  {
+   "name": "Monthly at 12%: ₹1,00,000 over 12, r = 1%, 1.01^12 = 1.126825, EMI = 1,000 x 1.126825 / 0.126825 = 8,884.88, rounds to 8,885; total about 8,884.88 x 12 = 1,06,618.55, interest about 6,619",
+   "in": {
+    "lender": "",
+    "borrower": "",
+    "rel": "parent",
+    "extra": "",
+    "mode": "bank",
+    "rate": 12,
+    "purpose": "other",
+    "plan": "emi",
+    "on": "2026-06-01",
+    "due": "",
+    "months": 12,
+    "first": "",
+    "amt": 100000
+   },
+   "expect": {
+    "n.emi": 8885,
+    "n.paid": 106619,
+    "n.interest": 6619,
+    "n.prinTotal": 100000
+   },
+   "tol": 3
+  },
+  {
+   "name": "Monthly needs a count: 0 instalments asks for 1 to 360",
+   "in": {
+    "lender": "",
+    "borrower": "",
+    "rel": "parent",
+    "extra": "",
+    "mode": "bank",
+    "rate": 0,
+    "purpose": "other",
+    "plan": "emi",
+    "on": "2026-06-01",
+    "due": "",
+    "months": 0,
+    "first": "",
+    "amt": 100000
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~1 to 360"
+   }
+  },
+  {
+   "name": "Home purpose with interest: the home-loan-from-family pointer",
+   "in": {
+    "lender": "",
+    "borrower": "",
+    "rel": "parent",
+    "extra": "",
+    "mode": "bank",
+    "rate": 6,
+    "purpose": "home",
+    "plan": "lump",
+    "on": "2026-06-01",
+    "due": "2027-06-01",
+    "months": 0,
+    "first": "",
+    "amt": 500000
+   },
+   "expect": {
+    "html": "~up to ₹2 lakh a year"
+   }
+  },
+  {
+   "name": "Friend: not a relative, the ₹50,000 gift line",
+   "in": {
+    "lender": "",
+    "borrower": "",
+    "rel": "friend",
+    "extra": "",
+    "mode": "bank",
+    "rate": 0,
+    "purpose": "other",
+    "plan": "lump",
+    "on": "2026-06-01",
+    "due": "2027-06-01",
+    "months": 0,
+    "first": "",
+    "amt": 100000
+   },
+   "expect": {
+    "html": "~₹50,000"
+   }
+  },
+  {
+   "name": "Names never appear in the share link (Copy link) or the share text",
+   "eval": "(function(){var set=function(id,x){var e=document.getElementById(id);e.value=x;e.dispatchEvent(new Event('input',{bubbles:true}));};set('lender','Zyxwv Lender');set('borrower','Qwert Borrower');set('extra','Flat 9Z secret');set('amt','50000');var bad=['lender','borrower','extra'].filter(function(i){var e=document.getElementById(i);return !e.hasAttribute('data-noshare')||!e.hasAttribute('data-nosave')});var L=TB.T.link();var v=TB.T.read(document.getElementById('tf'));v.due='2027-01-01';v.on='2026-06-01';var r=TB.calc['family-loan-note-generator'](v);if(bad.length)return 'not noshare/nosave: '+bad.join();if(/Zyxwv|Qwert|9Z/.test(L))return 'name in link: '+L;if(/Zyxwv|Qwert|9Z/.test(r.text))return 'name in share text';if(!/amt=50000/.test(L))return 'amount missing from link: '+L;if(r.html.indexOf('Zyxwv Lender')<0||r.noteText.indexOf('Qwert Borrower')<0)return 'name missing from the note';return true})()"
+  },
+  {
+   "name": "Names are escaped in the note: <img onerror> comes out as text",
+   "eval": "(function(){var v=TB.T.read(document.getElementById('tf'));v.amt=50000;v.on='2026-06-01';v.due='2027-01-01';v.plan='lump';v.lender='<img src=x onerror=alert(1)>';v.borrower='A&B';var r=TB.calc['family-loan-note-generator'](v);return (r.html.indexOf('<img')<0&&r.html.indexOf('&lt;img')>=0&&r.html.indexOf('A&amp;B')>=0)||r.html.slice(0,300)})()"
+  },
+  {
+   "name": "Interest by tax year: ₹1,20,000 at 12% in 3 instalments from 15 Feb 2027: EMI 40,803; interest 1,200 (Feb) + 804 (Mar) = 2,004 in 2026-27, 404 (Apr) in 2027-28",
+   "eval": "(function(){var s=TB.fl.schedule(120000,12,3,{y:2027,m:2,d:15});var y=TB.fl.byYear(s.rows);return (s.emi===40803&&JSON.stringify(y)==='[[\"2026-27\",2004],[\"2027-28\",404]]')||JSON.stringify([s.emi,y])})()"
+  }
+ ]
+}

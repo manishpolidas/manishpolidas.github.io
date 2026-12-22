@@ -10,7 +10,7 @@
 
   TB.tool({
     calc: function (v) {
-      var senior = v.age === "s60", old = v.regime === "old", noPan = v.pan === "n";
+      var senior = v.age === "s60" || v.age === "s80", old = v.regime === "old", noPan = v.pan === "n";
       var rows = [], banks = [], idx = {}, total = 0, sav = 0, ttb = 0, other = 0;
       if (v.res === "nr")
         return { empty: true, emptySub: "NRO and NRE accounts are not covered here. See the NRE and NRO calculator." };
@@ -42,7 +42,7 @@
       }
       var taxable = total - ded;
       var yr = TB.year(), inc = v.inc || 0, d0 = old ? (v.ded || 0) : 0;
-      var base = { regime: v.regime, age: senior ? 65 : 30, year: yr, other: inc, std: 0 };
+      var base = { regime: v.regime, age: v.age === "s80" ? 80 : senior ? 65 : 30, year: yr, other: inc, std: 0 };
       var without = TB.tax.compute(Object.assign({}, base, { dedOld: d0, dedNew: 0 }));
       var withI = TB.tax.compute(Object.assign({}, base, { other: inc + total, dedOld: d0 + ded, dedNew: 0 }));
       var extra = Math.max(0, withI.total - without.total), bal = extra - tds;

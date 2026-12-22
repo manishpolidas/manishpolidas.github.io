@@ -22,14 +22,7 @@ const serve = require("./serve");
 const TODAY = new Date("2026-12-18T12:00:00+05:30");   // tax year 2026-27, whatever the real clock or TB_TODAY says
 
 // Known bugs: check key (question|figure) -> note. The check still runs; a pass prints "FIXED?" so the entry can go.
-const FIXME = {
-  "tax on 30 lakh gratuity|new regime": "FIXME: Ask reads ₹30 lakh gratuity as ₹30 lakh of salary and shows ₹4,75,800 (new regime). Gratuity on leaving a job is tax-free up to the ₹25 lakh limit (₹20 lakh legal maximum for a private employer under the gratuity law, all of it for government staff), so the gratuity calculator (private, covered, 30 years, basic ₹3 lakh, ₹30 lakh received) has ₹10 lakh taxable and ₹0 tax with no other income. Ask's figure is right only for gratuity paid while still working",
-  "tax on 30 lakh gratuity|old regime": "FIXME: same question, old regime: Ask ₹7,25,400 on the whole ₹30 lakh as salary; the gratuity calculator taxes only the ₹10 lakh over the exempt part",
-  "salary 12 lakh plus 30 lakh gratuity tax|new regime": "FIXME: Ask drops the ₹30 lakh gratuity (it has no role for it) and shows the tax on ₹12 lakh salary alone, ₹0. The gratuity calculator (same leaving case, ₹12 lakh salary) puts ₹10 lakh of it in tax, ₹2,40,500 more, so the year's tax is ₹2,40,500",
-  "tax on 30 lakh leave encashment|new regime": "FIXME: Ask reads ₹30 lakh leave encashment as ₹30 lakh of salary, ₹4,75,800 (new regime). On retiring from a private employer, leave encashment is tax-free up to ₹25 lakh (least of the limits); the leave encashment calculator (average pay ₹3 lakh a month, 30 years) has ₹5 lakh taxable and ₹0 tax with no other income",
-  "leave encashment of 30 lakh at retirement tax kitna|new regime": "FIXME: Hinglish wording of the same: Ask ₹4,75,800 even though the question says at retirement; the leave encashment calculator ₹0 (₹25 lakh exempt, ₹5 lakh taxable)",
-  "salary 18 lakh with 80c and 80d 25000, which regime|old regime": "FIXME: Ask takes 80C named without an amount as its full ₹1.5 lakh in \"18 lakh with 80c\", but here (salary named first, 80D with an amount) it drops 80C and takes only 80D ₹25,000: old regime ₹3,43,200. With the full 80C and 80D ₹25,000 the income tax calculator gives ₹2,96,400. Ask's note lists only 80D, so the reader can see it"
-};
+const FIXME = {};
 
 // ---- the cases. ask: what Ask must have read (paths into r.tax). cmp: [label, Ask path, calc index, n path], or
 // [label, Ask path, function of the calculators' n, source name].

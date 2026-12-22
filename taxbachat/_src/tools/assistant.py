@@ -1285,4 +1285,4 @@ def pages(ui):
         title=f"Ask TaxBachat: tax questions answered from this site | {ui.C.SITE_NAME}",
         desc="Ask a tax question in English or Hinglish and get a short answer, the matching tax breaks and calculators, and your "
              "income tax worked out in both regimes. A search over TaxBachat’s own pages, not a chatbot.",
-        body=body, css=CSS, scripts=("tax.js", "t/ask-index.js", "t/ask-core.js", "t/ask-ui.js"), data=_data(ui))]
+        body=body, css=CSS, scripts=("tax.js", "t/leave-lib.js", "t/ask-index.js", "t/ask-core.js", "t/ask-ui.js"), data=_data(ui))]

@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 188,
+ "count": 189,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -5212,6 +5212,34 @@
     "stcg": "200000"
    },
    "empty": "Enter your F&O profit and loss to see the tax."
+  },
+  {
+   "slug": "agricultural-income-tax-calculator",
+   "name": "Agricultural income: how it changes your tax",
+   "group": "tax",
+   "blurb": "Farm income is tax-free, but above ₹5,000 it can raise the rate on your other income. See the extra tax in both regimes.",
+   "url": "https://manishpolidas.github.io/taxbachat/agricultural-income-tax-calculator/",
+   "keywords": [
+    "agricultural income",
+    "farm income",
+    "partial integration",
+    "kheti",
+    "krishi",
+    "farmer income tax",
+    "10(1)",
+    "agricultural income tax",
+    "rate purpose",
+    "tea coffee rubber",
+    "schedule ii"
+   ],
+   "example": {
+    "other": "800000",
+    "agri": "300000",
+    "age": "40",
+    "res": "res",
+    "regime": "old"
+   },
+   "empty": "Enter your other income and your farm income to see the tax."
   },
   {
    "slug": "ppf-ssy-keep-alive-checker",

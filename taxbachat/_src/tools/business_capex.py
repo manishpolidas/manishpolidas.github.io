@@ -97,9 +97,6 @@ def tools(ui):
              "manufacturing, and with the full write-off for specified businesses, and how they compare over five years.",
         form=form,
         script="t/biz-capex.js",
-        # The five-year table scrolls sideways and takes focus; its ring sits on the result panel, which the editorial
-        # look paints in the accent, so there it is drawn in the text colour on the accent (3:1 or better).
-        css=":root[data-skin=editorial] .out .tscroll:focus-visible{outline:3px solid var(--onAcc)}",
         layout="stack",
         rbar=True,
         data=dict(rule=RULE, blocks=BLOCKS, firm=FIRM),

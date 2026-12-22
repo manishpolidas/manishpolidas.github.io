@@ -706,7 +706,9 @@ def footer():
         ("changes/", "Changes in the law"), ("guides/", "Guides"), ("languages/", "In your language"),
         ("whats-new/", "What’s new on TaxBachat"),
         ("myths/", "Tax myths"), ("quiz/", "Tax quiz"), ("tips/", "Month by month"),
-        ("glossary/", "Tax glossary")) if rel in EXTRA_RELS] + [
+        ("glossary/", "Tax glossary"),
+        ("i-just/", "I just… (life events)"),  # R60 F15 i-just: add-only
+    ) if rel in EXTRA_RELS] + [
         ("my-list/", "My list"), ("agent/", "For your agent"), ("about/", "How we check"), ("privacy/", "Privacy"), ("offline/", "Works offline"),
         ("breaks.json", "The data (JSON)"), ("tools.json", "Calculators (JSON)"), ("llms.txt", "llms.txt"),
     ]
@@ -1018,7 +1020,10 @@ def build_home():
         f'<div class="tcards" id="hcontl"></div></section>'
         f'{deadline_card()}'
         f'<p class="go2"><a href="{C.BASE}salary-simulator/">Salaried? See the most you can save on your salary</a>'
-        f' <span aria-hidden="true">&middot;</span> <a href="{C.BASE}professional-tax-planning/">Plan the whole year in depth</a></p>'
+        f' <span aria-hidden="true">&middot;</span> <a href="{C.BASE}professional-tax-planning/">Plan the whole year in depth</a>'
+        + (f' <span aria-hidden="true">&middot;</span> <a href="{C.BASE}i-just/">Something changed? What to do about tax</a>'
+           if "i-just/" in EXTRA_RELS else "")  # R60 F15 i-just: add-only
+        + f'</p>'
         f'<div class="plate scale"><header><b>What each can save in a year, at the 30% slab plus cess</b>'
         f'<span id="rcount">{len(FIG)} breaks with a figure.</span></header>'
         f'<div class="ruler"><svg id="rsvg" role="img" aria-label="Every break with a figure, on one rupee scale"></svg></div></div>'

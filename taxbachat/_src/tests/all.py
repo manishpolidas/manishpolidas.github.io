@@ -68,7 +68,9 @@ def main():
 
     for f in ["validate.py", "tests/links.py", "tests/seo_check.py", "tests/seo_new.py", "tests/maintaining_doc.py", "tests/guide_links.py", "tests/rate_quarter.py",
               "tests/config_literals.py", "tests/break_figures.py", "tests/states_audit.py", "tests/deadline_text.py",
-              "tests/whats_new.py", "tests/glossary.py"]:
+              "tests/whats_new.py", "tests/glossary.py",
+              "tests/i_just.py",  # R60 F15 i-just: add-only
+              ]:
         results.append(run(os.path.basename(f), [py, f], env))
         print(("PASS " if results[-1][1] else "FAIL ") + results[-1][0], flush=True)
 

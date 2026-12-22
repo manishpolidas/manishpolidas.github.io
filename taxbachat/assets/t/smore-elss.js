@@ -3,6 +3,8 @@
 (function () {
   var T = TB.T, D = T.data() || {};
   var LOCK = D.lock || 36, EXEMPT = D.exempt || 125000, LT = D.ltRate || 0.125, CESS = 0.04, C80 = D.c80 || 150000;
+  // The most PPF and a tax-saver FD take in a year (tools/schemes_retire.py PPF max, tools/schemes_save.py DATA fd max).
+  var PPF_MAX = D.ppfMax || C80, FD_MAX = D.fdMax || C80;
   var fy = function (y) { return (2026 + y - 1) + "-" + ("0" + ((2026 + y) % 100)).slice(-2); };
   var tax = function (v, c) {
     return TB.tax.compute({ regime: "old", age: v.age || 30, salary: v.salary, dedOld: c }).total;
@@ -20,10 +22,18 @@
     return { all: all, free: free, locked: locked };
   }
 
+  // Each year's total at most max (months 0 to 11 are year 1, and so on), spread like the ELSS money: a ₹20,000 SIP
+  // (₹2.4 lakh a year) puts ₹12,500 a month, ₹1.5 lakh a year, into PPF.
+  function capByYear(inst, max) {
+    var tot = {}, dep = {};
+    inst.forEach(function (x) { var y = Math.floor(x.i / 12); tot[y] = (tot[y] || 0) + x.a; });
+    inst.forEach(function (x) { var t = tot[Math.floor(x.i / 12)]; dep[x.i] = (dep[x.i] || 0) + (t > max ? x.a * max / t : x.a); });
+    return dep;
+  }
+
   // PPF: deposit by the 5th, a twelfth of the yearly rate on each month's balance, interest added each 31 March.
   function ppf(inst, months, rate) {
-    var bal = 0, acc = 0, dep = {};
-    inst.forEach(function (x) { dep[x.i] = Math.min(x.a, C80); });
+    var bal = 0, acc = 0, dep = capByYear(inst, PPF_MAX);
     for (var m = 0; m < months; m++) {
       bal += dep[m] || 0;
       acc += bal * rate / 12;
@@ -34,8 +44,7 @@
 
   // Tax-saver FD: interest added every quarter; the tax on each month's interest comes out of the growth.
   function fd(inst, months, rate, t) {
-    var bal = 0, tx = 0, g = Math.pow(1 + rate / 4, 1 / 3) - 1, dep = {};
-    inst.forEach(function (x) { dep[x.i] = Math.min(x.a, C80); });
+    var bal = 0, tx = 0, g = Math.pow(1 + rate / 4, 1 / 3) - 1, dep = capByYear(inst, FD_MAX);
     for (var m = 0; m < months; m++) {
       bal += dep[m] || 0;
       var gain = bal * g;
@@ -75,10 +84,11 @@
       save = old ? Math.round(perYear * yrs) : 0;
 
       var mg = v.salary ? TB.tax.marginal({ regime: old ? "old" : "new", age: v.age || 30, salary: v.salary }, 10000) : 0;
-      var pv = ppf(inst, months, pr / 100), pP = 0;
-      inst.forEach(function (x) { pP += Math.min(x.a, C80); });
+      var pv = ppf(inst, months, pr / 100), pP = 0, fP = 0, pd = capByYear(inst, PPF_MAX), fdd = capByYear(inst, FD_MAX);
+      Object.keys(pd).forEach(function (k) { pP += pd[k]; });
+      Object.keys(fdd).forEach(function (k) { fP += fdd[k]; });
       var f = fd(inst, months, fr / 100, mg);
-      var capped = sip ? amt * 12 > C80 : amt > C80;
+      var capped = (sip ? amt * 12 : amt) > Math.min(PPF_MAX, FD_MAX);
 
       var rows = [], csv = [["Year", "Tax year", "Put in", "Still locked in", "Free to sell", "Fund value"]];
       for (var y = 1; y <= H; y++) {
@@ -95,14 +105,14 @@
       var cmp = [
         { label: "ELSS at " + r + "%", value: post, win: post === best, bar: post / best, rows: [["Put in", P], ["Growth", gain], ["Tax on gains", -ltcg]] },
         { label: "PPF at " + pr + "%", value: pv, win: pv === best, bar: pv / best, rows: [["Put in", pP], ["Growth, tax-free", pv - pP], ["Tax on gains", 0]] },
-        { label: "Tax-saver FD at " + fr + "%", value: f.v, win: f.v === best, bar: f.v / best, rows: [["Put in", pP], ["Interest after tax", f.v - pP], ["Tax on interest paid", -Math.round(f.tax)]] }
+        { label: "Tax-saver FD at " + fr + "%", value: f.v, win: f.v === best, bar: f.v / best, rows: [["Put in", fP], ["Interest after tax", f.v - fP], ["Tax on interest paid", -Math.round(f.tax)]] }
       ];
 
       var hint = "";
       if (!old) hint = "<b>No 80C in the new regime.</b> Your ELSS money gets no deduction, so ELSS is then only a market investment with a three-year lock-in. The figures leave out any tax saved.";
       else if (!v.salary) hint = "<b>Add your salary</b> under “Your tax” to see what the 80C deduction saves you in the old regime.";
       else if (roomC < (sip ? amt * 12 : amt)) hint = "<b>Only " + T.money(roomC) + " a year counts for 80C</b> after the " + T.money(c0) + " you already claim: the ₹1.5 lakh limit is shared with EPF, PPF, life cover and the rest.";
-      if (capped) hint += (hint ? " " : "") + "PPF and a tax-saver FD take at most ₹1.5 lakh a year, so the comparison puts in no more than that.";
+      if (capped) hint += (hint ? " " : "") + "PPF and a tax-saver FD take at most " + T.money(Math.min(PPF_MAX, FD_MAX)) + " a year, so the comparison puts in no more than that each year, spread over the year like your ELSS money.";
 
       var work = [
         ["Money you put in", sip ? T.money(amt) + " a month × " + s * 12 + " months" : "One lump sum", P],

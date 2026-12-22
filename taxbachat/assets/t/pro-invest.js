@@ -6,9 +6,11 @@
   var START = TB.tax.YEAR, FYEND = (parseInt(START, 10) + 1) + "-03-31";
   var n = function (x) { x = +x; return isFinite(x) && x > 0 ? x : 0; };
   var given = function (x) { return x !== "" && x != null && isFinite(+x) && String(x).trim() !== ""; };
-  // Assumed yearly returns, % a year. Not forecasts: PPF 7.1, Sukanya 8.2 (NSI rates, this site's own checks), EPF 8.25 (the 2025-26 rate
-  // reported); the other three are placeholders the user can change.
-  var RATES = { epf: 8.25, ppf: 7.1, ssy: 8.2, fd: 7, elss: 10, nps: 9 };
+  // Assumed yearly returns, % a year. Not forecasts: PPF and Sukanya are the government rates for config.RATE_QTR, read from the page's
+  // data (tools/schemes_save.py RATES, the table the scheme pages use); EPF 8.25 (the 2025-26 rate reported); the other three are
+  // placeholders the user can change.
+  var SR = ((TB.T && TB.T.data && TB.T.data()) || {}).rates || {};
+  var RATES = { epf: 8.25, ppf: SR.ppf, ssy: SR.ssy, fd: 7, elss: 10, nps: 9 };
   // Long-term gain on equity funds above the yearly tax-free amount (112A rate from tax.js), with cess.
   var LT = TB.tax.SPECIAL.filter(function (s) { return s.key === "ltcg112a"; })[0].rate, LT_RATE = LT * (1 + L.cess);
   var LTP = Math.round(LT * 1000) / 10 + "%", EXL = "₹" + Math.round(L.ltcgExempt / 1000) / 100 + " lakh";

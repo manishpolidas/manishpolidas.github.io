@@ -69,7 +69,7 @@ def tools(ui):
         empty="Enter your years of service and the amount to see the result.",
         out_title="Tax on your EPF withdrawal",
         related=["epf-withdrawal-after-five-years", "epf-and-vpf", "employer-pf-contribution"],
-        assume=f"TDS at {row['rate']:.0%} when the payout is above ₹{row['thr']:,} ({row['np']:.0%} without PAN), as in the "
+        assume=f"TDS at {row['rate']:.0%} when the payout is ₹{row['thr']:,} or more ({row['np']:.0%} without PAN; section 392(7) of the Income-tax Act, 2025), as in the "
                "TDS rate finder. The split of the taxable part is as usually applied; check with a CA. Tax is a rough estimate "
                "for the year, not a recalculation of earlier years.",
         sections=[
@@ -81,7 +81,7 @@ def tools(ui):
                 ("Otherwise, the taxable parts", "As usually applied: the employer's share and its interest are taxed as salary; your own "
                  "share is taxed only to the extent you claimed 80C on it; interest on your own share is taxed as other income. "
                  "This split is not confirmed here: check with a CA."),
-                ("TDS", f"The EPFO cuts TDS of {row['rate']:.0%} on the whole payout when it is above ₹{row['thr']:,}, and "
+                ("TDS", f"The EPFO cuts TDS of {row['rate']:.0%} on the whole payout when it is ₹{row['thr']:,} or more (section 392(7)), and "
                  f"{row['np']:.0%} if your PAN is not on record. Form 121 (earlier 15G or 15H) stops it if your tax for the year is nil."),
             ])),
             ("What to check", ui.bullets([
@@ -97,7 +97,7 @@ def tools(ui):
             ("Questions", ui.faq([
                 ("Is PF withdrawal after five years taxed?", "No. After five years of continuous service, counting transferred accounts, "
                  "the whole balance is tax-free in both regimes."),
-                ("Is TDS cut on a small withdrawal?", f"Not when the payout is ₹{row['thr']:,} or less. The taxable part is still "
+                ("Is TDS cut on a small withdrawal?", f"Not when the payout is less than ₹{row['thr']:,}. The taxable part is still "
                  "taxable and belongs in your return."),
                 ("What if my PAN is not linked?", f"TDS is cut at {row['np']:.0%} instead of {row['rate']:.0%}. Link your PAN to your UAN before you claim."),
                 ("Is my data sent anywhere?", "No. The sums run in your browser; nothing is uploaded."),

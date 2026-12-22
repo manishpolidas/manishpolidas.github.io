@@ -29,7 +29,7 @@
         rows.push([String(age0 + t), Math.round(c), Math.round(B - b0 - c), Math.round(B), t + 1 >= AFTER ? Math.floor(put * WD) : ""]);
       }
       var P = B, gain = P - bal - put, at60 = P * Math.pow(1 + rate, 42);
-      var smallP = P < SMALL, lump = smallP ? P : P * (D.lump_max || 0.8), ann = v._given.ann ? v.ann / 100 : 0.06;
+      var smallP = P <= SMALL, lump = smallP ? P : P * (D.lump_max || 0.8), ann = v._given.ann ? v.ann / 100 : 0.06;
       var pen = (P - lump) * ann / 12;
 
       // Tax: 80CCD(1B) in the old regime, one ₹50,000 shared with the parent's own NPS.
@@ -46,8 +46,8 @@
       else if (tax && rg === "new") hint = "<b>No deduction in the new regime.</b> Contributions to NPS Vatsalya count only in the old regime, within the ₹50,000 under 80CCD(1B).";
       else if (tax && !tax.room) hint = "<b>No more tax to save.</b> Your own NPS already uses the full ₹50,000 under 80CCD(1B), which Vatsalya shares.";
       else if (tax && amt > tax.room) hint = "<b>Only " + T.money(tax.room) + " counts.</b> The ₹50,000 under 80CCD(1B) is shared with your own NPS" + (tax.used ? ", which uses " + T.money(tax.used) : "") + ".";
-      else if (!smallP) hint = "<b>₹8 lakh or more at 18.</b> To exit then, at least 20% must buy an annuity; or your child can carry on in NPS and let it grow.";
-      else hint = "<b>Under ₹8 lakh at 18.</b> If your child exits then, all of it can come out as a lump sum.";
+      else if (!smallP) hint = "<b>Over ₹8 lakh at 18.</b> To exit then, at least 20% must buy an annuity; or your child can carry on in NPS and let it grow.";
+      else hint = "<b>₹8 lakh or less at 18.</b> If your child exits then, all of it can come out as a lump sum.";
 
       var work = [
         ["Years to 18", "Your child is " + age0 + " now", n + " years"],
@@ -56,7 +56,7 @@
         bal ? ["Balance now", "Grows " + n + " years", bal] : null,
         ["Growth", "", Math.round(gain)],
         ["At 18", "", Math.round(P)],
-        ["If your child exits at 18", smallP ? "Under ₹8 lakh: all of it can come out" : "Up to 80% as a lump sum; at least 20% buys a pension of about " + T.money(pen) + " a month", Math.round(lump)],
+        ["If your child exits at 18", smallP ? "₹8 lakh or less: all of it can come out" : "Up to 80% as a lump sum; at least 20% buys a pension of about " + T.money(pen) + " a month", Math.round(lump)],
         ["Left alone until 60", "42 more years at " + T.pct(rate, 2) + ", with nothing more put in; in rupees of that time, before inflation", Math.round(at60)]
       ].filter(Boolean);
       if (tax) work.push(["Tax saved this year", rg === "old" ? "Old regime: your own NPS uses " + T.money(tax.used) + " of the ₹50,000 under 80CCD(1B), leaving " + T.money(tax.room) +
@@ -68,7 +68,7 @@
           ". Left alone until 60, it could be " + big(Math.round(at60)) + " before inflation.",
         cmp: [
           { label: "At 18", value: Math.round(P), rows: [["You put in", Math.round(put)], ["Growth", Math.round(gain)]] },
-          { label: "Exit at 18: lump sum", value: Math.round(lump), rows: smallP ? [["Under ₹8 lakh", "All of it"]] : [["Buys a pension of", Math.round(pen)], ["a month, for life", ""]] },
+          { label: "Exit at 18: lump sum", value: Math.round(lump), rows: smallP ? [["₹8 lakh or less", "All of it"]] : [["Buys a pension of", Math.round(pen)], ["a month, for life", ""]] },
           { label: "Left until 60", value: Math.round(at60), win: true, rows: [["No more money in", ""]] }
         ],
         rows: tax ? [["Your own NPS under 80CCD(1B)", tax.used], ["Room left for Vatsalya", tax.room], ["Tax saved this year, " + rg + " regime", tax.saved]] : null,

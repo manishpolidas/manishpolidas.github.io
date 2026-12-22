@@ -225,8 +225,8 @@ def tools(ui):
            + seg("freq", "How you pay", [("m", "Monthly"), ("q", "Quarterly"), ("h", "Half-yearly")])
            + chk("taxpayer", "I am, or have ever been, an income-tax payer", "Not allowed to join from 1 October 2022")
            + chk("member", "I already have an APY account", "Joined before 1 October 2022"))
-        + opt("The tax you save", tax_block("80CCD(1) works only in the old regime")
-              + fld("c80", "Other 80C and 80CCD(1) you already claim", "Within ₹1.5 lakh in all", "0"), small="Optional, old regime")
+        + opt("The tax you save", tax_block("80CCD works only in the old regime")
+              + fld("c80", "Other 80C and 80CCD(1) you already claim", "Within ₹1.5 lakh in all. APY goes under 80CCD(1B) first", "0"), small="Optional, old regime")
     )
     apy = dict(
         slug="atal-pension-yojana-calculator", group="schemes", also=["money"], order=80,
@@ -261,7 +261,9 @@ def tools(ui):
                 ["Income-tax payers", "From 1 October 2022, anyone who is or has been an income-tax payer cannot join. Those who joined before that date can continue."],
                 ["Government co-contribution", "50% of your contribution up to ₹1,000 a year was available only for people who joined by 31 December 2015, for five years. It no longer applies to new joiners."],
             ])),
-            ("Tax", "<p>Your contribution can be deducted under section 80CCD(1), within the overall ₹1.5 lakh limit shared with 80C, in the old regime. "
+            ("Tax", "<p>APY is a pension scheme notified under section 80CCD, so in the old regime your contribution is deducted as your own NPS is: "
+                    "up to ₹50,000 a year under section 80CCD(1B), on top of the ₹1.5 lakh limit, and anything above that under section 80CCD(1), inside the ₹1.5 lakh limit shared with 80C. "
+                    "The ₹50,000 is shared with your own NPS and NPS Vatsalya. "
                     "It is not deducted in the new regime. Anyone who pays income tax can’t join now, so the deduction matters mainly to people who joined before 1 October 2022. "
                     "The pension itself is taxed as income when you receive it. The corpus returned to the nominee is the nominee’s money, not income that year.</p>"),
             ("The monthly contribution chart", "<p class=\"smore-note\">PFRDA’s indicative monthly contribution chart, in rupees a month. Joining age, years of contribution, "

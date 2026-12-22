@@ -1,0 +1,421 @@
+{
+ "page": "cash-rules-checker/",
+ "fn": "cash-rules-checker",
+ "tol": 0,
+ "cases": [
+  {
+   "name": "Take ₹19,999 cash from a friend, nothing unpaid: 19,999 < 20,000, allowed (185(1))",
+   "in": {
+    "kind": "take",
+    "mode": "cash",
+    "party": "other",
+    "amt": 19999
+   },
+   "expect": {
+    "n.ok": 1,
+    "n.tot": 19999,
+    "n.lim": 20000,
+    "verdict": "~allowed"
+   }
+  },
+  {
+   "name": "Take ₹20,000 cash from a friend: 20,000 is '₹20000 or more', not allowed (185(1)(i))",
+   "in": {
+    "kind": "take",
+    "mode": "cash",
+    "party": "other",
+    "amt": 20000
+   },
+   "expect": {
+    "n.ok": 0,
+    "n.hit": 1,
+    "verdict": "~not allowed",
+    "html": "~section 450"
+   }
+  },
+  {
+   "name": "Aggregation: ₹15,000 still unpaid from a relative + new ₹6,000 cash = 21,000 ≥ 20,000, not allowed (185(1)(iii))",
+   "in": {
+    "kind": "take",
+    "mode": "cash",
+    "party": "rel",
+    "amt": 6000,
+    "unpaid": 15000
+   },
+   "expect": {
+    "n.ok": 0,
+    "n.tot": 21000,
+    "sub": "~21,000"
+   }
+  },
+  {
+   "name": "Aggregation just under: ₹13,999 unpaid + ₹6,000 = 19,999, allowed",
+   "in": {
+    "kind": "take",
+    "mode": "cash",
+    "party": "rel",
+    "amt": 6000,
+    "unpaid": 13999
+   },
+   "expect": {
+    "n.ok": 1,
+    "n.tot": 19999
+   }
+  },
+  {
+   "name": "Earlier unpaid ₹20,000 alone: even a ₹1,000 cash loan is not allowed (185(1)(ii))",
+   "in": {
+    "kind": "take",
+    "mode": "cash",
+    "party": "other",
+    "amt": 1000,
+    "unpaid": 20000
+   },
+   "expect": {
+    "n.ok": 0,
+    "sub": "~no new cash loan"
+   }
+  },
+  {
+   "name": "Exempt: ₹5,00,000 cash loan from a bank, outside 185 (185(2)(b))",
+   "in": {
+    "kind": "take",
+    "mode": "cash",
+    "party": "bank",
+    "amt": 500000
+   },
+   "expect": {
+    "n.ok": 1,
+    "sub": "~185(2)"
+   }
+  },
+  {
+   "name": "Exempt: ₹1,00,000 from the Government (185(2)(a))",
+   "in": {
+    "kind": "take",
+    "mode": "cash",
+    "party": "govt",
+    "amt": 100000
+   },
+   "expect": {
+    "n.ok": 1
+   }
+  },
+  {
+   "name": "Exempt: ₹1,00,000 from a Government company (185(2)(d))",
+   "in": {
+    "kind": "take",
+    "mode": "cash",
+    "party": "corp",
+    "amt": 100000
+   },
+   "expect": {
+    "n.ok": 1
+   }
+  },
+  {
+   "name": "Both have only farm income: ₹50,000 cash from a friend allowed (185(3))",
+   "in": {
+    "kind": "take",
+    "mode": "cash",
+    "party": "other",
+    "amt": 50000,
+    "agri": true
+   },
+   "expect": {
+    "n.ok": 1,
+    "sub": "~185(3)"
+   }
+  },
+  {
+   "name": "Through a bank: ₹5,00,000 by NEFT from a friend, allowed",
+   "in": {
+    "kind": "take",
+    "mode": "bank",
+    "party": "other",
+    "amt": 500000
+   },
+   "expect": {
+    "n.ok": 1
+   }
+  },
+  {
+   "name": "Primary agricultural credit society, member: ₹1,99,999 cash under the ₹2 lakh limit of 185(4)(b), allowed",
+   "in": {
+    "kind": "take",
+    "mode": "cash",
+    "party": "pacs",
+    "mem": true,
+    "amt": 199999
+   },
+   "expect": {
+    "n.ok": 1,
+    "n.lim": 200000
+   }
+  },
+  {
+   "name": "Primary agricultural credit society, member: ₹2,00,000 cash, not allowed (185(4))",
+   "in": {
+    "kind": "take",
+    "mode": "cash",
+    "party": "pacs",
+    "mem": true,
+    "amt": 200000
+   },
+   "expect": {
+    "n.ok": 0,
+    "n.lim": 200000
+   }
+  },
+  {
+   "name": "Primary agricultural credit society, not a member: limit stays ₹20,000, ₹25,000 not allowed",
+   "in": {
+    "kind": "take",
+    "mode": "cash",
+    "party": "pacs",
+    "amt": 25000
+   },
+   "expect": {
+    "n.ok": 0,
+    "n.lim": 20000
+   }
+  },
+  {
+   "name": "Receive ₹1,99,999 cash in one day: under ₹2 lakh, allowed (186(1)(a))",
+   "in": {
+    "kind": "recv",
+    "mode": "cash",
+    "party": "other",
+    "amt_1": 199999,
+    "d_1": "2027-01-10"
+   },
+   "expect": {
+    "n.ok": 1,
+    "n.maxDay": 199999
+   }
+  },
+  {
+   "name": "Receive ₹2,00,000 cash in one day: 'two lakh or more', not allowed (186(1)(a))",
+   "in": {
+    "kind": "recv",
+    "mode": "cash",
+    "party": "other",
+    "amt_1": 200000,
+    "d_1": "2027-01-10"
+   },
+   "expect": {
+    "n.ok": 0,
+    "n.a": 1,
+    "sub": "~186(1)(a)"
+   }
+  },
+  {
+   "name": "Two payments the same day ₹1,00,000 + ₹1,00,000 = 2,00,000 from one person in a day, not allowed (186(1)(a))",
+   "in": {
+    "kind": "recv",
+    "mode": "cash",
+    "party": "other",
+    "amt_1": 100000,
+    "d_1": "2027-01-10",
+    "amt_2": 100000,
+    "d_2": "2027-01-10"
+   },
+   "expect": {
+    "n.ok": 0,
+    "n.maxDay": 200000,
+    "n.a": 1
+   }
+  },
+  {
+   "name": "Wedding: ₹1,00,000 on 10 Feb and ₹1,50,000 on 12 Feb from one relative, one occasion ticked: 2,50,000 ≥ 2L for one event, not allowed (186(1)(c)); no single day reaches 2L",
+   "in": {
+    "kind": "recv",
+    "mode": "cash",
+    "party": "rel",
+    "amt_1": 100000,
+    "d_1": "2027-02-10",
+    "amt_2": 150000,
+    "d_2": "2027-02-12",
+    "event": true
+   },
+   "expect": {
+    "n.ok": 0,
+    "n.c": 1,
+    "n.a": 0,
+    "n.tot": 250000,
+    "n.maxDay": 150000,
+    "sub": "~one event"
+   }
+  },
+  {
+   "name": "Same two payments, not one event or transaction: each day under 2L, allowed, with a note to tick if they belong together",
+   "in": {
+    "kind": "recv",
+    "mode": "cash",
+    "party": "other",
+    "amt_1": 100000,
+    "d_1": "2027-02-10",
+    "amt_2": 150000,
+    "d_2": "2027-02-12"
+   },
+   "expect": {
+    "n.ok": 1,
+    "n.tot": 250000,
+    "notes.0": "~tick that box"
+   }
+  },
+  {
+   "name": "Car sold for ₹2,10,000 paid ₹1,20,000 on 1 March and ₹90,000 on 3 March, one transaction: not allowed (186(1)(b))",
+   "in": {
+    "kind": "recv",
+    "mode": "cash",
+    "party": "other",
+    "amt_1": 120000,
+    "d_1": "2027-03-01",
+    "amt_2": 90000,
+    "d_2": "2027-03-03",
+    "one": true
+   },
+   "expect": {
+    "n.ok": 0,
+    "n.b": 1,
+    "n.a": 0
+   }
+  },
+  {
+   "name": "Receive ₹3,00,000 by UPI and NEFT: through a bank, allowed",
+   "in": {
+    "kind": "recv",
+    "mode": "bank",
+    "party": "other",
+    "amt_1": 300000,
+    "d_1": "2027-01-10"
+   },
+   "expect": {
+    "n.ok": 1
+   }
+  },
+  {
+   "name": "Interest counts: ₹18,000 loan + ₹2,500 interest = 20,500 ≥ 20,000, cash repayment not allowed (188(1)(A))",
+   "in": {
+    "kind": "repay",
+    "mode": "cash",
+    "party": "other",
+    "loan": 18000,
+    "intr": 2500
+   },
+   "expect": {
+    "n.ok": 0,
+    "n.A": 20500,
+    "html": "~section 453"
+   }
+  },
+  {
+   "name": "Interest counts, just under: ₹18,000 + ₹1,999 = 19,999, allowed",
+   "in": {
+    "kind": "repay",
+    "mode": "cash",
+    "party": "other",
+    "loan": 18000,
+    "intr": 1999
+   },
+   "expect": {
+    "n.ok": 1,
+    "n.A": 19999
+   }
+  },
+  {
+   "name": "Aggregate held: ₹10,000 loan, no interest, ₹15,000 other loans from the same person = 25,000, not allowed (188(1)(B))",
+   "in": {
+    "kind": "repay",
+    "mode": "cash",
+    "party": "other",
+    "loan": 10000,
+    "others": 15000
+   },
+   "expect": {
+    "n.ok": 0,
+    "n.A": 10000,
+    "n.B": 25000
+   }
+  },
+  {
+   "name": "Repay a bank loan ₹50,000 in cash: outside 188 (188(3)(b)), allowed",
+   "in": {
+    "kind": "repay",
+    "mode": "cash",
+    "party": "bank",
+    "loan": 50000
+   },
+   "expect": {
+    "n.ok": 1,
+    "sub": "~188(3)"
+   }
+  },
+  {
+   "name": "Primary agricultural credit society member repays ₹1,90,000 + ₹10,000 interest = 2,00,000: not allowed at the ₹2 lakh limit (188(4)(b))",
+   "in": {
+    "kind": "repay",
+    "mode": "cash",
+    "party": "pacs",
+    "mem": true,
+    "loan": 190000,
+    "intr": 10000
+   },
+   "expect": {
+    "n.ok": 0,
+    "n.lim": 200000,
+    "n.A": 200000
+   }
+  },
+  {
+   "name": "Same member repays ₹1,89,999 + ₹10,000 = 1,99,999: allowed",
+   "in": {
+    "kind": "repay",
+    "mode": "cash",
+    "party": "pacs",
+    "mem": true,
+    "loan": 189999,
+    "intr": 10000
+   },
+   "expect": {
+    "n.ok": 1
+   }
+  },
+  {
+   "name": "Farm income gives no exception on repaying: ₹25,000 to a friend in cash, not allowed",
+   "in": {
+    "kind": "repay",
+    "mode": "cash",
+    "party": "other",
+    "loan": 25000,
+    "agri": true
+   },
+   "expect": {
+    "n.ok": 0,
+    "notes.0": "~section 188 has none"
+   }
+  },
+  {
+   "name": "Repay by account payee cheque ₹1,00,000: allowed",
+   "in": {
+    "kind": "repay",
+    "mode": "bank",
+    "party": "other",
+    "loan": 100000
+   },
+   "expect": {
+    "n.ok": 1
+   }
+  },
+  {
+   "name": "Nothing entered: empty",
+   "in": {
+    "kind": "take"
+   },
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

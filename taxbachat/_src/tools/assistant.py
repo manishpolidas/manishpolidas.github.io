@@ -44,6 +44,7 @@ PAGES = {
     "deadlines/": "Every deadline", "new-for-2026-27/": "What is new for 2026-27", "calendar/": "Tax calendar 2026-27",
     "all/": "Every tax break", "chit-fund-tax-guide/": "Chit fund tax guide",
     "chit-fund-safety-checklist/": "Chit fund safety checklist",
+    "before-31-march-checklist/": "Before 31 March: a checklist by situation",
 }
 
 SRC = {
@@ -207,7 +208,7 @@ Q("slabs-other-year", "regime", "What were the income tax slabs for an earlier y
   "The slabs and sums on this site are for tax year 2026-27. Earlier years used different slabs and limits, and “AY 2026-27” means the "
   "assessment year for income earned in FY 2025-26, the year before. The year-comparison tool shows the years side by side; check the "
   "official published rates for the exact year you need.",
-  br=["rebate-87a-new-regime"], tl=["tax-by-year-comparison", "income-tax-slab-calculator"],
+  br=["rebate-87a-new-regime"], tl=["tax-by-year-comparison", "tax-year-converter", "income-tax-slab-calculator"],
   alt=["tax slab 2025-26", "slab rates for ay 2026-27", "old year tax slabs", "previous year tax slab"], kw="slab earlier previous year ay", s=["itd"])
 Q("cess", "regime", "What is the 4% cess on income tax?",
   "Health and education cess is 4% of your income tax (plus any surcharge), in both regimes. It is added after the slab tax and the 87A "
@@ -344,7 +345,9 @@ Q("before-march", "salary", "What should I do before 31 March?",
   "long-term gains tax-free, book losses to offset gains, and pay the last advance tax instalment by 15 March. Employers often "
   "want proofs earlier, in January to March.",
   br=["section-80c", "harvest-long-term-gains", "tax-loss-harvesting", "advance-tax-by-15-march", "nps-extra-50000"],
-  tl=["march-tax-saver"], pg=["deadlines/"], alt=["year end tax planning", "march tax saving", "last date for tax saving investment", "31 march deadline"],
+  tl=["march-tax-saver", "ppf-ssy-keep-alive-checker"], pg=["before-31-march-checklist/", "deadlines/"],
+  alt=["year end tax planning", "march tax saving", "last date for tax saving investment", "31 march deadline",
+       "31 march se pehle kya karna hai", "before 31 march checklist", "year end tax checklist", "march ending tax kaam"],
   kw="march year end deadline planning", s=["itd"])
 
 # ---- deductions and savings
@@ -355,6 +358,24 @@ Q("march-gap", "salary", "How much of 80C, 80D and NPS is left to fill before 31
   br=["section-80c", "health-insurance-80d"], tl=["march-tax-saver"],
   alt=["last minute tax saving", "room left in 80c", "is it worth investing before 31 march", "unused 80c limit"],
   kw="last minute gap room unused", s=["itd"])
+Q("tds-rest", "salary", "How much TDS will my employer deduct till March, and why did it jump?",
+  "Each month payroll works out the tax for the whole year, takes off the TDS already deducted and divides the rest by the months left "
+  "to March. It often jumps in January because proofs were not accepted, a bonus was paid or the regime changed: the tax for the year "
+  "went up and fewer months are left. If the TDS so far is already more than the year’s tax, the extra comes back as a refund when you file.",
+  br=["claim-what-your-employer-missed", "claim-a-tds-refund"], tl=["tds-rest-of-year-calculator", "march-tax-saver"],
+  alt=["tds jump in january", "salary tds increased in january", "tds kyu badh gaya", "remaining tds till march",
+       "monthly tds on salary", "how much tds will be deducted from salary", "january salary me zyada tax kata",
+       "tds rest of year", "payslip tds february march"],
+  kw="tds salary payslip january february march monthly remaining jump payroll", s=["itd"])
+Q("ay-fy", "filing", "What is the difference between tax year, financial year and assessment year?",
+  "Under the 1961 Act, income of one financial year (the previous year) was taxed in the next one, the assessment year: income of 2025-26 "
+  "has assessment year 2026-27. The Income-tax Act, 2025 replaces both with the tax year, the financial year you earn the income in, so "
+  "tax year 2026-27 is income earned from 1 April 2026 to 31 March 2027 and has no assessment year. Years before 2026-27 keep the old "
+  "label and the 1961 Act.",
+  br=["belated-return-2025-26", "updated-return"], tl=["tax-year-converter"], pg=["new-for-2026-27/"],
+  alt=["ay vs fy", "assessment year kya hai", "what is assessment year", "fy and ay difference", "is tax year 2026-27 same as ay 2026-27",
+       "which assessment year", "previous year meaning", "tax year meaning", "ay fy samajh nahi aata"],
+  kw="assessment year financial year previous year tax year ay fy", s=["itd"])
 Q("investment-proofs", "salary", "My employer wants investment proofs. What if I miss the date?",
   "In January and February most employers ask for proofs of what you declared; your employer sets the date. For HRA: rent receipts "
   "or an agreement with bank records, and the landlord’s PAN when rent is more than ₹1 lakh a year. Anything unproven is taxed in the "
@@ -444,8 +465,10 @@ Q("donations", "deductions", "How are donations deducted under 80G?",
   "Money given to a registered political party or electoral trust comes off in full in the old regime if not paid in cash (80GGC); with "
   "no business income, donations to approved research bodies also come off in full (80GGA).",
   br=["donations-80g", "relief-funds-80g", "political-donations-80ggc", "research-and-rural-development-80gga"],
+  tl=["donation-deduction-calculator"],
   alt=["80g donation", "donation tax benefit", "charity donation deduction", "80ggc", "political party donation", "80gga",
-       "research donation deduction"], kw="80g donation charity", s=["itd"])
+       "research donation deduction", "80g donation kitna deduction", "donation par kitna tax bachega", "how much deduction for donation",
+       "pm cares donation deduction", "donation deduction calculator", "daan par tax chhoot"], kw="80g donation charity daan", s=["itd"])
 Q("80tta", "deductions", "Is savings account interest taxable?",
   "Yes, it is added to your income, but up to ₹10,000 a year of savings interest comes off in the old regime (80TTA), unless you are "
   "a resident aged 60 or more, who get 80TTB’s ₹50,000 on all deposit interest. Fixed deposit interest doesn’t qualify for 80TTA.",
@@ -470,7 +493,8 @@ Q("ppf-ssy-minimum", "deductions", "What is the minimum PPF or Sukanya Samriddhi
   "(Sukanya) until you pay the missed deposits plus a ₹50 fee: ₹50 for each year missed in Sukanya; in PPF the scheme text doesn’t make clear whether it is once or for each year. "
   "The keep-alive checker works it out. A deposit after 5 March earns nothing until April.",
   br=["ppf", "sukanya-samriddhi"], tl=["ppf-ssy-keep-alive-checker", "ppf-calculator", "sukanya-samriddhi-calculator"],
-  alt=["ppf minimum deposit", "ssy minimum deposit", "minimum amount in ppf every year", "ppf minimum kitna dalna hai"],
+  alt=["ppf minimum deposit", "ssy minimum deposit", "minimum amount in ppf every year", "ppf minimum kitna dalna hai",
+       "ppf account band ho gaya", "revive discontinued ppf", "sukanya account default penalty", "ppf inactive kaise chalu kare"],
   kw="minimum discontinued default revive", s=["nsi"])
 Q("scss", "deductions", "What is the tax on SCSS and other senior citizen schemes?",
   "SCSS, for people 60 or over, takes up to ₹30 lakh for five years. Deposits count for 80C in the old regime; the interest is taxable, "
@@ -537,6 +561,17 @@ Q("fo-intraday", "invest", "How are F&O and intraday trades taxed?",
   "gains. High turnover can need a tax audit.",
   br=["set-off-fo-losses", "traders-business-expenses"], tl=["fo-tax-calculator", "intraday-tax-calculator"], alt=["futures and options tax",
   "intraday trading tax", "f&o loss", "options trading tax", "trader tax audit"], kw="fo futures options intraday trader derivative", s=["itd"])
+Q("pomis", "invest", "Is the Post Office Monthly Income Scheme taxable, and how much does it pay?",
+  "It pays interest every month, deposit × rate ÷ 12, for five years, and the deposit comes back at the end. It doesn’t save tax: there "
+  "is no 80C deduction on the deposit, and the interest is fully taxable at your slab rate every year. The post office cuts 10% TDS if "
+  "your interest there is above ₹50,000 a year (₹1 lakh at 60 or over). At 60 or over in the old regime, 80TTB takes up to ₹50,000 "
+  "of the interest off.",
+  br=["deposit-interest-for-seniors-80ttb", "tds-on-interest-for-seniors-above-1-lakh", "form-15g-15h"],
+  tl=["post-office-mis-calculator", "scss-calculator", "deposit-return-calculator"],
+  alt=["mis monthly income kitna milega", "post office mis interest taxable", "pomis tax", "post office monthly income scheme",
+       "post office mis calculator", "monthly income scheme tax", "mis me kitna byaj milega", "pomis joint account limit",
+       "tds on post office interest"],
+  kw="pomis mis post office monthly income scheme payout joint", s=["nsi"])
 Q("fd-tds", "invest", "Is TDS cut on FD interest, and up to what limit?",
   "Banks deduct TDS at 10% on fixed-deposit interest once it crosses a yearly limit at each bank: ₹50,000 for most people and ₹1 lakh "
   "for senior citizens, as we understand the current rules (check with your bank for the figure it applies). Without a PAN the rate is "
@@ -807,7 +842,8 @@ Q("freelancer-tds", "biz", "My clients deduct TDS from my fees. Can it be reduce
 Q("business-expenses", "biz", "What business expenses can I deduct?",
   "If you keep books instead of using presumptive tax, every expense laid out wholly for the business comes off its income: rent, staff, "
   "internet, software, travel and professional fees. Personal spending, fines and penalties never count; presumptive taxpayers claim none.",
-  br=["business-expenses", "depreciation-and-the-180-day-rule", "home-office-costs-for-freelancers"], alt=["business deductions",
+  br=["business-expenses", "depreciation-and-the-180-day-rule", "home-office-costs-for-freelancers"], tl=["business-capex-tax-calculator"],
+  alt=["business deductions",
   "freelancer expenses deduction", "home office expenses"], kw="business expenses deduction depreciation", s=["itd"])
 Q("startup", "biz", "What tax benefits do startups get?",
   "A DPIIT-recognised startup company or LLP incorporated before 1 April 2030 can deduct all its profit for any three straight years "
@@ -821,10 +857,22 @@ Q("msme-45", "biz", "Do I have to pay small suppliers within 45 days?",
 Q("cash-limits", "biz", "Can I take, receive or repay money in cash?",
   "Take or repay a loan or property advance of ₹20,000 or more, or receive ₹2 lakh or more, only by bank: cash draws a penalty equal to "
   "the amount. A business cost paid over ₹10,000 in cash in a day isn’t deductible.",
-  br=["cash-payment-limits"], tl=["cash-rules-checker"],
+  br=["cash-payment-limits"], tl=["cash-rules-checker", "family-loan-note-generator"],
   alt=["269ss", "269st", "269t", "40a(3)", "cash loan limit", "cash receipt limit 2 lakh", "cash payment limit 10000",
-       "cash expense disallowed", "property advance in cash", "repay loan in cash", "cash loan from a friend"],
+       "cash expense disallowed", "property advance in cash", "repay loan in cash", "cash loan from a friend",
+       "cash mein kitna le sakte hain", "2 lakh se zyada cash", "cash me loan wapas kar sakte hain"],
   kw="cash loan deposit advance receive repay 20000 2 lakh 10000 penalty 185 186 188 269ss 269st 269t 40a(3)", s=["itd"])
+Q("family-loan", "family", "Can I lend money to or borrow from family, and in cash?",
+  "Yes, and a family loan can be interest-free. Taking a loan of ₹20,000 or more in cash is not allowed, nor is repaying one in cash "
+  "when it is ₹20,000 or more with interest; there is no exception for relatives, and the penalty can equal the amount. Interest the "
+  "lender receives is their income. Interest on a family loan for a home can come off like bank-loan interest in the old regime, with "
+  "the lender’s certificate. Bank records count most; a signed note helps.",
+  br=["cash-payment-limits", "loan-from-family-for-a-home", "gifts-from-relatives"],
+  tl=["family-loan-note-generator", "cash-rules-checker"],
+  alt=["family se loan liya cash mein", "loan from parents", "loan from relative tax", "loan agreement with family",
+       "interest free loan from father", "loan to brother", "parents se loan liya", "family loan note", "friendly loan agreement",
+       "bhai ko udhaar diya", "can i take loan from my brother in cash"],
+  kw="family loan lend borrow relative parents brother interest-free udhaar note agreement", s=["itd"])
 
 # ---- family
 Q("clubbing", "family", "Does my spouse’s income get added to mine?",
@@ -998,15 +1046,15 @@ Q("posting-allowances", "salary", "Are field-area, remote-area, underground or r
   "for Siachen; remote-area allowances up to ₹7,000, ₹4,500 or ₹1,500 a month by place; underground allowance for miners up to 15% of "
   "basic pay; and 70% of a running allowance for transport staff, up to ₹25,000 a month. Anything above the limit is salary.",
   br=["armed-forces-field-and-high-altitude-allowances", "remote-area-allowance", "underground-allowance-for-miners",
-      "running-allowance-for-transport-staff"],
-  alt=["siachen allowance tax", "high altitude allowance exemption", "field area allowance", "remote area allowance", "army allowance tax free",
+      "running-allowance-for-transport-staff"], tl=["special-allowances-calculator"],
+  alt=["special allowance tax free kitna", "tough location allowance", "special allowances calculator", "siachen allowance tax", "high altitude allowance exemption", "field area allowance", "remote area allowance", "army allowance tax free",
        "underground allowance", "running allowance railway", "loco pilot running allowance"],
   kw="field area high altitude island siachen remote tough location underground mine miner running transport railway army forces", s=["itd"])
 Q("work-expense-allowances", "salary", "Are research, helper, MP and MLA allowances tax-free?",
   "In the old regime only. An academic, research and training allowance for teachers and researchers, and a helper allowance for "
   "official work, are tax-free to the extent you spend them on that. The daily allowance of MPs and MLAs, and their constituency "
   "allowances, are tax-free too.",
-  br=["academic-and-research-allowance", "helper-allowance", "mp-and-mla-allowances"],
+  br=["academic-and-research-allowance", "helper-allowance", "mp-and-mla-allowances"], tl=["special-allowances-calculator"],
   alt=["research allowance taxable", "book allowance tax", "academic allowance exemption", "helper allowance", "mp salary tax",
        "mla allowance tax", "constituency allowance"], kw="academic research book teacher professor helper mp mla constituency legislator", s=["itd"])
 Q("employer-devices-schooling", "salary", "Is a laptop, my child’s schooling or hospital treatment from my employer taxed?",
@@ -1021,9 +1069,11 @@ Q("huf-firm-share", "family", "Is money from my HUF or my share of a firm’s pr
   "No, in either regime. What a member receives out of an HUF’s income isn’t taxed, as the HUF pays tax on it. A partner’s share of "
   "firm profit isn’t taxed again either. The firm, taxed at 30%, deducts working partners’ pay and up to 12% simple interest on capital "
   "if the deed allows; partners pay tax on those at their own slab rates.",
-  br=["money-from-your-huf", "partners-share-of-firm-profit", "partner-salary-and-interest-from-a-firm"], tl=["huf-tax-calculator"],
+  br=["money-from-your-huf", "partners-share-of-firm-profit", "partner-salary-and-interest-from-a-firm"],
+  tl=["partner-remuneration-calculator", "huf-tax-calculator"],
   alt=["huf money taxable for member", "partner share of profit taxable", "partnership firm profit share tax", "partner remuneration tax",
-       "interest on partner capital", "40(b)"], kw="huf member partner partnership firm share profit remuneration interest capital deed", s=["itd"])
+       "interest on partner capital", "40(b)", "partner salary limit firm", "how much partner salary can a firm deduct",
+       "partner remuneration limit book profit", "firm partner ko kitna salary de sakti hai", "llp partner remuneration"], kw="huf member partner partnership firm share profit remuneration interest capital deed", s=["itd"])
 Q("business-timing", "biz", "Can I deduct unpaid bills, bad debts or setting-up costs?",
   "Taxes, the employer’s PF, staff bonus and bank interest count for 2026-27 if paid by your return’s due date (43B). A debt already counted "
   "as income comes off in the year you write it off as irrecoverable. Costs of setting up, extending or adding a unit, such as project "
@@ -1036,7 +1086,10 @@ Q("research-machinery", "biz", "What deductions are there for research or new ma
   "both regimes. In the old regime, donations to approved research bodies come off business income in full, and manufacturers write off an "
   "extra 20% of new plant and machinery in the year it is put to use.",
   br=["in-house-scientific-research", "business-donations-for-research", "additional-depreciation-on-new-machinery"],
-  alt=["r&d deduction", "scientific research deduction", "35(1)", "additional depreciation", "32(1)(iia)", "research donation business"],
+  tl=["business-capex-tax-calculator"],
+  alt=["r&d deduction", "scientific research deduction", "35(1)", "additional depreciation", "32(1)(iia)", "research donation business",
+       "machinery depreciation tax", "new machinery tax benefit", "plant and machinery depreciation", "machine kharidne par tax bachat",
+       "capital expenditure tax saving business"],
   kw="research r&d scientific equipment donation university machinery plant manufacturer additional depreciation", s=["itd"])
 Q("plantations", "biz", "How are tea, coffee and rubber growers taxed?",
   "If you grow and process your own, only part of the income is business income: 40% for tea, 25% for coffee grown and cured (40% if also "

@@ -817,6 +817,118 @@
   {
    "name": "Round 58 guides: refund status still goes to refund",
    "eval": "A(\"How do I get my income tax refund and check its status?\",{\"intent\": \"qa\", \"qa\": \"refund\"})"
+  },
+  {
+   "name": "Round 59 Ask links: donations → donation-deduction-calculator, 80G donation kitna deduction",
+   "eval": "(function(){var a=A(\"80G donation kitna deduction\",{\"intent\": \"qa\", \"qa\": \"donations\"});if(a!==true)return a;return TB.ask.qa(TB.ask.answer(\"80G donation kitna deduction\").qa.id).tl.indexOf(\"donation-deduction-calculator\")>=0||\"80G donation kitna deduction: donation-deduction-calculator not linked\"})()"
+  },
+  {
+   "name": "Round 59 Ask links: donations → donation-deduction-calculator, How much deduction do I get for a donation to PM CARES?",
+   "eval": "(function(){var a=A(\"How much deduction do I get for a donation to PM CARES?\",{\"intent\": \"qa\", \"qa\": \"donations\"});if(a!==true)return a;return TB.ask.qa(TB.ask.answer(\"How much deduction do I get for a donation to PM CARES?\").qa.id).tl.indexOf(\"donation-deduction-calculator\")>=0||\"How much deduction do I get for a donation to PM CARES?: donation-deduction-calculator not linked\"})()"
+  },
+  {
+   "name": "Round 59 Ask links: posting-allowances → special-allowances-calculator, special allowance tax free kitna",
+   "eval": "(function(){var a=A(\"special allowance tax free kitna\",{\"intent\": \"qa\", \"qa\": \"posting-allowances\"});if(a!==true)return a;return TB.ask.qa(TB.ask.answer(\"special allowance tax free kitna\").qa.id).tl.indexOf(\"special-allowances-calculator\")>=0||\"special allowance tax free kitna: special-allowances-calculator not linked\"})()"
+  },
+  {
+   "name": "Round 59 Ask links: posting-allowances → special-allowances-calculator, Is the Siachen allowance tax-free?",
+   "eval": "(function(){var a=A(\"Is the Siachen allowance tax-free?\",{\"intent\": \"qa\", \"qa\": \"posting-allowances\"});if(a!==true)return a;return TB.ask.qa(TB.ask.answer(\"Is the Siachen allowance tax-free?\").qa.id).tl.indexOf(\"special-allowances-calculator\")>=0||\"Is the Siachen allowance tax-free?: special-allowances-calculator not linked\"})()"
+  },
+  {
+   "name": "Round 59 Ask links: pomis → post-office-mis-calculator, MIS monthly income kitna milega",
+   "eval": "(function(){var a=A(\"MIS monthly income kitna milega\",{\"intent\": \"qa\", \"qa\": \"pomis\"});if(a!==true)return a;return TB.ask.qa(TB.ask.answer(\"MIS monthly income kitna milega\").qa.id).tl.indexOf(\"post-office-mis-calculator\")>=0||\"MIS monthly income kitna milega: post-office-mis-calculator not linked\"})()"
+  },
+  {
+   "name": "Round 59 Ask links: pomis → post-office-mis-calculator, Is post office monthly income scheme interest taxable?",
+   "eval": "(function(){var a=A(\"Is post office monthly income scheme interest taxable?\",{\"intent\": \"qa\", \"qa\": \"pomis\"});if(a!==true)return a;return TB.ask.qa(TB.ask.answer(\"Is post office monthly income scheme interest taxable?\").qa.id).tl.indexOf(\"post-office-mis-calculator\")>=0||\"Is post office monthly income scheme interest taxable?: post-office-mis-calculator not linked\"})()"
+  },
+  {
+   "name": "Round 59 Ask links: pomis → post-office-mis-calculator, pomis joint account limit",
+   "eval": "(function(){var a=A(\"pomis joint account limit\",{\"intent\": \"qa\", \"qa\": \"pomis\"});if(a!==true)return a;return TB.ask.qa(TB.ask.answer(\"pomis joint account limit\").qa.id).tl.indexOf(\"post-office-mis-calculator\")>=0||\"pomis joint account limit: post-office-mis-calculator not linked\"})()"
+  },
+  {
+   "name": "Round 59 Ask links: cash-limits → cash-rules-checker, 2 lakh se zyada cash le sakte hain?",
+   "eval": "(function(){var a=A(\"2 lakh se zyada cash le sakte hain?\",{\"intent\": \"qa\", \"qa\": \"cash-limits\"});if(a!==true)return a;return TB.ask.qa(TB.ask.answer(\"2 lakh se zyada cash le sakte hain?\").qa.id).tl.indexOf(\"cash-rules-checker\")>=0||\"2 lakh se zyada cash le sakte hain?: cash-rules-checker not linked\"})()"
+  },
+  {
+   "name": "Round 59 Ask links: cash-limits → cash-rules-checker, Can I repay a loan in cash?",
+   "eval": "(function(){var a=A(\"Can I repay a loan in cash?\",{\"intent\": \"qa\", \"qa\": \"cash-limits\"});if(a!==true)return a;return TB.ask.qa(TB.ask.answer(\"Can I repay a loan in cash?\").qa.id).tl.indexOf(\"cash-rules-checker\")>=0||\"Can I repay a loan in cash?: cash-rules-checker not linked\"})()"
+  },
+  {
+   "name": "Round 59 Ask links: family-loan → family-loan-note-generator, family se loan liya cash mein",
+   "eval": "(function(){var a=A(\"family se loan liya cash mein\",{\"intent\": \"qa\", \"qa\": \"family-loan\"});if(a!==true)return a;return TB.ask.qa(TB.ask.answer(\"family se loan liya cash mein\").qa.id).tl.indexOf(\"family-loan-note-generator\")>=0||\"family se loan liya cash mein: family-loan-note-generator not linked\"})()"
+  },
+  {
+   "name": "Round 59 Ask links: family-loan → family-loan-note-generator, Can I take an interest free loan from my parents?",
+   "eval": "(function(){var a=A(\"Can I take an interest free loan from my parents?\",{\"intent\": \"qa\", \"qa\": \"family-loan\"});if(a!==true)return a;return TB.ask.qa(TB.ask.answer(\"Can I take an interest free loan from my parents?\").qa.id).tl.indexOf(\"family-loan-note-generator\")>=0||\"Can I take an interest free loan from my parents?: family-loan-note-generator not linked\"})()"
+  },
+  {
+   "name": "Round 59 Ask links: family-loan → family-loan-note-generator, bhai ko udhaar diya",
+   "eval": "(function(){var a=A(\"bhai ko udhaar diya\",{\"intent\": \"qa\", \"qa\": \"family-loan\"});if(a!==true)return a;return TB.ask.qa(TB.ask.answer(\"bhai ko udhaar diya\").qa.id).tl.indexOf(\"family-loan-note-generator\")>=0||\"bhai ko udhaar diya: family-loan-note-generator not linked\"})()"
+  },
+  {
+   "name": "Round 59 Ask links: family-loan → cash-rules-checker, Can I take a loan from my brother in cash?",
+   "eval": "(function(){var a=A(\"Can I take a loan from my brother in cash?\",{\"intent\": \"qa\", \"qa\": \"family-loan\"});if(a!==true)return a;return TB.ask.qa(TB.ask.answer(\"Can I take a loan from my brother in cash?\").qa.id).tl.indexOf(\"cash-rules-checker\")>=0||\"Can I take a loan from my brother in cash?: cash-rules-checker not linked\"})()"
+  },
+  {
+   "name": "Round 59 Ask links: research-machinery → business-capex-tax-calculator, machinery depreciation tax",
+   "eval": "(function(){var a=A(\"machinery depreciation tax\",{\"intent\": \"qa\", \"qa\": \"research-machinery\"});if(a!==true)return a;return TB.ask.qa(TB.ask.answer(\"machinery depreciation tax\").qa.id).tl.indexOf(\"business-capex-tax-calculator\")>=0||\"machinery depreciation tax: business-capex-tax-calculator not linked\"})()"
+  },
+  {
+   "name": "Round 59 Ask links: research-machinery → business-capex-tax-calculator, What tax benefit do I get on new machinery?",
+   "eval": "(function(){var a=A(\"What tax benefit do I get on new machinery?\",{\"intent\": \"qa\", \"qa\": \"research-machinery\"});if(a!==true)return a;return TB.ask.qa(TB.ask.answer(\"What tax benefit do I get on new machinery?\").qa.id).tl.indexOf(\"business-capex-tax-calculator\")>=0||\"What tax benefit do I get on new machinery?: business-capex-tax-calculator not linked\"})()"
+  },
+  {
+   "name": "Round 59 Ask links: huf-firm-share → partner-remuneration-calculator, partner salary limit firm",
+   "eval": "(function(){var a=A(\"partner salary limit firm\",{\"intent\": \"qa\", \"qa\": \"huf-firm-share\"});if(a!==true)return a;return TB.ask.qa(TB.ask.answer(\"partner salary limit firm\").qa.id).tl.indexOf(\"partner-remuneration-calculator\")>=0||\"partner salary limit firm: partner-remuneration-calculator not linked\"})()"
+  },
+  {
+   "name": "Round 59 Ask links: huf-firm-share → partner-remuneration-calculator, How much partner salary can a firm deduct?",
+   "eval": "(function(){var a=A(\"How much partner salary can a firm deduct?\",{\"intent\": \"qa\", \"qa\": \"huf-firm-share\"});if(a!==true)return a;return TB.ask.qa(TB.ask.answer(\"How much partner salary can a firm deduct?\").qa.id).tl.indexOf(\"partner-remuneration-calculator\")>=0||\"How much partner salary can a firm deduct?: partner-remuneration-calculator not linked\"})()"
+  },
+  {
+   "name": "Round 59 Ask links: tds-rest → tds-rest-of-year-calculator, Why did my TDS jump in January?",
+   "eval": "(function(){var a=A(\"Why did my TDS jump in January?\",{\"intent\": \"qa\", \"qa\": \"tds-rest\"});if(a!==true)return a;return TB.ask.qa(TB.ask.answer(\"Why did my TDS jump in January?\").qa.id).tl.indexOf(\"tds-rest-of-year-calculator\")>=0||\"Why did my TDS jump in January?: tds-rest-of-year-calculator not linked\"})()"
+  },
+  {
+   "name": "Round 59 Ask links: tds-rest → tds-rest-of-year-calculator, How much TDS will be deducted from salary till March?",
+   "eval": "(function(){var a=A(\"How much TDS will be deducted from salary till March?\",{\"intent\": \"qa\", \"qa\": \"tds-rest\"});if(a!==true)return a;return TB.ask.qa(TB.ask.answer(\"How much TDS will be deducted from salary till March?\").qa.id).tl.indexOf(\"tds-rest-of-year-calculator\")>=0||\"How much TDS will be deducted from salary till March?: tds-rest-of-year-calculator not linked\"})()"
+  },
+  {
+   "name": "Round 59 Ask links: tds-rest → tds-rest-of-year-calculator, tds kyu badh gaya",
+   "eval": "(function(){var a=A(\"tds kyu badh gaya\",{\"intent\": \"qa\", \"qa\": \"tds-rest\"});if(a!==true)return a;return TB.ask.qa(TB.ask.answer(\"tds kyu badh gaya\").qa.id).tl.indexOf(\"tds-rest-of-year-calculator\")>=0||\"tds kyu badh gaya: tds-rest-of-year-calculator not linked\"})()"
+  },
+  {
+   "name": "Round 59 Ask links: before-march → before-31-march-checklist page, 31 March se pehle kya karna hai",
+   "eval": "A(\"31 March se pehle kya karna hai\",{\"intent\": \"qa\", \"qa\": \"before-march\"})"
+  },
+  {
+   "name": "Round 59 Ask links: before-march → before-31-march-checklist page, before 31 march checklist",
+   "eval": "A(\"before 31 march checklist\",{\"intent\": \"qa\", \"qa\": \"before-march\"})"
+  },
+  {
+   "name": "Round 59 Ask links: ppf-ssy-minimum → ppf-ssy-keep-alive-checker, ppf account band ho gaya",
+   "eval": "(function(){var a=A(\"ppf account band ho gaya\",{\"intent\": \"qa\", \"qa\": \"ppf-ssy-minimum\"});if(a!==true)return a;return TB.ask.qa(TB.ask.answer(\"ppf account band ho gaya\").qa.id).tl.indexOf(\"ppf-ssy-keep-alive-checker\")>=0||\"ppf account band ho gaya: ppf-ssy-keep-alive-checker not linked\"})()"
+  },
+  {
+   "name": "Round 59 Ask links: ppf-ssy-minimum → ppf-ssy-keep-alive-checker, How do I revive a discontinued PPF account?",
+   "eval": "(function(){var a=A(\"How do I revive a discontinued PPF account?\",{\"intent\": \"qa\", \"qa\": \"ppf-ssy-minimum\"});if(a!==true)return a;return TB.ask.qa(TB.ask.answer(\"How do I revive a discontinued PPF account?\").qa.id).tl.indexOf(\"ppf-ssy-keep-alive-checker\")>=0||\"How do I revive a discontinued PPF account?: ppf-ssy-keep-alive-checker not linked\"})()"
+  },
+  {
+   "name": "Round 59 Ask links: ay-fy → tax-year-converter, AY vs FY",
+   "eval": "(function(){var a=A(\"AY vs FY\",{\"intent\": \"qa\", \"qa\": \"ay-fy\"});if(a!==true)return a;return TB.ask.qa(TB.ask.answer(\"AY vs FY\").qa.id).tl.indexOf(\"tax-year-converter\")>=0||\"AY vs FY: tax-year-converter not linked\"})()"
+  },
+  {
+   "name": "Round 59 Ask links: ay-fy → tax-year-converter, assessment year kya hai",
+   "eval": "(function(){var a=A(\"assessment year kya hai\",{\"intent\": \"qa\", \"qa\": \"ay-fy\"});if(a!==true)return a;return TB.ask.qa(TB.ask.answer(\"assessment year kya hai\").qa.id).tl.indexOf(\"tax-year-converter\")>=0||\"assessment year kya hai: tax-year-converter not linked\"})()"
+  },
+  {
+   "name": "Round 59 Ask links: ay-fy → tax-year-converter, Is tax year 2026-27 the same as AY 2026-27?",
+   "eval": "(function(){var a=A(\"Is tax year 2026-27 the same as AY 2026-27?\",{\"intent\": \"qa\", \"qa\": \"ay-fy\"});if(a!==true)return a;return TB.ask.qa(TB.ask.answer(\"Is tax year 2026-27 the same as AY 2026-27?\").qa.id).tl.indexOf(\"tax-year-converter\")>=0||\"Is tax year 2026-27 the same as AY 2026-27?: tax-year-converter not linked\"})()"
+  },
+  {
+   "name": "Round 59 Ask links: before-march links the 31 March checklist page",
+   "eval": "TB.ask.qa('before-march').pg.indexOf('before-31-march-checklist/')>=0"
   }
  ]
 }

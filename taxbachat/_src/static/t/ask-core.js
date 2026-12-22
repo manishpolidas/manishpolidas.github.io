@@ -309,6 +309,8 @@
     ["d80", /\b80d\b|\bmediclaim\b|\bhealth insurance\b|\bmedical insurance\b|\binsurance premium\b/],
     ["c80", /\b80c\b|\bppf\b|\belss\b|\blic\b|\bepf\b|\bnsc\b|\btuition\b|\btax saving invest/],
     ["ded", /\bdeductions?\b/],
+    ["grat", /\bgratuity\b/],
+    ["leaveenc", /\bleave encash\w*|\bencash\w*/],
     ["gain", /\b(?:gain|gains|profit|profits|sold|sale|munafa|redeem|redeemed|redemption|booked|ltcg|stcg)\b/],
     ["salary", /\b(?:salary|ctc|package|income|earn|earns|earning|earnings|earned|kamata|kamate|kamati|tankhwah|vetan|pay|lpa|wages|pension|taxable)\b/]
   ];
@@ -371,7 +373,7 @@
       amounts.forEach(function (a) { if (!wa && a.start <= wsec.index + wsec[0].indexOf(wsec[1]) + 1 && a.end >= wsec.index + wsec[0].indexOf(wsec[1]) + wsec[1].trim().length) wa = a; });
       if (wa) { wa.role = "salary"; out.salary = wa.yearly; out.salaryRaw = wa; out.fullSec = wsec[2]; }
     }
-    ["rent", "hra", "homeint", "eduint", "nps", "d80", "c80", "ded", "gain", "bonus"].forEach(function (k) {
+    ["rent", "hra", "homeint", "eduint", "nps", "d80", "c80", "ded", "gain", "bonus", "grat", "leaveenc"].forEach(function (k) {
       var a = by(k);
       if (a) out[k] = a.yearly;
     });
@@ -441,13 +443,35 @@
     if (/\b(?:rental|rent income|dividend|interest income|gift|lottery|agricultur\w*)\b/.test(low) && !/\b(?:salary|ctc|package|pension)\b/.test(low)) return null;
     var limitQ = /\b(?:tak|up ?to|upto|limit|free|exempt|nahi|nil|zero|below|under|upar|above|over|rental|rent income|rent received|dividend|interest|gift|lottery|agricultur\w*)\b/.test(low);
     var unroled = n.amounts.filter(function (a) { return !a.role; });
-    var inc = n.salary || (unroled.length === 1 && !n.gain && !limitQ ? unroled[0].yearly : 0) || (n.amounts.length === 1 && !n.gain && !limitQ && !n.c80 && !n.d80 && !n.nps && !n.homeint && !n.eduint ? n.amounts[0].yearly : 0);
-    if (!inc) return null;
+    var inc = n.salary || (unroled.length === 1 && !n.gain && !limitQ ? unroled[0].yearly : 0) || (n.amounts.length === 1 && !n.gain && !limitQ && !n.c80 && !n.d80 && !n.nps && !n.homeint && !n.eduint && !n.grat && !n.leaveenc ? n.amounts[0].yearly : 0);
+    // Gratuity and leave encashment paid on leaving a job (assumed, from a private employer): tax-free up to the career
+    // limits the gratuity and leave encashment calculators use (TB.leave.CAP); the rest is taxed as salary. The exact
+    // tax-free part also depends on pay and years of service, so it can only be smaller: the calculators work it out.
+    var lumps = [], lumpTax = 0, working = /\bstill (?:working|employed|in (?:the |my )?(?:job|service))\b|\bwhile (?:working|employed|in (?:the |my )?(?:job|service))\b|\bduring (?:service|employment|the job)\b/.test(low),
+      govt = /\b(?:govt|government|sarkari)\b/.test(low);
+    if (!limitQ || inc) [["grat", "gratuity", "gratuity-calculator/", "gratuity"], ["leaveenc", "leave encashment", "leave-encashment-calculator/", "leave"]].forEach(function (x) {
+      var a = n[x[0]], cap = TB.leave && TB.leave.CAP[x[3]];
+      if (!a || !cap) return;
+      var free = working ? 0 : govt ? a : Math.min(a, cap);
+      lumpTax += a - free;
+      lumps.push({ name: x[1], link: x[2], amt: a, free: free });
+      var Nm = x[1].charAt(0).toUpperCase() + x[1].slice(1);
+      lumps.assume = (lumps.assume || []).concat(working ? Nm + " of " + inr(a) + " paid while you are still in the job: all of it is taxed as salary." :
+        govt ? Nm + " of " + inr(a) + " from a government employer on leaving or retiring: all of it is tax-free." :
+        Nm + " of " + inr(a) + " on leaving or retiring from a private employer: at most " + inr(cap) + " of it is tax-free over your career, the most the law allows; " +
+        "the exact part depends on your pay and years of service and can be less (the " + x[1] + " calculator works it out). This sum takes off " + inr(free) + (a > free ? ", so " + inr(a - free) + " is taxed as salary." : ", so none of it is taxed.") +
+        " Paid while still in the job, all of it is taxed; government staff pay none.");
+    });
+    if (!inc && !lumps.length) return null;
     var isOther = n.business || n.taxable;
     var ded = 0, used = [], d80note = "";
-    if (n.fullSec === "80c" && !n.c80) n.c80 = TB.tax.L.c80;
-    if (n.fullSec === "80d" && !n.d80) n.d80 = TB.tax.L.d80;
-    if (/^80ccd|^nps/.test(n.fullSec || "") && !n.nps) n.nps = TB.tax.L.nps1b;
+    // A section named without an amount ("18 lakh with 80c", "salary 18 lakh with 80c and 80d 25000") counts at its full limit.
+    var FULL = { "80c": ["c80", "c80"], "80d": ["d80", "d80"], nps: ["nps", "nps1b"], "80ccd": ["nps", "nps1b"] }, full = [];
+    (n.fullSec ? [n.fullSec] : []).concat((low.match(/\b80 ?[cd]\b/g) || []).map(function (x) { return x.replace(" ", ""); })).forEach(function (sec) {
+      var f = FULL[sec];
+      if (!f || n[f[0]] || new RegExp("\\b(?:without|no|not|bina|except|excluding) (?:any )?" + sec.replace("80", "80 ?") + "\\b").test(low)) return;
+      n[f[0]] = TB.tax.L[f[1]]; full.push(sec.toUpperCase());
+    });
     if (n.ded) { ded += n.ded; used.push("deductions of " + inr(n.ded)); }
     if (n.c80) { ded += Math.min(n.c80, TB.tax.L.c80); used.push("80C " + inr(Math.min(n.c80, TB.tax.L.c80))); }
     if (n.nps) { ded += Math.min(n.nps, TB.tax.L.nps1b); used.push("NPS " + inr(Math.min(n.nps, TB.tax.L.nps1b))); }
@@ -462,19 +486,23 @@
     if (n.eduint) { ded += n.eduint; used.push("education-loan interest " + inr(n.eduint)); }
     var o = { resident: resident, age: age, dedOld: ded, dedNew: 0 };
     if (isOther) o.other = inc; else o.salary = inc;
+    if (lumpTax) o.salary = (o.salary || 0) + lumpTax;
     var both = TB.tax.both(o);
     var assume = [];
-    assume.push((isOther ? "Taxable income of " : "Salary of ") + inr(inc) + " a year" + (n.salaryRaw && n.salaryRaw.perMonth ? " (" + inr(n.salaryRaw.v) + " a month)" : "") +
+    if (lumps.length) assume = lumps.assume.slice();
+    if (!inc && lumps.length) assume.push(lumpTax ? "No other income named, so the taxable part is taxed as your only salary, with the standard deduction." : "No other income named.");
+    else assume.push((isOther ? "Taxable income of " : "Salary of ") + inr(inc) + " a year" + (n.salaryRaw && n.salaryRaw.perMonth ? " (" + inr(n.salaryRaw.v) + " a month)" : "") +
       (isOther && !n.taxable ? ", treated as business or professional income: no standard deduction is taken off and no presumptive scheme is applied." : isOther ? ", already after deductions." : ", with the standard deduction (₹75,000 new regime, ₹50,000 old)."));
     assume.push((resident ? "Resident individual" : "Non-resident (no rebate)") + (age >= 80 ? ", age 80 or more" : age >= 60 ? ", age 60 or more" : ", under 60") + ", tax year 2026-27, 4% cess and surcharge included.");
     assume.push(used.length ? "Old regime also takes off what you named: " + used.join(", ") + "." + d80note : (isOther && !n.taxable ? "The old regime is shown with no deductions at all; add 80C, 80D and the rest in the calculator to see it at its best." : "The old regime is shown with only the standard deduction; add 80C, HRA and the rest in the calculator to see it at its best."));
-    if (n.fullSec) assume.push("You named " + n.fullSec.toUpperCase() + " without an amount, so its usual maximum is assumed.");
+    if (full.length) assume.push("You named " + full.join(" and ") + " without an amount, so " + (full.length > 1 ? "their" : "its") + " full limit is assumed.");
     var yr = /\b(20[12]\d)\s*[-\/]\s*(\d{2,4})\b/.exec(low);
     if (yr && !/^2026\s*[-\/]\s*(?:20)?27$/.test(yr[0].replace(/\s+/g, ""))) assume.push("You named " + yr[0] + ", but this sum uses the tax year 2026-27 rules.");
     if (n.rent || n.hra) assume.push("HRA isn’t included: it needs your basic pay and city; the calculator does it.");
     return { kind: isOther ? "income" : "salary", income: inc, regime: both.best, best: both.best, diff: both.diff,
       stated: n.stated || "", "new": both["new"], old: both.old, resident: resident, age: age, ded: ded, assume: assume,
-      link: "old-vs-new/?salary=" + Math.round(inc), slabLink: "income-tax-slab-calculator/?inc=" + Math.round(inc) };
+      lumps: lumps.map(function (l) { return { name: l.name, link: l.link, amt: l.amt, free: l.free }; }),
+      link: "old-vs-new/?salary=" + Math.round(inc + lumpTax), slabLink: "income-tax-slab-calculator/?inc=" + Math.round(inc + lumpTax) };
   }
 
   // ------------------------------------------------------------------ the answer
@@ -625,7 +653,7 @@
     });
     if (res.tax && res.intent === "tax-calc") {
       var want = res.tax.kind === "salary" || res.tax.kind === "income" ? ["old-vs-new", "income-tax-slab-calculator"] : res.tax.link ? [res.tax.link.split("/")[0]] : [];
-      want.concat(res.tax.kind === "salary" ? ["salary-simulator"] : []).forEach(function (s) {
+      want.concat(res.tax.kind === "salary" ? ["salary-simulator"] : [], (res.tax.lumps || []).map(function (l) { return l.link.replace("/", ""); })).forEach(function (s) {
         if (haveTool(s) && !tlSeen[s]) { tlSeen[s] = 1; res.tools.unshift({ slug: s, score: 0 }); }
       });
     }

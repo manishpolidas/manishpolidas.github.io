@@ -749,6 +749,42 @@
   {
    "name": "Indian listed shares keep the 12-month line and the ₹1.25 lakh exemption: 5 lakh on shares held 18 months with 20 lakh salary: (5,00,000 - 1,25,000) x 12.5% x 1.04 = 48,750",
    "eval": "A(\"How much tax on a 5 lakh gain on shares sold after 18 months with 20 lakh salary?\",{\"intent\": \"tax-calc\", \"tax\": {\"kind\": \"gains-ltcg\", \"foreign\": false, \"ltcg.other\": 48750}})"
+  },
+  {
+   "name": "Gratuity on leaving, private employer: ₹20 lakh (TB.leave.CAP.gratuity) tax-free, ₹10 lakh taxed as salary: new regime 0 (under the rebate), old (10,00,000 - 50,000) -> 12,500 + 4,50,000 x 20% = 1,02,500 + cess = 1,06,600 (as gratuity-calculator)",
+   "eval": "A(\"tax on 30 lakh gratuity\",{\"intent\": \"tax-calc\", \"tax\": {\"kind\": \"salary\", \"income\": 0, \"new.total\": 0, \"old.total\": 106600, \"lumps.0.free\": 2000000}})"
+  },
+  {
+   "name": "Salary plus gratuity: ₹12 lakh salary and ₹10 lakh taxable gratuity, new regime on 21,25,000 = 2,31,250 + cess = 2,40,500; the income shown stays the salary",
+   "eval": "A(\"salary 12 lakh plus 30 lakh gratuity tax\",{\"intent\": \"tax-calc\", \"tax\": {\"income\": 1200000, \"new.total\": 240500}})"
+  },
+  {
+   "name": "Gratuity paid while still in the job stays fully taxed as salary: ₹30 lakh, new regime 4,75,800",
+   "eval": "A(\"tax on 30 lakh gratuity while still working\",{\"intent\": \"tax-calc\", \"tax\": {\"new.total\": 475800, \"lumps.0.free\": 0}})"
+  },
+  {
+   "name": "Gratuity from a government employer is all tax-free",
+   "eval": "A(\"tax on 30 lakh gratuity government employee\",{\"intent\": \"tax-calc\", \"tax\": {\"new.total\": 0, \"old.total\": 0, \"lumps.0.free\": 3000000}})"
+  },
+  {
+   "name": "Leave encashment on leaving: ₹25 lakh (TB.leave.CAP.leave) tax-free, ₹5 lakh taxed, no tax",
+   "eval": "A(\"tax on 30 lakh leave encashment\",{\"intent\": \"tax-calc\", \"tax\": {\"new.total\": 0, \"lumps.0.name\": \"leave encashment\", \"lumps.0.free\": 2500000}})"
+  },
+  {
+   "name": "Hinglish: leave encashment at retirement",
+   "eval": "A(\"leave encashment of 30 lakh at retirement tax kitna\",{\"intent\": \"tax-calc\", \"tax\": {\"new.total\": 0, \"lumps.0.free\": 2500000}})"
+  },
+  {
+   "name": "80C named without an amount next to 80D with one counts at the full limit: old (18,00,000 - 50,000 - 1,50,000 - 25,000 = 15,75,000) -> 1,12,500 + 5,75,000 x 30% = 2,85,000 + cess = 2,96,400",
+   "eval": "A(\"salary 18 lakh with 80c and 80d 25000, which regime\",{\"intent\": \"tax-calc\", \"tax\": {\"income\": 1800000, \"ded\": 175000, \"old.total\": 296400}})"
+  },
+  {
+   "name": "80C named alone without an amount counts at the full limit",
+   "eval": "A(\"18 lakh with 80c\",{\"intent\": \"tax-calc\", \"tax\": {\"income\": 1800000, \"ded\": 150000}})"
+  },
+  {
+   "name": "Without 80C takes none",
+   "eval": "A(\"salary 18 lakh without 80c which regime\",{\"intent\": \"tax-calc\", \"tax\": {\"income\": 1800000, \"ded\": 0}})"
   }
  ]
 }

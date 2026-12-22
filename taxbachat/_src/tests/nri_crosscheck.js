@@ -49,7 +49,6 @@ const TODAY = new Date("2026-12-22T12:00:00+05:30");   // tax year 2026-27, what
 
 // Known bugs: check key -> note. The check still runs; a pass prints "FIXED?" so the entry can go.
 const FIXME = {
-  "rnor day limits|a full leap year after you return": "FIXME: rnor-calculator refuses more than 365 days a year after you return (static/t/nri-rnor.js, `after > 365`), but 2027-28 has 366 days (29 February 2028): the india-days-tracker counts 366 for 1 April 2027 to 31 March 2028 and the returning-nri-planner takes 366 for 2027-28. Someone in India every day of 2027-28 can't enter it. The status is the same at 365 (182 days or more either way), so no verdict changes; the fix is a limit of 366, or of the longest tax year among those projected"
 };
 
 // Runs a calculator in its own page: the form's values (TB.T.read), then `over` on top, marked as typed in.

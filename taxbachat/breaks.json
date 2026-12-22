@@ -4,7 +4,7 @@
  "law": "Income-tax Act, 2025",
  "updated": "2026-12-07",
  "note": "Information, not advice. Figures are at the 30% slab plus 4% cess before surcharge unless rate says otherwise. Many breaks share a cap, so never add them up.",
- "count": 196,
+ "count": 197,
  "breaks": [
   {
    "slug": "section-54-new-house",
@@ -9221,6 +9221,72 @@
    ],
    "url": "https://manishpolidas.github.io/taxbachat/preliminary-expenses-over-five-years/",
    "markdown": "https://manishpolidas.github.io/taxbachat/preliminary-expenses-over-five-years.md"
+  },
+  {
+   "slug": "capital-spending-of-specified-businesses",
+   "name": "Full deduction of capital spending for cold chains, warehouses, hotels and other listed businesses",
+   "summary": "A new cold chain, farm-produce or sugar warehouse, two-star-plus hotel, 100-bed hospital, notified affordable housing project, bee-keeping or other listed business deducts all its capital spending except land, goodwill and financial instruments in the year spent, in the old regime.",
+   "intro": "A new cold chain, farm-produce or sugar warehouse, two-star-plus hotel, 100-bed hospital, notified affordable housing project, bee-keeping or other listed business deducts all its capital spending except land, goodwill and financial instruments in the year spent, in the old regime.",
+   "topic": "Working for yourself",
+   "kind": "Deduction",
+   "done_by": "A CA",
+   "regime": "old",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": 0.312,
+   "deadline": null,
+   "for": [
+    "Self-employed",
+    "Farmer"
+   ],
+   "law": {
+    "income_tax_act_1961": "35AD",
+    "income_tax_act_2025": "46",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 35AD. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 46."
+   },
+   "source": {
+    "name": "Income Tax Department",
+    "url": "https://incometaxindia.gov.in/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025: section 46, capital expenditure of specified business; section 114, its losses; section 202(2)(a)(x) leaves it out of the new regime",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    }
+   ],
+   "checked": "2026-12-22",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Check the business is on the list",
+     "detail": "Setting up and running a cold chain facility, a warehouse for agricultural produce or for sugar, or an inland container depot or container freight station; building and running a hotel of two stars or more or a hospital with at least 100 beds; developing a notified slum redevelopment or affordable housing project; fertiliser production; bee-keeping and production of honey and beeswax; and certain pipelines, a notified semiconductor wafer fab and new infrastructure facilities."
+    },
+    {
+     "title": "Check it is genuinely new",
+     "detail": "It must not be formed by splitting up or reconstructing an existing business, or with plant and machinery used before for any purpose, though old machinery worth up to 20% of the total is allowed, and so is imported machinery never used in India or depreciated by anyone here."
+    },
+    {
+     "title": "Pay by bank and leave out land",
+     "detail": "Spending on land, goodwill or financial instruments doesn’t count, and nor does any payment to one person in a day above ₹10,000 that isn’t by bank or an online mode."
+    },
+    {
+     "title": "Claim it in the year you spend it",
+     "detail": "Capital spent before the business starts, and capitalised in the books on the day it starts, is deducted in the year it starts. Claim it in an old-regime return."
+    }
+   ],
+   "need": [
+    "Invoices and bank proof for each capital item",
+    "The date the business began operating, and approvals such as the star classification or the housing scheme notification"
+   ],
+   "watch_out": [
+    "Old regime only. Once claimed, the asset gets no depreciation, and the business can’t also claim a profit-linked deduction.",
+    "The assets must be used only for this business for eight years; used for anything else, the deduction less normal depreciation is taxed as business income that year.",
+    "A loss from such a business can be set off only against the profit of another business on the list, though it carries forward without a time limit."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/capital-spending-of-specified-businesses/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/capital-spending-of-specified-businesses.md"
   },
   {
    "slug": "biodegradable-waste-business",

@@ -39,12 +39,12 @@ const TODAY = new Date("2026-12-18T12:00:00+05:30");   // tax year 2026-27, what
 const STATIC = path.join(__dirname, "..", "static", "t");
 const src = (f) => fs.readFileSync(path.join(STATIC, f), "utf8");
 // Figures read from the page code, so a change there moves the test with it.
-const EV_SRC = src("loan-ev.js"), CAR_SRC = src("allow-car.js"), ELIG_SRC = src("veh-b-elig.js");
+const EV_SRC = src("loan-ev.js"), LIB_SRC = src("loan-lib.js"), ELIG_SRC = src("veh-b-elig.js");
 const pick = (s, re, what) => { const m = re.exec(s); if (!m) throw new Error("can't find " + what + " in the page code: update the test"); return m[1]; };
 const EEB_CAP = +pick(EV_SRC, /CAP = (\d+)/, "the EV loan interest cap (CAP)");
 const EEB_FROM = pick(EV_SRC, /FROM = "(\d{4}-\d{2}-\d{2})"/, "the first sanction date (FROM)");
 const EEB_TO = pick(EV_SRC, /TO = "(\d{4}-\d{2}-\d{2})"/, "the last sanction date (TO)");
-const PERQ_FLOOR = +pick(CAR_SRC, /v\.salary <= (\d+)/, "the salary up to which a company car isn't a perk");
+const PERQ_FLOOR = +pick(LIB_SRC, /PERQ_FREE_UPTO = (\d+)/, "the salary up to which a company car isn't a perk");
 const FOIR_DEF = +pick(ELIG_SRC, /v\._given\.foir \? v\.foir : (\d+)/, "the default FOIR");
 const dayShift = (iso, d) => { const t = new Date(iso + "T00:00:00Z"); t.setUTCDate(t.getUTCDate() + d); return t.toISOString().slice(0, 10); };
 
@@ -55,20 +55,8 @@ const LOANS = [
   { P: 300000, rate: 0, n: 24 }
 ];
 
-// Known bugs: check key -> note. The check still runs; a pass prints "FIXED?" so the entry can go.
-// The EV page values the vehicle after t years as price × (share kept after 5 years)^(t/5), the 5-year example falls
-// averaged; total cost of ownership applies the yearly falls themselves (year 1, year 2, then the later rate each
-// year). Same rates up to 5 years, so 5 years agrees; after that the EV page's car is worth less. On-road ₹10 lakh:
-const EVDEP = "FIXME: ev-vs-petrol-cost-calculator (veh-o-ev.js cost(): ann = res5^(1/5)) and vehicle-total-cost-of-ownership (TB.vo.retain) give a different fall in value for the same vehicle and the same example rates beyond 5 years. ";
-const FIXME = {
-  "fall in value agrees|car|8 years|ev-vs-petrol against total cost of ownership": EVDEP + "Car (15/12/10%), 8 years: EV page ₹6,21,028, total cost of ownership ₹6,02,482 (₹18,546 apart).",
-  "fall in value agrees|car|10 years|ev-vs-petrol against total cost of ownership": EVDEP + "Car, 10 years: EV page ₹7,02,657, total cost of ownership ₹6,78,011 (₹24,646 apart).",
-  "fall in value agrees|two|8 years|ev-vs-petrol against total cost of ownership": EVDEP + "Two-wheeler (12/10/9%), 8 years: ₹5,62,116 against ₹5,50,248.",
-  "fall in value agrees|two|10 years|ev-vs-petrol against total cost of ownership": EVDEP + "Two-wheeler, 10 years: ₹6,43,796 against ₹6,27,560.",
-  "fall in value agrees|comm|8 years|ev-vs-petrol against total cost of ownership": EVDEP + "Commercial (15/12/12%), 8 years: ₹6,59,780 against ₹6,52,626.",
-  "fall in value agrees|comm|10 years|ev-vs-petrol against total cost of ownership": EVDEP + "Commercial, 10 years: ₹7,40,164 against ₹7,30,993.",
-  "car perquisite|salary ₹4,00,000|ev-tax-benefit against company-car-perquisite, value a year": "FIXME: at a salary of ₹4,00,000 company-car-perquisite says a car from the employer isn't a taxable perk (allow-car.js, 'rule 17': salary up to ₹4 lakh, not a director or substantial holder) and values it at ₹0, but ev-tax-benefit-calculator (loan-ev.js empCalc) still adds ₹60,000 a year (₹5,000 a month) to taxable pay and says so in its verdict. The tax is ₹0 either way at this salary (rebate), but the stated perquisite differs. car-loan-tax and car-buy-lease-or-cash don't apply the ₹4 lakh line to an employer lease either"
-};
+// Known bugs: check key -> note. The check still runs; a pass prints "FIXED?" so the entry can go. None open.
+const FIXME = {};
 
 const PAGES = ["emi-calculator", "vehicle-loan-emi-calculator", "vehicle-loan-eligibility-calculator", "vehicle-loan-prepayment-calculator",
   "vehicle-loan-balance-transfer-calculator", "vehicle-loan-offer-comparison", "vehicle-down-payment-planner", "vehicle-total-cost-of-ownership",

@@ -35,7 +35,7 @@
   "reason": "sample AIS text for the parser's demo, an amount not a limit"
  },
  {
-  "file": "static/t/allow-car.js",
+  "file": "static/t/loan-lib.js",
   "literal": "400000",
   "figure": "new-regime slab edge",
   "count": 1,

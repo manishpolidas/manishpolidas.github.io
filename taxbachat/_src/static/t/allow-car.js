@@ -1,6 +1,7 @@
 /* Company car perquisite: the taxable value of a car from your employer under rule 15(3) of the Income-tax Rules,
    2026 (Table II), the tax it costs at your rate, and how that compares with taking the car budget as salary and
-   running your own car. Uses TB.allow from allow-common.js. */
+   running your own car. Uses TB.allow from allow-common.js and the
+   ₹4 lakh salary line from loan-lib.js (TB.loan.carPerkFree). */
 (function () {
   var T = TB.T, A = TB.allow, R = Math.round, M = T.money;
 
@@ -15,7 +16,7 @@
 
       if (use === "off") {
         why = "A car used only for work isn’t a perk, as long as your employer keeps a log of official trips and certifies them. Driving between home and office doesn’t count as private use.";
-      } else if (own === "emp" && v.salary && v.salary <= 400000) {
+      } else if (own === "emp" && TB.loan.carPerkFree(v.salary)) {
         why = "With a salary of ₹4 lakh or less, a car from your employer isn’t a taxable perk (rule 17), unless you are a director of the company or have a substantial interest in it.";
       } else if (own === "emp" && use === "both") {
         var base = v.run === "ee" ? (small ? 2000 : 3000) : (small ? 5000 : 7000);

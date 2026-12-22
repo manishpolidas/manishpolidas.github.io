@@ -396,7 +396,7 @@
    }
   },
   {
-   "name": "EV: two-wheeler, resale left blank uses the example fall in value for the kind (12%, 10%, then 9% a year, 5 years kept = 0.88×0.9×0.91³ = 0.5968)",
+   "name": "EV: two-wheeler, resale left blank uses the example fall in value for the kind (12%, 10%, then 9% a year, 5 years kept = 0.88×0.9×0.91³ = 0.5968); 10 years: 1,20,000 × (1 − 0.88×0.9×0.91⁸ = 0.3724) = 75,307 + running 9,420 × 10 = 1,69,507 (year by year, as on vehicle-total-cost-of-ownership)",
    "in": {
     "on_e": true,
     "on_p": true,
@@ -417,7 +417,72 @@
    "expect": {
     "n.e_t5": 95481,
     "n.p_t5": 148785,
-    "n.e_t10": 171456
+    "n.e_t10": 169507
+   }
+  },
+  {
+   "name": "EV: car, resale left blank, 8 and 10 years use the yearly falls (15%, 12%, then 10%), as vehicle-total-cost-of-ownership does: 15,00,000 × (1 − 0.85×0.88×0.9⁶ = 0.3975) = 9,03,723 + 12 km × ₹1 × 8 = 9,03,819; 10 years 0.85×0.88×0.9⁸ = 0.3220: 10,17,016 + 120 = 10,17,136",
+   "in": {
+    "on_e": true,
+    "on_p": true,
+    "on_d": false,
+    "on_c": false,
+    "km": 1,
+    "lpct": 0,
+    "e_price": 1500000,
+    "e_eff": 1,
+    "e_home": 1,
+    "p_price": 1500000,
+    "p_eff": 1,
+    "p_fuel": 1,
+    "type": "car"
+   },
+   "expect": {
+    "n.e_t8": 903819,
+    "n.e_t10": 1017136
+   }
+  },
+  {
+   "name": "EV: commercial, resale left blank (15%, 12%, then 12%): 10 years kept 0.85×0.88⁹ = 0.2690; 15,00,000 × 0.7310 = 10,96,490 + 120 = 10,96,610",
+   "in": {
+    "on_e": true,
+    "on_p": true,
+    "on_d": false,
+    "on_c": false,
+    "km": 1,
+    "lpct": 0,
+    "e_price": 1500000,
+    "e_eff": 1,
+    "e_home": 1,
+    "p_price": 1500000,
+    "p_eff": 1,
+    "p_fuel": 1,
+    "type": "comm"
+   },
+   "expect": {
+    "n.e_t10": 1096610
+   }
+  },
+  {
+   "name": "EV: resale typed as 50% after 5 years is still spread evenly: 10 years keeps 0.5² = 25%, so 11,25,000 + 120 = 11,25,120",
+   "in": {
+    "on_e": true,
+    "on_p": true,
+    "on_d": false,
+    "on_c": false,
+    "km": 1,
+    "lpct": 0,
+    "e_price": 1500000,
+    "e_eff": 1,
+    "e_home": 1,
+    "p_price": 1500000,
+    "p_eff": 1,
+    "p_fuel": 1,
+    "type": "car",
+    "e_res": 50
+   },
+   "expect": {
+    "n.e_t10": 1125120
    }
   }
  ]

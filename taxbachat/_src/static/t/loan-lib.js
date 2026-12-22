@@ -3,6 +3,7 @@
    TB.loan.schedule(o)           month by month: interest, principal, prepayments and the balance
    TB.loan.years(rows, start)    the months grouped into loan years, or tax years from a first-EMI date
    TB.loan.perq(big, employerPays, chauffeur)  the perquisite a month for a company car (rule 15(3))
+   TB.loan.carPerkFree(salary)   true when a car from the employer isn't a taxable perk at that salary (₹4 lakh line)
    TB.loan.bizCar(o)             interest, depreciation and running costs on a car used for work, year by year
    TB.loan.chart(el, o)          a line chart drawn to fit el
    Pure functions apart from chart(); no storage, no requests. */
@@ -144,6 +145,11 @@
   L.perq = function (big, employerPays, chauffeur) {
     return (employerPays ? (big ? 7000 : 5000) : (big ? 3000 : 2000)) + (chauffeur ? 3000 : 0);
   };
+
+  // A car from the employer isn't a taxable perk for an employee whose salary is ₹4 lakh or less (rule 17), unless a
+  // director of the company or someone with a substantial interest in it. A salary left blank (0) doesn't count.
+  L.PERQ_FREE_UPTO = 400000;
+  L.carPerkFree = function (salary) { return salary > 0 && salary <= L.PERQ_FREE_UPTO; };
 
   // Rounds money for tests and display: whole rupees.
   L.r = function (n) { return Math.round(n); };

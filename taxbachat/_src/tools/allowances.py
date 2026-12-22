@@ -532,7 +532,7 @@ def _car(ui):
              "it compares with taking the money as salary.",
         form=form,
         script="t/allow-car.js",
-        scripts=["t/allow-common.js"],
+        scripts=["t/allow-common.js", "t/loan-lib.js"],
         css=CSS,
         example={"own": "emp", "use": "both", "cc": "small", "drv": "1", "salary": "3000000", "k": "600000"},
         assume="Assumes one car, a resident, and that your monetary salary is over ₹4 lakh unless you enter less.",

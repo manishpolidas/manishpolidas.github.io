@@ -124,7 +124,7 @@ S = {
               dict(name="Reduced road tax on electric vehicles",
                    line="Gujarat charges electric vehicles about 1% road tax, a 5% rebate on the usual rate. News "
                         "reports say it now runs to 31 March 2027; confirm with the RTO before you buy.",
-                   kind="Road tax", dl="")],
+                   kind="Road tax", dl="", ends="2027-03-31")],
         notes={"professional-tax-deduction": "Up to ₹200 a month here; claim what your pay slips show, in the old regime.",
                "hra-exemption": "Ahmedabad is a 50% HRA city from April 2026; elsewhere in Gujarat the limit is 40%."}),
     "HR": dict(
@@ -309,7 +309,7 @@ S = {
                    kind="Professional tax", dl=""),
               dict(name="No road tax on electric vehicles",
                    line="Tamil Nadu charges no road tax on electric vehicles until 31 December 2027.",
-                   kind="Road tax", dl="")],
+                   kind="Road tax", dl="", ends="2027-12-31")],
         notes={"professional-tax-deduction": "Up to ₹1,250 a half-year here, ₹2,500 a year; claim it in the old regime.",
                "hra-exemption": "Chennai is a 50% HRA city; elsewhere in Tamil Nadu the limit is 40%."}),
     "TG": dict(

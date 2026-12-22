@@ -948,7 +948,8 @@ def build_home():
     body = (
         f'<main><div class="w"><section class="hero"><h1>Every tax break in the Act.</h1>'
         f'<p class="lede">All {n_open} ways to pay less income tax in India for tax year {C.TAX_YEAR}, each with what it can '
-        f'save, its deadline, whether it works in the new regime and the law it comes from. Pick your state for its own. '
+        f'save, its deadline, whether it works in the new regime and the law it comes from. Pick your state for its own, '
+        f'and use the <a href="{C.BASE}calculators/">{len(TOOLS)} free calculators</a> to work out your own figures. '
         f'<span{MAR31_UNTIL}>{counts["mar31"]} have to be done by 31 March.</span>'
         f'<span{MAR31_FROM}>Tax year 2026-27 ended on 31 March 2027. The same steps apply for 2027-28, by 31 March 2028.</span></p>'
         f'<p class="hctas"><a class="btn small" href="{C.BASE}tax-saving-plan/">Plan my tax saving</a>'

@@ -5,8 +5,17 @@
 <link rel="self" type="application/atom+xml" href="https://manishpolidas.github.io/taxbachat/tips/feed.xml"/>
 <link rel="alternate" type="text/html" href="https://manishpolidas.github.io/taxbachat/tips/"/>
 <id>https://manishpolidas.github.io/taxbachat/tips/</id>
-<updated>2026-12-14T00:00:00+05:30</updated>
+<updated>2026-12-21T00:00:00+05:30</updated>
 <author><name>TaxBachat</name></author>
+<entry>
+<title>Education loan interest has no cap</title>
+<link rel="alternate" type="text/html" href="https://manishpolidas.github.io/taxbachat/tips/#tip-education-loan"/>
+<link rel="related" type="text/html" href="https://manishpolidas.github.io/taxbachat/education-loan-interest-80e/"/>
+<id>https://manishpolidas.github.io/taxbachat/tips/week-2026-12-21</id>
+<updated>2026-12-21T00:00:00+05:30</updated>
+<published>2026-12-21T00:00:00+05:30</published>
+<summary type="text">All the interest on a loan for higher studies comes off income for up to eight years, in the old regime. Information, not advice.</summary>
+</entry>
 <entry>
 <title>Your parents’ insurance has its own 80D limit</title>
 <link rel="alternate" type="text/html" href="https://manishpolidas.github.io/taxbachat/tips/#tip-parents-80d"/>
@@ -69,14 +78,5 @@
 <updated>2026-11-02T00:00:00+05:30</updated>
 <published>2026-11-02T00:00:00+05:30</published>
 <summary type="text">In the old regime, the least of your HRA, rent minus 10% of salary, and 50% (eight big cities) or 40% of salary is exempt. Keep rent receipts. Information, not advice.</summary>
-</entry>
-<entry>
-<title>No tax up to ₹12 lakh in the new regime</title>
-<link rel="alternate" type="text/html" href="https://manishpolidas.github.io/taxbachat/tips/#tip-rebate-12-lakh"/>
-<link rel="related" type="text/html" href="https://manishpolidas.github.io/taxbachat/rebate-87a-new-regime/"/>
-<id>https://manishpolidas.github.io/taxbachat/tips/week-2026-10-26</id>
-<updated>2026-10-26T00:00:00+05:30</updated>
-<published>2026-10-26T00:00:00+05:30</published>
-<summary type="text">A resident individual with taxable income up to ₹12 lakh pays no tax, which is ₹12.75 lakh of salary after the standard deduction. Information, not advice.</summary>
 </entry>
 </feed>

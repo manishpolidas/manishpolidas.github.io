@@ -1,0 +1,232 @@
+{
+ "break:advance-tax": {
+  "new": "2025 Act number not set in data. The Act text has advance tax at sections 403 and 404 (Gazette page 432) and interest at 424 and 425 (pages 445, 447); the owner to confirm the sub-sections and set new."
+ },
+ "break:advance-tax-by-15-march": {
+  "new": "2025 Act number not set in data. The Act text has advance tax at sections 403 and 404 (Gazette page 432) and interest at 424 and 425 (pages 445, 447); the owner to confirm the sub-sections and set new."
+ },
+ "break:belated-return-2025-26": {
+  "new": "A 2025-26 return is filed under the 1961 Act, so old 139(4) and 234F are the operative sections; new left empty on purpose until the owner decides whether to show 263 and 428 too.",
+  "title": "The e-filing user manual is titled with the 1961 sections (119(2)(b), 139(9A)) because it covers returns for years under the 1961 Act."
+ },
+ "break:carry-forward-losses": {
+  "new": "2025 Act number not set in data. The Act text has set-off of losses from section 108 (Gazette page 147), business loss carry forward at 112 (page 148) and speculation losses at 113 (page 149); the owner to confirm and set new."
+ },
+ "break:chit-fund-gain-reporting": {
+  "new": "No single 2025 section: chit gains fall under the general residuary head (old 56, now section 92, Gazette page 137, not yet confirmed for chit dividends); the owner to confirm and set new."
+ },
+ "break:deposit-interest-for-seniors-80ttb": {
+  "dup": "Two citations (section 153 and section 393) of one document, the consolidated Act PDF; a #page= anchor on each would tell them apart."
+ },
+ "break:epf-withdrawal-after-five-years": {
+  "new": "2025 number for old 10(12) (EPF withdrawal) is a Schedule II serial not yet confirmed against the Act text; the owner to set new."
+ },
+ "break:inherited-property": {
+  "dup": "Two citations (section 73(1) and sections 2(101)(c), 90(9)-(10)) of one document, the consolidated Act PDF; a #page= anchor on each would tell them apart."
+ },
+ "break:life-insurance-maturity": {
+  "dup": "Two citations (Schedule II serial 2 and section 393(1)) of one document, the consolidated Act PDF; a #page= anchor on each would tell them apart."
+ },
+ "break:nps-lump-sum-at-60": {
+  "new": "2025 number for old 10(12A) (NPS lump sum) is a Schedule II serial (the NPS Trust rows, Gazette pages 500 to 502) not yet confirmed; the owner to set new."
+ },
+ "break:nps-partial-withdrawal": {
+  "new": "2025 number for old 10(12B) (NPS partial withdrawal) is a Schedule II serial (the NPS Trust rows, Gazette pages 500 to 502) not yet confirmed; the owner to set new."
+ },
+ "break:reverse-mortgage": {
+  "new": "2025 numbers not set in data. Old 47(xvi) is section 70(1)(zh) in the Act text (Gazette page 113, reverse mortgage not a transfer); the successor of old 10(43) (the loan amounts) is not yet confirmed. The owner to set new."
+ },
+ "break:revised-return-2025-26": {
+  "new": "A 2025-26 return is revised under the 1961 Act (139(5)); new left empty on purpose until the owner decides whether to show section 263 too."
+ },
+ "break:transfer-epf-when-changing-jobs": {
+  "new": "2025 number for old 10(12) (EPF balance) is a Schedule II serial not yet confirmed against the Act text; the owner to set new."
+ },
+ "break:transport-allowance-for-employees-with-a-disability": {
+  "source": "No refs on this break. Its siblings in data/salary.py cite rule 280 (https://www.incometaxindia.gov.in/w/rule-280-1) and the Rules PDF; the local Rules 2026 text has this allowance at rule 280, Table serial 10 (₹15,000 metro, ₹8,000 elsewhere). The owner to add the same two refs.",
+  "checked": "No checked date, because no refs; set it when the refs are added."
+ },
+ "tool:atal-pension-yojana-calculator": {
+  "title": "Source titled 'section 80CCD' only; the 2025 number (section 124) is not cited on the page. The owner to retitle it or add the section 124 source."
+ },
+ "tool:elss-calculator": {
+  "dup": "Two titles both link the Income Tax Department home page; each needs a deep link (the capital gains page and the Finance Act page)."
+ },
+ "tool:emi-calculator": {
+  "title": "Source titled with 24(b), 80C and 80EEB only; the 2025 numbers (sections 22 and 123; 80EEB is section 132 per data/more.py) are not cited on the page."
+ },
+ "tool:full-and-final-settlement-calculator": {
+  "dup": "Code on Wages and Code on Social Security both link the India Code home page; each needs its own India Code act link."
+ },
+ "tool:gst-itc-calculator": {
+  "dup": "CGST rules 42-43 and rule 88A both link the CBIC home page; each needs its taxinformation.cbic.gov.in rule page."
+ },
+ "tool:home-loan-prepayment-calculator": {
+  "title": "Source titled with 24(b) and 80C only; the 2025 numbers (sections 22 and 123) are not cited on the page."
+ },
+ "tool:life-insurance-maturity-tax-calculator": {
+  "dup": "Two citations (Schedule II serial 2 and section 393(1)) of one document, the consolidated Act PDF; a #page= anchor on each would tell them apart."
+ },
+ "tool:nps-vatsalya-calculator": {
+  "title": "The Budget speech 2025-26 names 80CCD(1B); the 2025 number (section 124) is not cited on the page."
+ },
+ "tool:pro-family-multi-year-plan": {
+  "dup": "Two titles for one e-filing help page (deductions for salaried individuals); the second title should be merged into the first."
+ },
+ "tool:pro-life-events-plan": {
+  "dup": "Two titles for one e-filing help page (deductions for salaried individuals); the second title should be merged into the first."
+ },
+ "tool:pro-plan-tracker": {
+  "dup": "Two titles for one e-filing help page (deductions for salaried individuals); the second title should be merged into the first."
+ },
+ "tool:pro-scenario-compare": {
+  "dup": "Two titles for one e-filing help page (deductions for salaried individuals); the second title should be merged into the first."
+ },
+ "tool:rent-vs-buy-calculator": {
+  "title": "Source titled with 24(b) and 80C only; the 2025 numbers (sections 22 and 123) are not cited on the page."
+ },
+ "url:https://github.com/mozilla/pdf.js": {
+  "host": "Software licence credit for a library the page runs in the browser, not a tax source."
+ },
+ "url:https://github.com/naptha/tesseract.js": {
+  "host": "Software licence credit for a library the page runs in the browser, not a tax source."
+ },
+ "url:https://licindia.in/pradhan-mantri-vaya-vandana-yojana-plan-no.-856-uin-512g336v01-": {
+  "host": "LIC, the government-owned insurer that ran PMVVY; its plan page records the scheme's closure."
+ },
+ "url:https://nsearchives.nseindia.com/content/circulars/FATAX73524.pdf": {
+  "host": "NSE circular on STT rates: the exchange is not a government site, but its circulars are the operative notice for STT collection."
+ },
+ "url:https://prsindia.org/billtrack/the-chit-funds-amendment-bill-2019": {
+  "host": "PRS Legislative Research: a non-government bill tracker, cited for the Chit Funds (Amendment) Bill's history; the Act itself is on India Code."
+ },
+ "url:https://taxguru.in/?p=1012127": {
+  "host": "Commentary site (TaxGuru), not an official source; kept as a secondary reference or a copy of a notification the official site does not host in a linkable form. Replace with the official notice when found."
+ },
+ "url:https://taxguru.in/?p=1023906": {
+  "host": "Commentary site (TaxGuru), not an official source; kept as a secondary reference or a copy of a notification the official site does not host in a linkable form. Replace with the official notice when found."
+ },
+ "url:https://taxguru.in/?p=1039920": {
+  "host": "Commentary site (TaxGuru), not an official source; kept as a secondary reference or a copy of a notification the official site does not host in a linkable form. Replace with the official notice when found."
+ },
+ "url:https://taxguru.in/?p=1084242": {
+  "host": "Commentary site (TaxGuru), not an official source; kept as a secondary reference or a copy of a notification the official site does not host in a linkable form. Replace with the official notice when found."
+ },
+ "url:https://taxguru.in/corporate-law/chit-funds-amendment-bill-2019-introduced-lok-sabha.html": {
+  "host": "Commentary site (TaxGuru), not an official source; kept as a secondary reference or a copy of a notification the official site does not host in a linkable form. Replace with the official notice when found."
+ },
+ "url:https://taxguru.in/finance/chit-funds-amendment-act-2019.html": {
+  "host": "Commentary site (TaxGuru), not an official source; kept as a secondary reference or a copy of a notification the official site does not host in a linkable form. Replace with the official notice when found."
+ },
+ "url:https://taxguru.in/finance/kisan-vikas-patra-scheme-2019-detailed-analysis.html": {
+  "host": "Commentary site (TaxGuru), not an official source; kept as a secondary reference or a copy of a notification the official site does not host in a linkable form. Replace with the official notice when found."
+ },
+ "url:https://taxguru.in/finance/national-savings-certificates-viii-issue-scheme-2019.html": {
+  "host": "Commentary site (TaxGuru), not an official source; kept as a secondary reference or a copy of a notification the official site does not host in a linkable form. Replace with the official notice when found."
+ },
+ "url:https://taxguru.in/finance/national-savings-monthly-income-account-amendment-scheme-2023.html": {
+  "host": "Commentary site (TaxGuru), not an official source; kept as a secondary reference or a copy of a notification the official site does not host in a linkable form. Replace with the official notice when found."
+ },
+ "url:https://taxguru.in/finance/senior-citizens-savings-fourth-amendment-scheme-2023.html": {
+  "host": "Commentary site (TaxGuru), not an official source; kept as a secondary reference or a copy of a notification the official site does not host in a linkable form. Replace with the official notice when found."
+ },
+ "url:https://taxguru.in/finance/senior-citizens-savings-scheme-2019-detailed-analysis.html": {
+  "host": "Commentary site (TaxGuru), not an official source; kept as a secondary reference or a copy of a notification the official site does not host in a linkable form. Replace with the official notice when found."
+ },
+ "url:https://taxguru.in/finance/small-savings-interest-rates-unchanged-october-december-2026.html": {
+  "host": "Commentary site (TaxGuru), not an official source; kept as a secondary reference or a copy of a notification the official site does not host in a linkable form. Replace with the official notice when found."
+ },
+ "url:https://taxguru.in/finance/sukanya-samriddhi-account-scheme-2019-detailed-analysis.html": {
+  "host": "Commentary site (TaxGuru), not an official source; kept as a secondary reference or a copy of a notification the official site does not host in a linkable form. Replace with the official notice when found."
+ },
+ "url:https://taxguru.in/finance/taxation-life-insurance-policies-income-tax-act.html": {
+  "host": "Commentary site (TaxGuru), not an official source; kept as a secondary reference or a copy of a notification the official site does not host in a linkable form. Replace with the official notice when found."
+ },
+ "url:https://taxguru.in/income-tax/amount-disbursed-by-chit-fund-company-to-its-members-from-their-contribution-cannot-be-treated-as-interest.html": {
+  "host": "Commentary site (TaxGuru), not an official source; kept as a secondary reference or a copy of a notification the official site does not host in a linkable form. Replace with the official notice when found."
+ },
+ "url:https://taxguru.in/income-tax/analysis-presumptive-taxation-section-58-income-tax-act-2025.html": {
+  "host": "Commentary site (TaxGuru), not an official source; kept as a secondary reference or a copy of a notification the official site does not host in a linkable form. Replace with the official notice when found."
+ },
+ "url:https://taxguru.in/income-tax/audit-rules-under-presumptive-taxation-scheme-it-act-1961-vs-it-act-2025.html": {
+  "host": "Commentary site (TaxGuru), not an official source; kept as a secondary reference or a copy of a notification the official site does not host in a linkable form. Replace with the official notice when found."
+ },
+ "url:https://taxguru.in/income-tax/ay-2026-27-itr-due-dates-finance-act-2026.html": {
+  "host": "Copy of the Finance Act, 2026 text on a commentary site; the official PDF is egazette.gov.in/WriteReadData/2026/271439.pdf."
+ },
+ "url:https://taxguru.in/income-tax/cbdt-notifies-cost-inflation-indexes-base-year-200102.html": {
+  "host": "Commentary site (TaxGuru), not an official source; kept as a secondary reference or a copy of a notification the official site does not host in a linkable form. Replace with the official notice when found."
+ },
+ "url:https://taxguru.in/income-tax/cbdt-notifies-income-tax-rules-2026-income-tax-forms.html": {
+  "host": "Copy of the notified Income-tax Rules, 2026 on a commentary site; the official PDF is on incometaxindia.gov.in."
+ },
+ "url:https://taxguru.in/income-tax/chapter-vi-a-deductions-reorganised-chapter-viii-income-tax-act-2025.html": {
+  "host": "Commentary site (TaxGuru), not an official source; kept as a secondary reference or a copy of a notification the official site does not host in a linkable form. Replace with the official notice when found."
+ },
+ "url:https://taxguru.in/income-tax/cost-inflation-index-f-y-2025-26-376.html": {
+  "host": "Commentary site (TaxGuru), not an official source; kept as a secondary reference or a copy of a notification the official site does not host in a linkable form. Replace with the official notice when found."
+ },
+ "url:https://taxguru.in/income-tax/cost-inflation-index-financial-year-2019-20.html": {
+  "host": "Commentary site (TaxGuru), not an official source; kept as a secondary reference or a copy of a notification the official site does not host in a linkable form. Replace with the official notice when found."
+ },
+ "url:https://taxguru.in/income-tax/cost-inflation-index-financial-year-2022-23.html": {
+  "host": "Commentary site (TaxGuru), not an official source; kept as a secondary reference or a copy of a notification the official site does not host in a linkable form. Replace with the official notice when found."
+ },
+ "url:https://taxguru.in/income-tax/cost-inflation-index-fy-2026-27-notified-384-cbdt-notification-85-2026.html": {
+  "host": "Commentary site (TaxGuru), not an official source; kept as a secondary reference or a copy of a notification the official site does not host in a linkable form. Replace with the official notice when found."
+ },
+ "url:https://taxguru.in/income-tax/countrywise-withholding-tax-rates-act-vis-vis-tax-treaties-dtaa.html": {
+  "host": "Commentary site (TaxGuru), not an official source; kept as a secondary reference or a copy of a notification the official site does not host in a linkable form. Replace with the official notice when found."
+ },
+ "url:https://taxguru.in/income-tax/finance-act-2026.html": {
+  "host": "Copy of the Finance Act, 2026 text on a commentary site; the official PDF is egazette.gov.in/WriteReadData/2026/271439.pdf."
+ },
+ "url:https://taxguru.in/income-tax/finance-ministry-clarifies-section-43bh-45-day-msme-payment-rule.html": {
+  "host": "Commentary site (TaxGuru), not an official source; kept as a secondary reference or a copy of a notification the official site does not host in a linkable form. Replace with the official notice when found."
+ },
+ "url:https://taxguru.in/income-tax/foreign-tax-credit-forms-44-45-form-67.html": {
+  "host": "Commentary site (TaxGuru), not an official source; kept as a secondary reference or a copy of a notification the official site does not host in a linkable form. Replace with the official notice when found."
+ },
+ "url:https://taxguru.in/income-tax/income-6-percent-8-percent-tax-audit-compulsory-section-583.html": {
+  "host": "Commentary site (TaxGuru), not an official source; kept as a secondary reference or a copy of a notification the official site does not host in a linkable form. Replace with the official notice when found."
+ },
+ "url:https://taxguru.in/income-tax/income-tax-act-2025-tds-rates-thresholds-compliance-ty-2026-27.html": {
+  "host": "Commentary site (TaxGuru), not an official source; kept as a secondary reference or a copy of a notification the official site does not host in a linkable form. Replace with the official notice when found."
+ },
+ "url:https://taxguru.in/income-tax/income-tax-form-121-replaces-15g-15h-faqs-guidance-note.html": {
+  "host": "Commentary site (TaxGuru), not an official source; kept as a secondary reference or a copy of a notification the official site does not host in a linkable form. Replace with the official notice when found."
+ },
+ "url:https://taxguru.in/income-tax/investment-fixed-deposits-income-tax-deduction-aam-aadmi.html": {
+  "host": "Commentary site (TaxGuru), not an official source; kept as a secondary reference or a copy of a notification the official site does not host in a linkable form. Replace with the official notice when found."
+ },
+ "url:https://taxguru.in/income-tax/provisions-related-tax-audit-income-tax-act-2025-faqs.html": {
+  "host": "Commentary site (TaxGuru), not an official source; kept as a secondary reference or a copy of a notification the official site does not host in a linkable form. Replace with the official notice when found."
+ },
+ "url:https://taxguru.in/income-tax/section-139-8a-263-6-updated-return-regime-change.html": {
+  "host": "Commentary site (TaxGuru), not an official source; kept as a secondary reference or a copy of a notification the official site does not host in a linkable form. Replace with the official notice when found."
+ },
+ "url:https://taxguru.in/income-tax/tcs-rate-chart-tax-year-2026-27-income-tax-act-2025.html": {
+  "host": "Commentary site (TaxGuru), not an official source; kept as a secondary reference or a copy of a notification the official site does not host in a linkable form. Replace with the official notice when found."
+ },
+ "url:https://taxguru.in/income-tax/tds-esop-prerequisite-eligible-start-ups.html": {
+  "host": "Commentary site (TaxGuru), not an official source; kept as a secondary reference or a copy of a notification the official site does not host in a linkable form. Replace with the official notice when found."
+ },
+ "url:https://taxguru.in/wp-content/uploads/2025/08/Income-Tax-Act-2025.pdf": {
+  "host": "Copy of the Gazette text of the Income-tax Act, 2025 on a commentary site; the official PDF is egazette.gov.in/WriteReadData/2025/265620.pdf."
+ },
+ "url:https://theprint.in/economy/govt-ratifies-8-25-pc-epf-interest-rate-for-fy26-to-be-credited-this-month/2963099/": {
+  "host": "News report of the EPF rate being ratified; replace with the EPFO circular when it is linkable."
+ },
+ "url:https://www.amfiindia.com/": {
+  "host": "AMFI, the mutual fund industry body (SEBI-registered), not a regulator; cited for investor education only."
+ },
+ "url:https://www.amfiindia.com/investor/knowledge-center-info?zoneName=TaxRegimeForMutualFunds": {
+  "host": "AMFI, the mutual fund industry body (SEBI-registered), not a regulator; cited for investor education only."
+ },
+ "url:https://www.icai.org/post/dtc-exp-draft-01dec2026": {
+  "host": "ICAI, the statutory body for chartered accountants: a draft guidance note on tax audit, not law."
+ },
+ "url:https://www.npscra.proteantech.in/download/government-sector/central-government/Standard-Operarting-Procedures-for-Nodal-Offices/nodal-offices/SOP%20On%20Tier%20II%20Tax%20Saver%20Withdrawal_Ver%201.0.pdf": {
+  "host": "Protean CRA, the PFRDA-appointed central recordkeeping agency for NPS; its SOP is the operative withdrawal procedure."
+ }
+}

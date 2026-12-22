@@ -97,7 +97,7 @@
     return {
       e: e, w: e.parentNode, slug: d.slug, c: d.c, f: d.f.split(" "), k: d.k, h: d.h, r: d.r, d: d.d || "", b: b,
       o: d.s === "ended" ? -3 : b || (d.k === "Tax-free later" ? -1 : -2),
-      s: d.s || "open", n: "n" in d, l: d.l || "",
+      s: d.s || "open", n: "n" in d, cl: "cl" in d, l: d.l || "",
       name: e.querySelector(".nm").textContent, line: e.querySelector(".ds").textContent,
       law: (e.querySelector(".lw") || {}).textContent || "", basis: (e.querySelector(".upto em") || {}).textContent || "",
       rg: (e.querySelector(".rg") || {}).textContent || "",
@@ -110,7 +110,10 @@
   var ORDER = { dec15: 1, dec31: 2, mar15: 3, mar31: 4, itr: 5, itrbiz: 5.5, event: 6, "": 9 };
   var ord = function (k) { return k in ORDER ? ORDER[k] : 8; };
   var DL = DATA.deadlines;
-  var t = { q: "", rg: "", state: "", sort: "worth", cat: "all", who: [], k: "", h: "", w: "", v: "", n: false, o: false, more: false };
+  var t = { q: "", rg: "", state: "", sort: "worth", cat: "all", who: [], k: "", h: "", w: "", v: "", n: false, o: false, c: false, m: false, more: false };
+  // Rows un-saved while "Saved only" is on stay in view until the next filter change, so focus is not lost.
+  var keepSaved = {};
+  var isSaved = function (r) { return TB.list.indexOf(r.slug) >= 0 || !!keepSaved[r.slug]; };
   var sorted = "worth|";
 
   var P = new URLSearchParams(location.search);
@@ -119,6 +122,7 @@
   if (P.get("who")) t.who = P.get("who").split(",");
   t.n = P.get("n") === "1";
   t.o = P.get("o") === "1";
+  t.c = P.get("c") === "1";
   t.state = (t.state || "").toUpperCase();
   try {
     if (!P.toString()) {
@@ -186,6 +190,8 @@
     }
     if (t.n && !r.n) return false;
     if (t.o && r.s === "ended") return false;
+    if (t.c && !r.cl) return false;
+    if (t.m && !isSaved(r)) return false;
     return true;
   }
   function cmp(a, b) {
@@ -209,6 +215,8 @@
     if (t.cat !== "all") bits.push("topic: " + label('#topics [data-cat="' + t.cat + '"]'));
     if (t.w) bits.push(label('.opt[data-f="w"][data-v="' + t.w + '"]'));
     if (t.k) bits.push(label('.opt[data-f="k"][data-v="' + t.k + '"]'));
+    if (t.c) bits.push("has a calculator");
+    if (t.m) bits.push("the ones I saved");
     return bits.join("; ");
   }
   function prompt() {
@@ -234,8 +242,9 @@
     }).join("\n");
   }
 
-  var shown = rows;
-  function paint() {
+  var shown = rows, NOTHING = $("#nothing").textContent;
+  function paint(soft) {
+    if (soft !== true) keepSaved = {};
     shown = rows.filter(function (r) { return match(r); });
     var keep = new Set(shown);
     rows.forEach(function (r) { r.w.hidden = !keep.has(r); });
@@ -249,6 +258,7 @@
     }
     shown.sort(cmp);
     $("#nothing").hidden = shown.length > 0;
+    $("#nothing").textContent = t.m && !TB.list.length ? "Nothing saved yet. Press Save on any break to keep it on My list." : NOTHING;
     var openShown = shown.filter(function (r) { return r.s !== "ended"; }).length;
     $("#rtext").innerHTML = "<b>" + openShown + "</b> of " + OPEN + " breaks" +
       (t.state && stateInfo ? " and <b>" + stateInfo.rows.length + "</b> for " + TB.esc(stateInfo.n) : "") +
@@ -260,7 +270,7 @@
         (hiddenByFilters === 1 ? "it" : "them") + "</button></span>";
     }
     var active = t.who.length + ["k", "h", "w", "v", "rg"].filter(function (k) { return t[k]; }).length +
-      (t.n ? 1 : 0) + (t.o ? 1 : 0) + (t.cat !== "all" ? 1 : 0) + (t.q ? 1 : 0);
+      (t.n ? 1 : 0) + (t.o ? 1 : 0) + (t.c ? 1 : 0) + (t.m ? 1 : 0) + (t.cat !== "all" ? 1 : 0) + (t.q ? 1 : 0);
     $("#clear").hidden = !active;
     $$("#topics button").forEach(function (b) {
       var c = b.getAttribute("data-cat");
@@ -271,12 +281,25 @@
     });
     $$(".key").forEach(function (b) { b.setAttribute("aria-pressed", t.who.indexOf(b.getAttribute("data-who")) >= 0); });
     $$(".opt").forEach(function (b) { b.classList.toggle("on", (t[b.getAttribute("data-f")] || "") === b.getAttribute("data-v")); });
-    $$(".tog").forEach(function (b) { b.setAttribute("aria-pressed", !!t[b.getAttribute("data-t")]); });
+    $$(".tog").forEach(function (b) {
+      var k = b.getAttribute("data-t"), c = b.querySelector(".tc");
+      b.setAttribute("aria-pressed", !!t[k]);
+      if (!c) return;
+      // How many open breaks this switch would leave, with every other filter as it is.
+      // "Saved only" counts what is saved now, not rows kept in view after an un-save.
+      var was = t[k], kept = keepSaved;
+      t[k] = true;
+      if (k === "m") keepSaved = {};
+      var n = rows.filter(function (r) { return r.s !== "ended" && match(r); }).length;
+      t[k] = was;
+      keepSaved = kept;
+      c.textContent = n;
+    });
     $$(".rail [data-when]").forEach(function (b) {
       var w = b.getAttribute("data-when");
       if (w) b.setAttribute("aria-pressed", t.w === w);
     });
-    var more = ["k", "h", "w", "v"].filter(function (k) { return t[k]; }).length + (t.n ? 1 : 0) + (t.o ? 1 : 0);
+    var more = ["k", "h", "w", "v"].filter(function (k) { return t[k]; }).length + (t.n ? 1 : 0) + (t.o ? 1 : 0) + (t.c ? 1 : 0) + (t.m ? 1 : 0);
     $("#nf").textContent = more || "";
     $("#panel").classList.toggle("on", t.more);
     $("#more").setAttribute("aria-expanded", t.more);
@@ -307,6 +330,7 @@
     if (t.who.length) u.set("who", t.who.join(","));
     if (t.n) u.set("n", "1");
     if (t.o) u.set("o", "1");
+    if (t.c) u.set("c", "1");
     var qs = u.toString();
     history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
     try { localStorage.setItem("tb-f", JSON.stringify({ state: t.state, who: t.who, rg: t.rg })); } catch (e) {}
@@ -357,7 +381,7 @@
   });
 
   function reset() {
-    t.cat = "all"; t.who = []; t.k = t.h = t.w = t.v = t.rg = ""; t.n = t.o = false;
+    t.cat = "all"; t.who = []; t.k = t.h = t.w = t.v = t.rg = ""; t.n = t.o = t.c = t.m = false;
   }
   document.addEventListener("click", function (e) {
     var n = e.target, a;
@@ -393,15 +417,20 @@
       b.textContent = on ? "Saved" : "Save";
       b.setAttribute("aria-label", (on ? "Saved: " : "Save ") + (bySlug[s] ? bySlug[s].name : s));
     });
+    var n = TB.list.filter(function (s) { return bySlug[s]; }).length, lk = $("#mylk b");
+    if (lk) lk.textContent = n;
   }
   fed.addEventListener("click", function (e) {
     var b = e.target.closest(".sv");
     if (!b) return;
-    TB.toggle(b.getAttribute("data-s"));
+    var s = b.getAttribute("data-s");
+    TB.toggle(s);
+    if (t.m && TB.list.indexOf(s) < 0) keepSaved[s] = 1;
     paintSaves();
+    paint(true);
   });
   paintSaves();
-  TB.onFresh.push(paintSaves);
+  TB.onFresh.push(function () { paintSaves(); paint(true); });
 
   pickState();
   R.onHover(R.hover);

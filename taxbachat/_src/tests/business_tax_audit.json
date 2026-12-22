@@ -260,6 +260,104 @@
    }
   },
   {
+   "name": "Regression (section 58(7), (8)): F&O ₹1.5 crore, ₹3L profit (under 6% = ₹9L), ₹20L other income, scheme used in the last five years: audit needed",
+   "in": {
+    "kind": "fo",
+    "turn": 15000000,
+    "profit": 300000,
+    "oth": 2000000,
+    "cpay": "low",
+    "used": true
+   },
+   "tol": 0,
+   "expect": {
+    "n.audit": 2,
+    "n.scope": 1,
+    "n.deemed": 900000,
+    "verdict": "~Yes, you need"
+   }
+  },
+  {
+   "name": "Regression (section 58(3)): same, scheme never used: probably needed, with the caveat to check with a CA",
+   "in": {
+    "kind": "fo",
+    "turn": 15000000,
+    "profit": 300000,
+    "oth": 2000000,
+    "cpay": "low"
+   },
+   "tol": 0,
+   "expect": {
+    "n.audit": 1,
+    "verdict": "~probably",
+    "hint": "~Check with your CA"
+   }
+  },
+  {
+   "name": "Regression: F&O ₹3.5 crore, above the ₹3 crore scheme limit and below ₹10 crore: ₹3L profit brings no audit, even after using the scheme",
+   "in": {
+    "kind": "fo",
+    "turn": 35000000,
+    "profit": 300000,
+    "oth": 2000000,
+    "cpay": "low",
+    "used": true
+   },
+   "tol": 0,
+   "expect": {
+    "n.audit": 0,
+    "n.scope": 0
+   }
+  },
+  {
+   "name": "Regression, cash edge: business ₹2.5 crore with exactly 5% cash (₹12.5L), ₹3L profit, ₹20L other income: within the ₹3 crore scheme limit and the ₹10 crore audit limit, so probably (section 58(3))",
+   "in": {
+    "kind": "biz",
+    "turn": 25000000,
+    "cash": 1250000,
+    "profit": 300000,
+    "oth": 2000000,
+    "cpay": "low"
+   },
+   "tol": 0,
+   "expect": {
+    "n.audit": 1,
+    "n.scope": 1,
+    "n.limit": 100000000
+   }
+  },
+  {
+   "name": "Regression, cash edge: same with ₹1 more cash (over 5%): the audit limit falls to ₹1 crore and the scheme's to ₹2 crore, so audit needed on turnover",
+   "in": {
+    "kind": "biz",
+    "turn": 25000000,
+    "cash": 1250001,
+    "profit": 300000,
+    "oth": 2000000,
+    "cpay": "low"
+   },
+   "tol": 0,
+   "expect": {
+    "n.audit": 2,
+    "n.scope": 0,
+    "n.limit": 10000000
+   }
+  },
+  {
+   "name": "Regression, cash edge: F&O ₹2.5 crore with more than 5% of payments in cash, ₹3L profit, never used: over the ₹1 crore limit and below 6%, audit needed (the trading pages' cash box gives the same)",
+   "in": {
+    "kind": "fo",
+    "turn": 25000000,
+    "profit": 300000,
+    "oth": 2000000,
+    "cpay": "high"
+   },
+   "tol": 0,
+   "expect": {
+    "n.audit": 2
+   }
+  },
+  {
    "name": "Nothing entered",
    "in": {
     "kind": "biz",

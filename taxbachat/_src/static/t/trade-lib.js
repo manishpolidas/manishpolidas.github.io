@@ -4,7 +4,7 @@
    TB.trade.expenses(v)     the expense fields added up
    TB.trade.one(o, regime)  losses set off as the law allows, then tax through TB.tax.compute
    TB.trade.run(o, key)     one() in both regimes, and again without the activity in o[key] for the difference
-   TB.trade.audit(o)        the tax-audit test under section 44AB (now 63)
+   TB.trade.audit(o)        the tax-audit test under section 44AB (now 63): TB.auditRule in audit-rule.js
    TB.trade.advance(...)    advance tax instalments
    TB.trade.report(p)       the result object both calculators show
 
@@ -106,14 +106,17 @@
     return r;
   };
 
-  // The audit test: turnover above ₹10 crore (₹1 crore with more than 5% in cash), or leaving presumptive tax within
-  // five years with profit under 6% of turnover and income above the basic exemption.
+  // The audit test is TB.auditRule (audit-rule.js), the same rule as the tax audit checker: turnover over ₹10 crore
+  // (₹1 crore with more than 5% in cash), unless the profit declared is the presumptive one (section 63(2)); or, within
+  // the presumptive scheme's limits, profit under 6% of turnover with income above the basic exemption (section 58(3),
+  // "probably", level 1; level 2 after using the scheme in the last five years, section 58(7) and (8)). Trading is all
+  // by bank, so the presumptive profit is 6% of the trading turnover; the cash box ("receipts or payments") is taken as
+  // more than 5% of both, the stricter reading.
   L.audit = function (o) {
-    var t = pos(o.turnover) + pos(o.oturn), lim = o.cash ? 1e7 : 1e8;
-    var a = { t: t, lim: lim, limWords: o.cash ? "₹1 crore" : "₹10 crore", need: false, why: "" };
-    if (t > lim) { a.need = true; a.why = "turnover"; }
-    else if (o.presum && pos(o.turnover) && o.profit < 0.06 * pos(o.turnover) && o.ti > o.basic) { a.need = true; a.why = "presumptive"; }
-    a.near = !a.need && t > 0.8 * lim;
+    var t = pos(o.turnover) + pos(o.oturn);
+    var a = TB.auditRule({ kind: "biz", turnover: t, lowR: !o.cash, lowP: !o.cash, used: !!o.presum, profit: o.profit,
+      deemed: pos(o.turnover) ? Math.round(0.06 * pos(o.turnover)) : 0, ti: o.ti, basic: o.basic });
+    a.need = a.level > 0;
     return a;
   };
 
@@ -197,7 +200,8 @@
     var rows = [
       [cap(what) + (net < 0 ? " loss" : " profit") + " after expenses", Math.abs(net)],
       ["Turnover for the tax audit test", bk.turnover],
-      ["Tax audit", aud.need ? (aud.why === "turnover" ? "Needed: turnover over " + aud.limWords : "Likely: see below") : "Not needed"],
+      ["Tax audit", aud.why === "turnover" ? "Needed: turnover over " + aud.limWords : aud.why === "lock-in" ? "Needed: see below" :
+        aud.level === 1 ? "Probably needed: check with your CA" : aud.overT ? "Not needed on the presumptive scheme: see below" : "Not needed"],
       ["Return", gone(aud.need ? "2027-10-31" : "2027-08-31") ? "ITR-3, due by " + due + ", which has passed; " + LATE : "ITR-3, by " + due],
       me.cfSpec ? ["Speculative loss to carry forward, four years", me.cfSpec] : null,
       me.cfBiz ? ["Business loss to carry forward, eight years", me.cfBiz] : null,
@@ -262,13 +266,19 @@
         (gone("2027-10-31") ? "accountant audits your accounts; Form 26 was due by 30 September 2027 and your return by " + DUE_AUDIT + "." :
         gone("2027-09-30") ? "accountant audits your accounts; Form 26 was due by 30 September 2027, and your return is due by " + DUE_AUDIT + "." :
         "accountant audits your accounts and files Form 26 by 30 September 2027, and your return is due by " + DUE_AUDIT + "."));
-    if (aud.need && aud.why === "presumptive")
-      hints.push("<b>A tax audit is likely.</b> You used presumptive tax in the last five years and now declare less than 6% of your " +
-        what + " turnover as profit, with income above the basic exemption. See a chartered accountant: you need an audit, and you can’t " +
-        "go back to presumptive tax for five years.");
+    if (aud.why === "lock-in")
+      hints.push("<b>Tax audit needed.</b> You used presumptive tax in the last five years and now declare less than 6% of your " +
+        what + " turnover as profit, with income above the basic exemption (section 58(7) and (8)). See a chartered accountant: " +
+        "you need books and an audit, and you can’t go back to presumptive tax for five years.");
+    if (!aud.level && aud.overT)
+      hints.push("<b>Over the " + aud.limWords + " limit, but within the presumptive scheme.</b> Section 63(2) excuses the audit if you " +
+        "declare your profit under the presumptive scheme (section 58(2)): at least 6% of turnover, " + M(aud.deemed) + " here. Whether " +
+        "traders can use the scheme is disputed; if you declare from your books instead, you need an audit. Check with your CA.");
     if (spec && net < 0 && otherNet > 0)
       hints.push("<b>Your intraday loss can’t reduce your F&O profit.</b> A speculative loss offsets only speculative profit; the " +
         M(otherNet) + " of F&O profit is taxed in full.");
+    if (aud.why === "lower")
+      hints.push(TB.auditRule.caveat(what + " turnover", M(aud.deemed) + " (6%)", true));
     if (R.alt.tax.total < t.total)
       hints.push("<b>The " + aname + " would cost " + M(t.total - R.alt.tax.total) + " less.</b> With business income you are in the new " +
         "regime unless you opt out with a form filed by the return’s due date, and once out you can come back only once.");
@@ -302,11 +312,11 @@
     return {
       verdict: verdict, sub: sub, cmp: cmp, rows: rows, table: table, html: html, hint: hints[0] || "",
       work: work, notes: hints.slice(1).concat(notes), csv: csv,
-      share: T.strip(verdict) + ". " + cap(what) + " turnover " + M(bk.turnover) + "; tax audit " + (aud.need ? "needed" : "not needed") + ".",
+      share: T.strip(verdict) + ". " + cap(what) + " turnover " + M(bk.turnover) + "; tax audit " + (aud.level === 2 ? "needed" : aud.level ? "probably needed" : "not needed") + ".",
       n: { net: net, turnover: bk.turnover, win: bk.win, lose: bk.lose, expenses: ex.total, extra: extra, saved: saved,
         total: t.total, totalNew: R["new"].tax.total, totalOld: R.old.tax.total, ti: t.ti,
         cfSpec: me.cfSpec, cfBiz: me.cfBiz, bfsUsed: me.bfsUsed, bfbUsed: me.bfbUsed, bizVsSpec: me.bizVsSpec,
-        vsOther: u.other, vsStcg: u.stcg, vsLtcg: u.ltcg, audit: aud.need ? 1 : 0, tds: tds, advDue: adv.due, advNeed: adv.need ? 1 : 0,
+        vsOther: u.other, vsStcg: u.stcg, vsLtcg: u.ltcg, audit: aud.need ? 1 : 0, auditLevel: aud.level, tds: tds, advDue: adv.due, advNeed: adv.need ? 1 : 0,
         adv75: adv.rows[2].cum, older: bk.turnover + pos(p.prem) }
     };
   };

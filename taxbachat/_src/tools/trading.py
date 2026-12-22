@@ -130,7 +130,7 @@ def tools(ui):
              "see the tax, what carries forward, your turnover, whether you need a tax audit, and the advance tax.",
         form=intra_form,
         script="t/trade-intraday.js",
-        scripts=["t/trade-lib.js"],
+        scripts=["t/audit-rule.js", "t/trade-lib.js"],
         css=CSS,
         empty="Enter your trades to see the tax.",
         example={"win": "300000", "lose": "100000", "brk": "20000", "stt": "5000", "salary": "1500000"},
@@ -176,8 +176,11 @@ def tools(ui):
                  "through a broker is all by bank. With more cash than that, the limit is ₹1 crore.",
                  "<b>Add every business.</b> The test is on all your business turnover together, F&O included.",
                  "<b>The presumptive trap.</b> If you declared presumptive income under section 44AD (now 58) in any of "
-                 "the last five years and now declare less than it requires, you need an audit when your income is "
-                 "above the basic exemption.",
+                 "the last five years and now declare less than 6% of turnover, you need an audit when your income is "
+                 "above the basic exemption (section 58(7) and (8)). Section 58(3) of the 2025 Act reads as asking the "
+                 "same of anyone within the scheme’s turnover limits (₹3 crore, ₹2 crore with more cash) who declares "
+                 "less than 6%, even if they never used it; it is read both ways, so the calculator says ‘probably’ "
+                 "and you should check with your CA.",
                  "<b>Dates.</b> With an audit, the accountant files the report in Form 26, which replaced Forms 3CA, "
                  "3CB and 3CD, by 30 September 2027, and your return is due by 31 October 2027. Without one, ITR-3 is "
                  "due by 31 August 2027.",
@@ -285,7 +288,7 @@ def tools(ui):
              "advance tax.",
         form=fo_form,
         script="t/trade-fo.js",
-        scripts=["t/trade-lib.js"],
+        scripts=["t/audit-rule.js", "t/trade-lib.js"],
         css=CSS,
         empty="Enter your F&O profit and loss to see the tax.",
         example={"fprof": "100000", "floss": "250000", "brk": "15000", "stt": "10000", "salary": "1500000",
@@ -335,11 +338,13 @@ def tools(ui):
                 "<b>The limits.</b> A tax audit under section 44AB (now 63) is needed when business turnover is above "
                 "₹10 crore and no more than 5% of receipts and payments are in cash; trading through a broker is all "
                 "by bank. With more cash, the limit is ₹1 crore. Add all your business turnover together.",
-                "<b>A loss alone doesn’t bring an audit.</b> Under the old Act, a trader below the limit needed one "
-                "only after declaring presumptive income under section 44AD in one of the previous five years and "
-                "then declaring less, with income above the basic exemption. The 2025 Act keeps that rule for people "
-                "leaving presumptive tax. Some accountants still advise an audit for any loss; ask yours if you have "
-                "a large loss and other business income.",
+                "<b>A loss or low profit may now bring an audit.</b> Under the old Act, a trader below the limit needed "
+                "one only after declaring presumptive income under section 44AD in one of the previous five years and "
+                "then declaring less, with income above the basic exemption. The 2025 Act keeps that rule (section "
+                "58(7) and (8)), and section 58(3) adds one without the five-year condition: within the presumptive "
+                "scheme’s turnover limits, declaring less than 6% with income above the basic exemption means books "
+                "and an audit. It is read both ways, so the calculator says ‘probably needed’ for it; check with your "
+                "CA, the same answer as the " + tool("tax-audit-checker", "tax audit checker") + " gives.",
                 "<b>Presumptive tax for traders is disputed.</b> Section 44AD (now 58) lets a small resident business "
                 "declare 6% of turnover received by bank as its profit, with no books or audit, up to ₹3 crore of "
                 "turnover. Some traders use it with the ICAI turnover; others say it was never meant for trading. On "

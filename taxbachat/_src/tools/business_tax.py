@@ -232,7 +232,7 @@ def tools(ui):
              "Income-tax Act, 2025 asks you for one this year, why, by when, and what it costs to miss it.",
         form=a_form,
         script="t/biz-audit.js",
-        scripts=("t/biz-common.js",),
+        scripts=("t/biz-common.js", "t/audit-rule.js"),
         css=hide_css,
         example={"kind": "biz", "turn": "15000000", "cash": "1500000", "profit": "500000"},
         related=["business-expenses", "presumptive-tax-for-small-business", "presumptive-tax-for-professionals",

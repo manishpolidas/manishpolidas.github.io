@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 190,
+ "count": 191,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -2745,6 +2745,36 @@
     "salary": "2500000"
    },
    "empty": "Add your homes and what each could fetch in rent."
+  },
+  {
+   "slug": "property-deal-value-gap-checker",
+   "name": "Property deal value gap checker",
+   "group": "invest",
+   "blurb": "Price below the circle rate? See if the stamp duty value becomes the seller’s sale price, and if the buyer is taxed on the gap.",
+   "url": "https://manishpolidas.github.io/taxbachat/property-deal-value-gap-checker/",
+   "keywords": [
+    "circle rate",
+    "stamp duty value",
+    "ready reckoner",
+    "50c",
+    "56(2)(x)",
+    "43ca",
+    "section 78",
+    "92(2)(m)",
+    "below circle rate",
+    "undervalued property",
+    "110%",
+    "agreement date",
+    "guidance value"
+   ],
+   "example": {
+    "side": "seller",
+    "held": "cap",
+    "price": "8000000",
+    "sdvreg": "9200000",
+    "regime": "new"
+   },
+   "empty": "Enter the agreed price and the stamp duty value to see the result."
   },
   {
    "slug": "capital-gains-exemption-calculator",

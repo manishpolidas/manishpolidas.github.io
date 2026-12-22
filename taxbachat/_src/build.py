@@ -1244,6 +1244,7 @@ GUIDE_CALC = {
     "underground-allowance-for-miners": ("special-allowances-calculator", "tax-free underground allowance"),
     "helper-allowance": ("special-allowances-calculator", "tax-free helper allowance"),
     "academic-and-research-allowance": ("special-allowances-calculator", "tax-free research allowance"),
+    "agricultural-income": ("agricultural-income-tax-calculator", "tax with your farm income"),
 }
 
 # Guides a calculator lists but where no calculator works out the guide's main question; kept off the warning.

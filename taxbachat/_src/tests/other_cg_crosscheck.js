@@ -60,23 +60,7 @@ const ASSETS = {
 };
 
 // Known bugs: check key -> note. The check still runs; a pass prints "FIXED?" so the entry can go.
-const FIXME = {
-  "tax|bondC|capital-gains-statement-analyser/":
-    "FIXME: the analyser's own guess reads a listed company NCD (\"Kaveri Cement Ltd 8.25% NCD 2029\", ISIN INE123A07015: the 07 " +
-    "marks a debenture, not a share) as shares or an equity fund, by the \"Ltd\" in its name, so a short-term gain pays 20% (111A) " +
-    "instead of slab and a long-term one gets the ₹1.25 lakh 112A exemption. ₹3 lakh gain held 12 months: ₹1,04,000 at ₹10 lakh " +
-    "income (wanted ₹78,000), ₹62,400 at ₹20 lakh (wanted ₹78,000), ₹68,640 at ₹60 lakh (wanted ₹1,02,960); Fix in auto() in static/t/cgi-core.js (an INE…07/08 ISIN is a debenture: othL).",
-  "holding period|bondB|capital-gains-statement-analyser/":
-    "FIXME: a listed corporate bond row (\"Tapti Power Ltd 7.9% Secured Bond 2029\", ISIN INE456B07023) is read as a debt fund " +
-    "by the word \"Bond\" (K_DEBT in static/t/cgi-core.js), and bought from 1 April 2023 it is then slab-rate whatever the holding " +
-    "(st76). The analyser's own rule (\"other listed securities are long-term after 12 months\"; section 50AA/76 covers unlisted " +
-    "bonds and market-linked debentures) makes it long-term after 12 months: held 12 months and a day, 24 months, 24 months and a " +
-    "day it says short-term.",
-  "tax|bondB|capital-gains-statement-analyser/":
-    "FIXME: the same listed bond read as a debt fund (see the holding-period entry): ₹3 lakh gain held 12 months and a day pays " +
-    "slab, ₹78,000 at ₹20 lakh income (wanted ₹39,000 at 12.5%) and ₹1,02,960 at ₹60 lakh (wanted ₹42,900); at ₹10 lakh ₹78,000 " +
-    "(wanted ₹80,600: the gain takes the income over the rebate limit either way, and slab tax on it happens to be less)."
-};
+const FIXME = {};
 
 const HELP = `
   window.__R = function (slug, inp) {

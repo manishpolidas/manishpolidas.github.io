@@ -280,6 +280,43 @@
    "expect": {
     "n.real": 0.0208
    }
+  },
+  {
+   "name": "80 or over, old regime, 55,10,000 at 10% paid out: interest 5,51,000 less 80TTB 50,000 = 5,01,000; 5 lakh exempt at 80, tax 208; TDS above the senior limit",
+   "in": {
+    "sen": "y80",
+    "sch": "fdp",
+    "amt": 5510000,
+    "rate": 10,
+    "yrs": 1,
+    "mon": 0,
+    "pan": "y",
+    "regime": "old",
+    "inc": 0
+   },
+   "expect": {
+    "n.interest": 551000,
+    "n.tax": 208,
+    "n.tds1": 55100
+   }
+  },
+  {
+   "name": "The same at 60 to 79: 3 lakh exempt, tax 10,608",
+   "in": {
+    "sen": "y",
+    "sch": "fdp",
+    "amt": 5510000,
+    "rate": 10,
+    "yrs": 1,
+    "mon": 0,
+    "pan": "y",
+    "regime": "old",
+    "inc": 0
+   },
+   "expect": {
+    "n.tax": 10608,
+    "n.tds1": 55100
+   }
   }
  ]
 }

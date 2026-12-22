@@ -17,6 +17,8 @@
     {"name": "Age 76, pension and interest from one bank: Form 125 rule applies",
      "in": {"age": 76, "pen": 400000, "bint": 100000, "same": true}, "expect": {"n.p194": 1, "hint": "~Form 125"}},
     {"name": "Age 76 with rent: the no-return rule does not apply",
-     "in": {"age": 76, "pen": 400000, "bint": 100000, "rent": 100000, "same": true}, "expect": {"n.p194": 0, "hint": "~does not apply"}}
-  ]
+     "in": {"age": 76, "pen": 400000, "bint": 100000, "rent": 100000, "same": true}, "expect": {"n.p194": 0, "hint": "~does not apply"}},
+    {"name": "SCSS interest counts for 80TTB with bank interest (both deposits): 65, pension 6L, bank 40,000, SCSS 8,200, old: 5,50,000 + 48,200 − 48,200 = 5,50,000 → 10,000 + 10,000 = 20,000 ×1.04 = 20,800", "in": {"age": 65, "pen": 600000, "bint": 40000, "scss": 8200, "res": "res"}, "expect": {"n.ttb": 48200, "n.od": 20800}},
+    {"name": "80TTB on bank plus SCSS interest is capped once at 50,000: bank 45,000 + SCSS 20,000", "in": {"age": 70, "pen": 300000, "bint": 45000, "scss": 20000, "res": "res"}, "expect": {"n.ttb": 50000}}
+ ]
 }

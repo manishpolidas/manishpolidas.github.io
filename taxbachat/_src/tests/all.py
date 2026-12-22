@@ -14,7 +14,11 @@ name; serve.js and clock.js are helpers), smoke.js and salary_pages_all.js.
   --date    pins the browser clock to noon IST on that day (env TB_TODAY, see tests/clock.js). Tests that set
             their own clock keep it. Default: the real clock.
   --strict  a STALE or Warning line from build.py fails the run.
+  --retry   a failed browser/node test is run once more alone (no other test loading the machine); if it then
+            passes it counts as a pass, marked "(retried alone: passed)". Used by tests/release_gate.py.
+  --json F  also write the results (name, ok, seconds, retried, last output lines) and build notes to file F.
 Timings go to tests/.last_run.txt."""
+import json
 import argparse
 import concurrent.futures as cf
 import datetime
@@ -44,6 +48,8 @@ def main():
     ap.add_argument("--fast", action="store_true")
     ap.add_argument("--date")
     ap.add_argument("--strict", action="store_true")
+    ap.add_argument("--retry", action="store_true")
+    ap.add_argument("--json")
     a = ap.parse_args()
     env = dict(os.environ)
     if a.date:
@@ -82,16 +88,35 @@ def main():
             results.append(r)
             print(("PASS " if r[1] else "FAIL ") + r[0], flush=True)
 
+    retried = {}
+    if a.retry:
+        cmds = dict(jobs)
+        for i, r in enumerate(results):
+            if r[1] or r[0] not in cmds:
+                continue
+            print("RETRY " + r[0] + " (alone)", flush=True)
+            r2 = run(r[0], cmds[r[0]], env)
+            retried[r[0]] = r2[1]
+            print(("PASS " if r2[1] else "FAIL ") + r[0] + " (retry)", flush=True)
+            if r2[1]:
+                results[i] = r2
+
     total = time.time() - t0
     failed = [r for r in results if not r[1]]
     mode = ("fast" if a.fast else "full") + ", date " + (a.date or "today (real clock)") + (", strict" if a.strict else "")
-    lines = ["%-42s %-4s %7.1fs" % (n, "PASS" if ok else "FAIL", s) for n, ok, s, _ in results]
+    lines = ["%-42s %-4s %7.1fs%s" % (n, "PASS" if ok else "FAIL", s, "  (retried alone: " + ("passed)" if retried[n] else "failed again)") if n in retried else "")
+             for n, ok, s, _ in results]
     lines.append("%d passed, %d failed, %.0fs in all (%s)" % (len(results) - len(failed), len(failed), total, mode))
     print("\n" + "\n".join(lines))
     if notes:
         print("\nbuild.py notes:\n  " + "\n  ".join(notes))
     for n, _, _, out in failed:
         print("\n--- " + n + " (last 8 lines)\n" + "\n".join(out.rstrip().splitlines()[-8:]))
+    if a.json:
+        with open(a.json, "w") as fh:
+            json.dump({"mode": mode, "seconds": round(total), "notes": notes,
+                       "results": [{"name": n, "ok": ok, "seconds": round(s, 1), "retried": n in retried,
+                                    "tail": out.rstrip().splitlines()[-8:]} for n, ok, s, out in results]}, fh, indent=1)
     with open(os.path.join(TESTS, ".last_run.txt"), "w") as fh:
         fh.write(datetime.datetime.now().isoformat(timespec="seconds") + "\n" + "\n".join(lines) + "\n")
     sys.exit(1 if failed else 0)

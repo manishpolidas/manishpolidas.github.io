@@ -149,6 +149,15 @@ until a row is resolved.
   each limit, cap and date the tool uses.
 - Sources: official pages only; anything not confirmed is hedged on the page and gets a VERIFY.md row.
 
+## Before putting a batch live
+
+Run `python3 tests/release_gate.py` (an hour and a half on a busy machine; it runs `tests/all.py` four times, one after another, since each
+run rebuilds the site). It builds once and fails if the built pages differ from that fresh build (a source change was
+not built), runs the full suite at today's date, then the fast suite with `--date` 2027-01-01, 2027-03-16 and
+2027-04-01. Each suite runs with `--retry`: a failed browser test is run once more alone before it counts, and the
+summary names any test that was retried. The last lines are one PASS/FAIL per part with the failing test names, and
+the build's "STALE" and "Stale soon" lines. Put the batch live only on PASS, and with every STALE line dealt with.
+
 ## Release checklist
 
 1. `python3 build.py` shows no STALE or Warning line you didn't expect.

@@ -15,7 +15,7 @@ import re
 
 import config as C
 
-# The six calculators, and the English slug each page mirrors (the old-vs-new page is built by build.py).
+# The calculators (two more are added at the end of this file), and the English slug each page mirrors (the old-vs-new page is built by build.py).
 SLUGS = ["old-vs-new", "income-tax-calculator", "hra-calculator", "in-hand-salary-calculator", "march-tax-saver",
          "advance-tax-calculator"]
 LANG_NAME = "हिन्दी"
@@ -1089,3 +1089,148 @@ def add_season(en, nobiz, biz):
     E[en] = (f"कर वर्ष 2026-27 ख़त्म हो चुका है। ये कैलकुलेटर 2026-27 के नियमों पर चलते हैं — इनसे अपना 2026-27 का रिटर्न "
              f"भरें (अंतिम तारीख़ {hi_date(nobiz)}; कारोबार या पेशे की आय हो और ऑडिट (audit) ज़रूरी न हो तो {hi_date(biz)})। "
              f"2027-28 की दरें अभी नहीं जोड़ी गई हैं।")
+
+
+# ==== round 2026-12-22: Hindi pages for TDS for the rest of the year and Which year is it (calc_hi.py PAGES) ====
+SLUGS += ["tds-rest-of-year-calculator", "tax-year-converter"]
+_MON = "(?:" + "|".join(MONTHS) + ")"
+_N = r"(\d+ months?)"
+_SPAN = r"(" + _MON + r" to March|March)"
+_TYP = "आम तौर पर ऐसा होता है; आपके नियोक्ता का पेरोल अलग हो सकता है।"
+_LNK = r"(<a [^>]+>)"
+E.update({
+    # shared: the banner when a page opens from a share link (tools.js)
+    "These figures came from a link, so they are not saved and your own saved figures are untouched.":
+        "ये आँकड़े एक लिंक से आए हैं, इसलिए सहेजे नहीं गए हैं और आपके अपने सहेजे आँकड़े जस के तस हैं।",
+    "Keep these": "इन्हें रखें",
+    "March": "मार्च", "Information, not advice.": "यह जानकारी है, सलाह नहीं।",
+    # tds-rest-of-year-calculator (static/t/tds-rest.js)
+    "Your tax and TDS": "आपका कर और TDS",
+    "Tax for the year, estimated": "साल का कर, अनुमानित",
+    "TDS deducted so far": "अब तक कटा TDS",
+    "Add up the TDS on your payslips from April, or read it from your last payslip":
+        "अप्रैल से अपनी वेतन पर्चियों (payslips) का TDS जोड़ें, या अपनी पिछली वेतन पर्ची से पढ़ें",
+    "Months left, this month included": "बचे महीने, यह महीना मिलाकर",
+    "Blank counts from today’s date in India: January 3, February 2, March 1; April to December, the months to March with this one included":
+        "खाली छोड़ें तो गिनती भारत की आज की तारीख़ से होती है: जनवरी में 3, फ़रवरी में 2, मार्च में 1; अप्रैल से दिसंबर तक, मार्च तक के महीने, यह महीना मिलाकर",
+    "Your TDS to March": "मार्च तक आपका TDS",
+    "Enter your tax for the year to see the months left.": "बचे महीनों का हिसाब देखने के लिए साल का अपना कर डालें।",
+    "Check your figures": "अपने आँकड़े जाँचें",
+    "The tax for the year and the TDS so far can’t be below zero.": "साल का कर और अब तक का TDS शून्य से कम नहीं हो सकते।",
+    "Check the months left": "बचे महीने जाँचें",
+    "Months left is a whole number from 0 to 12. Leave it blank to count from today’s date in India.":
+        "बचे महीने 0 से 12 तक की पूरी संख्या होनी चाहिए। भारत की आज की तारीख़ से गिनने के लिए इसे खाली छोड़ें।",
+    "No months are left in this tax year": "इस कर वर्ष में कोई महीना नहीं बचा",
+    "The TDS so far matches the tax for the year.": "अब तक का TDS साल के कर के ठीक बराबर है।",
+    "No more TDS is needed": "और TDS की ज़रूरत नहीं", "Nothing to deduct": "काटने को कुछ नहीं",
+    "Your employer may still deduct if its own figure for the year is higher. If you think it is too high, ask payroll for its working.":
+        "अगर नियोक्ता के हिसाब से साल का कर ज़्यादा है तो वह फिर भी TDS काट सकता है। आपको यह ज़्यादा लगे तो पेरोल से उसका हिसाब माँगें।",
+    "Tax for the year": "साल का कर", "Paid over the tax for the year": "साल के कर से ज़्यादा भरा",
+    "Tax left": "बचा कर", "Months left": "बचे महीने", "TDS each month from now": "अब से हर महीने TDS",
+    "In March, with the rupees left over": "मार्च में, बचे रुपयों समेत", "Average a month so far": "अब तक का महीने का औसत",
+    "Refund when you file, on these figures": "रिटर्न भरने पर रिफंड, इन आँकड़ों पर",
+    "As you entered": "जैसा आपने डाला", "Less TDS so far": "घटा: अब तक का TDS", "Paid over": "ज़्यादा भरा",
+    "TDS so far minus the tax for the year": "अब तक का TDS घटा साल का कर",
+    "Tax for the year minus TDS so far": "साल का कर घटा अब तक का TDS",
+    "Each month": "हर महीने", "Average so far": "अब तक का औसत", "Each month from now": "अब से हर महीने",
+    "Information, not advice. The even spread is the usual payroll method; your employer works the final TDS from its own records, the proofs it accepted and any bonus.":
+        "यह जानकारी है, सलाह नहीं। बराबर बाँटना पेरोल का आम तरीक़ा है; आपका नियोक्ता आख़िरी TDS अपने रिकॉर्ड, माने गए सबूतों और किसी बोनस के आधार पर निकालता है।",
+    "Months left, this month included: January 3, February 2, March 1; April to December, the months to March. Rounded to the nearest rupee; the last month takes what is left over.":
+        "बचे महीने, यह महीना मिलाकर: जनवरी में 3, फ़रवरी में 2, मार्च में 1; अप्रैल से दिसंबर तक, मार्च तक के महीने। निकटतम रुपये तक पूर्णांकित; जो बचे वह आख़िरी महीने में जाता है।",
+    "I worked out my TDS for the rest of the year.": "मैंने बाक़ी साल का अपना TDS निकाला।",
+    "Cut the tax before 31 March": "31 मार्च से पहले कर घटाएँ",
+    "Check your declaration and proofs": "अपनी घोषणा और सबूत जाँचें",
+    # tax-year-converter (static/t/year-labels.js)
+    "When was the income earned?": "आय कब हुई?",
+    "Look up by": "किससे खोजें", "A date": "एक तारीख़", "A financial year": "एक वित्त वर्ष",
+    "Date the income was earned": "जिस तारीख़ को आय हुई",
+    "A salary month, a sale date, the day interest was credited": "वेतन का महीना, बिक्री की तारीख़, या जिस दिन ब्याज खाते में आया",
+    "Or a financial year": "या कोई वित्त वर्ष",
+    "Like 2021-22; used when you pick “A financial year”": "जैसे 2021-22; तब काम आता है जब आप “एक वित्त वर्ष” चुनें",
+    "Your year": "आपका साल",
+    "Enter a date or a financial year.": "कोई तारीख़ या वित्त वर्ष डालें।",
+    "Enter a financial year, like 2021-22.": "कोई वित्त वर्ष डालें, जैसे 2021-22।",
+    "That isn’t a financial year. Type it like 2021-22: two years in a row.": "यह वित्त वर्ष नहीं है। इसे 2021-22 की तरह लिखें: लगातार दो साल।",
+    "Enter the date the income was earned.": "जिस तारीख़ को आय हुई वह डालें।",
+    "That isn’t a real date. Pick it from the calendar.": "यह असली तारीख़ नहीं है। कैलेंडर से चुनें।",
+    "Date or year": "तारीख़ या साल", "Year": "साल", "Law": "क़ानून", "Assessment year": "निर्धारण वर्ष (assessment year)",
+    "Financial year (previous year)": "वित्त वर्ष (पिछला वर्ष, previous year)",
+    "Income-tax Act, 2025": "आयकर अधिनियम, 2025", "Income-tax Act, 1961": "आयकर अधिनियम, 1961",
+    "None: the 2025 Act dropped the term": "कोई नहीं: 2025 के अधिनियम ने यह शब्द हटा दिया",
+    "The belated and revised windows have closed; an updated return may still be open.":
+        "विलंबित (belated) और संशोधित (revised) रिटर्न की समय-सीमा बीत चुकी है; अद्यतन रिटर्न (updated return) अभी खुला हो सकता है।",
+})
+# Put first: an older catch-all (<b>..</b> rest) would otherwise take the hint sentences.
+P[:0] = [
+    # tds-rest-of-year-calculator
+    (r"^(\d+) (months?)$", "$1 $2"),
+    (r"^(" + _MON + r") to March$", "$1 से मार्च"),
+    (r"^Your whole tax for tax year (\d{4}-\d{2}), cess included$", "कर वर्ष $1 का आपका पूरा कर, उपकर (cess) समेत"),
+    (r"^Don’t know your tax for the year\? Work it out on the " + _LNK + r"income tax calculator(</a>) and come back\.$",
+     "साल का अपना कर नहीं पता? उसे $1आयकर कैलकुलेटर$2 पर निकालें और फिर यहाँ लौटें।"),
+    (r"^" + A + r" of tax is still due\. It can no longer come out of this year’s salary: pay it yourself before you file your return\.$",
+     "$1 का कर अभी बाक़ी है। यह अब इस साल के वेतन से नहीं कट सकता: रिटर्न भरने से पहले इसे ख़ुद भरें।"),
+    (r"^You have paid " + A + r" more than the tax for the year\. It comes back as a refund when you file your return\.$",
+     "आपने साल के कर से $1 ज़्यादा भरा है। यह रिटर्न भरने पर रिफंड के रूप में लौटता है।"),
+    (r"^No more TDS: you are <em>" + A + r"</em> over$", "और TDS नहीं: आप <em>$1</em> ज़्यादा भर चुके हैं"),
+    (r"^TDS so far is more than the tax for the year, so payroll typically deducts nothing more from " + _SPAN + r"\. The " + A
+     + r" extra comes back as a refund when you file your return\. Typical; your employer’s payroll may differ\.$",
+     "अब तक का TDS साल के कर से ज़्यादा है, इसलिए पेरोल आम तौर पर $1 तक और कुछ नहीं काटता। ज़्यादा कटे $2 रिटर्न भरने पर रिफंड के रूप में लौटते हैं। " + _TYP),
+    (r"^The TDS so far already covers the tax for the year, so payroll typically deducts nothing from " + _SPAN + r"\. Typical; your employer’s payroll may differ\.$",
+     "अब तक का TDS साल के कर को पहले ही पूरा कर देता है, इसलिए पेरोल आम तौर पर $1 तक कुछ नहीं काटता। " + _TYP),
+    (r"^With no tax for the year, there is no TDS to deduct from " + _SPAN + r"\.$", "साल का कोई कर नहीं है, इसलिए $1 तक काटने को कोई TDS नहीं।"),
+    (r"^About <em>" + A + r"</em> a month in TDS, " + _SPAN + r"$", "$2 तक हर महीने लगभग <em>$1</em> TDS"),
+    (r"^About <em>" + A + r"</em> a month in TDS in March$", "मार्च में लगभग <em>$1</em> TDS"),
+    (r"^Tax left " + A + r" spread evenly over " + _N + r", with " + A + r" in March\. Typical; your employer’s payroll may differ\.$",
+     "बचा कर $1, $2 में बराबर बँटा, मार्च में $3। " + _TYP),
+    (r"^Tax left " + A + r" spread evenly over " + _N + r"\. Typical; your employer’s payroll may differ\.$", "बचा कर $1, $2 में बराबर बँटा। " + _TYP),
+    (r"^<b>More than before:</b> " + A + r" a month above your average so far of " + A + r" \(" + A + r" over " + _N + r"\)\.$",
+     "<b>पहले से ज़्यादा:</b> अब तक के आपके महीने के औसत $2 से हर महीने $1 ज़्यादा ($4 में $3)।"),
+    (r"^<b>Less than before:</b> " + A + r" a month below your average so far of " + A + r" \(" + A + r" over " + _N + r"\)\.$",
+     "<b>पहले से कम:</b> अब तक के आपके महीने के औसत $2 से हर महीने $1 कम ($4 में $3)।"),
+    (r"^The same as your average so far of " + A + r" a month\.$", "अब तक के आपके महीने के औसत $1 के बराबर।"),
+    (r"^" + _N + r" as you entered$", "$1, जैसा आपने डाला"),
+    (r"^" + _N + r" from today’s date in India \((\d{4}-\d{2}-\d{2})\)$", "भारत की आज की तारीख़ ($2) से $1"),
+    (r"^" + A + r" ÷ (\d+), rounded to the nearest rupee$", "$1 ÷ $2, निकटतम रुपये तक पूर्णांकित"),
+    (r"^" + A + r" ÷ " + _N + r"$", "$1 ÷ $2"),
+    (r"^My TDS for " + _SPAN + r": about " + A + r" a month\.$", "$1 तक मेरा TDS: हर महीने लगभग $2।"),
+    # tax-year-converter
+    (r"^Financial year (\d{4}-\d{2})$", "वित्त वर्ष $1"),
+    (r"^Earned on " + D + r"$", "आय की तारीख़: $1"),
+    (r"^Tax year (\d{4}-\d{2}): <em>not added yet</em>$", "कर वर्ष $1: <em>अभी जोड़ा नहीं गया</em>"),
+    (r"^This site covers income up to tax year (\d{4}-\d{2}) \(to " + D + r"\)\. Rates and dates for (\d{4}-\d{2}) will be added once they are announced\.$",
+     "यह साइट कर वर्ष $1 ($2 तक) तक की आय बताती है। $3 की दरें और तारीख़ें घोषणा होने पर जोड़ी जाएँगी।"),
+    (r"^Financial year (\d{4}-\d{2}): <em>older than this page covers</em>$", "वित्त वर्ष $1: <em>इस पन्ने की सीमा से पुराना</em>"),
+    (r"^This page goes back to (\d{4}-\d{2})\. Under the 1961 Act the assessment year is the next year: (\d{4}-\d{2})\.$",
+     "यह पन्ना $1 तक पीछे जाता है। 1961 के अधिनियम में निर्धारण वर्ष अगला साल होता है: $2।"),
+    (r"^Tax year <em>(\d{4}-\d{2})</em>, under the Income-tax Act, 2025$", "कर वर्ष <em>$1</em>, आयकर अधिनियम, 2025 के तहत"),
+    (r"^The 2025 Act has no assessment year: income earned from " + D + r" to " + D + r" is tax year (\d{4}-\d{2}), and that is the label on its return\.$",
+     "2025 के अधिनियम में निर्धारण वर्ष नहीं है: $1 से $2 तक की आय कर वर्ष $3 की है, और उसके रिटर्न पर यही नाम होता है।"),
+    (r"^Tax year (\d{4}-\d{2}) \(" + D + r" to " + D + r"\)$", "कर वर्ष $1 ($2 से $3)"),
+    (r"^(\d{4}-\d{2}) \(" + D + r" to " + D + r"\)$", "$1 ($2 से $3)"),
+    (r"^The return for (\d{4}-\d{2}) is due by " + D + r" for most people\.$", "ज़्यादातर लोगों के लिए $1 का रिटर्न $2 तक भरना है।"),
+    (r"^Work out the tax: the " + _LNK + r"income tax calculator(</a>), " + _LNK + r"old or new regime(</a>) and the " + _LNK + r"advance tax calculator(</a>)\.$",
+     "कर निकालें: $1आयकर कैलकुलेटर$2, $3पुरानी या नई व्यवस्था$4 और $5अग्रिम कर कैलकुलेटर$6।"),
+    (r"^Financial year (\d{4}-\d{2}): <em>assessment year (\d{4}-\d{2})</em>, under the Income-tax Act, 1961$",
+     "वित्त वर्ष $1: <em>निर्धारण वर्ष $2</em>, आयकर अधिनियम, 1961 के तहत"),
+    (r"^Income of a financial year before 2026-27 is taxed under the 1961 Act, in the next year, the assessment year\. Returns and notices for it say AY (\d{4}-\d{2}), even when they are filed or sent after 1 April 2026\.$",
+     "2026-27 से पहले के वित्त वर्ष की आय पर 1961 के अधिनियम के तहत अगले साल, यानी निर्धारण वर्ष में कर लगता है। उसके रिटर्न और नोटिस में AY $1 लिखा होता है, चाहे वे 1 अप्रैल 2026 के बाद भरे या भेजे जाएँ।"),
+    (r"^A belated 2025-26 return is open until " + D + r"; a filed one can be revised until " + D + r"\.$",
+     "2025-26 का विलंबित (belated) रिटर्न $1 तक भरा जा सकता है; भरे हुए रिटर्न को $2 तक संशोधित (revise) किया जा सकता है।"),
+    (r"^The belated window closed on " + D + r"; a filed return can be revised until " + D + r"\.$",
+     "विलंबित (belated) रिटर्न की समय-सीमा $1 को बीत गई; भरे हुए रिटर्न को $2 तक संशोधित (revise) किया जा सकता है।"),
+    (r"^See " + _LNK + r"your 2025-26 options today(</a>)\.$", "देखें: $1आज 2025-26 के आपके विकल्प$2।"),
+    (r"^Belated and revised returns for (\d{4}-\d{2}) have closed\. An updated return \(ITR-U\) is open until " + D + r", at extra tax\.$",
+     "$1 के विलंबित (belated) और संशोधित (revised) रिटर्न की समय-सीमा बीत चुकी है। अद्यतन रिटर्न (ITR-U) $2 तक खुला है, अतिरिक्त कर के साथ।"),
+    (r"^The windows to file or change a (\d{4}-\d{2}) return have closed: belated, revised and updated \(ITR-U, which ran until " + D + r"\)\.$",
+     "$1 का रिटर्न भरने या बदलने की सारी समय-सीमाएँ बीत चुकी हैं: विलंबित, संशोधित और अद्यतन (ITR-U, जो $2 तक खुला था)।"),
+    (r"^The windows to file or change a (\d{4}-\d{2}) return have closed: belated, revised and updated return\.$",
+     "$1 का रिटर्न भरने या बदलने की सारी समय-सीमाएँ बीत चुकी हैं: विलंबित, संशोधित और अद्यतन रिटर्न।"),
+    (r"^See the " + _LNK + r"revised return checker(</a>) and the " + _LNK + r"updated return calculator(</a>)\.$",
+     "देखें: $1संशोधित रिटर्न जाँच$2 और $3अद्यतन रिटर्न कैलकुलेटर$4।"),
+    (r"^For a notice about this year, see the " + _LNK + r"notice explainer(</a>)\.$", "इस साल के किसी नोटिस के लिए $1नोटिस की व्याख्या$2 देखें।"),
+    (r"^Checked as on " + D + r"\. Information, not advice\.$", "$1 की स्थिति के अनुसार। यह जानकारी है, सलाह नहीं।"),
+    (r"^Financial year (\d{4}-\d{2}) is assessment year (\d{4}-\d{2}) \(Income-tax Act, 1961\)\.$", "वित्त वर्ष $1 का निर्धारण वर्ष $2 है (आयकर अधिनियम, 1961)।"),
+    (r"^Income from " + D + r" is tax year (\d{4}-\d{2}) \(Income-tax Act, 2025, no assessment year\)\.$",
+     "$1 से की आय कर वर्ष $2 की है (आयकर अधिनियम, 2025, कोई निर्धारण वर्ष नहीं)।"),
+]

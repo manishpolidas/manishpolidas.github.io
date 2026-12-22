@@ -146,7 +146,7 @@ def _hi_calcs(ui):
                  f'<span lang="en-IN">({ui.E(ui.BYSLUG[s]["name"]) if s in ui.BYSLUG else ui.E(next((t["name"] for t in ui.TOOLS if t["slug"] == s), "Old vs new regime calculator"))})</span></li>'
                  for s in H.SLUGS)
     return (f'<section id="hindi-calculators"><h2>Calculators in Hindi</h2>'
-            f'<p>Six of the most used calculators, with the labels, hints and results in Hindi. The sums are the same as on the '
+            f'<p>{len(H.SLUGS)} of the most used calculators, with the labels, hints and results in Hindi. The sums are the same as on the '
             f'English pages, and the numbers keep their Latin digits and Indian grouping, such as ₹12,00,000.</p>'
             f'<ul>{li}</ul></section>')
 

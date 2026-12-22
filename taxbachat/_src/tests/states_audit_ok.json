@@ -1,0 +1,219 @@
+{
+ "AN: No professional tax": {
+  "source": "No source cited; needs the state's commercial taxes or finance department page (or its Act) showing it levies no professional tax.",
+  "checked": "Not yet checked against a cited source; set checked once the owner checks the row against its refs."
+ },
+ "AP: Professional tax": {
+  "source": "Slabs come from published guides (VERIFY.md row 14); needs the state's Professional Tax Act schedule or department notice.",
+  "checked": "Not yet checked against a cited source; set checked once the owner checks the row against its refs.",
+  "figures": "Amount or percentage stated with no source on the row; fixed by the same refs as [source]."
+ },
+ "AS: Professional tax": {
+  "source": "No source cited for the state levying professional tax; needs the state's Professional Tax Act or department page (the ₹2,500 cap is Article 276(2) of the Constitution).",
+  "checked": "Not yet checked against a cited source; set checked once the owner checks the row against its refs.",
+  "figures": "Amount or percentage stated with no source on the row; fixed by the same refs as [source]."
+ },
+ "BR: Professional tax": {
+  "source": "No source cited for the state levying professional tax; needs the state's Professional Tax Act or department page (the ₹2,500 cap is Article 276(2) of the Constitution).",
+  "checked": "Not yet checked against a cited source; set checked once the owner checks the row against its refs.",
+  "figures": "Amount or percentage stated with no source on the row; fixed by the same refs as [source]."
+ },
+ "CH: No professional tax": {
+  "source": "No source cited; needs the state's commercial taxes or finance department page (or its Act) showing it levies no professional tax.",
+  "checked": "Not yet checked against a cited source; set checked once the owner checks the row against its refs."
+ },
+ "CH: No road tax on electric vehicles": {
+  "source": "No source cited; needs the state's EV policy or transport department notification.",
+  "checked": "Not yet checked against a cited source; set checked once the owner checks the row against its refs."
+ },
+ "CT: No professional tax": {
+  "source": "No source cited; needs the state's commercial taxes or finance department page (or its Act) showing it levies no professional tax.",
+  "checked": "Not yet checked against a cited source; set checked once the owner checks the row against its refs."
+ },
+ "DH: No professional tax": {
+  "source": "No source cited; needs the state's commercial taxes or finance department page (or its Act) showing it levies no professional tax.",
+  "checked": "Not yet checked against a cited source; set checked once the owner checks the row against its refs."
+ },
+ "DL: No professional tax": {
+  "source": "No source cited; needs the state's commercial taxes or finance department page (or its Act) showing it levies no professional tax.",
+  "checked": "Not yet checked against a cited source; set checked once the owner checks the row against its refs."
+ },
+ "DL: Lower stamp duty for women": {
+  "source": "Rate comes from published guides; needs the state's registration department (IGR) rate notification.",
+  "checked": "Not yet checked against a cited source; set checked once the owner checks the row against its refs.",
+  "figures": "Amount or percentage stated with no source on the row; fixed by the same refs as [source]."
+ },
+ "DL: No road tax on electric vehicles": {
+  "source": "No source cited; needs the state's EV policy or transport department notification.",
+  "checked": "Not yet checked against a cited source; set checked once the owner checks the row against its refs.",
+  "figures": "Amount or percentage stated with no source on the row; fixed by the same refs as [source]."
+ },
+ "GA: Professional tax: check your pay slip": {
+  "source": "Slabs come from published guides (VERIFY.md row 14); needs the state's Professional Tax Act schedule or department notice.",
+  "checked": "Not yet checked against a cited source; set checked once the owner checks the row against its refs.",
+  "figures": "Amount or percentage stated with no source on the row; fixed by the same refs as [source]."
+ },
+ "GJ: Professional tax": {
+  "checked": "Cited in tools/pay.py but marked ok=0 there: the ₹12,000 / ₹200 slab could not be matched to Gujarat's own notification; set checked once it is."
+ },
+ "GJ: Reduced road tax on electric vehicles": {
+  "source": "No source cited; needs the state's EV policy or transport department notification.",
+  "checked": "Not yet checked against a cited source; set checked once the owner checks the row against its refs.",
+  "figures": "Amount or percentage stated with no source on the row; fixed by the same refs as [source]."
+ },
+ "HP: No professional tax": {
+  "source": "No source cited; needs the state's commercial taxes or finance department page (or its Act) showing it levies no professional tax.",
+  "checked": "Not yet checked against a cited source; set checked once the owner checks the row against its refs."
+ },
+ "HR: No professional tax": {
+  "source": "No source cited; needs the state's commercial taxes or finance department page (or its Act) showing it levies no professional tax.",
+  "checked": "Not yet checked against a cited source; set checked once the owner checks the row against its refs."
+ },
+ "HR: Lower stamp duty for women": {
+  "source": "Rate comes from published guides; needs the state's registration department (IGR) rate notification.",
+  "checked": "Not yet checked against a cited source; set checked once the owner checks the row against its refs.",
+  "figures": "Amount or percentage stated with no source on the row; fixed by the same refs as [source]."
+ },
+ "JH: Professional tax": {
+  "source": "No source cited for the state levying professional tax; needs the state's Professional Tax Act or department page (the ₹2,500 cap is Article 276(2) of the Constitution).",
+  "checked": "Not yet checked against a cited source; set checked once the owner checks the row against its refs.",
+  "figures": "Amount or percentage stated with no source on the row; fixed by the same refs as [source]."
+ },
+ "JK: No professional tax": {
+  "source": "No source cited; needs the state's commercial taxes or finance department page (or its Act) showing it levies no professional tax.",
+  "checked": "Not yet checked against a cited source; set checked once the owner checks the row against its refs."
+ },
+ "KA: EV road tax waiver, two-wheelers only": {
+  "source": "No source cited; needs the state's EV policy or transport department notification.",
+  "checked": "Not yet checked against a cited source; set checked once the owner checks the row against its refs."
+ },
+ "KL: Professional tax": {
+  "source": "Slabs come from published guides (VERIFY.md row 14); needs the state's Professional Tax Act schedule or department notice.",
+  "checked": "Not yet checked against a cited source; set checked once the owner checks the row against its refs.",
+  "figures": "Amount or percentage stated with no source on the row; fixed by the same refs as [source]."
+ },
+ "LD: No professional tax": {
+  "source": "No source cited; needs the state's commercial taxes or finance department page (or its Act) showing it levies no professional tax.",
+  "checked": "Not yet checked against a cited source; set checked once the owner checks the row against its refs."
+ },
+ "MH: Lower stamp duty for women": {
+  "source": "Rate comes from published guides; needs the state's registration department (IGR) rate notification.",
+  "checked": "Not yet checked against a cited source; set checked once the owner checks the row against its refs.",
+  "figures": "Amount or percentage stated with no source on the row; fixed by the same refs as [source]."
+ },
+ "MH: No road tax on electric vehicles": {
+  "source": "No source cited; needs the state's EV policy or transport department notification.",
+  "checked": "Not yet checked against a cited source; set checked once the owner checks the row against its refs."
+ },
+ "ML: Professional tax": {
+  "source": "No source cited for the state levying professional tax; needs the state's Professional Tax Act or department page (the ₹2,500 cap is Article 276(2) of the Constitution).",
+  "checked": "Not yet checked against a cited source; set checked once the owner checks the row against its refs.",
+  "figures": "Amount or percentage stated with no source on the row; fixed by the same refs as [source]."
+ },
+ "MN: Professional tax": {
+  "source": "No source cited for the state levying professional tax; needs the state's Professional Tax Act or department page (the ₹2,500 cap is Article 276(2) of the Constitution).",
+  "checked": "Not yet checked against a cited source; set checked once the owner checks the row against its refs.",
+  "figures": "Amount or percentage stated with no source on the row; fixed by the same refs as [source]."
+ },
+ "MP: Professional tax": {
+  "source": "No source cited for the state levying professional tax; needs the state's Professional Tax Act or department page (the ₹2,500 cap is Article 276(2) of the Constitution).",
+  "checked": "Not yet checked against a cited source; set checked once the owner checks the row against its refs.",
+  "figures": "Amount or percentage stated with no source on the row; fixed by the same refs as [source]."
+ },
+ "MP: EV road tax waiver: check the terms": {
+  "source": "No source cited; needs the state's EV policy or transport department notification.",
+  "checked": "Not yet checked against a cited source; set checked once the owner checks the row against its refs.",
+  "ends": "Says 'for a limited period' with no end date; needs the end date of Madhya Pradesh's EV Policy 2025 waiver from the transport department."
+ },
+ "MZ: Professional tax": {
+  "source": "No source cited for the state levying professional tax; needs the state's Professional Tax Act or department page (the ₹2,500 cap is Article 276(2) of the Constitution).",
+  "checked": "Not yet checked against a cited source; set checked once the owner checks the row against its refs.",
+  "figures": "Amount or percentage stated with no source on the row; fixed by the same refs as [source]."
+ },
+ "NL: Professional tax": {
+  "source": "No source cited for the state levying professional tax; needs the state's Professional Tax Act or department page (the ₹2,500 cap is Article 276(2) of the Constitution).",
+  "checked": "Not yet checked against a cited source; set checked once the owner checks the row against its refs.",
+  "figures": "Amount or percentage stated with no source on the row; fixed by the same refs as [source]."
+ },
+ "OR: No professional tax": {
+  "source": "No source cited; needs the state's commercial taxes or finance department page (or its Act) showing it levies no professional tax.",
+  "checked": "Not yet checked against a cited source; set checked once the owner checks the row against its refs."
+ },
+ "OR: Lower stamp duty for women": {
+  "source": "Rate comes from published guides; needs the state's registration department (IGR) rate notification.",
+  "checked": "Not yet checked against a cited source; set checked once the owner checks the row against its refs.",
+  "figures": "Amount or percentage stated with no source on the row; fixed by the same refs as [source]."
+ },
+ "OR: No road tax on electric vehicles, for now": {
+  "source": "No source cited; needs the state's EV policy or transport department notification.",
+  "checked": "Not yet checked against a cited source; set checked once the owner checks the row against its refs."
+ },
+ "PB: State Development Tax": {
+  "source": "Slabs come from published guides (VERIFY.md row 14); needs the state's Professional Tax Act schedule or department notice.",
+  "checked": "Not yet checked against a cited source; set checked once the owner checks the row against its refs.",
+  "figures": "Amount or percentage stated with no source on the row; fixed by the same refs as [source]."
+ },
+ "PB: Lower stamp duty for women": {
+  "source": "Rate comes from published guides; needs the state's registration department (IGR) rate notification.",
+  "checked": "Not yet checked against a cited source; set checked once the owner checks the row against its refs.",
+  "figures": "Amount or percentage stated with no source on the row; fixed by the same refs as [source]."
+ },
+ "PY: Professional tax": {
+  "source": "Slabs come from published guides (VERIFY.md row 14); needs the state's Professional Tax Act schedule or department notice.",
+  "checked": "Not yet checked against a cited source; set checked once the owner checks the row against its refs.",
+  "figures": "Amount or percentage stated with no source on the row; fixed by the same refs as [source]."
+ },
+ "PY: Lower stamp duty for women": {
+  "source": "Rate comes from published guides; needs the state's registration department (IGR) rate notification.",
+  "checked": "Not yet checked against a cited source; set checked once the owner checks the row against its refs."
+ },
+ "RJ: No professional tax": {
+  "source": "No source cited; needs the state's commercial taxes or finance department page (or its Act) showing it levies no professional tax.",
+  "checked": "Not yet checked against a cited source; set checked once the owner checks the row against its refs."
+ },
+ "RJ: Lower stamp duty for women": {
+  "source": "Rate comes from published guides; needs the state's registration department (IGR) rate notification.",
+  "checked": "Not yet checked against a cited source; set checked once the owner checks the row against its refs.",
+  "figures": "Amount or percentage stated with no source on the row; fixed by the same refs as [source]."
+ },
+ "SK: Professional tax": {
+  "source": "No source cited for the state levying professional tax; needs the state's Professional Tax Act or department page (the ₹2,500 cap is Article 276(2) of the Constitution).",
+  "checked": "Not yet checked against a cited source; set checked once the owner checks the row against its refs.",
+  "figures": "Amount or percentage stated with no source on the row; fixed by the same refs as [source]."
+ },
+ "TG: Professional tax": {
+  "source": "Slabs come from published guides (VERIFY.md row 14); needs the state's Professional Tax Act schedule or department notice.",
+  "checked": "Not yet checked against a cited source; set checked once the owner checks the row against its refs.",
+  "figures": "Amount or percentage stated with no source on the row; fixed by the same refs as [source]."
+ },
+ "TG: No road tax on electric vehicles, for now": {
+  "source": "No source cited; needs the state's EV policy or transport department notification.",
+  "checked": "Not yet checked against a cited source; set checked once the owner checks the row against its refs."
+ },
+ "TN: No road tax on electric vehicles": {
+  "source": "No source cited; needs the state's EV policy or transport department notification.",
+  "checked": "Not yet checked against a cited source; set checked once the owner checks the row against its refs."
+ },
+ "TR: Professional tax": {
+  "source": "No source cited for the state levying professional tax; needs the state's Professional Tax Act or department page (the ₹2,500 cap is Article 276(2) of the Constitution).",
+  "checked": "Not yet checked against a cited source; set checked once the owner checks the row against its refs.",
+  "figures": "Amount or percentage stated with no source on the row; fixed by the same refs as [source]."
+ },
+ "UP: No professional tax": {
+  "source": "No source cited; needs the state's commercial taxes or finance department page (or its Act) showing it levies no professional tax.",
+  "checked": "Not yet checked against a cited source; set checked once the owner checks the row against its refs."
+ },
+ "UP: Lower stamp duty for women": {
+  "source": "Rate comes from published guides; needs the state's registration department (IGR) rate notification.",
+  "checked": "Not yet checked against a cited source; set checked once the owner checks the row against its refs.",
+  "figures": "Amount or percentage stated with no source on the row; fixed by the same refs as [source]."
+ },
+ "UP: Road tax relief on electric vehicles made in UP": {
+  "source": "No source cited; needs the state's EV policy or transport department notification.",
+  "checked": "Not yet checked against a cited source; set checked once the owner checks the row against its refs."
+ },
+ "UT: No professional tax": {
+  "source": "No source cited; needs the state's commercial taxes or finance department page (or its Act) showing it levies no professional tax.",
+  "checked": "Not yet checked against a cited source; set checked once the owner checks the row against its refs."
+ }
+}

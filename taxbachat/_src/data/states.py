@@ -2,6 +2,10 @@
 # stamp duty on property and vehicle road tax, and a few income-tax exemptions apply by region.
 # Only facts with consistent support are listed; everything else is "Being researched."
 # Row kinds: "Professional tax", "No professional tax", "Stamp duty", "Road tax", "Exemption".
+# Optional row fields, as on a break: refs = [(title, url)], the sources the row was checked against; checked =
+# "YYYY-MM-DD", when; ends = the last day time-limited text is right (with ended_text for the note shown after it).
+# tests/states_audit.py needs all three where they apply; rows still without them are listed, with a reason, in
+# tests/states_audit_ok.json.
 
 IGR = "Check the current rate with the state's registration department (IGR) before you buy."
 
@@ -19,11 +23,27 @@ def _no_pt(state):
                 kind="No professional tax", dl="")
 
 
+# The Income-tax Act, 2025 as published in the Gazette; the same source and check date as the matching all-India
+# breaks, scheduled-tribe-exemption and sikkim-income-exemption in data/more.py.
+ACT_2025 = "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+# Professional tax: the state departments tools/pay.py cites for the same slabs, checked against the state's own
+# schedule on its VERIFIED date (2026-12-09) where pay.py marks the state ok=1. Gujarat is cited there but not matched.
+PT_SRC = {
+    "MH": ("Maharashtra Goods and Services Tax Department: professional tax", "https://mahagst.gov.in/"),
+    "KA": ("Karnataka Commercial Taxes Department: professional tax", "https://ctax.kar.nic.in/"),
+    "WB": ("West Bengal Directorate of Commercial Taxes: professional tax", "https://www.wbcomtax.gov.in/"),
+    "GJ": ("Commercial Tax Department, Gujarat: professional tax", "https://commercialtax.gujarat.gov.in/"),
+    "TN": ("Greater Chennai Corporation: professional tax", "https://chennaicorporation.gov.in/"),
+}
+PT_CHECKED = "2026-12-09"
+
+
 def _st(where):
     return dict(name="Scheduled Tribe income exemption",
                 line=f"Members of a Scheduled Tribe living in {where} pay no income tax on income from there, "
                      "or on dividends and interest on securities.",
-                kind="Exemption", dl="")
+                kind="Exemption", dl="",
+                refs=[("Income-tax Act, 2025: Schedule III, serial 19", ACT_2025)], checked="2026-12-09")
 
 
 def _hra40(place):
@@ -75,7 +95,8 @@ S = {
               dict(name="No road tax on electric vehicles",
                    line="Chandigarh waives road tax and registration fees on electric vehicles bought and registered "
                         "in the city, under its EV policy, which runs to September 2027. The cash subsidy has ended.",
-                   kind="Road tax", dl="")],
+                   kind="Road tax", dl="", ends="2027-09-30",
+                   ended_text="Chandigarh's EV policy was due to end in September 2027; check whether it was extended.")],
         notes={"professional-tax-deduction": NO_PT_NOTE.format("Chandigarh"),
                "hra-exemption": "Chandigarh isn't one of the eight 50% HRA cities, so the 40%-of-salary limit applies."}),
     "CT": dict(
@@ -101,7 +122,7 @@ S = {
                    kind="Stamp duty", dl=""),
               dict(name="No road tax on electric vehicles",
                    line="Under its EV Policy 2.0, in force from 1 July 2026 to 31 March 2030, Delhi waives road tax on electric cars costing up to ₹30 lakh; check the current rules with the transport department.",
-                   kind="Road tax", dl="")],
+                   kind="Road tax", dl="", ends="2030-03-31")],
         notes={"professional-tax-deduction": NO_PT_NOTE.format("Delhi"),
                "hra-exemption": "Delhi is one of the eight 50% HRA cities; Noida, Ghaziabad, Gurugram and Faridabad "
                                 "aren't."}),
@@ -120,7 +141,7 @@ S = {
         rows=[dict(name="Professional tax",
                    line="Gujarat charges professional tax of up to ₹200 a month on salaries, deducted by your "
                         "employer; lower salaries pay nothing.",
-                   kind="Professional tax", dl=""),
+                   kind="Professional tax", dl="", refs=[PT_SRC["GJ"]]),
               dict(name="Reduced road tax on electric vehicles",
                    line="Gujarat charges electric vehicles about 1% road tax, a 5% rebate on the usual rate. News "
                         "reports say it now runs to 31 March 2027; confirm with the RTO before you buy.",
@@ -158,7 +179,7 @@ S = {
         rows=[dict(name="Professional tax",
                    line="Nil on salaries below ₹25,000 a month from April 2025; above that, ₹200 a month and ₹300 in "
                         "February, ₹2,500 a year.",
-                   kind="Professional tax", dl=""),
+                   kind="Professional tax", dl="", refs=[PT_SRC["KA"]], checked=PT_CHECKED),
               dict(name="EV road tax waiver, two-wheelers only",
                    line="From April 2026 Karnataka's road-tax waiver covers electric two-wheelers only; electric cars "
                         "now pay road tax.",
@@ -199,14 +220,14 @@ S = {
         rows=[dict(name="Professional tax",
                    line="₹200 a month, and ₹300 in February, on salaries above ₹10,000 a month (₹2,500 a year). Men "
                         "earning ₹7,501 to ₹10,000 pay ₹175 a month; women earning up to ₹25,000 a month pay nothing.",
-                   kind="Professional tax", dl=""),
+                   kind="Professional tax", dl="", refs=[PT_SRC["MH"]], checked=PT_CHECKED),
               dict(name="Lower stamp duty for women",
                    line="A woman buying a home in her own name gets a 1 percentage point concession on stamp duty. "
                         + IGR,
                    kind="Stamp duty", dl=""),
               dict(name="No road tax on electric vehicles",
                    line="Maharashtra waives road tax on electric vehicles under its EV policy until 31 March 2030.",
-                   kind="Road tax", dl="")],
+                   kind="Road tax", dl="", ends="2030-03-31")],
         notes={"professional-tax-deduction": "₹2,500 a year for most salaries here; women earning up to ₹25,000 a "
                                              "month pay none.",
                "hra-exemption": "Mumbai and Pune are 50% HRA cities; elsewhere in Maharashtra the limit is 40%."}),
@@ -295,7 +316,8 @@ S = {
         rows=[dict(name="Sikkimese income is tax-free",
                    line="Sikkimese individuals pay no income tax on income from a source in Sikkim, or on dividends "
                         "and interest on securities.",
-                   kind="Exemption", dl=""),
+                   kind="Exemption", dl="",
+                   refs=[("Income-tax Act, 2025: Schedule III, serial 20 and Note 4", ACT_2025)], checked="2026-12-09"),
               _pt("Sikkim")],
         notes={"sikkim-income-exemption": "Applies to Sikkimese individuals, for income from a source in Sikkim.",
                "professional-tax-deduction": PT_NOTE,
@@ -306,7 +328,7 @@ S = {
         rows=[dict(name="Professional tax",
                    line="Charged half-yearly by your local body on half-yearly income, up to ₹1,250 a half-year, "
                         "₹2,500 a year.",
-                   kind="Professional tax", dl=""),
+                   kind="Professional tax", dl="", refs=[PT_SRC["TN"]], checked=PT_CHECKED),
               dict(name="No road tax on electric vehicles",
                    line="Tamil Nadu charges no road tax on electric vehicles until 31 December 2027.",
                    kind="Road tax", dl="", ends="2027-12-31")],
@@ -342,7 +364,8 @@ S = {
                    kind="Stamp duty", dl=""),
               dict(name="Road tax relief on electric vehicles made in UP",
                    line="Uttar Pradesh waives road tax only on electric vehicles made in the state, until October 2027.",
-                   kind="Road tax", dl="")],
+                   kind="Road tax", dl="", ends="2027-10-31",
+                   ended_text="This waiver was due to end in October 2027; check whether it was extended.")],
         notes={"professional-tax-deduction": NO_PT_NOTE.format("Uttar Pradesh"),
                "hra-exemption": "Noida and Ghaziabad use the 40% HRA limit; only Delhi itself is a 50% city."}),
     "UT": dict(
@@ -355,7 +378,7 @@ S = {
         rows=[dict(name="Professional tax",
                    line="Nil up to ₹10,000 a month, then ₹110 (to ₹15,000), ₹130 (to ₹25,000), ₹150 (to ₹40,000) and "
                         "₹200 a month above ₹40,000.",
-                   kind="Professional tax", dl="")],
+                   kind="Professional tax", dl="", refs=[PT_SRC["WB"]], checked=PT_CHECKED)],
         notes={"professional-tax-deduction": "₹110 to ₹200 a month here, depending on salary; claim it in the old regime.",
                "hra-exemption": "Kolkata is a 50% HRA city; elsewhere in West Bengal the limit is 40%."}),
 }

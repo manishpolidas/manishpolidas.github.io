@@ -1273,6 +1273,9 @@ GUIDE_CALC = {
     "transport-allowance-for-employees-with-a-disability": ("salary-allowances-tax-free-calculator", "tax-free transport allowance"),
     "uniform-allowance": ("salary-allowances-tax-free-calculator", "tax-free uniform allowance"),
     "travel-and-daily-allowances-for-work": ("salary-allowances-tax-free-calculator", "tax-free travel and daily allowances"),
+    # BEGIN round-60 property-gap
+    "sell-within-10-percent-of-circle-rate": ("property-deal-value-gap-checker", "circle-rate margin"),
+    # END round-60 property-gap
 }
 # ---- BEGIN round-60 NRI block (GUIDE_CALC additions)
 GUIDE_CALC.update({

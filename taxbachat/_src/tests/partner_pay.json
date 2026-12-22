@@ -1,0 +1,197 @@
+{
+ "page": "partner-remuneration-calculator/",
+ "fn": "partner-remuneration-calculator",
+ "tol": 1,
+ "cases": [
+  {
+   "name": "Profit ₹5L, working partners paid ₹5L: book profit 5,00,000 is within the first 6,00,000, limit = higher of 3,00,000 or 90% × 5,00,000 = 4,50,000; 50,000 added back; taxed on 50,000 at 30% + 4% cess = 15,600",
+   "in": {
+    "bp": 500000,
+    "wpay": 500000
+   },
+   "expect": {
+    "n.book": 500000,
+    "n.lim": 450000,
+    "n.payOk": 450000,
+    "n.payNo": 50000,
+    "n.taxable": 50000,
+    "n.tax": 15600,
+    "n.extra": 15600
+   }
+  },
+  {
+   "name": "Profit ₹10L, pay ₹9L, 12% on ₹20L capital: interest 2,40,000 all allowed; book profit 10,00,000; limit 90% × 6,00,000 = 5,40,000 + 60% × 4,00,000 = 2,40,000 → 7,80,000; 1,20,000 added back; taxable 2,20,000; tax 66,000 + cess 2,640 = 68,640; extra = 68,640 − tax on 1,00,000 (31,200) = 37,440",
+   "in": {
+    "bp": 1000000,
+    "wpay": 900000,
+    "cap": 2000000,
+    "rate": 12
+   },
+   "expect": {
+    "n.intPaid": 240000,
+    "n.intOk": 240000,
+    "n.intNo": 0,
+    "n.book": 1000000,
+    "n.lim": 780000,
+    "n.payOk": 780000,
+    "n.payNo": 120000,
+    "n.taxable": 220000,
+    "n.tax": 68640,
+    "n.extra": 37440
+   }
+  },
+  {
+   "name": "A loss: net profit −2,00,000, pay 4,00,000: 90% of a loss is below 3,00,000, so the limit is 3,00,000; 1,00,000 added back; taxable −5,00,000, a loss, no tax",
+   "in": {
+    "bp": -200000,
+    "wpay": 400000
+   },
+   "expect": {
+    "n.book": -200000,
+    "n.lim": 300000,
+    "n.payOk": 300000,
+    "n.payNo": 100000,
+    "n.taxable": -500000,
+    "n.tax": 0,
+    "n.extra": 0
+   }
+  },
+  {
+   "name": "Exactly at the first slab: book profit 6,00,000, pay 6,00,000: limit 90% × 6,00,000 = 5,40,000 (nothing on the balance); 60,000 added back; tax 18,000 + 720 cess = 18,720",
+   "in": {
+    "bp": 600000,
+    "wpay": 600000
+   },
+   "expect": {
+    "n.book": 600000,
+    "n.lim": 540000,
+    "n.payOk": 540000,
+    "n.payNo": 60000,
+    "n.taxable": 60000,
+    "n.tax": 18720
+   }
+  },
+  {
+   "name": "One rupee over the first slab: book profit 6,00,001: limit 5,40,000 + 60% × 1 = 5,40,000.6, shown as 5,40,001 (rounded)",
+   "in": {
+    "bp": 600001,
+    "wpay": 600000
+   },
+   "expect": {
+    "n.lim": 540001,
+    "n.payOk": 540001
+   }
+  },
+  {
+   "name": "At the floor: book profit 3,00,000: 90% = 2,70,000, below 3,00,000, so the limit is 3,00,000; pay 4,00,000 → 1,00,000 added back",
+   "in": {
+    "bp": 300000,
+    "wpay": 400000
+   },
+   "expect": {
+    "n.lim": 300000,
+    "n.payOk": 300000,
+    "n.payNo": 100000,
+    "n.taxable": 0,
+    "n.tax": 0
+   }
+  },
+  {
+   "name": "Interest above the cap: 18% on ₹10L = 1,80,000 paid, 12% = 1,20,000 allowed, 60,000 added back; book profit 10,00,000 + 60,000 = 10,60,000; no pay; tax 10,60,000 × 31.2% = 3,30,720; extra = 3,30,720 − 3,12,000 = 18,720; limit 5,40,000 + 60% × 4,60,000 = 8,16,000",
+   "in": {
+    "bp": 1000000,
+    "cap": 1000000,
+    "rate": 18
+   },
+   "expect": {
+    "n.intPaid": 180000,
+    "n.intOk": 120000,
+    "n.intNo": 60000,
+    "n.book": 1060000,
+    "n.lim": 816000,
+    "n.payOk": 0,
+    "n.taxable": 1060000,
+    "n.tax": 330720,
+    "n.extra": 18720
+   }
+  },
+  {
+   "name": "Zero pay: profit 8,00,000 and no pay or interest: nothing added back; limit 5,40,000 + 60% × 2,00,000 = 6,60,000 unused; tax 8,00,000 × 31.2% = 2,49,600",
+   "in": {
+    "bp": 800000
+   },
+   "expect": {
+    "n.lim": 660000,
+    "n.payOk": 0,
+    "n.added": 0,
+    "n.taxable": 800000,
+    "n.tax": 249600,
+    "n.extra": 0,
+    "verdict": "~Taxable profit"
+   }
+  },
+  {
+   "name": "Non-working partner paid 2,00,000, working partners 3,00,000, profit 8,00,000: working pay within the 6,60,000 limit, all allowed; the 2,00,000 is never allowed; taxable 5,00,000, tax 1,56,000; extra = 1,56,000 − tax on 3,00,000 (93,600) = 62,400",
+   "in": {
+    "bp": 800000,
+    "wpay": 300000,
+    "npay": 200000
+   },
+   "expect": {
+    "n.payOk": 300000,
+    "n.payNo": 0,
+    "n.added": 200000,
+    "n.taxable": 500000,
+    "n.tax": 156000,
+    "n.extra": 62400
+   }
+  },
+  {
+   "name": "Not authorised by the deed: pay 5,00,000 and 10% on 10,00,000 (1,00,000) all added back; book profit 11,00,000; taxable 11,00,000; tax 3,43,200",
+   "in": {
+    "bp": 1000000,
+    "wpay": 500000,
+    "cap": 1000000,
+    "rate": 10,
+    "deed": false
+   },
+   "expect": {
+    "n.intOk": 0,
+    "n.intNo": 100000,
+    "n.payOk": 0,
+    "n.payNo": 500000,
+    "n.added": 600000,
+    "n.taxable": 1100000,
+    "n.tax": 343200
+   }
+  },
+  {
+   "name": "Surcharge with marginal relief: taxable 1,00,10,000: 30% = 30,03,000, with 12% surcharge 33,63,360, capped at 30,00,000 + 10,000 = 30,10,000; with cess 31,30,400",
+   "in": {
+    "bp": 10010000
+   },
+   "expect": {
+    "n.tax": 3130400
+   }
+  },
+  {
+   "name": "Surcharge in full: taxable 2,00,00,000: 60,00,000 × 1.12 = 67,20,000 × 1.04 = 69,88,800",
+   "in": {
+    "bp": 20000000
+   },
+   "expect": {
+    "n.tax": 6988800
+   }
+  },
+  {
+   "name": "Nothing entered: asks for the profit",
+   "in": {
+    "bp": "",
+    "rate": ""
+   },
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

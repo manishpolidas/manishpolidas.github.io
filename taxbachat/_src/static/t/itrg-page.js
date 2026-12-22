@@ -96,6 +96,11 @@
         var n = (num(el("home") && el("home").value) ? 1 : 0) + (num(el("lrent") && el("lrent").value) || num(el("lint") && el("lint").value) ? 1 : 0);
         if (n) { var b = segBtn("hp", String(n)); if (b) b.click(); }
       }
+      // How the business income is worked out is asked only once its box is ticked.
+      var showKind = function () { var c = el("biz"), k = el("bizkind"); if (c && k) k.closest(".fld").hidden = !c.checked; };
+      form.addEventListener("change", showKind);
+      form.addEventListener("input", showKind);
+      showKind();
       ctx.pre = PRE; ctx.prof = prof;
       TB.itrgCtx = ctx;
       if (filled.length || setSegs.length) {
@@ -120,6 +125,7 @@
       };
       ctx.count = count;
     },
+    reset: function (ctx) { var c = ctx.form.querySelector("#biz"), k = ctx.form.querySelector("#bizkind"); if (c && k) k.closest(".fld").hidden = !c.checked; },
     render: function (r, v, ctx) {
       var clr = document.getElementById("itrg-clear");
       if (clr && !clr.getAttribute("data-b")) {

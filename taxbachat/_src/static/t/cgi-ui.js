@@ -41,7 +41,7 @@
     intra: "ITR-3, Schedule BP, as speculative business income",
     fo: "ITR-3, Schedule BP, as business income"
   };
-  var EX = { year: "Left out: sold in another tax year", skip: "Left out by you", nobuy: "Left out: no buy found",
+  var LEFT = { year: "Left out: sold in another tax year", skip: "Left out by you", nobuy: "Left out: no buy found",
     dates: "Left out: sold before the buy date" };
 
   var money = function (n) { return T.val(Math.round(n)); };
@@ -226,7 +226,7 @@
     A.rows.forEach(function (r) {
       var x = r.x;
       csv.push([x.line, x.nm, x.isin, r2(x.q), C.iso(x.bd) || x.bdT || "", C.iso(x.sd), r.held == null ? "" : r.held, C.TYPES[r.t] || r.t, r.why,
-        r.ex ? EX[r.ex] : TAXED[r.bk], r.ex ? "" : sec(r.bk, yr), r2(x.bv), r2(r.fmv), r2(r.cost), r2(x.sv), r2(x.ch), r2(r.gain), flagText(r, yr)]);
+        r.ex ? LEFT[r.ex] : TAXED[r.bk], r.ex ? "" : sec(r.bk, yr), r2(x.bv), r2(r.fmv), r2(r.cost), r2(x.sv), r2(x.ch), r2(r.gain), flagText(r, yr)]);
     });
     csv.push([], ["Kind of gain", "Sales", "Gains", "Losses", "Net", "Taxed after set-off", "Rate", "Section", "Where in the return"]);
     ["st20", "lt125", "lt112", "stslab", "st76", "intra", "fo"].forEach(function (k) {
@@ -384,7 +384,7 @@
     }).join("") + "</select><span>" + (list.length ? "Rows " + (from + 1).toLocaleString("en-IN") + " to " + (from + part.length).toLocaleString("en-IN") + " of " +
       list.length.toLocaleString("en-IN") : "No rows") + "</span></div>";
     var body = part.map(function (r) {
-      var x = r.x, f = flagText(r, yr), taxed = r.ex ? EX[r.ex] : TAXED[r.bk];
+      var x = r.x, f = flagText(r, yr), taxed = r.ex ? LEFT[r.ex] : TAXED[r.bk];
       return "<tr" + (r.ex || r.bk === "fo" ? ' class="mu"' : "") + "><td>" + x.line + '</td><td class="l cgi-nm">' + esc(x.nm || x.k) + (x.isin ? "<small>" + esc(x.isin) + "</small>" : "") +
         "</td><td>" + (x.bd != null ? C.nice(x.bd) : esc(x.bdT || "–")) + (r.held != null ? "<small>" + plural(r.held, "day") + "</small>" : "") + "</td><td>" + C.nice(x.sd) + "</td><td>" + qty(x.q) +
         "</td><td>" + money(x.sv) + "</td><td>" + (r.cost != null ? money(r.cost + x.ch) : "–") + "</td><td>" + (r.gain != null ? money(r.gain) : "–") +

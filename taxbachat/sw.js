@@ -1,6 +1,6 @@
 /* TaxBachat service worker. Scope: /taxbachat/ only. Keeps pages and files on this device so they open without a network.
    Nothing here sends anything anywhere: it only reads from this site and the copies already in this browser. */
-var CACHE = "tb-3582a1d6a2";
+var CACHE = "tb-ebd9061cd7";
 var BASE = "/taxbachat/";
 var SHELL = [
  "/taxbachat/",
@@ -11,16 +11,22 @@ var SHELL = [
  "/taxbachat/privacy/",
  "/taxbachat/assets/favicon.svg",
  "/taxbachat/assets/icon-192.png",
- "/taxbachat/assets/hi.js?v=0e11d17b",
+ "/taxbachat/assets/hi.js?v=07995b81",
  "/taxbachat/assets/home.js?v=14659a83",
  "/taxbachat/assets/hub.js?v=26c9932f",
- "/taxbachat/assets/site.css?v=c6c76690",
+ "/taxbachat/assets/site.css?v=f21e79d3",
  "/taxbachat/assets/site.js?v=fb59b968",
+ "/taxbachat/assets/t/dg-whatif.js?v=559eb4b3",
  "/taxbachat/assets/tax.js?v=03a6846d",
  "/taxbachat/assets/tools.js?v=988aa629",
+ "/taxbachat/assets/fonts/barlow-condensed-latin-600-normal.woff2?v=ba451349",
+ "/taxbachat/assets/fonts/barlow-condensed-latin-ext-600-normal.woff2?v=ee77e8f6",
  "/taxbachat/assets/fonts/barlow-latin-400-normal.woff2?v=81419bf5",
  "/taxbachat/assets/fonts/barlow-latin-600-normal.woff2?v=a1e2a2d7",
- "/taxbachat/assets/fonts/barlow-latin-700-normal.woff2?v=15481e4e"
+ "/taxbachat/assets/fonts/barlow-latin-700-normal.woff2?v=15481e4e",
+ "/taxbachat/assets/fonts/barlow-latin-ext-400-normal.woff2?v=30fe91f5",
+ "/taxbachat/assets/fonts/barlow-latin-ext-600-normal.woff2?v=7befe7b2",
+ "/taxbachat/assets/fonts/barlow-latin-ext-700-normal.woff2?v=9b01ea2f"
 ];
 var OFFLINE = BASE + "offline/";
 var OFFLINE_HI = BASE + "offline/hi/";

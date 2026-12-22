@@ -44,12 +44,12 @@
   "gz": 23552
  },
  "calendar/index.html": {
-  "raw": 78848,
+  "raw": 77824,
   "gz": 15360
  },
  "assets/hi.js": {
-  "raw": 302080,
-  "gz": 67584
+  "raw": 363520,
+  "gz": 80896
  },
  "assets/site.css": {
   "raw": 158720,

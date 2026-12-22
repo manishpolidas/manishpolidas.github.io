@@ -18,7 +18,7 @@
     var lt = g("ltcg112a") > LIM.ltcgExempt ? "b" : g("ltcg112a") > 0 ? "s" : "";
     var r = TB.fguide.itr({ rs: v.res === "nr" ? "nr" : "res", who: "ind", sal: g("salary") > 0 ? "yes" : "", hp: String(v.hp || "0"),
       lt: lt, st: g("stcg111a") > 0 || g("stcgslab") > 0 ? "yes" : "", oth: g("ltcg112") > 0 || g("ltcg112idx") > 0 ? "yes" : "",
-      vda: g("vda") > 0 ? "yes" : "", fa: v.fa ? "yes" : "", lot: g("lottery") > 0 ? "yes" : "", biz: v.biz ? "books" : "none",
+      vda: g("vda") > 0 ? "yes" : "", fa: v.fa ? "yes" : "", lot: g("lottery") > 0 ? "yes" : "", biz: v.biz ? (v.bizkind === "pres" ? "pres" : "books") : "none",
       big: R && R.ti > 5e6 ? "yes" : "", loss: letOutNet < 0 ? "yes" : "" });
     return r && r.n ? r.n.form : 0;
   };

@@ -36,7 +36,7 @@
       var slab = mine > 0 ? tax / mine : 0;
 
       // TDS: the post office looks at all the interest it pays you in a year (the first holder's PAN for a joint account).
-      var limit = senior ? (tds.senior || 100000) : (tds.other || 50000), noPan = v.pan === "n";
+      var limit = senior ? tds.senior : tds.other, noPan = v.pan === "n";
       var tdsRate = noPan ? 0.20 : (tds.rate || 0.10), seen = yearly + (v.same || 0);
       var tdsY = seen > limit ? Math.round(yearly * tdsRate) : 0;
 

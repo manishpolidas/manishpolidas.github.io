@@ -2,6 +2,8 @@
 checklist of the papers you need. Nothing is uploaded: files are read on the device. See _src/TOOLS.md."""
 import re
 
+from taxjs import F as TJ, rupees
+
 VERIFIED = "2026-12-09"
 
 CSS = """
@@ -127,6 +129,12 @@ def tools(ui):
                 + F("adv", "Advance tax or self-assessment tax paid")
                 + ns(chk("late", "I will file after the due date", "Filing late takes the old regime away if you have no business income"))
                 + ns(chk("cgains", "I sold shares, funds, property or crypto", "Capital gains decide the return form"))
+                + ns(sel("cgkind", "What you sold",
+                         [("other", "Anything else: held a year or less, property, gold, bonds, crypto, or long-term share gains over "
+                                    + rupees(TJ.L["ltcgExempt"])),
+                          ("lt", "Only listed shares or equity funds held over a year, with long-term gains of "
+                                 + rupees(TJ.L["ltcgExempt"]) + " or less")],
+                         "Small long-term gains on listed shares and equity funds still fit the simplest return form"))
                 + ns(chk("hp2", "I have more than two house properties"))
                 + ns(chk("foreign", "I have foreign assets or income"))
                 + ns(chk("biz", "I have business or freelance income"))
@@ -157,7 +165,7 @@ def tools(ui):
              "Nothing is uploaded.",
         form=reader_form,
         script="t/doc-form16.js",
-        scripts=["t/doc-parse.js"],
+        scripts=["t/doc-parse.js", "t/fguide-lib.js"],
         example={"yr": "2025-26", "regime": "old", "age": "35", "s171": "1800000", "exempt": "240000", "hra": "240000", "std": "50000",
                  "ptax": "2400", "c80": "150000", "nps1b": "50000", "d80": "25000", "taxable": "1282600", "taxon": "197280",
                  "cess": "7891", "net": "205170", "tds": "205170"},

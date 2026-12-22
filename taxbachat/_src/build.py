@@ -705,7 +705,8 @@ def footer():
         ("my/", "My TaxBachat"), ("ask/", "Ask TaxBachat"), ("calendar/", "Tax calendar"),
         ("changes/", "Changes in the law"), ("guides/", "Guides"), ("languages/", "In your language"),
         ("whats-new/", "What’s new on TaxBachat"),
-        ("myths/", "Tax myths"), ("quiz/", "Tax quiz"), ("tips/", "Month by month")) if rel in EXTRA_RELS] + [
+        ("myths/", "Tax myths"), ("quiz/", "Tax quiz"), ("tips/", "Month by month"),
+        ("glossary/", "Tax glossary")) if rel in EXTRA_RELS] + [
         ("my-list/", "My list"), ("agent/", "For your agent"), ("about/", "How we check"), ("privacy/", "Privacy"), ("offline/", "Works offline"),
         ("breaks.json", "The data (JSON)"), ("tools.json", "Calculators (JSON)"), ("llms.txt", "llms.txt"),
     ]
@@ -1246,6 +1247,12 @@ GUIDE_CALC = {
     "helper-allowance": ("special-allowances-calculator", "tax-free helper allowance"),
     "academic-and-research-allowance": ("special-allowances-calculator", "tax-free research allowance"),
     "agricultural-income": ("agricultural-income-tax-calculator", "tax with your farm income"),
+    "leave-travel-allowance": ("salary-allowances-tax-free-calculator", "tax-free LTA"),
+    "childrens-education-allowance": ("salary-allowances-tax-free-calculator", "tax-free education allowance"),
+    "hostel-allowance": ("salary-allowances-tax-free-calculator", "tax-free hostel allowance"),
+    "transport-allowance-for-employees-with-a-disability": ("salary-allowances-tax-free-calculator", "tax-free transport allowance"),
+    "uniform-allowance": ("salary-allowances-tax-free-calculator", "tax-free uniform allowance"),
+    "travel-and-daily-allowances-for-work": ("salary-allowances-tax-free-calculator", "tax-free travel and daily allowances"),
 }
 
 # Guides a calculator lists but where no calculator works out the guide's main question; kept off the warning.

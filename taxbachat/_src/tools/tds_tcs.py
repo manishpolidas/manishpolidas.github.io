@@ -60,9 +60,9 @@ def _rows():
       "Tax on your estimated income for the year, after your declared deductions", SAL,
       "Your employer works out your tax for the year and spreads it over the months. Tell them your regime and your claims (Form 124) early in the year.")
     a("epf", "EPF withdrawal before five years of service", "epf pf provident fund premature withdrawal", "392(7)", "192A", 0.10,
-      50000, "all", "10%", "Withdrawal above ₹50,000", S,
+      50000, "all", "10%", "Withdrawal of ₹50,000 or more", S,
       "Not cut if you transfer the account, or if service ends through ill health or the employer’s closure. Form 121 stops it if your tax is nil. "
-      "At exactly ₹50,000 no TDS is not certain: the older rule cut TDS from ₹50,000, so check with your employer or EPFO.", 0.20)
+      "TDS applies when the payment is ₹50,000 or more (section 392(7)), so at exactly ₹50,000 too.", 0.20)
     a("int-bank-senior", "Interest from a bank or post office, senior citizen (60 or over)", "fd interest bank deposit senior 194a post office",
       "393(1) item 5(ii)", "194A", 0.10, 100000, "all", "10%", "Interest above ₹1 lakh a year from each bank", S,
       "The limit is per bank (all its branches together), not across your banks. This site counts savings account interest towards the limit; "

@@ -8,6 +8,10 @@ CHECKED_WORDS = "22 December 2026"
 # Only items with status "open" go on the page. Resolved items are kept here so the counts match VERIFY.md (NPS #15 is resolved: Schedule III item 6 gives the 60%; tax on the rest is our reading, stated on the page).
 ITEMS = [
     # ---- open: tax figures that affect many people
+    dict(id="agri-integration-order", topic="Income tax", status="open",  # VERIFY.md #45
+         plain="With farm income above ₹5,000, the tax on your other income is worked out by partial integration (Finance Act, 2026, section 3(2)). "
+               "The order in which the rebate, then surcharge with marginal relief, then cess follow that sum is our reading; the Act does not spell it out.",
+         links=["agricultural-income-tax-calculator"]),
     dict(id="nps-above-60", topic="Retirement savings", status="resolved",
          plain="Tax on NPS cash above 60% of the corpus. The Income-tax Act, 2025 exempts a lump sum only up to 60%, and the pension regulator now lets "
                "private-sector savers take up to 80% as cash. We show the extra 20 points as taxed at your slab rate, which is our reading of the law, not a published ruling.",
@@ -19,6 +23,14 @@ ITEMS = [
          plain="How the Unified Pension Scheme lump sum is worked out (a tenth of last basic pay and DA for each six months of service) and the 60% corpus "
                "withdrawal come from the pension regulator's January 2025 draft regulations; the final regulations are still being checked. The tax exemption itself is in the Act.",
          links=["unified-pension-scheme-lump-sums"]),
+    dict(id="nps-nominee-regime", topic="Retirement savings", status="open",  # VERIFY.md #46
+         plain="NPS money paid to a nominee when the subscriber dies is not the nominee's income under section 124(7) of the Act. We show this for both regimes, "
+               "because the law says the amount is not income at all rather than giving a deduction; that reading is still being confirmed.",
+         links=["nps-paid-to-nominee-on-death"]),
+    dict(id="pf-interest-threshold", topic="Retirement savings", status="open",  # VERIFY.md #47
+         plain="Interest on your own provident fund or GPF contributions above ₹5 lakh a year (no employer contribution) or ₹2.5 lakh (with one) is taxed, as the Act says. "
+               "The Income-tax Rules, 2026 print ₹25 lakh and ₹22.5 lakh in the matching rule (277(3)(d)), which looks like a misprint; we use the Act's figures until this is settled.",
+         links=["general-provident-fund-gpf", "epf-calculator"]),
     dict(id="small-savings", topic="Retirement savings", status="resolved",
          plain="Small-savings rates (PPF 7.1%, Sukanya 8.2%, SCSS 8.2% and the rest) are for " + C.RATE_QTR["label"] + ", read from a copy of the government memorandum. "
                "The January to March 2027 rates have not been announced yet and are due by 31 December 2026.",

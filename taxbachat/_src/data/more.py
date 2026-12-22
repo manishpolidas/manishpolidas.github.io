@@ -593,6 +593,34 @@ B = [
         checked="2026-12-22",
     ),
     dict(
+        slug="carbon-credits-taxed-at-10-percent",
+        name="Income from selling carbon credits is taxed at 10%",
+        short="Carbon credits at 10% (115BBG)",
+        line="Income from transferring carbon credits, such as those earned by a solar plant, a biogas unit or a forestry project, is taxed at a flat 10% (plus cess) in either regime, with no expense deducted against it.",
+        meta="Income from selling carbon credits, such as from a solar, biogas or forestry project, is taxed at a flat 10% in either regime, with no expenses deducted.",
+        topic="special", kind="Lower rate", by="Y", regime="both",
+        upto=0, basis="",
+        dl="", who=["farmer", "biz"],
+        old="115BBG", new="194", src="itd",
+        steps=[
+            ("Check it's a carbon credit as the Act defines it", "One credit is a reduction of one tonne of carbon dioxide, or its equivalent in other gases, validated under the United Nations climate framework and tradable at its market price."),
+            ("Keep the credit income separate", "The 10% applies to the income from transferring the credits, not to the power, gas or crop the project also sells."),
+            ("Report it at the special rate", "Show it in your return as income taxed at 10%; it's charged at that rate whatever your slab."),
+        ],
+        need=[
+            "The registry statement of credits issued and transferred",
+            "The sale contract or the aggregator's payment statement",
+        ],
+        watch=[
+            "No expense or allowance comes off this income, so project costs can't be set against it.",
+            "Only credits validated under the UN framework fit the Act's definition; for any other kind, ask a CA how the income is taxed.",
+        ],
+        refs=[
+            ("Income-tax Act, 2025: section 194(1), Table serial 3, and section 194(2)(a), carbon credit (Gazette page 218)", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
+        ],
+        checked="2026-12-22",
+    ),
+    dict(
         slug="government-awards-and-rewards",
         name="Awards set up or approved by the government are tax-free",
         short="Government awards (10(17A))",

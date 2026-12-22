@@ -537,7 +537,7 @@ def _vatsalya(ui):
                 fld("eq", "Share in equity, %", "Pick the choice you made when you opened it", "50", dec=True, val="50")
                 + fld("req", "Equity return, % a year", "A long-run guess, not a promise", "10", dec=True, val="10")
                 + fld("rdebt", "Bond and government security return, % a year", "", "7", dec=True, val="7")
-                + fld("ann", "Annuity rate, % a year", "Only if your child exits at 18 with ₹8 lakh or more", "6",
+                + fld("ann", "Annuity rate, % a year", "Only if your child exits at 18 with over ₹8 lakh", "6",
                       dec=True, val="6"))
         + ui.opt("Tax you save this year",
                  seg("regime", "Your regime", [("new", "New"), ("old", "Old")], p="regime")
@@ -578,7 +578,7 @@ def _vatsalya(ui):
                  "choose or a default one."),
                 ("At 18, three choices", "Your child does fresh KYC and takes over the account, and can carry on in "
                  "NPS Vatsalya until 21, move the whole corpus to a regular NPS account, or exit. On exit, a corpus "
-                 "under ₹8 lakh can all come out as a lump sum; with ₹8 lakh or more, up to 80% can, and at least 20% "
+                 "of ₹8 lakh or less can all come out as a lump sum; above ₹8 lakh, up to 80% can, and at least 20% "
                  "must buy an annuity. If no choice is made by 21, the account moves to a higher-equity scheme of the "
                  "same pension fund."),
             ])),
@@ -622,7 +622,7 @@ def _vatsalya(ui):
                 ("Can both parents claim a deduction?", "Each parent has their own ₹50,000 under 80CCD(1B), shared "
                  "with their own NPS. A parent claims for what they themselves put in."),
                 ("What happens at 18?", "The child does fresh KYC, then can carry on in NPS Vatsalya until 21, move "
-                 "to a regular NPS account, or exit: all of it if under ₹8 lakh, otherwise up to 80% as a lump sum "
+                 "to a regular NPS account, or exit: all of it if ₹8 lakh or less, otherwise up to 80% as a lump sum "
                  "and at least 20% into an annuity."),
                 ("Is it better than Sukanya Samriddhi?", "They do different jobs. Sukanya pays a fixed, tax-free "
                  "rate and can pay for education or marriage; Vatsalya is a long-term pension pot invested partly in "

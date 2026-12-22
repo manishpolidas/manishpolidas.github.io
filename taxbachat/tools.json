@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 189,
+ "count": 190,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -1731,6 +1731,48 @@
     "filed": "2027-10-15"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "salary-allowances-tax-free-calculator",
+   "name": "LTA and salary allowances: how much is tax-free",
+   "group": "salary",
+   "blurb": "Leave travel, children’s education, hostel, uniform, disability transport, tour, daily and conveyance allowances: the tax-free part and the tax it saves.",
+   "url": "https://manishpolidas.github.io/taxbachat/salary-allowances-tax-free-calculator/",
+   "keywords": [
+    "lta",
+    "leave travel allowance",
+    "leave travel concession",
+    "ltc",
+    "lta calculator",
+    "block year",
+    "children education allowance",
+    "hostel allowance",
+    "uniform allowance",
+    "transport allowance",
+    "conveyance allowance",
+    "daily allowance",
+    "tour allowance",
+    "rule 278",
+    "rule 280",
+    "rule 2b",
+    "rule 2bb",
+    "10(5)",
+    "10(14)"
+   ],
+   "example": {
+    "regime": "old",
+    "lta": "50000",
+    "prev": "2",
+    "done": "0",
+    "md_1": "air",
+    "wh_1": "y26",
+    "co_1": "48000",
+    "li_1": "42000",
+    "cea_m": "6000",
+    "cea_k": "2",
+    "salary": "1500000"
+   },
+   "empty": "Type your LTA and a journey, or open another allowance."
   },
   {
    "slug": "what-changed-for-me",

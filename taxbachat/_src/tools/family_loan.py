@@ -40,7 +40,11 @@ PURPOSES = [
 BIG = 500000   # from this amount the page shows the stamp-paper and lawyer note as a hint (a rule of thumb, not law)
 
 # Only the note and its schedule print: everything else on the page is hidden (the page gets body.fl-pg).
-CSS = (".fl-note{border:1px solid var(--rule);padding:16px;margin:12px 0;background:var(--paper)}"
+# The note is a sheet of paper inside the result panel. The editorial look paints that panel in its accent and points
+# --ink, --muted and the rest at the text colour on the accent, so on screen the note takes the look's own colours back.
+CSS = (".fl-note{border:1px solid var(--rule);padding:16px;margin:12px 0;background:var(--paper);color:var(--ink)}"
+       "@media screen{:root[data-skin=editorial] .out .fl-note{--ink:var(--e-ink);--muted:var(--e-muted);--rule:var(--e-ink);"
+       "--hair:var(--e-muted);--accText:var(--e-acct);--green:var(--e-green);--red:var(--e-red);background:var(--e-face);color:var(--e-ink)}}"
        ".fl-note h3{margin:0 0 8px}.fl-note p{margin:8px 0}.fl-legal{font-size:.9em;color:var(--muted);border-top:1px solid var(--hair);padding-top:8px}"
        ".fl-sig{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:24px}"
        ".fl-sig div{border-top:1px solid var(--ink);padding-top:4px;min-height:48px;font-size:.9em}"

@@ -1,6 +1,6 @@
 /* Gratuity calculator: the legal amount, eligibility, the tax-free part and the tax on the rest. */
 (function () {
-  var T = TB.T, LV = TB.leave, CEIL = 2000000;
+  var T = TB.T, LV = TB.leave, CEIL = LV.CAP.gratuity;
 
   TB.tool({
     calc: function (v) {

@@ -55,6 +55,9 @@
   // years (service, decimals allowed), perYear (leave given each year; the law counts at most 30), availed (days taken or
   // encashed earlier), prior (tax-free leave encashment used earlier in the career).
   var LEAVE_CAP = 2500000;
+  // Career limits on the tax-free part on leaving a job: gratuity (also the legal ceiling for an employer covered by the
+  // gratuity law) and leave encashment from a private employer. Ask (ask-core.js) reads these too.
+  L.CAP = { gratuity: 2000000, leave: LEAVE_CAP };
   L.leaveLimits = function (o) {
     var days = o.days || 0, avg = o.avg || 0;
     var perYear = Math.min(o.perYear || 30, 30);

@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 187,
+ "count": 188,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -3824,6 +3824,36 @@
     "half_1": "on"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "family-loan-note-generator",
+   "name": "Family loan note",
+   "group": "family",
+   "blurb": "A plain, printable note of a loan between family or friends, with its repayment schedule and the cash, interest and gift rules that touch it.",
+   "url": "https://manishpolidas.github.io/taxbachat/family-loan-note-generator/",
+   "keywords": [
+    "family loan",
+    "loan agreement",
+    "loan from parents",
+    "loan to relative",
+    "friendly loan",
+    "promissory note",
+    "loan acknowledgement",
+    "interest free loan",
+    "269ss",
+    "269t",
+    "repayment schedule"
+   ],
+   "example": {
+    "amt": "500000",
+    "on": "2026-06-01",
+    "mode": "bank",
+    "rate": "6",
+    "purpose": "home",
+    "plan": "emi",
+    "months": "24"
+   },
+   "empty": "Enter the amount lent to see the note."
   },
   {
    "slug": "gst-due-dates",

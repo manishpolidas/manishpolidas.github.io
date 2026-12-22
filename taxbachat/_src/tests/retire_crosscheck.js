@@ -3,7 +3,7 @@
 //                      (also from dates; both count years with TB.leave.rounded in leave-lib.js),
 //                      pro-life-events-plan (its "Leaving a job" event, TB.pro.events) and pro-retirement-plan (its exit
 //                      table, TB.pro.retire): employer covered by the gratuity law, and not covered, at 4.9, 5, 5.5 and 20
-//                      years, and at the ₹20 lakh ceiling (read from leave-gratuity.js, CEIL).
+//                      years, and at the ₹20 lakh ceiling (read from leave-lib.js, L.CAP.gratuity).
 //   Leave encashment   leave-encashment-calculator (the reference), full-and-final-settlement-calculator,
 //                      pro-life-events-plan and pro-retirement-plan: at the 10-month limit, at the ₹25 lakh career limit
 //                      (read from leave-lib.js, LEAVE_CAP), either side of each, and at the 30-days-a-year entitlement limit.
@@ -49,7 +49,7 @@ const lit = (file, re) => {
   return +m[1];
 };
 // Limits as the site's own code has them
-const GRAT_CAP = lit("leave-gratuity.js", /\bCEIL\s*=\s*(\d+)/);
+const GRAT_CAP = lit("leave-lib.js", /\bgratuity:\s*(\d+)/);
 const LEAVE_CAP = lit("leave-lib.js", /\bLEAVE_CAP\s*=\s*(\d+)/);
 const CAPS_ELSEWHERE = {   // the same limits typed into the other pages' code; each must equal the reference
   "pro-retire.js GRAT_CAP": lit("pro-retire.js", /\bGRAT_CAP\s*=\s*(\d+)/),

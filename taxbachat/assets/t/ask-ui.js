@@ -56,10 +56,12 @@
       };
       var st = t.stated ? t[t.stated] : null;
       var head = (st ? "You asked about the " + t.stated + " regime: " + inr(st.total) + " a year. " : "") + (t.diff ? "The " + (win === "new" ? "new" : "old") + " regime costs " + inr(t.diff) + " a year less." : "Both regimes cost the same.");
-      return "<h2>On " + inr(t.income) + " a year: " + inr(n.total) + " new regime, " + inr(o.total) + " old regime</h2><p>" + esc(head) +
+      var on = t.lumps && t.lumps.length ? (t.income ? inr(t.income) + " salary plus " : "") + t.lumps.map(function (l) { return inr(l.amt) + " " + l.name; }).join(" and ") : inr(t.income) + " a year";
+      return "<h2>On " + esc(on) + ": " + inr(n.total) + " new regime, " + inr(o.total) + " old regime</h2><p>" + esc(head) +
         (t.diff ? " That is about " + inr(t.diff / 12) + " a month." : "") + '</p><div class="ask-tax">' + box("new", "New regime", n) + box("old", "Old regime", o) + "</div>" +
         '<ul class="ask-assume bullets">' + t.assume.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
-        '<p><a class="btn small" href="' + url(t.link) + '">Open the full calculator</a> <a class="lnk" href="' + url(t.slabLink) + '">slab by slab</a></p>';
+        '<p><a class="btn small" href="' + url(t.link) + '">Open the full calculator</a> <a class="lnk" href="' + url(t.slabLink) + '">slab by slab</a>' +
+        (t.lumps || []).map(function (l) { return ' <a class="lnk" href="' + url(l.link) + '">exact tax-free ' + esc(l.name) + "</a>"; }).join("") + "</p>";
     }
     if (t.kind === "crypto") {
       return "<h2>Tax on " + inr(t.gain) + " of crypto gains: " + inr(t.total) + "</h2><p>30% flat plus 4% cess, with no deduction except what you paid and no set-off of losses.</p>" +

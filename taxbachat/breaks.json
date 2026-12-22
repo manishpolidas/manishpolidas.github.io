@@ -4,7 +4,7 @@
  "law": "Income-tax Act, 2025",
  "updated": "2026-12-07",
  "note": "Information, not advice. Figures are at the 30% slab plus 4% cess before surcharge unless rate says otherwise. Many breaks share a cap, so never add them up.",
- "count": 201,
+ "count": 202,
  "breaks": [
   {
    "slug": "section-54-new-house",
@@ -9622,6 +9622,75 @@
    ],
    "url": "https://manishpolidas.github.io/taxbachat/biodegradable-waste-business/",
    "markdown": "https://manishpolidas.github.io/taxbachat/biodegradable-waste-business.md"
+  },
+  {
+   "slug": "co-operative-society-deduction",
+   "name": "A co-operative society deducts its credit, farm, fishing and dairy profit",
+   "summary": "A co-operative society, not its members, deducts all its profit from credit to members, a cottage industry, marketing members’ crops, fishing or supplying members’ milk, plus interest from other co-operatives and godown rent.",
+   "intro": "Under section 80P (now section 149), a registered co-operative society deducts the whole profit of credit to its members, a cottage industry, marketing its members’ crops, fishing and other listed activities, and a primary dairy or produce society deducts the whole profit of supplying its members’ milk, oilseeds, fruit or vegetables. Profit from other activities comes off up to ₹1 lakh for a consumers’ society or ₹50,000 for others. It is for the society’s own return, not for individuals or members.",
+   "topic": "Working for yourself",
+   "kind": "Deduction",
+   "done_by": "A CA",
+   "regime": "old",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": 0.312,
+   "deadline": null,
+   "for": [
+    "Self-employed"
+   ],
+   "law": {
+    "income_tax_act_1961": "80P",
+    "income_tax_act_2025": "149",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 80P. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 149."
+   },
+   "source": {
+    "name": "Income Tax Department",
+    "url": "https://incometaxindia.gov.in/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025: sections 149 and 150; section 122(4) and (5), no double deduction and a return by the due date; sections 203 and 204, the optional rates without it",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    }
+   ],
+   "checked": "2026-12-22",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Check the society and the activity",
+     "detail": "It must be a co-operative society registered under a co-operative law. Credit to members, a cottage industry, marketing members’ crops, buying seeds, implements or livestock for members, processing their produce without power, collective labour and fishing get the whole profit, and so does a primary society supplying members’ milk, oilseeds, fruit or vegetables to a federal society, the government or a public body."
+    },
+    {
+     "title": "Cap the other activities",
+     "detail": "Profit from any other activity comes off up to ₹1,00,000 for a consumers’ co-operative society and ₹50,000 for any other."
+    },
+    {
+     "title": "Add investment and godown income",
+     "detail": "Interest and dividends from investments in other co-operative societies, and rent from letting godowns or warehouses to store, process or market commodities, come off in full. A society with gross total income up to ₹20,000, other than a housing, urban consumers’, transport or powered-manufacturing society, also deducts interest on securities and house property income."
+    },
+    {
+     "title": "Work it after other profit deductions",
+     "detail": "If the society also gets the infrastructure deduction of section 138 (old 80-IA), this one is worked on the profit left after it, and the same profit can’t be deducted twice."
+    },
+    {
+     "title": "Claim it in a return filed on time",
+     "detail": "In the deductions part of the society’s own return, filed by the due date: a late return loses it."
+    }
+   ],
+   "need": [
+    "The society’s registration and bye-laws",
+    "Accounts showing the profit of each activity apart"
+   ],
+   "watch_out": [
+    "Co-operative banks can’t claim it, except primary agricultural credit societies and primary co-operative agricultural and rural development banks.",
+    "Lost if the society opts for the 22% rate (section 203) or the 15% rate for new manufacturers (section 204). The new regime of section 202 doesn’t cover co-operative societies, so \"old regime\" here means the society’s normal tax.",
+    "A labour or fishing society qualifies only if its bye-laws give votes only to working members, the co-operative credit societies that fund it and the State Government."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/co-operative-society-deduction/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/co-operative-society-deduction.md"
   },
   {
    "slug": "partner-salary-and-interest-from-a-firm",

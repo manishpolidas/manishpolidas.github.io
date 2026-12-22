@@ -33,7 +33,7 @@
       var route = ok ? "pres" : "books", R = ok ? P : A, rb = R.best, t = best(R);
       var taxP = P ? best(P).total : null, taxA = best(A).total;
       var tiA = best(A).ti, exA = B.basic(A.best, age, true);
-      var auditA = (ok && actual < pres && tiA > exA) || fees > 5e6;
+      var auditA = (ok && actual < pres && tiA > exA) || (fees > 5e6 && !ok);   // within the scheme limit, declaring 50% keeps you out of audit (section 63(2))
 
       var tds = tdsC + tdsS, due = t.total - tds - paid;
       var plan = B.advance(due, route === "pres");

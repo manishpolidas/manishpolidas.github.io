@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 183,
+ "count": 184,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -2903,6 +2903,44 @@
     "salary": "600000"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "donation-deduction-calculator",
+   "name": "Donations deduction calculator",
+   "group": "tax",
+   "blurb": "Donations to charities, PM CARES, research and political parties: the deduction after the 50%, 10% and cash rules, and the tax saved.",
+   "url": "https://manishpolidas.github.io/taxbachat/donation-deduction-calculator/",
+   "keywords": [
+    "80g",
+    "80gga",
+    "80ggc",
+    "donation",
+    "charity",
+    "pm cares",
+    "political party",
+    "section 133",
+    "section 135",
+    "section 137",
+    "10% limit",
+    "adjusted gross total income",
+    "cash donation"
+   ],
+   "example": {
+    "reg": "old",
+    "gti": "1200000",
+    "oded": "150000",
+    "age": "40",
+    "ty_1": "full",
+    "am_1": "25000",
+    "md_1": "bank",
+    "ty_2": "half",
+    "am_2": "1,50,000",
+    "md_2": "bank",
+    "ty_3": "half",
+    "am_3": "5000",
+    "md_3": "cash"
+   },
+   "empty": "Add a donation and your income to see the deduction."
   },
   {
    "slug": "gold-tax-calculator",

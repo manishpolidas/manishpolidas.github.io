@@ -31,7 +31,6 @@ const TODAY = new Date("2026-12-18T12:00:00+05:30");   // tax year 2026-27, what
 
 // Known bugs: check key -> note. The check still runs; a pass prints "FIXED?" so the entry can go.
 const FIXME = {
-  "audit|profession ₹60 lakh on the 50% scheme|freelancer-tax-calculator": "FIXME: the freelancer page sets n.audit = 1 for any fees over ₹50 lakh (biz-freelancer.js: auditA = ... || fees > 5e6), even on the 50% scheme. ₹60 lakh of fees, all by bank, declaring ₹30 lakh (50%) is within the ₹75 lakh limit, so section 63(2) takes it out of audit: TB.auditRule and the tax audit checker say level 0, and the page's own hint says \"unless you declare at least 50% under the scheme with cash at 5% or less\". Fix: use TB.auditRule (load audit-rule.js on the page) or drop the fees > ₹50 lakh test when the scheme is used"
 };
 
 // Run TB.calc[slug] on a list of inputs, the way tests/run.js does: the form's values overlaid with the input.

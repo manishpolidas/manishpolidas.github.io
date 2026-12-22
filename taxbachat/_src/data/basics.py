@@ -295,10 +295,11 @@ B = [
         name="Claim a TDS refund",
         short="TDS refund",
         line="If more tax was deducted from your salary, interest or other income than you owe, the extra comes back when you file, with interest of 0.5% a month. You need a pre-validated bank account.",
+        meta="Tax deducted beyond what you owe comes back when you file, with interest of 0.5% a month (section 437). You need a pre-validated bank account.",
         topic="basics", kind="Timing", by="Y", regime="both",
         upto=0, basis="",
         dl="itr", who=["salaried", "senior", "student", "inv", "nri"],
-        old="237, 244A", new="", src="efile",
+        old="237, 244A", new="431, 437", src="efile",
         steps=[
             ("Pre-validate your bank account", "On the e-filing portal, under your profile. Refunds go only to a validated account linked to your PAN."),
             ("File and verify your return", "The refund is the TDS in Form 26AS less the tax you owe."),
@@ -308,11 +309,13 @@ B = [
         watch=[
             "File on time: refund interest runs from 1 April for a return filed by the due date, but only from the filing date for a late one.",
             "If you owe no tax, give the bank a no-TDS declaration so it doesn't deduct in the first place.",
+            "The interest on a refund is itself taxable, as income from other sources in the year you get it, and none is paid on a refund under 10% of your tax.",
         ],
         refs=[
             ("e-Filing portal: help on income tax returns", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns"),
+            ("Income-tax Act, 2025: section 437 (interest on refunds, 0.5% a month or part of a month) and section 92(1) (income from other sources)", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
         ],
-        checked="2026-12-08",
+        checked="2026-12-22",
     ),
     dict(
         slug="carry-forward-losses",

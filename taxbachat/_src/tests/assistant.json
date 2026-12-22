@@ -785,6 +785,38 @@
   {
    "name": "Without 80C takes none",
    "eval": "A(\"salary 18 lakh without 80c which regime\",{\"intent\": \"tax-calc\", \"tax\": {\"income\": 1800000, \"ded\": 0}})"
+  },
+  {
+   "name": "Round 58 guides: cash-limits, its own question",
+   "eval": "A(\"Can I take, receive or repay money in cash?\",{\"intent\": \"qa\", \"qa\": \"cash-limits\", \"br\": [\"cash-payment-limits\"]})"
+  },
+  {
+   "name": "Round 58 guides: cash-limits, paraphrase: 269ST cash receipt limit",
+   "eval": "A(\"What is the 269ST cash receipt limit?\",{\"intent\": \"qa\", \"qa\": \"cash-limits\"})"
+  },
+  {
+   "name": "Round 58 guides: cash-limits, paraphrase: cash loan from a friend",
+   "eval": "A(\"Can I take a cash loan of 50000 from a friend?\",{\"intent\": \"qa\", \"qa\": \"cash-limits\"})"
+  },
+  {
+   "name": "Round 58 guides: cash-limits, paraphrase: 40A(3) cash expense",
+   "eval": "A(\"Is a business expense paid in cash disallowed under 40A(3)?\",{\"intent\": \"qa\", \"qa\": \"cash-limits\"})"
+  },
+  {
+   "name": "Round 58 guides: refund-interest, its own question",
+   "eval": "A(\"Is interest on an income tax refund taxable?\",{\"intent\": \"qa\", \"qa\": \"refund-interest\", \"br\": [\"claim-a-tds-refund\"]})"
+  },
+  {
+   "name": "Round 58 guides: refund-interest, paraphrase: 244A interest taxable",
+   "eval": "A(\"Is 244A interest taxable?\",{\"intent\": \"qa\", \"qa\": \"refund-interest\"})"
+  },
+  {
+   "name": "Round 58 guides: refund-interest, paraphrase: tax on refund interest",
+   "eval": "A(\"Do I pay tax on refund interest?\",{\"intent\": \"qa\", \"qa\": \"refund-interest\"})"
+  },
+  {
+   "name": "Round 58 guides: refund status still goes to refund",
+   "eval": "A(\"How do I get my income tax refund and check its status?\",{\"intent\": \"qa\", \"qa\": \"refund\"})"
   }
  ]
 }

@@ -232,6 +232,37 @@ B = [
         checked="2026-12-08",
     ),
     dict(
+        slug="cash-payment-limits",
+        name="Keep within the cash limits",
+        short="Cash limits (185, 186, 188)",
+        line="Take or repay a loan or property advance of ₹20,000 or more, or receive ₹2 lakh or more, only by bank: cash draws a penalty equal to the amount. A business cost paid over ₹10,000 in cash in a day isn't deductible.",
+        meta="Cash loans or repayments of ₹20,000+ or receipts of ₹2 lakh+ draw a penalty of the full amount; business costs over ₹10,000 in cash a day aren't deductible.",
+        lede="Sections 185, 186 and 188 of the Income-tax Act, 2025 (the old 269SS, 269ST and 269T) bar cash for loans, deposits and property advances of ₹20,000 or more, taken or repaid, and for receipts of ₹2 lakh or more; sections 450, 451 and 453 set a penalty equal to the amount. Section 36(4) (the old 40A(3)) disallows a business expense paid in cash above ₹10,000 to one person in a day. All of it applies in both regimes.",
+        topic="biz", kind="No penalty", by="Y", regime="both",
+        upto=0, basis="",
+        dl="", who=["biz", "landlord", "home"],
+        old="269SS, 269ST, 269T, 40A(3)", new="185, 186, 188, 36(4)", src="itd",
+        steps=[
+            ("Take loans and property advances by bank", "A loan, deposit or advance for immovable property of ₹20,000 or more, counting what is still unpaid from the same person, comes only by account payee cheque, account payee draft or electronic transfer (section 185)."),
+            ("Receive ₹2 lakh or more by bank", "₹2 lakh or more from one person in a day, for one transaction, or for one event or occasion can't be taken in cash (section 186). That covers sales, fees and wedding gifts alike."),
+            ("Repay by bank too", "A loan, deposit or property advance of ₹20,000 or more, with its interest, is repaid only by account payee cheque, account payee draft or electronic transfer (section 188)."),
+            ("Pay business costs over ₹10,000 by bank", "Cash over ₹10,000 to one person in a day isn't deductible (over ₹35,000 for hiring goods carriages), and a later cash payment that size against an earlier year's expense is taxed as business income (section 36(4) to (6))."),
+        ],
+        need=[
+            "Bank or UPI records for every loan, advance and large receipt",
+            "Who each loan, deposit or advance came from, and what is still unpaid",
+        ],
+        watch=[
+            "The penalty is the whole amount taken, received or repaid in cash, not the tax on it (sections 450, 451 and 453).",
+            "Loans taken from or repaid to the Government, a bank, a post office savings bank or a co-operative bank are outside sections 185 and 188.",
+            "A cheque or draft that isn't account payee doesn't count as paying by bank.",
+        ],
+        refs=[
+            ("Income-tax Act, 2025: sections 185, 186 and 188 (cash loans, receipts and repayments), 36(4) to (6) (cash business expenses) and 450, 451 and 453 (penalties)", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
+        ],
+        checked="2026-12-22",
+    ),
+    dict(
         slug="new-employee-deduction",
         name="Extra 30% for hiring new employees",
         short="New-hire deduction (80JJAA)",

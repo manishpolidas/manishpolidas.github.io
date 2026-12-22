@@ -487,6 +487,7 @@ Each runs in the browser; nothing you type leaves it.
 - [Income tax on ₹1 crore salary 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/income-tax-on-1-crore-salary/): Income tax on a ₹1 crore salary in 2026-27: ₹29,25,780 in the new regime. Worked sum, old vs new regime, monthly TDS and take-home.
 - [Tax calendar 2026-27: every income tax and GST deadline | TaxBachat](https://manishpolidas.github.io/taxbachat/calendar/): Advance tax, TDS, ITR, Form 130, 31 March and GST dates for 2026-27 and the 2027 filing season, by who you are, with a countdown.
 - [Verification status: figures still being checked | TaxBachat](https://manishpolidas.github.io/taxbachat/verification-status/): The points on TaxBachat that are still being checked against official sources: 19 open, with the pages they affect.
+- [What’s new on TaxBachat: new calculators and tax breaks](https://manishpolidas.github.io/taxbachat/whats-new/): New calculators, tax breaks, Hindi pages and improvements added to TaxBachat, newest first, with a date for each.
 - [Before 31 March 2027: a tax checklist by situation | TaxBachat](https://manishpolidas.github.io/taxbachat/before-31-march-checklist/): Salaried, freelancer, investor or senior citizen: what to do by 15 March 2027 and 31 March 2027 for tax year 2026-27, each linked to its calculator.
 
 ## Lists and hubs

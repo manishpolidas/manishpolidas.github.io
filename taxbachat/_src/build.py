@@ -1246,6 +1246,12 @@ GUIDE_CALC = {
     "helper-allowance": ("special-allowances-calculator", "tax-free helper allowance"),
     "academic-and-research-allowance": ("special-allowances-calculator", "tax-free research allowance"),
     "agricultural-income": ("agricultural-income-tax-calculator", "tax with your farm income"),
+    "leave-travel-allowance": ("salary-allowances-tax-free-calculator", "tax-free LTA"),
+    "childrens-education-allowance": ("salary-allowances-tax-free-calculator", "tax-free education allowance"),
+    "hostel-allowance": ("salary-allowances-tax-free-calculator", "tax-free hostel allowance"),
+    "transport-allowance-for-employees-with-a-disability": ("salary-allowances-tax-free-calculator", "tax-free transport allowance"),
+    "uniform-allowance": ("salary-allowances-tax-free-calculator", "tax-free uniform allowance"),
+    "travel-and-daily-allowances-for-work": ("salary-allowances-tax-free-calculator", "tax-free travel and daily allowances"),
 }
 
 # Guides a calculator lists but where no calculator works out the guide's main question; kept off the warning.

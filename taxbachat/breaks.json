@@ -4,7 +4,7 @@
  "law": "Income-tax Act, 2025",
  "updated": "2026-12-07",
  "note": "Information, not advice. Figures are at the 30% slab plus 4% cess before surcharge unless rate says otherwise. Many breaks share a cap, so never add them up.",
- "count": 203,
+ "count": 208,
  "breaks": [
   {
    "slug": "section-54-new-house",
@@ -1701,6 +1701,143 @@
    "markdown": "https://manishpolidas.github.io/taxbachat/life-insurance-premium.md"
   },
   {
+   "slug": "general-provident-fund-gpf",
+   "name": "General Provident Fund (GPF) for government staff",
+   "summary": "What government employees subscribe to their GPF counts for 80C in the old regime. The interest and the final payout are tax-free in both regimes, except interest on subscriptions above ₹5 lakh in a year.",
+   "intro": "What government employees subscribe to their GPF counts for 80C in the old regime. The interest and the final payout are tax-free in both regimes, except interest on subscriptions above ₹5 lakh in a year.",
+   "topic": "80C and savings",
+   "kind": "Tax-free later",
+   "done_by": "Your employer",
+   "regime": "both",
+   "up_to_inr": 46800,
+   "worked_on": "on ₹1,50,000 under 80C (a shared limit), in the old regime",
+   "rate": 0.312,
+   "deadline": null,
+   "for": [
+    "Government job"
+   ],
+   "law": {
+    "income_tax_act_1961": "80C, 10(11)",
+    "income_tax_act_2025": "123, 11, Sch. II",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was sections 80C and 10(11). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 123, 11 and Schedule II."
+   },
+   "source": {
+    "name": "Income Tax Department",
+    "url": "https://incometaxindia.gov.in/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025: Schedule II, serial 3, and Schedule XV, paragraph 1(d)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    },
+    {
+     "name": "Income-tax Rules, 2026, rule 277: taxable interest on provident fund contributions (PDF, e-filing portal)",
+     "url": "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf"
+    }
+   ],
+   "checked": "2026-12-22",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Subscribe through your pay office",
+     "detail": "GPF is the provident fund of government employees, run under the Provident Funds Act, 1925. You choose the monthly subscription, it is taken from your salary, and the government adds no contribution."
+    },
+    {
+     "title": "Claim 80C in the old regime",
+     "detail": "What you subscribe in the year counts towards the ₹1.5 lakh 80C limit, shared with PPF, insurance and the rest. Your pay office shows it in Form 130."
+    },
+    {
+     "title": "Watch the ₹5 lakh line",
+     "detail": "Interest on your own subscriptions above ₹5 lakh in a year, made since 1 April 2021, is taxed each year. Because the government adds nothing, your limit is ₹5 lakh, not the ₹2.5 lakh that applies to EPF."
+    },
+    {
+     "title": "The payout is tax-free",
+     "detail": "Withdrawals while in service and the balance paid when you retire or leave are tax-free, in both regimes."
+    }
+   ],
+   "need": [
+    "Your annual GPF statement from the accounts office"
+   ],
+   "watch_out": [
+    "The 80C part is old regime only.",
+    "Interest on the part above ₹5 lakh is taxed as it is credited each year, not when you withdraw it."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/general-provident-fund-gpf/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/general-provident-fund-gpf.md"
+  },
+  {
+   "slug": "nps-tier-2-tax-saver",
+   "name": "NPS Tier II Tax Saver for central government staff",
+   "summary": "Central government employees can count deposits in the NPS Tier II Tax Saver Scheme for 80C in the old regime, within the ₹1.5 lakh limit. The money is locked in for three years.",
+   "intro": "Central government employees can count deposits in the NPS Tier II Tax Saver Scheme for 80C in the old regime, within the ₹1.5 lakh limit. The money is locked in for three years.",
+   "topic": "80C and savings",
+   "kind": "Deduction",
+   "done_by": "You",
+   "regime": "old",
+   "up_to_inr": 46800,
+   "worked_on": "on ₹1,50,000 under 80C (a shared limit), in the old regime",
+   "rate": 0.312,
+   "deadline": {
+    "label": "31 March 2027",
+    "date": "2027-03-31"
+   },
+   "for": [
+    "Government job"
+   ],
+   "law": {
+    "income_tax_act_1961": "80C",
+    "income_tax_act_2025": "123",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 80C. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 123."
+   },
+   "source": {
+    "name": "PFRDA (NPS)",
+    "url": "https://www.pfrda.org.in/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025: Schedule XV, paragraph 1(w)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    },
+    {
+     "name": "Protean CRA: SOP on Tier II Tax Saver withdrawal (PDF)",
+     "url": "https://www.npscra.proteantech.in/download/government-sector/central-government/Standard-Operarting-Procedures-for-Nodal-Offices/nodal-offices/SOP%20On%20Tier%20II%20Tax%20Saver%20Withdrawal_Ver%201.0.pdf"
+    }
+   ],
+   "checked": "2026-12-22",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Check you qualify",
+     "detail": "Only central government employees with an NPS Tier I account can use it. Ordinary Tier II deposits get no deduction."
+    },
+    {
+     "title": "Open the Tax Saver account",
+     "detail": "Register a Tier II Tax Saver (TTS) account against your PRAN through your nodal office, and deposit by 31 March."
+    },
+    {
+     "title": "Claim it under 80C",
+     "detail": "Deposits count towards the ₹1.5 lakh 80C limit, shared with PPF, GPF, insurance and the rest, in the old regime."
+    },
+    {
+     "title": "Leave it for three years",
+     "detail": "The money can’t be withdrawn, pledged or assigned for three years."
+    }
+   ],
+   "need": [
+    "Your PRAN and an active Tier I account"
+   ],
+   "watch_out": [
+    "Old regime only.",
+    "It is a separate deduction from your own NPS contribution under 80CCD(1B); the same rupee can’t be claimed twice."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/nps-tier-2-tax-saver/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/nps-tier-2-tax-saver.md"
+  },
+  {
    "slug": "epf-and-vpf",
    "name": "EPF and voluntary PF (VPF)",
    "summary": "Your 12% EPF contribution and any voluntary extra (VPF) count for 80C in the old regime, and the interest is tax-free in both regimes on contributions up to ₹2.5 lakh a year.",
@@ -1766,6 +1903,70 @@
    ],
    "url": "https://manishpolidas.github.io/taxbachat/epf-and-vpf/",
    "markdown": "https://manishpolidas.github.io/taxbachat/epf-and-vpf.md"
+  },
+  {
+   "slug": "pension-plans-from-insurers",
+   "name": "Pension plans from LIC and other insurers (old 80CCC)",
+   "summary": "What you pay into a pension or annuity plan of LIC or another insurer counts for 80C in the old regime, within the ₹1.5 lakh limit. The pension it pays, and any surrender value, are taxed when you get them.",
+   "intro": "What you pay into a pension or annuity plan of LIC or another insurer counts for 80C in the old regime, within the ₹1.5 lakh limit. The pension it pays, and any surrender value, are taxed when you get them.",
+   "topic": "Retirement and NPS",
+   "kind": "Deduction",
+   "done_by": "You",
+   "regime": "old",
+   "up_to_inr": 46800,
+   "worked_on": "on ₹1,50,000 under 80C (a shared limit), in the old regime",
+   "rate": 0.312,
+   "deadline": {
+    "label": "31 March 2027",
+    "date": "2027-03-31"
+   },
+   "for": [
+    "Salaried",
+    "Self-employed",
+    "Senior citizen"
+   ],
+   "law": {
+    "income_tax_act_1961": "80CCC",
+    "income_tax_act_2025": "123",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 80CCC. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 123."
+   },
+   "source": {
+    "name": "IRDAI",
+    "url": "https://irdai.gov.in/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025: Schedule XV, paragraphs 1(l) and 1(x), and paragraph 5, serial 2",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    }
+   ],
+   "checked": "2026-12-22",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Check it is a pension plan",
+     "detail": "It must be an annuity plan of LIC or another insurer that pays you a pension from its pension fund, the kind usually sold as a deferred pension or retirement plan."
+    },
+    {
+     "title": "Pay by 31 March, from taxed income",
+     "detail": "The premium counts towards the ₹1.5 lakh 80C limit, shared with PPF, EPF, life insurance and the rest, in the old regime."
+    },
+    {
+     "title": "Know how the money comes back",
+     "detail": "The pension is taxed as income each year you receive it. Surrender the plan, wholly or in part, and the amount you get, with any bonus or interest, is taxed in that year."
+    }
+   ],
+   "need": [
+    "The premium receipt or the insurer’s annual statement"
+   ],
+   "watch_out": [
+    "The deduction is old regime only; the pension is taxed either way.",
+    "Surrendering undoes the benefit: the amount paid out is taxed in the year you get it."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/pension-plans-from-insurers/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/pension-plans-from-insurers.md"
   },
   {
    "slug": "sukanya-samriddhi",
@@ -5638,6 +5839,76 @@
    "markdown": "https://manishpolidas.github.io/taxbachat/nps-partial-withdrawal.md"
   },
   {
+   "slug": "nps-paid-to-nominee-on-death",
+   "name": "NPS paid to a nominee on the subscriber’s death",
+   "summary": "When an NPS subscriber dies, what the nominee receives on closing the account is not the nominee’s income, in both regimes, with no 60% cap as at retirement. The same goes for an NPS Vatsalya account closed on the child’s death.",
+   "intro": "When an NPS subscriber dies, what the nominee receives on closing the account is not the nominee’s income, in both regimes, with no 60% cap as at retirement. The same goes for an NPS Vatsalya account closed on the child’s death.",
+   "topic": "Retirement and NPS",
+   "kind": "Tax-free income",
+   "done_by": "You",
+   "regime": "both",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": 0.312,
+   "deadline": {
+    "label": "Sale or exit",
+    "date": null
+   },
+   "for": [
+    "Salaried",
+    "Government job",
+    "Senior citizen",
+    "Parent"
+   ],
+   "law": {
+    "income_tax_act_1961": "80CCD(4)",
+    "income_tax_act_2025": "124(7), 124(8)",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 80CCD(4). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 124(7) and 124(8)."
+   },
+   "source": {
+    "name": "PFRDA (NPS)",
+    "url": "https://www.pfrda.org.in/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025: section 124(6) to (8), and Schedule XV, paragraph 5, serial 3",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    }
+   ],
+   "checked": "2026-12-22",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Claim from NPS",
+     "detail": "The nominee, or a legal heir if there is no nominee, files the death claim with the subscriber’s nodal office or point of presence, with the death certificate and the PRAN. PFRDA’s rules decide how much is paid in cash."
+    },
+    {
+     "title": "It is not the nominee’s income",
+     "detail": "Section 124(7) says the amount the nominee receives on the subscriber’s death, when the account is closed, is not the nominee’s income. It isn’t limited to 60% of the corpus, as the tax-free part is at retirement."
+    },
+    {
+     "title": "NPS Vatsalya on a child’s death",
+     "detail": "If a minor’s NPS Vatsalya account is closed because the child has died, what the parent, guardian or nominee receives is not their income either (section 124(8))."
+    },
+    {
+     "title": "Show it as exempt",
+     "detail": "Report the amount as exempt income in the nominee’s return, if they file one."
+    }
+   ],
+   "need": [
+    "The subscriber’s death certificate and PRAN",
+    "The nominee’s KYC and bank details"
+   ],
+   "watch_out": [
+    "A pension from an annuity bought with the NPS money is taxed as the income of whoever receives it, the nominee included.",
+    "What the money earns after the nominee invests it is the nominee’s own income."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/nps-paid-to-nominee-on-death/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/nps-paid-to-nominee-on-death.md"
+  },
+  {
    "slug": "employer-group-health-insurance",
    "name": "Group health insurance your employer pays for",
    "summary": "Health insurance your employer buys for you and your family is not added to your taxable salary, in either regime.",
@@ -6982,6 +7253,75 @@
    ],
    "url": "https://manishpolidas.github.io/taxbachat/sovereign-gold-bonds-at-maturity/",
    "markdown": "https://manishpolidas.github.io/taxbachat/sovereign-gold-bonds-at-maturity.md"
+  },
+  {
+   "slug": "gold-monetisation-scheme",
+   "name": "Gold Monetisation Scheme deposits",
+   "summary": "Interest on gold deposited under the Gold Monetisation Scheme is tax-free in both regimes, and the deposit certificates aren’t capital assets. Government deposits closed in March 2025; banks may still take short-term ones.",
+   "intro": "Interest on gold deposited under the Gold Monetisation Scheme is tax-free in both regimes, and the deposit certificates aren’t capital assets. Government deposits closed in March 2025; banks may still take short-term ones.",
+   "topic": "Investing",
+   "kind": "Tax-free income",
+   "done_by": "You",
+   "regime": "both",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": 0.312,
+   "deadline": null,
+   "for": [
+    "Investor",
+    "Senior citizen"
+   ],
+   "law": {
+    "income_tax_act_1961": "10(15)(vi)",
+    "income_tax_act_2025": "11, Sch. II, 2(22)",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 10(15)(vi). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 11, 2(22) and Schedule II."
+   },
+   "source": {
+    "name": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025: Schedule II, serial 12, and section 2(22)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    },
+    {
+     "name": "RBI: Gold Monetization Scheme, 2015, amendment of 25 March 2025",
+     "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12801"
+    }
+   ],
+   "checked": "2026-12-22",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Find a bank that still takes it",
+     "detail": "From 26 March 2025 the government’s medium and long-term gold deposits take no new gold and no renewals. Designated banks may still, at their discretion, offer short-term bank deposits under the scheme."
+    },
+    {
+     "title": "Deposit your gold",
+     "detail": "Jewellery, coins or bars are tested for purity, and you get a deposit certificate for the fine gold in them."
+    },
+    {
+     "title": "The interest is tax-free",
+     "detail": "Interest on the deposit certificates is left out of your income, in both regimes. Show it as exempt income in your return."
+    },
+    {
+     "title": "The certificate isn’t a capital asset",
+     "detail": "The Act leaves deposit certificates under the scheme out of capital assets (section 2(22)), so there is no capital gain on the certificate itself."
+    }
+   ],
+   "need": [
+    "The deposit certificate from the bank",
+    "Bills or records for the gold you deposit"
+   ],
+   "watch_out": [
+    "Medium and long-term government deposits made before 26 March 2025 run on to maturity; they can’t be renewed.",
+    "The Act doesn’t say whether handing your gold over counts as selling it; keep its purchase bills in case you are asked."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/gold-monetisation-scheme/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/gold-monetisation-scheme.md"
   },
   {
    "slug": "shares-bought-before-february-2018",

@@ -585,6 +585,98 @@
   {
    "name": "A verb between two amounts: the keyword after the last amount is its own",
    "eval": "A(\"I earn ₹15,00,000 and pay ₹2,00,000 home loan interest. How much tax?\",{\"intent\": \"tax-calc\", \"nums\": {\"salary\": 1500000, \"homeint\": 200000}, \"tax\": {\"old.total\": 195000}})"
+  },
+  {
+   "name": "Round 53 guides: rent-no-hra, its own question",
+   "eval": "A(\"I pay rent but get no HRA. Can I deduct the rent?\",{\"intent\": \"qa\", \"qa\": \"rent-no-hra\", \"br\": [\"rent-without-hra-80gg\"]})"
+  },
+  {
+   "name": "Round 53 guides: rent-no-hra, paraphrase: 80GG deduction for rent",
+   "eval": "A(\"80GG deduction for rent\",{\"intent\": \"qa\", \"qa\": \"rent-no-hra\"})"
+  },
+  {
+   "name": "Round 53 guides: rent-no-hra, paraphrase: I am a freelancer, can I deduct my rent?",
+   "eval": "A(\"I am a freelancer, can I deduct my rent?\",{\"intent\": \"qa\", \"qa\": \"rent-no-hra\"})"
+  },
+  {
+   "name": "Round 53 guides: posting-allowances, its own question",
+   "eval": "A(\"Are field-area, remote-area, underground or running allowances tax-free?\",{\"intent\": \"qa\", \"qa\": \"posting-allowances\", \"br\": [\"armed-forces-field-and-high-altitude-allowances\", \"remote-area-allowance\"]})"
+  },
+  {
+   "name": "Round 53 guides: posting-allowances, paraphrase: Is Siachen allowance tax free?",
+   "eval": "A(\"Is Siachen allowance tax free?\",{\"intent\": \"qa\", \"qa\": \"posting-allowances\"})"
+  },
+  {
+   "name": "Round 53 guides: posting-allowances, paraphrase: underground allowance for miners",
+   "eval": "A(\"underground allowance for miners\",{\"intent\": \"qa\", \"qa\": \"posting-allowances\"})"
+  },
+  {
+   "name": "Round 53 guides: work-expense-allowances, its own question",
+   "eval": "A(\"Are research, helper, MP and MLA allowances tax-free?\",{\"intent\": \"qa\", \"qa\": \"work-expense-allowances\", \"br\": [\"academic-and-research-allowance\", \"helper-allowance\", \"mp-and-mla-allowances\"]})"
+  },
+  {
+   "name": "Round 53 guides: work-expense-allowances, paraphrase: Is MLA constituency allowance taxable?",
+   "eval": "A(\"Is MLA constituency allowance taxable?\",{\"intent\": \"qa\", \"qa\": \"work-expense-allowances\"})"
+  },
+  {
+   "name": "Round 53 guides: work-expense-allowances, paraphrase: research allowance for professors",
+   "eval": "A(\"research allowance for professors\",{\"intent\": \"qa\", \"qa\": \"work-expense-allowances\"})"
+  },
+  {
+   "name": "Round 53 guides: employer-devices-schooling, its own question",
+   "eval": "A(\"Is a laptop, my child’s schooling or hospital treatment from my employer taxed?\",{\"intent\": \"qa\", \"qa\": \"employer-devices-schooling\", \"br\": [\"laptop-from-your-employer\", \"free-education-for-employees-children\"]})"
+  },
+  {
+   "name": "Round 53 guides: employer-devices-schooling, paraphrase: Is a company laptop a taxable perk?",
+   "eval": "A(\"Is a company laptop a taxable perk?\",{\"intent\": \"qa\", \"qa\": \"employer-devices-schooling\"})"
+  },
+  {
+   "name": "Round 53 guides: huf-firm-share, its own question",
+   "eval": "A(\"Is money from my HUF or my share of a firm’s profit taxed?\",{\"intent\": \"qa\", \"qa\": \"huf-firm-share\", \"br\": [\"money-from-your-huf\", \"partners-share-of-firm-profit\"]})"
+  },
+  {
+   "name": "Round 53 guides: huf-firm-share, paraphrase: Is a partner's share of profit taxable?",
+   "eval": "A(\"Is a partner's share of profit taxable?\",{\"intent\": \"qa\", \"qa\": \"huf-firm-share\"})"
+  },
+  {
+   "name": "Round 53 guides: business-timing, its own question",
+   "eval": "A(\"Can I deduct unpaid bills, bad debts or setting-up costs?\",{\"intent\": \"qa\", \"qa\": \"business-timing\", \"br\": [\"pay-taxes-bonus-and-loan-interest-before-filing\", \"write-off-bad-debts\"]})"
+  },
+  {
+   "name": "Round 53 guides: business-timing, paraphrase: Can I write off a bad debt?",
+   "eval": "A(\"Can I write off a bad debt?\",{\"intent\": \"qa\", \"qa\": \"business-timing\"})"
+  },
+  {
+   "name": "Round 53 guides: business-timing, paraphrase: 43B bonus paid before return",
+   "eval": "A(\"43B bonus paid before return\",{\"intent\": \"qa\", \"qa\": \"business-timing\"})"
+  },
+  {
+   "name": "Round 53 guides: research-machinery, its own question",
+   "eval": "A(\"What deductions are there for research or new machinery?\",{\"intent\": \"qa\", \"qa\": \"research-machinery\", \"br\": [\"in-house-scientific-research\", \"additional-depreciation-on-new-machinery\"]})"
+  },
+  {
+   "name": "Round 53 guides: research-machinery, paraphrase: additional depreciation on new machinery",
+   "eval": "A(\"additional depreciation on new machinery\",{\"intent\": \"qa\", \"qa\": \"research-machinery\"})"
+  },
+  {
+   "name": "Round 53 guides: plantations, its own question",
+   "eval": "A(\"How are tea, coffee and rubber growers taxed?\",{\"intent\": \"qa\", \"qa\": \"plantations\", \"br\": [\"tea-coffee-and-rubber-growers\", \"tea-coffee-and-rubber-development-account\"]})"
+  },
+  {
+   "name": "Round 53 guides: plantations, paraphrase: tax on tea estate income",
+   "eval": "A(\"tax on tea estate income\",{\"intent\": \"qa\", \"qa\": \"plantations\"})"
+  },
+  {
+   "name": "Round 53 guides: factory-waste-awards, its own question",
+   "eval": "A(\"Are a government award, factory relocation gains or waste-processing profit taxed?\",{\"intent\": \"qa\", \"qa\": \"factory-waste-awards\", \"br\": [\"government-awards-and-rewards\", \"shift-a-factory-out-of-a-city\"]})"
+  },
+  {
+   "name": "Round 53 guides: factory-waste-awards, paraphrase: Is government award money taxable?",
+   "eval": "A(\"Is government award money taxable?\",{\"intent\": \"qa\", \"qa\": \"factory-waste-awards\"})"
+  },
+  {
+   "name": "Page data: each break's topic, deadline, who-for and regime come back as labels from DATA.lk",
+   "eval": "(function(){var bad=[];TB.ask.data.breaks.forEach(function(b){if(typeof b.t!=='string'||!b.t)bad.push(b.s+' t');if(typeof b.d!=='string')bad.push(b.s+' d');if(b.h!=null&&typeof b.h!=='string')bad.push(b.s+' h');if(['both','old','new'].indexOf(b.r)<0)bad.push(b.s+' r '+b.r)});var x=TB.ask.data.breaks.filter(function(b){return b.s==='rent-without-hra-80gg'})[0];if(!x||x.r!=='old'||!/\\S/.test(x.d))bad.push('80GG labels '+JSON.stringify(x&&[x.t,x.d,x.h,x.r]));var y=TB.ask.data.breaks.filter(function(b){return b.s==='write-off-bad-debts'})[0];if(!y||y.r!=='both')bad.push('bad debts regime');return bad.length?bad.join('; '):true})()"
   }
  ]
 }

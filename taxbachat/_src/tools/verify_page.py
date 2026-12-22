@@ -92,6 +92,7 @@ ITEMS = [
     dict(id="r-landlord", status="resolved"), dict(id="r-80g", status="resolved"), dict(id="r-esop", status="resolved"),
     dict(id="r-54b", status="resolved"), dict(id="r-115bbh", status="resolved"), dict(id="r-vda-tds", status="resolved"),
     dict(id="r-nps60", status="resolved"), dict(id="r-sft", status="resolved"), dict(id="r-rule280", status="resolved"),
+    dict(id="r-form31", status="resolved"),  # VERIFY.md #43: Form No. 31 for 80GG (rule 65)
 ]
 
 

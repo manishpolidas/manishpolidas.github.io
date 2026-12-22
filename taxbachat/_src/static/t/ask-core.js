@@ -189,7 +189,15 @@
     return { tf: tf, keys: keys };
   }
 
-  var BR = DATA.breaks || [], TL = DATA.tools || [], QA = DATA.qa || [];
+  var BR = DATA.breaks || [], TL = DATA.tools || [], QA = DATA.qa || [], LK = DATA.lk || { t: [], d: [], h: [] };
+  // tools/assistant.py gives each break's topic (t), deadline (d) and who-for (h) as indices into DATA.lk, and
+  // leaves out regime (r) when it is "both"; put them back.
+  BR.forEach(function (b) {
+    if (typeof b.t === "number") b.t = LK.t[b.t] || "";
+    b.r = b.r || "both";
+    b.d = b.d == null ? "" : typeof b.d === "number" ? LK.d[b.d] || "" : b.d;
+    if (Array.isArray(b.h)) b.h = b.h.map(function (i) { return LK.h[i]; }).filter(Boolean).join(" ");
+  });
   // To keep the page small, tools/assistant.py leaves out empty br, tl and pg lists and gives sources as indices into DATA.src.
   QA.forEach(function (q) {
     q.br = q.br || []; q.tl = q.tl || []; q.pg = q.pg || [];

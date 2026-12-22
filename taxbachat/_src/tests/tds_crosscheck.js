@@ -29,16 +29,7 @@ const SITE = path.join(__dirname, "..", "..");
 const TODAY = new Date("2026-12-22T12:00:00+05:30");   // tax year 2026-27, whatever the real clock or TB_TODAY says
 
 // Known disagreements: check key -> note. The check still runs; a pass prints "FIXED?" so the entry can go.
-const FIXME = {
-  "hedge 37 no-PAN rent cap|tds-rate-finder/": "FIXME (VERIFY row 37): no PAN, ₹60,000 a month for 12 months. The rent TDS calculator shows ₹60,000 to ₹1,44,000 (20% of ₹7,20,000, or the old 194-IB cap at the last month’s rent) and says the cap is not confirmed for the 2025 Act; the rate finder (row rent-ind, PAN “No”) gives ₹1,44,000 flat with no word on the cap",
-  "rent part-year|rent-tds-calculator/": "FIXME (VERIFY row 38): ₹60,000 a month for 6 months (₹3,60,000 in the year). The rent TDS calculator tests each month against ₹50,000 and gives ₹7,200 (2%); the rate finder (rent-ind) tests the year against ₹6 lakh and gives ₹0. Both say the basis is not confirmed, so this is hedged, but the figures differ until VERIFY row 38 is settled",
-  "hedge 38 rent limit|form-15g-15h-checker/": "FIXME (VERIFY row 38): the Form 121 checker, kind “rent paid by a business”, ₹6,00,000 to one payer, says “This payer deducts no TDS below ₹6,00,000 a year” with no word that the official limit may be ₹50,000 a month; the rate finder and the ledger say the monthly wording is not confirmed",
-  "hedge 41 dividend limit|form-15g-15h-checker/": "FIXME (VERIFY row 41): the Form 121 checker, kind “dividend or mutual fund income”, ₹10,000 from one payer, says “This payer deducts no TDS below ₹10,000 a year” with no word that the ₹10,000 dividend limit is not confirmed; the rate finder and the dividend calculator say it is not confirmed",
-  "hedge 42 savings interest|tds-rate-finder/ int-bank-senior": "FIXME (VERIFY row 42): the rate finder’s senior row (int-bank-senior, ₹1 lakh) says nothing about savings interest; its under-60 row and the deposit interest calculator (senior, ₹1,00,001 of savings interest: TDS ₹10,000) say savings interest is counted and the rule is not confirmed",
-  "hedge at the limit|epf-withdrawal-tax-calculator/": "FIXME: an EPF withdrawal of exactly ₹50,000. The EPF withdrawal calculator gives no TDS but says at exactly ₹50,000 this is not certain (the older rule cut TDS from ₹50,000); the rate finder (row epf, “Withdrawal above ₹50,000”) gives no TDS with no such caution",
-  "resident property limit wording|nri-property-tds-calculator/": "FIXME: the NRI property TDS calculator’s note says a resident seller means 1% TDS “above ₹50 lakh”; the rate finder (row property) and the property purchase TDS calculator charge it from exactly ₹50,00,000 (“₹50 lakh or more”: TDS ₹50,000 at ₹50 lakh)",
-  "contractor year|tds-deductor-ledger/": "FIXME: contractor (row contr-i, 1%), ₹40,000 paid earlier in the year (a single payment over ₹30,000, so ₹400 was deducted then), now ₹70,000 (year ₹1,10,000). The ledger deducts ₹700 now (on the ₹70,000 not yet taxed; ₹1,100 for the year, 1% of ₹1,10,000); the rate finder with “already paid ₹40,000” deducts ₹1,100 now (on the whole ₹1,10,000), counting the ₹40,000 twice (₹1,500 for the year)"
-};
+const FIXME = {};
 
 const inr = (n) => (n < 0 ? "−" : "") + "₹" + Math.abs(Math.round(n)).toLocaleString("en-IN");
 const pct = (r) => +(r * 100).toFixed(3) + "%";
@@ -108,13 +99,14 @@ const pageText = (rel) => {
     same("rent|rent-tds-calculator/", "one month ₹1 over (year " + inr(r.thr + 1) + ") TDS", one.n.tds, (await F("rent-ind", r.thr + 1)).n.tds, "rent page", "finder");
     // part year: each month over the monthly limit, the year under the yearly one (VERIFY row 38)
     const pm = mLim + 10000, half = (await runCalc(p, "rent-tds-calculator", [{ payer: "ind", res: "res", start: "0", rent: pm, months: 6, owners: 1, pan: "y" }]))[0];
-    const fh = await F("rent-ind", pm * 6);
-    check("rent part-year|rent-tds-calculator/", half.n.tds === (fh.n.tds || 0), inr(pm) + " × 6 months: rent page TDS " + inr(half.n.tds) + ", finder " + inr(fh.n.tds || 0));
+    const fh = await F("rent-ind", pm * 6, { months: 6 });
+    check("rent part-year|rent-tds-calculator/", half.n.tds === (fh.n.tds || 0) && [half.text, fh.text].every((t) => /₹6 lakh for the year/.test(t) && /not confirmed/.test(t)),
+      inr(pm) + " × 6 months: rent page TDS " + inr(half.n.tds) + ", finder " + inr(fh.n.tds || 0) + "; both must say a yearly ₹6 lakh reading would give no TDS and that it is not confirmed");
     // hedges: row 37 (no-PAN cap at the last month's rent) and row 38 (monthly or yearly limit)
     const np = (await runCalc(p, "rent-tds-calculator", [{ payer: "ind", res: "res", start: "0", rent: mLim + 10000, months: 12, owners: 1, pan: "n" }]))[0];
     const fnp = await F("rent-ind", (mLim + 10000) * 12, { pan: "n" });
     check("hedge 37 no-PAN rent cap|rent-tds-calculator/", np.n.capq === 1 && /not confirmed/.test(np.text), "no PAN, 20% above the last month's rent: the rent page " + (np.n.capq ? "shows the cap" : "does not show the cap") + (/not confirmed/.test(np.text) ? "" : " and does not say it is not confirmed"));
-    check("hedge 37 no-PAN rent cap|tds-rate-finder/", /cap|last month/i.test(fnp.text) && /confirm/i.test(fnp.text), "finder, rent-ind, no PAN, " + inr((mLim + 10000) * 12) + ": TDS " + inr(fnp.n.tds) + ", no mention of the old cap at the last month's rent");
+    check("hedge 37 no-PAN rent cap|tds-rate-finder/", /cap|last month/i.test(fnp.text) && /confirm/i.test(fnp.text) && fnp.n.capq === 1 && fnp.n.tdsLow === np.n.cap, "finder, rent-ind, no PAN, " + inr((mLim + 10000) * 12) + ": TDS " + inr(fnp.n.tds) + ", no mention of the old cap at the last month's rent");
     same("rent|rent-tds-calculator/", "no PAN, 20% figure", np.n.tds, fnp.n.tds, "rent page", "finder");
     const at = got[0];
     check("hedge 38 rent limit|rent-tds-calculator/", /check the wording/i.test(at.text), "rent page at exactly " + inr(mLim) + " a month says nothing about the wording of the limit");

@@ -97,11 +97,12 @@
    }
   },
   {
-   "name": "Contractor 25,000 after 90,000 earlier: total 1,15,000 passes 1 lakh, 1% of 1,15,000 = 1,150",
+   "name": "Contractor 25,000 after 90,000 earlier in small payments with no TDS (TDS already deducted on 0): total 1,15,000 passes 1 lakh, 1% of 1,15,000 = 1,150",
    "in": {
     "pay": "contr-i",
     "amt": 25000,
-    "prior": 90000
+    "prior": 90000,
+    "pbase": 0
    },
    "expect": {
     "n.tds": 1150

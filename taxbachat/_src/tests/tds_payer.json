@@ -182,6 +182,8 @@
     {"name": "PAN, 55,000 for 1 month: 2% = 1,100", "in": {"rent": 55000, "months": 1}, "expect": {"n.tds": 1100, "n.applies": 1}},
     {"name": "months huge (1e10): counted as the 12 months to March, no RangeError; 60,000 x 12 x 2% = 14,400, with the note on extra months", "in": {"rent": 60000, "months": 9999999999}, "expect": {"n.months": 12, "n.rent_total": 720000, "n.tds": 14400, "notes": "~More months than remain"}},
     {"name": "months 13 from April: still the 'more months' note, 12 months counted", "in": {"rent": 60000, "months": 13}, "expect": {"n.months": 12, "n.tds": 14400, "notes": "~More months than remain"}},
-    {"name": "rows with huge months (1e10 each): plan stops at 12 months of the first row; 12 x 60,000 x 2% = 14,400", "in": {"pm_1": 9999999999, "pr_1": 60000, "pm_2": 9999999999, "pr_2": 70000}, "expect": {"n.months": 12, "n.rent_total": 720000, "n.tds": 14400}}
+    {"name": "rows with huge months (1e10 each): plan stops at 12 months of the first row; 12 x 60,000 x 2% = 14,400", "in": {"pm_1": 9999999999, "pr_1": 60000, "pm_2": 9999999999, "pr_2": 70000}, "expect": {"n.months": 12, "n.rent_total": 720000, "n.tds": 14400}},
+    {"name": "6 months at 60,000 (3,60,000, under ₹6 lakh for the year): 2% = 7,200 on the monthly test, with the note that a yearly ₹6 lakh reading would give no TDS and is not confirmed (VERIFY row 38; same figure as the TDS rate finder with 6 months)", "in": {"rent": 60000, "months": 6, "pan": "y"}, "expect": {"n.tds": 7200, "notes": "~if it is read as ₹6 lakh for the year, there would be no TDS"}},
+    {"name": "12 months at 60,000 (7,20,000, over ₹6 lakh): both readings give TDS, no monthly/yearly note", "in": {"rent": 60000, "months": 12, "pan": "y"}, "expect": {"n.tds": 14400, "n.applies": 1}}
   ]
 }

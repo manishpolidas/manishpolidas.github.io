@@ -61,10 +61,12 @@ def _rows():
       "Your employer works out your tax for the year and spreads it over the months. Tell them your regime and your claims (Form 124) early in the year.")
     a("epf", "EPF withdrawal before five years of service", "epf pf provident fund premature withdrawal", "392(7)", "192A", 0.10,
       50000, "all", "10%", "Withdrawal above ₹50,000", S,
-      "Not cut if you transfer the account, or if service ends through ill health or the employer’s closure. Form 121 stops it if your tax is nil.", 0.20)
+      "Not cut if you transfer the account, or if service ends through ill health or the employer’s closure. Form 121 stops it if your tax is nil. "
+      "At exactly ₹50,000 no TDS is not certain: the older rule cut TDS from ₹50,000, so check with your employer or EPFO.", 0.20)
     a("int-bank-senior", "Interest from a bank or post office, senior citizen (60 or over)", "fd interest bank deposit senior 194a post office",
       "393(1) item 5(ii)", "194A", 0.10, 100000, "all", "10%", "Interest above ₹1 lakh a year from each bank", S,
-      "The limit is per bank (all its branches together), not across your banks.", 0.20)
+      "The limit is per bank (all its branches together), not across your banks. This site counts savings account interest towards the limit; "
+      "many banks do not deduct TDS on it, and we have not confirmed the rule, so check with your bank.", 0.20)
     a("int-bank", "Interest from a bank, co-operative bank or post office, under 60", "fd interest bank deposit rd 194a post office savings",
       "393(1) item 5(ii)", "194A", 0.10, 50000, "all", "10%", "Interest above ₹50,000 a year from each bank", S,
       "This site counts savings account interest towards the limit; many banks do not deduct TDS on it, and we have not confirmed the rule, "
@@ -87,7 +89,9 @@ def _rows():
     a("rent-mach", "Rent of plant, machinery or equipment", "rent machinery equipment 194i", "393(1) item 2(ii)", "194I(a)", 0.02, 600000,
       "all", "2%", RENT_TT, S, "", 0.20)
     a("rent-ind", "Rent paid by an individual or HUF who isn’t under audit (house rent)", "rent house tenant landlord 194ib flat",
-      "393(1) item 2(i)", "194IB", 0.02, 600000, "all", "2%", RENT_TT, I,
+      "393(1) item 2(i)", "194IB", 0.02, 600000, "all", "2%",
+      "The official threshold is worded as ₹50,000 for a month or part of a month (₹6 lakh for a full year); this tool tests the monthly rent "
+      "and shows what a yearly ₹6 lakh test would give. Which reading applies is not confirmed: Check before relying on it.", I,
       "A tenant deducts once, in the last month of the tenancy or in March, on the whole year’s rent: enter the year’s rent. No TAN needed.", 0.20)
     a("prof", "Professional fees (doctor, lawyer, CA, consultant, freelancer)", "professional fees consultant freelancer 194j doctor lawyer",
       "393(1) item 6(iii)", "194J(b)", 0.10, 50000, "all", "10%", "Fees above ₹50,000 a year from one client", S,
@@ -184,8 +188,10 @@ def tools(ui):
               + fs("Work out the TDS (optional)",
                    fld("amt", "This payment", "What is being paid or credited now", "50,000")
                    + fld("prior", "Already paid to this person this year", "Earlier payments of the same kind in tax year 2026-27", "0")
+                   + fld("pbase", "TDS already deducted on", "Of the earlier payments, the amount TDS was cut from. Blank: worked out for you", "")
+                   + fld("months", "Months of rent (house rent only)", "Months the rent above covers in the tax year; blank is 12", "12", dec=True)
                    + seg("pan", "Has the person given a valid PAN?", [("y", "Yes"), ("n", "No or inoperative")]))),
-        script="t/tds-rates.js", data=data,
+        script="t/tds-rates.js", scripts=("t/tdsp-common.js",), data=data,
         example={"pay": "prof", "amt": "300000"},
         empty="Search above or choose a payment.",
         out_title="TDS, tax year 2026-27",

@@ -31,7 +31,12 @@
       var exempt = TB.tax.slabsFor(regime, v.age === "s80" ? 80 : senior ? 60 : 0, true, t.year)[0].to;
       if (ok && !senior && v.pamt > exempt) cautions.push("The old Form 15G also required income covered by the form to be within the basic exemption limit (" + T.money(exempt) + " here). Check the current form before you sign.");
       var needs = !!v.pamt && v.pamt > limit;
-      if (ok && v.pamt && !needs && limit) cautions.push("This payer deducts no TDS below " + T.money(limit) + " a year, so you may not need the form for this payer at all.");
+      if (ok && v.pamt && !needs && limit) {
+        cautions.push("This payer deducts no TDS below " + T.money(limit) + " a year, so you may not need the form for this payer at all.");
+        // Hedged as on the TDS rate finder (VERIFY rows 38 and 41).
+        if (v.kind === "rent") cautions.push("The official limit is worded as ₹50,000 for a month or part of a month: a month above ₹50,000 may need TDS even if the year is below " + T.money(limit) + ". This is not confirmed, so check with the payer.");
+        if (v.kind === "div") cautions.push("For dividends from a company, the " + T.money(limit) + " limit is not yet confirmed from an official text (one summary says there is no limit), so check with the company.");
+      }
       var verdict = ok ? "Yes, you can give Form 121" : "No, you can’t give Form 121";
       var work = [["Estimated taxable income", "", v.inc || 0], ["Tax on it, " + (regime === "new" ? "new" : "old") + " regime, after rebate", "Rebate makes tax nil in the new regime up to " + T.lakh(TB.tax.rebateFor(t.year).upto), t.total],
         ["Test: is the tax nil?", "", nil ? "Yes" : "No"]];

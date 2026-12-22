@@ -72,7 +72,8 @@ def tools(ui):
                  "For payouts it is simple interest after tax ÷ amount ÷ years. Real yield = (1 + post-tax yield) ÷ (1 + inflation) − 1."),
             ])),
             ("Before you rely on it", ui.bullets([
-                "Post Office scheme limits and tenures change: check the current limits with India Post.",
+                "Post Office scheme limits and tenures change: check the current limits with India Post. For the Monthly Income Scheme "
+                f"with this quarter’s rate and the single and joint caps, see the {ui.tool('post-office-mis-calculator', 'Post Office MIS calculator')}.",
                 f"If your total tax will be nil, a declaration to the bank can stop TDS. See the {ui.tool('form-15g-15h-checker', 'Form 121 checker')}.",
                 f"Compare with a debt fund: {ui.tool('fd-vs-debt-fund-calculator', 'FD or debt fund')}. For seniors: {ui.tool('scss-calculator', 'SCSS calculator')}. "
                 f"Five-year tax-saver deposit: {ui.tool('tax-saver-fd-calculator', 'tax-saver FD calculator')}.",

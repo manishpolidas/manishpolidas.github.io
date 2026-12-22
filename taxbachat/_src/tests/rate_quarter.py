@@ -33,13 +33,14 @@ import config as C  # noqa: E402
 # checked too.
 RATE_PAGES = ["ppf-calculator", "sukanya-samriddhi-calculator", "scss-calculator", "nsc-calculator", "kvp-calculator",
               "tax-saver-fd-calculator", "elss-calculator", "rbi-floating-rate-bonds-calculator",
-              "goal-savings-calculator", "retirement-corpus-calculator"]
+              "goal-savings-calculator", "retirement-corpus-calculator",
+              "post-office-mis-calculator"]
 # Files that hold rate-quarter wording (MAINTAINING.md "Every quarter", plus the Hindi page builders).
 SOURCES = ["config.py", "tools/schemes_save.py", "tools/schemes_retire.py", "tools/schemes_more.py", "tools/goals.py",
            "tools/pro_retire.py", "tools/verify_page.py", "tools/calc_hi.py", "tools/_hi_ui.py",
            "static/t/ssav-calc.js", "static/t/sret-ppf.js", "static/t/smore-elss.js", "static/t/smore-rfrb.js",
            "static/t/goal-savings.js", "static/t/goal-retirement.js", "static/t/pro-retire.js", "static/t/pro-invest.js",
-           "static/site.js"]
+           "static/site.js", "tools/pomis.py", "static/t/pomis.js"]
 STALE_SLUGS = ["small-savings-rates", "rbi-floating-rate-bonds-calculator", "ppf-calculator"]
 
 EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November",

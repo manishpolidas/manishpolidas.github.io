@@ -8,7 +8,7 @@ import config as C  # noqa: E402
 from taxjs import F  # noqa: E402  Budget figures, read from static/tax.js
 
 QUARTER = C.RATE_QTR["span"]
-RATES = dict(ssy=8.2, scss=8.2, nsc=7.7, kvp=7.5, ppf=7.1, td5=7.5)
+RATES = dict(ssy=8.2, scss=8.2, nsc=7.7, kvp=7.5, ppf=7.1, td5=7.5, mis=7.4)  # mis: Post Office Monthly Income Scheme
 KVP_MONTHS = 115  # the months a KVP takes to double at RATES["kvp"]
 CHECKED = "2026-12-09"
 
@@ -18,6 +18,8 @@ DATA = dict(
     ssy=dict(min=250, max=150000, payYears=15, term=21, ageUnder=10),
     scss=dict(min=1000, step=1000, max=3000000),
     nsc=dict(min=1000), kvp=dict(min=1000), fd=dict(max=150000),
+    # Monthly Income Scheme: NSI scheme page (Id_Pk=57); caps raised from 1 April 2023 by G.S.R. 239(E), 31 March 2023
+    mis=dict(min=1000, step=1000, single=900000, joint=1500000, years=5),
     tds=dict(senior=100000, other=50000, rate=0.10),
     ttb=F.L["ttb"], c80=F.L["c80"], elssDefault=10,  # TB.tax.L (static/tax.js)
 )

@@ -28,7 +28,7 @@ The rates (PPF, Sukanya, SCSS, NSC, KVP, the 5-year post-office deposit and the 
    `tests/rate_quarter.py` (run by `tests/all.py`) fails if any rate page, Hindi page or source file names another
    quarter, or if the `RFRB` coupon period or the PPF "next" note is behind `RATE_QTR`; fix what it lists.
 3. If a rate changed, update every file that holds it. Found by grep for the rates next to the scheme names:
-   - `tools/schemes_save.py` (`RATES`, the main table)
+   - `tools/schemes_save.py` (`RATES`, the main table; `mis` is the Monthly Income Scheme, read by `tools/pomis.py`)
    - `tools/schemes_retire.py` (PPF, SCSS, and the "PPF next" line)
    - `tools/schemes_more.py` (`RFRB` coupon = NSC + 0.35, `ELSS` PPF comparison)
    - `tools/goals.py`, `tools/pro_retire.py`, `tools/verify_page.py` (defaults and sentences)

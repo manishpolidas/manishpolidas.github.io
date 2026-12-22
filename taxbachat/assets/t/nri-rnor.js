@@ -11,7 +11,7 @@
     if (yrs > 40) return { empty: true, emptySub: "Enter the tax years abroad, up to 40. Only the last ten matter." };
     if (vis > 365) return { empty: true, emptySub: "Days in India while abroad can’t be more than 365 a year." };
     var after = (v._given ? v._given.after : v.after != null && v.after !== "") ? N.whole(v.after) : 365;
-    if (after > 365) return { empty: true, emptySub: "Days a year in India after you return can’t be more than 365." };
+    if (after > 366) return { empty: true, emptySub: "Days a year in India after you return can’t be more than 366 (365, or 366 in a tax year with 29 February)." };
     var RY = N.ty(arr), kind = v.kind === "pio" ? "pio" : "citizen";
     var inc = v.hi ? 2000000 : 0, taxElse = !v.notax;
     // history: years RY-10 .. RY-1. Last `yrs` of them were abroad with `vis` days; earlier ones resident, full year.

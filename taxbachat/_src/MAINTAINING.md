@@ -64,9 +64,7 @@ After a Budget changes slabs, the rebate, the standard deduction, deduction caps
   `static/tax.js` no longer matches `WRITTEN_FOR`. Reread those sentences, then update `WRITTEN_FOR`.
 - Change the new-regime rebate limit and its maximum together (`rebateUpto`, `rebateMax` in `YEARS`): with a maximum
   below the slab tax at the limit, income just under the limit pays more than income just over it.
-- Then run `tests/regime_crosscheck.js`, `tests/cg_crosscheck.js`, `tests/property_cg_crosscheck.js`,
-  `tests/deduction_crosscheck.js`, `tests/tds_salary_crosscheck.js`, `tests/homeloan_crosscheck.js` and
-  `tests/retire_crosscheck.js`. Their gross points, income levels and deduction amounts are worked out from
+- Then run every `tests/*_crosscheck.js` (`ls taxbachat/_src/tests/*_crosscheck.js`; `tests/all.py` runs them all). Their gross points, income levels and deduction amounts are worked out from
   `static/tax.js` (rebate limit, standard deduction, `TB.tax.L` caps), so they follow a Budget; only the surcharge
   points are fixed. A failure there is a page that did not follow.
 - Each July the CBDT notifies the next Cost Inflation Index. It is held in three places: `P.CII` and `P.LATEST` in

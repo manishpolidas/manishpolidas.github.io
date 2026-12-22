@@ -34,7 +34,7 @@
       if (months <= 0) return { empty: true, emptySub: "Enter a tenure of at least one month." };
       if (months > 360) return { empty: true, emptySub: "Enter a tenure of 30 years or less." };
 
-      var senior = v.sen === "y", old = v.regime === "old", noPan = v.pan === "n", cum = sch === "fdc" || sch === "td";
+      var senior = v.sen === "y" || v.sen === "y80", old = v.regime === "old", noPan = v.pan === "n", cum = sch === "fdc" || sch === "td";
       var n = NPY[v.cmp] || 4;
       var invested = sch === "rd" ? amt * months : amt, maturity, bal;
       if (cum) { bal = function (x) { return grow(amt, r, n, x / 12); }; maturity = bal(months); }
@@ -46,7 +46,7 @@
       if (payout) interest = Math.round(amt * r * t);
 
       var yr = TB.year(), inc = v.inc || 0, limit = senior ? 100000 : 50000, rate = noPan ? 0.20 : 0.10;
-      var base = { regime: v.regime, age: senior ? 65 : 30, year: yr, other: inc, std: 0 };
+      var base = { regime: v.regime, age: v.sen === "y80" ? 80 : senior ? 65 : 30, year: yr, other: inc, std: 0 };
       var without = TB.tax.compute(Object.assign({}, base, { dedOld: 0, dedNew: 0 }));
       var cache = {};
       function taxOn(i) {

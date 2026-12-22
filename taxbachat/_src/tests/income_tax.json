@@ -83,6 +83,10 @@
      "in": {"year": "2024-25", "salary": 775001}, "expect": {"n.newTax": 1}},
     {"name": "Own NPS ₹60,000, 80C empty, basic 6,00,000 (TB.tax.npsOwn): ₹50,000 under 80CCD(1B), the other ₹10,000 under 80CCD(1) inside 80C (10% of basic is ₹60,000). Old: 15,00,000 − 50,000 − 60,000 = 13,90,000 → 12,500 + 1,00,000 + 1,17,000 = 2,29,500 + 4% = 2,38,680, as deduction-checker", "in": {"salary": 1500000, "basic": 600000, "nps1b": 60000}, "expect": {"n.oldTax": 238680}},
     {"name": "Own NPS ₹60,000 with 80C already full: the ₹10,000 under 80CCD(1) has no room, so only ₹50,000 counts. 14,50,000 − 2,00,000 = 12,50,000 → 1,87,500 + 4% = 1,95,000", "in": {"salary": 1500000, "basic": 600000, "c80": 150000, "nps1b": 60000}, "expect": {"n.oldTax": 195000}},
-    {"name": "Own NPS ₹60,000 with basic typed as 0: 80CCD(1) is capped at 10% of basic, ₹0, so only ₹50,000 counts: 14,00,000 → 2,32,500 + 4% = 2,41,800", "in": {"salary": 1500000, "basic": 0, "nps1b": 60000}, "expect": {"n.oldTax": 241800}}
-  ]
+    {"name": "Own NPS ₹60,000 with basic typed as 0: 80CCD(1) is capped at 10% of basic, ₹0, so only ₹50,000 counts: 14,00,000 → 2,32,500 + 4% = 2,41,800", "in": {"salary": 1500000, "basic": 0, "nps1b": 60000}, "expect": {"n.oldTax": 241800}},
+    {"name": "Resident 60, pension 15,75,000, new regime: 97,500 to pay, but no advance tax at 60+ without business income (as the advance tax calculator says)", "in": {"age": 60, "salary": 1575000, "res": "res"}, "expect": {"notes": "~you pay no advance tax"}},
+    {"name": "Resident 59, the same pension: advance tax may be due", "in": {"age": 59, "salary": 1575000, "res": "res"}, "expect": {"notes": "~advance tax may be due"}},
+    {"name": "Resident 70 with business profit 15,00,000: the senior exemption is lost, advance tax may be due", "in": {"age": 70, "biz": 1500000, "res": "res"}, "expect": {"notes": "~advance tax may be due"}},
+    {"name": "Non-resident 70, salary 15,75,000: no senior exemption, advance tax may be due", "in": {"age": 70, "salary": 1575000, "res": "nr"}, "expect": {"notes": "~advance tax may be due"}}
+ ]
 }

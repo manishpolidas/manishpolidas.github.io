@@ -606,9 +606,11 @@ B = [
         watch=[
             "₹20 lakh is for your whole career, less any gratuity exempted before.",
             "Gratuity paid while you are still in the job is taxed.",
+            "Gratuity paid to a widow, children or dependants after an employee's death is tax-free in full, with no ₹20 lakh cap (Schedule III, serial 38).",
         ],
         refs=[
             ("Income-tax Act, 2025, section 19: deductions from salaries", "https://wm.incometaxindia.gov.in/w/section-19-206"),
+            ("Income-tax Act, 2025: Schedule III, serial 38, gratuity received on an employee's death", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
             ("Form 130, the TDS certificate for salary (PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/form-no-130-1"),
         ],
         checked="2026-12-08",
@@ -760,5 +762,54 @@ B = [
             ("Income-tax returns help on the e-filing portal", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns"),
         ],
         checked="2026-12-08",
+    ),
+    dict(
+        slug="tax-on-perks-paid-by-your-employer",
+        name="Tax your employer pays on your non-cash perks",
+        short="Perk tax paid by employer",
+        line="If your employer chooses to pay the income tax on a perk you get in kind, such as a company flat or car, rather than cut it from your pay, that tax isn't added to your income, in either regime. The perk itself is still taxed.",
+        topic="salary", kind="Exemption", by="E", regime="both",
+        upto=0, basis="",
+        dl="", who=["salaried", "highearner"],
+        old="10(10CC), 192(1A)", new="11, Sch. III, 392(2)", src="itd",
+        steps=[
+            ("Ask whether your employer will bear it", "Paying the tax on non-cash perks is the employer's option under section 392(2)(a). It is common for company housing, cars and expatriate packages; get it in your offer letter or the payroll policy."),
+            ("Only perks in kind count", "The perk must not be paid in money. Cash allowances and reimbursements don't qualify."),
+            ("Check Form 123 and Form 130", "Form 123, the statement of perquisites, shows the tax paid by your employer on your behalf at item 23(b). That tax counts as tax paid for you, and isn't added to your salary."),
+        ],
+        need=["Your offer letter or payroll policy saying the employer bears the tax on perks", "Form 123 and Form 130 from your employer"],
+        watch=[
+            "The value of the perk is still part of your salary; only the tax your employer pays on it is left out.",
+            "Tax your employer pays on your cash salary gets no such relief.",
+        ],
+        refs=[
+            ("Income-tax Act, 2025: Schedule III, serial 10, and section 392(2)", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
+            ("Income-tax Rules, 2026, Form No. 123, item 23(b) (PDF)", "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf"),
+        ],
+        checked="2026-12-22",
+    ),
+    dict(
+        slug="allowances-for-government-service-abroad",
+        name="Allowances for government staff posted abroad",
+        short="Government allowances abroad",
+        line="If you are an Indian citizen in government service posted outside India, the allowances and perks the government pays you abroad for that service are tax-free, in both regimes. Your salary itself is still taxed in India.",
+        topic="salary", kind="Exemption", by="E", regime="both",
+        upto=0, basis="",
+        dl="", who=["govt", "nri"],
+        old="10(7)", new="11, Sch. III", src="itd",
+        steps=[
+            ("Check you are covered", "You must be an Indian citizen, paid by the government, for service you render outside India, as in an embassy, a mission or a posting abroad."),
+            ("Separate allowances from salary", "Salary the government pays you for service abroad is treated as earned in India and taxed (section 9(3)(b)). The allowances and perks paid or allowed as such outside India, such as a foreign allowance, are left out."),
+            ("Show them as exempt", "Your pay office leaves them out of TDS; report them as exempt income in your return."),
+        ],
+        need=["Your pay slips showing the foreign allowance separately"],
+        watch=[
+            "It is only for government employment, not for a private employer sending you abroad.",
+            "Allowances paid in India, or for service in India, don't qualify.",
+        ],
+        refs=[
+            ("Income-tax Act, 2025: Schedule III, serial 9, and section 9(3)(b)", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
+        ],
+        checked="2026-12-22",
     ),
 ]

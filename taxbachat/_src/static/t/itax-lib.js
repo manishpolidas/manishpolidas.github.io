@@ -4,7 +4,9 @@
    TB.itax.months(from, to)    months or part of a month from one day to another, both included
    TB.itax.down100(n)          an amount rounded down to a multiple of ₹100, as interest is worked on
    TB.itax.plan(year, single)  advance tax dates for a tax year: 15%, 45%, 75% and 100%, or 100% by 15 March
-   TB.itax.i234a/i234b/i234c   interest for a late return, for advance tax under 90%, and for short instalments */
+   TB.itax.i234a/i234b/i234c   interest for a late return, for advance tax under 90%, and for short instalments
+   TB.itax.noAdvance(res, age, business)  true for a resident aged 60 or more with no business or professional income,
+                               who pays no advance tax (and so no 234B or 234C): the one rule for every calculator */
 (function () {
   var X = (TB.itax = {});
   var MON = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -30,6 +32,7 @@
     var a = P(from), b = P(to);
     return (b[0] - a[0]) * 12 + (b[1] - a[1]) + (b[2] >= a[2] ? 1 : 0);
   };
+  X.noAdvance = function (res, age, business) { return !!res && age >= 60 && !business; };
   X.down100 = function (n) { return n > 0 ? Math.floor(n / 100 + 1e-9) * 100 : 0; };
   X.sum = function (a) { return a.reduce(function (s, x) { return s + (+x || 0); }, 0); };
 

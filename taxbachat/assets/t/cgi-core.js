@@ -480,10 +480,23 @@
   var SYM_OTH = /GOLD|SILV|MON100|MONQ50|MAFANG|MASPTOP|HNGSNG|MAHKTECH|NASDAQ|HANGSENG|MOSP500|SGB/;
   var SYM_DEBT = /LIQUID|GILT|BOND|SDL|GSEC|EBBETF|LTGILT|CASHIETF|MONEY/;
 
-  // A first guess from the name, ISIN and category column; the person can change any row.
+  // A listed company's debenture or bond by its name: an NCD, a debenture, or "8.25% ... Bond 2029" (a coupon, not a fund).
+  var K_NCD = /\b(ncds?|nccds?|debentures?|secured bonds?|unsecured bonds?|tax[- ]free bonds?|perpetual bonds?|zero coupon bonds?)\b/i;
+  var K_MLD = /\b(mlds?|market[- ]linked)\b/i;
+  var K_BT = /\b(reit|invit|real estate investment trust|infrastructure investment trust)\b/i;
+  // A first guess from the ISIN's structure, then the category column and the name; the person can change any row.
+  // An Indian ISIN is IN + issuer kind (E a company, F a mutual fund, 0-9 the government) + 4 issuer characters +
+  // 2 security-type digits (01 equity shares, 07/08 debentures and bonds) + a serial and a check digit.
   function auto(x) {
-    var n = String(x.nm || ""), cat = norm(x.cat), etf = ETF.test(n);
+    var n = String(x.nm || ""), cat = norm(x.cat), etf = ETF.test(n), isin = x.isin || "", st = isin.slice(7, 9);
     if (FO(n) || /^(fo|nfo|f and o|fno|derivatives?|futures?|options?|bfo|cds|mcx)$/.test(cat)) return { t: "fo", why: "Looks like a futures or options contract" };
+    if (/^INE/.test(isin)) {
+      if (st === "01") return { t: "eq", why: "Its ISIN is a listed company’s share" };
+      if (st === "07" || st === "08") return K_MLD.test(n) ? { t: "slab", why: "A market-linked debenture: slab rate however long it is held" }
+        : { t: "othL", why: "Its ISIN is a company’s debenture or bond: taken as listed (if it isn’t, or it is market-linked, choose “Always slab rate”)" };
+    }
+    if (/^IN[0-9]/.test(isin)) return { t: "othL", why: "Its ISIN is a government security" };
+    var fund = /^INF/.test(isin);
     if (cat) {
       if (/\b(equity|elss|index|arbitrage)\b/.test(cat) && !/\bdebt\b/.test(cat)) return { t: "eq", why: "Category says “" + x.cat.slice(0, 30) + "”" };
       if (/\b(debt|liquid|income|gilt|money market|fixed income|bond|cash|overnight)\b/.test(cat)) return { t: "debt", l: etf, why: "Category says “" + x.cat.slice(0, 30) + "”" };
@@ -496,6 +509,12 @@
       if (SYM_DEBT.test(u)) return { t: "debt", l: true, why: "Looks like a debt or liquid ETF" };
       return { t: "eq", why: /BEES$|ETF$/.test(u) ? "Looks like an equity ETF" : "Looks like a share’s symbol" };
     }
+    if (K_BT.test(n) && !fund) return { t: "eq", why: "Units of a listed REIT or InvIT, by its name (“" + K_BT.exec(n)[0] + "”)" };
+    if (!fund && !etf && !FUNDISH.test(n) && !/\bsgb|sovereign gold\b/i.test(n)) {
+      if (K_MLD.test(n)) return { t: "slab", why: "A market-linked debenture, by its name: slab rate however long it is held" };
+      if (K_NCD.test(n) || (/\d\s?%/.test(n) && /\bbonds?\b/i.test(n) && /\b(19|20)\d\d\b/.test(n)))
+        return { t: "othL", why: "A company’s debenture or bond, by its name: taken as listed (if it isn’t, choose “Always slab rate”)" };
+    }
     if (K_EQ1.test(n)) return { t: "eq", why: "An equity-oriented hybrid or arbitrage fund, by its name" };
     if (/\b(gold|silver|sovereign gold|sgb)\b/i.test(n)) { var gw = /\b(gold|silver|sovereign gold|sgb)\b/i.exec(n)[0]; return { t: etf || /\bsgb|sovereign gold\b/i.test(n) ? "othL" : "othU", why: "By its name (“" + gw + "”)" }; }
     if (K_DEBT.test(n)) return { t: "debt", l: etf, why: "A debt fund, by its name (“" + K_DEBT.exec(n)[0] + "”)" };
@@ -503,8 +522,6 @@
       var w = K_OTH.exec(n)[0];
       return { t: etf || /\bsgb|sovereign gold\b/i.test(n) ? "othL" : "othU", why: (/multi asset/i.test(w) ? "A multi-asset fund: check its equity share" : "By its name (“" + w + "”)") };
     }
-    if (/^INE[A-Z0-9]{4}01/.test(x.isin)) return { t: "eq", why: "Its ISIN is a listed company’s share" };
-    if (/^IN0/.test(x.isin)) return { t: "othL", why: "Its ISIN is a government security" };
     if (K_EQ.test(n)) return { t: "eq", why: "By its name (“" + K_EQ.exec(n)[0] + "”)" };
     return { t: "eq", guess: true, why: "We couldn’t tell: treated as shares or an equity fund. Check it" };
   }

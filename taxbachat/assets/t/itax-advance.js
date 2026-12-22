@@ -46,7 +46,7 @@
         work: head.concat([["Under ₹10,000?", "Advance tax is due only when the year’s tax after TDS and TCS is ₹10,000 or more", "Yes"]]),
         hint: tds > tax ? "<b>A refund is likely.</b> Your TDS and TCS are " + money(tds - tax) + " more than your tax: claim it back in your return." : ""
       });
-      if (res && age >= 60 && !business) return Object.assign(base, {
+      if (X.noAdvance(res, age, business)) return Object.assign(base, {
         verdict: "No advance tax <em>for you</em>",
         sub: "Residents aged 60 or more with no business or professional income don’t pay advance tax. Pay the " + money(net) +
           (TB.daysLeft && TB.daysLeft("2027-07-31") < 0 ? " as self-assessment tax before you file. The due date, 31 July 2027, has passed: interest for a late return (234A, now 423) applies to tax left unpaid after it." :

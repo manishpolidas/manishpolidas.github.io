@@ -1,5 +1,6 @@
 /* Tax audit checker: does section 63 of the Income-tax Act, 2025 (the old 44AB) call for a tax audit in 2026-27?
-   Turnover limits, the presumptive scheme's exemption (section 63(2)), declaring less than the presumptive profit
+   The rule is TB.auditRule (audit-rule.js), shared with the intraday and F&O calculators. Turnover limits, the
+   presumptive scheme's exemption (section 63(2)), declaring less than the presumptive profit
    (section 58(3)), the five-year rule (section 58(7) and (8)), F&O turnover, due dates and the fee for missing them. */
 (function () {
   var T = TB.T, B = TB.biz;
@@ -21,22 +22,18 @@
       var regime = v.regime === "old" ? "old" : "new", age = +v.age || 0, ex = B.basic(regime, age, true);
       var oth = Math.max(0, v.oth || 0);
 
-      // Section 63(1): ₹1 crore of business turnover (₹10 crore with 5% or less cash both ways); ₹50 lakh for a profession.
-      var lim = prof ? 5e6 : lowR && lowP ? 1e8 : 1e7, overT = turn > lim;
-      // Section 58(2): the presumptive scheme's own limits, and the profit it takes.
-      var scope, plim = 0, deemed;
-      if (prof) { plim = lowR ? 75e5 : 5e6; scope = !!v.listed && turn <= plim; deemed = Math.round(turn * 0.5); }
-      else if (biz) { plim = lowR ? 3e7 : 2e7; scope = turn <= plim; deemed = Math.round(0.06 * (turn - cash) + 0.08 * cash); }
-      else { scope = true; deemed = Math.max(0, v.deemed || 0); }
-      if (K === "veh" && !deemed) return { empty: true, emptySub: "Enter the presumptive profit for your vehicles: ₹1,000 a tonne a month for each heavy one, ₹7,500 a month for others. The presumptive tax calculator works it out." };
+      // The rule itself (section 63(1) and (2), section 58(2), (3), (7) and (8)) is TB.auditRule in audit-rule.js, shared
+      // with the intraday and F&O calculators.
+      if (K === "veh" && !(Math.max(0, v.deemed || 0))) return { empty: true, emptySub: "Enter the presumptive profit for your vehicles: ₹1,000 a tonne a month for each heavy one, ₹7,500 a month for others. The presumptive tax calculator works it out." };
+      var base = { kind: prof ? "prof" : K === "veh" ? "veh" : "biz", turnover: turn, cash: cash, lowR: lowR, lowP: lowP,
+        used: biz && !!v.used, listed: !!v.listed, deemed: K === "veh" ? Math.max(0, v.deemed || 0) : null, basic: ex };
+      var deemed = TB.auditRule(base).deemed;
       if (!hasP) profit = deemed;
-      var ti = oth + Math.max(0, profit), lower = scope && profit < deemed, aboveEx = ti > ex;
-
+      var ti = oth + Math.max(0, profit);
+      var A = TB.auditRule(Object.assign(base, { profit: profit, ti: ti }));
+      var lim = A.lim, overT = A.overT, scope = A.scope, plim = A.plim, lower = A.lower, aboveEx = A.aboveEx;
       // Levels: 2 needed, 1 probably needed (the law is read both ways), 0 not needed.
-      var turnLevel = overT && !(scope && !lower) ? 2 : 0;
-      var lowLevel = 0;
-      if (lower && aboveEx) lowLevel = prof || K === "veh" || v.used ? 2 : 1;
-      var level = Math.max(turnLevel, lowLevel);
+      var level = A.level, turnLevel = A.why === "turnover" ? 2 : 0, lowLevel = turnLevel ? 0 : level;
 
       var what = prof ? "gross receipts" : "turnover", hints = [], notes = [];
       var reason = "";
@@ -53,9 +50,7 @@
 
       var verdict = level === 2 ? "Yes, you need a <em>tax audit</em>" : level === 1 ? "You <em>probably</em> need a tax audit" : "<em>No</em> tax audit needed";
 
-      if (level === 1) hints.push("<b>The law is read two ways here.</b> Section 58(3) and the table in section 63 say that if your " + what +
-        " fits the presumptive scheme and you declare less than its profit, with income above the basic exemption, you need books and an audit. Under the 1961 Act this applied only if you had used 44AD in the last five years, and some experts argue the turnover limits should still decide. Until it is clarified, the safe course is an audit, or declaring at least " +
-        T.money(deemed) + ". Ask a CA.");
+      if (level === 1) hints.push(TB.auditRule.caveat(what, T.money(deemed), K === "fo"));
       if (prof && scope && !lower && turn > 5e6) hints.push("<b>Between ₹50 lakh and ₹75 lakh.</b> Declaring at least 50% under the presumptive scheme with cash at 5% or less is read as excusing the audit (section 63(2)), but some read the ₹50 lakh limit strictly. Confirm with a CA.");
       if (prof && !v.listed) hints.push("<b>Not a listed profession.</b> The 50% scheme isn’t open to you, so only the ₹50 lakh limit applies. Ask a CA whether the 6% or 8% business scheme can be used for your work.");
       if (biz && v.used && lower) hints.push("<b>The five-year rule.</b> Declaring less after using the scheme in any of the last five years also shuts you out of it for the next five years (section 58(7)).");

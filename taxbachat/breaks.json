@@ -4,7 +4,7 @@
  "law": "Income-tax Act, 2025",
  "updated": "2026-12-07",
  "note": "Information, not advice. Figures are at the 30% slab plus 4% cess before surcharge unless rate says otherwise. Many breaks share a cap, so never add them up.",
- "count": 196,
+ "count": 201,
  "breaks": [
   {
    "slug": "section-54-new-house",
@@ -322,6 +322,10 @@
      "url": "https://wm.incometaxindia.gov.in/w/section-19-206"
     },
     {
+     "name": "Income-tax Act, 2025: Schedule III, serial 38, gratuity received on an employee’s death",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    },
+    {
      "name": "Form 130, the TDS certificate for salary (PDF)",
      "url": "https://www.incometaxindia.gov.in/documents/d/guest/form-no-130-1"
     }
@@ -348,7 +352,8 @@
    ],
    "watch_out": [
     "₹20 lakh is for your whole career, less any gratuity exempted before.",
-    "Gratuity paid while you are still in the job is taxed."
+    "Gratuity paid while you are still in the job is taxed.",
+    "Gratuity paid to a widow, children or dependants after an employee’s death is tax-free in full, with no ₹20 lakh cap (Schedule III, serial 38)."
    ],
    "url": "https://manishpolidas.github.io/taxbachat/gratuity/",
    "markdown": "https://manishpolidas.github.io/taxbachat/gratuity.md"
@@ -4199,6 +4204,141 @@
    "markdown": "https://manishpolidas.github.io/taxbachat/transfer-epf-when-changing-jobs.md"
   },
   {
+   "slug": "superannuation-fund-payouts",
+   "name": "Superannuation fund payouts at retirement or on death",
+   "summary": "Money from your employer’s approved superannuation fund is tax-free in both regimes when it is paid on your death, taken as a lump sum in place of the annuity when you retire or are incapacitated, or moved into your NPS account. A cash refund when you leave early is mostly taxed.",
+   "intro": "Money from your employer’s approved superannuation fund is tax-free in both regimes when it is paid on your death, taken as a lump sum in place of the annuity when you retire or are incapacitated, or moved into your NPS account. A cash refund when you leave early is mostly taxed.",
+   "topic": "Retirement and NPS",
+   "kind": "Tax-free later",
+   "done_by": "You",
+   "regime": "both",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": 0.312,
+   "deadline": {
+    "label": "Sale or exit",
+    "date": null
+   },
+   "for": [
+    "Salaried",
+    "Senior citizen"
+   ],
+   "law": {
+    "income_tax_act_1961": "10(13)",
+    "income_tax_act_2025": "11, Sch. II",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 10(13). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 11 and Schedule II."
+   },
+   "source": {
+    "name": "Income Tax Department",
+    "url": "https://incometaxindia.gov.in/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025: Schedule II, serial 8, and Schedule XI, Part B, paragraph 7",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    }
+   ],
+   "checked": "2026-12-22",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Check the fund is approved",
+     "detail": "Only a superannuation fund approved under the Income-tax Act counts. HR or the fund’s trustees, often an insurer running it for your employer, can confirm."
+    },
+    {
+     "title": "At retirement, commute within the fund’s rules",
+     "detail": "The fund pays you an annuity. What you take as a lump sum in place of the annuity, on retiring at or after the fund’s retirement age or on being incapacitated before it, is tax-free. The annuity itself is taxed as pension each year."
+    },
+    {
+     "title": "Changing jobs? Move it to NPS",
+     "detail": "Ask the trustees to transfer the balance to your NPS account instead of paying you cash. A transfer to NPS is tax-free."
+    },
+    {
+     "title": "On death",
+     "detail": "Payments to your family on your death, including a refund of contributions, are tax-free."
+    }
+   ],
+   "need": [
+    "A statement of your balance from the fund’s trustees",
+    "Your PRAN, if you move the money to NPS"
+   ],
+   "watch_out": [
+    "Employer contributions and interest paid to you in your lifetime outside these cases are taxed, and the trustees deduct tax at your average rate of the previous three years.",
+    "Employer money into EPF, NPS and superannuation together above ₹7.5 lakh a year is taxed as a perk when it goes in."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/superannuation-fund-payouts/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/superannuation-fund-payouts.md"
+  },
+  {
+   "slug": "unified-pension-scheme-lump-sums",
+   "name": "Unified Pension Scheme lump sums at retirement",
+   "summary": "Central government staff in the Unified Pension Scheme take two lump sums tax-free at retirement, in both regimes: a tenth of last basic pay and DA for each six months of service, and a withdrawal of up to 60% of their own corpus. The monthly assured payout is taxed as pension.",
+   "intro": "Central government staff in the Unified Pension Scheme take two lump sums tax-free at retirement, in both regimes: a tenth of last basic pay and DA for each six months of service, and a withdrawal of up to 60% of their own corpus. The monthly assured payout is taxed as pension.",
+   "topic": "Retirement and NPS",
+   "kind": "Tax-free later",
+   "done_by": "You",
+   "regime": "both",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": 0.312,
+   "deadline": {
+    "label": "Sale or exit",
+    "date": null
+   },
+   "for": [
+    "Government job"
+   ],
+   "law": {
+    "income_tax_act_1961": null,
+    "income_tax_act_2025": "11, Sch. II",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 11 and Schedule II."
+   },
+   "source": {
+    "name": "PFRDA (NPS)",
+    "url": "https://www.pfrda.org.in/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025: Schedule II, serials 15 and 16",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    },
+    {
+     "name": "PFRDA: draft UPS regulations, January 2025, with the lump-sum and 60% withdrawal rules (PDF)",
+     "url": "https://www.pfrda.org.in/documents/33652/178014/2_270125.pdf"
+    }
+   ],
+   "checked": "2026-12-22",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Know the two lump sums",
+     "detail": "The lump-sum payment is one-tenth of your last basic pay plus DA for each completed six months of qualifying service, paid on top of the assured payout. Separately, you may withdraw up to 60% of your individual corpus, which cuts the assured payout in proportion."
+    },
+    {
+     "title": "Both are tax-free at retirement",
+     "detail": "On superannuation, voluntary retirement, or retirement under Fundamental Rule 56(j) that isn’t a penalty, the withdrawal of up to 60% of the individual corpus and the whole lump-sum payment are left out of your income."
+    },
+    {
+     "title": "Show them as exempt",
+     "detail": "Report both as exempt income in your return."
+    }
+   ],
+   "need": [
+    "Your UPS payout order showing the lump-sum payment and any withdrawal",
+    "Your PRAN"
+   ],
+   "watch_out": [
+    "The assured payout, and dearness relief on it, are taxed every year as pension.",
+    "Every rupee withdrawn from the corpus cuts the assured payout for life, so weigh the cash against the pension."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/unified-pension-scheme-lump-sums/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/unified-pension-scheme-lump-sums.md"
+  },
+  {
    "slug": "ulip-maturity",
    "name": "ULIP maturity, tax-free under ₹2.5 lakh of premium",
    "summary": "Maturity money from a ULIP issued from 1 February 2021 is tax-free if your yearly ULIP premiums total ₹2.5 lakh or less and stay within 10% of the sum assured; larger ones are taxed as capital gains.",
@@ -5169,6 +5309,131 @@
    ],
    "url": "https://manishpolidas.github.io/taxbachat/claim-what-your-employer-missed/",
    "markdown": "https://manishpolidas.github.io/taxbachat/claim-what-your-employer-missed.md"
+  },
+  {
+   "slug": "tax-on-perks-paid-by-your-employer",
+   "name": "Tax your employer pays on your non-cash perks",
+   "summary": "If your employer chooses to pay the income tax on a perk you get in kind, such as a company flat or car, rather than cut it from your pay, that tax isn’t added to your income, in either regime. The perk itself is still taxed.",
+   "intro": "If your employer chooses to pay the income tax on a perk you get in kind, such as a company flat or car, rather than cut it from your pay, that tax isn’t added to your income, in either regime. The perk itself is still taxed.",
+   "topic": "Your salary",
+   "kind": "Tax-free income",
+   "done_by": "Your employer",
+   "regime": "both",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": 0.312,
+   "deadline": null,
+   "for": [
+    "Salaried",
+    "High earner"
+   ],
+   "law": {
+    "income_tax_act_1961": "10(10CC), 192(1A)",
+    "income_tax_act_2025": "11, Sch. III, 392(2)",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was sections 10(10CC) and 192(1A). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 11, 392(2) and Schedule III."
+   },
+   "source": {
+    "name": "Income Tax Department",
+    "url": "https://incometaxindia.gov.in/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025: Schedule III, serial 10, and section 392(2)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    },
+    {
+     "name": "Income-tax Rules, 2026, Form No. 123, item 23(b) (PDF)",
+     "url": "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf"
+    }
+   ],
+   "checked": "2026-12-22",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Ask whether your employer will bear it",
+     "detail": "Paying the tax on non-cash perks is the employer’s option under section 392(2)(a). It is common for company housing, cars and expatriate packages; get it in your offer letter or the payroll policy."
+    },
+    {
+     "title": "Only perks in kind count",
+     "detail": "The perk must not be paid in money. Cash allowances and reimbursements don’t qualify."
+    },
+    {
+     "title": "Check Form 123 and Form 130",
+     "detail": "Form 123, the statement of perquisites, shows the tax paid by your employer on your behalf at item 23(b). That tax counts as tax paid for you, and isn’t added to your salary."
+    }
+   ],
+   "need": [
+    "Your offer letter or payroll policy saying the employer bears the tax on perks",
+    "Form 123 and Form 130 from your employer"
+   ],
+   "watch_out": [
+    "The value of the perk is still part of your salary; only the tax your employer pays on it is left out.",
+    "Tax your employer pays on your cash salary gets no such relief."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/tax-on-perks-paid-by-your-employer/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/tax-on-perks-paid-by-your-employer.md"
+  },
+  {
+   "slug": "allowances-for-government-service-abroad",
+   "name": "Allowances for government staff posted abroad",
+   "summary": "If you are an Indian citizen in government service posted outside India, the allowances and perks the government pays you abroad for that service are tax-free, in both regimes. Your salary itself is still taxed in India.",
+   "intro": "If you are an Indian citizen in government service posted outside India, the allowances and perks the government pays you abroad for that service are tax-free, in both regimes. Your salary itself is still taxed in India.",
+   "topic": "Your salary",
+   "kind": "Tax-free income",
+   "done_by": "Your employer",
+   "regime": "both",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": 0.312,
+   "deadline": null,
+   "for": [
+    "Government job",
+    "NRI"
+   ],
+   "law": {
+    "income_tax_act_1961": "10(7)",
+    "income_tax_act_2025": "11, Sch. III",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 10(7). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 11 and Schedule III."
+   },
+   "source": {
+    "name": "Income Tax Department",
+    "url": "https://incometaxindia.gov.in/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025: Schedule III, serial 9, and section 9(3)(b)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    }
+   ],
+   "checked": "2026-12-22",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Check you are covered",
+     "detail": "You must be an Indian citizen, paid by the government, for service you render outside India, as in an embassy, a mission or a posting abroad."
+    },
+    {
+     "title": "Separate allowances from salary",
+     "detail": "Salary the government pays you for service abroad is treated as earned in India and taxed (section 9(3)(b)). The allowances and perks paid or allowed as such outside India, such as a foreign allowance, are left out."
+    },
+    {
+     "title": "Show them as exempt",
+     "detail": "Your pay office leaves them out of TDS; report them as exempt income in your return."
+    }
+   ],
+   "need": [
+    "Your pay slips showing the foreign allowance separately"
+   ],
+   "watch_out": [
+    "It is only for government employment, not for a private employer sending you abroad.",
+    "Allowances paid in India, or for service in India, don’t qualify."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/allowances-for-government-service-abroad/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/allowances-for-government-service-abroad.md"
   },
   {
    "slug": "uniform-allowance",
@@ -9221,6 +9486,72 @@
    ],
    "url": "https://manishpolidas.github.io/taxbachat/preliminary-expenses-over-five-years/",
    "markdown": "https://manishpolidas.github.io/taxbachat/preliminary-expenses-over-five-years.md"
+  },
+  {
+   "slug": "capital-spending-of-specified-businesses",
+   "name": "Full deduction of capital spending for cold chains, warehouses, hotels and other listed businesses",
+   "summary": "A new cold chain, farm-produce or sugar warehouse, two-star-plus hotel, 100-bed hospital, notified affordable housing project, bee-keeping or other listed business deducts all its capital spending except land, goodwill and financial instruments in the year spent, in the old regime.",
+   "intro": "A new cold chain, farm-produce or sugar warehouse, two-star-plus hotel, 100-bed hospital, notified affordable housing project, bee-keeping or other listed business deducts all its capital spending except land, goodwill and financial instruments in the year spent, in the old regime.",
+   "topic": "Working for yourself",
+   "kind": "Deduction",
+   "done_by": "A CA",
+   "regime": "old",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": 0.312,
+   "deadline": null,
+   "for": [
+    "Self-employed",
+    "Farmer"
+   ],
+   "law": {
+    "income_tax_act_1961": "35AD",
+    "income_tax_act_2025": "46",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 35AD. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 46."
+   },
+   "source": {
+    "name": "Income Tax Department",
+    "url": "https://incometaxindia.gov.in/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025: section 46, capital expenditure of specified business; section 114, its losses; section 202(2)(a)(x) leaves it out of the new regime",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    }
+   ],
+   "checked": "2026-12-22",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Check the business is on the list",
+     "detail": "Setting up and running a cold chain facility, a warehouse for agricultural produce or for sugar, or an inland container depot or container freight station; building and running a hotel of two stars or more or a hospital with at least 100 beds; developing a notified slum redevelopment or affordable housing project; fertiliser production; bee-keeping and production of honey and beeswax; and certain pipelines, a notified semiconductor wafer fab and new infrastructure facilities."
+    },
+    {
+     "title": "Check it is genuinely new",
+     "detail": "It must not be formed by splitting up or reconstructing an existing business, or with plant and machinery used before for any purpose, though old machinery worth up to 20% of the total is allowed, and so is imported machinery never used in India or depreciated by anyone here."
+    },
+    {
+     "title": "Pay by bank and leave out land",
+     "detail": "Spending on land, goodwill or financial instruments doesn’t count, and nor does any payment to one person in a day above ₹10,000 that isn’t by bank or an online mode."
+    },
+    {
+     "title": "Claim it in the year you spend it",
+     "detail": "Capital spent before the business starts, and capitalised in the books on the day it starts, is deducted in the year it starts. Claim it in an old-regime return."
+    }
+   ],
+   "need": [
+    "Invoices and bank proof for each capital item",
+    "The date the business began operating, and approvals such as the star classification or the housing scheme notification"
+   ],
+   "watch_out": [
+    "Old regime only. Once claimed, the asset gets no depreciation, and the business can’t also claim a profit-linked deduction.",
+    "The assets must be used only for this business for eight years; used for anything else, the deduction less normal depreciation is taxed as business income that year.",
+    "A loss from such a business can be set off only against the profit of another business on the list, though it carries forward without a time limit."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/capital-spending-of-specified-businesses/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/capital-spending-of-specified-businesses.md"
   },
   {
    "slug": "biodegradable-waste-business",

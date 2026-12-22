@@ -526,6 +526,35 @@ B = [
         checked="2026-12-22",
     ),
     dict(
+        slug="capital-spending-of-specified-businesses",
+        name="Full deduction of capital spending for cold chains, warehouses, hotels and other listed businesses",
+        short="Specified business capital spending (35AD)",
+        line="A new cold chain, farm-produce or sugar warehouse, two-star-plus hotel, 100-bed hospital, notified affordable housing project, bee-keeping or other listed business deducts all its capital spending except land, goodwill and financial instruments in the year spent, in the old regime.",
+        topic="biz", kind="Deduction", by="C", regime="old",
+        upto=0, basis="",
+        dl="", who=["biz", "farmer"],
+        old="35AD", new="46", src="itd",
+        steps=[
+            ("Check the business is on the list", "Setting up and running a cold chain facility, a warehouse for agricultural produce or for sugar, or an inland container depot or container freight station; building and running a hotel of two stars or more or a hospital with at least 100 beds; developing a notified slum redevelopment or affordable housing project; fertiliser production; bee-keeping and production of honey and beeswax; and certain pipelines, a notified semiconductor wafer fab and new infrastructure facilities."),
+            ("Check it is genuinely new", "It must not be formed by splitting up or reconstructing an existing business, or with plant and machinery used before for any purpose, though old machinery worth up to 20% of the total is allowed, and so is imported machinery never used in India or depreciated by anyone here."),
+            ("Pay by bank and leave out land", "Spending on land, goodwill or financial instruments doesn't count, and nor does any payment to one person in a day above ₹10,000 that isn't by bank or an online mode."),
+            ("Claim it in the year you spend it", "Capital spent before the business starts, and capitalised in the books on the day it starts, is deducted in the year it starts. Claim it in an old-regime return."),
+        ],
+        need=[
+            "Invoices and bank proof for each capital item",
+            "The date the business began operating, and approvals such as the star classification or the housing scheme notification",
+        ],
+        watch=[
+            "Old regime only. Once claimed, the asset gets no depreciation, and the business can't also claim a profit-linked deduction.",
+            "The assets must be used only for this business for eight years; used for anything else, the deduction less normal depreciation is taxed as business income that year.",
+            "A loss from such a business can be set off only against the profit of another business on the list, though it carries forward without a time limit.",
+        ],
+        refs=[
+            ("Income-tax Act, 2025: section 46, capital expenditure of specified business; section 114, its losses; section 202(2)(a)(x) leaves it out of the new regime", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
+        ],
+        checked="2026-12-22",
+    ),
+    dict(
         slug="biodegradable-waste-business",
         name="Five tax-free years for a biodegradable waste business",
         short="Biodegradable waste (80JJA)",

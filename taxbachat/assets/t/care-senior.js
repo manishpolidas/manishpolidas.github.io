@@ -13,7 +13,9 @@
       var res = v.res !== "nr";
       var hp = v.rent * 0.7; // rent less the 30% deduction
       var other = v.bint + v.scss + v.ann;
-      var ttb = res ? Math.min(L.ttb, v.bint) : 0;
+      // 80TTB covers deposits with a bank, co-operative bank or post office: SCSS (a post office or bank deposit) counts,
+      // within the one cap with the other deposit interest
+      var ttb = res ? Math.min(L.ttb, v.bint + v.scss) : 0;
       var base = { salary: v.pen, hp: hp, other: other, age: age, resident: res };
       var nw = TB.tax.compute(Object.assign({}, base, { regime: "new" }));
       var od = TB.tax.compute(Object.assign({}, base, { regime: "old", dedOld: v.ded + ttb }));
@@ -26,7 +28,7 @@
 
       var hints = [];
       if (!res) hints.push("<b>Non-resident.</b> There is no higher tax-free limit, no 80TTB and no rebate for a non-resident, so the old regime starts at ₹2.5 lakh.");
-      else if (ttb) hints.push("<b>80TTB.</b> " + M(ttb) + " of your bank, co-operative bank and post office deposit interest is deductible in the old regime. SCSS interest, annuities and post office monthly income interest are not counted here.");
+      else if (ttb) hints.push("<b>80TTB.</b> " + M(ttb) + " of your bank, co-operative bank and post office deposit interest is deductible in the old regime" + (v.scss ? ", SCSS interest included" : "") + ". Annuities and other income are not counted.");
       var tdsNote = "";
       if (v.bint > 100000) tdsNote = "If all your deposit interest of " + M(v.bint) + " is with one bank, that bank deducts TDS at 10% on it (" + M(R(v.bint * 0.1)) + ") because it is over ₹1 lakh, unless you give Form 121. Interest with several banks is counted bank by bank.";
       else if (v.bint) tdsNote = "No TDS on your deposit interest of " + M(v.bint) + " while it stays at or under ₹1 lakh a year with each bank, post office or co-operative bank.";
@@ -49,13 +51,13 @@
       work.push(["Pension from a former employer", "Taxed as salary", v.pen]);
       if (v.pen) work.push(["Standard deduction on it", M(L.stdNew) + " in the new regime, " + M(L.stdOld) + " in the old, at most the pension", -(nw.std)]);
       if (v.bint) work.push(["Bank, co-operative and post office deposit interest", "", v.bint]);
-      if (v.scss) work.push(["SCSS interest", "Taxable, with no 80TTB", v.scss]);
+      if (v.scss) work.push(["SCSS interest", "Taxable; counts for 80TTB with your deposit interest", v.scss]);
       if (v.ann) work.push(["Annuity and other income", "No standard deduction", v.ann]);
       if (v.rent) work.push(["Rent after the 30% deduction", M(v.rent) + " × 70%", R(hp)]);
       work.push(["New regime: income taxed at slab rates", "Nil up to " + T.lakh(TB.tax.slabsFor("new", 0, true)[0].to) + "; rebate makes income up to " + T.lakh(TB.tax.rebateFor().upto) + " tax-free", R(nw.ti)]);
       work.push(["New regime: tax with cess", "", nw.total]);
       work.push(["Old regime: income before deductions", "", R(od.gross)]);
-      if (ttb) work.push(["Less 80TTB", "Up to " + M(L.ttb) + " of deposit interest", -ttb]);
+      if (ttb) work.push(["Less 80TTB", "Up to " + M(L.ttb) + " of deposit and SCSS interest", -ttb]);
       if (v.ded) work.push(["Less other old-regime deductions", "80C, 80D and the like", -Math.min(v.ded, od.gross)]);
       work.push(["Old regime: income taxed at slab rates", "Nil up to " + M(exOld) + " for your age", R(od.ti)]);
       work.push(["Old regime: tax with cess", "", od.total]);

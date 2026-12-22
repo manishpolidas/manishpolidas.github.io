@@ -212,6 +212,54 @@ B = [
 
     # ---------------------------------------------------------------- Kids and family
     dict(
+        slug="employer-paid-hospital-treatment",
+        name="Hospital treatment your employer pays for",
+        short="Employer-paid treatment",
+        line="When your employer pays for your treatment for a serious illness on the prescribed list, such as cancer, heart surgery or a fracture needing surgery, in a hospital the Chief Commissioner has approved, it is not a taxable perk, in either regime.",
+        topic="health", kind="Exemption", by="E", regime="both",
+        upto=0, basis="",
+        dl="", who=["salaried", "govt"],
+        old="17(2)", new="17(2)(b)(ii), Rule 18", src="efile",
+        steps=[
+            ("Check the illness is on the list", "Rule 18(3) lists cancer, tuberculosis, AIDS, surgery on the heart, lungs, brain, kidneys, liver and other organs, eye, ear, nose and throat surgery, fractures needing surgery, gynaecological and obstetric surgery, and hospital stays of at least three days for burns, mental illness and some other conditions."),
+            ("Check the hospital is approved", "It must be approved by the Principal Chief Commissioner or Chief Commissioner of Income-tax under rule 18; ask the hospital or your employer."),
+            ("Claim it through your employer", "Hand over the bills; payroll leaves the amount out of your taxable salary."),
+        ],
+        need=["Hospital bills and discharge summary", "The hospital's approval details"],
+        watch=[
+            "A fixed medical allowance, or repayment of everyday medical bills, is taxed as salary.",
+            "A loan from your employer for these illnesses is also not a perk, except the part repaid by your insurer.",
+        ],
+        refs=[
+            ("Income-tax Rules, 2026, rule 18: medical treatment of prescribed diseases in approved hospitals, for section 17(2)(b)(ii) (PDF, e-filing portal)", "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf"),
+        ],
+        checked="2026-12-22",
+    ),
+    dict(
+        slug="free-education-for-employees-children",
+        name="Free schooling for your children through your employer",
+        short="Employer school education",
+        line="Free or cheaper education for your child at a school your employer owns, or at another school because of your job, is not taxed while its value is up to ₹3,000 a month a child, in either regime.",
+        topic="family", kind="Exemption", by="E", regime="both",
+        upto=22464, basis="on ₹72,000 a year, ₹3,000 a month for each of two children",
+        dl="", who=["salaried", "govt", "parent"],
+        old="17(2), Rule 3(5)", new="17(1), Rule 15", src="efile",
+        steps=[
+            ("Check how the schooling is given", "It counts when the school is owned and run by your employer, or when another school gives free or cheaper places because of your job, such as through a tie-up."),
+            ("Compare with a nearby school", "The benefit is valued at the cost of education in a similar school nearby, less what you pay."),
+            ("Stay within ₹3,000 a month a child", "Up to that, nothing is added to your salary; above it, the rule values the benefit as a perk."),
+        ],
+        need=["A note from your employer or the school of the fee concession"],
+        watch=[
+            "Fees your employer repays for any school you choose are salary, not this benefit.",
+            "Free education given another way, such as paying the school directly, is valued at what the employer spends.",
+        ],
+        refs=[
+            ("Income-tax Rules, 2026, rule 15(4), Table III, Sl. No. 3 (PDF, e-filing portal)", "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf"),
+        ],
+        checked="2026-12-22",
+    ),
+    dict(
         slug="minor-child-income-1500",
         name="₹1,500 off each child's income clubbed with yours",
         short="Minor child's income",

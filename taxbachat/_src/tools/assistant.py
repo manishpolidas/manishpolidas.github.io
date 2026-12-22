@@ -1440,6 +1440,19 @@ Q("property-below-circle-rate", "invest", "I am buying or selling property below
   kw="circle rate stamp duty value ready reckoner guidance value 50c 56(2)(x) 43ca 110% gap buyer seller agreement date", s=["itd"])
 # ---- END round-60 property-gap
 
+# ---- BEGIN round-60 swp (systematic withdrawal plan: only the gain in each withdrawal is taxed)
+Q("swp-tax", "invest", "How is a systematic withdrawal plan (SWP) from a mutual fund taxed?",
+  "Each SWP withdrawal is a redemption of units, and only the gain inside it is taxed: the cost of the units sold is your own "
+  "money back. Units go out oldest first. In an equity fund, gains on units held over 12 months are long-term, taxed at 12.5% "
+  "above ₹1.25 lakh a year; within 12 months, 20%. Debt fund units bought from April 2023 are taxed at your slab rate however "
+  "long you hold them. An FD, by contrast, is taxed on all its interest every year.",
+  br=["ltcg-exemption-on-shares", "long-term-holding-periods", "indexation-on-debt-funds"],
+  tl=["swp-tax-calculator", "mutual-fund-tax-calculator", "fd-vs-debt-fund-calculator"],
+  alt=["swp tax", "systematic withdrawal plan tax", "monthly income from mutual fund tax", "swp vs fd", "swp taxable",
+       "swp par tax kitna lagta hai", "retirement income mutual fund swp", "is swp amount taxable"],
+  kw="swp systematic withdrawal plan monthly income redemption fifo pension mutual fund", s=["itd"])
+# ---- END round-60 swp
+
 
 def _curly(x):
     if isinstance(x, str):

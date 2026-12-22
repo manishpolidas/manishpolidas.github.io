@@ -142,7 +142,8 @@
         else r.table = { head: ["Advance tax", "Share", "Paid by then"], rows: plan, foot: null };
       }
       if (ok) r.notes.push((K === "veh" ? "No books or audit needed. " : "No books or audit needed, as long as you declare at least " + T.money(deemed) + ". ") +
-        "File ITR-4 (Sugam) if your total income is up to ₹50 lakh, otherwise ITR-3, " + B.fileBy(false) + ".");
+        "File ITR-4 (Sugam) if your total income is up to ₹50 lakh and you have no short-term capital gains, no more than two house properties " +
+        "and no farming income over ₹5,000 (the <a href=\"" + TB.base + "which-itr-form/\">ITR form finder</a> checks the other bars); otherwise ITR-3, " + B.fileBy(false) + ".");
       var gstChk = " with the <a href=\"" + TB.base + "gst-registration-checker/\">GST registration checker</a>.";
       if (K !== "veh" && tot > 2e6) r.notes.push("Turnover over ₹20 lakh: check whether you need GST registration" + gstChk);
       else if (K !== "veh" && tot > 1e6) r.notes.push("Turnover over ₹10 lakh: in Manipur, Mizoram, Nagaland and Tripura a business supplying services needs GST registration from ₹10 lakh; check" + gstChk);

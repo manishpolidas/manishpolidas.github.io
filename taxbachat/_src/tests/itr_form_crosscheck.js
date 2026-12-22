@@ -135,12 +135,13 @@ const PRESUMPTIVE = ["presumptive-tax-calculator/", "presumptive-tax-for-profess
   "presumptive-tax-for-goods-vehicles/", "freelancer-tax-calculator/"];
 const TEXT = [
   { id: "itr4-or-3", pages: PRESUMPTIVE,
-    quote: "ITR-4, if your total income is up to ₹50 lakh and none of these apply: you are a company director, held unlisted shares, have foreign assets or income, short-term capital gains (or 112A gains above ₹1.25 lakh), a loss to carry forward, deferred ESOP tax, or special-rate income; otherwise ITR-3",
+    quote: "ITR-4, if you are resident (not RNOR), your total income is up to ₹50 lakh and none of these apply: you are a company director, held unlisted shares, have foreign assets or income, short-term capital gains (or 112A gains above ₹1.25 lakh), more than two house properties, farming income over ₹5,000, a loss to carry forward, deferred ESOP tax, or special-rate income; otherwise ITR-3",
     when: presOnly,
-    forms: (f) => (f.big || f.dir || f.unl || f.fa || f.st || f.lt === "b" || f.loss || f.esop || f.vda || f.lot || f.oth ? [3] : [4]) },
+    forms: (f) => (f.rs !== "res" || f.big || f.dir || f.unl || f.fa || f.st || f.lt === "b" || f.hp > 2 || f.agri || f.loss || f.esop || f.vda || f.lot || f.oth ? [3] : [4]) },
   { id: "biz-calc-note", pages: ["file:static/t/biz-presumptive.js", "file:static/t/biz-freelancer.js"],
-    quote: "File ITR-4 (Sugam) if your total income is up to ₹50 lakh, otherwise ITR-3",
-    when: presOnly, forms: (f) => (f.big ? [3] : [4]) },
+    // the calculators ask for none of these bars: the note names three and sends the reader to which-itr-form for the rest
+    quote: "File ITR-4 (Sugam) if your total income is up to ₹50 lakh and you have no short-term capital gains, no more than two house properties ",
+    when: presOnly, forms: (f) => (f.big || f.st || f.hp > 2 || f.agri ? [3] : [4]) },
   { id: "trading", pages: ["fo-tax-calculator/"], quote: "F&O on a recognised exchange is business income, reported in ITR-3", when: (f) => f.fo, forms: () => [3] },
   { id: "trading-intraday", pages: ["intraday-tax-calculator/"], quote: "Business income goes in ITR-3", when: (f) => f.fo, forms: () => [3] },
   { id: "trading-setoff", pages: ["set-off-fo-losses/"], quote: "File ITR-3 by its due date", when: (f) => f.fo, forms: () => [3] },
@@ -148,16 +149,16 @@ const TEXT = [
   { id: "trading-lib", pages: ["file:static/t/trade-lib.js"], quote: "\"ITR-3, by \" + due", when: (f) => f.fo, forms: () => [3] },
   { id: "crypto", pages: ["crypto-tax-calculator/"], quote: "Use ITR-2 or ITR-3. Schedule VDA asks", when: (f) => f.vda, forms: () => [2, 3] },
   { id: "crypto-not14", pages: ["crypto-tax-calculator/"], quote: "ITR-1 and ITR-4 can’t be used", when: (f) => f.vda, forms: () => [2, 3] },
-  { id: "share-calc", pages: ["share-capital-gains-calculator/"], quote: "Where do I report share sales? In the capital gains schedule of ITR-2 or ITR-3",
-    when: (f) => f.lt || f.st, forms: () => [2, 3] },
+  { id: "share-calc", pages: ["share-capital-gains-calculator/"], quote: "Where do I report share sales? ITR-1 can take long-term gains on listed shares and equity funds up to ₹1.25 lakh if nothing else rules it out (ITR-4 too, with presumptive business income). Otherwise use the capital gains schedule of ITR-2, or ITR-3 if you have business income",
+    when: (f) => f.lt || f.st, forms: (f) => (f.lt === "s" && !f.st ? [1, 2, 3, 4] : bizAny(f) ? [3] : [2]) },
   { id: "equity-link", pages: ["file:static/t/eq-common.js"], quote: "usually mean ITR-2)",
     when: (f) => (f.st || f.lt === "b") && noBiz(f), forms: () => [2] },
   { id: "rnor-guide", pages: ["rnor-status-on-return/", "file:static/t/nri-return.js"], quote: "RNOR status in ", when: (f) => f.rs === "rnor", forms: () => [2, 3] },
   { id: "rnor-guide-forms", pages: ["rnor-status-on-return/"], quote: "Pick RNOR status in ITR-2 or ITR-3 each year it applies", when: (f) => f.rs === "rnor", forms: () => [2, 3] },
   // nri-return.js writes this into returning-nri-planner's RNOR checklist
   { id: "nri-return-forms", pages: ["file:static/t/nri-return.js"], quote: "File ITR-2 or ITR-3 and pick RNOR status", when: (f) => f.rs === "rnor", forms: () => [2, 3] },
-  { id: "huf-calc", pages: ["huf-tax-calculator/"], quote: "its own return (ITR-2 or ITR-3 if it has no business, with the form shown on the e-filing portal)",
-    when: (f) => f.huf && noBiz(f), forms: () => [2, 3], strict: true },
+  { id: "huf-calc", pages: ["huf-tax-calculator/"], quote: "its own return (ITR-2 if it has no business income; ITR-3 if it has, or ITR-4 for presumptive business income; the forms are on the e-filing portal)",
+    when: (f) => f.huf, forms: (f) => (noBiz(f) ? [2] : f.biz === "pres" ? [3, 4] : [3]), strict: true },
   { id: "agri-guide", pages: ["agricultural-income/"], quote: "Up to ₹5,000 can go in ITR-1; above that, use ITR-2 or ITR-3", when: (f) => f.agri, forms: () => [2, 3] },
   { id: "must-file", pages: ["file:static/t/must-file.js"], quote: "You cannot use ITR-1 (the simplest form)", when: (f) => f.dir || f.unl, forms: () => [2, 3] },
   { id: "must-file-4", pages: ["file:static/t/must-file.js"], quote: "It also rules out ITR-4.", when: (f) => f.dir || f.unl, forms: () => [2, 3] },
@@ -175,8 +176,8 @@ const TEXT = [
   { id: "wif-freelance", pages: ["which-itr-form/"], quote: "If you use the presumptive scheme and nothing else in the table above applies, ITR-4 is enough. You need ITR-3 if you keep books, or have capital gains, a loss to carry forward or income abroad as well",
     when: (f) => f.biz === "books" || (f.biz === "pres" && (f.st || f.oth || f.lt === "b" || f.loss || f.fa)), forms: () => [3] },
   // Ask: the curated answer to "Which ITR form should I file?"
-  { id: "ask-itr1-one-house", pages: ["ask:which-itr"], quote: "ITR-1 is for residents with salary or pension, one simple house property",
-    when: (f) => noBiz(f) && f.hp === 2, forms: () => [2, 3] },
+  { id: "ask-itr1-two-houses", pages: ["ask:which-itr"], quote: "ITR-1 is for residents with salary or pension, up to two house properties",
+    when: (f, p) => p === "sal-2h" || p === "sal-3h", forms: (f) => (f.hp > 2 ? [2, 3] : [1]) },
   { id: "ask-itr1-residents", pages: ["ask:which-itr"], quote: "ITR-1 is for residents", when: (f) => noBiz(f) && f.rs === "nr", forms: () => [2, 3] },
   { id: "ask-itr2", pages: ["ask:which-itr"], quote: "ITR-2 covers capital gains beyond the simple case, foreign assets and larger incomes",
     when: (f) => noBiz(f) && (f.fa || f.big || f.st || f.oth || f.lt === "b"), forms: () => [2] },
@@ -206,20 +207,6 @@ const FIXME = {
   // capital-gains-statement-analyser: the exemption figure is shadowed
   "live|capital-gains-statement-analyser/|ltcg-s": "FIXME: capital-gains-statement-analyser never says ITR-1. In static/t/cgi-ui.js `var EX` is declared twice in the same scope (line 13, the ₹1.25 lakh exemption; line 44, the object of “Left out” reasons), so `S.net.lt125 <= EX` compares a number with an object and is always false: ₹90,000 of long-term share gains gets “ITR-2, or ITR-3 if you also have business income”. The same shadowing hides its “No tax on your long-term gains” hint (line 198). which-itr-form gives ITR-1.",
   "live|capital-gains-statement-analyser/|priya": "FIXME: as for ltcg-s (the shadowed EX in static/t/cgi-ui.js): ITR-2 for gains under ₹1.25 lakh; which-itr-form gives ITR-1.",
-  // the presumptive pages' one phrase (ITR4_OR_3 in data/business.py) lists Note 1's bars, not the ITR-4 FAQ's
-  "text|itr4-or-3|pres-3h": "FIXME: ITR4_OR_3 (data/business.py, on the three presumptive breaks, presumptive-tax-calculator and freelancer-tax-calculator) lists the bars of Note 1 of the business and profession page, which leave out more than two houses; the ITR-4 FAQ (VERIFY.md) and which-itr-form bar ITR-4 for three houses. With presumptive income and three houses the phrase says ITR-4, which-itr-form ITR-3.",
-  "text|itr4-or-3|pres-agri": "FIXME: as for pres-3h: ITR4_OR_3 leaves out farming income over ₹5,000, which the ITR-4 FAQ (VERIFY.md) and which-itr-form bar. With presumptive income and ₹5,000+ of farming income the phrase says ITR-4, which-itr-form ITR-3.",
-  // the presumptive and freelancer calculators' result note names only the ₹50 lakh bar
-  "text|biz-calc-note|pres-st": "FIXME: the result note of presumptive-tax-calculator and freelancer-tax-calculator (static/t/biz-presumptive.js, biz-freelancer.js) says “File ITR-4 (Sugam) if your total income is up to ₹50 lakh, otherwise ITR-3”: the ₹50 lakh bar only. With short-term gains which-itr-form (and the same pages' ITR4_OR_3 text) gives ITR-3.",
-  "text|biz-calc-note|pres-3h": "FIXME: as for pres-st: the calculators' result note gives ITR-4 with three houses; which-itr-form gives ITR-3.",
-  "text|biz-calc-note|pres-agri": "FIXME: as for pres-st: the calculators' result note gives ITR-4 with farming income over ₹5,000; which-itr-form gives ITR-3.",
-  // share-capital-gains-calculator's question
-  "text|share-calc|ltcg-s": "FIXME: share-capital-gains-calculator's “Where do I report share sales?” answer says ITR-2 or ITR-3 (tools/equity.py). ITR-1 and ITR-4 take long-term gains on listed shares up to ₹1.25 lakh (ITR-1 FAQ, in VERIFY.md), and which-itr-form gives ITR-1 for ₹90,000 of them.",
-  "text|share-calc|priya": "FIXME: as for ltcg-s: share-capital-gains-calculator says ITR-2 or ITR-3 for Priya, whom which-itr-form's own example puts on ITR-1.",
-  // huf-tax-calculator
-  "text|huf-calc|huf": "FIXME: huf-tax-calculator (tools/family_plan.py) says an HUF files “ITR-2 or ITR-3 if it has no business”. which-itr-form gives ITR-2 and marks ITR-3 “Not needed: only for business or professional income”; ITR-2 is for individuals and HUFs without business income (VERIFY.md). Likely meant “ITR-2, or ITR-3 if it has a business” (and ITR-4 for presumptive income).",
-  // Ask
-  "text|ask-itr1-one-house|sal-2h": "FIXME: Ask's answer “Which ITR form should I file?” (tools/assistant.py, id which-itr) says ITR-1 is for “one simple house property”. The ITR-1 FAQ 2 (VERIFY.md) and which-itr-form allow two houses in ITR-1; VERIFY.md notes the portal's individuals help page still says one, and that the site follows the FAQ."
 };
 
 // ---- text helpers

@@ -3,12 +3,16 @@
 # GST rows keep their GST Act reference in `old`; it is not a section of the 1961 Act.
 
 # Which return for presumptive income: the ITR-4 bars in Note 1 of the e-filing portal's business and profession
-# page (AY 2026-27, read 17 Dec 2026). One phrase, used on every page that names the form.
+# page (AY 2026-27, read 17 Dec 2026) and in the ITR-4 FAQ (FAQ 2: more than two houses, farming income over ₹5,000,
+# residents other than RNOR), the same bars which-itr-form applies. One phrase, used on every page that names the form.
 ITR4_SRC = ("Which return for business and profession: ITR-4 and its bars, Note 1 (e-filing portal)",
             "https://www.incometax.gov.in/iec/foportal/help/individual-business-profession")
-ITR4_OR_3 = ("ITR-4, if your total income is up to ₹50 lakh and none of these apply: you are a company director, "
-             "held unlisted shares, have foreign assets or income, short-term capital gains (or 112A gains above "
-             "₹1.25 lakh), a loss to carry forward, deferred ESOP tax, or special-rate income; otherwise ITR-3")
+ITR4_FAQ = ("ITR-4 (Sugam) FAQs: who can't use ITR-4 (e-filing portal)",
+            "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/itr%204-faqs")
+ITR4_OR_3 = ("ITR-4, if you are resident (not RNOR), your total income is up to ₹50 lakh and none of these apply: you are a "
+             "company director, held unlisted shares, have foreign assets or income, short-term capital gains (or 112A gains "
+             "above ₹1.25 lakh), more than two house properties, farming income over ₹5,000, a loss to carry forward, "
+             "deferred ESOP tax, or special-rate income; otherwise ITR-3")
 
 B = [
     # ------------------------------------------------------------------ biz
@@ -40,6 +44,7 @@ B = [
         refs=[
             ("Section 58 of the Income-tax Act, 2025 (Income Tax Department)", "https://www.incometaxindia.gov.in/w/section-58-144"),
             ITR4_SRC,
+            ITR4_FAQ,
             ("Tax payments FAQs: advance tax and Form 168 (e-filing portal)", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/tax-payments-faq"),
             ("Finance Bill, 2026 Memorandum: new return due dates for business and professional income with no audit (Ministry of Finance)", "https://www.indiabudget.gov.in/doc/memo.pdf"),
         ],
@@ -75,6 +80,7 @@ B = [
         refs=[
             ("Section 58 of the Income-tax Act, 2025 (Income Tax Department)", "https://www.incometaxindia.gov.in/w/section-58-144"),
             ITR4_SRC,
+            ITR4_FAQ,
             ("FAQs on presumptive taxation (Income Tax Department)", "https://www.incometaxindia.gov.in/documents/d/guest/faqs-on-tax-on-presumptive-taxation-scheme"),
             ("Finance Bill, 2026 Memorandum: new return due dates for business and professional income with no audit (Ministry of Finance)", "https://www.indiabudget.gov.in/doc/memo.pdf"),
         ],
@@ -109,6 +115,7 @@ B = [
         refs=[
             ("Section 58 of the Income-tax Act, 2025 (Income Tax Department)", "https://www.incometaxindia.gov.in/w/section-58-144"),
             ITR4_SRC,
+            ITR4_FAQ,
             ("FAQs on presumptive taxation (Income Tax Department)", "https://www.incometaxindia.gov.in/documents/d/guest/faqs-on-tax-on-presumptive-taxation-scheme"),
             ("Finance Bill, 2026 Memorandum: new return due dates for business and professional income with no audit (Ministry of Finance)", "https://www.indiabudget.gov.in/doc/memo.pdf"),
         ],

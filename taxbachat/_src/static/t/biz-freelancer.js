@@ -72,7 +72,8 @@
       if (sh && n0(v.rent) && sal) notes.push("If your employer gives you HRA for the same rent, claim it only once.");
       if (n0(v.lap)) notes.push("Laptop and equipment: 40% a year on the written-down value, 20% in the first year if first used after 3 October 2026. On the 50% scheme there is no separate claim.");
       notes.push("Clients who pay you ₹50,000 or less in a year, and people paying for personal work, don’t cut TDS. Use the TDS in your AIS if it differs.");
-      notes.push(route === "pres" ? "File ITR-4 (Sugam) if your total income is up to ₹50 lakh, otherwise ITR-3, " + B.fileBy(false) + "." : "File ITR-3 with a profit and loss account, " + B.fileBy(true) + ".");
+      notes.push(route === "pres" ? "File ITR-4 (Sugam) if your total income is up to ₹50 lakh and you have no short-term capital gains, no more than two house properties " +
+        "and no farming income over ₹5,000 (the <a href=\"" + TB.base + "which-itr-form/\">ITR form finder</a> checks the other bars); otherwise ITR-3, " + B.fileBy(false) + "." : "File ITR-3 with a profit and loss account, " + B.fileBy(true) + ".");
 
       work.push(["Fees from clients in India", rate ? "Before TDS of " + T.pct(rate) : "No TDS", ind]);
       if (abr) work.push(["Fees from clients abroad", "No Indian TDS", abr]);

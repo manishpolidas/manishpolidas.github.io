@@ -679,7 +679,7 @@ Q("revised-return", "filing", "Can I correct my return after filing?",
   br=["revised-return-2025-26", "rectification-request"], tl=["revised-return-checker"], alt=["revised return", "revise itr", "mistake in itr",
   "wrong itr filed", "itr correction", "139(5)"], kw="revised revise correct mistake", s=["itd"])
 Q("which-itr", "filing", "Which ITR form should I file?",
-  "ITR-1 is for residents with salary or pension, one simple house property and other simple income such as interest, with total income "
+  "ITR-1 is for residents with salary or pension, up to two house properties and other simple income such as interest, with total income "
   "up to ₹50 lakh. ITR-2 covers capital gains beyond the simple case, foreign assets and larger incomes. ITR-3 is for business or "
   "profession with books, ITR-4 for presumptive tax. The forms for 2026-27 are issued in 2027, so check the portal.",
   tl=["which-itr-form", "itr-filing-guide"], alt=["how to fill itr", "itr filling guide line by line", "what to enter in itr", "form 16 to itr", "itr 1 or itr 2", "itr form selection", "which itr for salary", "itr 3 vs itr 4", "kaun sa itr form"],

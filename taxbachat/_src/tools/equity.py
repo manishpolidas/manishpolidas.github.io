@@ -4,6 +4,8 @@ Scripts: static/t/eq-common.js (shared), eq-share.js, eq-mf.js, eq-sip.js, eq-ha
 Tests: tests/equity*.json (one page per file, so one file for each calculator).
 """
 
+from taxjs import F, rupees
+
 VERIFIED = "2026-12-09"
 
 ACT = ("Income-tax Act, 2025: sections 2(101), 67, 72, 76, 90, 93, 108, 111, 121, 196, 197, 198, 207, 393 and 397 "
@@ -208,8 +210,10 @@ def tools(ui):
                  "holding period counts as yours (Income-tax Act, 2025, section 73(1), Table Sl. No. 1; sections 2(101)(c) and 90(9)-(10)). "
                  "The 31 January 2018 rule goes by their purchase date."),
                 ("Where do I report share sales?",
-                 "In the capital gains schedule of ITR-2 or ITR-3, sale by sale or in the broker’s summary form, along with the 31 January "
-                 f"2018 price if you use it. Check your AIS first: see {ui.brk('check-ais-and-form-26as')} and the "
+                 f"ITR-1 can take long-term gains on listed shares and equity funds up to {rupees(F.L['ltcgExempt'])} if nothing else rules it "
+                 "out (ITR-4 too, with presumptive business income). Otherwise use the capital gains schedule of ITR-2, or ITR-3 if you "
+                 "have business income, sale by sale or in the broker’s summary form, along with the 31 January "
+                 f"2018 price if you use it. See {ui.tool('which-itr-form', 'which ITR form')} for the other bars. Check your AIS first: see {ui.brk('check-ais-and-form-26as')} and the "
                  f"{ui.tool('capital-gains-statement-analyser', 'capital gains statement analyser')}."),
                 ("What about shares I sold in an earlier year?",
                  "Enter one tax year at a time. This calculator uses the rates for sales on or after 23 July 2024. "

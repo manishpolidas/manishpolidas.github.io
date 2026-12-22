@@ -498,6 +498,8 @@ E = {
     "Long-term gains on shares and equity funds": "शेयरों और इक्विटी फ़ंड पर दीर्घकालिक लाभ",
     "12.5% over ₹1.25 lakh": "₹1.25 लाख से ऊपर पर 12.5%",
     "Crypto gains and winnings": "क्रिप्टो का लाभ और जीती हुई रकम",
+    "Long-term gain on land or a building, taxed at 20% with indexation": "ज़मीन या इमारत पर दीर्घकालिक लाभ, इंडेक्सेशन के साथ 20% पर कर",
+    "Bought before 23 July 2024, if 20% on the indexed gain is less (residents only). Enter that gain here, not in the 12.5% box.": "23 जुलाई 2024 से पहले ख़रीदी, अगर इंडेक्स किए लाभ पर 20% कम बैठे (सिर्फ़ निवासी)। वह लाभ यहाँ डालें, 12.5% वाले खाने में नहीं।",
     "Old regime: 80C, 80D, home-loan interest and the rest. Either regime: your employer’s NPS.": "पुरानी व्यवस्था: 80C, 80D, गृह ऋण का ब्याज और बाक़ी। दोनों व्यवस्थाओं में: नियोक्ता का NPS।",
     "Residents 60 or older with no business income pay no advance tax": "60 साल या ऊपर के निवासी, जिनकी कोई व्यावसायिक आय नहीं, अग्रिम कर नहीं भरते",
     "Income from a business or profession": "कारोबार या पेशे से आय",

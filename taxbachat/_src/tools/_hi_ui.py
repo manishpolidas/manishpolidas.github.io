@@ -1852,3 +1852,356 @@ P[:0] = [
      "हर सह-मालिक जो उधारकर्ता भी है और अपने पैसे से भरता है, अपने रिटर्न में अपना हिस्सा माँगता है, अपनी $1 और $2 की सीमाओं के साथ।"),
     (r"^My home loan saves me " + A + r" in tax this year\.$", "मेरा गृह ऋण इस साल मेरा $1 कर बचाता है।"),
 ]
+
+
+# ==== round 2026-12-22 (4): Hindi pages for the share capital gains, crypto tax and rental income tax calculators ====
+# (calc_hi.py PAGES; scripts static/t/eq-share.js with t/eq-common.js, t/gle-crypto.js with t/gle-core.js, and t/rent-let.js)
+SLUGS += ["share-capital-gains-calculator", "crypto-tax-calculator", "rental-income-tax-calculator"]
+_Q = r"(\d[\d,.]*)"
+_SM = "(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)"
+_MISS = "(?:the purchase date|the sale date|the quantity|the buy price|the sell price)"
+_SUB = r"(?:That is |Losses cancel|The gains are long-term|Your other income is low|Your long-term gains on listed|A loss of ₹|This sale falls after)"
+_LBL = "(long-term, 12.5% over ₹1.25 lakh|short-term, 20%|long-term, 12.5%|short-term, slab rate)"
+_INH = ("<b>Inherited or gifted.</b> Your cost is what the previous owner paid, and the time they held it counts as yours "
+        "(Income-tax Act, 2025, section 73(1), Table Sl. No. 1; sections 2(101)(c) and 90(9)-(10); old sections 49(1) and 2(42A)). "
+        "The 31 January 2018 rule applies by the previous owner’s purchase date.")
+_INH_HI = ("<b>विरासत या तोहफ़ा।</b> आपकी लागत वह है जो पिछले मालिक ने दी थी, और उनके रखने का समय आपका गिना जाता है "
+           "(आयकर अधिनियम, 2025, धारा 73(1), तालिका क्रम 1; धाराएँ 2(101)(c) और 90(9)-(10); पुरानी धाराएँ 49(1) और 2(42A))। "
+           "31 जनवरी 2018 का नियम पिछले मालिक की ख़रीद की तारीख़ से लगता है।")
+_NEXT_EN = ('<b>Next steps:</b> <a href="../advance-tax-calculator/">Gains can mean advance tax</a> · '
+            '<a href="../which-itr-form/">Which ITR form? (short-term gains, or long-term gains above ₹1.25 lakh, usually mean ITR-2)</a> · '
+            '<a href="../capital-gains-statement-analyser/">Got a broker statement?</a>')
+# The English links are relative: on hi/<slug>/ only advance-tax-calculator has a Hindi page, so the other two go up a level.
+_NEXT_HI = ('<b>आगे क्या करें:</b> <a href="../advance-tax-calculator/">लाभ पर अग्रिम कर लग सकता है</a> · '
+            '<a hreflang="en-IN" href="../../which-itr-form/">कौन सा ITR फ़ॉर्म? (अल्पकालिक लाभ, या ₹1.25 लाख से ऊपर का दीर्घकालिक लाभ, हो तो आम तौर पर ITR-2)</a> · '
+            '<a hreflang="en-IN" href="../../capital-gains-statement-analyser/">ब्रोकर का स्टेटमेंट है?</a>')
+W.update({
+    "Jan": "जनवरी", "Feb": "फ़रवरी", "Mar": "मार्च", "Apr": "अप्रैल", "Jun": "जून", "Jul": "जुलाई", "Aug": "अगस्त",
+    "Sep": "सितंबर", "Oct": "अक्टूबर", "Nov": "नवंबर", "Dec": "दिसंबर",
+    "the purchase date": "ख़रीद की तारीख़", "the sale date": "बिक्री की तारीख़", "the quantity": "संख्या",
+    "the buy price": "ख़रीद का दाम", "the sell price": "बिक्री का दाम",
+    "long-term, 12.5% over ₹1.25 lakh": "दीर्घकालिक, ₹1.25 लाख से ऊपर 12.5%", "short-term, 20%": "अल्पकालिक, 20%",
+    "long-term, 12.5%": "दीर्घकालिक, 12.5%", "short-term, slab rate": "अल्पकालिक, स्लैब दर",
+    "10%": "10%", "2%": "2%",
+})
+E.update({
+    # share-capital-gains-calculator: the form (tools/equity.py)
+    "How you got them": "शेयर कैसे मिले",
+    "Did you buy the shares you sold, or inherit them?": "बेचे गए शेयर आपने ख़रीदे थे, या विरासत में मिले?",
+    "<b>Bought them</b>: enter your own purchase date and price. <b>Inherited, or got by gift or will</b>: enter the previous owner’s purchase date and cost, as their holding period and cost count as yours.":
+        "<b>ख़रीदे थे</b>: अपनी ख़रीद की तारीख़ और दाम डालें। <b>विरासत, तोहफ़े या वसीयत से मिले</b>: पिछले मालिक की ख़रीद की तारीख़ और लागत डालें, "
+        "क्योंकि उनके रखने का समय और लागत आपके गिने जाते हैं।",
+    "Bought them": "ख़रीदे थे", "Inherited, or got by gift or will": "विरासत, तोहफ़े या वसीयत से मिले",
+    "Your sales": "आपकी बिक्री", "Sale": "बिक्री",
+    "One row for each purchase you sold. Sold shares bought on different days? Add a row for each day.":
+        "बेची गई हर ख़रीद की एक पंक्ति। अलग-अलग दिन ख़रीदे शेयर बेचे? हर दिन की एक पंक्ति जोड़ें।",
+    "Share name": "शेयर का नाम", "Optional, to tell the sales apart": "वैकल्पिक, बिक्री को अलग पहचानने के लिए",
+    "Kind of share": "शेयर की किस्म", "Listed share, bought and sold on an exchange": "सूचीबद्ध (listed) शेयर, एक्सचेंज पर ख़रीदा और बेचा",
+    "Listed share, STT not paid when you bought it": "सूचीबद्ध शेयर, ख़रीदते समय STT नहीं भरा", "Unlisted share": "असूचीबद्ध (unlisted) शेयर",
+    "Bought on": "ख़रीदने की तारीख़", "Sold on": "बेचने की तारीख़", "Quantity": "संख्या", "Number of shares sold": "बेचे गए शेयरों की संख्या",
+    "Buy price a share": "हर शेयर का ख़रीद दाम", "₹, without charges. 0 for bonus shares.": "₹, शुल्क के बिना। बोनस शेयरों के लिए 0।",
+    "Sell price a share": "हर शेयर का बिक्री दाम", "₹, without charges": "₹, शुल्क के बिना",
+    "Charges and the 2018 price": "शुल्क और 2018 का दाम",
+    "Charges when buying": "ख़रीदते समय के शुल्क", "Brokerage, stamp duty, GST on them. Leave out STT.": "ब्रोकरेज, स्टांप शुल्क, उन पर GST। STT न जोड़ें।",
+    "Charges when selling": "बेचते समय के शुल्क", "Brokerage, DP charges, GST on them. Leave out STT.": "ब्रोकरेज, DP शुल्क, उन पर GST। STT न जोड़ें।",
+    "Price on 31 January 2018 a share": "31 जनवरी 2018 को हर शेयर का दाम",
+    "Only for listed shares bought before 1 February 2018: the highest price quoted that day":
+        "सिर्फ़ 1 फ़रवरी 2018 से पहले ख़रीदे सूचीबद्ध शेयरों के लिए: उस दिन का सबसे ऊँचा दाम",
+    "Add another sale": "एक और बिक्री जोड़ें",
+    "Your income": "आपकी आय", "Your other taxable income this year": "इस साल आपकी दूसरी कर योग्य आय",
+    "Salary, interest, rent and so on after deductions, without these gains. 0 if none.":
+        "वेतन, ब्याज, किराया वग़ैरह, कटौतियों के बाद, इन लाभों के बिना। न हो तो 0।",
+    "Tax regime": "कर व्यवस्था",     "Where you live for tax": "कर के लिए आप कहाँ के निवासी हैं",
+    "The rest of your year": "आपके साल का बाक़ी हिस्सा",
+    "Other long-term gains on listed shares and equity funds this year": "इस साल सूचीबद्ध शेयरों और इक्विटी फ़ंड के दूसरे दीर्घकालिक लाभ",
+    "Sold elsewhere. The ₹1.25 lakh tax-free limit is shared across all of them.": "कहीं और बेचे गए। ₹1.25 लाख की कर-मुक्त सीमा इन सब में बँटती है।",
+    "Other short-term gains on listed shares and equity funds this year": "इस साल सूचीबद्ध शेयरों और इक्विटी फ़ंड के दूसरे अल्पकालिक लाभ",
+    "Taxed at 20%": "20% पर कर",
+    "Long-term capital losses brought forward": "पिछले सालों से आगे लाया गया दीर्घकालिक पूँजीगत घाटा",
+    "From returns for the last 8 years, filed on time": "पिछले 8 साल के समय पर भरे रिटर्न से",
+    "Short-term capital losses brought forward": "पिछले सालों से आगे लाया गया अल्पकालिक पूँजीगत घाटा",
+    "Can meet any capital gain": "किसी भी पूँजीगत लाभ से घट सकता है",
+    "Previous owner’s purchase date": "पिछले मालिक की ख़रीद की तारीख़", "Previous owner’s cost a share": "पिछले मालिक की हर शेयर की लागत",
+    "Previous owner’s charges when buying": "पिछले मालिक के ख़रीदते समय के शुल्क",
+    # share-capital-gains-calculator: results (static/t/eq-share.js, t/eq-common.js)
+    "Add a sale to see the gain and the tax.": "लाभ और कर देखने के लिए एक बिक्री जोड़ें।",
+    "Add a sale: the dates you bought and sold, the quantity and the two prices.": "एक बिक्री जोड़ें: ख़रीदने और बेचने की तारीख़ें, संख्या और दोनों दाम।",
+    "No tax": "कोई कर नहीं", "<em>No tax</em> on these sales": "इस बिक्री पर <em>कोई कर नहीं</em>",
+    "Losses cancel the gains.": "घाटे ने लाभ को बराबर कर दिया।",
+    "The gains are long-term gains on listed shares and equity funds, within the ₹1.25 lakh a year that is tax-free.":
+        "ये लाभ सूचीबद्ध शेयरों और इक्विटी फ़ंड के दीर्घकालिक लाभ हैं, साल के ₹1.25 लाख के भीतर जो कर-मुक्त हैं।",
+    "Your other income is low enough that the unused basic exemption or the rebate covers the tax.":
+        "आपकी दूसरी आय इतनी कम है कि बची मूल छूट या छूट (rebate) कर को ढक लेती है।",
+    "Your long-term gains on listed shares and equity funds are inside the ₹1.25 lakh free limit.":
+        "सूचीबद्ध शेयरों और इक्विटी फ़ंड पर आपके दीर्घकालिक लाभ ₹1.25 लाख की मुक्त सीमा के भीतर हैं।",
+    "Held": "कितना रखा", "Taxed as": "कर किस तरह", "Cost": "लागत", "Sale value less charges": "बिक्री की रकम, घटा शुल्क", "Gain or loss": "लाभ या घाटा",
+    "Short-term, listed shares (20%)": "अल्पकालिक, सूचीबद्ध शेयर (20%)", "Short-term, unlisted shares (your slab rate)": "अल्पकालिक, असूचीबद्ध शेयर (आपकी स्लैब दर)",
+    "Long-term, listed shares": "दीर्घकालिक, सूचीबद्ध शेयर", "Long-term, unlisted shares (12.5%)": "दीर्घकालिक, असूचीबद्ध शेयर (12.5%)",
+    "Long-term, 12.5% over ₹1.25 lakh": "दीर्घकालिक, ₹1.25 लाख से ऊपर 12.5%", "Short-term, 20%": "अल्पकालिक, 20%",
+    "Long-term, 12.5%": "दीर्घकालिक, 12.5%", "Short-term, slab rate": "अल्पकालिक, स्लैब दर",
+    "Of which tax-free, up to ₹1.25 lakh a year": "इसमें कर-मुक्त, साल में ₹1.25 लाख तक",
+    "Your tax with these gains": "इन लाभों के साथ आपका कर", "Your tax without them": "इनके बिना आपका कर", "Extra tax": "अतिरिक्त कर",
+    "Next steps:": "आगे क्या करें:", "Gains can mean advance tax": "लाभ पर अग्रिम कर लग सकता है",
+    "Which ITR form? (short-term gains, or long-term gains above ₹1.25 lakh, usually mean ITR-2)":
+        "कौन सा ITR फ़ॉर्म? (अल्पकालिक लाभ, या ₹1.25 लाख से ऊपर का दीर्घकालिक लाभ, हो तो आम तौर पर ITR-2)",
+    "Got a broker statement?": "ब्रोकर का स्टेटमेंट है?",
+    _NEXT_EN: _NEXT_HI,
+    "Inherited or gifted.": "विरासत या तोहफ़ा।", _INH: _INH_HI,
+    "Your cost is what the previous owner paid, and the time they held it counts as yours (Income-tax Act, 2025, section 73(1), Table Sl. No. 1; sections 2(101)(c) and 90(9)-(10); old sections 49(1) and 2(42A)). The 31 January 2018 rule applies by the previous owner’s purchase date.":
+        _INH_HI.split("</b> ", 1)[1],
+    "Add the highest price on 31 January 2018 under “Charges and the 2018 price” and your cost may rise, which cuts the gain.":
+        "“शुल्क और 2018 का दाम” में 31 जनवरी 2018 का सबसे ऊँचा दाम डालें; आपकी लागत बढ़ सकती है, जिससे लाभ घटता है।",
+    "Other gains you entered": "आपके डाले दूसरे लाभ", "Losses set off": "घाटे का समायोजन",
+    "A short-term loss meets any gain, a long-term loss only long-term gains. Brought-forward losses work the same way.":
+        "अल्पकालिक घाटा किसी भी लाभ से घटता है, दीर्घकालिक घाटा सिर्फ़ दीर्घकालिक लाभ से। आगे लाए गए घाटे भी ऐसे ही चलते हैं।",
+    "Tax-free long-term gains on listed shares and equity funds": "सूचीबद्ध शेयरों और इक्विटी फ़ंड के कर-मुक्त दीर्घकालिक लाभ",
+    "Tax on your income and these gains": "आपकी आय और इन लाभों पर कर",
+    "Slabs, special rates, rebate, surcharge and cess, worked out by the same engine as the slab calculator":
+        "स्लैब, विशेष दरें, छूट (rebate), अधिभार (surcharge) और उपकर (cess), स्लैब कैलकुलेटर वाले उसी हिसाब से",
+    "Less tax without them": "घटा: इनके बिना कर", "Your other income, and any other gains you entered": "आपकी दूसरी आय, और आपके डाले कोई दूसरे लाभ",
+    "STT (securities transaction tax) is not deducted from the gain. Short-term gains need STT on the sale; long-term gains on listed shares need it on the purchase as well, with exceptions the government has notified. Rates are for sales from 23 July 2024.":
+        "STT (प्रतिभूति लेनदेन कर) लाभ से नहीं घटता। अल्पकालिक लाभ के लिए बिक्री पर STT भरा होना चाहिए; सूचीबद्ध शेयरों के दीर्घकालिक लाभ के लिए "
+        "ख़रीद पर भी, सरकार की अधिसूचित छूटों को छोड़कर। दरें 23 जुलाई 2024 से हुई बिक्री के लिए हैं।",
+    "Bought": "ख़रीदा", "Sold": "बेचा",
+    # crypto-tax-calculator: the form (tools/global_equity.py)
+    "One row for each asset you sold or swapped for another coin.": "बेची गई, या दूसरे कॉइन से बदली गई, हर एसेट की एक पंक्ति।",
+    "Add a sale": "बिक्री जोड़ें", "Asset": "एसेट", "Bitcoin, an NFT or a token. Only for your own reference": "बिटकॉइन, कोई NFT या टोकन। सिर्फ़ आपकी पहचान के लिए",
+    "Bought for": "ख़रीद की रकम", "What you paid for what you sold": "जो बेचा उसके लिए आपने कितना दिया",
+    "Sold for": "बिक्री की रकम", "What you got, before the fee": "आपको कितना मिला, फ़ीस से पहले",
+    "Fee when buying": "ख़रीदते समय की फ़ीस", "Counts as part of the cost": "लागत का हिस्सा गिनी जाती है",
+    "Fee when selling": "बेचते समय की फ़ीस", "Not deductible: shown so you can see it is left out": "घटती नहीं: सिर्फ़ यह दिखाने के लिए कि यह छोड़ी गई है",
+    "Staking, mining, airdrops and gifts": "स्टेकिंग, माइनिंग, एयरड्रॉप और तोहफ़े",
+    "Staking, mining and airdrop income": "स्टेकिंग, माइनिंग और एयरड्रॉप की आय",
+    "The value in rupees on the day you got each reward, added up": "हर इनाम मिलने वाले दिन की रुपये में क़ीमत, जोड़कर",
+    "Gifts of crypto from people who are not relatives": "ग़ैर-रिश्तेदारों से मिले क्रिप्टो के तोहफ़े",
+    "The value on the day, added up. Gifts from relatives are not taxed": "उस दिन की क़ीमत, जोड़कर। रिश्तेदारों के तोहफ़ों पर कर नहीं",
+    "Only if you have them": "सिर्फ़ अगर हों", "TDS already deducted": "पहले ही कटा TDS",
+    "TDS limit that applies to you": "आप पर लागू TDS सीमा", "₹50,000 a year (most people)": "साल में ₹50,000 (ज़्यादातर लोग)", "₹10,000 a year": "साल में ₹10,000",
+    "₹50,000 for individuals and HUFs without business income, or with business turnover up to ₹1 crore (profession ₹50 lakh); ₹10,000 for others":
+        "बिना कारोबारी आय वाले व्यक्ति और HUF, या ₹1 करोड़ तक टर्नओवर (पेशे में ₹50 लाख) वालों के लिए ₹50,000; बाक़ी सब के लिए ₹10,000",
+    "TDS shown in Form 26AS or your AIS": "Form 26AS या आपके AIS में दिखा TDS", "Blank: 1% of your sales is estimated": "खाली: आपकी बिक्री का 1% अनुमान लगाया जाता है",
+    "Your other income": "आपकी दूसरी आय", "For the year, before the standard deduction. Blank if none": "साल का, मानक कटौती से पहले। न हो तो खाली",
+    "Interest, rent after its 30% deduction, business profit": "ब्याज, 30% कटौती के बाद किराया, कारोबार का मुनाफ़ा",
+    "Your regime": "आपकी व्यवस्था", "60 and 80 change the old regime only": "60 और 80 की उम्र सिर्फ़ पुरानी व्यवस्था बदलती है",
+    "Deductions in the old regime": "पुरानी व्यवस्था में कटौतियाँ", "80C, 80D and the rest. Ignored in the new regime": "80C, 80D और बाक़ी। नई व्यवस्था में नहीं गिनी जातीं",
+    "Used to find the tax rate your gains meet. You are taken to be resident in India.": "यह पता करने के लिए कि आपके लाभ किस कर दर पर आते हैं। आपको भारत का निवासी माना गया है।",
+    # crypto-tax-calculator: results (static/t/gle-crypto.js)
+    "Add your crypto sales to see the tax.": "कर देखने के लिए अपनी क्रिप्टो बिक्री जोड़ें।",
+    "Crypto received as a gift counts as other property, like jewellery or shares: ₹50,000 or less of it in a year from people who aren’t relatives is not taxed. Money gifts have their own ₹50,000 limit. Add your trades, or staking, mining or airdrop income, to see tax.":
+        "तोहफ़े में मिला क्रिप्टो दूसरी संपत्ति गिना जाता है, जैसे गहने या शेयर: ग़ैर-रिश्तेदारों से साल में ₹50,000 या कम पर कर नहीं। पैसे के तोहफ़ों की अपनी "
+        "₹50,000 की सीमा है। कर देखने के लिए अपने सौदे, या स्टेकिंग, माइनिंग या एयरड्रॉप की आय डालें।",
+    "Add each sale: what you paid and what you got. A trade with neither adds nothing. You can also enter staking, mining or airdrop income.":
+        "हर बिक्री जोड़ें: आपने कितना दिया और कितना मिला। जिस सौदे में दोनों न हों, वह कुछ नहीं जोड़ता। आप स्टेकिंग, माइनिंग या एयरड्रॉप की आय भी डाल सकते हैं।",
+    "Cost is what you paid. Nothing else is deducted": "लागत वही है जो आपने दिया। और कुछ नहीं घटता",
+    "Gains that are taxed": "कर योग्य लाभ", "Every trade that made money, added up. A trade that lost counts as nil": "मुनाफ़े वाला हर सौदा, जोड़कर। घाटे वाला सौदा शून्य गिना जाता है",
+    "Losses ignored": "छोड़े गए घाटे", "They can’t be set off against any gain or carried forward": "ये किसी लाभ से नहीं घटते और आगे भी नहीं जाते",
+    "Tax on the gains at 30%": "लाभ पर 30% कर", "Flat rate, no slab, no exemption, no rebate": "सीधी दर, कोई स्लैब नहीं, कोई छूट या rebate नहीं",
+    "Tax on staking, mining, airdrops and gifts": "स्टेकिंग, माइनिंग, एयरड्रॉप और तोहफ़ों पर कर",
+    "Added to your other income and taxed at your slab rate": "आपकी दूसरी आय में जुड़कर आपकी स्लैब दर पर कर",
+    "Total extra tax": "कुल अतिरिक्त कर",
+    "The tax with your crypto, less the tax without it (includes surcharge and 4% cess)": "क्रिप्टो के साथ कर, घटा उसके बिना कर (अधिभार और 4% उपकर समेत)",
+    "Less TDS deducted (from your statement)": "घटा: कटा TDS (आपके स्टेटमेंट से)", "Less 1% TDS (estimated)": "घटा: 1% TDS (अनुमानित)",
+    "As shown in Form 26AS or your AIS": "जैसा Form 26AS या आपके AIS में दिखा है", "Refund due": "मिलने वाला रिफंड",
+    "Losses don’t offset gains.": "घाटे लाभ से नहीं घटते।", "No tax, and no relief.": "न कर, न राहत।",
+    "<b>No tax, and no relief.</b> A crypto loss can’t be set off against salary, shares or other crypto, and can’t be carried forward.":
+        "<b>न कर, न राहत।</b> क्रिप्टो का घाटा वेतन, शेयर या दूसरे क्रिप्टो से नहीं घटता, और आगे भी नहीं जाता।",
+    "A crypto loss can’t be set off against salary, shares or other crypto, and can’t be carried forward.":
+        "क्रिप्टो का घाटा वेतन, शेयर या दूसरे क्रिप्टो से नहीं घटता, और आगे भी नहीं जाता।",
+    "Fees you paid on selling, are not deducted: only the cost of buying counts. The TDS and the 30% are on the sale value and the gain.":
+        "बेचते समय दी फ़ीस नहीं घटती: सिर्फ़ ख़रीद की लागत गिनी जाती है। TDS बिक्री की रकम पर और 30% लाभ पर है।",
+    "An exchange that handles the trade deducts the 1% TDS and shows it in Form 26AS and your AIS. Use the figure there; each trade can be deducted separately, so the estimate above is rough.":
+        "सौदा कराने वाला एक्सचेंज 1% TDS काटता है और वह Form 26AS और आपके AIS में दिखता है। वहीं का आँकड़ा लें; हर सौदे पर अलग से कट सकता है, इसलिए ऊपर का अनुमान मोटा है।",
+    "No tax on your crypto this year": "इस साल आपके क्रिप्टो पर कोई कर नहीं", "Taxed at your slab rate, not 30%.": "30% पर नहीं, आपकी स्लैब दर पर कर।",
+    "Advance tax on the gain": "लाभ पर अग्रिम कर", "Which ITR form to file": "कौन सा ITR फ़ॉर्म भरें",
+    "Tax on more than one house": "एक से ज़्यादा मकानों पर कर", "Home loan tax benefit": "गृह ऋण से कर लाभ",
+    "A rate above 100% is not allowed here, so we used 100%.": "यहाँ 100% से ज़्यादा की दर नहीं चलती, इसलिए हमने 100% लिया।",
+    "Trade": "सौदा", "Tax at 30%": "30% पर कर", "Taxed gains": "कर योग्य लाभ",
+    "Tax on gains": "लाभ पर कर", "Tax on staking, mining, airdrops, gifts": "स्टेकिंग, माइनिंग, एयरड्रॉप, तोहफ़ों पर कर", "TDS credit": "TDS क्रेडिट",
+    # rental-income-tax-calculator: the form (tools/rental.py)
+    "The rent": "किराया", "Rent you get each month": "हर महीने मिलने वाला किराया", "From your tenant, before any TDS they cut": "किरायेदार से, उसके काटे TDS से पहले",
+    "Months the home was let out": "कितने महीने घर किराये पर रहा",
+    "Blank means all 12. Fewer means it stood empty for part of the year": "खाली का मतलब पूरे 12। कम का मतलब साल के कुछ हिस्से घर ख़ाली रहा",
+    "Rent it could fetch each month": "हर महीने यह कितना किराया ला सकता है",
+    "Only if it is more than the rent you get, for example a rent below the market. Blank: the rent you get":
+        "सिर्फ़ अगर यह आपको मिलने वाले किराये से ज़्यादा हो, जैसे बाज़ार से कम किराया। खाली: जो किराया मिलता है",
+    "Rent you could not recover this year": "इस साल जो किराया वसूल नहीं हो पाया",
+    "Rent a tenant never paid, which you tried to recover. See the rules below": "जो किराया किरायेदार ने कभी नहीं दिया और आपने वसूलने की कोशिश की। शर्तें अंग्रेज़ी पन्ने पर हैं",
+    "Your share of the home, %": "घर में आपका हिस्सा, %",
+    "Co-owners each report their own share. Blank means you own all of it": "हर सह-मालिक अपना हिस्सा दिखाता है। खाली का मतलब पूरा घर आपका है",
+    "What you pay": "आप क्या भरते हैं", "Property tax you paid this year": "इस साल आपका भरा संपत्ति कर",
+    "Tax to the municipality, paid by you in this tax year, whatever year it was for": "नगरपालिका को इस कर वर्ष में आपका भरा कर, चाहे वह किसी भी साल का हो",
+    "Home-loan interest for the year": "साल का गृह ऋण ब्याज",
+    "For the whole home; your share is worked out for you. No cap on a let-out home": "पूरे घर का; आपका हिस्सा अपने-आप निकलता है। किराये के घर पर कोई सीमा नहीं",
+    "Interest paid before the home was finished": "घर पूरा होने से पहले भरा ब्याज",
+    "Home finished this year: part 1 of 5": "घर इस साल पूरा हुआ: 5 में से भाग 1", "Finished last year: part 2 of 5": "पिछले साल पूरा हुआ: 5 में से भाग 2",
+    "Finished 2 years ago: part 3 of 5": "2 साल पहले पूरा हुआ: 5 में से भाग 3", "Finished 3 years ago: part 4 of 5": "3 साल पहले पूरा हुआ: 5 में से भाग 4",
+    "Finished 4 years ago: part 5 of 5": "4 साल पहले पूरा हुआ: 5 में से भाग 5",
+    "It is claimed in five equal parts from the year the home is finished": "यह घर पूरा होने वाले साल से पाँच बराबर हिस्सों में घटता है",
+    "Total interest paid before it was finished": "पूरा होने से पहले भरा कुल ब्याज", "All of it, from your lender’s certificates": "पूरा, आपके ऋणदाता के प्रमाणपत्रों से",
+    "House property loss brought forward": "आगे लाया गया मकान की संपत्ति का घाटा",
+    "From earlier tax years, up to 8 years back; used against this year’s rent first": "पिछले कर वर्षों से, 8 साल पीछे तक; पहले इस साल के किराये से घटता है",
+    "Your tenant": "आपका किरायेदार", "Who pays you rent": "आपको किराया कौन देता है", "An individual or HUF": "कोई व्यक्ति या HUF",
+    "A company, firm or audited business": "कोई कंपनी, फ़र्म या ऑडिट वाला कारोबार", "Decides the TDS rate, if any": "इसी से TDS की दर तय होती है, अगर लगे",
+    "Your other income, to work out the tax": "कर निकालने के लिए आपकी दूसरी आय", "Other income a year": "साल की दूसरी आय",
+    "Old-regime deductions": "पुरानी व्यवस्था की कटौतियाँ",
+    "80C, 80D, NPS and the rest, for the old regime only": "80C, 80D, NPS और बाक़ी, सिर्फ़ पुरानी व्यवस्था के लिए",
+    # rental-income-tax-calculator: results (static/t/rent-let.js)
+    "Enter the rent you get each month.": "हर महीने मिलने वाला किराया डालें।",
+    "Your share should be more than 0% and at most 100%.": "आपका हिस्सा 0% से ज़्यादा और ज़्यादा से ज़्यादा 100% होना चाहिए।",
+    "Months let out should be between 0 and 12.": "किराये के महीने 0 से 12 के बीच होने चाहिए।",
+    "Enter the monthly rent you get, or the interest and property tax you pay, to see your income from the house.":
+        "मकान से अपनी आय देखने के लिए मिलने वाला मासिक किराया, या आपका भरा ब्याज और संपत्ति कर डालें।",
+    "The rent you couldn’t recover is more than the rent for the months it was let. Check the two figures.":
+        "जो किराया वसूल नहीं हुआ वह किराये के महीनों के किराये से ज़्यादा है। दोनों आँकड़े जाँचें।",
+    "In the new regime the loss can’t reduce your other income, so your tax there is unchanged.":
+        "नई व्यवस्था में घाटा आपकी दूसरी आय नहीं घटा सकता, इसलिए वहाँ आपका कर नहीं बदलता।",
+    "Vacancy relief.": "ख़ाली रहने की राहत।", "The annual value is the higher figure.": "सालाना मूल्य बड़ा आँकड़ा है।",
+    "Your tenant should cut tax.": "आपके किरायेदार को कर काटना चाहिए।",
+    "Annual value": "सालाना मूल्य (annual value)", "Annual value, your share": "सालाना मूल्य, आपका हिस्सा",
+    "Less property tax you paid": "घटा: आपका भरा संपत्ति कर", "Less 30% standard deduction": "घटा: 30% मानक कटौती",
+    "Less home-loan interest": "घटा: गृह ऋण का ब्याज", "Less loss brought forward": "घटा: आगे लाया गया घाटा",
+    "Loss from house property": "मकान की संपत्ति से घाटा", "Income or loss from house property": "मकान की संपत्ति से आय या घाटा",
+    "Carried forward, old regime": "आगे ले जाया गया, पुरानी व्यवस्था",
+    "Earlier loss still to carry forward": "पहले का घाटा जो अभी आगे जाना है", "New regime tax": "नई व्यवस्था का कर",
+    "TDS your tenant may cut": "किरायेदार जो TDS काट सकता है",
+    "Rent for the year": "साल का किराया", "Less rent you couldn’t recover": "घटा: जो किराया वसूल नहीं हुआ",
+    "Left out if the tenant defaulted and you took the steps the rules ask": "छोड़ा गया, अगर किरायेदार ने नहीं दिया और आपने नियमों में बताए क़दम उठाए",
+    "Rent it could fetch": "यह कितना किराया ला सकता है",
+    "Empty part of the year and the rent is lower, so the rent received": "साल के कुछ हिस्से ख़ाली रहा और किराया कम है, इसलिए मिला किराया",
+    "The higher of the rent it could fetch and the rent received": "जितना किराया ला सकता है और जो मिला, उनमें से ज़्यादा",
+    "Your share": "आपका हिस्सा", "Less property tax paid": "घटा: भरा संपत्ति कर",
+    "Tax you paid to the local body in the year": "साल में स्थानीय निकाय को आपका भरा कर",
+    "Tax you paid to the local body in the year, your share": "साल में स्थानीय निकाय को आपका भरा कर, आपका हिस्सा",
+    "Net annual value": "शुद्ध सालाना मूल्य", "Less 30%": "घटा: 30%", "A flat allowance for repairs; no bills needed": "मरम्मत की सीधी छूट; कोई बिल नहीं चाहिए",
+    "Less interest": "घटा: ब्याज", "In full for a let-out home": "किराये के घर पर पूरा", "In full for a let-out home, your share": "किराये के घर पर पूरा, आपका हिस्सा",
+    "Less pre-construction interest": "घटा: निर्माण से पहले का ब्याज",
+    "Set off against house property income only": "सिर्फ़ मकान की संपत्ति की आय से घटता है", "A minus sign is a loss": "माइनस का मतलब घाटा",
+    "Set off this year, old regime": "इस साल घटा, पुरानी व्यवस्था", "Up to ₹2 lakh against other income (section 109)": "दूसरी आय से ₹2 लाख तक (धारा 109)",
+    "Carried forward": "आगे ले जाया गया", "Up to 8 years, against house property income (section 110)": "8 साल तक, मकान की संपत्ति की आय से (धारा 110)",
+    "Old regime tax without the house": "मकान के बिना पुरानी व्यवस्था का कर", "New regime tax without the house": "मकान के बिना नई व्यवस्था का कर",
+    "A loss can’t reduce other income": "घाटा दूसरी आय नहीं घटा सकता",
+    "Rent from a shop or office you own is house property income too, unless you run a business from it yourself.":
+        "आपकी दुकान या दफ़्तर का किराया भी मकान की संपत्ति की आय है, जब तक आप वहाँ ख़ुद कारोबार न चलाएँ।",
+    "To use the old regime a salaried person must file by the due date. A loss can be carried forward only if the return is filed on time.":
+        "पुरानी व्यवस्था लेने के लिए वेतनभोगी को अंतिम तारीख़ तक रिटर्न भरना होगा। घाटा तभी आगे जाता है जब रिटर्न समय पर भरा हो।",
+    "Co-owners each report their own share, if the deed shows the shares and each paid from their own money.":
+        "हर सह-मालिक अपना हिस्सा दिखाता है, अगर डीड में हिस्से लिखे हों और हर एक ने अपने पैसे से भरा हो।",
+    "TDS is tax paid in advance: it is credited against your tax and shows in Form 26AS and your AIS. It is cut on the whole rent, so with co-owners it is split between you.":
+        "TDS पहले से भरा कर है: यह आपके कर में क्रेडिट होता है और Form 26AS और आपके AIS में दिखता है। यह पूरे किराये पर कटता है, इसलिए सह-मालिकों में बँटता है।",
+    "Old regime": "पुरानी व्यवस्था", "New regime": "नई व्यवस्था", "House saves": "मकान से बचत", "House adds": "मकान से बढ़ा",
+    "Loss set off": "घटाया गया घाटा", "Loss used": "काम आया घाटा",
+    "Item": "मद", "Amount": "रकम", "Property tax": "संपत्ति कर", "30% deduction": "30% कटौती", "Annual value (your share)": "सालाना मूल्य (आपका हिस्सा)",
+})
+P[:0] = [
+    # share-capital-gains-calculator
+    (r"^Sale (\d+)$", "बिक्री $1"),
+    (r"^Trade (\d+)$", "सौदा $1"),
+    (r"^Table: (.+) \(scrollable\)$", "तालिका: $1 (स्क्रॉल करें)"),
+    (r"^1 month$", "1 महीना"),
+    (r"^(\d+) months?$", "$1 महीने"),
+    (r"^(\d+ years?) (\d+ (?:months?|days?)(?: \d+ days?)?)$", "$1 $2"),
+    (r"^(\d+ months?) (\d+ days?)$", "$1 $2"),
+    (r"^(\d{1,2}) (" + _SM + r") (\d{4})$", "$1 $2 $3"),
+    (r"^(" + _MISS + r"), (.+)$", "$1, $2"),
+    (r"^(" + _MISS + r") and (" + _MISS + r")$", "$1 और $2"),
+    (r"^(\d{4}-\d{2}(?:, \d{4}-\d{2})*) and (\d{4}-\d{2})$", "$1 और $2"),
+    (r"^Sale (\d+) is not counted yet: add (.+)\.$", "बिक्री $1 अभी नहीं गिनी गई: $2 डालें।"),
+    (r"^Sale (\d+): the sale date is before the purchase date\. Check the two dates\.$", "बिक्री $1: बिक्री की तारीख़ ख़रीद की तारीख़ से पहले है। दोनों तारीख़ें जाँचें।"),
+    (r"^Sale (\d+) is before 23 July 2024, when today’s capital gains rates began\. This calculator covers sales on or after that date\.$",
+     "बिक्री $1 23 जुलाई 2024 से पहले की है, जब आज की पूँजीगत लाभ दरें शुरू हुईं। यह कैलकुलेटर उस तारीख़ को या उसके बाद की बिक्री के लिए है।"),
+    (r"^Your sales fall in different tax years \((.+)\)\. Each year has its own ₹1\.25 lakh exemption and slabs, so enter one year’s sales at a time\.$",
+     "आपकी बिक्री अलग-अलग कर वर्षों में है ($1)। हर साल की अपनी ₹1.25 लाख की छूट और स्लैब हैं, इसलिए एक बार में एक साल की बिक्री डालें।"),
+    (r"^Tax on these sales: <em>" + A + r"</em>$", "इस बिक्री पर कर: <em>$1</em>"),
+    (r"^A loss of <em>" + A + r"</em>, so no tax$", "<em>$1</em> का घाटा, इसलिए कोई कर नहीं"),
+    (r"^(" + _SUB + r".+?\.) (" + _SUB + r".+)$", "$1 $2"),
+    (r"^That is ([\d.]+%) of the " + A + r" you gained\.$", "यह आपके $2 के लाभ का $1 है।"),
+    (r"^A loss of " + A + r" carries forward for 8 years if you file your return by the due date\.$",
+     "$1 का घाटा 8 साल आगे जाता है, अगर आप अंतिम तारीख़ तक रिटर्न भरें।"),
+    (r"^This sale falls after tax year (\d{4}-\d{2}); the figures use the (\d{4}-\d{2}) slabs\.$",
+     "यह बिक्री कर वर्ष $1 के बाद की है; आँकड़े $2 के स्लैब से हैं।"),
+    (r"^((?:<b>Sale \d+|<b>Inherited or gifted\.|Sale \d+ is not counted).+?)<br>(.+)$", "$1<br>$2"),
+    (r"^<b>Sale (\d+) was bought before 1 February 2018\.</b> (.+)$", "<b>बिक्री $1 1 फ़रवरी 2018 से पहले ख़रीदी गई थी।</b> $2"),
+    (r"^Sale (\d+) was bought before 1 February 2018\.$", "बिक्री $1 1 फ़रवरी 2018 से पहले ख़रीदी गई थी।"),
+    (r"^<b>Sale (\d+):</b> (.+)$", "<b>बिक्री $1:</b> $2"),
+    (r"^Sale (\d+):$", "बिक्री $1:"),
+    (r"^the cost is raised from " + A + r" to " + A + r" because of the 31 January 2018 value\.$",
+     "31 जनवरी 2018 के मूल्य की वजह से लागत $1 से बढ़कर $2 हो गई है।"),
+    (r"^<b>Sale (\d+) is (\d+) days? short of long-term\.</b> (.+)$", "<b>बिक्री $1 दीर्घकालिक होने से $2 दिन पीछे है।</b> $3"),
+    (r"^Sale (\d+) is (\d+) days? short of long-term\.$", "बिक्री $1 दीर्घकालिक होने से $2 दिन पीछे है।"),
+    (r"^Sold on or after (\d{1,2} " + _SM + r" \d{4}), the gain would be taxed at 12\.5% instead of 20%\.$",
+     "$1 को या उसके बाद बेचते, तो लाभ पर 20% की जगह 12.5% कर लगता।"),
+    (r"^(.+? sale(?:, less ₹[\d,.]+ charges)?); cost (.+?)\. Held (.+): " + _LBL + r"\.$", "$1; लागत $2। $3 रखे: $4।"),
+    (r"^" + _Q + r" × " + A + r" = " + A + r" sale((?:, less ₹[\d,.]+ charges)?)$", "$1 × $2 = $3 बिक्री$4"),
+    (r"^" + _Q + r" × " + A + r" \+ " + A + r" charges = " + A + r"((?:, raised to ₹[\d,.]+ for 31 January 2018)?)$", "$1 × $2 + $3 शुल्क = $4$5"),
+    (r"^" + _Q + r" × " + A + r" = " + A + r"((?:, raised to ₹[\d,.]+ for 31 January 2018)?)$", "$1 × $2 = $3$4"),
+    (r"^, less " + A + r" charges$", ", घटा $1 शुल्क"),
+    (r"^, raised to " + A + r" for 31 January 2018$", ", 31 जनवरी 2018 के लिए बढ़कर $1"),
+    (r"^Long-term " + A + r", short-term " + A + r"\. They count towards the same limits\.$", "दीर्घकालिक $1, अल्पकालिक $2। ये उन्हीं सीमाओं में गिने जाते हैं।"),
+    (r"^The first " + A + r" a year \(section 198 of the Income-tax Act, 2025; 112A before\)$", "साल के पहले $1 (आयकर अधिनियम, 2025 की धारा 198; पहले 112A)"),
+    (r"^Tax on my share sales for (\d{4}-\d{2}): " + A + r" on gains of " + A + r"\.$", "$1 में मेरी शेयर बिक्री पर कर: $3 के लाभ पर $2।"),
+    # crypto-tax-calculator
+    (r"^(.+): sold for " + A + r" less cost " + A + r"$", "$1: $2 में बेचा, घटा लागत $3"),
+    (r"^Cost is what you paid " + A + r" plus " + A + r" fee on buying$", "लागत: आपका दिया $1 और ख़रीद की फ़ीस $2"),
+    (r"^1% of what you sold for, once sales cross " + A + r" a year$", "बिक्री की रकम का 1%, जब साल में बिक्री $1 से ऊपर जाए"),
+    (r"^<b>Losses don’t offset gains\.</b> You pay 30% on " + A + r" of gains although you lost " + A
+     + r" on other trades\. If losses could be set off you would pay " + A + r"; the rule costs you " + A + r"\.$",
+     "<b>घाटे लाभ से नहीं घटते।</b> दूसरे सौदों में $2 गँवाने के बावजूद आप $1 के लाभ पर 30% भरते हैं। घाटा घट सकता तो आप $3 भरते; यह नियम आपको $4 का पड़ता है।"),
+    (r"^You pay 30% on " + A + r" of gains although you lost " + A + r" on other trades\. If losses could be set off you would pay " + A
+     + r"; the rule costs you " + A + r"\.$",
+     "दूसरे सौदों में $2 गँवाने के बावजूद आप $1 के लाभ पर 30% भरते हैं। घाटा घट सकता तो आप $3 भरते; यह नियम आपको $4 का पड़ता है।"),
+    (r"^Fees you paid on selling, " + A + r" here, are not deducted: only the cost of buying counts\. The TDS and the 30% are on the sale value and the gain\.$",
+     "बेचते समय दी फ़ीस, यहाँ $1, नहीं घटती: सिर्फ़ ख़रीद की लागत गिनी जाती है। TDS बिक्री की रकम पर और 30% लाभ पर है।"),
+    (r"^Gifts of " + A + r" in crypto from people who aren’t relatives are ₹50,000 or less in the year, so no tax\. Crypto counts as other property: "
+     r"add any jewellery, shares or similar gifts from them in the year to this total; money gifts have their own ₹50,000 limit\. Gifts from relatives are never taxed\.$",
+     "ग़ैर-रिश्तेदारों से क्रिप्टो में मिले $1 के तोहफ़े साल में ₹50,000 या कम हैं, इसलिए कोई कर नहीं। क्रिप्टो दूसरी संपत्ति गिना जाता है: साल में उनसे मिले गहने, "
+     "शेयर या ऐसे तोहफ़े इस जोड़ में मिलाएँ; पैसे के तोहफ़ों की अपनी ₹50,000 की सीमा है। रिश्तेदारों के तोहफ़ों पर कभी कर नहीं।"),
+    (r"^Tax on your crypto income: <em>" + A + r"</em>$", "आपकी क्रिप्टो आय पर कर: <em>$1</em>"),
+    (r"^Tax on your crypto: <em>" + A + r"</em>$", "आपके क्रिप्टो पर कर: <em>$1</em>"),
+    (r"^Taxed gains of " + A + r" at 30%((?:, plus " + A + r" of staking, mining, airdrops or gifts at your slab rate)?)\. (.+)$", "$1 के लाभ पर 30% कर$2। $4"),
+    (r"^Taxed gains of " + A + r" at 30%((?:, plus " + A + r" of staking, mining, airdrops or gifts at your slab rate)?)\.$", "$1 के लाभ पर 30% कर$2।"),
+    (r"^, plus " + A + r" of staking, mining, airdrops or gifts at your slab rate$", ", और आपकी स्लैब दर पर $1 की स्टेकिंग, माइनिंग, एयरड्रॉप या तोहफ़ों की आय पर कर"),
+    (r"^After TDS of " + A + r" you pay " + A + r"\.$", "$1 के TDS के बाद आप $2 भरते हैं।"),
+    (r"^TDS of " + A + r" is more than the tax: expect a refund of " + A + r"\.$", "$1 का TDS कर से ज़्यादा है: $2 का रिफंड मिलना चाहिए।"),
+    (r"^My crypto tax for (\d{4}-\d{2}): " + A + r" \(30% on " + A + r" of gains\)\.$", "$1 के लिए मेरा क्रिप्टो कर: $2 ($3 के लाभ पर 30%)।"),
+    # rental-income-tax-calculator
+    (r"^Your income from this house: <em>" + A + r"</em>$", "इस मकान से आपकी आय: <em>$1</em>"),
+    (r"^Your loss from this house: <em>" + A + r"</em>$", "इस मकान से आपका घाटा: <em>$1</em>"),
+    (r"^Nothing is taxed on this house: <em>" + A + r"</em>$", "इस मकान पर कुछ कर योग्य नहीं: <em>$1</em>"),
+    (r"^Add your salary or other income to see the tax it adds\. The house shows (a loss of " + A + r"|income of " + A + r") after the 30% deduction and interest\.$",
+     "यह कितना कर जोड़ता है, यह देखने के लिए अपना वेतन या दूसरी आय डालें। 30% की कटौती और ब्याज के बाद मकान से $1 है।"),
+    (r"^a loss of " + A + r"$", "$1 का घाटा"),
+    (r"^income of " + A + r"$", "$1 की आय"),
+    (r"^(It (?:cuts|doesn’t lower|adds) .+?\.) (In the new regime the loss .+?\.|You pay .+)$", "$1 $2"),
+    (r"^(In the new regime the loss can’t reduce your other income, so your tax there is unchanged\.) (You pay .+)$", "$1 $2"),
+    (r"^It cuts your tax in the old regime by " + A + r", as up to ₹2 lakh of the loss comes off your other income\.$",
+     "पुरानी व्यवस्था में यह आपका कर $1 घटाता है, क्योंकि घाटे का ₹2 लाख तक आपकी दूसरी आय से घटता है।"),
+    (r"^It doesn’t lower your tax in the old regime, which is " + A + r" with or without the loss\.$",
+     "पुरानी व्यवस्था में यह आपका कर नहीं घटाता, जो घाटे के साथ या बिना $1 है।"),
+    (r"^It adds " + A + r" to your tax in the old regime and " + A + r" in the new\.$", "यह पुरानी व्यवस्था में आपके कर में $1 और नई में $2 जोड़ता है।"),
+    (r"^You pay " + A + r" in all in the (old|new) regime((?:, " + A + r" less than in the other)?)\.$", "$2 व्यवस्था में आप कुल $1 भरते हैं$3।"),
+    (r"^, " + A + r" less than in the other$", ", दूसरी से $1 कम"),
+    (r"^(<b>(?:A loss of|Vacancy relief|The annual value is the higher).+?) (<b>Your tenant should cut tax\.</b>.+)$", "$1 $2"),
+    (r"^<b>A loss of " + A + r"\.</b> Old regime: " + A + r" comes off your other income this year((?: and " + A
+     + r" carries forward for 8 years, against house property income only)?)\. New regime: none of it can reduce your other income, and the Act treats it as used up, so plan on carrying nothing forward\.$",
+     "<b>$1 का घाटा।</b> पुरानी व्यवस्था: इस साल $2 आपकी दूसरी आय से घटता है$3। नई व्यवस्था: इसका कुछ भी आपकी दूसरी आय नहीं घटा सकता, और अधिनियम इसे ख़त्म मानता है, "
+     "इसलिए कुछ भी आगे न मानकर चलें।"),
+    (r"^ and " + A + r" carries forward for 8 years, against house property income only$", " और $1 8 साल आगे जाता है, सिर्फ़ मकान की संपत्ति की आय से घटने के लिए"),
+    (r"^and " + A + r" carries forward for 8 years, against house property income only$", " और $1 8 साल आगे जाता है, सिर्फ़ मकान की संपत्ति की आय से घटने के लिए"),
+    (r"^A loss of " + A + r"\.$", "$1 का घाटा।"),
+    (r"^<b>Vacancy relief\.</b> The home stood empty for ([\d.]+) months and the rent fell below what it could fetch, so the annual value is the "
+     + A + r" you received, not the " + A + r" it could earn\.$",
+     "<b>ख़ाली रहने की राहत।</b> घर $1 महीने ख़ाली रहा और किराया उससे कम रहा जितना मिल सकता था, इसलिए सालाना मूल्य आपको मिला $2 है, न कि $3 जो यह कमा सकता था।"),
+    (r"^<b>The annual value is the higher figure\.</b> The home could fetch " + A + r", more than the " + A
+     + r" you got, and vacancy relief applies only if the home was empty for part of the year\.$",
+     "<b>सालाना मूल्य बड़ा आँकड़ा है।</b> घर $1 ला सकता था, आपको मिले $2 से ज़्यादा, और ख़ाली रहने की राहत तभी मिलती है जब घर साल के कुछ हिस्से ख़ाली रहा हो।"),
+    (r"^<b>Your tenant should cut tax\.</b> Rent above ₹50,000 a month: about " + A + r" at (10%|2%), which you claim as credit in your return\.$",
+     "<b>आपके किरायेदार को कर काटना चाहिए।</b> महीने में ₹50,000 से ज़्यादा किराया: $2 पर लगभग $1, जिसका क्रेडिट आप अपने रिटर्न में लेते हैं।"),
+    (r"^Rent above ₹50,000 a month: about " + A + r" at (10%|2%), which you claim as credit in your return\.$",
+     "महीने में ₹50,000 से ज़्यादा किराया: $2 पर लगभग $1, जिसका क्रेडिट आप अपने रिटर्न में लेते हैं।"),
+    (r"^Less pre-construction interest, part (\d) of 5$", "घटा: निर्माण से पहले का ब्याज, 5 में से भाग $1"),
+    (r"^" + A + r" × ([\d.]+) months$", "$1 × $2 महीने"),
+    (r"^([\d.]+%) of the annual value$", "सालाना मूल्य का $1"),
+    (r"^" + A + r" × (10%|2%); the rent is more than ₹50,000 a month$", "$1 × $2; किराया महीने में ₹50,000 से ज़्यादा है"),
+    (r"^My income from a let-out house this year is " + A + r" after the 30% deduction and interest\.$",
+     "30% की कटौती और ब्याज के बाद इस साल किराये के मकान से मेरी आय $1 है।"),
+]

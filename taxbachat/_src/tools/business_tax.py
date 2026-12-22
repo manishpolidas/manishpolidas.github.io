@@ -3,7 +3,7 @@ Scripts: static/t/biz-common.js (shared helpers) and one biz-*.js per calculator
 
 VERIFIED = "2026-12-17"
 
-from data.business import ITR4_OR_3
+from data.business import ITR4_FAQ, ITR4_OR_3
 
 AUDIT_FORMS = ("Form 26 replaces Forms 3CA/3CB/3CD for tax year 2026-27 (audit report due 30 September 2027); for 2025-26 (AY 2026-27) the old forms applied, due 30 September 2026.")
 
@@ -125,7 +125,7 @@ def tools(ui):
                             "tax is paid in one go by 15 March: 15 March 2027 for 2026-27 has passed, and for 2027-28 it "
                             "is 15 March 2028.")
                  + " Goods vehicle owners pay in the usual four instalments."),
-                ("File the simple return", "For presumptive income the return is " + ITR4_OR_3 + " (Note 1 of the e-filing portal’s business and profession page, AY 2026-27). The forms for tax year 2026-27 are due to be notified in "
+                ("File the simple return", "For presumptive income the return is " + ITR4_OR_3 + " (Note 1 of the e-filing portal’s business and profession page and its ITR-4 FAQ, AY 2026-27). The forms for tax year 2026-27 are due to be notified in "
                  "2027. A return without a tax audit is due by 31 August 2027."),
             ])),
             ("The three schemes side by side", "<p>The Income-tax Act, 2025 put the three old sections into one, "
@@ -189,7 +189,7 @@ def tools(ui):
                  "expenses and GST."),
             ])),
         ],
-        sources=[S_58, S_58B, S_583, S_63, S_FB2, S_FAQ, S_EFILE],
+        sources=[S_58, S_58B, S_583, S_63, S_FB2, S_FAQ, S_EFILE, ITR4_FAQ],
         verified=VERIFIED,
     )
 
@@ -444,7 +444,7 @@ def tools(ui):
                  "actually earn, so with low costs it usually costs less; you may declare more if you choose."),
             ])),
         ],
-        sources=[S_58, S_58B, S_583, S_63, S_FB2, S_FAQ, S_EFILE],
+        sources=[S_58, S_58B, S_583, S_63, S_FB2, S_FAQ, S_EFILE, ITR4_FAQ],
         verified=VERIFIED,
     )
 

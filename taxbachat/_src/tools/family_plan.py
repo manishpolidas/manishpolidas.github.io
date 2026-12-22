@@ -304,7 +304,7 @@ def _huf(ui):
         assume="It treats the HUF as a resident with no capital gains or business income, and the karta as a resident under 60. An HUF gets no rebate under section 156 and no standard deduction.",
         sections=[
             ("How an HUF is taxed", ui.steps([
-                ("It is a taxpayer of its own", "The Income-tax Act, 2025 treats an HUF as a person. It has its own PAN, its own return (ITR-2 or ITR-3 if it has no business, with the form shown on the e-filing portal) and its own slabs."),
+                ("It is a taxpayer of its own", "The Income-tax Act, 2025 treats an HUF as a person. It has its own PAN, its own return (ITR-2 if it has no business income; ITR-3 if it has, or ITR-4 for presumptive business income; the forms are on the e-filing portal) and its own slabs."),
                 ("Two regimes", "The new regime is the default (section 202) and an HUF may opt out. The new regime has no deductions; the old has 80C and 80D, with a ₹2.5 lakh basic exemption, and no age-based higher exemption."),
                 ("No rebate", "The rebate that makes tax nil up to ₹12 lakh (section 156) is for resident individuals only. An HUF pays tax above its basic exemption."),
                 ("Compared with the karta", "Income that would otherwise sit in the karta’s return is taxed at the karta’s top rate. The HUF’s exemption and lower slabs make the difference.")])),

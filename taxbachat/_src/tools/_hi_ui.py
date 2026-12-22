@@ -15,7 +15,7 @@ import re
 
 import config as C
 
-# The calculators (four more are added in the blocks at the end of this file), and the English slug each page mirrors (the old-vs-new page is built by build.py).
+# The calculators (seven more are added in the blocks at the end of this file), and the English slug each page mirrors (the old-vs-new page is built by build.py).
 SLUGS = ["old-vs-new", "income-tax-calculator", "hra-calculator", "in-hand-salary-calculator", "march-tax-saver",
          "advance-tax-calculator"]
 LANG_NAME = "हिन्दी"
@@ -1463,4 +1463,392 @@ P[:0] = [
     (r"^Sukanya: enter the full years since the account was opened, from 0 to (\d+)\.$", "सुकन्या: खाता खुलने के बाद के पूरे साल डालें, 0 से $1 तक।"),
     (r"^Sukanya: enter the full years since the account was opened\. A missed year can be put right only within (\d+) years of opening\.$",
      "सुकन्या: खाता खुलने के बाद के पूरे साल डालें। छूटा साल खाता खुलने के $1 साल के भीतर ही ठीक हो सकता है।"),
+]
+
+
+# ==== round 2026-12-22 (3): Hindi pages for the presumptive tax, senior citizen tax and home loan tax calculators ====
+# (calc_hi.py PAGES; scripts static/t/biz-presumptive.js with t/biz-common.js, t/care-senior.js with t/care-common.js,
+# and t/allow-home.js with t/allow-common.js)
+SLUGS += ["presumptive-tax-calculator", "senior-citizen-tax-calculator", "home-loan-tax-calculator"]
+_RS = r"(₹[\d.]+ (?:lakh|crore))"
+_HL = "पुरानी व्यवस्था में "
+W.update({
+    # presumptive: pieces of the result sentences
+    "a presumptive profit": "माने गए मुनाफ़े", "your actual profit": "आपके असली मुनाफ़े",
+    "not change your tax": "आपका कर नहीं बदलेगा", "5% or less": "5% या कम", "more than 5%": "5% से ज़्यादा",
+    "business": "कारोबार", "profession": "पेशे", "goods vehicles": "माल गाड़ियों", ", salary": ", वेतन", ", other income": ", दूसरी आय",
+    # senior citizens
+    ", SCSS interest included": ", SCSS के ब्याज समेत", "60 to 79": "60 से 79", "80 or older": "80 या ज़्यादा",
+    # home loan
+    " because the loan is for repairs or the home was finished more than five years after the year you borrowed":
+        ", क्योंकि ऋण मरम्मत के लिए है या घर ऋण वाले साल के पाँच साल से ज़्यादा बाद पूरा हुआ",
+    ", after 80EE or 80EEA": ", 80EE या 80EEA के बाद", ", inside the same cap": ", उसी सीमा के भीतर",
+})
+E.update({
+    # shared by the three pages
+    "Tax with cess": "उपकर (cess) समेत कर", "new regime": "नई व्यवस्था", "old regime": "पुरानी व्यवस्था",
+    "Step": "क़दम", "How": "कैसे", "Share": "हिस्सा", "All of it": "पूरा", "Advance tax": "अग्रिम कर",
+    # presumptive-tax-calculator: the form (tools/business_tax.py)
+    "Your work": "आपका काम", "What you do": "आप क्या करते हैं",
+    "Profession: doctors, lawyers, engineers, architects, accountants, technical consultants, interior decorators, IT professionals, film artists, company secretaries":
+        "पेशा: डॉक्टर, वकील, इंजीनियर, आर्किटेक्ट, अकाउंटेंट, तकनीकी सलाहकार, इंटीरियर डेकोरेटर, IT पेशेवर, फ़िल्म कलाकार, कंपनी सचिव",
+    "Business": "कारोबार", "Profession": "पेशा", "Vehicles": "माल गाड़ियाँ",
+    "Receipts for tax year 2026-27": "कर वर्ष 2026-27 की प्राप्तियाँ",
+    "Received by bank, UPI or card": "बैंक, UPI या कार्ड से मिला",
+    "Bank transfers, UPI, cards and account-payee cheques, received in the year or by the return’s due date":
+        "बैंक ट्रांसफ़र, UPI, कार्ड और अकाउंट-पेयी चेक, जो साल में या रिटर्न की अंतिम तारीख़ तक मिले",
+    "Received in cash": "नक़द मिला",
+    "Cash, and cheques or drafts that aren’t account payee": "नक़द, और ऐसे चेक या ड्राफ़्ट जो अकाउंट-पेयी नहीं हैं",
+    "Your goods vehicles": "आपकी माल गाड़ियाँ",
+    "Trucks, tempos and other goods carriages you own, hire out or lease. Not taxis or buses.":
+        "ट्रक, टेम्पो और दूसरी माल गाड़ियाँ जो आपकी हैं, या जिन्हें आप किराये या लीज़ पर देते हैं। टैक्सी या बसें नहीं।",
+    "Vehicle": "गाड़ी", "Type": "किस्म", "Weight": "वज़न", "Profit taken": "माना गया मुनाफ़ा",
+    "Gross vehicle weight on the registration certificate": "पंजीकरण प्रमाणपत्र (RC) पर लिखा कुल वाहन वज़न",
+    "Over 12,000 kg": "12,000 किलो से ज़्यादा", "12,000 kg or less": "12,000 किलो या कम",
+    "Gross vehicle weight in tonnes": "कुल वाहन वज़न, टन में",
+    "Heavy vehicles only, for example 16.2": "सिर्फ़ भारी गाड़ियों के लिए, जैसे 16.2",
+    "Months you owned it in 2026-27": "2026-27 में कितने महीने यह आपकी रही",
+    "A part of a month counts as a whole month": "महीने का कुछ हिस्सा भी पूरा महीना गिना जाता है",
+    "Add a vehicle": "गाड़ी जोड़ें",
+    "Your actual profit": "आपका असली मुनाफ़ा",
+    "Profit from your books, if you keep them": "आपकी खाते-बही से मुनाफ़ा, अगर आप रखते हैं",
+    "Receipts less real business expenses. A loss is a negative number. Leave blank if you don’t know":
+        "प्राप्तियाँ घटा असली कारोबारी ख़र्च। घाटा माइनस में डालें। न पता हो तो खाली छोड़ें",
+    "Your other income, deductions and tax paid": "आपकी दूसरी आय, कटौतियाँ और भरा हुआ कर",
+    "Salary for the year": "साल का वेतन",
+    "Gross salary, before the standard deduction": "कुल वेतन, मानक कटौती से पहले",
+    "Interest, rent after its 30% deduction, and the rest": "ब्याज, 30% कटौती के बाद किराया, और बाक़ी",
+    "Deductions, old regime only": "कटौतियाँ, सिर्फ़ पुरानी व्यवस्था",
+    "80C, 80D and the rest": "80C, 80D और बाक़ी",
+    "TDS and advance tax already paid": "पहले ही भरा TDS और अग्रिम कर",
+    "From your AIS or Form 26AS": "अपने AIS या Form 26AS से",
+    "Do you need a tax audit?": "क्या आपको कर ऑडिट (tax audit) चाहिए?",
+    # presumptive-tax-calculator: results (static/t/biz-presumptive.js, t/biz-common.js)
+    "Add each goods vehicle: its type, its weight and the months you owned it in 2026-27.":
+        "हर माल गाड़ी जोड़ें: उसकी किस्म, उसका वज़न और 2026-27 में कितने महीने वह आपकी रही।",
+    "Enter your turnover for 2026-27: what came in by bank, UPI or card, and in cash.":
+        "2026-27 का अपना टर्नओवर डालें: बैंक, UPI या कार्ड से कितना आया, और नक़द कितना।",
+    "Enter your fees for 2026-27: what came in by bank, UPI or card, and in cash.":
+        "2026-27 की अपनी फ़ीस डालें: बैंक, UPI या कार्ड से कितनी आई, और नक़द कितनी।",
+    "Presumptive profit": "माना गया मुनाफ़ा", "No turnover limit for goods vehicles": "माल गाड़ियों के लिए टर्नओवर की कोई सीमा नहीं",
+    "Up to 12 tonnes": "12 टन तक", "Up to 10 vehicles at any time.": "किसी भी समय 10 गाड़ियों तक।",
+    "Not a heavy vehicle.": "भारी गाड़ी नहीं।",
+    "A vehicle of 12 tonnes or less gross weight is taken at ₹7,500 a month, so that is what is used.":
+        "12 टन या कम कुल वज़न वाली गाड़ी हर महीने ₹7,500 पर मानी जाती है, इसलिए वही लिया गया है।",
+    "A year has 12 months, so months above 12 are left out.": "साल में 12 महीने होते हैं, इसलिए 12 से ऊपर के महीने छोड़ दिए गए हैं।",
+    "Turnover": "टर्नओवर", "Gross receipts": "कुल प्राप्तियाँ",
+    "6% of what came in by bank, UPI or card": "बैंक, UPI या कार्ड से आई रकम का 6%",
+    "8% of what came in cash": "नक़द आई रकम का 8%", "The two added together": "दोनों का जोड़",
+    "Presumptive tax isn’t open to you": "अनुमानित कर (presumptive tax) आपके लिए उपलब्ध नहीं",
+    "The schemes for a business or profession are for residents only; non-residents pay tax on actual profit from books.":
+        "कारोबार या पेशे की योजनाएँ सिर्फ़ निवासियों के लिए हैं; अनिवासी खाते-बही के असली मुनाफ़े पर कर भरते हैं।",
+    "Keep books instead.": "इसके बजाय खाते-बही रखें।",
+    "Your profit is what your accounts show. Check with a CA whether you also need a tax audit.":
+        "आपका मुनाफ़ा वही है जो आपके खाते दिखाते हैं। किसी CA से पूछें कि क्या आपको कर ऑडिट (tax audit) भी चाहिए।",
+    "Your profit is what your accounts show. A tax audit is needed if your turnover is over ₹1 crore, or ₹10 crore when cash receipts and payments are each 5% or less: check with the tax audit checker.":
+        "आपका मुनाफ़ा वही है जो आपके खाते दिखाते हैं। टर्नओवर ₹1 करोड़ से ज़्यादा हो तो कर ऑडिट (tax audit) ज़रूरी है, या ₹10 करोड़ से ज़्यादा, "
+        "अगर नक़द प्राप्तियाँ और नक़द भुगतान दोनों 5% या कम हों: कर ऑडिट जाँच से देखें।",
+    "Your profit is what your accounts show, and with receipts over ₹50 lakh you need a tax audit.":
+        "आपका मुनाफ़ा वही है जो आपके खाते दिखाते हैं, और ₹50 लाख से ज़्यादा प्राप्तियों पर कर ऑडिट (tax audit) ज़रूरी है।",
+    "Enter your actual profit to see the tax on it.": "उस पर कर देखने के लिए अपना असली मुनाफ़ा डालें।",
+    "TDS and advance tax paid": "भरा हुआ TDS और अग्रिम कर", "Advance tax still to pay": "अभी भरना बाक़ी अग्रिम कर",
+    "Tax still to pay, no advance tax needed": "भरना बाक़ी कर, अग्रिम कर की ज़रूरत नहीं",
+    "Less TDS and advance tax paid": "घटा: भरा हुआ TDS और अग्रिम कर",
+    "Advance tax to pay": "भरने वाला अग्रिम कर", "Left to pay with your return": "रिटर्न के साथ भरना बाक़ी",
+    "Was due by 15 March 2027 on presumptive tax; a shortfall can cost interest": "अनुमानित कर पर यह 15 मार्च 2027 तक देय था; कमी पर ब्याज लग सकता है",
+    "All by 15 March 2027 on presumptive tax": "अनुमानित कर पर पूरा 15 मार्च 2027 तक",
+    "15%, 45%, 75% and 100% by 15 June, September, December and March": "15 जून, सितंबर, दिसंबर और मार्च तक 15%, 45%, 75% और 100%",
+    "Under ₹10,000, so no advance tax": "₹10,000 से कम, इसलिए अग्रिम कर नहीं",
+    "TDS is more than the tax": "TDS कर से ज़्यादा है",
+    "The old regime costs less.": "पुरानी व्यवस्था सस्ती है।",
+    "With business income you are in the new regime unless you choose the old regime in a return filed by its due date (Form 10-IEA under the old rules; the choice is now made in the return itself), and you can come back to the new regime only once.":
+        "कारोबार की आय के साथ आप नई व्यवस्था में रहते हैं, जब तक अंतिम तारीख़ तक भरे रिटर्न में पुरानी व्यवस्था न चुनें (पुराने नियमों में Form 10-IEA; "
+        "अब यह चुनाव रिटर्न में ही होता है), और नई व्यवस्था में आप सिर्फ़ एक बार लौट सकते हैं।",
+    "Advance tax paid late costs 1% interest; after 31 March it runs at 1% a month until you pay.":
+        "देर से भरे अग्रिम कर पर 1% ब्याज लगता है; 31 मार्च के बाद भुगतान होने तक हर महीने 1% लगता है।",
+    # senior-citizen-tax-calculator: the form (tools/family_care.py)
+    "About you": "आपके बारे में", "60 to 79, or 80 and over": "60 से 79, या 80 और ऊपर",
+    "Only residents get the higher old-regime limit and 80TTB": "पुरानी व्यवस्था की ऊँची सीमा और 80TTB सिर्फ़ निवासियों को मिलते हैं",
+    "Your income for the year": "साल की आपकी आय",
+    "Pension from a former employer": "पुराने नियोक्ता से पेंशन",
+    "Taxed as salary; the standard deduction comes off": "वेतन की तरह कर योग्य; मानक कटौती घटती है",
+    "Interest on bank, co-operative bank and post office deposits": "बैंक, सहकारी बैंक और डाकघर जमा पर ब्याज",
+    "Savings, fixed and recurring deposits": "बचत खाता, सावधि (FD) और आवर्ती (RD) जमा",
+    "Senior Citizens Savings Scheme interest": "वरिष्ठ नागरिक बचत योजना (SCSS) का ब्याज",
+    "Taxable; counts for 80TTB with your deposit interest": "कर योग्य; आपके जमा के ब्याज के साथ 80TTB में गिना जाता है",
+    "Annuity and other income": "वार्षिकी (annuity) और दूसरी आय",
+    "Annuity from an insurer, dividends and the like": "बीमा कंपनी से वार्षिकी, लाभांश (dividend) वग़ैरह",
+    "Rent received a year": "साल में मिला किराया", "30% comes off automatically": "30% अपने-आप घट जाता है",
+    "Deductions and other facts": "कटौतियाँ और दूसरी बातें", "80C, 80D, 80DDB and the like": "80C, 80D, 80DDB वग़ैरह",
+    "I have business or professional income": "मेरी कारोबार या पेशे की आय है",
+    "No advance tax exemption then": "तब अग्रिम कर से छूट नहीं मिलती",
+    "My pension and interest are all with the one bank that pays my pension": "मेरी पेंशन और सारा ब्याज उसी एक बैंक में है जो मेरी पेंशन देता है",
+    "For the 75-and-over no-return rule": "75 और ऊपर की उम्र में रिटर्न न भरने के नियम के लिए",
+    "Can you file Form 15H?": "क्या आप Form 15H दे सकते हैं?",
+    "Senior Citizens Savings Scheme": "वरिष्ठ नागरिक बचत योजना (SCSS)",
+    "Health insurance deduction (80D)": "स्वास्थ्य बीमा कटौती (80D)",
+    # senior-citizen-tax-calculator: results (static/t/care-senior.js)
+    "Enter your pension, interest or rent for the year.": "साल की अपनी पेंशन, ब्याज या किराया डालें।",
+    "Enter your age on 31 March 2027. The old regime’s higher tax-free limit starts at 60 and again at 80.":
+        "31 मार्च 2027 को अपनी उम्र डालें। पुरानी व्यवस्था की ऊँची कर-मुक्त सीमा 60 पर शुरू होती है और 80 पर फिर बढ़ती है।",
+    "This calculator is for people who are 60 or older at any time in the year. Use the income tax calculator for younger taxpayers.":
+        "यह कैलकुलेटर उनके लिए है जो साल में किसी भी समय 60 या ज़्यादा उम्र के हैं। कम उम्र के करदाता आयकर कैलकुलेटर इस्तेमाल करें।",
+    "Check the age: it should be your age in years.": "उम्र जाँचें: यह सालों में आपकी उम्र होनी चाहिए।",
+    "Both regimes give the same tax.": "दोनों व्यवस्थाओं में कर बराबर है।",
+    "Non-resident.": "अनिवासी।",
+    "There is no higher tax-free limit, no 80TTB and no rebate for a non-resident, so the old regime starts at ₹2.5 lakh.":
+        "अनिवासी के लिए न ऊँची कर-मुक्त सीमा है, न 80TTB, न छूट (rebate), इसलिए पुरानी व्यवस्था में कर ₹2.5 लाख से ऊपर की आय पर शुरू होता है।",
+    "80TTB.": "80TTB।", "TDS.": "TDS।", "Form 121.": "Form 121।",
+    "Your tax for the year is nil, so you can give each bank a Form 121 declaration (the old Form 15H) to stop TDS on your interest.":
+        "साल का आपका कर शून्य है, इसलिए ब्याज पर TDS रोकने के लिए आप हर बैंक को Form 121 घोषणा (पुराना Form 15H) दे सकते हैं।",
+    "No advance tax.": "अग्रिम कर नहीं।",
+    "You are a resident aged 60 or more with no business income, so you can pay what you owe in one go before filing.":
+        "आप 60 या ज़्यादा उम्र के निवासी हैं और आपकी कोई कारोबारी आय नहीं है, इसलिए बकाया कर रिटर्न भरने से पहले एक बार में भर सकते हैं।",
+    "Advance tax applies.": "अग्रिम कर लागू है।",
+    "With business or professional income the senior exemption is lost, so pay tax in instalments if the tax left after TDS is ₹10,000 or more.":
+        "कारोबार या पेशे की आय होने पर वरिष्ठ नागरिकों वाली छूट नहीं मिलती, इसलिए TDS के बाद बचा कर ₹10,000 या ज़्यादा हो तो किस्तों में कर भरें।",
+    "As a non-resident, pay tax in instalments if the tax left after TDS is ₹10,000 or more.":
+        "अनिवासी होने के कारण, TDS के बाद बचा कर ₹10,000 या ज़्यादा हो तो किस्तों में कर भरें।",
+    "You may not need to file a return.": "शायद आपको रिटर्न भरने की ज़रूरत नहीं।",
+    "At 75 or more, with only pension and interest and all of it with the one bank that pays your pension, you can give that bank Form 125 (it replaced Form 12BBA) and it deducts your tax. You still have to file if you want a refund of excess tax or have other income.":
+        "75 या ज़्यादा उम्र में, अगर सिर्फ़ पेंशन और ब्याज है और सब उसी एक बैंक में है जो आपकी पेंशन देता है, तो आप उस बैंक को Form 125 (इसने Form 12BBA की जगह ली है) "
+        "दे सकते हैं और बैंक आपका कर काट लेता है। ज़्यादा कटे कर का रिफंड चाहिए या दूसरी आय है, तो फिर भी रिटर्न भरना होगा।",
+    "The no-return rule for age 75 and over does not apply yet.": "75 और ऊपर की उम्र में रिटर्न न भरने का नियम अभी लागू नहीं होता।",
+    "It needs pension and interest only, with the interest from the same bank that pays your pension, and no other income such as rent, SCSS or annuity.":
+        "इसके लिए सिर्फ़ पेंशन और ब्याज होना चाहिए, ब्याज उसी बैंक से जो आपकी पेंशन देता है, और किराया, SCSS या वार्षिकी जैसी कोई दूसरी आय नहीं।",
+    "It needs pension and interest only, with the interest from the same bank that pays your pension, and no other income such as rent, SCSS or annuity. Tick the box if your pension and interest are with one bank.":
+        "इसके लिए सिर्फ़ पेंशन और ब्याज होना चाहिए, ब्याज उसी बैंक से जो आपकी पेंशन देता है, और किराया, SCSS या वार्षिकी जैसी कोई दूसरी आय नहीं। "
+        "अगर आपकी पेंशन और ब्याज एक ही बैंक में हैं तो बॉक्स पर निशान लगाएँ।",
+    "Taxed as salary": "वेतन की तरह कर योग्य", "Standard deduction on it": "उस पर मानक कटौती",
+    "Bank, co-operative and post office deposit interest": "बैंक, सहकारी बैंक और डाकघर जमा का ब्याज",
+    "SCSS interest": "SCSS का ब्याज", "No standard deduction": "कोई मानक कटौती नहीं",
+    "Rent after the 30% deduction": "30% कटौती के बाद किराया",
+    "New regime: income taxed at slab rates": "नई व्यवस्था: स्लैब दरों पर कर वाली आय",
+    "New regime: tax with cess": "नई व्यवस्था: उपकर (cess) समेत कर",
+    "Old regime: income before deductions": "पुरानी व्यवस्था: कटौतियों से पहले आय",
+    "Less 80TTB": "घटा: 80TTB", "Less other old-regime deductions": "घटा: पुरानी व्यवस्था की दूसरी कटौतियाँ",
+    "80C, 80D and the like": "80C, 80D वग़ैरह",
+    "Old regime: income taxed at slab rates": "पुरानी व्यवस्था: स्लैब दरों पर कर वाली आय",
+    "Old regime: tax with cess": "पुरानी व्यवस्था: उपकर (cess) समेत कर", "The cheaper regime": "सस्ती व्यवस्था",
+    "Interest is taxable whether or not TDS was deducted; check your Form 26AS and AIS. Rent is shown after the 30% deduction with no municipal tax; add a deduction for interest on a house loan under old-regime deductions.":
+        "ब्याज पर कर लगता है, चाहे TDS कटा हो या नहीं; अपना Form 26AS और AIS जाँचें। किराया 30% कटौती के बाद दिखाया गया है, नगरपालिका कर के बिना; "
+        "गृह ऋण के ब्याज की कटौती पुरानी व्यवस्था की कटौतियों में जोड़ें।",
+    # home-loan-tax-calculator: the form (tools/allowances.py)
+    "Your home loan": "आपका गृह ऋण", "The home": "घर",
+    "I live in it, or it’s empty": "मैं इसमें रहता हूँ, या यह ख़ाली है", "It’s let out": "यह किराये पर दिया है",
+    "Interest this year": "इस साल का ब्याज",
+    "From your lender’s certificate, for the whole loan": "ऋणदाता के प्रमाणपत्र से, पूरे ऋण का",
+    "Principal repaid this year": "इस साल चुकाया मूलधन",
+    "Your share of the loan and home, %": "ऋण और घर में आपका हिस्सा, %",
+    "For a joint loan with a co-owner; blank for 100%": "सह-मालिक के साथ संयुक्त ऋण के लिए; 100% के लिए खाली छोड़ें",
+    "Rent you receive a year": "साल में मिलने वाला किराया", "Your whole home’s rent": "पूरे घर का किराया",
+    "Property tax you pay a year": "साल में भरा संपत्ति कर",
+    "The loan was to": "ऋण किसलिए लिया", "Buy or build": "ख़रीदने या बनाने के लिए", "Repair or renovate": "मरम्मत या नवीनीकरण के लिए",
+    "Bought under construction, first-home deductions, stamp duty": "निर्माणाधीन ख़रीद, पहले घर की कटौतियाँ, स्टांप शुल्क",
+    "When you got possession": "क़ब्ज़ा कब मिला", "Or when building was completed": "या निर्माण कब पूरा हुआ",
+    "Before April 2022, or none": "अप्रैल 2022 से पहले, या कोई नहीं", "2026-27, this year": "2026-27, यह साल",
+    "Not finished yet": "अभी पूरा नहीं हुआ",
+    "Interest paid before that year, in total": "उस साल से पहले भरा ब्याज, कुल",
+    "Before possession; it comes off in five parts": "क़ब्ज़े से पहले का; यह पाँच हिस्सों में घटता है",
+    "Finished more than five years after the year you borrowed": "ऋण वाले साल के पाँच साल से ज़्यादा बाद पूरा हुआ",
+    "The limit for a home you live in drops to ₹30,000": "अपने रहने वाले घर की सीमा घटकर ₹30,000 हो जाती है",
+    "Extra deduction for a first home": "पहले घर के लिए अतिरिक्त कटौती",
+    "Only if the loan and home meet its conditions": "सिर्फ़ तब जब ऋण और घर इसकी शर्तें पूरी करें",
+    "No, or not sure": "नहीं, या पक्का नहीं",
+    "80EE: loan sanctioned in 2016-17": "80EE: ऋण 2016-17 में मंज़ूर हुआ",
+    "80EEA: loan sanctioned April 2019 to March 2022": "80EEA: ऋण अप्रैल 2019 से मार्च 2022 के बीच मंज़ूर हुआ",
+    "Stamp duty and registration paid this year": "इस साल भरा स्टांप शुल्क और रजिस्ट्रेशन",
+    "For 80C, in the year you bought": "80C के लिए, ख़रीद वाले साल में",
+    "Tax-free HRA you claim": "आपका माँगा कर-मुक्त HRA",
+    "Old regime only; work it out with the HRA calculator": "सिर्फ़ पुरानी व्यवस्था; HRA कैलकुलेटर से निकालें",
+    "Interest and the like": "ब्याज वग़ैरह", "Your other old-regime deductions": "पुरानी व्यवस्था की आपकी दूसरी कटौतियाँ",
+    "Your own EPF a year": "साल में आपका अपना EPF",
+    "It shares the ₹1.5 lakh 80C limit with the principal": "यह मूलधन के साथ 80C की ₹1.5 लाख की सीमा साझा करता है",
+    "Other 80C: PPF, ELSS, insurance, school fees": "दूसरा 80C: PPF, ELSS, बीमा, स्कूल फ़ीस",
+    "Other deductions: 80D, NPS and the like": "दूसरी कटौतियाँ: 80D, NPS वग़ैरह",
+    "Prepay the loan or not?": "ऋण पहले चुकाएँ या नहीं?",
+    # home-loan-tax-calculator: results (static/t/allow-home.js)
+    "Your share should be more than 0% and at most 100%.": "आपका हिस्सा 0% से ज़्यादा और ज़्यादा से ज़्यादा 100% होना चाहिए।",
+    "Enter the interest and principal you pay this year, from your lender’s certificate.":
+        "अपने ऋणदाता के प्रमाणपत्र से इस साल भरा ब्याज और मूलधन डालें।",
+    "The property tax is more than the rent. Check the two figures.": "संपत्ति कर किराये से ज़्यादा है। दोनों आँकड़े जाँचें।",
+    "Nothing to deduct until the home is finished: <em>₹0</em>": "घर पूरा होने तक घटाने को कुछ नहीं: <em>₹0</em>",
+    "Nothing to deduct until the home is finished: ₹0": "घर पूरा होने तक घटाने को कुछ नहीं: ₹0",
+    "Interest you pay before possession is deducted in five equal parts from the year the home is completed, and this calculator counts principal for 80C only from then.":
+        "क़ब्ज़े से पहले भरा ब्याज घर पूरा होने वाले साल से पाँच बराबर हिस्सों में घटता है, और यह कैलकुलेटर 80C के लिए मूलधन भी तभी से गिनता है।",
+    "Add your salary or other income to see what that saves in tax, and which regime is cheaper.":
+        "इससे कितना कर बचता है और कौन सी व्यवस्था सस्ती है, यह देखने के लिए अपना वेतन या दूसरी आय डालें।",
+    "Keep every interest certificate.": "ब्याज का हर प्रमाणपत्र सँभालकर रखें।",
+    "Add up the interest paid until 31 March before the year of completion; one fifth of it comes off each year for five years from then.":
+        "घर पूरा होने वाले साल से पहले के 31 मार्च तक भरा ब्याज जोड़ें; उस साल से पाँच साल तक हर साल इसका पाँचवाँ हिस्सा घटता है।",
+    "The new regime can’t use the loss.": "नई व्यवस्था घाटे का इस्तेमाल नहीं कर सकती।",
+    "The new regime is still cheaper.": "नई व्यवस्था फिर भी सस्ती है।",
+    "You claim HRA too: that works only if you live in the rented home, for example because the home you own is in another city or still being built.":
+        "आप HRA भी माँगते हैं: यह तभी चलता है जब आप किराये के घर में रहते हों, जैसे इसलिए कि आपका अपना घर दूसरे शहर में है या अभी बन रहा है।",
+    "Your share of the interest": "ब्याज में आपका हिस्सा", "Rent after property tax": "संपत्ति कर के बाद किराया",
+    "Less 30% for repairs": "घटा: मरम्मत के लिए 30%", "Interest deducted, old regime": "घटाया गया ब्याज, पुरानी व्यवस्था",
+    "Interest above the limit": "सीमा से ऊपर का ब्याज", "Principal and stamp duty in 80C": "80C में मूलधन और स्टांप शुल्क",
+    "Income or loss from the house": "मकान से आय या घाटा", "Loss carried forward, old regime": "आगे ले जाया गया घाटा, पुरानी व्यवस्था",
+    "Loss lost in the new regime": "नई व्यवस्था में बेकार गया घाटा", "Old regime tax": "पुरानी व्यवस्था का कर",
+    "Your co-owner’s share: interest": "सह-मालिक का हिस्सा: ब्याज", "Your co-owner’s share: principal": "सह-मालिक का हिस्सा: मूलधन",
+    "Your share": "आपका हिस्सा", "Rent less property tax": "किराया घटा संपत्ति कर",
+    "Less 30% standard deduction": "घटा: 30% मानक कटौती", "Whatever you spend on repairs": "मरम्मत पर आप जो भी ख़र्च करें",
+    "Less interest": "घटा: ब्याज", "In full, in both regimes": "पूरा, दोनों व्यवस्थाओं में", "Interest": "ब्याज",
+    "Pre-construction interest": "निर्माण से पहले का ब्याज", "Income from the house": "मकान से आय",
+    "Loss from the house, old regime": "मकान से घाटा, पुरानी व्यवस्था", "Negative is a loss": "माइनस का मतलब घाटा",
+    "Set off against other income, old regime": "दूसरी आय से समायोजित, पुरानी व्यवस्था",
+    "Carried forward, old regime": "आगे ले जाया गया, पुरानी व्यवस्था",
+    "Against house income for up to 8 years": "मकान की आय के सामने 8 साल तक",
+    "80C room left": "80C में बची जगह", "Principal and stamp duty used": "इस्तेमाल हुआ मूलधन और स्टांप शुल्क",
+    "Old regime tax without the loan": "ऋण के बिना पुरानी व्यवस्था का कर",
+    "New regime tax without the loan": "ऋण के बिना नई व्यवस्था का कर", "New regime tax with it": "इसके साथ नई व्यवस्था का कर",
+    "Interest comes off the rent; a loss isn’t set off": "ब्याज किराये से घटता है; घाटा समायोजित नहीं होता",
+    "Nothing for a home you live in": "अपने रहने वाले घर के लिए कुछ नहीं", "Saved": "बचत",
+    "Cheaper regime without the loan minus cheaper regime with it": "ऋण के बिना सस्ती व्यवस्था का कर घटा ऋण के साथ सस्ती व्यवस्था का कर",
+    "The old regime counts the interest on a home you live in, principal and stamp duty, and 80EE or 80EEA; the new regime counts interest only on a home you let out, against its rent.":
+        "पुरानी व्यवस्था अपने रहने वाले घर का ब्याज, मूलधन और स्टांप शुल्क, और 80EE या 80EEA गिनती है; नई व्यवस्था सिर्फ़ किराये पर दिए घर का ब्याज, उसके किराये के सामने, गिनती है।",
+    "To use the old regime you must file your return by the due date, 31 July for most salaried people.":
+        "पुरानी व्यवस्था लेने के लिए रिटर्न अंतिम तारीख़ तक भरना ज़रूरी है, जो ज़्यादातर वेतनभोगियों के लिए 31 जुलाई है।",
+    "80EE needs a loan sanctioned from 1 April 2016 to 31 March 2017, of up to ₹35 lakh, for a home worth up to ₹50 lakh, and no other home owned then.":
+        "80EE के लिए ऋण 1 अप्रैल 2016 से 31 मार्च 2017 के बीच मंज़ूर हुआ हो, ₹35 लाख तक का, ₹50 लाख तक के घर के लिए, और तब आपके पास कोई दूसरा घर न हो।",
+    "80EEA needs a loan sanctioned from 1 April 2019 to 31 March 2022, for a home with a stamp duty value up to ₹45 lakh, no other home owned then, and no claim under 80EE.":
+        "80EEA के लिए ऋण 1 अप्रैल 2019 से 31 मार्च 2022 के बीच मंज़ूर हुआ हो, ₹45 लाख तक के स्टांप शुल्क मूल्य वाले घर के लिए, तब कोई दूसरा घर न हो, और 80EE में कोई दावा न किया हो।",
+    "Interest deducted": "घटाया गया ब्याज", "Principal in 80C": "80C में मूलधन", "80EE or 80EEA": "80EE या 80EEA",
+    "Saved by the loan": "ऋण से बचत", "Loss not used": "इस्तेमाल न हुआ घाटा", "Principal": "मूलधन",
+    "Tax without the loan": "ऋण के बिना कर", "Tax with the loan": "ऋण के साथ कर",
+    "My home isn’t finished yet, so nothing is deductible this year.": "मेरा घर अभी पूरा नहीं हुआ, इसलिए इस साल कुछ घटाया नहीं जा सकता।",
+})
+P[:0] = [
+    # presumptive-tax-calculator: goods vehicles
+    (r"^Vehicle (\d+)$", "गाड़ी $1"),
+    (r"^Vehicle (\d+), heavy$", "गाड़ी $1, भारी"),
+    (r"^Vehicle (\d+), heavy, ([\d.]+) tonnes$", "गाड़ी $1, भारी, $2 टन"),
+    (r"^Vehicle (\d+), not heavy$", "गाड़ी $1, भारी नहीं"),
+    (r"^([\d.]+) tonnes$", "$1 टन"),
+    (r"^₹1,000 × ([\d.]+) tonnes × (\d+) (months?)$", "₹1,000 × $1 टन × $2 $3"),
+    (r"^₹7,500 × (\d+) (months?)$", "₹7,500 × $1 $2"),
+    (r"^Enter the months you owned vehicle (\d+) in (\d{4}-\d{2})\.$", "गाड़ी $1 $2 में कितने महीने आपकी रही, वह डालें।"),
+    (r"^Enter the gross vehicle weight of vehicle (\d+) in tonnes\.$", "गाड़ी $1 का कुल वाहन वज़न टन में डालें।"),
+    (r"^The scheme is only for those who own 10 or fewer at every point in the year\. These (\d+) vehicles are fine if you never had more than 10 together\.$",
+     "यह योजना सिर्फ़ उनके लिए है जिनके पास साल में हर समय 10 या कम गाड़ियाँ हों। ये $1 गाड़ियाँ ठीक हैं, अगर एक साथ कभी 10 से ज़्यादा नहीं रहीं।"),
+    (r"^(.+\.) (A year has 12 months, so months above 12 are left out\.)$", "$1 $2"),
+    (r"^You listed (\d+) goods vehicles\. The scheme is only for those who own 10 or fewer at any time in the year, so it isn’t open if you had more than 10 together\.$",
+     "आपने $1 माल गाड़ियाँ लिखीं। यह योजना सिर्फ़ उनके लिए है जिनके पास साल में किसी भी समय 10 या कम गाड़ियाँ हों, इसलिए एक साथ 10 से ज़्यादा रहीं तो यह उपलब्ध नहीं।"),
+    # presumptive-tax-calculator: business and profession
+    (r"^Cash is ([\d.]+%) of it, (5% or less|more than 5%), so the limit is " + _RS + r"$", "इसमें नक़द $1 है, $2, इसलिए सीमा $3 है"),
+    (r"^(\d+%) × " + A + r"$", "$1 × $2"),
+    (r"^50% of " + A + r"$", "$1 का 50%"),
+    (r"^Your turnover of (.+?) is over the " + _RS + r" limit\.$", "आपका टर्नओवर $1 है, जो $2 की सीमा से ज़्यादा है।"),
+    (r"^Your turnover of (.+?) is over the " + _RS + r" limit, which applies because more than 5% came in cash\.$",
+     "आपका टर्नओवर $1 है, जो $2 की सीमा से ज़्यादा है; यह सीमा इसलिए लागू है क्योंकि 5% से ज़्यादा रकम नक़द आई।"),
+    (r"^Your receipts of (.+?) are over the " + _RS + r" limit\.$", "आपकी प्राप्तियाँ $1 हैं, जो $2 की सीमा से ज़्यादा हैं।"),
+    (r"^Your receipts of (.+?) are over the " + _RS + r" limit, which applies because more than 5% came in cash\.$",
+     "आपकी प्राप्तियाँ $1 हैं, जो $2 की सीमा से ज़्यादा हैं; यह सीमा इसलिए लागू है क्योंकि 5% से ज़्यादा रकम नक़द आई।"),
+    (r"^Presumptive tax isn’t open to me for (\d{4}-\d{2})\.$", "$1 के लिए अनुमानित कर (presumptive tax) मेरे लिए उपलब्ध नहीं।"),
+    (r"^Your tax: <em>" + A + r"</em>$", "आपका कर: <em>$1</em>"),
+    (r"^Your tax: " + A + r"$", "आपका कर: $1"),
+    (r"^On (a presumptive profit|your actual profit) of " + A + r", in the (new|old) regime, which costs " + A + r" less than the (new|old) regime\.$",
+     "$1 $2 पर, $3 व्यवस्था में, जो $5 व्यवस्था से $4 कम है।"),
+    (r"^On (a presumptive profit|your actual profit) of " + A + r", the same in both regimes\.$", "$1 $2 पर, दोनों व्यवस्थाओं में बराबर।"),
+    (r"^On (a presumptive profit|your actual profit) of " + A + r"\. No tax in either regime\.$", "$1 $2 पर। किसी भी व्यवस्था में कर नहीं।"),
+    (r"^Tax, (new|old) regime$", "कर, $1 व्यवस्था"),
+    (r"^Tax in the (new|old) regime$", "$1 व्यवस्था में कर"),
+    (r"^Your (business|profession|goods vehicles) profit(, salary|)(, other income|) at slab rates$", "आपके $1 का मुनाफ़ा$2$3, स्लैब दरों पर"),
+    (r"^Your books show less: " + A + r"\.$", "आपके खाते कम दिखाते हैं: $1।"),
+    (r"^cut your tax by " + A + r"$", "आपका कर $1 घट जाएगा"),
+    (r"^you would have to keep books and get a tax audit, since your total income of " + A + r" is above the " + A
+     + r" basic exemption \(section 58\(3\)\)$",
+     "आपको खाते-बही रखनी होगी और कर ऑडिट (tax audit) कराना होगा, क्योंकि आपकी कुल आय $1 है, जो $2 की मूल छूट से ज़्यादा है (धारा 58(3))"),
+    (r"^you would have to keep books; no audit, since your total income stays within the " + A + r" basic exemption$",
+     "आपको खाते-बही रखनी होगी; ऑडिट नहीं, क्योंकि आपकी कुल आय $1 की मूल छूट के भीतर है"),
+    (r"^Declaring that instead of " + A + r" would (.+?), but (you would have to .+?)\. If you used the scheme in any of the last five years, you also couldn’t use it for the next five\.$",
+     "$1 की जगह यह घोषित करने से $2, पर $3। अगर आपने पिछले पाँच सालों में किसी साल यह योजना ली थी, तो अगले पाँच साल भी इसे नहीं ले सकेंगे।"),
+    (r"^Declaring that instead of " + A + r" would (.+?), but (you would have to .+?)\.$", "$1 की जगह यह घोषित करने से $2, पर $3।"),
+    (r"^Your books show more: " + A + r"\.$", "आपके खाते ज़्यादा दिखाते हैं: $1।"),
+    (r"^The scheme takes " + A + r" as your profit whatever you actually earn; you may declare more if you choose\.$",
+     "आपकी असली कमाई जो भी हो, योजना $1 को आपका मुनाफ़ा मानती है; आप चाहें तो ज़्यादा घोषित कर सकते हैं।"),
+    (r"^By (\d{1,2} " + _MON + r" \d{4}): (.+?), " + A + r"$", "$1 तक: $2, $3"),
+    (r"^By (\d{1,2} " + _MON + r" \d{4})$", "$1 तक"),
+    (r"^(\d+%) in all$", "कुल $1"),
+    (r"^by (\d{1,2} " + _MON + r" \d{4})$", "$1 तक"),
+    (r"^late: the due date has passed, and a late return is possible until (\d{1,2} " + _MON + r" \d{4}), with a fee of ₹1,000, or ₹5,000 if your income is over ₹5 lakh$",
+     "देर से: अंतिम तारीख़ बीत चुकी है, और देर से रिटर्न $1 तक भरा जा सकता है, ₹1,000 के शुल्क के साथ, या आय ₹5 लाख से ज़्यादा हो तो ₹5,000 के साथ"),
+    (r"^No books or audit needed, as long as you declare at least " + A + r"\. File ITR-4 \(Sugam\) if your total income is up to ₹50 lakh, otherwise ITR-3, (.+)\.$",
+     "खाते-बही या ऑडिट की ज़रूरत नहीं, बशर्ते आप कम से कम $1 घोषित करें। कुल आय ₹50 लाख तक हो तो ITR-4 (सुगम) भरें, वरना ITR-3, $2।"),
+    (r"^No books or audit needed\. File ITR-4 \(Sugam\) if your total income is up to ₹50 lakh, otherwise ITR-3, (.+)\.$",
+     "खाते-बही या ऑडिट की ज़रूरत नहीं। कुल आय ₹50 लाख तक हो तो ITR-4 (सुगम) भरें, वरना ITR-3, $1।"),
+    (r"^Turnover over ₹20 lakh: check whether you need GST registration with the " + _LNK + r"GST registration checker(</a>)\.$",
+     "₹20 लाख से ज़्यादा टर्नओवर: $1GST पंजीकरण जाँच$2 से देखें कि क्या आपको GST पंजीकरण चाहिए।"),
+    (r"^Turnover over ₹10 lakh: in Manipur, Mizoram, Nagaland and Tripura a business supplying services needs GST registration from ₹10 lakh; check with the "
+     + _LNK + r"GST registration checker(</a>)\.$",
+     "₹10 लाख से ज़्यादा टर्नओवर: मणिपुर, मिज़ोरम, नागालैंड और त्रिपुरा में सेवाएँ देने वाले कारोबार को ₹10 लाख से GST पंजीकरण चाहिए; $1GST पंजीकरण जाँच$2 से देखें।"),
+    (r"^My presumptive profit for (\d{4}-\d{2}) is " + A + r"\. My income tax: " + A + r" in the (new|old) regime\.$",
+     "$1 के लिए मेरा माना गया मुनाफ़ा $2 है। मेरा आयकर: $4 व्यवस्था में $3।"),
+    (r"^My income tax: " + A + r" in the (new|old) regime\.$", "मेरा आयकर: $2 व्यवस्था में $1।"),
+    # senior-citizen-tax-calculator
+    (r"^Your tax: <em>" + A + r"</em> in the (new|old) regime$", "आपका कर: $2 व्यवस्था में <em>$1</em>"),
+    (r"^Your tax: " + A + r" in the (new|old) regime$", "आपका कर: $2 व्यवस्था में $1"),
+    (r"^No tax: <em>₹0</em> in the (new|old) regime$", "कोई कर नहीं: $1 व्यवस्था में <em>₹0</em>"),
+    (r"^No tax: ₹0 in the (new|old) regime$", "कोई कर नहीं: $1 व्यवस्था में ₹0"),
+    (r"^The (new|old) regime is cheaper by " + A + r"\.$", "$1 व्यवस्था $2 सस्ती है।"),
+    (r"^" + A + r" of your bank, co-operative bank and post office deposit interest is deductible in the old regime(, SCSS interest included|)\. Annuities and other income are not counted\.$",
+     "बैंक, सहकारी बैंक और डाकघर जमा के आपके ब्याज में से $1 पुरानी व्यवस्था में घटाया जा सकता है$2। वार्षिकी और दूसरी आय नहीं गिनी जातीं।"),
+    (r"^If all your deposit interest of " + A + r" is with one bank, that bank deducts TDS at 10% on it \(" + A
+     + r"\) because it is over ₹1 lakh, unless you give Form 121\. Interest with several banks is counted bank by bank\.$",
+     "अगर जमा का आपका पूरा ब्याज $1 एक ही बैंक में है, तो वह बैंक उस पर 10% TDS ($2) काटता है क्योंकि यह ₹1 लाख से ज़्यादा है, जब तक आप Form 121 न दें। "
+     "कई बैंकों का ब्याज हर बैंक में अलग गिना जाता है।"),
+    (r"^No TDS on your deposit interest of " + A + r" while it stays at or under ₹1 lakh a year with each bank, post office or co-operative bank\.$",
+     "जब तक हर बैंक, डाकघर या सहकारी बैंक में ब्याज साल में ₹1 लाख या कम रहे, जमा के आपके $1 के ब्याज पर TDS नहीं कटता।"),
+    (r"^" + A + r" in the new regime, " + A + r" in the old, at most the pension$", "नई व्यवस्था में $1, पुरानी में $2, पेंशन से ज़्यादा नहीं"),
+    (r"^" + A + r" × 70%$", "$1 × 70%"),
+    (r"^Nil up to " + _RS + r"; rebate makes income up to " + _RS + r" tax-free$", "$1 तक शून्य; छूट (rebate) $2 तक की आय को कर-मुक्त करती है"),
+    (r"^Up to " + A + r" of deposit and SCSS interest$", "जमा और SCSS के ब्याज के $1 तक"),
+    (r"^Nil up to " + A + r" for your age$", "आपकी उम्र के लिए $1 तक शून्य"),
+    (r"^Age (\d+) puts you in the (60 to 79|80 or older) group: in the old regime the first " + A + r" of income is tax-free\.$",
+     "$1 साल की उम्र में आप $2 वाले समूह में हैं: पुरानी व्यवस्था में आय के पहले $3 कर-मुक्त हैं।"),
+    (r"^Age (\d+) puts you in the (60 to 79|80 or older) group: in the old regime the first " + A
+     + r" of income is tax-free only for residents, so non-residents start at ₹2\.5 lakh\.$",
+     "$1 साल की उम्र में आप $2 वाले समूह में हैं: पुरानी व्यवस्था में आय के पहले $3 सिर्फ़ निवासियों के लिए कर-मुक्त हैं, इसलिए अनिवासियों पर कर ₹2.5 लाख से ऊपर शुरू होता है।"),
+    (r"^My tax as a senior citizen for (\d{4}-\d{2}): " + A + r" in the (new|old) regime\.$", "वरिष्ठ नागरिक के रूप में $1 के लिए मेरा कर: $3 व्यवस्था में $2।"),
+    # home-loan-tax-calculator
+    (r"^You can deduct <em>" + A + r"</em> in the old regime$", _HL + "आप <em>$1</em> घटा सकते हैं"),
+    (r"^You can deduct " + A + r" in the old regime$", _HL + "आप $1 घटा सकते हैं"),
+    (r"^Your home loan saves <em>" + A + r"</em> in tax this year$", "आपका गृह ऋण इस साल <em>$1</em> कर बचाता है"),
+    (r"^Your home loan saves " + A + r" in tax this year$", "आपका गृह ऋण इस साल $1 कर बचाता है"),
+    (r"^Old regime: " + A + r" \(" + A + r" less than without the loan\)\. New regime: " + A + r" \(" + A + r" less\)\. The (new|old) regime is cheaper by " + A + r"\.$",
+     "पुरानी व्यवस्था: $1 (ऋण के बिना से $2 कम)। नई व्यवस्था: $3 ($4 कम)। $5 व्यवस्था $6 सस्ती है।"),
+    (r"^Old regime: " + A + r" \(" + A + r" less than without the loan\)\. New regime: " + A + r" \(" + A + r" less\)\. The (new|old) regime is cheaper\.$",
+     "पुरानी व्यवस्था: $1 (ऋण के बिना से $2 कम)। नई व्यवस्था: $3 ($4 कम)। $5 व्यवस्था सस्ती है।"),
+    (r"^Old regime: " + A + r" \(" + A + r" less than without the loan\)\. New regime: " + A + r", where a home you live in gets nothing\. The (new|old) regime is cheaper by " + A + r"\.$",
+     "पुरानी व्यवस्था: $1 (ऋण के बिना से $2 कम)। नई व्यवस्था: $3, जिसमें अपने रहने वाले घर पर कुछ नहीं मिलता। $4 व्यवस्था $5 सस्ती है।"),
+    (r"^Old regime: " + A + r" \(" + A + r" less than without the loan\)\. New regime: " + A + r", where a home you live in gets nothing\. The (new|old) regime is cheaper\.$",
+     "पुरानी व्यवस्था: $1 (ऋण के बिना से $2 कम)। नई व्यवस्था: $3, जिसमें अपने रहने वाले घर पर कुछ नहीं मिलता। $4 व्यवस्था सस्ती है।"),
+    (r"^(.+\.) (You claim HRA too: .+)$", "$1 $2"),
+    (r"^" + A + r" of interest gets no deduction\.$", "$1 के ब्याज पर कोई कटौती नहीं मिलती।"),
+    (r"^A home you live in is capped at " + A + r" a year in the old regime(.*?)(, after 80EE or 80EEA|)\. Letting the home out would make all the interest count against the rent\.$",
+     _HL + "अपने रहने वाले घर के लिए साल में $1 की सीमा है$2$3। घर किराये पर दिया होता तो सारा ब्याज किराये के सामने गिना जाता।"),
+    (r"^" + A + r" of the loss carries forward\.$", "$1 का घाटा आगे जाता है।"),
+    (r"^In the old regime only ₹2 lakh of a house property loss comes off your other income this year; the rest can be set off against income from house property in the next 8 years\. In the new regime the whole loss of "
+     + A + r" is lost\.$",
+     _HL + "मकान की संपत्ति के घाटे का सिर्फ़ ₹2 लाख इस साल आपकी दूसरी आय से घटता है; बाक़ी अगले 8 साल में मकान की संपत्ति की आय से समायोजित हो सकता है। "
+     "नई व्यवस्था में $1 का पूरा घाटा बेकार जाता है।"),
+    (r"^Your " + A + r" loss from the house can’t reduce your salary or other income in the new regime, and it can’t be carried forward\. In the old regime all of it comes off this year\.$",
+     "मकान से आपका $1 का घाटा नई व्यवस्था में आपका वेतन या दूसरी आय नहीं घटा सकता, और आगे भी नहीं ले जाया जा सकता। पुरानी व्यवस्था में यह पूरा इसी साल घटता है।"),
+    (r"^A home you live in gives nothing in the new regime, yet the old regime costs you " + A
+     + r" more even with the loan\. Interest and principal help only if your old-regime deductions add up to more\.$",
+     "नई व्यवस्था में अपने रहने वाले घर से कुछ नहीं मिलता, फिर भी ऋण के साथ भी पुरानी व्यवस्था में $1 ज़्यादा कर लगता है। "
+     "ब्याज और मूलधन तभी मदद करते हैं जब पुरानी व्यवस्था की आपकी कटौतियाँ इससे ज़्यादा हों।"),
+    (r"^Pre-construction interest, part (\d) of 5$", "निर्माण से पहले का ब्याज, 5 में से भाग $1"),
+    (r"^(80EEA?) on interest above the limit$", "सीमा से ऊपर के ब्याज पर $1"),
+    (r"^([\d.]+%) of the interest " + A + r" and principal " + A + r"$", "ब्याज $2 और मूलधन $3 का $1"),
+    (r"^Capped at " + A + r" for a home you live in, old regime only$", "अपने रहने वाले घर के लिए $1 तक सीमित, सिर्फ़ पुरानी व्यवस्था"),
+    (r"^" + A + r" ÷ 5, part (\d) of 5(, inside the same cap|)$", "$1 ÷ 5, 5 में से भाग $2$3"),
+    (r"^Up to " + _RS + r" a year$", "साल में $1 तक"),
+    (r"^Interest above the limit, up to " + A + r"$", "सीमा से ऊपर का ब्याज, $1 तक"),
+    (r"^" + A + r" less EPF " + A + r" and other 80C " + A + r"$", "$1 घटा EPF $2 और दूसरा 80C $3"),
+    (r"^" + A + r" paid$", "$1 भरा"),
+    (r"^Each co-owner who is also a borrower and pays from their own money claims their own share in their own return, with their own "
+     + _RS + r" and " + _RS + r" limits\.$",
+     "हर सह-मालिक जो उधारकर्ता भी है और अपने पैसे से भरता है, अपने रिटर्न में अपना हिस्सा माँगता है, अपनी $1 और $2 की सीमाओं के साथ।"),
+    (r"^My home loan saves me " + A + r" in tax this year\.$", "मेरा गृह ऋण इस साल मेरा $1 कर बचाता है।"),
 ]

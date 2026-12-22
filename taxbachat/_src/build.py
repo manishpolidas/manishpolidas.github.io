@@ -1213,6 +1213,8 @@ GUIDE_CALC = {
     "pay-msme-suppliers-within-45-days": ("msme-payment-tracker", "MSME payment deadlines"),
     "partner-salary-and-interest-from-a-firm": ("partner-remuneration-calculator", "partners’ pay and interest a firm can deduct"),
     "rent-without-hra-80gg": ("hra-calculator", "80GG deduction"),
+    "additional-depreciation-on-new-machinery": ("business-capex-tax-calculator", "tax saved by additional depreciation"),
+    "capital-spending-of-specified-businesses": ("business-capex-tax-calculator", "tax saved by the section 46 write-off"),
 }
 
 # Guides a calculator lists but where no calculator works out the guide's main question; kept off the warning.
@@ -1232,7 +1234,6 @@ GUIDE_CALC_SKIP = {
     "laptop-from-your-employer": "no perk to work out",
     "employer-paid-hospital-treatment": "no perk to work out",
     "free-education-for-employees-children": "perk: the perks checker covers the education allowance, not free schooling",
-    "additional-depreciation-on-new-machinery": "business: the expense tool leaves out additional depreciation",
     "write-off-bad-debts": "business: a book entry, no figure to work out",
     "pay-taxes-bonus-and-loan-interest-before-filing": "business: timing rule",
     "in-house-scientific-research": "business: broad",
@@ -1271,8 +1272,6 @@ GUIDE_RELATED = {
         "employer-perks-tax-checker", "disability-deduction-calculator", "health-insurance-cover-calculator"],
     "free-education-for-employees-children": [
         "employer-perks-tax-checker", "pro-salary-restructuring", "education-cost-planner"],
-    "additional-depreciation-on-new-machinery": [
-        "business-expense-calculator", "tax-audit-checker", "presumptive-tax-calculator"],
     "write-off-bad-debts": ["business-expense-calculator", "presumptive-tax-calculator", "freelancer-tax-calculator"],
     "pay-taxes-bonus-and-loan-interest-before-filing": [
         "business-expense-calculator", "msme-payment-tracker", "tax-audit-checker"],

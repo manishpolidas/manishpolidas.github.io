@@ -1,0 +1,467 @@
+{
+ "page": "business-capex-tax-calculator/",
+ "fn": "business-capex-tax-calculator",
+ "tol": 1,
+ "cases": [
+  {
+   "name": "Full year, manufacturer, old regime: ₹10L general machinery (15%) put to use 15 June 2026 = 290 days (180 or more). Normal 15% = 1,50,000; additional 20% = 2,00,000; together 3,50,000. Profit ₹20L at 30% + 4% cess: tax 4,29,000; on 18,50,000 = 3,82,200 so normal saves 46,800; on 16,50,000 = 3,19,800 so with additional saves 1,09,200, 62,400 more",
+   "in": {
+    "cost": 1000000,
+    "put": "2026-06-15",
+    "block": "pm15",
+    "who": "ind",
+    "regime": "old",
+    "profit": 2000000,
+    "oth": 0,
+    "age": 40,
+    "mfg": true,
+    "newm": true,
+    "spec": false
+   },
+   "expect": {
+    "n.days": 290,
+    "n.half": 0,
+    "n.dep1": 150000,
+    "n.add1": 200000,
+    "n.addDed1": 350000,
+    "n.addDed2": 97500,
+    "n.normSaved1": 46800,
+    "n.addSaved1": 109200,
+    "n.addExtra1": 62400,
+    "n.addOk": 1,
+    "n.s46Ok": 0,
+    "n.s46Saved1": 0
+   }
+  },
+  {
+   "name": "Five years at 30% + cess (31.2%): normal 1,50,000 + 1,27,500 + 1,08,375 + 92,119 + 78,301 = 5,56,295 claimed, saves 46,800 + 39,780 + 33,813 + 28,741 + 24,430 = 1,73,564; with additional the WDV is 6,50,000 after year 1: 3,50,000 + 97,500 + 82,875 + 70,444 + 59,877, saves 1,09,200 + 30,420 + 25,857 + 21,979 + 18,682 = 2,06,138",
+   "in": {
+    "cost": 1000000,
+    "put": "2026-06-15",
+    "block": "pm15",
+    "who": "ind",
+    "regime": "old",
+    "profit": 2000000,
+    "oth": 0,
+    "age": 40,
+    "mfg": true,
+    "newm": true,
+    "spec": false
+   },
+   "expect": {
+    "n.normClaim5": 556295,
+    "n.norm5": 173564,
+    "n.add5": 206138
+   }
+  },
+  {
+   "name": "Under 180 days: put to use 10 January 2027 = 81 days. Normal 15% × 50% = 7.5% = 75,000; additional 10% = 1,00,000 now and 10% in 2027-28. Year 1 saves 75,000 × 31.2% = 23,400 normal, 1,75,000 × 31.2% = 54,600 with additional. Year 2: WDV 10,00,000 − 1,75,000 = 8,25,000 × 15% = 1,23,750 + 1,00,000 = 2,23,750",
+   "in": {
+    "cost": 1000000,
+    "put": "2027-01-10",
+    "block": "pm15",
+    "who": "ind",
+    "regime": "old",
+    "profit": 2000000,
+    "oth": 0,
+    "age": 40,
+    "mfg": true,
+    "newm": true,
+    "spec": false
+   },
+   "expect": {
+    "n.days": 81,
+    "n.half": 1,
+    "n.dep1": 75000,
+    "n.add1": 100000,
+    "n.addDed1": 175000,
+    "n.addDed2": 223750,
+    "n.normSaved1": 23400,
+    "n.addSaved1": 54600,
+    "n.addExtra1": 31200
+   }
+  },
+  {
+   "name": "Boundary: put to use 3 October 2026 = 180 days (3 Oct to 31 Mar both counted) is not less than 180: full 15% = 1,50,000 and 20% = 2,00,000",
+   "in": {
+    "cost": 1000000,
+    "put": "2026-10-03",
+    "block": "pm15",
+    "who": "ind",
+    "regime": "old",
+    "profit": 2000000,
+    "oth": 0,
+    "age": 40,
+    "mfg": true,
+    "newm": true,
+    "spec": false
+   },
+   "expect": {
+    "n.days": 180,
+    "n.half": 0,
+    "n.dep1": 150000,
+    "n.add1": 200000
+   }
+  },
+  {
+   "name": "Boundary: put to use 4 October 2026 = 179 days, less than 180: half rate 7.5% = 75,000 and 10% = 1,00,000",
+   "in": {
+    "cost": 1000000,
+    "put": "2026-10-04",
+    "block": "pm15",
+    "who": "ind",
+    "regime": "old",
+    "profit": 2000000,
+    "oth": 0,
+    "age": 40,
+    "mfg": true,
+    "newm": true,
+    "spec": false
+   },
+   "expect": {
+    "n.days": 179,
+    "n.half": 1,
+    "n.dep1": 75000,
+    "n.add1": 100000
+   }
+  },
+  {
+   "name": "Not a manufacturer: no additional depreciation (section 33(8)(a)); only normal 1,50,000 saving 46,800",
+   "in": {
+    "cost": 1000000,
+    "put": "2026-06-15",
+    "block": "pm15",
+    "who": "ind",
+    "regime": "old",
+    "profit": 2000000,
+    "oth": 0,
+    "age": 40,
+    "mfg": false,
+    "newm": true,
+    "spec": false
+   },
+   "expect": {
+    "n.addOk": 0,
+    "n.add1": 0,
+    "n.addExtra1": 0,
+    "n.dep1": 150000,
+    "n.normSaved1": 46800
+   }
+  },
+  {
+   "name": "Second-hand machine (condition box unticked): no additional depreciation (section 33(8)(d)(i))",
+   "in": {
+    "cost": 1000000,
+    "put": "2026-06-15",
+    "block": "pm15",
+    "who": "ind",
+    "regime": "old",
+    "profit": 2000000,
+    "oth": 0,
+    "age": 40,
+    "mfg": true,
+    "newm": false,
+    "spec": false
+   },
+   "expect": {
+    "n.addOk": 0,
+    "n.addExtra1": 0
+   }
+  },
+  {
+   "name": "Motor car (15%) at a manufacturer: a road transport vehicle gets no additional depreciation (33(8)(d)(iii)); normal 1,50,000",
+   "in": {
+    "cost": 1000000,
+    "put": "2026-06-15",
+    "block": "car15",
+    "who": "ind",
+    "regime": "old",
+    "profit": 2000000,
+    "oth": 0,
+    "age": 40,
+    "mfg": true,
+    "newm": true,
+    "spec": false
+   },
+   "expect": {
+    "n.addOk": 0,
+    "n.dep1": 150000
+   }
+  },
+  {
+   "name": "Computers (40%) full year: normal 4,00,000; additional 2,00,000; together 6,00,000 saves 6,00,000 × 31.2% = 1,87,200",
+   "in": {
+    "cost": 1000000,
+    "put": "2026-06-15",
+    "block": "comp40",
+    "who": "ind",
+    "regime": "old",
+    "profit": 2000000,
+    "oth": 0,
+    "age": 40,
+    "mfg": true,
+    "newm": true,
+    "spec": false
+   },
+   "expect": {
+    "n.dep1": 400000,
+    "n.addDed1": 600000,
+    "n.addSaved1": 187200
+   }
+  },
+  {
+   "name": "Section 46, specified business, old regime: whole ₹10L deducted in 2026-27. Tax on ₹20L 4,29,000 − tax on ₹10L (1,12,500 × 1.04 = 1,17,000) = 3,12,000 saved; 3,12,000 − 46,800 = 2,65,200 more than normal; nothing in later years",
+   "in": {
+    "cost": 1000000,
+    "put": "2026-06-15",
+    "block": "pm15",
+    "who": "ind",
+    "regime": "old",
+    "profit": 2000000,
+    "oth": 0,
+    "age": 40,
+    "mfg": false,
+    "newm": true,
+    "spec": true
+   },
+   "expect": {
+    "n.s46Ok": 1,
+    "n.s46Ded1": 1000000,
+    "n.s46Saved1": 312000,
+    "n.s46Extra1": 265200,
+    "n.s46_5": 312000,
+    "n.s46Claim2": 0
+   }
+  },
+  {
+   "name": "Section 46 with profit only ₹6L: 6,00,000 claimed in 2026-27 (tax on 6L old = (12,500 + 20,000) × 1.04 = 33,800 saved), 4,00,000 carries forward and is claimed in 2027-28 saving another 33,800",
+   "in": {
+    "cost": 1000000,
+    "put": "2026-06-15",
+    "block": "pm15",
+    "who": "ind",
+    "regime": "old",
+    "profit": 600000,
+    "oth": 0,
+    "age": 40,
+    "mfg": false,
+    "newm": true,
+    "spec": true
+   },
+   "expect": {
+    "n.s46Saved1": 33800,
+    "n.s46Claim2": 400000,
+    "n.s46_5": 67600,
+    "n.s46Carry1": 400000
+   }
+  },
+  {
+   "name": "New regime, manufacturer and specified business ticked: both breaks are old-regime only (section 202(2)(a)(vi) and (x)), so nothing extra. Normal 1,50,000 stays: new-regime tax on ₹20L 2,08,000 − on 18,50,000 (1,70,000 × 1.04 = 1,76,800) = 31,200",
+   "in": {
+    "cost": 1000000,
+    "put": "2026-06-15",
+    "block": "pm15",
+    "who": "ind",
+    "regime": "new",
+    "profit": 2000000,
+    "oth": 0,
+    "age": 40,
+    "mfg": true,
+    "newm": true,
+    "spec": true
+   },
+   "expect": {
+    "n.addOk": 0,
+    "n.s46Ok": 0,
+    "n.addExtra1": 0,
+    "n.s46Extra1": 0,
+    "n.addSaved1": 0,
+    "n.s46Saved1": 0,
+    "n.dep1": 150000,
+    "n.normSaved1": 31200
+   }
+  },
+  {
+   "name": "New regime, own rate 50%: capped at 40% for an individual (rule 25(2)): 4,00,000",
+   "in": {
+    "cost": 1000000,
+    "put": "2026-06-15",
+    "block": "own",
+    "who": "ind",
+    "regime": "new",
+    "profit": 2000000,
+    "oth": 0,
+    "age": 40,
+    "mfg": true,
+    "newm": true,
+    "spec": false,
+    "rate": 50
+   },
+   "expect": {
+    "n.rate": 40,
+    "n.dep1": 400000
+   }
+  },
+  {
+   "name": "Old regime, own rate 50%: no cap, 5,00,000",
+   "in": {
+    "cost": 1000000,
+    "put": "2026-06-15",
+    "block": "own",
+    "who": "ind",
+    "regime": "old",
+    "profit": 2000000,
+    "oth": 0,
+    "age": 40,
+    "mfg": true,
+    "newm": true,
+    "spec": false,
+    "rate": 50
+   },
+   "expect": {
+    "n.rate": 50,
+    "n.dep1": 500000
+   }
+  },
+  {
+   "name": "Firm picked with New: a firm isn’t in section 202, so both work. Firm on ₹20L: 6,00,000 × 1.04 = 6,24,000; on 16,50,000: 4,95,000 × 1.04 = 5,14,800; saves 1,09,200. Section 46: tax on ₹10L 3,12,000, saves 3,12,000",
+   "in": {
+    "cost": 1000000,
+    "put": "2026-06-15",
+    "block": "pm15",
+    "who": "firm",
+    "regime": "new",
+    "profit": 2000000,
+    "oth": 0,
+    "age": 40,
+    "mfg": true,
+    "newm": true,
+    "spec": true
+   },
+   "expect": {
+    "n.addOk": 1,
+    "n.s46Ok": 1,
+    "n.addSaved1": 109200,
+    "n.s46Saved1": 312000,
+    "n.normSaved1": 46800
+   }
+  },
+  {
+   "name": "No profit: deduction 3,50,000 carries forward (section 33(11)), nothing saved this year",
+   "in": {
+    "cost": 1000000,
+    "put": "2026-06-15",
+    "block": "pm15",
+    "who": "ind",
+    "regime": "old",
+    "profit": 0,
+    "oth": 0,
+    "age": 40,
+    "mfg": true,
+    "newm": true,
+    "spec": false
+   },
+   "expect": {
+    "n.addSaved1": 0,
+    "n.normSaved1": 0,
+    "n.addDed1": 350000
+   }
+  },
+  {
+   "name": "Blank cost: nothing to show",
+   "in": {
+    "cost": "",
+    "put": "2026-06-15",
+    "block": "pm15",
+    "who": "ind",
+    "regime": "old",
+    "profit": 2000000,
+    "oth": 0,
+    "age": 40,
+    "mfg": true,
+    "newm": true,
+    "spec": false
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Zero cost: nothing to show",
+   "in": {
+    "cost": 0,
+    "put": "2026-06-15",
+    "block": "pm15",
+    "who": "ind",
+    "regime": "old",
+    "profit": 2000000,
+    "oth": 0,
+    "age": 40,
+    "mfg": true,
+    "newm": true,
+    "spec": false
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Blank date: nothing to show",
+   "in": {
+    "cost": 1000000,
+    "put": "",
+    "block": "pm15",
+    "who": "ind",
+    "regime": "old",
+    "profit": 2000000,
+    "oth": 0,
+    "age": 40,
+    "mfg": true,
+    "newm": true,
+    "spec": false
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Date before the tax year (31 March 2026): nothing to show",
+   "in": {
+    "cost": 1000000,
+    "put": "2026-03-31",
+    "block": "pm15",
+    "who": "ind",
+    "regime": "old",
+    "profit": 2000000,
+    "oth": 0,
+    "age": 40,
+    "mfg": true,
+    "newm": true,
+    "spec": false
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Own rate left blank: nothing to show",
+   "in": {
+    "cost": 1000000,
+    "put": "2026-06-15",
+    "block": "own",
+    "who": "ind",
+    "regime": "old",
+    "profit": 2000000,
+    "oth": 0,
+    "age": 40,
+    "mfg": true,
+    "newm": true,
+    "spec": false,
+    "rate": ""
+   },
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 # Gifts from relatives, on marriage and by inheritance
 
-Money or property from a relative, gifts received on your marriage and anything you inherit are not taxed, whatever the amount; gifts from others are tax-free up to ₹50,000 a year in total.
+Money or property from a relative, gifts received on your marriage and anything you inherit are not taxed, whatever the amount; from others, money, other gifts such as jewellery or shares, and each house or plot have their own ₹50,000 limit.
 
 - Worth: Depends on your numbers.
 - Deadline: None of its own. You claim it in your return for 2026-27, due 31 July 2027 for most salaried people.
@@ -23,7 +23,7 @@ Money or property from a relative, gifts received on your marriage and anything 
 
 ## Watch out for
 
-- From people who aren’t relatives, once gifts pass ₹50,000 in a year the whole amount is taxed, not just the excess.
+- From people who aren’t relatives, once money gifts pass ₹50,000 in a year the whole sum is taxed, not just the excess. Other gifts such as jewellery or shares, and each house or plot, are tested against ₹50,000 on their own.
 - Taking ₹2 lakh or more in cash from one person in a day draws a penalty equal to the cash, even as a gift.
 - What the gift earns afterwards is taxed as normal income.
 

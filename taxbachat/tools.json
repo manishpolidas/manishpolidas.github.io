@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 182,
+ "count": 183,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -4043,6 +4043,40 @@
     "q": "16"
    },
    "empty": "Type a form number to see its old or new pair. The full list is below."
+  },
+  {
+   "slug": "business-capex-tax-calculator",
+   "name": "Tax saved on new machinery or business capital spending",
+   "group": "business",
+   "blurb": "Normal depreciation, the extra 20% for manufacturers and the full write-off for cold chains, hotels and other listed businesses, side by side for five years.",
+   "url": "https://manishpolidas.github.io/taxbachat/business-capex-tax-calculator/",
+   "keywords": [
+    "depreciation",
+    "additional depreciation",
+    "32(1)(iia)",
+    "33(8)",
+    "35ad",
+    "46",
+    "capital expenditure",
+    "new machinery",
+    "plant and machinery",
+    "half rate",
+    "manufacturer",
+    "cold chain",
+    "warehouse",
+    "hotel",
+    "hospital",
+    "capex"
+   ],
+   "example": {
+    "cost": "1000000",
+    "put": "2026-06-15",
+    "block": "pm15",
+    "mfg": true,
+    "regime": "old",
+    "profit": "2000000"
+   },
+   "empty": "Enter your numbers to see the result."
   },
   {
    "slug": "deposit-interest-tax-calculator",

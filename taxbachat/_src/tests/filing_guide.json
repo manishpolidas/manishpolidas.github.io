@@ -250,7 +250,18 @@
   },
   {
    "name": "List: freelance income only: no Form 130, due 31 August 2027 in the filing step",
-   "eval": "TB.fguide.expect('list', {\"biz\": true}, {\"n.docs\": 5, \"text\": \"~31 August 2027\"})"
+   "eval": "TB.fguide.expect('list', {\"biz\": true}, {\"n.docs\": 5, \"text\": \"~File by 31 August 2027\"})",
+   "today": "2027-06-15"
+  },
+  {
+   "name": "List: freelance income on 1 September 2027: the filing step offers the audit date or a late return",
+   "eval": "TB.fguide.expect('list', {\"biz\": true}, {\"text\": \"~File by 31 October 2027 with a tax audit, or late by 31 December 2027\"})",
+   "today": "2027-09-01"
+  },
+  {
+   "name": "List: freelance income on 1 November 2027: the filing step is the late return",
+   "eval": "TB.fguide.expect('list', {\"biz\": true}, {\"text\": \"~File a late return by 31 December 2027\"})",
+   "today": "2027-11-01"
   },
   {
    "name": "List: salary with a foreign account: Schedule FA statements and the hint on reporting everything",

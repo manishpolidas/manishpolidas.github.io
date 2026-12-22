@@ -3,7 +3,7 @@
     python3 taxbachat/_src/tests/all.py [--fast] [--date YYYY-MM-DD] [--strict]
 
 Order: build.py alone (its "Stale soon" / "STALE" / "Warning" lines are listed at the end), then validate.py,
-links.py, seo_check.py, maintaining_doc.py (MAINTAINING.md names still exist), guide_links.py, rate_quarter.py (the
+links.py, seo_check.py, seo_new.py (hreflang, JSON-LD shape, llms.txt), maintaining_doc.py (MAINTAINING.md names still exist), guide_links.py, rate_quarter.py (the
 small-savings quarter matches config.RATE_QTR everywhere) and config_literals.py (Budget figures copied out of
 TB.tax.L / config.py are listed in tests/config_literals_ok.json), then the browser and node tests four at a time: run.js, every tests/*.js (found by
 name; serve.js and clock.js are helpers), smoke.js and salary_pages_all.js.
@@ -59,7 +59,7 @@ def main():
     results.append((name, ok, secs, out))
     print(("PASS " if ok else "FAIL ") + name, flush=True)
 
-    for f in ["validate.py", "tests/links.py", "tests/seo_check.py", "tests/maintaining_doc.py", "tests/guide_links.py", "tests/rate_quarter.py",
+    for f in ["validate.py", "tests/links.py", "tests/seo_check.py", "tests/seo_new.py", "tests/maintaining_doc.py", "tests/guide_links.py", "tests/rate_quarter.py",
               "tests/config_literals.py"]:
         results.append(run(os.path.basename(f), [py, f], env))
         print(("PASS " if results[-1][1] else "FAIL ") + results[-1][0], flush=True)

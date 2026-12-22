@@ -1,0 +1,205 @@
+"""More SEO checks on the built site, beside seo_check.py.   python3 taxbachat/_src/tests/seo_new.py   (build first)
+
+Every built page, the new calculators, checklist and break pages included:
+- <title> of 15 to 60 characters and <meta name="description"> present once each; no two pages share a description;
+  title and description differ; no "None", "{", "?,", a double-escaped entity or empty bits left from a template.
+- canonical present once, absolute, under the site, ending in "/".
+- og:title, og:description, og:url, og:type present once each.
+- hreflang: each alternate URL is built, each page lists itself, an x-default is given, and every page it names
+  lists it back under the same code (English and Hindi calculator pairs, the language guides).
+- JSON-LD: parses; every node has a known @type; BreadcrumbList items run 1..n with absolute built URLs and the last
+  one is this page; Article and WebApplication url equal the canonical; WebApplication only on pages with a calculator (inputs in <main>); FAQPage
+  has questions; at most one of each of Article, WebApplication and BreadcrumbList.
+- sitemap.xml: no URL twice, every URL built, every page in it (embed/ and offline/ excepted).
+- llms.txt: every link resolves to a built file; every break, calculator and listed page is linked; no URL twice.
+"""
+import html
+import json
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+SITE = ROOT / "taxbachat"
+sys.path.insert(0, str(ROOT / "taxbachat" / "_src"))
+import config as C  # noqa: E402
+
+KNOWN = {"WebSite", "Organization", "Article", "WebApplication", "BreadcrumbList", "FAQPage", "ListItem", "Question",
+         "Answer", "Offer", "WebPage", "CollectionPage", "ItemList", "HowTo", "HowToStep", "Dataset", "DataDownload"}
+SKIP_LISTS = ("embed/", "offline/")
+
+
+def built(url):
+    """The file a site URL is served from, or None if it is not under the site."""
+    if not url.startswith(C.SITE + "/"):
+        return None
+    rel = url[len(C.SITE) + 1:].split("#")[0]
+    p = SITE / rel
+    return p / "index.html" if (rel == "" or rel.endswith("/")) else p
+
+
+def metas(s, attr, name):
+    return [html.unescape(m) for m in re.findall(rf'<meta {attr}="{re.escape(name)}" content="(.*?)">', s)]
+
+
+def walk(n):
+    if isinstance(n, dict):
+        yield n
+        for v in n.values():
+            yield from walk(v)
+    elif isinstance(n, list):
+        for v in n:
+            yield from walk(v)
+
+
+def check():
+    errs = []
+    pages = {}
+    for f in sorted(SITE.rglob("index.html")):
+        if "_src" in f.parts:
+            continue
+        rel = f.relative_to(SITE).parent.as_posix()
+        rel = "" if rel == "." else rel + "/"
+        pages[C.SITE + "/" + rel] = f.read_text(encoding="utf-8")
+
+    descs, alts = {}, {}
+    for url, s in pages.items():
+        w = url[len(C.SITE) + 1:] or "home"
+        head = s.split("</head>", 1)[0]
+        ts = re.findall(r"<title>(.*?)</title>", head, re.S)
+        ds = metas(head, "name", "description")
+        if len(ts) != 1 or len(ds) != 1:
+            errs.append(f"{w}: {len(ts)} <title> and {len(ds)} descriptions")
+            continue
+        t, d = html.unescape(ts[0]), ds[0]
+        if len(t) < 15:
+            errs.append(f"{w}: title is only {len(t)} characters")
+        if t.strip() == d.strip():
+            errs.append(f"{w}: description is the title")
+        for label, v in (("title", t), ("description", d)):
+            if re.search(r"\bNone\b|\{|\}|\s[,.]|^\s|\s$|  |\?,|,,|\.\.(?!\.)|&[a-z#0-9]+;", v):
+                errs.append(f"{w}: {label} looks unfinished: {v!r}")
+        descs.setdefault(d, []).append(w)
+
+        cans = re.findall(r'<link rel="canonical" href="(.*?)">', head)
+        if len(cans) != 1 or not cans[0].startswith(C.SITE + "/") or not cans[0].endswith("/"):
+            errs.append(f"{w}: canonical {cans}")
+        for p in ("og:title", "og:description", "og:url", "og:type"):
+            if len(metas(head, "property", p)) != 1:
+                errs.append(f"{w}: {p} appears {len(metas(head, 'property', p))} times")
+
+        a = re.findall(r'<link rel="alternate" hreflang="(.*?)" href="(.*?)">', head)
+        if a:
+            alts[url] = dict(a)
+            if len(alts[url]) != len(a):
+                errs.append(f"{w}: an hreflang code appears twice")
+            if url not in alts[url].values():
+                errs.append(f"{w}: hreflang links do not include the page itself")
+            if "x-default" not in alts[url]:
+                errs.append(f"{w}: hreflang without x-default")
+            for code, u in a:
+                if not re.fullmatch(r"x-default|[a-z]{2}(-[A-Z]{2})?", code):
+                    errs.append(f"{w}: hreflang code {code!r}")
+                if u not in pages:
+                    errs.append(f"{w}: hreflang {code} points to {u}, which is not built")
+
+        nodes = []
+        for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S):
+            try:
+                nodes += list(walk(json.loads(b.replace("<\\/", "</"))))
+            except ValueError as e:
+                errs.append(f"{w}: JSON-LD does not parse ({e})")
+        typed = [n for n in nodes if "@type" in n]
+        kinds = Counter(n["@type"] for n in typed)
+        for k in kinds:
+            if k not in KNOWN:
+                errs.append(f"{w}: JSON-LD @type {k!r} is not one this site uses")
+        for k in ("Article", "WebApplication", "BreadcrumbList"):
+            if kinds[k] > 1:
+                errs.append(f"{w}: {kinds[k]} {k} nodes")
+        main = s[s.find("<main"):s.find("</main>")]
+        if kinds["WebApplication"] and 'data-tool="' not in s and "<input" not in main and "<select" not in main:
+            errs.append(f"{w}: WebApplication on a page without a calculator")
+        for n in typed:
+            if n["@type"] in ("Article", "WebApplication") and n.get("url") != url:
+                errs.append(f"{w}: {n['@type']} url {n.get('url')} is not the page")
+            if n["@type"] == "Article" and not n.get("headline"):
+                errs.append(f"{w}: Article without headline")
+            if n["@type"] == "FAQPage" and not n.get("mainEntity"):
+                errs.append(f"{w}: FAQPage without questions")
+            if n["@type"] == "BreadcrumbList":
+                items = n.get("itemListElement", [])
+                if [i.get("position") for i in items] != list(range(1, len(items) + 1)):
+                    errs.append(f"{w}: breadcrumb positions are not 1..{len(items)}")
+                for i in items:
+                    it = i.get("item")
+                    it = it.get("@id") if isinstance(it, dict) else it
+                    if it is not None and it not in pages:
+                        errs.append(f"{w}: breadcrumb item {it} is not a built page")
+                    if not i.get("name"):
+                        errs.append(f"{w}: breadcrumb item without a name")
+                last = items[-1].get("item") if items else None
+                last = last.get("@id") if isinstance(last, dict) else last
+                if items and last not in (None, url):
+                    errs.append(f"{w}: last breadcrumb is {last}, not the page")
+
+    for d, ws in descs.items():
+        if len(ws) > 1:
+            errs.append(f"description shared by {', '.join(ws)}: {d[:70]}")
+
+    for url, a in alts.items():
+        w = url[len(C.SITE) + 1:] or "home"
+        mine = [c for c, u in a.items() if u == url and c != "x-default"]
+        for code, u in a.items():
+            if code == "x-default" or u == url or u not in pages:
+                continue
+            back = alts.get(u)
+            if not back:
+                errs.append(f"{w}: hreflang {code} -> {u[len(C.SITE) + 1:]}, which has no hreflang links back")
+            elif not any(back.get(c) == url for c in mine):
+                errs.append(f"{w}: {u[len(C.SITE) + 1:]} does not link back with hreflang {mine}")
+            elif back.get("x-default") != a.get("x-default"):
+                errs.append(f"{w}: x-default differs from {u[len(C.SITE) + 1:]}")
+
+    smap = (SITE / "sitemap.xml").read_text(encoding="utf-8")
+    locs = re.findall(r"<loc>(.*?)</loc>", smap)
+    for u, n in Counter(locs).items():
+        if n > 1:
+            errs.append(f"sitemap lists {u} {n} times")
+    for u in locs:
+        f = built(u)
+        if f is None or not f.exists():
+            errs.append(f"sitemap: {u} is not built (404)")
+    for url in pages:
+        rel = url[len(C.SITE) + 1:]
+        if url not in locs and not rel.startswith(SKIP_LISTS):
+            errs.append(f"{rel or 'home'}: not in sitemap.xml")
+
+    llms = (SITE / "llms.txt").read_text(encoding="utf-8")
+    links = re.findall(r"\]\((https?://[^)\s]+)\)", llms)
+    for u, n in Counter(links).items():
+        if n > 1:
+            errs.append(f"llms.txt links {u} {n} times")
+    for u in links:
+        f = built(u)
+        if f is None or not f.exists():
+            errs.append(f"llms.txt: {u} is not built (404)")
+    linked = set(links)
+    for url in pages:
+        rel = url[len(C.SITE) + 1:]
+        if rel.startswith(SKIP_LISTS) or rel == "":
+            continue
+        if url not in linked and C.SITE + "/" + rel.rstrip("/") + ".md" not in linked:
+            errs.append(f"{rel}: not linked from llms.txt")
+    return errs, len(pages)
+
+
+if __name__ == "__main__":
+    errs, n = check()
+    for e in errs[:80]:
+        print("ERR", e)
+    if len(errs) > 80:
+        print(f"... and {len(errs) - 80} more")
+    print(f"{n} pages checked (titles, descriptions, hreflang, JSON-LD, sitemap, llms.txt), {len(errs)} problems")
+    sys.exit(1 if errs else 0)

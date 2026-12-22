@@ -1174,6 +1174,46 @@ Q("gold-monetisation", "invest", "Is interest from the Gold Monetisation Scheme 
   kw="gold monetisation monetization gms deposit certificate jewellery bank", s=["itd"])
 # ---- end of the Schedules II, III, XV and Chapter VIII sweep block
 
+# ---- BEGIN business-computation block (books, audit limit, unabsorbed depreciation, slump sale, patent and carbon-credit rates)
+Q("books-of-account", "biz", "Do I need to keep books of account for my business?",
+  "Doctors, lawyers, engineers, architects, accountants, technical consultants, interior decorators, IT professionals and company "
+  "secretaries always do. Any other individual or HUF needs books only if business income went over ₹2.5 lakh or turnover over ₹25 lakh "
+  "in any of the last three years (₹1.2 lakh and ₹10 lakh for a firm), or if they declare less than the presumptive profit (44AA, now "
+  "section 62). The penalty for not keeping required books is ₹25,000.",
+  br=["when-you-need-books-of-account", "presumptive-tax-for-small-business"], tl=["tax-audit-checker", "presumptive-tax-calculator"],
+  alt=["44aa", "books of account limit", "maintenance of books of account", "do i need to maintain books", "small shop books of account",
+       "hisab kitab rakhna zaroori hai", "section 62 books"],
+  kw="books account maintain 44aa ledger cash book 2.5 lakh 25 lakh specified profession", s=["itd"])
+Q("tax-audit-10-crore", "biz", "Is the tax audit limit ₹10 crore if my payments are digital?",
+  "Yes, for a business: if cash is no more than 5% of what you receive and 5% of what you pay, no tax audit is needed until turnover passes "
+  "₹10 crore, instead of ₹1 crore. A cheque that isn’t account payee counts as cash. For a profession the limit is ₹50 lakh of receipts, "
+  "and declaring the presumptive profit needs no audit at all. The report is due a month before the return.",
+  br=["tax-audit-limit-with-digital-payments"], tl=["tax-audit-checker"],
+  alt=["10 crore audit limit", "tax audit limit digital transactions", "audit limit 5 percent cash", "44ab 10 crore",
+       "tax audit due date", "tax audit penalty"],
+  kw="tax audit 10 crore digital cash 5 percent 44ab section 63 form 26", s=["itd"])
+Q("unabsorbed-depreciation", "biz", "What happens to depreciation when my business makes a loss?",
+  "Depreciation comes off only as far as the year’s business profit goes. The rest isn’t lost: it’s added to next year’s depreciation, "
+  "and so on with no time limit (section 33(11), the old 32(2)), while a business loss lapses after eight years and is used first.",
+  br=["unabsorbed-depreciation-carries-forward", "carry-forward-losses"], tl=["business-capex-tax-calculator"],
+  alt=["unabsorbed depreciation", "32(2)", "carry forward depreciation", "depreciation in loss year", "depreciation more than profit"],
+  kw="unabsorbed depreciation carry forward loss year no time limit 33(11)", s=["itd"])
+Q("slump-sale", "biz", "How is selling my whole business taxed?",
+  "Sold as a going concern for one lump sum, with no values put on single assets (a slump sale, section 77, the old 50B), the gain over "
+  "the business’s net worth is a capital gain: long-term at 12.5% if you’ve owned it over 36 months, short-term at your slab rate otherwise. "
+  "A CA has to certify the net worth, and the fair market value counts as the price.",
+  br=["sell-your-business-as-a-going-concern"],
+  alt=["slump sale", "50b", "sell proprietorship business tax", "sale of business as going concern", "business bechne par tax"],
+  kw="slump sale going concern sell business undertaking net worth 50b 77", s=["itd"])
+Q("patent-carbon-10", "biz", "Are patent royalty and carbon credits taxed at 10%?",
+  "Both can be, in either regime. A resident patentee can opt, in a return filed on time, to pay 10% on royalty from a patent developed "
+  "and registered in India (the old 115BBF), with no expenses deducted; stop using it in the next five years and it’s barred for five. "
+  "Income from transferring carbon credits is taxed at 10% with no deduction (the old 115BBG).",
+  br=["patent-royalty-taxed-at-10-percent", "carbon-credits-taxed-at-10-percent", "patent-royalty"],
+  alt=["115bbf", "115bbg", "patent royalty 10 percent", "carbon credit income tax", "carbon credits taxable", "patent box india"],
+  kw="patent royalty 10 percent carbon credit 115bbf 115bbg section 194", s=["itd"])
+# ---- END business-computation block
+
 def _curly(x):
     if isinstance(x, str):
         return re.sub(r"(?<=\w)'|'(?=\w)", "’", x)

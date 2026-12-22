@@ -2693,8 +2693,10 @@ def build_pwa():
     ver = hashlib.md5(("|".join(f"{k}={v}" for k, v in sorted(ASSETS.items())) + C.UPDATED).encode()).hexdigest()[:10]
     # Shell: pages and the files they need. The big engines (vendor/tesseract, vendor/pdfjs) are saved only when used.
     shell = [B, f"{B}calculators/", f"{B}offline/", f"{B}offline/hi/", f"{B}tools.json", f"{B}privacy/", f"{B}assets/favicon.svg", f"{B}assets/icon-192.png"]
-    shell += [v for k, v in sorted(ASSETS.items()) if k in ("site.css", "site.js", "tax.js", "tools.js", "hub.js", "home.js", "hi.js")]
-    shell += [f"{B}assets/fonts/{FONTS[f]}" for f in ("barlow-latin-400-normal.woff2", "barlow-latin-600-normal.woff2", "barlow-latin-700-normal.woff2")]
+    # t/dg-whatif.js is loaded by calc.js/sim.js from a script, so a page's first-visit save (which reads its HTML) misses it.
+    shell += [v for k, v in sorted(ASSETS.items()) if k in ("site.css", "site.js", "tax.js", "tools.js", "hub.js", "home.js", "hi.js", "t/dg-whatif.js")]
+    # Every font site.css names (the latin-ext faces carry ₹; the condensed face the headings), not only the preloaded three.
+    shell += [f"{B}assets/fonts/{v}" for k, v in sorted(FONTS.items()) if k.endswith(".woff2")]
     assert all("vendor/" not in u for u in shell)
     sw = (HERE / "sw.template.js").read_text(encoding="utf-8")
     for k, v in (("__CACHE__", f"tb-{ver}"), ("__BASE__", B), ("__SHELL__", json.dumps(shell, indent=1))):

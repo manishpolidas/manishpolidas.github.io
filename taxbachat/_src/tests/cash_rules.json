@@ -416,6 +416,7 @@
    "expect": {
     "empty": true
    }
-  }
+  },
+  {"name": "Odd input in every number field at once (blank, 0, -1, 9999999999999, abc, 1.5): no NaN, Infinity, undefined, minus zero, ₹-sign or e+ in the result panel (regression for tests/input_fuzz.js)", "eval": "(async () => { const f = document.getElementById('tf'), els = [...f.querySelectorAll('input[id]')].filter((e) => !/^(checkbox|radio|date|hidden)$/.test(e.type) && (!e.dataset.kind || e.dataset.kind === 'num')), keep = els.map((e) => e.value), bad = []; const set = (e, v) => { e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); }, wait = () => new Promise((r) => setTimeout(r, 60)); for (const v of ['', '0', '-1', '9999999999999', 'abc', '1.5']) { els.forEach((e) => set(e, v)); await wait(); const t = document.getElementById('tout').innerText; const m = t.match(/\\bNaN\\b|Infinity|\\bundefined\\b|[-−]₹\\s?0(?![\\d,])|₹\\s?[-−]\\s?\\d|\\d[eE][+-]?\\d/); if (m) bad.push(v + ': ' + m[0]); } els.forEach((e, i) => set(e, keep[i])); await wait(); return bad.length ? bad.join('; ') : true; })()"}
  ]
 }

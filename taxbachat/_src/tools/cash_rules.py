@@ -29,7 +29,10 @@ PARTIES = [
     ("pacs", "A primary agricultural credit society or primary co-operative agricultural and rural development bank", False),
 ]
 
-CSS = (".cr-k[hidden],.cr-m[hidden]{display:none!important}"
+# The result table sits on the orange result panel in the editorial look, where its accent focus ring is under 3:1;
+# ring it in the panel's own ink, as editorial.css does for the panel's other controls (tests/a11y_new2.js).
+CSS = (":root[data-skin=editorial] .out #ttable .tscroll:focus-visible{outline-color:var(--onAcc)}"
+       ".cr-k[hidden],.cr-m[hidden]{display:none!important}"
        ".cr-do{margin:8px 0 0;padding-left:20px}.cr-do li{margin:4px 0}")
 
 

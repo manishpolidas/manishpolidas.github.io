@@ -352,3 +352,31 @@ Also built: the 8-step salary tax planner (pro-*), Fill from your documents, Sen
 - tests/homeloan_crosscheck.js (18 pages, 964 checks). Open: multiple-properties treats a late-finished self-occupied home as deemed let-out at nil (₹37,440 less tax); Ask misreads "salary ₹15,00,000 … interest ₹2,00,000".
 - tests/property_cg_crosscheck.js (11 pages, 363 checks). Open: advance-tax and other-income plan have no 20%-with-indexation field (understate tax); CII table held in 3 places (test guards drift); inherited-property indexation date rule worth checking.
 - tests/tds_salary_crosscheck.js (13 pages, 1,085 checks): no disagreements.
+
+### Round 53 (2026-12-22) — the tax-break count grows with real breaks
+- Home: calculator count shown next to the break count (both counted at build time).
+- 27 new tax breaks confirmed from the Income-tax Rules 2026 PDF (e-filing portal) and the Gazette text of the 2025 Act: 80GG, 6 special allowances, employer laptop, free education for employees' children, hospital treatment, additional depreciation, bad debts, 43B timing, scientific research (in-house and donations), preliminary expenses, biodegradable waste, partner salary/interest and profit share, factory shifting / factory land acquisition, tea/coffee/rubber (growers, development account, replanting subsidy), government awards, money from your HUF, MP/MLA allowances. Count 163 → 190; "by 31 March" 30 → 32.
+- Advance tax and other-income plan: field for a property gain taxed at 20% with indexation; property page pre-fills it.
+- Multiple properties: lived-in home always self-occupied (₹30,000 late-completion cap); Ask matches amounts to the nearest keyword; all home-loan caps read TB.tax.L.
+- States: Gujarat and Tamil Nadu EV rows get `ends`; Odisha/Telangana extensions unconfirmed (state sites blocked here).
+
+### Round 54 (2026-12-22)
+- Ask answers for all new breaks; Ask page slimmed from ~201 KB to 117 KB (break index moved to cached assets/t/ask-index.js). VERIFY: Form No. 31 confirmed (rule 65); UPS draft-regulation row added.
+- New breaks linked to calculators (GUIDE_CALC / GUIDE_RELATED, tools link back).
+- New calculator `partner-remuneration-calculator` (section 35(e) limits on partners' pay and interest).
+- 5 more breaks: 35AD capital spending (section 46), employer-paid tax on perks, allowances for government service abroad, superannuation fund payouts, UPS lump sums (gratuity on death note added). Count → 195.
+- Home list: "Has a calculator" and "Saved only" filters; My list print and clear.
+
+### Round 55 (2026-12-22) — cross-checks and polish
+- CII in one file (static/t/cii.js; Python reads it via taxjs.cii()).
+- Cross-check tests: NRI (10,830 checks), trading/crypto, gold/debt/bonds, senior citizens, family/gifts/HUF, GST.
+- Accessibility pass (tests/a11y_new.js, 651 checks): 4 contrast/focus fixes.
+- Hindi pages for tds-rest-of-year-calculator and tax-year-converter (8 Hindi calculators); share-link banner translated.
+- SEO check (tests/seo_new.py): llms.txt hubs, deadline descriptions, "?, 2026-27" titles.
+
+### Round 56 (2026-12-22) — fixes from the round-55 cross-checks
+- Tax audit: one shared rule (audit-rule.js) from sections 58(3), 58(7)-(8) and 63; "probably needed, check with your CA" where the text needs interpretation.
+- Statement analyser classifies by ISIN first (NCDs/bonds no longer read as equity or debt funds).
+- Senior pages: 80TTB on SCSS interest; "80 or over" choice on deposit and Form 121 pages; advance-tax note for 60+; 1 April birthday note on every "age on 31 March" field.
+- RNOR calculator accepts 366 days; presumptive GST note from ₹10 lakh in the four north-eastern states.
+- Open for later: gift-threshold wording in the Ask "gifts" answer and gifts break ("₹50,000 a year in total" should be per kind of gift); ~140 break descriptions cut at 160 characters.

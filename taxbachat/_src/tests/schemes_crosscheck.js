@@ -29,7 +29,7 @@
 //               and pro-retirement-plan's PPF projections, tax-saver-fd (post office) against deposit-return (Time
 //               Deposit), tax-saver-fd (cumulative) against deposit-return (cumulative FD).
 //   80C         Caps and minimums: TB.tax.L.c80 is the yearly cap on every page that takes a deposit (PPF, SSY,
-//               tax-saver FD, ELSS's PPF comparison, APY's 80CCD(1) share, keep-alive checker); the PPF ₹500 and SSY
+//               tax-saver FD, ELSS's PPF comparison, APY's 80CCD(1) share after 80CCD(1B), keep-alive checker); the PPF ₹500 and SSY
 //               ₹250 minimums agree between the calculators and the keep-alive checker. Tax saved by a ₹1.5 lakh deposit
 //               (old regime, ₹20 lakh salary, other 80C of 0, ₹1 lakh and ₹1.5 lakh) is the same on every scheme
 //               page and equals TB.tax.compute with and without the deduction; march-tax-saver's 80C room and
@@ -406,12 +406,17 @@ const NOTE_EXEMPT = { "epf-calculator/": "EPF's rate is set for a tax year, not 
       }
       await p.close();
     }
-    // APY: 80CCD(1) sits inside the 80C limit
+    // APY is an 80CCD scheme: the shared rule for your own NPS (TB.tax.npsOwn) puts it under 80CCD(1B) first, the rest
+    // under 80CCD(1) inside the 80C limit (as income-tax-calculator and tests/pension_crosscheck.js). Cap for 80CCD(1):
+    // 10% of salary, the page having no basic pay box.
     const a = await open("atal-pension-yojana-calculator/");
     const ap = await a.evaluate(`(() => { var r = __R("atal-pension-yojana-calculator", { join: 30, pension: "5000", freq: "m", regime: "old", salary: ${SAL}, c80: 145000 });
-      return [r.n.saveYear, Math.round(__ref80(${SAL}, 145000, r.n.yearly)), r.n.yearly, (TB.T.data() || {}).c80]; })()`);
+      var sp = TB.tax.npsOwn(r.n.yearly, Math.round(${SAL} * 0.1), 145000), ded = sp.b1 + sp.ccd1In;
+      var t = function (d) { return TB.tax.compute({ regime: "old", age: 30, salary: ${SAL}, dedOld: d }).total; }, c0 = Math.min(TB.tax.L.c80, 145000);
+      return [r.n.saveYear, Math.round(t(c0) - t(c0 + ded)), r.n.yearly, (TB.T.data() || {}).c80, sp.b1, sp.ccd1In]; })()`);
     check("80C saved|atal-pension-yojana-calculator/|other 80C ₹1,45,000", ap[0] === ap[1],
-      "APY " + inr(ap[2]) + " a year with ₹1,45,000 of other 80C: page saves " + inr(ap[0]) + ", TB.tax.compute (only ₹5,000 left under " + inr(L.c80) + ") " + inr(ap[1]));
+      "APY " + inr(ap[2]) + " a year with ₹1,45,000 of other 80C: page saves " + inr(ap[0]) + ", TB.tax.npsOwn (" + inr(ap[4]) + " under 80CCD(1B), "
+      + inr(ap[5]) + " under 80CCD(1) within " + inr(L.c80) + ") with TB.tax.compute " + inr(ap[1]));
     check("80C cap|APY c80", ap[3] === L.c80, "atal-pension-yojana-calculator c80 " + inr(ap[3]) + ", TB.tax.L.c80 " + inr(L.c80));
     await a.close();
     // keep-alive checker: its minimums and caps

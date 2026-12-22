@@ -1773,10 +1773,14 @@ P[:0] = [
     (r"^by (\d{1,2} " + _MON + r" \d{4})$", "$1 तक"),
     (r"^late: the due date has passed, and a late return is possible until (\d{1,2} " + _MON + r" \d{4}), with a fee of ₹1,000, or ₹5,000 if your income is over ₹5 lakh$",
      "देर से: अंतिम तारीख़ बीत चुकी है, और देर से रिटर्न $1 तक भरा जा सकता है, ₹1,000 के शुल्क के साथ, या आय ₹5 लाख से ज़्यादा हो तो ₹5,000 के साथ"),
-    (r"^No books or audit needed, as long as you declare at least " + A + r"\. File ITR-4 \(Sugam\) if your total income is up to ₹50 lakh, otherwise ITR-3, (.+)\.$",
-     "खाते-बही या ऑडिट की ज़रूरत नहीं, बशर्ते आप कम से कम $1 घोषित करें। कुल आय ₹50 लाख तक हो तो ITR-4 (सुगम) भरें, वरना ITR-3, $2।"),
-    (r"^No books or audit needed\. File ITR-4 \(Sugam\) if your total income is up to ₹50 lakh, otherwise ITR-3, (.+)\.$",
-     "खाते-बही या ऑडिट की ज़रूरत नहीं। कुल आय ₹50 लाख तक हो तो ITR-4 (सुगम) भरें, वरना ITR-3, $1।"),
+    (r"^No books or audit needed, as long as you declare at least " + A + r"\. (File ITR-4 \(Sugam\) .+)$",
+     "खाते-बही या ऑडिट की ज़रूरत नहीं, बशर्ते आप कम से कम $1 घोषित करें। $2"),
+    (r"^No books or audit needed\. (File ITR-4 \(Sugam\) .+)$", "खाते-बही या ऑडिट की ज़रूरत नहीं। $1"),
+    # the ITR-4 sentence (biz-presumptive.js, biz-freelancer.js)
+    (r"^File ITR-4 \(Sugam\) if your total income is up to " + _RS + r" and you have no short-term capital gains, no more than two house properties "
+     + r"and no farming income over " + A + r" \(the " + _LNK + r"ITR form finder(</a>) checks the other bars\); otherwise ITR-3, (.+)\.$",
+     "अगर आपकी कुल आय $1 तक है, कोई अल्पकालिक पूँजीगत लाभ नहीं है, दो से ज़्यादा मकान नहीं हैं और खेती की आय $2 से ज़्यादा नहीं है, "
+     "तो ITR-4 (सुगम) भरें (बाकी शर्तें $3ITR फ़ॉर्म खोजक$4 जाँचता है); वरना ITR-3, $5।"),
     (r"^Turnover over ₹20 lakh: check whether you need GST registration with the " + _LNK + r"GST registration checker(</a>)\.$",
      "₹20 लाख से ज़्यादा टर्नओवर: $1GST पंजीकरण जाँच$2 से देखें कि क्या आपको GST पंजीकरण चाहिए।"),
     (r"^Turnover over ₹10 lakh: in Manipur, Mizoram, Nagaland and Tripura a business supplying services needs GST registration from ₹10 lakh; check with the "

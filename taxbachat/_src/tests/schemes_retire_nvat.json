@@ -175,6 +175,46 @@
    "expect": {
     "hint": "~₹250 a year is the minimum"
    }
+  },
+  {
+   "name": "Corpus of exactly ₹8,00,000 at 18 (regression: it allowed only 80%): PFRDA's 2025 guidelines (PIB) say full withdrawal if the corpus is ₹8 lakh or less, so all 8,00,000 can come out, as on nps-calculator",
+   "in": {
+    "cage": 17,
+    "amt": 0,
+    "step": 0,
+    "eq": 50,
+    "req": 0,
+    "rdebt": 0,
+    "ann": 6,
+    "salary": 0,
+    "own1b": 0,
+    "oded": 0,
+    "regime": "new",
+    "bal": 800000
+   },
+   "expect": {
+    "n.lump": 800000
+   }
+  },
+  {
+   "name": "Corpus of ₹8,00,001 at 18: above ₹8 lakh, up to 80% = 6,40,001",
+   "in": {
+    "cage": 17,
+    "amt": 0,
+    "step": 0,
+    "eq": 50,
+    "req": 0,
+    "rdebt": 0,
+    "ann": 6,
+    "salary": 0,
+    "own1b": 0,
+    "oded": 0,
+    "regime": "new",
+    "bal": 800001
+   },
+   "expect": {
+    "n.lump": 640001
+   }
   }
  ]
 }

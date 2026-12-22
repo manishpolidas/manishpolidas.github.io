@@ -162,6 +162,40 @@
    "expect": {
     "n.saveYear": 0
    }
+  },
+  {
+   "name": "APY with the 80C limit full (regression: it saved ₹0): old regime, salary 15 lakh, join 40 for ₹5,000 = ₹1,454 × 12 = ₹17,448 a year, all under 80CCD(1B) (TB.tax.npsOwn), at 30% with cess: 17,448 × 31.2% = 5,444, as own NPS on income-tax-calculator",
+   "in": {
+    "join": 40,
+    "pension": "5000",
+    "freq": "m",
+    "regime": "old",
+    "salary": 1500000,
+    "age": 30,
+    "c80": 150000
+   },
+   "expect": {
+    "n.ded80ccd1b": 17448,
+    "n.ded80ccd1": 0,
+    "n.saveYear": 5444
+   },
+   "tol": 2
+  },
+  {
+   "name": "APY, 80C empty: the same ₹6,924 goes under 80CCD(1B) first, not into the ₹1.5 lakh limit",
+   "in": {
+    "join": 30,
+    "pension": "5000",
+    "freq": "m",
+    "regime": "old",
+    "salary": 1200000,
+    "age": 30,
+    "c80": 0
+   },
+   "expect": {
+    "n.ded80ccd1b": 6924,
+    "n.ded80ccd1": 0
+   }
   }
  ]
 }

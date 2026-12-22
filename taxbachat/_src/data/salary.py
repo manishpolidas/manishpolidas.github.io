@@ -151,7 +151,7 @@ B = [
         old="10(5), Rule 2B", new="11, Sch. III, Rule 278", src="itd",
         steps=[
             ("Check your salary has LTA", "It has to be part of your pay, and the exemption can't be more than the LTA amount."),
-            ("Travel within India on leave", "Economy air fare, AC first-class rail fare or bus fare by the shortest route counts. Hotels, food and sightseeing don't."),
+            ("Travel within India on leave", "By air, the fare for the class of travel you are entitled to (rule 278(1)(i)); otherwise the AC first-class rail fare, or the first-class or deluxe bus fare, by the shortest route counts. Hotels, food and sightseeing don't."),
             ("Claim it with your employer", "Hand in tickets and boarding passes with Form 124, which replaced Form 12BB, by your employer's cut-off, usually before the year's last payroll."),
             ("Plan two trips between 2026 and 2029", "Two journeys count in each block of four calendar years. One unused journey can move into the first year of the next block."),
         ],
@@ -165,7 +165,7 @@ B = [
             ("Income-tax Rules, 2026, rule 278: travel concession", "https://www.incometaxindia.gov.in/w/rule-278-1"),
             ("Form 124, the statement of claims you give your employer (PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/form-no-124"),
         ],
-        checked="2026-12-08",
+        checked="2026-12-22",
     ),
     dict(
         slug="professional-tax-deduction",

@@ -26,7 +26,8 @@
 //   Commutation        family-pension-tax-calculator and pro-retirement-plan: government (all exempt), with gratuity (a
 //                      third of the full value), without (half), at 33%, 50% and 100% commuted.
 //   Family pension     family-pension-tax-calculator and income-tax-calculator: tax with the same family pension.
-//   Text               the EPF pages' sentences on the TDS limit match the calculator (no TDS up to and including ₹50,000).
+//   Text               the EPF pages' sentences on the TDS limit match the calculator: TDS from ₹50,000, at the limit itself
+//                      (section 392(7) of the Income-tax Act, 2025: "where the aggregate amount of such payment is ₹ 50000 or more").
 //   Blank and zero     every calculator above, every box empty and then every box 0: no NaN, Infinity or "undefined" on
 //                      the page or in the result's numbers.
 // By design, not checked:
@@ -51,14 +52,6 @@ const TODAY = new Date("2026-12-18T12:00:00+05:30");   // tax year 2026-27, what
 
 // Known bugs: check key -> note. The check still runs; a pass prints "FIXED?" so the entry can go.
 const FIXME = {
-  "APY tax saved|join 18 for ₹1,000 (₹504 a year), 80C full|atal-pension-yojana-calculator/": "FIXME: with the ₹1.5 lakh 80C limit already full, atal-pension-yojana-calculator saves ₹0 on ₹504 a year of APY (it deducts APY only inside the 80C/80CCE room), while the same amount as own NPS on income-tax-calculator (TB.tax.npsOwn) goes under 80CCD(1B) and saves ₹157 at the 30% slab. APY is a pension scheme notified under section 80CCD, so 80CCD(1B)'s extra ₹50,000 should cover it too: the APY page should use TB.tax.npsOwn",
-  "APY tax saved|join 30 for ₹3,000 (₹4,164 a year), 80C full|atal-pension-yojana-calculator/": "FIXME: as above: ₹4,164 a year of APY with 80C full: APY page ₹0, income-tax-calculator (80CCD(1B)) ₹1,299",
-  "APY tax saved|join 40 for ₹5,000 (₹17,448 a year), 80C full|atal-pension-yojana-calculator/": "FIXME: as above: ₹17,448 a year of APY with 80C full: APY page ₹0, income-tax-calculator (80CCD(1B)) ₹5,444",
-  "NPS small corpus|₹8,00,000|nps-vatsalya-calculator/": "FIXME: a corpus of exactly ₹8 lakh: nps-calculator lets all ₹8,00,000 out as a lump sum (P <= small), nps-vatsalya-calculator only ₹6,40,000, 80% (it tests P < small). PFRDA's rule is \"₹8 lakh or less\"; sret-nvat.js should use <=",
-  "pension tax|NPS annuity ₹15,00,000 a year|pro-retirement-plan/": "FIXME: pro-retirement-plan taxes the NPS annuity as salary, with the standard deduction (pensionTax(pen + penOther) puts both in salary): ₹97,500 on ₹15 lakh a year at 60. An annuity bought from an insurer is income from other sources, as senior-citizen-tax-calculator has it (its annuity box): ₹1,09,200. Only an employer's pension is salary; the plan should put the annuity in other",
-  "pension tax|NPS annuity ₹30,00,000 a year|pro-retirement-plan/": "FIXME: as above: ₹30 lakh of NPS annuity: pro-retirement-plan ₹4,75,800 (as salary), senior-citizen-tax-calculator ₹4,99,200 (other income)",
-  "EPF TDS wording|epf-withdrawal-after-five-years/": "FIXME: the article says \"TDS of 10% applies when the payout is ₹50,000 or more\"; epf-withdrawal-tax-calculator and tds-rate-finder cut no TDS on exactly ₹50,000 (both say TDS is only above ₹50,000 and flag the old \"from ₹50,000\" rule as uncertain). The sentence should say \"above ₹50,000\", or the calculators should change if the 2025 Act says otherwise",
-  "EPF TDS wording|epf-calculator/ (notes)": "FIXME: epf-calculator's note says \"TDS of 10% if it is ₹50,000 or more\"; the EPF withdrawal calculator and TDS rate finder cut none at exactly ₹50,000 (see the entry above)"
 };
 
 // In each page: __R(slug, inputs) reads the form, types the inputs in (as tests/run.js does) and runs the page's sum.
@@ -147,7 +140,7 @@ const HELP = `
       const t = c.ee + c.er + c.inte + c.intr, n = ew[i], free = c.yrs >= 5 || c.why === "forced";
       const tag = inr(t) + ", " + c.yrs + " years" + (c.why ? " (" + c.why + ")" : "") + (c.pan === "n" ? ", no PAN" : "");
       const wantTaxable = free ? 0 : c.er + c.intr + Math.min(c.c80, c.ee) + c.inte;
-      const wantTds = free || t <= THR ? 0 : Math.round(t * (c.pan === "n" ? EW.np : EW.rate));
+      const wantTds = free || t < THR ? 0 : Math.round(t * (c.pan === "n" ? EW.np : EW.rate));
       check("EPF tax-free|" + tag, n.taxFree === (free ? 1 : 0), "epf-withdrawal-tax-calculator says " + (n.taxFree ? "tax-free" : "taxable") + ", the five-year rule says " + (free ? "tax-free" : "taxable"));
       check("EPF taxable part|" + tag, n.taxable === wantTaxable, "epf-withdrawal-tax-calculator: " + inr(n.taxable) + ", wanted " + inr(wantTaxable));
       check("EPF TDS|" + tag, n.tds === wantTds, "epf-withdrawal-tax-calculator: TDS " + inr(n.tds) + ", wanted " + inr(wantTds));
@@ -342,7 +335,9 @@ const HELP = `
   // ---- 10. what the EPF pages say about the TDS limit
   {
     const THR = EW.thr, lim = "₹" + THR.toLocaleString("en-IN");
-    const re = new RegExp("TDS[^.]*" + lim.replace(/[₹,]/g, (x) => "\\" + x) + " or more|" + lim.replace(/[₹,]/g, (x) => "\\" + x) + " or more[^.]*TDS");
+    // 392(7) cuts TDS from the limit itself, so a sentence giving it as "above" or "over" the limit, or none at "or less", is wrong.
+    const q = lim.replace(/[₹,]/g, (x) => "\\" + x);
+    const re = new RegExp("TDS[^.]*(above|over|more than) " + q + "|(above|over|more than) " + q + "[^.]*TDS|TDS[^.]*" + q + " or less|" + q + " or less[^.]*TDS");
     const texts = {};
     for (const rel of ["epf-withdrawal-after-five-years/", "employer-pf-contribution/", "epf-and-vpf/", "transfer-epf-when-changing-jobs/", "epf-withdrawal-tax-calculator/"]) {
       texts[rel] = await (await open(rel)).evaluate(() => document.querySelector("main").textContent.replace(/\s+/g, " "));
@@ -350,7 +345,7 @@ const HELP = `
     texts["epf-calculator/ (notes)"] = (await run("epf-calculator/", [{ basic: 600000, age: 30, ret: 58, grow: 0, rate: EC.rate, vpf: 0, base: "full", eps: "yes" }], (r) => (r.notes || []).join(" ")))[0];
     for (const [rel, t] of Object.entries(texts)) {
       const m = t.match(re);
-      check("EPF TDS wording|" + rel, !m, rel + " says \"" + (m && m[0].trim()) + "\", but epf-withdrawal-tax-calculator and tds-rate-finder cut no TDS on a payout of exactly " + lim + " (TDS only above it)");
+      check("EPF TDS wording|" + rel, !m, rel + " says \"" + (m && m[0].trim()) + "\", but epf-withdrawal-tax-calculator and tds-rate-finder cut TDS on a payout of " + lim + " or more (section 392(7))");
     }
   }
 

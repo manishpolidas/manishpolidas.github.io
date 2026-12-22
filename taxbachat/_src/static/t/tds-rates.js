@@ -24,9 +24,11 @@
       else if (amt > 30000) { base = amt; why = "this single payment is above ₹30,000"; }
       else why = "this payment is within ₹30,000 and the year’s total is within ₹1 lakh";
     } else {
-      if (row.id === "property" ? total >= row.thr : total > row.thr) {
+      // Property (393(1)) and EPF (392(7), "₹ 50000 or more") apply at the limit itself; the others above it.
+      var atLim = row.id === "property" || row.id === "epf";
+      if (atLim ? total >= row.thr : total > row.thr) {
         base = prior > row.thr ? amt : total - done;
-        why = prior > row.thr ? "the limit was already crossed" : "the year’s total is above the limit, so TDS is on all of it" + (done ? " (less the " + T.money(done) + " TDS was already deducted on)" : "");
+        why = prior > row.thr ? "the limit was already crossed" : "the year’s total is " + (atLim ? "at or above" : "above") + " the limit, so TDS is on all of it" + (done ? " (less the " + T.money(done) + " TDS was already deducted on)" : "");
       } else why = "the year’s total is within the limit of " + T.money(row.thr);
     }
     return { base: base, why: why };

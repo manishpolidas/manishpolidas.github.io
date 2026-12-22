@@ -14,7 +14,17 @@ const CASES = {
   "march-tax-saver": [ex("march-tax-saver"), "sal=1500000&regime=old&c80=50000", "sal=1800000&regime=new", "sal=1400000&regime=old&c80=150000&basic=560000", "sal=0", "sal=1275001&regime=new", "sal=1500000&regime=old&c80=250000", "sal=1200000&regime=old&age=82&c80=200000", "sal=1500000&regime=old&basic=600000&nps=60000"],
   "advance-tax-calculator": [ex("advance-tax-calculator"), "tax=250000&tds=100000", "tax=250000&tds=250000", "tax=8000", "how=inc&salary=1800000&age=60&res=res", "tax=400000&tds=50000&p1=0&p2=20000", "tax=5000&tds=8000", "tax=0", "how=inc&salary=0", "how=inc&age=70&other=600000", "how=inc&age=82&other=1500000", "how=inc&salary=1275001", "how=inc&res=nr&other=900000", "how=inc&salary=1500000&res=nr"],
   "tds-rest-of-year-calculator": [ex("tds-rest-of-year-calculator"), "tax=120000&tds=80000", "tax=120000&tds=150000&months=3", "tax=120000&tds=120000&months=2", "tax=0&months=2", "tax=120000&tds=80000&months=0", "tax=120000&tds=150000&months=0", "tax=120000&tds=120000&months=0", "tax=120000&tds=80000&months=1", "tax=120000&tds=100000&months=3", "tax=120000&months=12", "tax=-5", "tax=100&months=13", "tax=100&months=1.5", ""],
-  "tax-year-converter": [ex("tax-year-converter"), "by=date&when=2026-05-01", "by=date&when=2026-03-31", "by=date&when=1990-01-01", "by=fy&fy=2021-22", "by=fy&fy=2023-24", "by=fy&fy=2025-26", "by=fy&fy=2017-18", "by=fy&fy=1995-96", "by=fy&fy=2027-28", "by=fy&fy=abc", "by=fy&fy=", "by=date&when=", ""]
+  "tax-year-converter": [ex("tax-year-converter"), "by=date&when=2026-05-01", "by=date&when=2026-03-31", "by=date&when=1990-01-01", "by=fy&fy=2021-22", "by=fy&fy=2023-24", "by=fy&fy=2025-26", "by=fy&fy=2017-18", "by=fy&fy=1995-96", "by=fy&fy=2027-28", "by=fy&fy=abc", "by=fy&fy=", "by=date&when=", ""],
+  "gratuity-calculator": [ex("gratuity-calculator"), "sector=cov&how=norm&joined=2016-01-01&left=2026-12-31&basic=30000&total=100000&rule50=1",
+    "how=working&recv=500000&sal=2000000", "how=working", "sector=govt&joined=2016-01-01&left=2026-12-31", "sector=govt&joined=2016-01-01&left=2026-12-31&recv=900000",
+    "joined=2016-01-01", "joined=2022-01-01&left=2021-01-01", "joined=2022-01-01&left=2026-06-30&basic=50000", "joined=2022-01-01&left=2026-08-30&basic=50000",
+    "joined=2023-01-01&left=2026-06-30&basic=50000", "how=fixed&joined=2024-01-01&left=2026-06-30&basic=50000", "how=fixed&joined=2026-01-01&left=2026-06-30&basic=40000&regime=old&sal=3000000",
+    "sector=not&joined=2010-01-01&left=2026-06-30&basic=50000&avg10=55000&prior=100000&recv=800000", "joined=1980-01-01&left=2026-06-30&basic=500000&sal=1500000",
+    "joined=2026-06-30&left=2026-06-30&basic=500000", "how=death&joined=2026-01-01&left=2026-03-15&basic=50000", "joined=2020-01-01&left=2026-06-30",
+    "joined=2010-01-01&left=2026-06-30&basic=60000&recv=3000000&prior=500000&regime=old&age=62&sal=1200000&oth=100000&ded=150000"],
+  "ppf-ssy-keep-alive-checker": [ex("ppf-ssy-keep-alive-checker"), "", "ppf=1&ppf_miss=3", "ppf=1&ppf_miss=1&ssy=1&ssy_miss=1&ssy_yrs=1",
+    "ssy=1&ssy_miss=1&ssy_yrs=16", "ssy=1&ssy_miss=0&ssy_yrs=16", "ppf=1&ssy=1&ssy_miss=2&ssy_yrs=16", "ssy=1&ssy_miss=1", "ssy=1&ssy_miss=5&ssy_yrs=2",
+    "ssy=1&ssy_miss=16", "ssy=1&ssy_yrs=22", "ppf=1&ppf_miss=16", "ppf=1&ppf_miss=1.5", "ssy=1&ssy_miss=15&ssy_yrs=14"]
 };
 // Every built Hindi calculator page needs at least one input set above.
 {

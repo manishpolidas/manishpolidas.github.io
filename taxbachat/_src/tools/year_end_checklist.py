@@ -99,6 +99,7 @@ def pages(ui):
         f'<p class="hint" data-from="{_next(m31["iso"])}" hidden><b>Tax year {E(ui.TAX_YEAR)} ended on {E(m31["long"])}.</b> '
         f'See the {ui.tool("calendar", "tax calendar")} and the {ui.tool("tax-saving-plan", "tax-saving plan")} for the new year.</p>'
         f'<fieldset class="ye-who"><legend>My situation</legend>{picks}</fieldset>'
+        f'<p class="vh" id="ye-status" role="status" aria-live="polite"></p>'
         f'<p class="hint ye-ask">Pick at least one situation to see your list.</p>'
         f'<div class="ye-out">{secs}</div>'
         f'<section class="sp"><h2>About this list</h2>' + ui.bullets([

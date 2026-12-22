@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 191,
+ "count": 192,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -1329,6 +1329,41 @@
     "c_disc": "40000"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "swp-tax-calculator",
+   "name": "SWP tax calculator",
+   "group": "invest",
+   "blurb": "Tax on a systematic withdrawal plan: the gain in each monthly withdrawal, short or long term, the tax and what you keep each year, with an FD to compare.",
+   "url": "https://manishpolidas.github.io/taxbachat/swp-tax-calculator/",
+   "keywords": [
+    "swp",
+    "systematic withdrawal plan",
+    "monthly income from mutual fund",
+    "withdrawal",
+    "retirement income",
+    "fifo",
+    "ltcg",
+    "stcg",
+    "debt fund",
+    "hybrid fund",
+    "pension from mutual fund",
+    "fd vs swp"
+   ],
+   "example": {
+    "cp": "2000000",
+    "pm": "lump",
+    "bd": "2024-04-01",
+    "ty": "eq",
+    "sd": "2026-04-01",
+    "wd": "25000",
+    "yrs": "10",
+    "ret": "10",
+    "inc": "600000",
+    "regime": "new",
+    "fdr": "7"
+   },
+   "empty": "Enter the amount, the dates and the monthly withdrawal to see the tax."
   },
   {
    "slug": "tax-loss-harvesting-calculator",

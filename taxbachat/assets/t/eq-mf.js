@@ -108,7 +108,7 @@
       }), [["Extra tax", "", "", "", "", "", "", "", Math.round(d.extra + idcwTax)]]);
 
       return {
-        verdict: verdict, sub: sub.join(" "), table: table, rows: out, html: Q.next(totalGain), hint: hint.join("<br>"), work: work, csv: csv,
+        verdict: verdict, sub: sub.join(" "), table: table, rows: out, html: Q.next(totalGain, [["swp-tax-calculator", "Taking a monthly income instead? Tax on an SWP"]]), hint: hint.join("<br>"), work: work, csv: csv,
         notes: ["Fund types follow the law, not the fund house’s label: the factsheet’s portfolio shows whether a fund holds 65% or more in Indian shares, or more than 65% in debt and money market instruments. STT on redemption is not deductible."],
         n: { gain: totalGain, st111a: d.n1.b.st111a, stSlab: d.n1.b.stSlab, lt112a: d.n1.b.lt112a, lt112: d.n1.b.lt112, free: free,
           tax: d.extra, idcwTax: idcwTax, cf: cf, g1: sales.length ? sales[0].gain : 0, long1: sales.length && sales[0].f.long ? 1 : 0 },

@@ -24,7 +24,28 @@ const CASES = {
     "joined=2010-01-01&left=2026-06-30&basic=60000&recv=3000000&prior=500000&regime=old&age=62&sal=1200000&oth=100000&ded=150000"],
   "ppf-ssy-keep-alive-checker": [ex("ppf-ssy-keep-alive-checker"), "", "ppf=1&ppf_miss=3", "ppf=1&ppf_miss=1&ssy=1&ssy_miss=1&ssy_yrs=1",
     "ssy=1&ssy_miss=1&ssy_yrs=16", "ssy=1&ssy_miss=0&ssy_yrs=16", "ppf=1&ssy=1&ssy_miss=2&ssy_yrs=16", "ssy=1&ssy_miss=1", "ssy=1&ssy_miss=5&ssy_yrs=2",
-    "ssy=1&ssy_miss=16", "ssy=1&ssy_yrs=22", "ppf=1&ppf_miss=16", "ppf=1&ppf_miss=1.5", "ssy=1&ssy_miss=15&ssy_yrs=14"]
+    "ssy=1&ssy_miss=16", "ssy=1&ssy_yrs=22", "ppf=1&ppf_miss=16", "ppf=1&ppf_miss=1.5", "ssy=1&ssy_miss=15&ssy_yrs=14"],
+  "presumptive-tax-calculator": [ex("presumptive-tax-calculator"), "", "kind=biz", "kind=prof", "kind=veh&mo_1=",
+    "kind=biz&dig=2500000&cash=500000&sal=600000&oth=50000&tds=20000", "kind=biz&dig=40000000&cash=0", "kind=biz&dig=20000000&cash=5000000",
+    "kind=biz&dig=40000000&actual=3000000", "kind=biz&dig=20000000&cash=0&actual=500000", "kind=biz&dig=20000000&cash=0&actual=3000000",
+    "kind=biz&dig=20000000&actual=-100000", "kind=biz&dig=5000000&actual=200000&sal=900000", "kind=biz&dig=1000000&res=nr", "kind=biz&dig=1000000&res=nr&actual=200000",
+    "kind=biz&dig=3000000&cash=20000000&ded=150000&age=62", "kind=biz&dig=12000000&ded=200000&sal=1500000", "kind=biz&dig=1500000&cash=500000",
+    "kind=prof&dig=4000000&cash=500000", "kind=prof&dig=8000000", "kind=prof&dig=6000000&cash=1000000&actual=2000000", "kind=prof&dig=500000&tds=60000",
+    "kind=veh&vt_1=heavy&wt_1=16.2&mo_1=12&vt_2=other&mo_2=8", "kind=veh&vt_1=heavy&wt_1=10&mo_1=13", "kind=veh&vt_1=heavy&mo_1=5", "kind=veh&vt_1=other&wt_1=3",
+    "kind=veh&vt_1=heavy&wt_1=40&mo_1=12&vt_2=heavy&wt_2=40&mo_2=12&vt_3=heavy&wt_3=40&mo_3=12&vt_4=heavy&wt_4=40&mo_4=12&vt_5=heavy&wt_5=40&mo_5=12&vt_6=heavy&wt_6=40&mo_6=12&sal=1200000",
+    "kind=veh&vt_1=other&mo_1=12&vt_2=other&mo_2=12&vt_3=other&mo_3=12&vt_4=other&mo_4=12&vt_5=other&mo_5=12&vt_6=other&mo_6=12&vt_7=other&mo_7=12&vt_8=other&mo_8=12&vt_9=other&mo_9=12&vt_10=other&mo_10=12&vt_11=other&mo_11=12",
+    "kind=veh&vt_1=other&mo_1=12&vt_2=other&mo_2=12&vt_3=other&mo_3=12&vt_4=other&mo_4=12&vt_5=other&mo_5=12&vt_6=other&mo_6=12&vt_7=other&mo_7=12&vt_8=other&mo_8=12&vt_9=other&mo_9=12&vt_10=other&mo_10=12&vt_11=other&mo_11=12&actual=900000"],
+  "senior-citizen-tax-calculator": [ex("senior-citizen-tax-calculator"), "", "pen=400000", "pen=400000&age=55", "pen=400000&age=130",
+    "age=68&pen=900000&bint=300000&scss=200000&ann=100000&rent=240000&ded=150000", "age=82&pen=600000&bint=80000", "age=70&bint=90000&res=nr",
+    "age=70&pen=1500000&bint=200000&res=nr", "age=65&pen=500000&biz=1", "age=65&pen=1800000&bint=150000&biz=1", "age=77&pen=500000&bint=150000&same=1",
+    "age=77&pen=500000&bint=150000", "age=77&pen=500000&bint=150000&rent=100000&same=1", "age=60&scss=300000", "age=90&pen=3000000&ded=200000"],
+  "home-loan-tax-calculator": [ex("home-loan-tax-calculator"), "", "home=200000", "home=300000&prin=200000&salary=1800000&dedx=50000",
+    "use=let&home=400000&prin=100000&rentin=240000&mtax=10000&salary=1500000", "use=let&home=600000&rentin=120000&salary=2500000",
+    "use=let&home=100000&rentin=300000&salary=1200000", "use=let&rentin=100000&mtax=200000&home=100000", "home=200000&share=150", "home=200000&share=50&prin=200000&salary=2000000",
+    "home=200000&purpose=fix&salary=1500000", "home=250000&late=1&salary=1500000&hrax=200000", "home=200000&pos=no&pre=300000&salary=1500000",
+    "home=200000&pos=no&pre=300000&salary=1500000&hrax=100000", "home=180000&pos=2024&pre=500000&salary=1600000",
+    "home=350000&first=eea&salary=2000000&dedx=100000", "home=260000&first=ee&salary=2000000", "home=150000&prin=150000&epf=100000&c80=50000&salary=1500000",
+    "home=200000&prin=100000&stamp=60000&salary=3000000", "home=200000&prin=150000", "salary=1200000&home=0&prin=0"]
 };
 // Every built Hindi calculator page needs at least one input set above.
 {

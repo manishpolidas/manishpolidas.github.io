@@ -72,6 +72,12 @@ def main():
         results.append(run(os.path.basename(f), [py, f], env))
         print(("PASS " if results[-1][1] else "FAIL ") + results[-1][0], flush=True)
 
+    # --- add-only block (break_sources): every break and calculator cites official, recently checked sources ---
+    for f in ["tests/break_sources.py"]:
+        results.append(run(os.path.basename(f), [py, f], env))
+        print(("PASS " if results[-1][1] else "FAIL ") + results[-1][0], flush=True)
+    # --- end break_sources block ---
+
     jobs = [("run.js", [node, "tests/run.js"])]
     for f in sorted(os.listdir(TESTS)):
         if not f.endswith(".js") or f in HELPERS or f == "run.js":

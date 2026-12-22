@@ -658,6 +658,12 @@ Q("refund", "filing", "How do I get my income tax refund and check its status?",
   "in to the e-filing portal.",
   br=["claim-a-tds-refund"], tl=["refund-estimator"], alt=["itr refund status", "refund not received", "tax refund kab milega",
   "income tax refund delay", "tds refund"], kw="refund status tds refund delay", s=["efile"])
+Q("refund-interest", "filing", "Is interest on an income tax refund taxable?",
+  "Yes. Extra tax comes back when you file, with interest of 0.5% a month, and that interest is itself taxable, as income from other "
+  "sources in the year you get it. None is paid on a refund under 10% of your tax.",
+  br=["claim-a-tds-refund"], tl=["refund-estimator"],
+  alt=["244a", "section 437 interest", "interest on refund taxable", "refund interest tax", "interest on it refund"],
+  kw="refund interest 244a 437 taxable other sources", s=["efile"])
 Q("ais", "filing", "What are AIS and Form 26AS, and why check them?",
   "The Annual Information Statement lists the salary, interest, dividends, share sales and TDS the department knows about, and "
   "Form 26AS shows tax credits. Check both before you file: income in AIS that you leave out of your return triggers an automatic notice.",
@@ -812,6 +818,13 @@ Q("msme-45", "biz", "Do I have to pay small suppliers within 45 days?",
   "Pay registered micro and small suppliers within the agreed time, at most 45 days (15 with no written agreement). A bill still unpaid "
   "and overdue at 31 March isn’t deductible until the year you pay it.",
   br=["pay-msme-suppliers-within-45-days"], tl=["msme-payment-tracker"], alt=["43b(h)", "msme payment rule", "msme 45 days"], kw="msme 43bh 45 days", s=["itd"])
+Q("cash-limits", "biz", "Can I take, receive or repay money in cash?",
+  "Take or repay a loan or property advance of ₹20,000 or more, or receive ₹2 lakh or more, only by bank: cash draws a penalty equal to "
+  "the amount. A business cost paid over ₹10,000 in cash in a day isn’t deductible.",
+  br=["cash-payment-limits"], tl=["cash-rules-checker"],
+  alt=["269ss", "269st", "269t", "40a(3)", "cash loan limit", "cash receipt limit 2 lakh", "cash payment limit 10000",
+       "cash expense disallowed", "property advance in cash", "repay loan in cash", "cash loan from a friend"],
+  kw="cash loan deposit advance receive repay 20000 2 lakh 10000 penalty 185 186 188 269ss 269st 269t 40a(3)", s=["itd"])
 
 # ---- family
 Q("clubbing", "family", "Does my spouse’s income get added to mine?",

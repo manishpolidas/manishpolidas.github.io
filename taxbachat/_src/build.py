@@ -1211,6 +1211,7 @@ GUIDE_CALC = {
     "gst-registration-threshold": ("gst-registration-checker", "GST registration need"),
     "export-services-under-lut": ("gst-export-checker", "export status under GST"),
     "pay-msme-suppliers-within-45-days": ("msme-payment-tracker", "MSME payment deadlines"),
+    "cash-payment-limits": ("cash-rules-checker", "whether cash is allowed"),
     "partner-salary-and-interest-from-a-firm": ("partner-remuneration-calculator", "partners’ pay and interest a firm can deduct"),
     "rent-without-hra-80gg": ("hra-calculator", "80GG deduction"),
     "additional-depreciation-on-new-machinery": ("business-capex-tax-calculator", "tax saved by additional depreciation"),

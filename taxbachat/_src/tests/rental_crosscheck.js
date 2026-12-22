@@ -47,16 +47,6 @@ const fy = (y) => y + "-" + String((y + 1) % 100).padStart(2, "0");
 
 // Known disagreements: check key -> note. The check still runs; a pass prints "FIXED?" so the entry can go.
 const FIXME = {};
-const SETOFF_NOTE = "FIXME: the rental calculator sets off min(loss, ₹2 lakh) whatever the other income is, and carries forward only the part over ₹2 lakh. " +
-  "Sections 109 and 110 set off only what the other heads can absorb and carry the rest forward; the loss register does this. " +
-  "With salary after the standard deduction plus other income under the loss, the rental calculator shows more set off and less carried forward " +
-  "(the tax is the same, as the engine floors income at nil; the carry-forward figure is what is wrong)";
-[["salary ₹0, other ₹0", "₹1,50,000 / ₹0 vs ₹0 / ₹1,50,000"], ["salary ₹0, other ₹80,000", "₹1,50,000 / ₹0 vs ₹80,000 / ₹70,000"],
-  ["salary ₹80,000, other ₹0", "₹1,50,000 / ₹0 vs ₹80,000 / ₹70,000"],
-  ["salary ₹0, other ₹80,000, loss ₹3,00,000", "₹2,00,000 / ₹1,00,000 vs ₹80,000 / ₹2,20,000"]].forEach(([k, nums]) => {
-  FIXME["set off only against other income there is, the rest carried|rental-income-tax-calculator vs loss-carry-forward-register|" + k] =
-    SETOFF_NOTE + ". Set off / carried, rental vs register: " + nums + ".";
-});
 
 (async () => {
   const { srv, base } = await serve();

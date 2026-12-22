@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 185,
+ "count": 186,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -4875,6 +4875,41 @@
     "when": "2026-12-09"
    },
    "empty": "Choose your tax year and what happened."
+  },
+  {
+   "slug": "cash-rules-checker",
+   "name": "Cash rules checker: loans, receipts and repayments",
+   "group": "money",
+   "blurb": "Can you take, receive or repay this in cash? The ₹20,000 and ₹2 lakh limits of sections 185, 186 and 188, and what to do instead.",
+   "url": "https://manishpolidas.github.io/taxbachat/cash-rules-checker/",
+   "keywords": [
+    "cash",
+    "cash loan",
+    "269ss",
+    "269st",
+    "269t",
+    "271d",
+    "271da",
+    "271e",
+    "185",
+    "186",
+    "188",
+    "cash gift",
+    "wedding cash",
+    "property advance",
+    "₹2 lakh cash",
+    "20000 cash",
+    "cash limit"
+   ],
+   "example": {
+    "kind": "recv",
+    "amt_1": "100000",
+    "d_1": "2027-02-10",
+    "amt_2": "150000",
+    "d_2": "2027-02-12",
+    "event": true
+   },
+   "empty": "Enter an amount to see whether cash is allowed."
   },
   {
    "slug": "chit-fund-return-calculator",

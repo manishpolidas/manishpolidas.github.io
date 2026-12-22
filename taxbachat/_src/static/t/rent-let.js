@@ -26,7 +26,9 @@
       var inc = R(NAV - std - I - pre5), bfUsed = 0, bfLeft = v.bf;
       if (v.bf && inc > 0) { bfUsed = Math.min(v.bf, inc); bfLeft = v.bf - bfUsed; inc -= bfUsed; }
       var loss = inc < 0 ? -inc : 0;
-      var setoff = Math.min(loss, TL.hpLoss), cfNow = loss - setoff;
+      // Set off only what the other income can absorb (sections 109, 110): old-regime salary after the standard deduction, plus other income.
+      var absorb = Math.max(0, (+v.salary || 0) - TL.stdOld) + Math.max(0, +v.other || 0);
+      var setoff = Math.min(loss, TL.hpLoss, absorb), cfNow = loss - setoff;
       var other = { salary: v.salary, other: v.other, age: v.age };
       var oB = TB.tax.compute(Object.assign({ regime: "old", hp: 0, dedOld: v.ded }, other));
       var oW = TB.tax.compute(Object.assign({ regime: "old", hp: inc, dedOld: v.ded }, other));

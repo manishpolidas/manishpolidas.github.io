@@ -38,7 +38,8 @@
     if (on === shown) return;
     shown = on;
     bar.classList.toggle("on", on);
-    a.tabIndex = on ? 0 : -1;
+    // no tabindex attribute while shown: site.css's [tabindex] focus rule would outrank the bar's own light ring
+    if (on) a.removeAttribute("tabindex"); else a.tabIndex = -1;
     bar.setAttribute("aria-hidden", on ? "false" : "true");
     root.classList.toggle("rbar-on", on);
     if (on) root.style.setProperty("--rbar-h", bar.offsetHeight + "px");

@@ -718,7 +718,7 @@ main:focus{outline:none}
   .rbar.on{transform:none;visibility:visible}
   .rbar-t{flex:1;margin:0;font-weight:600;font-size:15px;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
   .rbar-a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 4px;color:var(--onInk);font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
-  :root .rbar-a:focus-visible{outline:2px solid var(--onInk);outline-offset:1px}
+  html:root .rbar-a:focus-visible{outline:2px solid var(--onInk);outline-offset:1px}
   html.rbar-on{scroll-padding-bottom:calc(var(--rbar-h,60px) + 12px)}
   html.rbar-on #tb-notice{bottom:calc(var(--rbar-h,60px) + 12px)!important}
 }
@@ -811,6 +811,8 @@ main select:not([multiple]):not([size]):not(.yr){background-image:var(--chev)!im
 :root a:focus-visible,:root button:focus-visible,:root input:focus-visible,:root select:focus-visible,
 :root textarea:focus-visible,:root summary:focus-visible,:root .seg button:focus-visible,:root [tabindex]:not([tabindex="-1"]):focus-visible{outline:2px solid var(--accText);outline-offset:2px}
 :root .fld input:focus-visible,:root .fld select:focus-visible,:root .fld textarea:focus-visible,:root .fx2 input:focus-visible{outline:2px solid var(--accText);outline-offset:1px}
+/* A date field's calendar button takes focus on its own, and the field is then not :focus: ring the field. */
+html:root input[type=date]:focus-within:not(:focus){outline:2px solid var(--accText);outline-offset:1px}
 /* .seg clips overflow, so the ring goes inside the button with a paper gap (readable on a pressed, ink button too) */
 html:root .seg button:focus-visible{outline:2px solid var(--accText);outline-offset:-4px;box-shadow:inset 0 0 0 2px var(--paper)}
 .skip-calc:focus{left:180px}
@@ -1226,6 +1228,7 @@ html:root .seg button:focus-visible{outline:2px solid var(--accText);outline-off
 :root[data-skin=editorial] .out p.small,:root[data-skin=editorial] .out .tnotes p,:root[data-skin=editorial] .out small{color:var(--onAcc)}
 :root[data-skin=editorial] .out .cmp2 small{color:var(--e-muted)}
 :root[data-skin=editorial] .out>*:focus-visible,:root[data-skin=editorial] .out summary:focus-visible{outline:3px solid var(--onAcc)}
+:root[data-skin=editorial] .out .work summary:focus-visible{outline-color:var(--e-ink)}
 :root[data-skin=editorial] .out .tt tr.hi td{box-shadow:inset 0 -3px 0 var(--e-acct)}
 :root[data-skin=editorial] .out .plate{background:var(--face);border-color:var(--onAcc);--ink:var(--e-ink);--muted:var(--e-muted);--hair:var(--hair);--green:var(--e-green);--red:var(--e-red);--accText:var(--e-acct);color:var(--e-ink)}
 
@@ -1609,6 +1612,8 @@ html:root .seg button:focus-visible{outline:2px solid var(--accText);outline-off
 :root[data-skin=soft] .hero .rail button.today:before,:root[data-skin=soft] .hero .rail button[aria-pressed=true]:before{background:var(--onAcc);border-color:var(--onAcc)}
 :root[data-skin=soft] .hero .rail button[aria-pressed=true] em{text-decoration:underline;text-underline-offset:3px}
 :root[data-skin=soft] .hero .countdown b{color:var(--onAcc)}
+:root[data-skin=soft] .hero .dlcard{color:var(--ink)}
+:root[data-skin=soft] .hero .dlcard :focus-visible{outline-color:var(--accText)}
 :root[data-skin=soft] .cal-chip,:root[data-skin=soft] .chg-chip,:root[data-skin=soft] .learn-chip,:root[data-skin=soft] .ask-chip,:root[data-skin=soft] .adv-chip,:root[data-skin=soft] .my-chips button{border-radius:99px;border-color:var(--rule);background:var(--face)}
 :root[data-skin=soft] .cal-chip[aria-pressed=true],:root[data-skin=soft] .chg-chip[aria-pressed=true],:root[data-skin=soft] .learn-chip[aria-pressed=true],:root[data-skin=soft] .my-chips button[aria-pressed=true]{background:var(--acc);color:var(--onAcc);border-color:var(--acc)}
 :root[data-skin=soft] .cal-add,:root[data-skin=soft] .learn-add{border-radius:99px;border-color:var(--rule);color:var(--accText)}

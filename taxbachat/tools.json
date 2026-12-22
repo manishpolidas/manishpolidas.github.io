@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 186,
+ "count": 187,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -4875,6 +4875,34 @@
     "when": "2026-12-09"
    },
    "empty": "Choose your tax year and what happened."
+  },
+  {
+   "slug": "post-office-mis-calculator",
+   "name": "Post Office Monthly Income Scheme calculator",
+   "group": "schemes",
+   "blurb": "Monthly payout and five-year interest from POMIS, the single and joint caps, the tax on the interest at your slab and the TDS.",
+   "url": "https://manishpolidas.github.io/taxbachat/post-office-mis-calculator/",
+   "keywords": [
+    "pomis",
+    "post office mis",
+    "monthly income scheme",
+    "post office monthly income",
+    "mis calculator",
+    "monthly interest",
+    "joint account",
+    "tds on post office interest",
+    "80ttb",
+    "small savings"
+   ],
+   "example": {
+    "amt": "900000",
+    "acct": "1",
+    "sen": "n",
+    "regime": "new",
+    "salary": "0",
+    "oinc": "1500000"
+   },
+   "empty": "Enter the amount you put in to see the monthly payout."
   },
   {
    "slug": "cash-rules-checker",

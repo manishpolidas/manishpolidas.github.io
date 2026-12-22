@@ -365,6 +365,23 @@ def dl_answer(b):
     return f"{D['long']}{extra}."
 
 
+class Raw(str):
+    """Text that is already HTML: the guide's Q&A does not escape it."""
+
+
+def dl_answer_html(b):
+    """dl_answer() on the guide page: a dated answer is shown up to its day (India time), then the past-tense line."""
+    t, D = dl_answer(b), C.DEADLINES.get(b["dl"])
+    if not D or not D["iso"] or b["dl"] not in DL_PAST or not t.startswith(D["long"]):
+        return t
+    after = dl_passed(b["dl"])  # HTML
+    if b["gst"] and b["dl"] == "mar31":
+        after = (f"Tax year 2026-27 ended on {D['long']}, when turnover and eligibility were looked at; for 2027-28 the "
+                 f"date is {next_year_words(D['iso'])}. Check the exact test with your CA or the GST portal.")
+        after = E(after)
+    return Raw(until_text(D["iso"], E(t), after))
+
+
 def dl_short(b):
     d = b["dl"]
     if not d:
@@ -509,7 +526,8 @@ def hl(items, sub=None):
     for b in items:
         line = sub(b) if sub else b["line"]
         cls = ' class="ended"' if b["ended"] else ""
-        out.append(f'<a href="{b["url"]}"{cls}><b>{E(b["name"])}</b><i>{E(line)}</i>{short_amount(b)}</a>')
+        line = line if isinstance(line, Raw) else E(line)
+        out.append(f'<a href="{b["url"]}"{cls}><b>{E(b["name"])}</b><i>{line}</i>{short_amount(b)}</a>')
     return f'<div class="hl">{"".join(out)}</div>'
 
 
@@ -1345,7 +1363,7 @@ def build_break(b):
             (worth_line(b) + (" " + worth_math(b) if worth_math(b) else "")
              + " What it saves you depends on your income and the rest of your return.") if b["upto"]
             else "It depends on your numbers" + (f": {b['basis']}." if b["basis"] else ".")),
-           ("What is the deadline?", dl_answer(b)),
+           ("What is the deadline?", dl_answer_html(b)),
            ("Does it work in the new regime?",
             {"both": "Yes. It works in both the old and the new regime.",
              "old": "No. It only works if you choose the old regime for the year.",
@@ -1354,7 +1372,7 @@ def build_break(b):
         qas.append(("What changed for 2026-27?", b["changed"]))
     qas += [("Who is it for?", who_sentence(b)), ("Who does it?", C.BY[b["by"]][2]),
             ("Where is it in the law?", law_sentence(b))]
-    qa = "".join(f"<dt>{E(q)}</dt><dd>{E(a)}</dd>" for q, a in qas)
+    qa = "".join(f"<dt>{E(q)}</dt><dd>{a if isinstance(a, Raw) else E(a)}</dd>" for q, a in qas)
     rel = "".join(f'<a href="{x["url"]}"><span>{E(x["name"])}</span>{short_amount(x)}</a>' for x in related(b))
     cs = calcs_for(b)
     calc_box = lambda b: ('<p class="small calcs"><b>Work out your own figure:</b> ' + ", ".join(
@@ -1482,17 +1500,23 @@ def build_deadlines():
         items = [b for b in OPEN if b["dl"] == key]
         slugs = " ".join(b["slug"] for b in items)
         if D["iso"]:
-            count = f'<p class="countdown"><b data-left="{D["iso"]}">{E(D["long"])}</b>, {E(D["rail"])}.</p>'
+            # Shown up to the date (India time); from the next day, what the date was and what comes next.
+            count = (f'<p class="countdown" data-until="{D["iso"]}" hidden><b data-left="{D["iso"]}">{E(D["long"])}</b>, '
+                     f'{E(D["rail"])}.</p><p class="hint endnote" data-from="{day_after(D["iso"])}" hidden>'
+                     f'<b>{dl_passed(key)}</b></p>')
             ev = {"slug": "deadlines/" + D["slug"], "name": D["title"], "line": f"{len(items)} tax breaks to act on.",
                   "iso": D["iso"]}
             cal = (f'<button class="btn ghost" data-ics-one="{E(jdump(ev))}" data-file="{D["slug"]}.ics">'
                    f'Add {E(D["label"])} to my calendar</button>')
             n_ = len(items)
             lede = f"{n_} tax break{' needs' if n_ == 1 else 's need'} you to act by {D['long']}."
+            lede_html = until_text(D["iso"], E(lede), E(("The tax break below" if n_ == 1 else f"The {n_} tax breaks below")
+                                                     + f" had to be acted on by {D['long']}."))
         else:
             count, cal = "", ""
             lede = (f"{len(items)} tax breaks come with a sale, a job change or retirement rather than a date. Where "
                     f"there is a clock, such as reinvesting the gain from a house sale, each says how long you have.")
+            lede_html = E(lede)
         wa = f"{D['title']} (tax year {C.TAX_YEAR}): {C.SITE}/deadlines/{D['slug']}/"
         acts = (f'<div class="acts2"><button class="btn" data-saveall="{slugs}">Save all {len(items)} to my list</button>{cal}'
                 f'<button class="btn ghost" data-wa="{E(wa)}">{WA}Share on WhatsApp</button></div>') if items else ""
@@ -1505,7 +1529,7 @@ def build_deadlines():
                          f'<span>{sum(1 for b in OPEN if b["dl"] == k)}</span></a>'
                          for k, d in C.DEADLINES.items() if k != key)
         body = (f'<main class="w"><article class="bp">{crumb((None, "Deadlines"), (None, D["long"] if D["iso"] else D["label"]))}'
-                f'<h1>{nw(D["title"])}</h1>{count}<p class="lede">{E(lede)}</p>{year_end_note({"dl": key, "ended": False}) if key == "mar31" else ""}{ye_link(key)}{acts}{groups or "<p class=none>None right now.</p>"}'
+                f'<h1>{nw(D["title"])}</h1>{count}<p class="lede">{lede_html}</p>{year_end_note({"dl": key, "ended": False}) if key == "mar31" else ""}{ye_link(key)}{acts}{groups or "<p class=none>None right now.</p>"}'
                 f'<section class="sp"><h2>The other deadlines</h2><div class="hl">{others}</div></section></article></main>')
         desc = lede[:-1] + f", tax year {C.TAX_YEAR}"  # the description names the first breaks, as many as fit
         for i, b in enumerate(items):
@@ -1841,6 +1865,16 @@ def build_sections():
          scripts=("sections.js",))
 
 
+def changed_line(b):
+    """A break's "changed" line on the new-for-2026-27 list. One that names the day the break ends (field "ends") is
+    shown up to that day, India time, then its ended wording (ended_note())."""
+    t = b["changed"]
+    if not b.get("ends") or date_words(b["ends"]) not in t:
+        return t
+    after = (b.get("ended_text") or f"This was due to end on {date_words(b['ends'])}; check whether it was extended.")
+    return Raw(until_text(b["ends"], E(t), E(after.rstrip(";,") + ("" if after.rstrip(";,").endswith(".") else "."))))
+
+
 def build_new():
     items = [b for b in BR if b["newflag"]]
     body = (
@@ -1852,7 +1886,7 @@ def build_new():
         f'<li>Form 16 from your employer is now Form 130.</li>'
         f'<li>The new regime’s slabs and its zero tax up to ₹12 lakh of taxable income are unchanged from 2025-26.</li>'
         f'<li>Section numbers changed: the <a href="{C.BASE}sections/">section finder</a> maps old to new.</li></ul></section>'
-        f'<section class="sp"><h2>Breaks that changed</h2>{hl(items, sub=lambda b: b["changed"])}</section></article></main>'
+        f'<section class="sp"><h2>Breaks that changed</h2>{hl(items, sub=changed_line)}</section></article></main>'
     )
     page("new-for-2026-27/", f"What changed for tax year 2026-27 | {C.SITE_NAME}",
          f"{len(items)} income-tax breaks that changed for {C.TAX_YEAR}, the first year under the Income-tax Act, 2025.",
@@ -2157,6 +2191,39 @@ def day_after(iso):
     return (datetime.date.fromisoformat(iso) + datetime.timedelta(days=1)).isoformat()
 
 
+def until_text(iso, now, after="", tag="span"):
+    """HTML text that names a date: `now` is shown up to and including iso (India time) and removed after it by
+    site.js dated(); `after`, if given, is shown from the next day. Both are built hidden, like every dated line."""
+    out = f'<{tag} data-until="{iso}" hidden>{now}</{tag}>'
+    if after:
+        out += f'<{tag} data-from="{day_after(iso)}" hidden>{after}</{tag}>'
+    return out
+
+
+def next_year_words(iso):
+    """2027-03-15 -> 15 March 2028: the same date a year on."""
+    return date_words(f"{int(iso[:4]) + 1}{iso[4:]}")
+
+
+# What a dated deadline reads once it has passed (deadline pages and the guides' "What is the deadline?").
+DL_PAST = {"dec15": "the third advance tax instalment for 2026-27", "mar15": "the last advance tax instalment for 2026-27",
+           "dec31": "the last day for a belated return for 2025-26", "mar31": "the last day of tax year 2026-27",
+           "itr": "the due date of a 2026-27 return without business income",
+           "itrbiz": "the due date of a 2026-27 business return with no audit"}
+
+
+def dl_passed(key):
+    """The past-tense line (HTML) for a dated deadline in config.DEADLINES, and what comes next."""
+    D = C.DEADLINES[key]
+    t = E(f"{D['long']}, {DL_PAST[key]}, has passed.")
+    if key in ("itr", "itrbiz"):
+        return t + " A late return for 2026-27 can still be filed by 31 December 2027, with a fee."
+    if key == "dec31":
+        R = C.DEADLINES["mar31"]
+        return t + until_text(R["iso"], f" A filed 2025-26 return can still be revised until {E(R['long'])}.")
+    return t + E(f" The same steps apply for 2027-28, by {next_year_words(D['iso'])}.")
+
+
 def rate_note():
     """Beside small-savings rates: a neutral line that is true in any quarter, and, from the day after the quarter in
     config.RATE_QTR ends (site.js shows [data-from]), a lead-in saying these were that quarter's rates."""
@@ -2307,6 +2374,7 @@ class UI:
     bullets = staticmethod(bullets_html)
     table = staticmethod(table_html)
     faq = staticmethod(faq_html)
+    until = staticmethod(until_text)
     brk = staticmethod(brk)
     tool = staticmethod(tool_link)
     rep = staticmethod(rep)

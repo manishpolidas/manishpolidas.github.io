@@ -24,7 +24,9 @@
     var days = (Date.UTC(+q[0], +q[1] - 1, +q[2]) - Date.UTC(+p[0], +p[1] - 1, +p[2])) / 86400000;
     var w = Math.floor(days / 7), x = D.tips[((w % c) + c) % c];
     var box = $("learn-week-body");
-    box.innerHTML = "<h3>" + TB.esc(x.title) + "</h3><p>" + TB.esc(x.text) + ' <a class="lnk" href="' + TB.esc(x.href) + '">' + TB.esc(x.name) + "</a></p>";
+    // A tip naming a date that has passed (until, India time) reads its past wording.
+    var text = x.until && today() > x.until ? x.past : x.text;
+    box.innerHTML = "<h3>" + TB.esc(x.title) + "</h3><p>" + TB.esc(text) + ' <a class="lnk" href="' + TB.esc(x.href) + '">' + TB.esc(x.name) + "</a></p>";
     box.setAttribute("data-tip", x.id);
   }
 

@@ -195,8 +195,9 @@ def tools(ui):
                 "For income up to 31 March 2026 (tax year 2025-26, assessment year 2026-27) your employer gives you <b>Form 16</b>, in two parts: "
                 "Part A has the employer’s details and the TDS paid in each quarter, Part B the salary and tax sums. This reader is built around it.",
                 "From tax year 2026-27 the certificate is <b>Form 130</b> under the Income-tax Act, 2025 and the Income-tax Rules, 2026. The Income Tax "
-                "Department’s FAQ describes three parts, A, B and C, with the salary computation in Part C. The first Form 130 is due from employers by "
-                "15 June 2027.",
+                "Department’s FAQ describes three parts, A, B and C, with the salary computation in Part C. "
+                + ui.until("2027-06-15", "The first Form 130 is due from employers by 15 June 2027.",
+                           "The first Form 130 was due from employers by 15 June 2027."),
                 "<b>We have not checked the printed layout of Form 130 against the notified form.</b> The reader looks for the words next to each figure, "
                 "so it should work on it, but check every figure it reads from a Form 130.",
                 "Section numbers have changed with the new Act (80C is now 123, 80D is 126), and the reader knows both. Other new numbers may not match: "

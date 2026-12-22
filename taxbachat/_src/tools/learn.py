@@ -752,6 +752,34 @@ TIPS = [
 ]
 
 
+# Text that names a date which passes during the year: (last day, the wording from the next day). The page shows the
+# text up to that day, India time, then the past wording (site.js dated()); learn-tips.js and the feed do the same.
+REV_PAST = "The window to revise a 2025-26 return closed on 31 March 2027. A 2026-27 return can be revised until 31 March 2028."
+DATED = {
+    "For 2025-26 you can revise until 31 March 2027; after 31 December a late fee applies.": ("2027-03-31", REV_PAST),
+    "You can revise a return for 2025-26 until 31 March 2027. After 31 December 2026 there is a late fee: ₹1,000 if "
+    "income is up to ₹5 lakh, ₹5,000 otherwise.": ("2027-03-31", REV_PAST),
+    "A revised return for 2025-26 can be filed until 31 March 2027.": ("2027-03-31", REV_PAST),
+}
+
+
+def _dated(ui, text):
+    """text, HTML-escaped, with each sentence in DATED switched by date."""
+    out = ui.E(text)
+    for s, (iso, past) in DATED.items():
+        if s in text:
+            out = out.replace(ui.E(s), ui.until(iso, ui.E(s), ui.E(past)), 1)
+    return out
+
+
+def _tip_text(text, day):
+    """A weekly tip's text on day (ISO): the past wording once a dated sentence in it has passed."""
+    for s, (iso, past) in DATED.items():
+        if s in text and day > iso:
+            text = text.replace(s, past)
+    return text
+
+
 def _monday(d):
     return d - _dt.timedelta(days=d.weekday())
 
@@ -777,6 +805,7 @@ def tips_feed(ui, today=None):
     for k in range(8):
         m = mon - _dt.timedelta(days=7 * k)
         tid, title, text, slug = _tip_for(m)
+        text = _tip_text(text, m.isoformat())
         if slug not in ui.BYSLUG:
             raise AssertionError(f"tips: unknown break {slug}")
         br = ui.BYSLUG[slug]
@@ -991,7 +1020,7 @@ def myths_page(ui):
             srch = f'<a href="{E(src[1])}" rel="noopener">Source: {E(src[0])}</a>' if src else ""
             items.append(
                 f'<li class="learn-m" id="{mid}" data-g="{key}"><h3><span>Myth</span>{E(myth)}</h3>'
-                f'<p class="learn-fact"><b>Fact.</b> {E(fact)}</p><p class="learn-why"><b>Why.</b> {E(why)}</p>'
+                f'<p class="learn-fact"><b>Fact.</b> {_dated(ui, fact)}</p><p class="learn-why"><b>Why.</b> {E(why)}</p>'
                 f'<div class="learn-go">{go}<a class="learn-perm" href="#{mid}" aria-label="Link to this myth">#</a></div>'
                 f'<div class="learn-src">{srch}</div></li>')
         secs.append(f'<section class="learn-g" data-g="{key}" aria-labelledby="g-{key}"><h2 id="g-{key}">{E(name)}</h2><ul class="learn-l" style="list-style:none;margin:0;padding:0">{"".join(items)}</ul></section>')
@@ -1035,7 +1064,7 @@ def tips_page(ui):
             add = '<button type="button" class="learn-add" data-add="%s">Add to my calendar</button>' % iid
             lis += (f'<li class="learn-i" id="{iid}" data-iso="{iso}" data-who="{" ".join(who)}">'
                     f'<div class="learn-dt" aria-hidden="true"><b>{big}</b><i>{small}</i></div>'
-                    f'<div><h3>{E(title)}</h3><p><span class="learn-when">{E(_when(d))}.</span> {E(what)}</p>'
+                    f'<div><h3>{E(title)}</h3><p><span class="learn-when">{E(_when(d))}.</span> {_dated(ui, what)}</p>'
                     f'<div class="learn-meta2"><span class="learn-tag learn-{kind}">{E(KIND_NOTE[kind])}</span>'
                     f'{lk}<a href="{E(src[1])}" rel="noopener">Source: {E(src[0])}</a>{add}</div></div></li>')
         extra = ' <span class="learn-sec">Filing season</span>' if (y, m) >= (2027, 4) else ""
@@ -1045,8 +1074,12 @@ def tips_page(ui):
         if slug not in ui.BYSLUG:
             raise AssertionError(f"tips: unknown break {slug}")
         br = ui.BYSLUG[slug]
-        tips_js.append(dict(id=tid, title=title, text=text, href=br["url"], name=br["name"]))
-        tips_li.append(f'<li id="tip-{tid}"><b>{E(title)}.</b> {E(text)} <a class="lnk" href="{E(br["url"])}">{E(br["name"])}</a></li>')
+        tj = dict(id=tid, title=title, text=text, href=br["url"], name=br["name"])
+        for s_, (iso, past) in DATED.items():
+            if s_ in text:
+                tj.update(until=iso, past=text.replace(s_, past))
+        tips_js.append(tj)
+        tips_li.append(f'<li id="tip-{tid}"><b>{E(title)}.</b> {_dated(ui, text)} <a class="lnk" href="{E(br["url"])}">{E(br["name"])}</a></li>')
     tips_html = "".join(tips_li)
     chips = "".join(
         f'<button type="button" class="learn-chip" data-who="{k}" aria-pressed="{"true" if k == "all" else "false"}">{E(n)}</button>'

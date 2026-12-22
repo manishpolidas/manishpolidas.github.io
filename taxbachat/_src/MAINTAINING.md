@@ -65,8 +65,8 @@ After a Budget changes slabs, the rebate, the standard deduction, deduction caps
 - Change the new-regime rebate limit and its maximum together (`rebateUpto`, `rebateMax` in `YEARS`): with a maximum
   below the slab tax at the limit, income just under the limit pays more than income just over it.
 - Then run `tests/regime_crosscheck.js`, `tests/cg_crosscheck.js`, `tests/property_cg_crosscheck.js`,
-  `tests/deduction_crosscheck.js`, `tests/tds_salary_crosscheck.js`, `tests/homeloan_crosscheck.js` and
-  `tests/retire_crosscheck.js`. Their gross points, income levels and deduction amounts are worked out from
+  `tests/deduction_crosscheck.js`, `tests/tds_salary_crosscheck.js`, `tests/homeloan_crosscheck.js`,
+  `tests/retire_crosscheck.js` and `tests/senior_crosscheck.js`. Their gross points, income levels and deduction amounts are worked out from
   `static/tax.js` (rebate limit, standard deduction, `TB.tax.L` caps), so they follow a Budget; only the surcharge
   points are fixed. A failure there is a page that did not follow.
 - Each July the CBDT notifies the next Cost Inflation Index. It is held in three places: `P.CII` and `P.LATEST` in

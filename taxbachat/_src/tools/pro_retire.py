@@ -5,6 +5,7 @@ and ranks what to do now. Limits come from this site's own data (data/savings.py
 Scripts: static/t/pro-retire.js (the sums, TB.pro.retire) and static/t/pro-retire-page.js (the form and the report)."""
 import config as C
 from tools._pro_steps import strip, CSS as STEPS_CSS
+from tools.schemes_save import RATES as SRATES  # the small-savings rates the scheme pages use (config.RATE_QTR)
 
 VERIFIED = "2026-12-12"
 
@@ -42,7 +43,7 @@ def tools(ui):
         + fs("Assumed returns, a year (your own guesses)",
              fld("retRateEpf", "EPF and VPF, %", "Assumed 8.25% unless you change it; the rate is set each year by the government", "8.25", dec=True)
              + fld("retRateNps", "NPS, %", "Assumed 10%; not guaranteed and depends on the mix you choose", "10", dec=True)
-             + fld("retRatePpf", "PPF, %", "Assumed 7.1%; reset every quarter", "7.1", dec=True)
+             + fld("retRatePpf", "PPF, %", f"Assumed {SRATES['ppf']:g}%, the rate for {C.RATE_QTR['label']}; reset every quarter", f"{SRATES['ppf']:g}", dec=True)
              + fld("retRateAnn", "Annuity (pension) rate on the NPS annuity part, %", "Assumed 6%", "6", dec=True)
              + fld("retInfl", "Inflation, %", "Only for the figure in today's money; assumed 6%", "6", dec=True),
              "Every return here is an assumption, not a promise and not a forecast.")
@@ -85,6 +86,8 @@ def tools(ui):
         lede="Step 7 of 8 in professional tax planning. Enter your age, what you have saved and what you put in each year. You get a year-by-year projection of "
              "EPF and VPF, NPS and PPF, the tax on the way and at exit, which regime pays over your career, and what to do with the next rupee.",
         form=form,
+        rates=True,  # the small-savings quarter note under the lede (build.py rate_note())
+        data=dict(ppf=SRATES["ppf"]),  # the default PPF assumption, read by static/t/pro-retire.js
         script="t/pro-retire-page.js",
         scripts=("t/leave-lib.js", "t/struct-common.js", "t/pro-common.js", "t/pro-retire.js"),
         css=CSS,

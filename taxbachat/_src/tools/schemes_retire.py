@@ -12,8 +12,11 @@ CHECKED = "2026-12-09"
 PPF = dict(
     rate=7.1, rate_for=C.RATE_QTR["span"],
     next="The rate for January to March 2027 is due by 31 December 2026.",
+    next_until=C.RATE_QTR["end"],  # the "next" sentence is shown up to this day, India time (data-until; sret-ppf.js)
     min=500, max=150000, now=2026,  # now: the tax year (by its first calendar year) the projection starts in
 )
+# The "next" sentence on the page, built hidden and shown by site.js up to PPF["next_until"], India time; removed after.
+NEXT = f' <span data-until="{PPF["next_until"]}" hidden>{PPF["next"]}</span>'
 # Employees' Provident Fund and the Employees' Pension Scheme.
 EPF = dict(
     rate=8.25, rate_for="2025-26",
@@ -139,7 +142,7 @@ def _ppf(ui):
                 ("Then five years at a time", "You can extend it in blocks of five years, with or without new "
                  "deposits, for as long as you like. The interest stays tax-free."),
                 ("The rate can change each quarter", f"The government sets it every quarter. It is {r}% for "
-                 f"{PPF['rate_for']}, as it has been since April 2020. {PPF['next']}"),
+                 f"{PPF['rate_for']}, as it has been since April 2020.{NEXT}"),
             ])),
             ("A worked example", f"<p>Open an account in April and put in ₹1,50,000 by 5 April every year at {r}%:</p>"
              + ui.table(["Year", "Balance after the deposit", f"Interest at {r}%", "Balance on 31 March"], [
@@ -181,7 +184,7 @@ def _ppf(ui):
             ("Questions", ui.faq([
                 ("Is PPF interest taxable in the new regime?", "No. The interest and the maturity amount are tax-free "
                  "in both regimes. Only the deduction for deposits is old-regime only."),
-                ("What is the PPF rate for January to March 2027?", PPF["next"] + " The government has kept it at "
+                ("What is the PPF rate for January to March 2027?", NEXT.lstrip() + " The government has kept it at "
                  f"{r}% every quarter since April 2020, but it can change."),
                 ("Can I have two PPF accounts?", "No, one each. A second account opened by mistake earns no interest "
                  "unless it is merged into the first. You can run a separate one for a minor child as guardian."),

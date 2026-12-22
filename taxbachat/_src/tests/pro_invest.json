@@ -101,6 +101,20 @@
   {
    "name": "Own NPS 1,00,000 (old regime, TB.tax.npsOwn): 50,000 under 80CCD(1B), the other 50,000 under 80CCD(1) (within 10% of 8 lakh basic) inside 80C with PF 96,000, so 80C is 1,46,000 and its room 4,000 (not 54,000); NPS 1B room 0. Old tax today: 20 lakh - 96,000 employer PF - 50,000 std - 1,46,000 - 50,000 = 16,58,000; 1,12,500 + 30% x 6,58,000 = 3,09,900 x 1.04 = 3,22,296. PPF takes the 4,000 room: 4,000 x 31.2% = 1,248 saved",
    "eval": "(function(){var x=TB.pro.invest({\"ctc\":2000000,\"basic\":800000,\"epfEr\":96000,\"epf\":96000,\"nps1b\":100000,\"invAmt\":200000,\"invYears\":15,\"regime\":\"old\"}),r=x.rooms.old,L=TB.tax.L;return (r.nps===0&&r.c80===4000&&x.base.od===322296&&x.chosen.rows[0].key==='ppf'&&x.chosen.rows[0].amount===4000&&x.saving===1248)||'got '+JSON.stringify(r)+' od '+x.base.od+' '+JSON.stringify(x.chosen.rows.map(function(q){return [q.key,q.amount,q.saved]}));})()"
+  },
+  {
+   "name": "PPF and Sukanya rates are read from the scheme pages' data (tools/schemes_save.py RATES via tb-data), not typed in",
+   "eval": "(function(){var d=TB.T.data().rates,x=TB.pro.invest({ctc:2000000,basic:800000,invAmt:150000,invYears:15,invDaughter:true,invDaughterAge:3,regime:'old'});return (TB.pro.investRates.ppf===d.ppf&&TB.pro.investRates.ssy===d.ssy&&x.inputs.rate.ppf===d.ppf&&x.inputs.rate.ssy===d.ssy)||'got '+JSON.stringify([d,TB.pro.investRates]);})()"
+  },
+  {
+   "name": "On 31 December 2026 (the quarter's last day) no 'These were the rates' note",
+   "today": "2026-12-31",
+   "eval": "(function(){var r=TB.calc['pro-investment-plan'](Object.assign(TB.T.read(document.getElementById('tf')),{ctc:2000000,basic:800000,invAmt:150000,invYears:15,invDaughter:true,invDaughterAge:3,regime:'old'}));var t=r.notes.join(' ');return (t.indexOf('These were the rates')<0&&/Government rate for/.test(r.html))||t;})()"
+  },
+  {
+   "name": "On 1 January 2027 the result says these were the rates for the configured quarter",
+   "today": "2027-01-01",
+   "eval": "(function(){var r=TB.calc['pro-investment-plan'](Object.assign(TB.T.read(document.getElementById('tf')),{ctc:2000000,basic:800000,invAmt:150000,invYears:15,invDaughter:true,invDaughterAge:3,regime:'old'}));var t=r.notes.join(' ');return t.indexOf('These were the rates for '+TB.rateQ.label)>=0||t;})()"
   }
  ]
 }

@@ -2,13 +2,15 @@
 TDS and deduction figures follow tools/deposit_interest.py and tools/tds_tcs.py (int-bank, int-bank-senior).
 Script: static/t/dep-return.js. See _src/TOOLS.md."""
 
+from tools.schemes_save import S_RATES  # the sources the tax-saver FD page cites for the post office deposit
+
 VERIFIED = "2026-12-09"
 
 SCHEMES = [("fdc", "Bank fixed deposit, cumulative (interest added to the deposit)"),
            ("fdp", "Bank fixed deposit, interest paid out every month"),
            ("rd", "Recurring deposit (a fixed amount every month)"),
            ("mis", "Post Office Monthly Income Scheme"),
-           ("td", "Post Office Time Deposit")]
+           ("td", "Post Office Time Deposit (interest paid out yearly)")]
 
 
 def tools(ui):
@@ -18,7 +20,10 @@ def tools(ui):
            sel("sch", "Scheme", SCHEMES, pick="fdc")
            + fld("amt", "Amount, or the monthly instalment for an RD", "₹ you deposit once, or each month for an RD", "1,00,000")
            + fld("rate", "Interest rate, % a year", "Enter the rate from your bank or the post office", "", dec=True)
-           + sel("cmp", "Compounding (cumulative FD and Time Deposit)", [("q", "Quarterly"), ("m", "Monthly"), ("y", "Yearly")], pick="q")
+           + sel("cmp", "Compounding (cumulative FD)", [("q", "Quarterly"), ("m", "Monthly"), ("y", "Yearly")], pick="q",
+                 small="A Post Office Time Deposit is always worked out quarterly")
+           + seg("tdre", "Time Deposit interest", [("paid", "Paid out each year (the scheme’s rule)"), ("re", "Reinvested by you (illustration)")],
+                 "The post office pays the interest out once a year; the second option shows it as if you put it back at the same rate")
            + fld("yrs", "Tenure: years", "", "1")
            + fld("mon", "Tenure: months", "", "0"))
         + fs("You and your tax",
@@ -31,7 +36,8 @@ def tools(ui):
     srcs = [("Income-tax Act, 2025: section 393 (TDS on payments other than salary), on the Income Tax Department site",
              "https://www.incometaxindia.gov.in/w/section-393-6"),
             ("Income-tax Act, 2025, section 153: deduction for interest on deposits",
-             "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf")]
+             "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
+            S_RATES[0], S_RATES[1]]
     return [dict(
         slug="deposit-return-calculator",
         group="money", also=["filing"], order=48,
@@ -54,8 +60,12 @@ def tools(ui):
                "Your own return and the bank's certificate decide the real figures.",
         sections=[
             ("How this is worked out", ui.steps([
-                ("Cumulative FD and Time Deposit", "Maturity = amount × (1 + rate ÷ n)^(n × years), where n is 4 for quarterly, 12 for monthly and 1 for yearly compounding. "
+                ("Cumulative FD", "Maturity = amount × (1 + rate ÷ n)^(n × years), where n is 4 for quarterly, 12 for monthly and 1 for yearly compounding. "
                  "A part year uses a fractional power. Interest is maturity less the amount."),
+                ("Post Office Time Deposit", "India Post’s rule for the scheme: interest is worked out quarterly and paid out once a year, so a year’s interest = "
+                 "amount × ((1 + rate ÷ 4)^4 − 1) and the deposit itself does not grow. The same rule as the post office option on the "
+                 + ui.tool("tax-saver-fd-calculator", "tax-saver FD calculator") + ". “Reinvested by you” shows the interest as if you put it back at the same rate, "
+                 "compounded quarterly: an illustration, not what the post office does."),
                 ("Interest paid out and the Monthly Income Scheme", "Simple interest, no compounding: a month's payout = amount × rate ÷ 12, "
                  "and the amount comes back at the end. Banks differ on how often they pay out; monthly is assumed here."),
                 ("Recurring deposit", "Each monthly instalment is assumed to be deposited at the start of the month and compounded quarterly: "

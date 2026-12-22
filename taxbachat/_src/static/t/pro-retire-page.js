@@ -113,7 +113,8 @@
       var csv = [["Year", "Age", "EPF and VPF", "NPS", "PPF"]].concat(p.rows.map(function (a) { return [a.year, a.age, a.epfClose, a.npsClose, a.ppfClose]; }));
       var verdict = "Projected corpus <em>" + M(p.total) + "</em> at " + o.retAge;
       var sub = p.hasPay ? (p.saving > 0 ? "Moves worth " + M(p.saving) + " of tax a year now." : "No move lowers this year’s tax.") : "Add your pay package to see the tax moves.";
-      return { verdict: verdict, sub: sub, html: html, work: work, csv: csv, pro: p, notes: ["Information, not advice. Returns are assumptions. Later years assume today’s law."],
+      return { verdict: verdict, sub: sub, html: html, work: work, csv: csv, pro: p, notes: ["Information, not advice. Returns are assumptions. Later years assume today’s law.",
+        "PPF is assumed at " + o.rPpf + "% a year; left blank, that is the government rate for " + TB.rateQ.label + ". " + TB.rateNote()],
         share: "My retirement projection: " + M(p.total) + " at " + o.retAge + ". " + p.headline, n: { total: p.total, epf: p.epfEnd, nps: p.npsEnd, ppf: p.ppfEnd, saving: p.saving, acts: p.actions.length } };
     },
     render: function (r, v) { save(v, r); }

@@ -142,7 +142,8 @@ function ring(e) {
     oc: s.outlineStyle !== "none" ? rgb(s.outlineColor) : null, bg };
 }
 
-(async () => {
+// tests/a11y_new2.js runs the same checks on its own CASES: main(cases, label)
+async function main(CASES, label) {
   const { srv, base } = await serve();
   const browser = await chromium.launch();
   let fail = 0, checks = 0;
@@ -274,6 +275,8 @@ function ring(e) {
   await pool(more, 4);
 
   await browser.close(); srv.close();
-  console.log(fail ? fail + " of " + checks + " checks failed" : "a11y_new: " + checks + " checks passed");
-  process.exit(fail ? 1 : 0);
-})();
+  console.log(fail ? fail + " of " + checks + " checks failed" : label + ": " + checks + " checks passed");
+  return fail;
+}
+module.exports = { main, probe, ring };
+if (require.main === module) main(CASES, "a11y_new").then((f) => process.exit(f ? 1 : 0));

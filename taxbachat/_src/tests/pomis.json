@@ -38,6 +38,7 @@
    "expect": {"n.tds": 13320}},
   {"name": "TDS counts other interest at the same post office: ₹3,00,000 gives 22,200 a year; with ₹30,000 more, 52,200 > 50,000, so 10% of 22,200 = ₹2,220",
    "in": {"amt": 300000, "acct": "1", "rate": 7.4, "sen": "n", "regime": "new", "salary": 0, "oinc": 0, "pan": "y", "same": 30000},
-   "expect": {"n.monthly": 1850, "n.tds": 2220}}
+   "expect": {"n.monthly": 1850, "n.tds": 2220}},
+  {"name": "Odd input in every number field at once (blank, 0, -1, 9999999999999, abc, 1.5): no NaN, Infinity, undefined, minus zero, ₹-sign or e+ in the result panel (regression for tests/input_fuzz.js)", "eval": "(async () => { const f = document.getElementById('tf'), els = [...f.querySelectorAll('input[id]')].filter((e) => !/^(checkbox|radio|date|hidden)$/.test(e.type) && (!e.dataset.kind || e.dataset.kind === 'num')), keep = els.map((e) => e.value), bad = []; const set = (e, v) => { e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); }, wait = () => new Promise((r) => setTimeout(r, 60)); for (const v of ['', '0', '-1', '9999999999999', 'abc', '1.5']) { els.forEach((e) => set(e, v)); await wait(); const t = document.getElementById('tout').innerText; const m = t.match(/\\bNaN\\b|Infinity|\\bundefined\\b|[-−]₹\\s?0(?![\\d,])|₹\\s?[-−]\\s?\\d|\\d[eE][+-]?\\d/); if (m) bad.push(v + ': ' + m[0]); } els.forEach((e, i) => set(e, keep[i])); await wait(); return bad.length ? bad.join('; ') : true; })()"}
  ]
 }

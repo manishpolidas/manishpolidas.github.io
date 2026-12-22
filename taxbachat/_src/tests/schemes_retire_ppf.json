@@ -247,7 +247,7 @@
   },
   {
    "name": "The page text's 'next' sentence is wrapped in data-until=RATE_QTR end",
-   "eval": "(function(){var e=[].slice.call(document.querySelectorAll('[data-until]')).filter(function(x){return /is due by/.test(x.textContent);});return (e.length>0&&e.every(function(x){return x.getAttribute('data-until')===TB.rateQ.end;}))||'found '+e.length;})()"
+   "eval": "(function(){var e=[].slice.call(document.querySelectorAll('[data-until]')).filter(function(x){return /is due by/.test(x.textContent);});var d=new Date(Date.now()+19800000).toISOString().slice(0,10);if(d>TB.rateQ.end)return e.every(function(x){return x.hidden||!x.offsetParent;})||'shown after '+TB.rateQ.end;return (e.length>0&&e.every(function(x){return x.getAttribute('data-until')===TB.rateQ.end;}))||'found '+e.length;})()"
   }
  ]
 }

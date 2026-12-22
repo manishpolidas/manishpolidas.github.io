@@ -1,0 +1,296 @@
+[
+ {
+  "check": "date",
+  "deadline": "return due",
+  "date": "30 September 2027",
+  "context": "30 September 2027 if the return is due on 31 October",
+  "reason": "Tax audit report (Form 26), due one month before the 31 October audit-case return date; tools/tax_calendar.py audit-report-2027"
+ },
+ {
+  "check": "date",
+  "deadline": "year end",
+  "date": "31 March 2028",
+  "context": "so by 31 March 2028 for 2026-27",
+  "reason": "Foreign tax credit form: within 12 months of the end of tax year 2026-27, not the year-end itself"
+ },
+ {
+  "check": "date",
+  "deadline": "year end",
+  "date": "15 June",
+  "context": "usually by 15 June after the year ends",
+  "reason": "Form 16 / Form 130 date (tax_calendar f130-*); the clause says 'From your employer' without naming the form"
+ },
+ {
+  "check": "date",
+  "deadline": "year end",
+  "date": "30 November",
+  "context": "must be claimed by 30 November after the year ends",
+  "reason": "GST input tax credit time limit (CGST section 16(4)), not an income-tax deadline"
+ },
+ {
+  "check": "date",
+  "deadline": "return due",
+  "date": "20 December 2026",
+  "context": "He files on 20 December 2026",
+  "reason": "Worked example: the day he files late, not a deadline"
+ },
+ {
+  "check": "date",
+  "deadline": "late return",
+  "date": "31 October",
+  "context": "ITR due dates under the Finance Act, 2026 (31 July, 31 August, 31 October",
+  "reason": "Source title listing every AY 2026-27 due date; 31 October is the audit-case return date"
+ },
+ {
+  "check": "date",
+  "deadline": "year end",
+  "date": "31 December",
+  "context": "calendar year ending 31 December",
+  "reason": "Schedule FA reports foreign assets by calendar year, which ends on 31 December"
+ },
+ {
+  "check": "date",
+  "deadline": "audit",
+  "date": "21 October 2026",
+  "context": "moved the audit report to 21 October 2026",
+  "reason": "CBDT Circular 07/2026 extended the 2025-26 audit report date to 21 October 2026 (calendar item itr-audit-ay2627 text)"
+ },
+ {
+  "check": "date",
+  "deadline": "audit",
+  "date": "21 October 2026",
+  "context": "CBDT moved the audit report date to 21 October 2026",
+  "reason": "CBDT Circular 07/2026 extension of the 2025-26 audit report date"
+ },
+ {
+  "check": "date",
+  "deadline": "PPF / Sukanya",
+  "date": "8 December",
+  "context": "On 8 December she plans",
+  "reason": "Worked example: the day she makes her plan"
+ },
+ {
+  "check": "date",
+  "deadline": "Form 16",
+  "date": "31 March",
+  "context": "Form 130, filing, investment proofs and the 31 March rush",
+  "reason": "A list of topics; 31 March is the investment cut-off, not a Form 130 date"
+ },
+ {
+  "check": "date",
+  "deadline": "advance tax",
+  "date": "31 July 2027",
+  "context": "Paid on 31 July 2027 with nothing paid earlier",
+  "reason": "Worked example of a late payment day for 234B/234C interest"
+ },
+ {
+  "check": "passed",
+  "deadline": "audit",
+  "date": "21 November 2026",
+  "context": "Return date for audit cases moved to 21 November 2026",
+  "reason": "Changes log entry dated 28 September 2026 (tools/changes.py): A record of what happened (dated change or extension), not a call to act"
+ },
+ {
+  "check": "passed",
+  "deadline": "audit",
+  "date": "21 October 2026",
+  "context": "moved the audit report to 21 October 2026",
+  "reason": "A record of what happened (dated change or extension), not a call to act: CBDT Circular 07/2026"
+ },
+ {
+  "check": "passed",
+  "deadline": "audit",
+  "date": "21 October 2026",
+  "context": "CBDT moved the audit report date to 21 October 2026",
+  "reason": "A record of what happened (dated change or extension), not a call to act: CBDT Circular 07/2026"
+ },
+ {
+  "check": "passed",
+  "deadline": "return due",
+  "date": "21 November 2026",
+  "context": "CBDT extends the due date for audit-case returns for AY 2026-27 to 21 November 2026",
+  "reason": "Title of the cited CBDT source"
+ },
+ {
+  "check": "passed",
+  "deadline": "return due",
+  "date": "21 November 2026",
+  "context": "The audit due date for 2025-26 is the extended 21 November 2026",
+  "reason": "The late-filing fee calculator works out fees for 2025-26 returns: the passed due date is the point of the sentence"
+ },
+ {
+  "check": "passed",
+  "deadline": "return due",
+  "date": "20 December 2026",
+  "context": "He files on 20 December 2026",
+  "reason": "Worked example of a late return"
+ },
+ {
+  "check": "passed",
+  "deadline": "return due",
+  "date": "31 July 2026",
+  "context": "against a due date of 31 July 2026",
+  "reason": "Worked example of a late return: the missed due date"
+ },
+ {
+  "check": "passed",
+  "deadline": "return due",
+  "date": "31 July 2027",
+  "context": "He pays ₹60,000 on 31 July 2027, the due date",
+  "reason": "Worked example of 234A/234B interest"
+ },
+ {
+  "check": "passed",
+  "deadline": "advance tax",
+  "date": "15 September 2026",
+  "context": "15 June 2026, 15 September 2026, 15 December 2026 and 15 March 2027, under section 211",
+  "reason": "The four instalment dates for tax year 2026-27 as the law sets them; the advance tax calculator works out 2026-27 and is rolled with the year (STALE_TEXT adv-core.js 2027-03-31)"
+ },
+ {
+  "check": "passed",
+  "deadline": "advance tax",
+  "date": "15 December 2026",
+  "context": "15 June 2026, 15 September 2026, 15 December 2026 and 15 March 2027, under section 211",
+  "reason": "As above: the 2026-27 instalment schedule"
+ },
+ {
+  "check": "passed",
+  "deadline": "advance tax",
+  "date": "15 March 2027",
+  "context": "all of it is due in one go by 15 March 2027 (section 408(2))",
+  "reason": "The 2026-27 rule for presumptive income on the 2026-27 advance tax calculator; rolled with the year (STALE_TEXT adv-core.js 2027-03-31)"
+ },
+ {
+  "check": "passed",
+  "deadline": "return due",
+  "date": "31 July 2027",
+  "context": "31 July 2027, the due date of your return",
+  "reason": "Input hint on the two-employers calculator: the default day for 234B/234C (STALE_TEXT struct-two.js, a label of fact)"
+ },
+ {
+  "check": "passed",
+  "deadline": "advance tax",
+  "date": "15 December 2026",
+  "context": "15 December 2026, the third advance tax instalment",
+  "reason": "NOT SWITCHED (reported): break Q&A 'What is the deadline?' from build.py dl_text() and config.DEADLINES has no data-until or past form; stays until DEADLINES rolls to the next year"
+ },
+ {
+  "check": "passed",
+  "deadline": "advance tax",
+  "date": "15 March 2027",
+  "context": "15 March 2027, the last advance tax instalment",
+  "reason": "NOT SWITCHED (reported): break Q&A from build.py dl_text(), as above"
+ },
+ {
+  "check": "passed",
+  "deadline": "year end",
+  "date": "31 March 2027",
+  "context": "31 March 2027, the end of the financial year 2026-27, when turnover and eligibility are looked at",
+  "reason": "NOT SWITCHED (reported): GST break Q&A from build.py dl_text(), as above (a fact about the year, harmless after it)"
+ },
+ {
+  "check": "passed",
+  "deadline": "advance tax",
+  "date": "15 December 2026",
+  "context": "15 December 2026, third advance tax instalment",
+  "reason": "NOT SWITCHED (reported): deadlines/ hub page heading from config.DEADLINES (long + rail); no past form after the date"
+ },
+ {
+  "check": "passed",
+  "deadline": "advance tax",
+  "date": "15 March 2027",
+  "context": "15 March 2027, last advance tax instalment",
+  "reason": "NOT SWITCHED (reported): deadlines/ hub page from config.DEADLINES, as above"
+ },
+ {
+  "check": "passed",
+  "deadline": "year end",
+  "date": "31 March 2027",
+  "context": "31 March 2027, end of tax year 2026-27",
+  "reason": "NOT SWITCHED (reported): deadlines/ hub page from config.DEADLINES, as above"
+ },
+ {
+  "check": "passed",
+  "deadline": "return due",
+  "date": "31 July 2027",
+  "context": "31 July 2027, your return is due (31 Aug with business income)",
+  "reason": "NOT SWITCHED (reported): deadlines/ hub page from config.DEADLINES, as above"
+ },
+ {
+  "check": "passed",
+  "deadline": "return due",
+  "date": "31 July 2027",
+  "context": "File your return by 31 July 2027.",
+  "reason": "NOT SWITCHED (reported): first-job-tax-calculator page text, tools/pay.py; the STALE_TEXT pay-first.js row covers only the script"
+ },
+ {
+  "check": "passed",
+  "deadline": "Form 16",
+  "date": "15 June 2027",
+  "context": "The first Form 130 is due from employers by 15 June 2027",
+  "reason": "NOT SWITCHED (reported): form-16-reader page text, tools/documents.py; no STALE_TEXT row"
+ },
+ {
+  "check": "passed",
+  "deadline": "advance tax",
+  "date": "15 March 2027",
+  "context": "the whole year’s advance tax can be paid in one go by 15 March 2027",
+  "reason": "NOT SWITCHED (reported): presumptive-tax-calculator page text; the STALE_TEXT biz-presumptive.js row covers only the script"
+ },
+ {
+  "check": "passed",
+  "deadline": "return due",
+  "date": "31 March 2027",
+  "context": "Open until 31 March 2027 (Finance Act 2026), up from 31 December",
+  "reason": "NOT SWITCHED (reported): new-for-2026-27 card for the 2025-26 revised return; the break's own ends note is not on this card"
+ },
+ {
+  "check": "passed",
+  "deadline": "revised return",
+  "date": "31 March 2027",
+  "context": "For 2025-26 you can revise until 31 March 2027",
+  "reason": "NOT SWITCHED (reported): myths page, 2025-26 revision window; no STALE_TEXT row"
+ },
+ {
+  "check": "passed",
+  "deadline": "revised return",
+  "date": "31 March 2027",
+  "context": "a revised return on 31 March 2027",
+  "reason": "NOT SWITCHED (reported): return-routes-2025-26 page text; no STALE_TEXT row for the page"
+ },
+ {
+  "check": "passed",
+  "deadline": "revised return",
+  "date": "31 March 2027",
+  "context": "A filed return can be revised until 31 March 2027",
+  "reason": "NOT SWITCHED (reported): return-routes-2025-26 page text, as above"
+ },
+ {
+  "check": "passed",
+  "deadline": "updated return",
+  "date": "31 March 2027",
+  "context": "which for 2025-26 you can do until 31 March 2027",
+  "reason": "NOT SWITCHED (reported): schedule-fa-helper page text, 2025-26 revision window; no STALE_TEXT row"
+ },
+ {
+  "check": "passed",
+  "deadline": "revised return",
+  "date": "31 March 2027",
+  "context": "You can revise a return for 2025-26 until 31 March 2027.",
+  "reason": "NOT SWITCHED (reported): tips page, 2025-26 revision window; no STALE_TEXT row"
+ },
+ {
+  "check": "passed",
+  "deadline": "revised return",
+  "date": "31 March 2027",
+  "context": "A revised return for 2025-26 can be filed until 31 March 2027",
+  "reason": "NOT SWITCHED (reported): tips page, as above"
+ },
+ {
+  "check": "passed",
+  "deadline": "return due",
+  "date": "31 July 2027",
+  "context": "and 31 July 202",
+  "reason": "NOT SWITCHED (reported): calendar FAQ 'Which date is mine' (tools/tax_calendar.py); the rows switch, the FAQ answer does not"
+ }
+]

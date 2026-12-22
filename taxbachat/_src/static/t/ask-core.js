@@ -9,7 +9,7 @@
        tax:    null or the sum worked out with TB.tax in both regimes (see taxFor)
    TB.ask.normalise(text), TB.ask.terms(text), TB.ask.extract(text), TB.ask.prompt(text, result)
 
-   Reads its content from the page's JSON data (built by tools/assistant.py). The only network request is for the site's own tools.json. */
+   Reads its content from the page's JSON data and the break index in ask-index.js (both built by tools/assistant.py). The only network request is for the site's own tools.json. */
 (function () {
   var TB = window.TB;
   if (!TB) return;
@@ -189,8 +189,11 @@
     return { tf: tf, keys: keys };
   }
 
-  var BR = DATA.breaks || [], TL = DATA.tools || [], QA = DATA.qa || [], LK = DATA.lk || { t: [], d: [], h: [] };
-  // tools/assistant.py gives each break's topic (t), deadline (d) and who-for (h) as indices into DATA.lk, and
+  // The break index comes from static/t/ask-index.js (window.TB_ASK_INDEX), loaded just before this file.
+  var IX = window.TB_ASK_INDEX || {};
+  DATA.breaks = DATA.breaks || IX.breaks || [];
+  var BR = DATA.breaks, TL = DATA.tools || [], QA = DATA.qa || [], LK = IX.lk || DATA.lk || { t: [], d: [], h: [] };
+  // ask-index.js gives each break's topic (t), deadline (d) and who-for (h) as indices into DATA.lk, and
   // leaves out regime (r) when it is "both"; put them back.
   BR.forEach(function (b) {
     if (typeof b.t === "number") b.t = LK.t[b.t] || "";

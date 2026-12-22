@@ -677,6 +677,46 @@
   {
    "name": "Page data: each break's topic, deadline, who-for and regime come back as labels from DATA.lk",
    "eval": "(function(){var bad=[];TB.ask.data.breaks.forEach(function(b){if(typeof b.t!=='string'||!b.t)bad.push(b.s+' t');if(typeof b.d!=='string')bad.push(b.s+' d');if(b.h!=null&&typeof b.h!=='string')bad.push(b.s+' h');if(['both','old','new'].indexOf(b.r)<0)bad.push(b.s+' r '+b.r)});var x=TB.ask.data.breaks.filter(function(b){return b.s==='rent-without-hra-80gg'})[0];if(!x||x.r!=='old'||!/\\S/.test(x.d))bad.push('80GG labels '+JSON.stringify(x&&[x.t,x.d,x.h,x.r]));var y=TB.ask.data.breaks.filter(function(b){return b.s==='write-off-bad-debts'})[0];if(!y||y.r!=='both')bad.push('bad debts regime');return bad.length?bad.join('; '):true})()"
+  },
+  {
+   "name": "Round 54 guides: ups-superannuation, its own question",
+   "eval": "A(\"Are Unified Pension Scheme or superannuation fund lump sums taxable?\",{\"intent\": \"qa\", \"qa\": \"ups-superannuation\", \"br\": [\"unified-pension-scheme-lump-sums\", \"superannuation-fund-payouts\"]})"
+  },
+  {
+   "name": "Round 54 guides: ups-superannuation, paraphrase: Is the UPS lump sum taxable?",
+   "eval": "A(\"Is the UPS lump sum taxable?\",{\"intent\": \"qa\", \"qa\": \"ups-superannuation\"})"
+  },
+  {
+   "name": "Round 54 guides: ups-superannuation, paraphrase: superannuation fund withdrawal tax",
+   "eval": "A(\"superannuation fund withdrawal tax\",{\"intent\": \"qa\", \"qa\": \"ups-superannuation\"})"
+  },
+  {
+   "name": "Round 54 guides: perk-tax-abroad, its own question",
+   "eval": "A(\"Is the tax my employer pays on my perks, or a government posting abroad allowance, taxed?\",{\"intent\": \"qa\", \"qa\": \"perk-tax-abroad\", \"br\": [\"tax-on-perks-paid-by-your-employer\", \"allowances-for-government-service-abroad\"]})"
+  },
+  {
+   "name": "Round 54 guides: perk-tax-abroad, paraphrase: tax borne by employer on perquisites",
+   "eval": "A(\"tax borne by employer on perquisites\",{\"intent\": \"qa\", \"qa\": \"perk-tax-abroad\"})"
+  },
+  {
+   "name": "Round 54 guides: perk-tax-abroad, paraphrase: Is foreign allowance of embassy staff taxable?",
+   "eval": "A(\"Is foreign allowance of embassy staff taxable?\",{\"intent\": \"qa\", \"qa\": \"perk-tax-abroad\"})"
+  },
+  {
+   "name": "Round 54 guides: capital-spending-35ad, its own question",
+   "eval": "A(\"Can a cold chain, warehouse, hotel or hospital deduct its capital spending?\",{\"intent\": \"qa\", \"qa\": \"capital-spending-35ad\", \"br\": [\"capital-spending-of-specified-businesses\"]})"
+  },
+  {
+   "name": "Round 54 guides: capital-spending-35ad, paraphrase: 35AD deduction",
+   "eval": "A(\"35AD deduction\",{\"intent\": \"qa\", \"qa\": \"capital-spending-35ad\"})"
+  },
+  {
+   "name": "Round 54 guides: capital-spending-35ad, paraphrase: capital expenditure deduction for a cold storage",
+   "eval": "A(\"capital expenditure deduction for a cold storage\",{\"intent\": \"qa\", \"qa\": \"capital-spending-35ad\"})"
+  },
+  {
+   "name": "Break index: loaded from ask-index.js (window.TB_ASK_INDEX), not the page data, with every break",
+   "eval": "(function(){var ix=window.TB_ASK_INDEX;if(!ix||!ix.breaks||!ix.lk)return 'no TB_ASK_INDEX';if(JSON.parse(document.getElementById('tb-data').textContent).breaks)return 'breaks still in page data';if(TB.ask.data.breaks.length!==ix.breaks.length||TB.ask.data.breaks.length<190)return 'breaks '+TB.ask.data.breaks.length;return TB.ask.answer('superannuation fund payout').breaks.some(function(b){return b.slug==='superannuation-fund-payouts'})||'search misses a break'})()"
   }
  ]
 }

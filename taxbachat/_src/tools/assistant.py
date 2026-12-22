@@ -5,6 +5,7 @@ common questions with short answers, and the hand-off text. static/t/ask-core.js
 
 Every answer here either repeats a figure that is in data/*.py, or says in `src` where else it was checked.
 """
+import json
 import re
 
 PLANNED = set("""income-tax-slab-calculator old-vs-new income-tax-calculator advance-tax-calculator interest-234-calculator
@@ -1029,6 +1030,27 @@ Q("plantations", "biz", "How are tea, coffee and rubber growers taxed?",
   br=["tea-coffee-and-rubber-growers", "tea-coffee-and-rubber-development-account", "plantation-replanting-subsidy"],
   alt=["tea estate income tax", "coffee plantation tax", "rubber plantation tax", "rule 7a 7b 8", "33ab", "replanting subsidy taxable", "cardamom subsidy"],
   kw="tea coffee rubber cardamom plantation estate grower nabard board subsidy replant", s=["itd"])
+Q("ups-superannuation", "salary", "Are Unified Pension Scheme or superannuation fund lump sums taxable?",
+  "Not at retirement, in either regime. Central government staff in the UPS take two lump sums tax-free: a tenth of last basic pay and "
+  "DA for each six months of service, and up to 60% of their own corpus. An approved superannuation fund’s payout is tax-free on death, "
+  "as a lump sum in place of the annuity at retirement or incapacity, or moved into NPS. Annuities and the assured payout are taxed as pension.",
+  br=["unified-pension-scheme-lump-sums", "superannuation-fund-payouts"],
+  alt=["ups lump sum tax", "unified pension scheme tax", "ups 60 percent withdrawal tax", "superannuation fund withdrawal tax",
+       "superannuation commutation tax free", "superannuation transfer to nps"], kw="ups unified pension scheme superannuation fund annuity lump sum corpus", s=["itd"])
+Q("perk-tax-abroad", "salary", "Is the tax my employer pays on my perks, or a government posting abroad allowance, taxed?",
+  "Neither, in both regimes. If your employer chooses to pay the income tax on a perk in kind, such as a company flat or car, that tax "
+  "isn’t added to your income, though the perk itself is still taxed. An Indian citizen in government service posted abroad gets the "
+  "allowances and perks paid abroad tax-free; the salary itself is taxed in India.",
+  br=["tax-on-perks-paid-by-your-employer", "allowances-for-government-service-abroad"], tl=["employer-perks-tax-checker"],
+  alt=["employer paid tax on perquisites", "10(10cc)", "tax borne by employer", "foreign allowance government employee",
+       "embassy staff allowance tax", "10(7)"], kw="employer bears tax perquisite perk in kind foreign allowance embassy mission abroad government", s=["itd"])
+Q("capital-spending-35ad", "biz", "Can a cold chain, warehouse, hotel or hospital deduct its capital spending?",
+  "Yes, in the old regime. A new cold chain, farm-produce or sugar warehouse, two-star-plus hotel, 100-bed hospital, notified affordable "
+  "housing project, bee-keeping or other listed business deducts all its capital spending except land, goodwill and financial instruments "
+  "in the year spent (35AD). The asset then gets no depreciation.",
+  br=["capital-spending-of-specified-businesses"],
+  alt=["35ad", "cold storage deduction", "warehouse capital expenditure deduction", "hotel capital expenditure deduction",
+       "hospital 100 beds deduction"], kw="35ad cold chain warehouse hotel hospital affordable housing capital expenditure specified business", s=["itd"])
 Q("factory-waste-awards", "misc", "Are a government award, factory relocation gains or waste-processing profit taxed?",
   "An award the government set up, or one the central government approved, is tax-free in both regimes. Gains on factory land the government "
   "takes, or on moving a factory out of a city or into an SEZ, aren’t taxed to the extent you reinvest. In the old regime, profit from "
@@ -1047,6 +1069,8 @@ def _curly(x):
         return {k: _curly(v) for k, v in x.items()}
     return x
 
+
+INDEX_JSON = None  # set by _data(); build.py puts it into static/t/ask-index.js
 
 ASK_COVERAGE_SKIP_TOPICS = set()  # topics whose guides need no curated answer; keep short and explicit
 
@@ -1137,10 +1161,14 @@ def _data(ui):
     print(f"Ask coverage: {len(gaps)} guides without an answer" + (": " + ", ".join(gaps) if gaps else ""))
     for c in CHIPS:
         assert c in ids, c
+    # The break index (breaks and the lk labels) goes in static/t/ask-index.js, filled in by build.py from INDEX_JSON,
+    # not in the page: ask-core.js reads it from window.TB_ASK_INDEX. The page keeps the questions and answers.
+    global INDEX_JSON
+    INDEX_JSON = json.dumps(_curly(dict(breaks=breaks, lk=lk)), ensure_ascii=False, separators=(",", ":"))
     return _curly(dict(
         # Calculators come from tools.json (fetched by ask-core.js, saved offline by sw.js); only ones missing from it go in the page.
-        year=ui.TAX_YEAR, updated=ui.C.UPDATED_WORDS, breaks=breaks, tools=[t for t in tools if t["s"] not in ui.HUB_SLUGS],
-        tj=ui.C.BASE + "tools.json", qa=qa, src=[list(k) for k in srcs], lk=lk, chips=CHIPS,
+        year=ui.TAX_YEAR, updated=ui.C.UPDATED_WORDS, tools=[t for t in tools if t["s"] not in ui.HUB_SLUGS],
+        tj=ui.C.BASE + "tools.json", qa=qa, src=[list(k) for k in srcs], chips=CHIPS,
         pages={k: v for k, v in PAGES.items()}, nb=len(breaks)))
 
 
@@ -1247,4 +1275,4 @@ def pages(ui):
         title=f"Ask TaxBachat: tax questions answered from this site | {ui.C.SITE_NAME}",
         desc="Ask a tax question in English or Hinglish and get a short answer, the matching tax breaks and calculators, and your "
              "income tax worked out in both regimes. A search over TaxBachat’s own pages, not a chatbot.",
-        body=body, css=CSS, scripts=("tax.js", "t/ask-core.js", "t/ask-ui.js"), data=_data(ui))]
+        body=body, css=CSS, scripts=("tax.js", "t/ask-index.js", "t/ask-core.js", "t/ask-ui.js"), data=_data(ui))]

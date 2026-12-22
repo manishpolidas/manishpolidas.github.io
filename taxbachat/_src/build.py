@@ -544,6 +544,11 @@ def copy_assets():
         elif rel == "hi.js":  # the Hindi table, shared by every Hindi page through this one cached file
             data = data.replace(b"/*HI_DICT*/null", HIU.table_json().encode("utf-8"), 1)
             assert b"/*HI_DICT*/" not in data
+        elif rel == "t/ask-index.js":  # Ask's break index, from tools/assistant.py (computed when load_extra ran)
+            from tools import assistant
+            assert assistant.INDEX_JSON, "Ask break index not built"
+            data = data.replace(b"/*ASK_INDEX*/null", assistant.INDEX_JSON.encode("utf-8"), 1)
+            assert b"/*ASK_INDEX*/" not in data
         elif rel in ("calc.js", "sim.js"):
             for k, h in lazy.items():
                 data = data.replace(f'"{k}"'.encode(), f'"{k}?v={h}"'.encode())

@@ -929,6 +929,54 @@
   {
    "name": "Round 59 Ask links: before-march links the 31 March checklist page",
    "eval": "TB.ask.qa('before-march').pg.indexOf('before-31-march-checklist/')>=0"
+  },
+  {
+   "name": "Business computation block: Do I need to keep books of account for my business? → books-of-account",
+   "eval": "A(\"Do I need to keep books of account for my business?\",{\"intent\": \"qa\", \"qa\": \"books-of-account\", \"br\": [\"when-you-need-books-of-account\"]})"
+  },
+  {
+   "name": "Business computation block: 44aa books of account limit → books-of-account",
+   "eval": "A(\"44aa books of account limit\",{\"intent\": \"qa\", \"qa\": \"books-of-account\"})"
+  },
+  {
+   "name": "Business computation block: Is the tax audit limit 10 crore if my payments are digital? → tax-audit-10-crore",
+   "eval": "A(\"Is the tax audit limit 10 crore if my payments are digital?\",{\"intent\": \"qa\", \"qa\": \"tax-audit-10-crore\", \"br\": [\"tax-audit-limit-with-digital-payments\"]})"
+  },
+  {
+   "name": "Business computation block: tax audit limit digital transactions → tax-audit-10-crore",
+   "eval": "A(\"tax audit limit digital transactions\",{\"intent\": \"qa\", \"qa\": \"tax-audit-10-crore\"})"
+  },
+  {
+   "name": "Business computation block: What happens to depreciation when my business makes a loss? → unabsorbed-depreciation",
+   "eval": "A(\"What happens to depreciation when my business makes a loss?\",{\"intent\": \"qa\", \"qa\": \"unabsorbed-depreciation\", \"br\": [\"unabsorbed-depreciation-carries-forward\"]})"
+  },
+  {
+   "name": "Business computation block: unabsorbed depreciation → unabsorbed-depreciation",
+   "eval": "A(\"unabsorbed depreciation\",{\"intent\": \"qa\", \"qa\": \"unabsorbed-depreciation\"})"
+  },
+  {
+   "name": "Business computation block: How is selling my whole business taxed? → slump-sale",
+   "eval": "A(\"How is selling my whole business taxed?\",{\"intent\": \"qa\", \"qa\": \"slump-sale\", \"br\": [\"sell-your-business-as-a-going-concern\"]})"
+  },
+  {
+   "name": "Business computation block: slump sale → slump-sale",
+   "eval": "A(\"slump sale\",{\"intent\": \"qa\", \"qa\": \"slump-sale\"})"
+  },
+  {
+   "name": "Business computation block: Are patent royalty and carbon credits taxed at 10%? → patent-carbon-10",
+   "eval": "A(\"Are patent royalty and carbon credits taxed at 10%?\",{\"intent\": \"qa\", \"qa\": \"patent-carbon-10\", \"br\": [\"patent-royalty-taxed-at-10-percent\", \"carbon-credits-taxed-at-10-percent\"]})"
+  },
+  {
+   "name": "Business computation block: carbon credit income tax → patent-carbon-10",
+   "eval": "A(\"carbon credit income tax\",{\"intent\": \"qa\", \"qa\": \"patent-carbon-10\"})"
+  },
+  {
+   "name": "Business computation block: When do I need a tax audit? → tax-audit",
+   "eval": "A(\"When do I need a tax audit?\",{\"intent\": \"qa\", \"qa\": \"tax-audit\"})"
+  },
+  {
+   "name": "Business computation block: Is there a deduction for book or patent royalty? → royalty",
+   "eval": "A(\"Is there a deduction for book or patent royalty?\",{\"intent\": \"qa\", \"qa\": \"royalty\"})"
   }
  ]
 }

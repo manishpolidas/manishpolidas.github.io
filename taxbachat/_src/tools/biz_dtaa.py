@@ -204,6 +204,9 @@ def tools(ui):
                  "loss be carried forward; presumptive tax does not."),
             ])),
         ],
+        next=[("business-capex-tax-calculator", "Tax saved on new machinery or capital spending"),
+              ("presumptive-tax-calculator", "Compare presumptive tax"),
+              ("advance-tax-calculator", "Work out your advance tax")],
         sources=[ACT, RULES], verified=VERIFIED,
     )
 

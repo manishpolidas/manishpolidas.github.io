@@ -461,3 +461,30 @@
     box.hidden = false;
   } catch (e) {}
 })();
+
+/* "Coming up in the next 30 days": the tax calendar rows (DATA.soon, from tools/tax_calendar.py) due from today to
+   30 days on, India time. Hidden when none is due, and with scripts off. The 31 December card (deadline_card() in
+   build.py) keeps the row it shows; the build leaves that row out of DATA.soon. */
+(function () {
+  var D = document, TB = window.TB, box = D.getElementById("soon"), list = D.getElementById("soonl");
+  if (!box || !list) return;
+  var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], MAX = 6;
+  var rows = [];
+  try { rows = JSON.parse(D.getElementById("tb-data").textContent).soon || []; } catch (e) {}
+  function draw() {
+    var due = rows.filter(function (r) { var n = TB.daysLeft(r[0]); return n >= 0 && n <= 30; });
+    if (!due.length) { box.hidden = true; list.innerHTML = ""; return; }
+    var html = due.slice(0, MAX).map(function (r) {
+      var n = TB.daysLeft(r[0]), d = +r[0].slice(8, 10) + " " + MON[+r[0].slice(5, 7) - 1];
+      return '<li><time datetime="' + r[0] + '"><b>' + d + "</b><i>" +
+        (n === 0 ? "today" : "in " + n + (n === 1 ? " day" : " days")) + (r[5] ? ", roughly" : "") + "</i></time><div><b>" + TB.esc(r[1]) + "</b>" +
+        (r[2] ? "<span>" + TB.esc(r[2]) + "</span>" : "") + '<a href="' + TB.esc(r[3]) + '">' + TB.esc(r[4]) + "</a></div></li>";
+    });
+    if (due.length > MAX) html.push('<li class="more"><a href="' + TB.esc(box.querySelector(".sec a").getAttribute("href")) + '">' +
+      (due.length - MAX) + " more in the tax calendar</a></li>");
+    list.innerHTML = html.join("");
+    box.hidden = false;
+  }
+  draw();
+  TB.onFresh.push(draw);
+})();

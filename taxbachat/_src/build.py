@@ -915,6 +915,21 @@ def build_home():
     data = {"pts": pts, "pick": pick, "states": state_payload(),
             "deadlines": {k: v["label"] for k, v in C.DEADLINES.items()},
             "base": C.BASE, "tools": sorted(t["slug"] for t in TOOLS)}
+    # "Coming up in the next 30 days" (home.js soon()): the tax calendar's rows, GST left out, less the one the
+    # 31 December card already shows. home.js keeps those within 30 days of today (India time).
+    from tools import tax_calendar as TCAL
+    pick_do = {"mar31-80c": 1, "itr12-ty2627": 2, "forms-before-itr": 1}  # first sentence is not the thing to do
+    def soon_row(x):
+        k, slug, text = x["link"] or ("page", "calendar", "Tax calendar")
+        href = BYSLUG[slug]["url"] if k == "break" else f"{C.BASE}{slug}/"
+        do = re.split(r"(?<=\.)\s+", x["what"])[pick_do.get(x["id"], 0)]
+        do = do if len(do) <= 140 else do.split(": ")[0].rstrip(".") + "."
+        day = lambda t: re.sub(r"\btoday\b", "that day", t.replace("before today", "by then"))  # rows read on the day
+        return [x["iso"], day(x["title"]), day(do) if 20 <= len(do) <= 140 else "", href, text, 1 if x["approx"] else 0]
+    data["soon"] = [soon_row(x) for x in TCAL.items() if x["kind"] != "gst" and x["iso"] >= TCAL.TODAY
+                    and not (x["iso"] == C.DEADLINES["dec31"]["iso"] and (x["link"] or (0, ""))[1] == "belated-return-2025-26")]
+    soon = (f'<section class="soon" id="soon" hidden aria-labelledby="soonh"><div class="sec"><h2 id="soonh">Coming up in '
+            f'the next 30 days</h2><span><a href="{C.BASE}calendar/">Full tax calendar</a></span></div><ol id="soonl"></ol></section>')
 
     rail = [f'<button class="today" data-when=""><em>Today</em><b>{n_open}</b><span>open breaks</span></button>']
     for k, d in C.DEADLINES.items():
@@ -1007,7 +1022,7 @@ def build_home():
         f'<div class="plate scale"><header><b>What each can save in a year, at the 30% slab plus cess</b>'
         f'<span id="rcount">{len(FIG)} breaks with a figure.</span></header>'
         f'<div class="ruler"><svg id="rsvg" role="img" aria-label="Every break with a figure, on one rupee scale"></svg></div></div>'
-        f'<div class="rail" role="group" aria-label="Deadlines">{"".join(rail)}</div></section></div>'
+        f'<div class="rail" role="group" aria-label="Deadlines">{"".join(rail)}</div></section>{soon}</div>'
         f'<div class="stick"><div class="fx" id="fx"><div class="w"><div class="row">'
         f'<label class="q"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
         f'aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>'

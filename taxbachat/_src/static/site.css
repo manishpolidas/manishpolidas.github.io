@@ -822,3 +822,17 @@ html:root .seg button:focus-visible{outline:2px solid var(--accText);outline-off
   html{scroll-behavior:auto!important}
 }
 /* ==== end Accessibility ==== */
+/* ---- Home: "Coming up in the next 30 days" (home.js soon(), build.py build_home) ---- */
+.soon{margin-top:26px}
+.soon .sec{padding-top:0}
+#soonl{list-style:none;margin:0;padding:0}
+#soonl li{display:grid;grid-template-columns:100px minmax(0,1fr);gap:2px 16px;padding:10px 0;border-bottom:1px solid var(--rule)}
+#soonl time b{display:block;font-family:var(--c);font-weight:600;font-size:20px;line-height:1.15}
+#soonl time i{display:block;font-style:normal;font-size:13.5px;color:var(--muted)}
+#soonl div{min-width:0}
+#soonl div b{display:block;font-weight:600;font-size:15.5px;line-height:1.35}
+#soonl div span{display:block;color:var(--muted);font-size:14.5px;line-height:1.4;margin-top:2px}
+#soonl div a,#soonl li.more a{display:inline-flex;align-items:center;min-height:32px;font-size:14.5px;overflow-wrap:anywhere}
+#soonl li.more{display:block}
+@media(max-width:600px){#soonl li{grid-template-columns:78px minmax(0,1fr);gap:2px 12px}#soonl div a,#soonl li.more a{min-height:44px}}
+/* ---- end home soon ---- */

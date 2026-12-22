@@ -64,7 +64,7 @@ After a Budget changes slabs, the rebate, the standard deduction, deduction caps
   `static/tax.js` no longer matches `WRITTEN_FOR`. Reread those sentences, then update `WRITTEN_FOR`.
 - Change the new-regime rebate limit and its maximum together (`rebateUpto`, `rebateMax` in `YEARS`): with a maximum
   below the slab tax at the limit, income just under the limit pays more than income just over it.
-- Then run `tests/regime_crosscheck.js`, `tests/cg_crosscheck.js`, `tests/property_cg_crosscheck.js`,
+- Then run `tests/regime_crosscheck.js`, `tests/cg_crosscheck.js`, `tests/other_cg_crosscheck.js`, `tests/property_cg_crosscheck.js`,
   `tests/deduction_crosscheck.js`, `tests/tds_salary_crosscheck.js`, `tests/homeloan_crosscheck.js` and
   `tests/retire_crosscheck.js`. Their gross points, income levels and deduction amounts are worked out from
   `static/tax.js` (rebate limit, standard deduction, `TB.tax.L` caps), so they follow a Budget; only the surcharge

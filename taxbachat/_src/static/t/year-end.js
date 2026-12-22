@@ -13,7 +13,18 @@
     var d = el.getAttribute("data-until");
     return el.isConnected && (!d || TB.daysLeft(d) >= 0);
   }
-  function paint() {
+  // One polite status line: after a tick or untick, say how many items are now listed (not on page load).
+  var status = document.getElementById("ye-status");
+  function say(on) {
+    if (!status) return;
+    var n = 0;
+    document.querySelectorAll(".ye-it").forEach(function (li) { if (live(li) && !li.classList.contains("ye-off")) n++; });
+    var names = boxes.filter(function (b) { return b.checked; }).map(function (b) { return b.parentNode.textContent.trim(); });
+    status.textContent = !on.length ? "Pick at least one situation to see your list."
+      : n ? n + (n === 1 ? " item" : " items") + " listed for " + names.join(", ") + "."
+      : "Nothing listed for " + names.join(", ") + " by these dates.";
+  }
+  function paint(e) {
     var on = boxes.filter(function (b) { return b.checked; }).map(function (b) { return b.value; });
     out.classList.toggle("ye-off", !on.length);
     ask.classList.toggle("ye-off", !!on.length);
@@ -28,7 +39,8 @@
       if (none) none.hidden = !(open && !shown);
     });
     history.replaceState(null, "", location.pathname + (on.length ? "?who=" + on.join(",") : "") + location.hash);
+    if (e) say(on);
   }
   boxes.forEach(function (b) { b.addEventListener("change", paint); });
-  paint();
+  paint(null);
 })();

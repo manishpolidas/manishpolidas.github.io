@@ -33,10 +33,10 @@ def tools(ui):
     p, s = KA["ppf"], KA["ssy"]
     form = (
         fs("PPF", chk("ppf", "I have a PPF account")
-           + fld("ppf_miss", "Tax years with no deposit", f"Past years (April to March) in which less than {inr(p['min'])} went in. "
+           + fld("ppf_miss", "PPF: tax years with no deposit", f"Past years (April to March) in which less than {inr(p['min'])} went in. "
                  "0 if none. Don’t count this year", "0", dec=True))
         + fs("Sukanya Samriddhi", chk("ssy", "I have a Sukanya Samriddhi account")
-             + fld("ssy_miss", "Tax years with no deposit", f"Past years in which less than {inr(s['min'])} went in. 0 if none", "0", dec=True)
+             + fld("ssy_miss", "Sukanya: tax years with no deposit", f"Past years in which less than {inr(s['min'])} went in. 0 if none", "0", dec=True)
              + fld("ssy_yrs", "Full years since the account was opened", "From the passbook. Needed if you missed a year", "0", dec=True))
     )
     return [dict(

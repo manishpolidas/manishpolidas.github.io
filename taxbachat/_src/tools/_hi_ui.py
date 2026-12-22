@@ -15,7 +15,7 @@ import re
 
 import config as C
 
-# The calculators (two more are added at the end of this file), and the English slug each page mirrors (the old-vs-new page is built by build.py).
+# The calculators (four more are added in the blocks at the end of this file), and the English slug each page mirrors (the old-vs-new page is built by build.py).
 SLUGS = ["old-vs-new", "income-tax-calculator", "hra-calculator", "in-hand-salary-calculator", "march-tax-saver",
          "advance-tax-calculator"]
 LANG_NAME = "हिन्दी"
@@ -1233,4 +1233,234 @@ P[:0] = [
     (r"^Financial year (\d{4}-\d{2}) is assessment year (\d{4}-\d{2}) \(Income-tax Act, 1961\)\.$", "वित्त वर्ष $1 का निर्धारण वर्ष $2 है (आयकर अधिनियम, 1961)।"),
     (r"^Income from " + D + r" is tax year (\d{4}-\d{2}) \(Income-tax Act, 2025, no assessment year\)\.$",
      "$1 से की आय कर वर्ष $2 की है (आयकर अधिनियम, 2025, कोई निर्धारण वर्ष नहीं)।"),
+]
+
+
+# ==== round 2026-12-22 (2): Hindi pages for the gratuity calculator and the PPF and Sukanya keep-alive checker ====
+# (calc_hi.py PAGES; scripts static/t/leave-gratuity.js with t/leave-lib.js, and static/t/keep-alive.js)
+SLUGS += ["gratuity-calculator", "ppf-ssy-keep-alive-checker"]
+_U = r"(\d+ (?:years?|months?|days?))"
+_EM, _EM2 = r"(<em>|)", r"(</em>|)"   # the verdict keeps its <em>; the copied text (tags stripped) has none
+_CO = "आपका नियोक्ता TDS अलग तरह से काट सकता है।"
+W.update({"<em>": "<em>", "</em>": "</em>", "Nothing to revive. ": "फिर चालू करने को कुछ नहीं। "})
+E.update({
+    # gratuity-calculator: the form (tools/leaving.py, with its taxbox() fields)
+    "Your job": "आपकी नौकरी",
+    "Who is your employer": "आपका नियोक्ता कौन है",
+    "Shops, factories, mines, plantations, ports, railways and most establishments with 10 or more staff are covered. If unsure, choose the first.":
+        "दुकानें, कारख़ाने, खदानें, बाग़ान, बंदरगाह, रेलवे और 10 या ज़्यादा कर्मचारियों वाले ज़्यादातर प्रतिष्ठान इसके दायरे में हैं। पक्का न हो तो पहला विकल्प चुनें।",
+    "A private employer covered by the gratuity law": "ग्रेच्युटी क़ानून के दायरे में आने वाला निजी नियोक्ता",
+    "A private employer not covered by it": "इस क़ानून के दायरे से बाहर का निजी नियोक्ता",
+    "Government (central, state or local body)": "सरकारी (केंद्र, राज्य या स्थानीय निकाय)",
+    "How your service ends": "आपकी सेवा कैसे ख़त्म होती है",
+    "If you are still working, only the gratuity paid is needed, under What you actually received.":
+        "अगर आप अभी नौकरी में हैं, तो सिर्फ़ मिली ग्रेच्युटी डालनी है, “आपको असल में कितना मिला” के नीचे।",
+    "Resignation, retirement or termination": "इस्तीफ़ा, सेवानिवृत्ति या नौकरी से निकाला जाना",
+    "A fixed-term contract ends": "तय अवधि (fixed-term) का अनुबंध ख़त्म होना",
+    "Death or disablement": "मृत्यु या अपंगता",
+    "Still working (paid during the job)": "अभी नौकरी में (नौकरी के दौरान मिली)",
+    "Date you joined": "नौकरी शुरू करने की तारीख़",
+    "Your last working day": "आपका आख़िरी कार्य-दिवस",
+    "The gratuity runs to the end of this day": "ग्रेच्युटी इस दिन के अंत तक गिनी जाती है",
+    "Your pay each month": "आपका महीने का वेतन",
+    "Per month, in the last month you were paid": "महीने का, जिस आख़िरी महीने का वेतन मिला",
+    "Dearness allowance": "महँगाई भत्ता (DA)",
+    "Per month, if your pay has it": "महीने का, अगर आपके वेतन में है",
+    "Total monthly pay, all allowances included": "महीने का कुल वेतन, सभी भत्ते मिलाकर",
+    "Basic, DA, HRA, special allowance, employer PF and the rest, before any deductions. Used for the 50% rule below.":
+        "मूल वेतन, DA, HRA, विशेष भत्ता, नियोक्ता का PF और बाक़ी सब, किसी कटौती से पहले। नीचे के 50% नियम के लिए।",
+    "Apply the 50% rule of the labour codes": "श्रम संहिताओं (labour codes) का 50% नियम लागू करें",
+    "Under the codes, basic and DA must make up at least half of your total pay when working out gratuity. Untick to use basic and DA alone.":
+        "संहिताओं में ग्रेच्युटी निकालते समय मूल वेतन और DA आपके कुल वेतन का कम से कम आधा होने चाहिए। सिर्फ़ मूल वेतन और DA लेने के लिए निशान हटाएँ।",
+    "Average monthly basic and DA of the last 10 months": "पिछले 10 महीनों का औसत मासिक मूल वेतन और DA",
+    "Only for employers not covered by the law. Leave blank to use this month’s basic and DA.":
+        "सिर्फ़ क़ानून के दायरे से बाहर के नियोक्ताओं के लिए। इस महीने का मूल वेतन और DA लेने के लिए खाली छोड़ें।",
+    "What you actually received, and earlier gratuity": "आपको असल में कितना मिला, और पहले की ग्रेच्युटी",
+    "Gratuity your employer paid or offered": "नियोक्ता की दी या पेश की गई ग्रेच्युटी",
+    "Leave blank to use the amount worked out here. Government staff must enter it.":
+        "यहाँ निकली रकम लेने के लिए खाली छोड़ें। सरकारी कर्मचारी इसे ज़रूर डालें।",
+    "Gratuity already treated as tax-free earlier in your career": "करियर में पहले कर-मुक्त मानी जा चुकी ग्रेच्युटी",
+    "From earlier employers. The ₹20 lakh limit is for your whole career.": "पहले के नियोक्ताओं से। ₹20 लाख की सीमा पूरे करियर के लिए है।",
+    "Your tax this year": "इस साल आपका कर",
+    "Your other salary this year": "इस साल आपका बाक़ी वेतन",
+    "Gross salary from all employers this tax year, before the standard deduction, not counting the gratuity. Include pay for the months you already worked.":
+        "इस कर वर्ष में सभी नियोक्ताओं से कुल वेतन, मानक कटौती से पहले, ग्रेच्युटी छोड़कर। जिन महीनों में आप काम कर चुके हैं उनका वेतन भी जोड़ें।",
+    "Over 60 or 80 changes the old regime only": "60 या 80 से ऊपर की उम्र सिर्फ़ पुरानी व्यवस्था का कर बदलती है",
+    "Other income and deductions": "दूसरी आय और कटौतियाँ",
+    "Interest, rent after 30%, and so on": "ब्याज, 30% घटाने के बाद किराया, वग़ैरह",
+    "Deductions in the old regime": "पुरानी व्यवस्था में कटौतियाँ",
+    "80C, 80D and the rest; ignored in the new regime": "80C, 80D और बाक़ी; नई व्यवस्था में ये नहीं गिनी जातीं",
+    "Work out your full and final settlement": "अपना फ़ुल एंड फ़ाइनल सेटलमेंट (नौकरी छोड़ने पर अंतिम हिसाब) निकालें",
+    "Leave encashment calculator": "छुट्टी नक़दीकरण (leave encashment) कैलकुलेटर",
+    # gratuity-calculator: what static/t/leave-gratuity.js writes
+    "Enter your joining date and last day to see your gratuity.": "ग्रेच्युटी देखने के लिए नौकरी शुरू करने की तारीख़ और आख़िरी दिन डालें।",
+    "Enter the date you joined and your last working day.": "नौकरी शुरू करने की तारीख़ और आख़िरी कार्य-दिवस डालें।",
+    "Now enter your last working day to see your gratuity.": "अब ग्रेच्युटी देखने के लिए अपना आख़िरी कार्य-दिवस डालें।",
+    "Your last working day must be on or after the day you joined.": "आख़िरी कार्य-दिवस नौकरी शुरू करने के दिन या उसके बाद का होना चाहिए।",
+    "Enter your monthly basic pay.": "अपना मासिक मूल वेतन डालें।",
+    "Enter the gratuity you were paid while still in the job, under What you actually received.":
+        "नौकरी के दौरान मिली ग्रेच्युटी “आपको असल में कितना मिला” के नीचे डालें।",
+    "Enter the gratuity you were paid. Government gratuity follows your service rules, so this page can’t work it out.":
+        "आपको मिली ग्रेच्युटी डालें। सरकारी ग्रेच्युटी आपके सेवा नियमों से तय होती है, इसलिए यह पन्ना उसे नहीं निकाल सकता।",
+    "Gratuity paid": "मिली ग्रेच्युटी", "Gratuity received": "मिली ग्रेच्युटी",
+    "Tax-free": "कर-मुक्त", "Taxable": "कर योग्य", "Extra tax this year": "इस साल का अतिरिक्त कर", "You keep": "आपके हाथ में",
+    "Your service": "आपकी सेवा", "Years counted": "गिने गए साल",
+    "A part year over six months counts as a full year": "छह महीने से ज़्यादा का अधूरा साल पूरा साल गिना जाता है",
+    "Completed years only": "सिर्फ़ पूरे किए साल",
+    "Monthly wages": "महीने की मज़दूरी (wages)", "Average monthly salary": "औसत मासिक वेतन",
+    "Last 10 months’ basic and DA": "पिछले 10 महीनों का मूल वेतन और DA",
+    "Gratuity by the formula": "सूत्र से ग्रेच्युटी",
+    "Ceiling": "अधिकतम सीमा", "The legal ceiling is ₹20 lakh": "क़ानूनी अधिकतम सीमा ₹20 लाख है",
+    "You have not qualified yet": "आप अभी हक़दार नहीं हुए",
+    "As above": "ऊपर जैसा", "The amount you entered": "आपकी डाली रकम", "As you entered it": "जैसा आपने डाला",
+    "Limit for tax-free": "कर-मुक्त की सीमा", "₹20 lakh over your career": "पूरे करियर में ₹20 लाख",
+    "Tax-free formula amount": "कर-मुक्त सूत्र की रकम",
+    "15 ÷ 26 × basic and DA × years": "15 ÷ 26 × मूल वेतन और DA × साल",
+    "15 ÷ 30 × average salary × completed years": "15 ÷ 30 × औसत वेतन × पूरे किए साल",
+    "Tax-free part": "कर-मुक्त हिस्सा",
+    "The least of the limit, the formula amount and the amount paid": "सीमा, सूत्र की रकम और मिली रकम में सबसे कम",
+    "Taxable part": "कर योग्य हिस्सा", "Added to your salary": "आपके वेतन में जुड़ता है",
+    "Extra tax": "अतिरिक्त कर",
+    "Tax with the gratuity less tax without it, cess included": "ग्रेच्युटी के साथ कर घटा उसके बिना कर, उपकर (cess) समेत",
+    "Your gratuity": "आपकी ग्रेच्युटी", "Tax-free part plus taxable part": "कर-मुक्त हिस्सा जोड़ कर योग्य हिस्सा",
+    "No gratuity is due yet": "अभी कोई ग्रेच्युटी देय नहीं",
+    "Government employees pay no tax on gratuity, under both regimes.": "सरकारी कर्मचारी ग्रेच्युटी पर किसी भी व्यवस्था में कोई कर नहीं देते।",
+    "Tax on it": "इस पर कर", "All of it for government staff": "सरकारी कर्मचारियों के लिए पूरी",
+    "None while you are still in the job": "नौकरी के दौरान कुछ नहीं", "All of it, added to your salary": "पूरी, आपके वेतन में जुड़ती है",
+    "“Gratuity paid while you are still in the job is taxed.” So the whole amount is taxed as salary.":
+        "“नौकरी के दौरान मिली ग्रेच्युटी पर कर लगता है।” इसलिए पूरी रकम पर वेतन की तरह कर लगता है।",
+    "<b>Still in the job.</b> The five-year qualifying service, the 15-day formula and the ₹20 lakh limit apply to gratuity on leaving, so they are not used here.":
+        "<b>अभी नौकरी में।</b> पाँच साल की सेवा की शर्त, 15 दिन का सूत्र और ₹20 लाख की सीमा नौकरी छोड़ने पर मिली ग्रेच्युटी पर लागू होते हैं, इसलिए यहाँ इनका इस्तेमाल नहीं हुआ।",
+    "Still in the job.": "अभी नौकरी में।",
+    "The five-year qualifying service, the 15-day formula and the ₹20 lakh limit apply to gratuity on leaving, so they are not used here.":
+        "पाँच साल की सेवा की शर्त, 15 दिन का सूत्र और ₹20 लाख की सीमा नौकरी छोड़ने पर मिली ग्रेच्युटी पर लागू होते हैं, इसलिए यहाँ इनका इस्तेमाल नहीं हुआ।",
+    "<b>Fixed-term contract.</b> Under the Code on Social Security gratuity is due after one year, in proportion to your service.":
+        "<b>तय अवधि का अनुबंध।</b> सामाजिक सुरक्षा संहिता में ग्रेच्युटी एक साल बाद देय है, आपकी सेवा के अनुपात में।",
+    "Fixed-term contract.": "तय अवधि का अनुबंध।",
+    "Under the Code on Social Security gratuity is due after one year, in proportion to your service.":
+        "सामाजिक सुरक्षा संहिता में ग्रेच्युटी एक साल बाद देय है, आपकी सेवा के अनुपात में।",
+    "The 50% rule.": "50% नियम।", "Ceiling.": "अधिकतम सीमा।",
+    "less than a day": "एक दिन से कम",
+    # ppf-ssy-keep-alive-checker: the form (tools/keep_alive.py)
+    "I have a PPF account": "मेरा PPF खाता है",
+    "PPF: tax years with no deposit": "PPF: बिना जमा वाले कर वर्ष",
+    "Sukanya Samriddhi": "सुकन्या समृद्धि",
+    "I have a Sukanya Samriddhi account": "मेरा सुकन्या समृद्धि खाता है",
+    "Sukanya: tax years with no deposit": "सुकन्या: बिना जमा वाले कर वर्ष",
+    "Full years since the account was opened": "खाता खुलने के बाद से पूरे साल",
+    "From the passbook. Needed if you missed a year": "पासबुक से देखें। कोई साल छूटा हो तो ज़रूरी",
+    "What to pay by 31 March": "31 मार्च तक क्या भरना है",
+    "PPF calculator": "PPF कैलकुलेटर", "Sukanya Samriddhi calculator": "सुकन्या समृद्धि कैलकुलेटर",
+    "Track when each account matures": "देखें कि हर खाता कब परिपक्व होता है",
+    # ppf-ssy-keep-alive-checker: what static/t/keep-alive.js writes
+    "Tick PPF or Sukanya Samriddhi to start.": "शुरू करने के लिए PPF या सुकन्या समृद्धि चुनें।",
+    "Sukanya: the years missed can’t be more than the full years since the account was opened.":
+        "सुकन्या: छूटे साल खाता खुलने के बाद के पूरे सालों से ज़्यादा नहीं हो सकते।",
+    "PPF: revival fee": "PPF: फिर चालू करने का शुल्क", "PPF: total to revive": "PPF: फिर चालू करने का कुल",
+    "Ask your post office or bank": "अपने डाकघर या बैंक से पूछें",
+    "Sukanya: to regularise": "सुकन्या: नियमित (regularise) करने के लिए",
+    "Sukanya: deposits": "सुकन्या: जमा", "Sukanya: missed years": "सुकन्या: छूटे साल",
+    "Can’t be regularised now": "अब नियमित नहीं हो सकते",
+    "PPF missed deposits": "PPF के छूटे जमा", "Sukanya missed deposits": "सुकन्या के छूटे जमा", "Sukanya penalty": "सुकन्या जुर्माना",
+    "To regularise": "नियमित करने के लिए", "Missed deposits + penalty": "छूटे जमा + जुर्माना",
+    "Your post office or bank works out the exact sum when you apply; ask them before you pay.":
+        "सही रकम आपका डाकघर या बैंक आवेदन के समय निकालता है; भरने से पहले उनसे पूछ लें।",
+    "Add a 31 March reminder to my calendar": "31 मार्च का रिमाइंडर मेरे कैलेंडर में जोड़ें",
+    "Nothing to revive.": "फिर चालू करने को कुछ नहीं।",
+})
+_KA_TAIL = " कुछ दिन पहले भरें: 31 मार्च के बाद किया जमा अगले कर वर्ष में गिना जाता है।"
+P[:0] = [
+    # gratuity-calculator: service as words (TB.leave.words) and the working
+    (r"^" + _U + r", " + _U + r", " + _U + r"$", "$1, $2, $3"),
+    (r"^" + _U + r", " + _U + r"$", "$1, $2"),
+    (r"^(\d+) years?$", "$1 साल"),
+    (r"^(\d+) days?$", "$1 दिन"),
+    (r"^From (\d{4}-\d{2}-\d{2}) to (\d{4}-\d{2}-\d{2}), counting the last day$", "$1 से $2 तक, आख़िरी दिन मिलाकर"),
+    (r"^monthly wages × 15 ÷ 26 × (\d+) years$", "महीने की मज़दूरी × 15 ÷ 26 × $1 साल"),
+    (r"^average monthly salary × 15 ÷ 30 × (\d+) completed years$", "औसत मासिक वेतन × 15 ÷ 30 × $1 पूरे किए साल"),
+    (r"^Basic and DA " + A + r" is under half of your total pay, so wages are 50% of " + A + r"$",
+     "मूल वेतन और DA $1 आपके कुल वेतन के आधे से कम है, इसलिए मज़दूरी $2 का 50% है"),
+    (r"^You need (\d+) years of service for this kind of exit$", "इस तरह सेवा ख़त्म होने पर $1 साल की सेवा चाहिए"),
+    (r"^₹20 lakh over your career, less " + A + r" used earlier$", "पूरे करियर में ₹20 लाख, घटा पहले इस्तेमाल हुए $1"),
+    (r"^Your gratuity: " + _EM + A + _EM2 + r"$", "आपकी ग्रेच्युटी: $1$2$3"),
+    (r"^All " + _EM + A + _EM2 + r" of this gratuity is taxable$", "इस ग्रेच्युटी के पूरे $1$2$3 पर कर लगेगा"),
+    (r"^Your gratuity of " + _EM + A + _EM2 + r" is fully tax-free$", "आपकी $1$2$3 की ग्रेच्युटी पूरी कर-मुक्त है"),
+    (r"^Gratuity paid while you are still in the job gets no tax-free part\. It is added to your salary, costing about " + A + r" in tax\.$",
+     "नौकरी के दौरान मिली ग्रेच्युटी का कोई हिस्सा कर-मुक्त नहीं। यह आपके वेतन में जुड़ती है, और इस पर लगभग $1 कर लगता है।"),
+    (r"^" + A + r" is tax-free and " + A + r" is taxed, costing about " + A + r" in tax\. Service counted: (.+)\.$",
+     "$1 कर-मुक्त है और $2 पर कर लगेगा, लगभग $3। गिनी गई सेवा: $4।"),
+    (r"^All of it is tax-free\. Service counted: (.+)\.$", "पूरी कर-मुक्त है। गिनी गई सेवा: $1।"),
+    (r"^You have (.+?) of service and need (\d+) years for this kind of exit\. At your last day the formula would give " + A
+     + r"\. You are close; ask HR whether they count your service as five years\.$",
+     "आपकी सेवा $1 की है, और इस तरह सेवा ख़त्म होने पर $2 साल चाहिए। आख़िरी दिन तक सूत्र से $3 बनते। आप क़रीब हैं; HR से पूछें कि क्या वे आपकी सेवा पाँच साल गिनते हैं।"),
+    (r"^You have (.+?) of service and need (\d+) years for this kind of exit\. At your last day the formula would give " + A + r"\.$",
+     "आपकी सेवा $1 की है, और इस तरह सेवा ख़त्म होने पर $2 साल चाहिए। आख़िरी दिन तक सूत्र से $3 बनते।"),
+    (r"^The tax is the difference in your (\d{4}-\d{2}) tax with and without the taxable part, at (new|old) regime rates\. Your employer may deduct TDS differently\.$",
+     "कर, कर योग्य हिस्से के साथ और उसके बिना आपके $1 के कर का अंतर है, $2 व्यवस्था की दरों पर। " + _CO),
+    (r"^The tax is the difference in your (\d{4}-\d{2}) tax with and without it, at (new|old) regime rates\. Your employer may deduct TDS differently\.$",
+     "कर, इसके साथ और इसके बिना आपके $1 के कर का अंतर है, $2 व्यवस्था की दरों पर। " + _CO),
+    (r"^<b>The 50% rule\.</b> Your basic and DA are under half your total pay, so the labour codes lift your wages to " + A
+     + r"\. The tax-free part still counts basic and DA only \(" + A + r"\), so " + A + r" of the gratuity is taxable\.$",
+     "<b>50% नियम।</b> आपका मूल वेतन और DA कुल वेतन के आधे से कम है, इसलिए श्रम संहिताएँ आपकी मज़दूरी बढ़ाकर $1 कर देती हैं। "
+     "कर-मुक्त हिस्सा फिर भी सिर्फ़ मूल वेतन और DA ($2) से गिना जाता है, इसलिए ग्रेच्युटी का $3 कर योग्य है।"),
+    (r"^Your basic and DA are under half your total pay, so the labour codes lift your wages to " + A
+     + r"\. The tax-free part still counts basic and DA only \(" + A + r"\), so " + A + r" of the gratuity is taxable\.$",
+     "आपका मूल वेतन और DA कुल वेतन के आधे से कम है, इसलिए श्रम संहिताएँ आपकी मज़दूरी बढ़ाकर $1 कर देती हैं। "
+     "कर-मुक्त हिस्सा फिर भी सिर्फ़ मूल वेतन और DA ($2) से गिना जाता है, इसलिए ग्रेच्युटी का $3 कर योग्य है।"),
+    (r"^<b>Ceiling\.</b> The formula gives " + A + r", but gratuity under the law is limited to ₹20 lakh\. Anything your employer pays above that is by choice, and taxed\.$",
+     "<b>अधिकतम सीमा।</b> सूत्र से $1 बनते हैं, पर क़ानून में ग्रेच्युटी ₹20 लाख तक सीमित है। नियोक्ता इससे ऊपर जो दे वह उसकी मर्ज़ी है, और उस पर कर लगता है।"),
+    (r"^The formula gives " + A + r", but gratuity under the law is limited to ₹20 lakh\. Anything your employer pays above that is by choice, and taxed\.$",
+     "सूत्र से $1 बनते हैं, पर क़ानून में ग्रेच्युटी ₹20 लाख तक सीमित है। नियोक्ता इससे ऊपर जो दे वह उसकी मर्ज़ी है, और उस पर कर लगता है।"),
+    (r"^My gratuity works out at " + A + r", of which " + A + r" is tax-free\.$", "मेरी ग्रेच्युटी $1 बनती है, जिसमें से $2 कर-मुक्त है।"),
+    (r"^My gratuity paid while still in the job is " + A + r", all of it taxable\.$", "नौकरी के दौरान मिली मेरी ग्रेच्युटी $1 है, पूरी कर योग्य।"),
+    # ppf-ssy-keep-alive-checker: the form hints
+    (r"^Past years \(April to March\) in which less than " + A + r" went in\. 0 if none\. Don’t count this year$",
+     "पिछले साल (अप्रैल से मार्च) जिनमें $1 से कम जमा हुआ। कोई नहीं तो 0। इस साल को न गिनें"),
+    (r"^Past years in which less than " + A + r" went in\. 0 if none$", "पिछले साल जिनमें $1 से कम जमा हुआ। कोई नहीं तो 0"),
+    # the verdict: "By <date>: <PPF part>; <Sukanya part>" (the copied text ends with a full stop)
+    (r"^By " + D + r": (PPF: .+?); (Sukanya: .+?)\.$", "$1 तक: $2; $3।"),
+    (r"^By " + D + r": (PPF: .+?); (Sukanya: .+)$", "$1 तक: $2; $3"),
+    (r"^By " + D + r": ((?:PPF|Sukanya): .+?)\.$", "$1 तक: $2।"),
+    (r"^By " + D + r": ((?:PPF|Sukanya): .+)$", "$1 तक: $2"),
+    (r"^PPF: at least " + _EM + A + _EM2 + r"$", "PPF: कम से कम $1$2$3"),
+    (r"^PPF: " + _EM + A + _EM2 + r" for this year, plus " + A + r" of missed deposits and the fee to revive it$",
+     "PPF: इस साल के $1$2$3, और खाता फिर चालू करने के लिए $4 के छूटे जमा और शुल्क"),
+    (r"^Sukanya: at least " + _EM + A + _EM2 + r"$", "सुकन्या: कम से कम $1$2$3"),
+    (r"^Sukanya: " + _EM + A + _EM2 + r", which regularises " + _U + r" missed$", "सुकन्या: $1$2$3, जिससे छूटे $4 नियमित हो जाते हैं"),
+    (r"^Sukanya: the " + _U + r" missed " + _EM + r"can’t be regularised" + _EM2 + r"$", "सुकन्या: छूटे $1 $2अब नियमित नहीं हो सकते$3"),
+    (r"^Sukanya: " + _EM + r"nothing due" + _EM2 + r", deposits have ended$", "सुकन्या: $1कुछ देय नहीं$2, जमा का समय ख़त्म हो चुका है"),
+    (r"^(Nothing to revive\. |)That is (\d+) days away\. Pay a few days early: a deposit made after 31 March counts for the next tax year\.$",
+     "$1यह तारीख़ $2 दिन दूर है।" + _KA_TAIL),
+    (r"^(Nothing to revive\. |)That is tomorrow\. Pay a few days early: a deposit made after 31 March counts for the next tax year\.$",
+     "$1यह तारीख़ कल है।" + _KA_TAIL),
+    (r"^(Nothing to revive\. |)That is today\. Pay a few days early: a deposit made after 31 March counts for the next tax year\.$",
+     "$1यह तारीख़ आज है।" + _KA_TAIL),
+    # rows and the working
+    (r"^PPF: minimum for (\d{4}-\d{2})$", "PPF: $1 का न्यूनतम जमा"),
+    (r"^Sukanya: minimum for (\d{4}-\d{2})$", "सुकन्या: $1 का न्यूनतम जमा"),
+    (r"^PPF: missed deposits, (\d+) × " + A + r"$", "PPF: छूटे जमा, $1 × $2"),
+    (r"^Sukanya: missed deposits, (\d+) × " + A + r"$", "सुकन्या: छूटे जमा, $1 × $2"),
+    (r"^Sukanya: penalty, (\d+) × " + A + r"$", "सुकन्या: जुर्माना, $1 × $2"),
+    (r"^Sukanya: total by " + D + r"$", "सुकन्या: $1 तक कुल"),
+    (r"^Total by " + D + r"$", "$1 तक कुल"),
+    (r"^To regularise \+ " + A + r" for (\d{4}-\d{2})$", "नियमित करने की रकम + $2 के लिए $1"),
+    (r"^" + A + r", once or for each year missed: check with your post office or bank$",
+     "$1, एक बार या हर छूटे साल के लिए: अपने डाकघर या बैंक से पूछें"),
+    (r"^None: deposits stop (\d+) years after opening$", "कोई नहीं: खाता खुलने के $1 साल बाद जमा बंद हो जाते हैं"),
+    (r"^PPF: the scheme says revival costs “a fee of fifty rupees along with arrears of minimum deposit of five hundred rupees for each year of default”\. "
+     r"It doesn’t say plainly whether the " + A + r" is once or for each year, so no PPF total is shown here\. Check with your post office or bank, and revive it before the account matures\.$",
+     "PPF: योजना कहती है कि खाता फिर चालू करने के लिए “पचास रुपये का शुल्क, और हर चूक वाले साल के पाँच सौ रुपये के न्यूनतम जमा का बकाया” लगता है। "
+     "इसमें साफ़ नहीं कहा गया कि $1 एक बार है या हर साल, इसलिए यहाँ PPF का कुल नहीं दिखाया गया। अपने डाकघर या बैंक से पूछें, और खाता परिपक्व होने से पहले उसे फिर चालू करें।"),
+    (r"^Sukanya deposits are taken for (\d+) years from opening; a missed year can be regularised only within those (\d+) years\.$",
+     "सुकन्या में खाता खुलने से $1 साल तक जमा लिए जाते हैं; छूटा साल इन्हीं $2 साल के भीतर नियमित हो सकता है।"),
+    (r"^A Sukanya account in default that isn’t regularised within (\d+) years of opening can’t be regularised later\. The whole balance, deposits before the default included, still earns interest at the scheme rate until it is closed\.$",
+     "चूक में पड़ा सुकन्या खाता अगर खुलने के $1 साल के भीतर नियमित न हो, तो बाद में नियमित नहीं हो सकता। पूरी जमा रकम पर, चूक से पहले के जमा समेत, खाता बंद होने तक योजना की दर से ब्याज मिलता रहता है।"),
+    (r"^Each tax year’s total, the deposits for missed years included, stays within " + A + r" for each scheme\.$",
+     "हर कर वर्ष का कुल जमा, छूटे सालों के जमा समेत, हर योजना में $1 के भीतर रहता है।"),
+    # the messages for a bad entry
+    (r"^PPF: enter the tax years missed as a whole number from 0 to (\d+)\.$", "PPF: छूटे कर वर्ष 0 से $1 तक की पूरी संख्या में डालें।"),
+    (r"^Sukanya: enter the tax years missed as a whole number from 0 to (\d+)\.$", "सुकन्या: छूटे कर वर्ष 0 से $1 तक की पूरी संख्या में डालें।"),
+    (r"^Sukanya: enter the full years since the account was opened, from 0 to (\d+)\.$", "सुकन्या: खाता खुलने के बाद के पूरे साल डालें, 0 से $1 तक।"),
+    (r"^Sukanya: enter the full years since the account was opened\. A missed year can be put right only within (\d+) years of opening\.$",
+     "सुकन्या: खाता खुलने के बाद के पूरे साल डालें। छूटा साल खाता खुलने के $1 साल के भीतर ही ठीक हो सकता है।"),
 ]

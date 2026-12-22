@@ -350,6 +350,7 @@ Each runs in the browser; nothing you type leaves it.
 - [Late filing fee and interest calculator](https://manishpolidas.github.io/taxbachat/late-filing-fee-calculator/): Filed after the due date? The late fee, the 1% a month interest, the last date for a belated return, and what else a late return loses.
 - [NRO repatriation calculator](https://manishpolidas.github.io/taxbachat/repatriation-calculator/): How much you can send abroad from NRO this year under the US$1 million limit, which Form 145 part applies, and the papers your bank wants.
 - [NSC calculator](https://manishpolidas.github.io/taxbachat/nsc-calculator/): National Savings Certificate: maturity value, the interest to declare each year, and the 80C on reinvested interest.
+- [Partner salary and interest a firm can deduct](https://manishpolidas.github.io/taxbachat/partner-remuneration-calculator/): How much of working partners’ pay and interest on capital a firm can deduct (old section 40(b)), what is added back, and the tax.
 - [Rent receipt generator](https://manishpolidas.github.io/taxbachat/rent-receipt-generator/): Print rent receipts for your HRA claim: one a month or a quarter, with a signature line and stamp box.
 - [TDS ledger for payers](https://manishpolidas.github.io/taxbachat/tds-deductor-ledger/): List the payments you make and see the TDS to deduct on each, the deposit date for each month and the quarterly return dates.
 - [CA hand-off pack](https://manishpolidas.github.io/taxbachat/ca-handoff-pack/): Bundle your saved profile, regime comparison, scenarios, audit marks and documents list into one printable page for your CA.
@@ -480,7 +481,7 @@ Breaks grouped by topic, by who you are, by deadline and by state, and the calcu
 - [How we check](https://manishpolidas.github.io/taxbachat/about/): Where TaxBachat’s figures come from and how they are checked. Free on TaxBachat.
 - [For your agent: TaxBachat as Markdown and JSON](https://manishpolidas.github.io/taxbachat/agent/): Every Indian income-tax break as Markdown and JSON, with a prompt for Claude or ChatGPT.
 - [Every income-tax break in India, A to Z (2026-27)](https://manishpolidas.github.io/taxbachat/all/): 195 open, 6 ended income-tax breaks in India for 2026-27, A to Z, with what each saves and its deadline.
-- [Tax calculators for India, 2026-27](https://manishpolidas.github.io/taxbachat/calculators/): 181 free income-tax, GST and money calculators for tax year 2026-27: salary, HRA, capital gains, crypto, gratuity, NRI status, savings schemes and more.
+- [Tax calculators for India, 2026-27](https://manishpolidas.github.io/taxbachat/calculators/): 182 free income-tax, GST and money calculators for tax year 2026-27: salary, HRA, capital gains, crypto, gratuity, NRI status, savings schemes and more.
 - [Business, freelancing and GST calculators, 2026-27](https://manishpolidas.github.io/taxbachat/calculators/business/): Presumptive tax, audits, freelancing and the GST toolkit. Free on TaxBachat.
 - [Family, seniors and retirement calculators, 2026-27](https://manishpolidas.github.io/taxbachat/calculators/family/): Couples, parents, children, gifts, HUFs, seniors and pensions. Free on TaxBachat.
 - [Filing and notices calculators, 2026-27](https://manishpolidas.github.io/taxbachat/calculators/filing/): Which ITR, your documents, matching TDS, refunds, late returns and notices.

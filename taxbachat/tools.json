@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 181,
+ "count": 182,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -3849,6 +3849,35 @@
    ],
    "example": {
     "amt": "100000"
+   },
+   "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "partner-remuneration-calculator",
+   "name": "Partner salary and interest a firm can deduct",
+   "group": "business",
+   "blurb": "How much of working partners’ pay and interest on capital a firm can deduct (old section 40(b)), what is added back, and the tax.",
+   "url": "https://manishpolidas.github.io/taxbachat/partner-remuneration-calculator/",
+   "keywords": [
+    "40(b)",
+    "40b",
+    "35(e)",
+    "partner remuneration",
+    "partner salary",
+    "book profit",
+    "working partner",
+    "interest on capital",
+    "12%",
+    "partnership firm",
+    "llp",
+    "sleeping partner",
+    "partnership deed"
+   ],
+   "example": {
+    "bp": "1000000",
+    "wpay": "900000",
+    "cap": "2000000",
+    "rate": "12"
    },
    "empty": "Enter your numbers to see the result."
   },

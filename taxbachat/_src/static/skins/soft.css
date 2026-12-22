@@ -194,6 +194,8 @@
 :root[data-skin=soft] .hero .rail button.today:before,:root[data-skin=soft] .hero .rail button[aria-pressed=true]:before{background:var(--onAcc);border-color:var(--onAcc)}
 :root[data-skin=soft] .hero .rail button[aria-pressed=true] em{text-decoration:underline;text-underline-offset:3px}
 :root[data-skin=soft] .hero .countdown b{color:var(--onAcc)}
+:root[data-skin=soft] .hero .dlcard{color:var(--ink)}
+:root[data-skin=soft] .hero .dlcard :focus-visible{outline-color:var(--accText)}
 :root[data-skin=soft] .cal-chip,:root[data-skin=soft] .chg-chip,:root[data-skin=soft] .learn-chip,:root[data-skin=soft] .ask-chip,:root[data-skin=soft] .adv-chip,:root[data-skin=soft] .my-chips button{border-radius:99px;border-color:var(--rule);background:var(--face)}
 :root[data-skin=soft] .cal-chip[aria-pressed=true],:root[data-skin=soft] .chg-chip[aria-pressed=true],:root[data-skin=soft] .learn-chip[aria-pressed=true],:root[data-skin=soft] .my-chips button[aria-pressed=true]{background:var(--acc);color:var(--onAcc);border-color:var(--acc)}
 :root[data-skin=soft] .cal-add,:root[data-skin=soft] .learn-add{border-radius:99px;border-color:var(--rule);color:var(--accText)}

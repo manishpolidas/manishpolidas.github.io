@@ -1369,6 +1369,35 @@ Q("lock-in", "deductions", "When can I take out my ELSS, PPF, NSC or tax-saver F
   kw="lock-in lockin unlock maturity date elss ppf nsc tax-saver", s=["itd"])
 # ---- end of the December 2026 block
 
+# ---- BEGIN round-60 NRI block (NRI 20% rate on foreign-exchange assets, no return for such income, seafarers' days)
+Q("nri-20-percent", "nri", "Do NRIs pay a flat 20% on income from Indian shares or deposits bought with foreign exchange?",
+  "They can. Interest and dividends on shares in an Indian company, debentures of or deposits with a company that isn’t private, and "
+  "central government securities bought with foreign exchange are taxed at a flat 20%, with no expense deducted (sections 212 to 214, "
+  "the old 115C to 115E). A long-term gain on them is taxed at 12.5%, and none of it is taxed if the whole net sale price is reinvested in such "
+  "assets within six months. You can opt out in your return for any year, for example when the usual slabs cost less.",
+  br=["nri-special-20-percent-regime", "nri-no-return-if-only-investment-income"], tl=["nre-nro-calculator", "repatriation-calculator"],
+  alt=["115e", "115c", "115f", "nri investment income 20 percent", "nri special provisions", "foreign exchange asset nri",
+       "nri dividend tax 20 percent", "nri reinvest capital gains six months", "chapter xii-a nri"],
+  kw="nri investment income foreign exchange asset 20 percent 115e 115f 212 214 215 reinvest six months", s=["itd"])
+Q("nri-no-return", "nri", "Does an NRI have to file a return if TDS was cut on all the income?",
+  "Not if the only income for the year is investment income or long-term gains from assets bought with foreign exchange, and tax was "
+  "deducted at source on all of it (section 216, the old 115G). Any other Indian income, such as rent or salary, means a return as usual, "
+  "and you need one anyway to get back extra TDS.",
+  br=["nri-no-return-if-only-investment-income", "nri-special-20-percent-regime"], tl=["nre-nro-calculator"],
+  alt=["115g", "115h", "nri no itr needed", "is itr mandatory for nri", "nri not required to file return",
+       "nri return filing exemption", "nri only interest income itr"],
+  kw="nri return not required 115g 216 tds investment income", s=["itd"])
+Q("seafarer-days", "nri", "I am a seafarer. Do my days on the ship count as days in India?",
+  "Not for an eligible voyage. If you’re an Indian citizen on the crew of a ship bound abroad, the days from joining to signing off, as "
+  "entered in your Continuous Discharge Certificate, are left out of your days in India (rule 8 of the Income-tax Rules, 2026, the old "
+  "rule 126). A coastal voyage between Indian ports isn’t eligible. Crew of an Indian ship who leave India in the year are tested on the "
+  "182 days only.",
+  br=["seafarer-residency-rule", "rnor-status-on-return"], tl=["residential-status-calculator", "india-days-tracker"],
+  alt=["seafarer residential status", "merchant navy tax", "merchant navy nri", "sailor income tax", "ship crew 182 days",
+       "continuous discharge certificate", "cdc days", "rule 126", "marine engineer nri status", "seaman tax india"],
+  kw="seafarer merchant navy ship crew voyage continuous discharge certificate cdc sailor seaman", s=["efile"])
+# ---- END round-60 NRI block
+
 
 def _curly(x):
     if isinstance(x, str):

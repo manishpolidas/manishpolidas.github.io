@@ -1453,6 +1453,46 @@
   {
    "name": "Reach: rbi-floating-rate-bonds-calculator from “rbi bond vs fd”",
    "eval": "TLR(\"rbi bond vs fd\",\"rbi-bonds\",\"rbi-floating-rate-bonds-calculator\")"
+  },
+  {
+   "name": "Round-60 NRI block: Do NRIs pay a flat 20% on income from Indian shares or deposits bought with foreign exchange? → nri-20-percent",
+   "eval": "A(\"Do NRIs pay a flat 20% on income from Indian shares or deposits bought with foreign exchange?\",{\"intent\": \"qa\", \"qa\": \"nri-20-percent\", \"br\": [\"nri-special-20-percent-regime\"]})"
+  },
+  {
+   "name": "Round-60 NRI block: 115e → nri-20-percent",
+   "eval": "A(\"115E nri investment income\",{\"intent\": \"qa\", \"qa\": \"nri-20-percent\"})"
+  },
+  {
+   "name": "Round-60 NRI block: nri reinvest capital gains six months → nri-20-percent",
+   "eval": "A(\"nri reinvest capital gains six months\",{\"intent\": \"qa\", \"qa\": \"nri-20-percent\"})"
+  },
+  {
+   "name": "Round-60 NRI block: Does an NRI have to file a return if TDS was cut on all the income? → nri-no-return",
+   "eval": "A(\"Does an NRI have to file a return if TDS was cut on all the income?\",{\"intent\": \"qa\", \"qa\": \"nri-no-return\", \"br\": [\"nri-no-return-if-only-investment-income\"]})"
+  },
+  {
+   "name": "Round-60 NRI block: is itr mandatory for nri → nri-no-return",
+   "eval": "A(\"is itr mandatory for nri\",{\"intent\": \"qa\", \"qa\": \"nri-no-return\"})"
+  },
+  {
+   "name": "Round-60 NRI block: I am a seafarer. Do my days on the ship count as days in India? → seafarer-days",
+   "eval": "A(\"I am a seafarer. Do my days on the ship count as days in India?\",{\"intent\": \"qa\", \"qa\": \"seafarer-days\", \"br\": [\"seafarer-residency-rule\"]})"
+  },
+  {
+   "name": "Round-60 NRI block: merchant navy tax → seafarer-days",
+   "eval": "A(\"merchant navy tax\",{\"intent\": \"qa\", \"qa\": \"seafarer-days\"})"
+  },
+  {
+   "name": "Round-60 NRI block: continuous discharge certificate days → seafarer-days",
+   "eval": "A(\"continuous discharge certificate days\",{\"intent\": \"qa\", \"qa\": \"seafarer-days\"})"
+  },
+  {
+   "name": "Round-60 NRI block: Regression: returning NRI still goes to returning-nri",
+   "eval": "A(\"I am returning to India. What is RNOR status?\",{\"intent\": \"qa\", \"qa\": \"returning-nri\"})"
+  },
+  {
+   "name": "Round-60 NRI block: Regression: who counts as an NRI still goes to nri-status",
+   "eval": "A(\"Who counts as an NRI for income tax?\",{\"intent\": \"qa\", \"qa\": \"nri-status\"})"
   }
  ]
 }

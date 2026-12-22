@@ -9,7 +9,7 @@ Gratuity when you leave or retire is tax-free up to ₹20 lakh over your career 
 - For: Salaried people, government employees and senior citizens.
 - Law: Under the Income-tax Act, 1961 it was section 10(10). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 19.
 - Check it at: Income Tax Department, https://incometaxindia.gov.in/
-- Sources: Income-tax Act, 2025, section 19: deductions from salaries, https://wm.incometaxindia.gov.in/w/section-19-206; Form 130, the TDS certificate for salary (PDF), https://www.incometaxindia.gov.in/documents/d/guest/form-no-130-1 (checked 2026-12-08)
+- Sources: Income-tax Act, 2025, section 19: deductions from salaries, https://wm.incometaxindia.gov.in/w/section-19-206; Income-tax Act, 2025: Schedule III, serial 38, gratuity received on an employee’s death, https://egazette.gov.in/WriteReadData/2025/265620.pdf; Form 130, the TDS certificate for salary (PDF), https://www.incometaxindia.gov.in/documents/d/guest/form-no-130-1 (checked 2026-12-08)
 
 ## How to do it
 
@@ -25,5 +25,6 @@ Gratuity when you leave or retire is tax-free up to ₹20 lakh over your career 
 
 - ₹20 lakh is for your whole career, less any gratuity exempted before.
 - Gratuity paid while you are still in the job is taxed.
+- Gratuity paid to a widow, children or dependants after an employee’s death is tax-free in full, with no ₹20 lakh cap (Schedule III, serial 38).
 
 Page: https://manishpolidas.github.io/taxbachat/gratuity/. Tax year 2026-27, updated 7 December 2026. Information, not advice.

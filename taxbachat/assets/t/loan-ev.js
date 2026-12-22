@@ -71,7 +71,8 @@
 
   function empCalc(v) {
     var rg = v.regime === "old" ? "old" : "new", official = v.euse === "official", employerPays = v.epay !== "you", drv = !!v.drv;
-    var pm = official ? 0 : L.perq(false, employerPays, drv), pmBig = official ? 0 : L.perq(true, employerPays, drv);
+    var free = !official && L.carPerkFree(v.salary), none = official || free;
+    var pm = none ? 0 : L.perq(false, employerPays, drv), pmBig = none ? 0 : L.perq(true, employerPays, drv);
     var perqY = pm * 12, bigY = pmBig * 12, sal = v.salary > 0, ded = rg === "old" ? v.oded || 0 : 0;
     var lease = v.elease > 0 ? v.elease * 12 : 0;
     if (sal && lease >= v.salary) return { empty: true, emptySub: "The lease would take all of your salary: check the monthly amount." };
@@ -84,6 +85,9 @@
     if (official) {
       verdict = "An EV used only for work is taxed on <em>nothing</em>";
       sub = "No perquisite, as long as your employer keeps a log of each journey (date, destination, distance and cost) and certifies that the car was used wholly and exclusively for official duties.";
+    } else if (free) {
+      verdict = "An EV from your employer adds <em>" + T.money(0) + "</em> to your taxable pay";
+      sub = "With a salary of " + T.money(L.PERQ_FREE_UPTO) + " or less, a car from your employer isn’t a taxable perk (rule 17), unless you are a director of the company or have a substantial interest in it. Above that line it would be " + T.money(L.perq(false, employerPays, drv)) + " a month.";
     } else if (sal) {
       verdict = "An EV from your employer adds <em>" + T.money(perqY) + "</em> a year to your taxable pay";
       sub = "That is " + T.money(pm) + " a month" + (drv ? ", with the chauffeur" : "") + ", costing you " + T.money(extra) + " of tax in the " + rg + " regime. The same car with a bigger petrol or diesel engine (over 1.6 litres) would add " + T.money(bigY) + ", costing " + T.money(extraBig) + ".";
@@ -92,7 +96,7 @@
       sub = T.money(pm) + " a month" + (drv ? ", with the chauffeur" : "") + ". Add your salary to see the tax on it.";
     }
     var work = [
-      ["Perquisite a month", (official ? "Used wholly for official duties, with the documents kept" : "Used partly for work and partly privately; " + (employerPays ? "the employer pays running costs" : "you pay for private running")) + (drv && !official ? "; chauffeur provided by the employer" : "") + ". Electric cars use the lower column whatever their size (rule 15(3), Table II).", pm],
+      ["Perquisite a month", (official ? "Used wholly for official duties, with the documents kept" : free ? "Salary of " + T.money(L.PERQ_FREE_UPTO) + " or less: not a taxable perk (rule 17)" : "Used partly for work and partly privately; " + (employerPays ? "the employer pays running costs" : "you pay for private running")) + (none ? "" : (drv ? "; chauffeur provided by the employer" : "") + ". Electric cars use the lower column whatever their size (rule 15(3), Table II)."), pm],
       ["A year", "× 12", perqY]
     ];
     if (sal) work.push(["Tax without the perquisite", "In the " + rg + " regime on " + T.money(v.salary) + " of salary", t0], ["Tax with it", "", tP], ["Extra tax", "", extra]);
@@ -100,7 +104,7 @@
       ["Tax saved by the lease", "", leaseSaved]);
     return {
       verdict: verdict, sub: sub,
-      cmp: official ? undefined : [
+      cmp: none ? undefined : [
         { label: "Electric car from your employer", value: perqY, win: true, rows: [["A month", pm], sal ? ["Extra tax a year", extra] : null].filter(Boolean) },
         { label: "Petrol or diesel over 1.6 litres", value: bigY, rows: [["A month", pmBig], sal ? ["Extra tax a year", extraBig] : null].filter(Boolean) }
       ],

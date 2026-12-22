@@ -5,7 +5,7 @@
   // TDS limits a year, per payer: [limit under 60, limit 60 or over, what it is]
   var KINDS = {
     bank: [50000, 100000, "interest from a bank or post office"],
-    epf: [50000, 50000, "an EPF withdrawal"],
+    epf: [50000, 50000, "an EPF withdrawal", true], // TDS at ₹50,000 or more (section 392(7)), not only above it
     oint: [10000, 10000, "interest from a company or other payer"],
     div: [10000, 10000, "dividend or mutual fund income"],
     rent: [600000, 600000, "rent paid by a business"],
@@ -30,7 +30,7 @@
       if (ok && cg > 0) cautions.push("Part of your income is taxed at special rates, and the rebate doesn’t cover that. Check your tax with a chartered accountant before you sign.");
       var exempt = TB.tax.slabsFor(regime, v.age === "s80" ? 80 : senior ? 60 : 0, true, t.year)[0].to;
       if (ok && !senior && v.pamt > exempt) cautions.push("The old Form 15G also required income covered by the form to be within the basic exemption limit (" + T.money(exempt) + " here). Check the current form before you sign.");
-      var needs = !!v.pamt && v.pamt > limit;
+      var needs = !!v.pamt && (k[3] ? v.pamt >= limit : v.pamt > limit);
       if (ok && v.pamt && !needs && limit) {
         cautions.push("This payer deducts no TDS below " + T.money(limit) + " a year, so you may not need the form for this payer at all.");
         // Hedged as on the TDS rate finder (VERIFY rows 38 and 41).

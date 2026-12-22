@@ -69,7 +69,7 @@
         var leaseY = v.lease * 12;
         if (leaseY >= v.salary) return { empty: true, emptySub: "The lease would take all of your salary: check the monthly amount." };
         var employerPays = v.lpay !== "you", big = v.cc === "big";
-        var pm = L.perq(big, employerPays, !!v.drv), perqY = pm * 12;
+        var free = L.carPerkFree(v.salary), pm = free ? 0 : L.perq(big, employerPays, !!v.drv), perqY = pm * 12;
         var ded = rg === "old" ? v.oded || 0 : 0;
         var t0 = TB.tax.compute({ regime: rg, salary: v.salary, dedOld: ded }).total;
         var t1 = TB.tax.compute({ regime: rg, salary: v.salary - leaseY + perqY, dedOld: ded }).total;
@@ -93,10 +93,11 @@
         cmpHtml = T.bars([["Buy with the loan", own, Math.max(0, own) / mx, own <= lz ? "win" : "mu"],
           ["Company lease", lz, Math.max(0, lz) / mx, lz < own ? "win" : "mu"]]);
         hint = (hint ? hint + "<br>" : "") + "<b>Buying or leasing?</b> Over " + H + (H === 1 ? " year" : " years") + ", " + (own < lz ? "buying" : "the lease") +
-          " costs you " + T.money(gap) + " less. The lease is taxed as a perquisite of " + T.money(pm) + " a month (" + T.money(perqY) + " a year) instead of its full cost, which saves you " +
+          " costs you " + T.money(gap) + " less. " + (free ? "With a salary of " + T.money(L.PERQ_FREE_UPTO) + " or less, a car from your employer isn’t a taxable perk (rule 17, unless you are a director or have a substantial interest in the company), so the lease is not taxed at all, which saves you " :
+          "The lease is taxed as a perquisite of " + T.money(pm) + " a month (" + T.money(perqY) + " a year) instead of its full cost, which saves you ") +
           T.money(saved) + " of tax a year. See the " + link("company-car-perquisite-calculator", "company car perquisite calculator") + " for the rules.";
         cmpWork = [
-          ["Perquisite value", "Rule 15(3): " + (employerPays ? "the employer pays running costs" : "you pay for private running") + ", " + (big ? "engine over 1.6 litres" : "up to 1.6 litres or electric") + (v.drv ? ", with a chauffeur" : "") + ", a month", pm],
+          ["Perquisite value", free ? "Salary of " + T.money(L.PERQ_FREE_UPTO) + " or less: not a taxable perk (rule 17)" : "Rule 15(3): " + (employerPays ? "the employer pays running costs" : "you pay for private running") + ", " + (big ? "engine over 1.6 litres" : "up to 1.6 litres or electric") + (v.drv ? ", with a chauffeur" : "") + ", a month", pm],
           ["Tax with and without the lease", "Taxable salary falls by " + T.money(leaseY) + " and rises by the " + T.money(perqY) + " perquisite", saved],
           ["Cost of buying over " + H + " years", "Down payment + EMIs + loan left + running costs − resale value of " + T.money(resale) + (v._given.resale ? "" : " (the car loses 15% of its value a year)"), own],
           ["Cost of the lease over " + H + " years", "What the lease takes from your pay − tax saved" + (run2 ? " + running costs you pay" : ""), lz]

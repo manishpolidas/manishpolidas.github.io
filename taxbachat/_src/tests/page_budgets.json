@@ -1,63 +1,67 @@
 {
  "index.html": {
-  "raw": 292864,
-  "gz": 56320
- },
- "ask/index.html": {
-  "raw": 215040,
-  "gz": 63488
+  "raw": 328704,
+  "gz": 62464
  },
  "tax-saving-plan/index.html": {
-  "raw": 158720,
-  "gz": 46080
+  "raw": 180224,
+  "gz": 52224
+ },
+ "ask/index.html": {
+  "raw": 168960,
+  "gz": 53248
  },
  "calculators/index.html": {
-  "raw": 125952,
-  "gz": 31744
- },
- "my/index.html": {
-  "raw": 115712,
+  "raw": 133120,
   "gz": 33792
  },
+ "my/index.html": {
+  "raw": 128000,
+  "gz": 37888
+ },
  "tips/index.html": {
-  "raw": 111616,
+  "raw": 112640,
   "gz": 22528
+ },
+ "all/index.html": {
+  "raw": 95232,
+  "gz": 27648
+ },
+ "my-list/index.html": {
+  "raw": 92160,
+  "gz": 29696
+ },
+ "glossary/index.html": {
+  "raw": 91136,
+  "gz": 21504
  },
  "myths/index.html": {
   "raw": 90112,
   "gz": 20480
  },
  "income-heads-finder/index.html": {
-  "raw": 84992,
-  "gz": 22528
- },
- "all/index.html": {
-  "raw": 82944,
-  "gz": 24576
+  "raw": 88064,
+  "gz": 23552
  },
  "calendar/index.html": {
-  "raw": 77824,
-  "gz": 14336
- },
- "missing-tax-benefits/index.html": {
-  "raw": 74752,
-  "gz": 21504
- },
- "my-list/index.html": {
-  "raw": 83968,
-  "gz": 26624
+  "raw": 78848,
+  "gz": 15360
  },
  "assets/hi.js": {
-  "raw": 276480,
-  "gz": 62464
+  "raw": 302080,
+  "gz": 67584
  },
  "assets/site.css": {
-  "raw": 156672,
-  "gz": 28672
+  "raw": 158720,
+  "gz": 29696
  },
  "assets/t/adv-core.js": {
   "raw": 81920,
   "gz": 26624
+ },
+ "assets/t/ask-index.js": {
+  "raw": 103424,
+  "gz": 31744
  },
  "assets/t/my-core.js": {
   "raw": 57344,
@@ -66,9 +70,5 @@
  "assets/t/my-page.js": {
   "raw": 68608,
   "gz": 19456
- },
- "assets/t/ask-index.js": {
-  "raw": 96256,
-  "gz": 29696
  }
 }

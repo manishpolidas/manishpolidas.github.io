@@ -19,11 +19,10 @@
     comm: { e: ["12,00,000", "4", "12,000", "30,000", "40", "20,000"], p: ["8,00,000", "12", "20,000", "30,000", "45"],
       d: ["9,00,000", "14", "22,000", "32,000", "45"], c: ["8,50,000", "18", "20,000", "30,000", "45"], fuel: { e_home: "8", e_pub: "18", p_fuel: "100", d_fuel: "90", c_fuel: "80" }, km: "3,000" }
   };
-  var DEP5 = { car: [15, 12, 10], two: [12, 10, 9], comm: [15, 12, 12] };
 
   TB.tool({
     calc: function (v) {
-      var ty = DEP5[v.type] ? v.type : "car", kind = V.TYPES[ty];
+      var ty = EX[v.type] ? v.type : "car", kind = V.TYPES[ty];
       var on = F.filter(function (f) { return v["on_" + f.k]; });
       if (on.length < 2) return { empty: true, emptySub: "Tick two to four kinds of vehicle to compare." };
       if (!(v.km > 0)) return { empty: true, emptySub: "Enter the kilometres you drive in a month, such as 1,000." };
@@ -35,7 +34,7 @@
         if (v.rate > 50) return { empty: true, emptySub: "That rate looks too high: enter the yearly rate in per cent, such as 9.5." };
         if (!(ten > 0) || Math.round(ten * 12) > 120) return { empty: true, emptySub: "Enter a tenure of 10 years or less." };
       }
-      var ret5def = V.retain(DEP5[ty], 5), cars = [], i;
+      var dep = kind.dep, ret5def = V.retain(dep, 5), cars = [], i;
       for (i = 0; i < on.length; i++) {
         var f = on[i], k = f.k, g = function (id) { return v[k + "_" + id]; };
         if (!(g("price") > 0)) return { empty: true, emptySub: "Enter the price of the " + f.name.toLowerCase() + " vehicle." };
@@ -51,15 +50,18 @@
           if (!(fp > 0)) return { empty: true, emptySub: "Enter the " + f.name.toLowerCase() + " price, in ₹ a " + (k === "c" ? "kg" : "litre") + "." };
         }
         var sub = k === "e" ? (v.e_sub || 0) : 0, net = Math.max(0, g("price") - sub), loan = net * lp / 100;
-        var res5 = g("res") ? Math.min(100, g("res")) / 100 : ret5def, ann = Math.pow(res5, 1 / 5);
+        // The share kept after t years: the yearly example rates for the kind (as on the total cost of ownership page),
+        // or, when you enter what is left after 5 years, that share spread evenly over each year.
+        var typed = !!g("res"), res5 = typed ? Math.min(100, g("res")) / 100 : ret5def, ann = Math.pow(res5, 1 / 5);
+        var kept = typed ? (function (a) { return function (t) { return Math.pow(a, t); }; })(ann) : function (t) { return V.retain(dep, t); };
         var fuelKm = fp / g("eff"), batt = k === "e" ? (v.e_batt || 0) : 0;
         var run = fuelKm * kmYr + (g("maint") || 0) + (g("ins") || 0) + batt;
         var sch = loan > 0 ? L.schedule({ P: loan, pct: rate, n: Math.round(ten * 12) }) : { rows: [], emi: 0, interest: 0 };
-        cars.push({ f: f, net: net, loan: loan, down: net - loan, ann: ann, fp: fp, fuelKm: fuelKm, run: run, batt: batt, sub: sub, sch: sch,
+        cars.push({ f: f, net: net, loan: loan, down: net - loan, kept: kept, typed: typed, fp: fp, fuelKm: fuelKm, run: run, batt: batt, sub: sub, sch: sch,
           price: g("price"), res5: res5 });
       }
       var intTo = function (c, m) { var s = 0; for (var j = 0; j < Math.min(m, c.sch.rows.length); j++) s += c.sch.rows[j].interest; return s; };
-      var cost = function (c, m) { return c.net * (1 - Math.pow(c.ann, m / 12)) + intTo(c, m) + c.run * m / 12; };
+      var cost = function (c, m) { return c.net * (1 - c.kept(m / 12)) + intTo(c, m) + c.run * m / 12; };
       var YS = [5, 8, 10];
       cars.forEach(function (c) {
         c.t = YS.map(function (y) { return cost(c, 12 * y); });
@@ -120,7 +122,8 @@
         var n = c.f.name;
         work.push([n + ": fuel a km", (c.f.k === "e" ? "Blended price of " + d2(c.fp) + " a kWh (home and public charging)" : "Price " + d2(c.fp) + " a " + (c.f.k === "c" ? "kg" : "litre")) + " ÷ " + c.f.unit, d2(c.fuelKm)]);
         work.push([n + ": running cost a year", "Fuel for " + kmYr.toLocaleString("en-IN") + " km + upkeep + insurance" + (c.batt ? " + battery reserve" : ""), c.run]);
-        work.push([n + ": value kept after 5 years", rt(c.res5 * 100) + " of the price" + (v["" + c.f.k + "_res"] ? ", as you entered" : " (the example for this kind of vehicle)") + "; we shrink it by the same share each year", c.net * c.res5]);
+        work.push([n + ": value kept after 5 years", rt(c.res5 * 100) + " of the price" + (c.typed ? ", as you entered; we shrink it by the same share each year" :
+          " (the example for this kind of vehicle): it loses " + dep[0] + "% in year 1, " + dep[1] + "% in year 2 and " + dep[2] + "% of what is left each later year"), c.net * c.res5]);
         if (c.loan > 0) work.push([n + ": EMI", rt(rate) + " a year on " + T.money(c.loan) + " (" + rt(lp) + " of the price) for " + L.span(Math.round(ten * 12)), c.sch.emi]);
       });
       work.push(["Total cost over t years", "Price after subsidy × (1 − share kept after t years) + loan interest paid in those years + running cost × t. The down payment is not added: the fall in value already counts the money tied up in the vehicle", ""]);

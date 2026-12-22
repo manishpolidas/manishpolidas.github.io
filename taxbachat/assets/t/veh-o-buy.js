@@ -33,14 +33,15 @@
         if (!(v.salary > 0)) return { empty: true, emptySub: "Enter your salary a year to see the tax on an employer lease." };
         var leaseY = rent * 12;
         if (leaseY >= v.salary) return { empty: true, emptySub: "The lease would take all of your salary: check the monthly amount." };
-        var emplPays = v.lpay !== "you", big = v.cc === "big", pm = L.perq(big, emplPays, !!v.drv), perqY = pm * 12;
+        var emplPays = v.lpay !== "you", big = v.cc === "big", free = L.carPerkFree(v.salary);
+        var pm = free ? 0 : L.perq(big, emplPays, !!v.drv), perqY = pm * 12;
         var one = function (g) {
           var ded = g === "old" ? v.oded || 0 : 0;
           var a = TB.tax.compute({ regime: g, salary: v.salary, dedOld: ded }).total;
           var b = TB.tax.compute({ regime: g, salary: v.salary - leaseY + perqY, dedOld: ded }).total;
           return { before: a, after: b, saved: a - b };
         };
-        tax = { pm: pm, perqY: perqY, leaseY: leaseY, old: one("old"), neu: one("new") };
+        tax = { pm: pm, perqY: perqY, leaseY: leaseY, free: free, old: one("old"), neu: one("new") };
         tax.use = rg === "old" ? tax.old : tax.neu;
       }
 
@@ -134,8 +135,9 @@
       var hint = "";
       if (tax) {
         var o2 = tax.old, n2 = tax.neu;
-        hint = "<b>The employer lease, in tax.</b> The lease comes out of your pay before tax and you are taxed on a flat perquisite of " + T.money(tax.pm) +
-          " a month (" + T.money(tax.perqY) + " a year) instead. That changes your tax by " + (o2.saved >= 0 ? "−" : "+") + T.money(Math.abs(o2.saved)) +
+        hint = "<b>The employer lease, in tax.</b> The lease comes out of your pay before tax and " + (tax.free ? "with a salary of " + T.money(L.PERQ_FREE_UPTO) +
+          " or less a car from your employer isn’t a taxable perk (rule 17, unless you are a director or have a substantial interest in the company). That changes" :
+          "you are taxed on a flat perquisite of " + T.money(tax.pm) + " a month (" + T.money(tax.perqY) + " a year) instead. That changes") + " your tax by " + (o2.saved >= 0 ? "−" : "+") + T.money(Math.abs(o2.saved)) +
           " a year in the old regime and " + (n2.saved >= 0 ? "−" : "+") + T.money(Math.abs(n2.saved)) + " in the new. We used the " + rg + " regime. " +
           "Whether your employer offers this, and how it counts the lease in your pay, is theirs to say. See the " + V.link("car-loan-tax-calculator", "car loan tax calculator") + ".";
       } else if (v.type === "comm") {
@@ -158,7 +160,7 @@
         work.push([emp ? "Employer lease" : "Lease", T.money(rent) + " a month × " + N + (emp ? ", less the tax it saves each month, " : (v.lsec ? ", deposit paid and returned, " : "")) + (v.linc ? " (insurance and upkeep are in the rental)" : " + insurance and upkeep") + "; no resale", opts[opts.length - 1].plain]);
       }
       if (tax) {
-        work.push(["Perquisite", "Rule 15(3): " + (v.lpay !== "you" ? "the employer pays running costs" : "you pay for private running") + ", " + (v.cc === "big" ? "engine over 1.6 litres" : "up to 1.6 litres or electric") + (v.drv ? ", chauffeur" : "") + ", a month", tax.pm]);
+        work.push(["Perquisite", tax.free ? "Salary of " + T.money(L.PERQ_FREE_UPTO) + " or less: not a taxable perk (rule 17)" : "Rule 15(3): " + (v.lpay !== "you" ? "the employer pays running costs" : "you pay for private running") + ", " + (v.cc === "big" ? "engine over 1.6 litres" : "up to 1.6 litres or electric") + (v.drv ? ", chauffeur" : "") + ", a month", tax.pm]);
         work.push(["Tax saved a year, old regime", "Tax on your salary less tax on salary − lease + perquisite", tax.old.saved]);
         work.push(["Tax saved a year, new regime", "Same sum under the new slabs", tax.neu.saved]);
       }

@@ -238,13 +238,6 @@
   "reason": "sample salaries for the brief, amounts not slab edges"
  },
  {
-  "file": "static/t/smore-apy.js",
-  "literal": "150000",
-  "figure": "TB.tax.L.c80",
-  "count": 1,
-  "reason": "fallback when page data has no c80 (D.c80 || 150000); D.c80 comes from tools/schemes_more.py (FIXME there)"
- },
- {
   "file": "static/t/smore-elss.js",
   "literal": "0.125",
   "figure": "SPECIAL.ltcg112a (LTCG rate 112A) / SPECIAL.ltcg112 (LTCG rate 112)",

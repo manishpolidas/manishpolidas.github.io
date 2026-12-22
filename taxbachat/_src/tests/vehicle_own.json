@@ -195,6 +195,14 @@
   {
    "name": "Buy: employer lease, big engine, you pay private running, chauffeur: 3,000 + 3,000 = ₹6,000 a month",
    "eval": "(function(){var f=document.getElementById('tf');var v=TB.T.read(f);Object.assign(v,{price:3000000,lease:60000,lk:'emp',salary:4000000,lpay:'you',cc:'big',drv:true});var r=TB.calc['car-buy-lease-or-cash-calculator'](v);return r.n.perq===6000||JSON.stringify(r.n)})()"
+  },
+  {
+   "name": "Buy: employer lease at a salary of ₹4,00,000: a car from the employer isn't a taxable perk (rule 17, TB.loan.carPerkFree), perquisite ₹0, as on company-car-perquisite",
+   "eval": "(function(){var f=document.getElementById('tf');var v=TB.T.read(f);Object.assign(v,{price:1000000,lease:10000,lk:'emp',salary:400000});var r=TB.calc['car-buy-lease-or-cash-calculator'](v);return (r.n.perq===0&&/isn’t a taxable perk/.test(r.hint))||JSON.stringify(r.n)})()"
+  },
+  {
+   "name": "Buy: employer lease at a salary of ₹4,00,001, just over the line: perquisite ₹5,000 a month",
+   "eval": "(function(){var f=document.getElementById('tf');var v=TB.T.read(f);Object.assign(v,{price:1000000,lease:10000,lk:'emp',salary:400001});var r=TB.calc['car-buy-lease-or-cash-calculator'](v);return r.n.perq===5000||JSON.stringify(r.n)})()"
   }
  ]
 }

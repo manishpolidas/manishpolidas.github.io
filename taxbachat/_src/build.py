@@ -1215,6 +1215,10 @@ GUIDE_CALC = {
     "rent-without-hra-80gg": ("hra-calculator", "80GG deduction"),
     "additional-depreciation-on-new-machinery": ("business-capex-tax-calculator", "tax saved by additional depreciation"),
     "capital-spending-of-specified-businesses": ("business-capex-tax-calculator", "tax saved by the section 46 write-off"),
+    "donations-80g": ("donation-deduction-calculator", "80G deduction"),
+    "relief-funds-80g": ("donation-deduction-calculator", "deduction for relief fund donations"),
+    "political-donations-80ggc": ("donation-deduction-calculator", "80GGC deduction"),
+    "research-and-rural-development-80gga": ("donation-deduction-calculator", "80GGA deduction"),
 }
 
 # Guides a calculator lists but where no calculator works out the guide's main question; kept off the warning.

@@ -27,6 +27,8 @@ const CASES = [
   { name: "tds-rest", rel: "tds-rest-of-year-calculator/", q: "tax=120000&tds=80000&months=3", when: DEC, scope: "main", work: true },
   { name: "work-panel", rel: "income-tax-calculator/", q: "salary=1800000&c80=150000&home=200000", when: DEC, scope: "#tworkw", work: true },
   { name: "deadline-card", rel: "", when: DEC, scope: ".dlcard" },
+  { name: "home-soon", rel: "", when: DEC, scope: "#soon" },
+  { name: "home-soon-390", rel: "", when: "2027-03-01T10:00:00+05:30", scope: "#soon", width: 390 },
   { name: "season-strip", rel: "income-tax-calculator/", when: SEASON, scope: "#season" },
   { name: "phone-bar", rel: "income-tax-calculator/", q: "salary=1800000&c80=150000&home=200000", when: DEC, scope: "#rbar", width: 390 },
 ];

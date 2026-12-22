@@ -8,7 +8,9 @@ const SITE = path.resolve(__dirname, "../..");
 const CASES = [
   ["share-capital-gains-calculator", { bd_1: "2024-01-10", sd_1: "2026-06-10", qt_1: "100", bp_1: "100", sp_1: "250" }],
   ["mutual-fund-tax-calculator", { bd_1: "2024-01-10", sd_1: "2026-06-10", ci_1: "1,00,000", rv_1: "1,50,000" }]];
-const SLUGS = ["advance-tax-calculator", "which-itr-form", "capital-gains-statement-analyser"];
+const SHARED = ["advance-tax-calculator", "which-itr-form", "capital-gains-statement-analyser"];
+// The mutual fund calculator adds one link of its own after the shared three (round 60: the SWP tax calculator).
+const MORE = { "mutual-fund-tax-calculator": ["swp-tax-calculator"] };
 
 (async () => {
   const { srv, base } = await serve();
@@ -16,6 +18,7 @@ const SLUGS = ["advance-tax-calculator", "which-itr-form", "capital-gains-statem
   let fail = 0, checks = 0;
   const ok = (c, m) => { checks++; if (!c) { fail++; console.log("FAIL " + m); } };
   for (const [rel, fill] of CASES) {
+    const SLUGS = SHARED.concat(MORE[rel] || []);
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" });
     const page = await ctx.newPage(), errs = [];
     page.on("pageerror", (e) => errs.push(e.message));
@@ -36,7 +39,7 @@ const SLUGS = ["advance-tax-calculator", "which-itr-form", "capital-gains-statem
     await page.locator("#cg-next").waitFor({ state: "visible", timeout: 5000 }).catch(() => {});
     ok(await page.locator("#cg-next").isVisible(), rel + ": links hidden with a gain");
     const hrefs = await page.$$eval("#cg-next a", (as) => as.map((a) => a.getAttribute("href")));
-    ok(hrefs.length === 3 && SLUGS.every((s, i) => hrefs[i] === "../" + s + "/"), rel + ": hrefs " + hrefs.join(" "));
+    ok(hrefs.length === SLUGS.length && SLUGS.every((s, i) => hrefs[i] === "../" + s + "/"), rel + ": hrefs " + hrefs.join(" "));
     SLUGS.forEach((s) => ok(fs.existsSync(path.join(SITE, s, "index.html")), rel + ": " + s + " does not exist"));
     for (const h of hrefs) { const r = await page.request.get(new URL(h, page.url()).href); ok(r.ok(), rel + ": " + h + " gives " + r.status()); }
     ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), rel + ": horizontal scroll at 390px");

@@ -83,7 +83,7 @@
   // 156): up to rebateOldMax on taxable income up to rebateOld.
   var LIM = {
     stdNew: YEARS[YEAR].std, stdOld: 50000, c80: 150000, nps1b: 50000, d80: 25000, d80Senior: 50000, checkup: 5000,
-    home24b: 200000, hpLoss: 200000, ltcgExempt: EX112A, tta: 10000, ttb: 50000, rebateNew: YEARS[YEAR].rebateUpto, rebateOld: 5e5,
+    home24b: 200000, home24bLow: 30000, hpLoss: 200000, ltcgExempt: EX112A, tta: 10000, ttb: 50000, rebateNew: YEARS[YEAR].rebateUpto, rebateOld: 5e5,
     rebateOldMax: 12500, enpsNew: 0.14, enpsOld: 0.1, retireCap: 750000, giftFree: 50000, meal: 200, cess: 0.04
   };
   var pos = function (x) { return Math.max(0, +x || 0); };
@@ -135,7 +135,7 @@
     var salary = pos(o.salary);
     var std = o.std != null ? Math.min(pos(o.std), salary) : Math.min(salary, rg === "new" ? Y.std : LIM.stdOld);
     // A loss from house property comes off other income only in the old regime, up to ₹2 lakh a year.
-    var hp = +o.hp || 0, hpUsed = hp < 0 ? (rg === "old" ? Math.max(hp, -2e5) : 0) : hp;
+    var hp = +o.hp || 0, hpUsed = hp < 0 ? (rg === "old" ? Math.max(hp, -LIM.hpLoss) : 0) : hp;
     var other = pos(o.other) + pos(o.div);
     var gross = Math.max(0, salary - std + hpUsed + other);
     var dedIn = o["ded" + (rg === "old" ? "Old" : "New")];

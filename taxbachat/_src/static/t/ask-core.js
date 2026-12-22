@@ -325,18 +325,23 @@
       else if (unit === "lpa" || /^\s*(?:a|per|every|each)?\s*(?:year|yr|annum|yearly|annually|pa|p\.a|saal|varsh)\b/.test(after) || /(?:annual|yearly|per year|per annum)\s*(?:\w+\s+){0,2}$/.test(before)) per = "year";
       amounts.push({ v: val, perMonth: per === "month", yearly: per === "month" ? val * 12 : val, start: m.index, end: re.lastIndex, unit: unit });
     }
-    // what each amount is for: the nearest keyword within a short window decides
-    amounts.forEach(function (a) {
-      var bef = raw.slice(Math.max(0, a.start - 28), a.start), win = bef + " # " + raw.slice(a.end, a.end + 26), best = null, bestD = 1e9, bl = bef.length + 1;
+    // What each amount is for: the nearest keyword, counted in words (₹, rs and punctuation don't count), looking no
+    // further than the next amount either side. On a tie the first amount takes the keyword before it, the last amount
+    // the one after it (the one before is its neighbour's), and amounts between go the way the first one went:
+    // "salary is ₹15,00,000 and home loan interest is ₹2,00,000", "15 lakh salary and 2 lakh home loan interest".
+    var nw = function (t) { return (t.replace(/₹|\b(?:rs|inr)\b/g, " ").match(/[a-z0-9]+/g) || []).length; }, last = amounts.length - 1, back = true;
+    amounts.forEach(function (a, i) {
+      var bef = raw.slice(Math.max(i ? amounts[i - 1].end : 0, a.start - 28), a.start), aft = raw.slice(a.end, Math.min(i < last ? amounts[i + 1].start : raw.length, a.end + 26)), pre = null, post = null;
       ROLES.forEach(function (r) {
-        var rx = new RegExp(r[1].source, "g"), mm;
-        while ((mm = rx.exec(win))) {
-          var pos = mm.index, d = pos < bl ? bl - (pos + mm[0].length) : pos - bl - 2;
-          if (d < 0) d = 0;
-          if (d < bestD) { bestD = d; best = r[0]; }
-        }
+        var rx = new RegExp(r[1].source, "g"), mm, d;
+        while ((mm = rx.exec(bef))) { d = nw(bef.slice(mm.index + mm[0].length)); if (!pre || d < pre.d) pre = { r: r[0], d: d }; }
+        rx.lastIndex = 0;
+        while ((mm = rx.exec(aft))) { d = nw(aft.slice(0, mm.index)); if (!post || d < post.d) post = { r: r[0], d: d }; }
       });
-      a.role = best || ""; a.rd = bestD;
+      var usePre = pre && (!post || pre.d < post.d || pre.d === post.d && (i === 0 || (i < last ? back : false)));
+      var k = usePre ? pre : post;
+      if (i === 0 && k) back = usePre;
+      a.role = k ? k.r : ""; a.rd = k ? k.d : 1e9;
     });
     // "deductions" labels only the figure nearest to it
     var dn = null;

@@ -561,6 +561,30 @@
   {
    "name": "Page data: sources given as indices are resolved to a name and an https link, and empty link lists come back as lists",
    "eval": "(function(){var bad=[];TB.ask.data.qa.forEach(function(q){if(!q.s.length)bad.push(q.id+' no source');q.s.forEach(function(x){if(!x||!x[0]||!/^https:\\/\\//.test(x[1]))bad.push(q.id+' bad source '+JSON.stringify(x))});['br','tl','pg'].forEach(function(k){if(!Array.isArray(q[k]))bad.push(q.id+' '+k)})});return bad.length?bad.join('; '):true})()"
+  },
+  {
+   "name": "Each amount goes to the keyword just before it, ₹ form: salary ₹15,00,000 and home-loan interest ₹2,00,000 (was read as interest ₹15,00,000). Old regime: 15,00,000 - 50,000 - 2,00,000 = 12,50,000: 1,12,500 + 2,50,000 x 30% = 1,87,500 x 1.04 = 1,95,000",
+   "eval": "A(\"My salary is ₹15,00,000 and home loan interest is ₹2,00,000. How much tax?\",{\"intent\": \"tax-calc\", \"nums\": {\"salary\": 1500000, \"homeint\": 200000}, \"tax\": {\"old.total\": 195000}})"
+  },
+  {
+   "name": "Each amount goes to the keyword just before it, lakh form",
+   "eval": "A(\"My salary is 15 lakh and home loan interest is 2 lakh. How much tax?\",{\"intent\": \"tax-calc\", \"nums\": {\"salary\": 1500000, \"homeint\": 200000}, \"tax\": {\"old.total\": 195000}})"
+  },
+  {
+   "name": "Each amount goes to the keyword just before it, ₹ and lakh",
+   "eval": "A(\"My salary is ₹15 lakh and home loan interest is ₹2 lakh. How much tax?\",{\"intent\": \"tax-calc\", \"nums\": {\"salary\": 1500000, \"homeint\": 200000}, \"tax\": {\"old.total\": 195000}})"
+  },
+  {
+   "name": "Interest first, then salary, ₹ form",
+   "eval": "A(\"Home loan interest is ₹2,00,000 and my salary is ₹15,00,000. How much tax?\",{\"intent\": \"tax-calc\", \"nums\": {\"salary\": 1500000, \"homeint\": 200000}, \"tax\": {\"old.total\": 195000}})"
+  },
+  {
+   "name": "Keywords after the amounts: 15 lakh salary and 2 lakh home loan interest",
+   "eval": "A(\"15 lakh salary and 2 lakh home loan interest, how much tax?\",{\"intent\": \"tax-calc\", \"nums\": {\"salary\": 1500000, \"homeint\": 200000}, \"tax\": {\"old.total\": 195000}})"
+  },
+  {
+   "name": "A verb between two amounts: the keyword after the last amount is its own",
+   "eval": "A(\"I earn ₹15,00,000 and pay ₹2,00,000 home loan interest. How much tax?\",{\"intent\": \"tax-calc\", \"nums\": {\"salary\": 1500000, \"homeint\": 200000}, \"tax\": {\"old.total\": 195000}})"
   }
  ]
 }

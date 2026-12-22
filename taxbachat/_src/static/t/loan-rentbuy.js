@@ -3,7 +3,7 @@
    costs less for each path: home-loan interest and principal (old regime), the HRA exemption a renter keeps
    (old regime), capital gains on selling, and 80C given back if you sell within about five years. */
 (function () {
-  var T = TB.T, L = TB.loan, CAP = 200000;
+  var T = TB.T, L = TB.loan, CAP = TB.tax.L.home24b;
   var rt = function (x) { return +(+x * 100).toFixed(2) + "%"; };
   var lk = function (n) { return Math.abs(n) >= 1e5 ? T.lakh(n) : T.val(Math.round(n)); };
 

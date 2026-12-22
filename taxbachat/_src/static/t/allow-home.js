@@ -17,7 +17,7 @@
       if (let_ && v.mtax > v.rentin && v.rentin) return { empty: true, emptySub: "The property tax is more than the rent. Check the two figures." };
 
       var I = v.home * s, P = v.prin * s, step = STEP[v.pos] || 0, pre5 = step && v.pre ? v.pre * s / 5 : 0;
-      var cap = fix || v.late ? 30000 : 200000;
+      var cap = fix || v.late ? L.home24bLow : L.home24b;
       if (notYet) { I = 0; pre5 = 0; }
 
       // Income from the house in each case.
@@ -31,7 +31,7 @@
         lostI = I - dedCur; lostPre = pre5 - dedPre;
         hpOld = -R(dedCur + dedPre); hpNew = 0; hpBase = 0;
       }
-      var setoff = hpOld < 0 ? Math.min(-hpOld, 200000) : 0, cf = hpOld < 0 ? Math.max(0, -hpOld - 200000) : 0;
+      var setoff = hpOld < 0 ? Math.min(-hpOld, L.hpLoss) : 0, cf = hpOld < 0 ? Math.max(0, -hpOld - L.hpLoss) : 0;
       var newLost = let_ && hpNew < 0 ? -hpNew : 0;
 
       // 80EE (section 130) or 80EEA (section 131): interest left over after section 22, for a bought home.
@@ -66,7 +66,7 @@
 
       var hint = "";
       if (notYet) hint = "<b>Keep every interest certificate.</b> Add up the interest paid until 31 March before the year of completion; one fifth of it comes off each year for five years from then.";
-      else if (!let_ && lostI + lostPre - extra80 > 0) hint = "<b>" + M(R(lostI + lostPre - extra80)) + " of interest gets no deduction.</b> A home you live in is capped at " + M(cap) + " a year in the old regime" + (cap === 30000 ? " because the loan is for repairs or the home was finished more than five years after the year you borrowed" : "") + (extra80 ? ", after 80EE or 80EEA" : "") + ". Letting the home out would make all the interest count against the rent.";
+      else if (!let_ && lostI + lostPre - extra80 > 0) hint = "<b>" + M(R(lostI + lostPre - extra80)) + " of interest gets no deduction.</b> A home you live in is capped at " + M(cap) + " a year in the old regime" + (cap === L.home24bLow ? " because the loan is for repairs or the home was finished more than five years after the year you borrowed" : "") + (extra80 ? ", after 80EE or 80EEA" : "") + ". Letting the home out would make all the interest count against the rent.";
       else if (let_ && cf) hint = "<b>" + M(cf) + " of the loss carries forward.</b> In the old regime only ₹2 lakh of a house property loss comes off your other income this year; the rest can be set off against income from house property in the next 8 years. In the new regime the whole loss of " + M(newLost) + " is lost.";
       else if (let_ && newLost) hint = "<b>The new regime can’t use the loss.</b> Your " + M(newLost) + " loss from the house can’t reduce your salary or other income in the new regime, and it can’t be carried forward. In the old regime all of it comes off this year.";
       else if (!let_ && best === "new" && !noInc) hint = "<b>The new regime is still cheaper.</b> A home you live in gives nothing in the new regime, yet the old regime costs you " + M(diff) + " more even with the loan. Interest and principal help only if your old-regime deductions add up to more.";

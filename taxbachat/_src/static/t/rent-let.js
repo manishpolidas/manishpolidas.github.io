@@ -2,7 +2,7 @@
    Annual value (the higher of expected and actual rent, with vacancy relief), municipal tax, 30%, interest,
    co-owner share, the loss rule in each regime, TDS by the tenant (section 393), and total tax through TB.tax. */
 (function () {
-  var T = TB.T, R = Math.round, M = T.money;
+  var T = TB.T, R = Math.round, M = T.money, TL = TB.tax.L;
   var LIMIT = 50000;
 
   TB.tool({
@@ -26,7 +26,7 @@
       var inc = R(NAV - std - I - pre5), bfUsed = 0, bfLeft = v.bf;
       if (v.bf && inc > 0) { bfUsed = Math.min(v.bf, inc); bfLeft = v.bf - bfUsed; inc -= bfUsed; }
       var loss = inc < 0 ? -inc : 0;
-      var setoff = Math.min(loss, 200000), cfNow = loss - setoff;
+      var setoff = Math.min(loss, TL.hpLoss), cfNow = loss - setoff;
       var other = { salary: v.salary, other: v.other, age: v.age };
       var oB = TB.tax.compute(Object.assign({ regime: "old", hp: 0, dedOld: v.ded }, other));
       var oW = TB.tax.compute(Object.assign({ regime: "old", hp: inc, dedOld: v.ded }, other));

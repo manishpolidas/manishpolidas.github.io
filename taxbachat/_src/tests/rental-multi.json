@@ -74,7 +74,7 @@
    }
   },
   {
-   "name": "Interest limit 30,000 on a self-occupied home with 1,50,000 interest and no rent it could fetch: self-occupied gives -30,000, but deemed let (no rent) gives -1,50,000, which cuts 25L salary tax more in the old regime. Old: none self-occupied, -1,50,000. New: loss unusable, tie, keep it self-occupied: 0",
+   "name": "One home you live in, finished late (limit 30,000), interest 1,50,000, no rent it could fetch, salary 25L: with one or two homes a lived-in home is always self-occupied (not tried as deemed let out at nil), so 30,000 is deducted, as on the home loan calculator. Old: 25,00,000 - 50,000 - 30,000 = 24,20,000; 12,500 + 1,00,000 + 14,20,000 x 30% = 4,26,000 = 5,38,500 x 1.04 = 5,60,040. New: 24,25,000: 3,00,000 + 25,000 x 30% = 3,07,500 x 1.04 = 3,19,800. One choice",
    "in": {
     "name_1": "Old house",
     "kind_1": "self",
@@ -83,11 +83,13 @@
     "salary": 2500000
    },
    "expect": {
-    "n.oldHp": -150000,
-    "n.oldSo": 0,
+    "n.oldHp": -30000,
+    "n.oldSo": 1,
     "n.newHp": 0,
     "n.newSo": 1,
-    "n.choices": 3
+    "n.choices": 1,
+    "n.oldTax": 560040,
+    "n.newTax": 319800
    }
   },
   {
@@ -165,6 +167,64 @@
     "n.oldHp": 0,
     "n.oldSo": 2
    }
+  },
+  {
+   "name": "One home you live in, interest 2,50,000, no rent it could fetch, salary 25L: self-occupied, capped at 2,00,000 (TB.tax.L.home24b), not deemed let out. Old: 25,00,000 - 50,000 - 2,00,000 = 22,50,000: 1,12,500 + 12,50,000 x 30% = 4,87,500 x 1.04 = 5,07,000",
+   "in": {
+    "name_1": "Home",
+    "kind_1": "self",
+    "int_1": 250000,
+    "salary": 2500000
+   },
+   "expect": {
+    "n.oldHp": -200000,
+    "n.oldSo": 1,
+    "n.choices": 1,
+    "n.oldTax": 507000
+   }
+  },
+  {
+   "name": "Two homes you live in, one finished late: 1,00,000 interest capped at 30,000 plus 1,00,000 = 1,30,000; both self-occupied, one choice",
+   "in": {
+    "name_1": "A",
+    "kind_1": "self",
+    "int_1": 100000,
+    "cap30_1": true,
+    "name_2": "B",
+    "kind_2": "self",
+    "int_2": 100000,
+    "salary": 2500000
+   },
+   "expect": {
+    "n.oldHp": -130000,
+    "n.oldSo": 2,
+    "n.newSo": 2,
+    "n.choices": 1
+   }
+  },
+  {
+   "name": "A home you live in (rent it could fetch 2,00,000, no loan) and an empty late-finished home with 2,50,000 interest and no rent it could fetch: the lived-in home is always self-occupied (2 choices); old regime keeps the empty one deemed let out at nil (-2,50,000, 2,00,000 set off: 22,50,000 taxable, 5,07,000) and the hint asks for the rent it could fetch",
+   "in": {
+    "name_1": "Home",
+    "kind_1": "self",
+    "exp_1": 200000,
+    "name_2": "Empty",
+    "kind_2": "vac",
+    "int_2": 250000,
+    "cap30_2": true,
+    "salary": 2500000
+   },
+   "expect": {
+    "n.choices": 2,
+    "n.oldSo": 1,
+    "n.oldHp": -250000,
+    "n.oldTax": 507000,
+    "hint": "~Enter the rent it could fetch"
+   }
+  },
+  {
+   "name": "With rent it could fetch typed for the deemed-let-out empty home (3,60,000): no rent hint",
+   "eval": "(function(){var i={\"name_1\": \"Home\", \"kind_1\": \"self\", \"exp_1\": 200000, \"name_2\": \"Empty\", \"kind_2\": \"vac\", \"exp_2\": 360000, \"salary\": 2500000},F=document.getElementById('tf');TB.T.setRows(i);var v=TB.T.read(F);Object.keys(i).forEach(function(k){v[k]=i[k];v._given[k]=true;});var r=TB.calc['multiple-properties-tax-calculator'](v);return !/Enter the rent it could fetch/.test(r.hint||'')&&r.n.oldSo===2?true:'hint: '+r.hint+', oldSo '+r.n.oldSo;})()"
   }
  ]
 }

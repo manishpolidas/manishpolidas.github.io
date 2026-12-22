@@ -1,7 +1,7 @@
 /* Home loan prepayment calculator: interest saved and months cut, the tax deduction lost in the old regime,
    and prepaying compared with investing the same money. Loan sums in loan-lib.js, tax from TB.tax. */
 (function () {
-  var T = TB.T, L = TB.loan, CAP = 200000;
+  var T = TB.T, L = TB.loan, CAP = TB.tax.L.home24b;
   var rt = function (x) { return +(+x).toFixed(2) + "%"; };
   var link = function (slug, text) { return '<a href="' + TB.base + slug + '/">' + text + "</a>"; };
 

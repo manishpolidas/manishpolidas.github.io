@@ -1,0 +1,267 @@
+{
+ "page": "agricultural-income-tax-calculator/",
+ "fn": "agricultural-income-tax-calculator",
+ "cases": [
+  {
+   "name": "Nothing typed: empty",
+   "in": {},
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Old, 40: other 8L, farm 3L. Tax(11L)=1,42,500 - tax(5.5L)=22,500 = 1,20,000 x1.04 = 1,24,800; without 72,500x1.04=75,400; extra 49,400",
+   "in": {
+    "other": 800000,
+    "agri": 300000,
+    "age": 40,
+    "res": "res",
+    "regime": "old"
+   },
+   "expect": {
+    "n.oldWith": 124800,
+    "n.oldWithout": 75400,
+    "n.oldExtra": 49400,
+    "n.extra": 49400,
+    "n.integrated": 1
+   }
+  },
+  {
+   "name": "New, same 8L + 3L: tax(11L)=50,000 - tax(7L)=15,000 = 35,000; rebate 35,000 -> 0; without 0",
+   "in": {
+    "other": 800000,
+    "agri": 300000,
+    "age": 40,
+    "res": "res",
+    "regime": "new"
+   },
+   "expect": {
+    "n.newWith": 0,
+    "n.newWithout": 0,
+    "n.newExtra": 0,
+    "n.total": 0
+   }
+  },
+  {
+   "name": "New, 10L + 5L: tax(15L)=1,05,000 - tax(9L)=30,000 = 75,000; rebate capped 60,000 -> 15,000 x1.04 = 15,600; without 0",
+   "in": {
+    "other": 1000000,
+    "agri": 500000,
+    "res": "res",
+    "regime": "new"
+   },
+   "expect": {
+    "n.newWith": 15600,
+    "n.newWithout": 0,
+    "n.newExtra": 15600,
+    "n.rebate": 60000
+   }
+  },
+  {
+   "name": "Old, 10L + 5L: tax(15L)=2,62,500 - tax(7.5L)=62,500 = 2,00,000 x1.04 = 2,08,000; without 1,12,500x1.04 = 1,17,000",
+   "in": {
+    "other": 1000000,
+    "agri": 500000,
+    "res": "res",
+    "regime": "old"
+   },
+   "expect": {
+    "n.oldWith": 208000,
+    "n.oldWithout": 117000,
+    "n.oldExtra": 91000
+   }
+  },
+  {
+   "name": "Farm income exactly 5,000: not added in (must exceed 5,000); old 8L = 75,400",
+   "in": {
+    "other": 800000,
+    "agri": 5000,
+    "regime": "old"
+   },
+   "expect": {
+    "n.oldWith": 75400,
+    "n.oldExtra": 0,
+    "n.integrated": 0
+   }
+  },
+  {
+   "name": "Farm income 5,001: tax(8,05,001)=73,500.2 - tax(2,55,001)=250.05 = 73,250.15 x1.04 = 76,180",
+   "in": {
+    "other": 800000,
+    "agri": 5001,
+    "regime": "old"
+   },
+   "expect": {
+    "n.oldWith": 76180,
+    "n.oldExtra": 780,
+    "n.integrated": 1
+   }
+  },
+  {
+   "name": "Other 3.5L, farm 10L: new not above 4L so no integration (0); old tax(13.5L)=2,17,500 - tax(12.5L)=1,87,500 = 30,000, rebate 12,500 -> 17,500 x1.04 = 18,200",
+   "in": {
+    "other": 350000,
+    "agri": 1000000,
+    "regime": "new"
+   },
+   "expect": {
+    "n.newWith": 0,
+    "n.newExtra": 0,
+    "n.integrated": 0,
+    "n.oldWith": 18200,
+    "n.oldWithout": 0,
+    "n.oldExtra": 18200
+   }
+  },
+  {
+   "name": "New, other exactly 4L, farm 10L: total income not above 4L, no integration",
+   "in": {
+    "other": 400000,
+    "agri": 1000000,
+    "regime": "new"
+   },
+   "expect": {
+    "n.integrated": 0,
+    "n.newWith": 0
+   }
+  },
+  {
+   "name": "Old, age 65: other 6L, farm 2L, column C 3L: tax(8L)=70,000 - tax(5L)=10,000 = 60,000 x1.04 = 62,400; without 30,000x1.04 = 31,200",
+   "in": {
+    "other": 600000,
+    "agri": 200000,
+    "age": 65,
+    "res": "res",
+    "regime": "old"
+   },
+   "expect": {
+    "n.oldWith": 62400,
+    "n.oldWithout": 31200,
+    "n.oldExtra": 31200
+   }
+  },
+  {
+   "name": "Old, age 82: other 6L, farm 2L, column C 5L: tax(8L)=60,000 - tax(7L)=40,000 = 20,000 = same as without; 20,800",
+   "in": {
+    "other": 600000,
+    "agri": 200000,
+    "age": 82,
+    "res": "res",
+    "regime": "old"
+   },
+   "expect": {
+    "n.oldWith": 20800,
+    "n.oldWithout": 20800,
+    "n.oldExtra": 0
+   }
+  },
+  {
+   "name": "Non-resident aged 65, old: column C 2.5L and normal slabs, as the 40-year-old: 1,24,800",
+   "in": {
+    "other": 800000,
+    "agri": 300000,
+    "age": 65,
+    "res": "nr",
+    "regime": "old"
+   },
+   "expect": {
+    "n.oldWith": 124800,
+    "n.oldWithout": 75400
+   }
+  },
+  {
+   "name": "Non-resident, new, 10L + 5L: no rebate: 75,000 x1.04 = 78,000; without 40,000 x1.04 = 41,600",
+   "in": {
+    "other": 1000000,
+    "agri": 500000,
+    "res": "nr",
+    "regime": "new"
+   },
+   "expect": {
+    "n.newWith": 78000,
+    "n.newWithout": 41600,
+    "n.newExtra": 36400
+   }
+  },
+  {
+   "name": "New, 12.1L + 1L: tax(13.1L)=76,500 - tax(5L)=5,000 = 71,500; rebate leaves 10,000 (income over 12L) x1.04 = 10,400; same without",
+   "in": {
+    "other": 1210000,
+    "agri": 100000,
+    "regime": "new"
+   },
+   "expect": {
+    "n.newWith": 10400,
+    "n.newWithout": 10400,
+    "n.newExtra": 0
+   }
+  },
+  {
+   "name": "Salary 12.75L new: total income 12L; tax(14L)=90,000 - tax(6L)=10,000 = 80,000, rebate 60,000 -> 20,000 x1.04 = 20,800",
+   "in": {
+    "salary": 1275000,
+    "agri": 200000,
+    "regime": "new"
+   },
+   "expect": {
+    "n.tiNew": 1200000,
+    "n.newWith": 20800,
+    "n.newWithout": 0
+   }
+  },
+  {
+   "name": "Salary 12.75L old, deductions 1.5L: total income 10.75L; tax(12.75L)=1,95,000 - tax(4.5L)=10,000 = 1,85,000 x1.04 = 1,92,400; without 1,35,000x1.04=1,40,400",
+   "in": {
+    "salary": 1275000,
+    "ded": 150000,
+    "agri": 200000,
+    "regime": "old"
+   },
+   "expect": {
+    "n.tiOld": 1075000,
+    "n.oldWith": 192400,
+    "n.oldWithout": 140400,
+    "n.oldExtra": 52000
+   }
+  },
+  {
+   "name": "New, 60L + 10L: tax(70L)=16,80,000 - tax(14L)=90,000 = 15,90,000 +10% = 17,49,000 x1.04 = 18,18,960; without 13,80,000x1.1x1.04 = 15,78,720",
+   "in": {
+    "other": 6000000,
+    "agri": 1000000,
+    "regime": "new"
+   },
+   "expect": {
+    "n.newWith": 1818960,
+    "n.newWithout": 1578720,
+    "n.relief": 0
+   }
+  },
+  {
+   "name": "New, 50.1L + 10L: 12,93,000 +10% = 14,22,300; at 50L it is 12,90,000, so cap 13,00,000 (relief 1,22,300) x1.04 = 13,52,000; without capped 10,90,000x1.04 = 11,33,600",
+   "in": {
+    "other": 5010000,
+    "agri": 1000000,
+    "regime": "new"
+   },
+   "expect": {
+    "n.newWith": 1352000,
+    "n.newWithout": 1133600,
+    "n.relief": 122300,
+    "n.newExtra": 218400
+   }
+  },
+  {
+   "name": "Only farm income, no other income: nothing to tax",
+   "in": {
+    "agri": 500000,
+    "regime": "new"
+   },
+   "expect": {
+    "n.newWith": 0,
+    "n.oldWith": 0,
+    "n.extra": 0
+   }
+  }
+ ]
+}

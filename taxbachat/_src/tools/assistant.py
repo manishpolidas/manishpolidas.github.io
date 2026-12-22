@@ -1136,6 +1136,44 @@ Q("cooperative-society-80p", "biz", "Can a co-operative society deduct its profi
        "credit society tax exemption", "milk society tax", "dairy cooperative income tax"],
   kw="80p co-operative cooperative coop society credit dairy milk fishing godown warehouse consumers primary agricultural pacs", s=["itd"])
 
+# ---- Schedules II, III, XV and Chapter VIII sweep (salary, savings, health, home and investing breaks): keep to this block
+Q("nps-nominee-death", "deductions", "Is NPS money paid to a nominee after the subscriber’s death taxed?",
+  "No, in both regimes. What the nominee receives when the account is closed on the subscriber’s death is not the nominee’s income "
+  "(section 124(7)), and it isn’t capped at 60% as at retirement. The same holds for an NPS Vatsalya account closed on the child’s death. "
+  "A pension from an annuity bought with the money is taxed as income.",
+  br=["nps-paid-to-nominee-on-death", "nps-lump-sum-at-60"],
+  alt=["nps death claim tax", "nps nominee tax", "nps after death taxable", "nps vatsalya child death", "80ccd(4)",
+       "husband nps death claim tax", "nps death benefit income tax"], kw="nps nominee death claim legal heir vatsalya deceased subscriber", s=["itd"])
+Q("gpf-govt", "deductions", "Is GPF interest and withdrawal tax-free for government employees?",
+  "Yes, in both regimes, and your GPF subscriptions count for 80C in the old regime. Interest on subscriptions above ₹5 lakh in a year, "
+  "made since April 2021, is taxed each year; the limit is ₹5 lakh because the government adds no contribution. Withdrawals and the "
+  "final payout are tax-free.",
+  br=["general-provident-fund-gpf"],
+  alt=["gpf", "general provident fund tax", "gpf interest taxable", "gpf 80c", "gpf 5 lakh limit", "gpf final payment tax",
+       "sarkari pf tax"], kw="gpf general provident fund government employee subscription interest 1925", s=["itd"])
+Q("nps-tier2-tax-saver", "deductions", "Do NPS Tier II deposits get a tax deduction?",
+  "Only for central government employees, through the NPS Tier II Tax Saver Scheme: deposits count for 80C in the old regime, within "
+  "the ₹1.5 lakh limit, and are locked in for three years. Ordinary Tier II deposits get no deduction; the extra ₹50,000 under 80CCD(1B) "
+  "is for Tier I only.",
+  br=["nps-tier-2-tax-saver", "nps-extra-50000"],
+  alt=["nps tier 2 80c", "tier ii tax saver", "nps tier 2 tax benefit", "tts nps", "tier 2 nps deduction central government"],
+  kw="nps tier ii tier 2 tax saver tts central government lock-in", s=["itd"])
+Q("insurer-pension-plan", "deductions", "Does an LIC pension plan premium save tax?",
+  "In the old regime, yes: premiums for a pension or annuity plan of LIC or another insurer count for 80C (the old 80CCC), within the "
+  "₹1.5 lakh limit. The pension it later pays is taxed as income, and if you surrender the plan the amount you get back is taxed in "
+  "that year.",
+  br=["pension-plans-from-insurers", "section-80c"],
+  alt=["80ccc", "pension plan tax benefit", "lic pension plan 80c", "annuity plan premium deduction", "deferred annuity tax",
+       "retirement plan insurance tax", "pension policy surrender tax"], kw="80ccc pension plan annuity lic insurer deferred retirement surrender", s=["itd"])
+Q("gold-monetisation", "invest", "Is interest from the Gold Monetisation Scheme taxable?",
+  "No. Interest on Gold Monetisation Scheme deposit certificates is tax-free in both regimes, and the certificates aren’t capital "
+  "assets. The government’s medium and long-term deposits stopped taking gold on 26 March 2025; banks may still offer short-term "
+  "deposits at their discretion.",
+  br=["gold-monetisation-scheme"],
+  alt=["gms interest tax", "gold deposit scheme tax", "gold monetization scheme", "gold deposit interest taxable", "bank gold deposit"],
+  kw="gold monetisation monetization gms deposit certificate jewellery bank", s=["itd"])
+# ---- end of the Schedules II, III, XV and Chapter VIII sweep block
+
 def _curly(x):
     if isinstance(x, str):
         return re.sub(r"(?<=\w)'|'(?=\w)", "’", x)

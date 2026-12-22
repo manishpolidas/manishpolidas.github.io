@@ -929,6 +929,66 @@
   {
    "name": "Round 59 Ask links: before-march links the 31 March checklist page",
    "eval": "TB.ask.qa('before-march').pg.indexOf('before-31-march-checklist/')>=0"
+  },
+  {
+   "name": "Schedules sweep: nps-nominee-death, its own question",
+   "eval": "A(\"Is NPS money paid to a nominee after the subscriber’s death taxed?\",{\"intent\": \"qa\", \"qa\": \"nps-nominee-death\", \"br\": [\"nps-paid-to-nominee-on-death\"]})"
+  },
+  {
+   "name": "Schedules sweep: nps-nominee-death, paraphrase: nps death claim tax",
+   "eval": "A(\"nps death claim tax\",{\"intent\": \"qa\", \"qa\": \"nps-nominee-death\"})"
+  },
+  {
+   "name": "Schedules sweep: nps-nominee-death, paraphrase: is nps taxable for the nominee after death",
+   "eval": "A(\"is nps taxable for the nominee after death\",{\"intent\": \"qa\", \"qa\": \"nps-nominee-death\"})"
+  },
+  {
+   "name": "Schedules sweep: gpf-govt, its own question",
+   "eval": "A(\"Is GPF interest and withdrawal tax-free for government employees?\",{\"intent\": \"qa\", \"qa\": \"gpf-govt\", \"br\": [\"general-provident-fund-gpf\"]})"
+  },
+  {
+   "name": "Schedules sweep: gpf-govt, paraphrase: gpf interest taxable",
+   "eval": "A(\"gpf interest taxable\",{\"intent\": \"qa\", \"qa\": \"gpf-govt\"})"
+  },
+  {
+   "name": "Schedules sweep: gpf-govt, paraphrase: general provident fund tax",
+   "eval": "A(\"general provident fund tax\",{\"intent\": \"qa\", \"qa\": \"gpf-govt\"})"
+  },
+  {
+   "name": "Schedules sweep: nps-tier2-tax-saver, its own question",
+   "eval": "A(\"Do NPS Tier II deposits get a tax deduction?\",{\"intent\": \"qa\", \"qa\": \"nps-tier2-tax-saver\", \"br\": [\"nps-tier-2-tax-saver\"]})"
+  },
+  {
+   "name": "Schedules sweep: nps-tier2-tax-saver, paraphrase: nps tier 2 80c",
+   "eval": "A(\"nps tier 2 80c\",{\"intent\": \"qa\", \"qa\": \"nps-tier2-tax-saver\"})"
+  },
+  {
+   "name": "Schedules sweep: nps-tier2-tax-saver, paraphrase: tier ii tax saver",
+   "eval": "A(\"tier ii tax saver\",{\"intent\": \"qa\", \"qa\": \"nps-tier2-tax-saver\"})"
+  },
+  {
+   "name": "Schedules sweep: insurer-pension-plan, its own question",
+   "eval": "A(\"Does an LIC pension plan premium save tax?\",{\"intent\": \"qa\", \"qa\": \"insurer-pension-plan\", \"br\": [\"pension-plans-from-insurers\"]})"
+  },
+  {
+   "name": "Schedules sweep: insurer-pension-plan, paraphrase: 80CCC deduction",
+   "eval": "A(\"80CCC deduction\",{\"intent\": \"qa\", \"qa\": \"insurer-pension-plan\"})"
+  },
+  {
+   "name": "Schedules sweep: insurer-pension-plan, paraphrase: pension plan tax benefit",
+   "eval": "A(\"pension plan tax benefit\",{\"intent\": \"qa\", \"qa\": \"insurer-pension-plan\"})"
+  },
+  {
+   "name": "Schedules sweep: gold-monetisation, its own question",
+   "eval": "A(\"Is interest from the Gold Monetisation Scheme taxable?\",{\"intent\": \"qa\", \"qa\": \"gold-monetisation\", \"br\": [\"gold-monetisation-scheme\"]})"
+  },
+  {
+   "name": "Schedules sweep: gold-monetisation, paraphrase: gold monetization scheme interest",
+   "eval": "A(\"gold monetization scheme interest\",{\"intent\": \"qa\", \"qa\": \"gold-monetisation\"})"
+  },
+  {
+   "name": "Schedules sweep: gold-monetisation, paraphrase: gms interest tax",
+   "eval": "A(\"gms interest tax\",{\"intent\": \"qa\", \"qa\": \"gold-monetisation\"})"
   }
  ]
 }

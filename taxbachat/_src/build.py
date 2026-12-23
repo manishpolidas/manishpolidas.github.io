@@ -13,6 +13,7 @@ import html
 import importlib
 import json
 import math
+import os
 import re
 import shutil
 import sys
@@ -20,13 +21,15 @@ from pathlib import Path
 from urllib.parse import quote, urlencode
 
 HERE = Path(__file__).resolve().parent
-OUT = HERE.parent
+OUT = Path(os.environ["TB_OUT"]).resolve() if os.environ.get("TB_OUT") else HERE.parent  # TB_OUT: tests build elsewhere
 sys.path.insert(0, str(HERE))
 import config as C  # noqa: E402
 import icons  # noqa: E402
 import seo  # noqa: E402
 from tools import _hi_ui as HIU  # noqa: E402
 from tools import filing_guide as FG  # noqa: E402
+from tools import i18n  # noqa: E402
+from tools.i18n import site as I18N  # noqa: E402
 from validate import BREAK_MODULES  # noqa: E402
 
 RESERVED = {"all", "deadlines", "topics", "for", "states", "my-list", "agent", "old-vs-new",
@@ -573,8 +576,8 @@ def copy_assets():
             for n, v in FONTS.items():
                 t = t.replace(f"url(fonts/{n})", f"url(fonts/{v})")
             data = t.encode("utf-8")
-        elif rel == "hi.js":  # the Hindi table, shared by every Hindi page through this one cached file
-            data = data.replace(b"/*HI_DICT*/null", HIU.table_json().encode("utf-8"), 1)
+        elif rel[:-3] in I18N.codes() and rel.endswith(".js"):  # a language's table (static/hi.js: Hindi), one cached file
+            data = data.replace(b"/*HI_DICT*/null", I18N.table(rel[:-3]).table_json().encode("utf-8"), 1)
             assert b"/*HI_DICT*/" not in data
         elif rel == "t/ask-index.js":  # Ask's break index, from tools/assistant.py (computed when load_extra ran)
             from tools import assistant
@@ -678,7 +681,7 @@ SEASON_FROM, SEASON_UNTIL = "2027-04-01", "2027-12-31"
 SEASON_TEXT = (f"Tax year 2026-27 has ended. These calculators use the 2026-27 rules — use them to file your 2026-27 return "
                f"(due {FG.DUE_NOBIZ}; {FG.DUE_BIZ_NOAUDIT} with business income without audit). "
                f"Rates for 2027-28 have not been added yet.")
-HIU.add_season(SEASON_TEXT, FG.DUE_NOBIZ, FG.DUE_BIZ_NOAUDIT)  # Hindi pages get the strip in Hindi (tr_html)
+I18N.add_season(SEASON_TEXT, FG.DUE_NOBIZ, FG.DUE_BIZ_NOAUDIT)  # each language's pages get the strip in its words
 
 
 def season_strip():
@@ -753,7 +756,31 @@ def look_menu():
 
 
 def page(rel, title, desc, body, scripts=(), ld=None, lang="en-IN", head="", kind=None, modified=None):
+    """Writes the page at rel. For an English page that a language has a version of (tools/i18n/site.py), its versions
+    are built here too, and each published one (coverage at least the language's minimum) is written; all of them then
+    carry the hreflang links and data-langs (the picker's list) of exactly the versions that were published."""
+    code = next((c for c in I18N.codes() if rel == f"offline/{c}/"), None)  # a page in a language, not a version
+    docs = [_render(rel, title, desc, body, scripts, ld, lang, head, kind, modified, code)]
+    if lang == "en-IN" and code is None:
+        en = dict(title=title, desc=desc, body=body, scripts=scripts, head=head, kind=kind, modified=modified)
+        for v in I18N.versions(rel, UI, en):
+            if v.get("wrap"):  # a calculator page: wrapped as build_extra() wraps a tools/*.py page
+                data = f'<script type="application/json" id="tb-data">{jdump(v["data"])}</script>' if v.get("data") is not None else ""
+                v["body"] = f'<main class="w">{curly(v["body"])}</main>{data}'
+            d = _render(v["rel"], v["title"], v["desc"], v["body"], v.get("scripts", ()), v.get("ld"), v["lang"],
+                        v.get("head", ""), v.get("kind"), v.get("modified"), v["code"], version_of=rel)
+            if d:
+                docs.append(d)
+    alts, langs = I18N.cluster([(d["code"] or "en", d["rel"]) for d in docs]) if len(docs) > 1 else ("", "")
+    for d in docs:
+        _emit(d, alts, f' data-langs="{langs}"' if langs else "")
+
+
+def _render(rel, title, desc, body, scripts, ld, lang, head, kind, modified, code, version_of=None):
+    """The page as three pieces (the hreflang links and data-langs go between them), or None for a language version
+    whose coverage is below its language's minimum. code: the page's language when it is not English."""
     url = C.SITE + "/" + rel
+    listed = (title, desc)  # as given, for llms.txt
     title, desc = seo.fit_title(title), seo.fit_desc(desc)
     modified = modified or C.UPDATED
     ld = seo.graph(url, title, desc, body, kind or seo.page_kind(rel), modified,
@@ -767,12 +794,26 @@ def page(rel, title, desc, body, scripts=(), ld=None, lang="en-IN", head="", kin
     ldj = (f'<script type="application/ld+json">{jdump(ld)}</script>' if ld else "")
     body_m = re.sub(r"<main(?![^>]*\bid=)", '<main id="main" tabindex="-1"', body, count=1)
     hd, ft = header() + season_strip(), footer()
-    # The Hindi calculator pages and their offline page are Hindi throughout (the language guides keep en-IN on the root tag).
-    hl = "hi" if (rel.startswith("hi/") and rel != "hi/") or rel == "offline/hi/" else "en-IN"
-    if hl == "hi":  # Hindi chrome: header, menu, footer and its link lists, from tools/_hi_ui.py
-        hd, ft = HIU.tr_html(hd), HIU.tr_html(ft)
-    doc = (
-        f'<!DOCTYPE html><html lang="{hl}" data-base="{C.BASE}" data-site="{C.SITE}" data-rateq="{C.RATE_QTR['end']}|{C.RATE_QTR['label']}"><head><meta charset="utf-8">'
+    # A page in a language (its versions of English pages, and offline/<code>/) is in that language throughout: the
+    # header, menu and footer too, and <html lang> is the language's BCP 47 tag. The language guides of
+    # tools/languages.py keep en-IN on the root tag.
+    hl, dr = "en-IN", ""
+    if code:
+        T, L = I18N.table(code), i18n.get(code)
+        hd, ft = T.tr_html(hd), T.tr_html(ft)
+        hl, dr = L["tag"], ' dir="rtl"' if L["dir"] == "rtl" else ""
+    inner = hd + body_m + ft
+    if code and version_of is not None:
+        inner, _, published = I18N.check(code, rel, version_of, inner, title, desc)
+        if not published:
+            return None
+    elif code:
+        inner = I18N.mark(code, inner)
+    sm = code or next((c for c in I18N.codes() if i18n.get(c)["tag"] == lang), "en")
+    return dict(rel=rel, url=url, code=code, sitemap=sm, modified=modified, title=title, desc=desc, listed=listed,
+                version=version_of, parts=(
+        f'<!DOCTYPE html><html lang="{hl}"{dr} data-base="{C.BASE}" data-site="{C.SITE}" data-rateq="{C.RATE_QTR['end']}|{C.RATE_QTR['label']}"',
+        f'><head><meta charset="utf-8">'
         f'<meta name="viewport" content="width=device-width,initial-scale=1">'
         f'<title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{E(url)}">'
         f'<meta property="og:type" content="website"><meta property="og:site_name" content="{C.SITE_NAME}">'
@@ -781,13 +822,25 @@ def page(rel, title, desc, body, scripts=(), ld=None, lang="en-IN", head="", kin
         f'<meta name="twitter:card" content="summary"><meta name="theme-color" content="#E4E6E9">{THEME_JS}'
         f'<link rel="icon" href="{ASSETS["favicon.svg"]}" type="image/svg+xml">'
         f'<link rel="manifest" href="{C.BASE}manifest.webmanifest"><link rel="apple-touch-icon" href="{C.BASE}assets/icon-192.png">{pre}'
-        f'<link rel="stylesheet" href="{ASSETS["site.css"]}">{head}{ldj}</head>'
-        f'<body>{hd}{body_m}{ft}{js}</body></html>\n'
-    )
-    write(rel + ("index.html" if rel == "" or rel.endswith("/") else ""), doc)
+        f'<link rel="stylesheet" href="{ASSETS["site.css"]}">',
+        f'{head}{ldj}</head>'
+        f'<body>{inner}{js}</body></html>\n'))
+
+
+def _emit(d, alts, langs):
+    rel = d["rel"]
+    a, b, c = d["parts"]
+    write(rel + ("index.html" if rel == "" or rel.endswith("/") else ""), a + langs + b + alts + c)
+    if d["code"] and d["version"] is not None:
+        LANG_PAGES.append((d["code"], rel, *d["listed"]))
     if not rel.startswith("embed/") and not rel.startswith("offline/"):  # embeddable widgets are noindex and stay out of the sitemap
-        SITEMAP.append((url, modified))
-        PAGE_INFO[url] = (title, desc)
+        SITEMAP.append((d["url"], d["modified"]))
+        SITEMAP_LANG[d["url"]] = d["sitemap"]
+        PAGE_INFO[d["url"]] = (d["title"], d["desc"])
+
+
+LANG_PAGES = []  # (code, rel, title, description) of every published language version of an English page
+SITEMAP_LANG = {}  # url -> the language whose sitemap lists it (sitemap-<code>.xml)
 
 
 SITEMAP = []
@@ -1878,7 +1931,7 @@ def build_calc():
     body = body.replace("</h1>", "</h1>" + f'<p class="go2"><a href="{C.BASE}professional-tax-planning/">Salaried? Plan your whole year in depth</a></p>', 1)
     page("old-vs-new/", f"Old vs new tax regime calculator, {C.TAX_YEAR} | {C.SITE_NAME}",
          f"Which tax regime costs you less in {C.TAX_YEAR}, by how much, and the deductions at which the old regime wins.",
-         body, scripts=rbar_scripts(True) + ("tax.js", "calc.js"), kind="tool", head=HIU.alts("old-vs-new"))
+         body, scripts=rbar_scripts(True) + ("tax.js", "calc.js"), kind="tool")
 
 
 def build_sections():
@@ -2021,9 +2074,24 @@ def build_files():
     if TOOLS:
         L += ["", "## Calculators", "", "Each runs in the browser; nothing you type leaves it.", ""]
         L += [f"- [{t['name']}]({C.SITE}/{t['slug']}/): {t['blurb']}" for t in sorted(TOOLS, key=lambda t: (t['order'], t['name']))]
-    if EXTRA_PAGES:
+    langs = []  # the Languages section: each built language's hub (/<code>/, when a page is there) and its pages
+    for c in I18N.codes():
+        Lr, hub = i18n.get(c), f"{c}/"
+        order = {f"{c}/{r}": i for i, r in enumerate(I18N.scope(c))}
+        rows = sorted(((r, t, d) for x, r, t, d in LANG_PAGES if x == c and r != hub), key=lambda x: order[x[0]])
+        langs += ["", f"### {Lr['native']} ({Lr['name']}, {Lr['tag']}{', right to left' if Lr['dir'] == 'rtl' else ''})", ""]
+        if (OUT / hub / "index.html").exists() and C.SITE + "/" + hub in PAGE_INFO:
+            t, d = PAGE_INFO[C.SITE + "/" + hub]
+            langs.append(f"- [{t}]({C.SITE}/{hub}): {d}")
+        langs += [f"- [{t}]({C.SITE}/{r}): {d}" for r, t, d in rows]
+    if langs:
+        L += ["", "## Languages", "", "The site in Indian languages. Each page is its English page with the words translated: the same "
+              "calculator and figures, and where the two differ the English page prevails. Codes are BCP 47.", *langs]
+    in_langs = set(re.findall(r"\]\((\S+?)\)", "\n".join(langs)))
+    other = [pg for pg in EXTRA_PAGES if f"{C.SITE}/{pg['rel']}" not in in_langs]
+    if other:
         L += ["", "## Other pages", ""]
-        L += [f"- [{pg['title']}]({C.SITE}/{pg['rel']}): {pg['desc']}" for pg in EXTRA_PAGES]
+        L += [f"- [{pg['title']}]({C.SITE}/{pg['rel']}): {pg['desc']}" for pg in other]
     listed = set(re.findall(r"\]\((\S+?)\)", "\n".join(L))) | {b["abs"] for b in BR} | {C.SITE + "/"}
     hubs = [(u, t, d) for u, (t, d) in PAGE_INFO.items() if u not in listed]
     if hubs:
@@ -2591,8 +2659,7 @@ def build_tool(t):
     title = t.get("title") or (f'{t["name"]} ({C.TAX_YEAR}) | {C.SITE_NAME}' if t["name"].endswith("?")  # not "taxable?, 2026-27"
                                else f'{t["name"]}, {C.TAX_YEAR} | {C.SITE_NAME}')
     scripts = rbar_scripts(t.get("rbar")) + ("tax.js", "tools.js") + tuple(t.get("scripts", ())) + (t["script"],)
-    page(f'{t["slug"]}/', title, t.get("desc") or t["blurb"], body, scripts=scripts, kind="tool", modified=t["verified"],
-         head=HIU.alts(t["slug"]) if t["slug"] in HIU.SLUGS else "")
+    page(f'{t["slug"]}/', title, t.get("desc") or t["blurb"], body, scripts=scripts, kind="tool", modified=t["verified"])
 
 
 def extra_keys(e):
@@ -2693,7 +2760,7 @@ def load_extra():
     return out, files
 
 
-OWN_FILES = {"sitemap.xml", "llms.txt", "breaks.json", "breaks.md", "states.json", "tools.json"}
+OWN_FILES = {"sitemap.xml", *(f"sitemap-{x['code']}.xml" for x in i18n.LANGS), "llms.txt", "breaks.json", "breaks.md", "states.json", "tools.json"}
 UI.calc_body, UI.tool_out, UI.group_url, UI.GROUPS = (staticmethod(calc_body), staticmethod(tool_out),
                                                        staticmethod(group_url), GROUPS)
 UI.rbar_attr, UI.rbar_scripts = staticmethod(rbar_attr), staticmethod(rbar_scripts)
@@ -2713,10 +2780,51 @@ def build_extra():
              lang=pg.get("lang", "en-IN"), head=pg.get("head", ""), modified=pg.get("modified"), kind=pg.get("kind"))
 
 
+def sitemap_files():
+    return [f"sitemap-{c}.xml" for c in ["en"] + I18N.codes()]
+
+
 def build_sitemap():
-    urls = "".join(f"<url><loc>{E(u)}</loc><lastmod>{m}</lastmod></url>" for u, m in SITEMAP)
-    write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-                         f"{urls}</urlset>\n")
+    """sitemap.xml is a sitemap index (the URL robots.txt names) with one sitemap per language: sitemap-en.xml, then
+    sitemap-<code>.xml for each built language in LANGS order. A page goes in the sitemap of its language (a language
+    guide of tools/languages.py in its language's, once that language is built; English otherwise)."""
+    idx = []
+    for c, f in zip(["en"] + I18N.codes(), sitemap_files()):
+        rows = [(u, m) for u, m in SITEMAP if SITEMAP_LANG[u] == c]
+        urls = "".join(f"<url><loc>{E(u)}</loc><lastmod>{m}</lastmod></url>" for u, m in rows)
+        write(f, f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+                 f"{urls}</urlset>\n")
+        idx.append(f"<sitemap><loc>{C.SITE}/{f}</loc>" + (f"<lastmod>{max(m for _, m in rows)}</lastmod>" if rows else "") + "</sitemap>")
+    write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+                         f'{"".join(idx)}</sitemapindex>\n')
+
+
+def fix_lang_links():
+    """A language page links to that language's version of a page only when it was published; otherwise to English."""
+    for code in I18N.codes():
+        rx = re.compile(r'href="' + re.escape(C.BASE + code + "/") + r'([^"#?]*)')
+
+        def keep_or_en(m):
+            t = OUT / code / m.group(1)
+            return m.group(0) if (t / "index.html").exists() or t.is_file() else f'href="{C.BASE}{m.group(1)}'
+        for c, rel, _, _ in LANG_PAGES:
+            if c != code:
+                continue
+            f = OUT / rel / "index.html"
+            t = f.read_text(encoding="utf-8")
+            n = rx.sub(keep_or_en, t)
+            if n != t:
+                f.write_text(n, encoding="utf-8")
+
+
+def i18n_report():
+    """Each built language: every page in its scope must have been tried; prints the coverage report."""
+    for c in I18N.codes():
+        tried = {r[0] for r in I18N.REPORT.get(c, [])}
+        missing = [r for r in I18N.scope(c) if r not in tried]
+        assert not missing, f"i18n {c}: no English page at {missing} (tools/i18n/{c}: SLUGS or RELS)"
+    for line in I18N.report_lines():
+        print(line)
 
 
 def build_pwa():
@@ -2780,6 +2888,8 @@ def main():
     build_sections()
     build_new()
     build_about()
+    fix_lang_links()
+    i18n_report()
     build_files()
     build_sitemap()
     build_pwa()

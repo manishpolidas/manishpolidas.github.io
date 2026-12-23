@@ -5,6 +5,8 @@ import importlib
 import re
 
 import config as C
+from tools import i18n
+from tools.i18n.site import guide_rel
 
 ORDER = ["hi", "ta", "te", "bn", "mr", "gu", "kn", "ml"]
 NOTE_EN = "This is a simple guide. The English pages are the full reference; if they differ, follow the English page."
@@ -63,7 +65,7 @@ def _switch(ui, mods, cur):
         if c == cur:
             bits.append(f'<span lang="{c}" aria-current="page">{L["native"]}</span>')
         else:
-            bits.append(f'<a lang="{c}" hreflang="{c}" href="{ui.BASE}{c}/">{L["native"]}</a>')
+            bits.append(f'<a lang="{c}" hreflang="{_tag(c)}" href="{ui.BASE}{guide_rel(c)}">{L["native"]}</a>')
     bits.append(f'<a lang="en-IN" hreflang="en-IN" href="{ui.BASE}languages/">English / All</a>')
     return f'<nav class="lang-sw" aria-label="Language">{"".join(bits)}</nav>'
 
@@ -90,9 +92,14 @@ def _en(html):
     return re.sub(r"\(([A-Za-z][A-Za-z0-9 .,/&'-]*)\)", r'(<span lang="en-IN">\1</span>)', html)
 
 
+def _tag(c):
+    """The hreflang code for a language: its BCP 47 tag in tools/i18n LANGS."""
+    return i18n.get(c)["tag"]
+
+
 def _hreflang(mods):
     """Alternate links for the eight guides, the English index and x-default."""
-    out = "".join(f'<link rel="alternate" hreflang="{c}" href="{C.SITE}/{c}/">' for c in ORDER if c in mods)
+    out = "".join(f'<link rel="alternate" hreflang="{_tag(c)}" href="{C.SITE}/{guide_rel(c)}">' for c in ORDER if c in mods)
     return (out + f'<link rel="alternate" hreflang="en-IN" href="{C.SITE}/languages/">'
             f'<link rel="alternate" hreflang="x-default" href="{C.SITE}/languages/">')
 
@@ -136,7 +143,7 @@ def _guide(ui, mods, c):
         f'<p class="small" lang="en-IN">Last checked: {ui.date_words(CHECKED)}.</p>'
         f'{sw}</article>'
     )
-    return dict(rel=f"{c}/", title=L["title"], desc=L["desc"], body=body, css=CSS, lang=c, head=_hreflang(mods), modified=CHECKED)
+    return dict(rel=guide_rel(c), title=L["title"], desc=L["desc"], body=body, css=CSS, lang=c, head=_hreflang(mods), modified=CHECKED)
 
 
 def _hi_calcs(ui):
@@ -157,7 +164,7 @@ def _index(ui, mods):
         if c not in mods:
             continue
         L = mods[c]
-        items += (f'<li><a lang="{c}" hreflang="{c}" href="{ui.BASE}{c}/"><b>{L["native"]}</b>'
+        items += (f'<li><a lang="{c}" hreflang="{_tag(c)}" href="{ui.BASE}{guide_rel(c)}"><b>{L["native"]}</b>'
                   f'<span lang="en-IN">{L["eng"]}: {ui.E(L["card_en"])}</span>'
                   f'<span>{ui.E(L["lede"])}</span></a></li>')
     body = (

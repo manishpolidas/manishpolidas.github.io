@@ -104,7 +104,9 @@ def audit_rows(today):
 def audit_site():
     errs = []
     try:
-        sm = open(os.path.join(SITE_DIR, "sitemap.xml"), encoding="utf-8").read()
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import sitemaps
+        sm = sitemaps.text(SITE_DIR)
         llms = open(os.path.join(SITE_DIR, "llms.txt"), encoding="utf-8").read()
     except OSError as e:
         return [f"site not built ({e}); run python3 build.py first"]

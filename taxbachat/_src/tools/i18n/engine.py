@@ -184,3 +184,86 @@ class Table:
         """Share of the texts (each with at least two Latin letters) that the table translates: 0.0 to 1.0."""
         xs = [x for x in texts if re.search(r"[A-Za-z]{2}", x.strip())]
         return 1.0 if not xs else sum(self.tr(x) != x for x in xs) / len(xs)
+
+
+# ---- coverage and the English fallback, on a built page
+# A page's visible text is cut into tokens (the text between two tags; <script>, <style>, <textarea> and comments are
+# skipped). A token counts as translated when it has a letter of a script other than Latin (any letter past U+02FF),
+# and as untranslated when it has Latin words and no such letter. Not counted at all: tokens with no letters, tokens
+# inside an element marked lang="en..." (text the page keeps in English on purpose, such as source names), and tokens
+# whose Latin words are all legal terms or names that stay in English in every language (KEEP_WORDS, all-capital
+# words such as HRA, ITR, CCD, file names such as llms.txt) or that the language lists in its KEEP.
+KEEP_WORDS = {"TaxBachat"}
+MISS = '<span lang="en-IN" data-i18n-miss>'
+_TOKEN = re.compile(r"<(script|style|textarea)\b[^>]*>.*?</\1\s*>|<!--.*?-->|<[^>]*>", re.S | re.I)
+_NAME = re.compile(r"</?([A-Za-z][\w-]*)")
+_LANG = re.compile(r'\blang="([^"]*)"')
+_VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
+_NOWRAP = {"option", "optgroup", "select", "datalist", "title", "svg", "math"}  # a <span> may not go inside these
+_FILE = re.compile(r"[\w./-]+\.(?:txt|json|md|xml|csv|ics|js|css|pdf)|https?://\S+|[\w.+-]+@[\w-]+\.[\w.]+")
+
+
+def native(s):
+    """True when s has a letter of a script other than Latin (Devanagari, Arabic, Greek ...)."""
+    return any(c.isalpha() and ord(c) > 0x2FF for c in s)
+
+
+def neutral(s, keep=()):
+    """True for a token that stays in English in every language and so is not counted: names, codes, file names."""
+    if s in keep:
+        return True
+    words = re.findall(r"[A-Za-z]+", _FILE.sub(" ", s))
+    return all(len(w) < 2 or w.isupper() or w in KEEP_WORDS for w in words)
+
+
+def audit(h, keep=(), mark=True):
+    """Coverage of the HTML h (a page's <body>, or a part of it): (html, translated, counted, misses). With mark,
+    each untranslated token (outside the elements a <span> may not go in) is wrapped in
+    <span lang="en-IN" data-i18n-miss>, so it is read as English and can be found; nothing else in h changes."""
+    out, pos, stack, ok, n, misses = [], 0, [], 0, 0, []
+
+    def text(t):
+        nonlocal ok, n
+        s = html.unescape(t).strip()
+        if not any(c.isalpha() for c in s) or next((lg for _, lg in reversed(stack) if lg), "").lower().startswith("en"):
+            return t
+        if native(s):
+            ok, n = ok + 1, n + 1
+            return t
+        if neutral(s, keep):
+            return t
+        n += 1
+        misses.append(s)
+        if not mark or any(nm in _NOWRAP for nm, _ in stack):
+            return t
+        a, b = len(t) - len(t.lstrip()), len(t.rstrip())
+        return t[:a] + MISS + t[a:b] + "</span>" + t[b:]
+
+    for m in _TOKEN.finditer(h):
+        if m.start() > pos:
+            out.append(text(h[pos:m.start()]))
+        tag, pos = m.group(0), m.end()
+        out.append(tag)
+        if m.group(1) or tag.startswith("<!"):
+            continue
+        nm = _NAME.match(tag)
+        if not nm:
+            continue
+        name = nm.group(1).lower()
+        if tag.startswith("</"):
+            for i in range(len(stack) - 1, -1, -1):
+                if stack[i][0] == name:
+                    del stack[i:]
+                    break
+        elif name not in _VOID and not tag.endswith("/>"):
+            lg = _LANG.search(tag)
+            stack.append((name, lg.group(1) if lg else None))
+    if pos < len(h):
+        out.append(text(h[pos:]))
+    return "".join(out), ok, n, misses
+
+
+def coverage(h, keep=()):
+    """Share of the visible text of the HTML h that is translated (see audit): 0.0 to 1.0."""
+    _, ok, n, _ = audit(h, keep, mark=False)
+    return 1.0 if not n else ok / n

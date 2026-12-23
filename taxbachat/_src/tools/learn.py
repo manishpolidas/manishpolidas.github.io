@@ -916,6 +916,9 @@ CSS_MYTHS = CSS_COMMON + """
 .learn-m .learn-why{color:var(--muted);font-size:15px}
 .learn-m .learn-go{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;margin-top:6px;font-size:14.5px}
 .learn-perm{font-size:13px;color:var(--muted);text-decoration:none}
+.learn-m .learn-go a{min-height:24px;display:inline-flex;align-items:center}
+.learn-m .learn-perm{min-width:24px;justify-content:center}
+.learn-m .learn-src{margin-top:6px}.learn-m .learn-src a{display:inline-block;padding:4px 0}
 .learn-none{margin:20px 0;color:var(--muted)}
 """
 

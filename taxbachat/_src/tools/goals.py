@@ -334,6 +334,8 @@ def _goal(ui):
         sources=[SRC_RATES, SRC_RBI, SRC_ACT, SRC_ITD],
         verified=VERIFIED,
         out_title="Your goal",
+        next=[("emergency-fund-calculator", "Build an emergency fund first"),
+              ("retirement-corpus-calculator", "Retirement corpus you need")],
         who=["parent", "salaried", "inv"],
     )
 
@@ -848,6 +850,8 @@ def _fd(ui):
         sources=[SRC_AMFI, SRC_ACT, SRC_TDS, SRC_DICGC, SRC_ITD],
         verified=VERIFIED,
         out_title="After tax",
+        next=[("emergency-fund-calculator", "Emergency fund: savings account, sweep FD or liquid fund"),
+              ("inflation-calculator", "What inflation leaves of the return")],
         who=["inv", "senior", "salaried"],
     )
 

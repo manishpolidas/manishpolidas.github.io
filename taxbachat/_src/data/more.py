@@ -186,7 +186,7 @@ B = [
         topic="nri", kind="Lower rate", by="C", regime="both",
         upto=0, basis="",
         dl="itr", who=["nri", "inv"],
-        old="115C to 115F, 115I", new="212 to 215, 217(2)", src="itd",
+        old="115C to 115F, 115I", new="212-215, 217(2)", src="itd",
         steps=[
             ("Check you and the asset qualify", "You must be a non-resident who is an Indian citizen or a person of Indian origin, and the asset must have been bought with, or subscribed to in, convertible foreign exchange: shares in an Indian company, debentures of or deposits with an Indian company that isn't private, central government securities, or another asset the government notifies."),
             ("Investment income at 20%", "Interest and dividends from these assets are taxed at a flat 20%, with no expense deducted. If your gross total income is only this income and such long-term gains, no Chapter VIII deduction such as 80C is allowed; otherwise those deductions come off the rest of your income only."),
@@ -205,9 +205,8 @@ B = [
             "These sections sit in Part E of Chapter XIII, which section 202(1) leaves in force, so the rate is the same in both regimes.",
         ],
         refs=[
-            ("Income-tax Act, 2025: sections 212 to 215, NRI investment income and long-term gains (Gazette pages 248 to 250)", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
-            ("Income-tax Act, 2025: section 202(1), new regime subject to Part E of Chapter XIII (Gazette pages 226 to 227)", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
-            ("Finance Act, 2026: section 51, new section 217, choosing not to use sections 212 to 216 (Gazette pages 64 to 65)", "https://egazette.gov.in/WriteReadData/2026/271439.pdf"),
+            ("Income-tax Act, 2025: sections 212 to 215, NRI investment income and long-term gains (Gazette pages 248 to 250), and section 202(1), new regime subject to Part E of Chapter XIII (Gazette pages 226 to 227)", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
+            ("Finance Act, 2026: section 60, new section 217(2), choosing not to use sections 212 to 216 (Gazette of India, 30 March 2026)", "https://egazette.gov.in/WriteReadData/2026/271439.pdf"),
         ],
         checked="2026-12-22",
     ),
@@ -235,7 +234,7 @@ B = [
         ],
         refs=[
             ("Income-tax Act, 2025: section 212, definitions, and section 216, return not needed (Gazette pages 248 and 250)", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
-            ("Finance Act, 2026: section 51, new section 217(1), benefits after you become resident (Gazette pages 64 to 65)", "https://egazette.gov.in/WriteReadData/2026/271439.pdf"),
+            ("Finance Act, 2026: section 60, new section 217(1), benefits after you become resident (Gazette of India, 30 March 2026)", "https://egazette.gov.in/WriteReadData/2026/271439.pdf"),
         ],
         checked="2026-12-22",
     ),
@@ -267,7 +266,7 @@ B = [
         ],
         refs=[
             ("Income-tax Act, 2025: section 6(2), 6(3)(a), 6(6) and 6(7), residence (Gazette pages 25 to 26)", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
-            ("Income-tax Rules, 2026, rule 8: stay in India for crew of a foreign bound ship (Gazette pages 1535 to 1536; PDF, e-filing portal)", "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf"),
+            ("Income-tax Rules, 2026, rule 8: stay in India for crew of a foreign bound ship (PDF, e-filing portal)", "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf"),
             ("e-filing portal: non-resident help page (182, 60 and 365 days)", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/non-resident"),
         ],
         checked="2026-12-22",
@@ -711,7 +710,7 @@ B = [
             "Only credits validated under the UN framework fit the Act's definition; for any other kind, ask a CA how the income is taxed.",
         ],
         refs=[
-            ("Income-tax Act, 2025: section 194(1), Table serial 3, and section 194(2)(a), carbon credit (Gazette page 218)", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
+            ("Income-tax Act, 2025: section 194(1), Table serial 3 (Gazette page 218), and section 194(2)(a), carbon credit (Gazette page 219)", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
         ],
         checked="2026-12-22",
     ),
@@ -932,7 +931,7 @@ B = [
         topic="invest", kind="Structure", by="Y", regime="both",
         upto=0, basis="",
         dl="", who=["salaried", "inv"],
-        old="56", new="", src="itd",
+        old="56", new="92", src="itd",
         steps=[
             ("Keep a record of every payment", "Note each instalment you paid and every amount you received: the prize and any dividends. Prefer bank transfers and keep the foreman's receipts."),
             ("Work out the net gain", "Add up everything you received, prize plus dividends, and subtract everything you paid in. A positive figure is your gain; a negative one is a cost."),
@@ -949,6 +948,7 @@ B = [
             "Check the Annual Information Statement: do not assume a chit leaves no trace.",
         ],
         refs=[
+            ("Income-tax Act, 2025: section 92(1), income from other sources (Gazette page 137)", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
             ("CIT v. Sahib Chits (Delhi) (P.) Ltd., Delhi High Court: dividend to members is not interest (summary on TaxGuru)", "https://taxguru.in/income-tax/amount-disbursed-by-chit-fund-company-to-its-members-from-their-contribution-cannot-be-treated-as-interest.html"),
             ("Chit Funds (Amendment) Act, 2019 (text on TaxGuru)", "https://taxguru.in/finance/chit-funds-amendment-act-2019.html"),
         ],

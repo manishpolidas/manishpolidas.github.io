@@ -300,7 +300,7 @@ B = [
         slug="transport-allowance-for-employees-with-a-disability",
         name="Transport allowance for employees with a disability",
         short="Transport allowance (disability)",
-        line="If you are blind, hearing- and speech-impaired or have an orthopaedic disability of the legs, transport allowance is tax-free up to ₹15,000 a month in metro cities and ₹8,000 elsewhere, in both regimes.",
+        line="If you are blind, hearing- and speech-impaired or have an orthopaedic disability of the arms or legs, transport allowance is tax-free up to ₹15,000 a month in metro cities and ₹8,000 elsewhere, in both regimes.",
         meta="If you have a listed disability, transport allowance is tax-free up to ₹15,000 a month in metro cities and ₹8,000 elsewhere, in both regimes.",
         topic="salary", kind="Exemption", by="E", regime="both",
         upto=56160, basis="on ₹1,80,000 a year, ₹15,000 a month in a metro city",
@@ -316,6 +316,10 @@ B = [
         watch=[
             "Only these disabilities qualify; others can use the 80U deduction in the old regime.",
         ],
+        refs=[
+            ("Income-tax Rules, 2026, rule 280(2), Table Sl. No. 10, and rule 280(3), the one allowance in the table kept in the new regime (PDF, e-filing portal)", "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf"),
+        ],
+        checked="2026-12-22",
     ),
     dict(
         slug="travel-and-daily-allowances-for-work",

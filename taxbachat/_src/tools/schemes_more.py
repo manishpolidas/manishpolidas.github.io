@@ -59,7 +59,7 @@ S_APY = ("PFRDA: Atal Pension Yojana (eligibility, income-tax payers excluded fr
 S_CHART = ("PFRDA: Atal Pension Yojana, benefits and features, with the indicative monthly contribution chart",
            "https://www.pfrda.org.in/documents/33652/145099/17.pdf")
 S_APYFAQ = ("PFRDA: Atal Pension Yojana FAQs", "https://www.pfrda.org.in/web/pfrda/w/faqs/atal-pension-yojana")
-S_80CCD = ("Income Tax Department: section 80CCD", "https://wm.incometaxindia.gov.in/web/guest/w/section-80ccd-24")
+S_80CCD = ("Income Tax Department: section 80CCD (now section 124 of the Income-tax Act, 2025)", "https://wm.incometaxindia.gov.in/web/guest/w/section-80ccd-24")
 
 
 def tools(ui):

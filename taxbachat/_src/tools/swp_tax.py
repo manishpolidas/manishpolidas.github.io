@@ -14,8 +14,8 @@ VERIFIED = "2026-12-22"
 ACT = ("Income-tax Act, 2025 (Gazette of India, 21 August 2025): sections 2(101) (holding periods, page 20), 67(7)(c) "
        "(first-in-first-out, page 105), 76 (specified mutual fund, pages 123-124), 196, 197 and 198 (rates and the "
        "₹1,25,000 exemption, pages 220-223)", "https://egazette.gov.in/WriteReadData/2025/265620.pdf")
-FA = ("Finance Act, 2026: no change to the rates in sections 196 to 198 for 2026-27",
-      "https://egazette.gov.in/WriteReadData/2026/269757.pdf")
+FA = ("Finance Act, 2026 (Gazette of India, 30 March 2026): no change to the rates in sections 196 to 198 for 2026-27",
+      "https://egazette.gov.in/WriteReadData/2026/271439.pdf")
 EFILE = ("Income Tax e-filing portal: help on capital gains and Schedule CG",
          "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services")
 

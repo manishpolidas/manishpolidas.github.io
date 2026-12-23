@@ -1,7 +1,7 @@
 """Landlords: the rental income tax calculator and the multiple properties calculator.
 
 Law checked on 2026-12-09 against the Income-tax Act, 2025 (Gazette of India, 21 August 2025: sections 20 to 25, 109,
-110, 202 and 393) and the Finance Act, 2026 (clause 38 extends the interest cap in section 22(2) to pre-construction
+110, 202 and 393) and the Finance Act, 2026 (section 38 extends the interest cap in section 22(2) to pre-construction
 interest). Scripts: static/t/rent-let.js and static/t/rent-multi.js."""
 
 VERIFIED = "2026-12-09"
@@ -9,7 +9,7 @@ VERIFIED = "2026-12-09"
 ACT = ("Income-tax Act, 2025: sections 20 to 25 (house property), 109 and 110 (losses), 202 (new regime), 393 (TDS)",
        "https://taxguru.in/wp-content/uploads/2025/08/Income-Tax-Act-2025.pdf")
 ACT_GAZ = ("Income-tax Act, 2025, Gazette of India, 21 August 2025", "https://egazette.gov.in/WriteReadData/2025/265620.pdf")
-FINACT = ("Finance Act, 2026 (No. 4 of 2026): clause 38 amends section 22(2)",
+FINACT = ("Finance Act, 2026 (No. 4 of 2026): section 38 amends section 22(2)",
           "https://egazette.gov.in/WriteReadData/2026/271439.pdf")
 EFILE = ("e-Filing portal: income from house property in the ITR",
          "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1")

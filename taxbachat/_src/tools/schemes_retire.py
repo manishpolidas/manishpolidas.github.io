@@ -638,7 +638,7 @@ def _vatsalya(ui):
             ("PIB: PFRDA issues NPS Vatsalya Scheme Guidelines 2025", GOV + "2214246"),
             ("NPS Trust: NPS Vatsalya FAQs, updated 16 June 2026",
              "https://npstrust.org.in/sites/default/files/inline-files/FAQs_NPS_Vatsalya_updated_16_06_2026.pdf"),
-            ("Budget speech 2025-26: NPS Vatsalya under 80CCD(1B)", "https://www.indiabudget.gov.in/"),
+            ("Budget speech 2025-26: NPS Vatsalya under 80CCD(1B) (now section 124 of the Income-tax Act, 2025)", "https://www.indiabudget.gov.in/"),
         ],
         verified=CHECKED,
     )

@@ -135,7 +135,7 @@ const PRESUMPTIVE = ["presumptive-tax-calculator/", "presumptive-tax-for-profess
   "presumptive-tax-for-goods-vehicles/", "freelancer-tax-calculator/"];
 const TEXT = [
   { id: "itr4-or-3", pages: PRESUMPTIVE,
-    quote: "ITR-4, if you are resident (not RNOR), your total income is up to ₹50 lakh and none of these apply: you are a company director, held unlisted shares, have foreign assets or income, short-term capital gains (or 112A gains above ₹1.25 lakh), more than two house properties, farming income over ₹5,000, a loss to carry forward, deferred ESOP tax, or special-rate income; otherwise ITR-3",
+    quote: "ITR-4, if you are resident (not RNOR), your total income is up to ₹50 lakh and none of these apply: you are a company director, held unlisted shares, have foreign assets or income, short-term capital gains (or long-term gains under section 198, old 112A, above ₹1.25 lakh), more than two house properties, farming income over ₹5,000, a loss to carry forward, deferred ESOP tax, or special-rate income; otherwise ITR-3",
     when: presOnly,
     forms: (f) => (f.rs !== "res" || f.big || f.dir || f.unl || f.fa || f.st || f.lt === "b" || f.hp > 2 || f.agri || f.loss || f.esop || f.vda || f.lot || f.oth ? [3] : [4]) },
   { id: "biz-calc-note", pages: ["file:static/t/biz-presumptive.js", "file:static/t/biz-freelancer.js"],

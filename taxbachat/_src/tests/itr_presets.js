@@ -13,7 +13,7 @@ const WANT = [["sal", "ITR-1"], ["shares", "ITR-2"], ["free", "ITR-4"], ["shop",
   await page.goto(base + "which-itr-form/", { waitUntil: "load" });
   const st = () => page.evaluate(() => ({
     v: (document.getElementById("tv").textContent || "").trim(),
-    sub: document.getElementById("tsub").innerHTML,
+    sub: document.getElementById("tsub").innerHTML + ((document.getElementById("tnx") || {}).innerHTML || ""),
     on: [...document.querySelectorAll("#fgq button[aria-pressed=true]")].map((b) => b.getAttribute("data-preset")),
     sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth
   }));

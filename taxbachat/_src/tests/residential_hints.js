@@ -24,8 +24,8 @@ const SLUGS = ["returning-nri-planner", "nri-property-tds-calculator", "lower-td
   }
   for (const [id, v] of [["days", "200"], ["prev4", "800"], ["prev7", "1500"]]) await page.fill("#" + id, v);
   await page.waitForTimeout(600);
-  const r = await page.evaluate(() => ({ v: document.getElementById("tv").textContent, links: [...document.querySelectorAll("#tx a")].map((a) => a.href),
-    vis: !document.getElementById("tx").hidden, sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
+  const r = await page.evaluate(() => ({ v: document.getElementById("tv").textContent, links: [...document.querySelectorAll("#tx a, #tnx a")].map((a) => a.href),
+    vis: !document.getElementById("tx").hidden || !!(document.getElementById("tnx") && !document.getElementById("tnx").hidden), sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
   if (!/ordinarily resident/.test(r.v)) errs.push("resident case verdict: " + r.v);
   if (!r.vis) errs.push("next steps hidden");
   for (const s of SLUGS) {

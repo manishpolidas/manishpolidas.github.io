@@ -290,3 +290,17 @@ P += [
     (r"^([^,₹]+?) " + A + r", (.+)$", "$1 $2, $3"),
     (r"^([^,₹]+?) " + A + r"$", "$1 $2"),
 ]
+
+
+# ==== round 60: amount in words under a rupee field (static/site.js TB.amtWords; add-only block) ====
+# The readout under an amount field ("₹15 lakh", "about ₹12.35 crore") in Hindi: हज़ार, लाख, करोड़; "about" is लगभग.
+P[:0] = [
+    (r"^(−?₹[\d,.]+) thousand$", "$1 हज़ार"),
+    (r"^(−?₹[\d,.]+) lakh$", "$1 लाख"),
+    (r"^(−?₹[\d,.]+) crore$", "$1 करोड़"),
+    (r"^about (−?₹[\d,.]+) thousand$", "लगभग $1 हज़ार"),
+    (r"^about (−?₹[\d,.]+) lakh$", "लगभग $1 लाख"),
+    (r"^about (−?₹[\d,.]+) crore$", "लगभग $1 करोड़"),
+    (r"^about (−?₹[\d,.]+)$", "लगभग $1"),
+]
+# ==== end round 60 ====

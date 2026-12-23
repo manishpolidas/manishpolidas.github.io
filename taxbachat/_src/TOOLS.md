@@ -89,6 +89,14 @@ _src/tests/<area>.json      cases for node tests/run.js
 Every field gets a label; `small` is a hint under it. Amount fields accept "15l", "15 lakh", "1.2 cr", "75k" and
 "15,00,000", and are formatted with Indian commas when you leave them.
 
+Amount in words (site.js `TB.amtWords`, every page that has `.fld` fields): under each rupee field a small readout says
+the amount in the largest Indian unit with up to 2 decimals ("₹15 lakh", "₹1.25 lakh", "₹2.3 crore", "₹5 thousand";
+"about ₹12.35 crore" when 2 decimals don't hold it exactly), and nothing for blank, 0 or text it can't read. A rupee
+field is a `ui.fld` amount (no `dec`, not `kind="text"`, id not ending in `age`) whose label doesn't ask for a count
+(days, months, years, children, members, shares, an age); add `data-nowords` to an input to leave it out. It is the
+field's `aria-describedby`, not a live region, and sits over the row's rule, so it never moves the page. Hindi pages
+get हज़ार / लाख / करोड़ from tools/_hi_ui.py. Tested by tests/amount_words.js.
+
 ```
 ui.fld(id, label, small="", ph="0", dec=False, neg=False, p=None, val="", kind="num")
         an amount (v[id] is a number; blank is 0). dec keeps decimals (rates, years, days), neg allows a minus

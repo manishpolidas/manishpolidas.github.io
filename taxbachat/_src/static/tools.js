@@ -356,7 +356,8 @@
         v[f.id] = x;
         v._given[f.id] = String(r).trim() !== "";
         var h = hintEl(f.el);
-        if (h) { h.textContent = msg; h.hidden = !msg; f.el.setAttribute("aria-invalid", msg ? "true" : "false"); if (msg && !f.el.hasAttribute("aria-describedby")) { h.id = h.id || f.id + "-hint"; f.el.setAttribute("aria-describedby", h.id); } }
+        if (h) { h.textContent = msg; h.hidden = !msg; f.el.setAttribute("aria-invalid", msg ? "true" : "false"); if (msg) { h.id = h.id || f.id + "-hint"; var db = (f.el.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean); if (db.indexOf(h.id) < 0) f.el.setAttribute("aria-describedby", db.concat(h.id).join(" ")); } }
+        if (TB.awPaint) TB.awPaint(f.el);   // round 60: the amount in words under the field (site.js)
       } else if (f.kind === "chk") v[f.id] = f.el.checked;
       else v[f.id] = r;
     });

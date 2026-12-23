@@ -80,12 +80,14 @@
     var enps = num(i.enps) * fo, food = num(i.food) * fo, lta = num(i.lta) * fo, car = num(i.car) * fo, phone = num(i.phone) * fo, bonus = num(i.bonusX) * g;
     var metro = i.city !== "other", rent = num(i.rent), age = num(i.age);
     var over = Math.max(0, s.erPF + enps - (S.RET_CAP || 750000));
-    var foodEx = Math.min(food, (S.MEAL || 200) * MEALS * 12 * fo), carPerq = 12 * ((S.CAR || { small: 5000 }).small) * fo, carEx = car > 0 ? car - carPerq : 0;
-    var common = foodEx + phone + carEx;
+    // LTA, meal card and phone: TB.pro.allow, the reading every pro page shares (pro-common.js), for the share of the year fo
+    var al = pro.allow({ lta: lta, food: food, phone: phone, meals: MEALS }, fo);
+    var carPerq = 12 * ((S.CAR || { small: 5000 }).small) * fo, carEx = car > 0 ? car - carPerq : 0;
+    var common = al.both + carEx;
     var G = s.ctc + bonus - s.grat - s.erPF - common + over;
     var npsDedOld = Math.min(enps, L.enpsOld * s.basic, Math.max(0, (S.RET_CAP || 750000) - s.erPF)), npsDedNew = Math.min(enps, L.enpsNew * s.basic, Math.max(0, (S.RET_CAP || 750000) - s.erPF));
     var hraEx = rent > 0 && s.hra > 0 ? Math.max(0, Math.min(s.hra, rent - 0.1 * s.basic, (metro ? 0.5 : 0.4) * s.basic)) : 0;
-    var ltaEx = lta;   // taken as fully claimed against tickets: the page says so
+    var ltaEx = al.lta;   // taken as fully claimed against tickets: the page says so
     // Your own NPS: TB.tax.npsOwn, the rule every page shares. Over ₹50,000 it counts under 80CCD(1), up to 10% of basic,
     // inside the 80C limit (so c80 below includes that part).
     var npsSp = TB.tax.npsOwn(num(i.nps1b), L.enpsOld * s.basic, s.eePF + num(i.c80) + num(i.homePrin));

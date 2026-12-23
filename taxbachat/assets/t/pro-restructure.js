@@ -67,9 +67,11 @@
   function ev(c, s, rg) {
     var ex = {}, L = c.L;
     ex.hra = rg === "old" ? K(S.hraExempt(s.basic, s.hra, c.rent, c.metro)) : 0;
-    ex.lta = rg === "old" ? Math.min(s.lta, c.ltaFare) : 0;
-    ex.food = Math.min(s.food, L.meal * c.meals * 12);
-    ex.phone = Math.min(s.phone, c.bills);
+    // LTA, meal card and phone: TB.pro.allow, the reading every pro page shares (pro-common.js)
+    var al = P.allow({ lta: s.lta, food: s.food, phone: s.phone, meals: c.meals, bills: c.bills, ltaFare: c.ltaFare });
+    ex.lta = rg === "old" ? al.lta : 0;
+    ex.food = al.food;
+    ex.phone = al.phone;
     ex.gifts = Math.min(s.gifts, L.gift);
     ex.edu = rg === "old" ? Math.min(s.edu, c.kids * L.edu + c.hostelKids * L.hostel) : 0;
     ex.car = s.car > 0 ? s.car - c.carPerq : 0;   // negative when the lease is below the taxed value: that adds tax
@@ -274,6 +276,7 @@
       limit: "Down to your floor of " + c.minPct + "% of CTC; lowers PF, gratuity, HRA and NPS limits" }]);
     out.hedges = [
       "Gift vouchers, the phone reimbursement and the car valuation depend on your employer’s policy; we have not confirmed each at the source.",
+      "The meal card and phone reimbursement are counted as tax-free in both regimes: this site’s reading of rule 15 (perquisite valuation), which section 202 does not switch off; LTA in the old regime only.",
       "The labour-code basic floor is not read from the Act here: the " + c.minPct + "% floor is your own input.",
       "Employer NPS up to 10% of basic in the old regime is for private employers; government employers can reach 14%."
     ];

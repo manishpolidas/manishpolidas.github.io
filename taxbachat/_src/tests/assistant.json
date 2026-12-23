@@ -1721,6 +1721,7 @@
   {
    "name": "Each curated answer shows the day it was last checked, small under the answer (tools/assistant.py CHECKED, or the answer's own ck)",
    "eval": "(function(){sessionStorage.clear();var i=document.getElementById('ask-q');i.value='what is section 80c';document.getElementById('ask-form').dispatchEvent(new Event('submit',{cancelable:true,bubbles:true}));var ps=document.querySelectorAll('#ask-log .ask-src');var p=ps[ps.length-1];if(!p)return 'no source line';var ck=TB.ask.data.ck;if(!/^\\d{1,2} [A-Z][a-z]+ 20\\d\\d$/.test(ck||''))return 'page ck '+ck;return p.textContent.indexOf('checked '+ck)>=0?true:'source line: '+p.textContent})()"
-  }
+  },
+  {"name": "life-insurance answer: the ₹2.5 lakh ULIP cap from 1 February 2021, ₹5 lakh for other policies from 1 April 2023 (Schedule II, Table Sl. No. 2, rows 4 and 5, Gazette pp. 498-499); death payout not tax-free “in every case”: the keyman exception (column C (c)(ii), p. 499)", "eval": "(function(){var x=TB.ask.qa('life-insurance');if(!x)return 'no answer';var a=x.a;var bad=[];if(!/₹2\\.5 lakh for ULIPs issued from 1 February 2021/.test(a))bad.push('ULIP date');if(!/₹5 lakh for other policies issued from 1 April 2023/.test(a))bad.push('₹5 lakh date');if(/in every case/.test(a))bad.push('in every case');if(!/keyman/.test(a))bad.push('keyman');if(!/\\(old 10\\(10D\\)\\)/.test(a))bad.push('old 10(10D)');return bad.length?bad.join('; ')+': '+a:true})()"}
  ]
 }

@@ -48,7 +48,7 @@
         ["Output tax, regular scheme", top ? G.pc(rr) + " added on " + T.money(turn) : "GST inside your prices: " + T.money(turn) + " − " + T.money(turn) + " ÷ " + String(+(1 + rr / 100).toFixed(4)), out],
         ["Input tax credit", T.money(buy) + " of purchases × " + G.pc(br), itcNeg],
         ["Net payable, regular scheme", "Output tax less credit, not below nil", net]];
-      var html = "<h4>What you give up under composition</h4>" + G.ul([
+      var html = "<h3 class=\"gstb-h\">What you give up under composition</h3>" + G.ul([
         "No input tax credit on purchases.", "You can’t charge GST on your invoices: you issue a bill of supply, so your business customers get no credit.",
         "No inter-state sales of goods, and generally no selling through e-commerce operators.",
         "Returns: CMP-08 each quarter (payment) and GSTR-4 once a year, instead of monthly or quarterly GSTR-1 and GSTR-3B."]);

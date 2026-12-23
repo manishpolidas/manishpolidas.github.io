@@ -246,6 +246,9 @@ def bulk(ui):
 BRIEF_CSS = """
 .pt-brief{background:#fff;color:#111;border:1px solid var(--rule);border-radius:10px;padding:22px 26px;font-size:15px;line-height:1.5;max-width:860px;margin:0 auto}
 .pt-brief h2{font-size:1.25rem;margin:0 0 4px;color:#111}
+/* the brief is always black on white: beat the looks' result-heading and dark-mode focus colours */
+.pt-brief h2,.pt-brief h3{color:#111!important}
+.pt-brief :focus-visible{outline-color:#111!important}
 .pt-brief h3{font-size:1.02rem;margin:18px 0 6px;color:#111;border-bottom:2px solid #d9dde2;padding-bottom:3px;break-after:avoid}
 .pt-brief p,.pt-brief li{color:#111}
 .pt-brief .pt-k{color:#555;font-size:.9rem;margin:0 0 10px}

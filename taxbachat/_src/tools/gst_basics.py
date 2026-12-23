@@ -35,6 +35,10 @@ RATES = [("18", "18% (most goods and services)"), ("5", "5%"), ("40", "40% (sin 
          ("0", "0% (nil rated)"), ("12", "12% (invoices before 22 Sep 2025)"), ("28", "28% (invoices before 22 Sep 2025)")]
 
 
+# Sub-headings inside a result sit under its h2 ("Your GST"), so they are h3 (no skipped level), at the h4 size they had.
+GSTB_CSS = ".gstb-h{font-size:1em;margin:1.2em 0 .4em}"
+
+
 def tools(ui):
     E, fld, seg, sel, chk, fs, opt = ui.E, ui.fld, ui.seg, ui.sel, ui.chk, ui.fs, ui.opt
     states = [("", "Pick your state")] + sorted(ui.C.STATES.items(), key=lambda x: x[1])
@@ -70,7 +74,7 @@ def tools(ui):
         h1="GST calculator",
         lede="Work out the GST on a bill, or find the price before GST from a price that already includes it. "
              "Rates are those in force since 22 September 2025. " + notgst,
-        form=c_form, script="t/gstb-calc.js", scripts=("t/gstb-lib.js",),
+        form=c_form, script="t/gstb-calc.js", scripts=("t/gstb-lib.js",), css=GSTB_CSS,
         example={"mode": "add", "supply": "intra", "name_1": "Laptop", "amt_1": "50000", "rate_1": "18",
                  "name_2": "Packaged snacks", "amt_2": "2000", "rate_2": "5"},
         data=data, layout="stack", out_title="Your GST",
@@ -138,7 +142,7 @@ def tools(ui):
         keywords=["gst registration", "threshold", "40 lakh", "20 lakh", "e-commerce", "voluntary", "gstin", "reverse charge", "casual"],
         h1="Do I need GST registration?",
         lede="Answer a few questions and see whether you must register, the limit that applies to you and why. " + notgst,
-        form=r_form, script="t/gstb-reg.js", scripts=("t/gstb-lib.js",),
+        form=r_form, script="t/gstb-reg.js", scripts=("t/gstb-lib.js",), css=GSTB_CSS,
         example={"biz": "goods", "state": "MH", "turn": "3500000", "inter": False},
         data=data, layout="stack", out_title="Registration check",
         empty="Enter your turnover to check.",
@@ -202,7 +206,7 @@ def tools(ui):
         h1="GST composition scheme calculator",
         lede="Check whether you can opt for the composition scheme and compare its tax with the regular scheme "
              "(output tax less input credit) for your own numbers. " + notgst,
-        form=m_form, script="t/gstb-comp.js", scripts=("t/gstb-lib.js",),
+        form=m_form, script="t/gstb-comp.js", scripts=("t/gstb-lib.js",), css=GSTB_CSS,
         example={"type": "trader", "turn": "8000000", "buy": "5000000", "rate": "18", "brate": "18", "pass": "incl"},
         data=data, layout="stack", out_title="Composition or regular",
         empty="Enter your sales to compare.",

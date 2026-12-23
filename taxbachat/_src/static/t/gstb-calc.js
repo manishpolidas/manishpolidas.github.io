@@ -45,7 +45,7 @@
       var rates = Object.keys(byRate).map(Number).sort(function (a, b) { return a - b; });
       var html = "";
       if (rates.length > 1) {
-        html = "<h4>By rate, the way GST returns ask for it</h4>" + T.table({
+        html = "<h3 class=\"gstb-h\">By rate, the way GST returns ask for it</h3>" + T.table({
           head: inter ? ["Rate", "Taxable value", "IGST"] : ["Rate", "Taxable value", "CGST", "SGST"],
           rows: rates.map(function (r) {
             var b = byRate[r];

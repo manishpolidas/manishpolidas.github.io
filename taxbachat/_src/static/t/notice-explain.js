@@ -33,16 +33,16 @@
       var sec = both && n.new !== n.old ? n.old + " (1961 Act), now " + n.new + " (2025 Act)" : n.old;
       var html = '<div class="notice-card">' +
         '<p><span class="notice-lvl ' + LV[n.level][1] + '">' + LV[n.level][0] + "</span> " + n.why + "</p>" +
-        "<h4>What it means</h4><p>" + n.what + "</p>" +
-        "<h4>Deadline</h4><p>" + n.deadline + "</p>" +
-        "<h4>What to do on the e-filing portal</h4>" + ol(n.steps) +
-        "<h4>Keep ready</h4>" + ul(n.docs) +
-        "<h4>When to get a chartered accountant</h4><p>" + n.ca + "</p>" +
-        "<h4>If you ignore it</h4><p>" + n.ignore + "</p>";
+        "<h3>What it means</h3><p>" + n.what + "</p>" +
+        "<h3>Deadline</h3><p>" + n.deadline + "</p>" +
+        "<h3>What to do on the e-filing portal</h3>" + ol(n.steps) +
+        "<h3>Keep ready</h3>" + ul(n.docs) +
+        "<h3>When to get a chartered accountant</h3><p>" + n.ca + "</p>" +
+        "<h3>If you ignore it</h3><p>" + n.ignore + "</p>";
       var links = (n.tools || []).map(function (t) { return '<a href="../' + t[0] + '/">' + t[1] + "</a>"; })
         .concat((n.brk || []).map(function (b) { return '<a href="../' + b + '/">Related tax break</a>'; }));
-      if (links.length) html += "<h4>Related</h4><p>" + links.join(" · ") + "</p>";
-      html += '<h4>Is it genuine?</h4><p>Check the Document Identification Number on the notice using Authenticate notice/order issued by ITD on the <a href="https://www.incometax.gov.in/iec/foportal/" rel="noopener">e-filing portal</a>. Never pay through a link in a message.</p></div>';
+      if (links.length) html += "<h3>Related</h3><p>" + links.join(" · ") + "</p>";
+      html += '<h3>Is it genuine?</h3><p>Check the Document Identification Number on the notice using Authenticate notice/order issued by ITD on the <a href="https://www.incometax.gov.in/iec/foportal/" rel="noopener">e-filing portal</a>. Never pay through a link in a message.</p></div>';
       var more = f.others.length ? ["Other possible matches: " + f.others.map(function (o) { return TB.esc(o.name); }).join("; ") + ". Pick one above to see it."] : [];
       return {
         verdict: "<em>" + n.name + "</em>",

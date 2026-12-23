@@ -8,6 +8,7 @@ Parts, one after another (each tests/all.py run rebuilds the site, so nothing ru
   2. full suite    tests/all.py (full) at today's real date. This includes tests/golive_sweep.js (every page at 320,
                    375 and 768px: sideways scroll, unwrapped wide tables, 24px tap targets, errors, outside requests;
                    6 to 18 minutes alone), which tests/all.py --fast leaves out.
+                   It also includes tests/a11y_all.js (WCAG checks on every page, several minutes; not in the fast runs).
   3-5. fast suite  tests/all.py --fast --date 2027-01-01, 2027-03-16, 2027-04-01 (the days after the year's switches).
 Every tests/all.py run is given --retry: a failed browser/node test is run once more alone before it counts as a
 failure, and the summary says which tests were retried. The last build is at today's date, as the site ships."""

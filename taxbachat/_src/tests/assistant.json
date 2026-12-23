@@ -1669,6 +1669,58 @@
   {
    "name": "Round 61: plain “loan interest” still reads as home-loan interest",
    "eval": "(function(){var r=TB.ask.answer('salary 15 lakh and loan interest 2 lakh, how much tax?');return r.nums.homeint===200000&&!r.nums.eduint?true:'homeint '+r.nums.homeint+' eduint '+r.nums.eduint})()"
+  },
+  {
+   "name": "Round-62 breaks: tenant paid arrears after the sale → rent-arrears-later",
+   "eval": "A(\"My old tenant paid rent arrears after I sold the flat. Is it taxed?\",{\"intent\": \"qa\", \"qa\": \"rent-arrears-later\", \"br\": [\"arrears-and-unrealised-rent\"]})"
+  },
+  {
+   "name": "Round-62 breaks: unpaid rent recovered after sale → rent-arrears-later",
+   "eval": "A(\"unpaid rent recovered after sale\",{\"intent\": \"qa\", \"qa\": \"rent-arrears-later\"})"
+  },
+  {
+   "name": "Round-62 breaks: section 25a → rent-arrears-later",
+   "eval": "A(\"section 25a\",{\"intent\": \"qa\", \"qa\": \"rent-arrears-later\"})"
+  },
+  {
+   "name": "Round-62 breaks: Regression: rent arrears tax still goes to the rental answer",
+   "eval": "A(\"rent arrears tax\",{\"intent\": \"qa\", \"qa\": \"rental\", \"br\": [\"arrears-and-unrealised-rent\"]})"
+  },
+  {
+   "name": "Round-62 breaks: foreign national on a short visit → short-stay-foreign",
+   "eval": "A(\"I am a foreign national working in India for a few weeks for my foreign employer. Is my pay taxed in India?\",{\"intent\": \"qa\", \"qa\": \"short-stay-foreign\", \"br\": [\"short-stay-foreign-employees\"]})"
+  },
+  {
+   "name": "Round-62 breaks: expat short stay india tax → short-stay-foreign",
+   "eval": "A(\"expat short stay india tax\",{\"intent\": \"qa\", \"qa\": \"short-stay-foreign\"})"
+  },
+  {
+   "name": "Round-62 breaks: foreigner working in india less than 90 days → short-stay-foreign",
+   "eval": "A(\"foreigner working in india less than 90 days\",{\"intent\": \"qa\", \"qa\": \"short-stay-foreign\"})"
+  },
+  {
+   "name": "Round-62 breaks: Regression: merchant navy tax still goes to seafarer-days",
+   "eval": "A(\"merchant navy tax\",{\"intent\": \"qa\", \"qa\": \"seafarer-days\"})"
+  },
+  {
+   "name": "Round-62 breaks: soldier killed on duty family pension → armed-forces-family-pension",
+   "eval": "A(\"Is the family pension of a soldier killed on duty taxable?\",{\"intent\": \"qa\", \"qa\": \"armed-forces-family-pension\", \"br\": [\"family-pension-for-armed-forces-killed-on-duty\"]})"
+  },
+  {
+   "name": "Round-62 breaks: army widow pension taxable → armed-forces-family-pension",
+   "eval": "A(\"army widow pension taxable\",{\"intent\": \"qa\", \"qa\": \"armed-forces-family-pension\"})"
+  },
+  {
+   "name": "Round-62 breaks: martyr family pension tax → armed-forces-family-pension",
+   "eval": "A(\"martyr family pension tax\",{\"intent\": \"qa\", \"qa\": \"armed-forces-family-pension\"})"
+  },
+  {
+   "name": "Round-62 breaks: Regression: gallantry award pension tax still goes to tax-free-receipts",
+   "eval": "A(\"gallantry award pension tax\",{\"intent\": \"qa\", \"qa\": \"tax-free-receipts\"})"
+  },
+  {
+   "name": "Each curated answer shows the day it was last checked, small under the answer (tools/assistant.py CHECKED, or the answer's own ck)",
+   "eval": "(function(){sessionStorage.clear();var i=document.getElementById('ask-q');i.value='what is section 80c';document.getElementById('ask-form').dispatchEvent(new Event('submit',{cancelable:true,bubbles:true}));var ps=document.querySelectorAll('#ask-log .ask-src');var p=ps[ps.length-1];if(!p)return 'no source line';var ck=TB.ask.data.ck;if(!/^\\d{1,2} [A-Z][a-z]+ 20\\d\\d$/.test(ck||''))return 'page ck '+ck;return p.textContent.indexOf('checked '+ck)>=0?true:'source line: '+p.textContent})()"
   }
  ]
 }

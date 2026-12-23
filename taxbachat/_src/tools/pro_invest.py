@@ -51,7 +51,7 @@ def tools(ui):
              + fld("homeInt", "Home-loan interest a year: your share", "Home you live in", "0", p="home")
              + fld("homePrin", "Home-loan principal a year: your share", "Uses 80C room", "0", p="prin")
              + fld("rent", "Rent paid a year", "", "0", p="rent")
-             + seg("city", "City", [("metro", "8 big cities"), ("other", "Elsewhere")], p="city"))
+             + seg("city", "City", [("metro", "8 big cities"), ("other", "Elsewhere")], "Big 8: Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune, Ahmedabad", p="city"))
         + fs("You",
              fld("age", "Your age", "Years; NPS is locked until 60", "35", p="age")
              + seg("regime", "Regime you use now", [("best", "Cheaper"), ("new", "New"), ("old", "Old")], p="regime")

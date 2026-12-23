@@ -627,7 +627,7 @@ B = [
         ],
         need=["Policy documents showing premium and sum assured"],
         watch=[
-            "The death benefit is always tax-free.",
+            "The death benefit is tax-free whatever the premium; only a keyman policy, held by a business on an employee's life, is left out.",
             "Stop paying before two years of premiums are in, and the old-regime deductions you took on it are added back to your income.",
         ],
     ),
@@ -646,11 +646,11 @@ B = [
         steps=[
             ("Check each policy's premium", "It must be no more than 10% of the sum assured; older policies have other limits."),
             ("Add up premiums on policies from April 2023", "Over ₹5 lakh a year in total, maturity money on the policies above the limit is taxed as income."),
-            ("Expect TDS on a taxable payout", "The insurer deducts 2% TDS on the income part, if the payout is ₹1 lakh or more."),
+            ("Expect TDS on a taxable payout", "The insurer deducts 2% TDS on the income part if what it pays you in the year is more than ₹1 lakh (section 393(1), Sl. No. 8(i))."),
         ],
         need=["Policy documents and premium receipts"],
         watch=[
-            "The death benefit is tax-free in every case.",
+            "The death benefit is tax-free whatever the premium; only a keyman policy, held by a business on an employee's life, is left out.",
             "Stop paying before two years of premiums are in, and the old-regime deductions you took on it are added back to your income.",
         ],
     ),

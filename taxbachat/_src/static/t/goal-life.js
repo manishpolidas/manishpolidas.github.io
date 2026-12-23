@@ -10,7 +10,8 @@
   var ERA = {
     old: { text: "before 1 April 2003", pct: null },
     e1: { text: "from 1 April 2003 to 31 March 2012", pct: 0.2 },
-    e2: { text: "from 1 April 2012 to 31 January 2021", pct: 0.1 },
+    e2a: { text: "from 1 April 2012 to 31 March 2013", pct: 0.1, noSpecial: true },
+    e2: { text: "from 1 April 2013 to 31 January 2021", pct: 0.1 },
     e3: { text: "from 1 February 2021 to 31 March 2023", pct: 0.1 },
     e4: { text: "on or after 1 April 2023", pct: 0.1 }
   };
@@ -27,8 +28,9 @@
     if (pct == null) {
       res.why.push("Policies issued before 1 April 2003 have no premium-to-sum-assured test, so this part passes.");
     } else {
-      // A person with a disability or specified illness gets 15% on policies issued from 1 April 2013 (we apply it to the 2012 to 2021 and later eras).
-      if (dis && era !== "e1") pct = 0.15;
+      // A person with a disability or specified illness gets 15% on policies issued from 1 April 2013 (Schedule II, Sl. No. 2,
+      // rows 3 to 5); policies from 1 April 2003 to 31 March 2013 have no such rule (until 23 Dec 2026 the 2012-13 ones got it here).
+      if (dis && era !== "e1" && !ERA[era].noSpecial) pct = 0.15;
       res.pct = pct; res.limit = sa * pct;
       var ok = prem <= res.limit + 1e-6;
       res.testOk = ok;

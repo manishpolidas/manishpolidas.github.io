@@ -161,7 +161,9 @@ TOOLS.md has the dict, the form helpers and the script; this is the checklist of
    otherwise. Shared files are edited only inside a marked block (see "Ask blocks").
 7. Ask: add at least one `Q(...)` in `tools/assistant.py` whose `tl` lists the new slug, in an Ask block (below).
    `tests/ask_crosscheck.js` checks Ask's figures against the calculators, `tests/ask_break_audit.js` that each break
-   is found by the questions people type.
+   is found by the questions people type. An answer that cites a 1961 section gives its 2025 number too, "section 123
+   (old 80C)" (`tests/ask_citations.js`). Each answer shows the day it was last checked: `CHECKED` in
+   `tools/assistant.py`, or `ck="YYYY-MM-DD"` on an answer checked on another day.
 8. Hindi page (optional): `PAGE` and the page's own E, W, P in `tools/i18n/hi/calc/<slug>.py`, the slug added to
    `SLUGS` and `P_ORDER` in `tools/i18n/hi/__init__.py`, input sets in `tests/hindi.js` (the figures must match the
    English page). The page is published only if its coverage is at least the gate (see "How to add a language").

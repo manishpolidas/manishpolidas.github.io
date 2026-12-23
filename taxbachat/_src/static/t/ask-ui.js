@@ -77,9 +77,11 @@
       '<ul class="ask-assume bullets">' + t.assume.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
   }
   function srcLine(q) {
-    if (!q.s || !q.s.length) return "";
+    // the day this answer was last checked: its own ck, else the page's (tools/assistant.py CHECKED)
+    var ck = esc(q.ck || A.data.ck || A.data.updated);
+    if (!q.s || !q.s.length) return '<p class="ask-src">Checked ' + ck + ".</p>";
     return '<p class="ask-src">Source: ' + q.s.map(function (s) { return '<a href="' + esc(s[1]) + '" rel="noopener">' + esc(s[0]) + "</a>"; }).join("; ") +
-      ". Figures are for tax year " + esc(A.data.year) + ", checked " + esc(A.data.updated) + ".</p>";
+      ". Figures are for tax year " + esc(A.data.year) + ", checked " + ck + ".</p>";
   }
 
   function render(res) {

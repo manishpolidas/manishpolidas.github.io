@@ -1669,6 +1669,10 @@
   {
    "name": "Round 61: plain “loan interest” still reads as home-loan interest",
    "eval": "(function(){var r=TB.ask.answer('salary 15 lakh and loan interest 2 lakh, how much tax?');return r.nums.homeint===200000&&!r.nums.eduint?true:'homeint '+r.nums.homeint+' eduint '+r.nums.eduint})()"
+  },
+  {
+   "name": "Each curated answer shows the day it was last checked, small under the answer (tools/assistant.py CHECKED, or the answer's own ck)",
+   "eval": "(function(){sessionStorage.clear();var i=document.getElementById('ask-q');i.value='what is section 80c';document.getElementById('ask-form').dispatchEvent(new Event('submit',{cancelable:true,bubbles:true}));var ps=document.querySelectorAll('#ask-log .ask-src');var p=ps[ps.length-1];if(!p)return 'no source line';var ck=TB.ask.data.ck;if(!/^\\d{1,2} [A-Z][a-z]+ 20\\d\\d$/.test(ck||''))return 'page ck '+ck;return p.textContent.indexOf('checked '+ck)>=0?true:'source line: '+p.textContent})()"
   }
  ]
 }

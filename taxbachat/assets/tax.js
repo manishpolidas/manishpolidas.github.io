@@ -291,5 +291,21 @@
     stdFor: function (y) { return YEARS[chosen(y)].std; }, reliefEnd: reliefEnd, num: num, parse: parse, SPECIAL: SPECIAL.map(function (s) { return { key: s[0], rate: s[1], label: s[5] }; }),
     L: LIM // limits for 2026-27 that many tools share (above)
   };
+  // BEGIN round-60 business-structure: tax rates for a firm (or LLP) and a domestic company, tax year 2026-27.
+  // Finance Act, 2026 (Gazette, 30 March 2026), First Schedule, Part I-B: Paragraph C (pp. 112-113) "In the case of
+  // every firm ... On the whole of the total income 30%"; Paragraph E (p. 113) domestic company "25% of the total
+  // income" where "total turnover or the gross receipt in the tax year 2024-25 does not exceed ₹ 400 crores", else 30%;
+  // Paragraph F, Table 1 (p. 115) surcharge: Sl. 4 firm 12% over ₹1 crore; Sl. 5 domestic company 7% over ₹1 crore,
+  // 12% over ₹10 crore; Table 2 (pp. 115-116) marginal relief at those lines. Section 3(4)(b), Table Sl. No. 9 (p. 18):
+  // a domestic company taxed under section 200 or 201 of the 2025 Act pays a flat 10% surcharge. Section 200 of the
+  // Income-tax Act, 2025 (p. 224): "the rate of 22%, at the option of a person being a domestic company" (old 115BAA).
+  // Section 3(15) (p. 39): 4% Health and Education Cess on tax and surcharge (TB.tax.L.cess).
+  // sur: [[income over, rate], ...]; marginal relief applies at each line. Read by static/t/biz-structure.js.
+  TB.tax.ENTITY = {
+    firm: { rate: 0.30, sur: [[1e7, 0.12]] },
+    company: { rate: 0.25, rateBig: 0.30, bigTurnover: 4e9, sur: [[1e7, 0.07], [1e8, 0.12]] },
+    company200: { rate: 0.22, sur: [[0, 0.10]] }
+  };
+  // END round-60 business-structure
   TB.totalTax = total;
 })();

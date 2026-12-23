@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 192,
+ "count": 193,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -4253,6 +4253,34 @@
     "q": "16"
    },
    "empty": "Type a form number to see its old or new pair. The full list is below."
+  },
+  {
+   "slug": "business-structure-tax-comparison",
+   "name": "Sole proprietor, firm or company: tax compared",
+   "group": "business",
+   "blurb": "For the same business profit, the tax as a sole proprietor, a partnership firm or LLP, and a small private company, with what the owners pay when they take the money.",
+   "url": "https://manishpolidas.github.io/taxbachat/business-structure-tax-comparison/",
+   "keywords": [
+    "sole proprietor vs company",
+    "llp vs private limited",
+    "partnership vs company tax",
+    "which business structure",
+    "private limited company tax",
+    "section 200",
+    "115baa",
+    "22%",
+    "firm tax 30%",
+    "director salary vs dividend",
+    "proprietorship or llp",
+    "business structure",
+    "company or llp",
+    "pvt ltd tax saving"
+   ],
+   "example": {
+    "pr": "3000000",
+    "own": "2"
+   },
+   "empty": "Enter your numbers to see the result."
   },
   {
    "slug": "business-capex-tax-calculator",

@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 194,
+ "count": 196,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -1220,6 +1220,39 @@
    "empty": "Do the steps below to build your report."
   },
   {
+   "slug": "sip-calculator",
+   "name": "SIP calculator with step-up and tax",
+   "group": "invest",
+   "blurb": "What a monthly SIP could grow to at a return you assume, with a yearly step-up, year by year, and what is left after tax if you redeem it all.",
+   "url": "https://manishpolidas.github.io/taxbachat/sip-calculator/",
+   "keywords": [
+    "sip",
+    "sip calculator",
+    "step up sip",
+    "step-up sip",
+    "systematic investment plan",
+    "mutual fund sip",
+    "sip returns",
+    "sip maturity",
+    "sip after tax",
+    "inflation",
+    "monthly investment",
+    "corpus"
+   ],
+   "example": {
+    "amt": "10000",
+    "su": "0",
+    "ret": "12",
+    "yrs": "10",
+    "ty": "eq",
+    "inc": "2000000",
+    "regime": "new",
+    "infl": "6",
+    "sd": "2027-01-01"
+   },
+   "empty": "Enter the monthly amount, the return you assume and the years to see the result."
+  },
+  {
    "slug": "sip-capital-gains-calculator",
    "name": "SIP capital gains calculator",
    "group": "invest",
@@ -1327,6 +1360,36 @@
     "c_ten": "60",
     "c_pf": "5000",
     "c_disc": "40000"
+   },
+   "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "home-loan-eligibility-calculator",
+   "name": "Home loan eligibility calculator",
+   "group": "money",
+   "blurb": "How big a home loan your income and your own money support, the EMI, and the most you could pay for a home.",
+   "url": "https://manishpolidas.github.io/taxbachat/home-loan-eligibility-calculator/",
+   "keywords": [
+    "home loan eligibility",
+    "housing loan eligibility",
+    "how much home loan can i get",
+    "foir",
+    "emi to income",
+    "loan to value",
+    "ltv",
+    "down payment",
+    "co applicant",
+    "property price",
+    "home loan kitna milega"
+   ],
+   "example": {
+    "inc": "100000",
+    "emis": "10000",
+    "foir": "50",
+    "rate": "8.5",
+    "ten": "20",
+    "dp": "1500000",
+    "ltv": "80"
    },
    "empty": "Enter your numbers to see the result."
   },

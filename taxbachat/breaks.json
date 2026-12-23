@@ -4,7 +4,7 @@
  "law": "Income-tax Act, 2025",
  "updated": "2026-12-07",
  "note": "Information, not advice. Figures are at the 30% slab plus 4% cess before surcharge unless rate says otherwise. Many breaks share a cap, so never add them up.",
- "count": 219,
+ "count": 224,
  "breaks": [
   {
    "slug": "section-54-new-house",
@@ -7666,6 +7666,88 @@
    "markdown": "https://manishpolidas.github.io/taxbachat/chit-fund-gain-reporting.md"
   },
   {
+   "slug": "expenses-against-interest-and-dividend-income",
+   "name": "Expenses you can deduct from interest and dividend income",
+   "summary": "Interest you earn can be reduced by costs spent only to earn it, such as a fee to collect interest on bonds. From 2026-27 nothing comes off dividends or mutual fund income, not even interest on a loan to buy the shares or units, once allowed up to 20% of the dividend.",
+   "intro": "Interest you earn can be reduced by costs spent only to earn it, such as a fee to collect interest on bonds. From 2026-27 nothing comes off dividends or mutual fund income, not even interest on a loan to buy the shares or units, once allowed up to 20% of the dividend.",
+   "topic": "Investing",
+   "kind": "Deduction",
+   "done_by": "You",
+   "regime": "both",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": 0.312,
+   "deadline": {
+    "label": "31 July 2027",
+    "date": "2027-07-31"
+   },
+   "for": [
+    "Investor",
+    "Senior citizen"
+   ],
+   "law": {
+    "income_tax_act_1961": "57(i), 57(iii), 58(1)(a)",
+    "income_tax_act_2025": "93(1)(a), 93(1)(e), 93(2), 94(1)",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was sections 57(i), 57(iii) and 58(1)(a). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 93(1)(a), 93(1)(e), 93(2) and 94(1)."
+   },
+   "source": {
+    "name": "Income Tax Department",
+    "url": "https://incometaxindia.gov.in/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025: section 93 (deductions), section 94 (amounts not deductible) and section 202(2) (new regime) (Gazette pages 141 to 142 and 227)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    },
+    {
+     "name": "Finance Act, 2026, section 44: substitutes section 93(1)(a) and section 93(2) of the Income-tax Act, 2025, from 1 April 2026 (Gazette of India, 30 March 2026)",
+     "url": "https://egazette.gov.in/WriteReadData/2026/271439.pdf"
+    },
+    {
+     "name": "Finance Bill, 2026: notes on clauses, clause 36 (no deduction against dividend and mutual fund income, from tax year 2026-27)",
+     "url": "https://www.indiabudget.gov.in/doc/Finance_Bill.pdf"
+    }
+   ],
+   "checked": "2026-12-23",
+   "changed_for_2026_27": "The Finance Act, 2026 took away the deduction for interest against dividends and mutual fund income (it was capped at 20% of that income), and a collection fee is now deductible only from interest on securities, not from dividends.",
+   "status": "open",
+   "steps": [
+    {
+     "title": "Sort your income from other sources",
+     "detail": "Interest on deposits, bonds and debentures, dividends, and income from mutual fund units are all taxed under this head. What you can take off depends on which it is."
+    },
+    {
+     "title": "Interest on securities: a collection fee",
+     "detail": "A reasonable commission or fee paid to a bank or anyone else to collect interest on securities for you comes off that interest (section 93(1)(a))."
+    },
+    {
+     "title": "Other interest: costs spent only to earn it",
+     "detail": "Any other spending, not of a capital nature, laid out wholly and exclusively to earn the income can be deducted (section 93(1)(e)). Keep proof that the money went to earning that income; whether interest on a loan used to make a deposit qualifies depends on the facts, so ask a CA before you claim it."
+    },
+    {
+     "title": "Dividends and mutual fund income: nothing",
+     "detail": "From tax year 2026-27 no deduction of any kind is allowed against dividends or income from units of a mutual fund (section 93(2), as substituted by the Finance Act, 2026). Report the full amount."
+    },
+    {
+     "title": "Claim it in your return",
+     "detail": "Show the income and any allowed deduction in the income from other sources schedule of your return. The same rules apply in the old and the new regime: section 202(2) doesn’t take them away."
+    }
+   ],
+   "need": [
+    "Bank, bond and fund statements for the year, and your AIS",
+    "Bills or bank entries for any fee or cost you deduct, showing it was for earning that income"
+   ],
+   "watch_out": [
+    "Personal expenses are never deductible from this income (section 94(1)(a)).",
+    "Interest paid outside India on which tax was not deducted is not deductible either (section 94(1)(b)).",
+    "Up to tax year 2025-26, interest on a loan to buy shares or units could come off dividends, up to 20% of the dividend; that ended on 1 April 2026.",
+    "A family pension has its own deduction under the same section: see the family pension guide."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/expenses-against-interest-and-dividend-income/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/expenses-against-interest-and-dividend-income.md"
+  },
+  {
    "slug": "tax-free-bonds",
    "name": "Tax-free bonds from public-sector companies",
    "summary": "Interest on tax-free bonds from public-sector companies such as NHAI, REC, PFC and IRFC, mostly issued between 2011 and 2016, is fully tax-free in both regimes, even when you buy them on the stock exchange. Gains on selling them are taxed.",
@@ -8126,6 +8208,153 @@
    ],
    "url": "https://manishpolidas.github.io/taxbachat/compulsory-acquisition-of-farmland/",
    "markdown": "https://manishpolidas.github.io/taxbachat/compulsory-acquisition-of-farmland.md"
+  },
+  {
+   "slug": "reinvest-after-compulsory-acquisition",
+   "name": "House or land taken by the government: the time to reinvest starts when the compensation arrives",
+   "summary": "If your house or land is compulsorily acquired under a law and the compensation isn’t paid on the date of transfer, the time you have to buy a new house or farmland, buy 54EC bonds or use a Capital Gains Account counts from the day you receive the compensation.",
+   "intro": "If your house or land is compulsorily acquired under a law and the compensation isn’t paid on the date of transfer, the time you have to buy a new house or farmland, buy 54EC bonds or use a Capital Gains Account counts from the day you receive the compensation.",
+   "topic": "Selling property",
+   "kind": "Timing",
+   "done_by": "You",
+   "regime": "both",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": 0.312,
+   "deadline": {
+    "label": "Sale or exit",
+    "date": null
+   },
+   "for": [
+    "Home loan",
+    "Farmer",
+    "Landlord",
+    "Investor"
+   ],
+   "law": {
+    "income_tax_act_1961": "54H",
+    "income_tax_act_2025": "89",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 54H. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 89."
+   },
+   "source": {
+    "name": "Income Tax Department",
+    "url": "https://incometaxindia.gov.in/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025: section 89, extension of time for acquiring the new asset or depositing or investing the gain (Gazette page 134); and section 67(12), the year compensation and enhanced compensation are taxed (Gazette page 107)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    }
+   ],
+   "checked": "2026-12-23",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Check how the asset was taken",
+     "detail": "The transfer must be a compulsory acquisition under a law, and the compensation awarded must not have been received on the date of transfer."
+    },
+    {
+     "title": "Note the day the money arrives",
+     "detail": "Keep the receipt or bank entry for the day you actually got the compensation; that is when your time starts."
+    },
+    {
+     "title": "Reinvest within the usual period, counted from that day",
+     "detail": "Buy or build a house (section 82, the old 54), buy agricultural land (section 83, the old 54B), buy 54EC bonds within 6 months (section 85) or put the proceeds into a house (section 86, the old 54F), each within its own period."
+    },
+    {
+     "title": "Deposit what’s unspent",
+     "detail": "The Act counts the period for a Capital Gains Account Scheme deposit from that day too; show the deposit with your return."
+    }
+   ],
+   "need": [
+    "The acquisition award or notice",
+    "Proof of the date the compensation was received",
+    "Purchase deed, bond allotment or deposit receipt for the reinvestment"
+   ],
+   "watch_out": [
+    "Only the start of the clock moves. Every other condition and cap of the exemption you use still applies.",
+    "The gain itself is taxed in the year the compensation, or part of it, is first received; a later increase ordered by a court or tribunal is taxed in the year you receive it, with a cost of nil.",
+    "Urban farmland that you or your parents farmed for 2 years before the acquisition may need no reinvestment at all: its compensation can be exempt.",
+    "Interest on late or enhanced compensation isn’t part of the gain; it is taxed separately as other income."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/reinvest-after-compulsory-acquisition/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/reinvest-after-compulsory-acquisition.md"
+  },
+  {
+   "slug": "interest-on-enhanced-compensation",
+   "name": "Interest on delayed or enhanced compensation: taxed when received, half of it deducted",
+   "summary": "Interest you get on compensation, or on enhanced compensation, for property acquired under a law is taxed in the year you receive it, even if it built up over many years, and half of it comes off as a deduction.",
+   "intro": "Interest you get on compensation, or on enhanced compensation, for property acquired under a law is taxed in the year you receive it, even if it built up over many years, and half of it comes off as a deduction.",
+   "topic": "Selling property",
+   "kind": "Deduction",
+   "done_by": "You",
+   "regime": "both",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": 0.312,
+   "deadline": null,
+   "for": [
+    "Farmer",
+    "Home loan",
+    "Landlord",
+    "Investor"
+   ],
+   "law": {
+    "income_tax_act_1961": "56(2)(viii), 57(iv), 145B(1)",
+    "income_tax_act_2025": "278(1), 92(2)(i), 93(1)(f)",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was sections 56(2)(viii), 57(iv) and 145B(1). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 278(1), 92(2)(i) and 93(1)(f)."
+   },
+   "source": {
+    "name": "Income Tax Department",
+    "url": "https://incometaxindia.gov.in/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025: section 278(1), interest on compensation or enhanced compensation is income of the year it is received (Gazette page 315); section 92(2)(i), taxed as income from other sources (Gazette page 138); and section 93(1)(f), a deduction of 50% and no other (Gazette page 142)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    },
+    {
+     "name": "Finance Act, 2026, section 123: Schedule III serial 38C, income from an award or agreement under the 2013 land acquisition law (Gazette of India, 30 March 2026)",
+     "url": "https://egazette.gov.in/WriteReadData/2026/271439.pdf"
+    }
+   ],
+   "checked": "2026-12-23",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Separate the interest from the compensation",
+     "detail": "The award or the payment letter shows the compensation and the interest on it separately. The compensation is a capital gain; the interest is other income."
+    },
+    {
+     "title": "Tax it in the year you receive it",
+     "detail": "All of it counts in the year it is paid to you, even if it covers many earlier years. You don’t spread it back."
+    },
+    {
+     "title": "Take off half",
+     "detail": "Show it under income from other sources and deduct 50% of it. No other expense, such as a lawyer’s fee, comes off this interest."
+    },
+    {
+     "title": "Claim any TDS",
+     "detail": "If the payer deducted tax, check it in your AIS and claim it in your return."
+    }
+   ],
+   "need": [
+    "The award or court order, with the interest shown separately",
+    "The payment advice or bank entry showing when you received it",
+    "The TDS certificate or AIS entry, if tax was deducted"
+   ],
+   "watch_out": [
+    "From 2026-27, income in respect of an award or agreement under the 2013 land acquisition law is exempt for individuals and HUFs (Schedule III, serial 38C). Whether that covers interest on the award isn’t settled here; check before you pay tax on it.",
+    "Interest a Motor Accident Claims Tribunal awards is a different case: it is tax-free from 2026-27.",
+    "Whether a particular sum in an award is interest or part of the compensation has been argued in the courts. Go by how the award describes it, and take advice if the amount is large.",
+    "Works in both regimes: the 50% is part of working out the income, not a Chapter VIII deduction."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/interest-on-enhanced-compensation/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/interest-on-enhanced-compensation.md"
   },
   {
    "slug": "inherited-property",
@@ -8965,6 +9194,75 @@
    ],
    "url": "https://manishpolidas.github.io/taxbachat/business-donations-for-research/",
    "markdown": "https://manishpolidas.github.io/taxbachat/business-donations-for-research.md"
+  },
+  {
+   "slug": "home-used-for-your-own-business",
+   "name": "A house you use for your own business or profession isn’t taxed as house property",
+   "summary": "The part of a house you own and use yourself for a business or profession whose profits are taxed isn’t charged under house property, so no notional rent is taxed on it; its upkeep can go in your business accounts instead.",
+   "intro": "The part of a house you own and use yourself for a business or profession whose profits are taxed isn’t charged under house property, so no notional rent is taxed on it; its upkeep can go in your business accounts instead.",
+   "topic": "Working for yourself",
+   "kind": "Structure",
+   "done_by": "You",
+   "regime": "both",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": 0.312,
+   "deadline": null,
+   "for": [
+    "Self-employed",
+    "Home loan",
+    "Landlord"
+   ],
+   "law": {
+    "income_tax_act_1961": "22",
+    "income_tax_act_2025": "20(2)",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 22. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 20(2)."
+   },
+   "source": {
+    "name": "Income Tax Department",
+    "url": "https://incometaxindia.gov.in/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025: section 20(2), portions you occupy for your own business or profession (Gazette page 47); section 21(6) and (7), nil value for up to two houses you live in (Gazette page 47); section 28, premises used for the business (Gazette page 50); and section 33(3)(b), depreciation on a building partly used for it (Gazette page 56)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    }
+   ],
+   "checked": "2026-12-23",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Check the use",
+     "detail": "You occupy the house, or a part of it, for your own business or profession, and the profits of that business are taxed in your hands."
+    },
+    {
+     "title": "Leave that part out of house property",
+     "detail": "No annual value is worked out for it, so it isn’t taxed as let out even when you already have two other houses treated as self-occupied. There’s no 30% deduction or house-property interest claim for it either."
+    },
+    {
+     "title": "Put its costs in the business",
+     "detail": "If you keep books, municipal taxes, insurance and current repairs on the premises come off business income (section 28), and so does depreciation on the building."
+    },
+    {
+     "title": "Split a house used both ways",
+     "detail": "For a house you also live in, only a fair share by use counts for the business; the rest stays a self-occupied home."
+    }
+   ],
+   "need": [
+    "A note of which rooms or floors are used for the business, and how",
+    "Property tax, insurance and repair bills",
+    "The purchase deed, for depreciation"
+   ],
+   "watch_out": [
+    "Under presumptive tax (section 58, the old 44AD and 44ADA) the part used for business still isn’t house property, but its costs can’t be claimed separately.",
+    "Rent from letting the house to a company you own is rent, taxed as house property; this rule is for your own business only.",
+    "You can’t pay yourself rent for your own house and deduct it.",
+    "Don’t claim the same costs both as a business expense and under house property, or as HRA from a job."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/home-used-for-your-own-business/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/home-used-for-your-own-business.md"
   },
   {
    "slug": "presumptive-tax-for-professionals",
@@ -10272,6 +10570,82 @@
    ],
    "url": "https://manishpolidas.github.io/taxbachat/co-operative-society-deduction/",
    "markdown": "https://manishpolidas.github.io/taxbachat/co-operative-society-deduction.md"
+  },
+  {
+   "slug": "agricultural-extension-project",
+   "name": "A business deducts what it spends training farmers",
+   "summary": "A business that runs a project to train, educate and guide farmers, approved by the Ministry of Agriculture and Farmers Welfare and notified by the CBDT, deducts what it spends on the project, other than land and buildings, in the year it spends it, in the old regime.",
+   "intro": "Under section 35CCC (now section 47(1)(a)), a business that spends on an agricultural extension project, one for the training, education and guidance of farmers, deducts that spending, except the cost of land or buildings, in the year it is spent. The project needs the prior approval of the Ministry of Agriculture and Farmers Welfare and a CBDT notification, and is for projects expected to cost more than ₹25 lakh. It is not in the new regime.",
+   "topic": "Working for yourself",
+   "kind": "Deduction",
+   "done_by": "A CA",
+   "regime": "old",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": 0.312,
+   "deadline": null,
+   "for": [
+    "Self-employed",
+    "Farmer"
+   ],
+   "law": {
+    "income_tax_act_1961": "35CCC",
+    "income_tax_act_2025": "47(1)(a)",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was section 35CCC. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 47(1)(a)."
+   },
+   "source": {
+    "name": "Income-tax e-filing portal",
+    "url": "https://www.incometax.gov.in/iec/foportal/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025: section 47(1)(a) and (2), agricultural extension project (Gazette page 80); section 202(2)(a)(xi), not in the new regime (Gazette page 227); section 205(1)(d) (Gazette page 230)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    },
+    {
+     "name": "Income-tax Rules, 2026, rules 37 and 38: approval and conditions for agricultural extension projects, Forms No. 20 and 21 (PDF, e-filing portal)",
+     "url": "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf"
+    }
+   ],
+   "checked": "2026-12-23",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Check the project",
+     "detail": "It must be for the training, education and guidance of farmers, and the spending on it, leaving out land and buildings, must be expected to be more than ₹25,00,000 (rule 37)."
+    },
+    {
+     "title": "Get the Ministry’s approval first",
+     "detail": "The Ministry of Agriculture and Farmers Welfare must approve the project and the amount to be spent before you start."
+    },
+    {
+     "title": "Apply to the CBDT before you start",
+     "detail": "Send Form No. 20 to the Member (IT), CBDT, with the Ministry’s letter, a note on the project and the expected costs and finish date. A notification in Form No. 21 covers the project for up to three tax years, and can be renewed."
+    },
+    {
+     "title": "Keep separate, audited books",
+     "detail": "Keep the project’s accounts apart and have an accountant audit them. By the return due date, send the Commissioner the audited accounts, the amount claimed, a note on the project and a certificate from the Ministry that the project is genuine (rule 38)."
+    },
+    {
+     "title": "Claim it in an old-regime return",
+     "detail": "Deduct the year’s spending on the project, less what farmers paid you and anything reimbursed to you, as a business expense of that year."
+    }
+   ],
+   "need": [
+    "The Ministry of Agriculture and Farmers Welfare’s approval letter",
+    "The CBDT’s notification of the project (Form No. 21)",
+    "The project’s audited accounts and the Ministry’s certificate for the year"
+   ],
+   "watch_out": [
+    "Old regime only: section 202(2)(a)(xi) leaves it out of the new regime. A company or co-operative society that opts for one of the lower optional rates loses it too (section 205(1)(d)).",
+    "The same spending can’t be deducted again under any other section, in that year or any other (section 47(2)).",
+    "You can’t charge farmers more than the notification allows or take any other benefit from the project; if you do, the CBDT can cancel the notification.",
+    "We could not find a public list of projects the CBDT has notified under the new section; ask the CBDT or your CA whether yours is."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/agricultural-extension-project/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/agricultural-extension-project.md"
   },
   {
    "slug": "partner-salary-and-interest-from-a-firm",

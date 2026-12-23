@@ -22,12 +22,7 @@
   };
   V.defaults = function (k) { return V.TYPES[k] || V.TYPES.car; };
 
-  V.pv = function (emi, pct, n) {
-    if (!(emi > 0) || !(n > 0)) return 0;
-    var i = pct / 1200;
-    if (!i) return emi * n;
-    return (emi * (1 - Math.pow(1 + i, -n))) / i;
-  };
+  V.pv = L.pv;   // in loan-lib.js, shared with the home loan eligibility page
 
   // The yearly rate (% , monthly reducing balance) at which n EMIs of emi repay P.
   V.solveRate = function (P, emi, n) {

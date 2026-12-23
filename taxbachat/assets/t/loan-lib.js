@@ -6,6 +6,8 @@
    TB.loan.carPerkFree(salary)   true when a car from the employer isn't a taxable perk at that salary (₹4 lakh line)
    TB.loan.bizCar(o)             interest, depreciation and running costs on a car used for work, year by year
    TB.loan.chart(el, o)          a line chart drawn to fit el
+   TB.loan.pv(e, pct, n)         the loan an EMI of e repays over n months (inverse of emi)
+   TB.loan.foir(o)               the largest EMI and loan an EMI-to-income limit (FOIR) allows
    Pure functions apart from chart(); no storage, no requests. */
 (function () {
   var T = TB.T;
@@ -30,6 +32,23 @@
     var k = -Math.log(1 - (P * i) / e) / Math.log(1 + i);
     return Math.abs(k - Math.round(k)) < 1e-6 ? Math.round(k) : Math.ceil(k);
   };
+
+  // ---- BEGIN round-61 home-loan-eligibility (shared with the vehicle loan eligibility page)
+  // The loan an EMI of e repays over n months at pct a year: e × (1 − (1 + r)^−n) ÷ r. The inverse of L.emi.
+  L.pv = function (e, pct, n) {
+    if (!(e > 0) || !(n > 0)) return 0;
+    var i = pct / 1200;
+    if (!i) return e * n;
+    return (e * (1 - Math.pow(1 + i, -n))) / i;
+  };
+  // What income supports under a lender's EMI-to-income limit (FOIR, fixed obligations to income ratio):
+  //   o.inc (net monthly income counted), o.foir (% of it allowed for all EMIs), o.emis (EMIs already paid), o.pct, o.n
+  // Returns {room: inc × foir%, maxEmi: room less existing EMIs (not below 0), maxLoan: the loan that EMI repays}.
+  L.foir = function (o) {
+    var room = ((o.inc || 0) * (o.foir || 0)) / 100, maxEmi = Math.max(0, room - (o.emis || 0));
+    return { room: room, maxEmi: maxEmi, maxLoan: L.pv(maxEmi, o.pct, o.n) };
+  };
+  // ---- END round-61 home-loan-eligibility
 
   // A month-by-month schedule.
   //   o.P       the loan (or what is left of it today)

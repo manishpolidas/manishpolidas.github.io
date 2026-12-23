@@ -114,8 +114,9 @@ def _rows():
     a("lottery-comm", "Commission on lottery tickets", "lottery ticket commission 194g", "393(1) item 1(iii)", "194G", 0.02, 20000,
       "all", "2%", "Above ₹20,000 a year", S, "", 0.20)
     a("property", "Buying a house or land from a resident (not farmland)", "property purchase flat plot buyer 194ia sale deed",
-      "393(1) item 3(i)", "194IA", 0.01, 5000000, "all", "1%", "Price of ₹50 lakh or more", I,
-      "On the whole price, not just the part above ₹50 lakh. Buying from a non-resident is different: see the NRI property TDS calculator.", 0.20)
+      "393(1) item 3(i)", "194IA", 0.01, 5000000, "all", "1%", "Price or stamp duty value of ₹50 lakh or more", I,
+      "1% of the price or the stamp duty value, whichever is higher (Note 3 to item 3), on the whole amount, not just the part above ₹50 lakh. "
+      "Enter the higher of the two. Buying from a non-resident is different: see the NRI property TDS calculator.", 0.20)
     a("jda", "Payment under a joint development agreement (landowner)", "joint development agreement builder 194ic", "393(1) item 3(ii)",
       "194IC", 0.10, 0, "none", "10%", "No limit", S, "", 0.20)
     a("acq", "Compensation for compulsory acquisition of land", "compensation acquisition land 194la", "393(1) item 3(iii)", "194LA", 0.10,

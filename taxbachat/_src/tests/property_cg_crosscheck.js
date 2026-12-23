@@ -31,8 +31,8 @@
 //   - TDS: 1% of the price (or stamp duty value) for a resident seller (property-purchase-tds-calculator, and the
 //     property page's hint), the long-term / short-term rate with surcharge by the price and cess on the whole price
 //     for a non-resident seller (nri-property-tds-calculator). Neither is the seller's tax.
-//   - property-purchase-tds-calculator works TDS on the price by default, with a switch to the higher of price and stamp
-//     duty value and a hedge on the page; the property page's hint uses the higher. Compared with the switch on.
+//   - property-purchase-tds-calculator and the property page's hint both use the higher of price and stamp duty value
+//     (section 393(1) Table item 3(i) and Note 3; VERIFY row 54). The "basis" input sent below is no longer read.
 //   - nri-property-tds-calculator takes "gain the seller will reinvest" as one figure and applies no 54 / 54EC cap
 //     (the box covers both sections); compared only within the caps.
 //   - inflation-calculator compares the two options on the gain alone, before cess and with no other income (it says

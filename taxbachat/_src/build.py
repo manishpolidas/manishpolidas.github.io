@@ -1413,6 +1413,14 @@ GUIDE_NEXT = {"claim-a-tds-refund": ("refund-estimator/#waiting", "Filed already
 # ---- BEGIN round-60 capital-gains block
 GUIDE_NEXT["transfers-that-are-not-taxed"] = ("inherited-property/", "Selling property you inherited? How the cost and years carry over")
 # ---- END round-60 capital-gains block
+# ---- BEGIN round-61 farmer-producer (agricultural extension project, section 47(1)(a); no calculator works out the
+# deduction, so a Related tools line, and a link on to the co-operative society break for farmer groups)
+GUIDE_CALC_SKIP["agricultural-extension-project"] = "business: notified project; no calculator works out the deduction"
+GUIDE_RELATED["agricultural-extension-project"] = [
+    "agricultural-income-tax-calculator", "business-expense-calculator", "income-heads-finder"]
+GUIDE_NEXT["agricultural-extension-project"] = (
+    "co-operative-society-deduction/", "A farmers' co-operative? How a society deducts its farm, dairy and marketing profit")
+# ---- END round-61 farmer-producer
 
 
 def guide_calc(b):

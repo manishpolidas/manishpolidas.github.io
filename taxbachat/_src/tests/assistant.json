@@ -1537,6 +1537,34 @@
   {
    "name": "Round-60 NRI block: Regression: who counts as an NRI still goes to nri-status",
    "eval": "A(\"Who counts as an NRI for income tax?\",{\"intent\": \"qa\", \"qa\": \"nri-status\"})"
+  },
+  {
+   "name": "Round-61 farmer-producer: Does a farmer producer company get the 80PA deduction? → farmer-producer-company-80pa",
+   "eval": "A(\"Does a farmer producer company get the 80PA deduction?\",{\"intent\": \"qa\", \"qa\": \"farmer-producer-company-80pa\", \"br\": [\"co-operative-society-deduction\"]})"
+  },
+  {
+   "name": "Round-61 farmer-producer: 80pa → farmer-producer-company-80pa",
+   "eval": "A(\"80pa\",{\"intent\": \"qa\", \"qa\": \"farmer-producer-company-80pa\"})"
+  },
+  {
+   "name": "Round-61 farmer-producer: FPO income tax → farmer-producer-company-80pa",
+   "eval": "A(\"FPO income tax\",{\"intent\": \"qa\", \"qa\": \"farmer-producer-company-80pa\"})"
+  },
+  {
+   "name": "Round-61 farmer-producer: Can a company deduct expenses on training farmers? → agricultural-extension-35ccc",
+   "eval": "A(\"Can a company deduct expenses on training farmers?\",{\"intent\": \"qa\", \"qa\": \"agricultural-extension-35ccc\", \"br\": [\"agricultural-extension-project\"]})"
+  },
+  {
+   "name": "Round-61 farmer-producer: section 35CCC → agricultural-extension-35ccc",
+   "eval": "A(\"section 35CCC\",{\"intent\": \"qa\", \"qa\": \"agricultural-extension-35ccc\"})"
+  },
+  {
+   "name": "Round-61 farmer-producer: Can a co-operative society deduct its profit? → cooperative-society-80p",
+   "eval": "A(\"Can a co-operative society deduct its profit?\",{\"intent\": \"qa\", \"qa\": \"cooperative-society-80p\"})"
+  },
+  {
+   "name": "Round-61 farmer-producer: Regression: Is agricultural income taxable? → agri",
+   "eval": "A(\"Is agricultural income taxable?\",{\"intent\": \"qa\", \"qa\": \"agri\"})"
   }
  ]
 }

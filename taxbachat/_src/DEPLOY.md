@@ -35,14 +35,18 @@ can give different pages. The daily scheduled run rebuilds just after midnight i
 on time even when nothing is pushed. GitHub turns off scheduled runs in a public repository after 60 days with
 no commits; if that happens, re-enable the workflow on the Actions tab.
 
-## The one manual step
+## The two manual steps
 
-In the repository on GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+The workflow is on `main` but switched off: its build job runs only when the repository variable
+PAGES_VIA_ACTIONS is `true`. Until then the site keeps deploying from the branch exactly as before, and the
+workflow's runs are skipped (they do not fail). To move over, do both, one right after the other:
 
-Do it at the same time the workflow lands on `main` (right before or right after the push). While the source
-is still "Deploy from a branch", the branch deploy keeps running on every push and the workflow's deploy
-cannot be relied on (it may fail, or the two may overwrite each other); once switched, only the workflow
-deploys. If the switch is made but the workflow is not on `main`, nothing deploys.
+1. In the repository on GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+2. **Settings → Secrets and variables → Actions → Variables → New repository variable**: name
+   PAGES_VIA_ACTIONS, value `true`. Then run the workflow once from the Actions tab ("Run workflow").
+
+If step 1 is done without step 2, nothing deploys until step 2. To go back, delete the variable (or set it to
+anything else) and switch the source back to "Deploy from a branch".
 After switching, check the first run on the Actions tab and open the site.
 
 ## After the switch: stop committing the built output

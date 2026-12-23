@@ -41,6 +41,8 @@ SOURCES = ["config.py", "tools/schemes_save.py", "tools/schemes_retire.py", "too
            "static/t/ssav-calc.js", "static/t/sret-ppf.js", "static/t/smore-elss.js", "static/t/smore-rfrb.js",
            "static/t/goal-savings.js", "static/t/goal-retirement.js", "static/t/pro-retire.js", "static/t/pro-invest.js",
            "static/site.js", "tools/pomis.py", "static/t/pomis.js"]
+# The translated pages' words (tools/i18n/<lang>/, with calc/<slug>.py for each calculator).
+SOURCES += sorted(os.path.relpath(f, SRC) for f in glob.glob(os.path.join(SRC, "tools", "i18n", "**", "*.py"), recursive=True))
 STALE_SLUGS = ["small-savings-rates", "rbi-floating-rate-bonds-calculator", "ppf-calculator"]
 
 EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November",

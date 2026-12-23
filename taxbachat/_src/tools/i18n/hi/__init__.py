@@ -1,0 +1,77 @@
+"""Hindi (hi): sixteen calculator pages at hi/<slug>/, and the table static/hi.js carries to the browser.
+
+Layout: words.py (W, fragments), ui.py (E, whole texts shared by the pages), runtime.py (P, patterns shared by the
+pages), calc/<slug>.py (each page's PAGE and its own E, W, P), pages.py (builds the pages), REVIEW.md (the checklist
+for a Hindi-speaking reviewer). tools/_hi_ui.py and tools/calc_hi.py re-export this package for older callers.
+
+The table is merged by tools/i18n/engine.py: E = ui.E then each page's E in SLUGS order; W = words.W then each page's
+W in SLUGS order; P = each page's P in P_ORDER, then runtime.P (a page's patterns before the shared catch-alls)."""
+import config as C
+from tools import i18n
+from tools.i18n import engine
+from tools.i18n.hi import runtime, ui, words
+from tools.i18n.hi.calc import load
+from tools.i18n.hi.words import MONTHS_HI
+from tools.i18n.rx import MONTHS
+
+ENABLED = True
+STATUS = "draft"  # "draft": machine-assisted, not yet read by a Hindi-speaking reviewer (REVIEW.md); then "reviewed"
+SCOPE = "calculators"  # the Hindi pages are these calculators only; guides and the rest of the site stay in English
+
+LANG = i18n.get("hi")
+LANG_NAME = LANG["native"]
+
+# The Hindi calculators, in the order of their pages' "more calculators" list (the English slug each page mirrors;
+# the old-vs-new page is built from build.py's calculator page).
+SLUGS = ["old-vs-new", "income-tax-calculator", "hra-calculator", "in-hand-salary-calculator", "march-tax-saver",
+         "advance-tax-calculator",
+         "tds-rest-of-year-calculator", "tax-year-converter",
+         "gratuity-calculator", "ppf-ssy-keep-alive-checker",
+         "presumptive-tax-calculator", "senior-citizen-tax-calculator", "home-loan-tax-calculator",
+         "share-capital-gains-calculator", "crypto-tax-calculator", "rental-income-tax-calculator"]
+# The order the pages' own P lists go in: the pages added later first, so an older catch-all (such as "<b>..</b> rest")
+# in an earlier page's list doesn't take a newer page's sentences. The first six pages' patterns are in runtime.py.
+P_ORDER = ["share-capital-gains-calculator", "crypto-tax-calculator", "rental-income-tax-calculator",
+           "presumptive-tax-calculator", "senior-citizen-tax-calculator", "home-loan-tax-calculator",
+           "gratuity-calculator", "ppf-ssy-keep-alive-checker",
+           "tds-rest-of-year-calculator", "tax-year-converter"]
+
+CALC = {s: load(s) for s in SLUGS}
+assert set(P_ORDER) <= set(SLUGS) and not [s for s in SLUGS if s not in P_ORDER and CALC[s].P]
+PAGES = {s: CALC[s].PAGE for s in SLUGS}
+SHORT, EMPTY = ui.SHORT, ui.EMPTY
+
+TABLE = engine.Table(e_parts=[ui.E] + [CALC[s].E for s in SLUGS],
+                     w_parts=[words.W] + [CALC[s].W for s in SLUGS],
+                     p_parts=[CALC[s].P for s in P_ORDER] + [runtime.P])
+E, W, P = TABLE.E, TABLE.W, TABLE.P
+tr, tr_html, table_json = TABLE.tr, TABLE.tr_html, TABLE.table_json
+
+
+def alts(slug):
+    """hreflang links between the English page and its Hindi page."""
+    en, hi = f"{C.SITE}/{slug}/", f"{C.SITE}/hi/{slug}/"
+    return (f'<link rel="alternate" hreflang="en-IN" href="{en}"><link rel="alternate" hreflang="hi" href="{hi}">'
+            f'<link rel="alternate" hreflang="x-default" href="{en}">')
+
+
+def switch_en(slug):
+    """The link on an English page to its Hindi twin, or "" if there is none."""
+    if slug not in SLUGS:
+        return ""
+    return (f'<p class="tlang"><a lang="hi" hreflang="hi" href="{C.BASE}hi/{slug}/">{LANG_NAME} में देखें</a>'
+            f' <span lang="hi">(this calculator in Hindi)</span></p>')
+
+
+def hi_date(d):
+    """"31 July 2027" -> "31 जुलाई 2027"."""
+    for en, hi in zip(MONTHS, MONTHS_HI):
+        d = d.replace(en, hi)
+    return d
+
+
+def add_season(en, nobiz, biz):
+    """The filing-season strip (build.py season_strip()): its English text, with the two due dates, gets a Hindi entry."""
+    TABLE.add(en, f"कर वर्ष 2026-27 ख़त्म हो चुका है। ये कैलकुलेटर 2026-27 के नियमों पर चलते हैं — इनसे अपना 2026-27 का रिटर्न "
+                  f"भरें (अंतिम तारीख़ {hi_date(nobiz)}; कारोबार या पेशे की आय हो और ऑडिट (audit) ज़रूरी न हो तो {hi_date(biz)})। "
+                  f"2027-28 की दरें अभी नहीं जोड़ी गई हैं।")

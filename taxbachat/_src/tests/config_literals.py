@@ -10,7 +10,7 @@ The single sources, read here rather than typed out again:
     (TB.tax.SPECIAL: 12.5% LTCG, 20% STCG), and the old-regime rebate (TB.tax.L.rebateOldMax);
   - config.py: TOP_RATE (30% slab plus cess), the rate a break's saving assumes (build.py fills it in).
   - derived: the nil-tax salary in the new regime, rebate limit plus standard deduction (₹12.75 lakh).
-The 1 February Budget can change any of these. The test scans tools/*.py (tools/_hi_ui.py included), data/*.py and
+The 1 February Budget can change any of these. The test scans tools/*.py (and the translations in tools/i18n/), data/*.py and
 static/**/*.js (not static/tax.js, the source, or static/vendor) for numeric literals equal to one of them, in any
 spelling (150000, 15e4, 1.5e5, 1_50_000; a rate as 0.125 or 12.5), skipping comments and numbers that are
 prose ("12.5%", "1,50,000", "₹1.5 lakh": in strings, these are text a reader sees). Figures that are common for
@@ -83,6 +83,7 @@ def figures():
 
 def files():
     fs = glob.glob(os.path.join(SRC, "tools", "*.py")) + glob.glob(os.path.join(SRC, "data", "*.py"))
+    fs += glob.glob(os.path.join(SRC, "tools", "i18n", "**", "*.py"), recursive=True)
     fs += glob.glob(os.path.join(SRC, "static", "**", "*.js"), recursive=True)
     skip = (os.path.join(SRC, "static", "tax.js"), os.path.join(SRC, "static", "vendor") + os.sep)
     return sorted(p for p in fs if not p.startswith(skip) and p != skip[0])

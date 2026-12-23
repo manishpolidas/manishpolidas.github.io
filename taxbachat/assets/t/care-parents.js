@@ -35,6 +35,7 @@
       var youAfter = me(dAll, 0);
       var total = (base.low - youAfter.low) + (v.gift && inc ? -giftParentExtra : 0);
       var any = dAll || inc;
+      if (!any && v.pbills && !sr) return { empty: true, emptySub: "Medical bills count under 80D only for a parent 60 or older with no health insurance. Enter the parent’s age if they are, or a premium you pay for them." };
       if (!any) return { empty: true, emptySub: "Enter at least one way to support your parents: their insurance premium, medical bills, a disease treatment, a disability, or money to invest in their name." };
 
       var rows = ideas.filter(function (x) { return x[1]; }).map(function (x) { return [x[0] + ": deduction " + M(R(x[1])), x[2]]; });
@@ -44,6 +45,7 @@
       if (dAll && base.best === "new" && !oldWins) hints.push("<b>The new regime still wins for you.</b> The deductions above are old-regime only, so on your income they save nothing. Compare the two regimes with the <a href=\"../old-vs-new/\">old vs new regime calculator</a> before changing anything.");
       if (v.gift && inc) hints.push("<b>Investing in your parent’s name.</b> The interest of " + M(R(inc)) + " is taxed in your parent’s hands: " + (giftParentExtra ? "they pay " + M(giftParentExtra) + " more" : "they pay no extra tax") + ". A gift to a parent is tax-free and is not added back to your income. The money is legally theirs.");
       if (v.dis && page && !d80dd) hints.push("");
+      if (v.pbills && !sr) hints.push("<b>Medical bills are left out.</b> They count under 80D only for a parent 60 or older with no health insurance; enter the parent’s age if they are.");
       hints.push("For rent paid to a parent for HRA, see the <a href=\"../rent-to-parents-calculator/\">rent to parents calculator</a>; it is not counted here.");
 
       var work = [

@@ -72,7 +72,7 @@ def _calc(ui):
                 ("A dependant's disability (80DD, section 127)", "For a spouse, child, parent, brother or sister with a disability "
                  "certified at 40% or more, when you spend on their care: up to ₹75,000, or ₹1.25 lakh at 80% or more. We count the full "
                  "amount, as under the old 80DD; see Things to check. It is not allowed "
-                 "if the dependant claims 80U for their own disability."),
+                 "if the dependant claims 80U (now section 154) for their own disability."),
                 ("Serious disease treatment (80DDB, section 128)", "What you spend, up to ₹40,000, or ₹1 lakh for a patient 60 or "
                  "older, after taking off anything an insurer or employer reimbursed. Only the listed diseases count."),
                 ("Add them up and test the tax", "The calculator adds the amounts and works out your tax in the old regime with and "

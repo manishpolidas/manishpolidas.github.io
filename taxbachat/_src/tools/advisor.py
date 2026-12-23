@@ -150,7 +150,7 @@ def tools(ui):
                + fld("home", "Home-loan interest a year", "On a home you live in", "0", p="home")
                + fld("prin", "Home-loan principal a year", "", "0", p="prin")
                + chk("eea", "First home, loan sanctioned April 2019 to March 2022, stamp value up to ₹45 lakh",
-                     "For 80EEA"))
+                     "For 80EEA (now section 131)"))
     kids = opt("Children",
                seg("kids", "Children", [("0", "None"), ("1", "One"), ("2", "Two"), ("3", "Three+")])
                + fld("fees", "Tuition fees a year", "School, college or university in India; not transport or "
@@ -168,7 +168,7 @@ def tools(ui):
                   "employer’s group cover", "0")
               + fld("life", "Life insurance premiums a year", "Term, endowment or ULIP", "0"))
     savings = opt("Savings and NPS",
-                  fld("c80", "Other 80C savings this year", "PPF, ELSS, tax-saver FD, NSC, Sukanya Samriddhi", "0")
+                  fld("c80", "Other 80C savings this year", "PPF, ELSS, tax-saver FD, NSC, Sukanya Samriddhi. 80C is now section 123", "0")
                   + fld("nps", "Your own NPS this year", "Into your Tier I account", "0")
                   + fld("sav", "Savings-account interest a year", "", "0")
                   + fld("fd", "FD and RD interest a year", "", "0"))
@@ -177,19 +177,19 @@ def tools(ui):
                 + fld("ev", "Electric vehicle loan interest a year", "", "0")
                 + chk("evok", "EV loan sanctioned between April 2019 and March 2023"))
     gifts = opt("Donations",
-                fld("don", "To charities with 80G, a year", "Half counts, within 10% of your income", "0")
+                fld("don", "To charities with 80G, a year", "Half counts, within 10% of your income. 80G is now section 133", "0")
                 # don100 kept its name when parties got their own field (round 61): a value saved or shared before
                 # then, relief funds and parties together, now reads as relief funds.
                 + fld("don100", "To PM CARES and other relief funds, a year", "80G at 100%: counts in full; never in "
                       "cash over ₹2,000", "0")
-                + fld("ggc", "To political parties or electoral trusts, a year", "80GGC: counts in full; nothing in "
+                + fld("ggc", "To political parties or electoral trusts, a year", "80GGC (now section 137): counts in full; nothing in "
                       "cash. It comes off your income before the charities’ 10% limit", "0"))
     health = opt("Disability or serious illness",
                  sel("dis", "A certified disability", [("none", "None"), ("self", "You"), ("dep", "A dependant"),
                                                        ("both", "You and a dependant")])
                  + seg("sev", "Degree", [("40", "40% or more"), ("80", "80% or more")])
                  + fld("ill", "Treatment of a specified disease, a year", "Cancer, kidney failure and others listed "
-                       "under 80DDB", "0")
+                       "under 80DDB (now section 128)", "0")
                  + chk("illsr", "The patient is 60 or older"))
     work = opt("Freelance or business",
                fld("biz", "Receipts or turnover a year", "", "0")
@@ -234,12 +234,12 @@ def tools(ui):
         sections=[
             ("How it works", ui.steps([
                 ("Your tax now", "We work out your tax for 2026-27 in the regime you’re in, counting every break "
-                 "that what you already pay earns: HRA on your rent, 80C for EPF and premiums, 80D for health "
+                 "that what you already pay earns: HRA on your rent, 80C (section 123) for EPF and premiums, 80D (section 126) for health "
                  "insurance and the rest. Income tax itself comes from the same engine as the site’s other "
                  "calculators."),
                 ("Each break inside its limit", "Breaks that share a limit count once. EPF, PPF, ELSS, life cover, "
                  "tuition fees and home-loan principal all share 80C’s ₹1.5 lakh, so we add them up to ₹1.5 lakh and "
-                 "no further, and say how much is left. Your own NPS gets ₹50,000 more under 80CCD(1B)."),
+                 "no further, and say how much is left. Your own NPS gets ₹50,000 more under 80CCD(1B) (section 124)."),
                 ("Steps, one after another", "Then we try the steps that could cut your tax: employer NPS, meal "
                  "cards, bill payments, filling what’s left of 80C and ₹50,000 of NPS. Each is worth the tax it "
                  "takes off after the ones before it, so the figures add up and never count a limit twice."),
@@ -346,7 +346,7 @@ def tools(ui):
     c_don = opt("Donations",
                 fld("g50", "To charities with 80G", "Half counts, within 10% of income", "0")
                 + fld("g100", "To PM CARES and other relief funds", "Counts in full", "0")
-                + fld("ggc", "To political parties", "80GGC: counts in full, never in cash", "0")
+                + fld("ggc", "To political parties", "80GGC (now section 137): counts in full, never in cash", "0")
                 + chk("gcash", "Over ₹2,000 of it was given in cash"))
     c_int = opt("Interest",
                 fld("sav", "Savings-account interest", "", "0")
@@ -461,7 +461,7 @@ def tools(ui):
                      "if blank", "half your salary", p="basic")
                  + seg("emp", "Your employer", [("pvt", "Private"), ("govt", "Government")])
                  + seg("res", "Where you live for tax", [("res", "Resident"), ("nr", "Non-resident")], p="res")
-                 + seg("ddbpt", "80DDB treatment is for", [("self", "You"), ("u60", "Someone under 60"),
+                 + seg("ddbpt", "80DDB (now section 128) treatment is for", [("self", "You"), ("u60", "Someone under 60"),
                                                           ("60", "Someone 60 or older")],
                        "The ₹1 lakh limit goes by the patient’s age, not yours"))
     rows = ui.rep("p", "Your plan", _picker(ui)
@@ -503,7 +503,7 @@ def tools(ui):
         related=["section-80c", "ppf", "elss", "tax-saver-fd", "nps-extra-50000", "health-insurance-80d"],
         sections=[
             ("How it works", ui.steps([
-                ("Pick your breaks", "Search by name or section (80C, 80D, NPS) or tap a popular one. Each goes in "
+                ("Pick your breaks", "Search by name or section (80C, 80D, NPS; now sections 123, 126 and 124) or tap a popular one. Each goes in "
                  "as a row of your plan."),
                 ("Set amounts", "For each, what you’ll put in, pay or claim for the year, and what you have paid "
                  "since April. A newly picked break starts with what is left of its limit."),
@@ -515,7 +515,7 @@ def tools(ui):
             ])),
             ("An example", "<p>Anita is in the old regime and earns ₹15 lakh. On 8 December she plans ₹1,00,000 in "
              "PPF and ₹50,000 in NPS, and has paid nothing yet.</p>" + ui.bullets([
-                 "<b>What counts:</b> ₹1,00,000 under 80C and ₹50,000 under 80CCD(1B), ₹1,50,000 in all.",
+                 "<b>What counts:</b> ₹1,00,000 under 80C (section 123) and ₹50,000 under 80CCD(1B) (section 124), ₹1,50,000 in all.",
                  "<b>Tax:</b> from ₹2,57,400 to ₹2,10,600, <b>₹46,800 less</b>: 30% plus 4% cess on ₹1.5 lakh.",
                  "<b>A month:</b> four months are left, December to March, so <b>₹37,500 a month</b>.",
                  "<b>In the new regime</b> the same plan saves nothing, and her tax would be ₹97,500. Worth knowing "

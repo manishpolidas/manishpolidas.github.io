@@ -1,6 +1,6 @@
 # Home loan interest on a loan from family or friends
 
-The home-loan interest deduction isn’t limited to banks. If a parent, another relative or a friend lends you money to buy or build a home, the interest you pay them counts the same way, backed by their certificate of the interest paid. Repaying the principal gets nothing: 80C counts only loans from banks, housing finance companies and other listed lenders.
+The home-loan interest deduction isn’t limited to banks. If a parent, another relative or a friend lends you money to buy or build a home, the interest you pay them counts the same way, backed by their certificate of the interest paid. Repaying the principal gets nothing: 80C (now section 123) counts only loans from banks, housing finance companies and other listed lenders.
 
 - Worth: Up to ₹62,400 a year on ₹2 lakh of interest, the cap for a home you live in, at the 30% slab plus 4% cess. The sum: ₹2,00,000 × 31.2%, the 30% slab plus 4% cess = ₹62,400. In the 20% slab it would be ₹41,600, and in the 5% slab ₹10,400, or nothing if the rebate already clears your tax.
 - Deadline: None of its own. You claim it in your return for 2026-27, due 31 July 2027 for most salaried people.

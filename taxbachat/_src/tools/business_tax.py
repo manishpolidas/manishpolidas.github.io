@@ -72,7 +72,7 @@ def tools(ui):
         + opt("Your other income, deductions and tax paid",
               fld("sal", "Salary for the year", "Gross salary, before the standard deduction", p="salary")
               + fld("oth", "Other income", "Interest, rent after its 30% deduction, and the rest")
-              + fld("ded", "Deductions, old regime only", "80C, 80D and the rest")
+              + fld("ded", "Deductions, old regime only", "80C, 80D and the rest (now sections 123 to 154)")
               + fld("age", "Your age on 31 March 2027", "Over 60 or 80 changes the old regime only", "30", p="age")
               + fld("tds", "TDS and advance tax already paid", "From your AIS or Form 26AS"))
     )
@@ -342,7 +342,7 @@ def tools(ui):
               + fld("saltds", "TDS your employer cuts", "From your payslips or Form 130 (the old Form 16)"))
         + opt("Other income, deductions and more",
               fld("intr", "Other income", "Interest, rent after its 30% deduction, and the rest")
-              + fld("ded", "Deductions, old regime only", "80C, 80D and the rest")
+              + fld("ded", "Deductions, old regime only", "80C, 80D and the rest (now sections 123 to 154)")
               + fld("age", "Your age on 31 March 2027", "Over 60 or 80 changes the old regime only", "30", p="age")
               + fld("cashr", "Fees received in cash", "Over 5% of your fees in cash lowers the 50% scheme’s limit to "
                     "₹50 lakh", "0")

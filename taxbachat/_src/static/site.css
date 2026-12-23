@@ -841,3 +841,7 @@ html:root .seg button:focus-visible{outline:2px solid var(--accText);outline-off
 .fwords[hidden]{display:none}
 @media print{.fwords{display:none}}
 /* ---- end amount in words ---- */
+/* ---- go-live sweep: text buttons in a break's "do it" box (Copy its rules as Markdown) are 24px tall at every width,
+   not only on phones (there .lnk is 32px). Built this way, so nothing moves after load. ---- */
+.doit .lnk{min-height:24px;display:inline-flex;align-items:center}
+/* ---- end go-live sweep ---- */

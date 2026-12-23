@@ -144,7 +144,7 @@ def tools(ui):
                 f"slab rate, as income from other sources.",
                 f"<b>Buying or building a home.</b> Interest the borrower pays on a family loan for a home can come off "
                 f"their income like bank-loan interest, up to ₹2 lakh a year for a home they live in, in the old regime, "
-                f"with the lender’s certificate of interest each year. Principal gets no 80C deduction. See "
+                f"with the lender’s certificate of interest each year. Principal gets no 80C (now section 123) deduction. See "
                 f"{brk('loan-from-family-for-a-home')}.",
                 f"<b>Gift or loan.</b> A gift from a relative is not taxed; from others, money gifts over ₹50,000 in a "
                 f"year are taxed in full. If the lender later lets the borrower off the loan, the amount let off may be "

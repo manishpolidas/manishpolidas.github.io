@@ -70,7 +70,7 @@ def tools(ui):
         + ui.fs("Your other income",
                 fld("salary", "Salary for the year", "Before the standard deduction", "0", p="salary")
                 + fld("other", "Other income at slab rates", "Interest, pension, rent after its 30% deduction", "0")
-                + fld("ded", "Deductions you claim", "80C, 80D and the rest in the old regime; employer NPS in the new", "0")
+                + fld("ded", "Deductions you claim", "80C, 80D and the rest (now sections 123 to 154) in the old regime; employer NPS in the new", "0")
                 + seg("regime", "Regime", [("new", "New"), ("old", "Old")], p="regime")
                 + fld("age", "Your age", "60 or more changes the old regime only", "30", p="age")
                 + seg("res", "Where you live for tax", [("res", "Resident"), ("nr", "Non-resident")], p="res"),
@@ -222,7 +222,7 @@ def tools(ui):
                 + ui.tool("foreign-shares-tax-calculator", "foreign shares") + ", "
                 + ui.tool("crypto-tax-calculator", "crypto") + " and "
                 + ui.tool("property-capital-gains-calculator", "property") + " calculators.",
-                "Exemptions for reinvesting gains, such as in a home or 54EC bonds: see the "
+                "Exemptions for reinvesting gains, such as in a home or 54EC bonds (now sections 82 and 85): see the "
                 + ui.tool("capital-gains-exemption-calculator", "capital gains exemption calculator") + ".",
                 "Tax already deducted on a non-resident’s sales, and treaty rates.",
                 "It checks one tax year at a time. For advance tax on these gains, use the "

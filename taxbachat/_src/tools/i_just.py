@@ -163,7 +163,7 @@ def situations():
              ["b:health-insurance-80d", "b:joint-home-loan"]),
         ]),
         ("had-a-child", "I just had a child", [
-            ("Add your child to your health insurance; the premium counts towards your 80D claim.",
+            ("Add your child to your health insurance; the premium counts towards your 80D (now section 126) claim.",
              ["b:health-insurance-80d", "t:health-insurance-80d-calculator"]),
             ("Savings in your child’s name: Sukanya Samriddhi for a daughter, NPS Vatsalya for any child.",
              ["b:sukanya-samriddhi", "t:sukanya-samriddhi-calculator", "b:nps-vatsalya", "t:nps-vatsalya-calculator"]),

@@ -1,6 +1,6 @@
 # General Provident Fund (GPF) for government staff
 
-What government employees subscribe to their GPF counts for 80C in the old regime. The interest and the final payout are tax-free in both regimes, except interest on subscriptions above ₹5 lakh in a year.
+What government employees subscribe to their GPF counts for 80C (now section 123) in the old regime. The interest and the final payout are tax-free in both regimes, except interest on subscriptions above ₹5 lakh in a year.
 
 - Worth: Up to ₹46,800 a year on ₹1,50,000 under 80C (a shared limit), in the old regime, at the 30% slab plus 4% cess. The sum: ₹1,50,000 × 31.2%, the 30% slab plus 4% cess = ₹46,800. In the 20% slab it would be ₹31,200, and in the 5% slab ₹7,800, or nothing if the rebate already clears your tax.
 - Deadline: None of its own. You claim it in your return for 2026-27, due 31 July 2027 for most salaried people.

@@ -37,7 +37,7 @@ def tools(ui):
              + chk("fa", "I hold assets or earn income abroad")
              + chk("biz", "I have business or professional income")
              + sel("bizkind", "How that income is worked out",
-                   [("books", "From regular accounts (books)"), ("pres", "Presumptive scheme: section 44AD, 44ADA or 44AE")],
+                   [("books", "From regular accounts (books)"), ("pres", "Presumptive scheme: section 58 (old 44AD, 44ADA or 44AE)")],
                    "Presumptive income can go in ITR-4; accounts need ITR-3"))
         + fs("Salary",
              fld("salary", "Gross salary for the year", "Form 16 (Form 130 from 2026-27) shows it", "15,00,000", p="salary")
@@ -66,10 +66,10 @@ def tools(ui):
               + fld("vda", "Crypto and other virtual digital assets"),
               "Gains after this year’s losses. The Capital gains statement analyser can total them.")
         + opt("Deductions",
-              fld("c80", "80C (now 123)") + fld("nps1b", "Your own NPS, 80CCD(1B)")
+              fld("c80", "80C (now 123)") + fld("nps1b", "Your own NPS, 80CCD(1B) (now 124)")
               + fld("d80", "Health insurance for you, 80D (now 126)") + fld("d80p", "Health insurance for parents, 80D")
               + chk("parsen", "A parent is 60 or older")
-              + fld("e80", "Education-loan interest, 80E") + fld("g80", "Donations you can deduct, 80G")
+              + fld("e80", "Education-loan interest, 80E (now section 129)") + fld("g80", "Donations you can deduct, 80G (now section 133)")
               + fld("odd", "Other old-regime deductions") + fld("dboth", "Deductions both regimes allow"),
               "The last two groups are old regime only, apart from the last line.")
         + opt("Tax already paid",

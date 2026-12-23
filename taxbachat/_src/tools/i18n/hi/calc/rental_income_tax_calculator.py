@@ -64,6 +64,7 @@ E = {
     "Your other income, to work out the tax": "कर निकालने के लिए आपकी दूसरी आय", "Other income a year": "साल की दूसरी आय",
     "Old-regime deductions": "पुरानी व्यवस्था की कटौतियाँ",
     "80C, 80D, NPS and the rest, for the old regime only": "80C, 80D, NPS और बाक़ी, सिर्फ़ पुरानी व्यवस्था के लिए",
+    "80C, 80D, NPS and the rest (now sections 123 to 154), for the old regime only": "80C, 80D, NPS और बाक़ी (अब धारा 123 से 154), सिर्फ़ पुरानी व्यवस्था के लिए",  # R62 section numbers: add-only
     # rental-income-tax-calculator: results (static/t/rent-let.js)
     "Enter the rent you get each month.": "हर महीने मिलने वाला किराया डालें।",
     "Your share should be more than 0% and at most 100%.": "आपका हिस्सा 0% से ज़्यादा और ज़्यादा से ज़्यादा 100% होना चाहिए।",

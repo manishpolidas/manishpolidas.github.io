@@ -113,7 +113,7 @@ def tools(ui):
                 ("Is a form from before April 2026 still valid?", "For tax year 2025-26 and earlier the old forms apply. The new numbers start with tax year 2026-27."),
                 ("Why does a row say Check?", "It means this site’s own pages do not agree on, or do not name, that detail. Open the source link or look at the form on the e-filing portal."),
                 ("Is this list complete?", "No. It holds only the forms this site already explains. The Income-tax Rules, 2026 changed more."),
-                ("Do the section numbers also change?", "Yes. See the " + ui.tool("sections", "section finder") + " for 80C, 80D and the rest."),
+                ("Do the section numbers also change?", "Yes. See the " + ui.tool("sections", "section finder") + " for 80C, 80D and the rest (now sections 123 to 154)."),
             ])),
         ],
         sources=[("Income-tax Rules, 2026, as notified on 20 March 2026 (PDF)", R26),

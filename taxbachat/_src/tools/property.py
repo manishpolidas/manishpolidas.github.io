@@ -29,7 +29,7 @@ def _person(ui, note=""):
         seg("res", "Where you live for tax", [("res", "Resident"), ("nr", "Non-resident")], p="res")
         + fld("salary", "Salary a year", "Gross, before the standard deduction. Blank if none", "15,00,000", p="salary")
         + fld("other", "Other income taxed at slab rates", "Interest, rent after the 30% deduction, business profit", "0")
-        + fld("ded", "Deductions, old regime only", "80C, 80D and the like. Ignored in the new regime", "0")
+        + fld("ded", "Deductions, old regime only", "80C, 80D and the like (now sections 123 to 154). Ignored in the new regime", "0")
         + seg("regime", "Regime", [("new", "New"), ("old", "Old")], p="regime")
         + fld("age", "Your age on 31 March", "Matters only in the old regime", "30", p="age"),
         note=note)
@@ -93,7 +93,7 @@ def tools(ui):
         empty="Enter your property’s purchase and sale details to see the tax.",
         assume="For land or a building sold between 23 July 2024 and 31 March 2027, held by a resident or non-resident "
                "individual or HUF as a capital asset, not as stock in a business. Tax is the extra tax the gain adds to "
-               "your other income. No exemption (54, 54EC, 54F) is applied. Indexation uses the Cost Inflation Index "
+               "your other income. No exemption (54, 54EC, 54F; now sections 82, 85 and 86) is applied. Indexation uses the Cost Inflation Index "
                "table, and the lower of the two long-term options is chosen for residents.",
         related=["indexation-choice-on-property", "sell-within-10-percent-of-circle-rate", "property-bought-before-2001",
                  "inherited-property", "section-54-new-house", "section-54ec-bonds", "long-term-holding-periods"],

@@ -466,7 +466,7 @@ def _nps(ui):
                      "10% in the old (14% for government staff)", "Both"],
                 ]) + "<p>Your employer’s NPS, EPF and superannuation together above ₹7,50,000 a year are taxed as "
                      "a perk. Tier II, the account you can withdraw from at any time, gives no deduction for most "
-                     "people (central government staff get 80C on it with a three-year lock-in).</p>"),
+                     "people (central government staff get 80C, now section 123, on it with a three-year lock-in).</p>"),
             ("Tax when you take it out", ui.bullets([
                 "<b>Up to 60% of the corpus</b> taken as a lump sum is tax-free in both regimes (section 10(12A) of "
                 "the old Act).",
@@ -476,7 +476,7 @@ def _nps(ui):
                 "<b>The annuity</b> you buy isn’t taxed when you buy it, but the pension it pays is taxed every year "
                 "as income.",
                 "<b>Partial withdrawals</b> of up to 25% of your own contributions, for reasons such as a child’s "
-                "education or marriage, a first home or illness, are tax-free (section 10(12B)).",
+                "education or marriage, a first home or illness, are tax-free (section 10(12B) of the old Act; now Schedule III).",
             ])),
             ("A worked example", ui.steps([
                 ("₹50,000 a year from you, ₹1,00,000 from your employer", "Over 30 years, rising 5% a year, that is "
@@ -551,7 +551,7 @@ def _vatsalya(ui):
                  seg("regime", "Your regime", [("new", "New"), ("old", "Old")], p="regime")
                  + fld("salary", "Your gross salary a year", "", p="salary")
                  + fld("own1b", "Your own NPS under 80CCD(1B) this year", "It shares the ₹50,000 limit")
-                 + fld("oded", "Your other deductions", "80C, 80D and the rest, to place you in the right slab"))
+                 + fld("oded", "Your other deductions", "80C, 80D and the rest (now sections 123 to 154), to place you in the right slab"))
     )
     return dict(
         slug="nps-vatsalya-calculator",

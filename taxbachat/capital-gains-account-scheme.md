@@ -26,7 +26,7 @@ If you haven’t bought or built the new home or land by your return’s due dat
 ## Watch out for
 
 - Money left unused at the end of the period is taxed as a capital gain in the year the period ends; you can then withdraw it.
-- It doesn’t work for 54EC bonds, whose 6 months can’t be stretched.
+- It doesn’t work for 54EC bonds (now section 85), whose 6 months can’t be stretched.
 - Withdrawals follow the scheme’s rules, so keep proof of what you spent.
 
 Page: https://manishpolidas.github.io/taxbachat/capital-gains-account-scheme/. Tax year 2026-27, updated 7 December 2026. Information, not advice.

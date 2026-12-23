@@ -3,6 +3,21 @@
 
 B = [
     # ------------------------------------------------------------------ nri
+    # NRE and FCNR interest: section 11 and Schedule IV of the Income-tax Act, 2025 (Gazette text read 23 Dec 2026).
+    # Serial 1 (page 516), old 10(4)(ii): "Any income by way of interest", for "(a) A person being an individual, who
+    # is a resident outside India as defined in section 2(w) of the Foreign Exchange Management Act, 1999 ...; or
+    # (b) a person being an individual who has been permitted by the Reserve Bank of India to maintain the said
+    # account", condition "Such interest is on moneys standing to the credit of such person in a Non-Resident
+    # (External) Account in any bank in India". So the NRE test is FEMA status, not tax residence.
+    # Serial 14 (page 519), old 10(15)(iv)(fa) among others: "Any income falling under section 10(6A), (6B), (6BB),
+    # (15A), (15)(iiia), (15)(iiib), (15)(iiic) or (15)(iv)(a), (15)(iv)(b) or (15)(iv)(fa) of the Income-tax Act,
+    # 1961 (43 of 1961) subject to the conditions as specified therein." The 1961 clause (its text is not among the
+    # local sources; as commonly quoted): interest payable by a
+    # scheduled bank to a non-resident or a person not ordinarily resident on deposits in foreign currency whose
+    # acceptance is approved by the Reserve Bank of India (FCNR(B), and RFC while RNOR). Serial 8 (page 518) is a
+    # different exemption (Offshore Banking Unit deposits). The Finance Act, 2026, section 124, only inserts
+    # serials 13A to 13C and Note 3 in Schedule IV; serials 1 and 14 are unchanged. VERIFY.md row 56 holds the
+    # reading of "not ordinarily resident" in a 1961-Act clause carried into the 2025 Act.
     dict(
         slug="nre-and-fcnr-interest",
         name="Tax-free interest on NRE and FCNR deposits",
@@ -24,12 +39,13 @@ B = [
         ],
         watch=[
             "Once you're back for good, NRE interest is taxable; FCNR deposits stay tax-free to maturity while you're RNOR.",
+            "NRE interest is tax-free while you're a person resident outside India under FEMA, the rule your bank applies (Schedule IV, serial 1). FCNR interest is tax-free while you're a non-resident or RNOR for tax, on a foreign-currency deposit with a scheduled bank that the Reserve Bank allows (Schedule IV, serial 14, which carries over old section 10(15)(iv)(fa) with its conditions).",
             "This is Indian tax only; the country you live in may tax the interest.",
         ],
         refs=[
-            ("Income-tax Act, 2025: section 6 (residence) and Schedule IV, serials 1 and 14", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
+            ("Income-tax Act, 2025: section 6 (residence), section 11 and Schedule IV, serial 1 (NRE interest) and serial 14 (FCNR interest, old 10(15)(iv)(fa)) (Gazette pages 516 and 519)", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
         ],
-        checked="2026-12-09",
+        checked="2026-12-23",
     ),
     dict(
         slug="rnor-status-on-return",
@@ -54,7 +70,7 @@ B = [
             "A citizen with Indian income over ₹15 lakh who owes tax in no other country is treated as resident but not ordinarily resident.",
         ],
         refs=[
-            ("Income-tax Act, 2025: section 6, residence (sub-sections 6 to 14)", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
+            ("Income-tax Act, 2025: section 6, residence (sub-sections 6 to 14), and Schedule IV, serial 14, FCNR interest while not ordinarily resident (old 10(15)(iv)(fa)) (Gazette page 519)", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
         ],
         checked="2026-12-09",
     ),
@@ -98,7 +114,7 @@ B = [
         dl="event", who=["nri", "home"],
         old="195, 197", new="393(2), 395, Rule 213", src="efile",
         steps=[
-            ("Work out the gain first", "With a CA, work out your capital gain and any exemption you'll claim, such as a new house under section 54 or 54EC bonds."),
+            ("Work out the gain first", "With a CA, work out your capital gain and any exemption you'll claim, such as a new house under section 82 (old 54) or 54EC bonds (now section 85)."),
             ("Apply before the sale", "Apply online in Form 128 (the old Form 13) for a lower or nil deduction certificate, with the sale agreement and proof of your cost."),
             ("Give it to the buyer", "The buyer then deducts only at the certified rate and deposits it against your PAN."),
             ("File your return", "Report the sale, claim any exemption, and get back any extra TDS as a refund."),
@@ -189,7 +205,7 @@ B = [
         old="115C to 115F, 115I", new="212-215, 217(2)", src="itd",
         steps=[
             ("Check you and the asset qualify", "You must be a non-resident who is an Indian citizen or a person of Indian origin, and the asset must have been bought with, or subscribed to in, convertible foreign exchange: shares in an Indian company, debentures of or deposits with an Indian company that isn't private, central government securities, or another asset the government notifies."),
-            ("Investment income at 20%", "Interest and dividends from these assets are taxed at a flat 20%, with no expense deducted. If your gross total income is only this income and such long-term gains, no Chapter VIII deduction such as 80C is allowed; otherwise those deductions come off the rest of your income only."),
+            ("Investment income at 20%", "Interest and dividends from these assets are taxed at a flat 20%, with no expense deducted. If your gross total income is only this income and such long-term gains, no Chapter VIII deduction such as 80C (now section 123) is allowed; otherwise those deductions come off the rest of your income only."),
             ("Long-term gains at 12.5%", "A long-term gain on one of these assets is taxed at 12.5% under the same section. Short-term gains are not covered and follow the usual rules."),
             ("Reinvest within six months to save the gain", "Put the whole net sale price into any of the listed assets within six months of the sale and none of the long-term gain is taxed; put in part and that share of the gain is spared. Sell or cash in the new asset within three years and the spared gain is taxed in that year."),
             ("Decide each year whether to use it", "You can choose in your return not to be governed by these sections for the year; your income is then taxed under the usual rules. Compare both before you file, with a CA if the sums are large."),
@@ -348,7 +364,7 @@ B = [
         old="194P", new="393(1), 402(39), 263(8)", src="itd",
         steps=[
             ("Check you qualify", "You're a resident aged 75 or more, your income is only pension and interest, and the interest comes from the same bank that pays your pension."),
-            ("Give the bank the declaration", "Fill in the declaration in Form 125 (Form 12BBA under the old rules) with any deductions you claim, such as 80C, 80D or 80TTB."),
+            ("Give the bank the declaration", "Fill in the declaration in Form 125 (Form 12BBA under the old rules) with any deductions you claim, such as 80C, 80D or 80TTB (now sections 123, 126 and 153)."),
             ("Let the bank deduct the tax", "The bank works out your tax after deductions and rebate and deducts it as TDS; you then don't need to file a return."),
         ],
         need=["Pension and interest statements from the bank"],
@@ -400,7 +416,7 @@ B = [
         steps=[
             ("Know the limit", "TDS starts only when one bank's interest to you passes ₹1 lakh in the year; below 60 the limit is ₹50,000."),
             ("Use Form 15H if your tax is nil", "If your tax for the year will be nil, a 15H declaration (Form 121 under the 2026 rules) to each bank stops TDS even above ₹1 lakh."),
-            ("Still report the interest", "Interest is taxable whether or not TDS is cut; show all of it in your return, and in the old regime claim 80TTB on up to ₹50,000."),
+            ("Still report the interest", "Interest is taxable whether or not TDS is cut; show all of it in your return, and in the old regime claim 80TTB (now section 153) on up to ₹50,000."),
         ],
         need=["Interest certificates from each bank"],
         watch=[
@@ -901,7 +917,7 @@ B = [
         steps=[
             ("What ended", "Long-term gains on property used to be taxed at 20% on a cost raised for inflation."),
             ("Bought before 23 July 2024", "Resident individuals and HUFs can still pay the lower of 12.5% without indexation and 20% with it."),
-            ("Bought from 23 July 2024", "Only 12.5% without indexation. Reinvesting in a house under section 54, or in 54EC bonds, still saves the tax."),
+            ("Bought from 23 July 2024", "Only 12.5% without indexation. Reinvesting in a house under section 82 (old 54), or in bonds under section 85 (old 54EC), still saves the tax."),
         ],
         need=["The purchase deed, with its date"],
         watch=["NRIs pay 12.5% without indexation whenever they bought."],
@@ -914,7 +930,7 @@ B = [
         slug="mahila-samman-savings-certificate",
         name="Mahila Samman Savings Certificate",
         short="Mahila Samman certificate",
-        line="The two-year deposit for women and girls, paying 7.5%, took new money only until 31 March 2025. Its interest was always taxable, and it never counted for 80C.",
+        line="The two-year deposit for women and girls, paying 7.5%, took new money only until 31 March 2025. Its interest was always taxable, and it never counted for 80C (now section 123).",
         topic="save", kind="Structure", by="Y", regime="both",
         upto=0, basis="", rate=None,
         dl="", who=["inv", "parent"],
@@ -945,7 +961,7 @@ B = [
         steps=[
             ("What ended", "PMVVY paid a guaranteed pension on up to ₹15 lakh for 10 years; it took no new money after 31 March 2023."),
             ("If you hold a policy", "Your pension continues until the term ends, and the purchase price is returned at maturity."),
-            ("What's similar now", "The Senior Citizens' Savings Scheme takes up to ₹30 lakh and counts for 80C in the old regime."),
+            ("What's similar now", "The Senior Citizens' Savings Scheme takes up to ₹30 lakh and counts for 80C (now section 123) in the old regime."),
         ],
         need=["Your PMVVY policy document"],
         watch=["The pension is taxable income; include it in your return."],
@@ -967,7 +983,7 @@ B = [
         steps=[
             ("What ended", "From 2018-19 medical reimbursement became taxable salary, and the standard deduction, now ₹75,000 in the new regime and ₹50,000 in the old, took its place."),
             ("What's still tax-free", "Treatment in a hospital your employer runs or a government hospital, and group health insurance your employer pays for."),
-            ("Use 80D instead", "In the old regime, health insurance premiums you pay come off under 80D."),
+            ("Use 80D instead", "In the old regime, health insurance premiums you pay come off under 80D (now section 126)."),
         ],
         need=["Your pay slip, to see how medical payments are shown"],
         watch=["A fixed medical allowance in your salary is fully taxable."],
@@ -990,7 +1006,7 @@ B = [
         steps=[
             ("What ended", "80EEA gave first-time buyers of homes with a stamp duty value up to ₹45 lakh another ₹1.5 lakh of interest on top of the ₹2 lakh."),
             ("If your loan qualified", "Keep claiming it every year until the loan is repaid."),
-            ("New loans", "Interest up to ₹2 lakh a year on a home you live in, and principal under 80C, both in the old regime."),
+            ("New loans", "Interest up to ₹2 lakh a year on a home you live in, and principal under 80C (now section 123), both in the old regime."),
         ],
         need=["Your loan sanction letter, to check its date"],
         watch=["Old regime only, even for loans that still qualify."],

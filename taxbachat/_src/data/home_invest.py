@@ -123,7 +123,7 @@ B = [
         ],
         need=["The loan sanction letter", "Interest certificate"],
         watch=[
-            "It can't be combined with 80EEA.",
+            "It can't be combined with 80EEA (now section 131).",
             "Old regime only.",
         ],
     ),
@@ -849,7 +849,7 @@ B = [
         need=["Sale deed", "PAN and KYC documents for the bank"],
         watch=[
             "Money left unused at the end of the period is taxed as a capital gain in the year the period ends; you can then withdraw it.",
-            "It doesn't work for 54EC bonds, whose 6 months can't be stretched.",
+            "It doesn't work for 54EC bonds (now section 85), whose 6 months can't be stretched.",
             "Withdrawals follow the scheme's rules, so keep proof of what you spent.",
         ],
     ),
@@ -930,7 +930,7 @@ B = [
         slug="reinvest-after-compulsory-acquisition",
         name="House or land taken by the government: the time to reinvest starts when the compensation arrives",
         short="Reinvest after acquisition (54H)",
-        line="If your house or land is compulsorily acquired under a law and the compensation isn't paid on the date of transfer, the time you have to buy a new house or farmland, buy 54EC bonds or use a Capital Gains Account counts from the day you receive the compensation.",
+        line="If your house or land is compulsorily acquired under a law and the compensation isn't paid on the date of transfer, the time you have to buy a new house or farmland, buy 54EC bonds (now section 85) or use a Capital Gains Account counts from the day you receive the compensation.",
         meta="House or land compulsorily acquired and paid late? The time to reinvest for the 54, 54B, 54EC or 54F exemptions counts from when the compensation arrives.",
         topic="sell", kind="Timing", by="Y", regime="both",
         upto=0, basis="",

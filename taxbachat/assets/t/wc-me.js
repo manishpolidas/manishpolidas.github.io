@@ -67,7 +67,7 @@
       var oth = old ? "new" : "old", cheaper = b2.total < b.total ? oth : reg;
 
       // (1) the two years
-      var why = d === 0 ? "The slabs, the ₹75,000 standard deduction (₹50,000 in the old regime) and the rebate are the same in both years, so this income is taxed alike. What changed is the law and its numbering."
+      var why = d === 0 ? "The slabs, the " + M(TB.tax.stdFor("2026-27")) + " standard deduction (" + M(TB.tax.L.stdOld) + " in the old regime) and the rebate are the same in both years, so this income is taxed alike. What changed is the law and its numbering."
         : d > 0 ? "You pay " + M(d) + " less in 2026-27 on this income." : "You pay " + M(-d) + " more in 2026-27 on this income.";
       var s1 = "<h3>1. Your tax, same income, both years</h3>" + tbl(["", "2025-26", "2026-27"], [
         [(old ? "Old" : "New") + " regime (yours)", M(a.total), M(b.total)], [(old ? "New" : "Old") + " regime", M(a2.total), M(b2.total)]]) +

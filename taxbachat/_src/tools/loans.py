@@ -173,7 +173,7 @@ def _prepay(ui):
              seg("regime", "Your tax regime", [("new", "New"), ("old", "Old")], p="regime")
              + fld("salary", "Your salary a year", "Needed for the old regime: gross, before the standard deduction",
                    "18,00,000", p="salary")
-             + fld("oded", "Your other old-regime deductions", "80C, 80D, NPS and the rest, without the home loan",
+             + fld("oded", "Your other old-regime deductions", "80C, 80D, NPS and the rest (now sections 123 to 154), without the home loan",
                    "1,50,000")
              + fld("ret", "What investing would earn, % a year after tax", "An assumption, not a forecast; blank means 8",
                    "8", dec=True, val="8"))
@@ -294,7 +294,7 @@ def _rentbuy(ui):
                    "Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune or Ahmedabad", p="city")
              + fld("c80", "80C you already use", "EPF, PPF, insurance, school fees; the home's principal can fill the rest",
                    "1,00,000")
-             + fld("oded", "Other old-regime deductions", "80D, NPS and the like", "25,000"))
+             + fld("oded", "Other old-regime deductions", "80D, NPS and the like (now sections 124 to 154)", "25,000"))
     )
     taxes = ui.bullets([
         "<b>Interest.</b> Up to ₹2 lakh a year of interest on the loan for the home you live in comes off your income, in the "
@@ -428,7 +428,7 @@ def _car(ui):
              + chk("ev", "It is a battery electric car", "Depreciation is 40% instead of 15%")
              + chk("late", "Used for under 180 days before 31 March", "A car you start using late in the year gets half "
                    "the depreciation in year 1")
-             + chk("pres", "I pay tax under section 44AD or 44ADA", "Presumptive tax: there is no separate deduction"))
+             + chk("pres", "I pay tax under section 58 (old 44AD or 44ADA)", "Presumptive tax: there is no separate deduction"))
         + fs("Your tax",
              seg("regime", "Your tax regime", [("new", "New"), ("old", "Old")], p="regime")
              + fld("inc", "Your taxable income before the car", "For business use: profit plus any other income after "
@@ -507,7 +507,7 @@ def _car(ui):
                 "<b>No GST credit.</b> GST on a car for carrying people (up to 13 seats) is blocked credit under section "
                 "17(5)(a) of the CGST Act, except when the car is resold, or used to carry passengers for hire or to teach "
                 "driving. So GST is part of the cost you depreciate.",
-                "<b>Presumptive tax.</b> Under section 44AD or 44ADA there is no separate depreciation or interest deduction.",
+                "<b>Presumptive tax.</b> Under section 58 (old 44AD or 44ADA) there is no separate depreciation or interest deduction.",
             ])),
             ("Mistakes to avoid", ui.bullets([
                 "Claiming the whole car when you also use it privately. Claim the work share and keep a logbook.",
@@ -567,7 +567,7 @@ def _ev(ui):
                                "the tax saved", "20,00,000")
                          + fld("yrs", "Years to show", "Blank means 5", "5")
                          + chk("late", "Used for under 180 days before 31 March", "Half the depreciation in year 1")
-                         + chk("pres", "I pay tax under section 44AD or 44ADA")))
+                         + chk("pres", "I pay tax under section 58 (old 44AD or 44ADA)")))
         + show("gst", fs("The price",
                          fld("gprice", "The electric vehicle's price", "", "12,00,000")
                          + seg("gbasis", "The price you typed", [("incl", "Includes 5% GST"), ("ex", "Is before GST")])))
@@ -576,7 +576,7 @@ def _ev(ui):
                                    + show("loan emp", fld("salary", "Your salary a year", "Gross, before the standard "
                                                            "deduction", "24,00,000", p="salary")
                                                       + fld("oded", "Your other old-regime deductions", "80C, 80D, NPS and "
-                                                            "the rest", "1,50,000"))))
+                                                            "the rest (now sections 123 to 154)", "1,50,000"))))
     )
     return dict(
         slug="ev-tax-benefit-calculator",

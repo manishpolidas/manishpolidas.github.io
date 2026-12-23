@@ -31,7 +31,7 @@ def tools(ui):
         ui.fs("You and your income",
               seg("reg", "Regime you file under", [("old", "Old regime"), ("new", "New regime")], "The new regime allows none of these", p="regime")
               + fld("gti", "Gross total income", "All your income for the year at slab rates, after the standard deduction, before any deductions", "10,00,000")
-              + fld("oded", "Your other deductions", "80C, 80D, 80CCD(1B), 80TTA and so on; not the donations below", "1,50,000")
+              + fld("oded", "Your other deductions", "80C, 80D, 80CCD(1B), 80TTA and so on (now sections 123 to 154); not the donations below", "1,50,000")
               + fld("age", "Your age on 31 March 2027", "Sets the old-regime slabs for the tax saved", "40", p="age")
               + chk("biz", "Your income includes business or professional income", "Then research donations (80GGA) get nothing"))
         + ui.rep("d", "Your donations", row, label="Donation", add="Add another donation", most=30,

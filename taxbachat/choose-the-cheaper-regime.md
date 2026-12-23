@@ -13,7 +13,7 @@ The new regime is the default, but if you have no business income you can choose
 
 ## How to do it
 
-1. **Add up your old-regime deductions**: HRA, 80C, 80D, home-loan interest, NPS and the rest. The new regime drops almost all of them but has lower slab rates and no tax up to ₹12 lakh of taxable income.
+1. **Add up your old-regime deductions**: HRA, 80C, 80D, home-loan interest, NPS and the rest (sections 123 to 154 of the 2025 Act). The new regime drops almost all of them but has lower slab rates and no tax up to ₹12 lakh of taxable income.
 2. **Work out the tax both ways**: Use our Old vs New calculator or the one on the e-filing portal, with the same income in each.
 3. **Tell your employer in April**: Your choice at work sets the monthly TDS. It isn’t final: with no business income you can switch in your return.
 4. **Make the final choice when you file**: With no business income, pick either regime in a return filed by 31 July.

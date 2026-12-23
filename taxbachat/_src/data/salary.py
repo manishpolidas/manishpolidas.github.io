@@ -125,7 +125,7 @@ B = [
         old="80CCD(2)", new="124", src="pfrda",
         steps=[
             ("Ask HR about corporate NPS", "Many employers let you move part of your CTC into an employer NPS contribution, swapping taxable pay for a deductible contribution."),
-            ("Size it to 14% of basic pay and DA", "That is the most that is deductible in the new regime. In the old regime it is 10% for private-sector employers."),
+            ("Size it to 14% of basic pay and DA", "That is the most that is deductible in the new regime, and it is separate from the ₹1.5 lakh under section 123 (old 80C). In the old regime it is 10% for private-sector employers."),
             ("Mind the ₹7.5 lakh ceiling", "Employer money into EPF, NPS and superannuation together above ₹7.5 lakh a year is taxed as a perk, with the returns on the excess."),
             ("Check your Form 16", "For 2025-26 the certificate is Form 16 (it is called Form 130 from tax year 2026-27). The contribution shows in your salary and again as a deduction, so the two cancel out."),
         ],
@@ -262,7 +262,7 @@ B = [
         need=["School fee receipts or a certificate from the school", "A salary structure that names the allowance"],
         watch=[
             "Old regime only.",
-            "It doesn't reduce the tuition fees you can claim under 80C.",
+            "It doesn't reduce the tuition fees you can claim under 80C (now section 123).",
         ],
         refs=[
             ("Income-tax Rules, 2026, rule 280: allowances that are exempt", "https://www.incometaxindia.gov.in/w/rule-280-1"),
@@ -314,7 +314,7 @@ B = [
         ],
         need=["A disability certificate from a government medical authority"],
         watch=[
-            "Only these disabilities qualify; others can use the 80U deduction in the old regime.",
+            "Only these disabilities qualify; others can use the 80U deduction (now section 154) in the old regime.",
         ],
         refs=[
             ("Income-tax Rules, 2026, rule 280(2), Table Sl. No. 10, and rule 280(3), the one allowance in the table kept in the new regime (PDF, e-filing portal)", "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf"),
@@ -760,7 +760,7 @@ B = [
         slug="claim-what-your-employer-missed",
         name="Claim what your employer missed, in your return",
         short="Claim missed deductions",
-        line="Missed your employer's proof deadline? HRA, 80C, 80D and home-loan interest left out of your TDS can still be claimed in your ITR in the old regime, and the extra tax comes back as a refund.",
+        line="Missed your employer's proof deadline? HRA, 80C, 80D (now sections 123 and 126) and home-loan interest left out of your TDS can still be claimed in your ITR in the old regime, and the extra tax comes back as a refund.",
         meta="Missed your employer's proof deadline? HRA, 80C, 80D and home-loan interest can still be claimed in your ITR, and the extra tax comes back as a refund.",
         topic="salary", kind="Timing", by="Y", regime="old",
         upto=0, basis="",

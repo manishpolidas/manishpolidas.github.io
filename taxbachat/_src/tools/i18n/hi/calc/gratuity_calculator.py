@@ -85,6 +85,7 @@ E = {
     "Interest, rent after 30%, and so on": "ब्याज, 30% घटाने के बाद किराया, वग़ैरह",
     "Deductions in the old regime": "पुरानी व्यवस्था में कटौतियाँ",
     "80C, 80D and the rest; ignored in the new regime": "80C, 80D और बाक़ी; नई व्यवस्था में ये नहीं गिनी जातीं",
+    "80C, 80D and the rest (now sections 123 to 154); ignored in the new regime": "80C, 80D और बाक़ी (अब धारा 123 से 154); नई व्यवस्था में ये नहीं गिनी जातीं",  # R62 section numbers: add-only
     "Work out your full and final settlement": "अपना फ़ुल एंड फ़ाइनल सेटलमेंट (नौकरी छोड़ने पर अंतिम हिसाब) निकालें",
     "Leave encashment calculator": "छुट्टी नक़दीकरण (leave encashment) कैलकुलेटर",
     # gratuity-calculator: what static/t/leave-gratuity.js writes

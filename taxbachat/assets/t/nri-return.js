@@ -62,8 +62,8 @@
       out.push(o);
     }
     if (hold.nre) add("NRE account", function (s) {
-      if (s === "nr") return [false, "Interest not taxed in India while you are a non-resident under FEMA"];
-      return [true, "Interest taxable once you are back for good: the bank turns it into a resident account"];
+      if (s === "nr") return [false, "Interest not taxed in India while you are a person resident outside India under FEMA; from the day you return for good it is taxable"];
+      return [true, "Interest taxable: once you are back for good you are no longer resident outside India under FEMA, and the bank turns it into a resident account"];
     });
     if (hold.fcnr) add("FCNR deposit", function (s) {
       if (yes(2, s)) return [true, "Interest taxable"];

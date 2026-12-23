@@ -934,7 +934,7 @@
    "slug": "loan-from-family-for-a-home",
    "name": "Home loan interest on a loan from family or friends",
    "summary": "Interest on money borrowed from relatives or friends to buy or build your home comes off your income like bank-loan interest, up to ₹2 lakh a year for a home you live in, in the old regime. The principal gets no 80C deduction.",
-   "intro": "The home-loan interest deduction isn’t limited to banks. If a parent, another relative or a friend lends you money to buy or build a home, the interest you pay them counts the same way, backed by their certificate of the interest paid. Repaying the principal gets nothing: 80C counts only loans from banks, housing finance companies and other listed lenders.",
+   "intro": "The home-loan interest deduction isn’t limited to banks. If a parent, another relative or a friend lends you money to buy or build a home, the interest you pay them counts the same way, backed by their certificate of the interest paid. Repaying the principal gets nothing: 80C (now section 123) counts only loans from banks, housing finance companies and other listed lenders.",
    "topic": "Your home",
    "kind": "Deduction",
    "done_by": "You",
@@ -1192,7 +1192,7 @@
     "A disability certificate from a government medical authority"
    ],
    "watch_out": [
-    "Only these disabilities qualify; others can use the 80U deduction in the old regime."
+    "Only these disabilities qualify; others can use the 80U deduction (now section 154) in the old regime."
    ],
    "url": "https://manishpolidas.github.io/taxbachat/transport-allowance-for-employees-with-a-disability/",
    "markdown": "https://manishpolidas.github.io/taxbachat/transport-allowance-for-employees-with-a-disability.md"
@@ -1248,7 +1248,7 @@
     },
     {
      "title": "Size it to 14% of basic pay and DA",
-     "detail": "That is the most that is deductible in the new regime. In the old regime it is 10% for private-sector employers."
+     "detail": "That is the most that is deductible in the new regime, and it is separate from the ₹1.5 lakh under section 123 (old 80C). In the old regime it is 10% for private-sector employers."
     },
     {
      "title": "Mind the ₹7.5 lakh ceiling",
@@ -1340,7 +1340,7 @@
    ],
    "watch_out": [
     "Old regime only: the new regime has no 80C.",
-    "₹1.5 lakh is one limit for everything on the list, your own NPS contributions under 80CCD(1) and pension plans under 80CCC included."
+    "₹1.5 lakh is one limit for everything on the list, your own NPS contributions under 80CCD(1) (now section 124) and pension plans under 80CCC included."
    ],
    "url": "https://manishpolidas.github.io/taxbachat/section-80c/",
    "markdown": "https://manishpolidas.github.io/taxbachat/section-80c.md"
@@ -1640,8 +1640,8 @@
   {
    "slug": "life-insurance-premium",
    "name": "Life insurance premiums",
-   "summary": "Premiums for life cover on you, your spouse or your children count for 80C in the old regime, up to 10% of the sum assured. A payout on death is tax-free in both regimes.",
-   "intro": "Premiums for life cover on you, your spouse or your children count for 80C in the old regime, up to 10% of the sum assured. A payout on death is tax-free in both regimes.",
+   "summary": "Premiums for life cover on you, your spouse or your children count for 80C in the old regime, up to 10% of the sum assured. A payout on death is tax-free in both regimes (Schedule II of the 2025 Act, the old 10(10D)).",
+   "intro": "Premiums for life cover on you, your spouse or your children count for 80C in the old regime, up to 10% of the sum assured. A payout on death is tax-free in both regimes (Schedule II of the 2025 Act, the old 10(10D)).",
    "topic": "80C and savings",
    "kind": "Deduction",
    "done_by": "You",
@@ -1708,8 +1708,8 @@
   {
    "slug": "general-provident-fund-gpf",
    "name": "General Provident Fund (GPF) for government staff",
-   "summary": "What government employees subscribe to their GPF counts for 80C in the old regime. The interest and the final payout are tax-free in both regimes, except interest on subscriptions above ₹5 lakh in a year.",
-   "intro": "What government employees subscribe to their GPF counts for 80C in the old regime. The interest and the final payout are tax-free in both regimes, except interest on subscriptions above ₹5 lakh in a year.",
+   "summary": "What government employees subscribe to their GPF counts for 80C (now section 123) in the old regime. The interest and the final payout are tax-free in both regimes, except interest on subscriptions above ₹5 lakh in a year.",
+   "intro": "What government employees subscribe to their GPF counts for 80C (now section 123) in the old regime. The interest and the final payout are tax-free in both regimes, except interest on subscriptions above ₹5 lakh in a year.",
    "topic": "80C and savings",
    "kind": "Tax-free later",
    "done_by": "Your employer",
@@ -1837,7 +1837,7 @@
    ],
    "watch_out": [
     "Old regime only.",
-    "It is a separate deduction from your own NPS contribution under 80CCD(1B); the same rupee can’t be claimed twice."
+    "It is a separate deduction from your own NPS contribution under 80CCD(1B) (now section 124); the same rupee can’t be claimed twice."
    ],
    "url": "https://manishpolidas.github.io/taxbachat/nps-tier-2-tax-saver/",
    "markdown": "https://manishpolidas.github.io/taxbachat/nps-tier-2-tax-saver.md"
@@ -2512,7 +2512,7 @@
     "The dependant’s disability certificate from a medical authority"
    ],
    "watch_out": [
-    "You can’t claim it if the dependant claims 80U for their own disability.",
+    "You can’t claim it if the dependant claims 80U (now section 154) for their own disability.",
     "Renew the certificate when it expires to keep claiming.",
     "Old regime only, and only if you are resident in India.",
     "The 2025 Act (section 127(1)) says a deduction “up to ₹75,000” where the old 80DD gave a flat sum; it doesn’t say it is limited to what you spent, as section 128 does for 80DDB, and we haven’t found official guidance. Until it is confirmed, keep the bills and the insurer’s receipts for what you spend."
@@ -2652,7 +2652,7 @@
    ],
    "watch_out": [
     "Insurance payouts are deducted from what you can claim.",
-    "Only the listed diseases count; ordinary hospital bills go under 80D for seniors or not at all.",
+    "Only the listed diseases count; ordinary hospital bills go under 80D (now section 126) for seniors or not at all.",
     "Old regime only, and only if you are resident in India."
    ],
    "url": "https://manishpolidas.github.io/taxbachat/specified-diseases-80ddb/",
@@ -2849,7 +2849,7 @@
    ],
    "watch_out": [
     "Old regime only.",
-    "It doesn’t reduce the tuition fees you can claim under 80C."
+    "It doesn’t reduce the tuition fees you can claim under 80C (now section 123)."
    ],
    "url": "https://manishpolidas.github.io/taxbachat/childrens-education-allowance/",
    "markdown": "https://manishpolidas.github.io/taxbachat/childrens-education-allowance.md"
@@ -3233,7 +3233,7 @@
     },
     {
      "title": "Claim it with your employer or in your return",
-     "detail": "It is separate from 80C, so even when 80C is full this still cuts your tax."
+     "detail": "It is separate from 80C (now section 123), so even when 80C is full this still cuts your tax."
     }
    ],
    "need": [
@@ -3586,7 +3586,7 @@
     "Interest certificate"
    ],
    "watch_out": [
-    "It can’t be combined with 80EEA.",
+    "It can’t be combined with 80EEA (now section 131).",
     "Old regime only."
    ],
    "url": "https://manishpolidas.github.io/taxbachat/first-home-loan-80ee/",
@@ -3754,7 +3754,7 @@
    "steps": [
     {
      "title": "Bring taxable income to ₹5 lakh or less",
-     "detail": "80C, 80D, HRA and the other old-regime deductions can take you under the line."
+     "detail": "80C, 80D (now sections 123 and 126), HRA and the other old-regime deductions can take you under the line."
     },
     {
      "title": "Let it apply itself",
@@ -4606,7 +4606,7 @@
     "Policy documents showing premium and sum assured"
    ],
    "watch_out": [
-    "The death benefit is always tax-free.",
+    "The death benefit is tax-free whatever the premium; only a keyman policy, held by a business on an employee’s life, is left out.",
     "Stop paying before two years of premiums are in, and the old-regime deductions you took on it are added back to your income."
    ],
    "url": "https://manishpolidas.github.io/taxbachat/ulip-maturity/",
@@ -4659,14 +4659,14 @@
     },
     {
      "title": "Expect TDS on a taxable payout",
-     "detail": "The insurer deducts 2% TDS on the income part, if the payout is ₹1 lakh or more."
+     "detail": "The insurer deducts 2% TDS on the income part if what it pays you in the year is more than ₹1 lakh (section 393(1), Sl. No. 8(i))."
     }
    ],
    "need": [
     "Policy documents and premium receipts"
    ],
    "watch_out": [
-    "The death benefit is tax-free in every case.",
+    "The death benefit is tax-free whatever the premium; only a keyman policy, held by a business on an employee’s life, is left out.",
     "Stop paying before two years of premiums are in, and the old-regime deductions you took on it are added back to your income."
    ],
    "url": "https://manishpolidas.github.io/taxbachat/life-insurance-maturity/",
@@ -5452,8 +5452,8 @@
   {
    "slug": "claim-what-your-employer-missed",
    "name": "Claim what your employer missed, in your return",
-   "summary": "Missed your employer’s proof deadline? HRA, 80C, 80D and home-loan interest left out of your TDS can still be claimed in your ITR in the old regime, and the extra tax comes back as a refund.",
-   "intro": "Missed your employer’s proof deadline? HRA, 80C, 80D and home-loan interest left out of your TDS can still be claimed in your ITR in the old regime, and the extra tax comes back as a refund.",
+   "summary": "Missed your employer’s proof deadline? HRA, 80C, 80D (now sections 123 and 126) and home-loan interest left out of your TDS can still be claimed in your ITR in the old regime, and the extra tax comes back as a refund.",
+   "intro": "Missed your employer’s proof deadline? HRA, 80C, 80D (now sections 123 and 126) and home-loan interest left out of your TDS can still be claimed in your ITR in the old regime, and the extra tax comes back as a refund.",
    "topic": "Your salary",
    "kind": "Timing",
    "done_by": "You",
@@ -5965,7 +5965,7 @@
     },
     {
      "title": "Top up if the cover is thin",
-     "detail": "A personal or top-up policy you pay for yourself gets 80D in the old regime."
+     "detail": "A personal or top-up policy you pay for yourself gets 80D (now section 126) in the old regime."
     },
     {
      "title": "Plan for when you leave",
@@ -6234,8 +6234,8 @@
   {
    "slug": "huf-as-a-separate-taxpayer",
    "name": "An HUF as a taxpayer of its own",
-   "summary": "A Hindu Undivided Family files its own return with its own slabs and, in the old regime, its own 80C and 80D, so income from family property or gifts to the HUF is taxed apart from yours.",
-   "intro": "A Hindu Undivided Family files its own return with its own slabs and, in the old regime, its own 80C and 80D, so income from family property or gifts to the HUF is taxed apart from yours.",
+   "summary": "A Hindu Undivided Family files its own return with its own slabs and, in the old regime, its own 80C and 80D (now sections 123 and 126), so income from family property or gifts to the HUF is taxed apart from yours.",
+   "intro": "A Hindu Undivided Family files its own return with its own slabs and, in the old regime, its own 80C and 80D (now sections 123 and 126), so income from family property or gifts to the HUF is taxed apart from yours.",
    "topic": "Kids and family",
    "kind": "Structure",
    "done_by": "A CA",
@@ -6295,7 +6295,7 @@
     "Income that genuinely belongs to the HUF"
    ],
    "watch_out": [
-    "An HUF can’t take the 87A rebate, so it pays tax above the basic exemption.",
+    "An HUF can’t take the 87A rebate (now section 156), so it pays tax above the basic exemption.",
     "Income from your own property put into the HUF is still taxed as yours, and your salary can’t go through it.",
     "An HUF ends only by partition among the members, which has rules of its own."
    ],
@@ -6615,7 +6615,7 @@
    "steps": [
     {
      "title": "Get the disability certificate",
-     "detail": "From a medical authority, of the kind used for the 80U deduction, usually showing a disability of 40% or more."
+     "detail": "From a medical authority, of the kind used for the 80U deduction (now section 154), usually showing a disability of 40% or more."
     },
     {
      "title": "Put savings in the child’s name",
@@ -7812,7 +7812,7 @@
    "watch_out": [
     "Selling is taxed: gains are long-term after 12 months and pay 12.5%; sooner, they are added to your income.",
     "Trading is thin, so buying or selling quickly can mean a poor price.",
-    "These are not 54EC capital gains bonds, whose interest is taxed."
+    "These are not 54EC (now section 85) capital gains bonds, whose interest is taxed."
    ],
    "url": "https://manishpolidas.github.io/taxbachat/tax-free-bonds/",
    "markdown": "https://manishpolidas.github.io/taxbachat/tax-free-bonds.md"
@@ -8019,7 +8019,7 @@
    ],
    "watch_out": [
     "Money left unused at the end of the period is taxed as a capital gain in the year the period ends; you can then withdraw it.",
-    "It doesn’t work for 54EC bonds, whose 6 months can’t be stretched.",
+    "It doesn’t work for 54EC bonds (now section 85), whose 6 months can’t be stretched.",
     "Withdrawals follow the scheme’s rules, so keep proof of what you spent."
    ],
    "url": "https://manishpolidas.github.io/taxbachat/capital-gains-account-scheme/",
@@ -8216,8 +8216,8 @@
   {
    "slug": "reinvest-after-compulsory-acquisition",
    "name": "House or land taken by the government: the time to reinvest starts when the compensation arrives",
-   "summary": "If your house or land is compulsorily acquired under a law and the compensation isn’t paid on the date of transfer, the time you have to buy a new house or farmland, buy 54EC bonds or use a Capital Gains Account counts from the day you receive the compensation.",
-   "intro": "If your house or land is compulsorily acquired under a law and the compensation isn’t paid on the date of transfer, the time you have to buy a new house or farmland, buy 54EC bonds or use a Capital Gains Account counts from the day you receive the compensation.",
+   "summary": "If your house or land is compulsorily acquired under a law and the compensation isn’t paid on the date of transfer, the time you have to buy a new house or farmland, buy 54EC bonds (now section 85) or use a Capital Gains Account counts from the day you receive the compensation.",
+   "intro": "If your house or land is compulsorily acquired under a law and the compensation isn’t paid on the date of transfer, the time you have to buy a new house or farmland, buy 54EC bonds (now section 85) or use a Capital Gains Account counts from the day you receive the compensation.",
    "topic": "Selling property",
    "kind": "Timing",
    "done_by": "You",
@@ -9333,7 +9333,7 @@
     },
     {
      "title": "Declare at least 50% as profit",
-     "detail": "Show half your receipts as profit, or more if you earned more, and file by 31 August 2027 in ITR-4, if you are resident (not RNOR), your total income is up to ₹50 lakh and none of these apply: you are a company director, held unlisted shares, have foreign assets or income, short-term capital gains (or 112A gains above ₹1.25 lakh), more than two house properties, farming income over ₹5,000, a loss to carry forward, deferred ESOP tax, or special-rate income; otherwise ITR-3. No books or audit are needed."
+     "detail": "Show half your receipts as profit, or more if you earned more, and file by 31 August 2027 in ITR-4, if you are resident (not RNOR), your total income is up to ₹50 lakh and none of these apply: you are a company director, held unlisted shares, have foreign assets or income, short-term capital gains (or long-term gains under section 198, old 112A, above ₹1.25 lakh), more than two house properties, farming income over ₹5,000, a loss to carry forward, deferred ESOP tax, or special-rate income; otherwise ITR-3. No books or audit are needed."
     },
     {
      "title": "Pay advance tax by 15 March",
@@ -9420,7 +9420,7 @@
     },
     {
      "title": "Pay advance tax by 15 March and file",
-     "detail": "One advance tax payment by 15 March covers the year. File by 31 August 2027, as no audit is needed, in ITR-4, if you are resident (not RNOR), your total income is up to ₹50 lakh and none of these apply: you are a company director, held unlisted shares, have foreign assets or income, short-term capital gains (or 112A gains above ₹1.25 lakh), more than two house properties, farming income over ₹5,000, a loss to carry forward, deferred ESOP tax, or special-rate income; otherwise ITR-3."
+     "detail": "One advance tax payment by 15 March covers the year. File by 31 August 2027, as no audit is needed, in ITR-4, if you are resident (not RNOR), your total income is up to ₹50 lakh and none of these apply: you are a company director, held unlisted shares, have foreign assets or income, short-term capital gains (or long-term gains under section 198, old 112A, above ₹1.25 lakh), more than two house properties, farming income over ₹5,000, a loss to carry forward, deferred ESOP tax, or special-rate income; otherwise ITR-3."
     }
    ],
    "need": [
@@ -9499,7 +9499,7 @@
     },
     {
      "title": "Declare it in your return",
-     "detail": "Show at least that profit and file by 31 August 2027 (no books or audit are needed) in ITR-4, if you are resident (not RNOR), your total income is up to ₹50 lakh and none of these apply: you are a company director, held unlisted shares, have foreign assets or income, short-term capital gains (or 112A gains above ₹1.25 lakh), more than two house properties, farming income over ₹5,000, a loss to carry forward, deferred ESOP tax, or special-rate income; otherwise ITR-3."
+     "detail": "Show at least that profit and file by 31 August 2027 (no books or audit are needed) in ITR-4, if you are resident (not RNOR), your total income is up to ₹50 lakh and none of these apply: you are a company director, held unlisted shares, have foreign assets or income, short-term capital gains (or long-term gains under section 198, old 112A, above ₹1.25 lakh), more than two house properties, farming income over ₹5,000, a loss to carry forward, deferred ESOP tax, or special-rate income; otherwise ITR-3."
     }
    ],
    "need": [
@@ -11511,7 +11511,7 @@
     "Audited accounts for the years you claim"
    ],
    "watch_out": [
-    "Not available if the company chooses the 22% rate (the old section 115BAA).",
+    "Not available if the company chooses the 22% rate (section 200, the old section 115BAA).",
     "Minimum alternate tax can still apply on book profits."
    ],
    "url": "https://manishpolidas.github.io/taxbachat/startup-tax-holiday/",
@@ -11807,11 +11807,11 @@
    },
    "sources": [
     {
-     "name": "Income-tax Act, 2025: section 6 (residence) and Schedule IV, serials 1 and 14",
+     "name": "Income-tax Act, 2025: section 6 (residence), section 11 and Schedule IV, serial 1 (NRE interest) and serial 14 (FCNR interest, old 10(15)(iv)(fa)) (Gazette pages 516 and 519)",
      "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
     }
    ],
-   "checked": "2026-12-09",
+   "checked": "2026-12-23",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -11838,6 +11838,7 @@
    ],
    "watch_out": [
     "Once you’re back for good, NRE interest is taxable; FCNR deposits stay tax-free to maturity while you’re RNOR.",
+    "NRE interest is tax-free while you’re a person resident outside India under FEMA, the rule your bank applies (Schedule IV, serial 1). FCNR interest is tax-free while you’re a non-resident or RNOR for tax, on a foreign-currency deposit with a scheduled bank that the Reserve Bank allows (Schedule IV, serial 14, which carries over old section 10(15)(iv)(fa) with its conditions).",
     "This is Indian tax only; the country you live in may tax the interest."
    ],
    "url": "https://manishpolidas.github.io/taxbachat/nre-and-fcnr-interest/",
@@ -11871,7 +11872,7 @@
    },
    "sources": [
     {
-     "name": "Income-tax Act, 2025: section 6, residence (sub-sections 6 to 14)",
+     "name": "Income-tax Act, 2025: section 6, residence (sub-sections 6 to 14), and Schedule IV, serial 14, FCNR interest while not ordinarily resident (old 10(15)(iv)(fa)) (Gazette page 519)",
      "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
     }
    ],
@@ -12033,7 +12034,7 @@
    "steps": [
     {
      "title": "Work out the gain first",
-     "detail": "With a CA, work out your capital gain and any exemption you’ll claim, such as a new house under section 54 or 54EC bonds."
+     "detail": "With a CA, work out your capital gain and any exemption you’ll claim, such as a new house under section 82 (old 54) or 54EC bonds (now section 85)."
     },
     {
      "title": "Apply before the sale",
@@ -12244,7 +12245,7 @@
     },
     {
      "title": "Investment income at 20%",
-     "detail": "Interest and dividends from these assets are taxed at a flat 20%, with no expense deducted. If your gross total income is only this income and such long-term gains, no Chapter VIII deduction such as 80C is allowed; otherwise those deductions come off the rest of your income only."
+     "detail": "Interest and dividends from these assets are taxed at a flat 20%, with no expense deducted. If your gross total income is only this income and such long-term gains, no Chapter VIII deduction such as 80C (now section 123) is allowed; otherwise those deductions come off the rest of your income only."
     },
     {
      "title": "Long-term gains at 12.5%",
@@ -12595,7 +12596,7 @@
     },
     {
      "title": "Give the bank the declaration",
-     "detail": "Fill in the declaration in Form 125 (Form 12BBA under the old rules) with any deductions you claim, such as 80C, 80D or 80TTB."
+     "detail": "Fill in the declaration in Form 125 (Form 12BBA under the old rules) with any deductions you claim, such as 80C, 80D or 80TTB (now sections 123, 126 and 153)."
     },
     {
      "title": "Let the bank deduct the tax",
@@ -12724,7 +12725,7 @@
     },
     {
      "title": "Still report the interest",
-     "detail": "Interest is taxable whether or not TDS is cut; show all of it in your return, and in the old regime claim 80TTB on up to ₹50,000."
+     "detail": "Interest is taxable whether or not TDS is cut; show all of it in your return, and in the old regime claim 80TTB (now section 153) on up to ₹50,000."
     }
    ],
    "need": [
@@ -12781,7 +12782,7 @@
    "steps": [
     {
      "title": "Add up your old-regime deductions",
-     "detail": "HRA, 80C, 80D, home-loan interest, NPS and the rest. The new regime drops almost all of them but has lower slab rates and no tax up to ₹12 lakh of taxable income."
+     "detail": "HRA, 80C, 80D, home-loan interest, NPS and the rest (sections 123 to 154 of the 2025 Act). The new regime drops almost all of them but has lower slab rates and no tax up to ₹12 lakh of taxable income."
     },
     {
      "title": "Work out the tax both ways",
@@ -12869,8 +12870,8 @@
   {
    "slug": "file-on-time-to-keep-old-regime",
    "name": "File on time to keep the old regime",
-   "summary": "If you have no business income, you can pick the old regime only in a return filed by the due date, 31 July. File late and you are taxed in the new regime, losing HRA, 80C and the rest.",
-   "intro": "If you have no business income, you can pick the old regime only in a return filed by the due date, 31 July. File late and you are taxed in the new regime, losing HRA, 80C and the rest.",
+   "summary": "If you have no business income, you can pick the old regime only in a return filed by the due date, 31 July. File late and you are taxed in the new regime, losing HRA, 80C (now section 123) and the rest.",
+   "intro": "If you have no business income, you can pick the old regime only in a return filed by the due date, 31 July. File late and you are taxed in the new regime, losing HRA, 80C (now section 123) and the rest.",
    "topic": "Every year",
    "kind": "Saves interest or a penalty",
    "done_by": "You",
@@ -12913,7 +12914,7 @@
     },
     {
      "title": "Collect Form 130 and your proofs",
-     "detail": "Employers issue Form 130 by mid-June. Gather rent receipts, 80C and 80D proofs and the home-loan certificate."
+     "detail": "Employers issue Form 130 by mid-June. Gather rent receipts, 80C and 80D proofs (sections 123 and 126 now) and the home-loan certificate."
     },
     {
      "title": "File and verify within 30 days",
@@ -14822,7 +14823,7 @@
     },
     {
      "title": "Use 80D instead",
-     "detail": "In the old regime, health insurance premiums you pay come off under 80D."
+     "detail": "In the old regime, health insurance premiums you pay come off under 80D (now section 126)."
     }
    ],
    "need": [
@@ -14837,8 +14838,8 @@
   {
    "slug": "mahila-samman-savings-certificate",
    "name": "Mahila Samman Savings Certificate",
-   "summary": "The two-year deposit for women and girls, paying 7.5%, took new money only until 31 March 2025. Its interest was always taxable, and it never counted for 80C.",
-   "intro": "The two-year deposit for women and girls, paying 7.5%, took new money only until 31 March 2025. Its interest was always taxable, and it never counted for 80C.",
+   "summary": "The two-year deposit for women and girls, paying 7.5%, took new money only until 31 March 2025. Its interest was always taxable, and it never counted for 80C (now section 123).",
+   "intro": "The two-year deposit for women and girls, paying 7.5%, took new money only until 31 March 2025. Its interest was always taxable, and it never counted for 80C (now section 123).",
    "topic": "80C and savings",
    "kind": "Structure",
    "done_by": "You",
@@ -14939,7 +14940,7 @@
     },
     {
      "title": "New loans",
-     "detail": "Interest up to ₹2 lakh a year on a home you live in, and principal under 80C, both in the old regime."
+     "detail": "Interest up to ₹2 lakh a year on a home you live in, and principal under 80C (now section 123), both in the old regime."
     }
    ],
    "need": [
@@ -15061,7 +15062,7 @@
     },
     {
      "title": "Bought from 23 July 2024",
-     "detail": "Only 12.5% without indexation. Reinvesting in a house under section 54, or in 54EC bonds, still saves the tax."
+     "detail": "Only 12.5% without indexation. Reinvesting in a house under section 82 (old 54), or in bonds under section 85 (old 54EC), still saves the tax."
     }
    ],
    "need": [
@@ -15119,7 +15120,7 @@
     },
     {
      "title": "What’s similar now",
-     "detail": "The Senior Citizens’ Savings Scheme takes up to ₹30 lakh and counts for 80C in the old regime."
+     "detail": "The Senior Citizens’ Savings Scheme takes up to ₹30 lakh and counts for 80C (now section 123) in the old regime."
     }
    ],
    "need": [

@@ -124,7 +124,7 @@ def tools(ui):
             ("Before you rely on it", ui.bullets([
                 f"Interest from savings accounts and other FDs counts too: add it all in the {ui.tool('deposit-interest-tax-calculator', 'interest income and TDS planner')}.",
                 f"Post office deposits and the Monthly Income Scheme: {ui.tool('deposit-return-calculator', 'deposit return calculator')}. "
-                f"A five-year tax-saver FD with the 80C deduction: {ui.tool('tax-saver-fd-calculator', 'tax-saver FD calculator')}.",
+                f"A five-year tax-saver FD with the 80C deduction (now section 123): {ui.tool('tax-saver-fd-calculator', 'tax-saver FD calculator')}.",
                 f"Against a debt or arbitrage fund: {ui.tool('fd-vs-debt-fund-calculator', 'FD or debt fund calculator')}.",
                 "Breaking an FD early usually costs a penalty on the rate; that is not worked out here.",
             ])),

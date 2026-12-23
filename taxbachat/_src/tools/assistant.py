@@ -1628,6 +1628,20 @@ for _q in _QA:
 PAGES.pop("deadlines/", None)
 # ---- END round-62 next-links-audit
 
+# ---- BEGIN round-62 cagr-xirr (the yearly return on an investment: CAGR from two values, XIRR from dated cash flows)
+Q("cagr-xirr", "invest", "What is the difference between CAGR, XIRR and absolute return, and how do I work out mine?",
+  "Absolute return is the gain as a share of what you put in, however long it took. CAGR is the steady yearly rate that turns "
+  "a start value into an end value, for one amount in and one out. XIRR is the yearly rate for money that went in or came out "
+  "on many dates, as in a SIP: the rate at which everything put in, grown to each date, matches everything got back. All three "
+  "are before tax; on listed shares and equity funds, long-term gains above ₹1.25 lakh a year are taxed at 12.5%.",
+  br=["ltcg-exemption-on-shares", "long-term-holding-periods"],
+  tl=["cagr-xirr-calculator", "sip-calculator", "mutual-fund-tax-calculator"],
+  alt=["cagr calculator", "xirr calculator", "how to calculate xirr", "how to calculate cagr", "cagr vs xirr", "xirr vs cagr",
+       "absolute return vs cagr", "annualised return mutual fund", "sip xirr", "xirr kaise nikale", "irr of investment",
+       "portfolio return calculator", "return after tax on mutual fund"],
+  kw="cagr xirr irr annualised annualized return compound annual growth rate absolute return cash flows sip portfolio", s=["itd"])
+# ---- END round-62 cagr-xirr
+
 
 def _curly(x):
     if isinstance(x, str):

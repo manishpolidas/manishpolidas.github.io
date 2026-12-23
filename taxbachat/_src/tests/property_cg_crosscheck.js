@@ -15,6 +15,8 @@
 //                                       "Non-resident" and the exemption page with res "nr"
 //   property-purchase-tds-calculator    1% TDS against the property page's buyer's-TDS hint
 //   inflation-calculator                "indexed cost" mode: indexed cost, both gains, the lower option; and its CII
+//   home-sale-net-proceeds-calculator   the tax, the buyer's TDS (both TDS pages), net = price − tax, and the tax left
+//                                       with 54EC bonds against the exemption page (section 9)
 //   ask                                 a property-gain question gets no share-rate tax figure and points to the
 //                                       property calculator
 // Pages left out, by design: capital-gains-statement-analyser (reads broker statements; no land or building rows, and
@@ -519,6 +521,63 @@ const fyName = (y) => y + "-" + String(y + 1).slice(2);
       "inflation page prints " + Object.keys(ciiInf.page).length + " years, property page " + printed.length + " (" + printed.join(", ") + ")");
   }
 
+  // ---- 9. home-sale-net-proceeds-calculator (round 61): the same sale, no loan and no costs. Its tax is the property
+  // page's; its TDS is the purchase TDS page's (higher of price and stamp value) for a resident and the NRI page's for a
+  // non-resident; net after tax is the price less the tax; with bonds set aside, the tax left is the exemption page's
+  // (never more: it takes the lower of the 12.5% and the indexed route after the exemption, as the property page does
+  // before it; equal when the bonds cover the whole gain).
+  {
+    const HS = "home-sale-net-proceeds-calculator";
+    const base = (s) => ({ asset: "land", acq: "buy", pdate: s.pdate, pcost: s.pcost, sdate: s.sdate, sprice: s.sprice, stamp: s.stamp,
+      impd_1: "", impa_1: 0, fmv01: 0, stamp01: 0, loan: 0, brok: 0, ocost: 0, salary: 0, other: s.inc, ded: 0, age: 35, regime: "new", res: s.res,
+      newhouse: 0, cgas: 0, owned: "0", two: false, lowcert: false });
+    const ltc = cases.filter((s) => s.m.lt && s.useG > 0);
+    let hs, hsB;
+    {
+      const rel = HS + "/", p = await open(rel);
+      hs = await ev(p, rel, (sc) => sc.map((s) => { const r = __R("home-sale-net-proceeds-calculator", Object.assign(s.b, { bonds: 0 })); return r.empty ? null : r.n; }),
+        cases.map((s) => ({ b: base(s) })));
+      hsB = await ev(p, rel, (sc) => sc.map((s) => { const r = __R("home-sale-net-proceeds-calculator", Object.assign(s.b, { bonds: s.bonds })); return r.empty ? null : r.n; }),
+        ltc.map((s) => ({ b: base(s), bonds: Math.min(s.useG, caps.c54ec) })));
+      await p.close();
+    }
+    let tdsR, tdsN, exT;
+    {
+      const rel = "property-purchase-tds-calculator/", p = await open(rel);
+      tdsR = await ev(p, rel, (sc) => sc.map((s) => __R("property-purchase-tds-calculator", { price: s.sprice, sdv: s.stamp, basis: "high", land: "bld", res: "res",
+        ss_1: 0, bs_1: 0, dt_1: "", am_1: 0, sp_1: "y" }).n.tds), cases);
+      await p.close();
+    }
+    {
+      const rel = "nri-property-tds-calculator/", p = await open(rel);
+      tdsN = await ev(p, rel, (sc) => sc.map((s) => __R("nri-property-tds-calculator", { price: s.sprice, sdv: s.stamp, cost: 0, exp: 0, ex: 0, oinc: 0, sreg: "new",
+        term: s.m.lt ? "lt" : "st", buyer: "ind", pd: s.sdate }).n.tds), cases);
+      await p.close();
+    }
+    {
+      const rel = "capital-gains-exemption-calculator/", p = await open(rel);
+      exT = await ev(p, rel, (sc) => sc.map((s) => __R("capital-gains-exemption-calculator", { gain: s.useG, rate: s.m.method === "idx" ? "idx" : "flat", asset: "land",
+        sdate: s.sdate, net: 0, newhouse: 0, cgas: 0, bonds: Math.min(s.useG, s.cap), newagri: 0, salary: 0, other: s.inc, ded: 0, age: 35, regime: "new", res: s.res }).n.tax),
+        ltc.map((s) => Object.assign({ cap: caps.c54ec }, s)));
+      await p.close();
+    }
+    cases.forEach((s, i) => {
+      const n = hs && hs[i], tag = s.id + "|" + inr(s.inc) + "|" + s.res;
+      if (!n) { check(HS + " works it out|" + tag, false, "no answer"); return; }
+      const wantTds = s.res === "nr" ? tdsN && tdsN[i] : tdsR && tdsR[i];
+      check(HS + " tax|" + tag, n.tax === s.m.tax, tag + ": " + HS + " " + inr(n.tax) + ", property page " + inr(s.m.tax));
+      check(HS + " TDS|" + tag, n.tds === wantTds, tag + ": " + HS + " " + inr(n.tds) + ", " + (s.res === "nr" ? "NRI" : "purchase") + " TDS page " + inr(wantTds));
+      check(HS + " net = price − tax|" + tag, n.net === s.sprice - s.m.tax && n.cash === s.sprice - n.tds && n.due === n.tax - n.tds,
+        tag + ": net " + inr(n.net) + " (want " + inr(s.sprice - s.m.tax) + "), cash " + inr(n.cash) + ", due " + inr(n.due));
+    });
+    ltc.forEach((s, i) => {
+      const n = hsB && hsB[i], e = exT && exT[i], tag = s.id + "|" + inr(s.inc) + "|" + s.res, whole = Math.min(s.useG, caps.c54ec) === s.useG;
+      if (!n) { check(HS + " with bonds works it out|" + tag, false, "no answer"); return; }
+      check(HS + " bonds: exemption page tax|" + tag, whole ? n.tax === e : n.tax <= e,
+        tag + ": " + inr(Math.min(s.useG, caps.c54ec)) + " in bonds, " + HS + " tax " + inr(n.tax) + ", exemption page " + inr(e) + (whole ? " (should be equal)" : " (should be no more)"));
+    });
+  }
+
   // ---- 8. Ask: a property gain gets no listed-share tax figure, and the property calculator
   {
     const rel = "ask/", p = await open(rel);
@@ -552,7 +611,7 @@ const fyName = (y) => y + "-" + String(y + 1).slice(2);
       inr(caps.c54) + ", 54EC " + inr(caps.c54ec) + ", 54F " + inr(caps.c54f));
     console.log("Tax the sale adds (property page first, then the pages that take it):\n  " + table.join("\n  "));
   }
-  console.log(`property capital gains cross-check: ${1 + Object.keys(OTHERS).length + 5} pages, ${SALES.length} sales × ${INCOMES.length} incomes × 2 residencies, ` +
+  console.log(`property capital gains cross-check: ${1 + Object.keys(OTHERS).length + 6} pages, ${SALES.length} sales × ${INCOMES.length} incomes × 2 residencies, ` +
     `${EDGES.length} holding edges; ${results.length} checks, ${fails} failed, ${skipped} known-bug checks skipped (FIXME above)`);
   process.exit(fails ? 1 : 0);
 })();

@@ -1601,6 +1601,21 @@ Q("freelancer-rate", "biz", "How much should I charge as a freelancer to take ho
   kw="freelancer rate hourly day rate fee charge take-home billable hours 44ada presumptive gst pricing", s=["efile"])
 # ---- END round-61 freelancer-rate
 
+# ---- BEGIN round-61 home-sale (cash left after selling a home: loan, costs, buyer's TDS, tax on the gain, set-aside)
+Q("home-sale-cash", "invest", "How much money will I actually get when I sell my house?",
+  "On the sale day: the price, less the home loan the bank closes, less brokerage and other selling costs, less the TDS the "
+  "buyer deducts (1% of the price or stamp duty value, whichever is higher, at ₹50 lakh or more, for a resident seller; the "
+  "capital gains rate on the whole price for a non-resident). The TDS is a credit, not an extra tax: your tax on the gain, "
+  "less the TDS, is paid later as advance tax or with your return, or comes back as a refund. Money put into a new house or "
+  "54EC bonds (now section 85) in time cuts the tax.",
+  br=["indexation-choice-on-property", "section-54-new-house", "section-54ec-bonds", "sell-within-10-percent-of-circle-rate"],
+  tl=["home-sale-net-proceeds-calculator", "property-capital-gains-calculator", "capital-gains-exemption-calculator"],
+  alt=["net proceeds from sale of house", "cash after selling flat", "how much will i get after selling my flat",
+       "house sale money after tax", "sell house with home loan", "sale proceeds after tds and tax", "flat bechne ke baad kitna paisa milega",
+       "home loan closure on sale", "net amount after property sale", "money left after selling property"],
+  kw="sell house flat home net proceeds cash in hand loan closure brokerage tds 194ia tax on sale set aside reinvest", s=["itd"])
+# ---- END round-61 home-sale
+
 
 def _curly(x):
     if isinstance(x, str):

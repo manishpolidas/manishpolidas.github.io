@@ -588,22 +588,25 @@
     // 80D
     var selfLim = age >= 60 ? LIM.d80sr : LIM.d80, page = r.s("page", "u60"), parLim = page === "60" ? LIM.d80sr : LIM.d80;
     var d80s = r.n("d80s"), d80sc = r.n("d80sc"), smed = r.n("smed"), d80p = r.n("d80p"), d80pc = r.n("d80pc"), pmed = r.n("pmed");
-    var chkS = Math.min(d80sc, LIM.chk), chkP = Math.min(d80pc, LIM.chk - chkS);
     if (d80sc + d80pc > LIM.chk) bad("check-ups count up to ₹5,000 in all, for the whole family and parents together.");
     var sm = age >= 60 && !d80s ? smed : 0, pm = page === "60" && !d80p ? pmed : 0;
     if (smed && age < 60) bad("medical bills count under 80D only for someone 60 or older with no health insurance.");
     if (smed && age >= 60 && d80s) bad("your medical bills count only if you have no health insurance; we counted the premium.");
     if (pmed && page !== "60") bad("parents’ medical bills count only if a parent is 60 or older and has no health insurance.");
     if (pmed && page === "60" && d80p) bad("parents’ medical bills count only if they have no health insurance; we counted the premium.");
+    // The ₹5,000 for check-ups (section 126(3)) is one aggregate for both limits: your check-ups use only the part of it
+    // that fits under your own limit after premiums and bills, and your parents' check-ups get the rest (as on
+    // health-insurance-80d-calculator; until 23 Dec 2026 a check-up that counted for nothing still used up the ₹5,000).
     var sL = selfLim, a1 = Math.min(d80s, sL); sL -= a1;
-    var a2 = Math.min(chkS, sL); sL -= a2;
-    var a3 = Math.min(sm, sL);
+    var a3 = Math.min(sm, sL); sL -= a3;
+    var a2 = Math.min(d80sc, LIM.chk, sL);
+    var chkP = Math.min(d80pc, LIM.chk - a2);
     row("health-insurance-80d", "Health insurance, you and family", d80s, a1, 0);
     row("preventive-health-check-up", "Check-ups, you and family", d80sc, a2, 0);
     row("medical-bills-of-an-uninsured-senior", "Your medical bills (60+, no insurance)", smed, a3, 0);
     var pL = parLim, p1 = Math.min(d80p, pL); pL -= p1;
-    var p2 = Math.min(chkP, pL); pL -= p2;
-    var p3 = Math.min(pm, pL);
+    var p3 = Math.min(pm, pL); pL -= p3;
+    var p2 = Math.min(chkP, pL);
     row("parents-health-insurance-80d", "Parents’ health insurance", d80p, p1, 0);
     row("preventive-health-check-up", "Parents’ check-ups", d80pc, p2, 0);
     row("medical-bills-of-an-uninsured-senior", "Parents’ medical bills (60+, no insurance)", pmed, p3, 0);

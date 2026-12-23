@@ -106,18 +106,18 @@
    }
   },
   {
-   "name": "Rent deposit 1,00,000 at 9% for 6 months: interest 100000*9%*6/12 = 4,500 taxable",
+   "name": "Rent deposit 3,00,000 at 9% for 6 months: over the 2,00,000 loan limit of rule 15, so interest 300000*9%*6/12 = 13,500 taxable",
    "in": {
-    "deposit": 100000,
+    "deposit": 300000,
     "rate": 9,
     "deposit_months": 6
    },
    "expect": {
-    "n.taxable": 4500
+    "n.taxable": 13500
    }
   },
   {
-   "name": "Deposit 15,000 is under 20,000: nothing taxable",
+   "name": "Deposit 15,000 is under the 2,00,000 loan limit: nothing taxable",
    "in": {
     "deposit": 15000,
     "rate": 9
@@ -167,6 +167,28 @@
    },
    "expect": {
     "empty": true
+   }
+  },
+  {
+   "name": "Regression (round 62): deposit 1,50,000 at 9% is under the 2,00,000 interest-free loan limit of rule 15(5) Table IV (the old rule had 20,000): nothing taxable",
+   "in": {
+    "deposit": 150000,
+    "rate": 9,
+    "deposit_months": 12
+   },
+   "expect": {
+    "n.taxable": 0
+   }
+  },
+  {
+   "name": "Deposit exactly 2,00,000 at 9%: not exceeding the limit, nothing taxable",
+   "in": {
+    "deposit": 200000,
+    "rate": 9,
+    "deposit_months": 12
+   },
+   "expect": {
+    "n.taxable": 0
    }
   }
  ]

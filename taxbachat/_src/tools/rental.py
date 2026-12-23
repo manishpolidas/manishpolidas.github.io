@@ -159,7 +159,7 @@ def _multi(ui):
                  "kind_2": "self", "exp_2": "240000", "int_2": "120000", "name_2": "Hometown house",
                  "kind_3": "vac", "exp_3": "360000", "int_3": "100000", "name_3": "Goa flat", "salary": "2500000"},
         related=["two-self-occupied-homes", "30-percent-deduction-on-rent", "interest-on-a-let-out-home", "house-property-loss-against-salary",
-                 "home-loan-interest-24b", "co-own-a-rental"],
+                 "home-loan-interest-24b", "co-own-a-rental", "arrears-and-unrealised-rent"],
         sections=[
             ("How it works", ui.steps([
                 ("Pick the homes that can be self-occupied", "A home you live in, or cannot live in for any reason, such as a home in another city. A home let at any time in the year cannot be one."),

@@ -57,7 +57,7 @@ def tools(ui):
              + fld("retCommutePct", "Share of pension commuted, %", "For example 33 or 50. Blank: 100%, the smallest tax-free part", "0", dec=True))
         + fs("Other claims you make now",
              fld("rent", "Rent paid a year", "", "0", p="rent")
-             + seg("city", "City", [("metro", "8 big cities"), ("other", "Elsewhere")], p="city")
+             + seg("city", "City", [("metro", "8 big cities"), ("other", "Elsewhere")], "Big 8: Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune, Ahmedabad", p="city")
              + fld("c80", "Other 80C", "Life insurance, ELSS, tuition; not your PF or PPF", "0")
              + fld("d80self", "Health premium: you, spouse and children", "", "0")
              + fld("d80par", "Health premium: your parents", "", "0")

@@ -39,6 +39,17 @@ pages, and one script in `_src/static/t/` does the sums. You never touch the gen
 4. Say what the calculator assumes and what it leaves out (in `assume`, the small print, or a section), and
    when someone should see a chartered accountant.
 5. Write tests from hand-worked examples (do the sums yourself, in the case name), not from what the code returns.
+6. Budget figures (slabs, rebate, standard deduction, deduction caps, capital-gains rates) are never typed into a
+   page: read them from `static/tax.js` (`TB.tax.L`, `TB.tax.slabsFor`, `TB.tax.SPECIAL`) in a script, or through
+   `taxjs.py` (`from taxjs import F, rupees`) in Python. `tests/config_literals.py` and `tests/break_figures.py` fail
+   on a copy that is not listed with a reason.
+7. Section numbers: the 2025 Act's number, confirmed in the Act text, next to the old one. A source that cites the
+   Gazette gives the page as a number. `tests/break_sources.py` checks every break and calculator: official hosts
+   only, `checked` / `verified` no more than a year old, the new number wherever an old one is named, no url twice.
+8. Deadlines are read from `config.DEADLINES` or `tools/tax_calendar.py`, and text that stops being right on a day
+   switches by itself (`ui.until`, `data-until` / `data-from`) or gets a `STALE_TEXT` row in `build.py`.
+   `tests/deadline_text.py` fails a date that is not the deadline's, or one that still reads as to come after it
+   has passed.
 
 ## Voice
 
@@ -95,7 +106,7 @@ the amount in the largest Indian unit with up to 2 decimals ("₹15 lakh", "₹1
 field is a `ui.fld` amount (no `dec`, not `kind="text"`, id not ending in `age`) whose label doesn't ask for a count
 (days, months, years, children, members, shares, an age); add `data-nowords` to an input to leave it out. It is the
 field's `aria-describedby`, not a live region, and sits over the row's rule, so it never moves the page. Hindi pages
-get हज़ार / लाख / करोड़ from tools/_hi_ui.py. Tested by tests/amount_words.js.
+get हज़ार / लाख / करोड़ from the Hindi package (tools/i18n/hi/). Tested by tests/amount_words.js.
 
 ```
 ui.fld(id, label, small="", ph="0", dec=False, neg=False, p=None, val="", kind="num")
@@ -275,8 +286,34 @@ python3 tests/links.py                          # every link in the built site
 `tests/serve.js` serves the site on a free port for your own Playwright checks (`require("playwright")` works from
 any folder). Look at your pages at 390px and 1280px wide before you finish.
 
+Before you finish, also run the checks your change touches: `python3 tests/config_literals.py`,
+`python3 tests/break_figures.py`, `python3 tests/break_sources.py`, `python3 tests/deadline_text.py` (after a build),
+`python3 tests/seo_new.py` and `python3 tests/maintaining_doc.py`. Each prints what to fix, and the allowlist file it
+reads (`tests/*_ok.json`) takes an entry only with a reason.
+
 Keeping the site current (quarterly rates, the yearly switch, the STALE_TEXT lint, VERIFY.md, release checklist):
-see [MAINTAINING.md](MAINTAINING.md).
+see [MAINTAINING.md](MAINTAINING.md). Putting a batch live: [GOLIVE.md](GOLIVE.md) and [DEPLOY.md](DEPLOY.md).
+
+## Checklists: a calculator, a break, a cross-check, a language
+
+The full checklists are in MAINTAINING.md ("How to add a calculator", "How to add a break", "How to add a
+cross-check", "How to add a language", "Ask blocks", "VERIFY rows and the verification page"). In short:
+
+- **A calculator**: `tools/<area>.py` dict and `static/t/<name>.js`; figures from `TB.tax`; official `sources` and
+  `verified`; deadlines from `config.DEADLINES`; hand-worked `tests/<area>.json` cases; `GUIDE_CALC` in `build.py`
+  if it answers a break's figure; an Ask answer naming it in `tl`, inside your own Ask block; a Hindi page only
+  through `tools/i18n/hi/calc/<slug>.py` and `tests/hindi.js`.
+- **A break**: a dict in a `B` list of `data/*.py` with every key `validate.py` requires, `old` and `new` section
+  numbers, official `refs` and `checked`, figures built from `taxjs.F`, `ends` / `ended_text` if it ends.
+- **A cross-check**: `tests/<area>_crosscheck.js`, found by `tests/all.py` by name; expected figures worked from
+  `TB.tax`, a pinned date, known disagreements as FIXME entries that report SKIP until fixed.
+- **A language**: a package `tools/i18n/<code>/` laid out like `tools/i18n/hi/`, enabled in `LANGS` and in the
+  package; a page publishes only at coverage 0.97 or more (`tools/i18n/README.md`).
+- **Ask blocks**: add `Q(...)` answers to `tools/assistant.py` only between `# ---- BEGIN round-NN <topic>` and
+  `# ---- END round-NN <topic>` lines of your own; the same for additions to `GUIDE_CALC` in `build.py`.
+- **Something unconfirmed**: hedge it on the page and add a VERIFY.md row. If it goes on the public
+  `verification-status` page (`ITEMS` in `tools/verify_page.py`), update the counts in VERIFY.md "Count" and in
+  `tests/verify_page.json`.
 
 Everything at once: `python3 tests/all.py --fast` (a minute or two; drop `--fast` for every page, the full layout pass
 and OCR). `--date 2027-04-10` pins the browser clock to that day (tests/clock.js); a JSON case file or case can set

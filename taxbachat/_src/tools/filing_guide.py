@@ -691,6 +691,7 @@ def tools(ui):
         + groups)
     heads = dict(
         slug="income-heads-finder", group="filing", order=15, also=["tax"],
+        next=[("winnings-tax-calculator", "Tax on lottery, game show and online game winnings"), ("which-itr-form", "Which ITR form to file")],
         name="Income heads finder",
         blurb="Pick or search your kinds of income and see the head each falls under, whether it is taxed, and where it goes in the return.",
         keywords=["head of income", "salary", "house property", "capital gains", "other sources", "business income",

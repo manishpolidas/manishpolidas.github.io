@@ -1,32 +1,16 @@
-/* Deposit return after tax: FD, RD and post office deposits. The TDS limits and rates are copied from static/t/dep-int.js
-   (interest income and TDS planner); the 80TTB cap is TB.tax.L.ttb and the tax on the interest goes through TB.tax like there.
+/* Deposit return after tax: FD, RD and post office deposits. The sums shared with the FD and RD calculator are in
+   static/t/dep-common.js (TB.dep): TDS limits and rates from the TDS rate finder's rows (page data), the 80TTB cap
+   TB.tax.L.ttb, and the tax on the interest through TB.tax.
    Post Office Time Deposit: India Post's scheme rule, as on the tax-saver FD page (static/t/ssav-calc.js, pay "po"): interest
    worked out quarterly and paid out once a year, amount × ((1 + rate ÷ 4)^4 − 1) a year, not added to the deposit. The
    "reinvested" view (tdre = "re") is an illustration of putting each year's interest back at the same rate. */
 (function () {
-  var T = TB.T, M = T.money, L = TB.tax.L;
+  var T = TB.T, M = T.money;
   var NAME = { fdc: "Bank FD, cumulative", fdp: "Bank FD, interest paid out", rd: "Recurring deposit", mis: "Post Office Monthly Income Scheme", td: "Post Office Time Deposit" };
   var NPY = { q: 4, m: 12, y: 1 };
   var a = function (s, t) { return "<a href=\"../" + s + "/\">" + t + "</a>"; };
-  // From dep-int.js: TDS rounded to the paisa, then to the rupee.
-  function tdsOf(base, rate) { return Math.round(Math.round(base * rate * 100) / 100); }
-
-  // Value after t years of a lump sum compounded n times a year.
-  function grow(P, r, n, t) { return P * Math.pow(1 + r / n, n * t); }
-  // RD: instalment R at the start of each month, compounded quarterly; value after m months.
-  function rdValue(R, r, m) {
-    var s = 0, i = r / 4;
-    for (var j = 1; j <= m; j++) s += R * Math.pow(1 + i, (m - j + 1) / 3);
-    return s;
-  }
-  // Monthly IRR of flows -R at months 0..N-1 and +F at N, by bisection; returned as a yearly rate.
-  function rdYield(R, N, F) {
-    var lo = -0.5, hi = 1, f = function (x) {
-      var s = 0; for (var j = 0; j < N; j++) s -= R * Math.pow(1 + x, N - j); return s + F;
-    };
-    for (var k = 0; k < 80; k++) { var mid = (lo + hi) / 2; if (f(mid) > 0) hi = mid; else lo = mid; }
-    return Math.pow(1 + (lo + hi) / 2, 12) - 1;
-  }
+  // Shared with the FD and RD calculator (static/t/dep-common.js): TDS rounding, lump-sum growth, RD value and RD yield.
+  var tdsOf = TB.dep.tdsOf, grow = TB.dep.grow, rdValue = TB.dep.rdValue, rdYield = TB.dep.rdYield;
 
   TB.tool({
     calc: function (v) {
@@ -54,17 +38,9 @@
       var interest = maturity - invested;
       if (payout && !tdPaid) interest = Math.round(amt * r * t);
 
-      var yr = TB.year(), inc = v.inc || 0, limit = senior ? 100000 : 50000, rate = noPan ? 0.20 : 0.10;
+      var yr = TB.year(), inc = v.inc || 0, rule = TB.dep.tdsRule(senior, noPan), limit = rule.limit, rate = rule.rate;
       var base = { regime: v.regime, age: v.sen === "y80" ? 80 : senior ? 65 : 30, year: yr, other: inc, std: 0 };
-      var without = TB.tax.compute(Object.assign({}, base, { dedOld: 0, dedNew: 0 }));
-      var cache = {};
-      function taxOn(i) {
-        i = Math.round(i); if (i <= 0) return 0;
-        if (cache[i] != null) return cache[i];
-        var ded = old && senior ? Math.min(L.ttb, i) : 0;
-        var w = TB.tax.compute(Object.assign({}, base, { other: inc + i, dedOld: ded, dedNew: 0 }));
-        return (cache[i] = Math.max(0, w.total - without.total));
-      }
+      var taxOn = TB.dep.taxer(base, senior);
       var nY = Math.ceil(months / 12), rows = [], totTds = 0, totTax = 0, csv = [["Year of deposit", "Interest earned", "TDS at one bank", "Tax on the interest", "Value at year end"]];
       for (var k = 1; k <= nY; k++) {
         var m0 = (k - 1) * 12, m1 = Math.min(k * 12, months), iy;

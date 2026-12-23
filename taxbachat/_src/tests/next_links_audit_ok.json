@@ -1,0 +1,8 @@
+{
+ "anchors": {},
+ "labels": {
+  "standard-deduction/|/taxbachat/income-tax-calculator/": "The button reads 'Work out your tax after the standard deduction'; the income tax calculator takes the standard deduction off salary in both regimes, so the label fits though its page never says 'standard deduction' in the title or blurb."
+ },
+ "orphans": {},
+ "scripts": {}
+}

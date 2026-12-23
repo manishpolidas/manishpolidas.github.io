@@ -28,6 +28,7 @@ def tools(ui):
     act61, act25 = "Income-tax Act, 1961", "Income-tax Act, 2025"
     page = dict(
         slug="tax-year-converter",
+        next=[("old-to-new-form-finder", "Old to new form numbers"), ("sections", "Old to new section numbers")],
         group="filing", order=8, who=["salaried", "biz", "inv", "senior"],
         name="Which year is it? Tax year and assessment year",
         blurb="Turn a date into its financial year, the old assessment year and the Act that applies: the 1961 Act up to "

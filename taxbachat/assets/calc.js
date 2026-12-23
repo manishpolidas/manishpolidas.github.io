@@ -108,12 +108,13 @@
     var max = Math.max(r.oldTax, r.newTax, 1);
     $("#oldBox").className = win === "old" ? "win" : "";
     $("#newBox").className = win === "new" ? "win" : "";
-    $("#oldTax").textContent = TB.inr(r.oldTax, true);
-    $("#newTax").textContent = TB.inr(r.newTax, true);
+    // Round 62: nothing typed yet shows a dash, not a ₹0 tax (as the other calculators' empty state).
+    $("#oldTax").textContent = r.income ? TB.inr(r.oldTax, true) : "—";
+    $("#newTax").textContent = r.income ? TB.inr(r.newTax, true) : "—";
     $("#oldBar").style.width = (r.oldTax / max) * 100 + "%";
     $("#newBar").style.width = (r.newTax / max) * 100 + "%";
-    $("#oldDl").innerHTML = dl(r.oldDed) + "<dt><b>Taxable income</b></dt><dd><b>" + TB.inr(r.oldTI, true) + "</b></dd>";
-    $("#newDl").innerHTML = dl(r.newDed) + "<dt><b>Taxable income</b></dt><dd><b>" + TB.inr(r.newTI, true) + "</b></dd>";
+    $("#oldDl").innerHTML = !r.income ? "" : dl(r.oldDed) + "<dt><b>Taxable income</b></dt><dd><b>" + TB.inr(r.oldTI, true) + "</b></dd>";
+    $("#newDl").innerHTML = !r.income ? "" : dl(r.newDed) + "<dt><b>Taxable income</b></dt><dd><b>" + TB.inr(r.newTI, true) + "</b></dd>";
     var hint = "";
     if (r.income) {
       if (r.be === null) hint = "<b>At this income the new regime wins whatever you claim.</b> Even deductions as large as your income would not make the old regime cheaper.";
@@ -129,8 +130,12 @@
     if (!cardBtn) {
       var wrap = document.createElement("div");
       wrap.className = "acts2";
-      wrap.innerHTML = '<button type="button" class="btn ghost" id="egcard">Make a share card</button> <button type="button" class="btn ghost" id="egcopy">Copy result</button>';
-      $("#hint").parentNode.insertBefore(wrap, $("#hint").nextSibling);
+      wrap.innerHTML = '<button type="button" class="btn ghost" id="egcard">Make a share card</button> <button type="button" class="btn ghost" id="egcopy">Copy result</button>' +
+        ' <button type="button" class="btn ghost" id="egwa">Share on WhatsApp</button>';
+      // Round 62: the actions go after "How we worked it out" (headline, figures, working, then what to do), as on
+      // the tools.js calculators.
+      var at = $("#cworkw") || $("#hint");
+      at.parentNode.insertBefore(wrap, at.nextSibling);
       cardBtn = $("#egcard");
       cardBtn.addEventListener("click", function () {
         var v2 = read(), r2 = compute(v2), w2 = r2.oldTax < r2.newTax ? "old" : "new";
@@ -138,10 +143,10 @@
         if (o) TB.card(o);
       });
       $("#egcopy").addEventListener("click", function () {
-        var t = $("#verdict").textContent + " " + $("#sub").textContent + " Old regime " + $("#oldTax").textContent + ", new regime " + $("#newTax").textContent + ". From TaxBachat: " + location.href.split("#")[0];
-        var b = $("#egcopy"), done = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy result"; }, 1500); };
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, function () {});
+        var t = $("#verdict").textContent + " " + $("#sub").textContent + " Old regime " + $("#oldTax").textContent + ", new regime " + $("#newTax").textContent + ". From TaxBachat: " + shareLink();
+        TB.copyText(t, $("#egcopy"));
       });
+      $("#egwa").addEventListener("click", function () { TB.whatsapp($("#verdict").textContent + " " + shareLink()); });
     }
     cardBtn.parentNode.hidden = !(r.income && diff > 0);
     if (TB.whatifPanel) TB.whatifPanel.refresh();
@@ -206,7 +211,7 @@
     s.src = base + "t/dg-whatif.js?v=1bd8d010";
     s.onload = function () {
       var panel = TB.whatifUI.mount({
-        after: $("#hint"),
+        after: $("#cworkw") || $("#hint"),
         ready: function () { return compute(read()).income > 0; },
         run: function (id) {
           var r = TB.whatifCalc(read(), state, id);
@@ -235,9 +240,26 @@
     seg(b.parentNode.getAttribute("data-seg"), b.getAttribute("data-v"));
     render();
   });
+  // ---- round 62 (result consistency): text the parser can't read gets the same note as on every tools.js calculator
+  // (tools.js T.read): "Not understood: ...", under the field, tied to it with aria-describedby. Cleared once it reads.
+  function badNote(el) {
+    if (!el || !el.parentNode) return;
+    var info = {}, h = el.parentNode.querySelector(".fhint");
+    TB.tax.parse(el.value, { info: info });
+    if (!info.bad && !h) return;
+    if (!h) { h = document.createElement("small"); h.className = "fhint"; h.id = el.id + "-hint"; el.parentNode.appendChild(h); }
+    var msg = info.bad ? "Not understood: type a number like 12,00,000 or 12 lakh. Minus signs are not accepted here." : "";
+    h.textContent = msg; h.hidden = !msg;
+    el.setAttribute("aria-invalid", msg ? "true" : "false");
+    var db = (el.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+    if (msg && db.indexOf(h.id) < 0) el.setAttribute("aria-describedby", db.concat(h.id).join(" "));
+  }
+  // ---- end round 62
   ids.forEach(function (id) {
     F[id].addEventListener("input", render);
+    F[id].addEventListener("input", function () { badNote(F[id]); });
     F[id].addEventListener("blur", function () {
+      if (!given(F[id]) && F[id].value.trim()) return;   // keep what can't be read, with its note, so it can be fixed
       var n = num(F[id].value);
       // A typed 0 for basic pay stays 0 (blank means half the salary); elsewhere 0 and blank are the same.
       F[id].value = n ? n.toLocaleString("en-IN") : id === "basic" && given(F[id]) ? "0" : "";
@@ -245,7 +267,7 @@
   });
   $("#reset").addEventListener("click", function (e) {
     e.preventDefault();
-    ids.forEach(function (id) { F[id].value = ""; });
+    ids.forEach(function (id) { F[id].value = ""; badNote(F[id]); });
     seg("age", 0); seg("emp", "pvt"); seg("city", "big"); seg("parsen", "no");
     render();
     try { localStorage.removeItem("tb-calc"); savedStr = lastRec = null; } catch (x) {}

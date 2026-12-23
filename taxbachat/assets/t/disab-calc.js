@@ -17,7 +17,7 @@
         });
       }
       var any = people.some(function (p) { return p.dis || p.ill; });
-      if (!any) return { empty: true, emptySub: "Tick a disability or a serious disease for yourself or a dependant." };
+      if (!any) return { empty: true, emptySub: "Choose a disability or a serious disease for yourself or a dependant." };
 
       var total = 0, d80u = 0, d80dd = 0, d80ddb = 0, rows = [], work = [], notes = [], flags = [];
       people.forEach(function (p) {

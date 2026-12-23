@@ -232,13 +232,14 @@
     $("#oBox").className = show && !zero && win === "old" ? "win" : "";
     $("#nLab").textContent = "New regime, " + (zero ? "no planning" : "your plan");
     $("#oLab").textContent = "Old regime, " + (zero ? "no planning" : "your plan");
-    $("#nTax").textContent = money(nT);
-    $("#oTax").textContent = money(oT);
+    // Round 62: nothing typed yet shows a dash, not a ₹0 tax (as the other calculators' empty state).
+    $("#nTax").textContent = show ? money(nT) : "—";
+    $("#oTax").textContent = show ? money(oT) : "—";
     $("#nBar").style.width = (nT / max) * 100 + "%";
     $("#oBar").style.width = (oT / max) * 100 + "%";
-    $("#nDl").innerHTML = zero ? dl([["Taxable income", money(N.base)]])
+    $("#nDl").innerHTML = !show ? "" : zero ? dl([["Taxable income", money(N.base)]])
       : dl([["No planning", money(N.tax0)], ["Your steps save", money(N.saved)], ["Taxable income", money(N.ti)]]);
-    $("#oDl").innerHTML = zero ? dl([["Taxable income", money(O.base)]])
+    $("#oDl").innerHTML = !show ? "" : zero ? dl([["Taxable income", money(O.base)]])
       : dl([["No planning", money(O.tax0)], ["Your steps save", money(O.saved)], ["Taxable income", money(O.ti)],
         ["New money you put in", money(O.cost)]]);
 
@@ -395,17 +396,35 @@
     var again = document.querySelector("#" + where + ' input[data-k="' + k + '"]');
     if (again) again.focus();
   });
+  // ---- round 62 (result consistency): text the parser can't read gets the same note as on every tools.js calculator
+  // (tools.js T.read): "Not understood: ...", under the field, tied to it with aria-describedby. Cleared once it reads.
+  function badNote(el) {
+    if (!el || !el.parentNode) return;
+    var info = {}, h = el.parentNode.querySelector(".fhint");
+    TB.tax.parse(el.value, { info: info });
+    if (!info.bad && !h) return;
+    if (!h) { h = document.createElement("small"); h.className = "fhint"; h.id = el.id + "-hint"; el.parentNode.appendChild(h); }
+    var msg = info.bad ? "Not understood: type a number like 12,00,000 or 12 lakh. Minus signs are not accepted here." : "";
+    h.textContent = msg; h.hidden = !msg;
+    el.setAttribute("aria-invalid", msg ? "true" : "false");
+    var db = (el.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+    if (msg && db.indexOf(h.id) < 0) el.setAttribute("aria-describedby", db.concat(h.id).join(" "));
+  }
+  // ---- end round 62
   ids.forEach(function (id) {
     F[id].addEventListener("input", render);
+    F[id].addEventListener("input", function () { badNote(F[id]); });
     F[id].addEventListener("blur", function () {
       if (!given(id)) return;
+      var info = {}; TB.tax.parse(F[id].value, { info: info });
+      if (info.bad) return;   // round 62: keep what can't be read, with its note, so it can be fixed
       var n = num(F[id].value);
       F[id].value = n.toLocaleString("en-IN");
     });
   });
   $("#sreset").addEventListener("click", function (e) {
     e.preventDefault();
-    ids.forEach(function (id) { F[id].value = ""; });
+    ids.forEach(function (id) { F[id].value = ""; badNote(F[id]); });
     off = {};
     seg("age", 0); seg("emp", "pvt"); seg("city", "big"); seg("par", "u60");
     render();

@@ -17,6 +17,7 @@
      hint     a note with an orange rule, HTML
      work     [[step, how, amount]] for "How we worked it out"; amount may be "" or a number
      notes    [HTML] small print
+     next     HTML: next steps (links to what to do or read next), shown after the working and the small print
      n        {key: number} the figures tests check
      text     plain text for "Copy result" (made from the verdict and rows if absent)
      share    the WhatsApp message (made from the verdict if absent); the link is added
@@ -424,6 +425,16 @@
         }).join("");
       }
       slot("tnotes", on && r.notes && r.notes.length, on && r.notes ? r.notes.map(function (n) { return "<p>" + n + "</p>"; }).join("") : "");
+      // ---- round 62 (result consistency): r.next, the result's own next steps, goes after the working and the small
+      // print (headline, key figures, working, assumptions, next steps), in a slot made on first use. Cleared when not
+      // shown, so a hidden one never hides "What next" below.
+      var tnx = $("tnx");
+      if (!tnx && on && r.next && $("tnotes")) {
+        tnx = D.createElement("div"); tnx.id = "tnx"; tnx.className = "tnx"; tnx.hidden = true;
+        $("tnotes").parentNode.insertBefore(tnx, $("tnotes").nextSibling);
+      }
+      if (tnx) { tnx.hidden = !(on && r.next); tnx.innerHTML = tnx.hidden ? "" : r.next; }
+      // ---- end round 62
       // "What next" links (build.py next_links): shown only with a result, and not when the result has its own next steps.
       var nx = $("tnext");
       if (nx) nx.hidden = !on || !!D.querySelector("#tout .nx:not(#tnext)");

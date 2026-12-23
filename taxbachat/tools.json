@@ -603,7 +603,7 @@
     "x_inv": "300000",
     "a_refund": "12000"
    },
-   "empty": "Open your AIS or Form 26AS, or try the sample, to see the match."
+   "empty": "Choose your AIS or Form 26AS file, or try the sample, to see the match."
   },
   {
    "slug": "advance-tax-calculator",
@@ -687,7 +687,7 @@
     "cg_sh": "1",
     "hl": "1"
    },
-   "empty": "Tick what applies to you to get your list."
+   "empty": "Choose what applies to you to get your list."
   },
   {
    "slug": "freelancer-tax-calculator",
@@ -1248,7 +1248,7 @@
     "professional"
    ],
    "example": {},
-   "empty": "Do the steps below to build your report."
+   "empty": "Start with the steps below to build your report."
   },
   {
    "slug": "sip-calculator",
@@ -1520,7 +1520,7 @@
     "nps": "50000",
     "enps": "0"
    },
-   "empty": "Answer every question to see your verdict."
+   "empty": "Pick an answer to every question to see your verdict."
   },
   {
    "slug": "bonus-tax-calculator",
@@ -1736,7 +1736,7 @@
     "rent": "240000",
     "age": "30"
    },
-   "empty": "Paste a payslip or offer letter, choose a file, or type the figures."
+   "empty": "Choose a file, paste a payslip or offer letter, or type the figures."
   },
   {
    "slug": "special-allowances-calculator",
@@ -1799,7 +1799,7 @@
     "f16": "yes",
     "adv": "noother"
    },
-   "empty": "Answer every question to see your score."
+   "empty": "Pick an answer to every question to see your score."
   },
   {
    "slug": "business-cash-flow-planner",
@@ -1862,7 +1862,7 @@
     "i_ltcgshares": "1",
     "i_letout": "1"
    },
-   "empty": "Tick the kinds of income you had, or search for one."
+   "empty": "Choose the kinds of income you had, or search for one."
   },
   {
    "slug": "interest-234-calculator",
@@ -1931,7 +1931,7 @@
     "cea_k": "2",
     "salary": "1500000"
    },
-   "empty": "Type your LTA and a journey, or open another allowance."
+   "empty": "Enter your LTA and a journey, or open another allowance."
   },
   {
    "slug": "what-changed-for-me",
@@ -2442,7 +2442,7 @@
     "inv": "1",
     "regime": "old"
    },
-   "empty": "Tick what applies to you to see your list."
+   "empty": "Choose what applies to you to see your list."
   },
   {
    "slug": "payroll-investment-declaration",
@@ -3416,7 +3416,7 @@
    "example": {
     "csv": "name,gross salary,basic,HRA received,rent,80C,80D,NPS employee,employer NPS,home loan interest,age,metro yes/no\nAsha,1500000,600000,300000,0,0,0,0,0,0,34,yes\nBen,2000000,1000000,500000,600000,150000,25000,50000,0,200000,40,yes"
    },
-   "empty": "Paste your rows to see the results."
+   "empty": "Add your rows (paste them in) to see the results."
   },
   {
    "slug": "education-loan-80e-calculator",
@@ -3990,7 +3990,7 @@
     "sit": "norm",
     "st": "n"
    },
-   "empty": "Answer the questions above."
+   "empty": "Pick an answer to each question above."
   },
   {
    "slug": "salary-arrears-relief-calculator",
@@ -4345,7 +4345,7 @@
     "cap_name": "Asha",
     "cap_q": "Can I switch regime this year?"
    },
-   "empty": "Your pack appears here."
+   "empty": "Fill in the steps above to see your pack."
   },
   {
    "slug": "pro-family-multi-year-plan",
@@ -4416,7 +4416,7 @@
    "example": {
     "q": "16"
    },
-   "empty": "Type a form number to see its old or new pair. The full list is below."
+   "empty": "Enter a form number to see its old or new pair. The full list is below."
   },
   {
    "slug": "business-structure-tax-comparison",
@@ -5205,7 +5205,7 @@
     "fix": "no",
     "when": "2026-12-18"
    },
-   "empty": "Say whether you filed your 2025-26 return."
+   "empty": "Choose whether you filed your 2025-26 return."
   },
   {
    "slug": "gst-export-checker",
@@ -5228,7 +5228,7 @@
     "val": "500000",
     "rate": "18"
    },
-   "empty": "Tick the tests that apply to you."
+   "empty": "Choose the tests that apply to you."
   },
   {
    "slug": "kvp-calculator",
@@ -5639,7 +5639,7 @@
     "ssy_miss": "2",
     "ssy_yrs": "6"
    },
-   "empty": "Tick PPF or Sukanya Samriddhi to start."
+   "empty": "Choose PPF or Sukanya Samriddhi to start."
   },
   {
    "slug": "rent-tds-calculator",

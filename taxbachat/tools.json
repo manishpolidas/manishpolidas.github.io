@@ -1558,14 +1558,15 @@
     "irr",
     "annualised return",
     "annualized return",
-    "compound annual growth rate",
+    "rate of growth of an investment",
     "absolute return",
     "mutual fund return",
     "sip return",
     "portfolio return",
     "return on investment",
     "money-weighted return",
-    "excel xirr"
+    "excel xirr",
+    "compound annual growth"
    ],
    "example": {
     "mode": "cagr",

@@ -23,7 +23,7 @@ Maturity money from a ULIP issued from 1 February 2021 is tax-free if your yearl
 
 ## Watch out for
 
-- The death benefit is always tax-free.
+- The death benefit is tax-free whatever the premium; only a keyman policy, held by a business on an employee’s life, is left out.
 - Stop paying before two years of premiums are in, and the old-regime deductions you took on it are added back to your income.
 
 Page: https://manishpolidas.github.io/taxbachat/ulip-maturity/. Tax year 2026-27, updated 7 December 2026. Information, not advice.

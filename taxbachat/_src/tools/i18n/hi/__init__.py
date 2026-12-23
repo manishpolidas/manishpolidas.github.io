@@ -1,7 +1,7 @@
 """Hindi (hi): sixteen calculator pages at hi/<slug>/, and the table static/hi.js carries to the browser.
 
 Layout: words.py (W, fragments), ui.py (E, whole texts shared by the pages), runtime.py (P, patterns shared by the
-pages), calc/<slug>.py (each page's PAGE and its own E, W, P), pages.py (builds the pages), REVIEW.md (the checklist
+pages), calc/<slug>.py (each page's PAGE and its own E, W, P), CHROME (the words around a calculator page, which tools/i18n/site.py builds), REVIEW.md (the checklist
 for a Hindi-speaking reviewer). tools/_hi_ui.py and tools/calc_hi.py re-export this package for older callers.
 
 The table is merged by tools/i18n/engine.py: E = ui.E then each page's E in SLUGS order; W = words.W then each page's
@@ -40,6 +40,15 @@ CALC = {s: load(s) for s in SLUGS}
 assert set(P_ORDER) <= set(SLUGS) and not [s for s in SLUGS if s not in P_ORDER and CALC[s].P]
 PAGES = {s: CALC[s].PAGE for s in SLUGS}
 SHORT, EMPTY = ui.SHORT, ui.EMPTY
+# The words tools/i18n/site.py puts around a calculator page (sources_p takes {date}, the date the page was checked).
+CHROME = dict(
+    more="हिन्दी में और कैलकुलेटर",
+    tail="यह हिन्दी पन्ना सरल रूप है। गणना वही है जो अंग्रेज़ी पन्ने पर होती है, और दोनों में फ़र्क़ हो तो अंग्रेज़ी पन्ने की बात मानें।",
+    noscript="इस कैलकुलेटर के लिए JavaScript चाहिए।",
+    sources="स्रोत और जाँच",
+    sources_p="इस पन्ने की दरें और सीमाएँ <b>{date}</b> को इन स्रोतों से मिलाई गई थीं (स्रोतों के नाम अंग्रेज़ी में हैं):",
+    no_ca="किसी चार्टर्ड अकाउंटेंट ने इसकी समीक्षा नहीं की है।",
+)
 
 TABLE = engine.Table(e_parts=[ui.E] + [CALC[s].E for s in SLUGS],
                      w_parts=[words.W] + [CALC[s].W for s in SLUGS],
@@ -49,7 +58,7 @@ tr, tr_html, table_json = TABLE.tr, TABLE.tr_html, TABLE.table_json
 
 
 def alts(slug):
-    """hreflang links between the English page and its Hindi page."""
+    """hreflang links between the English page and its Hindi page (build.py now uses tools/i18n/site.py cluster())."""
     en, hi = f"{C.SITE}/{slug}/", f"{C.SITE}/hi/{slug}/"
     return (f'<link rel="alternate" hreflang="en-IN" href="{en}"><link rel="alternate" hreflang="hi" href="{hi}">'
             f'<link rel="alternate" hreflang="x-default" href="{en}">')

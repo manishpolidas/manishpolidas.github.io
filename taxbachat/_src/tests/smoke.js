@@ -1,6 +1,6 @@
 // Opens built pages on a phone-sized and a desktop screen and checks for script errors and sideways scrolling.
 // Calculators open with their example values and must show a result.
-//   node taxbachat/_src/tests/smoke.js [part-of-a-path ...]     no argument: every page in sitemap.xml
+//   node taxbachat/_src/tests/smoke.js [part-of-a-path ...]     no argument: every page in the sitemaps
 // Build first (python3 taxbachat/_src/build.py).
 const fs = require("fs"), path = require("path");
 const { chromium } = require("playwright");
@@ -12,7 +12,10 @@ const SITE = path.resolve(__dirname, "../..");
   const tools = JSON.parse(fs.readFileSync(path.join(SITE, "tools.json"), "utf8")).tools;
   const bySlug = {};
   tools.forEach((t) => (bySlug[t.slug] = t));
-  const sm = fs.readFileSync(path.join(SITE, "sitemap.xml"), "utf8");
+  // sitemap.xml is an index of one sitemap per language (sitemap-en.xml, sitemap-<code>.xml)
+  const idx = fs.readFileSync(path.join(SITE, "sitemap.xml"), "utf8");
+  const sm = /<sitemapindex/.test(idx) ? [...idx.matchAll(/<sitemap><loc>[^<]*\/([^\/<]+)<\/loc>/g)]
+    .map((m) => fs.readFileSync(path.join(SITE, m[1]), "utf8")).join("\n") : idx;
   let rels = [...sm.matchAll(/<loc>[^<]*?\/taxbachat\/([^<]*)<\/loc>/g)].map((m) => m[1]);
   if (filters.length) rels = rels.filter((r) => filters.some((f) => r.includes(f)));
   if (!rels.length) { console.log("No pages match " + filters.join(" ")); process.exit(1); }

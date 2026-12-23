@@ -7,12 +7,13 @@ Every built page, the new calculators, checklist and break pages included:
   `desc` of 70 to 160 characters where it is built (tools/*.py, or build.py for topics and states).
 - canonical present once, absolute, under the site, ending in "/".
 - og:title, og:description, og:url, og:type present once each.
-- hreflang: each alternate URL is built, each page lists itself, an x-default is given, and every page it names
+- hreflang: codes are LANGS tags (tools/i18n), each alternate URL is built, each page lists itself, an x-default is given, and every page it names
   lists it back under the same code (English and Hindi calculator pairs, the language guides).
 - JSON-LD: parses; every node has a known @type; BreadcrumbList items run 1..n with absolute built URLs and the last
   one is this page; Article and WebApplication url equal the canonical; WebApplication only on pages with a calculator (inputs in <main>); FAQPage
   has questions; at most one of each of Article, WebApplication and BreadcrumbList.
-- sitemap.xml: no URL twice, every URL built, every page in it (embed/ and offline/ excepted).
+- sitemap.xml (an index of sitemap-<code>.xml, one per language): no URL twice, every URL built, every page in it
+  (embed/ and offline/ excepted).
 - llms.txt: every link resolves to a built file; every break, calculator and listed page is linked; no URL twice.
 """
 import html
@@ -27,6 +28,9 @@ SITE = ROOT / "taxbachat"
 sys.path.insert(0, str(ROOT / "taxbachat" / "_src"))
 import config as C  # noqa: E402
 import validate  # noqa: E402
+from tools import i18n  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import sitemaps  # noqa: E402
 
 BREAK_SLUGS = {b["slug"] for _, b in validate.load(validate.BREAK_MODULES)}
 
@@ -109,7 +113,7 @@ def check():
             if "x-default" not in alts[url]:
                 errs.append(f"{w}: hreflang without x-default")
             for code, u in a:
-                if not re.fullmatch(r"x-default|[a-z]{2}(-[A-Z]{2})?", code):
+                if code != "x-default" and code not in i18n.BY_TAG:  # BCP 47 tags from tools/i18n LANGS
                     errs.append(f"{w}: hreflang code {code!r}")
                 if u not in pages:
                     errs.append(f"{w}: hreflang {code} points to {u}, which is not built")
@@ -172,7 +176,10 @@ def check():
             elif back.get("x-default") != a.get("x-default"):
                 errs.append(f"{w}: x-default differs from {u[len(C.SITE) + 1:]}")
 
-    smap = (SITE / "sitemap.xml").read_text(encoding="utf-8")
+    for f in sitemaps.files(SITE):
+        if not f.exists():
+            errs.append(f"sitemap.xml names {f.name}, which is not built")
+    smap = sitemaps.text(SITE)
     locs = re.findall(r"<loc>(.*?)</loc>", smap)
     for u, n in Counter(locs).items():
         if n > 1:

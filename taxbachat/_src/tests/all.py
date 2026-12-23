@@ -70,6 +70,7 @@ def main():
               "tests/config_literals.py", "tests/break_figures.py", "tests/states_audit.py", "tests/deadline_text.py",
               "tests/whats_new.py", "tests/glossary.py",
               "tests/i_just.py",  # R60 F15 i-just: add-only
+              "tests/i18n_build.py",  # i18n A2 build integration (test languages, own temporary build): add-only
               ]:
         results.append(run(os.path.basename(f), [py, f], env))
         print(("PASS " if results[-1][1] else "FAIL ") + results[-1][0], flush=True)

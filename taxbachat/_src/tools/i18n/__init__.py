@@ -5,7 +5,13 @@ script subtag where the language is written in more than one script), name (in E
 name for itself), script (and its ISO 15924 code), dir ("ltr" or "rtl") and enabled.
 
 enabled marks a language whose pages are built. A language also needs its package, tools/i18n/<code>/, with
-ENABLED = True there; see README.md for how to add one. Only Hindi has pages today."""
+ENABLED = True there; see README.md for how to add one. Only Hindi has pages today.
+
+TB_I18N_TEST=1 in the environment adds two made-up languages for tests/i18n_build.py (xx, left to right, and xr,
+right to left, with tags from the private-use range qaa-qtz); their packages are in tests/i18n_fake/. A normal build
+never has them."""
+import importlib
+import os
 
 LANGS = [
     dict(code="en", tag="en-IN", name="English", native="English", script="Latin", iso15924="Latn", dir="ltr", enabled=True),
@@ -32,8 +38,20 @@ LANGS = [
     dict(code="mni", tag="mni-Mtei", name="Manipuri", native="ꯃꯤꯇꯩꯂꯣꯟ", script="Meetei Mayek", iso15924="Mtei", dir="ltr", enabled=False),
     dict(code="sat", tag="sat-Olck", name="Santali", native="ᱥᱟᱱᱛᱟᱲᱤ", script="Ol Chiki", iso15924="Olck", dir="ltr", enabled=False),
 ]
+assert len(LANGS) == 23
+TEST = os.environ.get("TB_I18N_TEST") == "1"
+if TEST:  # their packages, tests/i18n_fake/xx and xr, are imported as i18n_fake.<code>
+    import sys
+    sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tests"))
+    LANGS += [
+        dict(code="xx", tag="qaa", name="Test (left to right)", native="Ξέστ", script="Greek", iso15924="Grek", dir="ltr",
+             enabled=True, module="i18n_fake.xx"),
+        dict(code="xr", tag="qab-Arab", name="Test (right to left)", native="تست", script="Arabic", iso15924="Arab",
+             dir="rtl", enabled=True, module="i18n_fake.xr"),
+    ]
 BY = {x["code"]: x for x in LANGS}
-assert len(LANGS) == 23 and len(BY) == 23
+BY_TAG = {x["tag"]: x for x in LANGS}
+assert len(BY) == len(LANGS) == len(BY_TAG)
 
 
 def get(code):
@@ -44,3 +62,13 @@ def get(code):
 def enabled(source=False):
     """The enabled languages, in LANGS order; English (the source) only when source is True."""
     return [x for x in LANGS if x["enabled"] and (source or x["code"] != "en")]
+
+
+def package(code):
+    """The language's package (tools/i18n/<code>/, or a test language's module), imported once."""
+    return importlib.import_module(BY[code].get("module", f"tools.i18n.{code}"))
+
+
+def built():
+    """The languages whose pages are built: enabled in LANGS and ENABLED in their package, English left out."""
+    return [x for x in enabled() if getattr(package(x["code"]), "ENABLED", False)]

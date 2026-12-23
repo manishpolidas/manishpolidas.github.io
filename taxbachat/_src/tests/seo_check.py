@@ -15,6 +15,8 @@ ROOT = Path(__file__).resolve().parents[3]
 SITE = ROOT / "taxbachat"
 sys.path.insert(0, str(ROOT / "taxbachat" / "_src"))
 import config as C  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import sitemaps  # noqa: E402
 
 
 def text(s):
@@ -52,7 +54,7 @@ def visible_faq(s):
 
 def check():
     errs, titles = [], {}
-    smap = (SITE / "sitemap.xml").read_text(encoding="utf-8")
+    smap = sitemaps.text(SITE)  # the index and one sitemap per language
     locs = dict(re.findall(r"<loc>(.*?)</loc><lastmod>(.*?)</lastmod>", smap))
     pages = [f for f in sorted(SITE.rglob("index.html")) if "_src" not in f.parts]
     for f in pages:

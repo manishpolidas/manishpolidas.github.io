@@ -146,6 +146,9 @@ until a row is resolved.
 - Hindi: a Hindi calculator page (`PAGE` and its own words in `tools/i18n/hi/calc/<slug>.py`, the slug added to `SLUGS`
   and `P_ORDER` in `tools/i18n/hi/__init__.py`; see `tools/i18n/README.md`) needs input sets in `tests/hindi.js`, which
   checks the figures match the English page.
+- Languages: `tools/i18n/site.py` builds every enabled language's pages from the English ones; a page is published
+  only at coverage 0.97 or more (the build prints an `i18n <code>` line per language), and `sitemap.xml` is an index of
+  one sitemap per language. `tests/i18n_build.py` checks this on two test languages; see `tools/i18n/README.md`.
 - Tests: a `tests/<tool>.json` file of hand-worked cases for `tests/run.js`, including the cases at and either side of
   each limit, cap and date the tool uses.
 - Sources: official pages only; anything not confirmed is hedged on the page and gets a VERIFY.md row.

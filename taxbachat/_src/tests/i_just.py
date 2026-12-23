@@ -94,7 +94,9 @@ home = (SITE / "index.html").read_text(encoding="utf-8")
 foot = home[home.find('aria-label="Every page"'):]
 if f'href="{C.BASE}i-just/"' not in foot:
     errs.append("footer's Every page list has no i-just/")
-if f"{C.SITE}/i-just/" not in (SITE / "sitemap.xml").read_text(encoding="utf-8"):
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import sitemaps  # noqa: E402
+if f"{C.SITE}/i-just/" not in sitemaps.text(SITE):
     errs.append("not in sitemap.xml")
 if f"({C.SITE}/i-just/)" not in (SITE / "llms.txt").read_text(encoding="utf-8"):
     errs.append("not in llms.txt")

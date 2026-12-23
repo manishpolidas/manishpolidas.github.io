@@ -1481,6 +1481,24 @@ Q("swp-tax", "invest", "How is a systematic withdrawal plan (SWP) from a mutual 
   kw="swp systematic withdrawal plan monthly income redemption fifo pension mutual fund", s=["itd"])
 # ---- END round-60 swp
 
+# ---- BEGIN round-61 other-sources-expenses (section 93 of the 2025 Act, old 57: deductions from income from other sources)
+Q("other-sources-expenses", "invest", "Can I deduct loan interest or other expenses from my dividend or interest income?",
+  "Not from dividends or mutual fund income: from tax year 2026-27 no deduction at all is allowed against them (section 93(2) of "
+  "the Income-tax Act, 2025, as substituted by the Finance Act, 2026). Until 2025-26, interest on a loan used to buy the shares or "
+  "units could come off, up to 20% of the dividend (old section 57). From interest income you can take off a fee paid to collect "
+  "interest on securities, and other costs spent wholly and exclusively to earn it, but never personal expenses. The same rules "
+  "apply in both regimes.",
+  br=["expenses-against-interest-and-dividend-income"],
+  tl=["dividend-tax-calculator"],
+  alt=["section 57 deduction", "57(iii) expenses", "interest on loan against dividend income", "loan interest deduction dividend",
+       "is interest on loan taken to buy shares deductible",
+       "20 percent of dividend interest deduction", "can i deduct interest paid on margin loan", "expenses against interest income",
+       "deduction from income from other sources", "section 93 deduction", "mutual fund idcw interest deduction",
+       "dividend par loan ka interest", "commission for collecting interest on debentures"],
+  kw="57 93 other sources expense expenditure deduction interest loan dividend idcw borrowed margin commission 20% wholly exclusively",
+  s=["itd"])
+# ---- END round-61 other-sources-expenses
+
 
 def _curly(x):
     if isinstance(x, str):

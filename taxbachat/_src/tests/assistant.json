@@ -1537,6 +1537,34 @@
   {
    "name": "Round-60 NRI block: Regression: who counts as an NRI still goes to nri-status",
    "eval": "A(\"Who counts as an NRI for income tax?\",{\"intent\": \"qa\", \"qa\": \"nri-status\"})"
+  },
+  {
+   "name": "Round-61 other-sources-expenses: Can I deduct loan interest from dividend income? → other-sources-expenses",
+   "eval": "A(\"Can I deduct loan interest from dividend income?\",{\"intent\": \"qa\", \"qa\": \"other-sources-expenses\"})"
+  },
+  {
+   "name": "Round-61 other-sources-expenses: section 57 deduction → other-sources-expenses",
+   "eval": "A(\"section 57 deduction\",{\"intent\": \"qa\", \"qa\": \"other-sources-expenses\"})"
+  },
+  {
+   "name": "Round-61 other-sources-expenses: interest on loan taken to buy shares deductible against dividend → other-sources-expenses",
+   "eval": "A(\"interest on loan taken to buy shares deductible against dividend\",{\"intent\": \"qa\", \"qa\": \"other-sources-expenses\"})"
+  },
+  {
+   "name": "Round-61 other-sources-expenses: deduction from income from other sources → other-sources-expenses",
+   "eval": "A(\"deduction from income from other sources\",{\"intent\": \"qa\", \"qa\": \"other-sources-expenses\"})"
+  },
+  {
+   "name": "Round-61 other-sources-expenses: dividend par loan ka interest → other-sources-expenses",
+   "eval": "A(\"dividend par loan ka interest\",{\"intent\": \"qa\", \"qa\": \"other-sources-expenses\"})"
+  },
+  {
+   "name": "Round-61 other-sources-expenses: Regression: How is dividend income taxed? → dividend",
+   "eval": "A(\"How is dividend income taxed?\",{\"intent\": \"qa\", \"qa\": \"dividend\"})"
+  },
+  {
+   "name": "Round-61 other-sources-expenses: Regression: family pension → pension-lump-family",
+   "eval": "A(\"Is family pension taxable?\",{\"intent\": \"qa\", \"qa\": \"pension-lump-family\"})"
   }
  ]
 }

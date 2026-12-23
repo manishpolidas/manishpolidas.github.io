@@ -456,7 +456,7 @@ def tools(ui):
         + seg("pf_{i}", "PF is worked on", [("full", "Full basic pay"), ("cap", "Wage ceiling only")])
         + opt("City, state and rent",
               sel("state_{i}", "State", state_opts, "For professional tax")
-              + seg("city_{i}", "City", [("metro", "Big 8 city"), ("other", "Elsewhere")], pick=1)
+              + seg("city_{i}", "City", [("metro", "Big 8 city"), ("other", "Elsewhere")], "Big 8: Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune, Ahmedabad", pick=1)
               + fld("rent_{i}", "Rent you would pay a year", "Matters only in the old regime", "0"),
               "Optional")
     )
@@ -550,7 +550,7 @@ def tools(ui):
         + opt("More detail",
               fld("basicPct", "Basic pay as a share of CTC", "A percentage. Blank means 50%", "50", dec=True)
               + seg("pf", "Your PF is worked on", [("full", "Full basic pay"), ("cap", "Wage ceiling only")])
-              + seg("city", "Where you live", [("metro", "Big 8 city"), ("other", "Elsewhere")], p="city", pick=1)
+              + seg("city", "Where you live", [("metro", "Big 8 city"), ("other", "Elsewhere")], "Big 8: Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune, Ahmedabad", p="city", pick=1)
               + fld("rent", "Rent you pay a year", "Old regime only", "0", p="rent")
               + fld("other80c", "Other 80C savings a year", "Your own PF already counts. Old regime only")
               + fld("dedOther", "Other old-regime deductions a year", "80D, education-loan interest"), "Optional")

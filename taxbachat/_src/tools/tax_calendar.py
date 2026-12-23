@@ -18,7 +18,7 @@ F121 = ("Income Tax Department: Form 121 FAQs", "https://www.incometaxindia.gov.
 F124 = ("Income Tax Department: Form 124 FAQs", "https://www.incometaxindia.gov.in/documents/d/guest/form-124-faqs")
 F128 = ("Income Tax Department: Form 128 FAQs", "https://www.incometaxindia.gov.in/documents/d/guest/form-128-faqs")
 FASTDS = ("Income Tax Department: FAST-DS FAQs", "https://www.incometaxindia.gov.in/documents/81799/15520974/FAST-DS-FAQs.pdf")
-CIRC7 = ("CBDT Circular 07/2026 (audit cases, tax year 2025-26 returns)", "https://www.incometaxindia.gov.in/documents/d/guest/circular-7-2026-pdf")
+CIRC7 = ("CBDT Circular 07/2026 (audit cases, tax year 2025-26 returns), on the e-filing portal", "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-09/Circular-7-2026.pdf")
 CIRCEXT = ("CBDT: extension of the return due date for AY 2026-27", "https://www.incometaxindia.gov.in/documents/d/guest/cbdt-extends-due-date-for-furnishing-return-of-income-for-ay-2026-27-pdf")
 GST3B = ("GST portal: GSTR-3B FAQs", "https://tutorial.gst.gov.in/userguide/returns/GSTR3B.htm")
 QRMP = ("GST portal: advisory on the quarterly return with monthly payment scheme", "https://tutorial.gst.gov.in/offlineutilities/returns/QRMP_Advisory.pdf")
@@ -63,13 +63,13 @@ def items():
         _i("2026-10-31", "tdsq2-2026", "Quarterly TDS return for July to September",
            "Due for employers and others who deducted TDS.", ["biz"], TDSFAQ, None, "usual", kind="tds"),
         _i("2026-11-21", "itr-audit-ay2627", "Return for 2025-26 for audit cases (extended)",
-           "CBDT moved the date from 31 October to 21 November 2026 for people who need a tax audit, and the audit report date from 30 September to 21 October. Interest for paying tax late still runs from the original date.",
+           "CBDT moved the date from 31 October to 21 November 2026 for people who need a tax audit, and the audit report date from 30 September to 21 October. The circular makes no exception for interest on tax paid late (section 234A), so as we read it that interest also counts from the new date.",
            ["biz"], CIRC7, None, "set", kind="return"),
         _i("2026-12-15", "adv3-2026", "Third advance tax instalment, 75% in all",
            "Your payments for 2026-27 should add up to 75% of your tax by 15 December. A shortfall costs interest, 1% a month. Pay on the e-filing portal or at your bank.",
            ADVWHO, ADV, ("tool", "advance-tax-calculator", "Advance tax calculator"), "set", kind="advance"),
         _i("2026-12-31", "belated-ay2627", "Last day for a late return for 2025-26",
-           "If you have not filed the return for income earned in 2025-26, this is the last day. The fee is ₹1,000 if your income is up to ₹5 lakh and ₹5,000 otherwise, plus interest on any tax due, and most losses cannot be carried forward.",
+           "If you have not filed the return for income earned in 2025-26, this is the last day. The fee is ₹1,000 if your income is up to ₹5 lakh and ₹5,000 otherwise (none if you were not required to file), plus interest on any tax due, and most losses cannot be carried forward.",
            ["all"], FAQ, ("break", "belated-return-2025-26", "File a late return"), "set", kind="return"),
         _i("2026-12-31", "fastds-2026", "Last day to declare foreign assets under FAST-DS 2026",
            "A one-time window for small taxpayers who did not report foreign income or assets. It opened on 16 August 2026 and closes today. Read the FAQs for who can use it and what it costs before you decide.",
@@ -142,7 +142,7 @@ def items():
         _i("2027-12-15", "adv3-2027", "Third advance tax instalment for 2027-28, 75% in all",
            "Tax year 2027-28.", ADVWHO, ADV, ("break", "advance-tax", "How advance tax works"), "set", kind="advance"),
         _i("2027-12-31", "belated-ty2627", "Last day for a late return for 2026-27",
-           "A late return under the new Act is allowed within nine months of the end of the tax year. The fee is ₹1,000 if income is up to ₹5 lakh and ₹5,000 otherwise.",
+           "A late return under the new Act is allowed within nine months of the end of the tax year. The fee is ₹1,000 if income is up to ₹5 lakh and ₹5,000 otherwise, and none if you were not required to file.",
            ["all"], FAQ, ("tool", "late-filing-fee-calculator", "Late filing fee calculator"), "set", kind="return"),
         _i("2027-12-31", "gstr9-2026-27", "Annual GST return (GSTR-9) for 2026-27",
            "Registered businesses above the small-taxpayer limit file the annual return. The date is sometimes extended.", ["gst"], GSTHOME,

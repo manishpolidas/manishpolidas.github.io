@@ -166,8 +166,8 @@
    "eval": "(function(){var V=function(o){var v={_given:{}};for(var k in o){v[k]=o[k];v._given[k]=true}return v};var r=TB.ret.late(V({\"yr\": \"2025-26\", \"kind\": \"sal\", \"inc\": 500001, \"unpaid\": 0, \"fdate\": \"2026-08-15\"}));var o=[(function(){var x=r.n.fee;return x===5000||'n.fee: got '+JSON.stringify(x)})()].filter(function(z){return z!==true});return o.length?o.join('; '):true})()"
   },
   {
-   "name": "Filed on 1 Sep 2026 is a second month (1 to 31 Aug is one): unpaid 10,000 gives interest 200, fee 1,000, total 1,200",
-   "eval": "(function(){var V=function(o){var v={_given:{}};for(var k in o){v[k]=o[k];v._given[k]=true}return v};var r=TB.ret.late(V({\"yr\": \"2025-26\", \"kind\": \"sal\", \"inc\": 300000, \"unpaid\": 10000, \"fdate\": \"2026-09-01\"}));var o=[(function(){var x=r.n.months;return x===2||'n.months: got '+JSON.stringify(x)})(),(function(){var x=r.n.interest;return x===200||'n.interest: got '+JSON.stringify(x)})(),(function(){var x=r.n.total;return x===1200||'n.total: got '+JSON.stringify(x)})()].filter(function(z){return z!==true});return o.length?o.join('; '):true})()"
+   "name": "Filed on 1 Sep 2026 is a second month (1 to 31 Aug is one): unpaid 10,000 gives interest 200; income 3L is below the exemption, so “I had to file anyway” is ticked for the fee of 1,000; total 1,200",
+   "eval": "(function(){var V=function(o){var v={_given:{}};for(var k in o){v[k]=o[k];v._given[k]=true}return v};var r=TB.ret.late(V({\"yr\": \"2025-26\", \"kind\": \"sal\", \"inc\": 300000, \"unpaid\": 10000, \"fdate\": \"2026-09-01\", \"must\": true}));var o=[(function(){var x=r.n.months;return x===2||'n.months: got '+JSON.stringify(x)})(),(function(){var x=r.n.interest;return x===200||'n.interest: got '+JSON.stringify(x)})(),(function(){var x=r.n.total;return x===1200||'n.total: got '+JSON.stringify(x)})()].filter(function(z){return z!==true});return o.length?o.join('; '):true})()"
   },
   {
    "name": "After the belated date (1 Jan 2027): closed; had you filed on 31 Dec: fee 5,000 + 10,000 × 1% × 5 months = 5,500",
@@ -300,6 +300,62 @@
   {
    "name": "Interest on unpaid 1,23,456 for 1 month is rounded down to 100: 1,23,400 x 1% = 1,234",
    "eval": "(function(){var r=TB.ret.late({_given:{inc:1,unpaid:1,fdate:1},yr:\"2025-26\",kind:\"sal\",inc:1200000,unpaid:123456,fdate:\"2026-08-01\"});return r.n.interest===1234||'interest: got '+r.n.interest})()"
+  },
+  {
+   "name": "Late fee nil (section 428(a)): 2025-26, total income 3,00,000, below the 4,00,000 exemption, nothing else ticked, filed 1 Sep 2026: fee 0, with the reason",
+   "eval": "(function(){var v={\"yr\": \"2025-26\", \"kind\": \"sal\", \"inc\": 300000, \"unpaid\": 0, \"fdate\": \"2026-09-01\"};v._given={inc:1};var r=TB.ret.late(v);var o=[(function(){var x=r.n.fee;return x===0||'r.n.fee: got '+JSON.stringify(x)})(),(function(){var x=r.n.noFee;return x===1||'r.n.noFee: got '+JSON.stringify(x)})(),(function(){var x=r.n.total;return x===0||'r.n.total: got '+JSON.stringify(x)})(),/no late fee/.test(r.verdict)||'verdict: '+r.verdict,/must-i-file-itr-checker/.test(r.hint)||'hint: '+r.hint].filter(function(z){return z!==true});return o.length?o.join('; '):true})()"
+  },
+  {
+   "name": "Late fee nil at exactly the exemption, 4,00,000 (not above it); 4,00,001 pays 1,000",
+   "eval": "(function(){var f=function(i){return TB.ret.late({_given:{inc:1},yr:'2025-26',kind:'sal',inc:i,unpaid:0,fdate:'2026-09-01'}).n.fee};var e=TB.tax.slabsFor('new',30,true,'2025-26')[0].to;return (e===400000&&f(400000)===0&&f(400001)===1000)||'exemption '+e+': '+f(400000)+', '+f(400001)})()"
+  },
+  {
+   "name": "Income 0 with “I had to file anyway” ticked: fee 1,000",
+   "eval": "(function(){var v={\"yr\": \"2025-26\", \"kind\": \"sal\", \"inc\": 0, \"unpaid\": 0, \"fdate\": \"2026-09-01\", \"must\": true};v._given={inc:1};var r=TB.ret.late(v);var o=[(function(){var x=r.n.fee;return x===1000||'r.n.fee: got '+JSON.stringify(x)})(),(function(){var x=r.n.noFee;return x===0||'r.n.noFee: got '+JSON.stringify(x)})()].filter(function(z){return z!==true});return o.length?o.join('; '):true})()"
+  },
+  {
+   "name": "2026-27, income 1,00,000, filed 1 Aug 2027: fee 0; interest on unpaid 5,000 still runs: 1 month, 50",
+   "eval": "(function(){var v={\"yr\": \"2026-27\", \"kind\": \"sal\", \"inc\": 100000, \"unpaid\": 5000, \"fdate\": \"2027-08-01\"};v._given={inc:1};var r=TB.ret.late(v);var o=[(function(){var x=r.n.fee;return x===0||'r.n.fee: got '+JSON.stringify(x)})(),(function(){var x=r.n.interest;return x===50||'r.n.interest: got '+JSON.stringify(x)})(),(function(){var x=r.n.total;return x===50||'r.n.total: got '+JSON.stringify(x)})()].filter(function(z){return z!==true});return o.length?o.join('; '):true})()"
+  },
+  {
+   "name": "Nil fee and closed window: 2025-26, income 2,00,000, 1 Jan 2027: closed, last-day total 0",
+   "eval": "(function(){var v={\"yr\": \"2025-26\", \"kind\": \"sal\", \"inc\": 200000, \"unpaid\": 0, \"fdate\": \"2027-01-01\"};v._given={inc:1};var r=TB.ret.late(v);var o=[(function(){var x=r.n.status;return x===\"closed\"||'r.n.status: got '+JSON.stringify(x)})(),(function(){var x=r.n.lastTotal;return x===0||'r.n.lastTotal: got '+JSON.stringify(x)})()].filter(function(z){return z!==true});return o.length?o.join('; '):true})()"
+  },
+  {
+   "name": "One month counter (TB.itax.months): 31 Aug to 30 Sep 2026 is 1 month; to 1 Oct is 2; 31 Jan to 28 Feb 2027 is 1; to 1 Mar is 2; 30 Jan to 28 Feb is 1",
+   "eval": "(function(){var m=function(a,b){return TB.ret.months(TB.ret.pd(a),TB.ret.pd(b))};var g=[m('2026-08-31','2026-09-30'),m('2026-08-31','2026-10-01'),m('2027-01-31','2027-02-28'),m('2027-01-31','2027-03-01'),m('2027-01-30','2027-02-28')];return g.join()==='1,2,1,2,1'||'got '+g.join()})()"
+  },
+  {
+   "name": "Refund, filed late 31 Aug 2026, refund 30 Sep 2026: tax 85,000, TDS 1,10,000, refund 25,000; one month (31 Aug to 30 Sep), 25,000 × 0.5% = 125",
+   "eval": "(function(){var r=TB.ret.refund({_given:{tax:1},yr:'2025-26',tax:85000,tds:110000,tds2:0,tcs:0,adv:0,sat:0,filed:'late',fdate:'2026-08-31',rdate:'2026-09-30'});return (r.n.months===1&&r.n.interest===125)||'months '+r.n.months+', interest '+r.n.interest})()"
+  },
+  {
+   "name": "Refund, filed late 31 Jul 2026, refund 30 Sep 2026: two months, 25,000 × 0.5% × 2 = 250",
+   "eval": "(function(){var r=TB.ret.refund({_given:{tax:1},yr:'2025-26',tax:85000,tds:110000,tds2:0,tcs:0,adv:0,sat:0,filed:'late',fdate:'2026-07-31',rdate:'2026-09-30'});return (r.n.months===2&&r.n.interest===250)||'months '+r.n.months+', interest '+r.n.interest})()"
+  },
+  {
+   "name": "Updated return interest on the tax rounded down to ₹100 (rule 269(c)): 2021-22, extra tax 62,450, filed 1 Jan 2023: 234A 6 + 234B 10 months × 624 = 9,984",
+   "eval": "(function(){var r=TB.ret.updated({_given:{taxk:1},yr:'2021-22',taxk:62450,when:'2023-01-01',notice:false,nob:false});return (r.n.m234a===6&&r.n.m234b===10&&r.n.interest===9984)||r.n.m234a+'+'+r.n.m234b+' months, interest '+r.n.interest})()"
+  },
+  {
+   "name": "Updated return interest rounding: extra tax 1,23,457 on 1 Jan 2023 for 2021-22: 16 × 1,234 = 19,744",
+   "eval": "(function(){var r=TB.ret.updated({_given:{taxk:1},yr:'2021-22',taxk:123457,when:'2023-01-01',notice:false,nob:false});return r.n.interest===19744||'interest '+r.n.interest})()"
+  },
+  {
+   "name": "2025-26 updated return on 15 Jan 2027: 25% band, with the hint to revise a filed return instead (it may not open before 31 Mar 2027)",
+   "eval": "(function(){var r=TB.ret.updated({_given:{taxk:1},yr:'2025-26',taxk:10000,when:'2027-01-15',notice:false,nob:false});return (r.n.tier===1&&/revise it instead/.test(r.hint)&&/31 March 2027/.test(r.hint))||'tier '+r.n.tier+', hint '+r.hint})()"
+  },
+  {
+   "name": "2025-26 updated return on 1 Apr 2027: no revise hint (the revised window has closed)",
+   "eval": "(function(){var r=TB.ret.updated({_given:{taxk:1},yr:'2025-26',taxk:10000,when:'2027-04-01',notice:false,nob:false});return (r.n.tier===1&&!r.hint)||'tier '+r.n.tier+', hint '+r.hint})()"
+  },
+  {
+   "name": "Checker, 2025-26 filed, income left out, 15 Jan 2027: the updated-return row says it may open only after 31 Mar 2027 for a filed return",
+   "eval": "(function(){var r=TB.ret.checker({_given:{},yr:'2025-26',status:'filed',fix:'more',sit:'none',when:'2027-01-15'});var c=r.table.rows.map(function(x){return x.cells.join(' | ')}).join(' / ');return (r.n.route==='revise'&&/may open only after the revised window closes on 31 March 2027/.test(c)&&/until 31 March 2031/.test(c)&&r.notes.some(function(n){return /267\\(5\\)\\(a\\)/.test(n)}))||c})()"
+  },
+  {
+   "name": "Checker, 2025-26 not filed, 15 Jan 2027: no such hedge on the updated-return row",
+   "eval": "(function(){var r=TB.ret.checker({_given:{},yr:'2025-26',status:'none',fix:'more',sit:'none',when:'2027-01-15'});var c=r.table.rows.map(function(x){return x.cells.join(' | ')}).join(' / ');return (r.n.route==='update'&&!/may open only after/.test(c))||c})()"
   }
  ]
 }

@@ -651,8 +651,8 @@ Q("itr-due", "filing", "What is the last date to file my ITR?",
   br=["belated-return-2025-26", "file-on-time-to-keep-old-regime"], pg=["deadlines/", "calendar/"], tl=["family-return-tracker"], alt=["track family itr", "family itr deadlines", "parents itr due date tracker", "itr due date", "income tax return last date",
   "itr filing deadline", "last date itr", "return kab tak bharna hai", "itr kab bharna hai"], kw="itr due date deadline last date 31 july family tracker", s=["itd"])
 Q("belated", "filing", "I missed the deadline. Can I still file my 2025-26 return?",
-  "Yes, a belated return can be filed until 31 December 2026, with a late fee of ₹1,000 if income is up to ₹5 lakh and ₹5,000 above that, "
-  "plus interest on unpaid tax. With no business income it is taxed in the new regime, and business and capital losses can’t be carried "
+  "Yes, a belated return can be filed until 31 December 2026, with a late fee of ₹1,000 if income is up to ₹5 lakh and ₹5,000 above that "
+  "(none if you weren’t required to file), plus interest on unpaid tax. With no business income it is taxed in the new regime, and business and capital losses can’t be carried "
   "forward. After 31 December only an updated return is possible.",
   br=["belated-return-2025-26", "updated-return"], tl=["late-filing-fee-calculator"], alt=["belated return", "late itr filing", "missed itr deadline",
   "itr late kaise bharein", "itr not filed 2025-26", "section 234f late fee", "last date belated return"], kw="belated late missed 234f fee", s=["itd"])
@@ -664,8 +664,8 @@ Q("belated-missed", "filing", "I missed the 31 December deadline for a belated 2
   alt=["missed 31 december deadline", "itr after 31 december", "belated return date passed", "31 december ke baad itr"],
   kw="after condonation passed", s=["itd"])
 Q("late-fee", "filing", "What is the penalty for filing late?",
-  "A late fee of ₹1,000 if your income is up to ₹5 lakh and ₹5,000 above that, plus interest of 1% a month on any tax unpaid after "
-  "the due date. Paying your tax in full by the due date avoids the interest, though the fee still applies.",
+  "A late fee of ₹1,000 if your income is up to ₹5 lakh and ₹5,000 above that (none if you weren’t required to file), plus interest "
+  "of 1% a month on any tax unpaid after the due date. Paying your tax in full by the due date avoids the interest, though the fee still applies.",
   br=["belated-return-2025-26", "pay-self-assessment-tax-before-filing"], tl=["late-filing-fee-calculator", "interest-234-calculator"],
   alt=["late filing fee", "itr penalty", "234f", "penalty for not filing return"], kw="penalty late fee interest 234", s=["itd"])
 Q("updated-return", "filing", "What is an updated return (ITR-U)?",

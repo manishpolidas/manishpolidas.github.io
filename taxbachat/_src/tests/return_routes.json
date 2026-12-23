@@ -19,6 +19,13 @@
    "expect": {"n.route": "update", "verdict": "~Revision closed", "sub": "~updated return"}},
   {"name": "20 Dec 2026, filed, needs change: revise with no fee yet",
    "in": {"filed": "yes", "fix": "yes", "when": "2026-12-20"},
-   "expect": {"n.route": "revise", "n.fee": 0}}
+   "expect": {"n.route": "revise", "n.fee": 0}},
+  {"name": "18 Dec 2026, not filed: the belated sentence says there is no fee for a person not required to file (section 428(a))",
+   "in": {"filed": "no", "when": "2026-12-18"},
+   "expect": {"sub": "~none if you weren’t required to file"}},
+  {"name": "15 Jan 2027, filed: the updated-return row is hedged for a filed return until the revised window closes on 31 March 2027 (267(5)(a), VERIFY row 51)",
+   "eval": "(function(){var v=TB.T.read(document.getElementById('tf'));v.filed='yes';v.fix='yes';v.when='2027-01-15';var r=TB.calc['return-routes-2025-26'](v);var c=r.table.rows[2].cells[1];return /^Open until 31 March 2031 \\(after a filed return, possibly only from the day after 31 March 2027/.test(c)||c})()"},
+  {"name": "15 Jan 2027, not filed: the updated-return row has no such hedge",
+   "eval": "(function(){var v=TB.T.read(document.getElementById('tf'));v.filed='no';v.fix='no';v.when='2027-01-15';var r=TB.calc['return-routes-2025-26'](v);var c=r.table.rows[2].cells[1];return c==='Open until 31 March 2031'||c})()"}
  ]
 }

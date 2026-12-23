@@ -3,6 +3,10 @@
   var q = document.getElementById("sq");
   var rows = Array.prototype.slice.call(document.querySelectorAll("#stab tbody tr"));
   var none = document.getElementById("snone");
+  // How many rows match, said by screen readers as you type (the table itself changes silently).
+  var say = document.createElement("p");
+  say.className = "vh"; say.id = "ssay"; say.setAttribute("aria-live", "polite");
+  q.parentNode.parentNode.insertBefore(say, q.parentNode.nextSibling);
   var strip = function (s) { return s.toLowerCase().replace(/^\s*(section|sec\.?|u\/s|§)\s*/, "").replace(/[^a-z0-9]/g, ""); };
   rows.forEach(function (r, i) {
     r._i = i;
@@ -22,6 +26,7 @@
     var body = rows[0] && rows[0].parentNode;
     if (body) rows.slice().sort(function (a, b) { return rank(a) - rank(b) || a._i - b._i; }).forEach(function (r) { body.appendChild(r); });
     none.hidden = n > 0;
+    say.textContent = !q.value.trim() ? "" : n ? n + (n === 1 ? " section matches." : " sections match.") : "No section matches.";
     history.replaceState(null, "", location.pathname + (q.value ? "?q=" + encodeURIComponent(q.value) : ""));
   }
   q.addEventListener("input", run);

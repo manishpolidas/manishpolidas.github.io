@@ -107,7 +107,7 @@ def tools(ui):
         "text-transform:uppercase;border:1px solid var(--rule);color:var(--muted)}"
         ".sd-conf[data-c=ok]{color:var(--green);border-color:var(--green)}.sd-conf[data-c=check]{color:var(--accText);border-color:var(--accText)}"
         ".sd-box{margin:16px 0;padding:12px 14px;border:1px solid var(--rule);background:var(--face)}"
-        ".sd-box h4{margin:0 0 6px;font-size:16px}.sd-box ul{margin:6px 0 0;padding-left:20px}.sd-box li{margin:5px 0}"
+        ".sd-box h3{margin:0 0 6px;font-size:16px}.sd-box ul{margin:6px 0 0;padding-left:20px}.sd-box li{margin:5px 0}"
         ".sd-acts{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.sd-acts .btn{text-align:center}"
     )
 

@@ -11,7 +11,7 @@ SRC = [("Income Tax Department: tax slabs, rebate and deductions for individuals
 
 def tools(ui):
     fld, seg, sel, chk = ui.fld, ui.seg, ui.sel, ui.chk
-    css = (".qw-h{margin:1.2em 0 .3em}.qw-s{margin:0 0 .5em;color:var(--muted)}.qw-cd{margin:.6em 0}"
+    css = (".qw-h{margin:1.2em 0 .3em;font-size:1em}.qw-s{margin:0 0 .5em;color:var(--muted)}.qw-cd{margin:.6em 0}"
            ".qw-btns{display:flex;flex-wrap:wrap;gap:.5rem}.qw-btns .btn{min-height:40px}")
 
     breakeven = dict(

@@ -83,6 +83,9 @@
       '</div><div class="wi-res" aria-live="polite" hidden></div>';
     opts.after.parentNode.insertBefore(host, opts.after.nextSibling);
     var res = host.querySelector(".wi-res"), active = null;
+    // Inside the calculator's own live result (old-vs-new), that region already reads the answer out: a second live
+    // region nested in it would say it twice.
+    if (host.parentNode.closest('[aria-live]:not([aria-live="off"]),[role=status],[role=alert],[role=log]')) res.removeAttribute("aria-live");
 
     function draw() {
       host.querySelectorAll(".wi-chips [data-wi]").forEach(function (b) {

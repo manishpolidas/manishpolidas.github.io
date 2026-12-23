@@ -6,6 +6,9 @@ SCRIPTS = ("t/nri-core.js", "t/nri-status.js")
 CSS = (
     ".nri-sub{margin:18px 0 8px;font-size:15px;font-weight:600}"
     ".nri-cl{margin:0;padding-left:20px}.nri-cl li{margin:0 0 8px}"
+    # the Schedule FA note under a cell: a span, not <small> (a look colours "small" in the result for the orange plate,
+    # unreadable on the table's dark panel)
+    ".nri-fa{display:block;font-size:.85em;margin-top:2px}"
 )
 KIND = [("citizen", "Indian citizen"), ("pio", "Person of Indian origin (foreign passport)")]
 HOLD = [("nre", "NRE account"), ("fcnr", "FCNR deposit"), ("nro", "NRO account"), ("fbank", "Foreign bank accounts"),

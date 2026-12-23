@@ -6,6 +6,7 @@ Parts, one after another (each tests/all.py run rebuilds the site, so nothing ru
   1. fresh build   build.py once; the built pages must be byte-for-byte what was there before, i.e. no source change
                    is left unbuilt. Its "STALE" and "Stale soon" lines are listed in the summary (not a failure).
   2. full suite    tests/all.py (full) at today's real date.
+                   It includes tests/a11y_all.js (WCAG checks on every page, several minutes; not in the fast runs).
   3-5. fast suite  tests/all.py --fast --date 2027-01-01, 2027-03-16, 2027-04-01 (the days after the year's switches).
 Every tests/all.py run is given --retry: a failed browser/node test is run once more alone before it counts as a
 failure, and the summary says which tests were retried. The last build is at today's date, as the site ships."""

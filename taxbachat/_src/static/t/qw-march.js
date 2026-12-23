@@ -67,7 +67,7 @@
         return "<li><b>" + WAYS[r.k][0] + " (" + T.money(r.room) + " left).</b> " + WAYS[r.k][1] + "</li>";
       }).join("");
       var ex = "";
-      if (ways && !closed) ex = '<h4 class="qw-h">Fastest legitimate ways to fill each gap</h4><ul class="bullets">' + ways + "</ul>";
+      if (ways && !closed) ex = '<h3 class="qw-h">Fastest legitimate ways to fill each gap</h3><ul class="bullets">' + ways + "</ul>";
       var html = count + ex + '<p class="qw-btns"><button type="button" class="btn" id="qw-ics">Add 15 and 31 March reminders (.ics)</button> <button type="button" class="btn ghost" id="qw-card" hidden>Make a share card</button></p>';
       return {
         verdict: verdict, sub: sub,

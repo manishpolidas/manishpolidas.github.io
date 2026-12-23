@@ -30,15 +30,9 @@ const { probe, ring } = require("./a11y_new");
 const SITE = path.resolve(__dirname, "../..");
 const PAR = 6;
 // Known site-wide problems, in files this test's owner does not edit (static/skins/*.css). They are printed as KNOWN and
-// do not fail the run; A11Y_STRICT=1 makes them fail. Remove an entry once its fix is in.
-//  - editorial look, dark: inside the orange result plate (.out) a dark panel (.hint, .tt table, .sd-box, a cell's
-//    <small>, a what-changed card) keeps the plate's dark text and focus colour (editorial.css ".out a", ".out small",
-//    ".out p" ... use var(--onAcc)): text and rings at 1.08:1.
-//  - calm look: the home page's dark band (#agent, .band.dark) keeps the calm focus colour, 2.70:1 on the navy band
-//    (editorial.css has ".dark :focus-visible{outline-color:...}"; calm.css has none).
+// do not fail the run; A11Y_STRICT=1 makes them fail. Remove an entry once its fix is in. (None now: the editorial
+// dark result plate and the calm dark band were fixed in editorial.css and calm.css.)
 const KNOWN = [
-  /^\S+ editorial\/dark reduced-motion: (contrast|focus ring under 3:1): .*\b1\.08\b/,
-  /^\(home\) calm\/(light|dark) reduced-motion: focus ring under 3:1: /,
 ];
 const SECOND = [["calm", "light"], ["editorial", "dark"], ["soft", "light"], ["classic", "dark"],
                 ["calm", "dark"], ["editorial", "light"], ["soft", "dark"]];

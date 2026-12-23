@@ -239,3 +239,5 @@
   :root[data-skin=calm] h1,:root[data-skin=calm] .bp h1{font-size:clamp(28px,9vw,36px)}
 }
 @media(prefers-reduced-motion:reduce){:root[data-skin=calm] .btn,:root[data-skin=calm] .tcards a{transition:none}}
+/* Focus rings on the dark band (home page #agent): white, as editorial.css does (the calm ring was 2.70:1 there). */
+:root[data-skin=calm] .dark :focus-visible{outline-color:#fff}

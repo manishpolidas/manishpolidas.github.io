@@ -90,6 +90,9 @@
           rg === "old" ? ["80CCD(1), inside 80C", Math.round(tax.ccd1)] : null, ["Tax saved this year, " + rg + " regime", tax.saved]];
       }
 
+      // The last step is the headline figure, so the working ends where the result starts.
+      work.push(["Your NPS at " + ageTxt(ex), "Lump sum plus annuity: the corpus above", Math.round(P)]);
+
       return {
         verdict: "Your NPS at " + ageTxt(ex) + ": <em>" + big(Math.round(P)) + "</em>",
         sub: (L ? "Take " + big(Math.round(L)) + " as a lump sum" + (taxL > 0 ? " (" + big(Math.round(freeL)) + " of it tax-free)" : ", tax-free") + "; " : "") +

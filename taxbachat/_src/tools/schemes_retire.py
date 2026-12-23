@@ -257,6 +257,7 @@ def _epf(ui):
         lede="Type your basic pay and age to see what your Employees’ Provident Fund grows to by retirement, year by "
              "year, the pension the Employees’ Pension Scheme should pay, and whether any of the interest is taxed.",
         form=form,
+        scripts=("t/grow-lib.js",),
         script="t/sret-epf.js",
         example={"basic": "600000", "age": "30"},
         out_title="Your EPF and pension",
@@ -423,12 +424,14 @@ def _nps(ui):
              "much you can take as a lump sum under PFRDA’s new exit rules, the pension the rest buys, and the tax "
              "your contributions save this year.",
         form=form,
+        scripts=("t/grow-lib.js",),
         script="t/sret-nps.js",
         example={"age": "30", "own": "50000", "emp": "100000"},
         out_title="Your NPS",
         empty="Enter your age and what goes into NPS each year.",
-        assume="Assumes the returns and the yearly increase you enter, the same mix all the way, contributions spread "
-               "evenly over each year and no partial withdrawals.",
+        assume="Assumes the returns and the yearly increase you enter, the same mix all the way, a twelfth of each "
+               "year's contributions put in at the end of each month and grown month by month, and no partial "
+               "withdrawals.",
         related=["nps-extra-50000", "employer-nps-contribution", "nps-lump-sum-at-60", "nps-partial-withdrawal",
                  "section-80c", "employer-pf-contribution"],
         who=["salaried", "govt", "biz"],

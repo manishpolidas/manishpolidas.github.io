@@ -41,17 +41,14 @@ const H = (() => {
   for (const f of ["goal-common.js", "plx-common.js"]) vm.runInContext(fs.readFileSync(path.join(SRC, f), "utf8"), sb, { filename: f });
   return { G: win.TB.goal, P: win.PLX };
 })();
-// The EPF interest rule and the mid-year credit, as the pages that use it have them
-const EPF_MONTHS = (() => { const m = /tot \* (\d+)\)/.exec(fs.readFileSync(path.join(SRC, "sret-epf.js"), "utf8")); if (!m) throw new Error("can't read the EPF month sum from sret-epf.js"); return +m[1]; })();
-const PRO_MID = (() => { const m = /MID = ([\d.]+) \/ 12/.exec(fs.readFileSync(path.join(SRC, "pro-retire.js"), "utf8")); if (!m) throw new Error("can't read MID from pro-retire.js"); return +m[1]; })();
+// The EPF interest rule, worked here independently of the pages (they share static/t/grow-lib.js): interest on each
+// month-end balance, so a year's 12 contributions earn 0 + 1 + ... + 11 = 66 months between them, added at the year's
+// end in whole rupees. A balance alone gets a year's interest, also in whole rupees.
+const EPF_MONTHS = 66;
+const epfGrow = (b, monthly, r, n) => { for (let y = 0; y < n; y++) b = b + Math.round(r / 12 * (12 * b + monthly * EPF_MONTHS)) + monthly * 12; return b; };
 
 // Known disagreements: check key -> note. The check still runs; a pass prints "FIXED?" so the entry can go.
 const FIXME = {
-  "EPF contributions grown as on epf-calculator|retirement-corpus-calculator (EPF)": "FIXME (found 22 Dec 2026): retirement-corpus-calculator grows \"EPF each month\" as a SIP saved at the start of each month and compounded monthly (TB.goal.sipFactor at the EPF rate), but EPF credits simple interest on each month's balance once a year, as epf-calculator and pro-retirement-plan work it. ₹10,000 a month for 25 years at 8.25%: ₹95,01,361 against ₹94,43,728 on epf-calculator (+₹57,633, 0.61%); 20 years at 12%: +₹76,729 (0.84%). The page doesn't say it uses a different rule for EPF. Fix: grow EPF the EPF way in goal-retirement.js, or say on the page that EPF is treated like any monthly saving",
-  "NPS contributions grown as on nps-calculator|retirement-corpus-calculator (NPS)": "FIXME (found 22 Dec 2026): the same ₹10,000 a month into NPS grows to different sums: retirement-corpus-calculator saves at the start of each month (₹20,14,576 over 10 years at 10%), nps-calculator at the end of each month (₹19,98,639, sret-nps.js), a gap of ₹15,937 (0.80%); 20 years at 12%: ₹91,98,574 against ₹91,12,111 (+₹86,463, 0.95%). retirement-corpus-calculator says it saves at the start of every month; nps-calculator doesn't say when (see the next entries). Fix: one timing for both, or nps-calculator says it puts money in at each month's end",
-  "NPS contributions grown as on nps-calculator|pro-retirement-plan (NPS)": "FIXME (found 22 Dec 2026): pro-retirement-plan grows a year's NPS money (own and employer) with the EPF credit rule, MID = 5.5 months of simple interest, then yearly compounding (pro-retire.js), not the monthly compounding nps-calculator uses for a market-linked fund. ₹1,20,000 a year (₹10,000 a month) for 20 years at 12%: ₹91,21,839 against ₹91,12,111 on nps-calculator (+₹9,728, 0.11%); 10 years at 10%: +₹1,508 (0.08%). Small, but neither page says which it uses",
-  "says when the monthly saving is made|nps-calculator": "FIXME (found 22 Dec 2026): nps-calculator puts a twelfth of each year's contribution in at the end of each month (sret-nps.js: \"₹1 a month at each month end\"), but the page says only that it \"works it month by month\"; retirement-corpus-calculator, goal-savings-calculator and elss-calculator save at the start of each month, and say so. Fix: add the timing to the page's how-it-works or assumptions text (tools/schemes_retire.py)",
-  "says how contributions earn|pro-retirement-plan": "FIXME (found 22 Dec 2026): pro-retirement-plan gives each year's EPF and NPS contributions 5.5 months' simple interest in their first year (MID in pro-retire.js), the EPF rule, but the page doesn't say how contributions earn. Fix: one line in its assumptions (tools/pro_retire.py)"
 };
 
 const inr = (n) => (n < 0 ? "−₹" : "₹") + Math.abs(Math.round(Number(n))).toLocaleString("en-IN");
@@ -160,7 +157,10 @@ function inPage(slug, over) {
     const line = [label, "inflation-calculator=" + ref];
     for (const [pg, x] of Object.entries(got)) {
       line.push(pg.replace(/-(calculator|planner|plan)\b/, "") + "=" + x);
-      check("savings grown|" + label + "|" + pg, near(x, ref), pg + " " + inr(x) + ", inflation-calculator " + inr(ref));
+      // EPF credits each year's interest in whole rupees (the EPF rule), so an EPF balance is checked against that rule; the
+      // rounding drifts from the unrounded sum by a few rupees over 20 years
+      const epf = / \(EPF\)$/.test(pg), want = epf ? epfGrow(SAVED, 0, r, n) : ref;
+      check("savings grown|" + label + "|" + pg, near(x, want), pg + " " + inr(x) + ", " + (epf ? "the EPF rule " + inr(want) + " (inflation-calculator " + inr(ref) + ")" : "inflation-calculator " + inr(ref)));
       if (r === 0) check("0% return keeps the savings|" + label + "|" + pg, near(x, SAVED), pg + " " + inr(x) + " at 0%, wanted " + inr(SAVED));
     }
     row("Savings grown at a return", line.join("  "));
@@ -231,35 +231,32 @@ function inPage(slug, over) {
   for (const [n, r] of FVC) {
     const label = inr(MONTHLY) + " a month, " + yrs(n) + ", " + pc(r), j = H.G.mrate(r);
     const start = MONTHLY * H.G.sipFactor(r, n), end = start / (1 + j);
-    const epfRule = (() => { let b = 0; for (let y = 0; y < n; y++) b = b + Math.round(r / 12 * (12 * b + MONTHLY * EPF_MONTHS)) + MONTHLY * 12; return b; })();
-    const midYear = (() => { let b = 0; for (let y = 0; y < n; y++) b = b * (1 + r) + MONTHLY * 12 * (1 + r * PRO_MID / 12); return b; })();
+    const epfRule = epfGrow(0, MONTHLY, r, n);
     const T = { start: [start, "saved at the start of each month, compounded monthly (TB.goal.sipFactor)"], end: [end, "saved at the end of each month, compounded monthly"],
-      epf: [epfRule, "the EPF rule: simple interest on each month's balance, added at the year's end"], mid: [midYear, "a year's money in one go with " + PRO_MID + " months' simple interest"],
+      epf: [epfRule, "the EPF rule: simple interest on each month's balance, added at the year's end"],
       elss: [start * Math.pow(1 + r, 3), "start of each month, then 3 more years"] };
     const got = {};   // page -> [figure, timing key, scheme]
     got["retirement-corpus-calculator (other)"] = [(await calc("retirement-corpus-calculator", { who: "me", age: 60 - n, retire: 60, life: 85, spend: 1, othm: MONTHLY, r1: r * 100 })).other, "start"];
-    got["retirement-corpus-calculator (NPS)"] = [(await calc("retirement-corpus-calculator", { who: "me", age: 60 - n, retire: 60, life: 85, spend: 1, npsm: MONTHLY, r1: r * 100 })).nps, "start", "NPS"];
-    got["retirement-corpus-calculator (EPF)"] = [(await calc("retirement-corpus-calculator", { who: "me", age: 60 - n, retire: 60, life: 85, spend: 1, epfm: MONTHLY, epfr: r * 100 })).epf, "start", "EPF"];
+    got["retirement-corpus-calculator (NPS)"] = [(await calc("retirement-corpus-calculator", { who: "me", age: 60 - n, retire: 60, life: 85, spend: 1, npsm: MONTHLY, r1: r * 100 })).nps, "end", "NPS"];
+    got["retirement-corpus-calculator (EPF)"] = [(await calc("retirement-corpus-calculator", { who: "me", age: 60 - n, retire: 60, life: 85, spend: 1, epfm: MONTHLY, epfr: r * 100 })).epf, "epf", "EPF"];
     got["nps-calculator"] = [(await calc("nps-calculator", { age: 60 - n, exit: 60, own: MONTHLY * 12, eq: 100, req: r * 100, rdebt: 0, step: 0, who: "self" })).corpus, "end", "NPS"];
-    got["pro-retirement-plan (NPS)"] = [(await pro({ age: 60 - n, retAge: 60, nps1b: MONTHLY * 12, retRateNps: r * 100 })).nps, "mid", "NPS"];
-    got["pro-retirement-plan (EPF)"] = [(await pro({ age: 60 - n, retAge: 60, epf: MONTHLY * 12, retRateEpf: r * 100 })).epf, "mid", "EPF"];
+    got["pro-retirement-plan (NPS)"] = [(await pro({ age: 60 - n, retAge: 60, nps1b: MONTHLY * 12, retRateNps: r * 100 })).nps, "end", "NPS"];
+    got["pro-retirement-plan (EPF)"] = [(await pro({ age: 60 - n, retAge: 60, epf: MONTHLY * 12, retRateEpf: r * 100 })).epf, "epf", "EPF"];
     // epf-calculator takes no 0% rate: own 12% + employer 12% of a monthly wage of ₹41,667 = ₹10,000 a month, no EPS
     if (r > 0) got["epf-calculator"] = [(await calc("epf-calculator", { age: 60 - n, ret: 60, basic: MONTHLY * 12 / 0.24, rate: r * 100, grow: 0, vpf: 0, eps: "no", base: "full", bal: 0 })).corpus, "epf", "EPF"];
     got["elss-calculator (sold after " + yrs(n + 3) + ")"] = [(await calc("elss-calculator", { mode: "sip", amt: MONTHLY, sipYears: n, hold: n + 3, rate: r * 100, regime: "new" })).value, "elss"];
-    const line = [label, "start of month " + inr(start), "end of month " + inr(end), "EPF rule " + inr(epfRule), "mid-year " + inr(midYear)];
+    const line = [label, "start of month " + inr(start), "end of month " + inr(end), "EPF rule " + inr(epfRule)];
     for (const [pg, [x, how]] of Object.entries(got)) {
       line.push(pg.replace(/-(calculator|planner|plan)\b/, "") + " = " + inr(x) + " [" + how + "]");
       const [want, desc] = T[how];
-      check("monthly saving grown|" + label + "|" + pg, near(x, want, how === "mid" ? n : 1), pg + " " + inr(x) + ", " + desc + " gives " + inr(want));
+      check("monthly saving grown|" + label + "|" + pg, near(x, want), pg + " " + inr(x) + ", " + desc + " gives " + inr(want));
       if (r === 0) check("0% return: what was put in|" + label + "|" + pg, near(x, MONTHLY * Math.round(n * 12)), pg + " " + inr(x) + ", wanted " + inr(MONTHLY * Math.round(n * 12)));
     }
-    // the EPF pages follow the EPF rule (the mid-year credit is the same sum without the rupee rounding of each year's interest)
-    check("EPF rule|" + label + "|pro-retirement-plan (EPF)", near(got["pro-retirement-plan (EPF)"][0], epfRule, n), "pro-retirement-plan " + inr(got["pro-retirement-plan (EPF)"][0]) + ", the EPF rule " + inr(epfRule));
     // the same scheme's money on different pages
     const ref = { NPS: got["nps-calculator"][0], EPF: r > 0 ? got["epf-calculator"][0] : epfRule };
     for (const [pg, [x, how, sch]] of Object.entries(got)) {
       if (!sch || pg === "nps-calculator" || pg === "epf-calculator") continue;
-      const d = x - ref[sch], tol = how === "mid" ? n : 1;
+      const d = x - ref[sch], tol = 1;
       (same[sch][pg] = same[sch][pg] || []);
       if (Math.abs(d) > tol) same[sch][pg].push(label + ": " + inr(x) + " against " + inr(ref[sch]) + " (" + (d > 0 ? "+" : "") + inr(d) + ", " + (100 * d / ref[sch]).toFixed(2) + "%)");
     }
@@ -280,9 +277,11 @@ function inPage(slug, over) {
   // the timing each SIP page uses is said on the page
   check("says when the monthly saving is made|elss-calculator", /first of each month/i.test(tx["elss-calculator"]), "elss-calculator doesn't say instalments are on the first of each month");
   check("says when the monthly saving is made|nps-calculator", /(end of (each|every) month|month.s end)/i.test(tx["nps-calculator"]),
-    "nps-calculator puts each month's contribution in at the month's end (sret-nps.js), but the page only says it \"works it month by month\"; retirement-corpus-calculator puts NPS money in at the start of each month");
-  check("says how contributions earn|pro-retirement-plan", /(middle of the year|mid-year|month after|monthly balance)/i.test(tx["pro-retirement-plan"]),
-    "pro-retirement-plan gives each year's EPF and NPS contributions " + PRO_MID + " months of simple interest (MID in pro-retire.js), but the page doesn't say so");
+    "nps-calculator puts each month's contribution in at the month's end (grow-lib.js), but the page doesn't say so");
+  check("says how contributions earn|pro-retirement-plan", /monthly balance/i.test(tx["pro-retirement-plan"]) && /end of each month/i.test(tx["pro-retirement-plan"]),
+    "pro-retirement-plan grows EPF by the EPF rule and NPS with money in at each month's end (grow-lib.js), but the page doesn't say both");
+  check("says how EPF and NPS money earns|retirement-corpus-calculator", /month after it goes in/i.test(tx["retirement-corpus-calculator"]) && /NPS money goes in at the end of each month/i.test(tx["retirement-corpus-calculator"]),
+    "retirement-corpus-calculator grows EPF by the EPF rule and NPS at each month's end, but the page doesn't say so");
   check("says how contributions earn|epf-calculator", /monthly balance/i.test(tx["epf-calculator"]), "epf-calculator doesn't say interest is on the monthly balance");
 
   // ---- 5. blank and 0 in every box: no NaN, Infinity, undefined or null

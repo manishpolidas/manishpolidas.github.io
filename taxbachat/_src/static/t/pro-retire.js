@@ -77,8 +77,10 @@
       var g = Math.pow(g1, t), epfOwn = o.epf * g, epfEr = o.epfEr * g, enps = o.enps * g, sup = o.retSuper * g, nOwn = o.nps1b, ppf = Math.min(PPF_MAX, o.retPpf);
       var rE = o.rEpf / 100, rN = o.rNps / 100, rP = o.rPpf / 100;
       var eOpen = eB, nOpen = nB, pOpen = pB;
-      eB = eOpen * (1 + rE) + (epfOwn + epfEr) * (1 + rE * MID);
-      nB = nOpen * (1 + rN) + (enps + nOwn) * (1 + rN * MID);
+      // EPF by the EPF rule (interest on the monthly balance, credited at the year's end); NPS, a market-linked fund, with a
+      // twelfth put in at each month's end and grown month by month: the rules epf-calculator and nps-calculator use (grow-lib.js).
+      eB = TB.grow.epfYear(eOpen, (epfOwn + epfEr) / 12, rE).close;
+      nB = TB.grow.npsYear(nOpen, enps + nOwn, rN);
       pB = (pOpen + ppf) * (1 + rP);
       // Own EPF and VPF above the yearly limit go to a separate account whose interest is taxed every year.
       var excess = Math.max(0, epfOwn - epfLimit), tInt = ta * rE + excess * rE * MID;
@@ -196,11 +198,13 @@
     }
     acts.sort(function (a, c) { return c.rupees - a.rupees; });
     var saving = acts.reduce(function (t, a) { return t + a.rupees; }, 0);
-    var headline = saving > 0 ? "Retirement moves can cut about ₹" + saving.toLocaleString("en-IN") + " of tax a year now, and your projected corpus is about ₹" + R(epfEnd + npsEnd + ppfEnd).toLocaleString("en-IN") + " at " + o.retAge + "."
-      : "Projected corpus about ₹" + R(epfEnd + npsEnd + ppfEnd).toLocaleString("en-IN") + " at " + o.retAge + ". " + (hasPay ? "No retirement move lowers this year's tax under the figures entered." : "Add your pay to see the tax moves.");
+    // The total is the sum of the three rounded balances, so the figures on the page add up.
+    var corpus = R(epfEnd) + R(npsEnd) + R(ppfEnd);
+    var headline = saving > 0 ? "Retirement moves can cut about ₹" + saving.toLocaleString("en-IN") + " of tax a year now, and your projected corpus is about ₹" + corpus.toLocaleString("en-IN") + " at " + o.retAge + "."
+      : "Projected corpus about ₹" + corpus.toLocaleString("en-IN") + " at " + o.retAge + ". " + (hasPay ? "No retirement move lowers this year's tax under the figures entered." : "Add your pay to see the tax moves.");
 
     return { v: 1, at: today, year: START, regime: b ? b.reg : (o.regime === "old" ? "old" : "new"), saving: saving, headline: headline, actions: acts, empty: false,
-      inputs: o, years: N, rows: rows, epfEnd: R(epfEnd), npsEnd: R(npsEnd), ppfEnd: R(ppfEnd), total: R(epfEnd + npsEnd + ppfEnd), totalToday: R((epfEnd + npsEnd + ppfEnd) / Math.pow(1 + o.infl / 100, N)),
+      inputs: o, years: N, rows: rows, epfEnd: R(epfEnd), npsEnd: R(npsEnd), ppfEnd: R(ppfEnd), total: corpus, totalToday: R((epfEnd + npsEnd + ppfEnd) / Math.pow(1 + o.infl / 100, N)),
       epfLimit: epfLimit, firstOver: firstOver == null ? null : yl(firstOver), firstErCap: firstErCap == null ? null : yl(firstErCap), taxableInt: R(taxableAll), intTax: R(intTax), erTax: R(erTax),
       exit: x, regimeCareer: reg, compare: cmp, skipped: skipped, base: b, planTax: hasPay ? R(cur) : 0, basicLast: R(basicM * 12), hasPay: hasPay };
   }

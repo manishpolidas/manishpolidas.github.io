@@ -89,7 +89,7 @@ def tools(ui):
         rates=True,  # the small-savings quarter note under the lede (build.py rate_note())
         data=dict(ppf=SRATES["ppf"]),  # the default PPF assumption, read by static/t/pro-retire.js
         script="t/pro-retire-page.js",
-        scripts=("t/leave-lib.js", "t/struct-common.js", "t/pro-common.js", "t/pro-retire.js"),
+        scripts=("t/leave-lib.js", "t/struct-common.js", "t/pro-common.js", "t/grow-lib.js", "t/pro-retire.js"),
         css=CSS,
         example={"ctc": "3000000", "basic": "1200000", "hra": "480000", "epfEr": "144000", "epf": "300000", "enps": "0", "age": "35", "retAge": "60", "payRise": "8",
                  "retEpfBal": "1500000", "retNpsBal": "400000", "retPpfBal": "500000", "retPpf": "100000", "nps1b": "0", "rent": "420000", "city": "metro",
@@ -100,7 +100,10 @@ def tools(ui):
         sections=[
             ("How to read it", "<p>The table projects each account year by year from the balances and yearly amounts you enter. Pay, EPF and employer NPS grow by the pay rise you enter; "
              "your own NPS, PPF deposit and the other claims stay as entered. Returns are the rates you choose, and every one is labelled as assumed. "
-             "Later years assume today’s slabs, limits and rebate: a budget can change any of them. Each move is worked out one after another, so the rupees in the list add up to the total.</p>"),
+             "Later years assume today’s slabs, limits and rebate: a budget can change any of them. Each move is worked out one after another, so the rupees in the list add up to the total.</p>"
+             "<p><b>How contributions earn.</b> EPF and VPF follow the EPF rule: interest is worked on the monthly balance, so each month’s money earns from the month after it goes in, "
+             "and the year’s interest is added at the end of the year, as on the EPF calculator. NPS is a market-linked fund: a twelfth of each year’s money (yours and your employer’s) "
+             "goes in at the end of each month and grows month by month at your NPS return, as on the NPS calculator. A PPF deposit is counted at the start of the year.</p>"),
             ("The rules this page uses", ui.bullets([
                 "<b>EPF and VPF interest.</b> Interest on your own contributions is tax-free only up to ₹2.5 lakh a year (₹5 lakh if your employer puts nothing in). Interest on the part above it is taxed every year as income. "
                 "<i>Status: from this site’s provident-fund page, checked 2026-12-08.</i>",

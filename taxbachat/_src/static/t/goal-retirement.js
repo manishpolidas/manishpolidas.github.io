@@ -26,8 +26,11 @@
 
     var epf = G.amt(v, "epf"), epfm = G.amt(v, "epfm"), nps = G.amt(v, "nps"), npsm = G.amt(v, "npsm");
     var ppf = G.amt(v, "ppf"), ppfy = G.amt(v, "ppfy"), oth = G.amt(v, "oth"), othm = G.amt(v, "othm");
-    var fE = G.fv(epf, re, n) + epfm * G.sipFactor(re, n);
-    var fN = G.fv(nps, r1, n) + npsm * G.sipFactor(r1, n);
+    // EPF grows by the EPF rule and NPS with money in at each month's end, as on epf-calculator and nps-calculator
+    // (TB.grow, grow-lib.js); other savings are saved at the start of each month.
+    var W = TB.grow, months = Math.round(n * 12);
+    var fE = W.epf(epf, epfm, re, months);
+    var fN = W.nps(nps, npsm, r1, months);
     var fP = G.fv(ppf, rp, n) + ppfy * G.yearlyFactor(rp, n);
     var fO = G.fv(oth, r1, n) + othm * G.sipFactor(r1, n);
     var have = fE + fN + fP + fO, gap = need - have;
@@ -71,8 +74,8 @@
       work.push([name + " " + at, (bal ? money(bal) + " growing at " + G.p(rate) + (n ? " for " + G.yrs(n) : "") : "") +
         (more && n ? (bal ? ", plus " : "") + money(more) + " " + moreWord : ""), fvv]);
     };
-    src("EPF", epf, re, epfm, "a month", fE);
-    src("NPS", nps, r1, npsm, "a month", fN);
+    src("EPF", epf, re, epfm, "a month (the EPF rule: each month’s money earns from the month after, credited yearly)", fE);
+    src("NPS", nps, r1, npsm, "a month, put in at each month’s end", fN);
     src("PPF", ppf, rp, ppfy, "a year", fP);
     src("Other savings", oth, r1, othm, "a month", fO);
     if (have) work.push(["Your savings " + at, "", have]);

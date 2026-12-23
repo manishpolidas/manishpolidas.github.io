@@ -81,6 +81,13 @@ ITEMS = [
     dict(id="rent-tds-month", topic="TDS and TCS", status="open",
          plain="Rent TDS threshold: the official threshold is reported to be worded as ₹50,000 for a month or part of a month, but the TDS rate finder and TDS ledger check the yearly total (₹6 lakh). A month above ₹50,000 may need TDS even if the year is below ₹6 lakh. The official text could not be opened here, so check before relying on it.",
          links=["tds-rate-finder"]),
+    # ---- BEGIN round-60 tds-late (VERIFY.md #48 and #49)
+    dict(id="tds-late-months", topic="TDS and TCS", status="open",
+         plain="Interest on late TDS is charged for every month or part of a month, but the Act does not say whether that is a calendar month or a month "
+               "counted from the date. The TDS late interest calculator uses calendar months and shows the other figure beside it. Where TDS was never "
+               "deducted, it counts the 1% to the date the tax is deposited; that is our reading.",
+         links=["tds-late-interest-fee-calculator"]),
+    # ---- END round-60 tds-late
     dict(id="lux-tcs-boundary", topic="TDS and TCS", status="open",
          plain="TCS on luxury goods at exactly ₹10 lakh: the TCS calculator charges 1% from ₹10 lakh, but the law may say goods of a value exceeding ₹10 lakh, which would make exactly ₹10 lakh nil. The official wording could not be read here.",
          links=["tcs-calculator"]),

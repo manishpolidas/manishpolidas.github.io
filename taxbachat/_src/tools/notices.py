@@ -281,7 +281,7 @@ def tools(ui):
         out_title="What this notice means",
         data={"notices": NOTICES},
         assume="Dates and rules are those under the 1961 Act for tax year 2025-26 and earlier, and the 2025 Act for later years. The notice itself decides your date.",
-        css=".notice-card h4{margin:1rem 0 .3rem;font-size:1rem}.notice-card p,.notice-card li{line-height:1.5}"
+        css=".notice-card h3{margin:1rem 0 .3rem;font-size:1rem}.notice-card p,.notice-card li{line-height:1.5}"
             ".notice-lvl{display:inline-block;padding:.1rem .6rem;border-radius:1rem;border:1px solid var(--rule);font-size:.85rem}"
             ".notice-l3{color:var(--red)}.notice-l2{color:var(--accText)}.notice-l1{color:var(--green)}"
             ".notice-card ol,.notice-card ul{padding-left:1.2rem}"
@@ -350,7 +350,7 @@ def tools(ui):
         empty="Enter your figures to compare.",
         out_title="What differs",
         assume="Rounding to the nearest ₹10 is ignored. It does not recompute your tax; it compares your figures. A difference is a pointer, not a ruling.",
-        css=".notice-find{border-left:3px solid var(--acc);padding:.2rem 0 .2rem .8rem;margin:.8rem 0}.notice-find h4{margin:0 0 .2rem;font-size:1rem}"
+        css=".notice-find{border-left:3px solid var(--acc);padding:.2rem 0 .2rem .8rem;margin:.8rem 0}.notice-find h3{margin:0 0 .2rem;font-size:1rem}"
             ".notice-find p{margin:.2rem 0;line-height:1.5}",
         sections=[
             ("Where to find each figure", ui.bullets([

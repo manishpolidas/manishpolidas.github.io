@@ -100,6 +100,8 @@ def tools(ui):
         ".sd-row{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}"
         ".sd-pick{margin:12px 0}.sd-file{position:relative;cursor:pointer}"
         ".sd-file input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}"
+        # the file input is invisible over its label button, so its focus ring is drawn on the label
+        ".sd-file:focus-within{outline:2px solid var(--accText);outline-offset:2px}"
         ".sd-ocrbox{margin:12px 0}.sd-ocr-pick{margin-top:10px}"
         ".sd-progwrap{margin:12px 0}.sd-prog{width:100%;height:14px;display:block;margin-top:4px}"
         ".sd-status{margin:8px 0 0;font-size:15px}.sd-status.bad{color:var(--red)}"

@@ -274,4 +274,8 @@
   document.addEventListener("tb-year", render);
   render();
   TB.printWire($("#cf"), $("#verdict").parentNode, $("#cprint"));
+  // "How we worked it out" prints open, as on the tools.js calculators; it closes again after if it was closed.
+  var wasOpen = null;
+  window.addEventListener("beforeprint", function () { var w = $("#cworkw"); if (w && !w.hidden) { wasOpen = w.open; w.open = true; } });
+  window.addEventListener("afterprint", function () { var w = $("#cworkw"); if (w && wasOpen === false) w.open = false; wasOpen = null; });
 })();

@@ -153,8 +153,11 @@
       if (tds) rows.push(["Less TDS the buyer deducted", -tds]);
       rows.push(pay < 0 ? ["Refundable, from the TDS", -pay] : ["Left to pay in your return", pay]);
       out.rows = rows;
-      work2.push(["Less the buyer’s TDS", "Section 194-IA TDS paid on your PAN, a credit", -tds]);
-      work2.push([pay < 0 ? "Refund" : "Tax left to pay", "", Math.abs(pay)]);
+      // With no TDS the working ends on the tax, the headline figure; TDS, when entered, is settled after it.
+      if (tds) {
+        work2.push(["Less the buyer’s TDS", "Section 194-IA TDS paid on your PAN, a credit", -tds]);
+        work2.push([pay < 0 ? "Refund" : "Tax left to pay", "", Math.abs(pay)]);
+      }
       out.work = work2;
       var tdsHint = "";
       var tdsBase = Math.max(price, stamp > 0 ? stamp : 0);

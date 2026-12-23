@@ -7,8 +7,8 @@ VERIFIED = "2026-12-15"
 
 ACT = ("Income-tax Act, 2025, section 69, as substituted by the Finance Act, 2026",
        "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf")
-FA = ("Finance Act, 2026 (Gazette of India, 1 February 2026): clause 27 (buyback no longer a dividend) and clause 34 (promoters)",
-      "https://egazette.gov.in/WriteReadData/2026/269757.pdf")
+FA = ("Finance Act, 2026 (Gazette of India, 30 March 2026): section 35 (omits section 2(40)(f), so a buyback is no longer a dividend) and section 42 (new section 69(2) and (3), promoters)",
+      "https://egazette.gov.in/WriteReadData/2026/271439.pdf")
 
 
 def tools(ui):

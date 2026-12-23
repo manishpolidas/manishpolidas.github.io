@@ -28,7 +28,7 @@ S_R15 = ("Income-tax Rules, 2026: rule 15, perquisites", "https://wm.incometaxin
 S_R280 = ("Income-tax Rules, 2026: rule 280, allowances", "https://www.incometaxindia.gov.in/w/rule-280-1")
 S_R279 = ("Income-tax Rules, 2026: rule 279, HRA", "https://wm.incometaxindia.gov.in/web/guest/w/rule-279-1")
 S_F128 = ("Income Tax Department: Form 128 FAQs", "https://www.incometaxindia.gov.in/documents/d/guest/form-128-faqs")
-S_SGB = ("Gazette of India: Sovereign Gold Bond notification", "https://egazette.gov.in/WriteReadData/2026/269757.pdf")
+S_SGB = ("Finance Act, 2026, section 43: the new section 70(1)(x), Sovereign Gold Bonds held from issue to maturity (Gazette of India, 30 March 2026)", "https://egazette.gov.in/WriteReadData/2026/271439.pdf")
 
 
 def _c(date, id, title, what, who, status, topics, src, breaks=(), tools=()):

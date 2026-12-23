@@ -902,7 +902,7 @@ B = [
             "Expenses on the patent, including what you paid to develop it, aren't deducted from the royalty taxed at 10%.",
         ],
         refs=[
-            ("Income-tax Act, 2025: section 194(1), Table serial 2, and section 194(2)(c) (Gazette pages 217 to 218)", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
+            ("Income-tax Act, 2025: section 194(1), Table serial 2 (Gazette pages 217 to 218), and section 194(2)(c) (Gazette page 219)", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
         ],
         checked="2026-12-22",
     ),
@@ -988,7 +988,7 @@ B = [
         refs=[
             ("CGST Rules, rule 96A: exports under bond or LUT (CBIC)", "https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter10/rule96a_v1.00.html"),
             ("GST portal user manual: furnishing a Letter of Undertaking", "https://tutorial.gst.gov.in/userguide/refund/Furnishing_of_Letter_of_Undertaking_for_Export_of_Goods_or_Services.htm"),
-            ("Finance Bill, 2026, clause 141: omits section 13(8)(b) of the IGST Act, the intermediary services rule (Gazette of India)", "https://egazette.gov.in/WriteReadData/2026/269757.pdf"),
+            ("Finance Act, 2026, section 157: omits section 13(8)(b) of the IGST Act, the intermediary services rule (Gazette of India, 30 March 2026)", "https://egazette.gov.in/WriteReadData/2026/271439.pdf"),
         ],
         checked="2026-12-09",
         newflag=True,

@@ -13,7 +13,7 @@ RULES_TEXT = ("Text of the notified Income-tax Rules, 2026 (rules 15, 16, 17, 65
               "https://taxguru.in/income-tax/cbdt-notifies-income-tax-rules-2026-income-tax-forms.html")
 R279 = ("Rule 279: HRA limits for Schedule III item 11", "https://www.incometaxindia.gov.in/w/rule-279-1")
 R15 = ("Rule 15: valuation of perquisites", "https://www.incometaxindia.gov.in/w/rule-15-23")
-FINACT = ("Finance Act, 2026 (No. 4 of 2026), Gazette of India, 30 March 2026: clause 38 amends section 22(2)",
+FINACT = ("Finance Act, 2026 (No. 4 of 2026), Gazette of India, 30 March 2026: section 38 amends section 22(2)",
           "https://egazette.gov.in/WriteReadData/2026/271439.pdf")
 FINBILL = ("Finance Bill, 2026: explanatory notes to clause 30 (section 22) and clause 111 (Schedule XI)",
            "https://www.indiabudget.gov.in/doc/Finance_Bill.pdf")
@@ -361,7 +361,7 @@ def _home(ui):
                 "any set-off of a house property loss, and lets no such loss carry forward.",
                 "Principal and stamp duty: 80C is section 123, with Schedule XV. 80EE and 80EEA are sections 130 and "
                 "131, with the same dates and limits as before.",
-                "Interest before possession: the Finance Act, 2026 (clause 38) changed section 22(2) from 1 April 2026 so that "
+                "Interest before possession: the Finance Act, 2026 (section 38) changed section 22(2) from 1 April 2026 so that "
                 "the ₹2 lakh cap covers the five-part interest as well as the year’s interest, as it did under the 1961 "
                 "Act. This calculator keeps the five parts inside the cap.",
             ])),

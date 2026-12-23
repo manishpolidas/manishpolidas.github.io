@@ -1,89 +1,19 @@
 {
- "break:advance-tax": {
-  "new": "2025 Act number not set in data. The Act text has advance tax at sections 403 and 404 (Gazette page 432) and interest at 424 and 425 (pages 445, 447); the owner to confirm the sub-sections and set new."
- },
- "break:advance-tax-by-15-march": {
-  "new": "2025 Act number not set in data. The Act text has advance tax at sections 403 and 404 (Gazette page 432) and interest at 424 and 425 (pages 445, 447); the owner to confirm the sub-sections and set new."
- },
  "break:belated-return-2025-26": {
   "new": "A 2025-26 return is filed under the 1961 Act, so old 139(4) and 234F are the operative sections; new left empty on purpose until the owner decides whether to show 263 and 428 too.",
   "title": "The e-filing user manual is titled with the 1961 sections (119(2)(b), 139(9A)) because it covers returns for years under the 1961 Act."
  },
- "break:carry-forward-losses": {
-  "new": "2025 Act number not set in data. The Act text has set-off of losses from section 108 (Gazette page 147), business loss carry forward at 112 (page 148) and speculation losses at 113 (page 149); the owner to confirm and set new."
- },
- "break:chit-fund-gain-reporting": {
-  "new": "No single 2025 section: chit gains fall under the general residuary head (old 56, now section 92, Gazette page 137, not yet confirmed for chit dividends); the owner to confirm and set new."
- },
- "break:deposit-interest-for-seniors-80ttb": {
-  "dup": "Two citations (section 153 and section 393) of one document, the consolidated Act PDF; a #page= anchor on each would tell them apart."
- },
- "break:epf-withdrawal-after-five-years": {
-  "new": "2025 number for old 10(12) (EPF withdrawal) is a Schedule II serial not yet confirmed against the Act text; the owner to set new."
- },
- "break:inherited-property": {
-  "dup": "Two citations (section 73(1) and sections 2(101)(c), 90(9)-(10)) of one document, the consolidated Act PDF; a #page= anchor on each would tell them apart."
- },
- "break:life-insurance-maturity": {
-  "dup": "Two citations (Schedule II serial 2 and section 393(1)) of one document, the consolidated Act PDF; a #page= anchor on each would tell them apart."
- },
- "break:nps-lump-sum-at-60": {
-  "new": "2025 number for old 10(12A) (NPS lump sum) is a Schedule II serial (the NPS Trust rows, Gazette pages 500 to 502) not yet confirmed; the owner to set new."
- },
- "break:nps-partial-withdrawal": {
-  "new": "2025 number for old 10(12B) (NPS partial withdrawal) is a Schedule II serial (the NPS Trust rows, Gazette pages 500 to 502) not yet confirmed; the owner to set new."
- },
- "break:reverse-mortgage": {
-  "new": "2025 numbers not set in data. Old 47(xvi) is section 70(1)(zh) in the Act text (Gazette page 113, reverse mortgage not a transfer); the successor of old 10(43) (the loan amounts) is not yet confirmed. The owner to set new."
- },
  "break:revised-return-2025-26": {
   "new": "A 2025-26 return is revised under the 1961 Act (139(5)); new left empty on purpose until the owner decides whether to show section 263 too."
  },
- "break:transfer-epf-when-changing-jobs": {
-  "new": "2025 number for old 10(12) (EPF balance) is a Schedule II serial not yet confirmed against the Act text; the owner to set new."
- },
- "break:transport-allowance-for-employees-with-a-disability": {
-  "source": "No refs on this break. Its siblings in data/salary.py cite rule 280 (https://www.incometaxindia.gov.in/w/rule-280-1) and the Rules PDF; the local Rules 2026 text has this allowance at rule 280, Table serial 10 (₹15,000 metro, ₹8,000 elsewhere). The owner to add the same two refs.",
-  "checked": "No checked date, because no refs; set it when the refs are added."
- },
- "tool:atal-pension-yojana-calculator": {
-  "title": "Source titled 'section 80CCD' only; the 2025 number (section 124) is not cited on the page. The owner to retitle it or add the section 124 source."
- },
  "tool:elss-calculator": {
   "dup": "Two titles both link the Income Tax Department home page; each needs a deep link (the capital gains page and the Finance Act page)."
- },
- "tool:emi-calculator": {
-  "title": "Source titled with 24(b), 80C and 80EEB only; the 2025 numbers (sections 22 and 123; 80EEB is section 132 per data/more.py) are not cited on the page."
  },
  "tool:full-and-final-settlement-calculator": {
   "dup": "Code on Wages and Code on Social Security both link the India Code home page; each needs its own India Code act link."
  },
  "tool:gst-itc-calculator": {
   "dup": "CGST rules 42-43 and rule 88A both link the CBIC home page; each needs its taxinformation.cbic.gov.in rule page."
- },
- "tool:home-loan-prepayment-calculator": {
-  "title": "Source titled with 24(b) and 80C only; the 2025 numbers (sections 22 and 123) are not cited on the page."
- },
- "tool:life-insurance-maturity-tax-calculator": {
-  "dup": "Two citations (Schedule II serial 2 and section 393(1)) of one document, the consolidated Act PDF; a #page= anchor on each would tell them apart."
- },
- "tool:nps-vatsalya-calculator": {
-  "title": "The Budget speech 2025-26 names 80CCD(1B); the 2025 number (section 124) is not cited on the page."
- },
- "tool:pro-family-multi-year-plan": {
-  "dup": "Two titles for one e-filing help page (deductions for salaried individuals); the second title should be merged into the first."
- },
- "tool:pro-life-events-plan": {
-  "dup": "Two titles for one e-filing help page (deductions for salaried individuals); the second title should be merged into the first."
- },
- "tool:pro-plan-tracker": {
-  "dup": "Two titles for one e-filing help page (deductions for salaried individuals); the second title should be merged into the first."
- },
- "tool:pro-scenario-compare": {
-  "dup": "Two titles for one e-filing help page (deductions for salaried individuals); the second title should be merged into the first."
- },
- "tool:rent-vs-buy-calculator": {
-  "title": "Source titled with 24(b) and 80C only; the 2025 numbers (sections 22 and 123) are not cited on the page."
  },
  "url:https://github.com/mozilla/pdf.js": {
   "host": "Software licence credit for a library the page runs in the browser, not a tax source."

@@ -3,10 +3,9 @@ Script: static/t/ins-maturity.js. See _src/TOOLS.md."""
 
 VERIFIED = "2026-12-08"
 
-ACT = ("Income-tax Act, 2025, Schedule II (Sl. No. 2) and Note 1: sums under a life insurance or unit linked policy",
+ACT = ("Income-tax Act, 2025, Schedule II (Sl. No. 2) and Note 1, sums under a life insurance or unit linked policy, "
+       "and section 393(1), Sl. No. 8(i), 2% TDS on the income in a policy payout",
        "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf")
-ACT393 = ("Income-tax Act, 2025, section 393(1), Sl. No. 8(i): 2% TDS on the income in a policy payout",
-          "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf")
 
 
 def tools(ui):
@@ -29,7 +28,7 @@ def tools(ui):
              seg("regime", "Tax regime", [("new", "New"), ("old", "Old")], p="regime")
              + fld("inc", "Your other taxable income this year", "Salary, rent, interest and so on, after deductions. Used for the slab tax estimate.", "12,00,000"))
     )
-    srcs = [ACT, ACT393]
+    srcs = [ACT]
     return [dict(
         slug="life-insurance-maturity-tax-calculator",
         group="money", also=["filing"], order=48,

@@ -10,7 +10,7 @@ S_CIIGZ = ("Gazette of India copy of the same notification", "https://egazette.g
 S_CIIT = ("Income Tax Department: Cost Inflation Index table", "https://www.incometaxindia.gov.in/w/cost-inflation-index")
 S_ACT = ("Income-tax Act, 2025 as amended by the Finance Act, 2026 (Income Tax Department, PDF)",
          "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf")
-S_FA = ("Finance Act, 2026 (Gazette of India)", "https://egazette.gov.in/WriteReadData/2026/269757.pdf")
+S_FA = ("Finance Act, 2026 (Gazette of India, 30 March 2026)", "https://egazette.gov.in/WriteReadData/2026/271439.pdf")
 S_FB = ("Finance Bill, 2026 (Income Tax Department)", "https://incometaxindia.gov.in/Budgets%20and%20Bills/2026/Finance_Bill-2026.pdf")
 S_TDS = ("Income Tax Department: TDS on purchase of immovable property (section 194-IA)",
          "https://www.incometaxindia.gov.in/w/tds-purchase-of-immovable-property")

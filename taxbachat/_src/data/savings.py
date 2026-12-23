@@ -355,7 +355,7 @@ B = [
         topic="retire", kind="Tax-free later", by="Y", regime="both",
         upto=0, basis="",
         dl="event", who=["salaried", "govt", "senior"],
-        old="10(12A)", new="", src="pfrda",
+        old="10(12A)", new="11, Sch. II (Sl. 6)", src="pfrda",
         steps=[
             ("Plan the split", "Decide how much to take as cash and how much goes into an annuity, within PFRDA's rules for your account."),
             ("Keep the cash within 60%", "Up to 60% of the corpus is exempt. PFRDA has let non-government subscribers take up to 80% as cash since December 2025, but the tax-free part stays at 60%, so tax on any extra cash is for you to check."),
@@ -367,6 +367,7 @@ B = [
             "PFRDA sets how much must go into an annuity, and the rule changed in December 2025; check the current one before you exit.",
         ],
         refs=[
+            ("Income-tax Act, 2025: section 11 and Schedule II, Table serial 6, payment from the NPS Trust on closure or opting out, up to 60% (Gazette page 500)", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
             ("PFRDA: National Pension System", "https://www.pfrda.org.in/"),
         ],
         checked="2026-12-08",
@@ -380,7 +381,7 @@ B = [
         topic="retire", kind="Exemption", by="Y", regime="both",
         upto=0, basis="",
         dl="", who=["salaried", "govt", "biz"],
-        old="10(12B)", new="", src="pfrda",
+        old="10(12B)", new="11, Sch. III (Sl. 4)", src="pfrda",
         steps=[
             ("Check the reason qualifies", "Children's higher education or marriage, buying or building a first home, treatment of specified illnesses, disability, and a few others."),
             ("Work out 25% of your own money", "The limit is 25% of what you contributed, not of the corpus, and leaves out your employer's share."),
@@ -392,6 +393,7 @@ B = [
             "It shrinks the corpus that grows for your retirement.",
         ],
         refs=[
+            ("Income-tax Act, 2025: section 11 and Schedule III, Table serial 4, NPS partial withdrawal up to 25% of your contributions (Gazette page 504)", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
             ("PFRDA: National Pension System", "https://www.pfrda.org.in/"),
         ],
         checked="2026-12-08",
@@ -404,7 +406,7 @@ B = [
         topic="retire", kind="Tax-free later", by="Y", regime="both",
         upto=0, basis="",
         dl="event", who=["salaried"],
-        old="10(12)", new="", src="epfo",
+        old="10(12)", new="11, Sch. II (Sl. 4), Sch. XI", src="epfo",
         steps=[
             ("Count your service", "Five years of continuous service, across employers if each old account was moved to the new one."),
             ("Leaving before five years?", "The employer's share and the interest are taxed, and TDS of 10% applies when the payout is ₹50,000 or more."),
@@ -417,6 +419,7 @@ B = [
             "Interest on your contributions above ₹2.5 lakh a year is taxed each year anyway.",
         ],
         refs=[
+            ("Income-tax Act, 2025: section 11 and Schedule II, Table serial 4, accumulated balance of a recognised provident fund (Gazette page 500), and Schedule XI, Part A, paragraph 8, five years of continuous service (Gazette page 550)", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
             ("EPFO: member services", "https://www.epfindia.gov.in/"),
         ],
         checked="2026-12-08",
@@ -430,7 +433,7 @@ B = [
         topic="retire", kind="Tax-free later", by="Y", regime="both",
         upto=0, basis="",
         dl="event", who=["salaried"],
-        old="10(12)", new="", src="epfo",
+        old="10(12)", new="11, Sch. II (Sl. 4), Sch. XI", src="epfo",
         steps=[
             ("Keep one UAN", "Give your new employer your existing UAN so the new account is linked to it."),
             ("Request the transfer online", "On the EPFO member portal, using Form 13."),
@@ -442,6 +445,7 @@ B = [
             "Two UANs mean two separate records; ask EPFO to merge them.",
         ],
         refs=[
+            ("Income-tax Act, 2025: section 11 and Schedule II, Table serial 4, accumulated balance of a recognised provident fund (Gazette page 500), and Schedule XI, Part A, paragraph 8(1)(c) and 8(2), transferred balance and service with previous employers (Gazette page 550)", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
             ("EPFO: member services", "https://www.epfindia.gov.in/"),
         ],
         checked="2026-12-08",
@@ -454,7 +458,7 @@ B = [
         topic="senior", kind="Exemption", by="Y", regime="both",
         upto=0, basis="",
         dl="", who=["senior", "home"],
-        old="10(43), 47(xvi)", new="", src="itd",
+        old="10(43), 47(xvi)", new="11, 70(1)(zh), Sch. III (Sl. 35)", src="itd",
         steps=[
             ("Check you qualify", "Banks and housing finance companies offer it to home owners aged 60 and over, with a spouse as co-borrower if you like."),
             ("Keep living in the house", "You stay in it for life, and nothing is repaid while you live there."),
@@ -466,6 +470,7 @@ B = [
             "It must be the house you live in, not one that is let out.",
         ],
         refs=[
+            ("Income-tax Act, 2025: section 70(1)(zh), reverse mortgage not a transfer (Gazette page 113), and section 11 and Schedule III, Table serial 35, loan received under a reverse mortgage (Gazette page 512)", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
             ("e-Filing portal: help on income tax returns", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns"),
         ],
         checked="2026-12-08",

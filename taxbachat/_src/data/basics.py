@@ -224,7 +224,7 @@ B = [
         topic="basics", kind="No penalty", by="Y", regime="both",
         upto=0, basis="",
         dl="dec15", who=["biz", "inv", "landlord", "trader", "highearner"],
-        old="208, 211, 234B, 234C", new="", src="efile",
+        old="208, 211, 234B, 234C", new="404, 408, 424, 425", src="efile",
         steps=[
             ("Estimate the year's tax", "Add the income TDS doesn't cover: freelance or business income, rent, capital gains and interest."),
             ("Pay up to 75% by 15 December", "Bring what you've paid up to 75% of the year's tax through e-Pay Tax on the e-filing portal."),
@@ -236,6 +236,7 @@ B = [
             "Presumptive businesses pay all of it by 15 March.",
         ],
         refs=[
+            ("Income-tax Act, 2025: section 404, advance tax when ₹10,000 or more (Gazette page 432); section 408, instalments and due dates (Gazette page 434); sections 424 and 425, interest for default and deferment (Gazette pages 445 and 447)", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
             ("e-Filing portal: help on income tax returns", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns"),
         ],
         checked="2026-12-08",
@@ -249,7 +250,7 @@ B = [
         topic="basics", kind="No penalty", by="Y", regime="both",
         upto=0, basis="",
         dl="mar15", who=["biz", "inv", "trader", "highearner", "landlord"],
-        old="211, 234B, 234C", new="", src="efile",
+        old="211, 234B, 234C", new="408, 424, 425", src="efile",
         steps=[
             ("Total the year's tax", "Use your income so far and an estimate to 31 March, capital gains included."),
             ("Pay the balance by 15 March", "Through e-Pay Tax, as advance tax for 2026-27."),
@@ -261,6 +262,7 @@ B = [
             "Presumptive businesses pay all their advance tax in this one instalment.",
         ],
         refs=[
+            ("Income-tax Act, 2025: section 408(1) and (3), instalments by 15 March and tax paid by 31 March treated as advance tax (Gazette page 434); sections 424 and 425, interest for default and deferment (Gazette pages 445 and 447)", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
             ("e-Filing portal: help on income tax returns", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns"),
         ],
         checked="2026-12-08",
@@ -326,7 +328,7 @@ B = [
         topic="basics", kind="Timing", by="Y", regime="both",
         upto=0, basis="",
         dl="itr", who=["inv", "trader", "biz", "landlord"],
-        old="72, 74, 80", new="", src="efile",
+        old="72, 74, 80", new="110, 111, 112, 121", src="efile",
         steps=[
             ("Report every loss in your return", "Capital losses on shares and mutual funds, and F&O losses, which count as business losses."),
             ("Know what can offset what", "A short-term capital loss can offset any capital gain; a long-term loss only long-term gains. Capital losses never offset salary or other income. A business loss can offset other income except salary."),
@@ -339,6 +341,7 @@ B = [
             "A business loss, F&O included, can't be set off against salary.",
         ],
         refs=[
+            ("Income-tax Act, 2025: sections 110 to 112, carry forward of house property, capital and business losses for eight tax years (Gazette page 148), and section 121, loss carried forward only if determined in a return under section 263(1) (Gazette page 158)", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
             ("e-Filing portal: help on income tax returns", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns"),
         ],
         checked="2026-12-08",

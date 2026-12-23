@@ -40,7 +40,6 @@ def tools(ui):
     srcs = [
         ("Income-tax Act, 2025, deduction sections and TDS on salary (Income Tax Department, PDF)",
          "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
-        ("Deductions for salaried individuals (e-filing portal)", "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1"),
     ]
     return [dict(
         slug="pro-plan-tracker",

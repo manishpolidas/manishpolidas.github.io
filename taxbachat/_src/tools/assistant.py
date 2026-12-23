@@ -1616,6 +1616,13 @@ Q("home-sale-cash", "invest", "How much money will I actually get when I sell my
   kw="sell house flat home net proceeds cash in hand loan closure brokerage tds 194ia tax on sale set aside reinvest", s=["itd"])
 # ---- END round-61 home-sale
 
+# ---- BEGIN round-62 next-links-audit: "deadlines/" is not a page (only deadlines/<date>/ are), so Ask's "Every deadline"
+# link went to a 404. Send it to the tax calendar, which lists every deadline (tests/next_links_audit.py checks).
+for _q in _QA:
+    _q["pg"] = list(dict.fromkeys("calendar/" if p == "deadlines/" else p for p in _q["pg"]))
+PAGES.pop("deadlines/", None)
+# ---- END round-62 next-links-audit
+
 
 def _curly(x):
     if isinstance(x, str):

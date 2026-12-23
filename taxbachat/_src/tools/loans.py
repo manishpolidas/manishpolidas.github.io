@@ -65,6 +65,7 @@ def _emi(ui):
          ["Interest", "₹52,06,939 − ₹25,00,000", "₹27,06,939"]])
     return dict(
         slug="emi-calculator",
+        next=[("home-loan-eligibility-calculator", "How big a home loan you can get"), ("home-loan-tax-calculator", "Tax benefit on the home loan")],
         group="money",
         also=["vehicle"],
         order=12,
@@ -317,7 +318,8 @@ def _rentbuy(ui):
          ["Ahead by", "", "₹33.9 lakh"]])
     return dict(
         slug="rent-vs-buy-calculator",
-        next=[("home-loan-tax-calculator", "Tax benefit on the home loan"), ("emi-calculator", "Work out the EMI")],
+        next=[("home-loan-tax-calculator", "Tax benefit on the home loan"), ("emi-calculator", "Work out the EMI"),
+              ("home-loan-eligibility-calculator", "How big a home loan you can get")],
         group="money",
         order=14,
         name="Rent vs buy calculator",

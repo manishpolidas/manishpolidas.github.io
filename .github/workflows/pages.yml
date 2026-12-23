@@ -1,0 +1,83 @@
+# Builds and deploys the whole GitHub Pages site (root portfolio, taxbachat/, tiny-hyd/, weight/, trackmytrip/ ...).
+# taxbachat/ is built fresh from taxbachat/_src on every run, so its output need not be committed.
+# Everything else is published exactly as committed, through the same Jekyll build that "Deploy from a branch"
+# runs today (actions/jekyll-build-pages), so _-prefixed folders stay unpublished, *.md also get .html copies and
+# tiny-hyd/README.md is still tiny-hyd/index.html. See taxbachat/_src/DEPLOY.md.
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    # Daily rebuild so dated text ([data-until] / [data-from], read at India's date at build time) flips on time.
+    # 18:41 UTC is 00:11 IST, just after midnight in India.
+    - cron: "41 18 * * *"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      # The build is standard-library Python only (no pip install) and needs node to read static/tax.js.
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.x"
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+
+      - name: Build taxbachat
+        working-directory: taxbachat/_src
+        run: python3 build.py
+
+      - name: Quick checks (data and internal links)
+        run: |
+          python3 taxbachat/_src/validate.py
+          python3 taxbachat/_src/tests/links.py
+
+      - name: Stage the site
+        run: |
+          rsync -a --delete \
+            --exclude=/.git/ \
+            --exclude=/.github/ \
+            --exclude=/.claude/ \
+            --exclude=/taxbachat/_src/ \
+            --exclude=/_staging/ \
+            --exclude=/_site/ \
+            ./ _staging/
+          du -sh _staging
+
+      - uses: actions/configure-pages@v6
+
+      - name: Jekyll build (same as "Deploy from a branch")
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./_staging
+          destination: ./_site
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

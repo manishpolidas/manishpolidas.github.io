@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 190,
+ "count": 193,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -1329,6 +1329,41 @@
     "c_disc": "40000"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "swp-tax-calculator",
+   "name": "SWP tax calculator",
+   "group": "invest",
+   "blurb": "Tax on a systematic withdrawal plan: the gain in each monthly withdrawal, short or long term, the tax and what you keep each year, with an FD to compare.",
+   "url": "https://manishpolidas.github.io/taxbachat/swp-tax-calculator/",
+   "keywords": [
+    "swp",
+    "systematic withdrawal plan",
+    "monthly income from mutual fund",
+    "withdrawal",
+    "retirement income",
+    "fifo",
+    "ltcg",
+    "stcg",
+    "debt fund",
+    "hybrid fund",
+    "pension from mutual fund",
+    "fd vs swp"
+   ],
+   "example": {
+    "cp": "2000000",
+    "pm": "lump",
+    "bd": "2024-04-01",
+    "ty": "eq",
+    "sd": "2026-04-01",
+    "wd": "25000",
+    "yrs": "10",
+    "ret": "10",
+    "inc": "600000",
+    "regime": "new",
+    "fdr": "7"
+   },
+   "empty": "Enter the amount, the dates and the monthly withdrawal to see the tax."
   },
   {
    "slug": "tax-loss-harvesting-calculator",
@@ -2745,6 +2780,36 @@
     "salary": "2500000"
    },
    "empty": "Add your homes and what each could fetch in rent."
+  },
+  {
+   "slug": "property-deal-value-gap-checker",
+   "name": "Property deal value gap checker",
+   "group": "invest",
+   "blurb": "Price below the circle rate? See if the stamp duty value becomes the seller’s sale price, and if the buyer is taxed on the gap.",
+   "url": "https://manishpolidas.github.io/taxbachat/property-deal-value-gap-checker/",
+   "keywords": [
+    "circle rate",
+    "stamp duty value",
+    "ready reckoner",
+    "50c",
+    "56(2)(x)",
+    "43ca",
+    "section 78",
+    "92(2)(m)",
+    "below circle rate",
+    "undervalued property",
+    "110%",
+    "agreement date",
+    "guidance value"
+   ],
+   "example": {
+    "side": "seller",
+    "held": "cap",
+    "price": "8000000",
+    "sdvreg": "9200000",
+    "regime": "new"
+   },
+   "empty": "Enter the agreed price and the stamp duty value to see the result."
   },
   {
    "slug": "capital-gains-exemption-calculator",
@@ -4188,6 +4253,34 @@
     "q": "16"
    },
    "empty": "Type a form number to see its old or new pair. The full list is below."
+  },
+  {
+   "slug": "business-structure-tax-comparison",
+   "name": "Sole proprietor, firm or company: tax compared",
+   "group": "business",
+   "blurb": "For the same business profit, the tax as a sole proprietor, a partnership firm or LLP, and a small private company, with what the owners pay when they take the money.",
+   "url": "https://manishpolidas.github.io/taxbachat/business-structure-tax-comparison/",
+   "keywords": [
+    "sole proprietor vs company",
+    "llp vs private limited",
+    "partnership vs company tax",
+    "which business structure",
+    "private limited company tax",
+    "section 200",
+    "115baa",
+    "22%",
+    "firm tax 30%",
+    "director salary vs dividend",
+    "proprietorship or llp",
+    "business structure",
+    "company or llp",
+    "pvt ltd tax saving"
+   ],
+   "example": {
+    "pr": "3000000",
+    "own": "2"
+   },
+   "empty": "Enter your numbers to see the result."
   },
   {
    "slug": "business-capex-tax-calculator",

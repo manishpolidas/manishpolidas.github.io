@@ -4,7 +4,7 @@
  "law": "Income-tax Act, 2025",
  "updated": "2026-12-07",
  "note": "Information, not advice. Figures are at the 30% slab plus 4% cess before surcharge unless rate says otherwise. Many breaks share a cap, so never add them up.",
- "count": 214,
+ "count": 219,
  "breaks": [
   {
    "slug": "section-54-new-house",
@@ -8183,6 +8183,163 @@
    "markdown": "https://manishpolidas.github.io/taxbachat/inherited-property.md"
   },
   {
+   "slug": "joint-development-agreement",
+   "name": "Give land to a builder for flats: the gain is taxed when the project is completed",
+   "summary": "If you or your HUF let a developer build on your land or building under a registered agreement, in return for flats or a share of the project, the capital gain is taxed in the year the completion certificate is issued, not when you sign.",
+   "intro": "If you or your HUF let a developer build on your land or building under a registered agreement, in return for flats or a share of the project, the capital gain is taxed in the year the completion certificate is issued, not when you sign.",
+   "topic": "Selling property",
+   "kind": "Timing",
+   "done_by": "You",
+   "regime": "both",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": 0.312,
+   "deadline": {
+    "label": "Sale or exit",
+    "date": null
+   },
+   "for": [
+    "Home loan",
+    "Landlord",
+    "Investor"
+   ],
+   "law": {
+    "income_tax_act_1961": "45(5A), 49(7), 194-IC",
+    "income_tax_act_2025": "67(14) to (16), 73(1), 393(1)",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was sections 45(5A), 49(7) and 194-IC. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 67(14) to (16), 73(1) and 393(1)."
+   },
+   "source": {
+    "name": "Income Tax Department",
+    "url": "https://incometaxindia.gov.in/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025: section 67(14) to (16), capital gains under a specified agreement (Gazette page 108), and section 73(1), Table serial 20, cost of your share in the project (Gazette page 122)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    },
+    {
+     "name": "Income-tax Act, 2025: section 393(1), Table serial 3(ii), TDS on money paid under the agreement (Gazette page 399)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    }
+   ],
+   "checked": "2026-12-22",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Check the agreement qualifies",
+     "detail": "A registered agreement under which you, as an individual or HUF, let another person develop a real estate project on your land or building in return for a share of it in land or building, with or without some cash."
+    },
+    {
+     "title": "Wait for the completion certificate",
+     "detail": "The gain is taxed in the tax year the authority that approves building plans issues the certificate of completion for the whole or part of the project."
+    },
+    {
+     "title": "Work out the sale price",
+     "detail": "It is the stamp duty value of your share in the project on the date of that certificate, plus any money you received under the agreement. Take off your cost of the land as usual."
+    },
+    {
+     "title": "Use the same figure as the flats’ cost",
+     "detail": "When you later sell the flats or the share you got, their cost is that same amount, so it isn’t taxed twice."
+    },
+    {
+     "title": "Claim the TDS",
+     "detail": "The developer deducts tax at 10% on money it pays you under the agreement, though not on the flats themselves. Check it in your AIS and claim it in your return."
+    }
+   ],
+   "need": [
+    "The registered development agreement",
+    "The completion certificate",
+    "The stamp duty value of your share on the certificate date",
+    "Your purchase papers for the land"
+   ],
+   "watch_out": [
+    "Sell your share in the project before the completion certificate is issued and this rule doesn’t apply: the gain is taxed in the year you sell it.",
+    "Only individuals and HUFs get this timing.",
+    "Whether the gain is long-term or short-term still turns on how long you held the land; for land and buildings the line is 24 months."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/joint-development-agreement/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/joint-development-agreement.md"
+  },
+  {
+   "slug": "transfers-that-are-not-taxed",
+   "name": "Gifts, wills and HUF partitions are not sales for capital gains",
+   "summary": "Giving an asset as a gift, leaving it by will, putting it in an irrevocable trust or sharing it out on an HUF partition isn’t a transfer for capital gains, so no tax arises then. Whoever gets it keeps the old owner’s cost and years of holding.",
+   "intro": "Giving an asset as a gift, leaving it by will, putting it in an irrevocable trust or sharing it out on an HUF partition isn’t a transfer for capital gains, so no tax arises then. Whoever gets it keeps the old owner’s cost and years of holding.",
+   "topic": "Selling property",
+   "kind": "Tax-free income",
+   "done_by": "You",
+   "regime": "both",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": 0.312,
+   "deadline": null,
+   "for": [
+    "Investor",
+    "Home loan",
+    "Landlord",
+    "Parent"
+   ],
+   "law": {
+    "income_tax_act_1961": "47(i), (iii), (viic), 49(1), 2(42A)",
+    "income_tax_act_2025": "70(1), 73(1), 2(101)(c)",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was sections 47(i), 49(1), 2(42A), (iii) and (viic). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 70(1), 73(1) and 2(101)(c)."
+   },
+   "source": {
+    "name": "Income-tax e-filing portal",
+    "url": "https://www.incometax.gov.in/iec/foportal/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025: section 70(1)(a) and (b), transactions not regarded as transfer (Gazette page 109), and section 70(1)(x), Sovereign Gold Bonds (Gazette page 111)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    },
+    {
+     "name": "Income-tax Act, 2025: section 73(1), Table serial 1, cost to the previous owner (Gazette pages 118 to 119), and section 2(101)(c), the previous owner’s holding period (Gazette page 20)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    },
+    {
+     "name": "Finance Act, 2026, section 43: the new section 70(1)(x) (Gazette of India)",
+     "url": "https://egazette.gov.in/WriteReadData/2026/269757.pdf"
+    }
+   ],
+   "checked": "2026-12-22",
+   "changed_for_2026_27": "From 2026-27 a Sovereign Gold Bond redeemed by the RBI is left out of capital gains only if an individual held it from its original issue until maturity.",
+   "status": "open",
+   "steps": [
+    {
+     "title": "Know which moves aren’t sales",
+     "detail": "Sharing out assets on a total or partial partition of an HUF, and an individual or HUF passing on an asset under a gift, a will or an irrevocable trust. No capital gain arises for the giver."
+    },
+    {
+     "title": "Sovereign Gold Bonds at maturity",
+     "detail": "The RBI redeeming a bond isn’t a transfer for an individual who held it from the original issue until maturity."
+    },
+    {
+     "title": "Carry the cost over",
+     "detail": "When the new owner sells, their cost is what the previous owner paid, plus improvements paid for by either of them."
+    },
+    {
+     "title": "Carry the holding period over",
+     "detail": "The previous owner’s time counts as the new owner’s, so the gain on a later sale is often long-term."
+    }
+   ],
+   "need": [
+    "The gift deed, will, trust deed or partition deed",
+    "The previous owner’s purchase papers and bills for improvements"
+   ],
+   "watch_out": [
+    "Not a sale for the giver isn’t the same as tax-free for the receiver: a gift from someone who isn’t a relative can be taxed as the receiver’s income once it is above the ₹50,000 limits of the gift rules.",
+    "Rent or interest from an asset gifted to your spouse or a minor child can still be added to your income.",
+    "Selling to a family member, even cheaply, is a transfer and is taxed.",
+    "Sovereign Gold Bonds bought on the stock exchange, or redeemed early, are taxed as capital gains."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/transfers-that-are-not-taxed/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/transfers-that-are-not-taxed.md"
+  },
+  {
    "slug": "shift-a-factory-out-of-a-city",
    "name": "Move a factory out of a city, or into an SEZ, without tax on the gain",
    "summary": "Sell the land, buildings or machinery of an industrial undertaking in a notified urban area while moving it out of the city, or into a Special Economic Zone, and spend the gain on the new site, plant and move, and the gain isn’t taxed.",
@@ -11649,6 +11806,235 @@
    ],
    "url": "https://manishpolidas.github.io/taxbachat/tcs-on-foreign-remittances/",
    "markdown": "https://manishpolidas.github.io/taxbachat/tcs-on-foreign-remittances.md"
+  },
+  {
+   "slug": "nri-special-20-percent-regime",
+   "name": "NRIs: flat 20% on income from assets bought with foreign exchange",
+   "summary": "If you’re an NRI and bought Indian company shares, public company debentures or deposits, or central government securities with foreign exchange, the income from them can be taxed at a flat 20%, and a long-term gain you reinvest within six months isn’t taxed.",
+   "intro": "If you’re an NRI and bought Indian company shares, public company debentures or deposits, or central government securities with foreign exchange, the income from them can be taxed at a flat 20%, and a long-term gain you reinvest within six months isn’t taxed.",
+   "topic": "NRIs and abroad",
+   "kind": "Lower rate",
+   "done_by": "A CA",
+   "regime": "both",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": 0.312,
+   "deadline": {
+    "label": "31 July 2027",
+    "date": "2027-07-31"
+   },
+   "for": [
+    "NRI",
+    "Investor"
+   ],
+   "law": {
+    "income_tax_act_1961": "115C to 115F, 115I",
+    "income_tax_act_2025": "212 to 215, 217(2)",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was sections 115C to 115F and 115I. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 212 to 215 and 217(2)."
+   },
+   "source": {
+    "name": "Income Tax Department",
+    "url": "https://incometaxindia.gov.in/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025: sections 212 to 215, NRI investment income and long-term gains (Gazette pages 248 to 250)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    },
+    {
+     "name": "Income-tax Act, 2025: section 202(1), new regime subject to Part E of Chapter XIII (Gazette pages 226 to 227)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    },
+    {
+     "name": "Finance Act, 2026: section 51, new section 217, choosing not to use sections 212 to 216 (Gazette pages 64 to 65)",
+     "url": "https://egazette.gov.in/WriteReadData/2026/271439.pdf"
+    }
+   ],
+   "checked": "2026-12-22",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Check you and the asset qualify",
+     "detail": "You must be a non-resident who is an Indian citizen or a person of Indian origin, and the asset must have been bought with, or subscribed to in, convertible foreign exchange: shares in an Indian company, debentures of or deposits with an Indian company that isn’t private, central government securities, or another asset the government notifies."
+    },
+    {
+     "title": "Investment income at 20%",
+     "detail": "Interest and dividends from these assets are taxed at a flat 20%, with no expense deducted. If your gross total income is only this income and such long-term gains, no Chapter VIII deduction such as 80C is allowed; otherwise those deductions come off the rest of your income only."
+    },
+    {
+     "title": "Long-term gains at 12.5%",
+     "detail": "A long-term gain on one of these assets is taxed at 12.5% under the same section. Short-term gains are not covered and follow the usual rules."
+    },
+    {
+     "title": "Reinvest within six months to save the gain",
+     "detail": "Put the whole net sale price into any of the listed assets within six months of the sale and none of the long-term gain is taxed; put in part and that share of the gain is spared. Sell or cash in the new asset within three years and the spared gain is taxed in that year."
+    },
+    {
+     "title": "Decide each year whether to use it",
+     "detail": "You can choose in your return not to be governed by these sections for the year; your income is then taxed under the usual rules. Compare both before you file, with a CA if the sums are large."
+    }
+   ],
+   "need": [
+    "Bank certificates or NRE and FCNR statements showing the asset was paid for in foreign exchange",
+    "Contract notes, allotment letters or deposit receipts for each asset"
+   ],
+   "watch_out": [
+    "The 20% applies from the first rupee, with no basic exemption, so on a small income the usual slabs can cost less: opt out for that year.",
+    "Interest on NRE accounts and FCNR deposits is already tax-free while you’re an NRI, so this matters mainly for dividends, company deposits and bonds.",
+    "Surcharge, if any, and cess are added to these rates as usual.",
+    "These sections sit in Part E of Chapter XIII, which section 202(1) leaves in force, so the rate is the same in both regimes."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/nri-special-20-percent-regime/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/nri-special-20-percent-regime.md"
+  },
+  {
+   "slug": "nri-no-return-if-only-investment-income",
+   "name": "NRIs need not file a return if their only income is taxed investment income",
+   "summary": "An NRI whose only Indian income in the year is investment income or long-term gains from assets bought with foreign exchange, with tax deducted at source on all of it, need not file a return. After you return home, the 20% can carry on for such income, if you ask.",
+   "intro": "An NRI whose only Indian income in the year is investment income or long-term gains from assets bought with foreign exchange, with tax deducted at source on all of it, need not file a return. After you return home, the 20% can carry on for such income, if you ask.",
+   "topic": "NRIs and abroad",
+   "kind": "Structure",
+   "done_by": "You",
+   "regime": "both",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": 0.312,
+   "deadline": null,
+   "for": [
+    "NRI",
+    "Investor"
+   ],
+   "law": {
+    "income_tax_act_1961": "115G, 115H",
+    "income_tax_act_2025": "216, 217(1)",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was sections 115G and 115H. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 216 and 217(1)."
+   },
+   "source": {
+    "name": "Income Tax Department",
+    "url": "https://incometaxindia.gov.in/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025: section 212, definitions, and section 216, return not needed (Gazette pages 248 and 250)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    },
+    {
+     "name": "Finance Act, 2026: section 51, new section 217(1), benefits after you become resident (Gazette pages 64 to 65)",
+     "url": "https://egazette.gov.in/WriteReadData/2026/271439.pdf"
+    }
+   ],
+   "checked": "2026-12-22",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Check what your income was",
+     "detail": "All your income for the year must be investment income or long-term capital gains from foreign-exchange assets: shares in an Indian company, debentures of or deposits with a company that isn’t private, or central government securities bought with foreign exchange."
+    },
+    {
+     "title": "Check TDS was cut on all of it",
+     "detail": "Look at your Form 26AS or AIS: tax must have been deducted at source on every part of that income."
+    },
+    {
+     "title": "If both hold, no return is needed",
+     "detail": "Section 216 lifts the duty to file under section 263(1). File anyway if you want a refund of extra TDS or have a loss to carry forward."
+    },
+    {
+     "title": "Moving back to India",
+     "detail": "In the first year you’re assessed as a resident, a written declaration filed with your return keeps the 20% rate on investment income from these assets, other than shares, until you sell them or they’re cashed in."
+    }
+   ],
+   "need": [
+    "Form 26AS or your AIS for the year, showing the TDS"
+   ],
+   "watch_out": [
+    "Any other Indian income, such as rent, salary or a short-term gain, means you file under the usual rules.",
+    "If you choose in a year not to use sections 212 to 216, this relief goes for that year too.",
+    "The declaration after you return covers interest from debentures, deposits and government securities, not dividends from shares."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/nri-no-return-if-only-investment-income/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/nri-no-return-if-only-investment-income.md"
+  },
+  {
+   "slug": "seafarer-residency-rule",
+   "name": "Seafarers: voyage days are left out of your days in India",
+   "summary": "If you’re an Indian citizen on the crew of a ship bound abroad, the days of an eligible voyage, from joining to signing off as entered in your Continuous Discharge Certificate, don’t count as days in India. That can keep you non-resident, and your foreign-earned wages out of Indian tax.",
+   "intro": "If you’re an Indian citizen on the crew of a ship bound abroad, the days of an eligible voyage, from joining to signing off as entered in your Continuous Discharge Certificate, don’t count as days in India. That can keep you non-resident, and your foreign-earned wages out of Indian tax.",
+   "topic": "NRIs and abroad",
+   "kind": "Tax-free income",
+   "done_by": "You",
+   "regime": "both",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": 0.312,
+   "deadline": null,
+   "for": [
+    "NRI",
+    "Salaried"
+   ],
+   "law": {
+    "income_tax_act_1961": "6(1) Explanations 1(a) and 2, Rule 126",
+    "income_tax_act_2025": "6(3)(a), 6(6), Rule 8",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 and its rules it was section 6(1) Explanations 1(a) and 2 and Rule 126. Under the Income-tax Act, 2025 and its rules, which apply from 1 April 2026, it is sections 6(3)(a), 6(6) and Rule 8."
+   },
+   "source": {
+    "name": "Income Tax Department",
+    "url": "https://incometaxindia.gov.in/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025: section 6(2), 6(3)(a), 6(6) and 6(7), residence (Gazette pages 25 to 26)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    },
+    {
+     "name": "Income-tax Rules, 2026, rule 8: stay in India for crew of a foreign bound ship (Gazette pages 1535 to 1536; PDF, e-filing portal)",
+     "url": "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf"
+    },
+    {
+     "name": "e-filing portal: non-resident help page (182, 60 and 365 days)",
+     "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/non-resident"
+    }
+   ],
+   "checked": "2026-12-22",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Check the voyage is eligible",
+     "detail": "The ship must carry passengers or freight in international traffic, and the voyage must run from a port in India to a port outside India, or from a port outside India to a port in India."
+    },
+    {
+     "title": "Take the dates from your CDC",
+     "detail": "For each eligible voyage, the days from the joining date to the signing-off date entered in your Continuous Discharge Certificate are left out of your stay in India (rule 8 of the Income-tax Rules, 2026)."
+    },
+    {
+     "title": "Count the rest of your days",
+     "detail": "Then apply the usual tests: 182 days or more in the year, or 60 days in the year with 365 days in the four years before."
+    },
+    {
+     "title": "Crew of an Indian ship",
+     "detail": "A citizen who leaves India in the year as a crew member of an Indian ship is tested on the 182 days only: the 60-day test doesn’t apply (section 6(3)(a))."
+    },
+    {
+     "title": "File with the right status",
+     "detail": "As a non-resident, only income received in India or earned in India is taxed; pick the status in your return and keep the count with your papers."
+    }
+   ],
+   "need": [
+    "Your Continuous Discharge Certificate, with the joining and signing-off entries",
+    "Passport stamps or travel records for days ashore in India"
+   ],
+   "watch_out": [
+    "A coastal voyage between Indian ports isn’t an eligible voyage, so those days count as days in India.",
+    "Wages received in India can be taxed even for a non-resident; ask a CA how wages paid into an Indian account are treated.",
+    "A citizen with Indian income over ₹15 lakh who owes tax in no other country can be deemed resident (section 6(7))."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/seafarer-residency-rule/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/seafarer-residency-rule.md"
   },
   {
    "slug": "reverse-mortgage",

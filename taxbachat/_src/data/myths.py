@@ -113,6 +113,7 @@ M = [
               "taxed again at your own rate, and the running costs are higher. It suits profits kept in the "
               "business, not money you mean to spend.",
         law="Sec 115BAA, 1961 Act; Sec 200, 2025 Act",
+        tool="business-structure-tax-comparison",  # round-60 business-structure: link only
     ),
     dict(
         claim="There's nothing to plan in the new regime.",

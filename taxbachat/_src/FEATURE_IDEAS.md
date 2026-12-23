@@ -389,3 +389,19 @@ Also built: the 8-step salary tax planner (pro-*), Fill from your documents, Sen
 - Hindi pages for gratuity-calculator and ppf-ssy-keep-alive-checker (10 Hindi calculators); keep-alive field names and checklist live status.
 - Pre-release sweep: full suite 62/62 today; fast at 2027-01-01, 03-16, 04-01, 08-01, 2028-01-05 all pass after fixing one date-bound test.
 - Maintainer items due 1 Jan 2027: RATE_QTR (Jan-Mar rates), RFRB coupon, PPF next-quarter line, FAST-DS and belated-2025-26 `ends`, Odisha/Telangana EV rows.
+
+### Round 58 (2026-12-22) — 20 features at once (batch 58-62)
+- New calculators: donation-deduction (s.133), special-allowances (rule 280), cash-rules-checker (ss.185/186/188), post-office-mis, family-loan-note-generator.
+- New breaks: co-operative-society-deduction (s.149), cash-payment-limits; refund-interest tip (s.437) on claim-a-tds-refund.
+- Cross-checks: business, schemes, rental, global, perks, ask; break_figures.py, states_audit.py (refs/checked on state rows), deadline_text.py.
+- Fixes: freelancer audit flag, rental set-off absorb, ELSS/POTD/PPF scheme fixes, ESOP perquisite as salary, shared FTC average-rate helper, Ask foreign shares/Schedule FA/caps.
+- Hindi pages for presumptive, senior-citizen and home-loan calculators. Landlord GST checker dropped (sources on blocked hosts).
+
+### Round 59 (2026-12-22) — 15 features plus fix agents
+- New pages: whats-new (with feed), glossary (47 terms, 16 Act quotes), agricultural-income-tax-calculator, salary-allowances-tax-free-calculator; home "Coming up in the next 30 days" strip.
+- 11 new breaks: NPS to nominee, GPF, NPS tier 2, insurer pension plans, gold monetisation; books of account, audit limit with digital payments, unabsorbed depreciation, slump sale, patent and carbon-credit 10% rates (208 breaks).
+- Ask links every calculator (188); 18 new answers.
+- Cross-checks: pension, vehicle, itr_form (all FIXMEs fixed); offline_new.js (fonts and what-if panel now saved for offline); a11y/print for 4 more calculators.
+- Fixes: APY under 80CCD(1B), NPS Vatsalya ₹8 lakh or less, annuity as other income, EPF TDS at ₹50,000 or more (s.392(7)), LTA class of travel (rule 278), ITR-4 bars, car perk ₹4 lakh line, depreciation beyond 5 years, FAQ JSON-LD by build date, editorial focus ring site-wide.
+- Hindi pages for share-CG, crypto and rental (16 Hindi calculators). VERIFY rows 45-47.
+- tests/release_gate.py: fresh build + full suite + fast suite at three dates, with retry-alone.

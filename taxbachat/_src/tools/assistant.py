@@ -1230,6 +1230,20 @@ Q("tds-late-interest", "filing", "What is the interest and late fee if I deduct 
   kw="tds late interest fee 201(1a) 234e 398 427 deposit deduct statement form 140 141 1% 1.5% 200 per day penalty 271h 461", s=["efile"])
 # ---- END round-60 tds-late block
 
+# ---- BEGIN round-60 business-structure
+Q("business-structure", "biz", "Should I run my business as a sole proprietor, a partnership or LLP, or a private limited company?",
+  "On tax alone it depends on the profit and how you take it out. A sole proprietor pays slab rates on the whole profit. A firm or LLP "
+  "pays 30% on what is left after working partners’ pay and up to 12% interest on capital, which partners pay tax on at their own slab "
+  "rates; their share of the profit is tax-free. A company pays 22% (section 200, the old 115BAA) or 25% plus surcharge and cess, but "
+  "salary and dividends you take out are taxed again at your rate. Audit, filings and liability are not tax and often decide it.",
+  br=["partner-salary-and-interest-from-a-firm", "partners-share-of-firm-profit", "presumptive-tax-for-small-business"],
+  tl=["business-structure-tax-comparison", "partner-remuneration-calculator", "presumptive-tax-calculator"],
+  alt=["sole proprietor vs private limited", "llp vs private limited company tax", "partnership vs company which is better for tax",
+       "proprietorship or llp", "should i form a company to save tax", "pvt ltd company tax saving", "company banau ya llp",
+       "director salary or dividend", "business structure tax comparison", "115baa company tax"],
+  kw="sole proprietor proprietorship partnership firm llp company private limited pvt structure 22% 115baa section 200 dividend director", s=["itd"])
+# ---- END round-60 business-structure
+
 # ---- calculators no answer named before (added December 2026). Wording and figures are from each calculator's own page.
 Q("vehicle-loan", "misc", "How much car or bike loan can I get, and what will the EMI be?",
   "A loan for a vehicle you use personally gives no tax deduction, so this is about cash. The EMI depends on the on-road price less your "
@@ -1382,6 +1396,90 @@ Q("lock-in", "deductions", "When can I take out my ELSS, PPF, NSC or tax-saver F
        "tax saver fd lock in", "lock in kab khatam hoga", "80c lock in period"],
   kw="lock-in lockin unlock maturity date elss ppf nsc tax-saver", s=["itd"])
 # ---- end of the December 2026 block
+
+# ---- BEGIN round-60 capital-gains block (transfers that are not taxed, joint development agreements)
+Q("not-a-transfer", "invest", "Is giving property or shares as a gift, or by will, taxed as a sale?",
+  "No. Passing on an asset by gift, by will or into an irrevocable trust, and sharing out assets on an HUF partition, aren’t transfers "
+  "for capital gains (section 70, the old 47), so the giver pays no capital gains tax. When the new owner sells, their cost is what the "
+  "previous owner paid and the previous owner’s years of holding count as theirs. A gift from someone who isn’t a relative can still be "
+  "the receiver’s income, and a Sovereign Gold Bond redeemed at maturity is left out only if an individual held it from issue.",
+  br=["transfers-that-are-not-taxed", "inherited-property", "gifts-from-relatives", "sovereign-gold-bonds-at-maturity"],
+  alt=["is gift a transfer", "section 47 transfer", "gift of property capital gains", "transfer by will capital gains",
+       "huf partition capital gains", "gift shares to son tax", "property gift karne par tax", "transactions not regarded as transfer",
+       "cost of gifted property", "holding period of gifted asset"],
+  kw="gift will irrevocable trust partition huf not transfer 47 section 70 cost previous owner holding period", s=["itd"])
+Q("joint-development", "invest", "If I give my land to a builder for flats, when is the gain taxed?",
+  "Under a registered joint development agreement, an individual or HUF pays capital gains tax in the year the completion certificate is "
+  "issued, not when signing (section 67(14), the old 45(5A)). The sale price is the stamp duty value of your share in the project on "
+  "that date plus any money received, and the same figure becomes the cost of the flats you get. The builder deducts 10% TDS on money it "
+  "pays you. Sell your share before completion and the gain is taxed in the year of sale.",
+  br=["joint-development-agreement", "long-term-holding-periods"],
+  alt=["joint development agreement tax", "jda capital gains", "45(5a)", "land to builder for flats tax", "builder ko zameen di flat ke badle",
+       "redevelopment agreement capital gains", "collaboration agreement tax", "194ic tds", "development agreement completion certificate tax"],
+  kw="joint development agreement jda builder developer land flats completion certificate 45(5a) 67(14) collaboration", s=["itd"])
+ALIAS.update({
+    "joint-development-agreement": "jda joint development agreement builder developer land for flats 45(5a) collaboration",
+    "transfers-that-are-not-taxed": "gift will huf partition not a transfer section 47 irrevocable trust",
+})
+# ---- END round-60 capital-gains block
+
+# ---- BEGIN round-60 NRI block (NRI 20% rate on foreign-exchange assets, no return for such income, seafarers' days)
+Q("nri-20-percent", "nri", "Do NRIs pay a flat 20% on income from Indian shares or deposits bought with foreign exchange?",
+  "They can. Interest and dividends on shares in an Indian company, debentures of or deposits with a company that isn’t private, and "
+  "central government securities bought with foreign exchange are taxed at a flat 20%, with no expense deducted (sections 212 to 214, "
+  "the old 115C to 115E). A long-term gain on them is taxed at 12.5%, and none of it is taxed if the whole net sale price is reinvested in such "
+  "assets within six months. You can opt out in your return for any year, for example when the usual slabs cost less.",
+  br=["nri-special-20-percent-regime", "nri-no-return-if-only-investment-income"], tl=["nre-nro-calculator", "repatriation-calculator"],
+  alt=["115e", "115c", "115f", "nri investment income 20 percent", "nri special provisions", "foreign exchange asset nri",
+       "nri dividend tax 20 percent", "nri reinvest capital gains six months", "chapter xii-a nri"],
+  kw="nri investment income foreign exchange asset 20 percent 115e 115f 212 214 215 reinvest six months", s=["itd"])
+Q("nri-no-return", "nri", "Does an NRI have to file a return if TDS was cut on all the income?",
+  "Not if the only income for the year is investment income or long-term gains from assets bought with foreign exchange, and tax was "
+  "deducted at source on all of it (section 216, the old 115G). Any other Indian income, such as rent or salary, means a return as usual, "
+  "and you need one anyway to get back extra TDS.",
+  br=["nri-no-return-if-only-investment-income", "nri-special-20-percent-regime"], tl=["nre-nro-calculator"],
+  alt=["115g", "115h", "nri no itr needed", "is itr mandatory for nri", "nri not required to file return",
+       "nri return filing exemption", "nri only interest income itr"],
+  kw="nri return not required 115g 216 tds investment income", s=["itd"])
+Q("seafarer-days", "nri", "I am a seafarer. Do my days on the ship count as days in India?",
+  "Not for an eligible voyage. If you’re an Indian citizen on the crew of a ship bound abroad, the days from joining to signing off, as "
+  "entered in your Continuous Discharge Certificate, are left out of your days in India (rule 8 of the Income-tax Rules, 2026, the old "
+  "rule 126). A coastal voyage between Indian ports isn’t eligible. Crew of an Indian ship who leave India in the year are tested on the "
+  "182 days only.",
+  br=["seafarer-residency-rule", "rnor-status-on-return"], tl=["residential-status-calculator", "india-days-tracker"],
+  alt=["seafarer residential status", "merchant navy tax", "merchant navy nri", "sailor income tax", "ship crew 182 days",
+       "continuous discharge certificate", "cdc days", "rule 126", "marine engineer nri status", "seaman tax india"],
+  kw="seafarer merchant navy ship crew voyage continuous discharge certificate cdc sailor seaman", s=["efile"])
+# ---- END round-60 NRI block
+
+# ---- BEGIN round-60 property-gap (deal below the stamp duty value: sections 78, 53 and 92(2)(m) of the 2025 Act)
+Q("property-below-circle-rate", "invest", "I am buying or selling property below the circle rate. Who pays tax on the gap?",
+  "Possibly both sides. The seller: if the stamp duty value is more than 110% of the price, the whole stamp duty value is taken as the "
+  "sale price for capital gains (section 50C, now 78; for a builder’s stock, 43CA, now 53). The buyer: if the gap is more than the "
+  "higher of ₹50,000 and 10% of the price, the whole gap is income from other sources (56(2)(x), now 92(2)(m)), unless bought from a "
+  "relative. If the agreement was signed before registration and part of the price was paid by cheque or bank transfer by then, the "
+  "stamp duty value on the agreement date is used.",
+  br=["sell-within-10-percent-of-circle-rate", "gifts-from-relatives"],
+  tl=["property-deal-value-gap-checker", "property-capital-gains-calculator"],
+  alt=["50c", "section 50c", "56(2)(x) property", "buy property below circle rate", "circle rate less than sale price tax",
+       "stamp duty value more than sale price", "ready reckoner rate difference tax", "guidance value difference tax",
+       "agreement value less than stamp duty value", "circle rate se kam mein property", "section 78 stamp duty value",
+       "92(2)(m) property", "43ca"],
+  kw="circle rate stamp duty value ready reckoner guidance value 50c 56(2)(x) 43ca 110% gap buyer seller agreement date", s=["itd"])
+# ---- END round-60 property-gap
+
+# ---- BEGIN round-60 swp (systematic withdrawal plan: only the gain in each withdrawal is taxed)
+Q("swp-tax", "invest", "How is a systematic withdrawal plan (SWP) from a mutual fund taxed?",
+  "Each SWP withdrawal is a redemption of units, and only the gain inside it is taxed: the cost of the units sold is your own "
+  "money back. Units go out oldest first. In an equity fund, gains on units held over 12 months are long-term, taxed at 12.5% "
+  "above ₹1.25 lakh a year; within 12 months, 20%. Debt fund units bought from April 2023 are taxed at your slab rate however "
+  "long you hold them. An FD, by contrast, is taxed on all its interest every year.",
+  br=["ltcg-exemption-on-shares", "long-term-holding-periods", "indexation-on-debt-funds"],
+  tl=["swp-tax-calculator", "mutual-fund-tax-calculator", "fd-vs-debt-fund-calculator"],
+  alt=["swp tax", "systematic withdrawal plan tax", "monthly income from mutual fund tax", "swp vs fd", "swp taxable",
+       "swp par tax kitna lagta hai", "retirement income mutual fund swp", "is swp amount taxable"],
+  kw="swp systematic withdrawal plan monthly income redemption fifo pension mutual fund", s=["itd"])
+# ---- END round-60 swp
 
 
 def _curly(x):

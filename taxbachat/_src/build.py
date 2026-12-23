@@ -706,7 +706,9 @@ def footer():
         ("changes/", "Changes in the law"), ("guides/", "Guides"), ("languages/", "In your language"),
         ("whats-new/", "What’s new on TaxBachat"),
         ("myths/", "Tax myths"), ("quiz/", "Tax quiz"), ("tips/", "Month by month"),
-        ("glossary/", "Tax glossary")) if rel in EXTRA_RELS] + [
+        ("glossary/", "Tax glossary"),
+        ("i-just/", "I just… (life events)"),  # R60 F15 i-just: add-only
+    ) if rel in EXTRA_RELS] + [
         ("my-list/", "My list"), ("agent/", "For your agent"), ("about/", "How we check"), ("privacy/", "Privacy"), ("offline/", "Works offline"),
         ("breaks.json", "The data (JSON)"), ("tools.json", "Calculators (JSON)"), ("llms.txt", "llms.txt"),
     ]
@@ -967,6 +969,10 @@ def build_home():
     if MYTHS:
         def my(m):
             src = f"<i>{E(m['law'])}</i>"
+            # BEGIN round-60 business-structure: a myth may link to the calculator that works it out (m["tool"]).
+            if m.get("tool"):
+                src += f' <a class="lnk" href="{C.BASE}{m["tool"]}/">Compare the tax</a>'
+            # END round-60 business-structure
             return f'<div class="my">{X_MARK}<div><b>{E(m["claim"])}</b><span>{E(m["truth"])}</span>{src}</div></div>'
         first, rest = MYTHS[:6], MYTHS[6:]
         more = f'<details><summary>Show all {len(MYTHS)}</summary>{"".join(my(m) for m in rest)}</details>' if rest else ""
@@ -1018,7 +1024,10 @@ def build_home():
         f'<div class="tcards" id="hcontl"></div></section>'
         f'{deadline_card()}'
         f'<p class="go2"><a href="{C.BASE}salary-simulator/">Salaried? See the most you can save on your salary</a>'
-        f' <span aria-hidden="true">&middot;</span> <a href="{C.BASE}professional-tax-planning/">Plan the whole year in depth</a></p>'
+        f' <span aria-hidden="true">&middot;</span> <a href="{C.BASE}professional-tax-planning/">Plan the whole year in depth</a>'
+        + (f' <span aria-hidden="true">&middot;</span> <a href="{C.BASE}i-just/">Something changed? What to do about tax</a>'
+           if "i-just/" in EXTRA_RELS else "")  # R60 F15 i-just: add-only
+        + f'</p>'
         f'<div class="plate scale"><header><b>What each can save in a year, at the 30% slab plus cess</b>'
         f'<span id="rcount">{len(FIG)} breaks with a figure.</span></header>'
         f'<div class="ruler"><svg id="rsvg" role="img" aria-label="Every break with a figure, on one rupee scale"></svg></div></div>'
@@ -1268,7 +1277,15 @@ GUIDE_CALC = {
     "transport-allowance-for-employees-with-a-disability": ("salary-allowances-tax-free-calculator", "tax-free transport allowance"),
     "uniform-allowance": ("salary-allowances-tax-free-calculator", "tax-free uniform allowance"),
     "travel-and-daily-allowances-for-work": ("salary-allowances-tax-free-calculator", "tax-free travel and daily allowances"),
+    # BEGIN round-60 property-gap
+    "sell-within-10-percent-of-circle-rate": ("property-deal-value-gap-checker", "circle-rate margin"),
+    # END round-60 property-gap
 }
+# ---- BEGIN round-60 NRI block (GUIDE_CALC additions)
+GUIDE_CALC.update({
+    "seafarer-residency-rule": ("residential-status-calculator", "residential status"),
+})
+# ---- END round-60 NRI block
 
 # Guides a calculator lists but where no calculator works out the guide's main question; kept off the warning.
 GUIDE_CALC_SKIP = {
@@ -1340,6 +1357,9 @@ GUIDE_RELATED = {
 
 # A second link under a guide's lede, to a part of a calculator page: guide slug -> (path under BASE, text).
 GUIDE_NEXT = {"claim-a-tds-refund": ("refund-estimator/#waiting", "Filed already and the refund is late?")}
+# ---- BEGIN round-60 capital-gains block
+GUIDE_NEXT["transfers-that-are-not-taxed"] = ("inherited-property/", "Selling property you inherited? How the cost and years carry over")
+# ---- END round-60 capital-gains block
 
 
 def guide_calc(b):

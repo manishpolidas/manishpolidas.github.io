@@ -1,6 +1,27 @@
 """The reference calculator: copy this file's shape when you add one. See _src/TOOLS.md."""
 
 
+def _slab_table(ui):
+    """This year's new-regime slabs beside the old regime's (under 60), band by band, from static/tax.js
+    (taxjs.years()), so the table moves with a Budget (tests/page_figures.py checks it)."""
+    import config as C
+    import taxjs
+    from taxjs import rupees
+    d = taxjs.years()
+    new, old = d["years"][C.TAX_YEAR]["slabs"], d["old"]["0"]
+    edges = sorted({s[1] for s in new + old if s[1]})
+
+    def rate(slabs, x):
+        return next(r for lo, hi, r in slabs if x >= lo and (hi is None or x < hi))
+
+    rows, lo = [], 0
+    for hi in edges + [None]:
+        span = f"Up to {rupees(hi)}" if lo == 0 else (f"Above {rupees(lo)}" if hi is None else f"{rupees(lo)} to {rupees(hi)}")
+        rows.append([span, f"{rate(new, lo) * 100:g}%", f"{rate(old, lo) * 100:g}%"])
+        lo = hi
+    return ui.table(["Income", "New regime", "Old regime, under 60"], rows)
+
+
 def tools(ui):
     E, fld, seg, sel = ui.E, ui.fld, ui.seg, ui.sel
     years = [("2026-27", "2026-27"), ("2025-26", "2025-26"), ("2024-25", "2024-25"), ("2023-24", "2023-24")]
@@ -13,12 +34,7 @@ def tools(ui):
               + sel("year", "Tax year", years, pick="2026-27")
               + seg("res", "Where you live for tax", [("res", "Resident"), ("nr", "Non-resident")], p="res"))
     )
-    slabs_now = ui.table(
-        ["Income", "New regime", "Old regime, under 60"],
-        [["Up to ₹2.5 lakh", "0%", "0%"], ["₹2.5 lakh to ₹4 lakh", "0%", "5%"], ["₹4 lakh to ₹5 lakh", "5%", "5%"],
-         ["₹5 lakh to ₹8 lakh", "5%", "20%"], ["₹8 lakh to ₹10 lakh", "10%", "20%"],
-         ["₹10 lakh to ₹12 lakh", "10%", "30%"], ["₹12 lakh to ₹16 lakh", "15%", "30%"],
-         ["₹16 lakh to ₹20 lakh", "20%", "30%"], ["₹20 lakh to ₹24 lakh", "25%", "30%"], ["Above ₹24 lakh", "30%", "30%"]])
+    slabs_now = _slab_table(ui)
     return [dict(
         slug="income-tax-slab-calculator",
         group="tax",

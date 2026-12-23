@@ -80,6 +80,11 @@ def main():
         results.append(run(os.path.basename(f), [py, f], env))
         print(("PASS " if results[-1][1] else "FAIL ") + results[-1][0], flush=True)
     # --- end break_sources block ---
+    # --- add-only block (page_figures): ₹ figures and rates on every other English page match tax.js; year pages agree ---
+    for f in ["tests/page_figures.py"]:
+        results.append(run(os.path.basename(f), [py, f], env))
+        print(("PASS " if results[-1][1] else "FAIL ") + results[-1][0], flush=True)
+    # --- end page_figures block ---
 
     jobs = [("run.js", [node, "tests/run.js"])]
     for f in sorted(os.listdir(TESTS)):

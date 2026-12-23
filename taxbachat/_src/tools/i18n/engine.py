@@ -1,0 +1,186 @@
+"""The translation engine: one Table per language, applied to a page's HTML at build time (tr_html) and written into the
+language's script (table_json) so the browser applies the same table to what the calculators write.
+
+A Table has three parts:
+  E  exact text -> translation (a label, a sentence, a run of inline HTML);
+  W  fragments: a piece captured by a P regex ("new", a month, a state) -> translation;
+  P  ordered (regex, template) pairs for text with numbers in it. $1.. in the template are the captured pieces, each
+     translated again (W, then the whole table, up to 8 levels deep), so a captured "new" or date comes out translated.
+     The first regex that matches wins, so order matters: a page's own patterns go before the catch-alls.
+
+Lookup order for a piece of text: E, then P in order. Text with no entry stays in English. Numbers keep Latin digits
+and Indian grouping (₹12,00,000) in every language.
+
+Speed: each regex's literal prefix (the text before its first special character) is indexed by its first character,
+so a string is tried only against the regexes that could match it, in their original order; results are cached. The
+cache is cleared by add(); change a table only through add() once it is built."""
+import functools
+import html
+import json
+import re
+
+# One run of text with at most one level of inline tags, between block tags.
+RUN = re.compile(r"(?<=>)((?:[^<>]|<(?:a|b|em|strong|span|i)\b[^>]*>[^<>]*</(?:a|b|em|strong|span|i)>)+)(?=<)")
+ATTR = re.compile(r'\b(placeholder|aria-label|data-label|title)="([^"]*)"')
+SEG = re.compile(r"(<[^>]*>)")
+_SPECIAL = set(".^$*+?{}[]|()")
+
+
+def inr(n):
+    """₹1,50,000: Indian grouping, as on the English pages (Latin digits in every language)."""
+    s = str(int(n))
+    if len(s) > 3:
+        s = re.sub(r"(\d)(?=(\d\d)+$)", r"\1,", s[:-3]) + "," + s[-3:]
+    return "₹" + s
+
+
+def _top_alternation(rx):
+    """True when rx has a | outside any group or character class (then it has no single literal prefix)."""
+    depth, i, cls = 0, 0, False
+    while i < len(rx):
+        c = rx[i]
+        if c == "\\":
+            i += 2
+            continue
+        if cls:
+            cls = c != "]"
+        elif c == "[":
+            cls = True
+            if rx[i + 1:i + 2] == "]":
+                i += 1
+        elif c == "(":
+            depth += 1
+        elif c == ")":
+            depth -= 1
+        elif c == "|" and depth == 0:
+            return True
+        i += 1
+    return False
+
+
+def literal_prefix(rx):
+    """The text every match of rx (matched at the start of a string) must begin with; "" when there is none."""
+    if _top_alternation(rx):
+        return ""
+    s = rx[1:] if rx.startswith("^") else rx
+    out, i = [], 0
+    while i < len(s):
+        c = s[i]
+        if c == "\\":
+            nx = s[i + 1:i + 2]
+            if not nx or nx.isalnum() or nx == "_":
+                break  # \d, \b, \1 and the like
+            lit, step = nx, 2
+        elif c in _SPECIAL:
+            break
+        else:
+            lit, step = c, 1
+        q = s[i + step:i + step + 1]
+        if q and q in "*?{":
+            break  # this character is optional
+        out.append(lit)
+        if q == "+":
+            break
+        i += step
+    return "".join(out)
+
+
+class Table:
+    """A language's merged table. e_parts and w_parts are dicts merged in order (a later key overwrites the value but
+    keeps the first position, as dict.update does); p_parts are lists concatenated in order."""
+
+    def __init__(self, e_parts=(), w_parts=(), p_parts=()):
+        self.E, self.W, self.P = {}, {}, []
+        for d in e_parts:
+            self.E.update(d)
+        for d in w_parts:
+            self.W.update(d)
+        for p in p_parts:
+            self.P += p
+        self._index = None
+        self._cached_tr = functools.lru_cache(maxsize=None)(self._tr)
+        self._cached_tr_s = functools.lru_cache(maxsize=None)(self._tr_s)
+
+    def add(self, key, value):
+        """A late entry (e.g. build.py's season strip); clears the caches."""
+        self.E[key] = value
+        self.clear()
+
+    def clear(self):
+        self._index = None
+        self._cached_tr.cache_clear()
+        self._cached_tr_s.cache_clear()
+
+    # ---- the regex index
+    def _build_index(self):
+        rows = [(i, literal_prefix(rx), re.compile(rx), t) for i, (rx, t) in enumerate(self.P)]
+        free = [r for r in rows if not r[1]]
+        by = {}
+        for r in rows:
+            if r[1]:
+                by.setdefault(r[1][0], []).append(r)
+        # Each bucket keeps the table's order: a first character's own regexes merged with those that have no prefix.
+        self._index = ({c: sorted(v + free) for c, v in by.items()}, free)
+
+    def _candidates(self, t):
+        if self._index is None:
+            self._build_index()
+        by, free = self._index
+        return by.get(t[:1], free)
+
+    # ---- lookup
+    def _grp(self, g, depth):
+        W = self.W
+        if g in W:
+            return W[g]
+        if g.strip() in W:
+            return W[g.strip()]
+        if depth < 8:
+            r = self._cached_tr(g.strip(), depth + 1)
+            if r is not None:
+                return r
+        return g
+
+    def _tr(self, t, depth=0):
+        if t in self.E:
+            return self.E[t]
+        for _, pre, rx, tpl in self._candidates(t):
+            if not t.startswith(pre):
+                continue
+            m = rx.match(t)
+            if m:
+                return re.sub(r"\$(\d)", lambda k: self._grp(m.group(int(k.group(1))) or "", depth), tpl)
+        return None
+
+    def _tr_s(self, s):
+        t = s.strip()
+        if not t or not re.search(r"[A-Za-z]{2}", t):
+            return s
+        r = self._cached_tr(html.unescape(t) if "&" in t and t not in self.E else t, 0)
+        return s if r is None else s[:len(s) - len(s.lstrip())] + r + s[len(s.rstrip()):]
+
+    def tr(self, s):
+        """The translation of the text or inline HTML s, or s unchanged when the table has nothing for it."""
+        return self._cached_tr_s(s)
+
+    def _run(self, m):
+        s = m.group(1)
+        r = self.tr(s)
+        if r != s or "<" not in s:
+            return r
+        return "".join(x if x.startswith("<") else self.tr(x) for x in SEG.split(s))
+
+    def tr_html(self, h):
+        """A page's HTML with each text run, and each placeholder, aria-label and similar, translated where the table
+        has it."""
+        h = RUN.sub(self._run, h)
+        return ATTR.sub(lambda m: f'{m.group(1)}="{self.tr(m.group(2))}"', h)
+
+    def table_json(self):
+        """The table for the browser script (static/hi.js reads {"e", "w", "p"})."""
+        return json.dumps({"e": self.E, "w": self.W, "p": self.P}, ensure_ascii=False, separators=(",", ":"))
+
+    def coverage(self, texts):
+        """Share of the texts (each with at least two Latin letters) that the table translates: 0.0 to 1.0."""
+        xs = [x for x in texts if re.search(r"[A-Za-z]{2}", x.strip())]
+        return 1.0 if not xs else sum(self.tr(x) != x for x in xs) / len(xs)

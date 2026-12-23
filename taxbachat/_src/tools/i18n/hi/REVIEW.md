@@ -1,0 +1,32 @@
+# Hindi: native-speaker review checklist
+
+STATUS in `__init__.py` is `"draft"`: the Hindi was written with machine help and has not been read by a
+Hindi-speaking reviewer. Set it to `"reviewed"` (with the date and reviewer below) only once every box is ticked.
+
+## What to read
+
+- [ ] `ui.py` (E): labels, buttons, hints and the result sentences of the first six calculators, the site menu and footer.
+- [ ] `runtime.py` (P): the templates (the Hindi side) of each pattern. `$1`, `$2`.. are numbers, dates or words the
+      calculator fills in; check the sentence reads well with each in place (try one of the example inputs).
+- [ ] `words.py` (W): "new"/"old", months, states and other fragments that are put inside sentences.
+- [ ] `calc/<slug>.py`, one per page: PAGE (title, desc, h1, lede, small, secs) and the page's own E, W, P.
+- [ ] Each built page at `hi/<slug>/`, read in a browser with the example inputs and a few of your own; a sentence
+      left in English is a missing entry (tests/hindi.js and tests/hindi_fuzz.js list the ones they find).
+
+## What to check
+
+- [ ] Meaning: the Hindi says what the English says, no more and no less. Hedged English ("usually", "may") stays hedged.
+- [ ] Register: plain, everyday Hindi a salaried reader understands; the term in English in brackets where readers know
+      the English better (e.g. "उपकर (cess)", "ई-फ़ाइलिंग पोर्टल (e-filing portal)"). Terms follow `tools/_lang_hi.py`.
+- [ ] Legal names stay exact: section numbers (80C, 80CCD(1B), 234C, धारा 393), form names (ITR-2, Form 16, Form 26AS),
+      Act names and years are as in English.
+- [ ] Numbers: Latin digits with Indian grouping (₹12,00,000; ₹1.5 लाख). Never Devanagari digits.
+- [ ] Dates: "31 जुलाई 2027" (day, Hindi month, year), as `hi_date()` writes them.
+- [ ] Gender and number agree with the word filled in for `$n` (e.g. "नई व्यवस्था" / "पुरानी व्यवस्था").
+- [ ] Every page still says it is information, not advice, and that the English page prevails if the two differ.
+- [ ] Spelling is consistent (one spelling of each word across files: e.g. क़दम, ज़्यादा, फ़ॉर्म, with nukta).
+
+## After review
+
+- [ ] Fixes made in the files above; `python3 build.py` and `node tests/hindi.js` pass.
+- [ ] STATUS = "reviewed"; reviewer and date: ____________________

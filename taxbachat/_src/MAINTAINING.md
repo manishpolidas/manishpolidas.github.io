@@ -143,8 +143,9 @@ until a row is resolved.
 - Ask: `tools/assistant.py` prints "Ask coverage" for guides with no curated answer. Add an answer, or the topic to
   `ASK_COVERAGE_SKIP_TOPICS`. A new calculator Ask may link to goes in `PLANNED`. The break index Ask searches is built into
   `static/t/ask-index.js` (a cached script, not the page), so new breaks don't grow the Ask page.
-- Hindi: a Hindi calculator page (`PAGES` in `tools/calc_hi.py`, words in `tools/_hi_ui.py`) needs input sets in
-  `tests/hindi.js`, which checks the figures match the English page.
+- Hindi: a Hindi calculator page (`PAGE` and its own words in `tools/i18n/hi/calc/<slug>.py`, the slug added to `SLUGS`
+  and `P_ORDER` in `tools/i18n/hi/__init__.py`; see `tools/i18n/README.md`) needs input sets in `tests/hindi.js`, which
+  checks the figures match the English page.
 - Tests: a `tests/<tool>.json` file of hand-worked cases for `tests/run.js`, including the cases at and either side of
   each limit, cap and date the tool uses.
 - Sources: official pages only; anything not confirmed is hedged on the page and gets a VERIFY.md row.

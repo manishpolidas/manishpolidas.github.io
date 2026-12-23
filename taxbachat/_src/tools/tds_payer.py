@@ -11,6 +11,13 @@ F141_FAQ = ("e-Filing portal: Form 141 challan-cum-statement FAQs (deposit withi
             "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/form-141-challan-cum-statement-deduction-tax-us-3931")
 F141_UM = ("e-Filing portal: Form 141 challan-cum-statement user manual",
            "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/form-141-challan-cum-statement-deduction-tax-us-3931-UM")
+# Property TDS base, read 23 Dec 2026 in the Gazette text of the Act (page 399) and section 84(a) of the Finance Act, 2026:
+# 1% of the consideration or the stamp duty value, whichever is higher; TDS where either is ₹50 lakh or more (Note 3).
+ACT_393 = ("Income-tax Act, 2025 (Gazette of India, 21 August 2025): section 393(1) Table item 3(i) and Notes 1 and 3 "
+           "(old 194IA), Gazette pages 399 to 400",
+           "https://egazette.gov.in/WriteReadData/2025/265620.pdf")
+FA26_84 = ("Finance Act, 2026, section 84(a): Note 3 to section 393(1) Table item 3 to read “serial number 3(i)”, from 1 April 2026 (Gazette)",
+           "https://egazette.gov.in/WriteReadData/2026/271439.pdf")
 MONTHS = ["April", "May", "June", "July", "August", "September", "October", "November", "December", "January", "February", "March"]
 SMALL = ("A guide, not advice: check the rules and with a chartered accountant before you deduct. Your numbers stay in this browser.")
 CSS = ".fld select{max-width:100%;min-width:0}"
@@ -98,11 +105,9 @@ def _prop(ui):
     form = (
         fs("The property",
            fld("price", "Price you pay, in all", "As in the agreement", "75,00,000")
-           + fld("sdv", "Stamp duty value", "The state’s value, from the registration papers. Optional", "0")
+           + fld("sdv", "Stamp duty value", "The state’s value, from the registration papers. TDS is on this if it is more than the price. Blank: same as the price", "0")
            + seg("land", "What is it?", [("bld", "House, flat, shop or plot"), ("agri", "Agricultural land in a rural area")])
-           + seg("res", "Is the seller a resident?", [("res", "Resident in India"), ("nri", "Non-resident (NRI)")])
-           + seg("basis", "Work TDS on", [("price", "The price"), ("high", "The higher of price and stamp duty value")],
-                 "Cautious reading: pick the higher if you want to see that case"))
+           + seg("res", "Is the seller a resident?", [("res", "Resident in India"), ("nri", "Non-resident (NRI)")]))
         + sellers + buyers + insts)
     return dict(
         slug="property-purchase-tds-calculator", group="money", also=["filing", "invest"], order=63,
@@ -110,7 +115,7 @@ def _prop(ui):
         blurb="Buying property from a resident? See the 1% TDS on each instalment, each buyer’s share, what the seller gets and the Form 141 due dates.",
         keywords=["194ia", "tds on property", "1% tds", "buyer", "form 141", "393", "property purchase", "instalment", "stamp duty value"],
         h1="Property purchase TDS calculator: 1% TDS for buyers",
-        lede="If you buy a house, flat or plot from a resident for ₹50 lakh or more, you deduct 1% of the price before you pay the seller. "
+        lede="If you buy a house, flat or plot from a resident and the price or the stamp duty value is ₹50 lakh or more, you deduct 1% of the higher of the two before you pay the seller. "
              "Enter the price, the buyers, the sellers and each payment to see the TDS, the net to the seller and the deposit date.",
         form=form, script="t/tdsp-prop.js", scripts=("t/tdsp-common.js",),
         example={"price": "7500000", "am_1": "2500000", "am_2": "2500000", "am_3": "2500000", "dt_1": "2026-12-10", "dt_2": "2027-02-10", "dt_3": "2027-04-10"},
@@ -119,25 +124,29 @@ def _prop(ui):
         related=["sell-within-10-percent-of-circle-rate", "claim-a-tds-refund", "check-ais-and-form-26as", "lower-tds-when-an-nri-sells-property"],
         sections=[
             ("How this is worked out", ui.steps([
-                ("Test the price", "TDS applies when the price is ₹50 lakh or more, and it is on the whole price, not just the part above ₹50 lakh. "
-                 "Section 393(1), table item 3(i) of the Income-tax Act, 2025 (old section 194IA). Not for agricultural land in a rural area; not when the seller is a non-resident."),
-                ("Apply the rate to each payment", "1% of each instalment, including the token and advances. If a seller has no PAN or an inoperative one, 20% on that seller’s share (section 397)."),
+                ("Test the price and the stamp duty value", "TDS applies when the price or the stamp duty value is ₹50 lakh or more, and it is 1% of whichever is higher, "
+                 "on the whole amount, not just the part above ₹50 lakh. Section 393(1), Table item 3(i) of the Income-tax Act, 2025 (old section 194IA): "
+                 "“Rate: 1% of— (a) consideration for transfer of the immovable property; or (b) stamp duty value of such property, whichever is higher” "
+                 "(Gazette page 399), and Note 3: “the income-tax shall be deducted where consideration for transfer of any immovable property or the "
+                 "stamp duty value of such property, is equal to or greater than fifty lakh rupees” (page 400; section 84(a) of the Finance Act, 2026 "
+                 "points this Note at item 3(i) from 1 April 2026). Not for agricultural land in a rural area; not when the seller is a non-resident."),
+                ("Apply the rate to each payment", "1% of each instalment, including the token and advances. Where the stamp duty value is higher, each payment’s TDS is scaled up "
+                 "to it: its share of the stamp duty value. If a seller has no PAN or an inoperative one, 20% on that seller’s share (section 397)."),
                 ("Split it", "Each buyer deducts on their share; each seller’s share of the price is tested for PAN separately."),
                 ("Deposit", "Within 30 days from the end of the month of deduction, through the Form 141 challan-cum-statement on the e-filing portal. No TAN is needed. The seller can download the TDS certificate from the TRACES portal (Form 141 FAQs 11 and 22)."),
             ])),
             ("Worked example", "<p>₹75 lakh paid in three instalments of ₹25 lakh. The price is above ₹50 lakh, so each instalment carries 1%: ₹25,000 deducted and ₹24,75,000 paid to the seller, "
              "₹75,000 in all. Two equal buyers each deduct ₹12,500 from each instalment.</p>"),
             ("Edge cases", ui.bullets([
-                "<b>Price ₹49 lakh, stamp duty value ₹52 lakh.</b> The rate finder states the limit on the price. Some readings count the higher of the two; this tool defaults to the price and has a switch to show the other. "
-                "Check with a chartered accountant.",
-                "<b>Each buyer’s share is under ₹50 lakh, the total is above.</b> The rate finder says TDS is on the whole price, so this tool tests the whole price for every buyer. "
-                "Whether the test applies per buyer is not confirmed here.",
+                "<b>Price ₹49 lakh, stamp duty value ₹52 lakh.</b> The stamp duty value is ₹50 lakh or more, so TDS applies: 1% of ₹52 lakh, ₹52,000, "
+                "though you pay the seller ₹49 lakh less ₹52,000.",
+                "<b>Price ₹60 lakh, stamp duty value ₹55 lakh.</b> The price is higher, so TDS is 1% of ₹60 lakh, ₹60,000.",
+                "<b>Each buyer’s share is under ₹50 lakh, the total is above.</b> The limit is tested on “the aggregate of the amounts paid or payable by all "
+                "the transferees to the transferor or all the transferors” (Note 1, Gazette page 399), so every buyer deducts on their share.",
                 "<b>Non-resident seller.</b> A different rule at the capital gains rate: see the " + ui.tool("nri-property-tds-calculator", "NRI property TDS calculator") + ".",
                 "<b>Agricultural land in a rural area</b> is not covered by this TDS.",
             ])),
             ("Not confirmed on this page", ui.bullets([
-                "Whether the stamp duty value or the price decides the limit: see above.",
-                "Whether the ₹50 lakh limit is read as ‘at least’ or ‘more than’. The rate finder reads it as ₹50 lakh or more.",
                 "Interest and late fee for late deduction or deposit. The old rates were 1% and 1.5% a month: check the current rules.",
             ])),
             ("Related calculators", ui.bullets([ui.tool("tds-rate-finder", "TDS rate finder"), ui.tool("property-capital-gains-calculator", "Property capital gains calculator"),
@@ -145,11 +154,13 @@ def _prop(ui):
             ("Questions", ui.faq([
                 ("Do I need a TAN?", "No. Individuals use the Form 141 challan-cum-statement on the e-filing portal."),
                 ("Who bears the TDS?", "The seller. You pay them the price less TDS, and they claim the TDS in their return."),
-                ("Is it on the stamp duty value or the price?", "See the edge cases above: this tool shows both so you can compare."),
+                ("Is it on the stamp duty value or the price?", "On whichever is higher. The Act sets the rate at “1% of— (a) consideration for transfer "
+                 "of the immovable property; or (b) stamp duty value of such property, whichever is higher”, and TDS applies when either is ₹50 lakh or more "
+                 "(section 393(1) Table item 3(i) and Note 3). Enter the stamp duty value and this tool uses the higher figure."),
             ])),
         ],
         assume="Tax year 2026-27, buying house, flat or non-agricultural land from a resident seller.",
-        sources=SRC_TDS + [F141_FAQ, F141_UM], verified=VERIFIED)
+        sources=SRC_TDS + [ACT_393, FA26_84, F141_FAQ, F141_UM], verified="2026-12-23")
 
 
 def tools(ui):

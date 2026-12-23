@@ -100,21 +100,24 @@
    }
   },
   {
-   "name": "price 49 lakh, SDV 52 lakh, price basis: no TDS and hedge shown",
+   "name": "price 49 lakh, SDV 52 lakh (price < SDV, only SDV crosses 50 lakh): 1% of 52 lakh = 52,000 by default",
    "in": {
     "price": 4900000,
     "sdv": 5200000
    },
    "expect": {
-    "n.tds": 0
+    "n.tds": 52000,
+    "n.base": 5200000,
+    "n.applies": 1,
+    "n.net": 4848000
    }
   },
   {
-   "name": "price 49 lakh, SDV 52 lakh, higher basis: 1% of 52 lakh = 52,000",
+   "name": "old basis=price input is ignored: still 1% of the higher, 52,000",
    "in": {
     "price": 4900000,
     "sdv": 5200000,
-    "basis": "high"
+    "basis": "price"
    },
    "expect": {
     "n.tds": 52000,
@@ -146,13 +149,111 @@
    }
   },
   {
-   "name": "exactly 50 lakh is at the limit: TDS applies (rate finder reads at least)",
+   "name": "exactly 50 lakh is at the limit: TDS applies (Note 3: equal to or greater than fifty lakh)",
    "in": {
     "price": 5000000,
     "basis": "price"
    },
    "expect": {
     "n.applies": 1
+   }
+  },
+  {
+   "name": "price 60 lakh, SDV 55 lakh (price >= SDV): 1% of the price, 60,000",
+   "in": {
+    "price": 6000000,
+    "sdv": 5500000
+   },
+   "expect": {
+    "n.tds": 60000,
+    "n.base": 6000000,
+    "n.net": 5940000
+   }
+  },
+  {
+   "name": "price equal to SDV, 70 lakh: 70,000",
+   "in": {
+    "price": 7000000,
+    "sdv": 7000000
+   },
+   "expect": {
+    "n.tds": 70000,
+    "n.base": 7000000
+   }
+  },
+  {
+   "name": "price 55 lakh, SDV 40 lakh (only the price crosses 50 lakh): 1% of 55 lakh",
+   "in": {
+    "price": 5500000,
+    "sdv": 4000000
+   },
+   "expect": {
+    "n.tds": 55000,
+    "n.applies": 1,
+    "n.base": 5500000
+   }
+  },
+  {
+   "name": "price 45 lakh, SDV exactly 50 lakh: SDV at the limit, 1% of 50 lakh = 50,000",
+   "in": {
+    "price": 4500000,
+    "sdv": 5000000
+   },
+   "expect": {
+    "n.tds": 50000,
+    "n.applies": 1
+   }
+  },
+  {
+   "name": "price 45 lakh, SDV 49,99,999: both under 50 lakh, no TDS",
+   "in": {
+    "price": 4500000,
+    "sdv": 4999999
+   },
+   "expect": {
+    "n.tds": 0,
+    "n.applies": 0,
+    "verdict": "~stamp duty value"
+   }
+  },
+  {
+   "name": "price 80 lakh, SDV 1 crore, two instalments 30 + 50 lakh: each scaled to SDV, 37,500 + 62,500",
+   "in": {
+    "price": 8000000,
+    "sdv": 10000000,
+    "am_1": 3000000,
+    "am_2": 5000000
+   },
+   "expect": {
+    "n.tds": 100000,
+    "n.first": 37500,
+    "n.net": 7900000,
+    "n.base": 10000000
+   }
+  },
+  {
+   "name": "price 49 lakh, SDV 52 lakh, seller with no PAN: 20% of 52 lakh = 10,40,000",
+   "in": {
+    "price": 4900000,
+    "sdv": 5200000,
+    "sp_1": "n"
+   },
+   "expect": {
+    "n.tds": 1040000,
+    "n.rate": 0.2
+   }
+  },
+  {
+   "name": "two buyers 50:50, price 60 lakh: each share under 50 lakh, aggregate test (Note 1), each deducts 30,000",
+   "in": {
+    "price": 6000000,
+    "bs_1": 50,
+    "bs_2": 50
+   },
+   "expect": {
+    "n.tds": 60000,
+    "n.buyer1": 30000,
+    "n.buyers": 2
    }
   },
   {

@@ -1325,7 +1325,7 @@ Q("first-job", "salary", "I started my first job this year. Will I pay tax?",
   kw="first job fresher joinee joined campus graduate part year")
 Q("tds-payer", "filing", "Do I have to deduct TDS when I pay rent or buy property?",
   "In two common cases, yes. An individual paying rent above ₹50,000 a month deducts 2% TDS. Buying a house, flat or plot from a resident "
-  "for ₹50 lakh or more, you deduct 1% of the whole price before you pay the seller. Neither needs a TAN: you deposit it through the "
+  "where the price or the stamp duty value is ₹50 lakh or more, you deduct 1% of whichever is higher before you pay the seller. Neither needs a TAN: you deposit it through the "
   "Form 141 challan-cum-statement on the e-filing portal, and the landlord or seller claims it in their return. A business that pays "
   "fees, contracts or commission keeps a TDS ledger with each month’s deposit date.",
   tl=["rent-tds-calculator", "property-purchase-tds-calculator", "tds-deductor-ledger", "tds-rate-finder"],

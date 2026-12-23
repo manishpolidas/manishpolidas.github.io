@@ -109,8 +109,8 @@ def tools(ui):
                 ("Pick the lower long-term tax", "A resident individual or HUF who acquired the property before "
                  "23 July 2024 pays the lower of 12.5% on the gain without indexation and 20% on the gain with indexation "
                  "(section 112, now 197). Anyone else pays 12.5% without indexation."),
-                ("Count the TDS", "A buyer of a property priced at ₹50 lakh or more deducts 1% under section 194-IA "
-                 "(now 393 of the 2025 Act) and files Form 26QB (Form 141 now). It is a credit against your tax."),
+                ("Count the TDS", "Where the price or the stamp duty value is ₹50 lakh or more, the buyer deducts 1% of whichever is higher under section 194-IA "
+                 "(now 393(1) Table item 3(i) of the 2025 Act) and files Form 26QB (Form 141 now). It is a credit against your tax."),
             ])),
             ("A worked example", "<p>Meena bought a flat on 10 June 2015 for ₹45,00,000, spent ₹5,00,000 on a new room "
              "on 15 March 2019, and sold it on 20 August 2026 for ₹90,00,000, paying ₹1,00,000 to sell. She has no other "

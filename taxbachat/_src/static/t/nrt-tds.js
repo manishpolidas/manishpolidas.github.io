@@ -88,7 +88,7 @@
       "out on " + T.money(sdv) + ". TDS is still on what you pay.");
     if (cost && cost >= cons - exp - ex) notes.push("The seller shows no gain, so a certificate could ask for no deduction at all.");
     notes.push("Assumes the seller is an individual who is non-resident for the year. If they are resident, 1% TDS on the " +
-      "whole price applies instead, at a price of ₹50 lakh or more.");
+      "price or the stamp duty value, whichever is higher, applies instead, when either is ₹50 lakh or more.");
     if (lt) notes.push("Long-term means owned for more than 24 months before the sale.");
 
     var dates = "";

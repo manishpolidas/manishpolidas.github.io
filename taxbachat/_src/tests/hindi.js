@@ -76,7 +76,14 @@ const CASES = {
 // Every built Hindi calculator page needs at least one input set above.
 {
   const hiDir = path.resolve(__dirname, "../../hi");
-  const missing = fs.readdirSync(hiDir).filter((d) => fs.existsSync(path.join(hiDir, d, "index.html")) && !CASES[d]);
+  // Calculators only (break and hub pages under hi/ have no inputs); input sets may also live in a chunk's own
+  // tests/hindi_<chunk>.js (Hindi expansion), which counts as covered.
+  const tj = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../../tools.json"), "utf8"));
+  const calcs = new Set((Array.isArray(tj) ? tj : tj.tools).map((t) => t.slug));
+  const extra = fs.readdirSync(__dirname).filter((f) => /^hindi_.+\.js$/.test(f) && f !== "hindi_fuzz.js")
+    .map((f) => fs.readFileSync(path.join(__dirname, f), "utf8")).join("\n");
+  const missing = fs.readdirSync(hiDir).filter((d) => calcs.has(d) && fs.existsSync(path.join(hiDir, d, "index.html")) && !CASES[d]
+    && extra.indexOf('"' + d + '"') < 0 && extra.indexOf("'" + d + "'") < 0);
   if (missing.length) { console.log("FAIL: Hindi calculator page(s) with no CASES entry in tests/hindi.js: " + missing.join(", ")); process.exit(1); }
 }
 // The built files: each Hindi page is small (the table is in the shared, cached assets/i18n/hi.js, run by assets/i18n.js,

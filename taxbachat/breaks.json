@@ -11807,11 +11807,11 @@
    },
    "sources": [
     {
-     "name": "Income-tax Act, 2025: section 6 (residence) and Schedule IV, serials 1 and 14",
+     "name": "Income-tax Act, 2025: section 6 (residence), section 11 and Schedule IV, serial 1 (NRE interest) and serial 14 (FCNR interest, old 10(15)(iv)(fa)) (Gazette pages 516 and 519)",
      "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
     }
    ],
-   "checked": "2026-12-09",
+   "checked": "2026-12-23",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -11838,6 +11838,7 @@
    ],
    "watch_out": [
     "Once you’re back for good, NRE interest is taxable; FCNR deposits stay tax-free to maturity while you’re RNOR.",
+    "NRE interest is tax-free while you’re a person resident outside India under FEMA, the rule your bank applies (Schedule IV, serial 1). FCNR interest is tax-free while you’re a non-resident or RNOR for tax, on a foreign-currency deposit with a scheduled bank that the Reserve Bank allows (Schedule IV, serial 14, which carries over old section 10(15)(iv)(fa) with its conditions).",
     "This is Indian tax only; the country you live in may tax the interest."
    ],
    "url": "https://manishpolidas.github.io/taxbachat/nre-and-fcnr-interest/",
@@ -11871,7 +11872,7 @@
    },
    "sources": [
     {
-     "name": "Income-tax Act, 2025: section 6, residence (sub-sections 6 to 14)",
+     "name": "Income-tax Act, 2025: section 6, residence (sub-sections 6 to 14), and Schedule IV, serial 14, FCNR interest while not ordinarily resident (old 10(15)(iv)(fa)) (Gazette page 519)",
      "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
     }
    ],

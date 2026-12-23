@@ -9,7 +9,7 @@ Moving back to India? For usually two, sometimes three, years you can be ‘resi
 - For: NRIs and returning Indians.
 - Law: Under the Income-tax Act, 1961 it was section 6(6). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 6(13).
 - Check it at: Income Tax Department, https://incometaxindia.gov.in/
-- Sources: Income-tax Act, 2025: section 6, residence (sub-sections 6 to 14), https://egazette.gov.in/WriteReadData/2025/265620.pdf (checked 2026-12-09)
+- Sources: Income-tax Act, 2025: section 6, residence (sub-sections 6 to 14), and Schedule IV, serial 14, FCNR interest while not ordinarily resident (old 10(15)(iv)(fa)) (Gazette page 519), https://egazette.gov.in/WriteReadData/2025/265620.pdf (checked 2026-12-09)
 
 ## How to do it
 

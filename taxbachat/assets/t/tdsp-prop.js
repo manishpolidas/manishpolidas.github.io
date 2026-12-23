@@ -9,7 +9,9 @@
     return { w: s.map(function (x) { return x / tot; }), off: Math.abs(tot - 100) > 0.01 };
   }
 
-  TB.tool({
+  // Registered as TB.calc["property-purchase-tds-calculator"]; the form is wired only on its own page, so the home sale
+  // net proceeds calculator can load this script and use the same TDS sums.
+  var cfg = {
     calc: function (v) {
       var price = v.price || 0;
       if (!price) return { empty: true, emptySub: "Enter the price you pay." };
@@ -19,6 +21,8 @@
       var sdv = v.sdv || 0, high = v.basis === "high" && sdv > price;
       var base = high ? sdv : price, factor = base / price;
       var sell = T.list(v, "sell"), buy = T.list(v, "buy");
+      if (!sell.length) sell = [{}];   // called from a page with no seller or buyer rows: one of each, with a PAN
+      if (!buy.length) buy = [{}];
       var S = shares(sell, "ss"), B = shares(buy, "bs");
       var ins = T.list(v, "inst").filter(function (x) { return (+x.am || 0) > 0; });
       var dated = ins.length && ins.every(function (x) { return x.dt; });
@@ -65,5 +69,8 @@
       };
       return P.csv(r);
     }
-  });
+  };
+  TB.calc["property-purchase-tds-calculator"] = cfg.calc;
+  var f = document.getElementById("tf");
+  if (f && f.getAttribute("data-tool") === "property-purchase-tds-calculator") TB.tool(cfg);
 })();

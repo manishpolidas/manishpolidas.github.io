@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 197,
+ "count": 198,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -2519,6 +2519,46 @@
     "other": "60000"
    },
    "empty": "Enter your yearly salary to see the 12 months."
+  },
+  {
+   "slug": "home-sale-net-proceeds-calculator",
+   "name": "Home sale net proceeds calculator",
+   "group": "invest",
+   "blurb": "Selling a house, flat or plot: the cash in hand at the sale, the tax still to pay after the buyer’s TDS, and what is due when.",
+   "url": "https://manishpolidas.github.io/taxbachat/home-sale-net-proceeds-calculator/",
+   "keywords": [
+    "sell house",
+    "sell flat",
+    "net proceeds",
+    "cash after sale",
+    "home loan",
+    "brokerage",
+    "tds",
+    "194ia",
+    "nri",
+    "capital gains",
+    "54",
+    "54ec",
+    "indexation",
+    "stamp duty value",
+    "how much will i get"
+   ],
+   "example": {
+    "asset": "house",
+    "pdate": "2015-06-10",
+    "pcost": "4500000",
+    "impd_1": "2019-03-15",
+    "impa_1": "500000",
+    "sdate": "2026-08-20",
+    "sprice": "9000000",
+    "stamp": "9000000",
+    "loan": "2000000",
+    "brok": "90000",
+    "ocost": "10000",
+    "res": "res",
+    "regime": "new"
+   },
+   "empty": "Enter the purchase and sale details to see what you keep."
   },
   {
    "slug": "employer-perks-tax-checker",

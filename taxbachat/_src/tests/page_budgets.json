@@ -1,34 +1,34 @@
 {
  "index.html": {
-  "raw": 343040,
-  "gz": 66560
- },
- "tax-saving-plan/index.html": {
-  "raw": 185344,
-  "gz": 53248
+  "raw": 349184,
+  "gz": 67584
  },
  "ask/index.html": {
-  "raw": 180224,
-  "gz": 56320
+  "raw": 194560,
+  "gz": 61440
+ },
+ "tax-saving-plan/index.html": {
+  "raw": 190464,
+  "gz": 55296
  },
  "calculators/index.html": {
-  "raw": 138240,
-  "gz": 34816
+  "raw": 142336,
+  "gz": 35840
  },
  "my/index.html": {
-  "raw": 131072,
-  "gz": 37888
+  "raw": 133120,
+  "gz": 38912
  },
  "tips/index.html": {
   "raw": 112640,
   "gz": 22528
  },
  "all/index.html": {
-  "raw": 97280,
-  "gz": 28672
+  "raw": 100352,
+  "gz": 29696
  },
  "my-list/index.html": {
-  "raw": 95232,
+  "raw": 97280,
   "gz": 30720
  },
  "glossary/index.html": {
@@ -60,12 +60,16 @@
   "gz": 19456
  },
  "assets/t/adv-core.js": {
-  "raw": 81920,
-  "gz": 26624
+  "raw": 84992,
+  "gz": 27648
+ },
+ "assets/t/ask-core.js": {
+  "raw": 57344,
+  "gz": 20480
  },
  "assets/t/ask-index.js": {
-  "raw": 106496,
-  "gz": 32768
+  "raw": 109568,
+  "gz": 33792
  },
  "assets/t/my-core.js": {
   "raw": 57344,

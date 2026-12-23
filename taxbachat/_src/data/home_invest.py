@@ -343,6 +343,36 @@ B = [
         ],
     ),
 
+    # ---- BEGIN round-61 home-property (own business)
+    dict(
+        slug="home-used-for-your-own-business",
+        name="A house you use for your own business or profession isn't taxed as house property",
+        short="Home used for your business",
+        line="The part of a house you own and use yourself for a business or profession whose profits are taxed isn't charged under house property, so no notional rent is taxed on it; its upkeep can go in your business accounts instead.",
+        meta="The part of a house you own and use for your own business or profession isn't taxed as house property; its upkeep can go in your business accounts.",
+        topic="biz", kind="Structure", by="Y", regime="both",
+        upto=0, basis="",
+        dl="", who=["biz", "home", "landlord"],
+        old="22", new="20(2)", src="itd",
+        refs=[("Income-tax Act, 2025: section 20(2), portions you occupy for your own business or profession (Gazette page 47); section 21(6) and (7), nil value for up to two houses you live in (Gazette page 47); section 28, premises used for the business (Gazette page 50); and section 33(3)(b), depreciation on a building partly used for it (Gazette page 56)",
+               "https://egazette.gov.in/WriteReadData/2025/265620.pdf")],
+        checked="2026-12-23",
+        steps=[
+            ("Check the use", "You occupy the house, or a part of it, for your own business or profession, and the profits of that business are taxed in your hands."),
+            ("Leave that part out of house property", "No annual value is worked out for it, so it isn't taxed as let out even when you already have two other houses treated as self-occupied. There's no 30% deduction or house-property interest claim for it either."),
+            ("Put its costs in the business", "If you keep books, municipal taxes, insurance and current repairs on the premises come off business income (section 28), and so does depreciation on the building."),
+            ("Split a house used both ways", "For a house you also live in, only a fair share by use counts for the business; the rest stays a self-occupied home."),
+        ],
+        need=["A note of which rooms or floors are used for the business, and how", "Property tax, insurance and repair bills", "The purchase deed, for depreciation"],
+        watch=[
+            "Under presumptive tax (section 58, the old 44AD and 44ADA) the part used for business still isn't house property, but its costs can't be claimed separately.",
+            "Rent from letting the house to a company you own is rent, taxed as house property; this rule is for your own business only.",
+            "You can't pay yourself rent for your own house and deduct it.",
+            "Don't claim the same costs both as a business expense and under house property, or as HRA from a job.",
+        ],
+    ),
+    # ---- END round-61 home-property (own business)
+
     # ---------------------------------------------------------------- Investing
     dict(
         slug="ltcg-exemption-on-shares",
@@ -884,6 +914,67 @@ B = [
             "Only individuals and HUFs get it.",
         ],
     ),
+    # ---- BEGIN round-61 home-property (acquisition, compensation interest)
+    # Old 54GB (house sale reinvested in an eligible start-up) is not in the 2025 Act: its capital-gains reliefs run
+    # from section 82 to 89 and none of them is for shares of an eligible start-up.
+    # Section 89 (old 54H), the later start for the reinvestment periods after a compulsory acquisition, is added instead.
+    dict(
+        slug="reinvest-after-compulsory-acquisition",
+        name="House or land taken by the government: the time to reinvest starts when the compensation arrives",
+        short="Reinvest after acquisition (54H)",
+        line="If your house or land is compulsorily acquired under a law and the compensation isn't paid on the date of transfer, the time you have to buy a new house or farmland, buy 54EC bonds or use a Capital Gains Account counts from the day you receive the compensation.",
+        meta="House or land compulsorily acquired and paid late? The time to reinvest for the 54, 54B, 54EC or 54F exemptions counts from when the compensation arrives.",
+        topic="sell", kind="Timing", by="Y", regime="both",
+        upto=0, basis="",
+        dl="event", who=["home", "farmer", "landlord", "inv"],
+        old="54H", new="89", src="itd",
+        refs=[("Income-tax Act, 2025: section 89, extension of time for acquiring the new asset or depositing or investing the gain (Gazette page 134); and section 67(12), the year compensation and enhanced compensation are taxed (Gazette page 107)",
+               "https://egazette.gov.in/WriteReadData/2025/265620.pdf")],
+        checked="2026-12-23",
+        steps=[
+            ("Check how the asset was taken", "The transfer must be a compulsory acquisition under a law, and the compensation awarded must not have been received on the date of transfer."),
+            ("Note the day the money arrives", "Keep the receipt or bank entry for the day you actually got the compensation; that is when your time starts."),
+            ("Reinvest within the usual period, counted from that day", "Buy or build a house (section 82, the old 54), buy agricultural land (section 83, the old 54B), buy 54EC bonds within 6 months (section 85) or put the proceeds into a house (section 86, the old 54F), each within its own period."),
+            ("Deposit what's unspent", "The Act counts the period for a Capital Gains Account Scheme deposit from that day too; show the deposit with your return."),
+        ],
+        need=["The acquisition award or notice", "Proof of the date the compensation was received", "Purchase deed, bond allotment or deposit receipt for the reinvestment"],
+        watch=[
+            "Only the start of the clock moves. Every other condition and cap of the exemption you use still applies.",
+            "The gain itself is taxed in the year the compensation, or part of it, is first received; a later increase ordered by a court or tribunal is taxed in the year you receive it, with a cost of nil.",
+            "Urban farmland that you or your parents farmed for 2 years before the acquisition may need no reinvestment at all: its compensation can be exempt.",
+            "Interest on late or enhanced compensation isn't part of the gain; it is taxed separately as other income.",
+        ],
+    ),
+    dict(
+        slug="interest-on-enhanced-compensation",
+        name="Interest on delayed or enhanced compensation: taxed when received, half of it deducted",
+        short="Interest on compensation",
+        line="Interest you get on compensation, or on enhanced compensation, for property acquired under a law is taxed in the year you receive it, even if it built up over many years, and half of it comes off as a deduction.",
+        meta="Interest on compensation or enhanced compensation is taxed in the year you receive it, as other income, and half of it comes off as a deduction.",
+        topic="sell", kind="Deduction", by="Y", regime="both",
+        upto=0, basis="",
+        dl="", who=["farmer", "home", "landlord", "inv"],
+        old="56(2)(viii), 57(iv), 145B(1)", new="278(1), 92(2)(i), 93(1)(f)", src="itd",
+        refs=[("Income-tax Act, 2025: section 278(1), interest on compensation or enhanced compensation is income of the year it is received (Gazette page 315); section 92(2)(i), taxed as income from other sources (Gazette page 138); and section 93(1)(f), a deduction of 50% and no other (Gazette page 142)",
+               "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
+              ("Finance Act, 2026, section 123: Schedule III serial 38C, income from an award or agreement under the 2013 land acquisition law (Gazette of India, 30 March 2026)",
+               "https://egazette.gov.in/WriteReadData/2026/271439.pdf")],
+        checked="2026-12-23",
+        steps=[
+            ("Separate the interest from the compensation", "The award or the payment letter shows the compensation and the interest on it separately. The compensation is a capital gain; the interest is other income."),
+            ("Tax it in the year you receive it", "All of it counts in the year it is paid to you, even if it covers many earlier years. You don't spread it back."),
+            ("Take off half", "Show it under income from other sources and deduct 50% of it. No other expense, such as a lawyer's fee, comes off this interest."),
+            ("Claim any TDS", "If the payer deducted tax, check it in your AIS and claim it in your return."),
+        ],
+        need=["The award or court order, with the interest shown separately", "The payment advice or bank entry showing when you received it", "The TDS certificate or AIS entry, if tax was deducted"],
+        watch=[
+            "From 2026-27, income in respect of an award or agreement under the 2013 land acquisition law is exempt for individuals and HUFs (Schedule III, serial 38C). Whether that covers interest on the award isn't settled here; check before you pay tax on it.",
+            "Interest a Motor Accident Claims Tribunal awards is a different case: it is tax-free from 2026-27.",
+            "Whether a particular sum in an award is interest or part of the compensation has been argued in the courts. Go by how the award describes it, and take advice if the amount is large.",
+            "Works in both regimes: the 50% is part of working out the income, not a Chapter VIII deduction.",
+        ],
+    ),
+    # ---- END round-61 home-property (acquisition, compensation interest)
     dict(
         slug="inherited-property",
         name="Selling inherited property: the previous owner's cost counts",

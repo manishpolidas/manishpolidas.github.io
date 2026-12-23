@@ -462,6 +462,9 @@ The site in Indian languages. Each page is its English page with the words trans
 - [शेयर पूँजीगत लाभ कैलकुलेटर: STCG, LTCG, ₹1.25 लाख की छूट, हिन्दी में, 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/hi/share-capital-gains-calculator/): बेचे गए शेयर डालें: हर बिक्री पर लाभ या घाटा, अल्पकालिक या दीर्घकालिक, ₹1.25 लाख की कर-मुक्त सीमा, 2018 की लागत का नियम और आपकी दूसरी आय के ऊपर लगने वाला कर।
 - [क्रिप्टो कर कैलकुलेटर: 30% कर, 1% TDS, हिन्दी में, 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/hi/crypto-tax-calculator/): क्रिप्टो की बिक्री डालें: हर लाभ पर 30% कर, सिर्फ़ लागत घटती है, घाटे का कोई समायोजन नहीं, 1% TDS का क्रेडिट, और स्टेकिंग, माइनिंग, एयरड्रॉप और तोहफ़े।
 - [किराये की आय पर कर कैलकुलेटर: 30% कटौती, ब्याज, TDS, हिन्दी में, 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/hi/rental-income-tax-calculator/): किराये पर दिए घर का किराया और ख़र्च डालें: मकान से आय या घाटा, 30% कटौती, संपत्ति कर, ऋण का ब्याज, किरायेदार का TDS और दोनों व्यवस्थाओं में कर।
+- [SWP कर कैलकुलेटर: फ़ंड से हर महीने की निकासी पर कर | TaxBachat](https://manishpolidas.github.io/taxbachat/hi/swp-tax-calculator/): म्यूचुअल फ़ंड से हर महीने की निकासी (SWP) में सिर्फ़ लाभ पर कर लगता है। हर साल का लाभ, कर और हाथ में बचा पैसा देखें, FD से तुलना के साथ।
+- [TDS देरी का ब्याज और लेट फ़ीस कैलकुलेटर, हिन्दी में | TaxBachat](https://manishpolidas.github.io/taxbachat/hi/tds-late-interest-fee-calculator/): TDS देर से काटा, काटा ही नहीं या देर से जमा किया? 1% और 1.5% महीने का ब्याज और देर से भरे स्टेटमेंट की ₹200 रोज़ की फ़ीस, हर क़दम के साथ देखें।
+- [प्रोप्राइटर, फ़र्म या कंपनी: कर की तुलना, 2026-27 | TaxBachat](https://manishpolidas.github.io/taxbachat/hi/business-structure-tax-comparison/): एक ही कारोबारी मुनाफ़े पर 2026-27 का आयकर देखें: अकेले मालिक, साझेदारी फ़र्म या LLP, और निजी कंपनी के रूप में, मालिकों के पैसा निकालने का कर मिलाकर।
 
 ## Other pages
 

@@ -34,6 +34,7 @@
     o.regime = v.regime === "old" || v.regime === "new" ? v.regime : "best";
     o.pfGiven = { basic: has(v.basic), hra: has(v.hra), epfEr: has(v.epfEr), epf: has(v.epf) };
     if (o.ctc && TB.pro.fill) { var f = TB.pro.fill(v, v.year || START); o.basic = f.basic; o.hra = f.hra; o.epfEr = f.epfEr; o.epf = f.epf; }
+    o.alv = { lta: n(v.lta), food: n(v.food), phone: n(v.phone) };   // LTA, meal card and phone inside CTC (see taxAt)
     return o;
   }
 
@@ -41,7 +42,10 @@
   function taxAt(o, g, adj, force) {
     adj = adj || {};
     var basic = o.basic * g, hra = o.hra * g, enps = o.enps * g + (adj.enps || 0), epfEr = o.epfEr * g, epf = o.epf * g;
-    var salary = Math.max(0, o.ctc * g - epfEr - o.gratuity * g), other = adj.other || 0;
+    // the meal card and phone come off salary in both regimes, LTA in the old regime only: TB.pro.allow, the reading every pro
+    // page shares (pro-common.js)
+    var al = TB.pro.allow ? TB.pro.allow({ lta: o.alv.lta * g, food: o.alv.food * g, phone: o.alv.phone * g }) : { lta: 0, both: 0 };
+    var salary = Math.max(0, o.ctc * g - epfEr - o.gratuity * g - al.both), other = adj.other || 0;
     var enpsNew = Math.min(enps, L.enpsNew * basic), enpsOld = Math.min(enps, L.enpsOld * basic);
     var nw = TB.tax.compute({ regime: "new", year: START, age: o.age, salary: Math.max(0, salary - enpsNew), other: other });
     var hraEx = o.rent > 0 && hra > 0 ? Math.max(0, Math.min(hra, o.rent - 0.1 * basic, (o.metro ? 0.5 : 0.4) * basic)) : 0;
@@ -52,7 +56,7 @@
     var d80 = Math.min(o.d80self, o.age >= 60 ? L.d80Senior : L.d80) + Math.min(o.d80par, o.parSenior ? L.d80Senior : L.d80);
     var nps = sp.b1, intr = Math.min(o.homeInt, L.home24b);
     var ded = c80 + d80 + nps;
-    var od = TB.tax.compute({ regime: "old", year: START, age: o.age, salary: Math.max(0, salary - enpsOld - hraEx), hp: intr > 0 ? -intr : 0, other: other, dedOld: ded });
+    var od = TB.tax.compute({ regime: "old", year: START, age: o.age, salary: Math.max(0, salary - enpsOld - hraEx - al.lta), hp: intr > 0 ? -intr : 0, other: other, dedOld: ded });
     var best = od.total < nw.total ? "old" : "new", used = force === "old" || force === "new" ? force : best;
     return { nw: nw.total, od: od.total, total: used === "old" ? od.total : nw.total, reg: used, cheaper: best, claims: ded + hraEx + intr, salary: salary,
       enpsRoomNew: Math.max(0, R(L.enpsNew * basic - enps)), enpsRoomOld: Math.max(0, R(L.enpsOld * basic - enps)), c80Used: c80, nwr: nw, odr: od };

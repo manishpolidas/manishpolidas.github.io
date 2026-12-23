@@ -45,6 +45,7 @@
     },
     calc: function (v) {
       var inp = Object.assign({}, v), g = v._given || {};
+      if (!LINK) P.withAllow(inp);   // LTA, meal card and phone from step 1 (TB.pro.allow reads them)
       ["basic", "hra", "epfEr", "epf"].forEach(function (k) { if (!g[k]) inp[k] = ""; });   // blank parts are filled from the CTC, as on step 1
       ["retAge", "retRateEpf", "retRateNps", "retRatePpf", "retRateAnn", "retInfl", "retAnnuity", "retGrat"].forEach(function (k) { if (!g[k]) inp[k] = ""; });
       var p = F(inp, TB.year ? TB.year() : "");

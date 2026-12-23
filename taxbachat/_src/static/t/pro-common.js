@@ -40,6 +40,38 @@
       assumed: { basic: !pos(i.basic), hra: !given(i.hra), epfEr: !given(i.epfEr), epf: !given(i.epf) } };
   };
 
+  // LTA, meal card and phone reimbursement inside CTC (the shared lta, food and phone): the tax-free part, read the same way on
+  // every page. Each page takes `both` off gross salary in both regimes and `lta` off as well in the old regime only.
+  //   LTA: Income-tax Act, 2025, Schedule III (Table: Sl. No. 8), within the fare for the journey (Income-tax Rules, 2026,
+  //     rule 278(1)); the new regime computes income "without any exemption or deduction under Schedule III (Table: Sl. No.
+  //     5 or 6 or 7 or 8 or 11 or 17)" (section 202(2)(a)(i)), so old regime only. Taken here as claimed against tickets of
+  //     the same amount (ltaFare, if given, caps it).
+  //   Meal card: Rules, 2026, rule 15(5), Table IV, Sl. No. 3: free food "through paid vouchers usable only at eating joints"
+  //     is not a perquisite "to the extent the value thereof ... does not exceed ₹200 per meal" (S.MEAL), meals a month
+  //     (default 22 working days, at most 31) for 12 months.
+  //   Phone: rule 15(5), Table IV, Sl. No. 9 values other benefits "except expenses on telephones, including a mobile
+  //     phone"; taken as repaid against bills of the same amount (bills, if given, caps it).
+  //   The two rule 15 items are perquisite valuation, which section 202 does not switch off, so the site applies them in both
+  //   regimes. That is this site's reading of the Rules, not a confirmed ruling; it depends on the employer's policy.
+  //   share (0 to 1, default 1): the part of the year the allowances are paid for, so the meal limit is for those months.
+  P.allow = function (i, share) {
+    i = i || {};
+    var f = share == null ? 1 : Math.max(0, Math.min(1, +share || 0));
+    var lta = pos(i.lta), food = pos(i.food), phone = pos(i.phone);
+    var meals = Math.min(31, given(i.meals) ? pos(i.meals) : 22);
+    var bills = given(i.bills) ? pos(i.bills) : phone, fare = given(i.ltaFare) ? pos(i.ltaFare) : lta;
+    var fe = Math.min(food, (S.MEAL || 200) * meals * 12 * f), pe = Math.min(phone, bills), le = Math.min(lta, fare);
+    return { lta: le, food: fe, phone: pe, both: fe + pe, free: function (rg) { return rg === "old" ? fe + pe + le : fe + pe; } };
+  };
+
+  // Pages with no LTA, meal card or phone field take them from the shared plan (step 1 keeps them), when the CTC on the page is
+  // the CTC they are parts of, so the same pay gives the same tax on every step. Not on a shared link (someone else's figures).
+  P.withAllow = function (inp) {
+    var s = P.store.read();
+    if (+s.ctc > 0 && +s.ctc === +(inp.ctc || 0)) ["lta", "food", "phone"].forEach(function (k) { if (!given(inp[k]) && given(s[k])) inp[k] = s[k]; });
+    return inp;
+  };
+
   var read = function (k) { try { var o = JSON.parse(localStorage.getItem(k) || "{}"); return o && typeof o === "object" && !Array.isArray(o) ? o : {}; } catch (e) { return {}; } };
   P.store = {
     read: function () { return read("tb-pro"); },

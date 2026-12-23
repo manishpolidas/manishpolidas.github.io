@@ -29,6 +29,7 @@
     o.metro = v.city !== "other";
     o.regime = v.regime === "old" || v.regime === "new" ? v.regime : "best";
     o.age = o.age || 35;
+    o.al = TB.pro.allow ? TB.pro.allow(v) : { lta: 0, both: 0 };
     o.evJobMonths = clamp(v.evJobMonths, 1, 11, 6);
     o.evBonusRise = Math.min(50, n(v.evBonusRise));
     o.evBonusMonth = clamp(v.evBonusMonth, 0, 12, 0);
@@ -45,8 +46,11 @@
     return o;
   }
 
+  // Salary is CTC less employer PF and gratuity, less the meal card and phone reimbursement (tax-free in both regimes); lta is the
+  // LTA exemption, old regime only. TB.pro.allow, the reading every pro page shares (pro-common.js).
   function person(o) {
-    return { salary: Math.max(0, o.ctc - o.epfEr - o.gratuity), basic: o.basic, hra: o.hra, enps: o.enps, age: o.age, other: 0, rent: o.rent, metro: o.metro,
+    var al = o.al || { lta: 0, both: 0 };
+    return { salary: Math.max(0, o.ctc - o.epfEr - o.gratuity - al.both), lta: al.lta, basic: o.basic, hra: o.hra, enps: o.enps, age: o.age, other: 0, rent: o.rent, metro: o.metro,
       epf: o.epf, c80: o.c80, prin: o.homePrin, intr: o.homeInt, d80s: o.d80self, d80p: o.d80par, parSenior: o.parSenior, nps1b: o.nps1b,
       stamp: 0, ssy: 0, ddb: 0, resident: true, hraEx: null };
   }
@@ -64,7 +68,7 @@
     var sp = npsSplit(p, p.epf + p.c80 + p.prin + p.stamp + p.ssy), s80 = p.age >= 60 ? L.d80Senior : L.d80, c80 = sp.c80;
     var d80 = Math.min(p.d80s, s80) + Math.min(p.d80p, p.parSenior ? L.d80Senior : L.d80);
     var nps = sp.b1, intr = Math.min(p.intr, L.home24b), ded = c80 + d80 + nps + p.ddb;
-    var od = TB.tax.compute({ regime: "old", year: START, age: p.age, salary: Math.max(0, p.salary - enpsOld - hraEx), hp: intr > 0 ? -intr : 0, other: p.other,
+    var od = TB.tax.compute({ regime: "old", year: START, age: p.age, salary: Math.max(0, p.salary - enpsOld - hraEx - (p.lta || 0)), hp: intr > 0 ? -intr : 0, other: p.other,
       dedOld: ded, resident: p.resident });
     var best = od.total < nw.total ? "old" : "new", used = force === "old" || force === "new" ? force : best;
     return { nw: nw.total, od: od.total, total: used === "old" ? od.total : nw.total, reg: used, cheaper: best, hraEx: R(hraEx), c80: c80, d80: d80, nps: nps, intr: intr, ded: ded };
@@ -142,7 +146,7 @@
       lv = { yrs: yrs, gEx: gEx, gTax: gTax, lEx: lEx, lTax: lTax, eTax: eTax, short: short, tds: short && o.evLeaveEpf >= 50000 ? R(o.evLeaveEpf * 0.1) : 0, mo: mo, arr: o.evLeaveArr };
       evs.push({ id: "leave", title: "Leaving a job or a sabbatical", apply: function (p) {
         var f = mo / 12;
-        return cp(p, { salary: p.salary * f + gTax + lTax + eTax + o.evLeaveArr, basic: p.basic * f, hra: p.hra * f, enps: p.enps * f, epf: p.epf * f });
+        return cp(p, { salary: p.salary * f + gTax + lTax + eTax + o.evLeaveArr, basic: p.basic * f, hra: p.hra * f, enps: p.enps * f, epf: p.epf * f, lta: (p.lta || 0) * f });
       } });
     }
     // ---- 9. Abroad
@@ -152,7 +156,7 @@
       ab = { resident: resident, mi: o.evAbroadMonths };
       evs.push({ id: "abroad", title: "Moving abroad", apply: function (p) {
         return cp(p, { salary: p.salary * o.evAbroadMonths / 12, basic: p.basic * o.evAbroadMonths / 12, hra: p.hra * o.evAbroadMonths / 12, enps: p.enps * o.evAbroadMonths / 12,
-          epf: p.epf * o.evAbroadMonths / 12, resident: resident, other: p.other + (resident ? o.evAbroadFor : 0) });
+          epf: p.epf * o.evAbroadMonths / 12, lta: (p.lta || 0) * o.evAbroadMonths / 12, resident: resident, other: p.other + (resident ? o.evAbroadFor : 0) });
       } });
     }
 

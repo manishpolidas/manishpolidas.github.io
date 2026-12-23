@@ -90,7 +90,7 @@
   function calc(v) {
     var g = v._given || {}, sh = readShared(), pick = function (k) { return g[k] ? v[k] : ""; };
     var input = { ctc: sh.ctc, epfEr: sh.epfEr, gratuity: sh.gratuity, gross: pick("gross"), bonus: v.bonus, bmonth: +v.bmonth || 12, bonusKnown: !!v.bknown, declMonth: +v.declMonth || 1,
-      basic: pick("basic"), hra: pick("hra"), rent: v.rent, city: v.city, age: v.age, regime: v.regime, epf: pick("epf"), enps: v.enps, lta: v.lta, c80: v.c80, nps1b: v.nps1b,
+      basic: pick("basic"), hra: pick("hra"), rent: v.rent, city: v.city, age: v.age, regime: v.regime, epf: pick("epf"), enps: v.enps, lta: v.lta, food: +sh.ctc > 0 ? sh.food : "", phone: +sh.ctc > 0 ? sh.phone : "", c80: v.c80, nps1b: v.nps1b,
       d80self: v.d80self, d80par: v.d80par, parSenior: !!v.parSenior, homeInt: v.homeInt, homePrin: v.homePrin, other: v.other, otherTds: v.otherTds, monthsPaid: v.monthsPaid,
       prevSalary: v.prevSalary, prevTds: v.prevTds };
     var r = TB.pro.monthly(input);

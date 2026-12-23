@@ -37,6 +37,10 @@
     if (o.ctc && TB.pro.fill) { var f = TB.pro.fill(v, year); o.basic = f.basic; o.hra = f.hra; o.epfEr = f.epfEr; o.epf = f.epf; }
     o.year = year;
     o.sal = o.ctc ? Math.max(0, o.ctc - o.epfEr - o.gratuity) : o.gross;
+    // LTA, meal card and phone inside CTC: the meal card and phone come off salary in both regimes, LTA in the old regime only
+    // (TB.pro.allow, the reading every pro page shares, pro-common.js). salT is the salary the tax is worked on.
+    o.al = TB.pro.allow ? TB.pro.allow(v) : { lta: 0, both: 0 };
+    o.salT = Math.max(0, o.sal - o.al.both);
     o.metro = v.city !== "other";
     o.age = o.age || 35; o.parSenior = !!v.parSenior;
     o.regime = v.regime === "old" || v.regime === "new" ? v.regime : "best";
@@ -64,7 +68,9 @@
       r.actions.forEach(function (a) {
         if (!a || !a.id) return;
         var id = String(a.id).replace(/^invest-/, ""), g = LEVER[id], m = /₹\s?([\d,]+(?:\.\d+)?)/.exec(a.title || "");
-        if (g && m && /^(put|top up|add|pay|invest|raise|increase)/i.test(a.title || "")) {
+        // only an action that saves tax in the saved plan's regime becomes a target: one worth ₹0 there (an old-regime item in a
+        // new-regime plan, or anything once tax is ₹0) is money spent for nothing, so it is not imported
+        if (g && m && +a.rupees > 0 && /^(put|top up|add|pay|invest|raise|increase)/i.test(a.title || "")) {
           var amt = Math.round(parseFloat(m[1].replace(/,/g, "")));
           if (amt > 0) add[g][id] = Math.max(add[g][id] || 0, amt);
         }
@@ -83,12 +89,12 @@
   function taxIn(o, reg, a) {
     a = a || {};
     var enpsCap = (reg === "new" ? L.enpsNew : L.enpsOld) * o.basic, en = Math.min(o.enps, enpsCap + (a.enpsX || 0));
-    if (reg === "new") return TB.tax.compute({ regime: "new", year: o.year, age: o.age, salary: Math.max(0, o.sal - en) });
+    if (reg === "new") return TB.tax.compute({ regime: "new", year: o.year, age: o.age, salary: Math.max(0, o.salT - en) });
     var hraEx = o.rent > 0 && o.hra > 0 ? Math.max(0, Math.min(o.hra, (a.rent || 0) - 0.1 * o.basic, (o.metro ? 0.5 : 0.4) * o.basic)) : 0;
     var sp = npsSplit(o, a.nps, o.epf + (a.c80 || 0) + (a.prin || 0)), c80 = sp.c80;
     var d80 = Math.min(a.d80s || 0, o.age >= 60 ? L.d80Senior : L.d80) + Math.min(a.d80p || 0, o.parSenior ? L.d80Senior : L.d80);
     var intr = Math.min(a.home || 0, L.home24b), nps = sp.b1;
-    return TB.tax.compute({ regime: "old", year: o.year, age: o.age, salary: Math.max(0, o.sal - en - hraEx), hp: intr > 0 ? -intr : 0, dedOld: c80 + d80 + nps });
+    return TB.tax.compute({ regime: "old", year: o.year, age: o.age, salary: Math.max(0, o.salT - en - hraEx - o.al.lta), hp: intr > 0 ? -intr : 0, dedOld: c80 + d80 + nps });
   }
   // The room each row has left in the old regime, given what is claimed in a.
   function room(o, a) {
@@ -202,7 +208,7 @@
       var rmE = Math.max(0, L.enpsNew * o.basic - o.enps);
       var part = rmE * (rem / 12);
       if (part > 0 && rem > 0) {
-        var s2 = taxIn(o, "new", {}).total - TB.tax.compute({ regime: "new", year: o.year, age: o.age, salary: Math.max(0, o.sal - Math.min(o.enps + part, L.enpsNew * o.basic)) }).total;
+        var s2 = taxIn(o, "new", {}).total - TB.tax.compute({ regime: "new", year: o.year, age: o.age, salary: Math.max(0, o.salT - Math.min(o.enps + part, L.enpsNew * o.basic)) }).total;
         opts.push({ id: "enps", name: "Employer NPS through your salary (80CCD(2))", room: R(part), saves: R(s2), per100: part ? Math.round(s2 / part * 1000) / 10 : 0, lock: "Until age 60; limited early exit", lockN: 30, keeps: "Yes, locked until 60",
           note: "Only your employer can set this up, from a future payroll; pay already paid cannot be changed. The room shown is for the " + rem + " months left. Many employers do not offer it mid-year." });
       }

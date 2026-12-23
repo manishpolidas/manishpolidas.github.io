@@ -36,35 +36,9 @@ const serve = require("./serve");
 const TODAY = new Date("2026-12-18T12:00:00+05:30");   // tax year 2026-27, whatever the real clock or TB_TODAY says
 
 // Known bugs: check key -> note. The check still runs; a pass prints "FIXED?" so the entry can go.
-// Found 22 Dec 2026 (site code not changed by this test).
-const ALLOW = "FIXME: the shared tb-pro fields lta, food and phone are parts of CTC, and the pro pages disagree on them. " +
-  "pro-salary-restructuring and pro-scenario-compare take LTA as tax-free in the old regime and the meal card (₹200 a meal, 22 days) " +
-  "and the phone reimbursement as tax-free in both; pro-monthly-tax-plan takes only LTA off (its form has no meal card or phone, " +
-  "static/t/pro-monthly.js annual()); pro-investment-plan, pro-family-multi-year-plan, pro-life-events-plan, pro-other-income-plan, " +
-  "pro-plan-tracker and pro-retirement-plan tax all three as salary (they work pay out as CTC − employer PF − gratuity and never read " +
-  "these fields). Case A1 (₹15 lakh CTC, LTA ₹60,000, meal card ₹52,800, phone ₹24,000): new regime ₹79,903 on restructure and scenarios, " +
-  "₹91,884 on the other seven; old regime ₹1,17,374, ₹1,41,336 on the monthly plan and ₹1,60,056 on the other six. Decide one reading " +
-  "(probably TB.pro.fill returning the tax-free allowances) and use it on every step";
-const FIXME = {
-  "old-regime tax|S6 ₹18 lakh, own NPS ₹1 lakh, 80C empty|pro-other-income-plan/": "FIXME: pro-other-income-plan counts own NPS only up to " +
-    "the 80CCD(1B) limit (static/t/pro-income.js oneRegime: Math.min(o.nps1b, L.nps1b), and 80C as Math.min(L.c80, epf + c80 + homePrin)), " +
-    "so NPS above ₹50,000 never reaches 80CCD(1) inside the 80C limit. Every other pro page and income-tax-calculator use TB.tax.npsOwn. " +
-    "Case S6 (₹18 lakh CTC, basic ₹9 lakh, own NPS ₹1 lakh, 80C empty): old regime ₹2,32,440 against ₹2,16,840, ₹15,600 too much " +
-    "(₹50,000 of 80CCD(1) at 30% plus cess). Fix: use TB.tax.npsOwn(o.nps1b, L.enpsOld * o.basic, o.epf + o.c80 + o.homePrin) as pro-invest.js does",
-  "no ₹0 put-money actions|pro-monthly-tax-plan/": "FIXME: in the new regime pro-monthly-tax-plan still lists \"Put ₹X into 80C\", " +
-    "\"Your own NPS\" and both 80D items as actions, each worth ₹0 (static/t/pro-monthly.js: the actions filter keeps every item with room; " +
-    "the oldOnly flag it works out is never used). E.g. S6 (₹18 lakh, new regime): ₹1,00,000 into 80C, ₹25,000 and ₹25,000 of 80D, all ₹0. " +
-    "pro-plan-tracker reads \"Put ₹X\" actions from the saved monthly plan (fromParts) and adds them to the amounts it tracks, so the ₹0 items " +
-    "become targets there too. pro-investment-plan and pro-retirement-plan list only what cuts tax in the plan's regime. Also at ₹0 tax " +
-    "(S1, S5, S8) employer NPS is listed with ₹0",
-  "LTA, meal card and phone in CTC|pro-monthly-tax-plan/": ALLOW,
-  "LTA, meal card and phone in CTC|pro-investment-plan/": ALLOW,
-  "LTA, meal card and phone in CTC|pro-family-multi-year-plan/": ALLOW,
-  "LTA, meal card and phone in CTC|pro-life-events-plan/": ALLOW,
-  "LTA, meal card and phone in CTC|pro-other-income-plan/": ALLOW,
-  "LTA, meal card and phone in CTC|pro-plan-tracker/": ALLOW,
-  "LTA, meal card and phone in CTC|pro-retirement-plan/": ALLOW
-};
+// The nine found on 22 Dec 2026 were fixed in round 60 (own NPS on pro-other-income-plan through TB.tax.npsOwn; LTA, meal card
+// and phone through TB.pro.allow on every pro page; no ₹0 "Put ₹X" actions on pro-monthly-tax-plan or targets on pro-plan-tracker).
+const FIXME = {};
 
 // ---- cases. All yearly. Pay parts are given in full so no page has to guess them.
 // ctc, basic, hra, epfEr (employer PF), epf (own PF and VPF), gratuity; city "metro" | "other"; rent; c80 (other 80C items);
@@ -87,9 +61,10 @@ function cases(L, S) {
     // 12% of basic up to the PF wage ceiling TB.struct.PF_CEIL), and the reference does the same here
     P({ id: "S9 ₹16 lakh, pay parts blank", ctc: 1600000, basic: "", hra: "", epfEr: "", epf: "", rent: 300000, c80: 30000,
       fill: { basic: 800000, hra: 400000, epfEr: Math.round(0.12 * Math.min(800000, 12 * S.PF_CEIL)), epf: Math.round(0.12 * Math.min(800000, 12 * S.PF_CEIL)) } }),
-    // LTA, a meal card and a phone reimbursement inside CTC. The reference takes them as pro-salary-restructuring and
-    // pro-scenario-compare do: LTA claimed in full against tickets (old regime only), the meal card within S.MEAL a meal for 22
-    // working days a month and the phone repaid against bills of the same amount (both regimes).
+    // LTA, a meal card and a phone reimbursement inside CTC. The reference takes them as TB.pro.allow (pro-common.js) does on
+    // every pro page: LTA claimed in full against tickets (old regime only: Act section 202(2)(a)(i) drops Schedule III Sl. No.
+    // 8), the meal card within S.MEAL a meal for 22 working days a month and the phone repaid against bills of the same amount
+    // (both regimes: Rules, 2026, rule 15(5), Table IV, Sl. Nos. 3 and 9, perquisite valuation).
     P({ id: "A1 ₹15 lakh, LTA, meal card and phone in CTC", allow: true, ctc: 1500000, basic: 600000, hra: 300000, epfEr: pf, epf: pf, rent: 300000,
       lta: 60000, food: S.MEAL * 22 * 12, phone: 24000 })
   ];

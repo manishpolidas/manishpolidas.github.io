@@ -30,6 +30,9 @@
       o.basic = f.basic; o.hra = f.hra; o.epfEr = f.epfEr; o.epf = f.epf;
       o.salary = Math.max(0, o.ctc - o.epfEr - o.gratuity);
     } else o.salary = o.gross;
+    // LTA, meal card and phone inside CTC: the meal card and phone come off salary in both regimes, LTA in the old regime only
+    // (TB.pro.allow, the reading every pro page shares, pro-common.js)
+    o.al = TB.pro.allow ? TB.pro.allow(v) : { lta: 0, both: 0 };
     o.metro = v.city !== "other";
     o.parSenior = !!v.parSenior;
     o.oiEsopIn = !!v.oiEsopIn;
@@ -92,16 +95,18 @@
   function oneRegime(o, S, rg) {
     var tta = 0, hraEx = 0;
     var enps = Math.min(o.enps, (rg === "old" ? L.enpsOld : L.enpsNew) * o.basic);
-    var salary = Math.max(0, o.salary + S.salAdj - enps);
+    var salary = Math.max(0, o.salary + S.salAdj - enps - o.al.both);
     var letOut = S.rent > 0 || S.rentInt > 0 ? 0.7 * Math.max(0, S.rent - S.muni) - S.rentInt : 0;
     var home = Math.min(o.homeInt, L.home24b);
     var ded = 0, hp = letOut;
     if (rg === "old") {
       if (o.rent > 0 && o.hra > 0) hraEx = Math.max(0, Math.min(o.hra, o.rent - 0.1 * o.basic, (o.metro ? 0.5 : 0.4) * o.basic));
-      salary = Math.max(0, salary - hraEx);
+      salary = Math.max(0, salary - hraEx - o.al.lta);
       hp = letOut - home;
-      var c80 = Math.min(L.c80, o.epf + o.c80 + o.homePrin), d80 = Math.min(o.d80self, o.age >= 60 ? L.d80Senior : L.d80) + Math.min(o.d80par, o.parSenior ? L.d80Senior : L.d80);
-      ded = c80 + d80 + Math.min(o.nps1b, L.nps1b);
+      // own NPS: TB.tax.npsOwn, the rule every page shares (80CCD(1B) up to its limit, the rest under 80CCD(1) inside the 80C limit)
+      var sp = TB.tax.npsOwn(o.nps1b, L.enpsOld * o.basic, o.epf + o.c80 + o.homePrin);
+      var d80 = Math.min(o.d80self, o.age >= 60 ? L.d80Senior : L.d80) + Math.min(o.d80par, o.parSenior ? L.d80Senior : L.d80);
+      ded = sp.c80 + sp.b1 + d80;
       if (S.tta) tta = o.age >= 60 ? Math.min(L.ttb, S.sav + S.fd) : Math.min(L.tta, S.sav);
       ded += tta;
     }

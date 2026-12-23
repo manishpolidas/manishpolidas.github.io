@@ -38,6 +38,7 @@
     o.parSenior = !!v.parSenior; o.daughter = !!v.invDaughter; o.enpsOk = !!v.invEnpsOk; o.vpfOk = !!v.invVpfOk; o.healthOk = !!v.invHealthOk;
     o.regime = v.regime === "old" || v.regime === "new" ? v.regime : "best";
     o.c80used = Math.max(o.c80, o.invPpf + o.invElss + o.invFd + o.invSsy + o.invLife);
+    o.al = TB.pro.allow ? TB.pro.allow(v) : { lta: 0, both: 0 };   // LTA, meal card and phone inside CTC: the shared reading (pro-common.js)
     return o;
   }
 
@@ -50,7 +51,7 @@
   // The compute() input for this person in one regime, with extra claims a: enps (employer NPS), c80, nps (own NPS), d80s, d80p, extra (any deduction).
   function inpOf(o, reg, a) {
     a = a || {};
-    var sal = Math.max(0, o.ctc - o.epfEr - o.gratuity);
+    var sal = Math.max(0, o.ctc - o.epfEr - o.gratuity - o.al.both);
     if (reg === "new") {
       var en = Math.min(o.enps + (a.enps || 0), L.enpsNew * o.basic);
       return { regime: "new", year: START, age: o.age, salary: Math.max(0, sal - en) };
@@ -60,7 +61,7 @@
     var sp = npsSplit(o, a), c80 = sp.c80;
     var d80 = Math.min(o.d80self + (a.d80s || 0), o.age >= 60 ? L.d80Senior : L.d80) + Math.min(o.d80par + (a.d80p || 0), o.parSenior ? L.d80Senior : L.d80);
     var nps = sp.b1, intr = Math.min(o.homeInt, L.home24b);
-    return { regime: "old", year: START, age: o.age, salary: Math.max(0, sal - eo - hraEx), hp: intr > 0 ? -intr : 0, dedOld: c80 + d80 + nps + (a.extra || 0) };
+    return { regime: "old", year: START, age: o.age, salary: Math.max(0, sal - eo - hraEx - o.al.lta), hp: intr > 0 ? -intr : 0, dedOld: c80 + d80 + nps + (a.extra || 0) };
   }
   var taxOf = function (o, reg, a) { return TB.tax.compute(inpOf(o, reg, a)); };
   var rooms = function (o, reg) {

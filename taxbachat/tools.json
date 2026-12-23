@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 196,
+ "count": 197,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -884,6 +884,37 @@
     "fee": "4"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "freelancer-rate-calculator",
+   "name": "Freelancer rate calculator",
+   "group": "business",
+   "blurb": "From the take-home you want to the fee to charge an hour, a day and a month, after costs and income tax.",
+   "url": "https://manishpolidas.github.io/taxbachat/freelancer-rate-calculator/",
+   "keywords": [
+    "freelance rate",
+    "hourly rate",
+    "day rate",
+    "consultant fee",
+    "how much to charge",
+    "freelancer pricing",
+    "44ada",
+    "take-home",
+    "billable hours",
+    "gst on fees",
+    "rate card"
+   ],
+   "example": {
+    "want": "2500000",
+    "cost": "200000",
+    "days": "200",
+    "hrs": "6",
+    "route": "pres",
+    "regime": "best",
+    "tdsr": "10",
+    "gst": "no"
+   },
+   "empty": "Enter the take-home you want for a year to see the fee to charge."
   },
   {
    "slug": "gst-registration-checker",

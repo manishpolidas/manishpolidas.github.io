@@ -1,0 +1,6 @@
+{
+ "my-list/": "Your list: an app page drawn in the browser from what you saved; the break data is in its JSON, not its text",
+ "quiz/": "Tax quiz: the questions, answers and reasons are in the page's JSON and shown one at a time by the browser",
+ "topics/": "Hub of links to every topic page; the link names are its content",
+ "states/uttarakhand/": "Only verified state facts are shown (tests/states_audit.py); Uttarakhand has no professional tax and no other sourced row yet, and state sites cannot be reached to source one"
+}

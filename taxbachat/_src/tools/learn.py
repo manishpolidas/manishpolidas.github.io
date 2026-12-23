@@ -1047,10 +1047,9 @@ def tips_page(ui):
     d_sorted = _sorted_diary()
     items_js, by_month = [], {}
     for i, d in enumerate(d_sorted):
-        iso, kind, who, title, what, link, src = d
-        r = _resolve(ui, link)
+        iso, kind, who = d[:3]
         iid = _item_id(i, d)
-        items_js.append(dict(id=iid, iso=iso, kind=kind, who=who, title=title, what=what, href=r[0] if r else "", src=src[1]))
+        items_js.append(dict(id=iid, iso=iso, kind=kind, who=who))  # title and text: learn-tips.js reads the <li>
         by_month.setdefault(iso[:7], []).append((iid, d))
     mon_html = []
     for ym, group in by_month.items():

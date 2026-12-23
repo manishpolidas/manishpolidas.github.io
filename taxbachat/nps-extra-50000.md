@@ -15,7 +15,7 @@ Up to ₹50,000 a year that you put into your own NPS Tier I account comes off y
 
 1. **Open an NPS account**: Online through eNPS or at a bank, with PAN and Aadhaar.
 2. **Put in ₹50,000 by 31 March**: Into Tier I, the locked-in retirement account. Tier II doesn’t count.
-3. **Claim it with your employer or in your return**: It is separate from 80C, so even when 80C is full this still cuts your tax.
+3. **Claim it with your employer or in your return**: It is separate from 80C (now section 123), so even when 80C is full this still cuts your tax.
 
 ## What you need
 

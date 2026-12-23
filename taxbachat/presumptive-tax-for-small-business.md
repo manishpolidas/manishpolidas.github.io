@@ -17,7 +17,7 @@ Under section 44AD (now section 58), a resident individual, HUF or partnership f
 1. **Check you qualify**: Resident individuals, HUFs and partnership firms (not LLPs) running a business. Listed professions, commission, brokerage and agency income are left out.
 2. **Check your turnover**: Up to ₹3 crore if no more than 5% of receipts came in cash, otherwise up to ₹2 crore.
 3. **Declare 6% or 8% as profit**: 6% of turnover received by bank, UPI or card during the year or by the return’s due date, and 8% of the rest. Show more if you really earned more.
-4. **Pay advance tax by 15 March and file**: One advance tax payment by 15 March covers the year. File by 31 August 2027, as no audit is needed, in ITR-4, if you are resident (not RNOR), your total income is up to ₹50 lakh and none of these apply: you are a company director, held unlisted shares, have foreign assets or income, short-term capital gains (or 112A gains above ₹1.25 lakh), more than two house properties, farming income over ₹5,000, a loss to carry forward, deferred ESOP tax, or special-rate income; otherwise ITR-3.
+4. **Pay advance tax by 15 March and file**: One advance tax payment by 15 March covers the year. File by 31 August 2027, as no audit is needed, in ITR-4, if you are resident (not RNOR), your total income is up to ₹50 lakh and none of these apply: you are a company director, held unlisted shares, have foreign assets or income, short-term capital gains (or long-term gains under section 198, old 112A, above ₹1.25 lakh), more than two house properties, farming income over ₹5,000, a loss to carry forward, deferred ESOP tax, or special-rate income; otherwise ITR-3.
 
 ## What you need
 

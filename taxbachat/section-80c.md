@@ -26,6 +26,6 @@ Section 80C is the best-known deduction in India: one ₹1.5 lakh limit shared b
 ## Watch out for
 
 - Old regime only: the new regime has no 80C.
-- ₹1.5 lakh is one limit for everything on the list, your own NPS contributions under 80CCD(1) and pension plans under 80CCC included.
+- ₹1.5 lakh is one limit for everything on the list, your own NPS contributions under 80CCD(1) (now section 124) and pension plans under 80CCC included.
 
 Page: https://manishpolidas.github.io/taxbachat/section-80c/. Tax year 2026-27, updated 7 December 2026. Information, not advice.

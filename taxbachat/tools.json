@@ -4558,7 +4558,7 @@
    "slug": "deposit-interest-tax-calculator",
    "name": "Interest income tax and TDS planner",
    "group": "money",
-   "blurb": "Add up savings, FD, RD and post office interest across banks: TDS bank by bank, the 80TTA or 80TTB deduction, and tax still to pay.",
+   "blurb": "Add up savings, FD, RD and post office interest across banks: TDS bank by bank, the 80TTA or 80TTB deduction (now section 153), and tax still to pay.",
    "url": "https://manishpolidas.github.io/taxbachat/deposit-interest-tax-calculator/",
    "keywords": [
     "interest income",

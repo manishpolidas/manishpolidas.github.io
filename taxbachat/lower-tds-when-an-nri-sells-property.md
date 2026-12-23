@@ -13,7 +13,7 @@ When an NRI sells property in India, the buyer must deduct TDS, usually on the w
 
 ## How to do it
 
-1. **Work out the gain first**: With a CA, work out your capital gain and any exemption you’ll claim, such as a new house under section 54 or 54EC bonds.
+1. **Work out the gain first**: With a CA, work out your capital gain and any exemption you’ll claim, such as a new house under section 82 (old 54) or 54EC bonds (now section 85).
 2. **Apply before the sale**: Apply online in Form 128 (the old Form 13) for a lower or nil deduction certificate, with the sale agreement and proof of your cost.
 3. **Give it to the buyer**: The buyer then deducts only at the certified rate and deposits it against your PAN.
 4. **File your return**: Report the sale, claim any exemption, and get back any extra TDS as a refund.

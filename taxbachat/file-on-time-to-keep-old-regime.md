@@ -1,6 +1,6 @@
 # File on time to keep the old regime
 
-If you have no business income, you can pick the old regime only in a return filed by the due date, 31 July. File late and you are taxed in the new regime, losing HRA, 80C and the rest.
+If you have no business income, you can pick the old regime only in a return filed by the due date, 31 July. File late and you are taxed in the new regime, losing HRA, 80C (now section 123) and the rest.
 
 - Worth: Depends on your numbers.
 - Deadline: Claim it in your return for tax year 2026-27, due 31 July 2027 (31 August 2027 with business income and no audit, 31 October 2027 with an audit).
@@ -14,7 +14,7 @@ If you have no business income, you can pick the old regime only in a return fil
 ## How to do it
 
 1. **Put the date in your calendar**: 31 July 2027 for tax year 2026-27, if you have no business income.
-2. **Collect Form 130 and your proofs**: Employers issue Form 130 by mid-June. Gather rent receipts, 80C and 80D proofs and the home-loan certificate.
+2. **Collect Form 130 and your proofs**: Employers issue Form 130 by mid-June. Gather rent receipts, 80C and 80D proofs (sections 123 and 126 now) and the home-loan certificate.
 3. **File and verify within 30 days**: A return isn’t complete until you e-verify it, by Aadhaar OTP or net banking, within 30 days.
 
 ## What you need

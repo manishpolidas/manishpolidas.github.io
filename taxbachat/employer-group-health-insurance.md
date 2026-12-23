@@ -14,7 +14,7 @@ Health insurance your employer buys for you and your family is not added to your
 ## How to do it
 
 1. **See who the group policy covers**: Many employers include your spouse and children, and some add parents for a share of the premium.
-2. **Top up if the cover is thin**: A personal or top-up policy you pay for yourself gets 80D in the old regime.
+2. **Top up if the cover is thin**: A personal or top-up policy you pay for yourself gets 80D (now section 126) in the old regime.
 3. **Plan for when you leave**: Group cover ends with the job, so buy your own policy before you need it; waiting periods start afresh.
 
 ## What you need

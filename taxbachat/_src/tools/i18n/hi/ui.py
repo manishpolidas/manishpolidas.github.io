@@ -691,3 +691,12 @@ E.update({
         "Form 141: चालान-सह-स्टेटमेंट, व्यक्ति का किराया या संपत्ति ख़रीद, 194M भुगतान (अब धारा 393), क्रिप्टो",
 })
 # --- end R62 section numbers ---
+
+
+# ==== round 62: next-step labels added this round (add-only block) ====
+E.update({
+    "Old to new form numbers": "पुराने से नए फ़ॉर्म नंबर",
+    "Old to new section numbers": "पुराने से नए सेक्शन नंबर",
+    "Your return so far: CAGR and XIRR": "अब तक आपका रिटर्न: CAGR और XIRR",
+})
+# ==== end round 62 ====

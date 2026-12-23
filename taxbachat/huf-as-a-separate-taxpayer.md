@@ -1,6 +1,6 @@
 # An HUF as a taxpayer of its own
 
-A Hindu Undivided Family files its own return with its own slabs and, in the old regime, its own 80C and 80D, so income from family property or gifts to the HUF is taxed apart from yours.
+A Hindu Undivided Family files its own return with its own slabs and, in the old regime, its own 80C and 80D (now sections 123 and 126), so income from family property or gifts to the HUF is taxed apart from yours.
 
 - Worth: Depends on your numbers.
 - Deadline: None of its own. You claim it in your return for 2026-27, due 31 July 2027 for most salaried people.
@@ -25,7 +25,7 @@ A Hindu Undivided Family files its own return with its own slabs and, in the old
 
 ## Watch out for
 
-- An HUF can’t take the 87A rebate, so it pays tax above the basic exemption.
+- An HUF can’t take the 87A rebate (now section 156), so it pays tax above the basic exemption.
 - Income from your own property put into the HUF is still taxed as yours, and your salary can’t go through it.
 - An HUF ends only by partition among the members, which has rules of its own.
 

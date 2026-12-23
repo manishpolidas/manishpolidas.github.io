@@ -16,7 +16,7 @@ Under section 44AE (now section 58), anyone who owns no more than 10 goods vehic
 
 1. **Count your vehicles**: You must not own more than 10 goods carriages at any time in the year, counting any you are buying on hire purchase or instalments.
 2. **Work out the deemed profit**: Heavy goods vehicles (over 12,000 kg gross weight): ₹1,000 a tonne of gross vehicle weight for each month or part month owned. Others: ₹7,500 a month or part month.
-3. **Declare it in your return**: Show at least that profit and file by 31 August 2027 (no books or audit are needed) in ITR-4, if you are resident (not RNOR), your total income is up to ₹50 lakh and none of these apply: you are a company director, held unlisted shares, have foreign assets or income, short-term capital gains (or 112A gains above ₹1.25 lakh), more than two house properties, farming income over ₹5,000, a loss to carry forward, deferred ESOP tax, or special-rate income; otherwise ITR-3.
+3. **Declare it in your return**: Show at least that profit and file by 31 August 2027 (no books or audit are needed) in ITR-4, if you are resident (not RNOR), your total income is up to ₹50 lakh and none of these apply: you are a company director, held unlisted shares, have foreign assets or income, short-term capital gains (or long-term gains under section 198, old 112A, above ₹1.25 lakh), more than two house properties, farming income over ₹5,000, a loss to carry forward, deferred ESOP tax, or special-rate income; otherwise ITR-3.
 
 ## What you need
 

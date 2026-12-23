@@ -1,6 +1,6 @@
 # Claim what your employer missed, in your return
 
-Missed your employer’s proof deadline? HRA, 80C, 80D and home-loan interest left out of your TDS can still be claimed in your ITR in the old regime, and the extra tax comes back as a refund.
+Missed your employer’s proof deadline? HRA, 80C, 80D (now sections 123 and 126) and home-loan interest left out of your TDS can still be claimed in your ITR in the old regime, and the extra tax comes back as a refund.
 
 - Worth: Depends on your numbers.
 - Deadline: Claim it in your return for tax year 2026-27, due 31 July 2027 (31 August 2027 with business income and no audit, 31 October 2027 with an audit).

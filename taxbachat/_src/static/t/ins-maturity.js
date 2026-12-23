@@ -15,18 +15,19 @@
       var income = Math.max(0, pay - paid);
       var status = "exempt", reason = "", unknown = false, capGains = false, tested = [];
       if (kind === "dth") {
-        reason = "A payout on the death of the insured person is exempt in every case.";
+        reason = "A payout on the death of the insured person is exempt whatever the premium. The one exception is a keyman policy, which a business takes on the life of an employee or someone connected with it.";
       } else {
-        var pre2012 = issue < "2012-04-01";
-        var pct = (v.dis && issue >= "2013-04-01") ? 0.15 : 0.10;
-        if (pre2012) {
-          unknown = true;
-          reason = "The policy was issued before 1 April 2012. The premium limit for older policies is not checked on this page, so it cannot say whether this payout is exempt. Check your policy and your insurer.";
+        // Schedule II, Sl. No. 2 (Gazette pp. 498-499): no premium test for a policy issued before 1 April 2003; 20% from
+        // 1 April 2003 to 31 March 2012; 10% from 1 April 2012, or 15% for a special policy issued from 1 April 2013.
+        var pre2003 = issue < "2003-04-01", pre2012 = issue < "2012-04-01";
+        var pct = pre2012 ? 0.20 : (v.dis && issue >= "2013-04-01") ? 0.15 : 0.10;
+        if (pre2003) {
+          tested.push("no premium-to-sum-assured test for a policy issued before 1 April 2003");
         } else if (sa > 0 && prem > sa * pct) {
           status = "taxable";
-          reason = "The yearly premium " + M(prem) + " is above " + (pct * 100) + "% of the sum assured (" + M(Math.round(sa * pct)) + ").";
+          reason = "The yearly premium " + M(prem) + " is above " + Math.round(pct * 100) + "% of the sum assured (" + M(Math.round(sa * pct)) + ").";
         } else {
-          tested.push("premium within " + (pct * 100) + "% of the sum assured" + (sa > 0 ? "" : " (no sum assured entered, so not tested)"));
+          tested.push("premium within " + Math.round(pct * 100) + "% of the sum assured" + (sa > 0 ? "" : " (no sum assured entered, so not tested)"));
         }
         if (status === "exempt" && !unknown) {
           if (ulip && issue >= "2021-02-01") {

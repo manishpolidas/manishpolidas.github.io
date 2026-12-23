@@ -497,7 +497,8 @@ def _life(ui):
                   [("trad", "Endowment, money-back or other non-ULIP"), ("ulip", "Unit-linked (ULIP)")], pick="trad")
               + sel("era", "Policy issued",
                     [("old", "Before 1 April 2003"), ("e1", "1 April 2003 to 31 March 2012"),
-                     ("e2", "1 April 2012 to 31 January 2021"), ("e3", "1 February 2021 to 31 March 2023"),
+                     ("e2a", "1 April 2012 to 31 March 2013"), ("e2", "1 April 2013 to 31 January 2021"),
+                     ("e3", "1 February 2021 to 31 March 2023"),
                      ("e4", "1 April 2023 or later")], pick="e2")
               + fld("prem", "Yearly premium of this policy", "", "1,00,000")
               + fld("sa", "Sum assured of this policy", "Without bonus", "20,00,000")

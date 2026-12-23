@@ -64,7 +64,7 @@ def terms():
          ["t:tax-year-converter", "t:return-routes-2025-26|Your 2025-26 return options"], None),
         ("Belated return", "belated-return", ["late return", "139(4)", "late filing fee", "234F"],
          "A return filed after the due date, in the window the law allows for late returns, with a late fee "
-         "(₹1,000 if income is up to ₹5 lakh, ₹5,000 above that) and interest on any tax unpaid. File late and you "
+         "(₹1,000 if income is up to ₹5 lakh, ₹5,000 above that; none if you weren’t required to file) and interest on any tax unpaid. File late and you "
          "lose some choices, such as the old regime if you have no business income, and carrying forward most losses.",
          ["b:belated-return-2025-26", "t:late-filing-fee-calculator", "b:file-on-time-to-keep-old-regime"], None),
         ("Long-term capital gain (LTCG)", "ltcg", ["LTCG", "long term capital gain", "long-term capital asset", "112A"],

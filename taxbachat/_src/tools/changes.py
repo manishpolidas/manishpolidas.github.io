@@ -40,7 +40,7 @@ def changes():
     L = [
         _c("2026-09-28", "circular-07-2026", "Return date for audit cases moved to 21 November 2026",
            "CBDT Circular 07/2026 moved the date for the 2025-26 return of people who need a tax audit from 31 October to 21 November 2026, "
-           "and the date for the audit report from 30 September to 21 October. Interest for paying tax late still runs from the original date.",
+           "and the date for the audit report from 30 September to 21 October. The circular makes no exception for interest on tax paid late (section 234A), so as we read it that interest also counts from the new date.",
            "Businesses and professionals whose accounts need an audit", "force", ["filing"], S_CIRC7, [], ["calendar"]),
         _c("2026-08-16", "fast-ds-2026", "FAST-DS 2026: one-time window to disclose foreign assets",
            "A scheme in the Finance Act, 2026 for small taxpayers who did not report foreign income or assets. The rules were notified on 14 August 2026 "

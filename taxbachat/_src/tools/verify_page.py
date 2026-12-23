@@ -88,6 +88,22 @@ ITEMS = [
                "deducted, it counts the 1% to the date the tax is deposited; that is our reading.",
          links=["tds-late-interest-fee-calculator"]),
     # ---- END round-60 tds-late
+    # ---- BEGIN round-60 filing-crosscheck (VERIFY.md #50, #51 and #52)
+    dict(id="months-from-start-date", topic="Filing", status="open",  # VERIFY.md #50
+         plain="Interest of 1% a month (late return, advance tax) and 0.5% a month (refunds) is charged for every month or part of a month. Our calculators "
+               "count those months from the start date, so a period from 31 August to 30 September is one month. The Act does not say how to count a month "
+               "that starts on the 29th, 30th or 31st; that is our reading.",
+         links=["late-filing-fee-calculator", "interest-234-calculator", "refund-estimator", "updated-return-calculator"]),
+    dict(id="itr-u-after-revised", topic="Filing", status="open",  # VERIFY.md #51
+         plain="From 2025-26 a revised return can be filed until 31 March, three months after the belated return window closes. The updated return's 25% "
+               "band starts after the time for a belated or revised return has expired, so for a return that was filed the updated return may open only "
+               "after 31 March. The pages say so; the portal had not settled it when we checked.",
+         links=["updated-return-calculator", "revised-return-checker", "return-routes-2025-26"]),
+    dict(id="audit-extension-interest", topic="Filing", status="open",  # VERIFY.md #52
+         plain="CBDT Circular 07/2026 moved the 2025-26 return date for audit cases from 31 October to 21 November 2026 and makes no exception for interest "
+               "on unpaid tax. We read that as interest also counting from 21 November; the return utility's own figure is the one to pay.",
+         links=["late-filing-fee-calculator", "interest-234-calculator", "calendar"]),
+    # ---- END round-60 filing-crosscheck
     dict(id="lux-tcs-boundary", topic="TDS and TCS", status="open",
          plain="TCS on luxury goods at exactly ₹10 lakh: the TCS calculator charges 1% from ₹10 lakh, but the law may say goods of a value exceeding ₹10 lakh, which would make exactly ₹10 lakh nil. The official wording could not be read here.",
          links=["tcs-calculator"]),

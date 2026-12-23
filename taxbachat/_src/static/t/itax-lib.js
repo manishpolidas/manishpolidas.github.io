@@ -1,7 +1,8 @@
 /* Shared sums for the income tax, advance tax and interest calculators (income_tax.py).
    Dates are "YYYY-MM-DD" strings. Every function is pure.
 
-   TB.itax.months(from, to)    months or part of a month from one day to another, both included
+   TB.itax.months(from, to)    months or part of a month from one day to another, both included; the one counter
+                               the site uses (the late fee, refund and updated-return calculators call it too)
    TB.itax.down100(n)          an amount rounded down to a multiple of ₹100, as interest is worked on
    TB.itax.plan(year, single)  advance tax dates for a tax year: 15%, 45%, 75% and 100%, or 100% by 15 March
    TB.itax.i234a/i234b/i234c   interest for a late return, for advance tax under 90%, and for short instalments
@@ -27,6 +28,10 @@
   };
   // Months, or part of a month, in the period from `from` to `to`, both days included: 1 August to 31 August is
   // one month and 1 August to 1 September is two. A period that ends before it starts has none.
+  // The site's one counter (ret-core.js's TB.ret.months calls it too). Months are counted from the start date: a
+  // month that starts on day D ends on day D-1 of the next month, or on that month's last day if it is shorter, so
+  // 31 August to 30 September 2026 is one month and 1 October starts the second; 31 January to 28 February 2027 is one.
+  // VERIFY.md row 50: the site's reading of "a month or part of a month" for a period that starts on the 29th to 31st.
   X.months = function (from, to) {
     if (!X.ok(from) || !X.ok(to) || to < from) return 0;
     var a = P(from), b = P(to);

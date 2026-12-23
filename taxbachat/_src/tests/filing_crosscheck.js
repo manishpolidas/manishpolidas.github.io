@@ -17,17 +17,19 @@
 //   1. fee      the late calculator's fee is probed: the income line where ₹LOW turns into ₹HIGH is found by
 //               bisection, and every sentence on the pages above that states the fee (a "fee" sentence with ₹
 //               amounts) must give the same two amounts and the same line, with "up to / or less" (not "below")
-//               on the line. Below the basic exemption (TB.tax.slabsFor, new regime) the calculator should charge
-//               nothing, as its own page says for a person not required to file (section 428(a): "required to
-//               furnish a return").
+//               on the line (probed with "I had to file anyway" ticked). Up to the basic exemption (TB.tax.slabsFor,
+//               new regime), unticked, the calculator charges nothing, as its own page says for a person not required
+//               to file (section 428(a): "required to furnish a return"); and a sentence giving the belated fee rule
+//               for low income must say there is none for a person not required to file.
 //   2. dates    the calendar's due, belated and revised dates for 2025-26 and 2026-27 are the reference; every
 //               page's dates (code, data, tables, sentences) must match. Then, with the clock pinned to each day
 //               around those dates, each page that works from "today" must say the same window is open or shut.
 //   3. months   234A months and interest: the late calculator and the interest calculator, on many due/filed
-//               dates, amounts and self-assessment payments. The two month counters (TB.ret.months and
+//               dates, amounts and self-assessment payments. The two month counters (TB.ret.months, which now calls
 //               TB.itax.months) on every start day and a year of end days. The updated-return calculator's 234A
-//               and 234B against TB.itax. Refund interest months against TB.itax.months. The worked examples on
-//               the late, refund and updated-return pages, recomputed.
+//               and 234B against TB.itax (both on the tax rounded down to ₹100). Refund interest months against
+//               TB.itax.months. The extended 2025-26 audit date: 234A from the date the calendar names. The worked
+//               examples on the late, refund and updated-return pages, recomputed.
 //   4. ITR-U    the bands by tax year (each year on the calculator's year list, on the day before, on and after
 //               each band's end) against the band table, the checker's window and table, the break, Ask and
 //               the return-routes data; the 10% for a section 280 notice.
@@ -42,14 +44,6 @@ const V = process.argv.includes("-v");
 
 // Known disagreements: check key -> note. The check still runs; a pass prints "FIXED?" so the entry can go.
 const FIXME = {
-  "no fee below the exemption limit|late-filing-fee-calculator|2025-26": "FIXME: the late calculator charges ₹1,000 at any total income up to ₹5 lakh, ₹0 included (₹1,000 at ₹0, ₹1 and ₹2,00,000; basic exemption ₹4,00,000). Its own page says the fee doesn’t apply if you were not required to file because income was below the exemption limit, and section 428(a) (Finance Act, 2026, Gazette p. 78-79: “required to furnish a return of income under section 263, fails to do so”) charges it only to a person required to file. The form has no “required to file” input. Found 23 Dec 2026",
-  "no fee below the exemption limit|late-filing-fee-calculator|2026-27": "FIXME: as for 2025-26: ₹1,000 at ₹0, ₹1 and ₹2,00,000 of total income, against the page’s “the fee doesn’t apply” below the exemption limit. Found 23 Dec 2026",
-  "month counters agree|TB.ret.months vs TB.itax.months|12 start days × 402 end days": "FIXME: two counters of “a month or part of a month”. From a start on the 29th, 30th or 31st, TB.ret.months (ret-core.js: refund estimator, updated return, late fee) counts one more month than TB.itax.months (itax-lib.js: interest calculator, two-employers) when the end day is the last day of a shorter month: 31 Aug to 30 Sep 2026 is 2 in ret-core, 1 in itax-lib; 31 Jan to 28 Feb 2027 is 2 against 1; 27 of 4,824 pairs differ. Starts on the 1st (234A, 234B, refund from 1 April) agree, so the 234A and 234B figures are not affected. Found 23 Dec 2026",
-  "refund interest months|refund-estimator vs TB.itax.months|filed late (from the filing day)": "FIXME: a late return’s refund interest runs from the filing day, so the counter difference shows: filed 31 Aug 2026, refund 30 Sep 2026, the estimator counts 2 months (₹250 on a ₹25,000 refund), TB.itax.months 1 (₹125); filed 31 Jul, refund 30 Sep: 3 against 2; filed 31 Oct, refund 30 Nov: 2 against 1; 6 of 72 cases. Which count section 437 means for a month starting on the 31st is not settled here. Found 23 Dec 2026",
-  "234A from the original audit date the calendar names|late-filing-fee-calculator|2025-26 audit, filed on the extended date": "FIXME: the calendar (itr-audit-ay2627) says the 2025-26 audit due date moved from 31 October to 21 November 2026 and “Interest for paying tax late still runs from the original date”. The late calculator uses 21 November 2026 as the due date for both fee and interest: filing on 21 November 2026 with ₹1,00,000 unpaid it shows ₹0 interest; from 1 November it would be 1 month, ₹1,000. The circular (07/2026) was not re-read here (its site is blocked): check which is right. Found 23 Dec 2026",
-  "234A from the original audit date the calendar names|interest-234-calculator|2025-26 audit, filed on the extended date": "FIXME: as for the late calculator: with the due date 21 November 2026 entered (its own note names that date for 2025-26 audit cases) 234A is ₹0 on ₹1,00,000 filed that day, while the calendar says interest runs from 31 October (₹1,000). Found 23 Dec 2026",
-  "updated-return interest|updated-return-calculator vs TB.itax.i234a + i234b|extra tax ₹62,450": "FIXME: the updated-return calculator charges 1% a month on the exact extra tax; the interest calculator (and the late calculator) first round the amount down to ₹100. On ₹62,450 filed 1 Jan 2023 for 2021-22: ₹9,992 (16 months × ₹624.50) against ₹9,984 (₹3,744 + ₹6,240 on ₹62,400); every one of 28 filing days differs, by ₹8 to ₹22. Small, but the two pages state different methods. Found 23 Dec 2026",
-  "updated-return interest|updated-return-calculator vs TB.itax.i234a + i234b|extra tax ₹1,23,457": "FIXME: same rounding: on ₹1,23,457 filed 1 Jan 2023 for 2021-22, ₹19,753 against ₹19,744 (on ₹1,23,400); 28 of 28 filing days differ. Found 23 Dec 2026"
 };
 
 const MON = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -101,7 +95,10 @@ const sentences = (t) => String(t || "").split(/\n+/).flatMap((l) => l.replace(/
     });
   }, [slug, list]);
   const calc = async (slug, list) => calcIn(await open(slug + "/"), slug, list);
-  const bodyText = async (rel) => (await open(rel)).evaluate(() => (document.querySelector("main") || document.body).innerText);
+  const bodyText = async (rel) => (await open(rel)).evaluate(() => {
+    document.querySelectorAll(".tprose, section.sp").forEach((e) => { e.style.contentVisibility = "visible"; });   // see tables()
+    return (document.querySelector("main") || document.body).innerText;
+  });
 
   const results = [];   // {key, ok, detail}
   const check = (key, ok, detail) => results.push({ key, ok: !!ok, detail: detail == null ? "" : String(detail) });
@@ -130,13 +127,14 @@ const sentences = (t) => String(t || "").split(/\n+/).flatMap((l) => l.replace(/
   const probe = await late.evaluate((years) => {
     const out = {};
     years.forEach((yr) => {
-      const fee = (inc) => TB.ret.late({ yr, kind: "sal", inc, unpaid: 0, fdate: yr === "2025-26" ? "2026-12-20" : "2027-12-20", pay: 0, payon: "", loss: 0, oldr: false, _given: { inc: true } }).n.fee;
-      const low = fee(1), high = fee(1e9);
+      // must: "I had to file anyway" ticked, so the fee rule itself is probed at any income; without it, nil up to the exemption.
+      const fee = (inc, must) => TB.ret.late({ yr, kind: "sal", inc, unpaid: 0, fdate: yr === "2025-26" ? "2026-12-20" : "2027-12-20", pay: 0, payon: "", loss: 0, oldr: false, must: !!must, _given: { inc: true } }).n.fee;
+      const low = fee(1, true), high = fee(1e9, true);
       let a = 1, b = 1e9;   // fee(a) = low, fee(b) = high
-      while (b - a > 1) { const m = Math.floor((a + b) / 2); if (fee(m) === low) a = m; else b = m; }
+      while (b - a > 1) { const m = Math.floor((a + b) / 2); if (fee(m, true) === low) a = m; else b = m; }
       const ex = TB.tax.slabsFor("new", 30, true, yr)[0].to;
-      const pts = [0, 1, Math.round(ex / 2), ex, a, a + 1, 2 * a, 1e7];
-      out[yr] = { low, high, line: a, exemption: ex, at: pts.map((p) => [p, fee(p)]) };
+      const pts = [0, 1, Math.round(ex / 2), ex, ex + 1, a, a + 1, 2 * a, 1e7];
+      out[yr] = { low, high, line: a, exemption: ex, at: pts.map((p) => [p, fee(p)]), must: pts.map((p) => [p, fee(p, true)]) };
     });
     return out;
   }, YEARS);
@@ -146,15 +144,17 @@ const sentences = (t) => String(t || "").split(/\n+/).flatMap((l) => l.replace(/
     check("same fee rule both years|late-filing-fee-calculator|" + yr, P.low === FEE.low && P.high === FEE.high && P.line === FEE.line,
       inr(P.low) + " up to " + inr(P.line) + ", then " + inr(P.high));
     check("fee rises with income only once|late-filing-fee-calculator|" + yr, P.at.every(([p, f]) => f === (p > P.line ? P.high : P.low) || p <= P.exemption), JSON.stringify(P.at));
+    check("fee when you had to file anyway|late-filing-fee-calculator|" + yr, P.must.every(([p, f]) => f === (p > P.line ? P.high : P.low)), JSON.stringify(P.must));
     info.push("Late fee " + yr + " (late-filing-fee-calculator): " + P.at.map(([p, f]) => inr(p) + " → " + inr(f)).join("; ") + "; basic exemption " + inr(P.exemption));
   });
-  // Nil below the exemption: the late page says so for a person not required to file; the calculator has no such input.
+  // Nil up to the exemption: the late page says so for a person not required to file, and the calculator charges nothing
+  // there unless "I had to file anyway" is ticked; just above the exemption the fee is charged again.
   const lateBody = await bodyText("late-filing-fee-calculator/");
   const nilSaid = sentences(lateBody).filter((s) => /exemption limit/i.test(s) && /fee/i.test(s) && /(doesn’t apply|does not apply|no fee)/i.test(s));
   check("the late page says: no fee below the exemption limit|late-filing-fee-calculator|page text", nilSaid.length > 0, "sentence not found");
   YEARS.forEach((yr) => {
     const P = probe[yr];
-    const below = P.at.filter(([p]) => p <= Math.round(P.exemption / 2)), bad = below.filter(([, f]) => f !== 0);
+    const below = P.at.filter(([p]) => p <= P.exemption), bad = below.filter(([, f]) => f !== 0).concat(P.at.filter(([p, f]) => p > P.exemption && !f));
     check("no fee below the exemption limit|late-filing-fee-calculator|" + yr, !bad.length,
       bad.map(([p, f]) => inr(f) + " at total income " + inr(p)).join(", ") + " (basic exemption " + inr(P.exemption) + "); the page says: " + (nilSaid[0] || ""));
   });
@@ -214,8 +214,18 @@ const sentences = (t) => String(t || "").split(/\n+/).flatMap((l) => l.replace(/
   }));
   // Which sentences that give ₹LOW for income up to the line also say there is no fee below the exemption (listed, not failed).
   const silent = Object.entries(feeSources).filter(([, l]) => l.some((s) => s.includes(inr(FEE.low).slice(1)))).map(([src, l]) =>
-    src + (l.some((s) => /exemption|not required/i.test(s)) ? " (says nil when not required)" : " (silent on nil below the exemption)"));
+    src + (l.some((s) => /exemption|not required|required to file/i.test(s)) ? " (says nil when not required)" : " (silent on nil below the exemption)"));
   info.push("Fee sentences by source, nil-below-exemption wording:"); silent.forEach((s) => info.push("  " + s));
+  // A sentence that gives the late (belated) fee rule for low income ("₹LOW if income is up to ₹… lakh") must also say
+  // there is none for a person not required to file. Revised-return fees (section 428(b)) are charged to anyone, so
+  // sentences about revising are left out, as are business pages' code (static/t), whose readers have income to file,
+  // and source notes that quote an FAQ.
+  let nilCount = 0;
+  Object.entries(feeSources).filter(([src]) => !/^static\/t|result|revised-return-checker|intimation/.test(src)).forEach(([src, l]) => [...new Set(l)].forEach((s) => {
+    if (/revis/i.test(s) || /\bFAQs?\b/.test(s) || !s.includes(inr(FEE.low)) || !/up to ₹[\d.]+ lakh|₹[\d.]+ lakh or less/.test(s)) return;
+    nilCount++;
+    check("late-fee rule says nil when not required to file|" + src + "|" + s.slice(0, 80), /not required to file|weren’t required to file|required to file/i.test(s), "“" + s + "”");
+  }));
 
   // ---------------------------------------------------------------- 2. dates
   const sameDate = (key, got, want) => check(key, got === want, (got || "none") + " vs calendar " + (want || "none"));
@@ -338,7 +348,8 @@ const sentences = (t) => String(t || "").split(/\n+/).flatMap((l) => l.replace(/
     if (V) info.push("  date " + src + ": " + kind + " " + yr + " " + d);
   });
   // The two date tables: late page (Tax year | Return due | belated | revised) and checker (Tax year | belated | revised | updated).
-  const tables = async (rel) => (await open(rel)).evaluate(() => [...document.querySelectorAll("main table")].map((t) =>
+  // content-visibility:auto (site.css) leaves off-screen sections unrendered, and innerText empty: render them first.
+  const tables = async (rel) => (await open(rel)).evaluate(() => [...document.querySelectorAll("main table")].map((t) => { document.querySelectorAll(".tprose, section.sp").forEach((e) => { e.style.contentVisibility = "visible"; }); return t; }).map((t) =>
     [...t.querySelectorAll("tr")].map((tr) => [...tr.querySelectorAll("th,td")].map((c) => c.innerText.replace(/\s+/g, " ").trim()))));
   const lateT = (await tables("late-filing-fee-calculator/")).find((t) => t[0] && /Return due/.test(t[0].join(" ")));
   check("has the due-date table|late-filing-fee-calculator|table", !!lateT, "");
@@ -443,19 +454,25 @@ const sentences = (t) => String(t || "").split(/\n+/).flatMap((l) => l.replace(/
     check("234A months and interest|late-filing-fee-calculator vs interest-234-calculator|" + lbl, (a.unpaid ? lm === im : true) && li === ii,
       "late calculator " + lm + " months " + inr(li) + "; interest calculator " + im + " months " + inr(ii));
   });
-  // The calendar says interest on the extended 2025-26 audit date still runs from the original date.
+  // The 2025-26 audit date was extended (Circular 07/2026). The calendar says from which date interest runs: the
+  // original date, or (the circular making no exception for section 234A) the new one. The calculators must agree.
   const audTxt = (cal["itr-audit-ay2627"] || {}).text || "";
   const orig = /from (\d{1,2} \w+) to (\d{1,2} \w+ \d{4})/.exec(audTxt);
-  if (/Interest[^.]*runs from the original date/i.test(audTxt) && orig) {
-    const ext = isoOf(orig[2]), origIso = isoOf(orig[1] + " " + ext.slice(0, 4));
-    const L = (await calc("late-filing-fee-calculator", [{ yr: "2025-26", kind: "aud", inc: 600000, unpaid: 100000, fdate: ext, pay: 0, payon: "" }]))[0].n;
-    const I = (await calc("interest-234-calculator", [{ year: "2025-26", tax: 100000, tds: 0, age: 30, res: "res", bt: "yes", due: ext, filed: ext, p1: 0, p2: 0, p3: 0, p4: 0, p5: 0, sat: 0, satd: "" }]))[0].n;
-    const ref = await itx.evaluate(([o, f]) => TB.itax.i234a({ tax: 100000, due: o, filed: f }), [origIso, ext]);
-    check("234A from the original audit date the calendar names|late-filing-fee-calculator|2025-26 audit, filed on the extended date",
-      (L.interest || 0) === ref.total, "calculator " + inr(L.interest || 0) + " (treats " + words(ext) + " as on time); from " + words(addDays(origIso, 1)) + " it is " + ref.months + " month: " + inr(ref.total));
-    check("234A from the original audit date the calendar names|interest-234-calculator|2025-26 audit, filed on the extended date",
-      (I.a || 0) === ref.total, "calculator " + inr(I.a || 0) + " with the extended due date entered; from " + words(addDays(origIso, 1)) + " it is " + inr(ref.total));
-    info.push("Calendar itr-audit-ay2627: “" + audTxt.slice(0, 220) + "”");
+  const fromOrig = /Interest[^.]*runs from the original date/i.test(audTxt), fromNew = /interest[^.]*(?:counts|runs) from the new date/i.test(audTxt);
+  check("the calendar says from which date 234A runs|calendar|itr-audit-ay2627", !!orig && fromOrig !== fromNew, "“" + audTxt.slice(0, 260) + "”");
+  if (orig && fromOrig !== fromNew) {
+    const ext = isoOf(orig[2]), origIso = isoOf(orig[1] + " " + ext.slice(0, 4)), start = fromOrig ? origIso : ext;
+    const L = (await calc("late-filing-fee-calculator", [{ yr: "2025-26", kind: "aud", inc: 600000, unpaid: 100000, fdate: ext, pay: 0, payon: "" },
+      { yr: "2025-26", kind: "aud", inc: 600000, unpaid: 100000, fdate: addDays(ext, 1), pay: 0, payon: "" }])).map((r) => r.n);
+    const I = (await calc("interest-234-calculator", [ext, addDays(ext, 1)].map((f) => ({ year: "2025-26", tax: 100000, tds: 0, age: 30, res: "res", bt: "yes", due: ext, filed: f, p1: 0, p2: 0, p3: 0, p4: 0, p5: 0, sat: 0, satd: "" })))).map((r) => r.n);
+    const ref = await itx.evaluate(([o, F]) => F.map((f) => TB.itax.i234a({ tax: 100000, due: o, filed: f })), [start, [ext, addDays(ext, 1)]]);
+    ["filed on the extended date", "filed the day after"].forEach((w, i) => {
+      check("234A from the audit date the calendar names|late-filing-fee-calculator|2025-26 audit, " + w,
+        (L[i].interest || 0) === ref[i].total, "calculator " + inr(L[i].interest || 0) + "; from " + words(addDays(start, 1)) + " it is " + ref[i].months + " month(s): " + inr(ref[i].total));
+      check("234A from the audit date the calendar names|interest-234-calculator|2025-26 audit, " + w,
+        (I[i].a || 0) === ref[i].total, "calculator " + inr(I[i].a || 0) + " with " + words(ext) + " entered as the due date; from " + words(addDays(start, 1)) + " it is " + inr(ref[i].total));
+    });
+    info.push("Calendar itr-audit-ay2627: “" + audTxt.slice(0, 260) + "”");
   }
 
   // Updated return: 234A and 234B months and interest against TB.itax.

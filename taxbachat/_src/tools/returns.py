@@ -95,7 +95,7 @@ def tools(ui):
             "<a href=\"#reissue\">Refund Reissue steps</a>."]) + "</section>"),
         ids={"Check your refund status": "status", "Refund failed? Steps": "reissue"},
         form=refund_form,
-        script="t/ret-refund.js", scripts=["t/ret-core.js"],
+        script="t/ret-refund.js", scripts=["t/itax-lib.js", "t/ret-core.js"],
         css=css,
         empty="Enter your tax and what has been paid to see the refund.",
         example={"yr": "2025-26", "tax": "85000", "tds": "110000", "filed": "on", "rdate": "2026-10-01"},
@@ -173,6 +173,8 @@ def tools(ui):
                     "Salary, interest or gains: 31 July. Business without audit: 31 August. Business with audit: 31 October")
               + fld("inc", "Your total income for the year", "After deductions. It decides whether the fee is ₹1,000 or "
                     "₹5,000", "12,00,000")
+              + chk("must", "I had to file anyway", "Tick if your income was below the exemption but a loss to carry forward, "
+                    "an asset abroad, or deposits, bills, travel or TDS above the reported limits made the return compulsory")
               + fld("unpaid", "Tax still unpaid at the due date", "Your tax less TDS and advance tax. Nil if those "
                     "covered it all", "40,000")
               + date("fdate", "Date you will file", "Blank is today"))
@@ -199,18 +201,24 @@ def tools(ui):
         lede="File after the due date and you pay a fee of ₹1,000 or ₹5,000, plus 1% a month on any tax still unpaid. "
              "See what it costs on your date, what waiting longer adds, and what else a late return gives up.",
         form=late_form,
-        script="t/ret-late.js", scripts=["t/ret-core.js"],
+        script="t/ret-late.js", scripts=["t/itax-lib.js", "t/ret-core.js"],
         css=css,
         empty="Enter your total income to see the cost of filing late.",
         example={"yr": "2025-26", "kind": "sal", "inc": "1200000", "unpaid": "40000", "fdate": "2026-12-20"},
-        assume="Interest is on the tax left after TDS and advance tax, for each month or part of a month from the day after "
-               "the due date. The fee is on total income. The audit due date for 2025-26 is the extended 21 November 2026.",
+        assume="Interest is on the tax left after TDS and advance tax, rounded down to ₹100, for each month or part of a "
+               "month counted from the day after the due date. The fee is on total income, and nil when that income is "
+               "not above the basic exemption of the new regime and you didn’t tick “I had to file anyway” (the "
+               "requirement to file is tested on income before deductions such as 80C). The audit due date for 2025-26 "
+               "is the extended 21 November 2026, for interest too: Circular 07/2026 makes no exception for it (our reading).",
         related=["belated-return-2025-26", "file-on-time-to-keep-old-regime", "carry-forward-losses", "revised-return-2025-26"],
         sections=[
             ("What filing late costs", steps([
                 ("The late fee", "₹1,000 if your total income is ₹5 lakh or less, ₹5,000 if it is more. Section 428(a) of "
-                 "the Income-tax Act, 2025 (section 234F of the 1961 Act). If you were not required to file because your "
-                 "income was below the exemption limit, the fee doesn’t apply."),
+                 "the Income-tax Act, 2025 (section 234F of the 1961 Act). The fee is charged to a person “required to "
+                 "furnish a return of income”, so if you were not required to file because your income was below the "
+                 "exemption limit, the fee doesn’t apply, and the calculator shows ₹0. A loss to carry forward, an asset "
+                 "abroad, or deposits, bills, travel or TDS above the reported limits can make the return compulsory even "
+                 f"then: tick “I had to file anyway”, and see the {tool('must-i-file-itr-checker', 'must I file checker')}."),
                 ("Interest on unpaid tax", "1% a month or part of a month on the tax not paid by the due date, from the "
                  "day after the due date to the day you file: section 423, once section 234A. Tax paid before you file "
                  "(self-assessment tax) stops the interest on that part from the day you pay it."),
@@ -233,7 +241,8 @@ def tools(ui):
              "is already counted. A day later it is 31 December, and after that no belated return is possible.</p>"),
             ("Questions", faq([
                 ("Is there a fee if I have no tax to pay?", "The fee is for filing late, whether or not you owe tax. If your "
-                 "income is below the exemption limit and you weren’t required to file, there is no fee."),
+                 "income is below the exemption limit and you weren’t required to file, there is no fee. Other reasons can "
+                 f"make filing compulsory below the limit: see the {tool('must-i-file-itr-checker', 'must I file checker')}."),
                 ("I have a refund. Do I still pay the fee?", "Yes, ₹1,000 or ₹5,000. The refund will carry interest only "
                  f"from the day you file. See the {tool('refund-estimator', 'refund estimator')}."),
                 ("Can I still claim deductions in a late return?", "Yes, most deductions such as 80C and 80D work in a late "
@@ -269,7 +278,7 @@ def tools(ui):
                  "Optional"))
     tiers_tbl = table(
         ["File within", "Extra tax on tax plus interest", "For 2021-22 that is"],
-        [["After the belated return window, up to 12 months after the year following the tax year", "25%", "to 31 March 2024"],
+        [["After the belated or revised return window, up to 12 months after the year following the tax year", "25%", "to 31 March 2024"],
          ["Next 12 months", "50%", "to 31 March 2025"], ["Next 12 months", "60%", "to 31 March 2026"],
          ["Last 12 months", "70%", "to 31 March 2027"]])
     updated = dict(
@@ -285,13 +294,15 @@ def tools(ui):
              "follows the tax year. You pay the tax, interest, and an extra 25%, 50%, 60% or 70% of both. See the total, "
              "and compare it with what the department can charge if it finds the income first.",
         form=upd_form,
-        script="t/ret-updated.js", scripts=["t/ret-core.js"],
+        script="t/ret-updated.js", scripts=["t/itax-lib.js", "t/ret-core.js"],
         css=css, layout="stack",
         empty="Enter the income you left out to see the cost.",
         example={"yr": "2023-24", "regime": "new", "base": "1500000", "extra": "200000", "when": "2026-12-09"},
-        assume="Interest is 1% a month under sections 234A (from the day after the original due date) and 234B (from 1 April of "
-               "the assessment year) on the extra tax, to the day you file. Section 234C is left out. The portal works "
-               "out the exact figure.",
+        assume="Interest is 1% a month or part of a month under sections 234A (from the day after the original due date) and "
+               "234B (from 1 April of the assessment year) on the extra tax rounded down to ₹100 (rule 269(c) of the "
+               "Income-tax Rules, 2026, as on the interest calculator), to the day you file. Section 234C is left out. The "
+               "portal works out the exact figure. If you filed a return for 2025-26 or later, the updated return may "
+               "open only after the revised window closes (see the note under the table).",
         related=["updated-return", "belated-return-2025-26", "revised-return-2025-26", "reply-to-a-mismatch-notice"],
         sections=[
             ("How an updated return works", steps([
@@ -304,7 +315,14 @@ def tools(ui):
                 ("After a reassessment notice", "Since the Finance Act, 2026, an updated return can be filed in reply to a "
                  "section 280 notice (148 in the 1961 Act) within the time in the notice, with a further 10%. It does not end "
                  "the reassessment.")])),
-            ("The extra tax by year", tiers_tbl),
+            ("The extra tax by year", tiers_tbl
+             + "<p>The 25% band starts “after the expiry of the time available under section 263(4) or (5)” (section "
+               "267(5)(a) of the Act as substituted by the Finance Act, 2026; section 140B(3) of the 1961 Act for 2025-26). "
+               "From 2025-26 a revised return can be filed until 31 March after the year following the tax year (31 March "
+               "2027 for 2025-26), three months after the belated window closes on 31 December. If you didn’t file, the "
+               "updated return opens after 31 December. If you did file, it may open only after the revised window: "
+               "this is not settled here, and the portal had not yet released the 2025-26 updated return utility when we "
+               "last checked, in December 2026. Revising costs no extra tax, so use the revised return while it is open.</p>"),
             ("When you can’t file one", bullets([
                 "It would be a return of loss, lower your tax or raise a refund. (Since the Finance Act, 2026, one that "
                 "only reduces a loss you claimed in an on-time return of loss is allowed.)",
@@ -359,8 +377,8 @@ def tools(ui):
     )
     rev_tbl = table(
         ["Tax year", "Belated return", "Revised return", "Updated return"],
-        [["2025-26", "31 December 2026", "31 March 2027 (fee after 31 December 2026)", "After 31 December 2026, to 31 March 2031"],
-         ["2026-27", "31 December 2027", "31 March 2028 (fee after 31 December 2027)", "After 31 December 2027, to 31 March 2032"],
+        [["2025-26", "31 December 2026", "31 March 2027 (fee after 31 December 2026)", "After 31 December 2026, to 31 March 2031 (see the note below)"],
+         ["2026-27", "31 December 2027", "31 March 2028 (fee after 31 December 2027)", "After 31 December 2027, to 31 March 2032 (see the note below)"],
          ["2024-25", "Closed", "Closed", "To 31 March 2030"],
          ["2023-24", "Closed", "Closed", "To 31 March 2029"],
          ["2022-23", "Closed", "Closed", "To 31 March 2028"],
@@ -391,6 +409,11 @@ def tools(ui):
              + "<p>A revised return after nine months from the end of the tax year (31 December) carries a fee of ₹1,000 "
                "if total income is ₹5 lakh or less and ₹5,000 above that: section 428(b) of the Act, and section 234I of "
                "the 1961 Act for 2025-26. A revised return is also barred once the assessment is complete.</p>"
+             "<p>The updated return’s first band (25%) starts “after the expiry of the time available under section 263(4) "
+               "or (5)” (section 267(5)(a) of the Act; section 140B(3) of the 1961 Act for 2025-26). From 2025-26 the "
+               "revised window runs three months past the belated one, so if you filed a return, the updated return may "
+               "open only after the revised window closes. This is not settled here: check the e-filing portal. While "
+               "the revised window is open, revising costs no extra tax.</p>"
              f"<p>For 2025-26, see every route still open on a date: {tool('return-routes-2025-26', 'your 2025-26 options today')}.</p>"),
             ("Which route fixes what", table(
                 ["Route", "Use it when"],

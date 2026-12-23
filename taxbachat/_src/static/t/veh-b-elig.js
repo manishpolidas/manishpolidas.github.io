@@ -20,8 +20,8 @@
       var ltv = v._given.ltv ? v.ltv : d.ltv;
       if (!(ltv > 0) || ltv > 100) return { empty: true, emptySub: "Enter the share of the price your lender funds, from 1 to 100 per cent." };
       var dp = v.dp || 0, ex = v.emis || 0;
-      var room = (inc * foir) / 100, maxEmi = Math.max(0, room - ex);
-      var maxLoan = V.pv(maxEmi, rate, n);
+      var fo = L.foir({ inc: inc, foir: foir, emis: ex, pct: rate, n: n });   // shared with home-loan-eligibility-calculator
+      var room = fo.room, maxEmi = fo.maxEmi, maxLoan = fo.maxLoan;
       var p1 = maxLoan + dp, p2 = maxLoan / (ltv / 100), maxPrice = Math.max(p1, p2);
       var needDp = maxPrice - maxLoan;
 

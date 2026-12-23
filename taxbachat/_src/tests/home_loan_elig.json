@@ -1,0 +1,507 @@
+{
+ "page": "home-loan-eligibility-calculator/",
+ "fn": "home-loan-eligibility-calculator",
+ "cases": [
+  {
+   "name": "Nothing typed: no result yet",
+   "in": {},
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Income zero: asks for income",
+   "in": {
+    "inc": 0,
+    "emis": 10000,
+    "foir": 50,
+    "rate": 8.5,
+    "ten": 20,
+    "dp": 1500000,
+    "ltv": 80
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~net monthly income"
+   }
+  },
+  {
+   "name": "Income blank, co-applicant 1,00,000: counts the co-applicant's income alone",
+   "in": {
+    "inc": "",
+    "emis": 10000,
+    "foir": 50,
+    "rate": 8.5,
+    "ten": 20,
+    "dp": 1500000,
+    "ltv": 80,
+    "co": 100000
+   },
+   "expect": {
+    "n.income": 100000,
+    "n.maxEmi": 40000
+   }
+  },
+  {
+   "name": "Example, FOIR binds: room 50% × 1,00,000 = 50,000; − 10,000 = 40,000; loan = 40,000 × (1 − 1.0070833^−240) ÷ 0.0070833 = 46,09,233.59; LTV loan 15L × 80 ÷ 20 = 60L; loan 46,09,234, price 61,09,234; EMI on it 40,000",
+   "in": {
+    "inc": 100000,
+    "emis": 10000,
+    "foir": 50,
+    "rate": 8.5,
+    "ten": 20,
+    "dp": 1500000,
+    "ltv": 80
+   },
+   "expect": {
+    "n.room": 50000,
+    "n.maxEmi": 40000,
+    "n.foirLoan": 4609234,
+    "n.ltvLoan": 6000000,
+    "n.maxLoan": 4609234,
+    "n.maxPrice": 6109234,
+    "n.emi": 40000,
+    "n.binding": 1,
+    "n.months": 240,
+    "verdict": "~You could borrow"
+   }
+  },
+  {
+   "name": "LTV binds: own 10L at 80% → 10L × 80 ÷ 20 = 40L < 46,09,234; price 50L; EMI on 40L at 8.5% for 240 = 21,695.58 × 1.6 = 34,712.93",
+   "in": {
+    "inc": 100000,
+    "emis": 10000,
+    "foir": 50,
+    "rate": 8.5,
+    "ten": 20,
+    "dp": 1000000,
+    "ltv": 80
+   },
+   "expect": {
+    "n.ltvLoan": 4000000,
+    "n.maxLoan": 4000000,
+    "n.maxPrice": 5000000,
+    "n.emi": 34713,
+    "n.binding": 2,
+    "sub": "~own contribution"
+   }
+  },
+  {
+   "name": "Co-applicant: 60,000 + 40,000 = 1,00,000, same as the example",
+   "in": {
+    "inc": 60000,
+    "emis": 10000,
+    "foir": 50,
+    "rate": 8.5,
+    "ten": 20,
+    "dp": 1500000,
+    "ltv": 80,
+    "co": 40000
+   },
+   "expect": {
+    "n.income": 100000,
+    "n.maxEmi": 40000,
+    "n.maxLoan": 4609234
+   }
+  },
+  {
+   "name": "Tenure in months: 240 months = 20 years, same as the example",
+   "in": {
+    "inc": 100000,
+    "emis": 10000,
+    "foir": 50,
+    "rate": 8.5,
+    "ten": 240,
+    "dp": 1500000,
+    "ltv": 80,
+    "unit": "m"
+   },
+   "expect": {
+    "n.months": 240,
+    "n.maxLoan": 4609234
+   }
+  },
+  {
+   "name": "FOIR blank uses 50: same as the example",
+   "in": {
+    "inc": 100000,
+    "emis": 10000,
+    "foir": "",
+    "rate": 8.5,
+    "ten": 20,
+    "dp": 1500000,
+    "ltv": 80
+   },
+   "expect": {
+    "n.room": 50000,
+    "n.maxLoan": 4609234
+   }
+  },
+  {
+   "name": "FOIR 60: room 60,000 − 10,000 = 50,000; loan 50,000/40,000 × 46,09,233.59 = 57,61,542; LTV 60L, so FOIR still binds",
+   "in": {
+    "inc": 100000,
+    "emis": 10000,
+    "foir": 60,
+    "rate": 8.5,
+    "ten": 20,
+    "dp": 1500000,
+    "ltv": 80
+   },
+   "expect": {
+    "n.maxEmi": 50000,
+    "n.maxLoan": 5761542,
+    "n.binding": 1
+   }
+  },
+  {
+   "name": "FOIR 120: asks for 1 to 100",
+   "in": {
+    "inc": 100000,
+    "emis": 10000,
+    "foir": 120,
+    "rate": 8.5,
+    "ten": 20,
+    "dp": 1500000,
+    "ltv": 80
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~1 to 100"
+   }
+  },
+  {
+   "name": "FOIR 0 typed: asks for 1 to 100",
+   "in": {
+    "inc": 100000,
+    "emis": 10000,
+    "foir": 0,
+    "rate": 8.5,
+    "ten": 20,
+    "dp": 1500000,
+    "ltv": 80
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~1 to 100"
+   }
+  },
+  {
+   "name": "No room: EMIs 60,000 ≥ 50,000 room; EMI 0, loan 0, price = own money 15L",
+   "in": {
+    "inc": 100000,
+    "emis": 60000,
+    "foir": 50,
+    "rate": 8.5,
+    "ten": 20,
+    "dp": 1500000,
+    "ltv": 80
+   },
+   "expect": {
+    "n.maxEmi": 0,
+    "n.maxLoan": 0,
+    "n.maxPrice": 1500000,
+    "verdict": "~No room"
+   }
+  },
+  {
+   "name": "Own contribution blank: LTV loan 0, so no price; the income loan still shown",
+   "in": {
+    "inc": 100000,
+    "emis": 10000,
+    "foir": 50,
+    "rate": 8.5,
+    "ten": 20,
+    "dp": "",
+    "ltv": 80
+   },
+   "expect": {
+    "n.foirLoan": 4609234,
+    "n.ltvLoan": 0,
+    "n.maxLoan": 0,
+    "n.maxPrice": 0,
+    "verdict": "~Your income supports a loan of about"
+   }
+  },
+  {
+   "name": "Rate blank: asks for the rate",
+   "in": {
+    "inc": 100000,
+    "emis": 10000,
+    "foir": 50,
+    "rate": "",
+    "ten": 20,
+    "dp": 1500000,
+    "ltv": 80
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~interest rate"
+   }
+  },
+  {
+   "name": "Rate 0: loan = 40,000 × 240 = 96L; LTV 60L binds; EMI 60L ÷ 240 = 25,000",
+   "in": {
+    "inc": 100000,
+    "emis": 10000,
+    "foir": 50,
+    "rate": 0,
+    "ten": 20,
+    "dp": 1500000,
+    "ltv": 80
+   },
+   "expect": {
+    "n.foirLoan": 9600000,
+    "n.maxLoan": 6000000,
+    "n.emi": 25000,
+    "n.binding": 2
+   }
+  },
+  {
+   "name": "Rate 51: too high",
+   "in": {
+    "inc": 100000,
+    "emis": 10000,
+    "foir": 50,
+    "rate": 51,
+    "ten": 20,
+    "dp": 1500000,
+    "ltv": 80
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~too high"
+   }
+  },
+  {
+   "name": "Tenure blank or 0: asks for the tenure",
+   "in": {
+    "inc": 100000,
+    "emis": 10000,
+    "foir": 50,
+    "rate": 8.5,
+    "ten": 0,
+    "dp": 1500000,
+    "ltv": 80
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~tenure"
+   }
+  },
+  {
+   "name": "Tenure 40 years = 480 months: allowed",
+   "in": {
+    "inc": 100000,
+    "emis": 10000,
+    "foir": 50,
+    "rate": 8.5,
+    "ten": 40,
+    "dp": 1500000,
+    "ltv": 80
+   },
+   "expect": {
+    "n.months": 480
+   }
+  },
+  {
+   "name": "Tenure 41 years: over 480 months",
+   "in": {
+    "inc": 100000,
+    "emis": 10000,
+    "foir": 50,
+    "rate": 8.5,
+    "ten": 41,
+    "dp": 1500000,
+    "ltv": 80
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~40 years"
+   }
+  },
+  {
+   "name": "LTV 100: no limit from own money (shown as -1); loan = income loan 46,09,234; price + 15L",
+   "in": {
+    "inc": 100000,
+    "emis": 10000,
+    "foir": 50,
+    "rate": 8.5,
+    "ten": 20,
+    "dp": 1500000,
+    "ltv": 100
+   },
+   "expect": {
+    "n.ltvLoan": -1,
+    "n.maxLoan": 4609234,
+    "n.maxPrice": 6109234,
+    "n.binding": 1
+   }
+  },
+  {
+   "name": "LTV 0 typed: asks for 1 to 100",
+   "in": {
+    "inc": 100000,
+    "emis": 10000,
+    "foir": 50,
+    "rate": 8.5,
+    "ten": 20,
+    "dp": 1500000,
+    "ltv": 0
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~1 to 100"
+   }
+  },
+  {
+   "name": "LTV 101: asks for 1 to 100",
+   "in": {
+    "inc": 100000,
+    "emis": 10000,
+    "foir": 50,
+    "rate": 8.5,
+    "ten": 20,
+    "dp": 1500000,
+    "ltv": 101
+   },
+   "expect": {
+    "empty": true,
+    "emptySub": "~1 to 100"
+   }
+  },
+  {
+   "name": "RBI limits, own 10L: up to 30L at 90% → min(30L, 90L) = 30L; 30-75L at 80% → min(75L, 40L) = 40L; over 75L at 75% → 30L, not over 75L; so 40L at 80%",
+   "in": {
+    "inc": 100000,
+    "emis": 10000,
+    "foir": 50,
+    "rate": 8.5,
+    "ten": 20,
+    "dp": 1000000,
+    "ltv": ""
+   },
+   "expect": {
+    "n.ltvLoan": 4000000,
+    "n.ltv": 80,
+    "n.maxLoan": 4000000,
+    "n.maxPrice": 5000000,
+    "n.binding": 2
+   }
+  },
+  {
+   "name": "RBI limits, own 2L: 90% slab → min(30L, 18L) = 18L; 80% slab → 8L, not over 30L; loan 18L at 90%, price 20L",
+   "in": {
+    "inc": 100000,
+    "emis": 10000,
+    "foir": 50,
+    "rate": 8.5,
+    "ten": 20,
+    "dp": 200000,
+    "ltv": ""
+   },
+   "expect": {
+    "n.ltvLoan": 1800000,
+    "n.ltv": 90,
+    "n.maxLoan": 1800000,
+    "n.maxPrice": 2000000
+   }
+  },
+  {
+   "name": "RBI limits at ₹30 lakh exactly: own 7.5L → 90% slab min(30L, 67.5L) = 30L; 80% slab min(75L, 30L) = 30L, not above 30L; loan 30L at 90%, price 37.5L",
+   "in": {
+    "inc": 100000,
+    "emis": 10000,
+    "foir": 50,
+    "rate": 8.5,
+    "ten": 20,
+    "dp": 750000,
+    "ltv": ""
+   },
+   "expect": {
+    "n.ltvLoan": 3000000,
+    "n.ltv": 90,
+    "n.maxPrice": 3750000
+   }
+  },
+  {
+   "name": "RBI limits just above ₹30 lakh: own 7.6L → 80% slab 7.6L × 4 = 30.4L > 30L; loan 30.4L at 80%, price 38L",
+   "in": {
+    "inc": 100000,
+    "emis": 10000,
+    "foir": 50,
+    "rate": 8.5,
+    "ten": 20,
+    "dp": 760000,
+    "ltv": ""
+   },
+   "expect": {
+    "n.ltvLoan": 3040000,
+    "n.ltv": 80,
+    "n.maxPrice": 3800000
+   }
+  },
+  {
+   "name": "RBI limits at ₹75 lakh exactly: own 25L → 80% slab min(75L, 100L) = 75L; 75% slab 25L × 3 = 75L, not above 75L; income 2L → EMI 1L → 1,15,23,084, so LTV binds: loan 75L at 80%, price 1 crore",
+   "in": {
+    "inc": 200000,
+    "emis": 0,
+    "foir": 50,
+    "rate": 8.5,
+    "ten": 20,
+    "dp": 2500000,
+    "ltv": ""
+   },
+   "expect": {
+    "n.foirLoan": 11523084,
+    "n.ltvLoan": 7500000,
+    "n.ltv": 80,
+    "n.maxLoan": 7500000,
+    "n.maxPrice": 10000000,
+    "n.binding": 2
+   }
+  },
+  {
+   "name": "RBI limits just above ₹75 lakh: own 26L → 75% slab 26L × 3 = 78L > 75L; loan 78L at 75%, price 1.04 crore",
+   "in": {
+    "inc": 200000,
+    "emis": 0,
+    "foir": 50,
+    "rate": 8.5,
+    "ten": 20,
+    "dp": 2600000,
+    "ltv": ""
+   },
+   "expect": {
+    "n.ltvLoan": 7800000,
+    "n.ltv": 75,
+    "n.maxLoan": 7800000,
+    "n.maxPrice": 10400000
+   }
+  },
+  {
+   "name": "RBI limits, large: own 50L, income 3L → EMI 1.5L → loan 1.5L/40,000 × 46,09,233.59 = 1,72,84,626; LTV 50L × 3 = 1.5 crore at 75%: LTV binds, price 2 crore",
+   "in": {
+    "inc": 300000,
+    "emis": 0,
+    "foir": 50,
+    "rate": 8.5,
+    "ten": 20,
+    "dp": 5000000,
+    "ltv": ""
+   },
+   "expect": {
+    "n.foirLoan": 17284626,
+    "n.ltvLoan": 15000000,
+    "n.ltv": 75,
+    "n.maxLoan": 15000000,
+    "n.maxPrice": 20000000,
+    "n.binding": 2
+   }
+  },
+  {
+   "name": "Reconcile with emi-calculator: its EMI on this page's largest loan, same rate and tenure, is this page's EMI; equal to the largest EMI when FOIR binds, below it when LTV binds (years and months, RBI and typed LTV, rate 0)",
+   "eval": "(function(){var get=function(u){var x=new XMLHttpRequest();x.open('GET',u,false);x.send();if(x.status!==200)throw new Error(u+': '+x.status);return x.responseText;};\nvar doc=new DOMParser().parseFromString(get(TB.base+'emi-calculator/'),'text/html');\nvar src=[].map.call(doc.querySelectorAll('script[src]'),function(s){return s.getAttribute('src');}).filter(function(s){return /\\/t\\/loan-emi\\.js/.test(s);})[0];\nvar keep=TB.tool,got=null;TB.tool=function(c){got=c;};try{(0,eval)(get(src));}finally{TB.tool=keep;}\nvar run=function(form,calc,inp){var v=TB.T.read(form);Object.keys(inp).forEach(function(k){v[k]=inp[k];v._given[k]=inp[k]!==''&&inp[k]!=null;});return calc(v);};\nvar cases=[[{inc:100000,emis:10000,foir:50,rate:8.5,ten:20,unit:'y',dp:1500000,ltv:80},1],[{inc:150000,co:50000,emis:25000,foir:55,rate:9.15,ten:300,unit:'m',dp:4000000,ltv:''},1],\n [{inc:100000,emis:0,foir:50,rate:8.5,ten:20,unit:'y',dp:1000000,ltv:''},2],[{inc:80000,emis:0,foir:40,rate:0,ten:15,unit:'y',dp:3000000,ltv:90},1]];\nvar bad=[];cases.forEach(function(c,k){var me=run(document.getElementById('tf'),TB.calc['home-loan-eligibility-calculator'],c[0]); if(me.n.binding!==c[1])bad.push('case '+k+': binding '+me.n.binding+', wanted '+c[1]); var e=run(doc.getElementById('tf'),got.calc,{amt:me.n.maxLoan,rate:c[0].rate,ten:c[0].ten,unit:c[0].unit}); if(e.n.months!==me.n.months)bad.push('case '+k+': months '+e.n.months+' vs '+me.n.months); if(Math.abs(e.n.emi-me.n.emi)>1)bad.push('case '+k+': emi-calculator EMI '+e.n.emi+' vs '+me.n.emi); if(c[1]===1&&Math.abs(e.n.emi-me.n.maxEmi)>1)bad.push('case '+k+': FOIR binds but emi-calculator EMI '+e.n.emi+' is not the largest EMI '+me.n.maxEmi); if(c[1]===2&&!(e.n.emi<me.n.maxEmi))bad.push('case '+k+': LTV binds but EMI '+e.n.emi+' is not below the largest EMI '+me.n.maxEmi);});return bad.length?bad.join('; '):true;})()"
+  }
+ ]
+}

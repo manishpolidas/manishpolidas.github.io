@@ -1481,6 +1481,20 @@ Q("swp-tax", "invest", "How is a systematic withdrawal plan (SWP) from a mutual 
   kw="swp systematic withdrawal plan monthly income redemption fifo pension mutual fund", s=["itd"])
 # ---- END round-60 swp
 
+# ---- BEGIN round-61 home-loan-eligibility
+Q("home-loan-eligibility", "misc", "How much home loan can I get on my salary?",
+  "Lenders cap your EMIs at a share of net monthly income, often called FOIR (fixed obligations to income ratio), less the EMIs you "
+  "already pay; 50% is a typical assumption, but each lender sets its own. The loan is the one that EMI repays over your tenure. A "
+  "lender also funds only part of the price (loan-to-value): the RBI’s upper limits for housing loans to individuals are 90% up to "
+  "₹30 lakh, 80% above that up to ₹75 lakh and 75% above ₹75 lakh, and your own money covers the rest plus stamp duty and registration. "
+  "The smaller of the two limits sets the loan.",
+  tl=["home-loan-eligibility-calculator", "emi-calculator", "home-loan-tax-calculator", "rent-vs-buy-calculator"],
+  alt=["home loan eligibility", "how much home loan can i get", "housing loan eligibility", "home loan on 50000 salary",
+       "home loan kitna milega", "salary ke hisaab se home loan", "foir home loan", "loan to value home loan", "ltv ratio rbi",
+       "down payment for a house", "maximum home loan amount", "co applicant home loan eligibility"],
+  kw="home loan eligibility housing foir emi income ltv loan-to-value down payment own contribution co-applicant property price", s=["rbi"])
+# ---- END round-61 home-loan-eligibility
+
 
 def _curly(x):
     if isinstance(x, str):

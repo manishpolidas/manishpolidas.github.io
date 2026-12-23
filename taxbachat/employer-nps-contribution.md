@@ -14,7 +14,7 @@ What your employer puts into your NPS comes off your income up to 14% of basic p
 ## How to do it
 
 1. **Ask HR about corporate NPS**: Many employers let you move part of your CTC into an employer NPS contribution, swapping taxable pay for a deductible contribution.
-2. **Size it to 14% of basic pay and DA**: That is the most that is deductible in the new regime. In the old regime it is 10% for private-sector employers.
+2. **Size it to 14% of basic pay and DA**: That is the most that is deductible in the new regime, and it is separate from the ₹1.5 lakh under section 123 (old 80C). In the old regime it is 10% for private-sector employers.
 3. **Mind the ₹7.5 lakh ceiling**: Employer money into EPF, NPS and superannuation together above ₹7.5 lakh a year is taxed as a perk, with the returns on the excess.
 4. **Check your Form 16**: For 2025-26 the certificate is Form 16 (it is called Form 130 from tax year 2026-27). The contribution shows in your salary and again as a deduction, so the two cancel out.
 

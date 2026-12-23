@@ -1,6 +1,6 @@
 # Mahila Samman Savings Certificate
 
-The two-year deposit for women and girls, paying 7.5%, took new money only until 31 March 2025. Its interest was always taxable, and it never counted for 80C.
+The two-year deposit for women and girls, paying 7.5%, took new money only until 31 March 2025. Its interest was always taxable, and it never counted for 80C (now section 123).
 
 - Worth: Depends on your numbers.
 - Deadline: None of its own. You claim it in your return for 2026-27, due 31 July 2027 for most salaried people.

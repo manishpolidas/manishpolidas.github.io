@@ -87,6 +87,12 @@ def main():
         print(("PASS " if results[-1][1] else "FAIL ") + results[-1][0], flush=True)
     # --- end page_figures block ---
 
+    # --- add-only block (section_numbers, R62): an old 1961 Act section on a page comes with its 2025 number ---
+    for f in ["tests/section_numbers.py"]:
+        results.append(run(os.path.basename(f), [py, f], env))
+        print(("PASS " if results[-1][1] else "FAIL ") + results[-1][0], flush=True)
+    # --- end section_numbers block ---
+
     jobs = [("run.js", [node, "tests/run.js"])]
     for f in sorted(os.listdir(TESTS)):
         if not f.endswith(".js") or f in HELPERS or f == "run.js":
@@ -98,6 +104,10 @@ def main():
             cmd += ["--pages", "--open"] + (["--quick"] if a.fast else [])
         elif f == "slip_decoder_ocr.js" and a.fast:
             continue
+        # --- add-only block (golive_sweep): every page at 320/375/768px takes 6 to 18 min, so full runs only ---
+        elif f == "golive_sweep.js" and a.fast:
+            continue
+        # --- end golive_sweep block ---
         jobs.append((" ".join([f] + cmd[2:])[:40], cmd))
     with cf.ThreadPoolExecutor(4) as pool:
         for r in pool.map(lambda j: run(j[0], j[1], env), jobs):

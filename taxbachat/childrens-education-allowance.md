@@ -26,6 +26,6 @@
 ## Watch out for
 
 - Old regime only.
-- It doesn’t reduce the tuition fees you can claim under 80C.
+- It doesn’t reduce the tuition fees you can claim under 80C (now section 123).
 
 Page: https://manishpolidas.github.io/taxbachat/childrens-education-allowance/. Tax year 2026-27, updated 7 December 2026. Information, not advice.

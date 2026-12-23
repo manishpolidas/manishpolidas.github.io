@@ -16,7 +16,7 @@ def tools(ui):
            + seg("res", "Residence", [("res", "Resident"), ("nr", "Non-resident")],
                  "Not sure? The NRI status checker works it out")
            + seg("regime", "Regime", [("new", "New"), ("old", "Old")], p="regime")
-           + fld("inc", "Total income before deductions", "₹ a year: salary, interest, rent, gains and the rest, before 80C, 80D and the like", "0"))
+           + fld("inc", "Total income before deductions", "₹ a year: salary, interest, rent, gains and the rest, before 80C, 80D and the like (now sections 123 to 154)", "0"))
         + fs("Money moved in the year",
              fld("dsav", "Deposited in savings accounts", "₹, all your savings accounts together", "0")
              + fld("dcur", "Deposited in current accounts", "₹, all your current accounts together", "0")

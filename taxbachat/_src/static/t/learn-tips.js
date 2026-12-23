@@ -3,6 +3,15 @@
   var D = JSON.parse(document.getElementById("tb-data").textContent);
   var items = D.items, byId = {}, who = "all", showPast = false;
   items.forEach(function (x) { byId[x.id] = x; });
+  // An item's title and text are read from its list entry (not repeated in the page's JSON), as shown today.
+  function title(x) { var h = document.querySelector("#" + x.id + " h3"); return h ? h.textContent.trim() : ""; }
+  function what(x) {
+    var p = document.querySelector("#" + x.id + " p");
+    if (!p) return "";
+    p = p.cloneNode(true);
+    [].forEach.call(p.querySelectorAll(".learn-when"), function (w) { w.remove(); });
+    return p.textContent.replace(/\s+/g, " ").trim();
+  }
   var lis = [].slice.call(document.querySelectorAll(".learn-i"));
   var mos = [].slice.call(document.querySelectorAll(".learn-mo"));
   var $ = function (id) { return document.getElementById(id); };
@@ -68,8 +77,8 @@
     var stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
     var esc = function (s) { return String(s).replace(/[\\,;]/g, "\\$&").replace(/\n/g, "\\n"); };
     var L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//TaxBachat//Tax diary//EN", "BEGIN:VEVENT", "UID:" + x.id + "@taxbachat", "DTSTAMP:" + stamp,
-      "DTSTART;VALUE=DATE:" + d, "DTEND;VALUE=DATE:" + end, "SUMMARY:" + esc("TaxBachat: " + x.title),
-      "DESCRIPTION:" + esc(x.what + " " + TB.site + "/tips/#" + x.id), "URL:" + TB.site + "/tips/", "TRANSP:TRANSPARENT", "END:VEVENT", "END:VCALENDAR"];
+      "DTSTART;VALUE=DATE:" + d, "DTEND;VALUE=DATE:" + end, "SUMMARY:" + esc("TaxBachat: " + title(x)),
+      "DESCRIPTION:" + esc(what(x) + " " + TB.site + "/tips/#" + x.id), "URL:" + TB.site + "/tips/", "TRANSP:TRANSPARENT", "END:VEVENT", "END:VCALENDAR"];
     return L.map(TB.icsFold).join("\r\n") + "\r\n";
   }
   function save(text, name) {
@@ -82,7 +91,7 @@
   }
   // One item: a real deadline goes through TB.ics (reminders a week and a day before); a to-do gets a plain event.
   function addOne(x) {
-    if (x.kind === "due" || x.kind === "usual") TB.ics([{ iso: x.iso, slug: "tips", name: x.title, line: x.what }], "tax-diary-" + x.iso + ".ics");
+    if (x.kind === "due" || x.kind === "usual") TB.ics([{ iso: x.iso, slug: "tips", name: title(x), line: what(x) }], "tax-diary-" + x.iso + ".ics");
     else save(ics1(x), "tax-diary-" + x.iso + ".ics");
   }
   function addShown() {
@@ -99,7 +108,7 @@
       var nx = new Date(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6) + 1);
       var end = "" + nx.getFullYear() + String(nx.getMonth() + 1).padStart(2, "0") + String(nx.getDate()).padStart(2, "0");
       L.push("BEGIN:VEVENT", "UID:" + x.id + "@taxbachat", "DTSTAMP:" + stamp, "DTSTART;VALUE=DATE:" + d, "DTEND;VALUE=DATE:" + end,
-        "SUMMARY:" + esc("TaxBachat: " + x.title), "DESCRIPTION:" + esc(x.what + " " + TB.site + "/tips/#" + x.id), "URL:" + TB.site + "/tips/", "TRANSP:TRANSPARENT", "END:VEVENT");
+        "SUMMARY:" + esc("TaxBachat: " + title(x)), "DESCRIPTION:" + esc(what(x) + " " + TB.site + "/tips/#" + x.id), "URL:" + TB.site + "/tips/", "TRANSP:TRANSPARENT", "END:VEVENT");
     });
     L.push("END:VCALENDAR");
     save(L.map(TB.icsFold).join("\r\n") + "\r\n", "taxbachat-diary-shown.ics");

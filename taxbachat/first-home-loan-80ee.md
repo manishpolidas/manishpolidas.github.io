@@ -24,7 +24,7 @@ Only for loans sanctioned in 2016-17; new loans cannot claim. A home loan sancti
 
 ## Watch out for
 
-- It can’t be combined with 80EEA.
+- It can’t be combined with 80EEA (now section 131).
 - Old regime only.
 
 Page: https://manishpolidas.github.io/taxbachat/first-home-loan-80ee/. Tax year 2026-27, updated 7 December 2026. Information, not advice.

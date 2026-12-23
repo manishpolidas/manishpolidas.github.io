@@ -63,7 +63,7 @@ def tools(ui):
         + opt("Other income, deductions and more",
               fld("intr", "Other income for the year", "Interest, rent after its 30% deduction, and the rest. The "
                   "take-home above is from freelancing only")
-              + fld("ded", "Deductions, old regime only", "80C, 80D and the rest")
+              + fld("ded", "Deductions, old regime only", "80C, 80D and the rest (now sections 123 to 154)")
               + fld("age", "Your age on 31 March 2027", "Over 60 or 80 changes the old regime only", "30", p="age")
               + fld("cashp", "Share of fees received in cash, %", "Over 5% lowers the 50% scheme’s limit from ₹75 lakh "
                     "to ₹50 lakh", "0", dec=True))

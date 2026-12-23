@@ -1,5 +1,5 @@
-/* TaxBachat documents: the text readers shared by the Form 16 / Form 130 reader, the TDS reconciliation and the
-   documents checklist. Pure functions on text: no DOM, no network. They are on TB.doc so tests can call them.
+/* TaxBachat documents: the text readers shared by the Form 16 / Form 130 reader, the TDS reconciliation, the AIS
+   matcher and the pro report import. Pure functions on text: no DOM, no network. They are on TB.doc so tests can call them.
 
    TB.doc.amount("1,23,456.00")        -> 123456 (or null)
    TB.doc.linesFromItems(items)        pdf.js text items -> text lines

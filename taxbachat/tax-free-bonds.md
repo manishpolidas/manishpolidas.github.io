@@ -26,6 +26,6 @@ There have been no new issues since 2016, but many of these bonds still have yea
 
 - Selling is taxed: gains are long-term after 12 months and pay 12.5%; sooner, they are added to your income.
 - Trading is thin, so buying or selling quickly can mean a poor price.
-- These are not 54EC capital gains bonds, whose interest is taxed.
+- These are not 54EC (now section 85) capital gains bonds, whose interest is taxed.
 
 Page: https://manishpolidas.github.io/taxbachat/tax-free-bonds/. Tax year 2026-27, updated 7 December 2026. Information, not advice.

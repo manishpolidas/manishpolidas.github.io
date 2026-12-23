@@ -25,6 +25,6 @@ Central government employees can count deposits in the NPS Tier II Tax Saver Sch
 ## Watch out for
 
 - Old regime only.
-- It is a separate deduction from your own NPS contribution under 80CCD(1B); the same rupee can’t be claimed twice.
+- It is a separate deduction from your own NPS contribution under 80CCD(1B) (now section 124); the same rupee can’t be claimed twice.
 
 Page: https://manishpolidas.github.io/taxbachat/nps-tier-2-tax-saver/. Tax year 2026-27, updated 7 December 2026. Information, not advice.

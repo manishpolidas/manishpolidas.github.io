@@ -171,8 +171,8 @@ def _retirement(ui):
          "on the interest, pension and gains it earns, each under its own rule. EPF and PPF withdrawals are "
          "tax-free."),
         ("Which regime suits a retiree?", "The new regime charges nothing on taxable income up to ₹12 lakh for a "
-         "resident, which suits most retirees. The old regime can still win with large deductions such as 80TTB "
-         f"and 80D. Compare them in the {ui.tool('old-vs-new', 'old vs new regime calculator')}."),
+         "resident, which suits most retirees. The old regime can still win with large deductions such as 80TTB (now section 153) "
+         f"and 80D (section 126). Compare them in the {ui.tool('old-vs-new', 'old vs new regime calculator')}."),
         ("What if my parent has already retired?", "Choose A parent and enter the age they retired, or any age "
          "below their age now. The calculator works out what they need from today and, if their savings fall "
          "short, the monthly support that would fill the gap this year, rising with prices."),
@@ -250,7 +250,7 @@ def _goal(ui):
             "today.",
             "Because she is under 10, a Sukanya Samriddhi account can take up to ₹1.5 lakh a year at 8.2% tax-free, "
             "and half of it can be taken out for her education once she turns 18 or passes Class 10. In the old regime that ₹1.5 lakh also cuts "
-            "his taxable income under 80C.",
+            "his taxable income under 80C (now section 123).",
         ]))
     starting = ui.bullets([
         "<b>Education, 8% a year.</b> College fees, especially for private and overseas courses, have often risen "

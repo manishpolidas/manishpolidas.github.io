@@ -15,6 +15,12 @@ Every built page, the new calculators, checklist and break pages included:
 - sitemap.xml (an index of sitemap-<code>.xml, one per language): no URL twice, every URL built, every page in it
   (embed/ and offline/ excepted).
 - llms.txt: every link resolves to a built file; every break, calculator and listed page is linked; no URL twice.
+- (R62) every JSON-LD block declares "@context": "https://schema.org".
+- (R62) every URL is in exactly one sitemap file: sitemap-<code>.xml for a page under a built language's folder (hi/...),
+  sitemap-en.xml for the rest (as build.py build_sitemap()); a noindex page is in none.
+- (R62) no thin pages: an indexed page needs THIN_MIN words of text in <main> (scripts, styles and form controls left
+  out), or an entry with a reason in tests/seo_thin_ok.json (an app page that draws its content in the browser, a hub
+  of links). An entry that is no longer thin is listed as a note, not an error.
 """
 import html
 import json
@@ -38,6 +44,18 @@ KNOWN = {"WebSite", "Organization", "Article", "WebApplication", "BreadcrumbList
          "Answer", "Offer", "WebPage", "CollectionPage", "ItemList", "HowTo", "HowToStep", "Dataset", "DataDownload",
          "DefinedTermSet", "DefinedTerm"}
 SKIP_LISTS = ("embed/", "offline/")
+THIN_MIN = 120  # words of main text (R62)
+THIN_OK = json.loads((Path(__file__).resolve().parent / "seo_thin_ok.json").read_text(encoding="utf-8"))
+NOTES = []
+
+
+def main_words(s):
+    """Words of text in <main>, without scripts, styles, templates and form controls."""
+    a, b = s.find("<main"), s.find("</main>")
+    m = s[a:b] if a >= 0 else ""
+    m = re.sub(r"<(script|style|template|noscript)\b.*?</\1>", " ", m, flags=re.S)
+    m = re.sub(r"<(input|select|textarea|button)\b[^>]*>", " ", m)
+    return len(re.findall(r"\w+", html.unescape(re.sub(r"<[^>]+>", " ", m))))
 
 
 def built(url):
@@ -121,9 +139,20 @@ def check():
         nodes = []
         for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S):
             try:
-                nodes += list(walk(json.loads(b.replace("<\\/", "</"))))
+                top = json.loads(b.replace("<\\/", "</"))
+                nodes += list(walk(top))
+                if not isinstance(top, dict) or top.get("@context") != "https://schema.org":
+                    errs.append(f"{w}: JSON-LD block without @context https://schema.org")
             except ValueError as e:
                 errs.append(f"{w}: JSON-LD does not parse ({e})")
+
+        if "noindex" not in head:  # thin pages (R62)
+            n = main_words(s)
+            key = url[len(C.SITE) + 1:] or "/"
+            if n < THIN_MIN and key not in THIN_OK:
+                errs.append(f"{w}: thin page, {n} words of text in <main> (at least {THIN_MIN}, or list it with a reason in tests/seo_thin_ok.json)")
+            elif n >= THIN_MIN and key in THIN_OK:
+                NOTES.append(f"{key} has {n} words now: its entry in tests/seo_thin_ok.json can go")
         typed = [n for n in nodes if "@type" in n]
         kinds = Counter(n["@type"] for n in typed)
         for k in kinds:
@@ -176,9 +205,28 @@ def check():
             elif back.get("x-default") != a.get("x-default"):
                 errs.append(f"{w}: x-default differs from {u[len(C.SITE) + 1:]}")
 
+    in_file = {}
     for f in sitemaps.files(SITE):
         if not f.exists():
             errs.append(f"sitemap.xml names {f.name}, which is not built")
+            continue
+        for u in re.findall(r"<loc>(.*?)</loc>", f.read_text(encoding="utf-8")):
+            in_file.setdefault(u, []).append(f.name)
+    tag_code = {l["tag"]: l["code"] for l in i18n.LANGS}
+    files = {f.name for f in sitemaps.files(SITE)}
+    for url, s in pages.items():  # exactly one sitemap, the page's language's; noindex pages in none (R62)
+        w = url[len(C.SITE) + 1:] or "home"
+        got = in_file.get(url, [])
+        if "noindex" in s.split("</head>", 1)[0]:
+            if got:
+                errs.append(f"{w}: noindex page is in {', '.join(got)}")
+            continue
+        seg = url[len(C.SITE) + 1:].split("/", 1)[0]  # hi/... -> sitemap-hi.xml once that language is built
+        want = f"sitemap-{seg}.xml" if seg in tag_code.values() and f"sitemap-{seg}.xml" in files else "sitemap-en.xml"
+        if len(got) > 1:
+            errs.append(f"{w}: in {len(got)} sitemaps ({', '.join(got)})")
+        elif got and got[0] not in (want, "sitemap.xml"):  # sitemap.xml: a single plain urlset, no languages
+            errs.append(f"{w}: in {got[0]}, expected {want}")
     smap = sitemaps.text(SITE)
     locs = re.findall(r"<loc>(.*?)</loc>", smap)
     for u, n in Counter(locs).items():
@@ -216,7 +264,9 @@ if __name__ == "__main__":
     errs, n = check()
     for e in errs[:80]:
         print("ERR", e)
+    for e in NOTES:
+        print("NOTE", e)
     if len(errs) > 80:
         print(f"... and {len(errs) - 80} more")
-    print(f"{n} pages checked (titles, descriptions, hreflang, JSON-LD, sitemap, llms.txt), {len(errs)} problems")
+    print(f"{n} pages checked (titles, descriptions, hreflang, JSON-LD, sitemap, llms.txt, thin pages), {len(errs)} problems")
     sys.exit(1 if errs else 0)

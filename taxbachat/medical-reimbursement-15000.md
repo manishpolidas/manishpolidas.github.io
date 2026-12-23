@@ -16,7 +16,7 @@ Employers used to pay up to ₹15,000 a year of your medical bills tax-free. Tha
 
 1. **What ended**: From 2018-19 medical reimbursement became taxable salary, and the standard deduction, now ₹75,000 in the new regime and ₹50,000 in the old, took its place.
 2. **What’s still tax-free**: Treatment in a hospital your employer runs or a government hospital, and group health insurance your employer pays for.
-3. **Use 80D instead**: In the old regime, health insurance premiums you pay come off under 80D.
+3. **Use 80D instead**: In the old regime, health insurance premiums you pay come off under 80D (now section 126).
 
 ## What you need
 

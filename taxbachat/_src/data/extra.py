@@ -9,7 +9,7 @@ B = [
         short="Family home loan interest",
         line="Interest on money borrowed from relatives or friends to buy or build your home comes off your income like bank-loan interest, up to ₹2 lakh a year for a home you live in, in the old regime. The principal gets no 80C deduction.",
         meta="Interest on money borrowed from relatives or friends to buy or build your home comes off your income like bank-loan interest, up to ₹2 lakh, in the old regime.",
-        lede="The home-loan interest deduction isn't limited to banks. If a parent, another relative or a friend lends you money to buy or build a home, the interest you pay them counts the same way, backed by their certificate of the interest paid. Repaying the principal gets nothing: 80C counts only loans from banks, housing finance companies and other listed lenders.",
+        lede="The home-loan interest deduction isn't limited to banks. If a parent, another relative or a friend lends you money to buy or build a home, the interest you pay them counts the same way, backed by their certificate of the interest paid. Repaying the principal gets nothing: 80C (now section 123) counts only loans from banks, housing finance companies and other listed lenders.",
         topic="home", kind="Deduction", by="Y", regime="old",
         upto=62400, basis="on ₹2 lakh of interest, the cap for a home you live in",
         dl="", who=["home", "salaried"],
@@ -118,7 +118,7 @@ B = [
         watch=[
             "Selling is taxed: gains are long-term after 12 months and pay 12.5%; sooner, they are added to your income.",
             "Trading is thin, so buying or selling quickly can mean a poor price.",
-            "These are not 54EC capital gains bonds, whose interest is taxed.",
+            "These are not 54EC (now section 85) capital gains bonds, whose interest is taxed.",
         ],
         refs=[
             ("Income-tax Act, 2025, section 11 and Schedule II, item 17 (Income Tax Department, PDF)", "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"),
@@ -200,7 +200,7 @@ B = [
         dl="", who=["disability", "parent"],
         old="64(1A)", new="99(1)(c)", src="itd",
         steps=[
-            ("Get the disability certificate", "From a medical authority, of the kind used for the 80U deduction, usually showing a disability of 40% or more."),
+            ("Get the disability certificate", "From a medical authority, of the kind used for the 80U deduction (now section 154), usually showing a disability of 40% or more."),
             ("Put savings in the child's name", "Money you give your child is a gift from a relative, so it isn't taxed. Deposits, bonds or funds in the child's name then earn for the child."),
             ("File the child's return when needed", "As parent or guardian you file and verify it, using the child's PAN, once the child's income passes the tax-free limit."),
             ("Leave it out of your own return", "Don't add the child's income to yours, and keep the certificate in case the department asks."),

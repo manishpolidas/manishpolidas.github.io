@@ -524,10 +524,10 @@ DTSTART;VALUE=DATE:20261121
 DTEND;VALUE=DATE:20261122
 SUMMARY:TaxBachat: Return for 2025-26 for audit cases (extended)
 DESCRIPTION:CBDT moved the date from 31 October to 21 November 2026. The ci
- rcular makes no exception for interest on tax paid late (section 234A)\, s
- o as we read it that interest also counts from the new date. Set by law or
-  notice. Details: https://manishpolidas.github.io/taxbachat/tips/#d2026112
- 1-28
+ rcular makes no exception for interest on tax paid late (section 234A\, no
+ w 423)\, so as we read it that interest also counts from the new date. Set
+  by law or notice. Details: https://manishpolidas.github.io/taxbachat/tips
+ /#d20261121-28
 URL:https://manishpolidas.github.io/taxbachat/tips/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -664,11 +664,11 @@ DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:TaxBachat: Hand in investment proofs to your employer
-DESCRIPTION:Employers collect rent receipts\, 80C\, 80D and home-loan proof
- s before the last salary run of the year\, usually January to February. Th
- e date is your employer’s. Proofs matter only if you chose the old regim
- e. Set by your employer or bank. Details: https://manishpolidas.github.io/
- taxbachat/tips/#d20270115-35
+DESCRIPTION:Employers collect rent receipts\, 80C\, 80D (now sections 123 a
+ nd 126) and home-loan proofs before the last salary run of the year\, usua
+ lly January to February. The date is your employer’s. Proofs matter only
+  if you chose the old regime. Set by your employer or bank. Details: https
+ ://manishpolidas.github.io/taxbachat/tips/#d20270115-35
 URL:https://manishpolidas.github.io/taxbachat/tips/
 TRANSP:TRANSPARENT
 END:VEVENT

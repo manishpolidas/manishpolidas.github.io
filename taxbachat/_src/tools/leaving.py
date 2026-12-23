@@ -27,7 +27,7 @@ def taxbox(ui, what):
                   + ui.fld("age", "Your age on 31 March 2027", "Over 60 or 80 changes the old regime only", "35", p="age")
                   + ui.opt("Other income and deductions",
                            ui.fld("oth", "Other income taxed at slab rates", "Interest, rent after 30%, and so on", "0")
-                           + ui.fld("ded", "Deductions in the old regime", "80C, 80D and the rest; ignored in the new regime", "0"))))
+                           + ui.fld("ded", "Deductions in the old regime", "80C, 80D and the rest (now sections 123 to 154); ignored in the new regime", "0"))))
 
 
 def tools(ui):
@@ -334,7 +334,7 @@ def tools(ui):
     a_form = (
         ui.fs("This year, 2026-27",
               fld("sal", "Your salary this year, without the arrears", "Gross salary for 2026-27 before the standard deduction", "20,00,000")
-              + fld("ded", "Deductions in the old regime", "80C and the rest; ignored in the new regime", "0")
+              + fld("ded", "Deductions in the old regime", "80C and the rest (now sections 123 to 154); ignored in the new regime", "0")
               + seg("regime", "Regime this year", [("new", "New"), ("old", "Old")], p="regime")
               + fld("age", "Your age on 31 March 2027", "", "35", p="age"))
         + a_rows
@@ -351,8 +351,7 @@ def tools(ui):
         lede="If you were paid salary in 2026-27 that belongs to earlier years, the tax can spread back to those years. "
              "Enter the arrears and your incomes to see the relief you can claim.",
         form=a_form,
-        script="t/leave-arrears.js",
-        scripts=LIB,
+        script="t/leave-arrears.js",  # leave-arrears.js needs nothing from leave-lib.js (TB.leave)
         example={"sal": "2000000", "regime": "new", "age": "35", "yr_1": "2025-26", "arr_1": "200000", "inc_1": "1000000", "rg_1": "new"},
         related=["relief-for-salary-arrears", "gratuity", "retrenchment-compensation", "family-pension-deduction"],
         who=["salaried", "govt", "senior"],
@@ -379,7 +378,7 @@ def tools(ui):
                 "Filing the return before Form 39. Relief without Form 39 is refused.",
                 "Using the wrong income for the earlier year. Use the total income after deductions as you filed or would have filed it.",
                 "Expecting relief when the earlier years had a higher tax rate. It is zero then.",
-                "Claiming it for a lump sum that is already tax-free, such as VRS compensation under section 10(10C).",
+                "Claiming it for a lump sum that is already tax-free, such as VRS compensation under section 10(10C) (now section 19).",
             ])),
             ("Questions", ui.faq([
                 ("Is section 89 still the section?", "In the Income-tax Act, 2025 the same relief is section 157(1) (relief when salary is paid in arrears or in advance); the form is Form 39 under Rule 73 of the Income-tax Rules, 2026."),

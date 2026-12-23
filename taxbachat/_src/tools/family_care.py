@@ -379,7 +379,7 @@ def _parents(ui):
             ("How it works", ui.steps([
                 ("80D", "Premiums you pay for your parents, ₹25,000 or ₹50,000 if one is 60 or older, plus bills for an uninsured senior parent."),
                 ("80DDB", "Treatment of specified diseases for a dependent parent, up to ₹40,000, or ₹1 lakh for a senior."),
-                ("80DD", "A flat ₹75,000, or ₹1.25 lakh for severe disability, for a parent who depends on you and has a disability."),
+                ("80DD", "Up to ₹75,000, or ₹1.25 lakh for severe disability, for a parent who depends on you and has a disability."),
                 ("Investing in their name", "A gift to a parent is tax-free and not clubbed. Interest is taxed in their hands, at their slab, "
                  "with 80TTB of ₹50,000 for deposit interest in the old regime when they are 60 or more."),
                 ("Rent", "Rent paid to a parent for HRA is in the " + ui.tool("rent-to-parents-calculator", "rent to parents calculator") + "."),

@@ -29,7 +29,7 @@
           else if (p.u) why.push("80DD is not allowed when the dependant claims 80U themselves");
           else { b = flat; }
           if (flat && p.i === 0) work.push([p.label + ": 80U", (p.pct >= 80 ? "At 80% or more" : "At 40% or more, under 80%") + ", flat, no bills", a]);
-          if (flat && p.i > 0 && !p.u) work.push([p.label + ": 80DD", (p.pct >= 80 ? "At 80% or more" : "At 40% or more, under 80%") + ", flat, however much you spend", b]);
+          if (flat && p.i > 0 && !p.u) work.push([p.label + ": 80DD", (p.pct >= 80 ? "At 80% or more" : "At 40% or more, under 80%") + ", up to this amount (section 127(1)): keep the bills", b]);
         }
         if (p.ill) {
           var lim = p.age >= 60 ? 100000 : 40000, net = Math.max(0, p.sp - p.re);
@@ -67,6 +67,7 @@
         work.push(["Tax saved", "", tax.saved]);
       }
       notes.push("Old regime only, and only for a resident in India. Keep the disability certificate, a specialist's prescription naming the disease, and the treatment bills.");
+      if (d80dd) notes.push("80DD: section 127(1) of the Income-tax Act, 2025 says a deduction “up to ₹75,000” (₹1,25,000 for severe disability), where the old 80DD gave a flat sum. We count the full amount; whether it is now limited to what you spent is not confirmed, so keep the bills and receipts.");
       notes.push("Not stated in the site's guides, so check first: whether one person can bring both 80DD and 80DDB, whether a HUF can claim, and the exact test for who is dependent.");
 
       return {

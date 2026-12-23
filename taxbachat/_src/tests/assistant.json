@@ -1645,6 +1645,30 @@
   {
    "name": "Round 61 home-property: Regression: home office expenses still go to business-expenses",
    "eval": "A(\"home office expenses\",{\"intent\": \"qa\", \"qa\": \"business-expenses\"})"
+  },
+  {
+   "name": "Round 61: “education loan interest” is 80E (no cap), not home-loan interest: 15L salary, 1.2L interest, 13.3L taxable = 2,11,500 + cess = 2,19,960",
+   "eval": "A(\"salary 15 lakh education loan interest 1.2 lakh old regime tax\",{\"intent\": \"tax-calc\", \"nums\": {\"salary\": 1500000, \"eduint\": 120000}, \"tax\": {\"old.total\": 219960}})"
+  },
+  {
+   "name": "Round 61: education loan interest above ₹2 lakh is not capped at the home-loan ₹2 lakh: 3L off 24.5L = 21.5L, 4,57,500 + cess = 4,75,800",
+   "eval": "A(\"education loan interest 3 lakh salary 25 lakh tax\",{\"nums\": {\"salary\": 2500000, \"eduint\": 300000}, \"tax\": {\"old.total\": 475800}})"
+  },
+  {
+   "name": "Round 61: “study loan interest” reads as education-loan interest too",
+   "eval": "(function(){var r=TB.ask.answer('my salary is 20 lakh and study loan interest is 2.5 lakh, how much tax?');return r.nums.eduint===250000&&!r.nums.homeint?true:'eduint '+r.nums.eduint+' homeint '+r.nums.homeint})()"
+  },
+  {
+   "name": "Round 61: “interest on education loan” reads as education-loan interest",
+   "eval": "(function(){var r=TB.ask.answer('salary 12 lakh and interest on education loan 1 lakh, tax?');return r.nums.eduint===100000&&!r.nums.homeint?true:'eduint '+r.nums.eduint+' homeint '+r.nums.homeint})()"
+  },
+  {
+   "name": "Round 61: home-loan and education-loan interest in one question each keep their own role: 14.5L less 2L and 1L = 11.5L, 1,57,500 + cess = 1,63,800",
+   "eval": "A(\"salary 15 lakh, home loan interest 2 lakh and education loan interest 1 lakh, how much tax?\",{\"nums\": {\"salary\": 1500000, \"homeint\": 200000, \"eduint\": 100000}, \"tax\": {\"old.total\": 163800}})"
+  },
+  {
+   "name": "Round 61: plain “loan interest” still reads as home-loan interest",
+   "eval": "(function(){var r=TB.ask.answer('salary 15 lakh and loan interest 2 lakh, how much tax?');return r.nums.homeint===200000&&!r.nums.eduint?true:'homeint '+r.nums.homeint+' eduint '+r.nums.eduint})()"
   }
  ]
 }

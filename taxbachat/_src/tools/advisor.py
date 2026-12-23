@@ -178,8 +178,12 @@ def tools(ui):
                 + chk("evok", "EV loan sanctioned between April 2019 and March 2023"))
     gifts = opt("Donations",
                 fld("don", "To charities with 80G, a year", "Half counts, within 10% of your income", "0")
-                + fld("don100", "To PM CARES, relief funds or political parties, a year", "Counts in full; never in "
-                      "cash", "0"))
+                # don100 kept its name when parties got their own field (round 61): a value saved or shared before
+                # then, relief funds and parties together, now reads as relief funds.
+                + fld("don100", "To PM CARES and other relief funds, a year", "80G at 100%: counts in full; never in "
+                      "cash over ₹2,000", "0")
+                + fld("ggc", "To political parties or electoral trusts, a year", "80GGC: counts in full; nothing in "
+                      "cash. It comes off your income before the charities’ 10% limit", "0"))
     health = opt("Disability or serious illness",
                  sel("dis", "A certified disability", [("none", "None"), ("self", "You"), ("dep", "A dependant"),
                                                        ("both", "You and a dependant")])
@@ -454,7 +458,10 @@ def tools(ui):
                  fld("basic", "Basic pay and DA for the year", "For the employer NPS limit; we take half your salary "
                      "if blank", "half your salary", p="basic")
                  + seg("emp", "Your employer", [("pvt", "Private"), ("govt", "Government")])
-                 + seg("res", "Where you live for tax", [("res", "Resident"), ("nr", "Non-resident")], p="res"))
+                 + seg("res", "Where you live for tax", [("res", "Resident"), ("nr", "Non-resident")], p="res")
+                 + seg("ddbpt", "80DDB treatment is for", [("self", "You"), ("u60", "Someone under 60"),
+                                                          ("60", "Someone 60 or older")],
+                       "The ₹1 lakh limit goes by the patient’s age, not yours"))
     rows = ui.rep("p", "Your plan", _picker(ui)
                   + fld("amt_{i}", "Amount for the year", "What you’ll put in, pay or claim", "0")
                   + fld("paid_{i}", "Paid so far", "Since 1 April 2026", "0"),

@@ -478,7 +478,7 @@ Q("80tta", "deductions", "Is savings account interest taxable?",
   "interest income tax", "fd interest tax"], kw="savings interest bank fd 80tta 80ttb", s=["itd"])
 Q("disability", "deductions", "What deductions are there for disability?",
   "Your own disability certified at 40% or more: ₹75,000 a year (₹1.25 lakh at 80% or more) under 80U. Looking after a dependant with a "
-  "disability: the same amounts under 80DD, whatever you spend. Both are old regime only, for residents.",
+  "disability: up to the same amounts under 80DD (the 2025 Act says “up to”; keep the bills). Both are old regime only, for residents.",
   br=["own-disability-80u", "disabled-dependant-80dd", "specified-diseases-80ddb"], tl=["disability-deduction-calculator"], alt=["disability deduction calculator", "treatment of specified serious diseases", "caring for a dependant with a disability", "80ddb serious illness deduction", "80u calculator", "80u", "80dd", "disabled person tax benefit"],
   kw="disability 80u 80dd handicapped 80ddb illness", s=["itd"])
 Q("epf-tax", "deductions", "Is EPF tax-free?",

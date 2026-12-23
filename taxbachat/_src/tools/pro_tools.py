@@ -261,6 +261,7 @@ BRIEF_CSS = """
 .pt-brief .pt-ck li{list-style:none;margin-left:-18px}
 .pt-brief .pt-ck li:before{content:"\\2610\\00a0";}
 .pt-brief tr,.pt-brief li{break-inside:avoid}
+@media screen{.pt-brief ul:not(.pt-ck) li{margin:6px 0}}
 @page{size:A4;margin:12mm}
 @media print{
   body>div.w,body>footer,body>header,.skip,.skiplink,.crumb,.bp>h1,.bp>.lede,.tool-in,#tf,.plate.in,.plate.out>*:not(#tx),#tx~*,

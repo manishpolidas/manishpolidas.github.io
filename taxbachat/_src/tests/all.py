@@ -98,6 +98,10 @@ def main():
             cmd += ["--pages", "--open"] + (["--quick"] if a.fast else [])
         elif f == "slip_decoder_ocr.js" and a.fast:
             continue
+        # --- add-only block (golive_sweep): every page at 320/375/768px takes 6 to 18 min, so full runs only ---
+        elif f == "golive_sweep.js" and a.fast:
+            continue
+        # --- end golive_sweep block ---
         jobs.append((" ".join([f] + cmd[2:])[:40], cmd))
     with cf.ThreadPoolExecutor(4) as pool:
         for r in pool.map(lambda j: run(j[0], j[1], env), jobs):

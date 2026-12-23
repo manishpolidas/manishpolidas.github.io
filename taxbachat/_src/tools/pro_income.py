@@ -26,7 +26,7 @@ def tools(ui):
              + fld("gratuity", "Gratuity in the package", "Not paid out while you work", "0")
              + fld("epf", "Your own PF and VPF", "", "0", p="epf")
              + fld("rent", "Rent you pay a year", "", "0", p="rent")
-             + seg("city", "City", [("metro", "8 big cities"), ("other", "Elsewhere")], p="city")
+             + seg("city", "City", [("metro", "8 big cities"), ("other", "Elsewhere")], "Big 8: Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune, Ahmedabad", p="city")
              + fld("age", "Your age", "Years", "35", p="age")
              + seg("regime", "Regime you use now", [("best", "Cheaper"), ("new", "New"), ("old", "Old")], p="regime"),
              "Your salary sets the slab your other income is added to. Old-regime claims below are used only if the old regime is the one used.")

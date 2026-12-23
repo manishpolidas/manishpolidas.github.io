@@ -33,7 +33,7 @@ def tools(ui):
              "Gross pay used for tax = CTC less employer PF, employer NPS above its limit stays taxable, and gratuity.")
         + fs("Rent and where you live",
              fld("rent", "Rent paid a year", "", "0", p="rent")
-             + seg("city", "City", [("metro", "8 big cities"), ("other", "Elsewhere")], p="city")
+             + seg("city", "City", [("metro", "8 big cities"), ("other", "Elsewhere")], "Big 8: Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune, Ahmedabad", p="city")
              + chk("famParHome", "I live in a home my parent owns and do not claim HRA on it yet",
                    "Rent paid to a parent by bank transfer can count, if the parent shows it as income")
              + fld("famRentMonths", "Months of rent still to pay to your parents this year", "1 to 12; blank means all 12", "12", dec=True))

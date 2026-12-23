@@ -146,6 +146,24 @@
    "expect": {
     "empty": true
    }
+  },
+  {
+   "name": "Regression (round 62): new regime, 3,00,000 typed under 'Deductions in the old regime' is ignored: 20L salary + 2L arrears gives A 46,250 as with no deductions (the page used to take the deductions off in the new regime too)",
+   "in": {
+    "sal": 2000000,
+    "ded": 300000,
+    "regime": "new",
+    "age": 35,
+    "yr_1": "2025-26",
+    "arr_1": 200000,
+    "inc_1": 1000000,
+    "rg_1": "new"
+   },
+   "expect": {
+    "n.A": 46250,
+    "n.taxWithout": 192400,
+    "n.taxWith": 240500
+   }
   }
  ]
 }

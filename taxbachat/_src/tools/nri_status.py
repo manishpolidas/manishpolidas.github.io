@@ -61,7 +61,8 @@ def _status(ui):
         empty="Enter your days in India to see your status.", out_title="Tax year 2026-27",
         assume="Assumes the tax year 2026-27 and that your day counts include both arrival and departure days. Foreign-source income "
                "means income that arises outside India, other than from a business controlled in India or a profession set up in India.",
-        related=["rnor-status-on-return", "nre-and-fcnr-interest", "dtaa-relief-and-foreign-tax-credit", "seafarer-residency-rule"],
+        related=["rnor-status-on-return", "nre-and-fcnr-interest", "dtaa-relief-and-foreign-tax-credit", "seafarer-residency-rule",
+                 "short-stay-foreign-employees"],
         sections=[
             ("The tests, in order", ui.steps([
                 ("182 days", "If you spend 182 days or more in India in the tax year (1 April to 31 March), you are resident."),
@@ -145,7 +146,7 @@ def _days(ui):
         empty="Add your trips to see your days.",
         assume="Counts calendar days between your dates, both ends included unless you choose otherwise. Years before your first trip count as 0 days. "
                "Your passport stamps are the best record, and nothing you enter leaves your browser.",
-        related=["rnor-status-on-return", "nre-and-fcnr-interest", "seafarer-residency-rule"],
+        related=["rnor-status-on-return", "nre-and-fcnr-interest", "seafarer-residency-rule", "short-stay-foreign-employees"],
         sections=[
             ("How days are counted", "<p>A tax year runs from 1 April to 31 March. A trip that crosses 31 March is split between the two years. The "
              "tracker counts every day from arrival to departure. The Income-tax Act gives no rule for the day you land or the day you leave. "

@@ -376,7 +376,10 @@ const FIXME = {};
     return { q, intent: a.intent, id: a.qa ? a.qa.id : null, tax: !!(a.tax && a.tax.old), text: item ? item.a || "" : "" };
   }));
   ask.forEach((a) => {
-    check("a rent question gets the curated answer, not a sum|ask|" + a.q, a.id === "rental" && !a.tax, "intent " + a.intent + ", answer " + a.id + ", sum " + a.tax);
+    // round-62 breaks: a question about rent recovered later goes to its own answer, rent-arrears-later (section 23, old 25A)
+    const want = /recover later/.test(a.q) ? "rent-arrears-later" : "rental";
+    check("a rent question gets the curated answer, not a sum|ask|" + a.q, a.id === want && !a.tax, "intent " + a.intent + ", answer " + a.id + ", sum " + a.tax);
+    if (a.id === "rent-arrears-later") check("arrears: taxed when received, less 30%|ask|" + a.q, /in the year you get it/.test(a.text) && /flat 30%/.test(a.text) && /both regimes/.test(a.text), a.text.slice(0, 300));
     if (a.id === "rental") check("arrears: taxed when received, less 30%|ask|" + a.q, /year you get them, less a flat 30%/.test(a.text) && /30% of it is deducted/.test(a.text), a.text.slice(0, 300));
   });
   const arr = await (await open("arrears-and-unrealised-rent/")).evaluate(() => document.querySelector("main").textContent.replace(/\s+/g, " "));

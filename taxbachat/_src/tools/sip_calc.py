@@ -60,7 +60,8 @@ def tools(ui):
         next=[("sip-capital-gains-calculator", "Tax on a SIP you have already redeemed"),
               ("swp-tax-calculator", "Take it out monthly: SWP tax"),
               ("tax-loss-harvesting-calculator", "Use the ₹1.25 lakh limit every year"),
-              ("goal-savings-calculator", "The SIP a goal needs")],
+              ("goal-savings-calculator", "The SIP a goal needs"),
+              ("cagr-xirr-calculator", "The return your SIP really made: XIRR")],
         related=["ltcg-exemption-on-shares", "long-term-holding-periods", "indexation-on-debt-funds", "elss"],
         assume="Assumes the same return every month, each instalment at the start of a month, the value read at the end "
                "of the last month, every unit redeemed on that day, your other income as entered and no other gains "

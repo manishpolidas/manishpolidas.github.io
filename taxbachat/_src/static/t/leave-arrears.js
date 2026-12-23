@@ -62,7 +62,8 @@
       if (!total) return { empty: true, emptySub: "Enter the arrears you received and the year each part belongs to." };
       if (!v.sal) return { empty: true, emptySub: "Enter your salary for 2026-27, without the arrears." };
       var rg = v.regime === "old" ? "old" : "new", age = v.age || 0;
-      var o = { regime: rg, year: "2026-27", age: age, salary: v.sal, ded: v.ded || 0 };
+      // Deductions are typed as old-regime ones ("ignored in the new regime"): dedOld only, as TB.tax.compute applies a plain `ded` in both.
+      var o = { regime: rg, year: "2026-27", age: age, salary: v.sal, dedOld: v.ded || 0, dedNew: 0 };
       var w0 = TB.tax.compute(o), w1 = TB.tax.compute(Object.assign({}, o, { salary: v.sal + total }));
       var p0 = w0.total - w0.cess, p1 = w1.total - w1.cess;
       var A = p1 - p0;

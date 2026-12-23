@@ -177,7 +177,7 @@ class Table:
         return ATTR.sub(lambda m: f'{m.group(1)}="{self.tr(m.group(2))}"', h)
 
     def table_json(self):
-        """The table for the browser script (static/hi.js reads {"e", "w", "p"})."""
+        """The table for the browser script (assets/i18n/<code>.js, read by static/i18n.js: {"e", "w", "p"})."""
         return json.dumps({"e": self.E, "w": self.W, "p": self.P}, ensure_ascii=False, separators=(",", ":"))
 
     def coverage(self, texts):

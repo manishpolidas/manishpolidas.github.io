@@ -1,0 +1,106 @@
+/* Languages (tools/i18n/README.md). build.py appends this file to site.css, after the skins.
+   Fonts: system fonts only, no web fonts. Barlow has Latin only, so figures (Latin digits, ₹) stay in Barlow in every
+   language and each script falls through to the device's own font: a page (or an element) in a language gets --f and
+   --c with its script's stack after Fb. Arabic script goes before Fb (Arial has Arabic letters but not Nastaliq).
+   English pages keep the site's own --f. */
+:root{
+  --fDeva:"Kohinoor Devanagari","Devanagari Sangam MN","Nirmala UI","Noto Sans Devanagari","Lohit Devanagari",Mangal;
+  --fBeng:"Kohinoor Bangla","Bangla Sangam MN","Nirmala UI","Noto Sans Bengali","Lohit Bengali","Lohit Assamese",Vrinda;
+  --fGuru:"Gurmukhi Sangam MN","Gurmukhi MN","Nirmala UI","Noto Sans Gurmukhi","Lohit Gurmukhi",Raavi;
+  --fGujr:"Kohinoor Gujarati","Gujarati Sangam MN","Nirmala UI","Noto Sans Gujarati","Lohit Gujarati",Shruti;
+  --fOrya:"Oriya Sangam MN","Nirmala UI","Noto Sans Oriya","Noto Sans Odia","Lohit Odia",Kalinga;
+  --fTaml:"Tamil Sangam MN","Nirmala UI","Noto Sans Tamil","Lohit Tamil",Latha;
+  --fTelu:"Kohinoor Telugu","Telugu Sangam MN","Nirmala UI","Noto Sans Telugu","Lohit Telugu",Gautami;
+  --fKnda:"Kannada Sangam MN","Nirmala UI","Noto Sans Kannada","Lohit Kannada",Tunga;
+  --fMlym:"Malayalam Sangam MN","Nirmala UI","Noto Sans Malayalam","Lohit Malayalam",Kartika;
+  --fArab:"Segoe UI","Geeza Pro","Noto Naskh Arabic","Noto Sans Arabic",Tahoma;
+  --fNast:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Urdu Typesetting","Gulzar","Faruma";
+  --fMtei:"Noto Sans Meetei Mayek","Nirmala UI","Segoe UI Historic";
+  --fOlck:"Nirmala UI","Noto Sans Ol Chiki"
+}
+:lang(hi),:lang(mr),:lang(ne),:lang(mai),:lang(kok),:lang(doi),:lang(brx),:lang(sa){--f:Barlow,Fb,var(--fDeva),system-ui,sans-serif;--c:"Barlow Condensed",Barlow,Fb,var(--fDeva),system-ui,sans-serif}
+:lang(bn),:lang(as){--f:Barlow,Fb,var(--fBeng),system-ui,sans-serif;--c:"Barlow Condensed",Barlow,Fb,var(--fBeng),system-ui,sans-serif}
+:lang(pa){--f:Barlow,Fb,var(--fGuru),system-ui,sans-serif;--c:"Barlow Condensed",Barlow,Fb,var(--fGuru),system-ui,sans-serif}
+:lang(gu){--f:Barlow,Fb,var(--fGujr),system-ui,sans-serif;--c:"Barlow Condensed",Barlow,Fb,var(--fGujr),system-ui,sans-serif}
+:lang(or){--f:Barlow,Fb,var(--fOrya),system-ui,sans-serif;--c:"Barlow Condensed",Barlow,Fb,var(--fOrya),system-ui,sans-serif}
+:lang(ta){--f:Barlow,Fb,var(--fTaml),system-ui,sans-serif;--c:"Barlow Condensed",Barlow,Fb,var(--fTaml),system-ui,sans-serif}
+:lang(te){--f:Barlow,Fb,var(--fTelu),system-ui,sans-serif;--c:"Barlow Condensed",Barlow,Fb,var(--fTelu),system-ui,sans-serif}
+:lang(kn){--f:Barlow,Fb,var(--fKnda),system-ui,sans-serif;--c:"Barlow Condensed",Barlow,Fb,var(--fKnda),system-ui,sans-serif}
+:lang(ml){--f:Barlow,Fb,var(--fMlym),system-ui,sans-serif;--c:"Barlow Condensed",Barlow,Fb,var(--fMlym),system-ui,sans-serif}
+:lang(mni){--f:Barlow,Fb,var(--fMtei),system-ui,sans-serif;--c:"Barlow Condensed",Barlow,Fb,var(--fMtei),system-ui,sans-serif}
+:lang(sat){--f:Barlow,Fb,var(--fOlck),system-ui,sans-serif;--c:"Barlow Condensed",Barlow,Fb,var(--fOlck),system-ui,sans-serif}
+:lang(sd),:lang(ks){--f:Barlow,var(--fArab),Fb,system-ui,sans-serif;--c:"Barlow Condensed",Barlow,var(--fArab),Fb,system-ui,sans-serif}
+:lang(ur){--f:Barlow,var(--fNast),var(--fArab),Fb,system-ui,sans-serif;--c:"Barlow Condensed",Barlow,var(--fNast),var(--fArab),Fb,system-ui,sans-serif}
+/* A name marked with its own lang inside a page in another language (the picker, the offer banner) takes its own
+   script's stack; so does Perso-Arabic text anywhere. */
+.lng [lang],.lgb [lang],[lang|=ur]:not(html),[lang|=sd]:not(html),[lang|=ks]:not(html){font-family:var(--f)}
+/* Line height: tall marks above and below the line (Malayalam, Tamil, Telugu, Kannada, Odia, Bengali, Ol Chiki,
+   Meetei Mayek) get a little more room; Nastaliq slopes and stacks, so Urdu gets the most. Devanagari keeps 1.5. */
+body:is(:lang(bn),:lang(as),:lang(pa),:lang(gu),:lang(or),:lang(ta),:lang(te),:lang(kn),:lang(ml),:lang(mni),:lang(sat)){line-height:1.6}
+body:is(:lang(sd),:lang(ks)){line-height:1.8}
+body:lang(ur){line-height:2.1}
+:lang(ur) :is(h1,h2,h3,h4,label,summary,button,.lede,.verdict){line-height:1.8}
+[lang|=ur]:not(html){line-height:2}
+
+/* Right-to-left pages (dir="rtl" on <html>: Urdu, Sindhi, Kashmiri). The site's CSS uses logical properties
+   (margin-inline-start and the like; tests/css_logical.py), so the layout mirrors by itself. Figures and amounts stay
+   left-to-right inside rtl text; number fields read left to right. */
+[dir=rtl] :is(input[type=number],input[inputmode=numeric],input[inputmode=decimal]){direction:ltr;text-align:end}
+[dir=rtl] .lgi{transform:scaleX(-1)}
+
+/* The language picker in the header (tools/i18n/picker.py): a pill like the tax-year select, a list of links. */
+.lng{position:relative;flex:none}
+.lng summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:5px;height:34px;padding:0 10px;border:1px solid var(--rule);border-radius:17px;font-size:13px;font-weight:600;line-height:1;white-space:nowrap;user-select:none;-webkit-user-select:none}
+.lng summary::-webkit-details-marker{display:none}
+.lng summary:hover,.lng[open] summary{border-color:var(--ink)}
+.lng summary:focus-visible{outline:3px solid var(--accText);outline-offset:2px}
+.lgi{flex:none;opacity:.8}
+.lgc{display:block;max-width:9em;overflow:hidden;text-overflow:ellipsis}
+.lgp{position:absolute;inset-inline-end:0;top:calc(100% + 6px);z-index:30;min-width:210px;max-height:min(70vh,560px);overflow:auto;padding:6px;background:var(--face);border:1px solid var(--rule);border-radius:var(--r);box-shadow:0 14px 36px rgba(0,0,0,.18)}
+.lgl{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+/* :root .links .lng: above the looks' rules for links in the bar (.links a). */
+:root .links .lng .lgl a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border-radius:var(--r);background:none;text-decoration:none;font-size:16px;font-weight:400;line-height:1.3}
+:root .links .lng .lgl a:hover{background:var(--hair);text-decoration:none}
+:root .links .lng .lgl a:focus-visible{outline:3px solid var(--accText);outline-offset:-3px}
+:root .links .lng .lgl a[aria-current]{font-weight:600;text-decoration:none}
+:root .links .lng .lgl a[aria-current]:after{content:"\2713";margin-inline-start:auto;color:var(--accText);font-weight:700}
+.lge{color:var(--muted);font-size:13px;font-weight:400}
+@media(max-width:640px){
+  .lng summary{height:44px;padding:0 9px;gap:4px}
+  .lgp{position:fixed;inset-inline:12px;top:auto;min-width:0;margin-top:6px}
+}
+@media(max-width:400px){.lng .lgi{display:none}.lng summary{padding:0 8px}}
+
+/* The offer of a saved language on an English page (site.js): floats at the foot of the screen, over the page. */
+.lgb{position:fixed;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:45;max-width:460px;margin:0 auto;display:flex;align-items:center;gap:6px;padding-block:4px;padding-inline:16px 4px;background:var(--ink);color:var(--onInk);border-radius:var(--r);box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:15px;line-height:1.4}
+.lgb p{margin:0;flex:1;min-width:0}
+.lgb a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:10px 0}
+.lgb a:focus-visible,.lgx:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.lgx{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:none;color:inherit;font-size:24px;line-height:1;cursor:pointer}
+.lgx:hover{background:rgba(127,127,127,.25)}
+@media print{.lgb,.lng{display:none!important}}
+
+/* Room for the picker in the bar (has-lng: the bar has one): the text links and the name beside the logo go at a
+   wider screen than usual, and on the narrowest screens the picker, last in the bar, wraps onto a line of its own. */
+.has-lng .links{flex-wrap:wrap!important;flex-shrink:1;min-width:0;row-gap:6px}
+@media(max-width:1054px){.has-lng .links>a.m1{display:none!important}}
+@media(max-width:820px){.has-lng .links>a.m2{display:none!important}}
+@media(max-width:650px){.has-lng .links>a.m3{display:none!important}}
+@media(max-width:505px){.has-lng .logo .ln{display:none!important}}
+@media(max-width:360px){
+  .has-lng .lng summary{padding:0 6px;font-size:12px}
+  .has-lng .yr{max-width:58px!important;padding-inline:2px!important}
+  .has-lng .menu summary{padding-inline:5px!important}
+}
+/* The picker in each look, as that look draws the tax-year select. */
+:root[data-skin=calm] .lng summary{border-color:var(--fld);height:44px;border-radius:99px;padding:0 12px}
+:root[data-skin=calm] .lng summary:hover,:root[data-skin=calm] .lng[open] summary{border-color:var(--accText);background:var(--tint)}
+:root[data-skin=calm] .lgp{border-radius:14px}
+:root[data-skin=editorial] .lng summary{border:2px solid var(--ink);border-radius:0;height:44px;background:var(--paper)}
+:root[data-skin=editorial] .lng summary:hover,:root[data-skin=editorial] .lng[open] summary{background:var(--tint)}
+:root[data-skin=editorial] .lgp{border:2px solid var(--ink);border-radius:0}
+:root[data-skin=soft] .lng summary{border-color:var(--rule);background:var(--paper);height:36px;border-radius:99px}
+:root[data-skin=soft] .lng summary:hover,:root[data-skin=soft] .lng[open] summary{border-color:var(--accText);background:var(--tint)}
+:root[data-skin=soft] .lgp{border-radius:18px}
+@media(max-width:640px){:root[data-skin] .lng summary{height:44px}:root[data-skin=calm] .lng summary{padding:0 8px}}
+@media(max-width:360px){:root[data-skin] .has-lng .lng summary{padding:0 6px}}

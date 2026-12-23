@@ -57,8 +57,8 @@
    "gz": 29696
   },
   "assets/site.js": {
-   "raw": 58368,
-   "gz": 19456
+   "raw": 64512,
+   "gz": 21504
   },
   "assets/t/adv-core.js": {
    "raw": 84992,
@@ -79,6 +79,10 @@
   "assets/t/my-page.js": {
    "raw": 68608,
    "gz": 19456
+  },
+  "assets/i18n/hi.js": {
+   "raw": 429056,
+   "gz": 94208
   }
  },
  "classes": {
@@ -137,6 +141,18 @@
     "*"
    ],
    "why": "the Hindi runtime translates whatever text the page and its calculator write, so no literal id ties it to a page"
+  },
+  "assets/i18n/hi.js": {
+   "pages": [
+    "*"
+   ],
+   "why": "a language's table for assets/i18n.js (static/i18n.js), which translates whatever text the page and its calculator write, so no literal id ties it to a page"
+  },
+  "assets/i18n.js": {
+   "pages": [
+    "*"
+   ],
+   "why": "the translation runtime of every page in a language (static/i18n.js); like assets/hi.js before it"
   }
  }
 }

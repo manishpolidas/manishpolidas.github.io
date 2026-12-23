@@ -1,7 +1,7 @@
 """Pieces of the English-side regexes in a language's P table, shared by every language (the English the calculators
 write is the same whatever language a page is in; only the templates differ).
 
-Regexes use only syntax shared by Python and JavaScript: static/hi.js runs the same table in the browser. A captured
+Regexes use only syntax shared by Python and JavaScript: static/i18n.js runs the same table in the browser. A captured
 piece is translated again by the engine (W first, then the whole table), so a captured month or "new" comes out in the
 page's language."""
 

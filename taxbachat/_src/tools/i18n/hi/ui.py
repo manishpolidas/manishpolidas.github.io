@@ -1,7 +1,7 @@
 """Hindi E: whole texts, shared by the Hindi pages: the panel, buttons and helpers every calculator uses, the site
 header, menu and footer, and the words of the first six Hindi calculators (old-vs-new, income tax, HRA, in-hand
 salary, the 31 March saver and advance tax, which were written as one table before calc/<slug>.py existed; their
-order is kept because static/hi.js carries the table as written). Later calculators keep their words in
+order is kept because the browser table, assets/i18n/hi.js, carries it as written). Later calculators keep their words in
 calc/<slug>.py. Keys use the curly apostrophe the site's pages use."""
 from tools.i18n.hi.words import STATES
 
@@ -17,6 +17,7 @@ E = {
     "Print or save as PDF": "प्रिंट करें या PDF में सहेजें",
     "Print": "प्रिंट करें",
     "Skip to content": "सीधे मुख्य भाग पर जाएँ",
+    "Language": "भाषा",  # the language picker in the header (tools/i18n/picker.py)
     "Download CSV for Excel": "Excel के लिए CSV डाउनलोड करें",
     "Download Excel (.xlsx)": "Excel (.xlsx) डाउनलोड करें",
     "Save as scenario": "एक परिदृश्य (scenario) के रूप में सहेजें",

@@ -79,22 +79,22 @@ const CASES = {
   const missing = fs.readdirSync(hiDir).filter((d) => fs.existsSync(path.join(hiDir, d, "index.html")) && !CASES[d]);
   if (missing.length) { console.log("FAIL: Hindi calculator page(s) with no CASES entry in tests/hindi.js: " + missing.join(", ")); process.exit(1); }
 }
-// The built files: each Hindi page is small (the table is in the shared, cached assets/hi.js, not in the page), and the
-// menu and footer labels are in Hindi.
+// The built files: each Hindi page is small (the table is in the shared, cached assets/i18n/hi.js, run by assets/i18n.js,
+// not in the page), and the menu and footer labels are in Hindi.
 const MENU_EN = ["Tax breaks", "Tax calendar", "Ask a question", "Tax myths", "Tax quiz", "Your home", "Home loan",
   "Tax breaks by state", "Ask TaxBachat"];
 {
   const root = path.resolve(__dirname, "../.."), hiDir = path.join(root, "hi"), bad = [];
-  const js = fs.readFileSync(path.join(root, "assets/hi.js"), "utf8");
-  if (js.includes("/*HI_DICT*/") || !js.includes('"Tax calendar":"कर कैलेंडर"')) bad.push("assets/hi.js has no Hindi table");
+  const js = fs.readFileSync(path.join(root, "assets/i18n/hi.js"), "utf8");
+  if (!js.includes('"code":"hi"') || !js.includes('"Tax calendar":"कर कैलेंडर"')) bad.push("assets/i18n/hi.js has no Hindi table");
   const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-  if (!/assets\/hi\.js\?v=/.test(sw)) bad.push("sw.js does not precache assets/hi.js");
+  for (const a of ["i18n/hi.js", "i18n.js"]) if (!new RegExp("assets/" + a.replace(/[./]/g, "\\$&") + "\\?v=").test(sw)) bad.push("sw.js does not precache assets/" + a);
   for (const d of fs.readdirSync(hiDir).concat(["../offline/hi"])) {
     const f = path.join(hiDir, d, "index.html");
     if (!fs.existsSync(f)) continue;
     const h = fs.readFileSync(f, "utf8");
     if (h.length > 100 * 1024) bad.push(d + ": " + h.length + " bytes (over 100 KB)");
-    if (d !== "../offline/hi" && !/<script src="[^"]*assets\/hi\.js\?v=[0-9a-f]+" defer>/.test(h)) bad.push(d + ": does not load assets/hi.js");
+    if (d !== "../offline/hi" && !/<script src="[^"]*assets\/i18n\/hi\.js\?v=[0-9a-f]+" defer><\/script><script src="[^"]*assets\/i18n\.js\?v=[0-9a-f]+" defer>/.test(h)) bad.push(d + ": does not load assets/i18n/hi.js then assets/i18n.js");
     const text = new Set(h.replace(/<(script|style|noscript)\b[\s\S]*?<\/\1>/g, "").split(/<[^>]*>/).map((t) => t.trim()));
     const left = MENU_EN.filter((t) => text.has(t));
     if (left.length) bad.push(d + ": English labels left: " + left.join(", "));

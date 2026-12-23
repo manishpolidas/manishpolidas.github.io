@@ -112,8 +112,10 @@ def guide_rel(code):
 
 
 def script(code):
-    """The language's browser script (static/<code>.js, which carries its table), if it has one."""
-    return (f"{code}.js",) if (STATIC / f"{code}.js").exists() else ()
+    """The language's browser scripts: its table (assets/i18n/<code>.js, written by build.py copy_assets() from
+    table(code)) and the runtime that applies it, static/i18n.js. (static/hi.js, the Hindi-only runtime, is still
+    built as assets/hi.js for tests/i18n_runtime.js; no page loads it.)"""
+    return (f"i18n/{code}.js", "i18n.js")
 
 
 @functools.lru_cache(maxsize=None)
@@ -130,9 +132,8 @@ def links(code, h):
 # ---- calculator pages (PAGE in calc/<slug>.py)
 
 def _switch(code, slug):
-    L = i18n.get(code)
-    return (f'<p class="tlang"><span lang="{L["tag"]}" aria-current="page">{L["native"]}</span> · '
-            f'<a lang="en-IN" hreflang="en-IN" href="{C.BASE}{slug}/">English</a></p>')
+    """The way to the English page is the language picker in the header (tools/i18n/picker.py, from cluster())."""
+    return ""
 
 
 def _more(code, slug):
@@ -247,6 +248,11 @@ def cluster(members):
     data = [dict(code=c, tag=i18n.get(c)["tag"], native=i18n.get(c)["native"], dir=i18n.get(c)["dir"], url=C.BASE + r)
             for c, r in members]
     return links_, html.escape(json.dumps(data, ensure_ascii=False, separators=(",", ":")), quote=True)
+
+
+def picker_versions(members):
+    """members as for cluster(): the picker's list (tools/i18n/picker.py html()), the same entries as data-langs."""
+    return [dict(code=c, native=i18n.get(c)["native"], url=C.BASE + r) for c, r in members]
 
 
 def report_lines():

@@ -141,5 +141,5 @@ def tools(ui):
         ],
         sources=srcs,
         verified=VERIFIED,
-        css=".fr-t td:nth-child(n+2){text-align:right}",
+        css=".fr-t td:nth-child(n+2){text-align:end}",
     )]

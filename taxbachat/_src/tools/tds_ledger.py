@@ -59,6 +59,7 @@ def tools(ui):
         empty="Add a payment, with its date and what it was for, to see the TDS.",
         out_title="What to deduct, deposit and file",
         related=["lower-tds-certificate"],
+        next=[("tds-late-interest-fee-calculator", "Interest and fee if TDS or the statement is late")],
         assume="Rates, limits and sections are the ones in the TDS rate finder for tax year 2026-27. The limit is counted for each person and each "
                "kind of payment from 1 April. The date you enter is taken as the date TDS falls due to be deducted. This page is not linked to TRACES "
                "or the income tax portal, and your ledger is kept only in this browser.",
@@ -80,7 +81,7 @@ def tools(ui):
                 "House rent paid by an individual or HUF not under audit, and buying property: these are deposited by challan-cum-statement, not the 7th. See the "
                 + ui.tool("rent-tds-calculator", "rent TDS calculator") + " and the " + ui.tool("property-purchase-tds-calculator", "property purchase TDS calculator") + ".",
                 "Cash withdrawals (194N, deducted by the bank) and e-commerce sales (194O, where the limit depends on the seller's PAN or Aadhaar).",
-                "Interest or a late fee for a late deposit or a late statement. The rules are not worked out here.",
+                "Interest or a late fee for a late deposit or a late statement: work them out with the " + ui.tool("tds-late-interest-fee-calculator", "TDS late interest and fee calculator") + ".",
                 "If the payee holds a lower deduction certificate or has given a Form 121, the rate or the need to deduct changes. See " + '<a href="/taxbachat/lower-tds-certificate/">the lower TDS certificate page</a>' + ".",
             ])),
             ("Related tools", ui.bullets([

@@ -1216,6 +1216,20 @@ Q("patent-carbon-10", "biz", "Are patent royalty and carbon credits taxed at 10%
   kw="patent royalty 10 percent carbon credit 115bbf 115bbg section 194", s=["itd"])
 # ---- END business-computation block
 
+# ---- BEGIN round-60 tds-late block (interest for late TDS, section 398(3), old 201(1A); late statement fee, section 427, old 234E)
+Q("tds-late-interest", "filing", "What is the interest and late fee if I deduct or deposit TDS late?",
+  "Two kinds of interest, both simple, for every month or part of a month: 1% from the date the TDS should have been deducted to the date "
+  "you deducted it, and 1.5% from the date you deducted it to the date you deposited it, if you deposited after the due date (section "
+  "398(3), the old 201(1A)). A late TDS statement, including the Form 141 for rent or a property purchase, costs ₹200 a day until it is "
+  "filed, but no more than the TDS in it (section 427, the old 234E). Pay both before you file the statement. The Act doesn’t say whether "
+  "a month is a calendar month, so the calculator shows both ways of counting.",
+  br=["lower-tds-certificate"], tl=["tds-late-interest-fee-calculator", "tds-deductor-ledger", "tds-rate-finder"],
+  alt=["201(1a)", "234e", "tds late payment interest", "interest on late deposit of tds", "tds late deduction interest", "1.5% interest tds",
+       "late fee for tds return", "234e late fee", "26qb late fee", "form 141 late fee", "tds deposit late kya hoga", "tds der se jama kiya",
+       "tds not deducted interest", "tds return late fee 200 per day"],
+  kw="tds late interest fee 201(1a) 234e 398 427 deposit deduct statement form 140 141 1% 1.5% 200 per day penalty 271h 461", s=["efile"])
+# ---- END round-60 tds-late block
+
 # ---- BEGIN round-60 business-structure
 Q("business-structure", "biz", "Should I run my business as a sole proprietor, a partnership or LLP, or a private limited company?",
   "On tax alone it depends on the profit and how you take it out. A sole proprietor pays slab rates on the whole profit. A firm or LLP "

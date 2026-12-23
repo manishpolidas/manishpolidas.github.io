@@ -238,6 +238,7 @@ def tools(ui):
              "The deposit and certificate rules for individuals buying property or paying rent are described in general terms. "
              "Ask a chartered accountant about anything unusual.</p>"),
         ],
+        next=[("tds-late-interest-fee-calculator", "Interest and fee if TDS is deducted, deposited or reported late"), ("tds-deductor-ledger", "Keep a TDS ledger for the year")],
         assume="Rates and limits for tax year 2026-27 (1 April 2026 to 31 March 2027), for payments to residents unless stated. Earlier payments are assumed to have been under the limit.",
         sources=SRC_TDS, verified=VERIFIED,
     )

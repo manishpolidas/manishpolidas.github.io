@@ -207,21 +207,99 @@
 
   // The menu in the header closes on a click outside it and on Escape.
   function closeMenus(except) {
-    document.querySelectorAll("details.menu[open],details.look[open]").forEach(function (d) {
+    document.querySelectorAll("details.menu[open],details.look[open],details.lng[open]").forEach(function (d) {
       if (d !== except) d.removeAttribute("open");
     });
   }
   document.addEventListener("click", function (e) {
-    closeMenus(e.target.closest && e.target.closest("details.menu,details.look"));
+    closeMenus(e.target.closest && e.target.closest("details.menu,details.look,details.lng"));
     if (e.target.closest && e.target.closest("#theme")) TB.setTheme(TB.isDark() ? "light" : "dark");
   });
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") return;
-    var d = document.querySelector("details.menu[open],details.look[open]");
+    var d = document.querySelector("details.menu[open],details.look[open],details.lng[open]");
     if (!d) return;
     d.removeAttribute("open");
     d.querySelector("summary").focus();
   });
+  // ---- Languages. TB.lang is the page's language code (from <html lang>); TB.t (a piece of text) and TB.msg (a block
+  // of result text) give it in that language: as it is on an English page, through the language's table on a
+  // translated page (static/i18n.js replaces both).
+  TB.lang = (root.getAttribute("lang") || "en").split("-")[0].toLowerCase();
+  TB.t = TB.msg = function (s) { return s; };
+  // The language picker in the header (<details id="tb-lang">, tools/i18n/picker.py; plain links without JS). A link
+  // keeps the calculator's inputs (the ?query) and remembers the choice (localStorage "tb-lang"). Nothing redirects:
+  // on an English page, a saved language that this page also has is offered in a small banner, which can be dismissed
+  // (remembered in "tb-lang-off" until another language is picked). build.py renders the picker on every page that
+  // has versions; a page with only <html data-langs> (tools/i18n/README.md, "Picker data") gets one from that.
+  // The query is read now, before a calculator takes it off the address (tools.js, calc.js); a calculator that can
+  // write its current inputs as a query (TB.pageQuery, tools.js) gives that instead, so edits made since are kept.
+  var q0 = location.search;
+  (function () {
+    var KEY = "tb-lang", OFF = "tb-lang-off";
+    var get = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+    var put = function (k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} };
+    var pk = document.getElementById("tb-lang") || fromData();
+    if (!pk) return;
+    var keep = function (a) {
+      if (!a.hasAttribute("data-href")) a.setAttribute("data-href", a.getAttribute("href"));
+      var q = location.search || q0;
+      if (q0 && typeof TB.pageQuery === "function") try { q = TB.pageQuery(); } catch (e) {}
+      a.setAttribute("href", a.getAttribute("data-href").split(/[?#]/)[0] + q);
+    };
+    var pick = function (a) { keep(a); put(KEY, a.getAttribute("data-lang")); put(OFF, null); };
+    var links = pk.querySelectorAll("a[data-lang]");
+    pk.addEventListener("toggle", function () { if (pk.open) [].forEach.call(links, keep); });
+    pk.addEventListener("focusin", function (e) { if (e.target.matches && e.target.matches("a[data-lang]")) keep(e.target); });
+    pk.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("a[data-lang]"); if (a) pick(a); });
+    pk.addEventListener("auxclick", function (e) { var a = e.target.closest && e.target.closest("a[data-lang]"); if (a) keep(a); });
+    var saved = get(KEY);
+    if (TB.lang !== "en" || !saved || !/^[a-z]{2,3}$/.test(saved) || saved === "en" || get(OFF) === saved) return;
+    var to = pk.querySelector('a[data-lang="' + saved + '"]'), nm = to && to.querySelector("[lang]");
+    if (!to || !nm) return;
+    // The offer floats over the page (no layout shift) and sits after the header in the reading and Tab order.
+    var b = document.createElement("div"), p = document.createElement("p"), a = document.createElement("a"), x = document.createElement("button");
+    b.className = "lgb"; b.id = "tb-lang-offer"; b.setAttribute("role", "region"); b.setAttribute("aria-label", "Language");
+    a.setAttribute("hreflang", to.getAttribute("hreflang")); a.setAttribute("data-lang", saved);
+    a.setAttribute("href", to.getAttribute("data-href") || to.getAttribute("href"));
+    a.appendChild(nm.cloneNode(true));
+    p.appendChild(document.createTextNode("This page is also in "));
+    p.appendChild(a); p.appendChild(document.createTextNode("."));
+    x.type = "button"; x.className = "lgx"; x.setAttribute("aria-label", "Dismiss"); x.textContent = "\u00d7";
+    a.addEventListener("focus", function () { keep(a); });
+    a.addEventListener("click", function () { pick(a); });
+    x.addEventListener("click", function () { put(OFF, saved); b.remove(); var s = pk.querySelector("summary"); if (s) s.focus(); });
+    b.appendChild(p); b.appendChild(x);
+    var hd = document.querySelector("body>header");
+    if (hd) hd.parentNode.insertBefore(b, hd.nextSibling); else document.body.appendChild(b);
+    keep(a);
+
+    function fromData() {
+      var vs, cur = null;
+      try { vs = JSON.parse(root.getAttribute("data-langs") || "null"); } catch (e) { return null; }
+      var nav = document.querySelector("header .links");
+      if (!vs || vs.length < 2 || !nav) return null;
+      var d = document.createElement("details"), s = document.createElement("summary"), w = document.createElement("div"), ul = document.createElement("ul");
+      d.className = "lng"; d.id = "tb-lang"; w.className = "lgp"; ul.className = "lgl"; ul.setAttribute("lang", "en-IN");
+      vs.forEach(function (v) {
+        if (!v || !v.code || !v.url) return;
+        var li = document.createElement("li"), a = document.createElement("a"), n = document.createElement("span");
+        a.setAttribute("href", v.url); a.setAttribute("hreflang", v.tag || v.code); a.setAttribute("data-lang", v.code);
+        n.setAttribute("lang", v.tag || v.code); if (v.dir === "rtl") n.setAttribute("dir", "rtl");
+        n.textContent = v.native || v.code;
+        if (v.tag ? v.tag === root.getAttribute("lang") : v.code === TB.lang) { a.setAttribute("aria-current", "page"); cur = n; }
+        a.appendChild(n); li.appendChild(a); ul.appendChild(li);
+      });
+      if (!cur) return null;
+      var c = cur.cloneNode(true), h = document.createElement("span");
+      c.className = "lgc"; h.className = "vh"; h.setAttribute("lang", "en-IN"); h.textContent = "Language: ";
+      s.appendChild(h); s.appendChild(c); w.appendChild(ul); d.appendChild(s); d.appendChild(w);
+      nav.appendChild(d);
+      nav.parentNode.classList.add("has-lng");
+      return d;
+    }
+  })();
+
   // Segment groups (div.seg of toggle buttons): one Tab stop per group (roving tabindex) and the arrow keys,
   // Home and End move the choice, as a radio group does. Buttons keep aria-pressed.
   function rove(seg) {

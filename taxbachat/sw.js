@@ -1,6 +1,6 @@
 /* TaxBachat service worker. Scope: /taxbachat/ only. Keeps pages and files on this device so they open without a network.
    Nothing here sends anything anywhere: it only reads from this site and the copies already in this browser. */
-var CACHE = "tb-9918733f8d";
+var CACHE = "tb-30829be747";
 var BASE = "/taxbachat/";
 var SHELL = [
  "/taxbachat/",
@@ -11,14 +11,15 @@ var SHELL = [
  "/taxbachat/privacy/",
  "/taxbachat/assets/favicon.svg",
  "/taxbachat/assets/icon-192.png",
- "/taxbachat/assets/hi.js?v=774d508a",
  "/taxbachat/assets/home.js?v=27d37579",
  "/taxbachat/assets/hub.js?v=0e5176a0",
- "/taxbachat/assets/site.css?v=6da61321",
- "/taxbachat/assets/site.js?v=81c4f3bd",
+ "/taxbachat/assets/i18n.js?v=b686149e",
+ "/taxbachat/assets/i18n/hi.js?v=86dc03a5",
+ "/taxbachat/assets/site.css?v=0fed98a6",
+ "/taxbachat/assets/site.js?v=e7ffc71d",
  "/taxbachat/assets/t/dg-whatif.js?v=1bd8d010",
  "/taxbachat/assets/tax.js?v=1008f45b",
- "/taxbachat/assets/tools.js?v=05beaf66",
+ "/taxbachat/assets/tools.js?v=09490bf4",
  "/taxbachat/assets/fonts/barlow-condensed-latin-600-normal.woff2?v=ba451349",
  "/taxbachat/assets/fonts/barlow-condensed-latin-ext-600-normal.woff2?v=ee77e8f6",
  "/taxbachat/assets/fonts/barlow-latin-400-normal.woff2?v=81419bf5",

@@ -299,7 +299,7 @@ def tools(ui):
                 "You cannot edit a response after submitting it, so keep your documents ready before you start.",
                 "Ask for more time under Seek Adjournment before the date, not after."])),
             ("Spotting a fake notice", fake_html + f'<p>Authenticate a notice on the <a href="{PORTAL}" rel="noopener">e-filing portal</a>, under Authenticate notice/order issued by ITD. Never pay through a link in a message.</p>'),
-            ("Example", "<p>You receive an email saying a deduction of ₹1,80,000 under 80C will be restricted to the ₹1,50,000 limit, with 30 days to respond. This is a proposed adjustment under 143(1)(a). You check your receipts: you really paid ₹1,80,000, but the limit is ₹1.5 lakh, so you agree. The response takes five minutes, and the extra tax is the ₹30,000 at your slab rate plus cess.</p>"),
+            ("Example", "<p>You receive an email saying a deduction of ₹1,80,000 under 80C (now section 123) will be restricted to the ₹1,50,000 limit, with 30 days to respond. This is a proposed adjustment under 143(1)(a), now section 270(1)(a). You check your receipts: you really paid ₹1,80,000, but the limit is ₹1.5 lakh, so you agree. The response takes five minutes, and the extra tax is the ₹30,000 at your slab rate plus cess.</p>"),
             ("Common mistakes", ui.bullets([
                 "Ignoring an email notice because it looks like spam. Always check the portal.",
                 "Paying a demand you could dispute, or disputing one that is right and letting interest grow.",
@@ -320,9 +320,9 @@ def tools(ui):
         return fld(f"{i}_r", label, small, "0")
 
     form2 = (
-        ui.fs("From your return", fld("gi_r", "Gross total income", "", "0") + fld("ded_r", "Deductions (Chapter VI-A)", "80C, 80D and the rest", "0")
+        ui.fs("From your return", fld("gi_r", "Gross total income", "", "0") + fld("ded_r", "Deductions (Chapter VI-A)", "80C, 80D and the rest (now sections 123 to 154)", "0")
                + fld("ti_r", "Total income", "", "0") + fld("tax_r", "Tax with surcharge and cess", "", "0")
-               + fld("int_r", "Interest 234A, 234B and 234C", "Total", "0") + fld("fee_r", "Late fee 234F", "", "0")
+               + fld("int_r", "Interest 234A, 234B and 234C", "Total. Now sections 423, 424 and 425", "0") + fld("fee_r", "Late fee 234F", "Now section 428", "0")
                + fld("paid_r", "Taxes paid", "TDS, TCS, advance tax and self-assessment tax", "0"))
         + ui.fs("From the intimation", fld("gi_i", "Gross total income", "", "0") + fld("ded_i", "Deductions", "", "0")
                  + fld("ti_i", "Total income", "", "0") + fld("tax_i", "Tax with surcharge and cess", "", "0")
@@ -340,7 +340,7 @@ def tools(ui):
         blurb="Enter the figures from your return and from the intimation to see each difference, the likely reason and the fix.",
         keywords=["intimation", "143(1)", "refund lower", "demand", "tds not credited", "deduction disallowed", "rectification", "outstanding demand", "cpc"],
         h1="Intimation 143(1) checker",
-        lede="Type the figures from your return and from the intimation. The checker lists every difference, the usual reason, and the step to take: "
+        lede="Type the figures from your return and from the intimation (section 270(1) of the 2025 Act, old 143(1)). The checker lists every difference, the usual reason, and the step to take: "
              "rectification, a revised or updated return, a reply to a demand, or a grievance. Nothing leaves your browser.",
         form=form2,
         script="t/notice-checker.js",

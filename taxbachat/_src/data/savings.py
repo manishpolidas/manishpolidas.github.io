@@ -23,7 +23,7 @@ B = [
         need=["Receipts or statements for each payment", "Form 130 (formerly Form 16), to see what payroll already counted"],
         watch=[
             "Old regime only: the new regime has no 80C.",
-            "₹1.5 lakh is one limit for everything on the list, your own NPS contributions under 80CCD(1) and pension plans under 80CCC included.",
+            "₹1.5 lakh is one limit for everything on the list, your own NPS contributions under 80CCD(1) (now section 124) and pension plans under 80CCC included.",
         ],
         refs=[
             ("Income-tax Act, 2025: section 123 (deductions for life insurance, provident fund and similar)", "https://www.incometaxindia.gov.in/w/section-123-96"),
@@ -169,7 +169,7 @@ B = [
         slug="life-insurance-premium",
         name="Life insurance premiums",
         short="Life insurance",
-        line="Premiums for life cover on you, your spouse or your children count for 80C in the old regime, up to 10% of the sum assured. A payout on death is tax-free in both regimes.",
+        line="Premiums for life cover on you, your spouse or your children count for 80C in the old regime, up to 10% of the sum assured. A payout on death is tax-free in both regimes (Schedule II of the 2025 Act, the old 10(10D)).",
         topic="save", kind="Deduction", by="Y", regime="old",
         upto=46800, basis="on ₹1,50,000, under 80C (a shared limit)",
         dl="mar31", who=["salaried", "parent", "biz"],
@@ -307,7 +307,7 @@ B = [
         steps=[
             ("Open an NPS account", "Online through eNPS or at a bank, with PAN and Aadhaar."),
             ("Put in ₹50,000 by 31 March", "Into Tier I, the locked-in retirement account. Tier II doesn't count."),
-            ("Claim it with your employer or in your return", "It is separate from 80C, so even when 80C is full this still cuts your tax."),
+            ("Claim it with your employer or in your return", "It is separate from 80C (now section 123), so even when 80C is full this still cuts your tax."),
         ],
         need=["Your PRAN and the contribution statement"],
         watch=[
@@ -557,7 +557,7 @@ B = [
         slug="general-provident-fund-gpf",
         name="General Provident Fund (GPF) for government staff",
         short="GPF",
-        line="What government employees subscribe to their GPF counts for 80C in the old regime. The interest and the final payout are tax-free in both regimes, except interest on subscriptions above ₹5 lakh in a year.",
+        line="What government employees subscribe to their GPF counts for 80C (now section 123) in the old regime. The interest and the final payout are tax-free in both regimes, except interest on subscriptions above ₹5 lakh in a year.",
         meta="GPF subscriptions count for 80C in the old regime. Interest and the payout are tax-free in both regimes, except interest on over ₹5 lakh a year.",
         topic="save", kind="Tax-free later", by="E", regime="both",
         upto=46800, basis="on ₹1,50,000 under 80C (a shared limit), in the old regime",
@@ -599,7 +599,7 @@ B = [
         need=["Your PRAN and an active Tier I account"],
         watch=[
             "Old regime only.",
-            "It is a separate deduction from your own NPS contribution under 80CCD(1B); the same rupee can't be claimed twice.",
+            "It is a separate deduction from your own NPS contribution under 80CCD(1B) (now section 124); the same rupee can't be claimed twice.",
         ],
         refs=[
             ("Income-tax Act, 2025: Schedule XV, paragraph 1(w)", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),

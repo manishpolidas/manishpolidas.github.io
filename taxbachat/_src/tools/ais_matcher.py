@@ -58,7 +58,7 @@ def tools(ui):
            + fld("p_oth", "Fees, commission, business and other income", "", "0")
            + fld("t_claim", "TDS you will claim", "From Form 16 or your own records", "0")
            + seg("regime", "Regime you will file in", [("new", "New"), ("old", "Old")], p="regime")
-           + fld("d_ded", "Deductions you will claim", "Old regime only: 80C, 80D and the rest, added up", "0")
+           + fld("d_ded", "Deductions you will claim", "Old regime only: 80C, 80D and the rest (now sections 123 to 154), added up", "0")
            + fld("age", "Your age on 31 March", "", "35", p="age")),
         "Type the figures as they will appear in your return, or press the button to bring in what you kept. Leave blank what you have none of.")
     plan += '<p class="doc-keep small"><button type="button" class="lnk ais-fill">Fill from my profile and Form 16 reader</button></p>'
@@ -156,7 +156,7 @@ def tools(ui):
                 "There is no limit on how many times you can modify feedback you gave, and you can download an acknowledgement receipt for it."]) +
              "<p class=\"small\">From the e-filing portal’s AIS FAQs, read 17 December 2026. Listed under sources below.</p>"),
             ("What it reads", "<p>It sorts each line by the words on it and by the section code of the deduction: salary (192), interest (194A and bank "
-             "interest), dividends (194), rent (194I), fees and commission (194J, 194C, 194H), sales of shares and units, cash deposits, property, credit cards, money sent abroad, tax collected at source "
+             "interest), dividends (194), rent (194I), fees and commission (194J, 194C, 194H; all now in the table of section 393), sales of shares and units, cash deposits, property, credit cards, money sent abroad, tax collected at source "
              "(206C), and refunds. Where it finds a TAN, it lists the deductor. It does <b>not</b> keep your name, PAN, or the file; a PAN found in the text is shown masked.</p>"),
             ("The rules this page uses", rules),
             ("Questions", ui.faq([

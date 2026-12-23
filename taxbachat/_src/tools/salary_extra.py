@@ -53,7 +53,7 @@ def tools(ui):
         + ui.fs("For the extra tax",
                 seg("regime", "Regime", [("new", "New"), ("old", "Old")], p="regime")
                 + fld("salary", "Your gross salary a year", "Before this package; blank skips the tax", "18,00,000", p="salary")
-                + fld("ded", "Old regime deductions", "80C, 80D and the rest. Old regime only", "0")
+                + fld("ded", "Old regime deductions", "80C, 80D and the rest (now sections 123 to 154). Old regime only", "0")
                 + fld("age", "Your age on 31 March", "", "30", p="age"))
     )
     reloc = dict(
@@ -154,7 +154,7 @@ def tools(ui):
         sections=[
             ("How it works", ui.steps([
                 ("Add the pay", "Fixed pay, bonus, RSU value at vest and the ESOP perquisite are all salary. Employer PF and NPS above ₹7.5 lakh a year are added too."),
-                ("Run both regimes", "The new regime takes the ₹75,000 standard deduction and the employer NPS deduction. The old regime adds the HRA exemption, 80C, 80D and home-loan interest."),
+                ("Run both regimes", "The new regime takes the ₹75,000 standard deduction and the employer NPS deduction. The old regime adds the HRA exemption, 80C, 80D (now sections 123 and 126) and home-loan interest."),
                 ("Estimate TDS", "Your employer spreads the tax on fixed pay over the months and adds the extra when the bonus, vest or exercise lands. Under section 392 of the Act it works from your declarations."),
                 ("Rank the next steps", "Each step is worked on your own numbers, in the regime that costs less.")])),
             ("Worked example", "<p>Fixed pay ₹30 lakh, a ₹3 lakh bonus and ₹8 lakh of RSUs make ₹41 lakh of salary. In the new regime, after the ₹75,000 standard deduction, taxable income is ₹40,25,000: "

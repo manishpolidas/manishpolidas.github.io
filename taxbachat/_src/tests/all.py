@@ -87,6 +87,12 @@ def main():
         print(("PASS " if results[-1][1] else "FAIL ") + results[-1][0], flush=True)
     # --- end page_figures block ---
 
+    # --- add-only block (section_numbers, R62): an old 1961 Act section on a page comes with its 2025 number ---
+    for f in ["tests/section_numbers.py"]:
+        results.append(run(os.path.basename(f), [py, f], env))
+        print(("PASS " if results[-1][1] else "FAIL ") + results[-1][0], flush=True)
+    # --- end section_numbers block ---
+
     jobs = [("run.js", [node, "tests/run.js"])]
     for f in sorted(os.listdir(TESTS)):
         if not f.endswith(".js") or f in HELPERS or f == "run.js":

@@ -1,0 +1,32 @@
+[
+ {
+  "page": "belated-return-2025-26/",
+  "old": "139(4)",
+  "context": "",
+  "reason": "A return for tax year 2025-26, filed under the Income-tax Act, 1961: the old sections are the law for it"
+ },
+ {
+  "page": "belated-return-2025-26/",
+  "old": "234F",
+  "context": "",
+  "reason": "A return for tax year 2025-26, filed under the Income-tax Act, 1961: the late fee is the old 234F"
+ },
+ {
+  "page": "revised-return-2025-26/",
+  "old": "139(5)",
+  "context": "",
+  "reason": "A return for tax year 2025-26, revised under the Income-tax Act, 1961: the old section is the law for it"
+ },
+ {
+  "page": "rnor-calculator/",
+  "old": "10(15)",
+  "context": "check the 2025 Act numbe",
+  "reason": "The FCNR(B) and RFC interest exemption (old 10(15)(iv)(fa)) was not found in the Act text read for this test; the page says to check the 2025 Act number rather than guess it"
+ },
+ {
+  "page": "",
+  "old": "80C",
+  "context": "80C and savings",
+  "reason": "The name of a topic (config.TOPICS) in menus and lists, not a citation; the topic's pages and the 80C break give section 123"
+ }
+]

@@ -65,7 +65,7 @@ def _hra(ui):
                       + _wide(city)))
         + _if("how=rows", per)
         + ui.opt("Other income and old-regime deductions",
-                 fld("ded", "Other deductions in the old regime", "80C, 80D, NPS, home-loan interest and the like")
+                 fld("ded", "Other deductions in the old regime", "80C, 80D, NPS (now sections 123 to 126), home-loan interest and the like")
                  + fld("other", "Other income a year", "Interest and other income taxed at slab rates")
                  + fld("age", "Your age on 31 March 2027", "", "30", p="age"))
     )
@@ -174,9 +174,9 @@ def _parents(ui):
                 seg("page", "Their age", [("0", "Under 60"), ("60", "60 to 79"), ("80", "80+")], "On 31 March 2027", pick=1)
                 + fld("ppen", "Pension or salary a year", "Taxed as salary, after the standard deduction", "3,00,000")
                 + fld("pint", "Interest and other income a year", "Bank interest and the like", "1,00,000")
-                + fld("pded", "Their old-regime deductions", "80C, 80D, 80TTB and the like"))
+                + fld("pded", "Their old-regime deductions", "80C, 80D, 80TTB and the like (now sections 123 to 154)"))
         + ui.opt("Your other income and old-regime deductions",
-                 fld("ded", "Your other deductions in the old regime", "80C, 80D, NPS, home-loan interest", "4,25,000")
+                 fld("ded", "Your other deductions in the old regime", "80C, 80D, NPS (now sections 123 to 126), home-loan interest", "4,25,000")
                  + fld("other", "Your other income a year")
                  + fld("age", "Your age on 31 March 2027", "", "35", p="age"))
     )
@@ -266,7 +266,7 @@ def _home(ui):
     years = [("done", "Before April 2022, or none"), ("2026", "2026-27, this year"), ("2025", "2025-26"),
              ("2024", "2024-25"), ("2023", "2023-24"), ("2022", "2022-23"), ("no", "Not finished yet")]
     first = [("no", "No, or not sure"), ("ee", "80EE: loan sanctioned in 2016-17"),
-             ("eea", "80EEA: loan sanctioned April 2019 to March 2022")]
+             ("eea", "80EEA (now section 131): loan sanctioned April 2019 to March 2022")]
     form = (
         ui.fs("Your home loan",
               _wide(seg("use", "The home", [("self", "I live in it, or it’s empty"), ("let", "It’s let out")]))
@@ -292,7 +292,7 @@ def _home(ui):
         + ui.opt("Your other old-regime deductions",
                  fld("epf", "Your own EPF a year", "It shares the ₹1.5 lakh 80C limit with the principal", p="epf")
                  + fld("c80", "Other 80C: PPF, ELSS, insurance, school fees")
-                 + fld("dedx", "Other deductions: 80D, NPS and the like")
+                 + fld("dedx", "Other deductions: 80D, NPS and the like (now sections 124 to 154)")
                  + fld("age", "Your age on 31 March 2027", "", "35", p="age"))
     )
     rules = ui.table(["", "Old regime", "New regime"], [
@@ -413,7 +413,7 @@ def _nps(ui):
                  + fld("ret", "Return a year, %", "An assumption: 9% if blank", "9", dec=True)
                  + fld("grow", "Pay rise a year, %", "An assumption: 5% if blank", "5", dec=True))
         + ui.opt("Other income and old-regime deductions",
-                 fld("ded", "Other deductions in the old regime", "80C, 80D, HRA exemption, home-loan interest")
+                 fld("ded", "Other deductions in the old regime", "80C, 80D (now sections 123 and 126), HRA exemption, home-loan interest")
                  + fld("other", "Other income a year"))
     )
     return dict(
@@ -458,7 +458,7 @@ def _nps(ui):
                 "<b>14% in the new regime</b> for every employer; <b>10% in the old</b> for private employers and "
                 "public sector companies, 14% for central and state government (section 124(1) and (2)).",
                 "<b>Basic pay plus DA</b> that the terms of employment count; no other allowances.",
-                "<b>Separate from 80C.</b> It doesn’t use the ₹1.5 lakh 80C limit or the extra ₹50,000 for your own NPS.",
+                "<b>Separate from 80C.</b> It doesn’t use the ₹1.5 lakh 80C (now section 123) limit or the extra ₹50,000 for your own NPS.",
                 "<b>₹7.5 lakh a year</b> is the cap on employer EPF, NPS and superannuation together.",
                 "<b>Locked in</b> until 60, apart from limited partial withdrawals.",
             ])),
@@ -510,7 +510,7 @@ def _car(ui):
                 + seg("regime", "Your regime", [("new", "New"), ("old", "Old")], p="regime")
                 + fld("k", "What the car costs your employer a year", "Lease, fuel, upkeep, insurance, driver: to compare with taking it as salary"))
         + ui.opt("Other income and old-regime deductions",
-                 fld("ded", "Deductions in the old regime", "80C, 80D, HRA exemption and the like")
+                 fld("ded", "Deductions in the old regime", "80C, 80D (now sections 123 and 126), HRA exemption and the like")
                  + fld("other", "Other income a year")
                  + fld("age", "Your age on 31 March 2027", "", "40", p="age"))
     )

@@ -1923,7 +1923,7 @@ def calc_body():
         + fld("home", "Home-loan interest", "A home you live in. Cap ₹2 lakh")
         + fld("e80", "Education-loan interest, 80E", "No cap")
         + fld("g80", "Donations you can deduct, 80G", "After the 50% or 100% rule")
-        + fld("oth", "Other deductions", "80DD, 80DDB, 80U, 80TTA and the rest")
+        + fld("oth", "Other deductions", "80DD, 80DDB, 80U, 80TTA and the rest (now sections 123 to 154)")
         + fld("pt", "Professional tax", "Up to ₹2,500")
         + '</fieldset><p class="small"><button class="lnk" id="reset" type="button">Start again</button></p></form>'
     )

@@ -37,8 +37,8 @@ def tools(ui):
              + fld("d80self", "Health premium: you, spouse and children", "Paid in the year", "0")
              + fld("d80par", "Health premium: your parents", "Paid in the year", "0")
              + chk("parSenior", "A parent is 60 or older")
-             + fld("c80", "Other 80C", "PPF, ELSS, life insurance, tuition; not your PF", "0")
-             + fld("nps1b", "Your own NPS (80CCD(1B))", "Over ₹50,000 counts under 80CCD(1), within the 80C limit", "0")
+             + fld("c80", "Other 80C", "PPF, ELSS, life insurance, tuition; not your PF. 80C is now section 123", "0")
+             + fld("nps1b", "Your own NPS (80CCD(1B))", "Over ₹50,000 counts under 80CCD(1), within the 80C limit (now sections 124 and 123)", "0")
              + fld("homeInt", "Home-loan interest a year (a home you already have)", "Your share, the part you claim", "0", p="home")
              + fld("homePrin", "Home-loan principal a year (a home you already have)", "Your share, the part you claim", "0", p="prin"),
              "Tick the events below that are planned or have happened this tax year. Events that are not ticked are ignored.")
@@ -147,7 +147,7 @@ def tools(ui):
                 "<b>HRA after a move.</b> HRA is the least of the HRA received, rent less 10% of basic pay, and 50% (8 big cities) or 40% of basic pay, worked month by month for each city. "
                 "See the " + tl("hra-calculator", "HRA calculator") + ". <i>Status: from this site’s HRA page.</i>",
                 "<b>Home loan.</b> Interest up to ₹2 lakh on a home you live in, principal and stamp duty inside the ₹1.5 lakh 80C limit, old regime only. HRA and a loan can both be claimed if you really "
-                "live in the rented home. The first-time-buyer deductions (80EE and 80EEA) are closed for new loans. See " + tl("hra-and-home-loan-together", "HRA and a home loan together") + ". "
+                "live in the rented home. The first-time-buyer deductions (80EE and 80EEA, now sections 130 and 131) are closed for new loans. See " + tl("hra-and-home-loan-together", "HRA and a home loan together") + ". "
                 "<i>Status: from this site’s home pages; stamp duty inside 80C is stated from the Act as commonly understood and is not in this site’s data, so confirm it.</i>",
                 "<b>Gratuity and leave.</b> Gratuity is tax-free up to the least of ₹20 lakh over your career, 15 ÷ 26 × last basic × years, and what you received. Leave encashment on leaving is tax-free up to the least of the cash, "
                 "₹25 lakh over your career and 10 months’ average pay. See the " + tl("gratuity-calculator", "gratuity") + " and " + tl("leave-encashment-calculator", "leave encashment") + " calculators. <i>Status: from this site’s calculators; the leave-day cap is not worked here.</i>",

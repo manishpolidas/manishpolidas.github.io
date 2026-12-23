@@ -33,7 +33,7 @@ def tools(ui):
            "Non-resident (NRO and NRE accounts) is not covered here: see the NRE and NRO calculator.")
         + fs("Your other income",
              fld("inc", "Other taxable income this year", "Salary, rent, pension and so on, before the deductions below. 0 if none.", "6,00,000")
-             + fld("ded", "Deductions you will claim from it", "Old regime only: 80C, 80D and so on. Leave 0 if none.", "0"))
+             + fld("ded", "Deductions you will claim from it", "Old regime only: 80C, 80D and so on (now sections 123 to 154). Leave 0 if none.", "0"))
         + ui.rep("b", "Your interest, account by account", row, label="Account", add="Add another account", most=30,
                  note="One row per account or deposit. Rows with the same bank name are added together for the TDS limit.")
     )
@@ -44,7 +44,7 @@ def tools(ui):
         next=[("rbi-floating-rate-bonds-calculator", "RBI floating rate bonds against an FD"), ("form-15g-15h-checker", "Can you file Form 15G or 15H?")],
         group="money", also=["filing"], order=47,
         name="Interest income tax and TDS planner",
-        blurb="Add up savings, FD, RD and post office interest across banks: TDS bank by bank, the 80TTA or 80TTB deduction, and tax still to pay.",
+        blurb="Add up savings, FD, RD and post office interest across banks: TDS bank by bank, the 80TTA or 80TTB deduction (now section 153), and tax still to pay.",
         keywords=["interest income", "fd interest", "savings interest", "tds on interest", "80tta", "80ttb", "senior citizen", "post office",
                   "bank interest", "194a", "393", "form 121", "15g", "15h", "multiple banks"],
         h1="Interest income tax and TDS planner",

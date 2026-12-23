@@ -157,8 +157,8 @@ def tools(ui):
               + fld("ceil", "EPF wage ceiling a month", "₹25,000 since 17 September 2026. Type 15,000 if your employer still uses the old one", "25,000")
               + fld("ptx", "Professional tax a year, from your payslip", "Overrides the table. Type 0 if you pay none", "0")
               + chk("woman", "I am a woman", "Maharashtra charges women nothing up to ₹25,000 a month")
-              + fld("other80c", "Other 80C savings a year", "PPF, ELSS, life cover. Your own PF already counts. Old regime only")
-              + fld("dedOther", "Other old-regime deductions a year", "80D health insurance, home-loan interest, NPS 80CCD(1B)"),
+              + fld("other80c", "Other 80C savings a year", "PPF, ELSS, life cover. Your own PF already counts. Old regime only. 80C is now section 123")
+              + fld("dedOther", "Other old-regime deductions a year", "80D health insurance, home-loan interest, NPS 80CCD(1B); now sections 126, 22 and 124"),
               "Optional")
     )
 
@@ -271,7 +271,7 @@ def tools(ui):
              + fld("basic", "Basic pay plus DA a year", "Sets the NPS limit. Blank means half your salary", "auto", p="basic"),
              "Some employers let you move part of a bonus into your NPS account, which comes off your taxable income.")
         + opt("More detail",
-              fld("ded", "Old-regime deductions and exemptions a year", "80C, 80D, HRA exemption, home-loan interest: all together. Old regime only", "0")
+              fld("ded", "Old-regime deductions and exemptions a year", "80C, 80D (now sections 123 and 126), HRA exemption, home-loan interest: all together. Old regime only", "0")
               + fld("enps", "Employer NPS you already get a year", "Already inside your salary figure", "0")
               + chk("govt", "I work for the government", "Employer NPS counts up to 14% of basic in the old regime too")
               + fld("age", "Your age on 31 March 2027", "60 or more changes the old regime only", "30", p="age"),
@@ -324,7 +324,7 @@ def tools(ui):
             ])),
             ("Taking part of a bonus as employer NPS", "<p>If your employer allows it, you can ask for part of a bonus to go into your NPS account as an employer "
              "contribution. The amount is not taxed as salary, up to 14% of your basic pay and DA a year in the new regime (the old regime allows 10%, "
-             "or 14% for government staff). It counts on top of the ₹1.5 lakh under 80C and the ₹50,000 for your own NPS. You lose the cash today: "
+             "or 14% for government staff). It counts on top of the ₹1.5 lakh under 80C (now section 123) and the ₹50,000 for your own NPS. You lose the cash today: "
              "the money is locked until 60 apart from limited withdrawals, and part of what you take out later is taxed. Employer money into EPF, NPS "
              "and superannuation above ₹7.5 lakh a year in total is taxed as salary.</p>"
              f"<p>See the {tool('employer-nps-calculator', 'employer NPS calculator')} for the long-run picture.</p>"),
@@ -369,8 +369,8 @@ def tools(ui):
               fld("hraPct", "HRA as a share of basic pay", "Blank means 50% in the big 8 cities and 40% elsewhere", "auto", dec=True)
               + fld("ptx", "Professional tax a year, from your payslip", "Overrides the table", "0")
               + chk("woman", "I am a woman", "Maharashtra charges women nothing up to ₹25,000 a month")
-              + fld("other80c", "Other 80C savings a year", "Your own PF already counts. Old regime only")
-              + fld("dedOther", "Other old-regime deductions a year", "80D, home-loan interest, NPS 80CCD(1B)"),
+              + fld("other80c", "Other 80C savings a year", "Your own PF already counts. Old regime only. 80C is now section 123")
+              + fld("dedOther", "Other old-regime deductions a year", "80D, home-loan interest, NPS 80CCD(1B); now sections 126, 22 and 124"),
               "Optional")
     )
     hike = dict(
@@ -468,8 +468,8 @@ def tools(ui):
              + fld("basicPct", "Basic pay as a share of fixed pay", "A percentage. Blank means 50%", "50", dec=True)
              + chk("incl", "Fixed pay is a CTC that includes employer PF and gratuity", "Untick if the offer’s fixed pay is what you are paid and PF comes on top", on=True))
         + opt("Deductions in the old regime",
-              fld("other80c", "Other 80C savings a year", "Your own PF already counts")
-              + fld("dedOther", "Other deductions a year", "80D, home-loan interest, NPS 80CCD(1B)"), "Optional")
+              fld("other80c", "Other 80C savings a year", "Your own PF already counts. 80C is now section 123")
+              + fld("dedOther", "Other deductions a year", "80D, home-loan interest, NPS 80CCD(1B); now sections 126, 22 and 124"), "Optional")
     )
     offers = dict(
         slug="compare-job-offers", rbar=True, group="salary", order=17, layout="stack",
@@ -552,8 +552,8 @@ def tools(ui):
               + seg("pf", "Your PF is worked on", [("full", "Full basic pay"), ("cap", "Wage ceiling only")])
               + seg("city", "Where you live", [("metro", "Big 8 city"), ("other", "Elsewhere")], "Big 8: Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune, Ahmedabad", p="city", pick=1)
               + fld("rent", "Rent you pay a year", "Old regime only", "0", p="rent")
-              + fld("other80c", "Other 80C savings a year", "Your own PF already counts. Old regime only")
-              + fld("dedOther", "Other old-regime deductions a year", "80D, education-loan interest"), "Optional")
+              + fld("other80c", "Other 80C savings a year", "Your own PF already counts. Old regime only. 80C is now section 123")
+              + fld("dedOther", "Other old-regime deductions a year", "80D, education-loan interest (now sections 126 and 129)"), "Optional")
     )
     first = dict(
         slug="first-job-tax-calculator", group="salary", order=18,

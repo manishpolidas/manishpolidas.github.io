@@ -117,7 +117,7 @@ def tools(ui):
                 fld("salary", "Gross salary a year", "Including these allowances; to work out the tax. Blank to skip",
                     "15,00,000", p="salary"))
         + ui.opt("Other income and old-regime deductions",
-                 fld("ded", "Other deductions in the old regime", "80C, 80D, NPS, HRA, home-loan interest and the like")
+                 fld("ded", "Other deductions in the old regime", "80C, 80D, NPS (now sections 123 to 126), HRA, home-loan interest and the like")
                  + fld("other", "Other income a year", "Interest and other income taxed at slab rates")
                  + fld("age", "Your age on 31 March 2027", "", "30", p="age"))
     )

@@ -135,7 +135,7 @@ def tools(ui):
                  ["Unlisted", "24 months or less", "Your slab rate", "None"],
                  ["Unlisted", "More than 24 months", "12.5% with no indexation (section 112, now 197)", "None"]])
              + "<p>The 2018 rule, the ₹1.25 lakh and the 15% cap on surcharge are the same in the old and new regimes. "
-               "In the new regime the 87A rebate does not reduce tax on these gains. In the old regime the rebate (up to ₹12,500, where total income is ₹5 lakh or less) can cover tax on short-term gains on listed shares and equity funds, but not on long-term gains. Unused basic exemption can reduce the gains in both regimes: a resident whose "
+               "In the new regime the 87A rebate (now section 156) does not reduce tax on these gains. In the old regime the rebate (up to ₹12,500, where total income is ₹5 lakh or less) can cover tax on short-term gains on listed shares and equity funds, but not on long-term gains. Unused basic exemption can reduce the gains in both regimes: a resident whose "
                "other income is below the basic exemption limit has the difference taken off the gains first.</p>"),
             ("A worked example", f"<p>You bought 500 shares of a listed company on 10 June 2024 at ₹600, paying ₹300 in "
              f"brokerage and stamp duty. You sold them on 20 October 2026 at ₹1,100, paying ₹400 in charges. Your other "
@@ -342,7 +342,7 @@ def tools(ui):
                  "No. The ₹1.25 lakh limit is only for equity-oriented funds and listed shares."),
                 ("Do I need to pay tax if my income is low?",
                  "A resident whose other income is below the basic exemption limit has the unused part taken off the gains "
-                 "first. The 87A rebate helps with slab-rate gains but not with tax at 20% or 12.5%."),
+                 "first. The 87A rebate (now section 156) helps with slab-rate gains but not with tax at 20% or 12.5%."),
             ])),
         ],
         sources=[INH_SRC, ACT, MEMO, ("AMFI: how mutual fund categories are defined (SEBI categorisation)", "https://www.amfiindia.com/")],
@@ -449,7 +449,7 @@ def tools(ui):
                  "Choose debt fund. Lots bought from 1 April 2023 are taxed at your slab rate whatever the holding period, and older lots "
                  "become long-term, at 12.5%, after 24 months."),
                 ("What is the tax if I redeem everything in one year and earn little otherwise?",
-                 "Enter your other income: if it is below the basic exemption limit, the unused part reduces the gains first. The 87A rebate: new regime, none on these gains; old regime, it can cover the 20% short-term tax (income up to ₹5 lakh) but not the 12.5% long-term tax."),
+                 "Enter your other income: if it is below the basic exemption limit, the unused part reduces the gains first. The 87A rebate (now section 156): new regime, none on these gains; old regime, it can cover the 20% short-term tax (income up to ₹5 lakh) but not the 12.5% long-term tax."),
             ])),
         ],
         sources=[ACT, MEMO, ("AMFI: investor education on capital gains statements", "https://www.amfiindia.com/")],
@@ -609,7 +609,7 @@ def tools(ui):
         sections=[
             ("How dividends are taxed", ui.steps([
                 ("In your hands", "Since 2020-21 companies and funds do not pay tax on dividends. You pay it, as income from other sources, in the year the dividend is paid."),
-                ("At your slab rate", "The dividends are added to your other income. In the new regime the 87A rebate can make the tax nil if your total income is up to ₹12 lakh. "
+                ("At your slab rate", "The dividends are added to your other income. In the new regime the 87A rebate (now section 156) can make the tax nil if your total income is up to ₹12 lakh. "
                  "The surcharge on the dividend part is capped at 15%."),
                 ("TDS comes off first", "A company or mutual fund that pays you more than ₹10,000 in the year deducts 10% before paying. The limit is for each payer, not in total."),
                 ("Settle the difference", "If TDS is more than your tax, claim a refund in your return. If it is less, pay the rest as advance tax or self-assessment tax."),

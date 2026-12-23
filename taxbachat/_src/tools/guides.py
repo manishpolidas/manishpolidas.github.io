@@ -120,7 +120,7 @@ GUIDES = [
         keys=[
             ("Pick the regime on your real numbers", "₹12.75 lakh of salary, no tax",
              "The new regime is the default. It takes no tax on taxable income up to ₹12 lakh, which is ₹12.75 lakh "
-             "of salary after the ₹75,000 standard deduction. The old regime only wins when HRA, 80C, 80D, home-loan "
+             "of salary after the ₹75,000 standard deduction. The old regime only wins when HRA, 80C, 80D (now sections 123 and 126), home-loan "
              "interest and NPS add up to a lot. With no business income you can switch each year in a return filed "
              "on time. See [[choose-the-cheaper-regime]] and [[rebate-87a-new-regime|the ₹12 lakh rebate]]."),
             ("Put part of your pay into employer NPS", "Up to 14% of basic pay and DA",
@@ -253,7 +253,7 @@ GUIDES = [
              "change your mind when you file. With salary of ₹12.75 lakh or less and no other income, the new regime "
              "charges nothing, so the old one can’t beat it. See [[choose-the-cheaper-regime]]."),
             ("Form 124 only if you claim something", "Form 124, the old 12BB",
-             "In the old regime you tell your employer about rent, 80C savings and other claims on Form 124 (Form "
+             "In the old regime you tell your employer about rent, 80C (now section 123) savings and other claims on Form 124 (Form "
              "12BB until March 2026), with proofs, usually between January and March. Without it, tax is deducted "
              "with no deductions; missed claims can still go in your return. See [[hra-exemption]] and "
              "[[claim-what-your-employer-missed]]."),
@@ -267,7 +267,7 @@ GUIDES = [
              "regime 80C gives nothing, so pick by goal: [[ppf]] is tax-free in both regimes, and long-term gains on "
              "equity funds are tax-free up to ₹1.25 lakh a year. In the old regime [[elss]] and PPF also count for "
              "80C. See [[epf-and-vpf]]."),
-            ("Health cover from work, and your own", "₹25,000 under 80D, old regime",
+            ("Health cover from work, and your own", "₹25,000 under 80D (now section 126), old regime",
              "Group health insurance your employer pays for isn’t taxed, but it ends with the job. A policy you buy "
              "yourself counts under 80D up to ₹25,000 a year in the old regime. See "
              "[[employer-group-health-insurance]] and [[health-insurance-80d]]."),
@@ -450,7 +450,7 @@ GUIDES = [
         lede="Freelance income is taxed as income from a profession. For most freelancers presumptive tax keeps it "
              "simple: declare half your receipts as profit, keep no books, and pay the year’s tax in one go by 15 "
              "March.",
-        short="If your work is a listed profession and receipts stay under ₹75 lakh, 44ADA taxes half of them. Pay "
+        short="If your work is a listed profession and receipts stay under ₹75 lakh, 44ADA (now section 58) taxes half of them. Pay "
               "advance tax by 15 March, register for GST once you cross ₹20 lakh, file a LUT for foreign clients, "
               "and file by 31 August 2027.",
         who=[
@@ -492,7 +492,7 @@ GUIDES = [
              "use 44ADA in the same year. See [[home-office-costs-for-freelancers]] and [[business-expenses]]."),
             ("Your own retirement and health cover", "₹50,000 for NPS, old regime",
              "No employer means no EPF or group health cover. In the old regime your own NPS gets up to ₹50,000 "
-             "over the ₹1.5 lakh 80C limit, and health insurance counts under 80D. PPF stays tax-free in both "
+             "over the ₹1.5 lakh 80C limit (now section 123), and health insurance counts under 80D (section 126). PPF stays tax-free in both "
              "regimes. See [[nps-extra-50000]], [[health-insurance-80d]] and [[ppf]]."),
         ],
         plan=year(
@@ -559,7 +559,7 @@ GUIDES = [
         h1="A salary and side income: how it’s taxed",
         lede="Freelance work, consulting or a small business on the side is added to your salary and taxed at your "
              "top slab rate. Your employer’s TDS doesn’t cover it, so the planning is yours.",
-        short="Side income adds to your salary, and the tax on it is yours to pay as advance tax. 44ADA can tax half "
+        short="Side income adds to your salary, and the tax on it is yours to pay as advance tax. 44ADA (now section 58) can tax half "
               "of professional receipts. A return with business income is due by 31 August 2027, and the regime "
               "choice becomes harder to undo.",
         who=[
@@ -701,13 +701,13 @@ GUIDES = [
             ("Salary", "Gross pay, less old-regime exemptions such as HRA, less the standard deduction."),
             ("House property", "For each property: rent less municipal tax, then 30%, then loan interest. A home you "
              "live in is nil, less interest in the old regime."),
-            ("Business or profession", "Profit from freelance work or F&O trading, or 50% of receipts under 44ADA."),
+            ("Business or profession", "Profit from freelance work or F&O trading, or 50% of receipts under 44ADA (now section 58)."),
             ("Capital gains", "Each sale, short-term or long-term; set capital losses off within the rules."),
             ("Other sources", "Interest, dividends, a family pension, gifts above ₹50,000 from people who aren’t "
              "relatives."),
             ("Set off and carry forward", "Use the losses each head allows; carry the rest forward by filing on "
              "time."),
-            ("Deductions", "Old regime: 80C, 80D and the rest. New regime: few, such as your employer’s NPS."),
+            ("Deductions", "Old regime: 80C, 80D and the rest (now sections 123 to 154). New regime: few, such as your employer’s NPS."),
             ("Tax", "Slab rates on ordinary income and special rates on gains, then the rebate, surcharge and 4% "
              "cess, less TDS, TCS and advance tax."),
         ]), ("where", "What goes where", "table", [
@@ -838,7 +838,7 @@ GUIDES = [
                 "Sell the foreign assets you planned to sell, while the gains stay outside Indian tax.",
                 "Recheck your status each year: it is worked out afresh."]),
             ("By the due date each year", "2027-07", [
-                "File as RNOR (ITR-2 or ITR-3), with the 89A election and the foreign tax credit form if you need "
+                "File as RNOR (ITR-2 or ITR-3), with the 89A (now section 158) election and the foreign tax credit form if you need "
                 "them. See [[dtaa-relief-and-foreign-tax-credit]]."]),
             ("Your first year as ordinarily resident", "", [
                 "Foreign income is taxed in India, with credit for foreign tax, and every foreign asset goes in "
@@ -997,7 +997,7 @@ GUIDES = [
              "In the old regime, up to ₹50,000 a year of interest from bank, co-operative bank and post office "
              "deposits comes off your income. See [[deposit-interest-for-seniors-80ttb]]."),
             ("Health insurance, or bills if uninsured", "₹50,000",
-             "From 60, health insurance premiums count up to ₹50,000 under 80D in the old regime; with no policy, "
+             "From 60, health insurance premiums count up to ₹50,000 under 80D (now section 126) in the old regime; with no policy, "
              "medical bills up to ₹50,000 count instead. Treatment of listed serious diseases counts up to ₹1 lakh. "
              "See [[health-insurance-80d]], [[medical-bills-of-an-uninsured-senior]] and "
              "[[specified-diseases-80ddb]]."),
@@ -1018,7 +1018,7 @@ GUIDES = [
              "others. See [[family-pension-deduction]] and [[commuted-pension]]."),
             ("Deposits for income: SCSS", "Up to ₹30 lakh",
              "The Senior Citizens’ Savings Scheme takes up to ₹30 lakh for five years and pays interest every "
-             "quarter. Deposits count for 80C in the old regime; the interest is taxed. See "
+             "quarter. Deposits count for 80C (now section 123) in the old regime; the interest is taxed. See "
              "[[senior-citizens-savings-scheme]]."),
         ],
         plan=year(
@@ -1078,7 +1078,7 @@ GUIDES = [
              "lower rate than yours. With the old regime’s limits for seniors and health cover deductions, a little "
              "planning helps the whole family.",
         short="Gift money to your parents rather than investing it in your name for them, insure them and claim up "
-              "to ₹50,000 under 80D, pay them rent if you live in their home, and make sure they file their own "
+              "to ₹50,000 under 80D (now section 126), pay them rent if you live in their home, and make sure they file their own "
               "returns.",
         who=[
             "You support your parents, or help plan their retirement income.",
@@ -1167,7 +1167,7 @@ GUIDES = [
         desc="Tax for couples and parents in 2026-27: two sets of limits, joint home loans, tuition fees, children’s "
              "allowances, Sukanya Samriddhi and gifts.",
         h1="Tax for families: couples, children and the household",
-        lede="Each adult in a family is taxed separately, with their own ₹12 lakh line, their own 80C limit and "
+        lede="Each adult in a family is taxed separately, with their own ₹12 lakh line, their own 80C (now section 123) limit and "
              "their own exemptions. Most family tax planning is about using both sets well, within the clubbing "
              "rules.",
         short="Each spouse gets their own limits, so split claims by who really pays. Tuition fees, Sukanya "
@@ -1182,7 +1182,7 @@ GUIDES = [
         keys=[
             ("Two incomes, two sets of limits", "₹12 lakh each",
              "Each spouse is taxed alone, with their own new-regime line of ₹12 lakh and, in the old regime, their "
-             "own 80C and 80D limits. Money one spouse gifts the other to invest is clubbed back with the giver. See "
+             "own 80C and 80D (sections 123 and 126) limits. Money one spouse gifts the other to invest is clubbed back with the giver. See "
              "[[avoid-clubbing-with-your-spouse]] and [[section-80c]]."),
             ("A joint home loan doubles the claims", "₹2 lakh interest each",
              "When both co-owners are co-borrowers and pay the EMIs, each can claim up to ₹2 lakh of interest and "
@@ -1265,7 +1265,7 @@ GUIDES = [
         lede="A shop, trading or manufacturing business can choose between presumptive tax, which taxes a fixed "
              "share of turnover, and keeping books, which taxes real profit. The choice drives the rest: your "
              "return, your advance tax and whether you need an audit.",
-        short="With turnover up to ₹3 crore and little cash, 44AD taxes 6% of digital receipts with no books; with "
+        short="With turnover up to ₹3 crore and little cash, 44AD (now section 58) taxes 6% of digital receipts with no books; with "
               "thin margins or more turnover, keep books. Register for GST at the threshold, pay MSME suppliers "
               "within 45 days and pay advance tax.",
         who=[
@@ -1500,7 +1500,7 @@ GUIDES = [
              "flat 30%. See [[arrears-and-unrealised-rent]]."),
             ("Selling: indexation choice and reinvesting", "12.5%, or 20% with indexation",
              "Residents selling land or a building bought before 23 July 2024 pay the lower of 12.5% and 20% with "
-             "indexation. Putting the gain into another house, or up to ₹50 lakh into 54EC bonds, saves the tax. "
+             "indexation. Putting the gain into another house, or up to ₹50 lakh into 54EC bonds (now section 85), saves the tax. "
              "See [[indexation-choice-on-property]], [[section-54-new-house]] and [[section-54ec-bonds]]."),
             ("Advance tax on rent", "Over ₹10,000",
              "Rent has no TDS from most tenants, so if the year’s tax after TDS tops ₹10,000, pay advance tax. See "

@@ -34,7 +34,7 @@ def tools(ui):
              fld("d80self", "Health premium: you, spouse and children", "Paid in the year", "0")
              + fld("d80par", "Health premium: your parents", "Paid in the year", "0")
              + chk("parSenior", "A parent is 60 or older")
-             + fld("c80", "Other 80C", "PPF, ELSS, life insurance, tuition; not your PF", "0")
+             + fld("c80", "Other 80C", "PPF, ELSS, life insurance, tuition; not your PF. 80C is now section 123", "0")
              + fld("nps1b", "Your own NPS (80CCD(1B))", "Up to ₹50,000", "0")
              + fld("homeInt", "Home-loan interest a year: your share", "Home you live in", "0", p="home")
              + fld("homePrin", "Home-loan principal a year: your share", "", "0", p="prin"))
@@ -115,7 +115,7 @@ def tools(ui):
              "year’s tax, so the difference is the tax that income adds, including any change of slab, rebate or surcharge. The moves are worked one after another on the same figures, "
              "so their rupees add up. Moves that pay only in later years, like booking gains tax-free now, are marked and counted apart from this year’s tax.</p>"),
             ("How each income is taxed", ui.bullets([
-                "<b>Savings and FD interest.</b> Added to income and taxed at slab rates. Up to ₹10,000 of savings-account interest comes off under 80TTA, or up to ₹50,000 of deposit interest from age 60 under 80TTB, in the old regime only. <i>Status: this site’s savings pages, checked 2026-12-08.</i>",
+                "<b>Savings and FD interest.</b> Added to income and taxed at slab rates. Up to ₹10,000 of savings-account interest comes off under 80TTA, or up to ₹50,000 of deposit interest from age 60 under 80TTB (both now section 153), in the old regime only. <i>Status: this site’s savings pages, checked 2026-12-08.</i>",
                 "<b>Dividends.</b> Added to income at slab rates; no deduction for interest paid on money borrowed to invest is assumed. <i>Status: this site’s dividend calculator.</i>",
                 "<b>Rent received.</b> Rent less municipal tax paid, less a flat 30% for repairs, less loan interest. A loss comes off other income only in the old regime, up to ₹2 lakh a year. <i>Status: this site’s house-property pages.</i>",
                 "<b>Listed shares and equity funds.</b> Short-term gains (12 months or less) at 20%. Long-term gains at 12.5% over ₹1.25 lakh a year, which is tax-free. These rates are for sales from 23 July 2024. <i>Status: tax.js and this site’s capital gains pages.</i>",

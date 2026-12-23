@@ -140,7 +140,7 @@ def tools(ui):
              "Over 24 months that is ₹52,937.50 a month.</p>"),
             ("Where the money could go, and its tax", ui.table(
                 ["Option", "Tax on it", "Good for"],
-                [["Sukanya Samriddhi (a daughter under 10)", "Deposits count for 80C in the old regime; the interest and the maturity amount are tax-free",
+                [["Sukanya Samriddhi (a daughter under 10)", "Deposits count for 80C (now section 123) in the old regime; the interest and the maturity amount are tax-free",
                   "A long, safe goal. See the " + ui.tool("sukanya-samriddhi-calculator", "Sukanya calculator")],
                  ["PPF", "Deposits count for 80C in the old regime; interest and maturity are tax-free", "A safe goal 15 or more years away. See the " + ui.tool("ppf-calculator", "PPF calculator")],
                  ["ELSS mutual fund", "Up to ₹1.5 lakh counts for 80C in the old regime; gains over ₹1.25 lakh a year are taxed at 12.5%", "Goals at least 5 years away; the value can fall. See the " + ui.tool("elss-calculator", "ELSS calculator")],

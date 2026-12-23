@@ -127,7 +127,7 @@ B = [
         need=["A specialist's prescription naming the disease", "Treatment bills", "Any insurance claim settlement letter"],
         watch=[
             "Insurance payouts are deducted from what you can claim.",
-            "Only the listed diseases count; ordinary hospital bills go under 80D for seniors or not at all.",
+            "Only the listed diseases count; ordinary hospital bills go under 80D (now section 126) for seniors or not at all.",
             "Old regime only, and only if you are resident in India.",
         ],
         refs=[
@@ -153,7 +153,7 @@ B = [
         ],
         need=["The dependant's disability certificate from a medical authority"],
         watch=[
-            "You can't claim it if the dependant claims 80U for their own disability.",
+            "You can't claim it if the dependant claims 80U (now section 154) for their own disability.",
             "Renew the certificate when it expires to keep claiming.",
             "Old regime only, and only if you are resident in India.",
             "The 2025 Act (section 127(1)) says a deduction “up to ₹75,000” where the old 80DD gave a flat sum; it doesn't say it is limited to what you spent, as section 128 does for 80DDB, and we haven't found official guidance. Until it is confirmed, keep the bills and the insurer's receipts for what you spend.",
@@ -201,7 +201,7 @@ B = [
         old="17(2)", new="17(2)(c), 17(2)(d)", src="efile",
         steps=[
             ("See who the group policy covers", "Many employers include your spouse and children, and some add parents for a share of the premium."),
-            ("Top up if the cover is thin", "A personal or top-up policy you pay for yourself gets 80D in the old regime."),
+            ("Top up if the cover is thin", "A personal or top-up policy you pay for yourself gets 80D (now section 126) in the old regime."),
             ("Plan for when you leave", "Group cover ends with the job, so buy your own policy before you need it; waiting periods start afresh."),
         ],
         need=["Your employer's group policy details"],
@@ -371,7 +371,7 @@ B = [
         slug="huf-as-a-separate-taxpayer",
         name="An HUF as a taxpayer of its own",
         short="Hindu Undivided Family (HUF)",
-        line="A Hindu Undivided Family files its own return with its own slabs and, in the old regime, its own 80C and 80D, so income from family property or gifts to the HUF is taxed apart from yours.",
+        line="A Hindu Undivided Family files its own return with its own slabs and, in the old regime, its own 80C and 80D (now sections 123 and 126), so income from family property or gifts to the HUF is taxed apart from yours.",
         meta="A Hindu Undivided Family files its own return with its own slabs and, in the old regime, its own 80C and 80D, so its income is taxed apart from yours.",
         topic="family", kind="Structure", by="C", regime="both",
         upto=0, basis="",
@@ -385,7 +385,7 @@ B = [
         ],
         need=["An HUF deed, PAN and bank account", "Income that genuinely belongs to the HUF"],
         watch=[
-            "An HUF can't take the 87A rebate, so it pays tax above the basic exemption.",
+            "An HUF can't take the 87A rebate (now section 156), so it pays tax above the basic exemption.",
             "Income from your own property put into the HUF is still taxed as yours, and your salary can't go through it.",
             "An HUF ends only by partition among the members, which has rules of its own.",
         ],

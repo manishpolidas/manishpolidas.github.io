@@ -1339,6 +1339,11 @@ GUIDE_CALC.update({
     "seafarer-residency-rule": ("residential-status-calculator", "residential status"),
 })
 # ---- END round-60 NRI block
+# ---- BEGIN round-61 other-sources-expenses (GUIDE_CALC addition)
+GUIDE_CALC.update({
+    "expenses-against-interest-and-dividend-income": ("dividend-tax-calculator", "dividend tax, with loan interest disallowed"),
+})
+# ---- END round-61 other-sources-expenses
 
 # Guides a calculator lists but where no calculator works out the guide's main question; kept off the warning.
 GUIDE_CALC_SKIP = {

@@ -13,6 +13,7 @@
 //   ev-tax-benefit-calculator             loan-ev.js        the EV loan interest deduction (old regime only), the
 //                                                           EV perquisite, 40% depreciation
 //   company-car-perquisite-calculator     allow-car.js      the rule 15(3) value of a company car and its tax
+//   home-loan-eligibility-calculator      home-loan-elig.js the same FOIR room and loan as the vehicle page (TB.loan.foir)
 // Each page's calculator (TB.calc[slug]) is run on its own form defaults overlaid with the inputs below. Checks:
 //   1. EMI, total interest and the schedule (year by year, and month by month to the paisa) agree for three loans,
 //      and with the EMI formula worked here.
@@ -60,7 +61,8 @@ const FIXME = {};
 
 const PAGES = ["emi-calculator", "vehicle-loan-emi-calculator", "vehicle-loan-eligibility-calculator", "vehicle-loan-prepayment-calculator",
   "vehicle-loan-balance-transfer-calculator", "vehicle-loan-offer-comparison", "vehicle-down-payment-planner", "vehicle-total-cost-of-ownership",
-  "car-buy-lease-or-cash-calculator", "ev-vs-petrol-cost-calculator", "car-loan-tax-calculator", "ev-tax-benefit-calculator", "company-car-perquisite-calculator"];
+  "car-buy-lease-or-cash-calculator", "ev-vs-petrol-cost-calculator", "car-loan-tax-calculator", "ev-tax-benefit-calculator", "company-car-perquisite-calculator",
+  "home-loan-eligibility-calculator"];   // round-61: shares TB.loan.foir with the vehicle eligibility page
 
 // ---- sums worked here, not taken from the site
 const emiOf = (P, pct, n) => { const i = pct / 1200; if (!i) return P / n; const f = Math.pow(1 + i, n); return P * i * f / (f - 1); };
@@ -88,6 +90,7 @@ const FILLED = {
   "emi-calculator": [{ amt: 800000, rate: 9.5, ten: 5, nrate: 10.5, nfrom: 2, pre: 100000, prey: 1, pyr: 20000 }],
   "vehicle-loan-emi-calculator": [{ ex: 1000000, rto: 80000, ins: 40000, acc: 20000, war: 10000, oth: 5000, dp: 200000, ltv: 85, rate: 9.5, ten: 5, pf: 1 }],
   "vehicle-loan-eligibility-calculator": [{ inc: 100000, co: 20000, emis: 10000, foir: 50, rate: 9.5, ten: 5, ltv: 85, dp: 200000, price: 1000000, rdp: 20, rten: 4, rcap: 10 }],
+  "home-loan-eligibility-calculator": [{ inc: 100000, co: 20000, emis: 10000, foir: 50, rate: 8.5, ten: 20, dp: 1500000, ltv: 80 }, { inc: 100000, rate: 8.5, ten: 20, dp: 1000000 }],   // round-61
   "vehicle-loan-prepayment-calculator": [{ out: 400000, left: 36, rate: 10, once: 100000, at: 6, mon: 2000, yr: 10000, fee: 4, gst: 18, lock: 3, ret: 7 }],
   "vehicle-loan-balance-transfer-calculator": [{ out: 500000, rate: 12, left: 48, nrate: 10, nten: 48, pf: 1, fc: 3, gst: 18, oth: 2000 }],
   "vehicle-loan-offer-comparison": [{ price: 1000000, down: 200000, hold: 24, gst: 18, a_rate: 9, a_ten: 60, a_pf: 5000, a_df: 1000, a_disc: 0, a_ins: 20000, a_pc: 4,
@@ -316,6 +319,14 @@ const FILLED = {
       same("EMI for a price|" + k + "|down payment planner against vehicle-loan-emi", d.n.emi, v.n.emi, 0);
       check("EMI for a price|" + k + "|within the FOIR room flag", (c.n.ok[0] === "1") === (c.n.chkEmi <= el.n.maxEmi), "flag " + c.n.ok + ", EMI " + inr(c.n.chkEmi) + " against room " + inr(el.n.maxEmi));
     }
+    // ---- BEGIN round-61 home-loan-eligibility: the same income, EMIs, limit, rate and tenure give the same EMI room and loan
+    const hl = await calc("home-loan-eligibility-calculator", { inc, co, emis, foir, rate: L1.rate, ten: L1.n / 12, unit: "y", dp: 1e9, ltv: "" });
+    same("FOIR|home loan page against vehicle page|EMI room", hl.n.room, el.n.room, 0);
+    same("FOIR|home loan page against vehicle page|largest EMI", hl.n.maxEmi, el.n.maxEmi, 0);
+    same("FOIR|home loan page against vehicle page|largest loan", hl.n.foirLoan, el.n.maxLoan, 0);
+    const hb = await calc("home-loan-eligibility-calculator", { inc, co, emis, foir: "", rate: L1.rate, ten: L1.n / 12, unit: "y", dp: 1e9 });
+    same("FOIR|home loan page blank uses the vehicle page's default " + FOIR_DEF + "%", hb.n.room, (inc + co) * FOIR_DEF / 100, 0);
+    // ---- END round-61 home-loan-eligibility
   }
 
   // ---- 4. ownership costs

@@ -891,10 +891,11 @@
     },
     {
      "name": "No road tax on electric vehicles, for now",
-     "line": "Odisha’s road-tax and registration-fee waiver on electric vehicles is due to end on 31 December 2026; register a new EV by then to get it.",
+     "line": "Odisha’s road-tax and registration-fee waiver on electric vehicles is due to end on 31 December 2026; it covers new EVs registered by then.",
      "kind": "Road tax",
      "dl": "dec31",
-     "ends": "2026-12-31"
+     "ends": "2026-12-31",
+     "ended_text": "The waiver was due to end on 31 December 2026; check with the Odisha transport department whether it was extended before you count on it."
     }
    ],
    "notes": [
@@ -1110,10 +1111,11 @@
     },
     {
      "name": "No road tax on electric vehicles, for now",
-     "line": "Telangana’s road-tax waiver on electric vehicles is due to end on 31 December 2026; register a new EV by then to keep it.",
+     "line": "Telangana’s road-tax waiver on electric vehicles is due to end on 31 December 2026; it covers new EVs registered by then.",
      "kind": "Road tax",
      "dl": "dec31",
-     "ends": "2026-12-31"
+     "ends": "2026-12-31",
+     "ended_text": "The waiver was due to end on 31 December 2026; check with the Telangana transport department whether it was extended before you count on it."
     }
    ],
    "notes": [

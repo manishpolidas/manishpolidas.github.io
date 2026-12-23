@@ -155,17 +155,22 @@ ALIAS = {
 }
 
 # Short for: q question, alt other ways to ask (some in Hinglish), a answer, br breaks, tl calculators, pg pages,
-# s sources (keys of SRC), kw extra words, c category.
+# s sources (keys of SRC), kw extra words, c category, ck the day the answer was last checked (YYYY-MM-DD).
+# An answer with no ck was last checked on CHECKED: its figures against the breaks it links (tests/ask_break_audit.js) and
+# every 1961 section it cites given with its 2025 number, "section 123 (old 80C)" (tests/ask_citations.js). When you
+# check or change one answer later, give it its own ck; when you re-check them all, move CHECKED. Ask shows the date
+# under each answer ("checked 23 December 2026").
+CHECKED = "2026-12-23"
 _QA = []
 
 
-def Q(id, c, q, a, br=(), tl=(), pg=(), alt=(), kw="", s=()):
-    _QA.append(dict(id=id, c=c, q=q, a=a, br=list(br), tl=list(tl), pg=list(pg), alt=list(alt), kw=kw, s=list(s)))
+def Q(id, c, q, a, br=(), tl=(), pg=(), alt=(), kw="", s=(), ck=None):
+    _QA.append(dict(id=id, c=c, q=q, a=a, br=list(br), tl=list(tl), pg=list(pg), alt=list(alt), kw=kw, s=list(s), ck=ck or CHECKED))
 
 
 # ---- regime and the basics
 Q("regime-choose", "regime", "Which tax regime should I choose, old or new?",
-  "The new regime is the default. The old one wins only if your deductions (80C, HRA, home-loan interest, 80D and the rest) "
+  "The new regime is the default. The old one wins only if your deductions (80C and 80D, now sections 123 and 126, HRA, home-loan interest and the rest) "
   "are large. With salary up to ₹12.75 lakh the new regime already means no tax, so there is nothing to save. Work out your "
   "tax both ways: the difference is your saving. With no business income you choose each year, in a return filed on time.",
   br=["choose-the-cheaper-regime", "file-on-time-to-keep-old-regime"], tl=["old-vs-new", "salary-simulator", "which-regime-quiz", "regime-breakeven-finder"],
@@ -177,7 +182,7 @@ Q("regime-switch", "regime", "Can I switch between the old and new regime every 
   br=["choose-the-cheaper-regime"], alt=["change regime every year", "switch from new to old regime", "regime change kar sakte hain"],
   kw="regime switch change opt", s=["itd"])
 Q("regime-late", "regime", "If I file my return late, can I still choose the old regime?",
-  "No. With no business income, a late return is taxed in the new regime, so HRA, 80C and the other old-regime deductions "
+  "No. With no business income, a late return is taxed in the new regime, so HRA, section 123 (old 80C) and the other old-regime deductions "
   "are lost. File by the due date to keep the choice.",
   br=["file-on-time-to-keep-old-regime", "belated-return-2025-26"], alt=["late return old regime", "belated return new regime only"],
   kw="late belated old regime lose deductions", s=["itd"])
@@ -211,8 +216,8 @@ Q("slabs-other-year", "regime", "What were the income tax slabs for an earlier y
   br=["rebate-87a-new-regime"], tl=["tax-by-year-comparison", "tax-year-converter", "income-tax-slab-calculator"],
   alt=["tax slab 2025-26", "slab rates for ay 2026-27", "old year tax slabs", "previous year tax slab"], kw="slab earlier previous year ay", s=["itd"])
 Q("cess", "regime", "What is the 4% cess on income tax?",
-  "Health and education cess is 4% of your income tax (plus any surcharge), in both regimes. It is added after the slab tax and the 87A "
-  "rebate, so where the rebate brings tax to nil there is no cess to pay.",
+  "Health and education cess is 4% of your income tax (plus any surcharge), in both regimes. It is added after the slab tax and the section 156 "
+  "(old 87A) rebate, so where the rebate brings tax to nil there is no cess to pay.",
   br=["rebate-87a-new-regime"], tl=["income-tax-slab-calculator"], alt=["cess kitna hai", "health and education cess", "4 percent cess"],
   kw="cess 4 percent health education surcharge", s=["itd"])
 Q("senior-exemption", "regime", "What is the tax-free income limit for senior citizens?",
@@ -229,12 +234,12 @@ Q("standard-deduction", "regime", "What is the standard deduction?",
 Q("new-regime-deductions", "regime", "Which deductions can I claim in the new regime?",
   "Few. The ₹75,000 standard deduction, your employer’s NPS contribution (up to 14% of basic pay and DA), employer EPF within "
   "₹7.5 lakh a year, meal vouchers up to ₹200 a meal, employer gifts under ₹15,000 and phone bills your employer pays still work. "
-  "80C, 80D, HRA, LTA, home-loan interest on a home you live in and 80TTA are old-regime only.",
+  "Sections 123 (old 80C), 126 (old 80D) and 153 (old 80TTA), HRA, LTA and home-loan interest on a home you live in are old-regime only.",
   br=["restructure-your-ctc", "employer-nps-contribution", "meal-vouchers", "standard-deduction"], tl=["deduction-checker"],
   alt=["new regime deductions allowed", "what can i claim in new tax regime", "new regime me kya deduction milta hai",
        "is 80c allowed in new regime", "deductions available in new regime"], kw="new regime deduction allowed claim", s=["itd"])
 Q("how-tax-calculated", "regime", "How is my income tax calculated?",
-  "Add up your income, take off the standard deduction (and, in the old regime, deductions like 80C and HRA) to get taxable "
+  "Add up your income, take off the standard deduction (and, in the old regime, deductions like section 123 (old 80C) and HRA) to get taxable "
   "income, apply the slabs, subtract any rebate, add surcharge if income is high, then add 4% cess. Type your salary into the "
   "box, for example “tax on 18 lakh salary”, and the sum is worked out in both regimes.",
   tl=["income-tax-slab-calculator", "old-vs-new", "income-tax-calculator"], alt=["income tax calculator", "tax calculator for all my income", "income tax calculator 2026-27", "how to calculate income tax", "tax kaise calculate karte hain",
@@ -325,7 +330,7 @@ Q("company-car", "salary", "How is a company car taxed?",
   kw="company car lease perquisite", s=["itd"])
 Q("employer-nps", "salary", "What is the employer NPS deduction?",
   "What your employer puts into your NPS comes off your income up to 14% of basic pay and DA in the new regime and 10% in the old "
-  "(14% for government staff), on top of the ₹1.5 lakh 80C limit. It is one of the few big deductions that works in the new regime.",
+  "(14% for government staff), on top of the ₹1.5 lakh limit of section 123 (old 80C). It is one of the few big deductions that works in the new regime.",
   br=["employer-nps-contribution", "restructure-your-ctc"], tl=["employer-nps-calculator"], alt=["80ccd(2)", "company nps tax saving",
   "nps through employer", "corporate nps"], kw="employer nps 80ccd2", s=["pfrda"])
 Q("take-home", "salary", "How much will my take-home salary be?",
@@ -334,14 +339,14 @@ Q("take-home", "salary", "How much will my take-home salary be?",
   tl=["in-hand-salary-calculator", "salary-simulator"], alt=["in hand salary", "ctc to in hand", "net salary calculation",
   "salary after tax", "ctc to take home calculator"], kw="in hand take home net salary ctc", s=["itd"])
 Q("save-tax-salary", "salary", "How can I save tax on my salary?",
-  "First pick the cheaper regime. In the old regime use 80C (up to ₹1.5 lakh), HRA, 80D, home-loan interest and your own NPS "
+  "First pick the cheaper regime. In the old regime use section 123 (old 80C, up to ₹1.5 lakh), HRA, section 126 (old 80D), home-loan interest and your own NPS "
   "(extra ₹50,000). In either regime, ask HR about employer NPS, meal vouchers and phone bills. The salary simulator shows the most "
   "you can save, step by step.",
   br=["restructure-your-ctc", "section-80c", "nps-extra-50000", "health-insurance-80d"], tl=["salary-simulator", "tax-saving-plan", "pro-salary-restructuring", "it-employee-tax-planner"],
   alt=["restructure my salary", "salary restructuring to save tax", "ctc restructuring", "tax planning for it employees", "software engineer tax planning", "it employee tax saving", "how to save income tax", "tax saving tips", "tax bachat kaise kare", "ways to reduce tax", "tax saving options",
        "how to save tax", "save tax salaried"], kw="save saving reduce tax bachat tips restructure restructuring it employee software engineer", s=["itd"])
 Q("before-march", "salary", "What should I do before 31 March?",
-  "Before 31 March 2027: put money into 80C and NPS (old regime), pay health-insurance premiums, book up to ₹1.25 lakh of "
+  "Before 31 March 2027: put money into section 123 (old 80C) and NPS (old regime), pay health-insurance premiums, book up to ₹1.25 lakh of "
   "long-term gains tax-free, book losses to offset gains, and pay the last advance tax instalment by 15 March. Employers often "
   "want proofs earlier, in January to March.",
   br=["section-80c", "harvest-long-term-gains", "tax-loss-harvesting", "advance-tax-by-15-march", "nps-extra-50000"],
@@ -352,8 +357,8 @@ Q("before-march", "salary", "What should I do before 31 March?",
 
 # ---- deductions and savings
 Q("march-gap", "salary", "How much of 80C, 80D and NPS is left to fill before 31 March, and is it worth it?",
-  "Room left is each limit minus what you have paid: ₹1.5 lakh for 80C (your EPF counts), ₹25,000 for 80D (₹50,000 at 60 or older), "
-  "the same for your parents, and ₹50,000 for NPS under 80CCD(1B), in the old regime only. If filling every gap still leaves the "
+  "Room left is each limit minus what you have paid: ₹1.5 lakh for section 123 (old 80C; your EPF counts), ₹25,000 for section 126 (old 80D; ₹50,000 at 60 or older), "
+  "the same for your parents, and ₹50,000 for NPS under section 124 (old 80CCD(1B)), in the old regime only. If filling every gap still leaves the "
   "old regime dearer than the new, investing for the tax costs more than it saves.",
   br=["section-80c", "health-insurance-80d"], tl=["march-tax-saver"],
   alt=["last minute tax saving", "room left in 80c", "is it worth investing before 31 march", "unused 80c limit"],
@@ -386,12 +391,12 @@ Q("investment-proofs", "salary", "My employer wants investment proofs. What if I
 Q("80c", "deductions", "What is Section 80C and what counts?",
   "Up to ₹1.5 lakh a year in PPF, ELSS, EPF, life insurance, children’s tuition fees, home-loan principal, NSC, a five-year "
   "tax-saver FD, Sukanya Samriddhi and similar comes off your taxable income, in the old regime only. One ₹1.5 lakh limit covers "
-  "all of them together. It is section 123 in the 2025 Act.",
+  "all of them together. It is section 123 (old 80C) in the 2025 Act.",
   br=["section-80c", "ppf", "elss", "epf-and-vpf", "life-insurance-premium", "tax-saver-fd"], tl=["deduction-checker", "pro-investment-plan", "tax-saver-fd-calculator"],
   alt=["80c", "where to invest to save tax", "best tax saving investment", "ppf vs elss vs nps", "tax saver fd", "5 year tax saving fd", "kahan invest karein tax bachane ke liye", "80c deduction", "80c investments list", "80c me kya kya aata hai", "what qualifies for 80c", "section 80c limit",
        "80c 1.5 lakh"], kw="80c 123 tax saving investments tax saver fd invest where", s=["itd"])
 Q("80c-new", "deductions", "Can I claim 80C in the new regime?",
-  "No. The new regime has no 80C. Your ₹1.5 lakh of PPF, ELSS or insurance only saves tax if you choose the old regime.",
+  "No. The new regime has no section 123 (old 80C) deduction. Your ₹1.5 lakh of PPF, ELSS or insurance only saves tax if you choose the old regime.",
   br=["section-80c"], alt=["80c new tax regime", "80c under new regime allowed"], kw="80c new regime", s=["itd"])
 Q("80c-last-date", "deductions", "What is the last date to invest for 80C?",
   "31 March 2027 for tax year 2026-27. Many employers ask for proofs earlier, usually January to March, and if you miss that you "
@@ -399,16 +404,16 @@ Q("80c-last-date", "deductions", "What is the last date to invest for 80C?",
   br=["section-80c", "claim-what-your-employer-missed"], alt=["80c last date", "80c deadline", "tax saving investment last date"],
   kw="80c deadline last date", s=["itd"])
 Q("ppf", "deductions", "How is PPF taxed?",
-  "PPF takes ₹500 to ₹1.5 lakh a year for 15 years. Deposits count for 80C in the old regime, and the interest and the maturity amount "
+  "PPF takes ₹500 to ₹1.5 lakh a year for 15 years. Deposits count for section 123 (old 80C) in the old regime, and the interest and the maturity amount "
   "are tax-free in both regimes. Deposits above ₹1.5 lakh in a year earn no interest and get no deduction.",
   br=["ppf"], tl=["ppf-calculator"], alt=["ppf tax", "ppf withdrawal tax", "ppf maturity tax", "ppf interest taxable", "public provident fund rules", "ppf limit"], kw="ppf", s=["nsi"])
 Q("elss", "deductions", "How is ELSS taxed?",
-  "ELSS is an equity mutual fund with a three-year lock-in. Up to ₹1.5 lakh a year counts for 80C in the old regime; gains above "
+  "ELSS is an equity mutual fund with a three-year lock-in. Up to ₹1.5 lakh a year counts for section 123 (old 80C) in the old regime; gains above "
   "₹1.25 lakh a year are taxed at 12.5% when you sell. Its value moves with the market.",
   br=["elss"], tl=["elss-calculator"], alt=["elss tax saving", "elss lock in", "tax saving mutual fund"], kw="elss", s=["sebi"])
 Q("nps-extra", "deductions", "What is the extra ₹50,000 NPS deduction?",
-  "Up to ₹50,000 a year that you put into your own NPS Tier I account comes off your income in the old regime, on top of the "
-  "₹1.5 lakh 80C limit (section 80CCD(1B)). The money is mostly locked in until 60.",
+  "Up to ₹50,000 a year that you put into your own NPS Tier I account comes off your income in the old regime under section 124 "
+  "(old 80CCD(1B)), on top of the ₹1.5 lakh limit of section 123 (old 80C). The money is mostly locked in until 60.",
   br=["nps-extra-50000", "nps-vatsalya"], tl=["nps-calculator", "nps-vatsalya-calculator"], alt=["nps vatsalya", "nps for children", "nps vatsalya tax benefit", "bachchon ke liye nps", "80ccd(1b)", "nps 50000 deduction", "nps tax benefit",
   "nps extra deduction"], kw="nps 80ccd1b vatsalya child children", s=["pfrda"])
 Q("nps-withdraw", "deductions", "How is NPS taxed when I withdraw?",
@@ -425,7 +430,7 @@ Q("80d", "deductions", "How much can I claim under 80D for health insurance?",
 Q("car-loan", "deductions", "Do I get a tax benefit on a car loan?",
   "A loan for a car you use personally gives no deduction. If the car is used for your business or profession, the interest and "
   "depreciation can be claimed as business expenses in proportion to that use. Interest on an electric-vehicle loan was deductible "
-  "under 80EEB (old regime) only for loans sanctioned up to 31 March 2023, so check with your lender or a CA before assuming a new loan qualifies. "
+  "in the old regime under section 132 (old 80EEB) only for loans sanctioned up to 31 March 2023, so check with your lender or a CA before assuming a new loan qualifies. "
   "For the EMI, how much you can borrow, prepaying, moving the loan or comparing offers, use the vehicle loan calculators.",
   br=["electric-vehicle-loan-interest-80eeb", "car-from-your-employer"], tl=["car-loan-tax-calculator", "ev-tax-benefit-calculator", "vehicle-loan-emi-calculator", "vehicle-loan-eligibility-calculator",
       "vehicle-loan-prepayment-calculator", "vehicle-loan-balance-transfer-calculator", "vehicle-loan-offer-comparison"],
@@ -440,7 +445,7 @@ Q("home-loan-interest", "deductions", "How much home loan interest can I deduct?
   "loan from family for home", "house property loss set off against salary"],
   kw="home loan interest 24b housing", s=["itd"])
 Q("home-loan-principal", "deductions", "Is home loan principal deductible?",
-  "Yes, under 80C: the principal in your EMIs, plus stamp duty and registration fees in the year you buy, up to the ₹1.5 lakh 80C limit "
+  "Yes, under section 123 (old 80C): the principal in your EMIs, plus stamp duty and registration fees in the year you buy, up to the ₹1.5 lakh 80C limit "
   "in the old regime. Sell within five years of getting possession and the deductions are added back.",
   br=["home-loan-principal-and-stamp-duty"], alt=["home loan principal 80c", "stamp duty deduction"], kw="principal repayment stamp duty", s=["itd"])
 Q("joint-loan", "deductions", "Do both of us get deductions on a joint home loan?",
@@ -464,30 +469,30 @@ Q("edu-loan", "deductions", "Is education loan interest deductible?",
 Q("donations", "deductions", "How are donations deducted under 80G?",
   "In the old regime, donations to registered charities come off income: for most, half of what you give, counting gifts up to 10% "
   "of your income, and all of it for some funds such as PM CARES. A cash gift over ₹2,000 gets nothing, and you need the charity’s Form 114 (once Form 10BE). "
-  "Money given to a registered political party or electoral trust comes off in full in the old regime if not paid in cash (80GGC); with "
-  "no business income, donations to approved research bodies also come off in full (80GGA).",
+  "Money given to a registered political party or electoral trust comes off in full in the old regime if not paid in cash (section 137, old 80GGC); with "
+  "no business income, donations to approved research bodies also come off in full (section 135, old 80GGA).",
   br=["donations-80g", "relief-funds-80g", "political-donations-80ggc", "research-and-rural-development-80gga"],
   tl=["donation-deduction-calculator"],
   alt=["80g donation", "donations for scientific and social science research", "donation tax benefit", "charity donation deduction", "80ggc", "political party donation", "80gga",
        "research donation deduction", "80g donation kitna deduction", "donation par kitna tax bachega", "how much deduction for donation",
        "pm cares donation deduction", "donation deduction calculator", "daan par tax chhoot"], kw="80g donation charity daan", s=["itd"])
 Q("80tta", "deductions", "Is savings account interest taxable?",
-  "Yes, it is added to your income, but up to ₹10,000 a year of savings interest comes off in the old regime (80TTA), unless you are "
-  "a resident aged 60 or more, who get 80TTB’s ₹50,000 on all deposit interest. Fixed deposit interest doesn’t qualify for 80TTA.",
+  "Yes, it is added to your income, but up to ₹10,000 a year of savings interest comes off in the old regime (section 153, old 80TTA), unless you are "
+  "a resident aged 60 or more, who get ₹50,000 on all deposit interest under the same section (old 80TTB). Fixed deposit interest doesn’t qualify for 80TTA.",
   br=["savings-interest-80tta", "deposit-interest-for-seniors-80ttb"], alt=["80tta", "savings account interest tax", "bank interest tax",
   "interest income tax", "fd interest tax"], kw="savings interest bank fd 80tta 80ttb", s=["itd"])
 Q("disability", "deductions", "What deductions are there for disability?",
-  "Your own disability certified at 40% or more: ₹75,000 a year (₹1.25 lakh at 80% or more) under 80U. Looking after a dependant with a "
-  "disability: up to the same amounts under 80DD (the 2025 Act says “up to”; keep the bills). Both are old regime only, for residents.",
+  "Your own disability certified at 40% or more: ₹75,000 a year (₹1.25 lakh at 80% or more) under section 154 (old 80U). Looking after a dependant with a "
+  "disability: up to the same amounts under section 127 (old 80DD) (the 2025 Act says “up to”; keep the bills). Both are old regime only, for residents.",
   br=["own-disability-80u", "disabled-dependant-80dd", "specified-diseases-80ddb"], tl=["disability-deduction-calculator"], alt=["disability deduction calculator", "treatment of specified serious diseases", "caring for a dependant with a disability", "80ddb serious illness deduction", "80u calculator", "80u", "80dd", "disabled person tax benefit"],
   kw="disability 80u 80dd handicapped 80ddb illness", s=["itd"])
 Q("epf-tax", "deductions", "Is EPF tax-free?",
-  "Your 12% contribution counts for 80C in the old regime. The interest is tax-free in both regimes on contributions up to ₹2.5 lakh "
+  "Your 12% contribution counts for section 123 (old 80C) in the old regime. The interest is tax-free in both regimes on contributions up to ₹2.5 lakh "
   "a year; interest on more is taxed each year. The whole balance is tax-free if you withdraw after five years of continuous service.",
   br=["epf-and-vpf", "epf-withdrawal-after-five-years", "employer-pf-contribution"], tl=["epf-calculator", "epf-withdrawal-tax-calculator"], alt=["epf interest tax",
   "pf withdrawal tax", "pf tax free after 5 years", "vpf tax", "epf withdrawal tax"], kw="epf pf provident fund vpf", s=["epfo"])
 Q("sukanya", "deductions", "How is Sukanya Samriddhi taxed?",
-  "For a daughter under 10: ₹250 to ₹1.5 lakh a year for 15 years. Deposits count for 80C in the old regime, and the interest and "
+  "For a daughter under 10: ₹250 to ₹1.5 lakh a year for 15 years. Deposits count for section 123 (old 80C) in the old regime, and the interest and "
   "maturity amount are tax-free in both regimes.",
   br=["sukanya-samriddhi"], tl=["sukanya-samriddhi-calculator"], alt=["ssy tax benefit", "sukanya samriddhi yojana"], kw="sukanya ssy daughter", s=["nsi"])
 Q("ppf-ssy-minimum", "deductions", "What is the minimum PPF or Sukanya Samriddhi deposit before 31 March?",
@@ -499,7 +504,7 @@ Q("ppf-ssy-minimum", "deductions", "What is the minimum PPF or Sukanya Samriddhi
        "ppf account band ho gaya", "revive discontinued ppf", "sukanya account default penalty", "ppf inactive kaise chalu kare"],
   kw="minimum discontinued default revive", s=["nsi"])
 Q("scss", "deductions", "What is the tax on SCSS and other senior citizen schemes?",
-  "SCSS, for people 60 or over, takes up to ₹30 lakh for five years. Deposits count for 80C in the old regime; the interest is taxable, "
+  "SCSS, for people 60 or over, takes up to ₹30 lakh for five years. Deposits count for section 123 (old 80C) in the old regime; the interest is taxable, "
   "with TDS once it passes ₹1 lakh a year.",
   br=["senior-citizens-savings-scheme", "tds-on-interest-for-seniors-above-1-lakh"], tl=["scss-calculator"], alt=["scss tax"],
   kw="scss senior citizens savings scheme", s=["nsi"])
@@ -509,8 +514,8 @@ Q("life-insurance", "deductions", "Is life insurance maturity money taxed?",
   br=["life-insurance-maturity", "ulip-maturity", "life-insurance-premium"], tl=["life-insurance-maturity-tax-calculator", "life-insurance-cover-calculator"], alt=["lic maturity taxable", "policy surrender tax", "how much term insurance do i need", "term cover calculator", "kitna term insurance lena chahiye", "lic maturity tax", "ulip tax", "endowment policy tax",
   "insurance premium 80c"], kw="lic ulip insurance maturity term cover surrender payout", s=["itd"])
 Q("senior-benefits", "deductions", "What tax benefits do senior citizens get?",
-  "A higher tax-free limit in the old regime (₹3 lakh at 60, ₹5 lakh at 80), up to ₹50,000 of deposit interest deducted (80TTB), "
-  "a higher 80D limit of ₹50,000, no TDS on interest until ₹1 lakh a bank, no advance tax without business income, and no return "
+  "A higher tax-free limit in the old regime (₹3 lakh at 60, ₹5 lakh at 80), up to ₹50,000 of deposit interest deducted (section 153, old 80TTB), "
+  "a higher section 126 (old 80D) limit of ₹50,000, no TDS on interest until ₹1 lakh a bank, no advance tax without business income, and no return "
   "at 75 with only pension and bank interest.",
   br=["higher-basic-exemption-for-seniors", "deposit-interest-for-seniors-80ttb", "no-advance-tax-for-seniors",
       "no-return-at-75-with-pension-and-interest", "tds-on-interest-for-seniors-above-1-lakh"], tl=["senior-citizen-tax-calculator"],
@@ -542,10 +547,10 @@ Q("property-gains", "invest", "How is tax on selling a house or land worked out?
   "ghar bechne par tax", "plot sale capital gains", "sell house tax", "property bought before 2001", "fair market value 2001",
   "circle rate sale", "sold below stamp duty value"], kw="property house land flat plot sale capital gains cii cost inflation index", s=["itd"])
 Q("save-property-gains", "invest", "How can I save tax on property sale gains?",
-  "Put the long-term gain into another house in India (section 54: bought a year before or two years after, or built in three), or up "
-  "to ₹50 lakh into 54EC bonds within six months. If the money is from selling shares or land, section 54F needs the whole net "
+  "Put the long-term gain into another house in India (section 82, old 54: bought a year before or two years after, or built in three), or up "
+  "to ₹50 lakh into section 85 (old 54EC) bonds within six months. If the money is from selling shares or land, section 86 (old 54F) needs the whole net "
   "proceeds in one house. Unspent gains can wait in a Capital Gains Account until your return’s due date. Sell farmland you or your parents farmed "
-  "for 2 years and buy more within 2 years, and the gain isn’t taxed up to the new land’s cost (54B); compensation for urban farmland the "
+  "for 2 years and buy more within 2 years, and the gain isn’t taxed up to the new land’s cost (section 83, old 54B); compensation for urban farmland the "
   "government acquires can be tax-free too.",
   br=["section-54-new-house", "section-54ec-bonds", "section-54f-house-from-any-asset", "capital-gains-account-scheme",
       "section-54b-agricultural-land", "compulsory-acquisition-of-farmland"],
@@ -565,8 +570,8 @@ Q("fo-intraday", "invest", "How are F&O and intraday trades taxed?",
   "intraday trading tax", "f&o loss", "options trading tax", "trader tax audit"], kw="fo futures options intraday trader derivative", s=["itd"])
 Q("pomis", "invest", "Is the Post Office Monthly Income Scheme taxable, and how much does it pay?",
   "It pays interest every month, deposit × rate ÷ 12, for five years, and the deposit comes back at the end. It doesn’t save tax: there "
-  "is no 80C deduction on the deposit, and the interest is fully taxable at your slab rate every year. The post office cuts 10% TDS if "
-  "your interest there is above ₹50,000 a year (₹1 lakh at 60 or over). At 60 or over in the old regime, 80TTB takes up to ₹50,000 "
+  "is no section 123 (old 80C) deduction on the deposit, and the interest is fully taxable at your slab rate every year. The post office cuts 10% TDS if "
+  "your interest there is above ₹50,000 a year (₹1 lakh at 60 or over). At 60 or over in the old regime, section 153 (old 80TTB) takes up to ₹50,000 "
   "of the interest off.",
   br=["deposit-interest-for-seniors-80ttb", "tds-on-interest-for-seniors-above-1-lakh", "form-15g-15h"],
   tl=["post-office-mis-calculator", "scss-calculator", "deposit-return-calculator"],
@@ -823,12 +828,12 @@ Q("gst-due", "gst", "When are GST returns due?",
   "dates. Check the GST portal calendar for the exact date, as extensions are common.",
   tl=["gst-due-dates"], alt=["gstr-3b due date", "gstr 1 due date", "gst return last date", "gst filing dates"], kw="gstr gstr-1 gstr-3b return due", s=["gst"])
 Q("presumptive-pro", "biz", "What is presumptive tax for freelancers and professionals?",
-  "Under section 44ADA, doctors, lawyers, engineers, consultants and other listed professionals with receipts up to ₹75 lakh "
+  "Under section 58 (old 44ADA), doctors, lawyers, engineers, consultants and other listed professionals with receipts up to ₹75 lakh "
   "(₹50 lakh if over 5% came in cash) can declare half as profit and keep no books. Declare less and you need books and a tax audit.",
   br=["presumptive-tax-for-professionals", "home-office-costs-for-freelancers"], tl=["freelancer-tax-calculator", "presumptive-tax-calculator", "business-cash-flow-planner"],
   alt=["how much to set aside for tax freelancer", "freelancer tax set aside", "freelancer cash flow tax", "44ada", "freelancer income tax", "freelancer tax india", "consultant presumptive tax", "freelance tax kaise bharein"], kw="freelancer professional 44ada presumptive set aside cash flow", s=["itd"])
 Q("presumptive-biz", "biz", "What is presumptive tax for a small business?",
-  "Under section 44AD, a business with turnover up to ₹3 crore (if cash receipts are 5% or less; ₹2 crore otherwise) can declare 6% of "
+  "Under section 58 (old 44AD), a business with turnover up to ₹3 crore (if cash receipts are 5% or less; ₹2 crore otherwise) can declare 6% of "
   "digital receipts and 8% of cash receipts as profit, with no books or audit. Leave the scheme and you can’t return for five years.",
   br=["presumptive-tax-for-small-business"], tl=["presumptive-tax-calculator"], alt=["44ad", "small business tax", "presumptive taxation 8 percent",
   "shop owner tax"], kw="44ad small business presumptive 6 8", s=["itd"])
@@ -849,7 +854,7 @@ Q("business-expenses", "biz", "What business expenses can I deduct?",
   "freelancer expenses deduction", "home office expenses"], kw="business expenses deduction depreciation", s=["itd"])
 Q("startup", "biz", "What tax benefits do startups get?",
   "A DPIIT-recognised startup company or LLP incorporated before 1 April 2030 can deduct all its profit for any three straight years "
-  "out of its first ten, once it has the Inter-Ministerial Board certificate. Not if the company chooses the 22% rate under 115BAA. "
+  "out of its first ten, once it has the Inter-Ministerial Board certificate. Not if the company chooses the 22% rate under section 200 (old 115BAA). "
   "Angel tax no longer applies to share premium.",
   br=["startup-tax-holiday", "no-angel-tax"], alt=["startup tax holiday", "80-iac", "angel tax"], kw="startup dpiit holiday angel", s=["startup"])
 Q("msme-45", "biz", "Do I have to pay small suppliers within 45 days?",
@@ -884,8 +889,8 @@ Q("clubbing", "family", "Does my spouse’s income get added to mine?",
   br=["avoid-clubbing-with-your-spouse", "minor-child-income-1500", "minor-child-with-disability"], tl=["child-income-clubbing-calculator",
   "couple-tax-planner"], alt=["clubbing of income", "minor child income added to the parent who earns more", "spouse gift clubbing", "wife income clubbing", "minor child income tax"], kw="clubbing spouse minor child", s=["itd"])
 Q("huf", "family", "What is an HUF and does it save tax?",
-  "A Hindu Undivided Family files its own return with its own slabs and, in the old regime, its own 80C and 80D, so income from family "
-  "property or gifts to the HUF is taxed apart from yours. It can’t take the 87A rebate, and your salary can’t go through it.",
+  "A Hindu Undivided Family files its own return with its own slabs and, in the old regime, its own section 123 and 126 (old 80C and 80D) deductions, so income from family "
+  "property or gifts to the HUF is taxed apart from yours. It can’t take the section 156 (old 87A) rebate, and your salary can’t go through it.",
   br=["huf-as-a-separate-taxpayer"], tl=["huf-tax-calculator"], alt=["huf tax saving", "hindu undivided family tax", "huf pan"], kw="huf hindu undivided family", s=["itd"])
 Q("parents-invest", "family", "Can I invest in my parents’ names to save tax?",
   "Money you gift your parents is theirs, so its interest is taxed at their lower slab, and a parent 60 or older can deduct ₹50,000 of "
@@ -897,7 +902,7 @@ Q("child-gifts", "family", "Can I give money to my grown-up children to save tax
   "are clubbed with your income, and money given to your son’s wife is clubbed back with you.",
   br=["gifts-to-adult-children"], alt=["gift to son tax", "gift to daughter tax"], kw="gift children adult", s=["itd"])
 Q("tuition", "family", "Are my children’s school fees deductible?",
-  "Tuition fees you pay to a school, college or university in India count for 80C in the old regime, for up to two children per parent. "
+  "Tuition fees you pay to a school, college or university in India count for section 123 (old 80C) in the old regime, for up to two children per parent. "
   "Development fees, donations and transport don’t count.",
   br=["childrens-tuition-fees", "childrens-education-allowance"], tl=["education-cost-planner"], alt=["child education planning", "study abroad cost", "education fund for child", "school fees tax benefit", "tuition fee 80c", "children education allowance"],
   kw="school fees tuition children education planning study abroad", s=["itd"])
@@ -939,13 +944,13 @@ Q("work-allowances", "salary", "Are travel, daily and hostel allowances tax-free
   alt=["relocation allowance taxable", "relocation bonus tax", "transfer allowance tax", "packers and movers reimbursement tax", "shifting allowance tax", "daily allowance taxable", "travel allowance tax", "tour allowance", "conveyance allowance", "hostel allowance exemption",
        "children hostel allowance"], kw="travel daily conveyance tour transfer hostel allowance relocation packers movers", s=["itd"])
 Q("nsc", "deductions", "Is NSC interest taxable, and does it count for 80C?",
-  "NSC is a five-year post office certificate. What you put in counts for 80C in the old regime, and so does each year’s interest, "
+  "NSC is a five-year post office certificate. What you put in counts for section 123 (old 80C) in the old regime, and so does each year’s interest, "
   "which is reinvested, but the interest is taxable.",
   br=["nsc"], tl=["nsc-calculator"], alt=["nsc interest taxable", "national savings certificate tax", "nsc 80c", "nsc par tax lagta hai"],
   kw="nsc national savings certificate post office", s=["itd"])
 Q("presumptive-goods-vehicles", "biz", "How is a truck or goods vehicle owner taxed?",
   "Own up to 10 goods vehicles? Profit is taken as ₹1,000 a month per tonne of each heavy vehicle’s registered GVW (gross vehicle rating) and ₹7,500 a month for "
-  "each other one, or more if you really earn more, with no books or audit (section 44AE).",
+  "each other one, or more if you really earn more, with no books or audit (section 58, old 44AE).",
   br=["presumptive-tax-for-goods-vehicles"], tl=["presumptive-tax-calculator"],
   alt=["44ae", "own up to 10 goods vehicles", "truck owner tax", "transporter income tax", "goods vehicle presumptive tax", "truck wale ka tax"],
   kw="44ae truck lorry goods vehicle transport presumptive", s=["itd"])
@@ -956,7 +961,7 @@ Q("pay-family", "biz", "Can I pay my family a salary from my business?",
        "pay son salary in business", "family ko salary dena"], kw="family salary business relative wages", s=["itd"])
 Q("foreign-retirement-89a", "nri", "How is my US 401(k) or foreign pension account taxed in India?",
   "Back from the US, UK or Canada with a 401(k), IRA or pension account there? You can choose to pay Indian tax on its growth only when "
-  "you withdraw, as those countries do, instead of every year (section 89A).",
+  "you withdraw, as those countries do, instead of every year (section 158, old 89A).",
   br=["foreign-retirement-accounts-89a"], alt=["401k tax india", "89a relief", "ira tax india", "foreign pension account tax",
        "returning nri 401k"], kw="401k ira 89a foreign retirement pension account", s=["itd"])
 
@@ -978,7 +983,7 @@ Q("sikkim-tribal", "misc", "Do Sikkimese people and Scheduled Tribe members in t
   alt=["sikkim income tax exemption", "scheduled tribe income tax", "st exemption income tax north east", "ladakh tribal income tax"],
   kw="sikkim sikkimese scheduled tribe st north east ladakh exemption", s=["itd"])
 Q("small-savings-old", "invest", "Is Mahila Samman, PMVVY or tax-free bond income taxable?",
-  "Mahila Samman Savings Certificate interest was always taxable and never counted for 80C; it took new money only until 31 March 2025. "
+  "Mahila Samman Savings Certificate interest was always taxable and never counted for section 123 (old 80C); it took new money only until 31 March 2025. "
   "The PMVVY pension, from the LIC scheme closed to new buyers on 31 March 2023, is taxable. Interest on tax-free bonds from public-sector "
   "companies such as NHAI, REC, PFC and IRFC is fully tax-free in both regimes, even bought on the stock exchange; gains on selling them are taxed.",
   br=["mahila-samman-savings-certificate", "pradhan-mantri-vaya-vandana-yojana", "tax-free-bonds"],
@@ -1008,7 +1013,7 @@ Q("royalty", "biz", "Is there a deduction for book or patent royalty?",
   alt=["author royalty tax", "book royalty deduction", "patent royalty deduction", "80qqb", "80rrb"],
   kw="royalty author book patent inventor 80qqb 80rrb", s=["itd"])
 Q("other-gaps", "deductions", "Can I claim an uninsured senior’s medical bills, or extra pay for new employees?",
-  "If you, your spouse or your parents are 60 or older and have no health insurance, medical bills up to ₹50,000 a year count under 80D "
+  "If you, your spouse or your parents are 60 or older and have no health insurance, medical bills up to ₹50,000 a year count under section 126 (old 80D) "
   "in place of premiums. A business that needs a tax audit and adds employees earning up to ₹25,000 a month can deduct an extra 30% of "
   "their pay for three years, in either regime.",
   br=["medical-bills-of-an-uninsured-senior", "new-employee-deduction"], tl=["health-insurance-80d-calculator"],
@@ -1037,7 +1042,7 @@ Q("chit-fund-safe", "invest", "Is my chit fund safe?",
   kw="chit fund kuri safe registered foreman registrar fraud", s=["itd"])
 # ---- round 53 guides
 Q("rent-no-hra", "deductions", "I pay rent but get no HRA. Can I deduct the rent?",
-  "Yes, in the old regime, if you are self-employed or your salary has no HRA (80GG): the least of ₹5,000 a month, 25% of total income "
+  "Yes, in the old regime, if you are self-employed or your salary has no HRA (section 134, old 80GG): the least of ₹5,000 a month, 25% of total income "
   "and rent minus 10% of total income. You, your spouse or minor child must own no home where you live or work. File Form 31 (it "
   "replaced Form 10BA) on the e-filing portal, then your return.",
   br=["rent-without-hra-80gg"], tl=["hra-calculator"],
@@ -1077,9 +1082,9 @@ Q("huf-firm-share", "family", "Is money from my HUF or my share of a firm’s pr
        "interest on partner capital", "40(b)", "partner salary limit firm", "how much partner salary can a firm deduct",
        "partner remuneration limit book profit", "firm partner ko kitna salary de sakti hai", "llp partner remuneration"], kw="huf member partner partnership firm share profit remuneration interest capital deed", s=["itd"])
 Q("business-timing", "biz", "Can I deduct unpaid bills, bad debts or setting-up costs?",
-  "Taxes, the employer’s PF, staff bonus and bank interest count for 2026-27 if paid by your return’s due date (43B). A debt already counted "
+  "Taxes, the employer’s PF, staff bonus and bank interest count for 2026-27 if paid by your return’s due date (section 37, old 43B). A debt already counted "
   "as income comes off in the year you write it off as irrecoverable. Costs of setting up, extending or adding a unit, such as project "
-  "reports and market surveys, come off a fifth a year for five years (35D). Both regimes.",
+  "reports and market surveys, come off a fifth a year for five years (section 44, old 35D). Both regimes.",
   br=["pay-taxes-bonus-and-loan-interest-before-filing", "write-off-bad-debts", "preliminary-expenses-over-five-years"], tl=["business-expense-calculator"],
   alt=["43b", "bad debt written off", "irrecoverable debt deduction", "35d", "preliminary expenses", "bonus paid before return",
        "gst paid late deduction"], kw="43b unpaid bonus bank interest bad debt write off preliminary setting up project report", s=["itd"])
@@ -1117,7 +1122,7 @@ Q("perk-tax-abroad", "salary", "Is the tax my employer pays on my perks, or a go
 Q("capital-spending-35ad", "biz", "Can a cold chain, warehouse, hotel or hospital deduct its capital spending?",
   "Yes, in the old regime. A new cold chain, farm-produce or sugar warehouse, two-star-plus hotel, 100-bed hospital, notified affordable "
   "housing project, bee-keeping or other listed business deducts all its capital spending except land, goodwill and financial instruments "
-  "in the year spent (35AD). The asset then gets no depreciation.",
+  "in the year spent (section 46, old 35AD). The asset then gets no depreciation.",
   br=["capital-spending-of-specified-businesses"],
   alt=["35ad", "cold storage deduction", "warehouse capital expenditure deduction", "hotel capital expenditure deduction",
        "hospital 100 beds deduction"], kw="35ad cold chain warehouse hotel hospital affordable housing capital expenditure specified business", s=["itd"])
@@ -1147,21 +1152,21 @@ Q("nps-nominee-death", "deductions", "Is NPS money paid to a nominee after the s
   alt=["nps death claim tax", "nps nominee tax", "nps after death taxable", "nps vatsalya child death", "80ccd(4)",
        "husband nps death claim tax", "nps death benefit income tax"], kw="nps nominee death claim legal heir vatsalya deceased subscriber", s=["itd"])
 Q("gpf-govt", "deductions", "Is GPF interest and withdrawal tax-free for government employees?",
-  "Yes, in both regimes, and your GPF subscriptions count for 80C in the old regime. Interest on subscriptions above ₹5 lakh in a year, "
+  "Yes, in both regimes, and your GPF subscriptions count for section 123 (old 80C) in the old regime. Interest on subscriptions above ₹5 lakh in a year, "
   "made since April 2021, is taxed each year; the limit is ₹5 lakh because the government adds no contribution. Withdrawals and the "
   "final payout are tax-free.",
   br=["general-provident-fund-gpf"],
   alt=["gpf", "general provident fund tax", "gpf interest taxable", "gpf 80c", "gpf 5 lakh limit", "gpf final payment tax",
        "sarkari pf tax"], kw="gpf general provident fund government employee subscription interest 1925", s=["itd"])
 Q("nps-tier2-tax-saver", "deductions", "Do NPS Tier II deposits get a tax deduction?",
-  "Only for central government employees, through the NPS Tier II Tax Saver Scheme: deposits count for 80C in the old regime, within "
-  "the ₹1.5 lakh limit, and are locked in for three years. Ordinary Tier II deposits get no deduction; the extra ₹50,000 under 80CCD(1B) "
+  "Only for central government employees, through the NPS Tier II Tax Saver Scheme: deposits count for section 123 (old 80C) in the old regime, within "
+  "the ₹1.5 lakh limit, and are locked in for three years. Ordinary Tier II deposits get no deduction; the extra ₹50,000 under section 124 (old 80CCD(1B)) "
   "is for Tier I only.",
   br=["nps-tier-2-tax-saver", "nps-extra-50000"],
   alt=["nps tier 2 80c", "tier ii tax saver", "nps tier 2 tax benefit", "tts nps", "tier 2 nps deduction central government"],
   kw="nps tier ii tier 2 tax saver tts central government lock-in", s=["itd"])
 Q("insurer-pension-plan", "deductions", "Does an LIC pension plan premium save tax?",
-  "In the old regime, yes: premiums for a pension or annuity plan of LIC or another insurer count for 80C (the old 80CCC), within the "
+  "In the old regime, yes: premiums for a pension or annuity plan of LIC or another insurer count under section 123 (the old 80C and 80CCC), within the "
   "₹1.5 lakh limit. The pension it later pays is taxed as income, and if you surrender the plan the amount you get back is taxed in "
   "that year.",
   br=["pension-plans-from-insurers", "section-80c"],
@@ -1374,7 +1379,7 @@ Q("retirement-plan", "deductions", "How much do I need to retire, and how are EP
   kw="retire retirement corpus pension apy atal fire epf nps ppf exit", s=["pfrda"])
 Q("life-events", "family", "How do marriage, a baby, a new home or a job change affect my tax?",
   "Each changes something: a job switch means two employers’ TDS to add up, gifts on your marriage are tax-free, a home brings loan "
-  "deductions in the old regime, and parents’ care can add 80D. The life events planner ranks the tax change of each in rupees, with "
+  "deductions in the old regime, and parents’ care can add section 126 (old 80D). The life events planner ranks the tax change of each in rupees, with "
   "the papers to keep, and the marriage planner budgets a wedding and shows how gifts and jewellery are taxed.",
   br=["gifts-from-relatives"], tl=["pro-life-events-plan", "marriage-expense-planner"],
   alt=["life events tax", "tax after marriage", "new baby tax benefit", "tax change after buying a home", "wedding budget",
@@ -1526,7 +1531,7 @@ Q("other-sources-expenses", "invest", "Can I deduct loan interest or other expen
 Q("acquisition-reinvest-time", "invest", "My land or house was acquired by the government and the compensation came late. When does the time to reinvest start?",
   "From the day you receive the compensation, not the date of acquisition (section 89, the old 54H). It applies to a compulsory "
   "acquisition under a law when the compensation wasn’t received on the date of transfer, and covers the periods to buy or build "
-  "a house (82, the old 54), buy farmland (83, the old 54B), buy 54EC bonds (85) or invest under 86 (the old 54F), and to deposit "
+  "a house (82, the old 54), buy farmland (83, the old 54B), buy bonds under 85 (the old 54EC) or invest under 86 (the old 54F), and to deposit "
   "in a Capital Gains Account. Every other condition and cap stays the same.",
   br=["reinvest-after-compulsory-acquisition", "compulsory-acquisition-of-farmland", "section-54-new-house", "section-54ec-bonds"],
   alt=["54h", "section 54h", "compulsory acquisition reinvestment time", "compensation received late capital gains exemption",
@@ -1607,7 +1612,7 @@ Q("home-sale-cash", "invest", "How much money will I actually get when I sell my
   "buyer deducts (1% of the price or stamp duty value, whichever is higher, at ₹50 lakh or more, for a resident seller; the "
   "capital gains rate on the whole price for a non-resident). The TDS is a credit, not an extra tax: your tax on the gain, "
   "less the TDS, is paid later as advance tax or with your return, or comes back as a refund. Money put into a new house or "
-  "54EC bonds (now section 85) in time cuts the tax.",
+  "section 85 (old 54EC) bonds in time cuts the tax.",
   br=["indexation-choice-on-property", "section-54-new-house", "section-54ec-bonds", "sell-within-10-percent-of-circle-rate"],
   tl=["home-sale-net-proceeds-calculator", "property-capital-gains-calculator", "capital-gains-exemption-calculator"],
   alt=["net proceeds from sale of house", "cash after selling flat", "how much will i get after selling my flat",
@@ -1632,6 +1637,15 @@ INDEX_JSON = None  # set by _data(); build.py puts it into static/t/ask-index.js
 ASK_COVERAGE_SKIP_TOPICS = set()  # topics whose guides need no curated answer; keep short and explicit
 
 CHIPS = ["tax-free-12-lakh", "regime-choose", "hra-how", "80c", "shares-tax", "belated", "gratuity", "crypto", "advance-tax", "nri-status"]
+
+
+_MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
+
+
+def _day_words(iso):
+    """2026-12-23 -> 23 December 2026 (as build.py's date_words)."""
+    assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", iso), f"assistant: checked date {iso!r} is not YYYY-MM-DD"
+    return f"{int(iso[8:])} {_MONTHS[int(iso[5:7]) - 1]} {iso[:4]}"
 
 
 def _sec_terms(s):
@@ -1707,9 +1721,11 @@ def _data(ui):
             name, url = ui.C.SOURCES[ui.BYSLUG[s]["src"]]
             if [name, url] not in src:
                 src.append([name, url])
-        # Empty br, tl and pg lists are left out; ask-core.js puts them back as empty lists.
+        # Empty br, tl and pg lists are left out; ask-core.js puts them back as empty lists. ck (checked) only when it is not
+        # the page's ck (CHECKED), to keep the page small; ask-ui.js falls back to the page's.
         qa.append(_lean(dict(id=q["id"], c=q["c"], q=q["q"], a=q["a"].replace("{nb}", str(len(breaks))), br=q["br"], tl=q["tl"], pg=q["pg"], alt=q["alt"], kw=q["kw"],
-                             s=[srcs.setdefault(tuple(x), len(srcs)) for x in src[:3]]), ("br", "tl", "pg")))
+                             s=[srcs.setdefault(tuple(x), len(srcs)) for x in src[:3]],
+                             ck=_day_words(q["ck"]) if q["ck"] != CHECKED else ""), ("br", "tl", "pg", "ck")))
     assert len(qa) >= 80, f"assistant: only {len(qa)} curated questions"
     # Warning only: guides that no curated answer links to.
     linked = {s for q in _QA for s in q["br"]}
@@ -1724,7 +1740,7 @@ def _data(ui):
     INDEX_JSON = json.dumps(_curly(dict(breaks=breaks, lk=lk)), ensure_ascii=False, separators=(",", ":"))
     return _curly(dict(
         # Calculators come from tools.json (fetched by ask-core.js, saved offline by sw.js); only ones missing from it go in the page.
-        year=ui.TAX_YEAR, updated=ui.C.UPDATED_WORDS, tools=[t for t in tools if t["s"] not in ui.HUB_SLUGS],
+        year=ui.TAX_YEAR, updated=ui.C.UPDATED_WORDS, ck=_day_words(CHECKED), tools=[t for t in tools if t["s"] not in ui.HUB_SLUGS],
         tj=ui.C.BASE + "tools.json", qa=qa, src=[list(k) for k in srcs], chips=CHIPS,
         pages={k: v for k, v in PAGES.items()}, nb=len(breaks)))
 

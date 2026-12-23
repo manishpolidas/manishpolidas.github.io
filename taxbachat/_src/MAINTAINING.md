@@ -144,6 +144,9 @@ until a row is resolved.
 - Ask: `tools/assistant.py` prints "Ask coverage" for guides with no curated answer. Add an answer, or the topic to
   `ASK_COVERAGE_SKIP_TOPICS`. A new calculator Ask may link to goes in `PLANNED`. The break index Ask searches is built into
   `static/t/ask-index.js` (a cached script, not the page), so new breaks don't grow the Ask page.
+  An answer that cites a 1961 section gives its 2025 number too, "section 123 (old 80C)" (`tests/ask_citations.js`;
+  new numbers from the breaks' `new` fields, confirmed in the Act). Each answer shows the day it was last checked:
+  `CHECKED` in `tools/assistant.py`, or `ck="YYYY-MM-DD"` on an answer checked on another day.
 - Hindi: a Hindi calculator page (`PAGE` and its own words in `tools/i18n/hi/calc/<slug>.py`, the slug added to `SLUGS`
   and `P_ORDER` in `tools/i18n/hi/__init__.py`; see `tools/i18n/README.md`) needs input sets in `tests/hindi.js`, which
   checks the figures match the English page.

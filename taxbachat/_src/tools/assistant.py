@@ -581,10 +581,10 @@ Q("pomis", "invest", "Is the Post Office Monthly Income Scheme taxable, and how 
   kw="pomis mis post office monthly income scheme payout joint", s=["nsi"])
 Q("fd-tds", "invest", "Is TDS cut on FD interest, and up to what limit?",
   "Banks deduct TDS at 10% on fixed-deposit interest once it crosses a yearly limit at each bank: ₹50,000 for most people and ₹1 lakh "
-  "for senior citizens, as we understand the current rules (check with your bank for the figure it applies). Without a PAN the rate is "
-  "higher. TDS is not your final tax: it is credited against your tax in AIS and Form 26AS, and if your total income is below the "
-  "taxable limit you can ask the bank not to deduct it by giving the 15G or 15H declaration.",
-  br=["tds-on-interest-for-seniors-above-1-lakh", "tax-saver-fd"], alt=["fd interest tds limit", "tds on fixed deposit interest", "bank interest tds threshold"],
+  "for senior citizens (section 393, old 194A). Without a PAN the rate is "
+  "higher. TDS is not your final tax: it is credited against your tax in AIS and Form 26AS, and if your total tax is nil "
+  "you can ask the bank not to deduct it by giving the Form 121 declaration (section 393(6), old 197A; it replaced Forms 15G and 15H from 2026-27).",
+  br=["tds-on-interest-for-seniors-above-1-lakh", "tax-saver-fd"], tl=["fd-rd-calculator", "form-15g-15h-checker"], alt=["fd interest tds limit", "tds on fixed deposit interest", "bank interest tds threshold"],
   kw="fd fixed deposit interest tds limit", s=["itd"])
 Q("dividend", "invest", "How is dividend income taxed?",
   "Dividends are added to your income and taxed at your slab rate. From 2026-27, money from a company buyback is a capital gain, "

@@ -703,7 +703,8 @@
     var on = function (id, fn) { var b = $(id); if (b) b.addEventListener("click", function (e) { e.preventDefault(); if (ctx.last && !ctx.last.empty) fn(b); }); };
     on("tcopy", function (b) { TB.copyText(text(ctx.last), b); });
     on("tlink", function (b) { TB.copyText(link(), b); });
-    on("twa", function () { var r = ctx.last; TB.whatsapp((r.share || T.strip(r.verdict)) + " " + link()); });
+    // The WhatsApp message goes out in the page's language too (TB.hiText on a Hindi page, as "Copy result" does).
+    on("twa", function () { var r = ctx.last, m = r.share || T.strip(r.verdict); TB.whatsapp((TB.hiText ? TB.hiText(m) : m) + " " + link()); });
     on("tprint", function () { window.print(); });
     on("tcsv", function () { if (ctx.last.csv) T.csv(ctx.last.csv, slug + ".csv"); });
     T.excelBtn($("tcsv"), function () { if (ctx.last && !ctx.last.empty && ctx.last.csv) T.xlsx(ctx.last.csv, slug + ".xlsx", slug); });

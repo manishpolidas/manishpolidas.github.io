@@ -1560,6 +1560,19 @@ ALIAS.update({
 })
 # ---- END round-61 home-property
 
+# ---- BEGIN round-61 sip (what a monthly SIP with a step-up could grow to, and the tax on redeeming it all)
+Q("sip-growth", "invest", "How much will my SIP grow to, and what is the tax when I redeem it?",
+  "It depends on the return, which no one knows in advance: try a few rates. A SIP is not taxed while it grows; tax comes "
+  "when you redeem. Each instalment is a separate lot with its own holding period. In an equity fund, instalments held over "
+  "12 months give long-term gains, taxed at 12.5% above ₹1.25 lakh a year; the last 12 months' instalments are short-term, "
+  "taxed at 20%. Redeeming over several tax years uses the ₹1.25 lakh limit more than once.",
+  br=["ltcg-exemption-on-shares", "long-term-holding-periods"],
+  tl=["sip-calculator", "sip-capital-gains-calculator", "swp-tax-calculator"],
+  alt=["sip calculator", "step up sip calculator", "sip return calculator", "sip maturity value", "sip after tax",
+       "how much will my sip grow", "sip kitna banega", "10000 sip for 10 years", "step-up sip", "sip inflation adjusted"],
+  kw="sip step-up step up systematic investment plan corpus maturity return inflation monthly investment", s=["itd"])
+# ---- END round-61 sip
+
 
 def _curly(x):
     if isinstance(x, str):

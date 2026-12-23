@@ -1,8 +1,8 @@
 # tools/i18n: the site in Indian languages
 
 TaxBachat is written in English. A translated page keeps the English page's form, scripts and calculation, and only
-swaps the words: a language's table is applied to the page's HTML at build time, and the same table is written into a
-browser script (today `static/hi.js`, built to `assets/hi.js`) that translates what the calculator writes. So every
+swaps the words: a language's table is applied to the page's HTML at build time, and the same table is written into
+`assets/i18n/<code>.js`, which the browser runtime `static/i18n.js` applies to what the calculator writes. So every
 figure on a translated page is the one the English page works out.
 
 ## Files
@@ -14,6 +14,9 @@ figure on a translated page is the one the English page works out.
 - `engine.py`: `Table` (E, W, P; `tr`, `tr_html`, `table_json`, `coverage`) and `inr()`.
 - `rx.py`: pieces of the English-side regexes (amount, date, month, ...), the same for every language.
 - `site.py`: builds every built language's pages for build.py (see "Build" below).
+- `picker.py`: the language picker in the header (see "Picker data" below).
+- `../../static/i18n.js`: the browser runtime, the same for every language (see "Runtime" below).
+- `../../static/i18n.css`: script font stacks, line heights, rtl, the picker (appended to site.css by build.py).
 - `<code>/`: one package per language. Hindi (`hi/`) is the only one so far.
 
 ## How a table works
@@ -50,8 +53,9 @@ Text with no entry stays in English.
    Start from Hindi's English keys and regexes (the English is the same for every language) and translate the values
    and templates.
 2. Set `enabled=True` in `LANGS` and `ENABLED = True` in the package only when the pages are ready (both are needed).
-   Nothing else is needed for the build: pages, hreflang, sitemap, llms.txt and the picker's list follow. The browser
-   script `static/<code>.js` (Hindi: `static/hi.js`) is optional; build.py writes the table into it.
+   Nothing else is needed for the build: pages, hreflang, sitemap, llms.txt, the picker and the browser table
+   (`assets/i18n/<code>.js`) follow. If the script needs its own font stack or line height, add it to
+   `static/i18n.css` (most scripts are there already).
 3. Coverage: a page publishes only when its table covers at least **0.97** of the English texts on it and of what its
    calculator writes for the test inputs (`Table.coverage()`; the rest stays in English). Add the page's input sets
    to the language's figure-match test, as `tests/hindi.js` does for Hindi.
@@ -89,8 +93,38 @@ Text with no entry stays in English.
   `{"code": "hi", "tag": "hi", "native": "हिन्दी", "dir": "ltr", "url": "/taxbachat/hi/hra-calculator/"}` (url with
   `data-base`, so it works on any host). The current page is the entry whose `tag` equals `<html lang>`. A page
   without `data-langs` is in English only; the picker can then offer `languages/` (the language guides) instead.
+- **Picker data.** The same list, as Python, is what `picker.html(versions, current)` renders: `versions` is
+  `[{"code", "native", "url"}]` (`site.picker_versions()`, built from the cluster's members), `current` the page's
+  code. build.py `page()` puts it last in the header bar of every page of the cluster and marks the bar
+  `has-lng` (static/i18n.css makes room for it). Nothing is rendered for a page in one language only. The markup:
+  `<details class="lng" id="tb-lang">`, a `<summary>` with a visually hidden "Language: " (the table's entry for
+  `Language`, else English marked `lang="en-IN"`) and the current native name, then `<ul class="lgl" lang="en-IN">`
+  of `<a href hreflang data-lang>` (the current one `aria-current="page"`), each native name in a
+  `<span lang="<tag>">` (with `dir="rtl"` for rtl scripts) and the English name after it (`.lge`). site.js reads only
+  that markup: it keeps the page's `?query` on the links, saves a click in localStorage `tb-lang` (and clears
+  `tb-lang-off`), and on an English page whose list has the saved language shows a dismissible offer
+  (`#tb-lang-offer`; dismissing sets `tb-lang-off` to that code). Nothing redirects. A page that has `data-langs`
+  but no rendered picker (none today) gets one from `data-langs` in site.js, at the end of the bar.
 - **Tests.** tests/i18n_build.py builds the site into a temporary folder with two made-up languages (TB_I18N_TEST=1,
   packages in tests/i18n_fake/: `xx`, tag `qaa`, ltr; `xr`, tag `qab-Arab`, rtl) and checks all of the above.
+
+## Runtime (static/i18n.js)
+
+A page in a language loads, after its calculator scripts, `assets/i18n/<code>.js` (`window.TB_I18N = {code, dir,
+table}`, written by build.py from `site.table(code)`) and then `assets/i18n.js`. The runtime does what
+`engine.Table.tr` does, line for line (E, then P with the prefix-free order; `$n` through W and the table, 8 levels;
+`&amp;` and the like unescaped first), and:
+- walks the page once and then every change (MutationObserver; an element whose children changed is tried whole
+  first), translating text, `placeholder`, `aria-label`, `title` and `data-label`; it never enters
+  `lang="en-IN"`, scripts, inputs or SVG;
+- sets `TB.lang` (the code), `TB.t(s)` (one text) and `TB.msg(s)` (a block of result text: each line, or the label
+  before a line's ": "; what Copy result copies). site.js sets `TB.lang` from `<html lang>` and `TB.t`/`TB.msg` to
+  identity on English pages, so callers need no check. `TB.hi.tr` and `TB.hiText` are kept as older names.
+- A page may add entries in `<script type="application/json" id="tb-i18n">{"e":{},"w":{},"p":[]}</script>`.
+Figures are never touched: Latin digits with Indian grouping in every language.
+`static/hi.js` (the Hindi-only runtime it replaced) is still built to `assets/hi.js` for tests/i18n_runtime.js, which
+opens every Hindi page with each runtime for every input set in tests/hindi.js and requires the same DOM; delete both
+when that check is no longer wanted.
 
 ## Rules for every language
 
@@ -100,7 +134,10 @@ Text with no entry stays in English.
   Act names and years. A local term may come first with the English term in brackets.
 - Every page says it is information, not advice, and that the English page prevails if the two differ.
 - Fonts: system fonts only. No web fonts, CDNs or external URLs; a reader whose device has no font for the script
-  sees the page in the browser's fallback.
-- Direction: `dir` from `LANGS` (`rtl` for ur, sd, ks); numbers and amounts stay left-to-right inside rtl text.
+  sees the page in the browser's fallback. Stacks per script are in `static/i18n.css` (`--fDeva`, `--fBeng`, ...);
+  a page or element in a language gets `--f`/`--c` with its script's stack after Barlow, so figures stay in Barlow.
+- Direction: `dir` from `LANGS` (`rtl` for ur, sd, ks); numbers and amounts stay left-to-right inside rtl text. The
+  site's CSS uses logical properties (`margin-inline-start`, `inset-inline-end`, `text-align: start`) so a page
+  mirrors by itself; tests/css_logical.py fails on a new `left`/`right` property outside its allowlist.
 - Hindi files are still reached through `tools/_hi_ui.py` and `tools/calc_hi.py` (thin shims) by build.py and other
   modules; new code should import `tools.i18n` directly. `hi/pages.py` is left empty: site.py builds the pages.

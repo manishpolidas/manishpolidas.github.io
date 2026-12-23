@@ -1,4 +1,5 @@
-"""Hindi (hi): nineteen calculator pages at hi/<slug>/, and the table static/hi.js carries to the browser.
+"""Hindi (hi): nineteen calculator pages at hi/<slug>/, and the table static/i18n.js applies in the browser
+(assets/i18n/hi.js).
 
 Layout: words.py (W, fragments), ui.py (E, whole texts shared by the pages), runtime.py (P, patterns shared by the
 pages), calc/<slug>.py (each page's PAGE and its own E, W, P), CHROME (the words around a calculator page, which tools/i18n/site.py builds), REVIEW.md (the checklist
@@ -67,11 +68,9 @@ def alts(slug):
 
 
 def switch_en(slug):
-    """The link on an English page to its Hindi twin, or "" if there is none."""
-    if slug not in SLUGS:
-        return ""
-    return (f'<p class="tlang"><a lang="hi" hreflang="hi" href="{C.BASE}hi/{slug}/">{LANG_NAME} में देखें</a>'
-            f' <span lang="hi">(this calculator in Hindi)</span></p>')
+    """Was the link on an English page to its Hindi twin; the language picker in the header (tools/i18n/picker.py)
+    has it now, so this gives "" (build.py still calls it)."""
+    return ""
 
 
 def hi_date(d):

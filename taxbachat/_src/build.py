@@ -30,6 +30,7 @@ from tools import _hi_ui as HIU  # noqa: E402
 from tools import filing_guide as FG  # noqa: E402
 from tools import i18n  # noqa: E402
 from tools.i18n import site as I18N  # noqa: E402
+from tools.i18n import picker as PICK  # noqa: E402
 from validate import BREAK_MODULES  # noqa: E402
 
 RESERVED = {"all", "deadlines", "topics", "for", "states", "my-list", "agent", "old-vs-new",
@@ -580,7 +581,7 @@ def copy_assets():
     lazy = {"t/dg-whatif.js": hashlib.md5((src / "t/dg-whatif.js").read_bytes()).hexdigest()[:8]}
     for f in sorted(src.rglob("*")):
         rel = f.relative_to(src).as_posix()
-        if not f.is_file() or rel.startswith(("fonts/", "skins/")) or f.name.startswith("."):
+        if not f.is_file() or rel.startswith(("fonts/", "skins/")) or rel == "i18n.css" or f.name.startswith("."):
             continue
         (dst / rel).parent.mkdir(parents=True, exist_ok=True)
         data = f.read_bytes()
@@ -589,6 +590,7 @@ def copy_assets():
             # Skins: every static/skins/*.css is appended, so each look ships in the one stylesheet (see SKINS.md).
             for sk in sorted((src / "skins").glob("*.css")):
                 t += "\n" + sk.read_text("utf-8")
+            t += "\n" + (src / "i18n.css").read_text("utf-8")  # script fonts, the language picker, rtl (tools/i18n/README.md)
             for n, v in FONTS.items():
                 t = t.replace(f"url(fonts/{n})", f"url(fonts/{v})")
             data = t.encode("utf-8")
@@ -605,6 +607,14 @@ def copy_assets():
                 data = data.replace(f'"{k}"'.encode(), f'"{k}?v={h}"'.encode())
         (dst / rel).write_bytes(data)
         ASSETS[rel] = f"{C.BASE}assets/{rel}?v={hashlib.md5(data).hexdigest()[:8]}"
+    # Each language's table for static/i18n.js, one cached file per language: assets/i18n/<code>.js.
+    (dst / "i18n").mkdir(exist_ok=True)
+    for code in I18N.codes():
+        x = i18n.get(code)
+        data = (f'/* {x["name"]} table for assets/i18n.js, from tools/i18n/{code} (built by build.py). */\n'
+                f'window.TB_I18N={{"code":"{code}","dir":"{x["dir"]}","table":{I18N.table(code).table_json()}}};\n').encode("utf-8")
+        (dst / "i18n" / f"{code}.js").write_bytes(data)
+        ASSETS[f"i18n/{code}.js"] = f"{C.BASE}assets/i18n/{code}.js?v={hashlib.md5(data).hexdigest()[:8]}"
     (dst / "favicon.svg").write_text(FAVICON)
     for name, px, mask in (("icon-192.png", 192, False), ("icon-512.png", 512, False), ("icon-maskable-512.png", 512, True)):
         (dst / name).write_bytes(icons.png(px, mask))
@@ -787,8 +797,14 @@ def page(rel, title, desc, body, scripts=(), ld=None, lang="en-IN", head="", kin
                         v.get("head", ""), v.get("kind"), v.get("modified"), v["code"], version_of=rel)
             if d:
                 docs.append(d)
-    alts, langs = I18N.cluster([(d["code"] or "en", d["rel"]) for d in docs]) if len(docs) > 1 else ("", "")
+    members = [(d["code"] or "en", d["rel"]) for d in docs]
+    alts, langs = I18N.cluster(members) if len(docs) > 1 else ("", "")
     for d in docs:
+        if langs:  # the language picker, last in the header bar, which then makes room for it (has-lng, static/i18n.css)
+            pick = PICK.html(I18N.picker_versions(members), d["code"] or "en")
+            a, b, c = d["parts"]
+            c = c.replace('<div class="bar">', '<div class="bar has-lng">', 1).replace('</nav></div></div></header>', pick + '</nav></div></div></header>', 1)
+            d["parts"] = (a, b, c)
         _emit(d, alts, f' data-langs="{langs}"' if langs else "")
 
 
@@ -2778,7 +2794,7 @@ def load_extra():
             assert pg["rel"] not in seen, f"{where}: two pages at {pg['rel']}"
             assert "='" not in pg["body"], f"{where}: use double quotes in HTML attributes"
             for x in pg.get("scripts", ()):
-                assert (HERE / "static" / x).exists(), f"{where}: script {x} not in static/"
+                assert (HERE / "static" / x).exists() or re.fullmatch(r"i18n/[a-z]{2,3}\.js", x), f"{where}: script {x} not in static/"  # i18n/<code>.js: a language's table, written by copy_assets()
             seen.add(pg["rel"])
             out.append(pg)
         for rel, text in (mod.files(UI) if hasattr(mod, "files") else []):
@@ -2875,7 +2891,8 @@ def build_pwa():
     # Shell: pages and the files they need. The big engines (vendor/tesseract, vendor/pdfjs) are saved only when used.
     shell = [B, f"{B}calculators/", f"{B}offline/", f"{B}offline/hi/", f"{B}tools.json", f"{B}privacy/", f"{B}assets/favicon.svg", f"{B}assets/icon-192.png"]
     # t/dg-whatif.js is loaded by calc.js/sim.js from a script, so a page's first-visit save (which reads its HTML) misses it.
-    shell += [v for k, v in sorted(ASSETS.items()) if k in ("site.css", "site.js", "tax.js", "tools.js", "hub.js", "home.js", "hi.js", "t/dg-whatif.js")]
+    shell += [v for k, v in sorted(ASSETS.items()) if k in ("site.css", "site.js", "tax.js", "tools.js", "hub.js", "home.js", "i18n.js", "t/dg-whatif.js")
+              or k.startswith("i18n/")]
     # Every font site.css names (the latin-ext faces carry ₹; the condensed face the headings), not only the preloaded three.
     shell += [f"{B}assets/fonts/{v}" for k, v in sorted(FONTS.items()) if k.endswith(".woff2")]
     assert all("vendor/" not in u for u in shell)

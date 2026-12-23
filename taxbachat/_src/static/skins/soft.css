@@ -82,21 +82,21 @@
 :root[data-skin=soft] .fld label small{font-weight:400}
 :root[data-skin=soft] .fld input[type=text],:root[data-skin=soft] .fld input[type=date],:root[data-skin=soft] .fld input[type=number],:root[data-skin=soft] .fld input[type=search],:root[data-skin=soft] .fld input[type=password],:root[data-skin=soft] .fld input:not([type]),:root[data-skin=soft] .fld select{height:46px;border-radius:14px;background:var(--paper);border:1px solid var(--rule)}
 :root[data-skin=soft] .fld textarea{border-radius:14px;background:var(--paper);border:1px solid var(--rule)}
-:root[data-skin=soft] .fld select{padding-left:14px;background-image:var(--chev);background-repeat:no-repeat;background-position:right 14px center}
+:root[data-skin=soft] .fld select{padding-inline-start:14px;background-image:var(--chev);background-repeat:no-repeat;background-position:right 14px center}
 :root[data-skin=soft] .fld input::placeholder{color:var(--muted);opacity:1}
 :root[data-skin=soft] input[type=checkbox],:root[data-skin=soft] input[type=radio],:root[data-skin=soft] .fld.ck input,:root[data-skin=soft] .pr .pk input,:root[data-skin=soft] .pr .pk0{accent-color:var(--acc)}
 :root[data-skin=soft] .fs legend{display:inline-block;width:auto;max-width:100%;border:0;background:var(--tint);color:var(--ink);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:9px 16px;border-radius:99px;margin:22px 0 6px;line-height:1.2}
 :root[data-skin=soft] .hi-page .fs legend{letter-spacing:0;text-transform:none;font-size:15px}
 :root[data-skin=soft] .fs p{color:var(--muted)}
 :root[data-skin=soft] .seg{border-radius:20px;border-color:var(--rule);background:var(--paper)}
-:root[data-skin=soft] .seg button{border-right-color:var(--rule);height:auto;min-height:42px;font-weight:600}
+:root[data-skin=soft] .seg button{border-inline-end-color:var(--rule);height:auto;min-height:42px;font-weight:600}
 :root[data-skin=soft] .seg button[aria-pressed=true]{background:var(--ink);color:var(--onInk)}
 :root[data-skin=soft] .seg button:focus-visible{outline-offset:-3px}
 :root[data-skin=soft] .opt2{border-top:0;border-bottom:1px solid var(--hair);margin-top:0}
 :root[data-skin=soft] .opt2 summary{min-height:52px;align-items:center;padding:6px 0;font-size:17px}
 :root[data-skin=soft] .opt2 summary:before{color:var(--accText)}
 :root[data-skin=soft] .opt2[open]{border-bottom-color:var(--line)}
-:root[data-skin=soft] .hint,:root[data-skin=soft] .stn,:root[data-skin=soft] .how .mine{background:var(--tint);border-left:0;border-radius:16px;padding:14px 16px}
+:root[data-skin=soft] .hint,:root[data-skin=soft] .stn,:root[data-skin=soft] .how .mine{background:var(--tint);border-inline-start:0;border-radius:16px;padding:14px 16px}
 :root[data-skin=soft] .stn{margin-top:10px}
 :root[data-skin=soft] .fhint{color:var(--accText)}
 :root[data-skin=soft] .tog s{background:var(--rule)}
@@ -107,7 +107,7 @@
 :root[data-skin=soft] .verdict{letter-spacing:-.01em}
 :root[data-skin=soft] .verdict em{color:var(--accText)}
 :root[data-skin=soft] .cmp2{border-top:0;gap:12px;margin-top:18px}
-:root[data-skin=soft] .cmp2>div,:root[data-skin=soft] .cmp2>div+div{padding:16px 18px;border:1px solid var(--line);border-left:1px solid var(--line);border-radius:20px;background:var(--face)}
+:root[data-skin=soft] .cmp2>div,:root[data-skin=soft] .cmp2>div+div{padding:16px 18px;border:1px solid var(--line);border-inline-start:1px solid var(--line);border-radius:20px;background:var(--face)}
 :root[data-skin=soft] .cmp2 .win{border:2px solid var(--green);background:var(--tint);padding:15px 17px}
 :root[data-skin=soft] .cmp2>div>b{letter-spacing:-.01em}
 :root[data-skin=soft] .cmp2 .win>b{color:var(--green)}
@@ -139,7 +139,7 @@
 :root[data-skin=soft] .flag.hot{background:var(--acc);border-color:var(--acc);color:var(--onAcc)}
 :root[data-skin=soft] .flag.both{border-color:var(--green);color:var(--green)}
 :root[data-skin=soft] .dial,:root[data-skin=soft] .facts div,:root[data-skin=soft] .facts div:nth-child(odd){border-color:var(--line)}
-:root[data-skin=soft] .dial{background:var(--tint);border-right:1px solid var(--line)}
+:root[data-skin=soft] .dial{background:var(--tint);border-inline-end:1px solid var(--line)}
 :root[data-skin=soft] .dial small,:root[data-skin=soft] .dial p{color:var(--muted)}
 :root[data-skin=soft] .facts{background:var(--face)}
 :root[data-skin=soft] .steps li{border-bottom-color:var(--hair);align-items:start;gap:0 4px}
@@ -155,7 +155,7 @@
 :root[data-skin=soft] .rel a:hover{background:var(--tint)}
 :root[data-skin=soft] .fx{background:var(--bg);border-bottom:1px solid var(--line)}
 :root[data-skin=soft] .q{border-radius:99px;background:var(--face);padding:0 20px;height:48px}
-:root[data-skin=soft] select,:root[data-skin=soft] .more{border-radius:99px;height:48px;background-color:var(--face);padding-left:18px}
+:root[data-skin=soft] select,:root[data-skin=soft] .more{border-radius:99px;height:48px;background-color:var(--face);padding-inline-start:18px}
 :root[data-skin=soft] .more b{color:var(--accText)}
 :root[data-skin=soft] select.on{border-color:var(--accText)}
 :root[data-skin=soft] .fx2 input{border-radius:99px;padding:0 22px;height:52px;background:var(--face)}
@@ -188,7 +188,7 @@
 :root[data-skin=soft] .hero :focus-visible{outline-color:var(--onAcc)}
 :root[data-skin=soft] .hero .plate :focus-visible{outline-color:var(--accText)}
 :root[data-skin=soft] .hero .rail{border-top-color:var(--onAcc)}
-:root[data-skin=soft] .hero .rail button{color:var(--onAcc);border-right-color:color-mix(in srgb,var(--onAcc) 40%,transparent)}
+:root[data-skin=soft] .hero .rail button{color:var(--onAcc);border-inline-end-color:color-mix(in srgb,var(--onAcc) 40%,transparent)}
 :root[data-skin=soft] .hero .rail span,:root[data-skin=soft] .hero .rail em{color:var(--onAcc)}
 :root[data-skin=soft] .hero .rail button:before{background:var(--acc);border-color:var(--onAcc)}
 :root[data-skin=soft] .hero .rail button.today:before,:root[data-skin=soft] .hero .rail button[aria-pressed=true]:before{background:var(--onAcc);border-color:var(--onAcc)}
@@ -221,7 +221,7 @@
 :root[data-skin=soft] h1,:root[data-skin=soft] .bp h1{font-size:clamp(30px,9vw,40px)}
 :root[data-skin=soft] .hero h1{font-size:clamp(34px,10vw,44px)}
 :root[data-skin=soft] .bar{flex-wrap:wrap;gap:8px}
-:root[data-skin=soft] .links{border-radius:26px;justify-content:space-between;width:100%;margin-left:0;flex-wrap:nowrap;gap:0}
+:root[data-skin=soft] .links{border-radius:26px;justify-content:space-between;width:100%;margin-inline-start:0;flex-wrap:nowrap;gap:0}
 :root[data-skin=soft] .links>a{padding:0 9px}
 :root[data-skin=soft] .links .menu summary{padding:0 9px}
 :root[data-skin=soft] .theme,:root[data-skin=soft] .look summary{flex:none}
@@ -233,7 +233,7 @@
 :root[data-skin=soft] .out{padding:18px}
 :root[data-skin=soft] .sheet{padding:2px 16px}
 :root[data-skin=soft] .hero{border-radius:24px;padding:22px 18px}
-:root[data-skin=soft] .band.dark{border-radius:24px;margin-left:8px;margin-right:8px}
+:root[data-skin=soft] .band.dark{border-radius:24px;margin-inline-start:8px;margin-inline-end:8px}
 :root[data-skin=soft] .btn,:root[data-skin=soft] .key,:root[data-skin=soft] .opt,:root[data-skin=soft] .topics button,:root[data-skin=soft] .cal-chip,:root[data-skin=soft] .chg-chip,:root[data-skin=soft] .learn-chip,:root[data-skin=soft] .ask-chip,:root[data-skin=soft] .adv-chip,:root[data-skin=soft] .my-chips button,:root[data-skin=soft] .cal-add,:root[data-skin=soft] .learn-add{min-height:44px}
 :root[data-skin=soft] .seg{border-radius:20px}
 :root[data-skin=soft] .seg button{min-height:44px}

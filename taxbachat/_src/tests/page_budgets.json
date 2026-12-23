@@ -56,8 +56,8 @@
   "gz": 29696
  },
  "assets/site.js": {
-  "raw": 58368,
-  "gz": 19456
+  "raw": 64512,
+  "gz": 21504
  },
  "assets/t/adv-core.js": {
   "raw": 84992,
@@ -78,5 +78,9 @@
  "assets/t/my-page.js": {
   "raw": 68608,
   "gz": 19456
+ },
+ "assets/i18n/hi.js": {
+  "raw": 424960,
+  "gz": 93184
  }
 }

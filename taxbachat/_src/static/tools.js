@@ -519,15 +519,18 @@
         if (x !== def(f) || (f.id === "year" && f.kind === "sel")) p.push(encodeURIComponent(f.id) + "=" + encodeURIComponent(f.kind === "num" ? String(TB.tax.parse(x, { dec: f.el.hasAttribute("data-dec"), neg: f.el.hasAttribute("data-neg") })) : x));
       });
       if (TB.year && yearUsed) p.push("ty=" + encodeURIComponent(TB.year()));
-      // A Hindi calculator page (<html lang="hi">, built at hi/<slug>/) links to itself, not to the English page.
-      // Read from the page, not location, so a page opened offline or from a copy still links to the site.
-      var lp = document.documentElement.lang === "hi" ? "hi/" : "";
+      // A translated calculator page (<html lang="hi">, built at hi/<slug>/; any language at <code>/<slug>/) links to
+      // itself, not to the English page. Read from the page, not location, so a page opened offline or from a copy
+      // still links to the site.
+      var lp = TB.lang && TB.lang !== "en" ? TB.lang + "/" : "";
       return TB.site + "/" + lp + slug + "/" + (p.length ? "?" + p.join("&") : "");
     }
     T.link = link;
+    // For the language picker (site.js): this page's inputs as a query ("?a=1&b=2", or "").
+    TB.pageQuery = function () { var u = link(), i = u.indexOf("?"); return i < 0 ? "" : u.slice(i); };
     function text(r) {
       var s = text0(r);
-      return TB.hiText ? TB.hiText(s) : s;
+      return TB.msg ? TB.msg(s) : s;
     }
     function text0(r) {
       if (r.text) return r.text + "\n\n" + (yearUsed ? "Worked on tax year " + TB.year() + ". " : "") + link();
@@ -703,8 +706,8 @@
     var on = function (id, fn) { var b = $(id); if (b) b.addEventListener("click", function (e) { e.preventDefault(); if (ctx.last && !ctx.last.empty) fn(b); }); };
     on("tcopy", function (b) { TB.copyText(text(ctx.last), b); });
     on("tlink", function (b) { TB.copyText(link(), b); });
-    // The WhatsApp message goes out in the page's language too (TB.hiText on a Hindi page, as "Copy result" does).
-    on("twa", function () { var r = ctx.last, m = r.share || T.strip(r.verdict); TB.whatsapp((TB.hiText ? TB.hiText(m) : m) + " " + link()); });
+    // The WhatsApp message goes out in the page's language too (TB.msg on a translated page, as "Copy result" does).
+    on("twa", function () { var r = ctx.last, m = r.share || T.strip(r.verdict); TB.whatsapp((TB.msg ? TB.msg(m) : m) + " " + link()); });
     on("tprint", function () { window.print(); });
     on("tcsv", function () { if (ctx.last.csv) T.csv(ctx.last.csv, slug + ".csv"); });
     T.excelBtn($("tcsv"), function () { if (ctx.last && !ctx.last.empty && ctx.last.csv) T.xlsx(ctx.last.csv, slug + ".xlsx", slug); });

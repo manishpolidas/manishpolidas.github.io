@@ -20,7 +20,7 @@
 :root[data-skin=editorial] .hero h1{font-size:clamp(56px,11vw,132px);line-height:.9}
 :root[data-skin=editorial] .bp h1{font-size:clamp(44px,7.4vw,96px);line-height:.94;max-width:16ch;margin-top:18px}
 :root[data-skin=editorial] .lede{color:var(--ink);font-size:clamp(17px,1.7vw,21px);max-width:680px}
-:root[data-skin=editorial] .answer{border-left:6px solid var(--acc);padding-left:14px}
+:root[data-skin=editorial] .answer{border-inline-start:6px solid var(--acc);padding-inline-start:14px}
 :root[data-skin=editorial] .plate,:root[data-skin=editorial] .panel.on{border-radius:0}
 :root[data-skin=editorial] .plate{background:var(--face);border:2px solid var(--ink);box-shadow:none}
 :root[data-skin=editorial] p.small,:root[data-skin=editorial] .muted{color:var(--muted)}
@@ -86,9 +86,9 @@
 :root[data-skin=editorial] .opt.on{font-weight:700;border-color:var(--accText)}
 :root[data-skin=editorial] .tog{min-height:44px}
 :root[data-skin=editorial] .tog s{border-radius:0;background:var(--paper);border:2px solid var(--ink);width:36px;height:22px}
-:root[data-skin=editorial] .tog s:after{border-radius:0;background:var(--ink);top:3px;left:3px}
+:root[data-skin=editorial] .tog s:after{border-radius:0;background:var(--ink);top:3px;inset-inline-start:3px}
 :root[data-skin=editorial] .tog[aria-pressed=true] s{background:var(--acc)}
-:root[data-skin=editorial] .tog[aria-pressed=true] s:after{left:17px;background:var(--ink)}
+:root[data-skin=editorial] .tog[aria-pressed=true] s:after{inset-inline-start:17px;background:var(--ink)}
 
 /* Forms */
 :root[data-skin=editorial] .fs legend{font-family:var(--c);font-weight:600;font-size:26px;text-transform:uppercase;letter-spacing:.01em;border-bottom:3px solid var(--ink);padding-top:22px}
@@ -108,13 +108,13 @@
 :root[data-skin=editorial] .fx2 input{height:56px;font-size:18px;background:var(--paper)}
 :root[data-skin=editorial] .fx{border-bottom:3px solid var(--ink);background:var(--bg)}
 :root[data-skin=editorial] .seg{border:2px solid var(--rule);border-radius:0;background:var(--paper)}
-:root[data-skin=editorial] .seg button{border-right:2px solid var(--rule);min-height:44px;font-weight:600}
-:root[data-skin=editorial] .seg button:last-child{border-right:0}
+:root[data-skin=editorial] .seg button{border-inline-end:2px solid var(--rule);min-height:44px;font-weight:600}
+:root[data-skin=editorial] .seg button:last-child{border-inline-end:0}
 :root[data-skin=editorial] .seg button[aria-pressed=true]{background:var(--ink);color:var(--onInk)}
 :root[data-skin=editorial] input[type=checkbox],:root[data-skin=editorial] input[type=radio]{accent-color:var(--accText)}
 :root[data-skin=editorial] .fld.ck input,:root[data-skin=editorial] .pr .pk input{accent-color:var(--accText)}
 :root[data-skin=editorial] .fhint,:root[data-skin=editorial] .tags .new,:root[data-skin=editorial] .tcards i{color:var(--accText)}
-:root[data-skin=editorial] .hint{border-left:6px solid var(--acc);background:var(--tint);padding:10px 14px}
+:root[data-skin=editorial] .hint{border-inline-start:6px solid var(--acc);background:var(--tint);padding:10px 14px}
 :root[data-skin=editorial] .none{color:var(--muted)}
 :root[data-skin=editorial] ::placeholder{opacity:1;color:var(--muted)}
 
@@ -134,7 +134,7 @@
 :root[data-skin=editorial] .out a{color:var(--onAcc)}
 :root[data-skin=editorial] .out .cmp2{border-top:3px solid var(--onAcc);gap:0}
 :root[data-skin=editorial] .out .cmp2>div{background:var(--face);--ink:var(--e-ink);--muted:var(--e-muted);--hair:var(--hair);--green:var(--e-green);--red:var(--e-red);--accText:var(--e-acct);color:var(--e-ink);padding:16px 16px 14px;border:2px solid var(--onAcc);margin:-0px}
-:root[data-skin=editorial] .out .cmp2>div+div{border-left:2px solid var(--onAcc)}
+:root[data-skin=editorial] .out .cmp2>div+div{border-inline-start:2px solid var(--onAcc)}
 :root[data-skin=editorial] .out .cmp2 .win{border-width:4px}
 :root[data-skin=editorial] .out .cmp2 .win>small:before{content:"\2713  "}
 :root[data-skin=editorial] .out .cmp2 small{color:var(--e-muted)}
@@ -145,14 +145,14 @@
 :root[data-skin=editorial] .cmp2 .win>b{color:var(--green)}
 :root[data-skin=editorial] .bar2{border-radius:0;height:12px}
 :root[data-skin=editorial] .bars i{border-radius:0;height:14px}
-:root[data-skin=editorial] .out .tt,:root[data-skin=editorial] .out .tdl,:root[data-skin=editorial] .out .bars,:root[data-skin=editorial] .out .work,:root[data-skin=editorial] .out .eg-cmpw,:root[data-skin=editorial] .out .tscroll{background:var(--face);--ink:var(--e-ink);--muted:var(--e-muted);--hair:var(--hair);--green:var(--e-green);--red:var(--e-red);--accText:var(--e-acct);color:var(--e-ink);padding-left:12px;padding-right:12px;border:2px solid var(--onAcc)}
+:root[data-skin=editorial] .out .tt,:root[data-skin=editorial] .out .tdl,:root[data-skin=editorial] .out .bars,:root[data-skin=editorial] .out .work,:root[data-skin=editorial] .out .eg-cmpw,:root[data-skin=editorial] .out .tscroll{background:var(--face);--ink:var(--e-ink);--muted:var(--e-muted);--hair:var(--hair);--green:var(--e-green);--red:var(--e-red);--accText:var(--e-acct);color:var(--e-ink);padding-inline-start:12px;padding-inline-end:12px;border:2px solid var(--onAcc)}
 :root[data-skin=editorial] .out .tscroll .tt{border:0}
 :root[data-skin=editorial] .out .tdl{padding:0 14px}
-:root[data-skin=editorial] .out .tdl dd{padding-right:0}
+:root[data-skin=editorial] .out .tdl dd{padding-inline-end:0}
 :root[data-skin=editorial] .out .bars{padding:12px 14px}
 :root[data-skin=editorial] .out .work{padding:0 12px;margin-top:14px}
 :root[data-skin=editorial] .out .hint,:root[data-skin=editorial] .out .tnotes,:root[data-skin=editorial] .out .tfoot,:root[data-skin=editorial] .out .tacts{--ink:var(--onAcc)}
-:root[data-skin=editorial] .out .hint{background:var(--face);--ink:var(--e-ink);--muted:var(--e-muted);color:var(--e-ink);border:2px solid var(--onAcc);border-left:8px solid var(--onAcc)}
+:root[data-skin=editorial] .out .hint{background:var(--face);--ink:var(--e-ink);--muted:var(--e-muted);color:var(--e-ink);border:2px solid var(--onAcc);border-inline-start:8px solid var(--onAcc)}
 :root[data-skin=editorial] .out .ok,:root[data-skin=editorial] .out .bad{color:var(--onAcc);font-weight:700}
 :root[data-skin=editorial] .out [class*=win]{--green:var(--e-green)}
 :root[data-skin=editorial] .out .fhint{color:var(--onAcc)}
@@ -193,7 +193,7 @@
 :root[data-skin=editorial] .tgrp .sec h2 a:hover{background:var(--acc);color:var(--onAcc);text-decoration:none}
 :root[data-skin=editorial] .tcards{display:block;gap:0;border-top:0}
 :root[data-skin=editorial] .tcards a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) 28px;gap:4px 20px;align-items:baseline;padding:16px 6px;border-bottom:2px solid var(--ink)}
-:root[data-skin=editorial] .tcards a:after{content:"\2192";font-family:var(--c);font-size:26px;grid-column:3;grid-row:1/3;align-self:center;text-align:right}
+:root[data-skin=editorial] .tcards a:after{content:"\2192";font-family:var(--c);font-size:26px;grid-column:3;grid-row:1/3;align-self:center;text-align:end}
 :root[data-skin=editorial] .tcards a:hover{background:var(--tint)}
 :root[data-skin=editorial] .tcards a:hover b{text-decoration:none}
 :root[data-skin=editorial] .tcards b{font-family:var(--c);font-weight:600;font-size:clamp(22px,2.4vw,30px);line-height:1.05;text-transform:uppercase}
@@ -212,7 +212,7 @@
 :root[data-skin=editorial] .strow .ds,:root[data-skin=editorial] .tags,:root[data-skin=editorial] .upto small,:root[data-skin=editorial] .upto em,:root[data-skin=editorial] .upto.p:before,:root[data-skin=editorial] .ended .nm,:root[data-skin=editorial] .ended .ds{color:var(--muted)}
 :root[data-skin=editorial] .tags .dl{color:var(--ink)}
 :root[data-skin=editorial] .tags .rg.both{color:var(--green)}
-:root[data-skin=editorial] .stn{border-left:4px solid var(--acc);padding-left:12px}
+:root[data-skin=editorial] .stn{border-inline-start:4px solid var(--acc);padding-inline-start:12px}
 :root[data-skin=editorial] .upto b{font-size:30px;font-weight:600}
 :root[data-skin=editorial] .upto b.m,:root[data-skin=editorial] .upto b.x{font-family:var(--f)}
 :root[data-skin=editorial] .g{border-bottom-width:2px}
@@ -227,7 +227,7 @@
 :root[data-skin=editorial] .panel{border-top:2px solid var(--ink)}
 :root[data-skin=editorial] .grp b{text-transform:uppercase;letter-spacing:.05em;font-size:13px}
 :root[data-skin=editorial] .rail{border-top:3px solid var(--ink)}
-:root[data-skin=editorial] .rail button{border-right:2px solid var(--ink);min-height:44px}
+:root[data-skin=editorial] .rail button{border-inline-end:2px solid var(--ink);min-height:44px}
 :root[data-skin=editorial] .rail button:before{border-radius:0;background:var(--bg);border:3px solid var(--ink);width:14px;height:14px;top:-9px}
 :root[data-skin=editorial] .rail button.today:before{background:var(--ink)}
 :root[data-skin=editorial] .rail button[aria-pressed=true]:before{background:var(--acc);border-color:var(--ink)}
@@ -271,10 +271,10 @@
 
 /* Break (guide) pages */
 :root[data-skin=editorial] .datasheet{border:3px solid var(--ink);background:var(--face)}
-:root[data-skin=editorial] .dial{border-right:2px solid var(--ink)}
+:root[data-skin=editorial] .dial{border-inline-end:2px solid var(--ink)}
 :root[data-skin=editorial] .dial b{font-size:clamp(52px,6.4vw,84px)}
 :root[data-skin=editorial] .facts div{border-bottom:1px solid var(--hair)}
-:root[data-skin=editorial] .facts div:nth-child(odd){border-right:1px solid var(--hair)}
+:root[data-skin=editorial] .facts div:nth-child(odd){border-inline-end:1px solid var(--hair)}
 :root[data-skin=editorial] .facts h2{color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-family:var(--f);font-size:12.5px;font-weight:700}
 :root[data-skin=editorial] .cols h2,:root[data-skin=editorial] .side h2,:root[data-skin=editorial] .prose h2,:root[data-skin=editorial] .sp h2,:root[data-skin=editorial] .agent section h2{font-family:var(--c);text-transform:uppercase;letter-spacing:.01em;font-size:30px;line-height:1;border-bottom:3px solid var(--ink);padding-bottom:8px}
 :root[data-skin=editorial] .side h2{font-size:22px}
@@ -282,7 +282,7 @@
 :root[data-skin=editorial] .steps li{border-bottom:2px solid var(--ink)}
 :root[data-skin=editorial] .how{border-bottom:2px solid var(--ink)}
 :root[data-skin=editorial] .how h3{font-size:30px;text-transform:uppercase}
-:root[data-skin=editorial] .how .mine{border-left:6px solid var(--acc)}
+:root[data-skin=editorial] .how .mine{border-inline-start:6px solid var(--acc)}
 :root[data-skin=editorial] .how h4{color:var(--ink);text-transform:uppercase;letter-spacing:.05em;font-weight:700}
 :root[data-skin=editorial] .bullets li::marker{color:var(--accText)}
 :root[data-skin=editorial] .qa dt{font-weight:700}
@@ -315,8 +315,7 @@
 :root[data-skin=editorial] .eg-warnbar{border:3px solid var(--red)}
 :root[data-skin=editorial] .tfav,:root[data-skin=editorial] #tfav{color:var(--ink)}
 :root[data-skin=editorial] #tfav{min-height:44px}
-:root[data-skin=editorial] #tfav span,:root[data-skin=editorial] .tlang a{font-weight:600}
-:root[data-skin=editorial] .tlang a{min-height:44px;display:inline-flex;align-items:center}
+:root[data-skin=editorial] #tfav span{font-weight:600}
 :root[data-skin=editorial] .hi-page h1,:root[data-skin=editorial] .hi-page h2,:root[data-skin=editorial] .hi-page h3,:root[data-skin=editorial] .hi-page .nm,:root[data-skin=editorial] .hi-page .tcards b,:root[data-skin=editorial] .hi-page .fs legend,:root[data-skin=editorial] .hi-page .verdict{text-transform:none;letter-spacing:0;line-height:1.15}
 :root[data-skin=editorial][lang=hi] h1,:root[data-skin=editorial][lang=hi] .hero h1{line-height:1.1}
 :root[data-skin=editorial] .hi-page h1{font-size:clamp(38px,7vw,84px)}
@@ -325,7 +324,7 @@
 :root[data-skin=editorial] .hero{padding-top:24px}
 :root[data-skin=editorial] .calc form{padding:4px 16px 20px}
 :root[data-skin=editorial] .out{padding:18px}
-:root[data-skin=editorial] .out .cmp2>div+div{border-left:2px solid var(--onAcc);border-top:0}
+:root[data-skin=editorial] .out .cmp2>div+div{border-inline-start:2px solid var(--onAcc);border-top:0}
 :root[data-skin=editorial] .out .cmp2>div{padding:14px}
 :root[data-skin=editorial] .out .cmp2>div+div{margin-top:-2px}
 }
@@ -338,7 +337,7 @@
 @media(max-width:960px){:root[data-skin=editorial] .links>a.m1{display:none}}
 @media(max-width:640px){:root[data-skin=editorial] .links>a.m2{display:none}:root[data-skin=editorial] .links{flex-wrap:nowrap}:root[data-skin=editorial] .links>a,:root[data-skin=editorial] .menu summary{padding:0 4px}:root[data-skin=editorial] .logo{font-size:18px;gap:6px}:root[data-skin=editorial] .yr{max-width:78px}}
 @media(max-width:380px){:root[data-skin=editorial] .links>a.m3{display:none}:root[data-skin=editorial] .logo svg{width:24px}}
-@media(max-width:640px){:root[data-skin=editorial] .links>a{display:none}:root[data-skin=editorial] .links{margin-left:auto;gap:6px}:root[data-skin=editorial] .menu summary{border:2px solid var(--ink);padding:0 10px;min-width:44px;background:var(--paper)}}
+@media(max-width:640px){:root[data-skin=editorial] .links>a{display:none}:root[data-skin=editorial] .links{margin-inline-start:auto;gap:6px}:root[data-skin=editorial] .menu summary{border:2px solid var(--ink);padding:0 10px;min-width:44px;background:var(--paper)}}
 /* Phones up to 420px: tighter header so logo, Menu, year, Look and theme fit on one row without touching. */
 @media(max-width:420px){
   :root[data-skin=editorial] .bar{gap:8px}

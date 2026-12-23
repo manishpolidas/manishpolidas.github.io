@@ -57,7 +57,7 @@
         var s = yr.status, r = f(s);
         var fa = foreign && s === "ror";
         o.tax.push(r[0]); o.fa.push(fa);
-        o.cells.push(r[1] + (foreign ? "<br><small>" + FA[s] + "</small>" : ""));
+        o.cells.push(r[1] + (foreign ? '<span class="nri-fa">' + FA[s] + "</span>" : ""));
       });
       out.push(o);
     }

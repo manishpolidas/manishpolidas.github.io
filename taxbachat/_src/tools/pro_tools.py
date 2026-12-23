@@ -195,7 +195,7 @@ def bulk(ui):
         form=form,
         script="t/pt-bulk.js",
         layout="stack",
-        empty="Paste your rows to see the results.",
+        empty="Add your rows (paste them in) to see the results.",
         out_title="Tax year 2026-27, every row",
         example={"csv": "name,gross salary,basic,HRA received,rent,80C,80D,NPS employee,employer NPS,home loan interest,age,metro yes/no\n"
                         "Asha,1500000,600000,300000,0,0,0,0,0,0,34,yes\nBen,2000000,1000000,500000,600000,150000,25000,50000,0,200000,40,yes"},
@@ -246,6 +246,9 @@ def bulk(ui):
 BRIEF_CSS = """
 .pt-brief{background:#fff;color:#111;border:1px solid var(--rule);border-radius:10px;padding:22px 26px;font-size:15px;line-height:1.5;max-width:860px;margin:0 auto}
 .pt-brief h2{font-size:1.25rem;margin:0 0 4px;color:#111}
+/* the brief is always black on white: beat the looks' result-heading and dark-mode focus colours */
+.pt-brief h2,.pt-brief h3{color:#111!important}
+.pt-brief :focus-visible{outline-color:#111!important}
 .pt-brief h3{font-size:1.02rem;margin:18px 0 6px;color:#111;border-bottom:2px solid #d9dde2;padding-bottom:3px;break-after:avoid}
 .pt-brief p,.pt-brief li{color:#111}
 .pt-brief .pt-k{color:#555;font-size:.9rem;margin:0 0 10px}

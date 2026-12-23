@@ -64,9 +64,24 @@
     [v, sub, sc, note].forEach(function (x) { out.appendChild(x); });
   }
 
+  // Round 62 (result consistency): text the parser can't read gets the same note as on the tools.js calculators.
+  function badNote(el) {
+    var info = {}, h = el.parentNode && el.parentNode.querySelector(".fhint");
+    TB.tax.parse(el.value, { info: info });
+    if (!el.parentNode || (!info.bad && !h)) return;
+    if (!h) { h = document.createElement("small"); h.className = "fhint"; h.id = el.id + "-hint"; el.parentNode.appendChild(h); }
+    var msg = info.bad ? "Not understood: type a number like 12,00,000 or 12 lakh. Minus signs are not accepted here." : "";
+    h.textContent = msg; h.hidden = !msg;
+    el.setAttribute("aria-invalid", msg ? "true" : "false");
+    var db = (el.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+    if (msg && db.indexOf(h.id) < 0) el.setAttribute("aria-describedby", db.concat(h.id).join(" "));
+  }
   [sal, set, oth, age].forEach(function (el) { el.addEventListener("input", calc); el.addEventListener("change", calc); });
   [sal, oth].forEach(function (el) {
+    el.addEventListener("input", function () { badNote(el); });
     el.addEventListener("blur", function () {
+      var info = {}; TB.tax.parse(el.value, { info: info });
+      if (info.bad) return;   // keep what can't be read, with its note, so it can be fixed
       var n = TB.tax.parse(el.value);
       el.value = n ? n.toLocaleString("en-IN") : "";
     });

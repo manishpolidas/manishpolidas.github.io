@@ -217,7 +217,7 @@
       if (!slot) return;
       copyBox = document.createElement("p"); copyBox.className = "fl-copy"; copyBox.hidden = true;
       var b = document.createElement("button"); b.type = "button"; b.className = "btn ghost"; b.id = "fl-copy"; b.textContent = "Copy the note as text";
-      copyMsg = document.createElement("span"); copyMsg.id = "fl-copied"; copyMsg.setAttribute("role", "status");
+      copyMsg = document.createElement("span"); copyMsg.id = "fl-copied";   // inside the result, already a polite live region: no second one
       copyBox.appendChild(b); copyBox.appendChild(document.createTextNode(" ")); copyBox.appendChild(copyMsg);
       slot.parentNode.insertBefore(copyBox, slot.nextSibling);
       b.addEventListener("click", function () {

@@ -20,7 +20,7 @@ S392 = ("Income-tax Act, 2025, section 392: tax deducted from salary", "https://
 EFILE = ("e-Filing portal: salaried individuals, deductions and house property loss",
          "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1")
 
-CSS = (".sx-acts{padding-left:1.2em;margin:.4em 0}.sx-acts li{margin:.5em 0}"
+CSS = (".sx-h{font-size:1em;margin:1.2em 0 .4em}.sx-acts{padding-left:1.2em;margin:.4em 0}.sx-acts li{margin:.5em 0}"
        ".sx-l{display:block;font-size:.9em;color:var(--muted)}.sx-l a{color:var(--accText)}")
 
 

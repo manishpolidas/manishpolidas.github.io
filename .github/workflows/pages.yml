@@ -25,6 +25,9 @@ concurrency:
 
 jobs:
   build:
+    # Off until the owner switches Pages to GitHub Actions and sets the repository variable
+    # PAGES_VIA_ACTIONS to "true" (Settings → Secrets and variables → Actions → Variables). See taxbachat/_src/DEPLOY.md.
+    if: vars.PAGES_VIA_ACTIONS == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:

@@ -422,3 +422,12 @@ Also built: the 8-step salary tax planner (pro-*), Fill from your documents, Sen
 - Property purchase TDS now on the higher of price and stamp duty value (s.393(1) item 3(i), FA 2026 s.84). 80DD "up to ₹75,000" hedged (VERIFY 54); co-op 149(2)(b) cotton seed and cattle feed.
 - 1 Jan 2027 rollover staged: rate notes say next quarter's rates aren't on the site yet; PPF/RFRB/FAST-DS/EV wording past the date; tools/stale_report.py. Owner items on/after 1 Jan: RATE_QTR Jan-Mar, RFRB coupon, FAST-DS extension, belated 2025-26 roll-on, Odisha/Telangana EV.
 - Hindi: SWP tax, TDS late, business structure (19 Hindi calculators); WhatsApp share text in Hindi.
+
+### Round 62 (2026-12-23) — last of the 58-62 batch: quality and polish
+- Release checks: golive_sweep.js (every page at 320/375/768px: overflow, 24px targets, errors, outside requests), a11y_all.js (every page, all 4 looks), page budgets by page class, SEO (JSON-LD context, one sitemap per page, thin pages), next_links_audit.py (labels, orphans, anchors, script links), section_numbers.py (old Act numbers always paired with 2025 numbers, ~190 pages fixed), page_figures.py (1,503 figures on non-break pages against tax.js), result_consistency.js (201 calculators).
+- Cross-checks: salary (659; 3 bugs fixed incl. old-regime deductions applied in the new regime, ₹2 lakh loan perquisite limit), insurance (279; 80D check-up and bills-with-premium, spouse 60+, pre-2012 policies, 2012-13 disability limit).
+- Ask: 2025 section numbers in every answer (ask_citations.js), "Checked" date per answer; fd-tds now Form 121.
+- New: fd-rd-calculator, cagr-xirr-calculator; breaks short-stay-foreign-employees, family-pension-for-armed-forces-killed-on-duty (arrears-and-unrealised-rent improved); calculators hub "New" chips, counts, "/" search, Recently added.
+- NRE/FCNR mapped to Schedule IV serials 1 and 14; property purchase TDS on the higher of price and stamp duty value.
+- Docs: GOLIVE.md checklist; MAINTAINING/TOOLS how-tos; Pages workflow gated on PAGES_VIA_ACTIONS (two manual steps in DEPLOY.md).
+- VERIFY rows 53-57. Owner items: skin CSS fixes (button.lnk 24px at 768px; editorial dark result panels; calm dark-band focus ring) pending with the multi-language A3 agent.

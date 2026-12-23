@@ -100,6 +100,8 @@ def tools(ui):
         ".sd-row{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}"
         ".sd-pick{margin:12px 0}.sd-file{position:relative;cursor:pointer}"
         ".sd-file input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}"
+        # the file input is invisible over its label button, so its focus ring is drawn on the label
+        ".sd-file:focus-within{outline:2px solid var(--accText);outline-offset:2px}"
         ".sd-ocrbox{margin:12px 0}.sd-ocr-pick{margin-top:10px}"
         ".sd-progwrap{margin:12px 0}.sd-prog{width:100%;height:14px;display:block;margin-top:4px}"
         ".sd-status{margin:8px 0 0;font-size:15px}.sd-status.bad{color:var(--red)}"
@@ -107,7 +109,7 @@ def tools(ui):
         "text-transform:uppercase;border:1px solid var(--rule);color:var(--muted)}"
         ".sd-conf[data-c=ok]{color:var(--green);border-color:var(--green)}.sd-conf[data-c=check]{color:var(--accText);border-color:var(--accText)}"
         ".sd-box{margin:16px 0;padding:12px 14px;border:1px solid var(--rule);background:var(--face)}"
-        ".sd-box h4{margin:0 0 6px;font-size:16px}.sd-box ul{margin:6px 0 0;padding-left:20px}.sd-box li{margin:5px 0}"
+        ".sd-box h3{margin:0 0 6px;font-size:16px}.sd-box ul{margin:6px 0 0;padding-left:20px}.sd-box li{margin:5px 0}"
         ".sd-acts{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.sd-acts .btn{text-align:center}"
     )
 
@@ -173,7 +175,7 @@ def tools(ui):
                  "epfee": "3000", "epfer": "3000", "pt": "200", "tds": "6500", "net": "90300", "city": "metro", "rent": "240000", "age": "30"},
         layout="stack",
         out_title="What your pay comes to",
-        empty="Paste a payslip or offer letter, choose a file, or type the figures.",
+        empty="Choose a file, paste a payslip or offer letter, or type the figures.",
         assume="Works on one month’s pay (times 12) or a yearly break-up, for a resident with no other income. It leaves out a one-off "
                "bonus, arrears, perks and income from other sources. Tax comes from the same engine as the slab calculator.",
         data=dict(links=links),

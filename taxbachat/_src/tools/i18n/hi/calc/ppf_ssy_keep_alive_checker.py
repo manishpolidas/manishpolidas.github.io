@@ -51,7 +51,7 @@ E = {
     "PPF calculator": "PPF कैलकुलेटर", "Sukanya Samriddhi calculator": "सुकन्या समृद्धि कैलकुलेटर",
     "Track when each account matures": "देखें कि हर खाता कब परिपक्व होता है",
     # ppf-ssy-keep-alive-checker: what static/t/keep-alive.js writes
-    "Tick PPF or Sukanya Samriddhi to start.": "शुरू करने के लिए PPF या सुकन्या समृद्धि चुनें।",
+    "Choose PPF or Sukanya Samriddhi to start.": "शुरू करने के लिए PPF या सुकन्या समृद्धि चुनें।",
     "Sukanya: the years missed can’t be more than the full years since the account was opened.":
         "सुकन्या: छूटे साल खाता खुलने के बाद के पूरे सालों से ज़्यादा नहीं हो सकते।",
     "PPF: revival fee": "PPF: फिर चालू करने का शुल्क", "PPF: total to revive": "PPF: फिर चालू करने का कुल",

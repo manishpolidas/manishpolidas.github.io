@@ -240,7 +240,7 @@ def tools(ui):
         form=ex_form, script="t/gstx-export.js", scripts=("t/gstb-lib.js",),
         example={"kind": "services", "val": "500000", "rate": "18"},
         related=["export-services-under-lut", "gst-registration-threshold", "gst-input-tax-credit"], out_title="Your answer",
-        empty="Tick the tests that apply to you.",
+        empty="Choose the tests that apply to you.",
         assume="That the place of supply follows your client. Services with their own place-of-supply rule, such as work on goods in India or property in India, need a closer look.",
         sections=[
             ("The five tests", ui.steps([

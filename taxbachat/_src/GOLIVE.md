@@ -31,7 +31,7 @@ The batch carries `.github/workflows/pages.yml`, which builds `taxbachat/` in CI
 
 1. Merge the batch branch into `main` and push.
 2. At the same moment (right before or right after the push), in the repository on GitHub:
-   **Settings → Pages → Build and deployment → Source: GitHub Actions**. While the source is still "Deploy from a
+   **Settings → Pages → Build and deployment → Source: GitHub Actions**, then set the repository variable PAGES_VIA_ACTIONS to true (Settings → Secrets and variables → Actions → Variables) and run the workflow once (see DEPLOY.md "The two manual steps"). While the source is still "Deploy from a
    branch" the branch deploy keeps running and the two can overwrite each other; if the source is switched but the
    workflow is not on `main`, nothing deploys. DEPLOY.md "The one manual step" has the detail.
 3. On the Actions tab, open the "Pages" run for the push. The build job must pass "Build taxbachat" and the quick

@@ -13,8 +13,8 @@
     calc: function (v) {
       var r = TB.fguide.itr(v);
       if (r && !r.empty) {
-        r.sub += '<span class="fguide-next">Next: ' + link("itr-filing-guide", "how to file it, step by step") +
-          (v.biz === "pres" ? " · " + link("presumptive-tax-calculator", "work out your presumptive income") : "") + "</span>";
+        r.next = '<p class="nx fguide-next"><b>Next:</b> ' + link("itr-filing-guide", "how to file it, step by step") +
+          (v.biz === "pres" ? " · " + link("presumptive-tax-calculator", "work out your presumptive income") : "") + "</p>";
       }
       return r;
     }

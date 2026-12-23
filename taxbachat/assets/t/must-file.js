@@ -52,8 +52,8 @@
         "No trigger found in what you entered" + (res ? "." : ". As a non-resident, the foreign-asset trigger does not apply; check other Indian income or tax deducted on the e-filing portal.");
       var head = { must: "You must file because", worth: "Worth filing, or worth checking", check: "" };
       function list(xs) { return "<ul>" + xs.map(function (f) { return "<li><b>" + f.title + "</b>: " + f.why + "</li>"; }).join("") + "</ul>"; }
-      var html = (must.length ? "<p><b>" + head.must + "</b></p>" + list(must) : "") + (worth.length ? "<p><b>" + head.worth + "</b></p>" + list(worth) : "") +
-        "<p>Next: " + a("which-itr-form", "which ITR form") + ", " + a("pre-filing-checklist", "pre-filing checklist") + ", " + a("tax-notice-risk-checker", "tax notice risk checker") +
+      var html = (must.length ? "<p><b>" + head.must + "</b></p>" + list(must) : "") + (worth.length ? "<p><b>" + head.worth + "</b></p>" + list(worth) : "");
+      var next = "<p class=\"nx\"><b>Next:</b> " + a("which-itr-form", "which ITR form") + ", " + a("pre-filing-checklist", "pre-filing checklist") + ", " + a("tax-notice-risk-checker", "tax notice risk checker") +
         ", " + a("first-job-tax-calculator", "first job tax calculator") + ". Missed the due date? " + a("belated-return-2025-26", "Belated return") + " and the " + a("late-filing-fee-calculator", "late filing fee") + ".</p>";
       n.status = status; n.ex = ex; n.tdsLvl = tdsLvl; n.must = must.length; n.worth = worth.length;
       return {
@@ -61,6 +61,7 @@
         sub: sub,
         rows: [["Basic exemption used", M(ex)], ["Income before deductions", M(v.inc)], ["Compulsory triggers", String(must.length)]],
         html: html,
+        next: next,
         hint: "Information, not advice. Levels marked \"reported threshold\" are not confirmed for the Income-tax Act, 2025; check the e-filing portal. Nothing you enter leaves this browser.",
         n: n
       };

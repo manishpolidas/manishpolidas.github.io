@@ -57,7 +57,8 @@
 
       // Deductions. Old regime: 80C and the rest, within their limits. Both regimes: employer NPS, 80CCH, 80JJAA.
       var tta = senior ? 0 : Math.min(sav, L.tta), ttb = senior ? Math.min(sav + fd, L.ttb) : 0;
-      var d80 = Math.min(g("d80"), res && age >= 60 ? L.d80Senior : L.d80) + Math.min(g("d80p"), v.parsen ? L.d80Senior : L.d80);
+      // 80D for you and your family: ₹50,000 if anyone it covers is a senior citizen, you or your spouse (126(8)(a))
+      var d80 = Math.min(g("d80"), (res && age >= 60) || v.spsen ? L.d80Senior : L.d80) + Math.min(g("d80p"), v.parsen ? L.d80Senior : L.d80);
       // Your own NPS: ₹50,000 under 80CCD(1B); above that, 80CCD(1) inside the ₹1.5 lakh 80C limit, up to 10% of basic pay
       // (half the salary if basic is blank) or, with no salary, 20% of gross income (TB.tax.npsOwn, shared with the other pages).
       var nb = sal ? (v._given && v._given.basic || basic ? basic : Math.round(sal * 0.5)) : 0;

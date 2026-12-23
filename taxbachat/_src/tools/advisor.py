@@ -329,11 +329,12 @@ def tools(ui):
                + fld("enps", "Employer NPS", "80CCD(2), the one deduction that works in both regimes", "0"))
     c_80d = fs("Health, 80D",
                fld("d80s", "Health insurance for you, spouse and children", "", "0")
+               + chk("spsen", "Spouse 60 or older", "Raises this limit to ₹50,000, as your own age 60 does")
                + fld("d80sc", "Check-ups for you and your family", "", "0")
-               + fld("smed", "Your medical bills", "Only at 60 or older with no insurance", "0")
+               + fld("smed", "Medical bills for you or your spouse", "Only for someone 60 or older with no health insurance", "0")
                + fld("d80p", "Your parents’ health insurance", "Not parents-in-law", "0")
                + fld("d80pc", "Your parents’ check-ups", "", "0")
-               + fld("pmed", "Your parents’ medical bills", "Only at 60 or older with no insurance", "0")
+               + fld("pmed", "Your parents’ medical bills", "Only for a parent 60 or older with no health insurance", "0")
                + seg("page", "Your parents’ age", [("u60", "Under 60"), ("60", "Either is 60+")])
                + chk("cash80d", "Some premium was paid in cash"))
     c_loans = opt("Loans",

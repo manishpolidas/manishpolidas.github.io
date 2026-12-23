@@ -56,7 +56,7 @@ def tools(ui):
         form=form,
         script="t/ret-routes.js", scripts=["t/ret-core.js"],
         css=".ret-note{font-size:13px;color:var(--muted)}", layout="stack",
-        empty="Say whether you filed your 2025-26 return.",
+        empty="Choose whether you filed your 2025-26 return.",
         example={"filed": "no", "fix": "no", "when": "2026-12-18"},
         assume="This covers tax year 2025-26 (assessment year 2026-27) only, and the usual cases: not a year under "
                "assessment, search or survey. Information, not advice.",

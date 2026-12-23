@@ -166,6 +166,7 @@ It returns `r` (every key optional):
 | `hint` | a note with an orange rule |
 | `work` | `[[step, how, amount]]` for "How we worked it out": show every step of the sum |
 | `notes` | `[html]` small print under the result |
+| `next` | html: the result's own next steps (links onward), shown after the working and the small print; don't put them in `html`, `sub` or `hint` (`tests/result_consistency.js`) |
 | `n` | `{name: number}`: the figures your tests check |
 | `text`, `share` | text for "Copy result" and WhatsApp (both have sensible defaults) |
 | `csv` | `[[...]]` rows for "Download CSV for Excel" and "Download Excel (.xlsx)" (the second button is added by tools.js) |

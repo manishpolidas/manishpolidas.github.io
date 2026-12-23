@@ -94,7 +94,7 @@ def tools(ui):
         data={"rub": {i: [l, p] for i, l, p, _ in RUBRIC}, "old": sorted(OLD_ONLY)},
         example={"band": "1750000", "regime": "new", "rent": "none", "loan": "none", "d80": "none", "d80p": "none",
                  "nps": "no", "c80": "none", "f16": "yes", "adv": "noother"},
-        empty="Answer every question to see your score.",
+        empty="Pick an answer to every question to see your score.",
         out_title="Your score",
         related=["choose-the-cheaper-regime", "section-80c", "health-insurance-80d", "nps-extra-50000", "hra-exemption",
                  "employer-nps-contribution", "check-ais-and-form-26as"],
@@ -166,7 +166,7 @@ def tools(ui):
         form=reg_form, script="t/dg-regime.js", scripts=("t/dg-lib.js",), css=CSS,
         example={"band": "2500000", "age": "0", "rent": "50000", "loan": "200000", "c80": "150000", "health": "50000",
                  "nps": "50000", "enps": "0"},
-        empty="Answer every question to see your verdict.",
+        empty="Pick an answer to every question to see your verdict.",
         out_title="Your verdict",
         related=["choose-the-cheaper-regime", "standard-deduction", "section-80c", "hra-exemption", "home-loan-interest-24b"],
         sections=[

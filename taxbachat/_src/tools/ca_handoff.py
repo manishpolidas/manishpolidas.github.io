@@ -44,7 +44,7 @@ def tools(ui):
         example={"cap_name": "Asha", "cap_q": "Can I switch regime this year?"},
         layout="stack",
         out_title="Your pack",
-        empty="Your pack appears here.",
+        empty="Fill in the steps above to see your pack.",
         data={"tools": names, "breaks": {b["slug"]: b["name"] for b in ui.BR}},
         sections=[
             ("How it works", ui.steps([
@@ -64,7 +64,7 @@ def tools(ui):
         verified="2026-12-11",
         assume="Information, not advice. The pack only repeats what this browser saved and a profile-based estimate. It is not an official document. Check every figure with your records and a chartered accountant.",
         css=".cap-doc{background:#fff;color:#111;border:1px solid var(--rule);padding:1.1rem 1.2rem;border-radius:8px}"
-            ".cap-doc{overflow-wrap:anywhere;min-width:0}.cap-doc .cap-t,.cap-doc .cap-s h3{color:#111}.cap-t{font-size:1.35rem;margin:0 0 .5rem}.cap-s{margin:1rem 0;break-inside:avoid}.cap-s h3{font-size:1.05rem;margin:0 0 .35rem;border-bottom:1px solid #999}"
+            ".cap-doc{overflow-wrap:anywhere;min-width:0}.cap-doc .cap-t,.cap-doc .cap-s h3{color:#111!important}.cap-doc :focus-visible{outline-color:#111!important}.cap-t{font-size:1.35rem;margin:0 0 .5rem}.cap-s{margin:1rem 0;break-inside:avoid}.cap-s h3{font-size:1.05rem;margin:0 0 .35rem;border-bottom:1px solid #999}"
             ".cap-head,.cap-kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.25rem 1rem;margin:.3rem 0}"
             ".cap-head div,.cap-kv div{display:flex;gap:.5rem;justify-content:space-between;border-bottom:1px dotted #bbb}"
             ".cap-head dt,.cap-kv dt{color:#444}.cap-head dd,.cap-kv dd{margin:0;font-weight:600;text-align:right}"

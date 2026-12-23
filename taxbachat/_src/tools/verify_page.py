@@ -12,6 +12,13 @@ ITEMS = [
          plain="With farm income above ₹5,000, the tax on your other income is worked out by partial integration (Finance Act, 2026, section 3(2)). "
                "The order in which the rebate, then surcharge with marginal relief, then cess follow that sum is our reading; the Act does not spell it out.",
          links=["agricultural-income-tax-calculator"]),
+    # ---- BEGIN round-62 insurance-crosscheck (VERIFY.md #57)
+    dict(id="bills-under-60", topic="Income tax", status="open",  # VERIFY.md #57
+         plain="Medical bills under section 126 (old 80D): read word for word, the Act counts medical bills for anyone in your family, inside the "
+               "₹50,000 limit, and makes the no-insurance condition apply only to a senior citizen. Our pages follow the old 80D and count bills only "
+               "for someone 60 or older with no health insurance. We keep that reading until the CBDT or the e-filing utility says otherwise.",
+         links=["health-insurance-80d-calculator", "deduction-checker", "parents-tax-planner", "medical-bills-of-an-uninsured-senior"]),
+    # ---- END round-62 insurance-crosscheck
     dict(id="nps-above-60", topic="Retirement savings", status="resolved",
          plain="Tax on NPS cash above 60% of the corpus. The Income-tax Act, 2025 exempts a lump sum only up to 60%, and the pension regulator now lets "
                "private-sector savers take up to 80% as cash. We show the extra 20 points as taxed at your slab rate, which is our reading of the law, not a published ruling.",

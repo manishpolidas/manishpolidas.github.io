@@ -109,6 +109,10 @@ def main():
         elif f == "golive_sweep.js" and a.fast:
             continue
         # --- end golive_sweep block ---
+        # --- add-only block (a11y_all): WCAG checks on every page, several minutes: full runs (and release_gate.py) only ---
+        elif f == "a11y_all.js" and a.fast:
+            continue
+        # --- end a11y_all block ---
         jobs.append((" ".join([f] + cmd[2:])[:40], cmd))
     with cf.ThreadPoolExecutor(4) as pool:
         for r in pool.map(lambda j: run(j[0], j[1], env), jobs):

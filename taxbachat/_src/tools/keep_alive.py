@@ -54,7 +54,7 @@ def tools(ui):
         script="t/keep-alive.js",
         data=KA,
         example={"ppf": True, "ppf_miss": "0", "ssy": True, "ssy_miss": "2", "ssy_yrs": "6"},
-        empty="Tick PPF or Sukanya Samriddhi to start.",
+        empty="Choose PPF or Sukanya Samriddhi to start.",
         out_title="What to pay by 31 March",
         related=["ppf", "sukanya-samriddhi", "section-80c"],
         assume="Counts whole tax years (April to March) with less than the minimum. Figures are the scheme rules as published; "

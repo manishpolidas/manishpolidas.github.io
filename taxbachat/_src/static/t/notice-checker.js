@@ -30,7 +30,7 @@
       if (ne(v.paid_i, v.paid_r) && d.paid > 0) add("Credit for taxes paid is " + T.money(d.paid) + " higher", "More credit than you claimed.", "Check your return for taxes you forgot to claim.");
       if (v.amt && ne(gap, 0)) add("The demand or refund does not equal the sum of its parts", "The figures above make " + (netI >= 0 ? "a demand of " + T.money(netI) : "a refund of " + T.money(-netI)) + " but the intimation states " + (stated >= 0 ? "a demand of " + T.money(stated) : "a refund of " + T.money(-stated)) + ". Likely reasons: set-off of an older demand under 245, interest on refund, rounding, or a mis-typed figure.", "Check Outstanding Demand on the portal and your earlier years.");
 
-      var tag = function (g) { return '<div class="notice-find"><h4>' + g.t + "</h4><p>" + g.w + "</p><p><b>What to do:</b> " + g.x + "</p></div>"; };
+      var tag = function (g) { return '<div class="notice-find"><h3>' + g.t + "</h3><p>" + g.w + "</p><p><b>What to do:</b> " + g.x + "</p></div>"; };
       var html = f.length ? f.map(tag).join("") + "<p>If the department is right, pay through e-Pay Tax. If you disagree with a demand, respond under Pending Actions, then Response to Outstanding Demand. If nothing helps, use the portal’s grievance service. The notice explainer has the steps.</p>" : "";
       var rows = [["Gross total income", v.gi_r, v.gi_i, d.gi], ["Deductions", v.ded_r, v.ded_i, d.ded], ["Total income", v.ti_r, v.ti_i, d.ti],
         ["Tax", v.tax_r, v.tax_i, d.tax], ["Interest 234A, B, C", v.int_r, v.int_i, d.int], ["Late fee 234F", v.fee_r, v.fee_i, d.fee], ["Taxes paid", v.paid_r, v.paid_i, d.paid]]

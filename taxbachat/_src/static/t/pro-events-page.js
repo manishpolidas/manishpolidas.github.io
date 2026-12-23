@@ -70,7 +70,7 @@
       ["basic", "hra", "epfEr", "epf"].forEach(function (k) { if (!g[k]) inp[k] = ""; });   // blank parts are filled from the CTC, as on step 1
       var p = F(inp);
       if (p.empty) return { empty: true, emptySub: "Enter your yearly pay package (CTC) to start." };
-      if (!p.events.length) return { empty: true, emptySub: "Tick at least one life event." };
+      if (!p.events.length) return { empty: true, emptySub: "Choose at least one life event." };
       var regOf = function (t) { return t.reg === "old" ? "old regime" : "new regime"; };
       var rows = [["Your tax today, with no event", M(p.base.total) + " (" + regOf(p.base) + ")", "", ""]];
       p.events.forEach(function (e) { rows.push([e.title, "", sgn(e.change || 0), M(e.after || 0)]); });

@@ -102,7 +102,7 @@
         cmp: cmp,
         rows: [["Tax in the " + name(best), B.tax], ["TDS a month on fixed pay", R(tFix / 12)], v.bonus ? ["Extra tax on the bonus", addB] : null, v.rsu ? ["Extra tax on RSU vests", addR] : null, v.esop ? ["Extra tax on the ESOP exercise", addE] : null,
           ["Employer PF and NPS against the ₹7.5 lakh cap", capTot], capOver ? ["Above the cap, taxed", capOver] : ["Room under the cap", CAP - capTot]],
-        html: "<h4>Next steps, biggest saving first</h4><ol class=\"sx-acts\">" + acts.map(function (a) {
+        html: "<h3 class=\"sx-h\">Next steps, biggest saving first</h3><ol class=\"sx-acts\">" + acts.map(function (a) {
           return "<li><b>" + (a.s ? "Saves " + M(a.s) + "." : "Check.") + "</b> " + a.t + " <span class=\"sx-l\">" + a.l + "</span></li>"; }).join("") + "</ol>",
         hint: capOver ? "<b>Over the ₹7.5 lakh cap.</b> Your employer puts " + M(capTot) + " into PF and NPS; " + M(capOver) + " is taxed as a perk." : "",
         work: work, notes: notes,

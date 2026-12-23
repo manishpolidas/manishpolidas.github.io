@@ -71,7 +71,7 @@
       go("lower-tds-when-an-nri-sells-property", "Lower TDS when an NRI sells property") +
       "<li><a href=\"https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/non-resident\" target=\"_blank\" rel=\"noopener\">Income Tax Department: non-resident help page</a></li></ul>";
     return {
-      verdict: verdict, sub: sub, hint: hint, html: html,
+      verdict: verdict, sub: sub, hint: hint, next: html,
       rows: rows,
       table: { head: ["Income", "Taxed in India?"], rows: taxed },
       work: work, notes: notes,

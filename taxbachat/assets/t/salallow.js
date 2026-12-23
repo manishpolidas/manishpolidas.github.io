@@ -142,7 +142,7 @@
       sp("dl", "Daily allowance", "Rule 280(1)(c)", true, "dl_got", "dl_sp");
       sp("cv", "Conveyance allowance", "Rule 280(1)(d)", true, "cv_got", "cv_sp", !!v.cv_free);
 
-      if (!rows.length) return { empty: true, emptySub: "Type your LTA and a journey, or open another allowance." };
+      if (!rows.length) return { empty: true, emptySub: "Enter your LTA and a journey, or open another allowance." };
 
       var tot = { got: 0, exOld: 0, exNew: 0 };
       rows.forEach(function (o) { tot.got += o.got; tot.exOld += o.exOld; tot.exNew += o.exNew; });

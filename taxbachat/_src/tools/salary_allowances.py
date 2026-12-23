@@ -168,7 +168,7 @@ def tools(ui):
         css=CSS,
         example={"regime": "old", "lta": "50000", "prev": "2", "done": "0", "md_1": "air", "wh_1": "y26",
                  "co_1": "48000", "li_1": "42000", "cea_m": "6000", "cea_k": "2", "salary": "1500000"},
-        empty="Type your LTA and a journey, or open another allowance.",
+        empty="Enter your LTA and a journey, or open another allowance.",
         assume="Assumes each monthly allowance is the same every month you give, and that the fares you type are for "
                "you and family members who count. It does not check your employer’s own LTA rules.",
         related=["leave-travel-allowance", "childrens-education-allowance", "hostel-allowance",

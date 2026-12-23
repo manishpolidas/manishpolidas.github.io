@@ -402,7 +402,7 @@ def tools(ui):
                  + seg("tds", "Do you earn interest, fees or rent, or have a refund due?", [("y", "Yes"), ("n", "No")]))),
         script="t/tds-pan.js",
         example={"sit": "norm", "st": "n"},
-        empty="Answer the questions above.",
+        empty="Pick an answer to each question above.",
         out_title="Your PAN-Aadhaar steps",
         related=["claim-a-tds-refund", "check-ais-and-form-26as"],
         css=css,

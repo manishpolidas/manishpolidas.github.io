@@ -15,7 +15,7 @@
   var daysTo = function (a, b) { return Math.round((Date.parse(b + "T00:00:00Z") - Date.parse(a + "T00:00:00Z")) / 864e5); };
 
   function compute(v, today) {
-    if (!v.ppf && !v.ssy) return { empty: true, emptySub: "Tick PPF or Sukanya Samriddhi to start." };
+    if (!v.ppf && !v.ssy) return { empty: true, emptySub: "Choose PPF or Sukanya Samriddhi to start." };
     var end = mar31(today), ey = +end.slice(0, 4), ty = (ey - 1) + "-" + String(ey).slice(2), r = { end: end, ty: ty, left: daysTo(today, end) };
     if (v.ppf) {
       var n = v.ppf_miss || 0;

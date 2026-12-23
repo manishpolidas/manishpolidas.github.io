@@ -43,7 +43,7 @@ def optimiser(ui):
                        p="basic")
                  + fld("hra0", "Your HRA now, a year", "Blank: 50% of basic in a big city, 40% elsewhere", p="hra")
                  + fld("pt", "Professional tax a year", "Comes off in the old regime only")
-                 + fld("c80", "80C investments besides your own EPF", "PPF, ELSS, life insurance, home-loan principal. Old regime")
+                 + fld("c80", "80C investments besides your own EPF", "PPF, ELSS, life insurance, home-loan principal. Old regime; 80C is now section 123")
                  + fld("ded", "Other old-regime deductions", "80D health insurance, home-loan interest, your own NPS (now sections 126, 22 and 124)")
                  + chk("npsmax", "Use the full employer NPS limit", "Even where more NPS saves no further tax"))
     )

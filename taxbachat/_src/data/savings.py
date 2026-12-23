@@ -299,7 +299,7 @@ B = [
         slug="nps-extra-50000",
         name="NPS: an extra ₹50,000 over 80C",
         short="NPS 80CCD(1B)",
-        line="Up to ₹50,000 a year that you put into your own NPS Tier I account comes off your income in the old regime, on top of the ₹1.5 lakh 80C limit (section 123 now; this is section 124).",
+        line="Up to ₹50,000 a year that you put into your own NPS Tier I account comes off your income in the old regime, on top of the ₹1.5 lakh 80C limit.",
         topic="retire", kind="Deduction", by="Y", regime="old",
         upto=15600, basis="on ₹50,000, over and above 80C (its own limit, not shared with 80C)",
         dl="mar31", who=["salaried", "govt", "biz"],
@@ -307,7 +307,7 @@ B = [
         steps=[
             ("Open an NPS account", "Online through eNPS or at a bank, with PAN and Aadhaar."),
             ("Put in ₹50,000 by 31 March", "Into Tier I, the locked-in retirement account. Tier II doesn't count."),
-            ("Claim it with your employer or in your return", "It is separate from 80C, so even when 80C is full this still cuts your tax."),
+            ("Claim it with your employer or in your return", "It is separate from 80C (now section 123), so even when 80C is full this still cuts your tax."),
         ],
         need=["Your PRAN and the contribution statement"],
         watch=[

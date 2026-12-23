@@ -8,10 +8,13 @@
 The Income-tax Act, 2025 replaced the 1961 Act from 1 April 2026 and renumbered almost every section. Readers still
 know the old numbers (80C, 80D, 24(b), 87A, 234B), so the site writes both: "section 123 (old 80C)", "Sec 80D, now
 126". This test reads the visible text of every built English page (scripts and styles left out; the translated
-pages under the language folders are not read) and finds each old number it knows (OLD below). Each must have one of
-its 2025 Act numbers in the same card: the innermost block that holds it (a paragraph, list item, table cell, heading,
-summary) or one of the two blocks around that (the list, the table row, the card), so that "Sec 80D, now 126" in a
-break card and a table row "80C | 123" both pass.
+pages under the language folders are not read) and finds each old number it knows (SHAPE below). Link text is not
+read for old numbers: it names the page it leads to ("Health insurance 80D calculator"), and that page gives both.
+Each old number must have one of its 2025 Act numbers on the same page: in the same card (the innermost block that
+holds it, a paragraph, list item, table cell, heading, or one of the two blocks around that), in the section around
+the card, or elsewhere on the page, where it is written as a section number and not inside an amount ("section 123",
+"now 126", "(old 80C)"), or as a range of sections that holds it ("80C, 80D and the rest (now sections 123 to 154)").
+--list shows where each was found; most are in the same card, and new text should keep them there.
 
 The map from old to new comes from the site's own data first: every break (data/*.py, the fields "old" and "new",
 the same rows the section finder at /sections/ shows) whose "old" is one section and whose "new" is filled in. Old
@@ -20,9 +23,9 @@ heading noted). EXTRA must not contradict a break. Numbers in the site's text th
 in neither (a new spelling, a typo) are printed as "unmapped" and fail the run, so they get a mapping.
 
 Text that should stay old-only goes in tests/section_numbers_ok.json: {"page" (path of the page, "" for every page),
-"old", "context" (a piece of the text around it that picks it out; "" for every mention on that page), "reason"}. For example: a page for tax year
-2025-26 and earlier, which is still under the 1961 Act; a quote from a 1961-era document; a form's name. An entry
-nothing matches fails, so the list stays current.
+"old", "context" (a piece of the text around it that picks it out; "" for every mention on that page), "reason"}.
+For example: a page for tax year 2025-26 and earlier, which is still under the 1961 Act; a quote from a 1961-era
+document; a form's or a topic's name. An entry nothing matches fails, so the list stays current.
 """
 import collections
 import html.parser
@@ -65,6 +68,8 @@ EXTRA = {
     "10(14)": ["Sch. III"],         # special allowances (Rule 280)
     "10(15)": ["Sch. II", "Sch. IV"],  # exempt interest (the NRE and FCNR break puts 10(15)(iv)(fa) in Schedule IV)
     "10(18)": ["Sch. III"],         # gallantry awards and pensions
+    "10(19)": ["Sch. III"],         # family pension of armed forces killed on duty (Rule 281)
+    "10(6)": ["Sch. IV"],           # short-stay foreign employees, Schedule IV (Table: Sl. No. 3)
     "10(30)": ["Sch. III"],
     "10(31)": ["Sch. III"],
     "10(4)": ["Sch. IV"],           # NRE and FCNR interest, Schedule IV

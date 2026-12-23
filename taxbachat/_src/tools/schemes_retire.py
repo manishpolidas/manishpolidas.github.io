@@ -466,7 +466,7 @@ def _nps(ui):
                      "10% in the old (14% for government staff)", "Both"],
                 ]) + "<p>Your employer’s NPS, EPF and superannuation together above ₹7,50,000 a year are taxed as "
                      "a perk. Tier II, the account you can withdraw from at any time, gives no deduction for most "
-                     "people (central government staff get 80C on it with a three-year lock-in).</p>"),
+                     "people (central government staff get 80C, now section 123, on it with a three-year lock-in).</p>"),
             ("Tax when you take it out", ui.bullets([
                 "<b>Up to 60% of the corpus</b> taken as a lump sum is tax-free in both regimes (section 10(12A) of "
                 "the old Act).",

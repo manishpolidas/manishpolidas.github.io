@@ -117,7 +117,7 @@ B = [
         slug="employer-nps-contribution",
         name="Your employer's NPS contribution",
         short="Employer NPS",
-        line="What your employer puts into your NPS comes off your income up to 14% of basic pay and DA in the new regime and 10% in the old (14% for government staff), on top of the ₹1.5 lakh 80C limit (section 123 now). The ₹7.5 lakh yearly ceiling on employer money is shared with employer PF and superannuation, not extra.",
+        line="What your employer puts into your NPS comes off your income up to 14% of basic pay and DA in the new regime and 10% in the old (14% for government staff), on top of the ₹1.5 lakh 80C limit. The ₹7.5 lakh yearly ceiling on employer money is shared with employer PF and superannuation, not extra.",
         meta="What your employer puts into your NPS comes off your income up to 14% of basic pay and DA in the new regime and 10% in the old, on top of the 80C limit.",
         topic="salary", kind="Deduction", by="E", regime="both",
         upto=52416, basis="on an example basic pay and DA of ₹12 lakh: 14% is ₹1,68,000 deducted, at 31.2% for the 30% slab. Your own limit is 14% (new regime) or 10% (old) of your basic pay and DA, so check your figures. The ₹7.5 lakh ceiling is shared with employer PF and superannuation",
@@ -125,7 +125,7 @@ B = [
         old="80CCD(2)", new="124", src="pfrda",
         steps=[
             ("Ask HR about corporate NPS", "Many employers let you move part of your CTC into an employer NPS contribution, swapping taxable pay for a deductible contribution."),
-            ("Size it to 14% of basic pay and DA", "That is the most that is deductible in the new regime. In the old regime it is 10% for private-sector employers."),
+            ("Size it to 14% of basic pay and DA", "That is the most that is deductible in the new regime, and it is separate from the ₹1.5 lakh under section 123 (old 80C). In the old regime it is 10% for private-sector employers."),
             ("Mind the ₹7.5 lakh ceiling", "Employer money into EPF, NPS and superannuation together above ₹7.5 lakh a year is taxed as a perk, with the returns on the excess."),
             ("Check your Form 16", "For 2025-26 the certificate is Form 16 (it is called Form 130 from tax year 2026-27). The contribution shows in your salary and again as a deduction, so the two cancel out."),
         ],

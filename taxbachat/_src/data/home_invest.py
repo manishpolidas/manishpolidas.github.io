@@ -930,7 +930,7 @@ B = [
         slug="reinvest-after-compulsory-acquisition",
         name="House or land taken by the government: the time to reinvest starts when the compensation arrives",
         short="Reinvest after acquisition (54H)",
-        line="If your house or land is compulsorily acquired under a law and the compensation isn't paid on the date of transfer, the time you have to buy a new house or farmland, buy 54EC bonds or use a Capital Gains Account counts from the day you receive the compensation.",
+        line="If your house or land is compulsorily acquired under a law and the compensation isn't paid on the date of transfer, the time you have to buy a new house or farmland, buy 54EC bonds (now section 85) or use a Capital Gains Account counts from the day you receive the compensation.",
         meta="House or land compulsorily acquired and paid late? The time to reinvest for the 54, 54B, 54EC or 54F exemptions counts from when the compensation arrives.",
         topic="sell", kind="Timing", by="Y", regime="both",
         upto=0, basis="",

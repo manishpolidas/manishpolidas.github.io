@@ -1,0 +1,280 @@
+{
+ "page": "business-structure-tax-comparison/",
+ "fn": "business-structure-tax-comparison",
+ "tol": 1,
+ "cases": [
+  {
+   "name": "Nothing entered: asks for the profit",
+   "in": {},
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Profit ₹30L, 2 owners. Sole proprietor, new regime: 20,000 + 40,000 + 60,000 + 80,000 + 1,00,000 + 30% × 6,00,000 = 4,80,000 + 4% cess = 4,99,200 (old regime 7,12,500 + cess is more). Firm: book profit 30,00,000, limit 90% × 6,00,000 = 5,40,000 + 60% × 24,00,000 = 14,40,000 → 19,80,000 deducted; firm taxed on 10,20,000 at 30% = 3,06,000 + cess = 3,18,240; each partner 9,90,000 is under the ₹12L rebate → 0. Company: all as salary (₹15L each, taxable 14,25,000: 60,000 + 15% × 2,25,000 = 93,750 + cess = 97,500 each = 1,95,000), company profit nil; less than the 85% salary split (company 4,50,000 × 22% × 1.1 × 1.04 = 1,13,256, plus dividend tax)",
+   "in": {
+    "pr": 3000000,
+    "own": 2
+   },
+   "expect": {
+    "n.sole": 499200,
+    "n.firmOk": 1,
+    "n.book": 3000000,
+    "n.lim": 1980000,
+    "n.rem": 1980000,
+    "n.firmTaxable": 1020000,
+    "n.firmTax": 318240,
+    "n.partnersTax": 0,
+    "n.firm": 318240,
+    "n.csal": 3000000,
+    "n.ctax": 0,
+    "n.company": 195000,
+    "verdict": "~Private company pays the least tax"
+   }
+  },
+  {
+   "name": "Company salary fixed at 85% (₹25,50,000): company taxable 4,50,000 × 22% = 99,000 × 1.10 surcharge = 1,08,900 × 1.04 = 1,13,256 (normal 25% rate: 4,50,000 × 25% × 1.04 = 1,17,000); dividend 3,36,744 = 1,68,372 each; each director: salary 12,75,000 less 75,000 = 12,00,000 + 1,68,372 = 13,68,372: 60,000 + 15% × 1,68,372 = 25,255.8 → 85,255.8 (above the income over ₹12L? no, 1,68,372 is more, so no relief) × 1.04 = 88,666 each, 1,77,332 for two; total 2,90,588",
+   "in": {
+    "pr": 3000000,
+    "own": 2,
+    "csal": 2550000
+   },
+   "expect": {
+    "n.csal": 2550000,
+    "n.ctax": 113256,
+    "n.ctax200": 113256,
+    "n.ctaxNormal": 117000,
+    "n.div": 336744,
+    "n.dirTax": 177332,
+    "n.company": 290588
+   }
+  },
+  {
+   "name": "One owner, profit ₹20L, business turnover ₹1.5 crore all by bank: actual profit 20,00,000 new regime 2,00,000 + cess = 2,08,000; presumptive 6% × 1,50,00,000 = 9,00,000, under the ₹12L rebate → 0; no firm with one owner",
+   "in": {
+    "pr": 2000000,
+    "own": 1,
+    "kind": "biz",
+    "turn": 15000000,
+    "cash": 0
+   },
+   "expect": {
+    "n.sole": 208000,
+    "n.deemed": 900000,
+    "n.pres": 0,
+    "n.firmOk": 0,
+    "n.firm": -1,
+    "hint": "~No firm with one owner"
+   }
+  },
+  {
+   "name": "Turnover ₹2.5 crore with cash over 5% (₹50L cash): over the ₹2 crore limit, presumptive not open",
+   "in": {
+    "pr": 2000000,
+    "own": 1,
+    "kind": "biz",
+    "turn": 25000000,
+    "cash": 5000000
+   },
+   "expect": {
+    "n.pres": -1,
+    "hint": "~Presumptive tax isn’t open"
+   }
+  },
+  {
+   "name": "Profession, receipts ₹40L, profit ₹30L, one owner: presumptive 50% = 20,00,000, tax 2,00,000 + cess = 2,08,000 (actual 4,99,200)",
+   "in": {
+    "pr": 3000000,
+    "own": 1,
+    "kind": "prof",
+    "turn": 4000000
+   },
+   "expect": {
+    "n.deemed": 2000000,
+    "n.pres": 208000,
+    "n.sole": 499200
+   }
+  },
+  {
+   "name": "Presumptive profit above actual: profession receipts ₹40L, profit ₹15L: 50% = 20,00,000 ≥ 15,00,000, so not used",
+   "in": {
+    "pr": 1500000,
+    "own": 1,
+    "kind": "prof",
+    "turn": 4000000
+   },
+   "expect": {
+    "n.pres": -1,
+    "hint": "~doesn’t help here"
+   }
+  },
+  {
+   "name": "Firm with 12% interest: profit ₹20L, 2 partners, capital ₹20L: interest 2,40,000; book 17,60,000; limit 5,40,000 + 60% × 11,60,000 = 6,96,000 → 12,36,000; firm taxed on 5,24,000 at 30% = 1,57,200 + cess = 1,63,488; each partner (12,36,000 + 2,40,000) / 2 = 7,38,000, nil",
+   "in": {
+    "pr": 2000000,
+    "own": 2,
+    "cap": 2000000,
+    "ir": 12
+   },
+   "expect": {
+    "n.intr": 240000,
+    "n.book": 1760000,
+    "n.lim": 1236000,
+    "n.rem": 1236000,
+    "n.firmTaxable": 524000,
+    "n.firmTax": 163488,
+    "n.partnersTax": 0,
+    "n.firm": 163488
+   }
+  },
+  {
+   "name": "Interest at 15% is cut to 12%: same as 12%",
+   "in": {
+    "pr": 2000000,
+    "own": 2,
+    "cap": 2000000,
+    "ir": 15
+   },
+   "expect": {
+    "n.intr": 240000,
+    "n.firmTax": 163488,
+    "notes": "~Interest above 12%"
+   }
+  },
+  {
+   "name": "Partners’ pay above the limit: profit ₹10L, pay ₹9L: limit 7,80,000, firm taxed on 2,20,000 = 66,000 + cess = 68,640 (as on the partner remuneration calculator)",
+   "in": {
+    "pr": 1000000,
+    "own": 2,
+    "rem": 900000
+   },
+   "expect": {
+    "n.lim": 780000,
+    "n.rem": 780000,
+    "n.firmTaxable": 220000,
+    "n.firmTax": 68640
+   }
+  },
+  {
+   "name": "Book profit under ₹3L: profit ₹2L, limit 3,00,000 (the floor) but the pay used is the profit, 2,00,000; firm taxable nil",
+   "in": {
+    "pr": 200000,
+    "own": 2
+   },
+   "expect": {
+    "n.lim": 300000,
+    "n.rem": 200000,
+    "n.firmTaxable": 0,
+    "n.firmTax": 0
+   }
+  },
+  {
+   "name": "Firm surcharge with marginal relief: profit ₹1.05 crore, no partners’ pay: 30% = 31,50,000; with 12% surcharge 35,28,000; capped at tax on ₹1 crore 30,00,000 + 5,00,000 = 35,00,000; × 1.04 = 36,40,000",
+   "in": {
+    "pr": 10500000,
+    "own": 2,
+    "rem": 0
+   },
+   "expect": {
+    "n.firmTaxable": 10500000,
+    "n.firmTax": 3640000
+   }
+  },
+  {
+   "name": "Firm just at ₹1 crore: 30% = 30,00,000 × 1.04 = 31,20,000, no surcharge",
+   "in": {
+    "pr": 10000000,
+    "own": 2,
+    "rem": 0
+   },
+   "expect": {
+    "n.firmTax": 3120000
+   }
+  },
+  {
+   "name": "Company keeps it all: profit ₹10L, one owner, no salary, kept: 10,00,000 × 22% × 1.10 × 1.04 = 2,51,680 (normal 25% × 1.04 = 2,60,000); kept 7,48,320; company not ranked",
+   "in": {
+    "pr": 1000000,
+    "own": 1,
+    "csal": 0,
+    "pay": "none"
+   },
+   "expect": {
+    "n.ctax": 251680,
+    "n.ctaxNormal": 260000,
+    "n.kept": 748320,
+    "n.dirTax": 0,
+    "n.company": 251680,
+    "hint": "~isn’t ranked"
+   }
+  },
+  {
+   "name": "Company pays it all as dividend: profit ₹10L, one owner, no salary: company 2,51,680; dividend 7,48,320 under the ₹12L rebate → 0; total 2,51,680. Sole proprietor on ₹10L: nil (rebate)",
+   "in": {
+    "pr": 1000000,
+    "own": 1,
+    "csal": 0,
+    "pay": "all"
+   },
+   "expect": {
+    "n.ctax": 251680,
+    "n.div": 748320,
+    "n.dirTax": 0,
+    "n.company": 251680,
+    "n.sole": 0,
+    "verdict": "~Sole proprietor pays the least tax"
+   }
+  },
+  {
+   "name": "Company profit ₹1.01 crore kept: section 200: 1,01,00,000 × 0.22 × 1.1 × 1.04 = 25,41,968; normal 25% = 25,25,000 × 1.07 = 27,01,750, more than tax on ₹1 crore plus the excess, 25,00,000 + 1,00,000 = 26,00,000, so 26,00,000 × 1.04 = 27,04,000; section 200 is lower",
+   "in": {
+    "pr": 10100000,
+    "own": 1,
+    "csal": 0,
+    "pay": "none"
+   },
+   "expect": {
+    "n.ctax200": 2541968,
+    "n.ctaxNormal": 2704000,
+    "n.ctax": 2541968
+   }
+  },
+  {
+   "name": "Company normal rate, relief applies: profit ₹1.002 crore: 25% = 25,05,000 × 1.07 = 26,80,350; cap 25,00,000 + 20,000 = 25,20,000 → × 1.04 = 26,20,800",
+   "in": {
+    "pr": 10020000,
+    "own": 1,
+    "csal": 0,
+    "pay": "none"
+   },
+   "expect": {
+    "n.ctaxNormal": 2620800
+   }
+  },
+  {
+   "name": "Company normal rate above ₹10 crore: profit ₹10.01 crore kept: 25% = 2,50,25,000 × 1.12 = 2,80,28,000; tax on ₹10 crore 2,50,00,000 × 1.07 = 2,67,50,000 + 1,00,000 = 2,68,50,000 is lower; × 1.04 = 2,79,24,000",
+   "in": {
+    "pr": 100100000,
+    "own": 1,
+    "csal": 0,
+    "pay": "none"
+   },
+   "expect": {
+    "n.ctaxNormal": 27924000
+   }
+  },
+  {
+   "name": "Salary above the profit is cut to the profit",
+   "in": {
+    "pr": 1000000,
+    "own": 1,
+    "csal": 2000000
+   },
+   "expect": {
+    "n.csal": 1000000,
+    "n.ctax": 0,
+    "notes": "~more than the profit"
+   }
+  }
+ ]
+}

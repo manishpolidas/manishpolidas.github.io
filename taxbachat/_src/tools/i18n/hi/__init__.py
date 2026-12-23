@@ -1,4 +1,4 @@
-"""Hindi (hi): sixteen calculator pages at hi/<slug>/, and the table static/hi.js carries to the browser.
+"""Hindi (hi): nineteen calculator pages at hi/<slug>/, and the table static/hi.js carries to the browser.
 
 Layout: words.py (W, fragments), ui.py (E, whole texts shared by the pages), runtime.py (P, patterns shared by the
 pages), calc/<slug>.py (each page's PAGE and its own E, W, P), CHROME (the words around a calculator page, which tools/i18n/site.py builds), REVIEW.md (the checklist
@@ -28,10 +28,12 @@ SLUGS = ["old-vs-new", "income-tax-calculator", "hra-calculator", "in-hand-salar
          "tds-rest-of-year-calculator", "tax-year-converter",
          "gratuity-calculator", "ppf-ssy-keep-alive-checker",
          "presumptive-tax-calculator", "senior-citizen-tax-calculator", "home-loan-tax-calculator",
-         "share-capital-gains-calculator", "crypto-tax-calculator", "rental-income-tax-calculator"]
+         "share-capital-gains-calculator", "crypto-tax-calculator", "rental-income-tax-calculator",
+         "swp-tax-calculator", "tds-late-interest-fee-calculator", "business-structure-tax-comparison"]
 # The order the pages' own P lists go in: the pages added later first, so an older catch-all (such as "<b>..</b> rest")
 # in an earlier page's list doesn't take a newer page's sentences. The first six pages' patterns are in runtime.py.
-P_ORDER = ["share-capital-gains-calculator", "crypto-tax-calculator", "rental-income-tax-calculator",
+P_ORDER = ["swp-tax-calculator", "tds-late-interest-fee-calculator", "business-structure-tax-comparison",
+           "share-capital-gains-calculator", "crypto-tax-calculator", "rental-income-tax-calculator",
            "presumptive-tax-calculator", "senior-citizen-tax-calculator", "home-loan-tax-calculator",
            "gratuity-calculator", "ppf-ssy-keep-alive-checker",
            "tds-rest-of-year-calculator", "tax-year-converter"]

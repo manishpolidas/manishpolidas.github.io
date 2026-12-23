@@ -73,7 +73,7 @@ const WERE = "These were the rates for October to December 2026";
       const page = await ctx.newPage();
       await page.clock.setFixedTime(new Date(when));
       await page.goto(base + row[0], { waitUntil: "load" });
-      const t = await page.evaluate(() => document.querySelector("main").innerText);
+      const t = await page.evaluate(() => { for (const e of document.querySelectorAll("main *")) if (getComputedStyle(e).contentVisibility === "auto") e.style.contentVisibility = "visible"; return document.querySelector("main").innerText; });
       for (const w of row[i]) {
         const neg = w.startsWith("!"), s = neg ? w.slice(1) : w;
         if (t.includes(s) === neg) bad(`${when.slice(0, 16)}/${row[0]}: ${neg ? "shows" : "missing"} "${s}"`);

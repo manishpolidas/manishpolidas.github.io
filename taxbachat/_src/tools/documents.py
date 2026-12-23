@@ -453,8 +453,7 @@ def tools(ui):
         lede="Tell us what applies to you and get the list of papers you need for your return and for each break you claim, "
              "with where to get each one. Tick them off as you collect them: the ticks stay in this browser.",
         form=form,
-        script="t/doc-checklist.js",
-        scripts=["t/doc-parse.js"],
+        script="t/doc-checklist.js",  # no doc-parse.js: the checklist reads no documents (R62 page budgets)
         example={"hra_c": "1", "c80": "1", "d80": "1", "cg_sh": "1", "hl": "1"},
         related=["hra-exemption", "section-80c", "health-insurance-80d", "donations-80g", "home-loan-interest-24b",
                  "relief-for-salary-arrears", "claim-what-your-employer-missed", "check-ais-and-form-26as"],

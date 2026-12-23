@@ -1,5 +1,5 @@
 """Sole proprietor, partnership firm (or LLP) or small private company: the tax on the same business profit.
-Script: static/t/biz-structure.js (with t/biz-common.js and t/audit-rule.js for the presumptive scheme). See _src/TOOLS.md.
+Script: static/t/biz-structure.js (with t/audit-rule.js for the presumptive scheme). See _src/TOOLS.md.
 
 The entity rates come from TB.tax.ENTITY in static/tax.js (Finance Act, 2026 and section 200 of the Income-tax Act,
 2025; the citations are beside them there). The partners' pay limit is the one partner-remuneration-calculator uses
@@ -139,7 +139,7 @@ def tools(ui):
              "proprietor, as a partnership firm or LLP, or as a small private company, counting the tax the owners "
              "pay when they take the money out. Only tax is counted, not the other costs of each structure.",
         form=form,
-        scripts=("t/biz-common.js", "t/audit-rule.js"),
+        scripts=("t/audit-rule.js",),  # biz-structure.js uses TB.auditRule only, not biz-common.js (TB.biz)
         script="t/biz-structure.js",
         data=dict(rule=RULE),
         example={"pr": "3000000", "own": "2"},

@@ -1,82 +1,142 @@
 {
- "index.html": {
-  "raw": 349184,
-  "gz": 67584
+ "files": {
+  "index.html": {
+   "raw": 349184,
+   "gz": 67584
+  },
+  "ask/index.html": {
+   "raw": 194560,
+   "gz": 61440
+  },
+  "tax-saving-plan/index.html": {
+   "raw": 190464,
+   "gz": 55296
+  },
+  "calculators/index.html": {
+   "raw": 142336,
+   "gz": 35840
+  },
+  "my/index.html": {
+   "raw": 133120,
+   "gz": 38912
+  },
+  "all/index.html": {
+   "raw": 100352,
+   "gz": 29696
+  },
+  "my-list/index.html": {
+   "raw": 97280,
+   "gz": 30720
+  },
+  "tips/index.html": {
+   "raw": 94208,
+   "gz": 19456
+  },
+  "glossary/index.html": {
+   "raw": 91136,
+   "gz": 21504
+  },
+  "myths/index.html": {
+   "raw": 90112,
+   "gz": 20480
+  },
+  "income-heads-finder/index.html": {
+   "raw": 88064,
+   "gz": 23552
+  },
+  "calendar/index.html": {
+   "raw": 78848,
+   "gz": 15360
+  },
+  "assets/hi.js": {
+   "raw": 429056,
+   "gz": 95232
+  },
+  "assets/site.css": {
+   "raw": 159744,
+   "gz": 29696
+  },
+  "assets/site.js": {
+   "raw": 58368,
+   "gz": 19456
+  },
+  "assets/t/adv-core.js": {
+   "raw": 84992,
+   "gz": 27648
+  },
+  "assets/t/ask-core.js": {
+   "raw": 57344,
+   "gz": 20480
+  },
+  "assets/t/ask-index.js": {
+   "raw": 109568,
+   "gz": 33792
+  },
+  "assets/t/my-core.js": {
+   "raw": 57344,
+   "gz": 19456
+  },
+  "assets/t/my-page.js": {
+   "raw": 68608,
+   "gz": 19456
+  }
  },
- "ask/index.html": {
-  "raw": 194560,
-  "gz": 61440
+ "classes": {
+  "calculator": {
+   "raw": 290816,
+   "gz": 96256,
+   "why": "HTML + scripts; about 1.1 x the heaviest calculator without its own budget (Dec 2026: 258 KB / 85 KB; median 165 KB / 54 KB)"
+  },
+  "break": {
+   "raw": 114688,
+   "gz": 37888,
+   "why": "HTML + site.js; about 1.1 x the heaviest break (Dec 2026: 101 KB / 33 KB; median 96 KB / 30 KB)"
+  },
+  "hub": {
+   "raw": 204800,
+   "gz": 57344,
+   "why": "lists, guides, states, topics; about 1.1 x the heaviest hub without its own budget (Dec 2026: calculators 180 KB / 50 KB)"
+  },
+  "language": {
+   "raw": 655360,
+   "gz": 163840,
+   "why": "every Hindi page loads assets/hi.js (the Hindi word table, about 380 KB / 84 KB, cached once for all Hindi pages); about 1.1 x the heaviest (Dec 2026: 576 KB / 145 KB)"
+  }
  },
- "tax-saving-plan/index.html": {
-  "raw": 190464,
-  "gz": 55296
+ "pages": {
+  "./": {
+   "raw": 455680,
+   "gz": 103424,
+   "why": "home: every break listed in full for search engines and readers (about 260 KB of the HTML), plus the break-picker data"
+  },
+  "ask/": {
+   "raw": 459776,
+   "gz": 149504,
+   "why": "Ask TaxBachat: all about 200 answers inline (tb-data qa, about 155 KB) plus ask-index.js; the answers are the page"
+  },
+  "my/": {
+   "raw": 409600,
+   "gz": 126976,
+   "why": "My TaxBachat: every break's facts inline (tb-data breaks, about 80 KB) for the personal plan; slimming it means a shared cached index like ask-index.js"
+  },
+  "tax-saving-plan/": {
+   "raw": 415744,
+   "gz": 130048,
+   "why": "every break with an amount (tb-data b, about 65 KB) and the search list (about 53 KB); the plan is worked out in the browser"
+  }
  },
- "calculators/index.html": {
-  "raw": 142336,
-  "gz": 35840
- },
- "my/index.html": {
-  "raw": 133120,
-  "gz": 38912
- },
- "tips/index.html": {
-  "raw": 112640,
-  "gz": 22528
- },
- "all/index.html": {
-  "raw": 100352,
-  "gz": 29696
- },
- "my-list/index.html": {
-  "raw": 97280,
-  "gz": 30720
- },
- "glossary/index.html": {
-  "raw": 91136,
-  "gz": 21504
- },
- "myths/index.html": {
-  "raw": 90112,
-  "gz": 20480
- },
- "income-heads-finder/index.html": {
-  "raw": 88064,
-  "gz": 23552
- },
- "calendar/index.html": {
-  "raw": 78848,
-  "gz": 15360
- },
- "assets/hi.js": {
-  "raw": 429056,
-  "gz": 95232
- },
- "assets/site.css": {
-  "raw": 159744,
-  "gz": 29696
- },
- "assets/site.js": {
-  "raw": 58368,
-  "gz": 19456
- },
- "assets/t/adv-core.js": {
-  "raw": 84992,
-  "gz": 27648
- },
- "assets/t/ask-core.js": {
-  "raw": 57344,
-  "gz": 20480
- },
- "assets/t/ask-index.js": {
-  "raw": 109568,
-  "gz": 33792
- },
- "assets/t/my-core.js": {
-  "raw": 57344,
-  "gz": 19456
- },
- "assets/t/my-page.js": {
-  "raw": 68608,
-  "gz": 19456
+ "keep": {
+  "assets/t/nri-status.js": {
+   "pages": [
+    "returning-nri-planner"
+   ],
+   "why": "tools/nri_status.py: the returning-NRI planner keeps it so its tests can check residential status on that page"
+  },
+  "assets/hi.js": {
+   "pages": [
+    "*"
+   ],
+   "why": "the Hindi runtime translates whatever text the page and its calculator write, so no literal id ties it to a page"
+  }
  }
 }

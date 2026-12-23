@@ -255,6 +255,13 @@ the year, then " in India", then " | TaxBachat", then is cut at a word boundary;
 JSON-LD is added to every page from its own HTML: FAQPage from `ui.faq` blocks (and a break's Questions), BreadcrumbList
 from the `ui.crumb` nav, WebApplication for calculators, Article for breaks and guides. Keep FAQs in `ui.faq` and
 write the crumb with `ui.crumb` or they are not picked up. `python3 tests/seo_check.py` checks it all (validate.py runs it).
+`python3 tests/seo_new.py` adds hreflang, JSON-LD shape, one sitemap per page and thin pages: an indexed page needs 120
+words of text in `<main>`, or a line saying why not in `tests/seo_thin_ok.json`.
+
+Page weight: `node tests/page_budgets.js` weighs every page (HTML plus the site scripts it loads) against a budget for
+its class (calculator, break, hub, language page) in `tests/page_budgets.json`, and lists scripts a page loads but never
+uses. Load only the scripts your page calls: a shared `t/*-common.js` or `*-lib.js` is not needed unless your script uses
+what it defines.
 
 ## Privacy and safety
 

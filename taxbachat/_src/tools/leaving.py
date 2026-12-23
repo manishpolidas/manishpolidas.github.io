@@ -351,8 +351,7 @@ def tools(ui):
         lede="If you were paid salary in 2026-27 that belongs to earlier years, the tax can spread back to those years. "
              "Enter the arrears and your incomes to see the relief you can claim.",
         form=a_form,
-        script="t/leave-arrears.js",
-        scripts=LIB,
+        script="t/leave-arrears.js",  # leave-arrears.js needs nothing from leave-lib.js (TB.leave)
         example={"sal": "2000000", "regime": "new", "age": "35", "yr_1": "2025-26", "arr_1": "200000", "inc_1": "1000000", "rg_1": "new"},
         related=["relief-for-salary-arrears", "gratuity", "retrenchment-compensation", "family-pension-deduction"],
         who=["salaried", "govt", "senior"],

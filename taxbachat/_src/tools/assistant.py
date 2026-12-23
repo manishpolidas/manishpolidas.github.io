@@ -1621,6 +1621,22 @@ Q("home-sale-cash", "invest", "How much money will I actually get when I sell my
   kw="sell house flat home net proceeds cash in hand loan closure brokerage tds 194ia tax on sale set aside reinvest", s=["itd"])
 # ---- END round-61 home-sale
 
+# ---- BEGIN round-62 fd-rd (FD and RD maturity, interest taxed in each tax year, bank TDS and Form 121)
+Q("fd-rd-maturity-tax", "invest", "How much will my FD or RD give at maturity, and how is the interest taxed?",
+  "A cumulative FD is usually compounded quarterly: ₹1,00,000 at 7% for a year grows to ₹1,07,186 (₹1,07,000 if compounded yearly). "
+  "An RD adds each monthly instalment with interest, also usually compounded quarterly. The interest is taxed at your slab rate in "
+  "each tax year as it builds up, even if you get it only at maturity, so a deposit that runs past 31 March is taxed in two or more "
+  "years. The bank deducts 10% TDS (section 393, old 194A) on a year’s interest at that bank above ₹50,000 (₹1 lakh at 60 or over), more without a PAN. If your "
+  "total tax for the year is nil, Form 121 (which replaced 15G and 15H; section 393(6), old 197A) can stop the TDS.",
+  br=["tds-on-interest-for-seniors-above-1-lakh", "deposit-interest-for-seniors-80ttb", "form-15g-15h"],
+  tl=["fd-rd-calculator", "deposit-interest-tax-calculator", "form-15g-15h-checker", "fd-vs-debt-fund-calculator"],
+  alt=["fd calculator", "rd calculator", "fd maturity calculator", "rd maturity calculator", "fixed deposit calculator with tax",
+       "recurring deposit calculator", "fd interest taxed every year", "cumulative fd tax every year", "fd interest kab taxable hai",
+       "rd ka maturity kitna hoga", "fd quarterly compounding", "post tax fd return", "fd payout monthly interest tax"],
+  kw="fd fixed deposit rd recurring deposit maturity compounding quarterly cumulative payout accrual tds form 121 15g 15h post-tax return",
+  s=["efile"])
+# ---- END round-62 fd-rd
+
 # ---- BEGIN round-62 next-links-audit: "deadlines/" is not a page (only deadlines/<date>/ are), so Ask's "Every deadline"
 # link went to a 404. Send it to the tax calendar, which lists every deadline (tests/next_links_audit.py checks).
 for _q in _QA:

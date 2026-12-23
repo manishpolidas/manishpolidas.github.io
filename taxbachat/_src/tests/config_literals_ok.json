@@ -91,13 +91,6 @@
   "reason": "194A TDS threshold (₹50,000, ₹1 lakh for a senior), statutory, not the 80TTB cap; 80TTB reads TB.tax.L.ttb"
  },
  {
-  "file": "static/t/dep-return.js",
-  "literal": "50000",
-  "figure": "TB.tax.L.stdOld / TB.tax.L.nps1b / TB.tax.L.d80Senior / TB.tax.L.ttb",
-  "count": 1,
-  "reason": "194A TDS threshold (₹50,000, ₹1 lakh for a senior), statutory, not the 80TTB cap; 80TTB reads TB.tax.L.ttb"
- },
- {
   "file": "static/t/disab-calc.js",
   "literal": "125000",
   "figure": "TB.tax.L.ltcgExempt",

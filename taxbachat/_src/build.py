@@ -1442,6 +1442,13 @@ GUIDE_RELATED["agricultural-extension-project"] = [
 GUIDE_NEXT["agricultural-extension-project"] = (
     "co-operative-society-deduction/", "A farmers' co-operative? How a society deducts its farm, dairy and marketing profit")
 # ---- END round-61 farmer-producer
+# ---- BEGIN round-62 fd-rd (GUIDE_CALC additions: the guides the FD and RD calculator lists)
+GUIDE_CALC.update({
+    "tds-on-interest-for-seniors-above-1-lakh": ("fd-rd-calculator", "TDS and tax on your FD or RD interest"),
+    "deposit-interest-for-seniors-80ttb": ("deposit-interest-tax-calculator", "80TTB deduction and TDS on all your interest"),
+    "form-15g-15h": ("form-15g-15h-checker", "whether you can give Form 121"),
+})
+# ---- END round-62 fd-rd
 
 
 def guide_calc(b):

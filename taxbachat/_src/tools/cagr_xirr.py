@@ -16,9 +16,9 @@ from tools.swp_tax import FA, EFILE
 
 VERIFIED = "2026-12-23"
 
-ACT = ("Income-tax Act, 2025 (Gazette of India, 21 August 2025): section 2(101) (12 months for listed shares and equity "
-       "fund units, page 20), section 196 (20% on short-term gains, pages 220-221) and section 198 (12.5% on long-term "
-       "gains above ₹1,25,000, page 222)", "https://egazette.gov.in/WriteReadData/2025/265620.pdf")
+ACT = ("Income-tax Act, 2025 (Gazette of India, 21 August 2025): section 2(101) (holding periods; page 20), "
+       "section 196 (short-term gains on listed shares and equity funds, pages 220-221) and section 198 (long-term "
+       "gains on them above the yearly exemption, page 222)", "https://egazette.gov.in/WriteReadData/2025/265620.pdf")
 
 FLOWS_PH = "15-01-2024, -50000\n15-07-2024, -50000\n15-01-2026, 1,25,000"
 
@@ -105,7 +105,7 @@ def tools(ui):
                  [["15 Jan 2024", "−₹10,000"], ["15 Apr 2024", "−₹10,000"], ["15 Jul 2024", "−₹10,000"],
                   ["15 Oct 2024", "−₹10,000"], ["15 Oct 2025, value", "₹45,000"]])
              + "<p>You put in ₹40,000 and have ₹45,000: an absolute return of 12.5%. The XIRR is 8.91% a year, because "
-               "much of the money was in for only a year or so. If this were an equity fund sold on 15 October 2025, "
+               "much of the money was in for only a year or so. If this were an equity fund sold on that last date, "
                "the October 2024 instalment is held exactly 12 months, so its gain of about ₹891 is short-term, taxed "
                "at 20% plus 4% cess, about ₹185 (to the rupee), with ₹20 lakh of other income in the new regime; the other "
                "instalments’ long-term gains of about ₹4,109 are inside the ₹1.25 lakh a year that is tax-free. After "

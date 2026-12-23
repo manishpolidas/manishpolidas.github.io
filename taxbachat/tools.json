@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 193,
+ "count": 194,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -4281,6 +4281,41 @@
     "own": "2"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "tds-late-interest-fee-calculator",
+   "name": "TDS late interest and fee calculator",
+   "group": "business",
+   "blurb": "Deducted TDS late, never deducted it, or deposited it late? See the 1% and 1.5% interest and the ₹200 a day late-statement fee.",
+   "url": "https://manishpolidas.github.io/taxbachat/tds-late-interest-fee-calculator/",
+   "keywords": [
+    "201(1a)",
+    "234e",
+    "398",
+    "427",
+    "tds interest",
+    "tds late payment interest",
+    "tds late deduction interest",
+    "late tds deposit",
+    "tds late fee",
+    "late tds return fee",
+    "1.5% interest tds",
+    "tds default",
+    "tds on rent late",
+    "form 141 late fee",
+    "26qb late fee",
+    "tds penalty"
+   ],
+   "example": {
+    "amt": "50000",
+    "due_on": "2026-06-10",
+    "st": "late",
+    "ded_on": "2026-08-05",
+    "paid_on": "2026-10-20",
+    "form": "140",
+    "filed": "2026-11-25"
+   },
+   "empty": "Enter the TDS and its dates to see the interest and the fee."
   },
   {
    "slug": "business-capex-tax-calculator",

@@ -69,7 +69,7 @@ def _rest(ui, other_fld, cf_note):
                 seg("regime", "Your regime", [("new", "New"), ("old", "Old")], "The result shows both", p="regime")
                 + fld("age", "Your age on 31 March 2027", "60 and 80 change the old regime only", "30", p="age")
                 + seg("res", "Where you live for tax", [("res", "Resident"), ("nr", "Non-resident")], p="res")
-                + fld("ded", "Deductions in the old regime", "80C, 80D and the rest. Ignored in the new regime"))
+                + fld("ded", "Deductions in the old regime", "80C, 80D and the rest (now sections 123 to 154). Ignored in the new regime"))
         + ui.opt("Tax audit and advance tax",
                  fld("oturn", "Turnover of your other businesses",
                      "Another trading account or business, so the audit test sees all of it")

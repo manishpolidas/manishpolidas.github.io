@@ -27,7 +27,7 @@ What you spend treating cancer, chronic kidney failure, AIDS, certain neurologic
 ## Watch out for
 
 - Insurance payouts are deducted from what you can claim.
-- Only the listed diseases count; ordinary hospital bills go under 80D for seniors or not at all.
+- Only the listed diseases count; ordinary hospital bills go under 80D (now section 126) for seniors or not at all.
 - Old regime only, and only if you are resident in India.
 
 Page: https://manishpolidas.github.io/taxbachat/specified-diseases-80ddb/. Tax year 2026-27, updated 7 December 2026. Information, not advice.

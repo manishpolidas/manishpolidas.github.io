@@ -38,7 +38,7 @@ def _you(ui, note=""):
                  + fld("other", "Other income", "Interest, rent after its 30% deduction, business profit")
                  + seg("regime", "Your regime", [("new", "New"), ("old", "Old")], p="regime")
                  + fld("age", "Your age on 31 March 2027", "60 and 80 change the old regime only", "30", p="age")
-                 + fld("ded", "Deductions in the old regime", "80C, 80D and the rest. Ignored in the new regime"),
+                 + fld("ded", "Deductions in the old regime", "80C, 80D and the rest (now sections 123 to 154). Ignored in the new regime"),
                  note or "Used to find the tax rate your gains meet. You are taken to be resident in India.")
 
 

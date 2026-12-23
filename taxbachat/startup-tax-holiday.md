@@ -25,7 +25,7 @@ A DPIIT-recognised startup company or LLP incorporated before 1 April 2030 can d
 
 ## Watch out for
 
-- Not available if the company chooses the 22% rate (the old section 115BAA).
+- Not available if the company chooses the 22% rate (section 200, the old section 115BAA).
 - Minimum alternate tax can still apply on book profits.
 
 Page: https://manishpolidas.github.io/taxbachat/startup-tax-holiday/. Tax year 2026-27, updated 7 December 2026. Information, not advice.

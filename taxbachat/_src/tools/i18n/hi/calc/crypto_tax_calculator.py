@@ -57,7 +57,7 @@ E = {
     "Your other income": "आपकी दूसरी आय", "For the year, before the standard deduction. Blank if none": "साल का, मानक कटौती से पहले। न हो तो खाली",
     "Interest, rent after its 30% deduction, business profit": "ब्याज, 30% कटौती के बाद किराया, कारोबार का मुनाफ़ा",
     "Your regime": "आपकी व्यवस्था", "60 and 80 change the old regime only": "60 और 80 की उम्र सिर्फ़ पुरानी व्यवस्था बदलती है",
-    "Deductions in the old regime": "पुरानी व्यवस्था में कटौतियाँ", "80C, 80D and the rest. Ignored in the new regime": "80C, 80D और बाक़ी। नई व्यवस्था में नहीं गिनी जातीं",
+    "Deductions in the old regime": "पुरानी व्यवस्था में कटौतियाँ", "80C, 80D and the rest. Ignored in the new regime": "80C, 80D और बाक़ी। नई व्यवस्था में नहीं गिनी जातीं", "80C, 80D and the rest (now sections 123 to 154). Ignored in the new regime": "80C, 80D और बाक़ी (अब धारा 123 से 154)। नई व्यवस्था में नहीं गिनी जातीं",
     "Used to find the tax rate your gains meet. You are taken to be resident in India.": "यह पता करने के लिए कि आपके लाभ किस कर दर पर आते हैं। आपको भारत का निवासी माना गया है।",
     # crypto-tax-calculator: results (static/t/gle-crypto.js)
     "Add your crypto sales to see the tax.": "कर देखने के लिए अपनी क्रिप्टो बिक्री जोड़ें।",

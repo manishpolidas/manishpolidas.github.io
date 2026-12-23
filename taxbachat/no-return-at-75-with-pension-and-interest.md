@@ -14,7 +14,7 @@ At 75 or older, if your only income is pension and interest from the bank that p
 ## How to do it
 
 1. **Check you qualify**: You’re a resident aged 75 or more, your income is only pension and interest, and the interest comes from the same bank that pays your pension.
-2. **Give the bank the declaration**: Fill in the declaration in Form 125 (Form 12BBA under the old rules) with any deductions you claim, such as 80C, 80D or 80TTB.
+2. **Give the bank the declaration**: Fill in the declaration in Form 125 (Form 12BBA under the old rules) with any deductions you claim, such as 80C, 80D or 80TTB (now sections 123, 126 and 153).
 3. **Let the bank deduct the tax**: The bank works out your tax after deductions and rebate and deducts it as TDS; you then don’t need to file a return.
 
 ## What you need

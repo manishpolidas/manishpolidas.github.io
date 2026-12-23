@@ -56,7 +56,7 @@ def _ftc(ui, fld, seg, sel, chk):
         + ui.fs("Your income in India this year",
                 fld("sal", "Salary from India, a year", "Before the standard deduction", "0", p="salary")
                 + fld("oth", "Other Indian income at slab rates", "Interest, rent after the 30% deduction, business profit")
-                + fld("ded", "Deductions, old regime only", "80C, 80D and the rest"))
+                + fld("ded", "Deductions, old regime only", "80C, 80D and the rest (now sections 123 to 154)"))
         + '<div class="nrt-g">' + ui.rep("src", "Income from abroad", row, label="Income", add="Add another income",
                                           most=20, note="One row for each kind of income from each country. Convert "
                                           "at SBI’s telegraphic transfer buying rate (see below).") + "</div>"

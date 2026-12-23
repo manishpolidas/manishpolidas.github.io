@@ -233,7 +233,7 @@ def tools(ui):
            + chk("taxpayer", "I am, or have ever been, an income-tax payer", "Not allowed to join from 1 October 2022")
            + chk("member", "I already have an APY account", "Joined before 1 October 2022"))
         + opt("The tax you save", tax_block("80CCD works only in the old regime")
-              + fld("c80", "Other 80C and 80CCD(1) you already claim", "Within ₹1.5 lakh in all. APY goes under 80CCD(1B) first", "0"), small="Optional, old regime")
+              + fld("c80", "Other 80C and 80CCD(1) you already claim", "Within ₹1.5 lakh in all (now sections 123 and 124). APY goes under 80CCD(1B) first", "0"), small="Optional, old regime")
     )
     apy = dict(
         slug="atal-pension-yojana-calculator", group="schemes", also=["money"], order=80,

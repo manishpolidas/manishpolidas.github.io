@@ -186,7 +186,7 @@ def pages(ui):
                          "For HRA, Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune and Ahmedabad count as "
                          "metro from April 2026")
                 + amt("home", "Home-loan interest a year")
-                + amt("prin", "Home-loan principal a year", "Repaid this year; it counts under 80C"))
+                + amt("prin", "Home-loan principal a year", "Repaid this year; it counts under 80C (now section 123)"))
     )
 
     def head(id_, title, count_id=""):

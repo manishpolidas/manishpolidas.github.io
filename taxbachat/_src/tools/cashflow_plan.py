@@ -41,7 +41,7 @@ def tools(ui):
            + fld("cashr", "Share of receipts that comes in cash, %", "Over 5% lowers the presumptive limit", "0", dec=True)
            + seg("regime", "Regime", [("new", "New"), ("old", "Old")], p="regime")
            + fld("oth", "Other income for the year", "Interest, rent after its 30% deduction, and the rest")
-           + fld("ded", "Deductions, old regime only", "80C, 80D and the rest"))
+           + fld("ded", "Deductions, old regime only", "80C, 80D and the rest (now sections 123 to 154)"))
         + fs("What you receive, before GST and TDS",
              fld("avg", "Average a month", "Fills all 12 months. Leave blank if you fill the months below", "1,66,667")
              + f'<details class="opt2"><summary>Or enter each month <small>Optional</small></summary>{months}</details>')

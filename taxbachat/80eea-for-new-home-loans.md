@@ -16,7 +16,7 @@ Ended for new loans: the extra ₹1.5 lakh under 80EEA is only for loans sanctio
 
 1. **What ended**: 80EEA gave first-time buyers of homes with a stamp duty value up to ₹45 lakh another ₹1.5 lakh of interest on top of the ₹2 lakh.
 2. **If your loan qualified**: Keep claiming it every year until the loan is repaid.
-3. **New loans**: Interest up to ₹2 lakh a year on a home you live in, and principal under 80C, both in the old regime.
+3. **New loans**: Interest up to ₹2 lakh a year on a home you live in, and principal under 80C (now section 123), both in the old regime.
 
 ## What you need
 

@@ -23,7 +23,7 @@ If you look after a spouse, child, parent, brother or sister with a disability a
 
 ## Watch out for
 
-- You can’t claim it if the dependant claims 80U for their own disability.
+- You can’t claim it if the dependant claims 80U (now section 154) for their own disability.
 - Renew the certificate when it expires to keep claiming.
 - Old regime only, and only if you are resident in India.
 - The 2025 Act (section 127(1)) says a deduction “up to ₹75,000” where the old 80DD gave a flat sum; it doesn’t say it is limited to what you spent, as section 128 does for 80DDB, and we haven’t found official guidance. Until it is confirmed, keep the bills and the insurer’s receipts for what you spend.

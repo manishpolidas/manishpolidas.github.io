@@ -205,7 +205,7 @@ def _rnor(ui):
              "and you may be a non-resident that year, which pushes everything later.</p>"),
             ("What stays untaxed while you are RNOR", ui.bullets([
                 "Foreign interest, dividends, rent and capital gains on foreign assets, and salary for work abroad.",
-                "Interest on FCNR(B) and RFC deposits (section 10(15)(iv)(fa) of the 1961 Act; check the 2025 Act number).",
+                "Interest on FCNR(B) and RFC deposits: Schedule IV, serial 14 of the 2025 Act, which carries over old section 10(15)(iv)(fa) with its conditions (foreign-currency deposits with a scheduled bank, allowed by the Reserve Bank).",
                 "Not: a business controlled from India or a profession set up in India, and money first received in India.",
             ])),
             ("Planning points", ui.bullets([
@@ -221,7 +221,8 @@ def _rnor(ui):
                 ("Does it apply to foreign nationals?", "Yes, to anyone who meets the tests, but the visitor rules for citizens do not apply to them."),
             ])),
         ],
-        sources=[("Income Tax Department: non-resident FAQs", NRFAQ), ("Income-tax Act, 2025, section 6, on India Code", ACT)],
+        sources=[("Income Tax Department: non-resident FAQs", NRFAQ), ("Income-tax Act, 2025, section 6, on India Code", ACT),
+                 ("Income-tax Act, 2025: Schedule IV, serial 14, FCNR(B) and RFC interest (old 10(15)(iv)(fa)) (Gazette page 519)", "https://egazette.gov.in/WriteReadData/2025/265620.pdf")],
         verified=CHECKED,
     )
 
@@ -262,9 +263,9 @@ def _acct(ui):
                  "nri-special-20-percent-regime", "nri-no-return-if-only-investment-income"],
         sections=[
             ("The three accounts", ui.bullets([
-                "<b>NRE</b> (rupees; foreign earnings in). Interest is tax-free in India while you are a non-resident. Money and interest go abroad freely.",
+                "<b>NRE</b> (rupees; foreign earnings in). Interest is tax-free in India while you are a person resident outside India under FEMA (Schedule IV, serial 1 of the 2025 Act). Money and interest go abroad freely.",
                 "<b>NRO</b> (rupees; Indian income and foreign money in). Interest is taxed: TDS at 30% plus cess, about 31.2%. You can send up to US$1 million a year abroad, with Form 145 and, above ₹5 lakh, a CA’s Form 146.",
-                "<b>FCNR(B)</b> (foreign currency deposit). Interest is tax-free in India while you are a non-resident or RNOR, there is no rupee risk, and money goes abroad freely.",
+                "<b>FCNR(B)</b> (foreign currency deposit). Interest is tax-free in India while you are a non-resident or RNOR (Schedule IV, serial 14, which carries over old section 10(15)(iv)(fa)), there is no rupee risk, and money goes abroad freely.",
             ])),
             ("Treaty rate or 31.2%", "<p>NRO interest is taxed at slab rates, but the bank withholds 30% plus 4% cess unless you give it a tax residency "
              "certificate from your country and Form 10F; then it can withhold the treaty rate. Where your slab tax is lower than the withholding, "
@@ -281,6 +282,8 @@ def _acct(ui):
             ])),
         ],
         sources=[("RBI Master Direction on Remittance of Assets (US$1 million from NRO)", RBI), ("Income-tax Rules, 2026 (Forms 145 and 146)", RULES),
-                 ("Income-tax Act, 2025, on India Code", ACT)],
+                 ("Income-tax Act, 2025, on India Code", ACT),
+                 # Round 62: the Gazette text for the NRE and FCNR(B) exemptions
+                 ("Income-tax Act, 2025: section 11 and Schedule IV, serials 1 (NRE interest) and 14 (FCNR(B) interest, old 10(15)(iv)(fa)) (Gazette pages 516 and 519)", "https://egazette.gov.in/WriteReadData/2025/265620.pdf")],
         verified=CHECKED,
     )

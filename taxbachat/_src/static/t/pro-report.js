@@ -334,7 +334,7 @@
     var t = hrPack(S, R);
     return "<section class=\"pr-sec pr-hr\"><h3>Send to HR</h3><p class=\"pr-note\">A plain note for your payroll team: regime, salary-structure requests, declaration amounts by section, proofs with dates and a polite request. " +
       "It is made here from your saved steps and is not an official form. Edit it before you send.</p>" + statusHtml(S) +
-      "<p class=\"pr-noprint\"><button type=\"button\" class=\"btn\" data-hr=\"copy\">Copy the note</button> <button type=\"button\" class=\"btn ghost\" data-hr=\"txt\">Download .txt</button> <span class=\"pr-note\" role=\"status\" aria-live=\"polite\" data-hr-msg></span></p>" +
+      "<p class=\"pr-noprint\"><button type=\"button\" class=\"btn\" data-hr=\"copy\">Copy the note</button> <button type=\"button\" class=\"btn ghost\" data-hr=\"txt\">Download .txt</button> <span class=\"pr-note\" data-hr-msg></span></p>" +
       "<pre class=\"pr-pre\" data-hr-text>" + E(t) + "</pre></section>";
   }
 
@@ -373,6 +373,7 @@
       out.addEventListener("click", function (e) {
         var b = e.target && e.target.closest ? e.target.closest("[data-hr]") : null;
         if (!b) return;
+        // [data-hr-msg] sits inside the result, which is already a polite live region: it reads "Copied." out once
         var S = gather(), txt = hrPack(S, build(S)), msg = out.querySelector("[data-hr-msg]"), say = function (m) { if (msg) msg.textContent = m; };
         if (b.getAttribute("data-hr") === "txt") {
           var a = document.createElement("a");

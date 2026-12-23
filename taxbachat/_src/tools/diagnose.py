@@ -17,7 +17,7 @@ RUBRIC = [
     ("regime", "The regime you are in", 15, "15 if it costs no more than ₹1,000 above the cheaper regime for what you claim now; 5 if you are not sure; else 0"),
     ("rent", "Rent and HRA", 10, "10 if you pay no rent or have given your employer the receipts; 0 if you pay rent and haven’t"),
     ("loan", "Home-loan interest", 10, "10 if you have no loan or claim the interest; 0 if you have one and don’t claim it"),
-    ("d80", "Health cover for you and your family, 80D", 10, "10 for ₹25,000 or more of premium; 5 for less; 0 for none"),
+    ("d80", "Health cover for you and your family, 80D (now section 126)", 10, "10 for ₹25,000 or more of premium; 5 for less; 0 for none"),
     ("d80p", "Health cover for your parents, 80D", 5, "5 if you pay it, or it doesn’t apply; 0 if it does and you don’t"),
     ("nps", "Your own NPS, up to ₹50,000", 10, "10 if you put in ₹50,000; 3 if you aren’t sure; 0 if not"),
     ("c80", "80C, up to ₹1.5 lakh", 10, "10 if you use the full ₹1.5 lakh; 5 for part of it; 0 for none"),
@@ -63,7 +63,7 @@ def tools(ui):
                             ("na", "Not applicable: they aren’t dependent on me")])
                 + sel("nps", "Do you put ₹50,000 a year into your own NPS account?",
                       ch + [("yes", "Yes"), ("no", "No"), ("unsure", "I am not sure")])
-                + sel("c80", "How much of the ₹1.5 lakh 80C limit do you use?",
+                + sel("c80", "How much of the ₹1.5 lakh 80C (now section 123) limit do you use?",
                       ch + [("full", "All of it (EPF, PPF, ELSS, tuition, loan principal)"), ("part", "Part of it"),
                             ("none", "None, or I don’t know")],
                       "Your EPF counts"))
@@ -146,7 +146,7 @@ def tools(ui):
                 + sel("loan", "Interest on a home loan you live in, for the year",
                       ch + [("0", "No home loan"), ("75000", "Up to ₹1 lakh"), ("150000", "₹1 lakh to ₹2 lakh"),
                             ("200000", "₹2 lakh or more")])
-                + sel("c80", "What you put into 80C in a year (EPF, PPF, ELSS, tuition, loan principal)",
+                + sel("c80", "What you put into 80C (now section 123) in a year (EPF, PPF, ELSS, tuition, loan principal)",
                       ch + [("25000", "Under ₹50,000"), ("75000", "₹50,000 to ₹1 lakh"), ("125000", "₹1 lakh to ₹1.5 lakh"),
                             ("150000", "₹1.5 lakh or more")])
                 + sel("health", "Health insurance premium a year, for you and your parents",

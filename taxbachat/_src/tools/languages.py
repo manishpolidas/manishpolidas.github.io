@@ -113,6 +113,8 @@ def _guide(ui, mods, c):
     E = ui.E
     s1, s2, s3, s4, s5 = L["s1"], L["s2"], L["s3"], L["s4"], L["s5"]
     sw = _switch(ui, mods, c)
+    # the same switch again at the end of the page: two navigation landmarks need different names
+    sw_end = sw.replace('aria-label="Language"', 'aria-label="Language, end of page"', 1)
     brks = ""
     for slug, nat, text in s2["items"]:
         eng = ui.BYSLUG[slug]["name"]
@@ -141,7 +143,7 @@ def _guide(ui, mods, c):
         f'<div class="lang-warn"><h3>{E(s5["scam_h"])}</h3>{_ul(ui, L, s5["scam"])}</div></section>'
         f'<p class="small">{E(L["foot"])}</p>'
         f'<p class="small" lang="en-IN">Last checked: {ui.date_words(CHECKED)}.</p>'
-        f'{sw}</article>'
+        f'{sw_end}</article>'
     )
     return dict(rel=guide_rel(c), title=L["title"], desc=L["desc"], body=body, css=CSS, lang=c, head=_hreflang(mods), modified=CHECKED)
 

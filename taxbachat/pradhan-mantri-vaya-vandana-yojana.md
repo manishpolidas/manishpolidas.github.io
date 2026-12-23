@@ -16,7 +16,7 @@ The LIC pension scheme for people aged 60 and over closed to new buyers on 31 Ma
 
 1. **What ended**: PMVVY paid a guaranteed pension on up to ₹15 lakh for 10 years; it took no new money after 31 March 2023.
 2. **If you hold a policy**: Your pension continues until the term ends, and the purchase price is returned at maturity.
-3. **What’s similar now**: The Senior Citizens’ Savings Scheme takes up to ₹30 lakh and counts for 80C in the old regime.
+3. **What’s similar now**: The Senior Citizens’ Savings Scheme takes up to ₹30 lakh and counts for 80C (now section 123) in the old regime.
 
 ## What you need
 

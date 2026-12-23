@@ -1558,14 +1558,15 @@
     "irr",
     "annualised return",
     "annualized return",
-    "compound annual growth rate",
+    "rate of growth of an investment",
     "absolute return",
     "mutual fund return",
     "sip return",
     "portfolio return",
     "return on investment",
     "money-weighted return",
-    "excel xirr"
+    "excel xirr",
+    "compound annual growth"
    ],
    "example": {
     "mode": "cagr",
@@ -4557,7 +4558,7 @@
    "slug": "deposit-interest-tax-calculator",
    "name": "Interest income tax and TDS planner",
    "group": "money",
-   "blurb": "Add up savings, FD, RD and post office interest across banks: TDS bank by bank, the 80TTA or 80TTB deduction, and tax still to pay.",
+   "blurb": "Add up savings, FD, RD and post office interest across banks: TDS bank by bank, the 80TTA or 80TTB deduction (now section 153), and tax still to pay.",
    "url": "https://manishpolidas.github.io/taxbachat/deposit-interest-tax-calculator/",
    "keywords": [
     "interest income",

@@ -6,6 +6,9 @@ SCRIPTS = ("t/nri-core.js", "t/nri-status.js")
 CSS = (
     ".nri-sub{margin:18px 0 8px;font-size:15px;font-weight:600}"
     ".nri-cl{margin:0;padding-left:20px}.nri-cl li{margin:0 0 8px}"
+    # the Schedule FA note under a cell: a span, not <small> (a look colours "small" in the result for the orange plate,
+    # unreadable on the table's dark panel)
+    ".nri-fa{display:block;font-size:.85em;margin-top:2px}"
 )
 KIND = [("citizen", "Indian citizen"), ("pio", "Person of Indian origin (foreign passport)")]
 HOLD = [("nre", "NRE account"), ("fcnr", "FCNR deposit"), ("nro", "NRO account"), ("fbank", "Foreign bank accounts"),
@@ -55,8 +58,8 @@ def tools(ui):
                 ("Ordinarily resident or not", "A resident is RNOR if they were non-resident in 9 of the 10 previous years, or spent 729 days or "
                  "fewer in India in the 7 previous years. Otherwise, ordinarily resident."),
                 ("What each status means for what you hold", "Foreign interest, dividends, rent, pension, salary for work abroad and gains on "
-                 "foreign assets are taxed in India only while you are ordinarily resident. NRE interest becomes taxable once the account is "
-                 "a resident account; FCNR deposits stay tax-free to maturity while you are RNOR."),
+                 "foreign assets are taxed in India only while you are ordinarily resident. NRE interest is tax-free only while you are a "
+                 "person resident outside India under FEMA, so it is taxable from your return for good (Schedule IV, serial 1); FCNR deposits stay tax-free to maturity while you are RNOR (Schedule IV, serial 14, old 10(15)(iv)(fa))."),
                 ("Schedule FA", "The site’s guides say foreign assets are listed in Schedule FA by someone who is ordinarily resident, so this "
                  "planner flags it only for those years. Check the form’s instructions for your year."),
             ])),
@@ -73,6 +76,6 @@ def tools(ui):
         ],
         sources=[("Income Tax Department: non-resident FAQs (section 6 tests)", NRFAQ),
                  ("Income Tax Department: non-resident help page FAQs 5, 9, 10 (729 days; status worked out per tax year)", "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/non-resident"),
-                 ("Income-tax Act, 2025: section 6 (residence) and Schedule IV", "https://egazette.gov.in/WriteReadData/2025/265620.pdf")],
+                 ("Income-tax Act, 2025: section 6 (residence) and Schedule IV, serials 1 (NRE) and 14 (FCNR) (Gazette pages 516 and 519)", "https://egazette.gov.in/WriteReadData/2025/265620.pdf")],
         verified="2026-12-18",
     )]

@@ -13,7 +13,7 @@ Parents of a child with a disability often build savings in the child’s name f
 
 ## How to do it
 
-1. **Get the disability certificate**: From a medical authority, of the kind used for the 80U deduction, usually showing a disability of 40% or more.
+1. **Get the disability certificate**: From a medical authority, of the kind used for the 80U deduction (now section 154), usually showing a disability of 40% or more.
 2. **Put savings in the child’s name**: Money you give your child is a gift from a relative, so it isn’t taxed. Deposits, bonds or funds in the child’s name then earn for the child.
 3. **File the child’s return when needed**: As parent or guardian you file and verify it, using the child’s PAN, once the child’s income passes the tax-free limit.
 4. **Leave it out of your own return**: Don’t add the child’s income to yours, and keep the certificate in case the department asks.

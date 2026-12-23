@@ -24,6 +24,6 @@ If you are blind, hearing- and speech-impaired or have an orthopaedic disability
 
 ## Watch out for
 
-- Only these disabilities qualify; others can use the 80U deduction in the old regime.
+- Only these disabilities qualify; others can use the 80U deduction (now section 154) in the old regime.
 
 Page: https://manishpolidas.github.io/taxbachat/transport-allowance-for-employees-with-a-disability/. Tax year 2026-27, updated 7 December 2026. Information, not advice.

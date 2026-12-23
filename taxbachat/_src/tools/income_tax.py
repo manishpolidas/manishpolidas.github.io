@@ -75,7 +75,7 @@ def _itax(ui):
                        "other income only in the old regime, by up to ₹2 lakh."))
         + ui.opt("Interest, dividends and other income",
                  fld("sav", "Savings account interest", "In the old regime 80TTA takes up to ₹10,000 off, or 80TTB "
-                     "up to ₹50,000 with deposit interest if you’re a resident aged 60 or more")
+                     "(both now section 153) up to ₹50,000 with deposit interest if you’re a resident aged 60 or more")
                  + fld("fd", "Interest on FDs, RDs and bonds", "From banks, the post office and companies")
                  + fld("div", "Dividends", "Taxed at your slab rate")
                  + fld("fpen", "Family pension", "Paid to the family after an employee dies. A third comes off, up to "
@@ -101,15 +101,16 @@ def _itax(ui):
                  fld("c80", "80C, now section 123", "EPF, PPF, ELSS, life cover, tuition fees, home-loan principal and "
                      "more: up to ₹1.5 lakh")
                  + fld("nps1b", "Your own NPS, 80CCD(1B)", "Up to ₹50,000 more. Above that it counts under 80CCD(1), within the ₹1.5 lakh 80C limit")
-                 + fld("d80", "Health insurance for you and your family, 80D", "Up to ₹25,000, or ₹50,000 if you’re 60 "
-                       "or older")
+                 + fld("d80", "Health insurance for you and your family, 80D", "Up to ₹25,000, or ₹50,000 if you or "
+                       "your spouse is 60 or older")
+                 + chk("spsen", "Spouse 60 or older", "Raises the limit for you and your family to ₹50,000")
                  + fld("d80p", "Health insurance for your parents, 80D", "Up to ₹25,000, or ₹50,000 if a parent is 60 "
                        "or older")
                  + chk("parsen", "A parent is 60 or older")
                  + fld("e80", "Education-loan interest, 80E", "No limit")
                  + fld("g80", "Donations you can deduct, 80G", "The deductible part, after the 50% or 100% rule and "
                        "its limits")
-                 + fld("odd", "Other old-regime deductions", "80DD, 80DDB, 80U, 80EEA, 80EEB, 80GG, 80GGC and the rest")
+                 + fld("odd", "Other old-regime deductions", "80DD, 80DDB, 80U, 80EEA, 80EEB, 80GG, 80GGC and the rest (now sections 123 to 154)")
                  + fld("dboth", "Deductions both regimes allow", "Agniveer Corpus Fund (80CCH) and new employees "
                        "(80JJAA). Employer NPS goes under salary."),
                  "Optional. All but the last are for the old regime only. 80TTA and 80TTB are worked out from your "
@@ -130,7 +131,7 @@ def _itax(ui):
         rule("Interest on the home you live in, 24(b), now 22", "nothing", "up to ₹2 lakh"),
         rule("A let-out home: 30% off the rent and all the interest", "yes, but a loss can’t cut other income",
              "yes, and a loss cuts other income by up to ₹2 lakh"),
-        rule("80C, 80CCD(1B), 80D, 80E, 80G, 80TTA, 80TTB", "none of them", "yes, within their limits"),
+        rule("80C, 80CCD(1B), 80D, 80E, 80G, 80TTA, 80TTB, now 123 to 153", "none of them", "yes, within their limits"),
         rule("Family pension", "a third off, up to ₹25,000", "a third off, up to ₹15,000"),
         rule("Rebate, 87A, now 156 (residents)", "nil tax up to ₹12 lakh of taxable income; just above it, tax "
              "can’t exceed the income over ₹12 lakh", "nil tax up to ₹5 lakh; one rupee over and the full tax "
@@ -275,8 +276,8 @@ def _advance(ui):
                     "Bought before 23 July 2024, if 20% on the indexed gain is less (residents only). Enter that gain "
                     "here, not in the 12.5% box.")
               + fld("vda", "Crypto gains and winnings", "30%")
-              + fld("ded", "Deductions", "Old regime: 80C, 80D, home-loan interest and the rest. Either regime: your "
-                    "employer’s NPS.")
+              + fld("ded", "Deductions", "Old regime: 80C, 80D, home-loan interest and the rest (now sections 22 and "
+                    "123 to 154). Either regime: your employer’s NPS.")
               + "</div>")
         + ui.fs("You", _you(ui))
         + ui.fs("TDS and TCS",
@@ -455,7 +456,7 @@ def _interest(ui):
                 ("234B", "₹1,00,000 × 1% × 4 months (April to July) = ₹4,000, then ₹40,000 × 1% × 5 months (August to "
                  "December) = ₹2,000: ₹6,000."),
                 ("234A", "₹40,000 was still unpaid on 31 July, the due date. ₹40,000 × 1% × 5 months (August to December) = ₹2,000."),
-                ("In all", "₹13,050 of interest, plus the late fee under 234F."),
+                ("In all", "₹13,050 of interest, plus the late fee under 234F (now section 428)."),
             ])),
             ("How to cut the interest", ui.bullets([
                 "Pay what’s left as soon as you know it: 234B grows every month until you do.",

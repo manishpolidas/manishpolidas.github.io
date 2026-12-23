@@ -15,7 +15,7 @@ Banks, co-operative banks and post offices cut no TDS on a senior citizen’s in
 
 1. **Know the limit**: TDS starts only when one bank’s interest to you passes ₹1 lakh in the year; below 60 the limit is ₹50,000.
 2. **Use Form 15H if your tax is nil**: If your tax for the year will be nil, a 15H declaration (Form 121 under the 2026 rules) to each bank stops TDS even above ₹1 lakh.
-3. **Still report the interest**: Interest is taxable whether or not TDS is cut; show all of it in your return, and in the old regime claim 80TTB on up to ₹50,000.
+3. **Still report the interest**: Interest is taxable whether or not TDS is cut; show all of it in your return, and in the old regime claim 80TTB (now section 153) on up to ₹50,000.
 
 ## What you need
 

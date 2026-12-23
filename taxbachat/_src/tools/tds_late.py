@@ -53,7 +53,7 @@ FORMS = [
     ("140", "Form 140: quarterly statement, payments to residents (old 26Q)"),
     ("138", "Form 138: quarterly statement, salary (old 24Q)"),
     ("144", "Form 144: quarterly statement, payments to non-residents (old 27Q)"),
-    ("141", "Form 141: challan-cum-statement, rent or property bought by an individual, 194M payments, crypto"),
+    ("141", "Form 141: challan-cum-statement, rent or property bought by an individual, 194M payments (now section 393), crypto"),
 ]
 
 

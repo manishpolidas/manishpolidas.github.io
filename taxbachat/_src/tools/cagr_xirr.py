@@ -59,9 +59,9 @@ def tools(ui):
         name="CAGR and XIRR calculator",
         blurb="The yearly return you really got: CAGR from a start and end value, XIRR from dated cash flows you paste, "
               "and an after-tax estimate for shares and equity funds.",
-        keywords=["cagr", "xirr", "irr", "annualised return", "annualized return", "compound annual growth rate",
+        keywords=["cagr", "xirr", "irr", "annualised return", "annualized return", "rate of growth of an investment",
                   "absolute return", "mutual fund return", "sip return", "portfolio return", "return on investment",
-                  "money-weighted return", "excel xirr"],
+                  "money-weighted return", "excel xirr", "compound annual growth"],
         h1="CAGR and XIRR calculator",
         lede="Work out the yearly return on an investment: CAGR when you have a start and an end value, XIRR when money "
              "went in or came out on different dates, as in a SIP. Optionally, see an estimate of the tax if you sold "

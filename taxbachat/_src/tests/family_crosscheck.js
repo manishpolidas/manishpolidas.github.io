@@ -220,7 +220,7 @@ const FIXME = {};
     const m = await calc(H, { oth: 500000, k_inc: 1000000, k_reg: "new", src: "member" });
     check("member's own property stays the member's|" + H, m.n.huf === 0 && m.n.saving === 0 && m.n.karta > 0, "HUF pays " + inr(m.n.huf) + ", saving " + inr(m.n.saving) + ", member's tax " + inr(m.n.karta));
   }
-  check("HUF has no rebate|ask answer huf", /can.t take the 87A rebate|no rebate/.test(AD.qa.huf) && AD.routes.huf === "huf", "routed to " + AD.routes.huf + ": “" + AD.qa.huf + "”");
+  check("HUF has no rebate|ask answer huf", /can.t take the (section 156 \(old 87A\)|87A) rebate|no rebate/.test(AD.qa.huf) && AD.routes.huf === "huf", "routed to " + AD.routes.huf + ": “" + AD.qa.huf + "”");
   // rent through the HUF vs rent to a parent: same rent, same property tax, same other income, new regime
   for (const [RENT, PT, OTH] of [[300000, 20000, 1000000], [600000, 0, 1400000], [240000, 12000, 200000]]) {
     const h = await calc(H, { rent: RENT, munic: PT, k_inc: OTH, k_reg: "new", src: "own" });

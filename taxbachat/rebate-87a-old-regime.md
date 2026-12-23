@@ -13,7 +13,7 @@ In the old regime, resident individuals with taxable income up to ₹5 lakh get 
 
 ## How to do it
 
-1. **Bring taxable income to ₹5 lakh or less**: 80C, 80D, HRA and the other old-regime deductions can take you under the line.
+1. **Bring taxable income to ₹5 lakh or less**: 80C, 80D (now sections 123 and 126), HRA and the other old-regime deductions can take you under the line.
 2. **Let it apply itself**: Your employer and the return form apply the rebate when your income qualifies.
 3. **Compare with the new regime**: The new regime has no tax up to ₹12 lakh of taxable income, so it usually wins at this level.
 

@@ -16,7 +16,7 @@ Land or buildings bought on or after 23 July 2024 get no indexation: the long-te
 
 1. **What ended**: Long-term gains on property used to be taxed at 20% on a cost raised for inflation.
 2. **Bought before 23 July 2024**: Resident individuals and HUFs can still pay the lower of 12.5% without indexation and 20% with it.
-3. **Bought from 23 July 2024**: Only 12.5% without indexation. Reinvesting in a house under section 54, or in 54EC bonds, still saves the tax.
+3. **Bought from 23 July 2024**: Only 12.5% without indexation. Reinvesting in a house under section 82 (old 54), or in bonds under section 85 (old 54EC), still saves the tax.
 
 ## What you need
 

@@ -47,8 +47,9 @@ def sets_text(w):
             ("c80dn", f"80C {w['c80']}, 80D {w['d80']} and NPS {w['nps1b']}"),
             ("loan", f"The above, and {w['home']} of home-loan interest")]
     short = {"none": "No deductions", "c80": f"80C {w['c80']}", "c80dn": "80C, 80D, NPS", "loan": "80C, 80D, NPS and home loan"}
-    note = (f'<p class="small">80C is {w["c80"]} (EPF, PPF, ELSS, life cover, school fees); 80D is health insurance of {w["d80"]}; '
-            f'NPS is {w["nps1b"]} you pay yourself; the home-loan row adds {w["home"]} of interest.</p>')
+    note = (f'<p class="small">80C (section 123 of the 2025 Act) is {w["c80"]} (EPF, PPF, ELSS, life cover, school fees); '
+            f'80D (section 126) is health insurance of {w["d80"]}; NPS (old 80CCD(1B), section 124) is {w["nps1b"]} you pay '
+            f'yourself; the home-loan row adds {w["home"]} of interest (old 24(b), section 22).</p>')
     return sets, short, note
 
 
@@ -217,7 +218,7 @@ def build_pages(ui):
             f'<form class="plate spg-calc" id="spg-f" autocomplete="off" onsubmit="return false">'
             + ui.fs("Check your own numbers",
                     ui.fld("spg-sal", sal_label, "Before any deduction", "15,00,000", val=val)
-                    + ui.sel("spg-set", "Old-regime deductions to test", [("none", "No deductions"), ("c80", "80C only"), ("c80dn", "80C, 80D, NPS"), ("loan", "Plus home loan")], small="The new regime allows none of these", pick="none")
+                    + ui.sel("spg-set", "Old-regime deductions to test", [("none", "No deductions"), ("c80", "80C only"), ("c80dn", "80C, 80D, NPS"), ("loan", "Plus home loan")], small="The new regime allows none of these. 80C and 80D are now sections 123 and 126", pick="none")
                     + ui.fld("spg-oth", "Any other old-regime deductions", "HRA exemption, education loan interest, donations", "0")
                     + ui.sel("spg-age", "Your age on 31 March 2027", age, small="Only the old regime changes with age", pick="30"))
             + '</form><div class="plate out spg-out" id="spg-out" aria-live="polite"><h2>Tax year 2026-27</h2>'

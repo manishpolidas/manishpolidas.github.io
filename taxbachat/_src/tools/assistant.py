@@ -509,10 +509,12 @@ Q("scss", "deductions", "What is the tax on SCSS and other senior citizen scheme
   br=["senior-citizens-savings-scheme", "tds-on-interest-for-seniors-above-1-lakh"], tl=["scss-calculator"], alt=["scss tax"],
   kw="scss senior citizens savings scheme", s=["nsi"])
 Q("life-insurance", "deductions", "Is life insurance maturity money taxed?",
-  "Maturity money is tax-free if the premium is within 10% of the sum assured and, for policies issued from April 2023, your yearly "
-  "premiums total ₹5 lakh or less (₹2.5 lakh for ULIPs). Above that it is taxed. A death payout is tax-free in every case.",
+  "Under Schedule II, Table Sl. No. 2 (old 10(10D)), maturity money is tax-free if the premium is within 10% of the sum assured (older "
+  "policies have other limits). Two caps apply to the yearly premiums of all your policies together: ₹2.5 lakh for ULIPs issued from "
+  "1 February 2021, and ₹5 lakh for other policies issued from 1 April 2023. Above them it is taxed. A death payout is tax-free whatever "
+  "the premium, except a sum under a keyman policy (one a business takes on the life of an employee or partner).",
   br=["life-insurance-maturity", "ulip-maturity", "life-insurance-premium"], tl=["life-insurance-maturity-tax-calculator", "life-insurance-cover-calculator"], alt=["lic maturity taxable", "policy surrender tax", "how much term insurance do i need", "term cover calculator", "kitna term insurance lena chahiye", "lic maturity tax", "ulip tax", "endowment policy tax",
-  "insurance premium 80c"], kw="lic ulip insurance maturity term cover surrender payout", s=["itd"])
+  "insurance premium 80c"], kw="lic ulip insurance maturity term cover surrender payout", s=["itd"], ck="2026-12-23")
 Q("senior-benefits", "deductions", "What tax benefits do senior citizens get?",
   "A higher tax-free limit in the old regime (₹3 lakh at 60, ₹5 lakh at 80), up to ₹50,000 of deposit interest deducted (section 153, old 80TTB), "
   "a higher section 126 (old 80D) limit of ₹50,000, no TDS on interest until ₹1 lakh a bank, no advance tax without business income, and no return "

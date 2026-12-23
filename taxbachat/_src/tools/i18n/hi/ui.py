@@ -224,7 +224,9 @@ E = {
     "EPF, PPF, ELSS, life cover, tuition fees, home-loan principal and more: up to ₹1.5 lakh": "EPF, PPF, ELSS, जीवन बीमा, ट्यूशन फ़ीस, गृह ऋण की मूल राशि और बहुत कुछ: ₹1.5 लाख तक",
     "Up to ₹50,000 more. Above that it counts under 80CCD(1), within the ₹1.5 lakh 80C limit": "₹50,000 और। इससे ऊपर की रकम 80CCD(1) में, 80C की ₹1.5 लाख की सीमा के भीतर गिनी जाती है",
     "Health insurance for you and your family, 80D": "आपके और परिवार के स्वास्थ्य बीमा के लिए, 80D",
-    "Up to ₹25,000, or ₹50,000 if you’re 60 or older": "₹25,000 तक, या 60 साल या ऊपर के हों तो ₹50,000",
+    "Up to ₹25,000, or ₹50,000 if you or your spouse is 60 or older": "₹25,000 तक, या आप या आपके जीवनसाथी 60 साल या ऊपर के हों तो ₹50,000",
+    "Spouse 60 or older": "जीवनसाथी 60 साल या ऊपर के हैं",
+    "Raises the limit for you and your family to ₹50,000": "आपके और परिवार की सीमा ₹50,000 हो जाती है",
     "Health insurance for your parents, 80D": "माता-पिता के स्वास्थ्य बीमा के लिए, 80D",
     "Up to ₹25,000, or ₹50,000 if a parent is 60 or older": "₹25,000 तक, या माता-पिता में कोई 60 साल या ऊपर का हो तो ₹50,000",
     "A parent is 60 or older": "माता-पिता में कोई 60 साल या ऊपर का है",
@@ -307,6 +309,7 @@ E = {
     "Other income and old-regime deductions": "दूसरी आय और पुरानी व्यवस्था की कटौतियाँ",
     "Other deductions in the old regime": "पुरानी व्यवस्था की दूसरी कटौतियाँ",
     "80C, 80D, NPS, home-loan interest and the like": "80C, 80D, NPS, गृह ऋण का ब्याज वग़ैरह",
+    "80C, 80D, NPS (now sections 123 to 126), home-loan interest and the like": "80C, 80D, NPS (अब धारा 123 से 126), गृह ऋण का ब्याज वग़ैरह",  # R62 section numbers: add-only
     "Other income a year": "साल की दूसरी आय",
     "Interest and other income taxed at slab rates": "ब्याज और दूसरी आय, जिन पर स्लैब की दर से कर लगता है",
     "Your age on 31 March 2027": "31 मार्च 2027 को आपकी उम्र",
@@ -665,3 +668,37 @@ E.update({
         "आप ऐसी कोई छूट नहीं लेते जो सिर्फ़ पुरानी व्यवस्था में मिलती है। आपकी आय पर आप कितनी भी कटौती माँगें, पुरानी व्यवस्था बराबरी नहीं कर पाती: आपका ज़्यादातर कर उस आय पर है जिसे कटौतियाँ छू नहीं सकतीं।",
     "You said the new regime: switch your choice when you file or tell your employer.": "आपने नई व्यवस्था चुनी है: रिटर्न भरते समय अपना चुनाव बदलें या अपने नियोक्ता को बताएँ।",
 })
+
+# --- R62 section numbers: add-only. English hints that now name the 2025 Act section (tests/section_numbers.py). ---
+E.update({
+    "Old regime: 80C, 80D, home-loan interest and the rest (now sections 22 and 123 to 154). Either regime: your employer’s NPS.":
+        "पुरानी व्यवस्था: 80C, 80D, गृह ऋण का ब्याज और बाक़ी (अब धारा 22 और 123 से 154)। दोनों व्यवस्थाओं में: नियोक्ता का NPS।",
+    "Optional: to see the presumptive scheme (section 58, the old 44AD and 44ADA)":
+        "वैकल्पिक: अनुमानित कर योजना देखने के लिए (धारा 58, पुरानी 44AD और 44ADA)",
+    "Other deductions: 80D, NPS and the like (now sections 124 to 154)": "दूसरी कटौतियाँ: 80D, NPS वग़ैरह (अब धारा 124 से 154)",
+    "PPF, ELSS, life cover. Your own PF already counts. Old regime only. 80C is now section 123":
+        "PPF, ELSS, जीवन बीमा। आपका अपना PF पहले से गिना जाता है। केवल पुरानी व्यवस्था। 80C अब धारा 123 है",
+    "80D health insurance, home-loan interest, NPS 80CCD(1B); now sections 126, 22 and 124":
+        "80D स्वास्थ्य बीमा, गृह ऋण का ब्याज, NPS 80CCD(1B); अब धारा 126, 22 और 124",
+    "In the old regime 80TTA takes up to ₹10,000 off, or 80TTB (both now section 153) up to ₹50,000 with deposit interest if you’re a resident aged 60 or more":
+        "पुरानी व्यवस्था में 80TTA से ₹10,000 तक घटते हैं, या 60 साल या ऊपर के निवासी के लिए जमा के ब्याज समेत 80TTB से ₹50,000 तक (दोनों अब धारा 153)",
+    "80DD, 80DDB, 80U, 80EEA, 80EEB, 80GG, 80GGC and the rest (now sections 123 to 154)":
+        "80DD, 80DDB, 80U, 80EEA, 80EEB, 80GG, 80GGC और बाक़ी (अब धारा 123 से 154)",
+    "60 or more lifts your 80D (now section 126) limit to ₹50,000": "60 साल या ऊपर होने पर आपकी 80D (अब धारा 126) सीमा ₹50,000 हो जाती है",
+    "Tier I, over and above 80C; above ₹50,000 it counts under 80CCD(1), within the 80C limit (now sections 124 and 123)":
+        "टियर I, 80C के ऊपर; ₹50,000 से ऊपर की रकम 80CCD(1) में, 80C की सीमा के भीतर गिनी जाती है (अब धारा 124 और 123)",
+    "80DD, 80DDB, 80U, 80TTA and the rest (now sections 123 to 154)": "80DD, 80DDB, 80U, 80TTA और बाक़ी (अब धारा 123 से 154)",
+    "80C, 80D, 80DDB and the like (now sections 123 to 154)": "80C, 80D, 80DDB वग़ैरह (अब धारा 123 से 154)",
+    "Form 141: challan-cum-statement, rent or property bought by an individual, 194M payments (now section 393), crypto":
+        "Form 141: चालान-सह-स्टेटमेंट, व्यक्ति का किराया या संपत्ति ख़रीद, 194M भुगतान (अब धारा 393), क्रिप्टो",
+})
+# --- end R62 section numbers ---
+
+
+# ==== round 62: next-step labels added this round (add-only block) ====
+E.update({
+    "Old to new form numbers": "पुराने से नए फ़ॉर्म नंबर",
+    "Old to new section numbers": "पुराने से नए सेक्शन नंबर",
+    "Your return so far: CAGR and XIRR": "अब तक आपका रिटर्न: CAGR और XIRR",
+})
+# ==== end round 62 ====

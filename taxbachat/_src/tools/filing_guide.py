@@ -545,7 +545,7 @@ def tools(ui):
                 + chk("club", "A spouse’s or child’s income is added to mine", "Clubbing"))
         + ui.fs("Business",
                 sel("biz", "Business or professional income",
-                    [("none", "None"), ("pres", "Presumptive scheme (44AD, 44ADA, 44AE)"),
+                    [("none", "None"), ("pres", "Presumptive scheme (44AD, 44ADA, 44AE; now section 58)"),
                      ("books", "With books of account"), ("firm", "Pay from a firm I am a partner in")],
                     "Freelancing, consulting, YouTube and shops count as business or profession", pick="none")
                 + chk("fo", "I trade futures and options, or intraday")
@@ -556,7 +556,7 @@ def tools(ui):
                  + chk("dir", "I am a director of a company, or held unlisted shares")
                  + chk("loss", "I have a loss to carry forward, or one carried from earlier years")
                  + chk("esop", "Tax on my startup ESOPs is deferred")
-                 + chk("cash", "TDS was cut on my cash withdrawals", "Section 194N"),
+                 + chk("cash", "TDS was cut on my cash withdrawals", "Section 194N, now 393"),
                  "Tick any that apply"))
     table_forms = ui.table(
         ["Form", "Who it is for", "It can’t be used if you have"],
@@ -772,10 +772,10 @@ def tools(ui):
               chk("sal", "Salary from one employer")
               + chk("jobs", "Salary from more than one employer, or I changed jobs")
               + chk("int", "Interest from savings accounts, FDs or the post office")
-              + chk("rent", "Rent I pay, for HRA or the 80GG deduction")
+              + chk("rent", "Rent I pay, for HRA or the 80GG deduction (now section 134)")
               + chk("home", "A home loan")
               + chk("let", "A house I let out")
-              + chk("inv", "Investments or insurance for 80C, 80D or NPS")
+              + chk("inv", "Investments or insurance for 80C, 80D or NPS (now sections 123, 126 and 124)")
               + chk("don", "Donations to charity")
               + chk("cg", "Sales of shares, funds, property, gold or crypto")
               + chk("biz", "Freelance, business or professional income")

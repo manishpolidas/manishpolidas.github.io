@@ -160,7 +160,7 @@ def bulk(ui):
          ["HRA received", "House rent allowance for the year.", "Old regime HRA exemption"],
          ["rent", "Rent actually paid in the year.", "Old regime HRA exemption"],
          ["80C", "Provident fund, ELSS, life insurance and other 80C payments (section 123 of the 2025 Act). Capped at ₹1,50,000.", "Old regime"],
-         ["80D", "Health insurance premium for self and family. Capped at ₹25,000, or ₹50,000 from age 60.", "Old regime"],
+         ["80D", "Health insurance premium for self and family (section 126 of the 2025 Act). Capped at ₹25,000, or ₹50,000 from age 60.", "Old regime"],
          ["parents 80D (optional)", "Optional column. Health insurance premium for the employee’s parents, a separate limit: ₹25,000, or ₹50,000 if a parent is 60 or older (add a “parent 60 or older yes/no” column). Without these columns nothing is claimed for parents.", "Old regime"],
          ["NPS employee", "The employee’s own NPS contribution: ₹50,000 under 80CCD(1B); more counts under 80CCD(1), up to 10% of basic, within the 80C limit.", "Old regime"],
          ["employer NPS", "Employer’s NPS contribution. Allowed up to 14% of basic in the new regime and 10% in the old.", "Both regimes"],
@@ -246,6 +246,9 @@ def bulk(ui):
 BRIEF_CSS = """
 .pt-brief{background:#fff;color:#111;border:1px solid var(--rule);border-radius:10px;padding:22px 26px;font-size:15px;line-height:1.5;max-width:860px;margin:0 auto}
 .pt-brief h2{font-size:1.25rem;margin:0 0 4px;color:#111}
+/* the brief is always black on white: beat the looks' result-heading and dark-mode focus colours */
+.pt-brief h2,.pt-brief h3{color:#111!important}
+.pt-brief :focus-visible{outline-color:#111!important}
 .pt-brief h3{font-size:1.02rem;margin:18px 0 6px;color:#111;border-bottom:2px solid #d9dde2;padding-bottom:3px;break-after:avoid}
 .pt-brief p,.pt-brief li{color:#111}
 .pt-brief .pt-k{color:#555;font-size:.9rem;margin:0 0 10px}
@@ -261,6 +264,7 @@ BRIEF_CSS = """
 .pt-brief .pt-ck li{list-style:none;margin-left:-18px}
 .pt-brief .pt-ck li:before{content:"\\2610\\00a0";}
 .pt-brief tr,.pt-brief li{break-inside:avoid}
+@media screen{.pt-brief ul:not(.pt-ck) li{margin:6px 0}}
 @page{size:A4;margin:12mm}
 @media print{
   body>div.w,body>footer,body>header,.skip,.skiplink,.crumb,.bp>h1,.bp>.lede,.tool-in,#tf,.plate.in,.plate.out>*:not(#tx),#tx~*,

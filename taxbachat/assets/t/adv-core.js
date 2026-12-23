@@ -585,30 +585,38 @@
     var epf = r.n("epf");
     if (enps && epf + enps > LIM.retire) bad("employer EPF, NPS and superannuation above ₹7.5 lakh a year in all are taxed as a perk (we took your employer’s EPF as equal to yours).");
 
-    // 80D
-    var selfLim = age >= 60 ? LIM.d80sr : LIM.d80, page = r.s("page", "u60"), parLim = page === "60" ? LIM.d80sr : LIM.d80;
+    // 80D. The limit for you and your family is ₹50,000 if anyone it covers is a senior citizen (126(8)(a)): you or, with
+    // "spouse 60 or older" ticked, your spouse. Medical bills count only for a senior with no health insurance of their own
+    // (126(2)(c), (d) and (7)); a premium in the same group for someone else (the children, the other parent) doesn't stop
+    // them, as on health-insurance-80d-calculator and parents-tax-planner. One field can't say whose bills they are, so
+    // the flag says which bills to leave out.
+    var ssr = age >= 60 || r.b("spsen");
+    var selfLim = ssr ? LIM.d80sr : LIM.d80, page = r.s("page", "u60"), parLim = page === "60" ? LIM.d80sr : LIM.d80;
     var d80s = r.n("d80s"), d80sc = r.n("d80sc"), smed = r.n("smed"), d80p = r.n("d80p"), d80pc = r.n("d80pc"), pmed = r.n("pmed");
-    var chkS = Math.min(d80sc, LIM.chk), chkP = Math.min(d80pc, LIM.chk - chkS);
     if (d80sc + d80pc > LIM.chk) bad("check-ups count up to ₹5,000 in all, for the whole family and parents together.");
-    var sm = age >= 60 && !d80s ? smed : 0, pm = page === "60" && !d80p ? pmed : 0;
-    if (smed && age < 60) bad("medical bills count under 80D only for someone 60 or older with no health insurance.");
-    if (smed && age >= 60 && d80s) bad("your medical bills count only if you have no health insurance; we counted the premium.");
+    var sm = ssr ? smed : 0, pm = page === "60" ? pmed : 0;
+    if (smed && !ssr) bad("medical bills count under 80D only for someone 60 or older with no health insurance.");
+    if (smed && ssr && d80s) good("we counted the medical bills as well as the premium. Section 126(7) allows that only when the bills are for a senior (60 or older) whom no policy of yours insures, say your premium is for your children alone. If the policy covers the person whose bills these are, only the premium counts: take those bills out.");
     if (pmed && page !== "60") bad("parents’ medical bills count only if a parent is 60 or older and has no health insurance.");
-    if (pmed && page === "60" && d80p) bad("parents’ medical bills count only if they have no health insurance; we counted the premium.");
+    if (pmed && page === "60" && d80p) good("we counted your parents’ medical bills as well as the premium. Section 126(7) allows that only when the bills are for a parent, 60 or older, whom the premium doesn’t insure (one parent insured, the other not). Bills for a parent the policy covers don’t count: take those out.");
+    // The ₹5,000 for check-ups (section 126(3)) is one aggregate for both limits: your check-ups use only the part of it
+    // that fits under your own limit after premiums and bills, and your parents' check-ups get the rest (as on
+    // health-insurance-80d-calculator; until 23 Dec 2026 a check-up that counted for nothing still used up the ₹5,000).
     var sL = selfLim, a1 = Math.min(d80s, sL); sL -= a1;
-    var a2 = Math.min(chkS, sL); sL -= a2;
-    var a3 = Math.min(sm, sL);
+    var a3 = Math.min(sm, sL); sL -= a3;
+    var a2 = Math.min(d80sc, LIM.chk, sL);
+    var chkP = Math.min(d80pc, LIM.chk - a2);
     row("health-insurance-80d", "Health insurance, you and family", d80s, a1, 0);
     row("preventive-health-check-up", "Check-ups, you and family", d80sc, a2, 0);
-    row("medical-bills-of-an-uninsured-senior", "Your medical bills (60+, no insurance)", smed, a3, 0);
+    row("medical-bills-of-an-uninsured-senior", "Medical bills, you or your spouse (60+, no insurance)", smed, a3, 0);
     var pL = parLim, p1 = Math.min(d80p, pL); pL -= p1;
-    var p2 = Math.min(chkP, pL); pL -= p2;
-    var p3 = Math.min(pm, pL);
+    var p3 = Math.min(pm, pL); pL -= p3;
+    var p2 = Math.min(chkP, pL);
     row("parents-health-insurance-80d", "Parents’ health insurance", d80p, p1, 0);
     row("preventive-health-check-up", "Parents’ check-ups", d80pc, p2, 0);
     row("medical-bills-of-an-uninsured-senior", "Parents’ medical bills (60+, no insurance)", pmed, p3, 0);
     var d80self = a1 + a2 + a3, d80par = p1 + p2 + p3;
-    if (d80s + d80sc + sm > selfLim) bad("your own 80D is capped at " + M(selfLim) + (age >= 60 ? "" : " (₹50,000 from 60)") + ": " + M(d80s + d80sc + sm - d80self) + " gets nothing.");
+    if (d80s + d80sc + sm > selfLim) bad("your own 80D is capped at " + M(selfLim) + (ssr ? "" : " (₹50,000 if you or your spouse is 60 or older)") + ": " + M(d80s + d80sc + sm - d80self) + " gets nothing.");
     if (d80p + chkP + pm > parLim) bad("your parents’ 80D is capped at " + M(parLim) + (page === "60" ? "" : " (₹50,000 if either is 60 or older)") + ".");
     if (r.b("cash80d")) bad("premiums paid in cash don’t count under 80D (check-ups can be paid in cash).");
 

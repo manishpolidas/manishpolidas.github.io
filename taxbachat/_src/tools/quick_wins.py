@@ -11,7 +11,7 @@ SRC = [("Income Tax Department: tax slabs, rebate and deductions for individuals
 
 def tools(ui):
     fld, seg, sel, chk = ui.fld, ui.seg, ui.sel, ui.chk
-    css = (".qw-h{margin:1.2em 0 .3em}.qw-s{margin:0 0 .5em;color:var(--muted)}.qw-cd{margin:.6em 0}"
+    css = (".qw-h{margin:1.2em 0 .3em;font-size:1em}.qw-s{margin:0 0 .5em;color:var(--muted)}.qw-cd{margin:.6em 0}"
            ".qw-btns{display:flex;flex-wrap:wrap;gap:.5rem}.qw-btns .btn{min-height:40px}")
 
     breakeven = dict(
@@ -40,7 +40,7 @@ def tools(ui):
         related=["choose-the-cheaper-regime", "section-80c", "health-insurance-80d", "nps-extra-50000", "hra-exemption",
                  "home-loan-interest-24b", "standard-deduction"],
         sections=[
-            ("In short", "<p>For a salaried resident under 60 with no rent and no employer NPS: up to a salary of ₹12.75 lakh the new regime has no tax, so there is no breakeven. At ₹15 lakh the old regime needs ₹5,43,748 of deductions beyond the standard deduction to match the new regime; at ₹18 lakh, ₹6,41,666; at ₹20 lakh, ₹7,08,332; and from ₹25 lakh upwards about ₹8 lakh. The usual 80C and 80D come to ₹1,75,000, so most people at these salaries are better off in the new regime unless they also have HRA, a home loan and NPS.</p>"),
+            ("In short", "<p>For a salaried resident under 60 with no rent and no employer NPS: up to a salary of ₹12.75 lakh the new regime has no tax, so there is no breakeven. At ₹15 lakh the old regime needs ₹5,43,748 of deductions beyond the standard deduction to match the new regime; at ₹18 lakh, ₹6,41,666; at ₹20 lakh, ₹7,08,332; and from ₹25 lakh upwards about ₹8 lakh. The usual 80C and 80D (now sections 123 and 126) come to ₹1,75,000, so most people at these salaries are better off in the new regime unless they also have HRA, a home loan and NPS.</p>"),
             ("How the breakeven works", ui.bullets([
                 "The new regime has lower rates and a ₹75,000 standard deduction but allows almost no other deductions. "
                 "The old regime has higher rates and a ₹50,000 standard deduction, but lets you deduct 80C, 80D, HRA, "
@@ -55,9 +55,9 @@ def tools(ui):
                 [["HRA exemption (least of HRA, rent over 10% of basic, 50% or 40% of basic)", "Depends on rent"],
                  ["80C, now section 123", "₹1,50,000"], ["80D for you: ₹25,000, or ₹50,000 at 60 or older", "₹25,000 to ₹50,000"],
                  ["80D for parents: ₹25,000, or ₹50,000 if a parent is 60 or older", "₹25,000 to ₹50,000"],
-                 ["NPS you pay yourself, 80CCD(1B)", "₹50,000"],
-                 ["Employer NPS, 80CCD(2): 10% of basic in the old regime, 14% in the new", "10% of basic"],
-                 ["Home-loan interest on a self-occupied house, section 24(b)", "₹2,00,000"]])),
+                 ["NPS you pay yourself, 80CCD(1B), now 124", "₹50,000"],
+                 ["Employer NPS, 80CCD(2), now 124: 10% of basic in the old regime, 14% in the new", "10% of basic"],
+                 ["Home-loan interest on a self-occupied house, section 24(b), now 22", "₹2,00,000"]])),
             ("Questions", ui.faq([
                 ("Is the breakeven the same for everyone at my salary?", "No. It depends on your age band and employer NPS, "
                  "and the table by salary leaves rent out. Use the form for your own figure."),
@@ -87,7 +87,7 @@ def tools(ui):
         form=(ui.fs("Your income",
                     fld("sal", "Gross salary for the year", "Before any deduction", "15,00,000", p="salary")
                     + seg("regime", "Regime you plan to use", [("new", "New"), ("old", "Old")], p="regime", small="The page compares both anyway")
-                    + fld("age", "Your age on 31 March 2027", "60 or more lifts your 80D limit to ₹50,000", "30", p="age"))
+                    + fld("age", "Your age on 31 March 2027", "60 or more lifts your 80D (now section 126) limit to ₹50,000", "30", p="age"))
               + ui.fs("Already invested for 2026-27",
                       fld("basic", "Basic pay for the year", "Your EPF is taken as 12% of this unless you type it below", "6,00,000", p="basic")
                       + fld("epf", "Your EPF for the year", "Your own share, from the payslip", "0", p="epf")
@@ -96,7 +96,7 @@ def tools(ui):
                       + fld("d80p", "80D premium paid for your parents", "Paid so far", "0")
                       + chk("par", "I can pay a health premium for my parents", "Counts the parents’ limit as room")
                       + chk("psen", "A parent is 60 or older", "Lifts their limit to ₹50,000")
-                      + fld("nps", "NPS you paid yourself, 80CCD(1B)", "Tier I, over and above 80C; above ₹50,000 it counts under 80CCD(1), within the 80C limit", "0")
+                      + fld("nps", "NPS you paid yourself, 80CCD(1B)", "Tier I, over and above 80C; above ₹50,000 it counts under 80CCD(1), within the 80C limit (now sections 124 and 123)", "0")
                       + fld("home", "Home-loan interest paid", "Self-occupied house, up to ₹2 lakh counts", "0", p="home")
                       + fld("other", "Other old-regime deductions you already have", "HRA exemption, employer NPS, education loan interest", "0"))),
         script="t/qw-march.js", scripts=["t/qw-common.js"],
@@ -107,7 +107,7 @@ def tools(ui):
         sections=[
             ("How to read the result", ui.bullets([
                 "<b>Room left</b> is each limit minus what you have already paid: ₹1.5 lakh for 80C (your EPF counts), ₹25,000 for 80D "
-                "(₹50,000 at 60 or older), the same for your parents, and ₹50,000 for NPS under 80CCD(1B).",
+                "(₹50,000 at 60 or older), the same for your parents, and ₹50,000 for NPS under 80CCD(1B) (now section 124).",
                 "<b>Tax you lose</b> is old-regime tax now minus old-regime tax with that gap filled, so it already includes your slab and cess.",
                 "If filling every gap still leaves the old regime dearer than the new, the page says so. Then investing only for the tax costs you more than it saves."])),
             ("Fastest ways to fill each gap", ui.bullets([

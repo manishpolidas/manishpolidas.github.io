@@ -1,0 +1,288 @@
+{
+ "page": "freelancer-rate-calculator/",
+ "fn": "freelancer-rate-calculator",
+ "tol": 0,
+ "cases": [
+  {
+   "name": "Worked example: ₹25 lakh take-home, ₹2 lakh costs, 50% scheme. Fee 27,93,059; profit round(13,96,529.5) = 13,96,530; new regime 20,000 + 40,000 + 15% × 1,96,530 (29,479.5) = 89,479.5 + 4% cess = 93,059. Take-home 27,93,059 − 2,00,000 − 93,059 = 25,00,000. 1,200 hours: 2,327.55 → 2,328 an hour; 13,965.3 → 13,966 a day; 2,32,754.9 → 2,32,755 a month. TDS 10% = 2,79,306 > tax, so nothing due",
+   "in": {
+    "want": 2500000,
+    "cost": 200000,
+    "days": 200,
+    "hrs": 6,
+    "route": "pres",
+    "regime": "best",
+    "tdsr": "10",
+    "gst": "no",
+    "intr": 0,
+    "ded": 0,
+    "cashp": 0,
+    "age": 30
+   },
+   "expect": {
+    "n.reach": 1,
+    "n.fee": 2793059,
+    "n.profit": 1396530,
+    "n.extra": 93059,
+    "n.take": 2500000,
+    "n.hour": 2328,
+    "n.day": 13966,
+    "n.month": 232755,
+    "n.scheme": 1,
+    "n.tds": 279306,
+    "n.due": 0,
+    "n.old": 0,
+    "verdict": "~₹2,328"
+   }
+  },
+  {
+   "name": "One rupee less of fee leaves less than the target: the fee is the smallest. Fee 27,93,058: profit 13,96,529, tax 89,479.35 × 1.04 = 93,058.5 → 93,059 (or 93,058); take-home 24,99,999 or 25,00,000 − 1. Checked through the shared engine",
+   "eval": "(function(){var B=TB.biz,f=function(F){var e=B.freelance({fees:F,exp:200000,listed:true,cash:0,age:30,other:0,ded:0});var R=e.ok?e.P:e.A;return F-200000-(R[R.best].total-e.none[e.none.best].total);};return f(2793059)===2500000&&f(2793058)<2500000?true:'take-home at 27,93,059 = '+f(2793059)+', at 27,93,058 = '+f(2793058);})()"
+  },
+  {
+   "name": "Zero costs, 50% scheme, new regime: fee up to ₹24 lakh leaves profit ≤ ₹12 lakh and no tax (rebate), so a ₹23.5 lakh target needs exactly ₹23.5 lakh",
+   "in": {
+    "want": 2350000,
+    "cost": 0,
+    "days": 200,
+    "hrs": 6,
+    "route": "pres",
+    "regime": "new",
+    "tdsr": "10",
+    "gst": "no",
+    "intr": 0,
+    "ded": 0,
+    "cashp": 0,
+    "age": 30
+   },
+   "expect": {
+    "n.fee": 2350000,
+    "n.extra": 0,
+    "n.take": 2350000,
+    "n.scheme": 1
+   }
+  },
+  {
+   "name": "Zero costs, actual profit, new regime: ₹12,05,000 can't be reached in the marginal-relief zone (take-home is under ₹12 lakh from ₹12 lakh to about ₹12.7 lakh), so the fee is 12,79,858: 60,000 + 15% × 79,858 (11,978.7) = 71,978.7 × 1.04 = 74,858; 12,79,858 − 74,858 = 12,05,000. The 50% scheme needs only ₹12,05,000",
+   "in": {
+    "want": 1205000,
+    "cost": 0,
+    "days": 200,
+    "hrs": 6,
+    "route": "books",
+    "regime": "new",
+    "tdsr": "0",
+    "gst": "no",
+    "intr": 0,
+    "ded": 0,
+    "cashp": 0,
+    "age": 30
+   },
+   "expect": {
+    "n.fee": 1279858,
+    "n.extra": 74858,
+    "n.take": 1205000,
+    "n.other": 1205000,
+    "n.scheme": 0,
+    "n.due": 74858,
+    "n.adv": 74858,
+    "hint": "~The other route needs a lower fee"
+   }
+  },
+  {
+   "name": "Presumptive limit crossed: ₹70 lakh take-home with ₹2 lakh costs is out of the 50% scheme's reach below ₹75 lakh (at ₹75 lakh, 75,00,000 − 2,00,000 − tax on 37,50,000 is under ₹70 lakh), so actual profit is taxed: fee 1,01,26,187 less 2,00,000 of costs less 29,26,187 of tax (with surcharge) = 70,00,000. Fees over ₹50 lakh: audit",
+   "in": {
+    "want": 7000000,
+    "cost": 200000,
+    "days": 200,
+    "hrs": 6,
+    "route": "pres",
+    "regime": "best",
+    "tdsr": "10",
+    "gst": "no",
+    "intr": 0,
+    "ded": 0,
+    "cashp": 0,
+    "age": 30
+   },
+   "expect": {
+    "n.fee": 10126187,
+    "n.take": 7000000,
+    "n.scheme": 0,
+    "n.ok": 0,
+    "n.audit": 2,
+    "hint": "~Over the 50% scheme’s limit"
+   }
+  },
+  {
+   "name": "Cash over 5% lowers the limit to ₹50 lakh: with no costs, ₹50 lakh of fees on the scheme leaves 50,00,000 − tax on 25,00,000 (20,000 + 40,000 + 60,000 + 80,000 + 1,00,000 + 30% × 1,00,000 = 3,30,000 × 1.04 = 3,43,200) = 46,56,800, under a ₹48 lakh target, so the fee is over ₹50 lakh and actual profit is taxed",
+   "in": {
+    "want": 4800000,
+    "cost": 0,
+    "days": 200,
+    "hrs": 6,
+    "route": "pres",
+    "regime": "best",
+    "tdsr": "10",
+    "gst": "no",
+    "intr": 0,
+    "ded": 0,
+    "cashp": 10,
+    "age": 30
+   },
+   "expect": {
+    "n.scheme": 0,
+    "n.ok": 0,
+    "n.take": 4800000,
+    "hint": "~the limit when more than 5% comes in cash"
+   }
+  },
+  {
+   "name": "Target out of reach: no fee up to ₹1,000 crore leaves ₹99,99,99,99,99,999",
+   "in": {
+    "want": 9999999999999,
+    "cost": 200000,
+    "days": 200,
+    "hrs": 6,
+    "route": "pres",
+    "regime": "best",
+    "tdsr": "10",
+    "gst": "no",
+    "intr": 0,
+    "ded": 0,
+    "cashp": 0,
+    "age": 30
+   },
+   "expect": {
+    "n.reach": 0,
+    "verdict": "~Out of reach"
+   }
+  },
+  {
+   "name": "GST registered at the default 18%: GST is on top and doesn't change the fee. 2,328 an hour × 18% = 419.04 → 419; a year 27,93,059 × 18% = 5,02,750.6 → 5,02,751",
+   "in": {
+    "want": 2500000,
+    "cost": 200000,
+    "days": 200,
+    "hrs": 6,
+    "route": "pres",
+    "regime": "best",
+    "tdsr": "10",
+    "gst": "yes",
+    "intr": 0,
+    "ded": 0,
+    "cashp": 0,
+    "age": 30
+   },
+   "expect": {
+    "n.fee": 2793059,
+    "n.gst": 18,
+    "n.gstHour": 419,
+    "n.gstYear": 502751
+   }
+  },
+  {
+   "name": "GST registered at 5%: 2,328 × 5% = 116.4 → 116 an hour",
+   "in": {
+    "want": 2500000,
+    "cost": 200000,
+    "days": 200,
+    "hrs": 6,
+    "route": "pres",
+    "regime": "best",
+    "tdsr": "10",
+    "gst": "yes",
+    "intr": 0,
+    "ded": 0,
+    "cashp": 0,
+    "age": 30,
+    "grate": 5
+   },
+   "expect": {
+    "n.gst": 5,
+    "n.gstHour": 116
+   }
+  },
+  {
+   "name": "Old regime, actual profit, no costs: ₹5,05,000 is past the ₹5 lakh rebate line; fee 5,22,727: 12,500 + 20% × 22,727 (4,545.4) = 17,045.4 × 1.04 = 17,727; 5,22,727 − 17,727 = 5,05,000",
+   "in": {
+    "want": 505000,
+    "cost": 0,
+    "days": 200,
+    "hrs": 6,
+    "route": "books",
+    "regime": "old",
+    "tdsr": "10",
+    "gst": "no",
+    "intr": 0,
+    "ded": 0,
+    "cashp": 0,
+    "age": 30
+   },
+   "expect": {
+    "n.fee": 522727,
+    "n.extra": 17727,
+    "n.take": 505000,
+    "n.old": 1
+   }
+  },
+  {
+   "name": "No billable days: nothing to divide by",
+   "in": {
+    "want": 2500000,
+    "cost": 200000,
+    "days": 0,
+    "hrs": 6,
+    "route": "pres",
+    "regime": "best",
+    "tdsr": "10",
+    "gst": "no",
+    "intr": 0,
+    "ded": 0,
+    "cashp": 0,
+    "age": 30
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "No target: empty",
+   "in": {
+    "want": 0,
+    "cost": 200000,
+    "days": 200,
+    "hrs": 6,
+    "route": "pres",
+    "regime": "best",
+    "tdsr": "10",
+    "gst": "no",
+    "intr": 0,
+    "ded": 0,
+    "cashp": 0,
+    "age": 30
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Days and hours left blank use 200 and 6 (1,200 hours), as the example",
+   "in": {
+    "want": 2500000,
+    "cost": 200000,
+    "route": "pres",
+    "regime": "best",
+    "tdsr": "10",
+    "gst": "no",
+    "intr": 0,
+    "ded": 0,
+    "cashp": 0,
+    "age": 30
+   },
+   "expect": {
+    "n.hour": 2328
+   }
+  }
+ ]
+}

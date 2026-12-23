@@ -335,6 +335,66 @@ const inr = (n) => (n == null ? String(n) : (n < 0 ? "−₹" : "₹") + Math.ab
     });
   }
 
+  // ---- BEGIN round-61 freelancer-rate: the fee the rate calculator finds, entered on the freelancer tax calculator, gives
+  // the target take-home to the rupee, and one rupee less does not. Take-home = fees − costs − the tax the fees add
+  // (the freelancer page's n.extra). Books cases use prof "no" there so it taxes actual profit too; fixed-regime cases
+  // read that regime's tax from the page's comparison cards (no other income, so the tax without fees is 0).
+  {
+    const RT = [
+      // [label, rate inputs]
+      ["₹25 lakh, ₹2 lakh costs, 50% scheme", { want: 2500000, cost: 200000, route: "pres", regime: "best", tdsr: "10" }],
+      ["₹8 lakh, no costs, 50% scheme", { want: 800000, cost: 0, route: "pres", regime: "best", tdsr: "0" }],
+      ["₹40 lakh, ₹5 lakh costs, 50% scheme", { want: 4000000, cost: 500000, route: "pres", regime: "best", tdsr: "10" }],
+      ["₹62 lakh, ₹3 lakh costs, 50% scheme near the ₹75 lakh limit", { want: 6200000, cost: 300000, route: "pres", regime: "best", tdsr: "10" }],
+      ["₹70 lakh, ₹2 lakh costs, 50% scheme over the limit", { want: 7000000, cost: 200000, route: "pres", regime: "best", tdsr: "10" }],
+      ["₹48 lakh, cash 10%, 50% scheme over the ₹50 lakh limit", { want: 4800000, cost: 0, cashp: 10, route: "pres", regime: "best", tdsr: "0" }],
+      ["₹30 lakh, other income ₹4 lakh, deductions ₹2 lakh, 50% scheme", { want: 3000000, cost: 100000, intr: 400000, ded: 200000, route: "pres", regime: "best", tdsr: "10" }],
+      ["₹18 lakh, ₹6 lakh costs, actual profit", { want: 1800000, cost: 600000, route: "books", regime: "best", tdsr: "10" }],
+      ["₹12,05,000, no costs, actual profit (past marginal relief)", { want: 1205000, cost: 0, route: "books", regime: "best", tdsr: "0" }],
+      ["₹1.2 crore, ₹10 lakh costs, actual profit (surcharge)", { want: 12000000, cost: 1000000, route: "books", regime: "best", tdsr: "10" }],
+      ["₹25 lakh, ₹20 lakh costs, other income ₹3 lakh, actual profit", { want: 2500000, cost: 2000000, intr: 300000, ded: 200000, route: "books", regime: "best", tdsr: "2" }],
+      ["₹20 lakh, ₹1 lakh costs, 50% scheme, old regime", { want: 2000000, cost: 100000, route: "pres", regime: "old", tdsr: "10" }],
+      ["₹5,05,000, no costs, actual profit, old regime (past the rebate)", { want: 505000, cost: 0, route: "books", regime: "old", tdsr: "0" }],
+      ["₹35 lakh, ₹4 lakh costs, actual profit, new regime", { want: 3500000, cost: 400000, route: "books", regime: "new", tdsr: "10" }],
+      ["₹15 lakh, age 65, old regime, 50% scheme", { want: 1500000, cost: 50000, age: 65, route: "pres", regime: "old", tdsr: "10" }]
+    ];
+    const ins = RT.map(([, c]) => Object.assign({ days: 200, hrs: 6, gst: "no", intr: 0, ded: 0, cashp: 0, age: AGE }, c));
+    const rate = await calc("freelancer-rate-calculator", ins);
+    const fin = (c, F) => ({ ind: F, abr: 0, tdsr: c.tdsr, othx: c.cost, rent: 0, net: 0, lap: 0, soft: 0, trav: 0, share: 0, prof: c.route === "books" ? "no" : "yes",
+      intr: c.intr, ded: c.ded, age: c.age, cashr: Math.round(F * c.cashp / 100), sal: 0, saltds: 0, paid: 0 });
+    const fl = await calc("freelancer-tax-calculator", ins.flatMap((c, i) => [fin(c, rate[i].n.fee), fin(c, rate[i].n.fee - 1)]));
+    // The take-home the freelancer page gives on the rate page's route and regime.
+    const take = (c, r) => {
+      if (c.regime === "best") return r.n.fees - r.n.exp - r.n.extra;
+      const card = (r.cmp || []).find((b) => (c.route === "books" ? /regime/i.test(b.label) && b.label.toLowerCase().startsWith(c.regime) : /^50% scheme/.test(b.label)));
+      if (!card) return null;
+      const tax = c.route === "books" ? card.value : (card.rows.find((x) => x[0] === (c.regime === "new" ? "New regime" : "Old regime")) || [])[1];
+      return r.n.fees - r.n.exp - tax;
+    };
+    RT.forEach(([label], i) => {
+      const c = ins[i], R = rate[i].n, A = fl[2 * i], Z = fl[2 * i + 1];
+      const tA = take(c, A), tZ = take(c, Z);
+      table.push("rate " + label + ": fee " + inr(R.fee) + ", take-home " + inr(R.take) + "; freelancer page " + inr(tA) + ", at fee − ₹1 " + inr(tZ));
+      check("rate round trip|" + label + "|freelancer-rate-calculator", R.reach === 1 && R.take === c.want, "rate page take-home " + inr(R.take) + ", wanted " + inr(c.want));
+      check("rate round trip|" + label + "|freelancer-tax-calculator", tA === c.want, "fee " + inr(R.fee) + " gives take-home " + inr(tA) + " on the freelancer page, wanted " + inr(c.want));
+      check("rate smallest fee|" + label + "|freelancer-tax-calculator", tZ != null && tZ < c.want, "fee " + inr(R.fee - 1) + " already gives " + inr(tZ));
+      if (c.route === "pres") check("rate scheme open|" + label + "|freelancer-tax-calculator", R.scheme === A.n.eligible, "rate page scheme " + R.scheme + ", freelancer page " + A.n.eligible);
+      if (c.regime === "best") {
+        check("rate tax|" + label + "|freelancer-tax-calculator", R.tax === A.n.tax, "rate page tax " + inr(R.tax) + ", freelancer page " + inr(A.n.tax));
+        check("rate advance tax|" + label + "|freelancer-tax-calculator", R.due === A.n.due && R.tds === A.n.tds, "rate page TDS " + inr(R.tds) + ", due " + inr(R.due) +
+          "; freelancer page " + inr(A.n.tds) + ", " + inr(A.n.due));
+        if (!c.intr) check("rate keep|" + label + "|freelancer-tax-calculator", A.n.keep === c.want, "freelancer page keeps " + inr(A.n.keep));
+      }
+    });
+    // The audit verdict on the actual-profit route against the tax audit checker (TB.auditRule) for the same fees.
+    const bk = RT.map((x, i) => i).filter((i) => ins[i].route === "books" || !rate[i].n.scheme);
+    const aud = await calc("tax-audit-checker", bk.map((i) => ({ kind: "prof", turn: rate[i].n.fee, cash: Math.round(rate[i].n.fee * ins[i].cashp / 100), listed: true,
+      profit: rate[i].n.fee - ins[i].cost, regime: rate[i].n.old ? "old" : "new", age: ins[i].age, oth: ins[i].intr })));
+    bk.forEach((i, j) => check("rate audit|" + RT[i][0] + "|tax-audit-checker", (rate[i].n.audit === 2) === (aud[j].n.audit === 2),
+      "rate page audit level " + rate[i].n.audit + ", audit checker " + aud[j].n.audit));
+  }
+  // ---- END round-61 freelancer-rate
+
   for (const p of Object.values(pages)) await p.close();
   await browser.close(); srv.close();
   errs.forEach((e) => console.log("FAIL script error: " + e));

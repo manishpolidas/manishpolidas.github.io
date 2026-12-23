@@ -1481,6 +1481,20 @@ Q("swp-tax", "invest", "How is a systematic withdrawal plan (SWP) from a mutual 
   kw="swp systematic withdrawal plan monthly income redemption fifo pension mutual fund", s=["itd"])
 # ---- END round-60 swp
 
+# ---- BEGIN round-61 freelancer-rate (working back from a take-home to the fee to charge)
+Q("freelancer-rate", "biz", "How much should I charge as a freelancer to take home a set amount?",
+  "Start from the take-home you want for the year, add your business costs and the income tax, and divide by the hours you "
+  "can actually bill. The tax depends on the route: on the 50% presumptive scheme (section 58, the old 44ADA), open to listed "
+  "professions with fees up to ₹75 lakh (₹50 lakh if over 5% comes in cash), only half your fees are taxed, so you need a "
+  "lower fee than on your actual profit. GST, if you are registered, goes on top of the fee and is not your income. The rate "
+  "calculator finds the fee to the rupee, an hour, a day and a month.",
+  br=["presumptive-tax-for-professionals", "gst-registration-threshold"],
+  tl=["freelancer-rate-calculator", "freelancer-tax-calculator", "business-cash-flow-planner"],
+  alt=["freelancer hourly rate", "how much to charge per hour freelancer", "consultant day rate calculator", "freelance rate calculator",
+       "fee for take home", "kitna charge karun freelancer", "hourly rate after tax india", "freelancer pricing india", "rate card freelancer"],
+  kw="freelancer rate hourly day rate fee charge take-home billable hours 44ada presumptive gst pricing", s=["efile"])
+# ---- END round-61 freelancer-rate
+
 
 def _curly(x):
     if isinstance(x, str):

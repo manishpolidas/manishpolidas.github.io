@@ -1,6 +1,7 @@
 /* Freelancer tax calculator: fees from Indian and foreign clients, with or without a salary. Profit under the 50%
    presumptive scheme (section 44ADA, now section 58) and from actual costs, tax in both regimes through TB.tax, TDS
-   credit, advance tax, the GST registration limit, and what is left after tax. */
+   credit, advance tax, the GST registration limit, and what is left after tax. Profit and tax: TB.biz.freelance
+   (biz-common.js, with TB.auditRule from audit-rule.js), shared with the freelancer rate calculator (biz-rate.js). */
 (function () {
   var T = TB.T, B = TB.biz;
   var LOW_GST = { MN: 1, MZ: 1, NL: 1, TR: 1 };  // Manipur, Mizoram, Nagaland, Tripura: ₹10 lakh for services
@@ -19,26 +20,15 @@
       var sh = Math.min(100, n0(v.share)), rentW = Math.round(n0(v.rent) * sh / 100);
       var dRate = v.lapd === "late" ? 0.2 : 0.4, dep = Math.round(n0(v.lap) * dRate);
       var exp = rentW + n0(v.net) + dep + n0(v.soft) + n0(v.trav) + n0(v.othx);
-      var actual = fees - exp;
-
-      // The 50% scheme: listed professions, fees up to ₹75 lakh with 5% or less in cash (₹50 lakh otherwise).
-      var listed = v.prof !== "no", cash = Math.min(fees, n0(v.cashr)), share = cash / fees;
-      var plim = share <= 0.05 ? 75e5 : 5e6, ok = listed && fees <= plim, pres = Math.round(fees / 2);
-
-      var both = function (profit) {
-        return TB.tax.both({ age: age, salary: sal, other: Math.max(0, intr + profit), dedOld: ded, dedNew: 0 });
-      };
-      var none = both(0), P = ok ? both(pres) : null, A = both(actual);
-      var best = function (x) { return x[x.best]; };
-      var route = ok ? "pres" : "books", R = ok ? P : A, rb = R.best, t = best(R);
-      var taxP = P ? best(P).total : null, taxA = best(A).total;
-      var tiA = best(A).ti, exA = B.basic(A.best, age, true);
-      var auditA = (ok && actual < pres && tiA > exA) || (fees > 5e6 && !ok);   // within the scheme limit, declaring 50% keeps you out of audit (section 63(2))
+      // Profit both ways and the tax on each: B.freelance in biz-common.js, shared with the freelancer rate calculator.
+      var listed = v.prof !== "no", F = B.freelance({ fees: fees, exp: exp, listed: listed, cash: n0(v.cashr), age: age, sal: sal, other: intr, ded: ded });
+      var actual = F.actual, share = F.share, plim = F.plim, ok = F.ok, pres = F.pres;
+      var P = F.P, A = F.A, route = F.route, rb = F.rb, t = F.t;
+      var taxP = F.taxP, taxA = F.taxA, tiA = F.tiA, exA = F.exA, auditA = F.auditA;
 
       var tds = tdsC + tdsS, due = t.total - tds - paid;
       var plan = B.advance(due, route === "pres");
-      var keep = fees + sal + intr - exp - t.total;
-      var extra = t.total - best(none).total;
+      var keep = F.keep, extra = F.extra;
 
       var thr = LOW_GST[v.state] ? 1e6 : 2e6, gst = fees > thr;
 

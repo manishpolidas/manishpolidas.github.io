@@ -1593,6 +1593,58 @@
   {
    "name": "Round-61 other-sources-expenses: Regression: family pension → pension-lump-family",
    "eval": "A(\"Is family pension taxable?\",{\"intent\": \"qa\", \"qa\": \"pension-lump-family\"})"
+  },
+  {
+   "name": "Round 61 home-property: compensation came late, when does the reinvest time start",
+   "eval": "A(\"My land was acquired by the government and the compensation came late. When does the time to reinvest start?\",{\"intent\": \"qa\", \"qa\": \"acquisition-reinvest-time\", \"br\": [\"reinvest-after-compulsory-acquisition\"]})"
+  },
+  {
+   "name": "Round 61 home-property: old section 54H",
+   "eval": "A(\"section 54h\",{\"intent\": \"qa\", \"qa\": \"acquisition-reinvest-time\", \"br\": [\"reinvest-after-compulsory-acquisition\"]})"
+  },
+  {
+   "name": "Round 61 home-property: Hinglish, acquisition paid late",
+   "eval": "A(\"sarkar ne zameen li muavza der se mila\",{\"intent\": \"qa\", \"qa\": \"acquisition-reinvest-time\"})"
+  },
+  {
+   "name": "Round 61 home-property: interest on enhanced compensation",
+   "eval": "A(\"Is interest on enhanced compensation taxable?\",{\"intent\": \"qa\", \"qa\": \"compensation-interest\", \"br\": [\"interest-on-enhanced-compensation\", \"compulsory-acquisition-of-farmland\", \"mact-interest\"]})"
+  },
+  {
+   "name": "Round 61 home-property: old section 145B",
+   "eval": "A(\"145b\",{\"intent\": \"qa\", \"qa\": \"compensation-interest\"})"
+  },
+  {
+   "name": "Round 61 home-property: old section 57(iv)",
+   "eval": "A(\"57(iv) deduction\",{\"intent\": \"qa\", \"qa\": \"compensation-interest\"})"
+  },
+  {
+   "name": "Round 61 home-property: interest on delayed land acquisition compensation",
+   "eval": "A(\"interest on delayed compensation for land acquisition\",{\"intent\": \"qa\", \"qa\": \"compensation-interest\", \"br\": [\"interest-on-enhanced-compensation\"]})"
+  },
+  {
+   "name": "Round 61 home-property: own house used as a clinic",
+   "eval": "A(\"I run my clinic in a house I own. Is it taxed as house property?\",{\"intent\": \"qa\", \"qa\": \"home-for-own-business\", \"br\": [\"home-used-for-your-own-business\", \"business-expenses\", \"home-office-costs-for-freelancers\"]})"
+  },
+  {
+   "name": "Round 61 home-property: old section 22 proviso",
+   "eval": "A(\"section 22 proviso\",{\"intent\": \"qa\", \"qa\": \"home-for-own-business\"})"
+  },
+  {
+   "name": "Round 61 home-property: Hinglish, shop in own house",
+   "eval": "A(\"apne ghar mein dukaan tax\",{\"intent\": \"qa\", \"qa\": \"home-for-own-business\"})"
+  },
+  {
+   "name": "Round 61 home-property: Regression: MACT interest still goes to tax-free receipts",
+   "eval": "A(\"mact interest taxable\",{\"intent\": \"qa\", \"qa\": \"tax-free-receipts\"})"
+  },
+  {
+   "name": "Round 61 home-property: Regression: land acquisition compensation still goes to save-property-gains",
+   "eval": "A(\"land acquisition compensation tax\",{\"intent\": \"qa\", \"qa\": \"save-property-gains\"})"
+  },
+  {
+   "name": "Round 61 home-property: Regression: home office expenses still go to business-expenses",
+   "eval": "A(\"home office expenses\",{\"intent\": \"qa\", \"qa\": \"business-expenses\"})"
   }
  ]
 }

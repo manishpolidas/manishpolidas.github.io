@@ -437,6 +437,22 @@ def related(b, n=6):
     return pool[:n]
 
 
+# ---- BEGIN round-61 home-property: guides shown first under "Related breaks" (guide slug -> guide slugs)
+RELATED_FIRST = {
+    "reinvest-after-compulsory-acquisition": ("compulsory-acquisition-of-farmland", "interest-on-enhanced-compensation"),
+    "interest-on-enhanced-compensation": ("compulsory-acquisition-of-farmland", "mact-interest", "reinvest-after-compulsory-acquisition"),
+    "home-used-for-your-own-business": ("business-expenses", "home-office-costs-for-freelancers"),
+    "compulsory-acquisition-of-farmland": ("interest-on-enhanced-compensation", "reinvest-after-compulsory-acquisition"),
+}
+_related_scored = related
+
+
+def related(b, n=6):
+    first = [BYSLUG[s] for s in RELATED_FIRST.get(b["slug"], ()) if s in BYSLUG and s != b["slug"]]
+    return (first + [x for x in _related_scored(b, n + len(first)) if x not in first])[:n]
+# ---- END round-61 home-property
+
+
 def amount_cell(b):
     """The right-hand column of a list row: <span class="upto ...">."""
     em = f"<em>{E(b['basis'])}</em>" if b["basis"] else ""

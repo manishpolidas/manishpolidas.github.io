@@ -1522,6 +1522,44 @@ Q("other-sources-expenses", "invest", "Can I deduct loan interest or other expen
   s=["itd"])
 # ---- END round-61 other-sources-expenses
 
+# ---- BEGIN round-61 home-property (reinvesting after a compulsory acquisition, interest on compensation, a house used for your own business)
+Q("acquisition-reinvest-time", "invest", "My land or house was acquired by the government and the compensation came late. When does the time to reinvest start?",
+  "From the day you receive the compensation, not the date of acquisition (section 89, the old 54H). It applies to a compulsory "
+  "acquisition under a law when the compensation wasn’t received on the date of transfer, and covers the periods to buy or build "
+  "a house (82, the old 54), buy farmland (83, the old 54B), buy 54EC bonds (85) or invest under 86 (the old 54F), and to deposit "
+  "in a Capital Gains Account. Every other condition and cap stays the same.",
+  br=["reinvest-after-compulsory-acquisition", "compulsory-acquisition-of-farmland", "section-54-new-house", "section-54ec-bonds"],
+  alt=["54h", "section 54h", "compulsory acquisition reinvestment time", "compensation received late capital gains exemption",
+       "land acquired by government reinvest", "acquisition compensation 54ec six months from when", "sarkar ne zameen li muavza der se mila",
+       "extension of time for acquiring new asset", "section 89 capital gains"],
+  kw="compulsory acquisition compensation received late reinvest period 54h 89 extension time new asset", s=["itd"])
+Q("compensation-interest", "invest", "Is interest on enhanced or delayed land acquisition compensation taxable?",
+  "Yes. Interest on compensation or on enhanced compensation is taxed in the year you receive it, even if it built up over many "
+  "years (section 278(1), the old 145B(1)), as income from other sources with a deduction of half of it and no other expense "
+  "(sections 92(2)(i) and 93(1)(f), the old 56(2)(viii) and 57(iv)). It works in both regimes. The enhanced compensation itself is a "
+  "capital gain of the year you get it. Interest a Motor Accident Claims Tribunal awards is tax-free from 2026-27 instead.",
+  br=["interest-on-enhanced-compensation", "compulsory-acquisition-of-farmland", "mact-interest"],
+  alt=["interest on enhanced compensation", "interest on compensation taxable", "145b", "57(iv)", "56(2)(viii)",
+       "land acquisition interest tax", "interest on delayed compensation", "50 percent deduction interest compensation",
+       "muavze par byaj tax", "enhanced compensation interest 50 percent"],
+  kw="interest enhanced compensation delayed land acquisition award 145b 57(iv) 56(2)(viii) 278 50% half deduction other sources", s=["itd"])
+Q("home-for-own-business", "biz", "I use a house I own for my own business or clinic. Is it taxed as house property?",
+  "No. The part of a house you occupy for your own business or profession, whose profits are taxed, isn’t charged under house "
+  "property (section 20(2), the old proviso to section 22), so no notional rent is taxed on it even if you own more than two houses. "
+  "If you keep books, its municipal taxes, insurance, repairs and depreciation come off business income instead; under presumptive "
+  "tax they can’t be claimed separately. Rent from letting it to a company you own is still house property income.",
+  br=["home-used-for-your-own-business", "business-expenses", "home-office-costs-for-freelancers"],
+  alt=["house used for own business", "own property used as office tax", "clinic in own house tax", "office in own building house property",
+       "section 22 proviso", "self occupied for business", "own shop used for business annual value", "apne ghar mein dukaan tax",
+       "deemed rent on own office", "house property used for profession"],
+  kw="own house office clinic shop used for business profession house property annual value 20(2) 22 proviso notional rent", s=["itd"])
+ALIAS.update({
+    "reinvest-after-compulsory-acquisition": "54h compulsory acquisition compensation late reinvest period",
+    "interest-on-enhanced-compensation": "interest enhanced compensation 145b 57(iv) land acquisition interest",
+    "home-used-for-your-own-business": "own house used for business office clinic shop house property 22 proviso",
+})
+# ---- END round-61 home-property
+
 
 def _curly(x):
     if isinstance(x, str):

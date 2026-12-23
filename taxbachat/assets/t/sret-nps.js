@@ -23,11 +23,10 @@
       if (s < -0.5 || s > 0.5) return { empty: true, emptySub: "Enter a yearly increase from 0% to 50%." };
 
       var n = Math.max(1, Math.round(ex - v.age));
-      var i = Math.pow(1 + rate, 1 / 12) - 1, f = Math.abs(i) < 1e-12 ? 12 : (Math.pow(1 + i, 12) - 1) / i; // ₹1 a month at each month end, after 12 months
       var B = bal, ownT = 0, empT = 0, rows = [];
       for (var t = 0; t < n; t++) {
         var co = own * Math.pow(1 + s, t), ce = emp * Math.pow(1 + s, t), b0 = B;
-        B = B * (1 + rate) + (co + ce) / 12 * f;
+        B = TB.grow.npsYear(B, co + ce, rate);   // a twelfth at each month's end, grown month by month (grow-lib.js)
         ownT += co; empT += ce;
         rows.push([ageTxt(v.age + t), Math.round(co), Math.round(ce), Math.round(B - b0 - co - ce), Math.round(B)]);
       }
@@ -68,7 +67,7 @@
 
       var work = [
         ["Average return", T.pct(e, 1) + " in equity at " + v.req + "% and " + T.pct(1 - e, 1) + " in bonds at " + v.rdebt + "%", T.pct(rate, 2) + " a year"],
-        ["Contributions", "A twelfth each month" + (s ? ", rising " + T.pct(s, 1) + " a year" : "") + "; each grows from its month", ""],
+        ["Contributions", "A twelfth at the end of each month" + (s ? ", rising " + T.pct(s, 1) + " a year" : "") + "; each grows month by month from then", ""],
         ["You put in", "Over " + n + " years", Math.round(ownT)],
         emp ? ["Your employer puts in", "", Math.round(empT)] : null,
         bal ? ["Balance now", "Grows " + n + " years", bal] : null,

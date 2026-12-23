@@ -120,7 +120,7 @@
     var P = PT.parseTable(text, MAXROWS + 200), rows = P.rows, out = { records: [], errors: [], total: 0, capped: 0, fatal: "", map: {}, ignored: [] };
     var h = -1, i;
     for (i = 0; i < rows.length; i++) if (rows[i].some(function (x) { return String(x).trim() !== ""; })) { h = i; break; }
-    if (h < 0) { out.fatal = "Paste your rows to see the results."; return out; }
+    if (h < 0) { out.fatal = "Add your rows (paste them in) to see the results."; return out; }
     var hdr = rows[h], map = {}, known = 0;
     hdr.forEach(function (x, ix) {
       var f = KEY[norm(x)];

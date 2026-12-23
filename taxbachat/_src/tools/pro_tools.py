@@ -195,7 +195,7 @@ def bulk(ui):
         form=form,
         script="t/pt-bulk.js",
         layout="stack",
-        empty="Paste your rows to see the results.",
+        empty="Add your rows (paste them in) to see the results.",
         out_title="Tax year 2026-27, every row",
         example={"csv": "name,gross salary,basic,HRA received,rent,80C,80D,NPS employee,employer NPS,home loan interest,age,metro yes/no\n"
                         "Asha,1500000,600000,300000,0,0,0,0,0,0,34,yes\nBen,2000000,1000000,500000,600000,150000,25000,50000,0,200000,40,yes"},

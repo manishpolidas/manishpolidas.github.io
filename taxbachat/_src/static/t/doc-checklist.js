@@ -15,7 +15,7 @@
     calc: function (v) {
       var data = T.data() || { items: [], groups: [] };
       var list = data.items.filter(function (it) { return need(v, it); });
-      if (!list.length) return { empty: true, emptySub: "Tick at least one thing that applies to you." };
+      if (!list.length) return { empty: true, emptySub: "Choose at least one thing that applies to you." };
       var tk = ticks(), done = list.filter(function (it) { return tk[it.id]; }).length;
       var html = data.groups.map(function (g) {
         var its = list.filter(function (it) { return it.group === g; });

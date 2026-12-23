@@ -24,7 +24,7 @@
     calc: function (v) {
       var ty = EX[v.type] ? v.type : "car", kind = V.TYPES[ty];
       var on = F.filter(function (f) { return v["on_" + f.k]; });
-      if (on.length < 2) return { empty: true, emptySub: "Tick two to four kinds of vehicle to compare." };
+      if (on.length < 2) return { empty: true, emptySub: "Choose two to four kinds of vehicle to compare." };
       if (!(v.km > 0)) return { empty: true, emptySub: "Enter the kilometres you drive in a month, such as 1,000." };
       var kmYr = v.km * 12, lp = v._given.lpct ? v.lpct : 0;
       if (lp < 0 || lp > 100) return { empty: true, emptySub: "The loan is a share of the price: enter 0 to 100." };

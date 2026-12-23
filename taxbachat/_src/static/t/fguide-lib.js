@@ -157,7 +157,7 @@
     var words = F.words(v.q), q = TB.esc(String(v.q == null ? "" : v.q).trim());
     var picked = items.filter(function (it) { return yes(v, "i_" + it.k); });
     var found = words.length ? items.filter(function (it) { return picked.indexOf(it) < 0 && F.match(it, words); }) : [];
-    if (!picked.length && !words.length) return { empty: true, emptySub: "Tick the kinds of income you had, or search for one. Each shows its head, whether it’s taxed and where it goes in your return." };
+    if (!picked.length && !words.length) return { empty: true, emptySub: "Choose the kinds of income you had, or search for one. Each shows its head, whether it’s taxed and where it goes in your return." };
     if (!picked.length && !found.length) return { empty: true, emptySub: "Nothing matches “" + q + "”. Try one word, like interest, rent, shares, gift or pension." };
 
     var count = {}, html = "";
@@ -214,7 +214,7 @@
   F.list = function (v) {
     var Y = function (k) { return yes(v, k); };
     var keys = ["sal", "jobs", "rent", "home", "inv", "don", "int", "cg", "let", "biz", "fa"];
-    if (!keys.some(Y)) return { empty: true, emptySub: "Tick what applies to you this year. Everyone needs the AIS and Form 26AS; the rest of the list depends on your answers." };
+    if (!keys.some(Y)) return { empty: true, emptySub: "Choose what applies to you this year. Everyone needs the AIS and Form 26AS; the rest of the list depends on your answers." };
     var rg = v.regime || "new", oldOK = rg !== "new", biz = Y("biz"), sal = Y("sal") || Y("jobs");
     var docs = [], steps = [], hint = "";
     var d = function (k, t, w) { docs.push({ k: k, t: t, w: w }); };

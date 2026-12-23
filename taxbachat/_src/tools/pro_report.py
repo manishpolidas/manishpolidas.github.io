@@ -37,7 +37,7 @@ def tools(ui):
         scripts=("t/pro-common.js", "t/doc-parse.js", "t/sd-parse.js", "t/sd-ocr.js", "t/pro-import.js"),
         layout="stack",
         out_title="Your full professional tax plan",
-        empty="Do the steps below to build your report.",
+        empty="Start with the steps below to build your report.",
         sections=[
             ("How the eight steps fit", ui.steps([
                 ("Restructure salary", f"{ui.tool('pro-salary-restructuring', 'Step 1')} moves pay between taxable and tax-free parts and collects the inputs the other steps reuse."),

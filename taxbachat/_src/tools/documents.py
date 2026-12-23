@@ -459,7 +459,7 @@ def tools(ui):
                  "relief-for-salary-arrears", "claim-what-your-employer-missed", "check-ais-and-form-26as"],
         layout="stack",
         out_title="Your documents",
-        empty="Tick what applies to you to get your list.",
+        empty="Choose what applies to you to get your list.",
         assume="The list covers the common cases for individuals. Your own situation may need more, so ask a chartered accountant if you have business income, foreign income or a large sale.",
         data=dict(items=[dict(id=i, group=g, title=t, where=w, tip=tp, brk=(brk(b) if b else None), when=wh) for i, g, t, w, tp, b, wh in items],
                   groups=[g for g in dict.fromkeys(i[1] for i in items)],

@@ -110,7 +110,7 @@
       }), [["Extra tax", "", "", "", "", "", "", "", Math.round(extra)]]);
 
       return {
-        verdict: verdict, sub: sub.join(" "), table: table, rows: out, html: Q.next(totalGain),
+        verdict: verdict, sub: sub.join(" "), table: table, rows: out, next: Q.next(totalGain),
         hint: hint.length ? hint.join("<br>") : "", work: work, csv: csv,
         notes: ["STT (securities transaction tax) is not deducted from the gain. Short-term gains need STT on the sale; long-term gains on listed shares need it on the purchase as well, with exceptions the government has notified. Rates are for sales from 23 July 2024."],
         n: { gain: totalGain, st111a: n1.b.st111a, stSlab: n1.b.stSlab, lt112a: n1.b.lt112a, lt112: n1.b.lt112, free: free, tax: extra, with: d.t1.total, without: d.t0.total,

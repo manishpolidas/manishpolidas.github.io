@@ -30,7 +30,7 @@
       sumAll = gross;
       hints.push("<b>Only a CTC was found.</b> We assumed basic pay is half of it, employer PF and gratuity on that basic, HRA at " + (metro ? "50%" : "40%") + " of basic and the rest as special allowance. Type your real break-up to replace this.");
     }
-    if (!(gross > 0)) return { empty: true, emptySub: "Paste a payslip or offer letter, or type your basic pay and allowances." };
+    if (!(gross > 0)) return { empty: true, emptySub: "Enter your basic pay and allowances, or paste a payslip or offer letter." };
 
     var other = Math.max(0, gross - sumAll); // pay the document counted in gross that no line explains
     if (other > 1 && sumAll > 0) notes.push("Gross pay is " + M(other / m) + (m === 12 ? " a month" : " a year") + " more than the parts add up to; the difference is counted as taxable allowance.");

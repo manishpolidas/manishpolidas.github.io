@@ -44,7 +44,7 @@ def tools(ui):
         example={"cap_name": "Asha", "cap_q": "Can I switch regime this year?"},
         layout="stack",
         out_title="Your pack",
-        empty="Your pack appears here.",
+        empty="Fill in the steps above to see your pack.",
         data={"tools": names, "breaks": {b["slug"]: b["name"] for b in ui.BR}},
         sections=[
             ("How it works", ui.steps([

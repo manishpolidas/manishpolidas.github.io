@@ -173,7 +173,7 @@ def tools(ui):
                  "epfee": "3000", "epfer": "3000", "pt": "200", "tds": "6500", "net": "90300", "city": "metro", "rent": "240000", "age": "30"},
         layout="stack",
         out_title="What your pay comes to",
-        empty="Paste a payslip or offer letter, choose a file, or type the figures.",
+        empty="Choose a file, paste a payslip or offer letter, or type the figures.",
         assume="Works on one month’s pay (times 12) or a yearly break-up, for a resident with no other income. It leaves out a one-off "
                "bonus, arrears, perks and income from other sources. Tax comes from the same engine as the slab calculator.",
         data=dict(links=links),

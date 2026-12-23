@@ -294,7 +294,7 @@
     if (dp > 0) rows.push(["80D health cover: parents", dp, "Limit " + Rs(d80Lim(inp.parSenior)) + "."]);
     var hi = Math.min(num(inp.homeInt), num(L.home24b) || 200000);
     if (hi > 0) rows.push(["Section 24(b) home-loan interest", hi, "Self-occupied limit " + Rs(num(L.home24b) || 200000) + "."]);
-    if (num(inp.rent) > 0) rows.push(["HRA: rent paid a year", num(inp.rent), "Your landlord’s PAN is needed if rent is above Rs 1,00,000 a year."]);
+    if (num(inp.rent) > 0) rows.push(["HRA: rent paid a year", num(inp.rent), "Your landlord’s PAN is needed if rent is above ₹1,00,000 a year."]);
     return { rows: rows, note: regime === "old" ? "" : "These apply if you choose the old regime. Your plan has not fixed one yet." };
   }
   function hrPack(S, R) {

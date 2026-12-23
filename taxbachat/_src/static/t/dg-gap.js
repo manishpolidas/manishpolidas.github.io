@@ -29,7 +29,7 @@
 
   function calc(v) {
     var left = KEYS.filter(function (k) { return !v[k]; });
-    if (left.length) return { empty: true, emptySub: "Answer " + left.length + (left.length === 1 ? " more question" : " more questions") + " to see your score." };
+    if (left.length) return { empty: true, emptySub: "Pick an answer to " + left.length + (left.length === 1 ? " more question" : " more questions") + " to see your score." };
     var S = +v.band, basic = S * 0.5;
     var enpsN = Math.round(basic * L.enpsNew), enpsO = Math.round(basic * L.enpsOld);
     var both = function (oldOnly, shared) {

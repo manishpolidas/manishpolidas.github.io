@@ -103,7 +103,7 @@ def tools(ui):
         example={"q": "16"},
         layout="stack",
         out_title="Matching forms",
-        empty="Type a form number to see its old or new pair. The full list is below.",
+        empty="Enter a form number to see its old or new pair. The full list is below.",
         sections=[
             ("Which number do I use?", "<p>Old numbers still appear on your documents for tax year 2025-26 and earlier: your 2025-26 salary "
              "certificate is Form 16, and Form 26AS and Forms 15G and 15H apply to those years. The new numbers apply from 1 April 2026, "

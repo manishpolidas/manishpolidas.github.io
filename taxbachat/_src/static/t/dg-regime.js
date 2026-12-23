@@ -18,7 +18,7 @@
 
   function calc(v) {
     var left = KEYS.filter(function (k) { return v[k] === "" || v[k] == null; });
-    if (left.length) return { empty: true, emptySub: "Answer " + left.length + (left.length === 1 ? " more question" : " more questions") + " to see your verdict." };
+    if (left.length) return { empty: true, emptySub: "Pick an answer to " + left.length + (left.length === 1 ? " more question" : " more questions") + " to see your verdict." };
     var S = +v.band, age = +v.age, basic = S * 0.5, rentYear = (+v.rent) * 12;
     // HRA is taken as half of basic: tax-free up to the lowest of HRA, rent over 10% of basic, and 50% of basic.
     var hra = rentYear ? Math.max(0, Math.min(basic * 0.5, rentYear - basic * 0.1, basic * 0.5)) : 0;

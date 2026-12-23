@@ -41,7 +41,7 @@
       var all = Math.max(ded.length, HELD.length), dedAll = HELD.length > ded.length ? HELD : ded;
       if (ded.length > ROWCAP && !SHOWALL) ded = ded.slice(0, ROWCAP);
       if (!heads.some(function (k) { return (+ai[k] || 0) > 0; }) && !ded.length)
-        return { empty: true, emptySub: "Open your AIS or Form 26AS, or try the sample." };
+        return { empty: true, emptySub: "Choose your AIS or Form 26AS file, or try the sample." };
       var r = A.compare(p, ai, money, pct), F = r.findings, n = r.n;
       var K = ["", "low", "med", "high"], lv = {};
       ["h_sal", "h_int", "h_div", "h_rent", "h_biz", "sale", "tds", "tcs", "hv", "forex", "below", "refund", "vda"].forEach(function (k) { lv["l_" + k] = 0; });
@@ -97,7 +97,8 @@
         rows: [["Income in the AIS (salary, interest, dividends, rent, fees)", aisInc], ["Income you plan to report (same heads)", planInc],
           ["TDS and TCS in the statement", tdsNet], ["Tax on your plan", t0.total], ["Tax if the AIS income is added", t1.total], ["Extra tax from the gaps", extra]],
         table: { head: ["Head", "You plan", "AIS or 26AS", "AIS is higher by"], rows: rowsT },
-        html: "<h3 class=\"small\">Mismatches, most serious first</h3>" + fh + dh + nx,
+        html: "<h3 class=\"small\">Mismatches, most serious first</h3>" + fh + dh,
+        next: nx,
         notes: ["The tax figures use the same tax engine as the rest of the site, on salary, interest, dividends, rent (after 30%) and fees, in the " + (v.regime === "old" ? "old" : "new") +
           " regime. They leave out capital gains and, in the new regime, deductions.",
           "A reading of a PDF can miss or misread a line. Check each figure against your file, and change any that is wrong in step 3."],

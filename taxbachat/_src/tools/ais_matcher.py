@@ -130,7 +130,7 @@ def tools(ui):
         related=["check-ais-and-form-26as", "reply-to-a-mismatch-notice", "claim-a-tds-refund", "rectification-request"],
         layout="stack",
         out_title="Your mismatches",
-        empty="Open your AIS or Form 26AS, or try the sample, to see the match.",
+        empty="Choose your AIS or Form 26AS file, or try the sample, to see the match.",
         css=CSS,
         sections=[
             ("How it works", ui.steps([

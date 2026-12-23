@@ -1442,6 +1442,19 @@ GUIDE_RELATED["agricultural-extension-project"] = [
 GUIDE_NEXT["agricultural-extension-project"] = (
     "co-operative-society-deduction/", "A farmers' co-operative? How a society deducts its farm, dairy and marketing profit")
 # ---- END round-61 farmer-producer
+# ---- BEGIN round-62 breaks (rent arrears, short-stay foreign employees, family pension on a death in operational
+# duties: no calculator works out any of them, so a Related tools line under the lede)
+GUIDE_CALC_SKIP.update({
+    "arrears-and-unrealised-rent": "rental: the calculators work out a year's rent, not arrears recovered later",
+    "short-stay-foreign-employees": "nri: a days count and conditions, nothing to work out",
+    "family-pension-for-armed-forces-killed-on-duty": "exempt: nothing to work out",
+})
+GUIDE_RELATED.update({
+    "arrears-and-unrealised-rent": ["rental-income-tax-calculator", "multiple-properties-tax-calculator", "income-heads-finder"],
+    "short-stay-foreign-employees": ["residential-status-calculator", "india-days-tracker", "dtaa-benefit-checker"],
+    "family-pension-for-armed-forces-killed-on-duty": ["family-pension-tax-calculator", "income-heads-finder", "which-itr-form"],
+})
+# ---- END round-62 breaks
 
 
 def guide_calc(b):

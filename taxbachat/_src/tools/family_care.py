@@ -305,7 +305,7 @@ def _fpen(ui):
         example={"kind": "fam", "fp": "360000", "oth": "200000", "age": "62"},
         assume="Assumes you are a resident. Your own pension, commuted from an employer, is salary; family pension is not.",
         related=["family-pension-deduction", "commuted-pension", "gallantry-and-disability-pensions", "standard-deduction",
-                 "relief-for-salary-arrears", "higher-basic-exemption-for-seniors"],
+                 "relief-for-salary-arrears", "higher-basic-exemption-for-seniors", "family-pension-for-armed-forces-killed-on-duty"],
         sections=[
             ("How it works", ui.steps([
                 ("Other sources, not salary", "A family pension goes under income from other sources. The standard deduction does not apply to it."),

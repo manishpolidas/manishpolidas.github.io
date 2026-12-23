@@ -307,16 +307,24 @@ B = [
         upto=0, basis="",
         dl="", who=["landlord"],
         old="25A", new="23", src="efile",
-        refs=[("Income-tax Act, 2025, sections 21 and 23 (Gazette of India, 21 August 2025)",
+        # round-62 breaks: section 23 checked in the Gazette text (page 48): "(1) The amount of arrears of rent received
+        # by an assessee from a tenant, or the unrealised rent realised subsequently from a tenant, shall be deemed to
+        # be the income from house property in respect of the tax year in which such rent is received or realised.
+        # (2) ... whether the assessee is the owner of the property or not in that tax year. (3) A sum equal to 30% of
+        # the arrears of rent or the unrealised rent referred to in sub-section (1) shall be allowed as deduction."
+        # Section 202(2) (page 227) does not list section 23, so it holds in the new regime too.
+        refs=[("Income-tax Act, 2025: sections 21 and 23, annual value and arrears or unrealised rent received later (Gazette pages 47 to 48)",
                "https://egazette.gov.in/WriteReadData/2025/265620.pdf")],
-        checked="2026-12-08",
+        checked="2026-12-23",
         steps=[
             ("Leave unpaid rent out of the year", "Rent a tenant never paid, and that you tried to recover, isn't counted in that year's rent."),
-            ("Tax it when it comes in", "When arrears or old unpaid rent is recovered, report it that year."),
-            ("Take a flat 30% off", "On the amount recovered, with no bills."),
+            ("Tax it when it comes in", "When arrears or old unpaid rent is recovered, report it under house property in the year you get it, not the year it was due (section 23(1))."),
+            ("Take a flat 30% off", "On the amount recovered, with no bills (section 23(3))."),
         ],
-        need=["Records of rent due and rent received"],
-        watch=["It is taxed even if you have sold the home by then."],
+        need=["Records of rent due and rent received", "Proof of what the tenant paid late, and when"],
+        watch=["It is taxed even if you have sold the home by then (section 23(2)).",
+               "The flat 30% is the only deduction: interest and municipal tax don't come off the amount recovered.",
+               "It works the same way in both regimes."],
     ),
     dict(
         slug="co-own-a-rental",

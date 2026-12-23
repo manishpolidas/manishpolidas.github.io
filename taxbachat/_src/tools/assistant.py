@@ -1621,6 +1621,40 @@ Q("home-sale-cash", "invest", "How much money will I actually get when I sell my
   kw="sell house flat home net proceeds cash in hand loan closure brokerage tds 194ia tax on sale set aside reinvest", s=["itd"])
 # ---- END round-61 home-sale
 
+# ---- BEGIN round-62 breaks (rent arrears after a sale, section 23; short-stay foreign employees, Schedule IV serials 3
+# and 4; family pension on a death in operational duties, Schedule III serial 16 and rule 281)
+Q("rent-arrears-later", "invest", "My old tenant paid rent arrears after I sold the flat. Is it taxed?",
+  "Yes, in the year you get it, even though you no longer own the flat. Arrears of rent, or unpaid rent you recover later, are "
+  "house property income of the year received, and a flat 30% of the amount comes off, with no bills (section 23 (old 25A) of the "
+  "2025 Act). It works the same in both regimes.",
+  br=["arrears-and-unrealised-rent"], tl=["rental-income-tax-calculator", "multiple-properties-tax-calculator"],
+  alt=["rent arrears after selling house", "unpaid rent recovered after sale", "tenant paid old rent after i sold the house",
+       "unrealised rent realised later", "section 25a", "25a arrears of rent", "back rent received after sale of property",
+       "purana kiraya mila tax"],
+  kw="arrears unrealised unpaid rent recovered later sold 25a 23 back rent old tenant", s=["itd"])
+Q("short-stay-foreign", "nri", "I am a foreign national working in India for a few weeks for my foreign employer. Is my pay taxed in India?",
+  "Not if the conditions hold. Pay for work done during your stay is tax-free if you aren’t an Indian citizen, your employer is a "
+  "foreign enterprise with no trade or business in India, your days in India add up to 90 or fewer in the tax year (1 April to "
+  "31 March), and your pay isn’t claimed against income your employer is taxed on in India (Schedule IV, serial 3 (old "
+  "10(6)(vi))). Miss one and you lose the exemption: the pay for the India work is taxed, though a tax treaty may still help. Foreign-ship crew who "
+  "aren’t citizens have a similar 90-day rule.",
+  br=["short-stay-foreign-employees", "seafarer-residency-rule"], tl=["residential-status-calculator", "india-days-tracker", "dtaa-benefit-checker"],
+  alt=["foreign national business trip india tax", "expat short stay india tax", "foreign employee 90 days india",
+       "10(6)(vi)", "short stay exemption foreign citizen", "foreigner working in india less than 90 days",
+       "foreign company employee visiting india tax", "foreign ship crew salary tax india"],
+  kw="foreign national foreigner expat citizen short stay visit 90 days ninety foreign employer enterprise 10(6)", s=["itd"])
+Q("armed-forces-family-pension", "misc", "Is the family pension of a soldier killed on duty taxable?",
+  "No. The family pension paid to the widow, children or nominated heirs of a member of the armed forces or paramilitary forces "
+  "who died on operational duty is fully tax-free in both regimes (Schedule III, serial 16 (old 10(19))). Rule 281 lists the "
+  "circumstances, such as enemy action, border skirmishes, terrorist attacks, mine clearing, peacekeeping abroad and rescue in "
+  "natural calamities, and the head of the department or service headquarters certifies the death.",
+  br=["family-pension-for-armed-forces-killed-on-duty", "gallantry-and-disability-pensions", "family-pension-deduction"],
+  tl=["family-pension-tax-calculator"],
+  alt=["martyr family pension tax", "shaheed family pension tax", "army widow pension taxable", "soldier killed in action family pension",
+       "10(19) family pension", "operational duty death pension tax", "paramilitary widow pension tax free", "jawan family pension tax"],
+  kw="armed forces army navy air force paramilitary soldier jawan martyr shaheed widow family pension operational duty killed 10(19)", s=["itd"])
+# ---- END round-62 breaks
+
 # ---- BEGIN round-62 next-links-audit: "deadlines/" is not a page (only deadlines/<date>/ are), so Ask's "Every deadline"
 # link went to a 404. Send it to the tax calendar, which lists every deadline (tests/next_links_audit.py checks).
 for _q in _QA:

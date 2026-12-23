@@ -4,7 +4,7 @@
   var T = TB.T, P = TB.prop, M = P.M;
   var CAP54 = 1e8, CAP54EC = 5e6, TWO = 2e7;
 
-  TB.tool({
+  P.add("capital-gains-exemption-calculator", {
     calc: function (v) {
       var G = v.gain || 0;
       if (G <= 0) return { empty: true, emptySub: "Enter your long-term capital gain to plan how to save the tax on it." };

@@ -173,5 +173,5 @@
   };
   var calc0 = cfg.calc;
   cfg.calc = function (v) { return addCsv(calc0(v)); };
-  TB.tool(cfg);
+  P.add("property-capital-gains-calculator", cfg);
 })();

@@ -9,6 +9,8 @@
    TB.prop.day(iso)             "5 March 2026"
    TB.prop.extra(base, add)     the extra tax a gain causes: compute() with it, less compute() without it
    TB.prop.income(v)            the inputs every one of these pages shares, as a TB.tax.compute argument
+   TB.prop.add(slug, cfg)       register a calculator as TB.calc[slug]; wire the form only on its own page, so another
+                                page (home-sale-net-proceeds-calculator) can load the script and call the same sums
 
    The Cost Inflation Index comes from cii.js (TB.CII), which pages load before this. Tax itself comes from
    TB.tax.compute. */
@@ -44,6 +46,12 @@
     for (k in add) { if (k === "other") b.other = pos(base.other) + pos(add.other); else b[k] = pos(add[k]); }
     var without = TB.tax.compute(a), withIt = TB.tax.compute(b);
     return { without: without, withIt: withIt, tax: withIt.total - without.total };
+  };
+
+  P.add = function (slug, cfg) {
+    TB.calc[slug] = cfg.calc;
+    var f = document.getElementById("tf");
+    if (f && f.getAttribute("data-tool") === slug) TB.tool(cfg);
   };
 
   P.link = function (slug, text) { return '<a href="/taxbachat/' + slug + '/">' + text + "</a>"; };

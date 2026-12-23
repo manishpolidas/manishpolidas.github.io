@@ -1637,6 +1637,13 @@ Q("fd-rd-maturity-tax", "invest", "How much will my FD or RD give at maturity, a
   s=["efile"])
 # ---- END round-62 fd-rd
 
+# ---- BEGIN round-62 next-links-audit: "deadlines/" is not a page (only deadlines/<date>/ are), so Ask's "Every deadline"
+# link went to a 404. Send it to the tax calendar, which lists every deadline (tests/next_links_audit.py checks).
+for _q in _QA:
+    _q["pg"] = list(dict.fromkeys("calendar/" if p == "deadlines/" else p for p in _q["pg"]))
+PAGES.pop("deadlines/", None)
+# ---- END round-62 next-links-audit
+
 
 def _curly(x):
     if isinstance(x, str):

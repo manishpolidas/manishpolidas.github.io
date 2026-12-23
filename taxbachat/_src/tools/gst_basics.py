@@ -195,7 +195,7 @@ def tools(ui):
     )
     m = dict(
         slug="gst-composition-calculator", group="business", order=12,
-        next=[("gst-registration-checker", "Do you need GST registration?"), ("presumptive-tax-calculator", "Income tax on your turnover")],
+        next=[("gst-registration-checker", "Do you need GST registration?"), ("presumptive-tax-calculator", "Presumptive income tax on your turnover")],
         name="GST composition scheme calculator",
         blurb="Can you use the composition scheme, and does it cost less than regular GST for your sales and purchases?",
         keywords=["composition", "cmp-08", "gstr-4", "1.5 crore", "bill of supply", "restaurant 5%", "6% services"],

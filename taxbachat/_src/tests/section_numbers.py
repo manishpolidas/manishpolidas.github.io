@@ -66,13 +66,13 @@ EXTRA = {
     "10(12C)": ["Sch. II"],         # Agniveer Corpus Fund, Schedule II, p. 501
     "10(13A)": ["Sch. III"],        # house rent allowance (Rule 279)
     "10(14)": ["Sch. III"],         # special allowances (Rule 280)
-    "10(15)": ["Sch. II", "Sch. IV"],  # exempt interest (the NRE and FCNR break puts 10(15)(iv)(fa) in Schedule IV)
+    "10(15)": ["Sch. II", "Sch. IV"],  # exempt interest; 10(15)(iv)(fa) (FCNR(B)) is Schedule IV, Sl. No. 14, p. 519
     "10(18)": ["Sch. III"],         # gallantry awards and pensions
     "10(19)": ["Sch. III"],         # family pension of armed forces killed on duty (Rule 281)
     "10(6)": ["Sch. IV"],           # short-stay foreign employees, Schedule IV (Table: Sl. No. 3)
     "10(30)": ["Sch. III"],
     "10(31)": ["Sch. III"],
-    "10(4)": ["Sch. IV"],           # NRE and FCNR interest, Schedule IV
+    "10(4)": ["Sch. IV"],           # NRE account interest, Schedule IV (Table: Sl. No. 1), p. 516
     "10(43)": ["Sch. III"],         # reverse mortgage
     # House property, capital gains, special rates
     "24(b)": ["22"],        # 22, "Deductions from income from house property", p. 47

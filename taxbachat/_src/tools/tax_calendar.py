@@ -366,6 +366,41 @@ def pages(ui):
 
 
 # ---------------------------------------------------------------- tax by year
+def _year_table(ui):
+    """The year-by-year table and the old-regime line, from static/tax.js (taxjs.years(), TB.tax.L), so a Budget that
+    adds a year or moves a slab changes the page with it (tests/page_figures.py checks the result)."""
+    import taxjs
+    from taxjs import F, rupees
+    d = taxjs.years()
+    ys = sorted(d["years"])[-4:]
+
+    def band(slabs):
+        out = []
+        for lo, hi, r in slabs:
+            pct = f"{r * 100:g}%"
+            if hi is None:
+                out.append(f"{pct} above")
+            elif r == 0 and lo == 0:
+                out.append(f"Nil to {rupees(hi)}")
+            else:
+                out.append(f"{pct} to {rupees(hi)}")
+        return "; ".join(out)
+
+    rows, prev = [], None
+    for i, y in enumerate(ys):
+        Y = d["years"][y]
+        sl = f"Same as {prev}" if prev and d["years"][prev]["slabs"] == Y["slabs"] else band(Y["slabs"])
+        rb = f"{rupees(Y['rebate']['upto'])}{' taxable income' if i == 0 else ''}, rebate up to {rupees(Y['rebate']['max'])}"
+        rows.append([y, sl, rupees(Y["std"]), rb])
+        prev = y
+    table = ui.table(["Tax year", "New regime slabs", "Standard deduction", "Rebate (nil tax up to)"], rows)
+    o, L = d["old"], F.L
+    old = (f"<p>The old regime has not changed in these years: {rupees(L['stdOld'])} standard deduction, "
+           f"{rupees(o['0'][0][1])} basic exemption ({rupees(o['60'][0][1])} from 60, {rupees(o['80'][0][1])} from 80) and a rebate of "
+           f"up to {rupees(L['rebateOldMax'])} up to {rupees(L['rebateOld'])}.</p>")
+    return table, old
+
+
 def tools(ui):
     fld, seg = ui.fld, ui.seg
     form = (ui.fs("Your income",
@@ -373,12 +408,7 @@ def tools(ui):
                   + fld("other", "Other income", "Interest, rent after the 30% cut, business profit: taxed at slab rates", "0")
                   + fld("ded", "Deductions in the old regime", "80C, 80D, home-loan interest and the rest, added up. They do not count in the new regime.", "0")
                   + fld("age", "Your age on 31 March", "Over 60 or 80 changes the old regime only", "30", p="age")))
-    slabs = ui.table(
-        ["Tax year", "New regime slabs", "Standard deduction", "Rebate (nil tax up to)"],
-        [["2023-24", "Nil to ₹3 lakh; 5% to ₹6 lakh; 10% to ₹9 lakh; 15% to ₹12 lakh; 20% to ₹15 lakh; 30% above", "₹50,000", "₹7 lakh taxable income, rebate up to ₹25,000"],
-         ["2024-25", "Nil to ₹3 lakh; 5% to ₹7 lakh; 10% to ₹10 lakh; 15% to ₹12 lakh; 20% to ₹15 lakh; 30% above", "₹75,000", "₹7 lakh, rebate up to ₹25,000"],
-         ["2025-26", "Nil to ₹4 lakh; 5% steps every ₹4 lakh: 5%, 10%, 15%, 20%, 25%; 30% above ₹24 lakh", "₹75,000", "₹12 lakh, rebate up to ₹60,000"],
-         ["2026-27", "Same as 2025-26", "₹75,000", "₹12 lakh, rebate up to ₹60,000"]])
+    slabs, old_line = _year_table(ui)
     return [dict(
         slug="tax-by-year-comparison", group="tax", order=70,
         name="Tax by year comparison",
@@ -392,8 +422,7 @@ def tools(ui):
         example={"salary": "1500000", "age": "30"},
         related=["rebate-87a-new-regime", "standard-deduction", "choose-the-cheaper-regime", "marginal-relief-12-lakh"],
         sections=[
-            ("What changed each year, in the new regime", slabs + "<p>The old regime has not changed in these years: ₹50,000 standard deduction, "
-             "₹2.5 lakh basic exemption (₹3 lakh from 60, ₹5 lakh from 80) and a rebate of up to ₹12,500 up to ₹5 lakh.</p>"),
+            ("What changed each year, in the new regime", slabs + old_line),
             ("How this works", ui.bullets([
                 "It uses the same tax engine as the other calculators, with each year’s slabs, standard deduction and rebate.",
                 "Surcharge and the 4% cess are included; marginal relief near the rebate limit is included.",

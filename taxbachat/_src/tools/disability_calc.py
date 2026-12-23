@@ -70,7 +70,8 @@ def _calc(ui):
                 ("Your own disability (80U, section 154)", "Resident, with a disability certified at 40% or more: a flat ₹75,000, "
                  "or ₹1.25 lakh at 80% or more. No bills are needed."),
                 ("A dependant's disability (80DD, section 127)", "For a spouse, child, parent, brother or sister with a disability "
-                 "certified at 40% or more: a flat ₹75,000, or ₹1.25 lakh at 80% or more, however much you spend. It is not allowed "
+                 "certified at 40% or more, when you spend on their care: up to ₹75,000, or ₹1.25 lakh at 80% or more. We count the full "
+                 "amount, as under the old 80DD; see Things to check. It is not allowed "
                  "if the dependant claims 80U for their own disability."),
                 ("Serious disease treatment (80DDB, section 128)", "What you spend, up to ₹40,000, or ₹1 lakh for a patient 60 or "
                  "older, after taking off anything an insurer or employer reimbursed. Only the listed diseases count."),
@@ -86,6 +87,10 @@ def _calc(ui):
                 "Old regime only. Compare it with the new one in the " + ui.tool("old-vs-new", "old vs new regime calculator") + ".",
                 "You cannot claim 80DD for a dependant who claims 80U for their own disability.",
                 "Renew a certificate when it expires to go on claiming.",
+                "80DD: section 127(1) of the 2025 Act says a deduction “up to ₹75,000” (₹1.25 lakh for severe disability), "
+                "where the old 80DD gave a flat sum. It doesn't say the deduction is limited to what you spent, as section "
+                "128 does for 80DDB, and we haven't found official guidance: until it is confirmed, keep the bills and the "
+                "insurer's receipts.",
                 "Not stated in the guides, so check before relying on it: whether one person can bring both 80DD and 80DDB, whether a "
                 "HUF can claim, and the exact test for who counts as dependent. This calculator allows both for one person and leaves HUFs out.",
                 "Medical cover is a separate matter: see the " + ui.tool("health-insurance-80d-calculator", "health insurance 80D calculator")
@@ -93,7 +98,7 @@ def _calc(ui):
                 + ui.tool("deduction-checker", "deduction checker") + ".",
             ])),
             ("Questions", ui.faq([
-                ("Do I need bills for a disability deduction?", "No. 80U and 80DD are flat amounts, however much you spend. Only the serious disease deduction works from bills."),
+                ("Do I need bills for a disability deduction?", "Not for 80U, a flat amount. 80DD is for what you spend on a dependant's care, and the 2025 Act now says “up to ₹75,000”: keep the bills. The serious disease deduction works from bills."),
                 ("What about the new regime?", "It gives none of these three deductions. If you have a disability, you still get a larger tax-free transport allowance in both regimes."),
             ])),
         ],

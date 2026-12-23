@@ -25,13 +25,14 @@
 //   - missing-tax-benefits has no "other income" field, no 80DDB reimbursement and one severity for 80U and 80DD together;
 //     its cases leave those out. It reports the old-regime tax with what you entered (n.oldNow), not each deduction,
 //     except 80GG, 80G and 80TTA/TTB.
-//   - tax-saving-plan uses your own age for the 80DDB limit (it has no patient's age), so it gets no senior-patient case;
-//     its 80EEA row is the interest above ₹2 lakh, entered as its own row.
+//   - tax-saving-plan's 80EEA row is the interest above ₹2 lakh, entered as its own row. Its 80DDB limit goes by the
+//     patient's age ("80DDB treatment is for": you, someone under 60, someone 60 or older); it has no insurance field.
 //   - deposit-interest-tax-calculator does not cover non-residents (it sends them to the NRE/NRO calculator).
-//   - Section 127(1) (80DD) reads "a deduction up to ₹ 75000" where the 1961 Act gave a flat sum; every page and the
-//     break treat it as flat. Whether it is now capped at what was spent is a reading of the Act, not checked here.
+//   - Section 127(1) (80DD) reads "a deduction up to ₹ 75000" where the 1961 Act gave a flat sum (154(1), 80U, still
+//     reads "a deduction of ₹ 75000"). 127 doesn't say "whichever is less" of what was spent, as 128(1) does, so the
+//     pages count the full amount and hedge it (VERIFY.md). Not checked here.
 //   - Finance Act 2026, section 48, adds cotton seed and cattle feed to section 149(2)(b) (80P); the co-operative break
-//     names milk, oilseeds, fruit and vegetables. Words, not figures: not checked here.
+//     names them. Words, not figures: not checked here.
 // Known disagreements are reported as SKIP with a FIXME and don't fail the run (pattern of tests/regime_crosscheck.js);
 // once fixed, the test says so and the FIXME entry should be removed.
 //   node taxbachat/_src/tests/deduction2_crosscheck.js [-v]      (build first)
@@ -41,28 +42,9 @@ const serve = require("./serve");
 const TODAY = new Date("2026-12-18T12:00:00+05:30");   // tax year 2026-27, whatever the real clock or TB_TODAY says
 
 // Known bugs: check key -> note. The check still runs; a pass prints "FIXED?" so the entry can go.
-const G3 = "FIXME (found 23 Dec 2026): tax-saving-plan takes the 100% relief-fund gift off adjusted gross total income before the 10% limit (adv-core.js planTax: ded includes the g100 rows). Section 133(7)(a) (Gazette p. 170) takes off deductions under other provisions of the Chapter, and 133(1)(a) is this section, so the limit is 10% of ₹14,50,000 = ₹1,45,000: ₹72,500 + ₹1,00,000 = ₹1,72,500. The plan says ₹1,67,500 (10% of ₹13,50,000), ₹1,560 more tax. donation-deduction-calculator agrees with the Act";
-const G4 = "FIXME (found 23 Dec 2026): the political-party gift (80GGC, section 137) is not taken off adjusted gross total income before the 80G 10% limit. Section 133(7)(a) (p. 170) takes off deductions under other provisions of the Chapter, so the limit is 10% of ₹14,50,000 − ₹1,00,000 = ₹1,35,000: ₹67,500 + ₹1,00,000 = ₹1,67,500. deduction-checker (agti = ati − gg, ggc left in) and missing-tax-benefits (don100, one field for relief funds and parties, never taken off) say ₹1,72,500, ₹1,560 less tax. donation-deduction-calculator and tax-saving-plan agree with the Act";
-const N1 = "FIXME (found 23 Dec 2026): a non-resident gets 80U and 80DDB. Section 154(1) (Gazette p. 185) is for “an individual, being resident in India”, 128(1) (p. 164) for “an assessee who is resident in India” (127(1), 80DD, too). The page counts ₹1,25,000 + ₹40,000 = ₹1,65,000 (old-regime tax ₹2,05,920 instead of ₹2,57,400 on ₹15 lakh). adv-core.js gates only 80TTB on residence; disability-deduction-calculator gives ₹0, as the Act";
-const ASK = "FIXME (found 23 Dec 2026): Ask reads “education loan interest” as home-loan interest: the homeint role in ask-core.js ROLES matches “loan interest” before eduint is tried, so the interest is labelled home-loan interest and capped at ₹2,00,000 (TB.tax.L.home24b). 80E (section 129) has no cap. “education loan 3 lakh”, without the word interest, is read right";
-const FIXME = {
-  "counted|G3 charity ₹3,00,000 + PM CARES ₹1,00,000|tax-saving-plan/": G3,
-  "old-regime tax|G3 charity ₹3,00,000 + PM CARES ₹1,00,000|tax-saving-plan/": G3,
-  "g80|G4 charity ₹3,00,000 + political party ₹1,00,000|deduction-checker/": G4,
-  "old-regime tax|G4 charity ₹3,00,000 + political party ₹1,00,000|deduction-checker/": G4,
-  "g80|G4 charity ₹3,00,000 + political party ₹1,00,000|missing-tax-benefits/": G4,
-  "old-regime tax|G4 charity ₹3,00,000 + political party ₹1,00,000|missing-tax-benefits/": G4,
-  "u80|N1 non-resident: own disability 85% and 80DDB ₹60,000|deduction-checker/": N1,
-  "ddb|N1 non-resident: own disability 85% and 80DDB ₹60,000|deduction-checker/": N1,
-  "old-regime tax|N1 non-resident: own disability 85% and 80DDB ₹60,000|deduction-checker/": N1,
-  "old-regime tax|N1 non-resident: own disability 85% and 80DDB ₹60,000|missing-tax-benefits/": N1,
-  "old-regime tax|N1 non-resident: own disability 85% and 80DDB ₹60,000|tax-saving-plan/": N1,
-  "counted|N1 non-resident: own disability 85% and 80DDB ₹60,000|tax-saving-plan/": N1,
-  "ask names it|salary 15 lakh education loan interest 1.2 lakh old regime tax": ASK,
-  "ask names it|education loan interest 3 lakh salary 25 lakh tax": ASK,
-  "ask reads|education loan interest 3 lakh salary 25 lakh tax": ASK,
-  "ask old regime|education loan interest 3 lakh salary 25 lakh tax|deduction-checker/": ASK
-};
+// (Round 61 fixed the four found on 23 Dec 2026: 80G relief funds and party gifts in adjusted gross total income,
+// 80U/80DD/80DDB for non-residents, and Ask's "education loan interest".)
+const FIXME = {};
 
 // The Act's figures for the deductions that TB.tax.L does not hold. Income-tax Act, 2025 (Gazette of India
 // Extraordinary, Part II Section 1, No. 30 of 2025); page = the Gazette page the section starts on.
@@ -102,7 +84,7 @@ const A = {
     const v = TB.T.read(document.getElementById("tf"));
     const dis = c.u80 && c.dd80 ? "both" : c.u80 ? "self" : c.dd80 ? "dep" : "none";
     const o = { salary: c.S, age: c.age, live: c.nr ? "nr" : "res", basic: Math.round(c.S / 2), hra: 0, rent: c.rent || 0, epf: 0, enps: 0,
-      home: c.home || 0, eea: !!c.eea, edu: c.edu || 0, ev: c.ev || 0, evok: !!c.evok, don: c.g50 || 0, don100: (c.g100 || 0) + (c.ggc || 0),
+      home: c.home || 0, eea: !!c.eea, edu: c.edu || 0, ev: c.ev || 0, evok: !!c.evok, don: c.g50 || 0, don100: c.g100 || 0, ggc: c.ggc || 0,
       dis, sev: c.u80 === "80" || c.dd80 === "80" ? "80" : "40", ill: c.ddb || 0, illsr: !!c.ddbsr, sav: c.sav || 0, fd: c.fd || 0, regime: "old" };
     Object.assign(v, o); for (const k in o) v._given[k] = true;
     const r = TB.calc["missing-tax-benefits"](v);
@@ -113,7 +95,8 @@ const A = {
   "tax-saving-plan/": (c) => {
     const v = TB.T.read(document.getElementById("tf"));
     Object.keys(v).filter((k) => /^(b|amt|paid)_\d+$/.test(k)).forEach((k) => delete v[k]);
-    const o = { salary: c.S, other: c.O || 0, age: c.age, regime: "old", res: c.nr ? "nr" : "res", basic: Math.round(c.S / 2), par: "none" };
+    const o = { salary: c.S, other: c.O || 0, age: c.age, regime: "old", res: c.nr ? "nr" : "res", basic: Math.round(c.S / 2), par: "none",
+      ddbpt: c.ddbsr ? "60" : c.ddbsr === false ? "u60" : "self" };   // the patient's age; unset: yours
     c.plan.forEach((x, i) => { o["b_" + (i + 1)] = x[0]; o["amt_" + (i + 1)] = x[1]; o["paid_" + (i + 1)] = 0; });
     Object.assign(v, o); for (const k in o) v._given[k] = true;
     const r = TB.calc["tax-saving-plan"](v);
@@ -211,6 +194,8 @@ function cases(L) {
       plan: [["relief-funds-80g", 100000], ["donations-80g", 300000]] },
     { id: "G4 charity ₹3,00,000 + political party ₹1,00,000", ...base, g50: 300000, ggc: 100000, fam: "g80", pages: [...all, "donation-deduction-calculator/"],
       plan: [["political-donations-80ggc", 100000], ["donations-80g", 300000]] },
+    { id: "G6 charity ₹3,00,000 + PM CARES ₹50,000 + party ₹50,000", ...base, g50: 300000, g100: 50000, ggc: 50000, fam: "g80",
+      pages: [...all, "donation-deduction-calculator/"], plan: [["donations-80g", 300000], ["relief-funds-80g", 50000], ["political-donations-80ggc", 50000]] },
     { id: "G5 charity ₹10,000 in cash", ...base, g50: 10000, cash: true, fam: "g80", want: 0, pages: ["donation-deduction-calculator/"] },
     // 80U, 80DD, 80DDB
     { id: "U1 own disability 45%", ...base, u80: "40", fam: "dis", pages: [...all, "disability-deduction-calculator/"], plan: [["own-disability-80u", ACT["80U"].flat]] },
@@ -221,7 +206,12 @@ function cases(L) {
     { id: "B1 80DDB ₹60,000, patient under 60", ...base, ddb: 60000, fam: "dis", pages: [...all, "disability-deduction-calculator/"], plan: [["specified-diseases-80ddb", 60000]] },
     { id: "B2 80DDB ₹1,50,000 less ₹20,000 insurance, patient 65", ...base, ddb: 150000, ddbins: 20000, ddbsr: true, fam: "dis",
       pages: ["deduction-checker/", "disability-deduction-calculator/"] },
-    { id: "B3 80DDB ₹1,50,000, patient 65", ...base, ddb: 150000, ddbsr: true, fam: "dis", pages: ["deduction-checker/", "missing-tax-benefits/", "disability-deduction-calculator/"] },
+    { id: "B3 80DDB ₹1,50,000, patient 65", ...base, ddb: 150000, ddbsr: true, fam: "dis", pages: [...all, "disability-deduction-calculator/"],
+      plan: [["specified-diseases-80ddb", 150000]] },
+    { id: "B4 80DDB ₹1,50,000, you 65, patient under 60", ...base, age: 65, ddb: 150000, ddbsr: false, fam: "dis",
+      pages: [...all, "disability-deduction-calculator/"], plan: [["specified-diseases-80ddb", 150000]] },
+    { id: "N2 non-resident: dependant's disability 45% and 80DDB ₹30,000, patient 65", ...base, nr: true, dd80: "40", ddb: 30000, ddbsr: true, fam: "dis",
+      pages: [...all, "disability-deduction-calculator/"], plan: [["disabled-dependant-80dd", ACT["80DD"].flat], ["specified-diseases-80ddb", 30000]] },
     { id: "N1 non-resident: own disability 85% and 80DDB ₹60,000", ...base, nr: true, u80: "80", ddb: 60000, fam: "dis",
       pages: [...all, "disability-deduction-calculator/"], plan: [["own-disability-80u", ACT["80U"].severe], ["specified-diseases-80ddb", 60000]] },
     // 80TTA, 80TTB (interest is income too: added to O for the tax)

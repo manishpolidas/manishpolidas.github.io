@@ -642,13 +642,13 @@ B = [
         short="Co-operative societies (80P)",
         line="A co-operative society, not its members, deducts all its profit from credit to members, a cottage industry, marketing members' crops, fishing or supplying members' milk, plus interest from other co-operatives and godown rent.",
         meta="For co-operative societies, not individuals: all profit from credit to members, marketing members' crops, fishing or dairy, and godown rent, is deducted.",
-        lede="Under section 80P (now section 149), a registered co-operative society deducts the whole profit of credit to its members, a cottage industry, marketing its members' crops, fishing and other listed activities, and a primary dairy or produce society deducts the whole profit of supplying its members' milk, oilseeds, fruit or vegetables. Profit from other activities comes off up to ₹1 lakh for a consumers' society or ₹50,000 for others. It is for the society's own return, not for individuals or members.",
+        lede="Under section 80P (now section 149), a registered co-operative society deducts the whole profit of credit to its members, a cottage industry, marketing its members' crops, fishing and other listed activities, and a primary dairy or produce society deducts the whole profit of supplying its members' milk, oilseeds, cotton seed, cattle feed, fruit or vegetables (cotton seed and cattle feed added by the Finance Act, 2026, from tax year 2026-27). Profit from other activities comes off up to ₹1 lakh for a consumers' society or ₹50,000 for others. It is for the society's own return, not for individuals or members.",
         topic="biz", kind="Deduction", by="C", regime="old",
         upto=0, basis="",
         dl="", who=["biz"],
         old="80P", new="149", src="itd",
         steps=[
-            ("Check the society and the activity", "It must be a co-operative society registered under a co-operative law. Credit to members, a cottage industry, marketing members' crops, buying seeds, implements or livestock for members, processing their produce without power, collective labour and fishing get the whole profit, and so does a primary society supplying members' milk, oilseeds, fruit or vegetables to a federal society, the government or a public body."),
+            ("Check the society and the activity", "It must be a co-operative society registered under a co-operative law. Credit to members, a cottage industry, marketing members' crops, buying seeds, implements or livestock for members, processing their produce without power, collective labour and fishing get the whole profit, and so does a primary society supplying members' milk, oilseeds, cotton seed, cattle feed, fruit or vegetables to a federal society, the government or a public body."),
             ("Cap the other activities", "Profit from any other activity comes off up to ₹1,00,000 for a consumers' co-operative society and ₹50,000 for any other."),
             ("Add investment and godown income", "Interest and dividends from investments in other co-operative societies, and rent from letting godowns or warehouses to store, process or market commodities, come off in full. A society with gross total income up to ₹20,000, other than a housing, urban consumers', transport or powered-manufacturing society, also deducts interest on securities and house property income."),
             ("Work it after other profit deductions", "If the society also gets the infrastructure deduction of section 138 (old 80-IA), this one is worked on the profit left after it, and the same profit can't be deducted twice."),
@@ -662,8 +662,9 @@ B = [
         ],
         refs=[
             ("Income-tax Act, 2025: sections 149 and 150; section 122(4) and (5), no double deduction and a return by the due date; sections 203 and 204, the optional rates without it", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
+            ("Finance Act, 2026 (Gazette of India, 30 March 2026), section 48: “cotton seed, cattle feed” added to section 149(2)(b), and section 149(2)(d) and (6) substituted and inserted, from 1 April 2026", "https://egazette.gov.in/WriteReadData/2026/271439.pdf"),
         ],
-        checked="2026-12-22",
+        checked="2026-12-23",
     ),
     # ---- BEGIN round-61 farmer-producer (asked for: old 80PA, producer companies. The Income-tax Act, 2025 has no
     # such deduction: no "producer company" anywhere in the Gazette text, nor in the Finance Act, 2026 or the Rules,

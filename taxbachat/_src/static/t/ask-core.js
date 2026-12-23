@@ -303,8 +303,10 @@
     ["bonus", /\b(?:bonus|hike|increment|raise|variable pay)\b/],
     ["rent", /\b(?:rent|kiraya|kiraye|rented)\b/],
     ["hra", /\bhra\b/],
+    // eduint before homeint, and with its own "interest": on a tie the earlier role wins, so "education loan interest"
+    // is 80E (no cap), not the "loan interest" of a home loan (capped at TB.tax.L.home24b).
+    ["eduint", /\b(?:education(?:al)?|study|student) loan(?: interest)?\b|\binterest on (?:my |an? )?(?:education(?:al)?|study|student) loan\b/],
     ["homeint", /\b(?:home|housing|house) loan(?: interest)?\b|\bloan interest\b|\binterest on (?:my )?(?:home|housing)\b/],
-    ["eduint", /\beducation(?:al)? loan\b|\bstudy loan\b/],
     ["nps", /\bnps\b|\b80ccd/],
     ["d80", /\b80d\b|\bmediclaim\b|\bhealth insurance\b|\bmedical insurance\b|\binsurance premium\b/],
     ["c80", /\b80c\b|\bppf\b|\belss\b|\blic\b|\bepf\b|\bnsc\b|\btuition\b|\btax saving invest/],

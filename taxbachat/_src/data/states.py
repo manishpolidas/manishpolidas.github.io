@@ -273,8 +273,11 @@ S = {
                    kind="Stamp duty", dl=""),
               dict(name="No road tax on electric vehicles, for now",
                    line="Odisha's road-tax and registration-fee waiver on electric vehicles is due to end on 31 "
-                        "December 2026; register a new EV by then to get it.",
-                   kind="Road tax", dl="dec31", ends="2026-12-31")],
+                        "December 2026; it covers new EVs registered by then.",
+                   kind="Road tax", dl="dec31", ends="2026-12-31",
+                   # Round 61: shown from 1 January 2027 in place of the default "check whether it was extended".
+                   ended_text="The waiver was due to end on 31 December 2026; check with the Odisha transport "
+                              "department whether it was extended before you count on it.")],
         notes={"professional-tax-deduction": "Odisha abolished professional tax from 1 April 2026, so for 2026-27 "
                                              "there is normally nothing to claim.",
                "hra-exemption": _hra40("Odisha")}),
@@ -342,9 +345,12 @@ S = {
                         "employer; lower salaries pay less or nothing.",
                    kind="Professional tax", dl=""),
               dict(name="No road tax on electric vehicles, for now",
-                   line="Telangana's road-tax waiver on electric vehicles is due to end on 31 December 2026; register "
-                        "a new EV by then to keep it.",
-                   kind="Road tax", dl="dec31", ends="2026-12-31")],
+                   line="Telangana's road-tax waiver on electric vehicles is due to end on 31 December 2026; it covers "
+                        "new EVs registered by then.",
+                   kind="Road tax", dl="dec31", ends="2026-12-31",
+                   # Round 61: shown from 1 January 2027 in place of the default "check whether it was extended".
+                   ended_text="The waiver was due to end on 31 December 2026; check with the Telangana transport "
+                              "department whether it was extended before you count on it.")],
         notes={"professional-tax-deduction": "Up to ₹200 a month here; claim what your pay slips show, in the old regime.",
                "hra-exemption": "Hyderabad is a 50% HRA city from April 2026; elsewhere in Telangana the limit is 40%."}),
     "TR": dict(

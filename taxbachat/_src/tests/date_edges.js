@@ -50,7 +50,7 @@ const CASES = [
     ["closed note", a ? i.ends.some((e) => has(e.text, "This window has closed") && e.hrefs.includes("/taxbachat/return-routes-2025-26/")) : !i.ends.length, JSON.stringify(i.ends)]]],
   ["31 December 2026", "foreign-tax-credit-on-rsus/", (i, a) => [
     ["FAST-DS on the page", has(i.main, "FAST-DS"), ""],
-    ["was due to end", a ? i.ends.some((e) => has(e.text, "This was due to end on 31 December 2026")) : !i.ends.length, JSON.stringify(i.ends)]]],
+    ["was due to end", a ? i.ends.some((e) => has(e.text, "FAST-DS 2026 was due to end on 31 December 2026")) : !i.ends.length, JSON.stringify(i.ends)]]],
   ["31 December 2026", "states/odisha/", (i, a) => [
     ["was due to end", a ? i.ends.some((e) => has(e.text, "was due to end on 31 December 2026")) : !i.ends.length, JSON.stringify(i.ends)]]],
   ["31 December 2026", "ppf-calculator/", (i, a) => [

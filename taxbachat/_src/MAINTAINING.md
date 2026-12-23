@@ -24,7 +24,8 @@ The rates (PPF, Sukanya, SCSS, NSC, KVP, the 5-year post-office deposit and the 
 1. Read the new rates from the sources the site already cites: India Post and the National Savings Institute
    (`RATE_CHECK` in `config.py`), and the Department of Economic Affairs page cited in `tools/schemes_retire.py`.
 2. Set `RATE_QTR` in `config.py` (label, span, end). Every page reads the quarter from it; after `end`, site.js shows
-   a note that these were last quarter's rates (`rate_note()` in `build.py`).
+   a note that these were last quarter's rates and the next quarter's are not on the site yet (`rate_note()` in
+   `build.py`; the PPF page and the RBI bond page add their own "not on this site yet" line).
    `tests/rate_quarter.py` (run by `tests/all.py`) fails if any rate page, Hindi page or source file names another
    quarter, or if the `RFRB` coupon period or the PPF "next" note is behind `RATE_QTR`; fix what it lists.
 3. If a rate changed, update every file that holds it. Found by grep for the rates next to the scheme names:
@@ -165,6 +166,11 @@ the build's "STALE" and "Stale soon" lines. Put the batch live only on PASS, and
 ## Release checklist
 
 1. `python3 build.py` shows no STALE or Warning line you didn't expect.
+   Then `python3 tools/stale_report.py` (add `--today YYYY-MM-DD` to look ahead; `--strict` exits 1 if anything has
+   ended): it lists every dated fact that has ended or ends in the next 30 days (`STALE_TEXT` rows, break and state-row
+   `ends`, `RATE_QTR`, `DEADLINES`, and `data-until` / `until_text()` / `ends` / `next_until` dates in `tools/`, `static/`,
+   `config.py` and `build.py`) and every `checked` / `verified` date more than 90 days old, each with its file. Deal
+   with ENDED and ENDS SOON before going live; re-check the OLD CHECK rows when you can and update their dates.
 2. `python3 tests/all.py` (full) passes; for dated wording, also run it with `--date` on the day after each switch.
 3. New or changed facts: source cited on the page; VERIFY.md updated.
 4. `config.py` `UPDATED` / `UPDATED_WORDS` set if the change is user-visible.

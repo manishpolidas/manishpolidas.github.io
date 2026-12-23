@@ -2370,7 +2370,10 @@ def rate_note():
     config.RATE_QTR ends (site.js shows [data-from]), a lead-in saying these were that quarter's rates."""
     R = C.RATE_QTR
     links = " or ".join(f'{"the " if n.startswith("the ") else ""}<a href="{u}">{E(n.removeprefix("the "))}</a>' for n, u in C.RATE_CHECK)
-    return (f'<span class="ratenote"><span data-from="{day_after(R["end"])}" hidden>These were the rates for {E(R["label"])}. </span>'
+    # Round 61: from the day after, also say the next quarter's rates are not on the site yet (without naming that
+    # quarter: tests/rate_quarter.py lets only the PPF "due by" note name it).
+    return (f'<span class="ratenote"><span data-from="{day_after(R["end"])}" hidden>These were the rates for {E(R["label"])}. '
+            f'The next quarter’s rates are not on this site yet, so the figures here still use these. </span>'
             f'Rates are reset every quarter; check the current rate on {links}.</span>')
 
 

@@ -18,8 +18,8 @@
 // Extraordinary, Part II Section 1, page in brackets). The life insurance limits are not in TB.tax.L: LIFE below holds
 // Schedule II, Table Sl. No. 2 as printed, and the two calculators are checked against it.
 // By design, not checked:
-//   - income-tax-calculator and deduction-checker take your own age for the "you and family" limit, not your spouse's;
-//     cases with only a senior spouse are compared on health-insurance-80d-calculator alone (see FIXME).
+//   - (none for the spouse: income-tax-calculator and deduction-checker have had a "Spouse 60 or older" box since
+//     23 Dec 2026, so a case with only a senior spouse is compared there too)
 //   - income-tax-calculator has one field each for you and for your parents: it gets the cases with premiums only (a
 //     check-up that fits in its own group is typed into the same field).
 //   - senior-citizen-tax-calculator has no 80D of its own: its "other old-regime deductions" field takes the 80D the
@@ -58,31 +58,12 @@ const LIFE = [
 const TDS_LIFE = 100000;   // section 393(1), Table Sl. No. 8(i), p. 398: 2% on the income, threshold ₹1,00,000 ("exceeds", 393(1)(a))
 
 // Known disagreements and readings that need a decision: check key -> note.
-const FIXME = {
-  "uninsured senior's bills with a premium in the same group|deduction-checker/|H13 senior parents: premium ₹20,000 + bills ₹40,000 (parents)":
-    "FIXME (needs a decision): with a premium and an uninsured senior's bills in the same group (two parents, one insured, one not), " +
-    "health-insurance-80d-calculator and parents-tax-planner count both (₹50,000); deduction-checker counts only the premium (₹20,000) and " +
-    "says “parents’ medical bills count only if they have no health insurance”. Section 126(7) bars bills only for the person who is insured, " +
-    "so both can count when they are different people; the checker has one field per group and can't tell. Decide which reading the " +
-    "checker should take (or add a hint that bills of a different, uninsured senior still count)",
-  "uninsured senior's bills with a premium in the same group|deduction-checker/|H14 you 65: premium ₹10,000 for your children + your own bills ₹30,000":
-    "FIXME (needs a decision): same as H13 for your own group: a 65-year-old who insures only the children and pays their own medical bills " +
-    "gets ₹40,000 on the 80D page and ₹10,000 on deduction-checker",
-  "senior spouse raises the limit|income-tax-calculator/": "FIXME (page limitation): 126(8)(a) raises the limit when the insured person is a senior; " +
-    "with you 45 and your spouse 62 on a ₹45,000 floater, health-insurance-80d-calculator and Ask's 80D answer give ₹45,000, while " +
-    "income-tax-calculator (and deduction-checker) take only your own age and give ₹25,000. Needs a “spouse 60 or older” input on those pages",
-  "126(2)(c) literal reading|health-insurance-80d-calculator/": "FIXME (reading needs a decision): 126(2)(c) gives “medical expenditure incurred " +
-    "on the health of the assessee or any member of his family, up to ₹50000”, and 126(7) adds the no-insurance condition only for a " +
-    "senior citizen; read literally, a non-senior's bills could count within the ₹50,000 of 126(4) (₹25,000 premium + ₹25,000 bills = ₹50,000 " +
-    "for a family under 60). Every page, the break pages and Ask follow the 1961 Act's 80D (bills only for an uninsured senior: ₹25,000 here). " +
-    "Keep the site's reading until the CBDT or the e-filing utility says otherwise; the check records the gap",
-  "Ask names the ULIP date|ask life-insurance": "FIXME (Ask text, tools/assistant.py, shared): the answer says “for policies issued from April 2023, " +
-    "your yearly premiums total ₹5 lakh or less (₹2.5 lakh for ULIPs)”; the ₹2.5 lakh ULIP limit applies from 1 February 2021 " +
-    "(Schedule II Sl. No. 2, row 4). A ULIP from March 2021 with ₹2.6 lakh a year is taxable on both calculators but reads as untested in the answer",
-  "Ask: death payout exception|ask life-insurance": "FIXME (Ask text, tools/assistant.py, shared): “A death payout is tax-free in every case” — " +
-    "Schedule II Sl. No. 2, column C (c)(ii) takes out a keyman policy (and (c)(i) a sum under section 127(4)). The calculator, the break pages " +
-    "and the cover calculator's FAQ now name the keyman exception"
-};
+// Fixed 23 Dec 2026 (round 62): deduction-checker counts an uninsured senior's bills beside a premium in the same group
+// (126(7) bars bills only for the person the premium insures) and flags which bills to leave out; income-tax-calculator and
+// deduction-checker take a "Spouse 60 or older" box (126(8)(a)); the literal reading of 126(2)(c) is a decision now (the
+// site keeps bills for an uninsured senior only, VERIFY.md #57) and is checked as such; Ask's life-insurance answer
+// dates the ULIP limit from 1 February 2021 and names the keyman exception.
+const FIXME = {};
 
 const HELP = `
   window.__R = function (slug, inp) {
@@ -112,7 +93,8 @@ const CASES = [
   { id: "H13 senior parents: premium ₹20,000 + bills ₹40,000", pp: 20000, bp: 40000, psr: true, mixed: true },
   { id: "H14 you 65: premium ₹10,000 for your children + your own bills ₹30,000", ps: 10000, bs: 30000, ssr: true, mixed: true },
   { id: "H15 you 65: premium ₹40,000 + check-up ₹5,000 + senior parents' check-up ₹5,000", ps: 40000, cs: 5000, ssr: true, cp: 5000, psr: true },
-  { id: "H16 spouse 62 (you 45): floater ₹45,000", ps: 45000, ssr: true, sp: true }
+  { id: "H16 spouse 62 (you 45): floater ₹45,000", ps: 45000, ssr: true, sp: true },
+  { id: "H17 spouse 62 (you 45), uninsured: premium ₹10,000 for the children + spouse's bills ₹30,000", ps: 10000, bs: 30000, ssr: true, sp: true, mixed: true }
 ];
 // The reference: section 126 as the site reads it (bills only for an uninsured senior; the ₹5,000 check-up one aggregate
 // for both groups, inside each group's limit, used first where it counts).
@@ -197,8 +179,8 @@ const pageText = (rel) => { const f = path.join(SITE, rel, "index.html"); return
       return r.empty ? { empty: true } : { dS: r.n.dS, dP: r.n.dP, tax1: r.n.tax1, saved: r.n.saved };
     },
     "deduction-checker/": (c) => {
-      if ((c.ys || 1) > 1 || (c.yp || 1) > 1 || c.sp) return null;
-      const r = __R("deduction-checker", { salary: c.sal, basic: 600000, age: c.ssr ? 65 : 35, d80s: c.ps || 0, d80sc: c.cs || 0, smed: c.bs || 0,
+      if ((c.ys || 1) > 1 || (c.yp || 1) > 1) return null;
+      const r = __R("deduction-checker", { salary: c.sal, basic: 600000, age: c.sp ? 45 : c.ssr ? 65 : 35, spsen: !!c.sp, d80s: c.ps || 0, d80sc: c.cs || 0, smed: c.bs || 0,
         d80p: c.pp || 0, d80pc: c.cp || 0, pmed: c.bp || 0, page: c.psr ? "60" : "u60" });
       return r.empty ? { empty: true } : { dS: r.n.d80s, dP: r.n.d80p, old: r.n.taxOld };
     },
@@ -206,7 +188,7 @@ const pageText = (rel) => { const f = path.join(SITE, rel, "index.html"); return
       // premiums only (a check-up typed into the same field when it fits that group's limit and the ₹5,000)
       if (c.bs || c.bp || (c.ys || 1) > 1 || (c.yp || 1) > 1 || (c.cs || 0) + (c.cp || 0) > TB.tax.L.checkup) return null;
       const r = __R("income-tax-calculator", { year: "2026-27", age: c.sp ? 45 : c.ssr ? 65 : 35, res: "res", salary: c.sal,
-        d80: (c.ps || 0) + (c.cs || 0), d80p: (c.pp || 0) + (c.cp || 0), parsen: !!c.psr });
+        d80: (c.ps || 0) + (c.cs || 0), d80p: (c.pp || 0) + (c.cp || 0), parsen: !!c.psr, spsen: !!c.sp });
       return r.empty ? { empty: true } : { old: r.n.oldTax };
     },
     "parents-tax-planner/": (c) => {
@@ -237,13 +219,12 @@ const pageText = (rel) => { const f = path.join(SITE, rel, "index.html"); return
       if (!g) continue;
       got[rel] = g;
       if (g.empty) { check("80D|" + rel + "|" + c.id, false, rel + " shows its empty state"); continue; }
-      const key = (c.mixed && rel !== "health-insurance-80d-calculator/" ? "uninsured senior's bills with a premium in the same group|" : "80D|") + rel + "|" + c.id;
+      const key = "80D|" + rel + "|" + c.id;
       if (g.dS != null) check(key, g.dS === want.dS, rel + " counts " + inr(g.dS) + " for you and your family, section 126 " + inr(want.dS));
       if (g.dP != null) check(key + (g.dS != null ? " (parents)" : ""), g.dP === want.dP, rel + " counts " + inr(g.dP) + " for parents, section 126 " + inr(want.dP));
       if (g.D != null) check(key, g.D === D, rel + " counts " + inr(g.D) + " in all, section 126 " + inr(D));
-      if (g.old != null && !(c.mixed && rel !== "health-insurance-80d-calculator/")) {
-        const k2 = c.sp && rel === "income-tax-calculator/" ? "senior spouse raises the limit|" + rel : "80D old-regime tax|" + rel + "|" + c.id;
-        check(k2, g.old === refTax, rel + " old-regime tax " + inr(g.old) + ", TB.tax.compute with " + inr(D) + " of 80D " + inr(refTax));
+      if (g.old != null) {
+        check("80D old-regime tax|" + rel + "|" + c.id, g.old === refTax, rel + " old-regime tax " + inr(g.old) + ", TB.tax.compute with " + inr(D) + " of 80D " + inr(refTax));
       }
       row.push(rel.replace(/\/$/, "") + " " + [g.dS, g.dP, g.D, g.old].filter((x) => x != null).map(inr).join("/"));
     }
@@ -265,13 +246,25 @@ const pageText = (rel) => { const f = path.join(SITE, rel, "index.html"); return
     table.push(row.join("  "));
   }
   // check-up: the ₹5,000 is one sum for both groups (H7 and H15 above), and can be paid in cash; premiums can't.
-  // the literal reading of 126(2)(c): a non-senior's bills (FIXME above records the site's reading)
+  // the literal reading of 126(2)(c): a non-senior's bills. Read literally, 126(2)(c) with 126(4) would count ₹25,000 + ₹25,000
+  // for a family under 60 (126(7) puts the no-insurance condition on a senior's bills only). The site keeps the 1961 Act's
+  // 80D reading, bills only for an uninsured senior, until the CBDT or the e-filing utility says otherwise (VERIFY.md #57):
+  // every page counts the premium alone. A change of reading must change all of them together.
   {
-    const r = await hp.evaluate(() => __R("health-insurance-80d-calculator", { pself: 25000, bself: 25000, selfsr: false, yself: "1", ypar: "1" }).n.dS);
-    check("126(2)(c) literal reading|health-insurance-80d-calculator/", r === ACT.group.v, "premium ₹25,000 + bills ₹25,000, family under 60: the page counts " + inr(r) +
-      "; read literally, 126(2)(c) with 126(4) gives " + inr(ACT.group.v));
+    const lit = [];
+    lit.push(["health-insurance-80d-calculator/", await hp.evaluate(() => __R("health-insurance-80d-calculator", { pself: 25000, bself: 25000, selfsr: false, yself: "1", ypar: "1" }).n.dS)]);
+    lit.push(["deduction-checker/", await dc.evaluate(() => __R("deduction-checker", { salary: 1500000, age: 35, d80s: 25000, smed: 25000 }).n.d80s)]);
+    for (const [rel, r] of lit)
+      check("126(2)(c) site reading: no bills under 60|" + rel, r === ACT.self.v, "premium ₹25,000 + bills ₹25,000, family under 60: " + rel + " counts " + inr(r) +
+        "; the site's reading (VERIFY.md #57) gives " + inr(ACT.self.v) + " (read literally, 126(2)(c) with 126(4) would give " + inr(ACT.group.v) + ")");
     const hint = await hp.evaluate(() => __R("health-insurance-80d-calculator", { pself: 10000, bself: 25000, selfsr: false, yself: "1", ypar: "1" }).hint);
     check("non-senior bills are named as left out|health-insurance-80d-calculator/", /senior citizen with no health insurance/.test(hint), "hint: " + hint);
+  }
+  // deduction-checker: bills beside a premium in the same group are counted, with a flag saying which bills to leave out
+  {
+    const f = await dc.evaluate(() => [__R("deduction-checker", { salary: 1500000, age: 35, d80p: 20000, pmed: 40000, page: "60" }),
+      __R("deduction-checker", { salary: 1500000, age: 65, d80s: 10000, smed: 30000 })].map((r) => (r.html || "").replace(/<[^>]+>/g, "")));
+    check("bills beside a premium are flagged|deduction-checker/", f.every((t) => /126\(7\)/.test(t) && /take those (bills )?out/.test(t) && /Fine:/.test(t)), "flags: " + f.join(" | "));
   }
   // parents-tax-planner: bills for a parent under 60 say why they are left out
   {

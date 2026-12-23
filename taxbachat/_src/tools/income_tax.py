@@ -101,8 +101,9 @@ def _itax(ui):
                  fld("c80", "80C, now section 123", "EPF, PPF, ELSS, life cover, tuition fees, home-loan principal and "
                      "more: up to ₹1.5 lakh")
                  + fld("nps1b", "Your own NPS, 80CCD(1B)", "Up to ₹50,000 more. Above that it counts under 80CCD(1), within the ₹1.5 lakh 80C limit")
-                 + fld("d80", "Health insurance for you and your family, 80D", "Up to ₹25,000, or ₹50,000 if you’re 60 "
-                       "or older")
+                 + fld("d80", "Health insurance for you and your family, 80D", "Up to ₹25,000, or ₹50,000 if you or "
+                       "your spouse is 60 or older")
+                 + chk("spsen", "Spouse 60 or older", "Raises the limit for you and your family to ₹50,000")
                  + fld("d80p", "Health insurance for your parents, 80D", "Up to ₹25,000, or ₹50,000 if a parent is 60 "
                        "or older")
                  + chk("parsen", "A parent is 60 or older")

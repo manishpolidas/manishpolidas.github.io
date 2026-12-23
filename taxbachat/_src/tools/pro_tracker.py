@@ -31,7 +31,7 @@ def tools(ui):
              + fld("basic", "Basic pay with DA", "", "0", p="basic") + fld("hra", "HRA you receive", "", "0", p="hra")
              + fld("epfEr", "Employer PF", "", "0") + fld("enps", "Employer NPS", "", "0") + fld("gratuity", "Gratuity in the package", "", "0")
              + fld("epf", "Your own PF and VPF", "", "0", p="epf") + fld("rent", "Rent paid a year", "", "0", p="rent")
-             + seg("city", "City", [("metro", "8 big cities"), ("other", "Elsewhere")], p="city") + fld("age", "Your age", "Years", "35", p="age")
+             + seg("city", "City", [("metro", "8 big cities"), ("other", "Elsewhere")], "Big 8: Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune, Ahmedabad", p="city") + fld("age", "Your age", "Years", "35", p="age")
              + seg("regime", "Regime you use now", [("best", "Cheaper"), ("new", "New"), ("old", "Old")], p="regime")
              + fld("d80self", "Health premium planned: you and family", "A year", "0") + fld("d80par", "Health premium planned: your parents", "A year", "0")
              + chk("parSenior", "A parent is 60 or older") + fld("c80", "Other 80C planned", "A year, not your PF", "0") + fld("nps1b", "Own NPS planned (80CCD(1B))", "Over ₹50,000 counts under 80CCD(1), within the 80C limit (now sections 124 and 123)", "0")

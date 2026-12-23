@@ -1,0 +1,772 @@
+[
+ {
+  "page": "agricultural-income-tax-calculator/",
+  "topic": "nil band",
+  "figure": "₹12,500",
+  "count": 1,
+  "reason": "worked example: 5% of the ₹2.5 lakh to ₹5 lakh band of the old regime (tax, not the basic exemption)"
+ },
+ {
+  "page": "before-31-march-checklist/",
+  "topic": "Sukanya",
+  "figure": "₹500",
+  "count": 1,
+  "reason": "PPF's yearly minimum (₹500), next to the word Sukanya; SSY's own ₹250 follows"
+ },
+ {
+  "page": "bulk-tax-calculator/",
+  "topic": "80CCD(2)",
+  "figure": "50%",
+  "count": 1,
+  "reason": "HRA exemption: 50% of basic in a metro (40% elsewhere), not the employer NPS share"
+ },
+ {
+  "page": "business-capex-tax-calculator/",
+  "topic": "surcharge",
+  "figure": "12%",
+  "count": 2,
+  "reason": "a firm's surcharge (12% above ₹1 crore, Finance Act 2026 Part I-B), not an individual's sRate()"
+ },
+ {
+  "page": "business-capex-tax-calculator/",
+  "topic": "surcharge",
+  "figure": "30%",
+  "count": 1,
+  "reason": "a firm's flat 30% rate, cited with the firm surcharge"
+ },
+ {
+  "page": "business-cash-flow-planner/",
+  "topic": "TDS",
+  "figure": "₹2,00,000",
+  "count": 1,
+  "reason": "worked example: an input or result of the example, not a limit (10% TDS on ₹20 lakh of fees)"
+ },
+ {
+  "page": "business-cash-flow-planner/",
+  "topic": "rebate",
+  "figure": "₹10,00,000",
+  "count": 1,
+  "reason": "worked example: an input or result of the example, not a limit"
+ },
+ {
+  "page": "business-structure-tax-comparison/",
+  "topic": "cess",
+  "figure": "25.168%",
+  "count": 1,
+  "reason": "a company under the 22% regime: 22% plus 10% surcharge plus 4% cess"
+ },
+ {
+  "page": "business-structure-tax-comparison/",
+  "topic": "surcharge",
+  "figure": "12%",
+  "count": 1,
+  "reason": "a firm's surcharge (12% above ₹1 crore), not an individual's sRate()"
+ },
+ {
+  "page": "business-structure-tax-comparison/",
+  "topic": "surcharge",
+  "figure": "7%",
+  "count": 1,
+  "reason": "a domestic company's surcharge (7% above ₹1 crore), not an individual's sRate()"
+ },
+ {
+  "page": "calculators/",
+  "topic": "crypto",
+  "figure": "1%",
+  "count": 1,
+  "reason": "TDS on crypto transfers (1%), not the 30% tax rate"
+ },
+ {
+  "page": "calculators/",
+  "topic": "surcharge",
+  "figure": "30%",
+  "count": 3,
+  "reason": "TDS rate on a non-resident's short-term property gain (30%), before 'plus surcharge and cess' (hub card)"
+ },
+ {
+  "page": "calculators/investments/",
+  "topic": "crypto",
+  "figure": "1%",
+  "count": 1,
+  "reason": "TDS on crypto transfers (1%), not the 30% tax rate"
+ },
+ {
+  "page": "calculators/investments/",
+  "topic": "surcharge",
+  "figure": "30%",
+  "count": 1,
+  "reason": "TDS rate on a non-resident's short-term property gain (30%), before 'plus surcharge and cess' (hub card)"
+ },
+ {
+  "page": "calculators/nri/",
+  "topic": "surcharge",
+  "figure": "30%",
+  "count": 1,
+  "reason": "TDS rate on a non-resident's short-term property gain (30%), before 'plus surcharge and cess' (hub card)"
+ },
+ {
+  "page": "calculators/planning/",
+  "topic": "surcharge",
+  "figure": "30%",
+  "count": 1,
+  "reason": "TDS rate on a non-resident's short-term property gain (30%), before 'plus surcharge and cess' (hub card)"
+ },
+ {
+  "page": "capital-gains-statement-analyser/",
+  "topic": "house-property loss",
+  "figure": "₹1.25 lakh",
+  "count": 1,
+  "reason": "the 112A long-term exemption (TB.tax.L.ltcgExempt), next to 'set-off' of capital losses"
+ },
+ {
+  "page": "changes/",
+  "topic": "gifts",
+  "figure": "₹15,000",
+  "count": 1,
+  "reason": "employer gifts and vouchers limit under the Income-tax Rules, 2026 (₹15,000), not the ₹50,000 limit on gifts from non-relatives"
+ },
+ {
+  "page": "changes/",
+  "topic": "gifts",
+  "figure": "₹50",
+  "count": 1,
+  "reason": "the old ₹50 a meal limit, named as what the Rules 2026 replaced (historical)"
+ },
+ {
+  "page": "couple-tax-planner/",
+  "topic": "80C",
+  "figure": "₹2 lakh",
+  "count": 1,
+  "reason": "home-loan interest limit (24(b), ₹2 lakh), next to the word 80C for the principal"
+ },
+ {
+  "page": "dtaa-benefit-checker/",
+  "topic": "short-term gains",
+  "figure": "12.5%",
+  "count": 1,
+  "reason": "the long-term rate (12.5%), in the same clause as the short-term 20%"
+ },
+ {
+  "page": "elss-calculator/",
+  "topic": "80C",
+  "figure": "₹1.2 lakh",
+  "count": 1,
+  "reason": "the calculator's example investment (₹10,000 a month), not the 80C limit"
+ },
+ {
+  "page": "emi-calculator/",
+  "topic": "home-loan interest",
+  "figure": "₹1.5 lakh",
+  "count": 1,
+  "reason": "section 80EEB's own limit on electric-vehicle loan interest (₹1.5 lakh), not 24(b)"
+ },
+ {
+  "page": "emi-calculator/",
+  "topic": "home-loan interest",
+  "figure": "₹25 lakh",
+  "count": 1,
+  "reason": "the example loan amount, not an interest limit"
+ },
+ {
+  "page": "emi-calculator/",
+  "topic": "home-loan interest",
+  "figure": "₹27 lakh",
+  "count": 1,
+  "reason": "example: interest paid over the life of a ₹25 lakh loan"
+ },
+ {
+  "page": "employer-nps-calculator/",
+  "topic": "EPF",
+  "figure": "14%",
+  "count": 1,
+  "reason": "the employer NPS share of basic (TB.tax.L.enpsNew, 14%), next to the word EPF"
+ },
+ {
+  "page": "epf-calculator/",
+  "topic": "80C",
+  "figure": "₹2,50,000",
+  "count": 1,
+  "reason": "EPF interest is tax-free on own contributions up to ₹2.5 lakh a year (schemes_retire.EPF thr), next to 80C"
+ },
+ {
+  "page": "esop-tax-calculator/",
+  "topic": "short-term gains",
+  "figure": "12.5%",
+  "count": 2,
+  "reason": "the long-term rate (12.5%), in the same clause as the short-term rate"
+ },
+ {
+  "page": "ev-tax-benefit-calculator/",
+  "topic": "home-loan interest",
+  "figure": "₹1.5 lakh",
+  "count": 1,
+  "reason": "section 80EEB's own limit on electric-vehicle loan interest (₹1.5 lakh), not 24(b)"
+ },
+ {
+  "page": "ev-vs-petrol-cost-calculator/",
+  "topic": "home-loan interest",
+  "figure": "₹1.5 lakh",
+  "count": 1,
+  "reason": "section 80EEB's own limit on electric-vehicle loan interest (₹1.5 lakh), not 24(b)"
+ },
+ {
+  "page": "fo-tax-calculator/",
+  "topic": "home-loan interest",
+  "figure": "₹1 lakh",
+  "count": 1,
+  "reason": "worked example: an input or result of the example, not a limit (interest income, not home-loan interest)"
+ },
+ {
+  "page": "fo-tax-calculator/",
+  "topic": "home-loan interest",
+  "figure": "₹15 lakh",
+  "count": 1,
+  "reason": "worked example: an input or result of the example, not a limit (salary)"
+ },
+ {
+  "page": "foreign-tax-credit-calculator/",
+  "topic": "slab rates",
+  "figure": "12.5%",
+  "count": 1,
+  "reason": "the long-term gains rate (SPECIAL ltcg112), in a clause about slab rates"
+ },
+ {
+  "page": "form-15g-15h-checker/",
+  "topic": "standard deduction",
+  "figure": "₹1,40,000",
+  "count": 1,
+  "reason": "worked example: an input or result of the example, not a limit"
+ },
+ {
+  "page": "gift-tax-calculator/",
+  "topic": "gifts",
+  "figure": "₹2 lakh",
+  "count": 1,
+  "reason": "the limit on receiving cash (old section 269ST), not the gift exemption"
+ },
+ {
+  "page": "gst-calculator/",
+  "topic": "top rate",
+  "figure": "12%",
+  "count": 1,
+  "reason": "old GST rates (12%, 28%) that the 2025 GST change removed, not income-tax slabs"
+ },
+ {
+  "page": "gst-calculator/",
+  "topic": "top rate",
+  "figure": "28%",
+  "count": 1,
+  "reason": "old GST rates (12%, 28%) that the 2025 GST change removed, not income-tax slabs"
+ },
+ {
+  "page": "guides/families/",
+  "topic": "80C",
+  "figure": "₹12 lakh",
+  "count": 2,
+  "reason": "the new-regime nil-tax line (rebate limit, ₹12 lakh), in a sentence that also names 80C"
+ },
+ {
+  "page": "guides/first-job/",
+  "topic": "standard deduction",
+  "figure": "₹4 lakh",
+  "count": 1,
+  "reason": "the new-regime basic exemption (first slab edge, ₹4 lakh): the filing threshold, beside 'standard deduction'"
+ },
+ {
+  "page": "home-loan-tax-calculator/",
+  "topic": "standard deduction",
+  "figure": "₹2,00,000",
+  "count": 1,
+  "reason": "worked example: the 24(b) ₹2 lakh interest in a sum, beside the standard deduction"
+ },
+ {
+  "page": "huf-tax-calculator/",
+  "topic": "home-loan interest",
+  "figure": "₹5 lakh",
+  "count": 1,
+  "reason": "worked example: an input or result of the example, not a limit (interest income, not home-loan interest)"
+ },
+ {
+  "page": "income-tax-calculator/",
+  "topic": "80C",
+  "figure": "₹50,000",
+  "count": 1,
+  "reason": "the old regime's standard deduction (TB.tax.L.stdOld), in a list that names 80C"
+ },
+ {
+  "page": "income-tax-calculator/",
+  "topic": "TDS",
+  "figure": "₹1,40,000",
+  "count": 2,
+  "reason": "worked example: an input or result of the example, not a limit (TDS cut by the employer)"
+ },
+ {
+  "page": "income-tax-calculator/",
+  "topic": "rebate",
+  "figure": "₹24 lakh",
+  "count": 1,
+  "reason": "the top slab edge (₹24 lakh) in a source title that also names the rebate"
+ },
+ {
+  "page": "income-tax-calculator/",
+  "topic": "standard deduction",
+  "figure": "₹40,000",
+  "count": 1,
+  "reason": "worked example: an input or result of the example, not a limit (interest income)"
+ },
+ {
+  "page": "income-tax-on-1-crore-salary/",
+  "topic": "standard deduction",
+  "figure": "₹8,00,000",
+  "count": 1,
+  "reason": "salary page: the old-regime breakeven (deductions beyond the standard deduction where the old regime wins), a result"
+ },
+ {
+  "page": "income-tax-on-12-75-lakh-salary/",
+  "topic": "standard deduction",
+  "figure": "₹12,00,000",
+  "count": 1,
+  "reason": "₹12,75,000 salary less the standard deduction: the rebate limit written out (the page's own sum)"
+ },
+ {
+  "page": "income-tax-on-12-lakh-salary/",
+  "topic": "rebate",
+  "figure": "₹13 lakh",
+  "count": 1,
+  "reason": "the next salary up from the page's ₹12 lakh, in an example of marginal relief"
+ },
+ {
+  "page": "income-tax-on-15-lakh-salary/",
+  "topic": "80D",
+  "figure": "₹2.25 lakh",
+  "count": 1,
+  "reason": "the sum of 80C, 80D and NPS in the page's example (₹1.5 lakh + ₹25,000 + ₹50,000)"
+ },
+ {
+  "page": "income-tax-on-15-lakh-salary/",
+  "topic": "home-loan interest",
+  "figure": "₹4.25 lakh",
+  "count": 1,
+  "reason": "the total deductions in the page's example, once ₹2 lakh of home-loan interest is added"
+ },
+ {
+  "page": "income-tax-on-25-lakh-salary/",
+  "topic": "standard deduction",
+  "figure": "₹8,00,000",
+  "count": 1,
+  "reason": "salary page: the old-regime breakeven (deductions beyond the standard deduction where the old regime wins), a result"
+ },
+ {
+  "page": "income-tax-on-30-lakh-salary/",
+  "topic": "standard deduction",
+  "figure": "₹8,00,000",
+  "count": 1,
+  "reason": "salary page: the old-regime breakeven (deductions beyond the standard deduction where the old regime wins), a result"
+ },
+ {
+  "page": "income-tax-on-35-lakh-salary/",
+  "topic": "standard deduction",
+  "figure": "₹8 lakh",
+  "count": 1,
+  "reason": "salary page: the old-regime breakeven (deductions beyond the standard deduction where the old regime wins), a result"
+ },
+ {
+  "page": "income-tax-on-35-lakh-salary/",
+  "topic": "standard deduction",
+  "figure": "₹8,00,000",
+  "count": 2,
+  "reason": "salary page: the old-regime breakeven (deductions beyond the standard deduction where the old regime wins), a result"
+ },
+ {
+  "page": "income-tax-on-40-lakh-salary/",
+  "topic": "80C",
+  "figure": "₹2 lakh",
+  "count": 1,
+  "reason": "home-loan interest claim (24(b), ₹2 lakh) in the salary page's example, next to 80C"
+ },
+ {
+  "page": "income-tax-on-40-lakh-salary/",
+  "topic": "standard deduction",
+  "figure": "₹8,00,000",
+  "count": 1,
+  "reason": "salary page: the old-regime breakeven (deductions beyond the standard deduction where the old regime wins), a result"
+ },
+ {
+  "page": "income-tax-on-5-lakh-salary/",
+  "topic": "80C",
+  "figure": "₹0",
+  "count": 1,
+  "reason": "the saving 80C gives at ₹5 lakh (nil), a result"
+ },
+ {
+  "page": "income-tax-on-5-lakh-salary/",
+  "topic": "rebate",
+  "figure": "₹5.5 lakh",
+  "count": 1,
+  "reason": "the old regime's rebate limit as salary: ₹5 lakh taxable income plus the ₹50,000 old standard deduction"
+ },
+ {
+  "page": "income-tax-on-5-lakh-salary/",
+  "topic": "standard deduction",
+  "figure": "₹4,25,000",
+  "count": 1,
+  "reason": "taxable income of the page's salary after the standard deduction (result)"
+ },
+ {
+  "page": "income-tax-on-50-lakh-salary/",
+  "topic": "standard deduction",
+  "figure": "₹8,00,000",
+  "count": 1,
+  "reason": "salary page: the old-regime breakeven (deductions beyond the standard deduction where the old regime wins), a result"
+ },
+ {
+  "page": "income-tax-on-7-lakh-salary/",
+  "topic": "rebate",
+  "figure": "₹7 lakh",
+  "count": 1,
+  "reason": "the page's own salary (a CTC of ₹7 lakh), not the rebate limit"
+ },
+ {
+  "page": "income-tax-on-75-lakh-salary/",
+  "topic": "standard deduction",
+  "figure": "₹8 lakh",
+  "count": 1,
+  "reason": "salary page: the old-regime breakeven (deductions beyond the standard deduction where the old regime wins), a result"
+ },
+ {
+  "page": "income-tax-on-75-lakh-salary/",
+  "topic": "standard deduction",
+  "figure": "₹8,00,000",
+  "count": 1,
+  "reason": "salary page: the old-regime breakeven (deductions beyond the standard deduction where the old regime wins), a result"
+ },
+ {
+  "page": "income-tax-on-8-lakh-salary/",
+  "topic": "80C",
+  "figure": "₹65,000",
+  "count": 1,
+  "reason": "the old regime's tax on the page's salary (a result), not an 80C figure"
+ },
+ {
+  "page": "late-filing-fee-calculator/",
+  "topic": "TDS",
+  "figure": "₹100",
+  "count": 1,
+  "reason": "interest is worked on tax rounded down to ₹100, a rounding rule, not a TDS threshold"
+ },
+ {
+  "page": "life-insurance-cover-calculator/",
+  "topic": "TDS",
+  "figure": "₹2.5 lakh",
+  "count": 1,
+  "reason": "a source title: the premium limits for tax-free life insurance (₹5 lakh ULIP, ₹2.5 lakh), not TDS thresholds"
+ },
+ {
+  "page": "marginal-relief-calculator/",
+  "topic": "rebate",
+  "figure": "₹2.5 lakh",
+  "count": 1,
+  "reason": "the old regime's basic exemption (₹2.5 lakh), in an example of the old rebate"
+ },
+ {
+  "page": "marginal-relief-calculator/",
+  "topic": "rebate",
+  "figure": "₹5.3 crore",
+  "count": 1,
+  "reason": "where the old regime's 37% surcharge relief runs out (about ₹5.3 crore), beside the word rebate"
+ },
+ {
+  "page": "missing-tax-benefits/",
+  "topic": "standard deduction",
+  "figure": "₹1,45,000",
+  "count": 1,
+  "reason": "worked example: an input or result of the example, not a limit (tax before cess)"
+ },
+ {
+  "page": "myths/",
+  "topic": "meals",
+  "figure": "₹50",
+  "count": 1,
+  "reason": "the myth itself: the old ₹50 a meal limit the page says is out of date"
+ },
+ {
+  "page": "notice-explainer/",
+  "topic": "80C",
+  "figure": "₹1,80,000",
+  "count": 1,
+  "reason": "the example's over-claimed 80C (₹1,80,000) that the notice cuts to the ₹1,50,000 limit"
+ },
+ {
+  "page": "nri-property-tds-calculator/",
+  "topic": "long-term gains",
+  "figure": "15%",
+  "count": 2,
+  "reason": "the 15% surcharge (and its 15% cap on long-term gains) for a non-resident seller"
+ },
+ {
+  "page": "nri-property-tds-calculator/",
+  "topic": "long-term gains",
+  "figure": "30%",
+  "count": 1,
+  "reason": "the 30% rate on a non-resident's other income, in the same clause as long-term gains"
+ },
+ {
+  "page": "nri-property-tds-calculator/",
+  "topic": "long-term gains",
+  "figure": "₹1 crore",
+  "count": 1,
+  "reason": "the surcharge line (₹1 crore) for a non-resident seller, in a clause about long-term gains"
+ },
+ {
+  "page": "nri-property-tds-calculator/",
+  "topic": "short-term gains",
+  "figure": "25%",
+  "count": 1,
+  "reason": "the 25% surcharge above ₹2 crore on a non-resident's short-term gains"
+ },
+ {
+  "page": "nri-property-tds-calculator/",
+  "topic": "short-term gains",
+  "figure": "37%",
+  "count": 1,
+  "reason": "the 37% surcharge above ₹5 crore (old regime) on a non-resident's short-term gains"
+ },
+ {
+  "page": "old-vs-new/",
+  "topic": "80C",
+  "figure": "₹50,000",
+  "count": 1,
+  "reason": "the form's own-NPS field (80CCD(1B), TB.tax.L.nps1b ₹50,000), labelled 'on top of 80C'"
+ },
+ {
+  "page": "partner-remuneration-calculator/",
+  "topic": "surcharge",
+  "figure": "12%",
+  "count": 1,
+  "reason": "a firm's surcharge (12% above ₹1 crore, Finance Act 2026 Part I-B), not an individual's sRate()"
+ },
+ {
+  "page": "partner-remuneration-calculator/",
+  "topic": "surcharge",
+  "figure": "30%",
+  "count": 1,
+  "reason": "a firm's flat 30% rate, cited with the firm surcharge"
+ },
+ {
+  "page": "ppf-ssy-keep-alive-checker/",
+  "topic": "Sukanya",
+  "figure": "₹500",
+  "count": 1,
+  "reason": "PPF's yearly minimum (₹500), next to the word Sukanya; SSY's own ₹250 follows"
+ },
+ {
+  "page": "property-capital-gains-calculator/",
+  "topic": "long-term gains",
+  "figure": "1%",
+  "count": 1,
+  "reason": "the buyer's 1% TDS on a property sale, not a capital-gains rate"
+ },
+ {
+  "page": "rbi-floating-rate-bonds-calculator/",
+  "topic": "NSC",
+  "figure": "0.35%",
+  "count": 3,
+  "reason": "the RBI bond's spread over the NSC rate, not the NSC rate"
+ },
+ {
+  "page": "rbi-floating-rate-bonds-calculator/",
+  "topic": "NSC",
+  "figure": "8.05%",
+  "count": 1,
+  "reason": "the RBI bond rate (NSC plus 0.35%), from schemes_more.RFRB, next to the word NSC"
+ },
+ {
+  "page": "rent-to-parents-calculator/",
+  "topic": "home-loan interest",
+  "figure": "₹1 lakh",
+  "count": 1,
+  "reason": "worked example: an input or result of the example, not a limit (a parent's interest income)"
+ },
+ {
+  "page": "retirement-corpus-calculator/",
+  "topic": "PPF",
+  "figure": "₹1.2 crore",
+  "count": 1,
+  "reason": "worked example: an input or result of the example, not a limit (PPF corpus at retirement)"
+ },
+ {
+  "page": "retirement-corpus-calculator/",
+  "topic": "PPF",
+  "figure": "₹3 lakh",
+  "count": 1,
+  "reason": "worked example: an input or result of the example, not a limit (PPF balance)"
+ },
+ {
+  "page": "salary-simulator/",
+  "topic": "gifts",
+  "figure": "₹15,000",
+  "count": 1,
+  "reason": "employer gifts and vouchers limit under the Income-tax Rules, 2026 (₹15,000), not the ₹50,000 limit on gifts from non-relatives"
+ },
+ {
+  "page": "salary-structure-optimiser/",
+  "topic": "80CCD(2)",
+  "figure": "₹2,10,000",
+  "count": 1,
+  "reason": "worked example: an input or result of the example, not a limit (14% of the example's basic)"
+ },
+ {
+  "page": "scss-calculator/",
+  "topic": "SCSS",
+  "figure": "₹6 lakh",
+  "count": 1,
+  "reason": "worked example: an input or result of the example, not a limit (pension)"
+ },
+ {
+  "page": "scss-calculator/",
+  "topic": "standard deduction",
+  "figure": "₹12 lakh",
+  "count": 1,
+  "reason": "the new-regime rebate limit (₹12 lakh), stated after the standard deduction"
+ },
+ {
+  "page": "senior-citizen-tax-calculator/",
+  "topic": "80TTB",
+  "figure": "₹5 lakh",
+  "count": 1,
+  "reason": "the old regime's nil band at 80 (₹5 lakh), beside 80TTB"
+ },
+ {
+  "page": "senior-citizen-tax-calculator/",
+  "topic": "SCSS",
+  "figure": "30%",
+  "count": 1,
+  "reason": "the 30% standard deduction on rent, in the same clause as SCSS interest"
+ },
+ {
+  "page": "senior-citizen-tax-calculator/",
+  "topic": "rebate",
+  "figure": "₹4 lakh",
+  "count": 1,
+  "reason": "the new-regime basic exemption (first slab edge, ₹4 lakh), beside the word rebate"
+ },
+ {
+  "page": "share-capital-gains-calculator/",
+  "topic": "long-term gains",
+  "figure": "₹5 lakh",
+  "count": 1,
+  "reason": "the old regime's rebate limit (TB.tax.L.rebateOld, ₹5 lakh), beside long-term gains"
+ },
+ {
+  "page": "sip-capital-gains-calculator/",
+  "topic": "house-property loss",
+  "figure": "₹1.25 lakh",
+  "count": 1,
+  "reason": "the 112A long-term exemption (TB.tax.L.ltcgExempt), next to 'set off' of capital losses"
+ },
+ {
+  "page": "sip-capital-gains-calculator/",
+  "topic": "long-term gains",
+  "figure": "₹5 lakh",
+  "count": 1,
+  "reason": "the old regime's rebate limit (TB.tax.L.rebateOld, ₹5 lakh), beside long-term gains"
+ },
+ {
+  "page": "swp-tax-calculator/",
+  "topic": "slab rates",
+  "figure": "12.5%",
+  "count": 1,
+  "reason": "the long-term gains rate (SPECIAL ltcg112) for hybrid funds, beside 'slab rate'"
+ },
+ {
+  "page": "tax-gap-score/",
+  "topic": "home-loan interest",
+  "figure": "₹1 lakh",
+  "count": 1,
+  "reason": "the score's stated assumption for a typical home-loan interest claim, not the limit"
+ },
+ {
+  "page": "tax-loss-harvesting-calculator/",
+  "topic": "long-term gains",
+  "figure": "₹50,000",
+  "count": 1,
+  "reason": "worked example: an input or result of the example, not a limit (gains booked)"
+ },
+ {
+  "page": "tax-loss-harvesting-calculator/",
+  "topic": "long-term gains",
+  "figure": "₹75,000",
+  "count": 1,
+  "reason": "worked example: an input or result of the example, not a limit (gain to book, inside the ₹1.25 lakh exemption)"
+ },
+ {
+  "page": "tax-saver-fd-calculator/",
+  "topic": "80C",
+  "figure": "₹1,00,000",
+  "count": 2,
+  "reason": "worked example: an input or result of the example, not a limit (the deposit, which fills the rest of 80C)"
+ },
+ {
+  "page": "tax-saver-fd-calculator/",
+  "topic": "80C",
+  "figure": "₹50,000",
+  "count": 1,
+  "reason": "worked example: an input or result of the example, not a limit (80C already used)"
+ },
+ {
+  "page": "tax-saver-fd-calculator/",
+  "topic": "PPF",
+  "figure": "₹1,00,000",
+  "count": 1,
+  "reason": "worked example: an input or result of the example, not a limit (the same deposit in PPF)"
+ },
+ {
+  "page": "tax-saver-fd-calculator/",
+  "topic": "tax-saver FD",
+  "figure": "7%",
+  "count": 1,
+  "reason": "the example's deposit rate (7%), not the published 5-year rate"
+ },
+ {
+  "page": "tds-late-interest-fee-calculator/",
+  "topic": "TDS",
+  "figure": "₹200",
+  "count": 1,
+  "reason": "the late-statement fee (₹200 a day), not a TDS threshold"
+ },
+ {
+  "page": "tips/",
+  "topic": "gifts",
+  "figure": "₹15,000",
+  "count": 2,
+  "reason": "employer gifts and vouchers limit under the Income-tax Rules, 2026 (₹15,000), not the ₹50,000 limit on gifts from non-relatives"
+ },
+ {
+  "page": "verification-status/",
+  "topic": "80CCD(2)",
+  "figure": "₹2.5 lakh",
+  "count": 1,
+  "reason": "the EPF/GPF interest limit with an employer share (schemes_retire.EPF thr), beside 'employer contribution'"
+ },
+ {
+  "page": "verification-status/",
+  "topic": "80CCD(2)",
+  "figure": "₹5 lakh",
+  "count": 1,
+  "reason": "the EPF/GPF interest limit with no employer share (schemes_retire.EPF thr2), beside 'employer contribution'"
+ },
+ {
+  "page": "whats-new/",
+  "topic": "SCSS",
+  "figure": "₹50,000",
+  "count": 1,
+  "reason": "the 80TTB senior interest deduction (TB.tax.L.ttb), beside the word SCSS"
+ },
+ {
+  "page": "which-itr-form/",
+  "topic": "long-term gains",
+  "figure": "₹5,000",
+  "count": 1,
+  "reason": "the ITR-1 limit on farm income (₹5,000), in a clause that also names long-term gains"
+ }
+]

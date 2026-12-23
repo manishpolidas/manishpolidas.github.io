@@ -771,6 +771,41 @@
     "empty": true,
     "emptySub": "~on or after the day you joined"
    }
+  },
+  {
+   "name": "Regression (round 62): new regime, 3,00,000 under 'Deductions in the old regime' is ignored: tax on 15L + 2L bonus = 17L, taxable 16.25L: 20,000+40,000+60,000+0.25L*20%=1,25,000 + 4% = 1,30,000",
+   "in": {
+    "emp": "pvt",
+    "joined": "",
+    "lastday": "",
+    "gross": 100000,
+    "basic": 40000,
+    "dpaid": 0,
+    "dmonth": 30,
+    "leaveD": 0,
+    "leaveRate": 0,
+    "grat": 0,
+    "bonus": 200000,
+    "npay": 0,
+    "sep": "none",
+    "sepAmt": 0,
+    "nreq": 0,
+    "nserved": 0,
+    "nbasis": "basic",
+    "claw": 0,
+    "pf": 0,
+    "pt": 0,
+    "tds": 0,
+    "sal": 1500000,
+    "regime": "new",
+    "age": 35,
+    "oth": 0,
+    "ded": 300000
+   },
+   "expect": {
+    "n.taxable": 200000,
+    "n.tds": 130000
+   }
   }
  ]
 }

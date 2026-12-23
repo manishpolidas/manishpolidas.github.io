@@ -82,6 +82,8 @@ def tools(ui):
     rub_rows = [[l, str(p), how] for _, l, p, how in RUBRIC]
     gap = dict(
         slug="tax-gap-score", group="tax", order=14,
+        next=[("missing-tax-benefits", "Tax benefits you may be missing"), ("ca-handoff-pack", "Hand it all to your CA in one pack"),
+              ("tax-health-card", "Make a tax health card to share")],
         name="Tax gap score",
         blurb="Eleven quick questions give you a score out of 100 and an estimate of the tax you may be leaving on the table.",
         keywords=["score", "quiz", "am i saving enough tax", "tax checkup", "missed deductions", "tax health"],

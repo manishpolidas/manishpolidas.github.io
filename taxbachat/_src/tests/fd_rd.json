@@ -1,0 +1,609 @@
+{
+ "page": "fd-rd-calculator/",
+ "fn": "fd-rd-calculator",
+ "tol": 1,
+ "cases": [
+  {
+   "name": "₹1,00,000 at 7% for 1 year, quarterly: 1,00,000 × 1.0175^4 = ₹1,07,186",
+   "in": {
+    "mode": "fd",
+    "amt": 100000,
+    "rate": 7,
+    "yrs": 1,
+    "mon": 0,
+    "days": 0,
+    "start": "2026-04-01",
+    "cmp": "q",
+    "pay": "cum",
+    "sen": "n",
+    "inc": 0,
+    "regime": "new",
+    "pan": "y"
+   },
+   "expect": {
+    "n.maturity": 107186,
+    "n.interest": 7186,
+    "n.years": 1,
+    "n.tds": 0,
+    "n.tax": 0
+   }
+  },
+  {
+   "name": "Same, yearly compounding: 1,00,000 × 1.07 = ₹1,07,000",
+   "in": {
+    "mode": "fd",
+    "amt": 100000,
+    "rate": 7,
+    "yrs": 1,
+    "mon": 0,
+    "days": 0,
+    "start": "2026-04-01",
+    "cmp": "y",
+    "pay": "cum",
+    "sen": "n",
+    "inc": 0,
+    "regime": "new",
+    "pan": "y"
+   },
+   "expect": {
+    "n.maturity": 107000,
+    "n.interest": 7000
+   }
+  },
+  {
+   "name": "Same, monthly: 1,00,000 × (1 + 0.07 ÷ 12)^12 = ₹1,07,229",
+   "in": {
+    "mode": "fd",
+    "amt": 100000,
+    "rate": 7,
+    "yrs": 1,
+    "mon": 0,
+    "days": 0,
+    "start": "2026-04-01",
+    "cmp": "m",
+    "pay": "cum",
+    "sen": "n",
+    "inc": 0,
+    "regime": "new",
+    "pan": "y"
+   },
+   "expect": {
+    "n.maturity": 107229
+   }
+  },
+  {
+   "name": "Same, half-yearly: 1,00,000 × 1.035^2 = ₹1,07,122.50, so ₹1,07,123",
+   "in": {
+    "mode": "fd",
+    "amt": 100000,
+    "rate": 7,
+    "yrs": 1,
+    "mon": 0,
+    "days": 0,
+    "start": "2026-04-01",
+    "cmp": "h",
+    "pay": "cum",
+    "sen": "n",
+    "inc": 0,
+    "regime": "new",
+    "pan": "y"
+   },
+   "expect": {
+    "n.maturity": 107123
+   }
+  },
+  {
+   "name": "Same, simple interest: 1,00,000 × (1 + 0.07) = ₹1,07,000",
+   "in": {
+    "mode": "fd",
+    "amt": 100000,
+    "rate": 7,
+    "yrs": 1,
+    "mon": 0,
+    "days": 0,
+    "start": "2026-04-01",
+    "cmp": "s",
+    "pay": "cum",
+    "sen": "n",
+    "inc": 0,
+    "regime": "new",
+    "pan": "y"
+   },
+   "expect": {
+    "n.maturity": 107000
+   }
+  },
+  {
+   "name": "73 days quarterly: no whole quarter, so simple: 1,00,000 × 0.07 × 73 ÷ 365 = ₹1,400",
+   "in": {
+    "mode": "fd",
+    "amt": 100000,
+    "rate": 7,
+    "yrs": 0,
+    "mon": 0,
+    "days": 73,
+    "start": "2026-04-01",
+    "cmp": "q",
+    "pay": "cum",
+    "sen": "n",
+    "inc": 0,
+    "regime": "new",
+    "pan": "y"
+   },
+   "expect": {
+    "n.maturity": 101400,
+    "n.interest": 1400
+   }
+  },
+  {
+   "name": "1 year and 73 days quarterly: 1.0175^4 × (1 + 0.07 × 0.2) × 1,00,000 = ₹1,08,686.51, so ₹1,08,687",
+   "in": {
+    "mode": "fd",
+    "amt": 100000,
+    "rate": 7,
+    "yrs": 1,
+    "mon": 0,
+    "days": 73,
+    "start": "2026-04-01",
+    "cmp": "q",
+    "pay": "cum",
+    "sen": "n",
+    "inc": 0,
+    "regime": "new",
+    "pan": "y"
+   },
+   "expect": {
+    "n.maturity": 108687
+   }
+  },
+  {
+   "name": "RD at 0%: ₹5,000 a month for 12 months gives back exactly ₹60,000",
+   "in": {
+    "mode": "rd",
+    "amt": 5000,
+    "rate": 0,
+    "yrs": 1,
+    "mon": 0,
+    "days": 0,
+    "start": "2026-04-01",
+    "cmp": "q",
+    "pay": "cum",
+    "sen": "n",
+    "inc": 0,
+    "regime": "new",
+    "pan": "y"
+   },
+   "expect": {
+    "n.maturity": 60000,
+    "n.interest": 0,
+    "n.invested": 60000,
+    "n.tax": 0
+   }
+  },
+  {
+   "name": "RD at 0% over 3 years and 5 months: 41 × ₹2,500 = ₹1,02,500",
+   "in": {
+    "mode": "rd",
+    "amt": 2500,
+    "rate": 0,
+    "yrs": 3,
+    "mon": 5,
+    "days": 0,
+    "start": "2026-04-01",
+    "cmp": "q",
+    "pay": "cum",
+    "sen": "n",
+    "inc": 0,
+    "regime": "new",
+    "pan": "y"
+   },
+   "expect": {
+    "n.maturity": 102500,
+    "n.interest": 0
+   }
+  },
+  {
+   "name": "RD ₹5,000 a month, 12 months, 7% quarterly: sum of 5,000 × 1.0175^(k ÷ 3), k = 1 to 12 = ₹62,310.66, so ₹62,311",
+   "in": {
+    "mode": "rd",
+    "amt": 5000,
+    "rate": 7,
+    "yrs": 1,
+    "mon": 0,
+    "days": 0,
+    "start": "2026-04-01",
+    "cmp": "q",
+    "pay": "cum",
+    "sen": "n",
+    "inc": 0,
+    "regime": "new",
+    "pan": "y"
+   },
+   "expect": {
+    "n.maturity": 62311,
+    "n.interest": 2311
+   }
+  },
+  {
+   "name": "RD days are ignored (an RD runs in whole months): same ₹62,311",
+   "in": {
+    "mode": "rd",
+    "amt": 5000,
+    "rate": 7,
+    "yrs": 1,
+    "mon": 0,
+    "days": 20,
+    "start": "2026-04-01",
+    "cmp": "q",
+    "pay": "cum",
+    "sen": "n",
+    "inc": 0,
+    "regime": "new",
+    "pan": "y"
+   },
+   "expect": {
+    "n.maturity": 62311,
+    "verdict": "~RD grows to"
+   }
+  },
+  {
+   "name": "Tax-year split across 31 March, simple 7.3% from 1 October 2026 for a year: 6 months each side, ₹3,650 and ₹3,650",
+   "in": {
+    "mode": "fd",
+    "amt": 100000,
+    "rate": 7.3,
+    "yrs": 1,
+    "mon": 0,
+    "days": 0,
+    "start": "2026-10-01",
+    "cmp": "s",
+    "pay": "cum",
+    "sen": "n",
+    "inc": 0,
+    "regime": "new",
+    "pan": "y"
+   },
+   "expect": {
+    "n.years": 2,
+    "n.y1": 3650,
+    "n.y2": 3650,
+    "n.interest": 7300
+   }
+  },
+  {
+   "name": "Split, quarterly 7% from 1 January 2027: one quarter by 31 March 2027 = ₹1,750; the rest 1,07,186 − 1,01,750 = ₹5,436",
+   "in": {
+    "mode": "fd",
+    "amt": 100000,
+    "rate": 7,
+    "yrs": 1,
+    "mon": 0,
+    "days": 0,
+    "start": "2027-01-01",
+    "cmp": "q",
+    "pay": "cum",
+    "sen": "n",
+    "inc": 0,
+    "regime": "new",
+    "pan": "y"
+   },
+   "expect": {
+    "n.years": 2,
+    "n.y1": 1750,
+    "n.y2": 5436,
+    "n.maturity": 107186
+   }
+  },
+  {
+   "name": "Split, ₹5,00,000 at 7% quarterly for 2 years from 1 October 2026: 5,00,000 × 1.0175^2 − 5,00,000 = ₹17,653 in 2026-27; × 1.0175^6 gives ₹37,198 more in 2027-28; ₹19,590 in 2028-29; maturity ₹5,74,441",
+   "in": {
+    "mode": "fd",
+    "amt": 500000,
+    "rate": 7,
+    "yrs": 2,
+    "mon": 0,
+    "days": 0,
+    "start": "2026-10-01",
+    "cmp": "q",
+    "pay": "cum",
+    "sen": "n",
+    "inc": 0,
+    "regime": "new",
+    "pan": "y"
+   },
+   "expect": {
+    "n.years": 3,
+    "n.y1": 17653,
+    "n.y2": 37198,
+    "n.maturity": 574441,
+    "n.interest": 74441
+   }
+  },
+  {
+   "name": "Split, RD ₹10,000 a month at 0% from 1 January 2027 for 6 months: two tax-year rows (2026-27 and 2027-28), no interest in either, ₹60,000 back",
+   "in": {
+    "mode": "rd",
+    "amt": 10000,
+    "rate": 0,
+    "yrs": 0,
+    "mon": 6,
+    "days": 0,
+    "start": "2027-01-01",
+    "cmp": "q",
+    "pay": "cum",
+    "sen": "n",
+    "inc": 0,
+    "regime": "new",
+    "pan": "y"
+   },
+   "expect": {
+    "n.years": 2,
+    "n.y1": 0,
+    "n.y2": 0,
+    "n.maturity": 60000
+   }
+  },
+  {
+   "name": "TDS under 60: ₹10,00,000 at 7% yearly for a year earns ₹70,000, above ₹50,000, so 10% = ₹7,000",
+   "in": {
+    "mode": "fd",
+    "amt": 1000000,
+    "rate": 7,
+    "yrs": 1,
+    "mon": 0,
+    "days": 0,
+    "start": "2026-04-01",
+    "cmp": "y",
+    "pay": "cum",
+    "sen": "n",
+    "inc": 0,
+    "regime": "new",
+    "pan": "y"
+   },
+   "expect": {
+    "n.interest": 70000,
+    "n.tds": 7000
+   }
+  },
+  {
+   "name": "TDS at 60 or over: ₹70,000 is not above ₹1,00,000, so no TDS",
+   "in": {
+    "mode": "fd",
+    "amt": 1000000,
+    "rate": 7,
+    "yrs": 1,
+    "mon": 0,
+    "days": 0,
+    "start": "2026-04-01",
+    "cmp": "y",
+    "pay": "cum",
+    "sen": "y",
+    "inc": 0,
+    "regime": "new",
+    "pan": "y"
+   },
+   "expect": {
+    "n.tds": 0
+   }
+  },
+  {
+   "name": "TDS without PAN: 20% of ₹70,000 = ₹14,000",
+   "in": {
+    "mode": "fd",
+    "amt": 1000000,
+    "rate": 7,
+    "yrs": 1,
+    "mon": 0,
+    "days": 0,
+    "start": "2026-04-01",
+    "cmp": "y",
+    "pay": "cum",
+    "sen": "n",
+    "inc": 0,
+    "regime": "new",
+    "pan": "n"
+   },
+   "expect": {
+    "n.tds": 14000
+   }
+  },
+  {
+   "name": "Tax nil in the new regime with no other income: ₹70,000 interest is under the rebate, so Form 121 can stop the ₹7,000 TDS",
+   "in": {
+    "mode": "fd",
+    "amt": 1000000,
+    "rate": 7,
+    "yrs": 1,
+    "mon": 0,
+    "days": 0,
+    "start": "2026-04-01",
+    "cmp": "y",
+    "pay": "cum",
+    "sen": "n",
+    "inc": 0,
+    "regime": "new",
+    "pan": "y"
+   },
+   "expect": {
+    "n.tax": 0,
+    "n.nil": 1,
+    "n.tds": 7000
+   }
+  },
+  {
+   "name": "Old regime, ₹20 lakh other income: ₹7,000 interest at 30% plus 4% cess = ₹2,184; return after tax (1,07,000 − 2,184) ÷ 1,00,000 − 1 = 4.816%",
+   "in": {
+    "mode": "fd",
+    "amt": 100000,
+    "rate": 7,
+    "yrs": 1,
+    "mon": 0,
+    "days": 0,
+    "start": "2026-04-01",
+    "cmp": "y",
+    "pay": "cum",
+    "sen": "n",
+    "inc": 2000000,
+    "regime": "old",
+    "pan": "y"
+   },
+   "expect": {
+    "n.tax": 2184,
+    "n.post": 104816
+   }
+  },
+  {
+   "name": "Same, return after tax: (1,07,000 − 2,184) ÷ 1,00,000 − 1 = 4.816% a year",
+   "in": {
+    "mode": "fd",
+    "amt": 100000,
+    "rate": 7,
+    "yrs": 1,
+    "mon": 0,
+    "days": 0,
+    "start": "2026-04-01",
+    "cmp": "y",
+    "pay": "cum",
+    "sen": "n",
+    "inc": 2000000,
+    "regime": "old",
+    "pan": "y"
+   },
+   "expect": {
+    "n.ypost": 0.04816
+   },
+   "tol": 1e-05
+  },
+  {
+   "name": "Old regime, senior, ₹20 lakh other income: 80TTB takes the whole ₹7,000, so no tax",
+   "in": {
+    "mode": "fd",
+    "amt": 100000,
+    "rate": 7,
+    "yrs": 1,
+    "mon": 0,
+    "days": 0,
+    "start": "2026-04-01",
+    "cmp": "y",
+    "pay": "cum",
+    "sen": "y",
+    "inc": 2000000,
+    "regime": "old",
+    "pan": "y"
+   },
+   "expect": {
+    "n.tax": 0
+   }
+  },
+  {
+   "name": "Payout FD ₹1,00,000 at 8% quarterly: ₹2,000 a quarter, ₹8,000 interest, the ₹1,00,000 comes back",
+   "in": {
+    "mode": "fd",
+    "amt": 100000,
+    "rate": 8,
+    "yrs": 1,
+    "mon": 0,
+    "days": 0,
+    "start": "2026-04-01",
+    "cmp": "q",
+    "pay": "out",
+    "sen": "n",
+    "inc": 0,
+    "regime": "new",
+    "pan": "y"
+   },
+   "expect": {
+    "n.payout": 2000,
+    "n.interest": 8000,
+    "n.maturity": 100000
+   }
+  },
+  {
+   "name": "Same, return before tax is the 8% simple rate; after tax with no tax due also 8%",
+   "in": {
+    "mode": "fd",
+    "amt": 100000,
+    "rate": 8,
+    "yrs": 1,
+    "mon": 0,
+    "days": 0,
+    "start": "2026-04-01",
+    "cmp": "q",
+    "pay": "out",
+    "sen": "n",
+    "inc": 0,
+    "regime": "new",
+    "pan": "y"
+   },
+   "expect": {
+    "n.ypre": 0.08,
+    "n.ypost": 0.08
+   },
+   "tol": 1e-05
+  },
+  {
+   "name": "No opening date: starts 1 April of the tax year, so one tax-year row for a 1-year FD",
+   "in": {
+    "mode": "fd",
+    "amt": 100000,
+    "rate": 7,
+    "yrs": 1,
+    "mon": 0,
+    "days": 0,
+    "start": "",
+    "cmp": "q",
+    "pay": "cum",
+    "sen": "n",
+    "inc": 0,
+    "regime": "new",
+    "pan": "y"
+   },
+   "expect": {
+    "n.years": 1,
+    "n.maturity": 107186
+   }
+  },
+  {
+   "name": "Rate not entered: asks for it",
+   "in": {
+    "mode": "fd",
+    "amt": 100000,
+    "rate": "",
+    "yrs": 1,
+    "mon": 0,
+    "days": 0,
+    "start": "2026-04-01",
+    "cmp": "q",
+    "pay": "cum",
+    "sen": "n",
+    "inc": 0,
+    "regime": "new",
+    "pan": "y"
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "FD under 7 days: asks for a longer tenure",
+   "in": {
+    "mode": "fd",
+    "amt": 100000,
+    "rate": 7,
+    "yrs": 0,
+    "mon": 0,
+    "days": 5,
+    "start": "2026-04-01",
+    "cmp": "q",
+    "pay": "cum",
+    "sen": "n",
+    "inc": 0,
+    "regime": "new",
+    "pan": "y"
+   },
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

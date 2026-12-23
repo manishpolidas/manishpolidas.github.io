@@ -30,7 +30,7 @@ def tools(ui):
         + ui.fs("Rent and HRA",
                 fld("hra", "HRA in your salary a year", "", "3,00,000", p="hra")
                 + fld("rent", "Rent you will pay in the year", "", "3,60,000", p="rent")
-                + seg("city", "City", [("metro", "One of the eight big cities"), ("other", "Elsewhere")], p="city"))
+                + seg("city", "City", [("metro", "One of the eight big cities"), ("other", "Elsewhere")], "Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune, Ahmedabad: 50% of basic; elsewhere 40%", p="city"))
         + ui.fs("80C (now section 123): the usual items",
                 fld("epf", "Your PF (EPF and VPF) a year", "", "86,400", p="epf")
                 + fld("prin", "Home-loan principal you repay in the year", "", "0", p="prin")

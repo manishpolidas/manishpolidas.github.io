@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 198,
+ "count": 200,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -1545,6 +1545,35 @@
     "regime": "new"
    },
    "empty": "Enter your salary and your bonus to see what you keep."
+  },
+  {
+   "slug": "cagr-xirr-calculator",
+   "name": "CAGR and XIRR calculator",
+   "group": "invest",
+   "blurb": "The yearly return you really got: CAGR from a start and end value, XIRR from dated cash flows you paste, and an after-tax estimate for shares and equity funds.",
+   "url": "https://manishpolidas.github.io/taxbachat/cagr-xirr-calculator/",
+   "keywords": [
+    "cagr",
+    "xirr",
+    "irr",
+    "annualised return",
+    "annualized return",
+    "compound annual growth rate",
+    "absolute return",
+    "mutual fund return",
+    "sip return",
+    "portfolio return",
+    "return on investment",
+    "money-weighted return",
+    "excel xirr"
+   ],
+   "example": {
+    "mode": "cagr",
+    "sv": "100000",
+    "ev": "200000",
+    "yrs": "3"
+   },
+   "empty": "Enter a start and end value, or paste your cash flows, to see the return."
   },
   {
    "slug": "dividend-tax-calculator",
@@ -4484,6 +4513,45 @@
     "profit": "2000000"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "fd-rd-calculator",
+   "name": "FD and RD calculator with tax",
+   "group": "money",
+   "blurb": "FD or RD maturity, the interest in each tax year, the bank’s TDS, tax at your slab and the return you keep after tax.",
+   "url": "https://manishpolidas.github.io/taxbachat/fd-rd-calculator/",
+   "keywords": [
+    "fd calculator",
+    "rd calculator",
+    "fixed deposit calculator",
+    "recurring deposit calculator",
+    "fd maturity",
+    "rd maturity",
+    "fd interest tax",
+    "tds on fd",
+    "quarterly compounding",
+    "fd payout",
+    "post tax return",
+    "form 121",
+    "15g",
+    "15h"
+   ],
+   "example": {
+    "mode": "fd",
+    "amt": "500000",
+    "rate": "7",
+    "yrs": "2",
+    "mon": "0",
+    "days": "0",
+    "start": "2026-10-01",
+    "cmp": "q",
+    "pay": "cum",
+    "sen": "n",
+    "inc": "1200000",
+    "regime": "new",
+    "pan": "y"
+   },
+   "empty": "Enter the amount, the rate and the tenure to see the maturity and the tax."
   },
   {
    "slug": "deposit-interest-tax-calculator",

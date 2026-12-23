@@ -4,7 +4,7 @@
  "law": "Income-tax Act, 2025",
  "updated": "2026-12-07",
  "note": "Information, not advice. Figures are at the 30% slab plus 4% cess before surcharge unless rate says otherwise. Many breaks share a cap, so never add them up.",
- "count": 224,
+ "count": 226,
  "breaks": [
   {
    "slug": "section-54-new-house",
@@ -7037,11 +7037,11 @@
    },
    "sources": [
     {
-     "name": "Income-tax Act, 2025, sections 21 and 23 (Gazette of India, 21 August 2025)",
+     "name": "Income-tax Act, 2025: sections 21 and 23, annual value and arrears or unrealised rent received later (Gazette pages 47 to 48)",
      "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
     }
    ],
-   "checked": "2026-12-08",
+   "checked": "2026-12-23",
    "changed_for_2026_27": null,
    "status": "open",
    "steps": [
@@ -7051,18 +7051,21 @@
     },
     {
      "title": "Tax it when it comes in",
-     "detail": "When arrears or old unpaid rent is recovered, report it that year."
+     "detail": "When arrears or old unpaid rent is recovered, report it under house property in the year you get it, not the year it was due (section 23(1))."
     },
     {
      "title": "Take a flat 30% off",
-     "detail": "On the amount recovered, with no bills."
+     "detail": "On the amount recovered, with no bills (section 23(3))."
     }
    ],
    "need": [
-    "Records of rent due and rent received"
+    "Records of rent due and rent received",
+    "Proof of what the tenant paid late, and when"
    ],
    "watch_out": [
-    "It is taxed even if you have sold the home by then."
+    "It is taxed even if you have sold the home by then (section 23(2)).",
+    "The flat 30% is the only deduction: interest and municipal tax don’t come off the amount recovered.",
+    "It works the same way in both regimes."
    ],
    "url": "https://manishpolidas.github.io/taxbachat/arrears-and-unrealised-rent/",
    "markdown": "https://manishpolidas.github.io/taxbachat/arrears-and-unrealised-rent.md"
@@ -12417,6 +12420,72 @@
    "markdown": "https://manishpolidas.github.io/taxbachat/seafarer-residency-rule.md"
   },
   {
+   "slug": "short-stay-foreign-employees",
+   "name": "Foreign nationals on a short work visit to India",
+   "summary": "If you’re a foreign citizen working for a foreign company that does no business in India, your pay for work done on a visit to India is tax-free in India, as long as your days in India add up to 90 or fewer in the tax year.",
+   "intro": "If you’re a foreign citizen working for a foreign company that does no business in India, your pay for work done on a visit to India is tax-free in India, as long as your days in India add up to 90 or fewer in the tax year.",
+   "topic": "NRIs and abroad",
+   "kind": "Tax-free income",
+   "done_by": "You",
+   "regime": "both",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": 0.312,
+   "deadline": null,
+   "for": [
+    "NRI",
+    "Salaried"
+   ],
+   "law": {
+    "income_tax_act_1961": "10(6)(vi), 10(6)(viii)",
+    "income_tax_act_2025": "11, Sch. IV",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 it was sections 10(6)(vi) and 10(6)(viii). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 11 and Schedule IV."
+   },
+   "source": {
+    "name": "Income Tax Department",
+    "url": "https://incometaxindia.gov.in/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025: section 11 and Schedule IV, serials 3 and 4, pay of short-stay foreign employees and foreign-ship crew (Gazette pages 516 to 517)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    }
+   ],
+   "checked": "2026-12-23",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Check your employer",
+     "detail": "You must be employed by a foreign enterprise that isn’t engaged in any trade or business in India. Working for its Indian branch or office doesn’t count."
+    },
+    {
+     "title": "Count your days",
+     "detail": "Add up every day you spend in India in the tax year, 1 April to 31 March. The total must be 90 days or fewer."
+    },
+    {
+     "title": "Keep the pay off the Indian books",
+     "detail": "Your pay must not be claimed as an expense against any income your employer is taxed on in India."
+    },
+    {
+     "title": "Miss a condition? Check the treaty",
+     "detail": "Then the pay for your India work is taxed in India (section 11(2)). India’s tax treaty with your home country may still exempt it on its own terms; a CA can check."
+    }
+   ],
+   "need": [
+    "Passport stamps or travel records for each day in India",
+    "A letter from your employer saying it has no business in India and bears your pay itself"
+   ],
+   "watch_out": [
+    "Only pay for work done in India is covered. Any other Indian income, such as interest or rent, is taxed as usual.",
+    "Crew of a foreign ship have their own rule: a non-resident who isn’t an Indian citizen pays no tax on salary for work on a foreign ship if the stay in India is 90 days or fewer in the year (Schedule IV, serial 4).",
+    "Count the days in the tax year, not the calendar year: two visits either side of 1 April fall in different years."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/short-stay-foreign-employees/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/short-stay-foreign-employees.md"
+  },
+  {
    "slug": "reverse-mortgage",
    "name": "Reverse mortgage for seniors",
    "summary": "If you are 60 or over and own your home, a reverse mortgage pays you a monthly sum or a lump sum against it. What you receive is a loan, so it isn’t taxed, and pledging the house isn’t a sale.",
@@ -14081,6 +14150,72 @@
    ],
    "url": "https://manishpolidas.github.io/taxbachat/gallantry-and-disability-pensions/",
    "markdown": "https://manishpolidas.github.io/taxbachat/gallantry-and-disability-pensions.md"
+  },
+  {
+   "slug": "family-pension-for-armed-forces-killed-on-duty",
+   "name": "Family pension when a soldier dies on operational duty",
+   "summary": "The family pension paid to the widow, children or nominated heirs of a member of the armed forces or paramilitary forces who died on operational duty, such as enemy action, a border skirmish, a terrorist attack or a rescue in a natural calamity, is fully tax-free in both regimes.",
+   "intro": "The family pension paid to the widow, children or nominated heirs of a member of the armed forces or paramilitary forces who died on operational duty, such as enemy action, a border skirmish, a terrorist attack or a rescue in a natural calamity, is fully tax-free in both regimes.",
+   "topic": "Special cases",
+   "kind": "Tax-free income",
+   "done_by": "You",
+   "regime": "both",
+   "up_to_inr": null,
+   "worked_on": null,
+   "rate": 0.312,
+   "deadline": null,
+   "for": [
+    "Armed forces",
+    "Government job"
+   ],
+   "law": {
+    "income_tax_act_1961": "10(19), Rule 2H",
+    "income_tax_act_2025": "11, Sch. III, Rule 281",
+    "other": null,
+    "in_words": "Under the Income-tax Act, 1961 and its rules it was section 10(19) and Rule 2H. Under the Income-tax Act, 2025 and its rules, which apply from 1 April 2026, it is section 11, Schedule III and Rule 281."
+   },
+   "source": {
+    "name": "Income Tax Department",
+    "url": "https://incometaxindia.gov.in/"
+   },
+   "sources": [
+    {
+     "name": "Income-tax Act, 2025: section 11 and Schedule III, serial 16, family pension on a death in operational duties (Gazette page 507)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    },
+    {
+     "name": "Income-tax Rules, 2026, rule 281: circumstances of death in operational duties and the certificate (PDF, e-filing portal)",
+     "url": "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf"
+    }
+   ],
+   "checked": "2026-12-23",
+   "changed_for_2026_27": null,
+   "status": "open",
+   "steps": [
+    {
+     "title": "Check the circumstances",
+     "detail": "Rule 281 lists them: violence, kidnapping or attacks by terrorists or anti-social elements; action against extremists; enemy action in war; a peacekeeping mission abroad; border skirmishes; laying or clearing mines, or mine explosions in operational areas near the border or the Line of Control; and aid to the civil power in natural calamities, rescue operations, riots or revolts."
+    },
+    {
+     "title": "Get the certificate",
+     "detail": "The head of the department where the member last served, or the service headquarters, certifies that the death happened on operational duty in one of those circumstances (rule 281(2))."
+    },
+    {
+     "title": "Show it as exempt",
+     "detail": "Give a copy of the certificate to the bank or office that pays the pension, and show the family pension as exempt income in your return."
+    }
+   ],
+   "need": [
+    "The certificate from the head of department or service headquarters",
+    "The pension payment order for the family pension"
+   ],
+   "watch_out": [
+    "Only the widow, children or nominated heirs qualify.",
+    "Without the certificate it is an ordinary family pension, taxed as other income after the standard family pension deduction.",
+    "A gallantry award pension, and the family pension that follows it, is tax-free under its own entry (Schedule III, serials 14 and 15)."
+   ],
+   "url": "https://manishpolidas.github.io/taxbachat/family-pension-for-armed-forces-killed-on-duty/",
+   "markdown": "https://manishpolidas.github.io/taxbachat/family-pension-for-armed-forces-killed-on-duty.md"
   },
   {
    "slug": "mact-interest",

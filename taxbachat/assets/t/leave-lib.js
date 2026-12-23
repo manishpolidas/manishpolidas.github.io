@@ -75,9 +75,10 @@
   };
 
   // Tax for 2026-27 on salary v.sal (plus other income v.oth), with and without an extra lump sum taxed as salary.
-  // v.regime, v.age and v.ded (old regime deductions) come from the form.
+  // v.regime, v.age and v.ded (old regime deductions) come from the form. The form says the deductions are ignored in
+  // the new regime, so they go in as dedOld only (TB.tax.compute takes a plain `ded` in both regimes).
   L.extraTax = function (v, extra) {
-    var o = { regime: v.regime === "old" ? "old" : "new", age: v.age, salary: v.sal || 0, other: v.oth || 0, ded: v.ded || 0 };
+    var o = { regime: v.regime === "old" ? "old" : "new", age: v.age, salary: v.sal || 0, other: v.oth || 0, dedOld: v.ded || 0, dedNew: 0 };
     var a = TB.tax.compute(o);
     var b = TB.tax.compute(Object.assign({}, o, { salary: o.salary + Math.max(0, extra) }));
     return { without: a, withIt: b, tax: b.total - a.total };

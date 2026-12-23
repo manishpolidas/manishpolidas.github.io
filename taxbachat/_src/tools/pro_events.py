@@ -31,7 +31,7 @@ def tools(ui):
              "Gross pay used for tax = CTC less employer PF, employer NPS above its limit stays taxable, and gratuity.")
         + fs("Rent, you and your claims",
              fld("rent", "Rent paid a year", "Before any move", "0", p="rent")
-             + seg("city", "City you live in now", [("metro", "8 big cities"), ("other", "Elsewhere")], p="city")
+             + seg("city", "City you live in now", [("metro", "8 big cities"), ("other", "Elsewhere")], "Big 8: Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune, Ahmedabad", p="city")
              + fld("age", "Your age", "Years", "35", p="age")
              + seg("regime", "Regime you use now", [("best", "Cheaper"), ("new", "New"), ("old", "Old")], p="regime")
              + fld("d80self", "Health premium: you, spouse and children", "Paid in the year", "0")
@@ -61,7 +61,7 @@ def tools(ui):
              chk("evMove", "I am moving to another city")
              + fld("evMoveMonths", "Months in the new city this year", "1 to 11", "6", dec=True)
              + fld("evMoveRent", "Rent in the new city, a year", "The yearly figure, even if you pay it for fewer months", "0")
-             + seg("evMoveCity", "New city", [("metro", "8 big cities"), ("other", "Elsewhere")]))
+             + seg("evMoveCity", "New city", [("metro", "8 big cities"), ("other", "Elsewhere")], "Big 8: Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune, Ahmedabad"))
         + fs("Marriage",
              chk("evMarry", "I am getting, or got, married this year")
              + fld("evMarryInc", "Your spouse’s income a year", "Blank or 0 if none", "0")

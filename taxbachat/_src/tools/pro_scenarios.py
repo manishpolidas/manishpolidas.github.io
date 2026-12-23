@@ -37,7 +37,7 @@ def tools(ui):
                 + fld(p + "lta", "LTA a year", "Old regime; taken as claimed against tickets", "same as Today")
                 + fld(p + "car", "Car lease a year", "Taxed at a flat monthly value; see the notes", "same as Today")
                 + fld(p + "rent", "Rent a year", "", "same as Today")
-                + seg(p + "city", "City", [("same", "As Today"), ("metro", "8 big cities"), ("other", "Elsewhere")])
+                + seg(p + "city", "City", [("same", "As Today"), ("metro", "8 big cities"), ("other", "Elsewhere")], "Big 8: Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune, Ahmedabad")
                 + fld(p + "homeInt", "Home-loan interest a year: your share", "", "same as Today")
                 + fld(p + "homePrin", "Home-loan principal a year: your share", "", "same as Today")
                 + fld(p + "c80", "Other 80C a year", "PPF, ELSS, life insurance; not your PF", "same as Today")
@@ -65,7 +65,7 @@ def tools(ui):
              "Cash pay = package less employer PF, gratuity, employer NPS, car lease and your own PF, then less tax.")
         + fs("Today: where you live and what you claim",
              fld("rent", "Rent paid a year", "", "0", p="rent")
-             + seg("city", "City", [("metro", "8 big cities"), ("other", "Elsewhere")], p="city")
+             + seg("city", "City", [("metro", "8 big cities"), ("other", "Elsewhere")], "Big 8: Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune, Ahmedabad", p="city")
              + fld("age", "Your age", "Years", "35", p="age")
              + seg("regime", "Regime you use now", [("best", "Cheaper"), ("new", "New"), ("old", "Old")], p="regime")
              + fld("d80self", "Health premium: you, spouse and children", "Paid in the year", "0")

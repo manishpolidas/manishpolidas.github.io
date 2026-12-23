@@ -1,8 +1,9 @@
 """Deposit return calculator: what an FD, RD or post office deposit leaves after TDS and tax on the interest.
 TDS and deduction figures follow tools/deposit_interest.py and tools/tds_tcs.py (int-bank, int-bank-senior).
-Script: static/t/dep-return.js. See _src/TOOLS.md."""
+Script: static/t/dep-return.js, after static/t/dep-common.js (shared with the FD and RD calculator). See _src/TOOLS.md."""
 
 from tools.schemes_save import S_RATES  # the sources the tax-saver FD page cites for the post office deposit
+from tools.fd_rd import bank_tds  # the bank TDS limits and rates, shared with the FD and RD calculator
 
 VERIFIED = "2026-12-09"
 
@@ -49,7 +50,7 @@ def tools(ui):
         lede="Enter the rate you were offered. You see the maturity value, the interest each year, the TDS a bank is likely to cut, "
              "the tax on the interest at your slab, and the yield you keep after tax and after inflation.",
         form=form,
-        script="t/dep-return.js",
+        script="t/dep-return.js", scripts=("t/dep-common.js",), data=dict(tds=bank_tds()),
         example={"sch": "fdc", "amt": "500000", "rate": "7", "cmp": "q", "yrs": "3", "mon": "0", "sen": "n", "pan": "y", "regime": "new",
                  "inc": "1200000", "infl": "5"},
         empty="Enter the amount, the rate and the tenure to see the return.",

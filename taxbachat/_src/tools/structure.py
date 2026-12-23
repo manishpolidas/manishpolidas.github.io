@@ -337,7 +337,7 @@ def payslip(ui):
               + fld("net", "Net pay on the slip", "Optional: to check that the sum adds up"))
         + ui.fs("About you",
                 seg("regime", "Regime HR uses", [("new", "New"), ("old", "Old")], p="regime")
-                + seg("city", "Where you live", [("metro", "Big 8 city"), ("other", "Elsewhere")], p="city")
+                + seg("city", "Where you live", [("metro", "Big 8 city"), ("other", "Elsewhere")], "Big 8: Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune, Ahmedabad", p="city")
                 + ui.sel("state", "Your state", states, "For professional tax", p="state")
                 + fld("rent", "Rent you pay in a year", "Old regime: for the HRA check", p="rent"))
         + ui.opt("For the tax check",

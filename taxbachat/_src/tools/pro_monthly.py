@@ -39,7 +39,7 @@ def tools(ui):
                 fld("basic", "Basic pay and DA a year", "Blank: half of your CTC from step 1, else 40% of pay", "7,20,000", p="basic")
                 + fld("hra", "HRA in your pay a year", "", "3,00,000", p="hra")
                 + fld("rent", "Rent you pay in the year", "", "3,60,000", p="rent")
-                + seg("city", "City", [("metro", "One of the eight big cities"), ("other", "Elsewhere")], p="city"))
+                + seg("city", "City", [("metro", "One of the eight big cities"), ("other", "Elsewhere")], "Big 8: Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune, Ahmedabad", p="city"))
         + ui.fs("Deductions you have declared or made",
                 fld("epf", "Your PF (EPF and VPF) a year", "", "86,400", p="epf")
                 + fld("enps", "Employer’s NPS a year", "Paid through payroll; both regimes", "0")

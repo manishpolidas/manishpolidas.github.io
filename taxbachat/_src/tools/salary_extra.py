@@ -81,7 +81,7 @@ def tools(ui):
                  ["Hotel on arrival", "Tax-free for 15 days or less on a transfer; longer, the whole stay is valued", "Rule 15: the lower of the bill and 24% of salary for the days"],
                  ["Lump-sum allowance", "Taxable, except what you spend on the move and can show bills for", "An allowance not spent on the move is salary"],
                  ["Brokerage", "Taxable", "Your employer is paying your personal expense, a perquisite"],
-                 ["Rent deposit", "Only the notional interest is taxed", "Treated as an interest-free loan, at the SBI rate; ignored up to ₹20,000"],
+                 ["Rent deposit", "Only the notional interest is taxed", "Treated as an interest-free loan, at the SBI rate; not valued while your loans from the employer total ₹2 lakh or less (rule 15)"],
                  ["Joining bonus", "Taxable", "It is salary, however it is paid"]])),
             ("Worked example", "<p>You are transferred, on a salary of ₹18 lakh in the new regime. Your employer pays ₹40,000 of fares, ₹60,000 for movers and ₹5,000 for insurance against bills, "
              "a hotel for 10 days at ₹90,000, a ₹1 lakh lump sum with no bills and a ₹2 lakh bonus. Fares, goods and insurance (₹1,05,000) and the 10-day hotel (₹90,000) are tax-free. "
@@ -124,7 +124,7 @@ def tools(ui):
         + ui.fs("Rent and home loan",
                 fld("hra", "HRA a year", "", "5,00,000", p="hra")
                 + fld("rent", "Rent you pay a year", "", "4,20,000", p="rent")
-                + seg("city", "Where you rent", [("metro", "8 big cities"), ("other", "Elsewhere")], p="city")
+                + seg("city", "Where you rent", [("metro", "8 big cities"), ("other", "Elsewhere")], "Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune, Ahmedabad: 50% of basic; elsewhere 40%", p="city")
                 + fld("home", "Home-loan interest a year", "Home you live in", "0", p="home"))
         + ui.fs("Deductions and other income",
                 fld("c80", "Other 80C investments", "PPF, ELSS, life insurance, children’s tuition: not your PF", "0")

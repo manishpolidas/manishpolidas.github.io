@@ -128,3 +128,38 @@ class _Lazy:
 
 
 F = _Lazy()
+
+
+# --- add-only block (R62 page_figures): every tax year tax.js holds, for the pages that compare years ---
+YEARS_NODE = r"""
+const fs = require("fs"), vm = require("vm");
+const ctx = { window: { TB: {} } }; ctx.window.window = ctx.window;
+vm.runInNewContext(fs.readFileSync(process.env.TAX_JS, "utf8"), ctx);
+const T = ctx.window.TB.tax, out = {}, sl = function (a) { return a.map(function (b) { return [b.from, b.to === Infinity ? null : b.to, b.rate]; }); };
+T.YEARS.forEach(function (y) { out[y] = { slabs: sl(T.slabsFor("new", 30, true, y)), std: T.stdFor(y), rebate: T.rebateFor(y) }; });
+console.log(JSON.stringify({ years: out, old: { 0: sl(T.slabsFor("old", 30, true, T.YEAR)), 60: sl(T.slabsFor("old", 60, true, T.YEAR)),
+  80: sl(T.slabsFor("old", 80, true, T.YEAR)) } }));
+"""
+_years = None
+
+
+def years():
+    """{"years": {"2023-24": {"slabs": [(from, to or None, rate), ...], "std": 50000, "rebate": {"upto", "max"}}, ...},
+    "old": {"0"|"60"|"80": old-regime slabs by age}}: every tax year static/tax.js holds (oldest first), and the old
+    regime, for the pages that set the years side by side (tools/tax_calendar.py, tools/core.py). Read once per build."""
+    global _years
+    if _years is None:
+        node = shutil.which("node")
+        if not node:
+            raise RuntimeError("taxjs: node is required at build time (the slabs come from static/tax.js) but was not found")
+        r = subprocess.run([node, "-e", YEARS_NODE], env={"PATH": "", "TAX_JS": str(TAX_JS)},
+                           capture_output=True, text=True, timeout=60)
+        if r.returncode != 0:
+            raise RuntimeError("taxjs: node failed running static/tax.js:\n" + r.stderr)
+        d = json.loads(r.stdout)
+        for y in d["years"].values():
+            y["slabs"] = [tuple(s) for s in y["slabs"]]
+        d["old"] = {k: [tuple(s) for s in v] for k, v in d["old"].items()}
+        _years = d
+    return _years
+# --- end page_figures block ---

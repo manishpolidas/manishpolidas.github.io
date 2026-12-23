@@ -206,6 +206,7 @@ def tools(ui):
 
     missing = dict(
         slug="missing-tax-benefits",
+        next=[("tax-gap-score", "Your tax gap score out of 100"), ("tax-health-card", "Make a tax health card to share")],
         group="tax",
         also=["filing"],
         order=3,
@@ -360,6 +361,7 @@ def tools(ui):
 
     checker = dict(
         slug="deduction-checker",
+        next=[("missing-tax-benefits", "Am I missing any tax benefits?"), ("tax-gap-score", "Your tax gap score out of 100")],
         group="tax",
         also=["filing"],
         order=31,

@@ -2706,12 +2706,79 @@ def extra_keys(e):
     return " ".join(ks)
 
 
-def cards(entries):
+def cards(entries, fresh=None):
+    """fresh: {slug: last day of its "New" chip} (the calculators hub), as data-new on the card. hub.js draws the chip up
+    to and including that day, by India time like [data-until] (a short attribute, not a hidden chip on every card,
+    keeps the hub inside its page budget)."""
+    fresh = fresh or {}
+
     def one(e):
         k = extra_keys(e)
-        return (f'<a href="{e["url"]}" data-s="{e["slug"]}"' + (f' data-k="{E(k)}"' if k else "") + '>'
+        return (f'<a href="{e["url"]}" data-s="{e["slug"]}"' + (f' data-k="{E(k)}"' if k else "")
+                + (f' data-new="{fresh[e["slug"]]}"' if e["slug"] in fresh else "") + '>'
                 f'<b>{E(e["name"])}</b><span>{E(e["blurb"])}</span></a>')
     return '<div class="tcards">' + "".join(one(e) for e in entries) + "</div>"
+
+
+# ---- Round 62: calculators hub "New" chips and "Recently added" row (add-only block) ----
+NEW_DAYS = 30  # a calculator is "New" on the hub for this many days after it first appeared
+HUB_CSS = ("<style>.tcards i.tn{display:inline-block;vertical-align:2px;margin:0 0 0 6px;padding:0 6px;border:1px solid var(--accText);"
+           "border-radius:999px;font-size:11.5px;font-weight:600;line-height:17px;letter-spacing:.02em;color:var(--accText)}"
+           ".tkh{margin:6px 0 0;font-size:13px;color:var(--muted)}.tkh kbd{font:600 12.5px var(--f);padding:0 5px;"
+           "border:1px solid var(--rule);border-radius:4px;background:var(--face)}"
+           ".tcount{margin:10px 0 0;font-size:14.5px;color:var(--muted);min-height:1.4em}"
+           "@media (hover:none),(pointer:coarse){.tkh{display:none}}</style>")
+
+
+def build_day():
+    """The day the build runs, by India time; TB_TODAY=YYYY-MM-DD pins it (tests/all.py --date sets it)."""
+    d = os.environ.get("TB_TODAY", "")
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", d):
+        return datetime.date.fromisoformat(d)
+    return (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=5, minutes=30)).date()
+
+
+def hub_added(entries):
+    """{slug: day the calculator first appeared}, as on /whats-new/ (tools/whats_new.py): whats_new.json from git, else
+    the calculator's `verified` day, else config.UPDATED. Days before whats_new.SINCE (the site's first days) are left out."""
+    from tools import whats_new as WN
+    snap = WN._snapshot()
+    out = {}
+    for e in entries:
+        d = snap.get(e["slug"]) or TOOLBY.get(e["slug"], {}).get("verified") or C.UPDATED
+        if d >= WN.SINCE:
+            out.setdefault(e["slug"], d)
+    return out
+
+
+def hub_fresh(added, today=None):
+    """{slug: last day of its "New" chip} for calculators that are still new on the build day."""
+    today = today or build_day()
+    out = {}
+    for s, d in added.items():
+        until = datetime.date.fromisoformat(d) + datetime.timedelta(days=NEW_DAYS - 1)
+        if until >= today:
+            out[s] = until.isoformat()
+    return out
+
+
+def hub_recent(entries, added, n=6):
+    """The "Recently added" row: the n calculators that appeared last, newest first."""
+    seen, rows = set(), []
+    for e in entries:
+        if e["slug"] in added and e["slug"] not in seen:
+            seen.add(e["slug"])
+            rows.append(e)
+    rows.sort(key=lambda e: (-datetime.date.fromisoformat(added[e["slug"]]).toordinal(), e["name"].lower()))
+    if not rows:
+        return ""
+    def one(e):
+        d = datetime.date.fromisoformat(added[e["slug"]])
+        return (f'<a href="{e["url"]}"><b>{E(e["name"])}</b><span>{E(e["blurb"])}</span>'
+                f'<i>Added <time datetime="{d.isoformat()}">{d.day} {d.strftime("%B %Y")}</time></i></a>')
+    return (f'<section id="tnew"><div class="sec"><h2>Recently added</h2><span><a href="{C.BASE}whats-new/">What’s new</a></span></div>'
+            f'<div class="tcards">{"".join(one(e) for e in rows[:n])}</div></section>')
+# ---- end Round 62 block ----
 
 
 def build_tools():
@@ -2719,24 +2786,32 @@ def build_tools():
         build_tool(t)
     E_ = hub_entries()
     n = len(E_)
+    added = hub_added(E_)
+    fresh = hub_fresh(added)
     secs = []
     for g, (name, slug, line) in GROUPS.items():
         es = [e for e in E_ if e["group"] == g or g in e.get("also", [])]
         if es:
-            secs.append(f'<section class="tgrp" id="{slug}"><div class="sec"><h2><a href="{group_url(g)}">{E(name)}</a></h2>'
-                        f'<span>{len(es)} {"calculator" if len(es) == 1 else "calculators"}</span></div>{cards(es)}</section>')
+            cnt = f'{len(es)} {"calculator" if len(es) == 1 else "calculators"}'
+            secs.append(f'<section class="tgrp" id="{slug}"><div class="sec"><h2>'
+                        f'<a href="{group_url(g)}">{E(name)}</a> <span class="vh">({cnt})</span></h2>'
+                        f'<span aria-hidden="true" data-n="{len(es)}">{cnt}</span></div>{cards(es, fresh)}</section>')
     body = (
         f'<main class="w"><article class="bp">{crumb((None, "Calculators"))}<h1>Tax calculators</h1>'
         f'<p class="lede">{n} calculators and checkers for tax year {C.TAX_YEAR}, from your take-home pay to capital gains, '
         f'GST and NRI rules. Each shows how it worked out the answer. Your numbers stay in this browser. '
         f'Want a quick answer for one salary? See <a href="{C.BASE}income-tax-on-salary/">income tax by salary, from ₹5 lakh to ₹1 crore</a>.</p>'
         f'{deadline_card()}'
-        f'<div class="fx2"><label class="vh" for="tq">Find a calculator</label>'
-        f'<input id="tq" type="search" placeholder="Find a calculator: HRA, gratuity, crypto, GST…" autocomplete="off"></div>'
+        f'{HUB_CSS}<div class="fx2"><label class="vh" for="tq">Find a calculator</label>'
+        f'<input id="tq" type="search" placeholder="Find a calculator: HRA, gratuity, crypto, GST…" autocomplete="off" '
+        f'aria-keyshortcuts="/" aria-describedby="tcount">'
+        f'<p class="tkh" id="tkh" hidden>Press <kbd>/</kbd> to jump to this search.</p>'
+        f'<p class="tcount" id="tcount" role="status" aria-live="polite" aria-atomic="true"></p></div>'
         f'<section id="tfavs" hidden><div class="sec"><h2>Your favourites</h2><span>Kept in this browser</span></div>'
         f'<div class="tcards" id="tfavl"></div></section>'
         f'<section id="trec" hidden><div class="sec"><h2>Pick up where you left off</h2><span>Saved in this browser</span></div>'
         f'<div class="tcards" id="trecl"></div></section>'
+        f'{hub_recent(E_, added)}'
         f'<p class="none" id="tnone" hidden>No calculator matches that. Try fewer words.</p>'
         f'{"".join(secs)}</article></main>'
     )

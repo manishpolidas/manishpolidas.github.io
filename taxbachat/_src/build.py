@@ -1442,6 +1442,7 @@ GUIDE_RELATED["agricultural-extension-project"] = [
 GUIDE_NEXT["agricultural-extension-project"] = (
     "co-operative-society-deduction/", "A farmers' co-operative? How a society deducts its farm, dairy and marketing profit")
 # ---- END round-61 farmer-producer
+<<<<<<< HEAD
 # ---- BEGIN round-62 fd-rd (GUIDE_CALC additions: the guides the FD and RD calculator lists)
 GUIDE_CALC.update({
     "tds-on-interest-for-seniors-above-1-lakh": ("fd-rd-calculator", "TDS and tax on your FD or RD interest"),
@@ -1449,6 +1450,21 @@ GUIDE_CALC.update({
     "form-15g-15h": ("form-15g-15h-checker", "whether you can give Form 121"),
 })
 # ---- END round-62 fd-rd
+=======
+# ---- BEGIN round-62 breaks (rent arrears, short-stay foreign employees, family pension on a death in operational
+# duties: no calculator works out any of them, so a Related tools line under the lede)
+GUIDE_CALC_SKIP.update({
+    "arrears-and-unrealised-rent": "rental: the calculators work out a year's rent, not arrears recovered later",
+    "short-stay-foreign-employees": "nri: a days count and conditions, nothing to work out",
+    "family-pension-for-armed-forces-killed-on-duty": "exempt: nothing to work out",
+})
+GUIDE_RELATED.update({
+    "arrears-and-unrealised-rent": ["rental-income-tax-calculator", "multiple-properties-tax-calculator", "income-heads-finder"],
+    "short-stay-foreign-employees": ["residential-status-calculator", "india-days-tracker", "dtaa-benefit-checker"],
+    "family-pension-for-armed-forces-killed-on-duty": ["family-pension-tax-calculator", "income-heads-finder", "which-itr-form"],
+})
+# ---- END round-62 breaks
+>>>>>>> worktree-agent-a572d640b92203c07
 
 
 def guide_calc(b):

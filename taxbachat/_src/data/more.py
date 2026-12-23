@@ -271,6 +271,45 @@ B = [
         ],
         checked="2026-12-22",
     ),
+    # ---- BEGIN round-62 breaks (short-stay foreign employees: Schedule IV, serials 3 and 4)
+    # Gazette text, Schedule IV (page 516), serial 3: "Any remuneration received as an employee for services rendered by
+    # him during his stay in India" | "A person who is an employee of a foreign enterprise, not being a citizen of India"
+    # | "(a) The foreign enterprise is not engaged in any trade or business in India; (b) his stay in India does not
+    # exceed in the aggregate a period of ninety days in such tax year; and (c) such remuneration is not liable to be
+    # deducted from the income of the employer chargeable under this Act." Serial 4 (page 517): salary of a
+    # non-resident, non-citizen for employment on a foreign ship, stay not over ninety days. Section 11(2) (page 36): if a
+    # condition fails, the income is taxed. Section 202(2) (page 227) does not list Schedule IV: both regimes.
+    dict(
+        slug="short-stay-foreign-employees",
+        name="Foreign nationals on a short work visit to India",
+        short="Short-stay foreign employees",
+        line="If you're a foreign citizen working for a foreign company that does no business in India, your pay for work done on a visit to India is tax-free in India, as long as your days in India add up to 90 or fewer in the tax year.",
+        meta="A foreign citizen working for a foreign firm with no business in India pays no Indian tax on pay for India work if the stays total 90 days or fewer in the year.",
+        topic="nri", kind="Exemption", by="Y", regime="both",
+        upto=0, basis="",
+        dl="", who=["nri", "salaried"],
+        old="10(6)(vi), 10(6)(viii)", new="11, Sch. IV", src="itd",
+        steps=[
+            ("Check your employer", "You must be employed by a foreign enterprise that isn't engaged in any trade or business in India. Working for its Indian branch or office doesn't count."),
+            ("Count your days", "Add up every day you spend in India in the tax year, 1 April to 31 March. The total must be 90 days or fewer."),
+            ("Keep the pay off the Indian books", "Your pay must not be claimed as an expense against any income your employer is taxed on in India."),
+            ("Miss a condition? Check the treaty", "Then the pay for your India work is taxed in India (section 11(2)). India's tax treaty with your home country may still exempt it on its own terms; a CA can check."),
+        ],
+        need=[
+            "Passport stamps or travel records for each day in India",
+            "A letter from your employer saying it has no business in India and bears your pay itself",
+        ],
+        watch=[
+            "Only pay for work done in India is covered. Any other Indian income, such as interest or rent, is taxed as usual.",
+            "Crew of a foreign ship have their own rule: a non-resident who isn't an Indian citizen pays no tax on salary for work on a foreign ship if the stay in India is 90 days or fewer in the year (Schedule IV, serial 4).",
+            "Count the days in the tax year, not the calendar year: two visits either side of 1 April fall in different years.",
+        ],
+        refs=[
+            ("Income-tax Act, 2025: section 11 and Schedule IV, serials 3 and 4, pay of short-stay foreign employees and foreign-ship crew (Gazette pages 516 to 517)", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
+        ],
+        checked="2026-12-23",
+    ),
+    # ---- END round-62 breaks (short-stay foreign employees)
     # ------------------------------------------------------------------ senior
     dict(
         slug="higher-basic-exemption-for-seniors",
@@ -509,6 +548,43 @@ B = [
         ],
         checked="2026-12-09",
     ),
+    # ---- BEGIN round-62 breaks (family pension on death in operational duties: Schedule III, serial 16, rule 281)
+    # Gazette text, Schedule III (page 507), serial 16: "Family pension received." | "Widow or children or nominated
+    # heirs of a member of the armed forces (including paramilitary forces) of the Union." | "The death of such member
+    # has occurred in the course of operational duties in such circumstances and subject to such conditions, as may be
+    # prescribed." Rules, 2026, rule 281 lists the circumstances and the certificate. Section 202(2) (page 227) leaves
+    # out only Schedule III serials 5 to 8, 11, 12, 13 and 17, so serial 16 holds in both regimes.
+    dict(
+        slug="family-pension-for-armed-forces-killed-on-duty",
+        name="Family pension when a soldier dies on operational duty",
+        short="Armed forces family pension (duty death)",
+        line="The family pension paid to the widow, children or nominated heirs of a member of the armed forces or paramilitary forces who died on operational duty, such as enemy action, a border skirmish, a terrorist attack or a rescue in a natural calamity, is fully tax-free in both regimes.",
+        meta="Family pension to the widow, children or heirs of armed forces or paramilitary personnel who die on operational duty is fully tax-free in both regimes.",
+        topic="special", kind="Exemption", by="Y", regime="both",
+        upto=0, basis="",
+        dl="", who=["armed", "govt"],
+        old="10(19), Rule 2H", new="11, Sch. III, Rule 281", src="itd",
+        steps=[
+            ("Check the circumstances", "Rule 281 lists them: violence, kidnapping or attacks by terrorists or anti-social elements; action against extremists; enemy action in war; a peacekeeping mission abroad; border skirmishes; laying or clearing mines, or mine explosions in operational areas near the border or the Line of Control; and aid to the civil power in natural calamities, rescue operations, riots or revolts."),
+            ("Get the certificate", "The head of the department where the member last served, or the service headquarters, certifies that the death happened on operational duty in one of those circumstances (rule 281(2))."),
+            ("Show it as exempt", "Give a copy of the certificate to the bank or office that pays the pension, and show the family pension as exempt income in your return."),
+        ],
+        need=[
+            "The certificate from the head of department or service headquarters",
+            "The pension payment order for the family pension",
+        ],
+        watch=[
+            "Only the widow, children or nominated heirs qualify.",
+            "Without the certificate it is an ordinary family pension, taxed as other income after the standard family pension deduction.",
+            "A gallantry award pension, and the family pension that follows it, is tax-free under its own entry (Schedule III, serials 14 and 15).",
+        ],
+        refs=[
+            ("Income-tax Act, 2025: section 11 and Schedule III, serial 16, family pension on a death in operational duties (Gazette page 507)", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
+            ("Income-tax Rules, 2026, rule 281: circumstances of death in operational duties and the certificate (PDF, e-filing portal)", "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf"),
+        ],
+        checked="2026-12-23",
+    ),
+    # ---- END round-62 breaks (family pension on death in operational duties)
     dict(
         slug="mact-interest",
         name="Interest on motor accident compensation",

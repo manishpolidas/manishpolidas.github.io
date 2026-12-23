@@ -68,4 +68,34 @@
   B.near = function (n, lim) { return Math.abs(n - lim) < 1e5 ? TB.T.money(n) : TB.T.lakh(n); };
   // "₹2.5 crore" style for limits.
   B.lim = function (n) { return TB.T.lakh(n); };
+
+  // ---- BEGIN round-61 freelancer engine: shared by the freelancer tax calculator (biz-freelancer.js) and the
+  // freelancer rate calculator (biz-rate.js), so the rate page's fee fed back into the tax page gives the same tax.
+  // Needs t/audit-rule.js. o: fees (Indian and foreign, before TDS and GST), exp (costs for the actual-profit route),
+  // listed (a profession on the 50% list), cash (fees received in cash), age, sal, other (other income), ded (old-regime
+  // deductions). The 50% scheme (section 58(2), Table Sl. No. 3) is open when TB.auditRule says the receipts are in its
+  // scope: a listed profession, up to ₹75 lakh with cash at 5% or less, ₹50 lakh otherwise.
+  B.freelance = function (o) {
+    var fees = Math.max(0, +o.fees || 0), exp = Math.max(0, +o.exp || 0), cash = Math.min(fees, Math.max(0, +o.cash || 0));
+    var age = +o.age || 0, sal = Math.max(0, +o.sal || 0), intr = Math.max(0, +o.other || 0), ded = Math.max(0, +o.ded || 0);
+    var actual = fees - exp, listed = o.listed !== false;
+    var ar = TB.auditRule({ kind: "prof", turnover: fees, cash: cash, listed: listed });
+    var ok = ar.scope, plim = ar.plim, pres = ar.deemed;
+    var both = function (profit) {
+      return TB.tax.both({ age: age, salary: sal, other: Math.max(0, intr + profit), dedOld: ded, dedNew: 0 });
+    };
+    var none = o.none || both(0), P = ok ? both(pres) : null, A = both(actual);
+    var best = function (x) { return x[x.best]; };
+    var R = ok ? P : A, t = best(R);
+    var tiA = best(A).ti, exA = B.basic(A.best, age, true);
+    return {
+      fees: fees, exp: exp, actual: actual, cash: cash, share: fees ? cash / fees : 0, listed: listed, ok: ok, plim: plim, pres: pres,
+      none: none, P: P, A: A, R: R, route: ok ? "pres" : "books", rb: R.best, t: t,
+      taxP: P ? best(P).total : null, taxA: best(A).total, tiA: tiA, exA: exA,
+      // Declaring 50% within the scheme's limit keeps you out of audit (section 63(2)).
+      auditA: (ok && actual < pres && tiA > exA) || (fees > 5e6 && !ok),
+      keep: fees + sal + intr - exp - t.total, extra: t.total - best(none).total
+    };
+  };
+  // ---- END round-61 freelancer engine
 })();

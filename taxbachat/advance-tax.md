@@ -7,9 +7,9 @@ If you will owe ₹10,000 or more of tax for the year after TDS, pay it in insta
 - Regime: Works in both regimes.
 - Kind: Saves interest or a penalty. Done by: You.
 - For: The self-employed and business owners, investors, landlords, traders and high earners.
-- Law: Under the Income-tax Act, 1961 it was sections 208, 211, 234B and 234C. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is not in this site's finder yet, so check the Act's mapping table.
+- Law: Under the Income-tax Act, 1961 it was sections 208, 211, 234B and 234C. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 404, 408, 424 and 425.
 - Check it at: Income-tax e-filing portal, https://www.incometax.gov.in/iec/foportal/
-- Sources: e-Filing portal: help on income tax returns, https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns (checked 2026-12-08)
+- Sources: Income-tax Act, 2025: section 404, advance tax when ₹10,000 or more (Gazette page 432); section 408, instalments and due dates (Gazette page 434); sections 424 and 425, interest for default and deferment (Gazette pages 445 and 447), https://egazette.gov.in/WriteReadData/2025/265620.pdf; e-Filing portal: help on income tax returns, https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns (checked 2026-12-08)
 
 ## How to do it
 

@@ -9,7 +9,7 @@ Losses from futures and options are business losses: they offset any other incom
 - For: Traders.
 - Law: Under the Income-tax Act, 1961 it was sections 43(5), 71 and 72. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 2(31), 109, 112, 113 and 121.
 - Check it at: Income-tax e-filing portal, https://www.incometax.gov.in/iec/foportal/
-- Sources: Income-tax Act, 2025, sections 109, 112 and 121: set-off and carry-forward of business losses, https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf; Finance Act, 2026 (Gazette of India, 1 February 2026): the new due-date table in section 263(1), https://egazette.gov.in/WriteReadData/2026/269757.pdf (checked 2026-12-08)
+- Sources: Income-tax Act, 2025, sections 109, 112 and 121: set-off and carry-forward of business losses, https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf; Finance Act, 2026 (Gazette of India, 30 March 2026): the new due-date table in section 263(1)(c), https://egazette.gov.in/WriteReadData/2026/271439.pdf (checked 2026-12-08)
 
 ## How to do it
 

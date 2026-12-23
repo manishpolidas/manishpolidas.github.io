@@ -7,9 +7,9 @@ Losses on shares, property, business or F&O can be set off against future gains 
 - Regime: Works in both regimes.
 - Kind: Timing. Done by: You.
 - For: Investors, traders, the self-employed and business owners and landlords.
-- Law: Under the Income-tax Act, 1961 it was sections 72, 74 and 80. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is not in this site's finder yet, so check the Act's mapping table.
+- Law: Under the Income-tax Act, 1961 it was sections 72, 74 and 80. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 110, 111, 112 and 121.
 - Check it at: Income-tax e-filing portal, https://www.incometax.gov.in/iec/foportal/
-- Sources: e-Filing portal: help on income tax returns, https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns (checked 2026-12-08)
+- Sources: Income-tax Act, 2025: sections 110 to 112, carry forward of house property, capital and business losses for eight tax years (Gazette page 148), and section 121, loss carried forward only if determined in a return under section 263(1) (Gazette page 158), https://egazette.gov.in/WriteReadData/2025/265620.pdf; e-Filing portal: help on income tax returns, https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns (checked 2026-12-08)
 
 ## How to do it
 

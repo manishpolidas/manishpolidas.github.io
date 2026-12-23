@@ -9,7 +9,7 @@ If you’re an Indian citizen on the crew of a ship bound abroad, the days of an
 - For: NRIs and returning Indians and salaried people.
 - Law: Under the Income-tax Act, 1961 and its rules it was section 6(1) Explanations 1(a) and 2 and Rule 126. Under the Income-tax Act, 2025 and its rules, which apply from 1 April 2026, it is sections 6(3)(a), 6(6) and Rule 8.
 - Check it at: Income Tax Department, https://incometaxindia.gov.in/
-- Sources: Income-tax Act, 2025: section 6(2), 6(3)(a), 6(6) and 6(7), residence (Gazette pages 25 to 26), https://egazette.gov.in/WriteReadData/2025/265620.pdf; Income-tax Rules, 2026, rule 8: stay in India for crew of a foreign bound ship (Gazette pages 1535 to 1536; PDF, e-filing portal), https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf; e-filing portal: non-resident help page (182, 60 and 365 days), https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/non-resident (checked 2026-12-22)
+- Sources: Income-tax Act, 2025: section 6(2), 6(3)(a), 6(6) and 6(7), residence (Gazette pages 25 to 26), https://egazette.gov.in/WriteReadData/2025/265620.pdf; Income-tax Rules, 2026, rule 8: stay in India for crew of a foreign bound ship (PDF, e-filing portal), https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf; e-filing portal: non-resident help page (182, 60 and 365 days), https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/non-resident (checked 2026-12-22)
 
 ## How to do it
 

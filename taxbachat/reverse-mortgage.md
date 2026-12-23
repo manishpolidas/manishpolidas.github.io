@@ -7,9 +7,9 @@ If you are 60 or over and own your home, a reverse mortgage pays you a monthly s
 - Regime: Works in both regimes.
 - Kind: Tax-free income. Done by: You.
 - For: Senior citizens and homeowners and home-loan borrowers.
-- Law: Under the Income-tax Act, 1961 it was sections 10(43) and 47(xvi). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is not in this site's finder yet, so check the Act's mapping table.
+- Law: Under the Income-tax Act, 1961 it was sections 10(43) and 47(xvi). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 11, 70(1)(zh) and Schedule III (Sl. 35).
 - Check it at: Income Tax Department, https://incometaxindia.gov.in/
-- Sources: e-Filing portal: help on income tax returns, https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns (checked 2026-12-08)
+- Sources: Income-tax Act, 2025: section 70(1)(zh), reverse mortgage not a transfer (Gazette page 113), and section 11 and Schedule III, Table serial 35, loan received under a reverse mortgage (Gazette page 512), https://egazette.gov.in/WriteReadData/2025/265620.pdf; e-Filing portal: help on income tax returns, https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns (checked 2026-12-08)
 
 ## How to do it
 

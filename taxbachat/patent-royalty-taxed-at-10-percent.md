@@ -9,7 +9,7 @@ A resident who holds a patent developed and registered in India can choose to pa
 - For: The self-employed and business owners and startup founders.
 - Law: Under the Income-tax Act, 1961 it was section 115BBF. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 194.
 - Check it at: Income Tax Department, https://incometaxindia.gov.in/
-- Sources: Income-tax Act, 2025: section 194(1), Table serial 2, and section 194(2)(c) (Gazette pages 217 to 218), https://egazette.gov.in/WriteReadData/2025/265620.pdf (checked 2026-12-22)
+- Sources: Income-tax Act, 2025: section 194(1), Table serial 2 (Gazette pages 217 to 218), and section 194(2)(c) (Gazette page 219), https://egazette.gov.in/WriteReadData/2025/265620.pdf (checked 2026-12-22)
 
 ## How to do it
 

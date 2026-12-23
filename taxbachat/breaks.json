@@ -1140,8 +1140,8 @@
   {
    "slug": "transport-allowance-for-employees-with-a-disability",
    "name": "Transport allowance for employees with a disability",
-   "summary": "If you are blind, hearing- and speech-impaired or have an orthopaedic disability of the legs, transport allowance is tax-free up to ₹15,000 a month in metro cities and ₹8,000 elsewhere, in both regimes.",
-   "intro": "If you are blind, hearing- and speech-impaired or have an orthopaedic disability of the legs, transport allowance is tax-free up to ₹15,000 a month in metro cities and ₹8,000 elsewhere, in both regimes.",
+   "summary": "If you are blind, hearing- and speech-impaired or have an orthopaedic disability of the arms or legs, transport allowance is tax-free up to ₹15,000 a month in metro cities and ₹8,000 elsewhere, in both regimes.",
+   "intro": "If you are blind, hearing- and speech-impaired or have an orthopaedic disability of the arms or legs, transport allowance is tax-free up to ₹15,000 a month in metro cities and ₹8,000 elsewhere, in both regimes.",
    "topic": "Your salary",
    "kind": "Tax-free income",
    "done_by": "Your employer",
@@ -1165,8 +1165,13 @@
     "name": "Income Tax Department",
     "url": "https://incometaxindia.gov.in/"
    },
-   "sources": [],
-   "checked": null,
+   "sources": [
+    {
+     "name": "Income-tax Rules, 2026, rule 280(2), Table Sl. No. 10, and rule 280(3), the one allowance in the table kept in the new regime (PDF, e-filing portal)",
+     "url": "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf"
+    }
+   ],
+   "checked": "2026-12-22",
    "changed_for_2026_27": "₹15,000 a month in metro cities and ₹8,000 elsewhere, up from ₹3,200 everywhere.",
    "status": "open",
    "steps": [
@@ -3614,11 +3619,7 @@
    },
    "sources": [
     {
-     "name": "Income-tax Act, 2025, section 153: deduction for interest on deposits",
-     "url": "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"
-    },
-    {
-     "name": "Income-tax Act, 2025, section 393: the ₹1,00,000 TDS threshold for a senior citizen’s bank interest",
+     "name": "Income-tax Act, 2025, section 153 (deduction for interest on deposits) and section 393 (the ₹1,00,000 TDS threshold for a senior citizen’s bank interest)",
      "url": "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"
     }
    ],
@@ -4235,15 +4236,19 @@
    ],
    "law": {
     "income_tax_act_1961": "10(12A)",
-    "income_tax_act_2025": null,
+    "income_tax_act_2025": "11, Sch. II (Sl. 6)",
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was section 10(12A). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is not in this site's finder yet, so check the Act's mapping table."
+    "in_words": "Under the Income-tax Act, 1961 it was section 10(12A). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 11 and Schedule II (Sl. 6)."
    },
    "source": {
     "name": "PFRDA (NPS)",
     "url": "https://www.pfrda.org.in/"
    },
    "sources": [
+    {
+     "name": "Income-tax Act, 2025: section 11 and Schedule II, Table serial 6, payment from the NPS Trust on closure or opting out, up to 60% (Gazette page 500)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    },
     {
      "name": "PFRDA: National Pension System",
      "url": "https://www.pfrda.org.in/"
@@ -4297,15 +4302,19 @@
    ],
    "law": {
     "income_tax_act_1961": "10(12)",
-    "income_tax_act_2025": null,
+    "income_tax_act_2025": "11, Sch. II (Sl. 4), Sch. XI",
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was section 10(12). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is not in this site's finder yet, so check the Act's mapping table."
+    "in_words": "Under the Income-tax Act, 1961 it was section 10(12). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 11, Schedule II (Sl. 4) and Schedule XI."
    },
    "source": {
     "name": "EPFO",
     "url": "https://www.epfindia.gov.in/"
    },
    "sources": [
+    {
+     "name": "Income-tax Act, 2025: section 11 and Schedule II, Table serial 4, accumulated balance of a recognised provident fund (Gazette page 500), and Schedule XI, Part A, paragraph 8, five years of continuous service (Gazette page 550)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    },
     {
      "name": "EPFO: member services",
      "url": "https://www.epfindia.gov.in/"
@@ -4363,15 +4372,19 @@
    ],
    "law": {
     "income_tax_act_1961": "10(12)",
-    "income_tax_act_2025": null,
+    "income_tax_act_2025": "11, Sch. II (Sl. 4), Sch. XI",
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was section 10(12). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is not in this site's finder yet, so check the Act's mapping table."
+    "in_words": "Under the Income-tax Act, 1961 it was section 10(12). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 11, Schedule II (Sl. 4) and Schedule XI."
    },
    "source": {
     "name": "EPFO",
     "url": "https://www.epfindia.gov.in/"
    },
    "sources": [
+    {
+     "name": "Income-tax Act, 2025: section 11 and Schedule II, Table serial 4, accumulated balance of a recognised provident fund (Gazette page 500), and Schedule XI, Part A, paragraph 8(1)(c) and 8(2), transferred balance and service with previous employers (Gazette page 550)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    },
     {
      "name": "EPFO: member services",
      "url": "https://www.epfindia.gov.in/"
@@ -4627,11 +4640,7 @@
    },
    "sources": [
     {
-     "name": "Income-tax Act, 2025, Schedule II (Sl. No. 2): sums under a life insurance policy",
-     "url": "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"
-    },
-    {
-     "name": "Income-tax Act, 2025, section 393(1), Sl. No. 8(i): 2% TDS on the income in a policy payout",
+     "name": "Income-tax Act, 2025, Schedule II (Sl. No. 2), sums under a life insurance policy, and section 393(1), Sl. No. 8(i), 2% TDS on the income in a policy payout",
      "url": "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"
     }
    ],
@@ -5796,15 +5805,19 @@
    ],
    "law": {
     "income_tax_act_1961": "10(12B)",
-    "income_tax_act_2025": null,
+    "income_tax_act_2025": "11, Sch. III (Sl. 4)",
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was section 10(12B). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is not in this site's finder yet, so check the Act's mapping table."
+    "in_words": "Under the Income-tax Act, 1961 it was section 10(12B). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 11 and Schedule III (Sl. 4)."
    },
    "source": {
     "name": "PFRDA (NPS)",
     "url": "https://www.pfrda.org.in/"
    },
    "sources": [
+    {
+     "name": "Income-tax Act, 2025: section 11 and Schedule III, Table serial 4, NPS partial withdrawal up to 25% of your contributions (Gazette page 504)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    },
     {
      "name": "PFRDA: National Pension System",
      "url": "https://www.pfrda.org.in/"
@@ -6659,8 +6672,8 @@
      "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
     },
     {
-     "name": "Finance Act, 2026, section 38: the ₹2 lakh cap covers these instalments (Gazette of India)",
-     "url": "https://egazette.gov.in/WriteReadData/2026/269757.pdf"
+     "name": "Finance Act, 2026, section 38: the ₹2 lakh cap covers these instalments (Gazette of India, 30 March 2026)",
+     "url": "https://egazette.gov.in/WriteReadData/2026/271439.pdf"
     }
    ],
    "checked": "2026-12-08",
@@ -7214,8 +7227,8 @@
    },
    "sources": [
     {
-     "name": "Finance Act, 2026, section 43: the new section 70(1)(x) (Gazette of India)",
-     "url": "https://egazette.gov.in/WriteReadData/2026/269757.pdf"
+     "name": "Finance Act, 2026, section 43: the new section 70(1)(x) (Gazette of India, 30 March 2026)",
+     "url": "https://egazette.gov.in/WriteReadData/2026/271439.pdf"
     },
     {
      "name": "Income-tax Act, 2025, section 70 (Gazette of India, 21 August 2025)",
@@ -7416,8 +7429,8 @@
      "url": "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"
     },
     {
-     "name": "Finance Act, 2026 (Gazette of India, 1 February 2026): the new due-date table in section 263(1)",
-     "url": "https://egazette.gov.in/WriteReadData/2026/269757.pdf"
+     "name": "Finance Act, 2026 (Gazette of India, 30 March 2026): the new due-date table in section 263(1)(c)",
+     "url": "https://egazette.gov.in/WriteReadData/2026/271439.pdf"
     }
    ],
    "checked": "2026-12-08",
@@ -7547,8 +7560,8 @@
      "url": "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"
     },
     {
-     "name": "Finance Act, 2026 (Gazette of India, 1 February 2026): clause 27 (buyback no longer a dividend) and clause 34 (promoters)",
-     "url": "https://egazette.gov.in/WriteReadData/2026/269757.pdf"
+     "name": "Finance Act, 2026 (Gazette of India, 30 March 2026): section 35 (omits section 2(40)(f), so a buyback is no longer a dividend) and section 42 (new section 69(2) and (3), promoters)",
+     "url": "https://egazette.gov.in/WriteReadData/2026/271439.pdf"
     }
    ],
    "checked": "2026-12-08",
@@ -7597,15 +7610,19 @@
    ],
    "law": {
     "income_tax_act_1961": "56",
-    "income_tax_act_2025": null,
+    "income_tax_act_2025": "92",
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was section 56. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is not in this site's finder yet, so check the Act's mapping table."
+    "in_words": "Under the Income-tax Act, 1961 it was section 56. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 92."
    },
    "source": {
     "name": "Income Tax Department",
     "url": "https://incometaxindia.gov.in/"
    },
    "sources": [
+    {
+     "name": "Income-tax Act, 2025: section 92(1), income from other sources (Gazette page 137)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    },
     {
      "name": "CIT v. Sahib Chits (Delhi) (P.) Ltd., Delhi High Court: dividend to members is not interest (summary on TaxGuru)",
      "url": "https://taxguru.in/income-tax/amount-disbursed-by-chit-fund-company-to-its-members-from-their-contribution-cannot-be-treated-as-interest.html"
@@ -8141,11 +8158,7 @@
    },
    "sources": [
     {
-     "name": "Income-tax Act, 2025, section 73(1) (Table, Sl. No. 1): cost of inherited property",
-     "url": "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"
-    },
-    {
-     "name": "Income-tax Act, 2025, sections 2(101)(c) and 90(9)-(10): holding period and 1 April 2001 value",
+     "name": "Income-tax Act, 2025, section 73(1) (Table, Sl. No. 1), cost of inherited property, and sections 2(101)(c) and 90(9)-(10), holding period and 1 April 2001 value",
      "url": "https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf"
     }
    ],
@@ -8205,9 +8218,9 @@
    ],
    "law": {
     "income_tax_act_1961": "45(5A), 49(7), 194-IC",
-    "income_tax_act_2025": "67(14) to (16), 73(1), 393(1)",
+    "income_tax_act_2025": "67(14), 67(15), 67(16), 73(1), 393(1)",
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was sections 45(5A), 49(7) and 194-IC. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 67(14) to (16), 73(1) and 393(1)."
+    "in_words": "Under the Income-tax Act, 1961 it was sections 45(5A), 49(7) and 194-IC. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 67(14), 67(15), 67(16), 73(1) and 393(1)."
    },
    "source": {
     "name": "Income Tax Department",
@@ -8215,11 +8228,7 @@
    },
    "sources": [
     {
-     "name": "Income-tax Act, 2025: section 67(14) to (16), capital gains under a specified agreement (Gazette page 108), and section 73(1), Table serial 20, cost of your share in the project (Gazette page 122)",
-     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
-    },
-    {
-     "name": "Income-tax Act, 2025: section 393(1), Table serial 3(ii), TDS on money paid under the agreement (Gazette page 399)",
+     "name": "Income-tax Act, 2025: section 67(14) to (16), capital gains under a specified agreement (Gazette page 108); section 73(1), Table serial 20, cost of your share in the project (Gazette page 122); and section 393(1), Table serial 3(ii), TDS on money paid under the agreement (Gazette page 399)",
      "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
     }
    ],
@@ -8293,16 +8302,12 @@
    },
    "sources": [
     {
-     "name": "Income-tax Act, 2025: section 70(1)(a) and (b), transactions not regarded as transfer (Gazette page 109), and section 70(1)(x), Sovereign Gold Bonds (Gazette page 111)",
+     "name": "Income-tax Act, 2025: section 70(1)(a) and (b), transactions not regarded as transfer (Gazette page 109); section 70(1)(x), Sovereign Gold Bonds (Gazette page 111); section 73(1), Table serial 1, cost to the previous owner (Gazette pages 118 to 119); and section 2(101)(c), the previous owner’s holding period (Gazette page 20)",
      "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
     },
     {
-     "name": "Income-tax Act, 2025: section 73(1), Table serial 1, cost to the previous owner (Gazette pages 118 to 119), and section 2(101)(c), the previous owner’s holding period (Gazette page 20)",
-     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
-    },
-    {
-     "name": "Finance Act, 2026, section 43: the new section 70(1)(x) (Gazette of India)",
-     "url": "https://egazette.gov.in/WriteReadData/2026/269757.pdf"
+     "name": "Finance Act, 2026, section 43: the new section 70(1)(x) (Gazette of India, 30 March 2026)",
+     "url": "https://egazette.gov.in/WriteReadData/2026/271439.pdf"
     }
    ],
    "checked": "2026-12-22",
@@ -10687,7 +10692,7 @@
    },
    "sources": [
     {
-     "name": "Income-tax Act, 2025: section 194(1), Table serial 2, and section 194(2)(c) (Gazette pages 217 to 218)",
+     "name": "Income-tax Act, 2025: section 194(1), Table serial 2 (Gazette pages 217 to 218), and section 194(2)(c) (Gazette page 219)",
      "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
     }
    ],
@@ -10959,8 +10964,8 @@
      "url": "https://tutorial.gst.gov.in/userguide/refund/Furnishing_of_Letter_of_Undertaking_for_Export_of_Goods_or_Services.htm"
     },
     {
-     "name": "Finance Bill, 2026, clause 141: omits section 13(8)(b) of the IGST Act, the intermediary services rule (Gazette of India)",
-     "url": "https://egazette.gov.in/WriteReadData/2026/269757.pdf"
+     "name": "Finance Act, 2026, section 157: omits section 13(8)(b) of the IGST Act, the intermediary services rule (Gazette of India, 30 March 2026)",
+     "url": "https://egazette.gov.in/WriteReadData/2026/271439.pdf"
     }
    ],
    "checked": "2026-12-09",
@@ -11829,9 +11834,9 @@
    ],
    "law": {
     "income_tax_act_1961": "115C to 115F, 115I",
-    "income_tax_act_2025": "212 to 215, 217(2)",
+    "income_tax_act_2025": "212-215, 217(2)",
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was sections 115C to 115F and 115I. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 212 to 215 and 217(2)."
+    "in_words": "Under the Income-tax Act, 1961 it was sections 115C to 115F and 115I. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 212-215 and 217(2)."
    },
    "source": {
     "name": "Income Tax Department",
@@ -11839,15 +11844,11 @@
    },
    "sources": [
     {
-     "name": "Income-tax Act, 2025: sections 212 to 215, NRI investment income and long-term gains (Gazette pages 248 to 250)",
+     "name": "Income-tax Act, 2025: sections 212 to 215, NRI investment income and long-term gains (Gazette pages 248 to 250), and section 202(1), new regime subject to Part E of Chapter XIII (Gazette pages 226 to 227)",
      "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
     },
     {
-     "name": "Income-tax Act, 2025: section 202(1), new regime subject to Part E of Chapter XIII (Gazette pages 226 to 227)",
-     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
-    },
-    {
-     "name": "Finance Act, 2026: section 51, new section 217, choosing not to use sections 212 to 216 (Gazette pages 64 to 65)",
+     "name": "Finance Act, 2026: section 60, new section 217(2), choosing not to use sections 212 to 216 (Gazette of India, 30 March 2026)",
      "url": "https://egazette.gov.in/WriteReadData/2026/271439.pdf"
     }
    ],
@@ -11922,7 +11923,7 @@
      "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
     },
     {
-     "name": "Finance Act, 2026: section 51, new section 217(1), benefits after you become resident (Gazette pages 64 to 65)",
+     "name": "Finance Act, 2026: section 60, new section 217(1), benefits after you become resident (Gazette of India, 30 March 2026)",
      "url": "https://egazette.gov.in/WriteReadData/2026/271439.pdf"
     }
    ],
@@ -11991,7 +11992,7 @@
      "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
     },
     {
-     "name": "Income-tax Rules, 2026, rule 8: stay in India for crew of a foreign bound ship (Gazette pages 1535 to 1536; PDF, e-filing portal)",
+     "name": "Income-tax Rules, 2026, rule 8: stay in India for crew of a foreign bound ship (PDF, e-filing portal)",
      "url": "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf"
     },
     {
@@ -12055,15 +12056,19 @@
    ],
    "law": {
     "income_tax_act_1961": "10(43), 47(xvi)",
-    "income_tax_act_2025": null,
+    "income_tax_act_2025": "11, 70(1)(zh), Sch. III (Sl. 35)",
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was sections 10(43) and 47(xvi). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is not in this site's finder yet, so check the Act's mapping table."
+    "in_words": "Under the Income-tax Act, 1961 it was sections 10(43) and 47(xvi). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 11, 70(1)(zh) and Schedule III (Sl. 35)."
    },
    "source": {
     "name": "Income Tax Department",
     "url": "https://incometaxindia.gov.in/"
    },
    "sources": [
+    {
+     "name": "Income-tax Act, 2025: section 70(1)(zh), reverse mortgage not a transfer (Gazette page 113), and section 11 and Schedule III, Table serial 35, loan received under a reverse mortgage (Gazette page 512)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    },
     {
      "name": "e-Filing portal: help on income tax returns",
      "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns"
@@ -12725,15 +12730,19 @@
    ],
    "law": {
     "income_tax_act_1961": "208, 211, 234B, 234C",
-    "income_tax_act_2025": null,
+    "income_tax_act_2025": "404, 408, 424, 425",
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was sections 208, 211, 234B and 234C. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is not in this site's finder yet, so check the Act's mapping table."
+    "in_words": "Under the Income-tax Act, 1961 it was sections 208, 211, 234B and 234C. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 404, 408, 424 and 425."
    },
    "source": {
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
    "sources": [
+    {
+     "name": "Income-tax Act, 2025: section 404, advance tax when ₹10,000 or more (Gazette page 432); section 408, instalments and due dates (Gazette page 434); sections 424 and 425, interest for default and deferment (Gazette pages 445 and 447)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    },
     {
      "name": "e-Filing portal: help on income tax returns",
      "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns"
@@ -12791,15 +12800,19 @@
    ],
    "law": {
     "income_tax_act_1961": "211, 234B, 234C",
-    "income_tax_act_2025": null,
+    "income_tax_act_2025": "408, 424, 425",
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was sections 211, 234B and 234C. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is not in this site's finder yet, so check the Act's mapping table."
+    "in_words": "Under the Income-tax Act, 1961 it was sections 211, 234B and 234C. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 408, 424 and 425."
    },
    "source": {
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
    "sources": [
+    {
+     "name": "Income-tax Act, 2025: section 408(1) and (3), instalments by 15 March and tax paid by 31 March treated as advance tax (Gazette page 434); sections 424 and 425, interest for default and deferment (Gazette pages 445 and 447)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    },
     {
      "name": "e-Filing portal: help on income tax returns",
      "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns"
@@ -12996,15 +13009,19 @@
    ],
    "law": {
     "income_tax_act_1961": "72, 74, 80",
-    "income_tax_act_2025": null,
+    "income_tax_act_2025": "110, 111, 112, 121",
     "other": null,
-    "in_words": "Under the Income-tax Act, 1961 it was sections 72, 74 and 80. The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is not in this site's finder yet, so check the Act's mapping table."
+    "in_words": "Under the Income-tax Act, 1961 it was sections 72, 74 and 80. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 110, 111, 112 and 121."
    },
    "source": {
     "name": "Income-tax e-filing portal",
     "url": "https://www.incometax.gov.in/iec/foportal/"
    },
    "sources": [
+    {
+     "name": "Income-tax Act, 2025: sections 110 to 112, carry forward of house property, capital and business losses for eight tax years (Gazette page 148), and section 121, loss carried forward only if determined in a return under section 263(1) (Gazette page 158)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+    },
     {
      "name": "e-Filing portal: help on income tax returns",
      "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns"
@@ -13080,8 +13097,8 @@
      "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-forms"
     },
     {
-     "name": "Finance Act, 2026 (Gazette of India, 1 February 2026): section 393(6)(b), from 1 April 2027",
-     "url": "https://egazette.gov.in/WriteReadData/2026/269757.pdf"
+     "name": "Finance Act, 2026 (Gazette of India, 30 March 2026), section 84: the new section 393(6)(b), from 1 April 2027",
+     "url": "https://egazette.gov.in/WriteReadData/2026/271439.pdf"
     }
    ],
    "checked": "2026-12-08",
@@ -14095,7 +14112,7 @@
    },
    "sources": [
     {
-     "name": "Income-tax Act, 2025: section 194(1), Table serial 3, and section 194(2)(a), carbon credit (Gazette page 218)",
+     "name": "Income-tax Act, 2025: section 194(1), Table serial 3 (Gazette page 218), and section 194(2)(a), carbon credit (Gazette page 219)",
      "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
     }
    ],

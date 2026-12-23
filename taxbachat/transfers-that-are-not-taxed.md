@@ -10,7 +10,7 @@ Giving an asset as a gift, leaving it by will, putting it in an irrevocable trus
 - Law: Under the Income-tax Act, 1961 it was sections 47(i), 49(1), 2(42A), (iii) and (viic). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 70(1), 73(1) and 2(101)(c).
 - Check it at: Income-tax e-filing portal, https://www.incometax.gov.in/iec/foportal/
 - Changed for 2026-27: From 2026-27 a Sovereign Gold Bond redeemed by the RBI is left out of capital gains only if an individual held it from its original issue until maturity.
-- Sources: Income-tax Act, 2025: section 70(1)(a) and (b), transactions not regarded as transfer (Gazette page 109), and section 70(1)(x), Sovereign Gold Bonds (Gazette page 111), https://egazette.gov.in/WriteReadData/2025/265620.pdf; Income-tax Act, 2025: section 73(1), Table serial 1, cost to the previous owner (Gazette pages 118 to 119), and section 2(101)(c), the previous owner’s holding period (Gazette page 20), https://egazette.gov.in/WriteReadData/2025/265620.pdf; Finance Act, 2026, section 43: the new section 70(1)(x) (Gazette of India), https://egazette.gov.in/WriteReadData/2026/269757.pdf (checked 2026-12-22)
+- Sources: Income-tax Act, 2025: section 70(1)(a) and (b), transactions not regarded as transfer (Gazette page 109); section 70(1)(x), Sovereign Gold Bonds (Gazette page 111); section 73(1), Table serial 1, cost to the previous owner (Gazette pages 118 to 119); and section 2(101)(c), the previous owner’s holding period (Gazette page 20), https://egazette.gov.in/WriteReadData/2025/265620.pdf; Finance Act, 2026, section 43: the new section 70(1)(x) (Gazette of India, 30 March 2026), https://egazette.gov.in/WriteReadData/2026/271439.pdf (checked 2026-12-22)
 
 ## How to do it
 

@@ -7,9 +7,9 @@ Your whole EPF balance is tax-free in both regimes when you withdraw it after fi
 - Regime: Works in both regimes.
 - Kind: Tax-free later. Done by: You.
 - For: Salaried people.
-- Law: Under the Income-tax Act, 1961 it was section 10(12). The Income-tax Act, 2025, which applies from 1 April 2026, renumbered most sections; its new number is not in this site's finder yet, so check the Act's mapping table.
+- Law: Under the Income-tax Act, 1961 it was section 10(12). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is section 11, Schedule II (Sl. 4) and Schedule XI.
 - Check it at: EPFO, https://www.epfindia.gov.in/
-- Sources: EPFO: member services, https://www.epfindia.gov.in/ (checked 2026-12-08)
+- Sources: Income-tax Act, 2025: section 11 and Schedule II, Table serial 4, accumulated balance of a recognised provident fund (Gazette page 500), and Schedule XI, Part A, paragraph 8, five years of continuous service (Gazette page 550), https://egazette.gov.in/WriteReadData/2025/265620.pdf; EPFO: member services, https://www.epfindia.gov.in/ (checked 2026-12-08)
 
 ## How to do it
 

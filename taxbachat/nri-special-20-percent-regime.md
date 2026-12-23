@@ -7,9 +7,9 @@ If you’re an NRI and bought Indian company shares, public company debentures o
 - Regime: Works in both regimes.
 - Kind: Lower rate. Done by: A CA.
 - For: NRIs and returning Indians and investors.
-- Law: Under the Income-tax Act, 1961 it was sections 115C to 115F and 115I. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 212 to 215 and 217(2).
+- Law: Under the Income-tax Act, 1961 it was sections 115C to 115F and 115I. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 212-215 and 217(2).
 - Check it at: Income Tax Department, https://incometaxindia.gov.in/
-- Sources: Income-tax Act, 2025: sections 212 to 215, NRI investment income and long-term gains (Gazette pages 248 to 250), https://egazette.gov.in/WriteReadData/2025/265620.pdf; Income-tax Act, 2025: section 202(1), new regime subject to Part E of Chapter XIII (Gazette pages 226 to 227), https://egazette.gov.in/WriteReadData/2025/265620.pdf; Finance Act, 2026: section 51, new section 217, choosing not to use sections 212 to 216 (Gazette pages 64 to 65), https://egazette.gov.in/WriteReadData/2026/271439.pdf (checked 2026-12-22)
+- Sources: Income-tax Act, 2025: sections 212 to 215, NRI investment income and long-term gains (Gazette pages 248 to 250), and section 202(1), new regime subject to Part E of Chapter XIII (Gazette pages 226 to 227), https://egazette.gov.in/WriteReadData/2025/265620.pdf; Finance Act, 2026: section 60, new section 217(2), choosing not to use sections 212 to 216 (Gazette of India, 30 March 2026), https://egazette.gov.in/WriteReadData/2026/271439.pdf (checked 2026-12-22)
 
 ## How to do it
 

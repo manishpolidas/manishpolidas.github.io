@@ -9,7 +9,7 @@ Money from a traditional life policy at maturity is tax-free if its premium is w
 - For: Investors and salaried people.
 - Law: Under the Income-tax Act, 1961 it was section 10(10D). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 11, 393 and Schedule II (Sl. 2).
 - Check it at: IRDAI, https://irdai.gov.in/
-- Sources: Income-tax Act, 2025, Schedule II (Sl. No. 2): sums under a life insurance policy, https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf; Income-tax Act, 2025, section 393(1), Sl. No. 8(i): 2% TDS on the income in a policy payout, https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf (checked 2026-12-08)
+- Sources: Income-tax Act, 2025, Schedule II (Sl. No. 2), sums under a life insurance policy, and section 393(1), Sl. No. 8(i), 2% TDS on the income in a policy payout, https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf (checked 2026-12-08)
 
 ## How to do it
 

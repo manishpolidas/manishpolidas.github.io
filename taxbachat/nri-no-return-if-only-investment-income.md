@@ -9,7 +9,7 @@ An NRI whose only Indian income in the year is investment income or long-term ga
 - For: NRIs and returning Indians and investors.
 - Law: Under the Income-tax Act, 1961 it was sections 115G and 115H. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 216 and 217(1).
 - Check it at: Income Tax Department, https://incometaxindia.gov.in/
-- Sources: Income-tax Act, 2025: section 212, definitions, and section 216, return not needed (Gazette pages 248 and 250), https://egazette.gov.in/WriteReadData/2025/265620.pdf; Finance Act, 2026: section 51, new section 217(1), benefits after you become resident (Gazette pages 64 to 65), https://egazette.gov.in/WriteReadData/2026/271439.pdf (checked 2026-12-22)
+- Sources: Income-tax Act, 2025: section 212, definitions, and section 216, return not needed (Gazette pages 248 and 250), https://egazette.gov.in/WriteReadData/2025/265620.pdf; Finance Act, 2026: section 60, new section 217(1), benefits after you become resident (Gazette of India, 30 March 2026), https://egazette.gov.in/WriteReadData/2026/271439.pdf (checked 2026-12-22)
 
 ## How to do it
 

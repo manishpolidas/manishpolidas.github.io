@@ -7,9 +7,9 @@ If you or your HUF let a developer build on your land or building under a regist
 - Regime: Works in both regimes.
 - Kind: Timing. Done by: You.
 - For: Homeowners and home-loan borrowers, landlords and investors.
-- Law: Under the Income-tax Act, 1961 it was sections 45(5A), 49(7) and 194-IC. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 67(14) to (16), 73(1) and 393(1).
+- Law: Under the Income-tax Act, 1961 it was sections 45(5A), 49(7) and 194-IC. Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 67(14), 67(15), 67(16), 73(1) and 393(1).
 - Check it at: Income Tax Department, https://incometaxindia.gov.in/
-- Sources: Income-tax Act, 2025: section 67(14) to (16), capital gains under a specified agreement (Gazette page 108), and section 73(1), Table serial 20, cost of your share in the project (Gazette page 122), https://egazette.gov.in/WriteReadData/2025/265620.pdf; Income-tax Act, 2025: section 393(1), Table serial 3(ii), TDS on money paid under the agreement (Gazette page 399), https://egazette.gov.in/WriteReadData/2025/265620.pdf (checked 2026-12-22)
+- Sources: Income-tax Act, 2025: section 67(14) to (16), capital gains under a specified agreement (Gazette page 108); section 73(1), Table serial 20, cost of your share in the project (Gazette page 122); and section 393(1), Table serial 3(ii), TDS on money paid under the agreement (Gazette page 399), https://egazette.gov.in/WriteReadData/2025/265620.pdf (checked 2026-12-22)
 
 ## How to do it
 

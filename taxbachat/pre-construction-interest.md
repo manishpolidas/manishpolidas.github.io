@@ -9,7 +9,7 @@ Interest paid on a home loan before the home is finished is deducted in five equ
 - For: Homeowners and home-loan borrowers.
 - Law: Under the Income-tax Act, 1961 it was section 24(b). Under the Income-tax Act, 2025, which applies from 1 April 2026, it is sections 22(1)(c) and 22(2).
 - Check it at: Income-tax e-filing portal, https://www.incometax.gov.in/iec/foportal/
-- Sources: Income-tax Act, 2025, section 22 (Gazette of India, 21 August 2025), https://egazette.gov.in/WriteReadData/2025/265620.pdf; Finance Act, 2026, section 38: the ₹2 lakh cap covers these instalments (Gazette of India), https://egazette.gov.in/WriteReadData/2026/269757.pdf (checked 2026-12-08)
+- Sources: Income-tax Act, 2025, section 22 (Gazette of India, 21 August 2025), https://egazette.gov.in/WriteReadData/2025/265620.pdf; Finance Act, 2026, section 38: the ₹2 lakh cap covers these instalments (Gazette of India, 30 March 2026), https://egazette.gov.in/WriteReadData/2026/271439.pdf (checked 2026-12-08)
 
 ## How to do it
 

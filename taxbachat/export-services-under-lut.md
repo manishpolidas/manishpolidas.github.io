@@ -9,7 +9,7 @@ Freelancers and firms exporting services can bill foreign clients without paying
 - Law: IGST Act s.16, in the GST law rather than the Income-tax Act.
 - Check it at: GST portal, https://www.gst.gov.in/
 - Changed for 2026-27: Since the Finance Act, 2026 (March 2026), intermediary services, such as an agent arranging sales for a foreign principal, are treated as supplied where the client is. So they can be exports, billed without IGST under a LUT.
-- Sources: CGST Rules, rule 96A: exports under bond or LUT (CBIC), https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter10/rule96a_v1.00.html; GST portal user manual: furnishing a Letter of Undertaking, https://tutorial.gst.gov.in/userguide/refund/Furnishing_of_Letter_of_Undertaking_for_Export_of_Goods_or_Services.htm; Finance Bill, 2026, clause 141: omits section 13(8)(b) of the IGST Act, the intermediary services rule (Gazette of India), https://egazette.gov.in/WriteReadData/2026/269757.pdf (checked 2026-12-09)
+- Sources: CGST Rules, rule 96A: exports under bond or LUT (CBIC), https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter10/rule96a_v1.00.html; GST portal user manual: furnishing a Letter of Undertaking, https://tutorial.gst.gov.in/userguide/refund/Furnishing_of_Letter_of_Undertaking_for_Export_of_Goods_or_Services.htm; Finance Act, 2026, section 157: omits section 13(8)(b) of the IGST Act, the intermediary services rule (Gazette of India, 30 March 2026), https://egazette.gov.in/WriteReadData/2026/271439.pdf (checked 2026-12-09)
 
 ## How to do it
 

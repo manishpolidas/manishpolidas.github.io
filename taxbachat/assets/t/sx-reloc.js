@@ -69,8 +69,8 @@
         "Packers and movers invoice and the transit insurance policy.", "Hotel invoices and the check-in and check-out dates.", "Rent agreement and brokerage receipt, if your employer paid them.",
         "Your claim form, and the Form 130 or payslip line that shows what payroll treated as taxable."];
       if (bon) papers.push("The bonus repayment clause, and the bank record and receipt if you repay it.");
-      var html = "<h4>Papers to keep</h4><ul class=\"bullets\">" + papers.map(function (p) { return "<li>" + p + "</li>"; }).join("") + "</ul>";
-      if (bon) html += "<h4>If you leave early and repay the bonus</h4><p>Tax was deducted when the bonus was paid. If you repay it in the same tax year, your employer can adjust your salary and TDS" + (claw ? ": that is worth about " + M(claw) + " here" : "") + ". If you repay it in a later year, the law has no simple provision to take that tax back, so keep the receipt and ask a chartered accountant before you claim anything. Check whether your agreement asks for the gross or the after-tax amount.</p>";
+      var html = "<h3 class=\"sx-h\">Papers to keep</h3><ul class=\"bullets\">" + papers.map(function (p) { return "<li>" + p + "</li>"; }).join("") + "</ul>";
+      if (bon) html += "<h3 class=\"sx-h\">If you leave early and repay the bonus</h3><p>Tax was deducted when the bonus was paid. If you repay it in the same tax year, your employer can adjust your salary and TDS" + (claw ? ": that is worth about " + M(claw) + " here" : "") + ". If you repay it in a later year, the law has no simple provision to take that tax back, so keep the receipt and ask a chartered accountant before you claim anything. Check whether your agreement asks for the gross or the after-tax amount.</p>";
 
       var hint = "";
       if (join) hint = "<b>New job, not a transfer.</b> The tax-free rules are written for employees transferred by an employer. For a move on joining, this page counts the moving costs as taxable, the cautious reading. Many employers still pay them tax-free: ask payroll on what basis.";

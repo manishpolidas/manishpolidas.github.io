@@ -22,7 +22,7 @@
       var basic = v.sal * bp / 100, rentY = v.rent * 12, enps = Math.max(0, v.enps || 0);
       var enpsNew = Math.min(enps, Math.round(basic * L.enpsNew)), enpsOld = Math.min(enps, Math.round(basic * L.enpsOld));
       var b = QW.breakeven(v.sal, age, enpsNew);
-      var byTable = '<h4 class="qw-h">Breakeven by salary</h4><p class="qw-s">For your age band, with no rent and no employer NPS.</p>' + T.table({ head: HEAD, rows: table(age) });
+      var byTable = '<h3 class="qw-h">Breakeven by salary</h3><p class="qw-s">For your age band, with no rent and no employer NPS.</p>' + T.table({ head: HEAD, rows: table(age) });
       if (b.nil) {
         return {
           verdict: "The new regime wins: <em>no tax</em> to beat",
@@ -67,7 +67,7 @@
           { label: "New regime tax" + (enpsNew ? " (with employer NPS)" : ""), value: b.newT, win: newWin },
           { label: "Old regime tax at " + T.money(b.d) + " of deductions", value: b.oldT, win: !newWin }
         ],
-        html: '<h4 class="qw-h">How you could reach it</h4>' + T.table({ head: ["Where it can come from", "Most you can claim", "Running total"], rows: trows, foot: ["Breakeven", "", b.d] }) +
+        html: '<h3 class="qw-h">How you could reach it</h3>' + T.table({ head: ["Where it can come from", "Most you can claim", "Running total"], rows: trows, foot: ["Breakeven", "", b.d] }) +
           byTable + '<p><button type="button" class="btn ghost" id="qw-card" hidden>Make a share card</button></p>',
         hint: reach ? "<b>Is this you?</b> If what you can really claim adds up to less than " + T.money(b.d) + ", the new regime costs you less. Do not buy anything only for the tax." : "",
         work: [["Gross salary", "", v.sal],

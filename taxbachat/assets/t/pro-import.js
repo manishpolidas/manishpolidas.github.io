@@ -133,7 +133,7 @@
       state.rows = m.rows; state.skipped = m.skipped;
     };
     var draw = function () {
-      var h = "<h3>Fill from your documents</h3><p class=\"pr-note\">Offer the planner’s fields from what you already have on this device. Each value shows where it came from and what is saved now; tick the ones you accept. " +
+      var h = "<h2 class=\"pi-h\">Fill from your documents</h2><p class=\"pr-note\">Offer the planner’s fields from what you already have on this device. Each value shows where it came from and what is saved now; tick the ones you accept. " +
         "Files are read in this browser and nothing is uploaded. This is information, not advice, and a read figure can be wrong, so check each one.</p>" +
         "<p class=\"pi-src\"><button type=\"button\" class=\"btn ghost\" data-pi=\"profile\">Use my saved profile</button> " +
         "<label class=\"btn ghost\">Form 16 PDF <input type=\"file\" accept=\"application/pdf,.pdf\" data-pi=\"f16\" hidden></label> " +

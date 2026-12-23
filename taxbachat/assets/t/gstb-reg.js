@@ -44,21 +44,21 @@
       var rowsOut = [["Your turnover for the year", turn], ["Limit that applies" + (grp === "normal" ? "" : " in " + sname), limit]];
       if (turn) rowsOut.push([headroom >= 0 ? (must.length ? "Turnover is under the limit by (another rule applies to you)" : "Room left under the limit") : "Over the limit by", Math.abs(headroom)]);
       var html = "";
-      if (reasons.length) html += "<h4>Why</h4>" + G.ul(reasons);
+      if (reasons.length) html += "<h3 class=\"gstb-h\">Why</h3>" + G.ul(reasons);
       if (must.length) {
-        html += "<h4>What to do</h4>" + G.ul([
+        html += "<h3 class=\"gstb-h\">What to do</h3>" + G.ul([
           "Apply on the GST portal (gst.gov.in) within 30 days of the day you became liable. Late registration can bring a penalty and tax payable from the due date.",
           "The simplified route (Rule 14A, from 1 November 2025) gives approval within 3 working days to small applicants who expect to owe no more than about ₹2.5 lakh of output tax a month on supplies to other businesses, with Aadhaar authentication. Check the conditions on the portal before using it."]);
       } else {
-        html += "<h4>Voluntary registration</h4>" + G.ul([
+        html += "<h3 class=\"gstb-h\">Voluntary registration</h3>" + G.ul([
           "<b>For:</b> you can claim input tax credit on purchases, issue tax invoices, sell on marketplaces and to businesses that want credit, and look more established.",
           "<b>Against:</b> you must charge GST and file returns every period even in a quiet month, keep records, and you cannot easily drop out. Customers who are not registered bear the extra tax."]);
       }
-      html += "<h4>What changes once you register</h4>" + G.ul([
+      html += "<h3 class=\"gstb-h\">What changes once you register</h3>" + G.ul([
         "You charge GST on invoices and pay it to the government, less credit for GST on your business purchases.",
         "Returns: GSTR-1 (sales) and GSTR-3B (summary and payment), monthly or quarterly depending on your scheme, plus an annual return.",
         "Every invoice shows your GSTIN, and you keep records of sales and purchases."]);
-      html += "<h4>Documents usually needed</h4>" + G.ul([
+      html += "<h3 class=\"gstb-h\">Documents usually needed</h3>" + G.ul([
         "PAN, Aadhaar, a photograph and a mobile number and email",
         "Proof of your business address: electricity bill or rent agreement with the owner’s consent",
         "A bank account statement or cancelled cheque",

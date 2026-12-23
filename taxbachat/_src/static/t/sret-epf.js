@@ -32,8 +32,8 @@
         var inEps = member && a < EPS_AGE;
         var epsm = inEps ? Math.round(Math.min(w, CEIL) * EPS) : 0;
         var er = Math.max(0, Math.round(pfw * 0.12) - epsm), own = ee + vpm, tot = own + er;
-        // 66 = 0 + 1 + ... + 11: April's money earns 11 months, March's none, in its first year.
-        var int = Math.round(r / 12 * (12 * b + tot * 66));
+        // The EPF rule, shared with the other retirement pages (grow-lib.js): April's money earns 11 months, March's none.
+        var int = TB.grow.epfYear(b, tot, r).int;
         // Rule 9D: the part of a year's own contributions above ₹2.5 lakh, and the interest on it from then on, is taxed.
         var exSum = 0;
         for (var m = 1; m <= 12; m++) exSum += Math.max(0, (m - 1) * own - THR);

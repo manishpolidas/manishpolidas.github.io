@@ -87,7 +87,10 @@ def _retirement(ui):
          "year while the rest keeps earning the after-retirement return. The corpus is the sum that does this and "
          "runs out exactly at the age you plan until."),
         ("What your savings will grow to", "EPF at its declared rate, PPF at its current rate, and NPS and other "
-         "savings at your return before retirement, plus what you keep putting in."),
+         "savings at your return before retirement, plus what you keep putting in. EPF money follows the EPF rule: "
+         "each month's money earns from the month after it goes in, and the interest is added once a year. NPS "
+         "money goes in at the end of each month, as on the NPS calculator; other savings at the start of every "
+         "month."),
         ("The gap, and the saving that closes it", "The gap divided by what ₹1 saved at the start of every month "
          "grows to by retirement gives the extra monthly saving. Or the gap, discounted back, is the lump sum to put "
          "away today."),
@@ -100,10 +103,10 @@ def _retirement(ui):
             "To pay that for 25 years, rising 6% a year while the rest earns 7%, she needs 22.39 years' expenses at 60: "
             "<b>₹5.76 crore</b>.",
             "Her savings: EPF ₹5 lakh plus ₹10,000 a month at 8.25% grows to ₹1.31 crore; NPS ₹2 lakh plus ₹5,000 a "
-            "month at 10% to ₹83.8 lakh; PPF ₹3 lakh plus ₹1.5 lakh a year at 7.1% to ₹1.2 crore; other savings of "
-            "₹4 lakh to ₹43.3 lakh. Together, ₹3.78 crore.",
-            "The gap is ₹1.98 crore. Saving <b>₹15,951 a month</b> more from now, at 10%, closes it.",
-            "At 60, 60% of her NPS (₹50.3 lakh) can come out tax-free; she may take another 20% (₹16.8 lakh) in cash, "
+            "month at 10%, put in at each month's end, to ₹83.3 lakh; PPF ₹3 lakh plus ₹1.5 lakh a year at 7.1% to ₹1.2 crore; other savings of "
+            "₹4 lakh to ₹43.3 lakh. Together, ₹3.77 crore.",
+            "The gap is ₹1.99 crore. Saving <b>₹16,037 a month</b> more from now, at 10%, closes it.",
+            "At 60, 60% of her NPS (₹50 lakh) can come out tax-free; she may take another 20% (₹16.7 lakh) in cash, "
             "but that part is taxed at her slab rate, and at least 20% buys a pension that is taxed every year.",
         ]))
     rules = ui.bullets([
@@ -188,7 +191,7 @@ def _retirement(ui):
              "monthly saving that closes the gap. It also shows how each source is taxed when you draw it, and can "
              "plan a parent's retirement.",
         form=form,
-        scripts=("t/goal-common.js",),
+        scripts=("t/goal-common.js", "t/grow-lib.js"),
         script="t/goal-retirement.js",
         css=CSS,
         example={"age": "35", "spend": "50000", "epf": "500000"},

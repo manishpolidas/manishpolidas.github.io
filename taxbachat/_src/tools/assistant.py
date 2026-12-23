@@ -192,7 +192,7 @@ Q("marginal-relief", "regime", "What is marginal relief above ₹12 lakh?",
   "Just above ₹12 lakh of taxable income in the new regime, your tax can’t be more than the amount by which you cross "
   "₹12 lakh. The relief runs out at about ₹12.7 lakh.",
   br=["marginal-relief-12-lakh"], tl=["marginal-relief-calculator", "income-tax-slab-calculator"],
-  alt=["tax just above 12 lakh", "12.1 lakh income tax", "why does tax jump after 12 lakh"], kw="marginal relief 12 lakh", s=["itd"])
+  alt=["tax just above 12 lakh", "taxable income just over 12 lakh", "tax more than the amount by which income crosses 12 lakh", "12.1 lakh income tax", "why does tax jump after 12 lakh"], kw="marginal relief 12 lakh", s=["itd"])
 Q("rebate-old", "regime", "Is there a tax rebate in the old regime?",
   "Yes: resident individuals with taxable income up to ₹5 lakh get a rebate of up to ₹12,500 and pay no tax. Go ₹1 over and "
   "the whole rebate is lost; there is no marginal relief in the old regime.",
@@ -312,7 +312,7 @@ Q("two-employers", "salary", "I changed jobs this year. How do I handle tax?",
 Q("professional-tax", "salary", "Is professional tax deductible?",
   "The professional tax your state takes from your salary, at most ₹2,500 a year, comes off taxable salary in the old regime, not "
   "the new. Delhi, Haryana, Rajasthan and Uttar Pradesh don’t levy it.",
-  br=["professional-tax-deduction"], alt=["professional tax deduction", "pt deduction salary"], kw="professional tax", s=["itd"])
+  br=["professional-tax-deduction"], alt=["professional tax deduction", "professional tax the state takes from salary", "pt deduction salary"], kw="professional tax", s=["itd"])
 Q("salary-arrears", "salary", "How is salary arrears taxed?",
   "Arrears paid in one lump are taxed in the year you get them, but Section 89 relief (now 157) taxes them as if paid in the years "
   "they were earned. File Form 39, which replaced Form 10E, first; without it there is no relief.",
@@ -387,7 +387,7 @@ Q("80c", "deductions", "What is Section 80C and what counts?",
   "Up to ₹1.5 lakh a year in PPF, ELSS, EPF, life insurance, children’s tuition fees, home-loan principal, NSC, a five-year "
   "tax-saver FD, Sukanya Samriddhi and similar comes off your taxable income, in the old regime only. One ₹1.5 lakh limit covers "
   "all of them together. It is section 123 in the 2025 Act.",
-  br=["section-80c", "ppf", "elss", "epf-and-vpf", "life-insurance-premium"], tl=["deduction-checker", "pro-investment-plan", "tax-saver-fd-calculator"],
+  br=["section-80c", "ppf", "elss", "epf-and-vpf", "life-insurance-premium", "tax-saver-fd"], tl=["deduction-checker", "pro-investment-plan", "tax-saver-fd-calculator"],
   alt=["80c", "where to invest to save tax", "best tax saving investment", "ppf vs elss vs nps", "tax saver fd", "5 year tax saving fd", "kahan invest karein tax bachane ke liye", "80c deduction", "80c investments list", "80c me kya kya aata hai", "what qualifies for 80c", "section 80c limit",
        "80c 1.5 lakh"], kw="80c 123 tax saving investments tax saver fd invest where", s=["itd"])
 Q("80c-new", "deductions", "Can I claim 80C in the new regime?",
@@ -418,9 +418,9 @@ Q("nps-withdraw", "deductions", "How is NPS taxed when I withdraw?",
   "nps lump sum at 60", "nps exit rules"], kw="nps withdrawal annuity lump sum", s=["pfrda"])
 Q("80d", "deductions", "How much can I claim under 80D for health insurance?",
   "Premiums for you, your spouse and children come off income up to ₹25,000 a year, or ₹50,000 if you or your spouse is 60 or older. "
-  "Your parents have a separate limit of the same size. Preventive check-ups up to ₹5,000 count inside these limits. Old regime only.",
-  br=["health-insurance-80d", "parents-health-insurance-80d", "preventive-health-check-up"], tl=["health-insurance-80d-calculator", "health-insurance-cover-calculator"],
-  alt=["how much health cover do i need", "health insurance sum insured", "super top up health insurance", "kitna health insurance lena chahiye", "80d limit", "mediclaim tax deduction", "health insurance tax benefit", "80d for parents", "medical insurance deduction",
+  "Your parents have a separate limit of the same size. Preventive check-ups up to ₹5,000 count inside these limits. A senior of 60 or more with no health insurance can count medical bills instead, within the same ₹50,000. Old regime only.",
+  br=["health-insurance-80d", "parents-health-insurance-80d", "preventive-health-check-up", "medical-bills-of-an-uninsured-senior"], tl=["health-insurance-80d-calculator", "health-insurance-cover-calculator"],
+  alt=["how much health cover do i need", "health insurance for you and your family", "health insurance sum insured", "super top up health insurance", "kitna health insurance lena chahiye", "80d limit", "mediclaim tax deduction", "health insurance tax benefit", "80d for parents", "medical insurance deduction",
        "health insurance premium deduction"], kw="80d 126 mediclaim health insurance cover sum insured top-up", s=["itd"])
 Q("car-loan", "deductions", "Do I get a tax benefit on a car loan?",
   "A loan for a car you use personally gives no deduction. If the car is used for your business or profession, the interest and "
@@ -468,7 +468,7 @@ Q("donations", "deductions", "How are donations deducted under 80G?",
   "no business income, donations to approved research bodies also come off in full (80GGA).",
   br=["donations-80g", "relief-funds-80g", "political-donations-80ggc", "research-and-rural-development-80gga"],
   tl=["donation-deduction-calculator"],
-  alt=["80g donation", "donation tax benefit", "charity donation deduction", "80ggc", "political party donation", "80gga",
+  alt=["80g donation", "donations for scientific and social science research", "donation tax benefit", "charity donation deduction", "80ggc", "political party donation", "80gga",
        "research donation deduction", "80g donation kitna deduction", "donation par kitna tax bachega", "how much deduction for donation",
        "pm cares donation deduction", "donation deduction calculator", "daan par tax chhoot"], kw="80g donation charity daan", s=["itd"])
 Q("80tta", "deductions", "Is savings account interest taxable?",
@@ -479,7 +479,7 @@ Q("80tta", "deductions", "Is savings account interest taxable?",
 Q("disability", "deductions", "What deductions are there for disability?",
   "Your own disability certified at 40% or more: ₹75,000 a year (₹1.25 lakh at 80% or more) under 80U. Looking after a dependant with a "
   "disability: the same amounts under 80DD, whatever you spend. Both are old regime only, for residents.",
-  br=["own-disability-80u", "disabled-dependant-80dd", "specified-diseases-80ddb"], tl=["disability-deduction-calculator"], alt=["disability deduction calculator", "80ddb serious illness deduction", "80u calculator", "80u", "80dd", "disabled person tax benefit"],
+  br=["own-disability-80u", "disabled-dependant-80dd", "specified-diseases-80ddb"], tl=["disability-deduction-calculator"], alt=["disability deduction calculator", "treatment of specified serious diseases", "caring for a dependant with a disability", "80ddb serious illness deduction", "80u calculator", "80u", "80dd", "disabled person tax benefit"],
   kw="disability 80u 80dd handicapped 80ddb illness", s=["itd"])
 Q("epf-tax", "deductions", "Is EPF tax-free?",
   "Your 12% contribution counts for 80C in the old regime. The interest is tax-free in both regimes on contributions up to ₹2.5 lakh "
@@ -549,7 +549,7 @@ Q("save-property-gains", "invest", "How can I save tax on property sale gains?",
   "government acquires can be tax-free too.",
   br=["section-54-new-house", "section-54ec-bonds", "section-54f-house-from-any-asset", "capital-gains-account-scheme",
       "section-54b-agricultural-land", "compulsory-acquisition-of-farmland"],
-  tl=["capital-gains-exemption-calculator"], alt=["section 54", "54ec bonds", "reinvest capital gains", "capital gains exemption",
+  tl=["capital-gains-exemption-calculator"], alt=["section 54", "sell a house and put the gain into another", "54ec bonds", "reinvest capital gains", "capital gains exemption",
   "avoid capital gains tax on house", "54b agricultural land", "farmland sale tax",
   "land acquisition compensation tax"], kw="54 54ec 54f 54b farmland exemption reinvest", s=["itd"])
 Q("crypto", "invest", "How is crypto taxed in India?",
@@ -594,7 +594,7 @@ Q("loss-carry", "invest", "Can I carry forward capital losses?",
 Q("harvest", "invest", "What is tax-gain harvesting before 31 March?",
   "Sell equity holdings with up to ₹1.25 lakh of long-term gain before 31 March and buy them back, so the gain is tax-free and your "
   "cost rises for next time. Buy back the next day, and count brokerage and charges.",
-  br=["harvest-long-term-gains"], alt=["book long term gains", "ltcg harvesting"], kw="harvest 1.25 lakh gains march", s=["itd"])
+  br=["harvest-long-term-gains"], alt=["book long term gains", "sell and buy back shares to use the 1.25 lakh long-term gain exemption", "ltcg harvesting"], kw="harvest 1.25 lakh gains march", s=["itd"])
 Q("esop-rsu", "invest", "How are ESOPs and RSUs taxed?",
   "They are taxed as salary when you get the shares. After that, listed Indian shares held over 12 months (24 for foreign or unlisted "
   "shares) pay 12.5% on the gain instead of 20% or your slab rate. At an eligible startup the tax on exercise can wait up to 60 months from the end of the tax year.",
@@ -636,7 +636,7 @@ Q("rental", "invest", "How is rental income taxed?",
   "Interest on a loan for the let-out home also comes off in full. The rest is taxed at your slab rate. Rent arrears or unpaid rent you recover later are taxed in the year you get them, less a flat 30%.",
   br=["30-percent-deduction-on-rent", "municipal-taxes-on-a-rented-home", "interest-on-a-let-out-home", "co-own-a-rental",
       "arrears-and-unrealised-rent"],
-  tl=["rental-income-tax-calculator", "multiple-properties-tax-calculator"], alt=["rent income tax", "income from house property",
+  tl=["rental-income-tax-calculator", "multiple-properties-tax-calculator"], alt=["rent income tax", "property tax paid on a let-out home", "income from house property",
   "landlord tax", "kiraya income tax", "rent arrears tax", "unrealised rent"], kw="rental rent landlord house property", s=["itd"])
 Q("second-house", "invest", "What if I own more than one house?",
   "You can treat up to two homes you own as self-occupied, so neither is taxed on a notional rent. A third home is taxed on what it "
@@ -711,7 +711,7 @@ Q("notice", "filing", "I got an income tax notice. What should I do?",
   "reply online, and a good reply can stop the extra tax. If processing got your return wrong, ask for rectification; for new "
   "claims or debatable points use a revised or updated return, or appeal.",
   br=["reply-to-a-mismatch-notice", "rectification-request", "check-ais-and-form-26as"], tl=["notice-explainer", "intimation-143-1-checker", "tax-notice-risk-checker"],
-  alt=["will i get a notice", "avoid income tax notice", "notice risk before filing", "income tax notice reply", "143(1) intimation", "notice from income tax department", "tax notice kya karein", "mismatch notice"],
+  alt=["will i get a notice", "reply within 30 days when the department proposes an adjustment", "avoid income tax notice", "notice risk before filing", "income tax notice reply", "143(1) intimation", "notice from income tax department", "tax notice kya karein", "mismatch notice"],
   kw="notice intimation 143 reply demand risk avoid", s=["efile"])
 Q("advance-tax", "filing", "Who has to pay advance tax and when?",
   "Anyone who will owe ₹10,000 or more of tax after TDS: 15% by 15 June, 45% by 15 September, 75% by 15 December and all of it by "
@@ -845,7 +845,7 @@ Q("business-expenses", "biz", "What business expenses can I deduct?",
   "If you keep books instead of using presumptive tax, every expense laid out wholly for the business comes off its income: rent, staff, "
   "internet, software, travel and professional fees. Personal spending, fines and penalties never count; presumptive taxpayers claim none.",
   br=["business-expenses", "depreciation-and-the-180-day-rule", "home-office-costs-for-freelancers"], tl=["business-capex-tax-calculator"],
-  alt=["business deductions",
+  alt=["business deductions", "depreciation and buying before october", "depreciation 180 day rule", "laptop machinery used under 180 days half depreciation",
   "freelancer expenses deduction", "home office expenses"], kw="business expenses deduction depreciation", s=["itd"])
 Q("startup", "biz", "What tax benefits do startups get?",
   "A DPIIT-recognised startup company or LLP incorporated before 1 April 2030 can deduct all its profit for any three straight years "
@@ -882,7 +882,7 @@ Q("clubbing", "family", "Does my spouse’s income get added to mine?",
   "reinvested income are taxed as theirs. A minor child’s investment income is added to the parent who earns more, with ₹1,500 per child exempt "
   "in the old regime.",
   br=["avoid-clubbing-with-your-spouse", "minor-child-income-1500", "minor-child-with-disability"], tl=["child-income-clubbing-calculator",
-  "couple-tax-planner"], alt=["clubbing of income", "spouse gift clubbing", "wife income clubbing", "minor child income tax"], kw="clubbing spouse minor child", s=["itd"])
+  "couple-tax-planner"], alt=["clubbing of income", "minor child income added to the parent who earns more", "spouse gift clubbing", "wife income clubbing", "minor child income tax"], kw="clubbing spouse minor child", s=["itd"])
 Q("huf", "family", "What is an HUF and does it save tax?",
   "A Hindu Undivided Family files its own return with its own slabs and, in the old regime, its own 80C and 80D, so income from family "
   "property or gifts to the HUF is taxed apart from yours. It can’t take the 87A rebate, and your salary can’t go through it.",
@@ -947,7 +947,7 @@ Q("presumptive-goods-vehicles", "biz", "How is a truck or goods vehicle owner ta
   "Own up to 10 goods vehicles? Profit is taken as ₹1,000 a month per tonne of each heavy vehicle’s registered GVW (gross vehicle rating) and ₹7,500 a month for "
   "each other one, or more if you really earn more, with no books or audit (section 44AE).",
   br=["presumptive-tax-for-goods-vehicles"], tl=["presumptive-tax-calculator"],
-  alt=["44ae", "truck owner tax", "transporter income tax", "goods vehicle presumptive tax", "truck wale ka tax"],
+  alt=["44ae", "own up to 10 goods vehicles", "truck owner tax", "transporter income tax", "goods vehicle presumptive tax", "truck wale ka tax"],
   kw="44ae truck lorry goods vehicle transport presumptive", s=["itd"])
 Q("pay-family", "biz", "Can I pay my family a salary from my business?",
   "A parent or adult child who really works in your business can be paid a fair salary: it comes off your business income and is taxed "
@@ -983,7 +983,7 @@ Q("small-savings-old", "invest", "Is Mahila Samman, PMVVY or tax-free bond incom
   "companies such as NHAI, REC, PFC and IRFC is fully tax-free in both regimes, even bought on the stock exchange; gains on selling them are taxed.",
   br=["mahila-samman-savings-certificate", "pradhan-mantri-vaya-vandana-yojana", "tax-free-bonds"],
   tl=["deposit-interest-tax-calculator", "nsc-calculator", "kvp-calculator"],
-  alt=["mahila samman certificate interest taxable", "mahila samman savings certificate tax", "pmvvy pension taxable",
+  alt=["mahila samman certificate interest taxable", "pradhan mantri vaya vandana yojana", "mahila samman savings certificate tax", "pmvvy pension taxable",
        "vaya vandana tax", "tax free bonds interest", "nhai tax free bond", "mahila samman par tax"],
   kw="mahila samman mssc pmvvy vaya vandana tax-free bonds nhai rec pfc irfc", s=["itd"])
 Q("employer-allowances", "salary", "Are uniform, phone bill and transport allowances tax-free?",
@@ -1012,7 +1012,7 @@ Q("other-gaps", "deductions", "Can I claim an uninsured senior’s medical bills
   "in place of premiums. A business that needs a tax audit and adds employees earning up to ₹25,000 a month can deduct an extra 30% of "
   "their pay for three years, in either regime.",
   br=["medical-bills-of-an-uninsured-senior", "new-employee-deduction"], tl=["health-insurance-80d-calculator"],
-  alt=["medical bills senior citizen 80d no insurance", "parents medical expenses without insurance", "80jjaa new employee deduction",
+  alt=["medical bills senior citizen 80d no insurance", "medical bills of a senior with no health insurance", "extra 30% for hiring new employees", "parents medical expenses without insurance", "80jjaa new employee deduction",
        "additional employee cost deduction"], kw="uninsured senior medical bills 80d 80jjaa new employees", s=["itd"])
 
 Q("chit-fund-tax", "invest", "Is chit fund income taxable?",
@@ -1089,7 +1089,7 @@ Q("research-machinery", "biz", "What deductions are there for research or new ma
   "extra 20% of new plant and machinery in the year it is put to use.",
   br=["in-house-scientific-research", "business-donations-for-research", "additional-depreciation-on-new-machinery"],
   tl=["business-capex-tax-calculator"],
-  alt=["r&d deduction", "scientific research deduction", "35(1)", "additional depreciation", "32(1)(iia)", "research donation business",
+  alt=["r&d deduction", "donations for research from a business", "scientific research deduction", "35(1)", "additional depreciation", "32(1)(iia)", "research donation business",
        "machinery depreciation tax", "new machinery tax benefit", "plant and machinery depreciation", "machine kharidne par tax bachat",
        "capital expenditure tax saving business"],
   kw="research r&d scientific equipment donation university machinery plant manufacturer additional depreciation", s=["itd"])
@@ -1126,7 +1126,7 @@ Q("factory-waste-awards", "misc", "Are a government award, factory relocation ga
   "takes, or on moving a factory out of a city or into an SEZ, aren’t taxed to the extent you reinvest. In the old regime, profit from "
   "processing biodegradable waste is fully deducted for its first five years.",
   br=["government-awards-and-rewards", "factory-land-taken-by-the-government", "shift-a-factory-out-of-a-city", "biodegradable-waste-business"],
-  alt=["award money taxable", "prize from government tax free", "10(17a)", "54d", "54g", "compulsory acquisition factory", "80jja",
+  alt=["award money taxable", "moving a factory out of a notified urban area", "prize from government tax free", "10(17a)", "54d", "54g", "compulsory acquisition factory", "80jja",
        "biodegradable waste deduction"], kw="award prize reward government factory acquisition relocation urban sez biodegradable waste bio-gas", s=["itd"])
 
 Q("cooperative-society-80p", "biz", "Can a co-operative society deduct its profit?",

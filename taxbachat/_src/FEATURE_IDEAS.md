@@ -405,3 +405,12 @@ Also built: the 8-step salary tax planner (pro-*), Fill from your documents, Sen
 - Fixes: APY under 80CCD(1B), NPS Vatsalya ₹8 lakh or less, annuity as other income, EPF TDS at ₹50,000 or more (s.392(7)), LTA class of travel (rule 278), ITR-4 bars, car perk ₹4 lakh line, depreciation beyond 5 years, FAQ JSON-LD by build date, editorial focus ring site-wide.
 - Hindi pages for share-CG, crypto and rental (16 Hindi calculators). VERIFY rows 45-47.
 - tests/release_gate.py: fresh build + full suite + fast suite at three dates, with retry-alone.
+
+### Round 60 (2026-12-23) — 15 features plus fix agents
+- New breaks: nri-special-20-percent-regime (ss.212-215, 12.5% on LTCG per the Act), nri-no-return-if-only-investment-income (s.216), seafarer-residency-rule (s.6(6), rule 8), joint-development-agreement (s.67(14)-(16)), transfers-that-are-not-taxed (s.70(1), FA 2026 s.43). 54EE not carried into the 2025 Act — dropped. 213 breaks.
+- New calculators: tds-late-interest-fee-calculator (ss.398, 427, 461), business-structure-tax-comparison (TB.tax.ENTITY from FA 2026), swp-tax-calculator, property-deal-value-gap-checker (ss.53, 78, 92).
+- New page i-just/ (15 life events); amount-in-words readout under every rupee field (site.js TB.amtWords, Hindi too).
+- Cross-checks: filing (960 checks), goals (223), pro (815), break_sources.py (official hosts, 2025 numbers, Gazette pages) — all FIXMEs fixed: no late fee when not required to file (s.428(a)), one month counter, updated-return ₹100 rounding, shared EPF/NPS growth helper (grow-lib.js), pro planners share one LTA/meal/phone rule.
+- Finance Act citations repointed from the Bill (egazette 269757) to the enacted Act (271439); fa26/fa.txt is the Bill, fact.html the Act.
+- Multi-language: A1 engine + Hindi moved to tools/i18n (byte-identical), A2 build integration (/<code>/<rel>/, coverage gate 0.97, hreflang from LANGS, sitemap index, llms.txt Languages, data-langs for the picker); GitHub Actions Pages workflow (.github/workflows/pages.yml, DEPLOY.md) — owner must switch Pages source at go-live.
+- VERIFY rows 48-52 (TDS late months/never deducted, month counter, updated-return window after a filed 2025-26 return, 234A on the extended audit date).

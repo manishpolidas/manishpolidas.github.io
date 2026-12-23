@@ -108,7 +108,7 @@ def _health(ui):
                  "parents together."),
                 ("Can I claim 80D in the new regime?", "No. The new regime allows almost no deductions. Compare the two with the "
                  + ui.tool("old-vs-new", "old vs new regime calculator") + " before you choose."),
-                ("What about 80DDB or 80DD?", "They are separate deductions for treatment of specified diseases and for a dependant "
+                ("What about 80DDB or 80DD?", "They are separate deductions (now sections 128 and 127) for treatment of specified diseases and for a dependant "
                  "with a disability. See the " + ui.tool("parents-tax-planner", "parents tax planner") + "."),
             ])),
         ],
@@ -179,7 +179,7 @@ def _edu(ui):
             ("Questions", ui.faq([
                 ("What if I repay during a moratorium?", "Interest you actually pay counts from the year you pay it. Interest that is "
                  "only added to the loan counts when you repay it through the EMIs."),
-                ("Can I claim 80E and 80C together?", "Yes. 80C covers the tuition fees you pay for your children in India; "
+                ("Can I claim 80E and 80C together?", "Yes. 80C (now section 123) covers the tuition fees you pay for your children in India; "
                  "80E covers the interest on the loan. They are separate."),
                 ("Is there a limit on the loan?", "No limit on the amount or on the interest, but the eight-year window applies."),
                 ("Can I see the plain EMI?", "Yes, with the " + ui.tool("emi-calculator", "EMI calculator") + "."),
@@ -205,7 +205,7 @@ def _senior(ui):
                 + fld("ann", "Annuity and other income", "Annuity from an insurer, dividends and the like")
                 + fld("rent", "Rent received a year", "30% comes off automatically"))
         + ui.opt("Deductions and other facts",
-                 fld("ded", "Other old-regime deductions", "80C, 80D, 80DDB and the like")
+                 fld("ded", "Other old-regime deductions", "80C, 80D, 80DDB and the like (now sections 123 to 154)")
                  + chk("biz", "I have business or professional income", "No advance tax exemption then")
                  + chk("same", "My pension and interest are all with the one bank that pays my pension", "For the 75-and-over no-return rule"))
     )
@@ -217,7 +217,7 @@ def _senior(ui):
         blurb="Tax for people aged 60 and over: pension, interest, SCSS and rent in both regimes, with 80TTB, TDS and the no-return rule at 75.",
         keywords=["senior citizen", "80ttb", "pension", "scss", "194p", "form 15h", "form 121", "form 125", "super senior", "75 years"],
         h1="Senior citizen tax calculator",
-        lede="Put in your pension, interest, SCSS and rent. See your tax in both regimes, what 80TTB does in the old one, "
+        lede="Put in your pension, interest, SCSS and rent. See your tax in both regimes, what 80TTB (now section 153) does in the old one, "
              "when TDS starts, and whether you can skip filing a return at 75.",
         form=form, script="t/care-senior.js", scripts=["t/care-common.js"], css=CSS,
         example={"age": "68", "pen": "400000", "bint": "120000", "res": "res"},
@@ -281,7 +281,7 @@ def _fpen(ui):
               + fld("fp", "Pension received in the year", "All twelve months", "3,60,000"))
         + ui.fs("Your other tax facts",
                 fld("oth", "Your other income taxed at slab rates", "Interest, rent after 30% and the like", "2,00,000")
-                + fld("ded", "Old-regime deductions", "80C, 80D and the like")
+                + fld("ded", "Old-regime deductions", "80C, 80D and the like (now sections 123 to 154)")
                 + fld("age", "Your age on 31 March 2027", "", "62", p="age"))
         + ui.opt("A commuted pension lump sum",
                  sel("ctype", "Who you are", [("govt", "Government employee"), ("grat", "Other employee who also got gratuity"),
@@ -343,7 +343,7 @@ def _parents(ui):
         ui.fs("You",
               fld("salary", "Your gross salary a year", "", "30,00,000", p="salary")
               + fld("other", "Your other income a year")
-              + fld("ded", "Your other old-regime deductions", "80C, NPS, home-loan interest", "9,00,000")
+              + fld("ded", "Your other old-regime deductions", "80C, NPS, home-loan interest (now sections 123, 124 and 22)", "9,00,000")
               + fld("age", "Your age on 31 March 2027", "", "40", p="age"))
         + ui.fs("Your parent",
                 _wide(seg("page", "Age", [("0", "Under 60"), ("60", "60 to 79"), ("80", "80+")], "Use the parent who is older", pick=1))
@@ -381,14 +381,14 @@ def _parents(ui):
                 ("80DDB", "Treatment of specified diseases for a dependent parent, up to ₹40,000, or ₹1 lakh for a senior."),
                 ("80DD", "Up to ₹75,000, or ₹1.25 lakh for severe disability, for a parent who depends on you and has a disability."),
                 ("Investing in their name", "A gift to a parent is tax-free and not clubbed. Interest is taxed in their hands, at their slab, "
-                 "with 80TTB of ₹50,000 for deposit interest in the old regime when they are 60 or more."),
+                 "with 80TTB (now section 153) of ₹50,000 for deposit interest in the old regime when they are 60 or more."),
                 ("Rent", "Rent paid to a parent for HRA is in the " + ui.tool("rent-to-parents-calculator", "rent to parents calculator") + "."),
             ])),
             ("Common mistakes", ui.bullets([
                 "Claiming deductions in the new regime, where they do not exist.",
                 "Giving money to a parent and still reporting the interest yourself: it is their income once it is really theirs.",
-                "Claiming 80DD for a parent who is not dependent on you.",
-                "Forgetting insurance payouts, which reduce 80DDB.",
+                "Claiming 80DD (now section 127) for a parent who is not dependent on you.",
+                "Forgetting insurance payouts, which reduce 80DDB (now section 128).",
             ])),
             ("Questions", ui.faq([
                 ("Is a gift to my parents clubbed?", "No. Clubbing applies to a spouse and minor children, not to parents."),

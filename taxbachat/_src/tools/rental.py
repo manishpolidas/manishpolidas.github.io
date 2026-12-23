@@ -56,7 +56,7 @@ def _let(ui):
         + ui.opt("Your other income, to work out the tax",
                  fld("salary", "Gross salary a year", "", "15,00,000", p="salary")
                  + fld("other", "Other income a year", "Interest and other income taxed at slab rates")
-                 + fld("ded", "Old-regime deductions", "80C, 80D, NPS and the rest, for the old regime only")
+                 + fld("ded", "Old-regime deductions", "80C, 80D, NPS and the rest (now sections 123 to 154), for the old regime only")
                  + fld("age", "Your age on 31 March 2027", "", "30", p="age"))
     )
     example_tbl = ui.table(["Step", "Amount"], [
@@ -141,7 +141,7 @@ def _multi(ui):
             + ui.opt("Your other income, to work out the tax",
                      fld("salary", "Gross salary a year", "", "15,00,000", p="salary")
                      + fld("other", "Other income a year", "Interest and other income taxed at slab rates")
-                     + fld("ded", "Old-regime deductions", "80C, 80D, NPS and the rest, for the old regime only")
+                     + fld("ded", "Old-regime deductions", "80C, 80D, NPS and the rest (now sections 123 to 154), for the old regime only")
                      + fld("age", "Your age on 31 March 2027", "", "30", p="age")))
     return dict(
         slug="multiple-properties-tax-calculator",

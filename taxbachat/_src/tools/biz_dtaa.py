@@ -121,7 +121,7 @@ def tools(ui):
         + opt("Your other income and deductions",
               fld("sal", "Salary", "Gross salary for the year", p="salary")
               + fld("oth", "Other income", "Interest, rent after its 30% deduction and the rest")
-              + fld("ded", "Deductions, old regime only", "80C, 80D and the rest")
+              + fld("ded", "Deductions, old regime only", "80C, 80D and the rest (now sections 123 to 154)")
               + fld("age", "Your age on 31 March 2027", "Over 60 or 80 changes the old regime only", "30", p="age"))
     )
     rate_tbl = ui.table(["Asset", "Depreciation on written-down value", "In the first year if used under 180 days"],

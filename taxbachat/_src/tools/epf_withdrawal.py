@@ -37,7 +37,7 @@ def tools(ui):
              + opt("Split the interest (optional)",
                    fld("inte", "Interest on your own contributions", "₹ from the passbook", "0")
                    + fld("intr", "Interest on the employer's contributions", "₹ from the passbook", "0"))
-             + fld("c80", "Your contributions on which you claimed 80C", "₹ claimed as a deduction in earlier years (old regime only). 0 if none or new regime.", "0"),
+             + fld("c80", "Your contributions on which you claimed 80C (now section 123)", "₹ claimed as a deduction in earlier years (old regime only). 0 if none or new regime.", "0"),
              "")
         + fs("TDS details",
              seg("pan", "Is your PAN linked to your UAN?", yn)

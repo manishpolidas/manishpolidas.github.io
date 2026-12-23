@@ -81,7 +81,7 @@ def tools(ui):
         + fs("Each owner’s own position",
              fld("oth", "Each owner’s other income", "Interest, rent after its 30% deduction and the rest. Taken as the "
                  "same for every owner")
-             + fld("ded", "Each owner’s deductions, old regime only", "80C, 80D and the rest")
+             + fld("ded", "Each owner’s deductions, old regime only", "80C, 80D and the rest (now sections 123 to 154)")
              + fld("age", "Age on 31 March 2027", "Over 60 or 80 changes the old regime only", "40", p="age"))
         + opt("Presumptive tax for the sole proprietor",
               seg("kind", "What the business does", [("biz", "Business"), ("prof", "Profession")],
@@ -89,7 +89,7 @@ def tools(ui):
                   "technical consultants")
               + fld("turn", "Turnover or gross receipts", "All of it, for tax year 2026-27")
               + fld("cash", "Of which received in cash", "Cash, and cheques or drafts that aren’t account payee"),
-              small="Optional: to see the presumptive scheme (the old 44AD and 44ADA)")
+              small="Optional: to see the presumptive scheme (section 58, the old 44AD and 44ADA)")
         + opt("The firm or LLP",
               fld("rem", "Pay to working partners, all of them", "Leave blank to use the most the firm can deduct")
               + fld("cap", "Partners’ capital, all of them", "For interest on capital")

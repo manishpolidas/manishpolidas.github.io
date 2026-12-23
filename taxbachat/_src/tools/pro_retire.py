@@ -34,7 +34,7 @@ def tools(ui):
              + fld("retSuper", "Employer superannuation fund", "A year, if any; counts toward the ₹7.5 lakh employer cap", "0")
              + fld("gratuity", "Gratuity in the package", "Not paid out while you work", "0")
              + fld("epf", "Your own PF and VPF a year", "Blank: same as employer PF", "0", p="epf")
-             + fld("nps1b", "Your own NPS a year (80CCD(1B))", "Over ₹50,000 counts under 80CCD(1), within the 80C limit", "0")
+             + fld("nps1b", "Your own NPS a year (80CCD(1B))", "Over ₹50,000 counts under 80CCD(1), within the 80C limit (now sections 124 and 123)", "0")
              + fld("retPpf", "PPF deposit a year", "Up to ₹1.5 lakh", "0"))
         + fs("What you have saved now",
              fld("retEpfBal", "EPF and VPF balance", "From your passbook", "0")

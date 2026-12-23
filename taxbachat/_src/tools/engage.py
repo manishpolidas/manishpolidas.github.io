@@ -57,11 +57,11 @@ def tools(ui):
                    fld("saving", "Tax you saved this year", "For example, what the old vs new regime calculator showed",
                        "42,500")
                    + seg("regime", "Regime you file in", [("", "Not shown"), ("new", "New"), ("old", "Old")])
-                   + fld("pct", "Share of the ₹1.5 lakh section 80C limit you use", "A percentage from 0 to 100", "60",
+                   + fld("pct", "Share of the ₹1.5 lakh section 80C (now 123) limit you use", "A percentage from 0 to 100", "60",
                          dec=True)
                    + chk("ontime", "I filed my return on time")
                    + chk("ais", "I checked my AIS and Form 26AS before filing")
-                   + chk("d80", "I claim health insurance under 80D")),
+                   + chk("d80", "I claim health insurance under 80D (now section 126)")),
         script="t/eg-health.js",
         example={"saving": "42500", "regime": "new", "pct": "60", "ontime": "1", "ais": "1"},
         out_title="Your card",

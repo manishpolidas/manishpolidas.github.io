@@ -71,8 +71,8 @@ def tools(ui):
              + fld("d80self", "Health premium: you, spouse and children", "Paid in the year", "0")
              + fld("d80par", "Health premium: your parents", "Paid in the year", "0")
              + chk("parSenior", "A parent is 60 or older")
-             + fld("c80", "Other 80C", "PPF, ELSS, life insurance, tuition; not your PF", "0")
-             + fld("nps1b", "Your own NPS (80CCD(1B))", "Over ₹50,000 counts under 80CCD(1), within the 80C limit", "0")
+             + fld("c80", "Other 80C", "PPF, ELSS, life insurance, tuition; not your PF. 80C is now section 123", "0")
+             + fld("nps1b", "Your own NPS (80CCD(1B))", "Over ₹50,000 counts under 80CCD(1), within the 80C limit (now sections 124 and 123)", "0")
              + fld("homeInt", "Home-loan interest a year: your share", "Only the part you claim", "0", p="home")
              + fld("homePrin", "Home-loan principal a year: your share", "Only the part you claim", "0", p="prin")
              + fld("spouseIncome", "Spouse’s salary a year", "Blank or 0 if none", "0"))
@@ -117,7 +117,7 @@ def tools(ui):
              "PF, employer NPS, your own 80C and NPS money and loan principal: it is yours, but not for spending now. Total wealth is the two added. A scenario can win on one and "
              "lose on the other, and the page says so. “Choose this scenario” saves it in this browser, with the lever changes that move you from Today to it as actions for your full report.</p>"),
             ("The rules this page uses", ui.bullets([
-                "<b>Regimes.</b> Slabs, rebate and the standard deduction come from this site’s own tax data for the year shown. Old regime: HRA, LTA, 80C, 80D, 80CCD(1B) and up to ₹2 lakh of home-loan interest. "
+                "<b>Regimes.</b> Slabs, rebate and the standard deduction come from this site’s own tax data for the year shown. Old regime: HRA, LTA, 80C, 80D, 80CCD(1B) (now sections 123, 126 and 124) and up to ₹2 lakh of home-loan interest. "
                 "<i>Status: from this site’s slab and deduction pages.</i>",
                 "<b>Job switch.</b> Two employers in a year share one standard deduction, taken once on the combined salary. Each employer deducts TDS without knowing the other’s pay, so the "
                 "final tax comes out in the return. <i>Status: general rule; check your payslips and Form 16 from both employers.</i>",

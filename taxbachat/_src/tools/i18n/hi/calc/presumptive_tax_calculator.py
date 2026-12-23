@@ -73,6 +73,7 @@ E = {
     "Interest, rent after its 30% deduction, and the rest": "ब्याज, 30% कटौती के बाद किराया, और बाक़ी",
     "Deductions, old regime only": "कटौतियाँ, सिर्फ़ पुरानी व्यवस्था",
     "80C, 80D and the rest": "80C, 80D और बाक़ी",
+    "80C, 80D and the rest (now sections 123 to 154)": "80C, 80D और बाक़ी (अब धारा 123 से 154)",  # R62 section numbers: add-only
     "TDS and advance tax already paid": "पहले ही भरा TDS और अग्रिम कर",
     "From your AIS or Form 26AS": "अपने AIS या Form 26AS से",
     "Do you need a tax audit?": "क्या आपको कर ऑडिट (tax audit) चाहिए?",

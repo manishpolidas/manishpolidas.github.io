@@ -374,7 +374,7 @@ def tools(ui):
                  "Pick one way and keep to it")
              + rg() + fld("salary", "Your salary or pension a year", "Before the standard deduction", "12,00,000", p="salary")
              + fld("oinc", "Other income a year", "Other interest, rent after its 30% deduction, and the like", "0")
-             + fld("ded", "Deductions you claim, old regime", "80C, 80D and the rest, in all", "0")
+             + fld("ded", "Deductions you claim, old regime", "80C, 80D and the rest (now sections 123 to 154), in all", "0")
              + fld("age", "Your age", "60 or more changes the old regime’s slabs", "35", p="age"))
     )
     kvp = dict(

@@ -476,7 +476,7 @@ def _nps(ui):
                 "<b>The annuity</b> you buy isn’t taxed when you buy it, but the pension it pays is taxed every year "
                 "as income.",
                 "<b>Partial withdrawals</b> of up to 25% of your own contributions, for reasons such as a child’s "
-                "education or marriage, a first home or illness, are tax-free (section 10(12B)).",
+                "education or marriage, a first home or illness, are tax-free (section 10(12B) of the old Act; now Schedule III).",
             ])),
             ("A worked example", ui.steps([
                 ("₹50,000 a year from you, ₹1,00,000 from your employer", "Over 30 years, rising 5% a year, that is "
@@ -551,7 +551,7 @@ def _vatsalya(ui):
                  seg("regime", "Your regime", [("new", "New"), ("old", "Old")], p="regime")
                  + fld("salary", "Your gross salary a year", "", p="salary")
                  + fld("own1b", "Your own NPS under 80CCD(1B) this year", "It shares the ₹50,000 limit")
-                 + fld("oded", "Your other deductions", "80C, 80D and the rest, to place you in the right slab"))
+                 + fld("oded", "Your other deductions", "80C, 80D and the rest (now sections 123 to 154), to place you in the right slab"))
     )
     return dict(
         slug="nps-vatsalya-calculator",

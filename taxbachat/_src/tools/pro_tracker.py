@@ -34,7 +34,7 @@ def tools(ui):
              + seg("city", "City", [("metro", "8 big cities"), ("other", "Elsewhere")], p="city") + fld("age", "Your age", "Years", "35", p="age")
              + seg("regime", "Regime you use now", [("best", "Cheaper"), ("new", "New"), ("old", "Old")], p="regime")
              + fld("d80self", "Health premium planned: you and family", "A year", "0") + fld("d80par", "Health premium planned: your parents", "A year", "0")
-             + chk("parSenior", "A parent is 60 or older") + fld("c80", "Other 80C planned", "A year, not your PF", "0") + fld("nps1b", "Own NPS planned (80CCD(1B))", "Over ₹50,000 counts under 80CCD(1), within the 80C limit", "0")
+             + chk("parSenior", "A parent is 60 or older") + fld("c80", "Other 80C planned", "A year, not your PF", "0") + fld("nps1b", "Own NPS planned (80CCD(1B))", "Over ₹50,000 counts under 80CCD(1), within the 80C limit (now sections 124 and 123)", "0")
              + fld("homeInt", "Home-loan interest planned a year", "Your share", "0", p="home") + fld("homePrin", "Home-loan principal planned a year", "Your share", "0", p="prin"))
     )
     srcs = [
@@ -70,7 +70,7 @@ def tools(ui):
              "(an investment or a premium) is not called late before January. The tax a gap costs is the tax with everything else at plan and that item at what you have paid, "
              "less the tax at plan. Most items matter only in the old regime; in the new regime the page says so.</p>"),
             ("The rules this page uses", ui.bullets([
-                "<b>Limits.</b> 80C ₹1.5 lakh in all, NPS 80CCD(1B) ₹50,000, 80D ₹25,000 or ₹50,000 for a senior, home-loan interest ₹2 lakh. <i>Status: from this site’s own limits, checked 2026-12-12.</i>",
+                "<b>Limits.</b> 80C (now section 123) ₹1.5 lakh in all, NPS 80CCD(1B) (section 124) ₹50,000, 80D (section 126) ₹25,000 or ₹50,000 for a senior, home-loan interest ₹2 lakh. <i>Status: from this site’s own limits, checked 2026-12-12.</i>",
                 "<b>Only money paid by 31 March counts</b> for the year. Your employer’s cut-off for proofs is earlier, and it varies by employer. <i>Status: ask your HR; a late item can still be claimed in your return.</i>",
                 "<b>TDS.</b> Payroll estimates the year’s tax from your pay and the proofs it holds, deducts what is left over the remaining months, and the final tax is settled when you file. <i>Status: described in general terms; your employer’s method may differ.</i>",
             ])),

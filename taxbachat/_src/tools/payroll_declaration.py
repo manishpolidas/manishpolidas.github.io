@@ -31,12 +31,12 @@ def tools(ui):
                 fld("hra", "HRA in your salary a year", "", "3,00,000", p="hra")
                 + fld("rent", "Rent you will pay in the year", "", "3,60,000", p="rent")
                 + seg("city", "City", [("metro", "One of the eight big cities"), ("other", "Elsewhere")], p="city"))
-        + ui.fs("80C: the usual items",
+        + ui.fs("80C (now section 123): the usual items",
                 fld("epf", "Your PF (EPF and VPF) a year", "", "86,400", p="epf")
                 + fld("prin", "Home-loan principal you repay in the year", "", "0", p="prin")
                 + fld("c80x", "Other 80C: PPF, ELSS, life insurance, tuition fees", "Blank means none", "50,000"))
         + ui.fs("Other deductions",
-                fld("nps", "Your own NPS, 80CCD(1B)", "Up to ₹50,000 over and above 80C; more counts under 80CCD(1), within the 80C limit", "50,000")
+                fld("nps", "Your own NPS, 80CCD(1B)", "Up to ₹50,000 over and above 80C; more counts under 80CCD(1), within the 80C limit (now sections 124 and 123)", "50,000")
                 + fld("enps", "Employer’s NPS a year", "Paid by your employer through payroll", "0")
                 + fld("d80", "Health insurance for you, spouse, children", "80D", "25,000")
                 + chk("sr", "You or your spouse is 60 or older", "Raises the limit")
@@ -87,7 +87,7 @@ def tools(ui):
             ("Common mistakes", ui.bullets([
                 "Declaring more than you can pay: unproven items are added back and tax is cut from the last months’ pay.",
                 "Declaring old-regime items while choosing the new regime. They do not count in the new regime.",
-                "Cash premiums for health insurance: 80D is for other modes of payment, except a small health check-up.",
+                "Cash premiums for health insurance: 80D (now section 126) is for other modes of payment, except a small health check-up.",
                 "Forgetting items payroll already knows, such as your PF, which usually appears on the payslip."])),
             ("Questions", ui.faq([
                 ("Is the declaration binding?", "It is an estimate. If you invest less, the proofs will not match and your employer corrects the tax in the last months. If you invest more, claim it in your return."),

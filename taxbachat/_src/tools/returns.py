@@ -49,7 +49,7 @@ def tools(ui):
                        seg("regime", "Regime", [("new", "New"), ("old", "Old")], p="regime")
                        + fld("sal", "Gross salary", "Before the standard deduction", "12,00,000", p="salary")
                        + fld("oth", "Other income", "Interest, rent after its 30% deduction, and the like")
-                       + fld("ded", "Deductions in the old regime", "80C, 80D and the rest; ignored in the new regime")
+                       + fld("ded", "Deductions in the old regime", "80C, 80D and the rest (now sections 123 to 154); ignored in the new regime")
                        + fld("age", "Your age on 31 March", "60 and 80 change the old regime only", "30", p="age"),
                        "Optional"))
         + ui.fs("What has already been paid",
@@ -245,7 +245,7 @@ def tools(ui):
                  f"make filing compulsory below the limit: see the {tool('must-i-file-itr-checker', 'must I file checker')}."),
                 ("I have a refund. Do I still pay the fee?", "Yes, ₹1,000 or ₹5,000. The refund will carry interest only "
                  f"from the day you file. See the {tool('refund-estimator', 'refund estimator')}."),
-                ("Can I still claim deductions in a late return?", "Yes, most deductions such as 80C and 80D work in a late "
+                ("Can I still claim deductions in a late return?", "Yes, most deductions such as 80C and 80D (now sections 123 and 126) work in a late "
                  "return. What you lose is the old regime itself, if you have no business income, and some loss "
                  "carry-forwards."),
                 ("The last date has passed. What now?", f"File an updated return, which costs extra tax. See the "
@@ -273,7 +273,7 @@ def tools(ui):
                  + fld("rate", "Or its tax rate, in %", "The slab rate on the income, without cess. Needed for 2021-22 and 2022-23",
                        dec=True)
                  + chk("nob", "Tax was already paid on most of the year’s income", "TDS or advance tax covered 90% or more "
-                       "of the total tax, so interest under 234B may not apply")
+                       "of the total tax, so interest under 234B (now section 424) may not apply")
                  + chk("notice", "I am filing in reply to a reassessment notice (section 280)", "Adds 10% more"),
                  "Optional"))
     tiers_tbl = table(
@@ -298,9 +298,9 @@ def tools(ui):
         css=css, layout="stack",
         empty="Enter the income you left out to see the cost.",
         example={"yr": "2023-24", "regime": "new", "base": "1500000", "extra": "200000", "when": "2026-12-09"},
-        assume="Interest is 1% a month or part of a month under sections 234A (from the day after the original due date) and "
+        assume="Interest is 1% a month or part of a month under sections 234A (now 423; from the day after the original due date) and "
                "234B (from 1 April of the assessment year) on the extra tax rounded down to ₹100 (rule 269(c) of the "
-               "Income-tax Rules, 2026, as on the interest calculator), to the day you file. Section 234C is left out. The "
+               "Income-tax Rules, 2026, as on the interest calculator), to the day you file. Section 234C (now 425) is left out. The "
                "portal works out the exact figure. If you filed a return for 2025-26 or later, the updated return may "
                "open only after the revised window closes (see the note under the table).",
         related=["updated-return", "belated-return-2025-26", "revised-return-2025-26", "reply-to-a-mismatch-notice"],

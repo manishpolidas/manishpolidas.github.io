@@ -104,14 +104,14 @@ def tools(ui):
              "so the rest of the money is placed for its returns alone.</p>"),
             ("The rules this page uses", ui.bullets([
                 "<b>80C.</b> Up to ₹1.5 lakh a year in the old regime, shared by your own PF, PPF, ELSS, Sukanya, tax-saver FD, life insurance premium and home-loan principal. <i>Status: from this site’s savings pages, checked 2026-12-08.</i>",
-                "<b>NPS.</b> Your own contribution up to ₹50,000 under 80CCD(1B) on top of 80C, old regime only. Employer NPS up to 14% of basic pay and DA in the new regime and 10% in the old, in both. "
+                "<b>NPS.</b> Your own contribution up to ₹50,000 under 80CCD(1B) (now section 124) on top of 80C (section 123), old regime only. Employer NPS up to 14% of basic pay and DA in the new regime and 10% in the old, in both. "
                 "Locked until 60. 60% of the corpus is tax-free; the tax on the rest is our reading. <i>Status: resolved on this site’s checks, 2026-12-10.</i>",
                 "<b>PPF and Sukanya.</b> ₹1.5 lakh a year each at most; interest and maturity tax-free. Sukanya for a daughter under 10 at opening. "
                 f"Rates ({SRATES['ppf']:g}% and {SRATES['ssy']:g}%) for {C.RATE_QTR['label']}, the same as on this site’s PPF and Sukanya pages; reset every quarter. <i>Status: rates confirmed from the NSI table, 2026-12-10.</i>",
                 "<b>ELSS.</b> Three-year lock-in. Long-term equity gains above ₹1.25 lakh a year are taxed at 12.5%. <i>Status: from this site’s ELSS page; the ₹1.25 lakh is shared with all your other equity gains.</i>",
                 "<b>Tax-saver FD.</b> Five years, interest taxed every year at your slab rate. <i>Status: from this site’s tax-saver FD page.</i>",
                 "<b>VPF.</b> Counts for 80C as part of your PF. Interest is tax-free only while your own yearly PF deposits stay within ₹2.5 lakh (₹5 lakh with no employer share). <i>Status: not confirmed in this site’s data; check the Income Tax Department’s site.</i>",
-                "<b>Life insurance and 80D.</b> Premiums count in 80C up to 10% of the sum assured for policies from April 2012; 80D is ₹25,000, or ₹50,000 at 60 and over, plus the same for parents. <i>Status: from this site’s life-insurance and health pages.</i>",
+                "<b>Life insurance and 80D.</b> Premiums count in 80C (now section 123) up to 10% of the sum assured for policies from April 2012; 80D (now section 126) is ₹25,000, or ₹50,000 at 60 and over, plus the same for parents. <i>Status: from this site’s life-insurance and health pages.</i>",
             ])),
             ("Questions", ui.faq([
                 ("Is my data sent anywhere?", "No. The sums run in your browser. The figures are kept in this browser only, so the other planning pages can reuse them."),

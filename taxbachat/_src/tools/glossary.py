@@ -62,12 +62,12 @@ def terms():
          "2026-27 there is no assessment year. Older years keep their AY label, including when you file or fix "
          "their returns now.",
          ["t:tax-year-converter", "t:return-routes-2025-26|Your 2025-26 return options"], None),
-        ("Belated return", "belated-return", ["late return", "139(4)", "late filing fee", "234F"],
+        ("Belated return", "belated-return", ["late return", "263(4) (old 139(4))", "late filing fee", "428 (old 234F)"],
          "A return filed after the due date, in the window the law allows for late returns, with a late fee "
          "(₹1,000 if income is up to ₹5 lakh, ₹5,000 above that; none if you weren’t required to file) and interest on any tax unpaid. File late and you "
          "lose some choices, such as the old regime if you have no business income, and carrying forward most losses.",
          ["b:belated-return-2025-26", "t:late-filing-fee-calculator", "b:file-on-time-to-keep-old-regime"], None),
-        ("Long-term capital gain (LTCG)", "ltcg", ["LTCG", "long term capital gain", "long-term capital asset", "112A"],
+        ("Long-term capital gain (LTCG)", "ltcg", ["LTCG", "long term capital gain", "long-term capital asset", "198 (old 112A)"],
          "A gain on selling an asset held longer than its holding period: more than 12 months for listed shares and "
          "equity funds, more than 24 months for land, buildings, physical gold and unlisted shares. Long-term gains "
          f"are taxed at {ltcg}, and on listed shares and equity funds the first {rupees(L['ltcgExempt'])} of them in "
@@ -140,7 +140,7 @@ def terms():
                        "profession; (d) Capital gains; and (e) Income from other sources")),
         ("HUF (Hindu undivided family)", "huf", ["HUF", "hindu undivided family"],
          "A Hindu undivided family is a taxpayer of its own: it files its own return with its own slabs and, in the "
-         "old regime, its own 80C and 80D, so income from family property or gifts to the HUF is taxed apart from yours.",
+         "old regime, its own 80C and 80D (now sections 123 and 126), so income from family property or gifts to the HUF is taxed apart from yours.",
          ["b:huf-as-a-separate-taxpayer", "t:huf-tax-calculator"],
          ("act", "2(77)", "“person” includes— (a) an individual; (b) a Hindu undivided family; …")),
         ("Indexation", "indexation", ["indexation benefit", "indexed cost of acquisition", "with indexation"],
@@ -150,7 +150,7 @@ def terms():
          f"{_pct(sp['ltcg112idx'])} with it.",
          ["b:indexation-choice-on-property", "t:property-capital-gains-calculator"],
          ("brk", "indexation-choice-on-property")),
-        ("Intimation under 143(1)", "intimation-143-1", ["143(1)", "intimation", "processing of return"],
+        ("Intimation under 143(1)", "intimation-143-1", ["270(1) (old 143(1))", "intimation", "processing of return"],
          "The message the department sends once it has processed your return, comparing your figures with its own. "
          "It shows a refund, a demand or no change; any difference has a reason and a fix.",
          ["t:intimation-143-1-checker", "t:notice-explainer"], None),
@@ -240,7 +240,7 @@ def terms():
          ["b:house-property-loss-against-salary", "b:carry-forward-losses"],
          ("act", "109(2)", "the loss under the head “Capital gains” shall not be set off against income under any "
                            "other head")),
-        ("Short-term capital gain (STCG)", "stcg", ["STCG", "short term capital gain", "111A"],
+        ("Short-term capital gain (STCG)", "stcg", ["STCG", "short term capital gain", "196 (old 111A)"],
          "A gain on an asset sold within its holding period. On listed shares and equity funds held 12 months or "
          f"less it is taxed at {stcg}; on most other assets it is added to your income and taxed at your slab rate.",
          ["b:long-term-holding-periods", "t:capital-gain-type-finder"],

@@ -59,7 +59,7 @@ def tools(ui):
               + fld("d80self", "Health insurance for you and family, a year", "")
               + fld("d80par", "Health insurance for parents, a year", "")
               + chk("parSenior", "A parent is 60 or older")
-              + fld("nps1b", "Your own NPS, a year", "Old regime: ₹50,000 under 80CCD(1B); more counts under 80CCD(1), within the 80C limit")
+              + fld("nps1b", "Your own NPS, a year", "Old regime: ₹50,000 under 80CCD(1B); more counts under 80CCD(1), within the 80C limit (now sections 124 and 123)")
               + fld("pt", "Professional tax, a year", "Old regime only, up to ₹2,500"),
               "Optional")
     )

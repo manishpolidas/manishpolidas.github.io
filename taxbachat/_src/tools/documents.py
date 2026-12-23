@@ -107,14 +107,14 @@ def tools(ui):
                 + F("ptax", "Professional tax", "Line 4(c): tax on employment")
                 + F("hp", "Income from house property", "Line 7(a), as reported to your employer; a loss is negative", neg=True)
                 + F("other", "Other income reported to your employer", "Line 7(b)")
-                + F("c80", "80C, 80CCC and 80CCD(1)", "Line 10: the deductible amount, up to ₹1.5 lakh together")
+                + F("c80", "80C, 80CCC and 80CCD(1)", "Line 10: the deductible amount, up to ₹1.5 lakh together (now sections 123 and 124)")
                 + F("nps1b", "NPS extra, 80CCD(1B)", "Up to ₹50,000")
                 + F("nps2", "Employer’s NPS, 80CCD(2)", "Allowed in both regimes")
                 + F("d80", "Health insurance, 80D")
-                + F("dother", "Other Chapter VI-A deductions", "80E, 80G, 80TTA and the rest, added up")
+                + F("dother", "Other Chapter VI-A deductions", "80E, 80G, 80TTA and the rest, added up (now sections 123 to 154)")
                 + F("taxable", "Total taxable income on the form", "Line 12; used only to check our sums")
                 + F("taxon", "Tax on total income on the form", "Line 13, before cess; used only to check our sums")
-                + F("rebate", "Rebate under 87A")
+                + F("rebate", "Rebate under 87A (now section 156)")
                 + F("surch", "Surcharge")
                 + F("cess", "Health and education cess")
                 + F("relief", "Relief under section 89")
@@ -293,7 +293,7 @@ def tools(ui):
                 ("Collect the three lists", "Form 16 or Form 130 from your employer, Form 26AS (Form 168 from tax year 2026-27) and the AIS, "
                  "both from the e-filing portal after you log in. See the steps below for where they are."),
                 ("Add a line for each deductor", "A deductor is whoever paid you and cut tax: an employer, a bank, a company that paid a dividend, a tenant. "
-                 "Put the TAN if you have it (it is on 26AS and the AIS), or the name; the section (192 for salary, 194A for interest, 194 for dividends); "
+                 "Put the TAN if you have it (it is on 26AS and the AIS), or the name; the section (192 for salary, 194A for interest, 194 for dividends; now sections 392 and 393); "
                  "the amount paid to you; and the TDS."),
                 ("Read the mismatches", "Each deductor is matched across the lists. You see TDS you can claim, income to declare, and a plain next step for each gap."),
                 ("Fix before you file", "Claim the credit, declare the income or give feedback in the AIS, and ask deductors to correct their returns where TDS is missing."),
@@ -426,7 +426,7 @@ def tools(ui):
                     ("agri", "I have farm income", False), ("gift", "I received gifts over ₹50,000", False),
                     ("arrears", "I got salary arrears", False), ("loss", "I have a loss to carry forward", False)]),
         ("What you claim", [("hra_c", "I pay rent and claim HRA", False), ("lta_c", "I claim leave travel allowance", False),
-                            ("c80", "I invest under 80C (PPF, ELSS, insurance, tuition fees)", False), ("nps", "I put money in NPS", False),
+                            ("c80", "I invest under 80C, now section 123 (PPF, ELSS, insurance, tuition fees)", False), ("nps", "I put money in NPS", False),
                             ("d80", "I pay health insurance for my family", False), ("d80p", "I pay health insurance for my parents", False),
                             ("dis", "I or a dependant has a disability", False), ("ddb", "I pay for treatment of a listed disease", False),
                             ("e80", "I repay an education loan", False), ("hl", "I repay a loan on the home I live in", False),

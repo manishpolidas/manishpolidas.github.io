@@ -37,7 +37,7 @@ def _items(ui):
          first(adv["line"]) + " " + sal_note, [("tool", "advance-tax-calculator", "Advance tax calculator"), ("break", adv["slug"], None)]),
         ("adv-senior", "mar15", ["senior"], "Check whether you owe advance tax at all",
          adv["watch"][0], [("tool", "senior-citizen-tax-calculator", "Senior citizen tax calculator"), ("break", adv["slug"], None)]),
-        ("deductions", "mar31", ["sal", "biz", "inv", "senior"], "Use the room left in 80C, 80D and NPS",
+        ("deductions", "mar31", ["sal", "biz", "inv", "senior"], "Use the room left in 80C, 80D and NPS (now sections 123, 126 and 124)",
          cal["mar31-80c"]["what"].split(". ", 1)[1], [("tool", "march-tax-saver", "Last-minute tax saver"), ("break", "section-80c", None)]),
         ("payroll-proofs", "mar31", ["sal"], "Give your employer your investment proofs",
          cal["proofs-2027"]["what"], [("tool", "payroll-investment-declaration", "What to declare to your employer")]),

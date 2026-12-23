@@ -63,7 +63,7 @@ def items():
         _i("2026-10-31", "tdsq2-2026", "Quarterly TDS return for July to September",
            "Due for employers and others who deducted TDS.", ["biz"], TDSFAQ, None, "usual", kind="tds"),
         _i("2026-11-21", "itr-audit-ay2627", "Return for 2025-26 for audit cases (extended)",
-           "CBDT moved the date from 31 October to 21 November 2026 for people who need a tax audit, and the audit report date from 30 September to 21 October. The circular makes no exception for interest on tax paid late (section 234A), so as we read it that interest also counts from the new date.",
+           "CBDT moved the date from 31 October to 21 November 2026 for people who need a tax audit, and the audit report date from 30 September to 21 October. The circular makes no exception for interest on tax paid late (section 234A, now 423), so as we read it that interest also counts from the new date.",
            ["biz"], CIRC7, None, "set", kind="return"),
         _i("2026-12-15", "adv3-2026", "Third advance tax instalment, 75% in all",
            "Your payments for 2026-27 should add up to 75% of your tax by 15 December. A shortfall costs interest, 1% a month. Pay on the e-filing portal or at your bank.",
@@ -78,7 +78,7 @@ def items():
            "Registered businesses above the small-taxpayer limit file the annual return and reconciliation. The date is sometimes extended: check the GST portal.",
            ["gst"], GSTHOME, ("tool", "gst-due-dates", "All GST due dates"), "usual", kind="gst"),
         _i("2027-01-15", "proofs-2027", "Employer asks for investment proofs (usually January to February)",
-           "Employers collect rent receipts, 80C, 80D and home-loan proofs before the last salary run of the year. The date is your employer’s. Hand them in so TDS in the last months is not too high. Proofs matter only if you chose the old regime.",
+           "Employers collect rent receipts, 80C, 80D (now sections 123 and 126) and home-loan proofs before the last salary run of the year. The date is your employer’s. Hand them in so TDS in the last months is not too high. Proofs matter only if you chose the old regime.",
            ["sal", "senior"], F124, ("break", "section-80c", "Section 80C (now 123)"), "yours", approx=True, kind="form"),
         _i("2027-01-18", "cmp08-q3", "Composition scheme payment statement (CMP-08), October to December",
            "Taxpayers in the composition scheme pay and file CMP-08 for the quarter.",
@@ -371,7 +371,7 @@ def tools(ui):
     form = (ui.fs("Your income",
                   fld("salary", "Salary for the year", "Gross, before the standard deduction", "15,00,000", p="salary")
                   + fld("other", "Other income", "Interest, rent after the 30% cut, business profit: taxed at slab rates", "0")
-                  + fld("ded", "Deductions in the old regime", "80C, 80D, home-loan interest and the rest, added up. They do not count in the new regime.", "0")
+                  + fld("ded", "Deductions in the old regime", "80C, 80D, home-loan interest and the rest (now sections 22 and 123 to 154), added up. They do not count in the new regime.", "0")
                   + fld("age", "Your age on 31 March", "Over 60 or 80 changes the old regime only", "30", p="age")))
     slabs = ui.table(
         ["Tax year", "New regime slabs", "Standard deduction", "Rebate (nil tax up to)"],

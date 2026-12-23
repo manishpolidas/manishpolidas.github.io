@@ -10,8 +10,8 @@ ITR4_SRC = ("Which return for business and profession: ITR-4 and its bars, Note 
 ITR4_FAQ = ("ITR-4 (Sugam) FAQs: who can't use ITR-4 (e-filing portal)",
             "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/itr%204-faqs")
 ITR4_OR_3 = ("ITR-4, if you are resident (not RNOR), your total income is up to ₹50 lakh and none of these apply: you are a "
-             "company director, held unlisted shares, have foreign assets or income, short-term capital gains (or 112A gains "
-             "above ₹1.25 lakh), more than two house properties, farming income over ₹5,000, a loss to carry forward, "
+             "company director, held unlisted shares, have foreign assets or income, short-term capital gains (or long-term "
+             "gains under section 198, old 112A, above ₹1.25 lakh), more than two house properties, farming income over ₹5,000, a loss to carry forward, "
              "deferred ESOP tax, or special-rate income; otherwise ITR-3")
 
 B = [
@@ -1082,7 +1082,7 @@ B = [
             "Audited accounts for the years you claim",
         ],
         watch=[
-            "Not available if the company chooses the 22% rate (the old section 115BAA).",
+            "Not available if the company chooses the 22% rate (section 200, the old section 115BAA).",
             "Minimum alternate tax can still apply on book profits.",
         ],
         refs=[

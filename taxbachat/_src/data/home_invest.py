@@ -123,7 +123,7 @@ B = [
         ],
         need=["The loan sanction letter", "Interest certificate"],
         watch=[
-            "It can't be combined with 80EEA.",
+            "It can't be combined with 80EEA (now section 131).",
             "Old regime only.",
         ],
     ),
@@ -841,7 +841,7 @@ B = [
         need=["Sale deed", "PAN and KYC documents for the bank"],
         watch=[
             "Money left unused at the end of the period is taxed as a capital gain in the year the period ends; you can then withdraw it.",
-            "It doesn't work for 54EC bonds, whose 6 months can't be stretched.",
+            "It doesn't work for 54EC bonds (now section 85), whose 6 months can't be stretched.",
             "Withdrawals follow the scheme's rules, so keep proof of what you spent.",
         ],
     ),

@@ -45,7 +45,7 @@ def tools(ui):
                 + fld("enps", "Employer’s NPS a year", "Paid through payroll; both regimes", "0")
                 + fld("c80", "Other 80C: PPF, ELSS, life insurance, tuition fees", "Blank means none", "0")
                 + fld("homePrin", "Home-loan principal repaid in the year", "Counts within 80C", "0", p="prin")
-                + fld("nps1b", "Your own NPS, 80CCD(1B)", "Over ₹50,000 counts under 80CCD(1), within the 80C limit", "0")
+                + fld("nps1b", "Your own NPS, 80CCD(1B)", "Over ₹50,000 counts under 80CCD(1), within the 80C limit (now sections 124 and 123)", "0")
                 + fld("d80self", "Health insurance for you, spouse, children", "80D", "0")
                 + fld("d80par", "Health insurance for your parents", "80D", "0")
                 + chk("parSenior", "A parent is 60 or older", "Raises their 80D limit")
@@ -67,7 +67,7 @@ def tools(ui):
                   "advance tax salaried", "tax planning calendar", "form 16 date", "in hand salary"],
         h1="Month-by-month salary tax plan",
         lede="See how your employer will spread the year’s tax over April to March, what lands in your bank each month, when a bonus or a late "
-             "declaration moves the TDS, and when to put money into 80C, NPS and 80D so it counts by 31 March. Your numbers stay in this browser.",
+             "declaration moves the TDS, and when to put money into 80C, NPS and 80D (now sections 123, 124 and 126) so it counts by 31 March. Your numbers stay in this browser.",
         form=form, script="t/pro-monthly-page.js", scripts=["t/struct-common.js", "t/pro-common.js", "t/pro-monthly.js"], css=CSS + STEPS_CSS, layout="stack",
         example={"gross": "1800000", "bonus": "200000", "bmonth": "12", "basic": "720000", "hra": "300000", "rent": "360000", "city": "metro", "age": "30",
                  "regime": "old", "epf": "86400", "c80": "0", "nps1b": "0", "d80self": "10000", "declMonth": "1", "other": "60000"},

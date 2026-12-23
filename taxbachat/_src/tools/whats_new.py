@@ -46,7 +46,7 @@ HIGHLIGHTS = [
     ("2026-12-18", "Copy link on a Hindi calculator now opens the Hindi page.", "hi", "Hindi calculators"),
     ("2026-12-18", "Unusual entries no longer give a negative take-home pay or “−₹0”, and professional tax is capped at ₹2,500 a year.",
      "in-hand-salary-calculator", "In-hand salary calculator"),
-    ("2026-12-18", "Ask answers December to March questions: a missed deadline, investment proofs and room left under 80C, 80D and NPS.",
+    ("2026-12-18", "Ask answers December to March questions: a missed deadline, investment proofs and room left under 80C, 80D and NPS (now sections 123, 126 and 124).",
      "ask", "Ask a question"),
 ]
 

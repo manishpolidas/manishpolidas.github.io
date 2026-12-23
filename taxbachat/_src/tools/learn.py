@@ -578,7 +578,7 @@ DIARY = [
      "Add up the deductions you can still make before 31 March and compare both regimes. Your employer needs your final choice for the last months of TDS.",
      t("old-vs-new", "Old vs new regime"), ACT),
     ("2026-11-21", "due", ["biz"], "Return for 2025-26 for audit cases (extended)",
-     "CBDT moved the date from 31 October to 21 November 2026. The circular makes no exception for interest on tax paid late (section 234A), so as we read it that interest also counts from the new date.",
+     "CBDT moved the date from 31 October to 21 November 2026. The circular makes no exception for interest on tax paid late (section 234A, now 423), so as we read it that interest also counts from the new date.",
      None, CIRC7),
     ("2026-11-25", "todo", ["inv"], "Start looking at gains and losses for year-end",
      "A look in November leaves time to sell on a calm day instead of the last week of March.",
@@ -599,7 +599,7 @@ DIARY = [
 
     # ---- January 2027 ----
     ("2027-01-15", "yours", ["sal", "senior"], "Hand in investment proofs to your employer",
-     "Employers collect rent receipts, 80C, 80D and home-loan proofs before the last salary run of the year, usually January to February. The date is your employer’s. Proofs matter only if you chose the old regime.",
+     "Employers collect rent receipts, 80C, 80D (now sections 123 and 126) and home-loan proofs before the last salary run of the year, usually January to February. The date is your employer’s. Proofs matter only if you chose the old regime.",
      b("section-80c", "Section 80C (now 123)"), F124),
     ("2027-01-10", "todo", ["sal"], "Ask your home-loan lender for the interest certificate",
      "Without the lender’s certificate the interest deduction can fall to ₹30,000. The old regime allows up to ₹2 lakh on a home you live in.",

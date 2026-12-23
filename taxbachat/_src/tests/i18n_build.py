@@ -153,13 +153,13 @@ try:
     # the English fallback, and links to unpublished pages
     s = read("xr/hra-calculator/")
     spans = re.findall(r'<span lang="en-IN" data-i18n-miss>([^<]*)</span>', s)
-    check("Tax glossary" in spans and all(re.search(r"[A-Za-z]{2}", x) for x in spans), f"xr fallback spans {spans[:5]}")
+    check(spans and all(re.search(r"[A-Za-z]{2}", x) for x in spans), f"xr fallback spans {spans[:5]}")
     check(f'href="{B}xr/gratuity-calculator/' not in s and f'href="{B}gratuity-calculator/' in s,
           "xr/hra-calculator links to the unpublished xr/gratuity-calculator/")
     check(not re.search(r"data-i18n-miss", pages["hra-calculator/"]), "English page has fallback spans")
     for rel in ("hi/hra-calculator/", "offline/hi/"):
         check(re.findall(r'<span lang="en-IN" data-i18n-miss>([^<]*)</span>', pages[rel]) ==
-              ["What’s new on TaxBachat", "Tax glossary", "I just… (life events)"], f"{rel}: Hindi fallback spans changed")
+              [], f"{rel}: Hindi page has English fallback spans")
 
     # sitemaps: an index, then one per language, each page in its own language's
     idx = (OUT / "sitemap.xml").read_text(encoding="utf-8")

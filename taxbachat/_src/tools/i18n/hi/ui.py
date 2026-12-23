@@ -613,7 +613,7 @@ E.update({
     "Read my Form 16": "मेरा फ़ॉर्म 16 पढ़ें", "I got a tax notice": "मुझे कर नोटिस मिला है",
     "Learn": "जानें", "Guides for your situation": "आपकी स्थिति के लिए गाइड", "Ask a question": "सवाल पूछें",
     "Changes in the law": "क़ानून में बदलाव", "Tax myths": "कर से जुड़े भ्रम", "Tax quiz": "कर क्विज़",
-    "Month by month": "महीने-दर-महीने", "In your language": "आपकी भाषा में",
+    "Month by month": "महीने-दर-महीने", "What’s new on TaxBachat": "TaxBachat पर नया क्या है", "Tax glossary": "कर शब्दावली", "I just… (life events)": "मैंने अभी… (जीवन की घटनाएँ)", "In your language": "आपकी भाषा में",
     "Yours": "आपका", "My TaxBachat": "मेरा TaxBachat", "My saved breaks": "मेरी सहेजी छूटें",
     "For your AI agent": "आपके AI एजेंट के लिए", "How we check": "हम कैसे जाँचते हैं",
     "Topics": "विषय", "80C and savings": "80C और बचत", "Retirement and NPS": "रिटायरमेंट और NPS",

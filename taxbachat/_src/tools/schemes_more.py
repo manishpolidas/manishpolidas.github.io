@@ -3,6 +3,7 @@
 Scripts: static/t/smore-elss.js, smore-rfrb.js, smore-apy.js. Tests: tests/schemes_more_*.json.
 Rates and charts live in the dicts below so an update is one edit here.
 """
+import datetime
 import config as C  # noqa: E402
 from taxjs import F  # noqa: E402  Budget figures, read from static/tax.js
 from tools.schemes_retire import PPF as _PPF  # noqa: E402  PPF's yearly maximum
@@ -20,6 +21,10 @@ ELSS = dict(ret=10, ppf=7.1, fd=7.0, c80=F.L["c80"], exempt=F.L["ltcgExempt"], l
 # and the RBI kept the coupon at 8.05% for 1 July to 31 December 2026. Reset each 1 January and 1 July.
 RFRB = dict(rate=8.05, nsc=7.7, spread=0.35, min=1000, tenure=7, tds=0.10, fd=7.0, rate_for="1 July to 31 December 2026",
             lock=dict(a60=6, a70=5, a80=4))
+# Round 61: the last day of RFRB["rate_for"], the half-year holding config.RATE_QTR (as tests/rate_quarter.py checks).
+# From the day after, the page says the next coupon is not on the site yet.
+RFRB_UNTIL = C.RATE_QTR["end"][:4] + ("-06-30" if int(C.RATE_QTR["end"][5:7]) <= 6 else "-12-31")
+RFRB_NEXT = (datetime.date.fromisoformat(RFRB_UNTIL) + datetime.timedelta(days=1)).isoformat()
 
 # Atal Pension Yojana: PFRDA's "Indicative monthly contribution under APY" chart (rupees a month).
 # Each row: joining age, years of contribution, then the monthly contribution for a pension of 1,000 ... 5,000 a month.
@@ -179,7 +184,9 @@ def tools(ui):
         who=["senior", "inv"],
         sections=[
             ("How it works", ui.steps([
-                ("The rate is linked to the NSC", f"The coupon is the National Savings Certificate rate plus 0.35 percentage points. NSC pays {RFRB['nsc']}% for {C.RATE_QTR['label']}, so the bond pays {RFRB['rate']}%."),
+                ("The rate is linked to the NSC", f"The coupon is the National Savings Certificate rate plus 0.35 percentage points. NSC was set at {RFRB['nsc']}% for {C.RATE_QTR['label']}, so the bond pays {RFRB['rate']}%."
+                 + ui.until(RFRB_UNTIL, "", f" The coupon from {ui.date_words(RFRB_NEXT)} is set from the NSC rate on that day "
+                            f"and is not on this site yet, so the figures here use {RFRB['rate']}%. Type the new rate in the coupon box once the RBI announces it.")),
                 ("It resets twice a year", "The coupon is reset on 1 January and 1 July, from the NSC rate then. Interest is paid on the same two dates, with no compounding, so each payment is half of a year’s interest."),
                 ("Seven years, then the money comes back", "The bonds are repayable seven years after issue. Interest stops at maturity."),
                 ("Interest is taxed at your slab", "The interest is added to your income and taxed at your slab rate. The bank or post office deducts TDS before paying it, and you settle the rest in your return."),

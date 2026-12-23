@@ -130,7 +130,7 @@
         table: { head: ["Tax year", "Deposit", "Interest", "Balance on 31 March", "Loan or withdrawal you could take"], rows: rows },
         hint: hint,
         work: work,
-        notes: ["Rates are set each quarter: " + RATE + "% for " + (D.rate_for || "this quarter") + ". " + (D.next && !(D.next_until && TB.daysLeft(D.next_until) < 0) ? D.next + " " : "") + "This assumes " + r + "% every year.",
+        notes: ["Rates are set each quarter: " + RATE + "% for " + (D.rate_for || "this quarter") + ". " + (D.next && !(D.next_until && TB.daysLeft(D.next_until) < 0) ? D.next + " " : D.next_until && TB.daysLeft(D.next_until) < 0 ? "The next quarter’s rate is not on this site yet. " : "") + "This assumes " + r + "% every year.",
           "We round each year’s interest to the rupee; the post office may differ by a rupee or two.",
           "A loan or withdrawal shrinks what is left to grow; the figures assume you take none."],
         n: { end: Math.round(end), deposits: Math.round(p.dep), interest: Math.round(p.int), int1: first.int, mat: Math.round(matBal), apr: Math.round(alt.apr),

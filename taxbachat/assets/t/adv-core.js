@@ -29,6 +29,15 @@
   var copy = function (o) { var x = {}; for (var k in o) x[k] = o[k]; return x; };
   var pos = function (x) { x = +x; return isFinite(x) && x > 0 ? x : 0; };
   var rgName = function (rg) { return rg === "old" ? "old regime" : "new regime"; };
+  // 80G (section 133 of the Income-tax Act, 2025): what the 50% gifts count for. 133(2) counts them only up to 10% of
+  // adjusted gross total income, which 133(7)(a) defines as gross total income less the deductions "under the
+  // provisions of this Chapter" other than this section: 80GG (134), 80GGC parties (137), 80GGA research (135) and the
+  // rest come off it; the 100% funds of 133(1)(a) do not. The same rule as donation-deduction-calculator
+  // (static/t/donation-calc.js, which also handles the 10%-limited 100% gifts; this engine has no field for those).
+  // agti: gross total income less every other Chapter deduction, 80G's own 100% funds left in.
+  var g50Of = (A.g50Of = function (g50, agti) { return 0.5 * Math.min(pos(g50), 0.1 * Math.max(0, agti)); });
+  // Sections 154(1) (80U), 127(1) (80DD) and 128(1) (80DDB) are for a resident in India only.
+  var RES_ONLY = "only for a resident in India";
 
   // Readers that tolerate missing keys, so a test can pass only the values that matter.
   function rd(v) {
@@ -123,7 +132,7 @@
       parAuto: r.s("par", "none") === "none" && !!(r.n("parprem") || r.n("parmed")),
       parprem: r.n("parprem"), parmed: r.n("parmed"),
       prem: r.n("prem"), life: r.n("life"), c80: r.n("c80"), nps: r.n("nps"), sav: r.n("sav"), fd: r.n("fd"),
-      edu: r.n("edu"), ev: r.n("ev"), evok: r.b("evok"), don: r.n("don"), don100: r.n("don100"),
+      edu: r.n("edu"), ev: r.n("ev"), evok: r.b("evok"), don: r.n("don"), don100: r.n("don100"), ggc: r.n("ggc"),
       dis: r.s("dis", "none"), sev: r.s("sev", "40") === "80", ill: r.n("ill"), illsr: r.b("illsr"),
       biz: r.n("biz"), prof: r.s("bizkind", "prof") === "prof", bizexp: r.n("bizexp"), bizexpGiven: r.g("bizexp"),
       ltcg: r.n("ltcg"), stcg: r.n("stcg"), unreal: r.n("unreal"), loss: r.b("loss"), prop: r.b("prop"),
@@ -168,15 +177,17 @@
       c.eeb = on("eeb") && F.evok ? Math.min(F.ev, LIM.eeb) : 0;
       c.tt = on("tt") ? (F.res && sr ? Math.min(F.sav + F.fd, LIM.ttb) : Math.min(F.sav, LIM.tta)) : 0;
       var dv = F.sev ? LIM.disSev : LIM.dis;
-      c.u80 = on("u80") && (F.dis === "self" || F.dis === "both") ? dv : 0;
-      c.dd80 = on("dd80") && (F.dis === "dep" || F.dis === "both") ? dv : 0;
-      c.ddb = on("ddb") ? Math.min(F.ill, F.illsr ? LIM.ddbSr : LIM.ddb) : 0;
+      // 154(1), 127(1), 128(1): residents only
+      c.u80 = on("u80") && F.res && (F.dis === "self" || F.dis === "both") ? dv : 0;
+      c.dd80 = on("dd80") && F.res && (F.dis === "dep" || F.dis === "both") ? dv : 0;
+      c.ddb = on("ddb") && F.res ? Math.min(F.ill, F.illsr ? LIM.ddbSr : LIM.ddb) : 0;
       // 80GG and 80G are worked on income after the other deductions (gains at special rates left out).
       var gti = Math.max(0, sal - Math.min(sal, LIM.stdOld) + hp + other), before = 0;
       for (var k in c) before += c[k];
       var ati = Math.max(0, gti - before);
       c.gg = on("gg") && !F.hra && F.rent && !F.home ? Math.max(0, Math.min(LIM.gg, 0.25 * ati, F.rent - 0.1 * ati)) : 0;
-      c.g80 = on("g80") ? 0.5 * Math.min(F.don, 0.1 * Math.max(0, ati - c.gg)) + F.don100 : 0;
+      // Party gifts (137) come off adjusted gross total income before the 80G 10% limit; 100% funds don't.
+      c.g80 = on("g80") ? g50Of(F.don, ati - c.gg - F.ggc) + F.don100 + F.ggc : 0;
     }
     var ded = 0;
     for (var j in c) ded += c[j];
@@ -375,6 +386,7 @@
 
     var notes = ["Estimates for tax year 2026-27, before any TDS already cut. Employer steps assume your employer offers them and starts them next month."];
     if (F.basicGuess) notes.push("We took basic pay as half your salary (" + M(F.basic) + "): type yours under Your pay for sharper figures.");
+    if (!F.res && (F.dis !== "none" || F.ill)) notes.push("The disability and serious-disease deductions (80U, 80DD, 80DDB; sections 154, 127 and 128) are " + RES_ONLY + ", so they aren’t counted while you live abroad.");
     if (F.parAuto) notes.push("You typed a cost for your parents but left “Parents you look after” on No, so we took them as under 60. Pick their age band for the right limit (₹50,000 if either is 60 or older).");
     if (F.epfGuess) notes.push("We took your EPF as 12% of basic pay (" + M(F.epf) + " a year).");
     if (F.biz && !F.bizexpGiven) notes.push("With no expenses typed, we took your profit at the presumptive rate (" + M(F.profit) + ").");
@@ -407,7 +419,7 @@
       d80p: !F.parprem && F.parmed ? "medical-bills-of-an-uninsured-senior" : "parents-health-insurance-80d", home: "home-loan-interest-24b",
       eea: "affordable-housing-80eea", e80: "education-loan-interest-80e", eeb: "electric-vehicle-loan-interest-80eeb",
       tt: F.res && F.age >= 60 ? "deposit-interest-for-seniors-80ttb" : "savings-interest-80tta", u80: "own-disability-80u",
-      dd80: "disabled-dependant-80dd", ddb: "specified-diseases-80ddb", gg: null, g80: F.don ? "donations-80g" : "relief-funds-80g"
+      dd80: "disabled-dependant-80dd", ddb: "specified-diseases-80ddb", gg: null, g80: F.don ? "donations-80g" : F.don100 ? "relief-funds-80g" : "political-donations-80ggc"
     }[k];
   }
   // How much of each limit is used, and by what.
@@ -432,11 +444,13 @@
     o.eeb = M(c.eeb) + " of interest, up to ₹1,50,000, for a loan sanctioned from April 2019 to March 2023.";
     o.tt = F.res && F.age >= 60 ? M(c.tt) + " of ₹50,000 of bank and post office interest." : M(c.tt) + " of ₹10,000 of savings-account interest (FD interest doesn’t count).";
     o.u80 = "A flat " + M(c.u80) + " with a disability certificate, however much you spend.";
-    o.dd80 = "A flat " + M(c.dd80) + " with the dependant’s disability certificate.";
+    o.dd80 = M(c.dd80) + " with the dependant’s disability certificate. The 2025 Act says “up to” this amount, where the old 80DD gave a flat sum: keep the bills for their care.";
     o.ddb = M(c.ddb) + ", with a specialist’s prescription; insurance payouts come off it.";
     o.gg = "The least of ₹60,000, 25% of your income and rent over 10% of your income. File Form 10BA (now Form No. 31) on the e-filing portal and enter its acknowledgement number in Schedule 80GG of your return.";
-    o.g80 = (F.don ? "Half of " + M(Math.min(F.don, (c.g80 - F.don100) * 2)) + " given to charities" : "") + (F.don && F.don100 ? ", plus " : "") +
-      (F.don100 ? M(F.don100) + " to relief funds or parties in full" : "") + ". Never in cash over ₹2,000.";
+    var full = [F.don100 ? M(F.don100) + " to relief funds" : "", F.ggc ? M(F.ggc) + " to political parties" : ""].filter(Boolean).join(" and ");
+    o.g80 = (F.don ? "Half of " + M(Math.min(F.don, (c.g80 - F.don100 - F.ggc) * 2)) + " given to charities" : "") + (F.don && full ? ", plus " : "") +
+      (full ? full + " in full" : "") + (F.don && F.ggc ? "; party gifts come off your income before the charities’ 10% limit" : "") +
+      ". Never in cash over ₹2,000, and nothing to a party in cash.";
     return o;
   }
   function alsoList(F, best, day) {
@@ -622,14 +636,17 @@
 
     // Disability and illness
     var u = r.s("u80", "none"), dd = r.s("dd80", "none");
-    var u80 = u === "80" ? LIM.disSev : u === "40" ? LIM.dis : 0, dd80 = dd === "80" ? LIM.disSev : dd === "40" ? LIM.dis : 0;
-    row("own-disability-80u", "Your own disability (80U)", u80, u80, 0);
-    row("disabled-dependant-80dd", "A dependant’s disability (80DD)", dd80, dd80, 0);
+    var u80in = u === "80" ? LIM.disSev : u === "40" ? LIM.dis : 0, dd80in = dd === "80" ? LIM.disSev : dd === "40" ? LIM.dis : 0;
+    // 154(1), 127(1), 128(1): residents only
+    var u80 = res ? u80in : 0, dd80 = res ? dd80in : 0;
+    row("own-disability-80u", "Your own disability (80U)", u80in, u80, 0);
+    row("disabled-dependant-80dd", "A dependant’s disability (80DD)", dd80in, dd80, 0);
     if (dd80) good("80DD can’t be claimed for a dependant who claims 80U for themselves.");
-    var ddbIn = r.n("ddb"), ddbNet = Math.max(0, ddbIn - r.n("ddbins")), ddbCap = r.b("ddbsr") ? LIM.ddbSr : LIM.ddb, ddb = Math.min(ddbNet, ddbCap);
+    var ddbIn = r.n("ddb"), ddbNet = Math.max(0, ddbIn - r.n("ddbins")), ddbCap = r.b("ddbsr") ? LIM.ddbSr : LIM.ddb, ddb = res ? Math.min(ddbNet, ddbCap) : 0;
     row("specified-diseases-80ddb", "Treatment of a specified disease (80DDB)", ddbIn, ddb, 0);
-    if (ddbNet > ddbCap) bad("80DDB is capped at " + M(ddbCap) + (r.b("ddbsr") ? "" : " (₹1,00,000 for a patient 60 or older)") + ".");
-    if (r.n("ddbins")) good("insurance paid for the treatment (" + M(r.n("ddbins")) + ") comes off what you can claim.");
+    if (!res && (u80in || dd80in || ddbIn)) bad("80U, 80DD and 80DDB (sections 154, 127 and 128) are " + RES_ONLY + ": a non-resident gets none of them.");
+    else if (ddbNet > ddbCap) bad("80DDB is capped at " + M(ddbCap) + (r.b("ddbsr") ? "" : " (₹1,00,000 for a patient 60 or older)") + ".");
+    if (r.n("ddbins") && res) good("insurance paid for the treatment (" + M(r.n("ddbins")) + ") comes off what you can claim.");
 
     // 80GG and 80G need income after the other deductions
     var sal = Math.max(0, S - hraEx), oth = O + sav + fd;
@@ -644,8 +661,9 @@
       }
       row(null, "Rent with no HRA (80GG, now 134)", rent, gg, 0);
     } else if (hra || rent) row("hra-exemption", "HRA exemption", rent, hraEx, 0);
-    var g50 = r.n("g50"), g100 = r.n("g100"), ggc = r.n("ggc"), agti = Math.max(0, ati - gg);
-    var q50 = Math.min(g50, 0.1 * agti), g80 = 0.5 * q50;
+    // Adjusted gross total income (133(7)(a)): less 80GG and the party gifts (137), not 80G's own 100% funds
+    var g50 = r.n("g50"), g100 = r.n("g100"), ggc = r.n("ggc"), agti = Math.max(0, ati - gg - ggc);
+    var g80 = g50Of(g50, agti), q50 = 2 * g80;
     row("donations-80g", "Donations to charities (80G, 50%)", g50, g80, 0);
     row("relief-funds-80g", "Relief funds (80G, 100%)", g100, g100, 0);
     row("political-donations-80ggc", "Political parties (80GGC)", ggc, ggc, 0);
@@ -763,13 +781,14 @@
         case "ee": o.ded = take("ee", a, LIM.ee); if (o.ded < a) o.why = "over ₹50,000"; break;
         case "e80": o.ded = a; break;
         case "eeb": o.ded = take("eeb", a, LIM.eeb); if (o.ded < a) o.why = "over ₹1.5 lakh"; break;
-        case "g50": o.ded = 0.5 * take("g50", a, 0.1 * ati); if (o.ded < a / 2) o.why = "only up to 10% of your income counts, at half"; else o.why = "half of it counts"; break;
+        case "g50": o.ded = 0.5 * take("g50", a, 0.1 * Math.max(0, ati)); if (o.ded < a / 2) o.why = "only up to 10% of your income counts, at half"; else o.why = "half of it counts"; break;
         case "g100": o.ded = a; break;
         case "tta": o.inc = a; if (P.res && P.age >= 60) o.why = "at 60 or older, use 80TTB"; else { o.ded = take("tta", a, LIM.tta); if (o.ded < a) o.why = "over ₹10,000"; } break;
         case "ttb": o.inc = a; if (!(P.res && P.age >= 60)) o.why = "only for residents 60 or older"; else { o.ded = take("ttb", a, LIM.ttb); if (o.ded < a) o.why = "over ₹50,000"; } break;
-        case "u80": o.ded = take("u80", a, LIM.disSev); if (o.ded < a) o.why = "a flat ₹75,000, or ₹1.25 lakh at 80% or more"; break;
-        case "dd80": o.ded = take("dd80", a, LIM.disSev); if (o.ded < a) o.why = "a flat ₹75,000, or ₹1.25 lakh at 80% or more"; break;
-        case "ddb": var dc = P.age >= 60 ? LIM.ddbSr : LIM.ddb; o.ded = take("ddb", a, dc); if (o.ded < a) o.why = "over " + M(dc); break;
+        // 154(1), 127(1), 128(1): residents only
+        case "u80": if (!P.res) { o.why = RES_ONLY; break; } o.ded = take("u80", a, LIM.disSev); if (o.ded < a) o.why = "a flat ₹75,000, or ₹1.25 lakh at 80% or more"; break;
+        case "dd80": if (!P.res) { o.why = RES_ONLY; break; } o.ded = take("dd80", a, LIM.disSev); if (o.ded < a) o.why = "up to ₹75,000, or ₹1.25 lakh at 80% or more"; break;
+        case "ddb": if (!P.res) { o.why = RES_ONLY; break; } var dc = P.ddbSr ? LIM.ddbSr : LIM.ddb; o.ded = take("ddb", a, dc); if (o.ded < a) o.why = "over " + M(dc) + (P.ddbSr ? "" : " (" + M(LIM.ddbSr) + " for a patient 60 or older: set it above)"); break;
         case "hra": case "lta": case "uniform": o.ex = a; break;
         case "cea": o.ex = take("cea", a, 24 * LIM.ceaMonth); if (o.ex < a) o.why = "₹3,000 a month for up to two children"; break;
         case "hostel": o.ex = take("hostel", a, 24 * LIM.hostelMonth); if (o.ex < a) o.why = "₹9,000 a month for up to two children"; break;
@@ -784,8 +803,10 @@
   }
   function planTax(rows, P, rg) {
     // Two passes: the 50% donations limit depends on income after the other deductions.
+    // Adjusted gross total income (133(7)(a)) is less the other sections' deductions: party (137) and research (135)
+    // gifts come off it, 80G's own 100% funds (relief-funds-80g, 133(1)(a)) do not.
     var a0 = allocate(rows, P, 0), inc = 0, ex = 0, hp = 0, ded = 0;
-    a0.forEach(function (o) { inc += o.inc; ex += o.ex; hp += o.hp; if (o.g !== "g50") ded += o.ded; });
+    a0.forEach(function (o, k) { inc += o.inc; ex += o.ex; hp += o.hp; if (o.g !== "g50" && rows[k].slug !== "relief-funds-80g") ded += o.ded; });
     var sal = Math.max(0, P.S - ex), gti = Math.max(0, sal - Math.min(sal, LIM.stdOld) - Math.min(hp, LIM.home) + P.O + inc);
     var al = allocate(rows, P, Math.max(0, gti - ded)), t = { ex: 0, exNew: 0, hp: 0, ded: 0, dedNew: 0, inc: 0 };
     al.forEach(function (o) { t.ex += o.ex; t.exNew += o.exNew; t.hp += o.hp; t.ded += o.ded; t.dedNew += o.dedNew; t.inc += o.inc; });
@@ -799,6 +820,9 @@
     var r = rd(v), S = r.n("salary"), O = r.n("other");
     var rg = r.s("regime", "new") === "old" ? "old" : "new", og = rg === "old" ? "new" : "old";
     var P = { S: S, O: O, age: r.n("age"), res: r.s("res", "res") !== "nr", govt: r.s("emp", "pvt") === "govt", par: r.s("par", "none") };
+    // 80DDB's ₹1 lakh limit goes by the patient's age (128(4)): "self" (the default, and old saved plans) uses yours.
+    var ddbpt = r.s("ddbpt", "self");
+    P.ddbSr = ddbpt === "60" || (ddbpt !== "u60" && P.age >= 60);
     P.basic = r.g("basic") ? r.n("basic") : Math.round(S * 0.5);
     var rows = planRows(v);
     if (!S && !O) return { empty: true, emptySub: "Enter your salary for the year, then add the tax breaks you plan to use." };

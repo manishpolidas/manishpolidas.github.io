@@ -665,6 +665,45 @@ B = [
         ],
         checked="2026-12-22",
     ),
+    # ---- BEGIN round-61 farmer-producer (asked for: old 80PA, producer companies. The Income-tax Act, 2025 has no
+    # such deduction: no "producer company" anywhere in the Gazette text, nor in the Finance Act, 2026 or the Rules,
+    # 2026. So, in its place, the farm break the site lacked: old 35CCC, agricultural extension projects, section 47(1)(a).)
+    dict(
+        slug="agricultural-extension-project",
+        name="A business deducts what it spends training farmers",
+        short="Farmer training projects (35CCC)",
+        line="A business that runs a project to train, educate and guide farmers, approved by the Ministry of Agriculture and Farmers Welfare and notified by the CBDT, deducts what it spends on the project, other than land and buildings, in the year it spends it, in the old regime.",
+        meta="A business running a CBDT-notified project to train and guide farmers deducts what it spends on it, except land and buildings, in the old regime.",
+        lede="Under section 35CCC (now section 47(1)(a)), a business that spends on an agricultural extension project, one for the training, education and guidance of farmers, deducts that spending, except the cost of land or buildings, in the year it is spent. The project needs the prior approval of the Ministry of Agriculture and Farmers Welfare and a CBDT notification, and is for projects expected to cost more than ₹25 lakh. It is not in the new regime.",
+        topic="biz", kind="Deduction", by="C", regime="old",
+        upto=0, basis="",
+        dl="", who=["biz", "farmer"],
+        old="35CCC", new="47(1)(a)", src="efile",
+        steps=[
+            ("Check the project", "It must be for the training, education and guidance of farmers, and the spending on it, leaving out land and buildings, must be expected to be more than ₹25,00,000 (rule 37)."),
+            ("Get the Ministry's approval first", "The Ministry of Agriculture and Farmers Welfare must approve the project and the amount to be spent before you start."),
+            ("Apply to the CBDT before you start", "Send Form No. 20 to the Member (IT), CBDT, with the Ministry's letter, a note on the project and the expected costs and finish date. A notification in Form No. 21 covers the project for up to three tax years, and can be renewed."),
+            ("Keep separate, audited books", "Keep the project's accounts apart and have an accountant audit them. By the return due date, send the Commissioner the audited accounts, the amount claimed, a note on the project and a certificate from the Ministry that the project is genuine (rule 38)."),
+            ("Claim it in an old-regime return", "Deduct the year's spending on the project, less what farmers paid you and anything reimbursed to you, as a business expense of that year."),
+        ],
+        need=[
+            "The Ministry of Agriculture and Farmers Welfare's approval letter",
+            "The CBDT's notification of the project (Form No. 21)",
+            "The project's audited accounts and the Ministry's certificate for the year",
+        ],
+        watch=[
+            "Old regime only: section 202(2)(a)(xi) leaves it out of the new regime. A company or co-operative society that opts for one of the lower optional rates loses it too (section 205(1)(d)).",
+            "The same spending can't be deducted again under any other section, in that year or any other (section 47(2)).",
+            "You can't charge farmers more than the notification allows or take any other benefit from the project; if you do, the CBDT can cancel the notification.",
+            "We could not find a public list of projects the CBDT has notified under the new section; ask the CBDT or your CA whether yours is.",
+        ],
+        refs=[
+            ("Income-tax Act, 2025: section 47(1)(a) and (2), agricultural extension project (Gazette page 80); section 202(2)(a)(xi), not in the new regime (Gazette page 227); section 205(1)(d) (Gazette page 230)", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
+            ("Income-tax Rules, 2026, rules 37 and 38: approval and conditions for agricultural extension projects, Forms No. 20 and 21 (PDF, e-filing portal)", "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf"),
+        ],
+        checked="2026-12-23",
+    ),
+    # ---- END round-61 farmer-producer
     dict(
         slug="partner-salary-and-interest-from-a-firm",
         name="A firm deducts partners' pay and up to 12% interest",

@@ -1481,6 +1481,29 @@ Q("swp-tax", "invest", "How is a systematic withdrawal plan (SWP) from a mutual 
   kw="swp systematic withdrawal plan monthly income redemption fifo pension mutual fund", s=["itd"])
 # ---- END round-60 swp
 
+# ---- BEGIN round-61 farmer-producer (old 80PA producer companies: not in the 2025 Act; agricultural extension projects, section 47(1)(a))
+Q("farmer-producer-company-80pa", "biz", "Does a farmer producer company still get the 80PA deduction?",
+  "We found no such deduction in the Income-tax Act, 2025, which applies from tax year 2026-27: none of its sections deals with "
+  "a producer company, so a producer company is taxed like any other company. Ask a CA about its options. A registered "
+  "co-operative society can still deduct its profit from marketing its members’ crops or supplying their milk (80P, now section 149), "
+  "and farm income itself stays tax-free. A business that runs a CBDT-notified project to train farmers deducts what it spends on it "
+  "(35CCC, now section 47(1)(a)), in the old regime.",
+  br=["co-operative-society-deduction", "agricultural-income", "agricultural-extension-project"],
+  tl=["agricultural-income-tax-calculator"],
+  alt=["80pa", "section 80pa", "80pa deduction", "farmer producer company", "farmer producer company tax", "fpo income tax",
+       "fpc tax exemption", "producer company deduction", "farmer producer organisation tax", "fpo tax benefit"],
+  kw="80pa producer company fpo fpc farmer producer organisation members produce marketing inputs", s=["itd"])
+Q("agricultural-extension-35ccc", "biz", "Can a business deduct what it spends training farmers?",
+  "Yes, in the old regime, if the project is notified. Spending on an agricultural extension project, one for the training, "
+  "education and guidance of farmers, is deducted in the year it is spent, except the cost of land or buildings (35CCC, now "
+  "section 47(1)(a)). The project needs the Ministry of Agriculture and Farmers Welfare’s prior approval, expected spending above "
+  "₹25 lakh, and a CBDT notification applied for in Form No. 20; its books must be kept apart and audited (rules 37 and 38).",
+  br=["agricultural-extension-project"], tl=["business-expense-calculator"],
+  alt=["35ccc", "section 35ccc", "section 47(1)(a)", "agricultural extension project", "farmer training expense deduction",
+       "farmer training deduction", "kisan training expense tax", "agri extension deduction"],
+  kw="35ccc agricultural extension project farmer training education guidance ministry of agriculture notified cbdt form 20", s=["itd"])
+# ---- END round-61 farmer-producer
+
 
 def _curly(x):
     if isinstance(x, str):

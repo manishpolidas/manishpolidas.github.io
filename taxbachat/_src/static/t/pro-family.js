@@ -26,7 +26,14 @@
     o.parSenior = !!v.parSenior; o.homeJoint = !!v.homeJoint; o.famParHome = !!v.famParHome;
     o.married = v.famMarried === "yes" || v.famMarried === true || o.spouseIncome > 0;
     o.regime = v.regime === "old" || v.regime === "new" ? v.regime : "best";
+    o.alv = { lta: n(v.lta), food: n(v.food), phone: n(v.phone) };   // LTA, meal card and phone inside CTC (see payAt)
     return o;
+  }
+  // Your salary at pay growth g: CTC less employer PF and gratuity, less the meal card and phone reimbursement (tax-free in both
+  // regimes); lta is the LTA exemption, old regime only. TB.pro.allow, the reading every pro page shares (pro-common.js).
+  function payAt(o, g) {
+    var a = TB.pro.allow ? TB.pro.allow({ lta: o.alv.lta * g, food: o.alv.food * g, phone: o.alv.phone * g }) : { lta: 0, both: 0 };
+    return { salary: Math.max(0, Math.max(0, o.ctc - o.epfEr - o.gratuity) * g - a.both), lta: a.lta };
   }
 
   // One person's tax, in both regimes, for what they claim. p is built by who(); year 0 is today's figures.
@@ -44,7 +51,7 @@
     var d80 = Math.min(p.d80s, s80) + Math.min(p.d80p, p.parSenior ? L.d80Senior : L.d80);
     var nps = sp.b1, intr = Math.min(p.intr, L.home24b);
     var ded = c80 + d80 + nps;
-    var od = TB.tax.compute({ regime: "old", year: START, age: p.age, salary: Math.max(0, p.salary - enpsOld - hraEx), hp: intr > 0 ? -intr : 0,
+    var od = TB.tax.compute({ regime: "old", year: START, age: p.age, salary: Math.max(0, p.salary - enpsOld - hraEx - (p.lta || 0)), hp: intr > 0 ? -intr : 0,
       other: p.other + hp, dedOld: ded });
     var best = od.total < nw.total ? "old" : "new", used = force === "old" || force === "new" ? force : best;
     return { nw: nw.total, od: od.total, total: used === "old" ? od.total : nw.total, reg: used, cheaper: best, hraEx: R(hraEx), c80: c80, d80: d80, nps: nps, intr: intr,
@@ -60,7 +67,7 @@
     var meInt = o.homeInt, mePrin = o.homePrin, spInt = 0, spPrin = 0;
     if (joint && split) { meInt = o.famLoanInt * sh; mePrin = o.famLoanPrin * sh; spInt = o.famLoanInt * (1 - sh); spPrin = o.famLoanPrin * (1 - sh); }
     else if (joint) { spInt = Math.max(0, o.famLoanInt - o.homeInt); spPrin = Math.max(0, o.famLoanPrin - o.homePrin); }
-    var me = { salary: Math.max(0, o.ctc - o.epfEr - o.gratuity) * g, basic: o.basic * g, hra: o.hra * g, enps: o.enps * g, age: o.age, other: 0,
+    var me = { salary: payAt(o, g).salary, lta: payAt(o, g).lta, basic: o.basic * g, hra: o.hra * g, enps: o.enps * g, age: o.age, other: 0,
       rent: o.rent, metro: o.metro, epf: o.epf * g, c80: o.c80, prin: mePrin, intr: meInt,
       d80s: f.d80s != null ? f.d80s : o.d80self, d80p: f.d80p != null ? f.d80p : o.d80par, parSenior: o.parSenior, nps1b: o.nps1b };
     var parRent = 0;
@@ -96,11 +103,11 @@
 
   // Extra deduction at which the old regime would cost the same as the new, found by halving.
   function breakEven(o, g) {
-    var me = { salary: Math.max(0, o.ctc - o.epfEr - o.gratuity) * g, basic: o.basic * g, hra: o.hra * g, enps: o.enps * g, age: o.age, other: 0,
+    var me = { salary: payAt(o, g).salary, lta: payAt(o, g).lta, basic: o.basic * g, hra: o.hra * g, enps: o.enps * g, age: o.age, other: 0,
       rent: o.rent, metro: o.metro, epf: o.epf * g, c80: o.c80, prin: o.homePrin, intr: o.homeInt, d80s: o.d80self, d80p: o.d80par,
       parSenior: o.parSenior, nps1b: o.nps1b, noHra: o.famParHome };
     var t = ptax(me), base = t.claims, lo = 0, hi = Math.max(1e6, me.salary), nw = t.nw;
-    var at = function (x) { return TB.tax.compute({ regime: "old", year: START, age: o.age, salary: Math.max(0, me.salary - t.enpsOld - t.hraEx),
+    var at = function (x) { return TB.tax.compute({ regime: "old", year: START, age: o.age, salary: Math.max(0, me.salary - t.enpsOld - t.hraEx - (me.lta || 0)),
       hp: t.intr > 0 ? -t.intr : 0, dedOld: t.ded + x }).total; };
     if (at(0) <= nw) return { need: base, have: base, ok: true };
     if (at(hi) > nw) return { need: null, have: base, ok: false };
@@ -111,7 +118,7 @@
   // Tax each deduction cuts in the old regime for this person, a year.
   function dedValue(o, g) {
     var mk = function (c) {
-      return { salary: Math.max(0, o.ctc - o.epfEr - o.gratuity) * g, basic: o.basic * g, hra: o.hra * g, enps: o.enps * g, age: o.age, other: 0,
+      return { salary: payAt(o, g).salary, lta: payAt(o, g).lta, basic: o.basic * g, hra: o.hra * g, enps: o.enps * g, age: o.age, other: 0,
         rent: o.rent, metro: o.metro, epf: o.epf * g * (c.epf == null ? 1 : c.epf), c80: o.c80 * (c.c80 == null ? 1 : c.c80),
         prin: o.homePrin * (c.c80 == null ? 1 : c.c80), intr: o.homeInt * (c.intr == null ? 1 : c.intr), d80s: o.d80self * (c.d80 == null ? 1 : c.d80),
         d80p: o.d80par * (c.d80 == null ? 1 : c.d80), parSenior: o.parSenior, nps1b: o.nps1b * (c.nps == null ? 1 : c.nps), noHra: !!c.noHra || o.famParHome };

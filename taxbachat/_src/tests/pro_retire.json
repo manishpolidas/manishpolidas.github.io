@@ -143,6 +143,7 @@
   {
    "name": "An employer's pension of ₹15 lakh a year stays salary, with the ₹75,000 standard deduction: 14,25,000 taxed, 93,750 + 4% = 97,500",
    "eval": "(function(){var x=TB.pro.retire({\"age\": 59, \"retAge\": 60, \"retPension\": 125000});return (x.exit.tax.pensionIncome===1500000&&x.exit.tax.pension===97500)||'got '+JSON.stringify(x.exit.tax);})()"
-  }
- ]
+  },
+  {"name": "Round 60 regression (pro_crosscheck A1): LTA 60,000, meal card 52,800 (200 a meal × 22 × 12) and phone 24,000 inside a 15,00,000 CTC, read by TB.pro.allow as on every pro page. New: 15,00,000 − PF 36,000 − meal 52,800 − phone 24,000 = 13,87,200 − 75,000 = 13,12,200 → 20,000 + 40,000 + 15% × 1,12,200 = 76,830 + 4% = 79,903. Old: 13,87,200 − HRA 2,40,000 (rent 3,00,000 − 60,000) − LTA 60,000 − 50,000 = 10,37,200 − PF 36,000 (80C) = 10,01,200 → 12,500 + 1,00,000 + 30% × 1,200 = 1,12,860 + 4% = 1,17,374. Before, this page taxed all three as salary (old 1,60,056, new 91,884)", "eval": "(function(){var r=TB.pro.retire(Object.assign({retAge:60,retEpfBal:0,retNpsBal:0},{\"ctc\": 1500000, \"basic\": 600000, \"hra\": 300000, \"epfEr\": 36000, \"epf\": 36000, \"rent\": 300000, \"city\": \"metro\", \"age\": 35, \"lta\": 60000, \"food\": 52800, \"phone\": 24000, \"regime\": \"best\"}),'2026-27');var od=r.rows[0].taxOld,nw=r.rows[0].taxNew;if(od!==117374||nw!==79903)return 'old '+od+' new '+nw;return true;})()"}
+]
 }

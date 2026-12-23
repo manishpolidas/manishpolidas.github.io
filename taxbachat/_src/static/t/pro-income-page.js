@@ -63,6 +63,7 @@
     },
     calc: function (v) {
       var inp = Object.assign({}, v), g = v._given || {};
+      if (!LINK) P.withAllow(inp);   // LTA, meal card and phone from step 1 (TB.pro.allow reads them)
       ["basic", "hra", "epfEr", "epf"].forEach(function (k) { if (!g[k]) inp[k] = ""; });   // blank parts are filled from the CTC, as on step 1
       var p = F(inp, TB.year());
       if (p.empty) return { empty: true, emptySub: "Enter your pay, or at least one other income, to start." };

@@ -113,6 +113,9 @@ def tools(ui):
                 "<b>Employer NPS</b> is locked until 60 and in-hand pay falls by what goes in. Part of the corpus is taxed at withdrawal.",
                 "<b>HRA</b> needs rent receipts, and the landlord’s PAN if rent is over ₹1 lakh a year. Old regime only.",
                 "<b>Meal cards, phone and gift vouchers</b> help only if you would spend that money anyway. Unclaimed bills are lost pay.",
+                "<b>Meal card and phone in both regimes</b> is this site’s reading: rule 15 of the Income-tax Rules, 2026 leaves meals up to ₹200 "
+                "and telephone expenses out of the taxed perk value, and the new regime (section 202 of the Act) does not switch rule 15 off. "
+                "LTA is a Schedule III exemption, which the new regime does drop. Every planning step uses the same reading.",
                 "<b>LTA and children’s allowances</b> need tickets or fee receipts and work only in the old regime.",
                 "<b>Car lease</b> is worth it only if you want the car. Valuation depends on the employer’s policy; check it with HR.",
                 "<b>A lower basic pay</b> cuts PF, gratuity and the NPS limit, and employers often set a floor. The planner does not read the labour-code basic floor; the figure is yours.",

@@ -45,6 +45,9 @@
       c.hraEx = R(Math.min(c.hra * f, Math.max(0, c.rent * f - 0.1 * fb), fb * (c.city === "other" ? 0.4 : 0.5)));
     }
     c.epfN = c.epf * f;
+    // LTA, meal card and phone inside CTC (TB.pro.allow, the reading every pro page shares, pro-common.js): the meal card and
+    // phone come off salary in both regimes, for the months this employer pays; LTA comes off in the old regime with the declaration.
+    c.al = TB.pro.allow ? TB.pro.allow({ lta: c.lta, food: N(i.food) * f, phone: N(i.phone) * f }, f) : { lta: c.lta, both: 0 };
     c.limSelf = c.age >= 60 ? L.d80Senior : L.d80;
     c.limPar = c.parSenior ? L.d80Senior : L.d80;
     c.enpsCap = function (rg) { return R(c.basic * f * (rg === "old" ? L.enpsOld : L.enpsNew)); };
@@ -57,7 +60,7 @@
   function annual(c, rg, withBonus, declared, d, other) {
     d = d || {};
     var pick = function (k) { return d[k] != null ? d[k] : c[k]; };
-    var salary = c.prevSalary + c.gross * c.f + (withBonus ? c.bonus : 0);
+    var salary = Math.max(0, c.prevSalary + c.gross * c.f + (withBonus ? c.bonus : 0) - c.al.both);
     var enps = Math.min(pick("enps"), c.enpsCap(rg));
     var o = { year: c.year, regime: rg, age: c.age, other: other || 0 };
     if (rg === "new") { o.salary = salary; o.dedNew = enps; return TB.tax.compute(o); }
@@ -66,7 +69,7 @@
       var sp = c.npsOwn(pick("nps1b"), c.epfN + pick("c80") + pick("homePrin"));
       ded = sp.c80 + sp.b1 + enps +
         Math.min(c.limSelf, pick("d80self")) + Math.min(c.limPar, pick("d80par"));
-      salary -= Math.min(salary, c.hraEx + Math.min(c.lta, salary));
+      salary -= Math.min(salary, c.hraEx + Math.min(c.al.lta, salary));
       o.hp = -N(pick("homeInt"));
     }
     o.salary = salary; o.dedOld = ded;
@@ -190,8 +193,10 @@
     var next = null;
     for (var k = 0; k < ev.length; k++) if (ev[k].days >= 0) { next = ev[k]; break; }
 
-    // 6. The shared result: actions ranked by rupees saved.
-    var actions = inv.filter(function (x) { return x.room > 0 && x.key !== "enps"; }).concat(inv.filter(function (x) { return x.key === "enps"; })).map(function (x) {
+    // 6. The shared result: actions ranked by rupees saved. Only items that cut tax in the regime used become "Put ₹X" actions:
+    // in the new regime 80C, own NPS and 80D save nothing (oldOnly), and once tax is ₹0 nothing does, employer NPS included.
+    // They stay in the investment calendar (invest) with their ₹0, so the page can still show them.
+    var actions = inv.filter(function (x) { return x.room > 0 && x.saving > 0 && !(oldOnly && x.oldOnly); }).map(function (x) {
       return { id: x.key, title: "Put " + M(x.room) + " into " + x.name.split(":")[0].replace(/, 80.*/, ""), rupees: x.saving, by: x.by, docs: ["Payment receipt or statement"], how: x.monthly ? x.cite + ". About " + M(x.monthly) + " a month to 31 March." : x.cite + "." };
     });
     actions.sort(function (a, b) { return b.rupees - a.rupees; });

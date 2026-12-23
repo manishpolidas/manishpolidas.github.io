@@ -24,7 +24,8 @@ The rates (PPF, Sukanya, SCSS, NSC, KVP, the 5-year post-office deposit and the 
 1. Read the new rates from the sources the site already cites: India Post and the National Savings Institute
    (`RATE_CHECK` in `config.py`), and the Department of Economic Affairs page cited in `tools/schemes_retire.py`.
 2. Set `RATE_QTR` in `config.py` (label, span, end). Every page reads the quarter from it; after `end`, site.js shows
-   a note that these were last quarter's rates (`rate_note()` in `build.py`).
+   a note that these were last quarter's rates and the next quarter's are not on the site yet (`rate_note()` in
+   `build.py`; the PPF page and the RBI bond page add their own "not on this site yet" line).
    `tests/rate_quarter.py` (run by `tests/all.py`) fails if any rate page, Hindi page or source file names another
    quarter, or if the `RFRB` coupon period or the PPF "next" note is behind `RATE_QTR`; fix what it lists.
 3. If a rate changed, update every file that holds it. Found by grep for the rates next to the scheme names:
@@ -134,24 +135,122 @@ end in step. A fact read on the e-filing portal that no row covers goes under a 
 portal" heading, with the quote, the URL and the pages it is on. A fact that is still hedged on the site stays hedged
 until a row is resolved.
 
-## Adding a tool or guide
+## How to add a calculator
 
-- A calculator is a dict from a module in `tools/` plus its script in `static/t/`; see TOOLS.md "Files". Its `group`
-  must be a key of `GROUPS` in `build.py`.
-- A guide is a dict in `data/*.py`. If one calculator works out the guide's very figure, add the pair to `GUIDE_CALC`;
-  if a calculator lists the guide but doesn't answer it, add it to `GUIDE_CALC_SKIP`. `calc_link_check()` warns otherwise.
-- Ask: `tools/assistant.py` prints "Ask coverage" for guides with no curated answer. Add an answer, or the topic to
-  `ASK_COVERAGE_SKIP_TOPICS`. A new calculator Ask may link to goes in `PLANNED`. The break index Ask searches is built into
-  `static/t/ask-index.js` (a cached script, not the page), so new breaks don't grow the Ask page.
-- Hindi: a Hindi calculator page (`PAGE` and its own words in `tools/i18n/hi/calc/<slug>.py`, the slug added to `SLUGS`
-  and `P_ORDER` in `tools/i18n/hi/__init__.py`; see `tools/i18n/README.md`) needs input sets in `tests/hindi.js`, which
-  checks the figures match the English page.
-- Languages: `tools/i18n/site.py` builds every enabled language's pages from the English ones; a page is published
-  only at coverage 0.97 or more (the build prints an `i18n <code>` line per language), and `sitemap.xml` is an index of
-  one sitemap per language. `tests/i18n_build.py` checks this on two test languages; see `tools/i18n/README.md`.
-- Tests: a `tests/<tool>.json` file of hand-worked cases for `tests/run.js`, including the cases at and either side of
-  each limit, cap and date the tool uses.
-- Sources: official pages only; anything not confirmed is hedged on the page and gets a VERIFY.md row.
+TOOLS.md has the dict, the form helpers and the script; this is the checklist of what the tests now hold you to.
+
+1. Files: a dict from a module in `tools/` and its script in `static/t/`; see TOOLS.md "Files". Its `group` must be a
+   key of `GROUPS` in `build.py`; its slug must not clash with a break or a page (`RESERVED` in `build.py`).
+2. Figures: never type a Budget figure. In a page script read `TB.tax.L` (the shared limits), `TB.tax.slabsFor`,
+   `TB.tax.SPECIAL` and the rest of `static/tax.js`; in Python read them through `taxjs.py` (`from taxjs import F,
+   rupees`). `tests/config_literals.py` fails on a copy; a copy that must stay goes in
+   `tests/config_literals_ok.json` with its count and a reason (a reason starting "FIXME" is reported, not failed).
+3. Sources: `sources` (official pages only, the most specific page) and `verified` (YYYY-MM-DD, the day you read
+   them). `tests/break_sources.py` holds calculators to the same rules as breaks (below): official hosts, a date no
+   older than `MAX_AGE` days, and the 2025 Act's number wherever a title names an old section.
+4. Dates: a deadline comes from `DEADLINES` in `config.py` or `tools/tax_calendar.py`, never typed afresh. Text that
+   stops being right on a day is wrapped so it switches (`ui.until()`, `until_text()`, `data-until` / `data-from`) or
+   gets a `STALE_TEXT` row. `tests/deadline_text.py` reads every date written next to a deadline word on the built
+   pages and in `static/`: the day must be that deadline's, and it must not show as still to come once it has
+   passed (at today, 2027-04-02 and 2027-08-02). A date that is right but is not that deadline goes in
+   `tests/deadline_text_ok.json` with a reason.
+5. Tests: `tests/<area>.json` cases for `tests/run.js`, worked by hand, at and either side of every limit, cap and
+   date the tool uses. A cross-check if it repeats a figure another page works out (below).
+6. Links: `next` slugs must be in tools.json. If the calculator answers a break's figure, add the pair to `GUIDE_CALC`
+   in `build.py`; if it lists the break but does not answer it, `GUIDE_CALC_SKIP`. `calc_link_check()` warns
+   otherwise. Shared files are edited only inside a marked block (see "Ask blocks").
+7. Ask: add at least one `Q(...)` in `tools/assistant.py` whose `tl` lists the new slug, in an Ask block (below).
+   `tests/ask_crosscheck.js` checks Ask's figures against the calculators, `tests/ask_break_audit.js` that each break
+   is found by the questions people type. An answer that cites a 1961 section gives its 2025 number too, "section 123
+   (old 80C)" (`tests/ask_citations.js`). Each answer shows the day it was last checked: `CHECKED` in
+   `tools/assistant.py`, or `ck="YYYY-MM-DD"` on an answer checked on another day.
+8. Hindi page (optional): `PAGE` and the page's own E, W, P in `tools/i18n/hi/calc/<slug>.py`, the slug added to
+   `SLUGS` and `P_ORDER` in `tools/i18n/hi/__init__.py`, input sets in `tests/hindi.js` (the figures must match the
+   English page). The page is published only if its coverage is at least the gate (see "How to add a language").
+   Do not add Hindi strings to `tools/_hi_ui.py`; it is a shim.
+9. Anything not confirmed is hedged on the page and gets a VERIFY.md row (below).
+
+## How to add a break
+
+A break is a dict in one of the `B` lists of `data/*.py` (the modules in `BREAK_MODULES`, `validate.py`).
+
+1. Keys: `REQUIRED` in `validate.py` (slug, name, short, line, topic, kind, by, regime, upto, basis, dl, who, old,
+   new, src, steps, need, watch), plus `refs`, `checked` and, where it fits, `meta` (70 to 160 characters, for a long
+   `line`), `lede`, `rate`, `ends` / `ended_text` / `ended_link`. `python3 validate.py` checks the values against
+   `config.py` (`TOPICS`, `KINDS`, `WHO`, `DEADLINES`, `SOURCES`).
+2. `old` and `new`: the 1961 and 2025 section numbers. Confirm the new number in the Act text before you use it.
+   `tests/break_sources.py` fails a break whose `old` names a 1961 section and whose `new` is empty or malformed (a
+   section up to `LAST_SECTION`, "Sch. III", "Rule 280").
+3. `refs`: (title, url) pairs, https on an `OFFICIAL` host (`tests/break_sources.py`), no url twice on one page, a
+   title that names an old section names the new one too, and a Gazette page given as a number ("Gazette page 124").
+   `checked` is the day you read them. A gap that cannot be closed yet goes in `tests/break_sources_ok.json` with a
+   reason; an entry that is no longer a gap fails, so remove it.
+4. Figures in the prose: build them from `taxjs.F` (`rupees(F.rebate_upto)`) where they are Budget figures.
+   `tests/break_figures.py` checks every ₹ amount and percentage next to a topic word ("80C", "rebate",
+   "long-term", "PPF") against `static/tax.js`, `config.py` and the scheme data; a figure that is right but not the
+   topic's goes in `tests/break_figures_ok.json`.
+5. Dates: a break that ends gets `ends` (YYYY-MM-DD) and an `ended_text`; `stale_lint()` and
+   `tools/stale_report.py` list it. Deadline dates in its prose follow `tests/deadline_text.py` (above).
+6. Calculator links (`GUIDE_CALC`, above) and an Ask answer in `tools/assistant.py` whose `br` names it, or the
+   "Ask coverage" line of the build lists it (`ASK_COVERAGE_SKIP_TOPICS` for topics that need none).
+
+## How to add a cross-check
+
+A cross-check is `tests/<area>_crosscheck.js`: it opens the built pages in a browser and checks that every page that
+works out the same figure gives the same answer. `tests/all.py` runs every `tests/*.js` by name, so nothing has to
+be registered.
+
+- Start from `tests/money_crosscheck.js` or `tests/regime_crosscheck.js`. The header comment lists the pages and
+  scripts covered, what the other cross-checks already cover, the checks, and the command
+  (`node taxbachat/_src/tests/<area>_crosscheck.js [-v]`, build first).
+- Pin the clock (a `TODAY` constant in tax year 2026-27) and serve the site with `tests/serve.js`.
+- Work the expected figures from `static/tax.js` (`TB.tax.L`, the rebate limit, the standard deduction) and the
+  page data, not typed-out numbers, so the test follows a Budget.
+- A known disagreement is a FIXME entry: reported as SKIP, not a failure; once it passes the test says so and the
+  entry is removed. Fix the page rather than adding FIXMEs where you can.
+- Include blank, zero and cleared fields: no NaN, Infinity, "undefined" or "−₹0".
+
+## How to add a language
+
+`tools/i18n/README.md` "Adding a language" is the full recipe. In short:
+
+- A package `tools/i18n/<code>/` laid out like `tools/i18n/hi/`: `tools/i18n/hi/__init__.py` (with `SLUGS`, `P_ORDER`,
+  `TABLE`, `CHROME`, `PAGES`), `tools/i18n/hi/words.py`, `tools/i18n/hi/ui.py`, `tools/i18n/hi/runtime.py`, one
+  `calc/<slug>.py` per calculator, and `tools/i18n/hi/REVIEW.md`.
+- It is built only when it is enabled in `LANGS` (`tools/i18n/__init__.py`) and its package sets `ENABLED = True`.
+  Pages, hreflang, the sitemap (`sitemap.xml` is an index of one sitemap per language), llms.txt and the language
+  picker then follow by themselves (`tools/i18n/site.py`).
+- Coverage gate: a page is published only when its table covers at least `MIN_COVERAGE` (0.97) of its visible texts
+  and of what its calculator writes for the test inputs. The build prints an `i18n <code>` line per language with
+  the pages held back. `tests/i18n_build.py` checks the machinery on two made-up languages.
+- Latin digits with Indian grouping, legal terms (section and form numbers) as in English, system fonts only, the
+  information-not-advice line, and `STATUS = "draft"` until a native speaker has gone through the package's REVIEW.md.
+- Add the language's figure-match test, as `tests/hindi.js` does for Hindi.
+
+## Ask blocks
+
+`tools/assistant.py` (and other shared files such as `build.py` `GUIDE_CALC`) is edited by many agents at once.
+Add answers only inside a marked block of your own, so merges do not collide:
+
+```
+# ---- BEGIN round-62 <topic> (what the block is for, with the sections)
+Q("id", "category", "Question?", "Answer, with figures that are on the linked pages.", br=[...], tl=[...], alt=[...], kw="...", s=["itd"])
+# ---- END round-62 <topic>
+```
+
+Each `Q` repeats only figures that are in `data/*.py` or names in `s` where else it was checked; every slug in
+`tl` must be built or in `PLANNED`, every page in `pg` a key of `PAGES`.
+
+## VERIFY rows and the verification page
+
+- A claim on the site that is not confirmed from an official source gets a VERIFY.md row (format below), with the
+  next free number, and stays hedged on the page.
+- If the point matters to visitors, add it to `ITEMS` in `tools/verify_page.py` (id, topic, plain words, links,
+  status "open"); the `verification-status` page lists the open items. Then update the counts: the "Count" section of
+  VERIFY.md (open and resolved rows, and how many points the public page shows) and the number of items and the topic
+  counts in `tests/verify_page.json`.
+- When a row is resolved, set its status with the date and the source, set the item's status to "resolved" (it then
+  leaves the page) and update the same counts.
 
 ## Before putting a batch live
 
@@ -161,10 +260,17 @@ not built), runs the full suite at today's date, then the fast suite with `--dat
 2027-04-01. Each suite runs with `--retry`: a failed browser test is run once more alone before it counts, and the
 summary names any test that was retried. The last lines are one PASS/FAIL per part with the failing test names, and
 the build's "STALE" and "Stale soon" lines. Put the batch live only on PASS, and with every STALE line dealt with.
+The go-live steps for the rounds 58 to 62 batch (the switch to GitHub Actions, the live checks, rolling back, and the
+owner's dated items from 1 January 2027) are in GOLIVE.md; the deploy workflow is described in DEPLOY.md.
 
 ## Release checklist
 
 1. `python3 build.py` shows no STALE or Warning line you didn't expect.
+   Then `python3 tools/stale_report.py` (add `--today YYYY-MM-DD` to look ahead; `--strict` exits 1 if anything has
+   ended): it lists every dated fact that has ended or ends in the next 30 days (`STALE_TEXT` rows, break and state-row
+   `ends`, `RATE_QTR`, `DEADLINES`, and `data-until` / `until_text()` / `ends` / `next_until` dates in `tools/`, `static/`,
+   `config.py` and `build.py`) and every `checked` / `verified` date more than 90 days old, each with its file. Deal
+   with ENDED and ENDS SOON before going live; re-check the OLD CHECK rows when you can and update their dates.
 2. `python3 tests/all.py` (full) passes; for dated wording, also run it with `--date` on the day after each switch.
 3. New or changed facts: source cited on the page; VERIFY.md updated.
 4. `config.py` `UPDATED` / `UPDATED_WORDS` set if the change is user-visible.

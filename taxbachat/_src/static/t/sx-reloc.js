@@ -3,7 +3,9 @@
    with rule 280); hotel stays over 15 days, brokerage, lump sums without bills, interest-free deposits and a joining bonus are taxed. */
 (function () {
   var T = TB.T, R = Math.round, M = T.money;
-  var DEP_FREE = 20000;
+  // An employer's interest-free loans are not valued up to ₹2,00,000 in the aggregate: Income-tax Rules, 2026, rule 15(5),
+  // Table IV, Sl. No. 1, column D(a) (the old rule 3(7)(i) had ₹20,000). employer-perks-tax-checker uses the same limit.
+  var DEP_FREE = 200000;
 
   TB.tool({
     calc: function (v) {
@@ -47,7 +49,7 @@
       var di = 0;
       if (dep) {
         var rate = v.rate / 100, mo = v._given.deposit_months ? v.deposit_months : 12;
-        if (dep <= DEP_FREE) add("Rent deposit paid for you", dep, 0, "Not taxed: a loan of ₹20,000 or less is ignored.");
+        if (dep <= DEP_FREE) add("Rent deposit paid for you", dep, 0, "Not taxed: interest-free loans from your employer of ₹2 lakh or less in all are not valued (rule 15). Count any other loan from your employer towards the ₹2 lakh.");
         else if (!v._given.rate) add("Rent deposit paid for you", dep, 0, "Interest-free loan: the taxable part is notional interest at the SBI rate. Enter that rate to count it.");
         else { di = R(dep * rate * mo / 12); add("Rent deposit paid for you", dep, di, "A deposit you will get back or repay is an interest-free loan: the notional interest at the SBI rate (" + T.pct(rate, 2) + " for " + mo + " months) is taxed, not the deposit."); }
       }

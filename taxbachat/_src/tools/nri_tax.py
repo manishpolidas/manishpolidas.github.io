@@ -295,7 +295,10 @@ def _fa(ui, fld, seg, sel, chk):
                 "no relief at any value.",
                 "The Finance Act, 2026 also set up a one-time Foreign Assets of Small Taxpayers Disclosure Scheme "
                 "(FAST-DS) for people who left foreign assets or income out of earlier returns. The window opened on "
-                "16 August 2026 and <b>the last date for Form 1 is 31 December 2026</b>. Undisclosed foreign income or "
+                "16 August 2026 and <b>the last date for Form 1 is 31 December 2026</b>."
+                # Round 61: from 1 January 2027, say the date has passed.
+                + ui.until("2026-12-31", "", " That date has passed: check the e-filing portal for whether it was "
+                           "extended before you rely on the scheme.") + " Undisclosed foreign income or "
                 "assets up to ₹1 crore can be declared by paying 30% tax plus an equal amount; an asset you can explain "
                 "that was only left out of Schedule FA (up to ₹5 crore) costs a flat ₹1 lakh. Both give immunity under "
                 "the Black Money Act. Read the scheme’s FAQs and ask a CA before you file.",

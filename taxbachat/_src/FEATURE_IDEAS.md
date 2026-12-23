@@ -414,3 +414,11 @@ Also built: the 8-step salary tax planner (pro-*), Fill from your documents, Sen
 - Finance Act citations repointed from the Bill (egazette 269757) to the enacted Act (271439); fa26/fa.txt is the Bill, fact.html the Act.
 - Multi-language: A1 engine + Hindi moved to tools/i18n (byte-identical), A2 build integration (/<code>/<rel>/, coverage gate 0.97, hreflang from LANGS, sitemap index, llms.txt Languages, data-langs for the picker); GitHub Actions Pages workflow (.github/workflows/pages.yml, DEPLOY.md) — owner must switch Pages source at go-live.
 - VERIFY rows 48-52 (TDS late months/never deducted, month counter, updated-return window after a filed 2025-26 return, 234A on the extended audit date).
+
+### Round 61 (2026-12-23) — 15 features plus fix agents
+- New breaks: agricultural-extension-project (s.47(1)(a), replaces 80PA which the 2025 Act dropped), reinvest-after-compulsory-acquisition (s.89; 54GB not in the 2025 Act), interest-on-enhanced-compensation (ss.278, 92(2)(i), 93(1)(f)), home-used-for-your-own-business (s.20(2)), expenses-against-interest-and-dividend-income (s.93, FA 2026 s.44: no deduction against dividends). 218 breaks.
+- New calculators: sip-calculator, home-loan-eligibility-calculator (RBI LTV ceilings), freelancer-rate-calculator (shared TB.biz.freelance engine), home-sale-net-proceeds-calculator (calls the property, exemption and TDS engines).
+- Quality: ask_break_audit.js (448 questions, 21 misses fixed), money_crosscheck.js (386, clean), deduction2_crosscheck.js (514, 4 bugs fixed: 80G limit with party/relief gifts, residents-only 80U/80DD/80DDB, Ask education-loan interest), working_steps.js (last step = headline; NPS, property, old-vs-new fixed).
+- Property purchase TDS now on the higher of price and stamp duty value (s.393(1) item 3(i), FA 2026 s.84). 80DD "up to ₹75,000" hedged (VERIFY 54); co-op 149(2)(b) cotton seed and cattle feed.
+- 1 Jan 2027 rollover staged: rate notes say next quarter's rates aren't on the site yet; PPF/RFRB/FAST-DS/EV wording past the date; tools/stale_report.py. Owner items on/after 1 Jan: RATE_QTR Jan-Mar, RFRB coupon, FAST-DS extension, belated 2025-26 roll-on, Odisha/Telangana EV.
+- Hindi: SWP tax, TDS late, business structure (19 Hindi calculators); WhatsApp share text in Hindi.

@@ -443,6 +443,7 @@ def tools(ui):
         assert all(w in ids for w in it[6]), (it[0], it[6])
     checklist = dict(
         slug="documents-checklist",
+        next=[("ca-handoff-pack", "CA hand-off pack: everything on one printable page"), ("tds-reconciliation", "Match your TDS with Form 26AS")],
         group="filing",
         order=10,
         name="Documents checklist",

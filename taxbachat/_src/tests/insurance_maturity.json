@@ -228,25 +228,12 @@
     "n.extra": 0
    }
   },
-  {
-   "name": "Pre-2012 policy: cannot tell",
-   "in": {
-    "pay_kind": "mat",
-    "ptype": "trad",
-    "issue": "2008-01-01",
-    "prem": 100000,
-    "sa": 1000000,
-    "dis": false,
-    "oth": 0,
-    "paid": 500000,
-    "pay": 800000,
-    "regime": "new",
-    "inc": 1200000
-   },
-   "expect": {
-    "n.exempt": -1
-   }
-  },
+  {"name": "2008 policy (1 April 2003 to 31 March 2012), premium 10% of sum assured: within the 20% limit, exempt", "in": {"pay_kind": "mat", "ptype": "trad", "issue": "2008-01-01", "prem": 100000, "sa": 1000000, "dis": false, "oth": 0, "paid": 500000, "pay": 800000, "regime": "new", "inc": 1200000}, "expect": {"n.exempt": 1}},
+  {"name": "2008 policy, premium 20% of sum assured: exactly the 20% limit, exempt (Schedule II Sl. No. 2, row 1: ≤ 20%)", "in": {"pay_kind": "mat", "ptype": "trad", "issue": "2008-01-01", "prem": 200000, "sa": 1000000, "dis": false, "oth": 0, "paid": 500000, "pay": 800000, "regime": "new", "inc": 1200000}, "expect": {"n.exempt": 1}},
+  {"name": "2008 policy, premium 21% of sum assured: over the 20% limit, taxable (regression 23 Dec 2026: was 'cannot tell')", "in": {"pay_kind": "mat", "ptype": "trad", "issue": "2008-01-01", "prem": 210000, "sa": 1000000, "dis": false, "oth": 0, "paid": 500000, "pay": 800000, "regime": "new", "inc": 1200000}, "expect": {"n.exempt": 0, "n.taxable": 1, "n.income": 300000}},
+  {"name": "Policy issued 31 March 2012, premium 18%: still the 20% limit, exempt", "in": {"pay_kind": "mat", "ptype": "trad", "issue": "2012-03-31", "prem": 180000, "sa": 1000000, "dis": false, "oth": 0, "paid": 500000, "pay": 800000, "regime": "new", "inc": 1200000}, "expect": {"n.exempt": 1}},
+  {"name": "Policy issued 1 April 2012, premium 18%: the 10% limit, taxable", "in": {"pay_kind": "mat", "ptype": "trad", "issue": "2012-04-01", "prem": 180000, "sa": 1000000, "dis": false, "oth": 0, "paid": 500000, "pay": 800000, "regime": "new", "inc": 1200000}, "expect": {"n.exempt": 0}},
+  {"name": "2001 policy (before 1 April 2003), premium 50% of sum assured: no premium test, exempt", "in": {"pay_kind": "mat", "ptype": "trad", "issue": "2001-06-01", "prem": 500000, "sa": 1000000, "dis": false, "oth": 0, "paid": 500000, "pay": 800000, "regime": "new", "inc": 1200000}, "expect": {"n.exempt": 1, "verdict": "~exempt"}},
   {
    "name": "Taxable policy at 12 lakh other income: extra tax above zero",
    "in": {

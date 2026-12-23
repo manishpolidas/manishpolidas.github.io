@@ -72,7 +72,8 @@ def tools(ui):
         out_title="Your SWP, year by year",
         next=[("mutual-fund-tax-calculator", "Tax on a one-off redemption"),
               ("fd-vs-debt-fund-calculator", "FD, debt fund or arbitrage fund after tax"),
-              ("advance-tax-calculator", "Advance tax on the gains")],
+              ("advance-tax-calculator", "Advance tax on the gains"),
+              ("cagr-xirr-calculator", "Your return so far: CAGR and XIRR")],
         related=["ltcg-exemption-on-shares", "long-term-holding-periods", "indexation-on-debt-funds", "advance-tax"],
         assume="Assumes the fund grows at the return you enter, every day the same, the units are sold first-in, first-out, "
                "your other income stays the same each year, and years after 2026-27 are taxed with the 2026-27 slabs and "

@@ -3,6 +3,7 @@
 Rates and limits live in the dicts below, each with the period it applies to, so a quarterly or yearly
 update is one edit here. The scripts read them from the page (TB.T.data()), and the form defaults use them too.
 """
+import datetime
 import config as C  # noqa: E402
 from taxjs import F  # noqa: E402  Budget figures, read from static/tax.js
 
@@ -17,6 +18,10 @@ PPF = dict(
 )
 # The "next" sentence on the page, built hidden and shown by site.js up to PPF["next_until"], India time; removed after.
 NEXT = f' <span data-until="{PPF["next_until"]}" hidden>{PPF["next"]}</span>'
+# Round 61: from the day after PPF["next_until"] until RATE_QTR is moved on, say the next rate is not on the site yet.
+NEXT += (f'<span data-from="{(datetime.date.fromisoformat(PPF["next_until"]) + datetime.timedelta(days=1)).isoformat()}" '
+         'hidden> The rate for the next quarter is not on this site yet: check India Post or the National Savings '
+         'Institute.</span>')
 # Employees' Provident Fund and the Employees' Pension Scheme.
 EPF = dict(
     rate=8.25, rate_for="2025-26",
@@ -141,8 +146,8 @@ def _ppf(ui):
                  "it. Open it in April and that is 16 tax years, with 16 deposits."),
                 ("Then five years at a time", "You can extend it in blocks of five years, with or without new "
                  "deposits, for as long as you like. The interest stays tax-free."),
-                ("The rate can change each quarter", f"The government sets it every quarter. It is {r}% for "
-                 f"{PPF['rate_for']}, as it has been since April 2020.{NEXT}"),
+                ("The rate can change each quarter", f"The government sets it every quarter. It was set at {r}% for "
+                 f"{PPF['rate_for']}, as it has been every quarter since April 2020.{NEXT}"),
             ])),
             ("A worked example", f"<p>Open an account in April and put in ₹1,50,000 by 5 April every year at {r}%:</p>"
              + ui.table(["Year", "Balance after the deposit", f"Interest at {r}%", "Balance on 31 March"], [

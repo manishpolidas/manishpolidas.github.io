@@ -1,7 +1,7 @@
 """Life insurance payout tax check: is a maturity, surrender or death payout exempt, the income part, TDS and the slab tax.
 Script: static/t/ins-maturity.js. See _src/TOOLS.md."""
 
-VERIFIED = "2026-12-08"
+VERIFIED = "2026-12-23"
 
 ACT = ("Income-tax Act, 2025, Schedule II (Sl. No. 2) and Note 1, sums under a life insurance or unit linked policy, "
        "and section 393(1), Sl. No. 8(i), 2% TDS on the income in a policy payout",
@@ -51,10 +51,11 @@ def tools(ui):
                "Your policy document and your insurer's statement decide the real figures.",
         sections=[
             ("How this is worked out", ui.steps([
-                ("A death benefit is exempt", "A payout on the death of the insured person is exempt in every case, so nothing else is tested."),
+                ("A death benefit is exempt", "A payout on the death of the insured person is exempt whatever the premium, so nothing else is tested. "
+                 "The one exception in the Act is a keyman policy, taken by a business on the life of an employee or someone connected with it."),
                 ("Premium against sum assured", "For policies issued from 1 April 2012, the yearly premium should be within 10% of the sum assured, or 15% for a "
-                 "person with a disability or specified illness on policies from 1 April 2013. The limit for older policies is not checked here, so the page says so "
-                 "instead of guessing."),
+                 "person with a disability or specified illness on policies from 1 April 2013. Policies issued from 1 April 2003 to 31 March 2012 have a 20% "
+                 "limit, and those issued before 1 April 2003 have no premium test (Schedule II, Sl. No. 2)."),
                 ("The yearly premium cap", "Traditional policies issued from 1 April 2023: exempt only if the yearly premiums across such policies total ₹5 lakh or less. "
                  "ULIPs issued from 1 February 2021: ₹2.5 lakh in total, and the excess is taxed as capital gains."),
                 ("The income part", "Payout minus the premiums paid, not below zero. This is the part a taxable traditional policy adds to your income, and the part "
@@ -72,10 +73,11 @@ def tools(ui):
                 f"Break pages: {ui.brk('life-insurance-maturity', 'Life insurance maturity')}, {ui.brk('ulip-maturity', 'ULIP maturity')}.",
             ])),
             ("Questions", ui.faq([
-                ("Is a death payout ever taxed?", "No. The death benefit is exempt in every case."),
+                ("Is a death payout ever taxed?", "Not for a policy you hold on your own life or your family's: the death benefit is exempt whatever the premium. "
+                 "Schedule II takes out only a keyman policy, which a business holds on the life of an employee or someone connected with it."),
                 ("Does an exempt payout need to go in my return?", "An exempt amount is usually reported in the exempt income part of the return. Check the form for your year."),
                 ("What does this page not cover?",
-                 "The exact limit for policies before April 2012, which policies are taxed when the ₹5 lakh total is crossed across several, how a ULIP gain is split and "
+                 "Which policies are taxed when the ₹5 lakh total is crossed across several, how a ULIP gain is split and "
                  "its holding period, and surrender rules. Check your policy and your insurer."),
                 ("Is my data sent anywhere?", "No. The sums run in your browser; nothing is uploaded."),
             ])),

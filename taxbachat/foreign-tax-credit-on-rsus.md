@@ -29,6 +29,6 @@ Dividends on a foreign parent’s RSU or ESPP shares are often taxed abroad firs
 - The credit can’t exceed the Indian tax on that same income.
 - If the foreign tax is ₹1 lakh or more, an accountant has to verify the form (as reported for Form 44).
 - Leaving foreign shares out of Schedule FA can bring a Black Money Act penalty once your foreign assets other than property pass ₹20 lakh. Report them either way.
-- Foreign shares never reported can be declared under FAST-DS 2026 until 31 December 2026: a ₹1 lakh fee (up to ₹5 crore) if bought with taxed money, otherwise 30% tax plus the same again (up to ₹1 crore).
+- The last day of FAST-DS 2026, the one-time window to declare foreign shares never reported, is 31 December 2026: a ₹1 lakh fee (up to ₹5 crore) if bought with taxed money, otherwise 30% tax plus the same again (up to ₹1 crore).
 
 Page: https://manishpolidas.github.io/taxbachat/foreign-tax-credit-on-rsus/. Tax year 2026-27, updated 7 December 2026. Information, not advice.

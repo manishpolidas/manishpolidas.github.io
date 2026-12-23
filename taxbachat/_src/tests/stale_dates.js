@@ -47,9 +47,37 @@ const WERE = "These were the rates for October to December 2026";
           for (const h of e.hrefs) if (!fs.existsSync(path.join(SITE, h.replace(/^\/taxbachat\//, ""), "index.html"))) errs.push("broken link " + h);
         }
         if (rel.startsWith("belated") && after && !info.ends.some((e) => e.hrefs.includes("/taxbachat/return-routes-2025-26/"))) errs.push("no routes link");
-        if (!rel.startsWith("belated") && !after && !/due to end on 31 December 2026|until 31 December 2026/.test(info.text)) errs.push("live wording missing");
+        if (!rel.startsWith("belated") && !after && !/due to end on 31 December 2026|until 31 December 2026|is 31 December 2026/.test(info.text)) errs.push("live wording missing");
       }
       if (errs.length) bad(tag + ": " + errs.join("; "));
+      await page.close();
+    }
+    await ctx.close();
+  }
+  // ---- Round 61: the 1 January 2027 rollover with no new rates added. [page, before (31 Dec), after (1 Jan)]:
+  // text that must show, "!text" that must not.
+  const JAN1 = [
+    ["ppf-calculator/", ["The rate for January to March 2027 is due by 31 December 2026", "!not on this site yet"],
+      ["The next quarter’s rates are not on this site yet", "The rate for the next quarter is not on this site yet", "!is due by 31 December 2026"]],
+    ["nsc-calculator/", ["!not on this site yet"], ["The next quarter’s rates are not on this site yet"]],
+    ["rbi-floating-rate-bonds-calculator/", ["!The coupon from 1 January 2027"],
+      ["The coupon from 1 January 2027 is set from the NSC rate on that day and is not on this site yet"]],
+    ["schedule-fa-helper/", ["the last date for Form 1 is 31 December 2026", "!That date has passed"], ["That date has passed"]],
+    ["foreign-tax-credit-on-rsus/", ["!FAST-DS 2026 was due to end"], ["FAST-DS 2026 was due to end on 31 December 2026", "foreign tax credit itself is not affected"]],
+    ["states/odisha/", ["!transport department"], ["check with the Odisha transport department", "!register a new EV by then"]],
+    ["states/telangana/", ["!transport department"], ["check with the Telangana transport department", "!register a new EV by then"]],
+  ];
+  for (const [when, i] of [["2026-12-31T23:30:00+05:30", 1], ["2027-01-01T00:30:00+05:30", 2]]) {
+    const ctx = await browser.newContext({ serviceWorkers: "block" });
+    for (const row of JAN1) {
+      const page = await ctx.newPage();
+      await page.clock.setFixedTime(new Date(when));
+      await page.goto(base + row[0], { waitUntil: "load" });
+      const t = await page.evaluate(() => document.querySelector("main").innerText);
+      for (const w of row[i]) {
+        const neg = w.startsWith("!"), s = neg ? w.slice(1) : w;
+        if (t.includes(s) === neg) bad(`${when.slice(0, 16)}/${row[0]}: ${neg ? "shows" : "missing"} "${s}"`);
+      }
       await page.close();
     }
     await ctx.close();

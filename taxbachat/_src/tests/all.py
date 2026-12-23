@@ -72,6 +72,7 @@ def main():
               "tests/i_just.py",  # R60 F15 i-just: add-only
               "tests/i18n_build.py",  # i18n A2 build integration (test languages, own temporary build): add-only
               "tests/css_logical.py",  # i18n A3: no new physical left/right CSS (rtl pages mirror): add-only
+              "tests/next_links_audit.py",  # R62 next-links audit (onward-link labels, orphans, script links): add-only
               ]:
         results.append(run(os.path.basename(f), [py, f], env))
         print(("PASS " if results[-1][1] else "FAIL ") + results[-1][0], flush=True)
@@ -81,6 +82,11 @@ def main():
         results.append(run(os.path.basename(f), [py, f], env))
         print(("PASS " if results[-1][1] else "FAIL ") + results[-1][0], flush=True)
     # --- end break_sources block ---
+    # --- add-only block (page_figures): ₹ figures and rates on every other English page match tax.js; year pages agree ---
+    for f in ["tests/page_figures.py"]:
+        results.append(run(os.path.basename(f), [py, f], env))
+        print(("PASS " if results[-1][1] else "FAIL ") + results[-1][0], flush=True)
+    # --- end page_figures block ---
 
     jobs = [("run.js", [node, "tests/run.js"])]
     for f in sorted(os.listdir(TESTS)):

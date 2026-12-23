@@ -9,6 +9,15 @@
     var e = { slug: a.getAttribute("data-s"), name: txt(a, "b"), blurb: txt(a, "span"), url: a.getAttribute("href") };
     a._k = (e.name + " " + e.blurb + " " + (a.getAttribute("data-k") || "")).toLowerCase();
     if (!by[e.slug]) by[e.slug] = e;
+    // "New" chip for a calculator added in the last 30 days: data-new is its last day, by India time (as [data-until]).
+    var nu = a.getAttribute("data-new"), b = a.querySelector("b");
+    if (nu && b && TB.daysLeft(nu) >= 0) {
+      var i = D.createElement("i");
+      i.className = "tn";
+      i.textContent = "New";
+      b.appendChild(D.createTextNode(" "));
+      b.appendChild(i);
+    }
   });
   var get = function (k, d) {
     try {
@@ -38,16 +47,18 @@
 
   var q = $("tq");
   if (!q) return;
-  var mine = ["tfavs", "trec"].filter(function (id) { return $(id) && !$(id).hidden; });
+  var mine = ["tfavs", "trec", "tnew"].filter(function (id) { return $(id) && !$(id).hidden; });
+  var cnt = $("tcount"), timer = 0;
+  var plural = function (n) { return n === 1 ? "calculator" : "calculators"; };
   var norm = function (s) {
     return s.toLowerCase().replace(/(\d)\s*-\s*([a-z])/g, "$1$2").replace(/\b(section|sec|u\/s)\b\.?/g, " ").replace(/[^a-z0-9₹ ]+/g, " ").replace(/\s+/g, " ").trim();
   };
   var loose = function (s) { return s.toLowerCase().replace(/[^a-z0-9₹]/g, ""); };
   var SYN = { kiraya: ["rent"], mediclaim: ["health insurance", "mediclaim"], bima: ["insurance"] };
   function filter() {
-    var words = norm(q.value).split(" ").filter(Boolean), any = false;
+    var words = norm(q.value).split(" ").filter(Boolean), any = false, seen = Object.create(null), total = 0;
     D.querySelectorAll(".tgrp").forEach(function (g) {
-      var n = 0;
+      var n = 0, all = 0;
       g.querySelectorAll(".tcards a").forEach(function (a) {
         var k = a._k || "", kl = a._kl || (a._kl = loose(k));
         // each word may be a little misspelt (a missing last letter or two on a long word), and punctuation is ignored
@@ -55,14 +66,36 @@
           return (SYN[w] || [w]).some(function (x) { return k.indexOf(x) >= 0 || kl.indexOf(x) >= 0 || (x.length >= 6 && k.indexOf(x.slice(0, -2)) >= 0); });
         });
         a.hidden = !hit;
-        if (hit) n++;
+        all++;
+        if (hit) { n++; if (!seen[a.getAttribute("data-s")]) { seen[a.getAttribute("data-s")] = 1; total++; } }
       });
       g.hidden = !n;
       if (n) any = true;
+      // the group's count: "3 of 14 calculators" while searching
+      var c = g.querySelector(".sec span[data-n]"), v = g.querySelector("h2 .vh");
+      var t = words.length && n !== all ? n + " of " + all + " " + plural(all) : all + " " + plural(all);
+      if (c) c.textContent = t;
+      if (v) v.textContent = "(" + t + ")";
     });
     $("tnone").hidden = any;
     mine.forEach(function (id) { $(id).hidden = !!words.length; });
+    // The number of calculators found, shown under the box and read out politely once typing pauses.
+    if (cnt) {
+      clearTimeout(timer);
+      var msg = !words.length ? "" : total ? total + " " + plural(total) + (total === 1 ? " matches" : " match") : "No calculators match";
+      timer = setTimeout(function () { cnt.textContent = msg; }, words.length ? 350 : 0);
+    }
   }
+  // "/" jumps to the search, unless you are typing in another box. The hint shows only where there is a keyboard.
+  D.addEventListener("keydown", function (ev) {
+    if (ev.key !== "/" || ev.ctrlKey || ev.metaKey || ev.altKey || ev.isComposing || ev.defaultPrevented) return;
+    var t = ev.target;
+    if (t && t.nodeType === 1 && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.closest("[contenteditable]"))) return;
+    ev.preventDefault();
+    q.focus();
+    q.select();
+  });
+  if ($("tkh") && window.matchMedia && matchMedia("(hover:hover) and (pointer:fine)").matches) $("tkh").hidden = false;
   q.addEventListener("input", filter);
   var start = new URLSearchParams(location.search).get("q");
   if (start) { q.value = start; filter(); }

@@ -43,7 +43,7 @@
     r.table = { head: ["Route", "On this date"], rows: [
       { cls: key === "belated" ? "hi" : "", cells: ["Belated return (not filed)", st(now <= B, bW)] },
       { cls: key === "revise" ? "hi" : "", cells: ["Revised return (filed)", st(now <= RV, rW)] },
-      { cls: key === "closed" || key === "update" ? "hi" : "", cells: ["Updated return", now > B ? "Open until " + d.updEnd : "From the day after " + bW] }] };
+      { cls: key === "closed" || key === "update" ? "hi" : "", cells: ["Updated return", now > B ? "Open until " + d.updEnd + (filed && now <= RV ? " (after a filed return, possibly only from the day after " + rW + ": check the portal)" : "") : "From the day after " + bW] }] };
     r.notes = ["Checked as on " + R.words(now) + ". E-verify any return within 30 days, or it counts as not filed. Information, not advice: for a year under assessment, ask a chartered accountant."];
     r.n = { route: key, daysLeft: !filed && now <= B ? days : -1, fee: r.hint === d.revFee ? 1 : 0 };
     r.share = "My 2025-26 return options: " + TB.T.strip(r.verdict);

@@ -836,6 +836,13 @@ html:root .seg button:focus-visible{outline:2px solid var(--accText);outline-off
 #soonl li.more{display:block}
 @media(max-width:600px){#soonl li{grid-template-columns:78px minmax(0,1fr);gap:2px 12px}#soonl div a,#soonl li.more a{min-height:44px}}
 /* ---- end home soon ---- */
+/* ---- round 60: amount in words under a rupee field (site.js TB.amtWords). Absolutely placed over the row's bottom
+   rule, so showing or hiding it never moves the page; the background cuts the rule behind the text. ---- */
+.fld{position:relative}
+.fwords{position:absolute;right:0;bottom:-8px;z-index:1;max-width:100%;padding:0 5px;background:var(--face);color:var(--muted);font-size:12px;line-height:15px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.fwords[hidden]{display:none}
+@media print{.fwords{display:none}}
+/* ---- end amount in words ---- */
 
 /* SKIN: calm. Contract: see _src/SKINS.md.
    Rules: every rule is scoped under :root[data-skin=calm] (or a descendant selector of it); light variables go in

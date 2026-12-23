@@ -180,5 +180,40 @@
   "date": "30 September 2027",
   "context": "30 September 2027 for a return due 31 October 2027.",
   "reason": "tax audit report date (one month before the 31 October audit-case return date), not the return due date"
+ },
+ {
+  "check": "date",
+  "deadline": "advance tax",
+  "date": "30 March 2026",
+  "context": "the ₹2 lakh cap covers these instalments (Gazette of India, 30 March 2",
+  "reason": "Gazette publication date of the Finance Act 2026, a citation, not a deadline"
+ },
+ {
+  "check": "date",
+  "deadline": "TDS return",
+  "date": "20 October",
+  "context": "It should have deducted ₹50,000 of TDS that day, but deducted it on 5 ",
+  "reason": "worked example on the TDS late interest calculator (dates of a sample payment), not a deadline"
+ },
+ {
+  "check": "date",
+  "deadline": "TDS return",
+  "date": "25 November",
+  "context": "It should have deducted ₹50,000 of TDS that day, but deducted it on 5 ",
+  "reason": "worked example on the TDS late interest calculator (dates of a sample payment), not a deadline"
+ },
+ {
+  "check": "passed",
+  "deadline": "advance tax",
+  "date": "30 March 2026",
+  "context": "the ₹2 lakh cap covers these instalments (Gazette of India, 30 March 2",
+  "reason": "Gazette publication date of the Finance Act 2026, a citation, not a deadline"
+ },
+ {
+  "check": "date",
+  "deadline": "late return",
+  "date": "31 March 2027",
+  "context": "From 2025-26 a revised return can be filed until 31 March after the ye",
+  "reason": "revised-return deadline for 2025-26 under section 263(5) as amended (12 months from the end of the tax year), named in the updated-return hedge; not the belated-return date"
  }
 ]

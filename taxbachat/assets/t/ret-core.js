@@ -4,9 +4,16 @@
 
    Rules used (checked on 2026-12-09):
    - Late fee: section 428(a) of the Income-tax Act, 2025 (234F of the 1961 Act): Rs 1,000 if total income is up to
-     Rs 5 lakh, Rs 5,000 otherwise. Revised returns after nine months from the end of the tax year: section 428(b),
-     same amounts (234I of the 1961 Act for tax year 2025-26).
+     Rs 5 lakh, Rs 5,000 otherwise. Only a person "required to furnish a return of income under section 263" pays it
+     (section 428(a) as substituted by the Finance Act, 2026, section 96), so with total income not above the basic
+     exemption (TB.tax.slabsFor, new regime) and no other reason to file ticked (v.must), the fee is nil. Revised
+     returns after nine months from the end of the tax year: section 428(b), same amounts for anyone (234I of the 1961 Act for tax year 2025-26).
    - Interest on unpaid tax: 1% a month or part of a month from the day after the due date (234A, now 423).
+   - Months: ONE counter for every page, TB.itax.months (itax-lib.js, which these pages load first). A month or part
+     of a month is counted from the start date: 31 August to 30 September is one month, 1 October starts the second.
+   - Amounts: interest under sections 423 and 424 (234A, 234B), here and in an updated return (section 267), is worked
+     on the amount rounded down to a multiple of Rs 100, rule 269(c) of the Income-tax Rules, 2026 (rule 119A of the
+     1962 Rules): R.down100, which is TB.itax.down100.
    - Interest on a refund: 0.5% a month or part of a month (244A, now 437), from 1 April after the tax year if the
      return is on time, from the date of filing if late. None if the refund is under 10% of the tax.
    - Updated return: section 263(6); extra tax of 25%, 50%, 60% or 70% of tax plus interest, section 267(5), plus
@@ -24,18 +31,12 @@
   };
   R.today = function () { return Date.parse(TB.todayIST() + "T00:00:00Z"); };
   R.words = function (ms) { var d = new Date(ms); return d.getUTCDate() + " " + MONTHS[d.getUTCMonth()] + " " + d.getUTCFullYear(); };
-  R.addMonths = function (ms, n) {
-    var d = new Date(ms), t = Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + n, 1);
-    var dim = new Date(Date.UTC(new Date(t).getUTCFullYear(), new Date(t).getUTCMonth() + 1, 0)).getUTCDate();
-    return t + (Math.min(d.getUTCDate(), dim) - 1) * DAY;
-  };
-  // Months, counting a part of a month as a whole one, from the first day (counted) to the last day (counted).
-  R.months = function (start, end) {
-    if (end < start) return 0;
-    var m = 0;
-    while (R.addMonths(start, m) <= end) m++;
-    return m;
-  };
+  // Months, counting a part of a month as a whole one, from the first day (counted) to the last day (counted). The
+  // one counter is TB.itax.months (itax-lib.js); this only turns the milliseconds into dates for it.
+  R.iso = function (ms) { return new Date(ms).toISOString().slice(0, 10); };
+  R.months = function (start, end) { return end < start ? 0 : TB.itax.months(R.iso(start), R.iso(end)); };
+  // The amount interest is worked on: rounded down to a multiple of Rs 100 (rule 269(c)), the same helper as TB.itax.
+  R.down100 = function (n) { return TB.itax.down100(n); };
   var round = Math.round;
   var money = T.money;
 
@@ -129,17 +130,24 @@
       if (paidOn < start) { rem = Math.max(0, unpaid - paid); m1 = 0; }
       else { m1 = Math.min(tot, R.months(start, paidOn)); rem = Math.max(0, unpaid - paid); }
     }
-    var d100 = function (n) { return n > 0 ? Math.floor(n / 100 + 1e-9) * 100 : 0; };
-    return { months: tot, interest: round(d100(unpaid) * 0.01 * m1 + d100(rem) * 0.01 * (tot - m1)) };
+    return { months: tot, interest: round(R.down100(unpaid) * 0.01 * m1 + R.down100(rem) * 0.01 * (tot - m1)) };
+  };
+  // No fee for a person who was not required to file (section 428(a): "required to furnish a return of income under
+  // section 263"): total income not above the basic exemption of the new regime and no other reason to file ticked.
+  // The other reasons (a loss to carry forward, a foreign asset, the money triggers) are on the must-I-file checker.
+  R.noFee = function (yr, inc, must) {
+    var ex = TB.tax.slabsFor("new", 30, true, yr)[0].to, none = !must && (inc || 0) <= ex;
+    return { none: none, ex: ex, why: "total income of " + money(inc || 0) + " is not above the basic exemption of " + money(ex) +
+      " and you ticked no other reason to file, so you were not required to file (section 428(a))" };
   };
   R.late = function (v) {
     var yr = v.yr === "2026-27" ? "2026-27" : "2025-26", kind = v.kind === "biz" || v.kind === "aud" ? v.kind : "sal";
     var D = R.dates(yr, kind), fd = R.pd(v.fdate) || R.today();
     if (!v._given.inc) return { empty: true, emptySub: "Enter your total income for " + yr + ". It decides whether the fee is ₹1,000 or ₹5,000." };
-    var fee = v.inc > 5e5 ? 5000 : 1000, paidOn = R.pd(v.payon);
+    var nf = R.noFee(yr, v.inc, v.must), fee = nf.none ? 0 : v.inc > 5e5 ? 5000 : 1000, paidOn = R.pd(v.payon);
     var kindName = kind === "sal" ? "salary, pension, interest or gains" : kind === "biz" ? "business income without audit" : "business income with audit";
-    var feeTxt = v.inc > 5e5 ? "₹5,000, because your income is above ₹5 lakh" : "₹1,000, because your income is ₹5 lakh or less";
-    var r = { n: { due: D.due, belated: D.belated } };
+    var feeTxt = nf.none ? "₹0, because " + nf.why : v.inc > 5e5 ? "₹5,000, because your income is above ₹5 lakh" : "₹1,000, because your income is ₹5 lakh or less";
+    var r = { n: { due: D.due, belated: D.belated, noFee: nf.none ? 1 : 0, exemption: nf.ex } };
 
     if (fd <= D.due) {
       r.verdict = "You are on time: <em>no late fee and no interest</em>";
@@ -163,8 +171,15 @@
       r.work = [["Return is after " + R.words(D.belated), "A belated return must be filed by the last date", ""]];
       return r;
     }
-    r.verdict = "Filing on " + R.words(fd) + " costs <em>" + money(total) + "</em> in late fee and interest";
-    r.sub = "Late fee " + money(fee) + (iA.interest ? " plus " + money(iA.interest) + " interest for " + iA.months + " month" + (iA.months > 1 ? "s" : "") + " on unpaid tax." : ". No interest, because no tax is unpaid.") +
+    r.verdict = nf.none && !total ? "Filing on " + R.words(fd) + ": <em>no late fee</em> if you were not required to file" :
+      "Filing on " + R.words(fd) + " costs <em>" + money(total) + "</em> in late fee and interest";
+    if (nf.none) r.hint = "<b>No fee only if nothing else made filing compulsory.</b> A loss you want to carry forward, an asset or account abroad, "
+      + "deposits, electricity bills, foreign travel or TDS above the reported limits make the return compulsory even below the exemption, and "
+      + "then the fee is ₹1,000. Tick “I had to file anyway” if one applies, and check with the " + R.link("must-i-file-itr-checker", "must I file checker")
+      + ". The exemption test is on income before deductions such as 80C and 80D.";
+    var intTxt = money(iA.interest) + " interest for " + iA.months + " month" + (iA.months > 1 ? "s" : "") + " on unpaid tax.";
+    r.sub = (nf.none ? "No late fee: your " + nf.why + "." + (iA.interest ? " Interest: " + intTxt : "") :
+      "Late fee " + money(fee) + (iA.interest ? " plus " + intTxt : ". No interest, because no tax is unpaid.")) +
       " You can file a belated return until " + R.words(D.belated) + ".";
     r.cmp = [{ label: "Filed by " + R.words(D.due), value: 0, rows: [["Late fee", 0], ["Interest", 0]], win: true },
       { label: "Filing on " + R.words(fd), value: total, rows: [["Late fee", fee], ["Interest", iA.interest]] },
@@ -183,7 +198,7 @@
       ["Months late", "From the day after " + R.words(D.due) + " to " + R.words(fd) + ", a part of a month counts as a month", iA.months + " months"],
       ["Tax unpaid at the due date", v.pay ? "After TDS and advance tax, less " + money(v.pay) + " paid on " + (paidOn ? R.words(paidOn) : "an unknown date, so not counted") : "After TDS and advance tax", v.unpaid],
       ["Interest", "1% × " + iA.months + " months on the unpaid tax", iA.interest], ["Total", "Late fee plus interest", total]];
-    if (fd - D.due > 0 && D.belated - fd < 30 * DAY) r.hint = "<b>The last date is close.</b> After " + R.words(D.belated) + " a belated return is not possible.";
+    if (fd - D.due > 0 && D.belated - fd < 30 * DAY) r.hint = "<b>The last date is close.</b> After " + R.words(D.belated) + " a belated return is not possible." + (r.hint ? " " + r.hint : "");
     r.share = "Filing my " + yr + " return on " + R.words(fd) + " costs " + money(total) + " in late fee and interest.";
     r.csv = [["Item", "Amount"], ["Late fee", fee], ["Interest", iA.interest], ["Total", total]];
     return r;
@@ -224,7 +239,9 @@
     }
     var pct = R.TIERS[tier - 1] + (v.notice ? 0.1 : 0);
     var m234a = R.months(Date.UTC(Y, 7, 1), fd), m234b = v.nob ? 0 : R.months(Date.UTC(Y, 3, 1), fd);
-    var interest = round(tax * 0.01 * (m234a + m234b)), extra = round(pct * (tax + interest)), total = tax + interest + extra;
+    // Interest on the extra tax rounded down to ₹100 (rule 269(c)), as on the interest and late-fee calculators.
+    var on = R.down100(tax), i234a = round(on * 0.01 * m234a), i234b = round(on * 0.01 * m234b);
+    var interest = i234a + i234b, extra = round(pct * (tax + interest)), total = tax + interest + extra;
     var pen50 = round(tax * 0.5), pen200 = round(tax * 2);
     var foundA = tax + interest + pen50, foundB = tax + interest + pen200;
     var next = tier < 4 ? ends[tier - 1] : null;
@@ -237,12 +254,14 @@
       { label: "If the department finds it: misreporting, 200%", value: foundB, rows: [["Tax", tax], ["Interest, at least", interest], ["Penalty, 200% of tax", pen200]] }];
     r.rows = [["Extra tax on the income left out", tax], ["Interest, sections 234A and 234B (estimate)", interest], ["Extra tax of " + T.pct(pct) + " on tax plus interest", extra], ["Total to pay before you file", total]];
     r.work = [["Extra tax", how, tax],
-      ["Interest, 234A", "1% × " + m234a + " months from 1 August " + Y + " (day after the original due date) to " + R.words(fd), round(tax * 0.01 * m234a)],
-      ["Interest, 234B", v.nob ? "Left out: you said advance tax or TDS covered most of the tax" : "1% × " + m234b + " months from 1 April " + Y + " to " + R.words(fd), round(tax * 0.01 * m234b)],
+      ["Interest, 234A", "1% × " + m234a + " months from 1 August " + Y + " (day after the original due date) to " + R.words(fd) + " on " + money(on) + " (the tax rounded down to ₹100)", i234a],
+      ["Interest, 234B", v.nob ? "Left out: you said advance tax or TDS covered most of the tax" : "1% × " + m234b + " months from 1 April " + Y + " to " + R.words(fd) + " on " + money(on), i234b],
       ["Tax plus interest", "", tax + interest],
       ["Extra tax at " + T.pct(pct), "Filed in the " + ["first", "second", "third", "fourth"][tier - 1] + " year after the financial year that follows the tax year" + (v.notice ? ", plus 10% because it replies to a section 280 notice" : ""), extra],
       ["Total payable with the return", "", total]];
-    r.notes = ["Interest is an estimate. The portal works out sections 234A, 234B and 234C itself when you prepare the return, and the challan must match it. Section 234C is not counted here.",
+    if (y0 >= 2025 && fd <= Date.UTC(Y + 1, 2, 31)) r.hint = "<b>If you filed a return for " + yr + ", revise it instead.</b> A revised return is open until " + R.words(Date.UTC(Y + 1, 2, 31)) +
+      " with no extra tax. The 25% band starts “after the expiry of the time available” for belated and revised returns (section 267(5)(a); 140B(3) of the 1961 Act), so for a filed return the updated return may not open before then: check the portal. See the " + R.link("revised-return-checker", "revised return checker") + ".";
+    r.notes = ["Interest is an estimate, on the extra tax rounded down to ₹100 (rule 269(c) of the Income-tax Rules, 2026). The portal works out sections 234A, 234B and 234C itself when you prepare the return, and the challan must match it. Section 234C is not counted here.",
       "The penalty boxes assume the same tax and interest. If the department finds the income later, interest keeps running until it is paid, so those totals would be higher."];
     r.share = "An updated return for " + yr + " would cost about " + money(total) + ", against " + money(foundA) + " or more if the department finds the income.";
     r.csv = [["Item", "Amount"], ["Extra tax", tax], ["Interest", interest], ["Extra tax at " + T.pct(pct), extra], ["Total", total]];
@@ -262,6 +281,11 @@
     var afterNine = now > nine;
     var updOpen = now > belated && now <= updEnd;
     var updNoteEarly = now <= belated;
+    // Section 267(5)(a) (140B(3) of the 1961 Act) starts the 25% band "after the expiry of the time available under
+    // section 263(4) or (5)". From 2025-26 the revised window (263(5)) ends three months after the belated one, so for a
+    // return that was filed the updated return may open only after the revised window: not settled, VERIFY.md row 51.
+    var updAfterRev = y0 >= 2025 && st !== "none" && now > belated && now <= revised;
+    var updRevTxt = "if you filed a return, it may open only after the revised window closes on " + R.words(revised) + ": check the portal";
     var routes = [], steps = [], head, sub, key;
     var feeTxt = afterNine ? "₹1,000 if income is ₹5 lakh or less, otherwise ₹5,000" : "None until " + R.words(nine) + "; ₹1,000 or ₹5,000 after";
     function state(open, when) { return open ? "<b class=\"ok\">Open</b> until " + when : "<span class=\"bad\">Closed</span> since " + when; }
@@ -273,7 +297,8 @@
       { id: "belated", cells: ["Belated return", "A year with no return filed", "Anything once the date has passed",
         belatedOpen ? state(true, R.words(belated)) : state(false, R.words(belated)), "₹1,000 or ₹5,000 fee, interest 1% a month"] },
       { id: "update", cells: ["Updated return (ITR-U)", "Income left out; any error that raises your tax", "A lower tax, a bigger refund or a loss; a year under assessment, search or survey",
-        updOpen ? state(true, R.words(updEnd)) : (updNoteEarly ? "Not yet: starts after " + R.words(belated) : state(false, R.words(updEnd))), "25% to 70% extra tax on tax plus interest"] },
+        updOpen ? (updAfterRev ? "<b class=\"ok\">Open</b> for a year with no return (" + updRevTxt + ") until " + R.words(updEnd) : state(true, R.words(updEnd))) :
+          (updNoteEarly ? "Not yet: starts after " + R.words(belated) + (y0 >= 2025 && st !== "none" ? " (" + updRevTxt + ")" : "") : state(false, R.words(updEnd))), "25% to 70% extra tax on tax plus interest"] },
       { id: "rectify", cells: ["Rectification of an intimation (section 154, now 287)", "A mistake in the department’s processing: a TDS credit missed, a deduction you claimed left out",
         "New claims you didn’t make in the return; income you left out", "On the e-filing portal after you get the intimation; limits are in the Act (check)", "Free"] },
       { id: "reply", cells: ["Reply to a notice or intimation", "Differences the department points out", "A different return: it is a reply, not a new return (except an updated return when a section 280 notice allows it)",
@@ -343,6 +368,7 @@
       n: { route: key, reviseOpen: reviseOpen ? 1 : 0, belatedOpen: belatedOpen ? 1 : 0, updOpen: updOpen ? 1 : 0, revised: revised, belated: belated, updEnd: updEnd, afterNine: afterNine ? 1 : 0 } };
     r.notes = ["Dates for tax year 2025-26 follow the Finance Act, 2026 (revised returns until 31 March 2027); tax year 2026-27 returns follow the Income-tax Act, 2025, section 263 (revised returns within twelve months of the year end). Not for a return where an assessment is under way: speak to a chartered accountant.",
       "Before any of this, check that the return was e-verified: an unverified return is treated as not filed."];
+    if (y0 >= 2025 && st !== "none" && now <= revised) r.notes.push("An updated return’s first band (25%) starts “after the expiry of the time available” for a belated or revised return (section 267(5)(a) of the Act; section 140B(3) of the 1961 Act for 2025-26). For a return you filed, the revised window now runs to " + R.words(revised) + ", so whether an updated return can be filed before then is not settled here. Until then, revise: it costs no extra tax.");
     if (y0 === 2026) r.hint = "Tax year 2026-27 ends on 31 March 2027, so a return for it cannot be filed until 1 April 2027. These are the dates that will apply.";
     r.share = "Which fix for my " + yrName + " return? " + T.strip(head);
     return r;

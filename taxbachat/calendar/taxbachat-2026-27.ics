@@ -79,9 +79,9 @@ DTEND;VALUE=DATE:20270101
 SUMMARY:TaxBachat: Last day for a late return for 2025-26
 DESCRIPTION:If you have not filed the return for income earned in 2025-26\,
   this is the last day. The fee is ₹1\,000 if your income is up to ₹5 l
- akh and ₹5\,000 otherwise\, plus interest on any tax due\, and most loss
- es cannot be carried forward. Details: https://manishpolidas.github.io/tax
- bachat/calendar/
+ akh and ₹5\,000 otherwise (none if you were not required to file)\, plus
+  interest on any tax due\, and most losses cannot be carried forward. Deta
+ ils: https://manishpolidas.github.io/taxbachat/calendar/
 URL:https://manishpolidas.github.io/taxbachat/calendar/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -1467,8 +1467,8 @@ DTEND;VALUE=DATE:20280101
 SUMMARY:TaxBachat: Last day for a late return for 2026-27
 DESCRIPTION:A late return under the new Act is allowed within nine months o
  f the end of the tax year. The fee is ₹1\,000 if income is up to ₹5 la
- kh and ₹5\,000 otherwise. Details: https://manishpolidas.github.io/taxba
- chat/calendar/
+ kh and ₹5\,000 otherwise\, and none if you were not required to file. De
+ tails: https://manishpolidas.github.io/taxbachat/calendar/
 URL:https://manishpolidas.github.io/taxbachat/calendar/
 TRANSP:TRANSPARENT
 BEGIN:VALARM

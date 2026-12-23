@@ -523,10 +523,11 @@ DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261121
 DTEND;VALUE=DATE:20261122
 SUMMARY:TaxBachat: Return for 2025-26 for audit cases (extended)
-DESCRIPTION:CBDT moved the date from 31 October to 21 November 2026. Intere
- st for paying tax late still runs from the original date. Set by law or no
- tice. Details: https://manishpolidas.github.io/taxbachat/tips/#d20261121-2
- 8
+DESCRIPTION:CBDT moved the date from 31 October to 21 November 2026. The ci
+ rcular makes no exception for interest on tax paid late (section 234A)\, s
+ o as we read it that interest also counts from the new date. Set by law or
+  notice. Details: https://manishpolidas.github.io/taxbachat/tips/#d2026112
+ 1-28
 URL:https://manishpolidas.github.io/taxbachat/tips/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -604,10 +605,10 @@ DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:TaxBachat: Last day for a late return for 2025-26
 DESCRIPTION:If you have not filed\, this is the last day. The fee is ₹1\,
- 000 if income is up to ₹5 lakh and ₹5\,000 otherwise\, plus interest o
- n any tax due\, and most losses cannot be carried forward. Set by law or n
- otice. Details: https://manishpolidas.github.io/taxbachat/tips/#d20261231-
- 32
+ 000 if income is up to ₹5 lakh and ₹5\,000 otherwise (none if you were
+  not required to file)\, plus interest on any tax due\, and most losses ca
+ nnot be carried forward. Set by law or notice. Details: https://manishpoli
+ das.github.io/taxbachat/tips/#d20261231-32
 URL:https://manishpolidas.github.io/taxbachat/tips/
 TRANSP:TRANSPARENT
 BEGIN:VALARM

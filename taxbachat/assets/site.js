@@ -847,6 +847,92 @@
     skip.parentNode.insertBefore(a, skip.nextSibling);
   }
 
+  // ==== Amount in words (round 60): a small readout under every rupee field on a calculator ("₹15 lakh") ====
+  // Style: the largest Indian unit that fits (thousand, lakh, crore) with up to 2 decimals, as T.lakh writes
+  // amounts: 1,25,000 is "₹1.25 lakh", 2,30,00,000 is "₹2.3 crore". When 2 decimals don't hold the amount exactly it
+  // is rounded and starts "about" (12,34,56,789 is "about ₹12.35 crore"; 99,999 is "about ₹1 lakh"). Under 1,000 it
+  // is the amount itself. Blank, zero and anything not understood show nothing. A loss shows a minus (−₹2 lakh).
+  // Hindi pages: static/hi.js puts the words into Hindi (हज़ार, लाख, करोड़) from the round 60 block in tools/_hi_ui.py.
+  // Which fields: the existing rupee-field marker, an amount field from build.py fld() (.fld input, kind num: no
+  // data-dec, no data-kind; not an age, which gets inputmode="numeric"), less fields whose label asks for a count
+  // (days, months, years, children, members, shares, a percentage, an age). data-nowords on an input opts it out.
+  // Screen readers: the readout is the input's aria-describedby, read with the field; it is not a live region (the
+  // result panel already is one, and a second voice on every key would only repeat the typing). Placed with
+  // position:absolute over the row's bottom rule, so showing or hiding it never moves anything (site.css .fwords).
+  var AW_UNITS = [[1e7, "crore"], [1e5, "lakh"], [1e3, "thousand"]];
+  var awNF = null;
+  function awFmt(x) {
+    if (awNF === null) { try { awNF = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 2 }); } catch (e) { awNF = false; } }
+    return awNF ? awNF.format(x) : String(Math.round(x * 100) / 100);
+  }
+  TB.amtWords = function (n) {
+    n = +n;
+    if (!isFinite(n) || n === 0) return "";
+    var a = Math.abs(n), s = n < 0 ? "−" : "", r = Math.round(a * 100) / 100, u = 1, name = "", i;
+    for (i = 0; i < AW_UNITS.length; i++) {
+      if (a >= AW_UNITS[i][0]) {
+        u = AW_UNITS[i][0]; name = AW_UNITS[i][1]; r = Math.round(a / u * 100) / 100;
+        // 99,999 rounds to "100 thousand": say it in the next unit up instead.
+        if (r >= 100 && i > 0) { u = AW_UNITS[i - 1][0]; name = AW_UNITS[i - 1][1]; r = Math.round(a / u * 100) / 100; }
+        break;
+      }
+    }
+    if (r === 0) return "";
+    var exact = Math.abs(r - a / u) < 1e-9;
+    return (exact ? "" : "about ") + s + "₹" + awFmt(r) + (name ? " " + name : "");
+  };
+  // Count labels start with what is counted ("Days in India", "Children living in a hostel", "Tenure, months") or ask
+  // for an age; rupee labels such as "Rent a month" or "Children’s tuition fees" don't match.
+  var AW_SKIP = new RegExp("^(days|children(?![’'])|kids|members|people|number of|shares (sold|vested|withheld|you exercised)|" +
+    "which vest|disability percentage|months|years|tenure|new tenure|lock-in left|month you|current month|(or )?close the loan after|" +
+    "paid after|from year|compare over|plan until|salary months|job switch: months|kilometres|meals|emis paid so far|employers in the year)\\b|\\bage\\b|" +
+    ", (months|years|days)$|उम्र|प्रतिशत|संख्या|^दिन", "i");
+  function awLabel(el) {
+    var l = el.id && document.querySelector('label[for="' + el.id + '"]'), t = "";
+    if (!l) return "";
+    for (var c = l.firstChild; c; c = c.nextSibling) if (c.nodeType === 3 || (c.nodeType === 1 && c.tagName !== "SMALL")) t += c.textContent;
+    return t.replace(/\s+/g, " ").trim();
+  }
+  function awIs(el) {
+    if (!el || el.tagName !== "INPUT" || el.type !== "text" || !el.parentNode || !el.parentNode.classList || !el.parentNode.classList.contains("fld")) return false;
+    if (el.hasAttribute("data-dec") || el.hasAttribute("data-kind") || el.hasAttribute("data-nowords") || el.getAttribute("inputmode") === "numeric") return false;
+    if (el.getAttribute("inputmode") !== "decimal" && !el.hasAttribute("data-neg")) return false;
+    if (el._aw != null) return el._aw;
+    return (el._aw = !AW_SKIP.test(awLabel(el)));
+  }
+  function awSlot(el) {
+    var id = (el.id || "f") + "-w", w = document.getElementById(id);
+    if (w) return w;
+    w = document.createElement("span");
+    w.className = "fwords"; w.id = id; w.hidden = true;
+    el.parentNode.appendChild(w);
+    var d = (el.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+    if (d.indexOf(id) < 0) { d.push(id); el.setAttribute("aria-describedby", d.join(" ")); }
+    return w;
+  }
+  // Show or hide one field's readout from its value (also called by tools.js T.read, so values a script fills in follow).
+  TB.awPaint = function (el) {
+    if (!awIs(el)) return;
+    var w = awSlot(el), info = {}, t = "";
+    if (TB.tax && TB.tax.parse) {
+      var x = TB.tax.parse(el.value, { neg: el.hasAttribute("data-neg"), info: info });
+      if (!info.bad && !info.capped) t = TB.amtWords(x);
+    }
+    if (w.textContent !== t) w.textContent = t;
+    w.hidden = !t;
+  };
+  function awAll() {
+    var a = document.querySelectorAll(".fld > input[type=text]");
+    for (var i = 0; i < a.length; i++) TB.awPaint(a[i]);
+  }
+  function amtWords() {
+    if (!document.querySelector(".fld > input[type=text]")) return;
+    ["input", "change", "focusin"].forEach(function (ev) { document.addEventListener(ev, function (e) { TB.awPaint(e.target); }); });
+    awAll();
+    window.addEventListener("load", awAll);   // values a page script filled in from a saved visit or a shared link
+  }
+  // ==== end amount in words ====
+
   TB.showMine();
   privacy();
   paintTheme();
@@ -858,6 +944,7 @@
   countdowns();
   paintSave();
   a11yCalc();
+  amtWords();   // round 60: amount in words
 })();
 // A tool page whose script never started: say so once everything has loaded (tools.js removes the note when it starts).
 window.addEventListener("load", function () { var n = document.getElementById("tnoload"); if (n) n.className += " on"; });

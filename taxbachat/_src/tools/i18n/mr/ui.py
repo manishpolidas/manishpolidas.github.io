@@ -711,3 +711,42 @@ E.update({
     "Your co-owner’s share: interest": "सह-मालकाचा वाटा: व्याज", "Your co-owner’s share: principal": "सह-मालकाचा वाटा: मुद्दल",
     "See result": "निकाल पाहा", "Result": "निकाल", "Skip to calculator": "थेट कॅल्क्युलेटरकडे जा", "Your inputs": "तुम्ही भरलेले आकडे",
 })
+
+
+# ==== A4: words the shared scripts write in every language (RUNTIME_KEYS in tools/i18n/site.py) ====
+E.update({
+    "(file now)": "(आता रिटर्न भरा)",
+    "Printed on {day}": "छपाईची तारीख: {day}",
+    "Information, not advice. Not an official computation or form.": "ही माहिती आहे, सल्ला नाही. ही अधिकृत गणना किंवा फॉर्म नाही.",
+    "Made with TaxBachat on {day}.": "TaxBachat वर {day} रोजी तयार केले.",
+    "Made with TaxBachat on {day}; figures for tax year {year}.": "TaxBachat वर {day} रोजी तयार केले; आकडे कर वर्ष {year} चे आहेत.",
+})
+
+# ==== the offline page, offline/mr/ (build.py writes tools/offline.py's English page through this table) ====
+E.update({
+    "Works offline and installable | TaxBachat": "ऑफलाइन वापर आणि ॲप म्हणून इन्स्टॉल | TaxBachat",
+    "TaxBachat keeps the pages you open on your own device, so they open without a network. How it works, and how to install it or clear it.":
+        "तुम्ही उघडलेली पाने TaxBachat तुमच्याच डिव्हाइसवर ठेवते, म्हणजे नेटवर्कशिवायही ती उघडतात. हे कसे चालते, आणि ॲप म्हणून कसे इन्स्टॉल करायचे किंवा जतन केलेली प्रत कशी काढायची.",
+    "Working offline": "ऑफलाइन",
+    "You are offline, or this page has not been opened here before": "तुम्ही ऑफलाइन आहात, किंवा हे पान इथे याआधी उघडलेले नाही",
+    "TaxBachat keeps the pages you have already opened on this device, so they still open when the network is gone. This one has not been opened here yet, so there is no copy to show. Connect and open it once, and it will be there next time.":
+        "तुम्ही आधी उघडलेल्या पानांची प्रत TaxBachat याच डिव्हाइसवर ठेवते, म्हणजे नेटवर्क नसतानाही ती उघडतात. हे पान इथे अजून उघडलेले नाही, म्हणून दाखवण्यासाठी कोणतीही प्रत नाही. नेटवर्कशी जोडून ते एकदा उघडा; पुढच्या वेळी ते मिळेल.",
+    "Go to the home page": "मुख्य पानावर जा",
+    "How offline use works": "ऑफलाइन वापर कसा चालतो",
+    "The first time you open a page, your browser keeps a copy of it, and of the scripts and styles it needs, on this device only.":
+        "एखादे पान पहिल्यांदा उघडल्यावर तुमचा ब्राउझर त्याची, आणि त्याला लागणाऱ्या स्क्रिप्ट व शैलींची, प्रत फक्त याच डिव्हाइसवर ठेवतो.",
+    "With a network, you always get the latest page. Without one, you get the saved copy, and the page says “Available offline”.":
+        "नेटवर्क असेल तर नेहमी सर्वात नवीन पान मिळते. नसेल तर जतन केलेली प्रत मिळते, आणि पानावर “ऑफलाइन उपलब्ध” असे लिहिलेले दिसते.",
+    "The calculators work the same offline: they run in your browser, and what you type is never sent anywhere.":
+        "कॅल्क्युलेटर ऑफलाइनही तसेच चालतात: ते तुमच्या ब्राउझरमध्ये चालतात, आणि तुम्ही लिहिलेले कुठेही पाठवले जात नाही.",
+    "The PDF reader and the photo reader (OCR) are large. They are saved only after you have used them once.":
+        "PDF वाचक आणि फोटो वाचक (OCR) मोठे आहेत. तुम्ही ते एकदा वापरल्यानंतरच ते जतन होतात.",
+    "Figures and dates on a saved page are as they were when you last opened it. Check the home page when you are back online.":
+        "जतन केलेल्या पानावरील आकडे आणि तारखा तुम्ही ते शेवटचे उघडले तेव्हाचे आहेत. नेटवर्क परत आल्यावर मुख्य पान तपासा.",
+    "Install it like an app": "ॲपसारखे इन्स्टॉल करा",
+    "On a phone or computer where your browser allows it, an “Install app” button appears at the bottom of the page. It adds a TaxBachat icon to your home screen or desktop. It is the same site, opened in its own window, and it is not an official app of any government body.":
+        "ज्या फोन किंवा कॉम्प्युटरवर तुमचा ब्राउझर परवानगी देतो, तिथे पानाच्या तळाशी “ॲप इन्स्टॉल करा” बटण दिसते. ते तुमच्या होम स्क्रीनवर किंवा डेस्कटॉपवर TaxBachat चा आयकॉन जोडते. ही तीच साइट आहे, स्वतःच्या विंडोत उघडलेली, आणि हे कोणत्याही सरकारी संस्थेचे अधिकृत ॲप नाही.",
+    "Remove the saved copy": "जतन केलेली प्रत काढून टाका",
+    "Clear this site’s data in your browser.": "तुमच्या ब्राउझरमध्ये या साइटचा डेटा साफ करा.",
+    "explains what is kept and how to clear it. Information, not advice.": "मध्ये काय ठेवले जाते आणि ते कसे साफ करायचे हे सांगितले आहे. ही माहिती आहे, सल्ला नाही.",
+})

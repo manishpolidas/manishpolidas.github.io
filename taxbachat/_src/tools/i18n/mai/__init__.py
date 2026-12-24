@@ -1,4 +1,4 @@
-"""Maithili (mai): nineteen calculator pages at mai/<slug>/, and the table static/i18n.js applies in the browser
+"""Maithili (mai): twenty calculator pages at mai/<slug>/, and the table static/i18n.js applies in the browser
 (assets/i18n/mai.js).
 
 Layout: words.py (W, fragments), ui.py (E, whole texts shared by the pages), runtime.py (P, patterns shared by the
@@ -39,6 +39,8 @@ P_ORDER = ["swp-tax-calculator", "tds-late-interest-fee-calculator", "business-s
            "gratuity-calculator", "ppf-ssy-keep-alive-checker",
            "tds-rest-of-year-calculator", "tax-year-converter"]
 
+SLUGS.append("property-purchase-tds-calculator")
+P_ORDER.insert(0, "property-purchase-tds-calculator")
 CALC = {s: load(s) for s in SLUGS}
 assert set(P_ORDER) <= set(SLUGS) and not [s for s in SLUGS if s not in P_ORDER and CALC[s].P]
 PAGES = {s: CALC[s].PAGE for s in SLUGS}

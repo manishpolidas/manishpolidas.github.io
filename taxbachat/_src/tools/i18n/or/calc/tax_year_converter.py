@@ -57,8 +57,10 @@ E = {
 
 P = [
     # tax-year-converter
+    # "Copy result" / WhatsApp: a whole "label: value" line of the result table (TB.msg tries the line first)
+    (r"^(Date or year|Year|Assessment year|Financial year \(previous year\)|Law): (.+)$", "$1: $2"),
     (r"^Financial year (\d{4}-\d{2})$", "ଆର୍ଥିକ ବର୍ଷ $1"),
-    (r"^Earned on " + D + r"$", "ଆୟର ତାରିଖ: $1"),
+    (r"^Earned on " + D + r"$", "$1 ରେ ଆୟ ହେଲା"),
     (r"^Tax year (\d{4}-\d{2}): <em>not added yet</em>$", "ଟିକସ ବର୍ଷ $1: <em>ଏପର୍ଯ୍ୟନ୍ତ ଯୋଡ଼ାଯାଇନାହିଁ</em>"),
     (r"^This site covers income up to tax year (\d{4}-\d{2}) \(to " + D + r"\)\. Rates and dates for (\d{4}-\d{2}) will be added once they are announced\.$",
      "ଏହି ସାଇଟ୍ ଟିକସ ବର୍ଷ $1 ($2 ପର୍ଯ୍ୟନ୍ତ) ପର୍ଯ୍ୟନ୍ତ ଆୟ କହେ। $3 ର ହାର ଓ ତାରିଖ ଘୋଷଣା ହେଲେ ଯୋଡ଼ାଯିବ।"),

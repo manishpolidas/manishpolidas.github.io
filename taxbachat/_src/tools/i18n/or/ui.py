@@ -711,3 +711,16 @@ E.update({
     "Your inputs": "ଆପଣ ଲେଖିଥିବା ଅଙ୍କ",
 })
 # ==== end ====
+
+
+# ==== A4: words the shared scripts write in every language (site.js, tools.js, rbar.js; add-only block) ====
+# The English keys are the same for every language: tools/i18n/README.md "Runtime" lists them (RUNTIME_KEYS in
+# tools/i18n/site.py), and tests/i18n_coverage.py checks each built language has them.
+E.update({
+    "(file now)": "(ଏବେ ରିଟର୍ନ ଦାଖଲ କରନ୍ତୁ)",
+    "Printed on {day}": "ପ୍ରିଣ୍ଟ ତାରିଖ: {day}",
+    "Information, not advice. Not an official computation or form.": "ଏହା ସୂଚନା, ପରାମର୍ଶ ନୁହେଁ। ଏହା ସରକାରୀ ହିସାବ ବା ଫର୍ମ ନୁହେଁ।",
+    "Made with TaxBachat on {day}.": "TaxBachat ରେ {day} ରେ ତିଆରି।",
+    "Made with TaxBachat on {day}; figures for tax year {year}.": "TaxBachat ରେ {day} ରେ ତିଆରି; ଅଙ୍କଗୁଡ଼ିକ ଟିକସ ବର୍ଷ {year} ର।",
+})
+# ==== end A4 ====

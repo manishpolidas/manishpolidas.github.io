@@ -1,0 +1,41 @@
+"""Hindi: break page esop-tax-deferral-at-startups/ (sections 192(1C) and 191(2), now 392(3) and 289(3)). Shared words and
+the title: agricultural_extension_project.py."""
+from tools.i18n.hi.breaks.agricultural_extension_project import pairs
+
+E, P = pairs([
+    ("At an eligible startup, ESOP tax isn’t paid at exercise but within 14 days of the earliest of: five years after that tax year, selling the shares, or leaving.",
+     "योग्य स्टार्टअप में ESOP का कर exercise के समय नहीं, बल्कि इनमें से जो सबसे पहले हो उसके 14 दिन के भीतर देना होता है: उस कर वर्ष के पाँच साल बाद, शेयर बेचना, या नौकरी छोड़ना।"),
+    ("At an eligible startup, tax on ESOPs isn’t paid at exercise but within 14 days of the earliest of: five years after the end of the tax year you got the shares, selling them, or leaving the company.",
+     "योग्य स्टार्टअप में ESOP पर कर exercise के समय नहीं, बल्कि इनमें से जो सबसे पहले हो उसके 14 दिन के भीतर देना होता है: जिस कर वर्ष में शेयर मिले उसके ख़त्म होने के पाँच साल बाद, उन्हें बेचना, या कंपनी छोड़ना।"),
+    ("Work out your ESOP tax", "अपना ESOP कर निकालें"),
+    ("Sections 192(1C) and 191(2)", "धाराएँ 192(1C) और 191(2)"), ("Sections 392(3) and 289(3)", "धाराएँ 392(3) और 289(3)"),
+    ("192(1C) and 191(2)", "192(1C) और 191(2)"), ("392(3) and 289(3)", "392(3) और 289(3)"),
+    ("Check your employer qualifies", "जाँचें कि आपकी कंपनी योग्य है"),
+    ("The company must be an eligible startup holding the Inter-Ministerial Board certificate under section 140 (the old 80-IAC).",
+     "कंपनी ऐसा योग्य स्टार्टअप होनी चाहिए जिसके पास धारा 140 (पुरानी 80-IAC) के तहत अंतर-मंत्रालयी बोर्ड का प्रमाणपत्र हो।"),
+    ("Exercise without paying the tax now", "अभी कर दिए बिना exercise करें"),
+    ("The value over your exercise price is still salary for that year, but no TDS is cut on it then.",
+     "आपकी exercise क़ीमत से ऊपर का मूल्य उस साल का वेतन ही है, पर तब उस पर TDS नहीं कटता।"),
+    ("Track the three triggers", "तीनों मौक़ों पर नज़र रखें"),
+    ("Tax falls due within 14 days of the earliest of: 60 months after the end of the tax year you got the shares, your sale of them, or leaving the company. Ask payroll for your exact date.",
+     "कर इनमें से जो सबसे पहले हो उसके 14 दिन के भीतर देना होता है: जिस कर वर्ष में शेयर मिले उसके ख़त्म होने के 60 महीने बाद, आपका उन्हें बेचना, या कंपनी छोड़ना। अपनी सटीक तारीख़ पेरोल से पूछें।"),
+    ("Keep cash for the bill", "कर के लिए पैसा रखें"),
+    ("Plan for the tax when a trigger arrives, even if you can’t sell the shares yet.", "कोई मौक़ा आने पर कर की तैयारी रखें, भले ही आप अभी शेयर न बेच सकें।"),
+    ("IT employee tax planner", "IT कर्मचारी कर योजनाकार"),
+    ("Asking HR or payroll?", "HR या पेरोल से पूछ रहे हैं?"),
+    ("Three questions to ask before the year ends:", "साल ख़त्म होने से पहले पूछने के तीन सवाल:"),
+    ("Is it in our salary structure, and can I opt in?", "क्या यह हमारे वेतन ढाँचे में है, और क्या मैं इसे चुन सकता हूँ?"),
+    ("Some perks need the company to offer them first.", "कुछ सुविधाएँ तभी मिलती हैं जब कंपनी पहले उन्हें दे।"),
+    ("When is the proof window, and what proof do you need?", "सबूत देने का समय कब है, और कौन-सा सबूत चाहिए?"),
+    ("Usually January to March; miss it and you claim it in your return instead.", "आम तौर पर जनवरी से मार्च; चूक गए तो इसके बजाय रिटर्न में दावा करें।"),
+    ("Will it show on my Form 130?", "क्या यह मेरे फ़ॉर्म 130 में दिखेगा?"),
+    ("That is the old Form 16; your return should match it.", "यह पुराना फ़ॉर्म 16 है; आपका रिटर्न इससे मेल खाना चाहिए।"),
+    ("Your ESOP grant and exercise papers", "आपके ESOP ग्रांट और exercise के काग़ज़"),
+    ("Confirmation of the company’s Inter-Ministerial Board certificate", "कंपनी के अंतर-मंत्रालयी बोर्ड प्रमाणपत्र की पुष्टि"),
+    ("The income still belongs to the year of exercise; only the payment waits.", "आय फिर भी exercise वाले साल की ही है; सिर्फ़ भुगतान रुकता है।"),
+    ("Leaving the job starts the 14-day clock even if the shares can’t be sold.", "नौकरी छोड़ते ही 14 दिन की घड़ी शुरू हो जाती है, भले ही शेयर बेचे न जा सकें।"),
+    ("Income-tax Act, 2025, as amended by the Finance Act, 2026: sections 289(3) and 392(3) (Income Tax Department)",
+     "आयकर अधिनियम, 2025, वित्त अधिनियम, 2026 से संशोधित: धाराएँ 289(3) और 392(3) (आयकर विभाग)"),
+    ("Your employer, through payroll; you ask HR or declare it.", "आपका नियोक्ता, पेरोल के ज़रिए; आप HR से पूछें या घोषणा करें।"),
+])
+W = {}

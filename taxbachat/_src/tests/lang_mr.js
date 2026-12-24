@@ -104,7 +104,7 @@ const MENU_EN = ["Tax breaks", "Tax calendar", "Ask a question", "Tax myths", "T
     if (!fs.existsSync(f)) continue;
     const h = fs.readFileSync(f, "utf8");
     if (h.length > 100 * 1024) bad.push(d + ": " + h.length + " bytes (over 100 KB)");
-    if (!new RegExp('<script src="[^"]*assets/i18n/' + L + '\\.js\\?v=[0-9a-f]+" defer></script><script src="[^"]*assets/i18n\\.js\\?v=[0-9a-f]+" defer>').test(h)) bad.push(d + ": does not load assets/i18n/" + L + ".js then assets/i18n.js");
+    if (!new RegExp('<script src="[^"]*assets/i18n/' + L + '\\.js\\?v=[0-9a-f]+" defer></script>(?:<script src="[^"]*assets/i18n/' + L + '/[a-z0-9-]+\\.js\\?v=[0-9a-f]+" defer></script>)?<script src="[^"]*assets/i18n\\.js\\?v=[0-9a-f]+" defer>').test(h)) bad.push(d + ": does not load assets/i18n/" + L + ".js then assets/i18n.js");
     if (/fonts\.googleapis|fonts\.gstatic|@font-face/.test(h)) bad.push(d + ": web font");
     const text = new Set(h.replace(/<(script|style|noscript)\b[\s\S]*?<\/\1>/g, "").split(/<[^>]*>/).map((t) => t.trim()));
     const left = MENU_EN.filter((t) => text.has(t));

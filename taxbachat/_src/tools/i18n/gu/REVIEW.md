@@ -1,0 +1,68 @@
+# Gujarati: native-speaker review checklist
+
+STATUS in `__init__.py` is `"draft"`: the Gujarati was written with machine help (from the English, with the Hindi
+package as the model) and has not been read by a Gujarati-speaking reviewer. Set it to `"reviewed"` (with the date and
+reviewer below) only once every box is ticked.
+
+## What to read
+
+- [ ] `ui.py` (E): labels, buttons, hints and the result sentences of the first six calculators, the site menu and
+      footer. The "A4" block covers what the shared scripts write (print summary, result bar, "(file now)").
+- [ ] The last block of `runtime.py` ("Gujarati only"): the WhatsApp share sentences and "Copy result" lines.
+      `__init__.py` also adds a tag-less copy of every entry with `<em>`, for the copied text.
+- [ ] `runtime.py` (P): the templates (the Gujarati side) of each pattern. `$1`, `$2`.. are numbers, dates or words the
+      calculator fills in; check the sentence reads well with each in place, including the postposition glued to it
+      (`$1નો`, `$1માં`, `$1થી`, `$1ના રોજ`).
+- [ ] `words.py` (W): "new"/"old", months, states and other fragments put inside sentences.
+- [ ] `calc/<slug>.py`, one per page: PAGE (title, desc, h1, lede, small, secs) and the page's own E, W, P.
+- [ ] Each built page at `gu/<slug>/`, read in a browser with the example inputs and a few of your own; a sentence
+      left in English is a missing entry (`node tests/lang_gu.js` lists the ones it finds).
+
+## Terms chosen (please confirm or change consistently across all files)
+
+| English | Gujarati used | Note |
+|---|---|---|
+| tax | ટેક્સ | everyday word; કર / વેરો kept only in fixed names (મિલકત વેરો, વ્યવસાય વેરો) |
+| income tax | ઇન્કમ ટેક્સ; આવકવેરા in Act/department names (આવકવેરા અધિનિયમ, આવકવેરા વિભાગ) | |
+| regime (new/old) | વ્યવસ્થા (નવી / જૂની વ્યવસ્થા) | "રિજીમ" is also common in news; reviewer may prefer it |
+| deduction / exemption | કપાત / મુક્તિ | standard deduction kept as સ્ટાન્ડર્ડ ડિડક્શન |
+| rebate, cess, surcharge | રિબેટ, સેસ, સરચાર્જ | English in brackets the first time on a line |
+| salary / basic pay / DA | પગાર / બેઝિક પગાર / મોંઘવારી ભથ્થું (DA) | |
+| employer | એમ્પ્લોયર (નોકરીદાતા once) | |
+| payslip | પગાર સ્લિપ | |
+| capital gain, short/long-term | કેપિટલ ગેઇન / નફો; ટૂંકા ગાળાનો / લાંબા ગાળાનો | |
+| advance tax, self-assessment tax | એડવાન્સ ટેક્સ, સેલ્ફ-એસેસમેન્ટ ટેક્સ | |
+| health insurance / life cover | આરોગ્ય વીમો / જીવન વીમો | |
+| home loan / principal | હોમ લોન / મુદ્દલ | |
+| assessment year / financial year / tax year | આકારણી વર્ષ / નાણાકીય વર્ષ / ટેક્સ વર્ષ | |
+| section | કલમ | numbers stay as in English |
+| due date | છેલ્લી તારીખ | |
+| presumptive | અંદાજિત (presumptive) | |
+| Assessing Officer | આકારણી અધિકારી (Assessing Officer) | |
+| books of account | હિસાબી ચોપડા | |
+| page | પેજ | |
+| buyer / seller (property TDS) | ખરીદનાર / વેચનાર | |
+| stamp duty value | સ્ટેમ્પ ડ્યૂટી મૂલ્ય | |
+| enter (a figure) | નાખો | |
+
+Loanwords kept in Latin script: TDS, TCS, HRA, PF, EPF, PPF, NPS, ELSS, CTC, FD, RD, UPI, PAN, AIS, ITR-n, Form n,
+GST, SIP, SWP, NAV, STT, VDA, LLP, ESOP, RSU, CAGR, XIRR, JSON, CSV, PDF, Excel, WhatsApp, TRACES, "Schedule VDA",
+"Schedule 80GG". Quoted statute text ("every month or part of a month") is left in English on purpose.
+
+## What to check
+
+- [ ] Meaning: the Gujarati says what the English says, no more and no less. Hedged English stays hedged.
+- [ ] Register: plain everyday Gujarati a salaried reader in Gujarat understands; not literary. Common English
+      loanwords in Gujarati script are fine where people use them.
+- [ ] Legal names exact: section numbers, form names, Act names and years as in English.
+- [ ] Numbers: Latin digits with Indian grouping (₹12,00,000; ₹1.5 લાખ). Never Gujarati digits (૦–૯).
+- [ ] Dates: "31 જુલાઈ 2027" (day, Gujarati month, year), as `gu_date()` writes them.
+- [ ] Agreement with the word filled in for `$n` (e.g. "નવી વ્યવસ્થા", "$1 વ્યવસ્થા સસ્તી છે").
+- [ ] Spellings consistent across files (ઑફલાઇન/ઑડિટ/ઑફર with ઑ; ફૉર્મ; કૉપિ).
+- [ ] Every page says it is information, not advice, and that the English page prevails if the two differ.
+- [ ] Places where the gender of the reader shows: "હું ઘર બદલીને ગયો/ગઈ" (kept both forms).
+
+## After review
+
+- [ ] Fixes made in the files above; `python3 build.py` (log line "i18n gu ...") and `node tests/lang_gu.js` pass.
+- [ ] STATUS = "reviewed"; reviewer and date: ____________________

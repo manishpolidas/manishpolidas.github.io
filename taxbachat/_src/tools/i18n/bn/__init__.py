@@ -1,0 +1,77 @@
+"""Bengali (bn): twenty calculator pages at bn/<slug>/, and the table static/i18n.js applies in the browser
+(assets/i18n/bn.js). Built from the layout of the Hindi package (tools/i18n/hi/), with the same English keys and regexes.
+
+Layout: words.py (W, fragments), ui.py (E, whole texts shared by the pages), runtime.py (P, patterns shared by the
+pages), calc/<slug>.py (each page's PAGE and its own E, W, P), CHROME (the words around a calculator page, which tools/i18n/site.py builds), REVIEW.md (the checklist
+for a Bengali-speaking reviewer). 
+
+The table is merged by tools/i18n/engine.py: E = ui.E then each page's E in SLUGS order; W = words.W then each page's
+W in SLUGS order; P = each page's P in P_ORDER, then runtime.P (a page's patterns before the shared catch-alls)."""
+import config as C
+from tools import i18n
+from tools.i18n import engine
+from tools.i18n.bn import runtime, ui, words
+from tools.i18n.bn.calc import load
+from tools.i18n.bn.words import MONTHS_BN
+from tools.i18n.rx import MONTHS
+
+ENABLED = True  # the coordinator also sets enabled=True for bn in LANGS when the pages are merged
+STATUS = "draft"  # "draft": machine-assisted, not yet read by a Bengali-speaking reviewer (REVIEW.md); then "reviewed"
+SCOPE = "calculators"  # the Bengali pages are these calculators only; guides and the rest of the site stay in English
+
+LANG = i18n.get("bn")
+LANG_NAME = LANG["native"]
+
+# The Bengali calculators, in the order of their pages' "more calculators" list (the English slug each page mirrors;
+# the old-vs-new page is built from build.py's calculator page).
+SLUGS = ["old-vs-new", "income-tax-calculator", "hra-calculator", "in-hand-salary-calculator", "march-tax-saver",
+         "advance-tax-calculator",
+         "tds-rest-of-year-calculator", "tax-year-converter",
+         "gratuity-calculator", "ppf-ssy-keep-alive-checker",
+         "presumptive-tax-calculator", "senior-citizen-tax-calculator", "home-loan-tax-calculator",
+         "share-capital-gains-calculator", "crypto-tax-calculator", "rental-income-tax-calculator",
+         "swp-tax-calculator", "tds-late-interest-fee-calculator", "business-structure-tax-comparison"]
+# The order the pages' own P lists go in: the pages added later first, so an older catch-all (such as "<b>..</b> rest")
+# in an earlier page's list doesn't take a newer page's sentences. The first six pages' patterns are in runtime.py.
+P_ORDER = ["swp-tax-calculator", "tds-late-interest-fee-calculator", "business-structure-tax-comparison",
+           "share-capital-gains-calculator", "crypto-tax-calculator", "rental-income-tax-calculator",
+           "presumptive-tax-calculator", "senior-citizen-tax-calculator", "home-loan-tax-calculator",
+           "gratuity-calculator", "ppf-ssy-keep-alive-checker",
+           "tds-rest-of-year-calculator", "tax-year-converter"]
+
+# Added with the Hindi expansion (hi calc21): the property purchase TDS calculator.
+SLUGS.append("property-purchase-tds-calculator")
+P_ORDER.insert(0, "property-purchase-tds-calculator")
+CALC = {s: load(s) for s in SLUGS}
+assert set(P_ORDER) <= set(SLUGS) and not [s for s in SLUGS if s not in P_ORDER and CALC[s].P]
+PAGES = {s: CALC[s].PAGE for s in SLUGS}
+SHORT, EMPTY = ui.SHORT, ui.EMPTY
+# The words tools/i18n/site.py puts around a calculator page (sources_p takes {date}, the date the page was checked).
+CHROME = dict(
+    more="বাংলায় আরও ক্যালকুলেটর",
+    tail="এই বাংলা পাতাটি সহজ রূপ। হিসাব ইংরেজি পাতার মতোই, আর দুটোর মধ্যে পার্থক্য থাকলে ইংরেজি পাতার কথাই মানবেন।",
+    noscript="এই ক্যালকুলেটরের জন্য JavaScript দরকার।",
+    sources="উৎস আর যাচাই",
+    sources_p="এই পাতার হার আর সীমা <b>{date}</b>-এ এই উৎসগুলির সঙ্গে মেলানো হয়েছিল (উৎসের নাম ইংরেজিতে):",
+    no_ca="কোনো চার্টার্ড অ্যাকাউন্ট্যান্ট এটি পর্যালোচনা করেননি।",
+)
+
+TABLE = engine.Table(e_parts=[ui.E] + [CALC[s].E for s in SLUGS],
+                     w_parts=[words.W] + [CALC[s].W for s in SLUGS],
+                     p_parts=[CALC[s].P for s in P_ORDER] + [runtime.P])
+E, W, P = TABLE.E, TABLE.W, TABLE.P
+tr, tr_html, table_json = TABLE.tr, TABLE.tr_html, TABLE.table_json
+
+
+def bn_date(d):
+    """"31 July 2027" -> "31 জুলাই 2027"."""
+    for en, bn in zip(MONTHS, MONTHS_BN):
+        d = d.replace(en, bn)
+    return d
+
+
+def add_season(en, nobiz, biz):
+    """The filing-season strip (build.py season_strip()): its English text, with the two due dates, gets a Bengali entry."""
+    TABLE.add(en, f"কর বছর 2026-27 শেষ হয়ে গেছে। এই ক্যালকুলেটরগুলি 2026-27-এর নিয়মে চলে — এগুলি দিয়ে আপনার 2026-27-এর রিটার্ন "
+                  f"জমা দিন (শেষ তারিখ {bn_date(nobiz)}; ব্যবসা বা পেশার আয় থাকলে আর অডিট (audit) দরকার না হলে {bn_date(biz)})। "
+                  f"2027-28-এর হার এখনও যোগ করা হয়নি।")

@@ -7,10 +7,18 @@ const serve = require("./serve");
 const tools = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../../tools.json"), "utf8")).tools;
 const ex = (s) => { const t = tools.find((x) => x.slug === s); return Object.entries((t && t.example) || {}).map(([k, v]) => k + "=" + encodeURIComponent(v)).join("&"); };
 // The same input sets as tests/hindi.js (read from that file, so the two stay in step).
+// Calculators added to Hindi later keep their input sets in a chunk's tests/hindi_<chunk>.js; those count too, for
+// the pages Telugu has.
 const CASES = (() => {
-  const src = fs.readFileSync(path.join(__dirname, "hindi.js"), "utf8");
-  const i = src.indexOf("const CASES = {"), j = src.indexOf("\n};\n", i) + 3;
-  return new Function("ex", src.slice(i, j).replace("const CASES =", "return"))(ex);
+  const read = (f) => {
+    const src = fs.readFileSync(path.join(__dirname, f), "utf8");
+    const i = src.indexOf("const CASES = {"), j = src.indexOf("\n};\n", i) + 3;
+    return i < 0 ? {} : new Function("ex", src.slice(i, j).replace("const CASES =", "return"))(ex);
+  };
+  const out = read("hindi.js"), teDir = path.resolve(__dirname, "../../te");
+  for (const f of fs.readdirSync(__dirname).filter((f) => /^hindi_.+\.js$/.test(f) && f !== "hindi_fuzz.js"))
+    for (const [k, v] of Object.entries(read(f))) if (!out[k] && fs.existsSync(path.join(teDir, k, "index.html"))) out[k] = v;
+  return out;
 })();
 // Every built Telugu calculator page needs at least one input set above.
 {

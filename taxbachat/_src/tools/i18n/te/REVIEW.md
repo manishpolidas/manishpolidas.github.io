@@ -73,6 +73,6 @@ English terms in brackets after the Telugu word (e.g. "రిబేట్ (rebat
 
 ## After review
 
-- [ ] Fixes made in the files above; `python3 build.py` (log line `i18n te (Telugu): 19 of 19 pages published`) and
+- [ ] Fixes made in the files above; `python3 build.py` (log line `i18n te (Telugu): 20 of 20 pages published`) and
       `node taxbachat/_src/tests/lang_te.js` pass.
 - [ ] STATUS = "reviewed"; reviewer and date: ____________________

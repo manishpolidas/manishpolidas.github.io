@@ -98,6 +98,29 @@ try:
     m = re.search(r"^i18n hi \(Hindi\): (\d+) of (\d+) pages published", log, re.M)   # calculators plus any break/hub pages
     check(m and m.group(1) == m.group(2) and int(m.group(1)) >= nh, f"build log: Hindi not all published, or fewer than {nh} calculators")
 
+    # --- i18n A4 (add-only): browser tables split into a common table and page chunks; offline page per language ---
+    for c in ("xx", "xr", "hi"):
+        check((OUT / "assets" / "i18n" / f"{c}.js").is_file(), f"assets/i18n/{c}.js not built")
+        check(read(f"offline/{c}/") is not None and f'<html lang="{TAGS[c]}"' in (read(f"offline/{c}/") or ""), f"offline/{c}/ not built in its language")
+    sw = (OUT / "sw.js").read_text(encoding="utf-8")
+    check('"xx"' in sw and f"{B}offline/xr/" in sw, "sw.js: built languages or their offline pages missing")
+    check(not re.search(r"assets/i18n/\w+/", sw), "sw.js precaches a page chunk (only common tables belong in the shell)")
+    hs = read("hi/swp-tax-calculator/") or ""
+    check(re.search(r'assets/i18n/hi\.js\?v=\w+" defer></script><script src="[^"]*assets/i18n/hi/swp-tax-calculator\.js\?v=\w+" defer>'
+                    r'</script><script src="[^"]*assets/i18n\.js', hs), "hi/swp-tax-calculator/: common table, chunk, runtime not loaded in order")
+    from tools.i18n import site as SITE_  # noqa: E402
+    for c in ("hi",):
+        common, chunks = SITE_.runtime_tables(c)
+        full = SITE_.table(c)
+        check(set(common["e"]) | set().union(*[set(x["e"]) for x in chunks.values()]) == set(full.E), f"{c}: split tables lose E entries")
+        check({(x[0], x[1]) for x in common["p"]} | {(x[0], x[1]) for v in chunks.values() for x in v["p"]} == {(x[0], x[1]) for x in full.P},
+              f"{c}: split tables lose P entries")
+        for k in SITE_.RUNTIME_KEYS:
+            check(full.tr(k) != k, f"{c}: no entry for runtime key {k!r}")
+    tbl = engine.Table(e_parts=[{"Copy the prompt": "ΚΟΠΙ", "Rule": "ΡΟΥΛ"}])
+    check(tbl.tr_html('<button data-wa="Rule: see https://x.y/z">x</button><textarea id="t" hidden>Copy the prompt\nRule: Rule</textarea>') ==
+          '<button data-wa="ΡΟΥΛ: see https://x.y/z">x</button><textarea id="t" hidden>ΚΟΠΙ\nΡΟΥΛ: ΡΟΥΛ</textarea>', "tr_html: data-wa or textarea not translated as blocks")
+
     # <html lang> and dir
     for c, rels in published.items():
         for r in rels:

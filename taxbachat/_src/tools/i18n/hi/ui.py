@@ -703,3 +703,20 @@ E.update({
     "Your return so far: CAGR and XIRR": "अब तक आपका रिटर्न: CAGR और XIRR",
 })
 # ==== end round 62 ====
+
+
+# ==== A4: words the shared scripts write in every language (site.js, tools.js, rbar.js; add-only block) ====
+# The English keys are the same for every language: tools/i18n/README.md "Runtime" lists them (RUNTIME_KEYS in
+# tools/i18n/site.py), and tests/i18n_coverage.py checks each built language has them.
+E.update({
+    "(file now)": "(अभी रिटर्न भरें)",
+    "Skip to calculator": "कैलकुलेटर पर जाएँ",
+    "Result": "नतीजा",
+    "See result": "नतीजा देखें",
+    "Your inputs": "आपकी दी गई जानकारी",
+    "Printed on {day}": "प्रिंट की तारीख: {day}",
+    "Information, not advice. Not an official computation or form.": "जानकारी, सलाह नहीं। यह कोई आधिकारिक गणना या फ़ॉर्म नहीं है।",
+    "Made with TaxBachat on {day}.": "TaxBachat से {day} को बनाया गया।",
+    "Made with TaxBachat on {day}; figures for tax year {year}.": "TaxBachat से {day} को बनाया गया; आंकड़े कर वर्ष {year} के लिए।",
+})
+# ==== end A4 ====

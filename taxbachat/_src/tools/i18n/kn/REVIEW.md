@@ -1,0 +1,85 @@
+# Kannada (kn): native-speaker review checklist
+
+STATUS in `__init__.py` is `"draft"`: the Kannada was written with machine help (from the English keys and the Hindi
+package as a model) and has not been read by a Kannada-speaking reviewer. Set it to `"reviewed"` (with the date and
+reviewer below) only once every box is ticked.
+
+## What to read
+
+- [ ] `ui.py` (E): labels, buttons, hints and the result sentences of the first six calculators, the site menu and footer.
+- [ ] `runtime.py` (P): the templates (the Kannada side) of each pattern. `$1`, `$2`.. are amounts, dates or words the
+      calculator fills in; check the sentence reads well with each in place (try one of the example inputs).
+- [ ] `words.py` (W): "new"/"old" (ಹೊಸ/ಹಳೆಯ), months, states and other fragments put inside sentences.
+- [ ] `calc/<slug>.py`, one per page: PAGE (title, desc, h1, lede, small, secs) and the page's own E, W, P.
+- [ ] `__init__.py`: CHROME (the words around a calculator page) and the filing-season strip in `add_season()`.
+- [ ] Each built page at `kn/<slug>/`, read in a browser with the example inputs and a few of your own; a sentence
+      left in English is a missing entry (`node taxbachat/_src/tests/lang_kn.js` lists the ones it finds).
+
+## What to check
+
+- [ ] Meaning: the Kannada says what the English says, no more and no less. Hedged English ("usually", "may") stays
+      hedged (ಸಾಮಾನ್ಯವಾಗಿ, ...ಬಹುದು).
+- [ ] Register: plain, everyday written Kannada a salaried reader in Bengaluru or Hubballi understands, not literary.
+      English loanwords are kept where people use them (see the list below); the English term is in brackets where
+      readers know it better, e.g. "ಸೆಸ್ (cess)", "ರಿಬೇಟ್ (rebate)".
+- [ ] Case endings joined to figures: amounts and dates take Kannada suffixes written straight after the figure,
+      as newspapers do: "₹12 ಲಕ್ಷದವರೆಗೆ", "$1ಕ್ಕಿಂತ", "31 ಜುಲೈ 2027ರೊಳಗೆ", "$1ರಂದು". Check these read naturally for every
+      kind of `$n` (an amount such as ₹1,50,000, a year such as 2026-27, a date). Where the filled-in word is a name
+      (a state, "ಏಕಮಾಲೀಕ"), the template avoids a case ending ("$1 ರಾಜ್ಯದ ಸ್ಲ್ಯಾಬ್", "$1 ರೂಪದಲ್ಲಿ"): check these too.
+- [ ] Legal names stay exact: section numbers (80C, 80CCD(1B), 234C, ಸೆಕ್ಷನ್ 393), form names (ITR-2, Form 16,
+      Form 26AS, Form 121), Act names and years are as in English. "Section" is written ಸೆಕ್ಷನ್ (as in Kannada media),
+      the Act as "ಆದಾಯ ತೆರಿಗೆ ಕಾಯ್ದೆ, 2025".
+- [ ] Numbers: Latin digits with Indian grouping (₹12,00,000; ₹1.5 ಲಕ್ಷ). Never Kannada digits (೧೨೩).
+- [ ] Dates: "31 ಜುಲೈ 2027" (day, Kannada month, year), as `kn_date()` writes them.
+- [ ] Every page still says it is information, not advice ("ಇದು ಮಾಹಿತಿ, ಸಲಹೆ ಅಲ್ಲ"), and that the English page
+      prevails if the two differ (CHROME `tail`).
+- [ ] One spelling of each word across files (e.g. ಸ್ಲ್ಯಾಬ್, ಕ್ಯಾಲ್ಕುಲೇಟರ್, ಸ್ಟೇಟ್‌ಮೆಂಟ್ with ZWNJ).
+
+## Terms chosen (check each)
+
+| English | Kannada used | Note |
+|---|---|---|
+| tax / income tax | ತೆರಿಗೆ / ಆದಾಯ ತೆರಿಗೆ | |
+| tax year / financial year / assessment year | ತೆರಿಗೆ ವರ್ಷ / ಹಣಕಾಸು ವರ್ಷ / ಮೌಲ್ಯಮಾಪನ ವರ್ಷ | ಮೌಲ್ಯಮಾಪನ vs ನಿರ್ಧರಣಾ ವರ್ಷ? |
+| regime (old/new) | ಪದ್ಧತಿ (ಹಳೆಯ/ಹೊಸ) | Kannada media also use ತೆರಿಗೆ ವ್ಯವಸ್ಥೆ |
+| deduction / exemption | ಕಡಿತ / ವಿನಾಯಿತಿ | |
+| standard deduction | ಸ್ಟ್ಯಾಂಡರ್ಡ್ ಡಿಡಕ್ಷನ್ | loanword kept |
+| rebate, cess, surcharge, marginal relief | ರಿಬೇಟ್, ಸೆಸ್, ಸರ್‌ಚಾರ್ಜ್, ಮಾರ್ಜಿನಲ್ ರಿಲೀಫ್ | loanwords kept |
+| salary / basic pay / take-home | ಸಂಬಳ / ಮೂಲ ವೇತನ / ಕೈಗೆ ಬರುವ ಸಂಬಳ | |
+| dearness allowance, allowance | ತುಟ್ಟಿಭತ್ಯೆ, ಭತ್ಯೆ | |
+| employer | ಉದ್ಯೋಗದಾತ(ರು) | |
+| professional tax | ವೃತ್ತಿ ತೆರಿಗೆ | |
+| advance tax / instalment / self-assessment tax | ಮುಂಗಡ ತೆರಿಗೆ / ಕಂತು / ಸ್ವ-ನಿರ್ಧಾರಣಾ ತೆರಿಗೆ | |
+| capital gains, short-term, long-term | ಬಂಡವಾಳ ಲಾಭ, ಅಲ್ಪಾವಧಿ, ದೀರ್ಘಾವಧಿ | |
+| listed / unlisted shares | ಪಟ್ಟಿ ಮಾಡಿದ / ಪಟ್ಟಿ ಮಾಡದ ಷೇರುಗಳು | |
+| home loan, interest, principal | ಗೃಹ ಸಾಲ, ಬಡ್ಡಿ, ಅಸಲು | |
+| rent, let-out home, property tax | ಬಾಡಿಗೆ, ಬಾಡಿಗೆಗೆ ಕೊಟ್ಟ ಮನೆ, ಆಸ್ತಿ ತೆರಿಗೆ / ಪುರಸಭೆ ತೆರಿಗೆ | |
+| resident / non-resident / senior citizen | ನಿವಾಸಿ / ಅನಿವಾಸಿ / ಹಿರಿಯ ನಾಗರಿಕ | |
+| presumptive tax | ಅಂದಾಜು ತೆರಿಗೆ (presumptive) | check: ಊಹಾತ್ಮಕ? |
+| sole proprietor / firm / partner / director | ಏಕಮಾಲೀಕ / ಫರ್ಮ್ / ಪಾಲುದಾರ / ನಿರ್ದೇಶಕ | |
+| dividend | ಲಾಭಾಂಶ | |
+| turnover / receipts | ವಹಿವಾಟು / ಸ್ವೀಕೃತಿಗಳು | |
+| deposit (TDS, PPF) | ಜಮೆ | ಠೇವಣಿ for bank deposits |
+| penalty / fee / late fee | ದಂಡ / ಶುಲ್ಕ / ತಡ ಶುಲ್ಕ | |
+| gratuity, labour codes | ಗ್ರಾಚ್ಯುಟಿ, ಕಾರ್ಮಿಕ ಸಂಹಿತೆಗಳು | |
+| withdrawal (SWP) | ಹಿಂಪಡೆಯುವಿಕೆ | |
+| regularise (Sukanya) / revive (PPF) | ಕ್ರಮಬದ್ಧಗೊಳಿಸು / ಮತ್ತೆ ಚಾಲ್ತಿಗೆ ತರು | |
+| result / enter / copy | ಫಲಿತಾಂಶ / ನಮೂದಿಸಿ / ನಕಲಿಸಿ | |
+
+Loanwords kept in Kannada script: ಕ್ಯಾಲ್ಕುಲೇಟರ್, ಸ್ಲ್ಯಾಬ್, ರಿಟರ್ನ್, ರಿಫಂಡ್, ಕ್ಲೈಮ್, ಸ್ಟೇಟ್‌ಮೆಂಟ್, ಪೇರೋಲ್, ಪ್ರೀಮಿಯಂ,
+ಲಾಕ್-ಇನ್, ಫಂಡ್, ಯೂನಿಟ್, ಬ್ರೋಕರೇಜ್, ಸ್ಟ್ಯಾಂಪ್ ಡ್ಯೂಟಿ, ಬುಕ್ ಪ್ರಾಫಿಟ್, ಕ್ರಿಪ್ಟೋ, ಸ್ಟೇಕಿಂಗ್, ಮೈನಿಂಗ್, ಏರ್‌ಡ್ರಾಪ್, ಡಿಮ್ಯಾಟ್.
+Kept in Latin: TDS, TCS, HRA, PF, EPF, NPS, PPF, CTC, DA, ELSS, SIP, SWP, FD, AIS, PAN, UPI, GST, LLP, HUF, CA, Form
+and ITR numbers, section numbers, "e-filing", TRACES, WhatsApp, Excel.
+
+## Known points to check
+
+- [ ] A few phrases quoted from the Act or Rules stay in English inside quotes (“every month or part of a month”,
+      “payable by the assessee”), as in the Hindi.
+- [ ] `ui.py` "Not understood: type a number like 12,00,000 or 12 lakh" keeps "12 lakh" in Latin because the input
+      parser reads only English words; confirm that is acceptable or whether the parser should also read "ಲಕ್ಷ".
+- [ ] Short month labels (Jan, Feb, ...) are given the full Kannada month names.
+
+## After review
+
+- [ ] Fixes made in the files above; `python3 build.py` and `node tests/lang_kn.js` pass.
+- [ ] STATUS = "reviewed"; reviewer and date: ____________________

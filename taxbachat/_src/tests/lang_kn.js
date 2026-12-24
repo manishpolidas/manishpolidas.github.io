@@ -1,0 +1,179 @@
+// Kannada (kn), adapted from tests/hindi.js: each Kannada calculator page must show the same figures as its English page
+// for the same inputs, no English sentence in its result panel, and the text that Copy result and Share on WhatsApp
+// send must be in Kannada too.   node taxbachat/_src/tests/lang_kn.js
+// Build first with kn enabled in tools/i18n/__init__.py LANGS (python3 taxbachat/_src/build.py).
+const fs = require("fs"), path = require("path");
+const { chromium } = require("playwright");
+const serve = require("./serve");
+const tools = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../../tools.json"), "utf8")).tools;
+const ex = (s) => { const t = tools.find((x) => x.slug === s); return Object.entries((t && t.example) || {}).map(([k, v]) => k + "=" + encodeURIComponent(v)).join("&"); };
+const L = "kn", KN = /[\u0C80-\u0CFF]/;
+const CASES = {
+  "old-vs-new": ["salary=1800000", "salary=600000", "salary=5500000", "", "gross=1200000", "gross=1275000&basic=500000&hra=200000&rent=300000&c80=150000", "gross=0", "gross=1275001", "gross=1275001&c80=150000", "gross=1500000&basic=600000&hra=300000&rent=0", "gross=1500000&basic=600000&nps1b=60000", "gross=1500000&basic=600000&c80=150000&nps1b=60000", "gross=800000&basic=0&hra=200000&rent=240000"],
+  "income-tax-calculator": [ex("income-tax-calculator"), "salary=900000&tds=100000", "salary=3000000&tds=100", "salary=1275000", "salary=1500000&age=35", "salary=1200000&stcg111a=200000&ltcg112a=300000", "salary=6000000&biz=500000&home=200000&lrent=300000&mtax=20000&lint=100000", "salary=2500000&age=82&oth=100000&c80=150000&d80=50000", "salary=900000&year=2023-24&c80=150000", "salary=2400000&res=nr&tds=300000", "salary=60000000&tds=15000000", "salary=1275001", "salary=1600000&year=2025-26&c80=150000", "salary=0", "salary=0&tds=5000", "salary=1275001&age=82", "salary=1275001&res=nr", "salary=0&oth=500000&age=70", "salary=1500000&c80=250000&res=nr", "salary=1500000&basic=600000&nps1b=60000", "salary=1500000&basic=600000&c80=150000&nps1b=60000", "salary=1500000&basic=0&nps1b=60000"],
+  "hra-calculator": [ex("hra-calculator"), "basic=600000&hra=300000&rent=360000&gross=1500000", "basic=500000&hra=0&rent=240000&gross=1200000", "basic=500000&da=50000&hra=250000&rent=300000&months=10", "basic=900000&hra=0&rent=240000", "basic=600000&hra=240000&rent=300000&city=other&salary=1200000", "basic=480000&hra=200000&rent=180000&months=7", "basic=800000&hra=320000&rent=60000&salary=1500000", "basic=600000&hra=300000&rent=200000", "basic=600000&hra=300000&rent=0", "basic=400000&hra=300000&rent=500000&city=metro", "basic=0&hra=0&rent=0", "basic=600000&hra=300000", "basic=0&hra=200000&rent=240000"],
+  "in-hand-salary-calculator": [ex("in-hand-salary-calculator"), "ctc=1800000&varT=200000&state=Karnataka", "ctc=600000&regime=old", "ctc=4500000&varT=0", "ctc=1500000&state=DL", "ctc=900000&state=MH&woman=1", "ctc=0", "ctc=1275001", "ctc=1600000&rent=0", "ctc=1400000&regime=old&rent=0"],
+  "march-tax-saver": [ex("march-tax-saver"), "sal=1500000&regime=old&c80=50000", "sal=1800000&regime=new", "sal=1400000&regime=old&c80=150000&basic=560000", "sal=0", "sal=1275001&regime=new", "sal=1500000&regime=old&c80=250000", "sal=1200000&regime=old&age=82&c80=200000", "sal=1500000&regime=old&basic=600000&nps=60000"],
+  "advance-tax-calculator": [ex("advance-tax-calculator"), "tax=250000&tds=100000", "tax=250000&tds=250000", "tax=8000", "how=inc&salary=1800000&age=60&res=res", "tax=400000&tds=50000&p1=0&p2=20000", "tax=5000&tds=8000", "tax=0", "how=inc&salary=0", "how=inc&age=70&other=600000", "how=inc&age=82&other=1500000", "how=inc&salary=1275001", "how=inc&res=nr&other=900000", "how=inc&salary=1500000&res=nr"],
+  "tds-rest-of-year-calculator": [ex("tds-rest-of-year-calculator"), "tax=120000&tds=80000", "tax=120000&tds=150000&months=3", "tax=120000&tds=120000&months=2", "tax=0&months=2", "tax=120000&tds=80000&months=0", "tax=120000&tds=150000&months=0", "tax=120000&tds=120000&months=0", "tax=120000&tds=80000&months=1", "tax=120000&tds=100000&months=3", "tax=120000&months=12", "tax=-5", "tax=100&months=13", "tax=100&months=1.5", ""],
+  "tax-year-converter": [ex("tax-year-converter"), "by=date&when=2026-05-01", "by=date&when=2026-03-31", "by=date&when=1990-01-01", "by=fy&fy=2021-22", "by=fy&fy=2023-24", "by=fy&fy=2025-26", "by=fy&fy=2017-18", "by=fy&fy=1995-96", "by=fy&fy=2027-28", "by=fy&fy=abc", "by=fy&fy=", "by=date&when=", ""],
+  "gratuity-calculator": [ex("gratuity-calculator"), "sector=cov&how=norm&joined=2016-01-01&left=2026-12-31&basic=30000&total=100000&rule50=1",
+    "how=working&recv=500000&sal=2000000", "how=working", "sector=govt&joined=2016-01-01&left=2026-12-31", "sector=govt&joined=2016-01-01&left=2026-12-31&recv=900000",
+    "joined=2016-01-01", "joined=2022-01-01&left=2021-01-01", "joined=2022-01-01&left=2026-06-30&basic=50000", "joined=2022-01-01&left=2026-08-30&basic=50000",
+    "joined=2023-01-01&left=2026-06-30&basic=50000", "how=fixed&joined=2024-01-01&left=2026-06-30&basic=50000", "how=fixed&joined=2026-01-01&left=2026-06-30&basic=40000&regime=old&sal=3000000",
+    "sector=not&joined=2010-01-01&left=2026-06-30&basic=50000&avg10=55000&prior=100000&recv=800000", "joined=1980-01-01&left=2026-06-30&basic=500000&sal=1500000",
+    "joined=2026-06-30&left=2026-06-30&basic=500000", "how=death&joined=2026-01-01&left=2026-03-15&basic=50000", "joined=2020-01-01&left=2026-06-30",
+    "joined=2010-01-01&left=2026-06-30&basic=60000&recv=3000000&prior=500000&regime=old&age=62&sal=1200000&oth=100000&ded=150000"],
+  "ppf-ssy-keep-alive-checker": [ex("ppf-ssy-keep-alive-checker"), "", "ppf=1&ppf_miss=3", "ppf=1&ppf_miss=1&ssy=1&ssy_miss=1&ssy_yrs=1",
+    "ssy=1&ssy_miss=1&ssy_yrs=16", "ssy=1&ssy_miss=0&ssy_yrs=16", "ppf=1&ssy=1&ssy_miss=2&ssy_yrs=16", "ssy=1&ssy_miss=1", "ssy=1&ssy_miss=5&ssy_yrs=2",
+    "ssy=1&ssy_miss=16", "ssy=1&ssy_yrs=22", "ppf=1&ppf_miss=16", "ppf=1&ppf_miss=1.5", "ssy=1&ssy_miss=15&ssy_yrs=14"],
+  "presumptive-tax-calculator": [ex("presumptive-tax-calculator"), "", "kind=biz", "kind=prof", "kind=veh&mo_1=",
+    "kind=biz&dig=2500000&cash=500000&sal=600000&oth=50000&tds=20000", "kind=biz&dig=40000000&cash=0", "kind=biz&dig=20000000&cash=5000000",
+    "kind=biz&dig=40000000&actual=3000000", "kind=biz&dig=20000000&cash=0&actual=500000", "kind=biz&dig=20000000&cash=0&actual=3000000",
+    "kind=biz&dig=20000000&actual=-100000", "kind=biz&dig=5000000&actual=200000&sal=900000", "kind=biz&dig=1000000&res=nr", "kind=biz&dig=1000000&res=nr&actual=200000",
+    "kind=biz&dig=3000000&cash=20000000&ded=150000&age=62", "kind=biz&dig=12000000&ded=200000&sal=1500000", "kind=biz&dig=1500000&cash=500000",
+    "kind=prof&dig=4000000&cash=500000", "kind=prof&dig=8000000", "kind=prof&dig=6000000&cash=1000000&actual=2000000", "kind=prof&dig=500000&tds=60000",
+    "kind=veh&vt_1=heavy&wt_1=16.2&mo_1=12&vt_2=other&mo_2=8", "kind=veh&vt_1=heavy&wt_1=10&mo_1=13", "kind=veh&vt_1=heavy&mo_1=5", "kind=veh&vt_1=other&wt_1=3",
+    "kind=veh&vt_1=heavy&wt_1=40&mo_1=12&vt_2=heavy&wt_2=40&mo_2=12&vt_3=heavy&wt_3=40&mo_3=12&vt_4=heavy&wt_4=40&mo_4=12&vt_5=heavy&wt_5=40&mo_5=12&vt_6=heavy&wt_6=40&mo_6=12&sal=1200000",
+    "kind=veh&vt_1=other&mo_1=12&vt_2=other&mo_2=12&vt_3=other&mo_3=12&vt_4=other&mo_4=12&vt_5=other&mo_5=12&vt_6=other&mo_6=12&vt_7=other&mo_7=12&vt_8=other&mo_8=12&vt_9=other&mo_9=12&vt_10=other&mo_10=12&vt_11=other&mo_11=12",
+    "kind=veh&vt_1=other&mo_1=12&vt_2=other&mo_2=12&vt_3=other&mo_3=12&vt_4=other&mo_4=12&vt_5=other&mo_5=12&vt_6=other&mo_6=12&vt_7=other&mo_7=12&vt_8=other&mo_8=12&vt_9=other&mo_9=12&vt_10=other&mo_10=12&vt_11=other&mo_11=12&actual=900000"],
+  "senior-citizen-tax-calculator": [ex("senior-citizen-tax-calculator"), "", "pen=400000", "pen=400000&age=55", "pen=400000&age=130",
+    "age=68&pen=900000&bint=300000&scss=200000&ann=100000&rent=240000&ded=150000", "age=82&pen=600000&bint=80000", "age=70&bint=90000&res=nr",
+    "age=70&pen=1500000&bint=200000&res=nr", "age=65&pen=500000&biz=1", "age=65&pen=1800000&bint=150000&biz=1", "age=77&pen=500000&bint=150000&same=1",
+    "age=77&pen=500000&bint=150000", "age=77&pen=500000&bint=150000&rent=100000&same=1", "age=60&scss=300000", "age=90&pen=3000000&ded=200000"],
+  "home-loan-tax-calculator": [ex("home-loan-tax-calculator"), "", "home=200000", "home=300000&prin=200000&salary=1800000&dedx=50000",
+    "use=let&home=400000&prin=100000&rentin=240000&mtax=10000&salary=1500000", "use=let&home=600000&rentin=120000&salary=2500000",
+    "use=let&home=100000&rentin=300000&salary=1200000", "use=let&rentin=100000&mtax=200000&home=100000", "home=200000&share=150", "home=200000&share=50&prin=200000&salary=2000000",
+    "home=200000&purpose=fix&salary=1500000", "home=250000&late=1&salary=1500000&hrax=200000", "home=200000&pos=no&pre=300000&salary=1500000",
+    "home=200000&pos=no&pre=300000&salary=1500000&hrax=100000", "home=180000&pos=2024&pre=500000&salary=1600000",
+    "home=350000&first=eea&salary=2000000&dedx=100000", "home=260000&first=ee&salary=2000000", "home=150000&prin=150000&epf=100000&c80=50000&salary=1500000",
+    "home=200000&prin=100000&stamp=60000&salary=3000000", "home=200000&prin=150000", "salary=1200000&home=0&prin=0"],
+  "share-capital-gains-calculator": [ex("share-capital-gains-calculator"), "", "bd_1=2024-06-10&sd_1=2026-10-20&qt_1=500&bp_1=600&sp_1=1100&bc_1=300&sc_1=400&inc=2000000&regime=new", "bd_1=2026-01-10&sd_1=2026-10-20&qt_1=500&bp_1=600&sp_1=1100&inc=2000000", "bd_1=2026-01-10&sd_1=2026-10-20&qt_1=500&bp_1=1600&sp_1=1100&inc=2000000", "bd_1=2020-01-10&sd_1=2026-10-20&qt_1=500&bp_1=600&sp_1=1100&ty_1=unlisted&inc=2000000", "bd_1=2025-01-10&sd_1=2026-10-20&qt_1=500&bp_1=600&sp_1=1100&ty_1=unlisted&inc=2000000", "bd_1=2020-01-10&sd_1=2026-10-20&qt_1=500&bp_1=600&sp_1=1100&ty_1=offmkt&inc=2000000", "bd_1=2015-01-10&sd_1=2026-10-20&qt_1=500&bp_1=100&sp_1=1100&inc=2000000", "bd_1=2015-01-10&sd_1=2026-10-20&qt_1=500&bp_1=100&sp_1=1100&fm_1=500&inc=2000000&how=inherited", "bd_1=2024-06-10&sd_1=2026-10-20&qt_1=500&bp_1=600&sp_1=1100&bd_2=2024-06-10&sd_2=2027-04-20&qt_2=5&bp_2=6&sp_2=11", "bd_1=2024-06-10&sd_1=2024-07-20&qt_1=500&bp_1=600&sp_1=1100", "bd_1=2024-06-10&sd_1=2024-05-20&qt_1=500&bp_1=600&sp_1=1100", "bd_1=2024-06-10&qt_1=500&bp_1=600", "qt_1=5", "bd_1=2024-06-10&sd_1=2026-10-20&qt_1=50&bp_1=600&sp_1=1100&inc=200000", "bd_1=2024-06-10&sd_1=2026-10-20&qt_1=50&bp_1=600&sp_1=1100&inc=2000000", "bd_1=2024-06-10&sd_1=2026-10-20&qt_1=50&bp_1=600&sp_1=1100&inc=2000000&oth_lt=200000&oth_st=50000&bf_lt=10000&bf_st=20000", "bd_1=2024-06-10&sd_1=2026-10-20&qt_1=50&bp_1=1600&sp_1=1100&inc=2000000&bf_lt=10000&bf_st=20000", "bd_1=2026-02-10&sd_1=2026-12-25&qt_1=500&bp_1=600&sp_1=1100&inc=2000000", "bd_1=2026-02-10&sd_1=2027-02-09&qt_1=500&bp_1=600&sp_1=1100&inc=2000000", "bd_1=2024-06-10&sd_1=2027-05-20&qt_1=500&bp_1=600&sp_1=1100&inc=2000000", "bd_1=2024-06-10&sd_1=2026-10-20&qt_1=500&bp_1=600&sp_1=600&inc=2000000", "bd_1=2024-06-10&sd_1=2026-10-20&qt_1=50&bp_1=600&sp_1=1100&inc=2000000&regime=old&age=70&res=nr", "bd_1=2015-01-10&sd_1=2026-10-20&qt_1=500&bp_1=100&sp_1=1100&fm_1=500&inc=2000000&how=inherited&bd_2=2026-02-10&sd_2=2027-02-09&qt_2=5&bp_2=600&sp_2=1100&bc_2=20"],
+  "crypto-tax-calculator": [ex("crypto-tax-calculator"), "", "buy_1=100000&sell_1=150000&buy_2=200000&sell_2=150000&salary=1500000", "buy_1=100000&sell_1=50000", "buy_1=100000&sell_1=150000&bfee_1=500&sfee_1=300&stake=40000&gifts=80000&salary=1500000", "gifts=30000", "stake=30000&salary=1500000", "gifts=30000&stake=1000", "buy_1=100000&sell_1=150000&gifts=30000&tds=5000&thr=10000", "buy_1=100000&sell_1=101000&tds=50000", "buy_1=10000&sell_1=20000", "buy_1=100000&sell_1=150000&salary=60000000&regime=old&age=82&ded=150000"],
+  "rental-income-tax-calculator": [ex("rental-income-tax-calculator"), "", "rent=30000&mtax=20000&int=200000&salary=1500000&months=12", "rent=30000&mtax=20000&int=600000&salary=1500000", "rent=30000&mtax=20000&int=900000&salary=1500000&regime=old", "rent=30000&int=900000", "rent=30000", "rent=60000&tenant=co&salary=1500000", "rent=60000&int=900000&salary=1500000", "rent=30000&months=9&exp=40000&salary=1500000", "rent=30000&months=9&salary=1500000", "rent=30000&exp=40000&salary=1500000", "rent=30000&exp=40000&salary=1500000&rent=60000", "rent=30000&share=50&mtax=20000&int=200000&prey=2&pre=500000&bf=50000&unreal=10000&salary=1500000", "rent=30000&share=150", "rent=30000&months=13", "rent=30000&unreal=900000", "int=200000", "rent=10000&int=100000&salary=100000", "rent=30000&months=11&salary=1500000&int=500000&tenant=co&rent=70000", "rent=30000&months=0&exp=10000&salary=1000000", "rent=20000&salary=1275000"],
+  "swp-tax-calculator": [ex("swp-tax-calculator"), "", "cp=1000000", "cp=1000000&bd=2024-04-01", "cp=1000000&bd=2017-01-01&wd=10000&yrs=5",
+    "cp=1000000&bd=2024-04-01&wd=10000&yrs=5&pm=sip", "cp=1000000&bd=2022-04-01&wd=10000&yrs=5&pm=sip&sm=12&sd=2022-06-01",
+    "cp=1000000&bd=2024-04-01&wd=10000&yrs=50&ret=60&sd=2026-04-01", "cp=1000000&bd=2022-04-01&wd=10000&yrs=5&sd=2024-05-01",
+    "cp=1000000&bd=2026-01-01&wd=20000&yrs=3&ty=eq&sd=2026-02-01&ret=12", "cp=1000000&bd=2026-01-01&wd=20000&yrs=3&ty=other&sd=2026-02-01&ret=12",
+    "cp=1000000&bd=2024-01-01&wd=20000&yrs=3&ty=debt&sd=2026-02-01&ret=8&fdr=7", "cp=5000000&bd=2020-04-01&wd=400000&yrs=2&ty=eq&sd=2026-04-01&ret=15&inc=0&fdr=7",
+    "cp=1000000&bd=2024-04-01&wd=10000&yrs=5&ret=0&sd=2026-04-01", "cp=1000000&bd=2024-04-01&wd=300000&yrs=5&ret=10&sd=2026-04-01&fdr=6",
+    "cp=1000000&bd=2024-04-01&wd=10000&yrs=0.05&sd=2026-04-01", "cp=3000000&bd=2023-04-01&wd=50000&yrs=6&ret=12&sd=2026-05-15&inc=2500000&regime=old&age=65&res=nr&fdr=7.5",
+    "cp=1200000&bd=2022-04-01&wd=15000&yrs=4&pm=sip&sm=24&sd=2026-06-01&ty=other&fdr=7"],
+  "tds-late-interest-fee-calculator": [ex("tds-late-interest-fee-calculator"), "", "amt=50000", "amt=50000&due_on=2025-06-10&paid_on=2026-10-20",
+    "amt=50000&due_on=2026-06-10&st=late&paid_on=2026-10-20", "amt=50000&due_on=2026-06-10&st=late&ded_on=2026-05-05&paid_on=2026-10-20",
+    "amt=50000&due_on=2026-06-10&st=late&ded_on=2026-08-05", "amt=50000&due_on=2026-06-10&st=late&ded_on=2026-08-05&paid_on=2026-07-20",
+    "amt=50000&due_on=2026-06-10&st=none&paid_on=2026-05-20", "amt=50000&due_on=2026-06-10&st=time&paid_on=2026-07-05&filed=2026-07-20",
+    "amt=50000&due_on=2026-06-10&st=time&paid_on=2026-07-05", "amt=50000&due_on=2026-06-10&st=time&paid_on=2026-09-05&filed=2026-08-20",
+    "amt=50000&due_on=2026-06-10&st=none&paid_on=2026-10-20", "amt=50000&due_on=2026-06-10&st=none&paid_on=2026-10-20&payee=2026-07-30&filed=2026-12-31",
+    "amt=50050&due_on=2026-04-30&st=late&ded_on=2026-05-30&paid_on=2026-07-10&form=141&filed=2026-07-20&mc=date",
+    "amt=5000&due_on=2027-03-10&st=late&ded_on=2027-03-15&paid_on=2027-05-20&form=138&filed=2028-01-20&whole=2000",
+    "amt=5000&due_on=2026-06-10&st=late&ded_on=2026-08-05&paid_on=2026-10-20&ret_due=2026-11-15&filed=2026-11-25&whole=90000",
+    "amt=50000&due_on=2026-05-31&st=late&ded_on=2026-06-01&paid_on=2026-06-05&form=144", "amt=50000&due_on=2026-05-31&st=late&ded_on=2026-06-01&paid_on=2026-06-05&mc=date"],
+  "business-structure-tax-comparison": [ex("business-structure-tax-comparison"), "", "pr=3000000&own=1", "pr=3000000&own=1&turn=20000000&cash=1000000",
+    "pr=600000&own=1&turn=5000000&kind=prof", "pr=3000000&own=1&turn=400000000", "pr=300000&own=1&turn=20000000", "pr=3000000&own=1&turn=2000000",
+    "pr=3000000&own=2&cap=1000000&ir=15", "pr=300000&own=2&cap=5000000&ir=12", "pr=3000000&own=2&rem=5000000", "pr=200000&own=2&rem=300000",
+    "pr=3000000&own=2&csal=5000000", "pr=3000000&own=2&csal=1000000", "pr=3000000&own=2&pay=none", "pr=3000000&own=1&pay=none",
+    "pr=30000000&own=3&oth=500000&ded=150000&age=65", "pr=150000000&own=2", "pr=1000000&own=1&turn=20000000&kind=biz&cash=19000000"]
+};
+// Every built Kannada calculator page needs at least one input set above.
+{
+  const hiDir = path.resolve(__dirname, "../../" + L);
+  const missing = fs.readdirSync(hiDir).filter((d) => d !== "guide" && fs.existsSync(path.join(hiDir, d, "index.html")) && !CASES[d] && fs.existsSync(path.join(hiDir, "..", d)));
+  if (missing.length) { console.log("FAIL: Kannada calculator page(s) with no CASES entry in tests/lang_kn.js: " + missing.join(", ")); process.exit(1); }
+}
+// The built files: each Hindi page is small (the table is in the shared, cached assets/i18n/hi.js, run by assets/i18n.js,
+// not in the page), and the menu and footer labels are in Hindi.
+const MENU_EN = ["Tax breaks", "Tax calendar", "Ask a question", "Tax myths", "Tax quiz", "Your home", "Home loan",
+  "Tax breaks by state", "Ask TaxBachat"];
+{
+  const root = path.resolve(__dirname, "../.."), hiDir = path.join(root, L), bad = [];
+  const js = fs.readFileSync(path.join(root, "assets/i18n/kn.js"), "utf8");
+  if (!js.includes('"code":"kn"') || !js.includes('"Tax calendar":"ತೆರಿಗೆ ಕ್ಯಾಲೆಂಡರ್"')) bad.push("assets/i18n/kn.js has no Kannada table");
+  const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
+  for (const a of ["i18n/kn.js", "i18n.js"]) if (!new RegExp("assets/" + a.replace(/[./]/g, "\\$&") + "\\?v=").test(sw)) bad.push("sw.js does not precache assets/" + a);
+  for (const d of Object.keys(CASES).concat(["../offline/kn"])) {
+    const f = path.join(hiDir, d, "index.html");
+    if (!fs.existsSync(f)) continue;
+    const h = fs.readFileSync(f, "utf8");
+    if (h.length > 100 * 1024) bad.push(d + ": " + h.length + " bytes (over 100 KB)");
+    if (d !== "../offline/kn" && !/<script src="[^"]*assets\/i18n\/kn\.js\?v=[0-9a-f]+" defer><\/script><script src="[^"]*assets\/i18n\.js\?v=[0-9a-f]+" defer>/.test(h)) bad.push(d + ": does not load assets/i18n/kn.js then assets/i18n.js");
+    const text = new Set(h.replace(/<(script|style|noscript)\b[\s\S]*?<\/\1>/g, "").split(/<[^>]*>/).map((t) => t.trim()));
+    const left = MENU_EN.filter((t) => text.has(t));
+    if (left.length) bad.push(d + ": English labels left: " + left.join(", "));
+  }
+  if (bad.length) { console.log("FAIL: built Kannada pages\n  " + bad.join("\n  ")); process.exit(1); }
+}
+// Words that may stay Latin inside Kannada text: terms, forms and abbreviations the site keeps in English.
+const OK = /\b(80[A-Z]{1,6}|TDS|TCS|HRA|PF|NPS|CTC|DA|EPF|PPF|ELSS|LTA|PAN|FD|RD|UPI|AIS|ITR|CSV|PDF|Excel|WhatsApp|Form|TaxBachat|SIP|lakh|crore)\b/g;
+const nums = (s) => (s.match(/[−-]?₹\d(?:[\d,]*\d)?(?:\.\d+)?|\d+(?:\.\d+)?%?/g) || []).sort().join(" ");
+
+(async () => {
+  const { srv, base } = await serve();
+  const browser = await chromium.launch();
+  let fail = 0, n = 0;
+  for (const [slug, qs] of Object.entries(CASES)) {
+    for (const q of qs) {
+      const res = {};
+      for (const [k, rel] of [["en", slug + "/"], ["hi", L + "/" + slug + "/"]]) {
+        const p = await browser.newPage();
+        const errs = [];
+        p.on("pageerror", (e) => errs.push(e.message));
+        await p.goto(base + rel + (q ? "?" + q : ""));
+        await p.waitForTimeout(400);
+        if (k === "hi") await p.evaluate(() => {
+          window.__sent = [];
+          TB.copyText = (t) => window.__sent.push(["copy", t]);
+          TB.whatsapp = (t) => window.__sent.push(["wa", t]);
+          for (const id of ["tcopy", "twa", "egwa"]) { const b = document.getElementById(id); if (b) b.click(); }
+        });
+        res[k] = await p.evaluate(() => {
+          const o = document.querySelector(".calc .out, #tout, .out");
+          const english = [], w = document.createTreeWalker(o, NodeFilter.SHOW_TEXT);
+          for (let t; (t = w.nextNode());) if (!t.parentElement.closest("script,style,noscript")) english.push(t.nodeValue.trim());
+          // The footnote of assumptions is worded differently on each page, so the figures are compared without it.
+          const c = o.cloneNode(true);
+          [...c.children].filter((x) => x.matches("p.small:not([id])")).forEach((x) => x.remove());
+          document.body.appendChild(c);
+          const text = c.innerText;
+          c.remove();
+          return { text, nodes: english.filter(Boolean), sent: window.__sent || [] };
+        });
+        res[k].errs = errs;
+        await p.close();
+      }
+      n++;
+      const bad = [];
+      if (res.en.errs.length || res.hi.errs.length) bad.push("script errors: " + res.hi.errs.concat(res.en.errs).join("; "));
+      const a = nums(res.en.text.replace(/\d{4}-\d{2}/g, "")), b = nums(res.hi.text.replace(/\d{4}-\d{2}/g, ""));
+      if (a !== b) bad.push("figures differ\n  en: " + a.slice(0, 900) + "\n  hi: " + b.slice(0, 900));
+      const left = res.hi.nodes.filter((t) => /[A-Za-z]{4,}/.test(t.replace(OK, "").replace(/\([^)]*\)/g, "")) && !KN.test(t));
+      if (left.length) bad.push("English left in the result: " + left.slice(0, 4).join(" | "));
+      // Copy result and Share on WhatsApp: every line with words (the link aside) is in Kannada.
+      for (const [how, t] of res.hi.sent) {
+        const lines = t.split("\n").map((x) => x.replace(/https?:\/\/\S+/g, "").trim()).filter((x) => /[A-Za-z]{4,}/.test(x.replace(OK, "").replace(/\([^)]*\)/g, "")) && !KN.test(x));
+        if (lines.length) bad.push(how + " text in English: " + lines.slice(0, 3).join(" | "));
+      }
+      if (bad.length) { fail++; console.log("FAIL " + L + "/" + slug + "/ ?" + q + "\n  " + bad.join("\n  ")); }
+    }
+  }
+  // The page chrome: html lang, the header bar, the footer note and the menu and footer link lists are in Kannada.
+  for (const slug of Object.keys(CASES)) {
+    const p = await browser.newPage();
+    await p.goto(base + L + "/" + slug + "/");
+    await p.waitForTimeout(500);
+    const c = await p.evaluate(() => ({ lang: document.documentElement.lang, menu: document.querySelector("details.menu summary").textContent,
+      foot: document.querySelector("footer > .w > p").textContent, priv: document.querySelector("footer .tb-priv").textContent,
+      links: [...document.querySelectorAll(".mp a, .mp b, footer nav.sitemap a, footer nav.sitemap h2")].map((a) => a.textContent.trim()) }));
+    n++;
+    const bad = [];
+    if (c.lang !== L) bad.push("html lang is " + c.lang);
+    if (!KN.test(c.menu) || !KN.test(c.foot) || !KN.test(c.priv)) bad.push("header or footer not in Kannada: " + c.menu + " | " + c.foot.slice(0, 40) + " | " + c.priv.slice(0, 40));
+    const en = c.links.filter((t) => MENU_EN.includes(t));
+    if (en.length || !c.links.some((t) => KN.test(t))) bad.push("menu or footer links in English: " + en.join(", "));
+    if (bad.length) { fail++; console.log("FAIL " + L + "/" + slug + "/ chrome\n  " + bad.join("\n  ")); }
+    await p.close();
+  }
+  await browser.close(); srv.close();
+  console.log(n + " input sets checked, " + fail + " failed");
+  process.exit(fail ? 1 : 0);
+})();

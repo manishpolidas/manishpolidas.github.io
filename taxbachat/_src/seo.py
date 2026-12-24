@@ -54,7 +54,7 @@ def fit_desc(desc):
     d = " ".join(desc.split())
     if len(d) > DESC_MAX:
         out = ""
-        for s in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9₹“‘\"(])", d):
+        for s in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9₹“‘\"(])|(?<=[।॥۔])\s+", d):
             if len((out + " " + s).strip()) > DESC_MAX:
                 break
             out = (out + " " + s).strip()

@@ -1,4 +1,4 @@
-"""Gujarati (gu): nineteen calculator pages at gu/<slug>/, and the table static/i18n.js applies in the browser
+"""Gujarati (gu): twenty calculator pages at gu/<slug>/, and the table static/i18n.js applies in the browser
 (assets/i18n/gu.js). Built the same way as Hindi (tools/i18n/hi/): words.py (W, fragments), ui.py (E, whole texts
 shared by the pages), runtime.py (P, patterns shared by the pages), calc/<slug>.py (each page's PAGE and its own E, W,
 P), CHROME (the words around a calculator page, which tools/i18n/site.py builds), REVIEW.md (the checklist for a
@@ -34,6 +34,8 @@ P_ORDER = ["swp-tax-calculator", "tds-late-interest-fee-calculator", "business-s
            "presumptive-tax-calculator", "senior-citizen-tax-calculator", "home-loan-tax-calculator",
            "gratuity-calculator", "ppf-ssy-keep-alive-checker",
            "tds-rest-of-year-calculator", "tax-year-converter"]
+SLUGS.append("property-purchase-tds-calculator")   # as Hindi (hi-expansion calc21)
+P_ORDER.insert(0, "property-purchase-tds-calculator")
 
 CALC = {s: load(s) for s in SLUGS}
 assert set(P_ORDER) <= set(SLUGS) and not [s for s in SLUGS if s not in P_ORDER and CALC[s].P]

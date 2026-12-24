@@ -7,7 +7,9 @@ reviewer below) only once every box is ticked.
 ## What to read
 
 - [ ] `ui.py` (E): labels, buttons, hints and the result sentences of the first six calculators, the site menu and
-      footer. The last block ("Gujarati only") covers English that `static/site.js` writes on non-Hindi pages.
+      footer. The "A4" block covers what the shared scripts write (print summary, result bar, "(file now)").
+- [ ] The last block of `runtime.py` ("Gujarati only"): the WhatsApp share sentences and "Copy result" lines.
+      `__init__.py` also adds a tag-less copy of every entry with `<em>`, for the copied text.
 - [ ] `runtime.py` (P): the templates (the Gujarati side) of each pattern. `$1`, `$2`.. are numbers, dates or words the
       calculator fills in; check the sentence reads well with each in place, including the postposition glued to it
       (`$1નો`, `$1માં`, `$1થી`, `$1ના રોજ`).
@@ -39,6 +41,8 @@ reviewer below) only once every box is ticked.
 | Assessing Officer | આકારણી અધિકારી (Assessing Officer) | |
 | books of account | હિસાબી ચોપડા | |
 | page | પેજ | |
+| buyer / seller (property TDS) | ખરીદનાર / વેચનાર | |
+| stamp duty value | સ્ટેમ્પ ડ્યૂટી મૂલ્ય | |
 | enter (a figure) | નાખો | |
 
 Loanwords kept in Latin script: TDS, TCS, HRA, PF, EPF, PPF, NPS, ELSS, CTC, FD, RD, UPI, PAN, AIS, ITR-n, Form n,

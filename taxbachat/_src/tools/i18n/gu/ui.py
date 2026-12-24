@@ -702,10 +702,17 @@ E.update({
 })
 # ==== end round 62 ====
 
-# ---- Gujarati only: English text static/site.js and static/rbar.js write on any non-Hindi page (Hindi has it hard-coded there).
+# ==== A4: words the shared scripts write in every language (site.js, tools.js, rbar.js; RUNTIME_KEYS in
+# tools/i18n/site.py; tests/i18n_coverage.py checks each built language has them) ====
 E.update({
+    "(file now)": "(હમણાં રિટર્ન ભરો)",
     "Skip to calculator": "કેલ્ક્યુલેટર પર જાઓ",
-    "Your inputs": "તમે આપેલી માહિતી",
-    "See result": "પરિણામ જુઓ",   # static/rbar.js, the result bar on phones
     "Result": "પરિણામ",
+    "See result": "પરિણામ જુઓ",
+    "Your inputs": "તમે આપેલી માહિતી",
+    "Printed on {day}": "પ્રિન્ટની તારીખ: {day}",
+    "Information, not advice. Not an official computation or form.": "આ માહિતી છે, સલાહ નથી. આ કોઈ સત્તાવાર ગણતરી કે ફૉર્મ નથી.",
+    "Made with TaxBachat on {day}.": "TaxBachat પર {day}ના રોજ બનાવ્યું.",
+    "Made with TaxBachat on {day}; figures for tax year {year}.": "TaxBachat પર {day}ના રોજ બનાવ્યું; આંકડા ટેક્સ વર્ષ {year} માટે.",
 })
+# ==== end A4 ====

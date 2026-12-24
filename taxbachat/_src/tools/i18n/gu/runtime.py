@@ -304,16 +304,6 @@ P[:0] = [
 ]
 # ==== end round 60 ====
 
-# ---- Gujarati only: English text static/site.js writes on any non-Hindi page (the year menu and the print summary).
-P += [
-    (r"^(\d{4}-\d{2}) \(file now\)$", "$1 (હમણાં રિટર્ન ભરો)"),
-    (r"^Printed on (.+)$", "પ્રિન્ટની તારીખ: $1"),
-    (r"^Information, not advice\. Not an official computation or form\. Made with TaxBachat on (.+?); figures for tax year (\d{4}-\d{2})\.$",
-     "આ માહિતી છે, સલાહ નથી. આ કોઈ સત્તાવાર ગણતરી કે ફૉર્મ નથી. TaxBachat પર $1ના રોજ બનાવ્યું; આંકડા ટેક્સ વર્ષ $2 માટે."),
-    (r"^Information, not advice\. Not an official computation or form\. Made with TaxBachat on (.+?)\.$",
-     "આ માહિતી છે, સલાહ નથી. આ કોઈ સત્તાવાર ગણતરી કે ફૉર્મ નથી. TaxBachat પર $1ના રોજ બનાવ્યું."),
-]
-
 # ---- Gujarati only: lines of "Copy result" and the WhatsApp message (static/tools.js text()/TB.msg) that had no
 # entry: the share sentences, the "Worked on tax year .. <link>" line and "label: value" rows whose label has a colon.
 from tools.i18n.rx import A as _A
@@ -332,4 +322,8 @@ P[:0] = [
     (r"^(.+): my advance tax for " + _YR + r"\.$", "$1: $2 માટે મારો એડવાન્સ ટેક્સ."),
     (r"^((?:PPF|Sukanya): [^:]+): (.+)$", "$1: $2"),
     (r"^(Your co-owner’s share: (?:interest|principal)): (.+)$", "$1: $2"),
+    (r"^(.+?): (None: the 2025 Act dropped the term)$", "$1: $2"),
 ]
+# Last of all: a "label: value" line of Copy result (TB.msg translates only the label of a line it has no entry for);
+# each side is looked up on its own, so a value with its own entry comes out translated too.
+P.append((r"^([^:<>\n]{2,80}): (.+)$", "$1: $2"))

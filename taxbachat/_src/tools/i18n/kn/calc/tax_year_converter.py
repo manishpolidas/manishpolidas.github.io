@@ -50,6 +50,13 @@ E = {
 }
 
 P = [
+    # Without the <em> (what Copy result and WhatsApp send), and a row whose label has ": " (found by i18n_parity.js).
+    (r"^Financial year (\d{4}-\d{2}): older than this page covers$", "ಹಣಕಾಸು ವರ್ಷ $1: ಈ ಪುಟದ ಮಿತಿಗಿಂತ ಹಳೆಯದು"),
+    (r"^Financial year (\d{4}-\d{2}): assessment year (\d{4}-\d{2}), under the Income-tax Act, 1961$",
+     "ಹಣಕಾಸು ವರ್ಷ $1: ಮೌಲ್ಯಮಾಪನ ವರ್ಷ $2, ಆದಾಯ ತೆರಿಗೆ ಕಾಯ್ದೆ, 1961ರ ಅಡಿಯಲ್ಲಿ"),
+    (r"^(Date or year|Year|Assessment year|Financial year \(previous year\)|Law): (.+)$", "$1: $2"),
+    (r"^Tax year (\d{4}-\d{2}): not added yet$", "ತೆರಿಗೆ ವರ್ಷ $1: ಇನ್ನೂ ಸೇರಿಸಿಲ್ಲ"),
+    (r"^((?:Tax year )?\d{4}-\d{2} \(\d{1,2} \w+ \d{4} to \d{1,2} \w+ \d{4}\)): (.+)$", "$1: $2"),
     # tax-year-converter
     (r"^Financial year (\d{4}-\d{2})$", "ಹಣಕಾಸು ವರ್ಷ $1"),
     (r"^Earned on " + D + r"$", "ಆದಾಯದ ದಿನಾಂಕ: $1"),

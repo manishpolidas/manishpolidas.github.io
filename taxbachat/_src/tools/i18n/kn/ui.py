@@ -704,3 +704,17 @@ E.update({
     "Your return so far: CAGR and XIRR": "ಇಲ್ಲಿಯವರೆಗಿನ ನಿಮ್ಮ ರಿಟರ್ನ್: CAGR ಮತ್ತು XIRR",
 })
 # ==== end round 62 ====
+
+
+# ==== A4: words the shared scripts write in every language (site.js, tools.js, rbar.js; RUNTIME_KEYS in site.py) ====
+E.update({
+    "(file now)": "(ಈಗಲೇ ರಿಟರ್ನ್ ಸಲ್ಲಿಸಿ)",
+    "Skip to calculator": "ನೇರವಾಗಿ ಕ್ಯಾಲ್ಕುಲೇಟರ್‌ಗೆ ಹೋಗಿ",
+    "Result": "ಫಲಿತಾಂಶ",
+    "See result": "ಫಲಿತಾಂಶ ನೋಡಿ",
+    "Your inputs": "ನೀವು ನಮೂದಿಸಿದ ವಿವರಗಳು",
+    "Printed on {day}": "ಪ್ರಿಂಟ್ ಮಾಡಿದ ದಿನಾಂಕ: {day}",
+    "Information, not advice. Not an official computation or form.": "ಮಾಹಿತಿ, ಸಲಹೆ ಅಲ್ಲ. ಇದು ಅಧಿಕೃತ ಲೆಕ್ಕಾಚಾರ ಅಥವಾ ಫಾರ್ಮ್ ಅಲ್ಲ.",
+    "Made with TaxBachat on {day}.": "{day}ರಂದು TaxBachat ಬಳಸಿ ತಯಾರಿಸಲಾಗಿದೆ.",
+    "Made with TaxBachat on {day}; figures for tax year {year}.": "{day}ರಂದು TaxBachat ಬಳಸಿ ತಯಾರಿಸಲಾಗಿದೆ; ಅಂಕಿಗಳು ತೆರಿಗೆ ವರ್ಷ {year}ಕ್ಕೆ.",
+})

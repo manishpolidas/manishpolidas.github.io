@@ -78,6 +78,13 @@ and ITR numbers, section numbers, "e-filing", TRACES, WhatsApp, Excel.
 - [ ] `ui.py` "Not understood: type a number like 12,00,000 or 12 lakh" keeps "12 lakh" in Latin because the input
       parser reads only English words; confirm that is acceptable or whether the parser should also read "ಲಕ್ಷ".
 - [ ] Short month labels (Jan, Feb, ...) are given the full Kannada month names.
+- [ ] Patterns added for Kannada only (top of `runtime.py` and of `calc/tax_year_converter.py`): the plain-text
+      verdicts and "label: value" rows that Copy result and the WhatsApp message send. Read a copied result or two.
+- [ ] Month names before a case ending: "$1 ತಿಂಗಳಿನಿಂದ ಮಾರ್ಚ್‌ವರೆಗೆ" ("January to March") avoids inflecting the month;
+      "₹4 ಲಕ್ಷ ವರೆಗೆ" (space) avoids "ಲಕ್ಷವರೆಗೆ"; "basic"/"the wage ceiling" are in the genitive (ಮೂಲ ವೇತನದ / ವೇತನ ಮಿತಿಯ)
+      because they are only used as "$2 $1" (12% of basic). Check these read well.
+- [ ] The shared-script words (`RUNTIME_KEYS`, A4 block at the end of `ui.py`): "Printed on {day}", "Made with
+      TaxBachat on {day}." etc.
 
 ## After review
 

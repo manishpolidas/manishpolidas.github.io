@@ -1,0 +1,78 @@
+# Malayalam: native-speaker review checklist
+
+STATUS in `__init__.py` is `"draft"`: the Malayalam was written with machine help (from the English keys, with the
+Hindi package as the model) and has not been read by a Malayalam-speaking reviewer. Set it to `"reviewed"` (with the
+date and reviewer below) only once every box is ticked.
+
+## What to read
+
+- [ ] `ui.py` (E): labels, buttons, hints and the result sentences of the first six calculators, the site menu and footer.
+- [ ] `runtime.py` (P): the templates (the Malayalam side) of each pattern. `$1`, `$2`.. are numbers, dates or words
+      the calculator fills in; check the sentence reads well with each in place (try one of the example inputs).
+- [ ] `words.py` (W): "new"/"old", months, states and other fragments that are put inside sentences.
+- [ ] `calc/<slug>.py`, one per page: PAGE (title, desc, h1, lede, small, secs) and the page's own E, W, P.
+- [ ] `__init__.py`: CHROME (the words around every calculator page) and the filing-season strip in `add_season()`.
+- [ ] Each built page at `ml/<slug>/`, read in a browser with the example inputs and a few of your own; a sentence
+      left in English is a missing entry (`node tests/lang_ml.js` lists the ones it finds).
+
+## What to check
+
+- [ ] Meaning: the Malayalam says what the English says, no more and no less. Hedged English ("usually", "may") stays
+      hedged (…ആകാം, …ചെയ്തേക്കാം).
+- [ ] Register: plain, everyday Malayalam as newspapers and bank letters write it, not literary or heavily Sanskritised.
+      English loanwords are kept where Malayalam readers use them (see the list below); check none sounds odd.
+- [ ] Legal names stay exact: section numbers (80C, 80CCD(1B), 234C, സെക്ഷൻ 393), form names (ITR-2, Form 16,
+      Form 26AS, Form 121), Act names and years are as in English.
+- [ ] Numbers: Latin digits with Indian grouping (₹12,00,000; ₹1.5 ലക്ഷം). Never Malayalam digits.
+- [ ] Dates: "31 ജൂലൈ 2027" (day, Malayalam month, year), as `ml_date()` writes them. Check whether "2027 ജൂലൈ 31"
+      would read better; if so it has to change in every template, not one by one.
+- [ ] Suffixes on filled-in pieces. Malayalam joins case endings to words; a template cannot inflect `$1`, so the
+      templates either put a postposition after it as a separate word (`$1 വരെ`, `$1 മുതൽ`), use a hyphen after a
+      number or date (`$1-ൽ`, `$1-നകം`, `$1-ന്റെ`), or add a noun (a state is written "`$1` സംസ്ഥാനത്തെ സ്ലാബ്").
+      Read the result sentences with real values and fix any that read badly.
+- [ ] "$1 രീതി" with $1 = പുതിയ / പഴയ (W "new"/"old") reads naturally in every sentence.
+- [ ] Every page still says it is information, not advice, and that the English page prevails if the two differ.
+- [ ] Spelling is consistent (chillu letters ൻ ർ ൽ ൾ ൺ in atomic form, one spelling of each loanword).
+
+## Terms chosen (check these first)
+
+| English | Malayalam used |
+|---|---|
+| tax regime (new / old) | പുതിയ / പഴയ നികുതി രീതി; short "പുതിയ രീതി" (alternatives: സമ്പ്രദായം, റെജീം) |
+| deduction / exemption / rebate | കിഴിവ് / ഇളവ് / റിബേറ്റ് (rebate) |
+| standard deduction | സ്റ്റാൻഡേർഡ് ഡിഡക്ഷൻ (loanword, as in Malayalam news) |
+| taxable income | നികുതി ബാധകമായ വരുമാനം |
+| tax-free | നികുതിയില്ലാത്ത |
+| advance tax / self-assessment tax | മുൻകൂർ നികുതി / സ്വയം നിർണയ നികുതി |
+| cess / surcharge | സെസ് / സർചാർജ് |
+| capital gains, short-term / long-term | മൂലധന നേട്ടം, ഹ്രസ്വകാല / ദീർഘകാല |
+| basic pay, DA | അടിസ്ഥാന ശമ്പളം, ക്ഷാമബത്ത (DA) |
+| employer | തൊഴിലുടമ |
+| home loan, principal | ഭവന വായ്പ, മുതൽ |
+| house property | വീട്ടുവസ്തു |
+| set off / carry forward | തട്ടിക്കിഴിക്കുക / മുന്നോട്ട് കൊണ്ടുപോകുക |
+| presumptive (44AD/44ADA/44AE) | അനുമാനിത (presumptive) |
+| resident / non-resident | റസിഡന്റ് / നോൺ-റസിഡന്റ് |
+| turnover / receipts | വിറ്റുവരവ് / വരവ് |
+| dividend | ലാഭവിഹിതം (dividend) |
+| instalment | ഗഡു |
+| Section | സെക്ഷൻ (not "വകുപ്പ്", to match how forms and notices are discussed) |
+
+## Loanwords kept in Latin or transliterated
+
+Kept in Latin script: TDS, TCS, HRA, PF, EPF, NPS, PPF, ELSS, CTC, PAN, UPI, FD, RD, AIS, GST, LLP, HUF, SIP, NAV,
+STT, VDA, ITR-x, Form nnn, CSV, PDF, Excel, WhatsApp, TaxBachat, and the Act names in brackets.
+Transliterated: റീഫണ്ട്, റിട്ടേൺ, ഫയൽ ചെയ്യുക, പെൻഷൻ, ഗ്രാറ്റുവിറ്റി, ക്രിപ്റ്റോ, ബ്രോക്കറേജ്, സ്റ്റാമ്പ് ഡ്യൂട്ടി, പേറോൾ,
+സ്റ്റേറ്റ്മെന്റ്, ഓഡിറ്റ്, ഫേം, ബുക്ക് പ്രോഫിറ്റ്, വേരിയബിൾ പേ, അലവൻസ്, ശമ്പള സ്ലിപ്പ്.
+
+## Known soft spots
+
+- Short month names for the share-sale date pickers (ജനു, ഫെബ്രു, മാർ, …) in `calc/share_capital_gains_calculator.py`.
+- Ordinal parts ("5-ൽ 2-ാം ഭാഗം") in the home-loan and rental pages.
+- `W` " and surcharge" is ", സർചാർജ് (surcharge)" so "4% സെസ്$3 ഉൾപ്പെടെ" reads as a list.
+- Names of other states and union territories in `words.py`.
+
+## After review
+
+- [ ] Fixes made in the files above; `python3 build.py` (with ml enabled) and `node tests/lang_ml.js` pass.
+- [ ] STATUS = "reviewed"; reviewer and date: ____________________

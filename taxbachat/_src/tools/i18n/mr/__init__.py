@@ -1,4 +1,4 @@
-"""Marathi (mr): nineteen calculator pages at mr/<slug>/, and the table static/i18n.js applies in the browser
+"""Marathi (mr): twenty calculator pages at mr/<slug>/, and the table static/i18n.js applies in the browser
 (assets/i18n/mr.js). Built from the Hindi package's layout (tools/i18n/hi/), with the same English keys and regexes.
 
 Layout: words.py (W, fragments), ui.py (E, whole texts shared by the pages), runtime.py (P, patterns shared by the
@@ -39,6 +39,9 @@ P_ORDER = ["swp-tax-calculator", "tds-late-interest-fee-calculator", "business-s
            "gratuity-calculator", "ppf-ssy-keep-alive-checker",
            "tds-rest-of-year-calculator", "tax-year-converter"]
 
+# The 20th calculator, added to the Hindi package later (its "hi-expansion calc21" block).
+SLUGS.append("property-purchase-tds-calculator")
+P_ORDER.insert(0, "property-purchase-tds-calculator")
 CALC = {s: load(s) for s in SLUGS}
 assert set(P_ORDER) <= set(SLUGS) and not [s for s in SLUGS if s not in P_ORDER and CALC[s].P]
 PAGES = {s: CALC[s].PAGE for s in SLUGS}

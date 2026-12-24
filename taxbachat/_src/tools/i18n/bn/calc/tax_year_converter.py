@@ -47,8 +47,8 @@ E = {
     "That isn’t a financial year. Type it like 2021-22: two years in a row.": "এটা আর্থিক বছর নয়। এটা 2021-22-এর মতো লিখুন: পরপর দুটি বছর।",
     "Enter the date the income was earned.": "যে তারিখে আয় হয়েছে তা লিখুন।",
     "That isn’t a real date. Pick it from the calendar.": "এটা আসল তারিখ নয়। ক্যালেন্ডার থেকে বেছে নিন।",
-    "Date or year": "তারিখ বা বছর", "Year": "বছর", "Law": "আইন", "Assessment year": "মূল্যায়ন বছর (assessment year)",
-    "Financial year (previous year)": "আর্থিক বছর (পূর্ববর্তী বছর, previous year)",
+    "Date or year": "তারিখ বা বছর", "Year": "বছর", "Law": "আইন", "Assessment year": "মূল্যায়ন বছর",
+    "Financial year (previous year)": "আর্থিক বছর (পূর্ববর্তী বছর)",
     "Income-tax Act, 2025": "আয়কর আইন, 2025", "Income-tax Act, 1961": "আয়কর আইন, 1961",
     "None: the 2025 Act dropped the term": "কোনোটাই নয়: 2025-এর আইন এই শব্দটা তুলে দিয়েছে",
     "The belated and revised windows have closed; an updated return may still be open.":
@@ -56,6 +56,8 @@ E = {
 }
 
 P = [
+    # copied result lines, "label: value", where the value is itself a pattern (TB.msg would translate only the label)
+    (r"^(Financial year \(previous year\)|Assessment year|Tax year|Year|Date or year|Law): (.+)$", "$1: $2"),
     # tax-year-converter
     (r"^Financial year (\d{4}-\d{2})$", "আর্থিক বছর $1"),
     (r"^Earned on " + D + r"$", "আয়ের তারিখ: $1"),

@@ -93,7 +93,8 @@ try:
     for r in held["xr"]:
         check(re.search(rf"^  not published: xr/{re.escape(r)} coverage 0\.\d+", log, re.M), f"build log: xr/{r} not reported")
     nh = len(importlib.import_module("tools.i18n.hi").SLUGS)   # every Hindi calculator page is published
-    check(re.search(rf"^i18n hi \(Hindi\): {nh} of {nh} pages published", log, re.M), f"build log: Hindi not {nh} of {nh}")
+    m = re.search(r"^i18n hi \(Hindi\): (\d+) of (\d+) pages published", log, re.M)   # calculators plus any break/hub pages
+    check(m and m.group(1) == m.group(2) and int(m.group(1)) >= nh, f"build log: Hindi not all published, or fewer than {nh} calculators")
 
     # <html lang> and dir
     for c, rels in published.items():

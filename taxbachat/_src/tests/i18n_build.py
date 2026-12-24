@@ -73,7 +73,9 @@ if p.returncode:
 
 try:
     B, S = C.BASE, C.SITE
-    TAGS = {"en": "en-IN", "hi": "hi", "xx": "qaa", "xr": "qab-Arab"}
+    REAL = [x["code"] for x in i18n.LANGS if x.get("enabled") and x["code"] not in ("en", "xx", "xr")]   # real languages switched on
+    TAGS = {"en": "en-IN", "xx": "qaa", "xr": "qab-Arab", **{c: i18n.BY[c]["tag"] for c in REAL}}
+    RT = {c: i18n.BY[c]["tag"] for c in REAL}
 
     def read(rel):
         f = OUT / rel / "index.html"
@@ -115,7 +117,7 @@ try:
         head = s.split("</head>", 1)[0]
         a = re.findall(r'<link rel="alternate" hreflang="(.*?)" href="(.*?)">', head)
         m = re.search(r'<html [^>]*\bdata-langs="([^"]*)"', s)
-        if rel.startswith(("hi/", "xx/", "xr/", "languages/")) and not a and rel.count("/") == 1:
+        if rel.startswith(tuple(c + "/" for c in REAL) + ("xx/", "xr/", "languages/")) and not a and rel.count("/") == 1:
             continue  # the language guides and their index have their own cluster (tools/languages.py)
         if not a:
             check(m is None, f"{rel}: data-langs without hreflang links")
@@ -145,9 +147,9 @@ try:
             if other in alts:
                 check(dict(alts[other]) == d, f"{rel} and {other}: different hreflang clusters")
     cl = dict(alts.get("hra-calculator/", []))
-    check(set(cl) == {"en-IN", "hi", "qaa", "qab-Arab", "x-default"} and cl["x-default"] == S + "/hra-calculator/",
+    check(set(cl) == {"en-IN", "qaa", "qab-Arab", "x-default", *RT.values()} and cl["x-default"] == S + "/hra-calculator/",
           f"hra-calculator cluster {sorted(cl)}")
-    check(set(dict(alts.get("gratuity-calculator/", []))) == {"en-IN", "hi", "x-default"}, "gratuity cluster lists an unpublished version")
+    check(set(dict(alts.get("gratuity-calculator/", []))) == {"en-IN", "x-default", *(RT[c] for c in REAL if read(f"{c}/gratuity-calculator/"))}, "gratuity cluster lists an unpublished version")
     check(set(dict(alts.get("leave-encashment/", []))) == {"en-IN", "qaa", "x-default"}, "break page cluster")
     check(set(dict(alts.get("", []))) == {"en-IN", "qaa", "x-default"}, "home page cluster")
     check("calculators/" not in alts, "calculators/ has a cluster though xr's version was not published")
@@ -166,7 +168,7 @@ try:
     # sitemaps: an index, then one per language, each page in its own language's
     idx = (OUT / "sitemap.xml").read_text(encoding="utf-8")
     names = re.findall(r"<sitemap><loc>" + re.escape(S) + r"/(sitemap-[a-z]+\.xml)</loc>", idx)
-    check(idx.count("<sitemapindex") == 1 and names == ["sitemap-en.xml", "sitemap-hi.xml", "sitemap-xx.xml", "sitemap-xr.xml"],
+    check(idx.count("<sitemapindex") == 1 and names == ["sitemap-en.xml"] + [f"sitemap-{c}.xml" for c in REAL] + ["sitemap-xx.xml", "sitemap-xr.xml"],
           f"sitemap index lists {names}")
     seen = {}
     for nm in names:
@@ -178,7 +180,7 @@ try:
             check(u not in seen, f"{u} in {nm} and {seen.get(u)}")
             seen[u] = nm
             first = rel.split("/")[0]
-            want = first if first in ("hi", "xx", "xr") else "en"
+            want = first if first in (*REAL, "xx", "xr") else "en"
             check(code == want, f"{rel} is in {nm}")
             check(rel in pages, f"{nm}: {rel} not built")
     for c, rels in published.items():

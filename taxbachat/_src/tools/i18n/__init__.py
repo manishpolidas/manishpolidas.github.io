@@ -17,7 +17,7 @@ LANGS = [
     dict(code="en", tag="en-IN", name="English", native="English", script="Latin", iso15924="Latn", dir="ltr", enabled=True),
     dict(code="hi", tag="hi", name="Hindi", native="हिन्दी", script="Devanagari", iso15924="Deva", dir="ltr", enabled=True),
     dict(code="bn", tag="bn", name="Bengali", native="বাংলা", script="Bengali", iso15924="Beng", dir="ltr", enabled=False),
-    dict(code="mr", tag="mr", name="Marathi", native="मराठी", script="Devanagari", iso15924="Deva", dir="ltr", enabled=False),
+    dict(code="mr", tag="mr", name="Marathi", native="मराठी", script="Devanagari", iso15924="Deva", dir="ltr", enabled=True),
     dict(code="te", tag="te", name="Telugu", native="తెలుగు", script="Telugu", iso15924="Telu", dir="ltr", enabled=False),
     dict(code="ta", tag="ta", name="Tamil", native="தமிழ்", script="Tamil", iso15924="Taml", dir="ltr", enabled=False),
     dict(code="gu", tag="gu", name="Gujarati", native="ગુજરાતી", script="Gujarati", iso15924="Gujr", dir="ltr", enabled=False),

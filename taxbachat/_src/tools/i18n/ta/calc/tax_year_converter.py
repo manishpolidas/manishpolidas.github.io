@@ -50,6 +50,8 @@ E = {
 }
 
 P = [
+    # "Copy result" lines "label: value" (TB.msg translates a whole line, else only the label before ": ")
+    (r"^(Date or year|Year|Assessment year|Law|Financial year \(previous year\)): (.+)$", "$1: $2"),
     # tax-year-converter
     (r"^Financial year (\d{4}-\d{2})$", 'நிதியாண்டு $1'),
     (r"^Earned on " + D + r"$", '$1 அன்று ஈட்டியது'),

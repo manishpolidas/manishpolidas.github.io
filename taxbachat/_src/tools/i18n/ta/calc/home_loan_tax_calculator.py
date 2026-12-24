@@ -46,7 +46,7 @@ E = {
     "Rent you receive a year": 'ஆண்டுக்கு உங்களுக்குக் கிடைக்கும் வாடகை', "Your whole home’s rent": 'முழு வீட்டின் வாடகை',
     "Property tax you pay a year": 'ஆண்டுக்கு நீங்கள் கட்டும் சொத்து வரி',
     "The loan was to": 'கடன் எதற்கு', "Buy or build": 'வாங்க அல்லது கட்ட', "Repair or renovate": 'பழுதுபார்க்க அல்லது புதுப்பிக்க',
-    "Bought under construction, first-home deductions, stamp duty": 'கட்டுமானத்தில் இருக்கும்போது வாங்கியது, முதல் வீட்டுக் கழிவுகள், முத்திரைக் கட்டணம்',
+    "Bought under construction, first-home deductions, stamp duty": 'கட்டுமான நிலையில் வாங்கியது, முதல் வீடு, முத்திரைக் கட்டணம்',
     "When you got possession": 'வீடு உங்கள் கைக்கு வந்தபோது', "Or when building was completed": 'அல்லது கட்டுமானம் முடிந்தபோது',
     "Before April 2022, or none": 'ஏப்ரல் 2022-க்கு முன், அல்லது இல்லை', "2026-27, this year": '2026-27, இந்த ஆண்டு',
     "Not finished yet": 'இன்னும் முடியவில்லை',

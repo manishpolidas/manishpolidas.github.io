@@ -26,7 +26,7 @@ E = {
     "Start again": 'மீண்டும் தொடங்கு',
     "Save to my profile": 'என் சுயவிவரத்தில் சேமி',
     "Saved to your profile": 'உங்கள் சுயவிவரத்தில் சேமிக்கப்பட்டது',
-    "Optional": 'விருப்பத்தேர்வு',
+    "Optional": 'விருப்பம்',
     "Make a share card": 'பகிர்வு அட்டை உருவாக்கு',
     "Enter your numbers to see the result.": 'முடிவைப் பார்க்க உங்கள் தொகைகளை உள்ளிடுங்கள்.',
     "Something went wrong with these numbers.": 'இந்தத் தொகைகளில் ஏதோ தவறு நடந்தது.',
@@ -604,7 +604,7 @@ E.update({
 })
 # ---- site menu and footer link lists (build.py menu_links() and footer(); topic and reader names from config.py)
 E.update({
-    "Tax breaks": 'வரிச் சலுகைகள்', "All breaks, with filters": 'எல்லாச் சலுகைகளும், வடிகட்டிகளுடன்', "A to Z": 'அகர வரிசையில்',
+    "Tax breaks": 'சலுகைகள்', "All breaks, with filters": 'எல்லாச் சலுகைகள்', "A to Z": 'அகர வரிசை',
     "By state": 'மாநில வாரியாக', "Old to new section finder": 'பழைய பிரிவிலிருந்து புதிய பிரிவு',
     "All calculators": 'எல்லாக் கால்குலேட்டர்களும்', "Old vs new regime": 'பழைய vs புதிய வரி முறை',
     "Salary tax-saving simulator": 'சம்பள வரி மிச்ச சிமுலேட்டர்', "Professional tax planning": 'தொழில்முறை வரித் திட்டமிடல்',
@@ -705,3 +705,44 @@ E.update({
 
 # The mobile result bar (static/rbar.js writes these in English on every page but Hindi; the runtime translates them).
 E.update({"See result": "முடிவைப் பார்", "Result": "முடிவு"})
+
+# ==== Tamil: texts the shared scripts write (site.RUNTIME_KEYS); {day} and {year} are filled in after translation ====
+E.update({
+    "(file now)": "(இப்போதே தாக்கல் செய்யுங்கள்)",
+    "Skip to calculator": "நேரடியாகக் கால்குலேட்டருக்குச் செல்",
+    "Your inputs": "நீங்கள் உள்ளிட்டவை",
+    "Printed on {day}": "{day} அன்று அச்சிடப்பட்டது",
+    "Information, not advice. Not an official computation or form.": "இது தகவல், ஆலோசனை அல்ல. இது அதிகாரப்பூர்வக் கணக்கீடோ படிவமோ அல்ல.",
+    "Made with TaxBachat on {day}.": "{day} அன்று TaxBachat-இல் உருவாக்கப்பட்டது.",
+    "Made with TaxBachat on {day}; figures for tax year {year}.": "{day} அன்று TaxBachat-இல் உருவாக்கப்பட்டது; வரி ஆண்டு {year}-க்கான தொகைகள்.",
+})
+
+# ==== Tamil: the offline fallback page, offline/ta/ (the English tools/offline.py page with this table applied) ====
+E.update({
+    "Working offline": "ஆஃப்லைன் பயன்பாடு",
+    "You are offline, or this page has not been opened here before": "நீங்கள் ஆஃப்லைனில் இருக்கிறீர்கள், அல்லது இந்தப் பக்கம் இதற்கு முன் இங்கே திறக்கப்படவில்லை",
+    "TaxBachat keeps the pages you have already opened on this device, so they still open when the network is gone. This one has not been opened here yet, so there is no copy to show. Connect and open it once, and it will be there next time.":
+        "நீங்கள் ஏற்கனவே திறந்த பக்கங்களை TaxBachat இந்தச் சாதனத்தில் வைத்திருக்கிறது, எனவே நெட்வொர்க் இல்லாதபோதும் அவை திறக்கும். இந்தப் பக்கம் இன்னும் இங்கே திறக்கப்படவில்லை, எனவே காட்ட நகல் இல்லை. இணைப்பில் இருக்கும்போது ஒருமுறை திறந்தால், அடுத்த முறை இங்கே இருக்கும்.",
+    "Go to the home page": "முகப்புப் பக்கத்துக்குச் செல்",
+    "How offline use works": "ஆஃப்லைன் பயன்பாடு எப்படி வேலை செய்கிறது",
+    "The first time you open a page, your browser keeps a copy of it, and of the scripts and styles it needs, on this device only.":
+        "ஒரு பக்கத்தை முதன்முறையாகத் திறக்கும்போது, உங்கள் பிரவுசர் அதன் நகலையும், அதற்குத் தேவையான ஸ்கிரிப்ட்கள், ஸ்டைல்களின் நகலையும் இந்தச் சாதனத்தில் மட்டும் வைத்துக்கொள்கிறது.",
+    "With a network, you always get the latest page. Without one, you get the saved copy, and the page says “Available offline”.":
+        "நெட்வொர்க் இருக்கும்போது எப்போதும் புதிய பக்கம் கிடைக்கும். இல்லாதபோது சேமித்த நகல் கிடைக்கும், பக்கத்தில் “ஆஃப்லைனிலும் கிடைக்கும்” என்று காட்டும்.",
+    "The calculators work the same offline: they run in your browser, and what you type is never sent anywhere.":
+        "கால்குலேட்டர்கள் ஆஃப்லைனிலும் அதே போல வேலை செய்யும்: அவை உங்கள் பிரவுசரிலேயே இயங்குகின்றன, நீங்கள் உள்ளிடுவது எங்கும் அனுப்பப்படாது.",
+    "The PDF reader and the photo reader (OCR) are large. They are saved only after you have used them once.":
+        "PDF ரீடரும் புகைப்பட ரீடரும் (OCR) பெரியவை. நீங்கள் ஒருமுறை பயன்படுத்திய பிறகே அவை சேமிக்கப்படும்.",
+    "Figures and dates on a saved page are as they were when you last opened it. Check the home page when you are back online.":
+        "சேமித்த பக்கத்தில் உள்ள தொகைகளும் தேதிகளும் நீங்கள் கடைசியாகத் திறந்தபோது இருந்தபடியே இருக்கும். மீண்டும் இணைப்பில் வந்ததும் முகப்புப் பக்கத்தைப் பாருங்கள்.",
+    "Install it like an app": "ஆப் போல நிறுவுங்கள்",
+    "On a phone or computer where your browser allows it, an “Install app” button appears at the bottom of the page. It adds a TaxBachat icon to your home screen or desktop. It is the same site, opened in its own window, and it is not an official app of any government body.":
+        "உங்கள் பிரவுசர் அனுமதிக்கும் போன் அல்லது கணினியில், பக்கத்தின் கீழே “ஆப்பை நிறுவு” பொத்தான் தோன்றும். அது உங்கள் முகப்புத் திரையில் அல்லது டெஸ்க்டாப்பில் TaxBachat ஐகானைச் சேர்க்கும். அது அதே தளம், தனிச் சாளரத்தில் திறக்கும்; இது எந்த அரசு அமைப்பின் அதிகாரப்பூர்வ ஆப்பும் அல்ல.",
+    "Remove the saved copy": "சேமித்த நகலை நீக்குதல்",
+    "Clear this site’s data in your browser.": "உங்கள் பிரவுசரில் இந்தத் தளத்தின் தரவை அழியுங்கள்.",
+    "explains what is kept and how to clear it. Information, not advice.": "எது வைக்கப்படுகிறது, அதை எப்படி அழிப்பது என்று விளக்குகிறது. இது தகவல், ஆலோசனை அல்ல.",
+    "Works offline and installable | TaxBachat": "ஆஃப்லைனிலும் வேலை செய்யும், நிறுவலாம் | TaxBachat",
+    "Works offline and installable": "ஆஃப்லைனிலும் வேலை செய்யும், நிறுவலாம்",
+    "TaxBachat keeps the pages you open on your own device, so they open without a network. How it works, and how to install it or clear it.":
+        "நீங்கள் திறக்கும் பக்கங்களை TaxBachat உங்கள் சொந்தச் சாதனத்திலேயே வைத்திருக்கிறது, எனவே நெட்வொர்க் இல்லாமலும் அவை திறக்கும். இது எப்படி வேலை செய்கிறது, எப்படி நிறுவுவது அல்லது அழிப்பது.",
+})

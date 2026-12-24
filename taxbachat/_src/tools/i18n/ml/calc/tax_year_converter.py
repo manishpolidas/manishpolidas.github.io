@@ -50,6 +50,11 @@ E = {
 }
 
 P = [
+    # The lines "Copy result" and WhatsApp send (tags stripped; rows as "label: value"), found by tests/i18n_parity.js.
+    (r"^Financial year (\d{4}-\d{2}): assessment year (\d{4}-\d{2}), under the Income-tax Act, 1961$",
+     "സാമ്പത്തിക വർഷം $1: അസസ്മെന്റ് വർഷം $2, ആദായനികുതി നിയമം, 1961 പ്രകാരം"),
+    (r"^Financial year (\d{4}-\d{2}): older than this page covers((?: \S+)?)$", "സാമ്പത്തിക വർഷം $1: ഈ പേജിന്റെ പരിധിക്ക് മുമ്പുള്ളത്$2"),
+    (r"^(Date or year|Year|Assessment year|Law|Financial year \(previous year\)): (.+)$", "$1: $2"),
     # tax-year-converter
     (r"^Financial year (\d{4}-\d{2})$", "സാമ്പത്തിക വർഷം $1"),
     (r"^Earned on " + D + r"$", "ലഭിച്ചത് $1-ന്"),
@@ -62,8 +67,8 @@ P = [
     (r"^Tax year <em>(\d{4}-\d{2})</em>, under the Income-tax Act, 2025$", "നികുതി വർഷം <em>$1</em>, ആദായനികുതി നിയമം, 2025 പ്രകാരം"),
     (r"^The 2025 Act has no assessment year: income earned from " + D + r" to " + D + r" is tax year (\d{4}-\d{2}), and that is the label on its return\.$",
      "2025-ലെ നിയമത്തിൽ അസസ്മെന്റ് വർഷമില്ല: $1 മുതൽ $2 വരെ ലഭിച്ച വരുമാനം നികുതി വർഷം $3 ആണ്, അതിന്റെ റിട്ടേണിലെ പേരും അതുതന്നെ."),
-    (r"^Tax year (\d{4}-\d{2}) \(" + D + r" to " + D + r"\)$", "നികുതി വർഷം $1 ($2 മുതൽ $3 വരെ)"),
-    (r"^(\d{4}-\d{2}) \(" + D + r" to " + D + r"\)$", "$1 ($2 മുതൽ $3 വരെ)"),
+    (r"^Tax year (\d{4}-\d{2}) \(" + D + r" to " + D + r"\)$", "$1 ($2 – $3)"),
+    (r"^(\d{4}-\d{2}) \(" + D + r" to " + D + r"\)$", "$1 ($2 – $3)"),
     (r"^The return for (\d{4}-\d{2}) is due by " + D + r" for most people\.$", "മിക്കവർക്കും $1-ലെ റിട്ടേണിന്റെ അവസാന തീയതി $2 ആണ്."),
     (r"^Work out the tax: the " + _LNK + r"income tax calculator(</a>), " + _LNK + r"old or new regime(</a>) and the " + _LNK + r"advance tax calculator(</a>)\.$",
      "നികുതി കണക്കാക്കുക: $1ആദായനികുതി കാൽക്കുലേറ്റർ$2, $3പഴയതോ പുതിയതോ രീതി$4, $5മുൻകൂർ നികുതി കാൽക്കുലേറ്റർ$6."),

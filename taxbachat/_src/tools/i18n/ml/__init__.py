@@ -38,6 +38,9 @@ P_ORDER = ["swp-tax-calculator", "tds-late-interest-fee-calculator", "business-s
            "gratuity-calculator", "ppf-ssy-keep-alive-checker",
            "tds-rest-of-year-calculator", "tax-year-converter"]
 
+# The 20th page, as Hindi (hi-expansion calc21).
+SLUGS.extend(["property-purchase-tds-calculator"])
+P_ORDER.insert(0, "property-purchase-tds-calculator")
 CALC = {s: load(s) for s in SLUGS}
 assert set(P_ORDER) <= set(SLUGS) and not [s for s in SLUGS if s not in P_ORDER and CALC[s].P]
 PAGES = {s: CALC[s].PAGE for s in SLUGS}
@@ -52,8 +55,8 @@ CHROME = dict(
     no_ca="ഒരു ചാർട്ടേഡ് അക്കൗണ്ടന്റും ഇത് പരിശോധിച്ചിട്ടില്ല.",
 )
 
-TABLE = engine.Table(e_parts=[ui.E] + [CALC[s].E for s in SLUGS] + [runtime.E_COPY],
-                     w_parts=[words.W] + [CALC[s].W for s in SLUGS] + [runtime.W_COPY],
+TABLE = engine.Table(e_parts=[ui.E] + [CALC[s].E for s in SLUGS],
+                     w_parts=[words.W] + [CALC[s].W for s in SLUGS],
                      p_parts=[CALC[s].P for s in P_ORDER] + [runtime.P])
 E, W, P = TABLE.E, TABLE.W, TABLE.P
 tr, tr_html, table_json = TABLE.tr, TABLE.tr_html, TABLE.table_json

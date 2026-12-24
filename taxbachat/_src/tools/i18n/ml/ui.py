@@ -702,3 +702,60 @@ E.update({
     "Your return so far: CAGR and XIRR": "ഇതുവരെയുള്ള നിങ്ങളുടെ റിട്ടേൺ: CAGR, XIRR",
 })
 # ==== end round 62 ====
+
+
+# ==== A4: words the shared scripts write in every language (site.js, tools.js, rbar.js; site.RUNTIME_KEYS) ====
+E.update({
+    "(file now)": "(ഇപ്പോൾ ഫയൽ ചെയ്യുക)",
+    "Skip to calculator": "കാൽക്കുലേറ്ററിലേക്ക് പോകുക",
+    "Result": "ഫലം",
+    "See result": "ഫലം കാണുക",
+    "Your inputs": "നിങ്ങൾ നൽകിയ വിവരങ്ങൾ",
+    "Printed on {day}": "{day}-ന് പ്രിന്റ് ചെയ്തത്",
+    "Information, not advice. Not an official computation or form.": "വിവരം മാത്രം, ഉപദേശമല്ല. ഇത് ഔദ്യോഗിക കണക്കോ ഫോമോ അല്ല.",
+    "Made with TaxBachat on {day}.": "{day}-ന് TaxBachat ഉപയോഗിച്ച് തയ്യാറാക്കിയത്.",
+    "Made with TaxBachat on {day}; figures for tax year {year}.": "{day}-ന് TaxBachat ഉപയോഗിച്ച് തയ്യാറാക്കിയത്; കണക്കുകൾ നികുതി വർഷം {year}-ലേക്ക്.",
+})
+# ==== end A4 ====
+
+# ==== Malayalam: verdicts as "Copy result" and WhatsApp send them (tags stripped); see runtime.py, found by tests/lang_ml.js ====
+E.update({"No advance tax needed": "മുൻകൂർ നികുതി ആവശ്യമില്ല", "No advance tax for you": "നിങ്ങൾക്ക് മുൻകൂർ നികുതി ബാധകമല്ല",
+          "No tax on these sales": "ഈ വിൽപ്പനകൾക്ക് നികുതിയില്ല", "Your advance tax is fully paid": "നിങ്ങളുടെ മുൻകൂർ നികുതി മുഴുവനും അടച്ചു",
+          "Your advance tax was fully paid": "നിങ്ങളുടെ മുൻകൂർ നികുതി മുഴുവനും അടച്ചിരുന്നു",
+          "No interest or fee on these dates": "ഈ തീയതികളിൽ പലിശയോ ഫീസോ ഇല്ല",
+          "No tax on these withdrawals": "ഈ പിൻവലിക്കലുകൾക്ക് നികുതിയില്ല",
+          "The new regime is cheaper for you": "നിങ്ങൾക്ക് പുതിയ രീതിയാണ് ചെലവ് കുറഞ്ഞത്",
+          "Even filled up, the old regime costs the same as the new": "എല്ലാം നികത്തിയാലും പഴയ രീതിക്ക് പുതിയതിന്റെ അതേ ചെലവ്",
+          "The window for 2026-27 has closed": "2026-27-ലേക്കുള്ള സമയം അവസാനിച്ചു",
+          "Your tax: nil": "നിങ്ങളുടെ നികുതി: ഇല്ല"})
+
+# ==== Malayalam: the offline fallback page, offline/ml/ (the English tools/offline.py page with this table applied) ====
+E.update({
+    "Working offline": "ഓഫ്‌ലൈൻ ഉപയോഗം",
+    "You are offline, or this page has not been opened here before": "നിങ്ങൾ ഓഫ്‌ലൈനിലാണ്, അല്ലെങ്കിൽ ഈ പേജ് ഇവിടെ മുമ്പ് തുറന്നിട്ടില്ല",
+    "TaxBachat keeps the pages you have already opened on this device, so they still open when the network is gone. This one has not been opened here yet, so there is no copy to show. Connect and open it once, and it will be there next time.":
+        "നിങ്ങൾ ഇതിനകം തുറന്ന പേജുകൾ TaxBachat ഈ ഉപകരണത്തിൽ സൂക്ഷിക്കുന്നു, അതിനാൽ നെറ്റ്‌വർക്ക് ഇല്ലെങ്കിലും അവ തുറക്കും. ഈ പേജ് ഇവിടെ ഇതുവരെ തുറന്നിട്ടില്ല, അതിനാൽ കാണിക്കാൻ പകർപ്പില്ല. നെറ്റ്‌വർക്കുമായി ബന്ധിപ്പിച്ച് ഒരിക്കൽ തുറക്കുക, അടുത്ത തവണ അത് ഇവിടെയുണ്ടാകും.",
+    "Go to the home page": "ഹോം പേജിലേക്ക് പോകുക",
+    "How offline use works": "ഓഫ്‌ലൈൻ ഉപയോഗം എങ്ങനെ",
+    "The first time you open a page, your browser keeps a copy of it, and of the scripts and styles it needs, on this device only.":
+        "ഒരു പേജ് ആദ്യമായി തുറക്കുമ്പോൾ, നിങ്ങളുടെ ബ്രൗസർ അതിന്റെയും അതിന് ആവശ്യമായ സ്ക്രിപ്റ്റുകളുടെയും സ്റ്റൈലുകളുടെയും ഒരു പകർപ്പ് ഈ ഉപകരണത്തിൽ മാത്രം സൂക്ഷിക്കുന്നു.",
+    "With a network, you always get the latest page. Without one, you get the saved copy, and the page says “Available offline”.":
+        "നെറ്റ്‌വർക്ക് ഉള്ളപ്പോൾ എപ്പോഴും ഏറ്റവും പുതിയ പേജ് ലഭിക്കും. ഇല്ലാത്തപ്പോൾ സേവ് ചെയ്ത പകർപ്പ് ലഭിക്കും, പേജിൽ “ഓഫ്‌ലൈനിലും ലഭ്യം” എന്ന് കാണിക്കും.",
+    "The calculators work the same offline: they run in your browser, and what you type is never sent anywhere.":
+        "കാൽക്കുലേറ്ററുകൾ ഓഫ്‌ലൈനിലും അതുപോലെ പ്രവർത്തിക്കും: അവ നിങ്ങളുടെ ബ്രൗസറിലാണ് പ്രവർത്തിക്കുന്നത്, നിങ്ങൾ നൽകുന്നത് ഒരിടത്തേക്കും അയയ്ക്കില്ല.",
+    "The PDF reader and the photo reader (OCR) are large. They are saved only after you have used them once.":
+        "PDF റീഡറും ഫോട്ടോ റീഡറും (OCR) വലുതാണ്. ഒരിക്കൽ ഉപയോഗിച്ചതിന് ശേഷം മാത്രമേ അവ സേവ് ചെയ്യൂ.",
+    "Figures and dates on a saved page are as they were when you last opened it. Check the home page when you are back online.":
+        "സേവ് ചെയ്ത പേജിലെ കണക്കുകളും തീയതികളും നിങ്ങൾ അവസാനം തുറന്നപ്പോഴുള്ളതുപോലെയാണ്. വീണ്ടും ഓൺലൈനിൽ വരുമ്പോൾ ഹോം പേജ് പരിശോധിക്കുക.",
+    "Install it like an app": "ഒരു ആപ്പ് പോലെ ഇൻസ്റ്റാൾ ചെയ്യുക",
+    "On a phone or computer where your browser allows it, an “Install app” button appears at the bottom of the page. It adds a TaxBachat icon to your home screen or desktop. It is the same site, opened in its own window, and it is not an official app of any government body.":
+        "ബ്രൗസർ അനുവദിക്കുന്ന ഫോണിലോ കമ്പ്യൂട്ടറിലോ പേജിന്റെ താഴെ “ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക” എന്ന ബട്ടൺ കാണാം. ഇത് നിങ്ങളുടെ ഹോം സ്ക്രീനിലോ ഡെസ്ക്ടോപ്പിലോ ഒരു TaxBachat ഐക്കൺ ചേർക്കുന്നു. ഇത് അതേ സൈറ്റ് തന്നെയാണ്, സ്വന്തം വിൻഡോയിൽ തുറക്കുന്നു; ഏതെങ്കിലും സർക്കാർ സ്ഥാപനത്തിന്റെ ഔദ്യോഗിക ആപ്പല്ല.",
+    "Remove the saved copy": "സേവ് ചെയ്ത പകർപ്പ് നീക്കം ചെയ്യുക",
+    "Clear this site’s data in your browser.": "നിങ്ങളുടെ ബ്രൗസറിൽ ഈ സൈറ്റിന്റെ ഡാറ്റ മായ്ക്കുക.",
+    "explains what is kept and how to clear it. Information, not advice.": "എന്ത് സൂക്ഷിക്കുന്നു, എങ്ങനെ മായ്ക്കാം എന്ന് വിശദീകരിക്കുന്നു. വിവരം മാത്രം, ഉപദേശമല്ല.",
+    "Works offline and installable | TaxBachat": "ഓഫ്‌ലൈനിലും പ്രവർത്തിക്കും, ഇൻസ്റ്റാൾ ചെയ്യാം | TaxBachat",
+    "Works offline and installable": "ഓഫ്‌ലൈനിലും പ്രവർത്തിക്കും, ഇൻസ്റ്റാൾ ചെയ്യാം",
+    "TaxBachat keeps the pages you open on your own device, so they open without a network. How it works, and how to install it or clear it.":
+        "നിങ്ങൾ തുറക്കുന്ന പേജുകൾ TaxBachat നിങ്ങളുടെ സ്വന്തം ഉപകരണത്തിൽ സൂക്ഷിക്കുന്നു, അതിനാൽ നെറ്റ്‌വർക്ക് ഇല്ലാതെയും അവ തുറക്കും. ഇത് എങ്ങനെ പ്രവർത്തിക്കുന്നു, എങ്ങനെ ഇൻസ്റ്റാൾ ചെയ്യാം, മായ്ക്കാം.",
+})
+# ==== end offline ====

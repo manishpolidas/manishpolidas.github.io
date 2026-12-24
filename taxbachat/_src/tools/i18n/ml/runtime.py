@@ -344,13 +344,3 @@ P[:0] = [
     (r"^PPF: total to revive: (.+)$", "PPF: വീണ്ടും സജീവമാക്കാനുള്ള ആകെ തുക: $1"),
     (r"^Your co-owner’s share: (interest|principal): (.+)$", "സഹ ഉടമയുടെ വിഹിതം: $1: $2"),
 ]
-W_COPY = {"Sukanya": "സുകന്യ", "interest": "പലിശ", "principal": "മുതൽ"}
-E_COPY = {"See result": "ഫലം കാണുക", "No advance tax needed": "മുൻകൂർ നികുതി ആവശ്യമില്ല", "No advance tax for you": "നിങ്ങൾക്ക് മുൻകൂർ നികുതി ബാധകമല്ല",
-          "No tax on these sales": "ഈ വിൽപ്പനകൾക്ക് നികുതിയില്ല", "Your advance tax is fully paid": "നിങ്ങളുടെ മുൻകൂർ നികുതി മുഴുവനും അടച്ചു",
-          "Your advance tax was fully paid": "നിങ്ങളുടെ മുൻകൂർ നികുതി മുഴുവനും അടച്ചിരുന്നു",
-          "No interest or fee on these dates": "ഈ തീയതികളിൽ പലിശയോ ഫീസോ ഇല്ല",
-          "No tax on these withdrawals": "ഈ പിൻവലിക്കലുകൾക്ക് നികുതിയില്ല",
-          "The new regime is cheaper for you": "നിങ്ങൾക്ക് പുതിയ രീതിയാണ് ചെലവ് കുറഞ്ഞത്",
-          "Even filled up, the old regime costs the same as the new": "എല്ലാം നികത്തിയാലും പഴയ രീതിക്ക് പുതിയതിന്റെ അതേ ചെലവ്",
-          "The window for 2026-27 has closed": "2026-27-ലേക്കുള്ള സമയം അവസാനിച്ചു",
-          "Your tax: nil": "നിങ്ങളുടെ നികുതി: ഇല്ല"}

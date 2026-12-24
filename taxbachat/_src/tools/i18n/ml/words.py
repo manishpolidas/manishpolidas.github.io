@@ -29,3 +29,6 @@ W.update({
     "Interest": "പലിശ", "Other income": "മറ്റ് വരുമാനം", "Business or profession": "ബിസിനസ് അല്ലെങ്കിൽ പ്രൊഫഷൻ", "Dividends": "ലാഭവിഹിതം (dividend)",
     "employer NPS": "തൊഴിലുടമയുടെ NPS", "new regime": "പുതിയ നികുതി രീതി", "old regime": "പഴയ നികുതി രീതി", "advance and self-assessment tax": "മുൻകൂർ നികുതിയും സ്വയം നിർണയ നികുതിയും",
 })
+
+# Fragments of the copy/WhatsApp lines (runtime.py, end).
+W.update({"Sukanya": "സുകന്യ", "interest": "പലിശ", "principal": "മുതൽ"})

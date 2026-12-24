@@ -10,10 +10,13 @@ date and reviewer below) only once every box is ticked.
 - [ ] `runtime.py` (P): the templates (the Malayalam side) of each pattern. `$1`, `$2`.. are numbers, dates or words
       the calculator fills in; check the sentence reads well with each in place (try one of the example inputs).
 - [ ] `words.py` (W): "new"/"old", months, states and other fragments that are put inside sentences.
-- [ ] `calc/<slug>.py`, one per page: PAGE (title, desc, h1, lede, small, secs) and the page's own E, W, P.
+- [ ] `calc/<slug>.py`, one per page (20, the property purchase TDS calculator included): PAGE (title, desc, h1, lede, small, secs) and the page's own E, W, P.
 - [ ] `__init__.py`: CHROME (the words around every calculator page) and the filing-season strip in `add_season()`.
 - [ ] Each built page at `ml/<slug>/`, read in a browser with the example inputs and a few of your own; a sentence
-      left in English is a missing entry (`node tests/lang_ml.js` lists the ones it finds).
+      left in English is a missing entry (`node tests/lang_ml.js` and `node tests/i18n_parity.js --lang ml` list the
+      ones they find).
+- [ ] The text "Copy result", WhatsApp and Print send (ui.py A4 block, the end of runtime.py and of
+      calc/tax_year_converter.py P).
 
 ## What to check
 
@@ -56,6 +59,9 @@ date and reviewer below) only once every box is ticked.
 | turnover / receipts | വിറ്റുവരവ് / വരവ് |
 | dividend | ലാഭവിഹിതം (dividend) |
 | instalment | ഗഡു |
+| stamp duty value | സ്റ്റാമ്പ് ഡ്യൂട്ടി മൂല്യം (`_SDV` in calc/property_purchase_tds_calculator.py) |
+| buyer / seller | വാങ്ങുന്നയാൾ / വിൽക്കുന്നയാൾ |
+| Optional | ഐച്ഛികം (short, so the summaries fit at 390px) |
 | Section | സെക്ഷൻ (not "വകുപ്പ്", to match how forms and notices are discussed) |
 
 ## Loanwords kept in Latin or transliterated
@@ -70,6 +76,9 @@ Transliterated: റീഫണ്ട്, റിട്ടേൺ, ഫയൽ ചെ�
 - Short month names for the share-sale date pickers (ജനു, ഫെബ്രു, മാർ, …) in `calc/share_capital_gains_calculator.py`.
 - Ordinal parts ("5-ൽ 2-ാം ഭാഗം") in the home-loan and rental pages.
 - `W` " and surcharge" is ", സർചാർജ് (surcharge)" so "4% സെസ്$3 ഉൾപ്പെടെ" reads as a list.
+- Tax-year converter: "Tax year 2026-27 (1 April 2026 to 31 March 2027)" is written "2026-27 (1 ഏപ്രിൽ 2026 – 31 മാർച്ച്
+  2027)" (no "നികുതി വർഷം" before it, dash for "to") because the value cell does not wrap (site.css `.tdl dd`) and the
+  full Malayalam overflowed a 390px phone. A shorter wording that keeps "tax year" is welcome.
 - Names of other states and union territories in `words.py`.
 
 ## After review

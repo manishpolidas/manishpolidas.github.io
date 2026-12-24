@@ -1,6 +1,6 @@
 /* TaxBachat service worker. Scope: /taxbachat/ only. Keeps pages and files on this device so they open without a network.
    Nothing here sends anything anywhere: it only reads from this site and the copies already in this browser. */
-var CACHE = "tb-31afe3c7fe";
+var CACHE = "tb-0c0fda6fb5";
 var BASE = "/taxbachat/";
 var SHELL = [
  "/taxbachat/",
@@ -16,6 +16,7 @@ var SHELL = [
  "/taxbachat/offline/ml/",
  "/taxbachat/offline/or/",
  "/taxbachat/offline/pa/",
+ "/taxbachat/offline/as/",
  "/taxbachat/tools.json",
  "/taxbachat/privacy/",
  "/taxbachat/assets/favicon.svg",
@@ -23,12 +24,13 @@ var SHELL = [
  "/taxbachat/assets/home.js?v=27d37579",
  "/taxbachat/assets/hub.js?v=0e5176a0",
  "/taxbachat/assets/i18n.js?v=effec969",
+ "/taxbachat/assets/i18n/as.js?v=c3b98ee1",
  "/taxbachat/assets/i18n/bn.js?v=6caf27aa",
  "/taxbachat/assets/i18n/gu.js?v=676228fa",
  "/taxbachat/assets/i18n/hi.js?v=6b455a16",
  "/taxbachat/assets/i18n/kn.js?v=e90726a6",
  "/taxbachat/assets/i18n/ml.js?v=0773382f",
- "/taxbachat/assets/i18n/mr.js?v=15103e6c",
+ "/taxbachat/assets/i18n/mr.js?v=347dcd5d",
  "/taxbachat/assets/i18n/or.js?v=751aae76",
  "/taxbachat/assets/i18n/pa.js?v=8d925866",
  "/taxbachat/assets/i18n/ta.js?v=839c04c3",
@@ -48,7 +50,7 @@ var SHELL = [
  "/taxbachat/assets/fonts/barlow-latin-ext-700-normal.woff2?v=9b01ea2f"
 ];
 var OFFLINE = BASE + "offline/";
-var LANGS = ["hi", "bn", "mr", "te", "ta", "gu", "kn", "ml", "or", "pa"];   // the built languages: an unopened address under BASE + code + "/" gets offline/<code>/
+var LANGS = ["hi", "bn", "mr", "te", "ta", "gu", "kn", "ml", "or", "pa", "as"];   // the built languages: an unopened address under BASE + code + "/" gets offline/<code>/
 function offlineFor(path) {
   for (var i = 0; i < LANGS.length; i++) if (path.indexOf(BASE + LANGS[i] + "/") === 0) return OFFLINE + LANGS[i] + "/";
   return OFFLINE;

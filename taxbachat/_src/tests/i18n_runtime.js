@@ -1,8 +1,10 @@
-// The language-neutral runtime (assets/i18n.js with assets/i18n/hi.js) must leave every Hindi calculator page exactly as
+// The language-neutral runtime (assets/i18n.js with assets/i18n/hi.js, the common table, and the page's own chunk,
+// assets/i18n/hi/<slug>.js) must leave every Hindi calculator page exactly as
 // the Hindi-only runtime it replaced (assets/hi.js, still built from static/hi.js for this test) did: same DOM after
-// the page has drawn, for every input set in tests/hindi.js (CASES), then again after a typed change to the first
+// the page has drawn, for every input set of tests/i18n_lib.js cases(), then again after a typed change to the first
 // number field, and the same "Copy result" text (TB.msg / TB.hiText) and TB.lang. Each page is opened twice, once as
-// built and once with its two i18n script tags swapped for the old assets/hi.js tag.
+// built and once with its i18n script tags swapped for the old assets/hi.js tag (which carries the whole table). So it
+// also proves that splitting the table (tools/i18n/site.py runtime_tables()) loses nothing a page writes.
 //   node taxbachat/_src/tests/i18n_runtime.js [slug ...]      (build first)
 // When assets/hi.js and static/hi.js are deleted, delete this test too.
 const fs = require("fs"), path = require("path");
@@ -11,21 +13,15 @@ const serve = require("./serve");
 const SITE = path.resolve(__dirname, "../..");
 const WORKERS = 4;
 
-// The input sets of tests/hindi.js: its CASES object, read from the file (it runs on load, so it is not required).
-function cases() {
-  const src = fs.readFileSync(path.join(__dirname, "hindi.js"), "utf8");
-  const i = src.indexOf("const CASES = {"), j = src.indexOf("\n};\n", i);
-  if (i < 0 || j < 0) throw new Error("tests/hindi.js: no CASES block");
-  const tools = JSON.parse(fs.readFileSync(path.join(SITE, "tools.json"), "utf8")).tools;
-  const ex = (s) => { const t = tools.find((x) => x.slug === s); return Object.entries((t && t.example) || {}).map(([k, v]) => k + "=" + encodeURIComponent(v)).join("&"); };
-  return new Function("ex", "tools", src.slice(i, j + 3).replace("const CASES =", "return"))(ex, tools);
-}
+// The input sets: tests/i18n_cases.json and the CASES of tests/hindi*.js (tests/i18n_lib.js cases()).
+const cases = () => require("./i18n_lib").cases();
 
 function oldRuntime(html) {
   const hi = fs.readdirSync(path.join(SITE, "assets")).includes("hi.js");
   if (!hi) throw new Error("assets/hi.js is not built");
-  const re = /<script src="([^"]*)assets\/i18n\/hi\.js\?v=[0-9a-f]+" defer><\/script><script src="[^"]*assets\/i18n\.js\?v=[0-9a-f]+" defer><\/script>/;
-  if (!re.test(html)) throw new Error("page does not load assets/i18n/hi.js + assets/i18n.js");
+  // the common table, the page's chunk (when it has one) and the runtime, in that order
+  const re = /<script src="([^"]*)assets\/i18n\/hi\.js\?v=[0-9a-f]+" defer><\/script>(?:<script src="[^"]*assets\/i18n\/hi\/[a-z0-9-]+\.js\?v=[0-9a-f]+" defer><\/script>)?<script src="[^"]*assets\/i18n\.js\?v=[0-9a-f]+" defer><\/script>/;
+  if (!re.test(html)) throw new Error("page does not load assets/i18n/hi.js (+ its chunk) + assets/i18n.js");
   return html.replace(re, (_, b) => `<script src="${b}assets/hi.js?v=old" defer></script>`);
 }
 

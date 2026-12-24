@@ -47,8 +47,8 @@ E = {
     "That isn’t a financial year. Type it like 2021-22: two years in a row.": "ਇਹ ਵਿੱਤੀ ਸਾਲ ਨਹੀਂ ਹੈ। ਇਸ ਨੂੰ 2021-22 ਵਾਂਗ ਲਿਖੋ: ਲਗਾਤਾਰ ਦੋ ਸਾਲ।",
     "Enter the date the income was earned.": "ਜਿਸ ਤਾਰੀਖ਼ ਨੂੰ ਆਮਦਨ ਹੋਈ ਉਹ ਭਰੋ।",
     "That isn’t a real date. Pick it from the calendar.": "ਇਹ ਅਸਲ ਤਾਰੀਖ਼ ਨਹੀਂ ਹੈ। ਕੈਲੰਡਰ ਤੋਂ ਚੁਣੋ।",
-    "Date or year": "ਤਾਰੀਖ਼ ਜਾਂ ਸਾਲ", "Year": "ਸਾਲ", "Law": "ਕਾਨੂੰਨ", "Assessment year": "ਮੁਲਾਂਕਣ ਸਾਲ (assessment year)",
-    "Financial year (previous year)": "ਵਿੱਤੀ ਸਾਲ (ਪਿਛਲਾ ਸਾਲ, previous year)",
+    "Date or year": "ਤਾਰੀਖ਼ ਜਾਂ ਸਾਲ", "Year": "ਸਾਲ", "Law": "ਕਾਨੂੰਨ", "Assessment year": "ਮੁਲਾਂਕਣ ਸਾਲ",
+    "Financial year (previous year)": "ਵਿੱਤੀ ਸਾਲ (ਪਿਛਲਾ ਸਾਲ)",
     "Income-tax Act, 2025": "ਇਨਕਮ ਟੈਕਸ ਐਕਟ, 2025", "Income-tax Act, 1961": "ਇਨਕਮ ਟੈਕਸ ਐਕਟ, 1961",
     "None: the 2025 Act dropped the term": "ਕੋਈ ਨਹੀਂ: 2025 ਦੇ ਐਕਟ ਨੇ ਇਹ ਸ਼ਬਦ ਹਟਾ ਦਿੱਤਾ",
     "The belated and revised windows have closed; an updated return may still be open.":
@@ -56,6 +56,8 @@ E = {
 }
 
 P = [
+    # "Copy result" lines "label: value" (TB.msg translates a whole line, else only the label before ": ")
+    (r"^(Date or year|Year|Assessment year|Law|Financial year \(previous year\)): (.+)$", "$1: $2"),
     # tax-year-converter
     (r"^Financial year (\d{4}-\d{2})$", "ਵਿੱਤੀ ਸਾਲ $1"),
     (r"^Earned on " + D + r"$", "ਆਮਦਨ ਦੀ ਤਾਰੀਖ਼: $1"),

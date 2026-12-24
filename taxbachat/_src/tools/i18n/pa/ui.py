@@ -709,4 +709,10 @@ E.update({
 E.update({
     "I checked my last-minute tax saving before 31 March. Check yours:": "31 ਮਾਰਚ ਤੋਂ ਪਹਿਲਾਂ ਦੀ ਆਪਣੀ ਆਖ਼ਰੀ ਘੜੀ ਦੀ ਟੈਕਸ ਬੱਚਤ ਮੈਂ ਜਾਂਚ ਲਈ। ਆਪਣੀ ਜਾਂਚੋ:",
     "See result": "ਨਤੀਜਾ ਵੇਖੋ", "Result": "ਨਤੀਜਾ", "Skip to calculator": "ਸਿੱਧਾ ਕੈਲਕੁਲੇਟਰ 'ਤੇ ਜਾਓ", "Your inputs": "ਤੁਹਾਡੇ ਭਰੇ ਅੰਕੜੇ",
+    # site.RUNTIME_KEYS: {day} and {year} are filled in by the script after translating
+    "(file now)": "(ਹੁਣ ਰਿਟਰਨ ਭਰੋ)",
+    "Printed on {day}": "ਛਪਾਈ ਦੀ ਤਾਰੀਖ਼: {day}",
+    "Information, not advice. Not an official computation or form.": "ਇਹ ਜਾਣਕਾਰੀ ਹੈ, ਸਲਾਹ ਨਹੀਂ। ਇਹ ਕੋਈ ਸਰਕਾਰੀ ਹਿਸਾਬ ਜਾਂ ਫ਼ਾਰਮ ਨਹੀਂ।",
+    "Made with TaxBachat on {day}.": "TaxBachat 'ਤੇ {day} ਨੂੰ ਬਣਾਇਆ।",
+    "Made with TaxBachat on {day}; figures for tax year {year}.": "TaxBachat 'ਤੇ {day} ਨੂੰ ਬਣਾਇਆ; ਅੰਕੜੇ ਟੈਕਸ ਸਾਲ {year} ਦੇ ਹਨ।",
 })

@@ -94,7 +94,7 @@ P = [
     (r"^ESOP and RSU shares are taxed as salary when you get them; after that, listed Indian shares held over (\d+) months \((\d+) for foreign or unlisted shares\) pay " + RATE + r" on the gain instead of " + RATE + r" or your slab rate\.$",
      "ESOP और RSU शेयर मिलते समय वेतन की तरह कर लगता है; उसके बाद, $1 महीने से ज़्यादा रखे सूचीबद्ध भारतीय शेयरों के लाभ पर $4 या आपके स्लैब की दर की जगह $3 कर लगता है (विदेशी या असूचीबद्ध शेयरों के लिए $2 महीने)।"),
     (r"^After ESOP and RSU shares are taxed as salary, listed Indian shares held over (\d+) months \((\d+) for foreign or unlisted\) pay " + RATE + r" on the gain\.$",
-     "ESOP और RSU शेयरों पर वेतन की तरह कर लगने के बाद, $1 महीने से ज़्यादा रखे सूचीबद्ध भारतीय शेयरों (विदेशी या असूचीबद्ध हों तो $2 महीने) के लाभ पर $3 कर लगता है।"),
+     "ESOP और RSU पर वेतन वाला कर लगने के बाद, $1 महीने से ज़्यादा रखे सूचीबद्ध भारतीय शेयरों (विदेशी या असूचीबद्ध: $2 महीने) के लाभ पर $3 कर है।"),
     (r"^For tax year (\d{4}-\d{2}): what it is worth depends on your numbers, and you can act on it any time in the year\.$",
      "कर वर्ष $1 के लिए: इससे कितना फ़ायदा होगा यह आपके आँकड़ों पर निर्भर है, और आप साल में कभी भी इस पर क़दम उठा सकते हैं।"),
     (r"^Sections (\w+) and (\w+)$", "धारा $1 और $2"),

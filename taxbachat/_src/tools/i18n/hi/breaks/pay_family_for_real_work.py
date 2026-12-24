@@ -4,9 +4,9 @@ from tools.i18n.hi.breaks.presumptive_tax_for_professionals import build, law
 
 PAGE = {
     "A parent or adult child who really works in your business can be paid a fair salary: it comes off your business income and is taxed at their own slab, often nil with the ₹12 lakh rebate.":
-        "जो माता-पिता या बालिग़ बच्चा सच में आपके कारोबार में काम करता है, उसे उचित वेतन दिया जा सकता है: यह आपकी कारोबारी आय से घटता है और उनके अपने स्लैब पर कर लगता है, जो ₹12 लाख की छूट (rebate) से अक्सर शून्य होता है।",
+        "कारोबार में सच में काम करने वाले माता-पिता या बालिग़ बच्चे को उचित वेतन दे सकते हैं: यह आपकी कारोबारी आय से घटता है और उनके स्लैब पर कर लगता है, जो ₹12 लाख की छूट (rebate) से अक्सर शून्य होता है।",
     "A parent or adult child who really works in your business can be paid a fair salary: it comes off your business income and is taxed at their own slab.":
-        "जो माता-पिता या बालिग़ बच्चा सच में आपके कारोबार में काम करता है, उसे उचित वेतन दिया जा सकता है: यह आपकी कारोबारी आय से घटता है और उनके अपने स्लैब पर कर लगता है।",
+        "कारोबार में सच में काम करने वाले माता-पिता या बालिग़ बच्चे को उचित वेतन दे सकते हैं: यह आपकी कारोबारी आय से घटता है और उनके स्लैब पर कर लगता है।",
     "Self-employed, Parent": "स्वरोज़गार, माता-पिता",
     "Give them real work": "उन्हें असली काम दें",
     "Write down the role and the hours, and make sure they actually do it.": "काम और घंटे लिखकर रखें, और पक्का करें कि वे सच में काम करते हैं।",

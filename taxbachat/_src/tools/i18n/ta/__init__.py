@@ -1,4 +1,4 @@
-"""Tamil (ta): nineteen calculator pages at ta/<slug>/, and the table static/i18n.js applies in the browser
+"""Tamil (ta): twenty calculator pages at ta/<slug>/, and the table static/i18n.js applies in the browser
 (assets/i18n/ta.js). Built the same way as Hindi (tools/i18n/hi/), from the same English keys and regexes.
 
 Layout: words.py (W, fragments), ui.py (E, whole texts shared by the pages), runtime.py (P, patterns shared by the
@@ -30,8 +30,9 @@ SLUGS = ["old-vs-new", "income-tax-calculator", "hra-calculator", "in-hand-salar
          "gratuity-calculator", "ppf-ssy-keep-alive-checker",
          "presumptive-tax-calculator", "senior-citizen-tax-calculator", "home-loan-tax-calculator",
          "share-capital-gains-calculator", "crypto-tax-calculator", "rental-income-tax-calculator",
-         "swp-tax-calculator", "tds-late-interest-fee-calculator", "business-structure-tax-comparison"]
-P_ORDER = ["swp-tax-calculator", "tds-late-interest-fee-calculator", "business-structure-tax-comparison",
+         "swp-tax-calculator", "tds-late-interest-fee-calculator", "business-structure-tax-comparison",
+         "property-purchase-tds-calculator"]
+P_ORDER = ["property-purchase-tds-calculator", "swp-tax-calculator", "tds-late-interest-fee-calculator", "business-structure-tax-comparison",
            "share-capital-gains-calculator", "crypto-tax-calculator", "rental-income-tax-calculator",
            "presumptive-tax-calculator", "senior-citizen-tax-calculator", "home-loan-tax-calculator",
            "gratuity-calculator", "ppf-ssy-keep-alive-checker",

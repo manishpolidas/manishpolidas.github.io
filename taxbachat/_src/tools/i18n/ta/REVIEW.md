@@ -38,6 +38,7 @@ only once every box is ticked.
 | sole proprietor / firm / company / partner / director | தனி உரிமையாளர் / கூட்டாண்மை நிறுவனம் (firm) / கம்பெனி / கூட்டாளி / இயக்குநர் | |
 | turnover / receipts | விற்றுமுதல் (turnover) / வரவுகள் | |
 | dividend | ஈவுத்தொகை (dividend) | |
+| stamp duty value / buyer / seller / payment | முத்திரைக் கட்டண மதிப்பு / வாங்குபவர் / விற்பவர் / கொடுப்பனவு | property purchase TDS page |
 | deposit (PPF, SSY) / regularise / revive | டெபாசிட் / முறைப்படுத்து / புதுப்பி | |
 | chartered accountant | பட்டயக் கணக்காளர் (CA) | |
 | payslip | சம்பளச் சீட்டு (payslip) | |
@@ -66,6 +67,6 @@ section numbers, form names (ITR-1, Form 16, Form 121), TDS, TCS, HRA, PF, NPS, 
 
 ## After review
 
-- [ ] Fixes made in the files above; `python3 build.py` (log line "i18n ta (Tamil): 19 of 19 pages published") and
+- [ ] Fixes made in the files above; `python3 build.py` (log line "i18n ta (Tamil): 20 of 20 pages published") and
       `node tests/lang_ta.js` pass.
 - [ ] STATUS = "reviewed"; reviewer and date: ____________________

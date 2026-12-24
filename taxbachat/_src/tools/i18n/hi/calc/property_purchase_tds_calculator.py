@@ -43,7 +43,7 @@ PAGE = dict(
         "<b>हर ख़रीदार का हिस्सा ₹50 लाख से कम, पर कुल उससे ज़्यादा।</b> सीमा सभी ख़रीदारों की ओर से सभी विक्रेताओं को दी गई कुल "
         "रकम पर देखी जाती है (Note 1), इसलिए हर ख़रीदार अपने हिस्से पर TDS काटता है।",
         "<b>अनिवासी (NRI) विक्रेता।</b> अलग नियम, पूंजीगत लाभ की दर पर: "
-        '<a hreflang="en-IN" href="../../nri-property-tds-calculator/">NRI संपत्ति TDS कैलकुलेटर</a> (अंग्रेज़ी में) देखें।',
+        '<a hreflang="en-IN" href="/taxbachat/nri-property-tds-calculator/">NRI संपत्ति TDS कैलकुलेटर</a> (अंग्रेज़ी में) देखें।',
         "<b>ग्रामीण इलाक़े की कृषि भूमि</b> पर यह TDS नहीं लगता।",
         "देर से काटने या जमा करने का ब्याज और लेट फ़ीस यहाँ नहीं निकाले जाते; पुरानी दरें 1% और 1.5% महीना थीं, मौजूदा नियम देखें।"]),
           ("सवाल", [
@@ -134,7 +134,7 @@ E = {
 P = [
     # property-purchase-tds-calculator (static/t/tdsp-prop.js)
     (r'^Deduct at the capital gains rate, not 1%\. See the <a href="\.\./nri-property-tds-calculator/">NRI property TDS calculator</a>\.$',
-     '1% नहीं, पूंजीगत लाभ की दर पर काटें। <a hreflang="en-IN" href="../../nri-property-tds-calculator/">NRI संपत्ति TDS '
+     '1% नहीं, पूंजीगत लाभ की दर पर काटें। <a hreflang="en-IN" href="/taxbachat/nri-property-tds-calculator/">NRI संपत्ति TDS '
      'कैलकुलेटर</a> (अंग्रेज़ी में) देखें।'),
     (r"^(Seller|Buyer|Payment) (\d+)$", "$1 $2"),
     (r"^Buyer (\d+) TDS$", "ख़रीदार $1 का TDS"),

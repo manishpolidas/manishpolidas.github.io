@@ -73,7 +73,9 @@ if p.returncode:
 
 try:
     B, S = C.BASE, C.SITE
-    TAGS = {"en": "en-IN", "hi": "hi", "xx": "qaa", "xr": "qab-Arab"}
+    REAL = [x["code"] for x in i18n.LANGS if x.get("enabled") and x["code"] not in ("en", "xx", "xr")]   # real languages switched on
+    TAGS = {"en": "en-IN", "xx": "qaa", "xr": "qab-Arab", **{c: i18n.BY[c]["tag"] for c in REAL}}
+    RT = {c: i18n.BY[c]["tag"] for c in REAL}
 
     def read(rel):
         f = OUT / rel / "index.html"
@@ -96,6 +98,29 @@ try:
     m = re.search(r"^i18n hi \(Hindi\): (\d+) of (\d+) pages published", log, re.M)   # calculators plus any break/hub pages
     check(m and m.group(1) == m.group(2) and int(m.group(1)) >= nh, f"build log: Hindi not all published, or fewer than {nh} calculators")
 
+    # --- i18n A4 (add-only): browser tables split into a common table and page chunks; offline page per language ---
+    for c in ("xx", "xr", "hi"):
+        check((OUT / "assets" / "i18n" / f"{c}.js").is_file(), f"assets/i18n/{c}.js not built")
+        check(read(f"offline/{c}/") is not None and f'<html lang="{TAGS[c]}"' in (read(f"offline/{c}/") or ""), f"offline/{c}/ not built in its language")
+    sw = (OUT / "sw.js").read_text(encoding="utf-8")
+    check('"xx"' in sw and f"{B}offline/xr/" in sw, "sw.js: built languages or their offline pages missing")
+    check(not re.search(r"assets/i18n/\w+/", sw), "sw.js precaches a page chunk (only common tables belong in the shell)")
+    hs = read("hi/swp-tax-calculator/") or ""
+    check(re.search(r'assets/i18n/hi\.js\?v=\w+" defer></script><script src="[^"]*assets/i18n/hi/swp-tax-calculator\.js\?v=\w+" defer>'
+                    r'</script><script src="[^"]*assets/i18n\.js', hs), "hi/swp-tax-calculator/: common table, chunk, runtime not loaded in order")
+    from tools.i18n import site as SITE_  # noqa: E402
+    for c in ("hi",):
+        common, chunks = SITE_.runtime_tables(c)
+        full = SITE_.table(c)
+        check(set(common["e"]) | set().union(*[set(x["e"]) for x in chunks.values()]) == set(full.E), f"{c}: split tables lose E entries")
+        check({(x[0], x[1]) for x in common["p"]} | {(x[0], x[1]) for v in chunks.values() for x in v["p"]} == {(x[0], x[1]) for x in full.P},
+              f"{c}: split tables lose P entries")
+        for k in SITE_.RUNTIME_KEYS:
+            check(full.tr(k) != k, f"{c}: no entry for runtime key {k!r}")
+    tbl = engine.Table(e_parts=[{"Copy the prompt": "ΚΟΠΙ", "Rule": "ΡΟΥΛ"}])
+    check(tbl.tr_html('<button data-wa="Rule: see https://x.y/z">x</button><textarea id="t" hidden>Copy the prompt\nRule: Rule</textarea>') ==
+          '<button data-wa="ΡΟΥΛ: see https://x.y/z">x</button><textarea id="t" hidden>ΚΟΠΙ\nΡΟΥΛ: ΡΟΥΛ</textarea>', "tr_html: data-wa or textarea not translated as blocks")
+
     # <html lang> and dir
     for c, rels in published.items():
         for r in rels:
@@ -115,7 +140,7 @@ try:
         head = s.split("</head>", 1)[0]
         a = re.findall(r'<link rel="alternate" hreflang="(.*?)" href="(.*?)">', head)
         m = re.search(r'<html [^>]*\bdata-langs="([^"]*)"', s)
-        if rel.startswith(("hi/", "xx/", "xr/", "languages/")) and not a and rel.count("/") == 1:
+        if rel.startswith(tuple(c + "/" for c in REAL) + ("xx/", "xr/", "languages/")) and not a and rel.count("/") == 1:
             continue  # the language guides and their index have their own cluster (tools/languages.py)
         if not a:
             check(m is None, f"{rel}: data-langs without hreflang links")
@@ -145,9 +170,9 @@ try:
             if other in alts:
                 check(dict(alts[other]) == d, f"{rel} and {other}: different hreflang clusters")
     cl = dict(alts.get("hra-calculator/", []))
-    check(set(cl) == {"en-IN", "hi", "qaa", "qab-Arab", "x-default"} and cl["x-default"] == S + "/hra-calculator/",
+    check(set(cl) == {"en-IN", "qaa", "qab-Arab", "x-default", *RT.values()} and cl["x-default"] == S + "/hra-calculator/",
           f"hra-calculator cluster {sorted(cl)}")
-    check(set(dict(alts.get("gratuity-calculator/", []))) == {"en-IN", "hi", "x-default"}, "gratuity cluster lists an unpublished version")
+    check(set(dict(alts.get("gratuity-calculator/", []))) == {"en-IN", "x-default", *(RT[c] for c in REAL if read(f"{c}/gratuity-calculator/"))}, "gratuity cluster lists an unpublished version")
     check(set(dict(alts.get("leave-encashment/", []))) == {"en-IN", "qaa", "x-default"}, "break page cluster")
     check(set(dict(alts.get("", []))) == {"en-IN", "qaa", "x-default"}, "home page cluster")
     check("calculators/" not in alts, "calculators/ has a cluster though xr's version was not published")
@@ -166,7 +191,7 @@ try:
     # sitemaps: an index, then one per language, each page in its own language's
     idx = (OUT / "sitemap.xml").read_text(encoding="utf-8")
     names = re.findall(r"<sitemap><loc>" + re.escape(S) + r"/(sitemap-[a-z]+\.xml)</loc>", idx)
-    check(idx.count("<sitemapindex") == 1 and names == ["sitemap-en.xml", "sitemap-hi.xml", "sitemap-xx.xml", "sitemap-xr.xml"],
+    check(idx.count("<sitemapindex") == 1 and names == ["sitemap-en.xml"] + [f"sitemap-{c}.xml" for c in REAL] + ["sitemap-xx.xml", "sitemap-xr.xml"],
           f"sitemap index lists {names}")
     seen = {}
     for nm in names:
@@ -178,7 +203,7 @@ try:
             check(u not in seen, f"{u} in {nm} and {seen.get(u)}")
             seen[u] = nm
             first = rel.split("/")[0]
-            want = first if first in ("hi", "xx", "xr") else "en"
+            want = first if first in (*REAL, "xx", "xr") else "en"
             check(code == want, f"{rel} is in {nm}")
             check(rel in pages, f"{nm}: {rel} not built")
     for c, rels in published.items():

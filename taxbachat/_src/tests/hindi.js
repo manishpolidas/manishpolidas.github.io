@@ -79,8 +79,8 @@ const CASES = {
   const missing = fs.readdirSync(hiDir).filter((d) => fs.existsSync(path.join(hiDir, d, "index.html")) && !CASES[d]);
   if (missing.length) { console.log("FAIL: Hindi calculator page(s) with no CASES entry in tests/hindi.js: " + missing.join(", ")); process.exit(1); }
 }
-// The built files: each Hindi page is small (the table is in the shared, cached assets/i18n/hi.js, run by assets/i18n.js,
-// not in the page), and the menu and footer labels are in Hindi.
+// The built files: each Hindi page is small (the table is in the shared, cached assets/i18n/hi.js and the page's own
+// chunk assets/i18n/hi/<slug>.js, run by assets/i18n.js, not in the page), and the menu and footer labels are in Hindi.
 const MENU_EN = ["Tax breaks", "Tax calendar", "Ask a question", "Tax myths", "Tax quiz", "Your home", "Home loan",
   "Tax breaks by state", "Ask TaxBachat"];
 {
@@ -94,7 +94,7 @@ const MENU_EN = ["Tax breaks", "Tax calendar", "Ask a question", "Tax myths", "T
     if (!fs.existsSync(f)) continue;
     const h = fs.readFileSync(f, "utf8");
     if (h.length > 100 * 1024) bad.push(d + ": " + h.length + " bytes (over 100 KB)");
-    if (d !== "../offline/hi" && !/<script src="[^"]*assets\/i18n\/hi\.js\?v=[0-9a-f]+" defer><\/script><script src="[^"]*assets\/i18n\.js\?v=[0-9a-f]+" defer>/.test(h)) bad.push(d + ": does not load assets/i18n/hi.js then assets/i18n.js");
+    if (d !== "../offline/hi" && !/<script src="[^"]*assets\/i18n\/hi\.js\?v=[0-9a-f]+" defer><\/script>(?:<script src="[^"]*assets\/i18n\/hi\/[a-z0-9-]+\.js\?v=[0-9a-f]+" defer><\/script>)?<script src="[^"]*assets\/i18n\.js\?v=[0-9a-f]+" defer>/.test(h)) bad.push(d + ": does not load assets/i18n/hi.js (+ its chunk, assets/i18n/hi/<slug>.js) then assets/i18n.js");
     const text = new Set(h.replace(/<(script|style|noscript)\b[\s\S]*?<\/\1>/g, "").split(/<[^>]*>/).map((t) => t.trim()));
     const left = MENU_EN.filter((t) => text.has(t));
     if (left.length) bad.push(d + ": English labels left: " + left.join(", "));

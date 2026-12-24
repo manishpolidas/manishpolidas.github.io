@@ -1,4 +1,4 @@
-"""Assamese (as): nineteen calculator pages at as/<slug>/, and the table static/i18n.js applies in the browser
+"""Assamese (as): twenty calculator pages at as/<slug>/, and the table static/i18n.js applies in the browser
 (assets/i18n/as.js). Mirrors tools/i18n/hi/ (Hindi), the model for every language.
 
 Layout: words.py (W, fragments), ui.py (E, whole texts shared by the pages), runtime.py (P, patterns shared by the
@@ -40,6 +40,8 @@ P_ORDER = ["swp-tax-calculator", "tds-late-interest-fee-calculator", "business-s
            "gratuity-calculator", "ppf-ssy-keep-alive-checker",
            "tds-rest-of-year-calculator", "tax-year-converter"]
 
+SLUGS.append("property-purchase-tds-calculator")  # added to Hindi's list later (hi-expansion calc21)
+P_ORDER.insert(0, "property-purchase-tds-calculator")
 CALC = {s: load(s) for s in SLUGS}
 assert set(P_ORDER) <= set(SLUGS) and not [s for s in SLUGS if s not in P_ORDER and CALC[s].P]
 PAGES = {s: CALC[s].PAGE for s in SLUGS}
@@ -57,6 +59,22 @@ CHROME = dict(
 TABLE = engine.Table(e_parts=[ui.E] + [CALC[s].E for s in SLUGS],
                      w_parts=[words.W] + [CALC[s].W for s in SLUGS],
                      p_parts=[CALC[s].P for s in P_ORDER] + [runtime.P])
+# "Copy result" and the WhatsApp message carry the verdict with its tags stripped (static/tools.js T.strip), so each
+# entry with <em> also gets a version without it, next to the original (before the catch-alls). As tools/i18n/gu/ does.
+def _untag(s):
+    return s.replace("<em>", "").replace("</em>", "")
+
+
+for _k, _v in list(TABLE.E.items()):
+    if "<em>" in _k and _untag(_k) not in TABLE.E:
+        TABLE.E[_untag(_k)] = _untag(_v)
+_P = []
+for _rx, _t in TABLE.P:
+    _P.append((_rx, _t))
+    if "<em>" in _rx and "</em>" in _rx and "(<em>|)" not in _rx:
+        _P.append((_untag(_rx), _untag(_t)))
+TABLE.P[:] = _P
+TABLE.clear()
 E, W, P = TABLE.E, TABLE.W, TABLE.P
 tr, tr_html, table_json = TABLE.tr, TABLE.tr_html, TABLE.table_json
 

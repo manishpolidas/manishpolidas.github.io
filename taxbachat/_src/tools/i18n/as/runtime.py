@@ -304,3 +304,27 @@ P[:0] = [
     (r"^about (−?₹[\d,.]+)$", "প্ৰায় $1"),
 ]
 # ==== end round 60 ====
+
+# ---- Assamese: lines of "Copy result" and the WhatsApp message (static/tools.js text()/TB.msg) that had no entry:
+# the share sentences, the "Worked on tax year .. <link>" line and "label: value" rows whose label has a colon.
+from tools.i18n.rx import A as _A
+_YR = r"(\d{4}-\d{2})"
+P[:0] = [
+    (r"^Worked on tax year " + _YR + r"\. (https?://\S+)$", "কৰ বৰ্ষ $1 অনুসৰি। $2"),
+    (r"^My income tax for " + _YR + r": " + _A + r" in the (new regime|old regime), " + _A + r" less than the other\.$",
+     "$1 ৰ বাবে মোৰ আয়কৰ: $3 ত $2, আনটোতকৈ $4 কম।"),
+    (r"^My income tax for " + _YR + r": " + _A + r"\.$", "$1 ৰ বাবে মোৰ আয়কৰ: $2।"),
+    (r"^My income tax for " + _YR + r" in the (new regime|old regime): " + _A + r"\.$", "$2 ত $1 ৰ বাবে মোৰ আয়কৰ: $3।"),
+    (r"^My tax-free HRA for " + _YR + r": " + _A + r" a year\.$", "$1 ৰ বাবে মোৰ কৰমুক্ত HRA: বছৰত $2।"),
+    (r"^My in-hand salary on a CTC of " + _A + r": about " + _A + r" a month\.$", "$1 CTC ত মোৰ হাতত পোৱা দৰমহা: মাহত প্ৰায় $2।"),
+    (r"^I checked my last-minute tax saving before 31 March\. Check yours:$", "মই 31 মাৰ্চৰ আগৰ মোৰ শেষ মুহূৰ্তৰ কৰ সঞ্চয় চালোঁ। আপোনাৰটোও চাওক:"),
+    (r"^I can still save " + _A + r" in tax before 31 March with the old regime\. Check yours:$",
+     "পুৰণি ব্যৱস্থাৰে মই 31 মাৰ্চৰ আগতে এতিয়াও $1 কৰ বচাব পাৰোঁ। আপোনাৰটোও চাওক:"),
+    (r"^(.+): my advance tax for " + _YR + r"\.$", "$1: $2 ৰ বাবে মোৰ অগ্ৰিম কৰ।"),
+    (r"^((?:PPF|Sukanya): [^:]+): (.+)$", "$1: $2"),
+    (r"^(Your co-owner’s share: (?:interest|principal)): (.+)$", "$1: $2"),
+    (r"^(.+?): (None: the 2025 Act dropped the term)$", "$1: $2"),
+]
+# Last of all: a "label: value" line of Copy result (TB.msg translates only the label of a line it has no entry for);
+# each side is looked up on its own, so a value with its own entry comes out translated too.
+P.append((r"^([^:<>\n]{2,80}): (.+)$", "$1: $2"))

@@ -702,3 +702,50 @@ E.update({
     "Your return so far: CAGR and XIRR": "এতিয়ালৈকে আপোনাৰ লাভৰ হাৰ: CAGR আৰু XIRR",
 })
 # ==== end round 62 ====
+
+
+# ==== A4: words the shared scripts write in every language (site.js, tools.js, rbar.js; RUNTIME_KEYS in
+# tools/i18n/site.py; tests/i18n_coverage.py checks each built language has them) ====
+E.update({
+    "(file now)": "(এতিয়াই ৰিটাৰ্ণ দাখিল কৰক)",
+    "Skip to calculator": "কেলকুলেটৰলৈ যাওক",
+    "Result": "ফলাফল",
+    "See result": "ফলাফল চাওক",
+    "Your inputs": "আপুনি দিয়া তথ্য",
+    "Printed on {day}": "প্ৰিণ্টৰ তাৰিখ: {day}",
+    "Information, not advice. Not an official computation or form.": "এয়া তথ্য, পৰামৰ্শ নহয়। এয়া কোনো চৰকাৰী হিচাপ বা ফৰ্ম নহয়।",
+    "Made with TaxBachat on {day}.": "TaxBachat ত {day} তাৰিখে বনোৱা।",
+    "Made with TaxBachat on {day}; figures for tax year {year}.": "TaxBachat ত {day} তাৰিখে বনোৱা; সংখ্যাবোৰ কৰ বৰ্ষ {year} ৰ।",
+})
+# ==== end A4 ====
+
+# ==== Assamese: the offline fallback page, offline/as/ (the English tools/offline.py page with this table applied) ====
+E.update({
+    "Working offline": "অফলাইন ব্যৱহাৰ",
+    "You are offline, or this page has not been opened here before": "আপুনি অফলাইনত আছে, বা এই পৃষ্ঠা ইয়াত আগতে খোলা হোৱা নাই",
+    "TaxBachat keeps the pages you have already opened on this device, so they still open when the network is gone. This one has not been opened here yet, so there is no copy to show. Connect and open it once, and it will be there next time.":
+        "আপুনি আগতে খোলা পৃষ্ঠাবোৰ TaxBachat এ এই ডিভাইচত ৰাখে, সেয়েহে নেটৱৰ্ক নাথাকিলেও সেইবোৰ খোল খায়। এই পৃষ্ঠা ইয়াত এতিয়াও খোলা হোৱা নাই, সেয়েহে দেখুৱাবলৈ কোনো কপি নাই। নেটৱৰ্কৰ সৈতে সংযোগ কৰি এবাৰ খোলক, পিছৰবাৰ ই ইয়াত থাকিব।",
+    "Go to the home page": "মূল পৃষ্ঠালৈ যাওক",
+    "How offline use works": "অফলাইন ব্যৱহাৰ কেনেকৈ হয়",
+    "The first time you open a page, your browser keeps a copy of it, and of the scripts and styles it needs, on this device only.":
+        "প্ৰথমবাৰ কোনো পৃষ্ঠা খোলোঁতে আপোনাৰ ব্ৰাউজাৰে ইয়াৰ, আৰু ইয়াক লগা স্ক্ৰিপ্ট আৰু ষ্টাইলৰ এটা কপি কেৱল এই ডিভাইচতে ৰাখে।",
+    "With a network, you always get the latest page. Without one, you get the saved copy, and the page says “Available offline”.":
+        "নেটৱৰ্ক থাকিলে আপুনি সদায় শেহতীয়া পৃষ্ঠা পায়। নাথাকিলে ছেভ কৰা কপি পায়, আৰু পৃষ্ঠাত “অফলাইনত উপলব্ধ” বুলি লিখা থাকে।",
+    "The calculators work the same offline: they run in your browser, and what you type is never sent anywhere.":
+        "কেলকুলেটৰবোৰ অফলাইনতো একেদৰেই চলে: সেইবোৰ আপোনাৰ ব্ৰাউজাৰত চলে, আৰু আপুনি যি লিখে সেয়া ক’তো পঠিওৱা নহয়।",
+    "The PDF reader and the photo reader (OCR) are large. They are saved only after you have used them once.":
+        "PDF ৰিডাৰ আৰু ফটো ৰিডাৰ (OCR) ডাঙৰ। এবাৰ ব্যৱহাৰ কৰাৰ পিছতহে সেইবোৰ ছেভ হয়।",
+    "Figures and dates on a saved page are as they were when you last opened it. Check the home page when you are back online.":
+        "ছেভ কৰা পৃষ্ঠাৰ সংখ্যা আৰু তাৰিখ আপুনি শেষবাৰ খোলোঁতে যেনে আছিল তেনেকুৱাই। পুনৰ অনলাইন হ’লে মূল পৃষ্ঠা চাওক।",
+    "Install it like an app": "এপৰ দৰে ইনষ্টল কৰক",
+    "On a phone or computer where your browser allows it, an “Install app” button appears at the bottom of the page. It adds a TaxBachat icon to your home screen or desktop. It is the same site, opened in its own window, and it is not an official app of any government body.":
+        "ব্ৰাউজাৰে অনুমতি দিয়া ফোন বা কম্পিউটাৰত পৃষ্ঠাৰ তলত “এপ ইনষ্টল কৰক” বুটাম দেখা যায়। ই আপোনাৰ হোম স্ক্ৰীণ বা ডেস্কটপত এটা TaxBachat আইকন যোগ কৰে। ই একেটা ছাইটেই, নিজা উইণ্ড’ত খোল খায়, আৰু ই কোনো চৰকাৰী সংস্থাৰ আনুষ্ঠানিক এপ নহয়।",
+    "Remove the saved copy": "ছেভ কৰা কপি আঁতৰাওক",
+    "Clear this site’s data in your browser.": "আপোনাৰ ব্ৰাউজাৰত এই ছাইটৰ ডেটা মচি পেলাওক।",
+    "explains what is kept and how to clear it. Information, not advice.": "কি ৰখা হয় আৰু কেনেকৈ মচিব পাৰি বুজায়। এয়া তথ্য, পৰামৰ্শ নহয়।",
+    "Works offline and installable | TaxBachat": "অফলাইনতো চলে, ইনষ্টল কৰিব পাৰি | TaxBachat",
+    "Works offline and installable": "অফলাইনতো চলে, ইনষ্টল কৰিব পাৰি",
+    "TaxBachat keeps the pages you open on your own device, so they open without a network. How it works, and how to install it or clear it.":
+        "আপুনি খোলা পৃষ্ঠাবোৰ TaxBachat এ আপোনাৰ নিজৰ ডিভাইচত ৰাখে, সেয়েহে নেটৱৰ্ক অবিহনেও খোল খায়। ই কেনেকৈ কাম কৰে, আৰু কেনেকৈ ইনষ্টল বা মচিব পাৰি।",
+})
+# ==== end offline ====

@@ -1476,6 +1476,11 @@ GUIDE_CALC.update({
     "form-15g-15h": ("form-15g-15h-checker", "whether you can give Form 121"),
 })
 # ---- END round-62 fd-rd
+# ---- BEGIN round-63 clubbing-checker (GUIDE_CALC addition: the spouse-clubbing guide's own checker)
+GUIDE_CALC.update({
+    "avoid-clubbing-with-your-spouse": ("whose-income-is-it-clubbing-checker", "whose return the income from your gift goes in"),
+})
+# ---- END round-63 clubbing-checker
 # ---- BEGIN round-62 breaks (rent arrears, short-stay foreign employees, family pension on a death in operational
 # duties: no calculator works out any of them, so a Related tools line under the lede)
 GUIDE_CALC_SKIP.update({

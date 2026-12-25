@@ -1639,6 +1639,22 @@ Q("fd-rd-maturity-tax", "invest", "How much will my FD or RD give at maturity, a
   s=["efile"])
 # ---- END round-62 fd-rd
 
+# ---- BEGIN round-63 clubbing-checker (income from a gift to a spouse, son's wife or HUF: whose return it goes in)
+Q("clubbing-whose-income", "family", "I invested in my wife’s name. Whose return does the income go in?",
+  "Yours, if the money was a gift or you got less than full value for it: income from assets you give your spouse otherwise than for "
+  "adequate consideration is added to your income (section 99(1)(a)(ii), old 64(1)(iv)), and the same goes for your son’s wife "
+  "(99(1)(b)) and for your own property put into your HUF (99(3)). If your spouse puts the gift into a business, only the share "
+  "of its income that the gifted capital bears to the total capital on 1 April is yours (99(2)). A genuine loan at a fair interest, "
+  "your spouse’s own savings, and income earned on reinvested income are commonly treated as theirs. A minor child’s income has its own rule.",
+  br=["avoid-clubbing-with-your-spouse", "huf-as-a-separate-taxpayer", "minor-child-income-1500"],
+  tl=["whose-income-is-it-clubbing-checker", "child-income-clubbing-calculator", "gift-tax-calculator"],
+  alt=["fd in wife name tax", "investment in wife name who pays tax", "gift to wife clubbing", "daughter in law gift clubbing",
+       "spouse business capital clubbing", "property transferred to huf clubbing", "patni ke naam fd tax", "biwi ke naam investment",
+       "clubbing checker", "section 64 clubbing of income"],
+  kw="clubbing spouse wife husband son's wife daughter-in-law huf gift adequate consideration business capital 99(2) 64(2)",
+  s=["efile"])
+# ---- END round-63 clubbing-checker
+
 # ---- BEGIN round-62 breaks (rent arrears after a sale, section 23; short-stay foreign employees, Schedule IV serials 3
 # and 4; family pension on a death in operational duties, Schedule III serial 16 and rule 281)
 Q("rent-arrears-later", "invest", "My old tenant paid rent arrears after I sold the flat. Is it taxed?",

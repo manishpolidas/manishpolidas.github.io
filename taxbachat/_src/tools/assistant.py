@@ -1693,6 +1693,19 @@ Q("cagr-xirr", "invest", "What is the difference between CAGR, XIRR and absolute
        "portfolio return calculator", "return after tax on mutual fund"],
   kw="cagr xirr irr annualised annualized return compound annual growth rate absolute return cash flows sip portfolio", s=["itd"])
 # ---- END round-62 cagr-xirr
+# ---- BEGIN round-63 farmland-sale-checker (is agricultural land a capital asset: section 2(22)(iii), old 2(14)(iii))
+Q("farmland-capital-asset", "invest", "Is my agricultural land a capital asset, or is it rural land whose sale is not taxed?",
+  "Agricultural land in India is not a capital asset unless it is inside a municipality or cantonment board of 10,000 people "
+  "or more, or within a set distance of one, measured as the crow flies from its limits: 2 km of a town of more than 10,000 "
+  "and up to 1 lakh people, 6 km of one up to 10 lakh, 8 km of a bigger one (section 2(14)(iii), now 2(22)(iii)). Population "
+  "is from the last census published before the tax year began. Check every town nearby, not just the nearest.",
+  br=["rural-agricultural-land", "section-54b-agricultural-land"],
+  tl=["farmland-sale-checker", "property-capital-gains-calculator"],
+  alt=["is agricultural land a capital asset", "rural agricultural land definition", "urban agricultural land", "8 km rule agricultural land",
+       "agricultural land distance from municipality", "agricultural land sale tax exemption", "2(14)(iii)", "khet bechne par tax",
+       "farmland near city tax"],
+  kw="agricultural land farmland rural urban municipality cantonment population census distance km capital asset", s=["itd"])
+# ---- END round-63 farmland-sale-checker
 
 
 def _curly(x):

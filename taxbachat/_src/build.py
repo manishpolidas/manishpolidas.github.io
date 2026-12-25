@@ -1387,6 +1387,11 @@ GUIDE_CALC.update({
     "expenses-against-interest-and-dividend-income": ("dividend-tax-calculator", "dividend tax, with loan interest disallowed"),
 })
 # ---- END round-61 other-sources-expenses
+# ---- BEGIN round-63 farmland-sale-checker (GUIDE_CALC addition)
+GUIDE_CALC.update({
+    "rural-agricultural-land": ("farmland-sale-checker", "whether your farmland is a capital asset"),
+})
+# ---- END round-63 farmland-sale-checker
 
 # Guides a calculator lists but where no calculator works out the guide's main question; kept off the warning.
 GUIDE_CALC_SKIP = {

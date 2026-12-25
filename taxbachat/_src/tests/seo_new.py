@@ -108,7 +108,8 @@ def check():
         for label, v in (("title", t), ("description", d)):
             if re.search(r"\bNone\b|\{|\}|\s[,.]|^\s|\s$|  |\?,|,,|\.\.(?!\.)|&[a-z#0-9]+;", v):
                 errs.append(f"{w}: {label} looks unfinished: {v!r}")
-        descs.setdefault(d, []).append(w)
+        if not re.search(r'<meta name="robots" content="[^"]*noindex', head):   # a noindex page (offline fallbacks) is never a search result
+            descs.setdefault(d, []).append(w)
         if d.rstrip().endswith("…"):
             fix = ("add a meta of 70 to 160 characters to the break" if w.rstrip("/") in BREAK_SLUGS else
                    "give the page a desc of 70 to 160 characters at its source in tools/*.py or build.py")

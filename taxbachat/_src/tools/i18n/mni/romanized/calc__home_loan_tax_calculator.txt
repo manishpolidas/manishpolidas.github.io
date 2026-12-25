@@ -1,0 +1,152 @@
+1| Ariba rejimda 
+2| Yum lon («home loan») teks kyaalkuletar
+3| Yum lon teks kyaalkuletar: intarest, prinsipal, 80EE, 80EEA, miteilonda, {Y} | {C.SITE_NAME}
+4| Lon pibagi sertiphikettagi intarest amasung prinsipal haapchinbiyu: yum lonna rejim animakta kayaa teks hanthahanbage, masaana leiba nattraga bhaaraada pikhiba yumda, masa khak nattraga ko-onar amaga.
+5| Yum lonna rejim animakta kayaa teks hanthahanbage: intarest, prinsipal, bhaaraagi yum, jaaint lon.
+6| Yum lon («home loan») teks kyaalkuletar
+7| Nahaakki lon pibagi sertiphikettagi chahi asigi intarest amasung prinsipal haapchinbiyu, aduga nahaakki yum lonna rejim khudingmakta kayaa teks hanthahanbage yengbiyu, nahaak leiba yumgidamak nattraga bhaaraada pikhiba yumgidamak, masa khak nattraga ko-onar amaga.
+8| =
+9| Yum ama amasung lon ama lei, nahaakna chahi haapchindrabadi nahaak chahi 60~gi makhagi resident oire, aduga yumdagi atoppa inkam leite haina louri. 
+10| Masi karamna chatlibage
+11| Nahaak leiba yum: ariba rejimda chahi amada ₹2 laakh phaobagi intarest nahaakki inkamdagi yum propartigi mangba oina kakthokli. Lon adu yum semjinnaba oirabadi, nattraga lon loukhiba chahigi aroibadagi chahi manga~gi matungda yum loirabadi, ngamkhei ₹30,000 oire. Anouba rejimda kari amata phangde.
+12| =
+13| Bhaaraada pikhiba yum: bhaaraadagi proparti teks, 30%, amasung intarest pumnamak kakthokpa. Rejim animakta intarest bhaaraadagi mapung kakthokli. Mangba lemlabadi ariba rejimna madugi ₹2 laakh phaoba selaaridagi kakthokli aduga lemliba adu chahi 8 phaoba mamangda puthokli; anouba rejimna madu loude.
+14| =
+15| Prinsipal amasung staamp dyuti: ariba rejimda 80C~da, nahaakki EPF, PPF amasung insurens~ga loina manaba ₹1.5 laakhki manungda. Kyaalkuletar asina prinsipal yum loiba chahidagi hisaab touri.
+16| Pajesan phangdringeigi intarest: yum loiba chahidagi manaba saruk mangada kakthokli. Nahaak leiba yumgidamak masi manaba ₹2 laakhki ngamkheigi manungda lei.
+17| Jaaint lon: ko-borobhar oiba ko-onar khudingmakna intarest amasung prinsipalgi masaagi saruk klem touri, masaagi ₹2 laakh amasung ₹1.5 laakhki ngamkhei~ga loina.
+18| Aain houjik kadaida leibage
+19| Intarest: 1961~gi Act~ki seksan 24(b) houjik «Income-tax Act, 2025»~gi seksan 22 oire. Mangba set-oph amasung puthokpa: seksan 109 amasung 110.
+20| Anouba rejim: seksan 202 (ariba 115BAC)~na nahaak leiba yumgi intarest amasung yum propartigi mangba loude.
+21| Prinsipal amasung staamp dyuti: 80C houjik seksan 123 oire. 80EE amasung 80EEA houjik seksan 130 amasung 131 oire, mamangki tarik amasung ngamkheising~ga loina.
+22| , maramdi lon adu semjinnaba oire nattraga lon loukhiba chahidagi chahi manga~dagi henna matungda yum loikhi
+23| , 80EE nattraga 80EEA~gi matungda
+24| , manaba ngamkheigi manungda
+25| Nahaakki yum lon
+26| Yum
+27| Ei masida lei, nattraga masi ahaangba
+28| Masi bhaaraada pire
+29| Chahi asigi intarest
+30| Nahaakki lon pibagi sertiphikettagi, lon pumnamakki
+31| Chahi asida hanna pikhiba prinsipal
+32| Lon amasung yumda nahaakki saruk, %
+33| Ko-onar amaga jaaint longidamak; 100%~gidamak ahaangba thambiyu
+34| Chahi amada phangba bhaaraa
+35| Nahaakki yum apumbagi bhaaraa
+36| Chahi amada piba proparti teks
+37| Lon loukhiba maram
+38| Leinaba nattraga sennaba
+39| Semjinnaba nattraga anouhannaba
+40| Semmin leiringeida leikhiba, ahanba yumgi dideksansing, staamp dyuti
+41| Pajesan phangkhiba matam
+42| Nattraga yum semba loikhiba matam
+43| Epril 2022~gi mamangda, nattraga leite
+44| 2026-27, chahi asi
+45| Houjik phaoba loidri
+46| Chahi adugi mamangda pikhiba intarest, apunba
+47| Pajesangi mamangdagi; masi saruk mangada kakthokli
+48| Lon loukhiba chahidagi chahi manga~dagi henna matungda loikhi
+49| Nahaak leiba yumgi ngamkhei ₹30,000 phaoba hanthahalli
+50| Ahanba yumgidamak henba dideksan
+51| Lon amasung yumna magi mathou taaba phaohallabadi khak
+52| Natte, nattraga chumna khangde
+53| 80EE: 2016-17~da yaathang phangkhiba lon
+54| 80EEA: epril 2019~dagi maarch 2022 phaoba yaathang phangkhiba lon
+55| Chahi asida pikhiba staamp dyuti amasung registresan
+56| 80C~gidamak, leikhiba chahida
+57| Nahaakna klem touba teks leitaba HRA
+58| Ariba rejimda khak; HRA kyaalkuletar~na hisaab toubiyu
+59| Intarest amasung adugumbasing
+60| Nahaakki ariba rejimgi atoppa dideksansing
+61| Chahi amagi nahaak masaagi EPF
+62| Masina prinsipal~ga loina 80C~gi ₹1.5 laakhki ngamkhei saruk yenkhatli
+63| Atoppa 80C: PPF, ELSS, insurens, skul phi
+64| Atoppa dideksansing: 80D, NPS amasung adugumbasing
+65| Lon mamangda pithokkadra nattraga natte?
+66| Nahaakki saruk 0%~dagi henba amasung khwaaidagi henbadi 100% oigadabani.
+67| Nahaakki lon pibagi sertiphikettagi chahi asida piba intarest amasung prinsipal haapchinbiyu.
+68| Proparti teks bhaaraadagi henne. Masing ani asi yengsinbiyu.
+69| Yum loidriphaoba kakthokpa kari amata leite: <em>₹0</em>
+70| Yum loidriphaoba kakthokpa kari amata leite: ₹0
+71| Pajesangi mamangda piba intarest yum loiba chahidagi manaba saruk mangada kakthokli, aduga kyaalkuletar asina 80C~gidamak prinsipal madudagi khak louri.
+72| Masina kayaa teks hanthahanbage amasung kanaagi rejim teks hanthabage yengnaba nahaakki selaari nattraga atoppa inkam haapchinbiyu.
+73| Intarestki sertiphiket khudingmak thambiyu.
+74| Yum loiba chahigi mamangki 31 maarch phaoba pikhiba intarest punsinbiyu; madudagi chahi manga phaoba chahi khudingmakta magi saruk mangagi ama kakthokli.
+75| Anouba rejimna mangba sijinnaba ngamde.
+76| Anouba rejim houjiksu teks hanthari.
+77| Nahaakna HRA~su klem touri: masi nahaak bhaaraagi yumda leirabadi khak chatli, khudam oina nahaakki masaagi yum atoppa saharda leibagi maramna nattraga houjiksu semmin leiribagi maramna.
+78| Intarestta nahaakki saruk
+79| Proparti teksgi matungdagi bhaaraa
+80| Kakthokpa: semjinnabagidamak 30%
+81| Kakthokpa intarest, ariba rejim
+82| Ngamkheigi mathakki intarest
+83| 80C~da prinsipal amasung staamp dyuti
+84| Yumdagi inkam nattraga mangba
+85| Mamangda puthokpa mangba, ariba rejim
+86| Anouba rejimda thaoriba mangba
+87| Ariba rejimgi teks
+88| Ko-onargi saruk: intarest
+89| Ko-onargi saruk: prinsipal
+90| Nahaakki saruk
+91| Bhaaraadagi proparti teks kakthokpa
+92| Kakthokpa: 30% stendard dideksan
+93| Semjinnabada nahaakna kari senbasu
+94| Kakthokpa: intarest
+95| Mapung, rejim animakta
+96| Intarest
+97| Semmin loidringeigi intarest
+98| Yumdagi inkam
+99| Yumdagi mangba, ariba rejim
+100| Maainas oirabadi mangbani
+101| Atoppa inkamdagi set-oph touba, ariba rejim
+102| Mamangda puthokpa, ariba rejim
+103| Yumgi inkamdagi chahi 8 phaoba
+104| 80C~da lemliba ngamkhei
+105| Sijinnaba prinsipal amasung staamp dyuti
+106| Lon yaodaba ariba rejimgi teks
+107| Lon yaodaba anouba rejimgi teks
+108| Masi yaoba anouba rejimgi teks
+109| Intarest bhaaraadagi kakthokli; mangba set-oph toude
+110| Nahaak leiba yumgidamak kari amata leite
+111| Hanthahanba
+112| Lon yaodaba teks hanthaba rejimdagi lon yaoba teks hanthaba rejim kakthokpa
+113| Ariba rejimna nahaak leiba yumgi intarest, prinsipal amasung staamp dyuti, amasung 80EE nattraga 80EEA louri; anouba rejimna bhaaraada pikhiba yumgi intarest khak, magi bhaaraagi mathakta louri.
+114| Ariba rejim sijinnanaba nahaakna ritarn akonba tarik phaoba phaail tougadabani, selaari phangba mi kayaagidamak 31 julaai.
+115| 80EE~gidamak lon adu 1 epril 2016~dagi 31 maarch 2017 phaobagi marakta yaathang phangkhigadabani, ₹35 laakh phaoba, mamal ₹50 laakh phaoba leiba yumgidamak, aduga matam aduda atoppa yum leiroidabani.
+116| 80EEA~gidamak lon adu 1 epril 2019~dagi 31 maarch 2022 phaobagi marakta yaathang phangkhigadabani, staamp dyuti mamal ₹45 laakh phaoba leiba yumgidamak, matam aduda atoppa yum leiroidabani, aduga 80EE~gi makhada klem toukhidabani.
+117| Kakthokpa intarest
+118| 80C~da prinsipal
+119| 80EE nattraga 80EEA
+120| Lonna hanthahanba
+121| Sijinnadaba mangba
+122| Prinsipal
+123| Lon yaodaba teks
+124| Lon yaoba teks
+125| Eigi yum houjik phaoba loidri, maram aduna chahi asida kari amata kakthokpa yaade.
+126| nahaakna <em>$1</em> kakthokpa yaai
+127| nahaakna $1 kakthokpa yaai
+128| Nahaakki yum lonna chahi asida teks <em>$1</em> hanthahalli
+129| Nahaakki yum lonna chahi asida teks $1 hanthahalli
+130| Ariba rejim: $1 (lon yaodabadagi $2 hanthaba). Anouba rejim: $3 ($4 hanthaba). $5 rejim $6 hanthabani.
+131| Ariba rejim: $1 (lon yaodabadagi $2 hanthaba). Anouba rejim: $3 ($4 hanthaba). $5 rejim teks hanthabani.
+132| Ariba rejim: $1 (lon yaodabadagi $2 hanthaba). Anouba rejim: $3, masida nahaak leiba yumgidamak kari amata phangde. $4 rejim $5 hanthabani.
+133| Ariba rejim: $1 (lon yaodabadagi $2 hanthaba). Anouba rejim: $3, masida nahaak leiba yumgidamak kari amata phangde. $4 rejim teks hanthabani.
+134| $1~gi intarestta dideksan phangde.
+135| nahaak leiba yumgi ngamkhei chahi amada $1 oire$2$3. Yum bhaaraada pikhrabadi intarest pumnamak bhaaraagi mathakta louragadabani.
+136| $1~gi mangba mamangda chatli.
+137| yum propartigi mangbagi ₹2 laakh khak chahi asida nahaakki atoppa inkamdagi kakthokli; lemliba adu matung inna lakkadaba chahi 8~da yum propartigi inkamdagi set-oph touba yaai. 
+138| Anouba rejimda $1~gi mangba pumnamak thaori.
+139| Yumdagi nahaakki $1~gi mangbana anouba rejimda nahaakki selaari nattraga atoppa inkam hanthahanba ngamde, aduga mamangda puthokpasu yaade. Ariba rejimda masi pumnamak chahi asimakta kakthokli.
+140| Anouba rejimda nahaak leiba yumgidamak kari amata phangde, adubu lon yaonasu ariba rejimda $1 henna teks kakli. Nahaakki ariba rejimgi dideksansing madudagi henlabadi khak intarest amasung prinsipalna mateng pangi.
+141| =
+142| Semmin loidringeigi intarest, saruk 5~gi $1
+143| Ngamkheigi mathakki intarestta $1
+144| Intarest $2 amasung prinsipal $3~gi $1
+145| Nahaak leiba yumgidamak $1 phaoba, ariba rejimda khak
+146| $1 ÷ 5, saruk 5~gi $2$3
+147| Chahi amada $1 phaoba
+148| Ngamkheigi mathakki intarest, $1 phaoba
+149| $1~dagi EPF $2 amasung atoppa 80C $3 kakthokpa
+150| $1 pikhre
+151| Borobhar oiba amasung masaagi selna piba ko-onar khudingmakna masaagi ritarnda masaagi saruk klem touri, masaagi $1 amasung $2~gi ngamkhei~ga loina.
+152| Eigi yum lonna chahi asida eigi teks $1 hanthahalli.

@@ -1,0 +1,58 @@
+# Kashmiri (کٲشُر, ks-Arab): native-speaker review checklist
+
+STATUS in `__init__.py` is `"draft"`: the Kashmiri was written with machine help, from the English keys (with the Hindi
+values as a guide to meaning), and has not been read by a Kashmiri speaker. Set it to `"reviewed"` (with the date and
+reviewer below) only once every box is ticked.
+
+Script: Perso-Arabic, as the owner decided (tag `ks-Arab`, right to left), with the Kashmiri vowel signs (ٲ ٕ ٚ ۄ ؠ ٮ٘
+and the like). Figures are Latin digits with Indian grouping; `__init__.py` puts a left-to-right mark (U+200E) before
+amounts, numbers and number slots, as `tools/i18n/ur/` does, so "₹1,50,000", "2026-27" and "10%" are not reordered.
+
+## What to read
+
+- [ ] `ui.py` (E): labels, buttons, hints, the result sentences of the first six calculators, the site menu and footer,
+      the shared-script words (`site.RUNTIME_KEYS`) and the offline page (offline/ks/).
+- [ ] `runtime.py` (P): the templates (the Kashmiri side) of each pattern. `$1`, `$2`.. are numbers, dates or words
+      the calculator fills in; check each sentence reads well with them in place (try the example inputs). The block
+      at the end is for "Copy result" and the WhatsApp message (share sentences, "label: value" lines).
+- [ ] `words.py` (W): "new"/"old" (نۆو / پرون), months, states and other fragments put inside sentences.
+- [ ] `calc/<slug>.py`, one per page (20): PAGE (title, desc, h1, lede, small, secs) and the page's own E, W, P.
+- [ ] Each built page at `ks/<slug>/`, read in a browser at phone and desktop width with the example inputs.
+
+## Terms chosen (check each, and change everywhere if a better everyday word exists)
+
+- tax ٹیکس; income آمدنی; salary تنخواہ; regime نظام (new regime نۆو نظام, old regime پرون نظام); tax year ٹیکس ؤری;
+  financial year مٲلی ؤری; assessment year اسیسمنٹ ؤری; year ؤری; month رٮ۪تھ; day دُہ.
+- deduction کٹوتی (pl. کٹوتیہٕ); exemption / break چھوٗٹ; rebate رِبیٹ (rebate); standard deduction سٹینڈرڈ کٹوتی;
+  taxable income ٹیکس لایق آمدنی; tax-free ٹیکس فری; interest سوٗد; rent کرایہٕ; loan قرضہٕ; home loan گرٕ قرضہٕ.
+- employer آجِر (with "employer" in brackets the first time); payslip تنخواہ پرچی (payslip); basic pay بُنیٲدی تنخواہ.
+- advance tax اؠڈوانس ٹیکس; self-assessment tax سیلف اسیسمنٹ ٹیکس; professional tax پیشہ ٹیکس; cess سیس;
+  surcharge سرچارج; presumptive اندازٕ (presumptive); capital gain کیپٹل گین; short-term / long-term شارٹ ٹرم / لانٛگ ٹرم.
+- lakh لَچھ (the Kashmiri word) and crore کروڑ; thousand ساس. Check whether readers expect لاکھ instead.
+- Polite imperative throughout (کٔرِو، ؤچھِو، بَرِو، درج کٔرِو); "you" توٚہۍ / تُہُنٛد.
+
+## Loanwords kept
+
+Section numbers (80C, 80CCD(1B), 234C, section 393), form names (ITR-2, Form 16, Form 141), Act names and years, and
+the abbreviations TDS, TCS, HRA, PF, NPS, CTC, PAN, FD, SIP, SWP, NAV, GST, LLP stay as in English. English words kept
+in brackets after a Kashmiri term where readers know the English better (rebate, surcharge, cess, payslip, e-filing
+portal, presumptive, annual value). Many everyday loanwords are written in Perso-Arabic: کیلکولیٹر، رِٹَرن، فائل،
+ریفنڈ، بینک، پورٹل، شیئر، فنڈ، پالیسی، پریمیم.
+
+## What to check
+
+- [ ] Meaning: the Kashmiri says what the English says, no more and no less. Hedged English ("usually", "may") stays hedged.
+- [ ] Register: plain everyday Kashmiri as people write it, not Urdu. Watch for Urdu forms that slipped in (ہے، کے لیے،
+      میں) and for over-literary words.
+- [ ] Grammar: gender and case agreement with the word filled in for `$n` (e.g. "$1 نظامس منٛز" with نۆو / پرون;
+      the oblique form is not inflected in the slot), ergative forms of past verbs, and plural endings.
+- [ ] Spelling: one spelling of each word across files (vowel signs ٕ ٚ ٲ ۄ, the retroflex letters, نٛ).
+- [ ] Legal names stay exact; numbers are Latin digits (never ۱۲۳ or ١٢٣); dates read "31 جوٗلایی 2027".
+- [ ] Right to left: amounts, "2026-27", "10%" and section numbers read correctly in every sentence (the LRM marks).
+- [ ] Every page still says it is information, not advice, and that the English page prevails if the two differ.
+
+## After review
+
+- [ ] Fixes made in the files above; `python3 build.py`, `node tests/lang_ks.js` and
+      `node tests/i18n_parity.js --lang ks` pass.
+- [ ] STATUS = "reviewed"; reviewer and date: ____________________

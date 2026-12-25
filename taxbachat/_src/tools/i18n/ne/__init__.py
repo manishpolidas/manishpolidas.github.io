@@ -1,0 +1,112 @@
+"""Nepali (hi): nineteen calculator pages at hi/<slug>/, and the table static/i18n.js applies in the browser
+(assets/i18n/ne.js).
+
+Layout: words.py (W, fragments), ui.py (E, whole texts shared by the pages), runtime.py (P, patterns shared by the
+pages), calc/<slug>.py (each page's PAGE and its own E, W, P), CHROME (the words around a calculator page, which tools/i18n/site.py builds), REVIEW.md (the checklist
+for a Nepali-speaking reviewer). tools/_hi_ui.py and tools/calc_hi.py re-export this package for older callers.
+
+The table is merged by tools/i18n/engine.py: E = ui.E then each page's E in SLUGS order; W = words.W then each page's
+W in SLUGS order; P = each page's P in P_ORDER, then runtime.P (a page's patterns before the shared catch-alls)."""
+import config as C
+from tools import i18n
+from tools.i18n import engine
+from tools.i18n.ne import runtime, ui, words
+from tools.i18n.ne.calc import load
+from tools.i18n.ne.words import MONTHS_NE
+from tools.i18n.rx import MONTHS
+
+ENABLED = True
+STATUS = "draft"  # "draft": machine-assisted, not yet read by a Nepali-speaking reviewer (REVIEW.md); then "reviewed"
+SCOPE = "calculators"  # the Nepali pages are these calculators only; guides and the rest of the site stay in English
+
+LANG = i18n.get("ne")
+LANG_NAME = LANG["native"]
+
+# The Nepali calculators, in the order of their pages' "more calculators" list (the English slug each page mirrors;
+# the old-vs-new page is built from build.py's calculator page).
+SLUGS = ["old-vs-new", "income-tax-calculator", "hra-calculator", "in-hand-salary-calculator", "march-tax-saver",
+         "advance-tax-calculator",
+         "tds-rest-of-year-calculator", "tax-year-converter",
+         "gratuity-calculator", "ppf-ssy-keep-alive-checker",
+         "presumptive-tax-calculator", "senior-citizen-tax-calculator", "home-loan-tax-calculator",
+         "share-capital-gains-calculator", "crypto-tax-calculator", "rental-income-tax-calculator",
+         "swp-tax-calculator", "tds-late-interest-fee-calculator", "business-structure-tax-comparison"]
+# The order the pages' own P lists go in: the pages added later first, so an older catch-all (such as "<b>..</b> rest")
+# in an earlier page's list doesn't take a newer page's sentences. The first six pages' patterns are in runtime.py.
+P_ORDER = ["swp-tax-calculator", "tds-late-interest-fee-calculator", "business-structure-tax-comparison",
+           "share-capital-gains-calculator", "crypto-tax-calculator", "rental-income-tax-calculator",
+           "presumptive-tax-calculator", "senior-citizen-tax-calculator", "home-loan-tax-calculator",
+           "gratuity-calculator", "ppf-ssy-keep-alive-checker",
+           "tds-rest-of-year-calculator", "tax-year-converter"]
+
+# ---- BEGIN hi-expansion calc21
+SLUGS.extend(["property-purchase-tds-calculator"])
+P_ORDER.insert(0, "property-purchase-tds-calculator")
+# ---- END
+CALC = {s: load(s) for s in SLUGS}
+assert set(P_ORDER) <= set(SLUGS) and not [s for s in SLUGS if s not in P_ORDER and CALC[s].P]
+PAGES = {s: CALC[s].PAGE for s in SLUGS}
+SHORT, EMPTY = ui.SHORT, ui.EMPTY
+# The words tools/i18n/site.py puts around a calculator page (sources_p takes {date}, the date the page was checked).
+CHROME = dict(
+    more="नेपालीमा थप क्याल्कुलेटर",
+    tail="यो नेपाली पेज सरल रूप हो। हिसाब अङ्ग्रेजी पेजमा जस्तै हुन्छ, र दुईमा फरक परे अङ्ग्रेजी पेजलाई नै मान्नुहोस्।",
+    noscript="यो क्याल्कुलेटर चलाउन JavaScript चाहिन्छ।",
+    sources="स्रोत र जाँच",
+    sources_p="यस पेजका दर र सीमाहरू <b>{date}</b> मा यी स्रोतहरूसँग मिलाइएका थिए (स्रोतहरूका नाम अङ्ग्रेजीमा छन्):",
+    no_ca="कुनै चार्टर्ड एकाउन्टेन्टले यसको समीक्षा गरेका छैनन्।",
+)
+
+
+def _plain_p(ps):
+    """Each pattern with a literal <em> in it, followed by a twin without the tags: "Copy result" and WhatsApp send the
+    result text with its tags stripped (EM/EM2 patterns already match both)."""
+    out = []
+    for rx, tpl in ps:
+        out.append((rx, tpl))
+        if "<em>" in rx and "(<em>|)" not in rx:
+            out.append((rx.replace("<em>", "").replace("</em>", ""), tpl.replace("<em>", "").replace("</em>", "")))
+    return out
+
+
+def _plain_e(e):
+    """The same for whole texts: an entry with <em> gets a twin key and value without the tags."""
+    out = dict(e)
+    for k, v in e.items():
+        if "<em>" in k:
+            out.setdefault(k.replace("<em>", "").replace("</em>", ""), v.replace("<em>", "").replace("</em>", ""))
+    return out
+
+
+TABLE = engine.Table(e_parts=[_plain_e(ui.E)] + [_plain_e(CALC[s].E) for s in SLUGS],
+                     w_parts=[words.W] + [CALC[s].W for s in SLUGS],
+                     p_parts=[_plain_p(CALC[s].P) for s in P_ORDER] + [_plain_p(runtime.P)])
+E, W, P = TABLE.E, TABLE.W, TABLE.P
+tr, tr_html, table_json = TABLE.tr, TABLE.tr_html, TABLE.table_json
+
+
+def alts(slug):
+    """hreflang links between the English page and its Nepali page (build.py now uses tools/i18n/site.py cluster())."""
+    en, hi = f"{C.SITE}/{slug}/", f"{C.SITE}/ne/{slug}/"
+    return (f'<link rel="alternate" hreflang="en-IN" href="{en}"><link rel="alternate" hreflang="ne" href="{hi}">'
+            f'<link rel="alternate" hreflang="x-default" href="{en}">')
+
+
+def switch_en(slug):
+    """Was the link on an English page to its Nepali twin; the language picker in the header (tools/i18n/picker.py)
+    has it now, so this gives "" (build.py still calls it)."""
+    return ""
+
+
+def ne_date(d):
+    """"31 July 2027" -> "31 जुलाई 2027"."""
+    for en, hi in zip(MONTHS, MONTHS_NE):
+        d = d.replace(en, hi)
+    return d
+
+
+def add_season(en, nobiz, biz):
+    """The filing-season strip (build.py season_strip()): its English text, with the two due dates, gets a Nepali entry."""
+    TABLE.add(en, f"कर वर्ष 2026-27 सकिइसकेको छ। यी क्याल्कुलेटर 2026-27 का नियममा चल्छन् — यिनैबाट आफ्नो 2026-27 को रिटर्न "
+                  f"भर्नुहोस् (अन्तिम मिति {ne_date(nobiz)}; व्यवसाय वा पेसाको आय छ र अडिट (audit) अनिवार्य छैन भने {ne_date(biz)})। "
+                  f"2027-28 का दरहरू अझै थपिएका छैनन्।")

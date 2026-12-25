@@ -1,6 +1,7 @@
 /* Translated pages: puts the words of the page, and of what the calculator writes, into the page's language. Any
    language: the table comes from the language's own asset, assets/i18n/<code>.js (written by build.py from
-   tools/i18n/<code>, engine.Table.table_json()), loaded just before this file; it sets window.TB_I18N = {code, table}.
+   tools/i18n/<code>, site.runtime_tables()), loaded before this file with the page's own chunk
+   (assets/i18n/<code>/<page>.js, which adds its entries to the table); it sets window.TB_I18N = {code, dir, table}.
    A page may add its own entries in <script type="application/json" id="tb-i18n"> (or id="tb-hi", the older name).
    The calculation code is not touched, so the figures are the English page's (Latin digits, Indian grouping, in every
    language). Text with no entry stays in English.
@@ -114,4 +115,6 @@
     busy = false;
   });
   obs.observe(main, { childList: true, subtree: true, characterData: true });
+  // Scripts that wrote a label before this file ran (site.js: the year picker's "(file now)") write it again now.
+  try { document.dispatchEvent(new CustomEvent("tb-i18n", { detail: { lang: L.code } })); } catch (e) {}
 })();

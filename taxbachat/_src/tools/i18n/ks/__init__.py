@@ -1,0 +1,152 @@
+"""Kashmiri (ks, tag ks-Arab, Perso-Arabic script, right to left): twenty calculator pages at ks/<slug>/, and the
+table static/i18n.js applies in the browser (assets/i18n/ks.js). Built on the layout of tools/i18n/hi/; the
+right-to-left fixes follow tools/i18n/ur/.
+
+Layout: words.py (W, fragments), ui.py (E, whole texts shared by the pages), runtime.py (P, patterns shared by the
+pages), calc/<slug>.py (each page's PAGE and its own E, W, P), CHROME (the words around a calculator page, which
+tools/i18n/site.py builds), REVIEW.md (the checklist for a Kashmiri-speaking reviewer).
+
+The English keys and regexes are the same as Hindi's (the English the calculators write is the same for every
+language); only the values and templates are Kashmiri. Figures stay in Latin digits with Indian grouping.
+
+The table is merged by tools/i18n/engine.py: E = ui.E then each page's E in SLUGS order; W = words.W then each page's
+W in SLUGS order; P = each page's P in P_ORDER, then runtime.P (a page's patterns before the shared catch-alls)."""
+import re
+
+from tools import i18n
+from tools.i18n import engine
+from tools.i18n.ks import runtime, ui, words
+from tools.i18n.ks.calc import load
+from tools.i18n.ks.words import MONTHS_KS
+from tools.i18n.rx import MONTHS
+
+ENABLED = True
+STATUS = "draft"  # "draft": machine-assisted, not yet read by a Kashmiri-speaking reviewer (REVIEW.md); then "reviewed"
+SCOPE = "calculators"  # the Kashmiri pages are these calculators only; guides and the rest of the site stay in English
+
+LANG = i18n.get("ks")
+LANG_NAME = LANG["native"]
+
+# The Kashmiri calculators, in the order of their pages' "more calculators" list (the English slug each page mirrors;
+# the old-vs-new page is built from build.py's calculator page).
+SLUGS = ["old-vs-new", "income-tax-calculator", "hra-calculator", "in-hand-salary-calculator", "march-tax-saver",
+         "advance-tax-calculator",
+         "tds-rest-of-year-calculator", "tax-year-converter",
+         "gratuity-calculator", "ppf-ssy-keep-alive-checker",
+         "presumptive-tax-calculator", "senior-citizen-tax-calculator", "home-loan-tax-calculator",
+         "share-capital-gains-calculator", "crypto-tax-calculator", "rental-income-tax-calculator",
+         "swp-tax-calculator", "tds-late-interest-fee-calculator", "business-structure-tax-comparison"]
+# The order the pages' own P lists go in: the pages added later first, so an older catch-all (such as "<b>..</b> rest")
+# in an earlier page's list doesn't take a newer page's sentences. The first six pages' patterns are in runtime.py.
+P_ORDER = ["swp-tax-calculator", "tds-late-interest-fee-calculator", "business-structure-tax-comparison",
+           "share-capital-gains-calculator", "crypto-tax-calculator", "rental-income-tax-calculator",
+           "presumptive-tax-calculator", "senior-citizen-tax-calculator", "home-loan-tax-calculator",
+           "gratuity-calculator", "ppf-ssy-keep-alive-checker",
+           "tds-rest-of-year-calculator", "tax-year-converter"]
+
+# The calculator Hindi added later (tools/i18n/hi/__init__.py "hi-expansion calc21").
+SLUGS.extend(["property-purchase-tds-calculator"])
+P_ORDER.insert(0, "property-purchase-tds-calculator")
+CALC = {s: load(s) for s in SLUGS}
+assert set(P_ORDER) <= set(SLUGS) and not [s for s in SLUGS if s not in P_ORDER and CALC[s].P]
+PAGES = {s: CALC[s].PAGE for s in SLUGS}
+SHORT, EMPTY = ui.SHORT, ui.EMPTY
+# The words tools/i18n/site.py puts around a calculator page (sources_p takes {date}, the date the page was checked).
+CHROME = dict(
+    more="کٲشرِس منٛز باقی کیلکولیٹر",
+    tail="یہِ کٲشُر صفحہٕ چھُ سادٕ صورت۔ حساب چھُ سُے یُس انگریزی صفحس پؠٹھ چھُ، تہٕ اگر دۄشوٕنی منٛز فرق آسہِ تیٚلہِ مانِو انگریزی صفحُک کتھ۔",
+    noscript="یتھ کیلکولیٹرس چھُ JavaScript ضروری۔",
+    sources="ذٔریعہٕ تہٕ جانٛچ",
+    sources_p="یتھ صفحُک شرحہٕ تہٕ حد آیہٕ <b>{date}</b> یِمن ذٔریعن سٟتۍ مِلاونہٕ (ذٔریعن ہٕنٛد ناو چھِ انگریزی منٛز):",
+    no_ca="کُنہِ تہِ چارٹرڈ اکاؤنٹنٹن چھُنہٕ یہِ جانٛچمُت۔",
+)
+
+TABLE = engine.Table(e_parts=[ui.E] + [CALC[s].E for s in SLUGS],
+                     w_parts=[words.W] + [CALC[s].W for s in SLUGS],
+                     p_parts=[CALC[s].P for s in P_ORDER] + [runtime.P])
+# "Copy result" and the WhatsApp message carry the verdict with its tags stripped (static/tools.js T.strip), so each
+# entry with <em> also gets a version without it, next to the original (before the catch-alls), as tools/i18n/ur does.
+def _untag(s):
+    return s.replace("<em>", "").replace("</em>", "")
+
+
+for _k, _v in list(TABLE.E.items()):
+    if "<em>" in _k and _untag(_k) not in TABLE.E:
+        TABLE.E[_untag(_k)] = _untag(_v)
+_P = []
+for _rx, _t in TABLE.P:
+    _P.append((_rx, _t))
+    if "<em>" in _rx and "</em>" in _rx and "(<em>|)" not in _rx:
+        _P.append((_untag(_rx), _untag(_t)))
+TABLE.P[:] = _P
+TABLE.clear()
+# Right to left: in Arabic-script text the browser treats Latin digits as Arabic numbers (Unicode bidi rule W2), so
+# "₹1,50,800" showed as "1,50,800₹" and "2026-27" as "27-2026". A left-to-right mark (U+200E, invisible) before each
+# amount or number keeps it reading left to right; figures themselves are unchanged.
+_LRM = "\u200e"
+_NUM = re.compile(r"(?<![\w,.\u200e₹$/#:=&;-])(?=−?₹\d|\d)")
+
+
+def _ltr(s):
+    """s with an LRM before each amount or number outside HTML tags and {slots}."""
+    return "".join(x if x.startswith("<") or x.startswith("{") else _NUM.sub(_LRM, x)
+                   for x in re.split(r"(<[^>]*>|\{[^}]*\})", s))
+
+
+def _groups(rx):
+    """The text each capturing group of rx starts with, in order."""
+    out, i = [], 0
+    while i < len(rx):
+        c = rx[i]
+        if c == "\\":
+            i += 2
+            continue
+        if c == "(" and rx[i + 1:i + 2] != "?":
+            out.append(rx[i + 1:i + 6])
+        i += 1
+    return out
+
+
+def _ltr_tpl(rx, t):
+    """A P template with an LRM before each $n whose group captures an amount or number. A template with no Urdu
+    letter ("$1 $2", "$1: $2") is left alone: it passes pieces through, and the runtime treats an unchanged result as
+    "no entry" (so Copy result then translates the label of the line)."""
+    if not re.search("[\u0600-\u06ff]", t):
+        return t
+    g = _groups(rx)
+    t = re.sub("[\ue000-\ue009]", lambda m: "$" + str(ord(m.group(0)) - 0xE000),
+               _ltr(re.sub(r"\$(\d)", lambda m: chr(0xE000 + int(m.group(1))), t)))
+    return re.sub(r"(?<![\u200e₹\w.,-])\$(\d)", lambda m: (_LRM if int(m.group(1)) <= len(g) and re.match(r"(−\?)?₹|\\d|\[\\d|\\S|\d", g[int(m.group(1)) - 1]) and not g[int(m.group(1)) - 1].startswith("\\d{1,") else "") + m.group(0), t)
+
+
+for _k in list(TABLE.E):
+    TABLE.E[_k] = _ltr(TABLE.E[_k])
+TABLE.P[:] = [(_rx, _ltr_tpl(_rx, _t)) for _rx, _t in TABLE.P]
+TABLE.clear()
+
+
+def _page(x):
+    if isinstance(x, str):
+        return _ltr(x)
+    if isinstance(x, (list, tuple)):
+        return type(x)(_page(y) for y in x)
+    if isinstance(x, dict):
+        return {k: (v if k in ("title",) else _page(v)) for k, v in x.items()}
+    return x
+
+
+PAGES = {s: _page(p) for s, p in PAGES.items()}
+E, W, P = TABLE.E, TABLE.W, TABLE.P
+tr, tr_html, table_json = TABLE.tr, TABLE.tr_html, TABLE.table_json
+
+
+def ks_date(d):
+    """"31 July 2027" -> "31 جوٗلایی 2027"."""
+    for en, ks in zip(MONTHS, MONTHS_KS):
+        d = d.replace(en, ks)
+    return d
+
+
+def add_season(en, nobiz, biz):
+    """The filing-season strip (build.py season_strip()): its English text, with the two due dates, gets a Kashmiri entry."""
+    TABLE.add(en, _ltr(f"ٹیکس ؤری 2026-27 گوٚو ختم۔ یِم کیلکولیٹر چلان 2026-27 کِس قانونس پؠٹھ — یِمن سٟتۍ بَرِو پنُن 2026-27 ہُنٛد رِٹَرن (آخری تٲریخ {ks_date(nobiz)}؛ اگر کاروبار یا پیشہٕ چہِ آمدنی آسہِ تہٕ آڈٹ (audit) ضروری آسہِ نہٕ تیٚلہِ {ks_date(biz)})۔ 2027-28 ہٕنٛد شرحہٕ چھِ نہٕ وُنہِ ژٕھنہٕ آمٕژ۔"))

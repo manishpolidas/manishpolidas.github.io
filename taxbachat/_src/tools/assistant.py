@@ -1925,6 +1925,20 @@ Q("appeal-deadline-fee", "filing", "What is the last date and the fee to appeal 
   kw="appeal commissioner appeals cit(a) jcit tribunal itat deadline last date fee form 99 115 358 362 249 253 delay condonation",
   s=["itd"], ck="2026-12-25")
 # ---- END round-64 appeal-deadline-and-fee-calculator
+# ---- BEGIN round-64 business-asset-sale-calculator (sections 33(3), (4), 41(1)(c) and 74(2), (3) of the 2025 Act; old 32, 43(6) and 50)
+Q("business-asset-sale", "biz", "How is the sale of machinery, a car or a computer used in business taxed?",
+  "A business asset belongs to a block of assets of its kind. The sale price comes off the block's written-down value, not "
+  "below nil (section 41(1)(c), old 43(6)), and the rest of the block is depreciated at its rate (section 33(3), old 32). Sold "
+  "for more than the opening value, the year's additions and the selling expenses together, the excess is a short-term capital "
+  "gain however long you held the asset (section 74(2), old 50(1)). If every asset of the block is sold, there is no "
+  "depreciation that year and the difference is a short-term gain or loss (section 74(3), old 50(2)).",
+  br=["depreciation-and-the-180-day-rule"], tl=["business-asset-sale-calculator", "business-capex-tax-calculator"],
+  alt=["sale of depreciable asset", "section 50 capital gain", "sale of machinery used in business", "sold business car tax",
+       "block of assets sale", "written down value after sale", "wdv calculator", "short term capital gain on depreciable asset",
+       "block ceases to exist", "machine bechne par tax"],
+  kw="depreciation block wdv written down value sale machinery car computer short-term capital gain 50 74 41 43(6)",
+  s=["itd"], ck="2026-12-25")
+# ---- END round-64 business-asset-sale-calculator
 
 
 def _curly(x):

@@ -82,3 +82,5 @@ section numbers, form names (ITR-1, Form 16, Form 121), TDS, TCS, HRA, PF, NPS, 
       income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = ஆணையர் (மேல்முறையீடு); Appellate Tribunal =
       மேல்முறையீட்டுத் தீர்ப்பாயம்; rectification = திருத்த (rectification) உத்தரவு; waiver application (section 440) = தள்ளுபடி விண்ணப்பம் (பிரிவு 440). Check that the legal names
       read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.
+<!-- round-64 business-asset-sale-calculator -->
+- [ ] `calc/business_asset_sale_calculator.py` (ta/business-asset-sale-calculator/: depreciation and sale of a business asset, sections 33, 41(1)(c) and 74(2), (3)): PAGE, the form, the result, notes and patterns. Terms chosen: block of assets = சொத்துத் தொகுதி; depreciation = தேய்மானம்; written-down value = எழுதப்பட்ட மதிப்பு (WDV); short-term capital gain = குறுகிய கால மூலதன ஆதாயம். Machine-drafted: check that the block, written-down value and short-term gain sentences read naturally and that section numbers are as in English.

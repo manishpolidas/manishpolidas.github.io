@@ -97,3 +97,5 @@ Transliterated: റീഫണ്ട്, റിട്ടേൺ, ഫയൽ ചെ�
       income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = കമ്മീഷണർ (അപ്പീൽസ്); Appellate Tribunal =
       അപ്പലേറ്റ് ട്രൈബ്യൂണൽ; rectification = തിരുത്തൽ (rectification) ഉത്തരവ്; waiver application (section 440) = ഇളവ് അപേക്ഷ (വകുപ്പ് 440). Check that the legal names
       read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.
+<!-- round-64 business-asset-sale-calculator -->
+- [ ] `calc/business_asset_sale_calculator.py` (ml/business-asset-sale-calculator/: depreciation and sale of a business asset, sections 33, 41(1)(c) and 74(2), (3)): PAGE, the form, the result, notes and patterns. Terms chosen: block of assets = ആസ്തികളുടെ ബ്ലോക്ക്; depreciation = തേയ്മാനം; written-down value = എഴുതിയ മൂല്യം (WDV); short-term capital gain = ഹ്രസ്വകാല മൂലധന നേട്ടം. Machine-drafted: check that the block, written-down value and short-term gain sentences read naturally and that section numbers are as in English.

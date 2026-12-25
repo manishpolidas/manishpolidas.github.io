@@ -69,3 +69,5 @@ below) only once every box is ticked.
       income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = ڪمشنر (اپيل); Appellate Tribunal =
       اپيليٽ ٽربيونل; rectification = درستگي (rectification) جو حڪم; waiver application (section 440) = معافي جي درخواست (دفعو 440). Check that the legal names
       read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.
+<!-- round-64 business-asset-sale-calculator -->
+- [ ] `calc/business_asset_sale_calculator.py` (sd/business-asset-sale-calculator/: depreciation and sale of a business asset, sections 33, 41(1)(c) and 74(2), (3)): PAGE, the form, the result, notes and patterns. Terms chosen: block of assets = اثاثن جو بلاڪ; depreciation = گھٽتائي; written-down value = لکيل قدر (WDV); short-term capital gain = مختصر مدي جو سرمائيدارانه نفعو. Machine-drafted: check that the block, written-down value and short-term gain sentences read naturally and that section numbers are as in English.

@@ -1392,6 +1392,11 @@ GUIDE_CALC.update({
     "rural-agricultural-land": ("farmland-sale-checker", "whether your farmland is a capital asset"),
 })
 # ---- END round-63 farmland-sale-checker
+# ---- BEGIN round-64 business-asset-sale-calculator (GUIDE_CALC addition)
+GUIDE_CALC.update({
+    "depreciation-and-the-180-day-rule": ("business-asset-sale-calculator", "depreciation on your block and the gain on a sale"),
+})
+# ---- END round-64 business-asset-sale-calculator
 
 # Guides a calculator lists but where no calculator works out the guide's main question; kept off the warning.
 GUIDE_CALC_SKIP = {

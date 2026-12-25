@@ -106,3 +106,5 @@ calculator, browser, device, profile, link, print, download. Kept in Latin: code
       income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = ꯀꯃꯤꯁꯟꯅꯔ (ꯑꯄꯤꯜ); Appellate Tribunal =
       ꯑꯄꯤꯂꯦꯠ ꯇ꯭ꯔꯥꯏꯕ꯭ꯌꯨꯅꯥꯜ; rectification = ꯁꯦꯃꯗꯣꯛꯄꯒꯤ (rectification) ꯑꯣꯔꯗꯔ; waiver application (section 440) = ꯊꯥꯗꯣꯛꯅꯕ ꯑꯔꯖꯤ (ꯁꯦꯛꯁꯟ 440). Check that the legal names
       read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.
+<!-- round-64 business-asset-sale-calculator -->
+- [ ] `calc/business_asset_sale_calculator.py` (mni/business-asset-sale-calculator/: depreciation and sale of a business asset, sections 33, 41(1)(c) and 74(2), (3)): PAGE, the form, the result, notes and patterns. Terms chosen: block of assets = ꯑꯦꯁꯦꯠꯀꯤ ꯕ꯭ꯂꯣꯛ; depreciation = ꯗꯤꯞꯔꯤꯁꯤꯌꯦꯁꯟ (transliterated); written-down value = ꯏꯔꯕ ꯃꯃꯜ (WDV); short-term capital gain = ꯁꯣꯔꯠ-ꯇꯔꯝ ꯀ꯭ꯌꯥꯄꯤꯇꯜ ꯒꯦꯟ, as this package already writes it. Machine-drafted: check that the block, written-down value and short-term gain sentences read naturally and that section numbers are as in English.

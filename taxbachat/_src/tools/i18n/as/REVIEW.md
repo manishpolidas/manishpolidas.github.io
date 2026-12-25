@@ -87,3 +87,5 @@ NPS, CTC, PAN, UPI, AIS, ITR-1..4, Form 16/26AS/121/130/141, section numbers (80
       income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = কমিছনাৰ (আপীল); Appellate Tribunal =
       আপীল ট্ৰাইবিউনেল; rectification = সংশোধনৰ (rectification) আদেশ; waiver application (section 440) = ৰেহাইৰ আবেদন (ধাৰা 440). Check that the legal names
       read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.
+<!-- round-64 business-asset-sale-calculator -->
+- [ ] `calc/business_asset_sale_calculator.py` (as/business-asset-sale-calculator/: depreciation and sale of a business asset, sections 33, 41(1)(c) and 74(2), (3)): PAGE, the form, the result, notes and patterns. Terms chosen: block of assets = সম্পত্তিৰ ব্লক; depreciation = অৱক্ষয়; written-down value = লিখিত মূল্য (WDV); short-term capital gain = চুটিম্যাদী মূলধনী লাভ. Machine-drafted: check that the block, written-down value and short-term gain sentences read naturally and that section numbers are as in English.

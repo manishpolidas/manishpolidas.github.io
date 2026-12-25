@@ -90,3 +90,5 @@ English terms in brackets after the Telugu word (e.g. "రిబేట్ (rebat
       income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = కమిషనర్ (అప్పీల్స్); Appellate Tribunal =
       అప్పిలేట్ ట్రైబ్యునల్; rectification = సవరణ (rectification) ఉత్తర్వు; waiver application (section 440) = మినహాయింపు దరఖాస్తు (సెక్షన్ 440). Check that the legal names
       read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.
+<!-- round-64 business-asset-sale-calculator -->
+- [ ] `calc/business_asset_sale_calculator.py` (te/business-asset-sale-calculator/: depreciation and sale of a business asset, sections 33, 41(1)(c) and 74(2), (3)): PAGE, the form, the result, notes and patterns. Terms chosen: block of assets = ఆస్తుల బ్లాక్; depreciation = తరుగుదల; written-down value = తరుగుదల తర్వాతి విలువ (WDV); short-term capital gain = స్వల్పకాలిక మూలధన లాభం. Machine-drafted: check that the block, written-down value and short-term gain sentences read naturally and that section numbers are as in English.

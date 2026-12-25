@@ -64,6 +64,10 @@ P_ORDER.insert(0, "penalty-and-waiver-calculator")
 SLUGS.append("tax-demand-interest-calculator")
 P_ORDER.insert(0, "tax-demand-interest-calculator")
 # ---- END round-64 tax-demand-interest-calculator
+# ---- BEGIN round-64 business-asset-sale-calculator
+SLUGS.append("business-asset-sale-calculator")
+P_ORDER.insert(0, "business-asset-sale-calculator")
+# ---- END round-64 business-asset-sale-calculator
 CALC = {s: load(s) for s in SLUGS}
 
 

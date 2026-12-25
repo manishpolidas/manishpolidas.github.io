@@ -87,3 +87,5 @@ SIP, SWP, NAV, and the English legal quotes on the TDS page.
       income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = आयुक्त (अपील); Appellate Tribunal =
       अपील न्यायाधिकरण; rectification = दुरुस्तीचा (rectification) आदेश; waiver application (section 440) = माफीचा अर्ज (कलम 440). Check that the legal names
       read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.
+<!-- round-64 business-asset-sale-calculator -->
+- [ ] `calc/business_asset_sale_calculator.py` (mr/business-asset-sale-calculator/: depreciation and sale of a business asset, sections 33, 41(1)(c) and 74(2), (3)): PAGE, the form, the result, notes and patterns. Terms chosen: block of assets = मालमत्तेचा ब्लॉक; depreciation = घसारा; written-down value = लिखित मूल्य (WDV); short-term capital gain = अल्पकालीन भांडवली नफा. Machine-drafted: check that the block, written-down value and short-term gain sentences read naturally and that section numbers are as in English.

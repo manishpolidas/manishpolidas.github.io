@@ -1,0 +1,159 @@
+{
+ "page": "advance-tax-calculator/",
+ "fn": "advance-tax-calculator",
+ "cases": [
+  {
+   "name": "Panel not used: no late result and no new figures, and the year's result as before (worked example: 1,50,000 after TDS, 90,000 next, 1,350 interest)",
+   "eval": "(function(){var v=Object.assign(TB.T.read(document.getElementById('tf')),{tax:250000,tds:100000,p1:22500,asof:'2026-12-09'}),r=TB.calc['advance-tax-calculator'](v);return r.late===undefined&&r.n.lgExtra===undefined&&r.n.net===150000&&r.n.payNext===90000&&r.n.fixed===1350||JSON.stringify(r.n);})()"
+  },
+  {
+   "name": "Short-term equity gain of 2,00,000 on 10 Jan 2027, typed-in tax: 20% + 4% cess = 41,600, due by 15 March 2027 (next instalment). Not paid by 31 March, 425 on this part: 6,200 × 3% + 18,700 × 3% + 31,200 × 3% + 41,600 × 1% = 186 + 561 + 936 + 416 = 2,099",
+   "in": {
+    "tax": 250000,
+    "tds": 100000,
+    "p1": 22500,
+    "asof": "2027-01-15",
+    "lg_kind": "eq_st",
+    "lg_amt": 200000,
+    "lg_date": "2027-01-10"
+   },
+   "expect": {
+    "n.net": 150000,
+    "n.lgTax": 41600,
+    "n.lgExtra": 41600,
+    "n.lgIntOk": 0,
+    "n.lgIntSkip": 2099,
+    "late.by": "2027-03-15",
+    "late.w": 3
+   }
+  },
+  {
+   "name": "Winnings of 1,00,000 on 20 March 2027 with TDS 30,000: 30% + 4% cess = 31,200, less 30,000 = 1,200 by 31 March. Not paid: 100 × 3% + 500 × 3% + 900 × 3% + 1,200 × 1% = 3 + 15 + 27 + 12 = 57",
+   "in": {
+    "tax": 100000,
+    "asof": "2027-03-20",
+    "lg_kind": "win",
+    "lg_amt": 100000,
+    "lg_tds": 30000,
+    "lg_date": "2027-03-20"
+   },
+   "expect": {
+    "n.lgTax": 31200,
+    "n.lgExtra": 1200,
+    "n.lgIntOk": 0,
+    "n.lgIntSkip": 57,
+    "late.by": "2027-03-31",
+    "late.w": 4
+   }
+  },
+  {
+   "name": "From income: salary 15,00,000 (new regime) plus a 1,00,000 dividend on 20 Dec 2026. Tax 97,500 without, 1,13,100 with: 15,600 at the 15% slab with cess, by 15 March 2027; the year's tax stays 97,500",
+   "in": {
+    "how": "inc",
+    "salary": 1500000,
+    "regime": "new",
+    "res": "res",
+    "tds": 0,
+    "asof": "2026-12-21",
+    "lg_kind": "div",
+    "lg_amt": 100000,
+    "lg_date": "2026-12-20"
+   },
+   "expect": {
+    "n.net": 97500,
+    "n.lgTax": 15600,
+    "n.lgExtra": 15600,
+    "late.by": "2027-03-15"
+   }
+  },
+  {
+   "name": "Dividend of 50,000 with tax typed in at a 20% top slab: 50,000 × 20% × 1.04 = 10,400",
+   "in": {
+    "tax": 200000,
+    "asof": "2027-01-05",
+    "lg_kind": "div",
+    "lg_amt": 50000,
+    "lg_rate": "20",
+    "lg_date": "2027-01-02"
+   },
+   "expect": {
+    "n.lgTax": 10400,
+    "n.lgExtra": 10400
+   }
+  },
+  {
+   "name": "Gain on 1 December 2026 (before 15 December): its tax goes in the 15 December instalment",
+   "in": {
+    "tax": 200000,
+    "asof": "2026-12-02",
+    "lg_kind": "lt",
+    "lg_amt": 400000,
+    "lg_date": "2026-12-01"
+   },
+   "expect": {
+    "n.lgTax": 52000,
+    "late.by": "2026-12-15",
+    "late.w": 2,
+    "n.lgIntOk": 0
+   }
+  },
+  {
+   "name": "15 March passed (today 20 March) for a January gain: paying in full by 31 March still meets 425(4)(b)",
+   "in": {
+    "tax": 200000,
+    "asof": "2027-03-20",
+    "lg_kind": "eq_st",
+    "lg_amt": 100000,
+    "lg_date": "2027-01-10"
+   },
+   "expect": {
+    "late.passed": true,
+    "late.over": false,
+    "n.lgExtra": 20800
+   }
+  },
+  {
+   "name": "Resident aged 65 with no business: no advance tax on it (12.5% + cess on 3,00,000 = 39,000)",
+   "in": {
+    "tax": 200000,
+    "age": 65,
+    "res": "res",
+    "bt": "no",
+    "asof": "2027-01-05",
+    "lg_kind": "eq_lt",
+    "lg_amt": 300000,
+    "lg_date": "2027-01-02"
+   },
+   "expect": {
+    "late.noAdv": true,
+    "n.lgTax": 39000
+   }
+  },
+  {
+   "name": "Tax for the year left blank: the main result is empty but the panel still works",
+   "in": {
+    "asof": "2027-01-05",
+    "lg_kind": "eq_st",
+    "lg_amt": 100000,
+    "lg_date": "2027-01-02"
+   },
+   "expect": {
+    "empty": true,
+    "late.extra": 20800
+   }
+  },
+  {
+   "name": "A date outside tax year 2026-27 is refused",
+   "in": {
+    "tax": 200000,
+    "asof": "2027-01-05",
+    "lg_kind": "eq_st",
+    "lg_amt": 100000,
+    "lg_date": "2027-04-05"
+   },
+   "expect": {
+    "late.err": "~Enter a date in tax year 2026-27"
+   }
+  }
+ ]
+}

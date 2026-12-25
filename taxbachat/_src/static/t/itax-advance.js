@@ -10,6 +10,78 @@
     if (b) b.hidden = !inc;
   }
 
+  // The engine's input from the "from my income" fields (shared by the year's tax and the late-gain panel).
+  function engArgs(v, g) {
+    return { regime: v.regime === "old" ? "old" : "new", year: YEAR, age: Math.round(g("age")), resident: v.res !== "nr", salary: g("salary"),
+      other: g("biz") + g("other"), div: g("div"), stcg111a: g("stcg111a"), ltcg112a: g("ltcg112a"), ltcg112: g("ltcg112"),
+      ltcg112idx: g("ltcg112idx"), vda: g("vda"), ded: g("ded") };
+  }
+
+  // ---- round 63: a gain, dividend or winnings late in the year (the lg_* fields). Section 425(4) of the Income-tax
+  // Act, 2025 (Gazette p. 448): no interest for deferring advance tax on a shortfall from capital gains, winnings
+  // (2(49)(n)), dividends or new business income if its tax is paid "in any of the remaining instalments of advance
+  // tax, if any, or by the 31st day of March of the tax year". The interest is TB.itax.i234c with its `later` input,
+  // as the interest calculator (itax-234.js, g2 to g5) works it out: here for this part on its own.
+  var KINDS = { eq_st: "stcg111a", eq_lt: "ltcg112a", lt: "ltcg112", win: "lottery", st: "other", div: "div" };
+  function lateGain(v, g, inc, today, res, age, business) {
+    var amt = g("lg_amt");
+    if (!amt) return null;
+    var pl = X.plan(YEAR, false), d = X.ok(v.lg_date) ? v.lg_date : today;
+    if (d < pl.start || d > pl.last) return { err: "Enter a date in tax year " + YEAR + ": " + X.words(pl.start) + " to " + X.words(pl.last) + "." };
+    var w = 0;
+    while (w < 4 && d > pl.all[w].iso) w++;
+    var kind = KINDS[v.lg_kind] ? v.lg_kind : "eq_st", key = KINDS[kind], slab = key === "other" || key === "div", tax, how;
+    if (inc) {
+      var a = engArgs(v, g), b = engArgs(v, g);
+      b[key] = (b[key] || 0) + amt;
+      tax = TB.tax.compute(b).total - TB.tax.compute(a).total;
+      how = "Your tax for the year with it, less without it, in the " + a.regime + " regime, with any surcharge and cess";
+    } else {
+      var rate = slab ? Math.max(0, Math.min(100, +v.lg_rate || 0)) / 100 : TB.tax.SPECIAL.filter(function (s) { return s.key === key; })[0].rate;
+      tax = amt * rate * (1 + TB.tax.L.cess);
+      how = T.pct(rate) + (slab ? ", your top slab rate," : "") + " plus " + T.pct(TB.tax.L.cess) + " cess, before any surcharge" +
+        (key === "ltcg112a" ? ", with none of the " + T.lakh(TB.tax.L.ltcgExempt) + " tax-free limit left" : "");
+    }
+    tax = Math.max(0, Math.round(tax));
+    var tds = Math.min(g("lg_tds"), tax), extra = tax - tds, by = w < 4 ? pl.all[w].iso : pl.last;
+    // This part on its own: paid by the next date, the instalments before it came leave it out; not paid by 31 March,
+    // 425(4) doesn't apply and every instalment counts it.
+    var paid = [0, 0, 0, 0, 0], later = [0, 0, 0, 0, 0];
+    paid[w] = extra; later[w] = extra;
+    var ok = X.i234c({ year: YEAR, due: extra, paid: paid, later: later }).total, skip = X.i234c({ year: YEAR, due: extra, paid: [0, 0, 0, 0, 0] }).total;
+    return { kind: kind, amt: amt, date: d, w: w, tax: tax, tds: tds, extra: extra, by: by, last: pl.last, intOk: ok, intSkip: skip, how: how,
+      passed: today > by, over: today > pl.last, noAdv: X.noAdvance(res, age, business) };
+  }
+  function el(tag, text, cls) { var e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
+  function paintLate(L) {
+    var box = document.getElementById("lgout");
+    if (!box) return;
+    box.textContent = "";
+    box.hidden = !L;
+    if (!L) return;
+    if (L.err) { box.appendChild(el("p", L.err)); return; }
+    var head = L.noAdv ? "No advance tax on it for you" : L.over ? "Pay " + money(L.extra) + " now, as self-assessment tax" :
+      L.extra ? "Pay " + money(L.extra) + " more by " + X.words(L.passed ? L.last : L.by) : "Nothing more to pay on it";
+    var p = el("p"); p.appendChild(el("b", head)); box.appendChild(p);
+    var sub = L.noAdv ? "Residents aged 60 or more with no business income don’t pay advance tax. Pay the tax on it as self-assessment tax before you file." :
+      L.over ? "31 March " + L.last.slice(0, 4) + " has passed, so section 425(4) no longer helps. Interest for deferring advance tax on this part comes to about " + money(L.intSkip) + ", plus 1% a month from 1 April under section 424 if your advance tax was under 90%." :
+      L.w === 0 ? "It came by 15 June, so it is part of every instalment from the first: the rule for later gains doesn’t come into it." :
+      L.passed ? X.words(L.by) + " has passed, but tax paid in full by " + X.words(L.last) + " still meets section 425(4)(b), so no interest for deferring advance tax is charged on it." :
+      L.w === 4 ? "It came after the last instalment, so pay its tax by " + X.words(L.last) + ". Then no interest for deferring advance tax is charged on it." :
+      "Paid in the next instalment, " + X.words(L.by) + ", no interest for deferring advance tax (section 425, old 234C) is charged on it for the dates before it came. The Act also accepts it paid in full by " + X.words(L.last) + ".";
+    box.appendChild(el("p", sub));
+    var dl = el("dl");
+    [["Tax on it", money(L.tax)], ["Less TDS on it", L.tds ? "−" + money(L.tds) : money(0)], ["Advance tax to pay on it", money(L.extra)],
+      L.noAdv || L.over || !L.extra ? null : ["Pay by", X.words(L.passed ? L.last : L.by)],
+      L.noAdv || L.over || !L.extra || L.w === 0 ? null : ["Interest on it, paid by then", money(L.intOk)],
+      L.noAdv || L.over || !L.extra || L.w === 0 ? null : ["Interest on it if not paid by " + X.words(L.last), "About " + money(L.intSkip)]
+    ].filter(Boolean).forEach(function (r) { dl.appendChild(el("dt", r[0])); dl.appendChild(el("dd", r[1])); });
+    box.appendChild(dl);
+    box.appendChild(el("p", "Tax on it: " + L.how + ". The interest is for this part alone, at 1% a month as the interest calculator works it; " +
+      "the table above still spreads all the tax you entered over every date.", "small"));
+  }
+  // ---- end round 63
+
   TB.tool({
     init: function (ctx) {
       show(T.read(ctx.form));
@@ -18,14 +90,20 @@
         if (b && ctx.last && ctx.last.ics && ctx.last.ics.length) TB.ics(ctx.last.ics, "advance-tax-" + YEAR + ".ics");
       });
     },
-    render: function (r, v) { show(v); },
+    render: function (r, v) { show(v); paintLate(r.late); },
     calc: function (v) {
       var g = function (k) { return Math.max(0, +v[k] || 0); };
       var inc = v.how === "inc", age = Math.round(g("age")), res = v.res !== "nr", tax, eng = null;
+      var lg = lateGain(v, g, inc, X.ok(v.asof) ? v.asof : X.today(), res, age, v.bt === "yes" || v.bt === "pres" || (inc && g("biz") > 0));
+      var main = calc0();
+      if (lg) {
+        main.late = lg;
+        if (!lg.err) { main.n = main.n || {}; main.n.lgTax = lg.tax; main.n.lgExtra = lg.extra; main.n.lgIntOk = lg.intOk; main.n.lgIntSkip = lg.intSkip; }
+      }
+      return main;
+      function calc0() {
       if (inc) {
-        eng = TB.tax.compute({ regime: v.regime === "old" ? "old" : "new", year: YEAR, age: age, resident: res, salary: g("salary"),
-          other: g("biz") + g("other"), div: g("div"), stcg111a: g("stcg111a"), ltcg112a: g("ltcg112a"), ltcg112: g("ltcg112"),
-          ltcg112idx: g("ltcg112idx"), vda: g("vda"), ded: g("ded") });
+        eng = TB.tax.compute(engArgs(v, g));
         tax = eng.total;
         if (!eng.ti) return { empty: true, emptySub: "Enter your income for the year, or switch to typing in your tax." };
       } else {
@@ -136,6 +214,7 @@
         share: T.strip(verdict) + ": my advance tax for " + YEAR + ".",
         csv: [["Due date", "Due by then", "Paid by then", "Still to pay", "Interest, 234C"]].concat(rows.map(function (x) { return x.cells; }))
       });
+      }
     }
   });
 })();

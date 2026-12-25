@@ -38,6 +38,14 @@ P_ORDER = ["swp-tax-calculator", "tds-late-interest-fee-calculator", "business-s
            "presumptive-tax-calculator", "senior-citizen-tax-calculator", "home-loan-tax-calculator",
            "gratuity-calculator", "ppf-ssy-keep-alive-checker",
            "tds-rest-of-year-calculator", "tax-year-converter"]
+# ---- BEGIN hi-expansion calc02
+_CALC02 = ["salary-hike-calculator", "compare-job-offers", "first-job-tax-calculator", "relocation-allowance-calculator",
+           "it-employee-tax-planner", "payroll-investment-declaration", "pro-monthly-tax-plan", "employer-perks-tax-checker",
+           "bulk-tax-calculator"]
+SLUGS.extend(_CALC02)
+for _s in reversed(_CALC02):
+    P_ORDER.insert(0, _s)
+# ---- END
 
 CALC = {s: load(s) for s in SLUGS}
 assert set(P_ORDER) <= set(SLUGS) and not [s for s in SLUGS if s not in P_ORDER and CALC[s].P]

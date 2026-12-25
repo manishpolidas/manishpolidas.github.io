@@ -94,7 +94,7 @@ E = {
     "Tax over three years": "तीन साल का कर", "Total wealth over three years": "तीन साल की कुल संपत्ति",
     "Tax vs Today (minus is less tax)": "आज के मुक़ाबले कर (माइनस मतलब कम कर)", "Left to spend a month vs Today": "आज के मुक़ाबले महीने में ख़र्च के लिए बचा",
     "Total wealth vs Today, a year": "आज के मुक़ाबले कुल संपत्ति, साल की", "Tax over three years vs Today": "आज के मुक़ाबले तीन साल का कर",
-    "Choose this scenario": "यह स्थिति चुनें", "Chosen: saved to your plan": "चुनी गई: आपकी योजना में सहेजी", "Clear my choice": "मेरा चुनाव हटाएँ",
+    "No change": "कोई बदलाव नहीं", "Choose this scenario": "यह स्थिति चुनें", "Chosen: saved to your plan": "चुनी गई: आपकी योजना में सहेजी", "Clear my choice": "मेरा चुनाव हटाएँ",
     "Old": "पुरानी", "New": "नई", "What drives each difference": "हर फ़र्क़ की वजह", "This year and the next two": "यह साल और अगले दो",
     "This year and the next two (scrollable)": "यह साल और अगले दो (स्क्रॉल करें)", "How each column is worked out": "हर कॉलम कैसे निकाला गया",
     "Total tax": "कुल कर", "Tax year": "कर वर्ष", "Today: left to spend a year": "आज: साल में ख़र्च के लिए बचा", "Today: locked in": "आज: बंद पैसा",

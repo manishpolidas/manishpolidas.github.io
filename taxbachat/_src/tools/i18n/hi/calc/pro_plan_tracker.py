@@ -162,6 +162,8 @@ P = [
     (r"^Tracking my tax plan: (.+)$", "अपनी कर योजना पर नज़र: $1"),
     (r"^(\d+) items? (?:are|is) behind, " + A + r" short of your plan; catching up saves about " + A + r" in tax(, but the tax deducted from your pay is running short of what you owe|, but the tax deducted from your pay may jump in the last months)?$",
      "$1 मदें पीछे हैं, योजना से $2 कम; पूरा करने से लगभग $3 कर बचता है$4"),
+    (r"^No plan saved yet(, but the tax deducted from your pay is running short of what you owe|, but the tax deducted from your pay may jump in the last months)$",
+     "अभी कोई योजना सहेजी नहीं$1"),
     (r"^You are on track with your plan(, but the tax deducted from your pay is running short of what you owe|, but the tax deducted from your pay may jump in the last months)$",
      "आप अपनी योजना के हिसाब से ठीक चल रहे हैं$1"),
 ]

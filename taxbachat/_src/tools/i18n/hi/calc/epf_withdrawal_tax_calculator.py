@@ -115,7 +115,7 @@ _NO = "TDS नहीं कटेगा अगर "
 _WAIT = "आप तब तक रुकते जब तक ट्रांसफ़र हुए खातों समेत आपकी नौकरी पाँच साल की न हो जाए (PF को नए नियोक्ता के यहाँ ले जाना ट्रांसफ़र है, निकासी नहीं)"
 P = [
     (r"^Tax-free: " + EM + A + EM2 + r" tax$", "कर-मुक्त: $1$2$3 कर"),
-    (r"^TDS: " + EM + A + EM2 + r"$", "TDS: $1$2$3"),
+    (r"^TDS: " + EM + A + EM2 + r"$", "कटने वाला TDS: $1$2$3"),
     (r"^(Five years or more of continuous service|The job ended for a reason beyond your control), so the whole " + A + r" is tax-free and no TDS is cut\.$",
      "$1, इसलिए पूरे $2 कर-मुक्त हैं और कोई TDS नहीं कटता।"),
     (r"^Less than five years of service, so part of the withdrawal is taxable \(about " + A + r"\)\. Extra tax for the year: about (<b>|)" + A + r"(</b>|)\.$",

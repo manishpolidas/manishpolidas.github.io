@@ -195,7 +195,7 @@ P = [
     (r"^<b>(Extra VPF|PPF|Your own NPS, 80CCD\(1B\)|Employer NPS, through step 1)\.</b> (.+?) Limit: (.+)\.$", "<b>$1।</b> $2 सीमा: $3।"),
     (r"^Interest on the part above the limit is taxed every year at your rate, so it grows at about " + N + r"% after tax\.$",
      "सीमा से ऊपर वाले हिस्से का ब्याज हर साल आपकी दर पर कर योग्य है, इसलिए कर के बाद यह लगभग $1% बढ़ता है।"),
-    (r"^Own EPF \+ VPF within ([\d,]+)$", "अपना EPF + VPF ₹$1 के भीतर"),
+    (r"^Own EPF \+ VPF within ([\d,]+)$", "अपना EPF + VPF $1 के भीतर"),
     (r"^₹1\.5 lakh a year$", "साल में ₹1.5 लाख"), (r"^₹50,000 a year, old regime$", "साल में ₹50,000, पुरानी व्यवस्था"),
     (r"^(\d+%) of basic, within the ₹7\.5 lakh employer cap$", "मूल वेतन का $1, नियोक्ता की ₹7.5 लाख की सीमा में"),
     (r"^Tax cut now counts only the part that fits in the room, in the regime you use\. In the new regime only employer NPS cuts tax; VPF, PPF and your own NPS then compete on return, access and exit tax\. After tax at exit for NPS takes the annuity share at about (\d+%) tax on pension\.$",

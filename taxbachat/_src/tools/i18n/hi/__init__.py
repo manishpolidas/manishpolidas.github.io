@@ -46,6 +46,10 @@ SLUGS.extend(_C01)
 P_ORDER[0:0] = _C01
 # ---- END
 
+# ---- BEGIN hi-expansion calc21
+SLUGS.extend(["property-purchase-tds-calculator"])
+P_ORDER.insert(0, "property-purchase-tds-calculator")
+# ---- END
 CALC = {s: load(s) for s in SLUGS}
 assert set(P_ORDER) <= set(SLUGS) and not [s for s in SLUGS if s not in P_ORDER and CALC[s].P]
 PAGES = {s: CALC[s].PAGE for s in SLUGS}

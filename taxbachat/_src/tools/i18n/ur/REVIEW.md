@@ -1,0 +1,57 @@
+# Urdu (ur): native-speaker review checklist
+
+STATUS in `__init__.py` is `"draft"`: the Urdu was written with machine help (from the English keys, with the Hindi
+package as the model) and has not been read by an Urdu-speaking reviewer. Set it to `"reviewed"` (with the date and
+reviewer below) only once every box is ticked.
+
+## What to read
+
+- [ ] `ui.py` (E): labels, buttons, hints, the result sentences of the first six calculators, the site menu and footer,
+      the words the shared scripts write (`site.RUNTIME_KEYS`) and the offline page (`offline/ur/`).
+- [ ] `runtime.py` (P): the templates (the Urdu side) of each pattern. `$1`, `$2`.. are numbers, dates or words the
+      calculator fills in; check the sentence reads well with each in place. The last block ("Urdu only") is the
+      WhatsApp share sentences and "Copy result" lines.
+- [ ] `words.py` (W): "new"/"old", months, states and other fragments put inside sentences.
+- [ ] `calc/<slug>.py`, one per page (20): PAGE (title, desc, h1, lede, small, secs) and the page's own E, W, P.
+- [ ] Each built page at `ur/<slug>/`, read in a browser with the example inputs and a few of your own.
+
+## Choices a reviewer should confirm
+
+- **Register.** Plain everyday Urdu as used in Indian newspapers, not literary Urdu. Common English loanwords are kept in
+  Urdu script where that is how people say them: ٹیکس، ریٹرن، ریفنڈ، سلیب، سیس، سرچارج، ہوم لون، پنشن، گریجویٹی،
+  کیپیٹل گین، ٹرن اوور، فنڈ، شیئر، اسٹیٹمنٹ، پورٹل، فارم. The English term follows in brackets where readers know it
+  better, e.g. "چھوٹ (rebate)", "سیس (cess)", "تخمینی ٹیکس (presumptive tax)".
+- **Terms chosen.** regime = نظام (نیا نظام / پرانا نظام); income = آمدنی; salary = تنخواہ; deduction = کٹوتی;
+  exemption/rebate = چھوٹ; tax-free = ٹیکس سے مستثنیٰ; taxable = قابلِ ٹیکس; employer = آجر; resident / non-resident =
+  مقیم / غیر مقیم; advance tax = پیشگی ٹیکس; self-assessment tax = خود تشخیصی ٹیکس; interest = سود;
+  standard deduction = معیاری کٹوتی; section = دفعہ; Act = ایکٹ; financial year = مالی سال; assessment year = تشخیصی سال;
+  short-term / long-term = قلیل مدتی / طویل مدتی; gain = منافع; loss = نقصان; stamp duty value = اسٹامپ ڈیوٹی ویلیو.
+- **"new"/"old" and case.** نظام is masculine, so "نیا/پرانا" change to "نئے/پرانے" in the oblique case. A captured
+  "new"/"old" always arrives as "نیا"/"پرانا", so templates put it where the direct form is right: "($2 نظام)",
+  "$1 نظام $2 سستا ہے، بمقابلہ $3 نظام". Check these read naturally; reword the template, not words.py.
+- **Business structure page.** The lower-case structure names in W are in the oblique form ("اکیلے مالک") because they
+  are only used before "کے طور پر" / "سے"; the capitalised ones in E (table labels) are direct ("اکیلا مالک").
+- **Numbers in right-to-left text.** In Arabic-script text browsers treat Latin digits as Arabic numbers, so "₹1,50,800"
+  showed as "1,50,800₹" and "2026-27" as "27-2026". `__init__.py` puts an invisible left-to-right mark (U+200E) before
+  each amount, number and number slot (`$n`) in every Urdu entry and page text; the figures are unchanged. If you edit
+  an entry, keep it (it is added automatically on build).
+- **Legal names stay exact.** Section numbers (80C, 80CCD(1B), 234C, دفعہ 393), form names (ITR-2, Form 16, Form 141),
+  Act names and years as in English. Some quoted statute wording stays in English inside “…” on purpose.
+
+## What to check
+
+- [ ] Meaning: the Urdu says what the English says, no more and no less. Hedged English ("usually", "may") stays hedged.
+- [ ] Numbers: Latin digits with Indian grouping (₹12,00,000; ₹1.5 لاکھ). Never Urdu/Arabic-Indic digits (۱۲۳).
+- [ ] Dates: "31 جولائی 2027" (day, Urdu month, year), as `ur_date()` writes them.
+- [ ] Right to left: amounts, percentages, section numbers and form names inside a sentence display in the right order
+      (the browser's bidi handles them; a misplaced "₹" or "%" means a sentence needs rewording or an isolate).
+- [ ] Gender and number agree with the word filled in for `$n`.
+- [ ] Every page still says it is information, not advice, and that the English page prevails if the two differ.
+- [ ] Spelling is consistent across files (e.g. ٹیکس، کیلکولیٹر، انشورنس، ڈیویڈنڈ، اسٹیٹمنٹ).
+- [ ] The Nastaliq rendering: the site uses the system Urdu font only (no web fonts); check it on Android and iOS.
+
+## After review
+
+- [ ] Fixes made in the files above; `python3 build.py`, `node tests/lang_ur.js` and
+      `node tests/i18n_parity.js --lang ur` pass.
+- [ ] STATUS = "reviewed"; reviewer and date: ____________________

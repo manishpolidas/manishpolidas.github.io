@@ -1,0 +1,110 @@
+"""Odia (or): nineteen calculator pages at or/<slug>/, and the table static/i18n.js applies in the browser
+(assets/i18n/or.js).
+
+Layout: words.py (W, fragments), ui.py (E, whole texts shared by the pages), runtime.py (P, patterns shared by the
+pages), calc/<slug>.py (each page's PAGE and its own E, W, P), CHROME (the words around a calculator page, which tools/i18n/site.py builds), REVIEW.md (the checklist
+for a Odia-speaking reviewer). Imported as importlib.import_module("tools.i18n.or"): "or" is a Python keyword, so the package uses relative imports.
+
+The table is merged by tools/i18n/engine.py: E = ui.E then each page's E in SLUGS order; W = words.W then each page's
+W in SLUGS order; P = each page's P in P_ORDER, then runtime.P (a page's patterns before the shared catch-alls)."""
+import config as C
+from tools import i18n
+from tools.i18n import engine
+from . import runtime, ui, words
+from .calc import load
+from .words import MONTHS_OR
+from tools.i18n.rx import MONTHS
+
+ENABLED = True
+STATUS = "draft"  # "draft": machine-assisted, not yet read by a Odia-speaking reviewer (REVIEW.md); then "reviewed"
+SCOPE = "calculators"  # the Odia pages are these calculators only; guides and the rest of the site stay in English
+
+LANG = i18n.get("or")
+LANG_NAME = LANG["native"]
+
+# The Odia calculators, in the order of their pages' "more calculators" list (the English slug each page mirrors;
+# the old-vs-new page is built from build.py's calculator page).
+SLUGS = ["old-vs-new", "income-tax-calculator", "hra-calculator", "in-hand-salary-calculator", "march-tax-saver",
+         "advance-tax-calculator",
+         "tds-rest-of-year-calculator", "tax-year-converter",
+         "gratuity-calculator", "ppf-ssy-keep-alive-checker",
+         "presumptive-tax-calculator", "senior-citizen-tax-calculator", "home-loan-tax-calculator",
+         "share-capital-gains-calculator", "crypto-tax-calculator", "rental-income-tax-calculator",
+         "swp-tax-calculator", "tds-late-interest-fee-calculator", "business-structure-tax-comparison"]
+# The order the pages' own P lists go in: the pages added later first, so an older catch-all (such as "<b>..</b> rest")
+# in an earlier page's list doesn't take a newer page's sentences. The first six pages' patterns are in runtime.py.
+P_ORDER = ["swp-tax-calculator", "tds-late-interest-fee-calculator", "business-structure-tax-comparison",
+           "share-capital-gains-calculator", "crypto-tax-calculator", "rental-income-tax-calculator",
+           "presumptive-tax-calculator", "senior-citizen-tax-calculator", "home-loan-tax-calculator",
+           "gratuity-calculator", "ppf-ssy-keep-alive-checker",
+           "tds-rest-of-year-calculator", "tax-year-converter"]
+
+# The 20th calculator, added to the Hindi package later (its "hi-expansion calc21" block).
+SLUGS.append("property-purchase-tds-calculator")
+P_ORDER.insert(0, "property-purchase-tds-calculator")
+CALC = {s: load(s) for s in SLUGS}
+assert set(P_ORDER) <= set(SLUGS) and not [s for s in SLUGS if s not in P_ORDER and CALC[s].P]
+PAGES = {s: CALC[s].PAGE for s in SLUGS}
+SHORT, EMPTY = ui.SHORT, ui.EMPTY
+# The words tools/i18n/site.py puts around a calculator page (sources_p takes {date}, the date the page was checked).
+CHROME = dict(
+    more="ଓଡ଼ିଆରେ ଆହୁରି କାଲକୁଲେଟର",
+    tail="ଏହି ଓଡ଼ିଆ ପୃଷ୍ଠା ଏକ ସରଳ ରୂପ। ହିସାବ ଇଂରାଜୀ ପୃଷ୍ଠାରେ ଯାହା ହୁଏ ସେଇଆ, ଏବଂ ଦୁଇଟିରେ ଫରକ ଥିଲେ ଇଂରାଜୀ ପୃଷ୍ଠାର କଥା ମାନନ୍ତୁ।",
+    noscript="ଏହି କାଲକୁଲେଟର ପାଇଁ JavaScript ଦରକାର।",
+    sources="ଉତ୍ସ ଓ ଯାଞ୍ଚ",
+    sources_p="ଏହି ପୃଷ୍ଠାର ହାର ଓ ସୀମା <b>{date}</b> ରେ ଏହି ଉତ୍ସଗୁଡ଼ିକ ସହ ମିଳାଯାଇଥିଲା (ଉତ୍ସଗୁଡ଼ିକର ନାମ ଇଂରାଜୀରେ ଅଛି):",
+    no_ca="କୌଣସି ଚାର୍ଟାର୍ଡ ଆକାଉଣ୍ଟାଣ୍ଟ ଏହାର ସମୀକ୍ଷା କରିନାହାନ୍ତି।",
+)
+
+def _plain_p(ps):
+    """Each pattern with a literal <em> in it, followed by a twin without the tags: "Copy result" and WhatsApp send the
+    result text with its tags stripped (EM/EM2 patterns already match both)."""
+    out = []
+    for rx, tpl in ps:
+        out.append((rx, tpl))
+        if "<em>" in rx and "(<em>|)" not in rx:
+            out.append((rx.replace("<em>", "").replace("</em>", ""), tpl.replace("<em>", "").replace("</em>", "")))
+    return out
+
+
+def _plain_e(e):
+    """The same for whole texts: an entry with <em> gets a twin key and value without the tags."""
+    out = dict(e)
+    for k, v in e.items():
+        if "<em>" in k:
+            out.setdefault(k.replace("<em>", "").replace("</em>", ""), v.replace("<em>", "").replace("</em>", ""))
+    return out
+
+
+TABLE = engine.Table(e_parts=[_plain_e(ui.E)] + [_plain_e(CALC[s].E) for s in SLUGS],
+                     w_parts=[words.W] + [CALC[s].W for s in SLUGS],
+                     p_parts=[_plain_p(CALC[s].P) for s in P_ORDER] + [_plain_p(runtime.P)])
+E, W, P = TABLE.E, TABLE.W, TABLE.P
+tr, tr_html, table_json = TABLE.tr, TABLE.tr_html, TABLE.table_json
+
+
+def alts(slug):
+    """hreflang links between the English page and its Odia page (build.py now uses tools/i18n/site.py cluster())."""
+    en, hi = f"{C.SITE}/{slug}/", f"{C.SITE}/or/{slug}/"
+    return (f'<link rel="alternate" hreflang="en-IN" href="{en}"><link rel="alternate" hreflang="or" href="{hi}">'
+            f'<link rel="alternate" hreflang="x-default" href="{en}">')
+
+
+def switch_en(slug):
+    """Was the link on an English page to its Odia twin; the language picker in the header (tools/i18n/picker.py)
+    has it now, so this gives "" (build.py still calls it)."""
+    return ""
+
+
+def or_date(d):
+    """"31 July 2027" -> "31 ଜୁଲାଇ 2027"."""
+    for en, hi in zip(MONTHS, MONTHS_OR):
+        d = d.replace(en, hi)
+    return d
+
+
+def add_season(en, nobiz, biz):
+    """The filing-season strip (build.py season_strip()): its English text, with the two due dates, gets a Odia entry."""
+    TABLE.add(en, f"ଟିକସ ବର୍ଷ 2026-27 ଶେଷ ହୋଇସାରିଛି। ଏହି କାଲକୁଲେଟରଗୁଡ଼ିକ 2026-27 ନିୟମରେ ଚାଲେ — ଏଥିରୁ ଆପଣଙ୍କ 2026-27 ରିଟର୍ନ "
+                  f"ଦାଖଲ କରନ୍ତୁ (ଶେଷ ତାରିଖ {or_date(nobiz)}; ବ୍ୟବସାୟ ବା ବୃତ୍ତିର ଆୟ ଥାଇ ଅଡିଟ୍ (audit) ଦରକାର ନଥିଲେ {or_date(biz)})। "
+                  f"2027-28 ର ହାର ଏପର୍ଯ୍ୟନ୍ତ ଯୋଡ଼ାଯାଇନାହିଁ।")

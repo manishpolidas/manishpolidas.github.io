@@ -1,0 +1,73 @@
+# Nepali (ne): native-speaker review checklist
+
+STATUS in `__init__.py` is `"draft"`: the Nepali was written with machine help (from the Hindi package, string by
+string) and has not been read by a Nepali speaker. It is meant for Nepali speakers in India (Sikkim, Darjeeling,
+Kalimpong, the North-East, Uttarakhand, Himachal) dealing with **Indian** income tax: Indian forms, Indian sections,
+the Gregorian calendar and Indian months, never Nepal's tax terms (no VS dates, no Nepal "आय विवरण" usage).
+Set STATUS to `"reviewed"` (with the date and reviewer below) only once every box is ticked.
+
+## What to read
+
+- [ ] `ui.py` (E): labels, buttons, hints, the site menu and footer, the result sentences of the first six
+      calculators, the shared-script words (A4: "Skip to calculator", "Result", "Printed on {day}" ...), the copy/share
+      sentences and the offline page (`offline/ne/`).
+- [ ] `runtime.py` (P): the templates of each pattern. `$1`, `$2`.. are amounts, dates or words the calculator fills in;
+      read each sentence with an example in place. The block at the end is the "Copy result" / WhatsApp text.
+- [ ] `words.py` (W): "new"/"old" (नयाँ/पुरानो), months, states and other fragments put inside sentences.
+- [ ] `calc/<slug>.py`, one per page (20): PAGE (title, desc, h1, lede, small, secs) and the page's own E, W, P.
+      Many PAGE texts are split into several string pieces around `{...}` values: read them joined.
+- [ ] Each built page at `ne/<slug>/`, in a browser, with the example inputs and a few of your own.
+
+## Terms chosen (check each; change in every file if you change one)
+
+| English | Nepali used | Note |
+| --- | --- | --- |
+| regime (new/old) | व्यवस्था (नयाँ/पुरानो) | प्रणाली is also common; व्यवस्था kept short and plain |
+| salary | तलब | not वेतन (Hindi) |
+| result | नतिजा | |
+| enter (a figure) | हाल्नुहोस् | |
+| deduction / exemption / rebate | कटौती / छुट / छुट (rebate) | rebate keeps the English in brackets |
+| taxable / tax-free | करयोग्य / करमुक्त | |
+| resident / non-resident | बासिन्दा / गैर-बासिन्दा | |
+| employer | रोजगारदाता | |
+| home loan, principal | घर ऋण, साँवा | |
+| landlord / tenant | घरबेटी / भाडावाल | |
+| advance tax, self-assessment tax | अग्रिम कर, स्व-निर्धारण कर | |
+| surcharge, cess | अधिभार (surcharge), उपकर (cess) | |
+| capital gains, short/long-term | पुँजीगत लाभ, अल्पकालीन/दीर्घकालीन | |
+| deposit (bank) | निक्षेप; a PPF/SSY deposit: जम्मा | |
+| post office | हुलाक | |
+| statement (TDS) | विवरण | |
+| page | पेज | पृष्ठ is more formal |
+| financial year / assessment year | आर्थिक वर्ष / निर्धारण वर्ष | |
+| senior citizen | ज्येष्ठ नागरिक | |
+| buyer / seller | किन्ने / बेच्ने | |
+| stamp duty value | स्टाम्प शुल्क मूल्य | |
+
+## Loanwords kept (check they read naturally)
+
+क्याल्कुलेटर, रिटर्न, रिफन्ड, स्ल्याब, फारम (but `Form 16`, `Form 141` stay in Latin), प्रोफाइल, सेभ, कपी, डाउनलोड,
+पोर्टल, बोनस, इन्सेन्टिभ, सेयर, फन्ड, युनिट, ब्रोकरेज, डिम्याट, एक्सचेन्ज, क्रिप्टो, स्टेकिङ, माइनिङ, एयरड्रप,
+ग्र्याच्युटी, पेन्सन, बीमा, प्रिमियम, लक-इन, ट्रेडर, अडिट, लेट शुल्क, एप, अफलाइन, डिभाइस, ब्राउजर.
+
+## What to check
+
+- [ ] Meaning: the Nepali says what the English says, no more and no less. Hedged English ("usually", "may") stays hedged.
+- [ ] Register: plain, everyday Nepali as written in Sikkim/Darjeeling, polite `-नुहोस्` forms, no Sanskritised words
+      where a common one exists; no Hindi words left (आपका, वेतन, में, है...; `tests/lang_ne.js` looks for some).
+- [ ] Legal names stay exact: section numbers (80C, 80CCD(1B), 234C, धारा 393), form names (ITR-2, Form 16, Form 26AS),
+      Act names and years are as in English.
+- [ ] Numbers: Latin digits with Indian grouping (₹12,00,000; ₹1.5 लाख). Never Devanagari digits.
+- [ ] Dates: "31 जुलाई 2027" (day, Nepali spelling of the English month, year): जनवरी, फेब्रुअरी, मार्च, अप्रिल, मे,
+      जुन, जुलाई, अगस्ट, सेप्टेम्बर, अक्टोबर, नोभेम्बर, डिसेम्बर.
+- [ ] Sentences with `$n` read well with each value (e.g. "$1 व्यवस्थामा" with नयाँ/पुरानो; "$1 को" after an amount).
+- [ ] Postpositions joined or spaced consistently: "तलबमा", but "₹50,000 सम्म" / "$1 मा" (spaced after a figure).
+- [ ] Every page still says it is information, not advice, and that the English page prevails if the two differ.
+- [ ] Spelling is consistent (one spelling per word across files): अङ्क, अङ्ग्रेजी, सम्पत्ति, पुँजीगत, कम्पनी.
+- [ ] The offline page (`offline/ne/`): title, description and text.
+
+## After review
+
+- [ ] Fixes made in the files above; `python3 build.py`, `python3 tests/i18n_coverage.py --lang ne --all`,
+      `node tests/i18n_parity.js --lang ne` and `node tests/lang_ne.js` pass.
+- [ ] STATUS = "reviewed"; reviewer and date: ____________________

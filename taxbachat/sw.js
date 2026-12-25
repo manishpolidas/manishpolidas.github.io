@@ -1,6 +1,6 @@
 /* TaxBachat service worker. Scope: /taxbachat/ only. Keeps pages and files on this device so they open without a network.
    Nothing here sends anything anywhere: it only reads from this site and the copies already in this browser. */
-var CACHE = "tb-9784bf1d1f";
+var CACHE = "tb-747af30d8e";
 var BASE = "/taxbachat/";
 var SHELL = [
  "/taxbachat/",
@@ -17,7 +17,11 @@ var SHELL = [
  "/taxbachat/offline/or/",
  "/taxbachat/offline/pa/",
  "/taxbachat/offline/as/",
+ "/taxbachat/offline/ur/",
+ "/taxbachat/offline/mai/",
  "/taxbachat/offline/kok/",
+ "/taxbachat/offline/ne/",
+ "/taxbachat/offline/doi/",
  "/taxbachat/tools.json",
  "/taxbachat/privacy/",
  "/taxbachat/assets/favicon.svg",
@@ -27,16 +31,20 @@ var SHELL = [
  "/taxbachat/assets/i18n.js?v=effec969",
  "/taxbachat/assets/i18n/as.js?v=c3b98ee1",
  "/taxbachat/assets/i18n/bn.js?v=6caf27aa",
+ "/taxbachat/assets/i18n/doi.js?v=611d9875",
  "/taxbachat/assets/i18n/gu.js?v=676228fa",
  "/taxbachat/assets/i18n/hi.js?v=6b455a16",
  "/taxbachat/assets/i18n/kn.js?v=e90726a6",
  "/taxbachat/assets/i18n/kok.js?v=45745d49",
+ "/taxbachat/assets/i18n/mai.js?v=a1f38194",
  "/taxbachat/assets/i18n/ml.js?v=0773382f",
  "/taxbachat/assets/i18n/mr.js?v=347dcd5d",
+ "/taxbachat/assets/i18n/ne.js?v=5e116df1",
  "/taxbachat/assets/i18n/or.js?v=751aae76",
  "/taxbachat/assets/i18n/pa.js?v=8d925866",
  "/taxbachat/assets/i18n/ta.js?v=1d13fa4b",
- "/taxbachat/assets/i18n/te.js?v=347b07c0",
+ "/taxbachat/assets/i18n/te.js?v=06c38686",
+ "/taxbachat/assets/i18n/ur.js?v=46bc301f",
  "/taxbachat/assets/site.css?v=0fed98a6",
  "/taxbachat/assets/site.js?v=029627ba",
  "/taxbachat/assets/t/dg-whatif.js?v=1bd8d010",
@@ -52,7 +60,7 @@ var SHELL = [
  "/taxbachat/assets/fonts/barlow-latin-ext-700-normal.woff2?v=9b01ea2f"
 ];
 var OFFLINE = BASE + "offline/";
-var LANGS = ["hi", "bn", "mr", "te", "ta", "gu", "kn", "ml", "or", "pa", "as", "kok"];   // the built languages: an unopened address under BASE + code + "/" gets offline/<code>/
+var LANGS = ["hi", "bn", "mr", "te", "ta", "gu", "kn", "ml", "or", "pa", "as", "ur", "mai", "kok", "ne", "doi"];   // the built languages: an unopened address under BASE + code + "/" gets offline/<code>/
 function offlineFor(path) {
   for (var i = 0; i < LANGS.length; i++) if (path.indexOf(BASE + LANGS[i] + "/") === 0) return OFFLINE + LANGS[i] + "/";
   return OFFLINE;

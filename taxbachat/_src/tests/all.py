@@ -31,6 +31,7 @@ import time
 TESTS = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.dirname(TESTS)
 HELPERS = {"serve.js", "clock.js"}
+HELPERS.add("i18n_lib.js")  # i18n A4: shared helpers of the language tests, not a test (add-only)
 # fast-mode smoke pages (smoke.js matches part of a path): the main calculators, the tools most people open, Hindi
 SMOKE_KEY = ["income-tax-slab-calculator/", "hra-calculator/", "which-regime-quiz/", "capital-gains-calculator/",
              "advance-tax-calculator/", "calendar/", "ask/", "refund-estimator/", "salary-slip-decoder/",
@@ -72,6 +73,7 @@ def main():
               "tests/i_just.py",  # R60 F15 i-just: add-only
               "tests/i18n_build.py",  # i18n A2 build integration (test languages, own temporary build): add-only
               "tests/css_logical.py",  # i18n A3: no new physical left/right CSS (rtl pages mirror): add-only
+              "tests/i18n_coverage.py",  # i18n A4: per-language coverage of the built pages, runtime keys: add-only
               "tests/next_links_audit.py",  # R62 next-links audit (onward-link labels, orphans, script links): add-only
               ]:
         results.append(run(os.path.basename(f), [py, f], env))

@@ -1,0 +1,72 @@
+# Tamil (ta): native-speaker review checklist
+
+STATUS in `__init__.py` is `"draft"`: the Tamil was written with machine help (from the same English keys and regexes
+as Hindi) and has not been read by a Tamil-speaking reviewer. Set it to `"reviewed"` (with the date and reviewer below)
+only once every box is ticked.
+
+## What to read
+
+- [ ] `ui.py` (E): labels, buttons, hints and the result sentences of the first six calculators, the site menu and footer.
+- [ ] `runtime.py` (P): the templates (the Tamil side) of each pattern. `$1`, `$2`.. are numbers, dates or words the
+      calculator fills in; check the sentence reads well with each in place (try one of the example inputs).
+- [ ] `words.py` (W): "new"/"old", months, states and other fragments that are put inside sentences.
+- [ ] `calc/<slug>.py`, one per page: PAGE (title, desc, h1, lede, small, secs) and the page's own E, W, P.
+- [ ] `__init__.py`: CHROME (the words around each page) and `add_season()` (the filing-season strip).
+- [ ] Each built page at `ta/<slug>/`, read in a browser with the example inputs and a few of your own; a sentence
+      left in English is a missing entry (`node tests/lang_ta.js` lists the ones it finds).
+
+## Terms chosen (check each, and keep them consistent)
+
+| English | Tamil used | Note |
+|---|---|---|
+| tax / income tax | வரி / வருமான வரி | |
+| tax year / financial year / assessment year | வரி ஆண்டு / நிதியாண்டு / மதிப்பீட்டு ஆண்டு (AY) | |
+| regime (new / old) | முறை (புதிய முறை / பழைய முறை) | "வரி முறை" where it stands alone |
+| deduction / standard deduction | கழிவு / நிலையான கழிவு (standard deduction) | |
+| exemption / rebate | விலக்கு / தள்ளுபடி (rebate) | |
+| surcharge / cess | கூடுதல் கட்டணம் (surcharge) / செஸ் (cess) | |
+| slab | அடுக்கு (slab) | "அடுக்கு விகிதம்" for slab rate |
+| employer | முதலாளி | "நிறுவனம்" kept for company/firm; check the register |
+| salary / basic pay / DA / allowance | சம்பளம் / அடிப்படைச் சம்பளம் / அகவிலைப்படி (DA) / படி | |
+| advance tax / self-assessment tax | முன்கூட்டிய வரி / சுய மதிப்பீட்டு வரி | |
+| return (ITR) / file | ரிட்டர்ன் / தாக்கல் செய்தல் | loanword ரிட்டர்ன் kept on purpose |
+| refund | ரீஃபண்ட் | loanword |
+| resident / non-resident | குடியிருப்பாளர் (resident) / குடியிருப்பாளர் அல்லாதவர் (non-resident) | |
+| gratuity | பணிக்கொடை (gratuity) | |
+| capital gains / long-term / short-term | மூலதன ஆதாயம் / நீண்ட கால / குறுகிய கால | |
+| presumptive tax | அனுமான வரி (presumptive tax) | check: some writers use "ஊக வரி" |
+| sole proprietor / firm / company / partner / director | தனி உரிமையாளர் / கூட்டாண்மை நிறுவனம் (firm) / கம்பெனி / கூட்டாளி / இயக்குநர் | |
+| turnover / receipts | விற்றுமுதல் (turnover) / வரவுகள் | |
+| dividend | ஈவுத்தொகை (dividend) | |
+| stamp duty value / buyer / seller / payment | முத்திரைக் கட்டண மதிப்பு / வாங்குபவர் / விற்பவர் / கொடுப்பனவு | property purchase TDS page |
+| deposit (PPF, SSY) / regularise / revive | டெபாசிட் / முறைப்படுத்து / புதுப்பி | |
+| chartered accountant | பட்டயக் கணக்காளர் (CA) | |
+| payslip | சம்பளச் சீட்டு (payslip) | |
+| lakh / crore / thousand | லட்சம் / கோடி / ஆயிரம் | |
+
+Loanwords kept in Tamil script on purpose (everyday usage): கால்குலேட்டர், ரிட்டர்ன், ரீஃபண்ட், டெபாசிட், கம்பெனி,
+பிரவுசர், லாக்-இன், ஸ்டேக்கிங், மைனிங், ஏர்டிராப், எக்ஸ்சேஞ்ச், போர்ட்டல், பாலிசி, பிரீமியம். Kept in Latin letters:
+section numbers, form names (ITR-1, Form 16, Form 121), TDS, TCS, HRA, PF, NPS, CTC, PAN, UPI, AIS, FD, SIP, NAV, STT.
+
+## What to check
+
+- [ ] Meaning: the Tamil says what the English says, no more and no less. Hedged English ("usually", "may") stays hedged.
+- [ ] Register: plain, everyday Tamil a salaried reader in Tamil Nadu understands, not literary; the English term in
+      brackets where readers know it better.
+- [ ] Case endings on figures: amounts and dates are filled in as `$1`, so suffixes are written with a hyphen
+      ("$1-க்கு", "$1-இல்", "$1-க்குள்"). Check these read naturally, and where a sentence was reordered to avoid a suffix.
+- [ ] Word order of the patterns with several `$n` (e.g. "$1 முறையில், $3 முறையை விட $2 குறைவு"): the order of the
+      pieces was changed from English; check each still says the right thing.
+- [ ] Legal names stay exact: section numbers (80C, 80CCD(1B), 234C, பிரிவு 393), form names, Act names and years.
+- [ ] Numbers: Latin digits with Indian grouping (₹12,00,000; ₹1.5 லட்சம்). Never Tamil digits.
+- [ ] Dates: "31 ஜூலை 2027" (day, Tamil month, year), as `ta_date()` writes them; the short months in the share
+      calculator (ஜன, பிப், மார், ஏப், ஜூன், ஜூலை, ஆக, செப், அக், நவ, டிச).
+- [ ] Every page still says it is information, not advice, and that the English page prevails if the two differ.
+- [ ] Spelling is consistent across files (one spelling of each word).
+- [ ] Font: the pages use the system Tamil font (static/i18n.css). Check on an Android phone and on Windows/macOS.
+
+## After review
+
+- [ ] Fixes made in the files above; `python3 build.py` (log line "i18n ta (Tamil): 20 of 20 pages published") and
+      `node tests/lang_ta.js` pass.
+- [ ] STATUS = "reviewed"; reviewer and date: ____________________

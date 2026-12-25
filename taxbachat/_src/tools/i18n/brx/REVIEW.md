@@ -1,0 +1,90 @@
+# Bodo (brx, बड़ो): native-speaker review checklist
+
+STATUS in `__init__.py` is `"draft"`. The Bodo here was written with machine help, working from the English keys and
+the Hindi package (tools/i18n/hi/) as a guide. It has **not** been read by a Bodo speaker, and it needs a careful
+read: Bodo has less settled tax and finance vocabulary than Hindi, so several choices below are guesses that a
+reviewer should confirm or replace. Set STATUS to `"reviewed"` (with the date and reviewer below) only once every box
+is ticked.
+
+## What to read
+
+- [ ] `ui.py` (E): labels, buttons, hints, the result sentences of the first six calculators, the menu and footer,
+      the A4 block (texts the shared scripts write: "Result", "See result", "Printed on {day}" ...), the verdicts as
+      Copy result / WhatsApp send them, and the offline page (offline/brx/).
+- [ ] `runtime.py` (P): the templates. `$1`, `$2`.. are amounts, dates or words the calculator fills in; read each
+      sentence with an example in place. Bodo is SOV with suffixes (-नि, -आव, -निफ्राय, -खौ, -नो): check the suffix
+      after `$n` reads well (written with a space, e.g. "$1 नि", "$2 आव", because the slot is a figure).
+- [ ] `words.py` (W): "new"/"old" (गोदान/गोजाम), months, states, and other fragments put inside sentences.
+- [ ] `calc/<slug>.py`, one per page (20, including property-purchase-tds-calculator): PAGE (title, desc, h1, lede, small, secs) and the page's own E, W, P.
+- [ ] Each built page at `brx/<slug>/`, read in a browser with the example inputs and a few of your own.
+
+## Terms chosen (confirm or replace)
+
+| English | Bodo used | Note |
+|---|---|---|
+| tax | खाजना | established Bodo word |
+| income tax | आय खाजना | "आय" is a loan (Assamese/Hindi); "मोननाय" (getting) is used for receipts |
+| regime / new / old | बेबस्था / गोदान / गोजाम | |
+| salary | दरमाहा | |
+| basic salary | बेसिक दरमाहा | loan "बेसिक" |
+| allowance | भाता | HRA = न भारा भाता |
+| rent / house / landlord | भारा / न / न-गिरि | tenant = भाराथाग्रा |
+| tax-free / taxable | खाजना-गैयि / खाजना गोनां | |
+| exemption | रेहाइ | from Assamese ৰেহাই |
+| result | फिथाइ | |
+| number(s) you enter | अनजिमा(फोर) | |
+| interest | सुद | |
+| loan | धार | home loan = न धार |
+| profit / loss | मुनाफा / लोकसान | |
+| employer / employee | हाबा होग्रा / हाबाग्रा | |
+| resident / non-resident | थाग्रा / थाग्रा नङा | **check**: may read oddly; "रेसिडेन्ट" may be clearer |
+| age / year / month / day | बैसो / बोसोर / दान / सान | |
+| information, not advice | फोरमायथि, बुद्धि नङा | **check** "बुद्धि" for "advice" |
+| check (verb) | नायसं | |
+| enter (a figure) | लिर | |
+| due date / last date | जोबथा तारिख | |
+| penalty | जरिमाना | |
+| property | सम्पत्ति | |
+| short-term / long-term | गुसु समनि / गोलाव समनि | |
+| financial year / assessment year | बित्त बोसोर / एसेसमेन्ट बोसोर | |
+| Act / rule / section | आइन / नियम / दफा | section numbers stay as in English (दफा 80C) |
+| crore / thousand / about | क'टि / हाजार / मोटामुटि | **check** "क'टि" |
+| five / six / ten (written as words in English) | मोनबा / मोनद' / जि; "fifty rupees", "five hundred rupees" (PPF scheme text) as पचास, पांच श' | **check**: numbers spelled in words in English must stay words, not digits (the figure test compares digits) |
+
+## Loanwords kept (no settled Bodo term found)
+
+Kept in Devanagari, as Bodo readers commonly see them; a reviewer may prefer a Bodo coinage:
+डिडाकसन (deduction), स्टेन्डार्ड डिडाकसन, रिबेट (rebate), सेस (cess), सारचार्ज (surcharge), स्लेब (slab),
+एडभान्स खाजना (advance tax), सेल्फ-एसेसमेन्ट खाजना, रिटार्न (return), रिफान्ड (refund), प्रफेसनेल खाजना,
+ग्रेच्युइटि (gratuity), पेन्सन, एनुइटि (annuity), केपिटेल गेइन (capital gains), प्रेजाम्पटिभ (presumptive),
+टार्नअभार (turnover), अडिट, इन्डेक्सेसन, डिभिडेन्ड, इनभेस्टमेन्ट, शेयार, म्युचुएल फान्ड, इक्विटि, डेब्ट फान्ड,
+बुक प्रफिट, डाइरेक्टार, पार्टनार, फार्म, कम्पानि, पेरल (payroll), स्टेटमेन्ट, चालान, फि (fee), सार्टिफिकेट,
+न'टिस, पर्टेल (portal), कैलकुलेटर, ब्राउजार, डिभाइस, अफलाइन, एप, सिनियर सिटिजेन, लेबार क'ड, सोसियेल सिकुरिटि क'ड.
+Form names (ITR-2, Form 16, Form 26AS, Form 141), section numbers (80C, 80CCD(1B), 234C, 393) and Act names and years
+stay exactly as in English; a term in English in brackets follows the Bodo where readers know the English better.
+
+## How Copy result and WhatsApp are covered
+
+`__init__.py` `_untag()` adds a tag-less copy of every E entry and P pattern that has `<em>`/`<b>` in it (Copy result
+and WhatsApp send the text with tags stripped); `runtime.py` ends with the share sentences ("My income tax for ..")
+and the generic "label: value" pattern; `calc/tax_year_converter.py` has its own label entries. Read the WhatsApp
+sentences in `runtime.py` (the block after "Bodo: lines of Copy result") as a reader would receive them.
+
+## What to check
+
+- [ ] Meaning: the Bodo says what the English says, no more and no less. Hedged English ("usually", "may") stays hedged.
+- [ ] Register: plain, everyday Bodo a salaried reader understands, not literary.
+- [ ] Spelling consistency (one spelling per word across files; e.g. मार्स for March, जुलाइ, सेप्टेम्बर; the months
+      are in `words.py` MONTHS_BRX).
+- [ ] Negatives and conditionals: forms such as होआब्ला (if not paid), लाखिआब्ला (if not invested), जाया (does
+      not become), मोनाखै (does not get).
+- [ ] Numbers: Latin digits with Indian grouping (₹12,00,000; ₹1.5 लाख). Never Devanagari digits.
+- [ ] Dates: "31 जुलाइ 2027" (day, Bodo month, year), as `brx_date()` writes them.
+- [ ] Every page still says it is information, not advice, and that the English page prevails if the two differ.
+- [ ] The language name: LANGS uses "बड़ो"; text uses "बड़ो रावआव" (in Bodo). Confirm against "बर' राव".
+
+## After review
+
+- [ ] Fixes made in the files above; `python3 build.py`, `node tests/lang_brx.js`, `node tests/i18n_parity.js --lang brx`
+      pass.
+- [ ] STATUS = "reviewed"; reviewer and date: ____________________

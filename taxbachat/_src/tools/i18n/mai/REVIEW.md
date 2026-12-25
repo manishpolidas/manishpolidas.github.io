@@ -1,0 +1,80 @@
+# Maithili (मैथिली, mai): native-speaker review checklist
+
+STATUS in `__init__.py` is `"draft"`: the Maithili was written with machine help (translated from the reviewed-for-meaning
+Hindi table, with the English keys alongside) and has not been read by a Maithili-speaking reviewer. Set it to
+`"reviewed"` (with the date and reviewer below) only once every box is ticked.
+
+## What to read
+
+- [ ] `ui.py` (E): labels, buttons, hints and the result sentences of the first six calculators, the site menu and footer.
+- [ ] `runtime.py` (P): the templates (the Maithili side) of each pattern. `$1`, `$2`.. are numbers, dates or words the
+      calculator fills in; check the sentence reads well with each in place (try one of the example inputs). The block
+      at the top is the Copy result / WhatsApp text.
+- [ ] `words.py` (W): "new"/"old" (नव / पुरान), months, states and other fragments put inside sentences.
+- [ ] `calc/<slug>.py`, one per page: PAGE (title, desc, h1, lede, small, secs) and the page's own E, W, P.
+- [ ] `__init__.py`: CHROME (the words around every calculator page) and the filing-season strip in `add_season()`.
+- [ ] Each built page at `mai/<slug>/`, read in a browser with the example inputs and a few of your own; a sentence
+      left in English is a missing entry (`node tests/lang_mai.js` lists the ones it finds).
+
+## What to check
+
+- [ ] It is Maithili, not Hindi: verbs (अछि, छल, होयत, लगैत अछि, भेटैत अछि, सकैत छी), postpositions (क / केर, मे, सँ,
+      लेल, धरि, केँ), pronouns (अहाँ, अहाँक, ई, ओ, एहि, ओहि), conjunctions (आ, वा, मुदा, तेँ, जँ … तँ). Flag any line
+      that still reads as Hindi.
+- [ ] Honorific register: the reader is addressed as अहाँ with honorific imperatives (भरू, देखू, चुनू, जोड़ू, लिअ, दिअ);
+      third persons (नियोक्ता, किरायेदार, CA) take honorific verbs (छथि, दैत छथि) where natural. Check consistency.
+- [ ] Meaning: the Maithili says what the English says, no more and no less. Hedged English ("usually", "may") stays
+      hedged (सामान्यतः, भ' सकैत अछि, शाइत).
+- [ ] Register: plain everyday Maithili, not Sanskritised beyond what Maithili tax writing normally uses; the English
+      term in brackets where readers know it better (e.g. "उपकर (cess)", "छूट (rebate)", "दरमाहा पर्ची (payslip)").
+- [ ] Legal names stay exact: section numbers (80C, 80CCD(1B), 234C, धारा 393), form names (ITR-2, Form 16, Form 121,
+      Form 26AS), Act names and years are as in English.
+- [ ] Numbers: Latin digits with Indian grouping (₹12,00,000; ₹1.5 लाख). Never Devanagari digits.
+- [ ] Dates: "31 जुलाई 2027" (day, month, year), as `mai_date()` writes them.
+- [ ] Every page still says it is information, not advice (ई जानकारी अछि, सलाह नहि), and that the English page prevails
+      if the two differ (CHROME `tail`).
+- [ ] Spelling is consistent (no nukta was used: फॉर्म, फंड, जरूरी, बेसी; सँ not से for "from"; ' for the elided
+      vowel in भ', क', ल' जाउ). Decide whether postpositions are joined (आयमे, करसँ) or separate; the draft joins them
+      to native words and separates them after amounts, `$n` and English words (₹50,000 सँ, TDS क, $1 मे).
+
+## Terms chosen (please confirm or replace)
+
+| English | Maithili used | Note |
+| --- | --- | --- |
+| salary | दरमाहा | everyday Maithili; Hindi has वेतन. "basic pay" = मूल दरमाहा |
+| interest | सूद | Hindi ब्याज |
+| rent / landlord / tenant | भाड़ा / मकान मालिक / किरायेदार | |
+| new / old regime | नव / पुरान व्यवस्था | |
+| deduction / exemption, rebate | कटौती / छूट (rebate) | |
+| taxable | करयोग्य | |
+| result | परिणाम | Hindi नतीजा |
+| month / year | मास / साल | |
+| enter (a figure) | भरू | Hindi डालें |
+| more / less | बेसी / कम | |
+| up to | धरि | Hindi तक |
+| parents | माय-बाबू | |
+| sole proprietor | असगर मालिक | |
+| professional tax | पेशा कर | |
+| dearness allowance | महँगी भत्ता (DA) | |
+| due date | अंतिम तारीख / नियत तारीख | |
+| step | डेग | |
+| money / rupee | पाइ / टाका | ₹ amounts are not spelled out |
+
+## Loanwords kept
+
+कैलकुलेटर, रिटर्न, रिफंड, TDS, TCS, PF, NPS, HRA, CTC, स्लैब, ग्रेच्युटी, पेंशन, बोनस, इंसेंटिव, ऑडिट, पोर्टल, फॉर्म, फंड,
+शेयर, इक्विटी, डेट, NAV, SIP, SWP, FD, क्रिप्टो, स्टेकिंग, माइनिंग, एयरड्रॉप, ब्रोकरेज, टर्नओवर, फर्म, कंपनी, LLP,
+प्रॉफिट (बुक प्रॉफिट), लॉक-इन, प्रीमियम, पॉलिसी, ब्राउज़र, डिवाइस, लिंक, ऑफलाइन, ऐप, थीम, मेनू. These are how Maithili
+speakers say them; replace any that have a common Maithili word.
+
+## Known gaps
+
+- The Copy result / WhatsApp patterns at the top of `runtime.py` are new (Hindi has no equivalent yet); check them
+  with the example inputs.
+- Site-wide texts outside the 19 calculators (guides, hubs, breaks) stay in English; the language has no `home.py`
+  (Hindi has none either).
+
+## After review
+
+- [ ] Fixes made in the files above; `python3 build.py` (mai enabled) and `node tests/lang_mai.js` pass.
+- [ ] STATUS = "reviewed"; reviewer and date: ____________________

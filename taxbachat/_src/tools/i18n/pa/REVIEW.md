@@ -1,0 +1,74 @@
+# Punjabi (pa, Gurmukhi): native-speaker review checklist
+
+STATUS in `__init__.py` is `"draft"`: the Punjabi was written with machine help (translated from the Hindi package,
+whose English keys and regexes it shares) and has not been read by a Punjabi-speaking reviewer. Set it to
+`"reviewed"` (with the date and reviewer below) only once every box is ticked.
+
+## What to read
+
+- [ ] `ui.py` (E): labels, buttons, hints and the result sentences of the first six calculators, the site menu and
+      footer, the copy/WhatsApp texts and the shared scripts' labels ("See result", "Skip to calculator", ...).
+- [ ] `runtime.py` (P): the templates (the Punjabi side) of each pattern. `$1`, `$2`.. are numbers, dates or words the
+      calculator fills in; check the sentence reads well with each in place (try one of the example inputs).
+- [ ] `words.py` (W): "new"/"old", months, states and other fragments that are put inside sentences.
+- [ ] `calc/<slug>.py`, one per page (20 pages): PAGE (title, desc, h1, lede, small, secs) and the page's own E, W, P.
+      Several PAGE texts are f-strings cut into pieces around numbers; read each sentence as a whole on the built page.
+- [ ] Each built page at `pa/<slug>/`, read in a browser with the example inputs and a few of your own; a sentence
+      left in English is a missing entry (tests/lang_pa.js lists the ones it finds).
+
+## Terms chosen (please confirm or replace)
+
+| English | Punjabi used | Notes |
+|---|---|---|
+| tax | ਟੈਕਸ | everyday word; ਕਰ is more formal |
+| income tax | ਇਨਕਮ ਟੈਕਸ | (ਆਮਦਨ ਕਰ also common in print) |
+| tax year | ਟੈਕਸ ਸਾਲ | |
+| regime | ਪ੍ਰਣਾਲੀ (fem.) | "ਨਵੀਂ / ਪੁਰਾਣੀ ਪ੍ਰਣਾਲੀ"; W "new"/"old" are feminine to agree |
+| income / taxable income | ਆਮਦਨ / ਟੈਕਸਯੋਗ ਆਮਦਨ | |
+| salary / basic | ਤਨਖਾਹ / ਮੂਲ ਤਨਖਾਹ | ਤਨਖ਼ਾਹ with nukta is also seen; pick one spelling |
+| deduction / standard deduction | ਕਟੌਤੀ / ਮਿਆਰੀ ਕਟੌਤੀ | |
+| rebate, exemption | ਛੋਟ (rebate) | English kept in brackets |
+| advance tax | ਅਗਾਊਂ ਟੈਕਸ | |
+| self-assessment tax | ਸਵੈ-ਮੁਲਾਂਕਣ ਟੈਕਸ | |
+| assessment year | ਮੁਲਾਂਕਣ ਸਾਲ | |
+| surcharge / cess | ਸਰਚਾਰਜ / ਸੈੱਸ | loanwords, English in brackets |
+| employer | ਰੁਜ਼ਗਾਰਦਾਤਾ | ਮਾਲਕ is more colloquial but ambiguous (owner) |
+| interest / principal | ਵਿਆਜ / ਮੂਲ ਰਕਮ | |
+| home loan | ਹੋਮ ਲੋਨ | ਘਰ ਦਾ ਕਰਜ਼ਾ is an option |
+| loan | ਕਰਜ਼ਾ | |
+| capital gains | ਪੂੰਜੀ ਲਾਭ | |
+| short / long term | ਥੋੜ੍ਹੇ ਸਮੇਂ ਦਾ / ਲੰਮੇ ਸਮੇਂ ਦਾ | |
+| limit | ਹੱਦ | |
+| non-resident | ਗ਼ੈਰ-ਨਿਵਾਸੀ | |
+| professional tax | ਪੇਸ਼ੇਵਰ ਟੈਕਸ | |
+| variable pay | ਪਰਿਵਰਤਨਸ਼ੀਲ ਤਨਖਾਹ | maybe too formal |
+| payslip | ਤਨਖਾਹ ਪਰਚੀ (payslip) | |
+| partner (firm) | ਭਾਈਵਾਲ | |
+| seller / buyer | ਵੇਚਣ ਵਾਲਾ / ਖ਼ਰੀਦਦਾਰ | |
+| withdrawal (SWP) | ਕਢਵਾਈ | |
+| presumptive | ਅਨੁਮਾਨਿਤ (presumptive) | |
+| lakh / crore / thousand | ਲੱਖ / ਕਰੋੜ / ਹਜ਼ਾਰ | figures stay Latin digits |
+
+Loanwords kept as written in Punjabi script: ਕੈਲਕੁਲੇਟਰ, ਰਿਟਰਨ, ਰਿਫੰਡ, ਸਲੈਬ, ਪੋਰਟਲ, ਬ੍ਰਾਊਜ਼ਰ, ਡਿਵਾਈਸ, ਪ੍ਰੀਮੀਅਮ, ਲੌਕ-ਇਨ,
+ਬੋਨਸ, ਐਕਸਚੇਂਜ, ਸਟੇਟਮੈਂਟ, ਸਰਟੀਫ਼ਿਕੇਟ, ਆਡਿਟ, ਟਰਨਓਵਰ, ਪੇਰੋਲ. Codes and names stay in Latin script: TDS, HRA, PAN, ITR-2,
+Form 16, section numbers, TaxBachat, WhatsApp.
+
+## What to check
+
+- [ ] Meaning: the Punjabi says what the English says, no more and no less. Hedged English ("usually", "may") stays hedged.
+- [ ] Register: plain, everyday Punjabi a salaried reader in Punjab understands; not Hindi in Gurmukhi letters. The
+      text was translated from the Hindi, so watch for Hindi constructions and words (e.g. ਯਾਨੀ, ਤਹਿਤ, ਬਨਾਮ) that
+      read stiff in Punjabi.
+- [ ] Legal names stay exact: section numbers (80C, 80CCD(1B), 234C, ਧਾਰਾ 393), form names (ITR-2, Form 16, Form 26AS),
+      Act names and years are as in English.
+- [ ] Numbers: Latin digits with Indian grouping (₹12,00,000; ₹1.5 ਲੱਖ). Never Gurmukhi digits (੦-੯).
+- [ ] Dates: "31 ਜੁਲਾਈ 2027" (day, Punjabi month, year), as `pa_date()` writes them.
+- [ ] Gender and number agree with the word filled in for `$n` (e.g. "ਨਵੀਂ ਪ੍ਰਣਾਲੀ" / "ਪੁਰਾਣੀ ਪ੍ਰਣਾਲੀ"; "$1 ਦਾ/ਦੀ").
+- [ ] Spelling is consistent: nukta use (ਫ਼, ਖ਼, ਜ਼, ਗ਼), ਤਨਖਾਹ, ਜਮ੍ਹਾਂ, 'ਤੇ (apostrophe form of ਉੱਤੇ).
+- [ ] Punctuation: the danda । ends sentences (U+0964, shared with Devanagari); check it is wanted everywhere.
+- [ ] Every page still says it is information, not advice (ਇਹ ਜਾਣਕਾਰੀ ਹੈ, ਸਲਾਹ ਨਹੀਂ), and that the English page prevails.
+
+## After review
+
+- [ ] Fixes made in the files above; `python3 build.py` and `node tests/lang_pa.js` pass.
+- [ ] STATUS = "reviewed"; reviewer and date: ____________________

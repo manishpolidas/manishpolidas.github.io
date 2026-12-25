@@ -39,6 +39,17 @@ P_ORDER = ["swp-tax-calculator", "tds-late-interest-fee-calculator", "business-s
            "gratuity-calculator", "ppf-ssy-keep-alive-checker",
            "tds-rest-of-year-calculator", "tax-year-converter"]
 
+# ---- BEGIN hi-expansion calc07
+# Vehicle loans (EMI, eligibility, flat vs reducing, down payment, prepayment, balance transfer), the 2025-26 return
+# routes, the revised return checker and the family return tracker. Their patterns go first in P_ORDER (later pages first).
+_CALC07 = ["vehicle-loan-emi-calculator", "vehicle-loan-eligibility-calculator", "flat-vs-reducing-rate-calculator",
+           "vehicle-down-payment-planner", "vehicle-loan-prepayment-calculator", "vehicle-loan-balance-transfer-calculator",
+           "return-routes-2025-26", "revised-return-checker", "family-return-tracker"]
+SLUGS.extend(_CALC07)
+for _s in reversed(_CALC07):
+    P_ORDER.insert(0, _s)
+# ---- END
+
 CALC = {s: load(s) for s in SLUGS}
 assert set(P_ORDER) <= set(SLUGS) and not [s for s in SLUGS if s not in P_ORDER and CALC[s].P]
 PAGES = {s: CALC[s].PAGE for s in SLUGS}

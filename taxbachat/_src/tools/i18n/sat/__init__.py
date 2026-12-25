@@ -1,0 +1,61 @@
+"""Santali (sat, Ol Chiki script, tag sat-Olck): nineteen calculator pages at sat/<slug>/, and the table
+static/i18n.js applies in the browser (assets/i18n/sat.js).
+
+Laid out as tools/i18n/hi/ (the model): words.py (W, fragments), ui.py (E, whole texts shared by the pages), runtime.py
+(P, patterns shared by the pages), calc/<slug>.py (each page's PAGE and its own E, W, P), CHROME (the words around a
+calculator page), REVIEW.md (the checklist for a Santali-speaking reviewer). The English keys and regexes are the same
+as Hindi's; only the values and templates are Santali, in Ol Chiki letters with Latin digits (₹12,00,000).
+
+Merged by tools/i18n/engine.py in the same order as Hindi: E = ui.E then each page's E in SLUGS order; W = words.W
+then each page's W; P = each page's P in P_ORDER, then runtime.P."""
+from tools import i18n
+from tools.i18n import engine
+from tools.i18n.rx import MONTHS
+from tools.i18n.sat import runtime, ui, words
+from tools.i18n.sat.calc import load
+from tools.i18n.sat.words import MONTHS_SAT
+
+ENABLED = True
+STATUS = "draft"  # machine-assisted, not yet read by a Santali-speaking reviewer (REVIEW.md); then "reviewed"
+SCOPE = "calculators"  # these calculators only; guides and the rest of the site stay in English
+
+LANG = i18n.get("sat")
+LANG_NAME = LANG["native"]
+
+# The same pages and order as Hindi (tools/i18n/hi/__init__.py).
+SLUGS = ["old-vs-new", "income-tax-calculator", "hra-calculator", "in-hand-salary-calculator", "march-tax-saver",
+         "advance-tax-calculator",
+         "tds-rest-of-year-calculator", "tax-year-converter",
+         "gratuity-calculator", "ppf-ssy-keep-alive-checker",
+         "presumptive-tax-calculator", "senior-citizen-tax-calculator", "home-loan-tax-calculator",
+         "share-capital-gains-calculator", "crypto-tax-calculator", "rental-income-tax-calculator",
+         "swp-tax-calculator", "tds-late-interest-fee-calculator", "business-structure-tax-comparison"]
+P_ORDER = ["swp-tax-calculator", "tds-late-interest-fee-calculator", "business-structure-tax-comparison",
+           "share-capital-gains-calculator", "crypto-tax-calculator", "rental-income-tax-calculator",
+           "presumptive-tax-calculator", "senior-citizen-tax-calculator", "home-loan-tax-calculator",
+           "gratuity-calculator", "ppf-ssy-keep-alive-checker",
+           "tds-rest-of-year-calculator", "tax-year-converter"]
+
+CALC = {s: load(s) for s in SLUGS}
+assert set(P_ORDER) <= set(SLUGS) and not [s for s in SLUGS if s not in P_ORDER and CALC[s].P]
+PAGES = {s: CALC[s].PAGE for s in SLUGS}
+SHORT, EMPTY = ui.SHORT, ui.EMPTY
+CHROME = ui.CHROME  # the words tools/i18n/site.py puts around a calculator page (sources_p takes {date})
+
+TABLE = engine.Table(e_parts=[ui.E] + [CALC[s].E for s in SLUGS],
+                     w_parts=[words.W] + [CALC[s].W for s in SLUGS],
+                     p_parts=[CALC[s].P for s in P_ORDER] + [runtime.P])
+E, W, P = TABLE.E, TABLE.W, TABLE.P
+tr, tr_html, table_json = TABLE.tr, TABLE.tr_html, TABLE.table_json
+
+
+def sat_date(d):
+    """"31 July 2027" -> "31 ᱡᱩᱞᱟᱭ 2027" (Latin digits)."""
+    for en, sat in zip(MONTHS, MONTHS_SAT):
+        d = d.replace(en, sat)
+    return d
+
+
+def add_season(en, nobiz, biz):
+    """The filing-season strip (build.py season_strip()) in Santali, with the two due dates."""
+    TABLE.add(en, ui.SEASON.format(nobiz=sat_date(nobiz), biz=sat_date(biz)))

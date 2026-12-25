@@ -431,3 +431,9 @@ Also built: the 8-step salary tax planner (pro-*), Fill from your documents, Sen
 - NRE/FCNR mapped to Schedule IV serials 1 and 14; property purchase TDS on the higher of price and stamp duty value.
 - Docs: GOLIVE.md checklist; MAINTAINING/TOOLS how-tos; Pages workflow gated on PAGES_VIA_ACTIONS (two manual steps in DEPLOY.md).
 - VERIFY rows 53-57. Owner items: skin CSS fixes (button.lnk 24px at 768px; editorial dark result panels; calm dark-band focus ring) pending with the multi-language A3 agent.
+
+### Round 63 (2026-12-25) — 13 new calculators, plus the 22-language release
+- Languages (before the round): Hindi plus 21 more Indian languages switched on (bn, mr, te, ta, gu, kn, ml, or, pa, as, ur, mai, kok, ne, doi, brx, sa, sd, ks, mni, sat), each with 20 calculator pages, its own offline page and per-page translation chunks; Hindi at 148 pages. Right-to-left (ur, sd, ks) with left-to-right marks on figures; chart labels translated; offline saving retries once.
+- New: salary-tds-other-credits-form-122, rent-free-accommodation-perquisite-calculator, business-regime-switch-checker, tds-on-large-payments-by-individuals, presumptive-exit-five-year-check, farmland-sale-checker, tax-after-a-death, whose-income-is-it-clubbing-checker, books-of-account-checker, lta-block-tracker, forfeited-property-advance-tax, unexplained-cash-tax-calculator; advance-tax-calculator gains a "gain or dividend after 15 December" panel (section 425(4)).
+- Fixes: unexplained money is 30% from 2026-27 (Finance Act 2026) in two older pages; "What next" links to English-only pages carry lang="en-IN"; seo checks skip noindex pages for repeated titles/descriptions.
+- VERIFY row 58 (business regime: 1961-Act withdrawals, late returns, pre-2023-24 choices).

@@ -2,6 +2,8 @@
 Sources of the English: tools/vehicle_basic.py (_emi, the form), static/t/veh-b-emi.js with t/veh-b-lib.js and t/loan-lib.js.
 The words shared by the four vehicle-loan basics pages (kind of vehicle, rate, tenure, loan-to-value, the schedule table,
 loan-lib.js spans such as "3 years 6 months") are here too; the other vehicle pages repeat the ones they need."""
+import re
+
 from tools.i18n.hi.ui import SHORT
 from tools.i18n.rx import A, LNK as _LNK, RATE as _R
 
@@ -104,7 +106,9 @@ E = {
         _TERMS,
 }
 
-P = [
+# loan-lib.js and veh-b-lib.js: spans, the schedule table and its year rows, written on every vehicle-loan page. Each
+# page's browser chunk holds only its own module's patterns, so the other vehicle pages add VEH_P to their P.
+VEH_P = [
     # loan-lib.js and veh-b-lib.js: spans, the schedule table and the chart legend (shared by the vehicle-loan pages)
     (r"^1 year$", "1 साल"),
     (r"^(\d+) years$", "$1 साल"),
@@ -115,6 +119,51 @@ P = [
     (r"^Year[\s\u00a0](\d+) total$", "साल $1 का जोड़"),
     (r"^Year[\s\u00a0](\d+)$", "साल $1"),
     (r"^" + _R + r" a year$", "$1 सालाना"),
+    (r"^Month (\d+)$", "महीना $1"),
+]
+
+
+def _strip(rx, t):
+    """A pattern and its template without the tags: <em>, <b>, and links captured as (<a [^>]+>)..(</a>) (whose $n
+    are dropped from the template and the rest renumbered)."""
+    tag = re.compile(r'</?(?:em|b)>|<b class=\\"ok\\">|<span class=\\"bad\\">|</span>')
+    out, keep, i, n = [], {}, 0, 0
+    while i < len(rx):
+        for lit in (_LNK, "(</a>)"):
+            if rx.startswith(lit, i):
+                n += 1
+                i += len(lit)
+                break
+        else:
+            c = rx[i]
+            if c == "\\":
+                out.append(rx[i:i + 2])
+                i += 2
+                continue
+            if c == "(" and not rx.startswith("(?", i):
+                n += 1
+                keep[n] = len(keep) + 1
+            out.append(c)
+            i += 1
+    rx2 = tag.sub("", "".join(out))
+    t2 = re.sub(r"\$(\d)", lambda m: "$" + str(keep[int(m.group(1))]) if int(m.group(1)) in keep else "", t)
+    t2 = re.sub(r'</?(?:em|b)>|<b class="ok">|<span class="bad">|</span>', "", t2)
+    return rx2, t2
+
+
+def untag(P):
+    """P with a tag-less copy after each pattern that has tags or links: "Copy result" and the WhatsApp message carry
+    the verdict and the line below it with their tags stripped (static/tools.js T.strip)."""
+    out = []
+    for rx, t in P:
+        out.append((rx, t))
+        r2, t2 = _strip(rx, t)
+        if r2 != rx:
+            out.append((r2, t2))
+    return out
+
+
+P = [
     # vehicle-loan-emi-calculator: the verdict and the result
     (r"^Your EMI: <em>" + A + r"</em>$", "आपकी EMI: <em>$1</em>"),
     (r"^On a " + _LK + r" loan at " + _R + r" for " + _SP + r", you pay " + _LK + r" of interest and " + A + r" as a fee\.$",
@@ -153,3 +202,4 @@ P = [
      "$1कार लोन टैक्स कैलकुलेटर$2 देखें। इलेक्ट्रिक गाड़ी? $3EV टैक्स लाभ कैलकुलेटर$4 देखें। इसी लोन पर प्रीपेमेंट या दर बदलने का असर $5EMI कैलकुलेटर$6 से देखें।"),
     (r"^My vehicle loan: " + _LK + r" at " + _R + r" for " + _SP + r" is an EMI of " + A + r"\.$", "मेरा वाहन लोन: $1, $2 पर $3 के लिए, यानी EMI $4।"),
 ]
+P = untag(P) + VEH_P

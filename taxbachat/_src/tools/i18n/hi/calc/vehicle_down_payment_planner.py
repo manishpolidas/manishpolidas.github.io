@@ -1,6 +1,7 @@
 """Hindi page hi/vehicle-down-payment-planner/: PAGE, and the words (E, W) and patterns (P) only this calculator writes.
 Sources of the English: tools/vehicle_basic.py (_down, the form), static/t/veh-b-down.js with t/veh-b-lib.js and
 t/loan-lib.js. Shared vehicle-loan words and spans are in calc/vehicle_loan_emi_calculator.py."""
+from tools.i18n.hi.calc.vehicle_loan_emi_calculator import VEH_P, untag
 from tools.i18n.hi.ui import SHORT
 from tools.i18n.rx import A, LNK as _LNK, RATE as _R
 
@@ -70,9 +71,9 @@ P = [
      "इसके बाद $1 का लोन बचता है, और $4 पर $3 के लिए $2 की EMI।"),
     (r"^Buy in " + _SP + r"$", "$1 बाद ख़रीदें"),
     # the hint: built from up to four sentences
-    (r"^Waiting " + _SP + r" saves " + A + r" of interest, but (.+?\.) It also leaves you without the vehicle meanwhile, which this does not put a figure on\. (.+)$",
+    (r"^Waiting " + _SP + r" saves " + A + r" of interest, but ([^<]+?\.) It also leaves you without the vehicle meanwhile, which this does not put a figure on\. ([^<]+)$",
      "$1 रुकने से ब्याज में $2 बचते हैं, $3 " + _WAIT + " $4"),
-    (r"^Waiting " + _SP + r" adds " + A + r" of interest, but (.+?\.) It also leaves you without the vehicle meanwhile, which this does not put a figure on\. (.+)$",
+    (r"^Waiting " + _SP + r" adds " + A + r" of interest, but ([^<]+?\.) It also leaves you without the vehicle meanwhile, which this does not put a figure on\. ([^<]+)$",
      "$1 रुकने से ब्याज $2 बढ़ता है, $3 " + _WAIT + " $4"),
     (r"^the price you pay \(price plus interest\) is " + A + r" higher because of the price rise\.$", "पर दाम बढ़ने से आपका कुल भुगतान (कीमत और ब्याज) $1 ज़्यादा है।"),
     (r"^the price you pay \(price plus interest\) is " + A + r" lower\.$", "और आपका कुल भुगतान (कीमत और ब्याज) $1 कम है।"),
@@ -95,3 +96,4 @@ P = [
      "लोन का महीने-दर-महीने पूरा हिसाब $1वाहन लोन EMI कैलकुलेटर$2 में देखें।"),
     (r"^Saving for a vehicle: in " + _SP + r" I could put down about " + _LK + r"\.$", "गाड़ी के लिए बचत: $1 में मैं लगभग $2 डाउन पेमेंट दे सकूँगा।"),
 ]
+P = untag(P) + VEH_P

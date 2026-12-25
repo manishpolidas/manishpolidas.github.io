@@ -1,6 +1,7 @@
 """Hindi page hi/family-return-tracker/: PAGE, and the words (E, W) and patterns (P) only this calculator writes.
 Sources of the English: tools/family_returns.py (the form, with its repeating rows), static/t/fam-returns.js. Names and
 notes the reader types stay as typed."""
+from tools.i18n.hi.calc.vehicle_loan_emi_calculator import untag
 from tools.i18n.hi.ui import SHORT
 from tools.i18n.rx import D, LNK as _LNK
 
@@ -76,16 +77,25 @@ E = dict(_LN, **{
     "That looked like a PAN or Aadhaar number, so it was cleared. Use a name or initials only.": "यह PAN या आधार नंबर जैसा दिखा, इसलिए हटा दिया गया। सिर्फ़ नाम या शुरुआती अक्षर लिखें।",
     "That file is not a list from this page.": "यह फ़ाइल इस पन्ने की सूची नहीं है।", "That file has no rows this page can use.": "इस फ़ाइल में ऐसी कोई पंक्ति नहीं जो यह पन्ना इस्तेमाल कर सके।",
     "See:": "देखें:",
+    # the two notes with a link, whole (fam-returns.js writes the links as "../<slug>/"), so no other page's link pattern takes them
+    'Filed after the due date? See the <a href="../late-filing-fee-calculator/">late filing fee calculator</a>.':
+        'आख़िरी तारीख़ के बाद भरा? <a href="../late-filing-fee-calculator/">लेट फ़ाइलिंग फ़ीस कैलकुलेटर</a> देखें।',
+    'A notice has its own reply date on the notice. See the <a href="../notice-explainer/">notice explainer</a>.':
+        'नोटिस पर उसके जवाब की अपनी तारीख़ होती है। <a href="../notice-explainer/">नोटिस की व्याख्या</a> देखें।',
 })
 
 _PEND = "बाक़ी"
 
 P = [
+    # "Copy result" (r.text: the verdict and the line below it, tags stripped)
+    (r"^1 deadline pending\. (Next: [^<]+)$", "1 समय-सीमा " + _PEND + "। $1"),
+    (r"^(\d+) deadlines pending\. (Next: [^<]+)$", "$1 समय-सीमाएँ " + _PEND + "। $2"),
+    (r"^No dated deadline pending\. Nothing has a date from you right now\.$", "तारीख़ वाली कोई समय-सीमा बाक़ी नहीं। अभी आपसे किसी काम की तारीख़ नहीं है।"),
     (r"^<em>1</em> deadline pending$", "<em>1</em> समय-सीमा " + _PEND),
     (r"^<em>(\d+)</em> deadlines pending$", "<em>$1</em> समय-सीमाएँ " + _PEND),
     (r"^Person (\d+)$", "व्यक्ति $1"),
-    (r"^Next: (.+?)\. (.+?) \((\d+) days left\)\.$", "अगला: $1। $2 ($3 दिन बचे)।"),
-    (r"^Next: (.+?)\. (.+?) \((\d+) days ago\)\.$", "अगला: $1। $2 ($3 दिन पहले)।"),
+    (r"^Next: ([^<]+?)\. ([^<]+?) \((\d+) days left\)\.$", "अगला: $1। $2 ($3 दिन बचे)।"),
+    (r"^Next: ([^<]+?)\. ([^<]+?) \((\d+) days ago\)\.$", "अगला: $1। $2 ($3 दिन पहले)।"),
     (r"^File by " + D + r"$", "$1 तक भरें"),
     (r"^Late: file a belated return by " + D + r"$", "देर हो चुकी: $1 तक विलंबित रिटर्न भरें"),
     (r"^E-verify by " + D + r"$", "$1 तक ई-वेरिफ़ाई करें"),
@@ -93,7 +103,7 @@ P = [
     (r"^The 30 days to e-verify ended on " + D + r"\. See the filing guide$", "ई-वेरिफ़ाई के 30 दिन $1 को ख़त्म हो गए। फ़ाइलिंग गाइड देखें"),
     (r"^The 30 days to e-verify ended on " + D + r"\. See the filing guide Filed after the due date\.$",
      "ई-वेरिफ़ाई के 30 दिन $1 को ख़त्म हो गए। फ़ाइलिंग गाइड देखें। आख़िरी तारीख़ के बाद भरा।"),
-    (r"^(.+) Filed after the due date\.$", "$1 आख़िरी तारीख़ के बाद भरा।"),
+    (r"^([^<]+) Filed after the due date\.$", "$1 आख़िरी तारीख़ के बाद भरा।"),
     (r"^" + D + r" \(set by law or notice\)$", "$1 (क़ानून या अधिसूचना से तय)"),
     (r"^" + D + r" \(usual date: confirm on the portal\)$", "$1 (सामान्य तारीख़: पोर्टल पर पक्का करें)"),
     (r"^Passed by (\d+)$", "$1 दिन पहले निकल गई"),
@@ -102,3 +112,4 @@ P = [
     (r"^(\d+) rows downloaded\. The file holds the names and notes you typed, so keep it private\.$", "$1 पंक्तियाँ डाउनलोड हुईं। फ़ाइल में आपके लिखे नाम और नोट हैं, इसलिए इसे निजी रखें।"),
     (r"^Loaded (\d+) rows, replacing the list above\.$", "$1 पंक्तियाँ लोड हुईं, ऊपर की सूची की जगह।"),
 ]
+P = untag(P)

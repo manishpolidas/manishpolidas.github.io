@@ -2,6 +2,7 @@
 calculator writes. Sources of the English: tools/vehicle_moves.py (_bt, the form), static/t/veh-m-bt.js with
 t/veh-m-lib.js and t/loan-lib.js. Spans and "Year 1" are in calc/vehicle_loan_emi_calculator.py; "Month 3" and the
 form words shared with the prepayment page are in calc/vehicle_loan_prepayment_calculator.py."""
+from tools.i18n.hi.calc.vehicle_loan_emi_calculator import VEH_P, untag
 from tools.i18n.hi.ui import SHORT
 from tools.i18n.rx import A, LNK as _LNK, RATE as _R
 
@@ -119,4 +120,7 @@ P = [
     (r"^Compare more than one new offer in the " + _LNK + r"vehicle loan offer comparison(</a>)\.$", "एक से ज़्यादा नए ऑफ़र की तुलना $1वाहन लोन ऑफ़र तुलना$2 में करें।"),
     (r"^Moving my vehicle loan saves " + A + r" after costs\.$", "वाहन लोन बदलने से ख़र्च के बाद मेरे $1 बचते हैं।"),
     (r"^Moving my vehicle loan does not pay after costs\.$", "ख़र्च के बाद वाहन लोन बदलना मेरे लिए फ़ायदेमंद नहीं।"),
+    # "Copy result" lines "label: value"
+    (r"^(Rate gap needed to make it worth it|Break-even): ([^<]+)$", "$1: $2"),
 ]
+P = untag(P) + VEH_P

@@ -1,6 +1,7 @@
 """Hindi page hi/revised-return-checker/: PAGE, and the words (E, W) and patterns (P) only this calculator writes.
 Sources of the English: tools/returns.py (the revised return checker's form), static/t/ret-revised.js with t/ret-core.js
 (TB.ret.checker)."""
+from tools.i18n.hi.calc.vehicle_loan_emi_calculator import untag
 from tools.i18n.hi.ui import SHORT
 from tools.i18n.rx import D
 
@@ -188,5 +189,6 @@ P = [
     (r"^An updated return’s first band \(25%\) starts “after the expiry of the time available” for a belated or revised return \(section 267\(5\)\(a\) of the Act; section 140B\(3\) of the 1961 Act for 2025-26\)\. For a return you filed, the revised window now runs to " + D + r", so whether an updated return can be filed before then is not settled here\. Until then, revise: it costs no extra tax\.$",
      "अद्यतन रिटर्न का पहला दायरा (25%) विलंबित या संशोधित रिटर्न के “समय ख़त्म होने के बाद” शुरू होता है (अधिनियम की धारा 267(5)(a); 2025-26 के लिए 1961 के अधिनियम की धारा 140B(3))। "
      "भरे हुए रिटर्न के लिए संशोधन का समय अब $1 तक है, इसलिए उससे पहले अद्यतन रिटर्न भरा जा सकता है या नहीं, यह यहाँ तय नहीं है। तब तक संशोधित करें: इस पर कोई अतिरिक्त कर नहीं।"),
-    (r"^Which fix for my " + _Y + r" return\? (.+)$", "मेरे $1 के रिटर्न के लिए कौन सा सुधार? $2"),
+    (r"^Which fix for my " + _Y + r" return\? ([^<]+)$", "मेरे $1 के रिटर्न के लिए कौन सा सुधार? $2"),
 ]
+P = untag(P)

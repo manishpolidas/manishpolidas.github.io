@@ -2,6 +2,7 @@
 writes. Sources of the English: tools/vehicle_basic.py (_elig, the form), static/t/veh-b-elig.js with t/veh-b-lib.js and
 t/loan-lib.js. The words it shares with the vehicle loan EMI page (kind of vehicle, rate, tenure, spans) are in
 calc/vehicle_loan_emi_calculator.py."""
+from tools.i18n.hi.calc.vehicle_loan_emi_calculator import VEH_P, untag
 from tools.i18n.hi.ui import SHORT
 from tools.i18n.rx import A, LNK as _LNK, RATE as _R
 
@@ -115,4 +116,9 @@ P = [
      "$1वाहन लोन EMI कैलकुलेटर$2 इस्तेमाल करें।"),
     (r"^Based on my income, a vehicle loan could be about " + _LK + r", for a vehicle up to about " + _LK + r"\.$",
      "मेरी आय के हिसाब से लगभग $1 का वाहन लोन मिल सकता है, लगभग $2 तक की गाड़ी के लिए।"),
+    # "Copy result" lines "label: value" (TB.msg translates a whole line, else only the label before ": ")
+    (r"^(Rule of thumb: (?:down payment|tenure|EMI) [^:<]+): ((?:Yes|No): [^:<]+)$", "$1: $2"),
+    (r"^(Lender’s limit \(" + _R + r" of income\)): ((?:Within|Over) the limit: [^<]+)$", "$1: $2"),
+    (r"^(Loan it needs \(after your down payment and the lender’s share\)): (None: your down payment covers the price)$", "$1: $2"),
 ]
+P = untag(P) + VEH_P

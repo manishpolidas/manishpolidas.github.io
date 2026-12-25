@@ -1,6 +1,7 @@
 """Hindi page hi/flat-vs-reducing-rate-calculator/: PAGE, and the words (E, W) and patterns (P) only this calculator
 writes. Sources of the English: tools/vehicle_basic.py (_flat, the form), static/t/veh-b-flat.js with t/veh-b-lib.js and
 t/loan-lib.js. Shared vehicle-loan words and spans are in calc/vehicle_loan_emi_calculator.py."""
+from tools.i18n.hi.calc.vehicle_loan_emi_calculator import VEH_P, untag
 from tools.i18n.hi.ui import SHORT
 from tools.i18n.rx import A, RATE as _R
 
@@ -97,3 +98,4 @@ P = [
     (r"^A " + _R + r" reducing rate is a " + _R + r" flat rate on a " + _LK + r" vehicle loan\.$", "$3 के वाहन लोन पर $1 की रिड्यूसिंग दर, $2 की फ़्लैट दर है।"),
     (r"^A " + _R + r" flat rate is a " + _R + r" reducing rate on a " + _LK + r" vehicle loan\.$", "$3 के वाहन लोन पर $1 की फ़्लैट दर, $2 की रिड्यूसिंग दर है।"),
 ]
+P = untag(P) + VEH_P

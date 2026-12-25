@@ -1,6 +1,7 @@
 """Hindi page hi/vehicle-loan-prepayment-calculator/: PAGE, and the words (E, W) and patterns (P) only this calculator
 writes. Sources of the English: tools/vehicle_moves.py (_prepay, the form), static/t/veh-m-prepay.js with t/veh-m-lib.js
 and t/loan-lib.js. Spans ("1 year 6 months") and "Year 1" are in calc/vehicle_loan_emi_calculator.py."""
+from tools.i18n.hi.calc.vehicle_loan_emi_calculator import VEH_P, untag
 from tools.i18n.hi.ui import SHORT
 from tools.i18n.rx import A, LNK as _LNK, RATE as _R
 
@@ -122,10 +123,10 @@ P = [
     (r"^Month (\d+)$", "महीना $1"),
     (r"^" + _R + r" a year after tax$", "$1 सालाना, टैक्स के बाद"),
     (r"^<b>Prepay or invest\?</b> At " + _R + r" a year after tax, prepaying leaves you " + A + r" better off by the time the loan would have ended, " + _SP
-     + r" from now\. (.+?) Prepaying is a sure return equal to the loan’s rate; an investment return is an assumption\.$",
+     + r" from now\. ((?:[^<]|</?b>)+?) Prepaying is a sure return equal to the loan’s rate; an investment return is an assumption\.$",
      "<b>प्रीपेमेंट या निवेश?</b> टैक्स के बाद $1 सालाना पर, लोन के मूल अंत तक (अब से $3) प्रीपेमेंट से आप $2 बेहतर रहते हैं। $4" + _RACE),
     (r"^<b>Prepay or invest\?</b> At " + _R + r" a year after tax, investing the money leaves you " + A + r" better off by the time the loan would have ended, " + _SP
-     + r" from now\. (.+?) Prepaying is a sure return equal to the loan’s rate; an investment return is an assumption\.$",
+     + r" from now\. ((?:[^<]|</?b>)+?) Prepaying is a sure return equal to the loan’s rate; an investment return is an assumption\.$",
      "<b>प्रीपेमेंट या निवेश?</b> टैक्स के बाद $1 सालाना पर, लोन के मूल अंत तक (अब से $3) पैसा निवेश करने से आप $2 बेहतर रहते हैं। $4" + _RACE),
     (r"^Investing wins at any return above 0%\.$", "0% से ऊपर किसी भी रिटर्न पर निवेश जीतता है।"),
     (r"^Prepaying wins unless your investments earn over 50% a year after tax\.$", "जब तक निवेश टैक्स के बाद 50% सालाना से ज़्यादा न कमाए, प्रीपेमेंट जीतता है।"),
@@ -150,4 +151,7 @@ P = [
     (r"^The loan ends after (\d+) more EMIs: pick a closing month before that\.$", "लोन $1 और EMI के बाद ख़त्म होता है: उससे पहले का महीना चुनें।"),
     (r"^Prepaying my vehicle loan saves " + A + r" after charges and " + _SP + r" of EMIs\.$", "वाहन लोन का प्रीपेमेंट चार्ज के बाद मेरे $1 और $2 की EMI बचाता है।"),
     (r"^Prepaying my vehicle loan saves " + A + r" after charges\.$", "वाहन लोन का प्रीपेमेंट चार्ज के बाद मेरे $1 बचाता है।"),
+    # "Copy result" lines "label: value"
+    (r"^(Break-even|Investing beats prepaying above|Charges and GST on them): ([^<]+)$", "$1: $2"),
 ]
+P = untag(P) + VEH_P

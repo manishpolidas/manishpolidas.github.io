@@ -1,6 +1,7 @@
 """Hindi page hi/return-routes-2025-26/: PAGE, and the words (E, W) and patterns (P) only this calculator writes.
 Sources of the English: tools/return_routes.py (the form and the page data: the late fee, the revised-return fee note and
 the updated-return percentages, which come from data/basics.py), static/t/ret-routes.js with t/ret-core.js."""
+from tools.i18n.hi.calc.vehicle_loan_emi_calculator import untag
 from tools.i18n.hi.ui import SHORT
 from tools.i18n.rx import D, LNK as _LNK
 
@@ -58,14 +59,14 @@ E = {
 
 P = [
     (r"^(\d+) days left$", "$1 दिन बचे"),
-    (r"^A belated return is still open: <em>(.+)</em>$", "विलंबित रिटर्न अभी खुला है: <em>$1</em>"),
-    (r"^File your 2025-26 return by " + D + r", with a late fee of (.+), plus 1% a month interest on unpaid tax\. See the " + _LNK
+    (r"^A belated return is still open: <em>([^<]+)</em>$", "विलंबित रिटर्न अभी खुला है: <em>$1</em>"),
+    (r"^File your 2025-26 return by " + D + r", with a late fee of ([^<]+), plus 1% a month interest on unpaid tax\. See the " + _LNK
      + r"late filing fee calculator(</a>) and the " + _LNK + r"belated return page(</a>)\.$",
      "अपना 2025-26 का रिटर्न $1 तक भरें, $2 की लेट फ़ीस के साथ, और बिना चुकाए कर पर 1% महीने का ब्याज। $3लेट फ़ाइलिंग फ़ीस कैलकुलेटर$4 और $5विलंबित रिटर्न का पन्ना$6 देखें।"),
     (r"^After " + D + r" the belated window closes, and only an updated return or filing after condonation is left\.$",
      "$1 के बाद विलंबित रिटर्न का समय ख़त्म हो जाता है, और सिर्फ़ अद्यतन रिटर्न या देरी माफ़ी के बाद रिटर्न बचता है।"),
     (r"^The belated window closed on " + D + r": <em>updated return or condonation</em>$", "विलंबित रिटर्न का समय $1 को ख़त्म हुआ: <em>अद्यतन रिटर्न या देरी माफ़ी</em>"),
-    (r"^An updated return \(ITR-U\) for 2025-26 is open until " + D + r"\. It must add tax: it can’t lower your tax, raise a refund or add a loss, and there is one per year\. On top of the tax and interest it costs additional tax: (.+?) The percentages are taken from the Act’s text; check them on the portal before you pay\. See the "
+    (r"^An updated return \(ITR-U\) for 2025-26 is open until " + D + r"\. It must add tax: it can’t lower your tax, raise a refund or add a loss, and there is one per year\. On top of the tax and interest it costs additional tax: ([^<]+?) The percentages are taken from the Act’s text; check them on the portal before you pay\. See the "
      + _LNK + r"updated return calculator(</a>)\.$",
      "2025-26 का अद्यतन रिटर्न (ITR-U) $1 तक खुला है। इसमें कर जुड़ना चाहिए: यह आपका कर नहीं घटा सकता, रिफ़ंड नहीं बढ़ा सकता, घाटा नहीं जोड़ सकता, और साल में एक ही "
      "होता है। कर और ब्याज के ऊपर इसमें अतिरिक्त कर लगता है: $2 प्रतिशत अधिनियम के पाठ से लिए गए हैं; भुगतान से पहले पोर्टल पर जाँच लें। $3अद्यतन रिटर्न कैलकुलेटर$4 देखें।"),
@@ -89,5 +90,6 @@ P = [
      "$1 तक खुला (भरे हुए रिटर्न के बाद शायद $2 के अगले दिन से ही: पोर्टल पर जाँचें)"),
     (r"^Checked as on " + D + r"\. E-verify any return within 30 days, or it counts as not filed\. Information, not advice: for a year under assessment, ask a chartered accountant\.$",
      "$1 की तारीख़ पर जाँचा गया। कोई भी रिटर्न 30 दिन के अंदर ई-वेरिफ़ाई करें, वरना वह न भरा माना जाता है। यह जानकारी है, सलाह नहीं: जिस साल का निर्धारण चल रहा हो, उसके लिए चार्टर्ड अकाउंटेंट से पूछें।"),
-    (r"^My 2025-26 return options: (.+)$", "2025-26 के मेरे रिटर्न के विकल्प: $1"),
+    (r"^My 2025-26 return options: ([^<]+)$", "2025-26 के मेरे रिटर्न के विकल्प: $1"),
 ]
+P = untag(P)

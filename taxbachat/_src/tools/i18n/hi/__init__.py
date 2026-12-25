@@ -46,6 +46,16 @@ SLUGS.extend(_C01)
 P_ORDER[0:0] = _C01
 # ---- END
 
+# ---- BEGIN hi-expansion calc05
+_CALC05 = ["which-itr-form", "itr-filing-guide", "form-16-reader", "tds-reconciliation", "ais-matcher",
+           "documents-checklist", "must-i-file-itr-checker", "income-heads-finder"]
+SLUGS.extend(_CALC05)
+for _s in reversed(_CALC05):
+    P_ORDER.insert(0, _s)
+from tools.i18n.hi.breaks.sections import CODES as _C05_CODES  # section-number cells of sections/ (codes, not counted)
+KEEP = tuple(globals().get("KEEP", ())) + _C05_CODES
+# ---- END
+
 # ---- BEGIN hi-expansion calc03
 SLUGS.extend(['two-employers-tax-calculator', 'employee-tax-briefing-pack', 'leave-encashment-calculator', 'full-and-final-settlement-calculator', 'salary-arrears-relief-calculator', 'rent-receipt-generator', 'pro-family-multi-year-plan', 'pro-other-income-plan', 'pro-investment-plan'])
 P_ORDER[0:0] = ['two-employers-tax-calculator', 'employee-tax-briefing-pack', 'leave-encashment-calculator', 'full-and-final-settlement-calculator', 'salary-arrears-relief-calculator', 'rent-receipt-generator', 'pro-family-multi-year-plan', 'pro-other-income-plan', 'pro-investment-plan']

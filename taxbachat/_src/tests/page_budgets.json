@@ -1,35 +1,35 @@
 {
  "files": {
   "index.html": {
-   "raw": 349184,
+   "raw": 352256,
    "gz": 67584
   },
   "ask/index.html": {
-   "raw": 194560,
-   "gz": 61440
+   "raw": 202752,
+   "gz": 63488
   },
   "tax-saving-plan/index.html": {
-   "raw": 190464,
+   "raw": 192512,
    "gz": 55296
   },
   "calculators/index.html": {
-   "raw": 142336,
-   "gz": 35840
+   "raw": 150528,
+   "gz": 37888
   },
   "my/index.html": {
-   "raw": 133120,
+   "raw": 134144,
    "gz": 38912
   },
   "all/index.html": {
-   "raw": 100352,
+   "raw": 101376,
    "gz": 29696
   },
   "my-list/index.html": {
-   "raw": 97280,
-   "gz": 30720
+   "raw": 98304,
+   "gz": 31744
   },
   "tips/index.html": {
-   "raw": 94208,
+   "raw": 95232,
    "gz": 19456
   },
   "glossary/index.html": {
@@ -37,7 +37,7 @@
    "gz": 21504
   },
   "myths/index.html": {
-   "raw": 90112,
+   "raw": 91136,
    "gz": 20480
   },
   "income-heads-finder/index.html": {
@@ -49,27 +49,91 @@
    "gz": 15360
   },
   "assets/hi.js": {
-   "raw": 429056,
-   "gz": 95232
+   "raw": 916480,
+   "gz": 197632
+  },
+  "assets/i18n/as.js": {
+   "raw": 233472,
+   "gz": 51200
+  },
+  "assets/i18n/bn.js": {
+   "raw": 235520,
+   "gz": 52224
+  },
+  "assets/i18n/doi.js": {
+   "raw": 261120,
+   "gz": 57344
+  },
+  "assets/i18n/gu.js": {
+   "raw": 227328,
+   "gz": 50176
+  },
+  "assets/i18n/hi.js": {
+   "raw": 294912,
+   "gz": 63488
+  },
+  "assets/i18n/kn.js": {
+   "raw": 240640,
+   "gz": 51200
+  },
+  "assets/i18n/kok.js": {
+   "raw": 257024,
+   "gz": 55296
+  },
+  "assets/i18n/mai.js": {
+   "raw": 230400,
+   "gz": 52224
+  },
+  "assets/i18n/ml.js": {
+   "raw": 266240,
+   "gz": 55296
+  },
+  "assets/i18n/mr.js": {
+   "raw": 249856,
+   "gz": 54272
+  },
+  "assets/i18n/ne.js": {
+   "raw": 239616,
+   "gz": 52224
+  },
+  "assets/i18n/or.js": {
+   "raw": 233472,
+   "gz": 51200
+  },
+  "assets/i18n/pa.js": {
+   "raw": 238592,
+   "gz": 52224
+  },
+  "assets/i18n/ta.js": {
+   "raw": 315392,
+   "gz": 61440
+  },
+  "assets/i18n/te.js": {
+   "raw": 244736,
+   "gz": 52224
+  },
+  "assets/i18n/ur.js": {
+   "raw": 249856,
+   "gz": 62464
   },
   "assets/site.css": {
-   "raw": 159744,
-   "gz": 29696
+   "raw": 172032,
+   "gz": 32768
   },
   "assets/site.js": {
-   "raw": 64512,
+   "raw": 65536,
    "gz": 21504
   },
   "assets/t/adv-core.js": {
-   "raw": 84992,
-   "gz": 27648
+   "raw": 87040,
+   "gz": 28672
   },
   "assets/t/ask-core.js": {
    "raw": 57344,
    "gz": 20480
   },
   "assets/t/ask-index.js": {
-   "raw": 109568,
+   "raw": 110592,
    "gz": 33792
   },
   "assets/t/my-core.js": {
@@ -79,10 +143,6 @@
   "assets/t/my-page.js": {
    "raw": 68608,
    "gz": 19456
-  },
-  "assets/i18n/hi.js": {
-   "raw": 429056,
-   "gz": 94208
   }
  },
  "classes": {
@@ -109,23 +169,23 @@
  },
  "pages": {
   "./": {
-   "raw": 455680,
-   "gz": 103424,
+   "raw": 464896,
+   "gz": 105472,
    "why": "home: every break listed in full for search engines and readers (about 260 KB of the HTML), plus the break-picker data"
   },
   "ask/": {
-   "raw": 459776,
-   "gz": 149504,
+   "raw": 476160,
+   "gz": 153600,
    "why": "Ask TaxBachat: all about 200 answers inline (tb-data qa, about 155 KB) plus ask-index.js; the answers are the page"
   },
   "my/": {
-   "raw": 409600,
-   "gz": 126976,
+   "raw": 418816,
+   "gz": 130048,
    "why": "My TaxBachat: every break's facts inline (tb-data breaks, about 80 KB) for the personal plan; slimming it means a shared cached index like ask-index.js"
   },
   "tax-saving-plan/": {
-   "raw": 415744,
-   "gz": 130048,
+   "raw": 427008,
+   "gz": 133120,
    "why": "every break with an amount (tb-data b, about 65 KB) and the search list (about 53 KB); the plan is worked out in the browser"
   }
  },

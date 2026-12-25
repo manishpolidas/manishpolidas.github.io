@@ -41,7 +41,8 @@ def tools(ui):
         who=["salaried"],
         out_title="Your TDS to March",
         empty="Enter your tax for the year to see the months left.",
-        next=[("march-tax-saver", "Cut the tax before 31 March"), ("payroll-investment-declaration", "Check your declaration and proofs")],
+        next=[("march-tax-saver", "Cut the tax before 31 March"), ("payroll-investment-declaration", "Check your declaration and proofs"),
+              ("salary-tds-other-credits-form-122", "Lower it with Form 122: loss, other income, TCS")],
         assume="A resident with salary from one employer, tax year " + ui.TAX_YEAR + ". The tax left is spread evenly over the months left, rounded to the nearest "
                "rupee, with the last month taking the rupee or two left over. That is typical; your employer’s payroll may differ, for example "
                "after a bonus, a late declaration or proofs it did not accept.",
@@ -63,6 +64,9 @@ def tools(ui):
                  "year went up and fewer months are left to spread it over."),
                 ("What if no months are left?", "Tax still due can no longer come out of this year’s salary. Pay it yourself before you file your return; "
                  "the " + ui.tool("advance-tax-calculator", "advance tax calculator") + " shows the dates and any interest."),
+                ("Can other income, a home-loan loss or TCS change my TDS?", "Yes, if you give them to your employer on Form 122: a "
+                 "house property loss and TDS or TCS taken elsewhere can lower it, other income raises it. See what it does on the "
+                 + ui.tool("salary-tds-other-credits-form-122", "salary TDS with Form 122 calculator") + "."),
                 ("My payslip shows a different figure. Who is right?", "Your employer’s payroll works from its own records: what you declared, the "
                  "proofs it accepted, a bonus or arrears. Ask payroll for its working. Whatever is over or short is settled in your return."),
             ])),

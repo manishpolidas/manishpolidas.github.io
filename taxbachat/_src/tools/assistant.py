@@ -1694,6 +1694,19 @@ Q("cagr-xirr", "invest", "What is the difference between CAGR, XIRR and absolute
   kw="cagr xirr irr annualised annualized return compound annual growth rate absolute return cash flows sip portfolio", s=["itd"])
 # ---- END round-62 cagr-xirr
 
+# ---- BEGIN round-63 salary-tds-form-122 (section 392(4) of the 2025 Act, rule 204(1) and Form 122)
+Q("form-122-other-income-loss", "salary", "Can I tell my employer about my home-loan loss, other income or TCS so the TDS is right?",
+  "Yes, at your option, on Form 122 (rule 204(1) of the Income-tax Rules, 2026; section 392(4) of the 2025 Act). You can give "
+  "a loss from house property, income under other heads, and TDS or TCS taken elsewhere, such as TCS on money sent abroad. Salary TDS "
+  "is lowered only for the house property loss and those credits; other income can only raise it, and a loss under any other head "
+  "can’t be given. In the old regime up to ₹2 lakh of the loss counts; in the new regime the loss doesn’t lower your tax or TDS.",
+  br=["house-property-loss-against-salary"], tl=["salary-tds-other-credits-form-122", "tds-rest-of-year-calculator"],
+  alt=["form 122", "form 12c", "declare other income to employer", "tcs credit in salary tds", "home loan loss to employer",
+       "house property loss tds employer", "reduce tds using tcs", "employer ko tcs batana", "other income batana employer ko",
+       "can employer adjust tcs", "192(2b)", "392(4)"],
+  kw="form 122 12c 12ba employer declare other income house property loss tcs tds credit 392(4) 192(2b) rule 204", s=["itd"])
+# ---- END round-63 salary-tds-form-122
+
 
 def _curly(x):
     if isinstance(x, str):

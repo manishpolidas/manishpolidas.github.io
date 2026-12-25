@@ -1476,6 +1476,11 @@ GUIDE_CALC.update({
     "form-15g-15h": ("form-15g-15h-checker", "whether you can give Form 121"),
 })
 # ---- END round-62 fd-rd
+# ---- BEGIN round-63 salary-tds-form-122 (GUIDE_CALC addition: the TDS effect of a house property loss given on Form 122)
+GUIDE_CALC.update({
+    "house-property-loss-against-salary": ("salary-tds-other-credits-form-122", "lower salary TDS from the loss, on Form 122"),
+})
+# ---- END round-63 salary-tds-form-122
 # ---- BEGIN round-62 breaks (rent arrears, short-stay foreign employees, family pension on a death in operational
 # duties: no calculator works out any of them, so a Related tools line under the lede)
 GUIDE_CALC_SKIP.update({

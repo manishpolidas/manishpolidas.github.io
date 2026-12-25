@@ -1,0 +1,102 @@
+{
+ "page": "salary-tds-other-credits-form-122/",
+ "fn": "salary-tds-other-credits-form-122",
+ "today": "2026-12-25",
+ "tol": 0,
+ "cases": [
+  {
+   "name": "Nothing typed: no result yet",
+   "in": {"salary": ""},
+   "expect": {"empty": true}
+  },
+  {
+   "name": "New regime, 20L salary, 1L interest, 30,000 TCS, 1,40,000 TDS so far, 3 months. Salary alone: 20L − 75,000 = 19,25,000; slabs 20,000 + 40,000 + 60,000 + 3.25L × 20% = 65,000 → 1,85,000 + 4% cess = 1,92,400; left 52,400 ÷ 3 = 17,466.67 → 17,467, March 17,466. With Form 122: 20,25,000 → 1,85,000 + 15,000 (to 20L at 20%) + 6,250 (25,000 at 25%) = 2,06,250 + cess 8,250 = 2,14,500; less 30,000 TCS = 1,84,500; left 44,500 ÷ 3 = 14,833.33 → 14,833, March 14,834. Keep 52,400 − 44,500 = 7,900; without the form 7,900 comes back as a refund",
+   "in": {"regime": "new", "salary": 2000000, "ded": 0, "tds": 140000, "months": 3, "other": 100000, "hploss": 0, "credits": 30000, "age": 0},
+   "expect": {
+    "n.tNo": 192400, "n.tAll": 214500, "n.tYes": 184500, "n.dNo": 52400, "n.dYes": 44500,
+    "n.mNo": 17467, "n.lastNo": 17466, "n.mYes": 14833, "n.lastYes": 14834, "n.keep": 7900, "n.balNo": -7900, "n.balYes": 0,
+    "verdict": "~keep ₹7,900 more in your pay, January to March",
+    "sub": "~₹7,900 back as a refund when you file"
+   }
+  },
+  {
+   "name": "New regime, the same salary with a 1,50,000 house property loss and nothing else: the loss can't reduce other income in the new regime, so the TDS is the same either way (1,92,400; 17,467 a month)",
+   "in": {"regime": "new", "salary": 2000000, "ded": 0, "tds": 140000, "months": 3, "other": 0, "hploss": 150000, "credits": 0, "age": 0},
+   "expect": {
+    "n.tNo": 192400, "n.tAll": 192400, "n.keep": 0, "n.mYes": 17467, "n.lossUsed": 0, "n.lossCf": 0,
+    "verdict": "~doesn’t change your TDS",
+    "hint": "~The loss doesn’t count in the new regime"
+   }
+  },
+  {
+   "name": "Old regime, 15L salary, 1,50,000 deductions, 2,50,000 loss (2L counts, 50,000 carries forward), 50,000 other income, 5,000 TDS elsewhere, 90,000 TDS so far, 3 months. Salary alone: 15L − 50,000 − 1,50,000 = 13L; 12,500 + 1,00,000 + 90,000 = 2,02,500 + cess 8,100 = 2,10,600; left 1,20,600 ÷ 3 = 40,200. With Form 122: 15L − 50,000 − 2L + 50,000 − 1,50,000 = 11,50,000; 12,500 + 1,00,000 + 45,000 = 1,57,500 + cess 6,300 = 1,63,800; less 5,000 = 1,58,800; left 68,800 ÷ 3 = 22,933.33 → 22,933, March 22,934. Keep 1,20,600 − 68,800 = 51,800",
+   "in": {"regime": "old", "salary": 1500000, "ded": 150000, "tds": 90000, "months": 3, "other": 50000, "hploss": 250000, "credits": 5000, "age": 0},
+   "expect": {
+    "n.tNo": 210600, "n.tAll": 163800, "n.tYes": 158800, "n.dNo": 120600, "n.dYes": 68800,
+    "n.mNo": 40200, "n.lastNo": 40200, "n.mYes": 22933, "n.lastYes": 22934, "n.keep": 51800, "n.lossUsed": 200000, "n.lossCf": 50000,
+    "n.balNo": -51800, "n.balYes": 0,
+    "hint": "~The other ₹50,000 carries forward for 8 years"
+   }
+  },
+  {
+   "name": "Old regime, loss exactly 2,00,000 (the cap): all of it counts, nothing carries forward; 13L → 11L: 12,500 + 1,00,000 + 30,000 = 1,42,500 + cess 5,700 = 1,48,200",
+   "in": {"regime": "old", "salary": 1500000, "ded": 150000, "tds": 90000, "months": 3, "other": 0, "hploss": 200000, "credits": 0, "age": 0},
+   "expect": {"n.lossUsed": 200000, "n.lossCf": 0, "n.tAll": 148200, "n.dYes": 58200, "n.mYes": 19400}
+  },
+  {
+   "name": "Old regime, loss 2,00,001 (one rupee over the cap): 2,00,000 counts, 1 carries forward; the tax is the same 1,48,200",
+   "in": {"regime": "old", "salary": 1500000, "ded": 150000, "tds": 90000, "months": 3, "other": 0, "hploss": 200001, "credits": 0, "age": 0},
+   "expect": {"n.lossUsed": 200000, "n.lossCf": 1, "n.tAll": 148200}
+  },
+  {
+   "name": "New regime, 2L of other income and no credits: Form 122 raises TDS. 21,25,000 → 1,85,000 + 15,000 + 31,250 = 2,31,250 + cess 9,250 = 2,40,500; left 1,00,500 ÷ 3 = 33,500. Without the form 48,100 is due when you file (2,40,500 − 1,40,000 − 52,400)",
+   "in": {"regime": "new", "salary": 2000000, "ded": 0, "tds": 140000, "months": 3, "other": 200000, "hploss": 0, "credits": 0, "age": 0},
+   "expect": {
+    "n.tAll": 240500, "n.dYes": 100500, "n.mYes": 33500, "n.keep": -48100, "n.balNo": 48100, "n.balYes": 0,
+    "verdict": "~raises your TDS by ₹48,100",
+    "hint": "~Why give it anyway?"
+   }
+  },
+  {
+   "name": "New regime, 10L salary: no tax either way (under the rebate); 20,000 TCS gives nothing to keep from TDS but 20,000 comes back when you file",
+   "in": {"regime": "new", "salary": 1000000, "ded": 0, "tds": 0, "months": 3, "other": 0, "hploss": 0, "credits": 20000, "age": 0},
+   "expect": {"n.tNo": 0, "n.tYes": 0, "n.keep": 0, "n.balYes": -20000, "sub": "~₹20,000 back as a refund when you file"}
+  },
+  {
+   "name": "Credits larger than the tax: TDS needed is not below zero. New regime 20L with 2,00,000 TCS: 1,92,400 − 2,00,000 → 0; TDS so far 1,40,000 all comes back, plus 7,600: refund 1,47,600 with the form",
+   "in": {"regime": "new", "salary": 2000000, "ded": 0, "tds": 140000, "months": 3, "other": 0, "hploss": 0, "credits": 200000, "age": 0},
+   "expect": {"n.tYes": 0, "n.dYes": 0, "n.mYes": 0, "n.keep": 52400, "n.balYes": -147600}
+  },
+  {
+   "name": "Months blank on 25 December 2026: 4 months left (December to March). 52,400 ÷ 4 = 13,100 without; 44,500 ÷ 4 = 11,125 with",
+   "in": {"regime": "new", "salary": 2000000, "ded": 0, "tds": 140000, "months": "", "other": 100000, "hploss": 0, "credits": 30000, "age": 0},
+   "expect": {"n.left": 4, "n.mNo": 13100, "n.mYes": 11125, "verdict": "~December to March"}
+  },
+  {
+   "name": "Months blank on 15 March 2027: 1 month left, the whole balance comes off in March",
+   "today": "2027-03-15",
+   "in": {"regime": "new", "salary": 2000000, "ded": 0, "tds": 140000, "months": "", "other": 100000, "hploss": 0, "credits": 30000, "age": 0},
+   "expect": {"n.left": 1, "n.mNo": 52400, "n.mYes": 44500}
+  },
+  {
+   "name": "0 months left: settled in the return; without the form 7,900 comes back",
+   "in": {"regime": "new", "salary": 2000000, "ded": 0, "tds": 140000, "months": 0, "other": 100000, "hploss": 0, "credits": 30000, "age": 0},
+   "expect": {"n.mNo": 0, "n.mYes": 0, "verdict": "~No months are left", "sub": "~₹7,900 back as a refund"}
+  },
+  {
+   "name": "Nothing to declare: verdict says so",
+   "in": {"regime": "new", "salary": 2000000, "ded": 0, "tds": 140000, "months": 3, "other": 0, "hploss": 0, "credits": 0, "age": 0},
+   "expect": {"n.keep": 0, "verdict": "~Nothing to give on Form 122"}
+  },
+  {
+   "name": "13 months: asks to check the months",
+   "in": {"regime": "new", "salary": 2000000, "tds": 140000, "months": 13, "other": 100000},
+   "expect": {"verdict": "~Check the months left"}
+  },
+  {
+   "name": "A negative figure: asks to check",
+   "in": {"regime": "new", "salary": 2000000, "tds": 140000, "months": 3, "other": -5000},
+   "expect": {"verdict": "~Check your figures"}
+  }
+ ]
+}

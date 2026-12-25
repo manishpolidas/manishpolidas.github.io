@@ -22,5 +22,11 @@
   "old": "80C",
   "context": "80C and savings",
   "reason": "The name of a topic (config.TOPICS) in menus and lists, not a citation; the topic's pages and the 80C break give section 123"
+ },
+ {
+  "page": "languages/",
+  "old": "143(1)",
+  "context": "Intimation 143(1) checker",
+  "reason": "The name of a calculator in the list of translated pages, not a citation; the calculator's own page gives section 270"
  }
 ]

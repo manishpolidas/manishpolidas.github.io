@@ -80,7 +80,7 @@ M = [
         claim="Show spare cash as agricultural income and it's tax-free.",
         truth="Agricultural income has to come from land you own or lease and crops you can show were sold, and the "
               "return asks for land details above ₹5 lakh. Claims that don't match your land are taxed as "
-              "unexplained money, at a flat 30% plus surcharge and cess (60% before tax year 2026-27).",
+              "unexplained money, at a flat 30% plus surcharge and cess.",
         law="Sec 10(1), 68 and 115BBE, 1961 Act",
     ),
     dict(

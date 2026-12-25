@@ -451,7 +451,7 @@ B = [
         ],
         watch=[
             "Dairy, poultry, interest on farm loans and processing beyond making crops fit for market aren't agricultural income.",
-            "Claims that don't match your land are checked, and unexplained money is taxed at a flat 30% plus surcharge and cess (60% before tax year 2026-27).",
+            "Claims that don't match your land are checked, and unexplained money is taxed at a flat 30% plus surcharge and cess.",
         ],
         refs=[
             ("Income-tax Act, 2025: section 2(5) and Schedule II, serial 1", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),

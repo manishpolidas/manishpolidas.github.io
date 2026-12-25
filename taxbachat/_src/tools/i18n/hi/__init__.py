@@ -39,6 +39,13 @@ P_ORDER = ["swp-tax-calculator", "tds-late-interest-fee-calculator", "business-s
            "gratuity-calculator", "ppf-ssy-keep-alive-checker",
            "tds-rest-of-year-calculator", "tax-year-converter"]
 
+# ---- BEGIN hi-expansion calc06
+_CALC06 = ["pre-filing-checklist", "notice-explainer", "refund-estimator", "intimation-143-1-checker",
+           "tax-notice-risk-checker", "late-filing-fee-calculator", "ca-handoff-pack", "old-to-new-form-finder",
+           "updated-return-calculator"]
+SLUGS.extend(_CALC06)
+P_ORDER[0:0] = _CALC06
+# ---- END
 CALC = {s: load(s) for s in SLUGS}
 assert set(P_ORDER) <= set(SLUGS) and not [s for s in SLUGS if s not in P_ORDER and CALC[s].P]
 PAGES = {s: CALC[s].PAGE for s in SLUGS}

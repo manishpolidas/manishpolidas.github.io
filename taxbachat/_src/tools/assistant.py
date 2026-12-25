@@ -1707,6 +1707,19 @@ Q("form-122-other-income-loss", "salary", "Can I tell my employer about my home-
   kw="form 122 12c 12ba employer declare other income house property loss tcs tds credit 392(4) 192(2b) rule 204", s=["itd"])
 # ---- END round-63 salary-tds-form-122
 
+# ---- BEGIN round-63 forfeited-property-advance-tax (earnest money kept when a property deal falls through, section 92(2)(h))
+Q("forfeited-advance", "invest", "I kept the buyer’s advance when a property deal fell through. Is it taxable?",
+  "Yes. An advance received while negotiating to sell a capital asset is income from other sources in the tax year it is "
+  "forfeited, if the sale does not happen: section 92(2)(h) of the Income-tax Act, 2025 (56(2)(ix) of the 1961 Act). It is "
+  "taxed at your slab rates, not as a capital gain, and may need advance tax. Because it has been taxed, it is not taken off "
+  "the property’s cost when you sell later (section 81(b)).",
+  br=["advance-tax"],
+  tl=["forfeited-property-advance-tax", "advance-tax-calculator"],
+  alt=["forfeited advance tax", "earnest money forfeited tax", "token money forfeited taxable", "bayana forfeited tax",
+       "advance received for sale of property forfeited", "56(2)(ix)", "property deal cancelled advance kept tax"],
+  kw="forfeited forfeit advance earnest token bayana money deal cancelled property sale income other sources", s=["itd"])
+# ---- END round-63 forfeited-property-advance-tax
+
 
 def _curly(x):
     if isinstance(x, str):

@@ -119,6 +119,7 @@ E = {
 }
 
 P = [
+    (r"^From (\d{4}-\d{2}-\d{2}) to (\d{4}-\d{2}-\d{2}), counting the last day$", "$1 से $2 तक, आख़िरी दिन मिलाकर"),
     (r"^You receive " + EM + A + EM2 + r"$", "आपको $1$2$3 मिलेंगे"),
     (r"^You owe about " + EM + A + EM2 + r"$", "आप पर लगभग $1$2$3 बकाया है"),
     (r"^Due by " + D + r" \(two working days after your last day, weekends skipped\)\. Total owed " + A + r"; tax on it about " + A + r"\.$",

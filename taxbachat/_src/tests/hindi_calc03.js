@@ -40,6 +40,11 @@ const CASES = {
     "ctc=2400000&invAmt=400000&invYears=25&invRisk=high&invDaughter=1&invDaughterAge=12&invEnpsOk=1&invRPpf=7.5&d80self=5000&parSenior=1",
     "ctc=1800000&invAmt=0"]
 };
+// The menu labels that must not stay English (as in tests/hindi.js).
+const MENU_EN = ["Tax breaks", "Tax calendar", "Ask a question", "Tax myths", "Tax quiz", "Your home", "Home loan",
+  "Tax breaks by state", "Ask TaxBachat"];
+// What the user typed (names, a PAN) is shown as typed, so a result text equal to an input value is not counted as English.
+const typed = (q) => new Set(q.split("&").map((x) => decodeURIComponent(x.split("=")[1] || "").trim()).filter(Boolean));
 // Words that may stay Latin inside Hindi text: terms, forms and abbreviations the site keeps in English.
 const OK = /\b(80[A-Z]{1,6}|TDS|TCS|HRA|PF|NPS|CTC|DA|EPF|PPF|ELSS|LTA|PAN|FD|RD|UPI|AIS|ITR|CSV|PDF|Excel|WhatsApp|Form|TaxBachat|SIP|lakh|crore)\b/g;
 const nums = (s) => (s.match(/[−-]?₹\d(?:[\d,]*\d)?(?:\.\d+)?|\d+(?:\.\d+)?%?/g) || []).sort().join(" ");
@@ -77,7 +82,7 @@ const nums = (s) => (s.match(/[−-]?₹\d(?:[\d,]*\d)?(?:\.\d+)?|\d+(?:\.\d+)?%
       if (res.en.errs.length || res.hi.errs.length) bad.push("script errors: " + res.hi.errs.concat(res.en.errs).join("; "));
       const a = nums(res.en.text.replace(/\d{4}-\d{2}/g, "")), b = nums(res.hi.text.replace(/\d{4}-\d{2}/g, ""));
       if (a !== b) bad.push("figures differ\n  en: " + a.slice(0, 900) + "\n  hi: " + b.slice(0, 900));
-      const left = res.hi.nodes.filter((t) => /[A-Za-z]{4,}/.test(t.replace(OK, "").replace(/\([^)]*\)/g, "")) && !/[ऀ-ॿ]/.test(t));
+      const tq = typed(q), left = res.hi.nodes.filter((t) => !tq.has(t) && /[A-Za-z]{4,}/.test(t.replace(OK, "").replace(/\([^)]*\)/g, "")) && !/[ऀ-ॿ]/.test(t));
       if (left.length) bad.push("English left in the result: " + left.slice(0, 4).join(" | "));
       if (bad.length) { fail++; console.log("FAIL hi/" + slug + "/ ?" + q + "\n  " + bad.join("\n  ")); }
     }

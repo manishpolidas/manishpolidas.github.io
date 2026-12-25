@@ -142,6 +142,7 @@ E.update({
 })
 
 P = [
+    (r"^Gains above " + RS + r" a year taxed at " + RATE + r" when sold$", "साल के $1 से ऊपर के लाभ पर बेचते समय $2 कर"),
     (r"^Blank: ([\d.]+)$", "खाली: $1"),
     (r"^Blank: ([\d.]+), the rate for (" + MON + r") to (" + MON + r") (\d{4})$", "खाली: $1, $2 से $3 $4 की दर"),
     (r"^Worth after (\d+) years, after tax$", "$1 साल बाद मूल्य, कर के बाद"),

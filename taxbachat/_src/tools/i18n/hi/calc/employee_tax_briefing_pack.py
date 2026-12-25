@@ -129,6 +129,8 @@ E = {
 }
 
 P = [
+    # Copy result: the text, then the year and the link (static/tools.js)
+    (r"^Worked on tax year (\d{4}-\d{2})\. (\S+)$", "कर वर्ष $1 के हिसाब से। $2"),
     (r"^(.+): your income tax briefing$", "$1: आपकी आयकर जानकारी पुस्तिका"),
     (r"^Tax year 2026-27 \(1 April 2026 to 31 March 2027, returns filed in 2027\)\. Questions: (.+)\.$",
      "कर वर्ष 2026-27 (1 अप्रैल 2026 से 31 मार्च 2027, रिटर्न 2027 में भरे जाते हैं)। सवाल: $1।"),
@@ -164,7 +166,7 @@ P = [
     (r"^Information, not advice\. This briefing explains the rules for tax year 2026-27 in general terms\. Your tax depends on your own income and the proofs you give, so check with HR, the Income Tax Department or a chartered accountant before you decide\. The examples are illustrations, not a figure for any one person\. Made with the free tools at (\S+)\. No employee data was used\.$",
      "यह जानकारी है, सलाह नहीं। यह पुस्तिका कर वर्ष 2026-27 के नियम आम तौर पर समझाती है। आपका कर आपकी अपनी आय और आपके दिए सबूतों पर "
      "निर्भर है, इसलिए फ़ैसले से पहले HR, आयकर विभाग या चार्टर्ड अकाउंटेंट से जाँच लें। उदाहरण सिर्फ़ उदाहरण हैं, किसी एक व्यक्ति का आँकड़ा "
-     "नहीं। $1 के मुफ़्त टूल से बनाई गई। किसी कर्मचारी का ब्योरा इस्तेमाल नहीं हुआ।"),
+     "नहीं। https://$1 के मुफ़्त टूल से बनाई गई। किसी कर्मचारी का ब्योरा इस्तेमाल नहीं हुआ।"),
     (r"^Your briefing is ready: (.+)$", "आपकी पुस्तिका तैयार है: $1"),
     (r"^Employee tax briefing for (.+), tax year 2026-27\.$", "$1 के लिए कर्मचारी कर पुस्तिका, कर वर्ष 2026-27।"),
 ]

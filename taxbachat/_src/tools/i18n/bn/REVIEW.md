@@ -1,0 +1,70 @@
+# Bengali (bn): native-speaker review checklist
+
+STATUS in `__init__.py` is `"draft"`: the Bengali was written with machine help (translated from the Hindi package,
+with the English keys alongside) and has not been read by a Bengali-speaking reviewer. Set it to `"reviewed"` (with the
+date and reviewer below) only once every box is ticked.
+
+## What to read
+
+- [ ] `__init__.py`: CHROME (the words around each calculator page) and `add_season()` (the filing-season strip).
+- [ ] `ui.py` (E): labels, buttons, hints and the result sentences of the first six calculators, the site menu and footer.
+- [ ] `runtime.py` (P): the templates (the Bengali side) of each pattern. `$1`, `$2`.. are numbers, dates or words the
+      calculator fills in; check the sentence reads well with each in place (try one of the example inputs).
+      Bengali attaches case endings to a filled-in amount with a hyphen ("₹50,000-এর", "$1-এ"); check these read
+      naturally, and that "-এর"/"-র" and "-এ"/"-তে" fit what is filled in.
+- [ ] `words.py` (W): "new"/"old", months, states and other fragments that are put inside sentences.
+- [ ] `calc/<slug>.py`, one per page: PAGE (title, desc, h1, lede, small, secs) and the page's own E, W, P.
+      Some PAGE texts are split into pieces around a figure (f-strings); read them as built, on the page.
+- [ ] Each built page at `bn/<slug>/`, read in a browser with the example inputs and a few of your own; a sentence
+      left in English is a missing entry (tests/lang_bn.js lists the ones it finds).
+
+## Terms chosen (check each; change everywhere at once if a better everyday word exists)
+
+| English | Bengali used | Note |
+|---|---|---|
+| tax / income tax | কর / আয়কর | |
+| new regime / old regime | নতুন ব্যবস্থা / পুরনো ব্যবস্থা | newspapers also write "নতুন কর কাঠামো"; spelling পুরনো (not পুরোনো) used throughout |
+| deduction | ছাড় | also used for "exemption" of HRA ("HRA-র ছাড়"); the tax-free part is "করমুক্ত অংশ" |
+| standard deduction | স্ট্যান্ডার্ড ডিডাকশন | loanword kept, as Bengali tax news writes it |
+| rebate / surcharge / cess | রিবেট / সারচার্জ / সেস | loanwords, often with the English in brackets |
+| advance tax / self-assessment tax | অগ্রিম কর / সেলফ-অ্যাসেসমেন্ট কর | |
+| professional tax | বৃত্তিকর (professional tax) | the West Bengal name; check for other states' readers |
+| capital gains, short-/long-term | মূলধনী লাভ, স্বল্পমেয়াদি / দীর্ঘমেয়াদি | |
+| loss | লোকসান | |
+| interest / rent / salary / basic pay | সুদ / ভাড়া / বেতন / মূল বেতন | |
+| dearness allowance | মহার্ঘ ভাতা (DA) | |
+| employer | নিয়োগকর্তা | |
+| resident / non-resident | বাসিন্দা / অনাবাসী | |
+| home loan / principal | গৃহঋণ / আসল | |
+| section / Act / rule | ধারা / আইন / নিয়ম | |
+| tax year / financial year / assessment year | কর বছর / আর্থিক বছর / মূল্যায়ন বছর | "নির্ধারণ বর্ষ" is also seen |
+| due date / instalment | শেষ তারিখ (নির্ধারিত তারিখ) / কিস্তি | |
+| senior citizen | প্রবীণ নাগরিক | |
+| payslip | বেতনের স্লিপ (payslip) | |
+| labour codes | শ্রম বিধি (labour codes) | |
+| presumptive tax | আনুমানিক কর (presumptive tax) | |
+| withdrawal (SWP) | তোলা | |
+| file (a return) / save | জমা দেওয়া / সেভ করা | |
+
+Loanwords kept in Bengali script on purpose: ক্যালকুলেটর, রিটার্ন, রিফান্ড, ডিভিডেন্ড, টার্নওভার, অডিট, ফান্ড,
+ইক্যুইটি, স্ল্যাব, প্রিমিয়াম, পেনশন, গ্র্যাচুইটি, পেরোল, স্টেটমেন্ট, লিংক, প্রোফাইল, শেয়ার, ব্রোকারেজ, ইনডেক্সেশন.
+
+## What to check
+
+- [ ] Meaning: the Bengali says what the English says, no more and no less. Hedged English ("usually", "may") stays hedged.
+- [ ] Register: plain, everyday (চলিত) Bengali a salaried reader understands, not সাধু ভাষা; polite "আপনি" forms
+      (লিখুন, দিন, দেখুন). The English term in brackets where readers know the English better.
+- [ ] Legal names stay exact: section numbers (80C, 80CCD(1B), 234C, ধারা 393), form names (ITR-2, Form 16, Form 26AS),
+      Act names and years are as in English.
+- [ ] Numbers: Latin digits with Indian grouping (₹12,00,000; ₹1.5 লাখ). Never Bengali digits (০-৯).
+- [ ] Dates: "31 জুলাই 2027" (day, Bengali month name, year), as `bn_date()` writes them.
+- [ ] Quoted English legal text ("every month or part of a month") stays in English inside the Bengali sentence.
+- [ ] Every page still says it is information, not advice, and that the English page prevails if the two differ.
+- [ ] Spelling is consistent across files (e.g. পুরনো, সেভ, ক্যালেন্ডার, ব্রাউজার).
+- [ ] A few English UI strings come from shared code with no table entry yet; see the agent report (e.g. rbar.js
+      "See result" is covered by an E entry in ui.py).
+
+## After review
+
+- [ ] Fixes made in the files above; `python3 build.py` and `node tests/lang_bn.js` pass.
+- [ ] STATUS = "reviewed"; reviewer and date: ____________________

@@ -1,0 +1,10 @@
+1| Miteilonda atoppa kyaalkuletar
+2| Miteilon lamai asi masing hanthana iba lamaini. Hisaab adu inglish lamaida touba manabani, aduga animakta khennaba leirabadi inglish lamaigi wa adu loubiyu.
+3| Kyaalkuletar asigidamak JavaScript mathou taai.
+4| Hourakphamsing amasung yengsinba
+5| Lamai asigi ret amasung ngamkheising <b>{date}</b>~da hourakpham asising~ga chaanaba yengsinkhi (hourakphamsinggi ming inglishta lei):
+6| Chaartard akaauntent amatana masi yengsindri.
+7| @"31 July 2027" -> "31 ꯖꯨꯂꯥꯏ 2027".
+8| Teks chahi 2026-27 loire. Kyaalkuletar asising 2026-27~gi niyamsingda chatli — masising sijinnaduna nahaakki 2026-27~gi ritarn phaail toubiyu 
+9| (akonba tarik {mni_date(nobiz)}; bijines nattraga propheshangi inkam leiraga odit mathou taadrabadi {mni_date(biz)}). 
+10| 2027-28~gi ret~sing houjik phaoba haapchindri.

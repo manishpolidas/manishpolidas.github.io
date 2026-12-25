@@ -1,0 +1,141 @@
+1| laakh
+2| SWP teks kyaalkuletar
+3| SWP teks kyaalkuletar: phanddagi thaa khudingda louthokpada teks | {C.SITE_NAME}
+4| Myuchual phanddagi thaa khudingda louthokpa (SWP)~da genda khak teks kakli. Chahi khudingmakki gen, teks amasung khutta lemliba sel yengbiyu, FD~ga changdamnaduna.
+5| =
+6| SWP~gi louthokpa khudingmakki gen, sort-tarm nattraga long-tarm, teks amasung chahi khudingda khutta lemliba sel, FD~ga changdamnaduna.
+7| SWP teks kyaalkuletar
+8| Sistemetik widraal plaan (SWP)~da louthokpa sel pumnamakta natte, madugi manungdagi genda khak teks kakli. Inbhest toukhraba sel, thaa khudingmakki louthokpa amasung khanba ritarn ama haapchinbiyu, aduga plaan loidriphaoba nattraga sel loidriphaoba chahi khudingmakki gen, teks amasung khutta lakpa sel yengbiyu.
+9| =
+10| =
+11| Ritarn adu nahaakna khanbani. Tasengba phandki NAV numit khudingmakta hongli, maram aduna louthokpa khudingmakki gen amasung teks tongaan oigani. {Y}~gi matungki chahising 
+12| {Y}~gi retta hisaab touri, aduga nahaakki atoppa inkam chahi khudingmakta manaba haina louri. Eksit lod amasung STT yaode. 
+13| SWP~da teks karamna kakpage
+14| Louthokpa khudingmak yonba (redemption) amani: nahaakta sel pinaba phandna numit adugi NAV~da mathou taaba yunitsing yonli. Yunit × NAV 
+15| = nahaakna phangba sel.
+16| Khwaaidagi ariba yunitsing ahanbada yonli, haibadi ahanba leikhiba adu ahanba yonli («Income-tax Act, 2025»~gi seksan 67(7)(c)). SIP~da 
+17| instolment khudingmak tongaanba lot amani.
+18| Louthokpa khudingmakta yonkhiba yunitsinggi leiba mamal adu nahaak masaagi sel hallakpani; madugi teks leite. Lemliba saruk khak kyaapital gen 
+19| («capital gain») oire.
+20| Ikwiti-oriyented phand: thaa 12~dagi henna thamba yunitsing long-tarm. Atoppa haaibrid phand: thaa 24~dagi henna. 1 epril 2023~dagi 
+21| leikhiba det phand yunitsing: kayaa matam thamlabasu sort-tarm (seksan 76).
+22| Chahigi gen pumnamak punsinduna nahaakki atoppa inkamgi mathakta teks kakli: ikwiti phandta sort-tarm gen {_ST}, long-tarm gen chahi amada 
+23| {_EX}~dagi henbada {_LT}; atoppa haaibrid phandta nahaakki slaab ret nattraga {_LT}; det phandta nahaakki slaab ret.
+24| SWP~da teks karigi hanthaba yaabage
+25| Ahanbagi louthokpasingda kayaa nahaak masaagi sel oiri: yunitsing khara khak henglabadi louthokpa khudingmakki achouba saruk adu yonkhiba yunitsinggi 
+26| leiba mamal oire, madugi teks leite.
+27| {_EX}~gi ngamkhei chahi apumbagini: ikwiti phand amasung list toukhraba seyargi long-tarm gen, punna, chahi amada {_EX} phaoba teks leite. 
+28| Louthokpa 12~da yenkhatpa apikpa SWP ama masigi manungda leiba yaai.
+29| FD~gi intarest pumnamak chahi khudingmakta nahaakki slaab retta teks kakli, nahaakna louthoklabasu louthokpasu. SWP~da louthokpa selgi genda khak teks kakli.
+30| Ikwiti phandki ahanba thaa 12 mamal yaamli: thaa 12 nattraga hanthana thamba yunitsinggi genda {_ST} teks. Inbhest toukhibadagi thaa 12~gi matungda SWP hourakpana 
+31| masi kanli.
+32| Masida kari yaodabage
+33| Tasengba NAV numit khudingmakta hongli; masida ritarn adu nahaakna khanbani aduga chahi khudingmakta manaba.
+34| {Y}~gi matungki teks niyamsing houjik khangdri; matungki chahising {Y}~gi slaab amasung retta hisaab touri.
+35| Eksit lod, STT amasung staamp dyuti, amasung mamangki chahisingdagi puraklaba mangba.
+36| 1 phebruwari 2018~gi mamangda leikhiba yunitsing (31 janawari 2018~gi mamalgi niyam), amasung 1 epril 2023~gi mamangda leikhiba, long-tarm thamkhiba 
+37| det yunitsing: masisinggidamak inglish lamaigi myuchual phand teks kyaalkuletar yengbiyu.
+38| TDS: resident~gi yonbada phand haausna teks kakte; non-resident~gi yonbada sorstaada teks kakli.
+39|  FD: intarest nahaakna haapchinba retta thaa khudingda haapchilli aduga chahi khudingmakta nahaakki slaab retta teks kakli; TDS yaode.
+40| Nahaakki inbhestment
+41| Nahaakna inbhest toukhiba sel
+42| Nahaakna haapchinkhiba apunba sel, rupiyada
+43| Karamna haapchinkhibage
+44| Amuk amada pumnamak
+45| Thaa khudingmakki SIP
+46| SIP~na sel adu thaa khudingmakki manaba instolmentta yenkhatli
+47| Inbhest toukhiba tarik
+48| SIP~gidamak, ahanba instolmentki tarik
+49| SIP~gi instolmentsing
+50| SIP~gidamak khak: thaa kayaa chatkhibage (1~dagi 120 phaoba)
+51| Phandki makhal
+52| Phandki phaektsit yengbiyu: aainna phandki mingna natte, madugi manungda leiba potsingna leppi
+53| Ikwiti-oriyented phand: Indiyaagi seyarda 65% nattraga henna (ikwiti, indeks, egresibh haaibrid)
+54| Det phand: det amasung mani maarketta 65%~dagi henna («specified mutual fund»)
+55| Atoppa haaibrid: Indiyaagi seyarda 65%~dagi hanthana amasung detta 65%~dagi henna natte
+56| Louthokpasing
+57| Ahanba louthokpagi tarik
+58| Madugi matungda thaa khudingmakki numit adumakta louthokli. Ahaangba thamlabadi: matung inna lakkadaba thaagi 1 tarik.
+59| Thaa khudingmakki louthokpa
+60| Thaa khudingda louthokpa ₹
+61| Chahi kayaa phaoba
+62| 40 phaoba
+63| Khanba chahi amagi ritarn, %
+64| Masi khanba khakni, phongdokpa natte: phandki mamal henba hanthaba oi. 0 yaai; 50~dagi henbadi 50 oina louri.
+65| Phiksd dipojit (FD)~ga changdamnabiyu
+66| FD~gi intarest ret, chahi amada %
+67| Ahanba louthokpagi tarikta phandki mamal FD~da thamlaga, thaa khudingmakki louthokpa manaba~ga
+68| Nahaakki SWP, chahi khudingmak
+69| Amuk amagi yonba (redemption)~gi teks
+70| Teksgi matungda FD, det phand nattraga aarbitraj phand
+71| Genda edbhaans teks
+72| Inbhest toukhiba sel haapchinbiyu.
+73| Inbhest toukhiba tarik haapchinbiyu (SIP~gidamak, ahanba instolmentki).
+74| Thaa khudingmakki louthokpa haapchinbiyu.
+75| Chahi kayaa phaoba louthokkani haapchinbiyu.
+76| Thaa khudingmakki SIP instolment kayaa pikhibage haapchinbiyu.
+77| 1 phebruwari 2018~gi mamangki leibasing masida yaode: madusingda 31 janawari 2018~gi mamalgi niyam chatli. Yunit adusinggidamak myuchual phand teks kyaalkuletar sijinnabiyu.
+78| =
+79| Ahanba louthokpa adu inbhest toukhiba tarikki matungda oigadabani.
+80| Ahanba louthokpa adu ngasigi kyaapital gen ret hourakkhiba 23 julaai 2024~gi mamangda lei. Kyaalkuletar asi tarik adudagi louthokpagidamakni.
+81| Louthokpa asisingda <em>teks leite</em>
+82| Louthokpa asisingda teks leite
+83| Phanddagi SWP: teks
+84| Louthokpa
+85| Akonbada lemliba
+86| Intarestki teks
+87| Louthokpa matam kayaa
+88| Apunba louthokpa
+89| Madudagi nahaakki sel hallakpa
+90| Madudagi gen
+91| Sort-tarm gen, chahi pumnamak
+92| Long-tarm gen, chahi pumnamak
+93| Teks, chahi pumnamak
+94| Teksgi matungda khutta
+95| Akonbada phandta lemliba
+96| Louthokpa
+97| Nahaakki sel hallakpa
+98| Sort-tarm gen
+99| Long-tarm gen
+100| FD: intarestki teks
+101| NAV~gi chatpa
+102| Leikhiba yunitsing
+103| Ahanba louthokpagi tarikta mamal
+104| Louthokpasing
+105| Kakthokpa: nahaakki sel hallakpa
+106| Yonkhiba yunitsinggi leiba mamal
+107| Gensing
+108| Nahaakki atoppa inkamgi mathakta gen asisingda henba teks, ses yaona
+109| 0% ritarnda gen leite: louthokpa khudingmak nahaak masaagi sel hallakpani, maram aduna teks leite.
+110| <b>1 epril 2023~dagi leikhiba det phand yunitsingda</b> kayaa matam thamlabasu nahaakki slaab retta teks kakli («Income-tax Act, 2025»~gi seksan 76).
+111| TaxBachat~dagi: $1
+112| Nahaakki louthokpagi teks: $1$2$3
+113| Nahaakna louthokpa $2~da apunba $1 louthokli; madudagi $3 nahaak masaagi sel hallakpani amasung $4 genni.
+114| Teks adu nahaakna louthokpa selgi $1 oire.
+115| $1~gi louthokpa~ga loina sel loire.
+116| $1~gi akonba louthokpagi matungda phandta $2 khara lemli.
+117| $1 (thaa 1)
+118| $1 (thaa $2)
+119| $1~da FD: teks
+120| $1 (sel loire)
+121| <b>Louthokpa $1~da thaa 12 nattraga hanthana thamba yunitsing yonli</b>, madusingda $2 teks kakli. Thaa 12~dagi henna thamba yunitsing long-tarm oire.
+122| <b>Louthokpa $1~da thaa 24 nattraga hanthana thamba yunitsing yonli</b>, madusingda nahaakki slaab retta teks kakli. Henna matam thamlabadi genda $2 teks.
+123| Ikwiti phand amasung list toukhraba seyargi long-tarm gen, punna, chahi amada $1 phaoba teks leite. Chahi adumakta yonkhiba seyar nattraga atoppa phandki gensingnasu ngamkhei asimakta sijinnari.
+124| <b>Masida FD~gi teks hanthari.</b> FD~gi intarest slaab retta teks kakli, mapham aduda besik eksemsan amasung ribet (seksan 156, mamangda 87A)~na madu mangnahanba yaai; 
+125| anouba rejimda ribet slaab retki teks khakta chatli (seksan 156(3)), maram aduna $1 amasung $2~gi genki teksta chatte.
+126| Louthokpa chahi $1 phaoba hisaab toure, kyaalkuletar asina hisaab touba khwaaidagi henba.
+127| Chahi amada $1%~dagi henba ritarn tasengba natte; $2% lou'i.
+128| Instolment $1 phaobagi SIP louri; $2 lou'i.
+129| Ahanba louthokpagi tarik pide: $1 lou'i.
+130| Ahanba louthokpa SIP~gi akonba instolment ($1)~gi matungda oigadabani.
+131| $2~da yunit amada $1~dagi hourakli aduga numit khudingmakki hisaabta chahi amada $3 henli
+132| Pumnamak $1~da
+133| $2~gi instolment $1, $3~dagi thaa khudingda ama
+134| Louthokpa $1, khudingmak $2 phaoba, khwaaidagi ariba yunitsing ahanbada yonkhi
+135| Sort-tarm $1, long-tarm $2
+136| $1~gi teks
+137| $1~gi slaab amasung retta. Nahaakki atoppa inkamgi mathakta gen asisingda henba teks, ses yaona
+138| Ritarn adu nahaakna khanbani: tasengba phandki NAV numit khudingmakta hongli, maram aduna gen amasung teks tongaan oigani. $1~gi matungki chahising $2~gi slaab amasung retta hisaab touri, 
+139| aduga nahaakki atoppa inkam chahi khudingmakta manaba haina louri.$3
+140| Eigi SWP: $1 louthokle, teks chahi 1~da teks $2.
+141| Eigi SWP: $1 louthokle, teks chahi $3~da teks $2.

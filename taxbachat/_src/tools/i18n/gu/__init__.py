@@ -1,0 +1,88 @@
+"""Gujarati (gu): twenty calculator pages at gu/<slug>/, and the table static/i18n.js applies in the browser
+(assets/i18n/gu.js). Built the same way as Hindi (tools/i18n/hi/): words.py (W, fragments), ui.py (E, whole texts
+shared by the pages), runtime.py (P, patterns shared by the pages), calc/<slug>.py (each page's PAGE and its own E, W,
+P), CHROME (the words around a calculator page, which tools/i18n/site.py builds), REVIEW.md (the checklist for a
+Gujarati-speaking reviewer). The English keys and regexes are the same as Hindi's; only the values differ.
+
+The table is merged by tools/i18n/engine.py: E = ui.E then each page's E in SLUGS order; W = words.W then each page's
+W in SLUGS order; P = each page's P in P_ORDER, then runtime.P (a page's patterns before the shared catch-alls)."""
+from tools import i18n
+from tools.i18n import engine
+from tools.i18n.gu import runtime, ui, words
+from tools.i18n.gu.calc import load
+from tools.i18n.gu.words import MONTHS_GU
+from tools.i18n.rx import MONTHS
+
+ENABLED = True
+STATUS = "draft"  # "draft": machine-assisted, not yet read by a Gujarati-speaking reviewer (REVIEW.md); then "reviewed"
+SCOPE = "calculators"  # the Gujarati pages are these calculators only; guides and the rest of the site stay in English
+
+LANG = i18n.get("gu")
+LANG_NAME = LANG["native"]
+
+# The same calculators, in the same order, as Hindi (tools/i18n/hi/__init__.py).
+SLUGS = ["old-vs-new", "income-tax-calculator", "hra-calculator", "in-hand-salary-calculator", "march-tax-saver",
+         "advance-tax-calculator",
+         "tds-rest-of-year-calculator", "tax-year-converter",
+         "gratuity-calculator", "ppf-ssy-keep-alive-checker",
+         "presumptive-tax-calculator", "senior-citizen-tax-calculator", "home-loan-tax-calculator",
+         "share-capital-gains-calculator", "crypto-tax-calculator", "rental-income-tax-calculator",
+         "swp-tax-calculator", "tds-late-interest-fee-calculator", "business-structure-tax-comparison"]
+# The order the pages' own P lists go in (as Hindi): the pages added later first.
+P_ORDER = ["swp-tax-calculator", "tds-late-interest-fee-calculator", "business-structure-tax-comparison",
+           "share-capital-gains-calculator", "crypto-tax-calculator", "rental-income-tax-calculator",
+           "presumptive-tax-calculator", "senior-citizen-tax-calculator", "home-loan-tax-calculator",
+           "gratuity-calculator", "ppf-ssy-keep-alive-checker",
+           "tds-rest-of-year-calculator", "tax-year-converter"]
+SLUGS.append("property-purchase-tds-calculator")   # as Hindi (hi-expansion calc21)
+P_ORDER.insert(0, "property-purchase-tds-calculator")
+
+CALC = {s: load(s) for s in SLUGS}
+assert set(P_ORDER) <= set(SLUGS) and not [s for s in SLUGS if s not in P_ORDER and CALC[s].P]
+PAGES = {s: CALC[s].PAGE for s in SLUGS}
+SHORT, EMPTY = ui.SHORT, ui.EMPTY
+# The words tools/i18n/site.py puts around a calculator page (sources_p takes {date}, the date the page was checked).
+CHROME = dict(
+    more="ગુજરાતીમાં બીજા કેલ્ક્યુલેટર",
+    tail="આ ગુજરાતી પેજ સરળ રૂપ છે. ગણતરી એ જ છે જે અંગ્રેજી પેજ પર થાય છે, અને બંનેમાં ફરક હોય તો અંગ્રેજી પેજની વાત માનો.",
+    noscript="આ કેલ્ક્યુલેટર માટે JavaScript જોઈએ.",
+    sources="સ્રોત અને ચકાસણી",
+    sources_p="આ પેજના દર અને મર્યાદાઓ <b>{date}</b>ના રોજ આ સ્રોતો સાથે મેળવ્યાં હતાં (સ્રોતોનાં નામ અંગ્રેજીમાં છે):",
+    no_ca="કોઈ ચાર્ટર્ડ એકાઉન્ટન્ટે આની સમીક્ષા કરી નથી.",
+)
+
+TABLE = engine.Table(e_parts=[ui.E] + [CALC[s].E for s in SLUGS],
+                     w_parts=[words.W] + [CALC[s].W for s in SLUGS],
+                     p_parts=[CALC[s].P for s in P_ORDER] + [runtime.P])
+# "Copy result" and the WhatsApp message carry the verdict with its tags stripped (static/tools.js T.strip), so each
+# entry with <em> also gets a version without it, next to the original (before the catch-alls).
+def _untag(s):
+    return s.replace("<em>", "").replace("</em>", "")
+
+
+for _k, _v in list(TABLE.E.items()):
+    if "<em>" in _k and _untag(_k) not in TABLE.E:
+        TABLE.E[_untag(_k)] = _untag(_v)
+_P = []
+for _rx, _t in TABLE.P:
+    _P.append((_rx, _t))
+    if "<em>" in _rx and "</em>" in _rx and "(<em>|)" not in _rx:
+        _P.append((_untag(_rx), _untag(_t)))
+TABLE.P[:] = _P
+TABLE.clear()
+E, W, P = TABLE.E, TABLE.W, TABLE.P
+tr, tr_html, table_json = TABLE.tr, TABLE.tr_html, TABLE.table_json
+
+
+def gu_date(d):
+    """"31 July 2027" -> "31 જુલાઈ 2027"."""
+    for en, gu in zip(MONTHS, MONTHS_GU):
+        d = d.replace(en, gu)
+    return d
+
+
+def add_season(en, nobiz, biz):
+    """The filing-season strip (build.py season_strip()): its English text, with the two due dates, gets a Gujarati entry."""
+    TABLE.add(en, f"ટેક્સ વર્ષ 2026-27 પૂરું થઈ ગયું છે. આ કેલ્ક્યુલેટર 2026-27ના નિયમો પર ચાલે છે — તેનાથી તમારું 2026-27નું રિટર્ન "
+                  f"ભરો (છેલ્લી તારીખ {gu_date(nobiz)}; ધંધા કે વ્યવસાયની આવક હોય અને ઑડિટ (audit) જરૂરી ન હોય તો {gu_date(biz)}). "
+                  f"2027-28ના દર હજી ઉમેર્યા નથી.")

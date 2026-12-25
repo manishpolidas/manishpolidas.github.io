@@ -54,10 +54,17 @@ def fit_desc(desc):
     d = " ".join(desc.split())
     if len(d) > DESC_MAX:
         out = ""
-        for s in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9₹“‘\"(])", d):
+        for s in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9₹“‘\"(])|(?<=[।॥۔])\s+", d):
             if len((out + " " + s).strip()) > DESC_MAX:
                 break
             out = (out + " " + s).strip()
+        if len(out) < DESC_MIN and re.search(r"[\u0900-\u0DFF\u0600-\u06FF\uABC0-\uABFF\u1C50-\u1C7F]", d):
+            # translated page whose first sentence is too long: end at the last clause that fits, with a full stop
+            end = "।" if "।" in d else "۔" if "۔" in d else "."
+            cut = d[:DESC_MAX - 1]
+            i = max(cut.rfind(", "), cut.rfind("; "), cut.rfind("، "))
+            if i >= DESC_MIN:
+                out = cut[:i].rstrip(" ,;،") + end
         d = out if len(out) >= DESC_MIN else word_cut(d, DESC_MAX - 1).rstrip(".,") + "…"
     for p in _PADS:
         if len(d) >= DESC_MIN:

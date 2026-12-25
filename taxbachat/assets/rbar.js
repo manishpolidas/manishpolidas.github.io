@@ -13,7 +13,7 @@
   if (!calc || !("IntersectionObserver" in window) || !window.matchMedia) return;
   var out = calc.querySelector(".out"), v = out && out.querySelector(".verdict");
   if (!v) return;
-  var root = D.documentElement, hi = root.lang === "hi";
+  var root = D.documentElement, TB = window.TB || { t: function (x) { return x; } };
   var norm = function (s) { return String(s || "").replace(/\s+/g, " ").trim(); };
   var empty = norm(v.textContent);
   var narrow = window.matchMedia("(max-width: 600px)");
@@ -22,11 +22,11 @@
 
   var bar = D.createElement("div");
   bar.className = "rbar"; bar.id = "rbar";
-  bar.setAttribute("aria-label", hi ? "नतीजा" : "Result");
+  bar.setAttribute("aria-label", TB.t("Result"));   // a translated page: assets/i18n.js translates both on its first walk
   bar.setAttribute("role", "region");
   var txt = D.createElement("p"); txt.className = "rbar-t";
   var a = D.createElement("a"); a.className = "rbar-a"; a.href = "#" + out.id;
-  a.textContent = hi ? "नतीजा देखें" : "See result";
+  a.textContent = TB.t("See result");
   bar.appendChild(txt); bar.appendChild(a);
   D.body.appendChild(bar);
 

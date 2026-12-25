@@ -69,3 +69,5 @@ below) only once every box is ticked.
       income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = ڪمشنر (اپيل); Appellate Tribunal =
       اپيليٽ ٽربيونل; rectification = درستگي (rectification) جو حڪم; waiver application (section 440) = معافي جي درخواست (دفعو 440). Check that the legal names
       read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.
+<!-- round-64 tax-time-limits-checker -->
+- [ ] `calc/tax_time_limits_checker.py` (sd/tax-time-limits-checker/: is a notice in time, sections 270(4), 270(9), 282 and 287(8)): PAGE, E and P. Terms chosen: Scrutiny notice (section 270(8)) = جانچ (scrutiny) جو نوٽيس (دفعو 270(8)); Notice to show cause (section 281) = سبب ٻڌايو نوٽيس (دفعو 281); Notice about escaped income (section 280) = ڇٽل آمدني جو نوٽيس (دفعو 280); Rectification = درستگي (rectification). Machine-drafted: check that the time-limit sentences (nine months, three months, four years and three months, six years at ₹50 lakh) read naturally and that section numbers are as in English. Also adds the "What next" label "Is the notice in time?" to calc/appeal_deadline_and_fee_calculator.py.

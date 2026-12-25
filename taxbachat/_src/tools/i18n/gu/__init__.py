@@ -42,6 +42,10 @@ P_ORDER.insert(0, "business-limits-meter")
 SLUGS.append("appeal-deadline-and-fee-calculator")
 P_ORDER.insert(0, "appeal-deadline-and-fee-calculator")
 # ---- END round-64 appeal-deadline-and-fee-calculator
+# ---- BEGIN round-64 tax-time-limits-checker
+SLUGS.append("tax-time-limits-checker")
+P_ORDER.insert(0, "tax-time-limits-checker")
+# ---- END round-64 tax-time-limits-checker
 SLUGS.append("property-purchase-tds-calculator")   # as Hindi (hi-expansion calc21)
 P_ORDER.insert(0, "property-purchase-tds-calculator")
 

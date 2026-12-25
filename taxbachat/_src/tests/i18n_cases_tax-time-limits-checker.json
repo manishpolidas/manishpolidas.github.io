@@ -1,0 +1,28 @@
+{
+ "_about": "Input sets for the translated tax-time-limits-checker pages (round 64), shared by every language: slug -> query strings. Read by tests/i18n_lib.js cases().",
+ "tax-time-limits-checker": [
+  "@example",
+  "",
+  "ty=old",
+  "ty=2026&fd=2027-02-30",
+  "ty=2026&fd=2027-03-31",
+  "ty=2026&nt=none",
+  "ty=2026&fd=2027-07-31",
+  "ty=2026&fd=2027-07-31&nt=intim&nd=2028-12-31",
+  "ty=2026&fd=2027-07-31&nt=intim&nd=2029-01-05",
+  "ty=2026&nt=intim&nd=2028-06-01",
+  "ty=2026&fd=2027-07-31&nt=intim&nd=2027-07-01",
+  "ty=2026&fd=2027-07-31&nt=scr&nd=2028-06-30",
+  "ty=2026&fd=2027-07-31&nt=scr&nd=2028-07-01",
+  "ty=2026&nt=scn&nd=2028-03-31",
+  "ty=2026&nt=scn&nd=2031-04-01",
+  "ty=2026&nt=scn&nd=2031-04-01&ei=5000000",
+  "ty=2026&nt=scn&nd=2031-04-01&ei=4999999",
+  "ty=2026&nt=reo&nd=2031-07-01&ei=1000000",
+  "ty=2026&nt=reo",
+  "ty=2026&nt=rect&nd=2030-05-01&od=2027-11-15",
+  "ty=2026&nt=rect&nd=2030-05-01",
+  "ty=2026&nt=rect&nd=2027-05-01&od=2027-11-15",
+  "ty=2030&fd=2031-09-15"
+ ]
+}

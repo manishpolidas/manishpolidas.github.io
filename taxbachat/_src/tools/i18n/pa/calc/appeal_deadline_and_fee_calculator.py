@@ -217,3 +217,6 @@ P = [
     ('^(Appeal to|Form|Time limit|Days left once the rejection reaches you|Last date|Days left|Days late|Waiver application days left out \\(section 358\\(4\\)\\)|Last date to apply for a waiver \\(section 440\\(2\\)\\)|Appeal fee|Pay before filing \\(section 358\\(6\\)\\)|Rectification open until \\(section 287\\(8\\)\\)): (.+)$',
      '$1: $2'),
 ]
+# ---- BEGIN round-64 tax-time-limits-checker (the "What next" label to the tax time limits checker)
+E.update({"Is the notice in time?": 'ਕੀ ਨੋਟਿਸ ਸਮੇਂ ਸਿਰ ਆਇਆ?'})
+# ---- END round-64 tax-time-limits-checker

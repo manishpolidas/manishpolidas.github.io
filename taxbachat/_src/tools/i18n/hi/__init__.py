@@ -50,6 +50,14 @@ P_ORDER[0:0] = _C01
 SLUGS.extend(['two-employers-tax-calculator', 'employee-tax-briefing-pack', 'leave-encashment-calculator', 'full-and-final-settlement-calculator', 'salary-arrears-relief-calculator', 'rent-receipt-generator', 'pro-family-multi-year-plan', 'pro-other-income-plan', 'pro-investment-plan'])
 P_ORDER[0:0] = ['two-employers-tax-calculator', 'employee-tax-briefing-pack', 'leave-encashment-calculator', 'full-and-final-settlement-calculator', 'salary-arrears-relief-calculator', 'rent-receipt-generator', 'pro-family-multi-year-plan', 'pro-other-income-plan', 'pro-investment-plan']
 # ---- END hi-expansion calc03
+# ---- BEGIN hi-expansion calc02
+_CALC02 = ["salary-hike-calculator", "compare-job-offers", "first-job-tax-calculator", "relocation-allowance-calculator",
+           "it-employee-tax-planner", "payroll-investment-declaration", "pro-monthly-tax-plan", "employer-perks-tax-checker",
+           "bulk-tax-calculator"]
+SLUGS.extend(_CALC02)
+for _s in reversed(_CALC02):
+    P_ORDER.insert(0, _s)
+# ---- END
 
 # ---- BEGIN hi-expansion calc21
 SLUGS.extend(["property-purchase-tds-calculator"])

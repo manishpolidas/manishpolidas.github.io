@@ -1820,6 +1820,23 @@ Q("tax-after-death", "filing", "Someone in my family died this year. Who files t
   kw="deceased death died legal heir representative assessee estate executor final return 302 159 312 168", s=["efile"], ck="2026-12-25")
 # ---- END round-63 tax-after-a-death
 
+# ---- BEGIN round-63 books-of-account-checker (section 62, old 44AA; rule 46, old 6F: which books, and for how long)
+Q("books-which-how-long", "biz", "Which books of account must I keep, and for how long?",
+  "Doctors, lawyers, engineers, architects, accountants, technical consultants, interior decorators, film artists and "
+  "authorised representatives with gross receipts over ₹1.5 lakh in any of the last three years keep the books in rule 46: a "
+  "cash book, a ledger, a journal if they use the mercantile system, copies of bills they issue and bills they receive for ₹250 "
+  "or more, and signed vouchers for smaller spending; doctors also a daily case register (Form 25) and a drugs inventory. "
+  "A business keeps whatever lets its income be worked out. Keep them for seven tax years from the end of the year (rule 46(9), "
+  "old rule 6F): 2026-27's books until 31 March 2034, and longer if a year is reopened. Not keeping them can cost ₹25,000 "
+  "(section 441).",
+  br=["when-you-need-books-of-account", "presumptive-tax-for-professionals"],
+  tl=["books-of-account-checker", "tax-audit-checker"],
+  alt=["how long to keep books of account", "books of account retention period", "rule 6f books", "rule 46 books of account",
+       "which books doctor must maintain", "form 25 case register", "do freelancers need books of account",
+       "books of account checker", "how many years keep tax records business"],
+  kw="books account rule 46 6f retention seven years cash book ledger journal form 25 doctor freelancer keep records", s=["itd"])
+# ---- END round-63 books-of-account-checker
+
 
 def _curly(x):
     if isinstance(x, str):

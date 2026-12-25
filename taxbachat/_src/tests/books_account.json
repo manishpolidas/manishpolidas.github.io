@@ -1,0 +1,424 @@
+{
+ "page": "books-of-account-checker/",
+ "fn": "books-of-account-checker",
+ "tol": 0,
+ "cases": [
+  {
+   "name": "Individual trader, income exactly ₹2,50,000 and turnover exactly ₹25 lakh in 2025-26: 'exceeds' is not met, no books",
+   "in": {
+    "who": "ind",
+    "kind": "biz",
+    "pres": "no",
+    "newb": false,
+    "inc0": 0,
+    "turn0": 0,
+    "inc1": 250000,
+    "turn1": 2500000,
+    "inc2": 0,
+    "turn2": 0,
+    "inc3": 0,
+    "turn3": 0
+   },
+   "expect": {
+    "n.level": 0,
+    "n.over": 0,
+    "n.ilim": 250000,
+    "n.tlim": 2500000
+   }
+  },
+  {
+   "name": "Individual trader, income ₹2,50,001 in 2023-24 only: over the individual limit in one of three years, books",
+   "in": {
+    "who": "ind",
+    "kind": "biz",
+    "pres": "no",
+    "newb": false,
+    "inc0": 0,
+    "turn0": 0,
+    "inc1": 0,
+    "turn1": 0,
+    "inc2": 0,
+    "turn2": 0,
+    "inc3": 250001,
+    "turn3": 900000
+   },
+   "expect": {
+    "n.level": 2,
+    "n.over": 1,
+    "verdict": "~Yes"
+   }
+  },
+  {
+   "name": "Individual trader, turnover ₹25,00,001 in 2024-25, low income: books",
+   "in": {
+    "who": "ind",
+    "kind": "biz",
+    "pres": "no",
+    "newb": false,
+    "inc0": 0,
+    "turn0": 0,
+    "inc1": 0,
+    "turn1": 0,
+    "inc2": 100000,
+    "turn2": 2500001,
+    "inc3": 0,
+    "turn3": 0
+   },
+   "expect": {
+    "n.level": 2,
+    "n.over": 1
+   }
+  },
+  {
+   "name": "Firm with income ₹1,50,000 and turnover ₹8 lakh: over the ₹1,20,000 limit for others, books",
+   "in": {
+    "who": "oth",
+    "kind": "biz",
+    "pres": "no",
+    "newb": false,
+    "inc0": 0,
+    "turn0": 0,
+    "inc1": 150000,
+    "turn1": 800000,
+    "inc2": 0,
+    "turn2": 0,
+    "inc3": 0,
+    "turn3": 0
+   },
+   "expect": {
+    "n.level": 2,
+    "n.ilim": 120000,
+    "n.tlim": 1000000
+   }
+  },
+  {
+   "name": "Firm with income exactly ₹1,20,000 and turnover exactly ₹10 lakh: within, no books",
+   "in": {
+    "who": "oth",
+    "kind": "biz",
+    "pres": "no",
+    "newb": false,
+    "inc0": 0,
+    "turn0": 0,
+    "inc1": 120000,
+    "turn1": 1000000,
+    "inc2": 0,
+    "turn2": 0,
+    "inc3": 0,
+    "turn3": 0
+   },
+   "expect": {
+    "n.level": 0
+   }
+  },
+  {
+   "name": "Same figures as an individual (₹1,50,000 / ₹8 lakh): within ₹2,50,000 / ₹25 lakh, no books",
+   "in": {
+    "who": "ind",
+    "kind": "biz",
+    "pres": "no",
+    "newb": false,
+    "inc0": 0,
+    "turn0": 0,
+    "inc1": 150000,
+    "turn1": 800000,
+    "inc2": 0,
+    "turn2": 0,
+    "inc3": 0,
+    "turn3": 0
+   },
+   "expect": {
+    "n.level": 0
+   }
+  },
+  {
+   "name": "Doctor earning ₹1 lakh: specified profession, books always (62(1)(a)); receipts within ₹1,50,000 so rule 46(4) list doesn't apply",
+   "in": {
+    "who": "ind",
+    "kind": "med",
+    "pres": "no",
+    "newb": false,
+    "inc0": 0,
+    "turn0": 0,
+    "inc1": 100000,
+    "turn1": 140000,
+    "inc2": 0,
+    "turn2": 0,
+    "inc3": 0,
+    "turn3": 0
+   },
+   "expect": {
+    "n.level": 2,
+    "n.listed": 1,
+    "n.list": 0
+   }
+  },
+  {
+   "name": "Lawyer with receipts ₹1,50,001: rule 46(4) list applies",
+   "in": {
+    "who": "ind",
+    "kind": "spec",
+    "pres": "no",
+    "newb": false,
+    "inc0": 0,
+    "turn0": 0,
+    "inc1": 90000,
+    "turn1": 150001,
+    "inc2": 0,
+    "turn2": 0,
+    "inc3": 0,
+    "turn3": 0
+   },
+   "expect": {
+    "n.level": 2,
+    "n.list": 1
+   }
+  },
+  {
+   "name": "IT professional with no figures: books always, no rule 46(4) list",
+   "in": {
+    "who": "ind",
+    "kind": "itcs",
+    "pres": "no",
+    "newb": false,
+    "inc0": 0,
+    "turn0": 0,
+    "inc1": 0,
+    "turn1": 0,
+    "inc2": 0,
+    "turn2": 0,
+    "inc3": 0,
+    "turn3": 0
+   },
+   "expect": {
+    "n.level": 2,
+    "n.list": 0,
+    "n.listed": 1
+   }
+  },
+  {
+   "name": "Freelance writer (other profession), income ₹2 lakh, receipts ₹6 lakh: within, no books",
+   "in": {
+    "who": "ind",
+    "kind": "prof",
+    "pres": "no",
+    "newb": false,
+    "inc0": 0,
+    "turn0": 0,
+    "inc1": 200000,
+    "turn1": 600000,
+    "inc2": 0,
+    "turn2": 0,
+    "inc3": 0,
+    "turn3": 0
+   },
+   "expect": {
+    "n.level": 0
+   }
+  },
+  {
+   "name": "Freelance writer, income ₹3 lakh in 2025-26: books",
+   "in": {
+    "who": "ind",
+    "kind": "prof",
+    "pres": "no",
+    "newb": false,
+    "inc0": 0,
+    "turn0": 0,
+    "inc1": 300000,
+    "turn1": 600000,
+    "inc2": 0,
+    "turn2": 0,
+    "inc3": 0,
+    "turn3": 0
+   },
+   "expect": {
+    "n.level": 2
+   }
+  },
+  {
+   "name": "Small trader on presumptive tax declaring less, tiny turnover: books under 62(2)(c)",
+   "in": {
+    "who": "ind",
+    "kind": "biz",
+    "pres": "less",
+    "newb": false,
+    "inc0": 0,
+    "turn0": 0,
+    "inc1": 50000,
+    "turn1": 400000,
+    "inc2": 0,
+    "turn2": 0,
+    "inc3": 0,
+    "turn3": 0
+   },
+   "expect": {
+    "n.level": 2,
+    "n.lower": 1
+   }
+  },
+  {
+   "name": "Trader on presumptive tax declaring at least its profit, turnover ₹40 lakh: over ₹25 lakh, read both ways",
+   "in": {
+    "who": "ind",
+    "kind": "biz",
+    "pres": "at",
+    "newb": false,
+    "inc0": 0,
+    "turn0": 0,
+    "inc1": 240000,
+    "turn1": 4000000,
+    "inc2": 0,
+    "turn2": 0,
+    "inc3": 0,
+    "turn3": 0
+   },
+   "expect": {
+    "n.level": 1
+   }
+  },
+  {
+   "name": "Trader on presumptive within limits: no books",
+   "in": {
+    "who": "ind",
+    "kind": "biz",
+    "pres": "at",
+    "newb": false,
+    "inc0": 0,
+    "turn0": 0,
+    "inc1": 120000,
+    "turn1": 2000000,
+    "inc2": 0,
+    "turn2": 0,
+    "inc3": 0,
+    "turn3": 0
+   },
+   "expect": {
+    "n.level": 0
+   }
+  },
+  {
+   "name": "Business set up in 2026-27 expecting ₹3 lakh income: books (62(2)(b)); old years ignored",
+   "in": {
+    "who": "ind",
+    "kind": "biz",
+    "pres": "no",
+    "newb": true,
+    "inc0": 300000,
+    "turn0": 1000000,
+    "inc1": 9999999,
+    "turn1": 0,
+    "inc2": 0,
+    "turn2": 0,
+    "inc3": 0,
+    "turn3": 0
+   },
+   "expect": {
+    "n.level": 2
+   }
+  },
+  {
+   "name": "Business set up in 2026-27 expecting ₹2 lakh / ₹8 lakh: no books",
+   "in": {
+    "who": "ind",
+    "kind": "biz",
+    "pres": "no",
+    "newb": true,
+    "inc0": 200000,
+    "turn0": 800000,
+    "inc1": 9999999,
+    "turn1": 0,
+    "inc2": 0,
+    "turn2": 0,
+    "inc3": 0,
+    "turn3": 0
+   },
+   "expect": {
+    "n.level": 0
+   }
+  },
+  {
+   "name": "Film artist with receipts ₹2 lakh and income ₹1.2 lakh: rule 46(2) and (3), books and the list",
+   "in": {
+    "who": "ind",
+    "kind": "film",
+    "pres": "no",
+    "newb": false,
+    "inc0": 0,
+    "turn0": 0,
+    "inc1": 120000,
+    "turn1": 200000,
+    "inc2": 0,
+    "turn2": 0,
+    "inc3": 0,
+    "turn3": 0
+   },
+   "expect": {
+    "n.level": 2,
+    "n.list": 1
+   }
+  },
+  {
+   "name": "Film artist with receipts ₹1 lakh: no books",
+   "in": {
+    "who": "ind",
+    "kind": "film",
+    "pres": "no",
+    "newb": false,
+    "inc0": 0,
+    "turn0": 0,
+    "inc1": 80000,
+    "turn1": 100000,
+    "inc2": 0,
+    "turn2": 0,
+    "inc3": 0,
+    "turn3": 0
+   },
+   "expect": {
+    "n.level": 0
+   }
+  },
+  {
+   "name": "Retention is 7 tax years",
+   "in": {
+    "who": "ind",
+    "kind": "biz",
+    "pres": "no",
+    "newb": false,
+    "inc0": 0,
+    "turn0": 0,
+    "inc1": 300000,
+    "turn1": 0,
+    "inc2": 0,
+    "turn2": 0,
+    "inc3": 0,
+    "turn3": 0
+   },
+   "expect": {
+    "n.keep": 7,
+    "rows": "~31 March 2034",
+    "notes": "~7 tax years"
+   }
+  },
+  {
+   "name": "Nothing entered for a business: empty",
+   "in": {
+    "who": "ind",
+    "kind": "biz",
+    "pres": "no",
+    "newb": false,
+    "inc0": 0,
+    "turn0": 0,
+    "inc1": 0,
+    "turn1": 0,
+    "inc2": 0,
+    "turn2": 0,
+    "inc3": 0,
+    "turn3": 0
+   },
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

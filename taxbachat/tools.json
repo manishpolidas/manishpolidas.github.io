@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 202,
+ "count": 210,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -1989,6 +1989,33 @@
    "empty": "Enter your numbers to see the result."
   },
   {
+   "slug": "lta-block-tracker",
+   "name": "LTA block tracker: journeys left in 2026 to 2029",
+   "group": "salary",
+   "blurb": "How many tax-free leave travel journeys you have left in the 2026 to 2029 block, and whether a journey carried over from 2022 to 2025 is still open.",
+   "url": "https://manishpolidas.github.io/taxbachat/lta-block-tracker/",
+   "keywords": [
+    "lta block",
+    "lta block year",
+    "lta journeys left",
+    "lta carry over",
+    "lta carry forward",
+    "leave travel allowance block 2026-2029",
+    "ltc block",
+    "rule 278",
+    "two journeys four years"
+   ],
+   "example": {
+    "regime": "old",
+    "prev": "1",
+    "y2026": "1",
+    "y2027": "0",
+    "y2028": "0",
+    "y2029": "0"
+   },
+   "empty": "Choose your regime and the journeys you have claimed."
+  },
+  {
    "slug": "nps-vatsalya-calculator",
    "name": "NPS Vatsalya calculator",
    "group": "schemes",
@@ -2443,6 +2470,35 @@
     "regime": "old"
    },
    "empty": "Choose what applies to you to see your list."
+  },
+  {
+   "slug": "whose-income-is-it-clubbing-checker",
+   "name": "Whose income is it? Clubbing checker",
+   "group": "family",
+   "blurb": "Gave money to your spouse, son’s wife or HUF? See whose return each piece of income goes in, and the extra tax.",
+   "url": "https://manishpolidas.github.io/taxbachat/whose-income-is-it-clubbing-checker/",
+   "keywords": [
+    "clubbing",
+    "section 99",
+    "64(1)(iv)",
+    "64(1)(vi)",
+    "64(2)",
+    "spouse gift",
+    "wife name investment",
+    "daughter in law",
+    "huf",
+    "adequate consideration",
+    "spouse business capital"
+   ],
+   "example": {
+    "to": "spouse",
+    "cons": "gift",
+    "when": "married",
+    "inc": "70000",
+    "g_inc": "2000000",
+    "g_reg": "new"
+   },
+   "empty": "Enter what the money or property earned to see whose return it goes in."
   },
   {
    "slug": "payroll-investment-declaration",
@@ -3096,6 +3152,34 @@
    "empty": "Enter your numbers to see the result."
   },
   {
+   "slug": "presumptive-exit-five-year-check",
+   "name": "Leaving presumptive tax: five-year check",
+   "group": "business",
+   "blurb": "Declaring less than 6% or 8% this year? See whether it bars you from presumptive tax, for which years, and whether books and an audit follow.",
+   "url": "https://manishpolidas.github.io/taxbachat/presumptive-exit-five-year-check/",
+   "keywords": [
+    "44ad(4)",
+    "44ad(5)",
+    "section 58(7)",
+    "58(8)",
+    "opt out of presumptive",
+    "five year",
+    "lock-in",
+    "below 8%",
+    "below 6%",
+    "presumptive exit"
+   ],
+   "example": {
+    "u2024": true,
+    "u2025": true,
+    "turn": "12000000",
+    "cash": "0",
+    "profit": "400000",
+    "ti": "600000"
+   },
+   "empty": "Enter your numbers to see the result."
+  },
+  {
    "slug": "schedule-fa-helper",
    "name": "Schedule FA helper",
    "group": "nri",
@@ -3415,6 +3499,33 @@
     "years": "10"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "farmland-sale-checker",
+   "name": "Is my farmland sale taxed?",
+   "group": "invest",
+   "blurb": "Enter the nearby towns’ populations and distances. See if your agricultural land is a capital asset, why, and what to do next.",
+   "url": "https://manishpolidas.github.io/taxbachat/farmland-sale-checker/",
+   "keywords": [
+    "agricultural land sale",
+    "farmland sale tax",
+    "rural agricultural land",
+    "urban agricultural land",
+    "is agricultural land a capital asset",
+    "2(14)(iii)",
+    "2(22)",
+    "8 km rule",
+    "municipality distance",
+    "land outside municipal limits",
+    "khet bechne par tax",
+    "krishi bhumi"
+   ],
+   "example": {
+    "inside": "no",
+    "pop_1": "45000",
+    "dist_1": "5"
+   },
+   "empty": "Enter the population of the nearest town and the distance from its limits."
   },
   {
    "slug": "loss-carry-forward-register",
@@ -4542,6 +4653,35 @@
    "empty": "Enter the TDS and its dates to see the interest and the fee."
   },
   {
+   "slug": "unexplained-cash-tax-calculator",
+   "name": "Tax on unexplained cash, deposits and assets",
+   "group": "filing",
+   "blurb": "Money you can’t show a source for: the 30% tax, the 25% surcharge and cess, the penalty that can follow, and why the source matters.",
+   "url": "https://manishpolidas.github.io/taxbachat/unexplained-cash-tax-calculator/",
+   "keywords": [
+    "unexplained cash",
+    "unexplained money",
+    "cash deposit notice",
+    "unexplained investment",
+    "unexplained jewellery",
+    "115bbe",
+    "section 68",
+    "69a",
+    "195",
+    "section 102",
+    "cash deposit demonetisation",
+    "source of funds",
+    "misreporting penalty",
+    "200% penalty",
+    "black money"
+   ],
+   "example": {
+    "amt": "500000",
+    "rep": "no"
+   },
+   "empty": "Enter the amount to see the tax."
+  },
+  {
    "slug": "business-capex-tax-calculator",
    "name": "Tax saved on new machinery or business capital spending",
    "group": "business",
@@ -5190,6 +5330,36 @@
    "empty": "Enter your numbers to see the result."
   },
   {
+   "slug": "rent-free-accommodation-perquisite-calculator",
+   "name": "Rent-free accommodation perquisite calculator",
+   "group": "salary",
+   "blurb": "What a house, flat or hotel from your employer adds to your taxable salary under rule 15, and the tax it costs in each regime.",
+   "url": "https://manishpolidas.github.io/taxbachat/rent-free-accommodation-perquisite-calculator/",
+   "keywords": [
+    "rent free accommodation",
+    "rfa",
+    "company accommodation",
+    "company quarter",
+    "company lease",
+    "perquisite",
+    "perk",
+    "rule 15",
+    "furniture",
+    "licence fee",
+    "hotel accommodation",
+    "psu",
+    "bank"
+   ],
+   "example": {
+    "emp": "other",
+    "kind": "own",
+    "pop": "40",
+    "sal": "2400000",
+    "rent": "60000"
+   },
+   "empty": "Enter your numbers to see the result."
+  },
+  {
    "slug": "tax-saver-fd-calculator",
    "name": "Tax-saver FD calculator",
    "group": "schemes",
@@ -5778,6 +5948,37 @@
    "empty": "Enter the price to see the TDS."
   },
   {
+   "slug": "tds-on-large-payments-by-individuals",
+   "name": "TDS on large payments to a contractor or professional",
+   "group": "money",
+   "blurb": "Paying one contractor, architect, interior designer or broker over ₹50 lakh in a year? See the 2% TDS, the net to pay and the due date.",
+   "url": "https://manishpolidas.github.io/taxbachat/tds-on-large-payments-by-individuals/",
+   "keywords": [
+    "194m",
+    "tds 194m",
+    "tds on contractor by individual",
+    "393(1) 6(ii)",
+    "tds on house construction",
+    "tds architect fees",
+    "interior designer tds",
+    "wedding planner tds",
+    "broker commission tds",
+    "50 lakh tds",
+    "form 141",
+    "2% tds"
+   ],
+   "example": {
+    "kind": "work",
+    "dt_1": "2026-05-10",
+    "amt_1": "2000000",
+    "dt_2": "2026-08-20",
+    "amt_2": "2500000",
+    "dt_3": "2026-11-15",
+    "amt_3": "1500000"
+   },
+   "empty": "Enter each payment to the payee, with its date, to see whether you must deduct TDS."
+  },
+  {
    "slug": "crypto-tax-calculator",
    "name": "Crypto tax calculator",
    "group": "invest",
@@ -5950,6 +6151,40 @@
     "sd": "2027-08-01"
    },
    "empty": "Enter your exercise to see the tax."
+  },
+  {
+   "slug": "tax-after-a-death",
+   "name": "Tax after a death: the final return",
+   "group": "family",
+   "blurb": "For a family filing for someone who died in 2026-27: which return each amount goes in, the tax on the final return, and the steps.",
+   "url": "https://manishpolidas.github.io/taxbachat/tax-after-a-death/",
+   "keywords": [
+    "legal heir itr",
+    "deceased itr filing",
+    "return of deceased person",
+    "income tax after death",
+    "legal heir registration",
+    "section 159",
+    "section 302",
+    "estate income tax",
+    "executor tax",
+    "final return deceased",
+    "representative assessee"
+   ],
+   "example": {
+    "dod": "2026-09-15",
+    "age": "58",
+    "exe": "no",
+    "sb": "600000",
+    "ib": "50000",
+    "rb": "120000",
+    "tb": "20000",
+    "ia": "40000",
+    "ra": "120000",
+    "pa": "180000",
+    "ta": "4000"
+   },
+   "empty": "Enter the date of death and the income up to that date."
   },
   {
    "slug": "rsu-tax-calculator",

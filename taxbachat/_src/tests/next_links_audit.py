@@ -214,7 +214,7 @@ for g, (p, _) in build.GUIDE_NEXT.items():
     built(g + "/", "GUIDE_NEXT key")
     built(p, f"GUIDE_NEXT[{g}]")
 for t in build.TOOLS:
-    for slug, _ in t.get("next") or []:
+    for slug, *_ in t.get("next") or []:
         built(slug + "/", f"{t['slug']} next")
 
 # ---- 5. llms.txt and sitemaps ------------------------------------------------------------------------------------

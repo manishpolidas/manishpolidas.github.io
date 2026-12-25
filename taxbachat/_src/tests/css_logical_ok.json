@@ -117,5 +117,6 @@
  "tools/verify_page.py|padding-left:20px": 1,
  "tools/what_changed.py|border-left:4px solid var(--rule)": 1,
  "tools/whats_new.py|padding-left:20px": 1,
- "tools/winnings_tax.py|text-align:right": 1
+ "tools/winnings_tax.py|text-align:right": 1,
+ "static/t/lta-block.js|left:r.left": 1
 }

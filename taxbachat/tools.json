@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 210,
+ "count": 212,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -1065,6 +1065,37 @@
     "ref_3": ""
    },
    "empty": "Enter your estimate of the year’s tax and a payment to see how it lines up with the dates."
+  },
+  {
+   "slug": "business-regime-switch-checker",
+   "name": "Business regime switch checker",
+   "group": "business",
+   "blurb": "With business income, leaving the new regime is hard to undo. See your tax both ways and whether the switch is still open.",
+   "url": "https://manishpolidas.github.io/taxbachat/business-regime-switch-checker/",
+   "keywords": [
+    "regime switch",
+    "opt out new regime",
+    "10-iea",
+    "form 10iea",
+    "115bac",
+    "section 202",
+    "freelancer regime",
+    "trader regime",
+    "f&o regime",
+    "come back to new regime",
+    "withdraw option",
+    "once in a lifetime"
+   ],
+   "example": {
+    "biz": "1800000",
+    "oth": "100000",
+    "ded": "250000",
+    "hl": "200000",
+    "age": "35",
+    "hist": "never",
+    "audit": "no"
+   },
+   "empty": "Enter your numbers to see the result."
   },
   {
    "slug": "capital-gains-statement-analyser",
@@ -2968,6 +2999,33 @@
     "turn": "15000000",
     "cash": "1500000",
     "profit": "500000"
+   },
+   "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "books-of-account-checker",
+   "name": "Books of account checker",
+   "group": "business",
+   "blurb": "Do you need to keep books of account for 2026-27? Section 62’s limits, which books the Rules list, and how long to keep them.",
+   "url": "https://manishpolidas.github.io/taxbachat/books-of-account-checker/",
+   "keywords": [
+    "books of account",
+    "44aa",
+    "section 62",
+    "rule 46",
+    "rule 6f",
+    "cash book",
+    "ledger",
+    "how long to keep records",
+    "form 25",
+    "specified profession",
+    "freelancer books"
+   ],
+   "example": {
+    "who": "ind",
+    "kind": "biz",
+    "inc1": "300000",
+    "turn1": "1800000"
    },
    "empty": "Enter your numbers to see the result."
   },

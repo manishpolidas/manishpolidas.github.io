@@ -70,7 +70,7 @@ def tools(ui):
               + fld("turn0", "2026-27: expected turnover or gross receipts", "", "8,00,000"))
     )
     css = (".biz-k[hidden]{display:none!important}"
-           ".bk-txt th,.bk-txt td{text-align:left;white-space:normal;padding-right:12px}")
+           ".bk-txt th,.bk-txt td{text-align:start;white-space:normal;padding-inline-end:12px}")
 
     rule46 = ui.bullets([
         "A cash book: every cash receipt and payment, written up day by day, with the cash in hand at the end of "

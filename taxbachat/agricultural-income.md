@@ -26,6 +26,6 @@ Income from farming land in India, such as selling your crops or renting out far
 ## Watch out for
 
 - Dairy, poultry, interest on farm loans and processing beyond making crops fit for market aren’t agricultural income.
-- Claims that don’t match your land are checked, and unexplained money is taxed at a flat 30% plus surcharge and cess (60% before tax year 2026-27).
+- Claims that don’t match your land are checked, and unexplained money is taxed at a flat 30% plus surcharge and cess.
 
 Page: https://manishpolidas.github.io/taxbachat/agricultural-income/. Tax year 2026-27, updated 7 December 2026. Information, not advice.

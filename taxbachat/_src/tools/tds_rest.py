@@ -42,7 +42,7 @@ def tools(ui):
         out_title="Your TDS to March",
         empty="Enter your tax for the year to see the months left.",
         next=[("march-tax-saver", "Cut the tax before 31 March"), ("payroll-investment-declaration", "Check your declaration and proofs"),
-              ("salary-tds-other-credits-form-122", "Lower it with Form 122: loss, other income, TCS")],
+              ("salary-tds-other-credits-form-122", "Lower it with Form 122: loss, other income, TCS", "en")],   # "en": that page is English only
         assume="A resident with salary from one employer, tax year " + ui.TAX_YEAR + ". The tax left is spread evenly over the months left, rounded to the nearest "
                "rupee, with the last month taking the rupee or two left over. That is typical; your employer’s payroll may differ, for example "
                "after a bonus, a late declaration or proofs it did not accept.",

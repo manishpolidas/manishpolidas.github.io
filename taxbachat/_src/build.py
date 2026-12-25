@@ -2686,13 +2686,13 @@ def rbar_scripts(on):
 def next_links(t):
     """'What next' links under a tool's result, from its optional next=[(slug, label), ...]. Hidden until there is a
     result (tools.js shows it); every slug must be a calculator in tools.json."""
-    nx = t.get("next") or []
-    for slug, _ in nx:
+    nx = t.get("next") or []   # (slug, label) or (slug, label, "en"): "en" marks a link whose page is English only
+    for slug, *_ in nx:
         assert slug in UI.HUB_SLUGS and slug != t["slug"], f"{t['slug']}: next names an unknown calculator {slug}"
     if not nx:
         return ""
     return ('<p class="nx" id="tnext" hidden><b>What next:</b> '
-            + " · ".join(f'<a href="{C.BASE}{s}/">{E(l)}</a>' for s, l in nx) + "</p>")
+            + " · ".join(f'<a href="{C.BASE}{x[0]}/"' + (' lang="en-IN"' if x[2:] == ("en",) else "") + f'>{E(x[1])}</a>' for x in nx) + "</p>")
 
 
 def tool_out(t):

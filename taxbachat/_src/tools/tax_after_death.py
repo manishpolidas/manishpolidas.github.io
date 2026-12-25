@@ -65,7 +65,7 @@ RULES = ("Income-tax Rules, 2026, rule 203: credit for tax deducted at source (P
          "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf")
 
 CSS = (".hd-w .seg button{white-space:normal;height:auto;min-height:40px;padding:6px 8px;line-height:1.25}"
-       ".hd-ck{margin:6px 0 0;padding-left:22px}.hd-ck li{margin:6px 0}")
+       ".hd-ck{margin:6px 0 0;padding-inline-start:22px}.hd-ck li{margin:6px 0}")
 
 
 def tools(ui):

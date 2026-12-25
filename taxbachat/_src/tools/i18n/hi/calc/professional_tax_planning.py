@@ -139,7 +139,16 @@ E.update({
     ": Not done yet.": ": अभी नहीं किया।", ": Not done yet. This step is not available on the site yet.": ": अभी नहीं किया। यह क़दम अभी साइट पर उपलब्ध नहीं।",
 })
 
+import re as _re
+_DOC = "(" + "|".join(_re.escape(k) for k in _R._DOCS) + ")"
 P = list(_R.P) + [
+    (r"^Professional tax plan \(health score (\d+)/100\): about " + A + r" a year across (\d+) actions\.$",
+     "पेशेवर कर योजना (कर स्वास्थ्य स्कोर $1/100): $3 क़दमों में साल में लगभग $2।"),
+    (r"^Worked on tax year (\d{4}-\d{2})\. (https?://\S+)$", "कर वर्ष $1 के हिसाब से। $2"),
+    (r"^(\d)\. ((?:Ask HR|Size HRA|Set basic|Declare the).+) \((−?₹[\d,]+)\)$", "$1. $2 ($3)"),
+    (r"^(\d)\. ((?:Ask HR|Size HRA|Set basic|Declare the).+)$", "$1. $2"),
+    (r"^" + _DOC + r"; " + _DOC + r"; " + _DOC + r"$", "$1; $2; $3"),
+    (r"^" + _DOC + r"; " + _DOC + r"$", "$1; $2"),
     (r"^Saves about <em>" + A + r"</em> a year$", "साल में लगभग <em>$1</em> बचत"),
     (r"^Saves about " + A + r" a year$", "साल में लगभग $1 बचत"),
     (r"^(\d) of 7 steps done, score (\d+) of 100, (\d+) actions for tax year (\d{4}-\d{2})\. Information, not advice\.$",
@@ -157,7 +166,6 @@ P = list(_R.P) + [
     (r"^(\d+) of (\d+) actions explain how and on what conditions\.$", "$2 में से $1 क़दम बताते हैं कि कैसे और किन शर्तों पर।"),
     (r"^(\d+) of (\d+) actions explain how and on what conditions; (\d+) costs? money on its own \(5 points off each\)\.$",
      "$2 में से $1 क़दम बताते हैं कि कैसे और किन शर्तों पर; $3 अकेले पैसा लेते हैं (हर एक पर 5 अंक कम)।"),
-    (r"^: (saves .+)$", ": $1"),
     (r"^: (saves .+)$", ": $1"),
     (r"^saves " + A + r" a year in the (new|old) regime \(worked " + _D + r"\)\. (.+)$", "$2 व्यवस्था में साल में $1 बचाता है ($3 को निकाला)। $4"),
     (r"^saves " + A + r" a year in the (new|old) regime\. (.+)$", "$2 व्यवस्था में साल में $1 बचाता है। $3"),

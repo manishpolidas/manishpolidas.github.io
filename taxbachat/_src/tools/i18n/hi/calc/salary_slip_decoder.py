@@ -168,6 +168,7 @@ P = [
     (r"^With these figures your PF, professional tax and the income tax on your pay, including employer PF and NPS above the tax-free limits, come to more than your gross pay of " + A + r"\. Nothing would be left to take home\. Check those lines, and the month or year choice\.$",
      "इन आँकड़ों से आपका PF, प्रोफ़ेशनल टैक्स और वेतन पर आयकर (कर-मुक्त सीमा से ऊपर नियोक्ता के PF और NPS समेत) आपके $1 के कुल वेतन से ज़्यादा हो जाते हैं। हाथ में कुछ नहीं बचेगा। वे पंक्तियाँ, और महीने या साल का चुनाव, जाँचें।"),
     (r"^You take home about <em>" + A + r"</em> a month$", "आपके हाथ में लगभग <em>$1</em> प्रति माह आते हैं"),
+    (r"^You take home about " + A + r" a month$", "आपके हाथ में लगभग $1 प्रति माह आते हैं"),
     (r"^That is " + A + r" a year after tax in the (new|old) regime, on gross pay of " + A + r" a year\. The two regimes come to the same\.$",
      "यानी $2 व्यवस्था में कर के बाद साल में $1, $3 के साल के कुल वेतन पर। दोनों व्यवस्थाओं में बराबर आता है।"),
     (r"^That is " + A + r" a year after tax in the (new|old) regime, on gross pay of " + A + r" a year\. The (new|old) regime leaves you " + A + r" a year more, with the rent, PF and deductions you gave\.$",

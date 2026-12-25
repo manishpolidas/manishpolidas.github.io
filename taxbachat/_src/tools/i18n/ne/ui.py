@@ -703,3 +703,60 @@ E.update({
     "Your return so far: CAGR and XIRR": "अहिलेसम्म तपाईंको प्रतिफल: CAGR र XIRR",
 })
 # ==== end round 62 ====
+
+
+# ==== A4: words the shared scripts write in every language (site.js, tools.js, rbar.js; add-only block) ====
+# The English keys are the same for every language: tools/i18n/README.md "Runtime" lists them (RUNTIME_KEYS in
+# tools/i18n/site.py), and tests/i18n_coverage.py checks each built language has them.
+E.update({
+    "(file now)": "(अहिले रिटर्न भर्नुहोस्)",
+    "Skip to calculator": "क्याल्कुलेटरमा जानुहोस्",
+    "Result": "नतिजा",
+    "See result": "नतिजा हेर्नुहोस्",
+    "Your inputs": "तपाईंले दिएको जानकारी",
+    "Printed on {day}": "प्रिन्ट गरेको मिति: {day}",
+    "Information, not advice. Not an official computation or form.": "जानकारी, सल्लाह होइन। यो कुनै आधिकारिक हिसाब वा फारम होइन।",
+    "Made with TaxBachat on {day}.": "TaxBachat मा {day} मा बनाइएको।",
+    "Made with TaxBachat on {day}; figures for tax year {year}.": "TaxBachat मा {day} मा बनाइएको; अङ्कहरू कर वर्ष {year} का।",
+})
+# ==== end A4 ====
+
+
+# ==== Nepali: whole texts of the copied and shared result (runtime.py has the patterns) ====
+E.update({
+    "I checked my last-minute tax saving before 31 March. Check yours:": "31 मार्चअघिको अन्तिम घडीको कर बचत मैले जाँचेँ। तपाईंको पनि जाँच्नुहोस्:",
+    "No advance tax needed": "अग्रिम कर चाहिँदैन", "No advance tax for you": "तपाईंका लागि अग्रिम कर छैन",
+    "Your co-owner’s share: interest": "सह-मालिकको भाग: ब्याज", "Your co-owner’s share: principal": "सह-मालिकको भाग: साँवा",
+})
+# ==== end Nepali copy text ====
+
+# ==== the offline page, offline/ne/ (build.py writes tools/offline.py's English page through this table) ====
+E.update({
+    "Works offline and installable | TaxBachat": "अफलाइन पनि चल्छ, एपझैँ इन्स्टल गर्न सकिन्छ | TaxBachat",
+    "Works offline and installable": "अफलाइन पनि चल्छ, एपझैँ इन्स्टल गर्न सकिन्छ",
+    "TaxBachat keeps the pages you open on your own device, so they open without a network. How it works, and how to install it or clear it.":
+        "तपाईंले खोलेका पेज TaxBachat ले तपाईंकै डिभाइसमा राख्छ, ताकि नेटवर्कबिना पनि खुलून्। यो कसरी चल्छ, र इन्स्टल वा मेटाउने तरिका।",
+    "Working offline": "अफलाइन",
+    "You are offline, or this page has not been opened here before": "तपाईं अफलाइन हुनुहुन्छ, वा यो पेज यहाँ पहिले खोलिएको छैन",
+    "TaxBachat keeps the pages you have already opened on this device, so they still open when the network is gone. This one has not been opened here yet, so there is no copy to show. Connect and open it once, and it will be there next time.":
+        "तपाईंले पहिल्यै खोलेका पेजको प्रति TaxBachat ले यही डिभाइसमा राख्छ, ताकि नेटवर्क नहुँदा पनि खुलून्। यो पेज यहाँ अझै खोलिएको छैन, त्यसैले देखाउने कुनै प्रति छैन। नेटवर्क जोडेर एक पटक खोल्नुहोस्, अर्को पटक यहीँ हुनेछ।",
+    "Go to the home page": "मुख्य पेजमा जानुहोस्",
+    "How offline use works": "अफलाइन प्रयोग कसरी चल्छ",
+    "The first time you open a page, your browser keeps a copy of it, and of the scripts and styles it needs, on this device only.":
+        "पहिलो पटक कुनै पेज खोल्दा तपाईंको ब्राउजरले त्यसको, र त्यसलाई चाहिने स्क्रिप्ट र शैलीको, प्रति यही डिभाइसमा मात्र राख्छ।",
+    "With a network, you always get the latest page. Without one, you get the saved copy, and the page says “Available offline”.":
+        "नेटवर्क भए सधैँ पछिल्लो पेज पाउनुहुन्छ। नभए सेभ गरिएको प्रति पाउनुहुन्छ, र पेजमा “अफलाइन उपलब्ध” लेखिएको देखिन्छ।",
+    "The calculators work the same offline: they run in your browser, and what you type is never sent anywhere.":
+        "क्याल्कुलेटर अफलाइनमा पनि उस्तै चल्छन्: तिनीहरू तपाईंको ब्राउजरमै चल्छन्, र तपाईंले लेखेको कुरा कतै पठाइँदैन।",
+    "The PDF reader and the photo reader (OCR) are large. They are saved only after you have used them once.":
+        "PDF पढ्ने र फोटो पढ्ने (OCR) साधन ठूला छन्। तपाईंले एक पटक प्रयोग गरेपछि मात्र ती सेभ हुन्छन्।",
+    "Figures and dates on a saved page are as they were when you last opened it. Check the home page when you are back online.":
+        "सेभ गरिएको पेजका अङ्क र मिति तपाईंले त्यसलाई अन्तिम पटक खोल्दा जस्तै हुन्छन्। फेरि अनलाइन भएपछि मुख्य पेज हेर्नुहोस्।",
+    "Install it like an app": "एपझैँ इन्स्टल गर्नुहोस्",
+    "On a phone or computer where your browser allows it, an “Install app” button appears at the bottom of the page. It adds a TaxBachat icon to your home screen or desktop. It is the same site, opened in its own window, and it is not an official app of any government body.":
+        "जुन फोन वा कम्प्युटरमा तपाईंको ब्राउजरले अनुमति दिन्छ, त्यहाँ पेजको तल “एप इन्स्टल गर्नुहोस्” बटन देखिन्छ। यसले तपाईंको होम स्क्रिन वा डेस्कटपमा TaxBachat को आइकन थप्छ। यो उही साइट हो, आफ्नै विन्डोमा खुलेको, र यो कुनै सरकारी निकायको आधिकारिक एप होइन।",
+    "Remove the saved copy": "सेभ गरिएको प्रति हटाउनुहोस्",
+    "Clear this site’s data in your browser.": "आफ्नो ब्राउजरमा यो साइटको डेटा मेटाउनुहोस्।",
+    "explains what is kept and how to clear it. Information, not advice.": "मा के राखिन्छ र कसरी मेटाउने भनिएको छ। यो जानकारी हो, सल्लाह होइन।",
+})
+# ==== end offline ====

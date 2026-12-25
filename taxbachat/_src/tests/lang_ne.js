@@ -1,6 +1,9 @@
-// Each Nepali (ne) calculator page must show the same figures as its English page for the same inputs, and no English
-// sentence in its result panel for the sample inputs.   node taxbachat/_src/tests/lang_ne.js
-// Build first (python3 taxbachat/_src/build.py).
+// Each Nepali (ne) calculator page must show the same figures as its English page for the same inputs, no English
+// sentence in its result panel, its "Copy result" text or its WhatsApp text for the sample inputs, and no Hindi left over
+// (the Nepali package was built from the Hindi one).   node taxbachat/_src/tests/lang_ne.js
+// Build first (python3 taxbachat/_src/build.py) with ne enabled in tools/i18n/__init__.py LANGS.
+// The input sets are those of tests/hindi.js and tests/hindi_calc21.js.
+const L = "ne", NAME = "Nepali";
 const fs = require("fs"), path = require("path");
 const { chromium } = require("playwright");
 const serve = require("./serve");
@@ -72,102 +75,118 @@ const CASES = {
     "pr=3000000&own=2&cap=1000000&ir=15", "pr=300000&own=2&cap=5000000&ir=12", "pr=3000000&own=2&rem=5000000", "pr=200000&own=2&rem=300000",
     "pr=3000000&own=2&csal=5000000", "pr=3000000&own=2&csal=1000000", "pr=3000000&own=2&pay=none", "pr=3000000&own=1&pay=none",
     "pr=30000000&own=3&oth=500000&ded=150000&age=65", "pr=150000000&own=2", "pr=1000000&own=1&turn=20000000&kind=biz&cash=19000000"]
+,
+  "property-purchase-tds-calculator": [ex("property-purchase-tds-calculator"), "", "price=4000000", "price=4900000&sdv=5200000",
+    "price=4900000&sdv=4000000", "price=6000000&sdv=5500000", "land=agri&price=7500000", "res=nri&price=7500000",
+    "price=8000000&bs_1=50&bs_2=50", "price=8000000&bs_1=30&bs_2=30&am_1=4000000&dt_1=2026-06-15&am_2=4000000&dt_2=2027-03-20",
+    "price=7500000&ss_1=60&ss_2=40&sp_2=n&am_1=2500000&dt_1=2026-12-10&am_2=5000000&dt_2=2027-01-31",
+    "price=7500000&am_1=1000000&am_2=2000000", "price=6000000&sdv=600000000&am_1=100000&dt_1=2026-05-01",
+    "price=9000000&sdv=12000000&bs_1=40&bs_2=60&ss_1=50&ss_2=50&sp_1=n&am_1=3000000&dt_1=2026-04-05&am_2=6000000&dt_2=2026-09-30"]
 };
-// Every built Nepali calculator page needs at least one input set above.
+// node tests/lang_ne.js [slug ...] checks only those pages.
+const ONLY = process.argv.slice(2);
 {
-  const hiDir = path.resolve(__dirname, "../../ne");
-  const missing = fs.readdirSync(hiDir).filter((d) => fs.existsSync(path.join(hiDir, d, "index.html")) && !CASES[d]);
-  if (missing.length) { console.log("FAIL: Nepali calculator page(s) with no CASES entry in tests/lang_ne.js: " + missing.join(", ")); process.exit(1); }
+  const dir = path.resolve(__dirname, "../..", L);
+  if (!fs.existsSync(dir)) { console.log("FAIL: " + L + "/ not built (enable " + L + " in LANGS and run build.py)"); process.exit(1); }
+  const missing = fs.readdirSync(dir).filter((d) => fs.existsSync(path.join(dir, d, "index.html")) && !CASES[d]);
+  if (missing.length) { console.log("FAIL: " + NAME + " page(s) with no CASES entry: " + missing.join(", ")); process.exit(1); }
+  const absent = Object.keys(CASES).filter((d) => !fs.existsSync(path.join(dir, d, "index.html")));
+  if (absent.length) { console.log("FAIL: " + NAME + " page(s) not published: " + absent.join(", ")); process.exit(1); }
 }
-// The built files: each Nepali page is small (the table is in the shared, cached assets/i18n/ne.js, run by assets/i18n.js,
-// not in the page), and the menu and footer labels are in Nepali.
 const MENU_EN = ["Tax breaks", "Tax calendar", "Ask a question", "Tax myths", "Tax quiz", "Your home", "Home loan",
   "Tax breaks by state", "Ask TaxBachat"];
 {
-  const root = path.resolve(__dirname, "../.."), hiDir = path.join(root, "ne"), bad = [];
-  const js = fs.readFileSync(path.join(root, "assets/i18n/ne.js"), "utf8");
-  if (!js.includes('"code":"ne"') || !js.includes('"Tax calendar":"कर क्यालेन्डर"')) bad.push("assets/i18n/ne.js has no Nepali table");
-  const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-  for (const a of ["i18n/ne.js", "i18n.js"]) if (!new RegExp("assets/" + a.replace(/[./]/g, "\\$&") + "\\?v=").test(sw)) bad.push("sw.js does not precache assets/" + a);
-  for (const d of fs.readdirSync(hiDir).concat(["../offline/ne"])) {
-    const f = path.join(hiDir, d, "index.html");
+  const root = path.resolve(__dirname, "../.."), dir = path.join(root, L), bad = [];
+  const js = fs.readFileSync(path.join(root, "assets/i18n/" + L + ".js"), "utf8");
+  if (!js.includes('"code":"' + L + '"') || !js.includes('"Tax calendar":"कर क्यालेन्डर"')) bad.push("assets/i18n/" + L + ".js has no " + NAME + " table");
+  for (const d of fs.readdirSync(dir)) {
+    const f = path.join(dir, d, "index.html");
     if (!fs.existsSync(f)) continue;
     const h = fs.readFileSync(f, "utf8");
     if (h.length > 100 * 1024) bad.push(d + ": " + h.length + " bytes (over 100 KB)");
-    if (d !== "../offline/ne" && !/<script src="[^"]*assets\/i18n\/ne\.js\?v=[0-9a-f]+" defer><\/script><script src="[^"]*assets\/i18n\.js\?v=[0-9a-f]+" defer>/.test(h)) bad.push(d + ": does not load assets/i18n/ne.js then assets/i18n.js");
+    if (!new RegExp('<script src="[^"]*assets/i18n/' + L + '\\.js\\?v=[0-9a-f]+" defer></script>(?:<script src="[^"]*assets/i18n/' + L + '/[a-z0-9-]+\\.js\\?v=[0-9a-f]+" defer></script>)?<script src="[^"]*assets/i18n\\.js\\?v=[0-9a-f]+" defer>').test(h)) bad.push(d + ": does not load assets/i18n/" + L + ".js then assets/i18n.js");
+    if (/fonts\.googleapis|fonts\.gstatic|@font-face/.test(h)) bad.push(d + ": web font");
     const text = new Set(h.replace(/<(script|style|noscript)\b[\s\S]*?<\/\1>/g, "").split(/<[^>]*>/).map((t) => t.trim()));
     const left = MENU_EN.filter((t) => text.has(t));
     if (left.length) bad.push(d + ": English labels left: " + left.join(", "));
   }
-  if (bad.length) { console.log("FAIL: built Nepali pages\n  " + bad.join("\n  ")); process.exit(1); }
+  if (bad.length) { console.log("FAIL: built " + NAME + " pages\n  " + bad.join("\n  ")); process.exit(1); }
 }
-// Words that may stay Latin inside Nepali text: terms, forms and abbreviations the site keeps in English.
-const OK = /\b(80[A-Z]{1,6}|TDS|TCS|HRA|PF|NPS|CTC|DA|EPF|PPF|ELSS|LTA|PAN|FD|RD|UPI|AIS|ITR|CSV|PDF|Excel|WhatsApp|Form|TaxBachat|SIP|lakh|crore)\b/g;
+const OK = /\b(80[A-Z]{1,6}|TDS|TCS|HRA|PF|NPS|CTC|DA|EPF|PPF|ELSS|LTA|PAN|FD|RD|UPI|AIS|ITR|CSV|PDF|Excel|WhatsApp|Form|TaxBachat|SIP|SWP|NAV|lakh|crore)\b/g;
 const nums = (s) => (s.match(/[−-]?₹\d(?:[\d,]*\d)?(?:\.\d+)?|\d+(?:\.\d+)?%?/g) || []).sort().join(" ");
+const DEV = /[ऀ-ॿ]/;
+// Hindi words that Nepali does not use: one of these in Nepali text is a Hindi string left over.
+const HINDI = /(आपका|आपकी|आपके|ज़्यादा|हिन्दी|लगता है|होता है|सकते हैं|नहीं है|में है|कैलकुलेटर|वेतन|नतीजा|डालें|गृह ऋण)/;
+const englishLines = (s) => s.split(/\n/).map((t) => t.replace(/https?:\/\/\S+/g, "").trim()).filter((t) => t && /[A-Za-z]{4,}/.test(t.replace(OK, "").replace(/\([^)]*\)/g, "")) && !DEV.test(t));
 
 (async () => {
   const { srv, base } = await serve();
   const browser = await chromium.launch();
   let fail = 0, n = 0;
-  for (const [slug, qs] of Object.entries(CASES)) {
+  for (const [slug, qs] of Object.entries(CASES).filter(([k]) => !ONLY.length || ONLY.includes(k))) {
     for (const q of qs) {
       const res = {};
-      for (const [k, rel] of [["en", slug + "/"], ["ne", "ne/" + slug + "/"]]) {
+      for (const [k, rel] of [["en", slug + "/"], [L, L + "/" + slug + "/"]]) {
         const p = await browser.newPage();
         const errs = [];
         p.on("pageerror", (e) => errs.push(e.message));
         await p.goto(base + rel + (q ? "?" + q : ""));
-        if (k === "ne") await p.evaluate((t) => { window.__EN = t; }, res.en.copyText);
         await p.waitForTimeout(400);
         res[k] = await p.evaluate(() => {
           const o = document.querySelector(".calc .out, #tout, .out");
           const english = [], w = document.createTreeWalker(o, NodeFilter.SHOW_TEXT);
           for (let t; (t = w.nextNode());) if (!t.parentElement.closest("script,style,noscript")) english.push(t.nodeValue.trim());
-          // The footnote of assumptions is worded differently on each page, so the figures are compared without it.
           const c = o.cloneNode(true);
           [...c.children].filter((x) => x.matches("p.small:not([id])")).forEach((x) => x.remove());
           document.body.appendChild(c);
           const text = c.innerText;
           c.remove();
-          return { text, nodes: english.filter(Boolean), copy: window.__EN ? TB.msg(window.__EN) : "" };
+          // What "Copy result" and "Share on WhatsApp" send, captured instead of sent.
+          const sent = {};
+          TB.copyText = (s) => { sent.copy = s; };
+          TB.whatsapp = (s) => { sent.wa = s; };
+          for (const [id, key] of [["tcopy", "copy"], ["twa", "wa"]]) { const b = document.getElementById(id); if (b && !b.disabled) b.click(); }
+          return { text, nodes: english.filter(Boolean), copy: sent.copy || "", wa: sent.wa || "" };
         });
         res[k].errs = errs;
-        if (k === "en") res[k].copyText = await p.evaluate(() => { const o = document.querySelector(".calc .out, #tout, .out"); return o ? o.innerText : ""; });
         await p.close();
       }
       n++;
-      const bad = [];
-      if (res.en.errs.length || res.ne.errs.length) bad.push("script errors: " + res.ne.errs.concat(res.en.errs).join("; "));
-      const a = nums(res.en.text.replace(/\d{4}-\d{2}/g, "")), b = nums(res.ne.text.replace(/\d{4}-\d{2}/g, ""));
-      if (a !== b) bad.push("figures differ\n  en: " + a.slice(0, 900) + "\n  ne: " + b.slice(0, 900));
-      const left = res.ne.nodes.filter((t) => /[A-Za-z]{4,}/.test(t.replace(OK, "").replace(/\([^)]*\)/g, "")) && !/[ऀ-ॿ]/.test(t));
+      const r = res[L], bad = [];
+      if (res.en.errs.length || r.errs.length) bad.push("script errors: " + r.errs.concat(res.en.errs).join("; "));
+      const a = nums(res.en.text.replace(/\d{4}-\d{2}/g, "")), b = nums(r.text.replace(/\d{4}-\d{2}/g, ""));
+      if (a !== b) bad.push("figures differ\n  en: " + a.slice(0, 900) + "\n  " + L + ": " + b.slice(0, 900));
+      const left = r.nodes.filter((t) => /[A-Za-z]{4,}/.test(t.replace(OK, "").replace(/\([^)]*\)/g, "")) && !DEV.test(t));
       if (left.length) bad.push("English left in the result: " + left.slice(0, 4).join(" | "));
-      // Hindi (not Nepali) wording left over: words Nepali does not use.
-      const HI = /(^|[\s(])(है|हैं|में|नहीं|लिए|आपका|आपकी|आपके|साल|कैलकुलेटर|वेतन)(?=[\s।,:)]|$)/;
-      const hi = res.ne.nodes.filter((t) => HI.test(t));
-      if (hi.length) bad.push("Hindi wording in the result: " + hi.slice(0, 4).join(" | "));
-      // Copy result / WhatsApp text: TB.msg on the English result, as tools.js does.
-      const cl = res.ne.copy.split("\n").map((t) => t.trim()).filter(Boolean);
-      const cleft = cl.filter((t) => /[A-Za-z]{4,}/.test(t.replace(OK, "").replace(/\([^)]*\)/g, "")) && !/[ऀ-ॿ]/.test(t));
-      if (cleft.length) bad.push("English left in the copy text: " + cleft.slice(0, 4).join(" | "));
-      if (bad.length) { fail++; console.log("FAIL ne/" + slug + "/ ?" + q + "\n  " + bad.join("\n  ")); }
+      for (const k of ["copy", "wa"]) {
+        const e = englishLines(r[k]);
+        if (e.length) bad.push("English left in " + k + " text: " + e.slice(0, 3).join(" | "));
+        if (res.en[k] && !r[k]) bad.push(k + " text missing");
+        if (res.en[k] && nums(res.en[k].replace(/https?:\/\/\S+/g, "").replace(/\d{4}-\d{2}/g, "")) !== nums(r[k].replace(/https?:\/\/\S+/g, "").replace(/\d{4}-\d{2}/g, ""))) bad.push(k + " figures differ");
+      }
+      const hin = (r.text + "\n" + r.copy + "\n" + r.wa).split("\n").filter((t) => HINDI.test(t));
+      if (hin.length) bad.push("Hindi left: " + hin.slice(0, 3).join(" | "));
+      if (bad.length) { fail++; console.log("FAIL " + L + "/" + slug + "/ ?" + q + "\n  " + bad.join("\n  ")); }
     }
   }
-  // The page chrome: html lang, the header bar, the footer note and the menu and footer link lists are in Nepali.
-  for (const slug of Object.keys(CASES)) {
+  for (const slug of Object.keys(CASES).filter((k) => !ONLY.length || ONLY.includes(k))) {
     const p = await browser.newPage();
-    await p.goto(base + "ne/" + slug + "/");
+    await p.goto(base + L + "/" + slug + "/");
     await p.waitForTimeout(500);
     const c = await p.evaluate(() => ({ lang: document.documentElement.lang, menu: document.querySelector("details.menu summary").textContent,
       foot: document.querySelector("footer > .w > p").textContent, priv: document.querySelector("footer .tb-priv").textContent,
+      body: document.body.innerText,
       links: [...document.querySelectorAll(".mp a, .mp b, footer nav.sitemap a, footer nav.sitemap h2")].map((a) => a.textContent.trim()) }));
     n++;
     const bad = [];
-    if (c.lang !== "ne") bad.push("html lang is " + c.lang);
-    if (!/[ऀ-ॿ]/.test(c.menu) || !/[ऀ-ॿ]/.test(c.foot) || !/[ऀ-ॿ]/.test(c.priv)) bad.push("header or footer not in Nepali: " + c.menu + " | " + c.foot.slice(0, 40) + " | " + c.priv.slice(0, 40));
+    if (c.lang !== L) bad.push("html lang is " + c.lang);
+    if (!DEV.test(c.menu) || !DEV.test(c.foot) || !DEV.test(c.priv)) bad.push("header or footer not in " + NAME + ": " + c.menu + " | " + c.foot.slice(0, 40) + " | " + c.priv.slice(0, 40));
     const en = c.links.filter((t) => MENU_EN.includes(t));
-    if (en.length || !c.links.some((t) => /[ऀ-ॿ]/.test(t))) bad.push("menu or footer links in English: " + en.join(", "));
-    if (bad.length) { fail++; console.log("FAIL ne/" + slug + "/ chrome\n  " + bad.join("\n  ")); }
+    if (en.length || !c.links.some((t) => DEV.test(t))) bad.push("menu or footer links in English: " + en.join(", "));
+    const hin = c.body.split("\n").filter((t) => HINDI.test(t) && !/हिन्दी/.test(t.trim()) );
+    if (hin.length) bad.push("Hindi left on the page: " + hin.slice(0, 3).join(" | "));
+    if (/[०-९]/.test(c.body)) bad.push("Devanagari digits on the page");
+    if (bad.length) { fail++; console.log("FAIL " + L + "/" + slug + "/ chrome\n  " + bad.join("\n  ")); }
     await p.close();
   }
   await browser.close(); srv.close();

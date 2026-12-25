@@ -304,3 +304,42 @@ P[:0] = [
     (r"^about (−?₹[\d,.]+)$", "करिब $1"),
 ]
 # ==== end round 60 ====
+
+
+# ==== Nepali: the text that "Copy result" and "Share on WhatsApp" send (tools.js text0(), each calculator's share) ====
+# The copied text has no tags, so every pattern and entry with <em> also gets a twin without it (__init__.py _plain_p()).
+from tools.i18n.rx import EM, EM2  # noqa: E402
+P[:0] = [
+    (r"^Worked on tax year (\d{4}-\d{2})\. (\S+)$", "कर वर्ष $1 अनुसार। $2"),
+    (r"^Worked on tax year (\d{4}-\d{2})\.$", "कर वर्ष $1 अनुसार।"),
+    (r"^My income tax for (\d{4}-\d{2}): " + A + r" in the (new|old) regime, " + A + r" less than the other\.$",
+     "$1 का लागि मेरो आयकर: $3 व्यवस्थामा $2, अर्कोभन्दा $4 कम।"),
+    (r"^My income tax for (\d{4}-\d{2}): " + A + r"\.$", "$1 का लागि मेरो आयकर: $2।"),
+    (r"^My income tax for (\d{4}-\d{2}) in the (new|old) regime: " + A + r"\.$", "$1 का लागि मेरो आयकर, $2 व्यवस्थामा: $3।"),
+    (r"^My income tax for (\d{4}-\d{2}): " + A + r" to pay\.$", "$1 का लागि मेरो आयकर: $2 तिर्न बाँकी।"),
+    (r"^My income tax for (\d{4}-\d{2}): nothing to pay or get back\.$", "$1 का लागि मेरो आयकर: न तिर्नुपर्ने, न फिर्ता पाउने।"),
+    (r"^My estimated income tax refund for (\d{4}-\d{2}): " + A + r"\.$", "$1 का लागि मेरो अनुमानित आयकर रिफन्ड: $2।"),
+    (r"^My tax-free HRA for (\d{4}-\d{2}): " + A + r" a year\.$", "$1 का लागि मेरो करमुक्त HRA: वर्षमा $2।"),
+    (r"^My in-hand salary on a CTC of " + A + r": about " + A + r" a month\.$",
+     "$1 को CTC मा मेरो हातमा आउने तलब: महिनामा करिब $2।"),
+    (r"^I can still save " + A + r" in tax before 31 March with the old regime\. Check yours:$",
+     "पुरानो व्यवस्थामा 31 मार्चअघि म अझै $1 कर बचाउन सक्छु। तपाईंको पनि जाँच्नुहोस्:"),
+    (r"^(.+): my advance tax for (\d{4}-\d{2})\.$", "$1: $2 का लागि मेरो अग्रिम कर।"),
+    (r"^Tax on these sales: " + EM + A + EM2 + r"$", "यी बिक्रीमा कर: $1$2$3"),
+    (r"^A net capital loss of " + EM + A + EM2 + r"$", "खुद पुँजीगत घाटा: $1$2$3"),
+    (r"^No more TDS: you are " + EM + A + EM2 + r" over$", "थप TDS छैन: तपाईंले $1$2$3 बढी तिरिसक्नुभएको छ"),
+    (r"^Tax year " + EM + r"(\d{4}-\d{2})" + EM2 + r", under the Income-tax Act, 2025$", "कर वर्ष $1$2$3, आयकर ऐन, 2025 अन्तर्गत"),
+    (r"^Financial year (\d{4}-\d{2}): " + EM + r"assessment year (\d{4}-\d{2})" + EM2 + r", under the Income-tax Act, 1961$",
+     "आर्थिक वर्ष $1: $2निर्धारण वर्ष $3$4, आयकर ऐन, 1961 अन्तर्गत"),
+    # the print sheet (site.js TB.printSummary) and the year picker, which the shared scripts write in English
+    (r"^Printed on " + D + r"$", "प्रिन्ट गरेको मिति: $1"),
+    (r"^Information, not advice\. Not an official computation or form\. Made with TaxBachat on " + D + r"; figures for tax year (\d{4}-\d{2})\.$",
+     "जानकारी, सल्लाह होइन। यो कुनै आधिकारिक हिसाब वा फारम होइन। TaxBachat मा $1 मा बनाइएको; अङ्कहरू कर वर्ष $2 का।"),
+    (r"^Information, not advice\. Not an official computation or form\. Made with TaxBachat on " + D + r"\.$",
+     "जानकारी, सल्लाह होइन। यो कुनै आधिकारिक हिसाब वा फारम होइन। TaxBachat मा $1 मा बनाइएको।"),
+    (r"^(\d{4}-\d{2}) \(file now\)$", "$1 (अहिले रिटर्न भर्नुहोस्)"),
+    # a "label: value" line whose label itself has a colon (the first ": " is not the label's end)
+    (r"^((?:PPF|Sukanya): [^:]+): (.+)$", "$1: $2"),
+    (r"^(Your co-owner’s share: (?:interest|principal)): (.+)$", "$1: $2"),
+]
+# ==== end Nepali copy and WhatsApp text ====

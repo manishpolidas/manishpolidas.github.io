@@ -56,6 +56,8 @@ E = {
 }
 
 P = [
+    # "Copy result": a row as "label: value", where the value is a year span or a note (TB.msg would translate the label only)
+    (r"^(Date or year|Year|Financial year \(previous year\)|Assessment year|Law): (.+)$", "$1: $2"),
     # tax-year-converter
     (r"^Financial year (\d{4}-\d{2})$", "आर्थिक वर्ष $1"),
     (r"^Earned on " + D + r"$", "आयको मिति: $1"),

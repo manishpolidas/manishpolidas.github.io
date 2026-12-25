@@ -96,3 +96,11 @@ P = [
     (r"^Income from " + D + r" is tax year (\d{4}-\d{2}) \(Income-tax Act, 2025, no assessment year\)\.$",
      "$1 निफ्राय आया खाजना बोसोर $2 नि (आय खाजना आइन, 2025, एसेसमेन्ट बोसोर गैया)।"),
 ]
+
+# ---- Copy result: "label: value" lines (TB.msg translates a whole line, else only the label before ": ")
+E.update({"Date or year": "तारिख एबा बोसोर", "Year": "बोसोर", "Law": "आइन", "Assessment year": "एसेसमेन्ट बोसोर (assessment year)",
+          "Financial year (previous year)": "बित्त बोसोर (सिगांनि बोसोर, previous year)"})
+P[:0] = [
+    (r"^(Date or year|Year|Assessment year|Law|Financial year \(previous year\)): (.+)$", "$1: $2"),
+    (r"^Earned on " + D + r"$", "आय जानाय तारिख: $1"),
+]

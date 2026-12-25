@@ -703,3 +703,61 @@ E.update({
     "Your return so far: CAGR and XIRR": "दासिम सिम नोंथांनि रिटार्न: CAGR आरो XIRR",
 })
 # ==== end round 62 ====
+
+
+# ==== A4: words the shared scripts write in every language (site.js, tools.js, rbar.js; add-only block) ====
+# The English keys are the same for every language: RUNTIME_KEYS in tools/i18n/site.py.
+E.update({
+    "(file now)": "(दासिम रिटार्न फाइल खालाम)",
+    "Skip to calculator": "कैलकुलेटरआव थां",
+    "Result": "फिथाइ",
+    "See result": "फिथाइ नाय",
+    "Your inputs": "नोंथांनि लिरनाय अनजिमाफोर",
+    "Printed on {day}": "प्रिन्ट खालामनाय तारिख: {day}",
+    "Information, not advice. Not an official computation or form.": "फोरमायथि, बुद्धि नङा। बेयो सरकारि हिसाब एबा फर्म नङा।",
+    "Made with TaxBachat on {day}.": "TaxBachat जों {day} आव बानायनाय।",
+    "Made with TaxBachat on {day}; figures for tax year {year}.": "TaxBachat जों {day} आव बानायनाय; अनजिमाफोरा खाजना बोसोर {year} नि।",
+})
+# ==== end A4 ====
+
+# ==== Bodo: verdicts as "Copy result" and WhatsApp send them (tags stripped) ====
+E.update({"No advance tax needed": "एडभान्स खाजना नांगौ नङा", "No advance tax for you": "नोंथांनि थाखाय एडभान्स खाजना गैया",
+          "No tax on these sales": "बे फाननायफोराव खाजना गैया", "Your advance tax is fully paid": "नोंथांनि एडभान्स खाजना गासैबो होखांबाय",
+          "Your advance tax was fully paid": "नोंथांनि एडभान्स खाजना गासैबो होखांदोंमोन",
+          "No interest or fee on these dates": "बे तारिखफोराव जेबो सुद एबा फि गैया",
+          "No tax on these withdrawals": "बे बोखावनायफोराव खाजना गैया",
+          "The new regime is cheaper for you": "नोंथांनि थाखाय गोदान बेबस्थाया खम खाजनानि",
+          "Even filled up, the old regime costs the same as the new": "गासैबो आबुंब्लाबो गोजाम बेबस्थायाव गोदाननि समान खाजना लागोन",
+          "The window for 2026-27 has closed": "2026-27 नि थाखाय बे समआ जोबबाय",
+          "Your tax: nil": "नोंथांनि खाजना: लाथि"})
+
+# ==== Bodo: the offline fallback page, offline/brx/ (the English tools/offline.py page with this table applied) ====
+E.update({
+    "Working offline": "अफलाइनआव बाहायनाय",
+    "You are offline, or this page has not been opened here before": "नोंथां अफलाइनआव दं, एबा बे बिलाइखौ बेयाव सिगाङाव खेवखाङा",
+    "TaxBachat keeps the pages you have already opened on this device, so they still open when the network is gone. This one has not been opened here yet, so there is no copy to show. Connect and open it once, and it will be there next time.":
+        "नोंथां सिगाङाव खेवनाय बिलाइफोरखौ TaxBachat आ बे डिभाइसआव दोनो, बेनिखायनो नेटवर्क गैयाब्लाबो बेफोरा खेवजायो। बे बिलाइखौ बेयाव दासिम खेवखाङा, बेनिखायनो दिन्थिनो जेबो कपि गैया। नेटवर्कजों सोमोन्दो खालामनानै खेबसे खेव, उननि खेपआव बेयो बेयाव थागोन।",
+    "Go to the home page": "गाहाय बिलाइयाव थां",
+    "How offline use works": "अफलाइन बाहायनाया माबोरै हाबा मावो",
+    "The first time you open a page, your browser keeps a copy of it, and of the scripts and styles it needs, on this device only.":
+        "नोंथां गिबि खेप मोनसे बिलाइ खेवब्ला, नोंथांनि ब्राउजारआ बेनि आरो बेनो नांगौ स्क्रिप्ट आरो स्टाइलफोरनि मोनसे कपि बे डिभाइसआवल' दोनो।",
+    "With a network, you always get the latest page. Without one, you get the saved copy, and the page says “Available offline”.":
+        "नेटवर्क दंब्ला नोंथां जेब्लाबो गोदान बिलाइ मोनो। गैयाब्ला सेभ खालामनाय कपि मोनो, आरो बिलाइया “अफलाइनआवबो मोनो” बुङो।",
+    "The calculators work the same offline: they run in your browser, and what you type is never sent anywhere.":
+        "कैलकुलेटरफोरा अफलाइनआवबो बेबादिल' हाबा मावो: बेफोरा नोंथांनि ब्राउजारआव हाबा मावो, आरो नोंथांनि लिरनाया जेराबो हरजाया।",
+    "The PDF reader and the photo reader (OCR) are large. They are saved only after you have used them once.":
+        "PDF फरायग्रा आरो फट' फरायग्रा (OCR) गेदेर। नोंथां बेफोरखौ खेबसे बाहायनायनि उनावल' सेभ जायो।",
+    "Figures and dates on a saved page are as they were when you last opened it. Check the home page when you are back online.":
+        "सेभ खालामनाय बिलाइनि अनजिमा आरो तारिखफोरा नोंथां जोबथा खेप खेवनाय समनि बादिल'। फिन अनलाइनआव फैब्ला गाहाय बिलाइ नायसं।",
+    "Install it like an app": "बेखौ एप बादि इनस्टल खालाम",
+    "On a phone or computer where your browser allows it, an “Install app” button appears at the bottom of the page. It adds a TaxBachat icon to your home screen or desktop. It is the same site, opened in its own window, and it is not an official app of any government body.":
+        "नोंथांनि ब्राउजारआ हो होनाय फन एबा कम्पिउटाराव बिलाइनि गाहायाव “एप इनस्टल खालाम” बुटाम दिन्थियो। बेयो नोंथांनि होम स्क्रिन एबा डेस्कटपआव TaxBachat नि आइकन दाजाबो। बेयो बेखौल' साइट, गावनि उइन्डआव खेवजायो, आरो बेयो जेबो सरकारि अनस्थानि एप नङा।",
+    "Remove the saved copy": "सेभ खालामनाय कपि होखार",
+    "Clear this site’s data in your browser.": "नोंथांनि ब्राउजारआव बे साइटनि डेटा होखार।",
+    "explains what is kept and how to clear it. Information, not advice.": "मा दोनो आरो बेखौ माबोरै होखारगोन, बेखौ बुङो। फोरमायथि, बुद्धि नङा।",
+    "Works offline and installable | TaxBachat": "अफलाइनआवबो हाबा मावो, इनस्टल खालामनो हायो | TaxBachat",
+    "Works offline and installable": "अफलाइनआवबो हाबा मावो, इनस्टल खालामनो हायो",
+    "TaxBachat keeps the pages you open on your own device, so they open without a network. How it works, and how to install it or clear it.":
+        "नोंथां खेवनाय बिलाइफोरखौ TaxBachat आ नोंथांनि गावनि डिभाइसआव दोनो, बेनिखायनो नेटवर्क गैयाबो बेफोरा खेवजायो। बेयो माबोरै हाबा मावो, आरो बेखौ माबोरै इनस्टल एबा होखारगोन।",
+})
+# ==== end offline ====

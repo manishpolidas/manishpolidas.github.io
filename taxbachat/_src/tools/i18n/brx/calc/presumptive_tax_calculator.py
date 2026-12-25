@@ -166,7 +166,7 @@ P = [
     (r"^you would have to keep books; no audit, since your total income stays within the " + A + r" basic exemption$",
      "नोंथांहा हिसाब बहि दोननांगोन; अडिट नङा, मानोना नोंथांनि गासै आया $1 नि बेसिक रेहाइनि सिङाव दं"),
     (r"^Declaring that instead of " + A + r" would (.+?), but (you would have to .+?)\. If you used the scheme in any of the last five years, you also couldn’t use it for the next five\.$",
-     "$1 नि सलाव बेखौ घोसना खालामब्ला $2, नाथाय $3। नोंथां सिगांनि 5 बोसोरनि जायखिजाया बोसोराव बे आसार लादोंमोनब्ला, उननि 5 बोसोरबो बेखौ लानो हाया।"),
+     "$1 नि सलाव बेखौ घोसना खालामब्ला $2, नाथाय $3। नोंथां सिगांनि मोनबा बोसोरनि जायखिजाया बोसोराव बे आसार लादोंमोनब्ला, उननि मोनबा बोसोरबो बेखौ लानो हाया।"),
     (r"^Declaring that instead of " + A + r" would (.+?), but (you would have to .+?)\.$", "$1 नि सलाव बेखौ घोसना खालामब्ला $2, नाथाय $3।"),
     (r"^Your books show more: " + A + r"\.$", "नोंथांनि हिसाबआ बांसिन दिन्थियो: $1।"),
     (r"^The scheme takes " + A + r" as your profit whatever you actually earn; you may declare more if you choose\.$",

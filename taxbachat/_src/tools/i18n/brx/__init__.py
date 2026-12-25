@@ -7,6 +7,8 @@ for a Bodo-speaking reviewer).
 
 The table is merged by tools/i18n/engine.py: E = ui.E then each page's E in SLUGS order; W = words.W then each page's
 W in SLUGS order; P = each page's P in P_ORDER, then runtime.P (a page's patterns before the shared catch-alls)."""
+import re
+
 from tools import i18n
 from tools.i18n import engine
 from tools.i18n.brx import runtime, ui, words
@@ -29,16 +31,43 @@ SLUGS = ["old-vs-new", "income-tax-calculator", "hra-calculator", "in-hand-salar
          "gratuity-calculator", "ppf-ssy-keep-alive-checker",
          "presumptive-tax-calculator", "senior-citizen-tax-calculator", "home-loan-tax-calculator",
          "share-capital-gains-calculator", "crypto-tax-calculator", "rental-income-tax-calculator",
-         "swp-tax-calculator", "tds-late-interest-fee-calculator", "business-structure-tax-comparison"]
+         "swp-tax-calculator", "tds-late-interest-fee-calculator", "business-structure-tax-comparison",
+         "property-purchase-tds-calculator"]
 # The order the pages' own P lists go in: the pages added later first, so an older catch-all (such as "<b>..</b> rest")
 # in an earlier page's list doesn't take a newer page's sentences. The first six pages' patterns are in runtime.py.
-P_ORDER = ["swp-tax-calculator", "tds-late-interest-fee-calculator", "business-structure-tax-comparison",
+P_ORDER = ["property-purchase-tds-calculator", "swp-tax-calculator", "tds-late-interest-fee-calculator", "business-structure-tax-comparison",
            "share-capital-gains-calculator", "crypto-tax-calculator", "rental-income-tax-calculator",
            "presumptive-tax-calculator", "senior-citizen-tax-calculator", "home-loan-tax-calculator",
            "gratuity-calculator", "ppf-ssy-keep-alive-checker",
            "tds-rest-of-year-calculator", "tax-year-converter"]
 
 CALC = {s: load(s) for s in SLUGS}
+
+
+def _untag(m):
+    """Tag-less copies of a module's entries with <em>/<b> in them: "Copy result" and WhatsApp send the text with the
+    tags stripped (static/tools.js), so each tagged sentence also gets an entry without them."""
+    tag = re.compile(r"</?(?:em|b)>")
+    for k, v in list(m.E.items()):
+        k2 = tag.sub("", k)
+        if k2 != k and k2 not in m.E:
+            m.E[k2] = tag.sub("", v)
+    have, out = {rx for rx, _ in m.P}, []
+    for rx, t in m.P:  # the copy goes right after its original, before any later catch-all
+        out.append((rx, t))
+        rx2 = tag.sub("", rx)
+        bare = re.sub(r"\(\?:[^()]*\)|\([^()]*\)|\[[^\]]*\]|\\.", "", rx2)  # the regex's own literal words
+        if rx2 != rx and rx2 not in have and len(re.findall(r"[A-Za-z]", bare)) >= 4:  # never a bare catch-all
+            out.append((rx2, tag.sub("", t)))
+            have.add(rx2)
+    m.P[:] = out
+
+
+for _m in [ui, runtime] + list(CALC.values()):
+    for _a in ("E", "P"):
+        if not hasattr(_m, _a):
+            setattr(_m, _a, {} if _a == "E" else [])
+    _untag(_m)
 assert set(P_ORDER) <= set(SLUGS) and not [s for s in SLUGS if s not in P_ORDER and CALC[s].P]
 PAGES = {s: CALC[s].PAGE for s in SLUGS}
 SHORT, EMPTY = ui.SHORT, ui.EMPTY

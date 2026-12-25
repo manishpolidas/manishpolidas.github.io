@@ -175,6 +175,7 @@ def tools(ui):
                  "transport-allowance-for-employees-with-a-disability", "uniform-allowance",
                  "travel-and-daily-allowances-for-work"],
         next=[("special-allowances-calculator", "Remote, field and other special allowances"),
+              ("lta-block-tracker", "LTA journeys left in 2026 to 2029"),
               ("old-vs-new", "Old regime or new?")],
         sections=[
             ("How it is worked out", ui.steps([
@@ -189,7 +190,8 @@ def tools(ui):
                 ("LTA: the carry-over", "Rule 278(3) and (4): if you did not use it in a block, the first journey in "
                  "the first calendar year of the next block (2026) is exempt too, and it does not count toward that "
                  "block’s two. The calculator gives this to your first 2026 journey when you got fewer than two "
-                 "journeys exempt in 2022 to 2025."),
+                 "journeys exempt in 2022 to 2025. To count the journeys you have left in 2026 to 2029, use the "
+                 + ui.tool("lta-block-tracker", "LTA block tracker") + "."),
                 ("Education and hostel", "₹3,000 and ₹9,000 a month for each child, for at most two children (rule "
                  "280(2) Table Sl. Nos. 7 and 8), compared with what you get each month."),
                 ("Disability transport", "₹15,000 a month in a metro city and ₹8,000 elsewhere, plus the dearness "

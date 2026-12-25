@@ -72,7 +72,13 @@ const CASES = {
     "pr=600000&own=1&turn=5000000&kind=prof", "pr=3000000&own=1&turn=400000000", "pr=300000&own=1&turn=20000000", "pr=3000000&own=1&turn=2000000",
     "pr=3000000&own=2&cap=1000000&ir=15", "pr=300000&own=2&cap=5000000&ir=12", "pr=3000000&own=2&rem=5000000", "pr=200000&own=2&rem=300000",
     "pr=3000000&own=2&csal=5000000", "pr=3000000&own=2&csal=1000000", "pr=3000000&own=2&pay=none", "pr=3000000&own=1&pay=none",
-    "pr=30000000&own=3&oth=500000&ded=150000&age=65", "pr=150000000&own=2", "pr=1000000&own=1&turn=20000000&kind=biz&cash=19000000"]
+    "pr=30000000&own=3&oth=500000&ded=150000&age=65", "pr=150000000&own=2", "pr=1000000&own=1&turn=20000000&kind=biz&cash=19000000"],
+  "property-purchase-tds-calculator": [ex("property-purchase-tds-calculator"), "", "price=4000000", "price=4900000&sdv=5200000",
+    "price=4900000&sdv=4000000", "price=6000000&sdv=5500000", "land=agri&price=7500000", "res=nri&price=7500000",
+    "price=8000000&bs_1=50&bs_2=50", "price=8000000&bs_1=30&bs_2=30&am_1=4000000&dt_1=2026-06-15&am_2=4000000&dt_2=2027-03-20",
+    "price=7500000&ss_1=60&ss_2=40&sp_2=n&am_1=2500000&dt_1=2026-12-10&am_2=5000000&dt_2=2027-01-31",
+    "price=7500000&am_1=1000000&am_2=2000000", "price=6000000&sdv=600000000&am_1=100000&dt_1=2026-05-01",
+    "price=9000000&sdv=12000000&bs_1=40&bs_2=60&ss_1=50&ss_2=50&sp_1=n&am_1=3000000&dt_1=2026-04-05&am_2=6000000&dt_2=2026-09-30"]
 };
 // Every built Santali calculator page needs at least one input set above.
 {
@@ -95,7 +101,7 @@ const MENU_EN = ["Tax breaks", "Tax calendar", "Ask a question", "Tax myths", "T
     if (!fs.existsSync(f)) continue;
     const h = fs.readFileSync(f, "utf8");
     if (h.length > 100 * 1024) bad.push(d + ": " + h.length + " bytes (over 100 KB)");
-    if (d !== "../offline/sat" && !/<script src="[^"]*assets\/i18n\/sat\.js\?v=[0-9a-f]+" defer><\/script><script src="[^"]*assets\/i18n\.js\?v=[0-9a-f]+" defer>/.test(h)) bad.push(d + ": does not load assets/i18n/sat.js then assets/i18n.js");
+    if (d !== "../offline/sat" && !/<script src="[^"]*assets\/i18n\/sat\.js\?v=[0-9a-f]+" defer><\/script>(?:<script src="[^"]*assets\/i18n\/sat\/[a-z0-9-]+\.js\?v=[0-9a-f]+" defer><\/script>)?<script src="[^"]*assets\/i18n\.js\?v=[0-9a-f]+" defer>/.test(h)) bad.push(d + ": does not load assets/i18n/sat.js (+ its chunk, assets/i18n/sat/<slug>.js) then assets/i18n.js");
     const text = new Set(h.replace(/<(script|style|noscript)\b[\s\S]*?<\/\1>/g, "").split(/<[^>]*>/).map((t) => t.trim()));
     const left = MENU_EN.filter((t) => text.has(t));
     if (left.length) bad.push(d + ": English labels left: " + left.join(", "));

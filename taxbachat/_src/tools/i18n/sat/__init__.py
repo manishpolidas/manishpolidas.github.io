@@ -29,8 +29,9 @@ SLUGS = ["old-vs-new", "income-tax-calculator", "hra-calculator", "in-hand-salar
          "gratuity-calculator", "ppf-ssy-keep-alive-checker",
          "presumptive-tax-calculator", "senior-citizen-tax-calculator", "home-loan-tax-calculator",
          "share-capital-gains-calculator", "crypto-tax-calculator", "rental-income-tax-calculator",
-         "swp-tax-calculator", "tds-late-interest-fee-calculator", "business-structure-tax-comparison"]
-P_ORDER = ["swp-tax-calculator", "tds-late-interest-fee-calculator", "business-structure-tax-comparison",
+         "swp-tax-calculator", "tds-late-interest-fee-calculator", "business-structure-tax-comparison",
+         "property-purchase-tds-calculator"]
+P_ORDER = ["property-purchase-tds-calculator", "swp-tax-calculator", "tds-late-interest-fee-calculator", "business-structure-tax-comparison",
            "share-capital-gains-calculator", "crypto-tax-calculator", "rental-income-tax-calculator",
            "presumptive-tax-calculator", "senior-citizen-tax-calculator", "home-loan-tax-calculator",
            "gratuity-calculator", "ppf-ssy-keep-alive-checker",

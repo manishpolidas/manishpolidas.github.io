@@ -101,7 +101,9 @@ const CASES = {
     "pr=600000&own=1&turn=5000000&kind=prof", "pr=3000000&own=1&turn=400000000", "pr=300000&own=1&turn=20000000", "pr=3000000&own=1&turn=2000000",
     "pr=3000000&own=2&cap=1000000&ir=15", "pr=300000&own=2&cap=5000000&ir=12", "pr=3000000&own=2&rem=5000000", "pr=200000&own=2&rem=300000",
     "pr=3000000&own=2&csal=5000000", "pr=3000000&own=2&csal=1000000", "pr=3000000&own=2&pay=none", "pr=3000000&own=1&pay=none",
-    "pr=30000000&own=3&oth=500000&ded=150000&age=65", "pr=150000000&own=2", "pr=1000000&own=1&turn=20000000&kind=biz&cash=19000000"]
+    "pr=30000000&own=3&oth=500000&ded=150000&age=65", "pr=150000000&own=2", "pr=1000000&own=1&turn=20000000&kind=biz&cash=19000000"],
+  // ---- round-64 penalty-and-waiver-calculator
+  "penalty-and-waiver-calculator": [ex("penalty-and-waiver-calculator"), "", "yr=2026-27&kind=under&got=2026-12-10&inc=1400000&ass=2000000", "yr=2026-27&kind=g&got=2026-12-10&inc=1400000&ass=2000000", "yr=2026-27&kind=mis&got=2026-12-10&inc=1400000&ass=2000000&app=yes", "yr=2026-27&kind=mis&got=2026-12-10&inc=1400000&ass=2000000&paid=no", "yr=2026-27&kind=mis&got=2026-10-15&inc=1400000&ass=2000000", "yr=2025-26&kind=mis&got=2026-02-10&inc=1000000&ass=1500000&rg=old", "yr=2025-26&kind=g&inc=1000000&ass=1500000&rg=old", "yr=2024-25&kind=under&got=2026-12-20&inc=900000&ass=1300000", "yr=2026-27&kind=under&ret=no&ass=1000000&rg=old", "inc=1500000&ass=1500000"]
 };
 // Every built Maithili calculator page needs at least one input set above.
 {

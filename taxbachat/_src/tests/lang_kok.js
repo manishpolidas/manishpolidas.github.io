@@ -82,7 +82,9 @@ const CASES = {
     "price=8000000&bs_1=50&bs_2=50", "price=8000000&bs_1=30&bs_2=30&am_1=4000000&dt_1=2026-06-15&am_2=4000000&dt_2=2027-03-20",
     "price=7500000&ss_1=60&ss_2=40&sp_2=n&am_1=2500000&dt_1=2026-12-10&am_2=5000000&dt_2=2027-01-31",
     "price=7500000&am_1=1000000&am_2=2000000", "price=6000000&sdv=600000000&am_1=100000&dt_1=2026-05-01",
-    "price=9000000&sdv=12000000&bs_1=40&bs_2=60&ss_1=50&ss_2=50&sp_1=n&am_1=3000000&dt_1=2026-04-05&am_2=6000000&dt_2=2026-09-30"]
+    "price=9000000&sdv=12000000&bs_1=40&bs_2=60&ss_1=50&ss_2=50&sp_1=n&am_1=3000000&dt_1=2026-04-05&am_2=6000000&dt_2=2026-09-30"],
+  // ---- round-64 penalty-and-waiver-calculator
+  "penalty-and-waiver-calculator": [ex("penalty-and-waiver-calculator"), "", "yr=2026-27&kind=under&got=2026-12-10&inc=1400000&ass=2000000", "yr=2026-27&kind=g&got=2026-12-10&inc=1400000&ass=2000000", "yr=2026-27&kind=mis&got=2026-12-10&inc=1400000&ass=2000000&app=yes", "yr=2026-27&kind=mis&got=2026-12-10&inc=1400000&ass=2000000&paid=no", "yr=2026-27&kind=mis&got=2026-10-15&inc=1400000&ass=2000000", "yr=2025-26&kind=mis&got=2026-02-10&inc=1000000&ass=1500000&rg=old", "yr=2025-26&kind=g&inc=1000000&ass=1500000&rg=old", "yr=2024-25&kind=under&got=2026-12-20&inc=900000&ass=1300000", "yr=2026-27&kind=under&ret=no&ass=1000000&rg=old", "inc=1500000&ass=1500000"]
 };
 // Every built Konkani calculator page needs at least one input set above.
 const LDIR = path.join(SITE, CODE);

@@ -1,0 +1,17 @@
+{
+ "_note": "round-64 penalty-and-waiver-calculator: input sets for every language (tests/i18n_parity.js)",
+ "penalty-and-waiver-calculator": [
+  "@example",
+  "",
+  "yr=2026-27&kind=under&got=2026-12-10&inc=1400000&ass=2000000",
+  "yr=2026-27&kind=g&got=2026-12-10&inc=1400000&ass=2000000",
+  "yr=2026-27&kind=mis&got=2026-12-10&inc=1400000&ass=2000000&app=yes",
+  "yr=2026-27&kind=mis&got=2026-12-10&inc=1400000&ass=2000000&paid=no",
+  "yr=2026-27&kind=mis&got=2026-10-15&inc=1400000&ass=2000000",
+  "yr=2025-26&kind=mis&got=2026-02-10&inc=1000000&ass=1500000&rg=old",
+  "yr=2025-26&kind=g&inc=1000000&ass=1500000&rg=old",
+  "yr=2024-25&kind=under&got=2026-12-20&inc=900000&ass=1300000",
+  "yr=2026-27&kind=under&ret=no&ass=1000000&rg=old",
+  "inc=1500000&ass=1500000"
+ ]
+}

@@ -1883,6 +1883,19 @@ Q("business-limits-room-left", "biz", "Which business limits have I crossed this
   kw="business turnover limits audit books gst registration presumptive 58 62 63 44ad 44ab 44aa room crossed", s=["itd"],
   ck="2026-12-25")
 # ---- END round-64 business-limits-meter
+# ---- BEGIN round-64 penalty-and-waiver-calculator (sections 439 and 440 of the 2025 Act; Finance Act, 2026 sections 21, 98, 99)
+Q("penalty-waiver", "filing", "Can the penalty for under-reporting or misreporting income be waived?",
+  "The penalty is 50% of the tax on under-reported income, or 200% for misreporting (section 439, the old 270A). Under section 440 "
+  "(the old 270AA), as changed by the Finance Act, 2026, you can apply to the Assessing Officer for a waiver if you pay the tax and "
+  "interest in the order by the demand date, file no appeal and apply within one month from the end of the month you received the "
+  "order. For misreporting you also pay additional income-tax of 100% of that tax (120% for unexplained income under section 195) in "
+  "place of the penalty. Giving up the appeal is a real choice: talk to a tax professional first.",
+  tl=["penalty-and-waiver-calculator", "notice-explainer", "unexplained-cash-tax-calculator"],
+  alt=["270aa immunity", "penalty waiver income tax", "section 440 immunity", "misreporting penalty waiver", "under reporting penalty 50%",
+       "200% penalty", "immunity from penalty and prosecution", "penalty in lieu additional tax", "appeal or pay penalty",
+       "penalty maaf kaise kare"],
+  kw="penalty waiver immunity 270a 270aa 439 440 under-reporting misreporting appeal lieu additional", s=["itd"])
+# ---- END round-64 penalty-and-waiver-calculator
 
 
 def _curly(x):

@@ -83,3 +83,4 @@ speakers say them; replace any that have a common Maithili word.
 
 - [ ] `calc/reinvestment_deadline_tracker.py` (page mai/reinvestment-deadline-tracker/): the reinvestment last dates for a long-term gain (sections 82, 85, 86): the form labels, the status words, the clawback warnings and the two "Before you rely on it" sections. Machine-assisted draft: check the terms for "Capital Gains Account Scheme" (kept close to English), "lock-in" and "deposit", and that section numbers (82, 85, 86, 54, 54EC, 54F) are as in English.
 - [ ] `calc/business_limits_meter.py` (business-limits-meter): the business limits meter: PAGE, the form, the status of each limit, the notes and the four patterns (verdict, receipts line, share of receipts, share text).
+- [ ] `calc/penalty_and_waiver_calculator.py` (mai/penalty-and-waiver-calculator/): जुर्माना (penalty), माफी (waiver), कम आय देखाएब (under-reporting), गलत जानकारी (misreporting), कर निर्धारण अधिकारी; धारा संख्या अंग्रेजी जकाँ।

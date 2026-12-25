@@ -1,0 +1,67 @@
+{
+ "page": "penalty-and-waiver-calculator/",
+ "fn": "penalty-and-waiver-calculator",
+ "today": "2026-12-25",
+ "cases": [
+  {
+   "name": "Nothing typed: empty state, no error",
+   "in": {},
+   "expect": { "empty": true, "n.pen": 0 }
+  },
+  {
+   "name": "2026-27, misreporting, return 14,00,000, order 20,00,000, new regime: tax on 20L = (20,000+40,000+60,000+80,000) x 1.04 = 2,08,000; on 14L = 90,000 x 1.04 = 93,600; tax on 6L = 1,14,400; penalty 200% = 2,28,800; 100% in lieu = 1,14,400; received 10 Dec 2026, apply by 31 January 2027",
+   "in": { "yr": "2026-27", "kind": "mis", "got": "2026-12-10", "inc": 1400000, "ass": 2000000, "rg": "new", "ret": "yes", "paid": "yes", "app": "no" },
+   "expect": { "n.ur": 600000, "n.tax": 114400, "n.pen": 228800, "n.lieu": 114400, "n.save": 114400, "n.ok": 1, "n.act": 2025, "n.last": "2027-01-31", "verdict": "~₹1,14,400", "sub": "~31 January 2027" }
+  },
+  {
+   "name": "Same, under-reporting: penalty 50% of 1,14,400 = 57,200; waiver with no extra tax",
+   "in": { "yr": "2026-27", "kind": "under", "got": "2026-12-10", "inc": 1400000, "ass": 2000000, "rg": "new" },
+   "expect": { "n.pen": 57200, "n.lieu": 0, "n.save": 57200, "n.ok": 1, "verdict": "~no extra tax" }
+  },
+  {
+   "name": "Section 195 income (439(11)(g)) of 6,00,000: tax 30% + 25% surcharge + 4% cess = 2,34,000; penalty 4,68,000; 120% in lieu = 2,80,800",
+   "in": { "yr": "2026-27", "kind": "g", "got": "2026-12-10", "inc": 1400000, "ass": 2000000 },
+   "expect": { "n.tax": 234000, "n.pen": 468000, "n.lieu": 280800, "n.save": 187200 }
+  },
+  {
+   "name": "1961 Act year 2025-26, misreporting, old regime, return 10L, order 15L: tax 2,62,500 x 1.04 = 2,73,000 less 1,12,500 x 1.04 = 1,17,000 = 1,56,000; penalty 3,12,000; 270AA 100% = 1,56,000",
+   "in": { "yr": "2025-26", "kind": "mis", "got": "2026-12-01", "inc": 1000000, "ass": 1500000, "rg": "old" },
+   "expect": { "n.act": 1961, "n.tax": 156000, "n.pen": 312000, "n.lieu": 156000, "n.ok": 1, "sub": "~section 270AA of the Income-tax Act, 1961" }
+  },
+  {
+   "name": "1961 Act year with clause (g) picked: worked out as misreporting, 100% not 120%",
+   "in": { "yr": "2025-26", "kind": "g", "got": "2026-12-01", "inc": 1000000, "ass": 1500000, "rg": "old" },
+   "expect": { "n.pen": 312000, "n.lieu": 156000 }
+  },
+  {
+   "name": "Appeal filed: the route is closed, penalty still shown",
+   "in": { "yr": "2026-27", "kind": "mis", "got": "2026-12-10", "inc": 1400000, "ass": 2000000, "app": "yes" },
+   "expect": { "n.ok": 0, "n.pen": 228800, "verdict": "~closed" }
+  },
+  {
+   "name": "Tax and interest not paid in time: closed",
+   "in": { "yr": "2026-27", "kind": "mis", "got": "2026-12-10", "inc": 1400000, "ass": 2000000, "paid": "no" },
+   "expect": { "n.ok": 0 }
+  },
+  {
+   "name": "Order received 15 October 2026: last day 30 November 2026, past on 25 December 2026",
+   "in": { "yr": "2026-27", "kind": "under", "got": "2026-10-15", "inc": 1400000, "ass": 2000000 },
+   "expect": { "n.ok": 0, "n.last": "2026-11-30", "sub": "~30 November 2026" }
+  },
+  {
+   "name": "Received 15 January 2028: last day 29 February 2028 (leap year)",
+   "in": { "yr": "2026-27", "kind": "under", "got": "2028-01-15", "inc": 1400000, "ass": 2000000 },
+   "expect": { "n.last": "2028-02-29", "n.ok": 1 }
+  },
+  {
+   "name": "No return, old regime, order 10L: under-reported 10L less 2,50,000 = 7,50,000; tax on 10L = 1,17,000 (tax on 2.5L is nil); penalty 50% = 58,500",
+   "in": { "yr": "2026-27", "kind": "under", "ret": "no", "ass": 1000000, "rg": "old" },
+   "expect": { "n.ur": 750000, "n.tax": 117000, "n.pen": 58500, "n.last": "", "sub": "~Enter the date" }
+  },
+  {
+   "name": "Order not above the return: no under-reported income",
+   "in": { "yr": "2026-27", "inc": 1500000, "ass": 1500000 },
+   "expect": { "n.ur": 0, "n.pen": 0, "verdict": "No under-reported income on these figures" }
+  }
+ ]
+}

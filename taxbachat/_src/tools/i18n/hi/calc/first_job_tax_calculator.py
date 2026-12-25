@@ -115,6 +115,7 @@ E = {
 }
 
 P = [
+    (r"^Deductions: PF, professional tax and others: (.+)$", "कटौतियाँ: PF, पेशेवर कर और दूसरी: $1"),
     # first-job-tax-calculator: the form and what static/t/pay-first.js writes
     (r"^Month you joined, in tax year (\d{4}-\d{2})$", "नौकरी शुरू करने का महीना, कर वर्ष $1 में"),
     (r"^" + _MON + r" (\d{4}) to " + _MON + r" (\d{4})$", "$1 $2 से $3 $4 तक"),

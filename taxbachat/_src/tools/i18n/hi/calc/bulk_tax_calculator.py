@@ -86,6 +86,7 @@ for _k, _v in _LBL.items():
     E[_k + " is larger than we can work with (more than 10,000 crore)"] = _v + " हमारी सीमा से बड़ा है (10,000 करोड़ से ज़्यादा)"
 
 P = [
+    (r"^Worked on tax year (\d{4}-\d{2})\. (https?://\S+)$", "कर वर्ष $1 के हिसाब से। $2"),
     # bulk-tax-calculator: what static/t/pt-bulk.js writes
     (r"^Tax year (\d{4}-\d{2}), every row$", "कर वर्ष $1, हर पंक्ति"),
     (r"^(" + _NOTE + r"[^;]*); (.+)$", "$1; $2"),

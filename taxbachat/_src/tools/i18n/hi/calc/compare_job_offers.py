@@ -44,6 +44,7 @@ E = {
     "Your offers": "आपके ऑफ़र",
     "Type each offer’s figures as a year. Leave out what an offer does not have.": "हर ऑफ़र के आँकड़े साल के हिसाब से डालें। जो चीज़ किसी ऑफ़र में नहीं है, उसे छोड़ दें।",
     "Offer": "ऑफ़र",
+    "Company A": "कंपनी A", "Company B": "कंपनी B", "Company C": "कंपनी C",
     "Name": "नाम",
     "Company or role": "कंपनी या पद",
     "Fixed pay a year": "साल का तय वेतन",

@@ -38,6 +38,7 @@ _STEPS = {"Restructure salary": "वेतन का ढाँचा", "Month by
           "Where to invest": "कहाँ निवेश करें", "Other income": "दूसरी आय", "Life events": "जीवन की घटनाएँ", "Retirement": "रिटायरमेंट",
           "Your full report": "आपकी पूरी रिपोर्ट"}
 
+W.update(_STEPS)
 E = dict(zip(MONTHS, MONTHS_HI))
 E.update({
     # pro-monthly-tax-plan: the step strip (tools/_pro_steps.py) and the form (tools/pro_monthly.py)
@@ -172,6 +173,8 @@ E.update({
 })
 
 P = [
+    (r"^Next date: ([^<]+?), (\d{4}-\d{2}-\d{2}) \(in (\d+) days?\)\.$", "अगली तारीख़: $1, $2 ($3 दिन में)।"),
+    (r"^Next date: ([^<]+?), (\d{4}-\d{2}-\d{2}) \(today\)\.$", "अगली तारीख़: $1, $2 (आज)।"),
     # pro-monthly-tax-plan: the step strip and what static/t/pro-monthly-page.js and pro-monthly.js write
     (r"^(\d) (" + "|".join(_STEPS) + r")$", "$1 $2"),
     (r"^Professional tax planning: (.+)$", "पूरी कर योजना (Professional tax planning): $1"),

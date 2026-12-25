@@ -204,5 +204,5 @@ P = [
     (r"^Tax left over (\d+) months?$", "बचा कर, $1 महीनों में"),
     (r"^Per month, (\d+) months left$", "हर महीने, $1 महीने बचे"),
     (r"^Tax for the year, (old|new) regime$", "साल का कर, $1 व्यवस्था"),
-    (r"^(.+?\.) (TDS so far is a guess\. Put the figure from your payslip for a sharper estimate\.)$", "$1 $2"),
+    (r"^([^<]+?\.) (TDS so far is a guess\. Put the figure from your payslip for a sharper estimate\.)$", "$1 $2"),
 ]

@@ -109,6 +109,7 @@ E = {
 }
 
 P = [
+    (r"^Worked on tax year (\d{4}-\d{2})\. (https?://\S+)$", "कर वर्ष $1 के हिसाब से। $2"),
     # employer-perks-tax-checker: what static/t/perks-check.js writes
     (r"^Under " + A + r" in the year$", "साल में $1 से कम"),
     (r"^At " + A + r" or more the whole amount is taxed$", "$1 या ज़्यादा हो तो पूरी रकम कर योग्य"),

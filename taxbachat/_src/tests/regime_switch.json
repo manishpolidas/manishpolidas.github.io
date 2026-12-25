@@ -1,0 +1,252 @@
+{
+ "page": "business-regime-switch-checker/",
+ "fn": "business-regime-switch-checker",
+ "tol": 1,
+ "today": "2026-12-25",
+ "cases": [
+  {
+   "name": "Ravi: profit 18,00,000 + interest 1,00,000. New: taxable 19,00,000; 20,000 + 40,000 + 60,000 + 20% x 3,00,000 (60,000) = 1,80,000 + 4% cess 7,200 = 1,87,200. Old: 19,00,000 - 2,50,000 - 2,00,000 home-loan interest = 14,50,000; 12,500 + 1,00,000 + 30% x 4,50,000 (1,35,000) = 2,47,500 + 9,900 = 2,57,400. New saves 70,200. Never opted out: stay in the new regime. Break-even: old tax = 1,80,000 before cess at taxable 12,25,000 (1,12,500 + 30% x 2,25,000), so deductions of about 19,00,000 - 12,25,000 - 2,00,000 = 4,75,000; the engine's rupee rounding puts the first winning rupee at 4,75,002",
+   "in": {
+    "biz": 1800000,
+    "sal": 0,
+    "oth": 100000,
+    "ded": 250000,
+    "hl": 200000,
+    "age": 35,
+    "hist": "never",
+    "audit": "no"
+   },
+   "expect": {
+    "n.taxNew": 187200,
+    "n.taxOld": 257400,
+    "n.save": 70200,
+    "n.best": 0,
+    "n.canOut": 1,
+    "n.locked": 0,
+    "n.biz": 1,
+    "n.breakEven": 475002,
+    "verdict": "~Stay in the new regime: it costs ₹70,200 less"
+   }
+  },
+  {
+   "name": "Just at the break-even: deductions 4,75,002 make the old regime cheaper by a rupee (taxable 12,24,998: 1,79,999.4 x 1.04 = 1,87,199)",
+   "in": {
+    "biz": 1800000,
+    "sal": 0,
+    "oth": 100000,
+    "ded": 475002,
+    "hl": 200000,
+    "age": 35,
+    "hist": "never",
+    "audit": "no"
+   },
+   "expect": {
+    "n.taxOld": 187199,
+    "n.best": 1,
+    "n.save": 1
+   }
+  },
+  {
+   "name": "Just below the break-even: deductions 4,75,001 (taxable 12,24,999: 1,79,999.7 x 1.04 = 1,87,199.7, rounds to 1,87,200): a tie, the new regime stays",
+   "in": {
+    "biz": 1800000,
+    "sal": 0,
+    "oth": 100000,
+    "ded": 475001,
+    "hl": 200000,
+    "age": 35,
+    "hist": "never",
+    "audit": "no"
+   },
+   "expect": {
+    "n.taxOld": 187200,
+    "n.best": 0,
+    "n.save": 0
+   }
+  },
+  {
+   "name": "Ravi: profit 18,00,000 + interest 1,00,000. New: taxable 19,00,000; 20,000 + 40,000 + 60,000 + 20% x 3,00,000 (60,000) = 1,80,000 + 4% cess 7,200 = 1,87,200. Old: 19,00,000 - 2,50,000 - 2,00,000 home-loan interest = 14,50,000; 12,500 + 1,00,000 + 30% x 4,50,000 (1,35,000) = 2,47,500 + 9,900 = 2,57,400. New saves 70,200. Already out from an earlier year: coming back saves 70,200 and uses the one chance",
+   "in": {
+    "biz": 1800000,
+    "sal": 0,
+    "oth": 100000,
+    "ded": 250000,
+    "hl": 200000,
+    "age": 35,
+    "hist": "out",
+    "audit": "no"
+   },
+   "expect": {
+    "n.save": 70200,
+    "n.best": 0,
+    "n.canOut": 1,
+    "verdict": "~Coming back to the new regime saves ₹70,200",
+    "hint": "~only once"
+   }
+  },
+  {
+   "name": "Profit 30,00,000, deductions 6,00,000 + home-loan interest 2,00,000. New: 20,000 + 40,000 + 60,000 + 80,000 + 1,00,000 + 30% x 6,00,000 (1,80,000) = 4,80,000 + 19,200 = 4,99,200. Old: taxable 22,00,000; 1,12,500 + 30% x 12,00,000 (3,60,000) = 4,72,500 + 18,900 = 4,91,400. Old saves 7,800. Never opted out: the old regime saves 7,800 and opting out is still open",
+   "in": {
+    "biz": 3000000,
+    "sal": 0,
+    "oth": 0,
+    "ded": 600000,
+    "hl": 200000,
+    "age": 35,
+    "hist": "never",
+    "audit": "no"
+   },
+   "expect": {
+    "n.taxNew": 499200,
+    "n.taxOld": 491400,
+    "n.save": 7800,
+    "n.best": 1,
+    "n.canOut": 1,
+    "verdict": "~The old regime saves ₹7,800, and you can still opt out",
+    "hint": "~subsequent tax years"
+   }
+  },
+  {
+   "name": "Profit 30,00,000, deductions 6,00,000 + home-loan interest 2,00,000. New: 20,000 + 40,000 + 60,000 + 80,000 + 1,00,000 + 30% x 6,00,000 (1,80,000) = 4,80,000 + 19,200 = 4,99,200. Old: taxable 22,00,000; 1,12,500 + 30% x 12,00,000 (3,60,000) = 4,72,500 + 18,900 = 4,91,400. Old saves 7,800. Already out: staying out saves 7,800, nothing to file",
+   "in": {
+    "biz": 3000000,
+    "sal": 0,
+    "oth": 0,
+    "ded": 600000,
+    "hl": 200000,
+    "age": 35,
+    "hist": "out",
+    "audit": "no"
+   },
+   "expect": {
+    "n.save": 7800,
+    "n.best": 1,
+    "verdict": "~Staying in the old regime saves ₹7,800"
+   }
+  },
+  {
+   "name": "Profit 30,00,000, deductions 6,00,000 + home-loan interest 2,00,000. New: 20,000 + 40,000 + 60,000 + 80,000 + 1,00,000 + 30% x 6,00,000 (1,80,000) = 4,80,000 + 19,200 = 4,99,200. Old: taxable 22,00,000; 1,12,500 + 30% x 12,00,000 (3,60,000) = 4,72,500 + 18,900 = 4,91,400. Old saves 7,800. Came back before: the old regime would save 7,800 but is closed (section 202(4)(a)(iv))",
+   "in": {
+    "biz": 3000000,
+    "sal": 0,
+    "oth": 0,
+    "ded": 600000,
+    "hl": 200000,
+    "age": 35,
+    "hist": "back",
+    "audit": "no"
+   },
+   "expect": {
+    "n.save": 7800,
+    "n.locked": 1,
+    "n.canOut": 0,
+    "verdict": "~You stay in the new regime",
+    "sub": "~would cost ₹7,800 less"
+   }
+  },
+  {
+   "name": "Profit 30,00,000, deductions 6,00,000 + home-loan interest 2,00,000. New: 20,000 + 40,000 + 60,000 + 80,000 + 1,00,000 + 30% x 6,00,000 (1,80,000) = 4,80,000 + 19,200 = 4,99,200. Old: taxable 22,00,000; 1,12,500 + 30% x 12,00,000 (3,60,000) = 4,72,500 + 18,900 = 4,91,400. Old saves 7,800. Not sure: treated as never opted out, with a note on how to check (Form 10-IEA under the 1961 Act)",
+   "in": {
+    "biz": 3000000,
+    "sal": 0,
+    "oth": 0,
+    "ded": 600000,
+    "hl": 200000,
+    "age": 35,
+    "hist": "unsure",
+    "audit": "no"
+   },
+   "expect": {
+    "n.best": 1,
+    "n.canOut": 1,
+    "hint": "~Form 10-IEA"
+   }
+  },
+  {
+   "name": "No business income: salary 15,00,000, deductions 1,50,000. New: 15,00,000 - 75,000 = 14,25,000; 20,000 + 40,000 + 15% x 2,25,000 (33,750) = 93,750 + 3,750 = 97,500. Old: 15,00,000 - 50,000 - 1,50,000 = 13,00,000; 1,12,500 + 30% x 3,00,000 = 2,02,500 + 8,100 = 2,10,600. New saves 1,13,100; a yearly choice",
+   "in": {
+    "biz": 0,
+    "sal": 1500000,
+    "oth": 0,
+    "ded": 150000,
+    "hl": 0,
+    "age": 35,
+    "hist": "back",
+    "audit": "no"
+   },
+   "expect": {
+    "n.taxNew": 97500,
+    "n.taxOld": 210600,
+    "n.save": 113100,
+    "n.biz": 0,
+    "n.locked": 0,
+    "verdict": "~The new regime costs ₹1,13,100 less"
+   }
+  },
+  {
+   "name": "Nothing entered: asks for the profit",
+   "in": {
+    "biz": 0,
+    "sal": 0,
+    "oth": 0,
+    "ded": 0,
+    "hl": 0
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Profit 30,00,000, deductions 6,00,000 + home-loan interest 2,00,000. New: 20,000 + 40,000 + 60,000 + 80,000 + 1,00,000 + 30% x 6,00,000 (1,80,000) = 4,80,000 + 19,200 = 4,99,200. Old: taxable 22,00,000; 1,12,500 + 30% x 12,00,000 (3,60,000) = 4,72,500 + 18,900 = 4,91,400. Old saves 7,800. On 1 September 2027 the no-audit due date (31 August 2027) has passed: too late to opt out for 2026-27",
+   "today": "2027-09-01",
+   "in": {
+    "biz": 3000000,
+    "sal": 0,
+    "oth": 0,
+    "ded": 600000,
+    "hl": 200000,
+    "age": 35,
+    "hist": "never",
+    "audit": "no"
+   },
+   "expect": {
+    "n.passed": 1,
+    "hint": "~Too late for 2026-27"
+   }
+  },
+  {
+   "name": "On 1 September 2027 an audit case still has until 31 October 2027 (the usual date)",
+   "today": "2027-09-01",
+   "in": {
+    "biz": 3000000,
+    "sal": 0,
+    "oth": 0,
+    "ded": 600000,
+    "hl": 200000,
+    "age": 35,
+    "hist": "never",
+    "audit": "yes"
+   },
+   "expect": {
+    "n.passed": 0
+   }
+  },
+  {
+   "name": "On 31 August 2027 itself the no-audit date has not passed",
+   "today": "2027-08-31",
+   "in": {
+    "biz": 3000000,
+    "sal": 0,
+    "oth": 0,
+    "ded": 600000,
+    "hl": 200000,
+    "age": 35,
+    "hist": "never",
+    "audit": "no"
+   },
+   "expect": {
+    "n.passed": 0
+   }
+  }
+ ]
+}

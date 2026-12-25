@@ -1837,6 +1837,20 @@ Q("books-which-how-long", "biz", "Which books of account must I keep, and for ho
   kw="books account rule 46 6f retention seven years cash book ledger journal form 25 doctor freelancer keep records", s=["itd"])
 # ---- END round-63 books-of-account-checker
 
+# ---- BEGIN round-63 business-regime-switch (section 202(4)(a): leaving the new regime with business income, coming back only once)
+Q("regime-switch-business-once", "regime", "I have business income. If I opt out of the new regime, can I come back later?",
+  "Yes, but only once. With business or professional income, the old regime is chosen in a return filed by the due date, and "
+  "it then applies to every later year until you withdraw it (section 202(4)(a) of the 2025 Act, old 115BAC(6)). You can "
+  "withdraw only once, and after that you can never leave the new regime again while you have business income. Under the "
+  "Income-tax Rules, 2026 (rule 136) the choice is made in the return itself; Form 10-IEA was the form under the 1961 Act. "
+  "With no business income you choose every year.",
+  br=["choose-the-cheaper-regime"], tl=["business-regime-switch-checker", "freelancer-tax-calculator", "old-vs-new"],
+  alt=["opt out of new regime business income", "form 10-iea", "10iea", "withdraw old regime option business",
+       "come back to new regime once", "freelancer old regime switch", "f&o trader regime choice", "regime change business once in lifetime",
+       "business income regime switch kitni baar", "can i switch regime every year with business income"],
+  kw="regime switch business freelancer trader opt out withdraw once 10-iea 202", s=["efile"])
+# ---- END round-63 business-regime-switch
+
 
 def _curly(x):
     if isinstance(x, str):

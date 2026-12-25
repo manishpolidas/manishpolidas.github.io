@@ -1,0 +1,95 @@
+# Santali (sat, Ol Chiki): native-speaker review checklist
+
+STATUS in `__init__.py` is `"draft"`. The Santali here was drafted with machine help by someone who is not a native
+speaker, in a romanized form (Santali Latin: a ɔ o e i u ə, ŋ ñ ṭ ḍ ṇ ṛ) and converted letter by letter to Ol Chiki.
+Treat every sentence as unchecked. Set STATUS to `"reviewed"` (with the date and reviewer below) only once every box
+is ticked.
+
+## Script and spelling (check first: these are systematic)
+
+- [ ] Letters: ᱚ for ɔ, ᱳ for o, ᱟᱹ for ə, ᱷ after a stop for aspiration (ᱠᱷ, ᱵᱷ), ᱦ elsewhere, ᱸ for nasal vowels
+      (ᱪᱟᱸᱫᱚ), ᱼ between a checked final consonant and a vowel suffix (ᱢᱮᱱᱟᱜᱼᱟ, ᱧᱟᱢᱚᱜᱼᱟ). Check that the converter's
+      choices match normal Ol Chiki spelling, word by word.
+- [ ] Sentence end: ᱾ (mucaad) after Santali text; `?` and `:` kept as in English. Decide if ᱾ is right everywhere.
+- [ ] Common words used throughout (one spelling each): ᱱᱚᱣᱟ (this), ᱚᱱᱟ (that), ᱨᱮᱭᱟᱜ (of), ᱞᱟᱹᱜᱤᱫ (for), ᱠᱷᱚᱱ (from),
+      ᱫᱚ, ᱠᱟᱱᱟ, ᱢᱮᱱᱟᱜᱼᱟ, ᱵᱟᱹᱱᱩᱜ, ᱦᱩᱭᱩᱜᱼᱟ, ᱡᱚᱠᱷᱚᱱ, ᱱᱚᱸᱰᱮ, ᱯᱚᱨᱛᱤ (each), ᱡᱚᱛᱚ (all/total), ᱟᱨᱦᱚᱸ.
+- [ ] Verb forms: imperatives end in ᱢᱮ (ᱚᱞ ᱢᱮ "enter", ᱧᱮᱞ ᱢᱮ "see", ᱵᱟᱪᱷᱟᱣ ᱢᱮ "choose"). Subject and tense
+      markers were kept simple; a native speaker should fix agreement (-ᱟ, -ᱤᱧ, -ᱢ, -ᱮ) and aspect.
+- [ ] Numbers: Latin digits with Indian grouping (₹12,00,000; ₹1.5 ᱞᱟᱠᱷ). Never Ol Chiki digits (᱐-᱙).
+- [ ] Dates: "31 ᱡᱩᱞᱟᱭ 2027" (day, Santali month, year), as `sat_date()` writes them. Months are the English month
+      names in Ol Chiki (ᱡᱟᱱᱣᱟᱨᱤ ... ᱰᱤᱥᱮᱢᱵᱚᱨ).
+
+## What to read
+
+- [ ] `ui.py` (E): labels, buttons, hints, the result sentences of the first six calculators, the menu and footer,
+      the runtime keys (Skip to calculator, Result, Printed on {day} ...), CHROME, the season strip, the verdicts as
+      Copy result sends them, and the offline page (offline/sat/, with its own title and description).
+- [ ] `runtime.py` (P): the templates. `$1`, `$2`.. are figures, dates or words the calculator fills in; read each
+      with an example input in place. The share sentences ("My income tax for ...", "Worked on tax year ...") are near
+      the end.
+- [ ] `words.py` (W): new/old, months, states and other fragments put inside sentences.
+- [ ] `calc/<slug>.py`, one per page (20): PAGE (title, desc, h1, lede, small, secs) and the page's own E, W, P.
+- [ ] Each built page at `sat/<slug>/`, in a browser with the example inputs; a sentence left in English is a
+      missing entry (tests/lang_sat.js and tests/i18n_parity.js --lang sat list the ones they find).
+
+## Terms chosen (check each)
+
+| English | Santali used | Note |
+|---|---|---|
+| tax | ᱴᱮᱠᱥ (ṭeks) | loanword |
+| income | ᱟᱨᱡᱟᱣ (arjaw) | |
+| salary | ᱫᱚᱨᱢᱟᱦᱟ (dɔrmaha) | basic pay: ᱢᱩᱞ ᱫᱚᱨᱢᱟᱦᱟ |
+| deduction | ᱠᱟᱴᱟᱣ (kaṭaw) | |
+| exemption | ᱪᱷᱩᱴ (chuṭ) | |
+| new / old regime | ᱱᱟᱣᱟ / ᱢᱟᱨᱮ ᱨᱤᱡᱤᱢ | "regime" kept as loanword ᱨᱤᱡᱤᱢ |
+| interest | ᱥᱩᱫ (sud) | |
+| loan / home loan | ᱨᱤᱱ / ᱚᱲᱟᱜ ᱨᱤᱱ | |
+| rent | ᱵᱷᱟᱲᱟ (bhaṛa) | |
+| employer | ᱢᱟᱞᱤᱠ (malik) | |
+| year / month / day | ᱥᱮᱨᱢᱟ / ᱪᱟᱸᱫᱚ / ᱫᱤᱱ | |
+| date | ᱢᱟᱹᱦᱤᱛ (məhit) | due date: ᱢᱩᱪᱟᱹᱫ ᱢᱟᱹᱦᱤᱛ |
+| advance tax | ᱞᱟᱦᱟ ᱴᱮᱠᱥ | with (advance tax) once in each page |
+| self-assessment tax | ᱟᱪᱛᱮ ᱞᱮᱠᱷᱟ ᱴᱮᱠᱥ | |
+| presumptive | ᱟᱱᱫᱟ (anda, "estimate") | with (presumptive tax) once |
+| long-term / short-term | ᱡᱤᱞᱤᱧ ᱚᱠᱛᱮ / ᱦᱩᱰᱤᱧ ᱚᱠᱛᱮ | |
+| profit / loss | ᱞᱟᱵᱷ / ᱞᱚᱥ | |
+| senior citizen | ᱦᱟᱲᱟᱢ ᱦᱚᱲ | |
+| information, not advice | ᱠᱷᱚᱵᱚᱨ ᱠᱟᱱᱟ, ᱥᱟᱞᱦᱟ ᱵᱟᱝ | |
+| English (language) | ᱤᱝᱨᱮᱡᱤ | |
+| page | ᱥᱟᱦᱴᱟ | |
+| section (of an Act) | ᱫᱷᱟᱨᱟ | the number stays as in English |
+
+## Loanwords kept (no established Santali term found; check whether readers know a better one)
+
+Written in Ol Chiki: ᱴᱮᱠᱥ (tax), ᱨᱤᱡᱤᱢ (regime), ᱥᱮᱥ (cess), ᱥᱚᱨᱪᱟᱨᱡ (surcharge), ᱨᱤᱵᱮᱴ (rebate),
+ᱨᱤᱯᱷᱟᱱᱰ (refund), ᱨᱤᱴᱟᱨᱱ (return), ᱥᱞᱮᱵ ᱨᱮᱴ (slab rate), ᱤᱥᱴᱮᱱᱰᱟᱨᱰ ᱠᱟᱴᱟᱣ (standard deduction), ᱠᱮᱯᱤᱴᱟᱞ ᱜᱮᱱ
+(capital gains), ᱤᱱᱰᱮᱠᱥᱮᱥᱚᱱ (indexation), ᱥᱮᱭᱟᱨ (shares), ᱤᱠᱣᱤᱴᱤ ᱯᱷᱟᱱᱰ, ᱰᱮᱴ ᱯᱷᱟᱱᱰ, ᱢᱭᱩᱪᱩᱭᱟᱞ ᱯᱷᱟᱱᱰ,
+ᱰᱤᱵᱷᱤᱰᱮᱱᱰ (dividend), ᱜᱨᱮᱪᱩᱭᱤᱴᱤ (gratuity), ᱯᱮᱱᱥᱚᱱ (pension), ᱯᱨᱳᱯᱷᱮᱥᱚᱱᱟᱞ ᱴᱮᱠᱥ (professional tax),
+ᱴᱟᱨᱱᱳᱵᱷᱟᱨ (turnover), ᱚᱰᱤᱴ (audit), ᱮᱥᱮᱥᱢᱮᱱᱴ ᱥᱮᱨᱢᱟ (assessment year), ᱯᱷᱟᱤᱱᱟᱱᱥᱤᱭᱟᱞ ᱥᱮᱨᱢᱟ (financial
+year), ᱨᱮᱡᱤᱰᱮᱱᱴ / ᱱᱟᱱ-ᱨᱮᱡᱤᱰᱮᱱᱴ, ᱠᱨᱤᱯᱴᱳ, ᱵᱷᱟᱨᱪᱩᱭᱟᱞ ᱰᱤᱡᱤᱴᱟᱞ ᱥᱚᱢᱯᱚᱛᱤ (VDA), ᱤᱥᱴᱟᱢᱯ ᱰᱤᱩᱴᱤ (stamp duty),
+ᱠᱮᱞᱠᱩᱞᱮᱴᱚᱨ, ᱯᱮᱥᱞᱤᱯ, ᱥᱟᱹᱨᱴᱤᱯᱷᱤᱠᱮᱴ, ᱤ-ᱯᱷᱟᱤᱞᱤᱝ ᱯᱚᱨᱴᱟᱞ, ᱵᱨᱟᱩᱥᱟᱨ (browser), ᱰᱤᱵᱷᱟᱤᱥ, ᱮᱯ (app),
+ᱠᱟᱹᱞᱮᱱᱰᱟᱨ, ᱢᱮᱱᱩ, ᱵᱤᱢᱟ (insurance), ᱵᱮᱝᱠ, ᱯᱳᱥᱴ ᱳᱯᱷᱤᱥ, ᱠᱚᱢᱯᱟᱱᱤ, ᱯᱷᱚᱨᱢ (firm/form), ᱰᱟᱤᱨᱮᱠᱴᱟᱨ.
+Kept in Latin letters, as in English on every language's pages: acronyms (HRA, TDS, TCS, NPS, PF, EPF, PPF, ELSS,
+CTC, DA, LTA, PAN, TAN, FD, SIP, SWP, NAV, STT, AIS, ITR-1..4, ITR-U, LLP, HUF, GST, UPI, CA, NRI, VDA, NFT),
+section numbers (80C, 80CCD(1B), 234C, ᱫᱷᱟᱨᱟ 393), form names (Form 16, Form 26AS, Form 121, Form 141, Form No. 124),
+Act names where quoted (Income-tax Act, 2025; Finance Act, 2026; Code on Social Security), and a few English terms
+in brackets after the Santali (cess, surcharge, presumptive tax, belated, revised, condonation, labour codes).
+
+## What to check
+
+- [ ] Meaning: the Santali says what the English says, no more and no less; hedged English ("usually", "may")
+      stays hedged. Many sentences follow the Hindi word order; make them natural Santali.
+- [ ] Register: plain everyday Santali as people write it, not literary. Replace a loanword where a common Santali
+      word exists.
+- [ ] Legal names exact: section numbers, form names, Act names and years as in English.
+- [ ] `$n` slots: each template reads well with the filled word (e.g. "ᱱᱟᱣᱟ ᱨᱤᱡᱤᱢ" / "ᱢᱟᱨᱮ ᱨᱤᱡᱤᱢ").
+- [ ] Every page still says it is information, not advice, and that the English page prevails (CHROME `tail`).
+- [ ] Fonts: no web font is loaded. Devices without an Ol Chiki font (most Android phones without Noto Sans Ol
+      Chiki, older Windows without Nirmala UI) show boxes; static/i18n.css `--fOlck` lists "Nirmala UI",
+      "Noto Sans Ol Chiki".
+
+## After review
+
+- [ ] Fixes made in the files above; `python3 build.py`, `node tests/lang_sat.js`, `node tests/i18n_parity.js --lang sat`
+      and `python3 tests/i18n_coverage.py --lang sat --all` pass.
+- [ ] STATUS = "reviewed"; reviewer and date: ____________________

@@ -20,37 +20,37 @@
    "raw": 134144,
    "gz": 38912
   },
+  "hi/income-heads-finder/index.html": {
+   "raw": 126976,
+   "gz": 31744
+  },
   "all/index.html": {
    "raw": 101376,
    "gz": 29696
+  },
+  "hi/pro-scenario-compare/index.html": {
+   "raw": 99328,
+   "gz": 20480
   },
   "my-list/index.html": {
    "raw": 98304,
    "gz": 31744
   },
+  "hi/pro-life-events-plan/index.html": {
+   "raw": 97280,
+   "gz": 22528
+  },
+  "hi/notice-explainer/index.html": {
+   "raw": 95232,
+   "gz": 25600
+  },
   "tips/index.html": {
    "raw": 95232,
    "gz": 19456
   },
-  "glossary/index.html": {
-   "raw": 91136,
-   "gz": 21504
-  },
-  "myths/index.html": {
-   "raw": 91136,
-   "gz": 20480
-  },
-  "income-heads-finder/index.html": {
-   "raw": 88064,
-   "gz": 23552
-  },
-  "calendar/index.html": {
-   "raw": 78848,
-   "gz": 15360
-  },
   "assets/hi.js": {
-   "raw": 916480,
-   "gz": 197632
+   "raw": 2573312,
+   "gz": 555008
   },
   "assets/i18n/as.js": {
    "raw": 233472,
@@ -72,9 +72,61 @@
    "raw": 227328,
    "gz": 50176
   },
+  "assets/i18n/hi/ais-matcher.js": {
+   "raw": 67584,
+   "gz": 16384
+  },
+  "assets/i18n/hi/b-salary-simulator.js": {
+   "raw": 78848,
+   "gz": 20480
+  },
+  "assets/i18n/hi/form-16-reader.js": {
+   "raw": 124928,
+   "gz": 30720
+  },
+  "assets/i18n/hi/income-heads-finder.js": {
+   "raw": 172032,
+   "gz": 38912
+  },
+  "assets/i18n/hi/itr-filing-guide.js": {
+   "raw": 106496,
+   "gz": 25600
+  },
+  "assets/i18n/hi/notice-explainer.js": {
+   "raw": 67584,
+   "gz": 16384
+  },
+  "assets/i18n/hi/pre-filing-checklist.js": {
+   "raw": 76800,
+   "gz": 19456
+  },
+  "assets/i18n/hi/pro-life-events-plan.js": {
+   "raw": 116736,
+   "gz": 28672
+  },
+  "assets/i18n/hi/pro-other-income-plan.js": {
+   "raw": 61440,
+   "gz": 16384
+  },
+  "assets/i18n/hi/professional-tax-planning.js": {
+   "raw": 90112,
+   "gz": 22528
+  },
+  "assets/i18n/hi/salary-slip-decoder.js": {
+   "raw": 60416,
+   "gz": 15360
+  },
+  "assets/i18n/hi/tax-year-converter.js": {
+   "raw": 82944,
+   "gz": 18432
+  },
+  "assets/i18n/hi/which-itr-form.js": {
+   "raw": 80896,
+   "gz": 20480
+  },
   "assets/i18n/hi.js": {
-   "raw": 294912,
-   "gz": 63488
+   "raw": 551936,
+   "gz": 116736
   },
   "assets/i18n/kn.js": {
    "raw": 240640,
@@ -119,6 +171,10 @@
   "assets/i18n/sa.js": {
    "raw": 263168,
    "gz": 57344
+  },
+  "assets/i18n/sat.js": {
+   "raw": 253952,
+   "gz": 50176
   },
   "assets/i18n/sd.js": {
    "raw": 246784,
@@ -197,6 +253,391 @@
    "raw": 476160,
    "gz": 153600,
    "why": "Ask TaxBachat: all about 200 answers inline (tb-data qa, about 155 KB) plus ask-index.js; the answers are the page"
+  },
+  "hi/advance-tax-calculator/": {
+   "raw": 817152,
+   "gz": 196608,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/agricultural-extension-project/": {
+   "raw": 734208,
+   "gz": 169984,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/ais-matcher/": {
+   "raw": 923648,
+   "gz": 229376,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/bonus-tax-calculator/": {
+   "raw": 814080,
+   "gz": 196608,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/bulk-tax-calculator/": {
+   "raw": 800768,
+   "gz": 193536,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/business-structure-tax-comparison/": {
+   "raw": 829440,
+   "gz": 199680,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/ca-handoff-pack/": {
+   "raw": 825344,
+   "gz": 203776,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/company-car-perquisite-calculator/": {
+   "raw": 812032,
+   "gz": 196608,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/compare-job-offers/": {
+   "raw": 823296,
+   "gz": 200704,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/crypto-tax-calculator/": {
+   "raw": 813056,
+   "gz": 194560,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/documents-checklist/": {
+   "raw": 826368,
+   "gz": 200704,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/employee-tax-briefing-pack/": {
+   "raw": 802816,
+   "gz": 194560,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/employer-nps-calculator/": {
+   "raw": 798720,
+   "gz": 191488,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/employer-perks-tax-checker/": {
+   "raw": 795648,
+   "gz": 190464,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/epf-withdrawal-tax-calculator/": {
+   "raw": 791552,
+   "gz": 189440,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/first-job-tax-calculator/": {
+   "raw": 822272,
+   "gz": 198656,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/form-16-reader/": {
+   "raw": 1008640,
+   "gz": 249856,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/full-and-final-settlement-calculator/": {
+   "raw": 813056,
+   "gz": 195584,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/gratuity-calculator/": {
+   "raw": 824320,
+   "gz": 196608,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/home-loan-tax-calculator/": {
+   "raw": 849920,
+   "gz": 203776,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/hra-calculator/": {
+   "raw": 804864,
+   "gz": 193536,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/in-hand-salary-calculator/": {
+   "raw": 819200,
+   "gz": 198656,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/income-heads-finder/": {
+   "raw": 1032192,
+   "gz": 247808,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/income-tax-calculator/": {
+   "raw": 862208,
+   "gz": 207872,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/intimation-143-1-checker/": {
+   "raw": 797696,
+   "gz": 191488,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/it-employee-tax-planner/": {
+   "raw": 803840,
+   "gz": 193536,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/itr-filing-guide/": {
+   "raw": 955392,
+   "gz": 234496,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/late-filing-fee-calculator/": {
+   "raw": 875520,
+   "gz": 210944,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/leave-encashment-calculator/": {
+   "raw": 791552,
+   "gz": 190464,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/march-tax-saver/": {
+   "raw": 800768,
+   "gz": 192512,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/must-i-file-itr-checker/": {
+   "raw": 801792,
+   "gz": 191488,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/notice-explainer/": {
+   "raw": 863232,
+   "gz": 207872,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/old-to-new-form-finder/": {
+   "raw": 782336,
+   "gz": 186368,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/old-vs-new/": {
+   "raw": 747520,
+   "gz": 174080,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/payroll-investment-declaration/": {
+   "raw": 825344,
+   "gz": 198656,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/payslip-checker/": {
+   "raw": 825344,
+   "gz": 198656,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/ppf-ssy-keep-alive-checker/": {
+   "raw": 794624,
+   "gz": 189440,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/pre-filing-checklist/": {
+   "raw": 883712,
+   "gz": 214016,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/presumptive-tax-calculator/": {
+   "raw": 826368,
+   "gz": 198656,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/presumptive-tax-for-professionals/": {
+   "raw": 733184,
+   "gz": 168960,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/pro-family-multi-year-plan/": {
+   "raw": 873472,
+   "gz": 214016,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/pro-investment-plan/": {
+   "raw": 861184,
+   "gz": 210944,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/pro-life-events-plan/": {
+   "raw": 983040,
+   "gz": 241664,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/pro-monthly-tax-plan/": {
+   "raw": 850944,
+   "gz": 210944,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/pro-other-income-plan/": {
+   "raw": 898048,
+   "gz": 221184,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/pro-plan-tracker/": {
+   "raw": 849920,
+   "gz": 209920,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/pro-retirement-plan/": {
+   "raw": 881664,
+   "gz": 218112,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/pro-salary-restructuring/": {
+   "raw": 865280,
+   "gz": 212992,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/pro-scenario-compare/": {
+   "raw": 882688,
+   "gz": 212992,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/professional-tax-planning/": {
+   "raw": 977920,
+   "gz": 247808,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/property-purchase-tds-calculator/": {
+   "raw": 819200,
+   "gz": 195584,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/refund-estimator/": {
+   "raw": 876544,
+   "gz": 210944,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/regime-breakeven-finder/": {
+   "raw": 791552,
+   "gz": 190464,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/relocation-allowance-calculator/": {
+   "raw": 808960,
+   "gz": 193536,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/rent-receipt-generator/": {
+   "raw": 784384,
+   "gz": 188416,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/rent-to-parents-calculator/": {
+   "raw": 799744,
+   "gz": 191488,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/rental-income-tax-calculator/": {
+   "raw": 814080,
+   "gz": 193536,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/salary-allowances-tax-free-calculator/": {
+   "raw": 837632,
+   "gz": 201728,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/salary-arrears-relief-calculator/": {
+   "raw": 783360,
+   "gz": 187392,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/salary-hike-calculator/": {
+   "raw": 824320,
+   "gz": 199680,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/salary-simulator/": {
+   "raw": 844800,
+   "gz": 198656,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/salary-slip-decoder/": {
+   "raw": 927744,
+   "gz": 230400,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/salary-structure-optimiser/": {
+   "raw": 818176,
+   "gz": 197632,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/section-80c/": {
+   "raw": 723968,
+   "gz": 167936,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/sections/": {
+   "raw": 743424,
+   "gz": 172032,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/senior-citizen-tax-calculator/": {
+   "raw": 819200,
+   "gz": 195584,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/share-capital-gains-calculator/": {
+   "raw": 837632,
+   "gz": 202752,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/special-allowances-calculator/": {
+   "raw": 828416,
+   "gz": 198656,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/swp-tax-calculator/": {
+   "raw": 842752,
+   "gz": 204800,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/tax-notice-risk-checker/": {
+   "raw": 825344,
+   "gz": 198656,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/tax-year-converter/": {
+   "raw": 904192,
+   "gz": 216064,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/tds-late-interest-fee-calculator/": {
+   "raw": 824320,
+   "gz": 197632,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/tds-reconciliation/": {
+   "raw": 839680,
+   "gz": 205824,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/tds-rest-of-year-calculator/": {
+   "raw": 798720,
+   "gz": 189440,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/two-employers-tax-calculator/": {
+   "raw": 809984,
+   "gz": 196608,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/updated-return-calculator/": {
+   "raw": 876544,
+   "gz": 210944,
+   "why": "set by --update: say why this page is heavier than its class"
+  },
+  "hi/which-itr-form/": {
+   "raw": 893952,
+   "gz": 217088,
+   "why": "set by --update: say why this page is heavier than its class"
   },
   "my/": {
    "raw": 418816,

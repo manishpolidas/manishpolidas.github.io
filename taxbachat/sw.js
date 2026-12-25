@@ -1,6 +1,6 @@
 /* TaxBachat service worker. Scope: /taxbachat/ only. Keeps pages and files on this device so they open without a network.
    Nothing here sends anything anywhere: it only reads from this site and the copies already in this browser. */
-var CACHE = "tb-56f50d52db";
+var CACHE = "tb-208bd127c8";
 var BASE = "/taxbachat/";
 var SHELL = [
  "/taxbachat/",
@@ -27,6 +27,7 @@ var SHELL = [
  "/taxbachat/offline/sd/",
  "/taxbachat/offline/ks/",
  "/taxbachat/offline/mni/",
+ "/taxbachat/offline/sat/",
  "/taxbachat/tools.json",
  "/taxbachat/privacy/",
  "/taxbachat/assets/favicon.svg",
@@ -39,7 +40,7 @@ var SHELL = [
  "/taxbachat/assets/i18n/brx.js?v=cd78b65d",
  "/taxbachat/assets/i18n/doi.js?v=611d9875",
  "/taxbachat/assets/i18n/gu.js?v=676228fa",
- "/taxbachat/assets/i18n/hi.js?v=6b455a16",
+ "/taxbachat/assets/i18n/hi.js?v=4e6ab6a0",
  "/taxbachat/assets/i18n/kn.js?v=e90726a6",
  "/taxbachat/assets/i18n/kok.js?v=45745d49",
  "/taxbachat/assets/i18n/ks.js?v=96a28093",
@@ -51,6 +52,7 @@ var SHELL = [
  "/taxbachat/assets/i18n/or.js?v=751aae76",
  "/taxbachat/assets/i18n/pa.js?v=8d925866",
  "/taxbachat/assets/i18n/sa.js?v=c1aee444",
+ "/taxbachat/assets/i18n/sat.js?v=e2ec6cc2",
  "/taxbachat/assets/i18n/sd.js?v=a3e44571",
  "/taxbachat/assets/i18n/ta.js?v=1d13fa4b",
  "/taxbachat/assets/i18n/te.js?v=06c38686",
@@ -70,7 +72,7 @@ var SHELL = [
  "/taxbachat/assets/fonts/barlow-latin-ext-700-normal.woff2?v=9b01ea2f"
 ];
 var OFFLINE = BASE + "offline/";
-var LANGS = ["hi", "bn", "mr", "te", "ta", "gu", "kn", "ml", "or", "pa", "as", "ur", "mai", "kok", "ne", "doi", "brx", "sa", "sd", "ks", "mni"];   // the built languages: an unopened address under BASE + code + "/" gets offline/<code>/
+var LANGS = ["hi", "bn", "mr", "te", "ta", "gu", "kn", "ml", "or", "pa", "as", "ur", "mai", "kok", "ne", "doi", "brx", "sa", "sd", "ks", "mni", "sat"];   // the built languages: an unopened address under BASE + code + "/" gets offline/<code>/
 function offlineFor(path) {
   for (var i = 0; i < LANGS.length; i++) if (path.indexOf(BASE + LANGS[i] + "/") === 0) return OFFLINE + LANGS[i] + "/";
   return OFFLINE;

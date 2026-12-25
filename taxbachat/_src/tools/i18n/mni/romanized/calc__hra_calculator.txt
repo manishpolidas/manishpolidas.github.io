@@ -1,0 +1,12 @@
+1| HRA kyaalkuletar
+2| HRA kyaalkuletar miteilonda, {Y} | {C.SITE_NAME}
+3| Yum bhaaraa alaawens (HRA)~gi teks leitaba saruk hisaab toubiyu: ngamkhei ahumgi khwaaidagi hanthaba, amasung ariba amasung anouba rejimda magi mahei.
+4| Yum bhaaraa alaawens (HRA)~gi teks leitaba saruk, amasung masina kayaa teks hanthahanbage.
+5| HRA kyaalkuletar
+6| Besik pe, HRA amasung bhaaraa haapchinbiyu, aduga nahaakki yum bhaaraa alaawensgi kayaa saruk teks leitabage, amasung ariba rejimda masina kayaa teks hanthahanbage yengbiyu.
+7| Selaari, HRA amasung bhaaraa nahaakna piba thaasingda manana yenkhatli amasung nahaak resident oire haina louri. 
+8| Ngamkhei ahum
+9| Teks leitaba HRA ahum asigi khwaaidagi hanthaba oire: nahaakna phangba HRA; bhaaraadagi besik pe amasung DA~gi 10% kakthokpa; amasung besik pe amasung DA~gi 50% (mumbaai, dilli, kolkaataa, chennaai, bengaluru, haaidaraabaad, pune, ahmedaabaadta) nattraga 40% (atoppa maphamda).
+10| HRA~gi eksemsan asi ariba rejimda khak phangli.
+11| Chahi amada bhaaraa ₹1 laakhdagi henlabadi emploiyarda yum mapugi PAN pigadabani.
+12| Bhaaraagi egrimen amasung bhaaraagi risit nattraga byaankki rekord thambiyu.

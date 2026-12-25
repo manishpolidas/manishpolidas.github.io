@@ -1,0 +1,88 @@
+# Sanskrit (sa): native-speaker review checklist
+
+STATUS in `__init__.py` is `"draft"`: the Sanskrit was written with machine help (translated from the Hindi package,
+which mirrors the English keys exactly) and has not been read by a Sanskrit speaker. Set it to `"reviewed"` (with the
+date and reviewer below) only once every box is ticked.
+
+Variety: plain, simple modern Sanskrit (the style of Sanskrit news, notices and spoken-Sanskrit material), in
+Devanagari, not literary or ornate. Requests use the polite third person with an implied भवान् (लिखतु, पश्यतु,
+चिनोतु, ददातु); "you" is भवान्/भवतः. Sentences are short; long compounds were avoided where a phrase reads more easily.
+
+## What to read
+
+- [ ] `ui.py` (E): labels, buttons, hints, the result sentences of the first six calculators, the menu and footer, the
+      shared-script words (site.RUNTIME_KEYS, the A4 block) and the offline page (offline/sa/).
+- [ ] `runtime.py` (P): the templates of each pattern. `$1`, `$2`.. are numbers, dates or words the calculator fills in;
+      check each sentence with an example input. The last block holds the Copy result / WhatsApp share sentences.
+- [ ] `words.py` (W): "new"/"old" (नूतन/पुरातन, used as stems before -व्यवस्था), months, states (given as stems,
+      without case endings, because they are slotted into sentences).
+- [ ] `calc/<slug>.py`, one per page (20): PAGE (title, desc, h1, lede, small, secs) and the page's own E, W, P.
+- [ ] Each built page at `sa/<slug>/`, read in a browser with the example inputs and a few of your own.
+
+## Terms chosen (check these first)
+
+| English | Sanskrit used | Note |
+|---|---|---|
+| calculator | गणकम् | आयकरगणकम्, HRA गणकम् |
+| tax / income tax | करः / आयकरः | |
+| tax regime | व्यवस्था (नूतनव्यवस्था / पुरातनव्यवस्था) | in templates "$1-व्यवस्थायाम्" with $1 = नूतन/पुरातन |
+| income / taxable income | आयः / करयोग्यः आयः | |
+| salary / basic pay | वेतनम् / मूलवेतनम् | |
+| allowance / HRA / DA | भत्तम् / गृहभाटकभत्तम् (HRA) / महार्घभत्तम् (DA) | भत्तम् is a modern loan; check |
+| deduction / standard deduction | कर्तनम् / मानककर्तनम् | |
+| exemption / tax-free | करमुक्तिः / करमुक्तम् | |
+| rebate | करलाघवम् (rebate) | English kept in brackets |
+| cess / surcharge | उपकरः (cess) / अधिभारः (surcharge) | |
+| advance tax / self-assessment tax | अग्रिमकरः / स्वमूल्याङ्कनकरः | |
+| professional tax | वृत्तिकरः (professional tax) | |
+| return (ITR) | विवरणपत्रम् | "file a return" = विवरणपत्रं पूरयतु |
+| refund | प्रतिदानम् (refund) | |
+| interest | व्याजः | |
+| rent / landlord / tenant | भाटकम् / गृहस्वामी / भाटकग्राही | |
+| home loan | गृहऋणम् | |
+| employer | नियोक्ता | |
+| gratuity | उपदानम् (gratuity) | |
+| pension / family pension | निवृत्तिवेतनम् / पारिवारिकनिवृत्तिवेतनम् | |
+| capital gains | मूलधनलाभः (capital gains) | short/long-term = अल्पकालिक/दीर्घकालिक |
+| loss | हानिः | |
+| shares / fund / units | शेयर-पत्राणि / निधिः (फण्ड) / एककानि (units) | |
+| business / profession | व्यापारः / वृत्तिः | |
+| turnover / receipts | आवर्तः (turnover) / प्राप्तयः | |
+| presumptive tax | अनुमितकरः (presumptive tax) | |
+| firm / company / sole proprietor | फर्म / संस्था / एकलस्वामी | |
+| financial year / assessment year / tax year | वित्तवर्षम् / निर्धारणवर्षम् / करवर्षम् | |
+| section (of the Act) / Act | धारा / अधिनियमः | आयकर-अधिनियमः, 2025 |
+| instalment | किस्तः | modern loan; check |
+| statement (TDS) | विवरणम् (statement) | |
+| stamp duty value | मुद्राङ्कमूल्यम् | |
+| bank / post office | वित्तकोषः / डाकघरः | |
+| payslip | वेतनपत्रम् (payslip) | |
+| chartered accountant | चार्टर्ड-लेखाकारः (CA) | |
+| lakh / crore / thousand | लक्षम् / कोटिः / सहस्रम् | amounts stay ₹ with Latin digits |
+
+Loanwords kept as people say them: ब्राउजर, प्रोफाइल, लिङ्क, ऐप, ऑफलाइन, पोर्टल, क्रिप्टो, स्टेकिंग, माइनिंग,
+एयरड्रॉप, बोनस, पॉलिसी, प्रीमियम, स्लैब, लॉक-इन, टियर, इंडेक्सेशन, फर्म, फ्लैट, टन, किलो. Abbreviations, form and
+section numbers stay in Latin letters (TDS, HRA, PF, NPS, CTC, ITR-2, Form 16, Form 141, 80C, धारा 393(1)).
+Gregorian month names are kept as in Hindi (जनवरी .. दिसंबर), as modern Sanskrit usage does.
+
+## Grammar to check
+
+- [ ] Regime: W gives the stems नूतन/पुरातन; templates attach them with a hyphen ("$1-व्यवस्थायाम्",
+      "$1-व्यवस्थायाः अपेक्षया"). On their own (select options "New"/"Old") they read as bare stems: check.
+- [ ] Case of words filled into `$n`: amounts and dates are nominative-like; many templates use "$1 इत्यस्य",
+      "$1 इत्यत्र", "$1 पर्यन्तम्", "$1 तः", "$1 दिनाङ्के" to avoid inflecting a number. Read them for naturalness.
+- [ ] The presumptive page's W "अनुमितलाभः"/"भवतः वास्तविकलाभः" are slotted as "$2 इत्यत्र $1" and
+      "$1 इत्यस्य स्थाने"; business/profession/vehicles are stems (व्यापार/वृत्ति/मालवाहन) before "-लाभः".
+- [ ] Sandhi was mostly left open (words written separately) for readability; check that this is acceptable.
+- [ ] Copy result: a line with no own entry is translated label by label ("label: value").
+
+## What to check everywhere
+
+- [ ] Every page says it is information, not advice (इयं सूचना अस्ति, परामर्शः न), and that the English page
+      prevails (CHROME `tail`).
+- [ ] Figures: none were typed into the Sanskrit; they come from the English page through `$1`... Latin digits with
+      Indian grouping (₹12,00,000) everywhere.
+- [ ] Legal names and numbers are as in English: section numbers, form names, Act names and years.
+- [ ] No web fonts: the pages use the system Devanagari stack from static/i18n.css.
+
+Reviewed by: ________  Date: ________

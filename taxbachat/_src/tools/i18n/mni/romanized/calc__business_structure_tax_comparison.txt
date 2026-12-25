@@ -1,0 +1,167 @@
+1| Mapu ama, pharm nattraga kampani: teks changdamnaba
+2| Mapu ama, pharm nattraga kampani: teks changdamnaba, {Y} | {C.SITE_NAME}
+3| Bijinesgi manaba praphitta {Y}~gi inkam teks yengbiyu: mapu ama oina, paatnarsip pharm nattraga LLP oina, amasung praaivet kampani oina, mapusingna sel louthokpagi teks yaona.
+4| =
+5| Bijinesgi manaba praphitta mapu ama, paatnarsip pharm nattraga LLP, amasung apikpa praaivet kampanigi teks, mapusingna sel louthokpagi teks yaona.
+6| Mapu ama, pharm nattraga kampani: teks changdamnaba
+7| Chahi amagi bijines praphit haapchinbiyu. Teks chahi {Y}~gi teks yengbiyu: nahaak masaana mapu ama («sole proprietor») oina chatlabadi, paatnarsip pharm nattraga LLP oina, nattraga apikpa praaivet kampani oina, mapusingna sel louthokpada kakpa teks yaona. Teks khak louri, mawong khudingmakki atoppa kharcha natte.
+8| =
+9| =
+10| Masi paojel khak oire, paotak natte; inkam teks dipaartment nattraga sarkaargi kari amata natte. Inkam teks khak louri: kampliyens, odit, hisaab-kitaab amasung laayabiliti natte. Mapu khudingmak resident mi oina, manaba saruk amasung manaba atoppa inkamga loina louri, aduga mapu khudingmakna teks hanthaba rejim khanli. Bijinesgi mawong khanba nattraga hongbagi mamangda chaartard akaauntent amaga unaabiyu. 
+11| =
+12| =
+13| Mawong khudingmakki hisaab karamna touribage
+14| Mapu ama: praphit pumnamak nahaakki bijines inkamni, teks hanthaba rejimda nahaakki slaab retta. Tarnobhar presampatibh skimda chanlabadi amasung magi praphit (tarnobhargi 6% nattraga 8%, propheshangi phangbagi 50%) nahaakki tasengba praphitdagi hanthabadi, masing adusu utli.
+15| =
+16| =
+17| Pharm nattraga LLP: pharmna kyaapitalgi intarest ({R['intMax']}% phaoba) amasung thabak touba paatnarsinggi selaari seksan 35(e)~gi ngamkhei phaoba kakthokli: 
+18| buk praphitki ahanba {_inr(R['slab'])}~da {_inr(R['floor'])} nattraga {R['pct1']}%, kanaagi henbage, amasung lemlibagi {R['pct2']}%. 
+19| Pharmna lemliba selda {_FIRM_R} (amasung ses) piri; paatnarsingna selaari amasung intarestta makhoigi slaab retta piri (seksan 26(2)(g)); praphitki makhoigi saruk adu teks leite (Schedule III, ama 2).
+20| =
+21| Kampani: kampanina daairektarsinggi selaari kakthokli amasung lemlibada seksan 200~gi makhada {_C2_R} (ses amasung sarchaarj yaona {_C2_ALL}) piri, nattraga mayaamgi ret, madu hanthabadi. Magi teksgi matungda lemliba sel dibhidend oina yenkhatli nattraga kampanida leiri. Daairektarsingna selaari (stendard dideksangi matungda) amasung dibhidendta makhoigi slaab retta teks piri. Nahaakna selaari haapchindrabadi, selaari leitabadagi praphit pumnamak phaoba, 1%~gi khongtham khudingmakta yenkhatpa pumnamak yengsilli.
+22| =
+23| =
+24| =
+25| Changdamnaba: apunba sel adu bijinesta kakpa teks amasung madugi maramna mapusingda kakpa henba teks oire. Kampanida thamba sel amuk ama khak teks kakle, 
+26| maram aduna tongaanna utli: yenkhatpa matamda henna teks kakkani.
+27| Atoppa khangnaba
+28| Masi inkam teksgi changdamnaba khak oire. Registresan, kampani nattraga LLP~gi chahi khudingmakki phaailing amasung odit, hisaab-kitaabki phi, GST amasung LLP nattraga kampanina piba limited laayabiliti masida yaode, amasung madusing teksgi khennabadagi henna maruoi.
+29| =
+30| Kampani matam pumnamakta teks hanthaba natte: {_C2_ALL}~gi ret adu kampanida thamba selda khak oire. Dibhidend oina yenkhatpa matamda seyarholdarna madugi mathakta amuk hanna slaab retta teks piri (seksan 92(2)(a)).
+31| =
+32| Seyarholdar daairektargi selaari thabakki maapaanna chumgadabani. Imung manung oiba mi amada piba sel adu asesing ophisarna henba haina khanlabadi 
+33| madu kakthokpa yaade (seksan 36(2), ariba 40A(2)).
+34| Seksan 200~gi opsan amuk ama loukhraba matungda hallakpa yaade, aduga kampanina masigidamak speshal dideksan kayaa thadokli. Pharm amasung kampanigi ret~sing «Finance Act, 2026»~dagini.
+35| =
+36| LLP~da inkam teks pharmgumna kakli. Bijinesgi presampatibh skim LLP~gidamak natte; kyaalkuletar asina madu mapu ama khakkidamak utli.
+37| =
+38| Teks khakkidamak mawong hongganu: hongbagi masaagi kharcha amasung teksgi mahei lei. Masi ahanba yengba oina loubiyu aduga masingsing chaartard akaauntent amada puraklu.
+39| =
+40| Mapu ama («sole proprietor»)
+41| Mapu ama (presampatibh teks)
+42| Pharm nattraga LLP
+43| Praaivet kampani
+44| mapu ama
+45| mapu ama (presampatibh teks)
+46| pharm nattraga LLP
+47| pharm nattraga LLP
+48| praaivet kampani
+49| Phangba sel
+50|  sarchaarj amasung maarjinal rilip yaona
+51| Bijines
+52| Chahi amagi praphit, mapusingda pidringeida
+53| Phangba seldagi bijinesgi kharcha kakthokpa, mapusingda selaari, paatnarsinggi pe nattraga intarest pidringeida
+54| Mapu kayaa
+55| Pharmgi thabak touba paatnar, nattraga kampanigi seyar leiba daairektar. Mapu ama oiba bijinesta matam pumnamakta mapu ama khak lei.
+56| Mapu khudingmakki masaagi phiwam
+57| Mapu khudingmakki atoppa inkam
+58| Intarest, 30% dideksangi matungdagi bhaaraa amasung atoppa. Mapu khudingmakkidamak manana louri
+59| Mapu khudingmakki dideksansing, ariba rejimda khak
+60| Mapu amagidamak presampatibh teks
+61| Pamlabadi khak: presampatibh skim yengnaba (ariba 44AD amasung 44ADA)
+62| Bijinesna kari touribage
+63| Propheshan: list leiba propheshansing, doktar, lawyar, injiniyar, aarkitekt, akaauntent amasung teknikal kansaltent~gumbasing
+64| Tarnobhar nattraga apunba phangba sel
+65| Madudagi kyaashta phangba
+66| Pharm nattraga LLP
+67| Pamlabadi khak: paatnarsinggi pe amasung intarest
+68| Thabak touba paatnar pumnamakki pe
+69| Pharmna khwaaidagi henna kakthokpa yaaba adu sijinnanaba ahaangba thambiyu
+70| Paatnar pumnamakki kyaapital
+71| Kyaapitalgi intarestkidamak
+72| Kyaapitalgi intarest, chahi amada %
+73| Kampani
+74| Pamlabadi khak: selaari, dibhidend nattraga kampanida thamba
+75| Chahi amada daairektar pumnamakki selaari
+76| Selaari amasung dibhidendki yenkhatpa khudingmak yengsinduna teks khwaaidagi hanthaba adu sijinnanaba ahaangba thambiyu
+77| Kampanigi teksgi matungda lemliba praphit
+78| Dibhidend oina yenkhatpa
+79| Kampanida thamba
+80| Pharmna kakthokpa yaaba paatnar selaari amasung intarest
+81| Presampatibh teks kyaalkuletar
+82| Dibhidend teks kyaalkuletar
+83| Mapusingda pidringeida chahi amagi bijines praphit haapchinbiyu. Masina praphitki teks changdamnari, maram aduna praphit leiba masing haapchinbiyu.
+84| Mapu ama
+85| Pharm nattraga LLP
+86| Praaivet kampani
+87| Bijines inkam
+88| Nahaakki khutta leiba sel
+89| Pharmgi teks
+90| Paatnarsinggi teks
+91| Paatnarsinggi khutta leiba sel
+92| Kampanigi teks
+93| Daairektarsinggi teks
+94| Daairektarsinggi khutta leiba sel
+95| Praphit
+96| Mapusing
+97| Mapu ama, tasengba praphitta
+98| Mapu ama, presampatibh
+99| Pharm nattraga LLP, pharm amasung paatnarsing punna
+100| Praaivet kampani, kampani amasung daairektarsing punna
+101| Kampanida thamba, amuk ama teks kakpa
+102| Nahaakki tarnobhar nahaakki praphitdagi hanthari. Masing ani asi yengsinbiyu.
+103| <b>Mapu ama khak leiba pharm leite.</b> Paatnarsipta khwaaidagi hanthabadi paatnar ani mathou taai. Masi yengnaba mapu 2 nattraga henna haapchinbiyu.
+104| Inkam teks khak louri. Registresan, chahi khudingmakki phaailing, odit, hisaab-kitaabki phi, GST amasung laayabiliti louhande, aduga mayaamna madusingna khanba adu leppi.
+105| Paojel khak oire, paotak natte; masi inkam teks dipaartment natte. Ret~sing: «Finance Act, 2026» amasung «Income-tax Act, 2025»~gi seksan 200.
+106| Mapu ama: bijines inkam
+107| Praphit pumnamak, mapu amada teks kakpa
+108| Mapu ama: teks
+109| Mapu ama, presampatibh: louba praphit
+110| Byaank nattraga UPI~dagi phangbagi 6%, kyaashki 8%
+111| Apunba phangba selgi 50%
+112| Mapu ama, presampatibh: teks
+113| Pharm: kyaapitalgi intarest
+114| Pharm: buk praphit
+115| Praphitdagi intarest kakthokpa
+116| Pharm: paatnarsinggi pegi ngamkhei
+117| Pharm: kakthokpa paatnarsinggi pe
+118| Khwaaidagi henna kakthokpa yaaba, buk praphit phaoba
+119| Nahaakna haapchinba, ngamkhei phaoba
+120| Pharm: teks leiba praphit
+121| Buk praphitdagi paatnarsinggi pe kakthokpa
+122| Pharm: teks
+123| Paatnarsing: pe amasung intarestki teks
+124| Paatnarsing: praphitki saruk
+125| Makhoigi khutta teks leite
+126| Kampani: daairektarsinggi selaari
+127| 1%~gi khongtham khudingmakki manungda teks khwaaidagi hanthaba yenkhatpa
+128| Nahaakna haapchinba
+129| Kampani: teks leiba praphit
+130| Praphitdagi selaari kakthokpa
+131| Kampani: teks
+132| Mayaamgi ret, ses yaona
+133| Kampani: mayaamgi retta teks, changdamnanaba
+134| Kampani: teksgi matungda thamba praphit
+135| Chahi asida yenkhatte
+136| Kampani: yenkhatpa dibhidend
+137| Magi teksgi matungda lemliba praphit pumnamak
+138| Daairektarsing: selaari amasung dibhidendki teks
+139| 31 maarch $1~da chahi
+140| Pumnamak, teks chahi $1~gidamak
+141| Pharmna $1% phaoba simpal intarest kakthokpa yaai
+142| $1 oina teks khwaaidagi hanthana piri: $2$3$4
+143| $1 oina teks: $2$3$4
+144| $3~gi praphitta, $2~dagi chahi amada $1 hanthari.
+145| <b>Presampatibh skim phangde.</b> $2~gi $1 skimgi $3~gi ngamkheidagi henne.
+146| <b>Masida presampatibh teksna kaanaba leite.</b> Skimna nahaakki praphit khwaaidagi hanthabadi $1 oina louri, madu nahaakki $2~dagi henne. Madudagi hanthana utnaba hisaab-kitaabki lairik («books of account») mathou taai, aduga odit~su mathou taaba yaai.
+147| =
+148| <b>Kampanina $1 masaada thamli.</b> Houjik phaoba magi teks $2 oire, adubu sel adu amuk ama khak teks kakle: dibhidend oina yenkhatpa matamda seyarholdarsingna madugi teks makhoigi slaab retta pigani. Maram aduna masida kampanibu chaatsinba thamde.
+149| =
+150| <b>Daairektarsinggi selaari chumgadabani.</b> Mi khudingmakki $1 kakthokpa yaaba oina louri; asesing ophisarna imung manung oiba mi amada piba pe adu thabakki maapaanna henne haina khanlabadi, henba saruk adu kakthokpa yaade (seksan 36(2)).
+151| =
+152| Mapu ama oiba bijines mi amagini, maram aduna magi masing adu praphit pumnamakki mi amagi teksni. Pharm nattraga kampanidagi khennaba adugi saruk ama 
+153| praphit adu mapu $1~gi marakta yenkhatpani.
+154| Kyaapitalgi $1~gi intarest praphitdagi henne; $2 khak pikhre haina louri.
+155| Chahi amada $1%~dagi henba intarest pharmna kakthokpa yaade, maram aduna $2% louri.
+156| Paatnarsinggi $1~gi pe $2~gi ngamkheidagi henne: pharmna $3 kakthokli, aduga lemliba adu pharmda teks kakli.
+157| Paatnarsinggi pegi matungda pharmda $1~gi mangba lei: chahi asida madugi teks leite; mangba adu mamangda puthokpa yaai.
+158| $1~gi selaari praphitdagi henne; $2 louri, maram aduna kampanida teks leiba praphit leite.
+159| Slaab ret, $1, atoppa inkam khakki teksgi mathakta
+160| Slaab ret, $1
+161| $1 nattraga buk praphitki $2%, kanaagi henbage
+162| $1 nattraga $3~gi $2%, kanaagi henbage, amasung lemlibagi $4%
+163| $1$2, ses yaona
+164| $1 × $2 (khudingmak $3~gi teks, $4)
+165| Seksan 200: $1%, $2%~gi phlaat sarchaarj amasung ses yaona
+166| $2 phaobagi tarnobharda $1%, ses yaona
+167| $1 × $2 (khudingmak: selaari $3, dibhidend $4, $5)

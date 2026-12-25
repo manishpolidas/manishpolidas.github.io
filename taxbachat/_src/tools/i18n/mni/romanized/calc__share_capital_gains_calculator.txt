@@ -1,0 +1,176 @@
+1| <b>Mamangki mapudagi phangba nattraga khudol.</b> Nahaakki leiba mamal adu mamangki mapuna pikhiba adu oire, aduga makhoina thamkhiba matam adu nahaakki oina louri 
+2| («Income-tax Act, 2025», seksan 73(1), tebalgi ama 1; seksan 2(101)(c) amasung 90(9)-(10); ariba seksan 49(1) amasung 2(42A)). 
+3| 31 janawari 2018~gi niyam adu mamangki mapuna leikhiba tarikta chatli.
+4| <b>Matungda kari touge:</b> <a href="../advance-tax-calculator/">Genda edbhaans teks kakpa yaai</a> · 
+5| <a hreflang="en-IN" href="../../which-itr-form/">ITR phom karamba? (sort-tarm gen, nattraga ₹1.25 laakhdagi henba long-tarm gen leirabadi mayaamna ITR-2)</a> · 
+6| <a hreflang="en-IN" href="../../capital-gains-statement-analyser/">Brokargi stetment leibra?</a>
+7| Seyar kyaapital gen («capital gains») kyaalkuletar
+8| Seyar kyaapital gen kyaalkuletar: STCG, LTCG, ₹1.25 laakhki eksemsan, miteilonda, {Y} | {C.SITE_NAME}
+9| Yonkhiba seyarsing haapchinbiyu: yonba khudingmakki gen nattraga mangba, sort-tarm nattraga long-tarm, ₹1.25 laakhki teks leitaba ngamkhei, 2018~gi leiba mamalgi niyam amasung nahaakki atoppa inkamgi mathakta kakpa teks.
+10| =
+11| Yonkhiba seyarsinggi gen nattraga mangba, sort-tarm nattraga long-tarm, ₹1.25 laakhki eksemsan amasung teks.
+12| Seyar kyaapital gen («capital gains») kyaalkuletar
+13| Nahaakna yonkhiba seyarsing haapchinbiyu: karamba matamda leikhiba amasung yonkhiba, kayaa, amasung mamal ani. Nahaakna yonba khudingmakki gen nattraga mangba, madu sort-tarm nattraga long-tarm, madugi kayaa saruk teks leitabage, amasung nahaakki atoppa inkamgi mathakta madugi teks kayaa kakpage phangani.
+14| =
+15| Seyarsing Indiyaagi eksenjda STT piduna yonkhi, nahaakna madusing inbhestar oina thammi, tredar oina natte, amasung nahaakki yonba pumnamak teks chahi amagi manungdani haina louri. Ret~sing 23 julaai 2024~dagi yonbagidamakni. 
+16| =
+17| Seyarsingda teks karamna hisaab tourino
+18| Gen: yonba sel, kakthokpa yonbagi brokarej amasung atoppa chaarj, kakthokpa seyarsinggi leiba mamal (leibagi chaarj yaona). STT kakthokte.
+19| Thaa kayaa thamkhibage: list toukhraba («listed») seyar thaa 12~dagi henna thamlabadi long-tarm, list toudraba («unlisted») seyar thaa 24~dagi henna. Matamgi akonba numitta yonbadi houjiksu sort-tarm oire.
+20| =
+21| 2018~gi niyam: 1 phebruwari 2018~gi mamangda leikhiba list toukhraba seyarsinggi leiba mamal adu, nahaakna pikhiba mamal amasung (31 janawari 2018~gi mamal amasung yonba mamal, madusinggi marakta hanthaba), masi anigi marakta henba adu oina louri.
+22| =
+23| Mangba set-oph: sort-tarm mangba kari genda kakthokpa yaai, long-tarm mangba long-tarm genda khak. Lemliba mangba ritarn matamda phaail toukhrabadi chahi 8 mamangda chatli.
+24| ₹1.25 laakhki eksemsan: list toukhraba seyar amasung ikwiti phandki long-tarm genki ahanba ₹1,25,000 chahi khudingmakta teks leite. Masi chahi apumbagi yonba amasung phand pumnamakkidamak ngamkhei amatani.
+25| Teks: list toukhraba seyargi sort-tarm gen 20%, long-tarm 12.5%. List toudraba seyargi sort-tarm gen nahaakki inkamda haapchinduna slaab retta. 
+26| Madugi matungda sarchaarj, gen asisingda 15% phaoba khak, amasung 4% ses.
+27| Khangjinbiyu
+28| ₹1.25 laakh, 2018~gi niyam amasung sarchaarjki 15%~gi ngamkhei ariba amasung anouba rejim animakta manaba oire. Anouba rejimda 87A~gi ribetna gen asisinggi teks hanthahande.
+29| =
+30| Resident amagi atoppa inkam besik eksemsan ngamkheidagi hanthabadi, lemliba saruk adu ahanbada gendagi kakthokli.
+31| Dimaat akaauntki seyarsing leikhiba matou adumakta yonkhi haina louri (ahanba lakpa, ahanba chatpa). Numit kayaada leikhirabadi lot khudingmakki laain tongaanna haapchinbiyu.
+32| Mamangki mapudagi phangba nattraga khudol oina phangba seyar: mamangki mapugi leiba mamal amasung makhoina thamkhiba matam nahaakki oina louri.
+33| Intraade amasung F&O~gi dilsing bijines inkam oire, kyaapital gen natte. 2026-27~dagi kampanigi baaibyaak («buyback»)~su kyaapital genni: madu baaibyaakki mamalda yonbagumna haapchinbiyu.
+34| Janawari
+35| Phebruwari
+36| Maarch
+37| Epril
+38| Jun
+39| Julaai
+40| Agast
+41| Septembar
+42| Oktobar
+43| Nobhembar
+44| Disembar
+45| leikhiba tarik
+46| yonkhiba tarik
+47| masing
+48| leikhiba mamal
+49| yonkhiba mamal
+50| long-tarm, ₹1.25 laakhdagi henbada 12.5%
+51| sort-tarm, 20%
+52| long-tarm, 12.5%
+53| sort-tarm, slaab ret
+54| Seyarsing karamna phangkhibage
+55| Nahaakna yonkhiba seyarsing nahaakna leikhibra, nattraga mamangki mapudagi phangkhibra?
+56| <b>Leikhiba</b>: nahaak masaagi leikhiba tarik amasung mamal haapchinbiyu. <b>Mamangki mapudagi, khudol nattraga wil~gi mahutta phangkhiba</b>: mamangki mapugi leikhiba tarik amasung leiba mamal haapchinbiyu, maramdi makhoina thamkhiba matam amasung leiba mamal nahaakki oina louri.
+57| =
+58| Leikhiba
+59| Mamangki mapudagi, khudol nattraga wil~gi mahutta phangkhiba
+60| Nahaakki yonba
+61| Yonba
+62| Nahaakna yonkhiba leiba khudingmakki laain ama. Tongaanba numitta leikhiba seyar yonkhibra? Numit khudingmakki laain ama haapchinbiyu.
+63| Seyargi ming
+64| Pamlabadi khak, yonbasing khangnaba
+65| Seyargi makhal
+66| List toukhraba («listed») seyar, eksenjda leikhiba amasung yonkhiba
+67| List toukhraba seyar, leikhiba matamda STT pikhidaba
+68| List toudraba («unlisted») seyar
+69| Leikhiba tarik
+70| Yonkhiba tarik
+71| Masing
+72| Yonkhiba seyargi masing
+73| Seyar amagi leiba mamal
+74| ₹, chaarj yaodana. Bonas seyargidamak 0.
+75| Seyar amagi yonba mamal
+76| ₹, chaarj yaodana
+77| Chaarj amasung 2018~gi mamal
+78| Leiba matamgi chaarj
+79| Brokarej, staamp dyuti, madugi GST. STT haapchinganu.
+80| Yonba matamgi chaarj
+81| Brokarej, DP chaarj, madugi GST. STT haapchinganu.
+82| 31 janawari 2018~da seyar amagi mamal
+83| 1 phebruwari 2018~gi mamangda leikhiba list toukhraba seyargidamak khak: numit aduda khwaaidagi waangba mamal
+84| Atoppa yonba ama haapchinbiyu
+85| Nahaakki inkam
+86| Chahi asida nahaakki atoppa teks leiba inkam
+87| Selaari, intarest, bhaaraa amasung adugumbasing dideksangi matungda, gen asising yaodana. Leitabadi 0.
+88| Teks rejim
+89| Teksgidamak nahaak leiba mapham
+90| Nahaakki chahigi lemliba saruk
+91| Chahi asida list toukhraba seyar amasung ikwiti phandki atoppa long-tarm gen
+92| Atoppa maphamda yonkhiba. ₹1.25 laakhki teks leitaba ngamkhei masi pumnamakta yenkhatli.
+93| Chahi asida list toukhraba seyar amasung ikwiti phandki atoppa sort-tarm gen
+94| 20%~da teks kakli
+95| Mamangdagi puraklaba long-tarm kyaapital mangba
+96| Mamangki chahi 8~gi matamda phaail toukhraba ritarnsingdagi
+97| Mamangdagi puraklaba sort-tarm kyaapital mangba
+98| Kari kyaapital gendasu kakthokpa yaai
+99| Mamangki mapugi leikhiba tarik
+100| Mamangki mapugi seyar amagi leiba mamal
+101| Mamangki mapugi leiba matamgi chaarj
+102| Gen amasung teks yengnaba yonba ama haapchinbiyu.
+103| Yonba ama haapchinbiyu: leikhiba amasung yonkhiba tarik, masing amasung mamal ani.
+104| Teks leite
+105| Yonba asisingda <em>teks leite</em>
+106| Mangbana gen chaanahalle.
+107| Gen asising list toukhraba seyar amasung ikwiti phandki long-tarm gen oire, chahi amagi teks leitaba ₹1.25 laakhki manungda.
+108| Nahaakki atoppa inkam hanthaduna sijinnadriba besik eksemsan nattraga ribetna teks mapung phaori.
+109| List toukhraba seyar amasung ikwiti phandta nahaakki long-tarm gen ₹1.25 laakhki teks leitaba ngamkheigi manungda lei.
+110| Thamkhiba
+111| Teks karamna
+112| Leiba mamal
+113| Yonba seldagi chaarj kakthokpa
+114| Gen nattraga mangba
+115| Sort-tarm, list toukhraba seyar (20%)
+116| Sort-tarm, list toudraba seyar (nahaakki slaab ret)
+117| Long-tarm, list toukhraba seyar
+118| Long-tarm, list toudraba seyar (12.5%)
+119| Long-tarm, ₹1.25 laakhdagi henbada 12.5%
+120| Sort-tarm, 20%
+121| Long-tarm, 12.5%
+122| Sort-tarm, slaab ret
+123| Madudagi teks leitaba, chahi amada ₹1.25 laakh phaoba
+124| Gen asising yaoba nahaakki teks
+125| Masising yaodaba nahaakki teks
+126| Henba teks
+127| Matungda kari touge:
+128| Genda edbhaans teks kakpa yaai
+129| ITR phom karamba? (sort-tarm gen, nattraga ₹1.25 laakhdagi henba long-tarm gen leirabadi mayaamna ITR-2)
+130| Brokargi stetment leibra?
+131| Mamangki mapudagi phangba nattraga khudol.
+132| “Chaarj amasung 2018~gi mamal”~gi makhada 31 janawari 2018~gi khwaaidagi waangba mamal haapchinbiyu; nahaakki leiba mamal henba yaai, masina gen hanthahalli.
+133| Nahaakna haapchinba atoppa gensing
+134| Mangba set-oph
+135| Sort-tarm mangba kari genda kakthokpa yaai, long-tarm mangba long-tarm genda khak. Puraklaba mangbasingsu matou asimakta chatli.
+136| List toukhraba seyar amasung ikwiti phandki teks leitaba long-tarm gen
+137| Nahaakki inkam amasung gen asisinggi teks
+138| Slaab, speshal ret, ribet, sarchaarj amasung ses, slaab kyaalkuletarna sijinnaba hisaab matou adumakta
+139| Kakthokpa: masising yaodaba teks
+140| Nahaakki atoppa inkam, amasung nahaakna haapchinba atoppa gen
+141| STT (sikyuritij traansaaksan teks) gendagi kakthokte. Sort-tarm genda yonba matamda STT pigadabani; list toukhraba seyargi long-tarm genda leiba matamdasu pigadabani, sarkaarna notiphai toukhraba eksepsansing nattana. Ret~sing 23 julaai 2024~dagi yonbagidamakni.
+142| =
+143| Leikhiba
+144| Yonkhiba
+145| Yonba $1
+146| Dil $1
+147| Tebal: $1 (skrol toubiyu)
+148| Thaa 1
+149| Thaa $1
+150| $1 amasung $2
+151| $1 amasung $2
+152| Yonba $1 houjik louhandri: $2 haapchinbiyu.
+153| Yonba $1: yonkhiba tarik leikhiba tarikki mamangda lei. Tarik ani asi yengsinbiyu.
+154| Yonba $1 adu ngasigi kyaapital gen ret hourakkhiba 23 julaai 2024~gi mamangdagini. Kyaalkuletar asi tarik adu nattraga madugi matungdagi yonbagidamakni.
+155| Nahaakki yonba tongaanba teks chahising ($1)~da lei. Chahi khudingmakki masaagi ₹1.25 laakhki eksemsan amasung slaab lei, maram aduna amuk amada chahi amagi yonba khak haapchinbiyu.
+156| Yonba asisinggi teks: <em>$1</em>
+157| <em>$1</em>~gi mangba, maram aduna teks leite
+158| Masi nahaakna phangkhiba gen $2~gi $1 oire.
+159| Nahaakna akonba tarik phaoba ritarn phaail toubadi $1~gi mangba chahi 8 mamangda chatli.
+160| Yonba asi teks chahi $1~gi matungdagini; masingsing $2~gi slaabtagini.
+161| <b>Yonba $1 adu 1 phebruwari 2018~gi mamangda leikhibani.</b> $2
+162| Yonba $1 adu 1 phebruwari 2018~gi mamangda leikhibani.
+163| <b>Yonba $1:</b> $2
+164| Yonba $1:
+165| 31 janawari 2018~gi mamalgi maramna leiba mamal $1~dagi $2 phaoba henle.
+166| <b>Yonba $1 long-tarm oinaba numit $2 hanthari.</b> $3
+167| Yonba $1 long-tarm oinaba numit $2 hanthari.
+168| $1 nattraga madugi matungda yonbadi, genda 20%~gi mahutta 12.5% teks kakkadabani.
+169| $1; leiba mamal $2. Thamkhiba $3: $4.
+170| $1 × $2 = $3 yonba$4
+171| $1 × $2 + $3 chaarj = $4$5
+172| , kakthokpa $1 chaarj
+173| , 31 janawari 2018~gidamak $1 phaoba henghanba
+174| Long-tarm $1, sort-tarm $2. Masising ngamkhei adumakta louri.
+175| Chahigi ahanba $1 («Income-tax Act, 2025»~gi seksan 198; mamangda 112A)
+176| $1~da eigi seyar yonbagi teks: $3~gi genda $2.

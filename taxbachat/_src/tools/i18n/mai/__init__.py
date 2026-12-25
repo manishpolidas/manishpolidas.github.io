@@ -1,0 +1,87 @@
+"""Maithili (mai): twenty calculator pages at mai/<slug>/, and the table static/i18n.js applies in the browser
+(assets/i18n/mai.js).
+
+Layout: words.py (W, fragments), ui.py (E, whole texts shared by the pages), runtime.py (P, patterns shared by the
+pages), calc/<slug>.py (each page's PAGE and its own E, W, P), CHROME (the words around a calculator page, which tools/i18n/site.py builds), REVIEW.md (the checklist
+for a Maithili-speaking reviewer).
+
+The table is merged by tools/i18n/engine.py: E = ui.E then each page's E in SLUGS order; W = words.W then each page's
+W in SLUGS order; P = each page's P in P_ORDER, then runtime.P (a page's patterns before the shared catch-alls)."""
+import config as C
+from tools import i18n
+from tools.i18n import engine
+from tools.i18n.mai import runtime, ui, words
+from tools.i18n.mai.calc import load
+from tools.i18n.mai.words import MONTHS_MAI
+from tools.i18n.rx import MONTHS
+
+ENABLED = True
+STATUS = "draft"  # "draft": machine-assisted, not yet read by a Maithili-speaking reviewer (REVIEW.md); then "reviewed"
+SCOPE = "calculators"  # the Maithili pages are these calculators only; guides and the rest of the site stay in English
+
+LANG = i18n.get("mai")
+LANG_NAME = LANG["native"]
+
+# The Maithili calculators, in the order of their pages' "more calculators" list (the English slug each page mirrors;
+# the old-vs-new page is built from build.py's calculator page).
+SLUGS = ["old-vs-new", "income-tax-calculator", "hra-calculator", "in-hand-salary-calculator", "march-tax-saver",
+         "advance-tax-calculator",
+         "tds-rest-of-year-calculator", "tax-year-converter",
+         "gratuity-calculator", "ppf-ssy-keep-alive-checker",
+         "presumptive-tax-calculator", "senior-citizen-tax-calculator", "home-loan-tax-calculator",
+         "share-capital-gains-calculator", "crypto-tax-calculator", "rental-income-tax-calculator",
+         "swp-tax-calculator", "tds-late-interest-fee-calculator", "business-structure-tax-comparison"]
+# The order the pages' own P lists go in: the pages added later first, so an older catch-all (such as "<b>..</b> rest")
+# in an earlier page's list doesn't take a newer page's sentences. The first six pages' patterns are in runtime.py.
+P_ORDER = ["swp-tax-calculator", "tds-late-interest-fee-calculator", "business-structure-tax-comparison",
+           "share-capital-gains-calculator", "crypto-tax-calculator", "rental-income-tax-calculator",
+           "presumptive-tax-calculator", "senior-citizen-tax-calculator", "home-loan-tax-calculator",
+           "gratuity-calculator", "ppf-ssy-keep-alive-checker",
+           "tds-rest-of-year-calculator", "tax-year-converter"]
+
+SLUGS.append("property-purchase-tds-calculator")
+P_ORDER.insert(0, "property-purchase-tds-calculator")
+CALC = {s: load(s) for s in SLUGS}
+assert set(P_ORDER) <= set(SLUGS) and not [s for s in SLUGS if s not in P_ORDER and CALC[s].P]
+PAGES = {s: CALC[s].PAGE for s in SLUGS}
+SHORT, EMPTY = ui.SHORT, ui.EMPTY
+# The words tools/i18n/site.py puts around a calculator page (sources_p takes {date}, the date the page was checked).
+CHROME = dict(
+    more="मैथिलीमे आर कैलकुलेटर",
+    tail="ई मैथिली पन्ना सरल रूप अछि। हिसाब वैह अछि जे अंग्रेजी पन्ना पर होइत अछि, आ दुनूमे अंतर हो तँ अंग्रेजी पन्नाक बात मानू।",
+    noscript="एहि कैलकुलेटर लेल JavaScript चाही।",
+    sources="स्रोत आ जाँच",
+    sources_p="एहि पन्नाक दर आ सीमा <b>{date}</b> केँ एहि स्रोत सभसँ मिलाओल गेल छल (स्रोत सभक नाम अंग्रेजीमे अछि):",
+    no_ca="कोनो चार्टर्ड अकाउंटेंट एकर समीक्षा नहि केने छथि।",
+)
+
+TABLE = engine.Table(e_parts=[ui.E] + [CALC[s].E for s in SLUGS],
+                     w_parts=[words.W] + [CALC[s].W for s in SLUGS],
+                     p_parts=[CALC[s].P for s in P_ORDER] + [runtime.P])
+E, W, P = TABLE.E, TABLE.W, TABLE.P
+tr, tr_html, table_json = TABLE.tr, TABLE.tr_html, TABLE.table_json
+
+
+def alts(slug):
+    """hreflang links between the English page and its Maithili page (build.py now uses tools/i18n/site.py cluster())."""
+    en, mai = f"{C.SITE}/{slug}/", f"{C.SITE}/mai/{slug}/"
+    return (f'<link rel="alternate" hreflang="en-IN" href="{en}"><link rel="alternate" hreflang="mai" href="{mai}">'
+            f'<link rel="alternate" hreflang="x-default" href="{en}">')
+
+
+def switch_en(slug):
+    """Was the link on an English page to its Maithili twin; the language picker in the header (tools/i18n/picker.py)
+    has it now, so this gives "" (build.py still calls it)."""
+    return ""
+
+
+def mai_date(d):
+    """"31 July 2027" -> "31 जुलाई 2027"."""
+    for en, mai in zip(MONTHS, MONTHS_MAI):
+        d = d.replace(en, mai)
+    return d
+
+
+def add_season(en, nobiz, biz):
+    """The filing-season strip (build.py season_strip()): its English text, with the two due dates, gets a Maithili entry."""
+    TABLE.add(en, f"कर वर्ष 2026-27 समाप्त भ' गेल अछि। ई कैलकुलेटर सभ 2026-27 क नियम पर चलैत अछि — एहिसँ अपन 2026-27 क रिटर्न भरू (अंतिम तारीख {mai_date(nobiz)}; कारोबार वा पेशाक आय हो आ ऑडिट (audit) जरूरी नहि हो तँ {mai_date(biz)})। 2027-28 क दर एखन नहि जोड़ल गेल अछि।")

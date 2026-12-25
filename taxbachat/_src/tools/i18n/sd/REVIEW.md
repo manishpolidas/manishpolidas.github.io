@@ -1,0 +1,59 @@
+# Sindhi (sd, Perso-Arabic script, sd-Arab, right to left): native-speaker review checklist
+
+STATUS in `__init__.py` is `"draft"`: the Sindhi was written with machine help (from the English keys, with the Hindi
+package as the model) and has not been read by a Sindhi speaker. Set it to `"reviewed"` (with the date and reviewer
+below) only once every box is ticked.
+
+## What to read
+
+- [ ] `ui.py` (E): labels, buttons, hints and the result sentences of the first six calculators, the site menu and
+      footer, the A4 runtime words ("Skip to calculator", "Printed on {day}" ...) and the offline page (offline/sd/).
+- [ ] `runtime.py` (P): the templates (the Sindhi side). `$1`, `$2`.. are numbers, dates or words the calculator fills
+      in; check each sentence reads well with them in place. The block at the end covers Copy result and WhatsApp.
+- [ ] `words.py` (W): "new"/"old", months, states and other fragments put inside sentences.
+- [ ] `calc/<slug>.py`, one per page (20): PAGE (title, desc, h1, lede, small, secs) and the page's own E, W, P.
+- [ ] Each built page at `sd/<slug>/`, read in a browser with the example inputs and a few of your own, on a phone
+      and on a computer. `node tests/lang_sd.js` and `node tests/i18n_parity.js --lang sd` list English left over.
+
+## Terms chosen (check each)
+
+- tax ٽيڪس; income tax انڪم ٽيڪس; income آمدني; salary پگهار; basic pay بنيادي پگهار; allowance ڀتو;
+  dearness allowance مهانگائي ڀتو (DA); employer آجر (employer); employee ملازم.
+- regime نظام: new regime نئون نظام, old regime پراڻو نظام. **Grammar:** a captured "new"/"old" (W) is in the
+  oblique form نئين/پراڻي, so every template puts it before ۾ / جي / کان / هيٺ / سان ("$1 نظام ۾"). Where a
+  sentence needed the nominative, it was reworded ("$1 نظام ۾ ٽيڪس $2 گهٽ آهي" for "the X regime is cheaper by").
+  Check these read naturally.
+- deduction ڪٽوتي; exemption / rebate ڇوٽ (rebate); standard deduction معياري ڪٽوتي; cess سيس (cess);
+  surcharge سرچارج (surcharge); slab rate سليب جي شرح; taxable ٽيڪس لائق; tax-free ٽيڪس کان آزاد.
+- advance tax اڳواٽ ٽيڪس (advance tax); self-assessment tax سيلف اسيسمينٽ ٽيڪس; return ريٽرن (file: ڀرڻ);
+  due date آخري تاريخ; interest وياج; refund ريفنڊ; rent ڪرايو; home loan گهر جو قرض; principal اصل رقم.
+- capital gains سرمائي جو نفعو; short-term / long-term ٿوري مدي جو / ڊگهي مدي جو; listed لسٽ ٿيل; loss نقصان.
+- presumptive اندازي وارو (presumptive); resident رهاڪو; non-resident غير رهاڪو; senior citizen بزرگ شهري;
+  section سيڪشن (Hindi used धारा; Sindhi readers mostly say "سيڪشن" — confirm); Act ايڪٽ; assessment year
+  اسيسمينٽ سال; financial year مالي سال; tax year ٽيڪس سال; lakh لک; crore ڪروڙ.
+- Loanwords kept as people say them: ڪيلڪيوليٽر، پگهار سلپ (payslip)، پورٽل، اسٽيٽمينٽ، چالان، بونس، فنڊ، شيئر،
+  ڪرپٽو، ايڪسچينج، پينشن، گريچوئٽي، اسٽامپ ڊيوٽي، سرٽيفڪيٽ، ٽوڪن، ايڊوانس، ٽرن اوور، بڪ پرافٽ.
+
+## What to check
+
+- [ ] Meaning: the Sindhi says what the English says, no more and no less; hedged English stays hedged.
+- [ ] Register: plain everyday Sindhi (not literary); English term in brackets where readers know it better.
+- [ ] Letters: Sindhi letters, not Urdu ones (ڪ for k and ک for kh, ي not ی, ه not ہ/ھ, no ے). A script check found
+      none of ی ہ ھ ے, but a native eye should confirm spelling (e.g. جولاءِ، ماڻهوءَ، ساڳيءَ).
+- [ ] Legal names exact: section numbers (80C, 80CCD(1B), 234C, سيڪشن 393), form names (ITR-2, Form 16, Form 26AS,
+      Form 141), Act names and years as in English.
+- [ ] Numbers: Latin digits with Indian grouping (₹12,00,000; ₹1.5 لک); never Arabic-Indic or Sindhi digits.
+      `__init__.py` puts an invisible left-to-right mark (U+200E) before amounts, numbers and number slots so ₹,
+      "2026-27" and "10%" are not reordered in right-to-left text (as tools/i18n/ur does); check figures read
+      correctly in sentences.
+- [ ] Dates: "31 جولاءِ 2027" (day, Sindhi month name, year), as `sd_date()` writes them.
+- [ ] Gender/number agreement with the word filled in for `$n` (e.g. ڪٽوتيون/ڪٽوتي, اهو/اها).
+- [ ] Every page still says it is information, not advice, and that the English page prevails if the two differ.
+- [ ] Fonts: the page uses the system Arabic font stack of static/i18n.css. Some system fonts lack Sindhi-only
+      letters (۾ U+06FE showed as a small mark in a headless Chromium); check on real Android, iOS and Windows.
+
+## After review
+
+- [ ] Fixes made in the files above; `python3 build.py`, `node tests/lang_sd.js` and
+      `node tests/i18n_parity.js --lang sd` pass.
+- [ ] STATUS = "reviewed"; reviewer and date: ____________________

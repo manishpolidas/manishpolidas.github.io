@@ -1,0 +1,126 @@
+1| staamp dyuti mamal
+2| Proparti leibada TDS
+3| Proparti leibada TDS kyaalkuletar (leiba migidamak), miteilonda | {C.SITE_NAME}
+4| Resident amadagi yum, phlaat nattraga plot leiribra? Instolment khudingmakta 1% TDS, leiba mi khudingmakki saruk, yonba mina phangba sel amasung Form 141~gi akonba tarik yengbiyu.
+5| =
+6| Resident amadagi proparti leiribra? Instolment khudingmakta 1% TDS, leiba mi khudingmakki saruk, yonba mina phangba sel amasung Form 141~gi akonba tarik~sing.
+7| =
+8| Proparti leibada TDS kyaalkuletar: leiba migidamak 1% TDS
+9| Nahaakna resident amadagi yum, phlaat nattraga plot leiraga mamal nattraga {_SDV} ₹50 laakh nattraga henna oirabadi, yonba mida sel piba mamangda animakki marakta henba adugi 1% nahaakna kakli. Mamal, leiba mising, yonba mising amasung piba khudingmak haapchinbiyu, aduga TDS, yonba mina phangba sel amasung dipojit tougadaba akonba tarik yengbiyu.
+10| =
+11| =
+12| Teks chahi {Y}, resident yonba midagi yum, phlaat nattraga loubuk nattaba lam leiba. Thengna kakpa nattraga dipojit toubagi intarest amasung phi masida hisaab toude. 
+13| =
+14| Hisaab karamna touribage
+15| <b>Mamal amasung {_SDV} yengsinbiyu.</b> Mamal nattraga {_SDV} ₹50 laakh nattraga henna oirabadi TDS chatli, aduga masi animakki marakta henba adugi 1% oire, sel apumbada, ₹50 laakhki mathakki saruk khakta natte. «Income-tax Act, 2025»~gi seksan 393(1), Table item 3(i) (ariba seksan 194IA) amasung magi Note 3; «Finance Act, 2026»~gi seksan 84(a)~na Note asi 1 epril 2026~dagi item 3(i)~da chatnahalli. Khunnaigi loubukki lamda chatte; yonba mi non-resident oirabasu chatte.
+16| =
+17| =
+18| =
+19| <b>Piba khudingmakta ret chatnabiyu.</b> Instolment khudingmakki 1%, token amasung edbhaanssu. {_SDV} henbada, piba khudingmakki TDS madugi maapaanna henli: {_SDV}~da piba adugi saruk. Yonba mi amagi PAN leitabadi nattraga inoparetibh («inoperative») oirabadi, yonba mi adugi saruk~ta 20% (seksan 397).
+20| =
+21| =
+22| <b>Yenkhatpiyu.</b> Leiba mi khudingmakna masaagi saruk~ta TDS kakli; yonba mi khudingmakki saruk~ta PAN tongaanna yengli.
+23| <b>Dipojit toubiyu.</b> Kakkhiba thaa loibadagi numit 30~gi manungda, i-phaailing portalda Form 141 chalaan-kam-stetment~gi mahutta. TAN mathou taade. Yonba mina TDS sertiphiket TRACES portaldagi daunlod touba yaai (Form 141 FAQs 11 amasung 22).
+24| =
+25| Khudam
+26| ₹75 laakh, ₹25 laakhki instolment ahumda. Mamal ₹50 laakhdagi henne, maram aduna instolment khudingmakta 1%: ₹25,000 kakli aduga yonba mida ₹24,75,000 pi'i, apunba ₹75,000 TDS. Manaba saruk leiba leiba mi ani oirabadi instolment khudingmakdagi khudingmakna ₹12,500 kakli.
+27| =
+28| Kanna oiba phiwamsing
+29| <b>Mamal ₹49 laakh, {_SDV} ₹52 laakh.</b> {_SDV} ₹50 laakh nattraga henne, maram aduna TDS chatli: ₹52 laakhki 1%, ₹52,000, yonba mida ₹49 laakhdagi ₹52,000 kakthoklaga pirabasu.
+30| =
+31| <b>Mamal ₹60 laakh, {_SDV} ₹55 laakh.</b> Mamal henne, maram aduna TDS ₹60 laakhki 1%, ₹60,000.
+32| <b>Leiba mi khudingmakki saruk ₹50 laakhdagi hanthari, adubu apunba henne.</b> Ngamkhei adu leiba mi pumnamakna yonba mi pumnamakta punna piba apunba selda yengli (Note 1), maram aduna leiba mi khudingmakna masaagi saruk~ta TDS kakli.
+33| =
+34| <b>Non-resident (NRI) yonba mi.</b> Tongaanba niyam, kyaapital genki retta: 
+35| <a hreflang="en-IN" href="/taxbachat/nri-property-tds-calculator/">NRI proparti TDS kyaalkuletar</a> (inglishta) yengbiyu.
+36| <b>Khunnaigi loubukki lam</b>~da TDS asi chatte.
+37| Thengna kakpa nattraga dipojit toubagi intarest amasung let phi masida hisaab toude; ariba ret~sing thaa amada 1% amasung 1.5% oikhi, houjikki niyamsing yengbiyu.
+38| Wahangsing
+39| <b>TAN mathou taabra?</b> Natte. Mi amamamna i-phaailing portalda Form 141 chalaan-kam-stetment phaail touri.
+40| <b>TDS~gi potlum kanada leibage?</b> Yonba mida. Nahaakna mamaldagi TDS kakthoklaga pi'i, aduga mahakna masaagi ritarnda TDS klem touri.
+41| <b>TDS {_SDV}~da kakpage nattraga mamalda?</b> Henba adu~da (seksan 393(1) Table item 3(i) amasung Note 3). {_SDV} haapchinbiyu, kyaalkuletar asina henba masing adu louri.
+42| =
+43| Piba khudingmakki 1%
+44| PAN leitaba yonba mida 20%, atoppada 1%
+45| Proparti
+46| Nahaakna piba apunba mamal
+47| Egrimentta ibagumna
+48| Stetna thamba mamal, registresangi lairikdagi. Masi mamaldagi henlabadi TDS masida kakli. Ahaangba thamlabadi: mamalga manaba
+49| Masi karino?
+50| Yum, phlaat, dukaan nattraga plot
+51| Khunnaigi loubukki lam
+52| Yonba mi resident~ra?
+53| Indiyaagi resident
+54| Non-resident (NRI)
+55| Yonba mising
+56| Yonba mi
+57| Yonba mi ama haapchinbiyu
+58| Mamalgi saruk (%)
+59| Ahaangba thamlabadi: manana yenkhatli
+60| Chumba PAN
+61| PAN leite nattraga inoparetibh
+62| Leiba mising (nahaak amasung loinana leiba mising)
+63| Leiba mi
+64| Leiba mi ama haapchinbiyu
+65| Pibasing (instolment~sing)
+66| Piba
+67| Piba ama haapchinbiyu
+68| Tarik
+69| Sel
+70| Token, edbhaans amasung instolment khudingmak. Ahaangba thamlabadi: mamal pumnamak amuk amada piba oina louri, tarik yaodana.
+71| Proparti TDS, teks chahi {Y}
+72| TDS yengnaba mamal haapchinbiyu.
+73| Nahaakna piba mamal haapchinbiyu.
+74| Khunnaigi loubukki lamda TDS leite
+75| TDS asi yum, phlaat, dukaan amasung atoppa lamgidamakni. Lam adu Act~ki wahandokki maapaanna khunnaigi loubukki lamra yengsinbiyu.
+76| NRI yonba migidamak tongaanba niyam lei
+77| 1% natte, kyaapital genki retta kakpiyu. NRI proparti TDS kyaalkuletar (inglishta) yengbiyu.
+78| TDS leite: mamal amasung {_SDV} animak ₹50 laakhdagi hanthari
+79| TDS leite: mamal ₹50 laakhdagi hanthari
+80| Mamal nattraga {_SDV} ₹50 laakh nattraga henna oirabadi TDS chatli, animakki marakta henba adugi 1%.
+81| «Income-tax Act, 2025»~gi seksan 393(1) Table item 3(i) amasung magi Note 3 (ariba 194IA). Paojel khak oire, paotak natte.
+82| Paojel khak oire, paotak natte.
+83| Leiba mi khudingmakki saruk ₹50 laakhdagi hanthari, adubu mamal apumba natte. Ngamkhei adu leiba mi pumnamakna yonba mi pumnamakta punna kayaa pibage madugi mathakta yengli (Table item 3~gi Note 1), maram aduna leiba mi khudingmakna TDS kakli.
+84| =
+85| Yonba mida piba
+86| Form 141~gi akonba tarik
+87| Tarik haapchinbiyu
+88| Apunba
+89| Mamal
+90| {_SDV} (TDS masida hisaab touba)
+91| TDS~gi ret
+92| 1% (PAN leitaba yonba migidamak 20%)
+93| Apunba TDS
+94| Yonba mida piba apunba
+95| Yengsinba
+96| Mamal nattraga {_SDV} ₹50 laakh nattraga henna; TDS henba adu~da, haibadi {_SDV}~da
+97| Mamal nattraga {_SDV} ₹50 laakh nattraga henna; TDS henba adu~da, haibadi mamalda
+98| Ret
+99| 1%, yonba mina PAN pidraba maphamda 20% (seksan 397)
+100| Seksan 393(1) item 3(i)
+101| Piba khudingmak, yonba mi khudingmakki saruk
+102| Kari tougadage.
+103| Ahanba piba mamangda yonba mi khudingmakki PAN loubiyu.
+104| Piba khudingmakdagi kakpiyu, token amasung edbhaansdagisu.
+105| Kakkhiba thaa loibadagi numit 30~gi manungda i-phaailing portalda Form 141 chalaan-kam-stetment~gi mahutta TDS dipojit toubiyu. TAN mathou taade.
+106| Yonba mida portaldagi phangba sertiphiket pibiyu.
+107| <b>Kari tougadage.</b><ol><li>Ahanba piba mamangda yonba mi khudingmakki PAN loubiyu.</li><li>Piba khudingmakdagi kakpiyu, token amasung edbhaansdagisu.</li><li>Kakkhiba thaa loibadagi numit 30~gi manungda i-phaailing portalda Form 141 chalaan-kam-stetment~gi mahutta TDS dipojit toubiyu. TAN mathou taade.</li><li>Yonba mida portaldagi phangba sertiphiket pibiyu.</li></ol>
+108| =
+109| =
+110| Saruksing punsinlabadi 100% oide: madusing 100%~gi maapaanna hongdokle.
+111| {_SDV}~da hisaab toukhraba TDS piba amadagi henne, maram aduna masi piba apumbaga chaana utli: nahaakna haapchinba {_SDV} yengsinbiyu.
+112| Form 141~gi akonba tarik~sing yengnaba piba khudingmakki tarik haapchinbiyu.
+113| Thengna kakpa nattraga dipojit toubagi intarest amasung phi masida hisaab toude. Paojel khak oire, paotak natte.
+114| 1% natte, kyaapital genki retta kakpiyu. <a hreflang="en-IN" href="/taxbachat/nri-property-tds-calculator/">NRI proparti TDS 
+115| kyaalkuletar</a> (inglishta) yengbiyu.
+116| Leiba mi $1~gi TDS
+117| Leiba mi $1~gi TDS ($2)
+118| Yonba mi $1~na phangba ($2)
+119| Apunba TDS: $1$2$3
+120| Piba $1, apunba $2: yonba mina $3 phangli. $4, {_SDV}~gi maapaanna henghanduna.
+121| Piba $1, apunba $2: yonba mina $3 phangli. $4.
+122| {_SDV}, $1, mamaldagi henne, maram aduna TDS {_SDV}~gi 1% oire: piba khudingmakta, $2~da madugi saruk. Yonba mina houjiksu mamaldagi TDS asi kakthoklaga khak phangli.
+123| =
+124| Pibasing punsinlabadi $1 oi, mamal $2 natte: yengsinbiyu.
+125| Proparti TDS: $2~gi mamalda $1 ({_SDV} $3). Yonba mina $4 phangli.
+126| Proparti TDS: $2~gi mamalda $1. Yonba mina $3 phangli.

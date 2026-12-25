@@ -1,0 +1,173 @@
+1| <b>Khangjinbiyu.</b> $1
+2| Nahaakki teks leitaba alaawens nahaakki selaaridagi henkhi, maram aduna eikhoina $1 lou'i.
+3| Nahaakna besik pe ahaangba thamkhi, maram aduna nahaakki emploiyargi NPS~gi ngamkhei thamnaba eikhoina masibu nahaakki selaarigi tangkhai ($1) oina loukhi. Chumna phangnaba nahaakki peslipki masing ibiyu.
+4| <b>Karigi leitabano.</b> $1
+5| Anouba rejimda nahaakki teks leiba inkam $1 oire: resident~singgidamak ₹12 laakh phaobagi inkamgi teks ribetna mapung phaori.
+6| <b>Propheshanal teks.</b> $1~gi slaab eikhoina semdri, maram aduna masi louhande. Masi yaonaba ‘Propheshanal teks’~ki makhada nahaakki peslipki masing ibiyu.
+7| <b>Propheshanal teks.</b> $1~gi slaab adu eikhoina state masaagi notiphikesan~ga chaanaba yengsinba ngamdaba thokkhraba tebal~singdagi louba oire. Nahaakki peslip~ga changdamnabiyu, nattraga nahaakki masing ibiyu.
+8| <b>Chahi amada ₹7.5 laakhdagi henba emploiyargi PF</b> selaarigumna teks kakli: $1 nahaakki inkamda haapchinle.
+9| Anouba rejimda nahaakki khutta chahi amada $1 henna lemgani.
+10| Nahaakna haapchinba dideksansing yaona ariba rejimda nahaakki khutta chahi amada $1 henna lemgani.
+11| ₹$1 laakh
+12| ₹$1 kror
+13| $1 amasung $2
+14| $1, $2 amasung $3
+15| $1, $2, $3 amasung $4
+16| Teks chahi $1
+17| Khutta phangba selaari, teks chahi $1
+18| Teks chahi $1~gi hisaab. TaxBachat~dagi: $2
+19| Masi nahaakki braausarda chatli. Nahaakna iba kari amata dibhaais asidagi thokte. $1Masigi wahanthok$2
+20| <em>$1 rejim</em> khanbana nahaakki chahi amada $2 hanthahalli.
+21| Masi TDS~da thaa amada $1 khara oire. Teks chahi $2, 4% ses$3 yaona.
+22| <b>Nahaakki ariba rejimgi dideksansing $1 oire, masi chaanaba pointki $2~dagi henne.</b> Akonba tarik phaoba phaail touba matamda ariba rejim khanbiyu.
+23| <b>Nahaakki dideksansing $1~dagi henglabadi ariba rejim henna phei</b> (stendard dideksangi mapanda). Nahaakna $2 klem touri, $3 hanthari.
+24| <b>Nahaakki dideksansing $1~dagi henglabadi ariba rejim henna phei</b> (stendard dideksangi mapanda). Nahaakna $2 klem touri.
+25| Nahaakki selaari amasung nahaakna klem touba haapchinbiyu, aduga teks chahi $1~da kanaagi rejimda teks hanthabage, kayaa hanthabage, amasung kayaa dideksan oirabadi ariba rejim henna phei hourakpage yengbiyu. Kari klem touba yaabage khangdabra? $2Selaari simuletar$3~na nahaakna khwaaidagi henna kayaa hanthahanba yaabage khongtham khongthamna hisaab touri.
+26| Ribetki mahutta ₹12 laakh phaobagi teks leiba inkamda teks leite, madugi mathak khaktada maarjinal rilip yaona. Selaari amasung pensangidamak ₹75,000~gi stendard dideksan. Saait asigi lambi $1 masida chatli. $2Yengbiyu$3.
+27| Ribetki mahutta ₹5 laakh phaobagi teks leiba inkamda teks leite. ₹50,000~gi stendard dideksan, amasung masida khak chatpa lambi $1 henna, 80C amasung HRA~dagi yum longi intarest phaoba. $2Pumnamak yengbiyu$3.
+28| Selaari leiba resident mi amamamgidamak. Ribet, maarjinal rilip yaoba sarchaarj amasung 4% ses yaori. Speshal retta teks kakpa kyaapital gen louhande. Masi paojel khak oire, paotak natte. Nahaakki masingsing braausar asida khak leiri.
+29| Nahaakki dideksansing $1~dagi henglabadi ariba rejim henna phei
+30| Nahaakki teks: <em>$1</em>, $2 rejimda
+31| Nahaakki teks: <em>$1</em>, rejim animakta
+32| $1 rejimda $3 rejimdagi $2 teks hanthari. Nahaakna TDS, TCS amasung edbhaans teksta pikhraba $4~gi matungda, $5 houjik phaoba pinaba lemli.
+33| $1 rejimda $3 rejimdagi $2 teks hanthari. Nahaakna TDS, TCS amasung edbhaans teksta $4 pikhre, maram aduna $5 riphand oina hanna phangani.
+34| $1 rejimda $3 rejimdagi $2 teks hanthari. Nahaakna pikhraba TDS, TCS amasung edbhaans teksna masi chumna mapung phaori.
+35| $1~gidamak inkam asida rejim amatada teks leite. Nahaakna pikhraba teks $2 phaail touba matamda riphand oina hanna phangani.
+36| $1 rejimda $3 rejimdagi $2 teks hanthari. Masi nahaakki apunba inkam $5~gi $4 oire.
+37| Rejim animakta teks manaba. Nahaakna TDS, TCS amasung edbhaans teksta pikhraba $1~gi matungda, $2 houjik phaoba pinaba lemli.
+38| Masi nahaakki apunba inkam $2~gi $1 oire.
+39| Intarest $1
+40| Kakthokpa: nahaak leiriba yumgi intarest, $1
+41| $1~gidamak inkam asida rejim amatada teks leite.
+42| <b>Anouba rejim karigi henna phei.</b> Masina nahaakta kari amata kakte: ₹12 laakh phaobagi teks leiba inkamgi teks ribetna mapung phaori. Nahaakna kayaa klem toubasu ariba rejimna khwaaidagi chaana oiba khak ngammi.
+43| <b>Anouba rejim karigi henna phei.</b> Ariba rejimda khak yaaba kari amata nahaakna klem toude. Nahaakki inkamda HRA, 80C, 80D, yum longi intarest amasung adugumbasing $1~dagi henglabadi khak ariba rejim henna phei. Anouba rejimgi hanthaba ret amasung ₹$2~gi stendard dideksanna nahaakkidamak henna kaanabani.
+44| <b>Anouba rejim karigi henna phei.</b> Nahaakki ariba rejimgi dideksan amasung eksemsansingna nahaakki inkamdagi $1 kakthokli, adubu nahaakki inkamda madusing $2~dagi henglabadi khak ariba rejim henna phei: nahaakki leibadagi $3 henna. Anouba rejimgi hanthaba ret amasung ₹$4~gi stendard dideksanna nahaakkidamak henna kaanabani.
+45| <b>Ariba rejim karigi henna phei.</b> Nahaakki ariba rejimgi dideksan amasung eksemsansingna nahaakki inkamdagi $1 kakthokli. Nahaakki inkamda madusing $2~dagi henglabadi ariba rejim henna phei hourakli. Masi louba pamlabadi, akonba tarik phaoba phaail touba ritarnda ariba rejim khanbiyu.
+46| <b>Ariba rejim karigi henna phei.</b> Nahaakki ariba rejimgi dideksan amasung eksemsansingna nahaakki inkamdagi $1 kakthokli. Nahaakki inkamda madusing $2~dagi henglabadi ariba rejim henna phei hourakli, aduga nahaak madudagi $3 henle. Masi louba pamlabadi, akonba tarik phaoba phaail touba ritarnda ariba rejim khanbiyu.
+47| TDS~gi matungda ₹10,000 nattraga henna pinaba lemlabadi edbhaans teks pigadaba oiba yaai: $1edbhaans teks kyaalkuletar$2 yengbiyu.
+48| Bijines nattraga propheshangi inkam leitaba chahi 60 nattraga henba resident amaga nahaakna edbhaans teks pide: lemliba adu phaail toubagi mamangda selph-esesment teks oina pibiyu. $1Edbhaans teks kyaalkuletar$2 yengbiyu.
+49| Nahaakki HRA~gi teks leitaba saruk, ariba rejimda khak. $1HRA kyaalkuletar$2~na masi hisaab touri.
+50| Mi amagidamak, chahi apumbagi masingsing yaona. Masi paojel khak oire, paotak natte: kari amata toubagi mamangda chaartard akaauntent amaga yengsinbiyu. Nahaakki masingsing braausar asida khak leiri.
+51| Teks leitaba HRA: chahi amada <em>$1</em>
+52| Nahaakki HRA pumnamak teks leite. HRA ariba rejimda khak teks leite. Mapham aduda masina nahaakki teks $1 hanthahalli. Masi yaona ariba rejimda $2 amasung anoubada $3 teks oire: $4 rejim $5 hanthabani.
+53| <b>Nahaakki HRA pumnamak teks leite.</b> HRA masamak ngamkhei ahum asigi khwaaidagi hanthabani. Nahaakki bhaaraa chahi amada ₹1 laakhdagi henne, maram aduna nahaakki emploiyarda yum mapugi ming, mapham amasung PAN Form No. 124 (Form 12BB~gi mahutta lakpa)~da pibiyu, amasung yum mapu adu imung manung oibra haibiyu.
+54| Selaari, HRA amasung bhaaraa nahaakna piba thaasingda manana yenkhatli amasung nahaak resident oire haina louri. Masi paojel khak oire, paotak natte: kari amata toubagi mamangda chaartard akaauntent amaga yengsinbiyu. Nahaakki masingsing braausar asida khak leiri.
+55| Nahaakna thaa amada <em>$1</em> khara khutta phangli
+56| $2 rejimda teks, PF amasung propheshanal teksgi matungda chahi amada $1 khutta phangli.
+57| $2 rejimda teks, PF amasung propheshanal teksgi matungda chahi amada $1 khutta phangli, teksgi mamangki bheriyebal pe $3 yaona. $4~gi bheriyebal pe piba matamda mathakta lakli: henna kakpa teksgi matungda $5 khara.
+58| Kakthokpa: nahaakki PF, $2~gi $1
+59| Kakthokpa: propheshanal teks, $1
+60| Besik pegi $1: chahi amagi selaari $2~da. Masi nahaakki PF akaauntta chatli, nahaakta natte.
+61| Besik pegi $1: chahi amagi selaari $2~da.
+62| $1: thaa amada $2~gidamak stategi slaab
+63| Teks: $1 rejimgi makhada selaarida teks
+64| Phidam selaari $1, stendard dideksan $2, teks leiba inkam $3
+65| Phidam selaari $1, kakthokpa HRA eksemsan $2, stendard dideksan $3, dideksansing $4, teks leiba inkam $5
+66| Phidam selaari $1, stendard dideksan $2, dideksansing $3, teks leiba inkam $4
+67| Emploiyargi PF (chahi amada $1) amasung gratuiti (chahi amada $2) nahaakki CTC~gi saruk oire adubu nahaakki selaarigi natte: madusing nahaakki PF akaaunt amasung gratuitida punsilli.
+68| Thaa amada $1~da state khudingmakki propheshanal teks
+69| $1 (yengsinbiyu)
+70| Nahaakki teks chahigi teks thaa 12~da manana yenkhatlaga hisaab toubani, phidam selaarida khak, stendard dideksan yaona. Nahaak resident oiba, chahi 60~gi makha oiba amasung thabak asi nattana atoppa inkam leitaba haina louri. Ariba rejimda nahaakki bhaaraadagi HRA eksemsan, 80C (₹1.5 laakh phaoba) amasung nahaakna haapchinba atoppa dideksansing louri.
+71| Pumnamak thallabasu ariba rejimda <em>$1 henna</em> teks oigani
+72| <b>31 maarch 2027 loire.</b> 31 maarch phaoba pikhraba nattraga inbhest toukhraba sel nahaakki emploiyarda thengna haibasu louri: masi nahaakki ritarnda ($1) risit~singga loina klem toubiyu. Epril nattraga madugi matungda pikhiba sel $2~gidamak louhande. Matung inna lakkadaba chahigi plaan eprilda hourakpiyu.
+73| <b>Numit $1 lemli</b> $2 phaoba, masi teks chahi $3~gi akonba numitni.
+74| <b>Ngasi akonba numitni</b>: $1, masi teks chahi $2~gi akonba numitni.
+75| <b>80C~gi ngamkhei ($1 lemli).</b> ELSS phand: chahi 3~gi lok-in, maarketki khudongchaba, ₹500~dagi hourakpa yaai. PPF: houkhraga leiba akaauntta 31 maarch phaoba dipojit toubiyu (chek klier oiba nattraga onlaain), chahi 15~gi lok-in. Teks-sebhar FD: chahi 5~gi lok-in, intarestta teks kakli.
+76| <b>Nahaakkidamak 80D ($1 lemli).</b> Helth insurensgi primiyam 31 maarch phaoba byaank, kaard nattraga UPI~gi mahutta pibiyu. Kyaash louhande (₹5,000~gi pribhentibh chek-ap nattana). Nahaakna houkhraga mathou taaba polisi adu rinyu toubiyu; teks khakkidamak insurens leiganu.
+77| <b>Ima ipagidamak 80D ($1 lemli).</b> Nahaakki ima ipagi helth polisigi primiyam kyaash nattaba lambida pibiyu. Ima ipa amana chahi 60 nattraga henna oirabadi ₹50,000.
+78| <b>NPS~ta nahaak masaana haapchinba, 80CCD(1B) ($1 lemli).</b> 31 maarch phaoba nahaakki NPS Tiyar I akaauntta pibiyu. Sel adu chahi 60 phaoba lok oina leigani, maram aduna nahaakna thadoknaba ngamba khak haapchinbiyu.
+79| Houjikki ariba rejimgi teks
+80| Selaaridagi ₹50,000 amasung nahaakki dideksansing $1 kakthokpa
+81| Selaari inkam leiba resident mi amagidamak, teks chahi $1. Nahaakna haapchinba ariba rejimgi dideksansing louri; numit~sing nahaakki dibhaaiski tarikdagi hisaab touri. Masi paojel khak oire, paotak natte: kari amata toubagi mamangda chaartard akaauntent amaga yengsinbiyu. Nahaakki masingsing braausar asida khak leiri.
+82| $2 phaoba <em>$1</em> pibiyu
+83| <em>$1 phaoba pinaba amata leite</em>
+84| $1 phaoba pibiyu
+85| Chahi amagi edbhaans teks $1, houjik phaoba pikhraba $2
+86| Masina nahaakna pikhraba adu $3~gidamak pigadaba edbhaans teks $2~gi $1 oihalli.
+87| $3~gidamak pigadaba $2~gi $1 nahaakna houkhraga pikhre.
+88| Hanthaba $1
+89| Pidrabadi: $1
+90| $1: madugi $2
+91| Madu phaoba pigadaba $1, madu phaoba pikhraba $2
+92| Madu phaoba pigadaba $1, madu phaoba pikhraba $2, hanthaba $3
+93| $1 ₹100~da makhada round toukhraba × 1% × thaa $2
+94| <b>Houkhraga leiraba intarest: $1.</b> $2~da nahaakna pigadaba hanthakhi. 234C~gi intarest adu houjik leplle amasung phaail touba matamda nahaakki teksga loina piri; houjikdagi matamda pibana madu henghandaba oigani. Henna kari amata pidrabadi madu $3 khara phaogani.
+95| $1 phaoba pigadaba adudagi nahaakna hanthana pikhi. Intarest kyaalkuletarda $2intarestki hisaab akunba yengbiyu$3, nahaakki masingsing madubu thallakle.
+96| $1i-phaailing portal$2~da «e-Pay Tax»~gi mahutta pibiyu, teks chahi $3~gi edbhaans teks khanduna.
+97| Kyaalkuletar asina $1~gi edbhaans teks plaan touri, lamaigi mathakta kanaagi teks chahi khansu, maramdi akonba tarik~sing chahi aduginani.
+98| Chahigi teks nahaakna khanba adu chumle haina louri; inkam hongladi amuk hanna hisaab tou'duna matung inna lakkadaba instolment hongbiyu. Masi paojel khak oire, paotak natte: kari amata toubagi mamangda chaartard akaauntent amaga yengsinbiyu. Nahaakki masingsing braausar asida khak leiri.
+99| $1~da kari hongbage
+100| Hangdokliba lambi $1 pumnamak, A~dagi Z phaoba
+101| ₹50,000~dagi henba nahaak masaagi NPS 80CCD(1)~gi makhada, 80C~gi ₹1.5 laakh ngamkhei manungda louri: eikhoina $1 80CCD(1B)~gi makhada amasung $2 80CCD(1)~gi makhada lou'i.
+102| (stendard dideksangi mapanda). Nahaakna $1 klem touri, $2 hanthari.
+103| (stendard dideksangi mapanda). Nahaakna $1 klem touri.
+104| Ariba rejimda khak yaaba kari amata nahaakna klem toude. Nahaakki inkamda HRA, 80C, 80D, yum longi intarest amasung adugumbasing $1~dagi henglabadi khak ariba rejim henna phei. Anouba rejimgi hanthaba ret amasung $2~gi stendard dideksanna nahaakkidamak henna kaanabani.
+105| Nahaakki ariba rejimgi dideksan amasung eksemsansingna nahaakki inkamdagi $1 kakthokli, adubu nahaakki inkamda madusing $2~dagi henglabadi khak ariba rejim henna phei: nahaakki leibadagi $3 henna. Anouba rejimgi hanthaba ret amasung $4~gi stendard dideksanna nahaakkidamak henna kaanabani.
+106| Nahaakki ariba rejimgi dideksan amasung eksemsansingna nahaakki inkamdagi $1 kakthokli. Nahaakki inkamda madusing $2~dagi henglabadi ariba rejim henna phei hourakli, aduga nahaak madudagi $3 henle. Masi louba pamlabadi, akonba tarik phaoba phaail touba ritarnda ariba rejim khanbiyu, amasung tarik adugi mamangda i-phaailing portalna piba phomda anouba rejimdagi thoknaba khanbiyu.
+107| List toukhraba seyar amasung ikwiti phandki sort-tarm gen, $1
+108| List toukhraba seyar amasung ikwiti phandki long-tarm gen, $2~dagi henbada $1
+109| Atoppa long-tarm gen, $1
+110| Kripto amasung atoppa bharchual dijital eset, $1
+111| Lotari, gem-so amasung onlaain gemda maaipaakna phangba sel, $1
+112| Sarchaarj, $1
+113| Teks chahi $1, non-resident
+114| Bhaaraada pikhiba yum: bhaaraa $1, myunisipal teks $2 kakthokpa, 30% ($3) amasung longi intarest $4 kakthokpa; nahaak leiriba yumgi intarest anouba rejimda louhande
+115| Bhaaraada pikhiba yum: bhaaraa $1, myunisipal teks $2 kakthokpa, 30% ($3) amasung longi intarest $4 kakthokpa; nahaak leiriba yumgi intarest $5su kakthokpa
+116| 23 julaai 2024~gi mamangda seyargi sort-tarm genda 15%, seyargi long-tarm genda 10% ($2~da $1~dagi henbada) amasung atoppa long-tarm genda indeksesan yaona 20% teks kakkhi. Kyaalkuletar asina ngasigi ret~sing sijinnari, maram aduna $3~gidamak gengi teks thokchadaba yaai.
+117| Phaemili pensan, $1~gi dideksangi matungda $2, $3
+118| Phaemili pensan, $1~gi dideksangi matungda $2
+119| Nahaakki bhaaraa chahi amada $1~dagi henne, maram aduna nahaakki emploiyarda yum mapugi ming, mapham amasung PAN Form No. 124 (Form 12BB~gi mahutta lakpa)~da pibiyu, amasung yum mapu adu imung manung oibra haibiyu.
+120| Bhaaraadagi selaarigi 10% kakthokpa adu ahum asigi khwaaidagi hanthabani. Thaa adusinggi bhaaraa $3 phaodriphaoba, bhaaraada henna piba $1 khudingmakna eksemsanda $2 haapchingani.
+121| Nahaakki HRA $2~dagi $1~da teks kakli. $3
+122| Nahaakki HRA pumnamak teks leite. $1
+123| HRA ariba rejimda khak teks leite. $1
+124| Mapham aduda masina nahaakki teks $1 hanthahalli. $2
+125| Nahaakna bhaaraa piri amasung HRA phangde, maram aduna 80GG (2025~gi Act~ki seksan 134) chatli, ariba rejimda khak. $1
+126| Masina nahaakki ariba rejimgi teks $1 hanthahalli. $2
+127| Masi yaona ariba rejimda $1 amasung anoubada $2 oire: $3 $4 hanthabani.
+128| Masi yaona ariba rejimda $1 amasung anoubada $2 oire: $3 hanthabani.
+129| Nahaakki thabakki niyamsingna selaari oina louba besik pe amasung DA, nahaakna bhaaraa pikhiba thaa $1~gidamak
+130| Nahaakna bhaaraa pikhiba thaa $1~gi HRA
+131| Thaa amada $1, thaa $2~gidamak
+132| Thaa amada $1~gi ngamkhei chatli.
+133| Ngamkhei 2: thaa amada $1
+134| Thaa $1~gi bhaaraa
+135| Ariba rejim: selaaridagi $1~gi stendard dideksan kakthokpa, atoppa inkam haapchinba, nahaakki atoppa dideksansing kakthokpa
+136| Bhaaraa kayaa waangbasu 80GG~na chahi amada $1~dagi henna pide. Masi klem tounaba, nahaak, nahaakki nupa nattraga nupi amasung chahi yaadriba angangsingna nahaak leiba nattraga thabak touba maphamda yum leiroidabani, amasung nahaakna i-phaailing portalda Form No. 31 (Form 10BA~gi mahutta lakpa) phaail tou'duna magi ekanolejment nambal nahaakki ritarngi Schedule 80GG~da ibiyu.
+137| Besik pe $1 adu PF, gratuiti amasung bheriyebal pegi matungda nahaakki phidam selaarida lemliba $2~dagi henne. Besik pegi saruk hanthahallu.
+138| Thaa amada $1~gi wej silinggi 12%: chahi amagi selaari $2~da. Masi nahaakki PF akaauntta chatli, nahaakta natte.
+139| PF thaa amada $1~gi silingda hisaab touri, maram aduna nahaakki emploiyargi 12% thaa amada $2~dagi henba yaade.
+140| Bhaaraagi ahanba $1 (besik pe amasung DA~gi 10%)~na eksemsan phangde.
+141| Bhaaraagi ahanba $1 (thaa adusinggi besik pe amasung DA~gi 10%)~na eksemsan phangde.
+142| Bhaaraadagi selaarigi 10% kakthokpa adu ahum asigi khwaaidagi hanthabani. Chahi amagi bhaaraa $3 phaodriphaoba, bhaaraada henna piba $1 khudingmakna eksemsanda $2 haapchingani.
+143| Nahaakki TDS amasung TCS nahaakki teksdagi $1 henne: masi nahaakki ritarnda hanna klem toubiyu.
+144| TDS amasung TCS~gi matungda nahaakki teks $1 oire, ₹10,000~gi makha. Phaail toubagi mamangda masi selph-esesment teks oina pibiyu.
+145| Bijines nattraga propheshangi inkam leitaba chahi 60 nattraga henba resident~singna edbhaans teks pide. $1 adu phaail toubagi mamangda, $2 phaoba, selph-esesment teks oina pibiyu, adudi intarest kakte.
+146| Bijines nattraga propheshangi inkam leitaba chahi 60 nattraga henba resident~singna edbhaans teks pide. $1 adu phaail toubagi mamangda selph-esesment teks oina pibiyu. Akonba tarik, $2, loire: madugi matungda pidana lemliba teksta thengna ritarngi intarest (234A, houjik 423) chatli.
+147| $1 rejimda nahaakki inkamdagi hisaab toukhraba
+148| <em>$1</em> houjik selph-esesment teks oina pibiyu
+149| Teks chahi loire. 1 epril $1~dagi nahaakna pidriphaoba thaa amada 1% intarest kakli.
+150| $1~gi nahaakki edbhaans teks mapung pikhre.
+151| Chahi asida henna kari amata pidrabadi, $2~da phaail touba phaoba intarest $1 khara oigani.
+152| Paojel khak oire, paotak natte. Masingsing «Income-tax Act, 2025» amasung «Income-tax Rules, 2026»~gi makhada teks chahi $1~gidamakni, $2~da anouhanba. Kari amata toubagi mamangda chaartard akaauntent amaga yengsinbiyu. Masi inkam teks dipaartment nattraga sarkaargi kari amatagi maruoiba natte.
+153| Emploiyargi PF amasung gratuiti (chahi amada $1) nahaakki CTC~gi saruk oire adubu nahaakki selaarigi natte: madusing nahaakki PF akaaunt amasung gratuitida punsilli.
+154| Rejim animakta teks manaba. $1
+155| Nahaakna TDS, TCS amasung edbhaans teksta $1 pikhre, maram aduna $2 riphand oina hanna phangani.
+156| Nahaakna TDS, TCS amasung edbhaans teksta pikhraba $1~gi matungda, $2 houjik phaoba pinaba lemli.
+157| Nahaakki ariba rejimgi dideksan amasung eksemsansingna nahaakki inkamdagi $1 kakthokli. Nahaakki inkamda madusing $2~dagi henglabadi ariba rejim henna phei hourakli. Masi louba pamlabadi, akonba tarik phaoba phaail touba ritarnda ariba rejim khanbiyu.
+158| Nahaakki ariba rejimgi dideksan amasung eksemsansingna nahaakki inkamdagi $1 kakthokli. Nahaakki inkamda madusing $2~dagi henglabadi ariba rejim henna phei hourakli, aduga nahaak madudagi $3 henle. Masi louba pamlabadi, akonba tarik phaoba phaail touba ritarnda ariba rejim khanbiyu.
+159| Nahaakki ariba rejimgi dideksan amasung eksemsansingna nahaakki inkamdagi $1 kakthokli. Nahaakki inkamda madusing $2~dagi henglabadi ariba rejim henna phei hourakli. Masi louba pamlabadi, akonba tarik phaoba phaail touba ritarnda ariba rejim khanbiyu, amasung tarik adugi mamangda i-phaailing portalna piba phomda anouba rejimdagi thoknaba khanbiyu.
+160| Nahaakki ariba rejimgi dideksan amasung eksemsansingna nahaakki inkamdagi $1 kakthokli, adubu nahaakki inkamda nahaakna kayaa klem toubasu ariba rejimna mapung phaodokpa ngamde: nahaakki teks kayaa dideksansingna khuddokpa ngamdaba inkamdani.
+161| Ahaangba thallaga thamdrabadi nahaakna teks <em>$1</em> henna pigani
+162| Pumnamak thallabadi ariba rejimda $1, anouba rejimda $2: $3 hanthari.
+163| Thallanaba kari amata lemde. Ariba rejim anouba adudagi $1 hanthari.
+164| Houkhraga leiraba intarest: $1.
+165| $1~da nahaakna pigadaba hanthakhi. 234C~gi intarest adu houjik leplle amasung phaail touba matamda nahaakki teksga loina piri; houjikdagi matamda pibana madu henghandaba oigani.
+166| $1~da nahaakna pigadaba hanthakhi. 234C~gi intarest adu houjik leplle amasung phaail touba matamda nahaakki teksga loina piri; houjikdagi matamda pibana madu henghandaba oigani. Henna kari amata pidrabadi madu $2 khara phaogani.
+167| $1 lising
+168| $1 laakh
+169| $1 kror
+170| $1 lising khara
+171| $1 laakh khara
+172| $1 kror khara
+173| $1 khara

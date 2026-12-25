@@ -39,13 +39,24 @@ P_ORDER = ["swp-tax-calculator", "tds-late-interest-fee-calculator", "business-s
            "gratuity-calculator", "ppf-ssy-keep-alive-checker",
            "tds-rest-of-year-calculator", "tax-year-converter"]
 
+# ---- BEGIN hi-expansion calc03
+SLUGS.extend(['two-employers-tax-calculator', 'employee-tax-briefing-pack', 'leave-encashment-calculator', 'full-and-final-settlement-calculator', 'salary-arrears-relief-calculator', 'rent-receipt-generator', 'pro-family-multi-year-plan', 'pro-other-income-plan', 'pro-investment-plan'])
+P_ORDER[0:0] = ['two-employers-tax-calculator', 'employee-tax-briefing-pack', 'leave-encashment-calculator', 'full-and-final-settlement-calculator', 'salary-arrears-relief-calculator', 'rent-receipt-generator', 'pro-family-multi-year-plan', 'pro-other-income-plan', 'pro-investment-plan']
+# ---- END hi-expansion calc03
+
+# ---- BEGIN hi-expansion calc21
+SLUGS.extend(["property-purchase-tds-calculator"])
+P_ORDER.insert(0, "property-purchase-tds-calculator")
+# ---- END hi-expansion calc21
+
 # ---- BEGIN hi-expansion calc06
 _CALC06 = ["pre-filing-checklist", "notice-explainer", "refund-estimator", "intimation-143-1-checker",
            "tax-notice-risk-checker", "late-filing-fee-calculator", "ca-handoff-pack", "old-to-new-form-finder",
            "updated-return-calculator"]
 SLUGS.extend(_CALC06)
 P_ORDER[0:0] = _CALC06
-# ---- END
+# ---- END hi-expansion calc06
+
 CALC = {s: load(s) for s in SLUGS}
 assert set(P_ORDER) <= set(SLUGS) and not [s for s in SLUGS if s not in P_ORDER and CALC[s].P]
 PAGES = {s: CALC[s].PAGE for s in SLUGS}

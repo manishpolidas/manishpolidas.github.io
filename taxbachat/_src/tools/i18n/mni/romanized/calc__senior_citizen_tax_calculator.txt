@@ -1,0 +1,104 @@
+1| Siniyar sitijen teks kyaalkuletar
+2| Siniyar sitijen teks kyaalkuletar miteilonda, {Y} | {C.SITE_NAME}
+3| Chahi 60 nattraga henba misinggidamak: pensan, intarest, SCSS amasung bhaaraada rejim animakta teks, 80TTB, TDS, edbhaans teks amasung chahi 75~da ritarn phaail toudaba niyam.
+4| Chahi 60 amasung henba: pensan, intarest amasung bhaaraada rejim animakta teks, 80TTB~ga loina.
+5| Siniyar sitijen teks kyaalkuletar
+6| Nahaakki pensan, intarest, SCSS amasung bhaaraa haapchinbiyu. Rejim animakta nahaakki teks yengbiyu, ariba rejimda 80TTB~na kari hanthahanbage, TDS karamba matamda kakpage, amasung chahi 75~da nahaakna ritarn phaail tougadaba mathou taabra yengbiyu.
+7| =
+8| {Y}~gi kari matamdasu nahaakki chahi 60 nattraga henna oire haina louri. Bhaaraa 30% dideksangi matungda utli, myunisipal teks yaodana. SCSS~gi intarestta teks kakli aduga 80TTB~da nahaakki atoppa dipojitki intarest~ga loina manaba ₹50,000~gi ngamkhei amagi manungda louri. 
+9| =
+10| Masi karamna chatlibage
+11| Ariba emploiyardagi phangba pensan selaarigumna teks kakli, maram aduna madugi mathakta stendard dideksan phangli: anouba rejimda ₹75,000, ariba rejimda ₹50,000, pensandagi henna natte. Annuiti (annuity) amasung phaemili pensan selaari natte.
+12| =
+13| Dipojitki intarest, SCSS~gi intarest amasung bhaaraa (30% kakthoklaga) slaab retta haapchilli.
+14| Anouba rejim: chahi kayaa oirabasu ₹4 laakh phaoba teks leite, aduga ribetna ₹12 laakh phaobagi inkam teks leitana touri. Ariba rejim: resident~singgidamak chahi 60~dagi ₹3 laakh amasung 80~dagi ₹5 laakh phaoba teks leite, dipojit intarestki ₹50,000 phaoba 80TTB, amasung nahaakki atoppa dideksansing.
+15| =
+16| Bijines inkam leitabadi chahi khudingmakta ritarn phaail touba matamda rejim khanba yaai.
+17| TDS, edbhaans teks amasung ritarn
+18| Byaank, ko-oparetibh byaank nattraga post ophisna siniyar sitijengi intarestta TDS kakpa adu byaank aduda intarest chahi amada ₹1 laakh~dagi henlabadi khak. Chahi amagi teks leitabadi byaank khudingmakta Form 121 pibiyu (masina Form 15G amasung 15H~gi mahut louri).
+19| =
+20| Bijines nattraga propheshangi inkam leitaba chahi 60 nattraga henba resident~singna edbhaans teks pide. Lemliba teks ritarn phaail toubagi mamangda selph-esesment teks oina pibiyu.
+21| Pensan amasung pensan piba byaank aduga intarest khak leiba chahi 75 nattraga henba resident~singna byaank aduda Form 125 (ariba Form 12BBA) piri aduga byaankna teks kakli. Adudi ritarn phaail tougadaba mathou taade; riphandkidamak nattraga atoppa inkam leirabadi phaail toubiyu.
+22| =
+23| , SCSS~gi intarest yaona
+24| 60~dagi 79 phaoba
+25| 80 nattraga henna
+26| Nahaakki maramda
+27| 60~dagi 79 phaoba, nattraga 80 amasung henna
+28| Ariba rejimgi henba ngamkhei amasung 80TTB resident~singna khak phangli
+29| Chahi amagi nahaakki inkam
+30| Ariba emploiyardagi pensan
+31| Selaarigumna teks kakli; stendard dideksan kakthokli
+32| Byaank, ko-oparetibh byaank amasung post ophis dipojitki intarest
+33| Sebhings, phiksd (FD) amasung rikaring (RD) dipojit
+34| Siniyar Sitijens Sebhings Skim (SCSS)~gi intarest
+35| Teks kakli; nahaakki dipojit intarest~ga loina 80TTB~da louri
+36| Annuiti (annuity) amasung atoppa inkam
+37| Insurens kampanidagi annuiti, dibhidend amasung adugumbasing
+38| Chahi amada phangba bhaaraa
+39| 30% masaana kakthokli
+40| Dideksansing amasung atoppa paosing
+41| 80C, 80D, 80DDB amasung adugumbasing
+42| Eigi bijines nattraga propheshangi inkam lei
+43| Adudi edbhaans teksta eksemsan phangde
+44| Eigi pensan amasung intarest pumnamak eigi pensan piba byaank amatada lei
+45| Chahi 75 amasung henbagi ritarn phaail toudaba niyamgidamak
+46| Nahaakna Form 15H piba yaabra?
+47| Siniyar Sitijens Sebhings Skim (SCSS)
+48| Helth insurens dideksan (80D)
+49| Chahi amagi nahaakki pensan, intarest nattraga bhaaraa haapchinbiyu.
+50| 31 maarch 2027~da nahaakki chahi haapchinbiyu. Ariba rejimgi henba teks leitaba ngamkhei chahi 60~da hourakli aduga 80~da amuk hanna henghalli.
+51| Kyaalkuletar asi chahigi kari matamdasu chahi 60 nattraga henba misinggidamakni. Chahi hanthaba teks pibasingna inkam teks kyaalkuletar sijinnabiyu.
+52| Chahi yengsinbiyu: masi chahigi masing oigadabani.
+53| Rejim animakta teks manaba.
+54| Non-resident.
+55| Non-resident~gidamak henba teks leitaba ngamkhei, 80TTB nattraga ribet leite, maram aduna ariba rejimda teks ₹2.5 laakh~dagi hourakli.
+56| 80TTB.
+57| TDS.
+58| Form 121.
+59| Chahi amagi nahaakki teks leite, maram aduna nahaakki intarestta TDS thinglannaba byaank khudingmakta Form 121 dikleresan (ariba Form 15H) piba yaai.
+60| Edbhaans teks leite.
+61| Nahaak bijines inkam leitaba chahi 60 nattraga henba resident amani, maram aduna pinaba lemliba teks phaail toubagi mamangda amuk amada piba yaai.
+62| Edbhaans teks chatli.
+63| Bijines nattraga propheshangi inkam leirabadi siniyar eksemsan phangde, maram aduna TDS~gi matungda lemliba teks ₹10,000 nattraga henlabadi instolmentta teks pibiyu.
+64| Non-resident oibagi maramna, TDS~gi matungda lemliba teks ₹10,000 nattraga henlabadi instolmentta teks pibiyu.
+65| Nahaakna ritarn phaail tougadaba mathou taadaba yaai.
+66| Chahi 75 nattraga henba oiraga, pensan amasung intarest khak leiraga pumnamak nahaakki pensan piba byaank amatada leirabadi, byaank aduda Form 125 (masina Form 12BBA~gi mahut louri) piba yaai aduga byaankna nahaakki teks kakli. Henna kakkhraba teksgi riphand pamlabadi nattraga atoppa inkam leirabadi ritarn phaail tougadabani.
+67| =
+68| Chahi 75 amasung henbagi ritarn phaail toudaba niyam houjik chatte.
+69| Masigidamak pensan amasung intarest khak leigadabani, intarest adu nahaakki pensan piba byaank adudagi, aduga bhaaraa, SCSS nattraga annuitigumba atoppa inkam leiroidabani.
+70| Masigidamak pensan amasung intarest khak leigadabani, intarest adu nahaakki pensan piba byaank adudagi, aduga bhaaraa, SCSS nattraga annuitigumba atoppa inkam leiroidabani. Nahaakki pensan amasung intarest byaank amatada leirabadi boks~ta tik toubiyu.
+71| =
+72| Selaarigumna teks kakli
+73| Madugi stendard dideksan
+74| Byaank, ko-oparetibh amasung post ophis dipojitki intarest
+75| SCSS~gi intarest
+76| Stendard dideksan leite
+77| 30% dideksangi matungdagi bhaaraa
+78| Anouba rejim: slaab retta teks kakpa inkam
+79| Anouba rejim: ses yaoba teks
+80| Ariba rejim: dideksansinggi mamangki inkam
+81| Kakthokpa: 80TTB
+82| Kakthokpa: ariba rejimgi atoppa dideksansing
+83| 80C, 80D amasung adugumbasing
+84| Ariba rejim: slaab retta teks kakpa inkam
+85| Ariba rejim: ses yaoba teks
+86| Teks hanthaba rejim
+87| TDS kakkhrabasu kakkhidrabasu intarestta teks kakli; nahaakki Form 26AS amasung AIS yengsinbiyu. Bhaaraa 30% dideksangi matungda utli, myunisipal teks yaodana; yum longi intarestki dideksan ariba rejimgi dideksansingda haapchinbiyu.
+88| =
+89| Nahaakki teks: $2 rejimda <em>$1</em>
+90| Nahaakki teks: $2 rejimda $1
+91| Teks leite: $1 rejimda <em>₹0</em>
+92| Teks leite: $1 rejimda ₹0
+93| $1 rejim $2 hanthabani.
+94| Byaank, ko-oparetibh byaank amasung post ophis dipojitki nahaakki intarestdagi $1 ariba rejimda kakthokpa yaai$2. Annuiti amasung atoppa inkam louhande.
+95| Nahaakki dipojit intarest $1 pumnamak byaank amatada leirabadi, byaank aduna madugi mathakta 10% TDS ($2) kakli maramdi masi ₹1 laakh~dagi henne, nahaakna Form 121 pidrabadi. Byaank kayaagi intarest byaank khudingmakta tongaanna louri.
+96| =
+97| Byaank, post ophis nattraga ko-oparetibh byaank khudingmakta intarest chahi amada ₹1 laakh nattraga hanthana leiriphaoba nahaakki dipojit intarest $1~da TDS kakte.
+98| Anouba rejimda $1, ariba rejimda $2, pensandagi henna natte
+99| $1 phaoba teks leite; ribetna $2 phaobagi inkam teks leitana touri
+100| Dipojit amasung SCSS~gi intarestki $1 phaoba
+101| Nahaakki chahigidamak $1 phaoba teks leite
+102| Chahi $1~na nahaakpu $2 gurup~ta haapli: ariba rejimda inkamgi ahanba $3 teks leite.
+103| Chahi $1~na nahaakpu $2 gurup~ta haapli: ariba rejimda inkamgi ahanba $3 resident~singgidamak khak teks leite, maram aduna non-resident~singgidamak ₹2.5 laakh~dagi hourakli.
+104| Siniyar sitijen oina $1~gidamak eigi teks: $3 rejimda $2.

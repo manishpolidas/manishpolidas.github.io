@@ -12,7 +12,8 @@
 // differs), tamper (an error with a tampered link), disabled (Copy link off after the changes), error (a page error or
 // console.error with the example or the link). A listed key prints SKIP and doesn't fail the run; when it no
 // longer matches it prints FIXED? and the entry should go.
-//   node taxbachat/_src/tests/share_all.js [slug ...]      (build first; hi/<slug> for a Hindi page)
+//   node taxbachat/_src/tests/share_all.js [slug ...]      (build first; <code>/<slug> for a page in a language, or
+//   <code>/ for all of a language's pages; every built language's calculators are included)
 //   SHARE_DIFF=<dir> writes both result texts of a page whose result differs to <dir>/<page>.a and .b
 const fs = require("fs"), path = require("path");
 const { chromium } = require("playwright");
@@ -169,11 +170,11 @@ function knownFor(key) {
   const only = process.argv.slice(2).filter((a) => !a.startsWith("--"));
   const tools = JSON.parse(fs.readFileSync(path.join(SITE, "tools.json"), "utf8")).tools;
   const ex = Object.fromEntries(tools.map((t) => [t.slug, t.example || {}]));
-  const hiDir = path.join(SITE, "hi");
-  const hi = fs.readdirSync(hiDir).filter((d) => fs.existsSync(path.join(hiDir, d, "index.html")));
+  // every built language's calculator pages (tests/i18n_lib.js), tagged "<code>/<slug>"
+  const L = require("./i18n_lib");
   let jobs = tools.map((t) => ({ tag: t.slug, rel: t.slug + "/", ex: ex[t.slug] }))
-    .concat(hi.map((d) => ({ tag: "hi/" + d, rel: "hi/" + d + "/", ex: ex[d] || {} })));
-  if (only.length) jobs = jobs.filter((j) => only.includes(j.tag));
+    .concat(L.built().flatMap((l) => L.calcPages(l.code).map((d) => ({ tag: l.code + "/" + d, rel: l.code + "/" + d + "/", ex: ex[d] || {}, lang: l.code }))));
+  if (only.length) jobs = jobs.filter((j) => only.includes(j.tag) || only.some((o) => /^[a-z]{2,3}\/$/.test(o) && j.tag.startsWith(o)));
   const { srv, base } = await serve();
   const origin = base.replace(/\/$/, "");   // http://127.0.0.1:port/taxbachat
   const browser = await chromium.launch({ args: ["--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1"] });
@@ -245,7 +246,7 @@ function knownFor(key) {
           const s3 = await C.page.evaluate(snapshot);
           if (!s3) add(J.tag, "*", "tamper", "form gone with a tampered link");
           else if (/\bNaN\b|\bundefined\b|Infinity/.test(s3.result)) add(J.tag, "*", "tamper", "result shows " + s3.result.match(/\bNaN\b|\bundefined\b|Infinity/)[0]);
-          if (J.tag.startsWith("hi/") && !(await C.page.evaluate(() => location.pathname)).includes("/hi/")) add(J.tag, "*", "path", "tampered link left the Hindi path");
+          if (J.lang && !(await C.page.evaluate(() => location.pathname)).includes("/" + J.lang + "/")) add(J.tag, "*", "path", "tampered link left the " + J.lang + " path");
         } finally { await C.page.close(); }
       }
     } catch (e) {

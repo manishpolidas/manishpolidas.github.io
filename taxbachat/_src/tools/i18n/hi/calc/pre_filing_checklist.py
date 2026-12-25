@@ -215,3 +215,19 @@ P = [
     (r"^My checklist for filing my tax year 2026-27 return: (\d+) documents and (\d+) steps\.$",
      "कर वर्ष 2026-27 का रिटर्न भरने के लिए मेरी जाँच-सूची: $1 काग़ज़ और $2 क़दम।"),
 ]
+
+
+def _plain(pats):
+    """Tag-less copies of the patterns with a link (Copy result and WhatsApp strip the tags): the link's group stays,
+    empty, so the template's numbers still fit."""
+    out = []
+    for rx, tpl in pats:
+        if LNK in rx:
+            out.append((rx.replace(LNK, "()").replace("</a>", ""), tpl.replace("</a>", "")))
+    return out
+
+E.update({"Documents:": "काग़ज़:", "Steps:": "क़दम:", "My pre-filing checklist for tax year 2026-27": "कर वर्ष 2026-27 के लिए मेरी रिटर्न से पहले की जाँच-सूची"})
+P += _plain(P) + [
+    (r"^\[ \] (\d{1,2})\. ([^:<\n]+?): ([^<\n]+)$", "[ ] $1. $2: $3"),
+    (r"^\[ \] ([^:<\n]+?): ([^<\n]+)$", "[ ] $1: $2"),
+]

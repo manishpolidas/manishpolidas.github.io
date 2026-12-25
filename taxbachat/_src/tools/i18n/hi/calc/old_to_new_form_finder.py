@@ -69,7 +69,7 @@ def _table():
             f'<tr data-o="{escape(om)}" data-n="{escape(norm(new))}"><td class="ff-o">{ocell}</td>'
             f'<td class="ff-n"><b lang="en-IN">Form {escape(new)}</b></td>'
             f'<td>{hw}{note}</td><td>{hwho}</td><td>{tl}</td>'
-            f'<td><a href="{escape(src[1])}" rel="noopener" title="{escape(src[0])}">स्रोत देखें</a></td></tr>')
+            f'<td><a href="{escape(src[1])}" rel="noopener" >स्रोत: {escape(src[0])}</a></td></tr>')
     return ('<div class="ff-wrap"><table class="ff-tab" id="fftab"><thead><tr><th>पुराना फ़ॉर्म</th><th>नया फ़ॉर्म</th><th>यह क्या है</th>'
             '<th>कौन भरता है या किसे मिलता है</th><th>इस साइट पर</th><th>स्रोत</th></tr></thead><tbody>' + "".join(rows)
             + "</tbody></table></div>")

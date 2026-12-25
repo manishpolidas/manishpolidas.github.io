@@ -232,3 +232,6 @@ P[0:0] = [
     (r'^See ' + _LK + r'late filing fee</a> and the ' + _LK + r'updated return</a>\.$',
      "देखें: $1देर से रिटर्न की फ़ीस</a> और $2अपडेटेड रिटर्न</a>।"),
 ]
+
+# Copy result (the script's text: "Low: <title>" lines).
+P += [(r"^(Low|Medium|High): ([^\n<]+)$", "$1: $2")]

@@ -151,3 +151,15 @@ P = [
     (r"^My income tax for (\d{4}-\d{2}): " + A + r" to pay\.$", "$1 का मेरा आयकर: $2 भरने हैं।"),
     (r"^My income tax for (\d{4}-\d{2}): nothing to pay or get back\.$", "$1 का मेरा आयकर: न कुछ भरना, न कुछ वापस मिलना।"),
 ]
+
+
+def _plain(pats):
+    """Tag-less copies of the patterns with a link (Copy result and WhatsApp strip the tags): the link's group stays,
+    empty, so the template's numbers still fit."""
+    out = []
+    for rx, tpl in pats:
+        if LNK in rx:
+            out.append((rx.replace(LNK, "()").replace("</a>", ""), tpl.replace("</a>", "")))
+    return out
+
+P += _plain(P)

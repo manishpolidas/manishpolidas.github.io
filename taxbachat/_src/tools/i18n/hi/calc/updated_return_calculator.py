@@ -164,3 +164,15 @@ P = [
     (r"^An updated return for " + _YR + r" would cost about " + A + r", against " + A + r" or more if the department finds the income\.$",
      "$1 का अपडेटेड रिटर्न लगभग $2 का पड़ेगा, जबकि विभाग आय पकड़े तो $3 या ज़्यादा।"),
 ]
+
+
+def _plain(pats):
+    """Tag-less copies of the patterns with a link (Copy result and WhatsApp strip the tags): the link's group stays,
+    empty, so the template's numbers still fit."""
+    out = []
+    for rx, tpl in pats:
+        if LNK in rx:
+            out.append((rx.replace(LNK, "()").replace("</a>", ""), tpl.replace("</a>", "")))
+    return out
+
+P += _plain(P)

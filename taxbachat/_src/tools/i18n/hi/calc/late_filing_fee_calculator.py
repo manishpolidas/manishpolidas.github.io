@@ -186,3 +186,15 @@ P = [
     (r"^Filing my (\d{4}-\d{2}) return on " + D + r" costs " + A + r" in late fee and interest\.$",
      "$2 को अपना $1 का रिटर्न भरने पर लेट फ़ीस और ब्याज में $3 लगते हैं।"),
 ]
+
+
+def _plain(pats):
+    """Tag-less copies of the patterns with a link (Copy result and WhatsApp strip the tags): the link's group stays,
+    empty, so the template's numbers still fit."""
+    out = []
+    for rx, tpl in pats:
+        if LNK in rx:
+            out.append((rx.replace(LNK, "()").replace("</a>", ""), tpl.replace("</a>", "")))
+    return out
+
+P += _plain(P)

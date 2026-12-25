@@ -1694,6 +1694,19 @@ Q("cagr-xirr", "invest", "What is the difference between CAGR, XIRR and absolute
   kw="cagr xirr irr annualised annualized return compound annual growth rate absolute return cash flows sip portfolio", s=["itd"])
 # ---- END round-62 cagr-xirr
 
+# ---- BEGIN round-63 rent-free-accommodation (rule 15(2) of the Income-tax Rules, 2026; section 17(1)(a) and (b) of the 2025 Act)
+Q("rent-free-accommodation-value", "salary", "How is rent-free accommodation from my employer valued for tax?",
+  "A house a company, bank or PSU owns and gives you is valued at 10% of salary in cities of over 40 lakh people by the 2011 "
+  "census, 7.5% for 15 to 40 lakh and 5% elsewhere; a house it leases at the lease rent or 10% of salary, whichever is lower; "
+  "a hotel at the charges or 24% of salary, whichever is lower. Government staff are valued on the licence fee. Rent you pay "
+  "comes off, furniture adds 10% a year of its cost, and a house you have had for years is capped by the Cost Inflation Index.",
+  br=["housing-from-your-employer"], tl=["rent-free-accommodation-perquisite-calculator", "employer-perks-tax-checker"],
+  alt=["rent free accommodation calculator", "rfa perquisite calculation", "company leased accommodation perquisite",
+       "perquisite value of accommodation", "hotel accommodation perquisite", "furniture perquisite", "licence fee perquisite",
+       "bank quarter perquisite", "company flat taxable value"],
+  kw="rent free accommodation rfa quarter flat lease hotel furniture licence fee perquisite rule 15", s=["itd"])
+# ---- END round-63 rent-free-accommodation
+
 
 def _curly(x):
     if isinstance(x, str):

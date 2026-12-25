@@ -1,0 +1,36 @@
+{
+ "page": "unexplained-cash-tax-calculator/",
+ "fn": "unexplained-cash-tax-calculator",
+ "cases": [
+  {
+   "name": "Nothing typed: empty state, no error",
+   "in": {},
+   "expect": { "empty": true, "n.total": 0 }
+  },
+  {
+   "name": "5,00,000 not reported: tax 30% = 1,50,000; surcharge 25% = 37,500; cess 4% of 1,87,500 = 7,500; total 1,95,000; penalty 200% = 3,90,000; section 440 route 120% = 2,34,000",
+   "in": { "amt": 500000, "rep": "no" },
+   "expect": { "n.tax": 150000, "n.sur": 37500, "n.cess": 7500, "n.total": 195000, "n.penalty": 390000, "n.imm": 234000, "n.worst": 585000, "verdict": "~₹1,95,000" }
+  },
+  {
+   "name": "5,00,000 reported in the return (195(1)(a)): same tax 1,95,000, no misreporting penalty",
+   "in": { "amt": 500000, "rep": "yes" },
+   "expect": { "n.total": 195000, "n.penalty": 0, "n.imm": 0, "n.worst": 195000 }
+  },
+  {
+   "name": "Jewellery 10,00,000 not reported: 3,00,000 + 75,000 + cess 15,000 = 3,90,000; penalty 7,80,000; 120% = 4,68,000",
+   "in": { "amt": 1000000, "kind": "asset", "rep": "no" },
+   "expect": { "n.tax": 300000, "n.sur": 75000, "n.cess": 15000, "n.total": 390000, "n.penalty": 780000, "n.imm": 468000, "sub": "~₹7,80,000" }
+  },
+  {
+   "name": "1,234 reported: 1,234 x 0.39 = 481.26, rounds to 481 (370.2 + 92.55 + 18.51)",
+   "in": { "amt": 1234, "rep": "yes" },
+   "expect": { "n.total": 481, "n.tax": 370 }
+  },
+  {
+   "name": "2 crore not reported: 60,00,000 + 15,00,000 + 3,00,000 = 78,00,000 (surcharge is 25% at any income); penalty 1,56,00,000",
+   "in": { "amt": 20000000, "rep": "no", "kind": "inv" },
+   "expect": { "n.total": 7800000, "n.penalty": 15600000, "n.imm": 9360000 }
+  }
+ ]
+}

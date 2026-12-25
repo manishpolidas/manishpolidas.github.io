@@ -1489,6 +1489,11 @@ GUIDE_RELATED.update({
     "family-pension-for-armed-forces-killed-on-duty": ["family-pension-tax-calculator", "income-heads-finder", "which-itr-form"],
 })
 # ---- END round-62 breaks
+# ---- BEGIN round-63 books-of-account-checker (section 62, old 44AA: the break's figures are what the checker works out)
+GUIDE_CALC.update({
+    "when-you-need-books-of-account": ("books-of-account-checker", "books of account test"),
+})
+# ---- END round-63 books-of-account-checker
 
 
 def guide_calc(b):

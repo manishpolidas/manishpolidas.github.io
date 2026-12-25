@@ -234,6 +234,7 @@ def tools(ui):
         lede="A tax audit is a chartered accountant’s check of your books, filed before your return. See whether the "
              "Income-tax Act, 2025 asks you for one this year, why, by when, and what it costs to miss it.",
         form=a_form,
+        next=[("books-of-account-checker", "Do you need books of account?")],  # round-63 books-of-account-checker
         script="t/biz-audit.js",
         scripts=("t/biz-common.js", "t/audit-rule.js"),
         css=hide_css,
@@ -299,7 +300,8 @@ def tools(ui):
                 ("Who can do the audit?", "Only a chartered accountant in practice, who isn’t your employee, partner or "
                  "relative. The report goes on the e-filing portal, and you accept it from your login."),
                 ("Do I need books if I need an audit?", "Yes. An audit is of your books of account, so you must keep "
-                 "them (section 62)."),
+                 "them (section 62). Without an audit, see the "
+                 f"{tool('books-of-account-checker', 'books of account checker')}."),
                 ("My receipts are between ₹50 lakh and ₹75 lakh and I declare 50%. Do I need an audit?", "If cash was "
                  "5% or less of your receipts and you declare at least 50% under the presumptive scheme, section 63(2) "
                  "is read as excusing the audit. Some read the ₹50 lakh limit strictly, so confirm with a CA before "

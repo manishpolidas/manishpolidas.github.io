@@ -31,6 +31,12 @@ function serve() {
 const tools = JSON.parse(fs.readFileSync(path.join(TB, "tools.json"), "utf8")).tools;
 const ex = (s) => { const t = tools.find((x) => x.slug === s); return Object.entries((t && t.example) || {}).map(([k, v]) => k + "=" + encodeURIComponent(v)).join("&"); };
 const CASES = {
+  "property-purchase-tds-calculator": [ex("property-purchase-tds-calculator"), "", "price=4000000", "price=4900000&sdv=5200000",
+    "price=4900000&sdv=4000000", "price=6000000&sdv=5500000", "land=agri&price=7500000", "res=nri&price=7500000",
+    "price=8000000&bs_1=50&bs_2=50", "price=8000000&bs_1=30&bs_2=30&am_1=4000000&dt_1=2026-06-15&am_2=4000000&dt_2=2027-03-20",
+    "price=7500000&ss_1=60&ss_2=40&sp_2=n&am_1=2500000&dt_1=2026-12-10&am_2=5000000&dt_2=2027-01-31",
+    "price=7500000&am_1=1000000&am_2=2000000", "price=6000000&sdv=600000000&am_1=100000&dt_1=2026-05-01",
+    "price=9000000&sdv=12000000&bs_1=40&bs_2=60&ss_1=50&ss_2=50&sp_1=n&am_1=3000000&dt_1=2026-04-05&am_2=6000000&dt_2=2026-09-30"],
   "old-vs-new": ["salary=1800000", "salary=600000", "salary=5500000", "", "gross=1200000", "gross=1275000&basic=500000&hra=200000&rent=300000&c80=150000", "gross=0", "gross=1275001", "gross=1275001&c80=150000", "gross=1500000&basic=600000&hra=300000&rent=0", "gross=1500000&basic=600000&nps1b=60000", "gross=1500000&basic=600000&c80=150000&nps1b=60000", "gross=800000&basic=0&hra=200000&rent=240000"],
   "income-tax-calculator": [ex("income-tax-calculator"), "salary=900000&tds=100000", "salary=3000000&tds=100", "salary=1275000", "salary=1500000&age=35", "salary=1200000&stcg111a=200000&ltcg112a=300000", "salary=6000000&biz=500000&home=200000&lrent=300000&mtax=20000&lint=100000", "salary=2500000&age=82&oth=100000&c80=150000&d80=50000", "salary=900000&year=2023-24&c80=150000", "salary=2400000&res=nr&tds=300000", "salary=60000000&tds=15000000", "salary=1275001", "salary=1600000&year=2025-26&c80=150000", "salary=0", "salary=0&tds=5000", "salary=1275001&age=82", "salary=1275001&res=nr", "salary=0&oth=500000&age=70", "salary=1500000&c80=250000&res=nr", "salary=1500000&basic=600000&nps1b=60000", "salary=1500000&basic=600000&c80=150000&nps1b=60000", "salary=1500000&basic=0&nps1b=60000"],
   "hra-calculator": [ex("hra-calculator"), "basic=600000&hra=300000&rent=360000&gross=1500000", "basic=500000&hra=0&rent=240000&gross=1200000", "basic=500000&da=50000&hra=250000&rent=300000&months=10", "basic=900000&hra=0&rent=240000", "basic=600000&hra=240000&rent=300000&city=other&salary=1200000", "basic=480000&hra=200000&rent=180000&months=7", "basic=800000&hra=320000&rent=60000&salary=1500000", "basic=600000&hra=300000&rent=200000", "basic=600000&hra=300000&rent=0", "basic=400000&hra=300000&rent=500000&city=metro", "basic=0&hra=0&rent=0", "basic=600000&hra=300000", "basic=0&hra=200000&rent=240000"],
@@ -118,7 +124,7 @@ const MENU_EN = ["Tax breaks", "Tax calendar", "Ask a question", "Tax myths", "T
     if (!fs.existsSync(f)) continue;
     const h = fs.readFileSync(f, "utf8");
     if (h.length > 100 * 1024) bad.push(d + ": " + h.length + " bytes (over 100 KB)");
-    if (d !== "../offline/" + LANG && !/<script src="[^"]*assets\/i18n\/mai\.js\?v=[0-9a-f]+" defer><\/script><script src="[^"]*assets\/i18n\.js\?v=[0-9a-f]+" defer>/.test(h)) bad.push(d + ": does not load assets/i18n/mai.js then assets/i18n.js");
+    if (d !== "../offline/" + LANG && !/<script src="[^"]*assets\/i18n\/mai\.js\?v=[0-9a-f]+" defer><\/script>(?:<script src="[^"]*assets\/i18n\/mai\/[a-z0-9-]+\.js\?v=[0-9a-f]+" defer><\/script>)?<script src="[^"]*assets\/i18n\.js\?v=[0-9a-f]+" defer>/.test(h)) bad.push(d + ": does not load assets/i18n/mai.js (+ its chunk, assets/i18n/mai/<slug>.js) then assets/i18n.js");
     const text = new Set(h.replace(/<(script|style|noscript)\b[\s\S]*?<\/\1>/g, "").split(/<[^>]*>/).map((t) => t.trim()));
     const left = MENU_EN.filter((t) => text.has(t));
     if (left.length) bad.push(d + ": English labels left: " + left.join(", "));

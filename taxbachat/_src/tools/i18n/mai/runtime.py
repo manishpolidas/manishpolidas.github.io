@@ -343,3 +343,38 @@ P[:0] = [
     (r"^about (−?₹[\d,.]+)$", "लगभग $1"),
 ]
 # ==== end round 60 ====
+
+# ==== Maithili: print lines and copy/WhatsApp texts (after gu and pa); the "label: value" catch-all last ====
+P += [
+    # Copy result / WhatsApp and print lines (after tools/i18n/gu and pa), and the "label: value" catch-all last.
+    (r"^Tax year (\d{4}-\d{2}): not added yet$", "कर वर्ष $1: एखन जोड़ल नहि गेल"),
+    (r"^Financial year (\d{4}-\d{2}): older than this page covers$", "वित्त वर्ष $1: एहि पन्नाक सीमासँ पुरान"),
+    (r"^Financial year (\d{4}-\d{2}): (<em>|)assessment year (\d{4}-\d{2})(</em>|), under the Income-tax Act, 1961$",
+     "वित्त वर्ष $1: $2निर्धारण वर्ष $3$4, आयकर अधिनियम, 1961 क अंतर्गत"),
+    (r"^Tax year (<em>|)(\d{4}-\d{2})(</em>|), under the Income-tax Act, 2025$", "कर वर्ष $1$2$3, आयकर अधिनियम, 2025 क अंतर्गत"),
+    (r"^My income tax for (\d{4}-\d{2}) in the (new|old) regime: " + A + r"\.$", "$1 लेल हमर आयकर, $2 व्यवस्थामे: $3।"),
+    (r"^My income tax for (\d{4}-\d{2}): " + A + r" to pay\.$", "$1 लेल हमर आयकर: $2 भरबाक अछि।"),
+    (r"^My income tax for (\d{4}-\d{2}): nothing to pay or get back\.$", "$1 लेल हमर आयकर: ने किछु भरबाक अछि, ने किछु वापस भेटबाक।"),
+    (r"^My estimated income tax refund for (\d{4}-\d{2}): " + A + r"\.$", "$1 लेल हमर अनुमानित आयकर रिफंड: $2।"),
+    (r"^I can still save " + A + r" in tax before 31 March with the old regime\. Check yours:$",
+     "पुरान व्यवस्थाक संग हम 31 मार्चसँ पहिने एखनो $1 कर बचा सकैत छी। अहूँ जाँचू:"),
+    (r"^(.+): my advance tax for (\d{4}-\d{2})\.$", "$1: $2 लेल हमर अग्रिम कर।"),
+    (r"^A net capital loss of (<em>|)" + A + r"(</em>|)$", "कुल पूँजीगत घाटा: $1$2$3"),
+    (r"^Printed on " + D + r"$", "प्रिंटक तारीख: $1"),
+    (r"^Information, not advice\. Not an official computation or form\. Made with TaxBachat on " + D + r"; figures for tax year (\d{4}-\d{2})\.$",
+     "ई जानकारी अछि, सलाह नहि। ई कोनो सरकारी हिसाब वा फॉर्म नहि अछि। TaxBachat पर $1 केँ बनाओल; आँकड़ा कर वर्ष $2 क अछि।"),
+    (r"^Information, not advice\. Not an official computation or form\. Made with TaxBachat on " + D + r"\.$",
+     "ई जानकारी अछि, सलाह नहि। ई कोनो सरकारी हिसाब वा फॉर्म नहि अछि। TaxBachat पर $1 केँ बनाओल।"),
+    (r"^(\d{4}-\d{2}) \(file now\)$", "$1 (एखन रिटर्न भरू)"),
+    (r"^The (new|old) regime saves you " + A + r" a year\.$", "$1 व्यवस्था चुनलासँ अहाँक सालमे $2 बचैत अछि।"),
+    (r"^Your tax: " + A + r" in either regime$", "अहाँक कर: $1, दुनू व्यवस्थामे"),
+    (r"^Tax-free HRA: " + A + r" a year$", "कर-मुक्त HRA: सालमे $1"),
+    (r"^Nothing to pay by " + D + r"$", "$1 धरि किछु भरबाक नहि"),
+    (r"^Pay " + A + r" now, as self-assessment tax$", "$1 एखन स्व-आकलन करक रूपमे भरू"),
+    (r"^Leaving the gaps unfilled costs you " + A + r" in tax$", "खाली जगह नहि भरला पर अहाँकेँ $1 बेसी कर देबय पड़ैत अछि"),
+    (r"^(Date or year|Year|Assessment year|Law|Financial year \(previous year\)): (.+)$", "$1: $2"),
+    (r"^((?:PPF|Sukanya): [^:]+): (.+)$", "$1: $2"),
+    (r"^(Your co-owner’s share: (?:interest|principal)): (.+)$", "$1: $2"),
+    (r"^(.+?): (None: the 2025 Act dropped the term)$", "$1: $2"),
+    (r"^([^:<>\n]{2,80}): (.+)$", "$1: $2"),
+]

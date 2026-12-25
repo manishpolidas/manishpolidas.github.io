@@ -297,7 +297,11 @@ def _tail(code, slug, extra=""):
 
 
 def _crumb(code, ui, name):
-    return ui.crumb((ui.BASE + guide_rel(code), i18n.get(code)["native"]), (None, name))
+    # the language's own page (its guide from tools/_lang_<code>.py, or its home) when one is built; else plain text
+    import importlib.util
+    home = guide_rel(code) != f"{code}/"   # a home page at /<code>/ moves the guide to /<code>/guide/
+    rel = guide_rel(code) if importlib.util.find_spec(f"tools._lang_{code}") else f"{code}/" if home else None
+    return ui.crumb((ui.BASE + rel if rel else None, i18n.get(code)["native"]), (None, name))
 
 
 def _tool_page(code, ui, t):

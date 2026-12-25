@@ -1,6 +1,6 @@
 // Each Urdu calculator page (ur/<slug>/, right to left) must show the same figures as its English page for the same
 // inputs, with no English sentence left in its result panel, and "Copy result" and the WhatsApp message in Urdu.
-// The input sets are tests/hindi.js's CASES (read from that file, so both languages run the same inputs).
+// The input sets are the CASES of tests/hindi*.js (read from those files, so both languages run the same inputs).
 //   node taxbachat/_src/tests/lang_ur.js        Build first, with ur enabled (python3 taxbachat/_src/build.py).
 const fs = require("fs"), path = require("path");
 const { chromium } = require("playwright");
@@ -8,8 +8,13 @@ const serve = require("./serve");
 const CODE = "ur", SCRIPT = /[\u0600-\u06FF]/;
 const tools = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../../tools.json"), "utf8")).tools;
 const ex = (s) => { const t = tools.find((x) => x.slug === s); return Object.entries((t && t.example) || {}).map(([k, v]) => k + "=" + encodeURIComponent(v)).join("&"); };
-const src = fs.readFileSync(path.join(__dirname, "hindi.js"), "utf8");
-const CASES = new Function("ex", src.slice(src.indexOf("const CASES = {"), src.indexOf("\n};", src.indexOf("const CASES = {")) + 3) + "\nreturn CASES;")(ex);
+// The CASES of every tests/hindi*.js (hindi.js, hindi_calc21.js, ...): the same input sets as the Hindi pages.
+const CASES = {};
+for (const f of fs.readdirSync(__dirname).filter((x) => /^hindi[\w]*\.js$/.test(x))) {
+  const src = fs.readFileSync(path.join(__dirname, f), "utf8"), i = src.indexOf("const CASES = {");
+  if (i < 0) continue;
+  Object.assign(CASES, new Function("ex", src.slice(i, src.indexOf("\n};", i) + 3) + "\nreturn CASES;")(ex));
+}
 const root = path.resolve(__dirname, "../.."), dir = path.join(root, CODE);
 if (!fs.existsSync(dir)) { console.log("FAIL: no " + CODE + "/ pages: enable ur in tools/i18n/__init__.py LANGS and build"); process.exit(1); }
 {
@@ -85,8 +90,8 @@ const english = (t) => /[A-Za-z]{4,}/.test(t.replace(/https?:\/\/\S+/g, "").repl
       for (const k of ["copy", "wa"]) {
         const s = u.sent[k];
         if (!s) continue;
-        const lines = s.split("\n").map((x) => x.trim()).filter(Boolean).filter((x) => !/^https?:\/\//.test(x));
-        const el = lines.map((x) => x.replace(/^[^:]*:\s*/, (m) => (SCRIPT.test(m) ? "" : m))).filter((x) => english(x.split(/https?:\/\//)[0]));
+        const lines = s.split("\n").map((x) => x.replace(/https?:\/\/\S+/g, "").trim()).filter(Boolean);
+        const el = lines.map((x) => x.replace(/^[^:]*:\s*/, (m) => (SCRIPT.test(m) ? "" : m))).filter(english);
         if (el.length) bad.push((k === "copy" ? "Copy result" : "WhatsApp") + " text in English: " + el.slice(0, 3).join(" | "));
         if (res.en.sent[k] && nums(res.en.sent[k].replace(/https?:\/\/\S+/g, "").replace(/\d{4}-\d{2}/g, "")) !== nums(s.replace(/https?:\/\/\S+/g, "").replace(/\d{4}-\d{2}/g, "")))
           bad.push((k === "copy" ? "Copy result" : "WhatsApp") + " figures differ from English");

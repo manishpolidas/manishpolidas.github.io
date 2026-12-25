@@ -90,3 +90,5 @@ English terms in brackets after the Telugu word (e.g. "రిబేట్ (rebat
       income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = కమిషనర్ (అప్పీల్స్); Appellate Tribunal =
       అప్పిలేట్ ట్రైబ్యునల్; rectification = సవరణ (rectification) ఉత్తర్వు; waiver application (section 440) = మినహాయింపు దరఖాస్తు (సెక్షన్ 440). Check that the legal names
       read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.
+<!-- round-64 rent-arrears-calculator -->
+- [ ] `calc/rent_arrears_calculator.py` (te/rent-arrears-calculator/: rent arrears and unpaid rent recovered later, section 23, old 25A): PAGE, E and P. Terms chosen: arrears of rent = “అద్దె బకాయి”; unrealised rent = “రాని అద్దె”; income from house property = “ఇంటి ఆస్తి నుంచి ఆదాయం” (as on the rental income page). Machine-drafted: check that the 30% and 70% sentences read naturally.

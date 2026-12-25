@@ -98,3 +98,5 @@ Reviewed by: ________  Date: ________
       income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = आयुक्तः (अपील); Appellate Tribunal =
       अपीलीयन्यायाधिकरणम्; rectification = संशोधनस्य (rectification) आदेशः; waiver application (section 440) = क्षमायाः आवेदनम् (धारा 440). Check that the legal names
       read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.
+<!-- round-64 rent-arrears-calculator -->
+- [ ] `calc/rent_arrears_calculator.py` (sa/rent-arrears-calculator/: rent arrears and unpaid rent recovered later, section 23, old 25A): PAGE, E and P. Terms chosen: arrears of rent = “अवशिष्टभाटकम्”; unrealised rent = “अप्राप्तभाटकम्”; income from house property = “गृहसम्पत्तेः आयः” (as on the rental income page). Machine-drafted: check the sandhi and case endings around the figures.

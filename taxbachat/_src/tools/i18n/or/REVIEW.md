@@ -98,3 +98,5 @@ statutory quotations on the TDS late-fee page ("every month or part of a month",
       income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = କମିଶନର (ଅପିଲ); Appellate Tribunal =
       ଅପିଲେଟ ଟ୍ରିବ୍ୟୁନାଲ; rectification = ସଂଶୋଧନ (rectification) ଆଦେଶ; waiver application (section 440) = ଛାଡ଼ ଆବେଦନ (ଧାରା 440). Check that the legal names
       read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.
+<!-- round-64 rent-arrears-calculator -->
+- [ ] `calc/rent_arrears_calculator.py` (or/rent-arrears-calculator/: rent arrears and unpaid rent recovered later, section 23, old 25A): PAGE, E and P. Terms chosen: arrears of rent = “ବକେୟା ଭଡ଼ା”; unrealised rent = “ଅନାଦାୟୀ ଭଡ଼ା”; income from house property = “ଗୃହ ସମ୍ପତ୍ତିରୁ ଆୟ” (as on the rental income page). Machine-drafted: check that the 30% and 70% sentences read naturally.

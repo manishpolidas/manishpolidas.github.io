@@ -68,3 +68,5 @@ portal, presumptive, annual value). Many everyday loanwords are written in Perso
       income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = کمشنر (اپیل); Appellate Tribunal =
       اپیلیٹ ٹریبونل; rectification = دُرستی (rectification) ہُک حُکم; waiver application (section 440) = مٲفی ہٕنٛز درخواست (دفعہ 440). Check that the legal names
       read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.
+<!-- round-64 rent-arrears-calculator -->
+- [ ] `calc/rent_arrears_calculator.py` (ks/rent-arrears-calculator/: rent arrears and unpaid rent recovered later, section 23, old 25A): PAGE, E and P. Terms chosen: arrears of rent = “بقایا کرایہٕ”; unrealised rent = “ڈوٗبمُت کرایہٕ”; income from house property = “گرٕ جایدادِ پؠٹھٕ آمدنی” (as on the rental income page). Machine-drafted: a Kashmiri reader should check spelling and that figures read left to right.

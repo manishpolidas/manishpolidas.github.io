@@ -106,3 +106,5 @@ calculator, browser, device, profile, link, print, download. Kept in Latin: code
       income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = ꯀꯃꯤꯁꯟꯅꯔ (ꯑꯄꯤꯜ); Appellate Tribunal =
       ꯑꯄꯤꯂꯦꯠ ꯇ꯭ꯔꯥꯏꯕ꯭ꯌꯨꯅꯥꯜ; rectification = ꯁꯦꯃꯗꯣꯛꯄꯒꯤ (rectification) ꯑꯣꯔꯗꯔ; waiver application (section 440) = ꯊꯥꯗꯣꯛꯅꯕ ꯑꯔꯖꯤ (ꯁꯦꯛꯁꯟ 440). Check that the legal names
       read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.
+<!-- round-64 rent-arrears-calculator -->
+- [ ] `calc/rent_arrears_calculator.py` (mni/rent-arrears-calculator/: rent arrears and unpaid rent recovered later, section 23, old 25A): PAGE, E and P. Terms chosen: arrears of rent = “ꯂꯦꯃꯍꯧꯔꯤꯕ ꯚꯥꯔꯥ”; unrealised rent = “ꯐꯪꯗꯕ ꯚꯥꯔꯥ”; income from house property = “ꯌꯨꯝ ꯄ꯭ꯔꯣꯄꯔꯇꯤꯗꯒꯤ ꯏꯟꯀꯝ” (as on the rental income page); Act and Rules names kept in English as elsewhere in this package. Machine-drafted: a Manipuri reader should check the whole page.

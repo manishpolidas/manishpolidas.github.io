@@ -83,3 +83,5 @@ Set STATUS to `"reviewed"` (with the date and reviewer below) only once every bo
       income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = आयुक्त (पुनरावेदन); Appellate Tribunal =
       पुनरावेदन न्यायाधिकरण; rectification = सच्याउने (rectification) आदेश; waiver application (section 440) = छुटको निवेदन (धारा 440). Check that the legal names
       read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.
+<!-- round-64 rent-arrears-calculator -->
+- [ ] `calc/rent_arrears_calculator.py` (ne/rent-arrears-calculator/: rent arrears and unpaid rent recovered later, section 23, old 25A): PAGE, E and P. Terms chosen: arrears of rent = “बक्यौता भाडा”; unrealised rent = “नउठेको भाडा”; income from house property = “घर सम्पत्तिबाट आय” (as on the rental income page). Machine-drafted: check that the 30% and 70% sentences read naturally.

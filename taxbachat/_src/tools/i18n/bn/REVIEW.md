@@ -80,3 +80,5 @@ Loanwords kept in Bengali script on purpose: ক্যালকুলেটর, 
       income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = কমিশনার (আপিল); Appellate Tribunal =
       আপিল ট্রাইব্যুনাল; rectification = সংশোধনের (rectification) আদেশ; waiver application (section 440) = মকুবের আবেদন (ধারা 440). Check that the legal names
       read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.
+<!-- round-64 rent-arrears-calculator -->
+- [ ] `calc/rent_arrears_calculator.py` (bn/rent-arrears-calculator/: rent arrears and unpaid rent recovered later, section 23, old 25A): PAGE, E and P. Terms chosen: arrears of rent = “বকেয়া ভাড়া”; unrealised rent = “অনাদায়ী ভাড়া”; income from house property = “বাড়ির সম্পত্তি থেকে আয়” (as on the rental income page). Machine-drafted: check that the 30% and 70% sentences read naturally.

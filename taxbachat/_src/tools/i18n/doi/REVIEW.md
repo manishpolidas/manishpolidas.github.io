@@ -102,3 +102,5 @@ Spelling follows common Dogri practice: no nukta (ज, फ, ख, क, ग for �
       income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = आयुक्त (अपील); Appellate Tribunal =
       अपीली ट्रिब्यूनल; rectification = सुधार (rectification) दा हुकम; waiver application (section 440) = माफी दी अर्जी (धारा 440). Check that the legal names
       read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.
+<!-- round-64 rent-arrears-calculator -->
+- [ ] `calc/rent_arrears_calculator.py` (doi/rent-arrears-calculator/: rent arrears and unpaid rent recovered later, section 23, old 25A): PAGE, E and P. Terms chosen: arrears of rent = “बकाया कराया”; unrealised rent = “डुब्बे दा कराया”; income from house property = “गृह संपत्ति थमां आमदनी” (as on the rental income page). Machine-drafted: check that the 30% and 70% sentences read naturally.

@@ -97,3 +97,5 @@ Transliterated: റീഫണ്ട്, റിട്ടേൺ, ഫയൽ ചെ�
       income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = കമ്മീഷണർ (അപ്പീൽസ്); Appellate Tribunal =
       അപ്പലേറ്റ് ട്രൈബ്യൂണൽ; rectification = തിരുത്തൽ (rectification) ഉത്തരവ്; waiver application (section 440) = ഇളവ് അപേക്ഷ (വകുപ്പ് 440). Check that the legal names
       read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.
+<!-- round-64 rent-arrears-calculator -->
+- [ ] `calc/rent_arrears_calculator.py` (ml/rent-arrears-calculator/: rent arrears and unpaid rent recovered later, section 23, old 25A): PAGE, E and P. Terms chosen: arrears of rent = “വാടക കുടിശ്ശിക”; unrealised rent = “കിട്ടാതിരുന്ന വാടക”; income from house property = “വീട്ടുവസ്തുവിൽ നിന്നുള്ള വരുമാനം” (as on the rental income page). Machine-drafted: check that the 30% and 70% sentences read naturally.

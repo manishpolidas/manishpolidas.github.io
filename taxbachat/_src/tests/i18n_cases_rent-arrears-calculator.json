@@ -1,0 +1,9 @@
+{
+ "_about": "Input sets for rent-arrears-calculator (tools/rent_arrears.py, static/t/rent-arrears.js) in every language; add-only.",
+ "rent-arrears-calculator": [
+  "@example", "", "arr=-5000", "arr=100000", "arr=120000&unr=60000&year=2026-27&salary=1500000",
+  "arr=120000&unr=60000&year=2024-25&salary=1500000", "arr=120000&unr=60000&year=2023-24&salary=1500000&own=no",
+  "unr=200000&salary=1200000", "arr=120000&unr=60000&salary=1500000&ded=150000",
+  "arr=500000&salary=600000&ded=300000&age=65", "arr=300000&salary=900000&res=nr&own=no"
+ ]
+}

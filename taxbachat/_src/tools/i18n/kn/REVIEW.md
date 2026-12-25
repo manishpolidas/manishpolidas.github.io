@@ -102,3 +102,5 @@ and ITR numbers, section numbers, "e-filing", TRACES, WhatsApp, Excel.
       income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = ಆಯುಕ್ತರು (ಮೇಲ್ಮನವಿ); Appellate Tribunal =
       ಮೇಲ್ಮನವಿ ನ್ಯಾಯಮಂಡಳಿ; rectification = ತಿದ್ದುಪಡಿ (rectification) ಆದೇಶ; waiver application (section 440) = ಮನ್ನಾ ಅರ್ಜಿ (ಸೆಕ್ಷನ್ 440). Check that the legal names
       read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.
+<!-- round-64 rent-arrears-calculator -->
+- [ ] `calc/rent_arrears_calculator.py` (kn/rent-arrears-calculator/: rent arrears and unpaid rent recovered later, section 23, old 25A): PAGE, E and P. Terms chosen: arrears of rent = “ಬಾಕಿ ಬಾಡಿಗೆ”; unrealised rent = “ಬಾರದ ಬಾಡಿಗೆ”; income from house property = “ಮನೆ ಆಸ್ತಿಯಿಂದ ಆದಾಯ” (as on the rental income page). Machine-drafted: check that the 30% and 70% sentences read naturally.

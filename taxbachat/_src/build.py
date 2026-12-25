@@ -1514,6 +1514,13 @@ GUIDE_CALC.update({
     "when-you-need-books-of-account": ("books-of-account-checker", "books of account test"),
 })
 # ---- END round-63 books-of-account-checker
+# ---- BEGIN round-64 rent-arrears-calculator (section 23: the break's 70% and extra tax are what the calculator works out)
+GUIDE_CALC_SKIP.pop("arrears-and-unrealised-rent", None)
+GUIDE_RELATED.pop("arrears-and-unrealised-rent", None)
+GUIDE_CALC.update({
+    "arrears-and-unrealised-rent": ("rent-arrears-calculator", "tax on rent arrears"),
+})
+# ---- END round-64 rent-arrears-calculator
 
 
 def guide_calc(b):

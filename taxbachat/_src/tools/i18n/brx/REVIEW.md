@@ -100,3 +100,5 @@ sentences in `runtime.py` (the block after "Bodo: lines of Copy result") as a re
       income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = कमिसनार (आपिल); Appellate Tribunal =
       आपिल ट्राइबुनाल; rectification = सुजुनायनि (rectification) हुकुम; waiver application (section 440) = निमाहा होनायनि आबेदन (दफा 440). Check that the legal names
       read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.
+<!-- round-64 rent-arrears-calculator -->
+- [ ] `calc/rent_arrears_calculator.py` (brx/rent-arrears-calculator/: rent arrears and unpaid rent recovered later, section 23, old 25A): PAGE, E and P. Terms chosen: arrears of rent = “बाकि भारा”; unrealised rent = “मोनाखै थानाय भारा”; income from house property = “ननि सम्पत्तिनिफ्राय आय” (as on the rental income page). Machine-drafted: a Bodo reader should check the whole page, especially the sentences on the 30% deduction and rule 21.

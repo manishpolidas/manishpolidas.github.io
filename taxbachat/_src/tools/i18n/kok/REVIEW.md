@@ -83,3 +83,5 @@ stay in Latin letters (TDS, HRA, PF, NPS, ITR-2, Form 16, Form 141, 80C).
       income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = आयुक्त (अपील); Appellate Tribunal =
       अपील न्यायाधिकरण; rectification = सुदारणेचो (rectification) आदेश; waiver application (section 440) = माफेचो अर्ज (कलम 440). Check that the legal names
       read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.
+<!-- round-64 rent-arrears-calculator -->
+- [ ] `calc/rent_arrears_calculator.py` (kok/rent-arrears-calculator/: rent arrears and unpaid rent recovered later, section 23, old 25A): PAGE, E and P. Terms chosen: arrears of rent = “थकपाक भाडें”; unrealised rent = “बुडीत भाडें”; income from house property = “घर मालमत्तेचें उत्पन्न” (as on the rental income page). Machine-drafted: check that the 30% and 70% sentences read naturally.

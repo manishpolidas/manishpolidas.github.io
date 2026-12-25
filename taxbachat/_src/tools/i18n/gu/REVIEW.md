@@ -78,3 +78,5 @@ GST, SIP, SWP, NAV, STT, VDA, LLP, ESOP, RSU, CAGR, XIRR, JSON, CSV, PDF, Excel,
       income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = કમિશનર (અપીલ); Appellate Tribunal =
       અપીલ ટ્રિબ્યુનલ; rectification = સુધારાનો (rectification) આદેશ; waiver application (section 440) = માફીની અરજી (કલમ 440). Check that the legal names
       read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.
+<!-- round-64 rent-arrears-calculator -->
+- [ ] `calc/rent_arrears_calculator.py` (gu/rent-arrears-calculator/: rent arrears and unpaid rent recovered later, section 23, old 25A): PAGE, E and P. Terms chosen: arrears of rent = “બાકી ભાડું”; unrealised rent = “ડૂબેલું ભાડું”; income from house property = “મકાન મિલકતમાંથી આવક” (as on the rental income page). Machine-drafted: check that the 30% and 70% sentences read naturally.

@@ -57,6 +57,10 @@ P_ORDER.insert(0, "penalty-and-waiver-calculator")
 SLUGS.append("tax-demand-interest-calculator")
 P_ORDER.insert(0, "tax-demand-interest-calculator")
 # ---- END round-64 tax-demand-interest-calculator
+# ---- BEGIN round-64 rent-arrears-calculator
+SLUGS.append("rent-arrears-calculator")
+P_ORDER.insert(0, "rent-arrears-calculator")
+# ---- END round-64 rent-arrears-calculator
 CALC = {s: load(s) for s in SLUGS}
 assert set(P_ORDER) <= set(SLUGS) and not [s for s in SLUGS if s not in P_ORDER and CALC[s].P]
 PAGES = {s: CALC[s].PAGE for s in SLUGS}

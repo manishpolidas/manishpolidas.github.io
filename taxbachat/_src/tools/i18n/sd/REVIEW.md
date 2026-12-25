@@ -69,3 +69,5 @@ below) only once every box is ticked.
       income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = ڪمشنر (اپيل); Appellate Tribunal =
       اپيليٽ ٽربيونل; rectification = درستگي (rectification) جو حڪم; waiver application (section 440) = معافي جي درخواست (دفعو 440). Check that the legal names
       read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.
+<!-- round-64 rent-arrears-calculator -->
+- [ ] `calc/rent_arrears_calculator.py` (sd/rent-arrears-calculator/: rent arrears and unpaid rent recovered later, section 23, old 25A): PAGE, E and P. Terms chosen: arrears of rent = “بقايا ڪرايو”; unrealised rent = “ٻڏل ڪرايو”; income from house property = “گهر جي ملڪيت مان آمدني” (as on the rental income page). Machine-drafted: check the wording and that figures read left to right.

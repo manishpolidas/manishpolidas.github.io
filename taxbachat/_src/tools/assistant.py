@@ -1925,6 +1925,17 @@ Q("appeal-deadline-fee", "filing", "What is the last date and the fee to appeal 
   kw="appeal commissioner appeals cit(a) jcit tribunal itat deadline last date fee form 99 115 358 362 249 253 delay condonation",
   s=["itd"], ck="2026-12-25")
 # ---- END round-64 appeal-deadline-and-fee-calculator
+# ---- BEGIN round-64 rent-arrears-calculator (section 23 of the 2025 Act, old 25A: arrears and unpaid rent received later)
+Q("rent-arrears-tax", "invest", "How much tax do I pay on rent arrears a tenant paid me this year?",
+  "Arrears of rent, and unpaid rent you recover later, are house property income of the tax year you get them, not the year "
+  "the rent was for (section 23 of the 2025 Act, old 25A). A flat 30% comes off with no bills (section 23(3)), and nothing "
+  "else does: no loan interest, no municipal tax. The other 70% is added to your income at slab rates, in both regimes, even if "
+  "you no longer own the property that year (the same section 23).",
+  br=["arrears-and-unrealised-rent"], tl=["rent-arrears-calculator", "rental-income-tax-calculator"],
+  alt=["rent arrears tax calculator", "tax on arrears of rent", "tax on back rent received", "unrealised rent received tax",
+       "old rent received this year tax", "section 23 arrears of rent", "kiraya baqaya tax", "rent arrears 30 percent deduction"],
+  kw="rent arrears unrealised unpaid back rent received late 23 25a landlord 30% house property", s=["itd"], ck="2026-12-25")
+# ---- END round-64 rent-arrears-calculator
 
 
 def _curly(x):

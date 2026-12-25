@@ -105,3 +105,5 @@ in brackets after the Santali (cess, surcharge, presumptive tax, belated, revise
       income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = ᱠᱚᱢᱤᱥᱱᱟᱨ (ᱟᱯᱤᱞ); Appellate Tribunal =
       ᱟᱯᱤᱞ ᱴᱨᱟᱭᱵᱭᱩᱱᱟᱞ; rectification = ᱥᱩᱫᱷᱨᱟᱹᱣ (rectification) ᱨᱮᱭᱟᱜ ᱦᱩᱠᱩᱢ; waiver application (section 440) = ᱪᱷᱟᱲ ᱨᱮᱭᱟᱜ ᱟᱨᱡᱤ (ᱫᱷᱟᱨᱟ 440). Check that the legal names
       read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.
+<!-- round-64 rent-arrears-calculator -->
+- [ ] `calc/rent_arrears_calculator.py` (sat/rent-arrears-calculator/: rent arrears and unpaid rent recovered later, section 23, old 25A): PAGE, E and P. Terms chosen: arrears of rent = “ᱵᱟᱠᱤ ᱵᱷᱟᱲᱟ”; unrealised rent = “ᱵᱟᱝ ᱧᱟᱢ ᱵᱷᱟᱲᱟ”; income from house property = “ᱚᱲᱟᱜ ᱥᱚᱢᱯᱚᱛᱤ ᱠᱷᱚᱱ ᱟᱨᱡᱟᱣ” (as on the rental income page). Machine-drafted: a Santali reader should check the whole page.

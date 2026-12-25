@@ -82,7 +82,10 @@ const CASES = {
   const calcs = new Set((Array.isArray(tj) ? tj : tj.tools).map((t) => t.slug));
   const extra = fs.readdirSync(__dirname).filter((f) => /^hindi_.+\.js$/.test(f) && f !== "hindi_fuzz.js")
     .map((f) => fs.readFileSync(path.join(__dirname, f), "utf8")).join("\n");
-  const missing = fs.readdirSync(hiDir).filter((d) => calcs.has(d) && fs.existsSync(path.join(hiDir, d, "index.html")) && !CASES[d]
+  // pages built from a mirror module in tools/i18n/hi/breaks/ (salary-simulator, sections) are text pages, not calculators
+  const bdir = path.resolve(__dirname, "../tools/i18n/hi/breaks");
+  const mirrors = new Set(fs.readdirSync(bdir).filter((f) => f.endsWith(".py")).map((f) => (fs.readFileSync(path.join(bdir, f), "utf8").match(/^REL\s*=\s*["']([^"']+)\/["']/m) || [])[1]).filter(Boolean));
+  const missing = fs.readdirSync(hiDir).filter((d) => calcs.has(d) && !mirrors.has(d) && fs.existsSync(path.join(hiDir, d, "index.html")) && !CASES[d]
     && extra.indexOf('"' + d + '"') < 0 && extra.indexOf("'" + d + "'") < 0);
   if (missing.length) { console.log("FAIL: Hindi calculator page(s) with no CASES entry in tests/hindi.js: " + missing.join(", ")); process.exit(1); }
 }

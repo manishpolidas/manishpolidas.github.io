@@ -304,3 +304,28 @@ P[:0] = [
     (r"^about (−?₹[\d,.]+)$", "تقریباً $1"),
 ]
 # ==== end round 60 ====
+
+# ---- Kashmiri only (as tools/i18n/ur): lines of "Copy result" and the WhatsApp message (static/tools.js text()/TB.msg)
+# that had no entry: the share sentences, the "Worked on tax year .. <link>" line and "label: value" rows whose label
+# has a colon.
+from tools.i18n.rx import A as _A
+_YR = r"(\d{4}-\d{2})"
+P[:0] = [
+    (r"^Worked on tax year " + _YR + r"\. (https?://\S+)$", "ٹیکس ؤری $1 کِس حسابس پؠٹھ۔ $2"),
+    (r"^My income tax for " + _YR + r": " + _A + r" in the (new regime|old regime), " + _A + r" less than the other\.$",
+     "$1 خٲطرٕ میٲنۍ انکم ٹیکس: $2 ($3)، بیٚیِس کھوتہٕ $4 کم۔"),
+    (r"^My income tax for " + _YR + r": " + _A + r"\.$", "$1 خٲطرٕ میٲنۍ انکم ٹیکس: $2۔"),
+    (r"^My income tax for " + _YR + r" in the (new regime|old regime): " + _A + r"\.$", "$1 خٲطرٕ میٲنۍ انکم ٹیکس ($2): $3۔"),
+    (r"^My tax-free HRA for " + _YR + r": " + _A + r" a year\.$", "$1 خٲطرٕ میٲنۍ ٹیکس فری HRA: ؤرِیس $2۔"),
+    (r"^My in-hand salary on a CTC of " + _A + r": about " + _A + r" a month\.$", "$1 کِس CTC پؠٹھ میٲنۍ اَتھس منٛز تنخواہ: رٮ۪تھس تقریباً $2۔"),
+    (r"^I checked my last-minute tax saving before 31 March\. Check yours:$", "مےٚ جانٛچ 31 مارٕچ برونٛہہ پنٕنۍ آخری وقتٕچ ٹیکس بچت۔ توٚہۍ تہِ جانٛچِو:"),
+    (r"^I can still save " + _A + r" in tax before 31 March with the old regime\. Check yours:$",
+     "پرٲنِس نظامس سٟتۍ ہیٚکہٕ بہٕ 31 مارٕچ برونٛہہ وُنہِ $1 ٹیکس بچٲوِتھ۔ توٚہۍ تہِ جانٛچِو:"),
+    (r"^(.+): my advance tax for " + _YR + r"\.$", "$1: $2 خٲطرٕ میٲنۍ اؠڈوانس ٹیکس۔"),
+    (r"^((?:PPF|Sukanya): [^:]+): (.+)$", "$1: $2"),
+    (r"^(Your co-owner’s share: (?:interest|principal)): (.+)$", "$1: $2"),
+    (r"^(.+?): (None: the 2025 Act dropped the term)$", "$1: $2"),
+]
+# Last of all: a "label: value" line of Copy result (TB.msg translates only the label of a line it has no entry for);
+# each side is looked up on its own, so a value with its own entry comes out translated too.
+P.append((r"^([^:<>\n]{2,80}): (.+)$", "$1: $2"))

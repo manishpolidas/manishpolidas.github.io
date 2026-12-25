@@ -702,3 +702,52 @@ E.update({
     "Your return so far: CAGR and XIRR": "وۄنۍ تام تُہُنٛد رِٹَرن: CAGR تہٕ XIRR",
 })
 # ==== end round 62 ====
+
+
+# ==== A4: words the shared scripts write in every language (site.js, tools.js, rbar.js; add-only block) ====
+# The English keys are the same for every language: tools/i18n/README.md "Runtime" lists them (RUNTIME_KEYS in
+# tools/i18n/site.py), and tests/i18n_coverage.py checks each built language has them.
+E.update({
+    "(file now)": "(وۄنۍ رِٹَرن بَرِو)",
+    "Skip to calculator": "سیٚدھ کیلکولیٹرس پؠٹھ گٔژِو",
+    "Result": "نتیجہٕ",
+    "See result": "نتیجہٕ ؤچھِو",
+    "Your inputs": "تُہٕنٛز درج کٔرمٕژ معلومات",
+    "Printed on {day}": "پرنٹ تٲریخ: {day}",
+    "Information, not advice. Not an official computation or form.": "یہِ چھےٚ معلومات، مشورٕ نہٕ۔ یہِ چھُنہٕ کانٛہہ سرکٲری حساب یا فارم۔",
+    "Made with TaxBachat on {day}.": "TaxBachat سٟتۍ {day} بنوومُت۔",
+    "Made with TaxBachat on {day}; figures for tax year {year}.": "TaxBachat سٟتۍ {day} بنوومُت؛ عدد ٹیکس ؤری {year} خٲطرٕ۔",
+})
+# ==== end A4 ====
+
+
+# ==== Kashmiri: the offline fallback page, offline/ks/ (the English tools/offline.py page with this table applied) ====
+E.update({
+    "Working offline": "آف لائن ورتاو",
+    "You are offline, or this page has not been opened here before": "توٚہۍ چھِو آف لائن، یا یہِ صفحہٕ چھُنہٕ یتیٚن برونٛہہ کھولنہٕ آمُت",
+    "TaxBachat keeps the pages you have already opened on this device, so they still open when the network is gone. This one has not been opened here yet, so there is no copy to show. Connect and open it once, and it will be there next time.":
+        "TaxBachat چھُ تُہٕنٛدۍ برونٛہہ کھولمٕتۍ صفحہٕ یَتھی ڈیوائسس پؠٹھ تھاوان، امہِ کِنۍ چھِ تِم نیٹ ورک نہٕ آسنہٕ وِزِ تہِ کھلان۔ یہِ صفحہٕ چھُنہٕ یتیٚن وُنہِ کھولنہٕ آمُت، امہِ کِنۍ چھےٚ نہٕ ہاونہٕ خٲطرٕ کانٛہہ کاپی۔ نیٹ ورکس سٟتۍ جُڑِتھ کھولِو یہِ اَکہِ لٹہِ، بیٚیِہ لٹہِ آسہِ یہِ یتیٚن۔",
+    "Go to the home page": "ہوم پیجس پؠٹھ گٔژِو",
+    "How offline use works": "آف لائن ورتاو کِتھٕ پٲٹھۍ چھُ چلان",
+    "The first time you open a page, your browser keeps a copy of it, and of the scripts and styles it needs, on this device only.":
+        "ییٚلہِ توٚہۍ گۄڈنِچ لٹہِ کانٛہہ صفحہٕ کھولِو، تُہُنٛد براؤزر چھُ امیُک، تہٕ امہِ خٲطرٕ ضروری سکرپٹن تہٕ سٹائلن ہٕنٛز، اَکھ کاپی صرف یَتھی ڈیوائسس پؠٹھ تھاوان۔",
+    "With a network, you always get the latest page. Without one, you get the saved copy, and the page says “Available offline”.":
+        "نیٹ ورک آسہِ تیٚلہِ مِلان توٚہۍ ہمیشہ تازٕ صفحہٕ۔ نہٕ آسہِ تیٚلہِ مِلان محفوظ کاپی، تہٕ صفحس پؠٹھ چھُ “آف لائن دستیاب” لیکھِتھ۔",
+    "The calculators work the same offline: they run in your browser, and what you type is never sent anywhere.":
+        "کیلکولیٹر چھِ آف لائن تہِ تِتھے چلان: یِم چلان تُہٕنٛدِس براؤزرس منٛز، تہٕ یُس توٚہۍ لیٚکھِو سُہ چھُنہٕ کُنہِ تہِ سوزنہٕ یِوان۔",
+    "The PDF reader and the photo reader (OCR) are large. They are saved only after you have used them once.":
+        "PDF ریڈر تہٕ فوٹو ریڈر (OCR) چھِ بٔڈۍ۔ یِم چھِ صرف اَکہِ لٹہِ ورتاونہٕ پتہٕ محفوظ گژھان۔",
+    "Figures and dates on a saved page are as they were when you last opened it. Check the home page when you are back online.":
+        "محفوظ صفحس پؠٹھ عدد تہٕ تٲریخہٕ چھِ تِتھۍ یِتھۍ آخری لٹہِ کھولنہٕ وِزِ ٲسۍ۔ دوبارٕ آن لائن یِتھ ؤچھِو ہوم پیج۔",
+    "Install it like an app": "یہِ ایپ ہِشہِ پٲٹھۍ اِنسٹال کٔرِو",
+    "On a phone or computer where your browser allows it, an “Install app” button appears at the bottom of the page. It adds a TaxBachat icon to your home screen or desktop. It is the same site, opened in its own window, and it is not an official app of any government body.":
+        "یَتھ فونس یا کمپیوٹرس پؠٹھ تُہُنٛد براؤزر اجازت دِیہِ، تتہِ چھُ صفحس بۄنہِ “ایپ اِنسٹال کٔرِو” بٹن یِوان۔ یہِ چھُ تُہٕنٛدِس ہوم سکرینس یا ڈیسک ٹاپس پؠٹھ TaxBachat آئیکن ژٕھنان۔ یہِ چھےٚ سۄے سایٹ، پنٕنِس الگ وِنڈوس منٛز کھلان، تہٕ یہِ چھےٚ نہٕ کُنہِ سرکٲری اِدارٕچ سرکٲری ایپ۔",
+    "Remove the saved copy": "محفوظ کاپی ہٹٲوِو",
+    "Clear this site’s data in your browser.": "پنٕنِس براؤزرس منٛز یَتھ سایٹِ ہُنٛد ڈیٹا صاف کٔرِو۔",
+    "explains what is kept and how to clear it. Information, not advice.": "چھُ وَنان کیاہ تھاونہٕ یِوان چھُ تہٕ امہِ کِتھٕ پٲٹھۍ صاف کرُن۔ یہِ چھےٚ معلومات، مشورٕ نہٕ۔",
+    "Works offline and installable | TaxBachat": "آف لائن تہِ چلان، اِنسٹال ہیٚکہِ گٔژِتھ | TaxBachat",
+    "Works offline and installable": "آف لائن تہِ چلان، اِنسٹال ہیٚکہِ گٔژِتھ",
+    "TaxBachat keeps the pages you open on your own device, so they open without a network. How it works, and how to install it or clear it.":
+        "TaxBachat چھُ تُہٕنٛدۍ کھولمٕتۍ صفحہٕ تُہٕنٛدِس پنٕنِس ڈیوائسس پؠٹھ تھاوان، امہِ کِنۍ چھِ تِم نیٹ ورکہٕ بغٲر کھلان۔ یہِ کِتھٕ پٲٹھۍ چھُ کٲم کران، تہٕ امہِ کِتھٕ پٲٹھۍ اِنسٹال یا صاف کرُن۔",
+})
+# ==== end offline ====

@@ -43,6 +43,9 @@ SOURCES = ["config.py", "tools/schemes_save.py", "tools/schemes_retire.py", "too
            "static/site.js", "tools/pomis.py", "static/t/pomis.js"]
 # The translated pages' words (tools/i18n/<lang>/, with calc/<slug>.py for each calculator).
 SOURCES += sorted(os.path.relpath(f, SRC) for f in glob.glob(os.path.join(SRC, "tools", "i18n", "**", "*.py"), recursive=True))
+# Calculators whose month ranges are not rate quarters (LTA journeys: "January to March 2026" is calendar months).
+NOT_RATES = ["salary-allowances-tax-free-calculator"]
+SOURCES = [f for f in SOURCES if not any(f.endswith("/calc/" + s.replace("-", "_") + ".py") for s in NOT_RATES)]
 STALE_SLUGS = ["small-savings-rates", "rbi-floating-rate-bonds-calculator", "ppf-calculator"]
 
 EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November",
@@ -202,7 +205,7 @@ def main():
             if nexts and rel != "ppf-calculator":
                 bad.append(f"{rel}/: names the next quarter ({label(nxt)}), only the PPF 'due by' note may")
             scan(rel + "/", text, rel == "ppf-calculator")
-        elif other:
+        elif other and rel.split("/")[-1] not in NOT_RATES:
             n_other += 1
             scan(rel + "/", text, False)
     for slug in RATE_PAGES:

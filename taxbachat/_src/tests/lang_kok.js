@@ -156,7 +156,7 @@ function serve() {
         res[k] = await p.evaluate(async () => {
           const o = document.querySelector(".calc .out, #tout, .out");
           const nodes = [], w = document.createTreeWalker(o, NodeFilter.SHOW_TEXT);
-          for (let t; (t = w.nextNode());) if (!t.parentElement.closest("script,style,noscript")) nodes.push(t.nodeValue.trim());
+          for (let t; (t = w.nextNode());) if (!t.parentElement.closest("script,style,noscript,[lang^=en]")) nodes.push(t.nodeValue.trim());
           const c = o.cloneNode(true);
           [...c.children].filter((x) => x.matches("p.small:not([id])")).forEach((x) => x.remove());
           document.body.appendChild(c);

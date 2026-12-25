@@ -20,4 +20,14 @@
     for (k in g) if (g[k].indexOf(state) >= 0) return k;
     return "normal";
   };
+  // The GST registration limit (CGST Act section 22) for a kind of supply ("goods", "services" or "both") in a state:
+  // { limit (rupees), grp }. Shared by the registration checker (gstb-reg.js) and the business limits meter
+  // (biz-limits.js); the page's data must carry the state groups (tools/gst_basics.py GROUPS).
+  G.LIM = { // lakh rupees: goods only, services only (or both goods and services)
+    normal: [40, 20], g20s10: [20, 20], ne4: [20, 10], p20: [20, 20]
+  };
+  G.regLimit = function (biz, state) {
+    var grp = G.group(state), lim = G.LIM[grp] || G.LIM.normal;
+    return { limit: (biz === "goods" ? lim[0] : lim[1]) * 1e5, grp: grp };
+  };
 })();

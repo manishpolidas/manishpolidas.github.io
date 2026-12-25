@@ -2,9 +2,6 @@
    where registration is compulsory whatever the turnover (CGST Act section 24). */
 (function () {
   var T = TB.T, G = TB.gstb;
-  var LIM = { // lakh rupees: goods only, services only (or both goods and services)
-    normal: [40, 20], g20s10: [20, 20], ne4: [20, 10], p20: [20, 20]
-  };
   var OTH = {
     agent: "You supply goods or services on behalf of another registered person, as an agent",
     isd: "You are an input service distributor (you pass on credit to branches)",
@@ -15,8 +12,7 @@
   TB.tool({
     calc: function (v) {
       var biz = v.biz === "goods" || v.biz === "services" ? v.biz : "both";
-      var grp = G.group(v.state), lim = LIM[grp] || LIM.normal;
-      var limit = (biz === "goods" ? lim[0] : lim[1]) * 1e5;
+      var RL = G.regLimit(biz, v.state), grp = RL.grp, limit = RL.limit;   // the limit table is in gstb-lib.js
       var turn = +v.turn || 0;
       var must = [], check = [];
       if (v.casual) must.push("You are a casual taxable person (you supply at a temporary stall or fair): registration is compulsory from the first day, with no turnover limit (section 24).");

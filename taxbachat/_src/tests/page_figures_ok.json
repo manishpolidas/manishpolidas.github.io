@@ -768,5 +768,19 @@
   "figure": "₹5,000",
   "count": 1,
   "reason": "the ITR-1 limit on farm income (₹5,000), in a clause that also names long-term gains"
+ },
+ {
+  "page": "salary-tds-other-credits-form-122/",
+  "topic": "home-loan interest",
+  "figure": "₹1 lakh",
+  "count": 1,
+  "reason": "worked example: the user's own ₹1 lakh of interest income (other income for Form 122), not a home-loan limit"
+ },
+ {
+  "page": "whose-income-is-it-clubbing-checker/",
+  "topic": "gifts",
+  "figure": "₹10 lakh",
+  "count": 1,
+  "reason": "worked example: the amount gifted to a spouse, not the ₹50,000 gift limit"
  }
 ]

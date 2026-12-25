@@ -34,29 +34,24 @@
       if (!any && !listed && pres !== "less") return { empty: true, emptySub: isNew ?
         "Enter the income and turnover you expect for 2026-27." : "Enter your income and turnover or gross receipts for 2025-26, 2024-25 and 2023-24." };
 
-      var hitI = yrs.filter(function (x) { return x.inc > iLim; }), hitT = yrs.filter(function (x) { return x.turn > tLim; });
-      var over = hitI.length || hitT.length ? 1 : 0;                     // section 62(2)(a) or (b)
-      var bigR = yrs.some(function (x) { return x.turn > SMALL; }) ? 1 : 0; // rule 46(3)
-      var lower = pres === "less";
+      // The test itself (section 62(1), (2) and (4); rule 46(2) and (3)) is TB.booksRule in books-rule.js, shared with the
+      // business limits meter.
+      var R = TB.booksRule({ kind: K, who: who, pres: pres, yrs: yrs, lim: LIM, small: SMALL });
+      var hitI = R.hitI, hitT = R.hitT, over = R.over, bigR = R.bigR, lower = R.lower;
 
-      var level, reason;
+      var level = R.level, reason;
       var first = hitI.length ? "income of " + T.money(hitI[0].inc) + " in " + hitI[0].y + " is over " + T.money(iLim) :
         hitT.length ? "turnover or gross receipts of " + T.lakh(hitT[0].turn) + " in " + hitT[0].y + " are over " + T.lakh(tLim) : "";
       var limTxt = T.money(iLim) + " of income or " + T.lakh(tLim) + " of turnover" + (who === "ind" ? " (the figures for an individual or HUF, section 62(2)(d))" : " (section 62(2)(a))");
       if (listed) {
-        level = pres === "at" ? 1 : 2;
         reason = "You carry on " + NAMES[K] + ", and section 62(1)(a) asks every such person to keep books, whatever they earn.";
       } else if (lower) {
-        level = 2;
         reason = "You declare less than the presumptive profit, so section 62(2)(c) asks for books whatever your turnover.";
       } else if (over) {
-        level = pres === "at" ? 1 : 2;
         reason = "Your " + first + ", above the limit of " + limTxt + ".";
       } else if (K === "film" && bigR) {
-        level = 2;
         reason = "Rule 46(2) lists your work, and your gross receipts were over " + T.money(SMALL) + " in at least one year.";
       } else {
-        level = 0;
         reason = "Your income and turnover stayed within " + limTxt + (isNew ? " for this year." : " in each of the three years.");
       }
       if (lower && listed) reason += " Declaring less than the presumptive profit also needs books under section 62(2)(c).";

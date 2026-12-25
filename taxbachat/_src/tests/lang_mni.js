@@ -138,7 +138,7 @@ const englishLines = (s) => s.split(/\n/).map((t) => t.replace(/https?:\/\/\S+/g
         res[k] = await p.evaluate(() => {
           const o = document.querySelector(".calc .out, #tout, .out");
           const english = [], w = document.createTreeWalker(o, NodeFilter.SHOW_TEXT);
-          for (let t; (t = w.nextNode());) if (!t.parentElement.closest("script,style,noscript")) english.push(t.nodeValue.trim());
+          for (let t; (t = w.nextNode());) if (!t.parentElement.closest("script,style,noscript,[lang^=en]")) english.push(t.nodeValue.trim());
           const c = o.cloneNode(true);
           [...c.children].filter((x) => x.matches("p.small:not([id])")).forEach((x) => x.remove());
           document.body.appendChild(c);

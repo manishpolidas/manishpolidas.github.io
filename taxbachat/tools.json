@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 213,
+ "count": 214,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -3148,6 +3148,34 @@
     "salary": "1800000"
    },
    "empty": "Enter the amount you kept and the date to see the tax."
+  },
+  {
+   "slug": "business-limits-meter",
+   "name": "Business limits meter",
+   "group": "business",
+   "blurb": "Which limits has your business crossed this year? Room left before the presumptive scheme, tax audit, books of account and GST registration limits.",
+   "url": "https://manishpolidas.github.io/taxbachat/business-limits-meter/",
+   "keywords": [
+    "business limits",
+    "turnover limit",
+    "tax audit limit",
+    "44ab",
+    "44ad limit",
+    "presumptive limit",
+    "books of account limit",
+    "gst registration limit",
+    "section 58",
+    "section 62",
+    "section 63"
+   ],
+   "example": {
+    "kind": "goods",
+    "state": "MH",
+    "sofar": "6500000",
+    "rest": "4500000",
+    "cashp": "10"
+   },
+   "empty": "Enter your numbers to see the result."
   },
   {
    "slug": "capital-gains-exemption-calculator",

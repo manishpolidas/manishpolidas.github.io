@@ -1774,6 +1774,18 @@ Q("lta-block", "salary", "How many tax-free LTA journeys do I have left, and can
   kw="lta block carry over carry forward journeys left four calendar years 2026 2029 rule 278", s=["itd"])
 # ---- END round-63 lta-block-tracker
 
+# ---- BEGIN round-63 presumptive-exit (the five-year bar on leaving the 6% or 8% scheme, section 58(7) and (8))
+Q("presumptive-exit", "biz", "If I declare less than 6% or 8% this year, am I barred from presumptive tax for five years?",
+  "Yes, if you declared the presumptive profit in any of the five tax years before. Section 58(7) (old 44AD(4)) then bars you "
+  "from the scheme for the five tax years after the year you declared less: declare less in 2026-27 and the bar runs to 2031-32. "
+  "If your total income is above the basic exemption you also keep books and get a tax audit (section 58(8), old 44AD(5)). "
+  "Whether years under the old 44AD (now section 58) count towards the five is read two ways until CBDT clarifies; plan as if they do.",
+  br=["presumptive-tax-for-small-business"], tl=["presumptive-exit-five-year-check", "tax-audit-checker"],
+  alt=["44ad(4)", "44ad 5 year rule", "opt out of presumptive taxation", "declare profit below 8 percent", "presumptive tax lock in",
+       "section 58(7)", "can i leave 44ad", "44ad chhodne par 5 saal", "profit less than 6 percent audit"],
+  kw="presumptive 44ad opt out exit five years lock-in bar 58(7) 58(8) lower profit 6% 8% books audit", s=["itd"])
+# ---- END round-63 presumptive-exit
+
 
 def _curly(x):
     if isinstance(x, str):

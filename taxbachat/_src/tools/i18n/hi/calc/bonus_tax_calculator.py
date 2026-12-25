@@ -129,7 +129,7 @@ P = [
      " आपकी कर योग्य आय $1 से $2 हो जाती है, सब एक ही स्लैब में, इसलिए पूरे बोनस पर एक ही दर से कर लगता है: सेस समेत $3। "),
     (r"^ ?Your taxable income goes from " + LK + r" to " + LK + r", all inside one tax slab, so the whole bonus is taxed at the same rate\. ?$",
      " आपकी कर योग्य आय $1 से $2 हो जाती है, सब एक ही स्लैब में, इसलिए पूरे बोनस पर एक ही दर से कर लगता है। "),
-    (r"^(.+?); (the .+)$", "$1; $2"),
+    (r"^(the [^<>]+?); (the [^<>]+)$", "$1; $2"),
     (r"^the " + RATE + r" slab, which starts at " + LK + r"$", "$1 का स्लैब, जो $2 से शुरू होता है"),
     (r"^the " + LK + r" rebate line: tax is nil up to it, and the rebate fades out over the next stretch$",
      "$1 की छूट (rebate) रेखा: उस तक कर शून्य है, और उसके बाद के हिस्से में छूट धीरे-धीरे ख़त्म होती है"),

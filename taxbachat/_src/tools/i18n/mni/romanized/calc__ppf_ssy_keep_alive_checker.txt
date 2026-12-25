@@ -1,0 +1,88 @@
+1|  Numit khara mamangda pibiyu: 31 maarchki matungda touba dipojit matung inna lakkadaba teks chahida louri.
+2| PPF amasung Sukanyaa akaaunt chatlibana thambiyu
+3| PPF amasung Sukanyaa Samriddhi: 31 maarchki mamangda khwaaidagi hanthaba dipojit, miteilonda | {C.SITE_NAME}
+4| PPF nattraga Sukanyaa Samriddhi akaaunt lepkhidanaba 31 maarch phaoba khwaaidagi hanthabadi kayaa dipojit tougadage, amasung lepkhraba akaaunt amuk hanna chatpinaba kayaa mamal yaamgani.
+5| 31 maarch phaoba PPF amasung Sukanyaada khwaaidagi hanthaba dipojit, amasung lepkhraba akaaunt amuk hanna chatpagi kharcha.
+6| 31 maarchki mamangda nahaakki PPF amasung Sukanyaa Samriddhi akaaunt chatlibana thambiyu
+7| PPF akaauntta teks chahi khudingmakta khwaaidagi hanthabadi {_inr(_KP['min'])} amasung Sukanyaa Samriddhi akaauntta khwaaidagi hanthabadi {_inr(_KS['min'])} dipojit tougadabani, natraga akaaunt lepli. Nahaakki akaauntsing khanbiyu aduga thadokkhraba chahising haapchinbiyu: chahi asigi khwaaidagi hanthaba dipojit, akaaunt amuk hanna chatpagi kharcha, amasung 31 maarchki kyaalendar ningsinghanba utlakkani.
+8| =
+9| =
+10| Khwaaidagi hanthabadagi hanthana dipojit toukhiba teks chahi apumba (eprildagi maarch phaoba) louri. Masingsing skimsinggi thokkhraba niyamsingdagini; chumba sel adu nahaakki post ophis nattraga byaankna aplai touba matamda hisaab touri. 31 maarch phaobagi numitsing Indiyaagi ngasigi tarikdagi hisaab touri. 
+11| =
+12| Lamai asigi niyamsing
+13| Khwaaidagi hanthaba dipojit, teks chahi khudingmakta: PPF {_inr(_KP['min'])}, Sukanyaa Samriddhi {_inr(_KS['min'])}. Teks chahi amada khwaaidagi henba: PPF {_inr(_KP['max'])}, Sukanyaa {_inr(_KS['max'])}.
+14| Khwaaidagi hanthaba adu thadoklabadi PPF akaaunt “lepkhre” («discontinued») oi: amuk hanna chatpa phaoba lon nattraga saruk khara louthokpa yaade. Sukanyaa akaaunt “dipholt” («under default») oi.
+15| Metyur oidringeida PPF amuk hanna chatpiyu: thadokkhraba chahi khudingmakki {_inr(_KP['min'])}, amasung {_inr(_KP['fee'])}~gi phi.
+16| Akaaunt hangdokkhibadagi chahi {_KS['payYears']}~gi manungda Sukanyaa regular toubiyu: thadokkhraba chahi khudingmakki {_inr(_KS['min'])} amasung thadokkhraba chahi khudingmakki 
+17| {_inr(_KS['penalty'])} penalti.
+18| Masi thadoklabasu dipojit toukhraba selda intarest phangdunani. Adubu PPF metyur oiduna lepkhidriphaoba nahaakna atoppa PPF akaaunt hangdokpa yaade, aduga Sukanyaa 
+19| chahi {_KS['payYears']}~gi matungda regular touba yaade.
+20| PPF~gi ₹50~gi phi amuk ama nattraga chahi khudingmak?
+21| PPF Skim, 2019~na haibadi lepkhraba akaaunt metyuriti matamgi manungda rupiya yaangkheigi phi amasung dipholt oikhiba chahi khudingmakki rupiya chamanga~gi khwaaidagi hanthaba dipojitki lemliba~ga loina amuk hanna chatpa yaai.
+22| Thadokkhraba chahi khudingmakki {_inr(_KP['min'])} adu mayek sengi. {_inr(_KP['fee'])}~gi phi adu amuk ama nattraga chahi khudingmakni haiba wahei~dagi mayek sengde, maram aduna lamai asina thadokkhraba dipojit utli 
+23| adubu PPF~gi apunba utte: phi adu nahaakki post ophis nattraga byaankta hangbiyu.
+24| Sukanyaa Samriddhigi wahei mayek sengi: dipholt oikhiba chahi khudingmakki rupiya yaangkheigi penalti, maram aduna magi apunba utli.
+25| Akaaunt leiba post ophis nattraga byaankta mamaga loina ikhiba aplikesan~ga loina sel pibiyu. Pidringeida makhoiga sel adu yengsinbiyu.
+26| Amuk hanna chatpinaba kari amata leite. 
+27| Eigi PPF akaaunt lei
+28| PPF: dipojit leitaba teks chahising
+29| Sukanyaa Samriddhi
+30| Eigi Sukanyaa Samriddhi akaaunt lei
+31| Sukanyaa: dipojit leitaba teks chahising
+32| Akaaunt hangdokkhibadagi mapung phaoba chahising
+33| Paasbukta yengbiyu. Chahi ama thadokkhrabadi mathou taai
+34| 31 maarch phaoba kari pigadage
+35| PPF kyaalkuletar
+36| Sukanyaa Samriddhi kyaalkuletar
+37| Akaaunt khudingmak karamba matamda metyur oigani yengbiyu
+38| Hourakpinaba PPF nattraga Sukanyaa Samriddhi khanbiyu.
+39| Sukanyaa: thadokkhraba chahising akaaunt hangdokkhibadagi mapung phaoba chahisingdagi henba yaade.
+40| PPF: amuk hanna chatpagi phi
+41| PPF: amuk hanna chatpagi apunba
+42| Nahaakki post ophis nattraga byaankta hangbiyu
+43| Sukanyaa: regular tounaba
+44| Sukanyaa: dipojit
+45| Sukanyaa: thadokkhraba chahising
+46| Houjik regular touba yaade
+47| PPF~gi thadokkhraba dipojit
+48| Sukanyaagi thadokkhraba dipojit
+49| Sukanyaa penalti
+50| Regular tounaba
+51| Thadokkhraba dipojit + penalti
+52| Chumba sel adu nahaakki post ophis nattraga byaankna aplai touba matamda hisaab touri; pidringeida makhoida hangbiyu.
+53| 31 maarchki ningsinghanba eigi kyaalendarda haapchinbiyu
+54| Amuk hanna chatpinaba kari amata leite.
+55| $1~dagi hanthana dipojit toukhiba mamangki chahising (eprildagi maarch phaoba). Leitabadi 0. Chahi asi louganu
+56| $1~dagi hanthana dipojit toukhiba mamangki chahising. Leitabadi 0
+57| $1 phaoba: $2; $3.
+58| $1 phaoba: $2; $3
+59| $1 phaoba: $2.
+60| $1 phaoba: $2
+61| PPF: khwaaidagi hanthabadi $1$2$3
+62| PPF: chahi asigi $1$2$3, amasung akaaunt amuk hanna chatpinaba $4~gi thadokkhraba dipojit amasung phi
+63| Sukanyaa: khwaaidagi hanthabadi $1$2$3
+64| Sukanyaa: $1$2$3, masina thadokkhraba $4 regular touri
+65| Sukanyaa: thadokkhraba $1 $2houjik regular touba yaade$3
+66| Sukanyaa: $1pigadaba leite$2, dipojit touba matam loire
+67| $1Tarik asi numit $2 leire.
+68| $1Tarik asi hayeng oire.
+69| $1Tarik asi ngasini.
+70| PPF: $1~gi khwaaidagi hanthaba dipojit
+71| Sukanyaa: $1~gi khwaaidagi hanthaba dipojit
+72| PPF: thadokkhraba dipojit, $1 × $2
+73| Sukanyaa: thadokkhraba dipojit, $1 × $2
+74| Sukanyaa: penalti, $1 × $2
+75| Sukanyaa: $1 phaobagi apunba
+76| $1 phaobagi apunba
+77| Regular tounaba + $2~gidamak $1
+78| $1, amuk ama nattraga thadokkhraba chahi khudingmakkidamak: nahaakki post ophis nattraga byaankta hangbiyu
+79| Leite: akaaunt hangdokkhibadagi chahi $1~gi matungda dipojit leple
+80| PPF: skimna haibadi akaaunt amuk hanna chatpinaba “rupiya yaangkheigi phi amasung dipholt oikhiba chahi khudingmakki rupiya chamanga~gi khwaaidagi hanthaba dipojitki lemliba” mathou taai. 
+81| $1 adu amuk ama nattraga chahi khudingmakni haiba mayek sengna haide, maram aduna masida PPF~gi apunba utte. Nahaakki post ophis nattraga byaankta hangbiyu, aduga akaaunt metyur oidringeida amuk hanna chatpiyu.
+82| Sukanyaada akaaunt hangdokkhibadagi chahi $1 phaoba dipojit louri; thadokkhraba chahi adu chahi $2~gi manungda khak regular touba yaai.
+83| Dipholt oiraba Sukanyaa akaaunt hangdokkhibadagi chahi $1~gi manungda regular toudrabadi matungda regular touba yaade. Dipholt mamangki dipojit yaona sel pumnamakta akaaunt lepphaoba skimgi retta intarest phangdunani.
+84| Teks chahi khudingmakki apunba dipojit, thadokkhraba chahisinggi dipojit yaona, skim khudingmakta $1~gi manungda leiri.
+85| PPF: thadokkhraba teks chahising 0~dagi $1 phaobagi mapung masing oina haapchinbiyu.
+86| Sukanyaa: thadokkhraba teks chahising 0~dagi $1 phaobagi mapung masing oina haapchinbiyu.
+87| Sukanyaa: akaaunt hangdokkhibadagi mapung phaoba chahising haapchinbiyu, 0~dagi $1 phaoba.
+88| Sukanyaa: akaaunt hangdokkhibadagi mapung phaoba chahising haapchinbiyu. Thadokkhraba chahi adu akaaunt hangdokkhibadagi chahi $1~gi manungda khak chumhanba yaai.

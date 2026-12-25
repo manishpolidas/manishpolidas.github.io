@@ -1,0 +1,96 @@
+# Manipuri (mni, Meetei Mayek): what a native speaker must check
+
+STATUS is `"draft"`. Every Manipuri text in this package was written by a machine (an AI model), not by a Manipuri
+speaker, and nobody who reads Manipuri has checked it yet. It was drafted in a romanized spelling and converted to
+Meetei Mayek by a simple rule-based converter (`romanized/mayek.py`), so expect both wording and spelling problems.
+Please read every page before STATUS becomes `"reviewed"`.
+
+Pages: the 20 calculators of `SLUGS` at `/mni/<slug>/`, and the offline page `offline/mni/`. The rest of the site stays
+in English. The English page prevails if the two differ (each page says so).
+
+## How the files are made (read this before editing)
+
+- `romanized/*.txt` hold the Manipuri in a romanized spelling, one numbered line per Hindi string of the matching
+  `tools/i18n/hi/` file (`ui.txt` for `hi/ui.py`, `calc__<slug>.txt` for `hi/calc/<slug>.py` ...); `romanized/extra__*.py`
+  are blocks with no Hindi twin (Copy result / WhatsApp text, the offline page); `R("...")` there is romanized text.
+- `python3 tools/i18n/mni/romanized/gen.py` rewrites the `.py` files of this package from those. A reviewer can either
+  fix the romanized line and run it, or edit the Meetei Mayek in the `.py` file directly (then the romanized line is out
+  of date; say so in the commit).
+- Romanization (`romanized/mayek.py`): a (inherent), aa ꯥ, i ꯤ, u ꯨ, e ꯦ, o ꯣ, ei ꯩ, ou ꯧ; ai → ꯥꯏ, ao → ꯥꯎ; a
+  consonant with no vowel after it closes the syllable with its lonsum letter (k ꯛ, l ꯜ, m ꯝ, p ꯞ, n ꯟ, t ꯠ, ng ꯡ),
+  others are written bare; two consonants before a vowel (pr, kr, ky, pl ...) are joined with apun iyek ꯭; "." after
+  Meetei Mayek becomes ꯫ (cheikhei). Capitalised English words such as Form, Act stay in Latin, as do all-caps codes.
+
+## Check first
+
+1. **Spelling in Meetei Mayek.** The converter does not know Manipuri orthography: vowel length (ꯑ / ꯑꯥ), final -a of
+   suffixes (-ga ꯒ vs ꯒꯥ, -da ꯗ), where lonsum letters and apun iyek belong, and loanwords (ꯁꯦꯂꯥꯔꯤ salary, ꯀ꯭ꯌꯥꯜꯀꯨꯂꯦꯇꯔ
+   calculator, ꯏꯟꯇꯔꯦꯁꯠ interest, ꯑꯦꯝꯄ꯭ꯂꯣꯏꯌꯔ employer, ꯕ꯭ꯔꯥꯎꯁꯔ browser). Fix them to standard Meetei Mayek.
+2. **Grammar and plain wording.** Sentences were built word by word (SOV, case markers -gi/-da/-dagi/-na, -biyu for
+   polite requests). Rewrite anything stiff into the way people actually write Manipuri; keep it everyday, not literary.
+3. **Tax terms.** Loanwords were chosen over coined Manipuri words wherever Manipuri speakers normally say the English
+   word. Check each choice in the glossary below, and whether a Manipuri word is more usual.
+4. **Numbers.** Latin digits with Indian grouping, never Meetei Mayek digits (꯰-꯹). Where the English writes a number
+   as a word (five years, six months, fifty rupees) the Manipuri uses a word too (ꯃꯉ, ꯇꯔꯨꯛ, ꯌꯥꯡꯈꯩ, ꯆꯃꯉ), so that the
+   figures on the page match the English page. Keep it that way.
+5. **Figures and placeholders.** `$1`, `$2` .. are amounts, dates and names filled in by the page; `{date}`, `{day}`,
+   `{year}`, `{Y}` are filled at build. Keep every one, in an order that reads naturally. Case markers are attached
+   straight after them (`$1ꯒꯤ`, `2027ꯗ`); check that this reads well.
+6. **Legal names stay as in English:** section numbers (80C, 80CCD(1B), 234C), form names (ITR-2, Form 16, Form 141),
+   Act names («Income-tax Act, 2025» is kept in Latin inside sentences; on the tax-year page the label is written
+   ꯏꯟꯀꯝ-ꯇꯦꯛꯁ ꯑꯛꯠ, 1961 so the result has no English line).
+7. **Information, not advice.** Each page says ꯃꯁꯤ ꯄꯥꯎꯖꯦꯜ ꯈꯛ ꯑꯣꯏꯔꯦ, ꯄꯥꯎꯇꯥꯛ ꯅꯠꯇꯦ (this is information only, not advice)
+   and to check with a chartered accountant. Check that the tone is right.
+8. **Month and state names** (words.py) are transliterations; check them (ꯖꯅꯋꯥꯔꯤ ... ꯗꯤꯁꯦꯝꯕꯔ, Manipur ꯃꯅꯤꯄꯨꯔ).
+9. **Fonts.** System fonts only (`--fMtei` in static/i18n.css: Noto Sans Meetei Mayek, Nirmala UI, Segoe UI Historic).
+   Check the pages on an Android phone, an iPhone and Windows: iOS may not have a Meetei Mayek font, in which case the
+   reader sees boxes. The test machine had no font named Meetei Mayek installed, but the browser drew the glyphs.
+
+## Terms chosen (glossary)
+
+| English | Meetei Mayek | romanized |
+|---|---|---|
+| tax | ꯇꯦꯛꯁ | teks |
+| salary | ꯁꯦꯂꯥꯔꯤ | selaari |
+| income | ꯏꯟꯀꯝ | inkam |
+| regime | ꯔꯦꯖꯤꯝ | rejim |
+| new / old | ꯑꯅꯧꯕ / ꯑꯔꯤꯕ | anouba / ariba |
+| deduction | ꯗꯤꯗꯦꯛꯁꯟ | dideksan |
+| exemption | ꯑꯦꯛꯁꯦꯝꯁꯟ | eksemsan |
+| tax-free | ꯇꯦꯛꯁ ꯂꯩꯇꯕ | teks leitaba |
+| rebate | ꯔꯤꯕꯦꯠ | ribet |
+| interest | ꯏꯟꯇꯔꯦꯁꯠ | intarest |
+| rent | ꯚꯥꯔꯥ | bhaaraa |
+| home loan | ꯌꯨꯝ ꯂꯣꯟ | yum lon |
+| employer | ꯑꯦꯝꯄ꯭ꯂꯣꯏꯌꯔ | emploiyar |
+| limit | ꯉꯝꯈꯩ | ngamkhei |
+| year / month | ꯆꯍꯤ / ꯊꯥ | chahi / thaa |
+| result | ꯃꯍꯩ | mahei |
+| information, not advice | ꯄꯥꯎꯖꯦꯜ ꯈꯛ ꯑꯣꯏꯔꯦ, ꯄꯥꯎꯇꯛ ꯅꯠꯇꯦ | paojel khak oire, paotak natte |
+| enter (a figure) | ꯍꯥꯞꯆꯤꯟꯕꯤꯌꯨ | haapchinbiyu |
+| choose | ꯈꯟꯕꯤꯌꯨ | khanbiyu |
+| calculator | ꯀ꯭ꯌꯥꯜꯀꯨꯂꯦꯇꯔ | kyaalkuletar |
+| page | ꯂꯃꯥꯏ | lamai |
+| gain / loss | ꯒꯦꯟ / ꯃꯡꯕ | gen / mangba |
+| profit | ꯄ꯭ꯔꯐꯤꯠ | praphit |
+| pay (verb) | ꯄꯤꯕ | piba |
+| refund | ꯔꯤꯐꯟꯗ | riphand |
+| advance tax | ꯑꯦꯗꯚꯥꯟꯁ ꯇꯦꯛꯁ | edbhaans teks |
+| return (ITR) | ꯔꯤꯇꯔꯟ | ritarn |
+| due date | ꯑꯀꯣꯟꯕ ꯇꯔꯤꯛ | akonba tarik |
+| about (an amount) | $1 ꯈꯔ | $1 khara |
+| lakh / crore / thousand | ꯂꯥꯈ / ꯀ꯭ꯔꯣꯔ / ꯂꯤꯁꯤꯡ | laakh / kror / lising |
+| Manipuri | ꯃꯤꯇꯩꯂꯣꯟ | miteilon |
+| English | ꯏꯡꯂꯤꯁ | inglish |
+Loanwords kept (written in Meetei Mayek): tax, salary, income, regime, deduction, exemption, rebate, cess, surcharge,
+interest, loan, employer, refund, return, slab, rate, gratuity, pension, dividend, capital gain, short-term/long-term,
+share, fund, property, profit, deposit, account, bank, post office, premium, insurance, scheme, statement, certificate,
+calculator, browser, device, profile, link, print, download. Kept in Latin: codes and section numbers (HRA, TDS, PAN,
+80C ...), Form, WhatsApp, Excel, TaxBachat, and short English phrases given in «» brackets after a Manipuri term
+(gross salary, cost to company, capital gains, books of account ...), as the Hindi pages do.
+
+## Known gaps
+
+- None found by the tests (tests/lang_mni.js, i18n_parity, i18n_fuzz, i18n_coverage): every result line, Copy result
+  and WhatsApp text of the 20 calculators is in Manipuri for the input sets. Rare messages that the tests do not reach
+  may still be English; they are wrapped in `lang="en-IN"`.

@@ -1,0 +1,65 @@
+1| janawari
+2| phebruwari
+3| maarch
+4| epril
+5| me
+6| jun
+7| julaai
+8| agast
+9| septembar
+10| oktobar
+11| nobhembar
+12| disembar
+13| anouba
+14| ariba
+15|  amasung sarchaarj
+16| besik pe
+17| wej siling
+18| thaa
+19| thaa
+20| Matam
+21| Laain
+22| Andaman amasung nikobar aailend
+23| Aandhra pradesh
+24| Arunaachal pradesh
+25| Aasaam
+26| Bihaar
+27| Chandigarh
+28| Chhattisgarh
+29| Daadra amasung nagar habheli amasung daman amasung diu
+30| Dilli
+31| Goaa
+32| Gujaraat
+33| Hariyaanaa
+34| Himaachal pradesh
+35| Jammu amasung kashmir
+36| Jhaarkhand
+37| Karnaatak
+38| Kerala
+39| Laddaakh
+40| Lakshadwip
+41| Madhya pradesh
+42| Maharaashtra
+43| Manipur
+44| Meghaalaya
+45| Mijoram
+46| Naagaaland
+47| Odisaa
+48| Puduchcheri
+49| Panjaab
+50| Raajasthaan
+51| Sikkim
+52| Taamil naadu
+53| Telangaana
+54| Tripura
+55| Uttar pradesh
+56| Uttaraakhand
+57| Westa bengal
+58| Intarest
+59| Atoppa inkam
+60| Bijines nattraga propheshan
+61| Dibhidend
+62| emploiyargi NPS
+63| anouba rejim
+64| ariba rejim
+65| edbhaans amasung selph-esesment teks

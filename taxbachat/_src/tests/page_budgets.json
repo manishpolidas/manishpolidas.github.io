@@ -60,6 +60,10 @@
    "raw": 235520,
    "gz": 52224
   },
+  "assets/i18n/brx.js": {
+   "raw": 268288,
+   "gz": 53248
+  },
   "assets/i18n/doi.js": {
    "raw": 261120,
    "gz": 57344
@@ -79,6 +83,10 @@
   "assets/i18n/kok.js": {
    "raw": 257024,
    "gz": 55296
+  },
+  "assets/i18n/ks.js": {
+   "raw": 264192,
+   "gz": 64512
   },
   "assets/i18n/mai.js": {
    "raw": 230400,
@@ -103,6 +111,10 @@
   "assets/i18n/pa.js": {
    "raw": 238592,
    "gz": 52224
+  },
+  "assets/i18n/sa.js": {
+   "raw": 263168,
+   "gz": 57344
   },
   "assets/i18n/sd.js": {
    "raw": 246784,

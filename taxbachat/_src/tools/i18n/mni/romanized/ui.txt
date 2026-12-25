@@ -1,0 +1,747 @@
+1| Masi paojel khak oire, paotak natte: kari amata toubagi mamangda chaartard akaauntent amaga yengsinbiyu. 
+2| Nahaakki masingsing braausar asida khak leiri.
+3| Mahei yengnaba nahaakki masingsing haapchinbiyu.
+4| Mahei kopi toubiyu
+5| WhatsApp~da sheyar toubiyu
+6| Link kopi toubiyu
+7| Print toubiyu nattraga PDF oina thambiyu
+8| Print toubiyu
+9| Maruoiba saruktaa chatlu
+10| Lon
+11| Excel~gi CSV daunlod toubiyu
+12| Excel (.xlsx) daunlod toubiyu
+13| Sinaariyo ama oina thambiyu
+14| Hisaab touba matou
+15| Pambasinggi list~ta haapchinbiyu
+16| Nahaakki pambasinggi list~ta lei
+17| Amuk hanna hourakpiyu
+18| Eigi propaail~da thambiyu
+19| Nahaakki propaail~da thamle
+20| Pamlabadi khak
+21| Sheyar kaard ama sembiyu
+22| Mahei yengnaba nahaakki masingsing haapchinbiyu.
+23| Masing asisingda karigumba ama ashoibare.
+24| Khangdre: 12,00,000 nattraga «12 lakh» haibagumba masing ama ibiyu
+25| Masigi wahanthok
+26| Pot
+27| Sel
+28| Thaa amada
+29| Chahi amada
+30| Hoy
+31| Natte
+32| Leite
+33| Anouba rejim
+34| Ariba rejim
+35| Anouba
+36| Ariba
+37| Chahi 60~gi makha
+38| 60~dagi 79 phaoba
+39| 80 nattraga henna
+40| Praaivet
+41| Sarkaar
+42| Praaivet nattraga atoppa
+43| Resident
+44| Non-resident
+45| Achouba sahar 8
+46| Achouba sahar 8
+47| Atoppa mapham
+48| Mumbaai, dilli, kolkaataa, chennaai, bengaluru, haaidaraabaad, pune, ahmedaabaad
+49| Mumbaai, dilli, kolkaataa, chennaai, bengaluru, haaidaraabaad, pune nattraga ahmedaabaad
+50| Masaana
+51| Apunba selaari («gross salary»)
+52| Stendard dideksan
+53| Propheshanal teks
+54| Teks leiba inkam
+55| Teks chahi
+56| Teks
+57| Ret
+58| Selaari
+59| Dideksansing
+60| Riphand
+61| Ribet
+62| Houjik phaoba pinaba
+63| Phanggadaba riphand
+64| Masi nahaakki ritarn~da klem toubiyu
+65| Ritarn phaail toubagi mamangda masi selph-esesment teks oina pibiyu
+66| Apunba teks
+67| Apunba inkam
+68| Ngamkhei
+69| Sijinnaba
+70| Lemliba
+71| Thaa
+72| Matam
+73| Bhaaraa
+74| Sahar
+75| Apunba
+76| Sijinnadrabadi mangba teks
+77| Masi nahaakki braausar~da chatli. Nahaakna iba kari amata dibhaais asidagi thokte.
+78| Ariba amasung anouba
+79| Ariba rejim nattraga anouba?
+80| Matungda kari:
+81| Bhaaraagi risit sembiyu
+82| Manaba CTC~dagi khutta henna phangbiyu
+83| Nahaakki HRA eksemsan hisaab toubiyu
+84| Teks hanthahanbagi plaan sembiyu
+85| Nahaakki edbhaans teks hisaab toubiyu
+86| Nahaakna pikhiba edbhaans teks~sing ithambiyu
+87| Janawaridagi maarch phaobagi nahaakki peslip~ta TDS
+88| Matamda pidabagi intarest
+89| Nahaak
+90| Nahaakki chahi
+91| 31 maarch 2027~da
+92| Nahaakki emploiyar
+93| Chahi amagi inkam
+94| Chahi amagi, teks kakthokpagi mamangda. 15l, «15 lakh» nattraga 15,00,000 ibiyu
+95| Besik pe amasung DA
+96| Ahaangba thamlabadi: nahaakki selaarigi tangkhai, lebar kodsinggi hanthaba ngamkhei
+97| Atoppa inkam
+98| Intarest, amasung 30% dideksangi matungdagi bhaaraa
+99| NPS~ta nahaakki emploiyarna haapchinba
+100| Rejim animakta louri, besik pegi saruk ama phaoba
+101| Ariba rejimgi dideksansing
+102| Ariba rejimda khak masising kakthokpa yai. Chahi asida nahaakna tasengna piba nattraga inbhest touba khak haapchinbiyu.
+103| Nahaakki selaarida leiba HRA
+104| Chahi amagidamak
+105| Nahaakna piba bhaaraa
+106| Nahaak leiba mapham
+107| EPF, PPF, ELSS, laaiph insurens, tyusan phi, yum longi prinsipal. Ngamkhei ₹1.5 laakh
+108| Seksan 80C
+109| Nahaak masaagi NPS, 80CCD(1B)
+110| Ngamkhei ₹50,000, 80C~gi mathakta
+111| Helth insurens, 80D: nahaak amasung imung manung
+112| Ngamkhei ₹25,000, nahaak chahi 60 nattraga henna oirabadi ₹50,000
+113| Helth insurens, 80D: nahaakki ima ipa
+114| Ngamkhei ₹25,000, ima ipa amana chahi 60 nattraga henna oirabadi ₹50,000
+115| Ima ipa amana chahi 60 nattraga henna oibra?
+116| Lib trebhal alaawens, LTA
+117| Indiyaa manungda khongchatpagi bhaaraa, nahaakki peslipta leibagumna
+118| Yum longi intarest
+119| Nahaak leiriba yum. Ngamkhei ₹2 laakh
+120| Lairik tambagi longi intarest, 80E
+121| Ngamkhei leite
+122| Kakthokpa yaaba daan, 80G
+123| 50% nattraga 100% niyamgi matungda
+124| Atoppa dideksansing
+125| 80DD, 80DDB, 80U, 80TTA amasung atoppa
+126| ₹2,500 phaoba
+127| Changdamnanaba nahaakki selaari haapchinbiyu.
+128| Anouba rejim
+129| Ariba rejim
+130| ₹4 laakh phaoba
+131| ₹4 laakhdagi ₹8 laakh phaoba
+132| ₹8 laakhdagi ₹12 laakh phaoba
+133| ₹12 laakhdagi ₹16 laakh phaoba
+134| ₹16 laakhdagi ₹20 laakh phaoba
+135| ₹20 laakhdagi ₹24 laakh phaoba
+136| ₹24 laakhdagi henba
+137| ₹2.5 laakh phaoba (chahi 60~da ₹3 laakh, 80~da ₹5 laakh)
+138| ₹5 laakh phaoba
+139| ₹5 laakhdagi ₹10 laakh phaoba
+140| ₹10 laakhdagi henba
+141| Yengbiyu
+142| Pumnamak yengbiyu
+143| Ariba rejim kadaida henna phei hourakpa
+144| Chahi 60~gi makha, selaari khak
+145| Teks, anouba rejim
+146| Dideksansing masidagi henglabadi ariba rejim henna phei
+147| Dideksansing asi stendard dideksangi mapanda leibasing oire. 4% ses yaori.
+148| Karamna khanbage
+149| Selaari leiraga bijines inkam leitabadi, chahi khudingda ritarnda khanba yaai: TDS chumna kakpana chahigi ahouba matamda nahaakki emploiyarda haibiyu, amasung pukning hongnarabadi, akonba tarik phaoba ritarn phaail touba matamda atoppa rejim adu khanbiyu.
+150| Bijines nattraga propheshangi inkam leirabadi, ritarngi akonba tarik phaoba anouba rejim amuk ama thadokpa amasung amuk ama hallakpa yaai, maram aduna cheksinna khanbiyu.
+151| Karigumba nahaakna…
+152| Amuk amada hongba ama khak touraganu. Nahaakna thamdriphaoba mathakki nahaakki masingsing adumak leigani.
+153| 80C mapung phaohallu
+154| NPS ₹50,000 haapchinbiyu
+155| 80D haapchinbiyu
+156| 80C + NPS + 80D mapung phaohallu
+157| Yum longi intarest ₹2 laakh haapchinbiyu
+158| Emploiyargi NPS 14%
+159| Hanjinbiyu
+160| Masi thambiyu
+161| HRA eksemsan
+162| Helth insurens, 80D (nahaak amasung imung manung)
+163| Helth insurens, 80D (ima ipa)
+164| Lib trebhal alaawens
+165| Lairik tambagi lon, 80E
+166| Daan, 80G
+167| Emploiyargi NPS, 80CCD(2)
+168| Nahaak masaagi NPS
+169| Emploiyargi NPS
+170| Rejim animakta teks manaba.
+171| <b>Inkam asida nahaakna kari klem toubasu anouba rejim henna phei.</b> Nahaakki inkam chaana achouba dideksansingnasu ariba rejimbu mamal hanthahanba ngamloi.
+172| <b>Inkam asida dideksan amata leitabasu ariba rejim henna mamal yaamde.</b>
+173| Nahaakna masi chaana haapchinkhre, maram aduna kari amata hongde.
+174| Anouba rejimda masigidamak dideksan leite, maram aduna madu leibagumna leigani.
+175| Nahaak amasung chahi
+176| 1 epril~dagi 31 maarch phaoba. Teks chahi 2026-27~gi ritarn 2027~da phaail touri.
+177| 31 maarch~ta nahaakki chahi
+178| Chahi 60 amasung 80~da ariba rejim hong'i
+179| Teksgidamak nahaak leiba mapham
+180| Chahi amagi apunba selaari
+181| Alaauens amasung dideksansing kakthokpagi mamangdagi. Form 16~na utli (2026-27~dagi Form 130). Pensansu masida louri.
+182| Alaauens, propheshanal teks amasung emploiyargi NPS
+183| Nahaakki HRA~gi teks leitaba saruk, ariba rejimda khak.
+184| Lib trebhal alaawens (LTA)
+185| Indiyaada khongchatpagi teks leitaba bhaaraa, ariba rejimda khak
+186| Atoppa teks leitaba alaawens
+187| Machasinggi lairik tamba, hostel amasung adugumbasing, ariba rejimda khak
+188| Chahi amada ₹2,500 phaoba, ariba rejimda khak
+189| 80CCD(2), houjik seksan 124: rejim animakta yaai. Masi nahaakki apunba selaarigi saruk ama oigadabani.
+190| Chahi amagi besik pe amasung DA
+191| Emploiyargi NPS~gi ngamkhei anouba rejimda masigi 14% amasung ariba rejimda 10% (sarkaar thabak toubasinggidamak 14%). Ahaangba thamlabadi: ngamkhei leite.
+192| Nahaakki yum lon, amasung nahaakna phangba bhaaraa
+193| Nahaak leiriba yumgi yum longi intarest
+194| Ariba rejimda khak, ₹2 laakh phaoba. Anouba rejimda masigidamak kari amata leite.
+195| Bhaaraada pikhiba yumdagi phangba bhaaraa
+196| Masida nahaakna pikhiba myunisipal teks
+197| Bhaaraada pikhiba yumgi yum longi intarest
+198| Rejim animakta mapung kakthokli. Mangba adu ariba rejimda khak atoppa inkamdagi kakthokli, ₹2 laakh phaoba.
+199| Intarest, dibhidend amasung atoppa inkam
+200| Sebhings akaauntki intarest
+201| Ariba rejimda 80TTA~na ₹10,000 phaoba kakthokli, nattraga nahaak chahi 60 nattraga henba resident oirabadi 80TTB~na dipojit intarest yaona ₹50,000 phaoba
+202| FD, RD amasung bondki intarest
+203| Byaank, post ophis amasung kampanisingdagi
+204| Dibhidend
+205| Nahaakki slaab retta teks kakli
+206| Phaemili pensan
+207| Thabak toubiba ama siraklaba matungda imung manungda piba. Masigi saruk ahumgi ama kakthokli, anouba rejimda ₹25,000 phaoba amasung ariba rejimda ₹15,000 phaoba.
+208| Atoppa kari amamatang inkam
+209| Nahaakki slaab retta teks kakli: imung manung nattaba misingdagi ₹50,000~dagi henba khudol, riphandki intarest amasung adugumbasing
+210| Kyaapital gen, kripto amasung maaipaakna phangba sel
+211| Pamlabadi khak. Chahi asigi mangbasing kakthokpagi matungdagi gen haapchinbiyu.
+212| List toukhraba seyar amasung ikwiti phandki sort-tarm gen
+213| Thaa 12 nattraga hanthana thamkhiba: 20%
+214| List toukhraba seyar amasung ikwiti phandki long-tarm gen
+215| Hennaba matam thamkhiba: chahi amada ₹1.25 laakh teks leite, madugi matungda 12.5%
+216| Atoppa long-tarm gen
+217| Proparti, sana, list toudraba seyar: indeksesan yaodana 12.5%
+218| Indeksesan yaoba long-tarm gen
+219| 23 julaai 2024~gi mamangda leikhiba lam nattraga bilding, indeks toukhraba genda 20% hanthabadi (resident khak)
+220| Atoppa sort-tarm gen
+221| Det phand, sana, thaa 24 nattraga hanthana thamkhiba proparti: nahaakki slaab retta teks kakli
+222| Kripto amasung atoppa bharchual dijital eset
+223| Genda 30%, amasung mangbasing set-oph touba yaade
+224| Lotari, gem-so amasung onlaain gemda maaipaakna phangba sel
+225| 30%, teks leitaba sel amata leite
+226| Bijines nattraga propheshan
+227| Bijines nattraga propheshangi praphit
+228| Kharcha kakthokpagi matungda, nattraga nahaakki presampatibh praphit: 44AD~da tarnobhargi 6% nattraga 8%, 44ADA~da phangba selgi tangkhai
+229| Dideksansing
+230| Pamlabadi khak. Akonba ama thadoklaga atoppa pumnamak ariba rejimgidamak khak oire. 80TTA amasung 80TTB nahaakki intarestdagi hisaab touri.
+231| 80C, houjik seksan 123
+232| EPF, PPF, ELSS, laaiph insurens, tyusan phi, yum longi prinsipal amasung atoppa: ₹1.5 laakh phaoba
+233| ₹50,000 henna. Madugi mathakta leibadi 80CCD(1)~gi makhada louri, 80C~gi ₹1.5 laakh ngamkheigi manungda
+234| Nahaak amasung nahaakki imung manunggi helth insurens, 80D
+235| ₹25,000 phaoba, nattraga nahaak nattraga nahaakki nupa nattraga nupi chahi 60 nattraga henna oirabadi ₹50,000
+236| Nupa nattraga nupi chahi 60 nattraga henna
+237| Nahaak amasung imung manunggi ngamkhei ₹50,000 oihalli
+238| Nahaakki ima ipagi helth insurens, 80D
+239| ₹25,000 phaoba, nattraga ima ipa amana chahi 60 nattraga henna oirabadi ₹50,000
+240| Ima ipa amana chahi 60 nattraga henna
+241| Ngamkhei leite
+242| Kakthokpa yaaba saruk, 50% nattraga 100% niyam amasung magi ngamkheisinggi matungda
+243| Ariba rejimgi atoppa dideksansing
+244| 80DD, 80DDB, 80U, 80EEA, 80EEB, 80GG, 80GGC amasung atoppa
+245| Rejim animakta yaaba dideksansing
+246| Agnibhir kaarpas phand (80CCH) amasung anouba thabak toubasing (80JJAA). Emploiyargi NPS selaarigi makhada chatli.
+247| Nahaakna pikhraba teks
+248| Selaarigidamak Form 16 (Form 130)~dagi, amasung intarest, bhaaraa amasung atoppagidamak Form 26AS nattraga AIS~dagi
+249| Atoppa leibakta thakhiba sel, atoppa leibakta khongchat, ₹10 laakhdagi henba kaar amasung adugumbasingda khomkhiba
+250| Edbhaans teks amasung selph-esesment teks
+251| Nahaakki teks: <em>leite</em>
+252| Selaari, kakthokpa yaabasing kakthokpagi matungda
+253| Yum proparti
+254| Slaab retki atoppa inkam
+255| Slaab retki inkam
+256| Speshal retki gen amasung maaipaakna phangba sel
+257| Slaab retta teks
+258| Speshal retta teks
+259| Ses, 4%
+260| Helth amasung edukesan ses, 4%
+261| Kakthokpa: TDS, TCS amasung edbhaans teks
+262| Pinaba (maainas oirabadi riphand)
+263| Inkamgi saruk
+264| Anouba rejim karigi henna phei.
+265| Ariba rejim karigi henna phei.
+266| Apunba selaari («gross salary»)
+267| Kakthokpa: teks leitaba alaawens
+268| Kakthokpa: propheshanal teks
+269| Alaauens amasung propheshanal teksgi matungdagi selaari
+270| Slaab retta teks kakpa atoppa inkam
+271| Slaab retta teks kakpa inkam
+272| Selaari nattraga pensanda ₹75,000
+273| Selaari nattraga pensanda ₹50,000
+274| Yum propartidagi mangba, ₹2 laakh phaoba
+275| Teks hanthaba rejim
+276| Apunba teks
+277| edbhaans teks kyaalkuletar
+278| Anouba rejimgi teks
+279| Rejim animakta manaba
+280| Ribet, sarchaarj amasung 4% ses yaona
+281| Anouba rejimda hanthaba teks
+282| Ariba rejimda hanthaba teks
+283| Animakki khennaba
+284| Khennaba
+285| Rejim animakta teks manaba
+286| Ariba rejimgi teks
+287| Nahaakki selaari
+288| Chahi amagi besik pe
+289| Nahaakki peslip nattraga ophar letardagi
+290| Chahi amagi diyarnes alaawens (DA)
+291| Nahaakki thabakki niyamsingna selaari oina louba DA khak, mayaamna ritaayarmentta louba DA; leitabadi ahaangba thambiyu
+292| Chahi amagi HRA
+293| Nahaakki selaarigi yum bhaaraa alaawens. Leitabra? 80GG yengnaba ahaangba thambiyu
+294| Chahi amagi apunba selaari
+295| Rejim ani changdamnanaba; thadoknaba ahaangba thambiyu
+296| Nahaakki bhaaraa
+297| Chahi asigi nahaakki bhaaraa
+298| Chahi apumbada manaba
+299| Hongkhre, nattraga yum hongkhre
+300| Chahi amada piba bhaaraa
+301| Nahaakna bhaaraada leikhiba thaasinggidamak
+302| Bhaaraa pikhiba thaa
+303| Chahigi saruk khatta khak bhaaraada leikhibadi
+304| Nahaakna bhaaraada leiba mapham
+305| Mumbaai, dilli, kolkaataa, chennaai, bengaluru, haaidaraabaad, pune amasung ahmedaabaadta selaarigi 50%; atoppa mapham khudingda 40%
+306| Chahigi saruk khudingmak
+307| Bhaaraa, sahar amasung selaari manaba saruk khudinggidamak laain ama. Bhaaraa leitaba thaasinggi HRA~da teks kakli.
+308| Bhaaraa amasung mapham asida leikhiba thaa
+309| Thaa amagi bhaaraa
+310| Thaa amagi besik pe amasung DA
+311| Ahaangba thamlabadi: nahaakki chahi amagi masing ÷ 12
+312| Thaa amagi HRA
+313| Ahaangba thamlabadi: nahaakki chahi amagi HRA ÷ 12
+314| Matam ama haapchinbiyu
+315| Atoppa inkam amasung ariba rejimgi dideksansing
+316| Ariba rejimgi atoppa dideksansing
+317| 80C, 80D, NPS, yum longi intarest amasung adugumbasing
+318| 80C, 80D, NPS (houjik seksan 123~dagi 126 phaoba), yum longi intarest amasung adugumbasing
+319| Chahi amagi atoppa inkam
+320| Slaab retta teks kakpa intarest amasung atoppa inkam
+321| 31 maarch 2027~da nahaakki chahi
+322| 1 eprilda pokpa mi amabu madugi mamang numit, 31 maarchta chahi ama hendoklaba oina louri.
+323| Matam
+324| Nahaakna phangba HRA
+325| Bhaaraadagi selaarigi 10% kakthokpa
+326| Selaarigi 50%
+327| Teks leitaba HRA
+328| Teks kakpa HRA
+329| Chahi amagi bhaaraa
+330| Ariba rejimda hanthaba teks
+331| Masi yaona ariba rejimgi teks
+332| Eksemsan yaodana ariba rejimgi teks
+333| Anouba rejimgi teks
+334| HRA~gidamak selaari
+335| Nahaakki thabakki niyamsingna selaari oina louba besik pe amasung DA
+336| Ngamkhei 1: phangba HRA
+337| Ngamkhei 2: bhaaraadagi selaarigi 10% kakthokpa
+338| Ngamkhei 3: selaarigi 50%
+339| Ngamkhei 3: selaarigi 40%
+340| Mumbaai, dilli, kolkaataa, chennaai, bengaluru, haaidaraabaad, pune nattraga ahmedaabaadta selaarigi 50%
+341| Achouba sahar 8~gi mapanda selaarigi 40%
+342| Ahum asigi khwaaidagi hanthaba
+343| Chahi amagi HRA~dagi teks leitaba saruk kakthokpa
+344| HRA apumbada teks kakli
+345| Ngamkhei ahum asigi khwaaidagi hanthaba adu teks leitaba saruk oire; asangba boks adu chatnaba adu oire.
+346| Anouba rejimda HRA pumnamakta teks kakli. Nahaakki emploiyarna anouba adu sijinnarabasu, akonba tarik phaoba phaail touba ritarnda nahaakna ariba rejim khanba yaai.
+347| Nahaakki masaagi yumda leiraga HRA klem touba yaade. Bhaaraagi egrimen amasung bhaaraagi risit nattraga byaankki rekord thambiyu.
+348| Nahaakki HRA pumnamak teks leite.
+349| Nahaakki selaari
+350| Chahi amagi CTC
+351| Kampanigi apunba kharcha («cost to company»): nahaakki ophar letarda iba, chahi amagi apunba
+352| CTC asigi manungda leiba bheriyebal pe
+353| Taaget oiba bonas nattraga insentibh. Thaa amagi masingda louhande
+354| Bheriyebal pegi phanggani khanba saruk
+355| Chamaagi masing (%). Ahaangba thamlabadi pumnamak
+356| Nahaakki CTC karamna yenkhatli
+357| CTC~gi saruk oina besik pe
+358| Chamaagi masing (%). Ahaangba thamlabadi 50%
+359| Besik pegi saruk oina HRA
+360| Ahaangba thamlabadi achouba sahar 8~da 50% amasung atoppa mapham khudingda 40%
+361| Eigi CTC~da eigi emploiyargi PF yaori
+362| Besik pegi 12%, nattraga wej silinggi
+363| Eigi CTC~da gratuiti yaori
+364| Besik pegi 4.81%, nahaakki emploiyarna thamba
+365| Nahaakki PF hisaab touba
+366| Emploiyar kayaana silingda, thaa amada ₹25,000~da 12% piri, madugi henna pide
+367| Besik pe apumba
+368| Wej siling khak
+369| Nahaakki state
+370| Propheshanal teksgidamak. Propaail: state
+371| Nahaakki state khanbiyu
+372| Achouba 8: mumbaai, dilli, kolkaataa, chennaai, bengaluru, haaidaraabaad, pune, ahmedaabaad
+373| Thaa amagi bhaaraa × 12. Ariba rejimda khak maruoi
+374| Maruoiba masinggidamak rejim
+375| Animak makhada utli
+376| Henna akunba
+377| Chahi amagi besik pe, nahaakna khanglabadi
+378| Mathakki saruk adugi mahutta masi louri
+379| Thaa amagi EPF wej siling
+380| 17 septembar 2026~dagi ₹25,000. Nahaakki emploiyarna houjiksu ariba adu sijinnarabadi 15,000 ibiyu
+381| Chahi amagi propheshanal teks, nahaakki peslipdagi
+382| Tebal adugi mahutta masi louri. Pidrabadi 0 ibiyu
+383| Ei nupi ama oire
+384| Maharaashtradaa thaa amada ₹25,000 phaoba nupisingdagi kari amata loude
+385| Chahi amagi atoppa 80C sebhings
+386| PPF, ELSS, laaiph insurens. Nahaak masaagi PF houkhraga louri. Ariba rejimda khak
+387| Chahi amagi ariba rejimgi atoppa dideksansing
+388| 80D helth insurens, yum longi intarest, NPS 80CCD(1B)
+389| Nahaakki byaank akaauntta kayaa lakpage yengnaba nahaakki chahi amagi CTC («cost to company») haapchinbiyu.
+390| Chahi amagi teks
+391| Thaa khudingda kakpa teks
+392| Chahi amada khutta phangba
+393| Besik pe
+394| Yum bhaaraa alaawens (HRA)
+395| Speshal alaawens
+396| Thaa amagi apunba selaari
+397| Kakthokpa: nahaakki emploiyarna kakpa inkam teks (TDS)
+398| Nahaakki byaank akaauntta
+399| State nattraga yunian teritori
+400| Chahi amagi propheshanal teks
+401| Nahaakki peslip yengbiyu
+402| Nahaakki CTC
+403| Chahi amada nahaakki maramda sengli haina nahaakki emploiyarna haiba apunba sel
+404| Kakthokpa: emploiyargi PF
+405| Kakthokpa: gratuitigidamak thamba
+406| Besik pegi 4.81%, chahi 5~gi matungda thabak thadokpa numitkidamak thamba
+407| Chahi khudingda phangba phidam selaari
+408| Besik + HRA + speshal alaawens
+409| Kakthokpa: nahaak masaagi PF
+410| Manaba selaarigi 12%
+411| Thaa khudingda teks
+412| Nahaakki emploiyarna chahigi teks thaa 12~da manana yenkhatli
+413| Thaa khudingda khutta phangba
+414| (Phidam selaari − nahaakki PF − propheshanal teks − teks) ÷ 12
+415| Thaa amagi teks chahigi teks ÷ 12 oire. Emploiyarna thaa kharada henna kakpa yaai, amasung state kharada phebruwarida propheshanal teks ₹300 oiba yaai. Akonba wa adu nahaakki peslipni.
+416| Kakthokpa: bheriyebal pe
+417| Tongaanna piba, maram aduna thaa amagi masingda louhande
+418| <b>Nahaakki state khanbiyu</b> madu propheshanal teks kakthokpa yaanaba. Madu phaoba masi louhande.
+419| Nahaakki state khanbiyu
+420| Anouba rejim (teks hanthaba)
+421| Ariba rejim (teks hanthaba)
+422| Nahaakki inkam
+423| Dideksan amata kakthokpagi mamangda
+424| Nahaakna sijinnaba pamba rejim
+425| Lamai asina animak changdamnari
+426| Chahi 60 nattraga henna oirabadi nahaakki 80D ngamkhei ₹50,000 oihalli
+427| 2026-27~gidamak houkhraga inbhest toukhraba
+428| Chahi amagi besik pe
+429| Makhada ibiyudrabadi nahaakki EPF masigi 12% oina louri
+430| Chahi amagi nahaakki EPF
+431| Nahaak masaagi saruk, peslipdagi
+432| Atoppa 80C: PPF, ELSS, laaiph insurens, teks-sebhar FD, tyusan phi
+433| Chahi asida houjik phaoba pikhraba
+434| Nahaak amasung imung manunggidamak pikhraba 80D primiyam
+435| Houjik phaoba pikhraba, kyaashta natte
+436| Nahaakki ima ipagidamak pikhraba 80D primiyam
+437| Houjik phaoba pikhraba
+438| Eina eigi ima ipagidamak helth primiyam piba ngammi
+439| Ima ipagi ngamkhei lemliba oina louri
+440| Ima ipa amana chahi 60 nattraga henna
+441| Makhoigi ngamkhei ₹50,000 oihalli
+442| Nahaak masaana pikhiba NPS, 80CCD(1B)
+443| Tiyar I, 80C~gi mathakta; ₹50,000~dagi henbadi 80CCD(1)~gi makhada, 80C~gi ngamkheigi manungda louri
+444| Pikhraba yum longi intarest
+445| Masaana leiba yum, ₹2 laakh phaoba louri
+446| Nahaakki houkhraga leiba ariba rejimgi atoppa dideksansing
+447| HRA eksemsan, emploiyargi NPS, lairik tambagi longi intarest
+448| Houjiksu kayaa hanthahanba yaai yengnaba nahaakki chahi amagi apunba selaari haapchinbiyu.
+449| Thaa amagi natte, chahi apumbagi apunba selaari haapchinbiyu.
+450| Anouba rejimda teks hanthabani, maram aduna teks hanthahannaba khak inbhest toubagi kaanaba leite. Inbhestment adu nahaakna pamlabadi khak toubiyu.
+451| Ariba rejim, nahaakna houjik phaoba klem toukhraba adugi mathakta
+452| Ariba rejim, ahaangba pumnamak thallaba
+453| 80C (EPF yaona)
+454| Nahaakkidamak 80D
+455| Ima ipagidamak 80D
+456| Mari asi punna
+457| Ahaangba khudingmak thallaba khwaaidagi tanaba chumba lambisingsing
+458| 15 amasung 31 maarchki ningsinghanba haapchinbiyu (.ics)
+459| <b>Teks khakkidamak inbhest touganu.</b> Chahi 5~gi lok-in nattraga nahaakna mathou taadaba polisi amana hanthahanba teksdagi henna mamal yaamli.
+460| Houjikki ariba rejimgi teks
+461| Ngamkhei mari asida lemliba
+462| Pumnamak thallaba matungda ariba rejimgi teks
+463| Anouba rejimgi teks
+464| ₹75,000~gi stendard dideksan
+465| Laain khudingmak masa masaana hisaab touri, maram aduna laainsinggi punsinba apunbadagi khara henba yaai (thallaklaba matamda teks ret hanthari). Yum longi intarest (₹2 laakh phaoba) amasung nahaakna haapchinba atoppa dideksansing matam pumnamakta louri.
+466| Nahaakkidamak anouba rejimda <em>teks hanthabani</em>
+467| Ngamkhei khudingmak thallabasu ariba rejimgi teks anouba adugi chaana oigani.
+468| Pumnamak thallabasu ariba rejimda anouba adugi <em>chaana teks oigani</em>
+469| Nahaakna ngamkhei khudingmak sijinnakhre
+470| Ngasi akonba numitni
+471| 2026-27~gi matam adu <em>loire</em>
+472| Teks chahi 2026-27~gi inbhestment 31 maarch 2027 phaoba tougadabani.
+473| akonba tarik 31 julaai 2027; phi piduna 31 disembar 2027 phaoba thengna ritarn phaail touba yaai
+474| mayaamna akonba tarik 31 julaai 2027
+475| Chahi amagi nahaakki teks
+476| Nahaakki teks
+477| Eina khang'i
+478| Eigi inkamdagi
+479| Sarchaarj amasung 4% ses yaona, TDS~gi mamangda. Inkam teks kyaalkuletarna masi hisaab touri.
+480| Rejim
+481| Kharcha kakthokpagi matungda, nattraga nahaakki presampatibh praphit
+482| Intarest, bhaaraa amasung atoppa inkam
+483| 30% dideksangi matungdagi bhaaraa
+484| Seyar amasung ikwiti phandki sort-tarm gen
+485| Seyar amasung ikwiti phandki long-tarm gen
+486| ₹1.25 laakhdagi henbada 12.5%
+487| Kripto gen amasung maaipaakna phangba sel
+488| Lam nattraga bildinggi long-tarm gen, indeksesan yaona 20%~da teks kakli
+489| 23 julaai 2024~gi mamangda leikhiba, indeks toukhraba genda 20% hanthabadi (resident khak). Gen adu masida haapchinbiyu, 12.5% boksta natte.
+490| Ariba rejim: 80C, 80D, yum longi intarest amasung atoppa. Rejim animakta: nahaakki emploiyargi NPS.
+491| Bijines inkam leitaba chahi 60 nattraga henba residentsingna edbhaans teks pide
+492| Bijines nattraga propheshandagi inkam
+493| Presampatibh haibasi 44AD nattraga 44ADA (houjik seksan 58): pumnamak 15 maarch phaoba amuk amada piri
+494| Hoy, presampatibh
+495| TDS amasung TCS
+496| Chahi apumbagi TDS amasung TCS
+497| Nahaakki emploiyar, byaank amasung atoppasingna kakpa nattraga khomba. Masi edbhaans teksgi mamangda kakthokli.
+498| Nahaakna pikhraba edbhaans teks
+499| Piba khudingmak nahaakna pikhiba matam adugi manungda haapchinbiyu. Atoppa ahaangba thambiyu.
+500| 15 jun 2026 phaoba
+501| 16 jun~dagi 15 septembar 2026 phaoba
+502| 16 septembar~dagi 15 disembar 2026 phaoba
+503| 16 disembar 2026~dagi 15 maarch 2027 phaoba
+504| 16~dagi 31 maarch 2027 phaoba
+505| Chahi amagi nahaakki inkam haapchinbiyu, nattraga nahaakki teks khak ibada hongbiyu.
+506| Chahi amagi nahaakki teks haapchinbiyu, nattraga nahaakki inkamdagi hisaab tounaba hongbiyu.
+507| Chahi amagi edbhaans teks
+508| Houjik phaoba pikhraba
+509| Pinaba lemliba
+510| Houkhraga leiraba intarest
+511| Akonba tarik
+512| Madu phaoba pigadaba
+513| Madu phaoba pikhraba
+514| Intarest, 234C
+515| Pikhre
+516| Teksdagi TDS amasung TCS kakthokpa
+517| Nahaakna haapchinbagumna
+518| Kakthokpa: chahi amagi TDS amasung TCS
+519| 234C (houjik 425)~gi makhada intarest
+520| 234C (houjik 425)~gi makhada intarest, pidrabadi
+521| Akonba tarik~sing eigi kyaalendarda haapchinbiyu
+522| Tarik amasung sel khudingmak leiba kyaalendar phaail ama, hapta ama amasung numit ama mamangda ningsinghanba yaona. Masi braausar asidamak semmi.
+523| i-phaailing portal
+524| Chahigi matungda kyaapital gen, dibhidend nattraga lotari maaipaakpa? Madugi teks matung inna lakkadaba instolmentta pibiyu: mamangki tarik~singgidamak intarest kakte.
+525| 31 maarch phaoba nahaakna piba adu pigadaba edbhaans teksgi 90%~dagi hanthabadi, 234B (houjik 424)~gi makhada 1 eprildagi nahaakna pidriphaoba thaa amada 1% intarest kakli.
+526| Edbhaans teks <em>pigadaba leite</em>
+527| Nahaakki TDS amasung TCS~na chahi amagi nahaakki teks mapung phaori.
+528| ₹10,000~gi makha?
+529| TDS amasung TCS~gi matungda chahigi teks ₹10,000 nattraga henna oirabadi khak edbhaans teks pigadabani
+530| <em>Nahaakkidamak</em> edbhaans teks leite
+531| Resident, chahi 60 nattraga henna, bijines inkam leitaba?
+532| Adudi edbhaans teks chatnade, amasung pidabagi intarestsu leite
+533| Nahaakki edbhaans teks <em>mapung pikhre</em>
+534| Nahaakki edbhaans teks <em>mapung pikhi</em>
+535| Akonba instolment 15 maarchta pigadabani, adubu 31 maarch phaoba pikhraba teks edbhaans teks oinamak louri, masina 234B~gi intarest leihande.
+536| 44AD nattraga 44ADA (houjik seksan 58)~gi presampatibh inkam leirabadi, chahi amagi edbhaans teks pumnamak 15 maarch phaoba amuk amada pigadabani.
+537| Pinaba amata leite
+538| Nahaakki bhaaraa nahaakki selaarigi 10%~dagi hanthari.
+539| Bhaaraa leitabadi, eksemsan leite.
+540| Nahaak leiriba yumgidamak tasengna piba bhaaraada khak HRA teks leite, maram aduna masi pumnamakta teks kakli.
+541| Ahum asigi khwaaidagi hanthaba adu selaarigi 50% oire.
+542| Riphand phangba yaai.
+543| Matamda ritarn phaail toubiyu.
+544| Akonba tarikki matungda pidana lemliba teksta thengna ritarngi intarest (234A, houjik 423) houjiksu chatli.
+545| Nahaakki HRA pumnamak teks leite. HRA ariba rejimda khak teks leite. Rejim ani changdamnanaba nahaakki apunba selaari haapchinbiyu.
+546| Nahaakna HRA phangde, maram aduna masina mahutta 80GG~gi makhada bhaaraagi dideksan hisaab touri. Nahaakki selaari nattraga atoppa inkam haapchinbiyu: masi nahaakki apunba inkamda matung inri.
+547| Ima ipagidamak 80D (louhande)
+548| Louthokpiyu
+549| Atoppa ama haapchinbiyu
+550| Amata leite
+551| Khangjinbiyu.
+552| Karigi leitabano.
+553| 80C~gi ngamkhei ₹1.5 laakh oire, maram aduna eikhoina ₹1,50,000 lou'i.
+554| 80CCD(1B)~gi ngamkhei ₹50,000 oire.
+555| Propheshanal teks chahi amada ₹2,500 khak oiba yaai, maram aduna eikhoina ₹2,500 lou'i.
+556| Nahaakki emploiyargi NPS~gi saruk nahaakki apunba selaarigi saruk amani, maram aduna masi madudagi henba yaade.
+557| Myunisipal teks bhaaraadagi henne, maram aduna intarestki mamangda bhaaraada pikhiba yumgi mamal leite.
+558| Nahaakki besik pe haapchinbiyu: ngamkhei ahumdagi ani besik pe amasung DA~da hisaab touri.
+559| Nahaakki apunba selaari nahaakki besik pe, DA amasung HRA punsinbadagi hanthari. Apunba selaarida ahum asi pumnamak yaori: masingsing yengsinbiyu.
+560| Matam khudingmakki thaa amasung bhaaraa haapchinbiyu.
+561| Nahaakna piba bhaaraa haapchinbiyu.
+562| Yum longi intarest
+563| NPS~ta nahaak masaana haapchinba, 80CCD(1B)
+564| NPS~ta nahaak masaana haapchinba, 80CCD(1B)
+565| Bijines nattraga propheshangi inkam leirabadi nahaakna anouba rejim thadokpa amasung amuk hanna hallakpa amuk ama khak yaai. Chaartard akaauntent amana nahaakki akaauntsing amasung chumba ritarn phom yengsinba ngammi.
+566| Non-residentsingna ribet phangde, chahi 60 nattraga 80~da hennaba eksemsan phangde amasung 80TTB phangde, amasung Indiyaada kaamba inkamda khak teks pi'i. Teks tritina ret hanthahanba yaai: chaartard akaauntent amaga yengsinbiyu.
+567| Teks leitaba list toukhraba seyar amasung ikwiti phandki long-tarm gen
+568| Slaab retta teks kakpa atoppa inkam
+569| Rejim ani changdamnanaba nahaakki apunba selaari haapchinbiyu.
+570| HRA ariba rejimda khak teks leite.
+571| Sarchaarj
+572| Yum propartidagi inkam
+573| Gensing yengsinbiyu.
+574| HRA masamak ngamkhei ahum asigi khwaaidagi hanthabani.
+575| Ahum asigi khwaaidagi hanthaba adu selaarigi 40% oire; achouba sahar 8~gi amada oirabadi masi 50% oigadabani.
+576| Nahaakki bhaaraana ngamkhei thamli.
+577| Saharki ngamkhei chatli.
+578| Selaarigi 40%
+579| Inkamgi 25%
+580| Bhaaraadagi inkamgi 10% kakthokpa
+581| Chahi amagi HRA, bhaaraa leitaba thaasing yaona, teks leitaba saruk kakthokpa
+582| Nahaakna kakthokpa yaai
+583| 80GG~gi makhada
+584| 80GG~gi makhada dideksan
+585| 80GG~gi mamangda apunba inkam
+586| Ngamkhei 1: bhaaraadagi inkam adugi 10% kakthokpa
+587| Ngamkhei 3: inkam adugi 25%
+588| Dideksan
+589| Masi yaodana ariba rejimgi teks
+590| Anouba rejimda 80GG yaade
+591| 80GG bhaaraa piba amasung selaarida HRA leitaba mi khudinggidamakni, selaari phangba oiba nattraga masaana thabak touba oibasu.
+592| Atoppa maphamda nahaakki masaagi yum leirabasu, yum adu nahaak leiba yum oina loudrabadi khak 80GG klem touba yaai.
+593| madu propheshanal teks kakthokpa yaanaba. Madu phaoba masi louhande.
+594| Pidrabagi mamal.
+595| Ophlaainda phangba yaai: lamai asi dibhaais asida thamle.
+596| Ophlaain sijinnabagi maramda
+597| Nahaakki braausarda chatli. Nahaakna iba kari amata dibhaais asidagi thokte.
+598| Praaibhesi
+599| Ep instol toubiyu
+600| Teks hanthahanba lambi
+601| Kyaalkuletar
+602| Kyaalendar
+603| Hangbiyu
+604| Eigi
+605| Menu
+606| Amubi thim
+607| Mawong
+608| Mawong ama khanbiyu
+609| Klaasik
+610| Ningthiba phintek
+611| Paangal leiba editoriyal
+612| Noongaiba kaard
+613| Kyaalkuletarsinggidamak teks chahi
+614| Teks hanthahanba lambisingsing
+615| Lambi pumnamak, philtar yaona
+616| A~dagi Z phaoba
+617| State oina
+618| Ariba seksandagi anouba seksan thiba
+619| Kyaalkuletar pumnamak
+620| Ariba amasung anouba rejim
+621| Selaarigi teks hanthahanba simuletar
+622| Propheshanal teks plaaning
+623| Inkam teks kyaalkuletar
+624| Khutta phangba selaari
+625| Brokargi phaaildagi kyaapital gen
+626| Plaan amasung phaail
+627| Teks kyaalendar
+628| 31 maarchki mamangda
+629| Teks hanthahanba
+630| Eina teksgi kaanaba ama manghanbra?
+631| ITR phom karamba?
+632| Eigi Form 16 paabiyu
+633| Eina teks notis ama phangle
+634| Tambiyu
+635| Nahaakki phiwamgidamak gaaid
+636| Wahang ama hangbiyu
+637| Aainda hongbasing
+638| Teksgi maramda aranba khanbasing
+639| Teks kwij
+640| Thaa khudingmak
+641| TaxBachat~ta anouba kari leibage
+642| Teks waheising
+643| Eina houjik… (punsigi thoudoksing)
+644| Nahaakki londa
+645| Nahaakki
+646| Eigi TaxBachat
+647| Eina thamba lambisingsing
+648| Nahaakki AI ejentkidamak
+649| Eikhoina karamna yengsinbage
+650| Wari mayaai
+651| 80C amasung sebhings
+652| Ritaayarment amasung NPS
+653| Saait
+654| Nahaak masida lei
+655| Helth
+656| Angangsing amasung imung manung
+657| Nahaakki yum
+658| Bhaaraa inkam
+659| Inbhest touba
+660| Proparti yonba
+661| Daan piba
+662| Masaana thabak touba
+663| Staartap amasung ESOP
+664| Ahal oiba misingsing
+665| Chahi khudingmak
+666| Kanna oiba wariasing
+667| NRI amasung atoppa leibak
+668| Kanagidamak
+669| Selaari phangbasing
+670| Sarkaar thabak
+671| Masaana thabak toubasing
+672| Staartap hourakpa mi
+673| ESOP nattraga RSU
+674| Inbhest toubiba
+675| Tredar
+676| Inkam waangba
+677| Yum lon
+678| Bhaaraa pibasing
+679| Yum mapu
+680| Ima ipa
+681| Ima ipabu yengbasing
+682| Eina daan pi'i
+683| Siniyar sitijen
+684| Loumi
+685| Sakatpa (disebiliti)
+686| Ahanba thabak
+687| Laanmi
+688| Selaari amasung pe
+689| Inbhestment amasung kyaapital gen
+690| Sebhings skimsing
+691| Phaail touba amasung notissing
+692| Bijines, phrilaansing amasung GST
+693| Imung manung, ahal oibasing amasung ritaayarment
+694| Lon, yum amasung plaaning
+695| Gaadigi lon
+696| Akonba tarik~sing
+697| Yonba nattraga thadokpa
+698| Lamai khudingmak
+699| List, philtar yaona
+700| Ariba amasung anouba rejim kyaalkuletar
+701| Selaari phangbasinggidamak propheshanal teks plaaning
+702| State oina teks hanthahanba lambisingsing
+703| TaxBachat~ta hangbiyu
+704| Gaaid
+705| Eigi list
+706| Nahaakki ejentkidamak
+707| Ophlaainda chatli
+708| Deta (JSON)
+709| Kyaalkuletar (JSON)
+710| Nahaakki apunba selaari haapchinbiyu, nattraga atoppa inkamgidamak makhaki gurup ama hangdokpiyu.
+711| Nahaakki besik pe, selaarida leiba HRA amasung nahaakna piba bhaaraa haapchinbiyu.
+712| ₹50,000~dagi henba NPS, 80CCD(1), 80C~gi ngamkheigi manungda
+713| 80C (EPF amasung ₹50,000~dagi henba nahaakki NPS yaona)
+714| 80CCD(1B)~gi ngamkhei ₹50,000 oire. Madugi mathakki nahaakki NPS 80CCD(1)~gi makhada louri, adubu madu 80C~gi ₹1.5 laakh ngamkhei manungda leibani, aduga ngamkhei adu houkhraga thallakhre.
+715| 80CCD(1B)~gi ngamkhei ₹50,000 oire. Madugi mathakki NPS 80CCD(1)~gi makhada besik pegi 10% phaoba khak louri, maram aduna masida kari amata lemde.
+716| Bhaaraa pikhiba thaa 1~dagi 12 phaoba oigadabani.
+717| Emploiyargi PF, gratuiti amasung bheriyebal pegi matungda thaa khudingda nahaakta pinaba kari amata lemde. Masingsing yengsinbiyu.
+718| Ariba rejimda yum propartidagi mangba adugi ₹2 laakh khak chahi asida atoppa inkamdagi kakthokli. Lemliba adu matamda ritarn phaail toubadi chahi nipaan phaoba mamangda puthokpa yaai.
+719| Chaana.
+720| Anouba rejim masaana chatli, maram aduna madugi manungda leinaba nahaakna kari amata tougadaba leite.
+721| Nahaakna pikhraba TDS, TCS amasung edbhaans teksna masi chumna mapung phaori.
+722| Ariba rejimda khak yaaba kari amata nahaakna klem toude. Nahaakki inkamda nahaakna kayaa klem toubasu ariba rejimna mapung phaodokpa ngamde: nahaakki teks kayaa dideksansingna khuddokpa ngamdaba inkamdani.
+723| Nahaakna anouba rejim haikhi: phaail touba matamda nattraga nahaakki emploiyarda haiduna nahaakki khanba adu hongbiyu.
+724| Ariba rejim: 80C, 80D, yum longi intarest amasung atoppa (houjik seksan 22 amasung 123~dagi 154 phaoba). Rejim animakta: nahaakki emploiyargi NPS.
+725| Pamlabadi khak: presampatibh skim yengnaba (seksan 58, ariba 44AD amasung 44ADA)
+726| Atoppa dideksansing: 80D, NPS amasung adugumbasing (houjik seksan 124~dagi 154 phaoba)
+727| PPF, ELSS, laaiph insurens. Nahaak masaagi PF houkhraga louri. Ariba rejimda khak. 80C houjik seksan 123 oire
+728| 80D helth insurens, yum longi intarest, NPS 80CCD(1B); houjik seksan 126, 22 amasung 124
+729| Ariba rejimda 80TTA~na ₹10,000 phaoba kakthokli, nattraga nahaak chahi 60 nattraga henba resident oirabadi 80TTB~na dipojit intarest yaona ₹50,000 phaoba (animak houjik seksan 153)
+730| 80DD, 80DDB, 80U, 80EEA, 80EEB, 80GG, 80GGC amasung atoppa (houjik seksan 123~dagi 154 phaoba)
+731| Chahi 60 nattraga henna oirabadi nahaakki 80D (houjik seksan 126) ngamkhei ₹50,000 oihalli
+732| Tiyar I, 80C~gi mathakta; ₹50,000~dagi henbadi 80CCD(1)~gi makhada, 80C~gi ngamkheigi manungda louri (houjik seksan 124 amasung 123)
+733| 80DD, 80DDB, 80U, 80TTA amasung atoppa (houjik seksan 123~dagi 154 phaoba)
+734| 80C, 80D, 80DDB amasung adugumbasing (houjik seksan 123~dagi 154 phaoba)
+735| Form 141: chalaan-kam-stetment, mi amana leiba bhaaraa nattraga proparti, 194M piba (houjik seksan 393), kripto
+736| Ariba phom nambaldagi anouba phom nambal
+737| Ariba seksan nambaldagi anouba seksan nambal
+738| Houjik phaobagi nahaakki ritarn: CAGR amasung XIRR
+739| (houjik ritarn phaail toubiyu)
+740| Kyaalkuletarda chatlu
+741| Mahei
+742| Mahei yengbiyu
+743| Nahaakna haapchinbasing
+744| Print toukhiba tarik: {day}
+745| Paojel khak oire, paotak natte. Masi sarkaargi hisaab nattraga phom natte.
+746| TaxBachat~na {day}~da semkhiba.
+747| TaxBachat~na {day}~da semkhiba; masingsing teks chahi {year}~gidamakni.

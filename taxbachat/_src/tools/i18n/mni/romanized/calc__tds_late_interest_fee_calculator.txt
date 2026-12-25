@@ -1,0 +1,156 @@
+1| TDS thengnabagi intarest amasung let phi
+2| TDS thengnabagi intarest amasung let phi kyaalkuletar, miteilonda | {C.SITE_NAME}
+3| TDS thengna kakkhibra, kakkhidabra nattraga thengna dipojit toukhibra? Thaa amada {_R1} amasung {_R15}~gi intarest amasung thengna phaail toukhiba stetmentki 
+4| numit amada {_FEE}~gi phi, khongtham khudingmak~ga loina yengbiyu.
+5| TDS thengna kakpa nattraga dipojit toubada thaa amada {_R1} amasung {_R15}~gi intarest, amasung thengna phaail touba stetmentki numit amada {_FEE}~gi phi.
+6| TDS thengnabagi intarest amasung let phi kyaalkuletar
+7| Emploiyar, bijines, bhaaraada TDS kakpa bhaaraa lakpa mi nattraga proparti leiba migidamak. TDS~gi sel, madu kakkadaba tarik, nahaakna karamba matamda kakkhibage amasung dipojit toukhibage, amasung stetment karamba matamda phaail toukhibage haapchinbiyu. Thengnabagi thaa khudingmakki intarest amasung let phi, hisaabki khongtham khudingmak~ga loina yengbiyu.
+8| =
+9| =
+10| 1 epril 2026~dagi pigadaba TDS~gidamak, «Income-tax Act, 2025»~gi makhada, sarkaar ophis nattaba piba mi amagidamak. TDS~gi sel ama, amuk amada dipojit touba. Intarest haapchinba TDS selda, naknaba rupiya phaoba. Masi warksit («worksheet») amani: nijaba sel adu TRACES~ta TDS~gi prosesingna leppi. 
+11| =
+12| =
+13| Kari kakpage, amasung karamba matamdagi
+14| TDS kakkhide, nattraga thengna kakkhi: kakkadaba tarikdagi kakkhiba tarik phaoba, thaa khudingmak nattraga thaagi saruk khudingmakki {_R1} intarest 
+15| (seksan 398(3)(a)(i), ariba 201(1A)(i)).
+16| Kakkhi, adubu thengna dipojit toukhi: kakkhiba tarikdagi (dipojitki akonba tarikdagi natte) dipojit toukhiba tarik phaoba, thaa khudingmak nattraga thaagi 
+17| saruk khudingmakki {_R15} intarest (seksan 398(3)(a)(ii), ariba 201(1A)(ii)).
+18| Stetment thengna phaail toukhi: akonba tarikki matung inna lakpa numitdagi phaail touba numit phaoba numit amada {_FEE}, stetmentki TDS phaoba khak (seksan 427, ariba 234E).
+19| Intarest asi simpal intarestni. TDS amada saruk animak kakpa yaai. Intarest stetment phaail toubagi mamangda pigadabani (seksan 398(3)(b)), 
+20| aduga phisu (seksan 427(2)(b)).
+21| Sijinnaba akonba tarik~sing
+22| Dipojit, Form 138, 140, 144: matung inna lakpa thaagi 7 tarik phaoba; maarchta kakkhraba TDS 30 epril phaoba («Income-tax Rules, 2026»~gi niyam 218(2)).
+23| Dipojit amasung stetment, Form 141: kakkhiba thaa loibadagi numit 30~gi manungda (niyam 218(3) amasung 219(5)).
+24| Thaa ahumgi stetment, Form 138, 140, 144: 31 julaai (eprildagi jun), 31 oktobar (julaaidagi septembar), 31 janawari (oktobardagi disembar), 31 me (janawaridagi maarch) (niyam 219(4)).
+25| =
+26| Thengna kakkhirabadi dipojit amasung stetmentki tarik~sing nahaakna tasengna kakkhiba thaadagi chatli; keidounungda kakkhidrabadi TDS pigadaba thaadagi. Nahaakki stetmentki akonba tarik tongaan oirabadi, khudam oina henghallabadi, madu haapchinbiyu.
+27| =
+28| Thaasing karamna punsinbage
+29| Thaagi saruk adu thaa apumbani: seksan 398(3)(a)~da «“every month or part of a month”» iri, amasung niyam 269(b)~da «“any fraction of a month shall be deemed to be a full month”» iri.
+30| =
+31| Kanaagi thaano haiba wahei~na leppade. Paaba amada matam adu khuddokpa kyaalendar thaa pumnamak louri: 31 me~da pigadaba, 1 jun~da kakkhibadi thaa 2. Atoppa amada hourakpa tarikdagi thaa punsilli: 31 me~dagi 1 jun phaoba thaa 1. Lamai asina nahaakna atoppa adu khandrabadi kyaalendar thaa louri, aduga atoppa paabagi maheisu utli. Nahaakki akaauntent nattraga TRACES~gi dipholt saaraamsta yengsinbiyu.
+32| =
+33| =
+34| =
+35| Round touba: niyam 269(c)~gi «“payable by the assessee”» intarestkidamak sel adu ₹100~gi manaba masing phaoba makhada thakhalli. TDS~gi prosesingna masi piba mida chatnabra chumna khangde, maram aduna lamai asina sel apumbada hisaab touri aduga tongaanlabadi round toukhraba masing notta utli.
+36| =
+37| =
+38| Stetment thengna phaail toubada asesing ophisar («Assessing Officer»)~na ₹10,000~dagi ₹1,00,000 phaoba penaltisu kakpa yaai (seksan 461, ariba 271H); TDS, phi amasung intarest piduna akonba tarikki thaa amagi manungda stetment phaail toubadi thengnabagi penalti leite.
+39| =
+40| =
+41| 1 epril 2026~gi mamangda pigadaba TDS (piba nattraga kredit, ahanba lakpa adu, 31 maarch 2026 nattraga madugi mamangda)~da 1961~gi Act chatli (seksan 201(1A) amasung 234E).
+42| =
+43| khuddokpa kyaalendar thaa
+44| hourakpa tarikdagi thaa
+45| kyaalendar thaa
+46| hourakpa tarikdagi punsinba thaa
+47| thengna kakpagi
+48| kakkhidabagi
+49| thengna dipojit toubagi
+50| let phi
+51|  (nahaakna kakkhiba numit)
+52|  (nahaakna dipojit toukhiba numit)
+53|  (phangba migi ritarnki tarik, 398(3)(c))
+54| TDS~gi sel
+55| Piba sel asida kakkadaba teks
+56| Kakkadaba tarik
+57| Nahaakna sel pikhiba nattraga akaauntta haapchinkhiba tarik, ahanba lakpa adu
+58| Nahaakna kakkhibra?
+59| Hoy, thengna
+60| Hoy, matamda
+61| Natte, kakkhide
+62| Nahaakna tasengna kakkhiba tarik
+63| Thengna kakkhirabadi khak
+64| Nahaakna dipojit toukhiba tarik
+65| Nattraga dipojit touninggiba numit
+66| Stetment
+67| Stetment nattraga ritarn
+68| Masina dipojitki akonba tariksu leppi
+69| Form 140: thaa ahumgi stetment, resident~singda piba (ariba 26Q)
+70| Form 138: thaa ahumgi stetment, selaari (ariba 24Q)
+71| Form 144: thaa ahumgi stetment, non-resident~singda piba (ariba 27Q)
+72| Form 141: chalaan-kam-stetment, mi amana leiba bhaaraa nattraga proparti, 194M piba, kripto
+73| Stetmentki akonba tarik
+74| Ahaangba thamlabadi: kakkhiba thaa ahum nattraga thaadagi niyamsinggi matungda hisaab touri
+75| Nahaakna phaail toukhiba tarik
+76| Nattraga phaail touninggiba numit. Ahaangba thamlabadi: let phi hisaab toude
+77| Stetment apumbagi TDS
+78| Phi masidagi henba yaade. Ahaangba thamlabadi: mathakki TDS~gi sel
+79| Thaa punsinba, amasung phangba migi masaagi ritarn
+80| Thaagi saruk adu karamna louge
+81| Act~na «“every month or part of a month”» hai, adubu kanaagi thaano haide. Kyaalendar thaana manaba nattraga henba piri.
+82| Khuddokpa kyaalendar thaa khudingmak
+83| Hourakpa tarikdagi thaa
+84| Phangba mina ritarn phaail toukhiba numit
+85| Nahaakna kakkhidrabadi, phangba mina phaail toukhrabadi, inkam asi louraga teks pikhrabadi, aduga akaauntent amana Form 149~da sertiphai tourabadi khak
+86| TDS asida intarest amasung phi
+87| Chahi amagi TDS lejar thambiyu
+88| TDS~gi ret amasung ngamkhei yengbiyu
+89| Ret~sing lod oide. Lamai asi amuk hanna hangdokpiyu.
+90| TDS~gi sel amasung madu kakkadaba tarik haapchinbiyu.
+91| TDS~gi sel maainas oiba yaade.
+92| TDS kakkadaba tarik haapchinbiyu: nahaakna sel pikhiba nattraga akaauntta haapchinkhiba tarik, ahanba lakpa adu.
+93| Nahaakna tasengna TDS kakkhiba tarik haapchinbiyu, nattraga “Hoy, matamda” nattraga “Natte, kakkhide” khanbiyu.
+94| Kakkhiba tarik madu kakkadaba tarikki mamangda oiba yaade. Mamangda kakkhirabadi “Hoy, matamda” khanbiyu.
+95| Nahaakna TDS dipojit toukhiba tarik, nattraga touninggiba numit haapchinbiyu.
+96| Dipojitki tarik TDS kakkhiba tarikki mamangda oiba yaade.
+97| Dipojitki tarik TDS kakkadaba tarikki mamangda oiba yaade.
+98| <em>Tarik asisingda</em> intarest nattraga phi leite
+99| Tarik asisingda intarest nattraga phi leite
+100| Tarik asisingda intarest nattraga phi leite.
+101| TDS matamda kakkhi amasung dipojit toukhi, aduga stetment akonba tarik phaoba phaail toukhi.
+102| TDS matamda kakkhi amasung dipojit toukhi.
+103| Thengna phaail touba stetmentki phi
+104| Numit kayaa thengnakhibage
+105| Haapchindri
+106| Dipojitki akonba tarik
+107| Stetmentki akonba tarik
+108| Stetment phaail toubagi mamangda intarest pibiyu (seksan 398(3)(b)). Let phi leibra yengnaba phaail touba tarik haapchinbiyu.
+109| Kakkadaba numit
+110| Piba nattraga kreditki tarik, ahanba lakpa adu
+111| Thengna kakpagi intarest, 398(3)(a)(i), ariba 201(1A)
+112| Kakkhidabagi intarest, 398(3)(a)(i), ariba 201(1A)
+113| Matamda kakkhi, maram aduna kari amata kakte
+114| Dipojitki akonba tarik
+115| Nahaakna kakkhiba thaagi matung inna lakpa thaagi 7 tarik (niyam 218)
+116| TDS pigadaba thaagi matung inna lakpa thaagi 7 tarik (niyam 218)
+117| Maarchta kakkhraba TDS~gidamak 30 epril (niyam 218)
+118| Maarchta pigadaba TDS~gidamak 30 epril (niyam 218)
+119| Nahaakna kakkhiba thaa loibadagi numit 30 (niyam 218)
+120| TDS pigadaba thaa loibadagi numit 30 (niyam 218)
+121| Thengna dipojit toubagi intarest, 398(3)(a)(ii)
+122| Thengna dipojit toubagi intarest, 398(3)(a)(ii), ariba 201(1A)
+123| Kari amata kakkhide, maram aduna saruk asi chatte
+124| Stetmentki akonba tarik
+125| Form 141: thaa loibadagi numit 30 (niyam 219(5))
+126| Let phi, seksan 427, ariba 234E
+127| Masi hisaab tounaba phaail toukhiba nattraga touninggiba tarik haapchinbiyu
+128| Apunba intarest amasung phi
+129| Nahaakpu dipholt («in default») oina loudrabadi khak 1% phangba migi ritarn phaoba chatli: phangba mina inkam louri, teks pikhre, aduga akaauntent amana Form 149~da sertiphai touri (seksan 398(2)).
+130| =
+131| Act~na 1% adu teks «“is deducted”» oiba tarik phaoba chatli. Keidounungda kakkhidrabadi, eikhoina nahaakna dipojit touba tarik phaoba punsilli. Paaba asi chumna leptri; phangba mina ritarn phaail tou'duna teks pikhrabadi, phangba migi ritarngi pamlabadi khak leiba boks~ta yengbiyu.
+132| =
+133| Stetmentki tarik TDS pigadaba thaadagi chatli. Masigi stetment atoppa tarik amada pigadaba oirabadi madu haapchinbiyu.
+134| Intarest amasung phi: $1$2$3
+135| $1. Thaa punsinba matou: $2.
+136| $2 $1 amasung $3
+137| Thengna kakpa, thaa amada $1
+138| Thengna dipojit touba, thaa amada $1
+139| <b>Penaltigi khudongchaba.</b> $1~gi matungda thaa amadagi henna thengna phaail toukhi, maram aduna asesing ophisar («Assessing Officer»)~na $2~dagi $3 phaobagi penaltisu kakpa yaai (seksan 461, ariba 271H).
+140| =
+141| <b>Thengnabagi penalti leite</b>, phaail toubagi mamangda TDS, phi amasung intarest pikhrabadi aduga nahaakna $1 phaoba phaail tourabadi (seksan 461(2)).
+142| $1~dagi $2$3 phaoba: $4 ($5). $6 × $7 × $8
+143| $1~da dipojit toukhi, akonba tarik phaoba, maram aduna kari amata kakte
+144| $1~da dipojit toukhi, akonba tarikki matungda, maram aduna intarest kakkhiba tarik $2~dagi chatli: $3 ($4). $5 × $6 × $7
+145| Form $1: thaa ahumgi akonba tarik (niyam 219(4))
+146| $1~da phaail toukhi, akonba tarik phaoba, maram aduna phi leite
+147| $1~dagi $2 phaoba: $3 × $4 = $5, kakkadaba teks $6 phaoba khak
+148| $1~dagi $2 phaoba: $3 × $4 = $5, $6~gi ngamkhei manungda
+149| <b>Punsinbagi atoppa matou.</b> $1~na intarest $3~gi mahutta $2 oi ($4), apunba $5. Act~na kanaagi thaano haide.
+150| $2~da $1, $4~da $3
+151| $2~da $1
+152| TDS ahanbada $1 phaoba makhada round toubadi (niyam 269(c); TDS~gi intarestkidamak chumna leptri), intarest $2 oi.
+153| Dipojit amasung stetmentki tarik~sing nahaakna kakkhiba thaa $1~dagi chatli. Piba adugi stetment atoppa tarik amada pigadaba oirabadi madu haapchinbiyu.
+154| Stetment apumbagi TDS TDS asidagi hanthaba yaade, maram aduna ngamkhei $1 oire.
+155| Masi «Income-tax Act, 2025»~gi makhada $1~dagi pigadaba TDS~gidamakni. Piba nattraga kredit 31 maarch 2026 nattraga madugi mamangda oikhirabadi 1961~gi Act chatli (seksan 201(1A) amasung 234E).
+156| TDS thengnabagi intarest amasung phi: $1 (thengna kakpagi $2, thengna dipojit toubagi $3, let phi $4). TaxBachat~ta hisaab toukhiba; paotak natte.

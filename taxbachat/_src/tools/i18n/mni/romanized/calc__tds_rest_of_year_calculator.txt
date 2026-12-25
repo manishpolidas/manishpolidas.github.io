@@ -1,0 +1,80 @@
+1| Mayaamna asumna oi; nahaakki emploiyargi pe-rol tongaan oiba yaai.
+2| Chahigi lemliba matamgi TDS
+3| Chahigi lemliba matamgi TDS: janawaridagi maarch phaobagi peslip, miteilonda | {C.SITE_NAME}
+4| Chahi amagi teks amasung houjik phaoba kakkhraba TDS haapchinbiyu: maarch phaoba lemliba thaasingda thaa khudingda selaaridagi TDS kayaa kakkani, aduga nahaakna houkhraga henna pikhrabra.
+5| Maarch phaoba lemliba thaasingda nahaakki peslipdagi thaa khudingda TDS kayaa kakkani.
+6| Chahigi lemliba matamgi TDS
+7| Chahi amagi nahaakki teks amasung emploiyarna houjik phaoba kakkhraba TDS haapchinbiyu. Selaaridagi houjik kayaa teks kakkadage, maarch phaoba thaa khudingda madu kayaa oigani, aduga nahaakna mathou taabadagi henna houkhraga pikhrabra yengbiyu.
+8| =
+9| Emploiyar amadagi selaari phangba resident amagidamak, teks chahi {Y}. Lemliba teks lemliba thaasingda manana yenkhatli, naknaba rupiya phaoba, aduga lemliba rupiya ama ani akonba thaada chatli. Mayaamna asumna oi; nahaakki emploiyargi pe-rol tongaan oiba yaai, bonas, thengna piba dikleresan nattraga louhandaba prupsinggi matungda. 
+10| =
+11| =
+12| Masi karamna chatlibage
+13| Emploiyarna selaari piba matamda TDS kakli («Income-tax Act, 2025»~gi seksan 392(1)), chahigi khanba inkam, dideksan amasung rejimgi mathakta.
+14| Thaa khudingda pe-rolna chahi apumbagi teks hisaab touri, houjik phaoba kakkhraba TDS kakthokli aduga lemliba adu lemliba thaasingna yenkhatli. Lamai asina nahaakki masingsingdagi masimak touri.
+15| Thaa asisu louri: janawarida thaa 3 lemli (janawari, phebruwari, maarch), phebruwarida 2 amasung maarchta 1. Eprildagi disembar phaoba, maarch phaobagi thaasing, thaa asi yaona: eprilda 12, disembarda 4. Tarik adu Indiyaagi oina louri.
+16| =
+17| Houjik phaobagi TDS chahigi teksdagi henlabadi pe-rolna mayaamna henna kari amata kakte. Henna kakkhraba sel ritarn phaail touba matamda riphand oina hallakli.
+18| Thaa amata lemdrabadi lemliba teks chahi asigi selaaridagi kakpa yaade: ritarn phaail toubagi mamangda nahaak masaana pibiyu.
+19| Masingsing asi link amadagi lakpani, maram aduna thamde aduga nahaakki masaana thamba masingsing hongde.
+20| Masising thambiyu
+21| Maarch
+22| Paojel khak oire, paotak natte.
+23| Nahaakki teks amasung TDS
+24| Chahi amagi teks, khanba
+25| Houjik phaoba kakkhraba TDS
+26| Eprildagi nahaakki peslipsinggi TDS punsinbiyu, nattraga nahaakki akonba peslipta paabiyu
+27| Lemliba thaa, thaa asi yaona
+28| Ahaangba thamlabadi Indiyaagi ngasigi tarikdagi hisaab touri: janawari 3, phebruwari 2, maarch 1; eprildagi disembar phaoba, maarch phaobagi thaasing, thaa asi yaona
+29| Maarch phaobagi nahaakki TDS
+30| Lemliba thaasing yengnaba chahi amagi nahaakki teks haapchinbiyu.
+31| Nahaakki masingsing yengsinbiyu
+32| Chahi amagi teks amasung houjik phaobagi TDS maainas oiba yaade.
+33| Lemliba thaa yengsinbiyu
+34| Lemliba thaa 0~dagi 12 phaobagi mapung masing oigadabani. Indiyaagi ngasigi tarikdagi hisaab tounaba ahaangba thambiyu.
+35| Teks chahi asida thaa amata lemde
+36| Houjik phaobagi TDS chahigi teks~ga chaana chaanaba oire.
+37| Henna TDS mathou taade
+38| Kakpa kari amata leite
+39| Emploiyargi masaagi hisaabta chahigi teks henlabadi madunasu TDS kakpa yaai. Masi henne haina khanlabadi pe-rol~da magi hisaab hangbiyu.
+40| Chahi amagi teks
+41| Chahigi teksdagi henna pikhraba
+42| Lemliba teks
+43| Lemliba thaa
+44| Houjikdagi thaa khudingda TDS
+45| Maarchta, lemliba rupiyasing yaona
+46| Houjik phaobagi thaa amagi averej
+47| Phaail touba matamda riphand, masingsing asigi mathakta
+48| Nahaakna haapchinbagumna
+49| Kakthokpa: houjik phaobagi TDS
+50| Henna pikhraba
+51| Houjik phaobagi TDS~dagi chahigi teks kakthokpa
+52| Chahigi teksdagi houjik phaobagi TDS kakthokpa
+53| Thaa khudingda
+54| Houjik phaobagi averej
+55| Houjikdagi thaa khudingda
+56| Paojel khak oire, paotak natte. Manana yenkhatpa adu pe-rolgi mayaamgi matouni; nahaakki emploiyarna akonba TDS masaagi rekord, loukhraba prup amasung kari bonas leirabadi madugi mathakta hisaab touri.
+57| Lemliba thaa, thaa asi yaona: janawari 3, phebruwari 2, maarch 1; eprildagi disembar phaoba, maarch phaobagi thaasing. Naknaba rupiya phaoba round touri; lemliba adu akonba thaana louri.
+58| Chahigi lemliba matamgi eigi TDS eina hisaab toukhre.
+59| 31 maarchki mamangda teks hanthahallu
+60| Nahaakki dikleresan amasung prupsing yengsinbiyu
+61| $1~dagi maarch phaoba
+62| Teks chahi $1~gi nahaakki teks apumba, ses yaona
+63| Chahi amagi nahaakki teks khangdabra? $1Inkam teks kyaalkuletar$2~da hisaab tou'duna masida hallakpiyu.
+64| $1~gi teks houjik pinaba lemli. Masi houjik chahi asigi selaaridagi kakpa yaaroi: ritarn phaail toubagi mamangda nahaak masaana pibiyu.
+65| Nahaakna chahigi teksdagi $1 henna pikhre. Masi ritarn phaail touba matamda riphand oina hallakli.
+66| Henna TDS leite: nahaakna <em>$1</em> henna pikhre
+67| Houjik phaobagi TDS chahigi teksdagi henne, maram aduna pe-rolna mayaamna $1 henna kari amata kakte. Henna kakkhraba $2 ritarn phaail touba matamda riphand oina hallakli. 
+68| Houjik phaobagi TDS~na chahigi teks houkhraga mapung phaohalle, maram aduna pe-rolna mayaamna $1 kari amata kakte. 
+69| Chahigi teks leite, maram aduna $1 kakkadaba TDS leite.
+70| $2 thaa khudingda <em>$1</em> khara TDS
+71| Maarchta <em>$1</em> khara TDS
+72| Lemliba teks $1, $2~da manana yenkhatli, maarchta $3. 
+73| Lemliba teks $1, $2~da manana yenkhatli. 
+74| <b>Mamangdagi henna:</b> houjik phaobagi nahaakki thaa amagi averej $2~dagi thaa khudingda $1 henna ($4~da $3).
+75| <b>Mamangdagi hanthana:</b> houjik phaobagi nahaakki thaa amagi averej $2~dagi thaa khudingda $1 hanthana ($4~da $3).
+76| Houjik phaobagi nahaakki thaa amagi averej $1~ga manaba.
+77| $1, nahaakna haapchinbagumna
+78| Indiyaagi ngasigi tarik ($2)~dagi $1
+79| $1 ÷ $2, naknaba rupiya phaoba round touba
+80| $1 phaoba eigi TDS: thaa khudingda $2 khara.

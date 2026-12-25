@@ -162,7 +162,7 @@
     if (s && s.value !== y) s.value = y;
     // From 1 April 2027 the newest year is the one being filed: its label says so (the value stays, for links).
     if (s && s.options[0] && TB.daysLeft("2027-04-01") <= 0)
-      s.classList.add("filenow"), s.options[0].text = YRS[0] + (root.getAttribute("lang") === "hi" ? " (अभी रिटर्न भरें)" : " (file now)");
+      s.classList.add("filenow"), s.options[0].text = YRS[0] + " " + TB.t("(file now)");   // painted again in the page's language on "tb-i18n"
     root.setAttribute("data-year", y);
     if (y === YRS[0]) { if (n) n.parentNode.removeChild(n); }
     else {
@@ -198,6 +198,7 @@
     if (e.target && /^tb-look/.test(e.target.name || "") && e.target.checked) TB.setSkin(e.target.value);
   });
   document.addEventListener("click", function (e) { if (e.target && e.target.id === "yrkeep") TB.setYear(TB.year()); });
+  document.addEventListener("tb-i18n", function () { paintYear(false); });   // assets/i18n.js is ready: TB.t now translates
   document.addEventListener("click", function (e) { if (e.target && e.target.id === "yrback") TB.setYear(YRS[0]); });
   if (darkMQ) {
     var onDevice = function () { if (!root.hasAttribute("data-theme")) paintTheme(); };
@@ -819,7 +820,14 @@
   // ---- Print summary, shared by tools.js and the quick calculators (calc.js, the salary pages, the salary simulator). At print time a short
   // sheet goes in: the date printed, the inputs as label: value pairs, and a footer that says this is information, not
   // advice, and not an official computation or form. TB.printDrop() takes it out again after printing.
-  var hiDoc = function () { return (root.lang || "").slice(0, 2) === "hi"; };
+  // The words go through TB.t (the page's language once assets/i18n.js has run; English as it is otherwise), so every
+  // language's table carries them (tools/i18n/README.md, "Runtime"). TB.tf fills {name} slots after translating.
+  TB.tf = function (s, o) { return TB.t(s).replace(/\{(\w+)\}/g, function (m, k) { return o && o[k] != null ? o[k] : m; }); };
+  // The date in the page's language, always with Latin digits (-u-nu-latn); en-IN on an English page or if unknown.
+  TB.dateLong = function (d) {
+    var tag = root.getAttribute("lang") || "en-IN", o = { day: "numeric", month: "long", year: "numeric" };
+    try { return d.toLocaleDateString(/^en/.test(tag) ? "en-IN" : tag + "-IN-u-nu-latn", o); } catch (e) { return d.toLocaleDateString("en-IN", o); }
+  };
   TB.printDrop = function () {
     document.querySelectorAll(".tps").forEach(function (n) { n.remove(); });
     document.querySelectorAll("form.tps-on").forEach(function (f) { f.classList.remove("tps-on"); });
@@ -833,7 +841,7 @@
   // Inputs of a plain form, by their <label> or aria-label: typed fields that are not empty, and selects, radios,
   // ticks and segmented buttons that were changed from how the page came.
   TB.printRows = function (form) {
-    var rows = [], hi = hiDoc(), seen = {};
+    var rows = [], seen = {};
     var clean = function (el) { if (!el) return ""; var c = el.cloneNode(true); c.querySelectorAll("small").forEach(function (s) { s.remove(); }); return c.textContent.replace(/\s+/g, " ").trim(); };
     var labelOf = function (el) {
       var l = el.id && form.querySelector('label[for="' + el.id + '"]');
@@ -862,7 +870,7 @@
         if (el.closest("header")) return;
       } else if (el.type === "checkbox") {
         if (el.checked === el.defaultChecked) return;
-        lab = labelOf(el); val = el.checked ? (hi ? "हाँ" : "Yes") : (hi ? "नहीं" : "No");
+        lab = labelOf(el); val = TB.t(el.checked ? "Yes" : "No");
       } else {
         val = el.value.trim();
         if (!val) return;
@@ -873,29 +881,28 @@
     });
     return rows;
   };
-  // o: {form, out, hi, year, rows}. rows defaults to TB.printRows(form); hi to the page's language.
+  // o: {form, out, year, rows}. rows defaults to TB.printRows(form). The words are in the page's language (TB.t).
   TB.printSummary = function (o) {
     TB.printDrop();
     var form = o.form, out = o.out; if (!out) return;
-    var hi = o.hi == null ? hiDoc() : o.hi, rows = o.rows || (form ? TB.printRows(form) : []);
+    var rows = o.rows || (form ? TB.printRows(form) : []);
     var yr = o.year == null ? TB.printYear(out) : o.year;
-    var day = new Date().toLocaleDateString(hi ? "hi-IN" : "en-IN", { day: "numeric", month: "long", year: "numeric" });
+    var day = TB.dateLong(new Date());
     var mk = function (tag, cls) { var n = document.createElement(tag); n.className = "tps " + cls; n.setAttribute("aria-hidden", "true"); return n; };
     var head = mk("div", "tps-h");
-    head.innerHTML = "<p>" + (hi ? "प्रिंट की तारीख: " : "Printed on ") + TB.esc(day) + "</p>";
+    head.innerHTML = "<p>" + TB.esc(TB.tf("Printed on {day}", { day: day })) + "</p>";
     var h1 = document.querySelector("main h1");
     if (h1 && h1.parentNode) h1.parentNode.insertBefore(head, h1.nextSibling); else if (form) form.parentNode.insertBefore(head, form);
     if (rows.length && form) {
       var box = mk("div", "tps-in");
-      box.innerHTML = "<h2>" + (hi ? "आपकी दी गई जानकारी" : "Your inputs") + "</h2><dl>" +
+      box.innerHTML = "<h2>" + TB.esc(TB.t("Your inputs")) + "</h2><dl>" +
         rows.map(function (r) { return "<div><dt>" + TB.esc(r[0]) + "</dt><dd>" + TB.esc(r[1]) + "</dd></div>"; }).join("") + "</dl>";
       form.insertBefore(box, form.firstChild);
       form.classList.add("tps-on");   // print shows this list in place of the form's fields
     }
     var foot = mk("p", "tps-f");
-    foot.textContent = hi
-      ? "जानकारी, सलाह नहीं। यह कोई आधिकारिक गणना या फ़ॉर्म नहीं है। TaxBachat से " + day + " को बनाया गया" + (yr ? "; आंकड़े कर वर्ष " + yr + " के लिए।" : "।")
-      : "Information, not advice. Not an official computation or form. Made with TaxBachat on " + day + (yr ? "; figures for tax year " + yr + "." : ".");
+    foot.textContent = TB.t("Information, not advice. Not an official computation or form.") + " " +
+      TB.tf(yr ? "Made with TaxBachat on {day}; figures for tax year {year}." : "Made with TaxBachat on {day}.", { day: day, year: yr });
     out.appendChild(foot);
   };
   // For a quick calculator: show its (server-rendered, hidden) print button and add the summary around printing.
@@ -921,7 +928,7 @@
     var a = document.createElement("a");
     a.className = "skip skip-calc";
     a.href = "#" + form.id;
-    a.textContent = document.documentElement.lang === "hi" ? "कैलकुलेटर पर जाएँ" : "Skip to calculator";
+    a.textContent = TB.t("Skip to calculator");   // assets/i18n.js translates it on its first walk of the page
     skip.parentNode.insertBefore(a, skip.nextSibling);
   }
 
@@ -930,7 +937,7 @@
   // amounts: 1,25,000 is "₹1.25 lakh", 2,30,00,000 is "₹2.3 crore". When 2 decimals don't hold the amount exactly it
   // is rounded and starts "about" (12,34,56,789 is "about ₹12.35 crore"; 99,999 is "about ₹1 lakh"). Under 1,000 it
   // is the amount itself. Blank, zero and anything not understood show nothing. A loss shows a minus (−₹2 lakh).
-  // Hindi pages: static/hi.js puts the words into Hindi (हज़ार, लाख, करोड़) from the round 60 block in tools/_hi_ui.py.
+  // Translated pages: assets/i18n.js puts the words into the page's language (the "about ₹1.5 lakh" patterns of its table).
   // Which fields: the existing rupee-field marker, an amount field from build.py fld() (.fld input, kind num: no
   // data-dec, no data-kind; not an age, which gets inputmode="numeric"), less fields whose label asks for a count
   // (days, months, years, children, members, shares, a percentage, an age). data-nowords on an input opts it out.
@@ -964,10 +971,12 @@
   var AW_SKIP = new RegExp("^(days|children(?![’'])|kids|members|people|number of|shares (sold|vested|withheld|you exercised)|" +
     "which vest|disability percentage|months|years|tenure|new tenure|lock-in left|month you|current month|(or )?close the loan after|" +
     "paid after|from year|compare over|plan until|salary months|job switch: months|kilometres|meals|emis paid so far|employers in the year)\\b|\\bage\\b|" +
-    ", (months|years|days)$|उम्र|प्रतिशत|संख्या|^दिन", "i");
+    ", (months|years|days)$", "i");
+  // A translated page keeps each label's English in data-en (tools/i18n/site.py), so the test is the English page's.
   function awLabel(el) {
     var l = el.id && document.querySelector('label[for="' + el.id + '"]'), t = "";
     if (!l) return "";
+    if (l.hasAttribute("data-en")) return l.getAttribute("data-en");
     for (var c = l.firstChild; c; c = c.nextSibling) if (c.nodeType === 3 || (c.nodeType === 1 && c.tagName !== "SMALL")) t += c.textContent;
     return t.replace(/\s+/g, " ").trim();
   }

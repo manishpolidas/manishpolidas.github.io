@@ -1,0 +1,77 @@
+# Marathi (mr): native-speaker review checklist
+
+STATUS in `__init__.py` is `"draft"`: the Marathi was written with machine help (from the Hindi package, string by
+string, with the English keys and regexes unchanged) and has not been read by a Marathi-speaking reviewer. Set it to
+`"reviewed"` (with the date and reviewer below) only once every box is ticked.
+
+## What to read
+
+- [ ] `ui.py` (E): labels, buttons, hints and the result sentences of the first six calculators, the site menu and
+      footer, and (at the end) the copied / WhatsApp result texts.
+- [ ] `runtime.py` (P): the templates (the Marathi side) of each pattern. `$1`, `$2`.. are numbers, dates or words the
+      calculator fills in; check the sentence reads well with each in place (try the example inputs). The block at the
+      end covers "Copy result", "Share on WhatsApp" and the print sheet.
+- [ ] `words.py` (W): "new"/"old", months, states and other fragments that are put inside sentences.
+- [ ] `calc/<slug>.py`, one per page: PAGE (title, desc, h1, lede, small, secs) and the page's own E, W, P.
+- [ ] Each built page at `mr/<slug>/`, read in a browser with the example inputs and a few of your own;
+      `node taxbachat/_src/tests/lang_mr.js` lists English or Hindi left in the result, copy and WhatsApp text.
+
+## Terms chosen (check that these are what Marathi readers use)
+
+| English | Marathi used | Note |
+|---|---|---|
+| regime (new / old) | करप्रणाली (नवीन / जुनी) | as in Marathi newspapers; Hindi uses व्यवस्था |
+| deduction | वजावट (pl. वजावटी) | standard deduction = प्रमाणित वजावट |
+| exemption / tax break | सवलत (pl. सवलती) | |
+| rebate | सूट (rebate) | English kept in brackets |
+| surcharge, cess | अधिभार (surcharge), उपकर (cess) | |
+| advance tax | आगाऊ कर | Hindi अग्रिम कर; also seen as "अग्रिम कर" in Marathi |
+| self-assessment tax | स्व-निर्धारण कर | |
+| assessment year / financial year | निर्धारण वर्ष / आर्थिक वर्ष | |
+| refund | परतावा (refund) | |
+| salary / basic pay | पगार / मूळ पगार | वेतन only for "wages" (gratuity, labour codes) |
+| professional tax | व्यवसाय कर | Maharashtra's own name for it |
+| income / taxable income | उत्पन्न / करपात्र उत्पन्न | |
+| tax-free | करमुक्त | |
+| capital gains; short / long term | भांडवली नफा; अल्पकालीन / दीर्घकालीन | |
+| loss | तोटा | |
+| home loan; principal | गृहकर्ज; मुद्दल | |
+| rent; tenant; landlord | भाडे; भाडेकरू; घरमालक | |
+| turnover; receipts | उलाढाल; मिळकत | |
+| sole proprietor; partner; director | एकल मालक; भागीदार; संचालक | |
+| presumptive | अनुमानित (presumptive) | |
+| stamp duty; property tax | मुद्रांक शुल्क; मालमत्ता कर (महापालिका कर) | |
+| employer | नियोक्ता | "कंपनी"/"मालक" are commoner in speech; check |
+| enter (a figure) | भरा | also used for "pay"; check that each sentence is unambiguous |
+
+Loanwords kept as English sounds (in Devanagari): कॅल्क्युलेटर, रिटर्न, फॉर्म, स्लॅब, पोर्टल, ब्राउझर, लिंक, शेअर्स,
+म्युच्युअल फंड, युनिट्स, ब्रोकरेज, बुक प्रॉफिट, पेरोल, स्टेटमेंट, ऑडिट, बोनस, इन्सेंटिव्ह, लॉक-इन, ग्रॅच्युइटी, पेन्शन.
+Kept in Latin: section numbers, form names (ITR-2, Form 16, Form 121, 80C), TDS, TCS, HRA, PF, NPS, CTC, PAN, UPI, FD,
+SIP, SWP, NAV, and the English legal quotes on the TDS page.
+
+## Known points to check
+
+- [ ] **"old" inside a sentence.** W maps "old" to जुनी and many templates read "$1 करप्रणालीत". With "old" this gives
+      "जुनी करप्रणालीत" where good Marathi is "जुन्या करप्रणालीत" (oblique). "नवीन" has no such problem. Fixing it means
+      giving those templates their own wording for "old" (a pattern per regime) rather than the shared W fragment.
+- [ ] Postpositions after a figure are written with a space: "₹5,000 वर", "$1 च्या", "2026-27 साठी". Check this is the
+      spacing you want (the figure is filled in by the page, so it cannot be joined to the word).
+- [ ] Split sentences (f-strings in `calc/*.py` with figures between pieces, e.g. business-structure, SWP, TDS late fee,
+      PPF/Sukanya): read them on the built page, not in the file.
+- [ ] Copy and WhatsApp text: each line is translated by itself (runtime `TB.msg`); check a few copied results.
+- [ ] `"I can still save … with the old regime"` uses the masculine "शकतो"; Marathi has no neutral first person here.
+
+## What to check everywhere
+
+- [ ] Meaning: the Marathi says what the English says, no more and no less. Hedged English ("usually", "may") stays hedged.
+- [ ] Register: plain, everyday Marathi a salaried reader understands; English term in brackets where readers know it better.
+- [ ] Legal names stay exact: section numbers, form names, Act names and years as in English.
+- [ ] Numbers: Latin digits with Indian grouping (₹12,00,000; ₹1.5 लाख). Never Devanagari digits.
+- [ ] Dates: "31 जुलै 2027" (day, Marathi month, year), as `mr_date()` writes them.
+- [ ] Every page still says it is information, not advice, and that the English page prevails if the two differ.
+- [ ] Spelling is consistent across files (e.g. कॅल्क्युलेटर, ग्रॅच्युइटी, करप्रणाली, वजावट).
+
+## After review
+
+- [ ] Fixes made in the files above; `python3 build.py` (mr enabled) and `node tests/lang_mr.js` pass.
+- [ ] STATUS = "reviewed"; reviewer and date: ____________________

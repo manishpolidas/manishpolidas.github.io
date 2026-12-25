@@ -22,6 +22,9 @@ import re
 # One run of text with at most one level of inline tags, between block tags.
 RUN = re.compile(r"(?<=>)((?:[^<>]|<(?:a|b|em|strong|span|i)\b[^>]*>[^<>]*</(?:a|b|em|strong|span|i)>)+)(?=<)")
 ATTR = re.compile(r'\b(placeholder|aria-label|data-label|title)="([^"]*)"')
+BLOCK_ATTR = re.compile(r'\b(data-wa)="([^"]*)"')  # text a script sends as it is (WhatsApp): translated as a block
+TEXTAREA = re.compile(r"(<textarea\b[^>]*>)(.*?)(</textarea>)", re.S)  # hidden copy sources ("Copy the prompt")
+_URL_TAIL = re.compile(r"^(.*?)(\s+https?://\S+)$", re.S)
 SEG = re.compile(r"(<[^>]*>)")
 _SPECIAL = set(".^$*+?{}[]|()")
 
@@ -170,11 +173,30 @@ class Table:
             return r
         return "".join(x if x.startswith("<") else self.tr(x) for x in SEG.split(s))
 
+    def tr_line(self, line):
+        """One line of copied or shared text: the whole line; else the label before its first ": " and the rest (a
+        link at the end kept as it is), each through the table."""
+        r = self.tr(line)
+        if r != line or ": " not in line:
+            return r
+        head, tail = line.split(": ", 1)
+        m = _URL_TAIL.match(tail)
+        body, url = (m.group(1), m.group(2)) if m else (tail, "")
+        return self.tr(head) + ": " + self.tr(body) + url
+
+    def tr_block(self, s):
+        """A block of plain text (a prompt to copy, a WhatsApp message): the whole block, else line by line (tr_line)."""
+        r = self.tr(s)
+        return r if r != s else "\n".join(self.tr_line(x) for x in s.split("\n"))
+
     def tr_html(self, h):
         """A page's HTML with each text run, and each placeholder, aria-label and similar, translated where the table
-        has it."""
+        has it; the text a script copies or shares as it is (data-wa, a <textarea>'s text) as blocks (tr_block)."""
         h = RUN.sub(self._run, h)
-        return ATTR.sub(lambda m: f'{m.group(1)}="{self.tr(m.group(2))}"', h)
+        h = ATTR.sub(lambda m: f'{m.group(1)}="{self.tr(m.group(2))}"', h)
+        esc = lambda t: html.escape(t, quote=False)
+        h = BLOCK_ATTR.sub(lambda m: f'{m.group(1)}="{html.escape(self.tr_block(html.unescape(m.group(2))))}"', h)
+        return TEXTAREA.sub(lambda m: m.group(1) + esc(self.tr_block(html.unescape(m.group(2)))) + m.group(3), h)
 
     def table_json(self):
         """The table for the browser script (assets/i18n/<code>.js, read by static/i18n.js: {"e", "w", "p"})."""

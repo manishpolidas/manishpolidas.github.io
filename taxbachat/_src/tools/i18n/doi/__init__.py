@@ -44,6 +44,10 @@ P_ORDER = ["swp-tax-calculator", "tds-late-interest-fee-calculator", "business-s
 # The twentieth calculator, added to the Hindi pages after the first nineteen.
 SLUGS.append("property-purchase-tds-calculator")
 P_ORDER.insert(0, "property-purchase-tds-calculator")
+# ---- BEGIN round-64 reinvestment-deadline-tracker
+SLUGS.append("reinvestment-deadline-tracker")
+P_ORDER.insert(0, "reinvestment-deadline-tracker")
+# ---- END round-64 reinvestment-deadline-tracker
 CALC = {s: load(s) for s in SLUGS}
 
 

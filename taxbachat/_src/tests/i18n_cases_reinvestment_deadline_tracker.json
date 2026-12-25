@@ -1,0 +1,13 @@
+{
+ "_about": "Input sets for the translated reinvestment-deadline-tracker pages (round 64): every result line, status and hint the script writes.",
+ "reinvestment-deadline-tracker": [
+  "@example",
+  "",
+  "asset=house&sdate=2026-08-20&gain=4000000&cgas=1500000&used=500000&cgasdt=2026-12-01&buy=2025-09-01&bond=2026-12-10&bsold=2027-02-01",
+  "asset=land&sdate=2026-08-20&gain=4000000&net=9000000&cgas=1500000&used=200000&buy=2025-08-01&build=2026-10-01&nsold=2027-06-01&due=aug&filed=2027-07-10&cgasdt=2027-07-15",
+  "asset=other&sdate=2026-08-20&gain=4000000&cgas=1500000&due=oct&bond=2027-03-05",
+  "asset=house&sdate=2022-01-10&due=nov",
+  "asset=house&sdate=2026-03-15&cgas=100000&used=100000&cgasdt=2026-07-20&buy=2026-05-01",
+  "asset=house&sdate=2026-06-25&bond=2026-12-01"
+ ]
+}

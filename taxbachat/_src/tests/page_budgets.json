@@ -1028,6 +1028,11 @@
    "raw": 427008,
    "gz": 133120,
    "why": "every break with an amount (tb-data b, about 65 KB) and the search list (about 53 KB); the plan is worked out in the browser"
+  },
+  "hi/reinvestment-deadline-tracker/": {
+   "raw": 860160,
+   "gz": 201728,
+   "why": "round-64 reinvestment-deadline-tracker: like every Hindi calculator, it loads the Hindi common table (assets/i18n/hi.js, about 545 KB) as well as its own chunk"
   }
  },
  "keep": {

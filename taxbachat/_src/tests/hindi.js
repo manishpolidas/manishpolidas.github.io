@@ -71,7 +71,11 @@ const CASES = {
     "pr=600000&own=1&turn=5000000&kind=prof", "pr=3000000&own=1&turn=400000000", "pr=300000&own=1&turn=20000000", "pr=3000000&own=1&turn=2000000",
     "pr=3000000&own=2&cap=1000000&ir=15", "pr=300000&own=2&cap=5000000&ir=12", "pr=3000000&own=2&rem=5000000", "pr=200000&own=2&rem=300000",
     "pr=3000000&own=2&csal=5000000", "pr=3000000&own=2&csal=1000000", "pr=3000000&own=2&pay=none", "pr=3000000&own=1&pay=none",
-    "pr=30000000&own=3&oth=500000&ded=150000&age=65", "pr=150000000&own=2", "pr=1000000&own=1&turn=20000000&kind=biz&cash=19000000"]
+    "pr=30000000&own=3&oth=500000&ded=150000&age=65", "pr=150000000&own=2", "pr=1000000&own=1&turn=20000000&kind=biz&cash=19000000"],
+  // ---- BEGIN round-64 reinvestment-deadline-tracker
+  "reinvestment-deadline-tracker": [ex("reinvestment-deadline-tracker"), "", "asset=land&sdate=2026-08-20&gain=4000000&net=9000000&cgas=1500000&used=200000&buy=2026-09-01&nsold=2027-06-01",
+    "asset=other&sdate=2022-01-10&due=oct&cgas=100000&cgasdt=2023-11-05"]
+  // ---- END round-64 reinvestment-deadline-tracker
 };
 // Every built Hindi calculator page needs at least one input set above.
 {

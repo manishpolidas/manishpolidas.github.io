@@ -71,3 +71,7 @@ stay in Latin letters (TDS, HRA, PF, NPS, ITR-2, Form 16, Form 141, 80C).
 
 - [ ] Fixes made; `python3 build.py`, `node tests/lang_kok.js` and `node tests/i18n_parity.js --lang kok` pass.
 - [ ] STATUS = "reviewed"; reviewer and date: ____________________
+
+## round-64
+
+- [ ] `calc/reinvestment_deadline_tracker.py` (page kok/reinvestment-deadline-tracker/): the reinvestment last dates for a long-term gain (sections 82, 85, 86): the form labels, the status words, the clawback warnings and the two "Before you rely on it" sections. Machine-assisted draft: check the terms for "Capital Gains Account Scheme" (kept close to English), "lock-in" and "deposit", and that section numbers (82, 85, 86, 54, 54EC, 54F) are as in English.

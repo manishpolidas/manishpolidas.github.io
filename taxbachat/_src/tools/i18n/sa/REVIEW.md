@@ -86,3 +86,7 @@ Gregorian month names are kept as in Hindi (जनवरी .. दिसंब�
 - [ ] No web fonts: the pages use the system Devanagari stack from static/i18n.css.
 
 Reviewed by: ________  Date: ________
+
+## round-64
+
+- [ ] `calc/reinvestment_deadline_tracker.py` (page sa/reinvestment-deadline-tracker/): the reinvestment last dates for a long-term gain (sections 82, 85, 86): the form labels, the status words, the clawback warnings and the two "Before you rely on it" sections. Machine-assisted draft: check the terms for "Capital Gains Account Scheme" (kept close to English), "lock-in" and "deposit", and that section numbers (82, 85, 86, 54, 54EC, 54F) are as in English.

@@ -1,0 +1,100 @@
+{
+ "page": "reinvestment-deadline-tracker/",
+ "fn": "reinvestment-deadline-tracker",
+ "today": "2026-12-25",
+ "cases": [
+  {
+   "name": "House sold 20 Aug 2026: buy by 20 Aug 2028 (two years), build by 20 Aug 2029 (three years), bonds by 20 Feb 2027 (six months), deposit by 31 July 2027 (due date for 2026-27)",
+   "eval": "(function(){var R=TB.rdt.compute({\"asset\": \"house\", \"sdate\": \"2026-08-20\", \"due\": \"jul\"},'2026-12-25');var g=function(k){return R.items.filter(function(x){return x.key===k;})[0];};return (g('buy').last==='2028-08-20'&&g('build').last==='2029-08-20'&&g('bond').last==='2027-02-20'&&g('cgas').last==='2027-07-31') ? true : JSON.stringify(R);})()"
+  },
+  {
+   "name": "On 25 Dec 2026 the next open date is the bonds, 20 Feb 2027: 6 days of December + 31 of January + 20 of February = 57 days left",
+   "eval": "(function(){var R=TB.rdt.compute({\"asset\": \"house\", \"sdate\": \"2026-08-20\", \"due\": \"jul\"},'2026-12-25');var g=function(k){return R.items.filter(function(x){return x.key===k;})[0];};return (R.open[0].key==='bond'&&R.open[0].left===57&&g('bond').status==='open') ? true : JSON.stringify(R);})()"
+  },
+  {
+   "name": "Sold 31 Aug 2026: six months on, 31 Feb doesn't exist, so the last day of February, 28 Feb 2027",
+   "eval": "(function(){var R=TB.rdt.compute({\"asset\": \"land\", \"sdate\": \"2026-08-31\"},'2026-12-25');var g=function(k){return R.items.filter(function(x){return x.key===k;})[0];};return (g('bond').last==='2027-02-28') ? true : JSON.stringify(R);})()"
+  },
+  {
+   "name": "Shares sold: no bond row (section 85 is for land or buildings), and rows not to buy another house before 20 Aug 2028 or build before 20 Aug 2029 (section 86(6))",
+   "eval": "(function(){var R=TB.rdt.compute({\"asset\": \"other\", \"sdate\": \"2026-08-20\"},'2026-12-25');var g=function(k){return R.items.filter(function(x){return x.key===k;})[0];};return (!g('bond')&&g('nbuy').last==='2028-08-20'&&g('nbuild').last==='2029-08-20'&&g('nbuy').status==='avoid') ? true : JSON.stringify(R);})()"
+  },
+  {
+   "name": "House bought 1 Aug 2025, more than a year before the 20 Aug 2026 sale (window opens 20 Aug 2025): too early",
+   "eval": "(function(){var R=TB.rdt.compute({\"asset\": \"house\", \"sdate\": \"2026-08-20\", \"buy\": \"2025-08-01\"},'2026-12-25');var g=function(k){return R.items.filter(function(x){return x.key===k;})[0];};return (g('buy').status==='early') ? true : JSON.stringify(R);})()"
+  },
+  {
+   "name": "House bought 1 Sep 2025, inside one year before the sale: done in time; keep it until 1 Sep 2028",
+   "eval": "(function(){var R=TB.rdt.compute({\"asset\": \"house\", \"sdate\": \"2026-08-20\", \"buy\": \"2025-09-01\"},'2026-12-25');var g=function(k){return R.items.filter(function(x){return x.key===k;})[0];};return (g('buy').status==='done'&&g('khouse').last==='2028-09-01'&&g('khouse').status==='keep') ? true : JSON.stringify(R);})()"
+  },
+  {
+   "name": "Business with no audit: due 31 August 2027; return filed 10 July 2027 brings the deposit's last date to 10 July; deposit on 15 July is too late",
+   "eval": "(function(){var R=TB.rdt.compute({\"asset\": \"house\", \"sdate\": \"2026-08-20\", \"due\": \"aug\", \"filed\": \"2027-07-10\", \"cgas\": 500000, \"cgasdt\": \"2027-07-15\"},'2026-12-25');var g=function(k){return R.items.filter(function(x){return x.key===k;})[0];};return (g('cgas').last==='2027-07-10'&&g('cgas').status==='late'&&R.lateDeposit) ? true : JSON.stringify(R);})()"
+  },
+  {
+   "name": "Audit case: due 31 October 2027; deposit on 30 Oct 2027 is in time",
+   "eval": "(function(){var R=TB.rdt.compute({\"asset\": \"house\", \"sdate\": \"2026-08-20\", \"due\": \"oct\", \"cgas\": 500000, \"cgasdt\": \"2027-10-30\"},'2026-12-25');var g=function(k){return R.items.filter(function(x){return x.key===k;})[0];};return (g('cgas').last==='2027-10-31'&&g('cgas').status==='done') ? true : JSON.stringify(R);})()"
+  },
+  {
+   "name": "Sale on 15 Mar 2026 is in tax year 2025-26, so the deposit is due 31 July 2026; deposit on 20 July 2026 is in time",
+   "eval": "(function(){var R=TB.rdt.compute({\"asset\": \"house\", \"sdate\": \"2026-03-15\", \"due\": \"jul\", \"cgas\": 100000, \"cgasdt\": \"2026-07-20\"},'2026-12-25');var g=function(k){return R.items.filter(function(x){return x.key===k;})[0];};return (g('cgas').last==='2026-07-31'&&g('cgas').status==='done') ? true : JSON.stringify(R);})()"
+  },
+  {
+   "name": "Transfer pricing case: due 30 November 2027",
+   "eval": "(function(){var R=TB.rdt.compute({\"asset\": \"house\", \"sdate\": \"2026-08-20\", \"due\": \"nov\"},'2026-12-25');var g=function(k){return R.items.filter(function(x){return x.key===k;})[0];};return (g('cgas').last==='2027-11-30') ? true : JSON.stringify(R);})()"
+  },
+  {
+   "name": "House sold (82(4)): deposit 15 lakh, 5 lakh spent: 10 lakh unused is taxed (gain 40 lakh is more), in tax year 2029-30 (20 Aug 2029 is three years on)",
+   "eval": "(function(){var R=TB.rdt.compute({\"asset\": \"house\", \"sdate\": \"2026-08-20\", \"gain\": 4000000, \"cgas\": 1500000, \"used\": 500000, \"cgasdt\": \"2026-12-01\"},'2026-12-25');var g=function(k){return R.items.filter(function(x){return x.key===k;})[0];};return (R.unused===1000000&&R.taxable===1000000&&R.taxYear==='2029-30'&&R.end3==='2029-08-20') ? true : JSON.stringify(R);})()"
+  },
+  {
+   "name": "Tax on that 10 lakh with no other income, new regime: 12.5% on 10 lakh less the 4 lakh basic exemption = 75,000, plus 4% cess = 78,000",
+   "eval": "(function(){var R=TB.rdt.compute({\"asset\": \"house\", \"sdate\": \"2026-08-20\", \"gain\": 4000000, \"cgas\": 1500000, \"used\": 500000},'2026-12-25');var g=function(k){return R.items.filter(function(x){return x.key===k;})[0];};return (R.tax===78000) ? true : JSON.stringify(R);})()"
+  },
+  {
+   "name": "Land sold (86(4), X − Y): gain 40 lakh, net price 90 lakh, 13 lakh unused: 40 lakh × 13/90 = 5,77,778",
+   "eval": "(function(){var R=TB.rdt.compute({\"asset\": \"land\", \"sdate\": \"2026-08-20\", \"gain\": 4000000, \"net\": 9000000, \"cgas\": 1500000, \"used\": 200000},'2026-12-25');var g=function(k){return R.items.filter(function(x){return x.key===k;})[0];};return (R.taxable===577778) ? true : JSON.stringify(R);})()"
+  },
+  {
+   "name": "Land sold without a net price: no tax estimate",
+   "eval": "(function(){var R=TB.rdt.compute({\"asset\": \"land\", \"sdate\": \"2026-08-20\", \"gain\": 4000000, \"cgas\": 1500000},'2026-12-25');var g=function(k){return R.items.filter(function(x){return x.key===k;})[0];};return (R.taxable===null&&R.unused===1500000) ? true : JSON.stringify(R);})()"
+  },
+  {
+   "name": "Deposit used in full: both use rows say used in full and nothing is taxed",
+   "eval": "(function(){var R=TB.rdt.compute({\"asset\": \"house\", \"sdate\": \"2026-08-20\", \"cgas\": 1500000, \"used\": 1500000},'2026-12-25');var g=function(k){return R.items.filter(function(x){return x.key===k;})[0];};return (g('ubuy').status==='usedall'&&g('ubuild').status==='usedall'&&R.unused===0) ? true : JSON.stringify(R);})()"
+  },
+  {
+   "name": "New house bought 1 Sep 2026 and sold 1 Jan 2028, before 1 Sep 2029: sold too soon",
+   "eval": "(function(){var R=TB.rdt.compute({\"asset\": \"land\", \"sdate\": \"2026-08-20\", \"buy\": \"2026-09-01\", \"nsold\": \"2028-01-01\"},'2026-12-25');var g=function(k){return R.items.filter(function(x){return x.key===k;})[0];};return (g('khouse').status==='soon'&&R.soldHouse) ? true : JSON.stringify(R);})()"
+  },
+  {
+   "name": "Bonds bought 10 Dec 2026 and pledged 1 Feb 2027, inside five years (to 10 Dec 2031): sold too soon",
+   "eval": "(function(){var R=TB.rdt.compute({\"asset\": \"house\", \"sdate\": \"2026-08-20\", \"bond\": \"2026-12-10\", \"bsold\": \"2027-02-01\"},'2026-12-25');var g=function(k){return R.items.filter(function(x){return x.key===k;})[0];};return (g('kbond').last==='2031-12-10'&&g('kbond').status==='soon'&&R.soldBonds) ? true : JSON.stringify(R);})()"
+  },
+  {
+   "name": "Sold 10 Jan 2022, nothing bought: buy (10 Jan 2024) and build (10 Jan 2025) missed; nothing open",
+   "eval": "(function(){var R=TB.rdt.compute({\"asset\": \"house\", \"sdate\": \"2022-01-10\"},'2026-12-25');var g=function(k){return R.items.filter(function(x){return x.key===k;})[0];};return (g('buy').status==='missed'&&g('build').status==='missed'&&R.open.length===0) ? true : JSON.stringify(R);})()"
+  },
+  {
+   "name": "Bonds bought 5 Mar 2027, after 20 Feb 2027: too late",
+   "eval": "(function(){var R=TB.rdt.compute({\"asset\": \"land\", \"sdate\": \"2026-08-20\", \"bond\": \"2027-03-05\"},'2026-12-25');var g=function(k){return R.items.filter(function(x){return x.key===k;})[0];};return (g('bond').status==='late') ? true : JSON.stringify(R);})()"
+  },
+  {
+   "name": "Last day today: bonds due 20 Feb 2027, checked on 20 Feb 2027",
+   "eval": "(function(){var R=TB.rdt.compute({\"asset\": \"house\", \"sdate\": \"2026-08-20\"},'2027-02-20');var g=function(k){return R.items.filter(function(x){return x.key===k;})[0];};return (g('bond').status==='today'&&g('bond').statusText==='Last day today') ? true : JSON.stringify(R);})()"
+  },
+  {
+   "name": "Calendar file: one event per date ahead, own UIDs, lock-in events not worded as a last day",
+   "eval": "(function(){var R=TB.rdt.compute({asset:'house',sdate:'2026-08-20',bond:'2026-12-10'},'2026-12-25');var t=TB.rdt.ics(R.items,'2026-12-25');return (/UID:rdt-1-/.test(t)&&/SUMMARY:Bond lock-in ends/.test(t)&&/SUMMARY:Last day: Build a new house/.test(t)&&!/Last day: Bond/.test(t)) ? true : t;})()"
+  },
+  {
+   "name": "No sale date: asks for it",
+   "in": {
+    "sdate": ""
+   },
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

@@ -90,3 +90,7 @@ Spelling follows common Dogri practice: no nukta (ज, फ, ख, क, ग for �
 
 - [ ] Fixes made in the files above; `python3 build.py` (log line "i18n doi ...") and `node tests/lang_doi.js` pass.
 - [ ] STATUS = "reviewed"; reviewer and date: ____________________
+
+## round-64
+
+- [ ] `calc/reinvestment_deadline_tracker.py` (page doi/reinvestment-deadline-tracker/): the reinvestment last dates for a long-term gain (sections 82, 85, 86): the form labels, the status words, the clawback warnings and the two "Before you rely on it" sections. Machine-assisted draft: check the terms for "Capital Gains Account Scheme" (kept close to English), "lock-in" and "deposit", and that section numbers (82, 85, 86, 54, 54EC, 54F) are as in English.

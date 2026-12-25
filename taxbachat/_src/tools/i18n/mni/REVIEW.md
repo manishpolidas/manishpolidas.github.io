@@ -94,3 +94,7 @@ calculator, browser, device, profile, link, print, download. Kept in Latin: code
 - None found by the tests (tests/lang_mni.js, i18n_parity, i18n_fuzz, i18n_coverage): every result line, Copy result
   and WhatsApp text of the 20 calculators is in Manipuri for the input sets. Rare messages that the tests do not reach
   may still be English; they are wrapped in `lang="en-IN"`.
+
+## round-64
+
+- [ ] `calc/reinvestment_deadline_tracker.py` (page mni/reinvestment-deadline-tracker/): the reinvestment last dates for a long-term gain (sections 82, 85, 86): the form labels, the status words, the clawback warnings and the two "Before you rely on it" sections. Machine-assisted draft: check the terms for "Capital Gains Account Scheme" (kept close to English), "lock-in" and "deposit", and that section numbers (82, 85, 86, 54, 54EC, 54F) are as in English.

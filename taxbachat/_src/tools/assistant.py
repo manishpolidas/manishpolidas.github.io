@@ -1851,6 +1851,22 @@ Q("regime-switch-business-once", "regime", "I have business income. If I opt out
   kw="regime switch business freelancer trader opt out withdraw once 10-iea 202", s=["efile"])
 # ---- END round-63 business-regime-switch
 
+# ---- BEGIN round-64 reinvestment-deadline-tracker (sections 82, 85, 86 of the 2025 Act: the last dates to reinvest a gain)
+Q("reinvest-gain-last-dates", "invest", "I sold a house. By when must I buy the new one, buy bonds or use a Capital Gains Account?",
+  "Buy a house from one year before the sale to two years after it, or build one within three years (section 82, old 54; the "
+  "same dates under section 86, old 54F, for other assets). Section 85 (old 54EC) bonds must be bought within six months of the "
+  "sale, and a deposit doesn’t extend that. Money not spent on the house before you file goes into the Capital Gains Account "
+  "Scheme before you file and by your return’s due date; any of it still unused three years after the sale is taxed then. Keep "
+  "the new house three years and the bonds five.",
+  br=["section-54-new-house", "section-54f-house-from-any-asset", "section-54ec-bonds", "capital-gains-account-scheme"],
+  tl=["reinvestment-deadline-tracker", "capital-gains-exemption-calculator"],
+  alt=["54 last date to buy house", "54ec 6 months deadline", "capital gains account scheme last date", "cgas deposit due date",
+       "construct house within 3 years 54", "sell new house within 3 years", "54f deadline", "naya ghar kab tak kharidna hai",
+       "reinvestment deadline capital gains"],
+  kw="reinvest deadline last date house bonds 54 54ec 54f 82 85 86 capital gains account scheme cgas deposit due date three years",
+  s=["itd"])
+# ---- END round-64 reinvestment-deadline-tracker
+
 
 def _curly(x):
     if isinstance(x, str):

@@ -41,6 +41,10 @@ P_ORDER = ["property-purchase-tds-calculator", "swp-tax-calculator", "tds-late-i
            "gratuity-calculator", "ppf-ssy-keep-alive-checker",
            "tds-rest-of-year-calculator", "tax-year-converter"]
 
+# ---- BEGIN round-64 reinvestment-deadline-tracker
+SLUGS.append("reinvestment-deadline-tracker")
+P_ORDER.insert(0, "reinvestment-deadline-tracker")
+# ---- END round-64 reinvestment-deadline-tracker
 CALC = {s: load(s) for s in SLUGS}
 
 

@@ -45,7 +45,7 @@ def _optional(code, name):
     try:
         return importlib.import_module(full)
     except ModuleNotFoundError as e:
-        if e.name != full:
+        if not (e.name == full or full.startswith(f"{e.name}.")):  # the module, or a package it would be in, is missing
             raise
         return None
 
@@ -83,6 +83,7 @@ def add_season(en, nobiz, biz):
         if hasattr(pkg(c), "add_season"):
             pkg(c).add_season(en, nobiz, biz)
         _tables.pop(c, None)
+    runtime_tables.cache_clear()
 
 
 def min_coverage(code):
@@ -111,11 +112,157 @@ def guide_rel(code):
     return f"{code}/guide/" if code in codes() and any("" in rels for _, rels in mirrors(code)) else f"{code}/"
 
 
-def script(code):
-    """The language's browser scripts: its table (assets/i18n/<code>.js, written by build.py copy_assets() from
-    table(code)) and the runtime that applies it, static/i18n.js. (static/hi.js, the Hindi-only runtime, is still
-    built as assets/hi.js for tests/i18n_runtime.js; no page loads it.)"""
-    return (f"i18n/{code}.js", "i18n.js")
+def script(code, key=None):
+    """The language's browser scripts, in load order: its common runtime table (assets/i18n/<code>.js), the page's own
+    chunk when it has one (assets/i18n/<code>/<key>.js; key from chunk_key()), then the runtime that applies them,
+    static/i18n.js. All are written by build.py copy_assets() from runtime_tables(code). (static/hi.js, the Hindi-only
+    runtime with the whole table, is still built as assets/hi.js for tests/i18n_runtime.js; no page loads it.)"""
+    k = key if key in runtime_tables(code)[1] else None
+    return (f"i18n/{code}.js",) + ((f"i18n/{code}/{k}.js",) if k else ()) + ("i18n.js",)
+
+
+# ---- the browser's tables: a small common table plus one chunk per page module
+# The whole table is applied to every page's HTML at build time, so the browser needs only what scripts write once the
+# page is open. assets/i18n/<code>.js holds the entries that are not any one page's (the package's ui.E, words.W,
+# runtime.P and the like); each page module (calc/<slug>.py, home.py, hubs.py, guide.py, breaks/<slug>.py) gets its
+# own chunk, assets/i18n/<code>/<key>.js, loaded only on its pages. So the common table does not grow as pages are
+# translated. Values are the merged table's (a page module that overrides a shared entry keeps the override), and a
+# page's patterns stay in the merged table's order, before the common ones, so a page sees exactly the merged table
+# restricted to its own module and the common part (each pattern carries its place in the merged list). A text one calculator writes and only another page's module
+# translates stays English there at runtime: put it in that page's module too, or in ui.py when many pages write it
+# (tests/i18n_parity.js and tests/hindi.js show it as English left in the result).
+
+def page_modules(code):
+    """[(key, module, [English rels])] for every page module of the language that has E, W or P: calc/<slug>.py
+    (key: the slug) and home.py, hubs.py, guide.py, breaks/<slug>.py (key: "home", "hubs", "guide", "b-<slug>")."""
+    out = []
+    for s in pkg(code).SLUGS:
+        m = _optional(code, "calc." + s.replace("-", "_"))
+        if m is not None:
+            out.append((s, m, [f"{s}/"]))
+    for m, rels in mirrors(code):
+        name = m.__name__.rsplit(".", 1)[-1]
+        out.append(("b-" + name.replace("_", "-") if ".breaks." in m.__name__ else name, m, rels))
+    return out
+
+
+def chunk_key(code, en_rel):
+    """The key of the chunk a page in this language loads (for the page at the English rel en_rel), or None."""
+    for key, _, rels in page_modules(code):
+        if en_rel in rels:
+            return key
+    return None
+
+
+def _p(x):
+    return (x[0], x[1])
+
+
+# The texts the shared scripts write on every page in every language (site.js, tools.js, rbar.js: TB.t / TB.tf, or
+# English that assets/i18n.js translates on its first walk). Every language's table needs them (ui.py; {day} and
+# {year} are slots the script fills after translating); tests/i18n_coverage.py checks it.
+RUNTIME_KEYS = ("Language", "Yes", "No", "(file now)", "Skip to calculator", "Result", "See result", "Your inputs",
+                "Printed on {day}", "Information, not advice. Not an official computation or form.",
+                "Made with TaxBachat on {day}.", "Made with TaxBachat on {day}; figures for tax year {year}.")
+
+
+UI = None  # build.py's UI (its TOOLS give each calculator's scripts), set by build.py before copy_assets()
+SHARED_SCRIPTS = ("site.js", "tools.js", "tax.js", "rbar.js", "calc.js")  # scripts on every (or many) calculator pages
+_MIN_FRAG = 16
+
+
+@functools.lru_cache(maxsize=None)
+def _src(names):
+    """(source text, its string literals' plain-text pieces of at least _MIN_FRAG characters) of these static scripts."""
+    src = "\n".join((STATIC / n).read_text("utf-8") for n in names if (STATIC / n).is_file())
+    lits, exact = set(), set()
+    for m in re.finditer(r'"((?:[^"\\\n]|\\.)*)"|\'((?:[^\'\\\n]|\\.)*)\'', src):
+        for f in re.split(r"<[^>]*>|\\.", m.group(1) if m.group(1) is not None else m.group(2)):
+            f = f.strip()
+            if re.search(r"[A-Za-z]{2}", f):
+                exact.add(f)
+                if len(f) >= _MIN_FRAG:
+                    lits.add(f)
+    return src, tuple(lits), frozenset(exact)
+
+
+def _page_scripts(key):
+    """The calculator's own scripts (its tools.json entry's script and scripts), for the slug key; () otherwise."""
+    t = next((x for x in getattr(UI, "TOOLS", None) or () if x["slug"] == key), None)
+    return tuple(t.get("scripts", ())) + (t["script"],) if t else ()
+
+
+def _written_by(src, k):
+    """True when scripts (a _src() triple) write the table key k: k itself as a string literal or a piece of one
+    between tags, or one of their long literal pieces inside k (the script builds the text around it)."""
+    text, lits, exact = src
+    if not text:
+        return False
+    if k in exact or f'"{k}"' in text or f"'{k}'" in text:
+        return True
+    return any(f in k for f in lits)
+
+
+def _p_written_by(src, rx):
+    pre = engine.literal_prefix(rx)
+    return len(pre) >= 6 and re.search(r"[A-Za-z]{3}", pre) is not None and pre in src[0]
+
+
+@functools.lru_cache(maxsize=None)
+def runtime_tables(code):
+    """(common, chunks) for the browser: common is {"e", "w", "p"}; chunks maps a page module's key (page_modules())
+    to its {"e", "w", "p"}, for the keys that have any entry. Together they hold the whole of table(code).
+    Fragments (W) and patterns with no literal words at their start are common. An entry of a page module goes into
+    the common table instead when a shared script (SHARED_SCRIPTS) writes it, and
+    also into another calculator's chunk when that calculator's own scripts write it (_written_by: the key as a string
+    literal, or a long stretch of its text), so a text one page's module translates is there wherever it is written."""
+    T, p = table(code), pkg(code)
+    mods = page_modules(code)
+    shared = _src(SHARED_SCRIPTS)
+    base_e = set(getattr(getattr(p, "ui", None), "E", {}))
+    base_w = set(getattr(getattr(p, "words", None), "W", {}))
+    own_e = {key: set(getattr(m, "E", {})) - base_e for key, m, _ in mods}
+    own_w = {key: set(getattr(m, "W", {})) - base_w for key, m, _ in mods}
+    own_p = {key: [_p(x) for x in getattr(m, "P", [])] for key, m, _ in mods}
+    page_e = set().union(*own_e.values()) if own_e else set()
+    page_w = set().union(*own_w.values()) if own_w else set()
+    page_p = set().union(*[set(v) for v in own_p.values()]) if own_p else set()
+    page_e = {k for k in page_e if not _written_by(shared, k)}
+    # Patterns that do not start with a word ("^(\d+) months?$", "^1 month$", a date) are fragments any page may write:
+    # common, like the W fragments (all of W is common: it is small).
+    page_p = {x for x in page_p if not _p_written_by(shared, x[0]) and re.match(r"(?:<\w+>)?[A-Za-z]{3}", engine.literal_prefix(x[0]))}
+    page_w = set()
+    allp = [_p(x) for x in T.P]
+    chunks = {}
+    for key, m, _ in mods:
+        src = _src(_page_scripts(key))
+        e = (own_e[key] & page_e) | {k for k in page_e - own_e[key] if _written_by(src, k)}
+        w = own_w[key] & page_w
+        mine = set(own_p[key]) & page_p
+        mine |= {x for x in page_p - mine if _p_written_by(src, x[0])}
+        seen, pp = set(), []
+        for i, x in enumerate(allp):  # with its place in the merged table, so the runtime can merge in that order
+            if x in mine and x not in seen:
+                seen.add(x)
+                pp.append(x + (i,))
+        c = dict(e={k: T.E[k] for k in T.E if k in e}, w={k: T.W[k] for k in T.W if k in w}, p=pp)
+        if c["e"] or c["w"] or c["p"]:
+            chunks[key] = c
+    common_p, gone = [], set()
+    for i, x in enumerate(allp):
+        if x in page_p and x not in gone:
+            gone.add(x)   # its first copy (pages come first in the merged list) goes to the chunks
+            continue
+        common_p.append(x + (i,))
+    common = dict(e={k: v for k, v in T.E.items() if k not in page_e}, w={k: v for k, v in T.W.items() if k not in page_w},
+                  p=common_p)
+    return common, chunks
+
+
+def runtime_json(d):
+    """A table part as the JSON static/i18n.js reads ({"e", "w", "p"}); each pattern is [regex, template, place], the
+    place being its index in the merged table: a chunk's patterns are merged into the common ones by it."""
+    return json.dumps({"e": d["e"], "w": d["w"], "p": [list(x) for x in d["p"]]}, ensure_ascii=False, separators=(",", ":"))
 
 
 @functools.lru_cache(maxsize=None)
@@ -150,7 +297,11 @@ def _tail(code, slug, extra=""):
 
 
 def _crumb(code, ui, name):
-    return ui.crumb((ui.BASE + guide_rel(code), i18n.get(code)["native"]), (None, name))
+    # the language's own page (its guide from tools/_lang_<code>.py, or its home) when one is built; else plain text
+    import importlib.util
+    home = guide_rel(code) != f"{code}/"   # a home page at /<code>/ moves the guide to /<code>/guide/
+    rel = guide_rel(code) if importlib.util.find_spec(f"tools._lang_{code}") else f"{code}/" if home else None
+    return ui.crumb((ui.BASE + rel if rel else None, i18n.get(code)["native"]), (None, name))
 
 
 def _tool_page(code, ui, t):
@@ -184,6 +335,19 @@ def _calc_page(code, ui):
     return b
 
 
+_LABEL = re.compile(r'<label\b(?![^>]*\bdata-en=)([^>]*\bfor="[^"]+"[^>]*)>(.*?)</label>', re.S)
+
+
+def label_en(h):
+    """Each <label for> of the English form keeps its English text (without <small>) in data-en, which site.js reads
+    to decide whether a field is a rupee amount (the amount-in-words readout), as on the English page."""
+    def one(m):
+        t = re.sub(r"<small\b.*?</small>", "", m.group(2), flags=re.S)
+        t = " ".join(html.unescape(re.sub(r"<[^>]*>", "", t)).split())
+        return f'<label{m.group(1)} data-en="{html.escape(t)}">{m.group(2)}</label>' if t else m.group(0)
+    return _LABEL.sub(one, h)
+
+
 def calc_page(code, ui, slug):
     """The page dict for a calculator in this language (body without <main>: build.py wraps it as for tools/*.py)."""
     p = pkg(code).PAGES[slug]
@@ -194,8 +358,8 @@ def calc_page(code, ui, slug):
         body = _tool_page(code, ui, t)
         scripts = ui.rbar_scripts(t.get("rbar")) + ("tax.js", "tools.js") + tuple(t.get("scripts", ())) + (t["script"],)
         data, verified = t.get("data"), t["verified"]
-    return dict(rel=f"{code}/{slug}/", title=p["title"], desc=p["desc"], body=table(code).tr_html(body),
-                scripts=scripts + script(code), data=data, lang=i18n.get(code)["tag"], modified=verified, kind="tool",
+    return dict(rel=f"{code}/{slug}/", title=p["title"], desc=p["desc"], body=table(code).tr_html(label_en(body)),
+                scripts=scripts + script(code, slug), data=data, lang=i18n.get(code)["tag"], modified=verified, kind="tool",
                 code=code, wrap=True)
 
 
@@ -203,8 +367,8 @@ def calc_page(code, ui, slug):
 
 def mirror_page(code, en_rel, en):
     T = table(code)
-    return dict(rel=f"{code}/{en_rel}", title=T.tr(en["title"]), desc=T.tr(en["desc"]), body=T.tr_html(links(code, en["body"])),
-                scripts=tuple(en["scripts"]) + script(code), lang=i18n.get(code)["tag"], head=en["head"], kind=en["kind"],
+    return dict(rel=f"{code}/{en_rel}", title=T.tr(en["title"]), desc=T.tr(en["desc"]), body=T.tr_html(label_en(links(code, en["body"]))),
+                scripts=tuple(en["scripts"]) + script(code, chunk_key(code, en_rel)), lang=i18n.get(code)["tag"], head=en["head"], kind=en["kind"],
                 modified=en["modified"], code=code)
 
 

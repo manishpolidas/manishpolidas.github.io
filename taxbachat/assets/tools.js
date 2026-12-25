@@ -737,7 +737,6 @@
     // form's labelled fields; empty, hidden and untouched fields in closed sections are left out) and a footer that says
     // this is information, not advice, and not an official computation or form. It is removed after printing.
     if ($("tprint")) $("tprint").hidden = false;   // the button needs the script, so it stays hidden without it
-    var hiP = (D.documentElement.lang || "").slice(0, 2) === "hi";
     function printRows() {
       var rows = [];
       fields(form).forEach(function (f) {
@@ -751,14 +750,14 @@
         var shown = x;
         if (f.kind === "seg") { var pb = el.querySelector('button[aria-pressed="true"]') || el.querySelector("button"); shown = pb ? pb.textContent.trim() : x; }
         else if (f.kind === "sel") { var op = el.options[el.selectedIndex]; shown = op ? op.textContent.trim() : x; }
-        else if (f.kind === "chk") shown = x === "1" ? (hiP ? "हाँ" : "Yes") : (hiP ? "नहीं" : "No");
+        else if (f.kind === "chk") shown = TB.t(x === "1" ? "Yes" : "No");
         else if (f.kind === "num" && !el.hasAttribute("data-dec")) { var nv = TB.tax.parse(x, { neg: el.hasAttribute("data-neg") }); shown = isFinite(nv) ? nv.toLocaleString("en-IN") : x; }
         rows.push([labelOf(f), String(shown)]);
       });
       return rows;
     }
     window.addEventListener("beforeprint", function () {
-      TB.printSummary({ form: form, out: $("tout"), hi: hiP, year: TB.printYear(D.querySelector("#tout") || D.querySelector(".out")), rows: printRows() });
+      TB.printSummary({ form: form, out: $("tout"), year: TB.printYear(D.querySelector("#tout") || D.querySelector(".out")), rows: printRows() });
     });
     window.addEventListener("afterprint", TB.printDrop);
     if (cfg.init) cfg.init(ctx);

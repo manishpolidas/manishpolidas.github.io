@@ -1,6 +1,6 @@
 /* TaxBachat service worker. Scope: /taxbachat/ only. Keeps pages and files on this device so they open without a network.
    Nothing here sends anything anywhere: it only reads from this site and the copies already in this browser. */
-var CACHE = "tb-9784bf1d1f";
+var CACHE = "tb-1d47780160";
 var BASE = "/taxbachat/";
 var SHELL = [
  "/taxbachat/",
@@ -17,6 +17,7 @@ var SHELL = [
  "/taxbachat/offline/or/",
  "/taxbachat/offline/pa/",
  "/taxbachat/offline/as/",
+ "/taxbachat/offline/ur/",
  "/taxbachat/offline/kok/",
  "/taxbachat/tools.json",
  "/taxbachat/privacy/",
@@ -36,7 +37,8 @@ var SHELL = [
  "/taxbachat/assets/i18n/or.js?v=751aae76",
  "/taxbachat/assets/i18n/pa.js?v=8d925866",
  "/taxbachat/assets/i18n/ta.js?v=1d13fa4b",
- "/taxbachat/assets/i18n/te.js?v=347b07c0",
+ "/taxbachat/assets/i18n/te.js?v=06c38686",
+ "/taxbachat/assets/i18n/ur.js?v=46bc301f",
  "/taxbachat/assets/site.css?v=0fed98a6",
  "/taxbachat/assets/site.js?v=029627ba",
  "/taxbachat/assets/t/dg-whatif.js?v=1bd8d010",
@@ -52,7 +54,7 @@ var SHELL = [
  "/taxbachat/assets/fonts/barlow-latin-ext-700-normal.woff2?v=9b01ea2f"
 ];
 var OFFLINE = BASE + "offline/";
-var LANGS = ["hi", "bn", "mr", "te", "ta", "gu", "kn", "ml", "or", "pa", "as", "kok"];   // the built languages: an unopened address under BASE + code + "/" gets offline/<code>/
+var LANGS = ["hi", "bn", "mr", "te", "ta", "gu", "kn", "ml", "or", "pa", "as", "ur", "kok"];   // the built languages: an unopened address under BASE + code + "/" gets offline/<code>/
 function offlineFor(path) {
   for (var i = 0; i < LANGS.length; i++) if (path.indexOf(BASE + LANGS[i] + "/") === 0) return OFFLINE + LANGS[i] + "/";
   return OFFLINE;

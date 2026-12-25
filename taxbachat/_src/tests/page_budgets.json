@@ -97,8 +97,12 @@
    "gz": 61440
   },
   "assets/i18n/te.js": {
-   "raw": 236544,
-   "gz": 51200
+   "raw": 244736,
+   "gz": 52224
+  },
+  "assets/i18n/ur.js": {
+   "raw": 249856,
+   "gz": 62464
   },
   "assets/site.css": {
    "raw": 172032,

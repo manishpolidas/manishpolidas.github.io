@@ -1,0 +1,73 @@
+# Konkani (kok): native-speaker review checklist
+
+STATUS in `__init__.py` is `"draft"`: the Konkani was written with machine help (from the English keys, with the Hindi
+package as the structural model) and has not been read by a Konkani speaker. Set it to `"reviewed"` (with the date and
+reviewer below) only once every box is ticked.
+
+Variety: standard Goan Konkani in Devanagari, the script of the Eighth Schedule and of the Goa Official Language Act.
+Everyday words were preferred over Sanskritised ones, and over Marathi or Hindi forms (e.g. आसा/ना, जाल्यार, देखून,
+म्हयनो, पगार, भाडें, लुकसाण, आगाव कर, न्हय, पळयात).
+
+## What to read
+
+- [ ] `ui.py` (E): labels, buttons, hints, the result sentences of the first six calculators, the menu and footer, the
+      shared-script words (site.RUNTIME_KEYS) and the offline page (offline/kok/).
+- [ ] `runtime.py` (P): the templates of each pattern. `$1`, `$2`.. are numbers, dates or words the calculator fills in;
+      check each sentence with an example input. The last block holds the Copy result / WhatsApp share sentences.
+- [ ] `words.py` (W): "new"/"old" (नवी/पोरणी, agreeing with पद्दत), months, states.
+- [ ] `calc/<slug>.py`, one per page (20): PAGE (title, desc, h1, lede, small, secs) and the page's own E, W, P.
+- [ ] Each built page at `kok/<slug>/`, read in a browser with the example inputs and a few of your own.
+
+## Terms chosen (check these first)
+
+| English | Konkani used | Note |
+|---|---|---|
+| tax regime | पद्दत (नवी पद्दत / पोरणी पद्दत) | feminine; see "Grammar" below |
+| income tax | आयकर | उत्पन्न कर is the alternative |
+| income | उत्पन्न | |
+| salary / basic pay | पगार / मूळ पगार | |
+| deduction / exemption / rebate | वजावट / सूट / सूट (rebate) | rebate keeps the English in brackets |
+| advance tax | आगाव कर (advance tax) | |
+| self-assessment tax | स्व-मूल्यांकन कर | |
+| professional tax | वेवसाय कर (professional tax) | |
+| employer | मालक | also used for "owner" on the business-structure page |
+| business / profession | धंदो / वेवसाय | |
+| profit / gain / loss | नफो / फायदो / लुकसाण | business profit = नफो; capital gain = भांडवली फायदो |
+| short-term / long-term | अल्प मुदतीचो / दीर्घ मुदतीचो | |
+| listed / unlisted shares | वळेरेंतले / वळेरे भायले (listed/unlisted) | |
+| section (of the Act) | कलम | Act = कायदो (आयकर कायदो, 2025) |
+| assessment year / financial year | मूल्यांकन वर्स / आर्थीक वर्स | |
+| stamp duty | मुद्रांक शुल्क | |
+| property tax (municipal) | घरपट्टी / नगरपालिकेचो कर | |
+| refund | परतावो (refund) | |
+| instalment | हप्तो | |
+| receipts (business) | येणें (receipts) | |
+| dearness allowance | म्हारगाय भत्तो (DA) | |
+
+Loanwords kept as people say them: कॅल्क्युलेटर, ग्रॅच्युइटी, पेन्शन, स्लॅब, फंड, शेअर, टर्नओव्हर, बोनस, पॉलिसी,
+प्रिमियम, स्टेटमेंट, पेमेंट, रिटर्न, ब्राउझर, डिव्हायस, ऑफलायन, ॲप, क्रिप्टो, एक्सचेंज. Abbreviations and form names
+stay in Latin letters (TDS, HRA, PF, NPS, ITR-2, Form 16, Form 141, 80C).
+
+## Grammar to check
+
+- [ ] Regime adjectives: the W fragments give the direct forms नवी/पोरणी, so templates were written to keep them in the
+      direct case ("कर ($1 पद्दत)", "$1 पद्दत स्वस्त") instead of the oblique (नव्या पद्दतींत). Read each such
+      template for naturalness.
+- [ ] "$1 वर्सां" is used for "1 year" too (the regex captures "years?"); same with "$1 म्हयने" in a few places.
+- [ ] Gender and number of words filled in for `$n` (e.g. "$1 चो/ची/चें").
+- [ ] Copy result: a line with no own entry is translated label by label ("label: value").
+
+## What to check everywhere
+
+- [ ] Meaning: the Konkani says what the English says, no more and no less; hedged English stays hedged.
+- [ ] Register: plain everyday Konkani; the English term in brackets where readers know it better.
+- [ ] Legal names exact: section numbers, form names, Act names and years as in English.
+- [ ] Numbers: Latin digits with Indian grouping (₹12,00,000; ₹1.5 लाख; कोटी for crore). Never Devanagari digits.
+- [ ] Dates: "31 जुलय 2027" (`kok_date()`); months जानेवारी … डिसेंबर.
+- [ ] Every page says it is information, not advice (ही म्हायती, सल्लो न्हय), and that the English page prevails.
+- [ ] One spelling per word across files.
+
+## After review
+
+- [ ] Fixes made; `python3 build.py`, `node tests/lang_kok.js` and `node tests/i18n_parity.js --lang kok` pass.
+- [ ] STATUS = "reviewed"; reviewer and date: ____________________

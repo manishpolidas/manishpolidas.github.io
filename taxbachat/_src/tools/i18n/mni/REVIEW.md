@@ -94,3 +94,7 @@ calculator, browser, device, profile, link, print, download. Kept in Latin: code
 - None found by the tests (tests/lang_mni.js, i18n_parity, i18n_fuzz, i18n_coverage): every result line, Copy result
   and WhatsApp text of the 20 calculators is in Manipuri for the input sets. Rare messages that the tests do not reach
   may still be English; they are wrapped in `lang="en-IN"`.
+
+## round-64
+
+- [ ] `calc/business_limits_meter.py` (business-limits-meter): the business limits meter: PAGE, the form, the status of each limit, the notes and the four patterns (verdict, receipts line, share of receipts, share text).

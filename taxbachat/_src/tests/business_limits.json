@@ -1,0 +1,283 @@
+{
+ "page": "business-limits-meter/",
+ "fn": "business-limits-meter",
+ "tol": 0,
+ "cases": [
+  {
+   "name": "Example: trader, ₹65 lakh so far + ₹45 lakh = ₹1.1 crore, 10% cash. Presumptive limit ₹2 crore (cash over 5%); audit limit ₹1 crore, crossed but excused on the scheme (profit taken as 6% of ₹99 lakh + 8% of ₹11 lakh = ₹6,82,000); books ₹25 lakh and ₹2,50,000 crossed (on the scheme: probably, level 1); GST goods ₹40 lakh in Maharashtra crossed. Crossed 4 of 5 (audit, books turnover, books income, GST)",
+   "in": {
+    "kind": "goods",
+    "state": "MH",
+    "sofar": 6500000,
+    "rest": 4500000,
+    "cashp": 10,
+    "cpay": false,
+    "profit": "",
+    "oth": 0,
+    "used": false
+   },
+   "expect": {
+    "n.total": 11000000,
+    "n.plim": 20000000,
+    "n.alim": 10000000,
+    "n.audit": 0,
+    "n.tlim": 2500000,
+    "n.ilim": 250000,
+    "n.books": 1,
+    "n.glim": 4000000,
+    "n.deemed": 682000,
+    "n.crossed": 4,
+    "n.limits": 5,
+    "n.gst": 1,
+    "verdict": "~4 of 5"
+   }
+  },
+  {
+   "name": "Trader, ₹30 lakh, all by bank: presumptive ₹3 crore, audit ₹10 crore; profit 6% = ₹1,80,000 under ₹2,50,000; books turnover ₹25 lakh crossed; GST ₹40 lakh not crossed. 1 of 5",
+   "in": {
+    "kind": "goods",
+    "state": "MH",
+    "sofar": 2000000,
+    "rest": 1000000,
+    "cashp": 0,
+    "cpay": false,
+    "profit": "",
+    "oth": 0,
+    "used": false
+   },
+   "expect": {
+    "n.plim": 30000000,
+    "n.alim": 100000000,
+    "n.deemed": 180000,
+    "n.crossed": 1,
+    "n.limits": 5,
+    "n.gst": 0
+   }
+  },
+  {
+   "name": "Same, but more than 5% of payments in cash: audit limit back to ₹1 crore (section 63(1) Table Sl. 1(b)(ii)); presumptive stays ₹3 crore",
+   "in": {
+    "kind": "goods",
+    "state": "MH",
+    "sofar": 2000000,
+    "rest": 1000000,
+    "cashp": 0,
+    "cpay": true,
+    "profit": "",
+    "oth": 0,
+    "used": false
+   },
+   "expect": {
+    "n.plim": 30000000,
+    "n.alim": 10000000
+   }
+  },
+  {
+   "name": "Services business in Manipur: GST services limit ₹10 lakh (ne4); ₹12 lakh crosses it",
+   "in": {
+    "kind": "svc",
+    "state": "MN",
+    "sofar": 800000,
+    "rest": 400000,
+    "cashp": 0,
+    "cpay": false,
+    "profit": "",
+    "oth": 0,
+    "used": false
+   },
+   "expect": {
+    "n.glim": 1000000,
+    "n.gst": 1
+   }
+  },
+  {
+   "name": "Goods in Telangana (p20): GST goods limit ₹20 lakh",
+   "in": {
+    "kind": "goods",
+    "state": "TG",
+    "sofar": 1500000,
+    "rest": 0,
+    "cashp": 0,
+    "cpay": false,
+    "profit": "",
+    "oth": 0,
+    "used": false
+   },
+   "expect": {
+    "n.glim": 2000000,
+    "n.gst": 0
+   }
+  },
+  {
+   "name": "Mixed goods and services, normal state: GST limit ₹20 lakh (services or both)",
+   "in": {
+    "kind": "mixed",
+    "state": "KA",
+    "sofar": 2100000,
+    "rest": 0,
+    "cashp": 0,
+    "cpay": false,
+    "profit": "",
+    "oth": 0,
+    "used": false
+   },
+   "expect": {
+    "n.glim": 2000000,
+    "n.gst": 1
+   }
+  },
+  {
+   "name": "Doctor (section 62(4) list), ₹60 lakh receipts, no cash: presumptive limit ₹75 lakh; audit limit ₹50 lakh crossed but excused at 50% (₹30 lakh); books probably (level 1: on the presumptive scheme, as the books of account checker reads it); GST services ₹20 lakh crossed. Crossed: audit, GST = 2 of 3",
+   "in": {
+    "kind": "spec",
+    "state": "MH",
+    "sofar": 4000000,
+    "rest": 2000000,
+    "cashp": 0,
+    "cpay": false,
+    "profit": "",
+    "oth": 0,
+    "used": false
+   },
+   "expect": {
+    "n.plim": 7500000,
+    "n.alim": 5000000,
+    "n.audit": 0,
+    "n.deemed": 3000000,
+    "n.books": 1,
+    "n.tlim": 0,
+    "n.crossed": 2,
+    "n.limits": 3
+   }
+  },
+  {
+   "name": "Doctor at ₹60 lakh declaring ₹20 lakh, below 50%: audit needed (section 58(3) for a profession is level 2 in TB.auditRule)",
+   "in": {
+    "kind": "spec",
+    "state": "MH",
+    "sofar": 4000000,
+    "rest": 2000000,
+    "cashp": 0,
+    "cpay": false,
+    "profit": 2000000,
+    "oth": 0,
+    "used": false
+   },
+   "expect": {
+    "n.audit": 2,
+    "n.books": 2
+   }
+  },
+  {
+   "name": "Freelance writer (not on the list), ₹55 lakh: no presumptive scheme; audit over ₹50 lakh needed; profit not entered so income test not checked",
+   "in": {
+    "kind": "prof",
+    "state": "MH",
+    "sofar": 3000000,
+    "rest": 2500000,
+    "cashp": 0,
+    "cpay": false,
+    "profit": "",
+    "oth": 0,
+    "used": false
+   },
+   "expect": {
+    "n.plim": 0,
+    "n.alim": 5000000,
+    "n.audit": 2,
+    "n.deemed": 0,
+    "n.crossed": 3,
+    "n.limits": 3
+   }
+  },
+  {
+   "name": "Trader ₹50 lakh declaring ₹2 lakh (below 6% = ₹3 lakh) with other income ₹5 lakh: total income ₹7 lakh above ₹4 lakh exemption: probably audit (level 1), books needed this year (level 2)",
+   "in": {
+    "kind": "goods",
+    "state": "MH",
+    "sofar": 3000000,
+    "rest": 2000000,
+    "cashp": 0,
+    "cpay": false,
+    "profit": 200000,
+    "oth": 500000,
+    "used": false
+   },
+   "expect": {
+    "n.deemed": 300000,
+    "n.audit": 1,
+    "n.books": 2
+   }
+  },
+  {
+   "name": "Same, having used the scheme in the last five years: audit needed (section 58(7), (8))",
+   "in": {
+    "kind": "goods",
+    "state": "MH",
+    "sofar": 3000000,
+    "rest": 2000000,
+    "cashp": 0,
+    "cpay": false,
+    "profit": 200000,
+    "oth": 500000,
+    "used": true
+   },
+   "expect": {
+    "n.audit": 2
+   }
+  },
+  {
+   "name": "Trader at exactly ₹1 crore by 'exceeds': audit limit not crossed; ₹2 crore presumptive with 10% cash",
+   "in": {
+    "kind": "goods",
+    "state": "MH",
+    "sofar": 10000000,
+    "rest": 0,
+    "cashp": 10,
+    "cpay": false,
+    "profit": "",
+    "oth": 0,
+    "used": false
+   },
+   "expect": {
+    "n.alim": 10000000,
+    "n.plim": 20000000
+   }
+  },
+  {
+   "name": "Over the presumptive ₹2 crore with 20% cash: ₹2.5 crore; audit needed by turnover (level 2)",
+   "in": {
+    "kind": "goods",
+    "state": "MH",
+    "sofar": 20000000,
+    "rest": 5000000,
+    "cashp": 20,
+    "cpay": false,
+    "profit": "",
+    "oth": 0,
+    "used": false
+   },
+   "expect": {
+    "n.audit": 2,
+    "n.plim": 20000000
+   }
+  },
+  {
+   "name": "Nothing entered: empty",
+   "in": {
+    "kind": "goods",
+    "state": "MH",
+    "sofar": 0,
+    "rest": 0,
+    "cashp": 0,
+    "cpay": false,
+    "profit": "",
+    "oth": 0,
+    "used": false
+   },
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

@@ -75,3 +75,7 @@ SIP, SWP, NAV, and the English legal quotes on the TDS page.
 
 - [ ] Fixes made in the files above; `python3 build.py` (mr enabled) and `node tests/lang_mr.js` pass.
 - [ ] STATUS = "reviewed"; reviewer and date: ____________________
+
+## round-64
+
+- [ ] `calc/business_limits_meter.py` (business-limits-meter): the business limits meter: PAGE, the form, the status of each limit, the notes and the four patterns (verdict, receipts line, share of receipts, share text).

@@ -36,6 +36,10 @@ P_ORDER = ["property-purchase-tds-calculator", "swp-tax-calculator", "tds-late-i
            "presumptive-tax-calculator", "senior-citizen-tax-calculator", "home-loan-tax-calculator",
            "gratuity-calculator", "ppf-ssy-keep-alive-checker",
            "tds-rest-of-year-calculator", "tax-year-converter"]
+# ---- BEGIN round-64 business-limits-meter
+SLUGS.append("business-limits-meter")
+P_ORDER.insert(0, "business-limits-meter")
+# ---- END round-64 business-limits-meter
 
 CALC = {s: load(s) for s in SLUGS}
 assert set(P_ORDER) <= set(SLUGS) and not [s for s in SLUGS if s not in P_ORDER and CALC[s].P]

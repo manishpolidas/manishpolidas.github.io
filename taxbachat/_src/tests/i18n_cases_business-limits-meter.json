@@ -1,0 +1,18 @@
+{
+ "_about": "round-64 business-limits-meter: input sets for tests/i18n_parity.js in every language (add-only).",
+ "business-limits-meter": [
+  "@example",
+  "kind=goods&state=MH&sofar=2000000&rest=1000000&cashp=0",
+  "kind=goods&state=MH&sofar=2000000&rest=1000000&cashp=0&cpay=1",
+  "kind=svc&state=MN&sofar=800000&rest=400000",
+  "kind=mixed&sofar=2100000",
+  "kind=spec&state=KA&sofar=4000000&rest=2000000",
+  "kind=spec&state=KA&sofar=4000000&rest=2000000&profit=2000000",
+  "kind=prof&state=DL&sofar=3000000&rest=2500000",
+  "kind=goods&state=GJ&sofar=3000000&rest=2000000&profit=200000&oth=500000",
+  "kind=goods&state=GJ&sofar=3000000&rest=2000000&profit=200000&oth=500000&used=1",
+  "kind=goods&state=TG&sofar=20000000&rest=5000000&cashp=20",
+  "kind=goods&state=UP&sofar=1500000&rest=200000&cashp=4",
+  ""
+ ]
+}

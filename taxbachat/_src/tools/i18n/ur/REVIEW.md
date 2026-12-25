@@ -55,3 +55,7 @@ reviewer below) only once every box is ticked.
 - [ ] Fixes made in the files above; `python3 build.py`, `node tests/lang_ur.js` and
       `node tests/i18n_parity.js --lang ur` pass.
 - [ ] STATUS = "reviewed"; reviewer and date: ____________________
+
+## round-64
+
+- [ ] `calc/business_limits_meter.py` (business-limits-meter): the business limits meter: PAGE, the form, the status of each limit, the notes and the four patterns (verdict, receipts line, share of receipts, share text).

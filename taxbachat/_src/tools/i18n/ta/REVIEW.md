@@ -70,3 +70,7 @@ section numbers, form names (ITR-1, Form 16, Form 121), TDS, TCS, HRA, PF, NPS, 
 - [ ] Fixes made in the files above; `python3 build.py` (log line "i18n ta (Tamil): 20 of 20 pages published") and
       `node tests/lang_ta.js` pass.
 - [ ] STATUS = "reviewed"; reviewer and date: ____________________
+
+## round-64
+
+- [ ] `calc/business_limits_meter.py` (business-limits-meter): the business limits meter: PAGE, the form, the status of each limit, the notes and the four patterns (verdict, receipts line, share of receipts, share text).

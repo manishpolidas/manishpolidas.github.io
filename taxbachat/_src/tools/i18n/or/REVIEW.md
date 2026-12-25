@@ -86,3 +86,7 @@ statutory quotations on the TDS late-fee page ("every month or part of a month",
 ## Review record
 
 - Reviewer: ______  Date: ______  Pages read: ______
+
+## round-64
+
+- [ ] `calc/business_limits_meter.py` (business-limits-meter): the business limits meter: PAGE, the form, the status of each limit, the notes and the four patterns (verdict, receipts line, share of receipts, share text).

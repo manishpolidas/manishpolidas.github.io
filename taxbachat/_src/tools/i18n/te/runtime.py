@@ -316,6 +316,8 @@ P_FIRST = [
     (r"^I checked my last-minute tax saving before 31 March\. Check yours:(.*)$", "31 మార్చి లోపు చివరి నిమిషం పన్ను ఆదాను నేను సరిచూసుకున్నాను. మీరూ చూడండి:$1"),
     (r"^Pay " + A + r" by " + D + r": my advance tax for (\d{4}-\d{2})\.$", "$2 లోగా $1 కట్టాలి: $3 కి నా ముందస్తు పన్ను."),
     (r"^((?:PPF|Sukanya|Your co-owner’s share): [^:]+): (.+)$", "$1: $2"),
+    # tax-year-converter rows, copied as "label: value": the value is translated too.
+    (r"^(Date or year|Year|Law|Assessment year|Financial year \(previous year\)): (.+)$", "$1: $2"),
     (r"^" + A + r",? once or for each year missed: check with your post office or bank$", "$1, ఒకసారి లేదా తప్పిన ప్రతి సంవత్సరానికి: మీ పోస్టాఫీసు లేదా బ్యాంకును అడగండి"),
 ]
 # ==== end round 60 ====

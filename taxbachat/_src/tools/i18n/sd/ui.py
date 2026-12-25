@@ -703,3 +703,52 @@ E.update({
     "Your return so far: CAGR and XIRR": "اڃا تائين توهان جو منافعو: CAGR ۽ XIRR",
 })
 # ==== end round 62 ====
+
+
+# ==== A4: words the shared scripts write in every language (site.js, tools.js, rbar.js; add-only block) ====
+# The English keys are the same for every language: tools/i18n/README.md "Runtime" lists them (RUNTIME_KEYS in
+# tools/i18n/site.py), and tests/i18n_coverage.py checks each built language has them.
+E.update({
+    "(file now)": "(هاڻي ريٽرن ڀريو)",
+    "Skip to calculator": "ڪيلڪيوليٽر ڏانهن وڃو",
+    "Result": "نتيجو",
+    "See result": "نتيجو ڏسو",
+    "Your inputs": "توهان جي ڏنل معلومات",
+    "Printed on {day}": "پرنٽ جي تاريخ: {day}",
+    "Information, not advice. Not an official computation or form.": "معلومات، صلاح نه. هي ڪو سرڪاري حساب يا فارم ناهي.",
+    "Made with TaxBachat on {day}.": "TaxBachat سان {day} تي ٺاهيو ويو.",
+    "Made with TaxBachat on {day}; figures for tax year {year}.": "TaxBachat سان {day} تي ٺاهيو ويو؛ انگ ٽيڪس سال {year} لاءِ.",
+})
+# ==== end A4 ====
+
+
+# ==== Sindhi: the offline fallback page, offline/sd/ (the English tools/offline.py page with this table applied) ====
+E.update({
+    "Working offline": "آف لائن استعمال",
+    "You are offline, or this page has not been opened here before": "توهان آف لائن آهيو، يا هي صفحو هتي اڳ ۾ نه کوليو ويو آهي",
+    "TaxBachat keeps the pages you have already opened on this device, so they still open when the network is gone. This one has not been opened here yet, so there is no copy to show. Connect and open it once, and it will be there next time.":
+        "TaxBachat توهان جا اڳ ۾ کوليل صفحا هن ئي ڊوائيس تي رکي ٿو، تنهنڪري نيٽ ورڪ نه هجي تڏهن به اهي کلن ٿا. هي صفحو هتي اڃا نه کوليو ويو آهي، تنهنڪري ڏيکارڻ لاءِ ڪا ڪاپي ناهي. نيٽ ورڪ سان ڳنڍجي ان کي هڪ ڀيرو کوليو، ايندڙ ڀيري اهو هتي هوندو.",
+    "Go to the home page": "مکيه صفحي ڏانهن وڃو",
+    "How offline use works": "آف لائن استعمال ڪيئن ٿئي ٿو",
+    "The first time you open a page, your browser keeps a copy of it, and of the scripts and styles it needs, on this device only.":
+        "جڏهن توهان پهريون ڀيرو ڪو صفحو کوليو ٿا، توهان جو برائوزر ان جي، ۽ ان لاءِ گهربل اسڪرپٽس ۽ اسٽائلز جي، ڪاپي رڳو هن ئي ڊوائيس تي رکي ٿو.",
+    "With a network, you always get the latest page. Without one, you get the saved copy, and the page says “Available offline”.":
+        "نيٽ ورڪ هجي ته توهان کي هميشه تازو صفحو ملي ٿو. نه هجي ته محفوظ ڪاپي ملي ٿي، ۽ صفحي تي “آف لائن موجود” لکيل هوندو آهي.",
+    "The calculators work the same offline: they run in your browser, and what you type is never sent anywhere.":
+        "ڪيلڪيوليٽر آف لائن به ساڳيءَ طرح هلن ٿا: اهي توهان جي برائوزر ۾ هلن ٿا، ۽ توهان جيڪو لکو ٿا اهو ڪٿي به نٿو موڪليو وڃي.",
+    "The PDF reader and the photo reader (OCR) are large. They are saved only after you have used them once.":
+        "PDF ريڊر ۽ تصوير ريڊر (OCR) وڏا آهن. اهي هڪ ڀيرو استعمال ڪرڻ کان پوءِ ئي محفوظ ٿين ٿا.",
+    "Figures and dates on a saved page are as they were when you last opened it. Check the home page when you are back online.":
+        "محفوظ صفحي جا انگ ۽ تاريخون اهي ئي آهن جيڪي آخري ڀيري کولڻ وقت هيون. وري آن لائن ٿيڻ تي مکيه صفحو ڏسو.",
+    "Install it like an app": "ان کي ايپ وانگر انسٽال ڪريو",
+    "On a phone or computer where your browser allows it, an “Install app” button appears at the bottom of the page. It adds a TaxBachat icon to your home screen or desktop. It is the same site, opened in its own window, and it is not an official app of any government body.":
+        "جنهن فون يا ڪمپيوٽر تي توهان جو برائوزر اجازت ڏئي، اتي صفحي جي هيٺان “ايپ انسٽال ڪريو” جو بٽڻ اچي ٿو. اهو توهان جي هوم اسڪرين يا ڊيسڪ ٽاپ تي TaxBachat جو آئڪن شامل ڪري ٿو. اها ساڳي سائيٽ آهي، پنهنجي الڳ ونڊو ۾ کلي ٿي، ۽ اها ڪنهن سرڪاري اداري جي سرڪاري ايپ ناهي.",
+    "Remove the saved copy": "محفوظ ڪاپي هٽايو",
+    "Clear this site’s data in your browser.": "پنهنجي برائوزر ۾ هن سائيٽ جو ڊيٽا صاف ڪريو.",
+    "explains what is kept and how to clear it. Information, not advice.": "ٻڌائي ٿو ته ڇا رکيو وڃي ٿو ۽ ان کي ڪيئن صاف ڪجي. معلومات، صلاح نه.",
+    "Works offline and installable | TaxBachat": "آف لائن به هلي ٿو، انسٽال ٿي سگهي ٿو | TaxBachat",
+    "Works offline and installable": "آف لائن به هلي ٿو، انسٽال ٿي سگهي ٿو",
+    "TaxBachat keeps the pages you open on your own device, so they open without a network. How it works, and how to install it or clear it.":
+        "TaxBachat توهان جا کوليل صفحا توهان جي پنهنجي ڊوائيس تي رکي ٿو، تنهنڪري اهي نيٽ ورڪ کان سواءِ کلن ٿا. اهو ڪيئن ڪم ڪري ٿو، ۽ ان کي ڪيئن انسٽال يا صاف ڪجي.",
+})
+# ==== end offline ====

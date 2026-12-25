@@ -69,6 +69,12 @@ const CASES = {
     "amt=5000&due_on=2027-03-10&st=late&ded_on=2027-03-15&paid_on=2027-05-20&form=138&filed=2028-01-20&whole=2000",
     "amt=5000&due_on=2026-06-10&st=late&ded_on=2026-08-05&paid_on=2026-10-20&ret_due=2026-11-15&filed=2026-11-25&whole=90000",
     "amt=50000&due_on=2026-05-31&st=late&ded_on=2026-06-01&paid_on=2026-06-05&form=144", "amt=50000&due_on=2026-05-31&st=late&ded_on=2026-06-01&paid_on=2026-06-05&mc=date"],
+  "property-purchase-tds-calculator": [ex("property-purchase-tds-calculator"), "", "price=4000000", "price=4900000&sdv=5200000",
+    "price=4900000&sdv=4000000", "price=6000000&sdv=5500000", "land=agri&price=7500000", "res=nri&price=7500000",
+    "price=8000000&bs_1=50&bs_2=50", "price=8000000&bs_1=30&bs_2=30&am_1=4000000&dt_1=2026-06-15&am_2=4000000&dt_2=2027-03-20",
+    "price=7500000&ss_1=60&ss_2=40&sp_2=n&am_1=2500000&dt_1=2026-12-10&am_2=5000000&dt_2=2027-01-31",
+    "price=7500000&am_1=1000000&am_2=2000000", "price=6000000&sdv=600000000&am_1=100000&dt_1=2026-05-01",
+    "price=9000000&sdv=12000000&bs_1=40&bs_2=60&ss_1=50&ss_2=50&sp_1=n&am_1=3000000&dt_1=2026-04-05&am_2=6000000&dt_2=2026-09-30"],
   "business-structure-tax-comparison": [ex("business-structure-tax-comparison"), "", "pr=3000000&own=1", "pr=3000000&own=1&turn=20000000&cash=1000000",
     "pr=600000&own=1&turn=5000000&kind=prof", "pr=3000000&own=1&turn=400000000", "pr=300000&own=1&turn=20000000", "pr=3000000&own=1&turn=2000000",
     "pr=3000000&own=2&cap=1000000&ir=15", "pr=300000&own=2&cap=5000000&ir=12", "pr=3000000&own=2&rem=5000000", "pr=200000&own=2&rem=300000",
@@ -80,10 +86,10 @@ if (!fs.existsSync(path.resolve(__dirname, "../../" + LC))) { console.log("SKIP:
 // Every built Sindhi calculator page needs at least one input set above.
 {
   const hiDir = path.resolve(__dirname, "../../" + LC);
-  const missing = fs.readdirSync(hiDir).filter((d) => fs.existsSync(path.join(hiDir, d, "index.html")) && !CASES[d]);
+  const missing = fs.readdirSync(hiDir).filter((d) => tools.some((t) => t.slug === d) && fs.existsSync(path.join(hiDir, d, "index.html")) && !CASES[d]);
   if (missing.length) { console.log("FAIL: Sindhi calculator page(s) with no CASES entry in tests/lang_sd.js: " + missing.join(", ")); process.exit(1); }
 }
-// The built files: each Sindhi page is small (the table is in the shared, cached assets/i18n/sd.js, run by assets/i18n.js,
+// The built files: each Sindhi page is small (the table is in the shared, cached assets/i18n/sd.js and the page's own chunk assets/i18n/sd/<slug>.js, run by assets/i18n.js,
 // not in the page), and the menu and footer labels are in Sindhi.
 const MENU_EN = ["Tax breaks", "Tax calendar", "Ask a question", "Tax myths", "Tax quiz", "Your home", "Home loan",
   "Tax breaks by state", "Ask TaxBachat"];
@@ -98,7 +104,7 @@ const MENU_EN = ["Tax breaks", "Tax calendar", "Ask a question", "Tax myths", "T
     if (!fs.existsSync(f)) continue;
     const h = fs.readFileSync(f, "utf8");
     if (h.length > 100 * 1024) bad.push(d + ": " + h.length + " bytes (over 100 KB)");
-    if (d !== "../offline/" + LC && !/<script src="[^"]*assets\/i18n\/sd\.js\?v=[0-9a-f]+" defer><\/script><script src="[^"]*assets\/i18n\.js\?v=[0-9a-f]+" defer>/.test(h)) bad.push(d + ": does not load assets/i18n/sd.js then assets/i18n.js");
+    if (d !== "../offline/" + LC && !/<script src="[^"]*assets\/i18n\/sd\.js\?v=[0-9a-f]+" defer><\/script>(?:<script src="[^"]*assets\/i18n\/sd\/[a-z0-9-]+\.js\?v=[0-9a-f]+" defer><\/script>)?<script src="[^"]*assets\/i18n\.js\?v=[0-9a-f]+" defer>/.test(h)) bad.push(d + ": does not load assets/i18n/sd.js (+ its chunk, assets/i18n/sd/<slug>.js) then assets/i18n.js");
     const text = new Set(h.replace(/<(script|style|noscript)\b[\s\S]*?<\/\1>/g, "").split(/<[^>]*>/).map((t) => t.trim()));
     const left = MENU_EN.filter((t) => text.has(t));
     if (left.length) bad.push(d + ": English labels left: " + left.join(", "));

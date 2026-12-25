@@ -38,6 +38,13 @@ P_ORDER = ["swp-tax-calculator", "tds-late-interest-fee-calculator", "business-s
            "presumptive-tax-calculator", "senior-citizen-tax-calculator", "home-loan-tax-calculator",
            "gratuity-calculator", "ppf-ssy-keep-alive-checker",
            "tds-rest-of-year-calculator", "tax-year-converter"]
+# ---- BEGIN hi-expansion calc01
+_C01 = ["salary-structure-optimiser", "pro-salary-restructuring", "regime-breakeven-finder", "professional-tax-planning",
+        "bonus-tax-calculator", "salary-slip-decoder", "special-allowances-calculator",
+        "salary-allowances-tax-free-calculator"]
+SLUGS.extend(_C01)
+P_ORDER[0:0] = _C01
+# ---- END
 
 # ---- BEGIN hi-expansion calc03
 SLUGS.extend(['two-employers-tax-calculator', 'employee-tax-briefing-pack', 'leave-encashment-calculator', 'full-and-final-settlement-calculator', 'salary-arrears-relief-calculator', 'rent-receipt-generator', 'pro-family-multi-year-plan', 'pro-other-income-plan', 'pro-investment-plan'])

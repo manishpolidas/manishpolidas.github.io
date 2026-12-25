@@ -1720,6 +1720,20 @@ Q("forfeited-advance", "invest", "I kept the buyer’s advance when a property d
   kw="forfeited forfeit advance earnest token bayana money deal cancelled property sale income other sources", s=["itd"])
 # ---- END round-63 forfeited-property-advance-tax
 
+# ---- BEGIN round-63 unexplained-cash (sections 102 to 106 and 195 of the 2025 Act; Finance Act, 2026 sections 55, 98, 99, 100)
+Q("unexplained-cash", "filing", "How is unexplained cash or a deposit I can’t show a source for taxed?",
+  "If you can’t explain the source of a credit, an investment, an asset such as cash or jewellery, or spending, the amount is treated "
+  "as income (sections 102 to 105, the old 68 to 69C) and taxed under section 195 (the old 115BBE) at 30% from tax year 2026-27, cut "
+  "from 60% by the Finance Act, 2026, plus a 25% surcharge and 4% cess: about 39%. No deduction or set-off is allowed. If it was not in "
+  "your return and the officer adds it, it counts as misreporting and the penalty is 200% of that tax. If you can show the source, "
+  "these rules don’t apply, so keep the records, and talk to a tax professional before you reply to a notice.",
+  tl=["unexplained-cash-tax-calculator", "notice-explainer", "updated-return-calculator"],
+  alt=["unexplained cash deposit tax", "115bbe tax rate", "section 68 unexplained credit", "section 69a unexplained money",
+       "cash deposit notice tax", "unexplained investment tax", "unexplained jewellery tax", "60% tax on cash deposit",
+       "source of cash deposit not explained", "cash deposit ka source nahi hai", "200% penalty misreporting", "section 195 tax"],
+  kw="unexplained cash deposit money investment jewellery asset source 115bbe 68 69 69a 69c 195 102 103 104 105 penalty misreporting", s=["itd"])
+# ---- END round-63 unexplained-cash
+
 
 def _curly(x):
     if isinstance(x, str):

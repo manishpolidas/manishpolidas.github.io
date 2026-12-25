@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 200,
+ "count": 202,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -2551,6 +2551,38 @@
    "empty": "Enter your yearly salary to see the 12 months."
   },
   {
+   "slug": "salary-tds-other-credits-form-122",
+   "name": "Salary TDS with Form 122: other income, loss and TCS",
+   "group": "salary",
+   "blurb": "What Form 122 does to your January to March TDS when you have a home-loan loss, other income or TCS.",
+   "url": "https://manishpolidas.github.io/taxbachat/salary-tds-other-credits-form-122/",
+   "keywords": [
+    "form 122",
+    "form 12c",
+    "form 12ba",
+    "tcs credit salary",
+    "tds credit employer",
+    "house property loss tds",
+    "home loan loss employer",
+    "other income employer",
+    "declare other income to employer",
+    "tcs on foreign remittance",
+    "salary tds reduce",
+    "392(4)",
+    "rule 204"
+   ],
+   "example": {
+    "regime": "new",
+    "salary": "2000000",
+    "tds": "140000",
+    "months": "3",
+    "other": "100000",
+    "hploss": "0",
+    "credits": "30000"
+   },
+   "empty": "Enter your salary to see the TDS to March."
+  },
+  {
    "slug": "home-sale-net-proceeds-calculator",
    "name": "Home sale net proceeds calculator",
    "group": "invest",
@@ -2974,6 +3006,34 @@
     "regime": "new"
    },
    "empty": "Enter the agreed price and the stamp duty value to see the result."
+  },
+  {
+   "slug": "forfeited-property-advance-tax",
+   "name": "Tax on a forfeited property advance",
+   "group": "invest",
+   "blurb": "Kept a buyer’s earnest money when a property deal fell through? See the extra tax on it and the advance tax step it brings.",
+   "url": "https://manishpolidas.github.io/taxbachat/forfeited-property-advance-tax/",
+   "keywords": [
+    "forfeited advance",
+    "earnest money",
+    "token money",
+    "bayana",
+    "advance forfeited",
+    "56(2)(ix)",
+    "92(2)(h)",
+    "deal cancelled",
+    "property sale cancelled",
+    "income from other sources",
+    "section 51",
+    "section 81"
+   ],
+   "example": {
+    "amt": "500000",
+    "dt": "2026-11-10",
+    "regime": "new",
+    "salary": "1800000"
+   },
+   "empty": "Enter the amount you kept and the date to see the tax."
   },
   {
    "slug": "capital-gains-exemption-calculator",

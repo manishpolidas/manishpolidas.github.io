@@ -25,7 +25,7 @@ LANGS = [
     dict(code="ml", tag="ml", name="Malayalam", native="മലയാളം", script="Malayalam", iso15924="Mlym", dir="ltr", enabled=True),
     dict(code="or", tag="or", name="Odia", native="ଓଡ଼ିଆ", script="Odia", iso15924="Orya", dir="ltr", enabled=True),
     dict(code="pa", tag="pa", name="Punjabi", native="ਪੰਜਾਬੀ", script="Gurmukhi", iso15924="Guru", dir="ltr", enabled=True),
-    dict(code="as", tag="as", name="Assamese", native="অসমীয়া", script="Bengali-Assamese", iso15924="Beng", dir="ltr", enabled=False),
+    dict(code="as", tag="as", name="Assamese", native="অসমীয়া", script="Bengali-Assamese", iso15924="Beng", dir="ltr", enabled=True),
     dict(code="ur", tag="ur", name="Urdu", native="اردو", script="Perso-Arabic (Nastaliq)", iso15924="Arab", dir="rtl", enabled=False),
     dict(code="mai", tag="mai", name="Maithili", native="मैथिली", script="Devanagari", iso15924="Deva", dir="ltr", enabled=False),
     dict(code="kok", tag="kok", name="Konkani", native="कोंकणी", script="Devanagari", iso15924="Deva", dir="ltr", enabled=False),

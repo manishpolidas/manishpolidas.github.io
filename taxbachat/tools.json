@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 212,
+ "count": 213,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -3294,6 +3294,41 @@
     "amt_2": "50000"
    },
    "empty": "Enter your salary, then add the tax breaks you plan to use."
+  },
+  {
+   "slug": "reinvestment-deadline-tracker",
+   "name": "Reinvestment deadline tracker",
+   "group": "invest",
+   "blurb": "Sold a house, land or shares? The last dates to buy or build a house, buy bonds and use a Capital Gains Account, with a calendar file.",
+   "url": "https://manishpolidas.github.io/taxbachat/reinvestment-deadline-tracker/",
+   "keywords": [
+    "54 deadline",
+    "54f deadline",
+    "54ec 6 months",
+    "capital gains account scheme last date",
+    "cgas due date",
+    "reinvest capital gains date",
+    "new house within 2 years",
+    "construct within 3 years",
+    "82",
+    "85",
+    "86",
+    "sell new house within 3 years",
+    "reinvestment deadline"
+   ],
+   "example": {
+    "asset": "house",
+    "sdate": "2026-08-20",
+    "gain": "4000000",
+    "buy": "",
+    "build": "",
+    "bond": "2026-12-10",
+    "due": "jul",
+    "cgas": "1500000",
+    "cgasdt": "",
+    "used": "0"
+   },
+   "empty": "Enter the date of the sale to see your last dates."
   },
   {
    "slug": "disability-deduction-calculator",

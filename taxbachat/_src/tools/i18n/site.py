@@ -310,7 +310,7 @@ def _tool_page(code, ui, t):
             f'<p class="small tfoot"><button class="lnk" id="treset" type="button">Start again</button>'
             f'<button class="lnk" id="tkeep" type="button" hidden>Save to my profile</button></p></form>'
             f'<noscript><p class="plate small">{ch["noscript"]}</p></noscript>')
-    out = ui.tool_out(dict(t, empty=pkg(code).EMPTY, small=p["small"], assume=""))
+    out = ui.tool_out(dict(t, empty=p.get("empty") or pkg(code).EMPTY, small=p["small"], assume=""))
     secs = "".join(f'<section><h2>{h}</h2>{ui.bullets(b)}</section>' for h, b in p["secs"])
     src = "".join(f'<li><a lang="en-IN" href="{ui.E(u)}" rel="noopener">{ui.E(n)}</a></li>' for n, u in t["sources"])
     srcs = (f'<section class="sp tsrc"><h2>{ch["sources"]}</h2><p>{ch["sources_p"].format(date=ui.date_words(t["verified"]))}</p>'

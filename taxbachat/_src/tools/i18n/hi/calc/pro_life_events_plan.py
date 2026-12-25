@@ -374,6 +374,9 @@ _SGN = [(r"^\+" + A + r" more tax$", "+$1 ज़्यादा कर"), (r"^" 
 _TITLES = r"((?:Health cover|Sukanya Samriddhi|Serious-disease|Claim the home-loan|Keep the PF)[^;]*)"
 
 P = _SGN + [
+    (r"^Days in India this tax year \(citizen leaving for work abroad: 182 days is the test\): (\d+) days$", "इस कर वर्ष में भारत में दिन (विदेश में नौकरी के लिए जाने वाला नागरिक: कसौटी 182 दिन): $1 दिन"),
+    (r"^Days in India this tax year \(182 days, or 60 days with 365 in the four years before\): (\d+) days$", "इस कर वर्ष में भारत में दिन (182 दिन, या 60 दिन और पिछले चार साल में 365): $1 दिन"),
+    (r"^Days in India in the four years before: (\d+) days$", "पिछले चार साल में भारत में दिन: $1 दिन"),
     (r"^These actions can save you <em>" + A + r"</em> this year$", "ये क़दम इस साल आपके <em>$1</em> बचा सकते हैं"),
     (r"^These actions can save you " + A + r" this year$", "ये क़दम इस साल आपके $1 बचा सकते हैं"),
     (r"^Tax " + A + r" today, " + A + r" after the events, " + A + r" with the actions\.$", "आज कर $1, घटनाओं के बाद $2, क़दमों के साथ $3।"),

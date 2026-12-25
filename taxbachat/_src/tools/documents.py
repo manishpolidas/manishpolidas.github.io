@@ -181,7 +181,7 @@ def tools(ui):
                                            "home-loan-interest-24b", "hra-exemption", "education-loan-interest-80e", "donations-80g",
                                            "savings-interest-80tta", "employer-nps-contribution", "choose-the-cheaper-regime",
                                            "claim-a-tds-refund", "check-ais-and-form-26as", "file-on-time-to-keep-old-regime",
-                                           "claim-what-your-employer-missed"]}, links=links),
+                                           "claim-what-your-employer-missed", "pay-self-assessment-tax-before-filing"]}, links=links),
         sections=[
             ("How it works", ui.steps([
                 ("Choose your PDF", "Your browser opens it with pdf.js, an open-source reader that is loaded from this site only when you pick a file. "

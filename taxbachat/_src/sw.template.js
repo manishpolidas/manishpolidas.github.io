@@ -13,7 +13,11 @@ function offlineFor(path) {
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(SHELL.map(function (u) {
-      return c.add(new Request(u, { cache: "reload" })).catch(function () {});
+      var get = function () { return c.add(new Request(u, { cache: "reload" })); };
+      // one retry after a short pause (a busy network can drop a file); never fail the install over one file
+      return get().catch(function () {
+        return new Promise(function (r) { setTimeout(r, 1500); }).then(get);
+      }).catch(function () {});
     }));
   }).then(function () { return self.skipWaiting(); }));
 });

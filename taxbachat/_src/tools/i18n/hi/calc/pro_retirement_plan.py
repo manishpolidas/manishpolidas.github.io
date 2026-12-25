@@ -172,6 +172,7 @@ P = [
     (r"^NPS lump sum \((\d+)% cash\)$", "NPS एकमुश्त ($1% नक़द)"),
     (r"^NPS annuity \((\d+)% of corpus buys a pension of about " + A + r" a year at " + N + r"%\)$", "NPS वार्षिकी (कोष का $1% लगभग $2 सालाना की पेंशन ख़रीदता है, $3% पर)"),
     (r"^(\d+) a year$", "$1 सालाना"),
+    (r"^(₹[\d,]+) a year$", "$1 सालाना"),
     (r"^Gratuity \((\d+) years counted\)$", "ग्रेच्युटी ($1 साल गिने गए)"),
     (r"^Gratuity \((\d+) years counted, a part year over six months counts as a full year\)$", "ग्रेच्युटी ($1 साल गिने गए, छह महीने से ज़्यादा का हिस्सा पूरा साल)"),
     (r"^Gratuity \((\d+) years counted; under 5 completed years: usually not payable\)$", "ग्रेच्युटी ($1 साल गिने गए; 5 पूरे साल से कम: आम तौर पर देय नहीं)"),

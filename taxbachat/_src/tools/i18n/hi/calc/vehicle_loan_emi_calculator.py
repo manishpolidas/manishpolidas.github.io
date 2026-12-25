@@ -94,7 +94,6 @@ E = {
     "Interest": "ब्याज", "Cost of borrowing": "लोन की लागत", "Interest + processing fee": "ब्याज + प्रोसेसिंग फ़ीस",
     "Effective rate": "प्रभावी दर (effective rate)",
     "Rate −1%": "दर −1%", "Rate +1%": "दर +1%", "12 months shorter": "12 महीने कम", "12 months longer": "12 महीने ज़्यादा",
-    "What if": "अगर ऐसा हो तो",
     "Loan from the lender": "बैंक से लोन", "You also pay, above the lender’s limit": "बैंक की सीमा से ऊपर, यह भी आप देंगे",
     "Interest in your first EMI": "पहली EMI में ब्याज", "Total interest": "कुल ब्याज", "Total of all EMIs": "सारी EMI का जोड़",
     "Cost of borrowing (interest and fee)": "लोन की लागत (ब्याज और फ़ीस)", "Effective rate with the fee": "फ़ीस समेत प्रभावी दर",

@@ -62,7 +62,19 @@
 
   var SKIP = { NOSCRIPT: 1, SCRIPT: 1, STYLE: 1, TEXTAREA: 1, INPUT: 1, CODE: 1, SVG: 1, svg: 1 };
   var ATTRS = ["placeholder", "aria-label", "title", "data-label"];
+  // Inside a chart (<svg>), only the plain text of its <text>/<tspan> labels is translated: never markup or attributes.
+  function svgText(svg) {
+    var ts = svg.querySelectorAll("text, tspan");
+    for (var i = 0; i < ts.length; i++) {
+      for (var n = ts[i].firstChild; n; n = n.nextSibling) {
+        if (n.nodeType !== 3) continue;
+        var v = n.nodeValue, x = tr(v);
+        if (x !== v && x.indexOf("<") < 0) n.nodeValue = x;
+      }
+    }
+  }
   function walk(el) {
+    if (el && el.nodeType === 1 && (el.tagName === "svg" || el.tagName === "SVG") && el.getAttribute("lang") !== "en-IN") { svgText(el); return; }
     if (!el || el.nodeType !== 1 || SKIP[el.tagName] || el.getAttribute("lang") === "en-IN") return;
     ATTRS.forEach(function (a) {
       var v = el.getAttribute(a);

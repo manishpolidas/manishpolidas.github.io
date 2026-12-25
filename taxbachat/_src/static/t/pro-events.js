@@ -376,8 +376,8 @@
       var stA = evs.filter(function (x) { return x.id === "abroad"; })[0].apply(p0);
       var asRes = tot(cp(stA, { resident: true, other: o.evAbroadFor })), asNr = tot(cp(stA, { resident: false, other: 0 }));
       detail("abroad", { change: chg("abroad"), after: R(tot(stA)), resident: ab.resident, asRes: R(asRes), asNr: R(asNr),
-        steps: [["Days in India this tax year", o.evAbroadCit ? "citizen leaving for work abroad: 182 days is the test" : "182 days, or 60 days with 365 in the four years before", o.evAbroadDays],
-          ["Days in India in the four years before", "", o.evAbroadPrior], ["Likely status on these days", ab.resident ? "resident" : "non-resident", 0],
+        steps: [["Days in India this tax year", o.evAbroadCit ? "citizen leaving for work abroad: 182 days is the test" : "182 days, or 60 days with 365 in the four years before", (+o.evAbroadDays || 0) + " days"],
+          ["Days in India in the four years before", "", (+o.evAbroadPrior || 0) + " days"], ["Likely status on these days", ab.resident ? "resident" : "non-resident", ""],
           ["Tax if resident (foreign pay taxed too)", "", R(asRes)], ["Tax if non-resident (Indian salary only)", "", R(asNr)]],
         notes: ["This is a simple day count. The 120-day rule for people with Indian income over ₹15 lakh, deemed residence, and the resident-but-not-ordinarily-resident (RNOR) years are not worked here: use the residential status calculator.",
           "A non-resident is taxed in India on Indian income, which includes salary for work done in India for the months you were here. Salary paid into an Indian account may be treated as received in India: confirm with a chartered accountant.",

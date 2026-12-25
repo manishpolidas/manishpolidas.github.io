@@ -712,6 +712,7 @@ E.update({
     "(file now)": "(अभी रिटर्न भरें)",
     "Skip to calculator": "कैलकुलेटर पर जाएँ",
     "Result": "नतीजा",
+    "What if": "क्या हो अगर",   # aria-label written by the shared what-if panel (t/dg-whatif.js)
     "See result": "नतीजा देखें",
     "Your inputs": "आपकी दी गई जानकारी",
     "Printed on {day}": "प्रिंट की तारीख: {day}",

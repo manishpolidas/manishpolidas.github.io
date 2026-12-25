@@ -1038,6 +1038,11 @@
    "raw": 427008,
    "gz": 133120,
    "why": "every break with an amount (tb-data b, about 65 KB) and the search list (about 53 KB); the plan is worked out in the browser"
+  },
+  "hi/tax-demand-interest-calculator/": {
+   "raw": 800768,
+   "gz": 188416,
+   "why": "round-64: a Hindi calculator page like hi/tds-late-interest-fee-calculator/; the weight is the shared Hindi runtime and menu, not this page"
   }
  },
  "keep": {

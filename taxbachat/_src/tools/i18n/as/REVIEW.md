@@ -75,3 +75,10 @@ NPS, CTC, PAN, UPI, AIS, ITR-1..4, Form 16/26AS/121/130/141, section numbers (80
 - [ ] Fixes made in the files above; `python3 build.py`, `python3 tests/i18n_coverage.py --lang as --all`,
       `node tests/i18n_parity.js --lang as` and `node tests/lang_as.js` pass.
 - [ ] STATUS = "reviewed"; reviewer and date: ____________________
+
+## round-64
+
+- [ ] `calc/appeal_deadline_and_fee_calculator.py` (appeal-deadline-and-fee-calculator: last date, fee and form for an
+      income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = কমিছনাৰ (আপীল); Appellate Tribunal =
+      আপীল ট্ৰাইবিউনেল; rectification = সংশোধনৰ (rectification) আদেশ; waiver application (section 440) = ৰেহাইৰ আবেদন (ধাৰা 440). Check that the legal names
+      read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.

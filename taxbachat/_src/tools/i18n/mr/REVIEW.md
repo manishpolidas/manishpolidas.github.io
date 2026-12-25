@@ -75,3 +75,10 @@ SIP, SWP, NAV, and the English legal quotes on the TDS page.
 
 - [ ] Fixes made in the files above; `python3 build.py` (mr enabled) and `node tests/lang_mr.js` pass.
 - [ ] STATUS = "reviewed"; reviewer and date: ____________________
+
+## round-64
+
+- [ ] `calc/appeal_deadline_and_fee_calculator.py` (appeal-deadline-and-fee-calculator: last date, fee and form for an
+      income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = आयुक्त (अपील); Appellate Tribunal =
+      अपील न्यायाधिकरण; rectification = दुरुस्तीचा (rectification) आदेश; waiver application (section 440) = माफीचा अर्ज (कलम 440). Check that the legal names
+      read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.

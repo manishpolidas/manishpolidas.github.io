@@ -94,3 +94,10 @@ calculator, browser, device, profile, link, print, download. Kept in Latin: code
 - None found by the tests (tests/lang_mni.js, i18n_parity, i18n_fuzz, i18n_coverage): every result line, Copy result
   and WhatsApp text of the 20 calculators is in Manipuri for the input sets. Rare messages that the tests do not reach
   may still be English; they are wrapped in `lang="en-IN"`.
+
+## round-64
+
+- [ ] `calc/appeal_deadline_and_fee_calculator.py` (appeal-deadline-and-fee-calculator: last date, fee and form for an
+      income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = ꯀꯃꯤꯁꯟꯅꯔ (ꯑꯄꯤꯜ); Appellate Tribunal =
+      ꯑꯄꯤꯂꯦꯠ ꯇ꯭ꯔꯥꯏꯕ꯭ꯌꯨꯅꯥꯜ; rectification = ꯁꯦꯃꯗꯣꯛꯄꯒꯤ (rectification) ꯑꯣꯔꯗꯔ; waiver application (section 440) = ꯊꯥꯗꯣꯛꯅꯕ ꯑꯔꯖꯤ (ꯁꯦꯛꯁꯟ 440). Check that the legal names
+      read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.

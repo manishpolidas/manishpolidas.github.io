@@ -38,6 +38,10 @@ P_ORDER = ["swp-tax-calculator", "tds-late-interest-fee-calculator", "business-s
            "presumptive-tax-calculator", "senior-citizen-tax-calculator", "home-loan-tax-calculator",
            "gratuity-calculator", "ppf-ssy-keep-alive-checker",
            "tds-rest-of-year-calculator", "tax-year-converter"]
+# ---- BEGIN round-64 appeal-deadline-and-fee-calculator
+SLUGS.append("appeal-deadline-and-fee-calculator")
+P_ORDER.insert(0, "appeal-deadline-and-fee-calculator")
+# ---- END round-64 appeal-deadline-and-fee-calculator
 # ---- BEGIN hi-expansion calc01
 _C01 = ["salary-structure-optimiser", "pro-salary-restructuring", "regime-breakeven-finder", "professional-tax-planning",
         "bonus-tax-calculator", "salary-slip-decoder", "special-allowances-calculator",

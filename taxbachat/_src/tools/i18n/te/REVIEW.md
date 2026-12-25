@@ -78,3 +78,10 @@ English terms in brackets after the Telugu word (e.g. "రిబేట్ (rebat
 - [ ] Fixes made in the files above; `python3 build.py` (log line `i18n te (Telugu): 20 of 20 pages published`) and
       `node taxbachat/_src/tests/lang_te.js` pass.
 - [ ] STATUS = "reviewed"; reviewer and date: ____________________
+
+## round-64
+
+- [ ] `calc/appeal_deadline_and_fee_calculator.py` (appeal-deadline-and-fee-calculator: last date, fee and form for an
+      income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = కమిషనర్ (అప్పీల్స్); Appellate Tribunal =
+      అప్పిలేట్ ట్రైబ్యునల్; rectification = సవరణ (rectification) ఉత్తర్వు; waiver application (section 440) = మినహాయింపు దరఖాస్తు (సెక్షన్ 440). Check that the legal names
+      read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.

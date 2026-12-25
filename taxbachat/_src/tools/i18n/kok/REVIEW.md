@@ -71,3 +71,10 @@ stay in Latin letters (TDS, HRA, PF, NPS, ITR-2, Form 16, Form 141, 80C).
 
 - [ ] Fixes made; `python3 build.py`, `node tests/lang_kok.js` and `node tests/i18n_parity.js --lang kok` pass.
 - [ ] STATUS = "reviewed"; reviewer and date: ____________________
+
+## round-64
+
+- [ ] `calc/appeal_deadline_and_fee_calculator.py` (appeal-deadline-and-fee-calculator: last date, fee and form for an
+      income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = आयुक्त (अपील); Appellate Tribunal =
+      अपील न्यायाधिकरण; rectification = सुदारणेचो (rectification) आदेश; waiver application (section 440) = माफेचो अर्ज (कलम 440). Check that the legal names
+      read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.

@@ -86,3 +86,10 @@ statutory quotations on the TDS late-fee page ("every month or part of a month",
 ## Review record
 
 - Reviewer: ______  Date: ______  Pages read: ______
+
+## round-64
+
+- [ ] `calc/appeal_deadline_and_fee_calculator.py` (appeal-deadline-and-fee-calculator: last date, fee and form for an
+      income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = କମିଶନର (ଅପିଲ); Appellate Tribunal =
+      ଅପିଲେଟ ଟ୍ରିବ୍ୟୁନାଲ; rectification = ସଂଶୋଧନ (rectification) ଆଦେଶ; waiver application (section 440) = ଛାଡ଼ ଆବେଦନ (ଧାରା 440). Check that the legal names
+      read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.

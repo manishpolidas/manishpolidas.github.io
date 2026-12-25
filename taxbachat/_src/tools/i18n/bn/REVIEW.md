@@ -68,3 +68,10 @@ Loanwords kept in Bengali script on purpose: ক্যালকুলেটর, 
 
 - [ ] Fixes made in the files above; `python3 build.py` and `node tests/lang_bn.js` pass.
 - [ ] STATUS = "reviewed"; reviewer and date: ____________________
+
+## round-64
+
+- [ ] `calc/appeal_deadline_and_fee_calculator.py` (appeal-deadline-and-fee-calculator: last date, fee and form for an
+      income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = কমিশনার (আপিল); Appellate Tribunal =
+      আপিল ট্রাইব্যুনাল; rectification = সংশোধনের (rectification) আদেশ; waiver application (section 440) = মকুবের আবেদন (ধারা 440). Check that the legal names
+      read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.

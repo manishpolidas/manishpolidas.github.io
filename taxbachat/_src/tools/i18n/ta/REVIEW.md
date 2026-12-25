@@ -70,3 +70,10 @@ section numbers, form names (ITR-1, Form 16, Form 121), TDS, TCS, HRA, PF, NPS, 
 - [ ] Fixes made in the files above; `python3 build.py` (log line "i18n ta (Tamil): 20 of 20 pages published") and
       `node tests/lang_ta.js` pass.
 - [ ] STATUS = "reviewed"; reviewer and date: ____________________
+
+## round-64
+
+- [ ] `calc/appeal_deadline_and_fee_calculator.py` (appeal-deadline-and-fee-calculator: last date, fee and form for an
+      income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = ஆணையர் (மேல்முறையீடு); Appellate Tribunal =
+      மேல்முறையீட்டுத் தீர்ப்பாயம்; rectification = திருத்த (rectification) உத்தரவு; waiver application (section 440) = தள்ளுபடி விண்ணப்பம் (பிரிவு 440). Check that the legal names
+      read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.

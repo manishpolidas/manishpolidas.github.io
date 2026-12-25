@@ -85,3 +85,10 @@ Transliterated: റീഫണ്ട്, റിട്ടേൺ, ഫയൽ ചെ�
 
 - [ ] Fixes made in the files above; `python3 build.py` (with ml enabled) and `node tests/lang_ml.js` pass.
 - [ ] STATUS = "reviewed"; reviewer and date: ____________________
+
+## round-64
+
+- [ ] `calc/appeal_deadline_and_fee_calculator.py` (appeal-deadline-and-fee-calculator: last date, fee and form for an
+      income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = കമ്മീഷണർ (അപ്പീൽസ്); Appellate Tribunal =
+      അപ്പലേറ്റ് ട്രൈബ്യൂണൽ; rectification = തിരുത്തൽ (rectification) ഉത്തരവ്; waiver application (section 440) = ഇളവ് അപേക്ഷ (വകുപ്പ് 440). Check that the legal names
+      read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.

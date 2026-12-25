@@ -30,3 +30,10 @@ Hindi-speaking reviewer. Set it to `"reviewed"` (with the date and reviewer belo
 
 - [ ] Fixes made in the files above; `python3 build.py` and `node tests/hindi.js` pass.
 - [ ] STATUS = "reviewed"; reviewer and date: ____________________
+
+## round-64
+
+- [ ] `calc/appeal_deadline_and_fee_calculator.py` (appeal-deadline-and-fee-calculator: last date, fee and form for an
+      income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = आयुक्त (अपील); Appellate Tribunal =
+      अपीलीय न्यायाधिकरण; rectification = सुधार (rectification) का आदेश; waiver application (section 440) = छूट का आवेदन (धारा 440). Check that the legal names
+      read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.

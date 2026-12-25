@@ -40,6 +40,10 @@ P_ORDER = ["property-purchase-tds-calculator", "swp-tax-calculator", "tds-late-i
            "presumptive-tax-calculator", "senior-citizen-tax-calculator", "home-loan-tax-calculator",
            "gratuity-calculator", "ppf-ssy-keep-alive-checker",
            "tds-rest-of-year-calculator", "tax-year-converter"]
+# ---- BEGIN round-64 appeal-deadline-and-fee-calculator
+SLUGS.append("appeal-deadline-and-fee-calculator")
+P_ORDER.insert(0, "appeal-deadline-and-fee-calculator")
+# ---- END round-64 appeal-deadline-and-fee-calculator
 
 CALC = {s: load(s) for s in SLUGS}
 

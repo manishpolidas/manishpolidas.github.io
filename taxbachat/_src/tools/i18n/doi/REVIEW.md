@@ -90,3 +90,10 @@ Spelling follows common Dogri practice: no nukta (ज, फ, ख, क, ग for �
 
 - [ ] Fixes made in the files above; `python3 build.py` (log line "i18n doi ...") and `node tests/lang_doi.js` pass.
 - [ ] STATUS = "reviewed"; reviewer and date: ____________________
+
+## round-64
+
+- [ ] `calc/appeal_deadline_and_fee_calculator.py` (appeal-deadline-and-fee-calculator: last date, fee and form for an
+      income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = आयुक्त (अपील); Appellate Tribunal =
+      अपीली ट्रिब्यूनल; rectification = सुधार (rectification) दा हुकम; waiver application (section 440) = माफी दी अर्जी (धारा 440). Check that the legal names
+      read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.

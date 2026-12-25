@@ -66,3 +66,10 @@ GST, SIP, SWP, NAV, STT, VDA, LLP, ESOP, RSU, CAGR, XIRR, JSON, CSV, PDF, Excel,
 
 - [ ] Fixes made in the files above; `python3 build.py` (log line "i18n gu ...") and `node tests/lang_gu.js` pass.
 - [ ] STATUS = "reviewed"; reviewer and date: ____________________
+
+## round-64
+
+- [ ] `calc/appeal_deadline_and_fee_calculator.py` (appeal-deadline-and-fee-calculator: last date, fee and form for an
+      income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = કમિશનર (અપીલ); Appellate Tribunal =
+      અપીલ ટ્રિબ્યુનલ; rectification = સુધારાનો (rectification) આદેશ; waiver application (section 440) = માફીની અરજી (કલમ 440). Check that the legal names
+      read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.

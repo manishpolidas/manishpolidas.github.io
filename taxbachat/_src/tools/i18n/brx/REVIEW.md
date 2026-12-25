@@ -88,3 +88,10 @@ sentences in `runtime.py` (the block after "Bodo: lines of Copy result") as a re
 - [ ] Fixes made in the files above; `python3 build.py`, `node tests/lang_brx.js`, `node tests/i18n_parity.js --lang brx`
       pass.
 - [ ] STATUS = "reviewed"; reviewer and date: ____________________
+
+## round-64
+
+- [ ] `calc/appeal_deadline_and_fee_calculator.py` (appeal-deadline-and-fee-calculator: last date, fee and form for an
+      income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = कमिसनार (आपिल); Appellate Tribunal =
+      आपिल ट्राइबुनाल; rectification = सुजुनायनि (rectification) हुकुम; waiver application (section 440) = निमाहा होनायनि आबेदन (दफा 440). Check that the legal names
+      read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.

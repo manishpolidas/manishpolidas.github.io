@@ -78,3 +78,10 @@ speakers say them; replace any that have a common Maithili word.
 
 - [ ] Fixes made in the files above; `python3 build.py` (mai enabled) and `node tests/lang_mai.js` pass.
 - [ ] STATUS = "reviewed"; reviewer and date: ____________________
+
+## round-64
+
+- [ ] `calc/appeal_deadline_and_fee_calculator.py` (appeal-deadline-and-fee-calculator: last date, fee and form for an
+      income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = आयुक्त (अपील); Appellate Tribunal =
+      अपीलीय न्यायाधिकरण; rectification = सुधार (rectification) क आदेश; waiver application (section 440) = छूटक आवेदन (धारा 440). Check that the legal names
+      read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.

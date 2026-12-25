@@ -93,3 +93,10 @@ in brackets after the Santali (cess, surcharge, presumptive tax, belated, revise
 - [ ] Fixes made in the files above; `python3 build.py`, `node tests/lang_sat.js`, `node tests/i18n_parity.js --lang sat`
       and `python3 tests/i18n_coverage.py --lang sat --all` pass.
 - [ ] STATUS = "reviewed"; reviewer and date: ____________________
+
+## round-64
+
+- [ ] `calc/appeal_deadline_and_fee_calculator.py` (appeal-deadline-and-fee-calculator: last date, fee and form for an
+      income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = ᱠᱚᱢᱤᱥᱱᱟᱨ (ᱟᱯᱤᱞ); Appellate Tribunal =
+      ᱟᱯᱤᱞ ᱴᱨᱟᱭᱵᱭᱩᱱᱟᱞ; rectification = ᱥᱩᱫᱷᱨᱟᱹᱣ (rectification) ᱨᱮᱭᱟᱜ ᱦᱩᱠᱩᱢ; waiver application (section 440) = ᱪᱷᱟᱲ ᱨᱮᱭᱟᱜ ᱟᱨᱡᱤ (ᱫᱷᱟᱨᱟ 440). Check that the legal names
+      read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.

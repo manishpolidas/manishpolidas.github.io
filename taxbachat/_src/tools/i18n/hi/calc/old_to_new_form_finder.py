@@ -3,8 +3,8 @@ Sources of the English: tools/form_finder.py (FORMS, the form, and the table "Al
 
 The page's script searches the table with id="fftab" (its rows' data-o and data-n, and its cells), which the English
 page has in a section the Hindi page does not use; so PAGE builds that table here, from FORMS, in Hindi: the form
-numbers in their own cells marked lang="en-IN" (form names stay as in English), and the English description hidden
-(class "vh") next to the Hindi one, so a search for a word like salary or rent still finds the row."""
+numbers in their own cells marked lang="en-IN" (form names stay as in English). The search by an English word (salary,
+rent) finds nothing on this page, as the descriptions are in Hindi; numbers work as on the English page."""
 from html import escape
 
 import config as C
@@ -68,10 +68,10 @@ def _table():
         rows.append(
             f'<tr data-o="{escape(om)}" data-n="{escape(norm(new))}"><td class="ff-o">{ocell}</td>'
             f'<td class="ff-n"><b lang="en-IN">Form {escape(new)}</b></td>'
-            f'<td>{hw}<span class="vh" lang="en-IN"> {escape(what)}</span>{note}</td><td>{hwho}</td><td>{tl}</td>'
-            f'<td><a lang="en-IN" href="{escape(src[1])}" rel="noopener">{escape(src[0])}</a></td></tr>')
+            f'<td>{hw}{note}</td><td>{hwho}</td><td>{tl}</td>'
+            f'<td><a href="{escape(src[1])}" rel="noopener" title="{escape(src[0])}">स्रोत देखें</a></td></tr>')
     return ('<div class="ff-wrap"><table class="ff-tab" id="fftab"><thead><tr><th>पुराना फ़ॉर्म</th><th>नया फ़ॉर्म</th><th>यह क्या है</th>'
-            '<th>कौन भरता है या किसे मिलता है</th><th>इस साइट पर</th><th>स्रोत (अंग्रेज़ी में)</th></tr></thead><tbody>' + "".join(rows)
+            '<th>कौन भरता है या किसे मिलता है</th><th>इस साइट पर</th><th>स्रोत</th></tr></thead><tbody>' + "".join(rows)
             + "</tbody></table></div>")
 
 
@@ -104,7 +104,7 @@ E = {
     # the form (tools/form_finder.py)
     "Matching forms": "मिलते फ़ॉर्म", "Form number": "फ़ॉर्म नंबर",
     "Like 16, Form 16, 26AS, 15G or 130. You can also type a word like salary or rent.":
-        "जैसे 16, Form 16, 26AS, 15G या 130। salary या rent जैसा कोई अंग्रेज़ी शब्द भी लिख सकते हैं।",
+        "जैसे 16, Form 16, 26AS, 15G या 130।",
     "Enter a form number to see its old or new pair. The full list is below.": "पुराना या नया जोड़ीदार देखने के लिए फ़ॉर्म नंबर लिखें। पूरी सूची नीचे है।",
     # results (static/t/form-find.js)
     "Old form": "पुराना फ़ॉर्म", "New form": "नया फ़ॉर्म", "What it is": "यह क्या है", "Who files it or gets it": "कौन भरता है या किसे मिलता है",
@@ -114,7 +114,7 @@ E = {
     "Information, not advice. Check the form itself on the e-filing portal before you file it.":
         "यह जानकारी है, सलाह नहीं। भरने से पहले फ़ॉर्म ख़ुद ई-फ़ाइलिंग पोर्टल पर देखें।",
     "Try the number alone, like 16 or 26AS, or a word like salary. This list holds only the forms this site explains, so a form missing here may still exist.":
-        "सिर्फ़ नंबर लिखकर देखें, जैसे 16 या 26AS, या salary जैसा कोई शब्द। इस सूची में सिर्फ़ वे फ़ॉर्म हैं जो यह साइट समझाती है, इसलिए जो फ़ॉर्म "
+        "सिर्फ़ नंबर लिखकर देखें, जैसे 16 या 26AS। इस सूची में सिर्फ़ वे फ़ॉर्म हैं जो यह साइट समझाती है, इसलिए जो फ़ॉर्म "
         "यहाँ नहीं, वह फिर भी हो सकता है।",
     "No form found": "कोई फ़ॉर्म नहीं मिला",
 }
@@ -125,7 +125,7 @@ P = [
     (r"^" + EM + r"(Form [^<]+?)" + EM2 + r" was (Form .+)$", "$1$2$3 पहले $4 था"),
     (r"^" + EM + r"(Form [^<]+?)" + EM2 + r" was an old number we have not confirmed: check$", "$1$2$3 का पुराना नंबर हमने पक्का नहीं किया: जाँचें"),
     (r"^" + EM + r"(\d+) forms?" + EM2 + r" match$", "$1$2 फ़ॉर्म$3 मिलते हैं"),
-    (r"^" + EM + r"No form found" + EM2 + r" for “(.*)”$", "“$3” के लिए $1कोई फ़ॉर्म नहीं मिला$2"),
-    (r"^Form finder: no match for (.*)$", "फ़ॉर्म खोज: $1 के लिए कुछ नहीं मिला"),
-    (r"^Old to new form numbers for “(.*)”:$", "“$1” के लिए पुराने से नए फ़ॉर्म नंबर:"),
+    (r"^" + EM + r"No form found" + EM2 + r" for “([^<]*)”$", "“$3” के लिए $1कोई फ़ॉर्म नहीं मिला$2"),
+    (r"^Form finder: no match for ([^<]*)$", "फ़ॉर्म खोज: $1 के लिए कुछ नहीं मिला"),
+    (r"^Old to new form numbers for “([^<]*)”:$", "“$1” के लिए पुराने से नए फ़ॉर्म नंबर:"),
 ]

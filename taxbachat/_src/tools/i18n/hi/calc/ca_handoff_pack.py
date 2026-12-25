@@ -118,16 +118,19 @@ E = {
 P = [
     # ca-handoff-pack (static/t/cap-page.js, static/t/cap-core.js)
     (r"^Your pack has (\d+) sections?$", "आपके पैक में $1 हिस्से हैं"),
-    (r"^Profile: (.+)$", "प्रोफ़ाइल: $1"),
+    (r"^Profile: ([^<]+)$", "प्रोफ़ाइल: $1"),
     (r"^Regime comparison, tax year (\d{4}-\d{2})$", "व्यवस्थाओं की तुलना, कर वर्ष $1"),
     (r"^(Old regime|New regime), by " + A + r"$", "$1, $2 से"),
-    (r"^Worked from the profile only: the standard deduction, (.*)and no other income or deduction\. A chartered accountant will work from your documents\.$",
+    (r"^Worked from the profile only: the standard deduction, ([^<]*)and no other income or deduction\. A chartered accountant will work from your documents\.$",
      "सिर्फ़ प्रोफ़ाइल से निकाला गया: मानक कटौती, $1और कोई दूसरी आय या कटौती नहीं। चार्टर्ड अकाउंटेंट आपके काग़ज़ों से काम करेगा।"),
-    (r"^an estimated HRA exemption of " + A + r", (.*)$", "लगभग $1 की HRA छूट, $2"),
-    (r"^home-loan interest of " + A + r", (.*)$", "$1 का होम लोन ब्याज, $2"),
+    (r"^an estimated HRA exemption of " + A + r", ([^<]*)$", "लगभग $1 की HRA छूट, $2"),
+    (r"^home-loan interest of " + A + r", ([^<]*)$", "$1 का होम लोन ब्याज, $2"),
     (r"^EPF and loan principal of " + A + r" under 80C \(old regime\), $", "80C में $1 का EPF और लोन मूलधन (पुरानी व्यवस्था), "),
     (r"^Scenario (\d+)$", "परिदृश्य $1"),
     (r"^(\d+) applied, (\d+) interested, (\d+) not applicable\.$", "$1 लिया, $2 रुचि है, $3 लागू नहीं।"),
-    (r"^Proof for (.+?)\. You marked this break as applied\.$", "$1 का सबूत। आपने इस छूट को “लिया” चिह्नित किया।"),
-    (r"^Proof for (.+)$", "$1 का सबूत"),
+    (r"^Proof for ([^<]+?)\. You marked this break as applied\.$", "$1 का सबूत। आपने इस छूट को “लिया” चिह्नित किया।"),
+    (r"^Proof for ([^<]+)$", "$1 का सबूत"),
+    (r"^Made in the browser from figures saved on this device, with TaxBachat \(([^)<]*)\)\. Information, not advice\. Not an official document: check every figure against your own records and the e-filing portal\.$",
+     "इस डिवाइस पर सहेजे आँकड़ों से, ब्राउज़र में, TaxBachat ($1) से बनाया गया। यह जानकारी है, सलाह नहीं। यह आधिकारिक दस्तावेज़ नहीं: हर आँकड़ा अपने "
+     "रिकॉर्ड और ई-फ़ाइलिंग पोर्टल से जाँचें।"),
 ]

@@ -206,12 +206,29 @@ P = [
     (r"^Your refund of " + A + r" is large with no TDS claimed\. Big refunds are looked at more closely before they are paid\.$",
      "आपका $1 का रिफंड बड़ा है और कोई TDS दावा नहीं किया। बड़े रिफंड को देने से पहले ज़्यादा ध्यान से देखा जाता है।"),
     (r"^" + _TX + r" " + A + r"$", "$1 $2"),
-    (r"^((?:" + _TX[1:-1] + r") ₹[\d,.]+), (.+)$", "$1, $2"),
-    (r"^These are reported to the department: (.+)\. Together they are more than the " + A + r" of income and business receipts you plan to report\.$",
+    (r"^((?:" + _TX[1:-1] + r") ₹[\d,.]+), ([^<]+)$", "$1, $2"),
+    (r"^These are reported to the department: ([^<]+)\. Together they are more than the " + A + r" of income and business receipts you plan to report\.$",
      "इनकी जानकारी विभाग को मिलती है: $1। मिलकर ये उस $2 से ज़्यादा हैं जो आप आय और कारोबार की प्राप्तियों के रूप में दिखाने वाले हैं।"),
-    (r"^These are reported to the department: (.+)\. Your reported figure of " + A + r" covers them\.$",
+    (r"^These are reported to the department: ([^<]+)\. Your reported figure of " + A + r" covers them\.$",
      "इनकी जानकारी विभाग को मिलती है: $1। आपका दिखाया $2 का आँकड़ा इन्हें ढक लेता है।"),
     (r"^" + EM + r"(\d+) High, (\d+) Medium, (\d+) Low" + EM2 + r"$", "$1$2 ज़्यादा, $3 मध्यम, $4 कम$5"),
     (r"^" + EM + r"No common triggers" + EM2 + r" found in what you entered$", "आपके डाले आँकड़ों में $1कोई आम वजह नहीं$2 मिली"),
     (r"^Notice risk check: (\d+) High, (\d+) Medium, (\d+) Low\.$", "नोटिस जोखिम जाँच: $1 ज़्यादा, $2 मध्यम, $3 कम।"),
+]
+
+# The result's blocks, whole (static/t/nr-check.js html): narrow patterns, so the common catch-all for "<text> ₹<amount>, <rest>"
+# never takes a block or the panel holding them.
+_LK = r'(<a href="\.\./(?:check-ais-and-form-26as|tds-reconciliation|refund-estimator|schedule-fa-helper|reply-to-a-mismatch-notice|two-employers-tax-calculator|late-filing-fee-calculator|updated-return)/">)'
+_BLK = r'<div class="nr-f nr-\d">(?:[^<]|<(?!/div>))*</div>'
+P[0:0] = [
+    (r'^(' + _BLK + r')(<div class="nr-f nr-\d">[\s\S]*)$', "$1$2"),
+    (r'^<div class="nr-f nr-(\d)">((?:[^<]|<(?!/div>))*)</div>$', '<div class="nr-f nr-$1">$2</div>'),
+    (r'^<p><span class="nr-l">(Low|Medium|High)</span><b>([^<]*)</b></p><p>([^<]*)</p>$',
+     '<p><span class="nr-l">$1</span><b>$2</b></p><p>$3</p>'),
+    (r'^<p><span class="nr-l">(Low|Medium|High)</span><b>([^<]*)</b></p><p>([^<]*)</p><p><b>Next:</b> ((?:[^<]|<a [^>]*>[^<]*</a>)*)</p>$',
+     '<p><span class="nr-l">$1</span><b>$2</b></p><p>$3</p><p><b>आगे:</b> $4</p>'),
+    (r'^([^<]+?) ' + _LK + r'([^<]*)</a>\.$', "$1 $2$3</a>।"),
+    (r'^' + _LK + r'([^<]*)</a>\.$', "$1$2</a>।"),
+    (r'^See ' + _LK + r'late filing fee</a> and the ' + _LK + r'updated return</a>\.$',
+     "देखें: $1देर से रिटर्न की फ़ीस</a> और $2अपडेटेड रिटर्न</a>।"),
 ]

@@ -113,7 +113,7 @@ P = [
      "आपने $2 के कर के सामने $1 भरे हैं। रिफंड आपके कर के 10% से कम है, इसलिए कोई ब्याज नहीं जुड़ता।"),
     (r"^You have paid " + A + r" against tax of " + A + r"\. Interest at 0\.5% a month for (\d+ months?) adds " + A + r"\.$",
      "आपने $2 के कर के सामने $1 भरे हैं। $3 के लिए 0.5% महीने का ब्याज $4 जोड़ता है।"),
-    (r"^You have paid " + A + r" against tax of " + A + r"\. Interest adds about " + A + r" for every month it takes, counted from (.+)\.$",
+    (r"^You have paid " + A + r" against tax of " + A + r"\. Interest adds about " + A + r" for every month it takes, counted from ([^<]+)\.$",
      "आपने $2 के कर के सामने $1 भरे हैं। रिफंड में लगने वाले हर महीने पर लगभग $3 ब्याज जुड़ता है, $4 से गिना जाता है।"),
     (r"^You have paid " + A + r" against tax of " + A + r"\.$", "आपने $2 के कर के सामने $1 भरे हैं।"),
     (r"^Tax of " + A + r" is more than the " + A + r" already paid\. Pay the rest before you file\.$",

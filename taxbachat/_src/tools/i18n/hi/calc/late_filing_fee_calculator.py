@@ -149,7 +149,7 @@ P = [
     (r"^if you were not required to file$", ", अगर आपको रिटर्न भरना ज़रूरी नहीं था"),
     (r"^A belated return is$", "देर से भरा रिटर्न"), (r"^for (\d{4}-\d{2})$", "$1 के लिए"),
     (r"^You are on time:$", "आप समय पर हैं:"),
-    (r"^<b>No fee only if nothing else made filing compulsory\.</b> (.+) " + LNK + r"must I file checker</a>\. The exemption test is on income before deductions such as 80C and 80D\.$",
+    (r"^<b>No fee only if nothing else made filing compulsory\.</b> ([^<]+) " + LNK + r"must I file checker</a>\. The exemption test is on income before deductions such as 80C and 80D\.$",
      "<b>फ़ीस तभी नहीं, जब किसी और वजह से रिटर्न ज़रूरी न हुआ हो।</b> आगे ले जाने वाला घाटा, विदेश में संपत्ति या खाता, या तय सीमा से "
      "ज़्यादा जमा, बिजली के बिल, विदेश यात्रा या TDS हो तो छूट की सीमा से कम आय पर भी रिटर्न ज़रूरी है, और तब फ़ीस ₹1,000 है। इनमें से कुछ "
      "लागू हो तो “मुझे वैसे भी रिटर्न भरना था” चुनें, और $2क्या मुझे रिटर्न भरना है, जाँचें</a>। छूट की जाँच 80C और 80D जैसी कटौतियों से "
@@ -180,8 +180,8 @@ P = [
      "TDS और अग्रिम कर के बाद, $1 घटाकर जो किसी अनजान तारीख़ को भरा, इसलिए गिना नहीं गया"),
     (r"^1% × (\d+) months on the unpaid tax$", "बकाया कर पर 1% × $1 महीने"),
     (r"^(\d+) months$", "$1 महीने"),
-    (r"^<b>The last date is close\.</b> After " + D + r" a belated return is not possible\.(.*)$",
-     "<b>आख़िरी तारीख़ पास है।</b> $1 के बाद देर से भरा रिटर्न संभव नहीं।$2"),
+    (r"^<b>The last date is close\.</b> After " + D + r" a belated return is not possible\.(?: (<b>[^<]*</b>[^<]*<a [^>]*>[^<]*</a>[^<]*))?$",
+     "<b>आख़िरी तारीख़ पास है।</b> $1 के बाद देर से भरा रिटर्न संभव नहीं। $2"),
     (r"^After " + D + r" a belated return is not possible\.$", "$1 के बाद देर से भरा रिटर्न संभव नहीं।"),
     (r"^Filing my (\d{4}-\d{2}) return on " + D + r" costs " + A + r" in late fee and interest\.$",
      "$2 को अपना $1 का रिटर्न भरने पर लेट फ़ीस और ब्याज में $3 लगते हैं।"),

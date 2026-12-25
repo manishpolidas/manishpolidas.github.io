@@ -333,5 +333,5 @@ P = [
     (r"^Other possible matches: " + _NM + r"; " + _NM + r"\. Pick one above to see it\.$", "और संभावित नोटिस: $1; $2। देखने के लिए ऊपर से एक चुनें।"),
     (r"^Other possible matches: " + _NM + r"; " + _NM + r"; " + _NM + r"\. Pick one above to see it\.$",
      "और संभावित नोटिस: $1; $2; $3। देखने के लिए ऊपर से एक चुनें।"),
-    (r"^Income tax notice: (.+?)\. Deadline: (.+)$", "आयकर नोटिस: $1। आख़िरी तारीख़: $2"),
+    (r"^Income tax notice: ([^<]+?)\. Deadline: ([^<]+)$", "आयकर नोटिस: $1। आख़िरी तारीख़: $2"),
 ]

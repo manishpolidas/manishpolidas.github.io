@@ -1693,6 +1693,19 @@ Q("cagr-xirr", "invest", "What is the difference between CAGR, XIRR and absolute
        "portfolio return calculator", "return after tax on mutual fund"],
   kw="cagr xirr irr annualised annualized return compound annual growth rate absolute return cash flows sip portfolio", s=["itd"])
 # ---- END round-62 cagr-xirr
+# ---- BEGIN round-63 lta-block-tracker (LTA journeys left in the 2026 to 2029 block; rule 278(2) to (4) of the Rules, 2026;
+# Act Schedule III Sl. No. 8 and section 202(2)(a)(i))
+Q("lta-block", "salary", "How many tax-free LTA journeys do I have left, and can I carry one over from 2022 to 2025?",
+  "Rule 278(2) of the Income-tax Rules, 2026 allows two journeys in each block of four calendar years from 2022, so the "
+  "current block is 2026 to 2029. If you did not use your LTA in 2022 to 2025, rule 278(3) and (4) make the first journey "
+  "you take in 2026 exempt as well, without counting toward the two; a journey in 2027 or later cannot be that carry-over. "
+  "Journeys count by the calendar year you travel. LTA is tax-free only in the old regime: section 202(2)(a)(i) (old "
+  "section 115BAC) leaves Schedule III Sl. No. 8 (old section 10(5)) out of the new regime.",
+  br=["leave-travel-allowance"], tl=["lta-block-tracker", "salary-allowances-tax-free-calculator"],
+  alt=["lta block year", "lta journeys left", "lta carry over", "lta carry forward", "lta block 2026 to 2029",
+       "how many lta claims left", "ltc block year"],
+  kw="lta block carry over carry forward journeys left four calendar years 2026 2029 rule 278", s=["itd"])
+# ---- END round-63 lta-block-tracker
 
 
 def _curly(x):

@@ -1,0 +1,32 @@
+{
+ "page": "lta-block-tracker/",
+ "fn": "lta-block-tracker",
+ "today": "2026-12-25",
+ "cases": [
+  {"name": "Old regime, two exempt in 2022-25, nothing yet: no carry-over; 2 - 0 = 2 left",
+   "in": {"regime": "old", "prev": "2", "y2026": "0", "y2027": "0", "y2028": "0", "y2029": "0"},
+   "expect": {"n.left": 2, "n.counted": 0, "n.over": 0, "n.carry": 0, "verdict": "~2 journeys"}},
+  {"name": "Example: one exempt in 2022-25 (fewer than two, carry-over), one journey in 2026 = the carry-over (278(4): not counted); 2 - 0 = 2 left",
+   "in": {"regime": "old", "prev": "1", "y2026": "1", "y2027": "0", "y2028": "0", "y2029": "0"},
+   "expect": {"n.left": 2, "n.counted": 0, "n.carry": 2, "n.total": 1}},
+  {"name": "Two exempt in 2022-25, one in 2026: no carry-over, 2 - 1 = 1 left",
+   "in": {"regime": "old", "prev": "2", "y2026": "1"},
+   "expect": {"n.left": 1, "n.counted": 1, "n.carry": 0}},
+  {"name": "None in 2022-25, none in 2026 yet, 25 Dec 2026: carry-over open, 31 Dec - 25 Dec = 6 days",
+   "in": {"regime": "old", "prev": "0", "y2026": "0", "y2027": "1"},
+   "expect": {"n.left": 1, "n.counted": 1, "n.carry": 1, "n.carryDays": 6, "hint": "~31 December 2026, in 6 days"}},
+  {"name": "Same on 1 Jan 2027: carry-over lapsed (2026 ended); the 2027 journey is 1 of 2, 1 left",
+   "today": "2027-01-01",
+   "in": {"regime": "old", "prev": "0", "y2026": "0", "y2027": "1"},
+   "expect": {"n.left": 1, "n.carry": 3, "n.carryDays": -1, "hint": "~ended on 31 December 2026"}},
+  {"name": "Carry-over plus 3 in 2026 and 1 in 2027: 4 + 1 = 5 total, 5 - 1 carry = 4 counted, 2 exempt, 4 - 2 = 2 over, 0 left",
+   "in": {"regime": "old", "prev": "1", "y2026": "3", "y2027": "1"},
+   "expect": {"n.left": 0, "n.counted": 4, "n.over": 2, "n.carry": 2, "verdict": "~No journeys"}},
+  {"name": "Two exempt in 2022-25, one in 2027 and one in 2029: 2 counted, none left, none over",
+   "in": {"regime": "old", "prev": "2", "y2027": "1", "y2029": "1"},
+   "expect": {"n.left": 0, "n.counted": 2, "n.over": 0}},
+  {"name": "New regime: LTA taxed (s. 202(2)(a)(i)); old-regime count still shown, 2 - 1 = 1",
+   "in": {"regime": "new", "prev": "2", "y2026": "1"},
+   "expect": {"n.newRegime": 1, "n.left": 1, "verdict": "~LTA is taxed", "hint": ""}}
+ ]
+}

@@ -35,7 +35,7 @@ LANGS = [
     dict(code="sa", tag="sa", name="Sanskrit", native="संस्कृतम्", script="Devanagari", iso15924="Deva", dir="ltr", enabled=True),
     dict(code="sd", tag="sd-Arab", name="Sindhi", native="سنڌي", script="Perso-Arabic", iso15924="Arab", dir="rtl", enabled=True),
     dict(code="ks", tag="ks-Arab", name="Kashmiri", native="کٲشُر", script="Perso-Arabic", iso15924="Arab", dir="rtl", enabled=True),
-    dict(code="mni", tag="mni-Mtei", name="Manipuri", native="ꯃꯤꯇꯩꯂꯣꯟ", script="Meetei Mayek", iso15924="Mtei", dir="ltr", enabled=False),
+    dict(code="mni", tag="mni-Mtei", name="Manipuri", native="ꯃꯤꯇꯩꯂꯣꯟ", script="Meetei Mayek", iso15924="Mtei", dir="ltr", enabled=True),
     dict(code="sat", tag="sat-Olck", name="Santali", native="ᱥᱟᱱᱛᱟᱲᱤ", script="Ol Chiki", iso15924="Olck", dir="ltr", enabled=False),
 ]
 assert len(LANGS) == 23

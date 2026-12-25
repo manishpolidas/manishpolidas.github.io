@@ -64,3 +64,7 @@ portal, presumptive, annual value). Many everyday loanwords are written in Perso
 - [ ] `calc/penalty_and_waiver_calculator.py` (ks/penalty-and-waiver-calculator/): جُرمانہٕ (penalty)، مٲفی (waiver)، کم آمدنی ہاوٕنۍ (under-reporting)، غلط معلومات (misreporting)، اسیسنگ افسر؛ سیکشن نمبر انگریزی ہِیو۔
 <!-- round-64 tax-demand-interest-calculator -->
 - [ ] `calc/tax_demand_interest_calculator.py` (tax demand interest calculator, section 411, old 220): PAGE, E and P. Terms chosen here: notice of demand = “ڈیمانڈ نوٹس”; instalments, waiver and appeal = “قسطہٕ، معٲفی تہٕ اپیل”. The month-counting words are copied from this package's TDS late interest page. Machine-drafted: check that the 30-day last date, the 1% a month interest, the instalment (411(5)), waiver (411(7)) and appeal (411(12)) sentences read naturally.
+- [ ] `calc/appeal_deadline_and_fee_calculator.py` (appeal-deadline-and-fee-calculator: last date, fee and form for an
+      income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = کمشنر (اپیل); Appellate Tribunal =
+      اپیلیٹ ٹریبونل; rectification = دُرستی (rectification) ہُک حُکم; waiver application (section 440) = مٲفی ہٕنٛز درخواست (دفعہ 440). Check that the legal names
+      read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.

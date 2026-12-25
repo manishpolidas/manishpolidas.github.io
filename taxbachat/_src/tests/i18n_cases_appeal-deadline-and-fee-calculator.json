@@ -1,0 +1,26 @@
+{
+ "_about": "Input sets for the translated appeal-deadline-and-fee-calculator pages (round 64), shared by every language: slug -> query strings. Read by tests/i18n_lib.js cases().",
+ "appeal-deadline-and-fee-calculator": [
+  "@example",
+  "",
+  "sd=2026-02-30&when=2026-12-25",
+  "sd=2026-12-10&wr=2026-12-20&when=2026-12-25",
+  "sd=2026-12-10&wa=2026-12-01&when=2026-12-25",
+  "fo=cit&ot=asmt&sd=2026-12-10&when=2027-01-09&ai=100000",
+  "fo=cit&ot=tds&sd=2027-03-01&when=2027-03-05",
+  "fo=cit&ot=pen&sd=2026-10-01&when=2026-12-25&ai=150000",
+  "fo=cit&ot=asmt&sd=2026-12-10&when=2026-12-25&rf=yes&tr=50000&tp=30000&ai=900000",
+  "fo=cit&ot=asmt&sd=2026-12-10&when=2026-12-25&rf=no&tr=50000",
+  "fo=cit&ot=asmt&sd=2026-12-10&wa=2026-12-20&wr=2027-01-31&when=2027-02-01&ai=2500000",
+  "fo=cit&ot=pen&sd=2026-12-10&wa=2026-12-20&when=2027-02-01",
+  "fo=cit&ot=asmt&sd=2026-12-10&wa=2027-01-15&wr=2027-02-10&when=2027-02-11",
+  "fo=cit&ot=intim&sd=2026-12-10&wa=2026-12-20&when=2026-12-25",
+  "fo=cit&ot=rect&sd=2027-04-02&when=2027-04-02&ai=1",
+  "fo=itat&sd=2027-01-15&when=2027-01-20&ai=100000",
+  "fo=itat&sd=2026-12-31&when=2027-01-01&ai=150000",
+  "fo=itat&sd=2026-12-05&when=2026-12-25&ai=345678",
+  "fo=itat&sd=2026-12-05&when=2026-12-25&ai=5000000",
+  "fo=itat&sd=2026-10-05&when=2027-01-10",
+  "fo=cit&ot=asmt&sd=2026-12-10&when=2026-12-25&ai=-5"
+ ]
+}

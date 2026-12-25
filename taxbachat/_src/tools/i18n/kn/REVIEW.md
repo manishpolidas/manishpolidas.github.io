@@ -98,3 +98,7 @@ and ITR numbers, section numbers, "e-filing", TRACES, WhatsApp, Excel.
 - [ ] `calc/penalty_and_waiver_calculator.py` (kn/penalty-and-waiver-calculator/): ದಂಡ (penalty), ಮನ್ನಾ (waiver), ಕಡಿಮೆ ಆದಾಯ ತೋರಿಸುವುದು (under-reporting), ತಪ್ಪು ಮಾಹಿತಿ (misreporting), ಮೌಲ್ಯಮಾಪನ ಅಧಿಕಾರಿ; ಸೆಕ್ಷನ್ ಸಂಖ್ಯೆಗಳು ಇಂಗ್ಲಿಷ್‌ನಂತೆ.
 <!-- round-64 tax-demand-interest-calculator -->
 - [ ] `calc/tax_demand_interest_calculator.py` (tax demand interest calculator, section 411, old 220): PAGE, E and P. Terms chosen here: notice of demand = “ಬೇಡಿಕೆ ನೋಟಿಸ್”; instalments, waiver and appeal = “ಕಂತು, ಮನ್ನಾ ಮತ್ತು ಮೇಲ್ಮನವಿ”. The month-counting words are copied from this package's TDS late interest page. Machine-drafted: check that the 30-day last date, the 1% a month interest, the instalment (411(5)), waiver (411(7)) and appeal (411(12)) sentences read naturally.
+- [ ] `calc/appeal_deadline_and_fee_calculator.py` (appeal-deadline-and-fee-calculator: last date, fee and form for an
+      income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = ಆಯುಕ್ತರು (ಮೇಲ್ಮನವಿ); Appellate Tribunal =
+      ಮೇಲ್ಮನವಿ ನ್ಯಾಯಮಂಡಳಿ; rectification = ತಿದ್ದುಪಡಿ (rectification) ಆದೇಶ; waiver application (section 440) = ಮನ್ನಾ ಅರ್ಜಿ (ಸೆಕ್ಷನ್ 440). Check that the legal names
+      read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.

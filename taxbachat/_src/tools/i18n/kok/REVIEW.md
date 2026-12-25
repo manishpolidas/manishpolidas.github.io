@@ -79,3 +79,7 @@ stay in Latin letters (TDS, HRA, PF, NPS, ITR-2, Form 16, Form 141, 80C).
 - [ ] `calc/penalty_and_waiver_calculator.py` (kok/penalty-and-waiver-calculator/): दंड (penalty), माफी (waiver), उणें उत्पन्न दाखोवप (under-reporting), चुकीची म्हायती (misreporting), कर निर्धारण अधिकारी; कलम क्रमांक इंग्लीशांतल्या भशेन.
 <!-- round-64 tax-demand-interest-calculator -->
 - [ ] `calc/tax_demand_interest_calculator.py` (tax demand interest calculator, section 411, old 220): PAGE, E and P. Terms chosen here: notice of demand = “मागणी नोटीस”; instalments, waiver and appeal = “हप्ते, माफी आनी अपील”. The month-counting words are copied from this package's TDS late interest page. Machine-drafted: check that the 30-day last date, the 1% a month interest, the instalment (411(5)), waiver (411(7)) and appeal (411(12)) sentences read naturally.
+- [ ] `calc/appeal_deadline_and_fee_calculator.py` (appeal-deadline-and-fee-calculator: last date, fee and form for an
+      income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = आयुक्त (अपील); Appellate Tribunal =
+      अपील न्यायाधिकरण; rectification = सुदारणेचो (rectification) आदेश; waiver application (section 440) = माफेचो अर्ज (कलम 440). Check that the legal names
+      read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.

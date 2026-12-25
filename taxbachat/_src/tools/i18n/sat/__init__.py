@@ -40,6 +40,10 @@ P_ORDER = ["property-purchase-tds-calculator", "swp-tax-calculator", "tds-late-i
 SLUGS.append("business-limits-meter")
 P_ORDER.insert(0, "business-limits-meter")
 # ---- END round-64 business-limits-meter
+# ---- BEGIN round-64 appeal-deadline-and-fee-calculator
+SLUGS.append("appeal-deadline-and-fee-calculator")
+P_ORDER.insert(0, "appeal-deadline-and-fee-calculator")
+# ---- END round-64 appeal-deadline-and-fee-calculator
 
 # ---- BEGIN round-64 reinvestment-deadline-tracker
 SLUGS.append("reinvestment-deadline-tracker")

@@ -96,3 +96,7 @@ sentences in `runtime.py` (the block after "Bodo: lines of Copy result") as a re
 - [ ] `calc/penalty_and_waiver_calculator.py` (brx/penalty-and-waiver-calculator/): जरिमाना (penalty), निमाहा (waiver), खमसि आय दिन्थिनाय (under-reporting), गोरोन्थि गैयि फोरमायथि (misreporting), बिजिरग्रा अफिसार; दफा नम्बरफोर इंराजिनि बादि।
 <!-- round-64 tax-demand-interest-calculator -->
 - [ ] `calc/tax_demand_interest_calculator.py` (tax demand interest calculator, section 411, old 220): PAGE, E and P. Terms chosen here: notice of demand = “डिमान्ड न'टिस”; instalments, waiver and appeal = “किस्ति, रेहाइ आरो आपिल”. The month-counting words are copied from this package's TDS late interest page. Machine-drafted: check that the 30-day last date, the 1% a month interest, the instalment (411(5)), waiver (411(7)) and appeal (411(12)) sentences read naturally.
+- [ ] `calc/appeal_deadline_and_fee_calculator.py` (appeal-deadline-and-fee-calculator: last date, fee and form for an
+      income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = कमिसनार (आपिल); Appellate Tribunal =
+      आपिल ट्राइबुनाल; rectification = सुजुनायनि (rectification) हुकुम; waiver application (section 440) = निमाहा होनायनि आबेदन (दफा 440). Check that the legal names
+      read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.

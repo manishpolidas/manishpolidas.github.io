@@ -80,3 +80,7 @@ Form 16, section numbers, TaxBachat, WhatsApp.
 - [ ] `calc/penalty_and_waiver_calculator.py` (pa/penalty-and-waiver-calculator/): ਜੁਰਮਾਨਾ (penalty), ਮੁਆਫ਼ੀ (waiver), ਘੱਟ ਆਮਦਨ ਦਿਖਾਉਣਾ (under-reporting), ਗ਼ਲਤ ਜਾਣਕਾਰੀ (misreporting), ਅਸੈੱਸਿੰਗ ਅਫ਼ਸਰ; ਧਾਰਾ ਨੰਬਰ ਅੰਗਰੇਜ਼ੀ ਵਾਂਗ।
 <!-- round-64 tax-demand-interest-calculator -->
 - [ ] `calc/tax_demand_interest_calculator.py` (tax demand interest calculator, section 411, old 220): PAGE, E and P. Terms chosen here: notice of demand = “ਡਿਮਾਂਡ ਨੋਟਿਸ”; instalments, waiver and appeal = “ਕਿਸ਼ਤਾਂ, ਮੁਆਫ਼ੀ ਅਤੇ ਅਪੀਲ”. The month-counting words are copied from this package's TDS late interest page. Machine-drafted: check that the 30-day last date, the 1% a month interest, the instalment (411(5)), waiver (411(7)) and appeal (411(12)) sentences read naturally.
+- [ ] `calc/appeal_deadline_and_fee_calculator.py` (appeal-deadline-and-fee-calculator: last date, fee and form for an
+      income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = ਕਮਿਸ਼ਨਰ (ਅਪੀਲ); Appellate Tribunal =
+      ਅਪੀਲੀ ਟ੍ਰਿਬਿਊਨਲ; rectification = ਸੋਧ (rectification) ਦਾ ਹੁਕਮ; waiver application (section 440) = ਮੁਆਫ਼ੀ ਦੀ ਅਰਜ਼ੀ (ਧਾਰਾ 440). Check that the legal names
+      read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.

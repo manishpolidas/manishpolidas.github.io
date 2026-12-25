@@ -78,3 +78,7 @@ section numbers, form names (ITR-1, Form 16, Form 121), TDS, TCS, HRA, PF, NPS, 
 - [ ] `calc/penalty_and_waiver_calculator.py` (ta/penalty-and-waiver-calculator/): அபராதம் (penalty), தள்ளுபடி (waiver), குறைவாகக் காட்டுதல் (under-reporting), தவறான தகவல் (misreporting), மதிப்பீட்டு அலுவலர்; பிரிவு எண்கள் ஆங்கிலத்தில் உள்ளபடி.
 <!-- round-64 tax-demand-interest-calculator -->
 - [ ] `calc/tax_demand_interest_calculator.py` (tax demand interest calculator, section 411, old 220): PAGE, E and P. Terms chosen here: notice of demand = “கோரிக்கை அறிவிப்பு”; instalments, waiver and appeal = “தவணை, தள்ளுபடி, மேல்முறையீடு”. The month-counting words are copied from this package's TDS late interest page. Machine-drafted: check that the 30-day last date, the 1% a month interest, the instalment (411(5)), waiver (411(7)) and appeal (411(12)) sentences read naturally.
+- [ ] `calc/appeal_deadline_and_fee_calculator.py` (appeal-deadline-and-fee-calculator: last date, fee and form for an
+      income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = ஆணையர் (மேல்முறையீடு); Appellate Tribunal =
+      மேல்முறையீட்டுத் தீர்ப்பாயம்; rectification = திருத்த (rectification) உத்தரவு; waiver application (section 440) = தள்ளுபடி விண்ணப்பம் (பிரிவு 440). Check that the legal names
+      read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.

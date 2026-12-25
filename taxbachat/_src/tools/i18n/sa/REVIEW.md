@@ -94,3 +94,7 @@ Reviewed by: ________  Date: ________
 - [ ] `calc/penalty_and_waiver_calculator.py` (sa/penalty-and-waiver-calculator/): दण्डः (penalty), क्षमा (waiver), न्यूनाय-प्रदर्शनम् (under-reporting), मिथ्यासूचना (misreporting), निर्धारण-अधिकारी; धारासङ्ख्याः आङ्ग्लवत्।
 <!-- round-64 tax-demand-interest-calculator -->
 - [ ] `calc/tax_demand_interest_calculator.py` (tax demand interest calculator, section 411, old 220): PAGE, E and P. Terms chosen here: notice of demand = “याचनासूचना”; instalments, waiver and appeal = “किस्तयः, मुक्तिः, अपीलः च”. The month-counting words are copied from this package's TDS late interest page. Machine-drafted: check that the 30-day last date, the 1% a month interest, the instalment (411(5)), waiver (411(7)) and appeal (411(12)) sentences read naturally.
+- [ ] `calc/appeal_deadline_and_fee_calculator.py` (appeal-deadline-and-fee-calculator: last date, fee and form for an
+      income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = आयुक्तः (अपील); Appellate Tribunal =
+      अपीलीयन्यायाधिकरणम्; rectification = संशोधनस्य (rectification) आदेशः; waiver application (section 440) = क्षमायाः आवेदनम् (धारा 440). Check that the legal names
+      read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.

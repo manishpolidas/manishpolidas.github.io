@@ -86,3 +86,7 @@ English terms in brackets after the Telugu word (e.g. "రిబేట్ (rebat
 - [ ] `calc/penalty_and_waiver_calculator.py` (te/penalty-and-waiver-calculator/): జరిమానా (penalty), మాఫీ (waiver), తక్కువ ఆదాయం చూపడం (under-reporting), తప్పు సమాచారం (misreporting), అసెస్సింగ్ అధికారి; సెక్షన్ సంఖ్యలు ఇంగ్లీషులో లాగే.
 <!-- round-64 tax-demand-interest-calculator -->
 - [ ] `calc/tax_demand_interest_calculator.py` (tax demand interest calculator, section 411, old 220): PAGE, E and P. Terms chosen here: notice of demand = “డిమాండ్ నోటీసు”; instalments, waiver and appeal = “వాయిదాలు, మాఫీ, అప్పీల్”. The month-counting words are copied from this package's TDS late interest page. Machine-drafted: check that the 30-day last date, the 1% a month interest, the instalment (411(5)), waiver (411(7)) and appeal (411(12)) sentences read naturally.
+- [ ] `calc/appeal_deadline_and_fee_calculator.py` (appeal-deadline-and-fee-calculator: last date, fee and form for an
+      income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = కమిషనర్ (అప్పీల్స్); Appellate Tribunal =
+      అప్పిలేట్ ట్రైబ్యునల్; rectification = సవరణ (rectification) ఉత్తర్వు; waiver application (section 440) = మినహాయింపు దరఖాస్తు (సెక్షన్ 440). Check that the legal names
+      read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.

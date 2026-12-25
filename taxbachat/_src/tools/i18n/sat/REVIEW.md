@@ -101,3 +101,7 @@ in brackets after the Santali (cess, surcharge, presumptive tax, belated, revise
 - [ ] `calc/penalty_and_waiver_calculator.py` (sat/penalty-and-waiver-calculator/): ᱡᱚᱨᱤᱢᱟᱱᱟ (penalty), ᱢᱟᱯᱷ (waiver), ᱠᱚᱢ ᱟᱨᱡᱟᱣ ᱩᱫᱩᱜ (under-reporting), ᱵᱷᱩᱞ ᱠᱷᱚᱵᱚᱨ (misreporting), ᱮᱥᱮᱥᱤᱝ ᱚᱯᱷᱤᱥᱚᱨ; ᱫᱷᱟᱨᱟ ᱮᱞ ᱤᱝᱨᱮᱡᱤ ᱞᱮᱠᱟ᱾
 <!-- round-64 tax-demand-interest-calculator -->
 - [ ] `calc/tax_demand_interest_calculator.py` (tax demand interest calculator, section 411, old 220): PAGE, E and P. Terms chosen here: notice of demand = “ᱰᱤᱢᱟᱱᱰ ᱱᱳᱴᱤᱥ”; instalments, waiver and appeal = “ᱠᱤᱥᱛᱤ, ᱢᱟᱯᱷ ᱟᱨ ᱟᱯᱤᱞ”. The month-counting words are copied from this package's TDS late interest page. Machine-drafted: check that the 30-day last date, the 1% a month interest, the instalment (411(5)), waiver (411(7)) and appeal (411(12)) sentences read naturally.
+- [ ] `calc/appeal_deadline_and_fee_calculator.py` (appeal-deadline-and-fee-calculator: last date, fee and form for an
+      income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = ᱠᱚᱢᱤᱥᱱᱟᱨ (ᱟᱯᱤᱞ); Appellate Tribunal =
+      ᱟᱯᱤᱞ ᱴᱨᱟᱭᱵᱭᱩᱱᱟᱞ; rectification = ᱥᱩᱫᱷᱨᱟᱹᱣ (rectification) ᱨᱮᱭᱟᱜ ᱦᱩᱠᱩᱢ; waiver application (section 440) = ᱪᱷᱟᱲ ᱨᱮᱭᱟᱜ ᱟᱨᱡᱤ (ᱫᱷᱟᱨᱟ 440). Check that the legal names
+      read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.

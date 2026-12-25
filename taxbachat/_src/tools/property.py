@@ -74,7 +74,8 @@ def tools(ui):
     cii_rows = [[a, str(i)] for a, i in taxjs.cii() if a in ("2001-02", "2005-06", "2010-11", "2015-16") or a >= "2019-20"]
     sale = dict(
         slug="property-capital-gains-calculator",
-        next=[("capital-gains-exemption-calculator", "Save the tax under 54 or 54EC"), ("advance-tax-calculator", "Advance tax on the gain"), ("which-itr-form", "Which ITR form to file")],
+        next=[("capital-gains-exemption-calculator", "Save the tax under 54 or 54EC"), ("advance-tax-calculator", "Advance tax on the gain"), ("which-itr-form", "Which ITR form to file"),
+               ("farmland-sale-checker", "Sold farmland? Check whether it is taxed at all", "en")],
         group="invest", also=["money", "nri"], order=30,
         who=["home", "landlord", "inv", "nri"],
         name="Property capital gains calculator",

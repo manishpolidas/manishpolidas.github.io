@@ -127,6 +127,7 @@ def tools(ui):
         related=["indexation-choice-on-property", "section-54-new-house", "section-54ec-bonds", "capital-gains-account-scheme",
                  "sell-within-10-percent-of-circle-rate", "section-54f-house-from-any-asset"],
         next=[("property-capital-gains-calculator", "See every step of the tax on the gain"),
+              ("forfeited-property-advance-tax", "Deal fell through and you kept the advance?", "en"),
               ("capital-gains-exemption-calculator", "Plan a house or bonds to cut the tax"),
               ("property-deal-value-gap-checker", "Price below the circle rate? Check both sides"),
               ("advance-tax-calculator", "Advance tax on the gain")],

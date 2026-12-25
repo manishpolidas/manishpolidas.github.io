@@ -536,6 +536,7 @@ def _car(ui):
         css=CSS,
         example={"own": "emp", "use": "both", "cc": "small", "drv": "1", "salary": "3000000", "k": "600000"},
         assume="Assumes one car, a resident, and that your monetary salary is over ₹4 lakh unless you enter less.",
+        next=[("rent-free-accommodation-perquisite-calculator", "A house from your employer too? Its value", "en")],
         related=["car-from-your-employer", "restructure-your-ctc", "electric-vehicle-loan-interest-80eeb"],
         sections=[
             ("The values for 2026-27", table + "<p>These are from Table II in rule 15(3) of the Income-tax Rules, 2026, "

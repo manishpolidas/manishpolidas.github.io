@@ -59,7 +59,8 @@ def tools(ui):
         empty="Add a payment, with its date and what it was for, to see the TDS.",
         out_title="What to deduct, deposit and file",
         related=["lower-tds-certificate"],
-        next=[("tds-late-interest-fee-calculator", "Interest and fee if TDS or the statement is late")],
+        next=[("tds-late-interest-fee-calculator", "Interest and fee if TDS or the statement is late"),
+              ("tds-on-large-payments-by-individuals", "A family paying one contractor or professional a large sum?", "en")],
         assume="Rates, limits and sections are the ones in the TDS rate finder for tax year 2026-27. The limit is counted for each person and each "
                "kind of payment from 1 April. The date you enter is taken as the date TDS falls due to be deducted. This page is not linked to TRACES "
                "or the income tax portal, and your ledger is kept only in this browser.",

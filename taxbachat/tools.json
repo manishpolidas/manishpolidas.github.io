@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 214,
+ "count": 216,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -4263,6 +4263,39 @@
    "empty": "Enter your wedding costs to see the budget and the monthly saving."
   },
   {
+   "slug": "tax-demand-interest-calculator",
+   "name": "Tax demand interest calculator",
+   "group": "filing",
+   "blurb": "Got a notice of demand? See the last date to pay, the 1% a month interest after it, and the instalment and waiver routes.",
+   "url": "https://manishpolidas.github.io/taxbachat/tax-demand-interest-calculator/",
+   "keywords": [
+    "220(2)",
+    "411",
+    "demand interest",
+    "interest on tax demand",
+    "notice of demand",
+    "156 notice",
+    "section 220",
+    "demand not paid",
+    "outstanding demand interest",
+    "demand instalments",
+    "interest waiver",
+    "220(2a)",
+    "stay of demand",
+    "assessee in default",
+    "form 103"
+   ],
+   "example": {
+    "amt": "100000",
+    "served": "2026-06-10",
+    "p1": "40000",
+    "d1": "2026-07-05",
+    "p2": "60000",
+    "d2": "2026-10-20"
+   },
+   "empty": "Enter the amount in the notice and the date it was served to see the interest."
+  },
+  {
    "slug": "pan-aadhaar-link-guide",
    "name": "PAN-Aadhaar link guide",
    "group": "money",
@@ -4961,6 +4994,37 @@
     "oiVdaTds": "500"
    },
    "empty": "Enter your pay, or any other income, to see your plan."
+  },
+  {
+   "slug": "penalty-and-waiver-calculator",
+   "name": "Penalty and waiver calculator",
+   "group": "filing",
+   "blurb": "Penalty for under-reporting or misreporting income, and whether paying instead of appealing gets it waived, under both Acts.",
+   "url": "https://manishpolidas.github.io/taxbachat/penalty-and-waiver-calculator/",
+   "keywords": [
+    "penalty under-reporting",
+    "misreporting penalty",
+    "270a penalty",
+    "270aa immunity",
+    "section 439",
+    "section 440",
+    "penalty waiver",
+    "immunity from penalty",
+    "200% penalty",
+    "50% penalty",
+    "penalty in lieu",
+    "additional income-tax",
+    "assessment order penalty",
+    "appeal or pay"
+   ],
+   "example": {
+    "yr": "2026-27",
+    "kind": "mis",
+    "got": "2026-12-10",
+    "inc": "1400000",
+    "ass": "2000000"
+   },
+   "empty": "Enter the income in the order to see the penalty."
   },
   {
    "slug": "pro-investment-plan",

@@ -129,7 +129,7 @@ P = [
     (r"^Sl\. No\. (\d+(?:\([a-c]\))?)$", "क्रम सं. $1"),
     (r"^rule 280\(1\)\(([ef])\)$", "नियम 280(1)($1)"),
     (r"^(\d+)\. (.+?) \((Sl\. No\. \d+(?:\([a-c]\))?|rule 280\(1\)\([ef]\))\)$", "$1. $2 ($3)"),
-    (r"^Months for (.+) should be from 1 to 12\.$", "$1 के महीने 1 से 12 के बीच होने चाहिए।"),
+    (r"^Months for (?!the )(.+) should be from 1 to 12\.$", "$1 के महीने 1 से 12 के बीच होने चाहिए।"),
     (r"^Enter your basic pay a month: the (.+) limit is (\d+)% of it\.$", "अपना महीने का मूल वेतन डालें: $1 की सीमा उसका $2% है।"),
     (r"^Least of the allowance " + A + r" and what you spent " + A + r"$", "भत्ता $1 और आपका ख़र्च $2, इनमें कम"),
     (r"^(\d+)% of basic pay " + A + r" = " + A + r" a month(, for 12 months|, for [\d.]+ months)$", "मूल वेतन $2 का $1% = $3 महीना$4"),

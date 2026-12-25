@@ -1,6 +1,6 @@
 /* TaxBachat service worker. Scope: /taxbachat/ only. Keeps pages and files on this device so they open without a network.
    Nothing here sends anything anywhere: it only reads from this site and the copies already in this browser. */
-var CACHE = "tb-420614486b";
+var CACHE = "tb-38f1c198fa";
 var BASE = "/taxbachat/";
 var SHELL = [
  "/taxbachat/",
@@ -34,13 +34,13 @@ var SHELL = [
  "/taxbachat/assets/icon-192.png",
  "/taxbachat/assets/home.js?v=27d37579",
  "/taxbachat/assets/hub.js?v=0e5176a0",
- "/taxbachat/assets/i18n.js?v=effec969",
+ "/taxbachat/assets/i18n.js?v=7f9f6d8d",
  "/taxbachat/assets/i18n/as.js?v=c3b98ee1",
  "/taxbachat/assets/i18n/bn.js?v=6caf27aa",
  "/taxbachat/assets/i18n/brx.js?v=cd78b65d",
  "/taxbachat/assets/i18n/doi.js?v=611d9875",
  "/taxbachat/assets/i18n/gu.js?v=676228fa",
- "/taxbachat/assets/i18n/hi.js?v=dee7d7c8",
+ "/taxbachat/assets/i18n/hi.js?v=3fe82faa",
  "/taxbachat/assets/i18n/kn.js?v=e90726a6",
  "/taxbachat/assets/i18n/kok.js?v=45745d49",
  "/taxbachat/assets/i18n/ks.js?v=96a28093",
@@ -81,7 +81,11 @@ function offlineFor(path) {
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(SHELL.map(function (u) {
-      return c.add(new Request(u, { cache: "reload" })).catch(function () {});
+      var get = function () { return c.add(new Request(u, { cache: "reload" })); };
+      // one retry after a short pause (a busy network can drop a file); never fail the install over one file
+      return get().catch(function () {
+        return new Promise(function (r) { setTimeout(r, 1500); }).then(get);
+      }).catch(function () {});
     }));
   }).then(function () { return self.skipWaiting(); }));
 });

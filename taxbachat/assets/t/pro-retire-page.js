@@ -66,7 +66,7 @@
 
       var exit = "<h3>At exit</h3>" + T.table({ head: ["Item", "Amount", "Tax-free", "Taxed as income"], rows: [
         ["NPS lump sum (" + (100 - x.nps.annPct) + "% cash)", x.nps.cash, x.nps.free, x.nps.taxableCash],
-        ["NPS annuity (" + x.nps.annPct + "% of corpus buys a pension of about " + M(x.nps.pension) + " a year at " + o.rAnn + "%)", x.nps.annuity, "Taxed as pension, year by year", x.nps.pension + " a year"],
+        ["NPS annuity (" + x.nps.annPct + "% of corpus buys a pension of about " + M(x.nps.pension) + " a year at " + o.rAnn + "%)", x.nps.annuity, "Taxed as pension, year by year", M(x.nps.pension) + " a year"],
         ["Gratuity (" + x.grat.service + " years counted" + (x.grat.service !== x.grat.completed ? ", a part year over six months counts as a full year" : "") + (x.grat.eligible ? "" : "; under 5 completed years: usually not payable") + ")", x.grat.received, x.grat.exempt, x.grat.taxable],
         ["Leave encashment (" + x.leave.days + " days)", x.leave.cash, x.leave.exempt, x.leave.taxable],
         ["Commuted pension lump sum" + (x.commute.lump && !o.gov ? (x.commute.pctAssumed ? " (share commuted not entered: 100% assumed, which gives the smallest tax-free part; enter your share for the exact figure)" : " (" + x.commute.pct + "% of the pension commuted)") : ""), x.commute.lump, x.commute.exempt, x.commute.taxable],

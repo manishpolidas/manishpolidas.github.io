@@ -52,7 +52,7 @@
           t += tj; sellT[j] += tj; sellN[j] += pj - tj; });
         var net = +x.am - t, due = "";
         if (x.dt) { var d = new Date(x.dt + "T00:00:00Z"); if (!isNaN(d)) { due = P.fmt(P.due(d.getUTCFullYear(), d.getUTCMonth())); if (!d0) d0 = due; } }
-        var row = [k + 1, x.dt ? P.fmt(new Date(x.dt + "T00:00:00Z")) : "", +x.am, t];
+        var row = [String(k + 1), x.dt ? P.fmt(new Date(x.dt + "T00:00:00Z")) : "", +x.am, t];
         B.w.forEach(function (w, b) { var tb = Math.round(t * w); buyT[b] += tb; if (buy.length > 1) row.push(tb); });
         row.push(net, due || "Add the date");
         rows.push(row); totT += t; totN += net;

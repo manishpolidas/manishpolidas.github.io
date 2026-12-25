@@ -6,6 +6,8 @@ const fs = require("fs"), path = require("path");
 const { chromium } = require("playwright");
 const serve = require("./serve");
 const SITE = path.resolve(__dirname, "../..");
+// a page of a built language is at <code>/<English rel>: its calculator's example values are the English page's
+const LANG_RX = new RegExp("^(?:" + require("./i18n_lib").langs().map((l) => l.code).join("|") + ")/");
 
 (async () => {
   const filters = process.argv.slice(2);
@@ -25,7 +27,7 @@ const SITE = path.resolve(__dirname, "../..");
   const desk = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1, serviceWorkers: "block" });
   let fail = 0, n = 0;
   for (const rel of rels) {
-    const t = bySlug[rel.replace(/\/$/, "").replace(/^hi\//, "")];
+    const t = bySlug[rel.replace(/\/$/, "").replace(LANG_RX, "")];
     const q = t && t.example && Object.keys(t.example).length
       ? "?" + Object.entries(t.example).map(([k, v]) => encodeURIComponent(k) + "=" + encodeURIComponent(v)).join("&") : "";
     for (const [name, ctx] of [["phone", phone], ["desktop", desk]]) {

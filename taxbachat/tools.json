@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 216,
+ "count": 217,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -5721,6 +5721,44 @@
     "oinc": "1500000"
    },
    "empty": "Enter the amount you put in to see the monthly payout."
+  },
+  {
+   "slug": "appeal-deadline-and-fee-calculator",
+   "name": "Appeal deadline and fee calculator",
+   "group": "filing",
+   "blurb": "The last date to appeal against an income tax order, the fee, the form, and the tax to pay before you file.",
+   "url": "https://manishpolidas.github.io/taxbachat/appeal-deadline-and-fee-calculator/",
+   "keywords": [
+    "income tax appeal",
+    "appeal to cit appeals",
+    "commissioner appeals",
+    "itat appeal",
+    "appeal fee",
+    "form 99",
+    "form 115",
+    "form 35",
+    "form 36",
+    "section 358",
+    "section 362",
+    "section 249",
+    "section 253",
+    "section 246a",
+    "appeal time limit",
+    "condonation of delay",
+    "jcit appeals",
+    "rectification or appeal"
+   ],
+   "example": {
+    "fo": "cit",
+    "ot": "asmt",
+    "sd": "2026-12-10",
+    "when": "2026-12-25",
+    "ai": "1450000",
+    "rf": "yes",
+    "tr": "120000",
+    "tp": "120000"
+   },
+   "empty": "Enter the date you received the order."
   },
   {
    "slug": "cash-rules-checker",

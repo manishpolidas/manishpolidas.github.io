@@ -85,7 +85,8 @@ def tools(ui):
         data=dict(rule=RULE),
         example={"amt": "500000", "rep": "no"},
         empty="Enter the amount to see the tax.",
-        next=[("penalty-and-waiver-calculator", "The penalty and the waiver route")],
+        next=[("penalty-and-waiver-calculator", "The penalty and the waiver route"),
+              ("appeal-deadline-and-fee-calculator", "Last date and fee to appeal")],
         out_title="Tax on this amount, tax year 2026-27",
         assume="The whole amount is treated as unexplained income of tax year 2026-27 or later. Tax at 30% with a 25% surcharge and 4% cess. "
                "The penalty is worked out on that tax, surcharge and cess included; the order decides the real base. Interest is not worked out.",

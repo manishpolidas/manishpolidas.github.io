@@ -339,6 +339,10 @@ P = [
 # Copy result (the script's text: "name (section ...)", "Deadline: ...", "Means: ...", without tags).
 W["e-campaign"] = "ई-कैंपेन"
 E.update({"Deadline": "आख़िरी तारीख़", "Means": "मतलब"})
+# ---- BEGIN round-64 notice-explainer links (the "What next" labels to the penalty and appeal calculators)
+E.update({"Penalty order? See the waiver route": "पेनल्टी का आदेश? माफ़ी का रास्ता देखें",
+          "Last date and fee to appeal": "अपील की आख़िरी तारीख़ और फ़ीस"})
+# ---- END round-64 notice-explainer links
 P += [
     (r"^" + _NM + r" \(section ([^\n<]+)\)$", "$1 (धारा $2)"),
     (r"^([0-9][^ ]*(?:, [0-9][^ ]*)?) \(1961 Act\), now ([0-9][^ ]*(?:, [0-9][^ ]*)?) \(2025 Act\)$", "$1 (1961 का अधिनियम), अब $2 (2025 का अधिनियम)"),

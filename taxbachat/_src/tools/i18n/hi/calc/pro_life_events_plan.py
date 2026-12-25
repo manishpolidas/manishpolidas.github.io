@@ -487,3 +487,8 @@ _STEP_RX = [
 ]
 W.update({"Old": "पुराना", "New": "नया", " (a parent is 60 or older)": " (माता या पिता 60 या ज़्यादा के हैं)"})
 P += steps(_STEP_FIX, _STEP_RX)
+# the status line now has no amount after it (it was ": ₹0"), so it needs plain entries too
+E.update({
+    "Likely status on these days (resident)": "इन दिनों पर संभावित स्थिति (निवासी)",
+    "Likely status on these days (non-resident)": "इन दिनों पर संभावित स्थिति (अनिवासी)",
+})

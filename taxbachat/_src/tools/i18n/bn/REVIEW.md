@@ -68,3 +68,8 @@ Loanwords kept in Bengali script on purpose: ক্যালকুলেটর, 
 
 - [ ] Fixes made in the files above; `python3 build.py` and `node tests/lang_bn.js` pass.
 - [ ] STATUS = "reviewed"; reviewer and date: ____________________
+
+## round-64
+
+<!-- round-64 tax-demand-interest-calculator -->
+- [ ] `calc/tax_demand_interest_calculator.py` (tax demand interest calculator, section 411, old 220): PAGE, E and P. Terms chosen here: notice of demand = “ডিমান্ড নোটিস”; instalments, waiver and appeal = “কিস্তি, মকুব আর আপিল”. The month-counting words are copied from this package's TDS late interest page. Machine-drafted: check that the 30-day last date, the 1% a month interest, the instalment (411(5)), waiver (411(7)) and appeal (411(12)) sentences read naturally.

@@ -94,3 +94,8 @@ calculator, browser, device, profile, link, print, download. Kept in Latin: code
 - None found by the tests (tests/lang_mni.js, i18n_parity, i18n_fuzz, i18n_coverage): every result line, Copy result
   and WhatsApp text of the 20 calculators is in Manipuri for the input sets. Rare messages that the tests do not reach
   may still be English; they are wrapped in `lang="en-IN"`.
+
+## round-64
+
+<!-- round-64 tax-demand-interest-calculator -->
+- [ ] `calc/tax_demand_interest_calculator.py` (tax demand interest calculator, section 411, old 220): PAGE, E and P. Terms chosen here: notice of demand = “ꯗꯤꯃꯥꯟꯗ ꯅꯣꯇꯤꯁ”; instalments, waiver and appeal = “ꯀꯤꯁ꯭ꯇꯤ, ꯃꯥꯐ ꯑꯃꯁꯨꯡ ꯑꯦꯄꯤꯜ”. The month-counting words are copied from this package's TDS late interest page. Machine-drafted: check that the 30-day last date, the 1% a month interest, the instalment (411(5)), waiver (411(7)) and appeal (411(12)) sentences read naturally.

@@ -37,6 +37,10 @@ P_ORDER = ["property-purchase-tds-calculator", "swp-tax-calculator", "tds-late-i
            "gratuity-calculator", "ppf-ssy-keep-alive-checker",
            "tds-rest-of-year-calculator", "tax-year-converter"]
 
+# ---- BEGIN round-64 tax-demand-interest-calculator
+SLUGS.append("tax-demand-interest-calculator")
+P_ORDER.insert(0, "tax-demand-interest-calculator")
+# ---- END round-64 tax-demand-interest-calculator
 CALC = {s: load(s) for s in SLUGS}
 assert set(P_ORDER) <= set(SLUGS) and not [s for s in SLUGS if s not in P_ORDER and CALC[s].P]
 PAGES = {s: CALC[s].PAGE for s in SLUGS}

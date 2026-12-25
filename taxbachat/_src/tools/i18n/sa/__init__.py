@@ -43,6 +43,10 @@ P_ORDER = ["swp-tax-calculator", "tds-late-interest-fee-calculator", "business-s
 
 SLUGS.append("property-purchase-tds-calculator")
 P_ORDER.insert(0, "property-purchase-tds-calculator")
+# ---- BEGIN round-64 tax-demand-interest-calculator
+SLUGS.append("tax-demand-interest-calculator")
+P_ORDER.insert(0, "tax-demand-interest-calculator")
+# ---- END round-64 tax-demand-interest-calculator
 CALC = {s: load(s) for s in SLUGS}
 
 

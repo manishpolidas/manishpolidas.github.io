@@ -78,3 +78,8 @@ English terms in brackets after the Telugu word (e.g. "రిబేట్ (rebat
 - [ ] Fixes made in the files above; `python3 build.py` (log line `i18n te (Telugu): 20 of 20 pages published`) and
       `node taxbachat/_src/tests/lang_te.js` pass.
 - [ ] STATUS = "reviewed"; reviewer and date: ____________________
+
+## round-64
+
+<!-- round-64 tax-demand-interest-calculator -->
+- [ ] `calc/tax_demand_interest_calculator.py` (tax demand interest calculator, section 411, old 220): PAGE, E and P. Terms chosen here: notice of demand = “డిమాండ్ నోటీసు”; instalments, waiver and appeal = “వాయిదాలు, మాఫీ, అప్పీల్”. The month-counting words are copied from this package's TDS late interest page. Machine-drafted: check that the 30-day last date, the 1% a month interest, the instalment (411(5)), waiver (411(7)) and appeal (411(12)) sentences read naturally.

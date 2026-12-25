@@ -1851,6 +1851,20 @@ Q("regime-switch-business-once", "regime", "I have business income. If I opt out
   kw="regime switch business freelancer trader opt out withdraw once 10-iea 202", s=["efile"])
 # ---- END round-63 business-regime-switch
 
+# ---- BEGIN round-64 tax-demand-interest-calculator (section 411, old 220: the last date to pay a demand and the 1% a month)
+Q("demand-interest-411", "filing", "I got a notice of demand. By when must I pay, and what is the interest if I pay late?",
+  "Pay within 30 days of the day the notice was served on you, or a shorter period if the notice gives one (section 411(1) of "
+  "the 2025 Act, old 220(1)). After that, simple interest of 1% for every month or part of a month runs from the day after the "
+  "last date to the day you pay (section 411(3), old 220(2)). To pay in instalments or get more time, ask the Assessing Officer "
+  "before the last date (section 411(5)). The interest can be reduced or waived on application for genuine hardship, a delay "
+  "beyond your control, and co-operation (section 411(7)). An appeal does not stop the interest.",
+  br=["reply-to-a-mismatch-notice"], tl=["tax-demand-interest-calculator", "notice-explainer"],
+  alt=["interest on outstanding demand", "220(2) interest", "section 220 interest calculator", "notice of demand 30 days",
+       "demand interest 1% per month", "pay tax demand in instalments", "waiver of interest 220(2a)", "section 156 demand interest",
+       "demand notice kab tak bharna hai", "outstanding demand interest calculator"],
+  kw="demand notice interest 411 220 156 instalments waiver outstanding default appeal", s=["efile"])
+# ---- END round-64 tax-demand-interest-calculator
+
 
 def _curly(x):
     if isinstance(x, str):

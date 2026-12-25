@@ -86,3 +86,8 @@ statutory quotations on the TDS late-fee page ("every month or part of a month",
 ## Review record
 
 - Reviewer: ______  Date: ______  Pages read: ______
+
+## round-64
+
+<!-- round-64 tax-demand-interest-calculator -->
+- [ ] `calc/tax_demand_interest_calculator.py` (tax demand interest calculator, section 411, old 220): PAGE, E and P. Terms chosen here: notice of demand = “ଦାବି ନୋଟିସ”; instalments, waiver and appeal = “କିସ୍ତି, ଛାଡ଼ ଓ ଅପିଲ”. The month-counting words are copied from this package's TDS late interest page. Machine-drafted: check that the 30-day last date, the 1% a month interest, the instalment (411(5)), waiver (411(7)) and appeal (411(12)) sentences read naturally.

@@ -279,6 +279,7 @@ def tools(ui):
         layout="stack",
         empty="Pick a notice or type a few words.",
         out_title="What this notice means",
+        next=[("tax-demand-interest-calculator", "Work out interest on a demand")],  # round-64 tax-demand-interest-calculator
         data={"notices": NOTICES},
         assume="Dates and rules are those under the 1961 Act for tax year 2025-26 and earlier, and the 2025 Act for later years. The notice itself decides your date.",
         css=".notice-card h3{margin:1rem 0 .3rem;font-size:1rem}.notice-card p,.notice-card li{line-height:1.5}"

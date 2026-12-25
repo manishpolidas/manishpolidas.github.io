@@ -47,6 +47,10 @@ P_ORDER = ["swp-tax-calculator", "tds-late-interest-fee-calculator", "business-s
 # The calculator Hindi added later (tools/i18n/hi/__init__.py "hi-expansion calc21").
 SLUGS.extend(["property-purchase-tds-calculator"])
 P_ORDER.insert(0, "property-purchase-tds-calculator")
+# ---- BEGIN round-64 tax-demand-interest-calculator
+SLUGS.append("tax-demand-interest-calculator")
+P_ORDER.insert(0, "tax-demand-interest-calculator")
+# ---- END round-64 tax-demand-interest-calculator
 CALC = {s: load(s) for s in SLUGS}
 assert set(P_ORDER) <= set(SLUGS) and not [s for s in SLUGS if s not in P_ORDER and CALC[s].P]
 PAGES = {s: CALC[s].PAGE for s in SLUGS}

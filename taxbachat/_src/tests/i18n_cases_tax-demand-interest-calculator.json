@@ -1,0 +1,16 @@
+{
+ "_about": "Input sets for tax-demand-interest-calculator (tools/demand_interest.py, static/t/demand-interest.js) in every language; add-only.",
+ "tax-demand-interest-calculator": [
+  "@example", "", "amt=100000", "amt=250050&served=2026-05-31&upto=2026-07-01",
+  "amt=100000&served=2026-06-20&upto=2026-09-01", "amt=100000&served=2026-06-20&upto=2026-09-01&mc=cal",
+  "amt=50000&served=2026-06-10&p1=50000&d1=2026-08-10", "amt=100000&served=2026-06-10&upto=2026-07-10",
+  "amt=10000&served=2026-06-10&days=15&upto=2026-06-26", "amt=20000&served=2027-01-30&p1=20000&d1=2027-03-02",
+  "amt=100000&served=2026-07-01&p1=30000&d1=2026-09-15&upto=2026-12-01&appeal=yes",
+  "amt=100000&served=2026-07-01&p1=30000&d1=2026-07-15&p2=20000&d2=2026-08-15&p3=10000&d3=2026-12-31&upto=2027-03-31&appeal=yes&mc=cal",
+  "amt=10000&served=2026-06-10&days=45&upto=2026-08-01", "amt=10000&served=2026-03-15&upto=2026-08-01",
+  "amt=10000&served=2026-06-10&p1=20000&d1=2026-07-01", "amt=10000&served=2026-06-10&p1=2000",
+  "amt=10000&served=2026-06-10&p1=2000&d1=2026-05-01", "amt=10000&served=2026-06-10&upto=2026-05-01",
+  "amt=-5000&served=2026-06-10", "amt=10000&served=2026-06-10&p1=-200&d1=2026-07-01",
+  "amt=10000&served=2026-06-10&p1=10000&d1=2026-07-10&appeal=yes"
+ ]
+}

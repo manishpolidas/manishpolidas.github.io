@@ -1,0 +1,77 @@
+# Assamese (অসমীয়া): native-speaker review checklist
+
+STATUS in `__init__.py` is `"draft"`: the Assamese was written with machine help, from the Hindi package
+(`tools/i18n/hi/`) and the English keys, and has not been read by an Assamese-speaking reviewer. Set it to
+`"reviewed"` (with the date and reviewer below) only once every box is ticked.
+
+## What to read
+
+- [ ] `ui.py` (E): labels, buttons, hints and the result sentences of the first six calculators, the site menu and
+      footer, the words the shared scripts write (the A4 block: "Result", "See result", "Printed on {day}" ...) and the
+      offline page (`offline/as/`).
+- [ ] `runtime.py` (P): the templates (the Assamese side) of each pattern. `$1`, `$2`.. are numbers, dates or words
+      the calculator fills in; check the sentence reads well with each in place (try one of the example inputs). The
+      block at the end covers the Copy result / WhatsApp lines (share sentences, "label: value" rows).
+- [ ] `words.py` (W): "new"/"old" (নতুন/পুৰণি), months, states and other fragments put inside sentences.
+- [ ] `calc/<slug>.py`, one per page (20): PAGE (title, desc, h1, lede, small, secs) and the page's own E, W, P.
+- [ ] Each built page at `as/<slug>/`, read in a browser with the example inputs and a few of your own; a sentence
+      left in English is a missing entry (`node tests/lang_as.js` and `node tests/i18n_parity.js --lang as` list them).
+
+## Terms chosen (check each, and keep one spelling across files)
+
+| English | Assamese used | Note |
+|---|---|---|
+| tax / income tax | কৰ / আয়কৰ | |
+| regime (new/old) | ব্যৱস্থা (নতুন/পুৰণি ব্যৱস্থা) | |
+| salary / basic pay | দৰমহা / মূল দৰমহা | |
+| dearness allowance | মহঙা বানচ (DA) | check: some readers use মহাৰ্ঘ ভাট্টা |
+| allowance | ভাট্টা | |
+| deduction / exemption / rebate | কৰ্তন / ৰেহাই / ৰেহাই (rebate) | rebate keeps the English word in brackets |
+| interest | সুত | |
+| refund | ৰিফাণ্ড | loanword |
+| return (ITR) | ৰিটাৰ্ণ; "file" = দাখিল কৰা | |
+| due date | শেষ তাৰিখ | |
+| advance tax / self-assessment tax | অগ্ৰিম কৰ / স্ব-মূল্যায়ন কৰ | |
+| cess / surcharge | উপকৰ (cess) / অধিভাৰ (surcharge) | |
+| capital gains (short/long-term) | মূলধনী লাভ (চুটিম্যাদী/দীৰ্ঘম্যাদী) | |
+| loss | লোকচান | |
+| employer | নিয়োগকৰ্তা | |
+| professional tax | বৃত্তি কৰ (professional tax) | |
+| slab rate | স্লেবৰ হাৰ | loanword |
+| assessment year / financial year | মূল্যায়ন বৰ্ষ / বিত্তীয় বৰ্ষ | |
+| presumptive tax | আনুমানিক কৰ (presumptive tax) | |
+| gratuity / pension | গ্ৰেচুইটি / পেঞ্চন | loanwords |
+| landlord / tenant | ঘৰৰ গৰাকী / ভাড়াতীয়া | |
+| stamp duty value | ষ্টাম্প মাচুল মূল্য | |
+| fee | মাচুল | |
+| penalty | জৰিমনা | |
+| director / partner | সঞ্চালক / অংশীদাৰ | |
+| Assessing Officer | মূল্যায়ন বিষয়া (Assessing Officer) | |
+
+Loanwords kept in Assamese spelling: কেলকুলেটৰ, ৰিফাণ্ড, ৰিটাৰ্ণ, প্ৰিমিয়াম, টাৰ্নঅভাৰ, ব্ৰ’কাৰেজ, ডিমেট, ইউনিট,
+ফাণ্ড, ক্ৰিপ্ট’, ষ্টেকিং, প’ৰ্টেল, ষ্টেটমেণ্ট, চালান, পেৰ’ল, ডিভাইচ, ব্ৰাউজাৰ. Codes stay Latin: TDS, TCS, HRA, PF,
+NPS, CTC, PAN, UPI, AIS, ITR-1..4, Form 16/26AS/121/130/141, section numbers (80C, 80CCD(1B), 234C, ধাৰা 393).
+
+## What to check
+
+- [ ] Meaning: the Assamese says what the English says, no more and no less. Hedged English ("usually", "may") stays
+      hedged.
+- [ ] Register: plain everyday Assamese a salaried reader in Guwahati would write, not literary; the English term in
+      brackets where readers know the English better.
+- [ ] Letters: Assamese ৰ and ৱ throughout (never Bengali র or ব for wa); apostrophe forms such as হ’ব, হ’লে, ক’ত use
+      the curly ’.
+- [ ] Postpositions after figures are written with a space (`$1 ৰ`, `$1 ত`, `₹50 লাখতকৈ`): check this reads naturally
+      with a ₹ amount or a date in place, or whether ৰ/ত should be joined some other way.
+- [ ] Legal names stay exact: section numbers, form names, Act names and years are as in English.
+- [ ] Numbers: Latin digits with Indian grouping (₹12,00,000; ₹1.5 লাখ). Never Assamese digits (০-৯).
+- [ ] Dates: "31 জুলাই 2027" (day, Assamese month, year), as `as_date()` writes them; months in `words.py`.
+- [ ] Every page still says it is information, not advice (এয়া তথ্য, পৰামৰ্শ নহয়), and that the English page
+      prevails if the two differ (CHROME `tail`).
+- [ ] Copy result and the WhatsApp message read well (`runtime.py` end block; `__init__.py` adds tag-less copies of
+      the `<em>` entries).
+
+## After review
+
+- [ ] Fixes made in the files above; `python3 build.py`, `python3 tests/i18n_coverage.py --lang as --all`,
+      `node tests/i18n_parity.js --lang as` and `node tests/lang_as.js` pass.
+- [ ] STATUS = "reviewed"; reviewer and date: ____________________

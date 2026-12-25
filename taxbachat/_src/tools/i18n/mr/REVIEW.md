@@ -75,3 +75,7 @@ SIP, SWP, NAV, and the English legal quotes on the TDS page.
 
 - [ ] Fixes made in the files above; `python3 build.py` (mr enabled) and `node tests/lang_mr.js` pass.
 - [ ] STATUS = "reviewed"; reviewer and date: ____________________
+
+## round-64
+
+- [ ] `calc/penalty_and_waiver_calculator.py` (mr/penalty-and-waiver-calculator/): दंड (penalty), माफी (waiver), कमी उत्पन्न दाखवणे (under-reporting), चुकीची माहिती (misreporting), कर निर्धारण अधिकारी; कलम क्रमांक इंग्रजीप्रमाणे.

@@ -75,3 +75,7 @@ NPS, CTC, PAN, UPI, AIS, ITR-1..4, Form 16/26AS/121/130/141, section numbers (80
 - [ ] Fixes made in the files above; `python3 build.py`, `python3 tests/i18n_coverage.py --lang as --all`,
       `node tests/i18n_parity.js --lang as` and `node tests/lang_as.js` pass.
 - [ ] STATUS = "reviewed"; reviewer and date: ____________________
+
+## round-64
+
+- [ ] `calc/penalty_and_waiver_calculator.py` (as/penalty-and-waiver-calculator/): জৰিমনা (penalty), ৰেহাই (waiver), কম আয় দেখুওৱা (under-reporting), ভুল তথ্য (misreporting), কৰ নিৰ্ধাৰণ বিষয়া; ধাৰা নম্বৰ ইংৰাজীৰ দৰে।

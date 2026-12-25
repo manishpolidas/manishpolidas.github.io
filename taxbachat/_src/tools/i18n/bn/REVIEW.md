@@ -68,3 +68,7 @@ Loanwords kept in Bengali script on purpose: ক্যালকুলেটর, 
 
 - [ ] Fixes made in the files above; `python3 build.py` and `node tests/lang_bn.js` pass.
 - [ ] STATUS = "reviewed"; reviewer and date: ____________________
+
+## round-64
+
+- [ ] `calc/penalty_and_waiver_calculator.py` (bn/penalty-and-waiver-calculator/): জরিমানা (penalty), মকুব (waiver), কম আয় দেখানো (under-reporting), ভুল তথ্য (misreporting), কর নির্ধারণ আধিকারিক; ধারা নম্বর ইংরেজির মতো।

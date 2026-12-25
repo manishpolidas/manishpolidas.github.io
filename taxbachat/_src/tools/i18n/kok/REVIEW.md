@@ -71,3 +71,7 @@ stay in Latin letters (TDS, HRA, PF, NPS, ITR-2, Form 16, Form 141, 80C).
 
 - [ ] Fixes made; `python3 build.py`, `node tests/lang_kok.js` and `node tests/i18n_parity.js --lang kok` pass.
 - [ ] STATUS = "reviewed"; reviewer and date: ____________________
+
+## round-64
+
+- [ ] `calc/penalty_and_waiver_calculator.py` (kok/penalty-and-waiver-calculator/): दंड (penalty), माफी (waiver), उणें उत्पन्न दाखोवप (under-reporting), चुकीची म्हायती (misreporting), कर निर्धारण अधिकारी; कलम क्रमांक इंग्लीशांतल्या भशेन.

@@ -72,3 +72,7 @@ Form 16, section numbers, TaxBachat, WhatsApp.
 
 - [ ] Fixes made in the files above; `python3 build.py` and `node tests/lang_pa.js` pass.
 - [ ] STATUS = "reviewed"; reviewer and date: ____________________
+
+## round-64
+
+- [ ] `calc/penalty_and_waiver_calculator.py` (pa/penalty-and-waiver-calculator/): ਜੁਰਮਾਨਾ (penalty), ਮੁਆਫ਼ੀ (waiver), ਘੱਟ ਆਮਦਨ ਦਿਖਾਉਣਾ (under-reporting), ਗ਼ਲਤ ਜਾਣਕਾਰੀ (misreporting), ਅਸੈੱਸਿੰਗ ਅਫ਼ਸਰ; ਧਾਰਾ ਨੰਬਰ ਅੰਗਰੇਜ਼ੀ ਵਾਂਗ।

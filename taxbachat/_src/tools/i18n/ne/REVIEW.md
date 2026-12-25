@@ -71,3 +71,7 @@ Set STATUS to `"reviewed"` (with the date and reviewer below) only once every bo
 - [ ] Fixes made in the files above; `python3 build.py`, `python3 tests/i18n_coverage.py --lang ne --all`,
       `node tests/i18n_parity.js --lang ne` and `node tests/lang_ne.js` pass.
 - [ ] STATUS = "reviewed"; reviewer and date: ____________________
+
+## round-64
+
+- [ ] `calc/penalty_and_waiver_calculator.py` (ne/penalty-and-waiver-calculator/): जरिवाना (penalty), मिनाहा (waiver), कम आय देखाउनु (under-reporting), गलत जानकारी (misreporting), कर निर्धारण अधिकारी; धारा नम्बर अंग्रेजीजस्तै।

@@ -78,3 +78,7 @@ speakers say them; replace any that have a common Maithili word.
 
 - [ ] Fixes made in the files above; `python3 build.py` (mai enabled) and `node tests/lang_mai.js` pass.
 - [ ] STATUS = "reviewed"; reviewer and date: ____________________
+
+## round-64
+
+- [ ] `calc/penalty_and_waiver_calculator.py` (mai/penalty-and-waiver-calculator/): जुर्माना (penalty), माफी (waiver), कम आय देखाएब (under-reporting), गलत जानकारी (misreporting), कर निर्धारण अधिकारी; धारा संख्या अंग्रेजी जकाँ।

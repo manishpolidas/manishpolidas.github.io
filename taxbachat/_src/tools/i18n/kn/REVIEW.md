@@ -90,3 +90,7 @@ and ITR numbers, section numbers, "e-filing", TRACES, WhatsApp, Excel.
 
 - [ ] Fixes made in the files above; `python3 build.py` and `node tests/lang_kn.js` pass.
 - [ ] STATUS = "reviewed"; reviewer and date: ____________________
+
+## round-64
+
+- [ ] `calc/penalty_and_waiver_calculator.py` (kn/penalty-and-waiver-calculator/): ದಂಡ (penalty), ಮನ್ನಾ (waiver), ಕಡಿಮೆ ಆದಾಯ ತೋರಿಸುವುದು (under-reporting), ತಪ್ಪು ಮಾಹಿತಿ (misreporting), ಮೌಲ್ಯಮಾಪನ ಅಧಿಕಾರಿ; ಸೆಕ್ಷನ್ ಸಂಖ್ಯೆಗಳು ಇಂಗ್ಲಿಷ್‌ನಂತೆ.

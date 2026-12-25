@@ -57,3 +57,7 @@ below) only once every box is ticked.
 - [ ] Fixes made in the files above; `python3 build.py`, `node tests/lang_sd.js` and
       `node tests/i18n_parity.js --lang sd` pass.
 - [ ] STATUS = "reviewed"; reviewer and date: ____________________
+
+## round-64
+
+- [ ] `calc/penalty_and_waiver_calculator.py` (sd/penalty-and-waiver-calculator/): ڏنڊ (penalty)، معافي (waiver)، گهٽ آمدني ڏيکارڻ (under-reporting)، غلط معلومات (misreporting)، اسيسنگ آفيسر؛ سيڪشن نمبر انگريزي وانگر.

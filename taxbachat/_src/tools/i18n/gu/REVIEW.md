@@ -66,3 +66,7 @@ GST, SIP, SWP, NAV, STT, VDA, LLP, ESOP, RSU, CAGR, XIRR, JSON, CSV, PDF, Excel,
 
 - [ ] Fixes made in the files above; `python3 build.py` (log line "i18n gu ...") and `node tests/lang_gu.js` pass.
 - [ ] STATUS = "reviewed"; reviewer and date: ____________________
+
+## round-64
+
+- [ ] `calc/penalty_and_waiver_calculator.py` (gu/penalty-and-waiver-calculator/): દંડ (penalty), માફી (waiver), ઓછી આવક બતાવવી (under-reporting), ખોટી માહિતી (misreporting), આકારણી અધિકારી; કલમ નંબર અંગ્રેજી જેવા.

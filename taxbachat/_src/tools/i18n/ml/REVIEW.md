@@ -85,3 +85,7 @@ Transliterated: റീഫണ്ട്, റിട്ടേൺ, ഫയൽ ചെ�
 
 - [ ] Fixes made in the files above; `python3 build.py` (with ml enabled) and `node tests/lang_ml.js` pass.
 - [ ] STATUS = "reviewed"; reviewer and date: ____________________
+
+## round-64
+
+- [ ] `calc/penalty_and_waiver_calculator.py` (ml/penalty-and-waiver-calculator/): പിഴ (penalty), ഇളവ് (waiver), കുറച്ച് കാണിക്കൽ (under-reporting), തെറ്റായ വിവരം (misreporting), അസസ്സിങ് ഓഫീസർ; സെക്ഷൻ നമ്പറുകൾ ഇംഗ്ലീഷിലെ പോലെ.

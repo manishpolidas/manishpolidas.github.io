@@ -93,3 +93,7 @@ in brackets after the Santali (cess, surcharge, presumptive tax, belated, revise
 - [ ] Fixes made in the files above; `python3 build.py`, `node tests/lang_sat.js`, `node tests/i18n_parity.js --lang sat`
       and `python3 tests/i18n_coverage.py --lang sat --all` pass.
 - [ ] STATUS = "reviewed"; reviewer and date: ____________________
+
+## round-64
+
+- [ ] `calc/penalty_and_waiver_calculator.py` (sat/penalty-and-waiver-calculator/): ᱡᱚᱨᱤᱢᱟᱱᱟ (penalty), ᱢᱟᱯᱷ (waiver), ᱠᱚᱢ ᱟᱨᱡᱟᱣ ᱩᱫᱩᱜ (under-reporting), ᱵᱷᱩᱞ ᱠᱷᱚᱵᱚᱨ (misreporting), ᱮᱥᱮᱥᱤᱝ ᱚᱯᱷᱤᱥᱚᱨ; ᱫᱷᱟᱨᱟ ᱮᱞ ᱤᱝᱨᱮᱡᱤ ᱞᱮᱠᱟ᱾

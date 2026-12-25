@@ -30,3 +30,7 @@ Hindi-speaking reviewer. Set it to `"reviewed"` (with the date and reviewer belo
 
 - [ ] Fixes made in the files above; `python3 build.py` and `node tests/hindi.js` pass.
 - [ ] STATUS = "reviewed"; reviewer and date: ____________________
+
+## round-64
+
+- [ ] `calc/penalty_and_waiver_calculator.py` (hi/penalty-and-waiver-calculator/): जुर्माना (penalty), माफ़ी (waiver), कम आय दिखाना (under-reporting), ग़लत जानकारी (misreporting), कर निर्धारण अधिकारी; धारा संख्याएँ अंग्रेज़ी जैसी।

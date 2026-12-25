@@ -86,3 +86,7 @@ statutory quotations on the TDS late-fee page ("every month or part of a month",
 ## Review record
 
 - Reviewer: ______  Date: ______  Pages read: ______
+
+## round-64
+
+- [ ] `calc/penalty_and_waiver_calculator.py` (or/penalty-and-waiver-calculator/): ଜରିମାନା (penalty), ଛାଡ଼ (waiver), କମ୍ ଆୟ ଦେଖାଇବା (under-reporting), ଭୁଲ ତଥ୍ୟ (misreporting), ନିର୍ଧାରଣ ଅଧିକାରୀ; ଧାରା ନମ୍ବର ଇଂରାଜୀ ପରି।

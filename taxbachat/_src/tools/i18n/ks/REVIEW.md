@@ -56,3 +56,7 @@ portal, presumptive, annual value). Many everyday loanwords are written in Perso
 - [ ] Fixes made in the files above; `python3 build.py`, `node tests/lang_ks.js` and
       `node tests/i18n_parity.js --lang ks` pass.
 - [ ] STATUS = "reviewed"; reviewer and date: ____________________
+
+## round-64
+
+- [ ] `calc/penalty_and_waiver_calculator.py` (ks/penalty-and-waiver-calculator/): جُرمانہٕ (penalty)، مٲفی (waiver)، کم آمدنی ہاوٕنۍ (under-reporting)، غلط معلومات (misreporting)، اسیسنگ افسر؛ سیکشن نمبر انگریزی ہِیو۔

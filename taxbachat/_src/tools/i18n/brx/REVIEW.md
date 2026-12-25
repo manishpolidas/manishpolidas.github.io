@@ -88,3 +88,7 @@ sentences in `runtime.py` (the block after "Bodo: lines of Copy result") as a re
 - [ ] Fixes made in the files above; `python3 build.py`, `node tests/lang_brx.js`, `node tests/i18n_parity.js --lang brx`
       pass.
 - [ ] STATUS = "reviewed"; reviewer and date: ____________________
+
+## round-64
+
+- [ ] `calc/penalty_and_waiver_calculator.py` (brx/penalty-and-waiver-calculator/): जरिमाना (penalty), निमाहा (waiver), खमसि आय दिन्थिनाय (under-reporting), गोरोन्थि गैयि फोरमायथि (misreporting), बिजिरग्रा अफिसार; दफा नम्बरफोर इंराजिनि बादि।

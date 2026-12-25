@@ -86,3 +86,7 @@ Gregorian month names are kept as in Hindi (जनवरी .. दिसंब�
 - [ ] No web fonts: the pages use the system Devanagari stack from static/i18n.css.
 
 Reviewed by: ________  Date: ________
+
+## round-64
+
+- [ ] `calc/penalty_and_waiver_calculator.py` (sa/penalty-and-waiver-calculator/): दण्डः (penalty), क्षमा (waiver), न्यूनाय-प्रदर्शनम् (under-reporting), मिथ्यासूचना (misreporting), निर्धारण-अधिकारी; धारासङ्ख्याः आङ्ग्लवत्।

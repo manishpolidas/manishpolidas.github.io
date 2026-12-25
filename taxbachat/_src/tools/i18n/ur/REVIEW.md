@@ -55,3 +55,7 @@ reviewer below) only once every box is ticked.
 - [ ] Fixes made in the files above; `python3 build.py`, `node tests/lang_ur.js` and
       `node tests/i18n_parity.js --lang ur` pass.
 - [ ] STATUS = "reviewed"; reviewer and date: ____________________
+
+## round-64
+
+- [ ] `calc/penalty_and_waiver_calculator.py` (ur/penalty-and-waiver-calculator/): جرمانہ (penalty)، معافی (waiver)، کم آمدنی دکھانا (under-reporting)، غلط معلومات (misreporting)، اسیسنگ افسر؛ دفعہ نمبر انگریزی کی طرح۔

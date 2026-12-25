@@ -78,3 +78,7 @@ English terms in brackets after the Telugu word (e.g. "రిబేట్ (rebat
 - [ ] Fixes made in the files above; `python3 build.py` (log line `i18n te (Telugu): 20 of 20 pages published`) and
       `node taxbachat/_src/tests/lang_te.js` pass.
 - [ ] STATUS = "reviewed"; reviewer and date: ____________________
+
+## round-64
+
+- [ ] `calc/penalty_and_waiver_calculator.py` (te/penalty-and-waiver-calculator/): జరిమానా (penalty), మాఫీ (waiver), తక్కువ ఆదాయం చూపడం (under-reporting), తప్పు సమాచారం (misreporting), అసెస్సింగ్ అధికారి; సెక్షన్ సంఖ్యలు ఇంగ్లీషులో లాగే.

@@ -90,3 +90,7 @@ Spelling follows common Dogri practice: no nukta (ज, फ, ख, क, ग for �
 
 - [ ] Fixes made in the files above; `python3 build.py` (log line "i18n doi ...") and `node tests/lang_doi.js` pass.
 - [ ] STATUS = "reviewed"; reviewer and date: ____________________
+
+## round-64
+
+- [ ] `calc/penalty_and_waiver_calculator.py` (doi/penalty-and-waiver-calculator/): जुरमाना (penalty), माफी (waiver), घट्ट आमदनी दस्सना (under-reporting), गलत जानकारी (misreporting), कर निर्धारण अधिकारी; धारा नंबर अंग्रेजी आंह्गर।

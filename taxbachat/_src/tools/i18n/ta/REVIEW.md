@@ -70,3 +70,7 @@ section numbers, form names (ITR-1, Form 16, Form 121), TDS, TCS, HRA, PF, NPS, 
 - [ ] Fixes made in the files above; `python3 build.py` (log line "i18n ta (Tamil): 20 of 20 pages published") and
       `node tests/lang_ta.js` pass.
 - [ ] STATUS = "reviewed"; reviewer and date: ____________________
+
+## round-64
+
+- [ ] `calc/penalty_and_waiver_calculator.py` (ta/penalty-and-waiver-calculator/): அபராதம் (penalty), தள்ளுபடி (waiver), குறைவாகக் காட்டுதல் (under-reporting), தவறான தகவல் (misreporting), மதிப்பீட்டு அலுவலர்; பிரிவு எண்கள் ஆங்கிலத்தில் உள்ளபடி.

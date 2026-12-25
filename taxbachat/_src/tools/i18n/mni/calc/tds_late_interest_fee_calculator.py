@@ -101,7 +101,7 @@ E = {
     # tds-late-interest-fee-calculator: results (static/t/tds-late.js)
     "The rates did not load. Reload the page.": "ꯔꯦꯠꯁꯤꯡ ꯂꯣꯗ ꯑꯣꯏꯗꯦ꯫ ꯂꯃꯥꯏ ꯑꯁꯤ ꯑꯃꯨꯛ ꯍꯟꯅ ꯍꯡꯗꯣꯛꯄꯤꯌꯨ꯫",
     "Enter the TDS amount and the date it should have been deducted.": "TDSꯒꯤ ꯁꯦꯜ ꯑꯃꯁꯨꯡ ꯃꯗꯨ ꯀꯛꯀꯗꯕ ꯇꯔꯤꯛ ꯍꯥꯞꯆꯤꯟꯕꯤꯌꯨ꯫",
-    "The TDS amount can’t be below zero.": "TDSꯒꯤ ꯁꯦꯜ 0ꯗꯒꯤ ꯍꯟꯊꯕ ꯌꯥꯗꯦ꯫",
+    "The TDS amount can’t be below zero.": "TDSꯒꯤ ꯁꯦꯜ ꯃꯥꯏꯅꯁ ꯑꯣꯏꯕ ꯌꯥꯗꯦ꯫",
     "Enter the date the TDS should have been deducted: the date you paid or credited the amount, whichever came first.":
         "TDS ꯀꯛꯀꯗꯕ ꯇꯔꯤꯛ ꯍꯥꯞꯆꯤꯟꯕꯤꯌꯨ: ꯅꯍꯥꯛꯅ ꯁꯦꯜ ꯄꯤꯈꯤꯕ ꯅꯠꯇ꯭ꯔꯒ ꯑꯀꯥꯎꯟꯠꯇ ꯍꯥꯞꯆꯤꯟꯈꯤꯕ ꯇꯔꯤꯛ, ꯑꯍꯟꯕ ꯂꯛꯄ ꯑꯗꯨ꯫",
     "Enter the date you actually deducted the TDS, or choose “Yes, on time” or “No, not deducted”.":

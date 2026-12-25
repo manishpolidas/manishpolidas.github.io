@@ -304,3 +304,42 @@ P[:0] = [
     (r"^about (−?₹[\d,.]+)$", "$1 ꯈꯔ"),
 ]
 # ==== end round 60 ====
+
+
+# ==== Manipuri: the text that "Copy result" and "Share on WhatsApp" send (tools.js text0(), each calculator's share) ====
+# The copied text has no tags, so every pattern and entry with <em> also gets a twin without it (__init__.py _plain_p()).
+from tools.i18n.rx import EM, EM2  # noqa: E402
+P[:0] = [
+    (r"^Worked on tax year (\d{4}-\d{2})\. (\S+)$", "ꯇꯦꯛꯁ ꯆꯍꯤ $1ꯒꯤ ꯍꯤꯁꯥꯕ꯫ $2"),
+    (r"^Worked on tax year (\d{4}-\d{2})\.$", "ꯇꯦꯛꯁ ꯆꯍꯤ $1ꯒꯤ ꯍꯤꯁꯥꯕ꯫"),
+    (r"^My income tax for (\d{4}-\d{2}): " + A + r" in the (new|old) regime, " + A + r" less than the other\.$",
+     "$1ꯒꯤꯗꯃꯛ ꯑꯩꯒꯤ ꯏꯟꯀꯝ ꯇꯦꯛꯁ: $3 ꯔꯦꯖꯤꯝꯗ $2, ꯑꯇꯣꯞꯄ ꯑꯗꯨꯗꯒꯤ $4 ꯍꯟꯊꯅ꯫"),
+    (r"^My income tax for (\d{4}-\d{2}): " + A + r"\.$", "$1ꯒꯤꯗꯃꯛ ꯑꯩꯒꯤ ꯏꯟꯀꯝ ꯇꯦꯛꯁ: $2."),
+    (r"^My income tax for (\d{4}-\d{2}) in the (new|old) regime: " + A + r"\.$", "$1ꯒꯤꯗꯃꯛ ꯑꯩꯒꯤ ꯏꯟꯀꯝ ꯇꯦꯛꯁ, $2 ꯔꯦꯖꯤꯝꯗ: $3."),
+    (r"^My income tax for (\d{4}-\d{2}): " + A + r" to pay\.$", "$1ꯒꯤꯗꯃꯛ ꯑꯩꯒꯤ ꯏꯟꯀꯝ ꯇꯦꯛꯁ: $2 ꯄꯤꯅꯕ ꯂꯦꯝꯂꯤ꯫"),
+    (r"^My income tax for (\d{4}-\d{2}): nothing to pay or get back\.$", "$1ꯒꯤꯗꯃꯛ ꯑꯩꯒꯤ ꯏꯟꯀꯝ ꯇꯦꯛꯁ: ꯄꯤꯅꯕ ꯅꯠꯇ꯭ꯔꯒ ꯍꯟꯅ ꯐꯡꯕ ꯑꯃꯇ ꯂꯩꯇꯦ꯫"),
+    (r"^My estimated income tax refund for (\d{4}-\d{2}): " + A + r"\.$", "$1ꯒꯤꯗꯃꯛ ꯑꯩꯒꯤ ꯈꯟꯕ ꯏꯟꯀꯝ ꯇꯦꯛꯁ ꯔꯤꯐꯟꯗ: $2."),
+    (r"^My tax-free HRA for (\d{4}-\d{2}): " + A + r" a year\.$", "$1ꯒꯤꯗꯃꯛ ꯑꯩꯒꯤ ꯇꯦꯛꯁ ꯂꯩꯇꯕ HRA: ꯆꯍꯤ ꯑꯃꯗ $2."),
+    (r"^My in-hand salary on a CTC of " + A + r": about " + A + r" a month\.$",
+     "CTC $1ꯗ ꯑꯩꯒꯤ ꯈꯨꯠꯇ ꯐꯡꯕ ꯁꯦꯂꯥꯔꯤ: ꯊꯥ ꯑꯃꯗ $2 ꯈꯔ꯫"),
+    (r"^I can still save " + A + r" in tax before 31 March with the old regime\. Check yours:$",
+     "ꯑꯔꯤꯕ ꯔꯦꯖꯤꯝꯗ 31 ꯃꯥꯔꯆꯀꯤ ꯃꯃꯡꯗ ꯑꯩꯅ ꯍꯧꯖꯤꯛꯁꯨ ꯇꯦꯛꯁ $1 ꯍꯟꯊꯍꯟꯕ ꯌꯥꯏ꯫ ꯅꯍꯥꯛꯀꯤ ꯌꯦꯡꯁꯤꯟꯕꯤꯌꯨ:"),
+    (r"^(.+): my advance tax for (\d{4}-\d{2})\.$", "$1: $2ꯒꯤꯗꯃꯛ ꯑꯩꯒꯤ ꯑꯦꯗꯚꯥꯟꯁ ꯇꯦꯛꯁ꯫"),
+    (r"^Tax on these sales: " + EM + A + EM2 + r"$", "ꯌꯣꯟꯕ ꯑꯁꯤꯁꯤꯡꯒꯤ ꯇꯦꯛꯁ: $1$2$3"),
+    (r"^A net capital loss of " + EM + A + EM2 + r"$", "ꯅꯦꯠ ꯀ꯭ꯌꯥꯄꯤꯇꯜ ꯃꯡꯕ: $1$2$3"),
+    (r"^No more TDS: you are " + EM + A + EM2 + r" over$", "ꯍꯦꯟꯅ TDS ꯂꯩꯇꯦ: ꯅꯍꯥꯛꯅ $1$2$3 ꯍꯦꯟꯅ ꯄꯤꯈꯔꯦ"),
+    (r"^Tax year " + EM + r"(\d{4}-\d{2})" + EM2 + r", under the Income-tax Act, 2025$", "ꯇꯦꯛꯁ ꯆꯍꯤ $1$2$3, Income-tax Act, 2025ꯒꯤ ꯃꯈꯗ"),
+    (r"^Financial year (\d{4}-\d{2}): " + EM + r"assessment year (\d{4}-\d{2})" + EM2 + r", under the Income-tax Act, 1961$",
+     "ꯐꯥꯏꯅꯥꯟꯁ ꯆꯍꯤ $1: $2ꯑꯁꯦꯁꯃꯦꯟꯠ ꯆꯍꯤ $3$4, Income-tax Act, 1961ꯒꯤ ꯃꯈꯗ"),
+    # the print sheet (site.js TB.printSummary) and the year picker, which the shared scripts write in English
+    (r"^Printed on " + D + r"$", "ꯄ꯭ꯔꯤꯟꯠ ꯇꯧꯈꯤꯕ ꯇꯔꯤꯛ: $1"),
+    (r"^Information, not advice\. Not an official computation or form\. Made with TaxBachat on " + D + r"; figures for tax year (\d{4}-\d{2})\.$",
+     "ꯄꯥꯎꯖꯦꯜ ꯈꯛ ꯑꯣꯏꯔꯦ, ꯄꯥꯎꯇꯛ ꯅꯠꯇꯦ꯫ ꯃꯁꯤ ꯁꯔꯀꯥꯔꯒꯤ ꯍꯤꯁꯥꯕ ꯅꯠꯇ꯭ꯔꯒ ꯐꯣꯝ ꯅꯠꯇꯦ꯫ TaxBachatꯅ $1ꯗ ꯁꯦꯝꯈꯤꯕ; ꯃꯁꯤꯡꯁꯤꯡ ꯇꯦꯛꯁ ꯆꯍꯤ $2ꯒꯤꯗꯃꯛꯅꯤ꯫"),
+    (r"^Information, not advice\. Not an official computation or form\. Made with TaxBachat on " + D + r"\.$",
+     "ꯄꯥꯎꯖꯦꯜ ꯈꯛ ꯑꯣꯏꯔꯦ, ꯄꯥꯎꯇꯛ ꯅꯠꯇꯦ꯫ ꯃꯁꯤ ꯁꯔꯀꯥꯔꯒꯤ ꯍꯤꯁꯥꯕ ꯅꯠꯇ꯭ꯔꯒ ꯐꯣꯝ ꯅꯠꯇꯦ꯫ TaxBachatꯅ $1ꯗ ꯁꯦꯝꯈꯤꯕ꯫"),
+    (r"^(\d{4}-\d{2}) \(file now\)$", "$1 (ꯍꯧꯖꯤꯛ ꯔꯤꯇꯔꯟ ꯐꯥꯏꯜ ꯇꯧꯕꯤꯌꯨ)"),
+    # a "label: value" line whose label itself has a colon (the first ": " is not the label's end)
+    (r"^((?:PPF|Sukanya): [^:]+): (.+)$", "$1: $2"),
+    (r"^(Your co-owner’s share: (?:interest|principal)): (.+)$", "$1: $2"),
+]
+# ==== end Manipuri copy and WhatsApp text ====

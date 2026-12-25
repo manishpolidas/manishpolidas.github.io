@@ -166,7 +166,7 @@ P = [
     (r"^you would have to keep books; no audit, since your total income stays within the " + A + r" basic exemption$",
      "ꯅꯍꯥꯛꯅ ꯍꯤꯁꯥꯕ-ꯀꯤꯇꯥꯕꯀꯤ ꯂꯥꯏꯔꯤꯛ ꯊꯝꯒꯗꯕꯅꯤ; ꯑꯣꯗꯤꯠ ꯃꯊꯧ ꯇꯥꯗꯦ, ꯃꯔꯝꯗꯤ ꯅꯍꯥꯛꯀꯤ ꯑꯄꯨꯟꯕ ꯏꯟꯀꯝ $1ꯒꯤ ꯕꯦꯁꯤꯛ ꯑꯦꯛꯁꯦꯝꯁꯟꯒꯤ ꯃꯅꯨꯡꯗ ꯂꯩ"),
     (r"^Declaring that instead of " + A + r" would (.+?), but (you would have to .+?)\. If you used the scheme in any of the last five years, you also couldn’t use it for the next five\.$",
-     "$1ꯒꯤ ꯃꯍꯨꯠꯇ ꯃꯁꯤ ꯍꯥꯕ ꯍꯥꯏꯕꯅ $2, ꯑꯗꯨꯕꯨ $3. ꯅꯍꯥꯛꯅ ꯃꯃꯡꯀꯤ ꯆꯍꯤ 5ꯒꯤ ꯃꯅꯨꯡꯗ ꯆꯍꯤ ꯑꯃꯗ ꯁ꯭ꯀꯤꯝ ꯑꯁꯤ ꯂꯧꯈꯤꯔꯕꯗꯤ, ꯃꯇꯨꯡ ꯏꯟꯅ ꯂꯛꯀꯗꯕ ꯆꯍꯤ 5ꯗꯁꯨ ꯃꯁꯤ ꯂꯧꯕ ꯌꯥꯔꯣꯔꯦ꯫"),
+     "$1ꯒꯤ ꯃꯍꯨꯠꯇ ꯃꯁꯤ ꯍꯥꯕ ꯍꯥꯏꯕꯅ $2, ꯑꯗꯨꯕꯨ $3. ꯅꯍꯥꯛꯅ ꯃꯃꯡꯀꯤ ꯆꯍꯤ ꯃꯉꯒꯤ ꯃꯅꯨꯡꯗ ꯆꯍꯤ ꯑꯃꯗ ꯁ꯭ꯀꯤꯝ ꯑꯁꯤ ꯂꯧꯈꯤꯔꯕꯗꯤ, ꯃꯇꯨꯡ ꯏꯟꯅ ꯂꯛꯀꯗꯕ ꯆꯍꯤ ꯃꯉꯗꯁꯨ ꯃꯁꯤ ꯂꯧꯕ ꯌꯥꯔꯣꯔꯦ꯫"),
     (r"^Declaring that instead of " + A + r" would (.+?), but (you would have to .+?)\.$", "$1ꯒꯤ ꯃꯍꯨꯠꯇ ꯃꯁꯤ ꯍꯥꯕ ꯍꯥꯏꯕꯅ $2, ꯑꯗꯨꯕꯨ $3."),
     (r"^Your books show more: " + A + r"\.$", "ꯅꯍꯥꯛꯀꯤ ꯑꯀꯥꯎꯟꯠꯁꯤꯡꯅ ꯍꯦꯟꯅ ꯎꯠꯂꯤ: $1."),
     (r"^The scheme takes " + A + r" as your profit whatever you actually earn; you may declare more if you choose\.$",

@@ -47,7 +47,7 @@ E = {
     "Your TDS to March": "ꯃꯥꯔꯆ ꯐꯥꯎꯕꯒꯤ ꯅꯍꯥꯛꯀꯤ TDS",
     "Enter your tax for the year to see the months left.": "ꯂꯦꯝꯂꯤꯕ ꯊꯥꯁꯤꯡ ꯌꯦꯡꯅꯕ ꯆꯍꯤ ꯑꯃꯒꯤ ꯅꯍꯥꯛꯀꯤ ꯇꯦꯛꯁ ꯍꯥꯞꯆꯤꯟꯕꯤꯌꯨ꯫",
     "Check your figures": "ꯅꯍꯥꯛꯀꯤ ꯃꯁꯤꯡꯁꯤꯡ ꯌꯦꯡꯁꯤꯟꯕꯤꯌꯨ",
-    "The tax for the year and the TDS so far can’t be below zero.": "ꯆꯍꯤ ꯑꯃꯒꯤ ꯇꯦꯛꯁ ꯑꯃꯁꯨꯡ ꯍꯧꯖꯤꯛ ꯐꯥꯎꯕꯒꯤ TDS 0ꯗꯒꯤ ꯍꯟꯊꯕ ꯌꯥꯗꯦ꯫",
+    "The tax for the year and the TDS so far can’t be below zero.": "ꯆꯍꯤ ꯑꯃꯒꯤ ꯇꯦꯛꯁ ꯑꯃꯁꯨꯡ ꯍꯧꯖꯤꯛ ꯐꯥꯎꯕꯒꯤ TDS ꯃꯥꯏꯅꯁ ꯑꯣꯏꯕ ꯌꯥꯗꯦ꯫",
     "Check the months left": "ꯂꯦꯝꯂꯤꯕ ꯊꯥ ꯌꯦꯡꯁꯤꯟꯕꯤꯌꯨ",
     "Months left is a whole number from 0 to 12. Leave it blank to count from today’s date in India.":
         "ꯂꯦꯝꯂꯤꯕ ꯊꯥ 0ꯗꯒꯤ 12 ꯐꯥꯎꯕꯒꯤ ꯃꯄꯨꯡ ꯃꯁꯤꯡ ꯑꯣꯏꯒꯗꯕꯅꯤ꯫ ꯏꯟꯗꯤꯌꯥꯒꯤ ꯉꯁꯤꯒꯤ ꯇꯔꯤꯛꯗꯒꯤ ꯍꯤꯁꯥꯕ ꯇꯧꯅꯕ ꯑꯍꯥꯡꯕ ꯊꯝꯕꯤꯌꯨ꯫",

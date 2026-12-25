@@ -252,7 +252,7 @@ E = {
     "Cess, 4%": "ꯁꯦꯁ, 4%",
     "Health and education cess, 4%": "ꯍꯦꯜꯊ ꯑꯃꯁꯨꯡ ꯑꯦꯗꯨꯀꯦꯁꯟ ꯁꯦꯁ, 4%",
     "Less TDS, TCS and advance tax": "ꯀꯛꯊꯣꯛꯄ: TDS, TCS ꯑꯃꯁꯨꯡ ꯑꯦꯗꯚꯥꯟꯁ ꯇꯦꯛꯁ",
-    "To pay (refund if below zero)": "ꯄꯤꯅꯕ (0ꯗꯒꯤ ꯍꯟꯊꯕꯗꯤ ꯔꯤꯐꯟꯗ)",
+    "To pay (refund if below zero)": "ꯄꯤꯅꯕ (ꯃꯥꯏꯅꯁ ꯑꯣꯏꯔꯕꯗꯤ ꯔꯤꯐꯟꯗ)",
     "Share of income": "ꯏꯟꯀꯝꯒꯤ ꯁꯔꯨꯛ",
     "Why the new regime wins.": "ꯑꯅꯧꯕ ꯔꯦꯖꯤꯝ ꯀꯔꯤꯒꯤ ꯍꯦꯟꯅ ꯐꯩ꯫",
     "Why the old regime wins.": "ꯑꯔꯤꯕ ꯔꯦꯖꯤꯝ ꯀꯔꯤꯒꯤ ꯍꯦꯟꯅ ꯐꯩ꯫",
@@ -661,7 +661,7 @@ E.update({
     "After employer PF, gratuity and variable pay nothing is left to pay you each month. Check the figures.":
         "ꯑꯦꯝꯄ꯭ꯂꯣꯏꯌꯔꯒꯤ PF, ꯒ꯭ꯔꯇꯨꯏꯇꯤ ꯑꯃꯁꯨꯡ ꯚꯦꯔꯤꯌꯦꯕꯜ ꯄꯦꯒꯤ ꯃꯇꯨꯡꯗ ꯊꯥ ꯈꯨꯗꯤꯡꯗ ꯅꯍꯥꯛꯇ ꯄꯤꯅꯕ ꯀꯔꯤ ꯑꯃꯇ ꯂꯦꯝꯗꯦ꯫ ꯃꯁꯤꯡꯁꯤꯡ ꯌꯦꯡꯁꯤꯟꯕꯤꯌꯨ꯫",
     "In the old regime only ₹2 lakh of a house property loss comes off other income this year. The rest can be carried forward for eight years if you file on time.":
-        "ꯑꯔꯤꯕ ꯔꯦꯖꯤꯝꯗ ꯌꯨꯝ ꯄ꯭ꯔꯣꯄꯔꯇꯤꯗꯒꯤ ꯃꯡꯕ ꯑꯗꯨꯒꯤ ₹2 ꯂꯥꯈ ꯈꯛ ꯆꯍꯤ ꯑꯁꯤꯗ ꯑꯇꯣꯞꯄ ꯏꯟꯀꯝꯗꯒꯤ ꯀꯛꯊꯣꯛꯂꯤ꯫ ꯂꯦꯝꯂꯤꯕ ꯑꯗꯨ ꯃꯇꯝꯗ ꯔꯤꯇꯔꯟ ꯐꯥꯏꯜ ꯇꯧꯕꯗꯤ ꯆꯍꯤ 8 ꯐꯥꯎꯕ ꯃꯃꯡꯗ ꯄꯨꯊꯣꯛꯄ ꯌꯥꯏ꯫",
+        "ꯑꯔꯤꯕ ꯔꯦꯖꯤꯝꯗ ꯌꯨꯝ ꯄ꯭ꯔꯣꯄꯔꯇꯤꯗꯒꯤ ꯃꯡꯕ ꯑꯗꯨꯒꯤ ₹2 ꯂꯥꯈ ꯈꯛ ꯆꯍꯤ ꯑꯁꯤꯗ ꯑꯇꯣꯞꯄ ꯏꯟꯀꯝꯗꯒꯤ ꯀꯛꯊꯣꯛꯂꯤ꯫ ꯂꯦꯝꯂꯤꯕ ꯑꯗꯨ ꯃꯇꯝꯗ ꯔꯤꯇꯔꯟ ꯐꯥꯏꯜ ꯇꯧꯕꯗꯤ ꯆꯍꯤ ꯅꯤꯄꯥꯟ ꯐꯥꯎꯕ ꯃꯃꯡꯗ ꯄꯨꯊꯣꯛꯄ ꯌꯥꯏ꯫",
     "A tie.": "ꯆꯥꯅ꯫",
     "The new regime is the default, so you needn’t do anything to stay in it.": "ꯑꯅꯧꯕ ꯔꯦꯖꯤꯝ ꯃꯁꯥꯅ ꯆꯠꯂꯤ, ꯃꯔꯝ ꯑꯗꯨꯅ ꯃꯗꯨꯒꯤ ꯃꯅꯨꯡꯗ ꯂꯩꯅꯕ ꯅꯍꯥꯛꯅ ꯀꯔꯤ ꯑꯃꯇ ꯇꯧꯒꯗꯕ ꯂꯩꯇꯦ꯫",
     "The TDS, TCS and advance tax you’ve paid covers it exactly.": "ꯅꯍꯥꯛꯅ ꯄꯤꯈꯔꯕ TDS, TCS ꯑꯃꯁꯨꯡ ꯑꯦꯗꯚꯥꯟꯁ ꯇꯦꯛꯁꯅ ꯃꯁꯤ ꯆꯨꯝꯅ ꯃꯄꯨꯡ ꯐꯥꯎꯔꯤ꯫",
@@ -703,3 +703,60 @@ E.update({
     "Your return so far: CAGR and XIRR": "ꯍꯧꯖꯤꯛ ꯐꯥꯎꯕꯒꯤ ꯅꯍꯥꯛꯀꯤ ꯔꯤꯇꯔꯟ: CAGR ꯑꯃꯁꯨꯡ XIRR",
 })
 # ==== end round 62 ====
+
+
+# ==== A4: words the shared scripts write in every language (site.js, tools.js, rbar.js; add-only block) ====
+# The English keys are the same for every language: tools/i18n/README.md "Runtime" lists them (RUNTIME_KEYS in
+# tools/i18n/site.py), and tests/i18n_coverage.py checks each built language has them.
+E.update({
+    "(file now)": "(ꯍꯧꯖꯤꯛ ꯔꯤꯇꯔꯟ ꯐꯥꯏꯜ ꯇꯧꯕꯤꯌꯨ)",
+    "Skip to calculator": "ꯀ꯭ꯌꯥꯜꯀꯨꯂꯦꯇꯔꯗ ꯆꯠꯂꯨ",
+    "Result": "ꯃꯍꯩ",
+    "See result": "ꯃꯍꯩ ꯌꯦꯡꯕꯤꯌꯨ",
+    "Your inputs": "ꯅꯍꯥꯛꯅ ꯍꯥꯞꯆꯤꯟꯕꯁꯤꯡ",
+    "Printed on {day}": "ꯄ꯭ꯔꯤꯟꯠ ꯇꯧꯈꯤꯕ ꯇꯔꯤꯛ: {day}",
+    "Information, not advice. Not an official computation or form.": "ꯄꯥꯎꯖꯦꯜ ꯈꯛ ꯑꯣꯏꯔꯦ, ꯄꯥꯎꯇꯛ ꯅꯠꯇꯦ꯫ ꯃꯁꯤ ꯁꯔꯀꯥꯔꯒꯤ ꯍꯤꯁꯥꯕ ꯅꯠꯇ꯭ꯔꯒ ꯐꯣꯝ ꯅꯠꯇꯦ꯫",
+    "Made with TaxBachat on {day}.": "TaxBachatꯅ {day}ꯗ ꯁꯦꯝꯈꯤꯕ꯫",
+    "Made with TaxBachat on {day}; figures for tax year {year}.": "TaxBachatꯅ {day}ꯗ ꯁꯦꯝꯈꯤꯕ; ꯃꯁꯤꯡꯁꯤꯡ ꯇꯦꯛꯁ ꯆꯍꯤ {year}ꯒꯤꯗꯃꯛꯅꯤ꯫",
+})
+# ==== end A4 ====
+
+
+# ==== Manipuri: whole texts of the copied and shared result (runtime.py has the patterns) ====
+E.update({
+    "I checked my last-minute tax saving before 31 March. Check yours:": "31 ꯃꯥꯔꯆꯀꯤ ꯃꯃꯡꯗ ꯑꯀꯣꯟꯕ ꯃꯇꯝꯒꯤ ꯇꯦꯛꯁ ꯍꯟꯊꯍꯟꯕ ꯑꯩꯅ ꯌꯦꯡꯁꯤꯟꯈ꯭ꯔꯦ꯫ ꯅꯍꯥꯛꯀꯤ ꯌꯦꯡꯁꯤꯟꯕꯤꯌꯨ:",
+    "No advance tax needed": "ꯑꯦꯗꯚꯥꯟꯁ ꯇꯦꯛꯁ ꯄꯤꯒꯗꯕ ꯂꯩꯇꯦ", "No advance tax for you": "ꯅꯍꯥꯛꯀꯤꯗꯃꯛ ꯑꯦꯗꯚꯥꯟꯁ ꯇꯦꯛꯁ ꯂꯩꯇꯦ",
+    "Your co-owner’s share: interest": "ꯀꯣ-ꯑꯣꯅꯔꯒꯤ ꯁꯔꯨꯛ: ꯏꯟꯇꯔꯦꯁꯠ", "Your co-owner’s share: principal": "ꯀꯣ-ꯑꯣꯅꯔꯒꯤ ꯁꯔꯨꯛ: ꯄ꯭ꯔꯤꯟꯁꯤꯄꯜ",
+})
+# ==== end Manipuri copy text ====
+
+# ==== the offline page, offline/mni/ (build.py writes tools/offline.py's English page through this table) ====
+E.update({
+    "Works offline and installable | TaxBachat": "ꯑꯣꯐꯂꯥꯏꯟꯗ ꯆꯠꯂꯤ, ꯑꯦꯞꯒꯨꯝꯅ ꯏꯟꯁꯇꯣꯜ ꯇꯧꯕ ꯌꯥꯏ | TaxBachat",
+    "Works offline and installable": "ꯑꯣꯐꯂꯥꯏꯟꯗ ꯆꯠꯂꯤ, ꯑꯦꯞꯒꯨꯝꯅ ꯏꯟꯁꯇꯣꯜ ꯇꯧꯕ ꯌꯥꯏ",
+    "TaxBachat keeps the pages you open on your own device, so they open without a network. How it works, and how to install it or clear it.":
+        "ꯅꯍꯥꯛꯅ ꯍꯡꯗꯣꯛꯄ ꯂꯃꯥꯏꯁꯤꯡ TaxBachatꯅ ꯅꯍꯥꯛꯀꯤ ꯃꯁꯥꯒꯤ ꯗꯤꯚꯥꯏꯁꯗ ꯊꯝꯃꯤ, ꯃꯔꯝ ꯑꯗꯨꯅ ꯅꯦꯠꯋꯔꯛ ꯂꯩꯇꯕꯁꯨ ꯍꯡꯗꯣꯛꯄ ꯌꯥꯏ꯫ ꯃꯁꯤ ꯀꯔꯝꯅ ꯆꯠꯂꯤꯕꯒꯦ, ꯑꯃꯁꯨꯡ ꯀꯔꯝꯅ ꯏꯟꯁꯇꯣꯜ ꯇꯧꯒꯗꯒꯦ ꯅꯠꯇ꯭ꯔꯒ ꯃꯨꯠꯊꯠꯀꯗꯒꯦ꯫",
+    "Working offline": "ꯑꯣꯐꯂꯥꯏꯟꯗ ꯁꯤꯖꯤꯟꯅꯕ",
+    "You are offline, or this page has not been opened here before": "ꯅꯍꯥꯛ ꯑꯣꯐꯂꯥꯏꯟꯗ ꯂꯩ, ꯅꯠꯇ꯭ꯔꯒ ꯂꯃꯥꯏ ꯑꯁꯤ ꯃꯁꯤꯗ ꯃꯃꯡꯗ ꯍꯡꯗꯣꯛꯈꯤꯗꯔꯤ",
+    "TaxBachat keeps the pages you have already opened on this device, so they still open when the network is gone. This one has not been opened here yet, so there is no copy to show. Connect and open it once, and it will be there next time.":
+        "ꯅꯍꯥꯛꯅ ꯍꯧꯈꯔꯒ ꯍꯡꯗꯣꯛꯈ꯭ꯔꯕ ꯂꯃꯥꯏꯁꯤꯡ TaxBachatꯅ ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤꯗ ꯊꯝꯃꯤ, ꯃꯔꯝ ꯑꯗꯨꯅ ꯅꯦꯠꯋꯔꯛ ꯂꯩꯇꯕꯁꯨ ꯍꯡꯗꯣꯛꯄ ꯌꯥꯏ꯫ ꯂꯃꯥꯏ ꯑꯁꯤ ꯃꯁꯤꯗ ꯍꯧꯖꯤꯛ ꯐꯥꯎꯕ ꯍꯡꯗꯣꯛꯈꯤꯗꯔꯤ, ꯃꯔꯝ ꯑꯗꯨꯅ ꯎꯠꯅꯕ ꯀꯣꯄꯤ ꯂꯩꯇꯦ꯫ ꯅꯦꯠꯋꯔꯛꯇ ꯄꯨꯟꯁꯤꯟꯗꯨꯅ ꯑꯃꯨꯛ ꯑꯃ ꯍꯡꯗꯣꯛꯄꯤꯌꯨ, ꯑꯗꯨꯒ ꯃꯇꯨꯡ ꯏꯟꯅ ꯂꯛꯄ ꯃꯇꯝꯗ ꯃꯁꯤꯗ ꯂꯩꯒꯅꯤ꯫",
+    "Go to the home page": "ꯃꯌꯥꯏ ꯂꯃꯥꯏꯗ ꯆꯠꯂꯨ",
+    "How offline use works": "ꯑꯣꯐꯂꯥꯏꯟꯗ ꯀꯔꯝꯅ ꯆꯠꯂꯤꯕꯒꯦ",
+    "The first time you open a page, your browser keeps a copy of it, and of the scripts and styles it needs, on this device only.":
+        "ꯂꯃꯥꯏ ꯑꯃ ꯑꯍꯟꯕ ꯑꯣꯏꯅ ꯍꯡꯗꯣꯛꯄ ꯃꯇꯝꯗ, ꯅꯍꯥꯛꯀꯤ ꯕ꯭ꯔꯥꯎꯁꯔꯅ ꯃꯗꯨꯒꯤ ꯑꯃꯁꯨꯡ ꯃꯗꯨꯒꯤ ꯃꯊꯧ ꯇꯥꯕ ꯁꯀ꯭ꯔꯤꯞꯠ ꯑꯃꯁꯨꯡ ꯁ꯭ꯇꯥꯏꯜꯁꯤꯡꯒꯤ ꯀꯣꯄꯤ ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤꯗ ꯈꯛ ꯊꯝꯃꯤ꯫",
+    "With a network, you always get the latest page. Without one, you get the saved copy, and the page says “Available offline”.":
+        "ꯅꯦꯠꯋꯔꯛ ꯂꯩꯔꯕꯗꯤ ꯃꯇꯝ ꯄꯨꯝꯅꯃꯛꯇ ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯑꯅꯧꯕ ꯂꯃꯥꯏ ꯐꯡꯂꯤ꯫ ꯂꯩꯇꯕꯗꯤ ꯊꯝꯈ꯭ꯔꯕ ꯀꯣꯄꯤ ꯐꯡꯂꯤ, ꯑꯗꯨꯒ ꯂꯃꯥꯏꯗ “ꯑꯣꯐꯂꯥꯏꯟꯗ ꯐꯡꯕ ꯌꯥꯏ” ꯍꯥꯏꯅ ꯎꯠꯂꯤ꯫",
+    "The calculators work the same offline: they run in your browser, and what you type is never sent anywhere.":
+        "ꯀ꯭ꯌꯥꯜꯀꯨꯂꯦꯇꯔꯁꯤꯡ ꯑꯣꯐꯂꯥꯏꯟꯗꯁꯨ ꯃꯅꯅ ꯆꯠꯂꯤ: ꯃꯗꯨꯁꯤꯡ ꯅꯍꯥꯛꯀꯤ ꯕ꯭ꯔꯥꯎꯁꯔꯗ ꯆꯠꯂꯤ, ꯑꯗꯨꯒ ꯅꯍꯥꯛꯅ ꯏꯕ ꯀꯔꯤ ꯑꯃꯇ ꯀꯗꯥꯏꯗꯁꯨ ꯊꯛꯇꯦ꯫",
+    "The PDF reader and the photo reader (OCR) are large. They are saved only after you have used them once.":
+        "PDF ꯄꯥꯕ ꯑꯃꯁꯨꯡ ꯐꯣꯇꯣ ꯄꯥꯕ (OCR) ꯑꯆꯧꯕ ꯑꯣꯏꯔꯦ꯫ ꯅꯍꯥꯛꯅ ꯑꯃꯨꯛ ꯑꯃ ꯁꯤꯖꯤꯟꯅꯈꯔꯕ ꯃꯇꯨꯡꯗ ꯈꯛ ꯃꯗꯨꯁꯤꯡ ꯊꯝꯃꯤ꯫",
+    "Figures and dates on a saved page are as they were when you last opened it. Check the home page when you are back online.":
+        "ꯊꯝꯈ꯭ꯔꯕ ꯂꯃꯥꯏꯒꯤ ꯃꯁꯤꯡ ꯑꯃꯁꯨꯡ ꯇꯔꯤꯛꯁꯤꯡ ꯅꯍꯥꯛꯅ ꯑꯀꯣꯟꯕꯗ ꯍꯡꯗꯣꯛꯈꯤꯕ ꯃꯇꯝꯒꯨꯝꯅ ꯂꯩꯔꯤ꯫ ꯑꯃꯨꯛ ꯍꯟꯅ ꯑꯣꯟꯂꯥꯏꯟ ꯑꯣꯏꯕ ꯃꯇꯝꯗ ꯃꯌꯥꯏ ꯂꯃꯥꯏ ꯌꯦꯡꯕꯤꯌꯨ꯫",
+    "Install it like an app": "ꯑꯦꯞꯒꯨꯝꯅ ꯏꯟꯁꯇꯣꯜ ꯇꯧꯕꯤꯌꯨ",
+    "On a phone or computer where your browser allows it, an “Install app” button appears at the bottom of the page. It adds a TaxBachat icon to your home screen or desktop. It is the same site, opened in its own window, and it is not an official app of any government body.":
+        "ꯅꯍꯥꯛꯀꯤ ꯕ꯭ꯔꯥꯎꯁꯔꯅ ꯌꯥꯕ ꯐꯣꯟ ꯅꯠꯇ꯭ꯔꯒ ꯀꯝꯄ꯭ꯌꯨꯇꯔꯗ ꯂꯃꯥꯏꯒꯤ ꯃꯈꯗ “ꯑꯦꯞ ꯏꯟꯁꯇꯣꯜ ꯇꯧꯕꯤꯌꯨ” ꯕꯥꯇꯟ ꯑꯃ ꯎꯠꯂꯤ꯫ ꯃꯁꯤꯅ ꯅꯍꯥꯛꯀꯤ ꯍꯣꯝ ꯁꯀ꯭ꯔꯤꯟ ꯅꯠꯇ꯭ꯔꯒ ꯗꯦꯁꯛꯇꯣꯞꯇ TaxBachatꯒꯤ ꯑꯥꯏꯀꯟ ꯑꯃ ꯍꯥꯞꯆꯤꯜꯂꯤ꯫ ꯃꯁꯤ ꯁꯥꯏꯠ ꯑꯗꯨꯃꯛꯅꯤ, ꯃꯁꯥꯒꯤ ꯋꯤꯟꯗꯣꯗ ꯍꯡꯗꯣꯛꯂꯤ, ꯑꯗꯨꯒ ꯁꯔꯀꯥꯔꯒꯤ ꯀꯅꯥꯒꯤ ꯑꯣꯐꯤꯁꯀꯤ ꯑꯦꯞ ꯅꯠꯇꯦ꯫",
+    "Remove the saved copy": "ꯊꯝꯈ꯭ꯔꯕ ꯀꯣꯄꯤ ꯂꯧꯊꯣꯛꯄꯤꯌꯨ",
+    "Clear this site’s data in your browser.": "ꯅꯍꯥꯛꯀꯤ ꯕ꯭ꯔꯥꯎꯁꯔꯗ ꯁꯥꯏꯠ ꯑꯁꯤꯒꯤ ꯗꯦꯇ ꯃꯨꯠꯊꯠꯄꯤꯌꯨ꯫",
+    "explains what is kept and how to clear it. Information, not advice.": "ꯅ ꯀꯔꯤ ꯊꯝꯕꯒꯦ ꯑꯃꯁꯨꯡ ꯀꯔꯝꯅ ꯃꯨꯠꯊꯠꯀꯗꯒꯦ ꯇꯥꯛꯂꯤ꯫ ꯄꯥꯎꯖꯦꯜ ꯈꯛ ꯑꯣꯏꯔꯦ, ꯄꯥꯎꯇꯛ ꯅꯠꯇꯦ꯫",
+})
+# ==== end offline ====

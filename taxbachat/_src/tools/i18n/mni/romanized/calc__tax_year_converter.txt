@@ -1,0 +1,70 @@
+1| Kanaagi chahino? Teks chahi amasung asesment chahi
+2| Kanaagi chahino? Teks chahi, phainaans chahi amasung asesment chahi (AY), miteilonda | {C.SITE_NAME}
+3| Tarik ama nattraga phainaans chahi ama haapchinbiyu: inkam adu kanaagi chahigini, magi ariba asesment chahi (AY) karino, amasung kanaagi inkam teks Act chatlibage.
+4| Tarikdagi phainaans chahi, ariba asesment chahi (AY) amasung chatliba Act.
+5| Kanaagi chahino? Teks chahi amasung asesment chahi
+6| Inkam phangkhiba tarik haapchinbiyu, nattraga phainaans chahi ama. Inkam adu kanaagi chahigini, magi ariba asesment chahi («assessment year») leirabadi karino, amasung kanaagi Act chatlibage nahaakna yengani. 1 epril 2026~dagi «Income-tax Act, 2025»~na teks chahi («tax year») khak haai: madugi manungda asesment chahi leite.
+7| =
+8| =
+9| Phainaans chahi 1 eprildagi 31 maarch phaoba chatli. Lamai asina 2000-01~dagi {Y} phaobagi chahising haai. Chahigi mayaamda hourakpa bijinesgi ahanba teks chahi kappi, adubu ming adumak leiri. 
+10| =
+11| Niyamsing
+12| 1 epril 2025~dagi 31 maarch 2026 phaobagi inkam: phainaans chahi 2025-26 (mamangki chahi, «previous year»), asesment chahi 2026-27, «Income-tax Act, 1961».
+13| 1 epril 2026~dagi 31 maarch 2027 phaobagi inkam: teks chahi 2026-27, asesment chahi leite, «Income-tax Act, 2025».
+14| 1961~gi Act~ta phainaans chahi ama (mamangki chahi)~gi inkamda matung inna lakpa chahi, haibadi asesment chahida teks kakkhi: 2025-26~gi inkamgi asesment chahi 2026-27 oire.
+15| 2025~gi Act~na wahei ani asigi mahutta teks chahi thammi: inkam phangkhiba phainaans chahi adumak. Inkam teks dipaartmentki FAQ~gi matungda 
+16| 1 epril 2026~gi mamangda hourakkhiba teks chahi pumnamakta 1961~gi Act~ki niyamsing chatlibani.
+17| Khangjinbiyu
+18| 2026~da 2025-26~gi inkamgi ritarn phaail tourabadi 1961~gi Act chatli: phainaans chahi 2025-26, asesment chahi 2026-27.
+19| “Teks chahi 2026-27” amasung “AY 2026-27” manaba natte. AY 2026-27 adu phainaans chahi 2025-26~gi inkamgi ariba mingni; teks chahi 2026-27 adu 
+20| 1 epril 2026~dagi 31 maarch 2027 phaobagi inkamni.
+21| Chahi khudingmakki ritarngi matam ngamkhei lei: ahanbada thengna («belated») amasung hongdokpa («revised») ritarn, adudagi apdet ritarn (ITR-U). 
+22| Masising loirabadi chahi adu notis nattraga thengnabagi maaph («condonation»)~na khak hangdokpa yaai.
+23| Inkam karamba matamda phangkhibage?
+24| Kariga yengsinbage
+25| Tarik ama
+26| Phainaans chahi ama
+27| Inkam phangkhiba tarik
+28| Selaarigi thaa, yonba tarik, nattraga intarest akaauntta lakpa numit
+29| Nattraga phainaans chahi ama
+30| 2021-22~gumba; nahaakna “Phainaans chahi ama” khanlabadi sijinnari
+31| Nahaakki chahi
+32| Tarik ama nattraga phainaans chahi ama haapchinbiyu.
+33| Phainaans chahi ama haapchinbiyu, 2021-22~gumba.
+34| Masi phainaans chahi natte. 2021-22~gumna ibiyu: matung inna lakpa chahi ani.
+35| Inkam phangkhiba tarik haapchinbiyu.
+36| Masi tasengba tarik natte. Kyaalendardagi khanbiyu.
+37| Tarik nattraga chahi
+38| Chahi
+39| Aain
+40| Asesment chahi («assessment year»)
+41| Phainaans chahi (mamangki chahi, «previous year»)
+42| Inkam-teks Akt, 2025
+43| Inkam-teks Akt, 1961
+44| Leite: 2025~gi Act~na wahei asi louthokle
+45| Thengna («belated») amasung hongdokpa («revised») ritarngi matam loire; apdet ritarn («updated return») houjiksu hangduna leiba yaai.
+46| Phainaans chahi $1
+47| Inkam phangkhiba tarik: $1
+48| Teks chahi $1: <em>houjik haapchindri</em>
+49| Saait asina teks chahi $1 ($2 phaoba) phaobagi inkam haai. $3~gi ret amasung tarik~sing laothokpagi matungda haapchingani.
+50| Phainaans chahi $1: <em>lamai asina yengba ngamkheidagi ariba</em>
+51| Lamai asi $1 phaoba mamangda chatli. 1961~gi Act~ta asesment chahi adu matung inna lakpa chahini: $2.
+52| Teks chahi <em>$1</em>, «Income-tax Act, 2025»~gi makhada
+53| 2025~gi Act~ta asesment chahi leite: $1~dagi $2 phaoba phangkhiba inkam teks chahi $3~gini, aduga magi ritarnda ming asimak leigani.
+54| Teks chahi $1 ($2 – $3)
+55| $1 ($2 – $3)
+56| Mi kayaagidamak $1~gi ritarn $2 phaoba phaail tougadabani.
+57| Teks hisaab toubiyu: $1inkam teks kyaalkuletar$2, $3ariba nattraga anouba rejim$4 amasung $5edbhaans teks kyaalkuletar$6.
+58| Phainaans chahi $1: <em>asesment chahi $2</em>, «Income-tax Act, 1961»~gi makhada
+59| 2026-27~gi mamangki phainaans chahigi inkamda 1961~gi Act~gi makhada matung inna lakpa chahi, haibadi asesment chahida teks kakli. Madugi ritarn amasung notisingda AY $1 iri, 1 epril 2026~gi matungda phaail toubasu nattraga thakhrabasu.
+60| 2025-26~gi thengna («belated») ritarn $1 phaoba phaail touba yaai; phaail toukhraba ritarn $2 phaoba hongdokpa («revise») yaai.
+61| Thengna («belated») ritarngi matam $1~da loikhre; phaail toukhraba ritarn $2 phaoba hongdokpa («revise») yaai.
+62| Yengbiyu: $1ngasigi nahaakki 2025-26~gi lambisingsing$2.
+63| $1~gi thengna («belated») amasung hongdokpa («revised») ritarngi matam loire. Apdet ritarn (ITR-U) $2 phaoba hangduna lei, henba teks~ga loina.
+64| $1~gi ritarn phaail touba nattraga hongdokpagi matam pumnamak loire: thengna, hongdokpa amasung apdet (ITR-U, $2 phaoba hangkhiba).
+65| $1~gi ritarn phaail touba nattraga hongdokpagi matam pumnamak loire: thengna, hongdokpa amasung apdet ritarn.
+66| Yengbiyu: $1hongdokpa ritarn chekar$2 amasung $3apdet ritarn kyaalkuletar$4.
+67| Chahi asigi notis amagidamak $1notis wahandok$2 yengbiyu.
+68| $1~gi phiwamgi matungda. Masi paojel khak oire, paotak natte.
+69| Phainaans chahi $1~gi asesment chahi $2 oire («Income-tax Act, 1961»).
+70| $1~dagi phangba inkam teks chahi $2~gini («Income-tax Act, 2025», asesment chahi leite).

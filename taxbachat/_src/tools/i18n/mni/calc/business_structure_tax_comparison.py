@@ -126,7 +126,7 @@ E = {
     "Presumptive tax calculator": "ꯄ꯭ꯔꯦꯁꯝꯄꯇꯤꯚ ꯇꯦꯛꯁ ꯀ꯭ꯌꯥꯜꯀꯨꯂꯦꯇꯔ", "Dividend tax calculator": "ꯗꯤꯚꯤꯗꯦꯟꯗ ꯇꯦꯛꯁ ꯀ꯭ꯌꯥꯜꯀꯨꯂꯦꯇꯔ",
     # business-structure-tax-comparison: results (static/t/biz-structure.js)
     "Enter the business profit for a year, before paying the owners. This compares the tax on a profit, so enter a figure above zero.":
-        "ꯃꯄꯨꯁꯤꯡꯗ ꯄꯤꯗꯔꯤꯉꯩꯗ ꯆꯍꯤ ꯑꯃꯒꯤ ꯕꯤꯖꯤꯅꯦꯁ ꯄ꯭ꯔꯐꯤꯠ ꯍꯥꯞꯆꯤꯟꯕꯤꯌꯨ꯫ ꯃꯁꯤꯅ ꯄ꯭ꯔꯐꯤꯠꯀꯤ ꯇꯦꯛꯁ ꯆꯡꯗꯝꯅꯔꯤ, ꯃꯔꯝ ꯑꯗꯨꯅ 0ꯗꯒꯤ ꯍꯦꯟꯕ ꯃꯁꯤꯡ ꯍꯥꯞꯆꯤꯟꯕꯤꯌꯨ꯫",
+        "ꯃꯄꯨꯁꯤꯡꯗ ꯄꯤꯗꯔꯤꯉꯩꯗ ꯆꯍꯤ ꯑꯃꯒꯤ ꯕꯤꯖꯤꯅꯦꯁ ꯄ꯭ꯔꯐꯤꯠ ꯍꯥꯞꯆꯤꯟꯕꯤꯌꯨ꯫ ꯃꯁꯤꯅ ꯄ꯭ꯔꯐꯤꯠꯀꯤ ꯇꯦꯛꯁ ꯆꯡꯗꯝꯅꯔꯤ, ꯃꯔꯝ ꯑꯗꯨꯅ ꯄ꯭ꯔꯐꯤꯠ ꯂꯩꯕ ꯃꯁꯤꯡ ꯍꯥꯞꯆꯤꯟꯕꯤꯌꯨ꯫",
     "Sole proprietor": "ꯃꯄꯨ ꯑꯃ", "Firm or LLP": "ꯐꯔꯝ ꯅꯠꯇ꯭ꯔꯒ LLP", "Private company": "ꯄ꯭ꯔꯥꯏꯚꯦꯠ ꯀꯝꯄꯅꯤ",
     "Business income": "ꯕꯤꯖꯤꯅꯦꯁ ꯏꯟꯀꯝ", "Money with you": "ꯅꯍꯥꯛꯀꯤ ꯈꯨꯠꯇ ꯂꯩꯕ ꯁꯦꯜ",
     "Firm’s tax": "ꯐꯔꯝꯒꯤ ꯇꯦꯛꯁ", "Partners’ tax": "ꯄꯥꯠꯅꯔꯁꯤꯡꯒꯤ ꯇꯦꯛꯁ", "Money with partners": "ꯄꯥꯠꯅꯔꯁꯤꯡꯒꯤ ꯈꯨꯠꯇ ꯂꯩꯕ ꯁꯦꯜ",

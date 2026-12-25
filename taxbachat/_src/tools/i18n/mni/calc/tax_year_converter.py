@@ -49,7 +49,7 @@ E = {
     "That isn’t a real date. Pick it from the calendar.": "ꯃꯁꯤ ꯇꯁꯦꯡꯕ ꯇꯔꯤꯛ ꯅꯠꯇꯦ꯫ ꯀ꯭ꯌꯥꯂꯦꯟꯗꯔꯗꯒꯤ ꯈꯟꯕꯤꯌꯨ꯫",
     "Date or year": "ꯇꯔꯤꯛ ꯅꯠꯇ꯭ꯔꯒ ꯆꯍꯤ", "Year": "ꯆꯍꯤ", "Law": "ꯑꯥꯏꯟ", "Assessment year": "ꯑꯁꯦꯁꯃꯦꯟꯠ ꯆꯍꯤ (assessment year)",
     "Financial year (previous year)": "ꯐꯥꯏꯅꯥꯟꯁ ꯆꯍꯤ (ꯃꯃꯡꯀꯤ ꯆꯍꯤ, previous year)",
-    "Income-tax Act, 2025": "Income-tax Act, 2025", "Income-tax Act, 1961": "Income-tax Act, 1961",
+    "Income-tax Act, 2025": "ꯏꯟꯀꯝ-ꯇꯦꯛꯁ ꯑꯛꯠ, 2025", "Income-tax Act, 1961": "ꯏꯟꯀꯝ-ꯇꯦꯛꯁ ꯑꯛꯠ, 1961",
     "None: the 2025 Act dropped the term": "ꯂꯩꯇꯦ: 2025ꯒꯤ Actꯅ ꯋꯍꯩ ꯑꯁꯤ ꯂꯧꯊꯣꯛꯂꯦ",
     "The belated and revised windows have closed; an updated return may still be open.":
         "ꯊꯦꯡꯅ (belated) ꯑꯃꯁꯨꯡ ꯍꯣꯡꯗꯣꯛꯄ (revised) ꯔꯤꯇꯔꯟꯒꯤ ꯃꯇꯝ ꯂꯣꯏꯔꯦ; ꯑꯞꯗꯦꯠ ꯔꯤꯇꯔꯟ (updated return) ꯍꯧꯖꯤꯛꯁꯨ ꯍꯡꯗꯨꯅ ꯂꯩꯕ ꯌꯥꯏ꯫",
@@ -68,8 +68,8 @@ P = [
     (r"^Tax year <em>(\d{4}-\d{2})</em>, under the Income-tax Act, 2025$", "ꯇꯦꯛꯁ ꯆꯍꯤ <em>$1</em>, Income-tax Act, 2025ꯒꯤ ꯃꯈꯗ"),
     (r"^The 2025 Act has no assessment year: income earned from " + D + r" to " + D + r" is tax year (\d{4}-\d{2}), and that is the label on its return\.$",
      "2025ꯒꯤ Actꯇ ꯑꯁꯦꯁꯃꯦꯟꯠ ꯆꯍꯤ ꯂꯩꯇꯦ: $1ꯗꯒꯤ $2 ꯐꯥꯎꯕ ꯐꯡꯈꯤꯕ ꯏꯟꯀꯝ ꯇꯦꯛꯁ ꯆꯍꯤ $3ꯒꯤꯅꯤ, ꯑꯗꯨꯒ ꯃꯒꯤ ꯔꯤꯇꯔꯟꯗ ꯃꯤꯡ ꯑꯁꯤꯃꯛ ꯂꯩꯒꯅꯤ꯫"),
-    (r"^Tax year (\d{4}-\d{2}) \(" + D + r" to " + D + r"\)$", "ꯇꯦꯛꯁ ꯆꯍꯤ $1 ($2ꯗꯒꯤ $3 ꯐꯥꯎꯕ)"),
-    (r"^(\d{4}-\d{2}) \(" + D + r" to " + D + r"\)$", "$1 ($2ꯗꯒꯤ $3 ꯐꯥꯎꯕ)"),
+    (r"^Tax year (\d{4}-\d{2}) \(" + D + r" to " + D + r"\)$", "ꯇꯦꯛꯁ ꯆꯍꯤ $1 ($2 – $3)"),
+    (r"^(\d{4}-\d{2}) \(" + D + r" to " + D + r"\)$", "$1 ($2 – $3)"),
     (r"^The return for (\d{4}-\d{2}) is due by " + D + r" for most people\.$", "ꯃꯤ ꯀꯌꯥꯒꯤꯗꯃꯛ $1ꯒꯤ ꯔꯤꯇꯔꯟ $2 ꯐꯥꯎꯕ ꯐꯥꯏꯜ ꯇꯧꯒꯗꯕꯅꯤ꯫"),
     (r"^Work out the tax: the " + _LNK + r"income tax calculator(</a>), " + _LNK + r"old or new regime(</a>) and the " + _LNK + r"advance tax calculator(</a>)\.$",
      "ꯇꯦꯛꯁ ꯍꯤꯁꯥꯕ ꯇꯧꯕꯤꯌꯨ: $1ꯏꯟꯀꯝ ꯇꯦꯛꯁ ꯀ꯭ꯌꯥꯜꯀꯨꯂꯦꯇꯔ$2, $3ꯑꯔꯤꯕ ꯅꯠꯇ꯭ꯔꯒ ꯑꯅꯧꯕ ꯔꯦꯖꯤꯝ$4 ꯑꯃꯁꯨꯡ $5ꯑꯦꯗꯚꯥꯟꯁ ꯇꯦꯛꯁ ꯀ꯭ꯌꯥꯜꯀꯨꯂꯦꯇꯔ$6."),
@@ -96,3 +96,6 @@ P = [
     (r"^Income from " + D + r" is tax year (\d{4}-\d{2}) \(Income-tax Act, 2025, no assessment year\)\.$",
      "$1ꯗꯒꯤ ꯐꯡꯕ ꯏꯟꯀꯝ ꯇꯦꯛꯁ ꯆꯍꯤ $2ꯒꯤꯅꯤ (Income-tax Act, 2025, ꯑꯁꯦꯁꯃꯦꯟꯠ ꯆꯍꯤ ꯂꯩꯇꯦ)."),
 ]
+
+# "Copy result": a row as "label: value", where the value is a year span or a note (TB.msg would translate the label only)
+P[:0] = [(r"^(Date or year|Year|Financial year \(previous year\)|Assessment year|Law): (.+)$", "$1: $2")]

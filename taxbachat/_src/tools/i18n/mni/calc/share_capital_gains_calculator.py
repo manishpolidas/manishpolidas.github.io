@@ -134,7 +134,7 @@ E = {
         "ꯁ꯭ꯂꯥꯕ, ꯁ꯭ꯄꯦꯁꯜ ꯔꯦꯠ, ꯔꯤꯕꯦꯠ, ꯁꯔꯆꯥꯔꯖ ꯑꯃꯁꯨꯡ ꯁꯦꯁ, ꯁ꯭ꯂꯥꯕ ꯀ꯭ꯌꯥꯜꯀꯨꯂꯦꯇꯔꯅ ꯁꯤꯖꯤꯟꯅꯕ ꯍꯤꯁꯥꯕ ꯃꯇꯧ ꯑꯗꯨꯃꯛꯇ",
     "Less tax without them": "ꯀꯛꯊꯣꯛꯄ: ꯃꯁꯤꯁꯤꯡ ꯌꯥꯎꯗꯕ ꯇꯦꯛꯁ", "Your other income, and any other gains you entered": "ꯅꯍꯥꯛꯀꯤ ꯑꯇꯣꯞꯄ ꯏꯟꯀꯝ, ꯑꯃꯁꯨꯡ ꯅꯍꯥꯛꯅ ꯍꯥꯞꯆꯤꯟꯕ ꯑꯇꯣꯞꯄ ꯒꯦꯟ",
     "STT (securities transaction tax) is not deducted from the gain. Short-term gains need STT on the sale; long-term gains on listed shares need it on the purchase as well, with exceptions the government has notified. Rates are for sales from 23 July 2024.":
-        "STT (securities transaction tax) ꯒꯦꯟꯗꯒꯤ ꯀꯛꯊꯣꯛꯇꯦ꯫ ꯁꯣꯔꯠ-ꯇꯔꯝ ꯒꯦꯟꯗ ꯌꯣꯟꯕ ꯃꯇꯝꯗ STT ꯄꯤꯒꯗꯕꯅꯤ; ꯂꯤꯁꯠ ꯇꯧꯈꯔꯕ ꯁꯦꯌꯔꯒꯤ ꯂꯣꯡ-ꯇꯔꯝ ꯒꯦꯟꯗ ꯂꯩꯕ ꯃꯇꯝꯗꯁꯨ ꯄꯤꯒꯗꯕꯅꯤ, ꯁꯔꯀꯥꯔꯅ ꯅꯣꯇꯤꯐꯥꯏ ꯇꯧꯈꯔꯕ ꯑꯦꯛꯁꯦꯞꯁꯟꯁꯤꯡ ꯅꯠꯇꯅ꯫ ꯔꯦꯠꯁꯤꯡ 23 ꯖꯨꯂꯥꯏ 2024ꯗꯒꯤ ꯌꯣꯟꯕꯒꯤꯗꯃꯛꯅꯤ꯫"
+        "STT (ꯁꯤꯛꯌꯨꯔꯤꯇꯤꯖ ꯇ꯭ꯔꯥꯟꯁꯥꯛꯁꯟ ꯇꯦꯛꯁ) ꯒꯦꯟꯗꯒꯤ ꯀꯛꯊꯣꯛꯇꯦ꯫ ꯁꯣꯔꯠ-ꯇꯔꯝ ꯒꯦꯟꯗ ꯌꯣꯟꯕ ꯃꯇꯝꯗ STT ꯄꯤꯒꯗꯕꯅꯤ; ꯂꯤꯁꯠ ꯇꯧꯈꯔꯕ ꯁꯦꯌꯔꯒꯤ ꯂꯣꯡ-ꯇꯔꯝ ꯒꯦꯟꯗ ꯂꯩꯕ ꯃꯇꯝꯗꯁꯨ ꯄꯤꯒꯗꯕꯅꯤ, ꯁꯔꯀꯥꯔꯅ ꯅꯣꯇꯤꯐꯥꯏ ꯇꯧꯈꯔꯕ ꯑꯦꯛꯁꯦꯞꯁꯟꯁꯤꯡ ꯅꯠꯇꯅ꯫ ꯔꯦꯠꯁꯤꯡ 23 ꯖꯨꯂꯥꯏ 2024ꯗꯒꯤ ꯌꯣꯟꯕꯒꯤꯗꯃꯛꯅꯤ꯫"
         "",
     "Bought": "ꯂꯩꯈꯤꯕ", "Sold": "ꯌꯣꯟꯈꯤꯕ",
 }

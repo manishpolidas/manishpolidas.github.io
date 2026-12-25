@@ -104,3 +104,5 @@ and ITR numbers, section numbers, "e-filing", TRACES, WhatsApp, Excel.
       read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.
 <!-- round-64 rent-arrears-calculator -->
 - [ ] `calc/rent_arrears_calculator.py` (kn/rent-arrears-calculator/: rent arrears and unpaid rent recovered later, section 23, old 25A): PAGE, E and P. Terms chosen: arrears of rent = “ಬಾಕಿ ಬಾಡಿಗೆ”; unrealised rent = “ಬಾರದ ಬಾಡಿಗೆ”; income from house property = “ಮನೆ ಆಸ್ತಿಯಿಂದ ಆದಾಯ” (as on the rental income page). Machine-drafted: check that the 30% and 70% sentences read naturally.
+<!-- round-64 business-asset-sale-calculator -->
+- [ ] `calc/business_asset_sale_calculator.py` (kn/business-asset-sale-calculator/: depreciation and sale of a business asset, sections 33, 41(1)(c) and 74(2), (3)): PAGE, the form, the result, notes and patterns. Terms chosen: block of assets = ಆಸ್ತಿಗಳ ಬ್ಲಾಕ್; depreciation = ಸವಕಳಿ; written-down value = ಲಿಖಿತ ಮೌಲ್ಯ (WDV); short-term capital gain = ಅಲ್ಪಾವಧಿ ಬಂಡವಾಳ ಲಾಭ. Machine-drafted: check that the block, written-down value and short-term gain sentences read naturally and that section numbers are as in English.

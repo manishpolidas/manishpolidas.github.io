@@ -99,3 +99,5 @@ Transliterated: റീഫണ്ട്, റിട്ടേൺ, ഫയൽ ചെ�
       read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.
 <!-- round-64 rent-arrears-calculator -->
 - [ ] `calc/rent_arrears_calculator.py` (ml/rent-arrears-calculator/: rent arrears and unpaid rent recovered later, section 23, old 25A): PAGE, E and P. Terms chosen: arrears of rent = “വാടക കുടിശ്ശിക”; unrealised rent = “കിട്ടാതിരുന്ന വാടക”; income from house property = “വീട്ടുവസ്തുവിൽ നിന്നുള്ള വരുമാനം” (as on the rental income page). Machine-drafted: check that the 30% and 70% sentences read naturally.
+<!-- round-64 business-asset-sale-calculator -->
+- [ ] `calc/business_asset_sale_calculator.py` (ml/business-asset-sale-calculator/: depreciation and sale of a business asset, sections 33, 41(1)(c) and 74(2), (3)): PAGE, the form, the result, notes and patterns. Terms chosen: block of assets = ആസ്തികളുടെ ബ്ലോക്ക്; depreciation = തേയ്മാനം; written-down value = എഴുതിയ മൂല്യം (WDV); short-term capital gain = ഹ്രസ്വകാല മൂലധന നേട്ടം. Machine-drafted: check that the block, written-down value and short-term gain sentences read naturally and that section numbers are as in English.

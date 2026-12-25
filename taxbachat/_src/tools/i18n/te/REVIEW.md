@@ -92,3 +92,5 @@ English terms in brackets after the Telugu word (e.g. "రిబేట్ (rebat
       read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.
 <!-- round-64 rent-arrears-calculator -->
 - [ ] `calc/rent_arrears_calculator.py` (te/rent-arrears-calculator/: rent arrears and unpaid rent recovered later, section 23, old 25A): PAGE, E and P. Terms chosen: arrears of rent = “అద్దె బకాయి”; unrealised rent = “రాని అద్దె”; income from house property = “ఇంటి ఆస్తి నుంచి ఆదాయం” (as on the rental income page). Machine-drafted: check that the 30% and 70% sentences read naturally.
+<!-- round-64 business-asset-sale-calculator -->
+- [ ] `calc/business_asset_sale_calculator.py` (te/business-asset-sale-calculator/: depreciation and sale of a business asset, sections 33, 41(1)(c) and 74(2), (3)): PAGE, the form, the result, notes and patterns. Terms chosen: block of assets = ఆస్తుల బ్లాక్; depreciation = తరుగుదల; written-down value = తరుగుదల తర్వాతి విలువ (WDV); short-term capital gain = స్వల్పకాలిక మూలధన లాభం. Machine-drafted: check that the block, written-down value and short-term gain sentences read naturally and that section numbers are as in English.

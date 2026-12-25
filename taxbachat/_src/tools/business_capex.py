@@ -105,7 +105,8 @@ def tools(ui):
         related=["additional-depreciation-on-new-machinery", "capital-spending-of-specified-businesses"],
         next=[("business-expense-calculator", "Business expense calculator"),
               ("advance-tax-calculator", "Work out your advance tax"),
-              ("tax-audit-checker", "Do you need a tax audit?")],
+              ("tax-audit-checker", "Do you need a tax audit?"),
+              ("business-asset-sale-calculator", "Depreciation and gain when you sell an asset")],  # round-64 business-asset-sale-calculator
         assume="Assumes the asset is the only one in its block, nothing in the block is sold in the five years, the "
                "business is run on books (not presumptive tax), the profit is the same each year and the 2026-27 rates "
                "hold. An individual’s tax uses the 2026-27 slabs for every year. Days are counted from the day it was "

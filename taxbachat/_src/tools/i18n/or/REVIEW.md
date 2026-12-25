@@ -100,3 +100,5 @@ statutory quotations on the TDS late-fee page ("every month or part of a month",
       read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.
 <!-- round-64 rent-arrears-calculator -->
 - [ ] `calc/rent_arrears_calculator.py` (or/rent-arrears-calculator/: rent arrears and unpaid rent recovered later, section 23, old 25A): PAGE, E and P. Terms chosen: arrears of rent = “ବକେୟା ଭଡ଼ା”; unrealised rent = “ଅନାଦାୟୀ ଭଡ଼ା”; income from house property = “ଗୃହ ସମ୍ପତ୍ତିରୁ ଆୟ” (as on the rental income page). Machine-drafted: check that the 30% and 70% sentences read naturally.
+<!-- round-64 business-asset-sale-calculator -->
+- [ ] `calc/business_asset_sale_calculator.py` (or/business-asset-sale-calculator/: depreciation and sale of a business asset, sections 33, 41(1)(c) and 74(2), (3)): PAGE, the form, the result, notes and patterns. Terms chosen: block of assets = ସମ୍ପତ୍ତିର ବ୍ଲକ; depreciation = ଅବକ୍ଷୟ; written-down value = ଲିଖିତ ମୂଲ୍ୟ (WDV); short-term capital gain = ସ୍ୱଳ୍ପକାଳୀନ ପୁଞ୍ଜି ଲାଭ. Machine-drafted: check that the block, written-down value and short-term gain sentences read naturally and that section numbers are as in English.

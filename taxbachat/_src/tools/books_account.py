@@ -31,6 +31,11 @@ S_RULES = ("Income-tax Rules, 2026 (the old rule 6F): rule 46, which books, wher
            "(Notification No. 22/2026, G.S.R. 198(E), 20 March 2026)",
            "https://www.incometaxindia.gov.in/documents/d/guest/en-notified-it-rules-2026-20-03-2026-pdf")
 
+# Section 62(2)(a) and (d) (income, turnover: individual or HUF, anyone else), rule 46(3) and (9). Read by the page's
+# script through TB.booksRule (static/t/books-rule.js), and by the business limits meter (tools/business_limits.py).
+LIMITS = {"lim": {"ind": [250000, 2500000], "oth": [120000, 1000000]}, "small": 150000, "keepYears": 7,
+          "keepTill": "31 March 2034"}
+
 
 def tools(ui):
     fld, seg, sel, chk, fs, opt = ui.fld, ui.seg, ui.sel, ui.chk, ui.fs, ui.opt
@@ -104,10 +109,9 @@ def tools(ui):
              "rule 46 lists, and how long to keep them.",
         form=form,
         script="t/books-account.js",
-        scripts=("t/biz-common.js",),
+        scripts=("t/biz-common.js", "t/books-rule.js"),
         css=css,
-        data={"lim": {"ind": [250000, 2500000], "oth": [120000, 1000000]}, "small": 150000, "keepYears": 7,
-              "keepTill": "31 March 2034"},
+        data=LIMITS,
         example={"who": "ind", "kind": "biz", "inc1": "300000", "turn1": "1800000"},
         related=["when-you-need-books-of-account", "presumptive-tax-for-small-business",
                  "presumptive-tax-for-professionals", "tax-audit-limit-with-digital-payments"],

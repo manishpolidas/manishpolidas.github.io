@@ -1866,6 +1866,23 @@ Q("reinvest-gain-last-dates", "invest", "I sold a house. By when must I buy the 
   kw="reinvest deadline last date house bonds 54 54ec 54f 82 85 86 capital gains account scheme cgas deposit due date three years",
   s=["itd"])
 # ---- END round-64 reinvestment-deadline-tracker
+# ---- BEGIN round-64 business-limits-meter (sections 58, 62, 63 and GST registration: room left before each limit)
+Q("business-limits-room-left", "biz", "Which business limits have I crossed this year, and how much room is left?",
+  "For 2026-27, four sets of limits apply to a small business. The presumptive scheme (section 58, old 44AD) is open up to "
+  "₹2 crore of turnover, or ₹3 crore when cash is 5% or less of receipts (₹50 lakh or ₹75 lakh for a listed profession). "
+  "A tax audit (section 63, old 44AB) starts above ₹1 crore, or ₹10 crore when cash receipts and payments are each 5% or "
+  "less, and ₹50 lakh for a profession; declaring the presumptive profit within the scheme's limit excuses it. Books "
+  "(section 62, old 44AA) are needed once income passes ₹2,50,000 or turnover ₹25 lakh in any of the three years before. GST "
+  "registration starts above ₹40 lakh for goods or ₹20 lakh for services, lower in some states. Add what you have received "
+  "so far to what you expect for the rest of the year to see the room left before each.",
+  br=["presumptive-tax-for-small-business", "when-you-need-books-of-account", "tax-audit-limit-with-digital-payments",
+      "gst-registration-threshold"],
+  tl=["business-limits-meter", "tax-audit-checker", "books-of-account-checker", "gst-registration-checker"],
+  alt=["business limits meter", "which limits has my business crossed", "turnover limits for small business",
+       "how close am i to tax audit limit", "44ad 44ab 44aa limits", "room left before gst registration"],
+  kw="business turnover limits audit books gst registration presumptive 58 62 63 44ad 44ab 44aa room crossed", s=["itd"],
+  ck="2026-12-25")
+# ---- END round-64 business-limits-meter
 
 
 def _curly(x):

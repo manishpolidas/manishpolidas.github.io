@@ -705,3 +705,44 @@ E.update({
 # ==== end round 62 ====
 # The mobile result bar (static/rbar.js): its English label and link, for the runtime to translate.
 E.update({"See result": "ఫలితం చూడండి", "Result": "ఫలితం"})
+# What the shared scripts write (site.RUNTIME_KEYS): skip link, print sheet. {day} and {year} are filled in afterwards.
+E.update({
+    "(file now)": "(ఇప్పుడే ఫైల్ చేయండి)",
+    "Skip to calculator": "నేరుగా కాలిక్యులేటర్‌కు వెళ్లండి",
+    "Your inputs": "మీ వివరాలు",
+    "Printed on {day}": "{day} న ప్రింట్ చేసినది",
+    "Information, not advice. Not an official computation or form.": "సమాచారం, సలహా కాదు. ఇది అధికారిక లెక్క లేదా ఫారం కాదు.",
+    "Made with TaxBachat on {day}.": "{day} న TaxBachat తో తయారు చేసినది.",
+    "Made with TaxBachat on {day}; figures for tax year {year}.": "{day} న TaxBachat తో తయారు చేసినది; అంకెలు పన్ను సంవత్సరం {year} కి.",
+})
+# The offline page (offline/te/): its title and description.
+E.update({
+    "Works offline and installable | TaxBachat": "ఆఫ్‌లైన్‌లో పనిచేస్తుంది, ఇన్‌స్టాల్ చేయవచ్చు | TaxBachat",
+    "TaxBachat keeps the pages you open on your own device, so they open without a network. How it works, and how to install it or clear it.":
+        "మీరు తెరిచిన పేజీలను TaxBachat మీ పరికరంలోనే ఉంచుతుంది, కాబట్టి నెట్‌వర్క్ లేకుండానే అవి తెరుచుకుంటాయి. ఇది ఎలా పనిచేస్తుంది, ఇన్‌స్టాల్ చేయడం లేదా క్లియర్ చేయడం ఎలా.",
+})
+# The offline page (offline/te/): its text.
+E.update({
+    "Working offline": "ఆఫ్‌లైన్‌లో వాడకం",
+    "You are offline, or this page has not been opened here before": "మీరు ఆఫ్‌లైన్‌లో ఉన్నారు, లేదా ఈ పేజీ ఇక్కడ ఇంతకు ముందు తెరవలేదు",
+    "TaxBachat keeps the pages you have already opened on this device, so they still open when the network is gone. This one has not been opened here yet, so there is no copy to show. Connect and open it once, and it will be there next time.":
+        "మీరు ఇప్పటికే తెరిచిన పేజీలను TaxBachat ఈ పరికరంలో ఉంచుతుంది, కాబట్టి నెట్‌వర్క్ లేనప్పుడూ అవి తెరుచుకుంటాయి. ఈ పేజీ ఇక్కడ ఇంకా తెరవలేదు, కాబట్టి చూపించడానికి కాపీ లేదు. నెట్‌వర్క్‌కు కనెక్ట్ అయి ఒకసారి తెరవండి, తర్వాతి సారి అది ఉంటుంది.",
+    "Figures and dates on a saved page are as they were when you last opened it. Check the home page when you are back online.":
+        "సేవ్ అయిన పేజీలోని అంకెలు, తేదీలు మీరు చివరిసారి తెరిచినప్పటివే. మళ్లీ ఆన్‌లైన్‌కు వచ్చాక హోమ్ పేజీ చూడండి.",
+    "Go to the home page": "హోమ్ పేజీకి వెళ్లండి",
+    "How offline use works": "ఆఫ్‌లైన్ వాడకం ఎలా పనిచేస్తుంది",
+    "The first time you open a page, your browser keeps a copy of it, and of the scripts and styles it needs, on this device only.":
+        "మీరు ఒక పేజీని మొదటిసారి తెరిచినప్పుడు, మీ బ్రౌజర్ దాని కాపీని, దానికి కావాల్సిన స్క్రిప్ట్‌లు, స్టైల్స్‌ను ఈ పరికరంలో మాత్రమే ఉంచుతుంది.",
+    "With a network, you always get the latest page. Without one, you get the saved copy, and the page says “Available offline”.":
+        "నెట్‌వర్క్ ఉంటే ఎప్పుడూ తాజా పేజీ వస్తుంది. లేకపోతే సేవ్ అయిన కాపీ వస్తుంది, పేజీపై “ఆఫ్‌లైన్‌లో అందుబాటులో ఉంది” అని కనిపిస్తుంది.",
+    "The calculators work the same offline: they run in your browser, and what you type is never sent anywhere.":
+        "కాలిక్యులేటర్లు ఆఫ్‌లైన్‌లోనూ అలాగే పనిచేస్తాయి: అవి మీ బ్రౌజర్‌లోనే నడుస్తాయి, మీరు టైప్ చేసేది ఎక్కడికీ పంపబడదు.",
+    "The PDF reader and the photo reader (OCR) are large. They are saved only after you have used them once.":
+        "PDF రీడర్, ఫోటో రీడర్ (OCR) పెద్దవి. మీరు వాటిని ఒకసారి వాడిన తర్వాతే సేవ్ అవుతాయి.",
+    "Install it like an app": "యాప్ లాగా ఇన్‌స్టాల్ చేయండి",
+    "On a phone or computer where your browser allows it, an “Install app” button appears at the bottom of the page. It adds a TaxBachat icon to your home screen or desktop. It is the same site, opened in its own window, and it is not an official app of any government body.":
+        "మీ బ్రౌజర్ అనుమతించే ఫోన్ లేదా కంప్యూటర్‌లో, పేజీ కింద “యాప్ ఇన్‌స్టాల్ చేయండి” బటన్ కనిపిస్తుంది. ఇది మీ హోమ్ స్క్రీన్ లేదా డెస్క్‌టాప్‌పై TaxBachat ఐకాన్ చేరుస్తుంది. ఇది అదే సైట్, దాని సొంత విండోలో తెరుచుకుంటుంది, ఏ ప్రభుత్వ సంస్థ అధికారిక యాప్ కాదు.",
+    "Remove the saved copy": "సేవ్ అయిన కాపీని తీసేయండి",
+    'Clear this site’s data in your browser. <a href="/taxbachat/privacy/">Privacy</a> explains what is kept and how to clear it. Information, not advice.':
+        'మీ బ్రౌజర్‌లో ఈ సైట్ డేటాను క్లియర్ చేయండి. ఏం ఉంచుతారో, ఎలా క్లియర్ చేయాలో <a href="/taxbachat/privacy/">గోప్యత</a> పేజీ వివరిస్తుంది. సమాచారం, సలహా కాదు.',
+})

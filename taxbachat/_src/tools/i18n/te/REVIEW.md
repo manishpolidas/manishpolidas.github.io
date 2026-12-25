@@ -15,6 +15,8 @@ Telugu values and templates differ.
 - [ ] `words.py` (W): "new"/"old" (కొత్త/పాత), months, states and other fragments put inside sentences.
 - [ ] `calc/<slug>.py`, one per page: PAGE (title, desc, h1, lede, small, secs) and the page's own E, W, P.
 - [ ] `__init__.py`: CHROME (the words around each page) and `add_season()` (the filing-season strip).
+- [ ] The end of `ui.py`: what the shared scripts write (skip link, print sheet with `{day}`/`{year}`, the mobile
+      result bar) and the offline page `offline/te/` (title, description and text).
 - [ ] Each built page at `te/<slug>/`, read in a browser with the example inputs and a few of your own; a sentence
       left in English is a missing entry (`node taxbachat/_src/tests/lang_te.js` lists the ones it finds).
 

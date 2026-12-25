@@ -1494,6 +1494,11 @@ GUIDE_RELATED.update({
     "family-pension-for-armed-forces-killed-on-duty": ["family-pension-tax-calculator", "income-heads-finder", "which-itr-form"],
 })
 # ---- END round-62 breaks
+# ---- BEGIN round-63 rent-free-accommodation (GUIDE_CALC addition)
+GUIDE_CALC.update({
+    "housing-from-your-employer": ("rent-free-accommodation-perquisite-calculator", "company house perquisite"),
+})
+# ---- END round-63 rent-free-accommodation
 
 
 def guide_calc(b):

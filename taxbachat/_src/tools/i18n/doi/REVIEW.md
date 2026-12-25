@@ -1,0 +1,92 @@
+# Dogri (डोगरी): native-speaker review checklist
+
+STATUS in `__init__.py` is `"draft"`. The Dogri was drafted by machine from the Hindi table (`tools/i18n/hi/`):
+the Hindi wording was converted word by word into Dogri grammar and vocabulary, and the result was then spot-checked.
+**Nobody who speaks Dogri natively has read it yet.** Set STATUS to `"reviewed"` (with the date and reviewer below) only
+once every box is ticked.
+
+## What to read
+
+- [ ] `ui.py` (E): labels, buttons, hints and the result sentences of the first six calculators, the site menu and footer.
+- [ ] `runtime.py` (P): the templates (the Dogri side) of each pattern. `$1`, `$2`.. are numbers, dates or words the
+      calculator fills in; check the sentence reads well with each one in place (try one of the example inputs).
+- [ ] `words.py` (W): "new"/"old", months, states and other fragments put inside sentences.
+- [ ] `calc/<slug>.py`, one per page: PAGE (title, desc, h1, lede, small, secs) and the page's own E, W, P.
+- [ ] `__init__.py`: CHROME (the words around every page) and `add_season()` (the filing-season strip).
+- [ ] The end of `ui.py`: the words the shared scripts write (print footer, "See result", "Skip to calculator") and
+      the offline page `offline/doi/` (its title and description included).
+- [ ] The Copy result and WhatsApp share sentences at the end of `runtime.py` ("My income tax for ...").
+- [ ] Each built page at `doi/<slug>/`, read in a browser with the example inputs and a few of your own; a sentence
+      left in English is a missing entry (tests/lang_doi.js lists the ones it finds).
+
+## Known weak spots of the machine draft (check these first)
+
+- [ ] **Hindi left in.** Words with no Dogri entry stayed as in Hindi. Watch for Sanskrit-heavy Hindi terms
+      (व्यवस्था, नियोक्ता, अधिनियम, निर्धारण, दीर्घकालिक/अल्पकालिक, सूचीबद्ध, अनुमानित, परिदृश्य, प्रावधान) and
+      replace them with what a Dogri reader actually says, or with the English term in brackets.
+- [ ] **Verb agreement with तुस.** Hindi "आप ... हैं" became "तुस ... ओ" only where तुस is written in the same
+      sentence. Where "you" is implied (e.g. "लिखी सकदे न", "जिस घर च रौंह्दे न"), the verb may still say "न"
+      and should be "ओ".
+- [ ] **Gender.** Hindi वेतन (m.) became तनखाह (f.); possessives right before it were fixed (तुंदी/अपनी/दी तनखाह),
+      but verbs and adjectives further away may still be masculine. The same for any other noun whose gender differs.
+- [ ] **Conjunct and progressive verbs.** Hindi "X सकता/गया/देना" became Dogri "Xी सकदा/गेआ/देना" (करी सकदे,
+      होई जंदा, कट्टी दित्ता); Hindi "X रहा है" became the simple present (मंगदे ओ). Check they read naturally.
+- [ ] **से.** Hindi से became थमां by default, शा in comparisons (शा मता, शा घट्ट, शा पैह्लें), and कन्नै in
+      "इस कन्नै". Some should be कन्नै ("with/by") or कोला.
+- [ ] **"घटा" as "minus"** ("कराया घटा मूल तनखाह दा 10%") is kept from Hindi; reword if it reads badly.
+- [ ] **जेह्ड़ा** (Hindi जो) is always masculine singular; make it जेह्ड़ी/जेह्ड़े where needed.
+
+## Terms chosen
+
+| English | Dogri here | Note |
+|---|---|---|
+| tax | टैक्स | Hindi कर; टैक्स is what people say. आयकर → इन्कम टैक्स |
+| salary | तनखाह (f.) | |
+| income | आमदनी | |
+| rent | कराया | |
+| tax year | टैक्स साल | |
+| regime | व्यवस्था (नमीं / परानी) | kept from Hindi; consider "रिजीम" |
+| employer | नियोक्ता | kept from Hindi; consider "मालक" / "कंपनी" |
+| home loan | होम लोन; loan otherwise कर्ज | |
+| date | तरीक | |
+| page | सफा | |
+| family | टब्बर; parents माऊ-पिता | |
+| delay / late | चिर, चिरें | |
+| need | लोड़ | |
+| save (a file) | सांभो | |
+| search | तुप्पो | |
+| enter (a number) | पाओ | |
+| is / are / you are | ऐ / न / ओ | |
+| of | दा / दी / दे | |
+| in | च | |
+| from / than | थमां / शा | |
+| for | आस्तै | |
+| up to | तगर | |
+| and / or / also | ते / जां / बी | |
+| not | नेईं | |
+| more / less | मता (बद्ध) / घट्ट | |
+
+## Loanwords kept
+
+English terms the reader knows better stay in English or in brackets, as on the Hindi pages: TDS, TCS, HRA, PAN, NPS,
+PPF, ITR, Form 16, cess (उपकर), rebate, surcharge, payslip, e-filing portal, and all section numbers (80C, 80CCD(1B),
+धारा 123) and form names. Everyday loans written in Devanagari: कैलकुलेटर, रिटर्न, स्लैब, बैंक, शेयर, फंड, क्रिप्टो,
+स्टेटमेंट, प्रोफाइल, डाउनलोड, प्रिंट, कॉपी, लिंक.
+
+Spelling follows common Dogri practice: no nukta (ज, फ, ख, क, ग for ज़, फ़, ख़, क़, ग़), anusvara for chandrabindu.
+
+## What to check
+
+- [ ] Meaning: the Dogri says what the English says, no more and no less. Hedged English ("usually", "may") stays hedged.
+- [ ] Register: plain, everyday Dogri as people write it (Jammu), not Hindi and not Punjabi.
+- [ ] Legal names stay exact: section numbers, form names, Act names and years as in English.
+- [ ] Numbers: Latin digits with Indian grouping (₹12,00,000; ₹1.5 लाख). Never Devanagari digits.
+- [ ] Dates: "31 जुलाई 2027" (day, month, year), as `doi_date()` writes them. Month names are the Hindi ones; change
+      `MONTHS_DOI` in words.py if Dogri spells any differently (e.g. मेई for May).
+- [ ] Gender and number agree with the word filled in for `$n` ("नमीं व्यवस्था" / "परानी व्यवस्था").
+- [ ] Every page still says it is information, not advice, and that the English page prevails if the two differ.
+
+## After review
+
+- [ ] Fixes made in the files above; `python3 build.py` (log line "i18n doi ...") and `node tests/lang_doi.js` pass.
+- [ ] STATUS = "reviewed"; reviewer and date: ____________________

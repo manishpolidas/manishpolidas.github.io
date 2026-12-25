@@ -32,7 +32,10 @@ const DYNAMIC = ["t/dg-whatif.js"];
   const bad = [];
   const tools = JSON.parse(fs.readFileSync(path.join(SITE, "tools.json"), "utf8")).tools;
   const bySlug = Object.fromEntries(tools.map((t) => [t.slug, t]));
-  const hi = fs.readdirSync(path.join(SITE, "hi")).filter((d) => fs.existsSync(path.join(SITE, "hi", d, "index.html"))).map((d) => "hi/" + d + "/");
+  // every built language's pages (tests/i18n_lib.js built()): its calculators and its home, when it has one
+  const LG = require("./i18n_lib").built().map((l) => l.code), LANG_RX = new RegExp("^(" + LG.join("|") + ")/");
+  const hi = LG.flatMap((c) => fs.readdirSync(path.join(SITE, c)).filter((d) => fs.existsSync(path.join(SITE, c, d, "index.html"))).map((d) => c + "/" + d + "/")
+    .concat(fs.existsSync(path.join(SITE, c, "index.html")) ? [c + "/"] : []));
   let rels = [...new Set([...tools.map((t) => t.slug + "/"), ...hi, ...EXTRA])].filter((r) => fs.existsSync(path.join(SITE, r, "index.html")));
   if (filters.length) rels = rels.filter((r) => filters.some((f) => r.includes(f)));
 
@@ -54,7 +57,7 @@ const DYNAMIC = ["t/dg-whatif.js"];
   const origin = base.replace(/taxbachat\/$/, "");
   const browser = await chromium.launch();
   const q = (rel) => {
-    const t = bySlug[rel.replace(/\/$/, "").replace(/^hi\//, "")];
+    const t = bySlug[rel.replace(/\/$/, "").replace(LANG_RX, "")];
     return t && t.example && Object.keys(t.example).length ? "?" + Object.entries(t.example).map(([k, v]) => encodeURIComponent(k) + "=" + encodeURIComponent(v)).join("&") : "";
   };
   let n = 0, results = 0, fallbacks = 0;
@@ -81,21 +84,23 @@ const DYNAMIC = ["t/dg-whatif.js"];
       const info = await page.evaluate(() => {
         const c = document.getElementById("tcopy");
         return { h1: ((document.querySelector("h1") || {}).textContent || "").trim(), shown: c ? !c.disabled : null,
-          css: !!document.querySelector("header, .bar") && getComputedStyle(document.body).fontFamily.length > 0, tb: !!(window.TB && TB.pwa) };
+          css: !!document.querySelector("header, .bar") && getComputedStyle(document.body).fontFamily.length > 0, tb: !!(window.TB && TB.pwa),
+          offlinePage: /\/offline\/([a-z]{2,3}\/)?$/.test((document.querySelector('link[rel="canonical"]') || {}).href || "") };
       }).catch((e) => ({ err: e.message }));
       if (info.err) errs.push("offline page did not run: " + info.err);
       else {
-        if (!info.h1 || /offline, or this page|ऑफ़लाइन|ऑफलाइन/.test(info.h1)) errs.push("offline showed the offline page or nothing: " + info.h1);
+        if (!info.h1 || /offline, or this page|ऑफ़लाइन|ऑफलाइन/.test(info.h1) || info.offlinePage) errs.push("offline showed the offline page or nothing: " + info.h1);
         if (!info.tb) errs.push("site.js did not run offline");
         if (!info.css) errs.push("no header/styles offline");
         if (q(rel) && online && info.shown === false) errs.push("example values show no result offline");
         if (q(rel) && info.shown === true) results++;
       }
-      // An address never opened falls back to the offline page (the Hindi one under hi/).
-      const un = (rel.startsWith("hi/") ? "hi/" : "") + "never-opened-" + n + "/";
+      // An address never opened falls back to the offline page (a language's own one under <code>/).
+      const lm = rel.match(LANG_RX), lc = lm && lm[1];
+      const un = (lc ? lc + "/" : "") + "never-opened-" + n + "/";
       await page.goto(base + un, { waitUntil: "load" }).catch(() => {});
       const fb = await page.evaluate(() => ({ h1: ((document.querySelector("h1") || {}).textContent || "").trim(), lang: document.documentElement.lang })).catch(() => ({ h1: "" }));
-      const okFb = rel.startsWith("hi/") ? fb.lang === "hi" && /[\u0900-\u097F]/.test(fb.h1) : /offline, or this page has not been opened/.test(fb.h1);
+      const okFb = lc ? fb.lang.split("-")[0] === lc && /(?![\u0000-\u02FF])\p{L}/u.test(fb.h1) : /offline, or this page has not been opened/.test(fb.h1);
       if (!okFb) errs.push("unopened address did not show the offline page: " + fb.h1);
       else fallbacks++;
       // The fallback's own requests that fail (for the never-opened address itself) are expected; drop them.

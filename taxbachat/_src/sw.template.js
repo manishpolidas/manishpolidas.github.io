@@ -4,7 +4,11 @@ var CACHE = "__CACHE__";
 var BASE = "__BASE__";
 var SHELL = __SHELL__;
 var OFFLINE = BASE + "offline/";
-var OFFLINE_HI = BASE + "offline/hi/";
+var LANGS = __LANGS__;   // the built languages: an unopened address under BASE + code + "/" gets offline/<code>/
+function offlineFor(path) {
+  for (var i = 0; i < LANGS.length; i++) if (path.indexOf(BASE + LANGS[i] + "/") === 0) return OFFLINE + LANGS[i] + "/";
+  return OFFLINE;
+}
 
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
@@ -91,7 +95,7 @@ self.addEventListener("fetch", function (e) {
   if (!wantsHtml) return;
   // Pages: the network first, so you see the latest; the saved copy, then the offline page, when there is no network.
   e.respondWith(fetch(req).then(function (res) { return saveHtml(req, res); }).catch(function () {
-    return caches.match(keyOf(req.url)).then(function (hit) { return hit || caches.match(url.pathname.indexOf(BASE + "hi/") === 0 ? OFFLINE_HI : OFFLINE).then(function (o) { return o || caches.match(OFFLINE); }); })
+    return caches.match(keyOf(req.url)).then(function (hit) { return hit || caches.match(offlineFor(url.pathname)).then(function (o) { return o || caches.match(OFFLINE); }); })
       .then(function (r) { return r || new Response("Offline", { status: 503, headers: { "content-type": "text/plain" } }); });
   }));
 });

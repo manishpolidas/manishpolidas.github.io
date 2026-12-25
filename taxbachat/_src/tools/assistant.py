@@ -1802,6 +1802,24 @@ Q("presumptive-exit", "biz", "If I declare less than 6% or 8% this year, am I ba
   kw="presumptive 44ad opt out exit five years lock-in bar 58(7) 58(8) lower profit 6% 8% books audit", s=["itd"])
 # ---- END round-63 presumptive-exit
 
+# ---- BEGIN round-63 tax-after-a-death (the final return of someone who died: section 302, old 159; estate income,
+# section 312, old 168; legal-heir registration on the e-filing portal)
+Q("tax-after-death", "filing", "Someone in my family died this year. Who files their income tax return, and what goes in it?",
+  "The legal heir files the person’s final return, for their income up to the date of death, as their representative "
+  "(section 302, old 159). Register first on the e-filing portal as the legal heir: Authorised Partners, Register as "
+  "representative assessee, Deceased (legal heir), with the PAN, the death certificate and proof of being the heir. The tax is "
+  "paid from what the person left, and the heir’s liability is limited to what the estate can meet (section 302(4)). Interest "
+  "and rent after the death are not in the final return: an executor files the estate’s own return (section 312, old 168), "
+  "or, with no executor, each heir usually reports their share. A family pension is the receiver’s own income.",
+  br=["family-pension-deduction", "inherited-property"],
+  tl=["tax-after-a-death", "family-pension-tax-calculator", "which-itr-form"],
+  alt=["itr of deceased person", "how to file itr for deceased", "legal heir itr filing", "register as legal heir income tax",
+       "income tax return after death", "who files return after death", "deceased father itr", "mother died itr filing",
+       "income after death taxed", "estate income tax executor", "legal heir tax liability", "death ke baad itr kaun bharega",
+       "papa ki death ke baad itr"],
+  kw="deceased death died legal heir representative assessee estate executor final return 302 159 312 168", s=["efile"], ck="2026-12-25")
+# ---- END round-63 tax-after-a-death
+
 
 def _curly(x):
     if isinstance(x, str):

@@ -1,0 +1,78 @@
+{
+ "page": "tax-after-a-death/",
+ "fn": "tax-after-a-death",
+ "cases": [
+  {
+   "name": "No date: asks for the date of death",
+   "in": {"dod": "", "sb": 600000},
+   "expect": {"empty": true, "emptySub": "~date of death"}
+  },
+  {
+   "name": "Death on 31 March 2026 is tax year 2025-26: not this page",
+   "in": {"dod": "2026-03-31", "sb": 600000},
+   "expect": {"empty": true, "emptySub": "~between 1 April 2026 and 31 March 2027"}
+  },
+  {
+   "name": "Death on 1 April 2027 is tax year 2027-28: not this page",
+   "in": {"dod": "2027-04-01", "sb": 600000},
+   "expect": {"empty": true, "emptySub": "~between 1 April 2026 and 31 March 2027"}
+  },
+  {
+   "name": "First day of the year is in range: 1 April 2026, salary 6 lakh, nothing else: new regime 6,00,000 - 75,000 = 5,25,000, under the rebate limit, tax 0",
+   "in": {"dod": "2026-04-01", "sb": 600000},
+   "expect": {"n.tax": 0, "n.taxNew": 0, "n.finalIncome": 600000}
+  },
+  {
+   "name": "Last day of the year is in range: 31 March 2027",
+   "in": {"dod": "2027-03-31", "sb": 600000},
+   "expect": {"n.tax": 0, "n.finalIncome": 600000}
+  },
+  {
+   "name": "Death 15 Sep 2026: salary 6L + interest 50k, TDS 20k. New: 6L-75k+50k = 5.75L, rebate, tax 0. Old: 6L-50k+50k = 6L; 12,500 + 20% of 1L = 32,500, cess 1,300 = 33,800. Refund 20,000",
+   "in": {"dod": "2026-09-15", "age": 58, "sb": 600000, "ib": 50000, "tb": 20000},
+   "expect": {"n.tax": 0, "n.taxOld": 33800, "n.refund": 20000, "n.pay": 0, "verdict": "~Refund due on the final return: ₹20,000"}
+  },
+  {
+   "name": "Salary 15L, interest 1L, rent 2.4L (less 30% = 1,68,000), TDS 1L. New: 14.25L+1L+1.68L = 16.93L; 20,000+40,000+60,000+20% of 93,000 (18,600) = 1,38,600, cess 5,544 = 1,44,144; still to pay 44,144. Old: 14.5L+1L+1.68L = 17.18L; 12,500+1,00,000+30% of 7.18L (2,15,400) = 3,27,900, cess 13,116 = 3,41,016",
+   "in": {"dod": "2026-12-01", "age": 50, "sb": 1500000, "ib": 100000, "rb": 240000, "tb": 100000},
+   "expect": {"n.hp": 168000, "n.taxNew": 144144, "n.taxOld": 341016, "n.tax": 144144, "n.pay": 44144, "verdict": "~Tax still to pay on the final return: ₹44,144"}
+  },
+  {
+   "name": "Age 70, own pension 4L, interest 2L, old-regime deductions 50k. New: 4L-75k+2L = 5.25L, tax 0. Old: 4L-50k+2L-50k = 5L, senior basic 3L, 5% of 2L = 10,000, rebate up to 5L takes it to 0",
+   "in": {"dod": "2026-10-10", "age": 70, "pb": 400000, "ib": 200000, "db": 50000},
+   "expect": {"n.taxNew": 0, "n.taxOld": 0, "n.tax": 0}
+  },
+  {
+   "name": "Age 70 without deductions: old 5.5L; 5% of 2L (10,000) + 20% of 50,000 (10,000) = 20,000, cess 800 = 20,800; new stays 0 and is the lower",
+   "in": {"dod": "2026-10-10", "age": 70, "pb": 400000, "ib": 200000},
+   "expect": {"n.taxOld": 20800, "n.tax": 0, "n.best": 0}
+  },
+  {
+   "name": "Only income after the death: nothing for the final return, 1.6L for the estate or heirs, family pension 1.8L to the receiver",
+   "in": {"dod": "2026-09-15", "exe": "no", "ia": 40000, "ra": 120000, "pa": 180000, "ta": 4000},
+   "expect": {"n.finalIncome": 0, "n.estate": 160000, "n.familyPension": 180000, "n.tax": 0, "verdict": "~No income for the final return"}
+  },
+  {
+   "name": "With an executor: after-death interest goes to the estate’s return filed by the executor",
+   "eval": "(function(){var v=TB.T.read(document.getElementById('tf'));['sb','pb','ib','rb','tb','db','ia','ra','pa','ta','age'].forEach(function(k){v[k]=0;v._given[k]=false;});v.dod='2026-09-15';v.exe='yes';v.ia=40000;v._given.ia=true;var r=TB.calc['tax-after-a-death'](v);var s=JSON.stringify(r.table);return s.indexOf('filed by the executor')>0&&r.html.indexOf('Estate of Deceased')>0?true:s;})()"
+  },
+  {
+   "name": "No executor: after-death rent goes to each heir’s own return",
+   "eval": "(function(){var v=TB.T.read(document.getElementById('tf'));['sb','pb','ib','rb','tb','db','ia','ra','pa','ta','age'].forEach(function(k){v[k]=0;v._given[k]=false;});v.dod='2026-09-15';v.exe='no';v.ra=120000;v._given.ra=true;var r=TB.calc['tax-after-a-death'](v);var s=JSON.stringify(r.table);return s.indexOf('Each heir')>0?true:s;})()"
+  },
+  {
+   "name": "Checklist names the due date from the tax calendar (31 July 2027) and the legal-heir category",
+   "in": {"dod": "2026-09-15", "sb": 600000},
+   "expect": {"html": "~31 July 2027"}
+  },
+  {
+   "name": "TDS after the death is not credited to the final return; a note says so",
+   "eval": "(function(){var v=TB.T.read(document.getElementById('tf'));['sb','pb','ib','rb','tb','db','ia','ra','pa','ta','age'].forEach(function(k){v[k]=0;v._given[k]=false;});v.dod='2026-09-15';v.sb=600000;v.tb=10000;v.ia=40000;v.ta=4000;var r=TB.calc['tax-after-a-death'](v);return r.n.refund===10000&&r.notes.join(' ').indexOf('rule 203(2)')>0?true:JSON.stringify(r.n);})()"
+  },
+  {
+   "name": "Deductions with no income before the death: asks for income",
+   "in": {"dod": "2026-09-15", "db": 50000, "ia": 10000},
+   "expect": {"empty": true}
+  }
+ ]
+}

@@ -1,6 +1,6 @@
-// Each Sanskrit (sa) calculator page must show the same figures as its English page for the same inputs, and no English
+// Each Sanskrit calculator page must show the same figures as its English page for the same inputs, and no English
 // sentence in its result panel for the sample inputs.   node taxbachat/_src/tests/lang_sa.js
-// Adapted from tests/hindi.js: the same input sets.
+// Adapted from tests/lang_sa.js: the same input sets.
 // Build first (python3 taxbachat/_src/build.py).
 const fs = require("fs"), path = require("path");
 const { chromium } = require("playwright");
@@ -77,11 +77,18 @@ const CASES = {
 // Every built Sanskrit calculator page needs at least one input set above.
 {
   const hiDir = path.resolve(__dirname, "../../sa");
-  const missing = fs.readdirSync(hiDir).filter((d) => fs.existsSync(path.join(hiDir, d, "index.html")) && !CASES[d]);
+  // Calculators only (break and hub pages under sa/ have no inputs); input sets may also live in a chunk's own
+  // tests/hindi_<chunk>.js (Hindi expansion), which counts as covered.
+  const tj = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../../tools.json"), "utf8"));
+  const calcs = new Set((Array.isArray(tj) ? tj : tj.tools).map((t) => t.slug));
+  const extra = fs.readdirSync(__dirname).filter((f) => /^hindi_.+\.js$/.test(f) && f !== "hindi_fuzz.js")
+    .map((f) => fs.readFileSync(path.join(__dirname, f), "utf8")).join("\n");
+  const missing = fs.readdirSync(hiDir).filter((d) => calcs.has(d) && fs.existsSync(path.join(hiDir, d, "index.html")) && !CASES[d]
+    && extra.indexOf('"' + d + '"') < 0 && extra.indexOf("'" + d + "'") < 0);
   if (missing.length) { console.log("FAIL: Sanskrit calculator page(s) with no CASES entry in tests/lang_sa.js: " + missing.join(", ")); process.exit(1); }
 }
-// The built files: each Sanskrit page is small (the table is in the shared, cached assets/i18n/hi.js, run by assets/i18n.js,
-// not in the page), and the menu and footer labels are in Sanskrit.
+// The built files: each Sanskrit page is small (the table is in the shared, cached assets/i18n/sa.js and the page's own
+// chunk assets/i18n/sa/<slug>.js, run by assets/i18n.js, not in the page), and the menu and footer labels are in Sanskrit.
 const MENU_EN = ["Tax breaks", "Tax calendar", "Ask a question", "Tax myths", "Tax quiz", "Your home", "Home loan",
   "Tax breaks by state", "Ask TaxBachat"];
 {
@@ -95,7 +102,7 @@ const MENU_EN = ["Tax breaks", "Tax calendar", "Ask a question", "Tax myths", "T
     if (!fs.existsSync(f)) continue;
     const h = fs.readFileSync(f, "utf8");
     if (h.length > 100 * 1024) bad.push(d + ": " + h.length + " bytes (over 100 KB)");
-    if (d !== "../offline/sa" && !/<script src="[^"]*assets\/i18n\/sa\.js\?v=[0-9a-f]+" defer><\/script><script src="[^"]*assets\/i18n\.js\?v=[0-9a-f]+" defer>/.test(h)) bad.push(d + ": does not load assets/i18n/sa.js then assets/i18n.js");
+    if (d !== "../offline/sa" && !/<script src="[^"]*assets\/i18n\/sa\.js\?v=[0-9a-f]+" defer><\/script>(?:<script src="[^"]*assets\/i18n\/sa\/[a-z0-9-]+\.js\?v=[0-9a-f]+" defer><\/script>)?<script src="[^"]*assets\/i18n\.js\?v=[0-9a-f]+" defer>/.test(h)) bad.push(d + ": does not load assets/i18n/sa.js (+ its chunk, assets/i18n/sa/<slug>.js) then assets/i18n.js");
     const text = new Set(h.replace(/<(script|style|noscript)\b[\s\S]*?<\/\1>/g, "").split(/<[^>]*>/).map((t) => t.trim()));
     const left = MENU_EN.filter((t) => text.has(t));
     if (left.length) bad.push(d + ": English labels left: " + left.join(", "));

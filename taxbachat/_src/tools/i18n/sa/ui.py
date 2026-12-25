@@ -703,3 +703,49 @@ E.update({
     "Your return so far: CAGR and XIRR": "अद्यावधि भवतः प्रतिफलम्: CAGR XIRR च",
 })
 # ==== end round 62 ====
+
+
+# ==== A4: words the shared scripts write in every language (site.RUNTIME_KEYS) ====
+E.update({
+    "Copied": "प्रतिलिपिः कृता", "Copy didn’t work here": "अत्र प्रतिलिपिः न अभवत्",
+    "(file now)": "(अधुना विवरणपत्रं पूरयतु)",
+    "Skip to calculator": "गणकं गच्छतु",
+    "Result": "परिणामः",
+    "See result": "परिणामं पश्यतु",
+    "Your inputs": "भवता दत्ताः अङ्काः",
+    "Printed on {day}": "मुद्रणतिथिः: {day}",
+    "Information, not advice. Not an official computation or form.": "सूचना, परामर्शः न। एषा आधिकारिकी गणना प्रपत्रं वा नास्ति।",
+    "Made with TaxBachat on {day}.": "TaxBachat द्वारा {day} दिनाङ्के रचितम्।",
+    "Made with TaxBachat on {day}; figures for tax year {year}.": "TaxBachat द्वारा {day} दिनाङ्के रचितम्; अङ्काः करवर्षस्य {year}।",
+})
+
+# ==== Sanskrit: the offline fallback page, offline/sa/ (the English tools/offline.py page with this table applied) ====
+E.update({
+    "Working offline": "ऑफलाइन उपयोगः",
+    "You are offline, or this page has not been opened here before": "भवान् ऑफलाइन अस्ति, अथवा इदं पृष्ठम् अत्र पूर्वं न उद्घाटितम्",
+    "TaxBachat keeps the pages you have already opened on this device, so they still open when the network is gone. This one has not been opened here yet, so there is no copy to show. Connect and open it once, and it will be there next time.":
+        "भवता पूर्वम् उद्घाटितानि पृष्ठानि TaxBachat अस्मिन् यन्त्रे रक्षति, अतः जालं (network) विना अपि तानि उद्घाटन्ते। इदं पृष्ठम् अत्र अद्यापि न उद्घाटितम्, अतः दर्शयितुं प्रतिलिपिः नास्ति। जालेन सह युक्त्वा एकवारं तत् उद्घाटयतु, अग्रिमवारं तत् अत्र भविष्यति।",
+    "Go to the home page": "मुख्यपृष्ठं गच्छतु",
+    "How offline use works": "ऑफलाइन उपयोगः कथं चलति",
+    "The first time you open a page, your browser keeps a copy of it, and of the scripts and styles it needs, on this device only.":
+        "प्रथमवारं पृष्ठम् उद्घाटयति चेत्, भवतः ब्राउजर तस्य, तस्य आवश्यकानां स्क्रिप्ट-शैलीनां च प्रतिलिपिं केवलम् अस्मिन् यन्त्रे रक्षति।",
+    "With a network, you always get the latest page. Without one, you get the saved copy, and the page says “Available offline”.":
+        "जाले सति भवान् सर्वदा नवीनतमं पृष्ठं प्राप्नोति। तद्विना रक्षितां प्रतिलिपिं प्राप्नोति, पृष्ठं च “ऑफलाइन उपलभ्यम्” इति वदति।",
+    "The calculators work the same offline: they run in your browser, and what you type is never sent anywhere.":
+        "गणकानि ऑफलाइन अपि तथैव चलन्ति: तानि भवतः ब्राउजर-मध्ये चलन्ति, भवता लिखितं च कुत्रापि न प्रेष्यते।",
+    "The PDF reader and the photo reader (OCR) are large. They are saved only after you have used them once.":
+        "PDF पाठकः चित्रपाठकः (OCR) च बृहन्तौ। भवता एकवारम् उपयुक्तयोः अनन्तरम् एव तौ रक्ष्येते।",
+    "Figures and dates on a saved page are as they were when you last opened it. Check the home page when you are back online.":
+        "रक्षिते पृष्ठे अङ्काः तिथयः च तथा एव सन्ति यथा अन्तिमोद्घाटने आसन्। पुनः ऑनलाइन आगते मुख्यपृष्ठं पश्यतु।",
+    "Install it like an app": "ऐप इव स्थापयतु",
+    "On a phone or computer where your browser allows it, an “Install app” button appears at the bottom of the page. It adds a TaxBachat icon to your home screen or desktop. It is the same site, opened in its own window, and it is not an official app of any government body.":
+        "यस्मिन् दूरवाण्यां सङ्गणके वा भवतः ब्राउजर अनुमन्यते, तत्र पृष्ठस्य अधः “ऐप स्थापयतु” इति पिञ्जः दृश्यते। सः भवतः मुख्यपटले TaxBachat चिह्नं योजयति। तत् एव जालस्थानं, स्वकीये गवाक्षे उद्घाटितम्, कस्यापि सर्वकारीयसंस्थायाः आधिकारिकम् ऐप न।",
+    "Remove the saved copy": "रक्षितां प्रतिलिपिम् अपनयतु",
+    "Clear this site’s data in your browser.": "भवतः ब्राउजर-मध्ये अस्य जालस्थानस्य दत्तांशं मार्जयतु।",
+    "explains what is kept and how to clear it. Information, not advice.": "किं रक्ष्यते कथं मार्जनीयं च इति व्याख्याति। सूचना, परामर्शः न।",
+    "Works offline and installable | TaxBachat": "ऑफलाइन अपि चलति, स्थापयितुं शक्यते | TaxBachat",
+    "Works offline and installable": "ऑफलाइन अपि चलति, स्थापयितुं शक्यते",
+    "TaxBachat keeps the pages you open on your own device, so they open without a network. How it works, and how to install it or clear it.":
+        "भवता उद्घाटितानि पृष्ठानि TaxBachat भवतः स्वयन्त्रे रक्षति, अतः तानि जालं विना उद्घाटन्ते। एतत् कथं चलति, कथं स्थापनीयं मार्जनीयं वा।",
+})
+# ==== end offline ====

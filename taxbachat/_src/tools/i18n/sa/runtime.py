@@ -304,3 +304,27 @@ P[:0] = [
     (r"^about (−?₹[\d,.]+)$", "प्रायः $1"),
 ]
 # ==== end round 60 ====
+
+# ---- Sanskrit: lines of "Copy result" and the WhatsApp message (static/tools.js text()/TB.msg) that had no entry: the
+# share sentences, the "Worked on tax year .. <link>" line and "label: value" rows whose label has a colon.
+from tools.i18n.rx import A as _A
+_YR = r"(\d{4}-\d{2})"
+P[:0] = [
+    (r"^Worked on tax year " + _YR + r"\. (https?://\S+)$", "करवर्षम् $1 अनुसृत्य। $2"),
+    (r"^My income tax for " + _YR + r": " + _A + r" in the (new regime|old regime), " + _A + r" less than the other\.$",
+     "$1 कृते मम आयकरः: $2 ($3), अन्यस्याः $4 न्यूनः।"),
+    (r"^My income tax for " + _YR + r": " + _A + r"\.$", "$1 कृते मम आयकरः: $2।"),
+    (r"^My income tax for " + _YR + r" in the (new regime|old regime): " + _A + r"\.$", "$1 कृते मम आयकरः ($2): $3।"),
+    (r"^My tax-free HRA for " + _YR + r": " + _A + r" a year\.$", "$1 कृते मम करमुक्तं HRA: वर्षे $2।"),
+    (r"^My in-hand salary on a CTC of " + _A + r": about " + _A + r" a month\.$", "$1 CTC मध्ये मम हस्तगतं वेतनम्: प्रतिमासं प्रायः $2।"),
+    (r"^I checked my last-minute tax saving before 31 March\. Check yours:$", "मया 31 मार्च तः पूर्वं स्वस्य अन्तिमक्षणकरसञ्चयः परीक्षितः। भवान् अपि स्वं परीक्षताम्:"),
+    (r"^I can still save " + _A + r" in tax before 31 March with the old regime\. Check yours:$",
+     "पुरातनव्यवस्थया अहं 31 मार्च तः पूर्वम् अद्यापि $1 करं रक्षितुं शक्नोमि। भवान् अपि स्वं परीक्षताम्:"),
+    (r"^(.+): my advance tax for " + _YR + r"\.$", "$1: $2 कृते मम अग्रिमकरः।"),
+    (r"^((?:PPF|Sukanya): [^:]+): (.+)$", "$1: $2"),
+    (r"^(Your co-owner’s share: (?:interest|principal)): (.+)$", "$1: $2"),
+    (r"^(.+?): (None: the 2025 Act dropped the term)$", "$1: $2"),
+]
+# Last of all: a "label: value" line of Copy result (TB.msg translates only the label of a line it has no entry for);
+# each side is looked up on its own, so a value with its own entry comes out translated too.
+P.append((r"^([^:<>\n]{2,80}): (.+)$", "$1: $2"))

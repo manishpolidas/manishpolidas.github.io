@@ -38,16 +38,49 @@ P_ORDER = ["swp-tax-calculator", "tds-late-interest-fee-calculator", "business-s
            "presumptive-tax-calculator", "senior-citizen-tax-calculator", "home-loan-tax-calculator",
            "gratuity-calculator", "ppf-ssy-keep-alive-checker",
            "tds-rest-of-year-calculator", "tax-year-converter"]
+# ---- BEGIN hi-expansion calc01
+_C01 = ["salary-structure-optimiser", "pro-salary-restructuring", "regime-breakeven-finder", "professional-tax-planning",
+        "bonus-tax-calculator", "salary-slip-decoder", "special-allowances-calculator",
+        "salary-allowances-tax-free-calculator"]
+SLUGS.extend(_C01)
+P_ORDER[0:0] = _C01
+# ---- END
+
+# ---- BEGIN hi-expansion calc05
+_CALC05 = ["which-itr-form", "itr-filing-guide", "form-16-reader", "tds-reconciliation", "ais-matcher",
+           "documents-checklist", "must-i-file-itr-checker", "income-heads-finder"]
+SLUGS.extend(_CALC05)
+for _s in reversed(_CALC05):
+    P_ORDER.insert(0, _s)
+from tools.i18n.hi.breaks.sections import CODES as _C05_CODES  # section-number cells of sections/ (codes, not counted)
+KEEP = tuple(globals().get("KEEP", ())) + _C05_CODES
+# ---- END
 
 # ---- BEGIN hi-expansion calc03
 SLUGS.extend(['two-employers-tax-calculator', 'employee-tax-briefing-pack', 'leave-encashment-calculator', 'full-and-final-settlement-calculator', 'salary-arrears-relief-calculator', 'rent-receipt-generator', 'pro-family-multi-year-plan', 'pro-other-income-plan', 'pro-investment-plan'])
 P_ORDER[0:0] = ['two-employers-tax-calculator', 'employee-tax-briefing-pack', 'leave-encashment-calculator', 'full-and-final-settlement-calculator', 'salary-arrears-relief-calculator', 'rent-receipt-generator', 'pro-family-multi-year-plan', 'pro-other-income-plan', 'pro-investment-plan']
 # ---- END hi-expansion calc03
+# ---- BEGIN hi-expansion calc02
+_CALC02 = ["salary-hike-calculator", "compare-job-offers", "first-job-tax-calculator", "relocation-allowance-calculator",
+           "it-employee-tax-planner", "payroll-investment-declaration", "pro-monthly-tax-plan", "employer-perks-tax-checker",
+           "bulk-tax-calculator"]
+SLUGS.extend(_CALC02)
+for _s in reversed(_CALC02):
+    P_ORDER.insert(0, _s)
+# ---- END
 
 # ---- BEGIN hi-expansion calc21
 SLUGS.extend(["property-purchase-tds-calculator"])
 P_ORDER.insert(0, "property-purchase-tds-calculator")
-# ---- END hi-expansion calc21
+# ---- END
+
+# ---- BEGIN hi-expansion calc04
+_C04 = ["pro-life-events-plan", "pro-retirement-plan", "pro-scenario-compare", "pro-plan-tracker",
+        "company-car-perquisite-calculator", "employer-nps-calculator", "payslip-checker", "rent-to-parents-calculator",
+        "epf-withdrawal-tax-calculator"]
+SLUGS.extend(_C04)
+P_ORDER[0:0] = _C04
+# ---- END
 
 # ---- BEGIN hi-expansion calc06
 _CALC06 = ["pre-filing-checklist", "notice-explainer", "refund-estimator", "intimation-143-1-checker",

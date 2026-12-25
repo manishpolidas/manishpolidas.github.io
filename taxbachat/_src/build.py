@@ -1486,6 +1486,11 @@ GUIDE_CALC.update({
     "house-property-loss-against-salary": ("salary-tds-other-credits-form-122", "lower salary TDS from the loss, on Form 122"),
 })
 # ---- END round-63 salary-tds-form-122
+# ---- BEGIN round-63 clubbing-checker (GUIDE_CALC addition: the spouse-clubbing guide's own checker)
+GUIDE_CALC.update({
+    "avoid-clubbing-with-your-spouse": ("whose-income-is-it-clubbing-checker", "whose return the income from your gift goes in"),
+})
+# ---- END round-63 clubbing-checker
 # ---- BEGIN round-62 breaks (rent arrears, short-stay foreign employees, family pension on a death in operational
 # duties: no calculator works out any of them, so a Related tools line under the lede)
 GUIDE_CALC_SKIP.update({

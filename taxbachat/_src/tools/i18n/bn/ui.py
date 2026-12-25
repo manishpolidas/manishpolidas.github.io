@@ -706,3 +706,51 @@ E.update({
 
 # The mobile result bar (static/rbar.js) writes "See result" in English on every page but Hindi; the runtime translates it.
 E.update({"See result": "ফল দেখুন"})
+
+# site.RUNTIME_KEYS: what the shared scripts write ({day} and {year} are filled in by the script after translating).
+E.update({
+    "(file now)": "(এখনই জমা দিন)",
+    "Skip to calculator": "সরাসরি ক্যালকুলেটরে যান",
+    "Result": "ফল",
+    "Your inputs": "আপনার লেখা অঙ্ক",
+    "Printed on {day}": "{day}-এ প্রিন্ট করা",
+    "Information, not advice. Not an official computation or form.": "এটি তথ্য, পরামর্শ নয়। কোনো সরকারি হিসাব বা ফর্ম নয়।",
+    "Made with TaxBachat on {day}.": "{day}-এ TaxBachat দিয়ে তৈরি।",
+    "Made with TaxBachat on {day}; figures for tax year {year}.": "{day}-এ TaxBachat দিয়ে তৈরি; অঙ্কগুলি কর বছর {year}-এর।",
+})
+
+# Bengali: whole texts of the copied and shared result (runtime.py has the patterns).
+E.update({
+    "I checked my last-minute tax saving before 31 March. Check yours:": "31 মার্চের আগে আমার শেষ মুহূর্তের কর সাশ্রয় আমি দেখে নিয়েছি। আপনারটা দেখুন:",
+})
+
+# The offline page, offline/bn/ (build.py writes the English offline page through this table; sw.js shows it for an
+# unopened address under /bn/ when there is no network): its title, description and text.
+E.update({
+    "Works offline and installable": "অফলাইনেও চলে, অ্যাপের মতো ইনস্টল করা যায়",
+    "Works offline and installable | TaxBachat": "অফলাইনেও চলে, অ্যাপের মতো ইনস্টল করা যায় | TaxBachat",
+    "TaxBachat keeps the pages you open on your own device, so they open without a network. How it works, and how to install it or clear it.":
+        "আপনি যে পাতাগুলি খোলেন TaxBachat সেগুলি আপনার নিজের ডিভাইসে রেখে দেয়, তাই নেটওয়ার্ক ছাড়াও খোলে। কীভাবে কাজ করে, আর কীভাবে ইনস্টল করবেন বা মুছবেন।",
+    "Working offline": "অফলাইনে কাজ",
+    "You are offline, or this page has not been opened here before": "আপনি অফলাইনে আছেন, বা এই পাতাটি এখানে আগে খোলা হয়নি",
+    "TaxBachat keeps the pages you have already opened on this device, so they still open when the network is gone. This one has not been opened here yet, so there is no copy to show. Connect and open it once, and it will be there next time.":
+        "আপনি যে পাতাগুলি আগে খুলেছেন TaxBachat সেগুলি এই ডিভাইসে রেখে দেয়, তাই নেটওয়ার্ক না থাকলেও সেগুলি খোলে। এই পাতাটি এখানে এখনও খোলা হয়নি, তাই দেখানোর মতো কোনো কপি নেই। নেটওয়ার্কে যুক্ত হয়ে একবার খুলুন, পরের বার এটা থেকে যাবে।",
+    "Go to the home page": "হোম পাতায় যান",
+    "How offline use works": "অফলাইন ব্যবহার কীভাবে কাজ করে",
+    "The first time you open a page, your browser keeps a copy of it, and of the scripts and styles it needs, on this device only.":
+        "প্রথমবার কোনো পাতা খুললে আপনার ব্রাউজার তার একটা কপি, আর তার দরকারি স্ক্রিপ্ট ও স্টাইলের কপি, শুধু এই ডিভাইসেই রেখে দেয়।",
+    "With a network, you always get the latest page. Without one, you get the saved copy, and the page says “Available offline”.":
+        "নেটওয়ার্ক থাকলে আপনি সবসময় নতুন পাতাটাই পান। না থাকলে সেভ করা কপি পান, আর পাতায় লেখা থাকে “অফলাইনে পাওয়া যায়”।",
+    "The calculators work the same offline: they run in your browser, and what you type is never sent anywhere.":
+        "ক্যালকুলেটরগুলি অফলাইনেও একইভাবে চলে: সেগুলি আপনার ব্রাউজারে চলে, আর আপনি যা লেখেন তা কোথাও পাঠানো হয় না।",
+    "The PDF reader and the photo reader (OCR) are large. They are saved only after you have used them once.":
+        "PDF রিডার আর ছবি পড়ার টুল (OCR) বড়। একবার ব্যবহার করার পরেই সেগুলি সেভ হয়।",
+    "Figures and dates on a saved page are as they were when you last opened it. Check the home page when you are back online.":
+        "সেভ করা পাতার অঙ্ক আর তারিখ আপনি শেষবার খোলার সময় যেমন ছিল তেমনই থাকে। আবার অনলাইনে এলে হোম পাতাটি দেখে নিন।",
+    "Install it like an app": "অ্যাপের মতো ইনস্টল করুন",
+    "On a phone or computer where your browser allows it, an “Install app” button appears at the bottom of the page. It adds a TaxBachat icon to your home screen or desktop. It is the same site, opened in its own window, and it is not an official app of any government body.":
+        "যে ফোন বা কম্পিউটারে আপনার ব্রাউজার অনুমতি দেয়, সেখানে পাতার নীচে একটা “অ্যাপ ইনস্টল করুন” বোতাম দেখা যায়। এটা আপনার হোম স্ক্রিন বা ডেস্কটপে একটা TaxBachat আইকন যোগ করে। এটা একই সাইট, নিজের জানালায় খোলা, আর এটা কোনো সরকারি সংস্থার সরকারি অ্যাপ নয়।",
+    "Remove the saved copy": "সেভ করা কপি মুছুন",
+    "Clear this site’s data in your browser.": "আপনার ব্রাউজারে এই সাইটের ডেটা মুছে দিন।",
+    "explains what is kept and how to clear it. Information, not advice.": "পাতায় কী রাখা হয় আর কীভাবে মুছবেন তা বলা আছে। এটি তথ্য, পরামর্শ নয়।",
+})

@@ -69,9 +69,11 @@ def check():
             errs.append(f"{w}: title is {len(t)} characters")
         if not 70 <= len(d) <= 160:
             errs.append(f"{w}: description is {len(d)} characters")
-        if t in titles:
+        noindex = re.search(r'<meta name="robots" content="[^"]*noindex', s)   # offline fallbacks are never search results
+        if t in titles and not noindex:
             errs.append(f"{w}: title repeats {titles[t]}")
-        titles[t] = w
+        if not noindex:
+            titles[t] = w
         for prop, want in (("og:title", t), ("og:description", d), ("og:url", url)):
             m = re.search(rf'<meta property="{prop}" content="(.*?)">', s)
             if not m or html.unescape(m.group(1)) != want:

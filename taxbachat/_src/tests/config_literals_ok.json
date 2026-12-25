@@ -488,5 +488,12 @@
   "figure": "SPECIAL.ltcg112a as a percent (LTCG rate 112A) / SPECIAL.ltcg112 as a percent (LTCG rate 112)",
   "count": 1,
   "reason": "'12.5 LPA' in help text, a salary example, not the LTCG rate"
+ },
+ {
+  "file": "tools/i18n/hi/calc/salary_slip_decoder.py",
+  "literal": "12.5",
+  "figure": "SPECIAL.ltcg112a as a percent (LTCG rate 112A) / SPECIAL.ltcg112 as a percent (LTCG rate 112)",
+  "count": 1,
+  "reason": "'12.5 LPA' in the Hindi copy of the help text, a salary example, not the LTCG rate"
  }
 ]

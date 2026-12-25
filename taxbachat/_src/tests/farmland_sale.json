@@ -1,0 +1,221 @@
+{
+ "page": "farmland-sale-checker/",
+ "fn": "farmland-sale-checker",
+ "tol": 0,
+ "cases": [
+  {
+   "name": "Outside, town of 45,000 at 5 km: band 2 km (10,000 to 1 lakh), 5 > 2, not a capital asset",
+   "in": {
+    "inside": "no",
+    "pop_1": 45000,
+    "dist_1": 5
+   },
+   "expect": {
+    "n.cap": 0,
+    "n.towns": 1,
+    "verdict": "~Not a capital asset"
+   }
+  },
+  {
+   "name": "Outside, town of 45,000 at exactly 2 km: 'not being more than' 2 km, so within, capital asset",
+   "in": {
+    "inside": "no",
+    "pop_1": 45000,
+    "dist_1": 2
+   },
+   "expect": {
+    "n.cap": 1,
+    "n.band": 2,
+    "verdict": "~A capital asset"
+   }
+  },
+  {
+   "name": "Outside, town of 45,000 at 2.01 km: just beyond 2 km, not a capital asset",
+   "in": {
+    "inside": "no",
+    "pop_1": 45000,
+    "dist_1": 2.01
+   },
+   "expect": {
+    "n.cap": 0
+   }
+  },
+  {
+   "name": "Outside, town of exactly 1,00,000 at 3 km: band 1 ('upto 100000') is 2 km, 3 > 2, not a capital asset",
+   "in": {
+    "inside": "no",
+    "pop_1": 100000,
+    "dist_1": 3
+   },
+   "expect": {
+    "n.cap": 0
+   }
+  },
+  {
+   "name": "Outside, town of 1,00,001 at 3 km: band 2 (more than 1 lakh) is 6 km, 3 <= 6, capital asset",
+   "in": {
+    "inside": "no",
+    "pop_1": 100001,
+    "dist_1": 3
+   },
+   "expect": {
+    "n.cap": 1,
+    "n.band": 6
+   }
+  },
+  {
+   "name": "Outside, town of 10,00,000 at 7 km: band 2 ('upto 1000000') is 6 km, 7 > 6, not a capital asset",
+   "in": {
+    "inside": "no",
+    "pop_1": 1000000,
+    "dist_1": 7
+   },
+   "expect": {
+    "n.cap": 0
+   }
+  },
+  {
+   "name": "Outside, city of 12 lakh at 7 km: more than 10 lakh, band 8 km, 7 <= 8, capital asset",
+   "in": {
+    "inside": "no",
+    "pop_1": 1200000,
+    "dist_1": 7
+   },
+   "expect": {
+    "n.cap": 1,
+    "n.band": 8
+   }
+  },
+  {
+   "name": "Outside, city of 12 lakh at exactly 8 km: within 8 km, capital asset",
+   "in": {
+    "inside": "no",
+    "pop_1": 1200000,
+    "dist_1": 8
+   },
+   "expect": {
+    "n.cap": 1
+   }
+  },
+  {
+   "name": "Outside, city of 12 lakh at 8.5 km: beyond 8 km, not a capital asset",
+   "in": {
+    "inside": "no",
+    "pop_1": 1200000,
+    "dist_1": 8.5
+   },
+   "expect": {
+    "n.cap": 0
+   }
+  },
+  {
+   "name": "Outside, town of exactly 10,000 at 0.5 km: bands start at 'More than 10000', so no band, not a capital asset",
+   "in": {
+    "inside": "no",
+    "pop_1": 10000,
+    "dist_1": 0.5
+   },
+   "expect": {
+    "n.cap": 0,
+    "n.band": 0
+   }
+  },
+  {
+   "name": "Outside, town of 10,001 at 1 km: band 2 km, capital asset",
+   "in": {
+    "inside": "no",
+    "pop_1": 10001,
+    "dist_1": 1
+   },
+   "expect": {
+    "n.cap": 1,
+    "n.band": 2
+   }
+  },
+  {
+   "name": "Inside a municipality of exactly 10,000: 'not less than ten thousand', capital asset",
+   "in": {
+    "inside": "yes",
+    "pop_1": 10000
+   },
+   "expect": {
+    "n.cap": 1,
+    "n.inside": 1
+   }
+  },
+  {
+   "name": "Inside a municipality of 9,999: fewer than 10,000, not a capital asset on that test alone",
+   "in": {
+    "inside": "yes",
+    "pop_1": 9999
+   },
+   "expect": {
+    "n.cap": 0,
+    "n.inside": 0
+   }
+  },
+  {
+   "name": "Inside a town of 8,000, and 5 km from a city of 3 lakh: band 6 km, 5 <= 6, capital asset",
+   "in": {
+    "inside": "yes",
+    "pop_1": 8000,
+    "pop_2": 300000,
+    "dist_2": 5
+   },
+   "expect": {
+    "n.cap": 1,
+    "n.towns": 2,
+    "n.band": 6,
+    "n.inside": 0
+   }
+  },
+  {
+   "name": "Worked example on the page: town of 45,000 at 5 km (beyond 2) and city of 12 lakh at 7 km (within 8): capital asset",
+   "in": {
+    "inside": "no",
+    "pop_1": 45000,
+    "dist_1": 5,
+    "pop_2": 1200000,
+    "dist_2": 7
+   },
+   "expect": {
+    "n.cap": 1,
+    "n.towns": 2,
+    "n.band": 8
+   }
+  },
+  {
+   "name": "Two towns both too far: 50,000 at 3 km (band 2) and 5 lakh at 6.5 km (band 6): not a capital asset",
+   "in": {
+    "inside": "no",
+    "pop_1": 50000,
+    "dist_1": 3,
+    "pop_2": 500000,
+    "dist_2": 6.5
+   },
+   "expect": {
+    "n.cap": 0,
+    "n.towns": 2
+   }
+  },
+  {
+   "name": "Outside with the population but no distance: asks for the distance",
+   "in": {
+    "inside": "no",
+    "pop_1": 45000
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Nothing entered: empty",
+   "in": {
+    "inside": "no"
+   },
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

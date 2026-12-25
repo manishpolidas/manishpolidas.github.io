@@ -255,6 +255,39 @@ INSTALMENTS = [["15 June", "15%", "12%", "3 months"], ["15 September", "45%", "3
                ["15 December", "75%", "75%", "3 months"], ["15 March", "100%", "100%", "1 month"]]
 
 
+# Round 63: a gain, dividend or winnings late in the year. A collapsed panel with its own inputs (lg_*), worked out
+# by static/t/itax-advance.js with the interest calculator's rule for later gains (TB.itax.i234c, `later`). Section
+# 425(4) of the Income-tax Act, 2025, Gazette p. 448 (not changed by the Finance Act, 2026, which amends only 425(5)(f)).
+LATE_KINDS = [("eq_st", "Short-term gain on listed shares or equity funds"),
+              ("eq_lt", "Long-term gain on listed shares or equity funds"),
+              ("lt", "Long-term gain on property, gold or other assets"),
+              ("st", "Other short-term gain, taxed at your slab rate"),
+              ("div", "Dividend"),
+              ("win", "Lottery, game-show, puzzle, race or betting winnings")]
+
+
+def _late_gain(ui):
+    fld = ui.fld
+    tops = [(str(p), f"{p}%") for p in range(30, -1, -5)]
+    # In English on every language version for now (lang="en-IN": read as English, not counted as untranslated).
+    return '<div lang="en-IN">' + ui.opt(
+        "A gain or dividend after 15 December",
+        '<p class="small">Sold shares or property, won a prize or got a dividend late in the year? See the advance '
+        "tax to pay on it, and by when, so no interest for deferring advance tax is charged on it.</p>"
+        + ui.sel("lg_kind", "What it is", LATE_KINDS)
+        + fld("lg_amt", "The amount", "The gain, not the sale price; or the dividend or winnings")
+        + ui.date("lg_date", "Date you received it", "Blank: today")
+        + fld("lg_tds", "TDS on it", "Tax already deducted from it, such as on winnings. Blank: none")
+        + ui.sel("lg_rate", "Your top slab rate", tops, "Only for a dividend or other short-term gain, when you typed in "
+                 "your tax. From your income, the tax on it is worked out exactly.", pick="30")
+        + '<div id="lgout" class="lgout" aria-live="polite" hidden></div>'
+        + '<p class="small">Section 425(4) of the Income-tax Act, 2025 (234C of the 1961 Act): no interest for a '
+          "shortfall from capital gains, winnings under section 2(49)(n), dividends or new business income if the tax on "
+          "it is paid “in any of the remaining instalments of advance tax, if any, or by the 31st day of March of the tax "
+          "year” (Gazette of India, p. 448).</p>",
+        "Optional: what to pay by 15 March") + "</div>"
+
+
 def _advance(ui):
     fld, seg = ui.fld, ui.seg
     form = (
@@ -288,6 +321,7 @@ def _advance(ui):
                 + fld("p3", "16 September to 15 December 2026") + fld("p4", "16 December 2026 to 15 March 2027")
                 + fld("p5", "16 to 31 March 2027"),
                 "Put each payment in the window you made it in. Leave the rest blank.")
+        + _late_gain(ui)
     )
     sched = ui.table(["Pay by", "Share of the year’s advance tax, in all", "No interest if you’ve paid at least",
                       "Interest on a shortfall"], INSTALMENTS)
@@ -310,7 +344,9 @@ def _advance(ui):
         example={"tax": "250000", "tds": "100000", "p1": "22500"},
         assume="Assumes your estimate of the year’s tax is right; if your income changes, work it out again and adjust "
                "the next instalment.",
-        css=".itax-cal{margin:16px 0 0}.itax-cal small{display:block;margin-top:6px;font-size:13px;color:var(--muted)}",
+        css=".itax-cal{margin:16px 0 0}.itax-cal small{display:block;margin-top:6px;font-size:13px;color:var(--muted)}"
+            ".lgout{margin:12px 0;padding:12px 14px;border:1px solid var(--line);border-radius:10px}.lgout p{margin:6px 0}"
+            ".lgout dl{margin:8px 0}",
         next=[("advance-tax-payment-log", "Log your advance tax payments"), ("interest-234-calculator", "Interest for paying late"), ("income-tax-calculator", "Income tax calculator")],
         related=["advance-tax", "advance-tax-by-15-march", "no-advance-tax-for-seniors",
                  "one-advance-tax-payment-for-presumptive-tax", "pay-self-assessment-tax-before-filing",

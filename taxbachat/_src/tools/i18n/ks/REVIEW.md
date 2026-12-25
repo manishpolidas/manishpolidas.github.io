@@ -68,3 +68,7 @@ portal, presumptive, annual value). Many everyday loanwords are written in Perso
       income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = کمشنر (اپیل); Appellate Tribunal =
       اپیلیٹ ٹریبونل; rectification = دُرستی (rectification) ہُک حُکم; waiver application (section 440) = مٲفی ہٕنٛز درخواست (دفعہ 440). Check that the legal names
       read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.
+
+- [ ] `calc/return_routes_2026_27.py` (return-routes-2026-27: 2026-27 due date, belated, revised and updated return windows, the
+      section 428 fees and section 423 interest). Terms chosen: belated = دیرِ سان; revised = نظر ثانی; updated return = اَپڈیٹڈ رِٹَرن (ITR-U); condonation = دیرِ ہٕنٛز مٲفی; late fee = لیٹ فیس. Check that the route names and the fee
+      sentences read naturally.

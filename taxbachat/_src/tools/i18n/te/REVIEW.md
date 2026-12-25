@@ -90,3 +90,7 @@ English terms in brackets after the Telugu word (e.g. "రిబేట్ (rebat
       income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = కమిషనర్ (అప్పీల్స్); Appellate Tribunal =
       అప్పిలేట్ ట్రైబ్యునల్; rectification = సవరణ (rectification) ఉత్తర్వు; waiver application (section 440) = మినహాయింపు దరఖాస్తు (సెక్షన్ 440). Check that the legal names
       read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.
+
+- [ ] `calc/return_routes_2026_27.py` (return-routes-2026-27: 2026-27 due date, belated, revised and updated return windows, the
+      section 428 fees and section 423 interest). Terms chosen: belated = ఆలస్య; revised = సవరించిన; updated return = అప్‌డేటెడ్ రిటర్న్ (ITR-U); condonation = ఆలస్య మాఫీ; late fee = ఆలస్య రుసుము. Check that the route names and the fee
+      sentences read naturally.

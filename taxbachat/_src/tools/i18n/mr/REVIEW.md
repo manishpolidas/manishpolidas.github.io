@@ -87,3 +87,7 @@ SIP, SWP, NAV, and the English legal quotes on the TDS page.
       income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = आयुक्त (अपील); Appellate Tribunal =
       अपील न्यायाधिकरण; rectification = दुरुस्तीचा (rectification) आदेश; waiver application (section 440) = माफीचा अर्ज (कलम 440). Check that the legal names
       read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.
+
+- [ ] `calc/return_routes_2026_27.py` (return-routes-2026-27: 2026-27 due date, belated, revised and updated return windows, the
+      section 428 fees and section 423 interest). Terms chosen: belated = विलंबित; revised = सुधारित; updated return = अद्ययावत रिटर्न (ITR-U); condonation = विलंब माफी; late fee = लेट फी. Check that the route names and the fee
+      sentences read naturally.

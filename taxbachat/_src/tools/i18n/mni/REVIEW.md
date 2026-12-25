@@ -106,3 +106,7 @@ calculator, browser, device, profile, link, print, download. Kept in Latin: code
       income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = ꯀꯃꯤꯁꯟꯅꯔ (ꯑꯄꯤꯜ); Appellate Tribunal =
       ꯑꯄꯤꯂꯦꯠ ꯇ꯭ꯔꯥꯏꯕ꯭ꯌꯨꯅꯥꯜ; rectification = ꯁꯦꯃꯗꯣꯛꯄꯒꯤ (rectification) ꯑꯣꯔꯗꯔ; waiver application (section 440) = ꯊꯥꯗꯣꯛꯅꯕ ꯑꯔꯖꯤ (ꯁꯦꯛꯁꯟ 440). Check that the legal names
       read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.
+
+- [ ] `calc/return_routes_2026_27.py` (return-routes-2026-27: 2026-27 due date, belated, revised and updated return windows, the
+      section 428 fees and section 423 interest). Terms chosen: belated = ꯊꯦꯡꯅ; revised = ꯍꯣꯡꯗꯣꯛꯄ; updated return = ꯑꯞꯗꯦꯠ ꯔꯤꯇꯔꯟ (ITR-U); condonation = ꯊꯦꯡꯅꯕꯒꯤ ꯊꯧꯖꯥꯜ; late fee = ꯂꯦꯠ ꯐꯤ. Check that the route names and the fee
+      sentences read naturally.

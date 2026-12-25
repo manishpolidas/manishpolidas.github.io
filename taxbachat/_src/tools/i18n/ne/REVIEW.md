@@ -83,3 +83,7 @@ Set STATUS to `"reviewed"` (with the date and reviewer below) only once every bo
       income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = आयुक्त (पुनरावेदन); Appellate Tribunal =
       पुनरावेदन न्यायाधिकरण; rectification = सच्याउने (rectification) आदेश; waiver application (section 440) = छुटको निवेदन (धारा 440). Check that the legal names
       read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.
+
+- [ ] `calc/return_routes_2026_27.py` (return-routes-2026-27: 2026-27 due date, belated, revised and updated return windows, the
+      section 428 fees and section 423 interest). Terms chosen: belated = विलम्बित; revised = संशोधित; updated return = अद्यावधिक रिटर्न (ITR-U); condonation = ढिलाइ माफी; late fee = ढिला शुल्क. Check that the route names and the fee
+      sentences read naturally.

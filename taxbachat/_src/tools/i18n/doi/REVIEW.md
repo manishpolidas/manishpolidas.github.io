@@ -102,3 +102,7 @@ Spelling follows common Dogri practice: no nukta (ज, फ, ख, क, ग for �
       income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = आयुक्त (अपील); Appellate Tribunal =
       अपीली ट्रिब्यूनल; rectification = सुधार (rectification) दा हुकम; waiver application (section 440) = माफी दी अर्जी (धारा 440). Check that the legal names
       read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.
+
+- [ ] `calc/return_routes_2026_27.py` (return-routes-2026-27: 2026-27 due date, belated, revised and updated return windows, the
+      section 428 fees and section 423 interest). Terms chosen: belated = विलंबित; revised = संशोधित; updated return = अद्यतन रिटर्न (ITR-U); condonation = देरी दी माफी; late fee = लेट फीस. Check that the route names and the fee
+      sentences read naturally.

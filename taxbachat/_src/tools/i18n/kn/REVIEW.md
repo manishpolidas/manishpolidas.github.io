@@ -102,3 +102,7 @@ and ITR numbers, section numbers, "e-filing", TRACES, WhatsApp, Excel.
       income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = ಆಯುಕ್ತರು (ಮೇಲ್ಮನವಿ); Appellate Tribunal =
       ಮೇಲ್ಮನವಿ ನ್ಯಾಯಮಂಡಳಿ; rectification = ತಿದ್ದುಪಡಿ (rectification) ಆದೇಶ; waiver application (section 440) = ಮನ್ನಾ ಅರ್ಜಿ (ಸೆಕ್ಷನ್ 440). Check that the legal names
       read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.
+
+- [ ] `calc/return_routes_2026_27.py` (return-routes-2026-27: 2026-27 due date, belated, revised and updated return windows, the
+      section 428 fees and section 423 interest). Terms chosen: belated = ತಡವಾದ; revised = ಪರಿಷ್ಕೃತ; updated return = ನವೀಕರಿಸಿದ ರಿಟರ್ನ್ (ITR-U); condonation = ವಿಳಂಬ ಮನ್ನಾ; late fee = ತಡ ಶುಲ್ಕ. Check that the route names and the fee
+      sentences read naturally.

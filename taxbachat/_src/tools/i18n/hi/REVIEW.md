@@ -42,3 +42,8 @@ Hindi-speaking reviewer. Set it to `"reviewed"` (with the date and reviewer belo
       income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = आयुक्त (अपील); Appellate Tribunal =
       अपीलीय न्यायाधिकरण; rectification = सुधार (rectification) का आदेश; waiver application (section 440) = छूट का आवेदन (धारा 440). Check that the legal names
       read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.
+
+- [ ] `calc/return_routes_2026_27.py` (return-routes-2026-27: 2026-27 due date, belated, revised and updated return windows, the
+      section 428 fees and section 423 interest). Terms chosen: belated = विलंबित; revised = संशोधित; updated return = अद्यतन रिटर्न (ITR-U); condonation = देरी माफ़ी; late fee = लेट फ़ीस. Check that the route names and the fee
+      sentences read naturally.
+- [ ] `calc/late_filing_fee_calculator.py`, `calc/return_routes_2025_26.py`: the "What next" label "Your 2026-27 routes and fees" (round-64 block at the end of each).

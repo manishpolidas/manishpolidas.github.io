@@ -84,3 +84,7 @@ Form 16, section numbers, TaxBachat, WhatsApp.
       income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = ਕਮਿਸ਼ਨਰ (ਅਪੀਲ); Appellate Tribunal =
       ਅਪੀਲੀ ਟ੍ਰਿਬਿਊਨਲ; rectification = ਸੋਧ (rectification) ਦਾ ਹੁਕਮ; waiver application (section 440) = ਮੁਆਫ਼ੀ ਦੀ ਅਰਜ਼ੀ (ਧਾਰਾ 440). Check that the legal names
       read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.
+
+- [ ] `calc/return_routes_2026_27.py` (return-routes-2026-27: 2026-27 due date, belated, revised and updated return windows, the
+      section 428 fees and section 423 interest). Terms chosen: belated = ਦੇਰ ਵਾਲੀ; revised = ਸੋਧੀ; updated return = ਅੱਪਡੇਟ ਰਿਟਰਨ (ITR-U); condonation = ਦੇਰੀ ਦੀ ਮੁਆਫ਼ੀ; late fee = ਲੇਟ ਫ਼ੀਸ. Check that the route names and the fee
+      sentences read naturally.

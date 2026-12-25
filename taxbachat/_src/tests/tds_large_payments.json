@@ -1,0 +1,224 @@
+{
+ "page": "tds-on-large-payments-by-individuals/",
+ "fn": "tds-on-large-payments-by-individuals",
+ "tol": 1,
+ "cases": [
+  {
+   "name": "Worked example: 20L (May), 25L (Aug), 15L (Nov) = 60L; Nov crosses 50L, TDS 2% of 60L = 1,20,000, net Nov 13,80,000, due 30 Dec 2026, certificate 14 Jan 2027",
+   "in": {
+    "payer": "ind",
+    "res": "res",
+    "kind": "work",
+    "pan": "y",
+    "dt_1": "2026-05-10",
+    "amt_1": 2000000,
+    "dt_2": "2026-08-20",
+    "amt_2": 2500000,
+    "dt_3": "2026-11-15",
+    "amt_3": 1500000
+   },
+   "expect": {
+    "n.total": 6000000,
+    "n.tds": 120000,
+    "n.applies": 1,
+    "n.cross": 3,
+    "n.cross_tds": 120000,
+    "n.catchup": 4500000,
+    "n.net": 5880000,
+    "n.due_d": 30,
+    "n.due_m": 12,
+    "n.due_y": 2026,
+    "n.cert_d": 14,
+    "n.cert_m": 1,
+    "verdict": "~₹1,20,000"
+   }
+  },
+  {
+   "name": "Exactly 50,00,000 in the year is not above the limit: no TDS",
+   "in": {
+    "payer": "ind",
+    "res": "res",
+    "kind": "work",
+    "pan": "y",
+    "dt_1": "2026-05-10",
+    "amt_1": 3000000,
+    "dt_2": "2026-09-01",
+    "amt_2": 2000000
+   },
+   "expect": {
+    "n.tds": 0,
+    "n.applies": 0,
+    "n.total": 5000000,
+    "verdict": "~No TDS"
+   }
+  },
+  {
+   "name": "50,00,001 in one payment: TDS on the whole, 2% = 1,00,000.02 -> 1,00,000; March deduction due 30 April 2027",
+   "in": {
+    "payer": "ind",
+    "res": "res",
+    "kind": "work",
+    "pan": "y",
+    "dt_1": "2027-03-05",
+    "amt_1": 5000001
+   },
+   "expect": {
+    "n.tds": 100000,
+    "n.applies": 1,
+    "n.due_d": 30,
+    "n.due_m": 4,
+    "n.due_y": 2027
+   }
+  },
+  {
+   "name": "Later payments after crossing: 55L (June) then 10L (July): 1,10,000 + 20,000 = 1,30,000",
+   "in": {
+    "payer": "ind",
+    "res": "res",
+    "kind": "work",
+    "pan": "y",
+    "dt_1": "2026-06-10",
+    "amt_1": 5500000,
+    "dt_2": "2026-07-10",
+    "amt_2": 1000000
+   },
+   "expect": {
+    "n.tds": 130000,
+    "n.cross": 1,
+    "n.net": 6370000
+   }
+  },
+  {
+   "name": "Dates out of order are sorted: 1,00,000 on 1 Feb 2027 entered first, 49,90,000 on 1 Jan 2027; Feb payment crosses, TDS 2% of 50,90,000 = 1,01,800 > 1,00,000: shortfall 1,800, Feb deduction due 30 March 2027",
+   "in": {
+    "payer": "ind",
+    "res": "res",
+    "kind": "work",
+    "pan": "y",
+    "dt_1": "2027-02-01",
+    "amt_1": 100000,
+    "dt_2": "2027-01-01",
+    "amt_2": 4990000
+   },
+   "expect": {
+    "n.tds": 101800,
+    "n.cross": 2,
+    "n.shortfall": 1800,
+    "n.net": 4990000,
+    "n.due_d": 30,
+    "n.due_m": 3,
+    "n.due_y": 2027
+   }
+  },
+  {
+   "name": "No PAN: 20% of 60L = 12,00,000 (397(2)(b), no rent-style cap); with PAN 1,20,000",
+   "in": {
+    "payer": "ind",
+    "res": "res",
+    "kind": "work",
+    "pan": "n",
+    "dt_1": "2026-05-10",
+    "amt_1": 2000000,
+    "dt_2": "2026-08-20",
+    "amt_2": 2500000,
+    "dt_3": "2026-11-15",
+    "amt_3": 1500000
+   },
+   "expect": {
+    "n.tds": 1200000,
+    "n.tds2": 120000,
+    "n.rate": 0.2,
+    "n.shortfall": 0
+   }
+  },
+  {
+   "name": "Payment outside the tax year (2027-04-02) is left out: 45L inside, no TDS, 1 skipped",
+   "in": {
+    "payer": "ind",
+    "res": "res",
+    "kind": "work",
+    "pan": "y",
+    "dt_1": "2026-05-10",
+    "amt_1": 4500000,
+    "dt_2": "2027-04-02",
+    "amt_2": 1000000
+   },
+   "expect": {
+    "n.tds": 0,
+    "n.applies": 0
+   }
+  },
+  {
+   "name": "Business payer above the limits: redirected, no figures",
+   "in": {
+    "payer": "bigb",
+    "res": "res",
+    "kind": "work",
+    "pan": "y",
+    "dt_1": "2026-05-10",
+    "amt_1": 6000000
+   },
+   "expect": {
+    "n.tds": 0,
+    "verdict": "~family payments only"
+   }
+  },
+  {
+   "name": "Above the limits, personal payment, contract work: 2% row shown with a hedge",
+   "in": {
+    "payer": "bigp",
+    "res": "res",
+    "kind": "work",
+    "pan": "y",
+    "dt_1": "2026-05-10",
+    "amt_1": 6000000
+   },
+   "expect": {
+    "n.tds": 120000,
+    "notes": "~not confirmed here"
+   }
+  },
+  {
+   "name": "Above the limits, personal, commission: item 1(ii) applies instead",
+   "in": {
+    "payer": "bigp",
+    "res": "res",
+    "kind": "comm",
+    "pan": "y",
+    "dt_1": "2026-05-10",
+    "amt_1": 6000000
+   },
+   "expect": {
+    "n.tds": 0,
+    "verdict": "~Commission follows the business row"
+   }
+  },
+  {
+   "name": "Non-resident payee: redirected",
+   "in": {
+    "payer": "ind",
+    "res": "nri",
+    "kind": "work",
+    "pan": "y",
+    "dt_1": "2026-05-10",
+    "amt_1": 6000000
+   },
+   "expect": {
+    "n.tds": 0,
+    "verdict": "~non-resident"
+   }
+  },
+  {
+   "name": "Row comes from the TDS rate finder (194m): 2%, 50,00,000, no PAN 20%",
+   "eval": "(function(){var P=TB.tdsp,R=TB.T.data(),ok=function(c,m){return c?true:m};return ok(R.rate===0.02&&R.thr===5000000&&R.np===0.2,JSON.stringify(R));})()"
+  },
+  {
+   "name": "Pure function: 30L + 30L same day keeps entry order; second crosses, catch-up 30L, TDS 1,20,000",
+   "eval": "(function(){var P=TB.tdsp,R=TB.T.data(),ok=function(c,m){return c?true:m};var h=P.large([{dt:'2026-07-01',amt:3000000},{dt:'2026-07-01',amt:3000000}],2026,false,R);return ok(h.crossed===1&&h.items[1].catchup===3000000&&h.tds===120000&&h.items[0].tds===0,JSON.stringify(h));})()"
+  },
+  {
+   "name": "Pure function: bad date and zero amount are skipped",
+   "eval": "(function(){var P=TB.tdsp,R=TB.T.data(),ok=function(c,m){return c?true:m};var h=P.large([{dt:'2026-02-30',amt:100},{dt:'2026-06-01',amt:0},{dt:'2026-06-01',amt:6000000}],2026,false,R);return ok(h.skipped===2&&h.tds===120000,JSON.stringify(h));})()"
+  }
+ ]
+}

@@ -7,6 +7,8 @@ for a Dogri-speaking reviewer). (tools/_hi_ui.py and tools/calc_hi.py are Hindi-
 
 The table is merged by tools/i18n/engine.py: E = ui.E then each page's E in SLUGS order; W = words.W then each page's
 W in SLUGS order; P = each page's P in P_ORDER, then runtime.P (a page's patterns before the shared catch-alls)."""
+import re
+
 import config as C
 from tools import i18n
 from tools.i18n import engine
@@ -43,6 +45,27 @@ P_ORDER = ["swp-tax-calculator", "tds-late-interest-fee-calculator", "business-s
 SLUGS.append("property-purchase-tds-calculator")
 P_ORDER.insert(0, "property-purchase-tds-calculator")
 CALC = {s: load(s) for s in SLUGS}
+
+
+def _tagless(e, p):
+    """Copy result and the WhatsApp message send verdicts with their tags stripped (T.strip): each E entry and P
+    pattern with <em>/<b> in it gets a tag-less twin in the same part (so it lands in the same browser chunk).
+    (The same as tools/i18n/kok/.)"""
+    strip = lambda t: re.sub(r"</?(?:em|b|strong)>", "", t)
+    for k, v in list(e.items()):
+        k2 = strip(k)
+        if k2 != k and k2 not in e:
+            e[k2] = strip(v)
+    for rx, tpl in list(p):
+        rx2 = strip(rx)
+        if rx2 != rx and re.search(r"[A-Za-z]{3,}", re.sub(r"\[[^\]]*\]|\\[A-Za-z]|\(\?[:=!<]", "", rx2)) \
+                and not any(r == rx2 for r, _ in p):
+            p.append((rx2, strip(tpl)))
+
+
+_tagless(ui.E, runtime.P)
+for _s in SLUGS:
+    _tagless(CALC[_s].E, CALC[_s].P)
 assert set(P_ORDER) <= set(SLUGS) and not [s for s in SLUGS if s not in P_ORDER and CALC[s].P]
 PAGES = {s: CALC[s].PAGE for s in SLUGS}
 SHORT, EMPTY = ui.SHORT, ui.EMPTY

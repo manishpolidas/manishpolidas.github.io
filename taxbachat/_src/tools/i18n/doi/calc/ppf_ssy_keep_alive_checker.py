@@ -69,7 +69,7 @@ E = {
 
 P = [
     # Copy result: a row whose label has its own ": " (e.g. "Sukanya: minimum for 2026-27: ₹250")
-    (r"^((?:PPF|Sukanya): [^:]+): " + A + r"$", "$1: $2"),
+    (r"^((?:PPF|Sukanya): [^:]+): (.+)$", "$1: $2"),
     # ppf-ssy-keep-alive-checker: the form hints
     (r"^Past years \(April to March\) in which less than " + A + r" went in\. 0 if none\. Don’t count this year$",
      "पिछले साल (अप्रैल थमां मार्च) जिंदे च $1 शा घट्ट जमा होआ। कोई नेईं तां 0। इस साल गी नेईं गिनो"),

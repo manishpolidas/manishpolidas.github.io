@@ -13,6 +13,9 @@ once every box is ticked.
 - [ ] `words.py` (W): "new"/"old", months, states and other fragments put inside sentences.
 - [ ] `calc/<slug>.py`, one per page: PAGE (title, desc, h1, lede, small, secs) and the page's own E, W, P.
 - [ ] `__init__.py`: CHROME (the words around every page) and `add_season()` (the filing-season strip).
+- [ ] The end of `ui.py`: the words the shared scripts write (print footer, "See result", "Skip to calculator") and
+      the offline page `offline/doi/` (its title and description included).
+- [ ] The Copy result and WhatsApp share sentences at the end of `runtime.py` ("My income tax for ...").
 - [ ] Each built page at `doi/<slug>/`, read in a browser with the example inputs and a few of your own; a sentence
       left in English is a missing entry (tests/lang_doi.js lists the ones it finds).
 

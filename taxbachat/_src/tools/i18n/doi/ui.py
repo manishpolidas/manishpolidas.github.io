@@ -704,3 +704,50 @@ E.update({
     "Your return so far: CAGR and XIRR": "हून तगर तुंदा रिटर्न: CAGR ते XIRR",
 })
 # ==== end round 62 ====
+
+# ==== A4: words the shared scripts write in every language (site.RUNTIME_KEYS) ====
+E.update({
+    "Yes": "हां", "No": "नेईं",
+    "(file now)": "(हून रिटर्न भरो)",
+    "Skip to calculator": "कैलकुलेटर पर जाओ",
+    "Result": "नतीजा",
+    "See result": "नतीजा दिक्खो",
+    "Your inputs": "तुंदी दित्ती दी जानकारी",
+    "Printed on {day}": "प्रिंट करने दी तरीक: {day}",
+    "Information, not advice. Not an official computation or form.": "एह् जानकारी ऐ, सलाह् नेईं। एह् कोई सरकारी हिसाब जां फॉर्म नेईं ऐ।",
+    "Made with TaxBachat on {day}.": "TaxBachat कन्नै {day} गी बनाया गेआ।",
+    "Made with TaxBachat on {day}; figures for tax year {year}.": "TaxBachat कन्नै {day} गी बनाया गेआ; आंकड़े टैक्स साल {year} दे न।",
+})
+
+# ==== Dogri: the offline fallback page, offline/doi/ (the English tools/offline.py page with this table applied) ====
+E.update({
+    "Working offline": "बिना नेटवर्क दे बरतना",
+    "You are offline, or this page has not been opened here before": "तुस ऑफलाइन ओ, जां एह् सफा इत्थें पैह्लें कदें नेईं खोलेआ गेआ",
+    "TaxBachat keeps the pages you have already opened on this device, so they still open when the network is gone. This one has not been opened here yet, so there is no copy to show. Connect and open it once, and it will be there next time.":
+        "TaxBachat तुंदे खोले दे सफे इस डिवाइस पर रखदा ऐ, तां जे नेटवर्क नेईं होऐ तां बी ओह् खुल्ली जान। एह् सफा इत्थें अजें तगर नेईं खोलेआ गेआ, इस करी दस्सने आस्तै कोई कापी नेईं ऐ। नेटवर्क कन्नै जुड़ियै इक बारी खोलो, ते अगली बारी एह् इत्थें होग।",
+    "Go to the home page": "होम सफे पर जाओ",
+    "How offline use works": "ऑफलाइन बरतना कियां कम्म करदा ऐ",
+    "The first time you open a page, your browser keeps a copy of it, and of the scripts and styles it needs, on this device only.":
+        "जदूं तुस कोई सफा पैह्ली बारी खोलदे ओ, तुंदा ब्राउजर उसदी, ते उसगी लोड़चदी स्क्रिप्टें ते स्टाइलें दी, इक कापी सिर्फ इस डिवाइस पर रखदा ऐ।",
+    "With a network, you always get the latest page. Without one, you get the saved copy, and the page says “Available offline”.":
+        "नेटवर्क होऐ तां तुसें गी हमेशां नमां सफा मिलदा ऐ। नेटवर्क नेईं होऐ तां सांभी दी कापी मिलदी ऐ, ते सफे पर “ऑफलाइन बी मिलदा ऐ” लिखेआ औंदा ऐ।",
+    "The calculators work the same offline: they run in your browser, and what you type is never sent anywhere.":
+        "कैलकुलेटर ऑफलाइन बी उआं गै कम्म करदे न: ओह् तुंदे ब्राउजर च चलदे न, ते तुस जेह्ड़ा लिखदे ओ ओह् कदें बी कुतै नेईं भेजेआ जंदा।",
+    "The PDF reader and the photo reader (OCR) are large. They are saved only after you have used them once.":
+        "PDF रीडर ते फोटो रीडर (OCR) बड्डे न। ओह् तां गै सांभे जंदे न जदूं तुस उनेंगी इक बारी बरती लैंदे ओ।",
+    "Figures and dates on a saved page are as they were when you last opened it. Check the home page when you are back online.":
+        "सांभे दे सफे दे आंकड़े ते तरीकां उआं गै न जियां तुसें उसगी आखरी बारी खोलेआ हा। नेटवर्क परतोऐ तां होम सफा दिक्खी लैओ।",
+    "Install it like an app": "इसगी ऐप आंह्गर इंस्टॉल करो",
+    "On a phone or computer where your browser allows it, an “Install app” button appears at the bottom of the page. It adds a TaxBachat icon to your home screen or desktop. It is the same site, opened in its own window, and it is not an official app of any government body.":
+        "जिस फोन जां कंप्यूटर पर तुंदा ब्राउजर इजाजत दिंदा ऐ, उत्थें सफे दे थल्लै “ऐप इंस्टॉल करो” बटन औंदा ऐ। एह् तुंदी होम स्क्रीन जां डेस्कटॉप पर TaxBachat दा आइकन जोड़दा ऐ। एह् उऐ साइट ऐ, अपनी बक्खरी विंडो च खुलदी ऐ, ते एह् कुसै सरकारी महकमे दी सरकारी ऐप नेईं ऐ।",
+    "Remove the saved copy": "सांभी दी कापी हटाओ",
+    "Clear this site’s data in your browser.": "अपने ब्राउजर च इस साइट दा डेटा साफ करो।",
+    "explains what is kept and how to clear it. Information, not advice.": "दसदा ऐ जे केह् रक्खेआ जंदा ऐ ते उसगी कियां साफ करना ऐ। एह् जानकारी ऐ, सलाह् नेईं।",
+    "Works offline and installable | TaxBachat": "बिना नेटवर्क दे बी चलदा ऐ, ऐप आंह्गर इंस्टॉल होंदा ऐ | TaxBachat",
+    "Works offline and installable": "बिना नेटवर्क दे बी चलदा ऐ, ऐप आंह्गर इंस्टॉल होंदा ऐ",
+    "TaxBachat keeps the pages you open on your own device, so they open without a network. How it works, and how to install it or clear it.":
+        "TaxBachat तुंदे खोले दे सफे तुंदे अपने डिवाइस पर रखदा ऐ, तां जे ओह् बिना नेटवर्क दे बी खुल्ली जान। एह् कियां कम्म करदा ऐ, ते इसगी कियां इंस्टॉल जां साफ करना ऐ।",
+    "Available offline: this page is saved on this device.": "ऑफलाइन बी मिलदा ऐ: एह् सफा इस डिवाइस पर सांभेआ दा ऐ।",
+    "About offline use": "ऑफलाइन बरतने बारै",
+})
+# ==== end offline ====

@@ -324,3 +324,18 @@ P += [
     (r"^Tax on your crypto income: " + A + r"$", "तुंदी क्रिप्टो आमदनी पर टैक्स: $1"),
     (r"^Your income from this house: " + A + r"$", "इस मकान थमां तुंदी आमदनी: $1"),
 ]
+P[:0] = [
+    (r"^Worked on tax year (\d{4}-\d{2})\. (https?://\S+)$", "टैक्स साल $1 दे हिसाब कन्नै। $2"),
+    (r"^My income tax for (\d{4}-\d{2}): " + A + r"\.$", "$1 आस्तै मेरा इन्कम टैक्स: $2।"),
+    (r"^My income tax for (\d{4}-\d{2}) in the (new regime|old regime): " + A + r"\.$", "$1 आस्तै मेरा इन्कम टैक्स ($2): $3।"),
+    (r"^My income tax for (\d{4}-\d{2}): " + A + r" in the (new regime|old regime), " + A + r" less than the other\.$",
+     "$1 आस्तै मेरा इन्कम टैक्स: $2 ($3), दूई व्यवस्था शा $4 घट्ट।"),
+    (r"^I can still save " + A + r" in tax before 31 March with the old regime\. Check yours:$",
+     "परानी व्यवस्था कन्नै मैं 31 मार्च शा पैह्लें अजें बी $1 टैक्स बचाई सकनां। तुस बी अपना दिक्खो:"),
+    (r"^(.+): my advance tax for (\d{4}-\d{2})\.$", "$1: $2 आस्तै मेरा अग्रिम टैक्स।"),
+    (r"^(Your co-owner’s share: (?:interest|principal)): (.+)$", "$1: $2"),
+    (r"^(.+?): (None: the 2025 Act dropped the term)$", "$1: $2"),
+]
+# Last of all: a "label: value" line of Copy result (TB.msg translates only the label of a line it has no entry for);
+# each side is looked up on its own, so a value with its own entry comes out translated too.
+P.append((r"^([^:<>\n]{2,80}): (.+)$", "$1: $2"))

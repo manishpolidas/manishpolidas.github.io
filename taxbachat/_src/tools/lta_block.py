@@ -81,7 +81,8 @@ def tools(ui):
                "claimed as LTA. It does not check fares or your employer’s own LTA rules.",
         related=["leave-travel-allowance"],
         next=[("salary-allowances-tax-free-calculator", "How much of your LTA is tax-free"),
-              ("old-vs-new", "Old regime or new?")],
+              ("old-vs-new", "Old regime or new?"),
+              ("ctc-offer-optimiser", "New offer? Ask HR for LTA and other tax-smart parts", "en")],  # round-66 ctc-offer-optimiser
         sections=[
             ("The rule", ui.steps([
                 ("Two journeys in four calendar years", "Rule 278(2) of the Income-tax Rules, 2026: the exemption is "

@@ -361,7 +361,8 @@ def _parents(ui):
     )
     return dict(
         slug="parents-tax-planner",
-        next=[("health-insurance-80d-calculator", "Health insurance deduction"), ("senior-citizen-tax-calculator", "Senior citizen tax")],
+        next=[("health-insurance-80d-calculator", "Health insurance deduction"), ("senior-citizen-tax-calculator", "Senior citizen tax"),
+              ("parents-tax-concierge", "Each parent’s tax, Form 121 and reminders: parents’ tax concierge", "en")],  # round-66 parents-tax-concierge
         group="family",
         order=60,
         name="Parents tax planner",

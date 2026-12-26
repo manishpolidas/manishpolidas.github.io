@@ -102,6 +102,7 @@ def tools(ui):
         assume="Interest is worked out on the refund of TDS, TCS and advance tax only. A refund that comes from "
                "self-assessment tax is rare and is left out. The department decides the actual refund and date.",
         related=["claim-a-tds-refund", "belated-return-2025-26", "advance-tax", "lower-tds-certificate"],
+        next=[("lower-tds-certificate-calculator", "TDS more than your tax? Lower TDS certificate calculator", "en")],  # round-65 lower-tds-certificate-calculator
         sections=[
             ("How the refund is worked out", steps([
                 ("Find your tax", "The tax on your total income for the year, with 4% cess. Type it in, or let the "

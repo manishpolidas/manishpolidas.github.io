@@ -1564,6 +1564,13 @@ GUIDE_CALC.update({
     "harvest-long-term-gains": ("tax-free-gain-room", "how much gain you can book tax-free"),
 })
 # ---- END round-64 tax-free-gain-room
+# ---- BEGIN round-65 lower-tds-certificate-calculator (section 395(1), rule 213: whether a Form 128 certificate is worth it)
+GUIDE_CALC_SKIP.pop("lower-tds-certificate", None)
+GUIDE_RELATED.pop("lower-tds-certificate", None)
+GUIDE_CALC.update({
+    "lower-tds-certificate": ("lower-tds-certificate-calculator", "whether a lower TDS certificate is worth it"),
+})
+# ---- END round-65 lower-tds-certificate-calculator
 
 
 def guide_calc(b):

@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 261,
+ "count": 271,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -886,6 +886,41 @@
    "empty": "Enter your numbers to see the result."
   },
   {
+   "slug": "couple-tax-split-optimiser",
+   "name": "Couple tax split optimiser",
+   "group": "family",
+   "blurb": "Two incomes: the split of a joint home loan, rent to parents, the health premium and investments that cuts the household’s tax.",
+   "url": "https://manishpolidas.github.io/taxbachat/couple-tax-split-optimiser/",
+   "keywords": [
+    "couple tax split",
+    "husband wife tax saving",
+    "joint home loan split",
+    "joint home loan tax benefit",
+    "home loan co-owner share",
+    "spouse 80c",
+    "rent to parents hra couple",
+    "clubbing spouse",
+    "household tax",
+    "who should claim home loan",
+    "dual income tax planning"
+   ],
+   "example": {
+    "a_sal": "3000000",
+    "a_basic": "1500000",
+    "a_hra": "750000",
+    "b_sal": "3000000",
+    "b_basic": "1500000",
+    "rent": "900000",
+    "rent_a": "0",
+    "city": "metro",
+    "hp": "25000",
+    "hp_a": "0",
+    "inv": "150000",
+    "inv_a": "0"
+   },
+   "empty": "Enter both spouses’ incomes."
+  },
+  {
    "slug": "freelancer-rate-calculator",
    "name": "Freelancer rate calculator",
    "group": "business",
@@ -1262,6 +1297,44 @@
     "city": "metro"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "parents-tax-concierge",
+   "name": "Parents’ tax concierge",
+   "group": "family",
+   "blurb": "For a son or daughter handling a parent’s taxes: each parent’s tax, Form 121, senior deductions, the no-return rule at 75 and a yearly checklist.",
+   "url": "https://manishpolidas.github.io/taxbachat/parents-tax-concierge/",
+   "keywords": [
+    "parents tax",
+    "managing parents taxes",
+    "parents income tax",
+    "form 15h parents",
+    "form 121 parents",
+    "senior citizen parents tax",
+    "80d parents",
+    "80ttb",
+    "no return at 75",
+    "form 125",
+    "parents tax checklist",
+    "parents tax reminder",
+    "super senior citizen tax"
+   ],
+   "example": {
+    "p1_nm": "Mum",
+    "p1_age": "72",
+    "p1_pen": "300000",
+    "p1_fd": "250000",
+    "p1_hi": "30000",
+    "p2_nm": "Dad",
+    "p2_age": "78",
+    "p2_pen": "600000",
+    "p2_fd": "120000",
+    "p2_same": true,
+    "p2_cmed": "40000",
+    "creg": "old",
+    "cinc": "1800000"
+   },
+   "empty": "Enter a parent’s age and income."
   },
   {
    "slug": "professional-tax-planning",
@@ -5155,6 +5228,38 @@
    "empty": "Enter your salary and the arrears for each earlier year."
   },
   {
+   "slug": "freelancer-tax-set-aside",
+   "name": "Freelancer tax set-aside ledger",
+   "group": "business",
+   "blurb": "Log each fee as it comes in and see what to put aside for income tax and GST, the advance tax dates, and how close you are to the 50% scheme and GST limits.",
+   "url": "https://manishpolidas.github.io/taxbachat/freelancer-tax-set-aside/",
+   "keywords": [
+    "freelancer tax set aside",
+    "how much tax to save freelancer",
+    "freelancer ledger",
+    "44ada",
+    "section 58",
+    "advance tax freelancer",
+    "gst registration limit freelancer",
+    "freelance income tracker",
+    "set aside for tax",
+    "consultant tax savings"
+   ],
+   "example": {
+    "prof": "yes",
+    "route": "pres",
+    "year": "1800000",
+    "dt_1": "2026-04-20",
+    "amt_1": "150000",
+    "cl_1": "in",
+    "tds_1": "15000",
+    "dt_2": "2026-05-18",
+    "amt_2": "200000",
+    "cl_2": "ab"
+   },
+   "empty": "Add a fee you received to see what to set aside."
+  },
+  {
    "slug": "pan-quoting-checker",
    "name": "PAN quoting checker: PAN, Form 97 or a PAN application",
    "group": "money",
@@ -5262,6 +5367,37 @@
    "empty": "Enter your numbers to see the triggers."
   },
   {
+   "slug": "before-you-pay-checker",
+   "name": "Before-you-pay checker",
+   "group": "money",
+   "blurb": "About to book a foreign trip, send money abroad, buy a car, gold or a home? See the TCS, whether PAN is needed, the cash limits and who reports it.",
+   "url": "https://manishpolidas.github.io/taxbachat/before-you-pay-checker/",
+   "keywords": [
+    "before you pay",
+    "tcs",
+    "lrs",
+    "foreign trip tcs",
+    "tour package tcs",
+    "car tcs",
+    "gold pan",
+    "jewellery cash limit",
+    "property cash",
+    "foreign stocks tcs",
+    "education abroad tcs",
+    "sft",
+    "high value transaction",
+    "pay in cash",
+    "big purchase tax"
+   ],
+   "example": {
+    "buy": "tour",
+    "amt": "500000",
+    "mode": "bank",
+    "pan": "y"
+   },
+   "empty": "Pick the purchase and enter the amount."
+  },
+  {
    "slug": "business-expense-calculator",
    "name": "Business expense calculator",
    "group": "business",
@@ -5298,6 +5434,67 @@
     "half_1": "on"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "creator-tax-kit",
+   "name": "Creator tax kit",
+   "group": "business",
+   "blurb": "For YouTubers and influencers: ad revenue from abroad, brand deals, free products, affiliate income and gear, ending in your tax, the presumptive option, GST and what to file.",
+   "url": "https://manishpolidas.github.io/taxbachat/creator-tax-kit/",
+   "keywords": [
+    "youtuber tax",
+    "influencer tax",
+    "creator tax india",
+    "adsense income tax",
+    "brand barter tax",
+    "194r influencer",
+    "free products tax",
+    "affiliate income tax",
+    "instagram income tax",
+    "content creator itr",
+    "youtube gst export",
+    "firc adsense"
+   ],
+   "example": {
+    "res": "res",
+    "ads": "600000",
+    "brand": "400000",
+    "tds": "40000",
+    "barter": "60000",
+    "aff": "50000",
+    "eq": "150000",
+    "eqk": "comp40",
+    "run": "120000"
+   },
+   "empty": "Enter what your channel earned to see your position."
+  },
+  {
+   "slug": "credit-card-reward-calculator",
+   "name": "Credit card reward calculator",
+   "group": "money",
+   "blurb": "What a purchase really earns back on your own card: rewards less surcharge, forex markup and fees, and how close you are to the fee waiver.",
+   "url": "https://manishpolidas.github.io/taxbachat/credit-card-reward-calculator/",
+   "keywords": [
+    "credit card rewards",
+    "reward points value",
+    "credit card cashback",
+    "is it worth paying by credit card",
+    "credit card surcharge",
+    "rent payment by credit card",
+    "pay income tax by credit card",
+    "forex markup",
+    "annual fee waiver",
+    "credit card interest cost"
+   ],
+   "example": {
+    "amt": 40000,
+    "cat": "std",
+    "mode": "pts",
+    "pts": 2,
+    "per": 100,
+    "pval": 0.25
+   },
+   "empty": "Enter the purchase amount and your card’s reward terms."
   },
   {
    "slug": "family-loan-note-generator",
@@ -5817,6 +6014,35 @@
     "filed": "2026-11-25"
    },
    "empty": "Enter the TDS and its dates to see the interest and the fee."
+  },
+  {
+   "slug": "tax-message-scam-checker",
+   "name": "Tax message scam checker",
+   "group": "filing",
+   "blurb": "Paste a “tax refund” or “notice” SMS, email or WhatsApp message to look for the signs of a scam. Checked in your browser; nothing is sent.",
+   "url": "https://manishpolidas.github.io/taxbachat/tax-message-scam-checker/",
+   "keywords": [
+    "scam",
+    "fraud",
+    "phishing",
+    "fake sms",
+    "fake email",
+    "refund sms",
+    "income tax refund message",
+    "fake notice",
+    "is this message real",
+    "apk",
+    "otp",
+    "upi fraud",
+    "cyber crime",
+    "1930"
+   ],
+   "example": {
+    "msg": "Dear customer, your income tax refund of Rs 15490 has been approved. Update your bank account within 24 hours at http://incometax-refund.in/verify or it will be cancelled.",
+    "chan": "sms",
+    "from": "+91 9876543210"
+   },
+   "empty": "Paste the message to check it."
   },
   {
    "slug": "unexplained-cash-tax-calculator",
@@ -6952,6 +7178,66 @@
    "empty": "Add the company’s losses, or pick a firm and enter its loss."
   },
   {
+   "slug": "payslip-xray",
+   "name": "Payslip X-ray",
+   "group": "salary",
+   "blurb": "Project one payslip to the full year: your tax, the TDS still to come, a March shock warning, payroll slips to check and an email to HR.",
+   "url": "https://manishpolidas.github.io/taxbachat/payslip-xray/",
+   "keywords": [
+    "payslip tds check",
+    "march tds shock",
+    "tds deducted wrong",
+    "salary tds projection",
+    "hra not considered in tds",
+    "regime mismatch tds",
+    "form 124",
+    "form 12bb",
+    "email to hr tds",
+    "section 392",
+    "section 192",
+    "tds on salary calculator"
+   ],
+   "example": {
+    "m": "6",
+    "basic": "80000",
+    "hra": "32000",
+    "special": "48000",
+    "pf": "9600",
+    "pt": "200",
+    "tds": "12000"
+   },
+   "empty": "Enter your basic pay and this month’s TDS to see the year ahead."
+  },
+  {
+   "slug": "ctc-offer-optimiser",
+   "name": "CTC offer optimiser",
+   "group": "salary",
+   "blurb": "Before you sign: which parts of pay to ask for (employer NPS, meal card, phone, LTA, HRA), the tax each saves in both regimes, and an email to HR.",
+   "url": "https://manishpolidas.github.io/taxbachat/ctc-offer-optimiser/",
+   "keywords": [
+    "ctc structure",
+    "salary structure for new offer",
+    "tax efficient ctc",
+    "employer nps 14%",
+    "meal card tax free",
+    "phone reimbursement tax",
+    "lta",
+    "ctc negotiation",
+    "email to hr salary structure",
+    "offer letter tax saving",
+    "section 124",
+    "80ccd(2)"
+   ],
+   "example": {
+    "ctc": "2000000",
+    "basic": "800000",
+    "hra": "400000",
+    "epf": "96000",
+    "bills": "1000"
+   },
+   "empty": "Enter the CTC from your offer letter."
+  },
+  {
    "slug": "return-routes-2026-27",
    "name": "2026-27 return: your routes and fees",
    "group": "filing",
@@ -7927,6 +8213,32 @@
     "ta": "4000"
    },
    "empty": "Enter the date of death and the income up to that date."
+  },
+  {
+   "slug": "family-emergency-tax-file",
+   "name": "Family emergency tax file",
+   "group": "family",
+   "blurb": "Where each family member’s PAN, e-filing login, accounts, nominees and CA are, printed as one page your family can use.",
+   "url": "https://manishpolidas.github.io/taxbachat/family-emergency-tax-file/",
+   "keywords": [
+    "where everything is",
+    "family emergency file",
+    "in case of death documents",
+    "nominee list",
+    "legal heir checklist",
+    "estate planning checklist",
+    "family financial records",
+    "what to do if spouse dies tax"
+   ],
+   "example": {
+    "m1_name": "Asha (me)",
+    "m1_pan": "Blue folder, bedroom cupboard",
+    "m1_login": "Ravi (son) knows where it is kept",
+    "m1_bank": "SBI, MG Road branch (ends 4321)",
+    "m1_nom": "Ravi on the bank account",
+    "m1_ca": "Mehta and Co"
+   },
+   "empty": "Enter at least the first family member’s name."
   },
   {
    "slug": "rsu-tax-calculator",

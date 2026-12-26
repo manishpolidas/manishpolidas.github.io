@@ -120,7 +120,8 @@ def tools(ui):
         next=[("senior-75-no-return-check", "75 or older? The no-return check in detail", "en"),
               ("senior-citizen-tax-calculator", "One senior’s tax, with rent and SCSS"),
               ("form-15g-15h-checker", "Form 121 (old 15H) checker"),
-              ("family-return-tracker", "Track every family member’s return")],
+              ("family-return-tracker", "Track every family member’s return"),
+              ("family-money-talk-sheet", "Talk it through: the family money questions", "en")],  # round-67 family-money-talk-sheet
         assume="Information, not advice. Each parent is taken as resident in India and as having no business income. Age "
                "on 31 March 2027 is used for the year; a person is a senior citizen if 60 or more at any time in the year. "
                "Pension from a former employer is taxed as salary with the standard deduction; a family pension is not "

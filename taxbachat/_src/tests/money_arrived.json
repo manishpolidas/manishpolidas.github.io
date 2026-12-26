@@ -1,0 +1,28 @@
+{
+ "page": "money-arrived-note/",
+ "fn": "money-arrived-note",
+ "tol": 0,
+ "cases": [
+  {"name": "3 lakh from a parent by bank: exempt (s. 92(3)(a)), no cash issue",
+   "in": {"amt": 300000, "kind": "gift", "rel": "parent", "mode": "bank"},
+   "expect": {"n.taxable": 0, "n.exempt": 1, "n.cashbad": 0, "verdict": "~Not taxed"}},
+  {"name": "60,000 from a friend by bank: over 50,000 so the whole 60,000 is income",
+   "in": {"amt": 60000, "kind": "gift", "rel": "friend", "mode": "bank", "prior": 0, "inc": 0},
+   "expect": {"n.taxable": 60000, "n.exempt": 0, "n.extra": 0}},
+  {"name": "30,000 from a friend after 15,000 earlier: total 45,000, not over 50,000",
+   "in": {"amt": 30000, "kind": "gift", "rel": "friend", "mode": "bank", "prior": 15000},
+   "expect": {"n.taxable": 0}},
+  {"name": "2 lakh cash at own wedding from one person: exempt gift but section 186 broken",
+   "in": {"amt": 200000, "kind": "wedding", "rel": "cousin", "mode": "cash"},
+   "expect": {"n.taxable": 0, "n.exempt": 1, "n.cashbad": 1}},
+  {"name": "1,99,999 cash from a parent: under the 2 lakh line",
+   "in": {"amt": 199999, "kind": "gift", "rel": "parent", "mode": "cash"},
+   "expect": {"n.cashbad": 0}},
+  {"name": "Loan of 25,000 in cash from a brother: not income, section 185 broken",
+   "in": {"amt": 25000, "kind": "loan", "rel": "sibling", "mode": "cash"},
+   "expect": {"n.taxable": 0, "n.cashbad": 1, "verdict": "~not taxed"}},
+  {"name": "Insurance claim by bank: sent to the claim tools",
+   "in": {"amt": 500000, "kind": "claim", "mode": "bank"},
+   "expect": {"n.review": 1, "n.taxable": 0}}
+ ]
+}

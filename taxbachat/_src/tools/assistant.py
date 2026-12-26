@@ -1950,6 +1950,24 @@ Q("business-asset-sale", "biz", "How is the sale of machinery, a car or a comput
   kw="depreciation block wdv written down value sale machinery car computer short-term capital gain 50 74 41 43(6)",
   s=["itd"], ck="2026-12-25")
 # ---- END round-64 business-asset-sale-calculator
+# ---- BEGIN round-64 tax-time-limits-checker (sections 270(4), 270(9), 282 and 287(8) of the 2025 Act; Finance Act, 2026 sections 72 and 73)
+Q("notice-time-limits", "filing", "Is my income tax notice within the time limit?",
+  "Under the Income-tax Act, 2025 (tax year 2026-27 onward), an intimation after processing can be sent until nine months "
+  "from the end of the financial year in which you filed the return (section 270(4), old 143(1)), and a scrutiny notice served "
+  "until three months from the end of that year (section 270(9), old 143(2)). A notice to show cause before reopening a year "
+  "(section 281, old 148A) can come up to four years from the end of the tax year, and the notice about escaped income "
+  "(section 280, old 148) up to four years and three months; both stretch to six years (and six years three months) where the "
+  "escaped income is ₹50 lakh or more (section 282). Neither can come within one year of the end of the tax year (section "
+  "282(3)). Rectification is open for four years from the end of the financial year of the order (section 287(8)). For tax "
+  "year 2026-27, a return filed on 31 July 2027 can be processed until 31 December 2028. A notice that gives effect to an "
+  "appeal or court order can come later (section 283). For earlier years, check with a chartered accountant.",
+  tl=["tax-time-limits-checker", "notice-explainer", "appeal-deadline-and-fee-calculator"],
+  alt=["notice time barred", "reassessment time limit", "148 notice time limit", "143(2) notice time limit",
+       "143(1) intimation time limit", "scrutiny notice last date", "time limit for reopening assessment",
+       "50 lakh reassessment time limit", "rectification time limit 154", "notice kitne saal tak aa sakta hai"],
+  kw="time limit notice time barred limitation reassessment reopening 148 148a 143(2) 143(1) 154 280 281 282 270 287 escaped income",
+  s=["itd"], ck="2026-12-25")
+# ---- END round-64 tax-time-limits-checker
 
 
 def _curly(x):

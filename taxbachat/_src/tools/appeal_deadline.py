@@ -120,7 +120,8 @@ def tools(ui):
         empty="Enter the date you received the order.",
         out_title="Your appeal",
         next=[("notice-explainer", "Notice explainer"), ("revised-return-checker", "Revised return checker"),
-              ("intimation-143-1-checker", "Intimation checker")],
+              ("intimation-143-1-checker", "Intimation checker"),
+              ("tax-time-limits-checker", "Is the notice in time?")],  # round-64 tax-time-limits-checker
         assume="Counts the thirty days from the day after the order reached you, as is usual, and does not move a last "
                "day that falls on a holiday. A guide to the time limits, not a ruling on your case.",
         css=CSS,

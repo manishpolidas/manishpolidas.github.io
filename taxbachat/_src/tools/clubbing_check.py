@@ -85,7 +85,8 @@ def tools(ui):
         who=["highearner", "inv", "salaried"],
         related=["avoid-clubbing-with-your-spouse", "huf-as-a-separate-taxpayer", "gifts-from-relatives", "minor-child-income-1500"],
         next=[("child-income-clubbing-calculator", "Money in a minor child’s name"), ("gift-tax-calculator", "Is the gift itself taxed?"),
-              ("huf-tax-calculator", "The HUF’s own tax")],
+              ("huf-tax-calculator", "The HUF’s own tax"),
+              ("huf-partition-checker", "HUF partition: is it recognised, and who is liable?", "en")],  # round-65 huf-partition-checker
         empty="Enter what the money or property earned to see whose return it goes in.",
         assume="It takes one gift at a time, treats each line of income as earned all year on that gift alone, and works out your extra tax "
                "as a resident under 60 with no other capital gains. A business loss is shown but not taxed.",

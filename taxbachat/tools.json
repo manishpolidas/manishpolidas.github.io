@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 227,
+ "count": 228,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -3782,6 +3782,38 @@
     "cy": "2026-27"
    },
    "empty": "Add a loss with its tax year and amount to see what can be set off."
+  },
+  {
+   "slug": "corporate-action-cost-calculator",
+   "name": "Bonus, rights and demerger cost calculator",
+   "group": "invest",
+   "blurb": "Got bonus shares, rights shares or shares from a demerger? See the cost and the holding date of each lot.",
+   "url": "https://manishpolidas.github.io/taxbachat/corporate-action-cost-calculator/",
+   "keywords": [
+    "bonus shares cost",
+    "bonus share holding period",
+    "rights issue cost",
+    "rights entitlement",
+    "demerger cost",
+    "demerger cost of acquisition",
+    "cost split demerger",
+    "corporate action",
+    "55(2)(aa)",
+    "49(2c)",
+    "section 90(6)",
+    "net book value net worth"
+   ],
+   "example": {
+    "ca": "bonus",
+    "lst": "yes",
+    "qty": "100",
+    "cost": "50000",
+    "bd": "2024-03-15",
+    "ra": "1",
+    "rb": "1",
+    "ad": "2026-06-15"
+   },
+   "empty": "Enter your shares and the company’s terms to see each lot."
   },
   {
    "slug": "bulk-tax-calculator",

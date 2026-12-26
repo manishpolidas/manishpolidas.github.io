@@ -2536,6 +2536,20 @@ Q("company-loss-shareholding", "biz", "Our private company's shares are being so
   kw="loss carry forward company shareholding change 51% voting power section 79 119 startup partner retired deceased firm llp constitution succession",
   s=["itd"], ck="2026-12-26")
 # ---- END round-65 company-loss-shareholding-checker
+# ---- BEGIN round-65 tenancy-surrender-compensation-calculator (tenancy rights: section 90(3), old 55(2)(a); transfer 2(109), old 2(47))
+Q("tenancy-surrender-tax", "invest", "My landlord is paying me to give up my rented flat or shop (pagdi). Is the money taxed?",
+  "Yes, as a capital gain. Giving up a tenancy is a transfer: section 2(109) of the Income-tax Act, 2025 (old 2(47)) counts "
+  "the relinquishment of an asset and the extinguishment of any rights in it. The cost you can deduct is fixed by section "
+  "90(3) (old 55(2)(a)): the purchase price if you bought the tenancy, the previous tenant's price if you inherited it or got "
+  "it as a gift and they bought it, and nil in any other case. Held more than 24 months, the gain is long-term, with no "
+  "indexation; otherwise it is taxed at your slab rates.",
+  br=["long-term-holding-periods", "section-54f-house-from-any-asset"],
+  tl=["tenancy-surrender-compensation-calculator", "capital-gains-exemption-calculator"],
+  alt=["pagdi tax", "tenancy rights capital gain", "compensation for vacating rented flat taxable", "surrender of tenancy tax",
+       "pagdi flat sale tax", "tenant compensation redevelopment tax", "cost of tenancy rights nil", "section 55(2)(a) tenancy"],
+  kw="tenancy tenant pagdi pagri surrender vacate relinquishment landlord developer redevelopment compensation 90(3) 55(2)(a) capital gain",
+  s=["itd"], ck="2026-12-26")
+# ---- END round-65 tenancy-surrender-compensation-calculator
 
 
 def _curly(x):

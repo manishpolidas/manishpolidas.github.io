@@ -2275,6 +2275,70 @@ Q("lower-tds-worth-it", "biz", "My TDS will be more than my tax this year. Is a 
   kw="lower nil tds certificate form 128 form 13 395 197 rule 213 excess tds refund rent fees commission interest rate",
   s=["itd"], ck="2026-12-26")
 # ---- END round-65 lower-tds-certificate-calculator
+# ---- BEGIN round-65 retirement-lumpsum-relief-calculator (section 157(1)-(2) of the 2025 Act, old 89; rule 73(1) Table Sl. No. 2 to 5 and 73(3)-(4), old Rule 21A)
+Q("relief-on-gratuity-commuted-pension", "salary", "Can I get section 89 relief on taxable gratuity, retrenchment compensation or commuted pension?",
+  "Yes, under section 157(1) of the Income-tax Act, 2025 (old 89), by the average-rate method of rule 73 of the Income-tax "
+  "Rules, 2026: relief = the taxable lump sum x (R1 - RAvg), where R1 is this year's average rate of tax with the lump sum "
+  "and RAvg the average of the earlier years' rates, each year's income increased by a share of the lump sum. Gratuity for "
+  "five to under fifteen years of service uses two earlier years and half each; fifteen years or more, three years and a "
+  "third each. Compensation on termination needs at least three years of continuous service and at least three years of "
+  "the term unexpired; commuted pension has no such condition (three years, a third each). There is no relief where the "
+  "voluntary retirement deduction (section 19(1) Table Sl. No. 12, old 10(10C)) was claimed (section 157(2)). Furnish Form "
+  "39 on or before the due date of your return (rule 73(3)).",
+  br=["relief-for-salary-arrears", "gratuity", "retrenchment-compensation", "commuted-pension"],
+  tl=["retirement-lumpsum-relief-calculator", "gratuity-calculator", "salary-arrears-relief-calculator"],
+  alt=["section 89 relief on gratuity", "89 relief commuted pension", "relief on retrenchment compensation",
+       "rule 21a relief", "form 10e gratuity", "form 39 gratuity", "section 157 gratuity relief",
+       "average rate of tax gratuity relief", "gratuity relief calculation"],
+  kw="gratuity commuted pension commutation compensation termination retrenchment lump sum relief 157 89 rule 73 21a form 39 10e average rate",
+  s=["itd"], ck="2026-12-26")
+# ---- END round-65 retirement-lumpsum-relief-calculator
+# ---- BEGIN round-65 personal-asset-sale-checker (personal effects: section 2(22)(ii) and Explanation (B), old 2(14); 2(101), old 2(42A))
+Q("personal-effects-sale", "invest", "Do I pay tax on selling my old car, furniture, phone, jewellery or a painting?",
+  "Only if the item is a capital asset. Under section 2(22) of the Income-tax Act, 2025 (old 2(14)) a capital asset does not "
+  "include personal effects: movable things, including clothes and furniture, held for personal use by you or a family member "
+  "who depends on you. So selling your own car, furniture or phone is not taxed, and a loss on it can't be set off. Jewellery "
+  "(ornaments of gold, silver or platinum, and precious stones), archaeological collections, drawings, paintings, sculptures and "
+  "any work of art are never personal effects: the gain on them is taxed, long-term if held more than 24 months (section 2(101), "
+  "old 2(42A)). Inherited or gifted items keep the previous owner's cost and holding period.",
+  br=["long-term-holding-periods"], tl=["personal-asset-sale-checker", "gold-tax-calculator", "capital-gain-type-finder"],
+  alt=["tax on selling old car", "is car a capital asset", "sale of personal effects tax", "tax on selling jewellery",
+       "tax on selling painting", "sale of household goods tax", "selling used phone income tax", "old jewellery exchange tax",
+       "personal effects capital asset", "antique sale capital gain"],
+  kw="personal effects car furniture household jewellery ornaments painting sculpture art antique archaeological capital asset 2(22) 2(14) sale",
+  s=["itd"], ck="2026-12-26")
+# ---- END round-65 personal-asset-sale-checker
+# ---- BEGIN round-65 co-owned-property-sale-splitter (sections 24, 82, 85 and 393(1) Table item 3(i) Note 1 of the 2025 Act; old 26, 54, 54EC, 194-IA)
+Q("co-owned-property-sale", "invest", "We own a house jointly and are selling it. How is the capital gain and the TDS split between us?",
+  "Each co-owner is taxed on their own share: their share of the price less their share of the cost, in their own return, "
+  "at their own rates (section 24 of the Income-tax Act, 2025 says co-owners with definite shares are taxed separately for "
+  "rent; the gain is split the same way, as we read it). Each owner can claim their own section 82 (old 54) exemption for a "
+  "house they buy, and their own section 85 (old 54EC) bonds. The buyer deducts 1% TDS on each resident owner’s share if the "
+  "whole price or stamp duty value is ₹50 lakh or more: Note 1 to section 393(1) Table item 3 (old 194-IA) counts what all "
+  "buyers pay all sellers together, so a share under ₹50 lakh still has TDS. A non-resident owner’s share has TDS at the "
+  "capital gains rate.",
+  br=["co-own-a-rental", "section-54-new-house", "section-54ec-bonds"],
+  tl=["co-owned-property-sale-splitter", "property-purchase-tds-calculator", "capital-gains-exemption-calculator"],
+  alt=["joint property sale capital gains", "sell jointly owned house tax", "husband wife joint property sale tax",
+       "tds 194ia two sellers", "each co-owner share below 50 lakh tds", "co-owner capital gain split",
+       "joint owner section 54 each", "joint property bechne par tax"],
+  kw="joint co-owner co-owned jointly owned property sale share capital gain split tds 194ia 393 50 lakh each owner 54 82 54ec",
+  s=["itd"], ck="2026-12-26")
+# ---- END round-65 co-owned-property-sale-splitter
+# ---- BEGIN round-65 startup-tax-holiday-planner (section 140, old 80-IAC, as the Finance Act, 2026 section 46 changed it)
+Q("startup-holiday-years", "biz", "Which three years should my startup claim the 80-IAC (section 140) deduction for?",
+  "A company or LLP incorporated on or after 1 April 2016 and before 1 April 2030, holding the Inter-Ministerial Board "
+  "certificate, deducts all the profit of its eligible business for any three consecutive tax years out of the ten "
+  "beginning with the year it was incorporated (section 140, old 80-IAC). From 2026-27 the turnover limit is ₹300 crore "
+  "(Finance Act, 2026, section 46). Pick the three years with the most profit: a loss year inside the block wastes one of "
+  "them. A company still pays minimum alternate tax on book profit, and an LLP alternate minimum tax, so the saving is "
+  "smaller than the full tax. The planner compares every block.",
+  br=["startup-tax-holiday"], tl=["startup-tax-holiday-planner", "amt-calculator"],
+  alt=["80iac which years", "80-iac three years out of ten", "startup tax holiday which year", "section 140 startup deduction",
+       "80-iac turnover limit 300 crore", "startup tax exemption 3 years", "80-iac mat", "startup holiday kab claim kare"],
+  kw="80-iac 80iac section 140 startup holiday three consecutive years ten imb certificate turnover 300 crore mat amt",
+  s=["itd"], ck="2026-12-26")
+# ---- END round-65 startup-tax-holiday-planner
 # ---- BEGIN round-65 company-mat-calculator (section 206(1), old 115JB, and 206(3), old 115JAA credit, as amended by the Finance Act, 2026)
 Q("company-mat", "biz", "Does my company pay minimum alternate tax (MAT), and can it use old MAT credit?",
   "A company on normal rates pays minimum alternate tax when tax on its total income is less than MAT on its book profit, "

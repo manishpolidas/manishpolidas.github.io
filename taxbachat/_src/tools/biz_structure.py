@@ -148,6 +148,7 @@ def tools(ui):
         next=[("partner-remuneration-calculator", "Partner salary and interest a firm can deduct"),
               ("presumptive-tax-calculator", "Presumptive tax calculator"),
               ("dividend-tax-calculator", "Dividend tax calculator"),
+              ("startup-tax-holiday-planner", "Startup company or LLP? Plan the tax holiday", "en"),  # round-65 startup-tax-holiday-planner
               ("company-mat-calculator", "Company on normal rates: minimum alternate tax on book profit", "en")],  # round-65 company-mat-calculator
         assume="Assumes every owner is a resident individual with equal shares and the same other income, the firm is "
                "taxed as a firm with a deed that authorises the pay and interest, the company is a domestic company "

@@ -1,0 +1,32 @@
+{
+ "page": "startup-tax-holiday-planner/",
+ "fn": "startup-tax-holiday-planner",
+ "cases": [
+  {"name": "Nothing entered: asks for profits", "in": {"ent": "co", "inc": "2024"}, "expect": {"empty": true, "emptySub": "~expected profit"}},
+  {"name": "Worked example: company incorporated 2024-25 (window to 2033-34, last start 2031-32). Loss 20 lakh in 2026-27, then 30 lakh, 1.2 cr, 2.5 cr, 4 cr, 5 cr. Best 2029-30 to 2031-32, deduction 11.5 cr. Normal tax 25% + 7% + 4%: 2.5 cr 69,55,000; 4 cr 1,11,28,000; 5 cr 1,39,10,000 = 3,19,93,000. MAT 14% + 7% + 4%: 38,94,800 + 62,31,680 + 77,89,600 = 1,79,16,080. Saved 1,40,76,920",
+   "in": {"ent": "co", "inc": "2024", "cert": "yes", "p2026": -2000000, "p2027": 3000000, "p2028": 12000000, "p2029": 25000000, "p2030": 40000000, "p2031": 50000000},
+   "expect": {"n.ok": 1, "n.start": 2029, "n.ded": 115000000, "n.without": 31993000, "n.withH": 17916080, "n.saved": 14076920, "n.min": 17916080, "n.credit": 0, "n.blocks": 6, "verdict": "~2029-30 to 2031-32"}},
+  {"name": "Only 2026-27 to 2028-29 entered: block 2026-27 gives 1.3 cr (loss set off in the block), block 2027-28 gives 1.5 cr: best 2027-28",
+   "in": {"ent": "co", "inc": "2024", "p2026": -2000000, "p2027": 3000000, "p2028": 12000000}, "expect": {"n.start": 2027, "n.ded": 15000000}},
+  {"name": "LLP incorporated 2022-23, 50 lakh a year 2026-27 to 2028-29: firm tax 15,60,000 a year; AMT 18.5% x 1.04 = 9,62,000; saved 5,98,000 x 3 = 17,94,000; AMT credit 28,86,000",
+   "in": {"ent": "llp", "inc": "2022", "p2026": 5000000, "p2027": 5000000, "p2028": 5000000},
+   "expect": {"n.ok": 1, "n.start": 2026, "n.ded": 15000000, "n.without": 4680000, "n.withH": 2886000, "n.saved": 1794000, "n.credit": 2886000, "n.blocks": 4, "sub": "~credit for later years"}},
+  {"name": "Same LLP, turnover over the limit from 2027-28: only 2026-27 deducted; saved 5,98,000, credit 9,62,000",
+   "in": {"ent": "llp", "inc": "2022", "p2026": 5000000, "p2027": 5000000, "p2028": 5000000, "over": "2027"},
+   "expect": {"n.start": 2026, "n.ded": 5000000, "n.saved": 598000, "n.credit": 962000}},
+  {"name": "LLP incorporated 2026-27, loss 10 lakh then 30 lakh: block 2026-27 deducts 20 lakh (saved 3,58,800, credit 2,65,200); block 2027-28 deducts 30 lakh (saved 3,58,800, credit 5,77,200): best 2027-28",
+   "in": {"ent": "llp", "inc": "2026", "p2026": -1000000, "p2027": 3000000},
+   "expect": {"n.start": 2027, "n.ded": 3000000, "n.saved": 358800, "n.credit": 577200, "n.blocks": 8}},
+  {"name": "Company already claiming 80-IAC from 2025-26 (incorporated 2020-21): block 2025-26 to 2027-28; 1 crore in 2026-27 and 2027-28: normal 26,00,000, MAT 14,56,000 each; saved 22,88,000",
+   "in": {"ent": "co", "inc": "2020", "prior": "2025", "p2026": 10000000, "p2027": 10000000, "p2028": 10000000},
+   "expect": {"n.start": 2025, "n.ded": 20000000, "n.saved": 2288000, "n.blocks": 1, "verdict": "~Your block"}},
+  {"name": "Incorporated 2017-18, nothing claimed: window ends 2026-27, no block from 2026-27 fits",
+   "in": {"ent": "co", "inc": "2017", "p2026": 10000000}, "expect": {"n.ok": 1, "n.blocks": 0, "n.saved": 0, "verdict": "~No three-year block"}},
+  {"name": "A partnership firm can't claim it", "in": {"ent": "other", "inc": "2024", "p2026": 1000000}, "expect": {"n.ok": 0, "verdict": "~can’t claim", "sub": "~company or an LLP"}},
+  {"name": "Incorporated before 2016-17: not eligible", "in": {"ent": "co", "inc": "pre", "p2026": 1000000}, "expect": {"n.ok": 0, "sub": "~1 April 2016"}},
+  {"name": "Incorporated 2030-31 or later: not eligible", "in": {"ent": "llp", "inc": "post", "p2030": 1000000}, "expect": {"n.ok": 0, "sub": "~before 1 April 2030"}},
+  {"name": "Company on the 22% rate of section 200: no deduction", "in": {"ent": "co", "inc": "2024", "s200": true, "p2026": 1000000}, "expect": {"n.ok": 0, "sub": "~section 200"}},
+  {"name": "Split-up business: not eligible", "in": {"ent": "co", "inc": "2024", "split": true, "p2026": 1000000}, "expect": {"n.ok": 0, "sub": "~140(3)"}},
+  {"name": "Certificate pending: plan shown with a warning", "in": {"ent": "co", "inc": "2024", "cert": "applied", "p2026": 10000000}, "expect": {"n.ok": 1, "hint": "~pending"}}
+ ]
+}

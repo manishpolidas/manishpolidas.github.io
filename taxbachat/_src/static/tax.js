@@ -325,6 +325,16 @@
     coopSlabs: [[1e4, 0.10], [2e4, 0.20], [Infinity, 0.30]]
   };
   // END round-64 amt-calculator
+  // BEGIN round-65 startup-tax-holiday-planner: the startup deduction, section 140 of the Income-tax Act, 2025 (old
+  // 80-IAC). Section 140(1)-(2) (Gazette p. 172): 100% of the profit "for any three consecutive tax years out of ten
+  // years beginning from the year in which the eligible start-up is incorporated"; section 140(16)(b) (pp. 174-175):
+  // a company or LLP "incorporated on or after the 1st April, 2016 but before the 1st April, 2030", total turnover not
+  // exceeding "one hundred crore rupees", changed to three hundred crore by the Finance Act, 2026, section 46 ("for
+  // the word 'one', the word 'three' shall be substituted"), in force from 1 April 2026 (its section 1(2)(a)).
+  // mat: section 206(1)(b)(ii) "at a rate of 15%", changed to "14%" by the Finance Act, 2026 (Bill clause 50,
+  // "Amendment of section 206"). Read by static/t/startup-holiday.js and tools/startup_holiday.py.
+  TB.tax.STARTUP = { turnover: 3e9, incFrom: 2016, incBefore: 2030, window: 10, years: 3, mat: 0.14 };
+  // END round-65 startup-tax-holiday-planner
   // BEGIN round-65 company-mat-calculator: minimum alternate tax on a company's book profit, tax year 2026-27.
   // Income-tax Act, 2025, section 206(1)(b) (Gazette p. 232): "at the rate of 9%" for an IFSC unit deriving its income
   // solely in convertible foreign exchange; "(ii) in case of any other company, at a rate of 15%", for which the

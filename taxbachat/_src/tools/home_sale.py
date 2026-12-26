@@ -130,7 +130,8 @@ def tools(ui):
               ("forfeited-property-advance-tax", "Deal fell through and you kept the advance?", "en"),
               ("capital-gains-exemption-calculator", "Plan a house or bonds to cut the tax"),
               ("property-deal-value-gap-checker", "Price below the circle rate? Check both sides"),
-              ("advance-tax-calculator", "Advance tax on the gain")],
+              ("advance-tax-calculator", "Advance tax on the gain"),
+              ("co-owned-property-sale-splitter", "Selling with a co-owner? Split it by owner", "en")],  # round-65 co-owned-property-sale-splitter
         sections=[
             ("How the cash is worked out", steps([
                 ("Cash in hand on the sale day", "The sale price, less the home loan the bank closes, less brokerage and other "

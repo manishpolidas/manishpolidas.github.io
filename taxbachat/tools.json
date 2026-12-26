@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 236,
+ "count": 240,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -4564,6 +4564,49 @@
    "empty": "Choose a payment and enter the amount."
   },
   {
+   "slug": "unpaid-dues-deduction-checker",
+   "name": "Unpaid dues deduction checker (section 37, old 43B)",
+   "group": "business",
+   "blurb": "Which unpaid taxes, PF, bonus, leave pay and bank interest count for 2026-27, which move to the year you pay, the tax effect, and the date to pay by.",
+   "url": "https://manishpolidas.github.io/taxbachat/unpaid-dues-deduction-checker/",
+   "keywords": [
+    "43b",
+    "section 37",
+    "unpaid expenses",
+    "actual payment",
+    "pf late payment",
+    "esi late payment",
+    "employee contribution pf",
+    "36(1)(va)",
+    "29(1)(e)",
+    "bonus paid after year end",
+    "leave encashment",
+    "bank interest unpaid",
+    "interest converted into loan",
+    "gst unpaid deduction",
+    "return due date"
+   ],
+   "example": {
+    "typ_1": "bonus",
+    "amt_1": "300000",
+    "inc_1": "2027-03-31",
+    "paid_1": "2027-06-15",
+    "typ_2": "eshare",
+    "amt_2": "40000",
+    "inc_2": "2027-03-31",
+    "paid_2": "",
+    "typ_3": "int",
+    "amt_3": "120000",
+    "inc_3": "2027-03-31",
+    "paid_3": "2027-09-20",
+    "due": "aug",
+    "ent": "ind",
+    "inc": "1500000",
+    "regime": "new"
+   },
+   "empty": "Add a cost: what it is, the amount and the date paid."
+  },
+  {
    "slug": "form-15g-15h-checker",
    "name": "Form 15G / 15H (Form 121) checker",
    "group": "money",
@@ -4687,6 +4730,35 @@
    "empty": "Enter the amount in the notice and the date it was served to see the interest."
   },
   {
+   "slug": "lower-tds-certificate-calculator",
+   "name": "Lower TDS certificate calculator",
+   "group": "money",
+   "blurb": "Is a lower or nil TDS certificate (Form 128) worth it? Your TDS against your tax, the cash held until a refund, and the rate that matches your tax.",
+   "url": "https://manishpolidas.github.io/taxbachat/lower-tds-certificate-calculator/",
+   "keywords": [
+    "lower tds certificate",
+    "nil tds certificate",
+    "form 128",
+    "form 13",
+    "section 197",
+    "section 395",
+    "lower deduction certificate",
+    "tds more than tax",
+    "excess tds refund",
+    "freelancer tds",
+    "rent tds",
+    "commission tds",
+    "interest tds"
+   ],
+   "example": {
+    "kind_1": "prof",
+    "amt_1": "1800000",
+    "exp_1": "600000",
+    "from": "4"
+   },
+   "empty": "Enter a receipt to see the TDS against your tax."
+  },
+  {
    "slug": "pan-aadhaar-link-guide",
    "name": "PAN-Aadhaar link guide",
    "group": "money",
@@ -4734,6 +4806,39 @@
     "rg_1": "new"
    },
    "empty": "Enter your salary and the arrears for each earlier year."
+  },
+  {
+   "slug": "pan-quoting-checker",
+   "name": "PAN quoting checker: PAN, Form 97 or a PAN application",
+   "group": "money",
+   "blurb": "Does a deposit, property deal, car, bill or account need your PAN? Rule 159’s limits, Form 97 if you have none, and who checks it.",
+   "url": "https://manishpolidas.github.io/taxbachat/pan-quoting-checker/",
+   "keywords": [
+    "pan",
+    "quote pan",
+    "pan required",
+    "pan mandatory",
+    "form 60",
+    "form 97",
+    "114b",
+    "rule 159",
+    "rule 161",
+    "cash deposit pan",
+    "pan for property",
+    "pan for jewellery",
+    "pan for fd",
+    "no pan",
+    "aadhaar instead of pan"
+   ],
+   "example": {
+    "txn": "prop",
+    "price": "3500000",
+    "sdv": "3800000",
+    "who": "ind",
+    "pan": "n",
+    "aadh": false
+   },
+   "empty": "Pick the transaction and enter its amount."
   },
   {
    "slug": "tax-notice-risk-checker",
@@ -5104,6 +5209,39 @@
     "payRise": "8"
    },
    "empty": "Enter your pay to see your plan."
+  },
+  {
+   "slug": "high-value-transaction-report-checker",
+   "name": "High-value transaction report checker",
+   "group": "filing",
+   "blurb": "Will your bank, card issuer, insurer or the registrar report this year’s deposits, card bills, investments or property deal? Rule 237’s levels.",
+   "url": "https://manishpolidas.github.io/taxbachat/high-value-transaction-report-checker/",
+   "keywords": [
+    "sft",
+    "statement of financial transaction",
+    "high value transaction",
+    "285ba",
+    "114e",
+    "rule 237",
+    "form 165",
+    "form 61a",
+    "cash deposit 10 lakh",
+    "credit card 1 lakh cash",
+    "property 45 lakh",
+    "ais",
+    "reported to income tax",
+    "section 508",
+    "big transactions"
+   ],
+   "example": {
+    "pan": "y",
+    "sav": "1200000",
+    "cco": "1050000",
+    "prem": "60000",
+    "prop": "4200000",
+    "sdv": "4600000"
+   },
+   "empty": "Enter a year’s total to see whether it is reported."
   },
   {
    "slug": "old-to-new-form-finder",

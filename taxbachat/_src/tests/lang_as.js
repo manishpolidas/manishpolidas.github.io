@@ -88,7 +88,7 @@ const CASES = {
   const calcs = new Set((Array.isArray(tj) ? tj : tj.tools).map((t) => t.slug));
   const extra = fs.readdirSync(__dirname).filter((f) => f === "lang_as.js")
     .map((f) => fs.readFileSync(path.join(__dirname, f), "utf8")).join("\n");
-  const missing = fs.readdirSync(hiDir).filter((d) => calcs.has(d) && fs.existsSync(path.join(hiDir, d, "index.html")) && !CASES[d]
+  const missing = fs.readdirSync(hiDir).filter((d) => calcs.has(d) && fs.existsSync(path.join(hiDir, d, "index.html")) && !CASES[d] && !fs.existsSync(path.join(__dirname, "i18n_cases_" + d + ".json")) && !fs.existsSync(path.join(__dirname, "i18n_cases_" + d.replace(/-/g, "_") + ".json"))
     && extra.indexOf('"' + d + '"') < 0 && extra.indexOf("'" + d + "'") < 0);
   if (missing.length) { console.log("FAIL: Assamese calculator page(s) with no CASES entry in tests/lang_as.js: " + missing.join(", ")); process.exit(1); }
 }

@@ -88,7 +88,7 @@ if (!fs.existsSync(path.resolve(__dirname, "../../" + LC))) { console.log("SKIP:
 // Every built Sindhi calculator page needs at least one input set above.
 {
   const hiDir = path.resolve(__dirname, "../../" + LC);
-  const missing = fs.readdirSync(hiDir).filter((d) => tools.some((t) => t.slug === d) && fs.existsSync(path.join(hiDir, d, "index.html")) && !CASES[d]);
+  const missing = fs.readdirSync(hiDir).filter((d) => tools.some((t) => t.slug === d) && fs.existsSync(path.join(hiDir, d, "index.html")) && !CASES[d] && !fs.existsSync(path.join(__dirname, "i18n_cases_" + d + ".json")) && !fs.existsSync(path.join(__dirname, "i18n_cases_" + d.replace(/-/g, "_") + ".json")));
   if (missing.length) { console.log("FAIL: Sindhi calculator page(s) with no CASES entry in tests/lang_sd.js: " + missing.join(", ")); process.exit(1); }
 }
 // The built files: each Sindhi page is small (the table is in the shared, cached assets/i18n/sd.js and the page's own chunk assets/i18n/sd/<slug>.js, run by assets/i18n.js,

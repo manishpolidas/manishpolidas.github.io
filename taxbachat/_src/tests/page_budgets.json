@@ -5,12 +5,12 @@
    "gz": 69632
   },
   "ask/index.html": {
-   "raw": 302080,
+   "raw": 304128,
    "gz": 94208
   },
   "calculators/index.html": {
-   "raw": 225280,
-   "gz": 58368
+   "raw": 235520,
+   "gz": 61440
   },
   "tax-saving-plan/index.html": {
    "raw": 195584,
@@ -36,6 +36,10 @@
    "raw": 111616,
    "gz": 28672
   },
+  "whats-new/index.html": {
+   "raw": 107520,
+   "gz": 31744
+  },
   "hi/form-16-reader/index.html": {
    "raw": 106496,
    "gz": 24576
@@ -43,10 +47,6 @@
   "hi/income-tax-calculator/index.html": {
    "raw": 105472,
    "gz": 23552
-  },
-  "whats-new/index.html": {
-   "raw": 105472,
-   "gz": 30720
   },
   "assets/i18n/as.js": {
    "raw": 258048,
@@ -302,13 +302,13 @@
    "why": "home: every break listed in full for search engines and readers (about 260 KB of the HTML), plus the break-picker data"
   },
   "ask/": {
-   "raw": 572416,
+   "raw": 574464,
    "gz": 184320,
    "why": "Ask TaxBachat: all about 200 answers inline (tb-data qa, about 155 KB) plus ask-index.js; the answers are the page"
   },
   "calculators/": {
-   "raw": 288768,
-   "gz": 80896,
+   "raw": 297984,
+   "gz": 82944,
    "why": "every calculator listed with its blurb (258 after round 65's 25 new ones), plus the share-image meta and Organization/CollectionPage JSON-LD (seo-schema)"
   },
   "hi/additional-depreciation-on-new-machinery/": {
@@ -452,7 +452,7 @@
    "why": "set by --update: say why this page is heavier than its class"
   },
   "hi/documents-checklist/": {
-   "raw": 909312,
+   "raw": 910336,
    "gz": 217088,
    "why": "set by --update: say why this page is heavier than its class"
   },

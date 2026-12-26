@@ -95,7 +95,7 @@ def tools(ui):
         example={"msg": "Dear customer, your income tax refund of Rs 15490 has been approved. Update your bank account "
                         "within 24 hours at http://incometax-refund.in/verify or it will be cancelled.",
                  "chan": "sms", "from": "+91 9876543210"},
-        empty="Paste the message to check it.",
+        empty="Enter or paste the message to check it.",
         out_title="What the message shows",
         assume="Looks for common scam patterns in the words and links you paste. It cannot see where a link really goes, "
                "who really sent the message, or a scam written in a new way, and it does not read Hindi or other "

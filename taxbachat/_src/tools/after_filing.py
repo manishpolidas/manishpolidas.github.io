@@ -93,7 +93,7 @@ def tools(ui):
         example={"regime": "old", "filer": "Ramesh ji", "d_inv_c": 140000, "d_inv_p": 40000, "d_med_c": 24000,
                  "d_hra_c": 120000, "d_hra_p": 0, "refund": 38000, "paid": 52000, "acc_ret": "7781", "acc_mine": "4321",
                  "mob": "filer", "i_int": "missing", "i_sal": "shown"},
-        empty="Type what the filed return shows.",
+        empty="Enter what the filed return shows.",
         out_title="What to look at",
         assume="Compares only what you type. It does not read your return, apply any limit to a deduction or work out "
                "tax. A deduction can be right even if you paid it in another way (an employer paying a premium, for "

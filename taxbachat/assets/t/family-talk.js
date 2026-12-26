@@ -26,7 +26,7 @@
           (find.length ? "<p><b>To find out</b></p>" + li(find) : "") +
           (todo.length || find.length ? "" : "<p>Nothing to find or do from the answers so far.</p>") + "</div>";
       });
-      if (!n.answered) return { empty: true, emptySub: "Answer at least one question." };
+      if (!n.answered) return { empty: true, emptySub: "Choose an answer to at least one question." };
       var ks = Object.keys(used).sort();
       n.tools = ks.length;
       if (ks.length) h += '<div class="ft-sheet"><h3>Pages to use next</h3>' + li(ks.map(function (s) { return LK[s]; })) + "</div>";

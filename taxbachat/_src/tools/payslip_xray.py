@@ -98,7 +98,8 @@ def tools(ui):
         empty="Enter your basic pay and this month's TDS to see the year ahead.",
         out_title="Payslip X-ray, tax year " + C.TAX_YEAR,
         related=["standard-deduction", "professional-tax-deduction", "hra-exemption", "restructure-your-ctc"],
-        next=[("tds-rest-of-year-calculator", "TDS for the rest of the year"),
+        next=[("tds-rest-of-year-calculator", "TDS for the rest of the year"), ("bulk-tax-calculator", "Payroll or HR? Bulk tax calculator for many employees"),  # seo-fix orphan
+             
               ("salary-tds-other-credits-form-122", "Tell payroll about other income and TDS (Form 122)"),
               ("old-vs-new", "Old regime or new?"), ("hra-calculator", "Work out your HRA exemption"),
               ("ctc-offer-optimiser", "New offer? Structure the CTC to save tax"),

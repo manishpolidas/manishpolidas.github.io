@@ -222,5 +222,12 @@
   "date": "31 May",
   "context": "31 May after the",
   "reason": "round-65 high-value-transaction-report-checker: rule 237(5), reporters file Form No. 165 by 31 May after the financial year; not the taxpayer's year-end date"
+ },
+ {
+  "check": "date",
+  "deadline": "year end",
+  "date": "15 June",
+  "context": "By 15 June after the",
+  "reason": "round-67 job-exit-tax-desk: rule 215(1) Table Sl. 1, the employer gives the salary TDS certificate (Form No. 130) by 15 June after the tax year; not the taxpayer's year-end date"
  }
 ]

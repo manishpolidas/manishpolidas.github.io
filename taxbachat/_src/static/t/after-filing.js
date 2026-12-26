@@ -61,7 +61,7 @@
         else if (s === "extra") { amb.push(i[1] + ": the return shows income you say you did not have. Ask where the figure came from (it may come from the AIS)."); n[i[0]] = "extra"; }
         else if (s === "ns") amb.push(i[1] + ": check the AIS on the portal to see what was reported under your PAN.");
       });
-      if (!any && v.ver !== "no") return { empty: true, emptySub: "Type what the filed return shows." };
+      if (!any && v.ver !== "no") return { empty: true, emptySub: "Enter what the filed return shows." };
       n.red = red.length; n.amber = amb.length;
       var o = { n: n };
       o.rows = [["Red flags", String(red.length)], ["Things to check", String(amb.length)]];

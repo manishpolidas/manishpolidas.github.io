@@ -335,7 +335,8 @@ def _goal(ui):
         verified=VERIFIED,
         out_title="Your goal",
         next=[("emergency-fund-calculator", "Build an emergency fund first"),
-              ("retirement-corpus-calculator", "Retirement corpus you need")],
+              ("retirement-corpus-calculator", "Retirement corpus you need"),
+              ("atal-pension-yojana-calculator", "Atal Pension Yojana: contribution for a fixed pension")],  # seo-fix orphan
         who=["parent", "salaried", "inv"],
     )
 

@@ -57,7 +57,7 @@
   var cfg = {
     calc: function (v) {
       var msg = String(v.msg || ""), from = String(v.from || "").trim(), chan = v.chan || "sms";
-      if (!msg.trim()) return { empty: true, emptySub: "Paste the message to check it." };
+      if (!msg.trim()) return { empty: true, emptySub: "Enter or paste the message to check it." };
       var hit = {}, L = links(msg), off = [], other = [];
       Object.keys(RX).forEach(function (k) { if (RX[k].test(msg)) hit[k] = 1; });
       L.forEach(function (l) {

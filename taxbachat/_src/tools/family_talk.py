@@ -100,7 +100,7 @@ def tools(ui):
         data=dict(qs=[dict(k=k, q=q, kind=kd, item=it, tool=tl) for k, q, kd, it, tl in QS],
                   links={s: ui.tool(s, NAMES[s]) for s in tools_}, who=dict(WHO)),
         example={"pan_1": "y", "link_1": "ns", "fd_1": "y", "will_1": "n"},
-        empty="Answer at least one question.",
+        empty="Choose an answer to at least one question.",
         out_title="What to find and do",
         layout="stack",
         assume="A conversation guide, not a tax calculation: no rule is applied here. Each answer points to the page that "

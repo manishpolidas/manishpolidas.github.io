@@ -1,0 +1,92 @@
+/* 2026-27 return routes (round 64): which of the original, belated, revised and updated return is open on a date for
+   tax year 2026-27, the first year under the Income-tax Act, 2025. Dates: TB.ret.dates (ret-core.js); due date
+   section 263(1), belated 263(4) (nine months from the end of the tax year), revised 263(5) as substituted by the
+   Finance Act, 2026 (twelve months), updated 263(6) (48 months from the end of the next financial year, bands of
+   R.TIERS, section 267(5)). Fees, section 428(a) and (b): the amounts of R.late (₹1,000 up to ₹5 lakh of total
+   income, ₹5,000 above). Interest on unpaid tax, section 423: R.interest423. The fee wording comes from the page's
+   data (data/basics.py through tools/return_routes_2026.py). */
+(function () {
+  var R = TB.ret, T = TB.T, money = T.money, DAY = 864e5;
+  var calc = function (v) {
+    var d = T.data() || {}, kind = v.kind === "biz" || v.kind === "aud" ? v.kind : "sal";
+    var D = R.dates("2026-27", kind), now = R.pd(v.when) || R.today();
+    var opens = Date.UTC(2027, 3, 1), U = [1, 2, 3, 4].map(function (k) { return Date.UTC(2028 + k, 2, 31); });
+    var dueW = R.words(D.due), bW = R.words(D.belated), rW = R.words(D.revised), nW = R.words(D.nine), uW = R.words(U[3]);
+    var early = now < opens, filed = v.filed === "yes" && !early, fix = v.fix === "yes";
+    var hasInc = !!(v._given && v._given.inc), feeAmt = hasInc ? (v.inc > 5e5 ? 5000 : 1000) : -1;
+    var feeA = hasInc ? money(feeAmt) : d.fee, feeB = hasInc ? money(feeAmt) : d.feeB;
+    var left = function (to) { var n = Math.round((to - now) / DAY); return n > 1 ? n + " days left" : n === 1 ? "1 day left" : "today is the last day"; };
+    var tier = 0;
+    U.forEach(function (e, i) { if (!tier && now <= e) tier = i + 1; });
+    var upd = "An updated return (section 263(6)) for 2026-27 is open until " + uW + ". It must add tax: it can’t lower your tax or raise a refund, and there is one per year. Filed by " + R.words(U[Math.max(tier, 1) - 1]) + ", it costs additional tax of " + Math.round(R.TIERS[Math.max(tier, 1) - 1] * 100) + "% of the tax and interest (section 267(5)). See the " + R.link("updated-return-calculator", "updated return calculator") + ".";
+    var cond = "Filing after condonation: with a refund to claim or a loss to carry forward, and genuine hardship, you can ask for condonation of the delay and file only once it is approved. See " + R.link("itr-filing-guide/#after-condonation", "filing after condonation") + " in the return filing guide.";
+    var r = {}, key, iA = null, iL = null;
+    var unpaid = v.unpaid > 0 ? v.unpaid : 0;
+    if (!filed && now > D.due && unpaid) {
+      iA = R.interest423(D.due, Math.min(now, D.belated), unpaid, 0, null);
+      iL = R.interest423(D.due, D.belated, unpaid, 0, null);
+    }
+    if (early) {
+      key = "early";
+      r.verdict = "Tax year 2026-27 ends on " + R.words(opens - DAY) + ": <em>your return is due by " + dueW + "</em>";
+      r.sub = "A return for 2026-27 can go in only after the tax year ends, once the e-filing portal has the forms. File by " + dueW + " and there is no late fee and no interest for filing late.";
+      r.hint = "Miss it and a belated return is open until " + bW + ", with a late fee of " + feeA + " (section 428(a)), plus 1% a month on unpaid tax (section 423).";
+    } else if (!filed) {
+      if (now <= D.due) {
+        key = "original";
+        r.verdict = "Your return is due by " + dueW + ": <em>" + left(D.due) + "</em>";
+        r.sub = "File by " + dueW + " and there is no late fee and no interest for filing late.";
+        r.hint = "Miss it and a belated return is open until " + bW + ", with a late fee of " + feeA + " (section 428(a)), plus 1% a month on unpaid tax (section 423).";
+      } else if (now <= D.belated) {
+        key = "belated";
+        r.verdict = "A belated return is open until " + bW + ": <em>" + left(D.belated) + "</em>";
+        r.sub = "The due date was " + dueW + ". A return filed now carries a late fee of " + feeA + " (section 428(a)), plus interest of 1% a month or part of a month on the tax unpaid at the due date (section 423). See the " + R.link("late-filing-fee-calculator", "late filing fee calculator") + ".";
+        r.hint = iA ? "Interest on " + money(unpaid) + " unpaid: " + money(iA.interest) + " for " + iA.months + " month" + (iA.months > 1 ? "s" : "") + " to " + R.words(now) + ", and " + money(iL.interest) + " if you file on " + bW + "."
+          : "Enter the tax unpaid at the due date to see the interest.";
+      } else if (tier) {
+        key = "closed";
+        r.verdict = "The belated window closed on " + bW + ": <em>updated return or condonation</em>";
+        r.sub = upd;
+        r.hint = cond;
+      } else key = "gone";
+    } else if (fix) {
+      if (now <= D.revised) {
+        key = "revise";
+        r.verdict = "Revise your return: <em>open until " + rW + "</em>";
+        r.sub = now <= D.nine ? "No fee if you revise by " + nW + ", nine months from the end of the tax year. After that, the fee is " + feeB + " (section 428(b))."
+          : "Revised after " + nW + ", nine months from the end of the tax year, it carries a fee of " + feeB + " (section 428(b)).";
+        r.hint = "A revised return replaces the one you filed: income, deductions, TDS credits or details. See the " + R.link("revised-return-checker", "revised return checker") + ".";
+      } else if (tier) {
+        key = "update";
+        r.verdict = "Revision closed on " + rW + ": <em>updated return</em>";
+        r.sub = upd;
+        r.hint = "An updated return can only add income or tax. A mistake that would lower your tax can’t be fixed this way.";
+      } else key = "gone";
+    } else {
+      key = "none";
+      r.verdict = "Nothing to file: <em>your return stands</em>";
+      r.sub = now <= D.revised ? "If you find a mistake, a revised return is open until " + rW + ". See the " + R.link("revised-return-checker", "revised return checker") + "."
+        : tier ? "Revision closed on " + rW + ". If you find income you left out, an updated return is open until " + uW + "."
+        : "Every window for 2026-27 has closed.";
+    }
+    if (key === "gone") {
+      r.verdict = "Every window for 2026-27 has closed: <em>speak to a chartered accountant</em>";
+      r.sub = "The updated return window ran until " + uW + ". After that, the department can still reassess.";
+    }
+    var st = function (open, when) { return open ? "Open until " + when : "Closed since " + when; };
+    var feeTxt = hasInc ? money(feeAmt) + " fee" : "Fee by income";
+    r.table = { head: ["Route", "On this date", "Cost"], rows: [
+      { cls: key === "original" || key === "early" ? "hi" : "", cells: ["Original return", st(now <= D.due, dueW), "No fee"] },
+      { cls: key === "belated" ? "hi" : "", cells: ["Belated return (not filed)", st(now <= D.belated, bW), feeTxt + ", plus interest"] },
+      { cls: key === "revise" ? "hi" : "", cells: ["Revised return (filed)", st(now <= D.revised, rW), now <= D.nine ? "No fee to " + nW : feeTxt] },
+      { cls: key === "closed" || key === "update" ? "hi" : "", cells: ["Updated return", now > D.belated ? st(tier > 0, uW) + (filed && now <= D.revised ? " (after a filed return, possibly only from the day after " + rW + ": check the portal)" : "") : "From the day after " + bW,
+        tier && now > D.belated ? Math.round(R.TIERS[tier - 1] * 100) + "% more tax" : Math.round(R.TIERS[0] * 100) + "% to " + Math.round(R.TIERS[3] * 100) + "% more tax"] }] };
+    r.notes = ["Checked as on " + R.words(now) + ". E-verify any return within 30 days, or it counts as not filed. Information, not advice: for a year under assessment, ask a chartered accountant."];
+    r.n = { route: key, daysLeft: key === "belated" ? Math.round((D.belated - now) / DAY) : key === "original" ? Math.round((D.due - now) / DAY) : -1,
+      due: R.iso(D.due), fee: key === "belated" || (key === "revise" && now > D.nine) ? feeAmt : 0, interest: iA ? iA.interest : 0, months: iA ? iA.months : 0,
+      interestLast: iL ? iL.interest : 0, pct: tier && (key === "closed" || key === "update") ? Math.round(R.TIERS[tier - 1] * 100) : 0 };
+    r.share = "My 2026-27 return routes: " + T.strip(r.verdict);
+    return r;
+  };
+  TB.tool({ calc: calc });
+})();

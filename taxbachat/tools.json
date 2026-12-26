@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 219,
+ "count": 221,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -5661,6 +5661,37 @@
    "empty": "Enter the income you left out to see the cost."
   },
   {
+   "slug": "return-routes-2026-27",
+   "name": "2026-27 return: your routes and fees",
+   "group": "filing",
+   "blurb": "Missed the due date or found a mistake in your 2026-27 return? The routes open on a date, from April 2027: belated, revised or updated return, the fee and the interest.",
+   "url": "https://manishpolidas.github.io/taxbachat/return-routes-2026-27/",
+   "keywords": [
+    "belated return 2026-27",
+    "revised return 2026-27",
+    "updated return",
+    "itr-u",
+    "late fee",
+    "section 428",
+    "section 263",
+    "section 423",
+    "missed itr deadline",
+    "2026-27",
+    "234f",
+    "139(4)",
+    "139(5)"
+   ],
+   "example": {
+    "kind": "sal",
+    "filed": "no",
+    "fix": "no",
+    "inc": "900000",
+    "unpaid": "40000",
+    "when": "2027-09-15"
+   },
+   "empty": "Choose whether you filed your 2026-27 return."
+  },
+  {
    "slug": "return-routes-2025-26",
    "name": "2025-26 return: your options today",
    "group": "filing",
@@ -5823,6 +5854,40 @@
     "tp": "120000"
    },
    "empty": "Enter the date you received the order."
+  },
+  {
+   "slug": "tax-time-limits-checker",
+   "name": "Tax time limits checker",
+   "group": "filing",
+   "blurb": "Is the notice in time? The last date for an intimation, a scrutiny notice, a reassessment notice and a rectification.",
+   "url": "https://manishpolidas.github.io/taxbachat/tax-time-limits-checker/",
+   "keywords": [
+    "time limit for notice",
+    "notice time barred",
+    "reassessment time limit",
+    "section 148 time limit",
+    "section 148a",
+    "section 143(2) time limit",
+    "scrutiny notice last date",
+    "143(1) intimation time limit",
+    "section 282",
+    "section 280",
+    "section 281",
+    "section 270",
+    "section 287",
+    "rectification time limit",
+    "50 lakh reassessment",
+    "escaped income",
+    "limitation"
+   ],
+   "example": {
+    "ty": "2026",
+    "fd": "2027-07-31",
+    "nt": "reo",
+    "nd": "2031-08-10",
+    "ei": "6000000"
+   },
+   "empty": "Pick the tax year to see the time limits."
   },
   {
    "slug": "cash-rules-checker",

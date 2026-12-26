@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 232,
+ "count": 233,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -3730,6 +3730,39 @@
     "goal": "2000000"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "nri-special-regime-compare",
+   "name": "NRI special regime vs normal rules",
+   "group": "nri",
+   "blurb": "For NRIs with Indian shares, debentures or deposits bought in foreign currency: the 20% route against the normal rules, the six-month reinvestment and whether to file.",
+   "url": "https://manishpolidas.github.io/taxbachat/nri-special-regime-compare/",
+   "keywords": [
+    "nri 20 percent",
+    "foreign exchange asset",
+    "section 212",
+    "section 214",
+    "section 215",
+    "section 216",
+    "section 217",
+    "115e",
+    "115f",
+    "115g",
+    "115i",
+    "nri investment income",
+    "opt out nri",
+    "nri reinvest six months",
+    "nri no return"
+   ],
+   "example": {
+    "regime": "new",
+    "intr": "600000",
+    "div": "100000",
+    "ltl": "300000",
+    "oth": "2500000",
+    "tds": "yes"
+   },
+   "empty": "Enter your income from foreign-exchange assets to compare the two routes."
   },
   {
    "slug": "bond-debenture-tax-calculator",

@@ -1,0 +1,23 @@
+{
+ "page": "job-exit-tax-desk/",
+ "fn": "job-exit-tax-desk",
+ "tol": 0,
+ "cases": [
+  {"name": "No last day: empty", "in": {"exit": ""}, "expect": {"empty": true}},
+  {"name": "Exit 30 Nov 2026, join 4 Jan 2027: same tax year 2026-27 (s.3(1)), gap 35 days, Form 122; laptop 80,000 x 0.5^2 = 20,000 - 10,000 paid = 10,000 perk (rule 15 Sl. 8)",
+   "in": {"joined": "2019-07-01", "exit": "2026-11-30", "next": "2027-01-04", "notice": "full", "pf": "move", "pfyrs": 6, "asset": "comp", "cost": 80000, "used": 2, "paid": 10000},
+   "expect": {"n.same": 1, "n.gap": 35, "n.perk": 10000, "n.grat": 1, "n.pftax": 0, "n.collect": 7, "verdict": "~7 papers", "sub": "~Form No. 122"}},
+  {"name": "Exit 20 Mar 2027, join 5 Apr 2027: new tax year 2027-28, no Form 122; Form 130 by 15 June 2027",
+   "in": {"joined": "2024-01-01", "exit": "2027-03-20", "next": "2027-04-05", "pf": "draw", "pfyrs": 3, "asset": "none"},
+   "expect": {"n.same": 0, "n.gap": 16, "n.grat": 0, "n.pftax": 1, "n.perk": 0, "n.collect": 6, "sub": "~no Form No. 122"}},
+  {"name": "Car 10,00,000, 3 years at 20% reducing: 5,12,000 - 3,00,000 = 2,12,000; other asset 50,000, 4 years at 10% of cost: 30,000 - 0",
+   "in": {"exit": "2026-08-31", "asset": "car", "cost": 1000000, "used": 3, "paid": 300000},
+   "expect": {"n.perk": 212000, "html": "~4. The new employer"}},
+  {"name": "Furniture 50,000, 4 years straight 10%: 30,000, paid 40,000: no perk; loan 2,00,000 adds a paper",
+   "in": {"exit": "2026-08-31", "asset": "oth", "cost": 50000, "used": 4, "paid": 40000, "loan": 200000, "notice": "paid"},
+   "expect": {"n.perk": 0, "n.collect": 8, "html": "~Notice pay"}},
+  {"name": "Paid in full by June 2026 exit: Form 130 due 15 June 2027",
+   "in": {"exit": "2026-06-15", "asset": "none"},
+   "expect": {"sub": "~15 June 2027"}}
+ ]
+}

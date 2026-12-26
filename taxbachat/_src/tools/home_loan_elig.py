@@ -58,7 +58,8 @@ def tools(ui):
         example={"inc": "100000", "emis": "10000", "foir": "50", "rate": "8.5", "ten": "20", "dp": "1500000", "ltv": "80"},
         who=["home", "salaried"],
         next=[("home-loan-tax-calculator", "Tax benefit on the home loan"), ("emi-calculator", "The EMI and the schedule"),
-              ("rent-vs-buy-calculator", "Rent or buy?")],
+              ("rent-vs-buy-calculator", "Rent or buy?"),
+              ("income-proof-pack", "Income proof pack for the lender", "en")],  # round-67 income-proof-pack
         assume="Interest is worked monthly on the reducing balance. This is an estimate, not a sanction: lenders also look at "
                "credit history, job, age and the property, and set their own EMI-to-income limit.",
         sections=[

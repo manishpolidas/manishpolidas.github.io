@@ -1,0 +1,17 @@
+{
+ "page": "income-proof-pack/",
+ "fn": "income-proof-pack",
+ "tol": 0,
+ "cases": [
+  {"name": "No rows: empty", "in": {"yr_1": "2025-26", "inc_1": 0}, "expect": {"empty": true}},
+  {"name": "Three years 11.5L, 13L, 14.5L: avg 13L; latest +11.5% (1.5/13); CAGR (14.5/11.5)^(1/2)-1 = 12.3%",
+   "in": {"why": "visa", "yr_1": "2025-26", "inc_1": 1450000, "tax_1": 93600, "yr_2": "2024-25", "inc_2": 1300000, "tax_2": 85800, "yr_3": "2023-24", "inc_3": 1150000, "tax_3": 62400},
+   "expect": {"n.years": 3, "n.avg": 1300000, "n.yoy": 11.5, "n.cagr": 12.3, "n.gaps": 0, "html": "~PREPARED BY THE TAXPAYER. NOT A CERTIFICATE.", "text": "~AY 2026-27"}},
+  {"name": "Gap year and duplicate: 2021-22 and 2023-24 (gap), 2023-24 twice; drop of 20%",
+   "in": {"why": "loan", "yr_1": "2021-22", "inc_1": 1000000, "yr_2": "2023-24", "inc_2": 800000, "yr_3": "2023-24", "inc_3": 900000},
+   "expect": {"n.years": 2, "n.gaps": 1, "n.yoy": -20, "notes.1": "~same year was entered twice"}},
+  {"name": "Name is escaped in the letter",
+   "in": {"why": "rent", "name": "<b>A</b>", "yr_1": "2025-26", "inc_1": 900000},
+   "expect": {"n.years": 1, "html": "~&lt;b&gt;A&lt;/b&gt;"}}
+ ]
+}

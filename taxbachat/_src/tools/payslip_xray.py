@@ -101,7 +101,8 @@ def tools(ui):
         next=[("tds-rest-of-year-calculator", "TDS for the rest of the year"),
               ("salary-tds-other-credits-form-122", "Tell payroll about other income and TDS (Form 122)"),
               ("old-vs-new", "Old regime or new?"), ("hra-calculator", "Work out your HRA exemption"),
-              ("ctc-offer-optimiser", "New offer? Structure the CTC to save tax")],
+              ("ctc-offer-optimiser", "New offer? Structure the CTC to save tax"),
+              ("job-exit-tax-desk", "Leaving this job? The job exit tax desk", "en")],  # round-67 job-exit-tax-desk
         assume="Information, not advice. Pay is taken as the same every month from April to March; a bonus you enter "
                "is added once. The employer may spread a shortfall differently (section 392(5)(c) lets it adjust); this "
                "page spreads it evenly over the months left. Tax uses this site's slab data for tax year " + C.TAX_YEAR + ".",

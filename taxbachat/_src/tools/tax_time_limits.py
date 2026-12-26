@@ -98,7 +98,8 @@ def tools(ui):
         out_title="Time limits",
         next=[("notice-explainer", "Notice explainer"),
               ("appeal-deadline-and-fee-calculator", "Appeal deadline and fee calculator"),
-              ("intimation-143-1-checker", "Intimation checker")],
+              ("intimation-143-1-checker", "Intimation checker"),
+              ("trust-income-application-calculator", "Trust income: the 85% test and accumulation years", "en")],  # round-65 trust-income-application-calculator
         assume="Works out the Income-tax Act, 2025’s limits for tax year 2026-27 onward. Counts four years from the end of "
                "a year as ending on 31 March, and four years and three months as ending on 30 June. A reading of the Act, "
                "not a ruling on your case.",

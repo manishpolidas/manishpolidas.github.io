@@ -2369,6 +2369,21 @@ Q("company-mat", "biz", "Does my company pay minimum alternate tax (MAT), and ca
   kw="minimum alternate tax mat 115jb 115jaa book profit credit company 206 section 200 201 115baa",
   s=["itd"], ck="2026-12-26")
 # ---- END round-65 company-mat-calculator
+# ---- BEGIN round-65 trust-income-application-calculator (sections 334 to 343 of the 2025 Act, old 11 to 13; rules 184, 185)
+Q("trust-85-percent-application", "biz", "How much of its income must a charitable trust spend to stay tax-free?",
+  "At least 85% of its regular income for the year must be applied to its charitable or religious objects in India, or set "
+  "apart for later use (section 336 of the Income-tax Act, 2025, the old section 11). If less is applied or set apart, the "
+  "gap up to 85% is taxable regular income. Money set apart needs Form No. 109 by the return due date and must be used within "
+  "the stated period of not more than five years (section 342); a shortfall can be treated as deemed application with Form "
+  "No. 108, to be spent later (section 341(5)). Up to 15% left over is deemed accumulated income (section 343). The Finance "
+  "Act, 2026 did not change these sections.",
+  tl=["trust-income-application-calculator", "donation-deduction-calculator", "books-of-account-checker"],
+  alt=["85% application trust", "charitable trust income application", "section 11 accumulation", "form 10 accumulation",
+       "form 109 accumulation", "deemed application form 108", "ngo 15% accumulation", "trust five year accumulation",
+       "registered non-profit organisation tax", "section 336 taxable regular income"],
+  kw="charitable religious trust ngo society section 8 85% application accumulation 15% five years form 109 108 section 11 336 342 343 regular income",
+  s=["itd"], ck="2026-12-26")
+# ---- END round-65 trust-income-application-calculator
 
 
 def _curly(x):

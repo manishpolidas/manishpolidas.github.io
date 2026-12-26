@@ -325,5 +325,16 @@
     coopSlabs: [[1e4, 0.10], [2e4, 0.20], [Infinity, 0.30]]
   };
   // END round-64 amt-calculator
+  // BEGIN round-65 company-mat-calculator: minimum alternate tax on a company's book profit, tax year 2026-27.
+  // Income-tax Act, 2025, section 206(1)(b) (Gazette p. 232): "at the rate of 9%" for an IFSC unit deriving its income
+  // solely in convertible foreign exchange; "(ii) in case of any other company, at a rate of 15%", for which the
+  // Finance Act, 2026 (section 59, amending section 206; Bill clause 50) substitutes "14%". Section 206(3)(b) as
+  // substituted by the same section: old MAT credit (section 115JAA of the 1961 Act) of a domestic company that has
+  // opted for section 200(5) or 201(2) is set off "to the extent of 25% of the tax payable", for up to the "fifteenth
+  // tax year" after the year it first became allowable. Surcharge on MAT: Finance Act, 2026, section 3(4)(b), Table
+  // Sl. No. 6 (domestic company, the rows that name section 206) = TB.tax.ENTITY.company.sur; cess TB.tax.L.cess.
+  // Read by static/t/company-mat.js and tools/company_mat.py.
+  TB.tax.MAT = { rate: 0.14, ifsc: 0.09, setoff: 0.25, carryYears: 15 };
+  // END round-65 company-mat-calculator
   TB.totalTax = total;
 })();

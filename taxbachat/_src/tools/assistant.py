@@ -2261,6 +2261,20 @@ Q("unpaid-dues-pf-esi", "biz", "Is the employees' PF or ESI paid late still dedu
   kw="43b 37 29(1)(e) 36(1)(va) pf esi employee contribution late unpaid bonus leave encashment interest return due date",
   s=["itd"], ck="2026-12-26")
 # ---- END round-65 unpaid-dues-deduction-checker
+# ---- BEGIN round-65 lower-tds-certificate-calculator (section 395(1) of the 2025 Act, old 197; rule 213, Form 128)
+Q("lower-tds-worth-it", "biz", "My TDS will be more than my tax this year. Is a lower or nil TDS certificate worth applying for?",
+  "Compare the TDS your payers will cut in the year with your tax on the year's income. If the TDS is more, the excess "
+  "comes back only as a refund after you file. Under section 395(1) of the Income-tax Act, 2025 (old 197) you can apply "
+  "to the Assessing Officer, in Form 128 (rule 213, old Form 13), for deduction at a lower rate or none. The certificate "
+  "names each payer and the amount, covers payments from when it is issued for the period of the tax year written in it, "
+  "and the officer looks at your estimated tax, the last four years and tax already paid. It lowers TDS, not tax. "
+  "On bank interest with nil tax, a Form 121 declaration is simpler.",
+  br=["lower-tds-certificate"], tl=["lower-tds-certificate-calculator", "tds-rate-finder", "refund-estimator"],
+  alt=["is lower tds certificate worth it", "tds more than my tax", "nil tds certificate", "form 128 worth applying",
+       "section 395 lower deduction", "lower deduction certificate rate", "tds refund locked", "197 certificate calculator"],
+  kw="lower nil tds certificate form 128 form 13 395 197 rule 213 excess tds refund rent fees commission interest rate",
+  s=["itd"], ck="2026-12-26")
+# ---- END round-65 lower-tds-certificate-calculator
 
 
 def _curly(x):

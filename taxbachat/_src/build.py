@@ -1571,6 +1571,13 @@ GUIDE_CALC.update({
     "pay-taxes-bonus-and-loan-interest-before-filing": ("unpaid-dues-deduction-checker", "unpaid dues that count for 2026-27"),
 })
 # ---- END round-65 unpaid-dues-deduction-checker
+# ---- BEGIN round-65 lower-tds-certificate-calculator (section 395(1), rule 213: whether a Form 128 certificate is worth it)
+GUIDE_CALC_SKIP.pop("lower-tds-certificate", None)
+GUIDE_RELATED.pop("lower-tds-certificate", None)
+GUIDE_CALC.update({
+    "lower-tds-certificate": ("lower-tds-certificate-calculator", "whether a lower TDS certificate is worth it"),
+})
+# ---- END round-65 lower-tds-certificate-calculator
 
 
 def guide_calc(b):

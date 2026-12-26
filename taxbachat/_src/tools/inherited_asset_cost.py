@@ -155,7 +155,8 @@ def tools(ui):
               ("tax-after-a-death", "The final return of someone who died"),
               ("capital-gain-type-finder", "Is my gain short-term or long-term?"),
               ("personal-asset-sale-checker", "A car, jewellery or art: is the sale taxed?"),
-              ("damaged-property-insurance-gain-calculator", "Insurance money for a destroyed asset")],  # round-65 damaged-property-insurance-gain-calculator
+              ("damaged-property-insurance-gain-calculator", "Insurance money for a destroyed asset"),  # round-65 damaged-property-insurance-gain-calculator
+              ("tenancy-surrender-compensation-calculator", "Inherited a tenancy and giving it up? Tax on the money", "en")],  # round-65 tenancy-surrender-compensation-calculator
         assume="Information, not advice. For an individual, HUF or trust selling an asset that came to it by one of the "
                "routes listed. The cost and dates come from your answers; nothing is checked against records. It works "
                "out no gain or tax and applies no indexation.",

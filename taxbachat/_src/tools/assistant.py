@@ -2457,6 +2457,22 @@ Q("preliminary-expenses-writeoff", "biz", "How are preliminary expenses, VRS pay
   kw="preliminary expenses 35d 35dd 35dda section 44 52 amortisation one fifth five years vrs amalgamation demerger project cost capital employed",
   s=["itd"], ck="2026-12-26")
 # ---- END round-65 preliminary-expenses-writeoff-calculator
+# ---- BEGIN round-65 leaving-india-tax-clearance-checker (section 420, old 230; rules 227 to 229, Forms No. 154 to 159)
+Q("leaving-india-tax-clearance", "nri", "Do I need a tax clearance certificate to leave India?",
+  "Usually not, as we read section 420 of the Income-tax Act, 2025 (old 230). A person not domiciled in India who came "
+  "for business, profession or employment and has Indian income leaves on an undertaking from the employer or payer "
+  "(Form No. 154) and gets a no-objection certificate (Form No. 155). A tourist or other visitor is outside it. A "
+  "person domiciled in India furnishes PAN, purpose and length of stay (Form No. 156, or Form No. 157 with no PAN or "
+  "no taxable income), and needs a tax clearance certificate (Form No. 159, applied for in Form No. 158) only if an "
+  "income-tax authority requires one with recorded reasons and a Chief Commissioner's approval. Notified exceptions "
+  "are not checked.",
+  tl=["leaving-india-tax-clearance-checker", "residential-status-calculator"],
+  alt=["tax clearance certificate", "tcc for leaving india", "section 230 income tax", "noc to leave india income tax",
+       "expat leaving india tax", "moving abroad tax clearance", "employer undertaking leaving india", "leaving india tax rules",
+       "india chhodne se pehle tax clearance"],
+  kw="tax clearance certificate leaving india section 420 230 domiciled undertaking no objection certificate form 154 155 156 157 158 159 emigrate",
+  s=["itd"], ck="2026-12-26")
+# ---- END round-65 leaving-india-tax-clearance-checker
 
 
 def _curly(x):

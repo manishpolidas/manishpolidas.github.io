@@ -1,6 +1,6 @@
 """SEO checks on the built site.   python3 taxbachat/_src/tests/seo_check.py   (build first)
 
-JSON-LD parses; FAQ answers in it equal the visible answers as shown today, India time (read here with a separate regex pass, not the
+JSON-LD parses; FAQ answers in it equal the visible answers as shown today (less seo.GENERIC_ANSWERS), India time (read here with a separate regex pass, not the
 builder's parser); one FAQPage per page; titles at most 60 characters and unique; descriptions 70 to 160;
 canonical and og tags agree with title and description; sitemap lists every page with a lastmod.
 """
@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[3]
 SITE = ROOT / "taxbachat"
 sys.path.insert(0, str(ROOT / "taxbachat" / "_src"))
 import config as C  # noqa: E402
+import seo  # noqa: E402  (GENERIC_ANSWERS: answers left out of the FAQPage markup on purpose)
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import sitemaps  # noqa: E402
 
@@ -94,7 +95,7 @@ def check():
         kinds = [n.get("@type") for n in nodes]
         if kinds.count("FAQPage") > 1:
             errs.append(f"{w}: more than one FAQPage")
-        shown = visible_faq(s)
+        shown = [x for x in visible_faq(s) if x[1] not in seo.GENERIC_ANSWERS]  # template answers stay off the markup
         faq = [n for n in nodes if n.get("@type") == "FAQPage"]
         got = [(q["name"], q["acceptedAnswer"]["text"]) for n in faq for q in n["mainEntity"]]
         if got != shown:

@@ -82,9 +82,10 @@
   }
   // Browser bar colour: the page background of the current look and mode (read from --bg, so a skin needs no list here).
   function paintMeta() {
-    var m = document.querySelector('meta[name="theme-color"]'), d = TB.isDark(), c = "";
+    // both metas (light and dark media): whichever the system matches shows the look and mode in use
+    var m = document.querySelectorAll('meta[name="theme-color"]'), d = TB.isDark(), c = "", i;
     try { c = getComputedStyle(root).getPropertyValue("--bg").trim(); } catch (e) {}
-    if (m) m.setAttribute("content", /^#[0-9a-f]{3,8}$/i.test(c) ? c : (d ? "#121417" : "#E4E6E9"));
+    for (i = 0; i < m.length; i++) m[i].setAttribute("content", /^#[0-9a-f]{3,8}$/i.test(c) ? c : (d ? "#121417" : "#E4E6E9"));
   }
   // Look (skin): classic has no data-skin; the others set <html data-skin>. A head script applies a saved one before paint.
   var SKINS = ["classic", "calm", "editorial", "soft"], memSkin = null;

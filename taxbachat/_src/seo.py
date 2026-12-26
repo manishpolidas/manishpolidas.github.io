@@ -202,22 +202,67 @@ def _abs(href):
     return href if href.startswith("http") else ORIGIN + href
 
 
-def graph(url, title, desc, body, kind, modified, extra):
-    """The page's JSON-LD: one @graph with WebApplication or Article, FAQPage and BreadcrumbList as they apply."""
+# ---- BEGIN seo-schema S5 organization, S3 share image, S6 generic answers, S4 checked date
+ORG_ID = C.SITE + "/#org"          # the one Organization node; every author/publisher points at it
+SITE_ID = C.SITE + "/#website"
+ABOUT_URL = C.SITE + "/about/"     # who runs the site, how it is checked, how corrections are made
+REPO_URL = "https://github.com/manishpolidas/manishpolidas.github.io"   # the site's public source: its only sameAs
+LOGO_URL = C.SITE + "/assets/icon-512.png"
+OG_IMAGE = C.SITE + "/assets/og-default.png"   # static/og-default.png, drawn by icons.py og (1200 x 630)
+OG_W, OG_H = 1200, 630
+OG_ALT = f"{C.SITE_NAME}: Every income-tax break, free and private"
+ORG = {"@type": "Organization", "@id": ORG_ID, "name": C.SITE_NAME, "url": C.SITE + "/", "logo": LOGO_URL,
+       "description": "Free information on income-tax breaks in India, with calculators that run in your browser. "
+                      "Information, not advice; not affiliated with the Income Tax Department.",
+       "publishingPrinciples": ABOUT_URL, "correctionsPolicy": ABOUT_URL, "sameAs": [REPO_URL]}
+ORG_REF = {"@id": ORG_ID}
+# FAQ answers that say nothing on their own (a break with no figure: build.py build_break(), and its Hindi version).
+# They stay on the page but are left out of the FAQPage markup (tests/seo_check.py compares with the same rule).
+GENERIC_ANSWERS = {"It depends on your numbers.", "यह आपके आँकड़ों पर निर्भर है।"}
+_HUB = re.compile(r"(?:calculators/(?:[a-z0-9-]+/)?|topics/(?:[a-z0-9-]+/)?|guides/|states/|languages/|sections/)?")
+_CHECKED = re.compile(r"\b[Cc]hecked(?: on)?(?: <b>)? ?(\d{1,2} (?:January|February|March|April|May|June|July|August|"
+                      r"September|October|November|December) 20\d\d)\b")
+
+
+def is_hub(rel):
+    """A page that is mainly a list of links to other pages: CollectionPage rather than WebPage."""
+    return bool(_HUB.fullmatch(rel))
+
+
+def checked_dates(body):
+    """The ISO dates a page says it was checked on ("checked on 10 December 2026"), in <main>."""
+    a = body.find("<main")
+    m = body[a:body.find("</main>", a)] if a >= 0 else body
+    return sorted({datetime.datetime.strptime(d, "%d %B %Y").date().isoformat() for d in _CHECKED.findall(m)})
+
+
+def checked_date(body):
+    """The page's own checked date when it shows exactly one, else None: its dateModified and sitemap lastmod."""
+    d = checked_dates(body)
+    return d[0] if len(d) == 1 else None
+# ---- END
+
+
+def graph(url, title, desc, body, kind, modified, extra, lang="en-IN", published=None, hub=False):
+    """The page's JSON-LD: one @graph with WebApplication or Article, FAQPage and BreadcrumbList as they apply.
+    lang: the page's language (inLanguage); published: its first-published date (data/published.json); hub: a page of
+    links, marked up as a CollectionPage when nothing else on it carries a date."""
     faq, crumbs, h1 = scan_body(body)
-    org = {"@type": "Organization", "name": C.SITE_NAME, "url": C.SITE + "/"}
-    g = []
+    org = ORG_REF
+    published = min(published or modified, modified)
+    g = [dict(ORG)]
     if kind == "tool":
         g.append({"@type": "WebApplication", "name": h1 or title, "url": url, "description": desc,
                   "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "isAccessibleForFree": True,
-                  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "inLanguage": "en-IN",
-                  "dateModified": modified, "publisher": org})
+                  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "inLanguage": lang,
+                  "datePublished": published, "dateModified": modified, "publisher": org})
     elif kind in ("break", "guide"):
         g.append({"@type": "Article", "headline": word_cut(h1 or title, 110), "description": desc, "url": url,
-                  "mainEntityOfPage": url, "datePublished": modified, "dateModified": modified, "inLanguage": "en-IN",
-                  "author": org, "publisher": org})
+                  "mainEntityOfPage": url, "image": OG_IMAGE, "datePublished": published, "dateModified": modified,
+                  "inLanguage": lang, "author": org, "publisher": org})
+    faq = [(q, a) for q, a in faq if a not in GENERIC_ANSWERS]
     if faq:
-        g.append({"@type": "FAQPage", "mainEntity": [
+        g.append({"@type": "FAQPage", "inLanguage": lang, "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]})
     # a breadcrumb item without a link is only allowed last (the current page)
     items = [(h, l) for i, (h, l) in enumerate(crumbs) if h or i == len(crumbs) - 1]
@@ -226,6 +271,18 @@ def graph(url, title, desc, body, kind, modified, extra):
             {"@type": "ListItem", "position": i + 1, "name": l, "item": _abs(h) if h else url}
             for i, (h, l) in enumerate(items)]})
     g += [{k: v for k, v in e.items() if k != "@context"} for e in extra]
+    # ---- BEGIN seo-schema S2/S4/S5 language, WebPage date, publisher references
+    for n in g[1:]:
+        if "inLanguage" in n:
+            n["inLanguage"] = lang
+        if n.get("@type") == "WebSite":
+            n.setdefault("@id", SITE_ID)
+            n.setdefault("publisher", ORG_REF)
+    if not any("dateModified" in n for n in g):
+        g.append({"@type": "CollectionPage" if hub else "WebPage", "url": url, "name": title, "description": desc,
+                  "inLanguage": lang, "datePublished": published,
+                  "dateModified": modified, "publisher": ORG_REF})
+    # ---- END
     return {"@context": "https://schema.org", "@graph": g} if g else None
 
 

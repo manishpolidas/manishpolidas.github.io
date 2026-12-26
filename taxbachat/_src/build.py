@@ -627,7 +627,8 @@ def copy_assets():
             (dst / "i18n" / code / f"{key}.js").write_bytes(data)
             ASSETS[f"i18n/{code}/{key}.js"] = f"{C.BASE}assets/i18n/{code}/{key}.js?v={hashlib.md5(data).hexdigest()[:8]}"
     (dst / "favicon.svg").write_text(FAVICON)
-    for name, px, mask in (("icon-192.png", 192, False), ("icon-512.png", 512, False), ("icon-maskable-512.png", 512, True)):
+    for name, px, mask in (("icon-192.png", 192, False), ("icon-512.png", 512, False), ("icon-maskable-512.png", 512, True),
+                           ("apple-touch-icon.png", 180, True)):  # seo-schema S9: iOS rounds the corners itself, so full bleed
         (dst / name).write_bytes(icons.png(px, mask))
     ASSETS["favicon.svg"] = f"{C.BASE}assets/favicon.svg?v={hashlib.md5(FAVICON.encode()).hexdigest()[:8]}"
 
@@ -797,6 +798,9 @@ def page(rel, title, desc, body, scripts=(), ld=None, lang="en-IN", head="", kin
     are built here too, and each published one (coverage at least the language's minimum) is written; all of them then
     carry the hreflang links and data-langs (the picker's list) of exactly the versions that were published."""
     code = next((c for c in I18N.codes() if rel == f"offline/{c}/"), None)  # a page in a language, not a version
+    # ---- BEGIN seo-schema S4 checked date: a page that shows one "checked on" date carries it as its dateModified
+    modified = modified or seo.checked_date(body)
+    # ---- END
     docs = [_render(rel, title, desc, body, scripts, ld, lang, head, kind, modified, code)]
     if lang == "en-IN" and code is None:
         en = dict(title=title, desc=desc, body=body, scripts=scripts, head=head, kind=kind, modified=modified)
@@ -826,8 +830,14 @@ def _render(rel, title, desc, body, scripts, ld, lang, head, kind, modified, cod
     listed = (title, desc)  # as given, for llms.txt
     title, desc = seo.fit_title(title), seo.fit_desc(desc)
     modified = modified or C.UPDATED
+    # ---- BEGIN seo-schema S2/S4 the page's language and first-published date for its JSON-LD
+    # the language guides (tools/languages.py) keep en-IN on <html> but pass their article's language as lang
+    ld_lang = i18n.get(code)["tag"] if code else lang
+    first_pub = PUBLISHED.get(rel, modified)
+    # ---- END
     ld = seo.graph(url, title, desc, body, kind or seo.page_kind(rel), modified,
-                   [ld] if isinstance(ld, dict) else list(ld or []))
+                   [ld] if isinstance(ld, dict) else list(ld or []),
+                   lang=ld_lang, published=first_pub, hub=seo.is_hub(version_of or rel))
     pf = ["barlow-latin-400-normal.woff2", "barlow-latin-600-normal.woff2", "barlow-latin-700-normal.woff2"]
     h1 = re.search(r"<h1[^>]*>(.*?)</h1>", body, re.S)
     if h1 and "₹" in h1.group(1):  # the rupee sign falls back to Barlow 700 (latin-ext): preload it so the heading does not reflow when it arrives
@@ -853,6 +863,7 @@ def _render(rel, title, desc, body, scripts, ld, lang, head, kind, modified, cod
     elif code:
         inner = I18N.mark(code, inner)
     sm = code or next((c for c in I18N.codes() if i18n.get(c)["tag"] == lang), "en")
+    PUBLISHED_SEEN[rel] = first_pub  # ---- seo-schema S4: only pages that are written
     return dict(rel=rel, url=url, code=code, sitemap=sm, modified=modified, title=title, desc=desc, listed=listed,
                 version=version_of, parts=(
         f'<!DOCTYPE html><html lang="{hl}"{dr} data-base="{C.BASE}" data-site="{C.SITE}" data-rateq="{C.RATE_QTR['end']}|{C.RATE_QTR['label']}"',
@@ -862,12 +873,39 @@ def _render(rel, title, desc, body, scripts, ld, lang, head, kind, modified, cod
         f'<meta property="og:type" content="website"><meta property="og:site_name" content="{C.SITE_NAME}">'
         f'<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">'
         f'<meta property="og:url" content="{E(url)}"><meta property="og:locale" content="{lang.split("-")[0]}_IN">'
-        f'<meta name="twitter:card" content="summary"><meta name="theme-color" content="#E4E6E9">{THEME_JS}'
+        f'{SHARE_META}{THEME_META}{THEME_JS}'
         f'<link rel="icon" href="{ASSETS["favicon.svg"]}" type="image/svg+xml">'
-        f'<link rel="manifest" href="{C.BASE}manifest.webmanifest"><link rel="apple-touch-icon" href="{C.BASE}assets/icon-192.png">{pre}'
+        f'<link rel="manifest" href="{C.BASE}manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="{C.BASE}assets/apple-touch-icon.png">{pre}'
         f'<link rel="stylesheet" href="{ASSETS["site.css"]}">',
         f'{head}{ldj}</head>'
         f'<body>{inner}{js}</body></html>\n'))
+
+
+# ---- BEGIN seo-schema S3/S9 share image, theme colours, first-published dates
+# One share image for every page (static/og-default.png, drawn by `python3 icons.py og`), absolute as crawlers need it.
+SHARE_META = (f'<meta property="og:image" content="{seo.OG_IMAGE}"><meta property="og:image:type" content="image/png">'
+              f'<meta property="og:image:width" content="{seo.OG_W}"><meta property="og:image:height" content="{seo.OG_H}">'
+              f'<meta property="og:image:alt" content="{E(seo.OG_ALT)}"><meta name="twitter:card" content="summary_large_image">')
+# The browser bar before site.js runs: the light or dark page background by the system setting; site.js paintMeta()
+# then sets both to the look and mode in use.
+THEME_META = ('<meta name="theme-color" content="#E4E6E9" media="(prefers-color-scheme: light)">'
+              '<meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)">')
+PUBLISHED_FILE = HERE / "data" / "published.json"
+# rel -> the date a page was first built: seeded once from each page's dateModified, new pages get their first build's
+# date; dateModified stays the page's checked date (seo.graph() keeps datePublished at or before it).
+PUBLISHED = json.loads(PUBLISHED_FILE.read_text(encoding="utf-8")) if PUBLISHED_FILE.exists() else {}
+PUBLISHED_SEEN = {}
+
+
+def save_published():
+    """Adds this build's new pages to data/published.json; existing dates never change, pages no longer built stay."""
+    new = {k: v for k, v in PUBLISHED_SEEN.items() if k not in PUBLISHED}
+    if new or not PUBLISHED_FILE.exists():
+        allp = dict(sorted({**PUBLISHED, **new}.items()))
+        PUBLISHED_FILE.write_text("{\n" + ",\n".join(f" {json.dumps(k)}: {json.dumps(v)}" for k, v in allp.items())
+                                  + "\n}\n", encoding="utf-8")
+        PUBLISHED.update(new)
+# ---- END
 
 
 def _emit(d, alts, langs):
@@ -3177,6 +3215,7 @@ def main():
     build_files()
     build_sitemap()
     build_pwa()
+    save_published()  # seo-schema S4
     print(f"{len(BR)} breaks, {len(SITEMAP)} pages written to {OUT}")
     stale_lint()
 

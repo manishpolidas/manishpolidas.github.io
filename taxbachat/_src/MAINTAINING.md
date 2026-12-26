@@ -252,6 +252,17 @@ Each `Q` repeats only figures that are in `data/*.py` or names in `s` where else
 - When a row is resolved, set its status with the date and the source, set the item's status to "resolved" (it then
   leaves the page) and update the same counts.
 
+## Structured data and share image
+
+- `seo.py` `graph()` writes each page's JSON-LD: one Organization node (`seo.ORG`, about page as its policies, the
+  GitHub repository as its only sameAs) that every author and publisher points at, `inLanguage` from the page's
+  language, and a WebPage (CollectionPage for hubs, `seo.is_hub()`) on pages with no Article or WebApplication.
+- `data/published.json` holds each page's first-published date (datePublished). The build adds new pages with their
+  first build's date and never changes an existing one: commit it with the page. dateModified is the page's checked
+  date: a page that shows one "checked on" date uses it when no `modified` is given.
+- The share image is `static/og-default.png`; redraw it with `python3 icons.py og` (needs Pillow) and commit it.
+- `tests/seo_schema.py` checks all of this on the built site.
+
 ## Before putting a batch live
 
 Run `python3 tests/release_gate.py` (an hour and a half on a busy machine; it runs `tests/all.py` four times, one after another, since each

@@ -85,3 +85,43 @@ def png(px, maskable=False):
 
     return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", px, px, 8, 6, 0, 0, 0))
             + chunk(b"IDAT", zlib.compress(bytes(raw), 9)) + chunk(b"IEND", b""))
+
+
+# ---- BEGIN seo-schema S3 share image
+OG_PATH = "static/og-default.png"
+
+
+def og_png():
+    """The 1200 x 630 share image (og:image) as PNG bytes: the logo, the site name and its tagline on the page
+    background, in the site's own Barlow faces. Needs Pillow; run once with `python3 icons.py og` and commit the file
+    (the build only copies it)."""
+    import io
+    from pathlib import Path
+    from PIL import Image, ImageDraw, ImageFont
+    fonts = Path(__file__).resolve().parent / "static" / "fonts"
+    W, H, bg, ink, muted, acc = 1200, 630, (228, 230, 233), (0, 0, 0), (88, 93, 101), (255, 74, 0)
+    im = Image.new("RGB", (W, H), bg)
+    logo = Image.open(io.BytesIO(png(200))).convert("RGBA")
+    im.paste(logo, (96, 120), logo)
+    d = ImageDraw.Draw(im)
+    big = ImageFont.truetype(str(fonts / "barlow-latin-700-normal.woff2"), 132)
+    tag = ImageFont.truetype(str(fonts / "barlow-latin-600-normal.woff2"), 52)
+    small = ImageFont.truetype(str(fonts / "barlow-latin-600-normal.woff2"), 34)
+    d.text((340, 128), "TaxBachat", font=big, fill=ink)
+    d.text((96, 380), "Every income-tax break,", font=tag, fill=ink)
+    d.text((96, 444), "free and private", font=tag, fill=acc)
+    d.rectangle((0, H - 18, W, H), fill=acc)
+    d.text((96, 540), "Information, not advice. Runs in your browser.", font=small, fill=muted)
+    out = io.BytesIO()
+    im.quantize(colors=64).save(out, "PNG", optimize=True)
+    return out.getvalue()
+
+
+if __name__ == "__main__":
+    import sys
+    from pathlib import Path
+    if sys.argv[1:] == ["og"]:
+        p = Path(__file__).resolve().parent / OG_PATH
+        p.write_bytes(og_png())
+        print(f"{p}: {p.stat().st_size} bytes")
+# ---- END

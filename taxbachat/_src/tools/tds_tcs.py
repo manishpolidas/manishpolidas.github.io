@@ -405,6 +405,7 @@ def tools(ui):
         empty="Pick an answer to each question above.",
         out_title="Your PAN-Aadhaar steps",
         related=["claim-a-tds-refund", "check-ais-and-form-26as"],
+        next=[("pan-quoting-checker", "Which transactions need your PAN, or Form 97 without one", "en")],  # round-65 pan-quoting-checker
         css=css,
         sections=[
             ("Who must link", ui.bullets([

@@ -585,7 +585,8 @@ def tools(ui):
     )
     out.append(dict(
         slug="dividend-tax-calculator",
-        next=[("advance-tax-calculator", "Advance tax on dividends"), ("income-tax-calculator", "Your full income tax")],
+        next=[("advance-tax-calculator", "Advance tax on dividends"), ("income-tax-calculator", "Your full income tax"),
+              ("reit-invit-distribution-calculator", "Tax on REIT and InvIT payouts")],  # round-64 reit-invit-distribution-calculator
         group="invest",
         also=["tax"],
         order=14,

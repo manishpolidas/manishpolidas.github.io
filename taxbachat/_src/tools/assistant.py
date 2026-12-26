@@ -2091,6 +2091,21 @@ Q("bonus-rights-demerger-cost", "invest", "What is the cost and holding period o
   kw="bonus rights demerger cost acquisition holding period allotment entitlement renounce net book value net worth 90(6) 73 2(101)",
   s=["itd"], ck="2026-12-26")
 # ---- END round-64 corporate-action-cost-calculator
+# ---- BEGIN round-64 reit-invit-distribution-calculator (section 223, Schedule V Sl. 3 to 5, sections 92(2)(k) and 72(4) of the 2025 Act; old 115UA, 10(23FD), 56(2)(xii), 48)
+Q("reit-invit-payout-tax", "invest", "Is the payout from a REIT or InvIT taxable?",
+  "Partly. Each part keeps the nature it had in the trust (section 223(1) of the 2025 Act, old 115UA). Interest the trust got "
+  "from its project companies and a REIT's rent from property it owns directly are taxed at your slab rate; so is a dividend from "
+  "a company that chose the lower tax rate of section 200 (old 115BAA). Schedule V, Sl. 5 (old 10(23FD)) exempts the rest: the "
+  "dividend from a company that did not choose it, and income the trust has already paid tax on. A repayment of debt or capital "
+  "is not taxed until the repayments on a unit since issue pass its issue price (the specified sum, section 92(2)(k), old "
+  "56(2)(xii)); until then it comes off your cost of the units (section 72(4), old 48). The trust deducts TDS at 10% from a "
+  "resident's interest, rent and taxable dividend (section 393(1), Table Sl. 4(ii)).",
+  tl=["reit-invit-distribution-calculator", "dividend-tax-calculator"],
+  alt=["reit dividend taxable", "invit distribution tax", "reit repayment of debt taxable", "business trust income unit holder",
+       "reit interest tax", "invit tds", "return of capital reit tax", "specified sum business trust", "56(2)(xii)", "10(23fd)"],
+  kw="reit invit business trust unit holder distribution interest dividend rent repayment debt capital specified sum 92(2)(k) 223 115ua 10(23fd) cost",
+  s=["itd"], ck="2026-12-26")
+# ---- END round-64 reit-invit-distribution-calculator
 
 
 def _curly(x):

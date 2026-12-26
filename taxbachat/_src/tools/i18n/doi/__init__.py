@@ -92,6 +92,10 @@ P_ORDER.insert(0, "property-buyer-checklist")
 SLUGS.append("defective-return-checker")
 P_ORDER.insert(0, "defective-return-checker")
 # ---- END round-64 defective-return-checker
+# ---- BEGIN round-64 reit-invit-distribution-calculator
+SLUGS.append("reit-invit-distribution-calculator")
+P_ORDER.insert(0, "reit-invit-distribution-calculator")
+# ---- END round-64 reit-invit-distribution-calculator
 # ---- BEGIN round-64 lock-in-break-tax-checker
 SLUGS.append("lock-in-break-tax-checker")
 P_ORDER.insert(0, "lock-in-break-tax-checker")

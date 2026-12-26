@@ -34,6 +34,7 @@ def tools(ui):
     return [dict(
         slug="capital-gain-type-finder",
         group="invest", also=["filing"], order=37,
+        next=[("reit-invit-distribution-calculator", "Tax on REIT and InvIT payouts")],  # round-64 reit-invit-distribution-calculator
         who=["inv", "home"],
         name="Is my gain short-term or long-term?",
         blurb="Enter what you sold and the two dates. See the holding period, whether the gain is short-term or long-term, and the calculator to use.",

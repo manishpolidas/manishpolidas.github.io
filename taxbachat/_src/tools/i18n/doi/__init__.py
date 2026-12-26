@@ -92,6 +92,10 @@ P_ORDER.insert(0, "defective-return-checker")
 SLUGS.append("lock-in-break-tax-checker")
 P_ORDER.insert(0, "lock-in-break-tax-checker")
 # ---- END round-64 lock-in-break-tax-checker
+# ---- BEGIN round-64 amt-calculator
+SLUGS.append("amt-calculator")
+P_ORDER.insert(0, "amt-calculator")
+# ---- END round-64 amt-calculator
 CALC = {s: load(s) for s in SLUGS}
 
 

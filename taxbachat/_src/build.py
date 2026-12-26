@@ -1532,6 +1532,11 @@ GUIDE_CALC.update({
     "pension-plans-from-insurers": ("lock-in-break-tax-checker", "tax on a surrender or pension"),
 })
 # ---- END round-64 lock-in-break-tax-checker
+# ---- BEGIN round-64 amt-calculator (an LLP claiming section 140 pays alternate minimum tax, section 206(2))
+GUIDE_CALC.update({
+    "startup-tax-holiday": ("amt-calculator", "alternate minimum tax on an LLP's tax holiday"),
+})
+# ---- END round-64 amt-calculator
 
 
 def guide_calc(b):

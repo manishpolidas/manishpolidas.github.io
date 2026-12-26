@@ -90,6 +90,10 @@ P_ORDER.insert(0, "defective-return-checker")
 SLUGS.append("lock-in-break-tax-checker")
 P_ORDER.insert(0, "lock-in-break-tax-checker")
 # ---- END round-64 lock-in-break-tax-checker
+# ---- BEGIN round-64 amt-calculator
+SLUGS.append("amt-calculator")
+P_ORDER.insert(0, "amt-calculator")
+# ---- END round-64 amt-calculator
 CALC = {s: load(s) for s in SLUGS}
 assert set(P_ORDER) <= set(SLUGS) and not [s for s in SLUGS if s not in P_ORDER and CALC[s].P]
 PAGES = {s: CALC[s].PAGE for s in SLUGS}

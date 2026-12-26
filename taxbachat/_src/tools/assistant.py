@@ -2016,6 +2016,22 @@ Q("defective-return-notice", "filing", "I got a notice that my income tax return
   kw="defective return notice 139(9) 263(7) rule 166 invalid 15 days schedule blank audit report mat amt updated return",
   s=["itd"], ck="2026-12-25")
 # ---- END round-64 defective-return-checker
+# ---- BEGIN round-64 corporate-action-cost-calculator (sections 90(5)-(6), 73(1) Table Sl. No. 14-15 and 2(101) of the 2025 Act; old 55(2)(aa), 49(2C)-(2D), 2(42A))
+Q("bonus-rights-demerger-cost", "invest", "What is the cost and holding period of bonus shares, rights shares or shares from a demerger?",
+  "Under the Income-tax Act, 2025: bonus shares cost nil and are held from the date of allotment (section 90(6)(d), old "
+  "55(2)(aa); section 2(101)); your original shares keep what you paid and their own date. Rights shares you take cost what "
+  "you paid for them and are held from the date of allotment (section 90(6)(c)); a rights entitlement you sell or give up "
+  "costs nil and is held from the date of the offer (section 90(6)(b)). In a demerger the new company’s shares cost A x B / C "
+  "of your original cost, where B is the net book value of the assets moved and C the net worth of the company just before "
+  "the demerger (section 73, Table: Sl. No. 14, old 49(2C)); the original shares keep the rest (Sl. No. 15). Shares from a "
+  "demerger by an Indian company carry the date you bought the original shares. Use the company’s published figures.",
+  tl=["corporate-action-cost-calculator", "capital-gain-type-finder", "share-capital-gains-calculator"],
+  alt=["bonus shares cost of acquisition", "bonus share holding period", "rights issue cost of acquisition",
+       "rights entitlement sold tax", "demerger cost of acquisition", "demerger cost split", "cost of shares after demerger",
+       "bonus shares long term or short term", "55(2)(aa)", "49(2c) demerger", "bonus share ka cost kya hai"],
+  kw="bonus rights demerger cost acquisition holding period allotment entitlement renounce net book value net worth 90(6) 73 2(101)",
+  s=["itd"], ck="2026-12-26")
+# ---- END round-64 corporate-action-cost-calculator
 
 
 def _curly(x):

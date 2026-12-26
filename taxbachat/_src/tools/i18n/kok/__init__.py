@@ -85,6 +85,10 @@ P_ORDER.insert(0, "property-buyer-checklist")
 SLUGS.append("defective-return-checker")
 P_ORDER.insert(0, "defective-return-checker")
 # ---- END round-64 defective-return-checker
+# ---- BEGIN round-64 corporate-action-cost-calculator
+SLUGS.append("corporate-action-cost-calculator")
+P_ORDER.insert(0, "corporate-action-cost-calculator")
+# ---- END round-64 corporate-action-cost-calculator
 CALC = {s: load(s) for s in SLUGS}
 
 

@@ -2384,6 +2384,21 @@ Q("new-employee-deduction-amount", "biz", "How much extra deduction do I get for
   kw="80jjaa 146 additional employee cost new hires employees 30% 240 days 150 days pay limit epf form 34 10da headcount",
   s=["itd"], ck="2026-12-26")
 # ---- END round-65 new-employee-deduction-calculator
+# ---- BEGIN round-65 letting-income-head-checker (heads for letting income: sections 20(1), 20(2), 26(4), 92(2)(f) and (g), 93(1)(c) of the 2025 Act)
+Q("letting-income-head", "money", "Is rent from a furnished flat or a factory with machinery house property or other income?",
+  "Rent from a building you own is income from house property (section 20(1) of the Income-tax Act, 2025), and letting a "
+  "residential house by its owner is taxed only as house property (section 26(4)). Hire charges for furniture, machinery or plant "
+  "you own are income from other sources unless hiring is your business (section 92(2)(f)), and so is rent for a building let "
+  "with them when it can't be let without them (section 92(2)(g)). Under other sources you deduct insurance, municipal tax, "
+  "repairs and depreciation, not the 30% (section 93(1)(c)). A furnished house that can't be let without its furniture is "
+  "unsettled between the two rules; a separate rent for the furniture avoids the question.",
+  tl=["letting-income-head-checker", "rental-income-tax-calculator", "income-heads-finder"],
+  alt=["furnished flat rent head of income", "composite rent house property or other sources", "machinery let with building tax",
+       "hire charges income head", "is rent business income", "sublet income tax head", "factory let with machinery tax",
+       "rent from business centre head", "letting income other sources"],
+  kw="letting rent hire furniture machinery plant building inseparable composite house property other sources business 92(2)(g) 26(4) sublet",
+  s=["itd"], ck="2026-12-26")
+# ---- END round-65 letting-income-head-checker
 
 
 def _curly(x):

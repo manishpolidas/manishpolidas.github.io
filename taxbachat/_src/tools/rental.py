@@ -84,7 +84,8 @@ def _let(ui):
         form=form, css=CSS,
         script="t/rent-let.js",
         example={"rent": "30000", "mtax": "20000", "int": "200000", "salary": "1500000", "months": "12"},
-        next=[("multiple-properties-tax-calculator", "Tax on more than one house"), ("home-loan-tax-calculator", "Home loan tax benefit"), ("old-vs-new", "Old regime or new?")],
+        next=[("multiple-properties-tax-calculator", "Tax on more than one house"), ("home-loan-tax-calculator", "Home loan tax benefit"), ("old-vs-new", "Old regime or new?"),
+              ("letting-income-head-checker", "Let it furnished or with machinery? Check the head of income", "en")],  # round-65 letting-income-head-checker
         related=["30-percent-deduction-on-rent", "municipal-taxes-on-a-rented-home", "interest-on-a-let-out-home",
                  "house-property-loss-against-salary", "arrears-and-unrealised-rent", "co-own-a-rental", "pre-construction-interest"],
         sections=[
@@ -187,7 +188,8 @@ def _multi(ui):
         ],
         assume="Each home is owned by you alone. Property tax is counted only for homes taxed on rent. The expected rent you enter is taken as the rent it could fetch. "
                "A home you tick as let out cannot be self-occupied, even if it was let for a short time.",
-        next=[("rent-arrears-calculator", "Tax on rent arrears received late")],  # round-64 rent-arrears-calculator
+        next=[("rent-arrears-calculator", "Tax on rent arrears received late"),  # round-64 rent-arrears-calculator
+              ("letting-income-head-checker", "Is the rent house property, business or other income?", "en")],  # round-65 letting-income-head-checker
         sources=[ACT, ACT_GAZ, FINACT, EFILE],
         verified=VERIFIED,
         empty="Add your homes and what each could fetch in rent.",

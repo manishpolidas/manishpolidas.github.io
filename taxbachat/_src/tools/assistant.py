@@ -2427,7 +2427,7 @@ Q("overseas-property-sale", "nri", "I sold a house abroad after coming back to I
   alt=["sold flat abroad tax in india", "foreign property sale capital gains india", "house abroad sale returning nri",
        "rnor sold property abroad", "uk flat sale indian tax", "us house sale tax india credit", "section 54 house abroad",
        "form 44 property sale abroad", "videsh mein ghar becha tax"],
-  kw="overseas foreign property house flat abroad sale capital gain rnor returning nri foreign tax credit form 44 form 67 dtaa 159 160 82 54",
+  kw="overseas foreign property house flat abroad capital gain rnor returning resident foreign tax credit form 44 form 67 dtaa 159 160 82 54",
   s=["itd"], ck="2026-12-26")
 # ---- END round-65 overseas-property-sale-calculator
 # ---- BEGIN round-65 unsold-property-rent-value-calculator (section 21(5), old 23(5), as the Finance Act, 2026 section 37 amended it)

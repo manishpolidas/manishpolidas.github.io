@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 246,
+ "count": 253,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -3558,6 +3558,40 @@
    "empty": "Enter your salary, then add the tax breaks you plan to use."
   },
   {
+   "slug": "letting-income-head-checker",
+   "name": "Is my rent house property, business or other income?",
+   "group": "money",
+   "blurb": "Let a building, a furnished flat, a factory with machinery or just equipment? See the head of income, its deductions and the calculator to use.",
+   "url": "https://manishpolidas.github.io/taxbachat/letting-income-head-checker/",
+   "keywords": [
+    "letting income head",
+    "rent house property or business",
+    "furnished house rent tax",
+    "hire of machinery income",
+    "composite rent",
+    "inseparable letting",
+    "sublet income tax",
+    "income from other sources rent",
+    "92(2)(g)",
+    "26(4)",
+    "business centre rent",
+    "plant on hire"
+   ],
+   "example": {
+    "what": "fx",
+    "kind": "com",
+    "own": "own",
+    "sep": "insep",
+    "biz": "no",
+    "rent": "1200000",
+    "mtax": "60000",
+    "bdep": "150000",
+    "fdep": "200000",
+    "rep": "40000"
+   },
+   "empty": "Pick what you let."
+  },
+  {
    "slug": "reinvestment-deadline-tracker",
    "name": "Reinvestment deadline tracker",
    "group": "invest",
@@ -3684,6 +3718,44 @@
     "tds": "196950"
    },
    "empty": "Enter your gains to see the tax and the refund."
+  },
+  {
+   "slug": "overseas-property-sale-calculator",
+   "name": "Overseas property sale calculator",
+   "group": "nri",
+   "blurb": "Sold a house or plot abroad? India’s gain and tax, a new house in India, the credit for foreign tax, and whether RNOR years are taxed.",
+   "url": "https://manishpolidas.github.io/taxbachat/overseas-property-sale-calculator/",
+   "keywords": [
+    "foreign property sale",
+    "house abroad",
+    "sell property abroad",
+    "overseas property capital gains",
+    "returning nri property",
+    "rnor property sale",
+    "foreign tax credit property",
+    "form 44",
+    "form 67",
+    "section 54 foreign",
+    "54 house abroad",
+    "dtaa property",
+    "uk flat sale",
+    "us house sale"
+   ],
+   "example": {
+    "st": "ror",
+    "inind": "no",
+    "salary": "3000000",
+    "regime": "new",
+    "asset": "house",
+    "pdate": "2015-06-10",
+    "pcost": "12000000",
+    "sdate": "2026-08-14",
+    "sprice": "20000000",
+    "tcost": "200000",
+    "ftax": "800000",
+    "dtaa": "y"
+   },
+   "empty": "Enter the purchase, the sale and your status to see the Indian tax."
   },
   {
    "slug": "dtaa-benefit-checker",
@@ -3988,6 +4060,44 @@
     "years": "10"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "inherited-gifted-asset-cost-finder",
+   "name": "Inherited or gifted asset: what is my cost and holding date?",
+   "group": "invest",
+   "blurb": "Got a house, gold or shares by gift, will or inheritance? Find the cost the Act gives you and the date your holding period starts.",
+   "url": "https://manishpolidas.github.io/taxbachat/inherited-gifted-asset-cost-finder/",
+   "keywords": [
+    "inherited property cost",
+    "cost of inherited asset",
+    "previous owner cost",
+    "gifted property cost",
+    "holding period inherited property",
+    "49(1)",
+    "73(1)",
+    "inherited gold cost",
+    "inherited shares cost",
+    "fair market value 1 april 2001",
+    "huf partition cost",
+    "will property capital gain",
+    "cost of acquisition gift"
+   ],
+   "example": {
+    "asset": "land",
+    "route": "inh",
+    "rdate": "2022-08-10",
+    "h1": "chain",
+    "d1": "2009-03-01",
+    "h2": "buy",
+    "d2": "1998-06-15",
+    "c2": "400000",
+    "fmv01": "650000",
+    "sdv01": "600000",
+    "i1": "300000",
+    "imp": "200000",
+    "sdate": "2026-11-20"
+   },
+   "empty": "Pick the asset and how it came to you."
   },
   {
    "slug": "farmland-sale-checker",
@@ -4367,6 +4477,44 @@
     "rdate": "2026-10-01"
    },
    "empty": "Enter your tax and what has been paid to see the refund."
+  },
+  {
+   "slug": "damaged-property-insurance-gain-calculator",
+   "name": "Is the insurance money for my damaged house or asset taxed?",
+   "group": "invest",
+   "blurb": "A fire, flood, earthquake or riot damaged your house, jewellery or other asset and the insurer paid? See if section 67(2) taxes it, the gain or loss and the year.",
+   "url": "https://manishpolidas.github.io/taxbachat/damaged-property-insurance-gain-calculator/",
+   "keywords": [
+    "insurance claim capital gain",
+    "fire insurance claim tax",
+    "flood insurance claim tax",
+    "insurance money destroyed asset",
+    "section 67(2)",
+    "45(1A)",
+    "insurance claim taxable",
+    "house damaged insurance tax",
+    "earthquake insurance claim tax",
+    "riot damage insurance tax",
+    "jewellery insurance claim tax",
+    "car insurance claim taxable"
+   ],
+   "example": {
+    "item": "house",
+    "use": "personal",
+    "extent": "full",
+    "cause": "fire",
+    "payer": "insurer",
+    "ddate": "2026-05-20",
+    "rdate": "2026-11-10",
+    "pay": "2500000",
+    "acq": "buy",
+    "bdate": "2018-06-15",
+    "cost": "1500000",
+    "salary": "1500000",
+    "res": "res",
+    "regime": "new"
+   },
+   "empty": "Pick the asset, the cause and who paid."
   },
   {
    "slug": "msme-payment-tracker",
@@ -5661,6 +5809,44 @@
    "empty": "Answer the questions about the company and the loan."
   },
   {
+   "slug": "new-employee-deduction-calculator",
+   "name": "New employee deduction calculator (section 146, old 80JJAA)",
+   "group": "business",
+   "blurb": "Which new hires earn the extra 30% deduction, the deduction for each of the three years, and the tax it saves.",
+   "url": "https://manishpolidas.github.io/taxbachat/new-employee-deduction-calculator/",
+   "keywords": [
+    "80jjaa",
+    "section 146",
+    "new employees",
+    "additional employee cost",
+    "new hires",
+    "30% deduction",
+    "employment generation",
+    "form 34",
+    "form 10da",
+    "240 days",
+    "150 days",
+    "25000 per month",
+    "epf",
+    "headcount",
+    "hiring"
+   ],
+   "example": {
+    "aud": "yes",
+    "open": "10",
+    "close": "15",
+    "n_1": "4",
+    "pay_1": "20000",
+    "join_1": "2026-05-01",
+    "n_2": "1",
+    "pay_2": "30000",
+    "join_2": "2026-06-01",
+    "ent": "firm",
+    "profit": "4000000"
+   },
+   "empty": "Enter your headcount and at least one group of new hires."
+  },
+  {
    "slug": "pro-other-income-plan",
    "name": "Other income and capital gains plan",
    "group": "salary",
@@ -5736,6 +5922,49 @@
     "ass": "2000000"
    },
    "empty": "Enter the income in the order to see the penalty."
+  },
+  {
+   "slug": "preliminary-expenses-writeoff-calculator",
+   "name": "Preliminary expenses write-off calculator (section 44, old 35D)",
+   "group": "business",
+   "blurb": "The five-year write-off for set-up, expansion, voluntary retirement and merger costs: the 5% cap, the yearly table and the 2026-27 deduction.",
+   "url": "https://manishpolidas.github.io/taxbachat/preliminary-expenses-writeoff-calculator/",
+   "keywords": [
+    "preliminary expenses",
+    "35d",
+    "section 44",
+    "35dd",
+    "35dda",
+    "section 52",
+    "amortisation",
+    "one fifth",
+    "five years",
+    "project report",
+    "feasibility report",
+    "market survey",
+    "voluntary retirement scheme",
+    "vrs expenses",
+    "amalgamation expenses",
+    "demerger expenses",
+    "cost of project",
+    "capital employed",
+    "form 5",
+    "pre-operative expenses"
+   ],
+   "example": {
+    "ent": "co",
+    "case": "start",
+    "y44": "2026",
+    "rep": "600000",
+    "legal": "100000",
+    "moa": "200000",
+    "issue": "300000",
+    "proj": "20000000",
+    "capemp": "15000000",
+    "vrs": "500000",
+    "yvrs": "2026"
+   },
+   "empty": "Enter the costs, and the project cost for the 5% cap."
   },
   {
    "slug": "pro-investment-plan",
@@ -6367,6 +6596,37 @@
     "salary": "1500000"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "unsold-property-rent-value-calculator",
+   "name": "Unsold property rent value calculator",
+   "group": "business",
+   "blurb": "Builder or dealer with finished, unsold units? See until when their rent value is nil and the tax on them after that.",
+   "url": "https://manishpolidas.github.io/taxbachat/unsold-property-rent-value-calculator/",
+   "keywords": [
+    "unsold flats",
+    "unsold inventory",
+    "builder",
+    "real estate developer",
+    "stock-in-trade",
+    "section 23(5)",
+    "section 21(5)",
+    "notional rent",
+    "deemed let out",
+    "completion certificate",
+    "annual value nil",
+    "unsold stock house property"
+   ],
+   "example": {
+    "hold": "stock",
+    "cy": "2024",
+    "units": "10",
+    "rent": "25000",
+    "mtax": "6000",
+    "ent": "co",
+    "other": "50000000"
+   },
+   "empty": "Enter the rent each unit could fetch a month."
   },
   {
    "slug": "updated-return-calculator",

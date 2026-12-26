@@ -1,0 +1,10 @@
+{
+ "_about": "Input sets for reit-invit-distribution-calculator (tools/reit_invit.py, static/t/reit-invit.js) in every language; add-only.",
+ "reit-invit-distribution-calculator": [
+  "@example", "", "rep=4000&issue=100", "rep=4000&units=1000",
+  "int=6000&div=2000&spv=no&rep=4000&units=1000&issue=100&prev=20&cost=95&inc=1500000",
+  "rep=30000&units=1000&issue=100&prev=95&cost=10", "rep=10000&units=1000&issue=100&prev=110&taxed=10&cost=50",
+  "rep=50000&units=1000&issue=100&cost=30", "rep=2350&units=1000&issue=100&cost=100",
+  "div=10000&spv=yes&inc=2000000", "rent=12000&oth=3000&inc=500000&age=65", "rep=5000&units=500&issue=100"
+ ]
+}

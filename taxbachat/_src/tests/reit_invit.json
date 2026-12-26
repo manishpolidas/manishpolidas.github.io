@@ -1,0 +1,31 @@
+{
+ "page": "reit-invit-distribution-calculator/",
+ "fn": "reit-invit-distribution-calculator",
+ "tol": 0,
+ "cases": [
+  {"name": "Nothing typed: empty", "in": {}, "expect": {"empty": true, "n.taxable": 0}},
+  {"name": "Repayment with no units: empty", "in": {"rep": 4000, "issue": 100}, "expect": {"empty": true}},
+  {"name": "Repayment with no issue price: empty", "in": {"rep": 4000, "units": 1000}, "expect": {"empty": true}},
+  {"name": "Example: interest 6,000, dividend 2,000 (company did not choose section 200), repayment 4,000 on 1,000 units issued at 100 with 20 repaid before. A = 24, below B = 100: nothing of the repayment taxed, 4,000 cuts the cost from 95 to 91. Taxable 6,000, exempt 2,000, TDS 10% of 6,000 = 600. New regime on 15,00,000: 1,05,000 + cess = 1,09,200; 15,06,000: 1,05,900 + cess = 1,10,136; extra 936. Old: 30% of 6,000 = 1,800 + cess = 1,872",
+   "in": {"int": 6000, "div": 2000, "spv": "no", "rep": 4000, "units": 1000, "issue": 100, "prev": 20, "cost": 95, "inc": 1500000},
+   "expect": {"n.taxable": 6000, "n.exempt": 2000, "n.spec": 0, "n.cut": 4000, "n.tds": 600, "n.newExtra": 936, "n.oldExtra": 1872, "n.newCost": 91, "verdict": "~₹6,000", "sub": "~₹4,000"}},
+  {"name": "Repayments pass the issue price: per unit 30 this year, 95 before, issue 100: A = 125, specified sum 25 a unit = 25,000 taxed; 5,000 cuts the cost from 10 to 5. No other income: no tax in either regime, no TDS",
+   "in": {"rep": 30000, "units": 1000, "issue": 100, "prev": 95, "cost": 10},
+   "expect": {"n.taxable": 25000, "n.spec": 25000, "n.cut": 5000, "n.tds": 0, "n.newExtra": 0, "n.oldExtra": 0, "n.newCost": 5}},
+  {"name": "C taxed in an earlier year: A = 110 + 10 = 120, B = 100, C = 10, specified sum 10 a unit = the whole 10,000; nothing cuts the cost",
+   "in": {"rep": 10000, "units": 1000, "issue": 100, "prev": 110, "taxed": 10, "cost": 50},
+   "expect": {"n.spec": 10000, "n.cut": 0, "n.newCost": 50}},
+  {"name": "Repayment not taxed (50 a unit) above the cost of 30: new cost shown as nil",
+   "in": {"rep": 50000, "units": 1000, "issue": 100, "cost": 30},
+   "expect": {"n.spec": 0, "n.cut": 50000, "n.newCost": 0, "notes": "~nil"}},
+  {"name": "Repayment 2.35 a unit: cost 100 becomes 97.65",
+   "in": {"rep": 2350, "units": 1000, "issue": 100, "cost": 100},
+   "expect": {"n.cut": 2350, "n.newCost": 97.65}},
+  {"name": "Dividend 10,000 from a company that chose section 200: taxed, TDS 1,000. New regime at 20,00,000: the next 10,000 at 25% = 2,500 + cess = 2,600; old at 30% = 3,000 + cess = 3,120",
+   "in": {"div": 10000, "spv": "yes", "inc": 2000000},
+   "expect": {"n.taxable": 10000, "n.exempt": 0, "n.tds": 1000, "n.newExtra": 2600, "n.oldExtra": 3120, "n.newCost": -1}},
+  {"name": "REIT rent 12,000 and other exempt income 3,000, other income 5,00,000: new regime under the rebate, extra 0; old: 5,00,000 is nil after the rebate, 5,12,000 gives 12,500 + 2,400 = 14,900 + cess = 15,496, extra 15,496",
+   "in": {"rent": 12000, "oth": 3000, "inc": 500000},
+   "expect": {"n.taxable": 12000, "n.exempt": 3000, "n.tds": 1200, "n.newExtra": 0, "n.oldExtra": 15496}}
+ ]
+}

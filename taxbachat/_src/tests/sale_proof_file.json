@@ -1,0 +1,134 @@
+{
+ "page": "future-sale-proof-file/",
+ "fn": "future-sale-proof-file",
+ "tol": 0,
+ "cases": [
+  {
+   "name": "Flat 85L + stamp 5.95L + brokerage 85k = 91.8L; SDV 90L within higher of 50k / 10% (8.5L); long-term from 21 Nov 2028; loan payment has no proof + 10 land papers = 11 missing",
+   "in": {
+    "asset": "land",
+    "bdate": "2026-11-20",
+    "price": 8500000,
+    "stamp": 595000,
+    "brok": 85000,
+    "sdv": 9000000,
+    "pdt_1": "2026-09-15",
+    "pamt_1": 850000,
+    "pmode_1": "bank",
+    "pprf_1": true,
+    "pdt_2": "2026-11-20",
+    "pamt_2": 7650000,
+    "pmode_2": "loan",
+    "pprf_2": false
+   },
+   "expect": {
+    "n.cost": 9180000,
+    "n.paid": 8500000,
+    "n.unpaid": 0,
+    "n.sdvtax": 0,
+    "n.missing": 11,
+    "n.lt": 24,
+    "verdict": "~11 proofs"
+   }
+  },
+  {
+   "name": "Flat 50L, SDV 60L: excess 10L > higher of 50k and 5L, taxed 10L (92(2)(m)(ii)(B))",
+   "in": {
+    "asset": "land",
+    "bdate": "2026-10-01",
+    "price": 5000000,
+    "sdv": 6000000,
+    "pdt_1": "2026-10-01",
+    "pamt_1": 5000000,
+    "pmode_1": "bank",
+    "pprf_1": true
+   },
+   "expect": {
+    "n.sdvtax": 1000000,
+    "n.sdvagr": 0,
+    "n.cost": 5000000
+   }
+  },
+  {
+   "name": "Agreement 1 Jun 2026 with 5L by bank that day: agreement-date SDV 54L used (92(4)(a)); excess 4L within 5L, nothing taxed",
+   "in": {
+    "asset": "land",
+    "bdate": "2026-10-01",
+    "agdate": "2026-06-01",
+    "price": 5000000,
+    "sdv": 6000000,
+    "sdva": 5400000,
+    "pdt_1": "2026-06-01",
+    "pamt_1": 500000,
+    "pmode_1": "bank",
+    "pprf_1": true,
+    "pdt_2": "2026-10-01",
+    "pamt_2": 4500000,
+    "pmode_2": "bank",
+    "pprf_2": true
+   },
+   "expect": {
+    "n.sdvagr": 1,
+    "n.sdvtax": 0
+   }
+  },
+  {
+   "name": "Same, but the agreement-day payment was cash: registration SDV 60L used, 10L taxed",
+   "in": {
+    "asset": "land",
+    "bdate": "2026-10-01",
+    "agdate": "2026-06-01",
+    "price": 5000000,
+    "sdv": 6000000,
+    "sdva": 5400000,
+    "pdt_1": "2026-06-01",
+    "pamt_1": 15000,
+    "pmode_1": "cash",
+    "pprf_1": true,
+    "pdt_2": "2026-10-01",
+    "pamt_2": 4985000,
+    "pmode_2": "bank",
+    "pprf_2": true
+   },
+   "expect": {
+    "n.sdvagr": 0,
+    "n.sdvtax": 1000000,
+    "n.cash": 0
+   }
+  },
+  {
+   "name": "Gold 3L in cash, all papers: complete, but cash of 2L or more barred for the seller (186)",
+   "in": {
+    "asset": "gold",
+    "bdate": "2026-12-01",
+    "price": 300000,
+    "pdt_1": "2026-12-01",
+    "pamt_1": 300000,
+    "pmode_1": "cash",
+    "pprf_1": true,
+    "dc_inv": true,
+    "dc_bank": true
+   },
+   "expect": {
+    "n.missing": 0,
+    "n.cash": 1,
+    "n.cost": 300000,
+    "verdict": "~complete"
+   }
+  },
+  {
+   "name": "Unlisted shares 10L, stamp 1,500, no payments: 10L unpaid, 5 papers + payment gap = 6 missing",
+   "in": {
+    "asset": "unl",
+    "bdate": "2026-12-01",
+    "price": 1000000,
+    "stamp": 1500
+   },
+   "expect": {
+    "n.cost": 1001500,
+    "n.unpaid": 1000000,
+    "n.missing": 6
+   }
+  }
+ ]
+}

@@ -125,6 +125,7 @@ def tools(ui):
         next=[("tcs-calculator", "Work out the TCS and the refund in detail"), ("credit-card-reward-calculator", "Paying by card? Rewards against fees", "en"),  # round-66 credit card link
              
               ("pan-quoting-checker", "Every transaction that needs your PAN", "en"),
+              ("future-sale-proof-file", "Bought a flat, gold or shares? Keep a sale proof file", "en"),  # round-67 future-sale-proof-file
               ("cash-rules-checker", "Can you pay or receive it in cash?", "en"),
               ("high-value-transaction-report-checker", "Which transactions are reported", "en")],
         sources=[ACT, FA26, pan_quoting.RULES, cash_rules.RULES, sft_report.RULES], verified=VERIFIED,

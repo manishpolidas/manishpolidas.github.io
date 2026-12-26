@@ -1,0 +1,96 @@
+{
+ "page": "why-is-my-tax-different/",
+ "fn": "why-is-my-tax-different",
+ "tol": 0,
+ "cases": [
+  {
+   "name": "Same 18L salary: A new regime, B old with 2L home-loan interest and 3.5L deductions. A: TI 17.25L, tax 1,45,000+4% = 1,50,800; B: TI 12L, 1,72,500+4% = 1,79,400",
+   "in": {
+    "rg_a": "new",
+    "age_a": 35,
+    "sal_a": 1800000,
+    "rg_b": "old",
+    "age_b": 35,
+    "sal_b": 1800000,
+    "hl_b": 200000,
+    "ded_b": 350000
+   },
+   "expect": {
+    "n.a": 150800,
+    "n.b": 179400,
+    "n.gap": 28600,
+    "n.d_rg": 114400,
+    "n.d_hl": -31200,
+    "n.d_ded": -54600,
+    "n.top": 0,
+    "verdict": "~more"
+   }
+  },
+  {
+   "name": "Identical 12L new regime: both nil after rebate, same tax",
+   "in": {
+    "rg_a": "new",
+    "sal_a": 1200000,
+    "rg_b": "new",
+    "sal_b": 1200000
+   },
+   "expect": {
+    "n.a": 0,
+    "n.b": 0,
+    "n.gap": 0,
+    "verdict": "~same tax"
+   }
+  },
+  {
+   "name": "B has 1L interest: TI 12.25L, tax 63,750 capped by marginal relief at 25,000 over 12L, +4% = 26,000, all from other income",
+   "in": {
+    "rg_a": "new",
+    "sal_a": 1200000,
+    "rg_b": "new",
+    "sal_b": 1200000,
+    "oth_b": 100000
+   },
+   "expect": {
+    "n.b": 26000,
+    "n.gap": 26000,
+    "n.d_oth": 26000,
+    "n.d_sal": 0
+   }
+  },
+  {
+   "name": "20L new regime, B with 1L employer NPS: 1,85,000 vs 1,65,000, +4% = 1,92,400 vs 1,71,600",
+   "in": {
+    "rg_a": "new",
+    "sal_a": 2000000,
+    "rg_b": "new",
+    "sal_b": 2000000,
+    "enps_b": 100000
+   },
+   "expect": {
+    "n.a": 192400,
+    "n.b": 171600,
+    "n.gap": -20800,
+    "n.d_enps": -20800,
+    "verdict": "~less"
+   }
+  },
+  {
+   "name": "Old regime 10L, 1.5L 80C, age 35 vs 62: TI 8L; 72,500 vs 70,000 (3L exemption), +4% = 75,400 vs 72,800",
+   "in": {
+    "rg_a": "old",
+    "age_a": 35,
+    "sal_a": 1000000,
+    "ded_a": 150000,
+    "rg_b": "old",
+    "age_b": 62,
+    "sal_b": 1000000,
+    "ded_b": 150000
+   },
+   "expect": {
+    "n.a": 75400,
+    "n.b": 72800,
+    "n.d_age": -2600
+   }
+  }
+ ]
+}

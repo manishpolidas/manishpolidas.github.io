@@ -283,6 +283,7 @@ def tools(ui):
         example={"plan": ex_plan, "as26": ex_26, "ais": ex_ais},
         related=["check-ais-and-form-26as", "claim-a-tds-refund", "reply-to-a-mismatch-notice", "rectification-request",
                  "claim-what-your-employer-missed", "savings-interest-80tta"],
+        next=[("missing-tds-chaser", "TDS cut but missing from Form 26AS? Chase it", "en")],  # round-67 missing-tds-chaser
         layout="stack",
         out_title="Your reconciliation",
         empty="Add at least one line to the first list and one to Form 26AS or the AIS.",

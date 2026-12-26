@@ -2651,6 +2651,31 @@ Q("couple-tax-split-optimiser", "family", "How should my spouse and I split the 
   kw="couple spouse husband wife joint home loan co-owner share split rent parents hra premium 80c 80d clubbing household",
   s=["itd"], ck="2026-12-26")
 # ---- END round-66 couple-tax-split-optimiser
+# ---- BEGIN round-67 after-filing-second-look (no section cited; links the revised return checker and return routes)
+Q("agent-filed-return-check", "filing", "An agent filed my return. How do I check it for fake deductions or a wrong refund account?",
+  "Log in to the e-filing portal yourself and open the filed return. Compare each deduction with what you really paid, "
+  "check that the refund bank account, mobile number and email are yours, that every income you had is shown, and that "
+  "the refund is not more than the tax you paid. A false claim is yours to answer for even if someone else filed it, so "
+  "fix it with a revised return while the year is open, and ask the filer for the proofs.",
+  tl=["after-filing-second-look", "revised-return-checker"],
+  alt=["ca filed my return wrong", "agent claimed fake deductions", "refund went to agent account", "check return filed by agent",
+       "itr filed by someone else", "bogus deduction in my itr", "wrong bank account in itr", "agent ne galat return bhara"],
+  kw="agent preparer filed return check fake bogus deduction refund account mobile email income left out revised",
+  s=["itd"], ck="2026-12-26")
+# ---- END round-67 after-filing-second-look
+# ---- BEGIN round-67 missing-tds-chaser (sections 390(5) and 401 of the 2025 Act, old 199 and 205; rules 203, 215)
+Q("tds-cut-not-in-26as", "filing", "TDS was deducted but it is not showing in my Form 26AS. What should I do?",
+  "Credit is given on what the deductor reports (rule 203 of the Income-tax Rules, 2026), so ask the deductor to pay "
+  "the tax and file or correct its TDS statement under your correct PAN, and to give you the certificate (Form No. 130 "
+  "for salary, 131 for most other TDS). Tax deducted and paid is paid on your behalf (section 390(5), old 199), and "
+  "section 401 (old 205) bars a demand on you for tax deducted from your income. Keep proof, follow up, and raise a "
+  "grievance on the portal if nothing changes.",
+  tl=["missing-tds-chaser", "tds-reconciliation", "ais-matcher"],
+  alt=["tds not reflecting in 26as", "tds deducted but not deposited", "employer not depositing tds", "tds missing in ais",
+       "form 16 tds not in 26as", "letter to deductor for tds", "tenant deducted tds not showing", "tds kata par 26as me nahi"],
+  kw="tds missing not reflecting 26as ais deducted not deposited deductor letter pan wrong section 401 205 390 199 certificate form 130 131",
+  s=["itd"], ck="2026-12-26")
+# ---- END round-67 missing-tds-chaser
 
 def _curly(x):
     if isinstance(x, str):

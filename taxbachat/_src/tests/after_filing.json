@@ -1,0 +1,37 @@
+{
+ "page": "after-filing-second-look/",
+ "fn": "after-filing-second-look",
+ "tol": 0,
+ "cases": [
+  {
+   "name": "Agent padded deductions, own account, refund above tax paid, filer's mobile, interest left out",
+   "in": {"regime": "old", "d_inv_c": 150000, "d_inv_p": 40000, "d_hra_c": 120000, "d_hra_p": 0, "refund": 60000,
+          "paid": 52000, "acc_ret": "7781", "acc_mine": "4321", "mob": "filer", "mail": "mine", "ver": "yes",
+          "i_int": "missing", "i_sal": "shown"},
+   "expect": {"n.d_inv": "more", "n.d_hra": "none", "n.refundHigh": 1, "n.account": 1, "n.mob": 1, "n.i_int": "missing",
+              "n.red": 6, "verdict": "~6 red flags"}
+  },
+  {
+   "name": "All matches, old regime, paid more than claimed -> amber only",
+   "in": {"regime": "old", "d_med_c": 25000, "d_med_p": 30000, "refund": 5000, "paid": 20000, "acc_ret": "4321",
+          "acc_mine": "4321", "mob": "mine", "mail": "mine", "ver": "yes", "i_sal": "shown"},
+   "expect": {"n.d_med": "less", "n.red": 0, "n.amber": 1, "verdict": "~1 thing to check"}
+  },
+  {
+   "name": "Clean return: claims equal payments, refund equals tax paid",
+   "in": {"regime": "old", "d_inv_c": 150000, "d_inv_p": 150000, "refund": 20000, "paid": 20000, "acc_ret": "1234",
+          "acc_mine": "001234", "mob": "mine", "mail": "mine", "ver": "yes", "i_sal": "shown"},
+   "expect": {"n.red": 0, "n.amber": 0, "verdict": "~No red flags in what you typed"}
+  },
+  {
+   "name": "New regime with old-regime deductions claimed -> regime mismatch check; unverified -> red",
+   "in": {"regime": "new", "d_inv_c": 50000, "d_inv_p": 50000, "ver": "no", "mob": "mine", "mail": "mine"},
+   "expect": {"n.regimeMix": 1, "n.unverified": 1, "n.red": 1}
+  },
+  {
+   "name": "Nothing typed -> empty",
+   "in": {"regime": "old", "mob": "mine", "mail": "mine", "ver": "yes"},
+   "expect": {"empty": true}
+  }
+ ]
+}

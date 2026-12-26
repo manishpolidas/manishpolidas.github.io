@@ -93,6 +93,7 @@ def tools(ui):
         ],
         sources=[RET.SRC_RFAQ, RET.SRC_ITR1, RET.SRC_CAL, RET.SRC_EV, RET.SRC_ACT, RET.SRC_PORTAL],
         verified=VERIFIED, out_title="Your options",
-        next=[("return-routes-2026-27", "Your 2026-27 routes and fees")],  # round-64 return-routes-2026-27
+        next=[("return-routes-2026-27", "Your 2026-27 routes and fees"),  # round-64 return-routes-2026-27
+              ("after-filing-second-look", "Return filed by an agent? Give it a second look", "en")],  # round-67 after-filing-second-look
     )
     return [page]

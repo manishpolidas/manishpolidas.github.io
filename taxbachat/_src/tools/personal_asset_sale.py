@@ -130,7 +130,8 @@ def tools(ui):
               ("capital-gain-type-finder", "Is my gain short-term or long-term?"),
               ("crypto-tax-calculator", "Crypto, NFTs and other virtual digital assets"),
               ("capital-gains-exemption-calculator", "Save the tax on a long-term gain by buying a house"),
-              ("business-asset-sale-calculator", "Sold a business asset you depreciated?")],
+              ("business-asset-sale-calculator", "Sold a business asset you depreciated?"),
+              ("damaged-property-insurance-gain-calculator", "Insurance money for a damaged or destroyed asset")],  # round-65 damaged-property-insurance-gain-calculator
         assume="Information, not advice. For a resident or non-resident individual selling in tax year 2026-27 (1 April "
                "2026 to 31 March 2027). Whether you held an item for personal use is a question of fact that this page "
                "takes from your answer. Tax is the extra tax the gain adds to your other income, with cess, from this "

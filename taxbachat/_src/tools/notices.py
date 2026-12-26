@@ -284,7 +284,8 @@ def tools(ui):
               ("penalty-and-waiver-calculator", "Penalty order? See the waiver route"),
               ("appeal-deadline-and-fee-calculator", "Last date and fee to appeal"),  # round-64 tax-demand-interest-calculator
               ("tax-time-limits-checker", "Is the notice in time?"),  # round-64 tax-time-limits-checker
-              ("defective-return-checker", "Defective return notice? Check the cause")],  # round-64 defective-return-checker
+              ("defective-return-checker", "Defective return notice? Check the cause"),  # round-64 defective-return-checker
+              ("tax-message-scam-checker", "A message that looks like a notice? Check it for scam signs", "en")],  # round-66 tax-message-scam-checker
         data={"notices": NOTICES},
         assume="Dates and rules are those under the 1961 Act for tax year 2025-26 and earlier, and the 2025 Act for later years. The notice itself decides your date.",
         css=".notice-card h3{margin:1rem 0 .3rem;font-size:1rem}.notice-card p,.notice-card li{line-height:1.5}"

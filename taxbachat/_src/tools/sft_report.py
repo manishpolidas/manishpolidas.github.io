@@ -214,7 +214,9 @@ def tools(ui):
         next=[("ais-matcher", "Check your AIS against your return"),
               ("tax-notice-risk-checker", "Which parts of your return may draw a notice"),
               ("cash-rules-checker", "Cash limits on loans, receipts and repayments"),
-              ("compliance-penalty-finder", "Fees and penalties for missed filings")],
+              ("compliance-penalty-finder", "Fees and penalties for missed filings"),
+              ("before-you-pay-checker", "Before a big purchase: TCS, PAN, cash and reporting", "en"),  # round-66 before-you-pay-checker
+              ("tax-message-scam-checker", "A message about a reported transaction? Check it for scam signs", "en")],  # round-66 tax-message-scam-checker
         sources=[ACT, RULES], verified=VERIFIED,
     )
     return [t]

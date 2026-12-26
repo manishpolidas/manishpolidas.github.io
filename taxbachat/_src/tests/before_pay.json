@@ -1,0 +1,167 @@
+{
+ "page": "before-you-pay-checker/",
+ "fn": "before-you-pay-checker",
+ "tol": 0,
+ "cases": [
+  {
+   "name": "Tour package 5,00,000, bank, PAN: TCS 2% from first rupee = 10,000 (FA 2026 s.85); PAN item 16 > 2,00,000",
+   "in": {
+    "buy": "tour",
+    "amt": 500000,
+    "mode": "bank",
+    "pan": "y"
+   },
+   "expect": {
+    "n.tcs": 10000,
+    "n.pan": 1,
+    "n.cashbad": 0,
+    "verdict": "~10,000"
+   }
+  },
+  {
+   "name": "LRS gift 15 lakh, nothing earlier: 20% of (15L-10L) = 1,00,000",
+   "in": {
+    "buy": "lrs",
+    "amt": 1500000,
+    "prior": 0,
+    "mode": "bank",
+    "pan": "y"
+   },
+   "expect": {
+    "n.tcs": 100000,
+    "n.base": 500000,
+    "n.report": 1
+   }
+  },
+  {
+   "name": "Education own funds 6L after 6L earlier: 2% of 2L = 4,000",
+   "in": {
+    "buy": "edu",
+    "amt": 600000,
+    "prior": 600000,
+    "mode": "bank",
+    "pan": "y"
+   },
+   "expect": {
+    "n.tcs": 4000,
+    "n.base": 200000
+   }
+  },
+  {
+   "name": "Education loan 30L: nil TCS (394(4)(b))",
+   "in": {
+    "buy": "eduloan",
+    "amt": 3000000,
+    "mode": "bank",
+    "pan": "y"
+   },
+   "expect": {
+    "n.tcs": 0
+   }
+  },
+  {
+   "name": "Car 12L: 1% of whole price = 12,000; PAN item 8 (>5L)",
+   "in": {
+    "buy": "car",
+    "amt": 1200000,
+    "mode": "bank",
+    "pan": "y"
+   },
+   "expect": {
+    "n.tcs": 12000,
+    "n.pan": 1
+   }
+  },
+  {
+   "name": "Car exactly 10L: 'exceeding ten lakh' not met, no TCS",
+   "in": {
+    "buy": "car",
+    "amt": 1000000,
+    "mode": "bank",
+    "pan": "y"
+   },
+   "expect": {
+    "n.tcs": 0
+   }
+  },
+  {
+   "name": "Gold 2,00,000 in cash: section 186 (2 lakh or more) blocks it; PAN item 16 not exceeded; SFT item 12 'exceeding' not met",
+   "in": {
+    "buy": "gold",
+    "amt": 200000,
+    "mode": "cash",
+    "pan": "y"
+   },
+   "expect": {
+    "n.tcs": 0,
+    "n.cashbad": 1,
+    "n.pan": 0,
+    "n.report": 0,
+    "verdict": "~not"
+   }
+  },
+  {
+   "name": "Gold 1,50,000 by card: no TCS, no PAN, cash fine",
+   "in": {
+    "buy": "gold",
+    "amt": 150000,
+    "mode": "bank",
+    "pan": "y"
+   },
+   "expect": {
+    "n.tcs": 0,
+    "n.pan": 0,
+    "n.cashbad": 0
+   }
+  },
+  {
+   "name": "Property 50L by bank: no TCS, PAN item 11 (>20L), reported (item 9, 45L or more)",
+   "in": {
+    "buy": "prop",
+    "amt": 5000000,
+    "mode": "bank",
+    "pan": "y"
+   },
+   "expect": {
+    "n.tcs": 0,
+    "n.pan": 1,
+    "n.report": 1
+   }
+  },
+  {
+   "name": "Property advance 25,000 in cash: section 185 (20,000 or more) blocks it",
+   "in": {
+    "buy": "prop",
+    "amt": 25000,
+    "mode": "cash",
+    "pan": "y"
+   },
+   "expect": {
+    "n.cashbad": 1
+   }
+  },
+  {
+   "name": "Foreign stocks 12L, no PAN: higher rate min(20%, max(2x20%,5%)) = 20% of 2L = 40,000",
+   "in": {
+    "buy": "fstock",
+    "amt": 1200000,
+    "prior": 0,
+    "mode": "bank",
+    "pan": "n"
+   },
+   "expect": {
+    "n.tcs": 40000
+   }
+  },
+  {
+   "name": "No amount -> empty",
+   "in": {
+    "buy": "tour",
+    "amt": 0
+   },
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

@@ -338,6 +338,7 @@ Each runs in the browser; nothing you type leaves it.
 - [Gift tax calculator](https://manishpolidas.github.io/taxbachat/gift-tax-calculator/): Is a gift of money, property or shares taxable? From relatives it isn’t; from others, money and other property each have their own ₹50,000 limit.
 - [Health insurance 80D calculator](https://manishpolidas.github.io/taxbachat/health-insurance-80d-calculator/): Your 80D deduction for premiums on yourself, family and parents, check-ups and a senior’s bills, and the tax it saves.
 - [Marginal relief calculator](https://manishpolidas.github.io/taxbachat/marginal-relief-calculator/): Just over ₹12 lakh, or over ₹50 lakh, ₹1 crore or ₹2 crore? See the tax without relief, the relief and what you pay.
+- [Property buyer tax checklist](https://manishpolidas.github.io/taxbachat/property-buyer-checklist/): Buying a home or plot: the TDS to deduct and when to deposit it, the stamp duty value gap, the cash limit and the NRI seller rule.
 - [Property capital gains calculator](https://manishpolidas.github.io/taxbachat/property-capital-gains-calculator/): Tax on selling land or a building: indexation or 12.5%, the 1 April 2001 value, the stamp duty rule and the buyer’s TDS.
 - [Rental income tax calculator](https://manishpolidas.github.io/taxbachat/rental-income-tax-calculator/): Tax on rent from a let-out home: the 30% deduction, property tax, loan interest, a loss, co-owners and TDS, in both regimes.
 - [Retirement corpus calculator](https://manishpolidas.github.io/taxbachat/retirement-corpus-calculator/): How much you, or a parent, need to retire, the gap, the monthly saving that closes it, and how EPF, PPF, NPS and funds are taxed.
@@ -561,6 +562,7 @@ The site in Indian languages. Each page is its English page with the words trans
 - [टैक्स डिमांड ब्याज कैलकुलेटर (धारा 411), हिन्दी में | TaxBachat](https://manishpolidas.github.io/taxbachat/hi/tax-demand-interest-calculator/): डिमांड नोटिस मिला? भरने की 30 दिन की अंतिम तारीख़, उसके बाद 1% महीने का ब्याज, और किस्तें या ब्याज माफ़ी कब माँगें, देखें।
 - [किराये के बकाये पर कर कैलकुलेटर (धारा 23, पुरानी 25A), हिन्दी में | TaxBachat](https://manishpolidas.github.io/taxbachat/hi/rent-arrears-calculator/): किरायेदार से पुराना बकाया किराया या डूबा किराया वापस मिला? 30% की सीधी कटौती के बाद कर लगने वाला 70% हिस्सा और दोनों व्यवस्थाओं में अतिरिक्त कर देखें।
 - [कारोबारी एसेट की बिक्री: मूल्यह्रास, अंतिम मूल्य और अल्पकालिक लाभ | TaxBachat](https://manishpolidas.github.io/taxbachat/hi/business-asset-sale-calculator/): कारोबार के एसेट ब्लॉक पर 2026-27 का मूल्यह्रास, साल के अंत का लिखित मूल्य और बिक्री पर अल्पकालिक पूँजीगत लाभ, धारा 74 के हिसाब से।
+- [घर ख़रीदते समय कर की चेकलिस्ट: TDS, स्टांप शुल्क मूल्य और नक़द | TaxBachat](https://manishpolidas.github.io/taxbachat/hi/property-buyer-checklist/): मकान, फ़्लैट या प्लॉट ख़रीद रहे हैं? काटने वाला TDS और जमा करने की तारीख़, स्टांप शुल्क मूल्य का अंतर, नक़द की सीमा और NRI विक्रेता का नियम देखें।
 - [विनिर्माताओं के लिए नई मशीनरी पर 20% अतिरिक्त मूल्यह्रास (2026-27) | TaxBachat](https://manishpolidas.github.io/taxbachat/hi/additional-depreciation-on-new-machinery/): माल बनाने वाला या बिजली का कारोबार नए प्लांट और मशीनरी की लागत का 20% अतिरिक्त उसी साल घटा सकता है जिस साल वह इस्तेमाल में आए, पुरानी व्यवस्था में।
 - [किसानों के प्रशिक्षण पर कारोबार का ख़र्च घटता है (2026-27) | TaxBachat](https://manishpolidas.github.io/taxbachat/hi/agricultural-extension-project/): जो व्यवसाय किसानों के प्रशिक्षण और मार्गदर्शन की CBDT से अधिसूचित परियोजना चलाता है, वह पुरानी व्यवस्था में उस पर हुआ ख़र्च, ज़मीन और इमारतों को छोड़कर, घटा सकता है।
 - [जैव-अपघटनीय कचरे के कारोबार के लिए पाँच कर-मुक्त साल (2026-27) | TaxBachat](https://manishpolidas.github.io/taxbachat/hi/biodegradable-waste-business/): जैविक कचरे (biodegradable waste) से बिजली, जैव-उर्वरक, बायो-गैस या ईंधन की गोलियाँ (pellets) बनाने का मुनाफ़ा, पुरानी व्यवस्था में, पहले पाँच साल पूरा घटाया जाता है।
@@ -661,6 +663,7 @@ The site in Indian languages. Each page is its English page with the words trans
 - [ট্যাক্স ডিমান্ডের সুদ ক্যালকুলেটর (ধারা 411), বাংলায় | TaxBachat](https://manishpolidas.github.io/taxbachat/bn/tax-demand-interest-calculator/): ডিমান্ড নোটিস পেয়েছেন? টাকা দেওয়ার 30 দিনের শেষ তারিখ, তার পরে মাসে 1% সুদ, আর কিস্তি বা সুদ মকুব কখন চাইবেন, দেখুন।
 - [বকেয়া ভাড়ায় কর ক্যালকুলেটর (ধারা 23, পুরনো 25A), বাংলায় | TaxBachat](https://manishpolidas.github.io/taxbachat/bn/rent-arrears-calculator/): ভাড়াটের কাছ থেকে পুরনো বকেয়া বা অনাদায়ী ভাড়া ফেরত পেয়েছেন? 30% সরাসরি ছাড়ের পরে করযোগ্য 70% অংশ আর দুই ব্যবস্থায় বাড়তি কর দেখুন।
 - [ব্যবসার সম্পদ বিক্রি: অবচয়, শেষ মূল্য ও স্বল্পমেয়াদি লাভ | TaxBachat](https://manishpolidas.github.io/taxbachat/bn/business-asset-sale-calculator/): ব্যবসার সম্পদের ব্লকে 2026-27-এর অবচয়, বছর শেষের লিখিত মূল্য আর বিক্রিতে স্বল্পমেয়াদি মূলধনী লাভ, ধারা 74 অনুযায়ী।
+- [বাড়ি কেনার সময় করের চেকলিস্ট: TDS, স্ট্যাম্প ডিউটি মূল্য ও নগদ | TaxBachat](https://manishpolidas.github.io/taxbachat/bn/property-buyer-checklist/): বাড়ি, ফ্ল্যাট বা প্লট কিনছেন? কাটার TDS ও জমার তারিখ, স্ট্যাম্প ডিউটি মূল্যের ফারাক, নগদের সীমা আর NRI বিক্রেতার নিয়ম দেখুন।
 
 ### मराठी (Marathi, mr)
 
@@ -694,6 +697,7 @@ The site in Indian languages. Each page is its English page with the words trans
 - [कर मागणी व्याज कॅल्क्युलेटर (कलम 411), मराठीत | TaxBachat](https://manishpolidas.github.io/taxbachat/mr/tax-demand-interest-calculator/): मागणी नोटीस (demand notice) आली? भरण्याची 30 दिवसांची शेवटची तारीख, त्यानंतर महिन्याला 1% व्याज, आणि हप्ते किंवा व्याजमाफी कधी मागायची, पाहा.
 - [थकीत भाड्यावरील कर कॅल्क्युलेटर (कलम 23, जुने 25A), मराठीत | TaxBachat](https://manishpolidas.github.io/taxbachat/mr/rent-arrears-calculator/): भाडेकरूकडून जुने थकीत भाडे किंवा बुडीत भाडे परत मिळाले? 30% थेट वजावटीनंतर करपात्र 70% भाग आणि दोन्ही करप्रणालींमधील जादा कर पाहा.
 - [व्यवसाय मालमत्तेची विक्री: घसारा, अखेरचे मूल्य आणि अल्पकालीन नफा | TaxBachat](https://manishpolidas.github.io/taxbachat/mr/business-asset-sale-calculator/): व्यवसाय मालमत्तेच्या ब्लॉकवर 2026-27 चा घसारा, वर्षअखेरचे लिखित मूल्य आणि विक्रीवरील अल्पकालीन भांडवली नफा, कलम 74 नुसार.
+- [घर खरेदी करताना कराची तपासणी यादी: TDS, मुद्रांक शुल्क मूल्य आणि रोख | TaxBachat](https://manishpolidas.github.io/taxbachat/mr/property-buyer-checklist/): घर, फ्लॅट किंवा प्लॉट घेताय? कापायचा TDS आणि भरण्याची तारीख, मुद्रांक शुल्क मूल्याचा फरक, रोखीची मर्यादा आणि NRI विक्रेत्याचा नियम पाहा.
 
 ### తెలుగు (Telugu, te)
 
@@ -727,6 +731,7 @@ The site in Indian languages. Each page is its English page with the words trans
 - [పన్ను డిమాండ్ వడ్డీ కాలిక్యులేటర్ (సెక్షన్ 411), తెలుగులో | TaxBachat](https://manishpolidas.github.io/taxbachat/te/tax-demand-interest-calculator/): డిమాండ్ నోటీసు వచ్చిందా? కట్టడానికి 30 రోజుల చివరి తేదీ, ఆ తర్వాత నెలకు 1% వడ్డీ, వాయిదాలు లేదా వడ్డీ మాఫీ ఎప్పుడు అడగాలో చూడండి.
 - [అద్దె బకాయిలపై పన్ను కాలిక్యులేటర్ (సెక్షన్ 23, పాత 25A), తెలుగులో | TaxBachat](https://manishpolidas.github.io/taxbachat/te/rent-arrears-calculator/): అద్దెదారు నుంచి పాత అద్దె బకాయి లేదా రాని అద్దె తిరిగి వచ్చిందా? 30% నేరుగా తగ్గించాక పన్ను పడే 70% భాగం, రెండు విధానాల్లో అదనపు పన్ను చూడండి.
 - [వ్యాపార ఆస్తి అమ్మకం: తరుగుదల, చివరి విలువ, స్వల్పకాలిక లాభం | TaxBachat](https://manishpolidas.github.io/taxbachat/te/business-asset-sale-calculator/): వ్యాపార ఆస్తుల బ్లాక్‌పై 2026-27 తరుగుదల, సంవత్సరాంతపు విలువ, అమ్మకంపై స్వల్పకాలిక మూలధన లాభం, సెక్షన్ 74 ప్రకారం.
+- [ఇల్లు కొనేటప్పుడు పన్ను చెక్‌లిస్ట్: TDS, స్టాంప్ డ్యూటీ విలువ, నగదు | TaxBachat](https://manishpolidas.github.io/taxbachat/te/property-buyer-checklist/): ఇల్లు, ఫ్లాట్ లేదా ప్లాట్ కొంటున్నారా? కోయాల్సిన TDS, జమ తేదీ, స్టాంప్ డ్యూటీ విలువ తేడా, నగదు పరిమితి, NRI అమ్మకందారు నియమం చూడండి.
 
 ### தமிழ் (Tamil, ta)
 
@@ -760,6 +765,7 @@ The site in Indian languages. Each page is its English page with the words trans
 - [வரிக் கோரிக்கை வட்டி கால்குலேட்டர் (பிரிவு 411), தமிழில் | TaxBachat](https://manishpolidas.github.io/taxbachat/ta/tax-demand-interest-calculator/): கோரிக்கை அறிவிப்பு (demand notice) வந்ததா? செலுத்த 30 நாள் கடைசித் தேதி, அதன் பிறகு மாதம் 1% வட்டி, தவணை அல்லது வட்டி தள்ளுபடி எப்போது கேட்பது, பாருங்கள்.
 - [வாடகை நிலுவை வரி கால்குலேட்டர் (பிரிவு 23, பழைய 25A), தமிழில் | TaxBachat](https://manishpolidas.github.io/taxbachat/ta/rent-arrears-calculator/): பழைய வாடகை நிலுவை அல்லது வராத வாடகை கிடைத்ததா? 30% கழிவுக்குப் பின் வரிக்குட்பட்ட 70% பங்கையும் இரு முறைகளின் கூடுதல் வரியையும் பாருங்கள்.
 - [வணிகச் சொத்து விற்பனை: தேய்மானம், இறுதி மதிப்பு, குறுகிய கால ஆதாயம் | TaxBachat](https://manishpolidas.github.io/taxbachat/ta/business-asset-sale-calculator/): வணிகச் சொத்துத் தொகுதியில் 2026-27 தேய்மானம், ஆண்டு இறுதியின் எழுதப்பட்ட மதிப்பு, விற்பனையில் குறுகிய கால மூலதன ஆதாயம், பிரிவு 74 படி.
+- [வீடு வாங்கும்போது வரி சரிபார்ப்புப் பட்டியல்: TDS, முத்திரைக் கட்டண மதிப்பு, ரொக்கம் | TaxBachat](https://manishpolidas.github.io/taxbachat/ta/property-buyer-checklist/): வீடு, ஃப்ளாட் அல்லது மனை வாங்குகிறீர்களா? பிடிக்க வேண்டிய TDS, செலுத்தும் தேதி, மதிப்பு வேறுபாடு, ரொக்க வரம்பு, NRI விற்பவர் விதி.
 
 ### ગુજરાતી (Gujarati, gu)
 
@@ -793,6 +799,7 @@ The site in Indian languages. Each page is its English page with the words trans
 - [ટેક્સ માંગણી વ્યાજ કેલ્ક્યુલેટર (કલમ 411), ગુજરાતીમાં | TaxBachat](https://manishpolidas.github.io/taxbachat/gu/tax-demand-interest-calculator/): માંગણીની નોટિસ (demand notice) આવી? ભરવાની 30 દિવસની છેલ્લી તારીખ, પછી મહિને 1% વ્યાજ, અને હપ્તા કે વ્યાજ માફી ક્યારે માંગવી, તે જુઓ.
 - [બાકી ભાડા પર ટેક્સ કેલ્ક્યુલેટર (કલમ 23, જૂની 25A), ગુજરાતીમાં | TaxBachat](https://manishpolidas.github.io/taxbachat/gu/rent-arrears-calculator/): ભાડૂત પાસેથી જૂનું બાકી ભાડું કે ડૂબેલું ભાડું પાછું મળ્યું? 30% સીધી કપાત પછી ટેક્સપાત્ર 70% ભાગ અને બંને વ્યવસ્થામાં વધારાનો ટેક્સ જુઓ.
 - [વ્યવસાયિક મિલકતનું વેચાણ: ઘસારો, અંતિમ મૂલ્ય અને ટૂંકા ગાળાનો નફો | TaxBachat](https://manishpolidas.github.io/taxbachat/gu/business-asset-sale-calculator/): વ્યવસાયિક મિલકતના બ્લોક પર 2026-27નો ઘસારો, વર્ષાંતનું લેખિત મૂલ્ય અને વેચાણ પર ટૂંકા ગાળાનો મૂડી નફો, કલમ 74 મુજબ.
+- [ઘર ખરીદતી વખતે કરની ચેકલિસ્ટ: TDS, સ્ટેમ્પ ડ્યૂટી મૂલ્ય અને રોકડ | TaxBachat](https://manishpolidas.github.io/taxbachat/gu/property-buyer-checklist/): ઘર, ફ્લેટ કે પ્લોટ ખરીદો છો? કાપવાનો TDS અને જમા કરવાની તારીખ, સ્ટેમ્પ ડ્યૂટી મૂલ્યનો તફાવત, રોકડની મર્યાદા અને NRI વેચનારનો નિયમ જુઓ.
 
 ### ಕನ್ನಡ (Kannada, kn)
 
@@ -826,6 +833,7 @@ The site in Indian languages. Each page is its English page with the words trans
 - [ತೆರಿಗೆ ಬೇಡಿಕೆ ಬಡ್ಡಿ ಕ್ಯಾಲ್ಕುಲೇಟರ್ (ಸೆಕ್ಷನ್ 411), ಕನ್ನಡದಲ್ಲಿ | TaxBachat](https://manishpolidas.github.io/taxbachat/kn/tax-demand-interest-calculator/): ಬೇಡಿಕೆ ನೋಟಿಸ್ (demand notice) ಬಂದಿದೆಯೇ? ಕಟ್ಟಲು 30 ದಿನಗಳ ಕೊನೆಯ ದಿನಾಂಕ, ನಂತರ ತಿಂಗಳಿಗೆ 1% ಬಡ್ಡಿ, ಕಂತು ಅಥವಾ ಬಡ್ಡಿ ಮನ್ನಾ ಯಾವಾಗ ಕೇಳಬೇಕು, ನೋಡಿ.
 - [ಬಾಕಿ ಬಾಡಿಗೆ ತೆರಿಗೆ ಕ್ಯಾಲ್ಕುಲೇಟರ್ (ಸೆಕ್ಷನ್ 23, ಹಳೆಯ 25A), ಕನ್ನಡದಲ್ಲಿ | TaxBachat](https://manishpolidas.github.io/taxbachat/kn/rent-arrears-calculator/): ಬಾಡಿಗೆದಾರರಿಂದ ಹಳೆಯ ಬಾಕಿ ಬಾಡಿಗೆ ಅಥವಾ ಬಾರದ ಬಾಡಿಗೆ ವಾಪಸ್ ಬಂತೇ? ನೇರ 30% ಕಡಿತದ ನಂತರ ತೆರಿಗೆಗೆ ಒಳಪಡುವ 70% ಭಾಗ ಮತ್ತು ಎರಡೂ ಪದ್ಧತಿಗಳಲ್ಲಿ ಹೆಚ್ಚುವರಿ ತೆರಿಗೆ ನೋಡಿ.
 - [ವ್ಯಾಪಾರ ಆಸ್ತಿ ಮಾರಾಟ: ಸವಕಳಿ, ಕೊನೆಯ ಮೌಲ್ಯ ಮತ್ತು ಅಲ್ಪಾವಧಿ ಲಾಭ | TaxBachat](https://manishpolidas.github.io/taxbachat/kn/business-asset-sale-calculator/): ವ್ಯಾಪಾರ ಆಸ್ತಿಗಳ ಬ್ಲಾಕ್ ಮೇಲೆ 2026-27ರ ಸವಕಳಿ, ವರ್ಷಾಂತ್ಯದ ಲಿಖಿತ ಮೌಲ್ಯ ಮತ್ತು ಮಾರಾಟದ ಅಲ್ಪಾವಧಿ ಬಂಡವಾಳ ಲಾಭ, ಸೆಕ್ಷನ್ 74ರ ಪ್ರಕಾರ.
+- [ಮನೆ ಖರೀದಿಸುವಾಗ ತೆರಿಗೆ ಪರಿಶೀಲನಾ ಪಟ್ಟಿ: TDS, ಸ್ಟ್ಯಾಂಪ್ ಡ್ಯೂಟಿ ಮೌಲ್ಯ, ನಗದು | TaxBachat](https://manishpolidas.github.io/taxbachat/kn/property-buyer-checklist/): ಮನೆ, ಫ್ಲ್ಯಾಟ್ ಅಥವಾ ನಿವೇಶನ ಖರೀದಿಸುತ್ತಿದ್ದೀರಾ? ಕಡಿತ ಮಾಡಬೇಕಾದ TDS, ಜಮೆ ದಿನಾಂಕ, ಮೌಲ್ಯದ ವ್ಯತ್ಯಾಸ, ನಗದು ಮಿತಿ, NRI ಮಾರಾಟಗಾರರ ನಿಯಮ.
 
 ### മലയാളം (Malayalam, ml)
 
@@ -859,6 +867,7 @@ The site in Indian languages. Each page is its English page with the words trans
 - [നികുതി ഡിമാൻഡ് പലിശ കാൽക്കുലേറ്റർ (സെക്ഷൻ 411), മലയാളത്തിൽ | TaxBachat](https://manishpolidas.github.io/taxbachat/ml/tax-demand-interest-calculator/): ഡിമാൻഡ് നോട്ടീസ് കിട്ടിയോ? അടയ്ക്കാനുള്ള 30 ദിവസത്തെ അവസാന തീയതി, പിന്നീട് മാസം 1% പലിശ, തവണകളോ പലിശ ഇളവോ എപ്പോൾ ചോദിക്കണം എന്ന് കാണുക.
 - [വാടക കുടിശ്ശിക നികുതി കാൽക്കുലേറ്റർ (സെക്ഷൻ 23, പഴയ 25A), മലയാളത്തിൽ | TaxBachat](https://manishpolidas.github.io/taxbachat/ml/rent-arrears-calculator/): പഴയ വാടക കുടിശ്ശികയോ കിട്ടാതിരുന്ന വാടകയോ കിട്ടിയോ? 30% കിഴിവിന് ശേഷം നികുതി വരുന്ന 70% ഭാഗവും ഇരു രീതികളിലെ അധിക നികുതിയും കാണുക.
 - [ബിസിനസ് ആസ്തി വിൽപ്പന: തേയ്മാനം, അവസാന മൂല്യം, ഹ്രസ്വകാല നേട്ടം | TaxBachat](https://manishpolidas.github.io/taxbachat/ml/business-asset-sale-calculator/): ബിസിനസ് ആസ്തി ബ്ലോക്കിൽ 2026-27-ലെ തേയ്മാനം, വർഷാവസാന എഴുതിയ മൂല്യം, വിൽപ്പനയിലെ ഹ്രസ്വകാല മൂലധന നേട്ടം, വകുപ്പ് 74 പ്രകാരം.
+- [വീട് വാങ്ങുമ്പോൾ നികുതി ചെക്ക്‌ലിസ്റ്റ്: TDS, സ്റ്റാമ്പ് ഡ്യൂട്ടി മൂല്യം, പണം | TaxBachat](https://manishpolidas.github.io/taxbachat/ml/property-buyer-checklist/): വീട്, ഫ്ലാറ്റ് അല്ലെങ്കിൽ പ്ലോട്ട് വാങ്ങുകയാണോ? പിടിക്കേണ്ട TDS, അടയ്ക്കേണ്ട തീയതി, മൂല്യ വ്യത്യാസം, പണ പരിധി, NRI വിൽപ്പനക്കാരന്റെ നിയമം.
 
 ### ଓଡ଼ିଆ (Odia, or)
 
@@ -891,6 +900,7 @@ The site in Indian languages. Each page is its English page with the words trans
 - [ଟିକସ ଦାବି ସୁଧ କାଲକୁଲେଟର (ଧାରା 411), ଓଡ଼ିଆରେ | TaxBachat](https://manishpolidas.github.io/taxbachat/or/tax-demand-interest-calculator/): ଦାବି ନୋଟିସ (demand notice) ପାଇଛନ୍ତି? ଦେବାର 30 ଦିନର ଶେଷ ତାରିଖ, ତା ପରେ ମାସକୁ 1% ସୁଧ, ଏବଂ କିସ୍ତି ବା ସୁଧ ଛାଡ଼ କେବେ ମାଗିବେ, ଦେଖନ୍ତୁ।
 - [ବକେୟା ଭଡ଼ା ଟିକସ କାଲକୁଲେଟର (ଧାରା 23, ପୁରୁଣା 25A), ଓଡ଼ିଆରେ | TaxBachat](https://manishpolidas.github.io/taxbachat/or/rent-arrears-calculator/): ଭଡ଼ାଟିଆଙ୍କଠାରୁ ପୁରୁଣା ବକେୟା ଭଡ଼ା ବା ଆଦାୟ ହୋଇନଥିବା ଭଡ଼ା ଫେରି ପାଇଲେ? ସିଧା 30% କଟାଣ ପରେ ଟିକସଯୋଗ୍ୟ 70% ଅଂଶ ଓ ଦୁଇ ବ୍ୟବସ୍ଥାରେ ଅତିରିକ୍ତ ଟିକସ ଦେଖନ୍ତୁ।
 - [ବ୍ୟବସାୟ ସମ୍ପତ୍ତି ବିକ୍ରି: ଅବକ୍ଷୟ, ଶେଷ ମୂଲ୍ୟ ଓ ସ୍ୱଳ୍ପକାଳୀନ ଲାଭ | TaxBachat](https://manishpolidas.github.io/taxbachat/or/business-asset-sale-calculator/): ବ୍ୟବସାୟ ସମ୍ପତ୍ତି ବ୍ଲକରେ 2026-27ର ଅବକ୍ଷୟ, ବର୍ଷ ଶେଷର ଲିଖିତ ମୂଲ୍ୟ ଓ ବିକ୍ରିରେ ସ୍ୱଳ୍ପକାଳୀନ ପୁଞ୍ଜି ଲାଭ, ଧାରା 74 ଅନୁସାରେ।
+- [ଘର କିଣିବା ବେଳେ ଟିକସ ଚେକଲିଷ୍ଟ: TDS, ଷ୍ଟାମ୍ପ ଶୁଳ୍କ ମୂଲ୍ୟ ଓ ନଗଦ | TaxBachat](https://manishpolidas.github.io/taxbachat/or/property-buyer-checklist/): ଘର, ଫ୍ଲାଟ କିମ୍ବା ପ୍ଲଟ କିଣୁଛନ୍ତି? କାଟିବାକୁ ଥିବା TDS ଓ ଜମା ତାରିଖ, ଷ୍ଟାମ୍ପ ଶୁଳ୍କ ମୂଲ୍ୟର ଫରକ, ନଗଦର ସୀମା ଓ NRI ବିକ୍ରେତାଙ୍କ ନିୟମ ଦେଖନ୍ତୁ।
 
 ### ਪੰਜਾਬੀ (Punjabi, pa)
 
@@ -923,6 +933,7 @@ The site in Indian languages. Each page is its English page with the words trans
 - [ਟੈਕਸ ਡਿਮਾਂਡ ਵਿਆਜ ਕੈਲਕੁਲੇਟਰ (ਧਾਰਾ 411), ਪੰਜਾਬੀ ਵਿੱਚ | TaxBachat](https://manishpolidas.github.io/taxbachat/pa/tax-demand-interest-calculator/): ਡਿਮਾਂਡ ਨੋਟਿਸ ਮਿਲਿਆ? ਭਰਨ ਦੀ 30 ਦਿਨਾਂ ਦੀ ਆਖ਼ਰੀ ਤਾਰੀਖ਼, ਫਿਰ ਮਹੀਨੇ ਦਾ 1% ਵਿਆਜ, ਅਤੇ ਕਿਸ਼ਤਾਂ ਜਾਂ ਵਿਆਜ ਮੁਆਫ਼ੀ ਕਦੋਂ ਮੰਗਣੀ ਹੈ, ਵੇਖੋ।
 - [ਬਕਾਇਆ ਕਿਰਾਏ 'ਤੇ ਟੈਕਸ ਕੈਲਕੁਲੇਟਰ (ਧਾਰਾ 23, ਪੁਰਾਣੀ 25A), ਪੰਜਾਬੀ ਵਿੱਚ | TaxBachat](https://manishpolidas.github.io/taxbachat/pa/rent-arrears-calculator/): ਕਿਰਾਏਦਾਰ ਤੋਂ ਪੁਰਾਣਾ ਬਕਾਇਆ ਕਿਰਾਇਆ ਜਾਂ ਡੁੱਬਿਆ ਕਿਰਾਇਆ ਵਾਪਸ ਮਿਲਿਆ? ਸਿੱਧੀ 30% ਕਟੌਤੀ ਤੋਂ ਬਾਅਦ ਟੈਕਸਯੋਗ 70% ਹਿੱਸਾ ਅਤੇ ਦੋਹਾਂ ਪ੍ਰਣਾਲੀਆਂ ਵਿੱਚ ਵਾਧੂ ਟੈਕਸ ਵੇਖੋ।
 - [ਕਾਰੋਬਾਰੀ ਸੰਪਤੀ ਦੀ ਵਿਕਰੀ: ਘਸਾਈ, ਆਖ਼ਰੀ ਮੁੱਲ ਅਤੇ ਥੋੜ੍ਹੇ ਸਮੇਂ ਦਾ ਲਾਭ | TaxBachat](https://manishpolidas.github.io/taxbachat/pa/business-asset-sale-calculator/): ਕਾਰੋਬਾਰੀ ਸੰਪਤੀ ਬਲਾਕ ’ਤੇ 2026-27 ਦੀ ਘਸਾਈ, ਸਾਲ ਦੇ ਅੰਤ ਦਾ ਲਿਖਤੀ ਮੁੱਲ ਅਤੇ ਵਿਕਰੀ ’ਤੇ ਥੋੜ੍ਹੇ ਸਮੇਂ ਦਾ ਪੂੰਜੀ ਲਾਭ, ਧਾਰਾ 74 ਮੁਤਾਬਕ।
+- [ਘਰ ਖ਼ਰੀਦਣ ਵੇਲੇ ਟੈਕਸ ਚੈੱਕਲਿਸਟ: TDS, ਸਟੈਂਪ ਡਿਊਟੀ ਮੁੱਲ ਅਤੇ ਨਕਦੀ | TaxBachat](https://manishpolidas.github.io/taxbachat/pa/property-buyer-checklist/): ਘਰ, ਫ਼ਲੈਟ ਜਾਂ ਪਲਾਟ ਖ਼ਰੀਦ ਰਹੇ ਹੋ? ਕੱਟਣ ਵਾਲਾ TDS ਅਤੇ ਜਮ੍ਹਾਂ ਕਰਨ ਦੀ ਤਾਰੀਖ਼, ਸਟੈਂਪ ਡਿਊਟੀ ਮੁੱਲ ਦਾ ਫ਼ਰਕ, ਨਕਦੀ ਦੀ ਹੱਦ ਅਤੇ NRI ਵੇਚਣ ਵਾਲੇ ਦਾ ਨਿਯਮ।
 
 ### অসমীয়া (Assamese, as)
 
@@ -955,6 +966,7 @@ The site in Indian languages. Each page is its English page with the words trans
 - [কৰ দাবীৰ সুত কেলকুলেটৰ (ধাৰা 411), অসমীয়াত | TaxBachat](https://manishpolidas.github.io/taxbachat/as/tax-demand-interest-calculator/): দাবীৰ জাননী (demand notice) পাইছে নেকি? পৰিশোধৰ 30 দিনৰ শেষ তাৰিখ, তাৰ পিছত মাহে 1% সুত, আৰু কিস্তি বা সুত ৰেহাই কেতিয়া বিচাৰিব, চাওক।
 - [বাকী ভাড়াৰ কৰ কেলকুলেটৰ (ধাৰা 23, পুৰণি 25A), অসমীয়াত | TaxBachat](https://manishpolidas.github.io/taxbachat/as/rent-arrears-calculator/): ভাড়াতীয়াৰ পৰা পুৰণি বাকী ভাড়া বা আদায় নোহোৱা ভাড়া ঘূৰাই পালে? পোনপটীয়া 30% কৰ্তনৰ পিছত কৰযোগ্য 70% অংশ আৰু দুয়োটা ব্যৱস্থাত অতিৰিক্ত কৰ চাওক।
 - [ব্যৱসায়িক সম্পত্তিৰ বিক্ৰী: অৱক্ষয়, শেষ মূল্য আৰু চুটিম্যাদী লাভ | TaxBachat](https://manishpolidas.github.io/taxbachat/as/business-asset-sale-calculator/): ব্যৱসায়িক সম্পত্তিৰ ব্লকত 2026-27 ৰ অৱক্ষয়, বছৰৰ শেষৰ লিখিত মূল্য আৰু বিক্ৰীত চুটিম্যাদী মূলধনী লাভ, ধাৰা 74 অনুসৰি।
+- [ঘৰ কিনোঁতে কৰৰ চেকলিষ্ট: TDS, ষ্টাম্প মাচুল মূল্য আৰু নগদ | TaxBachat](https://manishpolidas.github.io/taxbachat/as/property-buyer-checklist/): ঘৰ, ফ্লেট বা প্লট কিনিছে? কাটিবলগীয়া TDS আৰু জমাৰ তাৰিখ, ষ্টাম্প মাচুল মূল্যৰ পাৰ্থক্য, নগদৰ সীমা আৰু NRI বিক্ৰেতাৰ নিয়ম চাওক।
 
 ### اردو (Urdu, ur, right to left)
 
@@ -987,6 +999,7 @@ The site in Indian languages. Each page is its English page with the words trans
 - [ٹیکس ڈیمانڈ سود کیلکولیٹر (دفعہ 411)، اردو میں | TaxBachat](https://manishpolidas.github.io/taxbachat/ur/tax-demand-interest-calculator/): ڈیمانڈ نوٹس ملا؟ ادائیگی کی ‎30 دن کی آخری تاریخ، اس کے بعد ماہانہ ‎1% سود، اور قسطیں یا سود کی معافی کب مانگیں، دیکھیں۔
 - [بقایا کرائے پر ٹیکس کیلکولیٹر (دفعہ 23، پرانی 25A)، اردو میں | TaxBachat](https://manishpolidas.github.io/taxbachat/ur/rent-arrears-calculator/): کرایہ دار سے پرانا بقایا کرایہ یا ڈوبا ہوا کرایہ واپس ملا؟ سیدھی ‎30% کٹوتی کے بعد قابلِ ٹیکس ‎70% حصہ اور دونوں نظاموں میں اضافی ٹیکس دیکھیں۔
 - [کاروباری اثاثے کی فروخت: فرسودگی، آخری قدر اور قلیل مدتی منافع | TaxBachat](https://manishpolidas.github.io/taxbachat/ur/business-asset-sale-calculator/): کاروباری اثاثوں کے بلاک پر ‎2026-27 کی فرسودگی، سال کے آخر کی تحریری قدر اور فروخت پر قلیل مدتی سرمایہ جاتی منافع، دفعہ ‎74 کے مطابق۔
+- [گھر خریدتے وقت ٹیکس کی چیک لسٹ: TDS، اسٹامپ ڈیوٹی ویلیو اور نقد | TaxBachat](https://manishpolidas.github.io/taxbachat/ur/property-buyer-checklist/): گھر، فلیٹ یا پلاٹ خرید رہے ہیں؟ کاٹنے والا TDS اور جمع کرنے کی تاریخ، اسٹامپ ڈیوٹی ویلیو کا فرق، نقد کی حد اور NRI بیچنے والے کا اصول دیکھیں۔
 
 ### मैथिली (Maithili, mai)
 
@@ -1019,6 +1032,7 @@ The site in Indian languages. Each page is its English page with the words trans
 - [कर मांग सूद कैलकुलेटर (धारा 411), मैथिलीमे | TaxBachat](https://manishpolidas.github.io/taxbachat/mai/tax-demand-interest-calculator/): मांगक नोटिस (demand notice) भेटल? भरबाक 30 दिनक अंतिम तारीख, ओकर बाद मासमे 1% सूद, आ किस्त वा सूद माफी कखन मांगी, देखू।
 - [बकाया भाड़ा पर कर कैलकुलेटर (धारा 23, पुरान 25A), मैथिलीमे | TaxBachat](https://manishpolidas.github.io/taxbachat/mai/rent-arrears-calculator/): भाड़ादारसँ पुरान बकाया भाड़ा वा डूबल भाड़ा घुरि कऽ भेटल? सोझ 30% कटौतीक बाद करयोग्य 70% भाग आ दुनू व्यवस्थामे अतिरिक्त कर देखू।
 - [कारोबारी संपत्तिक बिक्री: मूल्यह्रास, अंतिम मूल्य आ अल्पकालिक लाभ | TaxBachat](https://manishpolidas.github.io/taxbachat/mai/business-asset-sale-calculator/): कारोबारी संपत्तिक ब्लॉक पर 2026-27 क मूल्यह्रास, सालक अंतक लिखित मूल्य आ बिक्री पर अल्पकालिक पूँजीगत लाभ, धारा 74 क अनुसार।
+- [घर किनैत काल करक चेकलिस्ट: TDS, स्टांप शुल्क मूल्य आ नगद | TaxBachat](https://manishpolidas.github.io/taxbachat/mai/property-buyer-checklist/): घर, फ्लैट वा प्लॉट किनि रहल छी? काटबाक TDS आ जमा करबाक तारीख, स्टांप शुल्क मूल्यक अंतर, नगदक सीमा आ NRI बेचनिहारक नियम देखू।
 
 ### कोंकणी (Konkani, kok)
 
@@ -1051,6 +1065,7 @@ The site in Indian languages. Each page is its English page with the words trans
 - [कर मागणी व्याज कॅल्क्युलेटर (कलम 411), कोंकणींत | TaxBachat](https://manishpolidas.github.io/taxbachat/kok/tax-demand-interest-calculator/): मागणी नोटीस (demand notice) आयल्या? भरपाची 30 दिसांची निमाणी तारीक, उपरांत म्हयन्याक 1% व्याज, आनी हप्ते वा व्याज माफी केन्ना मागची, पळयात.
 - [थकपाक भाड्याचेर कर कॅल्क्युलेटर (कलम 23, पोरणें 25A), कोंकणींत | TaxBachat](https://manishpolidas.github.io/taxbachat/kok/rent-arrears-calculator/): भाडेकारांकडल्यान पोरणें थकपाक भाडें वा बुडीत भाडें परत मेळ्ळें? थेट 30% वजावटी उपरांत करपात्र 70% वांटो आनी दोनूय पद्दतींनी चड कर पळयात.
 - [वेवसाय मालमत्तेची विक्री: घसारो, निमाणें मोल आनी उण्या काळाचो फायदो | TaxBachat](https://manishpolidas.github.io/taxbachat/kok/business-asset-sale-calculator/): वेवसाय मालमत्तेच्या ब्लॉकाचेर 2026-27 चो घसारो, वर्साच्या निमाण्या बरयल्लें मोल आनी विक्रीचेर उण्या काळाचो भांडवली फायदो, कलम 74 प्रमाण.
+- [घर विकतें घेतना कराची तपासणी वळेरी: TDS, मुद्रांक शुल्क मोल आनी रोख | TaxBachat](https://manishpolidas.github.io/taxbachat/kok/property-buyer-checklist/): घर, फ्लॅट वा प्लॉट विकतें घेता? कापपाचो TDS आनी भरपाची तारीख, मुद्रांक शुल्क मोलाचो फरक, रोखीची मर्यादा आनी NRI विकप्याचो नेम पळयात.
 
 ### नेपाली (Nepali, ne)
 
@@ -1083,6 +1098,7 @@ The site in Indian languages. Each page is its English page with the words trans
 - [कर माग ब्याज क्याल्कुलेटर (धारा 411), नेपालीमा | TaxBachat](https://manishpolidas.github.io/taxbachat/ne/tax-demand-interest-calculator/): माग सूचना (demand notice) आयो? तिर्ने 30 दिनको अन्तिम मिति, त्यसपछि महिनाको 1% ब्याज, र किस्ता वा ब्याज मिनाहा कहिले माग्ने, हेर्नुहोस्।
 - [बक्यौता भाडामा कर क्याल्कुलेटर (धारा 23, पुरानो 25A), नेपालीमा | TaxBachat](https://manishpolidas.github.io/taxbachat/ne/rent-arrears-calculator/): भाडावालबाट पुरानो बक्यौता भाडा वा उठ्न नसकेको भाडा फिर्ता पाउनुभयो? सिधा 30% कटौतीपछि करयोग्य 70% भाग र दुवै व्यवस्थामा थप कर हेर्नुहोस्।
 - [व्यवसायिक सम्पत्तिको बिक्री: ह्रास, अन्तिम मूल्य र अल्पकालीन लाभ | TaxBachat](https://manishpolidas.github.io/taxbachat/ne/business-asset-sale-calculator/): व्यवसायिक सम्पत्तिको ब्लकमा 2026-27 को ह्रास, वर्षान्तको लिखित मूल्य र बिक्रीमा अल्पकालीन पुँजीगत लाभ, धारा 74 अनुसार।
+- [घर किन्दा करको चेकलिस्ट: TDS, स्टाम्प शुल्क मूल्य र नगद | TaxBachat](https://manishpolidas.github.io/taxbachat/ne/property-buyer-checklist/): घर, फ्ल्याट वा प्लट किन्दै हुनुहुन्छ? काट्नुपर्ने TDS र जम्मा गर्ने मिति, स्टाम्प शुल्क मूल्यको फरक, नगदको सीमा र NRI बिक्रेताको नियम हेर्नुहोस्।
 
 ### डोगरी (Dogri, doi)
 
@@ -1115,6 +1131,7 @@ The site in Indian languages. Each page is its English page with the words trans
 - [टैक्स मंग ब्याज कैलकुलेटर (धारा 411), डोगरी च | TaxBachat](https://manishpolidas.github.io/taxbachat/doi/tax-demand-interest-calculator/): मंग दा नोटिस (demand notice) मिलेआ? भरने दी 30 दिनें दी आखरी तरीक, फ्ही म्हीने दा 1% ब्याज, ते किस्तां जां ब्याज माफी कदूं मंगनी ऐ, दिक्खो।
 - [बकाया कराए पर टैक्स कैलकुलेटर (धारा 23, परानी 25A), डोगरी च | TaxBachat](https://manishpolidas.github.io/taxbachat/doi/rent-arrears-calculator/): करायेदार कोला परानां बकाया कराया जां डुब्बे दा कराया बापस थ्होआ? सिद्धी 30% कटौती दे बाद टैक्स आह्‌ला 70% हिस्सा ते दौनें व्यवस्थाएं च अतिरिक्त टैक्स दिक्खो।
 - [कारोबारी संपत्ति दी बिक्री: घसाई, आखरी मुल्ल ते थोड़े समें दा लाह् | TaxBachat](https://manishpolidas.github.io/taxbachat/doi/business-asset-sale-calculator/): कारोबारी संपत्ति दे ब्लॉक पर 2026-27 दी घसाई, ब’रे दे अंत दा लिखत मुल्ल ते बिक्री पर थोड़े समें दा पूंजी लाह्, धारा 74 मताबक।
+- [घर खरीदने बेल्लै कर दी चेकलिस्ट: TDS, स्टांप शुल्क मूल्य ते नकदी | TaxBachat](https://manishpolidas.github.io/taxbachat/doi/property-buyer-checklist/): घर, फ्लैट जां प्लाट खरीदा दे ओ? कट्टने आला TDS ते जमा करने दी तरीक, स्टांप शुल्क मूल्य दा फर्क, नकदी दी हद ते NRI बेचने आले दा नियम दिक्खो।
 
 ### बड़ो (Bodo, brx)
 
@@ -1147,6 +1164,7 @@ The site in Indian languages. Each page is its English page with the words trans
 - [खाजना डिमान्ड सुद कैलकुलेटर (दफा 411), बड़ो रावआव | TaxBachat](https://manishpolidas.github.io/taxbachat/brx/tax-demand-interest-calculator/): डिमान्ड न'टिस (demand notice) मोनदों? होनांगौ 30 साननि जोबथा तारिख, उनाव दानफ्रोम 1% सुद, आरो किस्ति एबा सुदनि रेहाइ माब्ला बिनो, नाय।
 - [बाकि भारानि खाजना कैलकुलेटर (दफा 23, गोजाम 25A), बड़ो रावआव | TaxBachat](https://manishpolidas.github.io/taxbachat/brx/rent-arrears-calculator/): भाराथाग्रानिफ्राय गोजाम बाकि भारा एबा मोनाखै थानाय भारा फिन मोनदोंना? गोसोथो 30% डिडाकसननि उनाव खाजना गोनां 70% बाहागो आरो मोननैबो बेबस्थायाव गुबुन खाजना नाय।
 - [बेपार सम्पत्तिनि फान्नाय: बेसेन खमनाय, जोबथा बेसेन आरो गुसुं समनि मुनाफा | TaxBachat](https://manishpolidas.github.io/taxbachat/brx/business-asset-sale-calculator/): बेपार सम्पत्तिनि ब्लकआव 2026-27 नि बेसेन खमनाय, बोसोर जोबनायनि लिरनाय बेसेन आरो फान्नायाव गुसुं समनि केपिटेल गेइन, दफा 74 बादि।
+- [न बायनाय समाव खाजना नायसंनाय फारिलाइ: TDS, स्टाम्प फि दाम आरो नगद | TaxBachat](https://manishpolidas.github.io/taxbachat/brx/property-buyer-checklist/): न, फ्लेट एबा प्लट बायदों? खावनो गोनां TDS आरो जमा खालामनाय तारिख, स्टाम्प फि दामनि फारागि, नगदनि सिमा आरो NRI फानग्रानि आइन नाय।
 
 ### संस्कृतम् (Sanskrit, sa)
 
@@ -1179,6 +1197,7 @@ The site in Indian languages. Each page is its English page with the words trans
 - [करयाचनाव्याजगणकं (धारा 411), संस्कृते | TaxBachat](https://manishpolidas.github.io/taxbachat/sa/tax-demand-interest-calculator/): याचनासूचना (demand notice) प्राप्ता? दानस्य 30 दिनानाम् अन्तिमतिथिः, ततः मासे 1% व्याजः, किस्तयः व्याजमुक्तिः वा कदा याचनीया, पश्यतु।
 - [अवशिष्टभाटककरगणकम् (धारा 23, पुरातना 25A), संस्कृते | TaxBachat](https://manishpolidas.github.io/taxbachat/sa/rent-arrears-calculator/): भाटकदातुः पुरातनम् अवशिष्टभाटकम् अप्राप्तभाटकं वा पुनः प्राप्तम्? साक्षात् 30% कर्तनानन्तरं करयोग्यः 70% भागः उभयोः व्यवस्थयोः अतिरिक्तः करः च पश्यतु।
 - [व्यापारसम्पत्तेः विक्रयः: ह्रासः, अन्तिमं मूल्यम्, अल्पकालिकः लाभः च | TaxBachat](https://manishpolidas.github.io/taxbachat/sa/business-asset-sale-calculator/): व्यापारसम्पत्तिखण्डे 2026-27 वर्षस्य ह्रासः, वर्षान्ते लिखितमूल्यं, विक्रये अल्पकालिकः मूलधनलाभः च, धारा 74 अनुसारम्।
+- [गृहक्रये करपरीक्षणसूची: TDS, मुद्राङ्कमूल्यं नगदधनं च | TaxBachat](https://manishpolidas.github.io/taxbachat/sa/property-buyer-checklist/): गृहं, फ्लैट् वा भूखण्डं क्रीणाति? कर्तनीयः TDS, जमाकरणतिथिः, मुद्राङ्कमूल्यस्य अन्तरम्, नगदसीमा, NRI-विक्रेतुः नियमः च पश्यतु।
 
 ### سنڌي (Sindhi, sd-Arab, right to left)
 
@@ -1211,6 +1230,7 @@ The site in Indian languages. Each page is its English page with the words trans
 - [ٽيڪس ڊيمانڊ وياج ڪيلڪيوليٽر (سيڪشن 411)، سنڌي ۾ | TaxBachat](https://manishpolidas.github.io/taxbachat/sd/tax-demand-interest-calculator/): ڊيمانڊ نوٽيس مليو؟ ادائگي جي ‎30 ڏينهن جي آخري تاريخ، پوءِ مهيني جو ‎1% وياج، ۽ قسطون يا وياج جي معافي ڪڏهن گهرجي، ڏسو.
 - [بقايا ڪرائي تي ٽيڪس ڪيلڪيوليٽر (سيڪشن 23، پراڻو 25A)، سنڌي ۾ | TaxBachat](https://manishpolidas.github.io/taxbachat/sd/rent-arrears-calculator/): ڪرائيدار کان پراڻو بقايا ڪرايو يا ٻڏل ڪرايو واپس مليو؟ سڌي ‎30% ڪٽوتي کان پوءِ ٽيڪس لائق ‎70% حصو ۽ ٻنهي نظامن ۾ اضافي ٽيڪس ڏسو.
 - [ڪاروباري اثاثي جو وڪرو: گھٽتائي، آخري قدر ۽ مختصر مدي جو نفعو | TaxBachat](https://manishpolidas.github.io/taxbachat/sd/business-asset-sale-calculator/): ڪاروباري اثاثن جي بلاڪ تي ‎2026-27 جي گھٽتائي، سال جي آخر جي لکيل قدر ۽ وڪري تي مختصر مدي جو سرمائيدارانه نفعو، دفعي ‎74 مطابق.
+- [گهر خريد ڪرڻ وقت ٽيڪس جي چيڪ لسٽ: TDS، اسٽامپ ڊيوٽي قيمت ۽ نقد | TaxBachat](https://manishpolidas.github.io/taxbachat/sd/property-buyer-checklist/): گهر، فليٽ يا پلاٽ خريد ڪري رهيا آهيو؟ ڪٽڻ وارو TDS ۽ جمع ڪرڻ جي تاريخ، اسٽامپ ڊيوٽي قيمت جو فرق، نقد جي حد ۽ NRI وڪڻندڙ جو اصول ڏسو.
 
 ### کٲشُر (Kashmiri, ks-Arab, right to left)
 
@@ -1243,6 +1263,7 @@ The site in Indian languages. Each page is its English page with the words trans
 - [ٹیکس ڈیمانڈ سوٗد کیلکولیٹر (سیکشن 411)، کٲشرِس منٛز | TaxBachat](https://manishpolidas.github.io/taxbachat/ks/tax-demand-interest-calculator/): ڈیمانڈ نوٹس آو؟ اداییگی ہٕنٛز ‎30 دۄہن ہٕنٛز آخری تٲریخ، پتہٕ رٮ۪تس ‎1% سوٗد، تہٕ قسطہٕ یا سوٗد معٲفی کر مَنٛگِو، ؤچھِو۔
 - [بقایا کرایہٕ پؠٹھ ٹیکس کیلکولیٹر (سیکشن 23، پرون 25A)، کٲشرِس منٛز | TaxBachat](https://manishpolidas.github.io/taxbachat/ks/rent-arrears-calculator/): کرایہ دار سٕنٛدِ نِشہِ پرون بقایا کرایہٕ یا ڈوٗبمُت کرایہٕ واپس مولُک؟ سیدٕ ‎30% کٹوتی پتہٕ ٹیکس لایق ‎70% حصہٕ تہٕ دۄشوٕنی نظامن منٛز اِضٲفی ٹیکس وُچھِو۔
 - [کاروباری اثاثُک کِنُن: فرسودگی، آخری قٲمت تہٕ قلیل مدتی منافع | TaxBachat](https://manishpolidas.github.io/taxbachat/ks/business-asset-sale-calculator/): کاروباری اثاثن ہٕنٛدِس بلاکس پؠٹھ ‎2026-27 ہٕنٛز فرسودگی، ؤرِیہٕ کِس آخرس تحریری قٲمت تہٕ کِنہٕ پؠٹھ قلیل مدتی سرمایہ منافع، دفعہ ‎74 مُطٲبِق۔
+- [گرٕ ہیٚنہٕ وِزِ ٹیکسٕچ چیک لِسٹ: TDS، سٹامپ ڈیوٹی قیمت تہٕ نقد | TaxBachat](https://manishpolidas.github.io/taxbachat/ks/property-buyer-checklist/): گرٕ، فلیٹ یا پلاٹ ہیوان چھِو؟ کٹنُک TDS تہٕ جمع کرنٕچ تٲریخ، سٹامپ ڈیوٹی قیمتُک فرق، نقدٕچ حد تہٕ NRI کِننہٕ وٲلِس ہُنٛد قاعدٕ وُچھِو۔
 
 ### ꯃꯤꯇꯩꯂꯣꯟ (Manipuri, mni-Mtei)
 
@@ -1275,6 +1296,7 @@ The site in Indian languages. Each page is its English page with the words trans
 - [ꯇꯦꯛꯁ ꯗꯤꯃꯥꯟꯗ ꯏꯟꯇꯔꯦꯁꯠ ꯀ꯭ꯌꯥꯜꯀꯨꯂꯦꯇꯔ (ꯁꯦꯛꯁꯟ 411), ꯃꯤꯇꯩꯂꯣꯟꯗ | TaxBachat](https://manishpolidas.github.io/taxbachat/mni/tax-demand-interest-calculator/): ꯗꯤꯃꯥꯟꯗ ꯅꯣꯇꯤꯁ (demand notice) ꯐꯪꯂꯕꯔ? ꯄꯤꯅꯕ ꯅꯨꯃꯤꯠ 30ꯒꯤ ꯑꯀꯣꯟꯕ ꯇꯔꯤꯛ, ꯃꯇꯨꯡꯗ ꯊꯥ ꯑꯃꯗ 1% ꯏꯟꯇꯔꯦꯁꯠ, ꯑꯃꯁꯨꯡ ꯀꯤꯁ꯭ꯇꯤ ꯅꯠꯇ꯭ꯔꯒ ꯏꯟꯇꯔꯦꯁꯠ ꯃꯥꯐ ꯀꯔꯝꯕ ꯃꯇꯝꯗ ꯍꯥꯏꯒꯗꯒꯦ ꯌꯦꯡꯕꯤꯌꯨ꯫
 - [ꯂꯦꯃꯍꯧꯔꯤꯕ ꯚꯥꯔꯥꯒꯤ ꯇꯦꯛꯁ ꯀ꯭ꯌꯥꯜꯀꯨꯂꯦꯇꯔ (ꯁꯦꯛꯁꯟ 23, ꯑꯔꯤꯕ 25A), ꯃꯤꯇꯩꯂꯣꯟꯗ | TaxBachat](https://manishpolidas.github.io/taxbachat/mni/rent-arrears-calculator/): ꯚꯥꯔꯥ ꯂꯛꯄ ꯃꯤꯗꯒꯤ ꯑꯔꯤꯕ ꯂꯦꯃꯍꯧꯔꯤꯕ ꯚꯥꯔꯥ ꯅꯠꯇ꯭ꯔꯒ ꯐꯪꯗꯕ ꯚꯥꯔꯥ ꯍꯜꯂꯛꯂꯕꯔꯥ? ꯑꯃꯥꯡꯗ 30% ꯀꯛꯊꯣꯛꯂꯕ ꯃꯇꯨꯡꯗ ꯇꯦꯛꯁ ꯊꯥꯕ 70% ꯁꯔꯨꯛ ꯑꯃꯁꯨꯡ ꯔꯦꯖꯤꯝ ꯑꯅꯤꯃꯛꯇ ꯍꯦꯟꯕ ꯇꯦꯛꯁ ꯌꯦꯡꯕꯤꯌꯨ꯫
 - [ꯕꯤꯖꯤꯅꯦꯁ ꯑꯦꯁꯦꯠ ꯌꯣꯟꯕ: ꯗꯤꯞꯔꯤꯁꯤꯌꯦꯁꯟ, ꯑꯔꯣꯏꯕ ꯃꯃꯜ ꯑꯃꯁꯨꯡ ꯁꯣꯔꯠ-ꯇꯔꯝ ꯒꯦꯟ | TaxBachat](https://manishpolidas.github.io/taxbachat/mni/business-asset-sale-calculator/): ꯕꯤꯖꯤꯅꯦꯁ ꯑꯦꯁꯦꯠꯀꯤ ꯕ꯭ꯂꯣꯛꯇ 2026-27ꯒꯤ ꯗꯤꯞꯔꯤꯁꯤꯌꯦꯁꯟ, ꯆꯍꯤꯒꯤ ꯑꯔꯣꯏꯕꯒꯤ ꯏꯔꯕ ꯃꯃꯜ ꯑꯃꯁꯨꯡ ꯌꯣꯟꯕꯗ ꯁꯣꯔꯠ-ꯇꯔꯝ ꯀ꯭ꯌꯥꯄꯤꯇꯜ ꯒꯦꯟ, ꯁꯦꯛꯁꯟ 74 ꯃꯇꯨꯡ ꯏꯟꯅ꯫
+- [ꯌꯨꯝ ꯂꯩꯕ ꯃꯇꯃꯗ ꯇꯦꯛꯁꯀꯤ ꯆꯦꯛꯂꯤꯁ꯭ꯠ: TDS, ꯁ꯭ꯇꯥꯝꯞ ꯗ꯭ꯌꯨꯇꯤ ꯃꯃꯜ ꯑꯃꯁꯨꯡ ꯀ꯭ꯌꯥꯁ | TaxBachat](https://manishpolidas.github.io/taxbachat/mni/property-buyer-checklist/): ꯌꯨꯝ, ꯐ꯭ꯂꯥꯠ ꯅꯠꯇ꯭ꯔꯒ ꯄ꯭ꯂꯣꯠ ꯂꯩꯔꯤꯕꯔ? ꯀꯛꯀꯗꯕ TDS, ꯁꯤꯟꯅꯕ ꯇꯔꯤꯛ, ꯁ꯭ꯇꯥꯝꯞ ꯗ꯭ꯌꯨꯇꯤ ꯃꯃꯜꯒꯤ ꯈꯦꯟꯅꯕ, ꯀ꯭ꯌꯥꯁꯀꯤ ꯉꯝꯈꯩ ꯑꯃꯁꯨꯡ NRI ꯌꯣꯟꯕ ꯃꯤꯒꯤ ꯅꯤꯌꯝ ꯌꯦꯡꯕꯤꯌꯨ꯫
 
 ### ᱥᱟᱱᱛᱟᱲᱤ (Santali, sat-Olck)
 
@@ -1307,6 +1329,7 @@ The site in Indian languages. Each page is its English page with the words trans
 - [ᱴᱮᱠᱥ ᱰᱤᱢᱟᱱᱰ ᱥᱩᱫ ᱠᱮᱞᱠᱩᱞᱮᱴᱚᱨ (ᱫᱷᱟᱨᱟ 411), ᱥᱟᱱᱛᱟᱲᱤ ᱨᱮ | TaxBachat](https://manishpolidas.github.io/taxbachat/sat/tax-demand-interest-calculator/): ᱰᱤᱢᱟᱱᱰ ᱱᱳᱴᱤᱥ (demand notice) ᱧᱟᱢ ᱠᱮᱫᱟᱢ? ᱮᱢᱟ ᱞᱟᱹᱜᱤᱫ 30 ᱫᱤᱱ ᱨᱮᱭᱟᱜ ᱢᱩᱪᱟᱹᱫ ᱢᱟᱹᱦᱤᱛ, ᱛᱟᱭᱚᱢ ᱪᱟᱸᱫᱚ ᱨᱮ 1% ᱥᱩᱫ, ᱟᱨ ᱠᱤᱥᱛᱤ ᱥᱮ ᱥᱩᱫ ᱢᱟᱯᱷ ᱛᱤᱥ ᱫᱟᱵᱤ ᱦᱩᱭᱩᱜ, ᱧᱮᱞ ᱢᱮ᱾
 - [ᱵᱟᱠᱤ ᱵᱷᱟᱲᱟ ᱴᱮᱠᱥ ᱠᱮᱞᱠᱩᱞᱮᱴᱚᱨ (ᱫᱷᱟᱨᱟ 23, ᱢᱟᱨᱮ 25A), ᱥᱟᱱᱛᱟᱲᱤ ᱨᱮ | TaxBachat](https://manishpolidas.github.io/taxbachat/sat/rent-arrears-calculator/): ᱵᱷᱟᱲᱟ ᱦᱚᱲ ᱴᱷᱮᱱ ᱠᱷᱚᱱ ᱢᱟᱨᱮ ᱵᱟᱠᱤ ᱵᱷᱟᱲᱟ ᱥᱮ ᱵᱟᱝ ᱧᱟᱢ ᱵᱷᱟᱲᱟ ᱨᱩᱣᱟᱹᱲ ᱧᱟᱢᱠᱮᱫᱟ? ᱥᱚᱡᱷᱮ 30% ᱠᱟᱴᱟᱣ ᱛᱟᱭᱚᱢ ᱴᱮᱠᱥ ᱞᱟᱹᱜᱤᱫ 70% ᱦᱟᱹᱴᱤᱧ ᱟᱨ ᱵᱟᱨᱭᱟ ᱨᱤᱡᱤᱢ ᱨᱮ ᱵᱟᱹᱲᱛᱤ ᱴᱮᱠᱥ ᱧᱮᱞ ᱢᱮ᱾
 - [ᱵᱮᱯᱟᱨ ᱥᱳᱢᱯᱚᱛᱤ ᱟᱠᱷᱨᱤᱧ: ᱰᱤᱯᱨᱤᱥᱤᱭᱮᱥᱚᱱ, ᱢᱩᱪᱟᱹᱫ ᱜᱚᱱᱚᱝ ᱟᱨ ᱦᱩᱰᱤᱧ ᱚᱠᱛᱮ ᱞᱟᱵᱷ | TaxBachat](https://manishpolidas.github.io/taxbachat/sat/business-asset-sale-calculator/): ᱵᱮᱯᱟᱨ ᱥᱳᱢᱯᱚᱛᱤ ᱵᱞᱚᱠ ᱨᱮ 2026-27 ᱨᱮᱭᱟᱜ ᱰᱤᱯᱨᱤᱥᱤᱭᱮᱥᱚᱱ, ᱥᱮᱨᱢᱟ ᱢᱩᱪᱟᱹᱫ ᱨᱮᱭᱟᱜ ᱚᱞ ᱜᱚᱱᱚᱝ ᱟᱨ ᱟᱠᱷᱨᱤᱧ ᱨᱮ ᱦᱩᱰᱤᱧ ᱚᱠᱛᱮ ᱠᱮᱯᱤᱴᱟᱞ ᱞᱟᱵᱷ, ᱫᱷᱟᱨᱟ 74 ᱞᱮᱠᱟ᱾
+- [ᱚᱲᱟᱜ ᱠᱤᱨᱤᱧ ᱚᱠᱛᱚ ᱴᱮᱠᱥ ᱪᱮᱠᱞᱤᱥᱴ: TDS, ᱤᱥᱴᱟᱢᱯ ᱰᱤᱩᱴᱤ ᱫᱟᱢ ᱟᱨ ᱱᱟᱜᱟᱫ | TaxBachat](https://manishpolidas.github.io/taxbachat/sat/property-buyer-checklist/): ᱚᱲᱟᱜ, ᱯᱷᱞᱟᱴ ᱥᱮ ᱯᱞᱚᱴ ᱠᱤᱨᱤᱧ ᱠᱟᱱᱟᱢ? ᱠᱟᱴᱟᱣ ᱞᱟᱹᱠᱛᱤ TDS ᱟᱨ ᱡᱚᱢᱟ ᱢᱟᱹᱦᱤᱛ, ᱤᱥᱴᱟᱢᱯ ᱰᱤᱩᱴᱤ ᱫᱟᱢ ᱨᱮᱭᱟᱜ ᱯᱷᱟᱨᱟᱠ, ᱱᱟᱜᱟᱫ ᱥᱤᱢᱟ ᱟᱨ NRI ᱟᱠᱷᱨᱤᱧ ᱦᱚᱲ ᱱᱤᱭᱚᱢ ᱧᱮᱞ ᱢᱮ᱾
 
 ## Other pages
 
@@ -1378,7 +1401,7 @@ Breaks grouped by topic, by who you are, by deadline and by state, and the calcu
 - [How we check](https://manishpolidas.github.io/taxbachat/about/): Where TaxBachat’s figures come from and how they are checked. Free on TaxBachat.
 - [For your agent: TaxBachat as Markdown and JSON](https://manishpolidas.github.io/taxbachat/agent/): Every Indian income-tax break as Markdown and JSON, with a prompt for Claude or ChatGPT.
 - [Every income-tax break in India, A to Z (2026-27)](https://manishpolidas.github.io/taxbachat/all/): 220 open, 6 ended income-tax breaks in India for 2026-27, A to Z, with what each saves and its deadline.
-- [Tax calculators for India, 2026-27](https://manishpolidas.github.io/taxbachat/calculators/): 221 free income-tax, GST and money calculators for tax year 2026-27: salary, HRA, capital gains, crypto, gratuity, NRI status, savings schemes and more.
+- [Tax calculators for India, 2026-27](https://manishpolidas.github.io/taxbachat/calculators/): 222 free income-tax, GST and money calculators for tax year 2026-27: salary, HRA, capital gains, crypto, gratuity, NRI status, savings schemes and more.
 - [Business, freelancing and GST calculators, 2026-27](https://manishpolidas.github.io/taxbachat/calculators/business/): Presumptive tax, audits, freelancing and the GST toolkit. Free on TaxBachat.
 - [Family, seniors and retirement calculators, 2026-27](https://manishpolidas.github.io/taxbachat/calculators/family/): Couples, parents, children, gifts, HUFs, seniors and pensions. Free on TaxBachat.
 - [Filing and notices calculators, 2026-27](https://manishpolidas.github.io/taxbachat/calculators/filing/): Which ITR, your documents, matching TDS, refunds, late returns and notices.

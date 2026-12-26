@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 221,
+ "count": 222,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -2859,6 +2859,42 @@
     "regime": "new"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "property-buyer-checklist",
+   "name": "Property buyer tax checklist",
+   "group": "invest",
+   "blurb": "Buying a home or plot: the TDS to deduct and when to deposit it, the stamp duty value gap, the cash limit and the NRI seller rule.",
+   "url": "https://manishpolidas.github.io/taxbachat/property-buyer-checklist/",
+   "keywords": [
+    "buying a house",
+    "buy flat",
+    "property purchase",
+    "buyer checklist",
+    "tds on property",
+    "194ia",
+    "form 141",
+    "form 26qb",
+    "form 132",
+    "16b",
+    "stamp duty value",
+    "circle rate",
+    "56(2)(x)",
+    "cash for property",
+    "269ss",
+    "nri seller",
+    "section 393",
+    "section 185"
+   ],
+   "example": {
+    "sres": "res",
+    "price": "8000000",
+    "sdv": "9200000",
+    "pd": "2026-08-20",
+    "inc": "1200000",
+    "regime": "new"
+   },
+   "empty": "Enter the price you pay to see your checklist."
   },
   {
    "slug": "property-capital-gains-calculator",

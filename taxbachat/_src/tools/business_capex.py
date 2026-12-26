@@ -107,7 +107,8 @@ def tools(ui):
               ("advance-tax-calculator", "Work out your advance tax"),
               ("tax-audit-checker", "Do you need a tax audit?"),
               ("business-asset-sale-calculator", "Depreciation and gain when you sell an asset"),  # round-64 business-asset-sale-calculator
-              ("amt-calculator", "Alternate minimum tax on the section 46 deduction")],  # round-64 amt-calculator
+              ("amt-calculator", "Alternate minimum tax on the section 46 deduction"),  # round-64 amt-calculator
+              ("new-employee-deduction-calculator", "Hiring too? The extra 30% for new employees", "en")],  # round-65 new-employee-deduction-calculator
         assume="Assumes the asset is the only one in its block, nothing in the block is sold in the five years, the "
                "business is run on books (not presumptive tax), the profit is the same each year and the 2026-27 rates "
                "hold. An individual’s tax uses the 2026-27 slabs for every year. Days are counted from the day it was "

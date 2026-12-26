@@ -2369,6 +2369,21 @@ Q("company-mat", "biz", "Does my company pay minimum alternate tax (MAT), and ca
   kw="minimum alternate tax mat 115jb 115jaa book profit credit company 206 section 200 201 115baa",
   s=["itd"], ck="2026-12-26")
 # ---- END round-65 company-mat-calculator
+# ---- BEGIN round-65 new-employee-deduction-calculator (section 146 of the 2025 Act, old 80JJAA; rule 68, Form No. 34)
+Q("new-employee-deduction-amount", "biz", "How much extra deduction do I get for hiring new employees?",
+  "If section 63 (tax audit) applies to your business, section 146 of the Income-tax Act, 2025 (old 80JJAA) lets you "
+  "deduct 30% of the pay to additional employees, on top of the pay itself, for three tax years starting with the year "
+  "you hire them. A new hire counts if the total headcount went up from the last day of the year before, and the person "
+  "earns ₹25,000 a month or less, works at least 240 days in the year (150 in apparel, footwear or leather), is in a "
+  "recognised provident fund and is paid by bank. An accountant certifies the claim in Form No. 34 (rule 68). It is "
+  "allowed in the new regime too.",
+  br=["new-employee-deduction"], tl=["new-employee-deduction-calculator", "tax-audit-checker"],
+  alt=["80jjaa deduction calculator", "section 146 additional employee cost", "deduction for new hires",
+       "30% deduction on new employees salary", "form 10da 80jjaa", "form 34 new employees", "employment generation deduction",
+       "new employee 240 days rule", "naye employee rakhne par deduction"],
+  kw="80jjaa 146 additional employee cost new hires employees 30% 240 days 150 days pay limit epf form 34 10da headcount",
+  s=["itd"], ck="2026-12-26")
+# ---- END round-65 new-employee-deduction-calculator
 
 
 def _curly(x):

@@ -252,9 +252,9 @@
    "why": "HTML + scripts; about 1.1 x the heaviest calculator without its own budget (Dec 2026: 258 KB / 85 KB; median 165 KB / 54 KB)"
   },
   "break": {
-   "raw": 116736,
+   "raw": 117760,
    "gz": 38912,
-   "why": "HTML + site.js; about 1.1 x the heaviest break (Dec 2026: 101 KB / 33 KB; median 96 KB / 30 KB); +2 KB / +1 KB for the share-image meta and the Organization JSON-LD node every page carries (seo-schema S3/S5)"
+   "why": "HTML + site.js; about 1.1 x the heaviest break (Dec 2026: 101 KB / 33 KB; median 96 KB / 30 KB); +2 KB / +1 KB for the share-image meta and the Organization JSON-LD node every page carries (seo-schema S3/S5); +1 KB raw headroom for the Organization correctionsPolicy URL (about/#corrections, seo-eeat OP-8), which put the heaviest break 10 bytes over"
   },
   "hub": {
    "raw": 204800,

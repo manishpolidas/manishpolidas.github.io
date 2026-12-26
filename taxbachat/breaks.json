@@ -11647,8 +11647,8 @@
   {
    "slug": "foreign-tax-credit-on-rsus",
    "name": "Credit for foreign tax on RSU and ESPP shares",
-   "summary": "Dividends on a foreign parent’s RSU or ESPP shares are often taxed abroad first (25% is withheld in the US); you get credit for that tax in India if you file Form 67 with your return (for 2025-26 and earlier; Form 44 is reported to replace it from tax year 2026-27 (unconfirmed)).",
-   "intro": "Dividends on a foreign parent’s RSU or ESPP shares are often taxed abroad first (25% is withheld in the US); you get credit for that tax in India if you file Form 67 with your return (for 2025-26 and earlier; Form 44 is reported to replace it from tax year 2026-27 (unconfirmed)).",
+   "summary": "Dividends on a foreign parent’s RSU or ESPP shares are often taxed abroad first (25% is withheld in the US); you get credit for that tax in India if you file Form 67 with your return (for 2025-26 and earlier; Form 44 replaces it from tax year 2026-27, rule 76).",
+   "intro": "Dividends on a foreign parent’s RSU or ESPP shares are often taxed abroad first (25% is withheld in the US); you get credit for that tax in India if you file Form 67 with your return (for 2025-26 and earlier; Form 44 replaces it from tax year 2026-27, rule 76).",
    "topic": "Startups and ESOPs",
    "kind": "Rebate or relief",
    "done_by": "You",
@@ -11676,7 +11676,7 @@
    },
    "sources": [
     {
-     "name": "Forms 44 and 45 (reported; unconfirmed): FAQs on foreign tax credit (Income Tax Department)",
+     "name": "Forms 44 and 45: FAQs on foreign tax credit (Income Tax Department)",
      "url": "https://www.incometaxindia.gov.in/documents/d/guest/form-44-45-faqs"
     },
     {
@@ -11685,7 +11685,7 @@
     }
    ],
    "checked": "2026-12-09",
-   "changed_for_2026_27": "Form 44 is reported to replace Form 67 from tax year 2026-27 (unconfirmed). It is due within 12 months of the end of the tax year, and an accountant must verify it if the foreign tax is ₹1 lakh or more.",
+   "changed_for_2026_27": "Form 44 replaces Form 67 from tax year 2026-27 (rule 76(10)(a) of the Income-tax Rules, 2026). It is due within 12 months of the end of the tax year, and an accountant must verify it if the foreign tax is ₹1 lakh or more.",
    "status": "open",
    "steps": [
     {
@@ -11698,7 +11698,7 @@
     },
     {
      "title": "File the form with your return",
-     "detail": "File Form 67 (for 2025-26 and earlier; Form 44 is reported to replace it from tax year 2026-27 (unconfirmed)) on the e-filing portal, with proof of the foreign tax. File Form 67 with your return, by the return due date: the e-filing portal’s Form 67 help says so. An amended rule is reported to allow it up to the end of the assessment year; don’t rely on that. Form 44 is reported to have a 12-month limit (unconfirmed)."
+     "detail": "File Form 67 (for 2025-26 and earlier; Form 44 replaces it from tax year 2026-27, rule 76) on the e-filing portal, with proof of the foreign tax. File Form 67 with your return, by the return due date: the e-filing portal’s Form 67 help says so. An amended rule is reported to allow it up to the end of the assessment year; don’t rely on that. Form 44 is due within 12 months of the end of the tax year (rule 76(12))."
     },
     {
      "title": "Report the shares in Schedule FA",
@@ -11711,7 +11711,7 @@
    ],
    "watch_out": [
     "The credit can’t exceed the Indian tax on that same income.",
-    "If the foreign tax is ₹1 lakh or more, an accountant has to verify the form (as reported for Form 44).",
+    "If the foreign tax is ₹1 lakh or more, an accountant has to verify the form (rule 76(16) for Form 44).",
     "Leaving foreign shares out of Schedule FA can bring a Black Money Act penalty once your foreign assets other than property pass ₹20 lakh. Report them either way.",
     "The last day of FAST-DS 2026, the one-time window to declare foreign shares never reported, is 31 December 2026: a ₹1 lakh fee (up to ₹5 crore) if bought with taxed money, otherwise 30% tax plus the same again (up to ₹1 crore)."
    ],
@@ -11962,7 +11962,7 @@
     },
     {
      "title": "Residents: claim credit for foreign tax",
-     "detail": "For tax year 2025-26 and earlier, file Form 67 with proof of the tax paid abroad. File Form 67 with your return, by the return due date: the e-filing portal’s Form 67 help says so. An amended rule is reported to allow it up to the end of the assessment year; don’t rely on that. Form 44 is reported to replace it from tax year 2026-27 (unconfirmed)."
+     "detail": "For tax year 2025-26 and earlier, file Form 67 with proof of the tax paid abroad. File Form 67 with your return, by the return due date: the e-filing portal’s Form 67 help says so. An amended rule is reported to allow it up to the end of the assessment year; don’t rely on that. Form 44 replaces it from tax year 2026-27, rule 76."
     },
     {
      "title": "Report foreign income and assets",
@@ -11975,7 +11975,7 @@
    ],
    "watch_out": [
     "The credit can’t exceed the Indian tax on the same income, and foreign tax you’re disputing isn’t credited until the dispute is settled.",
-    "Leave out the form (Form 67, or Form 44 as reported, unconfirmed) and the credit can be refused. A chartered accountant must verify it if the foreign tax is ₹1,00,000 or more."
+    "Leave out the form (Form 67, or Form 44 from tax year 2026-27) and the credit can be refused. A chartered accountant must verify it if the foreign tax is ₹1,00,000 or more."
    ],
    "url": "https://manishpolidas.github.io/taxbachat/dtaa-relief-and-foreign-tax-credit/",
    "markdown": "https://manishpolidas.github.io/taxbachat/dtaa-relief-and-foreign-tax-credit.md"

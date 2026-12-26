@@ -279,7 +279,7 @@ def tools(ui):
                 "credited against Indian tax, up to the Indian tax on the same income (sections 159 and 160).",
                 "The credit counts only the tax the treaty lets the other country charge. Tax withheld above that is "
                 "claimed back from that country.",
-                f"File the foreign tax credit form on the e-filing portal: Form 67 for tax year 2025-26 and earlier; Form 44 is reported to replace it from tax year 2026-27 (unconfirmed). See the {tool('foreign-tax-credit-calculator', 'foreign tax credit calculator')}.",
+                f"File the foreign tax credit form on the e-filing portal: Form 67 for tax year 2025-26 and earlier; Form 44 replaces it from tax year 2026-27, rule 76. See the {tool('foreign-tax-credit-calculator', 'foreign tax credit calculator')}.",
                 f"Your status decides all this: {tool('residential-status-calculator', 'residential status calculator')}; "
                 f"for NRE and NRO accounts, {tool('nre-nro-calculator', 'NRE and NRO calculator')}.",
             ])),

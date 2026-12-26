@@ -170,7 +170,7 @@ def tools(ui):
             ("Questions", ui.faq([
                 ("Can I switch regimes during the year?", "You tell your employer which regime to use for TDS and can change it. When you file your return you can pick either, if you have no business income."),
                 ("Are RSUs taxed twice?", "Once as salary at vest. When you sell, the gain above the vest value is capital gains. See the " + ui.tool("rsu-tax-calculator", "RSU tax calculator") + "."),
-                ("Where do foreign RSUs go?", "They are salary here as well; the foreign tax credit needs Form 67 for 2025-26 and earlier (Form 44 is reported to replace it from 2026-27). See the break on foreign tax credit for RSUs."),
+                ("Where do foreign RSUs go?", "They are salary here as well; the foreign tax credit needs Form 67 for 2025-26 and earlier (Form 44 replaces it from 2026-27, rule 76). See the break on foreign tax credit for RSUs."),
             ])),
         ],
         sources=[ACT, RULES, RULES_TEXT, R15, R279, S392, EFILE],

@@ -1150,18 +1150,18 @@ B = [
         slug="foreign-tax-credit-on-rsus",
         name="Credit for foreign tax on RSU and ESPP shares",
         short="Foreign tax credit on RSUs",
-        line="Dividends on a foreign parent's RSU or ESPP shares are often taxed abroad first (25% is withheld in the US); you get credit for that tax in India if you file Form 67 with your return (for 2025-26 and earlier; Form 44 is reported to replace it from tax year 2026-27 (unconfirmed)).",
+        line="Dividends on a foreign parent's RSU or ESPP shares are often taxed abroad first (25% is withheld in the US); you get credit for that tax in India if you file Form 67 with your return (for 2025-26 and earlier; Form 44 replaces it from tax year 2026-27, rule 76).",
         meta="Dividends on a foreign parent's RSU or ESPP shares are often taxed abroad first; you get credit for that tax in India if you file Form 67 with your return.",
         topic="startup", kind="Rebate", by="Y", regime="both",
         upto=0, basis="",
         dl="itr", who=["esop", "nri"],
         old="90, 91", new="159, 160", src="efile",
         newflag=True,
-        changed="Form 44 is reported to replace Form 67 from tax year 2026-27 (unconfirmed). It is due within 12 months of the end of the tax year, and an accountant must verify it if the foreign tax is ₹1 lakh or more.",
+        changed="Form 44 replaces Form 67 from tax year 2026-27 (rule 76(10)(a) of the Income-tax Rules, 2026). It is due within 12 months of the end of the tax year, and an accountant must verify it if the foreign tax is ₹1 lakh or more.",
         steps=[
             ("Find the foreign tax withheld", "Your broker's yearly tax statement (Form 1042-S in the US) shows tax withheld on dividends."),
             ("Convert at the right rate", "Use SBI's telegraphic transfer buying rate on the last day of the month before the tax was withheld."),
-            ("File the form with your return", "File Form 67 (for 2025-26 and earlier; Form 44 is reported to replace it from tax year 2026-27 (unconfirmed)) on the e-filing portal, with proof of the foreign tax. File Form 67 with your return, by the return due date: the e-filing portal’s Form 67 help says so. An amended rule is reported to allow it up to the end of the assessment year; don’t rely on that. Form 44 is reported to have a 12-month limit (unconfirmed)."),
+            ("File the form with your return", "File Form 67 (for 2025-26 and earlier; Form 44 replaces it from tax year 2026-27, rule 76) on the e-filing portal, with proof of the foreign tax. File Form 67 with your return, by the return due date: the e-filing portal’s Form 67 help says so. An amended rule is reported to allow it up to the end of the assessment year; don’t rely on that. Form 44 is due within 12 months of the end of the tax year (rule 76(12))."),
             ("Report the shares in Schedule FA", "Foreign shares and accounts go in the foreign assets schedule every year, even if you sold nothing."),
         ],
         need=[
@@ -1170,12 +1170,12 @@ B = [
         ],
         watch=[
             "The credit can't exceed the Indian tax on that same income.",
-            "If the foreign tax is ₹1 lakh or more, an accountant has to verify the form (as reported for Form 44).",
+            "If the foreign tax is ₹1 lakh or more, an accountant has to verify the form (rule 76(16) for Form 44).",
             "Leaving foreign shares out of Schedule FA can bring a Black Money Act penalty once your foreign assets other than property pass ₹20 lakh. Report them either way.",
             "The last day of FAST-DS 2026, the one-time window to declare foreign shares never reported, is 31 December 2026: a ₹1 lakh fee (up to ₹5 crore) if bought with taxed money, otherwise 30% tax plus the same again (up to ₹1 crore).",
         ],
         refs=[
-            ("Forms 44 and 45 (reported; unconfirmed): FAQs on foreign tax credit (Income Tax Department)", "https://www.incometaxindia.gov.in/documents/d/guest/form-44-45-faqs"),
+            ("Forms 44 and 45: FAQs on foreign tax credit (Income Tax Department)", "https://www.incometaxindia.gov.in/documents/d/guest/form-44-45-faqs"),
             ("FAST-DS 2026: FAQs on the foreign assets disclosure scheme (e-filing portal)", "https://www.incometax.gov.in/iec/foportal/newdownloads/form1/of%20fast-ds-faq"),
         ],
         ends="2026-12-31",  # FAST-DS 2026 closes on 31 December 2026 (watch list)

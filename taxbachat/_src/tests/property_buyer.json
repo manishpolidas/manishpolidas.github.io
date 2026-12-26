@@ -1,0 +1,30 @@
+{
+ "page": "property-buyer-checklist/",
+ "fn": "property-buyer-checklist",
+ "cases": [
+  {"name": "No price: asks for it", "in": {"price": 0}, "expect": {"empty": true, "emptySub": "~price you pay"}},
+  {"name": "Date before 1 April 2026: outside the 2025 Act", "in": {"price": 8000000, "pd": "2026-03-31"}, "expect": {"empty": true, "emptySub": "~1 April 2026"}},
+  {"name": "Bad date", "in": {"price": 8000000, "pd": "2026-02-30"}, "expect": {"empty": true, "emptySub": "~Check the date"}},
+  {"name": "Example: resident, price 80 lakh, stamp duty value 92 lakh, paid 20 Aug 2026. TDS 1% of 92,00,000 = 92,000 (393(1) item 3(i)); seller gets 79,08,000; deposit 31 Aug + 30 days = 30 Sep 2026 (rule 218(3)); Form 132 15 days later = 15 Oct 2026. Gap 12,00,000 > higher of 50,000 and 8,00,000: income 12,00,000 (92(2)(m)). Extra tax new regime: 24 lakh taxed 3,00,000 + 4% cess = 3,12,000 less 0 on 12 lakh (rebate)",
+   "in": {"sres": "res", "price": 8000000, "sdv": 9200000, "pd": "2026-08-20", "inc": 1200000, "regime": "new"},
+   "expect": {"n.tds": 92000, "n.net": 7908000, "n.dep": 20260930, "n.cert": 20261015, "n.gap": 1200000, "n.income": 1200000, "n.taxed": 1, "n.tax": 312000, "n.events": 3,
+     "verdict": "~TDS to deduct: ₹92,000, deposit by 30 September 2026", "html": "~declare ₹12,00,000 as income from other sources in your return for 2026-27"}},
+  {"name": "Below ₹50 lakh both: no TDS", "in": {"price": 4000000, "pd": "2026-08-20"}, "expect": {"n.tds": 0, "n.net": 4000000, "n.events": 0, "verdict": "~No TDS to deduct", "html": "~under ₹50 lakh"}},
+  {"name": "Price under 50 lakh, stamp duty value exactly 50 lakh: TDS 1% of 50,00,000 = 50,000 (Note 3: equal to or greater)", "in": {"price": 4999999, "sdv": 5000000, "pd": "2026-06-05"}, "expect": {"n.tds": 50000, "n.dep": 20260730, "n.cert": 20260814, "n.taxed": 0, "n.gap": 1}},
+  {"name": "No PAN: 20% of 60,00,000 = 12,00,000 (397(2))", "in": {"price": 6000000, "nopan": true, "pd": "2026-05-15"}, "expect": {"n.tds": 1200000, "n.rate": 0.2, "html": "~20% (section 397(2))"}},
+  {"name": "March payment: 31 March 2027 + 30 = 30 April 2027", "in": {"price": 7000000, "pd": "2027-03-10"}, "expect": {"n.tds": 70000, "n.dep": 20270430, "n.cert": 20270515}},
+  {"name": "NRI seller, long-term, 1.5 crore, paid 10 Nov 2026: 12.5% x 1.15 x 1.04 = 14.95%, 22,42,500; Form 141 by 30 Dec 2026 (30 days after 30 Nov), Form 132 by 14 Jan 2027",
+   "in": {"sres": "nri", "price": 15000000, "pd": "2026-11-10", "term": "lt"}, "expect": {"n.tds": 2242500, "n.nri": 1, "n.dep": 20261230, "n.cert": 20270114, "verdict": "~₹22,42,500", "html": "~14.95% of the whole price"}},
+  {"name": "NRI seller, paid 15 July 2026 (before 1 October 2026): deposit 7 August, Form 144 by 31 October, Form 131 by 15 November 2026",
+   "in": {"sres": "nri", "price": 15000000, "pd": "2026-07-15"}, "expect": {"n.dep": 20260807, "n.stmt": 20261031, "n.cert": 20261115, "html": "~Form 144 by 31 October 2026"}},
+  {"name": "NRI seller under 50 lakh still has TDS: 30 lakh x 12.5% x 1.04 = 3,90,000", "in": {"sres": "nri", "price": 3000000}, "expect": {"n.tds": 390000, "html": "~Enter the date you pay"}},
+  {"name": "Cash 19,999: allowed (185, under 20,000)", "in": {"price": 8000000, "cash": 19999}, "expect": {"n.cashOk": 1, "html": "~₹19,999 in cash is under ₹20,000"}},
+  {"name": "Cash 20,000: not allowed (185: 20,000 or more)", "in": {"price": 8000000, "cash": 20000}, "expect": {"n.cashOk": 0, "html": "~₹20,000 in cash is not allowed", "sub": "~One more point"}},
+  {"name": "Gap 6 lakh within 8 lakh (10% of 80 lakh): nothing to declare", "in": {"price": 8000000, "sdv": 8600000, "pd": "2026-08-20"}, "expect": {"n.gap": 600000, "n.taxed": 0, "n.income": 0, "n.tds": 86000}},
+  {"name": "From a relative: no gap income (92(3))", "in": {"price": 8000000, "sdv": 9200000, "rel": true}, "expect": {"n.taxed": 0, "n.gap": 0, "html": "~section 92(3)"}},
+  {"name": "Agreement-date value 86 lakh used (signed earlier, part paid by bank): gap 6 lakh, nothing to declare; TDS still on 92 lakh",
+   "in": {"price": 8000000, "sdv": 9200000, "early": true, "bank": true, "sdvagr": 8600000}, "expect": {"n.gap": 600000, "n.taxed": 0, "n.tds": 92000, "html": "~agreement date is used"}},
+  {"name": "Small plot: price 4 lakh, value 4.6 lakh: gap 60,000 > higher of 50,000 and 40,000: income 60,000; no TDS", "in": {"price": 400000, "sdv": 460000}, "expect": {"n.taxed": 1, "n.income": 60000, "n.tds": 0, "verdict": "~No TDS"}},
+  {"name": "Two points need action: gap taxed and cash 5 lakh", "in": {"price": 8000000, "sdv": 9200000, "cash": 500000, "pd": "2026-08-20"}, "expect": {"sub": "~Two more points"}}
+ ]
+}

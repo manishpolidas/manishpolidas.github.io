@@ -93,3 +93,7 @@ P = [
     (r"^My 2025-26 return options: ([^<]+)$", "2025-26 के मेरे रिटर्न के विकल्प: $1"),
 ]
 P = untag(P)
+
+# ---- BEGIN round-64 return-routes-2026-27 (the "What next" link to the 2026-27 routes page)
+E["Your 2026-27 routes and fees"] = "2026-27 के आपके रास्ते और फ़ीस"
+# ---- END round-64 return-routes-2026-27

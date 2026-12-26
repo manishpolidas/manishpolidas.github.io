@@ -108,7 +108,7 @@ const CASES = {
 // Every built Maithili calculator page needs at least one input set above.
 {
   const hiDir = path.join(TB, LANG);
-  const missing = fs.readdirSync(hiDir).filter((d) => fs.existsSync(path.join(hiDir, d, "index.html")) && !CASES[d]);
+  const missing = fs.readdirSync(hiDir).filter((d) => fs.existsSync(path.join(hiDir, d, "index.html")) && !CASES[d] && !fs.existsSync(path.join(__dirname, "i18n_cases_" + d + ".json")) && !fs.existsSync(path.join(__dirname, "i18n_cases_" + d.replace(/-/g, "_") + ".json")));
   if (missing.length) { console.log("FAIL: " + NAME + " calculator page(s) with no CASES entry in tests/lang_mai.js: " + missing.join(", ")); process.exit(1); }
 }
 // The built files: each Maithili page is small (the table is in the shared, cached assets/i18n/mai.js, run by assets/i18n.js,

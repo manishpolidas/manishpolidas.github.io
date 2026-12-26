@@ -1950,6 +1950,55 @@ Q("business-asset-sale", "biz", "How is the sale of machinery, a car or a comput
   kw="depreciation block wdv written down value sale machinery car computer short-term capital gain 50 74 41 43(6)",
   s=["itd"], ck="2026-12-25")
 # ---- END round-64 business-asset-sale-calculator
+# ---- BEGIN round-64 tax-time-limits-checker (sections 270(4), 270(9), 282 and 287(8) of the 2025 Act; Finance Act, 2026 sections 72 and 73)
+Q("notice-time-limits", "filing", "Is my income tax notice within the time limit?",
+  "Under the Income-tax Act, 2025 (tax year 2026-27 onward), an intimation after processing can be sent until nine months "
+  "from the end of the financial year in which you filed the return (section 270(4), old 143(1)), and a scrutiny notice served "
+  "until three months from the end of that year (section 270(9), old 143(2)). A notice to show cause before reopening a year "
+  "(section 281, old 148A) can come up to four years from the end of the tax year, and the notice about escaped income "
+  "(section 280, old 148) up to four years and three months; both stretch to six years (and six years three months) where the "
+  "escaped income is ₹50 lakh or more (section 282). Neither can come within one year of the end of the tax year (section "
+  "282(3)). Rectification is open for four years from the end of the financial year of the order (section 287(8)). For tax "
+  "year 2026-27, a return filed on 31 July 2027 can be processed until 31 December 2028. A notice that gives effect to an "
+  "appeal or court order can come later (section 283). For earlier years, check with a chartered accountant.",
+  tl=["tax-time-limits-checker", "notice-explainer", "appeal-deadline-and-fee-calculator"],
+  alt=["notice time barred", "reassessment time limit", "148 notice time limit", "143(2) notice time limit",
+       "143(1) intimation time limit", "scrutiny notice last date", "time limit for reopening assessment",
+       "50 lakh reassessment time limit", "rectification time limit 154", "notice kitne saal tak aa sakta hai"],
+  kw="time limit notice time barred limitation reassessment reopening 148 148a 143(2) 143(1) 154 280 281 282 270 287 escaped income",
+  s=["itd"], ck="2026-12-25")
+# ---- END round-64 tax-time-limits-checker
+# ---- BEGIN round-64 return-routes-2026-27 (sections 263(1), (4), (5), (6), 267(5), 423 and 428 of the 2025 Act, as amended by the Finance Act, 2026)
+Q("return-routes-2026-27", "filing", "What are the last dates for a late or revised 2026-27 return, and what is the fee?",
+  "Tax year 2026-27 is the first under the Income-tax Act, 2025, and its return can be filed from April 2027. It is due by 31 July "
+  "2027 (31 August 2027 with business income and no audit, 31 October 2027 with an audit; section 263(1), old 139(1)). A belated "
+  "return is open until 31 December 2027 (section 263(4), old 139(4)), with a late fee of ₹1,000 if total income is up to ₹5 lakh "
+  "and ₹5,000 above (section 428(a), old 234F), plus 1% a month on unpaid tax (section 423, old 234A). A filed return can be "
+  "revised until 31 March 2028 (section 263(5) as changed by the Finance Act, 2026), with the same fee for a revision after 31 "
+  "December 2027 (section 428(b)). An updated return is open until 31 March 2032, at 25% to 70% extra tax (section 263(6), old "
+  "139(8A)). These are our reading of the Act: check them on the e-filing portal before you file.",
+  br=["updated-return", "belated-return-2025-26"], tl=["return-routes-2026-27", "late-filing-fee-calculator", "updated-return-calculator"],
+  alt=["belated return 2026-27", "revised return 2026-27 last date", "itr 2026-27 late fee", "last date itr ay 2027-28",
+       "revised return fee 428", "itr due date 2027", "ay 2027-28 belated return", "2026-27 return kab tak bhar sakte hain"],
+  kw="belated revised updated 2026-27 2027-28 due date late fee 428 263 423 234f 139(4) 139(5) nine months twelve months",
+  s=["itd"], ck="2026-12-25")
+# ---- END round-64 return-routes-2026-27
+# ---- BEGIN round-64 property-buyer-checklist (sections 393(1) item 3(i), 393(2), 92(2)(m), 185 of the 2025 Act; rule 218(3))
+Q("property-buyer-tax-steps", "invest", "What tax steps do I take when I buy a house or flat?",
+  "Get the seller’s PAN first. For a resident seller, deduct TDS of 1% of the price or the stamp duty value, whichever is "
+  "higher, when either is ₹50 lakh or more (section 393(1), Table serial number 3(i), old 194-IA), from every payment. Pay it "
+  "with Form 141 on the e-filing portal within thirty days from the end of the month you deduct, and give the seller Form 132 "
+  "within fifteen days after that. For a non-resident seller the TDS is at the capital gains rate on the whole price (section "
+  "393(2), old 195). If the stamp duty value is more than the price by more than the higher of ₹50,000 and 10% of the price, "
+  "the whole gap is your income (section 92(2)(m), old 56(2)(x)). The seller may not take ₹20,000 or more in cash for the "
+  "property, the advance included (section 185, old 269SS).",
+  tl=["property-buyer-checklist", "property-purchase-tds-calculator", "property-deal-value-gap-checker"],
+  alt=["buying a house tax", "buying flat tax checklist", "tax steps when buying property", "buyer tds property",
+       "form 26qb", "tds on property purchase due date", "stamp duty value more than price buyer", "cash payment for property",
+       "ghar kharidne par tds", "nri se ghar kharidna tds"],
+  kw="buy buyer purchase house flat plot property tds 194ia 393 form 141 132 stamp duty value circle rate gap cash 185 269ss nri seller",
+  s=["efile"], ck="2026-12-25")
+# ---- END round-64 property-buyer-checklist
 # ---- BEGIN round-64 compliance-penalty-finder (sections 427, 428, 430, 441, 454, 461, 465 of the 2025 Act as the Finance Act, 2026 changed them)
 Q("compliance-penalty-finder", "filing", "What is the fee or penalty for a missed tax audit, TDS statement, SFT or notice?",
   "Since 1 April 2026 a tax audit report filed up to a month late costs a fee of ₹75,000, and ₹1,50,000 after that (section "

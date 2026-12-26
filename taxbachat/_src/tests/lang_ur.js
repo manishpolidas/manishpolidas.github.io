@@ -18,8 +18,10 @@ for (const f of fs.readdirSync(__dirname).filter((x) => /^hindi[\w]*\.js$/.test(
 const root = path.resolve(__dirname, "../.."), dir = path.join(root, CODE);
 if (!fs.existsSync(dir)) { console.log("FAIL: no " + CODE + "/ pages: enable ur in tools/i18n/__init__.py LANGS and build"); process.exit(1); }
 {
-  const missing = fs.readdirSync(dir).filter((d) => fs.existsSync(path.join(dir, d, "index.html")) && !CASES[d]);
+  const missing = fs.readdirSync(dir).filter((d) => fs.existsSync(path.join(dir, d, "index.html")) && !CASES[d] && !fs.existsSync(path.join(__dirname, "i18n_cases_" + d + ".json")) && !fs.existsSync(path.join(__dirname, "i18n_cases_" + d.replace(/-/g, "_") + ".json")));
   if (missing.length) { console.log("FAIL: Urdu page(s) with no input set: " + missing.join(", ")); process.exit(1); }
+  // Only calculators this language has (tools/i18n/<code>/calc/<slug>.py): many Hindi pages are Hindi only.
+  for (const s of Object.keys(CASES)) if (!fs.existsSync(path.resolve(__dirname, "../tools/i18n/" + CODE + "/calc/" + s.replace(/-/g, "_") + ".py"))) delete CASES[s];
   const notBuilt = Object.keys(CASES).filter((s) => !fs.existsSync(path.join(dir, s, "index.html")));
   if (notBuilt.length) { console.log("FAIL: Urdu page(s) not published: " + notBuilt.join(", ")); process.exit(1); }
 }

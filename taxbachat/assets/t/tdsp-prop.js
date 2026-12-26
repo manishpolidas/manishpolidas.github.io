@@ -24,7 +24,7 @@
       var sdv = Math.max(0, +v.sdv || 0), high = sdv > price;   // always the higher of the two (v.basis is no longer read)
       var base = high ? sdv : price, factor = base / price;
       var sell = T.list(v, "sell"), buy = T.list(v, "buy");
-      if (!sell.length) sell = [{}];   // called from a page with no seller or buyer rows: one of each, with a PAN
+      if (!sell.length) sell = [{ sp: v.sp }];   // called from a page with no seller or buyer rows: one of each; sp "n" = no PAN
       if (!buy.length) buy = [{}];
       var S = shares(sell, "ss"), B = shares(buy, "bs");
       var ins = T.list(v, "inst").filter(function (x) { return (+x.am || 0) > 0; });

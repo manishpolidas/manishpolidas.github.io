@@ -265,6 +265,11 @@ def check():
 
 if __name__ == "__main__":
     errs, n = check()
+    # ---- BEGIN seo-titles: titles, descriptions, H1s and FAQ questions (tests/seo_titles.py)
+    import seo_titles  # noqa: E402
+    errs += seo_titles.check()
+    NOTES.extend(seo_titles.WARN[:5] + ([f"... and {len(seo_titles.WARN) - 5} more seo_titles warnings"] if len(seo_titles.WARN) > 5 else []))
+    # ---- END seo-titles
     for e in errs[:80]:
         print("ERR", e)
     for e in NOTES:

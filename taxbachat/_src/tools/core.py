@@ -42,6 +42,7 @@ def tools(ui):
         name="Income tax slab calculator",
         blurb="Your tax slab by slab, with the rebate, surcharge and cess, in either regime and for the last four years.",
         keywords=["slab", "rates", "87a", "rebate", "surcharge", "cess", "marginal", "2025-26", "2024-25"],
+        title="Income tax slabs: your tax slab by slab",
         h1="Income tax slab calculator",
         lede="Type your taxable income to see what each slab charges, what the rebate takes off and what you pay in all. "
              "Change the year to see how the slabs have moved since 2023-24.",

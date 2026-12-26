@@ -19,7 +19,8 @@ def tools(ui):
         name="Old vs new regime breakeven finder",
         blurb="The one number to beat: how much old-regime deductions you need before the old regime costs less than the new.",
         keywords=["breakeven", "old vs new", "which regime", "deductions needed", "80c", "hra", "magic number", "2026-27"],
-        h1="Old vs new regime breakeven finder, 2026-27",
+        title="Breakeven deductions for the old regime",
+        h1="Breakeven finder: the deductions at which the old regime wins",
         lede="Type your salary. The page finds the total old-regime deductions, beyond the standard deduction, at which "
              "both regimes cost the same, and shows how a typical person could reach it.",
         form=(ui.fs("Your pay",

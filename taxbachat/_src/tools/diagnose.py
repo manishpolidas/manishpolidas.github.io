@@ -160,6 +160,7 @@ def tools(ui):
         name="Which regime quiz",
         blurb="Eight questions, one answer: Old, New, or close enough that you should check with your own numbers.",
         keywords=["old or new regime", "which regime should i choose", "quiz", "regime choice", "old vs new quiz"],
+        title="Which tax regime is for you? Take the quiz",
         h1="Which tax regime is for you?",
         lede="Answer eight questions about your pay and what you claim. The quiz works out the tax in both regimes and "
              "ends in Old, New, or Close, with the reason.",

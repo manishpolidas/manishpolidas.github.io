@@ -70,6 +70,7 @@ def main():
     for f in ["validate.py", "tests/links.py", "tests/seo_check.py", "tests/seo_new.py", "tests/seo_schema.py", "tests/maintaining_doc.py", "tests/guide_links.py", "tests/rate_quarter.py",
               "tests/config_literals.py", "tests/break_figures.py", "tests/states_audit.py", "tests/deadline_text.py",
               "tests/whats_new.py", "tests/glossary.py",
+              "tests/seo_px9.py",  # seo-perf PX9: site.js / site-extra.js split
               "tests/i_just.py",  # R60 F15 i-just: add-only
               "tests/i18n_build.py",  # i18n A2 build integration (test languages, own temporary build): add-only
               "tests/css_logical.py",  # i18n A3: no new physical left/right CSS (rtl pages mirror): add-only

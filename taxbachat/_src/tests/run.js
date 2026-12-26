@@ -42,6 +42,8 @@ const at = (o, p) => p.split(".").reduce((x, k) => (x == null ? undefined : x[k]
     await page.waitForTimeout(100);
     // The Ask page fetches its calculator list (tools.json) after load: wait for it, so answers can link calculators.
     await page.waitForFunction(() => !(window.TB && TB.ask) || TB.ask.toolsReady, null, { timeout: 5000 }).catch(() => {});
+    // seo-perf PX9: the share card's drawing, the look picker and the notices are in assets/site-extra.js, loaded when idle.
+    await page.waitForFunction(() => !(window.TB && TB.extra) || TB.x, null, { timeout: 5000 }).catch(() => {});
     for (const c of spec.cases) {
       if (c.today) await page.clock.setFixedTime(clock.at(c.today));
       const out = await page.evaluate(async ([fn, c]) => {

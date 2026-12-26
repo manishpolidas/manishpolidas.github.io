@@ -16,7 +16,8 @@ A gap the owner has to fill (no source to hand, an end date nobody has published
 A gap not in the list fails; a listed gap that is no longer a gap fails too (drop it from the list).
 
 Then the built site: every state and union territory in config.STATES has states/<slug>/index.html, a <loc> in
-sitemap.xml and a link in llms.txt, and so does the states/ index.
+sitemap.xml and a link in llms.txt, and so does the states/ index. And no two state pages are near-duplicates: the
+Jaccard similarity of the 5-word shingles of their <main> text is under 0.5 for every pair (seo-tech T6).
 """
 import datetime
 import importlib
@@ -122,6 +123,43 @@ def audit_site():
     return errs
 
 
+# ---- BEGIN seo-tech T6: state pages must not be near-duplicates
+SHINGLE, MAX_SIM = 5, 0.5
+
+
+def page_words(path):
+    """The words of a page's <main>, lower case, without tags, scripts or styles."""
+    import html as _html
+    h = open(path, encoding="utf-8").read()
+    m = re.search(r"<main\b.*?</main>", h, re.S)
+    h = re.sub(r"<(script|style)\b.*?</\1>", " ", m.group(0) if m else h, flags=re.S)
+    return re.findall(r"[\w₹%’'.,-]+", _html.unescape(re.sub(r"<[^>]+>", " ", h)).lower())
+
+
+def shingles(words, k=SHINGLE):
+    return {tuple(words[i:i + k]) for i in range(len(words) - k + 1)}
+
+
+def audit_similarity():
+    """(errors, the most similar pair) over every pair of built state pages."""
+    sh = {}
+    for n in C.STATES.values():
+        p = os.path.join(SITE_DIR, "states", slug(n), "index.html")
+        if os.path.isfile(p):
+            sh[n] = shingles(page_words(p))
+    errs, top = [], (0.0, "", "")
+    names = sorted(sh)
+    for i, a in enumerate(names):
+        for b in names[i + 1:]:
+            u = sh[a] | sh[b]
+            j = len(sh[a] & sh[b]) / len(u) if u else 1.0
+            top = max(top, (j, a, b))
+            if j >= MAX_SIM:
+                errs.append(f"state pages {a} and {b} are near-duplicates: 5-word-shingle similarity {j:.2f} (must be under {MAX_SIM})")
+    return errs, top
+# ---- END
+
+
 def main():
     today = os.environ.get("TB_TODAY") or datetime.date.today().isoformat()
     gaps = audit_rows(today)
@@ -146,6 +184,9 @@ def main():
             elif not str(checks[check]).strip():
                 errs.append(f"states_audit_ok.json: {key} [{check}] needs a reason")
     errs += audit_site()
+    sim_errs, top = audit_similarity()   # seo-tech T6
+    errs += sim_errs
+    print(f"state pages: most similar pair {top[1]} / {top[2]} at {top[0]:.2f} (limit {MAX_SIM})")
     rows = sum(len(v.get("rows", [])) for v in importlib.import_module("data.states").S.values())
     keys = {o.split(" [")[0] for o in owner}
     print("\n".join(owner))

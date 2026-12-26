@@ -97,7 +97,8 @@ def tools(ui):
         next=[("creator-tax-kit", "YouTuber or influencer? Creator tax kit", "en"),
               ("freelancer-tax-calculator", "Freelancer tax calculator"),
               ("advance-tax-payment-log", "Log your advance tax payments"),
-              ("gst-registration-checker", "Do you need GST registration?")],
+              ("gst-registration-checker", "Do you need GST registration?"),
+              ("income-proof-pack", "Income proof pack for a visa or loan", "en")],  # round-67 income-proof-pack
         assume="Information, not advice. The income tax to set aside is the extra tax your fees add for the year (in the "
                "regime that costs less), spread evenly over the year's fees, less the TDS each client cut. GST to set "
                "aside is the GST you charged, in full: input tax credit is not taken off. Your salary's own TDS is "

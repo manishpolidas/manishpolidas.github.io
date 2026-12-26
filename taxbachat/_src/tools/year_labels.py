@@ -33,6 +33,8 @@ def tools(ui):
         name="Which year is it? Tax year and assessment year",
         blurb="Turn a date into its financial year, the old assessment year and the Act that applies: the 1961 Act up to "
               "2025-26, tax year 2026-27 under the 2025 Act.",
+        desc="Which year is it? Tax year and assessment year of a date: financial year, old assessment year and Act "
+             "(1961 Act to 2025-26, 2025 Act from tax year 2026-27).",
         keywords=["assessment year", "ay", "fy", "financial year", "previous year", "tax year", "ay vs fy",
                   "which assessment year", "ay 2026-27", "tax year 2026-27", "income-tax act 2025", "year converter"],
         h1="Which year is it? Tax year and assessment year",

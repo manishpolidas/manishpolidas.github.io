@@ -74,6 +74,8 @@ def tools(ui):
         group="filing", also=["money"], order=46,
         name="Tax on unexplained cash, deposits and assets",
         blurb="Money you can’t show a source for: the 30% tax, the 25% surcharge and cess, the penalty that can follow, and why the source matters.",
+        desc="Tax on unexplained cash, deposits and assets with no source you can show: 30% tax, 25% surcharge and "
+             "cess, the penalty that can follow, why the source matters.",
         keywords=["unexplained cash", "unexplained money", "cash deposit notice", "unexplained investment", "unexplained jewellery",
                   "115bbe", "section 68", "69a", "195", "section 102", "cash deposit demonetisation", "source of funds",
                   "misreporting penalty", "200% penalty", "black money"],

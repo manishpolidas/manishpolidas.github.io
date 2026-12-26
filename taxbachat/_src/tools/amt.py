@@ -92,8 +92,8 @@ def tools(ui):
                   "115jd", "llp amt", "firm amt", "18.5%", "80-iac llp", "35ad amt", "co-operative society amt"],
         h1="Alternate minimum tax (AMT) calculator",
         title="Alternate minimum tax (AMT) calculator for firms, LLPs and others",
-        desc="Alternate minimum tax for 2026-27 under section 206(2): adjusted total income, AMT against regular tax, "
-             "and the credit carried forward.",
+        desc="Alternate minimum tax (AMT) calculator for 2026-27 under section 206(2): adjusted total income, AMT "
+             "against regular tax and the credit carried forward.",
         lede=f"A firm, LLP, co-operative society or individual that claims a profit deduction must pay at least {r} "
              "of its adjusted total income. Enter the year’s figures to see if AMT is more than your regular tax, "
              "and the credit it leaves.",

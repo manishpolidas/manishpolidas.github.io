@@ -102,8 +102,8 @@ def tools(ui):
                   "bank interest unpaid", "interest converted into loan", "gst unpaid deduction", "return due date"],
         h1="Unpaid dues deduction checker",
         title="Unpaid business dues: which count for 2026-27 (section 37, old 43B)",
-        desc="See which unpaid taxes, PF, ESI, bonus, leave pay and bank interest count for 2026-27 under section 37 "
-             "(old 43B), and the date to pay by.",
+        desc="Unpaid dues deduction checker (section 37, old 43B): which unpaid taxes, PF, ESI, bonus, leave pay and "
+             "bank interest count for 2026-27, and the pay-by date.",
         lede="Some business costs count only when they are paid. List the ones unpaid at the year end or paid late: "
              "see which are deductible in 2026-27, which move to the year you pay, which are lost, the extra tax, and "
              "the next date to pay by.",

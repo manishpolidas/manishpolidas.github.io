@@ -79,8 +79,8 @@ def tools(ui):
         group="invest", also=["money"], order=62,
         name="REIT and InvIT payout tax calculator",
         title="REIT and InvIT payout tax calculator: taxable, exempt and new cost",
-        desc="Split a REIT or InvIT payout into interest, dividend, rent and repayment: see what is taxed, what is exempt, "
-             "the TDS and your new cost per unit.",
+        desc="REIT and InvIT payout tax calculator: split a payout into interest, dividend, rent and repayment; what "
+             "is taxed or exempt, the TDS and your new cost per unit.",
         blurb="Split a REIT or InvIT payout: the taxable part, the exempt part, TDS and your new cost per unit.",
         keywords=["reit tax", "invit tax", "reit distribution tax", "invit distribution taxable", "business trust unit holder",
                   "repayment of debt reit tax", "specified sum 92(2)(k)", "56(2)(xii)", "115ua", "10(23fd)", "reit tds",

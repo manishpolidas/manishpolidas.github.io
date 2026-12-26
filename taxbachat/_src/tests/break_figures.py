@@ -40,7 +40,7 @@ from taxjs import F  # noqa: E402
 
 OK_FILE = os.path.join(SRC, "tests", "break_figures_ok.json")
 MODULES = ["basics", "business", "extra", "health_family", "home_invest", "more", "salary", "savings"]
-FIELDS = ["line", "lede", "meta", "basis", "changed", "ended_text"]
+FIELDS = ["line", "lede", "meta", "seo_meta", "basis", "changed", "ended_text"]
 WINDOW = 70  # characters between a figure and its topic word, at most (a topic can set its own)
 
 # ₹1.5 lakh, ₹12.75 lakh, ₹10 crore, ₹1,50,000, ₹50,000, ₹200. In "₹250 to ₹1.5 lakh" each has its own unit.

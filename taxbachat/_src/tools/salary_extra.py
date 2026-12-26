@@ -137,6 +137,8 @@ def tools(ui):
         slug="it-employee-tax-planner", group="salary", also=["invest"], order=24,
         name="IT employee tax planner",
         blurb="Fixed pay, bonus, RSUs, ESOPs, PF, NPS, HRA and a home loan in one place: tax in both regimes, monthly TDS and the next steps ranked by saving.",
+        desc="IT employee tax planner: fixed pay, bonus, RSUs, ESOPs, PF, NPS, HRA and a home loan in one place, tax "
+             "in both regimes, monthly TDS and next steps by saving.",
         keywords=["it employee", "software engineer", "rsu", "esop", "variable pay", "tax planning", "tds", "7.5 lakh cap", "employer pf", "employer nps", "tech"],
         h1="IT employee tax planner",
         lede="For a salaried tech worker with a bonus and stock. Enter the year’s pay and your deductions to see the tax in both regimes, the TDS to expect, "

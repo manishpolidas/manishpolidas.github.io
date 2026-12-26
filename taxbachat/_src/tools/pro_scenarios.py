@@ -95,7 +95,8 @@ def tools(ui):
         order=49,
         name="Compare your tax plan scenarios",
         title="Compare your tax plan scenarios side by side",
-        desc="Set a new job, a home, old-regime deductions or a metro move beside today and compare tax, take-home, money locked in and three years, side by side.",
+        desc="Compare your tax plan scenarios: a new job, a home, old-regime deductions or a metro move beside today, "
+             "with tax, take-home, money locked in and three years.",
         blurb="Up to three what-if scenarios beside today: tax in both regimes, take-home a month, money locked in, three years and what drives each gap.",
         keywords=["compare tax scenarios", "new job tax", "buy a home tax", "old vs new regime", "take home salary", "job switch tax", "tax what if", "salary planning", "metro move hra", "salaried"],
         h1="Compare your tax plan scenarios",

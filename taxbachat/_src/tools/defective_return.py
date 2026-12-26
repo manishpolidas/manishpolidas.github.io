@@ -96,7 +96,7 @@ def tools(ui):
                   "updated return defective", "15 days defective return"],
         h1="Defective return checker",
         title="Defective return checker: section 263(7) and rule 166, how to fix it",
-        desc="Which of the four defects in rule 166 applies to your return, how to fix it, the 15 days to answer a "
+        desc="Defective return checker: which of rule 166’s four defects applies, the fix, the 15 days to answer a "
              "notice and what an invalid return means.",
         lede="Got a notice that your income tax return is defective, or want to avoid one? Answer a few questions. You "
              "see which condition of rule 166 applies, how to fix it, the last date to answer the notice, and what "

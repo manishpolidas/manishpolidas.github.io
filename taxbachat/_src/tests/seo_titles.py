@@ -74,6 +74,15 @@ def unit():
     t = seo.fit_title(f"Old vs new tax regime calculator, {C.FY_AY} | {C.SITE_NAME}")
     if C.AY_OLD in t or C.FY_LABEL not in t:
         errs.append(f"fit_title should drop the (AY ...) first: {t!r}")
+    # seo-titles-data: a bare current year in a calculator's or break's description gets its FY label, but not
+    # "tax year <year>", "AY <year>" or the end of a range
+    y = C.TAX_YEAR
+    for src, want in ((f"Alternate minimum tax for {y} under section 206(2): adjusted total income.", f"for {C.FY_LABEL} under"),
+                      (f"The Cost Inflation Index, 2001-02 to {y}.", f"2001-02 to {y}."),
+                      (f"Under the 2025 Act from tax year {y}.", f"tax year {y}."),
+                      (f"Your tax in {C.prev_year()} and {y} side by side.", f"and {y} side")):
+        if want not in seo.year_desc(src, "tool"):
+            errs.append(f"year_desc({src!r}) = {seo.year_desc(src, 'tool')!r}: want {want!r}")
     t = seo.fit_title(f"HRA calculator, {C.FY_AY} | {C.SITE_NAME}")
     if C.FY_AY not in t:
         errs.append(f"fit_title dropped a year label that fits: {t!r}")
@@ -119,6 +128,8 @@ def check():
                 errs.append(f"{w}: title and H1 must name {C.fy_ay(py)}: {t!r} / {h1!r} (OP-1)")
         if slug in breaks:
             b = breaks[slug]
+            if b.get("seo_meta") and not d.startswith(build.curly(" ".join(b["seo_meta"].split()))[:60]):
+                errs.append(f"{w}: description {d!r} is not its seo_meta (seo-titles-data)")
             code = build.searched_code(b)
             if code and not (build.has_code(t, code) or build.has_code(d, code)):
                 errs.append(f"{w}: section {code} is in neither title nor description (OP-3)")
@@ -137,7 +148,8 @@ def check():
                 errs.append(f"{w}: data sheet is not a <dl class=\"facts\"> of dt/dd (OP-5)")
         if slug in tools:
             name = tools[slug]["name"]
-            if not name.endswith("?") and name.lower() not in d.lower():
+            # the name as written, or with its bare year labelled FY by seo.fy_bare_desc() ("GST due dates FY 2026-27")
+            if not name.endswith("?") and not any(x.lower() in d.lower() for x in (name, seo.fy_bare_desc(name))):
                 WARN.append(f"{w}: description does not name the calculator ({name}) (OP-6)")
         if "<footer" in s and "<h2" in s.split("<footer", 1)[1]:
             errs.append(f"{w}: h2 in the footer (OP-5)")

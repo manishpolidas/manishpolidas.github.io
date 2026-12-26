@@ -384,6 +384,8 @@ def tools(ui):
         order=12,
         name="SIP capital gains calculator",
         blurb="List your SIP instalments and a redemption: first-in first-out lots, each one's holding period, the short and long-term split and the tax.",
+        desc="SIP capital gains calculator: from your instalments and a redemption, first-in first-out lots, each "
+             "one’s holding period, the short and long-term split and tax.",
         keywords=["sip", "systematic investment plan", "fifo", "first in first out", "units", "redemption", "capital gains statement",
                   "monthly investment", "lots", "stcg", "ltcg"],
         h1="SIP capital gains calculator",

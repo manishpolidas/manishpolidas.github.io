@@ -74,7 +74,8 @@ def tools(ui):
         order=25,
         name="Whose income is it? Clubbing checker",
         blurb="Gave money to your spouse, son’s wife or HUF? See whose return each piece of income goes in, and the extra tax.",
-        desc="Money or property given to your spouse, son’s wife or HUF: whose return the income goes in, the business share and the extra tax, tax year 2026-27.",
+        desc="Whose income is it? Clubbing checker for money or property given to a spouse, son’s wife or HUF: whose "
+             "return it goes in, the business share, the extra tax.",
         keywords=["clubbing", "section 99", "64(1)(iv)", "64(1)(vi)", "64(2)", "spouse gift", "wife name investment", "daughter in law",
                   "huf", "adequate consideration", "spouse business capital"],
         h1="Whose income is it? Clubbing checker",

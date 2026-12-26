@@ -28,7 +28,8 @@ def tools(ui):
         slug="tds-rest-of-year-calculator", group="salary", order=27,
         name="TDS for the rest of the year",
         title="TDS for the rest of the year: January to March payslips",
-        desc="See what TDS your payslips are likely to show for the months left to March: the tax for the year less the TDS so far, spread evenly.",
+        desc="TDS for the rest of the year: what your payslips will likely show to March, the year’s tax less TDS so "
+             "far, spread evenly over the months left.",
         blurb="What your January to March payslips will likely deduct: the tax left for the year spread over the months to March.",
         keywords=["tds january", "tds february", "tds march", "remaining tds", "monthly tds", "tds rest of year", "tds on salary",
                   "payslip tds", "tax left", "tds over deducted", "refund", "months left"],

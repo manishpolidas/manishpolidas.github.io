@@ -105,8 +105,8 @@ def tools(ui):
                   "company paid my expenses"],
         h1="Is a loan from my company a deemed dividend?",
         title="Loan from your private company: deemed dividend checker, section 2(40)(e)",
-        desc="Borrowed from your private company or had it pay your bills? See if section 2(40)(e) treats it as a "
-             "dividend, up to its profits, and the tax at your slab.",
+        desc="Borrowed from your private company or had it pay your bills? See if section 2(40)(e) makes it a "
+             "dividend, up to its profits, taxed at your slab.",
         lede="A private company can’t hand its profits to its owners as a loan to avoid dividend tax. If you hold at least "
              "10% of the votes, a loan or advance to you, to a firm or company you have a big stake in, or a payment made "
              "for your benefit, is treated as a dividend up to the company’s accumulated profits. Answer the questions to "

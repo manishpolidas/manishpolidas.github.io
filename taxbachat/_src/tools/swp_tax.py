@@ -55,6 +55,8 @@ def tools(ui):
         name="SWP tax calculator",
         blurb="Tax on a systematic withdrawal plan: the gain in each monthly withdrawal, short or long term, the tax and "
               "what you keep each year, with an FD to compare.",
+        desc="SWP tax calculator for a systematic withdrawal plan: each withdrawal’s gain, short or long term, the "
+             "tax and what you keep each year, with an FD to compare.",
         keywords=["swp", "systematic withdrawal plan", "monthly income from mutual fund", "withdrawal", "retirement income",
                   "fifo", "ltcg", "stcg", "debt fund", "hybrid fund", "pension from mutual fund", "fd vs swp"],
         h1="SWP tax calculator",

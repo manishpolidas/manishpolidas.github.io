@@ -158,6 +158,7 @@ B = [
         short="Lower TDS certificate",
         line="If clients deduct 10% TDS from your professional fees but your tax for the year will be lower, apply for a lower or nil deduction certificate in Form 128, the old Form 13, instead of waiting months for a refund.",
         meta="If clients deduct 10% TDS from your fees but your tax will be lower, apply for a lower or nil deduction certificate in Form 128 instead of waiting for a refund.",
+        seo_meta="If clients deduct 10% TDS from your fees but your tax will be lower, apply in Form 128 for a lower or nil TDS certificate, not wait for refunds.",  # English page only, with room for the year (seo-titles-data)
         lede="TDS is only an advance on your tax. A freelancer billing ₹20 lakh under presumptive tax declares ₹10 lakh of income, which carries no tax in the new regime, yet can see ₹2 lakh deducted by clients. A certificate from the tax department tells each client to deduct less, or nothing, so the money stays with you.",
         topic="biz", kind="Timing", by="C", regime="both",
         upto=0, basis="", rate=None,
@@ -194,6 +195,7 @@ B = [
         short="Child with a disability: no clubbing",
         line="A minor child's investment income is normally added to a parent's. Not if the child has a disability of the kind the 80U deduction covers: that income is taxed in the child's own return, with the child's own slabs and rebate.",
         meta="A minor child's investment income is normally added to a parent's, but not if the child has a disability the 80U deduction covers: the child is taxed on it.",
+        seo_meta="A minor's investment income is normally added to a parent's, but not for a child with a disability 80U covers: the child is taxed on it.",  # English page only, with room for the year (seo-titles-data)
         lede="Parents of a child with a disability often build savings in the child's name for long-term care. Because the clubbing rule doesn't apply, interest and other income on that money is the child's, which usually means little or no tax, in either regime.",
         topic="family", kind="Structure", by="Y", regime="both",
         upto=0, basis="", rate=None,
@@ -307,6 +309,7 @@ B = [
         short="Rectification request",
         line="If the department's processing of your return missed TDS, ignored tax you paid or made an arithmetic slip, ask for rectification on the e-filing portal instead of filing again. You have four years from the end of the financial year of the order.",
         meta="If the department's processing of your return missed TDS, ignored tax you paid or made an arithmetic slip, ask for rectification on the e-filing portal.",
+        seo_meta="If the department's processing of your return missed TDS, ignored tax paid or made an arithmetic slip, ask to rectify it on the e-filing portal.",  # English page only, with room for the year (seo-titles-data)
         lede="After you file, the Centralised Processing Centre checks your return and sends an intimation showing your refund or any demand. If it got something wrong that is plain from the record, such as TDS credit not given, a tax payment ignored or a figure misread, a rectification request fixes it without a new return.",
         topic="basics", kind="No penalty", by="Y", regime="both",
         upto=0, basis="", rate=None,

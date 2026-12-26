@@ -83,6 +83,8 @@ def tools(ui):
         order=11,
         name="Salary restructuring planner",
         blurb="Your current pay structure against the best one in each regime: tax and in-hand pay a month, each lever alone and combined, ranked.",
+        desc="Salary restructuring planner: your pay structure against the best one in each regime, tax and in-hand "
+             "pay a month, each lever alone and combined, ranked.",
         keywords=["salary restructuring", "ctc breakup", "employer nps", "hra", "meal card", "lta", "basic pay", "pay structure", "tax planning", "professional tax planning"],
         h1="Salary restructuring planner",
         lede="Step 1 of professional tax planning. Enter your CTC and what your payslip has today. You get your current structure "

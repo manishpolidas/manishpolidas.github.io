@@ -67,6 +67,8 @@ def tools(ui):
         next=[("gst-due-dates", "When to file and pay"), ("e-invoice-e-way-bill-checker", "E-invoice and e-way bill")],
         name="GST input tax credit and cash to pay calculator",
         blurb="For one month: output tax, credit from GSTR-2B, blocked credit, reversals, the set-off order and the cash left to pay under each head.",
+        desc="GST input tax credit and cash to pay calculator for a month: output tax, GSTR-2B credit, blocked "
+             "credit, reversals, set-off order and cash left per head.",
         keywords=["itc", "input tax credit", "gstr-3b", "set off", "17(5)", "blocked credit", "rule 42", "rule 43", "180 days", "gstr-2b", "cash ledger"],
         h1="GST input tax credit calculator",
         lede="Enter your sales for the month and the credit in your GSTR-2B. It takes off the credit the law blocks, reverses what you can’t keep, "
@@ -185,6 +187,8 @@ def tools(ui):
         next=[("gst-due-dates", "GST due dates"), ("gst-itc-calculator", "Work out input tax credit")],
         name="E-invoice and e-way bill checker",
         blurb="Do you need e-invoices (turnover above ₹5 crore), an e-way bill (consignment above ₹50,000) and how many days the bill stays valid.",
+        desc="E-invoice and e-way bill checker: do you need e-invoices (turnover above ₹5 crore) or an e-way bill "
+             "(consignment above ₹50,000), and how long it is valid.",
         keywords=["e-invoice", "irn", "e-way bill", "ewb", "50000", "5 crore", "30 days", "validity", "200 km"],
         h1="E-invoice and e-way bill checker",
         lede="Check whether e-invoicing applies to you, whether a consignment needs an e-way bill, and how long the bill is valid for the distance. Fill either part. " + notgst,

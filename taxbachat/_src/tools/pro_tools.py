@@ -296,6 +296,8 @@ def brief(ui):
         group="salary", also=["tax", "business"], order=41,
         name="Employee tax briefing pack for HR",
         blurb="Enter your company’s basics and print a 3 to 4 page briefing: old vs new regime, what to submit by when, documents, deadlines.",
+        desc="Employee tax briefing pack for HR: enter your company’s basics and print 3 to 4 pages on old vs new "
+             "regime, what to submit by when, documents and deadlines.",
         keywords=["hr", "briefing", "employees", "declaration", "proofs", "investment proof", "form 124", "regime", "print", "handout"],
         h1="Employee tax briefing pack",
         lede="Tell us what your company offers and the proof dates. You get a printable briefing for employees: the two regimes "

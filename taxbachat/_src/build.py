@@ -2121,7 +2121,9 @@ def build_break(b):
     title = break_title(b)
     # ---- END seo-titles
     guide_link_check(b, body)
-    page(b["slug"] + "/", title, break_desc(b, src["desc"]), body, scripts=("mylist.js",), kind="break", modified=b.get("checked") or C.UPDATED,
+    # seo-titles-data OP-1: seo_meta, a shorter English-only description with room for the year (the language versions
+    # keep translating meta through src)
+    page(b["slug"] + "/", title, break_desc(b, b.get("seo_meta") or src["desc"]), body, scripts=("mylist.js",), kind="break", modified=b.get("checked") or C.UPDATED,
          head=f'<link rel="alternate" type="text/markdown" href="{C.BASE}{b["slug"]}.md">', i18n_src=src)  # seo-links T7, seo-titles
     write(b["slug"] + ".md", break_md(b))
 

@@ -61,7 +61,8 @@ def tools(ui):
         slug="pro-monthly-tax-plan", group="salary", order=28,
         name="Month-by-month salary tax plan",
         title="Month-by-month salary tax plan, TDS and in-hand",
-        desc="See your tax deducted from salary month by month, April to March: bonus spike, in-hand pay, an investment calendar and advance tax dates.",
+        desc="Month-by-month salary tax plan: your tax deducted from salary, April to March, with the bonus spike, "
+             "in-hand pay, an investment calendar and advance tax dates.",
         blurb="April to March: your monthly TDS and in-hand pay, when to invest for 80C, NPS and 80D, and the dates to remember.",
         keywords=["monthly tds", "salary tax month by month", "tds on salary", "bonus tds", "investment calendar", "80c by march", "sip or lump sum",
                   "advance tax salaried", "tax planning calendar", "form 16 date", "in hand salary"],

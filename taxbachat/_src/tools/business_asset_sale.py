@@ -57,8 +57,8 @@ def tools(ui):
                   "section 50", "section 74", "section 41", "section 33", "180 days", "half rate", "block ceases"],
         h1="Business asset sale and depreciation calculator",
         title="Sale of a business asset: depreciation, closing value and short-term gain",
-        desc="Depreciation, closing written-down value and short-term capital gain on a block of business assets you "
-             "bought into or sold from in 2026-27, under section 74.",
+        desc="Business asset sale and depreciation calculator: closing written-down value and short-term gain on a "
+             "block bought into or sold from in 2026-27, section 74.",
         lede="Enter the block’s value at the start of the year, what you bought and when you started using it, and what "
              "you sold. See the year’s depreciation, the value carried to next year, and any short-term capital gain or "
              "loss on the sale.",

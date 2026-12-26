@@ -111,8 +111,8 @@ def tools(ui):
                   "cost of project", "capital employed", "form 5", "pre-operative expenses"],
         h1="Preliminary expenses write-off calculator",
         title="Preliminary expenses write-off: 5-year table (section 44, old 35D)",
-        desc="Work out the five-year write-off of set-up, expansion, VRS and merger costs under sections 44 and 52 "
-             "(old 35D, 35DD, 35DDA), with the 5% cap.",
+        desc="Preliminary expenses write-off calculator (section 44, old 35D): five-year write-off of set-up, "
+             "expansion, VRS and merger costs, sections 44 and 52, 5% cap.",
         lede="Some one-off business costs are written off a fifth a year for five years: the reports, surveys and "
              "legal work to set up or extend a business, a company’s formation and issue costs, voluntary retirement "
              "payments and merger costs. Enter them to see the capped total, each year’s deduction and what 2026-27 "

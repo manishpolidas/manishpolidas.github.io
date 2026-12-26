@@ -260,6 +260,7 @@ B = [
         short="Seafarers' days on a voyage (rule 8)",
         line="If you're an Indian citizen on the crew of a ship bound abroad, the days of an eligible voyage, from joining to signing off as entered in your Continuous Discharge Certificate, don't count as days in India. That can keep you non-resident, and your foreign-earned wages out of Indian tax.",
         meta="Indian citizens on a ship's crew leave out voyage days, from joining to signing off in the Continuous Discharge Certificate, when counting days in India.",
+        seo_meta="Indian citizens on a ship's crew don't count voyage days, joining to signing off in the Continuous Discharge Certificate, as days in India.",  # English page only, with room for the year (seo-titles-data)
         topic="nri", kind="Exemption", by="Y", regime="both",
         upto=0, basis="",
         dl="", who=["nri", "salaried"],
@@ -332,6 +333,7 @@ B = [
         name="Higher tax-free limit for seniors in the old regime",
         short="Seniors' higher exemption",
         line="In the old regime, a resident's first ₹3 lakh of income is tax-free from age 60 and the first ₹5 lakh from 80, against ₹2.5 lakh for everyone else.",
+        seo_meta="In the old regime a resident's first ₹3 lakh is tax-free from age 60 and the first ₹5 lakh from 80, against ₹2.5 lakh for everyone else.",  # English page only, with room for the year (seo-titles-data)
         topic="senior", kind="Exemption", by="Y", regime="old",
         upto=13000, basis="at 80 or older, against ₹2.5 lakh below 60", rate=None,
         dl="", who=["senior"],
@@ -576,6 +578,7 @@ B = [
         short="Armed forces family pension (duty death)",
         line="The family pension paid to the widow, children or nominated heirs of a member of the armed forces or paramilitary forces who died on operational duty, such as enemy action, a border skirmish, a terrorist attack or a rescue in a natural calamity, is fully tax-free in both regimes.",
         meta="Family pension to the widow, children or heirs of armed forces or paramilitary personnel who die on operational duty is fully tax-free in both regimes.",
+        seo_meta="Fully tax-free in both regimes: family pension to the widow, children or heirs of armed forces or paramilitary staff killed on operational duty.",  # English page only, with room for the year (seo-titles-data)
         topic="special", kind="Exemption", by="Y", regime="both",
         upto=0, basis="",
         dl="", who=["armed", "govt"],
@@ -659,6 +662,7 @@ B = [
         short="Disaster compensation",
         line="Compensation the central or a state government or a local authority pays you or your heirs because of a disaster, such as a flood, cyclone or earthquake, is tax-free.",
         meta="Compensation the central or a state government or a local authority pays you or your heirs because of a disaster, such as a flood or cyclone, is tax-free.",
+        seo_meta="Compensation the central or a state government or local authority pays you or your heirs for a disaster, like a flood or cyclone, is tax-free.",  # English page only, with room for the year (seo-titles-data)
         topic="special", kind="Exemption", by="Y", regime="both",
         upto=0, basis="",
         dl="", who=["farmer", "home"],
@@ -732,6 +736,7 @@ B = [
         short="Tea, coffee, rubber deposit (33AB)",
         line="If you grow and manufacture tea, coffee or rubber in India, what you deposit in a special account with NABARD or the Board's deposit scheme comes off your business profit, up to 40% of it, in the old regime. The money has to be used as the scheme allows.",
         meta="Tea, coffee and rubber growers who deposit money with NABARD or the Board's deposit scheme deduct it from business profit, up to 40%, in the old regime.",
+        seo_meta="Tea, coffee and rubber growers who deposit money with NABARD or the Board's scheme deduct it from business profit, up to 40%, in the old regime.",  # English page only, with room for the year (seo-titles-data)
         topic="special", kind="Deduction", by="C", regime="old",
         upto=0, basis="",
         dl="", who=["farmer", "biz"],
@@ -784,6 +789,7 @@ B = [
         short="Carbon credits at 10% (115BBG)",
         line="Income from transferring carbon credits, such as those earned by a solar plant, a biogas unit or a forestry project, is taxed at a flat 10% (plus cess) in either regime, with no expense deducted against it.",
         meta="Income from selling carbon credits, such as from a solar, biogas or forestry project, is taxed at a flat 10% in either regime, with no expenses deducted.",
+        seo_meta="Income from selling carbon credits, such as from a solar, biogas or forestry project, is taxed at a flat 10% in both regimes, no costs deducted.",  # English page only, with room for the year (seo-titles-data)
         topic="special", kind="Lower rate", by="Y", regime="both",
         upto=0, basis="",
         dl="", who=["farmer", "biz"],

@@ -249,6 +249,8 @@ def _flat(ui):
         name="Flat vs reducing rate calculator",
         title="Flat vs reducing interest rate calculator | TaxBachat",
         blurb="Turn a dealer's flat rate into the reducing rate it really is, or the other way round, with the EMI and the true rate after fees.",
+        desc="Flat vs reducing rate calculator: turn a dealer’s flat rate into the reducing rate it really is, or "
+             "back, with the EMI and the true rate after fees.",
         keywords=["flat rate to reducing rate", "flat vs reducing", "flat interest rate", "reducing balance", "apr",
                   "effective interest rate", "two wheeler loan flat rate", "processing fee", "irr"],
         h1="Flat vs reducing rate calculator",

@@ -252,6 +252,7 @@ B = [
         short="Interest on a let-out home",
         line="Interest on a loan for a home you rent out comes off its rent in full, in both regimes; how much of any resulting loss can cut other income depends on the regime.",
         meta="Interest on a loan for a home you rent out comes off its rent in full, in both regimes; how much of a loss can cut other income depends on the regime.",
+        seo_meta="Interest on a loan for a let-out home comes off its rent in full, in both regimes; how much loss can cut other income depends on the regime.",  # English page only, with room for the year (seo-titles-data)
         topic="rental", kind="Deduction", by="Y", regime="both",
         upto=0, basis="",
         dl="", who=["landlord", "home"],
@@ -276,6 +277,7 @@ B = [
         short="House property loss set-off",
         line="In the old regime up to ₹2 lakh of loss from house property, mostly home loan interest, offsets salary and other income each year, and the rest carries forward for 8 years.",
         meta="In the old regime up to ₹2 lakh of loss from house property, mostly home loan interest, offsets salary each year, and the rest carries forward 8 years.",
+        seo_meta="In the old regime up to ₹2 lakh of house property loss, mostly home loan interest, offsets salary each year; the rest carries forward 8 years.",  # English page only, with room for the year (seo-titles-data)
         topic="rental", kind="Deduction", by="Y", regime="old",
         upto=62400, basis="on ₹2 lakh of loss",
         dl="itr", who=["landlord", "home", "salaried"],
@@ -411,6 +413,7 @@ B = [
         name="Book ₹1.25 lakh of gains before 31 March",
         short="LTCG harvesting",
         line="Sell equity holdings with up to ₹1.25 lakh of long-term gain before 31 March and buy them back, so the gain is tax-free and your cost goes up for next time.",
+        seo_meta="Sell equity with up to ₹1.25 lakh of long-term gain before 31 March and buy it back: the gain is tax-free and your cost goes up for next time.",  # English page only, with room for the year (seo-titles-data)
         topic="invest", kind="Timing", by="Y", regime="both",
         upto=16250, basis="on ₹1.25 lakh of gains each year", rate=0.13,
         dl="mar31", who=["inv"],
@@ -493,6 +496,7 @@ B = [
         short="Gold Monetisation Scheme",
         line="Interest on gold deposited under the Gold Monetisation Scheme is tax-free in both regimes, and the deposit certificates aren't capital assets. Government deposits closed in March 2025; banks may still take short-term ones.",
         meta="Interest on Gold Monetisation Scheme deposits is tax-free in both regimes. Banks may still take short-term gold deposits; government ones closed in 2025.",
+        seo_meta="Interest on Gold Monetisation Scheme deposits is tax-free in both regimes. Banks may still take short-term ones; government ones closed in 2025.",  # English page only, with room for the year (seo-titles-data)
         topic="invest", kind="Exemption", by="Y", regime="both",
         upto=0, basis="",
         dl="", who=["inv", "senior"],
@@ -540,6 +544,7 @@ B = [
         short="Savings interest (80TTA)",
         line="Up to ₹10,000 a year of interest on savings accounts with banks, co-operative banks and the post office comes off income in the old regime, unless you are a resident aged 60 or more. A Hindu undivided family can claim it too.",
         meta="Up to ₹10,000 a year of interest on savings accounts with banks and the post office comes off income in the old regime, unless you are a resident senior.",
+        seo_meta="Up to ₹10,000 a year of savings account interest from banks and the post office comes off income in the old regime, except for resident seniors.",  # English page only, with room for the year (seo-titles-data)
         topic="invest", kind="Deduction", by="Y", regime="old",
         upto=3120, basis="on ₹10,000 of interest",
         dl="", who=["salaried", "inv", "student"],
@@ -785,6 +790,7 @@ B = [
         short="54EC bonds",
         line="Put long-term gains from selling land or a building into 54EC bonds within 6 months of the sale, up to ₹50 lakh, and that gain isn't taxed; the bonds are locked in for 5 years.",
         meta="Put long-term gains from selling land or a building into 54EC bonds within 6 months, up to ₹50 lakh, and that gain isn't taxed; the bonds lock in for 5 years.",
+        seo_meta="Put long-term gains on land or a building into 54EC bonds within 6 months, up to ₹50 lakh, and the gain isn't taxed; bonds lock in for 5 years.",  # English page only, with room for the year (seo-titles-data)
         topic="sell", kind="Exemption", by="Y", regime="both",
         upto=650000, basis="on ₹50 lakh, the cap, at 12.5% plus cess, plus surcharge where it applies", rate=0.13,
         dl="event", who=["home", "landlord", "inv", "nri"],
@@ -859,6 +865,7 @@ B = [
         short="Farmland into farmland (54B)",
         line="If you sell land that you or your parents farmed for the 2 years before the sale and buy other agricultural land within 2 years, the gain isn't taxed, up to what the new land costs.",
         meta="Sell land you or your parents farmed for 2 years and buy other agricultural land within 2 years, and the gain isn't taxed, up to what the new land costs.",
+        seo_meta="Sell land you or your parents farmed for 2 years, buy other farmland within 2 years, and the gain isn't taxed, up to what the new land costs.",  # English page only, with room for the year (seo-titles-data)
         topic="sell", kind="Exemption", by="Y", regime="both",
         upto=0, basis="",
         dl="event", who=["farmer"],
@@ -988,6 +995,7 @@ B = [
         name="Selling inherited property: the previous owner's cost counts",
         short="Inherited property",
         line="When you sell property you inherited, your cost is what the previous owner paid and their years of holding count as yours, so the gain is usually long-term.",
+        seo_meta="Selling inherited property? Your cost is what the previous owner paid and their holding years count as yours, so the gain is usually long-term.",  # English page only, with room for the year (seo-titles-data)
         topic="sell", kind="Deduction", by="Y", regime="both",
         upto=0, basis="",
         dl="", who=["home", "landlord", "inv", "nri"],

@@ -416,9 +416,20 @@ def year_title(rel, title, kind=None):
     return main + (_SUFFIX if brand else "")
 
 
+# ---- BEGIN seo-titles-data OP-1: a bare current year in a calculator's or break's description is labelled FY
+def fy_bare_desc(desc):
+    """"Alternate minimum tax for 2026-27 under ..." -> "... for FY 2026-27 under ...": the first bare current year (not
+    "tax year 2026-27", "AY 2026-27" or the end of a range such as "2001-02 to 2026-27") gets its FY label, when it fits."""
+    d = " ".join(desc.split())
+    m = re.search(rf"(?<!\d to )(?<!\d and )(?<!\d-\d\d, ){_BARE_Y}", d)
+    x = d[:m.start()] + C.FY_LABEL + d[m.end():] if m else d
+    return x if len(x) <= DESC_MAX else d
+# ---- END seo-titles-data OP-1
+
+
 def year_desc(desc, kind=None):
     """A calculator's or break's description with no year in it ends with " For FY 2026-27." when that fits."""
-    d = fit_desc(desc)
+    d = fit_desc(fy_bare_desc(desc) if kind in ("tool", "break") else desc)  # seo-titles-data OP-1
     if kind in ("tool", "break") and not re.search(r"\b20\d\d-\d\d\b", d):
         add = f" For {C.FY_LABEL}."
         parts = re.split(r"(?<=[.!?])\s+(?=[A-Z0-9₹“‘\"(])", d)

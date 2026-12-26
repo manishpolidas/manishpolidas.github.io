@@ -76,6 +76,8 @@ def tools(ui):
         name="Income tax refund estimator",
         blurb="Your tax against the TDS, TCS and advance tax already paid: the refund or the tax due, the interest on a "
               "refund and why refunds get held up.",
+        desc="Income tax refund estimator: your tax against TDS, TCS and advance tax paid, the refund or tax due, the "
+             "interest on a refund and why refunds get held up.",
         keywords=["refund", "tds refund", "refund status", "refund interest", "244a", "437", "refund delay",
                   "refund not received", "excess tds"],
         h1="Income tax refund estimator",

@@ -58,6 +58,7 @@ B = [
         short="Presumptive tax, business",
         line="A small business with turnover up to ₹3 crore (if cash receipts are 5% or less; ₹2 crore otherwise) can declare 6% of digital receipts and 8% of cash receipts as profit, with no books or audit.",
         meta="A small business with turnover up to ₹3 crore (₹2 crore if over 5% is cash) can declare 6% of digital and 8% of cash receipts as profit, with no books or audit.",
+        seo_meta="Turnover up to ₹3 crore (₹2 crore if over 5% is cash)? Declare 6% of digital and 8% of cash receipts as profit, with no books or audit.",  # English page only, with room for the year (seo-titles-data)
         lede="Under section 44AD (now section 58), a resident individual, HUF or partnership firm (not an LLP) running a business declares 6% of turnover received by bank or digital means and 8% of the rest as profit, or more if it really earned more, and skips books of account and the tax audit. It works in both regimes.",
         topic="biz", kind="Deduction", by="Y", regime="both",
         upto=0, basis="",
@@ -94,6 +95,7 @@ B = [
         short="Presumptive tax, goods vehicles",
         line="Own up to 10 goods vehicles? Profit is taken as ₹1,000 a tonne of gross weight a month for each heavy vehicle and ₹7,500 a month for each other one, or more if you really earn more, with no books or audit.",
         meta="Own up to 10 goods vehicles? Profit is taken as ₹1,000 a tonne a month for each heavy vehicle and ₹7,500 a month for each other one, with no books or audit.",
+        seo_meta="Own up to 10 goods vehicles? Profit is taken as ₹1,000 a tonne a month per heavy vehicle and ₹7,500 a month per other one, no books or audit.",  # English page only, with room for the year (seo-titles-data)
         lede="Under section 44AE (now section 58), anyone who owns no more than 10 goods vehicles at any time in the year declares a fixed profit for each vehicle and month, or more if they really earn more, and skips books of account and the tax audit for that business. It works in both regimes.",
         topic="biz", kind="Deduction", by="Y", regime="both",
         upto=0, basis="",
@@ -186,6 +188,7 @@ B = [
         short="Advance tax in one go",
         line="On presumptive tax for a business or profession (the old 44AD and 44ADA, now section 58), you can pay the whole year's advance tax in one instalment by 15 March instead of four, with no interest for the earlier dates.",
         meta="On presumptive tax for a business or profession (section 58), pay the whole year's advance tax in one instalment by 15 March instead of four, with no interest.",
+        seo_meta="On presumptive tax for a business or profession (section 58), pay the year's advance tax in one instalment by 15 March, not four, no interest.",  # English page only, with room for the year (seo-titles-data)
         topic="biz", kind="No penalty", by="Y", regime="both",
         upto=0, basis="",
         dl="mar15", who=["biz"],
@@ -215,6 +218,7 @@ B = [
         short="Pay MSMEs on time",
         line="Pay registered micro and small suppliers within the agreed time, at most 45 days (15 with no written agreement); a bill unpaid and overdue at 31 March isn't deductible until the year you pay it.",
         meta="Pay registered micro and small suppliers within 45 days at most (15 with no written agreement); a bill overdue at 31 March isn't deductible until you pay it.",
+        seo_meta="Pay registered micro and small suppliers within 45 days (15 with no written agreement); a bill overdue at 31 March isn't deductible until paid.",  # English page only, with room for the year (seo-titles-data)
         topic="biz", kind="Timing", by="Y", regime="both",
         upto=0, basis="",
         dl="mar31", who=["biz"],
@@ -275,6 +279,7 @@ B = [
         short="New-hire deduction (80JJAA)",
         line="A business that needs a tax audit and adds employees earning up to ₹25,000 a month can deduct an extra 30% of their pay for three years, on top of the pay itself, in either regime.",
         meta="A business that needs a tax audit and adds employees earning up to ₹25,000 a month can deduct an extra 30% of their pay for three years, in either regime.",
+        seo_meta="A business needing a tax audit that adds staff earning up to ₹25,000 a month deducts an extra 30% of their pay for 3 years, in either regime.",  # English page only, with room for the year (seo-titles-data)
         topic="biz", kind="Deduction", by="C", regime="both",
         upto=0, basis="",
         dl="", who=["biz", "startup"],
@@ -305,6 +310,7 @@ B = [
         short="Pay family who work with you",
         line="A parent or adult child who really works in your business can be paid a fair salary: it comes off your business income and is taxed at their own slab, often nil with the ₹12 lakh rebate.",
         meta="A parent or adult child who really works in your business can be paid a fair salary: it comes off your business income and is taxed at their own slab.",
+        seo_meta="A parent or adult child who really works in your business can get a fair salary: it comes off your business income, taxed at their own slab.",  # English page only, with room for the year (seo-titles-data)
         topic="biz", kind="Structure", by="Y", regime="both",
         upto=0, basis="",
         dl="", who=["biz", "parent"],
@@ -414,6 +420,7 @@ B = [
         short="Additional depreciation (32(1)(iia))",
         line="A business that manufactures or produces goods, or generates, transmits or distributes power, can write off an extra 20% of the cost of new plant and machinery in the year it's put to use, on top of normal depreciation, in the old regime.",
         meta="A manufacturer or power business can write off an extra 20% of the cost of new plant and machinery in the year it's put to use, in the old regime.",
+        seo_meta="A manufacturer or power business writes off an extra 20% of the cost of new plant and machinery in the year it's put to use, in the old regime.",  # English page only, with room for the year (seo-titles-data)
         topic="biz", kind="Deduction", by="C", regime="old",
         upto=0, basis="",
         dl="mar31", who=["biz"],
@@ -499,6 +506,7 @@ B = [
         short="In-house research costs (35(1))",
         line="A business doing scientific research related to its own work deducts the full cost in the year it's spent, research equipment included but not land, instead of depreciating it, in both regimes. Research costs in the three years before the business starts count in its first year.",
         meta="A business doing scientific research related to its own work deducts the full cost in the year it's spent, equipment included but not land, in both regimes.",
+        seo_meta="A business doing scientific research for its own work deducts the full cost in the year spent, equipment included but not land, in both regimes.",  # English page only, with room for the year (seo-titles-data)
         topic="biz", kind="Deduction", by="C", regime="both",
         upto=0, basis="",
         dl="", who=["biz", "startup"],
@@ -557,6 +565,7 @@ B = [
         short="Preliminary expenses (35D)",
         line="A resident setting up a business, extending one or adding a new unit can deduct a fifth of the cost of feasibility and project reports, market surveys, engineering services and legal drafting each year for five years, within 5% of the project cost, in both regimes.",
         meta="Setting up or extending a business? Deduct a fifth of the cost of project reports, market surveys, engineering and legal drafting each year for five years.",
+        seo_meta="Setting up or extending a business? Deduct a fifth of project report, market survey, engineering and legal drafting costs yearly for five years.",  # English page only, with room for the year (seo-titles-data)
         topic="biz", kind="Deduction", by="C", regime="both",
         upto=0, basis="",
         dl="", who=["biz", "startup"],
@@ -677,6 +686,7 @@ B = [
         short="Farmer training projects (35CCC)",
         line="A business that runs a project to train, educate and guide farmers, approved by the Ministry of Agriculture and Farmers Welfare and notified by the CBDT, deducts what it spends on the project, other than land and buildings, in the year it spends it, in the old regime.",
         meta="A business running a CBDT-notified project to train and guide farmers deducts what it spends on it, except land and buildings, in the old regime.",
+        seo_meta="A business running a CBDT-notified project to train and guide farmers deducts its spending on it, except land and buildings, in the old regime.",  # English page only, with room for the year (seo-titles-data)
         lede="Under section 35CCC (now section 47(1)(a)), a business that spends on an agricultural extension project, one for the training, education and guidance of farmers, deducts that spending, except the cost of land or buildings, in the year it is spent. The project needs the prior approval of the Ministry of Agriculture and Farmers Welfare and a CBDT notification, and is for projects expected to cost more than ₹25 lakh. It is not in the new regime.",
         topic="biz", kind="Deduction", by="C", regime="old",
         upto=0, basis="",
@@ -713,6 +723,7 @@ B = [
         short="Partners' pay and interest (40(b))",
         line="A partnership firm, taxed at 30%, deducts the pay of working partners and up to 12% simple interest on partners' capital, within set limits, if the deed allows it. Partners pay tax on what the firm deducts at their own slab rates, often lower.",
         meta="A partnership firm, taxed at 30%, deducts working partners' pay and up to 12% interest on their capital if the deed allows; partners pay at their own slab.",
+        seo_meta="A firm, taxed at 30%, deducts working partners' pay and up to 12% interest on their capital if the deed allows; partners pay at their own slab.",  # English page only, with room for the year (seo-titles-data)
         topic="biz", kind="Structure", by="C", regime="both",
         upto=0, basis="",
         dl="", who=["biz"],
@@ -1069,6 +1080,7 @@ B = [
         short="Startup tax holiday (80-IAC)",
         line="A DPIIT-recognised startup company or LLP incorporated before 1 April 2030 can deduct all its profit for any three straight years out of its first ten, once it has the Inter-Ministerial Board certificate.",
         meta="A DPIIT-recognised startup company or LLP incorporated before 1 April 2030 can deduct all its profit for any three straight years out of its first ten.",
+        seo_meta="A DPIIT-recognised startup company or LLP incorporated before 1 April 2030 deducts all its profit for any three straight years of its first ten.",  # English page only, with room for the year (seo-titles-data)
         topic="startup", kind="Deduction", by="C", regime="both",
         upto=0, basis="",
         dl="", who=["startup"],

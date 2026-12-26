@@ -162,6 +162,8 @@ def tools(ui):
         order=14,
         name="Salary slip and offer letter decoder",
         blurb="Paste a payslip or offer letter, or pick a PDF or photo: your browser reads it, and you see your take-home in both regimes and the breaks you miss.",
+        desc="Salary slip and offer letter decoder: paste one, or pick a PDF or photo; your browser reads it and "
+             "shows take-home in both regimes and the breaks you miss.",
         keywords=["payslip", "salary slip", "offer letter", "ocr", "read pdf", "ctc breakup", "take home", "in hand", "scan", "photo",
                   "decode", "salary structure", "lpa"],
         h1="Salary slip and offer letter decoder",

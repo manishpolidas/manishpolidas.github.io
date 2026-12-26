@@ -33,6 +33,8 @@ def tools(ui):
         group="invest", also=["filing"], order=60,
         name="Tax on lottery, game show and race winnings",
         blurb="Winnings from a lottery, game show, horse race or online game: the flat 30% tax plus cess, the TDS you should have seen, and what is left to pay.",
+        desc="Tax on lottery, game show and race winnings, or an online game: the flat 30% tax plus cess, the TDS you "
+             "should have seen, and what is left to pay.",
         keywords=["lottery tax", "winnings tax", "game show", "kbc", "horse race", "online game", "rummy", "fantasy", "194b", "194ba", "194bb",
                   "30% tax", "prize money", "393"],
         h1="Tax on lottery, game show and race winnings",

@@ -105,6 +105,8 @@ def tools(ui):
         who=["home", "landlord", "inv", "nri"],
         name="Home sale net proceeds calculator",
         blurb="Selling a house, flat or plot: the cash in hand at the sale, the tax still to pay after the buyer’s TDS, and what is due when.",
+        desc="Home sale net proceeds calculator for a house, flat or plot: the cash in hand at the sale, the tax "
+             "still to pay after the buyer’s TDS, and what is due when.",
         keywords=["sell house", "sell flat", "net proceeds", "cash after sale", "home loan", "brokerage", "tds", "194ia",
                   "nri", "capital gains", "54", "54ec", "indexation", "stamp duty value", "how much will i get"],
         h1="Home sale net proceeds calculator",

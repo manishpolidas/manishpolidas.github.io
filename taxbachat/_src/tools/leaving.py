@@ -253,6 +253,8 @@ def tools(ui):
         order=42,
         name="Full and final settlement calculator",
         blurb="What you get on your last pay: salary, leave, gratuity and bonus, less notice shortfall, PF and tax, and the date it is due.",
+        desc="Full and final settlement calculator: salary, leave, gratuity and bonus on your last pay, less notice "
+             "shortfall, PF and tax, and the date it is due.",
         keywords=["f&f", "full and final", "settlement", "notice period", "resignation", "last month salary", "clawback", "retention bonus", "vrs", "retrenchment"],
         h1="Full and final settlement calculator",
         lede="Add up what your employer owes you when you leave, take off what they may recover, and see the amount that "

@@ -43,6 +43,8 @@ def tools(ui):
         name="SIP calculator with step-up and tax",
         blurb="What a monthly SIP could grow to at a return you assume, with a yearly step-up, year by year, and what "
               "is left after tax if you redeem it all.",
+        desc="SIP calculator with step-up and tax: what a monthly SIP could grow to at a return you assume, year by "
+             "year, and what is left after tax if you redeem it all.",
         keywords=["sip", "sip calculator", "step up sip", "step-up sip", "systematic investment plan", "mutual fund sip",
                   "sip returns", "sip maturity", "sip after tax", "inflation", "monthly investment", "corpus"],
         h1="SIP calculator with step-up and tax",

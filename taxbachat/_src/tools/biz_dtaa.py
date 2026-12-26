@@ -132,6 +132,8 @@ def tools(ui):
         slug="business-expense-calculator", group="business", order=45, who=["biz"],
         name="Business expense calculator",
         blurb="Add up expenses and depreciation, see what is not allowed, your taxable profit, the tax in both regimes and how it compares with presumptive tax.",
+        desc="Business expense calculator: add up expenses and depreciation, see what is disallowed, your taxable "
+             "profit, the tax in both regimes and against presumptive tax.",
         keywords=["business expenses", "disallowed", "depreciation", "profit and loss", "books", "cash payment", "40a(3)",
                   "36(4)", "freelancer", "professional", "home office", "tds disallowance", "180 days"],
         h1="Business expense calculator",

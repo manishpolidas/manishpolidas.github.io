@@ -105,6 +105,13 @@
   "reason": "'Go ₹1 over and the whole rebate is lost': an illustration of the cliff, not a figure"
  },
  {
+  "break": "section-54ec-bonds",
+  "topic": "long-term gains",
+  "figure": "₹50 lakh",
+  "count": 1,
+  "reason": "the 54EC bond cap (₹50 lakh a year), not the section 198 exemption; in seo_meta, the English page's shorter description"
+ },
+ {
   "break": "tcs-on-foreign-remittances",
   "topic": "gifts",
   "figure": "₹10 lakh",

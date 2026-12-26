@@ -444,6 +444,8 @@ def _emergency(ui):
         name="Emergency fund calculator",
         blurb="How many months of essentials to keep aside, the rupee target, the monthly saving to build it, and how "
               "a savings account, sweep FD and liquid fund are taxed.",
+        desc="Emergency fund calculator: months of essentials to keep, the rupee target and monthly saving, and how a "
+             "savings account, sweep FD and liquid fund are taxed.",
         keywords=["emergency", "fund", "rainy day", "savings", "liquid fund", "sweep fd", "80tta", "job loss"],
         h1="Emergency fund calculator",
         lede="Add up your essentials, say how secure your income is and who depends on it, and see how many months of "
@@ -710,6 +712,8 @@ def _inflation(ui):
         name="Inflation calculator",
         blurb="What an amount will cost in future, what a past amount is worth today, and the Cost Inflation Index "
               "table for capital gains, 2001-02 to 2026-27.",
+        desc="Inflation calculator: what an amount will cost in future, what a past amount is worth today, and the "
+             "Cost Inflation Index for capital gains, 2001-02 to 2026-27.",
         keywords=["inflation", "cpi", "cost inflation index", "cii", "indexation", "purchasing power", "indexed cost"],
         h1="Inflation calculator and Cost Inflation Index",
         lede="See what an amount will cost in future, what a past amount is worth today, and the indexed cost of "

@@ -53,7 +53,8 @@ def _calc(ui):
         order=34,
         name="Disability and serious illness deduction calculator",
         title="Disability and serious illness deduction calculator",
-        desc="Work out the deduction for your own disability, a dependant's disability and listed serious diseases, per person, and the tax it saves in the old regime.",
+        desc="Disability and serious illness deduction calculator: your or a dependant’s disability, listed diseases, "
+             "per person, and old-regime tax saved.",
         blurb="The deduction for your disability, a dependant's disability and serious disease treatment, per person, and the tax it saves.",
         keywords=["80u", "80dd", "80ddb", "disability deduction", "serious illness", "section 154", "section 127", "section 128", "dependant disability"],
         h1="Disability and serious illness deduction calculator",

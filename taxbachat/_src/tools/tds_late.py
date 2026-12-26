@@ -97,7 +97,8 @@ def tools(ui):
         group="business", also=["filing", "money"], order=46,
         name="TDS late interest and fee calculator",
         title="TDS late interest and late fee calculator (old 201(1A) and 234E)",
-        desc="Interest for deducting TDS late or depositing it late (1% and 1.5% a month), and the ₹200 a day fee for a late TDS statement, with each step shown.",
+        desc="TDS late interest and fee calculator: 1% and 1.5% a month for deducting or depositing late, and ₹200 a "
+             "day for a late TDS statement, each step shown.",
         blurb="Deducted TDS late, never deducted it, or deposited it late? See the 1% and 1.5% interest and the ₹200 a day late-statement fee.",
         keywords=["201(1a)", "234e", "398", "427", "tds interest", "tds late payment interest", "tds late deduction interest",
                   "late tds deposit", "tds late fee", "late tds return fee", "1.5% interest tds", "tds default", "tds on rent late",

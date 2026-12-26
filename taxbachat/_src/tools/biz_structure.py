@@ -132,8 +132,8 @@ def tools(ui):
                   "firm tax 30%", "director salary vs dividend", "proprietorship or llp", "business structure",
                   "company or llp", "pvt ltd tax saving"],
         who=["biz"],
-        desc="Sole proprietor, partnership firm or LLP, or private company: the income tax on the same business profit "
-             "for 2026-27, counting tax when owners take the money.",
+        desc="Sole proprietor, firm or company: tax compared on the same business profit for 2026-27 (firm or LLP, "
+             "private company), counting tax when owners take money out.",
         h1="Sole proprietor, firm or company: the tax compared",
         lede="Enter one year’s business profit. See the tax for tax year 2026-27 if you run it yourself as a sole "
              "proprietor, as a partnership firm or LLP, or as a small private company, counting the tax the owners "

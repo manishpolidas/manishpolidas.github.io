@@ -121,8 +121,8 @@ def tools(ui):
                   "startup mat", "llp amt startup"],
         h1="Startup tax holiday planner",
         title="Startup tax holiday planner (section 140, old 80-IAC)",
-        desc="Check whether your startup company or LLP qualifies for the section 140 deduction, pick the best three "
-             "years out of ten and see the tax saved after MAT or AMT.",
+        desc="Startup tax holiday planner: does your company or LLP qualify under section 140, the best three years "
+             "of ten, and tax saved after MAT or AMT.",
         lede="A recognised startup company or LLP can deduct all its profit for three consecutive tax years out of "
              "its first ten. Enter your expected profits to see whether you qualify, which three years save the "
              "most, and how much minimum alternate tax takes back.",

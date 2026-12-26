@@ -104,6 +104,8 @@ def _buy(ui):
         title="Buy, lease or pay cash for a vehicle | TaxBachat",
         blurb="The same car or two-wheeler three ways: pay cash, take a loan, or lease, with resale value and, for a salaried "
               "employee, the tax on an employer lease.",
+        desc="Buy, lease or pay cash for a vehicle: the same car or two-wheeler three ways, with resale value and, "
+             "for a salaried employee, the tax on an employer lease.",
         keywords=["car lease or buy", "lease vs loan", "cash vs car loan", "buy or lease car", "opportunity cost car",
                   "employer car lease", "company car lease tax", "two wheeler loan or cash", "residual value",
                   "vehicle loan vs cash"],
@@ -349,8 +351,8 @@ def _tco(ui):
         order=22,
         name="Vehicle total cost of ownership",
         title="Vehicle total cost of ownership calculator | TaxBachat",
-        desc="Every cost of owning a car or two-wheeler for N years: price, loan interest, insurance, fuel, upkeep, "
-             "tyres, tolls and the fall in value.",
+        desc="Vehicle total cost of ownership of a car or two-wheeler for N years: price, loan interest, insurance, "
+             "fuel, upkeep, tyres, tolls and the fall in value.",
         blurb="Every cost of owning a car or two-wheeler for N years: price, loan interest, insurance, fuel, upkeep, tyres, "
               "tolls and the fall in value, with the resale value left.",
         keywords=["total cost of ownership", "tco car", "cost of owning a car", "car running cost", "cost per km car",

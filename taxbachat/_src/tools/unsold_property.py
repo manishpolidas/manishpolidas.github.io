@@ -84,8 +84,8 @@ def tools(ui):
                   "annual value nil", "unsold stock house property"],
         h1="Unsold property rent value calculator",
         title="Unsold property rent value calculator (section 21(5), old 23(5))",
-        desc="For builders and dealers: see until when unsold flats held as stock have nil annual value, then the "
-             "notional rent and the tax on it.",
+        desc="Unsold property rent value calculator for builders and dealers: until when unsold flats held as stock "
+             "have nil annual value, then the notional rent and its tax.",
         lede="Finished flats, shops or offices that a builder or dealer holds for sale and has not let are taken at "
              "nil rent value for a while after the completion certificate. After that, each unsold unit is taxed on "
              "the rent it could fetch. Enter the certificate year and the rent to see the dates and the tax.",

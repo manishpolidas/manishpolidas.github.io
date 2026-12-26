@@ -78,7 +78,8 @@ def tools(ui):
         order=47,
         name="Where to put your tax savings",
         title="Where to invest to save tax: PPF, NPS, ELSS plan",
-        desc="Spread what you can invest over EPF, PPF, ELSS, NPS, Sukanya and FD, cheapest tax room first, with tax saved, lock-in and after-tax value in either regime.",
+        desc="Where to put your tax savings: EPF, PPF, ELSS, NPS, Sukanya and FD, cheapest tax room first, with tax "
+             "saved, lock-in and after-tax value in either regime.",
         blurb="Where to put a yearly amount so it cuts the most tax, with lock-in, liquidity, tax on the returns and an after-tax value at your horizon.",
         keywords=["where to invest to save tax", "80c allocation", "ppf vs elss vs nps", "employer nps 80ccd(2)", "sukanya samriddhi", "tax saving investment plan",
                   "old regime break even", "80ccd(1b)", "tax saver fd", "salaried"],

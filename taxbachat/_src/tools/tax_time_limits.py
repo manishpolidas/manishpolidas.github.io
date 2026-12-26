@@ -85,8 +85,8 @@ def tools(ui):
                   "50 lakh reassessment", "escaped income", "limitation"],
         h1="Tax time limits checker",
         title="Is the income tax notice in time? Time limits under the 2025 Act",
-        desc="Check whether an intimation, scrutiny notice, reassessment notice or rectification came in time: "
-             "sections 270, 282 and 287 of the Income-tax Act, 2025.",
+        desc="Tax time limits checker: whether an intimation, scrutiny, reassessment notice or rectification came in "
+             "time, by sections 270, 282 and 287 of the 2025 Act.",
         lede="Got an intimation, a scrutiny notice, a notice about escaped income or a rectification order? Enter the "
              "tax year, your filing date and the date on the notice. You see the last date the Act allows for each "
              "step, and whether yours came within it.",

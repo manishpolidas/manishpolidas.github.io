@@ -75,6 +75,8 @@ def tools(ui):
         order=15,
         name="Freelancer and small business tax set-aside planner",
         blurb="Month by month, how much of what you receive is GST and tax, not yours to spend, with advance tax dates and a lower TDS check.",
+        desc="Freelancer and small business tax set-aside planner: the GST and tax in what you receive each month, "
+             "advance tax dates and a lower TDS check.",
         keywords=["tax set aside", "cash flow", "freelancer", "gst collected", "advance tax dates", "tds", "lower tds certificate",
                   "form 128", "safe to spend", "small business", "44ada", "monthly"],
         who=["biz"],

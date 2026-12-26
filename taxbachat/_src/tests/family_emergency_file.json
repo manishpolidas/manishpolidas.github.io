@@ -1,0 +1,10 @@
+{
+ "page": "family-emergency-tax-file/",
+ "fn": "family-emergency-tax-file",
+ "cases": [
+  {"name": "Empty asks for a name", "in": {}, "expect": {"empty": true, "emptySub": "~first family member"}},
+  {"name": "One person, three entries", "in": {"m1_name": "Asha", "m1_pan": "Blue folder", "m1_bank": "SBI (ends 4321)", "m1_ca": "Mehta 9876543210"}, "expect": {"n.people": 1, "n.entries": 3, "n.warnings": 0}},
+  {"name": "Password, PAN and full account number warned", "in": {"m1_name": "Asha", "m1_login": "password: abc123", "m1_pan": "ABCDE1234F", "m1_bank": "SBI 1234 5678 9012"}, "expect": {"n.warnings": 3}},
+  {"name": "Two people", "in": {"m1_name": "Asha", "m2_name": "Ravi", "m2_nom": "Asha on LIC"}, "expect": {"n.people": 2, "n.entries": 1}}
+ ]
+}

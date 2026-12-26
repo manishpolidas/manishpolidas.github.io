@@ -14,7 +14,8 @@ Every built page, the new calculators, checklist and break pages included:
   has questions; at most one of each of Article, WebApplication and BreadcrumbList.
 - sitemap.xml (an index of sitemap-<code>.xml, one per language): no URL twice, every URL built, every page in it
   (embed/ and offline/ excepted).
-- llms.txt: every link resolves to a built file; every break, calculator and listed page is linked; no URL twice.
+- llms.txt (short map) and llms-full.txt (full map): every link resolves to a built file; no URL twice in either; every
+  break, calculator and listed page is linked from llms-full.txt. (Size and the link to llms-full.txt: tests/seo_links.py.)
 - (R62) every JSON-LD block declares "@context": "https://schema.org".
 - (R62) every URL is in exactly one sitemap file: sitemap-<code>.xml for a page under a built language's folder (hi/...),
   sitemap-en.xml for the rest (as build.py build_sitemap()); a noindex page is in none.
@@ -242,22 +243,23 @@ def check():
         if url not in locs and not rel.startswith(SKIP_LISTS):
             errs.append(f"{rel or 'home'}: not in sitemap.xml")
 
-    llms = (SITE / "llms.txt").read_text(encoding="utf-8")
-    links = re.findall(r"\]\((https?://[^)\s]+)\)", llms)
-    for u, n in Counter(links).items():
-        if n > 1:
-            errs.append(f"llms.txt links {u} {n} times")
-    for u in links:
-        f = built(u)
-        if f is None or not f.exists():
-            errs.append(f"llms.txt: {u} is not built (404)")
+    # llms.txt is the short map and llms-full.txt the full one (seo-links T3): both resolve; the full one lists every page.
+    for name in ("llms.txt", "llms-full.txt"):
+        links = re.findall(r"\]\((https?://[^)\s]+)\)", (SITE / name).read_text(encoding="utf-8"))
+        for u, n in Counter(links).items():
+            if n > 1:
+                errs.append(f"{name} links {u} {n} times")
+        for u in links:
+            f = built(u)
+            if f is None or not f.exists():
+                errs.append(f"{name}: {u} is not built (404)")
     linked = set(links)
     for url in pages:
         rel = url[len(C.SITE) + 1:]
         if rel.startswith(SKIP_LISTS) or rel == "":
             continue
         if url not in linked and C.SITE + "/" + rel.rstrip("/") + ".md" not in linked:
-            errs.append(f"{rel}: not linked from llms.txt")
+            errs.append(f"{rel}: not linked from llms-full.txt")
     return errs, len(pages)
 
 

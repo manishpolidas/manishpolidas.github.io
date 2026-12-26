@@ -98,8 +98,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import sitemaps  # noqa: E402
 if f"{C.SITE}/i-just/" not in sitemaps.text(SITE):
     errs.append("not in sitemap.xml")
-if f"({C.SITE}/i-just/)" not in (SITE / "llms.txt").read_text(encoding="utf-8"):
-    errs.append("not in llms.txt")
+if f"({C.SITE}/i-just/)" not in (SITE / "llms-full.txt").read_text(encoding="utf-8"):  # the full map (seo-links T3)
+    errs.append("not in llms-full.txt")
 
 for e in errs:
     print("FAIL", e)

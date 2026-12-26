@@ -107,7 +107,7 @@ def audit_site():
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import sitemaps
         sm = sitemaps.text(SITE_DIR)
-        llms = open(os.path.join(SITE_DIR, "llms.txt"), encoding="utf-8").read()
+        llms = open(os.path.join(SITE_DIR, "llms-full.txt"), encoding="utf-8").read()  # the full map (seo-links T3)
     except OSError as e:
         return [f"site not built ({e}); run python3 build.py first"]
     pages = [("states/", "the states index")] + [(f"states/{slug(n)}/", n) for n in C.STATES.values()]
@@ -118,7 +118,7 @@ def audit_site():
         if f"<loc>{url}</loc>" not in sm:
             errs.append(f"{label}: {url} not in sitemap.xml")
         if f"({url})" not in llms:
-            errs.append(f"{label}: {url} not in llms.txt")
+            errs.append(f"{label}: {url} not in llms-full.txt")
     return errs
 
 

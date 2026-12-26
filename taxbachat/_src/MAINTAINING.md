@@ -218,7 +218,8 @@ be registered.
   `TABLE`, `CHROME`, `PAGES`), `tools/i18n/hi/words.py`, `tools/i18n/hi/ui.py`, `tools/i18n/hi/runtime.py`, one
   `calc/<slug>.py` per calculator, and `tools/i18n/hi/REVIEW.md`.
 - It is built only when it is enabled in `LANGS` (`tools/i18n/__init__.py`) and its package sets `ENABLED = True`.
-  Pages, hreflang, the sitemap (`sitemap.xml` is an index of one sitemap per language), llms.txt and the language
+  Pages, hreflang, the sitemap (`sitemap.xml` is an index of one sitemap per language), llms-full.txt (the full map;
+  llms.txt is the short one) and the language
   picker then follow by themselves (`tools/i18n/site.py`).
 - Coverage gate: a page is published only when its table covers at least `MIN_COVERAGE` (0.97) of its visible texts
   and of what its calculator writes for the test inputs. The build prints an `i18n <code>` line per language with
@@ -262,6 +263,18 @@ Each `Q` repeats only figures that are in `data/*.py` or names in `s` where else
   date: a page that shows one "checked on" date uses it when no `modified` is given.
 - The share image is `static/og-default.png`; redraw it with `python3 icons.py og` (needs Pillow) and commit it.
 - `tests/seo_schema.py` checks all of this on the built site.
+## Internal links and the agent maps
+
+- Every indexable English page needs a link from the `<main>` of another page (the menu and footer do not count);
+  each salary page needs at least five. `tests/seo_links.py` checks this and the rest of this section.
+- Links that only the English page should carry (English words on a page that has language versions) go through
+  `en_only()` in `build.py`; `_seo_links_setup()` adds the "Tax on a common salary" strip (`SALARY_STRIP`) and each
+  break's "By state" list (`states_for_break()`, `STATE_ROW_BREAK`). State pages list their neighbours from
+  `STATE_NEIGHBOURS` (kept symmetric by an assert).
+- A break page names its Markdown file in the head (`<link rel="alternate" type="text/markdown">`), not in the body.
+- Hub pages (home, `all/`, `calculators/`, topics, who-it's-for, states, deadlines, `guides/`) take their lastmod
+  from the pages they list (`hub_lastmod()`), never the build date.
+- `llms.txt` is a short map (under `LLMS_MAX` bytes; `LLMS_KEY`, `LLMS_TOP`); `llms-full.txt` lists every page.
 
 ## Before putting a batch live
 

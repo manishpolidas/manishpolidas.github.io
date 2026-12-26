@@ -2339,6 +2339,19 @@ Q("startup-holiday-years", "biz", "Which three years should my startup claim the
   kw="80-iac 80iac section 140 startup holiday three consecutive years ten imb certificate turnover 300 crore mat amt",
   s=["itd"], ck="2026-12-26")
 # ---- END round-65 startup-tax-holiday-planner
+# ---- BEGIN round-65 unsold-property-rent-value-calculator (section 21(5), old 23(5), as the Finance Act, 2026 section 37 amended it)
+Q("unsold-flats-notional-rent", "biz", "Is a builder taxed on notional rent for unsold flats?",
+  "Not at first. A flat, shop or office held as stock-in-trade and not let at any time in the tax year has nil annual "
+  "value up to two years from the end of the financial year in which the completion certificate is obtained (section "
+  "21(5), old 23(5); the Finance Act, 2026 changed “nil for” to “nil up to”). Read as under the old section, that is the "
+  "certificate year and the next two. After that, each unsold, unlet unit is taxed under house property on the rent it "
+  "could fetch, less municipal tax paid and 30%. A unit let even for part of a year loses the nil value for that year.",
+  tl=["unsold-property-rent-value-calculator", "rental-income-tax-calculator"],
+  alt=["unsold flats notional rent", "builder unsold inventory tax", "section 23(5) unsold flats", "unsold stock annual value nil",
+       "notional rent on unsold flats two years", "builder deemed let out unsold", "unsold flat par tax"],
+  kw="unsold flats builder developer stock-in-trade inventory notional rent annual value nil two years completion certificate 23(5) 21(5)",
+  s=["itd"], ck="2026-12-26")
+# ---- END round-65 unsold-property-rent-value-calculator
 
 
 def _curly(x):

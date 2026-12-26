@@ -223,7 +223,8 @@ def _senior(ui):
         example={"age": "68", "pen": "400000", "bint": "120000", "res": "res"},
         assume="Assumes you are 60 or older at any time in 2026-27. Rent is shown after the 30% deduction with no municipal tax. "
                "SCSS interest is taxable and counts for 80TTB with your other deposit interest, within the one ₹50,000 cap.",
-        next=[("form-15g-15h-checker", "Can you file Form 15H?"), ("scss-calculator", "Senior Citizens Savings Scheme"), ("health-insurance-80d-calculator", "Health insurance deduction (80D)")],
+        next=[("form-15g-15h-checker", "Can you file Form 15H?"), ("scss-calculator", "Senior Citizens Savings Scheme"), ("health-insurance-80d-calculator", "Health insurance deduction (80D)"),
+              ("senior-75-no-return-check", "75 or older? Check if you can skip the return", "en")],  # round-64 senior-75-no-return-check
         related=["higher-basic-exemption-for-seniors", "deposit-interest-for-seniors-80ttb", "no-return-at-75-with-pension-and-interest",
                  "no-advance-tax-for-seniors", "tds-on-interest-for-seniors-above-1-lakh", "form-15g-15h", "family-pension-deduction",
                  "health-insurance-80d", "medical-bills-of-an-uninsured-senior", "standard-deduction"],

@@ -2091,6 +2091,22 @@ Q("bonus-rights-demerger-cost", "invest", "What is the cost and holding period o
   kw="bonus rights demerger cost acquisition holding period allotment entitlement renounce net book value net worth 90(6) 73 2(101)",
   s=["itd"], ck="2026-12-26")
 # ---- END round-64 corporate-action-cost-calculator
+# ---- BEGIN round-64 senior-75-no-return-check (sections 402(39), 393(1) Table Sl. No. 8(iii) and 263(8)(b) of the 2025 Act; rule 208; old 194P)
+Q("no-return-at-75-check", "filing", "My parent is over 75 and has only pension and bank interest. Do they need to file an income tax return?",
+  "Not if the conditions of section 402(39) of the Income-tax Act, 2025 (old 194P) are met: a resident aged 75 or more at any "
+  "time in the tax year, with pension income and no other income except interest from accounts in the same specified bank "
+  "that pays the pension, who gives that bank a declaration in Form 125 (rule 208, old Form 12BBA) with proof of deductions. "
+  "The bank then works out the tax after deductions and rebate and deducts it (section 393(1), Table: Sl. No. 8(iii)), and "
+  "for that year no return is required (section 263(8)(b)). Rent, gains, dividends or interest from another bank or the post "
+  "office rule it out. Only a bank notified by the Central Government can take Form 125: ask the pension bank. As we read "
+  "it, a refund of excess tax still needs a return.",
+  br=["no-return-at-75-with-pension-and-interest"], tl=["senior-75-no-return-check", "must-i-file-itr-checker", "senior-citizen-tax-calculator"],
+  alt=["no itr at 75", "itr exemption for 75 years", "senior citizen above 75 itr", "form 125 senior citizen",
+       "form 12bba", "194p exemption", "specified senior citizen", "do my parents need to file itr",
+       "pension and interest same bank no return", "75 saal se upar itr"],
+  kw="75 seventy five senior pension interest same bank specified form 125 12bba 194p 402(39) 263(8) no return parent",
+  s=["itd"], ck="2026-12-26")
+# ---- END round-64 senior-75-no-return-check
 
 
 def _curly(x):

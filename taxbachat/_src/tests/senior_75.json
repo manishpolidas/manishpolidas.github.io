@@ -1,0 +1,22 @@
+{
+ "page": "senior-75-no-return-check/",
+ "fn": "senior-75-no-return-check",
+ "cases": [
+  {"name": "Nothing typed: no result", "in": {}, "expect": {"empty": true}},
+  {"name": "78, resident, own pension, one bank, bank takes Form 125, no other income: eligible", "in": {"age": 78, "pk": "own", "pb": "one", "sb": "yes"}, "expect": {"n.status": "yes", "n.no": 0, "n.chk": 0, "verdict": "~No return needed", "html": "~Form 125 steps"}},
+  {"name": "Exactly 75 on 31 March 2027: counts (75 at any time in the year)", "in": {"age": 75, "sb": "yes"}, "expect": {"n.status": "yes"}},
+  {"name": "74: under 75, not eligible", "in": {"age": 74, "sb": "yes"}, "expect": {"n.status": "no", "n.no_age": 1, "verdict": "~Not eligible", "html": "~must I file an ITR checker"}},
+  {"name": "Non-resident: not eligible", "in": {"age": 80, "res": "nr", "sb": "yes"}, "expect": {"n.status": "no", "n.no_res": 1}},
+  {"name": "No pension: not eligible", "in": {"age": 80, "pk": "none", "sb": "yes"}, "expect": {"n.status": "no", "n.no_pen": 1}},
+  {"name": "Rent and post office interest: one condition (other income) not met, both named", "in": {"age": 80, "sb": "yes", "rent": true, "iob": true}, "expect": {"n.status": "no", "n.no": 1, "n.no_oth": 1, "html": "~rent"}},
+  {"name": "Bank does not take Form 125: not eligible", "in": {"age": 80, "sb": "no"}, "expect": {"n.status": "no", "n.no_bank": 1}},
+  {"name": "Bank not asked yet (default): check", "in": {"age": 80}, "expect": {"n.status": "check", "n.ck_ask": 1, "verdict": "~Likely"}},
+  {"name": "Family pension: check, not confirmed", "in": {"age": 80, "sb": "yes", "pk": "fam"}, "expect": {"n.status": "check", "n.ck_fam": 1, "n.est": 0}},
+  {"name": "Pension in two banks: check", "in": {"age": 80, "sb": "yes", "pb": "more"}, "expect": {"n.status": "check", "n.ck_two": 1}},
+  {"name": "For a parent: wording says your parent", "in": {"who": "par", "age": 82, "dividend": 0, "div": true, "sb": "yes"}, "expect": {"n.status": "no", "verdict": "~your parent files", "html": "~Your parent has dividends"}},
+  {"name": "Pension 6L + interest 2L, age 78. New: 8,00,000 - 75,000 = 7,25,000 under the 12L rebate: nil. Old: 5,50,000 + 2,00,000 - 50,000 80TTB = 7,00,000; 3L-5L at 5% = 10,000; 5L-7L at 20% = 40,000; 50,000 + 4% = 52,000", "in": {"age": 78, "sb": "yes", "pen": 600000, "int": 200000}, "expect": {"n.est": 1, "n.newTax": 0, "n.oldTax": 52000, "n.ttb": 50000}},
+  {"name": "Same at 82 (old regime nil up to 5L): 7,00,000 - 5,00,000 = 2,00,000 at 20% = 40,000 + 4% = 41,600", "in": {"age": 82, "sb": "yes", "pen": 600000, "int": 200000}, "expect": {"n.oldTax": 41600}},
+  {"name": "Not eligible: no tax estimate", "in": {"age": 70, "pen": 600000, "int": 200000}, "expect": {"n.est": 0}},
+  {"name": "Refund wanted: says a return is needed to claim it", "in": {"age": 80, "sb": "yes", "ref": true}, "expect": {"html": "~comes back only through a return"}}
+ ]
+}

@@ -1542,6 +1542,13 @@ GUIDE_CALC.update({
     "startup-tax-holiday": ("amt-calculator", "alternate minimum tax on an LLP's tax holiday"),
 })
 # ---- END round-64 amt-calculator
+# ---- BEGIN round-64 senior-75-no-return-check (sections 402(39), 263(8)(b): the checker answers the break's question)
+GUIDE_CALC_SKIP.pop("no-return-at-75-with-pension-and-interest", None)
+GUIDE_RELATED.pop("no-return-at-75-with-pension-and-interest", None)
+GUIDE_CALC.update({
+    "no-return-at-75-with-pension-and-interest": ("senior-75-no-return-check", "whether you can skip the return at 75"),
+})
+# ---- END round-64 senior-75-no-return-check
 
 
 def guide_calc(b):

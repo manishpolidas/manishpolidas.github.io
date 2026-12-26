@@ -1552,6 +1552,13 @@ GUIDE_CALC.update({
     "tax-free-bonds": ("bond-debenture-tax-calculator", "tax on selling the bonds"),
 })
 # ---- END round-64 bond-debenture-tax-calculator
+# ---- BEGIN round-64 senior-75-no-return-check (sections 402(39), 263(8)(b): the checker answers the break's question)
+GUIDE_CALC_SKIP.pop("no-return-at-75-with-pension-and-interest", None)
+GUIDE_RELATED.pop("no-return-at-75-with-pension-and-interest", None)
+GUIDE_CALC.update({
+    "no-return-at-75-with-pension-and-interest": ("senior-75-no-return-check", "whether you can skip the return at 75"),
+})
+# ---- END round-64 senior-75-no-return-check
 
 
 def guide_calc(b):

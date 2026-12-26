@@ -69,6 +69,7 @@ def tools(ui):
         example={"age": "u60", "res": "res", "regime": "new", "inc": "300000", "dsav": "6000000", "tds": "12000", "refund": True},
         empty="Enter your income or a fact about the year to see the answer.",
         out_title="Do you have to file?",
+        next=[("senior-75-no-return-check", "75 or older with only pension? No return at 75 checker", "en")],  # round-64 senior-75-no-return-check
         related=["no-return-at-75-with-pension-and-interest", "claim-a-tds-refund", "belated-return-2025-26"],
         assume="Information, not advice. The basic exemption is taken from this site's slab data for the tax year picked at the top. "
                "The other levels are the ones widely reported under the 1961 Act (section 139(1), seventh proviso, and Rule 12AB); "

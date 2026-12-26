@@ -589,7 +589,8 @@ def tools(ui):
         slug="dividend-tax-calculator",
         next=[("advance-tax-calculator", "Advance tax on dividends"), ("income-tax-calculator", "Your full income tax"),
               ("reit-invit-distribution-calculator", "Tax on REIT and InvIT payouts"),  # round-64 reit-invit-distribution-calculator
-              ("bonus-dividend-stripping-checker", "Dividend stripping: is your loss ignored?")],  # round-64 bonus-dividend-stripping-checker
+              ("bonus-dividend-stripping-checker", "Dividend stripping: is your loss ignored?"),  # round-64 bonus-dividend-stripping-checker
+              ("company-loan-to-shareholder-checker", "Loan from your own company? Is it a dividend?", "en")],  # round-65 company-loan-to-shareholder-checker
         group="invest",
         also=["tax"],
         order=14,

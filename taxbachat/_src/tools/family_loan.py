@@ -166,7 +166,8 @@ def tools(ui):
             ])),
         ],
         related=["loan-from-family-for-a-home", "gifts-from-relatives", "avoid-clubbing-with-your-spouse", "gifts-to-adult-children"],
-        next=[("cash-rules-checker", "Check the cash rules"), ("gift-tax-calculator", "Is a gift taxable?")],
+        next=[("cash-rules-checker", "Check the cash rules"), ("gift-tax-calculator", "Is a gift taxable?"),
+              ("company-loan-to-shareholder-checker", "Borrowing from your own company instead?", "en")],  # round-65 company-loan-to-shareholder-checker
         sources=[ACT, ACT25, STAMP], verified=VERIFIED,
         who=["salaried", "parent", "home"],
     )

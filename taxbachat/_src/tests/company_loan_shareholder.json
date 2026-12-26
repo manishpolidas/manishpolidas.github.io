@@ -1,0 +1,21 @@
+{
+ "page": "company-loan-to-shareholder-checker/",
+ "fn": "company-loan-to-shareholder-checker",
+ "cases": [
+  {"name": "Ravi (the example): 25% of the votes, private company, accumulated profits 20L, loan 10L: all 10L a dividend. Salary 18L new: 17,25,000 taxable, tax 20,000+40,000+60,000+25,000 = 1,45,000; with 10L, 27,25,000: 20,000+40,000+60,000+80,000+1,00,000+97,500 = 3,97,500; extra 2,52,500 + 4% = 2,62,600", "in": {"co": "pvt", "acc": 2000000, "own": "ben", "vote": 25, "rec": "me", "amt": 1000000, "salary": 1800000, "res": "res", "regime": "new"}, "expect": {"n.deemed": 1, "n.dd": 1000000, "n.tax": 262600, "verdict": "~₹2,62,600", "sub": "~section 2(40)(e)"}},
+  {"name": "Same loan, accumulated profits only 6L: 6L is a dividend. 23,25,000: 2,00,000 + 3,25,000 x 25% = 2,81,250; extra 1,36,250 + 4% = 1,41,700", "in": {"co": "pvt", "acc": 600000, "own": "ben", "vote": 25, "rec": "me", "amt": 1000000, "salary": 1800000, "res": "res", "regime": "new"}, "expect": {"n.dd": 600000, "n.tax": 141700, "verdict": "~₹6,00,000 of ₹10,00,000", "sub": "~only up to the accumulated profits"}},
+  {"name": "Listed company: outside 2(40)(e)", "in": {"co": "pub", "acc": 2000000, "vote": 25, "rec": "me", "amt": 1000000}, "expect": {"n.deemed": 0, "n.tax": 0, "verdict": "~not closely held"}},
+  {"name": "8% of the votes: under 10%", "in": {"co": "pvt", "acc": 2000000, "own": "ben", "vote": 8, "rec": "me", "amt": 1000000}, "expect": {"n.deemed": 0, "verdict": "~under 10%"}},
+  {"name": "Exactly 10%: 'not less than 10%' is caught", "in": {"co": "pvt", "acc": 2000000, "own": "ben", "vote": 10, "rec": "me", "amt": 500000, "salary": 0}, "expect": {"n.deemed": 1, "n.dd": 500000}},
+  {"name": "Nominee holder: not the beneficial owner", "in": {"co": "pvt", "acc": 2000000, "own": "nom", "vote": 40, "rec": "me", "amt": 1000000}, "expect": {"n.deemed": 0, "verdict": "~don’t own the shares"}},
+  {"name": "NBFC ordinary loan: exclusion (ii)", "in": {"co": "pvt", "lend": true, "acc": 2000000, "own": "ben", "vote": 30, "rec": "me", "amt": 1000000}, "expect": {"n.deemed": 0, "verdict": "~lending company"}},
+  {"name": "Payment for my benefit by a lending company: exclusion (ii) covers loans only, still caught", "in": {"co": "pvt", "lend": true, "acc": 2000000, "own": "ben", "vote": 30, "rec": "behalf", "amt": 300000, "salary": 0}, "expect": {"n.deemed": 1, "n.dd": 300000, "notes": "~set off against the loan"}},
+  {"name": "Loan to my firm where I get 50% of the income: substantial interest, caught, flagged as a grey area", "in": {"co": "pvt", "acc": 2000000, "own": "ben", "vote": 30, "rec": "concern", "ctype": "oth", "cint": 50, "amt": 800000, "salary": 0}, "expect": {"n.deemed": 1, "n.dd": 800000, "notes": "~in whose hands"}},
+  {"name": "Loan to a company where I hold 15% of the votes: under 20%, not caught", "in": {"co": "pvt", "acc": 2000000, "own": "ben", "vote": 30, "rec": "concern", "ctype": "co", "cint": 15, "amt": 800000}, "expect": {"n.deemed": 0, "verdict": "~no substantial interest", "sub": "~section 2(79)"}},
+  {"name": "Accumulated profits typed as 0: no dividend", "in": {"co": "pvt", "acc": 0, "own": "ben", "vote": 30, "rec": "me", "amt": 800000}, "expect": {"n.deemed": 1, "n.dd": 0, "n.tax": 0, "verdict": "~no accumulated profits"}},
+  {"name": "Accumulated profits blank: asks for them", "in": {"co": "pvt", "acc": "", "own": "ben", "vote": 30, "rec": "me", "amt": 800000}, "expect": {"empty": true, "emptySub": "~accumulated profits"}},
+  {"name": "Voting power blank: asks for it", "in": {"co": "pvt", "vote": "", "rec": "me", "amt": 800000}, "expect": {"empty": true, "emptySub": "~voting power"}},
+  {"name": "Voting power over 100: asks to check", "in": {"co": "pvt", "vote": 120, "rec": "me", "amt": 800000}, "expect": {"empty": true, "emptySub": "~more than 100%"}},
+  {"name": "Non-resident: slab-rate note", "in": {"co": "pvt", "acc": 2000000, "own": "ben", "vote": 25, "rec": "me", "amt": 500000, "res": "nr", "salary": 0}, "expect": {"n.deemed": 1, "notes": "~tax treaty"}}
+ ]
+}

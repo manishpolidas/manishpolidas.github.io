@@ -89,7 +89,7 @@ MISSED = [
     ("under", "Income under-reported in the return"),
 ]
 
-CSS = ".cpf-w .fld small{display:block}"
+CSS = ".cpf-w .fld small{display:block}#trows dd{white-space:normal}"
 
 
 def tools(ui):

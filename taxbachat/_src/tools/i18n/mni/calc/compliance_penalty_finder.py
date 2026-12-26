@@ -130,9 +130,9 @@ E = {
     'A penalty is imposed by an order after you are heard (section 471). The reasonable-cause relief of section 470 does not cover it.':
         'ꯆꯩꯔꯥꯛ ꯇꯥꯕꯤꯕꯒꯤ ꯃꯇꯨꯡꯗ ꯑꯣꯔꯗꯔꯅ ꯊꯝꯃꯤ (ꯁꯦꯛꯁꯟ 471)꯫ ꯁꯦꯛꯁꯟ 470ꯒꯤ ꯃꯔꯝ ꯆꯨꯝꯕꯒꯤ ꯊꯥꯗꯣꯀꯄ ꯃꯁꯤꯗ ꯆꯠꯇꯦ꯫',
     'Section (Income-tax Act, 2025)':
-        'ꯁꯦꯛꯁꯟ (ꯏꯅꯀꯝ ꯇꯦꯛꯁ Act, 2025)',
+        'ꯁꯦꯛꯁꯟ (ꯏꯅꯀꯝ ꯇꯦꯛꯁ ꯑꯦꯛꯠ, 2025)',
     'Old section (1961 Act)':
-        'ꯑꯔꯤꯕ ꯁꯦꯛꯁꯟ (1961 Act)',
+        'ꯑꯔꯤꯕ ꯁꯦꯛꯁꯟ (1961 ꯑꯦꯛꯠ)',
     'Rule':
         'ꯅꯤꯌꯝ',
     'Most it can be':

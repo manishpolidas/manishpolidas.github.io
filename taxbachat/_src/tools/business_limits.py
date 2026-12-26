@@ -94,7 +94,8 @@ def tools(ui):
         next=[("tax-audit-checker", "Do you need a tax audit?", "en"),
               ("books-of-account-checker", "Do you need books of account?", "en"),
               ("gst-registration-checker", "Do you need GST registration?", "en"),
-              ("presumptive-tax-calculator", "Presumptive tax")],
+              ("presumptive-tax-calculator", "Presumptive tax"),
+              ("freelancer-tax-set-aside", "Freelancer? Tax set-aside ledger with limit warnings", "en")],  # round-66 freelancer-tax-set-aside
         assume="Assumes you are a resident individual or HUF, the figures are for the business or profession alone, and "
                "the basic exemption is the new regime’s.",
         sections=[

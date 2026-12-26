@@ -3130,6 +3130,10 @@ GROUPS = {
                 "Car, two-wheeler and EV loans: EMI, what you can borrow, the real interest rate, prepaying, refinancing, "
                 "lease or buy, and the tax angle."),
 }
+# ---- BEGIN round-66 credit-card-reward-calculator (topic hubs linked under a calculators group page; used in build_tools)
+GROUP_HUBS = {"money": f'<p class="small" style="margin-block-start:20px">More on cards: <a href="{C.BASE}credit-card/">Credit card: '
+                       f'rewards, costs and tax</a></p>'}
+# ---- END round-66 credit-card-reward-calculator
 # Calculators built elsewhere in this file, listed in the hubs as well.
 PINNED = [
     dict(slug="old-vs-new", group="tax", name="Old vs new regime calculator",
@@ -3688,7 +3692,7 @@ def build_tools():
         if not es:
             continue
         body = (f'<main class="w"><article class="bp">{crumb((C.BASE + "calculators/", "Calculators"), (None, name))}'
-                f'<h1>{nw(name)}</h1><p class="lede">{E(line)}</p>{deadline_card() if g == "filing" else ""}{cards(es)}'
+                f'<h1>{nw(name)}</h1><p class="lede">{E(line)}</p>{deadline_card() if g == "filing" else ""}{cards(es)}{GROUP_HUBS.get(g, "")}'
                 f'<p class="small" style="margin-top:28px"><a href="{C.BASE}calculators/">All {n} calculators</a></p></article></main>')
         page(f"calculators/{slug}/", f"{name} calculators, {C.TAX_YEAR} | {C.SITE_NAME}", line, body)
     write("tools.json", json.dumps({"tax_year": C.TAX_YEAR, "count": n, "tools": [

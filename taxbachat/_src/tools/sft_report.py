@@ -214,7 +214,8 @@ def tools(ui):
         next=[("ais-matcher", "Check your AIS against your return"),
               ("tax-notice-risk-checker", "Which parts of your return may draw a notice"),
               ("cash-rules-checker", "Cash limits on loans, receipts and repayments"),
-              ("compliance-penalty-finder", "Fees and penalties for missed filings")],
+              ("compliance-penalty-finder", "Fees and penalties for missed filings"),
+              ("credit-card-reward-calculator", "Paying by credit card? What your card rewards are worth", "en")],  # round-66 credit-card-reward-calculator
         sources=[ACT, RULES], verified=VERIFIED,
     )
     return [t]

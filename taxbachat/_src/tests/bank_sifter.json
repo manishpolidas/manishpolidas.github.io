@@ -1,0 +1,145 @@
+{
+ "page": "bank-statement-tax-sifter/",
+ "fn": "bank-statement-tax-sifter",
+ "tol": 0.01,
+ "cases": [
+  {
+   "name": "Sample HDFC-style CSV: interest 2318 + dividend 1186.50 + rent 21500 = 25004.50 income; LIC 23417 + Star Health 18920 = 42337 possible deductions; cash 47000 and gift 140000 to explain",
+   "in": {
+    "csv": "Txn Date,Narration,Ref No,Withdrawal Amt,Deposit Amt,Balance\n02/04/2026,NEFT-ACME TECH PVT LTD-SALARY APR,N123,,96412.00,118402.00\n05/04/2026,ATM WDL MG ROAD,A11,8000.00,,110402.00\n10/04/2026,ACH D- LIC OF INDIA PREMIUM,L77,23417.00,,86985.00\n12/04/2026,UPI-RAVI KUMAR-RENT FOR FLAT 2B,U90,,21500.00,108485.00\n15/04/2026,ACH C- INFOSYS LTD DIVIDEND,D14,,1186.50,109671.50\n20/04/2026,CASH DEPOSIT BY SELF BNA,C02,,47000.00,156671.50\n30/06/2026,SB INT.PD 01-04-2026 TO 30-06-2026,I01,,2318.00,158989.50\n15/06/2026,ITD TAX PAYMENT ADVANCE TAX CHALLAN,T15,14200.00,,144789.50\n21/07/2026,NEFT-CPC REFUND ITDREFUND AY 2026-27,R21,,6880.00,151669.50\n03/08/2026,NEFT-PRIYA SHARMA-GIFT,G03,,140000.00,291669.50\n05/08/2026,ACH D- STAR HEALTH INSURANCE,S05,18920.00,,272749.50",
+    "yr": "all",
+    "ov": ""
+   },
+   "expect": {
+    "n.lines": 11,
+    "n.int": 2318,
+    "n.div": 1186.5,
+    "n.rent": 21500,
+    "n.income": 25004.5,
+    "n.ins": 42337,
+    "n.ded": 42337,
+    "n.cashin": 47000,
+    "n.big": 140000,
+    "n.explain": 187000,
+    "n.cashout": 8000,
+    "n.taxpaid": 14200,
+    "n.refund": 6880,
+    "n.sal": 96412,
+    "verdict": "~₹25,005"
+   }
+  },
+  {
+   "name": "Reader re-tags the gift as other income and LIC as not tax-related: income 25004.50 + 140000 = 165004.50; deductions only Star Health 18920",
+   "in": {
+    "csv": "Txn Date,Narration,Ref No,Withdrawal Amt,Deposit Amt,Balance\n02/04/2026,NEFT-ACME TECH PVT LTD-SALARY APR,N123,,96412.00,118402.00\n05/04/2026,ATM WDL MG ROAD,A11,8000.00,,110402.00\n10/04/2026,ACH D- LIC OF INDIA PREMIUM,L77,23417.00,,86985.00\n12/04/2026,UPI-RAVI KUMAR-RENT FOR FLAT 2B,U90,,21500.00,108485.00\n15/04/2026,ACH C- INFOSYS LTD DIVIDEND,D14,,1186.50,109671.50\n20/04/2026,CASH DEPOSIT BY SELF BNA,C02,,47000.00,156671.50\n30/06/2026,SB INT.PD 01-04-2026 TO 30-06-2026,I01,,2318.00,158989.50\n15/06/2026,ITD TAX PAYMENT ADVANCE TAX CHALLAN,T15,14200.00,,144789.50\n21/07/2026,NEFT-CPC REFUND ITDREFUND AY 2026-27,R21,,6880.00,151669.50\n03/08/2026,NEFT-PRIYA SHARMA-GIFT,G03,,140000.00,291669.50\n05/08/2026,ACH D- STAR HEALTH INSURANCE,S05,18920.00,,272749.50",
+    "yr": "all",
+    "ov": "1a8f7zn:oth,q7ttl1:"
+   },
+   "expect": {
+    "n.oth": 140000,
+    "n.big": 0,
+    "n.income": 165004.5,
+    "n.ins": 18920
+   }
+  },
+  {
+   "name": "A tag for the wrong side is ignored: a credit cannot be 'insurance premium paid'",
+   "in": {
+    "csv": "Txn Date,Narration,Ref No,Withdrawal Amt,Deposit Amt,Balance\n02/04/2026,NEFT-ACME TECH PVT LTD-SALARY APR,N123,,96412.00,118402.00\n05/04/2026,ATM WDL MG ROAD,A11,8000.00,,110402.00\n10/04/2026,ACH D- LIC OF INDIA PREMIUM,L77,23417.00,,86985.00\n12/04/2026,UPI-RAVI KUMAR-RENT FOR FLAT 2B,U90,,21500.00,108485.00\n15/04/2026,ACH C- INFOSYS LTD DIVIDEND,D14,,1186.50,109671.50\n20/04/2026,CASH DEPOSIT BY SELF BNA,C02,,47000.00,156671.50\n30/06/2026,SB INT.PD 01-04-2026 TO 30-06-2026,I01,,2318.00,158989.50\n15/06/2026,ITD TAX PAYMENT ADVANCE TAX CHALLAN,T15,14200.00,,144789.50\n21/07/2026,NEFT-CPC REFUND ITDREFUND AY 2026-27,R21,,6880.00,151669.50\n03/08/2026,NEFT-PRIYA SHARMA-GIFT,G03,,140000.00,291669.50\n05/08/2026,ACH D- STAR HEALTH INSURANCE,S05,18920.00,,272749.50",
+    "yr": "all",
+    "ov": "1a8f7zn:ins"
+   },
+   "expect": {
+    "n.big": 140000,
+    "n.ins": 42337
+   }
+  },
+  {
+   "name": "Tax year filter: every sample line is in April-August 2026, so 2025-26 has none",
+   "in": {
+    "csv": "Txn Date,Narration,Ref No,Withdrawal Amt,Deposit Amt,Balance\n02/04/2026,NEFT-ACME TECH PVT LTD-SALARY APR,N123,,96412.00,118402.00\n05/04/2026,ATM WDL MG ROAD,A11,8000.00,,110402.00\n10/04/2026,ACH D- LIC OF INDIA PREMIUM,L77,23417.00,,86985.00\n12/04/2026,UPI-RAVI KUMAR-RENT FOR FLAT 2B,U90,,21500.00,108485.00\n15/04/2026,ACH C- INFOSYS LTD DIVIDEND,D14,,1186.50,109671.50\n20/04/2026,CASH DEPOSIT BY SELF BNA,C02,,47000.00,156671.50\n30/06/2026,SB INT.PD 01-04-2026 TO 30-06-2026,I01,,2318.00,158989.50\n15/06/2026,ITD TAX PAYMENT ADVANCE TAX CHALLAN,T15,14200.00,,144789.50\n21/07/2026,NEFT-CPC REFUND ITDREFUND AY 2026-27,R21,,6880.00,151669.50\n03/08/2026,NEFT-PRIYA SHARMA-GIFT,G03,,140000.00,291669.50\n05/08/2026,ACH D- STAR HEALTH INSURANCE,S05,18920.00,,272749.50",
+    "yr": "2025-26",
+    "ov": ""
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Tax year 2026-27 keeps all 11 lines",
+   "in": {
+    "csv": "Txn Date,Narration,Ref No,Withdrawal Amt,Deposit Amt,Balance\n02/04/2026,NEFT-ACME TECH PVT LTD-SALARY APR,N123,,96412.00,118402.00\n05/04/2026,ATM WDL MG ROAD,A11,8000.00,,110402.00\n10/04/2026,ACH D- LIC OF INDIA PREMIUM,L77,23417.00,,86985.00\n12/04/2026,UPI-RAVI KUMAR-RENT FOR FLAT 2B,U90,,21500.00,108485.00\n15/04/2026,ACH C- INFOSYS LTD DIVIDEND,D14,,1186.50,109671.50\n20/04/2026,CASH DEPOSIT BY SELF BNA,C02,,47000.00,156671.50\n30/06/2026,SB INT.PD 01-04-2026 TO 30-06-2026,I01,,2318.00,158989.50\n15/06/2026,ITD TAX PAYMENT ADVANCE TAX CHALLAN,T15,14200.00,,144789.50\n21/07/2026,NEFT-CPC REFUND ITDREFUND AY 2026-27,R21,,6880.00,151669.50\n03/08/2026,NEFT-PRIYA SHARMA-GIFT,G03,,140000.00,291669.50\n05/08/2026,ACH D- STAR HEALTH INSURANCE,S05,18920.00,,272749.50",
+    "yr": "2026-27",
+    "ov": ""
+   },
+   "expect": {
+    "n.lines": 11,
+    "n.skipped": 0
+   }
+  },
+  {
+   "name": "Semicolon file with one amount column and a Dr/Cr column; a shop refund is not a tax refund",
+   "in": {
+    "csv": "Date;Description;Amount;Dr/Cr\n01-05-2026;Interest credited;1500.25;CR\n02-05-2026;Cash withdrawal ATM;5000;DR\n03-05-2026;Amazon refund;799;CR\n",
+    "yr": "all",
+    "ov": ""
+   },
+   "expect": {
+    "n.lines": 3,
+    "n.int": 1500.25,
+    "n.cashout": 5000,
+    "n.refund": 0,
+    "n.income": 1500.25
+   }
+  },
+  {
+   "name": "Signed amounts; Transaction Date preferred over Value Date; negative = money out",
+   "in": {
+    "csv": "Value Date,Transaction Date,Particulars,Amount\n2026-04-02,2026-04-01,DIVIDEND HDFC BANK,640\n2026-04-03,2026-04-02,RENT PAID TO LANDLORD,-18000\n",
+    "yr": "2026-27",
+    "ov": ""
+   },
+   "expect": {
+    "n.lines": 2,
+    "n.div": 640,
+    "n.rentpaid": 18000
+   }
+  },
+  {
+   "name": "Manual column choice: description column 1, amount column 3",
+   "in": {
+    "csv": "Date,Narr,Ref,Amt\n01/06/2026,Some text,X,10\n",
+    "c_desc": "1",
+    "c_amt": "3",
+    "yr": "all",
+    "ov": ""
+   },
+   "expect": {
+    "n.lines": 1,
+    "n.income": 0
+   }
+  },
+  {
+   "name": "No header row -> empty with a hint",
+   "in": {
+    "csv": "1,2,3\n4,5,6\n",
+    "yr": "all",
+    "ov": ""
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Empty -> empty",
+   "in": {
+    "csv": "",
+    "yr": "all",
+    "ov": ""
+   },
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

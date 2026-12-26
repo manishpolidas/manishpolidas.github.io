@@ -445,7 +445,8 @@ def tools(ui):
         assert all(w in ids for w in it[6]), (it[0], it[6])
     checklist = dict(
         slug="documents-checklist",
-        next=[("ca-handoff-pack", "CA hand-off pack: everything on one printable page"), ("tds-reconciliation", "Match your TDS with Form 26AS")],
+        next=[("ca-handoff-pack", "CA hand-off pack: everything on one printable page"), ("tds-reconciliation", "Match your TDS with Form 26AS"),
+              ("document-redactor", "Redact a document photo before you share it", "en")],  # round-67 document-redactor
         group="filing",
         order=10,
         name="Documents checklist",

@@ -182,7 +182,8 @@ def _rnor(ui):
     )
     return dict(
         slug="rnor-calculator", group="nri", order=7, who=["nri"],
-        next=[("returning-nri-planner", "Plan your return to India"), ("nre-nro-calculator", "NRE, NRO or FCNR?"), ("foreign-shares-tax-calculator", "Tax on foreign shares")],
+        next=[("returning-nri-planner", "Plan your return to India"), ("nre-nro-calculator", "NRE, NRO or FCNR?"), ("foreign-shares-tax-calculator", "Tax on foreign shares"),
+              ("overseas-property-sale-calculator", "Selling a house abroad in an RNOR year?", "en")],  # round-65 overseas-property-sale-calculator
         name="RNOR calculator",
         blurb="Coming back to India: how many years you will be RNOR, when you become ordinarily resident, and what stays untaxed meanwhile.",
         keywords=["rnor", "returning nri", "moving back", "resident but not ordinarily resident", "foreign income", "fcnr", "rfc"],

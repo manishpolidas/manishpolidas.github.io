@@ -77,7 +77,8 @@ def _ftc(ui, fld, seg, sel, chk):
     return dict(
         slug="foreign-tax-credit-calculator",
         next=[("schedule-fa-helper", "Fill Schedule FA"), ("foreign-shares-tax-calculator", "Tax on foreign shares"),
-              ("foreign-income-rupee-converter", "Convert foreign income to rupees")],  # round-64 foreign-income-rupee-converter
+              ("foreign-income-rupee-converter", "Convert foreign income to rupees"),  # round-64 foreign-income-rupee-converter
+              ("overseas-property-sale-calculator", "Sold a house abroad? Gain, tax and credit", "en")],  # round-65 overseas-property-sale-calculator
         group="nri", also=["invest"], order=30, who=["nri", "esop", "inv"],
         name="Foreign tax credit calculator",
         blurb="Credit for tax paid abroad on salary, dividends and interest, income by income and country by country, "

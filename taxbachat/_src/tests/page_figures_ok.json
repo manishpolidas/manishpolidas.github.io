@@ -782,5 +782,12 @@
   "figure": "₹10 lakh",
   "count": 1,
   "reason": "worked example: the amount gifted to a spouse, not the ₹50,000 gift limit"
+ },
+ {
+  "page": "nri-share-fund-tax-calculator/",
+  "topic": "nil band",
+  "figure": "₹1,00,000",
+  "count": 1,
+  "reason": "worked example: the part of the nil slab left unused by other income (computed from tax.js at build time), not the slab itself"
  }
 ]

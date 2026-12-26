@@ -161,7 +161,7 @@ def tools(ui):
                  "at_2": "gold", "am_2": "B", "as_2": "anc", "ad_2": "1995-02-01", "ac_2": "200000", "av_2": "3000000",
                  "at_3": "list", "am_3": "B", "as_3": "buy", "ad_3": "2025-12-01", "ac_3": "1000000", "av_3": "1200000",
                  "sdate": "2027-03-10"},
-        empty="Say whether the partition is total or partial and what was done.",
+        empty="Choose whether the partition is total or partial and what was done.",
         out_title="Your partition",
         related=["transfers-that-are-not-taxed", "huf-as-a-separate-taxpayer", "inherited-property"],
         next=[("inherited-gifted-asset-cost-finder", "Walk an inherited HUF asset back to the last owner who bought it"),

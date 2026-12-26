@@ -119,7 +119,7 @@ def tools(ui):
         css=CSS,
         example={"co": "pvt", "acc": "2000000", "own": "ben", "vote": "25", "rec": "me", "amt": "1000000",
                  "salary": "1800000", "res": "res", "regime": "new"},
-        empty="Answer the questions about the company and the loan.",
+        empty="Choose the company type and enter the loan amount.",
         out_title="Deemed dividend or not, tax year 2026-27",
         next=[("dividend-tax-calculator", "Tax on dividends you are paid"),
               ("business-structure-tax-comparison", "Firm, LLP or company: which costs less tax?"),

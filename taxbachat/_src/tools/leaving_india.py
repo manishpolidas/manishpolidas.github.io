@@ -115,7 +115,7 @@ def tools(ui):
         css=CSS,
         layout="stack",
         example={"dom": "no", "why": "emp", "inc": "yes", "payer": "emp"},
-        empty="Say whether you are domiciled in India.",
+        empty="Choose whether you are domiciled in India.",
         out_title="What section 420 asks of you",
         next=[("india-days-tracker", "Count your days in India for your residential status"),
               ("residential-status-calculator", "Check your residential status for the year you leave"),

@@ -4789,7 +4789,7 @@
     "av_3": "1200000",
     "sdate": "2027-03-10"
    },
-   "empty": "Say whether the partition is total or partial and what was done."
+   "empty": "Choose whether the partition is total or partial and what was done."
   },
   {
    "slug": "intimation-143-1-checker",
@@ -5694,7 +5694,7 @@
     "inc": "yes",
     "payer": "emp"
    },
-   "empty": "Say whether you are domiciled in India."
+   "empty": "Choose whether you are domiciled in India."
   },
   {
    "slug": "old-to-new-form-finder",
@@ -6030,7 +6030,7 @@
     "res": "res",
     "regime": "new"
    },
-   "empty": "Answer the questions about the company and the loan."
+   "empty": "Choose the company type and enter the loan amount."
   },
   {
    "slug": "new-employee-deduction-calculator",

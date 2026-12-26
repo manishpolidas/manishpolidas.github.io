@@ -1602,6 +1602,11 @@ GUIDE_CALC.update({
     "reverse-mortgage": ("reverse-mortgage-calculator", "the payout and loan balance"),
 })
 # ---- END round-65 reverse-mortgage-calculator
+# ---- BEGIN round-65 inherited-gifted-asset-cost-finder (section 73(1) Table item 1, 2(101)(c)(B)(I): cost and holding carried over on a gift, will or HUF partition)
+GUIDE_CALC.update({
+    "transfers-that-are-not-taxed": ("inherited-gifted-asset-cost-finder", "the cost and holding date you carry over"),
+})
+# ---- END round-65 inherited-gifted-asset-cost-finder
 
 
 def guide_calc(b):

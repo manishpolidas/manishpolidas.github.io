@@ -797,6 +797,9 @@ def page(rel, title, desc, body, scripts=(), ld=None, lang="en-IN", head="", kin
     are built here too, and each published one (coverage at least the language's minimum) is written; all of them then
     carry the hreflang links and data-langs (the picker's list) of exactly the versions that were published."""
     code = next((c for c in I18N.codes() if rel == f"offline/{c}/"), None)  # a page in a language, not a version
+    # ---- BEGIN seo-multilingual L4: a language's own page at /<code>/ (tools/languages.py: its guide or home) is in it too
+    code = code or next((c for c in I18N.codes() if lang == i18n.get(c)["tag"] and rel in (f"{c}/", I18N.guide_rel(c))), None)
+    # ---- END seo-multilingual L4
     docs = [_render(rel, title, desc, body, scripts, ld, lang, head, kind, modified, code)]
     if lang == "en-IN" and code is None:
         en = dict(title=title, desc=desc, body=body, scripts=scripts, head=head, kind=kind, modified=modified)
@@ -816,7 +819,9 @@ def page(rel, title, desc, body, scripts=(), ld=None, lang="en-IN", head="", kin
             a, b, c = d["parts"]
             c = c.replace('<div class="bar">', '<div class="bar has-lng">', 1).replace('</nav></div></div></header>', pick + '</nav></div></div></header>', 1)
             d["parts"] = (a, b, c)
-        _emit(d, alts, f' data-langs="{langs}"' if langs else "")
+        # seo-multilingual L8: the picker's list goes in <head> as JSON (site.js reads #tb-langs), not as a data-langs
+        # attribute on <html>, which pushed <meta charset> past the first 1024 bytes
+        _emit(d, alts + (f'<script type="application/json" id="tb-langs">{I18N.langs_json(members)}</script>' if langs else ""), "")
 
 
 def _render(rel, title, desc, body, scripts, ld, lang, head, kind, modified, code, version_of=None):
@@ -838,8 +843,8 @@ def _render(rel, title, desc, body, scripts, ld, lang, head, kind, modified, cod
     body_m = re.sub(r"<main(?![^>]*\bid=)", '<main id="main" tabindex="-1"', body, count=1)
     hd, ft = header() + season_strip(), footer()
     # A page in a language (its versions of English pages, and offline/<code>/) is in that language throughout: the
-    # header, menu and footer too, and <html lang> is the language's BCP 47 tag. The language guides of
-    # tools/languages.py keep en-IN on the root tag.
+    # header, menu and footer too, and <html lang> is the language's BCP 47 tag. So are the language guides and homes
+    # of tools/languages.py at /<code>/ (page() gives them their code).
     hl, dr = "en-IN", ""
     if code:
         T, L = I18N.table(code), i18n.get(code)
@@ -3098,6 +3103,14 @@ def fix_lang_links():
             n = rx.sub(keep_or_en, t)
             if n != t:
                 f.write_text(n, encoding="utf-8")
+        # ---- BEGIN seo-multilingual L2: the language's own page at /<code>/ (tools/languages.py) links its versions too
+        f = OUT / I18N.guide_rel(code) / "index.html"
+        if f.exists() and not any(c == code and rel == I18N.guide_rel(code) for c, rel, _, _ in LANG_PAGES):
+            t = f.read_text(encoding="utf-8")
+            n = rx.sub(keep_or_en, t)
+            if n != t:
+                f.write_text(n, encoding="utf-8")
+        # ---- END seo-multilingual L2
 
 
 def i18n_report():

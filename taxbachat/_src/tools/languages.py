@@ -1,4 +1,5 @@
-"""Simple tax guides in eight Indian languages (hi, ta, te, bn, mr, gu, kn, ml) and an index at languages/.
+"""Simple tax guides in eight Indian languages (hi, ta, te, bn, mr, gu, kn, ml), a home for each other built language
+(its calculators, at /<code>/), and an index of all of them at languages/.
 Each guide is built from the same five sections by one template; the words live in _lang_<code>.py.
 Every figure comes from data/*.py or TOOLS.md. See _src/TOOLS.md."""
 import importlib
@@ -6,6 +7,7 @@ import re
 
 import config as C
 from tools import i18n
+from tools.i18n import site as I18N
 from tools.i18n.site import guide_rel
 
 ORDER = ["hi", "ta", "te", "bn", "mr", "gu", "kn", "ml"]
@@ -58,14 +60,12 @@ def _mods():
 
 def _switch(ui, mods, cur):
     bits = []
-    for c in ORDER:
-        if c not in mods:
-            continue
-        L = mods[c]
+    for c in _all(mods):  # seo-multilingual L3: every language's page at /<code>/, not only the eight guides
+        nat, d = i18n.get(c)["native"], ' dir="rtl"' if i18n.get(c)["dir"] == "rtl" else ""
         if c == cur:
-            bits.append(f'<span lang="{c}" aria-current="page">{L["native"]}</span>')
+            bits.append(f'<span lang="{_tag(c)}"{d} aria-current="page">{nat}</span>')
         else:
-            bits.append(f'<a lang="{c}" hreflang="{_tag(c)}" href="{ui.BASE}{guide_rel(c)}">{L["native"]}</a>')
+            bits.append(f'<a lang="{_tag(c)}"{d} hreflang="{_tag(c)}" href="{ui.BASE}{guide_rel(c)}">{nat}</a>')
     bits.append(f'<a lang="en-IN" hreflang="en-IN" href="{ui.BASE}languages/">English / All</a>')
     return f'<nav class="lang-sw" aria-label="Language">{"".join(bits)}</nav>'
 
@@ -98,8 +98,8 @@ def _tag(c):
 
 
 def _hreflang(mods):
-    """Alternate links for the eight guides, the English index and x-default."""
-    out = "".join(f'<link rel="alternate" hreflang="{_tag(c)}" href="{C.SITE}/{guide_rel(c)}">' for c in ORDER if c in mods)
+    """Alternate links for the language pages at /<code>/ (the eight guides and the homes), the English index and x-default."""
+    out = "".join(f'<link rel="alternate" hreflang="{_tag(c)}" href="{C.SITE}/{guide_rel(c)}">' for c in _all(mods))
     return (out + f'<link rel="alternate" hreflang="en-IN" href="{C.SITE}/languages/">'
             f'<link rel="alternate" hreflang="x-default" href="{C.SITE}/languages/">')
 
@@ -122,8 +122,7 @@ def _guide(ui, mods, c):
                  f'(<span lang="en-IN">{ui.E(eng)}</span>)</a></h3>'
                  f'<p>{_links(ui, L, text)}</p></div>')
     dates = "".join(f"<li><b>{E(d)}</b><span>{_links(ui, L, t)}</span></li>" for d, t in s3["rows"])
-    crumb = ui.crumb((ui.BASE + "languages/", "Languages"), (None, L["native"]))
-    crumb = crumb.replace("<nav ", '<nav lang="en-IN" ', 1)
+    crumb = _crumb(ui, c)  # seo-multilingual L4: the language's own page is level 2, in its words
     body = (
         f'<article class="bp lang-g" lang="{c}">'
         f'{crumb}'
@@ -141,11 +140,101 @@ def _guide(ui, mods, c):
         f'<h3>{E(s4["steps_h"])}</h3>{_ul(ui, L, s4["steps"], "ol")}<p>{_links(ui, L, s4["more"])}</p></section>'
         f'<section id="help"><h2>{E(s5["h"])}</h2>{_ul(ui, L, s5["help"])}'
         f'<div class="lang-warn"><h3>{E(s5["scam_h"])}</h3>{_ul(ui, L, s5["scam"])}</div></section>'
+        f'{_calcs(ui, c)}'
         f'<p class="small">{E(L["foot"])}</p>'
         f'<p class="small" lang="en-IN">Last checked: {ui.date_words(CHECKED)}.</p>'
         f'{sw_end}</article>'
     )
-    return dict(rel=guide_rel(c), title=L["title"], desc=L["desc"], body=body, css=CSS, lang=c, head=_hreflang(mods), modified=CHECKED)
+    body = _own(c, body)
+    return dict(rel=guide_rel(c), title=L["title"], desc=L["desc"], body=body, css=CSS, lang=_tag(c), head=_hreflang(mods), modified=CHECKED)
+
+
+# ---- BEGIN seo-multilingual L2 L3 L4
+# Every built language has a page at /<code>/: its guide (the eight in ORDER, from tools/_lang_<code>.py) or, for the
+# others, a home built here from the language's own calculator pages (tools/i18n/<code>/: PAGES, CHROME and the table's
+# words). A language whose package mirrors the English home (home.py) has that at /<code>/ instead, and none here.
+# These pages are in their language throughout (build.py renders them with its code: <html lang>, dir, the header and
+# footer through the table), form one hreflang cluster with languages/ (en-IN and x-default), list the language's
+# calculators, and are level 2 of the breadcrumb of every page in the language (tools/i18n/site.py _crumb).
+
+# "Calculators in <language>", in the language: each package's CHROME["more"] ("more calculators in <language>")
+# without its word for "more". A language not listed here uses CHROME["more"].
+CALCS_IN = {
+    "hi": "हिन्दी में कैलकुलेटर", "bn": "বাংলায় ক্যালকুলেটর", "mr": "मराठीत कॅल्क्युलेटर",
+    "te": "తెలుగులో కాలిక్యులేటర్లు", "ta": "தமிழில் கால்குலேட்டர்கள்", "gu": "ગુજરાતીમાં કેલ્ક્યુલેટર",
+    "kn": "ಕನ್ನಡದಲ್ಲಿ ಕ್ಯಾಲ್ಕುಲೇಟರ್‌ಗಳು", "ml": "മലയാളത്തിൽ കാൽക്കുലേറ്ററുകൾ", "or": "ଓଡ଼ିଆରେ କାଲକୁଲେଟର",
+    "pa": "ਪੰਜਾਬੀ ਵਿੱਚ ਕੈਲਕੁਲੇਟਰ", "as": "অসমীয়াত কেলকুলেটৰ", "ur": "اردو میں کیلکولیٹر",
+    "mai": "मैथिलीमे कैलकुलेटर", "kok": "कोंकणींत कॅल्क्युलेटर", "ne": "नेपालीमा क्याल्कुलेटर",
+    "doi": "डोगरी च कैलकुलेटर", "brx": "बड़ो रावआव कैलकुलेटरफोर", "sa": "संस्कृते गणकानि",
+    "sd": "سنڌي ۾ ڪيلڪيوليٽر", "ks": "کٲشرِس منٛز کیلکولیٹر", "mni": "ꯃꯤꯇꯩꯂꯣꯟꯗ ꯀ꯭ꯌꯥꯜꯀꯨꯂꯦꯇꯔ",
+    "sat": "ᱥᱟᱱᱛᱟᱲᱤ ᱨᱮ ᱠᱮᱞᱠᱩᱞᱮᱴᱚᱨ",
+}
+# The home's intro: these UI texts, in the language's table (tools/i18n/<code>/ui.py); one it lacks stays English.
+HOME_INTRO = ("Runs in your browser. Nothing you type leaves this device.", "Information, not advice.")
+
+
+def _homes(mods):
+    """The built languages that get a home here: no guide, and no mirrored home (home.py) at /<code>/."""
+    return [c for c in I18N.codes() if c not in mods and not any("" in rels for _, rels in I18N.mirrors(c))]
+
+
+def _all(mods):
+    """Every language with a page here at /<code>/: the guides in ORDER, then the homes in LANGS order."""
+    return [c for c in ORDER if c in mods] + _homes(mods)
+
+
+def _calcs_in(c):
+    return CALCS_IN.get(c) or I18N.pkg(c).CHROME["more"]
+
+
+def _crumb(ui, c):
+    """TaxBachat / <the language's own name>, with the breadcrumb's label in the language."""
+    return I18N.table(c).tr_html(ui.crumb((None, i18n.get(c)["native"])))
+
+
+def _own(c, body):
+    """Links to pages the language also has go to its versions (build.py fix_lang_links() points a link back to
+    English when that version was not published)."""
+    return I18N.links(c, body) if c in I18N.codes() else body
+
+
+def _cards(c):
+    p = I18N.pkg(c)
+    return "".join(f'<a href="{C.BASE}{c}/{s}/"><b>{p.PAGES[s]["name"]}</b><span>{p.PAGES[s]["blurb"]}</span></a>'
+                   for s in p.SLUGS)
+
+
+def _calcs(ui, c):
+    """The guide's section listing the language's calculators, with their names and blurbs in the language."""
+    if c not in I18N.codes():
+        return ""
+    return f'<section id="calculators"><h2>{ui.E(_calcs_in(c))}</h2><div class="tcards">{_cards(c)}</div></section>'
+
+
+def _home(ui, mods, c):
+    """The home of a language without a guide: its calculators, in its words."""
+    p, T, Lr = I18N.pkg(c), I18N.table(c), i18n.get(c)
+    h1 = _calcs_in(c)
+    intro = " ".join(T.E[s] if s in T.E else f'<span lang="en-IN">{ui.E(s)}</span>' for s in HOME_INTRO)
+    sw = _switch(ui, mods, c)
+    sw_end = sw.replace('aria-label="Language"', 'aria-label="Language, end of page"', 1)
+    body = (f'<article class="bp lang-g lang-home" lang="{_tag(c)}">{_crumb(ui, c)}'
+            f'<h1 class="lang-h1">{ui.E(h1)}</h1><p>{intro}</p>'
+            f'<div class="lang-note"><p>{p.CHROME["tail"]}</p></div>{sw}'
+            f'<section id="calculators"><h2>{T.tr("All calculators")}</h2><div class="tcards">{_cards(c)}</div></section>'
+            f'{sw_end}</article>')
+    sep = "، " if Lr["dir"] == "rtl" else ", "
+    runs = re.sub(r"<[^>]*>", "", T.E.get(HOME_INTRO[0], ""))
+    first = re.match(r".*?[.!?।۔꯫᱾](?=\s|$)", runs)  # its first sentence ("Runs in your browser.")
+    runs = first.group(0) if first else runs
+    for k in (4, 3, 2, 1):  # as many calculator names as fit in a description (build.py trims at 160 characters)
+        names = sep.join(re.sub(r"<[^>]*>", "", p.PAGES[s]["name"]) for s in p.SLUGS[:k])
+        desc = f"{h1}: {names} — {runs}".strip(" —")
+        if len(desc) <= 160:
+            break
+    return dict(rel=guide_rel(c), title=f"{h1} | {C.SITE_NAME}", desc=desc,
+                body=_own(c, body), css=CSS, lang=_tag(c), head=_hreflang(mods))
+# ---- END seo-multilingual L2 L3 L4
 
 
 def _hi_calcs(ui):
@@ -161,35 +250,46 @@ def _hi_calcs(ui):
 
 
 def _index(ui, mods):
+    # seo-multilingual L3: every language with a page at /<code>/, the eight guides first
+    every = _all(mods)
     items = ""
-    for c in ORDER:
-        if c not in mods:
-            continue
-        L = mods[c]
-        items += (f'<li><a lang="{c}" hreflang="{_tag(c)}" href="{ui.BASE}{guide_rel(c)}"><b>{L["native"]}</b>'
-                  f'<span lang="en-IN">{L["eng"]}: {ui.E(L["card_en"])}</span>'
-                  f'<span>{ui.E(L["lede"])}</span></a></li>')
+    for c in every:
+        Lr, d = i18n.get(c), ' dir="rtl"' if i18n.get(c)["dir"] == "rtl" else ""
+        n = len(I18N.pkg(c).SLUGS) if c in I18N.codes() else 0
+        calcs = f"{n} calculators" if n else ""
+        if c in mods:
+            L = mods[c]
+            what, line = f'{L["card_en"]}{" and " + calcs if calcs else ""}', f'<span lang="{_tag(c)}"{d}>{ui.E(L["lede"])}</span>'
+        else:
+            what, line = calcs, f'<span lang="{_tag(c)}"{d}>{ui.E(_calcs_in(c))}</span>'
+        items += (f'<li><a hreflang="{_tag(c)}" href="{ui.BASE}{guide_rel(c)}"><b lang="{_tag(c)}"{d}>{Lr["native"]}</b>'
+                  f'<span>{Lr["name"]}: {ui.E(what)}</span>{line}</a></li>')
+    guides = [c for c in ORDER if c in mods]
     body = (
         f'<article class="bp lang-g">{ui.crumb((None, "In your language"))}'
-        f'<h1 class="lang-h1">Tax guides in your language</h1>'
-        f'<p>A simple guide for salaried people, tax year 2026-27, in eight Indian languages. Each one covers the old and '
-        f'new regimes, ten useful tax breaks, the key dates, how to file your return, and how to avoid scams.</p>'
+        f'<h1 class="lang-h1">Income tax calculators and guides in {len(every)} Indian languages</h1>'
+        f'<p>The site\u2019s most used calculators in {len(every)} languages of the Eighth Schedule, with the labels, hints and '
+        f'results in the language, for tax year {C.TAX_YEAR}. {len(guides)} of them also have a simple guide for salaried '
+        f'people: the old and new regimes, ten useful tax breaks, the key dates, how to file your return, and how to '
+        f'avoid scams.</p>'
         f'<div class="lang-note"><p>{NOTE_EN}</p>'
-        f'<p>Each guide is written for everyday readers, with the English tax term in brackets. It is information, not advice.</p></div>'
+        f'<p>Each page is written for everyday readers, with the English tax term in brackets where it helps. It is information, not advice.</p></div>'
         f'<ul class="lang-idx">{items}</ul>'
         f'{_hi_calcs(ui)}'
         f'<p>The full site is in English: {ui.tool("income-tax-slab-calculator", "income tax slab calculator")}, '
         f'{ui.tool("old-vs-new", "old vs new regime calculator")} and a page for every tax break.</p>'
         f'</article>'
     )
-    return dict(rel="languages/", title="Income tax guides in 8 Indian languages | TaxBachat",
-                desc="Simple income tax guides for salaried people in eight Indian languages, for tax year 2026-27.",
+    return dict(rel="languages/", title=f"Income tax calculators and guides in {len(every)} Indian languages | {C.SITE_NAME}",
+                desc=(f"Income tax calculators in {len(every)} Indian languages and simple tax guides in {len(guides)}, for tax "
+                      f"year {C.TAX_YEAR}: Hindi, Bengali, Tamil, Telugu, Urdu and more."),
                 body=body, css=CSS, lang="en-IN", head=_hreflang(mods), modified=CHECKED)
 
 
 def pages(ui):
     mods = _mods()
-    return [_guide(ui, mods, c) for c in ORDER if c in mods] + [_index(ui, mods)]
+    return ([_guide(ui, mods, c) for c in ORDER if c in mods] + [_home(ui, mods, c) for c in _homes(mods)]
+            + [_index(ui, mods)])
 
 
 def tools(ui):

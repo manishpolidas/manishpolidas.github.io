@@ -13,7 +13,6 @@ x-default English, codes from LANGS), data-langs (the picker's list), the sitema
 the coverage gate and its build-log lines, the English fallback spans, links to unpublished pages pointed back to
 English, and llms.txt's Languages section. Also engine.audit on small HTML, and that without TB_I18N_TEST the
 languages are not there."""
-import html
 import importlib
 import json
 import os
@@ -139,7 +138,7 @@ try:
     for rel, s in pages.items():
         head = s.split("</head>", 1)[0]
         a = re.findall(r'<link rel="alternate" hreflang="(.*?)" href="(.*?)">', head)
-        m = re.search(r'<html [^>]*\bdata-langs="([^"]*)"', s)
+        m = re.search(r'<script type="application/json" id="tb-langs">(.*?)</script>', head)   # seo-multilingual L8: was data-langs on <html>
         if rel.startswith(tuple(c + "/" for c in REAL) + ("xx/", "xr/", "languages/")) and not a and rel.count("/") == 1:
             continue  # the language guides and their index have their own cluster (tools/languages.py)
         if not a:
@@ -150,7 +149,7 @@ try:
             if "lang-g" not in s:  # language guides: hreflang only
                 errs.append(f"{rel}: hreflang links but no data-langs")
             continue
-        langs = json.loads(html.unescape(m.group(1)))
+        langs = json.loads(m.group(1))
         codes = [x["code"] for x in langs]
         check(codes == [x["code"] for x in i18n.LANGS if x["code"] in codes] and codes[0] == "en", f"{rel}: data-langs order {codes}")
         for x in langs:

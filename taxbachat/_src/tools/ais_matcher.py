@@ -130,6 +130,7 @@ def tools(ui):
                  "a_sal": "1850000", "a_int": "79500", "a_div": "8000", "a_rent": "96000", "a_sale": "540000", "a_tds": "227930",
                  "a_tcs": "2000", "x_cash": "1250000", "x_card": "1150000", "x_forex": "800000", "x_inv": "300000", "a_refund": "12000"},
         related=["check-ais-and-form-26as", "reply-to-a-mismatch-notice", "claim-a-tds-refund", "rectification-request"],
+        next=[("missing-tds-chaser", "TDS cut but missing from the AIS? Chase it", "en")],  # round-67 missing-tds-chaser
         layout="stack",
         out_title="Your mismatches",
         empty="Choose your AIS or Form 26AS file, or try the sample, to see the match.",

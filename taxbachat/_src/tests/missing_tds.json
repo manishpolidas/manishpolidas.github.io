@@ -1,0 +1,39 @@
+{
+ "page": "missing-tds-chaser/",
+ "fn": "missing-tds-chaser",
+ "tol": 0,
+ "cases": [
+  {
+   "name": "Client cut 18,000, nothing shown, PAN right, old quarter -> not paid; follow-ups 15 and 30 days on",
+   "in": {"who": "client", "amt": 18000, "shown": 0, "q": "q2", "yr": "2026-27", "pan": "yes", "age": "gt2",
+          "e_slip": "1", "e_bank": "1", "start": "2026-12-26"},
+   "expect": {"n.gap": 18000, "n.cause": "notpaid", "n.evidence": 2, "n.d2": "2027-01-10", "n.d3": "2027-01-25",
+              "verdict": "~18,000"}
+  },
+  {
+   "name": "Wrong PAN -> PAN cause first",
+   "in": {"who": "emp", "amt": 50000, "shown": 0, "pan": "no", "age": "gt2", "start": "2027-02-20"},
+   "expect": {"n.cause": "pan", "n.gap": 50000, "n.evidence": 0, "n.d2": "2027-03-07", "n.d3": "2027-03-22"}
+  },
+  {
+   "name": "Part shown, recent quarter -> early cause first, gap is the difference",
+   "in": {"who": "bank", "amt": 12000, "shown": 7000, "pan": "yes", "age": "lt2", "start": "2026-12-26"},
+   "expect": {"n.cause": "early", "n.gap": 5000}
+  },
+  {
+   "name": "Part shown, older quarter -> part cause",
+   "in": {"who": "tenant", "amt": 12000, "shown": 7000, "pan": "yes", "age": "gt2", "start": "2026-12-26"},
+   "expect": {"n.cause": "part", "n.gap": 5000}
+  },
+  {
+   "name": "All shown -> nothing missing",
+   "in": {"who": "emp", "amt": 30000, "shown": 30000},
+   "expect": {"n.gap": 0, "n.cause": "none", "verdict": "Nothing missing"}
+  },
+  {
+   "name": "No amount -> empty",
+   "in": {"amt": 0},
+   "expect": {"empty": true}
+  }
+ ]
+}

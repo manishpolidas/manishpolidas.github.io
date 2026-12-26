@@ -408,6 +408,7 @@ def tools(ui):
         assume="This is a guide to the usual cases, not a ruling on yours. A year under assessment, search or survey has "
                "its own rules.",
         related=["revised-return-2025-26", "updated-return", "belated-return-2025-26", "reply-to-a-mismatch-notice"],
+        next=[("after-filing-second-look", "Someone filed it for you? Check what was filed", "en")],  # round-67 after-filing-second-look
         sections=[
             ("Deadlines by tax year", rev_tbl
              + "<p>A revised return after nine months from the end of the tax year (31 December) carries a fee of ₹1,000 "

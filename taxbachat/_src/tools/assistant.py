@@ -2213,6 +2213,22 @@ Q("nri-share-gain-foreign-currency", "nri", "I am an NRI and bought Indian share
   kw="nri non-resident shares debentures indian company foreign currency dollars capital gain conversion tt buying selling rate rule 52 115a 72(6) 48 first proviso rupee",
   s=["itd"], ck="2026-12-26")
 # ---- END round-64 nri-share-gain-currency-calculator
+# ---- BEGIN round-65 high-value-transaction-report-checker (section 508(1), old 285BA; rule 237, old rule 114E; Form No. 165)
+Q("sft-high-value-reporting", "filing", "Will my bank report my cash deposits or credit card bills to the income tax department?",
+  "Yes, above set levels. Under section 508(1) of the Income-tax Act, 2025 (old 285BA) and rule 237 of the Income-tax "
+  "Rules, 2026 (old rule 114E), banks, card issuers, companies, forex dealers, insurers and property registrars file a "
+  "statement of financial transaction (Form No. 165) by 31 May after the financial year. Examples: cash deposits of ten "
+  "lakh rupees or more in a year in savings accounts at one bank; credit card bills paid in cash of one lakh rupees or "
+  "more, or ten lakh rupees or more by other modes; new fixed deposits of ten lakh rupees or more; a property deal of "
+  "forty-five lakh rupees or more by price or stamp duty value. Each reporter adds up only the accounts it holds, and "
+  "gives the whole of a joint account to every holder. Being reported is not a tax; keep proof of where the money came from.",
+  tl=["high-value-transaction-report-checker", "ais-matcher", "tax-notice-risk-checker"],
+  alt=["sft reporting limits", "high value transactions reported to income tax", "cash deposit 10 lakh savings account",
+       "credit card bill 1 lakh cash reported", "rule 114e", "section 285ba", "form 61a", "form 165",
+       "statement of financial transaction", "will bank report cash deposit"],
+  kw="sft statement of financial transaction high value transaction reported bank cash deposit credit card fixed deposit property registrar insurance premium forex rule 237 114e 285ba 508 form 165 ais",
+  s=["itd"], ck="2026-12-26")
+# ---- END round-65 high-value-transaction-report-checker
 
 
 def _curly(x):

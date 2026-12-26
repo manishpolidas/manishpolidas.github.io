@@ -166,7 +166,8 @@ def tools(ui):
               ("business-expense-calculator", "Business expenses and cash payments"),
               ("unexplained-cash-tax-calculator", "Asked to explain a deposit or cash?", "en"),
               ("property-buyer-checklist", "Buying a home? The buyer’s tax checklist"),  # round-64 property-buyer-checklist
-              ("compliance-penalty-finder", "Fees and penalties for other missed rules")],  # round-64 compliance-penalty-finder
+              ("compliance-penalty-finder", "Fees and penalties for other missed rules"),  # round-64 compliance-penalty-finder
+              ("high-value-transaction-report-checker", "Will your bank report big cash deposits?", "en")],  # round-65 high-value-transaction-report-checker
         sources=[ACT, RULES], verified=VERIFIED,
     )
     return [t]

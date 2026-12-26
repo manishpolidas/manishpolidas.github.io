@@ -140,7 +140,8 @@ def tools(ui):
         out_title="Fee or penalty",
         next=[("late-filing-fee-calculator", "Late filing fee and interest calculator"),
               ("tds-late-interest-fee-calculator", "TDS late interest and fee calculator"),
-              ("penalty-and-waiver-calculator", "Penalty and waiver calculator")],
+              ("penalty-and-waiver-calculator", "Penalty and waiver calculator"),
+              ("high-value-transaction-report-checker", "Which transactions a bank or registrar reports", "en")],  # round-65 high-value-transaction-report-checker
         assume="Takes up to 30 days late as “up to one month” for the tax audit and section 172 report fees. Shows the "
                "law’s amounts; an officer can impose less than the most for some penalties, or none for reasonable cause.",
         css=CSS,

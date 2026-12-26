@@ -215,5 +215,12 @@
   "date": "31 March 2027",
   "context": "From 2025-26 a revised return can be filed until 31 March after the ye",
   "reason": "revised-return deadline for 2025-26 under section 263(5) as amended (12 months from the end of the tax year), named in the updated-return hedge; not the belated-return date"
+ },
+ {
+  "check": "date",
+  "deadline": "year end",
+  "date": "31 May",
+  "context": "31 May after the",
+  "reason": "round-65 high-value-transaction-report-checker: rule 237(5), reporters file Form No. 165 by 31 May after the financial year; not the taxpayer's year-end date"
  }
 ]

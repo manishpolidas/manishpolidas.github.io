@@ -789,5 +789,19 @@
   "figure": "₹1,00,000",
   "count": 1,
   "reason": "worked example: the part of the nil slab left unused by other income (computed from tax.js at build time), not the slab itself"
+ },
+ {
+  "page": "corporate-action-cost-calculator/",
+  "topic": "long-term gains",
+  "figure": "₹50,000",
+  "count": 1,
+  "reason": "worked example: the cost of 100 shares after a demerger split, not the long-term gains exemption"
+ },
+ {
+  "page": "corporate-action-cost-calculator/",
+  "topic": "long-term gains",
+  "figure": "₹500",
+  "count": 1,
+  "reason": "worked example: the cost per share of that lot, not a tax limit"
  }
 ]

@@ -167,7 +167,8 @@ def tools(ui):
               ("unexplained-cash-tax-calculator", "Asked to explain a deposit or cash?", "en"),
               ("property-buyer-checklist", "Buying a home? The buyer’s tax checklist"),  # round-64 property-buyer-checklist
               ("compliance-penalty-finder", "Fees and penalties for other missed rules"),  # round-64 compliance-penalty-finder
-              ("high-value-transaction-report-checker", "Will your bank report big cash deposits?", "en")],  # round-65 high-value-transaction-report-checker
+              ("high-value-transaction-report-checker", "Will your bank report big cash deposits?", "en"),  # round-65 high-value-transaction-report-checker
+              ("pan-quoting-checker", "Does the deal need your PAN or Form 97?", "en")],  # round-65 pan-quoting-checker
         sources=[ACT, RULES], verified=VERIFIED,
     )
     return [t]

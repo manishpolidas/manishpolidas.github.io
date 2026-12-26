@@ -2229,6 +2229,24 @@ Q("sft-high-value-reporting", "filing", "Will my bank report my cash deposits or
   kw="sft statement of financial transaction high value transaction reported bank cash deposit credit card fixed deposit property registrar insurance premium forex rule 237 114e 285ba 508 form 165 ais",
   s=["itd"], ck="2026-12-26")
 # ---- END round-65 high-value-transaction-report-checker
+# ---- BEGIN round-65 pan-quoting-checker (rules 159 to 161 of the Income-tax Rules, 2026; section 262 of the 2025 Act)
+Q("pan-quoting-transactions", "filing", "Which transactions need my PAN, and what if I don't have one?",
+  "Rule 159 of the Income-tax Rules, 2026 lists sixteen. Among them: a property deal where the price or stamp duty value is "
+  "more than ₹20 lakh, a motor vehicle over ₹5 lakh, mutual fund units or bonds over ₹50,000, a time deposit over ₹50,000 "
+  "(or over ₹5 lakh in a year), cash deposits or withdrawals of ₹10 lakh or more in a year, a hotel or event bill over ₹1 lakh "
+  "in cash, and any other goods or services over ₹2 lakh. A credit card, a demat account and a bank account (other than a "
+  "basic savings account) need it at any amount. With no PAN, a person that is not a company or firm gives Form No. 97 for "
+  "items 11 to 16 (property, bank account, time deposit, insurance, hotel bill, other goods and services) but must apply for "
+  "a PAN for items 1 to 10, and for property above ₹45 lakh. A minor with no taxable income quotes a parent’s PAN. Cash of "
+  "₹20 lakh or more in a year, and opening a current account, also fall under rule 161: you quote a PAN or Aadhaar number "
+  "and it is authenticated (section 262(9)).",
+  tl=["pan-quoting-checker", "pan-aadhaar-link-guide", "cash-rules-checker"],
+  alt=["is pan mandatory", "pan required for cash deposit", "pan for property purchase", "form 60 no pan", "form 97",
+       "rule 114b", "pan for jewellery purchase", "pan for fixed deposit", "pan limit for cash deposit", "bina pan ke",
+       "transactions requiring pan", "quote pan"],
+  kw="pan quote quoting mandatory required form 97 form 60 no pan rule 159 161 114b transaction property cash deposit fd jewellery",
+  s=["efile"], ck="2026-12-26")
+# ---- END round-65 pan-quoting-checker
 
 
 def _curly(x):

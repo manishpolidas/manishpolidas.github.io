@@ -1,0 +1,438 @@
+{
+ "page": "pan-quoting-checker/",
+ "fn": "pan-quoting-checker",
+ "tol": 0,
+ "cases": [
+  {
+   "name": "Item 16: jewellery ₹2,00,000 exactly: 'exceeding ₹200000' not met, PAN not needed",
+   "in": {
+    "who": "ind",
+    "pan": "y",
+    "txn": "goods",
+    "amt": 200000
+   },
+   "expect": {
+    "n.hit": 0,
+    "n.need": 0,
+    "verdict": "~not needed"
+   }
+  },
+  {
+   "name": "Item 16: jewellery ₹2,00,001 > ₹2,00,000, has PAN: quote PAN",
+   "in": {
+    "who": "ind",
+    "pan": "y",
+    "txn": "goods",
+    "amt": 200001
+   },
+   "expect": {
+    "n.hit": 1,
+    "n.need": 1,
+    "verdict": "~Quote your"
+   }
+  },
+  {
+   "name": "Item 16, no PAN, individual: 2,50,000 > 2,00,000, items 11-16 -> Form No. 97 (159(2)(b))",
+   "in": {
+    "txn": "goods",
+    "amt": 250000,
+    "who": "ind",
+    "pan": "n"
+   },
+   "expect": {
+    "n.f97": 1,
+    "n.apply": 0,
+    "verdict": "~Form No. 97"
+   }
+  },
+  {
+   "name": "Item 16, no PAN, company: Form 97 not open to a company or firm -> get a PAN",
+   "in": {
+    "txn": "goods",
+    "amt": 250000,
+    "who": "cof",
+    "pan": "n"
+   },
+   "expect": {
+    "n.apply": 1,
+    "n.f97": 0,
+    "verdict": "~Get a"
+   }
+  },
+  {
+   "name": "Item 4 mutual fund ₹50,000 exactly: not 'exceeding ₹50000', not needed",
+   "in": {
+    "who": "ind",
+    "pan": "y",
+    "txn": "mf",
+    "amt": 50000
+   },
+   "expect": {
+    "n.hit": 0,
+    "n.need": 0
+   }
+  },
+  {
+   "name": "Item 4 mutual fund ₹50,001, no PAN: items 1-10 -> apply for PAN (159(3)(a)), no Form 97",
+   "in": {
+    "txn": "mf",
+    "amt": 50001,
+    "who": "ind",
+    "pan": "n"
+   },
+   "expect": {
+    "n.apply": 1,
+    "n.f97": 0,
+    "verdict": "~Apply for"
+   }
+  },
+  {
+   "name": "Item 4 mutual fund for a minor with no income: parent's PAN (159(2)(a))",
+   "in": {
+    "txn": "mf",
+    "amt": 100000,
+    "who": "ind",
+    "pan": "n",
+    "minor": true
+   },
+   "expect": {
+    "n.parent": 1,
+    "verdict": "~parent"
+   }
+  },
+  {
+   "name": "Item 6 cash deposits ₹9,99,999 in the year: below ten lakh, not needed",
+   "in": {
+    "who": "ind",
+    "pan": "y",
+    "txn": "cashdep",
+    "ytd": 999999
+   },
+   "expect": {
+    "n.hit": 0,
+    "n.need": 0,
+    "n.r161": 0
+   }
+  },
+  {
+   "name": "Item 6 cash deposits ₹10,00,000: 'ten lakh rupees or more' -> quote PAN; under ₹20 lakh so not rule 161",
+   "in": {
+    "who": "ind",
+    "pan": "y",
+    "txn": "cashdep",
+    "ytd": 1000000
+   },
+   "expect": {
+    "n.hit": 1,
+    "n.need": 1,
+    "n.r161": 0
+   }
+  },
+  {
+   "name": "Item 7 cash withdrawals ₹20,00,000: rule 159 item 7 and rule 161 (twenty lakh or more)",
+   "in": {
+    "who": "ind",
+    "pan": "y",
+    "txn": "cashwd",
+    "ytd": 2000000
+   },
+   "expect": {
+    "n.hit": 1,
+    "n.r161": 1,
+    "sub": "~authenticated"
+   }
+  },
+  {
+   "name": "Cash deposits ₹20 lakh, no PAN, has Aadhaar: rule 161 -> PAN or Aadhaar, no Form 97",
+   "in": {
+    "txn": "cashdep",
+    "ytd": 2000000,
+    "who": "ind",
+    "pan": "n",
+    "aadh": true
+   },
+   "expect": {
+    "n.apply": 1,
+    "n.f97": 0,
+    "verdict": "~Aadhaar",
+    "html": "~262(7)(a)"
+   }
+  },
+  {
+   "name": "Item 11 property price ₹20,00,000, stamp value ₹20,00,000: not 'exceeding twenty lakh', not needed",
+   "in": {
+    "who": "ind",
+    "pan": "y",
+    "txn": "prop",
+    "price": 2000000,
+    "sdv": 2000000
+   },
+   "expect": {
+    "n.hit": 0
+   }
+  },
+  {
+   "name": "Item 11 price ₹19 lakh but stamp duty value ₹21 lakh > ₹20 lakh: PAN needed",
+   "in": {
+    "who": "ind",
+    "pan": "y",
+    "txn": "prop",
+    "price": 1900000,
+    "sdv": 2100000
+   },
+   "expect": {
+    "n.hit": 1,
+    "n.need": 1
+   }
+  },
+  {
+   "name": "Item 11 price ₹35 lakh, stamp ₹38 lakh, no PAN: under ₹45 lakh -> Form No. 97",
+   "in": {
+    "txn": "prop",
+    "price": 3500000,
+    "sdv": 3800000,
+    "who": "ind",
+    "pan": "n"
+   },
+   "expect": {
+    "n.f97": 1,
+    "n.apply": 0
+   }
+  },
+  {
+   "name": "Item 11 price ₹44,99,999 and stamp ₹45,00,000 (not 'exceeds'), no PAN: Form No. 97",
+   "in": {
+    "txn": "prop",
+    "price": 4499999,
+    "sdv": 4500000,
+    "who": "ind",
+    "pan": "n"
+   },
+   "expect": {
+    "n.f97": 1,
+    "n.apply": 0
+   }
+  },
+  {
+   "name": "Item 11 stamp ₹45,00,001 > ₹45 lakh, no PAN: apply for PAN (159(3)(b))",
+   "in": {
+    "txn": "prop",
+    "price": 4000000,
+    "sdv": 4500001,
+    "who": "ind",
+    "pan": "n"
+   },
+   "expect": {
+    "n.apply": 1,
+    "verdict": "~Apply for"
+   }
+  },
+  {
+   "name": "Item 11 price exactly ₹45 lakh, no PAN: wording unclear, page takes the safer reading (apply)",
+   "in": {
+    "txn": "prop",
+    "price": 4500000,
+    "sdv": 0,
+    "who": "ind",
+    "pan": "n"
+   },
+   "expect": {
+    "n.apply": 1,
+    "notes": "~unclear"
+   }
+  },
+  {
+   "name": "Item 12 basic savings bank deposit account: left out of item 12",
+   "in": {
+    "who": "ind",
+    "pan": "y",
+    "txn": "acct",
+    "acct": "bsbd"
+   },
+   "expect": {
+    "n.hit": 0,
+    "n.need": 0
+   }
+  },
+  {
+   "name": "Item 12 savings account, no PAN, individual: item 12 is in 11-16 -> Form No. 97",
+   "in": {
+    "txn": "acct",
+    "acct": "sav",
+    "who": "ind",
+    "pan": "n"
+   },
+   "expect": {
+    "n.f97": 1,
+    "n.r161": 0
+   }
+  },
+  {
+   "name": "Current account, no PAN: rule 161 item 3 -> PAN or Aadhaar, not Form 97",
+   "in": {
+    "txn": "acct",
+    "acct": "cur",
+    "who": "ind",
+    "pan": "n"
+   },
+   "expect": {
+    "n.r161": 1,
+    "n.f97": 0,
+    "n.apply": 1
+   }
+  },
+  {
+   "name": "Item 13 time deposit ₹50,000 with ₹4,00,000 in the year: neither limit crossed",
+   "in": {
+    "who": "ind",
+    "pan": "y",
+    "txn": "td",
+    "tdone": 50000,
+    "tdyear": 400000
+   },
+   "expect": {
+    "n.hit": 0
+   }
+  },
+  {
+   "name": "Item 13 time deposit ₹40,000 but ₹5,20,000 in the year > ₹5,00,000: PAN needed",
+   "in": {
+    "who": "ind",
+    "pan": "y",
+    "txn": "td",
+    "tdone": 40000,
+    "tdyear": 520000
+   },
+   "expect": {
+    "n.hit": 1
+   }
+  },
+  {
+   "name": "Item 13 time deposit ₹60,000 > ₹50,000: PAN needed",
+   "in": {
+    "who": "ind",
+    "pan": "y",
+    "txn": "td",
+    "tdone": 60000,
+    "tdyear": 60000
+   },
+   "expect": {
+    "n.hit": 1
+   }
+  },
+  {
+   "name": "Item 15 hotel bill ₹1,20,000 by card: item 15 covers cash only, not needed under it",
+   "in": {
+    "who": "ind",
+    "pan": "y",
+    "txn": "hotel",
+    "amt": 120000,
+    "mode": "other"
+   },
+   "expect": {
+    "n.hit": 0,
+    "sub": "~not clear"
+   }
+  },
+  {
+   "name": "Item 15 hotel bill ₹1,00,001 in cash: PAN needed",
+   "in": {
+    "who": "ind",
+    "pan": "y",
+    "txn": "hotel",
+    "amt": 100001,
+    "mode": "cash"
+   },
+   "expect": {
+    "n.hit": 1,
+    "n.need": 1
+   }
+  },
+  {
+   "name": "Item 15 hotel bill in cash, non-resident: 159(6)(b) exempts items 1, 3, 15, 16",
+   "in": {
+    "txn": "hotel",
+    "amt": 300000,
+    "mode": "cash",
+    "who": "nr",
+    "pan": "n"
+   },
+   "expect": {
+    "n.need": 0,
+    "sub": "~159(6)(b)"
+   }
+  },
+  {
+   "name": "Item 1 credit card, Government: 159(6)(a)",
+   "in": {
+    "txn": "cc",
+    "who": "gov",
+    "pan": "n"
+   },
+   "expect": {
+    "n.need": 0,
+    "verdict": "~not apply"
+   }
+  },
+  {
+   "name": "Item 1 credit card, resident, has PAN: every such transaction",
+   "in": {
+    "who": "ind",
+    "pan": "y",
+    "txn": "cc"
+   },
+   "expect": {
+    "n.need": 1,
+    "n.item": 1
+   }
+  },
+  {
+   "name": "Item 8 car ₹5,00,000 exactly: not 'exceeding ₹500000'",
+   "in": {
+    "who": "ind",
+    "pan": "y",
+    "txn": "car",
+    "amt": 500000
+   },
+   "expect": {
+    "n.hit": 0
+   }
+  },
+  {
+   "name": "Item 8 car ₹6,00,000, no PAN, non-resident (item 8 not in 159(6)(b)): apply for PAN",
+   "in": {
+    "txn": "car",
+    "amt": 600000,
+    "who": "nr",
+    "pan": "n"
+   },
+   "expect": {
+    "n.apply": 1,
+    "notes": "~IFSC"
+   }
+  },
+  {
+   "name": "Item 14 insurance premium ₹50,001 a year: PAN needed",
+   "in": {
+    "who": "ind",
+    "pan": "y",
+    "txn": "ins",
+    "amt": 50001
+   },
+   "expect": {
+    "n.hit": 1
+   }
+  },
+  {
+   "name": "No amount yet: empty",
+   "in": {
+    "who": "ind",
+    "pan": "y",
+    "txn": "goods"
+   },
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

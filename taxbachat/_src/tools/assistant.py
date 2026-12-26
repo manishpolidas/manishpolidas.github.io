@@ -2091,6 +2091,22 @@ Q("bonus-rights-demerger-cost", "invest", "What is the cost and holding period o
   kw="bonus rights demerger cost acquisition holding period allotment entitlement renounce net book value net worth 90(6) 73 2(101)",
   s=["itd"], ck="2026-12-26")
 # ---- END round-64 corporate-action-cost-calculator
+# ---- BEGIN round-64 tax-free-gain-room (sections 196(2), 197(2), 198(2)-(3) and 156(2) of the 2025 Act: unused basic exemption plus the free limit)
+Q("tax-free-gain-room", "invest", "I am retired with little income. How much capital gain can I book tax-free before 31 March?",
+  "More than ₹1.25 lakh, if you are resident and your other income is below the basic exemption limit. The first ₹1.25 lakh a year of "
+  "long-term gains on listed shares and equity funds is not taxed (section 198, old 112A), and the part of the basic exemption your "
+  "other income leaves unused is taken off gains taxed at special rates too (sections 196(2), 197(2) and 198(3), old 111A and 112). "
+  "In the new regime, with ₹2.5 lakh of pension and interest, that is ₹1.5 lakh unused plus ₹1.25 lakh: ₹2.75 lakh of long-term gains "
+  "with no tax. Near ₹12 lakh of income the rebate (section 156, old 87A) sets the limit instead, as the gains count in total income. "
+  "Non-residents get only the ₹1.25 lakh.",
+  br=["harvest-long-term-gains", "ltcg-exemption-on-shares", "higher-basic-exemption-for-seniors"],
+  tl=["tax-free-gain-room", "tax-loss-harvesting-calculator"],
+  alt=["tax free capital gains retired", "unused basic exemption capital gains", "book gains tax free senior citizen",
+       "ltcg harvesting low income", "how much ltcg can i book without tax", "basic exemption against ltcg",
+       "housewife capital gains tax free", "gain harvesting more than 1.25 lakh"],
+  kw="tax-free gain room harvest basic exemption unused shortfall retiree senior housewife 1.25 lakh 196 197 198 112a 111a 87a 156",
+  s=["itd"], ck="2026-12-26")
+# ---- END round-64 tax-free-gain-room
 
 
 def _curly(x):

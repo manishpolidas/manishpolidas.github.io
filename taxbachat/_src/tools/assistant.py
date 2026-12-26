@@ -2137,6 +2137,22 @@ Q("foreign-income-rate-date", "nri", "Which exchange rate converts foreign incom
   kw="tt buying rate sbi exchange rate conversion foreign income dividend salary interest rupees form 44 form 67 rule 206 rule 115 rule 76",
   s=["itd"], ck="2026-12-26")
 # ---- END round-64 foreign-income-rupee-converter
+# ---- BEGIN round-64 nri-share-gain-currency-calculator (section 72(6), old 48 first proviso; Rule 52, old Rule 115A)
+Q("nri-share-gain-foreign-currency", "nri", "I am an NRI and bought Indian shares with dollars. Is my gain worked out in rupees or dollars?",
+  "For a non-resident, the gain on shares in or debentures of an Indian company is worked out in the foreign currency first "
+  "used to buy them, then converted back into rupees: section 72(6) of the Income-tax Act, 2025 (old 48, first proviso). "
+  "Rule 52 of the Income-tax Rules, 2026 (old Rule 115A) converts the cost at the average of SBI's TT buying and selling "
+  "rates on the day you bought, the sale price and selling costs at that average on the day you sold, and the gain back at "
+  "the TT buying rate on the day you sold. It does not apply to long-term gains on listed equity shares with STT paid "
+  "(section 198, old 112A), long-term gains on unlisted shares (section 197(4), old 112(1)(c)(iii)), or unlisted "
+  "debentures and market linked debentures (section 76, old 50AA), which are worked out in rupees.",
+  tl=["nri-share-gain-currency-calculator", "nri-share-fund-tax-calculator", "foreign-income-rupee-converter"],
+  alt=["nri capital gains foreign currency", "48 first proviso", "section 72(6)", "rule 115a exchange rate",
+       "nri shares rupee depreciation gain", "nri gain in dollars", "nri unlisted shares capital gain",
+       "tt buying selling average capital gains", "nri debentures capital gain conversion"],
+  kw="nri non-resident shares debentures indian company foreign currency dollars capital gain conversion tt buying selling rate rule 52 115a 72(6) 48 first proviso rupee",
+  s=["itd"], ck="2026-12-26")
+# ---- END round-64 nri-share-gain-currency-calculator
 
 
 def _curly(x):

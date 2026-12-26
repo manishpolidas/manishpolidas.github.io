@@ -108,7 +108,8 @@ def tools(ui):
                "the Income-tax Rules, 2026, for a resident individual. Information, not advice.",
         related=["dtaa-relief-and-foreign-tax-credit", "foreign-tax-credit-on-rsus", "rnor-status-on-return"],
         next=[("foreign-tax-credit-calculator", "Work out the foreign tax credit"),
-              ("schedule-fa-helper", "Report the asset in Schedule FA")],
+              ("schedule-fa-helper", "Report the asset in Schedule FA"),
+              ("nri-share-gain-currency-calculator", "A non-resident’s gain on Indian shares (Rule 52 rates)")],  # round-64 nri-share-gain-currency-calculator
         sections=[
             ("Which day’s rate", "<p>Rule 206 of the Income-tax Rules, 2026 says foreign income is converted at "
              "“the telegraphic transfer buying rate of such currency as on the specified date”, and its Table gives "

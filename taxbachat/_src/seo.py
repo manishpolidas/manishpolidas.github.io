@@ -293,6 +293,7 @@ def _abs(href):
 ORG_ID = C.SITE + "/#org"          # the one Organization node; every author/publisher points at it
 SITE_ID = C.SITE + "/#website"
 ABOUT_URL = C.SITE + "/about/"     # who runs the site, how it is checked, how corrections are made
+CORRECTIONS_URL = ABOUT_URL + "#corrections"   # seo-eeat OP-8: the corrections section of the about page
 REPO_URL = "https://github.com/manishpolidas/manishpolidas.github.io"   # the site's public source: its only sameAs
 LOGO_URL = C.SITE + "/assets/icon-512.png"
 OG_IMAGE = C.SITE + "/assets/og-default.png"   # static/og-default.png, drawn by icons.py og (1200 x 630)
@@ -301,7 +302,7 @@ OG_ALT = f"{C.SITE_NAME}: Every income-tax break, free and private"
 ORG = {"@type": "Organization", "@id": ORG_ID, "name": C.SITE_NAME, "url": C.SITE + "/", "logo": LOGO_URL,
        "description": "Free information on income-tax breaks in India, with calculators that run in your browser. "
                       "Information, not advice; not affiliated with the Income Tax Department.",
-       "publishingPrinciples": ABOUT_URL, "correctionsPolicy": ABOUT_URL, "sameAs": [REPO_URL]}
+       "publishingPrinciples": ABOUT_URL, "correctionsPolicy": CORRECTIONS_URL, "sameAs": [REPO_URL]}
 ORG_REF = {"@id": ORG_ID}
 # FAQ answers that say nothing on their own (a break with no figure: build.py build_break(), and its Hindi version).
 # They stay on the page but are left out of the FAQPage markup (tests/seo_check.py compares with the same rule).

@@ -1432,6 +1432,10 @@ def build_home():
     )
     ld = {"@context": "https://schema.org", "@type": "WebSite", "name": C.SITE_NAME, "url": C.SITE + "/",
           "description": f"Every income-tax break in India for tax year {C.TAX_YEAR}.", "inLanguage": "en-IN"}
+    # ---- BEGIN seo-eeat OP-8: the home page links the about page (how figures are checked), English home only
+    en_only("", '</p></div></div><div class="w"><section class="vs" id="regime">',
+            f' <a href="{C.BASE}about/">How we check these figures</a>.')
+    # ---- END
     page("", f"Save income tax: all {n_open} tax breaks, {C.FY_LABEL} | {C.SITE_NAME}",  # seo-titles OP-11
          f"All {n_open} ways to pay less income tax in India for {C.TAX_YEAR}: what each saves, its deadline, old or new "
          f"regime, and its section in the 1961 and 2025 Acts. {changed} changed this year.",
@@ -2600,29 +2604,80 @@ def build_new():
 
 
 def build_about():
+    # ---- BEGIN seo-eeat OP-8: the about page says what the site is, how each figure is checked, how mistakes are
+    # corrected (#corrections, the Organization's correctionsPolicy in seo.py), how it is paid for and what it is not.
+    # TODO(owner): add the maintainer's name and a way to contact them (other than GitHub issues) here, once the owner
+    # decides to publish them. Do not invent a name or an email address.
     srcs = "".join(f'<li><a href="{E(u)}" rel="noopener">{E(n)}</a></li>' for n, u in C.SOURCES.values())
+    B = C.BASE
+    wn = (f' Fixes that change what a page says are listed on <a href="{B}whats-new/">what’s new</a>, newest first.'
+          if "whats-new/" in EXTRA_RELS else "")
+    law = (f' Changes in the law itself, such as a new rate or a new form, are on <a href="{B}changes/">changes in the law</a>.'
+           if "changes/" in EXTRA_RELS else "")
     body = (
-        f'<main class="w"><article class="bp prose">{crumb((None, "How we check"))}<h1>How we check</h1>'
-        f'<p class="lede">What is on this list, where the figures come from, and what to do when something is wrong.</p>'
-        f'<section><h2>What is here</h2><p>Every choice an individual, a family (HUF) or a small business in India can make '
-        f'that lowers income tax, delays it or avoids interest and penalties, for tax year {C.TAX_YEAR}. A few GST choices '
-        f'for freelancers and small businesses are included. Company tax, customs and goods-specific GST rates are not.</p></section>'
-        f'<section><h2>Where the figures come from</h2><p>The Income-tax Act, 2025, the Income-tax Rules, 2026 and the '
-        f'Finance Act, with the official pages each break links to. A new-Act section number is shown only where it has been '
-        f'checked against a published table; the rest say “being checked”.</p><ul class="bullets">{srcs}</ul>'
+        f'<main class="w"><article class="bp prose">{crumb((None, "About"))}<h1>About {C.SITE_NAME} and how we check</h1>'
+        f'<p class="lede">What {C.SITE_NAME} is, why it exists, where every figure comes from, how it is checked and what '
+        f'happens when something is wrong.</p>'
+        f'<section><h2>What {C.SITE_NAME} is</h2><p>{C.SITE_NAME} is a free website that lists every choice an individual, '
+        f'a family (HUF) or a small business in India can make that lowers income tax, delays it or avoids interest and '
+        f'penalties, for tax year {C.TAX_YEAR}. Each break has its own page: what it can save, who can use it, which regime '
+        f'it works in, its deadline, its section in the Income-tax Act, 1961 and, where checked, in the Income-tax Act, 2025, '
+        f'and the steps to claim it. Calculators work out the figures on your own numbers.</p>'
+        f'<p>A few GST choices for freelancers and small businesses are included. Company tax, customs and goods-specific '
+        f'GST rates are not.</p></section>'
+        f'<section><h2>Why it exists</h2><p>The rules that save tax are spread across the Act, the Rules, circulars, '
+        f'notifications and the forms on the e-filing portal. Much of what is written about them is selling a product, and '
+        f'much of it is out of date. {C.SITE_NAME} puts every break in one place, in plain words, with the section it comes '
+        f'from and the official page to check it against, so you can see what applies to you before you speak to anyone '
+        f'or buy anything.</p></section>'
+        f'<section><h2>How every figure is checked</h2><ul class="bullets">'
+        f'<li><b>Tied to the law.</b> Every break names its section in the Income-tax Act and links to the official '
+        f'source it was checked against. A section number under the Income-tax Act, 2025 is shown only where it has been '
+        f'checked against a published table; the rest say “being checked”.</li>'
+        f'<li><b>Official sources.</b> Figures are checked against the Income-tax Act, 2025, the Income-tax Rules, 2026, the '
+        f'Finance Act and the official pages below.</li>'
+        f'<li><b>A visible checked date.</b> Each break page says when it was last checked against the law, and each '
+        f'calculator says when its rates, limits and rules were last checked and against what.</li>'
+        f'<li><b>One set of rates.</b> The slabs, rates and limits the calculators use are kept in one place, and '
+        f'automated checks compare the figures written on every page with them before the site is published.</li>'
+        f'<li><b>Open points are listed.</b> Anything not yet confirmed from an official source is hedged on the page '
+        f'and logged on a verification list in the site’s public source. The points that matter to visitors are on '
+        f'<a href="{B}verification-status/">what we are still checking</a> until they are settled.</li></ul>'
+        f'<p>Official sources used across the site:</p><ul class="bullets">{srcs}</ul>'
         f'{seo_more(("verification-status/", "Every point still open is on ", "what we are still checking", "."), ("glossary/", "Words such as rebate, surcharge and cess are explained in the ", "tax glossary", "."))}</section>'
         f'<section><h2>How “up to” is worked out</h2><p>The most a break can save in one year, at the 30% slab plus 4% cess '
         f'(31.2%), before surcharge, unless the break names another rate, such as 12.5% on long-term gains on shares. The '
         f'line under each figure says what it is worked on. Where the saving depends on your own numbers, it says '
         f'“Depends”.</p></section>'
-        f'<section><h2>Something wrong?</h2><p>Every break has a “Report a mistake” link that opens a public GitHub issue. '
-        f'Include a link to the rule.</p></section>'
-        f'<section><h2>Not advice</h2><p>This is general information, not tax advice, and it is not affiliated with the '
-        f'Income Tax Department. Rules change and your situation matters: check with a chartered accountant before you '
-        f'act.</p></section></article></main>'
+        f'<section id="corrections"><h2>Corrections</h2><p>If a figure, a date or a rule on this site is wrong or out of '
+        f'date, we want to know.</p><ul class="bullets">'
+        f'<li><b>How to report it.</b> Every break has a “Report a mistake” link and every calculator a “Tell us” link. '
+        f'Both open a public <a href="{E(REPO_ISSUES)}" rel="noopener">GitHub issue</a>. Say what you found and include a '
+        f'link to the rule or the official page.</li>'
+        f'<li><b>Keep it general.</b> Issues are public. Do not include your PAN, your income or anything else about '
+        f'yourself.</li>'
+        f'<li><b>What happens next.</b> The report is checked against the official source. If the page is wrong, it is '
+        f'corrected, its checked date is updated, and any point that cannot be settled yet is hedged on '
+        f'the page and added to the verification list.</li>'
+        f'<li><b>Where fixes are logged.</b>{wn}{law} The full history of every change is in the site’s public source.</li>'
+        f'</ul></section>'
+        f'<section><h2>How it is paid for, and what it does not do</h2><ul class="bullets">'
+        f'<li>No advertising, no sponsored listings and no affiliate income. No product on this site is ranked because '
+        f'someone paid for it.</li>'
+        f'<li>No analytics and no tracking. The site sets no cookies and loads nothing from other sites.</li>'
+        f'<li>No accounts. Calculators run in your browser, and nothing you type is sent to a server. '
+        f'<a href="{B}privacy/">Privacy</a> says what is kept on your device and how to clear it.</li></ul></section>'
+        f'<section><h2>Information, not advice</h2><p>This is general information, not tax advice. Rules change and your '
+        f'situation matters: check with a chartered accountant before you act. The figures on this site have not been '
+        f'reviewed by a chartered accountant.</p>'
+        f'<p>{C.SITE_NAME} is not the Income Tax Department and is not affiliated with it or with any government body. '
+        f'To file a return or pay tax, use the official <a href="{E(C.SOURCES["efile"][1])}" rel="noopener">'
+        f'{E(C.SOURCES["efile"][0])}</a>.</p></section></article></main>'
     )
-    page("about/", f"About {C.SITE_NAME} and how we check our figures", "Where TaxBachat’s figures come from and how they are checked.", body)
-
+    # ---- END
+    page("about/", f"About {C.SITE_NAME} and how we check our figures",
+         f"What {C.SITE_NAME} is, how every figure is checked against the Income-tax Act and official sources, how to "
+         f"report a mistake, and what the site is not.", body)
 
 # ---------------------------------------------------------------- files for agents
 

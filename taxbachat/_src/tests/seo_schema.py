@@ -4,7 +4,7 @@ Every built page:
 - inLanguage of every JSON-LD node equals <html lang>, or the language of the page's <article lang> (the language
   guides of tools/languages.py keep en-IN on <html>); a FAQPage says its inLanguage too.
 - one Organization node, @id SITE/#org, with name, url, logo (assets/icon-512.png, built), description,
-  publishingPrinciples and correctionsPolicy (the about page) and sameAs only the site's GitHub repository; every
+  publishingPrinciples (the about page) and correctionsPolicy (its #corrections section) and sameAs only the site's GitHub repository; every
   author, publisher (and the WebSite's publisher) is a reference to that @id.
 - a node with dateModified (Article, WebApplication, or a WebPage / CollectionPage on pages with neither); every
   datePublished is data/published.json's date for the page and not after dateModified.
@@ -111,8 +111,8 @@ def check():
                     errs.append(f"{w}: Organization without {k}")
             if o.get("@id") != seo.ORG_ID or o.get("sameAs") != [seo.REPO_URL] or o.get("logo") != seo.LOGO_URL:
                 errs.append(f"{w}: Organization @id, logo or sameAs")
-            if o.get("publishingPrinciples") != seo.ABOUT_URL or o.get("correctionsPolicy") != seo.ABOUT_URL:
-                errs.append(f"{w}: Organization policies are not the about page")
+            if o.get("publishingPrinciples") != seo.ABOUT_URL or o.get("correctionsPolicy") != seo.CORRECTIONS_URL:
+                errs.append(f"{w}: Organization policies are not the about page and its #corrections section")
         for n in typed:
             for k in ("author", "publisher"):
                 if k in n and n[k] != {"@id": seo.ORG_ID}:

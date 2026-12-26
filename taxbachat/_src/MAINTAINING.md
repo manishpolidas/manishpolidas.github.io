@@ -255,7 +255,7 @@ Each `Q` repeats only figures that are in `data/*.py` or names in `s` where else
 
 ## Structured data and share image
 
-- `seo.py` `graph()` writes each page's JSON-LD: one Organization node (`seo.ORG`, about page as its policies, the
+- `seo.py` `graph()` writes each page's JSON-LD: one Organization node (`seo.ORG`, the about page as its publishingPrinciples and its `#corrections` section as its correctionsPolicy, the
   GitHub repository as its only sameAs) that every author and publisher points at, `inLanguage` from the page's
   language, and a WebPage (CollectionPage for hubs, `seo.is_hub()`) on pages with no Article or WebApplication.
 - `data/published.json` holds each page's first-published date (datePublished). The build adds new pages with their
@@ -263,6 +263,10 @@ Each `Q` repeats only figures that are in `data/*.py` or names in `s` where else
   date: a page that shows one "checked on" date uses it when no `modified` is given.
 - The share image is `static/og-default.png`; redraw it with `python3 icons.py og` (needs Pillow) and commit it.
 - `tests/seo_schema.py` checks all of this on the built site.
+- The about page (`build_about()`) is the site's trust page: what it is, how figures are checked, the corrections
+  policy (`id="corrections"`), no ads or tracking, not the Income Tax Department. It names no person and no email
+  address until the owner adds one (see the TODO there). The English home page and every footer link to it.
+  `tests/seo_eeat.py` checks this.
 ## Internal links and the agent maps
 
 - Every indexable English page needs a link from the `<main>` of another page (the menu and footer do not count);

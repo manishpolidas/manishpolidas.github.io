@@ -1402,6 +1402,11 @@ GUIDE_CALC.update({
     "nri-no-return-if-only-investment-income": ("nri-share-fund-tax-calculator", "NRI tax on shares and funds, and the TDS refund"),
 })
 # ---- END round-64 nri-share-fund-tax-calculator
+# ---- BEGIN round-64 nri-special-regime-compare (GUIDE_CALC addition: the 20% route against the normal rules)
+GUIDE_CALC.update({
+    "nri-special-20-percent-regime": ("nri-special-regime-compare", "NRI special regime against the normal rules"),
+})
+# ---- END round-64 nri-special-regime-compare
 
 # Guides a calculator lists but where no calculator works out the guide's main question; kept off the warning.
 GUIDE_CALC_SKIP = {

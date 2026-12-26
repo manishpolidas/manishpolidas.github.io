@@ -1,0 +1,31 @@
+{
+ "page": "nri-special-regime-compare/",
+ "fn": "nri-special-regime-compare",
+ "cases": [
+  {"name": "Nothing typed: no result yet", "in": {}, "expect": {"empty": true}},
+  {"name": "The page example, new regime, non-resident. Special: rent 25,00,000 at slabs = 20,000 + 40,000 + 60,000 + 80,000 + 1,00,000 + 30% x 1,00,000 (30,000) = 3,30,000; interest 6,00,000 + dividends 1,00,000 at 20% = 1,40,000; LTCG 3,00,000 at 12.5% (no yearly exemption named in s.214) = 37,500; 5,07,500 x 1.04 = 5,27,800. Normal: slabs on 31,00,000 = 3,30,000 + 6,00,000 x 30% = 5,10,000; dividends 20% (s.207) 20,000; LTCG (3,00,000 - 1,25,000) x 12.5% = 21,875; 5,51,875 x 1.04 = 5,73,950. Special saves 46,150. Other income, so a return is needed",
+   "in": {"regime": "new", "intr": 600000, "div": 100000, "ltl": 300000, "oth": 2500000, "tds": "yes"},
+   "expect": {"n.special": 527800, "n.normal": 573950, "n.save": 46150, "n.best": 0, "n.noReturn": 0, "n.spared": 0,
+              "verdict": "~Stay with the special NRI rules: they cost ₹46,150 less"}},
+  {"name": "Small interest only, 3,00,000, new regime, TDS on all of it. Special: 20% = 60,000 x 1.04 = 62,400. Normal: inside the 4,00,000 nil slab, 0 (no rebate needed). Opting out saves 62,400; under the special rules no return would be needed (s.216)",
+   "in": {"regime": "new", "intr": 300000, "tds": "yes"},
+   "expect": {"n.special": 62400, "n.normal": 0, "n.save": 62400, "n.best": 1, "n.noReturn": 1,
+              "verdict": "~Opting out to the normal rules saves ₹62,400"}},
+  {"name": "Reinvestment, s.215(1)(ii): other long-term gain 10,00,000, net sale price 40,00,000, 30,00,000 reinvested: spared 10,00,000 x 30/40 = 7,50,000; special 2,50,000 x 12.5% = 31,250 x 1.04 = 32,500. Normal: 10,00,000 x 12.5% = 1,25,000 x 1.04 = 1,30,000. Sold 31 Aug 2026: reinvest by 28 Feb 2027 (six months, the month's last day)",
+   "in": {"regime": "new", "lto": 1000000, "net": 4000000, "rein": 3000000, "sold": "2026-08-31", "tds": "yes"},
+   "expect": {"n.spared": 750000, "n.ltTaxed": 250000, "n.special": 32500, "n.normal": 130000, "n.save": 97500, "n.best": 0, "n.noReturn": 1,
+              "rows": "~28 Feb 2027"}},
+  {"name": "s.215(1)(i): reinvested 40,00,000 = the net sale price: the whole 10,00,000 gain is spared, special tax 0",
+   "in": {"regime": "new", "lto": 1000000, "net": 4000000, "rein": 4000000},
+   "expect": {"n.spared": 1000000, "n.special": 0, "n.normal": 130000}},
+  {"name": "Reinvested more than the net sale price: still the whole gain, no more",
+   "in": {"regime": "new", "lto": 1000000, "net": 4000000, "rein": 5000000},
+   "expect": {"n.spared": 1000000, "n.special": 0}},
+  {"name": "Old regime, interest 2,00,000 + dividends 50,000, deductions 1,50,000, TDS not sure. Special: 2,50,000 x 20% = 50,000, deductions have no other income to come off (s.213(2)(a)), x 1.04 = 52,000. Normal: interest 2,00,000 - 1,50,000 = 50,000 inside the 2,50,000 nil slab; dividends 50,000 x 20% = 10,000 x 1.04 = 10,400. Opting out saves 41,600",
+   "in": {"regime": "old", "intr": 200000, "div": 50000, "ded": 150000, "tds": "no"},
+   "expect": {"n.special": 52000, "n.normal": 10400, "n.save": 41600, "n.best": 1, "n.noReturn": 0}},
+  {"name": "Listed long-term gain 1,25,000 only: normal 0 (yearly exemption), special 15,625 x 1.04 = 16,250",
+   "in": {"regime": "new", "ltl": 125000, "tds": "yes"},
+   "expect": {"n.special": 16250, "n.normal": 0, "n.best": 1, "hint": "~The yearly exemption"}}
+ ]
+}

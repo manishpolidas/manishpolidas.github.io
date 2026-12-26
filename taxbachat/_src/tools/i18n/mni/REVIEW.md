@@ -116,3 +116,6 @@ calculator, browser, device, profile, link, print, download. Kept in Latin: code
 - [ ] `calc/return_routes_2026_27.py` (return-routes-2026-27: 2026-27 due date, belated, revised and updated return windows, the
       section 428 fees and section 423 interest). Terms chosen: belated = ꯊꯦꯡꯅ; revised = ꯍꯣꯡꯗꯣꯛꯄ; updated return = ꯑꯞꯗꯦꯠ ꯔꯤꯇꯔꯟ (ITR-U); condonation = ꯊꯦꯡꯅꯕꯒꯤ ꯊꯧꯖꯥꯜ; late fee = ꯂꯦꯠ ꯐꯤ. Check that the route names and the fee
       sentences read naturally.
+
+<!-- round-64 nri-share-fund-tax-calculator -->
+- [ ] `calc/nri_share_fund_tax_calculator.py` (nri-share-fund-tax-calculator: NRI tax on Indian shares and mutual funds, sections 196, 197, 198 and 156, TDS refund or balance): PAGE, E and P. Terms chosen: non-resident = ꯅꯟ-ꯔꯦꯁꯤꯗꯦꯟꯠ; resident = ꯔꯦꯁꯤꯗꯦꯟꯠ; basic exemption = ꯕꯦꯁꯤꯛ ꯑꯦꯛꯁꯦꯝꯁꯟ; rebate = ꯔꯤꯕꯦꯠ; short-term / long-term gains = ꯁꯣꯔꯠ-ꯇꯔꯝ / ꯂꯣꯡ-ꯇꯔꯝ ꯒꯦꯟ; listed = ꯂꯤꯁꯠ ꯇꯧꯈꯔꯕ; surcharge = ꯁꯔꯆꯥꯔꯖ; cess = ꯁꯦꯁ; refund = ꯔꯤꯐꯟꯗ (all transliterated, as the package's share calculator does). Machine-drafted: check that the rule that the unused basic exemption and the rebate are for residents only reads clearly, and that the quoted words of the Act read naturally.

@@ -108,3 +108,6 @@ statutory quotations on the TDS late-fee page ("every month or part of a month",
 - [ ] `calc/return_routes_2026_27.py` (return-routes-2026-27: 2026-27 due date, belated, revised and updated return windows, the
       section 428 fees and section 423 interest). Terms chosen: belated = ବିଳମ୍ବିତ; revised = ସଂଶୋଧିତ; updated return = ଅଦ୍ୟତନ ରିଟର୍ନ (ITR-U); condonation = ବିଳମ୍ବ କ୍ଷମା; late fee = ବିଳମ୍ବ ଫି. Check that the route names and the fee
       sentences read naturally.
+
+<!-- round-64 nri-share-fund-tax-calculator -->
+- [ ] `calc/nri_share_fund_tax_calculator.py` (nri-share-fund-tax-calculator: NRI tax on Indian shares and mutual funds, sections 196, 197, 198 and 156, TDS refund or balance): PAGE, E and P. Terms chosen: non-resident = ଅଣ-ବାସିନ୍ଦା; resident = ବାସିନ୍ଦା; basic exemption = ମୌଳିକ ଛାଡ଼ ସୀମା; rebate = ରିବେଟ୍; short-term / long-term gains = ସ୍ୱଳ୍ପକାଳୀନ / ଦୀର୍ଘକାଳୀନ ଲାଭ; listed = ତାଲିକାଭୁକ୍ତ; surcharge = ସରଚାର୍ଜ; cess = ସେସ୍; refund = ରିଫଣ୍ଡ. Machine-drafted: check that the rule that the unused basic exemption and the rebate are for residents only reads clearly, and that the quoted words of the Act read naturally.

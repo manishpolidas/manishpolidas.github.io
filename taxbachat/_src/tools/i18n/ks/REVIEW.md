@@ -78,3 +78,6 @@ portal, presumptive, annual value). Many everyday loanwords are written in Perso
 - [ ] `calc/return_routes_2026_27.py` (return-routes-2026-27: 2026-27 due date, belated, revised and updated return windows, the
       section 428 fees and section 423 interest). Terms chosen: belated = دیرِ سان; revised = نظر ثانی; updated return = اَپڈیٹڈ رِٹَرن (ITR-U); condonation = دیرِ ہٕنٛز مٲفی; late fee = لیٹ فیس. Check that the route names and the fee
       sentences read naturally.
+
+<!-- round-64 nri-share-fund-tax-calculator -->
+- [ ] `calc/nri_share_fund_tax_calculator.py` (nri-share-fund-tax-calculator: NRI tax on Indian shares and mutual funds, sections 196, 197, 198 and 156, TDS refund or balance): PAGE, E and P. Terms chosen: non-resident = نان ریزیڈنٹ (غٲر مُقیم); resident = ریزیڈنٹ (مُقیم); basic exemption = بُنیٲدی چھوٗٹ حد; rebate = ریبیٹ; short-term / long-term gains = شارٹ ٹرم / لانٛگ ٹرم گین; listed = لِسٹڈ; surcharge = سرچارج; cess = سیس; refund = ریفنڈ. Machine-drafted: check that the rule that the unused basic exemption and the rebate are for residents only reads clearly, and that the quoted words of the Act read naturally.

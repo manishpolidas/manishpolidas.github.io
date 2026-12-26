@@ -112,3 +112,6 @@ and ITR numbers, section numbers, "e-filing", TRACES, WhatsApp, Excel.
 - [ ] `calc/return_routes_2026_27.py` (return-routes-2026-27: 2026-27 due date, belated, revised and updated return windows, the
       section 428 fees and section 423 interest). Terms chosen: belated = ತಡವಾದ; revised = ಪರಿಷ್ಕೃತ; updated return = ನವೀಕರಿಸಿದ ರಿಟರ್ನ್ (ITR-U); condonation = ವಿಳಂಬ ಮನ್ನಾ; late fee = ತಡ ಶುಲ್ಕ. Check that the route names and the fee
       sentences read naturally.
+
+<!-- round-64 nri-share-fund-tax-calculator -->
+- [ ] `calc/nri_share_fund_tax_calculator.py` (nri-share-fund-tax-calculator: NRI tax on Indian shares and mutual funds, sections 196, 197, 198 and 156, TDS refund or balance): PAGE, E and P. Terms chosen: non-resident = ಅನಿವಾಸಿ; resident = ನಿವಾಸಿ; basic exemption = ಮೂಲ ವಿನಾಯಿತಿ ಮಿತಿ; rebate = ರಿಬೇಟ್; short-term / long-term gains = ಅಲ್ಪಾವಧಿ / ದೀರ್ಘಾವಧಿ ಲಾಭಗಳು; listed = ಪಟ್ಟಿ ಮಾಡಿದ; surcharge = ಸರ್‌ಚಾರ್ಜ್; cess = ಸೆಸ್; refund = ರಿಫಂಡ್. Machine-drafted: check that the rule that the unused basic exemption and the rebate are for residents only reads clearly, and that the quoted words of the Act read naturally.

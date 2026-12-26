@@ -77,3 +77,6 @@ reviewer below) only once every box is ticked.
 - [ ] `calc/return_routes_2026_27.py` (return-routes-2026-27: 2026-27 due date, belated, revised and updated return windows, the
       section 428 fees and section 423 interest). Terms chosen: belated = تاخیری; revised = نظرِ ثانی شدہ; updated return = اپ ڈیٹڈ ریٹرن (ITR-U); condonation = تاخیر کی معافی; late fee = لیٹ فیس. Check that the route names and the fee
       sentences read naturally.
+
+<!-- round-64 nri-share-fund-tax-calculator -->
+- [ ] `calc/nri_share_fund_tax_calculator.py` (nri-share-fund-tax-calculator: NRI tax on Indian shares and mutual funds, sections 196, 197, 198 and 156, TDS refund or balance): PAGE, E and P. Terms chosen: non-resident = غیر مقیم; resident = مقیم; basic exemption = بنیادی چھوٹ کی حد; rebate = ریبیٹ; short-term / long-term gains = قلیل مدتی / طویل مدتی منافع; listed = لسٹڈ; surcharge = سرچارج; cess = سیس; refund = ریفنڈ. Machine-drafted: check that the rule that the unused basic exemption and the rebate are for residents only reads clearly, and that the quoted words of the Act read naturally.

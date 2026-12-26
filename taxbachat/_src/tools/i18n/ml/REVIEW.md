@@ -107,3 +107,6 @@ Transliterated: റീഫണ്ട്, റിട്ടേൺ, ഫയൽ ചെ�
 - [ ] `calc/return_routes_2026_27.py` (return-routes-2026-27: 2026-27 due date, belated, revised and updated return windows, the
       section 428 fees and section 423 interest). Terms chosen: belated = വൈകിയ; revised = പുതുക്കിയ; updated return = അപ്ഡേറ്റഡ് റിട്ടേൺ (ITR-U); condonation = കാലതാമസ ഇളവ്; late fee = വൈകിയ ഫീസ്. Check that the route names and the fee
       sentences read naturally.
+
+<!-- round-64 nri-share-fund-tax-calculator -->
+- [ ] `calc/nri_share_fund_tax_calculator.py` (nri-share-fund-tax-calculator: NRI tax on Indian shares and mutual funds, sections 196, 197, 198 and 156, TDS refund or balance): PAGE, E and P. Terms chosen: non-resident = പ്രവാസി (non-resident); resident = താമസക്കാരൻ (resident); basic exemption = അടിസ്ഥാന ഇളവ് പരിധി; rebate = റിബേറ്റ്; short-term / long-term gains = ഹ്രസ്വകാല / ദീർഘകാല നേട്ടം; listed = ലിസ്റ്റഡ്; surcharge = സർചാർജ്; cess = സെസ്; refund = റീഫണ്ട്. Machine-drafted: check that the rule that the unused basic exemption and the rebate are for residents only reads clearly, and that the quoted words of the Act read naturally.

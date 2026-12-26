@@ -94,3 +94,6 @@ Form 16, section numbers, TaxBachat, WhatsApp.
 - [ ] `calc/return_routes_2026_27.py` (return-routes-2026-27: 2026-27 due date, belated, revised and updated return windows, the
       section 428 fees and section 423 interest). Terms chosen: belated = ਦੇਰ ਵਾਲੀ; revised = ਸੋਧੀ; updated return = ਅੱਪਡੇਟ ਰਿਟਰਨ (ITR-U); condonation = ਦੇਰੀ ਦੀ ਮੁਆਫ਼ੀ; late fee = ਲੇਟ ਫ਼ੀਸ. Check that the route names and the fee
       sentences read naturally.
+
+<!-- round-64 nri-share-fund-tax-calculator -->
+- [ ] `calc/nri_share_fund_tax_calculator.py` (nri-share-fund-tax-calculator: NRI tax on Indian shares and mutual funds, sections 196, 197, 198 and 156, TDS refund or balance): PAGE, E and P. Terms chosen: non-resident = ਗ਼ੈਰ-ਨਿਵਾਸੀ; resident = ਨਿਵਾਸੀ; basic exemption = ਮੂਲ ਛੋਟ ਸੀਮਾ; rebate = ਰਿਬੇਟ; short-term / long-term gains = ਥੋੜ੍ਹੇ ਸਮੇਂ / ਲੰਮੇ ਸਮੇਂ ਦੇ ਲਾਭ; listed = ਸੂਚੀਬੱਧ; surcharge = ਸਰਚਾਰਜ; cess = ਸੈੱਸ; refund = ਰਿਫੰਡ. Machine-drafted: check that the rule that the unused basic exemption and the rebate are for residents only reads clearly, and that the quoted words of the Act read naturally.

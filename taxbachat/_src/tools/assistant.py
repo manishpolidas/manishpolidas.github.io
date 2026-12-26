@@ -1983,6 +1983,20 @@ Q("return-routes-2026-27", "filing", "What are the last dates for a late or revi
   kw="belated revised updated 2026-27 2027-28 due date late fee 428 263 423 234f 139(4) 139(5) nine months twelve months",
   s=["itd"], ck="2026-12-25")
 # ---- END round-64 return-routes-2026-27
+# ---- BEGIN round-64 nri-share-fund-tax-calculator (sections 196(2), 197(2), 198(3) and 156 of the 2025 Act; Finance Act, 2026, First Schedule, Part II)
+Q("nri-share-fund-tax", "nri", "How is an NRI taxed on Indian shares and mutual funds, and can the TDS come back?",
+  "A non-resident pays the same capital gains rates as a resident, with the same yearly tax-free limit on long-term gains on listed "
+  "shares and equity funds (section 198, old 112A). Two things are different. The unused basic exemption is not taken off the gains: "
+  "sections 196(2), 197(2) and 198(3) (old 111A and 112) give that only to a resident individual or HUF. And there is no rebate under "
+  "section 156 (old 87A), which is for an individual resident in India. Brokers, fund houses and banks deduct TDS at the rates for "
+  "non-residents as they pay you; if that is more than your tax for the year, file your return (ITR-2) to get the rest back.",
+  br=["nri-no-return-if-only-investment-income", "ltcg-exemption-on-shares"],
+  tl=["nri-share-fund-tax-calculator", "share-capital-gains-calculator", "mutual-fund-tax-calculator"],
+  alt=["nri capital gains tax shares", "nri mutual fund tax", "nri tds refund shares", "nri basic exemption capital gains",
+       "nri ltcg 112a", "nri stcg 111a", "non resident share sale tax india", "nri mutual fund redemption tds"],
+  kw="nri non-resident shares mutual fund capital gains tds refund basic exemption rebate 196 197 198 111a 112a 156 87a",
+  s=["itd"], ck="2026-12-26")
+# ---- END round-64 nri-share-fund-tax-calculator
 
 
 def _curly(x):

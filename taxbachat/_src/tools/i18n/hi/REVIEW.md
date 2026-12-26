@@ -53,3 +53,6 @@ Hindi-speaking reviewer. Set it to `"reviewed"` (with the date and reviewer belo
       section 428 fees and section 423 interest). Terms chosen: belated = विलंबित; revised = संशोधित; updated return = अद्यतन रिटर्न (ITR-U); condonation = देरी माफ़ी; late fee = लेट फ़ीस. Check that the route names and the fee
       sentences read naturally.
 - [ ] `calc/late_filing_fee_calculator.py`, `calc/return_routes_2025_26.py`: the "What next" label "Your 2026-27 routes and fees" (round-64 block at the end of each).
+
+<!-- round-64 nri-share-fund-tax-calculator -->
+- [ ] `calc/nri_share_fund_tax_calculator.py` (nri-share-fund-tax-calculator: NRI tax on Indian shares and mutual funds, sections 196, 197, 198 and 156, TDS refund or balance): PAGE, E and P. Terms chosen: non-resident = अनिवासी; resident = निवासी; basic exemption = मूल छूट सीमा; rebate = छूट (rebate); short-term / long-term gains = अल्पकालिक / दीर्घकालिक लाभ; listed = सूचीबद्ध; surcharge = अधिभार; cess = उपकर; refund = रिफ़ंड. Machine-drafted: check that the rule that the unused basic exemption and the rebate are for residents only reads clearly, and that the quoted words of the Act read naturally.

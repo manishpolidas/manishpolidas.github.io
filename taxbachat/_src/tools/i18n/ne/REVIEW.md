@@ -93,3 +93,6 @@ Set STATUS to `"reviewed"` (with the date and reviewer below) only once every bo
 - [ ] `calc/return_routes_2026_27.py` (return-routes-2026-27: 2026-27 due date, belated, revised and updated return windows, the
       section 428 fees and section 423 interest). Terms chosen: belated = विलम्बित; revised = संशोधित; updated return = अद्यावधिक रिटर्न (ITR-U); condonation = ढिलाइ माफी; late fee = ढिला शुल्क. Check that the route names and the fee
       sentences read naturally.
+
+<!-- round-64 nri-share-fund-tax-calculator -->
+- [ ] `calc/nri_share_fund_tax_calculator.py` (nri-share-fund-tax-calculator: NRI tax on Indian shares and mutual funds, sections 196, 197, 198 and 156, TDS refund or balance): PAGE, E and P. Terms chosen: non-resident = गैरआवासीय; resident = आवासीय; basic exemption = आधारभूत छुट सीमा; rebate = रिबेट; short-term / long-term gains = अल्पकालीन / दीर्घकालीन लाभ; listed = सूचीकृत; surcharge = अधिभार; cess = उपकर; refund = रिफन्ड. Machine-drafted: check that the rule that the unused basic exemption and the rebate are for residents only reads clearly, and that the quoted words of the Act read naturally.

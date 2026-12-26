@@ -97,3 +97,6 @@ SIP, SWP, NAV, and the English legal quotes on the TDS page.
 - [ ] `calc/return_routes_2026_27.py` (return-routes-2026-27: 2026-27 due date, belated, revised and updated return windows, the
       section 428 fees and section 423 interest). Terms chosen: belated = विलंबित; revised = सुधारित; updated return = अद्ययावत रिटर्न (ITR-U); condonation = विलंब माफी; late fee = लेट फी. Check that the route names and the fee
       sentences read naturally.
+
+<!-- round-64 nri-share-fund-tax-calculator -->
+- [ ] `calc/nri_share_fund_tax_calculator.py` (nri-share-fund-tax-calculator: NRI tax on Indian shares and mutual funds, sections 196, 197, 198 and 156, TDS refund or balance): PAGE, E and P. Terms chosen: non-resident = अनिवासी; resident = निवासी; basic exemption = मूळ सूट मर्यादा; rebate = सवलत (rebate); short-term / long-term gains = अल्पकालीन / दीर्घकालीन नफा; listed = सूचीबद्ध; surcharge = अधिभार; cess = उपकर; refund = परतावा. Machine-drafted: check that the rule that the unused basic exemption and the rebate are for residents only reads clearly, and that the quoted words of the Act read naturally.

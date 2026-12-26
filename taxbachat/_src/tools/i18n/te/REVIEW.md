@@ -100,3 +100,6 @@ English terms in brackets after the Telugu word (e.g. "రిబేట్ (rebat
 - [ ] `calc/return_routes_2026_27.py` (return-routes-2026-27: 2026-27 due date, belated, revised and updated return windows, the
       section 428 fees and section 423 interest). Terms chosen: belated = ఆలస్య; revised = సవరించిన; updated return = అప్‌డేటెడ్ రిటర్న్ (ITR-U); condonation = ఆలస్య మాఫీ; late fee = ఆలస్య రుసుము. Check that the route names and the fee
       sentences read naturally.
+
+<!-- round-64 nri-share-fund-tax-calculator -->
+- [ ] `calc/nri_share_fund_tax_calculator.py` (nri-share-fund-tax-calculator: NRI tax on Indian shares and mutual funds, sections 196, 197, 198 and 156, TDS refund or balance): PAGE, E and P. Terms chosen: non-resident = నాన్-రెసిడెంట్ (ప్రవాసి); resident = రెసిడెంట్; basic exemption = ప్రాథమిక మినహాయింపు పరిమితి; rebate = రిబేట్; short-term / long-term gains = స్వల్పకాలిక / దీర్ఘకాలిక లాభాలు; listed = లిస్టెడ్; surcharge = సర్‌ఛార్జ్; cess = సెస్; refund = రీఫండ్. Machine-drafted: check that the rule that the unused basic exemption and the rebate are for residents only reads clearly, and that the quoted words of the Act read naturally.

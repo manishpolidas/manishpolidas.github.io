@@ -110,3 +110,6 @@ sentences in `runtime.py` (the block after "Bodo: lines of Copy result") as a re
 - [ ] `calc/return_routes_2026_27.py` (return-routes-2026-27: 2026-27 due date, belated, revised and updated return windows, the
       section 428 fees and section 423 interest). Terms chosen: belated = देरि; revised = सुदेरनाय; updated return = गोदान खालामनाय रिटार्न (ITR-U); condonation = देरि निमाहा; late fee = देरि मासुल. Check that the route names and the fee
       sentences read naturally.
+
+<!-- round-64 nri-share-fund-tax-calculator -->
+- [ ] `calc/nri_share_fund_tax_calculator.py` (nri-share-fund-tax-calculator: NRI tax on Indian shares and mutual funds, sections 196, 197, 198 and 156, TDS refund or balance): PAGE, E and P. Terms chosen: non-resident = नन-रेसिडेन्ट (गैर-थानगिरि); resident = रेसिडेन्ट (थानगिरि); basic exemption = बेसिक एक्जेम्सन सीमा; rebate = रिबेट; short-term / long-term gains = गुसु समनि / गोलाव समनि मुनाफा; listed = लिस्टेड; surcharge = सारचार्ज; cess = सेस; refund = रिफान्ड. Machine-drafted: check that the rule that the unused basic exemption and the rebate are for residents only reads clearly, and that the quoted words of the Act read naturally.

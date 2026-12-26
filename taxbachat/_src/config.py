@@ -44,6 +44,37 @@ UPDATED_WORDS = "7 December 2026"
 # Set True once the 2027-28 slabs are in the calculators: the "tax year 2026-27 has ended" strip (April to December
 # 2027, build.py season_strip()) is then not built.
 NEXT_YEAR_RATES = False
+
+
+# ---- BEGIN seo-titles OP-1: year labels for titles, all read from TAX_YEAR
+def fy(year=TAX_YEAR):
+    """"FY 2026-27": the financial year, the same period as tax year 2026-27 under the 2025 Act."""
+    return f"FY {year}"
+
+
+def ay_old(year=TAX_YEAR):
+    """"AY 2027-28": the old Act's label for that same year (only ever shown as what the old Act called it)."""
+    a = int(year[:4]) + 1
+    return f"AY {a}-{(a + 1) % 100:02d}"
+
+
+def fy_ay(year=TAX_YEAR):
+    """"FY 2026-27 (AY 2027-28)", for titles."""
+    return f"{fy(year)} ({ay_old(year)})"
+
+
+def prev_year(year=TAX_YEAR):
+    """"2025-26": the year before, the last one under the Income-tax Act, 1961."""
+    a = int(year[:4]) - 1
+    return f"{a}-{(a + 1) % 100:02d}"
+
+
+FY_LABEL, AY_OLD, FY_AY = fy(), ay_old(), fy_ay()
+# One line under the H1 of every English calculator and break page (build.py year_line()).
+YEAR_LINE = (f"Tax year {TAX_YEAR} (1 April {TAX_YEAR[:4]} to 31 March {int(TAX_YEAR[:4]) + 1}): the same period as "
+             f"{FY_LABEL}, which the old Act called {AY_OLD}.")
+# ---- END seo-titles OP-1
+
 TOP_RATE = 0.312  # 30% slab plus 4% cess, before surcharge
 
 # Small-savings rates (PPF, Sukanya, SCSS, NSC, KVP and the NSC-linked RBI bond) are set every quarter. Every page

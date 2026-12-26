@@ -757,9 +757,9 @@ def footer():
         f'<a href="{group_url(g)}">{E(GROUPS[g][0])}</a>' for g in GROUPS
         if any(t["group"] == g or g in t.get("also", []) for t in TOOLS))
     return (f'<footer><div class="w"><nav class="sitemap" aria-label="Every page">'
-            f'<div><h2>Topics</h2>{topics}</div><div><h2>Who it’s for</h2>{who}</div>'
-            f'<div><h2>Calculators</h2>{calc}</div>'
-            f'<div><h2>Deadlines</h2>{dls}</div><div><h2>Every page</h2>{ev}</div></nav>'
+            f'<div><p class="fh">Topics</p>{topics}</div><div><p class="fh">Who it’s for</p>{who}</div>'
+            f'<div><p class="fh">Calculators</p>{calc}</div>'
+            f'<div><p class="fh">Deadlines</p>{dls}</div><div><p class="fh">Every page</p>{ev}</div></nav>'
             f'<p>Information, not advice. Figures are for tax year {C.TAX_YEAR} under the Income-tax Act, 2025 and the '
             f'Income-tax Rules, 2026, updated {C.UPDATED_WORDS}. Check with a chartered accountant before you act. '
             f'Not affiliated with the Income Tax Department or any government body.</p>'
@@ -792,7 +792,7 @@ def look_menu():
             f'<i></i><i></i><i></i></span></summary><div class="lp">{look_list("m")}</div></details>')
 
 
-def page(rel, title, desc, body, scripts=(), ld=None, lang="en-IN", head="", kind=None, modified=None):
+def page(rel, title, desc, body, scripts=(), ld=None, lang="en-IN", head="", kind=None, modified=None, i18n_src=None):
     """Writes the page at rel. For an English page that a language has a version of (tools/i18n/site.py), its versions
     are built here too, and each published one (coverage at least the language's minimum) is written; all of them then
     carry the hreflang links and data-langs (the picker's list) of exactly the versions that were published."""
@@ -800,6 +800,7 @@ def page(rel, title, desc, body, scripts=(), ld=None, lang="en-IN", head="", kin
     docs = [_render(rel, title, desc, body, scripts, ld, lang, head, kind, modified, code)]
     if lang == "en-IN" and code is None:
         en = dict(title=title, desc=desc, body=body, scripts=scripts, head=head, kind=kind, modified=modified)
+        en.update(i18n_src or {})  # seo-titles: what the language versions translate, when the English page differs
         for v in I18N.versions(rel, UI, en):
             if v.get("wrap"):  # a calculator page: wrapped as build_extra() wraps a tools/*.py page
                 data = f'<script type="application/json" id="tb-data">{jdump(v["data"])}</script>' if v.get("data") is not None else ""
@@ -824,6 +825,8 @@ def _render(rel, title, desc, body, scripts, ld, lang, head, kind, modified, cod
     whose coverage is below its language's minimum. code: the page's language when it is not English."""
     url = C.SITE + "/" + rel
     listed = (title, desc)  # as given, for llms.txt
+    if code is None and lang == "en-IN":  # seo-titles OP-1: "FY 2026-27" on English pages
+        title, desc = seo.year_title(rel, title, kind), seo.year_desc(desc, kind)
     title, desc = seo.fit_title(title), seo.fit_desc(desc)
     modified = modified or C.UPDATED
     ld = seo.graph(url, title, desc, body, kind or seo.page_kind(rel), modified,
@@ -1106,10 +1109,10 @@ def build_home():
 
     prompt = home_prompt()
     body = (
-        f'<main><div class="w"><section class="hero"><h1>Every tax break in the Act.</h1>'
+        f'<main><div class="w"><section class="hero"><h1>Every way to save income tax in India, {C.FY_LABEL}</h1>'
         f'<p class="lede">All {n_open} ways to pay less income tax in India for tax year {C.TAX_YEAR}, each with what it can '
         f'save, its deadline, whether it works in the new regime and the law it comes from. Pick your state for its own, '
-        f'and use the <a href="{C.BASE}calculators/">{len(TOOLS)} free calculators</a> to work out your own figures. '
+        f'and use the <a href="{C.BASE}calculators/">{len(hub_entries())} free calculators</a> to work out your own figures. '
         f'<span{MAR31_UNTIL}>{counts["mar31"]} have to be done by 31 March.</span>'
         f'<span{MAR31_FROM}>Tax year 2026-27 ended on 31 March 2027. The same steps apply for 2027-28, by 31 March 2028.</span></p>'
         f'<p class="hctas"><a class="btn small" href="{C.BASE}tax-saving-plan/">Plan my tax saving</a>'
@@ -1181,7 +1184,7 @@ def build_home():
     )
     ld = {"@context": "https://schema.org", "@type": "WebSite", "name": C.SITE_NAME, "url": C.SITE + "/",
           "description": f"Every income-tax break in India for tax year {C.TAX_YEAR}.", "inLanguage": "en-IN"}
-    page("", f"TaxBachat: every income-tax break in India, {C.TAX_YEAR}",
+    page("", f"Save income tax: all {n_open} tax breaks, {C.FY_LABEL} | {C.SITE_NAME}",  # seo-titles OP-11
          f"All {n_open} ways to pay less income tax in India for {C.TAX_YEAR}: what each saves, its deadline, old or new "
          f"regime, and its section in the 1961 and 2025 Acts. {changed} changed this year.",
          body, scripts=("home.js", "mylist.js"), ld=ld)
@@ -1231,7 +1234,7 @@ def facts(b):
     f.append(("Check it at", f'<a href="{E(src_url)}" rel="noopener">{E(src_name)}</a>'))
     if len(f) % 2:
         f.append(("Last checked", E(date_words(b["checked"]))) if b.get("checked") else ("Updated", E(C.UPDATED_WORDS)))
-    return '<div class="facts">' + "".join(f"<div><h2>{k}</h2><p>{v}</p></div>" for k, v in f) + "</div>"
+    return '<dl class="facts">' + "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in f) + "</dl>"  # seo-titles OP-5
 
 
 def ask_box(b):
@@ -1637,6 +1640,138 @@ def guide_link_check(b, body):
         sys.exit(f"Guide {b['slug']} links to no calculator and no other guide")
 
 
+# ---- BEGIN seo-titles OP-1/OP-3/OP-4: year labels, section-led break titles, FAQ questions with the subject
+# English pages only: the language versions of a break page keep the text their tables translate (page(i18n_src=)).
+SEARCHED_CODE = re.compile(r"(?:80-?[A-Z]+[A-Z0-9]*(?:\([0-9A-Za-z]+\))?|24\([ab]\)|54[A-Z]{0,2}|10\(\d+[A-Z]*\)(?:\([ivx]+\))?"
+                           r"|87A|89A?|44A[DE]A?|44A[AB]|139(?:\(\d+[A-Z]?\))?|112A|111A|115BAC|234[ABCF]|194[A-Z-]*|197A?"
+                           r"|143\(1\)\(a\)|43B(?:\(h\))?|50C|55\(2\)\(ac\)|17\(2\)|56\(2\)\(x\)|64\(1A\)|2\(31\)|6\(6\))")
+
+
+def searched_code(b):
+    """The first section in the break's old (1961 Act) field that people search for ("80D", "24(b)", "10(13A)"), or ""."""
+    if b["gst"] or law_kind(b) not in ("sec", "omitted"):
+        return ""
+    for part in (x.strip() for x in b["old"].split(",")):
+        if SEARCHED_CODE.fullmatch(part):
+            return part
+    return ""
+
+
+_PROPER = {"Sikkimese", "Indian", "India", "Hindu", "Agniveer", "Siachen", "Kisan", "Atal", "Mahila", "Sukanya", "Pradhan"}
+
+
+def lc_first(s):
+    """"Health insurance for you" -> "health insurance for you", "A car" -> "a car"; "ELSS ...", "Public Provident
+    Fund", "Form 121", "Sikkimese ..." kept."""
+    w = s.split(" ", 2)
+    first_ok = s[:1].isupper() and (w[0][1:].islower() or len(w[0]) == 1) and w[0] not in _PROPER
+    second = w[1] if len(w) > 1 else ""
+    if first_ok and not (second[:1].isdigit() or (second[:1].isupper() and not second.isupper())):
+        return s[0].lower() + s[1:]
+    return s
+
+
+def prev_year_name(s):
+    """"Belated return for 2025-26" -> "Belated return for FY 2025-26 (AY 2026-27)": a page about the last year under
+    the 1961 Act names it as that Act did."""
+    py = C.prev_year()
+    return re.sub(rf"(?<!FY ){re.escape(py)}", C.fy_ay(py), s, count=1) if py in s else s
+
+
+def has_code(text, code):
+    return re.search(rf"(?<![\w]){re.escape(code)}(?![\w])", text) is not None
+
+
+def drop_code(text, code):
+    """"Affordable housing loan (80EEA)" -> "Affordable housing loan"; "Scheduled Tribe exemption, 10(26)" likewise."""
+    return re.sub(rf"(?:\s*\({re.escape(code)}\)|,\s*{re.escape(code)}$)", "", text).strip()
+
+
+# Titles kept apart from a calculator's (seo-titles OP-7): the break page answers "when", the calculator "how much".
+BREAK_TITLES = {"advance-tax": f"Advance tax due dates, {C.FY_LABEL}: 234B and 234C interest"}
+
+
+def break_title(b):
+    """"Section 80D: health insurance for you and your family, FY 2026-27 | TaxBachat" when the old section is one people
+    search for, else "<name>, FY 2026-27 | TaxBachat". A break about last year (2025-26) names that year instead."""
+    code, prev = searched_code(b), C.prev_year() in b["name"]
+    yr = "" if prev else (" " if b["name"].endswith("?") else ", ") + C.FY_LABEL
+    if b["slug"] in BREAK_TITLES:
+        return BREAK_TITLES[b["slug"]] + f" | {C.SITE_NAME}"
+    if code and not has_code(b["name"], code):
+        for x in (b["name"].replace(": ", ", "), drop_code(b.get("short") or b["name"], code)):
+            main = f"Section {code}: {lc_first(prev_year_name(x))}"
+            if len(main) <= seo.TITLE_MAX and not has_code(x, code):
+                return f"{main}{yr} | {C.SITE_NAME}"
+    name = b["name"] if len(b["name"]) <= seo.TITLE_MAX else (b.get("short") or b["name"])  # never cut mid-phrase
+    return f"{prev_year_name(name)}{yr} | {C.SITE_NAME}"
+
+
+def break_desc(b, desc):
+    """The break's description, with last year named as FY 2025-26 (AY 2026-27), and the searched section in it when
+    the title has no room for it."""
+    d = seo.fit_desc(desc)
+    if C.prev_year() in b["name"]:
+        d2 = seo.fit_desc(re.sub(rf"(?<!FY ){re.escape(C.prev_year())}", C.fy_ay(C.prev_year()), desc, count=1))
+        d = d2 if C.fy_ay(C.prev_year()) in d2 else d
+    code = searched_code(b)
+    if code and not has_code(break_title(b), code) and not has_code(d, code):
+        add = f" Section {code} of the old Act" + (f", now {sec(b['new'])}." if b["new"] else ".")
+        d = d + add if len(d + add) <= seo.DESC_MAX else d
+    return d
+
+
+def year_line(prev=False):
+    """The year line under the H1 of an English calculator or break page, linking the tax year converter."""
+    if prev:
+        py = C.prev_year()
+        text = (f"{C.fy(py)} (1 April {py[:4]} to 31 March {int(py[:4]) + 1}) is the last year under the Income-tax Act, "
+                f"1961, which calls it {C.ay_old(py)}.")
+    else:
+        text = C.YEAR_LINE
+    return f'<p class="small yrline">{E(text)} <a href="{C.BASE}tax-year-converter/">Convert a year</a></p>'
+
+
+def section_line(b):
+    """First line under a break's H1: its old and new section, when it has a searched old section."""
+    code = searched_code(b)
+    if not code:
+        return ""
+    if b["new"]:
+        return (f"<p class=\"secline\"><b>Section {E(code)}</b> of the Income-tax Act, 1961 is {E(sec(b['new']))} of the "
+                f"Income-tax Act, 2025.</p>")
+    return f'<p class="secline"><b>Section {E(code)}</b> of the Income-tax Act, 1961.</p>'
+
+
+_GERUND = {"claim": "claiming", "pick": "picking", "file": "filing", "check": "checking", "carry": "carrying",
+           "reinvest": "reinvesting", "pay": "paying", "hold": "holding", "reply": "replying",
+           "restructure": "restructuring", "choose": "choosing", "book": "booking", "sell": "selling", "move": "moving",
+           "keep": "keeping", "revise": "revising", "ask": "asking", "stop": "stopping", "put": "putting", "park": "parking"}
+
+
+def break_qas(b, qas):
+    """The six standard questions with the break's subject in them ("Is health insurance (80D) allowed in the new tax
+    regime?"); any other question is kept as it is."""
+    S = lc_first(b.get("short") or b["name"])
+    w = S.split(" ", 1)
+    if w[0].lower() in _GERUND:  # "Pick your regime" -> "picking your regime"
+        S = " ".join([_GERUND[w[0].lower()]] + w[1:])
+    code = searched_code(b)
+    Sc = f"{S} (section {code})" if code and not has_code(S, code) else S
+    prev = C.prev_year() in b["name"]  # a break about last year: its saving is not for this year
+    new_q = {
+        f"How much can it save in {C.TAX_YEAR}?": f"How much can {S} save?" if prev else f"How much can {S} save in {C.FY_LABEL}?",
+        "What is the deadline?": f"What is the deadline for {S}?",
+        "Does it work in the new regime?": f"Is {Sc} allowed in the new tax regime?",
+        f"What changed for {C.TAX_YEAR}?": f"What changed for {S} in {C.TAX_YEAR}?",
+        "Who is it for?": f"Who is {S} for?",
+        "Who does it?": f"Who handles {S}?",
+        "Where is it in the law?": f"Where is {S} in the law?",
+    }
+    return [(new_q.get(q, q), a) for q, a in qas]
+# ---- END seo-titles OP-1/OP-3/OP-4
+
+
 def build_break(b):
     flags = []
     if b["ended"]:
@@ -1718,8 +1853,18 @@ def build_break(b):
         f'<textarea id="tb-do" hidden>{E(prompt)}</textarea><textarea id="tb-md" hidden>{E(break_md(b))}</textarea>'
     )
     title = f"{b['name']}: what it saves in {C.TAX_YEAR} | {C.SITE_NAME}"
+    # ---- BEGIN seo-titles OP-1/OP-3/OP-4: the English page; its language versions keep title, desc and body as above
+    src = dict(title=title, desc=b.get("meta") or b["line"], body=body)
+    prev = C.prev_year() in b["name"]
+    qa_en = "".join(f"<dt>{E(q)}</dt><dd>{a if isinstance(a, Raw) else E(a)}</dd>" for q, a in break_qas(b, qas))
+    h1 = f'<h1>{nw(b["name"])}</h1>'
+    body = (body.replace(f'<dl class="qa">{qa}</dl>', f'<dl class="qa">{qa_en}</dl>', 1)
+            .replace(h1, f'<h1>{nw(prev_year_name(b["name"]))}</h1>{section_line(b)}{year_line(prev)}', 1))
+    title = break_title(b)
+    # ---- END seo-titles
     guide_link_check(b, body)
-    page(b["slug"] + "/", title, b.get("meta") or b["line"], body, scripts=("mylist.js",), kind="break", modified=b.get("checked") or C.UPDATED)
+    page(b["slug"] + "/", title, break_desc(b, src["desc"]), body, scripts=("mylist.js",), kind="break", modified=b.get("checked") or C.UPDATED,
+         i18n_src=src)
     write(b["slug"] + ".md", break_md(b))
 
 
@@ -2123,6 +2268,7 @@ def calc_body():
 def build_calc():
     body = calc_body().replace("<h1>Old regime or new?</h1>", "<h1>Old regime or new?</h1>" + HIU.switch_en("old-vs-new"), 1)
     body = body.replace("</h1>", "</h1>" + f'<p class="go2"><a href="{C.BASE}professional-tax-planning/">Salaried? Plan your whole year in depth</a></p>', 1)
+    body = body.replace("<h1>Old regime or new?</h1>", f"<h1>Old vs new tax regime calculator, {C.FY_LABEL}</h1>{year_line()}", 1)  # seo-titles OP-7, English only
     page("old-vs-new/", f"Old vs new tax regime calculator, {C.TAX_YEAR} | {C.SITE_NAME}",
          f"Which tax regime costs you less in {C.TAX_YEAR}, by how much, and the deductions at which the old regime wins.",
          body, scripts=rbar_scripts(True) + ("tax.js", "calc.js"), kind="tool")
@@ -2205,7 +2351,7 @@ def build_about():
         f'Income Tax Department. Rules change and your situation matters: check with a chartered accountant before you '
         f'act.</p></section></article></main>'
     )
-    page("about/", f"How we check | {C.SITE_NAME}", "Where TaxBachat’s figures come from and how they are checked.", body)
+    page("about/", f"About {C.SITE_NAME} and how we check our figures", "Where TaxBachat’s figures come from and how they are checked.", body)
 
 
 # ---------------------------------------------------------------- files for agents
@@ -2811,6 +2957,35 @@ def tool_out(t):
     )
 
 
+# ---- BEGIN seo-titles OP-6: a calculator's description names it
+def tool_desc(t):
+    """The description, led by "Free <name> for FY 2026-27: " when it does not name the calculator, as long as a whole
+    sentence still fits in 160 characters. A page about last year names it as FY 2025-26 (AY 2026-27)."""
+    d = " ".join((t.get("desc") or t["blurb"]).split())
+    py = C.prev_year()
+    if py in t["slug"]:
+        return re.sub(rf"(?<!FY ){re.escape(py)}", C.fy_ay(py), d, count=1)
+    name = t["name"]
+    if name.endswith("?") or name.lower() in d.lower():
+        return d
+    body = d[0].lower() + d[1:] if d[1:2].islower() and d.split(" ", 1)[0] not in _PROPER else d
+    sents = re.split(r"(?<=[.!?])\s+(?=[A-Z0-9₹])", body)
+    for lead in (f"Free {lc_first(name)} for {C.FY_LABEL}: ", f"{name} for {C.FY_LABEL}: ", f"{name}: "):
+        for n in range(len(sents), 0, -1):
+            x = lead + " ".join(sents[:n])
+            if len(x) <= seo.DESC_MAX:
+                return x
+    x = f"{name}: {sents[0]}"[:seo.DESC_MAX]  # one long sentence: end it at its last clause that fits
+    i = x.rfind(", ") if ": " not in sents[0] else -1
+    while i >= max(90, len(name) + 2 + 0.7 * len(sents[0])):  # keeps most of the sentence, or leaves it whole
+        last = x[:i].rsplit(", ", 1)[-1]
+        if not last.startswith(("and ", "or ")) and not x[:i].endswith((" and", " or")):  # not half of a list item
+            return x[:i] + "."
+        i = x.rfind(", ", 0, i)
+    return d
+# ---- END seo-titles OP-6
+
+
 def build_tool(t):
     g = t["group"]
     form = (f'<form class="plate" id="tf" data-tool="{t["slug"]}" autocomplete="off" onsubmit="return false">{t["form"]}'
@@ -2849,7 +3024,7 @@ def build_tool(t):
     body = (
         f'<main class="w tool">{css}<article class="bp">'
         f'{crumb((C.BASE + "calculators/", "Calculators"), (group_url(g), GROUPS[g][0]), (None, t["name"]))}'
-        f'{back}<h1>{nw(t["h1"])}</h1>{HIU.switch_en(t["slug"])}<p class="lede">{t["lede"]}</p>{rnote}{advance_next(False) if t["slug"] == "advance-tax-calculator" else ""}{t.get("pre", "")}'
+        f'{back}<h1>{nw(prev_year_name(t["h1"]))}</h1>{year_line(C.prev_year() in t["slug"])}{HIU.switch_en(t["slug"])}<p class="lede">{t["lede"]}</p>{rnote}{advance_next(False) if t["slug"] == "advance-tax-calculator" else ""}{t.get("pre", "")}'
         f'{sample}<p class="tfav"><button class="lnk" id="tfav" type="button" aria-pressed="false"><span>Add to favourites</span></button></p>'
         f'<div class="calc{lay}"{rbar_attr(t.get("rbar"))}>{form}{out}</div>'
         f'<div class="prose tprose">{secs}</div>{rel_html}{near_html}{srcs}</article></main>{data}'
@@ -2857,7 +3032,7 @@ def build_tool(t):
     title = t.get("title") or (f'{t["name"]} ({C.TAX_YEAR}) | {C.SITE_NAME}' if t["name"].endswith("?")  # not "taxable?, 2026-27"
                                else f'{t["name"]}, {C.TAX_YEAR} | {C.SITE_NAME}')
     scripts = rbar_scripts(t.get("rbar")) + ("tax.js", "tools.js") + tuple(t.get("scripts", ())) + (t["script"],)
-    page(f'{t["slug"]}/', title, t.get("desc") or t["blurb"], body, scripts=scripts, kind="tool", modified=t["verified"])
+    page(f'{t["slug"]}/', title, tool_desc(t), body, scripts=scripts, kind="tool", modified=t["verified"])
 
 
 def extra_keys(e):

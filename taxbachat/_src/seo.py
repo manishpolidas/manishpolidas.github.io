@@ -13,7 +13,10 @@ ORIGIN = C.SITE[:len(C.SITE) - len(C.BASE.rstrip("/"))]
 TITLE_MAX, DESC_MIN, DESC_MAX = 60, 70, 160
 _SUFFIX = f" | {C.SITE_NAME}"
 _Y = re.escape(C.TAX_YEAR)
-_TITLE_CUTS = [rf": what it saves in {_Y}", rf"(?:,| for|:) {_Y}", rf" \({_Y}\)", r" in India"]
+# ---- BEGIN seo-titles OP-1/OP-2: the old Act's year label goes first, then the year phrase ("FY 2026-27" too)
+_AY = re.escape(C.AY_OLD)
+_TITLE_CUTS = [rf" \({_AY}\)", rf": what it saves in {_Y}", rf"(?:,| for|:)? (?:FY )?{_Y}", rf" \((?:FY )?{_Y}\)", r" in India"]
+# ---- END seo-titles OP-1/OP-2
 _DROP = {"of", "the", "a", "an", "on", "to", "in", "and", "with", "for", "or", "at", "by", "is", "are", "from", "as"}
 _PADS = [f" Free on {C.SITE_NAME}.", f" Tax year {C.TAX_YEAR}.", " No sign-up.", " Information, not advice."]
 
@@ -39,14 +42,98 @@ def fit_title(title):
         return title
     brand = title.endswith(_SUFFIX)
     main = title[:-len(_SUFFIX)] if brand else title
+    yr = C.FY_LABEL if C.FY_LABEL in main else ""  # seo-titles OP-1: a clause cut keeps the year when it fits
     for pat in [None] + _TITLE_CUTS:
         if pat:
             main = re.sub(pat, "", main, count=1)
         if brand and len(main + _SUFFIX) <= TITLE_MAX:
             return main + _SUFFIX
-        if len(main) <= TITLE_MAX:
+        if len(main) <= TITLE_MAX and not (pat is None and brand):  # seo-titles OP-1: the "(AY ...)" goes before the brand
             return main
-    return word_cut(main, TITLE_MAX)
+    cut = title_cut(main, brand)
+    bare = cut[:-len(_SUFFIX)] if cut.endswith(_SUFFIX) else cut
+    sep = " " if bare.endswith("?") else ", "
+    if yr and yr not in bare and len(f"{bare}{sep}{yr}") <= TITLE_MAX:
+        bare = f"{bare}{sep}{yr}"
+        return bare + _SUFFIX if brand and len(bare + _SUFFIX) <= TITLE_MAX else bare
+    return cut
+
+
+# ---- BEGIN seo-titles OP-2: a cut title ends at a clause, never mid-phrase
+# A cut title may not end on one of these words, a bare number or an open bracket, and its brackets balance.
+TITLE_BAD_END = _DROP | {"section", "sections", "old", "under", "than", "per", "vs", "into", "before", "after", "up",
+                         "till", "until", "within", "over", "your", "my", "its", "their", "how", "what", "when",
+                         "which", "who", "if", "but", "not", "no", "can", "be", "will", "&", "between", "about",
+                         "without", "through", "against", "while", "where", "whether", "only", "each", "every", "form", "rule",
+                         "isn’t", "aren’t", "doesn’t", "don’t", "can’t", "won’t", "isn't", "doesn't", "don't"}
+_NUM_OK = {"section", "sections", "form", "forms", "rule", "schedule", "itr", "gstr", "january", "february", "march",
+           "april", "may", "june", "july", "august", "september", "october", "november", "december"}  # "section 395" is a name, not a cut
+# a bare number, or a rupee figure cut before its "lakh" ("₹25", "₹1.5"); "₹15,000" is whole
+_NUM_END = r"\(?(?:\d[\d,.]*|₹\d+(?:\.\d+)?)"
+_NATIVE = re.compile(r"[\u0900-\u0DFF\u0600-\u06FF\uABC0-\uABFF\u1C50-\u1C7F]")
+_CLAUSE = re.compile(r"[:,;?]\s|\s[–—-]\s")
+
+
+def title_bad_end(s):
+    """Why a cut title's end is wrong ("" when it is fine): a dangling small word, "section", "old", a bare number,
+    an open bracket or unbalanced brackets."""
+    t = s.rstrip()
+    if t.count("(") != t.count(")") or t.count("[") != t.count("]"):
+        return "unbalanced brackets"
+    if re.search(r"[(\[:,;–—-]$", t):
+        return "ends in punctuation or an open bracket"
+    w = re.split(r"\s+", t)[-1] if t else ""
+    if w.lower() in TITLE_BAD_END:
+        return f"ends in {w!r}"
+    ws = t.split()
+    if re.fullmatch(_NUM_END, w) and not (len(ws) > 1 and (ws[-2].lower() in _NUM_OK or re.search(r"\d\)?,$", ws[-2]))):
+        return f"ends in the number {w}"
+    return ""
+
+
+def tidy_end(s):
+    """Trim a cut title until title_bad_end() has nothing to say: an unclosed bracket goes with what follows it, then
+    trailing punctuation, small words and bare numbers."""
+    while True:
+        s = s.rstrip(" ,;:-–—/")
+        if s.count("(") > s.count(")"):
+            s = s[:s.rfind("(")]
+            continue
+        if s.count("[") > s.count("]"):
+            s = s[:s.rfind("[")]
+            continue
+        w = s.rsplit(None, 1)
+        if len(w) == 2 and title_bad_end(s) and (w[1].lower() in TITLE_BAD_END or re.fullmatch(_NUM_END, w[1])):
+            s = w[0]
+            continue
+        return s
+
+
+def title_cut(main, brand=False, n=TITLE_MAX):
+    """main (no brand) shortened to fit: trailing "(...)" groups dropped, else cut at the last clause boundary (":",
+    ",", ";", "?" or a dash) that fits, else at a word boundary; then tidy_end(). The brand is added back if it fits."""
+    def done(t):
+        return t + _SUFFIX if brand and len(t + _SUFFIX) <= n else t
+    m = main
+    while re.search(r"\s*\([^()]*\)\s*$", m):  # "Name (old 80D)" -> "Name"
+        m = re.sub(r"\s*\([^()]*\)\s*$", "", m)
+        if len(m) <= n and not title_bad_end(m):
+            return done(m)
+    best = ""
+    if _NATIVE.search(main):  # a language title: cut at a word, brackets closed (a clause cut can make two languages' titles equal)
+        return done(tidy_end(word_cut(main, n)))
+    for k in _CLAUSE.finditer(main):
+        nxt = _CLAUSE.split(main[k.end():], 1)[0]
+        if main[k.start()] == "," and re.search(r"\b(?:and|or)\b", nxt):  # a comma inside a list: "hourly, daily and monthly"
+            continue
+        cut = main[:k.start() + (1 if main[k.start()] == "?" else 0)]
+        cut = tidy_end(cut)
+        if len(cut) <= n and len(cut) > len(best) and not title_bad_end(cut):
+            best = cut
+    if len(best) >= 20:
+        return done(best)
+    return done(tidy_end(word_cut(main, n)))
+# ---- END seo-titles OP-2
 
 
 def fit_desc(desc):
@@ -233,3 +320,54 @@ def page_kind(rel):
     if re.fullmatch(r"guides/[a-z0-9-]+/", rel) or rel.endswith("-guide/"):
         return "guide"
     return None
+
+
+# ---- BEGIN seo-titles OP-1: "FY 2026-27" in English titles and descriptions (build.py _render, English pages only)
+# The money pages people search with the year: their titles carry "FY 2026-27 (AY 2027-28)" when it fits in 60.
+TOP_YEAR_PAGES = {"income-tax-calculator/", "old-vs-new/", "hra-calculator/", "in-hand-salary-calculator/",
+                  "income-tax-slab-calculator/", "advance-tax-calculator/", "capital-gains-exemption-calculator/",
+                  "property-capital-gains-calculator/", "tds-rate-finder/", "property-purchase-tds-calculator/",
+                  "health-insurance-80d-calculator/", "section-80c/", "health-insurance-80d/",
+                  "home-loan-tax-calculator/", "income-tax-on-salary/"}
+_BARE_Y = rf"(?<![Tt]ax year )(?<!FY )(?<!AY )(?<![\w-]){_Y}(?![\w-])"
+
+
+def year_title(rel, title, kind=None):
+    """A bare "2026-27" in the title becomes "FY 2026-27" (a doubled ", 2026-27, 2026-27" once), "FY 2026-27 (AY
+    2027-28)" on TOP_YEAR_PAGES; a calculator or break title with no year gets ", FY 2026-27". A title about last year
+    (2025-26) is left to its page."""
+    brand = title.endswith(_SUFFIX)
+    main = title[:-len(_SUFFIX)] if brand else title
+    top = rel in TOP_YEAR_PAGES
+    py = C.prev_year()
+    if py in main:  # "2025-26 return: your options today, 2026-27": last year's page, named as that year
+        if C.fy_ay(py) not in main:
+            main = re.sub(rf"(?:,| for|:) (?:FY )?{_Y}$", "", main)
+            main = re.sub(rf"(?<!FY ){re.escape(py)}", C.fy_ay(py), main, count=1)
+        return main + (_SUFFIX if brand else "")
+    m = re.search(_BARE_Y + rf"(?:, {_Y})?", main)
+    if m:
+        lab = C.FY_AY if top and main[m.start() - 1:m.start()] != "(" else C.FY_LABEL
+        main = main[:m.start()] + lab + main[m.end():]
+        main = re.sub(rf"(?:,| for|:)? \(?(?<!FY ){_Y}\)?$", "", main)  # "FY 2026-27 return: ..., 2026-27": the year once
+    elif top and C.FY_LABEL in main and C.AY_OLD not in main:
+        main = main.replace(C.FY_LABEL, C.FY_AY, 1)
+    elif kind in ("tool", "break") and C.TAX_YEAR not in main:
+        main += (" " if main.endswith("?") else ", ") + (C.FY_AY if top else C.FY_LABEL)
+        brand = True
+    return main + (_SUFFIX if brand else "")
+
+
+def year_desc(desc, kind=None):
+    """A calculator's or break's description with no year in it ends with " For FY 2026-27." when that fits."""
+    d = fit_desc(desc)
+    if kind in ("tool", "break") and not re.search(r"\b20\d\d-\d\d\b", d):
+        add = f" For {C.FY_LABEL}."
+        parts = re.split(r"(?<=[.!?])\s+(?=[A-Z0-9₹“‘\"(])", d)
+        while len(" ".join(parts) + add) > DESC_MAX and len(parts) > 1 and len(" ".join(parts[:-1])) >= 100:
+            parts.pop()  # a later sentence makes room for the year
+        x = " ".join(parts)
+        if len(x + add) <= DESC_MAX and x.endswith((".", "?", "!")):
+            d = x + add
+    return d
+# ---- END seo-titles OP-1

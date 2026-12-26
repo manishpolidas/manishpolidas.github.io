@@ -216,6 +216,7 @@ def tools(ui):
               ("cash-rules-checker", "Cash limits on loans, receipts and repayments"),
               ("compliance-penalty-finder", "Fees and penalties for missed filings"),
               ("credit-card-reward-calculator", "Paying by credit card? What your card rewards are worth", "en"),  # round-66 credit-card-reward-calculator
+              ("bank-statement-tax-sifter", "Find the cash deposits in your bank statement", "en"),  # round-67 bank-statement-tax-sifter
               ("before-you-pay-checker", "Before a big purchase: TCS, PAN, cash and reporting", "en"),  # round-66 before-you-pay-checker
               ("tax-message-scam-checker", "A message about a reported transaction? Check it for scam signs", "en")],  # round-66 tax-message-scam-checker
         sources=[ACT, RULES], verified=VERIFIED,

@@ -92,7 +92,8 @@ def tools(ui):
         next=[("tax-after-a-death", "Tax after a death: the final return"),
               ("family-return-tracker", "Track each family member’s return"),
               ("ca-handoff-pack", "CA hand-off pack"),
-              ("family-money-talk-sheet", "The questions to ask your family, one at a time", "en")],  # round-67 family-money-talk-sheet
+              ("family-money-talk-sheet", "The questions to ask your family, one at a time", "en"),  # round-67 family-money-talk-sheet
+              ("document-redactor", "Black out a document photo before you share it", "en")],  # round-67 document-redactor
         assume="A practical checklist, not a legal requirement: the Act does not say what a family must record. Nothing here "
                "is sent anywhere or linked to the income tax portal.",
         small="Information, not advice. The legal-heir steps follow the e-filing portal’s user manual as read for the tax-after-a-death page.",

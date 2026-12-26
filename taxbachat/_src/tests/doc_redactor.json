@@ -1,0 +1,51 @@
+{
+ "page": "document-redactor/",
+ "fn": "document-redactor",
+ "tol": 0,
+ "cases": [
+  {
+   "name": "No photo -> empty",
+   "in": {
+    "img": "",
+    "nbox": "0",
+    "purpose": "x",
+    "wdate": "2026-12-26"
+   },
+   "expect": {
+    "empty": true
+   }
+  },
+  {
+   "name": "Two boxes, purpose and date -> watermark text",
+   "in": {
+    "img": "1",
+    "nbox": "2",
+    "purpose": "  KYC at  the bank ",
+    "wdate": "2026-12-26",
+    "tile": true
+   },
+   "expect": {
+    "n.boxes": 2,
+    "n.purpose": 1,
+    "wm": "Only for KYC at the bank, 26 December 2026",
+    "verdict": "~2 boxes"
+   }
+  },
+  {
+   "name": "No purpose -> 'Copy shared on' and a note",
+   "in": {
+    "img": "1",
+    "nbox": "0",
+    "purpose": "",
+    "wdate": "2027-01-05",
+    "tile": false
+   },
+   "expect": {
+    "n.boxes": 0,
+    "n.purpose": 0,
+    "wm": "Copy shared on 5 January 2027",
+    "verdict": "~Nothing hidden"
+   }
+  }
+ ]
+}

@@ -110,7 +110,8 @@ def tools(ui):
         empty="Enter your shares and the company’s terms to see each lot.",
         out_title="Your lots",
         next=[("capital-gain-type-finder", "Short-term or long-term on the sale date"),
-              ("share-capital-gains-calculator", "Tax on the shares you sell")],
+              ("share-capital-gains-calculator", "Tax on the shares you sell"),
+              ("company-liquidation-shareholder-calculator", "Company wound up? Dividend and capital gain", "en")],  # round-65 company-liquidation-shareholder-calculator
         assume="Fractions of a share are left out. A lot turns long-term the day after 12 months (listed) or 24 months "
                "from the date shown, so a sale on the anniversary is still short-term. Your contract notes and the "
                "company’s notice decide the real figures.",

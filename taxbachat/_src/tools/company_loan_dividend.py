@@ -124,7 +124,8 @@ def tools(ui):
         next=[("dividend-tax-calculator", "Tax on dividends you are paid"),
               ("business-structure-tax-comparison", "Firm, LLP or company: which costs less tax?"),
               ("family-loan-note-generator", "Lending within the family? Write a loan note"),
-              ("advance-tax-calculator", "Advance tax on the extra income")],
+              ("advance-tax-calculator", "Advance tax on the extra income"),
+              ("company-liquidation-shareholder-calculator", "Company wound up? Dividend and capital gain", "en")],  # round-65 company-liquidation-shareholder-calculator
         assume="Information, not advice. For an individual shareholder, for a loan or payment made in tax year 2026-27 "
                "(1 April 2026 to 31 March 2027). The voting power, the accumulated profits and the kind of company come "
                "from your answers. Tax is the extra tax the dividend adds to your other income at slab rates, with cess, "

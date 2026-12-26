@@ -2564,6 +2564,21 @@ Q("huf-partition", "family", "Is an HUF partition taxed, and when does income-ta
   kw="huf partition section 315 171 partial partition 1978 severance of status physical division 70(1)(a) 47(i) joint and several liability karta members cost previous owner",
   s=["itd"], ck="2026-12-26")
 # ---- END round-65 huf-partition-checker
+# ---- BEGIN round-65 company-liquidation-shareholder-calculator (shareholder on a company's winding up: section 68, old 46(2); section 2(40)(c), old 2(22)(c))
+Q("company-liquidation-shareholder", "invest", "A company I hold shares in is being wound up and the liquidator paid me. How is it taxed?",
+  "In two parts. Under section 2(40)(c) of the Income-tax Act, 2025 (the old 2(22)(c)), the part of what you get that comes "
+  "from the company's accumulated profits up to the date of liquidation is a dividend, taxed at your slab rates as income "
+  "from other sources. Under section 68(2) (the old 46(2)), the money plus the market value of any assets you get, less that "
+  "dividend part, is the sale price of your shares: less their cost, it is a capital gain or loss. Time after the company goes "
+  "into liquidation does not count towards the holding period. A capital loss can't be set off against "
+  "the dividend or your salary, but it can be carried forward. The liquidator can tell you the dividend part.",
+  tl=["company-liquidation-shareholder-calculator", "dividend-tax-calculator", "loss-carry-forward-register"],
+  alt=["company liquidation shareholder tax", "winding up of company tax on shareholder", "section 46(2) liquidation",
+       "2(22)(c) dividend liquidation", "liquidator distribution taxable", "company closed got money for shares",
+       "voluntary liquidation shareholder capital gain", "section 68 liquidation capital gain"],
+  kw="liquidation liquidator winding up wound up company closure shareholder distribution accumulated profits dividend 46(2) 2(22)(c) 2(40)(c) section 68 capital gain",
+  s=["itd"], ck="2026-12-26")
+# ---- END round-65 company-liquidation-shareholder-calculator
 
 
 def _curly(x):

@@ -217,7 +217,10 @@ def tools(ui):
             ])),
             ("What it doesn’t do", ui.bullets([
                 "Corporate actions: bonus shares, splits, mergers and demergers change cost and dates. Brokers’ tax "
-                "reports usually adjust for them; a tradebook doesn’t.",
+                "reports usually adjust for them; a tradebook doesn’t."
+                # ---- round-64 corporate-action-cost-calculator: link to the lot cost calculator
+                " The " + ui.tool("corporate-action-cost-calculator", "bonus, rights and demerger cost calculator")
+                + " gives each lot’s cost and date.",
                 "Foreign shares, unlisted shares bought before 2001, crypto and property: see the "
                 + ui.tool("foreign-shares-tax-calculator", "foreign shares") + ", "
                 + ui.tool("crypto-tax-calculator", "crypto") + " and "

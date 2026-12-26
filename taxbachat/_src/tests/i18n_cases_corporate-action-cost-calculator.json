@@ -1,0 +1,28 @@
+{
+ "_about": "Input sets for the translated corporate-action-cost-calculator pages (round 64), shared by every language: slug -> query strings. Read by tests/i18n_lib.js cases().",
+ "corporate-action-cost-calculator": [
+  "@example",
+  "qty=&bd=",
+  "qty=100&bd=2026-02-30&ra=1&rb=1",
+  "ca=bonus&qty=101&cost=10100&bd=2025-01-10&ra=1&rb=2&ad=2026-05-05",
+  "ca=bonus&lst=no&qty=100&cost=50000&bd=2024-03-15&ra=1&rb=1&ad=2026-06-15",
+  "ca=bonus&qty=100&cost=1000&bd=2026-06-15&ra=1&rb=1&ad=2026-06-14",
+  "ca=bonus&qty=1&cost=100&bd=2025-01-01&ra=1&rb=2&ad=2026-01-01",
+  "ca=bonus&qty=100&cost=100&bd=2025-01-01&ra=1&rb=1",
+  "ca=rights&rt=took&qty=500&cost=100000&bd=2023-04-01&ra=1&rb=5&rp=120.5&ad=2026-09-30",
+  "ca=rights&rt=took&qty=500&cost=100000&bd=2023-04-01&ra=1&rb=5&ad=2026-09-30",
+  "ca=rights&rt=sold&qty=500&cost=100000&bd=2023-04-01&ra=1&rb=5&ad=2026-08-10",
+  "ca=rights&rt=sold&qty=500&cost=100000&bd=2023-04-01&ra=1&rb=5",
+  "ca=demerger&dm=nbv&qty=200&cost=100000&bd=2023-01-10&ra=1&rb=1&nb=2500&nw=10000",
+  "ca=demerger&dm=nbv&qty=201&cost=100000&bd=2023-01-10&ra=1&rb=2",
+  "ca=demerger&dm=pct&qty=300&cost=99999&bd=2022-07-01&ra=1&rb=3&pc=33.33",
+  "ca=demerger&dm=nbv&qty=200&cost=100000&bd=2023-01-10&ra=1&rb=1&nb=12000&nw=10000",
+  "ca=demerger&dm=pct&qty=200&cost=100000&bd=2023-01-10&ra=1&rb=1&pc=120",
+  "ca=demerger&dm=pct&qty=10&cost=5000&bd=2023-01-10&ra=1&rb=1&pc=100",
+  "ca=bonus&qty=100&cost=20000&bd=2016-05-01&ra=1&rb=1&ad=2017-07-01",
+  "ca=bonus&qty=100&cost=20000&bd=2000-01-01&ra=1&rb=1&ad=2010-07-01",
+  "ca=bonus&qty=100&cost=20000&bd=2016-05-01&ra=1&rb=1&ad=2017-07-01&lst=no",
+  "ca=bonus&qty=10&cost=1000&bd=2027-01-01&ra=1&rb=1&ad=2028-02-29",
+  "qty=100&bd=2025-01-01&ra=0&rb=1"
+ ]
+}

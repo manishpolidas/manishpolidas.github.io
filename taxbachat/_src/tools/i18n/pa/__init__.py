@@ -103,6 +103,10 @@ P_ORDER.insert(0, "amt-calculator")
 SLUGS.append("compliance-penalty-finder")
 P_ORDER.insert(0, "compliance-penalty-finder")
 # ---- END round-64 compliance-penalty-finder
+# ---- BEGIN round-64 corporate-action-cost-calculator
+SLUGS.append("corporate-action-cost-calculator")
+P_ORDER.insert(0, "corporate-action-cost-calculator")
+# ---- END round-64 corporate-action-cost-calculator
 CALC = {s: load(s) for s in SLUGS}
 assert set(P_ORDER) <= set(SLUGS) and not [s for s in SLUGS if s not in P_ORDER and CALC[s].P]
 PAGES = {s: CALC[s].PAGE for s in SLUGS}

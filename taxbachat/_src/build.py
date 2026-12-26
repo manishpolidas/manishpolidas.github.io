@@ -1564,6 +1564,13 @@ GUIDE_CALC.update({
     "harvest-long-term-gains": ("tax-free-gain-room", "how much gain you can book tax-free"),
 })
 # ---- END round-64 tax-free-gain-room
+# ---- BEGIN round-65 unpaid-dues-deduction-checker (section 37, old 43B, and 29(1)(e): the checker answers the break's timing question)
+GUIDE_CALC_SKIP.pop("pay-taxes-bonus-and-loan-interest-before-filing", None)
+GUIDE_RELATED.pop("pay-taxes-bonus-and-loan-interest-before-filing", None)
+GUIDE_CALC.update({
+    "pay-taxes-bonus-and-loan-interest-before-filing": ("unpaid-dues-deduction-checker", "unpaid dues that count for 2026-27"),
+})
+# ---- END round-65 unpaid-dues-deduction-checker
 
 
 def guide_calc(b):

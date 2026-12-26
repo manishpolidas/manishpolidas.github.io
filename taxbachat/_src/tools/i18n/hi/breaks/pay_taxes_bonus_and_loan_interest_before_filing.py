@@ -17,12 +17,15 @@ PAGE = {
     "Bank interest converted into a new loan, debenture or other deferred liability doesn’t count as paid.":
         "जो बैंक ब्याज नए क़र्ज़, डिबेंचर या किसी और टाली गई देनदारी में बदल दिया गया, वह चुकाया हुआ नहीं गिना जाता।",
     "Challans and bank statements showing the dates you paid": "चालान और बैंक स्टेटमेंट, जिनमें भुगतान की तारीख़ें दिखें",
-    "Your employees’ own PF and ESI share, deducted from their pay, has to reach the fund by that fund’s due date; the return due date doesn’t save it.":
-        "कर्मचारियों के वेतन से काटा उनका अपना PF और ESI हिस्सा उस कोष की अंतिम तारीख़ तक पहुँचना चाहिए; रिटर्न की अंतिम तारीख़ इसे नहीं बचाती।",
+    # round-65 unpaid-dues-deduction-checker: section 29(1)(e) as substituted by the Finance Act, 2026
+    "Your employees’ own PF and ESI share, deducted from their pay, counts only if it is credited to their fund accounts by your return’s due date (section 29(1)(e), as changed by the Finance Act, 2026); credited later, it is lost for good. The PF and ESI laws keep their own monthly due dates and charges for delay.":
+        "कर्मचारियों के वेतन से काटा उनका अपना PF और ESI हिस्सा तभी घटता है जब वह आपके रिटर्न की अंतिम तारीख़ तक उनके कोष खातों में जमा हो जाए (धारा 29(1)(e), वित्त अधिनियम, 2026 से बदली); बाद में जमा हुआ, तो यह कटौती हमेशा के लिए चली जाती है। PF और ESI क़ानूनों की अपनी मासिक अंतिम तारीख़ें और देरी के शुल्क बने रहते हैं।",
     "Bills of micro and small suppliers don’t get this grace: they have to be paid by 31 March (see paying small suppliers within 45 days).":
         "सूक्ष्म और लघु सप्लायरों के बिलों को यह छूट नहीं मिलती: उन्हें 31 मार्च तक चुकाना होता है (देखें: छोटे सप्लायरों को 45 दिन के अंदर भुगतान)।",
     "Income-tax Act, 2025: section 37, deductions on actual payment, and section 29(1)(e), employees’ contributions":
         "आयकर अधिनियम, 2025: धारा 37, असल भुगतान पर कटौतियाँ, और धारा 29(1)(e), कर्मचारियों का अंशदान",
+    "Finance Act, 2026: section 39, section 29(1)(e) substituted (credit by the return’s due date)":
+        "वित्त अधिनियम, 2026: धारा 39, धारा 29(1)(e) बदली गई (रिटर्न की अंतिम तारीख़ तक जमा)",
 }
 PAGE.update(law("43B", "37"))
 

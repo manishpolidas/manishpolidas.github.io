@@ -1,0 +1,24 @@
+{
+ "page": "partner-exit-capital-gain-calculator/",
+ "fn": "partner-exit-capital-gain-calculator",
+ "cases": [
+  {"name": "Asha (the example): paid 40L, capital 25L of which 5L revaluation: D 20L, A 20L; 20L x 30% = 6L + 4% = 6,24,000", "in": {"ent": "firm", "ev": "retire", "money": 4000000, "cap": 2500000, "reval": 500000}, "expect": {"n.d": 2000000, "n.gain": 2000000, "n.st": 2000000, "n.lt": 0, "n.tax": 624000, "verdict": "~₹20,00,000", "notes": "~rule 50"}},
+  {"name": "Half long-term: 10L x 30% + 10L x 12.5% = 4,25,000 + 4% = 4,42,000", "in": {"ent": "firm", "ev": "retire", "money": 4000000, "cap": 2500000, "reval": 500000, "ltpct": 50}, "expect": {"n.st": 1000000, "n.lt": 1000000, "n.tax": 442000}},
+  {"name": "Paid less than capital: A negative, taken as zero", "in": {"ent": "firm", "ev": "retire", "money": 1500000, "cap": 2500000}, "expect": {"n.gain": 0, "n.tax": 0, "verdict": "~No gain", "sub": "~no loss"}},
+  {"name": "Paid exactly the capital: zero", "in": {"ent": "firm", "ev": "retire", "money": 2000000, "cap": 2000000}, "expect": {"n.gain": 0}},
+  {"name": "Self-generated goodwill 10L credited: capital 30L counts as 20L; paid 30L, A 10L; 3L + 4% = 3,12,000", "in": {"ent": "firm", "ev": "retire", "money": 3000000, "cap": 3000000, "sg": 1000000}, "expect": {"n.d": 2000000, "n.gain": 1000000, "n.tax": 312000}},
+  {"name": "Asset handed over: FMV 50L, cost 20L, capital 30L: A 20L; separate section 8 gain 30L shown, not taxed", "in": {"ent": "firm", "ev": "share", "fmv": 5000000, "acost": 2000000, "cap": 3000000}, "expect": {"n.gain": 2000000, "n.s8": 3000000, "n.tax": 624000, "notes": "~Section 8 also"}},
+  {"name": "Surcharge: other income 90L, gain 20L: without 27L x 1.04 = 28,08,000; with 1.1cr: 33L x 1.12 = 36.96L vs relief 30L + 10L = 40L, 36.96L x 1.04 = 38,43,840; extra 10,35,840", "in": {"ent": "firm", "ev": "retire", "money": 4000000, "cap": 2000000, "oth": 9000000}, "expect": {"n.tax": 1035840, "notes": "~surcharge line"}},
+  {"name": "Marginal relief: other 99L, gain 2L: 30.3L x 1.12 = 33,93,600 vs 30L + 1L = 31L; 31L x 1.04 = 32,24,000 less 29.7L x 1.04 = 30,88,800: extra 1,35,200", "in": {"ent": "firm", "ev": "retire", "money": 2200000, "cap": 2000000, "oth": 9900000}, "expect": {"n.gain": 200000, "n.tax": 135200}},
+  {"name": "Rule 50 attribution with a valuer's report: 20L x 6L / 8L = 15L", "in": {"ent": "firm", "ev": "retire", "money": 4000000, "cap": 2500000, "reval": 500000, "valuer": true, "cinc": 600000, "dinc": 800000}, "expect": {"n.attr": 1500000, "notes": "~Form No. 27"}},
+  {"name": "No valuer's report: nothing attributed", "in": {"ent": "firm", "ev": "retire", "money": 4000000, "cap": 2500000, "reval": 500000, "valuer": false, "cinc": 600000, "dinc": 800000}, "expect": {"n.attr": 0, "notes": "~registered valuer"}},
+  {"name": "Increase on kept assets more than on all: asks to check", "in": {"ent": "firm", "ev": "retire", "money": 4000000, "cap": 2500000, "valuer": true, "cinc": 900000, "dinc": 800000}, "expect": {"empty": true, "emptySub": "~Check them"}},
+  {"name": "Dissolution: section 67(10) does not apply; rough section 8 gain 30L", "in": {"ent": "firm", "ev": "dissolve", "fmv": 5000000, "acost": 2000000, "cap": 3000000}, "expect": {"n.gain": 0, "n.s8": 3000000, "verdict": "~does not apply"}},
+  {"name": "AOP: gain shown, tax not worked out", "in": {"ent": "aop", "ev": "retire", "money": 4000000, "cap": 2000000}, "expect": {"n.gain": 2000000, "n.tax": 0, "notes": "~AOP or BOI"}},
+  {"name": "Debit capital balance -5L, paid 10L: A = 10L + 5L = 15L", "in": {"ent": "firm", "ev": "retire", "money": 1000000, "cap": -500000}, "expect": {"n.d": -500000, "n.gain": 1500000, "n.tax": 468000}},
+  {"name": "Capital blank: asks for it", "in": {"ent": "firm", "ev": "retire", "money": 1000000, "cap": ""}, "expect": {"empty": true, "emptySub": "~capital account"}},
+  {"name": "Nothing received: asks for it", "in": {"ent": "firm", "ev": "admit", "cap": 1000000}, "expect": {"empty": true, "emptySub": "~money paid"}},
+  {"name": "Revaluation more than the capital: asks to check", "in": {"ent": "firm", "ev": "retire", "money": 1000000, "cap": 500000, "reval": 800000}, "expect": {"empty": true, "emptySub": "~can’t be more"}},
+  {"name": "Long-term share over 100: asks to check", "in": {"ent": "firm", "ev": "retire", "money": 4000000, "cap": 2000000, "ltpct": 120}, "expect": {"empty": true, "emptySub": "~100%"}}
+ ]
+}

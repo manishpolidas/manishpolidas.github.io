@@ -73,7 +73,8 @@ def tools(ui):
         related=["depreciation-and-the-180-day-rule", "additional-depreciation-on-new-machinery"],
         next=[("business-capex-tax-calculator", "Tax saved on new machinery"),
               ("business-expense-calculator", "Business expense calculator"),
-              ("advance-tax-calculator", "Work out your advance tax")],
+              ("advance-tax-calculator", "Work out your advance tax"),
+              ("partner-exit-capital-gain-calculator", "Asset handed to a leaving partner? The firm’s gain", "en")],  # round-65 partner-exit-capital-gain-calculator
         assume="One block, tax year 2026-27, normal depreciation only (no additional depreciation), the asset used only "
                "for business, and the business run on books, not presumptive tax. Days are counted from the day an "
                "asset was first used to 31 March 2027, both days included.",

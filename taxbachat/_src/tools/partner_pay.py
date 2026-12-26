@@ -61,7 +61,8 @@ def tools(ui):
         related=["partner-salary-and-interest-from-a-firm", "business-expenses"],
         next=[("presumptive-tax-calculator", "Presumptive tax calculator"),
               ("tax-audit-checker", "Tax audit checker"),
-              ("business-expense-calculator", "What a business can deduct")],
+              ("business-expense-calculator", "What a business can deduct"),
+              ("partner-exit-capital-gain-calculator", "Partner leaving? The firm’s capital gain", "en")],  # round-65 partner-exit-capital-gain-calculator
         assume="Assumes the firm is assessed as a firm, the capital stayed the same all year, every working partner is "
                "an individual, and no other expense of the firm is added back. Treats the tick for the deed as covering "
                "both the pay and the interest.",

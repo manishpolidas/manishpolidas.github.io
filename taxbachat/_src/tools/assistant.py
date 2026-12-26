@@ -2369,6 +2369,21 @@ Q("company-mat", "biz", "Does my company pay minimum alternate tax (MAT), and ca
   kw="minimum alternate tax mat 115jb 115jaa book profit credit company 206 section 200 201 115baa",
   s=["itd"], ck="2026-12-26")
 # ---- END round-65 company-mat-calculator
+# ---- BEGIN round-65 partner-exit-capital-gain-calculator (firm's gain on reconstitution: section 67(10), old 45(4); section 8, old 9B)
+Q("partner-exit-firm-gain", "biz", "A partner is retiring and our firm is paying him more than his capital. Is the firm taxed?",
+  "It can be. Under section 67(10) of the Income-tax Act, 2025 (the old 45(4)), when a partner or member gets money or a "
+  "capital asset from a firm, LLP, AOP or BOI in connection with its reconstitution (a partner leaving, a new one joining "
+  "while others stay, or a change in shares), the firm has a capital gain of A = B + C - D: the money, plus the fair market "
+  "value of any asset, less the partner's capital balance. Increases in the capital account from revaluing assets or from "
+  "self-generated goodwill are left out of the balance. A negative figure is taken as zero. An asset handed over is also "
+  "treated as sold by the firm at its fair market value under section 8 (the old 9B), worked out separately. Rule 50 of the "
+  "Income-tax Rules, 2026 lets part of the gain be attributed to revalued assets the firm keeps, for a deduction when it sells them.",
+  tl=["partner-exit-capital-gain-calculator", "partner-remuneration-calculator", "business-asset-sale-calculator"],
+  alt=["partner retirement capital gain firm", "section 45(4) retiring partner", "section 9B firm", "reconstitution of firm tax",
+       "goodwill paid to retiring partner tax", "llp partner exit tax", "67(10) firm capital gain", "partner leaves firm pays more than capital"],
+  kw="partner retire retirement exit reconstitution firm llp capital account revaluation goodwill 45(4) 9B 67(10) section 8 capital gain",
+  s=["itd"], ck="2026-12-26")
+# ---- END round-65 partner-exit-capital-gain-calculator
 
 
 def _curly(x):

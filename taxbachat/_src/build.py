@@ -1559,6 +1559,11 @@ GUIDE_CALC.update({
     "no-return-at-75-with-pension-and-interest": ("senior-75-no-return-check", "whether you can skip the return at 75"),
 })
 # ---- END round-64 senior-75-no-return-check
+# ---- BEGIN round-64 tax-free-gain-room (GUIDE_CALC addition: how much gain to book before 31 March, with the unused basic exemption)
+GUIDE_CALC.update({
+    "harvest-long-term-gains": ("tax-free-gain-room", "how much gain you can book tax-free"),
+})
+# ---- END round-64 tax-free-gain-room
 
 
 def guide_calc(b):

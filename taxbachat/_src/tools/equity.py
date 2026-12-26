@@ -486,7 +486,8 @@ def tools(ui):
     out.append(dict(
         slug="tax-loss-harvesting-calculator",
         next=[("share-capital-gains-calculator", "Tax on the shares you sell"), ("advance-tax-calculator", "Advance tax on what is left"),
-              ("bonus-dividend-stripping-checker", "Bonus stripping: is a loss ignored?")],  # round-64 bonus-dividend-stripping-checker
+              ("bonus-dividend-stripping-checker", "Bonus stripping: is a loss ignored?"),  # round-64 bonus-dividend-stripping-checker
+              ("tax-free-gain-room", "Low other income? Your tax-free gain room", "en")],  # round-64 tax-free-gain-room
         group="invest",
         also=["tax"],
         order=13,

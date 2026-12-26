@@ -68,3 +68,4 @@ portal, presumptive, annual value). Many everyday loanwords are written in Perso
       income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = کمشنر (اپیل); Appellate Tribunal =
       اپیلیٹ ٹریبونل; rectification = دُرستی (rectification) ہُک حُکم; waiver application (section 440) = مٲفی ہٕنٛز درخواست (دفعہ 440). Check that the legal names
       read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.
+- [ ] `calc/property_buyer_checklist.py` (ks/property-buyer-checklist/: the property buyer tax checklist: TDS and its dates, the stamp duty value gap, the cash limit, the NRI seller). Terms: stamp duty value = سٹامپ ڈیوٹی قیمت (as in this package's property TDS page); seller = کِننہٕ وول; buyer = ہیٚنہٕ وول; non-resident = غٲر رہائشی (NRI); income from other sources = بیٚیَن ذٔریعَن نِشہِ آمدنی. Machine-assisted draft: check that the cash-limit and gap sentences read naturally right to left.

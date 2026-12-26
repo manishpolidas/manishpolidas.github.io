@@ -82,3 +82,4 @@ section numbers, form names (ITR-1, Form 16, Form 121), TDS, TCS, HRA, PF, NPS, 
       income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = ஆணையர் (மேல்முறையீடு); Appellate Tribunal =
       மேல்முறையீட்டுத் தீர்ப்பாயம்; rectification = திருத்த (rectification) உத்தரவு; waiver application (section 440) = தள்ளுபடி விண்ணப்பம் (பிரிவு 440). Check that the legal names
       read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.
+- [ ] `calc/property_buyer_checklist.py` (ta/property-buyer-checklist/: the property buyer tax checklist: TDS and its dates, the stamp duty value gap, the cash limit, the NRI seller). Terms: stamp duty value = முத்திரைக் கட்டண மதிப்பு (as in this package's property TDS page); seller = விற்பவர்; non-resident = வெளிநாட்டவர் (NRI); income from other sources = பிற மூலங்களிலிருந்து வருமானம். Check that the cash-limit and gap sentences read naturally.

@@ -90,3 +90,4 @@ speakers say them; replace any that have a common Maithili word.
       income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = आयुक्त (अपील); Appellate Tribunal =
       अपीलीय न्यायाधिकरण; rectification = सुधार (rectification) क आदेश; waiver application (section 440) = छूटक आवेदन (धारा 440). Check that the legal names
       read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.
+- [ ] `calc/property_buyer_checklist.py` (mai/property-buyer-checklist/: the property buyer tax checklist: TDS and its dates, the stamp duty value gap, the cash limit, the NRI seller). Terms: stamp duty value = स्टांप शुल्क मूल्य (as in this package's property TDS page); seller = बेचनिहार; non-resident = अनिवासी (NRI); income from other sources = आन स्रोत सँ आय. Check that the cash-limit and gap sentences read naturally.

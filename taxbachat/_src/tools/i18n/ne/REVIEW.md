@@ -83,3 +83,4 @@ Set STATUS to `"reviewed"` (with the date and reviewer below) only once every bo
       income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = आयुक्त (पुनरावेदन); Appellate Tribunal =
       पुनरावेदन न्यायाधिकरण; rectification = सच्याउने (rectification) आदेश; waiver application (section 440) = छुटको निवेदन (धारा 440). Check that the legal names
       read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.
+- [ ] `calc/property_buyer_checklist.py` (ne/property-buyer-checklist/: the property buyer tax checklist: TDS and its dates, the stamp duty value gap, the cash limit, the NRI seller). Terms: stamp duty value = स्टाम्प शुल्क मूल्य (as in this package's property TDS page); seller = बिक्रेता; non-resident = अनिवासी (NRI); income from other sources = अन्य स्रोतबाट आय. Check that the cash-limit and gap sentences read naturally.

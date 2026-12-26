@@ -98,3 +98,4 @@ Reviewed by: ________  Date: ________
       income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = आयुक्तः (अपील); Appellate Tribunal =
       अपीलीयन्यायाधिकरणम्; rectification = संशोधनस्य (rectification) आदेशः; waiver application (section 440) = क्षमायाः आवेदनम् (धारा 440). Check that the legal names
       read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.
+- [ ] `calc/property_buyer_checklist.py` (sa/property-buyer-checklist/: the property buyer tax checklist: TDS and its dates, the stamp duty value gap, the cash limit, the NRI seller). Terms: stamp duty value = मुद्राङ्कमूल्यम् (as in this package's property TDS page); seller = विक्रेता; buyer = क्रेता; non-resident = अनिवासी (NRI); income from other sources = अन्यस्रोतेभ्यः आयः. Machine-assisted draft: check that the cash-limit and gap sentences read naturally.

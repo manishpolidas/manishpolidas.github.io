@@ -69,3 +69,4 @@ below) only once every box is ticked.
       income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = ڪمشنر (اپيل); Appellate Tribunal =
       اپيليٽ ٽربيونل; rectification = درستگي (rectification) جو حڪم; waiver application (section 440) = معافي جي درخواست (دفعو 440). Check that the legal names
       read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.
+- [ ] `calc/property_buyer_checklist.py` (sd/property-buyer-checklist/: the property buyer tax checklist: TDS and its dates, the stamp duty value gap, the cash limit, the NRI seller). Terms: stamp duty value = اسٽامپ ڊيوٽي قيمت (as in this package's property TDS page); seller = وڪڻندڙ; buyer = خريدار; non-resident = غير رهاڪو (NRI); income from other sources = ٻين ذريعن مان آمدني. Machine-assisted draft: check that the cash-limit and gap sentences read naturally right to left.

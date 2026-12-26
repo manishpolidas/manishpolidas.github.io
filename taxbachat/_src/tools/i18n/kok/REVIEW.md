@@ -83,3 +83,4 @@ stay in Latin letters (TDS, HRA, PF, NPS, ITR-2, Form 16, Form 141, 80C).
       income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = आयुक्त (अपील); Appellate Tribunal =
       अपील न्यायाधिकरण; rectification = सुदारणेचो (rectification) आदेश; waiver application (section 440) = माफेचो अर्ज (कलम 440). Check that the legal names
       read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.
+- [ ] `calc/property_buyer_checklist.py` (kok/property-buyer-checklist/: the property buyer tax checklist: TDS and its dates, the stamp duty value gap, the cash limit, the NRI seller). Terms: stamp duty value = मुद्रांक शुल्क मोल (as in this package's property TDS page); seller = विकपी; non-resident = अनिवासी (NRI); income from other sources = हेर स्रोतांतल्यान उत्पन्न. Check that the cash-limit and gap sentences read naturally.

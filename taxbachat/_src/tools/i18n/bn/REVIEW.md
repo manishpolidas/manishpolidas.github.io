@@ -80,3 +80,4 @@ Loanwords kept in Bengali script on purpose: ক্যালকুলেটর, 
       income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = কমিশনার (আপিল); Appellate Tribunal =
       আপিল ট্রাইব্যুনাল; rectification = সংশোধনের (rectification) আদেশ; waiver application (section 440) = মকুবের আবেদন (ধারা 440). Check that the legal names
       read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.
+- [ ] `calc/property_buyer_checklist.py` (bn/property-buyer-checklist/: the property buyer tax checklist: TDS and its dates, the stamp duty value gap, the cash limit, the NRI seller). Terms: stamp duty value = স্ট্যাম্প ডিউটি মূল্য (as in this package's property TDS page); seller = বিক্রেতা; non-resident = অনাবাসী (NRI); income from other sources = অন্যান্য উৎস থেকে আয়. Check that the cash-limit and gap sentences read naturally.

@@ -78,3 +78,4 @@ GST, SIP, SWP, NAV, STT, VDA, LLP, ESOP, RSU, CAGR, XIRR, JSON, CSV, PDF, Excel,
       income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = કમિશનર (અપીલ); Appellate Tribunal =
       અપીલ ટ્રિબ્યુનલ; rectification = સુધારાનો (rectification) આદેશ; waiver application (section 440) = માફીની અરજી (કલમ 440). Check that the legal names
       read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.
+- [ ] `calc/property_buyer_checklist.py` (gu/property-buyer-checklist/: the property buyer tax checklist: TDS and its dates, the stamp duty value gap, the cash limit, the NRI seller). Terms: stamp duty value = સ્ટેમ્પ ડ્યૂટી મૂલ્ય (as in this package's property TDS page); seller = વેચનાર; non-resident = બિનનિવાસી (NRI); income from other sources = અન્ય સ્રોતોમાંથી આવક. Check that the cash-limit and gap sentences read naturally.

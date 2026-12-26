@@ -1925,6 +1925,22 @@ Q("appeal-deadline-fee", "filing", "What is the last date and the fee to appeal 
   kw="appeal commissioner appeals cit(a) jcit tribunal itat deadline last date fee form 99 115 358 362 249 253 delay condonation",
   s=["itd"], ck="2026-12-25")
 # ---- END round-64 appeal-deadline-and-fee-calculator
+# ---- BEGIN round-64 property-buyer-checklist (sections 393(1) item 3(i), 393(2), 92(2)(m), 185 of the 2025 Act; rule 218(3))
+Q("property-buyer-tax-steps", "invest", "What tax steps do I take when I buy a house or flat?",
+  "Get the seller’s PAN first. For a resident seller, deduct TDS of 1% of the price or the stamp duty value, whichever is "
+  "higher, when either is ₹50 lakh or more (section 393(1), Table serial number 3(i), old 194-IA), from every payment. Pay it "
+  "with Form 141 on the e-filing portal within thirty days from the end of the month you deduct, and give the seller Form 132 "
+  "within fifteen days after that. For a non-resident seller the TDS is at the capital gains rate on the whole price (section "
+  "393(2), old 195). If the stamp duty value is more than the price by more than the higher of ₹50,000 and 10% of the price, "
+  "the whole gap is your income (section 92(2)(m), old 56(2)(x)). The seller may not take ₹20,000 or more in cash for the "
+  "property, the advance included (section 185, old 269SS).",
+  tl=["property-buyer-checklist", "property-purchase-tds-calculator", "property-deal-value-gap-checker"],
+  alt=["buying a house tax", "buying flat tax checklist", "tax steps when buying property", "buyer tds property",
+       "form 26qb", "tds on property purchase due date", "stamp duty value more than price buyer", "cash payment for property",
+       "ghar kharidne par tds", "nri se ghar kharidna tds"],
+  kw="buy buyer purchase house flat plot property tds 194ia 393 form 141 132 stamp duty value circle rate gap cash 185 269ss nri seller",
+  s=["efile"], ck="2026-12-25")
+# ---- END round-64 property-buyer-checklist
 
 
 def _curly(x):

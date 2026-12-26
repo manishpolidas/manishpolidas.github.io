@@ -102,3 +102,4 @@ and ITR numbers, section numbers, "e-filing", TRACES, WhatsApp, Excel.
       income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = ಆಯುಕ್ತರು (ಮೇಲ್ಮನವಿ); Appellate Tribunal =
       ಮೇಲ್ಮನವಿ ನ್ಯಾಯಮಂಡಳಿ; rectification = ತಿದ್ದುಪಡಿ (rectification) ಆದೇಶ; waiver application (section 440) = ಮನ್ನಾ ಅರ್ಜಿ (ಸೆಕ್ಷನ್ 440). Check that the legal names
       read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.
+- [ ] `calc/property_buyer_checklist.py` (kn/property-buyer-checklist/: the property buyer tax checklist: TDS and its dates, the stamp duty value gap, the cash limit, the NRI seller). Terms: stamp duty value = ಸ್ಟ್ಯಾಂಪ್ ಡ್ಯೂಟಿ ಮೌಲ್ಯ (as in this package's property TDS page); seller = ಮಾರಾಟಗಾರ; non-resident = ಅನಿವಾಸಿ (NRI); income from other sources = ಇತರ ಮೂಲಗಳಿಂದ ಆದಾಯ. Check that the cash-limit and gap sentences read naturally.

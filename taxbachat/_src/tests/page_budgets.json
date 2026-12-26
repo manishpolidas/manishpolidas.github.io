@@ -1053,6 +1053,11 @@
    "raw": 427008,
    "gz": 133120,
    "why": "every break with an amount (tb-data b, about 65 KB) and the search list (about 53 KB); the plan is worked out in the browser"
+  },
+  "hi/property-buyer-checklist/": {
+   "raw": 880640,
+   "gz": 214016,
+   "why": "round-64 property-buyer-checklist: the Hindi page with the shared Hindi runtime, plus the four engines it calls (property purchase TDS, NRI property TDS, value gap, cash rules), as hi/appeal-deadline-and-fee-calculator/"
   }
  },
  "keep": {

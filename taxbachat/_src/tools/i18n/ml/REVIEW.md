@@ -97,3 +97,4 @@ Transliterated: റീഫണ്ട്, റിട്ടേൺ, ഫയൽ ചെ�
       income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = കമ്മീഷണർ (അപ്പീൽസ്); Appellate Tribunal =
       അപ്പലേറ്റ് ട്രൈബ്യൂണൽ; rectification = തിരുത്തൽ (rectification) ഉത്തരവ്; waiver application (section 440) = ഇളവ് അപേക്ഷ (വകുപ്പ് 440). Check that the legal names
       read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.
+- [ ] `calc/property_buyer_checklist.py` (ml/property-buyer-checklist/: the property buyer tax checklist: TDS and its dates, the stamp duty value gap, the cash limit, the NRI seller). Terms: stamp duty value = സ്റ്റാമ്പ് ഡ്യൂട്ടി മൂല്യം (as in this package's property TDS page); seller = വിൽപ്പനക്കാരൻ; non-resident = പ്രവാസി (NRI); income from other sources = മറ്റ് സ്രോതസ്സുകളിൽ നിന്നുള്ള വരുമാനം. Check that the cash-limit and gap sentences read naturally.

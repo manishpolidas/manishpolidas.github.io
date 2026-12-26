@@ -106,3 +106,4 @@ calculator, browser, device, profile, link, print, download. Kept in Latin: code
       income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = ꯀꯃꯤꯁꯟꯅꯔ (ꯑꯄꯤꯜ); Appellate Tribunal =
       ꯑꯄꯤꯂꯦꯠ ꯇ꯭ꯔꯥꯏꯕ꯭ꯌꯨꯅꯥꯜ; rectification = ꯁꯦꯃꯗꯣꯛꯄꯒꯤ (rectification) ꯑꯣꯔꯗꯔ; waiver application (section 440) = ꯊꯥꯗꯣꯛꯅꯕ ꯑꯔꯖꯤ (ꯁꯦꯛꯁꯟ 440). Check that the legal names
       read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.
+- [ ] `calc/property_buyer_checklist.py` (mni/property-buyer-checklist/: the property buyer tax checklist: TDS and its dates, the stamp duty value gap, the cash limit, the NRI seller). Terms: stamp duty value = ꯁ꯭ꯇꯥꯝꯞ ꯗ꯭ꯌꯨꯇꯤ ꯃꯃꯜ (as in this package's property TDS page); seller = ꯌꯣꯟꯕ ꯃꯤ; buyer = ꯂꯩꯕ ꯃꯤ; cash = ꯀ꯭ꯌꯥꯁ; non-resident = ꯅꯣꯟ-ꯔꯦꯁꯤꯗꯦꯟꯠ (NRI). Machine-assisted draft: check that the cash-limit and gap sentences read naturally in Meetei Mayek.

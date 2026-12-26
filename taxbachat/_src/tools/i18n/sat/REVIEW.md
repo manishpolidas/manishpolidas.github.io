@@ -105,3 +105,4 @@ in brackets after the Santali (cess, surcharge, presumptive tax, belated, revise
       income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = ᱠᱚᱢᱤᱥᱱᱟᱨ (ᱟᱯᱤᱞ); Appellate Tribunal =
       ᱟᱯᱤᱞ ᱴᱨᱟᱭᱵᱭᱩᱱᱟᱞ; rectification = ᱥᱩᱫᱷᱨᱟᱹᱣ (rectification) ᱨᱮᱭᱟᱜ ᱦᱩᱠᱩᱢ; waiver application (section 440) = ᱪᱷᱟᱲ ᱨᱮᱭᱟᱜ ᱟᱨᱡᱤ (ᱫᱷᱟᱨᱟ 440). Check that the legal names
       read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.
+- [ ] `calc/property_buyer_checklist.py` (sat/property-buyer-checklist/: the property buyer tax checklist: TDS and its dates, the stamp duty value gap, the cash limit, the NRI seller). Terms: stamp duty value = ᱤᱥᱴᱟᱢᱯ ᱰᱤᱩᱴᱤ ᱫᱟᱢ (as in this package's property TDS page); seller = ᱟᱠᱷᱨᱤᱧ ᱦᱚᱲ; buyer = ᱠᱤᱨᱤᱧ ᱦᱚᱲ; cash = ᱱᱟᱜᱟᱫ; income = ᱟᱨᱡᱟᱣ; non-resident = ᱱᱟᱱ-ᱨᱮᱡᱤᱰᱮᱱᱴ (NRI). Machine-assisted draft: check that the cash-limit and gap sentences read naturally in Ol Chiki.

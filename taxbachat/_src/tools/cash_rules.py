@@ -164,7 +164,8 @@ def tools(ui):
         next=[("gift-tax-calculator", "Is a gift taxable?"),
               ("marriage-expense-planner", "Plan a wedding budget"),
               ("business-expense-calculator", "Business expenses and cash payments"),
-              ("unexplained-cash-tax-calculator", "Asked to explain a deposit or cash?", "en")],
+              ("unexplained-cash-tax-calculator", "Asked to explain a deposit or cash?", "en"),
+              ("property-buyer-checklist", "Buying a home? The buyer’s tax checklist")],  # round-64 property-buyer-checklist
         sources=[ACT, RULES], verified=VERIFIED,
     )
     return [t]

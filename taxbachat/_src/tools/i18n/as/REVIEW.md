@@ -87,3 +87,4 @@ NPS, CTC, PAN, UPI, AIS, ITR-1..4, Form 16/26AS/121/130/141, section numbers (80
       income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = কমিছনাৰ (আপীল); Appellate Tribunal =
       আপীল ট্ৰাইবিউনেল; rectification = সংশোধনৰ (rectification) আদেশ; waiver application (section 440) = ৰেহাইৰ আবেদন (ধাৰা 440). Check that the legal names
       read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.
+- [ ] `calc/property_buyer_checklist.py` (as/property-buyer-checklist/: the property buyer tax checklist: TDS and its dates, the stamp duty value gap, the cash limit, the NRI seller). Terms: stamp duty value = ষ্টাম্প মাচুল মূল্য (as in this package's property TDS page); seller = বিক্ৰেতা; non-resident = অনাবাসী (NRI); income from other sources = অন্য উৎসৰ পৰা আয়. Check that the cash-limit and gap sentences read naturally.

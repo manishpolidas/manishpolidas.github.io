@@ -98,3 +98,4 @@ statutory quotations on the TDS late-fee page ("every month or part of a month",
       income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = କମିଶନର (ଅପିଲ); Appellate Tribunal =
       ଅପିଲେଟ ଟ୍ରିବ୍ୟୁନାଲ; rectification = ସଂଶୋଧନ (rectification) ଆଦେଶ; waiver application (section 440) = ଛାଡ଼ ଆବେଦନ (ଧାରା 440). Check that the legal names
       read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.
+- [ ] `calc/property_buyer_checklist.py` (or/property-buyer-checklist/: the property buyer tax checklist: TDS and its dates, the stamp duty value gap, the cash limit, the NRI seller). Terms: stamp duty value = ଷ୍ଟାମ୍ପ ଶୁଳ୍କ ମୂଲ୍ୟ (as in this package's property TDS page); seller = ବିକ୍ରେତା; non-resident = ଅଣ-ବାସିନ୍ଦା (NRI); income from other sources = ଅନ୍ୟ ଉତ୍ସରୁ ଆୟ. Check that the cash-limit and gap sentences read naturally.

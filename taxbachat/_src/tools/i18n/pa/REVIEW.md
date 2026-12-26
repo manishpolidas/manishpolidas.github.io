@@ -84,3 +84,4 @@ Form 16, section numbers, TaxBachat, WhatsApp.
       income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = ਕਮਿਸ਼ਨਰ (ਅਪੀਲ); Appellate Tribunal =
       ਅਪੀਲੀ ਟ੍ਰਿਬਿਊਨਲ; rectification = ਸੋਧ (rectification) ਦਾ ਹੁਕਮ; waiver application (section 440) = ਮੁਆਫ਼ੀ ਦੀ ਅਰਜ਼ੀ (ਧਾਰਾ 440). Check that the legal names
       read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.
+- [ ] `calc/property_buyer_checklist.py` (pa/property-buyer-checklist/: the property buyer tax checklist: TDS and its dates, the stamp duty value gap, the cash limit, the NRI seller). Terms: stamp duty value = ਸਟੈਂਪ ਡਿਊਟੀ ਮੁੱਲ (as in this package's property TDS page); seller = ਵੇਚਣ ਵਾਲਾ; non-resident = ਗ਼ੈਰ-ਨਿਵਾਸੀ (NRI); income from other sources = ਹੋਰ ਸਰੋਤਾਂ ਤੋਂ ਆਮਦਨ. Check that the cash-limit and gap sentences read naturally.

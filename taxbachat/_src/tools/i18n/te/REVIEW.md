@@ -90,3 +90,4 @@ English terms in brackets after the Telugu word (e.g. "రిబేట్ (rebat
       income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = కమిషనర్ (అప్పీల్స్); Appellate Tribunal =
       అప్పిలేట్ ట్రైబ్యునల్; rectification = సవరణ (rectification) ఉత్తర్వు; waiver application (section 440) = మినహాయింపు దరఖాస్తు (సెక్షన్ 440). Check that the legal names
       read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.
+- [ ] `calc/property_buyer_checklist.py` (te/property-buyer-checklist/: the property buyer tax checklist: TDS and its dates, the stamp duty value gap, the cash limit, the NRI seller). Terms: stamp duty value = స్టాంప్ డ్యూటీ విలువ (as in this package's property TDS page); seller = అమ్మకందారు; non-resident = ప్రవాసి (NRI); income from other sources = ఇతర వనరుల నుండి ఆదాయం. Check that the cash-limit and gap sentences read naturally.

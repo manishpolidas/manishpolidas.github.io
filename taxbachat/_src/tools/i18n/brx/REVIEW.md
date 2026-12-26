@@ -100,3 +100,4 @@ sentences in `runtime.py` (the block after "Bodo: lines of Copy result") as a re
       income tax appeal, sections 358 and 362). Terms chosen: Commissioner (Appeals) = कमिसनार (आपिल); Appellate Tribunal =
       आपिल ट्राइबुनाल; rectification = सुजुनायनि (rectification) हुकुम; waiver application (section 440) = निमाहा होनायनि आबेदन (दफा 440). Check that the legal names
       read naturally and that "notice of demand" and "grounds of appeal" in brackets are clear.
+- [ ] `calc/property_buyer_checklist.py` (brx/property-buyer-checklist/: the property buyer tax checklist: TDS and its dates, the stamp duty value gap, the cash limit, the NRI seller). Terms: stamp duty value = स्टाम्प फि दाम (as in this package's property TDS page); seller = फानग्रा; buyer = बायग्रा; non-resident = थाग्रा नङा (NRI); income from other sources = गुबुन फुंखानिफ्राय आय. Machine-assisted draft: check that the cash-limit and gap sentences read naturally.

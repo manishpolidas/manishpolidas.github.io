@@ -1597,6 +1597,11 @@ GUIDE_CALC.update({
     "preliminary-expenses-over-five-years": ("preliminary-expenses-writeoff-calculator", "five-year write-off of set-up costs"),
 })
 # ---- END round-65 preliminary-expenses-writeoff-calculator
+# ---- BEGIN round-65 reverse-mortgage-calculator (section 70(1)(zh) and Schedule III Sl. No. 35, old 47(xvi) and 10(43): the calculator works out the payout)
+GUIDE_CALC.update({
+    "reverse-mortgage": ("reverse-mortgage-calculator", "the payout and loan balance"),
+})
+# ---- END round-65 reverse-mortgage-calculator
 
 
 def guide_calc(b):

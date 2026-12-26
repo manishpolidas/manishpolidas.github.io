@@ -137,7 +137,8 @@ def tools(ui):
         next=[("amt-calculator", "Alternate minimum tax on an LLP’s holiday years"),
               ("business-structure-tax-comparison", "Company, LLP or firm: tax compared"),
               ("loss-carry-forward-register", "Track losses carried forward"),
-              ("company-mat-calculator", "A company: MAT on book profit in the holiday years", "en")],  # round-65 company-mat-calculator
+              ("company-mat-calculator", "A company: MAT on book profit in the holiday years", "en"),  # round-65 company-mat-calculator
+              ("company-loss-shareholding-checker", "Funding round or share sale: do the old losses survive?", "en")],  # round-65 company-loss-shareholding-checker
         assume=f"Assumes the startup business is the only income, a company is taxed at {pc(E['company']['rate'])} "
                f"and an LLP at {pc(E['firm']['rate'])} with surcharge and cess, a company’s book profit equals its "
                "profit, and the turnover stays over the limit once it has crossed it. Years before 2026-27 can’t "

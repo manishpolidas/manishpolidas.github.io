@@ -151,6 +151,7 @@ def tools(ui):
               ("startup-tax-holiday-planner", "Startup company or LLP? Plan the tax holiday", "en"),  # round-65 startup-tax-holiday-planner
               ("company-loan-to-shareholder-checker", "Borrowing from your company: deemed dividend check", "en"),  # round-65 company-loan-to-shareholder-checker
               ("company-mat-calculator", "Company on normal rates: minimum alternate tax on book profit", "en"),  # round-65 company-mat-calculator
+              ("company-loss-shareholding-checker", "Selling shares or a partner leaving: do the old losses survive?", "en"),  # round-65 company-loss-shareholding-checker
               ("new-employee-deduction-calculator", "The extra 30% for new employees, by business type", "en")],  # round-65 new-employee-deduction-calculator
         assume="Assumes every owner is a resident individual with equal shares and the same other income, the firm is "
                "taxed as a firm with a deed that authorises the pay and interest, the company is a domestic company "

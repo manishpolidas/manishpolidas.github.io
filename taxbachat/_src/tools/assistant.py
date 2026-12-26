@@ -2550,6 +2550,20 @@ Q("tenancy-surrender-tax", "invest", "My landlord is paying me to give up my ren
   kw="tenancy tenant pagdi pagri surrender vacate relinquishment landlord developer redevelopment compensation 90(3) 55(2)(a) capital gain",
   s=["itd"], ck="2026-12-26")
 # ---- END round-65 tenancy-surrender-compensation-calculator
+# ---- BEGIN round-65 huf-partition-checker (section 315, old 171; 70(1)(a), 73(1), 92(3)(g))
+Q("huf-partition", "family", "Is an HUF partition taxed, and when does income-tax recognise it?",
+  "Sharing out an HUF's capital assets on a total or partial partition is not a transfer (section 70(1)(a) of the "
+  "Income-tax Act, 2025, old 47(i)), and what a member receives is not a taxable gift (section 92(3)(g)). Each member "
+  "carries over the previous owner's cost and holding period (section 73(1), Table item 1). But a family assessed as an "
+  "HUF stays one until the Assessing Officer records a finding of partition (section 315, old 171); dividing only the "
+  "income, or a mere severance of status, is not a partition, and a partial partition after 31 December 1978 is not "
+  "recognised. Members stay jointly and severally liable for the family's tax up to the partition.",
+  tl=["huf-partition-checker", "inherited-gifted-asset-cost-finder"],
+  alt=["huf partition tax", "partition of huf income tax", "partial partition huf", "section 171 income tax",
+       "huf dissolution tax", "ancestral property partition tax", "severance of status huf", "huf ka batwara tax"],
+  kw="huf partition section 315 171 partial partition 1978 severance of status physical division 70(1)(a) 47(i) joint and several liability karta members cost previous owner",
+  s=["itd"], ck="2026-12-26")
+# ---- END round-65 huf-partition-checker
 
 
 def _curly(x):

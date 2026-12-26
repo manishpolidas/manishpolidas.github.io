@@ -297,7 +297,8 @@ def _huf(ui):
         form=form, script="t/fam-huf.js", css=CSS,
         example={"rent": "600000", "oth": "100000", "c80": "150000", "d80": "25000", "k_inc": "2400000", "k_reg": "new"},
         who=["highearner", "inv", "parent"],
-        next=[("gift-tax-calculator", "Tax on gifts to the HUF"), ("income-tax-calculator", "Your own income tax"), ("which-itr-form", "Which ITR form?")],
+        next=[("gift-tax-calculator", "Tax on gifts to the HUF"), ("income-tax-calculator", "Your own income tax"), ("which-itr-form", "Which ITR form?"),
+              ("huf-partition-checker", "Splitting the HUF: is the partition recognised?", "en")],  # round-65 huf-partition-checker
         related=["huf-as-a-separate-taxpayer", "avoid-clubbing-with-your-spouse", "gifts-from-relatives", "section-80c", "health-insurance-80d",
                  "money-from-your-huf"],
         empty="Enter the HUF’s income to see its tax.",

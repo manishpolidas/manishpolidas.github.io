@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 231,
+ "count": 232,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -3730,6 +3730,37 @@
     "goal": "2000000"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "bond-debenture-tax-calculator",
+   "name": "Bond and debenture tax calculator",
+   "group": "invest",
+   "blurb": "Listed, unlisted, market-linked or zero-coupon: short or long-term, the tax on the gain and on the interest, and the TDS.",
+   "url": "https://manishpolidas.github.io/taxbachat/bond-debenture-tax-calculator/",
+   "keywords": [
+    "bond tax",
+    "debenture tax",
+    "listed bond capital gains",
+    "unlisted bond tax",
+    "market linked debenture tax",
+    "mld tax",
+    "zero coupon bond tax",
+    "section 50aa",
+    "section 76",
+    "bond interest tds",
+    "193 tds",
+    "ncd tax"
+   ],
+   "example": {
+    "kind": "listed",
+    "bdate": "2025-01-10",
+    "cost": "500000",
+    "sdate": "2026-09-15",
+    "proceeds": "560000",
+    "intr": "40000",
+    "salary": "1500000"
+   },
+   "empty": "Pick what you held and enter the dates and the amounts."
   },
   {
    "slug": "capital-gain-type-finder",

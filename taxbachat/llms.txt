@@ -367,6 +367,7 @@ Each runs in the browser; nothing you type leaves it.
 - [Donations deduction calculator](https://manishpolidas.github.io/taxbachat/donation-deduction-calculator/): Donations to charities, PM CARES, research and political parties: the deduction after the 50%, 10% and cash rules, and the tax saved.
 - [Gold tax calculator](https://manishpolidas.github.io/taxbachat/gold-tax-calculator/): Tax on selling gold, jewellery, gold ETFs and funds, digital gold and Sovereign Gold Bonds, with the new bond rule.
 - [Life insurance cover calculator](https://manishpolidas.github.io/taxbachat/life-insurance-cover-calculator/): How much term cover your family needs by two methods, less what you already have, and when a policy’s payout is tax-free.
+- [Bond and debenture tax calculator](https://manishpolidas.github.io/taxbachat/bond-debenture-tax-calculator/): Listed, unlisted, market-linked or zero-coupon: short or long-term, the tax on the gain and on the interest, and the TDS.
 - [Is my gain short-term or long-term?](https://manishpolidas.github.io/taxbachat/capital-gain-type-finder/): Enter what you sold and the two dates. See the holding period, whether the gain is short-term or long-term, and the calculator to use.
 - [Inflation calculator](https://manishpolidas.github.io/taxbachat/inflation-calculator/): What an amount will cost in future, what a past amount is worth today, and the Cost Inflation Index table for capital gains, 2001-02 to 2026-27.
 - [Is my farmland sale taxed?](https://manishpolidas.github.io/taxbachat/farmland-sale-checker/): Enter the nearby towns’ populations and distances. See if your agricultural land is a capital asset, why, and what to do next.
@@ -580,6 +581,7 @@ The site in Indian languages. Each page is its English page with the words trans
 - [छूटी फ़ाइलिंग पर आयकर फ़ीस और जुर्माने: रक़म और अधिकतम सीमा | TaxBachat](https://manishpolidas.github.io/taxbachat/hi/compliance-penalty-finder/): रिटर्न, TDS स्टेटमेंट, टैक्स ऑडिट, SFT या नोटिस छूट गया? आयकर अधिनियम, 2025 के तहत फ़ीस या जुर्माना, उसकी अधिकतम सीमा और धारा।
 - [बोनस शेयर, राइट्स इश्यू और डीमर्जर: लागत और होल्डिंग की तारीख़ | TaxBachat](https://manishpolidas.github.io/taxbachat/hi/corporate-action-cost-calculator/): बोनस इश्यू, राइट्स इश्यू या डीमर्जर के बाद हर लॉट की लागत और होल्डिंग की तारीख़, 2025 के अधिनियम की धारा 90(6), 73 और 2(101) के हिसाब से।
 - [बोनस और डिविडेंड स्ट्रिपिंग: क्या आपका घाटा नज़रअंदाज़ होगा? (धारा 175), हिन्दी में | TaxBachat](https://manishpolidas.github.io/taxbachat/hi/bonus-dividend-stripping-checker/): रिकॉर्ड तारीख से ठीक पहले शेयर या यूनिट खरीदे और घाटे में बेचे? देखें क्या धारा 175 घाटा नज़रअंदाज़ करती है और बोनस यूनिट को कितनी लागत मिलती है।
+- [बॉन्ड और डिबेंचर पर कर कैलकुलेटर: सूचीबद्ध, गैर-सूचीबद्ध, मार्केट-लिंक्ड, हिन्दी में | TaxBachat](https://manishpolidas.github.io/taxbachat/hi/bond-debenture-tax-calculator/): बॉन्ड, डिबेंचर, मार्केट-लिंक्ड डिबेंचर या ज़ीरो-कूपन बॉन्ड बेचा या भुनाया? देखें लाभ अल्पकालिक है या दीर्घकालिक, उस पर और ब्याज पर कितना कर बनता है।
 - [विनिर्माताओं के लिए नई मशीनरी पर 20% अतिरिक्त मूल्यह्रास (2026-27) | TaxBachat](https://manishpolidas.github.io/taxbachat/hi/additional-depreciation-on-new-machinery/): माल बनाने वाला या बिजली का कारोबार नए प्लांट और मशीनरी की लागत का 20% अतिरिक्त उसी साल घटा सकता है जिस साल वह इस्तेमाल में आए, पुरानी व्यवस्था में।
 - [किसानों के प्रशिक्षण पर कारोबार का ख़र्च घटता है (2026-27) | TaxBachat](https://manishpolidas.github.io/taxbachat/hi/agricultural-extension-project/): जो व्यवसाय किसानों के प्रशिक्षण और मार्गदर्शन की CBDT से अधिसूचित परियोजना चलाता है, वह पुरानी व्यवस्था में उस पर हुआ ख़र्च, ज़मीन और इमारतों को छोड़कर, घटा सकता है।
 - [जैव-अपघटनीय कचरे के कारोबार के लिए पाँच कर-मुक्त साल (2026-27) | TaxBachat](https://manishpolidas.github.io/taxbachat/hi/biodegradable-waste-business/): जैविक कचरे (biodegradable waste) से बिजली, जैव-उर्वरक, बायो-गैस या ईंधन की गोलियाँ (pellets) बनाने का मुनाफ़ा, पुरानी व्यवस्था में, पहले पाँच साल पूरा घटाया जाता है।
@@ -689,6 +691,7 @@ The site in Indian languages. Each page is its English page with the words trans
 - [সময়মতো জমা না দিলে আয়কর ফি ও জরিমানা: অঙ্ক এবং সর্বোচ্চ সীমা | TaxBachat](https://manishpolidas.github.io/taxbachat/bn/compliance-penalty-finder/): রিটার্ন, TDS স্টেটমেন্ট, ট্যাক্স অডিট, SFT বা নোটিস বাদ পড়েছে? আয়কর আইন, 2025 অনুযায়ী ফি বা জরিমানা, তার সর্বোচ্চ সীমা আর ধারা।
 - [বোনাস শেয়ার, রাইটস ইস্যু ও ডিমার্জার: খরচ আর ধরে রাখার তারিখ | TaxBachat](https://manishpolidas.github.io/taxbachat/bn/corporate-action-cost-calculator/): বোনাস ইস্যু, রাইটস ইস্যু বা ডিমার্জারের পর প্রতিটি লটের খরচ আর ধরে রাখার তারিখ, 2025 সালের আইনের ধারা 90(6), 73 ও 2(101) অনুযায়ী।
 - [বোনাস ও ডিভিডেন্ড স্ট্রিপিং: আপনার লোকসান কি ধরা হবে না? (ধারা 175), বাংলায় | TaxBachat](https://manishpolidas.github.io/taxbachat/bn/bonus-dividend-stripping-checker/): রেকর্ড তারিখের ঠিক আগে শেয়ার বা ইউনিট কিনে লোকসানে বেচেছেন? দেখুন ধারা 175 লোকসান ধরে কি না, আর বোনাস ইউনিটের খরচ কত হয়।
+- [বন্ড ও ডিবেঞ্চারে কর ক্যালকুলেটর: তালিকাভুক্ত, অতালিকাভুক্ত, মার্কেট-লিঙ্কড, বাংলায় | TaxBachat](https://manishpolidas.github.io/taxbachat/bn/bond-debenture-tax-calculator/): বন্ড, ডিবেঞ্চার, মার্কেট-লিঙ্কড ডিবেঞ্চার বা জিরো-কুপন বন্ড বিক্রি বা রিডিম করেছেন? দেখুন লাভ স্বল্পমেয়াদি না দীর্ঘমেয়াদি, তার ওপর আর সুদের ওপর কত কর।
 
 ### मराठी (Marathi, mr)
 
@@ -731,6 +734,7 @@ The site in Indian languages. Each page is its English page with the words trans
 - [चुकलेल्या फायलिंगवरील आयकर शुल्क आणि दंड: रक्कम आणि कमाल मर्यादा | TaxBachat](https://manishpolidas.github.io/taxbachat/mr/compliance-penalty-finder/): रिटर्न, TDS स्टेटमेंट, टॅक्स ऑडिट, SFT किंवा नोटीस चुकली? आयकर कायदा, 2025 नुसार शुल्क किंवा दंड, त्याची कमाल मर्यादा आणि कलम.
 - [बोनस शेअर, राइट्स इश्यू आणि डीमर्जर: खर्च आणि धारणेची तारीख | TaxBachat](https://manishpolidas.github.io/taxbachat/mr/corporate-action-cost-calculator/): बोनस इश्यू, राइट्स इश्यू किंवा डीमर्जरनंतर प्रत्येक लॉटचा खर्च आणि धारणेची तारीख, 2025 च्या कायद्याच्या कलम 90(6), 73 आणि 2(101) नुसार.
 - [बोनस आणि डिव्हिडंड स्ट्रिपिंग: तुमचा तोटा दुर्लक्षित होईल का? (कलम 175), मराठीत | TaxBachat](https://manishpolidas.github.io/taxbachat/mr/bonus-dividend-stripping-checker/): रेकॉर्ड तारखेच्या अगदी आधी शेअर किंवा युनिट घेऊन तोट्यात विकले? कलम 175 तोटा दुर्लक्षित करते का आणि बोनस युनिटला किती खर्च मिळतो ते पाहा.
+- [बाँड आणि डिबेंचरवरील कर कॅल्क्युलेटर: सूचीबद्ध, असूचीबद्ध, मार्केट-लिंक्ड, मराठीत | TaxBachat](https://manishpolidas.github.io/taxbachat/mr/bond-debenture-tax-calculator/): बाँड, डिबेंचर, मार्केट-लिंक्ड डिबेंचर किंवा झिरो-कूपन बाँड विकला किंवा रिडीम केला? नफा अल्पकालीन की दीर्घकालीन, त्यावर आणि व्याजावर किती कर ते पाहा.
 
 ### తెలుగు (Telugu, te)
 
@@ -773,6 +777,7 @@ The site in Indian languages. Each page is its English page with the words trans
 - [తప్పిన ఫైలింగ్‌పై ఆదాయపు పన్ను ఫీజులు, జరిమానాలు: మొత్తం, గరిష్ఠ పరిమితి | TaxBachat](https://manishpolidas.github.io/taxbachat/te/compliance-penalty-finder/): రిటర్న్, TDS స్టేట్‌మెంట్, ట్యాక్స్ ఆడిట్, SFT లేదా నోటీసు తప్పిందా? ఆదాయపు పన్ను చట్టం, 2025 ప్రకారం ఫీజు లేదా జరిమానా, గరిష్ఠ పరిమితి, సెక్షన్.
 - [బోనస్ షేర్లు, రైట్స్ ఇష్యూ, డీమర్జర్: ఖర్చు, కలిగి ఉన్న తేదీ | TaxBachat](https://manishpolidas.github.io/taxbachat/te/corporate-action-cost-calculator/): బోనస్ ఇష్యూ, రైట్స్ ఇష్యూ లేదా డీమర్జర్ తర్వాత ప్రతి లాట్ ఖర్చు, కలిగి ఉన్న తేదీ, 2025 చట్టంలోని సెక్షన్ 90(6), 73, 2(101) ప్రకారం.
 - [బోనస్, డివిడెండ్ స్ట్రిప్పింగ్: మీ నష్టం లెక్కలోకి రాదా? (సెక్షన్ 175), తెలుగులో | TaxBachat](https://manishpolidas.github.io/taxbachat/te/bonus-dividend-stripping-checker/): రికార్డ్ తేదీకి కొద్దిగా ముందు షేర్లు లేదా యూనిట్లు కొని నష్టానికి అమ్మారా? సెక్షన్ 175 నష్టాన్ని వదిలేస్తుందా, బోనస్ యూనిట్లకు ఎంత ఖర్చు వస్తుందో చూడండి.
+- [బాండ్లు, డిబెంచర్లపై పన్ను కాలిక్యులేటర్: లిస్టెడ్, లిస్ట్ కాని, మార్కెట్-లింక్డ్, తెలుగులో | TaxBachat](https://manishpolidas.github.io/taxbachat/te/bond-debenture-tax-calculator/): బాండ్, డిబెంచర్, మార్కెట్-లింక్డ్ డిబెంచర్ లేదా జీరో-కూపన్ బాండ్ అమ్మారా, రిడీమ్ అయిందా? లాభం స్వల్పకాలికమా దీర్ఘకాలికమా, దానిపై, వడ్డీపై పన్ను చూడండి.
 
 ### தமிழ் (Tamil, ta)
 
@@ -815,6 +820,7 @@ The site in Indian languages. Each page is its English page with the words trans
 - [தவறிய தாக்கல்களுக்கான வருமான வரிக் கட்டணங்கள், அபராதங்கள்: தொகை, அதிகபட்ச வரம்பு | TaxBachat](https://manishpolidas.github.io/taxbachat/ta/compliance-penalty-finder/): ரிட்டர்ன், TDS ஸ்டேட்மென்ட், வரித் தணிக்கை, SFT அல்லது நோட்டீஸ் தவறியதா? வருமான வரிச் சட்டம், 2025-இன் கீழ் கட்டணம் அல்லது அபராதம், அதன் வரம்பு, பிரிவு.
 - [போனஸ் பங்குகள், ரைட்ஸ் இஷ்யூ, டீமெர்ஜர்: செலவும் வைத்திருக்கும் தேதியும் | TaxBachat](https://manishpolidas.github.io/taxbachat/ta/corporate-action-cost-calculator/): போனஸ் இஷ்யூ, ரைட்ஸ் இஷ்யூ அல்லது டீமெர்ஜருக்குப் பின் ஒவ்வொரு லாட்டின் செலவும் வைத்திருக்கும் தேதியும், 2025 சட்டப் பிரிவு 90(6), 73, 2(101) படி.
 - [போனஸ், ஈவுத்தொகை ஸ்ட்ரிப்பிங்: உங்கள் இழப்பு கணக்கில் வராதா? (பிரிவு 175), தமிழில் | TaxBachat](https://manishpolidas.github.io/taxbachat/ta/bonus-dividend-stripping-checker/): பதிவுத் தேதிக்குச் சற்று முன் பங்குகள் அல்லது யூனிட்டுகள் வாங்கி இழப்பில் விற்றீர்களா? பிரிவு 175 இழப்பை விடுகிறதா, போனஸ் யூனிட் செலவு என்ன என்று பாருங்கள்.
+- [பத்திரம், கடன்பத்திரம் வரி கால்குலேட்டர்: பட்டியலிடப்பட்ட, பட்டியலிடப்படாத, சந்தை இணைந்த, தமிழில் | TaxBachat](https://manishpolidas.github.io/taxbachat/ta/bond-debenture-tax-calculator/): பத்திரம், கடன்பத்திரம், சந்தை இணைந்த கடன்பத்திரம் அல்லது பூஜ்ஜிய கூப்பன் பத்திரத்தை விற்றீர்களா? ஆதாயம் குறுகிய காலமா நீண்ட காலமா, வரி எவ்வளவு?
 
 ### ગુજરાતી (Gujarati, gu)
 
@@ -857,6 +863,7 @@ The site in Indian languages. Each page is its English page with the words trans
 - [ચૂકી ગયેલી ફાઇલિંગ પર આવકવેરા ફી અને દંડ: રકમ અને મહત્તમ મર્યાદા | TaxBachat](https://manishpolidas.github.io/taxbachat/gu/compliance-penalty-finder/): રિટર્ન, TDS સ્ટેટમેન્ટ, ટેક્સ ઓડિટ, SFT કે નોટિસ ચૂકી ગયા? આવકવેરા અધિનિયમ, 2025 હેઠળ ફી કે દંડ, તેની મહત્તમ મર્યાદા અને કલમ.
 - [બોનસ શેર, રાઇટ્સ ઇશ્યુ અને ડીમર્જર: ખર્ચ અને હોલ્ડિંગની તારીખ | TaxBachat](https://manishpolidas.github.io/taxbachat/gu/corporate-action-cost-calculator/): બોનસ ઇશ્યુ, રાઇટ્સ ઇશ્યુ કે ડીમર્જર પછી દરેક લોટનો ખર્ચ અને હોલ્ડિંગની તારીખ, 2025ના કાયદાની કલમ 90(6), 73 અને 2(101) મુજબ.
 - [બોનસ અને ડિવિડન્ડ સ્ટ્રિપિંગ: શું તમારી ખોટ ગણાશે નહીં? (કલમ 175), ગુજરાતીમાં | TaxBachat](https://manishpolidas.github.io/taxbachat/gu/bonus-dividend-stripping-checker/): રેકોર્ડ તારીખ પહેલાં જ શેર કે યુનિટ લઈને ખોટમાં વેચ્યા? જુઓ કલમ 175 ખોટને અવગણે છે કે નહીં અને બોનસ યુનિટને કેટલી કિંમત મળે છે.
+- [બોન્ડ અને ડિબેન્ચર પર ટેક્સ કેલ્ક્યુલેટર: લિસ્ટેડ, અનલિસ્ટેડ, માર્કેટ-લિંક્ડ, ગુજરાતીમાં | TaxBachat](https://manishpolidas.github.io/taxbachat/gu/bond-debenture-tax-calculator/): બોન્ડ, ડિબેન્ચર, માર્કેટ-લિંક્ડ ડિબેન્ચર કે ઝીરો-કૂપન બોન્ડ વેચ્યો કે રિડીમ કર્યો? નફો ટૂંકા ગાળાનો છે કે લાંબા ગાળાનો, તેના પર અને વ્યાજ પર કેટલો ટેક્સ, જુઓ.
 
 ### ಕನ್ನಡ (Kannada, kn)
 
@@ -899,6 +906,7 @@ The site in Indian languages. Each page is its English page with the words trans
 - [ತಪ್ಪಿದ ಫೈಲಿಂಗ್‌ಗೆ ಆದಾಯ ತೆರಿಗೆ ಶುಲ್ಕ ಮತ್ತು ದಂಡ: ಮೊತ್ತ ಮತ್ತು ಗರಿಷ್ಠ ಮಿತಿ | TaxBachat](https://manishpolidas.github.io/taxbachat/kn/compliance-penalty-finder/): ರಿಟರ್ನ್, TDS ಸ್ಟೇಟ್‌ಮೆಂಟ್, ಟ್ಯಾಕ್ಸ್ ಆಡಿಟ್, SFT ಅಥವಾ ನೋಟಿಸ್ ತಪ್ಪಿತೇ? ಆದಾಯ ತೆರಿಗೆ ಕಾಯ್ದೆ, 2025 ರ ಪ್ರಕಾರ ಶುಲ್ಕ ಅಥವಾ ದಂಡ, ಗರಿಷ್ಠ ಮಿತಿ ಮತ್ತು ಸೆಕ್ಷನ್.
 - [ಬೋನಸ್ ಷೇರು, ರೈಟ್ಸ್ ಇಶ್ಯೂ ಮತ್ತು ಡಿಮರ್ಜರ್: ವೆಚ್ಚ ಮತ್ತು ಹಿಡುವಳಿ ದಿನಾಂಕ | TaxBachat](https://manishpolidas.github.io/taxbachat/kn/corporate-action-cost-calculator/): ಬೋನಸ್ ಇಶ್ಯೂ, ರೈಟ್ಸ್ ಇಶ್ಯೂ ಅಥವಾ ಡಿಮರ್ಜರ್ ನಂತರ ಪ್ರತಿ ಲಾಟ್‌ನ ವೆಚ್ಚ ಮತ್ತು ಹಿಡುವಳಿ ದಿನಾಂಕ, 2025ರ ಕಾಯ್ದೆಯ ಸೆಕ್ಷನ್ 90(6), 73 ಮತ್ತು 2(101) ಪ್ರಕಾರ.
 - [ಬೋನಸ್ ಮತ್ತು ಲಾಭಾಂಶ ಸ್ಟ್ರಿಪ್ಪಿಂಗ್: ನಿಮ್ಮ ನಷ್ಟ ಲೆಕ್ಕಕ್ಕೆ ಬರುವುದಿಲ್ಲವೇ? (ಸೆಕ್ಷನ್ 175), ಕನ್ನಡದಲ್ಲಿ | TaxBachat](https://manishpolidas.github.io/taxbachat/kn/bonus-dividend-stripping-checker/): ರೆಕಾರ್ಡ್ ದಿನಾಂಕದ ಸ್ವಲ್ಪ ಮುಂಚೆ ಷೇರು ಅಥವಾ ಯೂನಿಟ್ ಖರೀದಿಸಿ ನಷ್ಟಕ್ಕೆ ಮಾರಿದಿರಾ? ಸೆಕ್ಷನ್ 175 ನಷ್ಟವನ್ನು ಬಿಡುತ್ತದೆಯೇ, ಬೋನಸ್ ಯೂನಿಟ್‌ಗೆ ಎಷ್ಟು ವೆಚ್ಚ ಎಂದು ನೋಡಿ.
+- [ಬಾಂಡ್ ಮತ್ತು ಡಿಬೆಂಚರ್ ತೆರಿಗೆ ಕ್ಯಾಲ್ಕುಲೇಟರ್: ಪಟ್ಟಿ ಮಾಡಿದ, ಪಟ್ಟಿ ಮಾಡದ, ಮಾರುಕಟ್ಟೆ-ಸಂಬಂಧಿತ, ಕನ್ನಡದಲ್ಲಿ | TaxBachat](https://manishpolidas.github.io/taxbachat/kn/bond-debenture-tax-calculator/): ಬಾಂಡ್, ಡಿಬೆಂಚರ್, ಮಾರುಕಟ್ಟೆ-ಸಂಬಂಧಿತ ಡಿಬೆಂಚರ್ ಅಥವಾ ಶೂನ್ಯ-ಕೂಪನ್ ಬಾಂಡ್ ಮಾರಿದಿರಾ, ರಿಡೀಮ್ ಆಯಿತೇ? ಲಾಭ ಅಲ್ಪಾವಧಿಯೇ ದೀರ್ಘಾವಧಿಯೇ, ಅದರ ಮೇಲೆ ಮತ್ತು ಬಡ್ಡಿಯ ಮೇಲೆ ತೆರಿಗೆ ನೋಡಿ.
 
 ### മലയാളം (Malayalam, ml)
 
@@ -941,6 +949,7 @@ The site in Indian languages. Each page is its English page with the words trans
 - [വിട്ടുപോയ ഫയലിംഗിന് ആദായനികുതി ഫീസും പിഴയും: തുകയും പരമാവധി പരിധിയും | TaxBachat](https://manishpolidas.github.io/taxbachat/ml/compliance-penalty-finder/): റിട്ടേൺ, TDS സ്റ്റേറ്റ്മെന്റ്, ടാക്സ് ഓഡിറ്റ്, SFT അല്ലെങ്കിൽ നോട്ടീസ് വിട്ടുപോയോ? ആദായനികുതി നിയമം, 2025 പ്രകാരം ഫീസ് അല്ലെങ്കിൽ പിഴ, പരിധി, വകുപ്പ്.
 - [ബോണസ് ഓഹരി, റൈറ്റ്സ് ഇഷ്യൂ, ഡീമെർജർ: ചെലവും കൈവശ തീയതിയും | TaxBachat](https://manishpolidas.github.io/taxbachat/ml/corporate-action-cost-calculator/): ബോണസ് ഇഷ്യൂ, റൈറ്റ്സ് ഇഷ്യൂ അല്ലെങ്കിൽ ഡീമെർജറിനു ശേഷം ഓരോ ലോട്ടിന്റെയും ചെലവും കൈവശ തീയതിയും, 2025 നിയമത്തിലെ വകുപ്പ് 90(6), 73, 2(101) പ്രകാരം.
 - [ബോണസ്, ലാഭവിഹിത സ്ട്രിപ്പിംഗ്: നിങ്ങളുടെ നഷ്ടം കണക്കിൽ വരില്ലേ? (സെക്ഷൻ 175), മലയാളത്തിൽ | TaxBachat](https://manishpolidas.github.io/taxbachat/ml/bonus-dividend-stripping-checker/): റെക്കോർഡ് തീയതിക്ക് തൊട്ടുമുമ്പ് ഓഹരിയോ യൂണിറ്റോ വാങ്ങി നഷ്ടത്തിൽ വിറ്റോ? സെക്ഷൻ 175 നഷ്ടം ഒഴിവാക്കുമോ, ബോണസ് യൂണിറ്റിന് എത്ര ചെലവ് എന്ന് കാണുക.
+- [ബോണ്ട്, ഡിബഞ്ചർ നികുതി കാൽക്കുലേറ്റർ: ലിസ്റ്റഡ്, ലിസ്റ്റ് ചെയ്യാത്ത, മാർക്കറ്റ്-ലിങ്ക്ഡ്, മലയാളത്തിൽ | TaxBachat](https://manishpolidas.github.io/taxbachat/ml/bond-debenture-tax-calculator/): ബോണ്ട്, ഡിബഞ്ചർ, മാർക്കറ്റ്-ലിങ്ക്ഡ് ഡിബഞ്ചർ അല്ലെങ്കിൽ സീറോ-കൂപ്പൺ ബോണ്ട് വിറ്റോ, റിഡീം ചെയ്തോ? നേട്ടം ഹ്രസ്വകാലമോ ദീർഘകാലമോ, അതിനും പലിശയ്ക്കും നികുതി കാണുക.
 
 ### ଓଡ଼ିଆ (Odia, or)
 
@@ -982,6 +991,7 @@ The site in Indian languages. Each page is its English page with the words trans
 - [ଛାଡ଼ିଯାଇଥିବା ଫାଇଲିଂ ପାଇଁ ଆୟକର ଫି ଓ ଜରିମାନା: ରାଶି ଓ ସର୍ବାଧିକ ସୀମା | TaxBachat](https://manishpolidas.github.io/taxbachat/or/compliance-penalty-finder/): ରିଟର୍ଣ୍ଣ, TDS ଷ୍ଟେଟମେଣ୍ଟ, ଟ୍ୟାକ୍ସ ଅଡିଟ, SFT ବା ନୋଟିସ ଛାଡ଼ିଗଲା? ଆୟକର ଅଧିନିୟମ, 2025 ଅନୁସାରେ ଫି ବା ଜରିମାନା, ତାହାର ସର୍ବାଧିକ ସୀମା ଓ ଧାରା।
 - [ବୋନସ ସେୟାର, ରାଇଟ୍ସ ଇସ୍ୟୁ ଓ ଡିମର୍ଜର: ଖର୍ଚ୍ଚ ଓ ଧାରଣ ତାରିଖ | TaxBachat](https://manishpolidas.github.io/taxbachat/or/corporate-action-cost-calculator/): ବୋନସ ଇସ୍ୟୁ, ରାଇଟ୍ସ ଇସ୍ୟୁ ବା ଡିମର୍ଜର ପରେ ପ୍ରତ୍ୟେକ ଲଟର ଖର୍ଚ୍ଚ ଓ ଧାରଣ ତାରିଖ, 2025 ଆଇନର ଧାରା 90(6), 73 ଓ 2(101) ଅନୁସାରେ।
 - [ବୋନସ ଓ ଡିଭିଡେଣ୍ଡ ଷ୍ଟ୍ରିପିଂ: ଆପଣଙ୍କ କ୍ଷତି ଗଣାଯିବ ନାହିଁ କି? (ଧାରା 175), ଓଡ଼ିଆରେ | TaxBachat](https://manishpolidas.github.io/taxbachat/or/bonus-dividend-stripping-checker/): ରେକର୍ଡ ତାରିଖର ଠିକ୍ ଆଗରୁ ସେୟାର ବା ୟୁନିଟ୍ କିଣି କ୍ଷତିରେ ବିକିଲେ? ଧାରା 175 କ୍ଷତିକୁ ଛାଡ଼ିଦିଏ କି ନାହିଁ ଓ ବୋନସ ୟୁନିଟ୍‌ର ଖର୍ଚ୍ଚ କେତେ ହୁଏ ଦେଖନ୍ତୁ।
+- [ବଣ୍ଡ ଓ ଡିବେଞ୍ଚର ଟିକସ କାଲକୁଲେଟର: ତାଲିକାଭୁକ୍ତ, ତାଲିକାଭୁକ୍ତ ନଥିବା, ମାର୍କେଟ-ଲିଙ୍କଡ୍, ଓଡ଼ିଆରେ | TaxBachat](https://manishpolidas.github.io/taxbachat/or/bond-debenture-tax-calculator/): ବଣ୍ଡ, ଡିବେଞ୍ଚର, ମାର୍କେଟ-ଲିଙ୍କଡ୍ ଡିବେଞ୍ଚର ବା ଜିରୋ-କୁପନ୍ ବଣ୍ଡ ବିକିଲେ ବା ରିଡିମ୍ କଲେ? ଲାଭ ସ୍ୱଳ୍ପକାଳୀନ ନା ଦୀର୍ଘକାଳୀନ, ତା ଉପରେ ଓ ସୁଧ ଉପରେ କେତେ ଟିକସ ଦେଖନ୍ତୁ।
 
 ### ਪੰਜਾਬੀ (Punjabi, pa)
 
@@ -1023,6 +1033,7 @@ The site in Indian languages. Each page is its English page with the words trans
 - [ਖੁੰਝੀ ਫ਼ਾਈਲਿੰਗ ’ਤੇ ਆਮਦਨ ਕਰ ਫ਼ੀਸ ਅਤੇ ਜੁਰਮਾਨੇ: ਰਕਮ ਅਤੇ ਵੱਧ ਤੋਂ ਵੱਧ ਹੱਦ | TaxBachat](https://manishpolidas.github.io/taxbachat/pa/compliance-penalty-finder/): ਰਿਟਰਨ, TDS ਸਟੇਟਮੈਂਟ, ਟੈਕਸ ਆਡਿਟ, SFT ਜਾਂ ਨੋਟਿਸ ਖੁੰਝ ਗਿਆ? ਆਮਦਨ ਕਰ ਐਕਟ, 2025 ਹੇਠ ਫ਼ੀਸ ਜਾਂ ਜੁਰਮਾਨਾ, ਉਸ ਦੀ ਵੱਧ ਤੋਂ ਵੱਧ ਹੱਦ ਅਤੇ ਧਾਰਾ।
 - [ਬੋਨਸ ਸ਼ੇਅਰ, ਰਾਈਟਸ ਇਸ਼ੂ ਅਤੇ ਡੀਮਰਜਰ: ਲਾਗਤ ਅਤੇ ਰੱਖਣ ਦੀ ਤਾਰੀਖ਼ | TaxBachat](https://manishpolidas.github.io/taxbachat/pa/corporate-action-cost-calculator/): ਬੋਨਸ ਇਸ਼ੂ, ਰਾਈਟਸ ਇਸ਼ੂ ਜਾਂ ਡੀਮਰਜਰ ਤੋਂ ਬਾਅਦ ਹਰ ਲਾਟ ਦੀ ਲਾਗਤ ਅਤੇ ਰੱਖਣ ਦੀ ਤਾਰੀਖ਼, 2025 ਦੇ ਐਕਟ ਦੀ ਧਾਰਾ 90(6), 73 ਅਤੇ 2(101) ਅਨੁਸਾਰ।
 - [ਬੋਨਸ ਅਤੇ ਡਿਵੀਡੈਂਡ ਸਟ੍ਰਿਪਿੰਗ: ਕੀ ਤੁਹਾਡਾ ਘਾਟਾ ਗਿਣਿਆ ਨਹੀਂ ਜਾਵੇਗਾ? (ਧਾਰਾ 175), ਪੰਜਾਬੀ ਵਿੱਚ | TaxBachat](https://manishpolidas.github.io/taxbachat/pa/bonus-dividend-stripping-checker/): ਰਿਕਾਰਡ ਤਾਰੀਖ ਤੋਂ ਐਨ ਪਹਿਲਾਂ ਸ਼ੇਅਰ ਜਾਂ ਯੂਨਿਟ ਖਰੀਦ ਕੇ ਘਾਟੇ ਵਿੱਚ ਵੇਚੇ? ਵੇਖੋ ਕੀ ਧਾਰਾ 175 ਘਾਟਾ ਛੱਡ ਦਿੰਦੀ ਹੈ ਅਤੇ ਬੋਨਸ ਯੂਨਿਟ ਨੂੰ ਕਿੰਨੀ ਲਾਗਤ ਮਿਲਦੀ ਹੈ।
+- [ਬਾਂਡ ਅਤੇ ਡਿਬੈਂਚਰ ਟੈਕਸ ਕੈਲਕੁਲੇਟਰ: ਸੂਚੀਬੱਧ, ਗ਼ੈਰ-ਸੂਚੀਬੱਧ, ਮਾਰਕੀਟ-ਲਿੰਕਡ, ਪੰਜਾਬੀ ਵਿੱਚ | TaxBachat](https://manishpolidas.github.io/taxbachat/pa/bond-debenture-tax-calculator/): ਬਾਂਡ, ਡਿਬੈਂਚਰ, ਮਾਰਕੀਟ-ਲਿੰਕਡ ਡਿਬੈਂਚਰ ਜਾਂ ਜ਼ੀਰੋ-ਕੂਪਨ ਬਾਂਡ ਵੇਚਿਆ ਜਾਂ ਰਿਡੀਮ ਕੀਤਾ? ਵੇਖੋ ਲਾਭ ਥੋੜ੍ਹੇ ਸਮੇਂ ਦਾ ਹੈ ਜਾਂ ਲੰਮੇ ਸਮੇਂ ਦਾ, ਉਸ 'ਤੇ ਅਤੇ ਵਿਆਜ 'ਤੇ ਕਿੰਨਾ ਟੈਕਸ।
 
 ### অসমীয়া (Assamese, as)
 
@@ -1064,6 +1075,7 @@ The site in Indian languages. Each page is its English page with the words trans
 - [সময়ত দাখিল নকৰিলে আয়কৰ মাচুল আৰু জৰিমনা: পৰিমাণ আৰু সৰ্বোচ্চ সীমা | TaxBachat](https://manishpolidas.github.io/taxbachat/as/compliance-penalty-finder/): ৰিটাৰ্ণ, TDS ষ্টেটমেণ্ট, টেক্স অডিট, SFT বা জাননী বাদ পৰিল? আয়কৰ আইন, 2025 অনুসৰি মাচুল বা জৰিমনা, তাৰ সৰ্বোচ্চ সীমা আৰু ধাৰা।
 - [বোনাছ শ্বেয়াৰ, ৰাইটছ ইছ্যু আৰু ডিমাৰ্জাৰ: খৰচ আৰু ধৰি ৰখাৰ তাৰিখ | TaxBachat](https://manishpolidas.github.io/taxbachat/as/corporate-action-cost-calculator/): বোনাছ ইছ্যু, ৰাইটছ ইছ্যু বা ডিমাৰ্জাৰৰ পিছত প্ৰতিটো লটৰ খৰচ আৰু ধৰি ৰখাৰ তাৰিখ, 2025 চনৰ আইনৰ ধাৰা 90(6), 73 আৰু 2(101) অনুসৰি।
 - [বোনাছ আৰু ডিভিডেণ্ড ষ্ট্ৰিপিং: আপোনাৰ লোকচান গণনা নহ’বনে? (ধাৰা 175), অসমীয়াত | TaxBachat](https://manishpolidas.github.io/taxbachat/as/bonus-dividend-stripping-checker/): ৰেকৰ্ড তাৰিখৰ ঠিক আগতে শ্বেয়াৰ বা ইউনিট কিনি লোকচানত বিক্ৰী কৰিলে? চাওক ধাৰা 175-এ লোকচান এৰি দিয়ে নেকি আৰু বোনাছ ইউনিটৰ খৰচ কিমান হয়।
+- [বণ্ড আৰু ডিবেঞ্চাৰৰ কৰ কেলকুলেটৰ: তালিকাভুক্ত, তালিকাভুক্ত নোহোৱা, মাৰ্কেট-লিংকড, অসমীয়াত | TaxBachat](https://manishpolidas.github.io/taxbachat/as/bond-debenture-tax-calculator/): বণ্ড, ডিবেঞ্চাৰ, মাৰ্কেট-লিংকড ডিবেঞ্চাৰ বা জিৰ’-কুপন বণ্ড বেচিলে বা ৰিডিম কৰিলে? লাভ চুটিম্যাদী নে দীৰ্ঘম্যাদী, তাৰ ওপৰত আৰু সুতৰ ওপৰত কিমান কৰ চাওক।
 
 ### اردو (Urdu, ur, right to left)
 
@@ -1105,6 +1117,7 @@ The site in Indian languages. Each page is its English page with the words trans
 - [چھوٹی ہوئی فائلنگ پر انکم ٹیکس فیس اور جرمانے: رقم اور زیادہ سے زیادہ حد | TaxBachat](https://manishpolidas.github.io/taxbachat/ur/compliance-penalty-finder/): ریٹرن، TDS اسٹیٹمنٹ، ٹیکس آڈٹ، SFT یا نوٹس چھوٹ گیا؟ انکم ٹیکس ایکٹ، ‎2025 کے تحت فیس یا جرمانہ، اس کی زیادہ سے زیادہ حد اور دفعہ۔
 - [بونس شیئر، رائٹس ایشو اور ڈی مرجر: لاگت اور رکھنے کی تاریخ | TaxBachat](https://manishpolidas.github.io/taxbachat/ur/corporate-action-cost-calculator/): بونس ایشو، رائٹس ایشو یا ڈی مرجر کے بعد ہر لاٹ کی لاگت اور رکھنے کی تاریخ، ‎2025 کے ایکٹ کی دفعہ ‎90(‎6)، ‎73 اور ‎2(‎101) کے مطابق۔
 - [بونس اور ڈیویڈنڈ اسٹرپنگ: کیا آپ کا نقصان نظرانداز ہوگا؟ (دفعہ 175)، اردو میں | TaxBachat](https://manishpolidas.github.io/taxbachat/ur/bonus-dividend-stripping-checker/): ریکارڈ تاریخ سے عین پہلے شیئر یا یونٹ خرید کر نقصان میں بیچے؟ دیکھیں کیا دفعہ ‎175 نقصان نظرانداز کرتی ہے اور بونس یونٹ کو کتنی لاگت ملتی ہے۔
+- [بانڈ اور ڈبینچر ٹیکس کیلکولیٹر: لسٹڈ، اَن لسٹڈ، مارکیٹ لنکڈ، اردو میں | TaxBachat](https://manishpolidas.github.io/taxbachat/ur/bond-debenture-tax-calculator/): بانڈ، ڈبینچر، مارکیٹ لنکڈ ڈبینچر یا زیرو کوپن بانڈ بیچا یا ریڈیم کیا؟ دیکھیں منافع قلیل مدتی ہے یا طویل مدتی، اس پر اور سود پر کتنا ٹیکس بنتا ہے۔
 
 ### मैथिली (Maithili, mai)
 
@@ -1146,6 +1159,7 @@ The site in Indian languages. Each page is its English page with the words trans
 - [छूटल फाइलिंग पर आयकर फीस आ जुर्माना: रकम आ अधिकतम सीमा | TaxBachat](https://manishpolidas.github.io/taxbachat/mai/compliance-penalty-finder/): रिटर्न, TDS स्टेटमेंट, टैक्स ऑडिट, SFT वा नोटिस छूटि गेल? आयकर अधिनियम, 2025 क अन्तर्गत फीस वा जुर्माना, ओकर अधिकतम सीमा आ धारा।
 - [बोनस शेयर, राइट्स इश्यू आ डीमर्जर: लागत आ रखबाक तारीख | TaxBachat](https://manishpolidas.github.io/taxbachat/mai/corporate-action-cost-calculator/): बोनस इश्यू, राइट्स इश्यू वा डीमर्जरक बाद प्रत्येक लॉटक लागत आ रखबाक तारीख, 2025 क अधिनियमक धारा 90(6), 73 आ 2(101) क अनुसार।
 - [बोनस आ डिविडेंड स्ट्रिपिंग: की अहाँक घाटा नहि गनल जायत? (धारा 175), मैथिलीमे | TaxBachat](https://manishpolidas.github.io/taxbachat/mai/bonus-dividend-stripping-checker/): रिकॉर्ड तारीखसँ ठीक पहिने शेयर वा यूनिट किनि घाटामे बेचलहुँ? देखू जे धारा 175 घाटा छोड़ि दैत अछि की नहि, आ बोनस यूनिटकेँ कतेक लागत भेटैत अछि।
+- [बॉन्ड आ डिबेंचर पर कर कैलकुलेटर: सूचीबद्ध, असूचीबद्ध, मार्केट-लिंक्ड, मैथिलीमे | TaxBachat](https://manishpolidas.github.io/taxbachat/mai/bond-debenture-tax-calculator/): बॉन्ड, डिबेंचर, मार्केट-लिंक्ड डिबेंचर वा जीरो-कूपन बॉन्ड बेचलहुँ वा भुनेलहुँ? देखू लाभ अल्पकालीन अछि वा दीर्घकालीन, ओहि पर आ सूद पर कतेक कर लगैत अछि।
 
 ### कोंकणी (Konkani, kok)
 
@@ -1187,6 +1201,7 @@ The site in Indian languages. Each page is its English page with the words trans
 - [चुकिल्ल्या फायलिंगाचेर आयकर शुल्क आनी दंड: रक्कम आनी चड मर्यादा | TaxBachat](https://manishpolidas.github.io/taxbachat/kok/compliance-penalty-finder/): रिटर्न, TDS स्टेटमेंट, टॅक्स ऑडिट, SFT वा नोटीस चुकली? आयकर कायदो, 2025 प्रमाण शुल्क वा दंड, ताची चड मर्यादा आनी कलम.
 - [बोनस शेअर, राइट्स इश्यू आनी डीमर्जर: खर्च आनी दवरपाची तारीक | TaxBachat](https://manishpolidas.github.io/taxbachat/kok/corporate-action-cost-calculator/): बोनस इश्यू, राइट्स इश्यू वा डीमर्जरा उपरांत दर एका लॉटाचो खर्च आनी दवरपाची तारीक, 2025 च्या कायद्याच्या कलम 90(6), 73 आनी 2(101) प्रमाण.
 - [बोनस आनी डिव्हिडंड स्ट्रिपिंग: तुमचें लुकसाण धरचें ना? (कलम 175), कोंकणींत | TaxBachat](https://manishpolidas.github.io/taxbachat/kok/bonus-dividend-stripping-checker/): रेकॉर्ड तारखेच्या बरोबर आदीं शेअर वा युनिट घेवन लुकसाणांत विकले? कलम 175 लुकसाण सोडटा काय आनी बोनस युनिटाक कितलो खर्च मेळटा तें पळयात.
+- [बॉण्ड आनी डिबेंचर कर कॅल्क्युलेटर: वळेरेंतलो, वळेरे भायलो, मार्केट-लिंक्ड, कोंकणींत | TaxBachat](https://manishpolidas.github.io/taxbachat/kok/bond-debenture-tax-calculator/): बॉण्ड, डिबेंचर, मार्केट-लिंक्ड डिबेंचर वा झिरो-कूपन बॉण्ड विकलो वा रिडीम केलो? फायदो अल्प मुदतीचो काय दीर्घ मुदतीचो, ताचेर आनी व्याजाचेर कितलो कर तें पळयात.
 
 ### नेपाली (Nepali, ne)
 
@@ -1228,6 +1243,7 @@ The site in Indian languages. Each page is its English page with the words trans
 - [छुटेको फाइलिङमा आयकर दस्तुर र जरिवाना: रकम र अधिकतम सीमा | TaxBachat](https://manishpolidas.github.io/taxbachat/ne/compliance-penalty-finder/): रिटर्न, TDS स्टेटमेन्ट, ट्याक्स अडिट, SFT वा सूचना छुट्यो? आयकर ऐन, 2025 अनुसार दस्तुर वा जरिवाना, त्यसको अधिकतम सीमा र धारा।
 - [बोनस सेयर, राइट्स इस्यु र डिमर्जर: लागत र धारण मिति | TaxBachat](https://manishpolidas.github.io/taxbachat/ne/corporate-action-cost-calculator/): बोनस इस्यु, राइट्स इस्यु वा डिमर्जरपछि हरेक लटको लागत र धारण मिति, 2025 को ऐनको धारा 90(6), 73 र 2(101) अनुसार।
 - [बोनस र डिभिडेन्ड स्ट्रिपिङ: के तपाईंको नोक्सानी गनिँदैन? (धारा 175), नेपालीमा | TaxBachat](https://manishpolidas.github.io/taxbachat/ne/bonus-dividend-stripping-checker/): रेकर्ड मितिभन्दा ठीक अघि सेयर वा युनिट किनेर नोक्सानीमा बेच्नुभयो? धारा 175 ले नोक्सानी छाड्छ कि छैन र बोनस युनिटलाई कति लागत मिल्छ हेर्नुहोस्।
+- [बन्ड र डिबेन्चर कर क्याल्कुलेटर: सूचीकृत, असूचीकृत, मार्केट-लिङ्क्ड, नेपालीमा | TaxBachat](https://manishpolidas.github.io/taxbachat/ne/bond-debenture-tax-calculator/): बन्ड, डिबेन्चर, मार्केट-लिङ्क्ड डिबेन्चर वा शून्य-कुपन बन्ड बेच्नुभयो वा रिडिम गर्नुभयो? लाभ अल्पकालीन कि दीर्घकालीन, त्यसमा र ब्याजमा कति कर, हेर्नुहोस्।
 
 ### डोगरी (Dogri, doi)
 
@@ -1269,6 +1285,7 @@ The site in Indian languages. Each page is its English page with the words trans
 - [छुट्टी दी फाइलिंग पर आयकर फीस ते जुरमाने: रकम ते बद्ध शा बद्ध हद | TaxBachat](https://manishpolidas.github.io/taxbachat/doi/compliance-penalty-finder/): रिटर्न, TDS स्टेटमेंट, टैक्स ऑडिट, SFT जां नोटिस छुट्टी गेआ? आयकर अधिनियम, 2025 तैह्त फीस जां जुरमाना, उसदी बद्ध शा बद्ध हद ते धारा।
 - [बोनस शेयर, राइट्स इश्यू ते डीमर्जर: लागत ते रक्खने दी तरीक | TaxBachat](https://manishpolidas.github.io/taxbachat/doi/corporate-action-cost-calculator/): बोनस इश्यू, राइट्स इश्यू जां डीमर्जर दे बाद हर लॉट दी लागत ते रक्खने दी तरीक, 2025 दे एक्ट दी धारा 90(6), 73 ते 2(101) मताबक।
 - [बोनस ते डिविडेंड स्ट्रिपिंग: केह् तुंदा घाटा नेईं गिनेआ जाग? (धारा 175), डोगरी च | TaxBachat](https://manishpolidas.github.io/taxbachat/doi/bonus-dividend-stripping-checker/): रिकॉर्ड तरीक थमां ऐन पैह्‌लें शेयर जां यूनिट खरीदियै घाटे च बेचे? दिक्खो केह् धारा 175 घाटा छोड़ी दिंदी ऐ ते बोनस यूनिट गी कित्ती लागत मिलदी ऐ।
+- [बॉन्ड ते डिबेंचर टैक्स कैलकुलेटर: सूचीबद्ध, असूचीबद्ध, मार्केट-लिंक्ड, डोगरी च | TaxBachat](https://manishpolidas.github.io/taxbachat/doi/bond-debenture-tax-calculator/): बॉन्ड, डिबेंचर, मार्केट-लिंक्ड डिबेंचर जां ज़ीरो-कूपन बॉन्ड बेचेआ जां भुनाया? दिक्खो लाभ अल्पकालिक ऐ जां दीर्घकालिक, उस पर ते ब्याज पर किन्ना टैक्स बनदा ऐ।
 
 ### बड़ो (Bodo, brx)
 
@@ -1310,6 +1327,7 @@ The site in Indian languages. Each page is its English page with the words trans
 - [गोग्लैनाय फाइलिंगनि थाखाय आय खाजना फि आरो जरिमाना: रां आरो बांसिनसिन सीमा | TaxBachat](https://manishpolidas.github.io/taxbachat/brx/compliance-penalty-finder/): रिटार्न, TDS स्टेटमेन्ट, ट्याक्स अडिट, SFT एबा नोटिस गोग्लैबाय? आय खाजना आइन, 2025 बादि फि एबा जरिमाना, बेनि बांसिनसिन सीमा आरो दफा।
 - [बनास शेयार, राइटस इस्यु आरो डिमार्जार: खरसा आरो दोननाय तारिख | TaxBachat](https://manishpolidas.github.io/taxbachat/brx/corporate-action-cost-calculator/): बनास इस्यु, राइटस इस्यु एबा डिमार्जारनि उनाव लट फ्रोमबोनि खरसा आरो दोननाय तारिख, 2025 नि आइननि दफा 90(6), 73 आरो 2(101) बादि।
 - [बोनास आरो डिभिडेन्ड स्ट्रिपिं: नोंथांनि लोकसानखौ सानाय नङा नामा? (दफा 175), बड़ो रावआव | TaxBachat](https://manishpolidas.github.io/taxbachat/brx/bonus-dividend-stripping-checker/): रेकर्ड तारिखनि सिगां शेयार एबा युनिट बायनानै लोकसानाव फान्नो? दफा 175 आ लोकसानखौ नागारो नामा आरो बोनास युनिटआ माखासे खरसा मोनो नाय।
+- [बन्ड आरो डिबेन्चार खाजना केलकुलेटर: लिस्टेड, लिस्टेड नङै, मार्केट-लिंक्ड, बर'आव | TaxBachat](https://manishpolidas.github.io/taxbachat/brx/bond-debenture-tax-calculator/): बन्ड, डिबेन्चार, मार्केट-लिंक्ड डिबेन्चार एबा जिरो-कुपन बन्ड फालिदों एबा रिडिम खालामदों? मुनाफाआ गुसु समनि नामा गोलाव समनि, बेयाव आरो सुदआव खाजना नाय।
 
 ### संस्कृतम् (Sanskrit, sa)
 
@@ -1351,6 +1369,7 @@ The site in Indian languages. Each page is its English page with the words trans
 - [त्यक्तेषु प्रस्तावेषु आयकर-शुल्कानि दण्डाः च: राशिः अधिकतमसीमा च | TaxBachat](https://manishpolidas.github.io/taxbachat/sa/compliance-penalty-finder/): रिटर्न, TDS-विवरणम्, कर-लेखापरीक्षा, SFT सूचना वा त्यक्ता? आयकर-अधिनियमः, 2025 अनुसारं शुल्कं दण्डः वा, तस्य अधिकतमसीमा धारा च।
 - [बोनस-शेयर, राइट्स-इश्यू, विभाजनं (demerger) च: व्ययः धारणतिथिः च | TaxBachat](https://manishpolidas.github.io/taxbachat/sa/corporate-action-cost-calculator/): बोनस-इश्यू, राइट्स-इश्यू अथवा विभाजनस्य (demerger) अनन्तरं प्रत्येकस्य समूहस्य व्ययः धारणतिथिः च, 2025 अधिनियमस्य धारा 90(6), 73, 2(101) अनुसारम्।
 - [बोनस-लाभांश-स्ट्रिपिंग: किं भवतः हानिः उपेक्ष्यते? (धारा 175), संस्कृते | TaxBachat](https://manishpolidas.github.io/taxbachat/sa/bonus-dividend-stripping-checker/): अभिलेखतिथेः किञ्चित् पूर्वं शेयर-पत्राणि इकाईः वा क्रीत्वा हान्या विक्रीतवान्? धारा 175 हानिम् उपेक्षते वा, बोनस-इकाईनां व्ययः कियान् इति पश्यतु।
+- [ऋणपत्र-डिबेञ्चरकर-गणकम्: सूचीबद्धम्, असूचीबद्धम्, विपणि-सम्बद्धम्, संस्कृते | TaxBachat](https://manishpolidas.github.io/taxbachat/sa/bond-debenture-tax-calculator/): ऋणपत्रं, डिबेञ्चर-पत्रं, विपणि-सम्बद्ध-डिबेञ्चरं, शून्य-कूपन-ऋणपत्रं वा विक्रीतं मोचितं वा? लाभः अल्पकालिकः दीर्घकालिकः वा, तस्मिन् व्याजे च करः पश्यतु।
 
 ### سنڌي (Sindhi, sd-Arab, right to left)
 
@@ -1392,6 +1411,7 @@ The site in Indian languages. Each page is its English page with the words trans
 - [ڇُٽل فائلنگ تي انڪم ٽيڪس فيس ۽ ڏنڊ: رقم ۽ وڌ ۾ وڌ حد | TaxBachat](https://manishpolidas.github.io/taxbachat/sd/compliance-penalty-finder/): ريٽرن، TDS اسٽيٽمينٽ، ٽيڪس آڊٽ، SFT يا نوٽيس ڇُٽي ويو؟ انڪم ٽيڪس ايڪٽ، ‎2025 تحت فيس يا ڏنڊ، ان جي وڌ ۾ وڌ حد ۽ دفعو.
 - [بونس شيئر، رائيٽس اشو ۽ ڊي مرجر: لاڳت ۽ رکڻ جي تاريخ | TaxBachat](https://manishpolidas.github.io/taxbachat/sd/corporate-action-cost-calculator/): بونس اشو، رائيٽس اشو يا ڊي مرجر کان پوءِ هر لاٽ جي لاڳت ۽ رکڻ جي تاريخ، ‎2025 جي ايڪٽ جي دفعي ‎90(‎6)، ‎73 ۽ ‎2(‎101) مطابق.
 - [بونس ۽ ڊيويڊنڊ اسٽرپنگ: ڇا توهان جو نقصان نظرانداز ٿيندو؟ (سيڪشن 175)، سنڌي ۾ | TaxBachat](https://manishpolidas.github.io/taxbachat/sd/bonus-dividend-stripping-checker/): رڪارڊ تاريخ کان عين اڳ شيئر يا يونٽ خريد ڪري نقصان ۾ وڪڻيا؟ ڏسو ڇا سيڪشن ‎175 نقصان نظرانداز ڪري ٿو ۽ بونس يونٽ کي ڪيتري لاڳت ملي ٿي.
+- [بانڊ ۽ ڊبينچر ٽيڪس ڪيلڪيوليٽر: لسٽ ٿيل، غير لسٽ ٿيل، مارڪيٽ لنڪڊ، سنڌي ۾ | TaxBachat](https://manishpolidas.github.io/taxbachat/sd/bond-debenture-tax-calculator/): بانڊ، ڊبينچر، مارڪيٽ لنڪڊ ڊبينچر يا زيرو ڪوپن بانڊ وڪڻيو يا ريڊيم ڪيو؟ ڏسو نفعو ٿوري مدي جو آهي يا ڊگهي مدي جو، ان تي ۽ وياج تي ڪيترو ٽيڪس لڳي ٿو.
 
 ### کٲشُر (Kashmiri, ks-Arab, right to left)
 
@@ -1433,6 +1453,7 @@ The site in Indian languages. Each page is its English page with the words trans
 - [رٔژمٕژ فائلنگ پیٹھ اِنکم ٹیکس فیس تہٕ جُرمانہٕ: رقم تہٕ زیادٕ کھوتہٕ زیادٕ حد | TaxBachat](https://manishpolidas.github.io/taxbachat/ks/compliance-penalty-finder/): ریٹرن، TDS سٹیٹمنٹ، ٹیکس آڈٹ، SFT یا نوٹس رُود؟ اِنکم ٹیکس ایکٹ، ‎2025 تحت فیس یا جُرمانہٕ، اَمیُک زیادٕ کھوتہٕ زیادٕ حد تہٕ دفعہ۔
 - [بونس شیئر، رائٹس ایشو تہٕ ڈی مرجر: لاگت تہٕ تھاونٕچ تٲریخ | TaxBachat](https://manishpolidas.github.io/taxbachat/ks/corporate-action-cost-calculator/): بونس ایشو، رائٹس ایشو یا ڈی مرجرٕ پتہٕ پرٛتھ لاٹُک لاگت تہٕ تھاونٕچ تٲریخ، ‎2025 کِس ایکٹس منٛز دفعہ ‎90(‎6)، ‎73 تہٕ ‎2(‎101) مُطٲبِق۔
 - [بونس تہٕ ڈِوِڈینڈ سٹرِپِنگ: کیا تُہُنٛد نُقصان گٔژھہِ نظرانداز؟ (سیکشن 175)، کٲشرِس منٛز | TaxBachat](https://manishpolidas.github.io/taxbachat/ks/bonus-dividend-stripping-checker/): ریکارڈ تٲریخ برونٛہہ شیئر یا یونٹ ہیوٚتھ نُقصانس منٛز کۄنِو؟ وُچھِو کیا سیکشن ‎175 چھُ نُقصان نظرانداز کران تہٕ بونس یونٹن کیتٕژ لاگت میلان۔
+- [بانڈ تہٕ ڈِبینچر ٹیکس کیلکولیٹر: لِسٹڈ، اَن لِسٹڈ، مارکیٹ لِنکڈ، کٲشرِس منٛز | TaxBachat](https://manishpolidas.github.io/taxbachat/ks/bond-debenture-tax-calculator/): بانڈ، ڈِبینچر، مارکیٹ لِنکڈ ڈِبینچر یا زیرو کوپن بانڈ کوٚنُو یا ریڈیم کوٚرُو؟ وُچھِو گین چھُ شارٹ ٹرم کِنہٕ لانٛگ ٹرم، تَتھ پؠٹھ تہٕ سوٗدس پؠٹھ کوتاہ ٹیکس۔
 
 ### ꯃꯤꯇꯩꯂꯣꯟ (Manipuri, mni-Mtei)
 
@@ -1474,6 +1495,7 @@ The site in Indian languages. Each page is its English page with the words trans
 - [ꯃꯥꯡꯈꯤꯕ ꯐꯥꯏꯂꯤꯡꯒꯤ ꯏꯅꯀꯝ ꯇꯦꯛꯁ ꯐꯤ ꯑꯃꯁꯨꯡ ꯆꯩꯔꯥꯛ: ꯁꯦꯜ ꯑꯃꯁꯨꯡ ꯈ꯭ꯕꯥꯏꯗꯒꯤ ꯍꯦꯟꯕ ꯉꯝꯈꯩ | TaxBachat](https://manishpolidas.github.io/taxbachat/mni/compliance-penalty-finder/): ꯔꯤꯇꯔꯟ, TDS ꯁ꯭ꯇꯦꯠꯃꯦꯟꯠ, ꯇꯦꯛꯁ ꯑꯣꯗꯤꯠ, SFT ꯅꯠꯇ꯭ꯔꯒ ꯅꯣꯇꯤꯁ ꯃꯥꯡꯈꯤꯕꯔ? ꯏꯅꯀꯝ ꯇꯦꯛꯁ Act, 2025ꯒꯤ ꯃꯈꯥꯗ ꯐꯤ ꯅꯠꯇ꯭ꯔꯒ ꯆꯩꯔꯥꯛ, ꯃꯁꯤꯒꯤ ꯉꯝꯈꯩ ꯑꯃꯁꯨꯡ ꯁꯦꯛꯁꯟ꯫
 - [ꯕꯣꯅꯁ ꯁꯦꯌꯔ, ꯔꯥꯏꯠꯁ ꯏꯁ꯭ꯌꯨ ꯑꯃꯁꯨꯡ ꯗꯤꯃꯔꯖꯔ: ꯃꯃꯜ ꯑꯃꯁꯨꯡ ꯊꯝꯕꯒꯤ ꯇꯔꯤꯛ | TaxBachat](https://manishpolidas.github.io/taxbachat/mni/corporate-action-cost-calculator/): ꯕꯣꯅꯁ ꯏꯁ꯭ꯌꯨ, ꯔꯥꯏꯠꯁ ꯏꯁ꯭ꯌꯨ ꯅꯠꯇ꯭ꯔꯒ ꯗꯤꯃꯔꯖꯔꯒꯤ ꯃꯇꯨꯡꯗ ꯂꯣꯠ ꯈꯨꯗꯤꯡꯃꯛꯀꯤ ꯃꯃꯜ ꯑꯃꯁꯨꯡ ꯊꯝꯕꯒꯤ ꯇꯔꯤꯛ, 2025ꯒꯤ ꯑꯦꯛꯇꯀꯤ ꯁꯦꯛꯁꯟ 90(6), 73 ꯑꯃꯁꯨꯡ 2(101)ꯒꯤ ꯃꯇꯨꯡ ꯏꯟꯅ꯫
 - [ꯕꯣꯅꯁ ꯑꯃꯁꯨꯡ ꯗꯤꯚꯤꯗꯦꯟꯗ ꯁ꯭ꯠꯔꯤꯄꯤꯡ: ꯅꯍꯥꯛꯀꯤ ꯃꯡꯕ ꯂꯧꯔꯣꯏꯗ꯭ꯔꯥ? (ꯁꯦꯛꯁꯟ 175), ꯃꯤꯇꯩꯂꯣꯟꯗ | TaxBachat](https://manishpolidas.github.io/taxbachat/mni/bonus-dividend-stripping-checker/): ꯔꯦꯀꯣꯔꯗ ꯇꯥꯡꯒꯤ ꯃꯃꯥꯡꯗ ꯁꯦꯌꯔ ꯅꯠꯇ꯭ꯔꯒ ꯌꯨꯅꯤꯠ ꯂꯩꯔꯒ ꯃꯡꯕꯗ ꯌꯣꯟꯈꯤꯕꯔꯥ? ꯁꯦꯛꯁꯟ 175 ꯅ ꯃꯡꯕ ꯑꯗꯨ ꯂꯧꯗꯕꯔꯥ ꯑꯃꯁꯨꯡ ꯕꯣꯅꯁ ꯌꯨꯅꯤꯠꯇ ꯂꯩꯕ ꯃꯃꯜ ꯀꯌꯥ ꯐꯪꯒꯅꯤ ꯌꯦꯡꯕꯤꯌꯨ꯫
+- [ꯕꯣꯟꯗ ꯑꯃꯁꯨꯡ ꯗꯤꯕꯦꯟꯆꯔ ꯇꯦꯛꯁ ꯀꯦꯜꯀꯨꯂꯦꯇꯔ: ꯂꯤꯁꯠ ꯇꯧꯈꯔꯕ, ꯂꯤꯁꯠ ꯇꯧꯗꯔꯕ, ꯃꯥꯔꯀꯦꯠ-ꯂꯤꯉ꯭ꯀꯗ, ꯃꯤꯇꯩꯂꯣꯟꯗ | TaxBachat](https://manishpolidas.github.io/taxbachat/mni/bond-debenture-tax-calculator/): ꯕꯣꯟꯗ, ꯗꯤꯕꯦꯟꯆꯔ, ꯃꯥꯔꯀꯦꯠ-ꯂꯤꯉ꯭ꯀꯗ ꯗꯤꯕꯦꯟꯆꯔ ꯅꯠꯇ꯭ꯔꯒ ꯖꯤꯔꯣ-ꯀꯨꯄꯟ ꯕꯣꯟꯗ ꯌꯣꯟꯈꯤꯕꯔꯥ ꯅꯠꯇ꯭ꯔꯒ ꯔꯤꯗꯤꯝ ꯇꯧꯈꯤꯕꯔꯥ? ꯒꯦꯟ ꯁꯣꯔꯠ-ꯇꯔꯝꯅꯤ ꯅꯠꯇ꯭ꯔꯒ ꯂꯣꯡ-ꯇꯔꯝꯅꯤ, ꯃꯗꯨꯗ ꯑꯃꯁꯨꯡ ꯏꯟꯇꯔꯦꯁꯠꯇ ꯇꯦꯛꯁ ꯌꯦꯡꯕꯤꯌꯨ꯫
 
 ### ᱥᱟᱱᱛᱟᱲᱤ (Santali, sat-Olck)
 
@@ -1515,6 +1537,7 @@ The site in Indian languages. Each page is its English page with the words trans
 - [ᱟᱫ ᱟᱠᱟᱱ ᱯᱷᱟᱭᱤᱞᱤᱝ ᱨᱮ ᱟᱭ ᱴᱮᱠᱥ ᱯᱷᱤ ᱟᱨ ᱡᱚᱨᱤᱢᱟᱱᱟ: ᱴᱟᱠᱟ ᱟᱨ ᱡᱟᱹᱥᱛᱤ ᱠᱷᱚᱱ ᱡᱟᱹᱥᱛᱤ ᱥᱤᱢᱟ | TaxBachat](https://manishpolidas.github.io/taxbachat/sat/compliance-penalty-finder/): ᱨᱤᱴᱟᱨᱱ, TDS ᱤᱥᱴᱮᱴᱢᱮᱱᱴ, ᱴᱮᱠᱥ ᱚᱰᱤᱴ, SFT ᱥᱮ ᱱᱳᱴᱤᱥ ᱟᱫ ᱮᱱᱟ? ᱟᱭ ᱴᱮᱠᱥ ᱟᱹᱭᱤᱱ, 2025 ᱞᱮᱠᱟᱛᱮ ᱯᱷᱤ ᱥᱮ ᱡᱚᱨᱤᱢᱟᱱᱟ, ᱚᱱᱟᱜ ᱡᱟᱹᱥᱛᱤ ᱥᱤᱢᱟ ᱟᱨ ᱫᱷᱟᱨᱟ᱾
 - [ᱵᱳᱱᱟᱥ ᱥᱮᱭᱟᱨ, ᱨᱟᱭᱤᱴᱥ ᱤᱥᱩ ᱟᱨ ᱰᱤᱢᱟᱨᱡᱟᱨ: ᱠᱷᱚᱨᱚᱪ ᱟᱨ ᱫᱚᱦᱚ ᱢᱟᱹᱦᱤᱛ | TaxBachat](https://manishpolidas.github.io/taxbachat/sat/corporate-action-cost-calculator/): ᱵᱳᱱᱟᱥ ᱤᱥᱩ, ᱨᱟᱭᱤᱴᱥ ᱤᱥᱩ ᱥᱮ ᱰᱤᱢᱟᱨᱡᱟᱨ ᱛᱟᱭᱚᱢ ᱡᱚᱛᱚ ᱞᱚᱴ ᱨᱮᱭᱟᱜ ᱠᱷᱚᱨᱚᱪ ᱟᱨ ᱫᱚᱦᱚ ᱢᱟᱹᱦᱤᱛ, 2025 ᱟᱭᱤᱱ ᱨᱮᱭᱟᱜ ᱫᱷᱟᱨᱟ 90(6), 73 ᱟᱨ 2(101) ᱞᱮᱠᱟᱛᱮ᱾
 - [ᱵᱚᱱᱟᱥ ᱟᱨ ᱰᱤᱵᱷᱤᱰᱮᱱᱰ ᱥᱴᱨᱤᱯᱤᱝ: ᱟᱢᱟᱜ ᱞᱚᱥ ᱵᱟᱝ ᱞᱮᱠᱷᱟ ᱦᱩᱭᱩᱜᱼᱟ ᱥᱮ? (ᱫᱷᱟᱨᱟ 175), ᱥᱟᱱᱛᱟᱲᱤ ᱨᱮ | TaxBachat](https://manishpolidas.github.io/taxbachat/sat/bonus-dividend-stripping-checker/): ᱨᱮᱠᱚᱨᱰ ᱢᱟᱹᱦᱤᱛ ᱞᱟᱦᱟ ᱨᱮ ᱥᱮᱭᱟᱨ ᱥᱮ ᱭᱩᱱᱤᱴ ᱠᱤᱨᱤᱧ ᱠᱟᱛᱮ ᱞᱚᱥ ᱨᱮ ᱟᱠᱷᱨᱤᱧ ᱠᱮᱜᱼᱟᱢ? ᱫᱷᱟᱨᱟ 175 ᱞᱚᱥ ᱵᱟᱹᱜᱤᱭᱟ ᱥᱮ ᱵᱟᱝ ᱟᱨ ᱵᱚᱱᱟᱥ ᱭᱩᱱᱤᱴ ᱫᱚ ᱛᱤᱱᱟᱹᱜ ᱫᱟᱢ ᱧᱟᱢᱟ ᱧᱮᱞ ᱢᱮ᱾
+- [ᱵᱚᱱᱰ ᱟᱨ ᱰᱤᱵᱮᱧᱪᱟᱨ ᱴᱮᱠᱥ ᱠᱮᱞᱠᱩᱞᱮᱴᱚᱨ: ᱞᱤᱥᱴᱮᱰ, ᱟᱱ-ᱞᱤᱥᱴᱮᱰ, ᱢᱟᱨᱠᱮᱴ-ᱞᱤᱝᱠᱰ, ᱥᱟᱱᱛᱟᱲᱤ ᱛᱮ | TaxBachat](https://manishpolidas.github.io/taxbachat/sat/bond-debenture-tax-calculator/): ᱵᱚᱱᱰ, ᱰᱤᱵᱮᱧᱪᱟᱨ, ᱢᱟᱨᱠᱮᱴ-ᱞᱤᱝᱠᱰ ᱰᱤᱵᱮᱧᱪᱟᱨ ᱥᱮ ᱡᱤᱨᱳ-ᱠᱩᱯᱚᱱ ᱵᱚᱱᱰ ᱟᱠᱷᱨᱤᱧ ᱥᱮ ᱨᱤᱰᱤᱢ ᱠᱮᱜᱼᱟᱢ? ᱞᱟᱵᱷ ᱦᱩᱰᱤᱧ ᱚᱠᱛᱮ ᱥᱮ ᱡᱤᱞᱤᱧ ᱚᱠᱛᱮ, ᱚᱱᱟ ᱨᱮ ᱟᱨ ᱥᱩᱫ ᱨᱮ ᱴᱮᱠᱥ ᱧᱮᱞ ᱢᱮ᱾
 
 ## Other pages
 
@@ -1586,7 +1609,7 @@ Breaks grouped by topic, by who you are, by deadline and by state, and the calcu
 - [How we check](https://manishpolidas.github.io/taxbachat/about/): Where TaxBachat’s figures come from and how they are checked. Free on TaxBachat.
 - [For your agent: TaxBachat as Markdown and JSON](https://manishpolidas.github.io/taxbachat/agent/): Every Indian income-tax break as Markdown and JSON, with a prompt for Claude or ChatGPT.
 - [Every income-tax break in India, A to Z (2026-27)](https://manishpolidas.github.io/taxbachat/all/): 220 open, 6 ended income-tax breaks in India for 2026-27, A to Z, with what each saves and its deadline.
-- [Tax calculators for India, 2026-27](https://manishpolidas.github.io/taxbachat/calculators/): 231 free income-tax, GST and money calculators for tax year 2026-27: salary, HRA, capital gains, crypto, gratuity, NRI status, savings schemes and more.
+- [Tax calculators for India, 2026-27](https://manishpolidas.github.io/taxbachat/calculators/): 232 free income-tax, GST and money calculators for tax year 2026-27: salary, HRA, capital gains, crypto, gratuity, NRI status, savings schemes and more.
 - [Business, freelancing and GST calculators, 2026-27](https://manishpolidas.github.io/taxbachat/calculators/business/): Presumptive tax, audits, freelancing and the GST toolkit. Free on TaxBachat.
 - [Family, seniors and retirement calculators, 2026-27](https://manishpolidas.github.io/taxbachat/calculators/family/): Couples, parents, children, gifts, HUFs, seniors and pensions. Free on TaxBachat.
 - [Filing and notices calculators, 2026-27](https://manishpolidas.github.io/taxbachat/calculators/filing/): Which ITR, your documents, matching TDS, refunds, late returns and notices.

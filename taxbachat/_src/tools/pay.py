@@ -62,6 +62,30 @@ def _top(s):
     return last[1]
 
 
+# ---- BEGIN seo-tech T6: the slab wording, shared with the state pages (build.py state_pt_html)
+def pt_slab_text(s, money):
+    """The slabs of one state (a PT row) in words; money(n) writes an amount."""
+    out, prev = [], 0
+    unit = {"m": "a month", "h": "every six months", "a": "a year"}[s["k"]]
+    basis = {"m": "monthly pay", "h": "pay over six months", "a": "yearly pay"}[s["k"]]
+    for row in s["s"]:
+        top, amt = row[0], row[1]
+        if top is None:
+            span = f"above {money(prev)}"
+        elif prev == 0:
+            span = f"up to {money(top)}"
+        else:
+            span = f"{money(prev + 1)} to {money(top)}"
+        what = "nil" if amt == 0 else f"{money(amt)} {unit}"
+        if len(row) > 2:
+            what += f" ({money(row[2])} in February)"
+        out.append(f"{span}: {what}")
+        if top is not None:
+            prev = top
+    return f"On {basis}: " + "; ".join(out)
+# ---- END
+
+
 def tools(ui):
     E, fld, seg, sel, chk, fs, opt = ui.E, ui.fld, ui.seg, ui.sel, ui.chk, ui.fs, ui.opt
     inr, table, bullets, steps, faq, tool = ui.inr, ui.table, ui.bullets, ui.steps, ui.faq, ui.tool
@@ -75,24 +99,7 @@ def tools(ui):
 
     def slab_text(s):
         """The slabs of one state in words, for the table on the page."""
-        out, prev = [], 0
-        unit = {"m": "a month", "h": "every six months", "a": "a year"}[s["k"]]
-        basis = {"m": "monthly pay", "h": "pay over six months", "a": "yearly pay"}[s["k"]]
-        for row in s["s"]:
-            top, amt = row[0], row[1]
-            if top is None:
-                span = f"above {money(prev)}"
-            elif prev == 0:
-                span = f"up to {money(top)}"
-            else:
-                span = f"{money(prev + 1)} to {money(top)}"
-            what = "nil" if amt == 0 else f"{money(amt)} {unit}"
-            if len(row) > 2:
-                what += f" ({money(row[2])} in February)"
-            out.append(f"{span}: {what}")
-            if top is not None:
-                prev = top
-        return f"On {basis}: " + "; ".join(out)
+        return pt_slab_text(s, money)   # seo-tech T6: one copy, also on the state pages
 
     def pt_rows():
         rows = []

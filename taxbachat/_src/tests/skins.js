@@ -27,6 +27,8 @@ const PAGES = ["", "calculators/", "income-tax-calculator/", "hi/income-tax-calc
           page.on("request", (r) => { if (!r.url().startsWith(origin) && !r.url().startsWith("data:")) errs.push("calls out to " + r.url()); });
           const res = await page.goto(base + rel, { waitUntil: "load" });
           await page.waitForTimeout(150);
+          // seo-perf PX9: the picker's radios are ticked by assets/site-extra.js, loaded once the page is idle
+          await page.waitForFunction(() => window.TB && TB.x, null, { timeout: 5000 }).catch(() => errs.push("site-extra.js never loaded"));
           n++;
           if (!res || res.status() !== 200) errs.push("status " + (res && res.status()));
           const info = await page.evaluate(() => ({

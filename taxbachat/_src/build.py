@@ -607,6 +607,13 @@ def copy_assets():
         elif rel in ("calc.js", "sim.js"):
             for k, h in lazy.items():
                 data = data.replace(f'"{k}"'.encode(), f'"{k}?v={h}"'.encode())
+        # ---- BEGIN seo-perf PX9: site.js loads assets/site-extra.js (the look/theme actions, notices, offline/install
+        # notes, the share card's drawing) on first use or when idle (TB.extra), by this name with its version added.
+        elif rel == "site.js":
+            xh = hashlib.md5((src / "site-extra.js").read_bytes()).hexdigest()[:8]
+            assert data.count(b'"site-extra.js"') == 1, "site.js must name site-extra.js once"
+            data = data.replace(b'"site-extra.js"', f'"site-extra.js?v={xh}"'.encode())
+        # ---- END
         (dst / rel).write_bytes(data)
         ASSETS[rel] = f"{C.BASE}assets/{rel}?v={hashlib.md5(data).hexdigest()[:8]}"
     # Each language's tables for static/i18n.js (tools/i18n/site.py runtime_tables()): the common one,
@@ -928,12 +935,151 @@ def state_extra_html(code, name):
     if bs:
         out += (f'<section class="sp"><h2>All-India breaks that {E(name)}’s own rules change</h2><div class="hl">' + "".join(
             f'<a href="{x["url"]}"><b>{E(x["name"])}</b><i>{E(x["line"])}</i>{short_amount(x)}</a>' for x in bs) + "</div></section>")
-    nb = [c for c in STATE_NEIGHBOURS[code].split() if c in C.STATES]
-    if nb:
-        out += ('<section class="sp"><h2>Neighbouring states and union territories</h2><div class="hl">' + "".join(
-            f'<a href="{C.BASE}states/{state_slug(C.STATES[c])}/"><b>{E(C.STATES[c])}</b>'
-            f'<i>{E(S.get(c, {}).get("summary") or "Nothing state-specific is listed yet.")}</i></a>'
-            for c in sorted(nb, key=lambda c: C.STATES[c])) + "</div></section>")
+    # seo-tech T6: the neighbours, side by side (state_compare_html). Their own summaries, repeated as cards on every
+    # neighbour's page, made neighbouring pages near-duplicates.
+    out += state_named_html(code, name)
+    out += state_compare_html(code, name)
+    return out
+# ---- END
+
+
+# ---- BEGIN seo-tech T6: what makes each state page its own, from data the site already holds and cites: the state's
+# professional tax slabs (tools/pay.py PT, the in-hand salary calculator's table, with its checked/check-your-payslip
+# status and the department it cites, data/states.py PT_SRC), a side-by-side with its neighbours, built from the same
+# rows and notes, the sources each of its rows was checked against, and this site in the state's languages. No new
+# figures or rules: every value below is read from those tables. tests/states_audit.py keeps the pages apart
+# (pairwise 5-word-shingle similarity under 0.5).
+# The site's language versions that a state's page links to (navigation only, no claim about the state).
+STATE_LANGS = {"AP": "te", "AS": "as brx", "BR": "hi mai", "CH": "hi pa", "CT": "hi", "DH": "gu", "DL": "hi ur pa",
+               "GA": "kok", "GJ": "gu", "HR": "hi", "HP": "hi", "JK": "ur ks doi hi", "JH": "hi sat", "KA": "kn",
+               "KL": "ml", "MP": "hi", "MH": "mr", "MN": "mni", "OR": "or", "PY": "ta", "PB": "pa", "RJ": "hi",
+               "SK": "ne", "TN": "ta", "TG": "te ur", "TR": "bn", "UP": "hi ur", "UT": "hi", "WB": "bn ne"}
+
+
+def _pt_most(code):
+    """Professional tax, most a year, as the in-hand salary calculator's table gives it."""
+    from tools import pay
+    if code in pay.PT:
+        return inr(pay._top(pay.PT[code]), True)
+    return "Nil" if code in pay.NO_PT else "Not in the calculator"
+
+
+def _has_50_hra(code):
+    line = S.get(code, {}).get("notes", {}).get("hra-exemption") or ""
+    return bool(line) and not line.startswith("No city") and bool(
+        re.search(r"\b(?:is|are) (?:a |one of the eight )?50% HRA cit", line))
+
+
+def _pt_slab_year(p, row):
+    """A slab's amount over a whole year, as static/t/pay-core.js P.pt counts it (12 months, two half-years, or the year)."""
+    if p["k"] == "m":
+        return row[1] * 11 + row[2] if len(row) > 2 and row[2] is not None else row[1] * 12
+    return row[1] * 2 if p["k"] == "h" else row[1]
+
+
+def state_pt_html(code, name):
+    """The state's professional tax slabs, as tools/pay.py has them, with the calculator's status for them."""
+    from tools import pay
+    calc = tool_link("in-hand-salary-calculator", "in-hand salary calculator")
+    src = getattr(importlib.import_module("data.states"), "PT_SRC", {}).get(code)
+    cite = (f' Checked against the <a href="{E(src[1])}" rel="noopener">{E(src[0])}</a>'
+            f' on {E(pay.VERIFIED)}.' if src and pay.PT.get(code, {}).get("ok") else "")
+    if code in pay.PT:
+        p = pay.PT[code]
+        txt = pay.pt_slab_text(p, lambda n: inr(n, True)) + "."
+        if p.get("w"):
+            txt += f" Women earning up to {inr(p['w'], True)} a month pay nothing."
+        status = ("The " + calc + " uses these slabs." + ("" if src else " They match the state’s published schedule as far as we could check.")
+                  if p["ok"] else "The " + calc + " uses these slabs from published tables; check your payslip.")
+        basis = {"m": "Monthly pay", "h": "Pay over six months", "a": "Yearly pay"}[p["k"]]
+        spans, prev = [], 0
+        for r in p["s"]:
+            spans.append(f"above {inr(prev, True)}" if r[0] is None else f"up to {inr(r[0], True)}" if not prev
+                         else f"{inr(prev + 1, True)} to {inr(r[0], True)}")
+            prev = r[0] if r[0] is not None else prev
+        worked = table_html([basis, f"{E(name)}: a year"],
+                            [[E(sp), "Nil" if not _pt_slab_year(p, r) else inr(_pt_slab_year(p, r), True)]
+                             for sp, r in zip(spans, p["s"])])
+        body = (f'<p>{E(txt)}</p>{worked}<p>Most in a year: <b>{inr(pay._top(p), True)}</b>. {status}{cite}</p>')
+    elif code in pay.NO_PT:
+        why = pay.NO_PT[code]
+        body = (f'<p>The {calc} takes no professional tax for {E(name)}'
+                f'{" (" + E(why[0].lower() + why[1:]) + ")" if why else ""}.'
+                f'{" Check your payslip." if code == "OR" else ""}</p>')
+    else:
+        note = pay.ASK_NOTE.get(code, "")
+        body = (f'<p>The {calc} has no slab table for {E(name)}: type the figure from your payslip.'
+                f'{" " + E(note) if note else ""}</p>')
+    h = "Professional tax slabs in " if code in pay.PT else "Professional tax in "
+    return f'<section class="sp" id="professional-tax"><h2>{h}{E(name)}</h2>{body}</section>'
+
+
+def state_compare_html(code, name):
+    """This state beside its neighbours, each cell saying how the neighbour differs: professional tax (most a year), the
+    other items each lists, and whether it has a 50% HRA city."""
+    nb = sorted((c for c in STATE_NEIGHBOURS[code].split() if c in C.STATES), key=lambda c: C.STATES[c])
+    if not nb:
+        return ""
+
+    def items(c):
+        return [r["name"] for r in S.get(c, {}).get("rows", []) if r["kind"] not in ("Professional tax", "No professional tax")]
+    mine, my_pt, my_hra = items(code), _pt_most(code), _has_50_hra(code)
+
+    def row(c):
+        if c == code:
+            return [f"<b>{E(name)}</b>", E(my_pt), E("; ".join(mine)) if mine else "None listed", "Yes" if my_hra else "No"]
+        its, pt, hra = items(c), _pt_most(c), _has_50_hra(c)
+        diff = [f"also {x}" for x in its if x not in mine] + [f"no {x[0].lower() + x[1:]}" for x in mine if x not in its]
+        return [f'<a href="{C.BASE}states/{state_slug(C.STATES[c])}/">{E(C.STATES[c])}</a>',
+                E(pt + (f", as in {name}" if pt == my_pt else "")),
+                E("; ".join(diff).capitalize()) if diff else E(f"As in {name}"),
+                ("Yes" if hra else "No") + (f", as in {E(name)}" if hra == my_hra else "")]
+    return (f'<section class="sp" id="neighbours"><h2>{E(name)} and its neighbours</h2>'
+            f'<p>Where each neighbour differs from {E(name)}, from the same lists as each state’s own page.</p>'
+            + table_html(["State or union territory", "Professional tax, most a year", "Other items listed", "A 50% HRA city"],
+                         [row(code)] + [row(c) for c in nb]) + "</section>")
+
+
+def _strs(o):
+    if isinstance(o, str):
+        yield o
+    elif isinstance(o, dict):
+        for v in o.values():
+            yield from _strs(v)
+    elif isinstance(o, (list, tuple)):
+        for v in o:
+            yield from _strs(v)
+
+
+def state_named_html(code, name):
+    """Other breaks whose own text names the state, beyond those its rows and notes already link."""
+    st = S.get(code, {})
+    have = set(st.get("notes", {})) | {STATE_ROW_BREAK.get(r["kind"]) for r in st.get("rows", [])}
+    pat = re.compile(r"\b" + re.escape(name) + r"\b")
+    bs = [b for b in BR if b["slug"] not in have and pat.search(" ".join(_strs(b)))]
+    if not bs:
+        return ""
+    return (f'<section class="sp" id="named"><h2>Other breaks that name {E(name)}</h2><div class="hl">' + "".join(
+        f'<a href="{b["url"]}"><b>{E(b["name"])}</b>{short_amount(b)}</a>' for b in bs) + "</div></section>")
+
+
+def state_sources_html(code, name):
+    """Where each of the state's own rows was checked, and the site in the state's languages."""
+    out = ""
+    items = []
+    for r in S.get(code, {}).get("rows", []):
+        refs = [x for x in (r.get("refs") or []) if isinstance(x, (list, tuple)) and len(x) == 2]
+        if refs:
+            items.append(f'<li>{E(r["name"])}: ' + ", ".join(f'<a href="{E(u)}" rel="noopener">{E(t)}</a>' for t, u in refs)
+                         + (f', checked {E(r["checked"])}' if r.get("checked") else "") + "</li>")
+    if items:
+        out += f'<section class="sp" id="sources"><h2>Sources for {E(name)}’s rows</h2><ul>{"".join(items)}</ul></section>'
+    langs = [c for c in STATE_LANGS.get(code, "").split() if c in I18N.codes()]
+    if langs:
+        out += ('<p class="small">This site in '
+                + ", ".join(f'<a href="{C.BASE}{I18N.guide_rel(c)}" hreflang="{E(i18n.get(c)["tag"])}">{E(i18n.get(c)["name"])} '
+                            f'(<span lang="{E(i18n.get(c)["tag"])}">{E(i18n.get(c)["native"])}</span>)</a>' for c in langs)
+                + f'; <a href="{C.BASE}languages/">every language</a>.</p>')
     return out
 # ---- END
 
@@ -2306,7 +2452,9 @@ def build_states():
         body = (f'<main class="w"><article class="bp state">{crumb((C.BASE + "states/", "States"), (None, name))}'
                 f'<h1>{nw("Tax breaks in " + name)}</h1><p class="lede">{E(summ)}</p>'
                 f'<section class="sp"><h2>{E(name)}’s own</h2>{rows or "<p class=none>Nothing state-specific is listed yet. Every all-India break still applies.</p>"}</section>'
+                f'{state_pt_html(code, name)}'  # seo-tech T6
                 f'{nh}{state_extra_html(code, name)}<p class="go"><a class="btn" href="{C.BASE}?state={code.lower()}">See every break with {E(name)}’s notes</a></p>'
+                f'{state_sources_html(code, name)}'  # seo-tech T6
                 f'<p class="small">Income tax is the same across India; what a state changes is professional tax, stamp duty '
                 f'and registration on property, vehicle tax and its own schemes. Check with the state’s own department.</p>'
                 f'</article></main>')
@@ -3673,6 +3821,7 @@ def build_pwa():
     # Every font site.css names (the latin-ext faces; the condensed face the headings), not only the preloaded three.
     shell += [f"{B}assets/fonts/{v}" for k, v in sorted(FONTS.items()) if k.endswith(".woff2")]
     shell += [v for k, v in sorted(ASSETS.items()) if k.startswith("skins/")]  # seo-perf PX2: a saved look works offline
+    shell += [ASSETS["site-extra.js"]]  # seo-perf PX9: loaded by site.js from a script, so a page's own save misses it
     assert all("vendor/" not in u for u in shell)
     sw = (HERE / "sw.template.js").read_text(encoding="utf-8")
     for k, v in (("__CACHE__", f"tb-{ver}"), ("__BASE__", B), ("__SHELL__", json.dumps(shell, indent=1)), ("__LANGS__", json.dumps(I18N.codes())),

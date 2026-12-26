@@ -132,7 +132,7 @@
 
     var notes = ["You must file a return with Schedule FA even if your income is below the taxable limit."];
     if (income) notes.push("The " + T.money(income) + " of income from these goes in your return as income too, and tax " +
-      "withheld abroad on it can be credited with Form 67 (Form 44 is reported to replace it from tax year 2026-27 (unconfirmed)).");
+      "withheld abroad on it can be credited with Form 44 (Form 67 for tax year 2025-26 and earlier).");
     if (proceeds) notes.push("You sold some of it for " + T.money(proceeds) + ": work out the capital gain for your return. " +
       "Foreign shares and property are long-term after 24 months.");
     if (v.fv && idle) notes.push("As a foreign citizen on a business, employment or student visa, you needn’t report an " +

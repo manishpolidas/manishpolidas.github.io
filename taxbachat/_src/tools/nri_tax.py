@@ -76,11 +76,12 @@ def _ftc(ui, fld, seg, sel, chk):
          ["Credit: the lower of ₹50,000 and ₹34,445", "₹34,445"], ["Tax Priya pays in India", "₹5,03,755"]])
     return dict(
         slug="foreign-tax-credit-calculator",
-        next=[("schedule-fa-helper", "Fill Schedule FA"), ("foreign-shares-tax-calculator", "Tax on foreign shares")],
+        next=[("schedule-fa-helper", "Fill Schedule FA"), ("foreign-shares-tax-calculator", "Tax on foreign shares"),
+              ("foreign-income-rupee-converter", "Convert foreign income to rupees")],  # round-64 foreign-income-rupee-converter
         group="nri", also=["invest"], order=30, who=["nri", "esop", "inv"],
         name="Foreign tax credit calculator",
         blurb="Credit for tax paid abroad on salary, dividends and interest, income by income and country by country, "
-              "with Form 67 (Form 44 reported; unconfirmed).",
+              "with Form 44 (Form 67 for 2025-26 and earlier).",
         keywords=["form 67", "form 44", "ftc", "dtaa", "section 90", "section 91", "159", "160", "rule 128", "rule 76",
                   "89a", "401k", "ira", "rsu dividends", "us dividends", "double taxation", "schedule fsi"],
         h1="Foreign tax credit calculator",
@@ -117,21 +118,20 @@ def _ftc(ui, fld, seg, sel, chk):
              + example_tbl + "<p>The other ₹15,555 of US tax isn’t credited. India doesn’t refund foreign tax above "
              "the Indian tax on the same income or carry it forward.</p>"),
             ("The form that makes the credit count", ui.bullets([
-                "Form 67 is the form for tax year 2025-26 and earlier. Form 44 is reported to replace it from tax year "
-                "2026-27, under Rule 76 of the Income-tax Rules, 2026 (unconfirmed: check the form on the e-filing "
-                "portal). The points below are as reported for 2026-27.",
+                "Form 67 is the form for tax year 2025-26 and earlier. From tax year 2026-27 it is Form 44, under Rule "
+                "76(10)(a) of the Income-tax Rules, 2026. The points below are from Rule 76.",
                 "<b>Deadline:</b> within 12 months of the end of the tax year, so by 31 March 2028 for 2026-27, as "
-                "long as your return is filed by its due date or as a belated return. With an updated return, file "
-                "it by the day you file that return.",
+                "long as your return is filed by its due date or as a belated return (Rule 76(12)). With an updated "
+                "return, file it by the day you file that return (Rule 76(13)).",
                 "<b>A chartered accountant must verify it</b> if the foreign tax you paid for the year is ₹1 lakh or "
                 "more (Rule 76(16)). Below that you can file it yourself.",
                 "<b>Proof of the foreign tax:</b> a certificate from the foreign tax authority or from whoever "
                 "deducted the tax (a US broker’s Form 1042-S, for example), or your own signed statement with the "
                 "payment receipt or proof of deduction.",
                 "<b>Disputed foreign tax</b> isn’t credited until the dispute is settled. Within six months of the "
-                "end of the month it’s settled, file Form 45 (as reported) with proof that you paid, and the credit is given for "
-                "the original year.",
-                "If the other country later refunds tax you took credit for, file Form 44 (as reported) again for that year.",
+                "end of the month it’s settled, file Form 45 with proof that you paid, and the credit is given for "
+                "the original year (Rule 76(6) and (15)).",
+                "If the other country later refunds tax you took credit for, file Form 44 again for that year (Rule 76(14)).",
                 "Income of 2025-26 and earlier follows the old rules and Form 67. File Form 67 with your return, by "
                 "the return due date: the e-filing portal’s Form 67 help says so. An amended rule is reported to "
                 "allow it up to the end of the assessment year; don’t rely on that.",
@@ -161,11 +161,13 @@ def _ftc(ui, fld, seg, sel, chk):
                 "again when you withdraw, and foreign tax on that part doesn’t count for credit.",
             ])),
             ("Common mistakes", ui.bullets([
-                "Not filing the form (Form 67; Form 44 reported for 2026-27, unconfirmed): the credit can be refused even though you paid "
+                "Not filing the form (Form 44 from 2026-27; Form 67 for 2025-26 and earlier): the credit can be refused even though you paid "
                 "the tax abroad.",
                 "Claiming all the foreign tax: the credit stops at the Indian tax on that income.",
                 "Using the wrong exchange rate: convert the foreign tax at SBI’s telegraphic transfer buying rate on "
-                "the last day of the month before the month it was paid or withheld (Rule 76(7)(b)).",
+                "the last day of the month before the month it was paid or withheld (Rule 76(7)(b)). The "
+                f"{ui.tool('foreign-income-rupee-converter', 'foreign income converter')} gives the date for each "
+                "income and the tax.",
                 "Mixing up years: India’s tax year runs April to March. If the same income is taxed in India over more "
                 "than one year, the credit is split in the same proportion (Rule 76(2)).",
                 "Forgetting the rest of the return: the income goes in Schedule FSI, the credit in Schedule TR, and "
@@ -240,7 +242,8 @@ def _fa(ui, fld, seg, sel, chk):
          ["G", "Other income from outside India not covered above", "Income, and whether it’s taxable to you"]])
     return dict(
         slug="schedule-fa-helper",
-        next=[("foreign-tax-credit-calculator", "Claim foreign tax credit"), ("foreign-shares-tax-calculator", "Tax on foreign shares")],
+        next=[("foreign-tax-credit-calculator", "Claim foreign tax credit"), ("foreign-shares-tax-calculator", "Tax on foreign shares"),
+              ("foreign-income-rupee-converter", "Convert foreign income to rupees")],  # round-64 foreign-income-rupee-converter
         group="nri", also=["filing"], order=32, who=["nri", "esop", "inv"],
         name="Schedule FA helper",
         blurb="Who must report foreign assets, which table each one goes in, the calendar-year period, and a "

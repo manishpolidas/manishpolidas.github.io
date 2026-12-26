@@ -2075,6 +2075,23 @@ Q("nri-share-fund-tax", "nri", "How is an NRI taxed on Indian shares and mutual 
   kw="nri non-resident shares mutual fund capital gains tds refund basic exemption rebate 196 197 198 111a 112a 156 87a",
   s=["itd"], ck="2026-12-26")
 # ---- END round-64 nri-share-fund-tax-calculator
+# ---- BEGIN round-64 foreign-income-rupee-converter (Income-tax Rules, 2026: Rule 206 Table, Rule 76(7)(b), (12), (13))
+Q("foreign-income-rate-date", "nri", "Which exchange rate converts foreign income into rupees, and when is Form 44 due?",
+  "SBI's telegraphic transfer (TT) buying rate, on a date set by Rule 206 of the Income-tax Rules, 2026. Salary, "
+  "dividends, interest on securities and capital gains use the last day of the month before the month the income is due, "
+  "declared or paid, or the asset is sold. Bank interest, rent, business and other income use the last day of the tax "
+  "year. Foreign tax for credit uses the last day of the month before it was paid or withheld (Rule 76(7)(b)). Form 44, "
+  "the foreign tax credit form from tax year 2026-27 (old Form 67), is due within twelve months from the end of the tax "
+  "year if the return was filed by its due date or as a belated return (Rule 76(12)); with an updated return, by the day "
+  "you file it (Rule 76(13)).",
+  br=["dtaa-relief-and-foreign-tax-credit", "foreign-tax-credit-on-rsus"],
+  tl=["foreign-income-rupee-converter", "foreign-tax-credit-calculator", "schedule-fa-helper"],
+  alt=["tt buying rate date", "sbi tt rate foreign income", "rule 115 exchange rate", "rule 206 exchange rate",
+       "convert foreign dividend to rupees", "form 44 due date", "form 44 deadline", "exchange rate for rsu dividends",
+       "foreign salary conversion rate", "which date exchange rate foreign tax credit"],
+  kw="tt buying rate sbi exchange rate conversion foreign income dividend salary interest rupees form 44 form 67 rule 206 rule 115 rule 76",
+  s=["itd"], ck="2026-12-26")
+# ---- END round-64 foreign-income-rupee-converter
 
 
 def _curly(x):

@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 223,
+ "count": 225,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -5196,6 +5196,34 @@
    "empty": "Enter your pay to see your plan."
   },
   {
+   "slug": "amt-calculator",
+   "name": "Alternate minimum tax (AMT) calculator",
+   "group": "business",
+   "blurb": "For a firm, LLP, co-operative society or individual claiming a profit deduction: the alternate minimum tax, whether it is more than regular tax, and the credit carried forward.",
+   "url": "https://manishpolidas.github.io/taxbachat/amt-calculator/",
+   "keywords": [
+    "alternate minimum tax",
+    "amt",
+    "115jc",
+    "section 206",
+    "adjusted total income",
+    "amt credit",
+    "115jd",
+    "llp amt",
+    "firm amt",
+    "18.5%",
+    "80-iac llp",
+    "35ad amt",
+    "co-operative society amt"
+   ],
+   "example": {
+    "who": "firm",
+    "ti": "4000000",
+    "ded": "6000000"
+   },
+   "empty": "Enter your total income and the deductions you claimed."
+  },
+  {
    "slug": "deposit-return-calculator",
    "name": "FD, RD and Post Office deposit return after tax",
    "group": "money",
@@ -6234,6 +6262,35 @@
     "stcg": "200000"
    },
    "empty": "Enter your F&O profit and loss to see the tax."
+  },
+  {
+   "slug": "lock-in-break-tax-checker",
+   "name": "Lock-in break tax checker",
+   "group": "schemes",
+   "blurb": "Sold a house, stopped a policy or broke a deposit too early? See what is taxed back, the extra tax and the safe date.",
+   "url": "https://manishpolidas.github.io/taxbachat/lock-in-break-tax-checker/",
+   "keywords": [
+    "lock in break tax",
+    "80c reversal",
+    "sold house within 5 years 80c",
+    "surrender policy within 2 years tax",
+    "scss premature withdrawal tax",
+    "post office 5 year deposit early withdrawal tax",
+    "ulip surrender 80c",
+    "80ccc pension plan surrender tax",
+    "section 54 new house sold within 3 years",
+    "54f new house sold",
+    "schedule xv",
+    "deduction added back"
+   ],
+   "example": {
+    "item": "house",
+    "start": "2023-06-15",
+    "end": "2026-10-01",
+    "claimed": "300000",
+    "salary": "1500000"
+   },
+   "empty": "Pick what you sold, stopped or withdrew, and enter its start date."
   },
   {
    "slug": "agricultural-income-tax-calculator",

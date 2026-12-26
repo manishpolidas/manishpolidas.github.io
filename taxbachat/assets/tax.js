@@ -307,5 +307,23 @@
     company200: { rate: 0.22, sur: [[0, 0.10]] }
   };
   // END round-60 business-structure
+  // BEGIN round-64 amt-calculator: alternate minimum tax on persons other than companies, tax year 2026-27.
+  // Income-tax Act, 2025, section 206(2) (Gazette pp. 240-241; the Finance Act, 2026 amends section 206(1) and (3),
+  // not sub-section (2)): (b)(ii) "at the rate of 9%" for an IFSC unit earning solely in convertible
+  // foreign exchange, "15%" for a co-operative society, "18.5%" in any other case; (d)(iii) individuals, HUFs, AOPs,
+  // BOIs and artificial juridical persons left out "if the adjusted total income ... does not exceed twenty lakh
+  // rupees"; (g) credit carried forward, not "beyond the fifteenth tax year".
+  // Finance Act, 2026, section 3(4)(b), Table (sections "193, 194, 199, 206, ..."): Sl. No. 1 individuals and HUFs 10%
+  // over ₹50 lakh, 15% over ₹1 crore, 25% over ₹2 crore, 37% over ₹5 crore; Sl. No. 4 co-operative societies 7% over
+  // ₹1 crore, 12% over ₹10 crore (Sl. No. 5, firms: TB.tax.ENTITY.firm); section 3(5): marginal relief at those lines
+  // for income taxed under section 206(2). First Schedule, Part I-B, Paragraph B: a co-operative society's rates
+  // (10% up to ₹10,000, 20% to ₹20,000, 30% above). Cess: TB.tax.L.cess. Read by static/t/amt.js and tools/amt.py.
+  TB.tax.AMT = {
+    rate: 0.185, coop: 0.15, ifsc: 0.09, freeUpto: 2e6, carryYears: 15,
+    indSur: [[5e6, 0.10], [1e7, 0.15], [2e7, 0.25], [5e7, 0.37]],
+    coopSur: [[1e7, 0.07], [1e8, 0.12]],
+    coopSlabs: [[1e4, 0.10], [2e4, 0.20], [Infinity, 0.30]]
+  };
+  // END round-64 amt-calculator
   TB.totalTax = total;
 })();

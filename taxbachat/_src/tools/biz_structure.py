@@ -147,7 +147,8 @@ def tools(ui):
                  "presumptive-tax-for-small-business"],
         next=[("partner-remuneration-calculator", "Partner salary and interest a firm can deduct"),
               ("presumptive-tax-calculator", "Presumptive tax calculator"),
-              ("dividend-tax-calculator", "Dividend tax calculator")],
+              ("dividend-tax-calculator", "Dividend tax calculator"),
+              ("new-employee-deduction-calculator", "The extra 30% for new employees, by business type", "en")],  # round-65 new-employee-deduction-calculator
         assume="Assumes every owner is a resident individual with equal shares and the same other income, the firm is "
                "taxed as a firm with a deed that authorises the pay and interest, the company is a domestic company "
                "with turnover under ₹400 crore, all of this year’s profit is taxed this year, and each owner uses the "

@@ -499,5 +499,6 @@
  {"file": "tools/books_account.py", "literal": "150000", "figure": "TB.tax.L.c80", "count": 1, "reason": "round-63 books-of-account-checker: rule 46(3) gross-receipts limit of ₹1,50,000 for the rule 46(4) books, not the 80C limit"},
  {"file": "tools/compliance_penalty.py", "literal": "150000", "figure": "TB.tax.L.c80", "count": 1, "reason": "round-64 compliance-penalty-finder: section 428(c) fee for a tax audit report over a month late (Finance Act, 2026), not the 80C limit"},
  {"file": "tools/compliance_penalty.py", "literal": "75000", "figure": "TB.tax.L.stdNew", "count": 1, "reason": "round-64 compliance-penalty-finder: section 428(c) fee for a tax audit report up to a month late (Finance Act, 2026), not the standard deduction"},
- {"file": "tools/compliance_penalty.py", "literal": "25000", "figure": "TB.tax.L.d80", "count": 1, "reason": "round-64 compliance-penalty-finder: section 441 penalty for not keeping books of account, not the 80D limit"}
+ {"file": "tools/compliance_penalty.py", "literal": "25000", "figure": "TB.tax.L.d80", "count": 1, "reason": "round-64 compliance-penalty-finder: section 441 penalty for not keeping books of account, not the 80D limit"},
+ {"file": "tools/new_employee.py", "literal": "25000", "figure": "TB.tax.L.d80", "count": 2, "reason": "round-65 new-employee-deduction-calculator: section 146(5)(b)(i) monthly pay limit for an additional employee (\"₹ 25000 per month\"), quoted in the docstring and in RULE, not the 80D limit"}
 ]

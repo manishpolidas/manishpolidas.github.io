@@ -1578,6 +1578,13 @@ GUIDE_CALC.update({
     "lower-tds-certificate": ("lower-tds-certificate-calculator", "whether a lower TDS certificate is worth it"),
 })
 # ---- END round-65 lower-tds-certificate-calculator
+# ---- BEGIN round-65 new-employee-deduction-calculator (section 146, old 80JJAA: the calculator works out the break's 30%)
+GUIDE_CALC_SKIP.pop("new-employee-deduction", None)
+GUIDE_RELATED.pop("new-employee-deduction", None)
+GUIDE_CALC.update({
+    "new-employee-deduction": ("new-employee-deduction-calculator", "the extra 30% for your new hires"),
+})
+# ---- END round-65 new-employee-deduction-calculator
 
 
 def guide_calc(b):

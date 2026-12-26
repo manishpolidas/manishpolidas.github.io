@@ -332,8 +332,10 @@
   // exceeding "one hundred crore rupees", changed to three hundred crore by the Finance Act, 2026, section 46 ("for
   // the word 'one', the word 'three' shall be substituted"), in force from 1 April 2026 (its section 1(2)(a)).
   // mat: section 206(1)(b)(ii) "at a rate of 15%", changed to "14%" by the Finance Act, 2026 (Bill clause 50,
-  // "Amendment of section 206"). Read by static/t/startup-holiday.js and tools/startup_holiday.py.
-  TB.tax.STARTUP = { turnover: 3e9, incFrom: 2016, incBefore: 2030, window: 10, years: 3, mat: 0.14 };
+  // "Amendment of section 206"). The rate itself lives in TB.tax.MAT.rate (company-mat-calculator block below);
+  // STARTUP.mat is set from it there, so the two pages cannot drift. Read by static/t/startup-holiday.js and
+  // tools/startup_holiday.py.
+  TB.tax.STARTUP = { turnover: 3e9, incFrom: 2016, incBefore: 2030, window: 10, years: 3 };
   // END round-65 startup-tax-holiday-planner
   // BEGIN round-65 company-mat-calculator: minimum alternate tax on a company's book profit, tax year 2026-27.
   // Income-tax Act, 2025, section 206(1)(b) (Gazette p. 232): "at the rate of 9%" for an IFSC unit deriving its income
@@ -345,6 +347,7 @@
   // Sl. No. 6 (domestic company, the rows that name section 206) = TB.tax.ENTITY.company.sur; cess TB.tax.L.cess.
   // Read by static/t/company-mat.js and tools/company_mat.py.
   TB.tax.MAT = { rate: 0.14, ifsc: 0.09, setoff: 0.25, carryYears: 15 };
+  TB.tax.STARTUP.mat = TB.tax.MAT.rate;  // one MAT rate for the startup planner and the MAT calculator
   // END round-65 company-mat-calculator
   TB.totalTax = total;
 })();

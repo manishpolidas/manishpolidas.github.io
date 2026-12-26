@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 240,
+ "count": 246,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -3165,6 +3165,46 @@
    "empty": "Enter your numbers to see the result."
   },
   {
+   "slug": "co-owned-property-sale-splitter",
+   "name": "Co-owned property sale splitter",
+   "group": "invest",
+   "blurb": "Selling a jointly owned house or plot: each co-owner’s share of the gain, their own exemption, tax and the buyer’s TDS.",
+   "url": "https://manishpolidas.github.io/taxbachat/co-owned-property-sale-splitter/",
+   "keywords": [
+    "joint owner",
+    "co-owner",
+    "jointly owned property",
+    "sell joint property",
+    "husband wife property",
+    "joint property sale tax",
+    "share of capital gain",
+    "194ia joint",
+    "tds two sellers",
+    "54 joint owners",
+    "capital gains split",
+    "nri co-owner"
+   ],
+   "example": {
+    "asset": "house",
+    "pdate": "2016-05-12",
+    "pcost": "6000000",
+    "sdate": "2026-09-15",
+    "sprice": "12000000",
+    "stamp": "12000000",
+    "scost": "120000",
+    "osh_1": "50",
+    "ores_1": "res",
+    "oreg_1": "new",
+    "osal_1": "1800000",
+    "ohouse_1": "2500000",
+    "osh_2": "50",
+    "ores_2": "res",
+    "oreg_2": "new",
+    "osal_2": "1400000"
+   },
+   "empty": "Enter the purchase, the sale and each owner’s share to see the split."
+  },
+  {
    "slug": "deduction-checker",
    "name": "Deduction checker",
    "group": "tax",
@@ -4048,6 +4088,42 @@
    "empty": "Enter your shares and the company’s terms to see each lot."
   },
   {
+   "slug": "personal-asset-sale-checker",
+   "name": "Is tax due on selling my car, jewellery or other things?",
+   "group": "invest",
+   "blurb": "Selling a car, furniture, a phone, jewellery or a painting? See if it is a capital asset and, if it is, the gain, short or long term, and the tax.",
+   "url": "https://manishpolidas.github.io/taxbachat/personal-asset-sale-checker/",
+   "keywords": [
+    "personal effects",
+    "sale of car tax",
+    "selling old car income tax",
+    "sale of jewellery tax",
+    "sale of painting tax",
+    "work of art capital gain",
+    "household goods sale tax",
+    "used phone sale tax",
+    "2(14)",
+    "2(22)",
+    "is car a capital asset",
+    "old jewellery exchange tax",
+    "antique sale tax",
+    "silver utensils sale tax"
+   ],
+   "example": {
+    "item": "jewel",
+    "use": "personal",
+    "acq": "buy",
+    "bdate": "2019-05-10",
+    "cost": "300000",
+    "sdate": "2026-09-15",
+    "price": "500000",
+    "salary": "1500000",
+    "res": "res",
+    "regime": "new"
+   },
+   "empty": "Pick the item and how you held it."
+  },
+  {
    "slug": "bulk-tax-calculator",
    "name": "Bulk tax calculator for HR and CAs",
    "group": "salary",
@@ -4841,6 +4917,41 @@
    "empty": "Pick the transaction and enter its amount."
   },
   {
+   "slug": "retirement-lumpsum-relief-calculator",
+   "name": "Retirement lump sum relief calculator",
+   "group": "salary",
+   "blurb": "Relief under section 157 on taxable gratuity, compensation on termination or commuted pension, by the average-rate method of rule 73, with the Form 39 reminder.",
+   "url": "https://manishpolidas.github.io/taxbachat/retirement-lumpsum-relief-calculator/",
+   "keywords": [
+    "section 89 gratuity",
+    "section 157",
+    "rule 73",
+    "form 39",
+    "relief on gratuity",
+    "relief on commuted pension",
+    "termination compensation relief",
+    "retrenchment compensation tax relief",
+    "average rate of tax",
+    "rule 21a",
+    "form 10e gratuity"
+   ],
+   "example": {
+    "kind": "grat",
+    "amt": "600000",
+    "yrs": "16",
+    "inc1": "2000000",
+    "rg1": "new",
+    "age": "60",
+    "inc2": "1000000",
+    "rg2": "new",
+    "inc3": "1000000",
+    "rg3": "new",
+    "inc4": "1000000",
+    "rg4": "new"
+   },
+   "empty": "Enter the taxable lump sum and your incomes to see the relief."
+  },
+  {
    "slug": "tax-notice-risk-checker",
    "name": "Tax notice risk checker",
    "group": "filing",
@@ -5516,6 +5627,40 @@
    "empty": "Add your interest to see the TDS and the tax."
   },
   {
+   "slug": "company-loan-to-shareholder-checker",
+   "name": "Is a loan from my company a deemed dividend?",
+   "group": "business",
+   "blurb": "Took a loan from your private company, or did it pay your bills? See if it is taxed as a dividend, how much, and the tax.",
+   "url": "https://manishpolidas.github.io/taxbachat/company-loan-to-shareholder-checker/",
+   "keywords": [
+    "deemed dividend",
+    "2(22)(e)",
+    "2(40)(e)",
+    "loan from company to director",
+    "loan to shareholder tax",
+    "company loan to director tax",
+    "private company loan shareholder",
+    "advance to shareholder",
+    "accumulated profits",
+    "substantial interest",
+    "10% voting power",
+    "loan to sister concern",
+    "company paid my expenses"
+   ],
+   "example": {
+    "co": "pvt",
+    "acc": "2000000",
+    "own": "ben",
+    "vote": "25",
+    "rec": "me",
+    "amt": "1000000",
+    "salary": "1800000",
+    "res": "res",
+    "regime": "new"
+   },
+   "empty": "Answer the questions about the company and the loan."
+  },
+  {
    "slug": "pro-other-income-plan",
    "name": "Other income and capital gains plan",
    "group": "salary",
@@ -5871,6 +6016,68 @@
     "sc2d80self": "25000"
    },
    "empty": "Enter your pay to see your scenarios."
+  },
+  {
+   "slug": "company-mat-calculator",
+   "name": "Minimum alternate tax (MAT) calculator for companies",
+   "group": "business",
+   "blurb": "For a company: book profit, minimum alternate tax against normal tax, which one is paid, and how much old MAT credit can be set off in 2026-27.",
+   "url": "https://manishpolidas.github.io/taxbachat/company-mat-calculator/",
+   "keywords": [
+    "minimum alternate tax",
+    "mat",
+    "115jb",
+    "section 206(1)",
+    "book profit",
+    "mat credit",
+    "115jaa",
+    "mat 14%",
+    "company mat calculator",
+    "mat credit set off 25%",
+    "115baa mat credit",
+    "section 200 mat",
+    "mat ifsc 9%"
+   ],
+   "example": {
+    "rg": "reg",
+    "ti": "2000000",
+    "np": "15000000",
+    "a_tax": "1000000"
+   },
+   "empty": "Enter the company’s total income and the net profit in its accounts."
+  },
+  {
+   "slug": "startup-tax-holiday-planner",
+   "name": "Startup tax holiday planner",
+   "group": "business",
+   "blurb": "Does your company or LLP qualify for the section 140 (old 80-IAC) deduction, and which three years out of ten save the most tax?",
+   "url": "https://manishpolidas.github.io/taxbachat/startup-tax-holiday-planner/",
+   "keywords": [
+    "80-iac",
+    "80iac",
+    "section 140",
+    "startup tax holiday",
+    "startup tax exemption",
+    "dpiit",
+    "inter-ministerial board",
+    "three years out of ten",
+    "startup deduction",
+    "imb certificate",
+    "startup mat",
+    "llp amt startup"
+   ],
+   "example": {
+    "ent": "co",
+    "inc": "2024",
+    "cert": "yes",
+    "p2026": "-2000000",
+    "p2027": "3000000",
+    "p2028": "12000000",
+    "p2029": "25000000",
+    "p2030": "40000000",
+    "p2031": "50000000"
+   },
+   "empty": "Enter the expected profit for each tax year."
   },
   {
    "slug": "pro-plan-tracker",

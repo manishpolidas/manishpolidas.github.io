@@ -239,6 +239,10 @@
   "assets/t/my-page.js": {
    "raw": 68608,
    "gz": 19456
+  },
+  "assets/i18n/hi/return-routes-2026-27.js": {
+   "raw": 93184,
+   "gz": 19456
   }
  },
  "classes": {
@@ -1063,6 +1067,11 @@
    "raw": 427008,
    "gz": 133120,
    "why": "every break with an amount (tb-data b, about 65 KB) and the search list (about 53 KB); the plan is worked out in the browser"
+  },
+  "hi/return-routes-2026-27/": {
+   "raw": 994304,
+   "gz": 233472,
+   "why": "round-64 return-routes-2026-27: as hi/return-routes-2025-26/, the Hindi page loads the shared Hindi chunk of the filing calculators (assets/i18n/hi/return-routes-2026-27.js, about 84 KB) on top of the Hindi table"
   }
  },
  "keep": {

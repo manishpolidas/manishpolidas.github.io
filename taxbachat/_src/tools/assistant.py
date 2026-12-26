@@ -1968,6 +1968,21 @@ Q("notice-time-limits", "filing", "Is my income tax notice within the time limit
   kw="time limit notice time barred limitation reassessment reopening 148 148a 143(2) 143(1) 154 280 281 282 270 287 escaped income",
   s=["itd"], ck="2026-12-25")
 # ---- END round-64 tax-time-limits-checker
+# ---- BEGIN round-64 return-routes-2026-27 (sections 263(1), (4), (5), (6), 267(5), 423 and 428 of the 2025 Act, as amended by the Finance Act, 2026)
+Q("return-routes-2026-27", "filing", "What are the last dates for a late or revised 2026-27 return, and what is the fee?",
+  "Tax year 2026-27 is the first under the Income-tax Act, 2025, and its return can be filed from April 2027. It is due by 31 July "
+  "2027 (31 August 2027 with business income and no audit, 31 October 2027 with an audit; section 263(1), old 139(1)). A belated "
+  "return is open until 31 December 2027 (section 263(4), old 139(4)), with a late fee of ₹1,000 if total income is up to ₹5 lakh "
+  "and ₹5,000 above (section 428(a), old 234F), plus 1% a month on unpaid tax (section 423, old 234A). A filed return can be "
+  "revised until 31 March 2028 (section 263(5) as changed by the Finance Act, 2026), with the same fee for a revision after 31 "
+  "December 2027 (section 428(b)). An updated return is open until 31 March 2032, at 25% to 70% extra tax (section 263(6), old "
+  "139(8A)). These are our reading of the Act: check them on the e-filing portal before you file.",
+  br=["updated-return", "belated-return-2025-26"], tl=["return-routes-2026-27", "late-filing-fee-calculator", "updated-return-calculator"],
+  alt=["belated return 2026-27", "revised return 2026-27 last date", "itr 2026-27 late fee", "last date itr ay 2027-28",
+       "revised return fee 428", "itr due date 2027", "ay 2027-28 belated return", "2026-27 return kab tak bhar sakte hain"],
+  kw="belated revised updated 2026-27 2027-28 due date late fee 428 263 423 234f 139(4) 139(5) nine months twelve months",
+  s=["itd"], ck="2026-12-25")
+# ---- END round-64 return-routes-2026-27
 
 
 def _curly(x):

@@ -1532,6 +1532,11 @@ GUIDE_CALC.update({
     "pension-plans-from-insurers": ("lock-in-break-tax-checker", "tax on a surrender or pension"),
 })
 # ---- END round-64 lock-in-break-tax-checker
+# ---- BEGIN round-64 bond-debenture-tax-calculator (sections 2(101), 76 and 197: tax on selling a bond or debenture)
+GUIDE_CALC.update({
+    "tax-free-bonds": ("bond-debenture-tax-calculator", "tax on selling the bonds"),
+})
+# ---- END round-64 bond-debenture-tax-calculator
 
 
 def guide_calc(b):

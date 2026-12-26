@@ -91,6 +91,10 @@ P_ORDER.insert(0, "defective-return-checker")
 SLUGS.append("lock-in-break-tax-checker")
 P_ORDER.insert(0, "lock-in-break-tax-checker")
 # ---- END round-64 lock-in-break-tax-checker
+# ---- BEGIN round-64 bond-debenture-tax-calculator
+SLUGS.append("bond-debenture-tax-calculator")
+P_ORDER.insert(0, "bond-debenture-tax-calculator")
+# ---- END round-64 bond-debenture-tax-calculator
 CALC = {s: load(s) for s in SLUGS}
 
 

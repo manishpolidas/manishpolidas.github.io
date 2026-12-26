@@ -1,6 +1,6 @@
 /* TaxBachat service worker. Scope: /taxbachat/ only. Keeps pages and files on this device so they open without a network.
    Nothing here sends anything anywhere: it only reads from this site and the copies already in this browser. */
-var CACHE = "tb-17288f82b6";
+var CACHE = "tb-cc1e7f89c7";
 var BASE = "/taxbachat/";
 var SHELL = [
  "/taxbachat/",
@@ -36,7 +36,7 @@ var SHELL = [
  "/taxbachat/assets/hub.js?v=0e5176a0",
  "/taxbachat/assets/i18n.js?v=7f9f6d8d",
  "/taxbachat/assets/site.css?v=22ab6a39",
- "/taxbachat/assets/site.js?v=34f83a86",
+ "/taxbachat/assets/site.js?v=4cd45985",
  "/taxbachat/assets/t/dg-whatif.js?v=1bd8d010",
  "/taxbachat/assets/tax.js?v=73e93c63",
  "/taxbachat/assets/tools.js?v=1ae673ae",
@@ -50,34 +50,35 @@ var SHELL = [
  "/taxbachat/assets/fonts/barlow-latin-ext-700-normal.woff2?v=9b01ea2f",
  "/taxbachat/assets/skins/calm.css?v=5b6a2403",
  "/taxbachat/assets/skins/editorial.css?v=5b6a2403",
- "/taxbachat/assets/skins/soft.css?v=5b6a2403"
+ "/taxbachat/assets/skins/soft.css?v=5b6a2403",
+ "/taxbachat/assets/site-extra.js?v=d7e29c99"
 ];
 var OFFLINE = BASE + "offline/";
 var LANGS = ["hi", "bn", "mr", "te", "ta", "gu", "kn", "ml", "or", "pa", "as", "ur", "mai", "kok", "ne", "doi", "brx", "sa", "sd", "ks", "mni", "sat"];   // the built languages: an unopened address under BASE + code + "/" gets offline/<code>/
 // Each language's common table (assets/i18n/<code>.js): not in SHELL; saved with the first page opened in that language.
 var LANG_TABLES = {
- "hi": "/taxbachat/assets/i18n/hi.js?v=511f6c08",
- "bn": "/taxbachat/assets/i18n/bn.js?v=278e1359",
- "mr": "/taxbachat/assets/i18n/mr.js?v=8a94d589",
- "te": "/taxbachat/assets/i18n/te.js?v=c6792d2e",
- "ta": "/taxbachat/assets/i18n/ta.js?v=e62a2145",
- "gu": "/taxbachat/assets/i18n/gu.js?v=a9a70e7c",
- "kn": "/taxbachat/assets/i18n/kn.js?v=7f970082",
- "ml": "/taxbachat/assets/i18n/ml.js?v=73ebd764",
- "or": "/taxbachat/assets/i18n/or.js?v=143a658c",
- "pa": "/taxbachat/assets/i18n/pa.js?v=c59401f3",
- "as": "/taxbachat/assets/i18n/as.js?v=7bd187dc",
- "ur": "/taxbachat/assets/i18n/ur.js?v=8ea9058e",
- "mai": "/taxbachat/assets/i18n/mai.js?v=98badbec",
- "kok": "/taxbachat/assets/i18n/kok.js?v=b4189479",
- "ne": "/taxbachat/assets/i18n/ne.js?v=afcbdd19",
- "doi": "/taxbachat/assets/i18n/doi.js?v=2d1e3c3c",
- "brx": "/taxbachat/assets/i18n/brx.js?v=0bd998cd",
- "sa": "/taxbachat/assets/i18n/sa.js?v=e38c0d97",
- "sd": "/taxbachat/assets/i18n/sd.js?v=5349fcfd",
- "ks": "/taxbachat/assets/i18n/ks.js?v=f5851fb6",
- "mni": "/taxbachat/assets/i18n/mni.js?v=9c8d1137",
- "sat": "/taxbachat/assets/i18n/sat.js?v=70327a06"
+ "hi": "/taxbachat/assets/i18n/hi.js?v=382d1928",
+ "bn": "/taxbachat/assets/i18n/bn.js?v=68146c4f",
+ "mr": "/taxbachat/assets/i18n/mr.js?v=fab3886b",
+ "te": "/taxbachat/assets/i18n/te.js?v=0c39b672",
+ "ta": "/taxbachat/assets/i18n/ta.js?v=b4c51f8f",
+ "gu": "/taxbachat/assets/i18n/gu.js?v=950a0721",
+ "kn": "/taxbachat/assets/i18n/kn.js?v=7f646e44",
+ "ml": "/taxbachat/assets/i18n/ml.js?v=a249a8ba",
+ "or": "/taxbachat/assets/i18n/or.js?v=13e6ddf1",
+ "pa": "/taxbachat/assets/i18n/pa.js?v=b6feb545",
+ "as": "/taxbachat/assets/i18n/as.js?v=d182f680",
+ "ur": "/taxbachat/assets/i18n/ur.js?v=53821bc7",
+ "mai": "/taxbachat/assets/i18n/mai.js?v=6753cbba",
+ "kok": "/taxbachat/assets/i18n/kok.js?v=2b9936a4",
+ "ne": "/taxbachat/assets/i18n/ne.js?v=ae9dab8a",
+ "doi": "/taxbachat/assets/i18n/doi.js?v=895e1813",
+ "brx": "/taxbachat/assets/i18n/brx.js?v=0db0d483",
+ "sa": "/taxbachat/assets/i18n/sa.js?v=15a2dc94",
+ "sd": "/taxbachat/assets/i18n/sd.js?v=83f40545",
+ "ks": "/taxbachat/assets/i18n/ks.js?v=916e8a1d",
+ "mni": "/taxbachat/assets/i18n/mni.js?v=9291f74b",
+ "sat": "/taxbachat/assets/i18n/sat.js?v=9a0dacb9"
 };
 function langOf(path) {
   for (var i = 0; i < LANGS.length; i++) if (path.indexOf(BASE + LANGS[i] + "/") === 0) return LANGS[i];

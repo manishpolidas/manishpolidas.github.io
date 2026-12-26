@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 234,
+ "count": 235,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -1995,6 +1995,43 @@
     "salary": "1500000"
    },
    "empty": "Enter your LTA and a journey, or open another allowance."
+  },
+  {
+   "slug": "tax-free-gain-room",
+   "name": "Tax-free gain room calculator",
+   "group": "invest",
+   "blurb": "Retired, or a family member with little income? How much gain on shares and funds you can book tax-free before 31 March, often more than the yearly free limit.",
+   "url": "https://manishpolidas.github.io/taxbachat/tax-free-gain-room/",
+   "keywords": [
+    "tax free gains",
+    "gain harvesting",
+    "ltcg harvesting",
+    "basic exemption",
+    "unused exemption",
+    "retiree",
+    "senior citizen",
+    "housewife",
+    "low income",
+    "1.25 lakh",
+    "112a",
+    "198",
+    "196(2)",
+    "book gains",
+    "march",
+    "rebate"
+   ],
+   "example": {
+    "inc": "250000",
+    "regime": "new",
+    "age": "67",
+    "res": "res",
+    "nm_1": "Index fund",
+    "kd_1": "lt112a",
+    "ug_1": "500000",
+    "vl_1": "1100000",
+    "cp": "0.25"
+   },
+   "empty": "Enter your other income to see your tax-free room."
   },
   {
    "slug": "what-changed-for-me",

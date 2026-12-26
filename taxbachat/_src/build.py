@@ -668,6 +668,9 @@ def menu_links():
                          (B + "professional-tax-planning/", "Professional tax planning"),
                          T("income-tax-calculator", "Income tax calculator"),
                          T("in-hand-salary-calculator", "In-hand salary"), T("hra-calculator", "HRA exemption"),
+                         # ---- BEGIN seo-links L1: the salary hub (English only: lang="en-IN" on language pages)
+                         (B + "income-tax-on-salary/", "Income tax by salary", ' lang="en-IN"') if "income-tax-on-salary/" in EXTRA_RELS else None,
+                         # ---- END
                          T("capital-gains-statement-analyser", "Capital gains from a broker’s file")]),
         ("Plan and file", [P("calendar/", "Tax calendar"), (B + "deadlines/31-march/", "Before 31 March", MAR31_UNTIL),
                            (B + "tax-saving-plan/", "Tax saving", MAR31_FROM),
@@ -756,6 +759,14 @@ def footer():
     calc = f'<a href="{C.BASE}calculators/">All calculators</a>' + "".join(
         f'<a href="{group_url(g)}">{E(GROUPS[g][0])}</a>' for g in GROUPS
         if any(t["group"] == g or g in t.get("also", []) for t in TOOLS))
+    # ---- BEGIN seo-links L1/L7: the salary hub, the deadline widget and the verification list, which no menu or
+    # footer linked. English words, so lang="en-IN" (a language page keeps them as English on purpose).
+    calc += "".join(f'<a lang="en-IN" href="{C.BASE}{h}">{E(t)}</a>' for h, t in (
+        ("income-tax-on-salary/", "Income tax by salary"), ("deadline-widget/", "Deadline widget for your website"))
+        if h in EXTRA_RELS)
+    ev += "".join(f'<a lang="en-IN" href="{C.BASE}{h}">{E(t)}</a>' for h, t in (
+        ("verification-status/", "What we are still checking"),) if h in EXTRA_RELS)
+    # ---- END
     return (f'<footer><div class="w"><nav class="sitemap" aria-label="Every page">'
             f'<div><h2>Topics</h2>{topics}</div><div><h2>Who it’s for</h2>{who}</div>'
             f'<div><h2>Calculators</h2>{calc}</div>'
@@ -792,12 +803,179 @@ def look_menu():
             f'<i></i><i></i><i></i></span></summary><div class="lp">{look_list("m")}</div></details>')
 
 
+# ---- BEGIN seo-links helpers: links added to an English page only (its language versions are built from the body
+# without them, so no English words land on a translated page). en_only(rel, before, html) puts html just before the
+# last `before` in the page's body.
+EN_ONLY_ADD = {}
+
+
+def en_only(rel, before, html):
+    EN_ONLY_ADD.setdefault(rel, []).append((before, html))
+
+
+def _en_only_body(rel, body):
+    for before, html in EN_ONLY_ADD.get(rel, ()):
+        i = body.rfind(before)
+        assert i >= 0, f"en_only: {rel} has no {before}"
+        body = body[:i] + html + body[i:]
+    return body
+
+
+SALARY_STRIP = [700000, 1000000, 1200000, 1275000, 1500000, 2000000, 2500000, 5000000, 10000000]  # L1: common salaries
+SALARY_STRIP_ON = ("income-tax-calculator/", "old-vs-new/", "in-hand-salary-calculator/", "income-tax-slab-calculator/")
+
+
+def salary_strip():
+    """L1: "Tax on a common salary": links to the salary pages of tools/salary_pages.py that this build has."""
+    from tools.salary_pages import slug as sp_slug
+    xs = [s for s in SALARY_STRIP if sp_slug(s) + "/" in EXTRA_RELS]
+    if not xs or "income-tax-on-salary/" not in EXTRA_RELS:
+        return ""
+    links = "".join(f'<li><a href="{C.BASE}{sp_slug(s)}/">Income tax on {lakh(s)} salary</a></li>' for s in xs)
+    return (f'<section class="sp salstrip"><h2>Tax on a common salary</h2><p>The sum worked slab by slab for one salary, '
+            f'in both regimes, for tax year {C.TAX_YEAR}.</p><ul class="bullets">{links}'
+            f'<li><a href="{C.BASE}income-tax-on-salary/">Income tax on every salary from ₹5 lakh to ₹1 crore</a></li></ul></section>')
+
+
+# ---- BEGIN seo-links L6: state pages and the breaks they change, linked both ways.
+# A state's own row of this kind changes this break (stamp duty on a home, road tax on an EV, professional tax).
+STATE_ROW_BREAK = {"Stamp duty": "home-loan-principal-and-stamp-duty", "Road tax": "electric-vehicle-loan-interest-80eeb",
+                   "Professional tax": "professional-tax-deduction"}
+# Land borders, for "Neighbouring states" on each state page (the islands have none). Kept symmetric (asserted).
+STATE_NEIGHBOURS = {
+    "AP": "TG KA TN OR CT PY", "AR": "AS NL", "AS": "AR NL MN MZ TR ML WB", "BR": "UP JH WB", "CH": "PB HR",
+    "CT": "MP UP JH OR AP TG MH", "DH": "GJ MH", "DL": "HR UP", "GA": "MH KA", "GJ": "RJ MP MH DH",
+    "HR": "PB CH HP UP DL RJ", "HP": "JK LA PB HR UT UP", "JK": "LA HP PB", "JH": "BR UP CT OR WB",
+    "KA": "GA MH TG AP TN KL", "KL": "KA TN PY", "LA": "JK HP", "MP": "RJ UP CT MH GJ", "MH": "GJ DH MP CT TG KA GA",
+    "MN": "NL MZ AS", "ML": "AS", "MZ": "AS MN TR", "NL": "AR AS MN", "OR": "WB JH CT AP", "PY": "TN AP KL",
+    "PB": "JK HP HR RJ CH", "RJ": "PB HR UP MP GJ", "SK": "WB", "TN": "KA KL AP PY", "TG": "MH CT AP KA", "TR": "AS MZ",
+    "UP": "UT HP HR DL RJ MP CT JH BR", "UT": "HP UP", "WB": "SK AS BR JH OR", "AN": "", "LD": ""}
+assert all(a in STATE_NEIGHBOURS[b].split() for a, v in STATE_NEIGHBOURS.items() for b in v.split()), "STATE_NEIGHBOURS not symmetric"
+assert set(STATE_NEIGHBOURS) == set(C.STATES), "STATE_NEIGHBOURS must name every state"
+
+
+def states_for_break(slug):
+    """(code, name, what the state changes) for each state whose notes or own rows touch the break."""
+    out = []
+    for code, name in sorted(C.STATES.items(), key=lambda x: x[1]):
+        st = S.get(code, {})
+        line = st.get("notes", {}).get(slug)
+        if slug == "hra-exemption" and line and (line.startswith("No city") or not re.search(r"\b(?:is|are) (?:a |one of the eight )?50% HRA cit", line)):
+            line = None  # HRA: only the states with a 50% city; every other state uses the 40% limit
+        if not line:
+            line = next((r["line"] for r in st.get("rows", []) if STATE_ROW_BREAK.get(r["kind"]) == slug), None)
+        if line:
+            out.append((code, name, line))
+    return out
+
+
+def _lc(name):
+    return name[0].lower() + name[1:] if name[1:2].islower() else name
+
+
+def break_states_html(b):
+    xs = states_for_break(b["slug"])
+    if not xs:
+        return ""
+    lead = {"hra-exemption": "The states with a city where the 50%-of-salary limit applies. Everywhere else the limit is 40%."
+            }.get(b["slug"], f"The states and union territories with a note on {E(_lc(b['name']))}. Open one for its own rules.")
+    if len(xs) <= 10:
+        lst = '<div class="hl">' + "".join(f'<a href="{C.BASE}states/{state_slug(n)}/"><b>{E(n)}</b><i>{E(t)}</i></a>' for _, n, t in xs) + "</div>"
+    else:
+        lst = "<p>" + ", ".join(f'<a href="{C.BASE}states/{state_slug(n)}/">{E(n)}</a>' for _, n, t in xs) + ".</p>"
+    return (f'<section id="by-state"><h2>By state</h2><p>{lead}</p>{lst}'
+            f'<p class="small"><a href="{C.BASE}states/">Tax breaks by state and union territory</a></p></section>')
+
+
+def state_extra_html(code, name):
+    """On a state's page: the breaks its own rows change, and its neighbours."""
+    st = S.get(code, {})
+    noted = set(st.get("notes", {}))
+    bs = []
+    for r in st.get("rows", []):
+        sl = STATE_ROW_BREAK.get(r["kind"])
+        if sl and sl in BYSLUG and sl not in noted and sl not in [x["slug"] for x in bs]:
+            bs.append(BYSLUG[sl])
+    out = ""
+    if bs:
+        out += (f'<section class="sp"><h2>All-India breaks that {E(name)}’s own rules change</h2><div class="hl">' + "".join(
+            f'<a href="{x["url"]}"><b>{E(x["name"])}</b><i>{E(x["line"])}</i>{short_amount(x)}</a>' for x in bs) + "</div></section>")
+    nb = [c for c in STATE_NEIGHBOURS[code].split() if c in C.STATES]
+    if nb:
+        out += ('<section class="sp"><h2>Neighbouring states and union territories</h2><div class="hl">' + "".join(
+            f'<a href="{C.BASE}states/{state_slug(C.STATES[c])}/"><b>{E(C.STATES[c])}</b>'
+            f'<i>{E(S.get(c, {}).get("summary") or "Nothing state-specific is listed yet.")}</i></a>'
+            for c in sorted(nb, key=lambda c: C.STATES[c])) + "</div></section>")
+    return out
+# ---- END
+
+
+# ---- BEGIN seo-links L7: pages that only a menu or nothing linked
+def seo_more(*items):
+    """A small line of links to built pages: items are (rel, text before, anchor, text after)."""
+    xs = [f'{E(a)}<a href="{C.BASE}{rel}">{E(t)}</a>{E(z)}' for rel, a, t, z in items if rel in EXTRA_RELS or rel in OWN_FILES
+          or rel == "new-for-2026-27/"]
+    return f'<p class="small seo-more">{" ".join(xs)}</p>' if xs else ""
+
+
+WIDGET_LINE = ("deadline-widget/", "Run a website or a blog? Show your readers the next tax date with the ",
+               "deadline widget for your website", ".")
+# ---- END
+
+
+# ---- BEGIN seo-links T6: a topic page and the matching who-it's-for page list the same breaks, so each gets its own
+# angle (the law on the topic page; the person's checklist on the who page) and links the other by its heading.
+def _regime_count(items):
+    live = [b for b in items if not b["ended"]]
+    n, old = len(live), sum(1 for b in live if b["regime"] == "old")
+    return n, (f"all {n} of these breaks" if old == n else f"{old} of these {n} breaks")
+
+
+def topic_intro(key, items):
+    if key != "give":
+        return ""
+    n, old = _regime_count(items)
+    who = C.WHO.get("give")
+    other = (f' If you are the one giving, <a href="{C.BASE}for/{who[1]}/">Tax breaks for {E(who[2])}</a> is a short checklist '
+             f'for a donor.') if who and any("give" in b["who"] for b in BR) else ""
+    return (f'<div class="prose"><p>The law on giving: which kinds of gift the Act rewards (to charities and relief funds, to '
+            f'political parties, and to research and rural development), who may claim (individuals, and businesses that '
+            f'give for research) and where each sits in the Income-tax Act, 2025. In {old} the deduction works only in the old '
+            f'regime.{other}</p></div>')
+
+
+def who_intro(key, items):
+    if key != "give":
+        return ""
+    n, old = _regime_count(items)
+    t = C.TOPICS.get("give")
+    calc = (f' The <a href="{C.BASE}donation-deduction-calculator/">donations deduction calculator</a> works out what a gift '
+            f'takes off your tax.') if "donation-deduction-calculator" in TOOLBY else ""
+    other = (f' For how the law groups them, by section and by who may claim, see <a href="{C.BASE}topics/{t[1]}/">'
+             f'{E(t[0])}: tax breaks in India, {C.TAX_YEAR}</a>.') if t else ""
+    return (f'<div class="prose"><p>Before you give: ask for a receipt, keep '
+            f'proof of how you paid, and choose the old regime for the year, since {old} work only there. '
+            f'Each break below says what to keep and by when.{calc}{other}</p></div>')
+# ---- END
+
+
+def _seo_links_setup():
+    for rel in SALARY_STRIP_ON:
+        if rel == "old-vs-new/" or rel[:-1] in TOOLBY:
+            en_only(rel, "</article>", salary_strip())
+    for b in BR:  # L6: "By state" on the breaks a state changes (English only)
+        h = break_states_html(b)
+        if h:
+            en_only(b["slug"] + "/", '<section id="related">', h)
+# ---- END
+
+
 def page(rel, title, desc, body, scripts=(), ld=None, lang="en-IN", head="", kind=None, modified=None):
     """Writes the page at rel. For an English page that a language has a version of (tools/i18n/site.py), its versions
     are built here too, and each published one (coverage at least the language's minimum) is written; all of them then
     carry the hreflang links and data-langs (the picker's list) of exactly the versions that were published."""
     code = next((c for c in I18N.codes() if rel == f"offline/{c}/"), None)  # a page in a language, not a version
-    docs = [_render(rel, title, desc, body, scripts, ld, lang, head, kind, modified, code)]
+    docs = [_render(rel, title, desc, _en_only_body(rel, body) if code is None else body, scripts, ld, lang, head, kind, modified, code)]  # seo-links: en_only
     if lang == "en-IN" and code is None:
         en = dict(title=title, desc=desc, body=body, scripts=scripts, head=head, kind=kind, modified=modified)
         for v in I18N.versions(rel, UI, en):
@@ -1163,7 +1341,7 @@ def build_home():
         f'<table class="be"><thead><tr><th>Salary</th><th>Tax, new regime</th><th>Old regime wins once deductions pass</th>'
         f'</tr></thead><tbody>{be_rows()}</tbody></table></div>'
         f'<p class="small">Salary for one person under 60, with the standard deduction in each regime; deductions are those '
-        f'beyond it, such as 80C, 80D, NPS, HRA and home-loan interest. Includes 4% cess.</p></section>{myths}</div>'
+        f'beyond it, such as 80C, 80D, NPS, HRA and home-loan interest. Includes 4% cess.</p></section>{salary_strip()}{myths}</div>'
         f'<section class="band dark" id="agent" style="margin-top:56px"><div class="w"><h2 class="big">Hand it to your agent</h2>'
         f'<p class="muted" style="max-width:640px;margin:0;font-size:18px">Paste this into Claude, ChatGPT or whatever you use, '
         f'with last year’s ITR attached. The filters you picked above come with it.</p>'
@@ -1706,7 +1884,7 @@ def build_break(b):
         f'against your ITR and Form 130, takes you through each step and writes what you need to send.</p>'
         f'<button class="btn small" data-copy-from="tb-do">Copy the prompt</button><div class="opens">{ask_links(prompt)}</div>'
         f'<p class="small">Or <button class="lnk" data-copy-from="tb-md">copy its rules as Markdown</button>, or '
-        f'<a href="{C.BASE}{b["slug"]}.md">open them</a> for an agent that reads links.</p></div>'
+        f'<a href="{C.BASE}llms.txt">open them</a> for an agent that reads links.</p></div>'  # seo-links T7: the .md is a <link rel=alternate> in the head
         f'<div class="keepit"><h2>Keep track of it</h2><p>Save it to a list in this browser'
         f'{" and add its deadline to your calendar" if len(keep) > 2 else ""}. No sign-up.</p>{"".join(keep[:1])}'
         f'<div class="opens">{"".join(keep[1:])}</div></div>'
@@ -1719,7 +1897,8 @@ def build_break(b):
     )
     title = f"{b['name']}: what it saves in {C.TAX_YEAR} | {C.SITE_NAME}"
     guide_link_check(b, body)
-    page(b["slug"] + "/", title, b.get("meta") or b["line"], body, scripts=("mylist.js",), kind="break", modified=b.get("checked") or C.UPDATED)
+    page(b["slug"] + "/", title, b.get("meta") or b["line"], body, scripts=("mylist.js",), kind="break", modified=b.get("checked") or C.UPDATED,
+         head=f'<link rel="alternate" type="text/markdown" href="{C.BASE}{b["slug"]}.md">')  # seo-links T7
     write(b["slug"] + ".md", break_md(b))
 
 
@@ -1735,7 +1914,7 @@ def build_all():
     groups = "".join(f'<h2 class="letter" id="l-{"0" if k == "#" else k}">{k}</h2>{hl(v)}' for k, v in letters.items())
     body = (f'<main class="w"><article class="bp">{crumb((None, "A to Z"))}<h1>Every break, A to Z</h1>'
             f'<p class="lede">{count_words(BR)} income-tax breaks for tax year {C.TAX_YEAR} in one list; the ended ones are marked. The list on the home '
-            f'page filters them by who you are, your regime and your state.</p><nav class="jump" aria-label="Letters">{jump}</nav>'
+            f'page filters them by who you are, your regime and your state. See also <a href="{C.BASE}new-for-2026-27/">what changed for {C.TAX_YEAR}</a>.</p><nav class="jump" aria-label="Letters">{jump}</nav>'
             f'{groups}</article></main>')
     page("all/", f"Every income-tax break in India, A to Z ({C.TAX_YEAR}) | {C.SITE_NAME}",
          f"{count_words(BR)} income-tax breaks in India for {C.TAX_YEAR}, A to Z, with what each saves and its deadline.", body)
@@ -1821,7 +2000,7 @@ def build_deadlines():
                          for k, d in C.DEADLINES.items() if k != key)
         body = (f'<main class="w"><article class="bp">{crumb((None, "Deadlines"), (None, D["long"] if D["iso"] else D["label"]))}'
                 f'<h1>{nw(D["title"])}</h1>{count}<p class="lede">{lede_html}</p>{year_end_note({"dl": key, "ended": False}) if key == "mar31" else ""}{ye_link(key)}{acts}{groups or "<p class=none>None right now.</p>"}'
-                f'<section class="sp"><h2>The other deadlines</h2><div class="hl">{others}</div></section></article></main>')
+                f'<section class="sp"><h2>The other deadlines</h2><div class="hl">{others}</div></section>{seo_more(WIDGET_LINE)}</article></main>')
         desc = lede[:-1] + f", tax year {C.TAX_YEAR}"  # the description names the first breaks, as many as fit
         for i, b in enumerate(items):
             nxt = desc + ((": " if len(items) == 1 else ". Among them: ") if i == 0 else "; ") + b["name"]
@@ -1855,13 +2034,25 @@ def build_topics():
             if len(desc) <= seo.DESC_MAX:
                 break
         body = (f'<main class="w"><article class="bp">{crumb((C.BASE + "topics/", "Topics"), (None, label))}<h1>{nw(label)}</h1>'
-                f'<p class="lede">{E(lede)}</p>{by_regime(items)}</article></main>')
+                f'<p class="lede">{E(lede)}</p>{topic_intro(key, items)}{by_regime(items)}</article></main>')  # seo-links T6
         page(f"topics/{slug}/", f"{label}: tax breaks in India, {C.TAX_YEAR} | {C.SITE_NAME}", desc, body)
     body = (f'<main class="w"><article class="bp">{crumb((None, "Topics"))}<h1>Tax breaks by topic</h1>'
             f'<p class="lede">Every income-tax break on this site, grouped by what it is about. Pick a topic.</p>'
-            f'<div class="hl" style="margin-top:24px">{"".join(cards)}</div></article></main>')
+            f'<div class="hl" style="margin-top:24px">{"".join(cards)}</div>{who_cards()}</article></main>')  # seo-links: who pages
     page("topics/", f"Tax breaks by topic, {C.TAX_YEAR} | {C.SITE_NAME}",
          "Income-tax breaks in India grouped by topic, from savings and retirement to home, health and business, with counts.", body)
+
+
+# ---- BEGIN seo-links: the who-it's-for pages, which only the footer linked
+def who_cards(skip=None):
+    used = {w for b in BR for w in b["who"]}
+    xs = [(k, v) for k, v in C.WHO.items() if k in used and k != skip]
+    if not xs:
+        return ""
+    h = "Tax breaks for other groups" if skip else "Tax breaks by who you are"
+    return (f'<section class="sp"><h2>{h}</h2><p>' + ", ".join(
+        f'<a href="{C.BASE}for/{v[1]}/">Tax breaks for {E(v[2])}</a>' for k, v in xs) + ".</p></section>")
+# ---- END
 
 
 def build_who():
@@ -1873,7 +2064,8 @@ def build_who():
                 f"regime come first.")
         link = f'<div class="acts2"><a class="btn" href="{C.BASE}?who={key}">Filter the full list</a></div>'
         body = (f'<main class="w"><article class="bp">{crumb((None, "Who it’s for"), (None, label))}'
-                f'<h1>{nw("Tax breaks for " + plural)}</h1><p class="lede">{E(lede)}</p>{link}{by_regime(items)}</article></main>')
+                f'<h1>{nw("Tax breaks for " + plural)}</h1><p class="lede">{E(lede)}</p>{who_intro(key, items)}{link}{by_regime(items)}'
+                f'{who_cards(key)}</article></main>')  # seo-links: T6 intro, L: the other who pages
         page(f"for/{slug}/", f"Tax breaks for {plural} in India, {C.TAX_YEAR} | {C.SITE_NAME}", lede, body)
 
 
@@ -1900,7 +2092,7 @@ def build_states():
         body = (f'<main class="w"><article class="bp state">{crumb((C.BASE + "states/", "States"), (None, name))}'
                 f'<h1>{nw("Tax breaks in " + name)}</h1><p class="lede">{E(summ)}</p>'
                 f'<section class="sp"><h2>{E(name)}’s own</h2>{rows or "<p class=none>Nothing state-specific is listed yet. Every all-India break still applies.</p>"}</section>'
-                f'{nh}<p class="go"><a class="btn" href="{C.BASE}?state={code.lower()}">See every break with {E(name)}’s notes</a></p>'
+                f'{nh}{state_extra_html(code, name)}<p class="go"><a class="btn" href="{C.BASE}?state={code.lower()}">See every break with {E(name)}’s notes</a></p>'
                 f'<p class="small">Income tax is the same across India; what a state changes is professional tax, stamp duty '
                 f'and registration on property, vehicle tax and its own schemes. Check with the state’s own department.</p>'
                 f'</article></main>')
@@ -1944,7 +2136,8 @@ def build_agent():
              ("breaks.json", "Every field of every break: steps, what you need, what to watch, the law in both Acts."),
              (f"{ex['slug']}.md", "One break’s full rules. Every break has one: its slug and .md."),
              ("states.json", "Professional tax, stamp duty and state items for all 36 states and union territories."),
-             ("llms.txt", "A map of the site for agents and crawlers."), ("sitemap.xml", "Every page.")]
+             ("llms.txt", "A map of the site for agents and crawlers."),
+             ("llms-full.txt", "Every page on the site, with a one-line summary."), ("sitemap.xml", "Every page.")]  # seo-links T3
     fl = "".join(f'<a href="{C.BASE}{f}"><code>{C.SITE}/{f}</code><span>{E(d)}</span></a>' for f, d in files)
     body = (f'<main class="w"><article class="bp agent">{crumb((None, "For your agent"))}<h1>For your agent</h1>'
             f'<p class="lede">Everything here as plain Markdown and JSON, for Claude, ChatGPT or any assistant that reads '
@@ -1952,7 +2145,8 @@ def build_agent():
             f'<section><h2>The prompt</h2><p>Attach last year’s ITR, your Form 16 (now Form 130) and your AIS, and paste this.</p>'
             f'<div class="codel">{E(prompt)}</div><div class="acts2"><button class="btn" data-copy-from="tb-prompt">Copy the prompt</button>'
             f'{ask_links(prompt).replace(" small", "")}</div></section>'
-            f'<section><h2>The files</h2><div class="files">{fl}</div></section>'
+            f'<section><h2>The files</h2><div class="files">{fl}</div>'
+            f'{seo_more(WIDGET_LINE, ("verification-status/", "Figures still being checked are listed on ", "what we are still checking", "."))}</section>'
             f'<section><h2>What a break holds</h2><p>Each break has a name, a one-line summary, its topic and kind, who does it '
             f'(you, your employer, a CA or a lawyer), the regime it works in, the most it can save in a year and what that is '
             f'worked on, its deadline, who it is for, its section in the Income-tax Act, 1961 and, where checked, in the '
@@ -2194,7 +2388,8 @@ def build_about():
         f'for freelancers and small businesses are included. Company tax, customs and goods-specific GST rates are not.</p></section>'
         f'<section><h2>Where the figures come from</h2><p>The Income-tax Act, 2025, the Income-tax Rules, 2026 and the '
         f'Finance Act, with the official pages each break links to. A new-Act section number is shown only where it has been '
-        f'checked against a published table; the rest say “being checked”.</p><ul class="bullets">{srcs}</ul></section>'
+        f'checked against a published table; the rest say “being checked”.</p><ul class="bullets">{srcs}</ul>'
+        f'{seo_more(("verification-status/", "Every point still open is on ", "what we are still checking", "."), ("glossary/", "Words such as rebate, surcharge and cess are explained in the ", "tax glossary", "."))}</section>'
         f'<section><h2>How “up to” is worked out</h2><p>The most a break can save in one year, at the 30% slab plus 4% cess '
         f'(31.2%), before surcharge, unless the break names another rate, such as 12.5% on long-term gains on shares. The '
         f'line under each figure says what it is worked on. Where the saving depends on your own numbers, it says '
@@ -2291,7 +2486,56 @@ def build_files():
     if hubs:
         L += ["", "## Lists and hubs", "", "Breaks grouped by topic, by who you are, by deadline and by state, and the calculator groups.", ""]
         L += [f"- [{re.sub(r' [|] ' + re.escape(C.SITE_NAME) + '$', '', t)}]({u}): {d}" for u, t, d in sorted(hubs)]
-    write("llms.txt", "\n".join(L) + "\n")
+    # ---- BEGIN seo-links T3: the full map is llms-full.txt; llms.txt is a short curated index that points to it.
+    L[0] = f"# {C.SITE_NAME}: every page"
+    write("llms-full.txt", "\n".join(L) + "\n")
+    write("llms.txt", llms_short())
+    # ---- END
+
+
+# ---- BEGIN seo-links T3: the short llms.txt (under LLMS_MAX bytes: tests/seo_links.py)
+LLMS_MAX = 60_000
+LLMS_KEY = [("", "Every tax break, with filters"), ("all/", "Every break, A to Z"), ("calculators/", "Every calculator"),
+            ("income-tax-on-salary/", "Income tax on every salary from ₹5 lakh to ₹1 crore"),
+            ("new-for-2026-27/", "What changed for this tax year"), ("guides/", "Guides for your situation"),
+            ("topics/", "Breaks by topic"), ("states/", "Breaks by state and union territory"),
+            ("sections/", "Old to new section finder, 1961 to 2025"), ("calendar/", "Tax calendar"), ("ask/", "Ask a question"),
+            ("changes/", "Changes in the law"), ("glossary/", "Tax glossary"), ("verification-status/", "What is still being checked"),
+            ("agent/", "For your AI agent: the prompt and the files"), ("about/", "How we check")]
+LLMS_TOP = ["income-tax-calculator", "old-vs-new", "salary-simulator", "in-hand-salary-calculator", "income-tax-slab-calculator",
+            "hra-calculator", "regime-breakeven-finder", "advance-tax-calculator", "capital-gains-statement-analyser",
+            "which-itr-form", "form-16-reader", "notice-explainer", "missing-tax-benefits", "tax-saving-plan",
+            "gratuity-calculator", "late-filing-fee-calculator", "professional-tax-planning"]
+
+
+def llms_short():
+    built = set(PAGE_INFO)
+    S_ = C.SITE + "/"
+
+    def line(rel, text):
+        return f"- [{text}]({S_}{rel})" if S_ + rel in built else None
+    L = [f"# {C.SITE_NAME}", "",
+         f"> Every income-tax break in India for tax year {C.TAX_YEAR}, the first year under the Income-tax Act, 2025: what "
+         f"each saves, its deadline, whether it works in the new regime, and its section in the 1961 and 2025 Acts; and "
+         f"{len(hub_entries())} calculators that run in the browser. Information, not advice.", "",
+         "This is the short map. The full one, every page with a one-line summary, is llms-full.txt (first under Files).", "",
+         "## Files", "", f"- [Every page, with its summary]({S_}llms-full.txt)", f"- [Every break as Markdown]({S_}breaks.md)",
+         f"- [Every break as JSON]({S_}breaks.json)", f"- [States as JSON]({S_}states.json)", f"- [Every calculator as JSON]({S_}tools.json)",
+         f"- [Sitemap]({S_}sitemap.xml)", "", "## Key pages", ""]
+    L += [x for x in (line(r, t) for r, t in LLMS_KEY) if x]
+    L += [x for x in (line(f"deadlines/{d['slug']}/", d["title"]) for d in C.DEADLINES.values()) if x]
+    L += ["", "## Top calculators", ""]
+    names = {e["slug"]: (e["name"], e["blurb"]) for e in hub_entries()}
+    L += [f"{x}: {names[s][1]}" for s, x in ((s, line(s + "/", names[s][0])) for s in LLMS_TOP if s in names) if x]
+    L += [x for x in (line(f"calculators/{v[1]}/", f"{v[0]} calculators") for v in GROUPS.values()) if x]
+    langs = [(c, i18n.get(c)) for c in I18N.codes() if S_ + c + "/" in built]
+    if langs:
+        L += ["", "## Languages", "", "Each language's own page lists its translated pages; llms-full.txt lists them all.", ""]
+        L += [f"- [{Lr['native']} ({Lr['name']}, {Lr['tag']})]({S_}{c}/)" for c, Lr in langs]
+    text = "\n".join(L) + "\n"
+    assert len(text.encode("utf-8")) < LLMS_MAX, "llms.txt is too long: keep it a short map"
+    return text
+# ---- END
 
 
 # The salary simulator's steps: key used by sim.js, the break it draws its how-to from, and its label in the plan.
@@ -2979,7 +3223,7 @@ def build_tools():
         f'<div class="tcards" id="trecl"></div></section>'
         f'{hub_recent(E_, added)}'
         f'<p class="none" id="tnone" hidden>No calculator matches that. Try fewer words.</p>'
-        f'{"".join(secs)}</article></main>'
+        f'{"".join(secs)}{seo_more(WIDGET_LINE)}</article></main>'
     )
     page("calculators/", f"Tax calculators for India, {C.TAX_YEAR} | {C.SITE_NAME}",
          f"{n} free income-tax, GST and money calculators for tax year {C.TAX_YEAR}: salary, HRA, capital gains, "
@@ -3033,7 +3277,7 @@ def load_extra():
     return out, files
 
 
-OWN_FILES = {"sitemap.xml", *(f"sitemap-{x['code']}.xml" for x in i18n.LANGS), "llms.txt", "breaks.json", "breaks.md", "states.json", "tools.json"}
+OWN_FILES = {"sitemap.xml", *(f"sitemap-{x['code']}.xml" for x in i18n.LANGS), "llms.txt", "llms-full.txt", "breaks.json", "breaks.md", "states.json", "tools.json"}
 UI.calc_body, UI.tool_out, UI.group_url, UI.GROUPS = (staticmethod(calc_body), staticmethod(tool_out),
                                                        staticmethod(group_url), GROUPS)
 UI.rbar_attr, UI.rbar_scripts = staticmethod(rbar_attr), staticmethod(rbar_scripts)
@@ -3061,6 +3305,46 @@ def build_extra():
         body = T.tr_html(I18N.links(code, f'<main class="w">{curly(en_off["body"])}</main>'))
         page(f"offline/{code}/", T.tr(en_off["title"]), T.tr(en_off["desc"]), body, scripts=tuple(en_off.get("scripts", ())),
              lang=i18n.get(code)["tag"], head=en_off.get("head", ""), kind=en_off.get("kind"))
+
+
+# ---- BEGIN seo-links T5: a hub's lastmod is the latest modified date among the pages its <main> links to (a hub that
+# lists hubs takes theirs once worked out), never the date it was built.
+def hub_rels():
+    return ([""] + ["all/", "calculators/", "guides/", "topics/", "states/"]
+            + [rel for u in PAGE_INFO for rel in [u[len(C.SITE) + 1:]]
+               if re.fullmatch(r"(calculators|topics|for|states|deadlines)/[a-z0-9-]+/", rel)])
+
+
+def hub_lastmod():
+    mods = dict(SITEMAP)
+    hubs = [r for r in hub_rels() if C.SITE + "/" + r in mods]
+    links = {}
+    for r in hubs:
+        h = (OUT / r / "index.html").read_text(encoding="utf-8")
+        m = re.search(r"<main\b.*</main>", h, re.S)
+        hs = set(re.findall(r'href="' + re.escape(C.BASE) + r'([^"#?]*)', m.group(0) if m else ""))
+        links[r] = {C.SITE + "/" + x for x in hs if x != r} & set(mods)
+    hub_urls = {C.SITE + "/" + r for r in hubs}
+    new = {}
+    for _ in range(len(hubs) + 1):  # hubs of hubs: repeat until nothing moves
+        changed = False
+        for r in hubs:
+            # a hub counts only below this one (states/ takes its states'; a crumb up to a parent or home never counts)
+            ds = [new.get(u) or mods[u] for u in links[r]
+                  if u not in hub_urls or (r and u in new and u[len(C.SITE) + 1:].startswith(r))]
+            if ds and max(ds) != new.get(C.SITE + "/" + r):
+                new[C.SITE + "/" + r], changed = max(ds), True
+        if not changed:
+            break
+    for i, (u, m) in enumerate(SITEMAP):
+        if u in new and new[u] != m:
+            SITEMAP[i] = (u, new[u])
+            f = OUT / u[len(C.SITE) + 1:] / "index.html"
+            t = f.read_text(encoding="utf-8")
+            n = t.replace(f'"dateModified":"{m}"', f'"dateModified":"{new[u]}"', 1)
+            if n != t:
+                f.write_text(n, encoding="utf-8")
+# ---- END
 
 
 def sitemap_files():
@@ -3154,6 +3438,7 @@ def clean():
 def main():
     clean()
     copy_assets()
+    _seo_links_setup()  # seo-links
     build_home()
     calc_link_check()
     for b in BR:
@@ -3174,6 +3459,7 @@ def main():
     build_about()
     fix_lang_links()
     i18n_report()
+    hub_lastmod()  # seo-links T5
     build_files()
     build_sitemap()
     build_pwa()

@@ -75,6 +75,7 @@ def main():
               "tests/css_logical.py",  # i18n A3: no new physical left/right CSS (rtl pages mirror): add-only
               "tests/i18n_coverage.py",  # i18n A4: per-language coverage of the built pages, runtime keys: add-only
               "tests/next_links_audit.py",  # R62 next-links audit (onward-link labels, orphans, script links): add-only
+              "tests/seo_links.py",  # seo-links: inbound content links, salary pages, hub lastmod, llms.txt split: add-only
               ]:
         results.append(run(os.path.basename(f), [py, f], env))
         print(("PASS " if results[-1][1] else "FAIL ") + results[-1][0], flush=True)

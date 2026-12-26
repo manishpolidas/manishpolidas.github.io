@@ -213,7 +213,7 @@ try:
         check(f"{S}/xr/{r}" not in seen, f"unpublished xr/{r} in a sitemap")
 
     # llms.txt: a Languages section with each language and its pages
-    llms = (OUT / "llms.txt").read_text(encoding="utf-8")
+    llms = (OUT / "llms-full.txt").read_text(encoding="utf-8")  # the full map (seo-links T3)
     sec = llms.split("\n## Languages\n", 1)[1].split("\n## ", 1)[0] if "\n## Languages\n" in llms else ""
     check("### हिन्दी (Hindi, hi)" in sec and "### Ξέστ (Test (left to right), qaa)" in sec
           and "### تست (Test (right to left), qab-Arab, right to left)" in sec, "llms.txt: Languages headings")

@@ -219,7 +219,8 @@ for t in build.TOOLS:
 
 # ---- 5. llms.txt and sitemaps ------------------------------------------------------------------------------------
 SITEURL = build.C.SITE.rstrip("/") + "/"
-urls = [("llms.txt", u) for u in re.findall(r"\]\((https?://[^)\s]+)\)", (SITE / "llms.txt").read_text(encoding="utf-8"))]
+urls = [(f, u) for f in ("llms.txt", "llms-full.txt")  # llms-full.txt: the full map (seo-links T3)
+        for u in re.findall(r"\]\((https?://[^)\s]+)\)", (SITE / f).read_text(encoding="utf-8"))]
 urls += [("sitemap", u) for u in re.findall(r"<loc>(.*?)</loc>", sitemaps.text(SITE))]
 for where, u in urls:
     if not u.startswith(SITEURL):

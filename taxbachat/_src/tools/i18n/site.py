@@ -116,7 +116,7 @@ def script(code, key=None):
     """The language's browser scripts, in load order: its common runtime table (assets/i18n/<code>.js), the page's own
     chunk when it has one (assets/i18n/<code>/<key>.js; key from chunk_key()), then the runtime that applies them,
     static/i18n.js. All are written by build.py copy_assets() from runtime_tables(code). (static/hi.js, the Hindi-only
-    runtime with the whole table, is still built as assets/hi.js for tests/i18n_runtime.js; no page loads it.)"""
+    runtime, is no longer published: tests/i18n_runtime.js fills in its whole table from the built tables.)"""
     k = key if key in runtime_tables(code)[1] else None
     return (f"i18n/{code}.js",) + ((f"i18n/{code}/{k}.js",) if k else ()) + ("i18n.js",)
 

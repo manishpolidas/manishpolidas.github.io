@@ -210,7 +210,11 @@
   // come from the breaks and questions only, and a "tb-ask-tools" event on document says when calculators can be linked.
   var toolsReady = false;
   function toolsDone() { toolsReady = true; if (TB.ask) TB.ask.toolsReady = true; try { document.dispatchEvent(new Event("tb-ask-tools")); } catch (e) {} }
-  if (DATA.tj && window.fetch) {
+  // seo-perf PX6: fetched once the page has loaded and the browser is idle (or at the first question), not while it loads.
+  var toolsAsked = false;
+  function getTools() {
+    if (toolsAsked) return;
+    toolsAsked = true;
     fetch(DATA.tj, { headers: { Accept: "application/json" } }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       if (!j || !Array.isArray(j.tools)) return toolsDone();
       var have = {}, list = [];
@@ -223,11 +227,16 @@
       TL = list; built = false; vocab = {}; fixCache = {}; BYSLUG = {}; TLSLUG = {};
       toolsDone();
     }).catch(function () { toolsDone(); });
+  }
+  if (DATA.tj && window.fetch) {
+    var idle = function () { (window.requestIdleCallback || function (f) { setTimeout(f, 200); })(getTools, { timeout: 2000 }); };
+    if (document.readyState === "complete") idle(); else addEventListener("load", idle);
   } else toolsReady = true;
   // The search index is built the first time it is needed (a question, or the idle warm-up), not while the page loads.
   var brIx, tlIx, qaIx, BYSLUG = {}, TLSLUG = {}, vocabList = [], built = false;
   function ready() {
     if (built) return;
+    if (DATA.tj && window.fetch) getTools();
     built = true;
     brIx = index(BR.map(function (b) {
     var d = doc([[b.n, 3], [b.x || "", 2], [(b.o || "") + " " + (b.w || ""), 3, 0, 1], [b.l, 1], [b.h || "", 1], [b.t, 1], [b.c || "", 1]]);

@@ -583,14 +583,16 @@ def copy_assets():
         rel = f.relative_to(src).as_posix()
         if not f.is_file() or rel.startswith(("fonts/", "skins/")) or rel == "i18n.css" or f.name.startswith("."):
             continue
+        if rel == "hi.js":  # seo-perf PX10: the old Hindi-only runtime (2.7 MB with its table) is not published;
+            continue        # tests/i18n_runtime.js puts it together from static/hi.js and assets/i18n/hi*.
         (dst / rel).parent.mkdir(parents=True, exist_ok=True)
         data = f.read_bytes()
         if rel == "site.css":
             t = data.decode("utf-8")
-            # Skins: every static/skins/*.css is appended, so each look ships in the one stylesheet (see SKINS.md).
-            for sk in sorted((src / "skins").glob("*.css")):
-                t += "\n" + sk.read_text("utf-8")
+            # ---- BEGIN seo-perf PX2: skins are their own files (assets/skins/<name>.css, written below), loaded by
+            # SKIN_CSS_JS only when a look is saved, so the render-blocking site.css carries the classic design only.
             t += "\n" + (src / "i18n.css").read_text("utf-8")  # script fonts, the language picker, rtl (tools/i18n/README.md)
+            # ---- END
             for n, v in FONTS.items():
                 t = t.replace(f"url(fonts/{n})", f"url(fonts/{v})")
             data = t.encode("utf-8")
@@ -626,6 +628,21 @@ def copy_assets():
                     f'(window.TB_I18N.table,{I18N.runtime_json(part)});\n').encode("utf-8")
             (dst / "i18n" / code / f"{key}.js").write_bytes(data)
             ASSETS[f"i18n/{code}/{key}.js"] = f"{C.BASE}assets/i18n/{code}/{key}.js?v={hashlib.md5(data).hexdigest()[:8]}"
+    # ---- BEGIN seo-perf PX2: one stylesheet per skin, after site.css in the cascade. i18n.css follows the skin again
+    # so the order of the rules a visitor with that look gets is exactly the old site.css order (base, skin, i18n).
+    # All skins share one version (any skin changing changes it), so the head script names one: skin_css_js().
+    (dst / "skins").mkdir(exist_ok=True)
+    skins, h = {}, hashlib.md5()
+    for sk in sorted((src / "skins").glob("*.css")):
+        t = sk.read_text("utf-8") + "\n" + (src / "i18n.css").read_text("utf-8")
+        for n, v in FONTS.items():
+            t = t.replace(f"url(fonts/{n})", f"url(../fonts/{v})")
+        skins[sk.name] = t.encode("utf-8")
+        h.update(sk.name.encode() + skins[sk.name])
+    for name, data in skins.items():
+        (dst / "skins" / name).write_bytes(data)
+        ASSETS[f"skins/{name}"] = f"{C.BASE}assets/skins/{name}?v={h.hexdigest()[:8]}"
+    # ---- END
     (dst / "favicon.svg").write_text(FAVICON)
     for name, px, mask in (("icon-192.png", 192, False), ("icon-512.png", 512, False), ("icon-maskable-512.png", 512, True),
                            ("apple-touch-icon.png", 180, True)):  # seo-schema S9: iOS rounds the corners itself, so full bleed
@@ -785,6 +802,16 @@ THEME_JS = ('<script>try{var t=localStorage.getItem("tb-theme");if(t==="dark"||t
             'document.documentElement.setAttribute("data-theme",t)}catch(e){}'
             'try{var k=localStorage.getItem("tb-skin");if(k==="calm"||k==="editorial"||k==="soft")'
             'document.documentElement.setAttribute("data-skin",k)}catch(e){}</script>')
+
+# ---- BEGIN seo-perf PX2: right after the site.css link (so a skin's rules come after the base ones), the saved look's
+# stylesheet (THEME_JS has set data-skin only to a known look) is written in as a parser-inserted, render-blocking link:
+# no flash of the classic design. TB_SKINV (one version for the skin files) also lets static/site.js load a look picked later.
+def skin_css_js():
+    v = next(v for k, v in sorted(ASSETS.items()) if k.startswith("skins/")).split("?v=")[1]
+    return (f'<script>var TB_SKINV="{v}";(function(s){{s&&document.write(\'<link rel="stylesheet" data-skin="\'+s+\'" '
+            f'href=\\x22{C.BASE}assets/skins/\'+s+\'.css?v=\'+TB_SKINV+\'\\x22>\')}})(document.documentElement.getAttribute("data-skin"))</script>')
+# ---- END
+
 
 LOOKS = [("classic", "Classic", ("#E4E6E9", "#FF4A00", "#000000")), ("calm", "Calm fintech", ("#F5F7FA", "#0B6B5F", "#0F1B2D")),
          ("editorial", "Bold editorial", ("#FFF4EC", "#FF4A00", "#111111")), ("soft", "Soft cards", ("#F6F3FF", "#6D4AFF", "#2A2250"))]
@@ -1026,9 +1053,8 @@ def _render(rel, title, desc, body, scripts, ld, lang, head, kind, modified, cod
                    [ld] if isinstance(ld, dict) else list(ld or []),
                    lang=ld_lang, published=first_pub, hub=seo.is_hub(version_of or rel))
     pf = ["barlow-latin-400-normal.woff2", "barlow-latin-600-normal.woff2", "barlow-latin-700-normal.woff2"]
-    h1 = re.search(r"<h1[^>]*>(.*?)</h1>", body, re.S)
-    if h1 and "₹" in h1.group(1):  # the rupee sign falls back to Barlow 700 (latin-ext): preload it so the heading does not reflow when it arrives
-        pf.append("barlow-latin-ext-700-normal.woff2")
+    # seo-perf PX1: ₹ is no longer in the latin-ext faces' unicode-range (static/site.css), so it is drawn by the
+    # size-adjusted fallback (Fb) and no latin-ext file is fetched or preloaded for it.
     pre = "".join(f'<link rel="preload" href="{C.BASE}assets/fonts/{FONTS[f]}" as="font" type="font/woff2" crossorigin>' for f in pf)
     js = "".join(f'<script src="{ASSETS[s]}" defer></script>' for s in ("site.js",) + tuple(scripts))
     ldj = (f'<script type="application/ld+json">{jdump(ld)}</script>' if ld else "")
@@ -1063,7 +1089,7 @@ def _render(rel, title, desc, body, scripts, ld, lang, head, kind, modified, cod
         f'{SHARE_META}{THEME_META}{THEME_JS}'
         f'<link rel="icon" href="{ASSETS["favicon.svg"]}" type="image/svg+xml">'
         f'<link rel="manifest" href="{C.BASE}manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="{C.BASE}assets/apple-touch-icon.png">{pre}'
-        f'<link rel="stylesheet" href="{ASSETS["site.css"]}">',
+        f'<link rel="stylesheet" href="{ASSETS["site.css"]}">{skin_css_js()}',
         f'{head}{ldj}</head>'
         f'<body>{inner}{js}</body></html>\n'))
 
@@ -3639,13 +3665,18 @@ def build_pwa():
     # Shell: pages and the files they need. The big engines (vendor/tesseract, vendor/pdfjs) are saved only when used.
     shell = [B, f"{B}calculators/", f"{B}offline/", *(f"{B}offline/{c}/" for c in I18N.codes()), f"{B}tools.json", f"{B}privacy/", f"{B}assets/favicon.svg", f"{B}assets/icon-192.png"]
     # t/dg-whatif.js is loaded by calc.js/sim.js from a script, so a page's first-visit save (which reads its HTML) misses it.
-    shell += [v for k, v in sorted(ASSETS.items()) if k in ("site.css", "site.js", "tax.js", "tools.js", "hub.js", "home.js", "i18n.js", "t/dg-whatif.js")
-              or re.fullmatch(r"i18n/[a-z]{2,3}\.js", k)]   # a language's common table; its page chunks are saved when a page loads them
-    # Every font site.css names (the latin-ext faces carry ₹; the condensed face the headings), not only the preloaded three.
+    shell += [v for k, v in sorted(ASSETS.items()) if k in ("site.css", "site.js", "tax.js", "tools.js", "hub.js", "home.js", "i18n.js", "t/dg-whatif.js")]
+    # ---- BEGIN seo-perf PX7: a language's common table is not in the shell (22 of them were about 2 MB gzipped on
+    # every install): sw.js saves the table of the language a visitor opens (__LANG_TABLES__), with that page.
+    lang_tables = {c: ASSETS[f"i18n/{c}.js"] for c in I18N.codes() if f"i18n/{c}.js" in ASSETS}
+    # ---- END
+    # Every font site.css names (the latin-ext faces; the condensed face the headings), not only the preloaded three.
     shell += [f"{B}assets/fonts/{v}" for k, v in sorted(FONTS.items()) if k.endswith(".woff2")]
+    shell += [v for k, v in sorted(ASSETS.items()) if k.startswith("skins/")]  # seo-perf PX2: a saved look works offline
     assert all("vendor/" not in u for u in shell)
     sw = (HERE / "sw.template.js").read_text(encoding="utf-8")
-    for k, v in (("__CACHE__", f"tb-{ver}"), ("__BASE__", B), ("__SHELL__", json.dumps(shell, indent=1)), ("__LANGS__", json.dumps(I18N.codes()))):
+    for k, v in (("__CACHE__", f"tb-{ver}"), ("__BASE__", B), ("__SHELL__", json.dumps(shell, indent=1)), ("__LANGS__", json.dumps(I18N.codes())),
+                 ("__LANG_TABLES__", json.dumps(lang_tables, indent=1))):  # seo-perf PX7
         sw = sw.replace(k, v)
     write("sw.js", sw)
 

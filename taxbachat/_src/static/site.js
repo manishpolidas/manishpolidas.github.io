@@ -84,6 +84,8 @@
   function paintMeta() {
     // both metas (light and dark media): whichever the system matches shows the look and mode in use
     var m = document.querySelectorAll('meta[name="theme-color"]'), d = TB.isDark(), c = "", i;
+    // seo-perf PX5: classic in light (most visitors) is the colour the page is built with: no style read at startup
+    if (!d && !root.hasAttribute("data-skin")) { for (i = 0; i < m.length; i++) m[i].setAttribute("content", "#E4E6E9"); return; }
     try { c = getComputedStyle(root).getPropertyValue("--bg").trim(); } catch (e) {}
     for (i = 0; i < m.length; i++) m[i].setAttribute("content", /^#[0-9a-f]{3,8}$/i.test(c) ? c : (d ? "#121417" : "#E4E6E9"));
   }
@@ -94,10 +96,19 @@
     var a = root.getAttribute("data-skin");
     return SKINS.indexOf(a) > 0 ? a : "classic";
   };
+  // seo-perf PX2: each look's rules are in assets/skins/<name>.css (not site.css). The head loads the saved one before
+  // paint; a look picked or changed later is added here, last in <head> so it comes after site.css.
+  function skinCss(k) {
+    var u = window.TB_SKINV && TB.base + "assets/skins/" + k + ".css?v=" + TB_SKINV;
+    if (!u || document.querySelector('link[data-skin="' + k + '"]')) return;
+    var l = document.createElement("link");
+    l.rel = "stylesheet"; l.href = u; l.setAttribute("data-skin", k);
+    document.head.appendChild(l);
+  }
   function readSkin() {
     var k = null;
     try { k = localStorage.getItem("tb-skin"); } catch (e) { k = memSkin; }
-    if (SKINS.indexOf(k) > 0) root.setAttribute("data-skin", k);
+    if (SKINS.indexOf(k) > 0) { skinCss(k); root.setAttribute("data-skin", k); }
     else root.removeAttribute("data-skin");
   }
   function paintSkin() {
@@ -108,7 +119,7 @@
   }
   TB.setSkin = function (k) {
     if (SKINS.indexOf(k) < 0) k = "classic";
-    if (k === "classic") root.removeAttribute("data-skin"); else root.setAttribute("data-skin", k);
+    if (k === "classic") root.removeAttribute("data-skin"); else { skinCss(k); root.setAttribute("data-skin", k); }
     memSkin = k;
     try {
       if (k === "classic") localStorage.removeItem("tb-skin"); else localStorage.setItem("tb-skin", k);

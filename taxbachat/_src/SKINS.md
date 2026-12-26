@@ -8,8 +8,11 @@ The browser-bar colour is read from computed `--bg`, so a skin never lists it.
 
 ## Files and how they ship
 - One file per skin: `static/skins/calm.css`, `editorial.css`, `soft.css`.
-- build.py appends every `static/skins/*.css` (sorted) to `site.css`, so a skin loads after the base rules
-  with equal-or-higher specificity wins. `static/skins/` is not copied as separate assets.
+- build.py writes each `static/skins/NAME.css` (followed by `static/i18n.css` again, so the rule order is base, skin,
+  i18n as before) to `assets/skins/NAME.css`. It is not in `site.css`: classic visitors never download a skin. The
+  inline script right after the site.css link (`skin_css_js()` in build.py) writes the saved look's stylesheet in
+  before first paint, so a skin still loads after the base rules (equal-or-higher specificity wins) with no flash;
+  `TB.setSkin` in static/site.js adds the stylesheet of a look picked later.
 - Add a skin: (1) create `static/skins/NAME.css`; (2) add NAME to `SKINS` in static/site.js, to the two
   checks in `THEME_JS` and to `LOOKS` (label and 3 swatch colours) in build.py; (3) add the Hindi label to
   `tools/_hi_ui.py`; (4) add NAME to tests/skins.js. Rebuild and run the chain.

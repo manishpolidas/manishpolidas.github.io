@@ -91,6 +91,12 @@ def main():
         print(("PASS " if results[-1][1] else "FAIL ") + results[-1][0], flush=True)
     # --- end page_figures block ---
 
+    # --- add-only block (seo_perf): fonts, skins out of site.css, i18n first pass, SW shell, no assets/hi.js ---
+    for f in ["tests/seo_perf.py"]:
+        results.append(run(os.path.basename(f), [py, f], env))
+        print(("PASS " if results[-1][1] else "FAIL ") + results[-1][0], flush=True)
+    # --- end seo_perf block ---
+
     # --- add-only block (section_numbers, R62): an old 1961 Act section on a page comes with its 2025 number ---
     for f in ["tests/section_numbers.py"]:
         results.append(run(os.path.basename(f), [py, f], env))

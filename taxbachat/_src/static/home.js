@@ -20,20 +20,43 @@
       if (v >= 1e3) return "₹" + v / 1e3 + "k";
       return "₹" + v;
     };
-    var self = { hover: DATA.pick, on: null, sweepX: null, onHover: null };
+    // seo-perf PX4: the scale is drawn once it is on screen and the browser is idle (not during page load); the
+    // sweep and a hover redraw only the pin, and a square's tooltip (<title>) is added when the pointer reaches it.
+    var self = { hover: DATA.pick, on: null, sweepX: null, onHover: null, ready: false };
+    var geo = null;
+    function count(on, list) {
+      $("#rcount").textContent = (on ? list.length + " of " + PTS.length + " with a figure match your filters." : PTS.length + " breaks with a figure.") + " Pick one to see it.";
+    }
+    function pinHtml() {
+      var on = self.on, cur = byS[self.hover];
+      if (!geo || !cur || (on && !on[self.hover])) return { h: "", px: null };
+      var W = geo.W, base = geo.base, px = geo.X(cur[2]);
+      var cx = self.sweepX === null ? px : self.sweepX, right = cx > W * 0.58;
+      var tx = right ? cx - 10 : cx + 10, an = right ? "end" : "start";
+      return { px: px, h: '<path d="M' + cx + " 6V" + (base + 6) + '" stroke="#FF4A00" stroke-width="2"/><path d="M' + (cx - 5) +
+        ' 0h10l-5 7z" fill="#FF4A00"/><text x="' + tx + '" y="20" text-anchor="' + an + '" font-size="15" font-weight="600">' +
+        TB.esc(cur[1]) + '</text><text class="c" x="' + tx + '" y="40" text-anchor="' + an + '" font-size="19">up to ' +
+        TB.inr(cur[2]) + "</text>" };
+    }
+    function drawPin() {
+      var g = svg.querySelector("g.rp"), p = pinHtml();
+      if (g) g.innerHTML = p.h;
+      return p.px;
+    }
     self.draw = function () {
-      var W = svg.clientWidth, H = svg.clientHeight;
-      if (!W) return null;
       var on = self.on;
       var list = on ? PTS.filter(function (p) { return on[p[0]]; }) : PTS;
-      $("#rcount").textContent = (on ? list.length + " of " + PTS.length + " with a figure match your filters." : PTS.length + " breaks with a figure.") + " Pick one to see it.";
+      count(on, list);
+      if (!self.ready) return null;
+      var W = svg.clientWidth, H = svg.clientHeight;
+      if (!W) return null;
       var pad = 12, base = H - 34, step = W < 560 ? 6 : 7, sz = step - 2, cols = {}, sq = "";
       var X = function (v) { return pad + f(v) * (W - pad * 2); };
+      geo = { W: W, base: base, X: X };
       for (var i = list.length - 1; i >= 0; i--) {
         var p = list[i], x = Math.round(X(p[2]) / step) * step, n = (cols[x] = (cols[x] || 0) + 1);
         sq += '<rect x="' + (x - sz / 2) + '" y="' + (base - 4 - n * step) + '" width="' + sz + '" height="' + sz +
-          '" fill="' + (self.hover === p[0] ? "#FF4A00" : "#000") + '" data-s="' + p[0] + '"><title>' +
-          TB.esc(p[1]) + ": up to " + TB.inr(p[2]) + "</title></rect>";
+          '" fill="' + (self.hover === p[0] ? "#FF4A00" : "#000") + '" data-s="' + p[0] + '"></rect>';
       }
       var minor = "";
       for (var k = 0; k <= 100; k++) minor += "M" + X(Math.pow(10, lo + (hi - lo) * k / 100)).toFixed(1) + " " + base + "v4";
@@ -46,47 +69,67 @@
           '<text class="c" x="' + x + '" y="' + (base + 28) + '" font-size="' + (major ? 15 : 13) + '" text-anchor="middle" fill="' +
           (major ? "#000" : "#585D65") + '">' + label(v, W < 560) + "</text>";
       });
-      var cur = byS[self.hover], pin = "", px = null;
-      if (cur && (!on || on[self.hover])) {
-        px = X(cur[2]);
-        var cx = self.sweepX === null ? px : self.sweepX, right = cx > W * 0.58;
-        var tx = right ? cx - 10 : cx + 10, an = right ? "end" : "start";
-        pin = '<path d="M' + cx + " 6V" + (base + 6) + '" stroke="#FF4A00" stroke-width="2"/><path d="M' + (cx - 5) +
-          ' 0h10l-5 7z" fill="#FF4A00"/><text x="' + tx + '" y="20" text-anchor="' + an + '" font-size="15" font-weight="600">' +
-          TB.esc(cur[1]) + '</text><text class="c" x="' + tx + '" y="40" text-anchor="' + an + '" font-size="19">up to ' +
-          TB.inr(cur[2]) + "</text>";
-      }
-      svg.innerHTML = '<path d="M' + pad + " " + base + "H" + (W - pad) + '" stroke="#000" stroke-width="1.6"/>' + ax + sq + pin;
-      return px;
+      var pin = pinHtml();
+      svg.innerHTML = '<path d="M' + pad + " " + base + "H" + (W - pad) + '" stroke="#000" stroke-width="1.6"/>' + ax + sq +
+        '<g class="rp">' + pin.h + "</g>";
+      return pin.px;
     };
     self.hot = function (s) {
       if (s === self.hover || !byS[s]) return;
+      var old = self.hover;
       self.hover = s;
-      self.draw();
+      if (self.ready) {
+        var a = svg.querySelector('rect[data-s="' + old + '"]'), b = svg.querySelector('rect[data-s="' + s + '"]');
+        if (a) a.setAttribute("fill", "#000");
+        if (b) b.setAttribute("fill", "#FF4A00");
+        drawPin();
+      }
       if (self.onHover) self.onHover(s);
     };
-    self.sweep = function () {
+    function sweep() {
       var end = self.draw();
       if (end === null || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       var t0 = performance.now();
       var tick = function (now) {
         var p = Math.min(1, (now - t0) / 1100), e = 1 - Math.pow(1 - p, 3);
         self.sweepX = 12 + (end - 12) * e;
-        self.draw();
+        drawPin();
         if (p < 1) requestAnimationFrame(tick);
-        else { self.sweepX = null; self.draw(); }
+        else { self.sweepX = null; drawPin(); }
       };
       requestAnimationFrame(tick);
+    }
+    // Draw (with the sweep) the first time the scale is on screen, when the browser has a moment.
+    self.sweep = function () {
+      var go = function () {
+        if (self.ready) return;
+        self.ready = true;
+        (window.requestIdleCallback || function (f) { return setTimeout(f, 1); })(sweep, { timeout: 1500 });
+      };
+      if (!window.IntersectionObserver) return go();
+      var io = new IntersectionObserver(function (es) {
+        if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); go(); }
+      });
+      io.observe(svg);
     };
+    function tip(e) {
+      var r = e.target, s = r.getAttribute && r.getAttribute("data-s");
+      if (!s || !byS[s] || r.firstChild) return s;
+      var t = document.createElementNS("http://www.w3.org/2000/svg", "title");
+      t.textContent = byS[s][1] + ": up to " + TB.inr(byS[s][2]);
+      r.appendChild(t);
+      return s;
+    }
+    svg.addEventListener("mouseover", tip);
     svg.addEventListener("mousemove", function (e) {
-      var s = e.target.getAttribute && e.target.getAttribute("data-s");
+      var s = tip(e);
       if (s) self.hot(s);
     });
     svg.addEventListener("click", function (e) {
       var s = e.target.getAttribute && e.target.getAttribute("data-s");
       if (s) location.href = TB.base + s + "/";
     });
-    if (window.ResizeObserver) new ResizeObserver(function () { self.draw(); }).observe(svg);
+    if (window.ResizeObserver) new ResizeObserver(function () { if (self.ready) self.draw(); }).observe(svg);
     return self;
   })();
 

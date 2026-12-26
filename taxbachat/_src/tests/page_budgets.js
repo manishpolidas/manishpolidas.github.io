@@ -1,6 +1,6 @@
 // Page-weight guard, three parts (build first):
-// 1. Files: raw and gzip size of the 12 largest built index.html pages and of every assets/**/*.js and *.css over 50 KB
-//    (vendor/ is third-party and left out). Fails if any is over its budget in page_budgets.json "files" (size when the
+// 1. Files: raw and gzip size of the 12 largest built index.html pages, of every assets/**/*.js and *.css over 50 KB
+//    (vendor/ is third-party and left out) and of every assets/fonts/*.woff2. Fails if any is over its budget in page_budgets.json "files" (size when the
 //    budget was set x 1.10, rounded up to the next KB).
 // 2. Every page by class: a page's weight is its HTML plus every site script it loads (raw, and gzip of each file
 //    summed, as served). Each page is a calculator (WebApplication JSON-LD or a data-tool form), a break (Article
@@ -30,7 +30,9 @@ const measure = (p) => { const b = fs.readFileSync(p); return { raw: b.length, g
 
 const pages = walk(SITE, (n) => n === "index.html").map((p) => [p, fs.statSync(p).size]);
 const top = pages.sort((a, b) => b[1] - a[1]).slice(0, 12).map((x) => x[0]);
-const assets = walk(path.join(SITE, "assets"), (n) => /\.(js|css)$/.test(n)).filter((p) => fs.statSync(p).size > 50 * KB);
+const assets = walk(path.join(SITE, "assets"), (n) => /\.(js|css)$/.test(n)).filter((p) => fs.statSync(p).size > 50 * KB)
+  // seo-perf PX8: every web font too (whatever its size): a page fetches up to four of them before its text settles
+  .concat(walk(path.join(SITE, "assets/fonts"), (n) => n.endsWith(".woff2")));
 const cur = {};
 for (const p of [...top, ...assets]) cur[rel(p)] = measure(p);
 

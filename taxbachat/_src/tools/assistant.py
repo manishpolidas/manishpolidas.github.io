@@ -2796,6 +2796,10 @@ def pages(ui):
         f'service (in Chrome, that is Google). TaxBachat never receives it. Typing avoids this. Nothing starts until you press Continue.</p>'
         f'<button class="btn small" type="button" id="ask-voice-ok">Continue</button>'
         f'<button class="btn ghost small" type="button" id="ask-voice-no">Type instead</button></div>'
+        # seo-perf PX6: the microphone row is shown before first paint where the browser can use it (ask-ui.js wires it
+        # up), so the privacy line below does not move when the script runs.
+        f'<script>if(window.SpeechRecognition||window.webkitSpeechRecognition)document.getElementById("ask-mic").hidden='
+        f'document.getElementById("ask-lang").hidden=false</script>'
         f'<p class="small" id="ask-priv" style="margin:10px 0 0">What you type stays in this browser. It leaves only if you click '
         f'“Ask Claude” or “Ask ChatGPT”. This conversation is kept in this tab only and is gone when you close it.</p></form>'
         f'<div><p class="small" style="margin:18px 0 0" id="ask-chips-l">Try one of these</p>'

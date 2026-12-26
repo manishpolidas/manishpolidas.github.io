@@ -167,8 +167,13 @@
     return x ? '<li><button type="button" class="ask-chip" data-q="' + esc(x.q) + '">' + esc(x.q) + "</button></li>" : "";
   }).join("");
 
-  // Build the search index once the page is idle, so the first question is not slow.
-  if (A.warm) { if (window.requestIdleCallback) requestIdleCallback(A.warm, { timeout: 3000 }); else setTimeout(A.warm, 500); }
+  // Build the search index when the visitor starts on a question (focus, a key, a tap), so the first answer is not slow
+  // and the page's load is not held up by it (seo-perf PX6).
+  if (A.warm) {
+    var warmed = false, warm = function () { if (warmed) return; warmed = true; setTimeout(A.warm, 0); };
+    ["focusin", "keydown", "pointerdown"].forEach(function (ev) { form.addEventListener(ev, warm); chips.addEventListener(ev, warm); });
+    if (D.activeElement === input) warm();
+  }
 
   // The conversation so far, kept in this tab only: only the questions are stored, the answers are worked out again.
   chat.forEach(function (q) { turn(q, false); });

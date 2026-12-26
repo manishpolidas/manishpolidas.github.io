@@ -5,6 +5,12 @@ var BASE = "__BASE__";
 var SHELL = __SHELL__;
 var OFFLINE = BASE + "offline/";
 var LANGS = __LANGS__;   // the built languages: an unopened address under BASE + code + "/" gets offline/<code>/
+// Each language's common table (assets/i18n/<code>.js): not in SHELL; saved with the first page opened in that language.
+var LANG_TABLES = __LANG_TABLES__;
+function langOf(path) {
+  for (var i = 0; i < LANGS.length; i++) if (path.indexOf(BASE + LANGS[i] + "/") === 0) return LANGS[i];
+  return null;
+}
 function offlineFor(path) {
   for (var i = 0; i < LANGS.length; i++) if (path.indexOf(BASE + LANGS[i] + "/") === 0) return OFFLINE + LANGS[i] + "/";
   return OFFLINE;
@@ -121,8 +127,9 @@ self.addEventListener("message", function (e) {
         var copy = res.clone();
         return c.put(k, res).then(function () { return copy.text(); }).then(function (html) {
           // The scripts and styles this page loads were fetched before this worker was in charge; save them too.
-          var urls = [], m, re = /(?:src|href)="(\/[^"]*?\/assets\/[^"]+)"/g;
+          var urls = [], m, re = /(?:src|href)="(\/[^"]*?\/assets\/[^"]+)"/g, lg = langOf(pth);
           while ((m = re.exec(html))) if (m[1].indexOf(BASE + "assets/") === 0 && urls.indexOf(m[1]) < 0) urls.push(m[1]);
+          if (lg && LANG_TABLES[lg] && urls.indexOf(LANG_TABLES[lg]) < 0) urls.push(LANG_TABLES[lg]);
           return Promise.all(urls.map(function (u) {
             return c.match(u).then(function (h) { return h || c.add(u); }).catch(function () {});
           }));

@@ -1,7 +1,7 @@
 /* SKIN: soft ("Soft cards"). Contract: see _src/SKINS.md. Friendly violet palette, big radii, pill nav and buttons, a
    coloured hero block and tinted chips. Every rule is scoped under :root[data-skin=soft]; dark variables sit in BOTH
    :root[data-skin=soft][data-theme=dark] and the prefers-color-scheme block (same values). No external URLs, no new
-   fonts (the site's Barlow only). Print is not restyled (it stays as classic). Appended to site.css by build.py.
+   fonts (the site's Barlow only). Print is not restyled (it stays as classic). build.py writes it to assets/skins/ (loaded only for this look; SKINS.md).
    Contrast (WCAG ratio): light ink on page 14.9, muted on card 6.8, button text on accent 7.2, accent text on card 7.2,
    green on card 6.6, field border on card 4.1; dark ink on page 15.6, muted on card 7.0, button text on accent 7.7,
    accent text on card 8.1, green on card 9.1, field border on card 4.1 (see the report for the full list). */

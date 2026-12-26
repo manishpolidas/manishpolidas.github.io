@@ -1,6 +1,7 @@
 // The language-neutral runtime (assets/i18n.js with assets/i18n/hi.js, the common table, and the page's own chunk,
 // assets/i18n/hi/<slug>.js) must leave every Hindi calculator page exactly as
-// the Hindi-only runtime it replaced (assets/hi.js, still built from static/hi.js for this test) did: same DOM after
+// the Hindi-only runtime it replaced (static/hi.js, no longer published: this test fills in its whole table from the
+// built common table and every chunk, and serves it as assets/hi.js?v=old) did: same DOM after
 // the page has drawn, for every input set of tests/i18n_lib.js cases(), then again after a typed change to the first
 // number field, and the same "Copy result" text (TB.msg / TB.hiText) and TB.lang. Each page is opened twice, once as
 // built and once with its i18n script tags swapped for the old assets/hi.js tag (which carries the whole table). So it
@@ -16,9 +17,21 @@ const WORKERS = 4;
 // The input sets: tests/i18n_cases.json and the CASES of tests/hindi*.js (tests/i18n_lib.js cases()).
 const cases = () => require("./i18n_lib").cases();
 
+// The old runtime with the whole Hindi table: assets/i18n/hi.js plus every chunk (together they are the whole table,
+// tools/i18n/site.py runtime_tables()), merged as the chunks merge themselves, patterns once each in table order.
+function oldRuntimeJs() {
+  const vm = require("vm"), dir = path.join(SITE, "assets/i18n"), w = {};
+  vm.runInNewContext(fs.readFileSync(path.join(dir, "hi.js"), "utf8"), { window: w });
+  for (const f of fs.readdirSync(path.join(dir, "hi")).sort()) vm.runInNewContext(fs.readFileSync(path.join(dir, "hi", f), "utf8"), { window: w });
+  const T = w.TB_I18N.table, seen = new Set();
+  const p = T.p.slice().sort((a, b) => a[2] - b[2]).filter((x) => !seen.has(x[2]) && seen.add(x[2])).map((x) => [x[0], x[1]]);
+  const src = fs.readFileSync(path.join(__dirname, "../static/hi.js"), "utf8");
+  if (!src.includes("/*HI_DICT*/null")) throw new Error("static/hi.js has no /*HI_DICT*/ slot");
+  return src.replace("/*HI_DICT*/null", () => JSON.stringify({ e: T.e, w: T.w, p }));
+}
+let OLD_JS = null;
+
 function oldRuntime(html) {
-  const hi = fs.readdirSync(path.join(SITE, "assets")).includes("hi.js");
-  if (!hi) throw new Error("assets/hi.js is not built");
   // the common table, the page's chunk (when it has one) and the runtime, in that order
   const re = /<script src="([^"]*)assets\/i18n\/hi\.js\?v=[0-9a-f]+" defer><\/script>(?:<script src="[^"]*assets\/i18n\/hi\/[a-z0-9-]+\.js\?v=[0-9a-f]+" defer><\/script>)?<script src="[^"]*assets\/i18n\.js\?v=[0-9a-f]+" defer><\/script>/;
   if (!re.test(html)) throw new Error("page does not load assets/i18n/hi.js (+ its chunk) + assets/i18n.js");
@@ -72,6 +85,7 @@ async function snap1(page) {
         const p = await ctx.newPage();
         const errs = [];
         p.on("pageerror", (e) => errs.push(e.message));
+        if (old) await p.route(/\/assets\/hi\.js\?v=old$/, (r) => r.fulfill({ contentType: "text/javascript", body: OLD_JS || (OLD_JS = oldRuntimeJs()) }));
         if (old) await p.route(/\/hi\/[^/?]+\/(\?.*)?$/, async (r) => {
           const f = await r.fetch();
           r.fulfill({ response: f, body: oldRuntime(await f.text()) });

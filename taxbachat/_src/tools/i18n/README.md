@@ -163,7 +163,8 @@ page is open. site.py `runtime_tables(code)` splits the table:
   page module's: `ui.E`, `words.W` (all of W), `runtime.P`, the patterns that start with a figure or a group
   (`^(\d+) months?$`, dates: fragments any page writes), and any page-module entry a shared script writes
   (`SHARED_SCRIPTS`: site.js, tools.js, tax.js, rbar.js, calc.js; found by the key, or a long piece of it, being a
-  string literal there). It is precached by sw.js.
+  string literal there). sw.js saves it with the first page opened in that language (`LANG_TABLES`; it is not in
+  the install shell, so a visitor does not download all 22).
 - `assets/i18n/<code>/<key>.js`, **one chunk per page module** (key: the calculator slug; `home`, `hubs`, `guide`,
   `b-<slug>` for the others): its own E and P, plus entries of other pages' modules that this calculator's own
   scripts write (the same literal test). It adds itself to `TB_I18N.table`; each pattern carries its place in the
@@ -174,7 +175,7 @@ So the common table does not grow as calculators are translated. A text that one
 page's module translates (built from pieces the literal test does not see) stays English at runtime:
 tests/i18n_parity.js and tests/hindi.js show it as English left in the result; put it in that page's module too, or
 in `ui.py`. tests/i18n_runtime.js proves the split loses nothing for Hindi (every page with the split tables against
-assets/hi.js, which carries the whole table).
+static/hi.js with the whole table, which the test puts together from the built tables; it is not published).
 
 Then `assets/i18n.js` does what `engine.Table.tr` does, line for line (E, then P with the prefix-free order; `$n`
 through W and the table, 8 levels; `&amp;` and the like unescaped first), and:
@@ -193,13 +194,13 @@ through W and the table, 8 levels; `&amp;` and the like unescaped first), and:
   by line, else the label before ": " and the rest, a link at the end kept). Each `<label for>` of a translated page
   keeps its English in `data-en`, which site.js reads to tell rupee fields from counts (the amount-in-words line).
 Figures are never touched: Latin digits with Indian grouping in every language.
-`static/hi.js` (the Hindi-only runtime it replaced) is still built to `assets/hi.js` for tests/i18n_runtime.js; delete
-both when that check is no longer wanted.
+`static/hi.js` (the Hindi-only runtime it replaced) is no longer published; tests/i18n_runtime.js fills in its table
+and serves it to itself. Delete both when that check is no longer wanted.
 
 ## Offline
 
 Each built language has an offline page, `offline/<code>/` (tools/offline.py's own for Hindi; otherwise build.py
-writes the English offline page through the language's table), precached by sw.js, which shows it for an unopened
+writes the English offline page through the language's table), precached by sw.js (every language's: they are small), which shows it for an unopened
 address under `/<code>/` when there is no network.
 
 ## Tests

@@ -1,4 +1,4 @@
-/* Languages (tools/i18n/README.md). build.py appends this file to site.css, after the skins.
+/* Languages (tools/i18n/README.md). build.py appends this file to site.css, and again after each skin in assets/skins/.
    Fonts: system fonts only, no web fonts. Barlow has Latin only, so figures (Latin digits, ₹) stay in Barlow in every
    language and each script falls through to the device's own font: a page (or an element) in a language gets --f and
    --c with its script's stack after Fb. Arabic script goes before Fb (Arial has Arabic letters but not Nastaliq).

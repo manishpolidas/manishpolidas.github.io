@@ -115,6 +115,8 @@ def tools(ui):
         order=10,
         name="AIS and Form 26AS matcher",
         blurb="Open the AIS or Form 26AS you downloaded: your browser reads it, finds mismatches with your return, and tells you what to do about each.",
+        desc="AIS and Form 26AS matcher: open the file you downloaded, your browser reads it, finds mismatches with "
+             "your return and says what to do about each.",
         keywords=["ais", "26as", "annual information statement", "form 26as", "form 168", "tds mismatch", "ais pdf", "tis", "reconcile",
                   "high value transactions", "feedback", "mismatch"],
         h1="AIS and Form 26AS matcher",

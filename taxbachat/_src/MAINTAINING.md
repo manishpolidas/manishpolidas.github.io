@@ -176,7 +176,9 @@ A break is a dict in one of the `B` lists of `data/*.py` (the modules in `BREAK_
 
 1. Keys: `REQUIRED` in `validate.py` (slug, name, short, line, topic, kind, by, regime, upto, basis, dl, who, old,
    new, src, steps, need, watch), plus `refs`, `checked` and, where it fits, `meta` (70 to 160 characters, for a long
-   `line`), `lede`, `rate`, `ends` / `ended_text` / `ended_link`. `python3 validate.py` checks the values against
+   `line`), `seo_meta` (the English page's description only, up to 144 characters so " For FY 2026-27." fits, when
+   neither the title nor `meta` has room for the year; the language versions keep translating `meta`), `lede`,
+   `rate`, `ends` / `ended_text` / `ended_link`. `python3 validate.py` checks the values against
    `config.py` (`TOPICS`, `KINDS`, `WHO`, `DEADLINES`, `SOURCES`).
 2. `old` and `new`: the 1961 and 2025 section numbers. Confirm the new number in the Act text before you use it.
    `tests/break_sources.py` fails a break whose `old` names a 1961 section and whose `new` is empty or malformed (a

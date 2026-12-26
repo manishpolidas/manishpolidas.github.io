@@ -132,8 +132,8 @@ def tools(ui):
                   "section 200 mat", "mat ifsc 9%"],
         h1="Minimum alternate tax (MAT) calculator for companies",
         title="MAT calculator for companies: book profit and MAT credit, 2026-27",
-        desc="Minimum alternate tax for 2026-27 under section 206(1): book profit, MAT against normal tax, and the old "
-             "MAT credit a company can set off.",
+        desc="Minimum alternate tax (MAT) calculator for companies for 2026-27 under section 206(1): book profit, MAT "
+             "against normal tax and the old MAT credit to set off.",
         lede=f"A company on normal rates pays at least {r} of its book profit, the profit in its accounts with a few "
              "adjustments. Enter the year’s figures to see whether MAT or normal tax is higher, and how much MAT "
              "credit from earlier years you can use.",

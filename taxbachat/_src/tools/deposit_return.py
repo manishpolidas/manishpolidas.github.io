@@ -44,6 +44,8 @@ def tools(ui):
         group="money", also=["filing"], order=48,
         name="FD, RD and Post Office deposit return after tax",
         blurb="Maturity value, interest year by year, TDS and tax on the interest, and what an FD, RD or post office deposit really earns after tax.",
+        desc="FD, RD and Post Office deposit return after tax: maturity value, interest year by year, TDS and tax on "
+             "the interest, and what each really earns.",
         keywords=["fd calculator", "rd calculator", "fixed deposit return", "recurring deposit", "post office mis", "post office time deposit",
                   "post tax return", "fd interest tax", "tds on fd", "maturity value", "real return", "inflation"],
         h1="FD, RD and Post Office deposit return after tax",

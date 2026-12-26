@@ -8,6 +8,7 @@ B = [
         name="Health insurance for you and your family",
         short="Health insurance (80D)",
         line="Premiums for health insurance on you, your spouse and your children come off income: up to ₹25,000 a year, or ₹50,000 if you or your spouse is 60 or older.",
+        seo_meta="Health insurance premiums for you, your spouse and children come off income: up to ₹25,000 a year, or ₹50,000 if either of you is 60 or older.",  # English page only, with room for the year (seo-titles-data)
         topic="health", kind="Deduction", by="Y", regime="old",
         upto=15600, basis="on ₹50,000 if you or your spouse is 60 or older (₹25,000 below 60)",
         dl="mar31", who=["salaried", "govt", "biz", "parent", "senior"],
@@ -114,6 +115,7 @@ B = [
         short="Serious disease treatment",
         line="What you spend treating cancer, chronic kidney failure, AIDS, certain neurological diseases, haemophilia or thalassaemia comes off income: up to ₹40,000, or ₹1 lakh for a patient 60 or older.",
         meta="What you spend treating cancer, chronic kidney failure, AIDS and other listed diseases comes off income: up to ₹40,000, or ₹1 lakh for a patient 60 or older.",
+        seo_meta="Treating cancer, chronic kidney failure, AIDS or another listed disease? Up to ₹40,000 comes off income, or ₹1 lakh for a patient 60 or older.",  # English page only, with room for the year (seo-titles-data)
         topic="health", kind="Deduction", by="Y", regime="old",
         upto=31200, basis="on ₹1 lakh, for a patient 60 or older",
         dl="", who=["salaried", "govt", "biz", "senior", "parents", "disability"],
@@ -221,6 +223,7 @@ B = [
         short="Employer-paid treatment",
         line="When your employer pays for your treatment for a serious illness on the prescribed list, such as cancer, heart surgery or a fracture needing surgery, in a hospital the Chief Commissioner has approved, it is not a taxable perk, in either regime.",
         meta="When your employer pays for treating a serious illness on the prescribed list in an approved hospital, it is not a taxable perk, in either regime.",
+        seo_meta="When your employer pays for treating a prescribed serious illness in an approved hospital, it is not a taxable perk, in either regime.",  # English page only, with room for the year (seo-titles-data)
         topic="health", kind="Exemption", by="E", regime="both",
         upto=0, basis="",
         dl="", who=["salaried", "govt"],
@@ -296,6 +299,7 @@ B = [
         short="Gifts to adult children",
         line="Money you give a son or daughter who is 18 or older becomes theirs, so what it earns is taxed in their hands, where the first ₹4 lakh is untaxed and slab income up to ₹12 lakh pays nothing in the new regime.",
         meta="Money you give a son or daughter who is 18 or older becomes theirs, so what it earns is taxed in their hands, where the first ₹4 lakh is untaxed.",
+        seo_meta="Money you give a son or daughter aged 18 or more becomes theirs, so what it earns is taxed in their hands, where the first ₹4 lakh is untaxed.",  # English page only, with room for the year (seo-titles-data)
         topic="family", kind="Structure", by="Y", regime="both",
         upto=0, basis="",
         dl="", who=["parent", "highearner", "inv"],
@@ -427,6 +431,7 @@ B = [
         name="Paying rent to your parents for HRA",
         short="Rent to your parents",
         line="If you live in a home your parent owns, you can pay a fair rent and claim HRA, as long as the rent really moves to them and they report it as their income.",
+        seo_meta="Living in your parent's home? Pay them a fair rent and claim HRA, as long as the rent really moves to them and they report it as their income.",  # English page only, with room for the year (seo-titles-data)
         topic="family", kind="Structure", by="Y", regime="old",
         upto=0, basis="",
         dl="itr", who=["salaried", "tenant", "parents"],

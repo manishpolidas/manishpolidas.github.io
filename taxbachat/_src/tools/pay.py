@@ -475,6 +475,8 @@ def tools(ui):
         slug="compare-job-offers", rbar=True, group="salary", order=17, layout="stack",
         name="Compare job offers",
         blurb="Two or three offers side by side: take-home a month and a year after tax, with variable pay, joining bonus, stock and benefits, first year and later years.",
+        desc="Compare job offers, two or three side by side: take-home a month and a year after tax, with variable "
+             "pay, joining bonus, stock and benefits, year one and later.",
         keywords=["job offer", "compare offers", "offer letter", "joining bonus", "clawback", "stock", "rsu", "variable pay", "ctc", "which job"],
         h1="Compare job offers",
         lede="Put two or three offers side by side. The calculator takes out PF, professional tax and income tax for each, counts variable pay at the payout you expect "

@@ -153,6 +153,8 @@ def tools(ui):
         name="LTA and salary allowances: how much is tax-free",
         blurb="Leave travel, children’s education, hostel, uniform, disability transport, tour, daily and conveyance "
               "allowances: the tax-free part and the tax it saves.",
+        desc="LTA and salary allowances: how much is tax-free and the tax saved, with children’s education, hostel, "
+             "uniform, disability transport, tour, daily and conveyance.",
         keywords=["lta", "leave travel allowance", "leave travel concession", "ltc", "lta calculator", "block year",
                   "children education allowance", "hostel allowance", "uniform allowance", "transport allowance",
                   "conveyance allowance", "daily allowance", "tour allowance", "rule 278", "rule 280", "rule 2b",

@@ -117,8 +117,8 @@ def tools(ui):
                   "form 27"],
         h1="Partner exit: the firm’s capital gain",
         title="Partner exit or firm reconstitution: firm’s capital gain, section 67(10)",
-        desc="When a partner leaves or the firm is reconstituted and pays out money or an asset, see the firm’s gain "
-             "under section 67(10) and its tax.",
+        desc="Partner exit: the firm’s capital gain when a partner leaves or the firm reconstitutes and pays out cash "
+             "or an asset (section 67(10)), with tax.",
         lede="When a firm or LLP pays a partner more than the real balance in their capital account, because they are "
              "leaving or the shares change, the firm is taxed on the excess as a capital gain. Enter what the partner "
              "got and their capital balance to see the firm’s gain, its tax for tax year 2026-27, and the separate "

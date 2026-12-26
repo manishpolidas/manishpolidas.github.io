@@ -230,8 +230,8 @@ def tools(ui):
              "come back to it only once. Enter your income, your old-regime deductions and your past choices to see "
              "your tax both ways, whether the switch is still open to you, and the deadline.",
         title=f"Business regime switch checker: old or new regime with business income, {C.TAX_YEAR} | TaxBachat",
-        desc="Freelancers and traders: compare old and new regime tax, see if you can still opt out or come back "
-             "once under section 202(4), and the return due date.",
+        desc="Business regime switch checker for freelancers and traders: old vs new regime tax, whether you can opt "
+             "out or return once (section 202(4)), the return due date.",
         form=form,
         script="t/regime-switch.js",
         example={"biz": "1800000", "oth": "100000", "ded": "250000", "hl": "200000", "age": "35", "hist": "never",

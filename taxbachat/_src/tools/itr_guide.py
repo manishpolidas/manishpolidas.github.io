@@ -89,6 +89,8 @@ def tools(ui):
         order=6,
         name="What to type where: return filing guide",
         blurb="Your figures turned into a line-by-line checklist for ITR-1 or ITR-2, with where each came from and what to check it against.",
+        desc="What to type where: return filing guide turning your figures into a line-by-line ITR-1 or ITR-2 "
+             "checklist, with each one’s source and what to check it against.",
         keywords=["itr filing", "how to fill itr", "schedule s", "schedule hp", "schedule cg", "schedule vi-a", "part b-ti", "form 16 to itr",
                   "return checklist", "what to enter in itr", "itr-1", "itr-2"],
         h1="What to type where: return filing guide",

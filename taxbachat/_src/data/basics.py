@@ -194,6 +194,7 @@ B = [
         short="Updated return",
         line="Left income out of an earlier return? An updated return lets you declare it up to four years after the assessment year ends, paying 25% to 70% extra on the tax and interest, far less than a penalty.",
         meta="Left income out of an earlier return? An updated return lets you declare it up to four years after the assessment year ends, paying 25% to 70% extra.",
+        seo_meta="Left income out of an earlier return? An updated return declares it up to four years after the assessment year ends, paying 25% to 70% extra.",  # English page only, with room for the year (seo-titles-data)
         topic="basics", kind="No penalty", by="Y", regime="both",
         upto=0, basis="",
         dl="mar31", who=["salaried", "biz", "inv", "nri"],

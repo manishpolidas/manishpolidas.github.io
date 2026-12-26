@@ -68,8 +68,8 @@ def tools(ui):
         lede="Leave travel allowance is tax-free for two journeys in each block of four calendar years; the current "
              "block is 2026 to 2029. Enter the journeys you have claimed each year: you see how many are left, by "
              "when, and whether a journey carried over from 2022 to 2025 still counts.",
-        desc="LTA block tracker for 2026 to 2029: how many tax-free leave travel journeys you have left under rule "
-             "278, and the carry-over from 2022 to 2025. Old regime only.",
+        desc="LTA block tracker: journeys left in 2026 to 2029 under rule 278, tax-free in the old regime only, and "
+             "the carry-over from 2022 to 2025.",
         form=form,
         script="t/lta-block.js",
         data={"lim": LIM, "block": BLOCK, "carryEnd": CARRY_END, "blockEnd": BLOCK_END},

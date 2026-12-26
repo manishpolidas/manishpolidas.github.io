@@ -110,8 +110,8 @@ def tools(ui):
                   "section 336", "section 342", "15% accumulation", "religious trust", "section 12a"],
         h1="Has your charitable trust applied enough of its income?",
         title="Charitable trust 85% application test, section 336",
-        desc="For a registered trust, society or NGO: check the 85% application test, the taxable regular income and "
-             "the year accumulated income must be used by.",
+        desc="For a registered trust, society or NGO: the 85% application test, the taxable regular income and the "
+             "year accumulated income must be used by.",
         lede="A registered charitable or religious trust, society or section 8 company pays no tax on its regular income "
              "if it applies or sets apart at least 85% of it for its objects in the year. Enter the year’s figures to see "
              "any shortfall, the taxable regular income, and by when money set apart must be spent.",

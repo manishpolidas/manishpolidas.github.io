@@ -78,7 +78,8 @@ def tools(ui):
         order=48,
         name="Retirement and long-term tax plan",
         title="Retirement and long-term tax plan for salaried people",
-        desc="Project your EPF, VPF, NPS and PPF to retirement, see the tax on the way and at exit, and compare the regimes over your career. Free, in your browser.",
+        desc="Retirement and long-term tax plan: project EPF, VPF, NPS and PPF to retirement, the tax on the way and "
+             "at exit, the regimes over your career.",
         blurb="Year-by-year EPF, NPS and PPF projection, tax at exit on gratuity, leave and NPS, and whether the old regime keeps paying.",
         keywords=["retirement tax planning", "epf vpf interest taxable", "nps exit tax", "gratuity exemption", "leave encashment", "ppf vs vpf vs nps",
                   "employer nps", "7.5 lakh cap", "old vs new regime career", "salaried"],

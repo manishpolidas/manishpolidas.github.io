@@ -109,8 +109,8 @@ def tools(ui):
                   "silver utensils sale tax"],
         h1="Is tax due on selling my car, jewellery or other things?",
         title="Tax on selling a car, jewellery, art or household goods: personal effects",
-        desc="Selling your car, furniture, gadgets, jewellery or a painting? See if it is a personal effect or a capital "
-             "asset, and the gain and tax if it is taxed.",
+        desc="Selling your car, furniture, gadgets, jewellery or a painting? See if it is a personal effect or a "
+             "capital asset, and the gain and tax if taxed.",
         lede="Most things you use at home are personal effects, and selling them is not taxed. Jewellery, paintings, "
              "sculptures and other art are not personal effects, so the gain on selling them is taxed. Pick the item and "
              "how you held it to see which it is; for a taxable item, add the dates and amounts to see the gain, whether "

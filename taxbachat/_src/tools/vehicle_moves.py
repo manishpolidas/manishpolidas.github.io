@@ -53,8 +53,9 @@ def _prepay(ui):
         group="vehicle",
         order=10,
         name="Vehicle loan prepayment calculator",
-        title="Vehicle loan prepayment and foreclosure calculator",
-        desc="See what prepaying or foreclosing a car, two-wheeler or commercial vehicle loan saves after charges, the new EMI or tenure, and whether investing wins.",
+        title="Vehicle loan prepay and foreclosure calculator",  # room for the year (seo-titles-data)
+        desc="Vehicle loan prepayment calculator: prepay or foreclose a car, two-wheeler or commercial vehicle loan; "
+             "saving after charges, new EMI or tenure, vs investing.",
         blurb="What a part-payment or foreclosure saves on a vehicle loan after the charges, the new EMI or tenure, and prepaying against investing.",
         keywords=["vehicle loan prepayment", "car loan foreclosure", "two wheeler loan part payment", "reduce emi", "reduce tenure",
                   "foreclosure charges", "prepayment charge", "lock-in", "prepay or invest", "car loan closure"],
@@ -138,7 +139,8 @@ def _bt(ui):
         order=11,
         name="Vehicle loan balance transfer calculator",
         title="Vehicle loan balance transfer calculator",
-        desc="Check if moving a car, two-wheeler or commercial vehicle loan to a lower rate pays after fees and charges: monthly saving, break-even and the rate gap you need.",
+        desc="Vehicle loan balance transfer calculator: if moving a car, two-wheeler or commercial vehicle loan pays "
+             "after fees, the monthly saving, break-even and rate gap.",
         blurb="Whether moving a vehicle loan to a new lender pays after the fees and charges: monthly and total saving, break-even and the rate gap needed.",
         keywords=["vehicle loan balance transfer", "car loan balance transfer", "two wheeler loan transfer", "refinance car loan",
                   "switch lender", "lower interest rate", "foreclosure charge", "processing fee", "break-even"],
@@ -225,7 +227,8 @@ def _offers(ui):
         order=12,
         name="Vehicle loan offer comparison",
         title="Vehicle loan offer comparison: effective cost",
-        desc="Compare up to four car, two-wheeler or commercial vehicle loan offers: flat or reducing rate, fees, insurance and lost discounts, as effective yearly cost.",
+        desc="Vehicle loan offer comparison of up to four car, two-wheeler or commercial vehicle loans: flat or "
+             "reducing rate, fees, insurance, lost discounts, yearly cost.",
         blurb="Up to four vehicle loan offers side by side: effective yearly cost from the actual cash flows, total outgo, and why a 0% scheme can cost interest.",
         keywords=["vehicle loan comparison", "car loan offers", "effective interest rate", "flat vs reducing", "zero interest scheme",
                   "0% finance", "subvention", "processing fee", "bundled insurance", "dealer discount", "irr"],

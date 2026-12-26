@@ -586,6 +586,8 @@ def _ev(ui):
         name="EV tax benefit calculator",
         blurb="What an electric vehicle saves in tax: loan interest, an employer's EV, depreciation for business use, and "
               "the GST rate against petrol and diesel cars.",
+        desc="EV tax benefit calculator: what an electric vehicle saves through loan interest, an employer’s EV, "
+             "business depreciation and GST against petrol and diesel cars.",
         keywords=["electric vehicle", "ev", "electric car", "80eeb", "ev loan", "ev tax", "ev depreciation", "gst on ev",
                   "company ev", "electric scooter", "132"],
         h1="EV tax benefit calculator",

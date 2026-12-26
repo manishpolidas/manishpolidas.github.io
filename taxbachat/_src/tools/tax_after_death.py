@@ -101,7 +101,8 @@ def tools(ui):
                   "section 159", "section 302", "estate income tax", "executor tax", "final return deceased", "representative assessee"],
         h1="Tax after a death: the final return",
         title="Income tax after a death: the final return by the legal heir",
-        desc="For families filing for someone who died in 2026-27: which return each amount goes in, tax on the final return, and the legal-heir steps.",
+        desc="Tax after a death: the final return, for families filing for someone who died in 2026-27: which return "
+             "each amount goes in, the tax and the legal-heir steps.",
         lede="When someone in the family dies during the year, a return may still be needed for them. "
              "Enter what they earned before and after the date of death. You see which return each amount belongs to, "
              "the tax on their final return, and the steps for the legal heir, one at a time.",

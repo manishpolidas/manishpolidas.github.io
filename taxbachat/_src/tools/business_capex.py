@@ -85,8 +85,11 @@ def tools(ui):
         group="business",
         order=46,
         name="Tax saved on new machinery or business capital spending",
+        title="Tax saved on new machinery and capital spending",  # room for the year (seo-titles-data)
         blurb="Normal depreciation, the extra 20% for manufacturers and the full write-off for cold chains, hotels and "
               "other listed businesses, side by side for five years.",
+        desc="Tax saved on new machinery or business capital spending over 5 years: normal depreciation, "
+             "manufacturers’ extra 20% and full write-off for listed businesses.",
         keywords=["depreciation", "additional depreciation", "32(1)(iia)", "33(8)", "35ad", "46",
                   "capital expenditure", "new machinery", "plant and machinery", "half rate", "manufacturer",
                   "cold chain", "warehouse", "hotel", "hospital", "capex"],

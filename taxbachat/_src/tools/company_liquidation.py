@@ -110,8 +110,8 @@ def tools(ui):
                   "company closure shareholder tax"],
         h1="Company wound up: dividend and capital gain",
         title="Company liquidation: shareholder’s dividend and capital gain, section 68",
-        desc="When a company is wound up, split what the liquidator pays you into dividend and capital gain under "
-             "sections 2(40)(c) and 68, with the tax on each.",
+        desc="Company wound up: dividend and capital gain. Split what the liquidator pays you under sections 2(40)(c) "
+             "and 68, with the tax on each.",
         lede="When a company is wound up, what the liquidator pays you for your shares is taxed in two parts. The part "
              "that comes from the company’s accumulated profits is a dividend, taxed at your slab rates. The rest, less "
              "what your shares cost, is a capital gain or loss. Enter what you got, the profits part and your cost to "

@@ -47,7 +47,8 @@ def tools(ui):
         order=49,
         name="Track your tax plan",
         title="Track your tax plan through the year",
-        desc="Compare what you have paid with your tax plan month by month: behind or ahead, the tax a gap costs, a TDS check and year-end rescue options.",
+        desc="Track your tax plan month by month against what you have paid: behind or ahead, the tax a gap costs, a "
+             "TDS check and year-end rescue options.",
         blurb="Enter what you have paid so far to see what is behind plan, the tax it costs, your expected TDS and last-minute options before 31 March.",
         keywords=["tax plan tracker", "80c catch up", "tds check", "year end tax saving", "proof submission", "salaried", "tax planning", "behind on investments",
                   "january tax rescue", "monthly tds"],

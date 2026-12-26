@@ -251,6 +251,8 @@ def _acct(ui):
         next=[("repatriation-calculator", "Move money abroad"), ("residential-status-calculator", "Check your residential status")],
         name="NRE vs NRO vs FCNR calculator",
         blurb="Which NRI account leaves you the most after tax in India and where you live, with repatriation limits and what to do when you move back.",
+        desc="NRE vs NRO vs FCNR calculator: which account leaves you most after tax in India and where you live, "
+             "repatriation limits and what to do on moving back.",
         keywords=["nre", "nro", "fcnr", "nri account", "interest tds", "dtaa", "form 10f", "repatriation", "tax residency certificate"],
         h1="NRE vs NRO vs FCNR calculator",
         lede="NRE and FCNR(B) interest is tax-free in India while you are a non-resident. NRO interest is taxed. Enter the rates your bank offers "

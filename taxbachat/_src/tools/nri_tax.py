@@ -83,6 +83,8 @@ def _ftc(ui, fld, seg, sel, chk):
         name="Foreign tax credit calculator",
         blurb="Credit for tax paid abroad on salary, dividends and interest, income by income and country by country, "
               "with Form 44 (Form 67 for 2025-26 and earlier).",
+        desc="Foreign tax credit calculator: tax paid abroad on salary, dividends and interest, income by income and "
+             "country by country, with Form 44 (Form 67 up to 2025-26).",
         keywords=["form 67", "form 44", "ftc", "dtaa", "section 90", "section 91", "159", "160", "rule 128", "rule 76",
                   "89a", "401k", "ira", "rsu dividends", "us dividends", "double taxation", "schedule fsi"],
         h1="Foreign tax credit calculator",
@@ -379,6 +381,8 @@ def _tds(ui, fld, seg, sel, chk):
         name="TDS on property bought from an NRI",
         blurb="TDS when the seller is an NRI: 12.5% or 30% plus surcharge and cess on the price, what a lower "
               "deduction certificate saves, and your deadlines.",
+        desc="TDS on property bought from an NRI: 12.5% or 30% plus surcharge and cess on the price, what a lower "
+             "deduction certificate saves, and your deadlines.",
         keywords=["section 195", "393", "form 13", "form 128", "nri property", "nri seller", "lower deduction",
                   "197", "27q", "form 144", "form 141", "tan", "16a", "tds 12.5%"],
         h1="TDS when you buy property from an NRI",

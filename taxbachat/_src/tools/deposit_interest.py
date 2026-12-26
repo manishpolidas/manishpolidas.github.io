@@ -46,6 +46,8 @@ def tools(ui):
         group="money", also=["filing"], order=47,
         name="Interest income tax and TDS planner",
         blurb="Add up savings, FD, RD and post office interest across banks: TDS bank by bank, the 80TTA or 80TTB deduction (now section 153), and tax still to pay.",
+        desc="Interest income tax and TDS planner: savings, FD, RD and post office interest across banks, TDS bank by "
+             "bank, 80TTA or 80TTB (now section 153) and tax due.",
         keywords=["interest income", "fd interest", "savings interest", "tds on interest", "80tta", "80ttb", "senior citizen", "post office",
                   "bank interest", "194a", "393", "form 121", "15g", "15h", "multiple banks"],
         h1="Interest income tax and TDS planner",

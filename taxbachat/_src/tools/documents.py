@@ -271,6 +271,8 @@ def tools(ui):
         order=9,
         name="TDS reconciliation",
         blurb="Match what you will declare with Form 16, Form 26AS and the AIS: TDS to claim, income you haven’t declared, and what to do about each mismatch.",
+        desc="TDS reconciliation of what you will declare against Form 16, Form 26AS and the AIS: TDS to claim, "
+             "income not yet declared and what to do about each mismatch.",
         keywords=["26as", "168", "ais", "tds mismatch", "reconcile", "form 16", "tis", "annual information statement", "missing tds"],
         h1="TDS reconciliation: Form 16, Form 26AS and AIS",
         lede="Type or paste one line per deductor from your Form 16 or Form 130, Form 26AS and the AIS. You see the TDS in 26AS that "

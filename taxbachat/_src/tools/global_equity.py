@@ -294,6 +294,8 @@ def tools(ui):
         group="invest", also=["nri"], order=76, who=["inv"],
         name="Foreign shares tax calculator",
         blurb="Tax on US shares and ETFs bought under the Liberalised Remittance Scheme: long-term after 24 months at 12.5%, dividend credit, TCS, Schedule FA.",
+        desc="Foreign shares tax calculator: US shares and ETFs via the Liberalised Remittance Scheme, long-term "
+             "after 24 months at 12.5%, dividend credit, TCS, Schedule FA.",
         keywords=["foreign shares", "us stocks", "lrs", "etf", "nasdaq", "vested", "indmoney", "schedule fa", "tcs", "dividend", "estate tax", "206c"],
         h1="Foreign shares tax calculator",
         lede="Sold US shares or an ETF you bought from India? Held more than 24 months, the gain is long-term at 12.5% with no indexation; sooner, it is taxed at your slab rate. "

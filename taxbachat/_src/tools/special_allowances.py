@@ -122,6 +122,8 @@ def tools(ui):
         name="Special allowances: how much is tax-free",
         blurb="Remote-area, field-area, high-altitude, island, Siachen, running, underground, helper and research "
               "allowances: the tax-free part and the tax it saves.",
+        desc="Special allowances: how much is tax-free for remote-area, field-area, high-altitude, island, Siachen, "
+             "running, underground, helper and research allowances.",
         keywords=["special allowance", "remote area allowance", "tough location allowance", "field area allowance",
                   "high altitude allowance", "siachen allowance", "island allowance", "counter insurgency",
                   "running allowance", "underground allowance", "helper allowance", "research allowance",

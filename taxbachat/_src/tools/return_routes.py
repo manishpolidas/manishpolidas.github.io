@@ -3,6 +3,7 @@ dates come from config.DEADLINES, the fees and hedges from data/basics.py and th
 tools/returns.py, so nothing here is a second copy; the build fails if they stop matching. Logic: static/t/ret-routes.js."""
 import re
 
+import config as C
 from tools import returns as RET
 
 VERIFIED = RET.VERIFIED
@@ -39,8 +40,8 @@ def tools(ui):
         slug="return-routes-2025-26",
         group="filing", order=54, who=["salaried", "biz", "inv", "senior"],
         name="2025-26 return: your options today",
-        desc="Missed the deadline or found a mistake in your 2025-26 return? See the routes still open: belated, revised "
-             "or updated return, or condonation.",
+        desc=f"{C.fy('2025-26')} return: your options today. Missed the deadline or found a mistake? See the routes still "
+             "open: belated, revised or updated return, or condonation.",
         blurb=f"Missed the deadline or found a mistake in your 2025-26 return? See which routes are still open today: "
               f"belated, revised or updated return, or filing after condonation.",
         keywords=["belated return", "revised return", "updated return", "missed itr deadline", "itr after 31 december",

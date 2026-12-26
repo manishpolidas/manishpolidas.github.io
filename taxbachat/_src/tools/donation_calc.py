@@ -43,7 +43,8 @@ def tools(ui):
         group="tax", also=["family"], order=36,
         name="Donations deduction calculator",
         title="Donations deduction calculator: 80G, 80GGA and 80GGC",
-        desc="Work out the deduction for gifts to charities, relief funds, research and political parties, and the tax it saves in the old regime.",
+        desc="Donations deduction calculator: the deduction for gifts to charities, relief funds, research and "
+             "political parties, and old-regime tax saved.",
         blurb="Donations to charities, PM CARES, research and political parties: the deduction after the 50%, 10% and cash rules, and the tax saved.",
         keywords=["80g", "80gga", "80ggc", "donation", "charity", "pm cares", "political party", "section 133", "section 135",
                   "section 137", "10% limit", "adjusted gross total income", "cash donation"],

@@ -132,7 +132,7 @@ def tools(ui):
                   "fair market value 1 april 2001", "huf partition cost", "will property capital gain", "cost of acquisition gift"],
         h1="Inherited or gifted asset: what is my cost and holding date?",
         title="Cost and holding period of an inherited or gifted asset: section 73",
-        desc="For a house, gold, art or shares you got by gift, will, inheritance or HUF partition: the deemed cost, the "
+        desc="For a house, gold, art or shares you got by gift, will, inheritance or HUF partition: the deemed cost, "
              "holding start date and papers to keep.",
         lede="When you sell something you inherited or were given, the Act uses the cost paid by the last owner who bought "
              "it, and counts their years of holding as yours. Enter how it came to you and each earlier owner to see the "

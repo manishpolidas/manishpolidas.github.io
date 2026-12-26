@@ -99,7 +99,8 @@ def tools(ui):
                   "capital gains split", "nri co-owner"],
         h1="Co-owned property sale splitter",
         title="Co-owned property sale: capital gains and TDS for each owner",
-        desc="Split one sale of a jointly owned house or plot between the co-owners: each one’s gain, exemption, tax and the buyer’s TDS on their share.",
+        desc="Co-owned property sale splitter for a joint house or plot: each owner’s gain, exemption, tax and the "
+             "buyer’s TDS on their share of one sale.",
         lede="Selling a house or plot you own with someone else? Enter the sale once and each owner’s share. You see each "
              "co-owner’s gain, the exemption their own reinvestment gives, their tax, and the TDS the buyer deducts on their share.",
         form=form,

@@ -74,7 +74,8 @@ def tools(ui):
         order=46,
         name="Family and 3-year tax plan",
         title="Family and 3-year tax plan for salaried people",
-        desc="Cut your household's tax with health cover, rent to parents, a joint loan split and spouse NPS, then see this year and the next two under both regimes.",
+        desc="Family and 3-year tax plan: cut household tax with health cover, rent to parents, a joint loan split "
+             "and spouse NPS, this year and the next two, both regimes.",
         blurb="Household moves with your spouse and parents, ranked by rupees saved, and your tax under both regimes for the next three years.",
         keywords=["family tax planning", "spouse nps", "rent to parents", "joint home loan", "80d parents", "three year tax plan", "regime flip", "clubbing",
                   "household tax", "salaried"],

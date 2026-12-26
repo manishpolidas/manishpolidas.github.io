@@ -66,6 +66,8 @@ def tools(ui):
         name="Post Office Monthly Income Scheme calculator",
         blurb="Monthly payout and five-year interest from POMIS, the single and joint caps, the tax on the interest at "
               "your slab and the TDS.",
+        desc="Post Office Monthly Income Scheme calculator: monthly payout and five-year interest, the single and "
+             "joint caps, tax on the interest at your slab and the TDS.",
         keywords=["pomis", "post office mis", "monthly income scheme", "post office monthly income", "mis calculator",
                   "monthly interest", "joint account", "tds on post office interest", "80ttb", "small savings"],
         h1="Post Office Monthly Income Scheme calculator",

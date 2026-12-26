@@ -125,7 +125,7 @@ def tools(ui):
                   "headcount", "hiring"],
         h1="New employee deduction calculator",
         title="New employee deduction (section 146, old 80JJAA) calculator 2026-27",
-        desc="Work out the extra 30% deduction for new employees under section 146 (old 80JJAA): who qualifies, the "
+        desc="New employee deduction calculator (section 146, old 80JJAA): who qualifies for the extra 30%, the "
              "deduction for three years and the tax saved.",
         lede="A business that needs a tax audit can deduct an extra 30% of what it pays new employees, for three years. "
              "Enter your headcount and new hires: see who qualifies, the deduction each year and the tax it saves.",

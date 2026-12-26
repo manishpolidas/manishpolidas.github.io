@@ -70,6 +70,8 @@ def tools(ui):
         order=15,
         name="What changed for me in 2026-27",
         blurb="Your tax in 2025-26 and 2026-27 side by side, the new section numbers for what you claim, the forms you will see and your deadlines.",
+        desc="What changed for me in 2026-27: tax in 2025-26 and 2026-27 side by side, new section numbers for what "
+             "you claim, the forms you will see and your deadlines.",
         keywords=["what changed", "2026-27", "income-tax act 2025", "new section numbers", "form 130", "my tax", "new act"],
         h1="What changed for me in 2026-27",
         lede="The Income-tax Act, 2025 applies from tax year 2026-27. Enter a few facts, or use what My TaxBachat has saved, "

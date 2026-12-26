@@ -430,6 +430,7 @@ B = [
         short="EPF transfer",
         line="Transferring your old EPF to your new employer's account, rather than withdrawing it, keeps your service continuous, so the whole balance stays tax-free after five years.",
         meta="Transferring your old EPF to your new employer's account, rather than withdrawing it, keeps your service continuous, so the balance stays tax-free.",
+        seo_meta="Moving your old EPF to your new employer's account instead of withdrawing it keeps your service continuous, so the balance stays tax-free.",  # English page only, with room for the year (seo-titles-data)
         topic="retire", kind="Tax-free later", by="Y", regime="both",
         upto=0, basis="",
         dl="event", who=["salaried"],

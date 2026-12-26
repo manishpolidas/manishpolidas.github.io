@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 226,
+ "count": 227,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -3480,6 +3480,39 @@
     "have": "150000"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "nri-share-fund-tax-calculator",
+   "name": "NRI tax on shares and mutual funds",
+   "group": "nri",
+   "blurb": "Tax for a non-resident on gains from Indian shares and mutual funds, with no basic exemption against gains and no rebate, set against the TDS: your refund or what is left to pay.",
+   "url": "https://manishpolidas.github.io/taxbachat/nri-share-fund-tax-calculator/",
+   "keywords": [
+    "nri capital gains",
+    "nri share sale",
+    "nri mutual fund",
+    "nri tds refund",
+    "non-resident",
+    "section 196",
+    "section 197",
+    "section 198",
+    "111a",
+    "112a",
+    "basic exemption",
+    "87a",
+    "pis",
+    "nre",
+    "nro",
+    "form 26as"
+   ],
+   "example": {
+    "regime": "new",
+    "st": "200000",
+    "lt": "600000",
+    "oth": "300000",
+    "tds": "196950"
+   },
+   "empty": "Enter your gains to see the tax and the refund."
   },
   {
    "slug": "dtaa-benefit-checker",

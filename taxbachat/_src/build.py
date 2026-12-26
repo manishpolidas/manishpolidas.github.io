@@ -1526,6 +1526,11 @@ GUIDE_CALC.update({
     "arrears-and-unrealised-rent": ("rent-arrears-calculator", "tax on rent arrears"),
 })
 # ---- END round-64 rent-arrears-calculator
+# ---- BEGIN round-64 amt-calculator (an LLP claiming section 140 pays alternate minimum tax, section 206(2))
+GUIDE_CALC.update({
+    "startup-tax-holiday": ("amt-calculator", "alternate minimum tax on an LLP's tax holiday"),
+})
+# ---- END round-64 amt-calculator
 
 
 def guide_calc(b):

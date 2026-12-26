@@ -1,0 +1,20 @@
+{
+ "_about": "Input sets for the translated amt-calculator pages (round 64), shared by every language: slug -> query strings. Read by tests/i18n_lib.js cases().",
+ "amt-calculator": [
+  "@example",
+  "",
+  "who=firm&ti=4000000&ded=6100000",
+  "who=ind&age=40&ti=1500000&ded=500000",
+  "who=ind&age=40&ti=1500000&ded=500001",
+  "who=ind&rg=new&ti=1500000&ded=1000000",
+  "who=firm&ti=5000000",
+  "who=firm&ti=5000000&ded=1000000&cr=1000000",
+  "who=firm&ti=5000000&cr=200000",
+  "who=coop&ti=1000000&ded=9000000",
+  "who=coop&ti=3000000&ded=2000000",
+  "who=firm&ifsc=yes&ti=1000000&ded=9000000",
+  "who=firm&ti=2000000&s46=5000000&dep=1000000",
+  "who=ind&age=65&ti=3000000&ded=1000000",
+  "who=huf&ti=400000&ded=1700000&cr=50000"
+ ]
+}

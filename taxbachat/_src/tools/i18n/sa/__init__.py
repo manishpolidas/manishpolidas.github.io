@@ -71,6 +71,10 @@ P_ORDER.insert(0, "rent-arrears-calculator")
 SLUGS.append("business-asset-sale-calculator")
 P_ORDER.insert(0, "business-asset-sale-calculator")
 # ---- END round-64 business-asset-sale-calculator
+# ---- BEGIN round-64 amt-calculator
+SLUGS.append("amt-calculator")
+P_ORDER.insert(0, "amt-calculator")
+# ---- END round-64 amt-calculator
 CALC = {s: load(s) for s in SLUGS}
 
 

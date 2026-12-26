@@ -1950,6 +1950,20 @@ Q("business-asset-sale", "biz", "How is the sale of machinery, a car or a comput
   kw="depreciation block wdv written down value sale machinery car computer short-term capital gain 50 74 41 43(6)",
   s=["itd"], ck="2026-12-25")
 # ---- END round-64 business-asset-sale-calculator
+# ---- BEGIN round-64 amt-calculator (alternate minimum tax, section 206(2) of the 2025 Act; old 115JC to 115JF)
+Q("amt", "biz", "What is alternate minimum tax (AMT), and does it apply to my firm or LLP?",
+  "Alternate minimum tax applies to a person other than a company (a firm, an LLP, a co-operative society, or an individual "
+  "or HUF in the old regime) that claims a profit deduction under sections 138 to 152 other than 149 (old 80-IA to 80RRB, "
+  "not 80P) or the section 46 write-off (old 35AD). Its adjusted total income adds those deductions back; if regular tax is "
+  "less than AMT on it, AMT is paid, and the excess is a credit set off in later years when regular tax is higher "
+  "(section 206(2), old 115JC and 115JD). It doesn't apply in the new regime, or to an individual or HUF with a small "
+  "adjusted total income, and the AMT calculator shows the rates and limits. An accountant's report in Form No. 67 is needed.",
+  br=["startup-tax-holiday", "capital-spending-of-specified-businesses"], tl=["amt-calculator", "business-structure-tax-comparison"],
+  alt=["alternate minimum tax", "amt", "115jc", "amt credit", "amt for llp", "amt for firm", "adjusted total income",
+       "minimum tax on llp", "115jd credit", "section 206(2)", "amt kya hai"],
+  kw="alternate minimum tax amt 115jc 115jd adjusted total income credit llp firm co-operative 206",
+  s=["itd"], ck="2026-12-25")
+# ---- END round-64 amt-calculator
 
 
 def _curly(x):

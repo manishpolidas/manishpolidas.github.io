@@ -2107,6 +2107,20 @@ Q("reit-invit-payout-tax", "invest", "Is the payout from a REIT or InvIT taxable
   s=["itd"], ck="2026-12-26")
 # ---- END round-64 reit-invit-distribution-calculator
 
+# ---- BEGIN round-64 bonus-dividend-stripping-checker (section 175(8) to (10) of the 2025 Act; old 94(7), 94(8))
+Q("bonus-dividend-stripping", "invest", "I bought units just before the bonus record date and sold the old ones at a loss. Can I set off that loss?",
+  "Not if you bought them within three months before the record date and sold within nine months after it while still holding "
+  "some bonus units. Section 175(9) of the Income-tax Act, 2025 (old 94(8)) then ignores the whole loss, and section 175(10) makes "
+  "it the cost of the bonus units you hold, so it comes back when you sell those. Section 175(8) (old 94(7)) does the same for a "
+  "dividend or income, but only if it was exempt in your hands and only up to that amount; the sale window is three months for "
+  "shares and nine for units. Dividends and fund income are usually taxed in your hands, so check whether yours was exempt.",
+  br=["tax-loss-harvesting", "carry-forward-losses"], tl=["bonus-dividend-stripping-checker", "tax-loss-harvesting-calculator"],
+  alt=["bonus stripping", "dividend stripping", "94(7)", "94(8)", "bonus units loss ignored", "bonus shares loss set off",
+       "loss on shares bought before record date", "record date loss disallowed", "buy before record date sell after loss"],
+  kw="bonus dividend stripping record date loss ignored set off 175 94(7) 94(8) units shares harvesting march",
+  s=["itd"], ck="2026-12-26")
+# ---- END round-64 bonus-dividend-stripping-checker
+
 
 def _curly(x):
     if isinstance(x, str):

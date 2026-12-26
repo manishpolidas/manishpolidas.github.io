@@ -111,6 +111,10 @@ P_ORDER.insert(0, "compliance-penalty-finder")
 SLUGS.append("corporate-action-cost-calculator")
 P_ORDER.insert(0, "corporate-action-cost-calculator")
 # ---- END round-64 corporate-action-cost-calculator
+# ---- BEGIN round-64 bonus-dividend-stripping-checker
+SLUGS.append("bonus-dividend-stripping-checker")
+P_ORDER.insert(0, "bonus-dividend-stripping-checker")
+# ---- END round-64 bonus-dividend-stripping-checker
 CALC = {s: load(s) for s in SLUGS}
 
 

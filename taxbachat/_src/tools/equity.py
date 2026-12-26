@@ -485,7 +485,8 @@ def tools(ui):
     )
     out.append(dict(
         slug="tax-loss-harvesting-calculator",
-        next=[("share-capital-gains-calculator", "Tax on the shares you sell"), ("advance-tax-calculator", "Advance tax on what is left")],
+        next=[("share-capital-gains-calculator", "Tax on the shares you sell"), ("advance-tax-calculator", "Advance tax on what is left"),
+              ("bonus-dividend-stripping-checker", "Bonus stripping: is a loss ignored?")],  # round-64 bonus-dividend-stripping-checker
         group="invest",
         also=["tax"],
         order=13,
@@ -586,7 +587,8 @@ def tools(ui):
     out.append(dict(
         slug="dividend-tax-calculator",
         next=[("advance-tax-calculator", "Advance tax on dividends"), ("income-tax-calculator", "Your full income tax"),
-              ("reit-invit-distribution-calculator", "Tax on REIT and InvIT payouts")],  # round-64 reit-invit-distribution-calculator
+              ("reit-invit-distribution-calculator", "Tax on REIT and InvIT payouts"),  # round-64 reit-invit-distribution-calculator
+              ("bonus-dividend-stripping-checker", "Dividend stripping: is your loss ignored?")],  # round-64 bonus-dividend-stripping-checker
         group="invest",
         also=["tax"],
         order=14,

@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 222,
+ "count": 223,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -4101,6 +4101,37 @@
     "regime": "new"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "defective-return-checker",
+   "name": "Defective return checker",
+   "group": "filing",
+   "blurb": "Got a defective return notice? See which of the four conditions applies, how to fix it, and the date to fix it by.",
+   "url": "https://manishpolidas.github.io/taxbachat/defective-return-checker/",
+   "keywords": [
+    "defective return",
+    "defective return notice",
+    "139(9)",
+    "section 263(7)",
+    "rule 166",
+    "invalid return",
+    "defect notice",
+    "itr defective",
+    "audit report before return",
+    "mat credit mismatch",
+    "updated return defective",
+    "15 days defective return"
+   ],
+   "example": {
+    "rt": "orig",
+    "bl": "no",
+    "au": "yes",
+    "ar": "no",
+    "mc": "no",
+    "nd": "2026-12-15",
+    "when": "2026-12-25"
+   },
+   "empty": "Answer the questions to see the result."
   },
   {
    "slug": "education-cost-planner",

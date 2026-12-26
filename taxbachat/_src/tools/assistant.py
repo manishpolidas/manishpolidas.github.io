@@ -1993,10 +1993,9 @@ Q("property-buyer-tax-steps", "invest", "What tax steps do I take when I buy a h
   "the whole gap is your income (section 92(2)(m), old 56(2)(x)). The seller may not take ₹20,000 or more in cash for the "
   "property, the advance included (section 185, old 269SS).",
   tl=["property-buyer-checklist", "property-purchase-tds-calculator", "property-deal-value-gap-checker"],
-  alt=["buying a house tax", "buying flat tax checklist", "tax steps when buying property", "buyer tds property",
-       "form 26qb", "tds on property purchase due date", "stamp duty value more than price buyer", "cash payment for property",
-       "ghar kharidne par tds", "nri se ghar kharidna tds"],
-  kw="buy buyer purchase house flat plot property tds 194ia 393 form 141 132 stamp duty value circle rate gap cash 185 269ss nri seller",
+  alt=["buying a house tax", "buying flat tax checklist", "tax steps when buying property", "home buyer tax checklist",
+       "stamp duty value more than price buyer", "cash payment for property", "ghar kharidne par tax"],  # TDS-only questions go to the tds-payer answer
+  kw="buy buyer purchase house flat plot property checklist steps stamp duty value circle rate gap cash 185 269ss",
   s=["efile"], ck="2026-12-25")
 # ---- END round-64 property-buyer-checklist
 # ---- BEGIN round-64 defective-return-checker (section 263(7) of the 2025 Act, old 139(9); rule 166 of the Income-tax Rules, 2026)

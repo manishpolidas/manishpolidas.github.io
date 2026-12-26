@@ -207,7 +207,8 @@ def tools(ui):
         next=[("business-capex-tax-calculator", "Tax saved on new machinery or capital spending"),
               ("presumptive-tax-calculator", "Compare presumptive tax"),
               ("advance-tax-calculator", "Work out your advance tax"),
-              ("unpaid-dues-deduction-checker", "Unpaid taxes, PF, bonus or bank interest? Which count this year", "en")],  # round-65 unpaid-dues-deduction-checker
+              ("unpaid-dues-deduction-checker", "Unpaid taxes, PF, bonus or bank interest? Which count this year", "en"),  # round-65 unpaid-dues-deduction-checker
+              ("preliminary-expenses-writeoff-calculator", "Preliminary expenses: write off set-up costs over five years", "en")],  # round-65 preliminary-expenses-writeoff-calculator
         sources=[ACT, RULES], verified=VERIFIED,
     )
 

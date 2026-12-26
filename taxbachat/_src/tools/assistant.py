@@ -2443,6 +2443,20 @@ Q("unsold-flats-notional-rent", "biz", "Is a builder taxed on notional rent for 
   kw="unsold flats builder developer stock-in-trade inventory notional rent annual value nil two years completion certificate 23(5) 21(5)",
   s=["itd"], ck="2026-12-26")
 # ---- END round-65 unsold-property-rent-value-calculator
+# ---- BEGIN round-65 preliminary-expenses-writeoff-calculator (section 44, old 35D; section 52(1) Table Sl. Nos. 1 and 2, old 35DD and 35DDA)
+Q("preliminary-expenses-writeoff", "biz", "How are preliminary expenses, VRS payments and merger costs written off?",
+  "The costs of setting up or extending a business (feasibility and project reports, surveys, engineering services, "
+  "legal drafting and, for a company, its formation and public issue costs) are deducted a fifth a year for five tax "
+  "years, within 5% of the project cost or, for an Indian company, of its capital employed (section 44, old 35D). "
+  "Voluntary retirement payments and an Indian company's amalgamation or demerger costs are deducted in five equal "
+  "instalments, with no cap (section 52, old 35DDA and 35DD). Both regimes. The calculator shows the yearly table.",
+  br=["preliminary-expenses-over-five-years"], tl=["preliminary-expenses-writeoff-calculator", "business-expense-calculator"],
+  alt=["preliminary expenses", "35d", "35dd", "35dda", "pre-operative expenses", "vrs expenses deduction employer",
+       "amalgamation expenses", "demerger expenses", "project report expenses deduction", "one fifth five years",
+       "preliminary expenses kaise claim kare"],
+  kw="preliminary expenses 35d 35dd 35dda section 44 52 amortisation one fifth five years vrs amalgamation demerger project cost capital employed",
+  s=["itd"], ck="2026-12-26")
+# ---- END round-65 preliminary-expenses-writeoff-calculator
 
 
 def _curly(x):

@@ -1590,6 +1590,13 @@ GUIDE_CALC.update({
     "new-employee-deduction": ("new-employee-deduction-calculator", "the extra 30% for your new hires"),
 })
 # ---- END round-65 new-employee-deduction-calculator
+# ---- BEGIN round-65 preliminary-expenses-writeoff-calculator (section 44, old 35D: the calculator works out the break's five-year write-off)
+GUIDE_CALC_SKIP.pop("preliminary-expenses-over-five-years", None)
+GUIDE_RELATED.pop("preliminary-expenses-over-five-years", None)
+GUIDE_CALC.update({
+    "preliminary-expenses-over-five-years": ("preliminary-expenses-writeoff-calculator", "five-year write-off of set-up costs"),
+})
+# ---- END round-65 preliminary-expenses-writeoff-calculator
 
 
 def guide_calc(b):

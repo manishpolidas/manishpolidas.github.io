@@ -1999,6 +1999,23 @@ Q("property-buyer-tax-steps", "invest", "What tax steps do I take when I buy a h
   kw="buy buyer purchase house flat plot property tds 194ia 393 form 141 132 stamp duty value circle rate gap cash 185 269ss nri seller",
   s=["efile"], ck="2026-12-25")
 # ---- END round-64 property-buyer-checklist
+# ---- BEGIN round-64 defective-return-checker (section 263(7) of the 2025 Act, old 139(9); rule 166 of the Income-tax Rules, 2026)
+Q("defective-return-notice", "filing", "I got a notice that my income tax return is defective. What does it mean and what do I do?",
+  "Rule 166(1) of the Income-tax Rules, 2026 lists four defects: (a) a part, schedule or column that applies to you left "
+  "blank, including income under each head, gross total income and total income; (b) a tax audit report (section 63) not "
+  "filed before the return; (c) an updated return without the details of the tax paid under section 267; (d) MAT or AMT "
+  "credit brought forward that does not match the credit carried forward in your latest return, as allowed. Section "
+  "263(7) of the 2025 Act (old 139(9)) gives fifteen days from the date of the notice to fix it, or more time if you ask. "
+  "Answer on the e-filing portal under e-Proceedings: Agree and upload the corrected return, or Disagree and say why. If "
+  "it is not fixed in time the return is treated as invalid, as if you had not filed it; fixed late but before the "
+  "assessment, the officer may still accept it (section 263(7)(c)). Go by the date in your notice.",
+  tl=["defective-return-checker", "notice-explainer", "revised-return-checker"],
+  alt=["defective return notice", "139(9) notice", "section 263(7)", "defective return 15 days", "invalid return",
+       "itr defective what to do", "rule 166 defective return", "audit report filed after return defective",
+       "mat credit mismatch defective return", "defective return notice kya hai"],
+  kw="defective return notice 139(9) 263(7) rule 166 invalid 15 days schedule blank audit report mat amt updated return",
+  s=["itd"], ck="2026-12-25")
+# ---- END round-64 defective-return-checker
 
 
 def _curly(x):

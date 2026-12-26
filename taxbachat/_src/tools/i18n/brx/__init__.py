@@ -81,6 +81,10 @@ P_ORDER.insert(0, "business-asset-sale-calculator")
 SLUGS.append("property-buyer-checklist")
 P_ORDER.insert(0, "property-buyer-checklist")
 # ---- END round-64 property-buyer-checklist
+# ---- BEGIN round-64 defective-return-checker
+SLUGS.append("defective-return-checker")
+P_ORDER.insert(0, "defective-return-checker")
+# ---- END round-64 defective-return-checker
 CALC = {s: load(s) for s in SLUGS}
 
 

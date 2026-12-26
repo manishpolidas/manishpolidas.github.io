@@ -1,0 +1,18 @@
+{
+ "_about": "Input sets for the translated defective-return-checker pages (round 64), shared by every language: slug -> query strings. Read by tests/i18n_lib.js cases().",
+ "defective-return-checker": [
+  "@example",
+  "when=2026-12-25",
+  "nd=2026-02-30&when=2026-12-25",
+  "au=yes&ar=yes&when=2026-12-25",
+  "bl=yes&when=2026-12-25",
+  "bl=ns&when=2026-12-25",
+  "rt=upd&tp=no&when=2026-12-25",
+  "mc=yes&mm=no&when=2026-12-25",
+  "mc=yes&mm=ns&bl=ns&when=2026-12-25",
+  "rt=upd&bl=yes&au=yes&ar=no&tp=no&mc=yes&mm=no&nd=2026-11-01&when=2026-12-25",
+  "bl=yes&nd=2026-12-20&when=2027-01-04",
+  "bl=yes&nd=2026-12-20&when=2026-12-21",
+  "nd=2027-02-20&when=2027-02-21"
+ ]
+}

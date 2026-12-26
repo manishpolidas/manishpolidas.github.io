@@ -483,13 +483,15 @@ B = [
         ],
         need=["Challans and bank statements showing the dates you paid"],
         watch=[
-            "Your employees' own PF and ESI share, deducted from their pay, has to reach the fund by that fund's due date; the return due date doesn't save it.",
+            # round-65 unpaid-dues-deduction-checker: section 29(1)(e) as substituted by the Finance Act, 2026, section 39
+            "Your employees' own PF and ESI share, deducted from their pay, counts only if it is credited to their fund accounts by your return's due date (section 29(1)(e), as changed by the Finance Act, 2026); credited later, it is lost for good. The PF and ESI laws keep their own monthly due dates and charges for delay.",
             "Bills of micro and small suppliers don't get this grace: they have to be paid by 31 March (see paying small suppliers within 45 days).",
         ],
         refs=[
             ("Income-tax Act, 2025: section 37, deductions on actual payment, and section 29(1)(e), employees' contributions", "https://egazette.gov.in/WriteReadData/2025/265620.pdf"),
+            ("Finance Act, 2026: section 39, section 29(1)(e) substituted (credit by the return's due date)", "https://egazette.gov.in/WriteReadData/2026/271439.pdf"),
         ],
-        checked="2026-12-22",
+        checked="2026-12-26",
     ),
     dict(
         slug="in-house-scientific-research",

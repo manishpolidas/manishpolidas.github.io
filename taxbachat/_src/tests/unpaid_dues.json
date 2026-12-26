@@ -1,0 +1,93 @@
+{
+ "page": "unpaid-dues-deduction-checker/",
+ "fn": "unpaid-dues-deduction-checker",
+ "today": "2026-12-26",
+ "tol": 1,
+ "cases": [
+  {
+   "name": "Page example, return due 31 August 2027. Bonus 3,00,000 paid 15 June 2027: by the due date, counts (37(3)). Employees' PF 40,000 unpaid, date ahead: waiting. Bank interest 1,20,000 paid 20 September 2027: after the due date, moves to 2027-28. New regime, 15,00,000: tax 1,05,000 + 4% cess = 1,09,200; on 16,20,000: 1,24,000 + cess = 1,28,960; effect 19,760. If the PF share is lost too, 16,60,000: 1,32,000 + cess = 1,37,280, effect 28,080",
+   "in": {"typ_1": "bonus", "amt_1": 300000, "inc_1": "2027-03-31", "paid_1": "2027-06-15",
+          "typ_2": "eshare", "amt_2": 40000, "inc_2": "2027-03-31", "paid_2": "",
+          "typ_3": "int", "amt_3": 120000, "inc_3": "2027-03-31", "paid_3": "2027-09-20",
+          "due": "aug", "ent": "ind", "inc": 1500000, "regime": "new"},
+   "expect": {"n.ok": 300000, "n.grace": 300000, "n.wait": 40000, "n.moved": 120000, "n.lost": 0, "n.tax": 19760, "n.taxAll": 28080,
+              "table.rows.2.cells.3": "Moves to 2027-28"}
+  },
+  {
+   "name": "Employees' ESI share credited 31 August 2027, the due date itself: deductible (29(1)(e) as substituted, 'on or before')",
+   "in": {"typ_1": "eshare", "amt_1": 40000, "inc_1": "2027-01-31", "paid_1": "2027-08-31", "due": "aug", "ent": "rate", "rate": 30},
+   "expect": {"n.ok": 40000, "n.lost": 0, "n.grace": 40000, "n.tax": 0}
+  },
+  {
+   "name": "Same share credited 1 September 2027, a day after the due date: lost in every year; at 30% the effect is 12,000",
+   "in": {"typ_1": "eshare", "amt_1": 40000, "inc_1": "2027-01-31", "paid_1": "2027-09-01", "due": "aug", "ent": "rate", "rate": 30},
+   "expect": {"n.ok": 0, "n.lost": 40000, "n.tax": 12000}
+  },
+  {
+   "name": "Same date with an audit, return due 31 October 2027: deductible",
+   "in": {"typ_1": "eshare", "amt_1": 40000, "inc_1": "2027-01-31", "paid_1": "2027-09-01", "due": "oct", "ent": "rate", "rate": 30},
+   "expect": {"n.ok": 40000, "n.lost": 0}
+  },
+  {
+   "name": "Unpaid employees' share and unpaid GST seen on 5 September 2027, after the 31 August due date: the share is lost, the GST moves to the year paid",
+   "today": "2027-09-05",
+   "in": {"typ_1": "eshare", "amt_1": 40000, "inc_1": "2027-02-28", "typ_2": "tax", "amt_2": 60000, "inc_2": "2027-03-31", "due": "aug", "ent": "rate", "rate": 30},
+   "expect": {"n.lost": 40000, "n.moved": 60000, "n.wait": 0, "n.tax": 30000}
+  },
+  {
+   "name": "Interest turned into a loan, unpaid, seen in December 2026: waiting, pay by 31 August 2027",
+   "in": {"typ_1": "intconv", "amt_1": 80000, "inc_1": "2027-03-31", "due": "aug", "ent": "rate", "rate": 30},
+   "expect": {"n.wait": 80000, "n.ok": 0, "n.tax": 0, "n.taxAll": 24000, "html": "~₹80,000 by 31 August 2027"}
+  },
+  {
+   "name": "Interest actually paid on 10 July 2027, by the due date: counts for 2026-27",
+   "in": {"typ_1": "intconv", "amt_1": 80000, "inc_1": "2027-03-31", "paid_1": "2027-07-10", "due": "aug", "ent": "rate", "rate": 30},
+   "expect": {"n.ok": 80000, "n.grace": 80000}
+  },
+  {
+   "name": "Leave encashment paid 31 October 2027: counts with the 31 October due date, moves to 2027-28 with 31 August",
+   "in": {"typ_1": "leave", "amt_1": 50000, "inc_1": "2027-03-31", "paid_1": "2027-10-31", "due": "oct", "ent": "rate", "rate": 30},
+   "expect": {"n.ok": 50000, "n.moved": 0}
+  },
+  {
+   "name": "Leave encashment paid 31 October 2027 with the 31 August due date: moves to 2027-28",
+   "in": {"typ_1": "leave", "amt_1": 50000, "inc_1": "2027-03-31", "paid_1": "2027-10-31", "due": "aug", "ent": "rate", "rate": 30},
+   "expect": {"n.ok": 0, "n.moved": 50000, "n.tax": 15000}
+  },
+  {
+   "name": "Micro supplier, last MSMED day 5 March 2027, paid 10 April 2027: no grace to the return's due date (37(3) leaves out 37(2)(g)), moves to 2027-28",
+   "in": {"typ_1": "msme", "amt_1": 250000, "inc_1": "2027-02-03", "paid_1": "2027-04-10", "msd_1": "2027-03-05", "due": "aug", "ent": "rate", "rate": 30},
+   "expect": {"n.moved": 250000, "n.ok": 0, "n.tax": 75000}
+  },
+  {
+   "name": "Micro supplier, last day 24 April 2027, unpaid on 31 March: not yet overdue, counts this year (as the MSME tracker reads it)",
+   "in": {"typ_1": "msme", "amt_1": 100000, "inc_1": "2027-03-10", "msd_1": "2027-04-24", "due": "aug", "ent": "rate", "rate": 30},
+   "expect": {"n.ok": 100000, "n.moved": 0, "n.wait": 0}
+  },
+  {
+   "name": "Micro supplier with no MSMED date and unpaid: asks for the date",
+   "in": {"typ_1": "msme", "amt_1": 100000, "inc_1": "2027-03-10", "due": "aug"},
+   "expect": {"empty": true}
+  },
+  {
+   "name": "Professional tax of 2025-26, paid 10 May 2026: counts in 2026-27 unless already deducted (37(5)); at 25% tax falls by 12,500",
+   "in": {"typ_1": "tax", "amt_1": 50000, "inc_1": "2026-02-15", "paid_1": "2026-05-10", "due": "aug", "ent": "rate", "rate": 25},
+   "expect": {"n.prior": 50000, "n.net": -50000, "n.tax": -12500}
+  },
+  {
+   "name": "A cost incurred on 5 April 2027 is 2027-28's",
+   "in": {"typ_1": "bonus", "amt_1": 20000, "inc_1": "2027-04-05", "due": "aug"},
+   "expect": {"n.later": 20000, "n.ok": 0}
+  },
+  {
+   "name": "Paid on 20 March 2027, in the year: counts, no grace needed; blank income gives no tax figure",
+   "in": {"typ_1": "rail", "amt_1": 70000, "inc_1": "2027-01-10", "paid_1": "2027-03-20", "due": "nov", "ent": "ind"},
+   "expect": {"n.ok": 70000, "n.grace": 0, "n.tax": -1, "verdict": "~counts for 2026-27"}
+  },
+  {
+   "name": "Return due date for a transfer pricing case is 30 November 2027",
+   "in": {"typ_1": "bonus", "amt_1": 10000, "paid_1": "2027-11-30", "due": "nov", "ent": "rate", "rate": 30},
+   "expect": {"n.ok": 10000, "n.grace": 10000}
+  }
+ ]
+}

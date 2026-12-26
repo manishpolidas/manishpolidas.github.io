@@ -2213,6 +2213,20 @@ Q("nri-share-gain-foreign-currency", "nri", "I am an NRI and bought Indian share
   kw="nri non-resident shares debentures indian company foreign currency dollars capital gain conversion tt buying selling rate rule 52 115a 72(6) 48 first proviso rupee",
   s=["itd"], ck="2026-12-26")
 # ---- END round-64 nri-share-gain-currency-calculator
+# ---- BEGIN round-65 unpaid-dues-deduction-checker (section 37, old 43B; section 29(1)(e), old 36(1)(va), as substituted by the Finance Act, 2026 section 39)
+Q("unpaid-dues-pf-esi", "biz", "Is the employees' PF or ESI paid late still deductible?",
+  "From tax year 2026-27, the PF and ESI share cut from employees' pay is deductible if it is credited to their fund accounts by "
+  "the due date of your return (section 29(1)(e), old 36(1)(va), as substituted by the Finance Act, 2026). Credited later, it "
+  "counts in no year. Taxes, your own PF contribution as employer, bonus, leave encashment and bank interest count for the year "
+  "if paid by the return's due date, or else in the year paid (section 37, old 43B). Bills of micro and small suppliers get no "
+  "grace past 31 March.",
+  br=["pay-taxes-bonus-and-loan-interest-before-filing"], tl=["unpaid-dues-deduction-checker", "msme-payment-tracker"],
+  alt=["employee pf late deposit deduction", "esi late payment disallowance", "36(1)(va)", "pf paid after due date deduction",
+       "43b unpaid bonus", "unpaid expenses at year end", "bonus paid after 31 march", "interest converted into loan 43b",
+       "employee contribution pf return due date", "pf late jama kiya to deduction milega"],
+  kw="43b 37 29(1)(e) 36(1)(va) pf esi employee contribution late unpaid bonus leave encashment interest return due date",
+  s=["itd"], ck="2026-12-26")
+# ---- END round-65 unpaid-dues-deduction-checker
 
 
 def _curly(x):

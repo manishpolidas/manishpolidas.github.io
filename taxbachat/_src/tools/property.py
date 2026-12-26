@@ -75,7 +75,8 @@ def tools(ui):
     sale = dict(
         slug="property-capital-gains-calculator",
         next=[("capital-gains-exemption-calculator", "Save the tax under 54 or 54EC"), ("advance-tax-calculator", "Advance tax on the gain"), ("which-itr-form", "Which ITR form to file"),
-               ("farmland-sale-checker", "Sold farmland? Check whether it is taxed at all", "en")],
+               ("farmland-sale-checker", "Sold farmland? Check whether it is taxed at all", "en"),
+               ("co-owned-property-sale-splitter", "Owned with someone? Split the gain and TDS by owner", "en")],  # round-65 co-owned-property-sale-splitter
         group="invest", also=["money", "nri"], order=30,
         who=["home", "landlord", "inv", "nri"],
         name="Property capital gains calculator",
@@ -197,7 +198,8 @@ def tools(ui):
         + _person(ui))
     ex = dict(
         slug="capital-gains-exemption-calculator",
-        next=[("property-capital-gains-calculator", "Work out the gain on a property"), ("gold-tax-calculator", "Work out the gain on gold"), ("advance-tax-calculator", "Advance tax on what stays taxable")],
+        next=[("property-capital-gains-calculator", "Work out the gain on a property"), ("gold-tax-calculator", "Work out the gain on gold"), ("advance-tax-calculator", "Advance tax on what stays taxable"),
+              ("co-owned-property-sale-splitter", "Sold with co-owners? Each owner’s own exemption", "en")],  # round-65 co-owned-property-sale-splitter
         group="invest", also=["money", "family"], order=32,
         who=["home", "landlord", "inv", "farmer", "nri"],
         name="Capital gains exemption calculator",

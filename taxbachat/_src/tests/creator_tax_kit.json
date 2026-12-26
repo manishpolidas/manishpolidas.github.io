@@ -1,0 +1,15 @@
+{
+ "page": "creator-tax-kit/",
+ "fn": "creator-tax-kit",
+ "today": "2026-12-26",
+ "cases": [
+  {"name": "Nothing typed: no result", "in": {}, "expect": {"empty": true}},
+  {"name": "Example: receipts 6L + 4L + 60,000 + 50,000 = 11.1L; laptop 1.5L at 40% = 60,000; actual 11.1L - 60,000 - 1.2L = 9.3L; new regime 20,000 + 13,000 = 33,000, rebate: nil; TDS 40,000 refunded. Affiliate income: the 6% scheme is flagged, not used. Presumptive profit 6% of 10.5L + 8% of 60,000 = 67,800", "in": {"ads": 600000, "brand": 400000, "tds": 40000, "barter": 60000, "aff": 50000, "eq": 150000, "eqk": "comp40", "run": 120000}, "expect": {"n.gross": 1110000, "n.dep": 60000, "n.actual": 930000, "n.deemed": 67800, "n.open": 1, "n.pres": 0, "n.tax": 0, "n.refund": 40000, "html": "~Affiliate income and the 6% scheme"}},
+  {"name": "No affiliate income: ads 20L, brands 10L, costs 2L: presumptive 1.8L is below actual 28L, so 28L is taxed; new regime 20,000 + 40,000 + 60,000 + 80,000 + 1,00,000 + 1,20,000 = 4,20,000 + cess 16,800 = 4,36,800; one payment by 15 March; over the 20L GST limit", "in": {"ads": 2000000, "brand": 1000000, "run": 200000}, "expect": {"n.pres": 1, "n.deemed": 180000, "n.profit": 2800000, "n.tax": 436800, "n.due": 436800, "n.inst": 1, "n.gstOver": 1, "html": "~ITR-4"}},
+  {"name": "Same with 50,000 of US tax withheld: Indian tax on the ad share 4,36,800 x 20/30 = 2,91,200, so the credit is 50,000; 3,86,800 to pay; Form No. 44", "in": {"ads": 2000000, "brand": 1000000, "run": 200000, "fwt": 50000}, "expect": {"n.ftc": 50000, "n.due": 386800, "html": "~Form No. 44"}},
+  {"name": "Non-resident: ad revenue from abroad left out; only 2L of Indian brand fees taxed; no presumptive scheme", "in": {"res": "nr", "ads": 1000000, "brand": 200000}, "expect": {"n.taxed": 200000, "n.open": 0, "n.pres": 0, "notes": "~Non-resident"}},
+  {"name": "Camera 1L bought late (under 180 days): 15% x half = 7,500", "in": {"ads": 500000, "eq": 100000, "eqk": "pm15", "eqh": "half"}, "expect": {"n.dep": 7500}},
+  {"name": "Free products: the TDS warning names section 393(1) item 8(iv), old 194R", "in": {"barter": 30000}, "expect": {"html": "~old 194R"}},
+  {"name": "Costs more than income: loss note", "in": {"ads": 100000, "run": 200000}, "expect": {"n.actual": -100000, "notes": "~business loss"}}
+ ]
+}

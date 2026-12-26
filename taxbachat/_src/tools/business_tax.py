@@ -375,7 +375,8 @@ def tools(ui):
         scripts=("t/biz-common.js", "t/audit-rule.js"),
         example={"ind": "1200000", "abr": "1500000", "rent": "360000", "share": "20", "net": "24000", "lap": "120000",
                  "soft": "30000", "trav": "30000"},
-        next=[("presumptive-tax-calculator", "Compare presumptive tax"), ("advance-tax-calculator", "Work out your advance tax"), ("gst-registration-checker", "Do you need GST registration?"), ("freelancer-rate-calculator", "Work out the fee to charge")],
+        next=[("presumptive-tax-calculator", "Compare presumptive tax"), ("advance-tax-calculator", "Work out your advance tax"), ("gst-registration-checker", "Do you need GST registration?"), ("freelancer-rate-calculator", "Work out the fee to charge"),
+              ("freelancer-tax-set-aside", "Tax set-aside ledger: what to keep aside from each fee", "en"), ("creator-tax-kit", "YouTuber or influencer? Creator tax kit", "en")],  # round-66 freelancer-tax-set-aside, creator-tax-kit
         related=["presumptive-tax-for-professionals", "home-office-costs-for-freelancers",
                  "depreciation-and-the-180-day-rule", "one-advance-tax-payment-for-presumptive-tax",
                  "gst-registration-threshold", "export-services-under-lut", "check-ais-and-form-26as",

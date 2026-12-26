@@ -1,0 +1,19 @@
+{
+ "page": "freelancer-tax-set-aside/",
+ "fn": "freelancer-tax-set-aside",
+ "today": "2026-12-26",
+ "cases": [
+  {"name": "Nothing typed: no result", "in": {}, "expect": {"empty": true}},
+  {"name": "Listed profession, 50% scheme, year 40L: profit 20L; new regime 20,000 + 40,000 + 60,000 + 80,000 = 2,00,000 + 4% cess = 2,08,000 (old regime 4,12,500 + cess is more); share 5.2%. Fees 10L (TDS 1L) and 5L abroad: 52,000 - 1,00,000 = nil, and 26,000. TDS for the year 1L x 40/15 = 2,66,667 is more than the tax: no advance tax", "in": {"prof": "yes", "route": "pres", "year": 4000000, "dt_1": "2026-04-15", "amt_1": 1000000, "cl_1": "in", "tds_1": 100000, "dt_2": "2026-06-10", "amt_2": 500000, "cl_2": "ab"}, "expect": {"n.extra": 208000, "n.rate": 0.052, "n.it": 26000, "n.set": 26000, "n.due": 0, "n.inst": 0, "n.pres": 1}},
+  {"name": "Same with no TDS: 52,000 + 26,000 = 78,000; advance tax 2,08,000, one payment by 15 March under the scheme", "in": {"prof": "yes", "route": "pres", "year": 4000000, "dt_1": "2026-04-15", "amt_1": 1000000, "dt_2": "2026-06-10", "amt_2": 500000, "cl_2": "ab"}, "expect": {"n.it": 78000, "n.due": 208000, "n.inst": 1, "html": "~section 408(2)"}},
+  {"name": "Other freelance work, actual profit, costs 30% of 20L: profit 14L; new regime 20,000 + 40,000 + 30,000 = 90,000 + cess 3,600 = 93,600; four instalments", "in": {"prof": "no", "route": "act", "costs": 30, "dt_1": "2026-07-01", "amt_1": 2000000}, "expect": {"n.extra": 93600, "n.it": 93600, "n.rate": 0.0468, "n.pres": 0, "n.inst": 4}},
+  {"name": "Registered for GST: 18,000 charged on a 1L fee is set aside in full; no income tax on 1L for the year", "in": {"gstreg": true, "dt_1": "2026-08-01", "amt_1": 100000, "gst_1": 18000}, "expect": {"n.gst": 18000, "n.it": 0, "n.set": 18000}},
+  {"name": "Not registered, year 19L: close to the 20L GST limit for services", "in": {"year": 1900000, "dt_1": "2026-08-01", "amt_1": 100000}, "expect": {"n.glim": 2000000, "html": "~Close to the GST registration limit"}},
+  {"name": "Not registered, year 21L: over the GST limit", "in": {"year": 2100000, "dt_1": "2026-08-01", "amt_1": 100000}, "expect": {"html": "~Over the GST registration limit"}},
+  {"name": "Year 70L, no cash: close to the 75L limit of the 50% scheme", "in": {"year": 7000000, "dt_1": "2026-08-01", "amt_1": 100000}, "expect": {"n.plim": 7500000, "n.pres": 1, "html": "~Close to the 50% scheme"}},
+  {"name": "Year 80L: over the 50% scheme's limit, actual profit taxed", "in": {"year": 8000000, "dt_1": "2026-08-01", "amt_1": 100000}, "expect": {"n.pres": 0, "html": "~Over the 50% scheme"}},
+  {"name": "Not on the list but 50% picked: note, actual profit", "in": {"prof": "no", "route": "pres", "dt_1": "2026-08-01", "amt_1": 100000}, "expect": {"n.pres": 0, "notes": "~section 62(4) list"}},
+  {"name": "Date before the tax year: asks for a date in the year", "in": {"dt_1": "2025-12-01", "amt_1": 100000}, "expect": {"empty": true, "emptySub": "~outside the tax year"}},
+  {"name": "GST on a fee from abroad: LUT note", "in": {"gstreg": true, "dt_1": "2026-08-01", "amt_1": 100000, "cl_1": "ab", "gst_1": 18000}, "expect": {"notes": "~letter of undertaking"}}
+ ]
+}

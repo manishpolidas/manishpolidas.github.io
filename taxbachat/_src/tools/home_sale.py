@@ -131,7 +131,8 @@ def tools(ui):
               ("capital-gains-exemption-calculator", "Plan a house or bonds to cut the tax"),
               ("property-deal-value-gap-checker", "Price below the circle rate? Check both sides"),
               ("advance-tax-calculator", "Advance tax on the gain"),
-              ("co-owned-property-sale-splitter", "Selling with a co-owner? Split it by owner", "en")],  # round-65 co-owned-property-sale-splitter
+              ("co-owned-property-sale-splitter", "Selling with a co-owner? Split it by owner", "en"),  # round-65 co-owned-property-sale-splitter
+              ("reverse-mortgage-calculator", "Income from the house without selling it: reverse mortgage", "en")],  # round-65 reverse-mortgage-calculator
         sections=[
             ("How the cash is worked out", steps([
                 ("Cash in hand on the sale day", "The sale price, less the home loan the bank closes, less brokerage and other "

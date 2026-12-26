@@ -2579,6 +2579,21 @@ Q("company-liquidation-shareholder", "invest", "A company I hold shares in is be
   kw="liquidation liquidator winding up wound up company closure shareholder distribution accumulated profits dividend 46(2) 2(22)(c) 2(40)(c) section 68 capital gain",
   s=["itd"], ck="2026-12-26")
 # ---- END round-65 company-liquidation-shareholder-calculator
+# ---- BEGIN round-65 reverse-mortgage-calculator (section 70(1)(zh) and section 11, Schedule III Sl. No. 35 of the 2025 Act, old 47(xvi) and 10(43))
+Q("reverse-mortgage-payout", "invest", "How much monthly income can I get from a reverse mortgage on my house?",
+  "It depends on your lender’s terms: the share of the home’s value it lends, the interest rate and the years the payments run. "
+  "Those are not in the Income-tax Act or Rules, so take them from the lender’s offer. With them, the reverse mortgage calculator "
+  "works out the payment each month, quarter or year, how the loan grows with interest, and the equity left in the house. The "
+  "payouts are a loan, not income: Schedule III, Table Sl. No. 35 of the Income-tax Act, 2025 (old 10(43)) keeps them out of "
+  "total income, and mortgaging the house is not a transfer (section 70(1)(zh), old 47(xvi)), both for a reverse mortgage under "
+  "the scheme notified by the Central Government.",
+  br=["reverse-mortgage"], tl=["reverse-mortgage-calculator", "senior-citizen-tax-calculator"],
+  alt=["reverse mortgage calculator", "reverse mortgage monthly payment", "how much reverse mortgage will i get",
+       "reverse mortgage loan amount", "income from house without selling", "reverse mortgage emi",
+       "reverse mortgage equity left", "monthly income from my home"],
+  kw="reverse mortgage payout monthly quarterly lump sum loan balance equity house home senior lender interest tenure 70(1)(zh) 47(xvi) 10(43)",
+  s=["itd"], ck="2026-12-26")
+# ---- END round-65 reverse-mortgage-calculator
 
 
 def _curly(x):

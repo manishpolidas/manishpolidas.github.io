@@ -2150,6 +2150,21 @@ Q("bond-debenture-tax", "invest", "How is the gain on selling a bond, debenture 
   kw="bond debenture ncd listed unlisted market linked mld zero coupon 50aa 76 2(42a) 2(101) 112 197 indexation redemption maturity interest tds",
   s=["itd"], ck="2026-12-26")
 # ---- END round-64 bond-debenture-tax-calculator
+# ---- BEGIN round-64 nri-special-regime-compare (sections 212 to 216 and 217(2) of the 2025 Act; Finance Act, 2026 section 60)
+Q("nri-special-vs-normal", "nri", "Should an NRI opt out of the 20% special regime for foreign-exchange assets?",
+  "Compare both each year. Under sections 212 to 216 (old 115C to 115H), interest and dividends on Indian shares, public-company "
+  "debentures or deposits and central government securities bought with foreign exchange are taxed at 20% from the first rupee, "
+  "and long-term gains on them at 12.5%, with the gain spared if the net sale price is reinvested in such assets within six "
+  "months (section 215). Under the normal rules interest goes in your slabs and listed-share gains get the yearly exemption, "
+  "which often wins on a small income. You opt out for a year by declaring it in that year's return (section 217(2), put in by "
+  "the Finance Act, 2026), so opting out always means filing.",
+  br=["nri-special-20-percent-regime", "nri-no-return-if-only-investment-income"],
+  tl=["nri-special-regime-compare", "nri-share-fund-tax-calculator"],
+  alt=["115i", "nri opt out 115e", "nri special regime or normal", "chapter xii-a opt out", "section 217 nri",
+       "nri 20 percent or slab rates", "nri foreign exchange asset compare"],
+  kw="nri opt out special regime 20 percent foreign exchange asset 212 214 215 216 217 115e 115i slab compare",
+  s=["itd"], ck="2026-12-26")
+# ---- END round-64 nri-special-regime-compare
 
 
 def _curly(x):

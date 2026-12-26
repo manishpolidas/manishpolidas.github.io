@@ -150,7 +150,8 @@ def tools(ui):
         related=["ltcg-exemption-on-shares", "nri-no-return-if-only-investment-income", "nri-special-20-percent-regime",
                  "dtaa-relief-and-foreign-tax-credit", "carry-forward-losses"],
         next=[("share-capital-gains-calculator", "Work out the gain on each share sale"),
-              ("mutual-fund-tax-calculator", "Work out the gain on each fund redemption")],
+              ("mutual-fund-tax-calculator", "Work out the gain on each fund redemption"),
+              ("nri-special-regime-compare", "Bought in foreign currency? Compare the NRI special regime", "en")],
         sections=[
             ("How the tax works for a non-resident", ui.steps([
                 ("The same rates as a resident", f"Short-term gains on listed shares and equity funds: {st} "

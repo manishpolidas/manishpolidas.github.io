@@ -73,5 +73,10 @@
   };
   var calc0 = cfg.calc;
   cfg.calc = function (v) { return addCsv(calc0(v)); };
+  // ---- BEGIN round-66 before-you-pay-checker: share the rates; run the form only on the TCS page
+  TB.TCS = { KINDS: KINDS, LRS_LIMIT: LRS_LIMIT, calc: cfg.calc };
+  var f66 = document.getElementById("tf");
+  if (f66 && f66.getAttribute("data-tool") && f66.getAttribute("data-tool") !== "tcs-calculator") return;
+  // ---- END round-66 before-you-pay-checker
   TB.tool(cfg);
 })();

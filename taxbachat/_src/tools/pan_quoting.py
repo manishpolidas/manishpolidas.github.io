@@ -239,7 +239,8 @@ def tools(ui):
               ("property-buyer-checklist", "Buying a home? The buyer’s tax checklist"),
               ("pan-aadhaar-link-guide", "Is your PAN linked to Aadhaar?"),
               ("must-i-file-itr-checker", "Do these transactions mean you must file a return?"),
-              ("deposit-interest-tax-calculator", "Tax and TDS on the interest from your deposits")],
+              ("deposit-interest-tax-calculator", "Tax and TDS on the interest from your deposits"),
+              ("before-you-pay-checker", "Before a big purchase: TCS, PAN, cash and reporting", "en")],  # round-66 before-you-pay-checker
         sources=[RULES, ACT, FA26], verified=VERIFIED,
     )
     return [t]

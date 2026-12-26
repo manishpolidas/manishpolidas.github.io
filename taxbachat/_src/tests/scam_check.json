@@ -1,0 +1,115 @@
+{
+ "page": "tax-message-scam-checker/",
+ "fn": "tax-message-scam-checker",
+ "tol": 0,
+ "cases": [
+  {
+   "name": "Refund SMS: fake tax-looking host, bank update, urgency, mobile sender -> scam",
+   "in": {
+    "msg": "Dear customer, your income tax refund of Rs 15490 has been approved. Update your bank account within 24 hours at http://incometax-refund.in/verify or it will be cancelled.",
+    "from": "+91 9876543210",
+    "chan": "sms"
+   },
+   "expect": {
+    "n.level": 2,
+    "n.fakehost": 1,
+    "n.bank": 1,
+    "n.urgent": 1,
+    "n.mobile": 1,
+    "n.official": 0,
+    "verdict": "~scam"
+   }
+  },
+  {
+   "name": "Plain portal message with official link and an email address only -> no signs (never 'genuine')",
+   "in": {
+    "msg": "Your return has been processed. Log in at https://eportal.incometax.gov.in to view it. Questions: write to help@incometax.gov.in",
+    "from": "",
+    "chan": "email"
+   },
+   "expect": {
+    "n.level": 0,
+    "n.links": 1,
+    "n.official": 1,
+    "n.signs": 0,
+    "verdict": "~No common scam signs"
+   }
+  },
+  {
+   "name": "@ trick: http://incometax.gov.in@evil.ru goes to evil.ru -> disguised link, scam",
+   "in": {
+    "msg": "Check notice http://incometax.gov.in@evil.ru/n",
+    "from": "",
+    "chan": "sms"
+   },
+   "expect": {
+    "n.trick": 1,
+    "n.official": 0,
+    "n.level": 2
+   }
+  },
+  {
+   "name": "Look-alike subdomain incometax.gov.in.refund-check.com is not official",
+   "in": {
+    "msg": "See www.incometax.gov.in.refund-check.com now",
+    "from": "",
+    "chan": "sms"
+   },
+   "expect": {
+    "n.official": 0,
+    "n.fakehost": 1,
+    "n.level": 2
+   }
+  },
+  {
+   "name": "APK and OTP request -> scam",
+   "in": {
+    "msg": "Install the app from the link IT-Refund.apk and share the OTP you receive.",
+    "from": "",
+    "chan": "wa"
+   },
+   "expect": {
+    "n.apk": 1,
+    "n.otp": 1,
+    "n.level": 2
+   }
+  },
+  {
+   "name": "Shortener and UPI collect -> scam",
+   "in": {
+    "msg": "Approve the collect request on your UPI app to receive your refund: bit.ly/x1",
+    "from": "",
+    "chan": "sms"
+   },
+   "expect": {
+    "n.short": 1,
+    "n.upi": 1,
+    "n.level": 2
+   }
+  },
+  {
+   "name": "Free-mail sender only -> suspicious (score 3)",
+   "in": {
+    "msg": "Your ITR verification is pending.",
+    "from": "itd.refund@gmail.com",
+    "chan": "email"
+   },
+   "expect": {
+    "n.freemail": 1,
+    "n.level": 1,
+    "verdict": "~Suspicious"
+   }
+  },
+  {
+   "name": "Empty message -> empty",
+   "in": {
+    "msg": "",
+    "from": "",
+    "chan": "sms"
+   },
+   "expect": {
+    "empty": true
+   }
+  }
+ ]
+}

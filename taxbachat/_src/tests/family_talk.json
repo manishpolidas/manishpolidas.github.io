@@ -1,0 +1,16 @@
+{
+ "page": "family-money-talk-sheet/",
+ "fn": "family-money-talk-sheet",
+ "tol": 0,
+ "cases": [
+  {"name": "One person: PAN yes, link not sure, FD yes, will no -> 2 to do, 1 to find",
+   "in": {"ppl": "1", "pan_1": "y", "link_1": "ns", "fd_1": "y", "will_1": "n"},
+   "expect": {"n.answered": 4, "n.todo": 2, "n.find": 1, "n.tools": 3}},
+  {"name": "Two people: person 2 notice yes adds the scam checker; person 1 pension no adds nothing",
+   "in": {"ppl": "2", "pension_1": "n", "notice_2": "y", "health_2": "y"},
+   "expect": {"n.answered": 3, "n.todo2": 1, "n.todo1": 0, "n.find": 0, "n.tools": 2}},
+  {"name": "Person 2 answers ignored when talking with one person",
+   "in": {"ppl": "1", "pan_2": "n"},
+   "expect": {"empty": true}}
+ ]
+}

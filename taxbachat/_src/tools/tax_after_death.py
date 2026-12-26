@@ -114,7 +114,8 @@ def tools(ui):
         out_title="The final return, tax year 2026-27",
         related=["gratuity", "family-pension-deduction", "inherited-property", "nps-paid-to-nominee-on-death"],
         next=[("family-pension-tax-calculator", "Tax on a family pension"), ("which-itr-form", "Which ITR form?"),
-              ("family-return-tracker", "Track each family member’s return")],
+              ("family-return-tracker", "Track each family member’s return"),
+              ("inherited-gifted-asset-cost-finder", "Inherited a house, gold or shares? Its cost and holding date", "en")],  # round-65 inherited-gifted-asset-cost-finder
         assume="Assumes the person was resident in India, had no business income and no capital gains, and that the rent is "
                "for a let-out property with no home-loan interest. The full-year slabs, rebate and standard deduction are "
                "applied: the Act gives no rule for cutting them down for a part year. Nothing here is linked to the income tax portal.",

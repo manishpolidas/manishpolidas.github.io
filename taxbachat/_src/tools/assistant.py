@@ -2369,6 +2369,21 @@ Q("company-mat", "biz", "Does my company pay minimum alternate tax (MAT), and ca
   kw="minimum alternate tax mat 115jb 115jaa book profit credit company 206 section 200 201 115baa",
   s=["itd"], ck="2026-12-26")
 # ---- END round-65 company-mat-calculator
+# ---- BEGIN round-65 inherited-gifted-asset-cost-finder (cost of an inherited or gifted asset: section 73(1) Table item 1 and 73(2)(a), old 49(1); 2(101)(c), old 2(42A); 90(9)(b) to 90(11), old 55(2)(b))
+Q("inherited-asset-cost", "invest", "What is my cost and holding period for a house, gold or shares I inherited or was gifted?",
+  "The cost for which the previous owner acquired it, plus improvements paid for by the previous owner or you (section 73(1) "
+  "of the Income-tax Act, 2025, Table item 1, the old 49(1)). The previous owner is the last owner who bought or otherwise "
+  "acquired it, not someone who also inherited it or got it as a gift (section 73(2)(a)). Their holding period counts as "
+  "yours (section 2(101)(c), the old 2(42A)). If they got it before 1 April 2001 you can use its value on that date "
+  "(section 90(9)(b), the old 55(2)(b)), capped at the stamp duty value for land or a building; if their cost can't be "
+  "found, the value on the day they got it is used (section 90(11)).",
+  br=["inherited-property"], tl=["inherited-gifted-asset-cost-finder", "property-capital-gains-calculator", "gift-tax-calculator"],
+  alt=["cost of inherited property", "inherited property cost of acquisition", "previous owner cost", "gifted property cost",
+       "holding period inherited property", "cost of gifted shares", "inherited gold cost", "fair market value 1 april 2001 inherited",
+       "huf partition property cost", "grandfather property cost"],
+  kw="inherited gifted will inheritance previous owner cost acquisition holding period 49(1) 73 2001 fair market value huf partition trust",
+  s=["itd"], ck="2026-12-26")
+# ---- END round-65 inherited-gifted-asset-cost-finder
 
 
 def _curly(x):

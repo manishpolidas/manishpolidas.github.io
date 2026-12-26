@@ -1,0 +1,24 @@
+{
+ "page": "unsold-property-rent-value-calculator/",
+ "fn": "unsold-property-rent-value-calculator",
+ "cases": [
+  {"name": "Nothing entered: asks for the rent", "in": {"hold": "stock", "cy": "2024"}, "expect": {"empty": true, "emptySub": "~rent each unit"}},
+  {"name": "Worked example: certificate 2024-25, 10 flats at 25,000 a month, municipal tax 6,000 each, a company with 5 crore other income. Nil up to 31 March 2027 (2024-25 to 2026-27). From 2027-28: 30,00,000 - 60,000 = 29,40,000, less 30% 8,82,000 = 20,58,000. Tax 25% x 1.07 x 1.04 = 27.82%: 5,72,536 (5,20,58,000 x 27.82% = 1,44,82,536 less 1,39,10,000)",
+   "in": {"hold": "stock", "cy": "2024", "units": 10, "rent": 25000, "mtax": 6000, "ent": "co", "other": 50000000},
+   "expect": {"n.nilTo": 2027, "n.first": 2027, "n.inc": 0, "n.tax": 0, "n.incFirst": 2058000, "n.taxFirst": 572536, "n.years": 5, "verdict": "~31 March 2027"}},
+  {"name": "Certificate 2022-23, nil period ended 31 March 2025. A firm, 2 units at 20,000 a month, other income 10 lakh: 4,80,000 less 30% = 3,36,000; firm 30% + 4% cess = 1,04,832",
+   "in": {"hold": "stock", "cy": "2022", "units": 2, "rent": 20000, "ent": "firm", "other": 1000000},
+   "expect": {"n.nilTo": 2025, "n.first": 2026, "n.inc": 336000, "n.tax": 104832, "verdict": "~ended on"}},
+  {"name": "Held as an investment: no nil period. An individual, new regime, other income 20 lakh, 1 flat at 20,000: 2,40,000 less 30% = 1,68,000, all at 25%: 42,000 + 4% = 43,680",
+   "in": {"hold": "inv", "cy": "2024", "units": 1, "rent": 20000, "ent": "ind", "reg": "new", "other": 2000000},
+   "expect": {"n.nilTo": 0, "n.inc": 168000, "n.tax": 43680, "verdict": "~No nil period", "hint": "~multiple properties"}},
+  {"name": "No certificate yet: the two years haven't started; nothing worked out",
+   "in": {"hold": "stock", "cy": "none", "units": 3, "rent": 30000, "ent": "co", "other": 0},
+   "expect": {"n.nilTo": 0, "n.inc": 0, "n.tax": 0, "verdict": "~haven’t started"}},
+  {"name": "Certificate 2026-27, 5 units at 10,000, 2 let from 2027-28, company on the 22% rate (x 1.10 x 1.04 = 25.168%). 2027-28: 2 let units 2,40,000 less 30% = 1,68,000, tax 42,282. From 2029-30 all 5: 6,00,000 less 30% = 4,20,000, tax 1,05,706",
+   "in": {"hold": "stock", "cy": "2026", "units": 5, "rent": 10000, "letN": 2, "letFrom": "2027", "ent": "co200", "other": 0},
+   "expect": {"n.nilTo": 2029, "n.first": 2029, "n.inc": 0, "n.incFirst": 420000, "n.taxFirst": 105706, "hint": "~Let units"}},
+  {"name": "More units let than held: asks to check", "in": {"hold": "stock", "cy": "2024", "units": 2, "rent": 10000, "letN": 3},
+   "expect": {"empty": true, "emptySub": "~can’t be more"}}
+ ]
+}

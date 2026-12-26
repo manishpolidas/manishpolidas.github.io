@@ -1578,6 +1578,11 @@ GUIDE_CALC.update({
     "lower-tds-certificate": ("lower-tds-certificate-calculator", "whether a lower TDS certificate is worth it"),
 })
 # ---- END round-65 lower-tds-certificate-calculator
+# ---- BEGIN round-65 startup-tax-holiday-planner (section 140, old 80-IAC: the planner works out the break's three years; was the AMT calculator, round 64)
+GUIDE_CALC.update({
+    "startup-tax-holiday": ("startup-tax-holiday-planner", "best three tax-free years"),
+})
+# ---- END round-65 startup-tax-holiday-planner
 
 
 def guide_calc(b):

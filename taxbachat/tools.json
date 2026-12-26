@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 228,
+ "count": 230,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -1992,6 +1992,36 @@
     "kids": true
    },
    "empty": "Enter your salary or other income to see what changed for you."
+  },
+  {
+   "slug": "bonus-dividend-stripping-checker",
+   "name": "Bonus and dividend stripping checker",
+   "group": "invest",
+   "blurb": "Bought before a record date, sold at a loss soon after? See if the loss is ignored and the cost moved to your bonus units.",
+   "url": "https://manishpolidas.github.io/taxbachat/bonus-dividend-stripping-checker/",
+   "keywords": [
+    "bonus stripping",
+    "dividend stripping",
+    "section 175",
+    "94(7)",
+    "94(8)",
+    "record date loss",
+    "bonus shares loss set off",
+    "bonus units loss ignored",
+    "loss harvesting march",
+    "mutual fund bonus units",
+    "buy before record date sell after"
+   ],
+   "example": {
+    "case": "bonus",
+    "kind": "unit",
+    "buy": "2027-01-10",
+    "rec": "2027-02-01",
+    "sale": "2027-03-20",
+    "loss": "40000",
+    "bq": "100"
+   },
+   "empty": "Enter the date you bought, the record date and the date you sold."
   },
   {
    "slug": "home-loan-prepayment-calculator",
@@ -6446,6 +6476,41 @@
     "ssy_yrs": "6"
    },
    "empty": "Choose PPF or Sukanya Samriddhi to start."
+  },
+  {
+   "slug": "reit-invit-distribution-calculator",
+   "name": "REIT and InvIT payout tax calculator",
+   "group": "invest",
+   "blurb": "Split a REIT or InvIT payout: the taxable part, the exempt part, TDS and your new cost per unit.",
+   "url": "https://manishpolidas.github.io/taxbachat/reit-invit-distribution-calculator/",
+   "keywords": [
+    "reit tax",
+    "invit tax",
+    "reit distribution tax",
+    "invit distribution taxable",
+    "business trust unit holder",
+    "repayment of debt reit tax",
+    "specified sum 92(2)(k)",
+    "56(2)(xii)",
+    "115ua",
+    "10(23fd)",
+    "reit tds",
+    "reit cost of acquisition"
+   ],
+   "example": {
+    "int": "6000",
+    "div": "2000",
+    "spv": "no",
+    "rent": "0",
+    "oth": "0",
+    "rep": "4000",
+    "units": "1000",
+    "issue": "100",
+    "prev": "20",
+    "cost": "95",
+    "inc": "1500000"
+   },
+   "empty": "Enter the parts of your payout from the trust’s statement."
   },
   {
    "slug": "rent-tds-calculator",

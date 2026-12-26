@@ -34,7 +34,8 @@ def tools(ui):
     return [dict(
         slug="capital-gain-type-finder",
         group="invest", also=["filing"], order=37,
-        next=[("reit-invit-distribution-calculator", "Tax on REIT and InvIT payouts")],  # round-64 reit-invit-distribution-calculator
+        next=[("corporate-action-cost-calculator", "Bonus, rights or demerger shares? Cost and date of each lot"),  # round-64 corporate-action-cost-calculator
+              ("reit-invit-distribution-calculator", "Tax on REIT and InvIT payouts")],  # round-64 reit-invit-distribution-calculator
         who=["inv", "home"],
         name="Is my gain short-term or long-term?",
         blurb="Enter what you sold and the two dates. See the holding period, whether the gain is short-term or long-term, and the calculator to use.",
@@ -50,7 +51,6 @@ def tools(ui):
         empty="Enter the date you bought it and the date you sold it to see the holding period.",
         out_title="Short-term or long-term",
         related=["long-term-holding-periods", "inherited-property"],
-        next=[("corporate-action-cost-calculator", "Bonus, rights or demerger shares? Cost and date of each lot")],  # round-64 corporate-action-cost-calculator
         assume="Sales from 23 July 2024. The holding period is counted from the purchase date to the sale date, and the asset is long-term when it is held "
                "for more than the months shown: a sale on the anniversary date is still short-term, and long-term starts the day after, the same rule the "
                "share, fund, gold and foreign-share calculators here use. Where a month is too short the last day of that month is used. "

@@ -1,0 +1,14 @@
+{
+ "_about": "Input sets for lock-in-break-tax-checker (tools/lock_in_break.py, static/t/lock-in-break.js) in every language; add-only. Every set has an end date, so the result does not move with the clock.",
+ "lock-in-break-tax-checker": [
+  "@example", "", "item=house&start=2023-06-15&end=2023-01-01&claimed=300000", "item=house&start=2023-06-15&claimed=-5&end=2026-10-01",
+  "item=house&start=2023-06-15&end=2029-03-31&claimed=300000&salary=1500000", "item=house&start=2023-06-15&end=2029-04-01&claimed=300000",
+  "item=life1&start=2025-05-10&end=2027-05-09&claimed=50000&salary=1000000", "item=life&paid=1&end=2026-08-01&claimed=40000&salary=1000000",
+  "item=ulip&paid=5&end=2026-08-01&claimed=100000", "item=shares&start=2024-03-01&end=2027-02-28&claimed=25000",
+  "item=scss&start=2024-01-01&end=2026-06-01&got=1500000&intx=200000&age=65", "item=scss&start=2024-01-01&end=2029-01-01&got=1500000",
+  "item=potd&start=2024-01-01&end=2026-06-01&got=100000&intx=200000", "item=scss&start=2024-01-01&end=2026-06-01&got=1500000&took=no",
+  "item=annuity&end=2026-09-01&got=200000&salary=1200000", "item=cg82&start=2025-03-01&end=2027-03-01&claimed=500000&salary=1000000",
+  "item=cg82&start=2025-03-01&end=2027-03-02&claimed=500000&salary=1000000", "item=cg86&start=2025-01-01&end=2026-12-01&claimed=1000000",
+  "item=house&start=2020-06-15&end=2024-10-01&claimed=200000&salary=900000"
+ ]
+}

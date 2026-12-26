@@ -47,6 +47,7 @@ def tools(ui):
                  "sch_3": "nsc", "amt_3": "100000", "dt_3": "2022-03-01", "lbl_3": "",
                  "sch_4": "fd", "amt_4": "100000", "dt_4": "2026-04-05", "lbl_4": "Bank FD"},
         empty="Add an investment and its date to see when it unlocks.",
+        next=[("lock-in-break-tax-checker", "Tax if you break a lock-in early")],  # round-64 lock-in-break-tax-checker
         out_title="When each one unlocks",
         related=["ppf", "elss", "nsc", "tax-saver-fd", "senior-citizens-savings-scheme", "sukanya-samriddhi", "section-80c"],
         assume="Each unlock date follows the rule the scheme page for it states, counted from the date you enter. "

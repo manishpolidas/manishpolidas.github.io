@@ -91,6 +91,10 @@ P_ORDER.insert(0, "property-buyer-checklist")
 SLUGS.append("defective-return-checker")
 P_ORDER.insert(0, "defective-return-checker")
 # ---- END round-64 defective-return-checker
+# ---- BEGIN round-64 lock-in-break-tax-checker
+SLUGS.append("lock-in-break-tax-checker")
+P_ORDER.insert(0, "lock-in-break-tax-checker")
+# ---- END round-64 lock-in-break-tax-checker
 CALC = {s: load(s) for s in SLUGS}
 assert set(P_ORDER) <= set(SLUGS) and not [s for s in SLUGS if s not in P_ORDER and CALC[s].P]
 PAGES = {s: CALC[s].PAGE for s in SLUGS}

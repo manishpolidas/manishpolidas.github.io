@@ -2015,6 +2015,23 @@ Q("defective-return-notice", "filing", "I got a notice that my income tax return
   kw="defective return notice 139(9) 263(7) rule 166 invalid 15 days schedule blank audit report mat amt updated return",
   s=["itd"], ck="2026-12-25")
 # ---- END round-64 defective-return-checker
+# ---- BEGIN round-64 lock-in-break-tax-checker (Schedule XV paragraphs 4 and 5, sections 82(1) and 86(7) of the 2025 Act; old 80C(5), 80CCC, 54, 54F)
+Q("lock-in-break-tax", "invest", "I sold my house within five years of getting possession. Is the 80C deduction on the home loan principal taken back?",
+  "Yes, if you sell it before five years from the end of the tax year you got possession. Schedule XV, paragraph 4 of the 2025 Act "
+  "(old 80C(5)) then adds every section 123 (old 80C) deduction you took on the principal, stamp duty and registration back to your "
+  "income of the year you sell. Home-loan interest is not taken back. The same paragraph takes back the deduction on a life policy "
+  "stopped within two years (single premium) or before two years of premiums, on a UTI or LIC Mutual Fund ULIP stopped before five "
+  "years of contributions, and on eligible-issue shares sold within three years. Paragraph 5 taxes money withdrawn from SCSS or a "
+  "five-year post office deposit before five years (less interest already taxed), and everything received from an insurer's pension "
+  "plan (old 80CCC). A new house bought with a section 82 or 86 exemption and sold within three years brings the exemption back as "
+  "capital gains.",
+  br=["home-loan-principal-and-stamp-duty", "pension-plans-from-insurers"], tl=["lock-in-break-tax-checker", "lock-in-tracker"],
+  alt=["sold house within 5 years 80c reversal", "80c reversed on sale of house", "surrender policy within 2 years tax",
+       "scss premature withdrawal tax", "post office 5 year deposit premature withdrawal taxable", "80ccc pension plan surrender tax",
+       "section 54 house sold within 3 years", "deduction added back to income", "lock in break tax", "ulip surrender 80c reversal"],
+  kw="lock in break 80c reversal sold house five years possession principal stamp duty policy surrender ulip scss post office 80ccc 54 54f schedule xv",
+  s=["itd"], ck="2026-12-25")
+# ---- END round-64 lock-in-break-tax-checker
 
 
 def _curly(x):

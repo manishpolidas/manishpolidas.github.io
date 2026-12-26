@@ -1526,6 +1526,12 @@ GUIDE_CALC.update({
     "arrears-and-unrealised-rent": ("rent-arrears-calculator", "tax on rent arrears"),
 })
 # ---- END round-64 rent-arrears-calculator
+# ---- BEGIN round-64 lock-in-break-tax-checker (Schedule XV paragraphs 4 and 5: what comes back when the lock-in is broken)
+GUIDE_CALC.update({
+    "home-loan-principal-and-stamp-duty": ("lock-in-break-tax-checker", "tax if you sell within five years"),
+    "pension-plans-from-insurers": ("lock-in-break-tax-checker", "tax on a surrender or pension"),
+})
+# ---- END round-64 lock-in-break-tax-checker
 
 
 def guide_calc(b):

@@ -235,7 +235,8 @@ def tools(ui):
         lede="A tax audit is a chartered accountant’s check of your books, filed before your return. See whether the "
              "Income-tax Act, 2025 asks you for one this year, why, by when, and what it costs to miss it.",
         form=a_form,
-        next=[("books-of-account-checker", "Do you need books of account?")],  # round-63 books-of-account-checker
+        next=[("books-of-account-checker", "Do you need books of account?"),  # round-63 books-of-account-checker
+              ("compliance-penalty-finder", "Fee or penalty for a late audit report")],  # round-64 compliance-penalty-finder
         script="t/biz-audit.js",
         scripts=("t/biz-common.js", "t/audit-rule.js"),
         css=hide_css,

@@ -1950,6 +1950,21 @@ Q("business-asset-sale", "biz", "How is the sale of machinery, a car or a comput
   kw="depreciation block wdv written down value sale machinery car computer short-term capital gain 50 74 41 43(6)",
   s=["itd"], ck="2026-12-25")
 # ---- END round-64 business-asset-sale-calculator
+# ---- BEGIN round-64 compliance-penalty-finder (sections 427, 428, 430, 441, 454, 461, 465 of the 2025 Act as the Finance Act, 2026 changed them)
+Q("compliance-penalty-finder", "filing", "What is the fee or penalty for a missed tax audit, TDS statement, SFT or notice?",
+  "Since 1 April 2026 a tax audit report filed up to a month late costs a fee of ₹75,000, and ₹1,50,000 after that (section "
+  "428(c), old 271B); the section 172 report ₹50,000 and ₹1,00,000 (section 428(d)). A late TDS or TCS statement costs ₹200 a "
+  "day, never more than the TDS in it (section 427(1), old 234E). A late SFT costs ₹200 a day up to ₹1,00,000 (section 427(3)), "
+  "and ₹1,000 a day up to ₹1,00,000 more if it is still not filed after a notice (section 454, old 271FA). Not keeping books can "
+  "cost ₹25,000 (section 441, old 271A), and each notice under section 268(1) left unanswered ₹10,000 (section 465(1)(d)). A fee "
+  "is due by law; a penalty needs an order, and most are not imposed if you show reasonable cause (section 470).",
+  tl=["compliance-penalty-finder", "late-filing-fee-calculator", "tds-late-interest-fee-calculator", "tax-audit-checker"],
+  alt=["tax audit late fee", "penalty for not filing tax audit report", "271b penalty", "234e late fee", "sft late filing penalty",
+       "271fa penalty", "penalty for not replying to notice", "272a penalty", "books of account penalty", "income tax penalty list",
+       "section 428 fee", "late fee for tax audit 75000"],
+  kw="fee penalty late default audit 428 427 454 441 465 271b 234e 271fa 271a 272a sft tds statement notice reasonable cause 470",
+  s=["itd"], ck="2026-12-25")
+# ---- END round-64 compliance-penalty-finder
 
 
 def _curly(x):

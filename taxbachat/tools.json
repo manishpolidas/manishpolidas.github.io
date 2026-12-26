@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 233,
+ "count": 234,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -1454,6 +1454,38 @@
     "ltv": "80"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "senior-75-no-return-check",
+   "name": "No return at 75 checker",
+   "group": "filing",
+   "blurb": "Aged 75 or more with only pension and interest from one bank? Check whether the bank can deduct the tax so no return is needed, and the Form 125 steps.",
+   "url": "https://manishpolidas.github.io/taxbachat/senior-75-no-return-check/",
+   "keywords": [
+    "no itr at 75",
+    "itr exemption 75 years",
+    "senior citizen 75 no return",
+    "194p",
+    "specified senior citizen",
+    "form 125",
+    "form 12bba",
+    "section 402(39)",
+    "section 263(8)",
+    "pension and interest same bank",
+    "do my parents need to file itr",
+    "super senior citizen itr exemption"
+   ],
+   "example": {
+    "who": "par",
+    "age": "78",
+    "res": "res",
+    "pk": "own",
+    "pb": "one",
+    "sb": "yes",
+    "pen": "600000",
+    "int": "200000"
+   },
+   "empty": "Enter the age to see the answer."
   },
   {
    "slug": "swp-tax-calculator",

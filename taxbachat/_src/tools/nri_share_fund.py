@@ -25,8 +25,8 @@ Act text read in the Gazette copy of the Income-tax Act, 2025 (21 August 2025, e
       202(1)" (the new-regime rebate). So a non-resident gets neither.
   72(6) (page 118): for a non-resident, gains on shares in or debentures of an Indian company (other than equity
       shares referred to in section 198) are worked out in the foreign currency first used to buy them. That is the
-      subject of a separate calculator (nri-share-gain-currency-calculator, planned); this page takes the gain in
-      rupees.
+      subject of a separate calculator (nri-share-gain-currency-calculator, linked under "What next"); this page
+      takes the gain in rupees.
 None of sections 72(6), 156, 196, 197 or 198 is amended by the Finance Act, 2026 (egazette 2026/271439): the Act only
 refers to them in the surcharge paragraphs of its First Schedule.
 
@@ -151,7 +151,8 @@ def tools(ui):
                  "dtaa-relief-and-foreign-tax-credit", "carry-forward-losses"],
         next=[("share-capital-gains-calculator", "Work out the gain on each share sale"),
               ("mutual-fund-tax-calculator", "Work out the gain on each fund redemption"),
-              ("nri-special-regime-compare", "Bought in foreign currency? Compare the NRI special regime", "en")],
+              ("nri-special-regime-compare", "Bought in foreign currency? Compare the NRI special regime", "en"),
+              ("nri-share-gain-currency-calculator", "Work out a gain in foreign currency (section 72(6))", "en")],  # round-64 nri-share-gain-currency-calculator
         sections=[
             ("How the tax works for a non-resident", ui.steps([
                 ("The same rates as a resident", f"Short-term gains on listed shares and equity funds: {st} "
@@ -190,7 +191,9 @@ def tools(ui):
                 "gains statement, and enter the totals here.",
                 "It does not convert gains into foreign currency. For a non-resident, gains on shares in or "
                 "debentures of an Indian company, other than listed equity shares under section 198, are worked out "
-                "in the foreign currency used to buy them (section 72(6)). A calculator for that is coming.",
+                "in the foreign currency used to buy them (section 72(6)). The "
+                f"{ui.tool('nri-share-gain-currency-calculator', 'NRI share gain in foreign currency calculator')} "
+                "works that out.",
                 "It does not apply a tax treaty. A treaty with your country of residence can lower the Indian tax "
                 "on some gains; you would need a tax residency certificate and Form 41 (old Form 10F). See the "
                 f"{ui.brk('dtaa-relief-and-foreign-tax-credit')} guide.",

@@ -94,7 +94,7 @@
 
       return {
         verdict: verdict, sub: sub, rows: rows, hint: hint.join("<br>"), work: work,
-        notes: ["Gains are taken in rupees, as you enter them. A non-resident’s gain on shares in an Indian company, other than listed equity shares, is first worked out in the foreign currency used to buy them (section 72(6)); a calculator for that is coming."],
+        notes: ["Gains are taken in rupees, as you enter them. A non-resident’s gain on shares in an Indian company, other than listed equity shares, is first worked out in the foreign currency used to buy them (section 72(6))."],
         n: { tax: t.total, res: r.total, diff: t.total - r.total, paid: paid, bal: bal, est: est, used: r.shortfallUsed,
           rebate: r.rebate, free: free, cf: cf, sur: t.surcharge - t.relief, st: b.st111a, lt: b.lt112a, lto: b.lt112, sts: b.stSlab },
         share: "My tax as a non-resident on Indian shares and funds for " + YEAR + ": " + money(t.total) + ". TDS and tax paid: " + money(paid) + "."

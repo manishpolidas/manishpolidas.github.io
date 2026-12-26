@@ -1,6 +1,6 @@
 {
  "tax_year": "2026-27",
- "count": 217,
+ "count": 219,
  "tools": [
   {
    "slug": "old-vs-new",
@@ -3266,6 +3266,33 @@
    "empty": "Enter your numbers to see the result."
   },
   {
+   "slug": "rent-arrears-calculator",
+   "name": "Rent arrears tax calculator",
+   "group": "money",
+   "blurb": "Got old rent arrears or unpaid rent back? See the part that is taxed after the flat 30% and the extra tax in each regime.",
+   "url": "https://manishpolidas.github.io/taxbachat/rent-arrears-calculator/",
+   "keywords": [
+    "rent arrears",
+    "arrears of rent",
+    "unrealised rent",
+    "unpaid rent recovered",
+    "back rent",
+    "old rent received",
+    "25a",
+    "section 23",
+    "rent received late",
+    "landlord arrears",
+    "kiraya baqaya"
+   ],
+   "example": {
+    "arr": "120000",
+    "unr": "60000",
+    "year": "2026-27",
+    "salary": "1500000"
+   },
+   "empty": "Enter the arrears or the unpaid rent you got to see the tax."
+  },
+  {
    "slug": "schedule-fa-helper",
    "name": "Schedule FA helper",
    "group": "nri",
@@ -4868,6 +4895,43 @@
     "profit": "2000000"
    },
    "empty": "Enter your numbers to see the result."
+  },
+  {
+   "slug": "business-asset-sale-calculator",
+   "name": "Business asset sale and depreciation calculator",
+   "group": "business",
+   "blurb": "The year’s depreciation on a block of assets, its closing value, and the short-term gain when you sell machinery, a car or a computer used in business.",
+   "url": "https://manishpolidas.github.io/taxbachat/business-asset-sale-calculator/",
+   "keywords": [
+    "depreciation",
+    "sale of business asset",
+    "sale of machinery",
+    "sale of car used in business",
+    "block of assets",
+    "written down value",
+    "wdv",
+    "short-term capital gain",
+    "depreciable asset",
+    "section 50",
+    "section 74",
+    "section 41",
+    "section 33",
+    "180 days",
+    "half rate",
+    "block ceases"
+   ],
+   "example": {
+    "block": "pm15",
+    "open": "800000",
+    "a1": "200000",
+    "d1": "2026-06-15",
+    "a2": "100000",
+    "d2": "2027-01-10",
+    "sale": "150000",
+    "exp": "10000",
+    "left": "some"
+   },
+   "empty": "Enter the block’s value, an asset you bought or a sale."
   },
   {
    "slug": "fd-rd-calculator",

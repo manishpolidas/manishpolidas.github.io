@@ -1,0 +1,23 @@
+{
+ "page": "rent-arrears-calculator/",
+ "fn": "rent-arrears-calculator",
+ "tol": 0,
+ "cases": [
+  {"name": "Nothing typed: empty state", "in": {}, "expect": {"empty": true, "n.taxable": 0}},
+  {"name": "A negative amount: empty", "in": {"arr": -5000, "salary": 1500000}, "expect": {"empty": true}},
+  {"name": "Example: 1,20,000 arrears + 60,000 recovered = 1,80,000, less 30% (54,000) = 1,26,000 taxed. New regime, salary 15,00,000: 14,25,000 taxable, 20,000 + 40,000 + 33,750 = 93,750 + cess 3,750 = 97,500; with 15,51,000: 20,000 + 40,000 + 52,650 = 1,12,650 + cess 4,506 = 1,17,156; extra 19,656. Old regime: 14,50,000, 12,500 + 1,00,000 + 1,35,000 = 2,47,500 + 9,900 = 2,57,400; with 15,76,000: 2,85,300 + 11,412 = 2,96,712; extra 39,312",
+   "in": {"arr": 120000, "unr": 60000, "year": "2026-27", "salary": 1500000},
+   "expect": {"n.got": 180000, "n.off": 54000, "n.taxable": 126000, "n.newExtra": 19656, "n.oldExtra": 39312, "n.newWith": 117156, "n.oldWith": 296712}},
+  {"name": "Same figures in tax year 2025-26: the same slabs, the same extra tax", "in": {"arr": 120000, "unr": 60000, "year": "2025-26", "salary": 1500000},
+   "expect": {"n.newExtra": 19656, "n.oldExtra": 39312}},
+  {"name": "Tax year 2024-25 slabs (3-7 5%, 7-10 10%, 10-12 15%, 12-15 20%, above 30%): 14,25,000 gives 1,25,000 + 5,000 = 1,30,000; 15,51,000 gives 1,55,300 + 6,212 = 1,61,512; extra 31,512",
+   "in": {"arr": 120000, "unr": 60000, "year": "2024-25", "salary": 1500000}, "expect": {"n.newExtra": 31512, "n.oldExtra": 39312}},
+  {"name": "Arrears 1,00,000 and no other income: 70,000 taxed, no tax in either regime", "in": {"arr": 100000}, "expect": {"n.taxable": 70000, "n.newExtra": 0, "n.oldExtra": 0}},
+  {"name": "Unpaid rent 2,00,000 recovered, salary 12,00,000: new regime 11,25,000 is under the rebate (nil); with 1,40,000, 12,65,000: slab tax 69,750 cut by marginal relief to the 65,000 over 12 lakh + cess 2,600 = 67,600. Old: 11,50,000 gives 1,63,800; 12,90,000 gives 2,07,480; extra 43,680",
+   "in": {"unr": 200000, "salary": 1200000}, "expect": {"n.taxable": 140000, "n.newExtra": 67600, "n.oldExtra": 43680}},
+  {"name": "Old-regime deductions 1,50,000 lower the old tax (2,10,600 to 2,49,912) but not the 30% band: extra 39,312",
+   "in": {"arr": 120000, "unr": 60000, "salary": 1500000, "ded": 150000}, "expect": {"n.oldExtra": 39312, "n.oldWith": 249912, "n.newExtra": 19656}},
+  {"name": "No longer the owner (section 23(2)): taxed all the same", "in": {"arr": 120000, "unr": 60000, "salary": 1500000, "own": "no"},
+   "expect": {"n.taxable": 126000, "n.newExtra": 19656}}
+ ]
+}

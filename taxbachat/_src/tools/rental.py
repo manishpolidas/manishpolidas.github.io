@@ -187,6 +187,7 @@ def _multi(ui):
         ],
         assume="Each home is owned by you alone. Property tax is counted only for homes taxed on rent. The expected rent you enter is taken as the rent it could fetch. "
                "A home you tick as let out cannot be self-occupied, even if it was let for a short time.",
+        next=[("rent-arrears-calculator", "Tax on rent arrears received late")],  # round-64 rent-arrears-calculator
         sources=[ACT, ACT_GAZ, FINACT, EFILE],
         verified=VERIFIED,
         empty="Add your homes and what each could fetch in rent.",

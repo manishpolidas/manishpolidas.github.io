@@ -34,6 +34,10 @@ P_ORDER = ["swp-tax-calculator", "tds-late-interest-fee-calculator", "business-s
            "presumptive-tax-calculator", "senior-citizen-tax-calculator", "home-loan-tax-calculator",
            "gratuity-calculator", "ppf-ssy-keep-alive-checker",
            "tds-rest-of-year-calculator", "tax-year-converter"]
+# ---- BEGIN round-64 return-routes-2026-27
+SLUGS.append("return-routes-2026-27")
+P_ORDER.insert(0, "return-routes-2026-27")
+# ---- END round-64 return-routes-2026-27
 # ---- BEGIN round-64 business-limits-meter
 SLUGS.append("business-limits-meter")
 P_ORDER.insert(0, "business-limits-meter")
@@ -42,6 +46,10 @@ P_ORDER.insert(0, "business-limits-meter")
 SLUGS.append("appeal-deadline-and-fee-calculator")
 P_ORDER.insert(0, "appeal-deadline-and-fee-calculator")
 # ---- END round-64 appeal-deadline-and-fee-calculator
+# ---- BEGIN round-64 tax-time-limits-checker
+SLUGS.append("tax-time-limits-checker")
+P_ORDER.insert(0, "tax-time-limits-checker")
+# ---- END round-64 tax-time-limits-checker
 SLUGS.append("property-purchase-tds-calculator")   # as Hindi (hi-expansion calc21)
 P_ORDER.insert(0, "property-purchase-tds-calculator")
 
@@ -57,6 +65,14 @@ P_ORDER.insert(0, "penalty-and-waiver-calculator")
 SLUGS.append("tax-demand-interest-calculator")
 P_ORDER.insert(0, "tax-demand-interest-calculator")
 # ---- END round-64 tax-demand-interest-calculator
+# ---- BEGIN round-64 rent-arrears-calculator
+SLUGS.append("rent-arrears-calculator")
+P_ORDER.insert(0, "rent-arrears-calculator")
+# ---- END round-64 rent-arrears-calculator
+# ---- BEGIN round-64 business-asset-sale-calculator
+SLUGS.append("business-asset-sale-calculator")
+P_ORDER.insert(0, "business-asset-sale-calculator")
+# ---- END round-64 business-asset-sale-calculator
 # ---- BEGIN round-64 property-buyer-checklist
 SLUGS.append("property-buyer-checklist")
 P_ORDER.insert(0, "property-buyer-checklist")

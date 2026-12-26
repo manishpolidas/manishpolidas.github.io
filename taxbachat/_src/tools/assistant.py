@@ -1925,6 +1925,64 @@ Q("appeal-deadline-fee", "filing", "What is the last date and the fee to appeal 
   kw="appeal commissioner appeals cit(a) jcit tribunal itat deadline last date fee form 99 115 358 362 249 253 delay condonation",
   s=["itd"], ck="2026-12-25")
 # ---- END round-64 appeal-deadline-and-fee-calculator
+# ---- BEGIN round-64 rent-arrears-calculator (section 23 of the 2025 Act, old 25A: arrears and unpaid rent received later)
+Q("rent-arrears-tax", "invest", "How much tax do I pay on rent arrears a tenant paid me this year?",
+  "Arrears of rent, and unpaid rent you recover later, are house property income of the tax year you get them, not the year "
+  "the rent was for (section 23 of the 2025 Act, old 25A). A flat 30% comes off with no bills (section 23(3)), and nothing "
+  "else does: no loan interest, no municipal tax. The other 70% is added to your income at slab rates, in both regimes, even if "
+  "you no longer own the property that year (the same section 23).",
+  br=["arrears-and-unrealised-rent"], tl=["rent-arrears-calculator", "rental-income-tax-calculator"],
+  alt=["rent arrears tax calculator", "tax on arrears of rent", "tax on back rent received", "unrealised rent received tax",
+       "old rent received this year tax", "section 23 arrears of rent", "kiraya baqaya tax", "rent arrears 30 percent deduction"],
+  kw="rent arrears unrealised unpaid back rent received late 23 25a landlord 30% house property", s=["itd"], ck="2026-12-25")
+# ---- END round-64 rent-arrears-calculator
+# ---- BEGIN round-64 business-asset-sale-calculator (sections 33(3), (4), 41(1)(c) and 74(2), (3) of the 2025 Act; old 32, 43(6) and 50)
+Q("business-asset-sale", "biz", "How is the sale of machinery, a car or a computer used in business taxed?",
+  "A business asset belongs to a block of assets of its kind. The sale price comes off the block's written-down value, not "
+  "below nil (section 41(1)(c), old 43(6)), and the rest of the block is depreciated at its rate (section 33(3), old 32). Sold "
+  "for more than the opening value, the year's additions and the selling expenses together, the excess is a short-term capital "
+  "gain however long you held the asset (section 74(2), old 50(1)). If every asset of the block is sold, there is no "
+  "depreciation that year and the difference is a short-term gain or loss (section 74(3), old 50(2)).",
+  br=["depreciation-and-the-180-day-rule"], tl=["business-asset-sale-calculator", "business-capex-tax-calculator"],
+  alt=["sale of depreciable asset", "section 50 capital gain", "sale of machinery used in business", "sold business car tax",
+       "block of assets sale", "written down value after sale", "wdv calculator", "short term capital gain on depreciable asset",
+       "block ceases to exist", "machine bechne par tax"],
+  kw="depreciation block wdv written down value sale machinery car computer short-term capital gain 50 74 41 43(6)",
+  s=["itd"], ck="2026-12-25")
+# ---- END round-64 business-asset-sale-calculator
+# ---- BEGIN round-64 tax-time-limits-checker (sections 270(4), 270(9), 282 and 287(8) of the 2025 Act; Finance Act, 2026 sections 72 and 73)
+Q("notice-time-limits", "filing", "Is my income tax notice within the time limit?",
+  "Under the Income-tax Act, 2025 (tax year 2026-27 onward), an intimation after processing can be sent until nine months "
+  "from the end of the financial year in which you filed the return (section 270(4), old 143(1)), and a scrutiny notice served "
+  "until three months from the end of that year (section 270(9), old 143(2)). A notice to show cause before reopening a year "
+  "(section 281, old 148A) can come up to four years from the end of the tax year, and the notice about escaped income "
+  "(section 280, old 148) up to four years and three months; both stretch to six years (and six years three months) where the "
+  "escaped income is ₹50 lakh or more (section 282). Neither can come within one year of the end of the tax year (section "
+  "282(3)). Rectification is open for four years from the end of the financial year of the order (section 287(8)). For tax "
+  "year 2026-27, a return filed on 31 July 2027 can be processed until 31 December 2028. A notice that gives effect to an "
+  "appeal or court order can come later (section 283). For earlier years, check with a chartered accountant.",
+  tl=["tax-time-limits-checker", "notice-explainer", "appeal-deadline-and-fee-calculator"],
+  alt=["notice time barred", "reassessment time limit", "148 notice time limit", "143(2) notice time limit",
+       "143(1) intimation time limit", "scrutiny notice last date", "time limit for reopening assessment",
+       "50 lakh reassessment time limit", "rectification time limit 154", "notice kitne saal tak aa sakta hai"],
+  kw="time limit notice time barred limitation reassessment reopening 148 148a 143(2) 143(1) 154 280 281 282 270 287 escaped income",
+  s=["itd"], ck="2026-12-25")
+# ---- END round-64 tax-time-limits-checker
+# ---- BEGIN round-64 return-routes-2026-27 (sections 263(1), (4), (5), (6), 267(5), 423 and 428 of the 2025 Act, as amended by the Finance Act, 2026)
+Q("return-routes-2026-27", "filing", "What are the last dates for a late or revised 2026-27 return, and what is the fee?",
+  "Tax year 2026-27 is the first under the Income-tax Act, 2025, and its return can be filed from April 2027. It is due by 31 July "
+  "2027 (31 August 2027 with business income and no audit, 31 October 2027 with an audit; section 263(1), old 139(1)). A belated "
+  "return is open until 31 December 2027 (section 263(4), old 139(4)), with a late fee of ₹1,000 if total income is up to ₹5 lakh "
+  "and ₹5,000 above (section 428(a), old 234F), plus 1% a month on unpaid tax (section 423, old 234A). A filed return can be "
+  "revised until 31 March 2028 (section 263(5) as changed by the Finance Act, 2026), with the same fee for a revision after 31 "
+  "December 2027 (section 428(b)). An updated return is open until 31 March 2032, at 25% to 70% extra tax (section 263(6), old "
+  "139(8A)). These are our reading of the Act: check them on the e-filing portal before you file.",
+  br=["updated-return", "belated-return-2025-26"], tl=["return-routes-2026-27", "late-filing-fee-calculator", "updated-return-calculator"],
+  alt=["belated return 2026-27", "revised return 2026-27 last date", "itr 2026-27 late fee", "last date itr ay 2027-28",
+       "revised return fee 428", "itr due date 2027", "ay 2027-28 belated return", "2026-27 return kab tak bhar sakte hain"],
+  kw="belated revised updated 2026-27 2027-28 due date late fee 428 263 423 234f 139(4) 139(5) nine months twelve months",
+  s=["itd"], ck="2026-12-25")
+# ---- END round-64 return-routes-2026-27
 # ---- BEGIN round-64 property-buyer-checklist (sections 393(1) item 3(i), 393(2), 92(2)(m), 185 of the 2025 Act; rule 218(3))
 Q("property-buyer-tax-steps", "invest", "What tax steps do I take when I buy a house or flat?",
   "Get the seller’s PAN first. For a resident seller, deduct TDS of 1% of the price or the stamp duty value, whichever is "

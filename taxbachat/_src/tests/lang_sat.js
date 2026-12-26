@@ -85,7 +85,7 @@ const CASES = {
 // Every built Santali calculator page needs at least one input set above.
 {
   const hiDir = path.resolve(__dirname, "../../sat");
-  const missing = fs.readdirSync(hiDir).filter((d) => fs.existsSync(path.join(hiDir, d, "index.html")) && !CASES[d]);
+  const missing = fs.readdirSync(hiDir).filter((d) => fs.existsSync(path.join(hiDir, d, "index.html")) && !CASES[d] && !fs.existsSync(path.join(__dirname, "i18n_cases_" + d + ".json")) && !fs.existsSync(path.join(__dirname, "i18n_cases_" + d.replace(/-/g, "_") + ".json")));
   if (missing.length) { console.log("FAIL: Santali calculator page(s) with no CASES entry in tests/lang_sat.js: " + missing.join(", ")); process.exit(1); }
 }
 // The built files: each Santali page is small (the table is in the shared, cached assets/i18n/sat.js, run by assets/i18n.js,

@@ -1,0 +1,20 @@
+{
+ "_about": "Input sets for the translated business-asset-sale-calculator pages (round 64), shared by every language: slug -> query strings. Read by tests/i18n_lib.js cases().",
+ "business-asset-sale-calculator": [
+  "@example",
+  "",
+  "open=100000&a1=50000",
+  "open=100000&a1=50000&d1=2026-03-31",
+  "block=comp40&a1=100000&d1=2026-10-03&a2=100000&d2=2026-10-04",
+  "block=furn10&a1=100000&d1=2027-03-31",
+  "block=pm15&open=100000&a1=200000&d1=2027-02-01&sale=150000",
+  "block=car15&open=300000&sale=450000&exp=20000&left=some",
+  "block=car15&open=300000&sale=310000&exp=20000",
+  "block=pm15&open=500000&a1=100000&d1=2026-05-01&sale=400000&exp=5000&left=none",
+  "block=bld10&open=200000&sale=250000&left=none",
+  "block=bld10&open=200000&sale=210000&exp=10000&left=none",
+  "block=res5&open=33333",
+  "block=int25&open=400000&sale=50000",
+  "block=hire30&open=900000&a1=300000&d1=2026-11-20&sale=100000&exp=2000"
+ ]
+}

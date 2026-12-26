@@ -211,6 +211,7 @@ def tools(ui):
                "requirement to file is tested on income before deductions such as 80C). The audit due date for 2025-26 "
                "is the extended 21 November 2026, for interest too: Circular 07/2026 makes no exception for it (our reading).",
         related=["belated-return-2025-26", "file-on-time-to-keep-old-regime", "carry-forward-losses", "revised-return-2025-26"],
+        next=[("return-routes-2026-27", "Your 2026-27 routes and fees")],  # round-64 return-routes-2026-27
         sections=[
             ("What filing late costs", steps([
                 ("The late fee", "₹1,000 if your total income is ₹5 lakh or less, ₹5,000 if it is more. Section 428(a) of "

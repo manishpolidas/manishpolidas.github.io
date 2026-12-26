@@ -1,0 +1,25 @@
+{
+ "_about": "Input sets for the translated return-routes-2026-27 pages (round 64), shared by every language: slug -> query strings. Read by tests/i18n_lib.js cases().",
+ "return-routes-2026-27": [
+  "@example",
+  "",
+  "kind=sal&filed=no&fix=no&when=2026-12-25",
+  "kind=sal&filed=no&fix=no&when=2027-07-01",
+  "kind=sal&filed=no&fix=no&when=2027-07-30",
+  "kind=sal&filed=no&fix=no&when=2027-07-31",
+  "kind=biz&filed=no&fix=no&inc=500000&unpaid=40000&when=2027-09-15",
+  "kind=aud&filed=no&fix=no&unpaid=10050&when=2027-11-01",
+  "kind=sal&filed=no&fix=no&when=2027-12-30",
+  "kind=sal&filed=no&fix=no&when=2028-01-01",
+  "kind=sal&filed=no&fix=no&when=2030-06-01",
+  "kind=sal&filed=no&fix=no&when=2032-04-01",
+  "kind=sal&filed=yes&fix=yes&inc=900000&when=2027-12-31",
+  "kind=sal&filed=yes&fix=yes&inc=400000&when=2028-01-15",
+  "kind=sal&filed=yes&fix=yes&when=2028-03-31",
+  "kind=sal&filed=yes&fix=yes&when=2028-04-01",
+  "kind=sal&filed=yes&fix=yes&when=2032-04-01",
+  "kind=sal&filed=yes&fix=no&when=2027-08-10",
+  "kind=sal&filed=yes&fix=no&when=2029-01-10",
+  "kind=sal&filed=yes&fix=no&when=2033-01-10"
+ ]
+}

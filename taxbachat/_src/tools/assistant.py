@@ -2325,6 +2325,22 @@ Q("co-owned-property-sale", "invest", "We own a house jointly and are selling it
   kw="joint co-owner co-owned jointly owned property sale share capital gain split tds 194ia 393 50 lakh each owner 54 82 54ec",
   s=["itd"], ck="2026-12-26")
 # ---- END round-65 co-owned-property-sale-splitter
+# ---- BEGIN round-65 company-loan-to-shareholder-checker (deemed dividend: section 2(40)(e), old 2(22)(e); Finance Act, 2026 s.35)
+Q("company-loan-deemed-dividend", "biz", "I took a loan from my own private company. Is it taxed as a dividend?",
+  "It can be. Under section 2(40)(e) of the Income-tax Act, 2025 (the old 2(22)(e)), a payment by a company in which the public "
+  "are not substantially interested (such as a private company) is a dividend if it is a loan or advance to a shareholder who "
+  "beneficially owns at least 10% of the voting power, a loan to a firm or company in which that shareholder has a substantial "
+  "interest (20% of its income, or of its votes for a company), or a payment made for that shareholder's benefit. It counts only "
+  "up to the company's accumulated profits up to the date of payment, and is taxed at your slab rates in the year paid. A loan "
+  "made in the ordinary course by a company whose business is largely lending is left out. The Finance Act, 2026 did not change "
+  "sub-clause (e).",
+  tl=["company-loan-to-shareholder-checker", "dividend-tax-calculator", "business-structure-tax-comparison"],
+  alt=["deemed dividend", "loan from company to director tax", "section 2(22)(e)", "loan to shareholder deemed dividend",
+       "company paid my personal expenses tax", "loan from private limited company to shareholder", "advance from company to director",
+       "loan to sister concern deemed dividend", "2(40)(e) deemed dividend", "director loan from own company tax"],
+  kw="deemed dividend loan advance shareholder director private company accumulated profits voting power substantial interest 2(22)(e) 2(40)(e) concern",
+  s=["itd"], ck="2026-12-26")
+# ---- END round-65 company-loan-to-shareholder-checker
 
 
 def _curly(x):

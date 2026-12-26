@@ -2595,6 +2595,36 @@ Q("reverse-mortgage-payout", "invest", "How much monthly income can I get from a
   s=["itd"], ck="2026-12-26")
 # ---- END round-65 reverse-mortgage-calculator
 
+# ---- BEGIN round-66 parents-tax-concierge (sections 126, 153, 263(8)(b), 393(6), 402(39), 403(3) of the 2025 Act; old 80D, 80TTB, 139, 197A, 194P, 207; rules 208, 211)
+Q("parents-tax-concierge", "family", "I handle my parents' taxes. How do I check each parent's tax, Form 15H and deductions?",
+  "The parents’ tax concierge takes one or two parents: age, pension, deposit interest, other income, health premium and "
+  "medical bills. For each it shows the tax in both regimes, whether they can give the bank Form 121 (it replaced Form 15H; "
+  "section 393(6), old 197A, and rule 211) because their tax for the year is nil, the senior deductions (section 153, old "
+  "80TTB, and section 126, old 80D), and whether the no-return rule at 75 fits (section 402(39), old 194P). It also shows "
+  "what you can claim for the premiums and bills you pay for them, and gives a yearly checklist with a calendar file. "
+  "Details stay in your browser.",
+  br=["form-15g-15h", "parents-health-insurance-80d", "no-return-at-75-with-pension-and-interest"],
+  tl=["parents-tax-concierge", "senior-75-no-return-check", "senior-citizen-tax-calculator"],
+  alt=["parents tax", "managing parents taxes", "form 15h for parents", "my parents income tax", "tax for my retired parents",
+       "parents tax checklist", "parents tax reminder", "form 121 for my mother", "senior citizen parents tax planning"],
+  kw="parents mother father mum dad senior pension interest form 15h form 121 form 125 80d 80ttb 75 no return checklist reminder",
+  s=["itd"], ck="2026-12-26")
+# ---- END round-66 parents-tax-concierge
+# ---- BEGIN round-66 couple-tax-split-optimiser (sections 22(2), 24, 99(1)(a)(ii), 123, 126 of the 2025 Act; old 24(b), 26, 64(1)(iv), 80C, 80D; rule 279, HRA)
+Q("couple-tax-split-optimiser", "family", "How should my spouse and I split the joint home loan, rent and investments to pay less tax?",
+  "The couple tax split optimiser tries every split, in steps of 10%, of a joint home loan (interest under section 22, old "
+  "24(b), and principal under section 123, old 80C), rent paid to parents (HRA), the family health premium (section 126, "
+  "old 80D) and the 80C investments still to make, with each of you in your own regime. It shows the split with the lowest "
+  "household tax. Income from money one spouse gives the other is taxed in the giver’s hands (section 99, old 64), and "
+  "co-owners are taxed on their own share (section 24, old 26), so the deed, the loan and who actually pays must match the "
+  "split you claim.",
+  br=["joint-home-loan", "avoid-clubbing-with-your-spouse", "pay-rent-to-your-parents"],
+  tl=["couple-tax-split-optimiser", "couple-tax-planner", "whose-income-is-it-clubbing-checker"],
+  alt=["joint home loan split husband wife", "who should claim home loan interest", "husband wife tax planning",
+       "split home loan between spouses", "couple tax saving", "dual income tax split", "joint home loan ownership share tax"],
+  kw="couple spouse husband wife joint home loan co-owner share split rent parents hra premium 80c 80d clubbing household",
+  s=["itd"], ck="2026-12-26")
+# ---- END round-66 couple-tax-split-optimiser
 
 def _curly(x):
     if isinstance(x, str):

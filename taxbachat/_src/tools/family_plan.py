@@ -73,6 +73,7 @@ def _couple(ui):
         lede="Enter both incomes and what you each claim now. The planner tries moving 80C investments, the family health premium, "
              "the rent and the home-loan split between you, picks the cheaper regime for each of you, and shows the household’s tax before and after.",
         form=form, script="t/fam-couple.js", example=ex, css=CSS,
+        next=[("couple-tax-split-optimiser", "Split the home loan, rent and premium by percentage: couple tax split optimiser", "en")],  # round-66 couple-tax-split-optimiser
         who=["salaried", "parent"],
         related=["joint-home-loan", "section-80c", "health-insurance-80d", "parents-health-insurance-80d", "hra-exemption",
                  "avoid-clubbing-with-your-spouse", "home-loan-interest-24b"],

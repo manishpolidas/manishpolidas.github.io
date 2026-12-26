@@ -1,0 +1,19 @@
+{
+ "page": "couple-tax-split-optimiser/",
+ "fn": "couple-tax-split-optimiser",
+ "cases": [
+  {"name": "The example. Each earns 30,00,000; new regime 29,25,000 -> 20,000 + 40,000 + 60,000 + 80,000 + 1,00,000 + 5,25,000 x 30% = 4,57,500 + 4% = 4,75,800 each, 9,51,600 now (the second, with no HRA, pays everything). Best: the first pays the 9,00,000 rent, the 25,000 premium and invests 1,50,000: HRA least of 7,50,000, 9,00,000 - 1,50,000, 50% of 15,00,000 = 7,50,000; 30,00,000 - 7,50,000 - 50,000 - 1,50,000 - 25,000 = 20,25,000; old 1,12,500 + 10,25,000 x 30% = 4,20,000 + 4% = 4,36,800. Saving 39,000",
+   "in": {"a_sal": 3000000, "a_basic": 1500000, "a_hra": 750000, "b_sal": 3000000, "b_basic": 1500000, "rent": 900000, "rent_a": 0, "city": "metro", "hp": 25000, "hp_a": 0, "inv": 150000, "inv_a": 0},
+   "expect": {"n.now": 951600, "n.best": 912600, "n.save": 39000, "n.r": 100, "n.p": 100, "n.i": 100, "n.aBest": 436800}},
+  {"name": "Home loan with a flexible split, 25,00,000 and 9,00,000: the new regime wins for both at every split, so nothing changes: 24,25,000 -> 3,00,000 + 25,000 x 30% = 3,07,500 + 4% = 3,19,800; the second 8,25,000 rebate nil",
+   "in": {"a_sal": 2500000, "a_basic": 1000000, "a_c80": 120000, "b_sal": 900000, "b_basic": 450000, "hl_int": 400000, "hl_prin": 160000, "hl_own": 50, "hl_pay": 50, "hl_flex": true, "hp": 30000, "hp_a": 100, "inv": 150000, "inv_a": 100},
+   "expect": {"n.now": 319800, "n.save": 0, "n.h": 50}},
+  {"name": "Clubbing: 3,00,000 of the second spouse's interest came from money the first gave, so it is taxed in the first's hands (99(1)(a)(ii)): 10,00,000 - 75,000 + 3,00,000 = 12,25,000, tax 62,500 cut by marginal relief to 25,000 + 4% = 26,000; the second 9,25,000 rebate nil",
+   "in": {"a_sal": 1000000, "b_sal": 1000000, "b_oth": 300000, "b_club": 300000},
+   "expect": {"n.aNow": 26000, "n.bNow": 0, "n.now": 26000}},
+  {"name": "Deed 50%, EMIs paid 80% by the first spouse: warns that ownership and payment differ",
+   "in": {"a_sal": 2000000, "b_sal": 1000000, "hl_int": 200000, "hl_own": 50, "hl_pay": 80},
+   "expect": {"hint": "~ownership and payment differ"}},
+  {"name": "Only one income entered", "in": {"a_sal": 1000000}, "expect": {"empty": true}}
+ ]
+}

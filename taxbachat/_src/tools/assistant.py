@@ -2213,6 +2213,24 @@ Q("nri-share-gain-foreign-currency", "nri", "I am an NRI and bought Indian share
   kw="nri non-resident shares debentures indian company foreign currency dollars capital gain conversion tt buying selling rate rule 52 115a 72(6) 48 first proviso rupee",
   s=["itd"], ck="2026-12-26")
 # ---- END round-64 nri-share-gain-currency-calculator
+# ---- BEGIN round-65 retirement-lumpsum-relief-calculator (section 157(1)-(2) of the 2025 Act, old 89; rule 73(1) Table Sl. No. 2 to 5 and 73(3)-(4), old Rule 21A)
+Q("relief-on-gratuity-commuted-pension", "salary", "Can I get section 89 relief on taxable gratuity, retrenchment compensation or commuted pension?",
+  "Yes, under section 157(1) of the Income-tax Act, 2025 (old 89), by the average-rate method of rule 73 of the Income-tax "
+  "Rules, 2026: relief = the taxable lump sum x (R1 - RAvg), where R1 is this year's average rate of tax with the lump sum "
+  "and RAvg the average of the earlier years' rates, each year's income increased by a share of the lump sum. Gratuity for "
+  "five to under fifteen years of service uses two earlier years and half each; fifteen years or more, three years and a "
+  "third each. Compensation on termination needs at least three years of continuous service and at least three years of "
+  "the term unexpired; commuted pension has no such condition (three years, a third each). There is no relief where the "
+  "voluntary retirement deduction (section 19(1) Table Sl. No. 12, old 10(10C)) was claimed (section 157(2)). Furnish Form "
+  "39 on or before the due date of your return (rule 73(3)).",
+  br=["relief-for-salary-arrears", "gratuity", "retrenchment-compensation", "commuted-pension"],
+  tl=["retirement-lumpsum-relief-calculator", "gratuity-calculator", "salary-arrears-relief-calculator"],
+  alt=["section 89 relief on gratuity", "89 relief commuted pension", "relief on retrenchment compensation",
+       "rule 21a relief", "form 10e gratuity", "form 39 gratuity", "section 157 gratuity relief",
+       "average rate of tax gratuity relief", "gratuity relief calculation"],
+  kw="gratuity commuted pension commutation compensation termination retrenchment lump sum relief 157 89 rule 73 21a form 39 10e average rate",
+  s=["itd"], ck="2026-12-26")
+# ---- END round-65 retirement-lumpsum-relief-calculator
 
 
 def _curly(x):

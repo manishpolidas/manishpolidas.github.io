@@ -73,7 +73,8 @@ def tools(ui):
 
     gratuity = dict(
         slug="gratuity-calculator",
-        next=[("full-and-final-settlement-calculator", "Work out your full and final settlement"), ("leave-encashment-calculator", "Leave encashment calculator"), ("old-vs-new", "Old regime or new?")],
+        next=[("full-and-final-settlement-calculator", "Work out your full and final settlement"), ("leave-encashment-calculator", "Leave encashment calculator"), ("old-vs-new", "Old regime or new?"),
+              ("retirement-lumpsum-relief-calculator", "Relief on taxable gratuity (section 157)", "en")],  # round-65 retirement-lumpsum-relief-calculator
         group="salary",
         order=40,
         name="Gratuity calculator",
@@ -262,7 +263,8 @@ def tools(ui):
         example={"emp": "pvt", "joined": "2016-12-12", "lastday": "2026-12-11", "gross": "100000", "basic": "40000", "dpaid": "11", "dmonth": "31",
                  "leaveD": "20", "grat": "230769", "nreq": "90", "nserved": "60", "nbasis": "basic", "pf": "4800", "pt": "200",
                  "sal": "2000000", "tds": "190000", "regime": "new", "age": "35"},
-        next=[("gratuity-calculator", "Gratuity calculator"), ("leave-encashment-calculator", "Leave encashment calculator"), ("epf-withdrawal-tax-calculator", "Tax on an EPF withdrawal")],
+        next=[("gratuity-calculator", "Gratuity calculator"), ("leave-encashment-calculator", "Leave encashment calculator"), ("epf-withdrawal-tax-calculator", "Tax on an EPF withdrawal"),
+              ("retirement-lumpsum-relief-calculator", "Relief on a taxed gratuity, compensation or commuted pension", "en")],  # round-65 retirement-lumpsum-relief-calculator
         related=["gratuity", "leave-encashment", "retrenchment-compensation", "voluntary-retirement-compensation",
                  "relief-for-salary-arrears", "professional-tax-deduction"],
         who=["salaried"],
@@ -342,6 +344,7 @@ def tools(ui):
 
     arrears = dict(
         slug="salary-arrears-relief-calculator",
+        next=[("retirement-lumpsum-relief-calculator", "Relief on gratuity, compensation or commuted pension", "en")],  # round-65 retirement-lumpsum-relief-calculator
         group="salary",
         order=43,
         name="Salary arrears relief calculator",

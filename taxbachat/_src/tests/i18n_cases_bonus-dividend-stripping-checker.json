@@ -1,0 +1,17 @@
+{
+ "_about": "Input sets for bonus-dividend-stripping-checker (tools/bonus_dividend_stripping.py, static/t/bonus-strip.js) in every language; add-only. Every set has a sale date, so the result does not move with the clock, except the empty one.",
+ "bonus-dividend-stripping-checker": [
+  "@example", "", "buy=2027-01-10&rec=2027-02-01&sale=2027-01-01&loss=40000", "buy=2027-01-10&rec=2027-02-01&sale=2027-03-20&loss=40000&inc=-5",
+  "buy=2027-01-10&rec=2027-02-01&sale=2027-03-20", "case=bonus&kind=unit&buy=2027-01-10&rec=2027-02-01&sale=2027-03-20&loss=40000&bq=0",
+  "case=bonus&kind=sec&buy=2027-01-10&rec=2027-02-01&sale=2027-11-02&loss=40000&bq=50",
+  "case=div&kind=sec&buy=2027-01-10&rec=2027-02-01&sale=2027-03-20&loss=40000&inc=15000&exempt=yes",
+  "case=div&kind=sec&buy=2027-01-10&rec=2027-02-01&sale=2027-03-20&loss=40000&inc=15000&exempt=no",
+  "case=div&kind=sec&buy=2027-01-10&rec=2027-02-01&sale=2027-03-20&loss=10000&inc=0&exempt=yes",
+  "case=bonus&kind=unit&buy=2026-10-31&rec=2027-02-01&sale=2027-03-20&loss=40000&bq=100",
+  "case=bonus&kind=unit&buy=2027-02-28&rec=2027-05-31&sale=2027-06-20&loss=1000&bq=3",
+  "case=bonus&kind=unit&buy=2027-01-10&rec=2027-02-01&sale=2027-01-25&loss=40000&bq=100",
+  "case=bonus&kind=unit&buy=2027-02-05&rec=2027-02-01&sale=2027-03-20&loss=40000&bq=100",
+  "case=bonus&kind=unit&buy=2026-01-10&rec=2026-02-01&sale=2026-03-01&loss=40000&bq=100",
+  "case=bonus&kind=unit&buy=2026-11-10&rec=2026-12-01&loss=40000&bq=10"
+ ]
+}

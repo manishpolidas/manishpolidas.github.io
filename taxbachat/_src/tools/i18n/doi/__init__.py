@@ -96,6 +96,10 @@ P_ORDER.insert(0, "lock-in-break-tax-checker")
 SLUGS.append("amt-calculator")
 P_ORDER.insert(0, "amt-calculator")
 # ---- END round-64 amt-calculator
+# ---- BEGIN round-64 bonus-dividend-stripping-checker
+SLUGS.append("bonus-dividend-stripping-checker")
+P_ORDER.insert(0, "bonus-dividend-stripping-checker")
+# ---- END round-64 bonus-dividend-stripping-checker
 CALC = {s: load(s) for s in SLUGS}
 
 
